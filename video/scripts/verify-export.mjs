@@ -1,0 +1,21 @@
+import assert from 'node:assert/strict';
+import {readFile,writeFile} from 'node:fs/promises';
+import {execFileSync} from 'node:child_process';
+import {resolve} from 'node:path';
+import {totalFrames,fps} from '../src/story.mjs';
+
+const file=process.argv[2]??'output/manualmechanic-preview.mp4';
+const bin=resolve('node_modules/@remotion/compositor-win32-x64-msvc');
+const meta=JSON.parse(execFileSync(resolve(bin,'ffprobe.exe'),['-v','error','-show_streams','-show_format','-of','json',file],{encoding:'utf8'}));
+const manifest=JSON.parse(await readFile('public/capture-manifest.json','utf8'));
+const expected=totalFrames(manifest.voice.scenes)/fps;
+const video=meta.streams.find(s=>s.codec_type==='video');
+const audio=meta.streams.find(s=>s.codec_type==='audio');
+assert.equal(video?.width,1920);assert.equal(video.height,1080);
+assert.equal(video.codec_name,'h264');assert.equal(video.avg_frame_rate,'30/1');
+assert.equal(audio?.codec_name,'aac');
+assert.ok(Math.abs(Number(meta.format.duration)-expected)<.2,'Durasi ekspor berbeda dari timeline.');
+execFileSync(resolve(bin,'ffmpeg.exe'),['-v','error','-xerror','-i',file,'-c:v','rawvideo','-c:a','pcm_s16le','-f','null','-'],{stdio:['ignore','ignore','pipe']});
+const result={file,width:video.width,height:video.height,fps:30,seconds:Number(meta.format.duration),videoCodec:video.codec_name,audioCodec:audio.codec_name,fullDecodePassed:true,voiceCloned:manifest.draft===false};
+await writeFile('output/export-verification.json',JSON.stringify(result,null,2));
+console.log(JSON.stringify(result));
