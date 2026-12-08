@@ -5,6 +5,7 @@ import { promisify } from 'util';
 import type { Request, Response } from 'express';
 import { DbService } from '../db/db.service';
 import { CONFIG } from '../config';
+import { normalizeRateIp } from '../security/rate-limit.service';
 import type { ChangePasswordDto, UpdateProfileDto } from './profile.dto';
 
 export type Role = 'teknisi' | 'supervisor' | 'owner';
@@ -23,6 +24,7 @@ const digest = (value: string) => createHash('sha256').update(value).digest('hex
 export class AuthService implements OnModuleInit {
   readonly enabled = process.env.AUTH_ENABLED !== 'false';
   private readonly attempts = new Map<string, { count: number; expires: number }>();
+  private readonly passwordAttempts = new Map<string, { count: number; expires: number }>();
   private readonly jwt = new JwtService();
   constructor(private readonly db: DbService) {
     if (this.enabled && (process.env.JWT_SECRET?.length ?? 0) < 32) throw new Error('JWT_SECRET wajib acak dan minimal 32 karakter saat AUTH_ENABLED=true.');
@@ -60,7 +62,7 @@ export class AuthService implements OnModuleInit {
   }
   async sessionInfo(req: Request) {
     const session = await this.activeSession(req);
-    return { enabled: this.enabled, user: session ? this.publicUser(session.user) : null, ...(session ? { expiresAt: session.expiresAt.getTime(), absoluteExpiresAt: session.createdAt.getTime() + SESSION_MAX_MS } : {}) };
+    return { enabled: this.enabled, user: session ? this.publicUser(session.user) : null, serverTime: Date.now(), ...(session ? { expiresAt: session.expiresAt.getTime(), absoluteExpiresAt: session.createdAt.getTime() + SESSION_MAX_MS } : {}) };
   }
   async activity(req: Request) {
     const claims = await this.claims(req);
@@ -69,10 +71,11 @@ export class AuthService implements OnModuleInit {
       await this.db.q('SELECT id FROM refresh_sessions WHERE id=$1 FOR UPDATE', [claims.sid]);
       const session = await this.db.client.refreshSession.findUnique({ where: { id: claims.sid }, include: { user: true } });
       if (!session || session.userId !== claims.sub || !this.valid(session)) throw new UnauthorizedException('Sesi berakhir. Silakan masuk kembali.');
+      const nowMs = Date.now();
       const absoluteExpiresAt = session.createdAt.getTime() + SESSION_MAX_MS;
-      const expiresAt = Math.min(Date.now() + SESSION_IDLE_MS, absoluteExpiresAt);
+      const expiresAt = Math.min(nowMs + SESSION_IDLE_MS, absoluteExpiresAt);
       await this.db.client.refreshSession.update({ where: { id: session.id }, data: { expiresAt: new Date(expiresAt) } });
-      return { expiresAt, absoluteExpiresAt };
+      return { expiresAt, absoluteExpiresAt, serverTime: nowMs };
     });
   }
   private async claims(req: Request): Promise<AccessClaims | null> {
@@ -109,16 +112,21 @@ export class AuthService implements OnModuleInit {
     }
   }
   private async confirmPassword(id: string, hash: string, password: string) {
-    const key = `password:${id}`;
     const now = Date.now();
-    const attempt = this.attempts.get(key);
+    for (const [k, value] of this.passwordAttempts) if (value.expires <= now) this.passwordAttempts.delete(k);
+    const key = `password:${id}`;
+    const attempt = this.passwordAttempts.get(key);
     const current = attempt && attempt.expires > now ? attempt : { count: 0, expires: now + 15 * 60 * 1000 };
-    if (current.count >= 10) throw new UnauthorizedException('Terlalu banyak percobaan. Coba lagi dalam 15 menit.');
-    current.count++; this.attempts.set(key, current);
+    if (current.count >= 10) throw new UnauthorizedException({ message: 'Terlalu banyak percobaan. Coba lagi dalam 15 menit.', code: 'INVALID_PASSWORD' });
+    if (!this.passwordAttempts.has(key) && this.passwordAttempts.size >= 10000) {
+      const oldest = this.passwordAttempts.keys().next().value;
+      if (oldest !== undefined) this.passwordAttempts.delete(oldest);
+    }
+    current.count++; this.passwordAttempts.set(key, current);
     const [salt, expected] = hash.split(':');
     const actual = await derive(password, salt, 64) as Buffer;
-    if (!expected || expected.length !== 128 || !timingSafeEqual(actual, Buffer.from(expected, 'hex'))) throw new UnauthorizedException('Kata sandi saat ini salah.');
-    this.attempts.delete(key);
+    if (!expected || expected.length !== 128 || !timingSafeEqual(actual, Buffer.from(expected, 'hex'))) throw new UnauthorizedException({ message: 'Kata sandi saat ini salah.', code: 'INVALID_PASSWORD' });
+    this.passwordAttempts.delete(key);
   }
   async changePassword(req: Request, body: ChangePasswordDto) {
     const user = await this.account(req);
@@ -148,7 +156,10 @@ export class AuthService implements OnModuleInit {
     });
   }
   private clear(res: Response) { res.clearCookie(ACCESS, this.options('/api')); res.clearCookie(REFRESH, this.options('/api/auth')); res.clearCookie('mm_session', this.options('/api')); }
-  private options(path: string) { return { httpOnly: true, sameSite: 'lax' as const, secure: process.env.SESSION_COOKIE_SECURE === 'true' || (process.env.NODE_ENV === 'production' && CONFIG.FRONTEND_ORIGIN.split(',').every((origin) => origin.trim().startsWith('https://'))), path }; }
+  private options(path: string) {
+    const hasHttpsOrigin = CONFIG.FRONTEND_ORIGIN.split(',').some((origin) => origin.trim().startsWith('https://'));
+    return { httpOnly: true, sameSite: 'lax' as const, secure: process.env.SESSION_COOKIE_SECURE === 'true' || (process.env.SESSION_COOKIE_SECURE !== 'false' && process.env.NODE_ENV === 'production' && hasHttpsOrigin), path };
+  }
   private async issue(userId: string, sessionId: string, refresh: string, expiresAt: Date, res: Response) {
     const token = await this.jwt.signAsync({ sid: sessionId, typ: 'access' }, { secret: process.env.JWT_SECRET, algorithm: 'HS256', subject: userId, issuer: 'manualmechanic', audience: 'manualmechanic-web', expiresIn: Math.min(ACCESS_SECONDS, Math.max(1, Math.floor((expiresAt.getTime() - Date.now()) / 1000))) });
     res.cookie(ACCESS, token, this.options('/api'));
@@ -158,9 +169,13 @@ export class AuthService implements OnModuleInit {
     if (!this.enabled) throw new UnauthorizedException('Login tidak diaktifkan.');
     const now = Date.now();
     for (const [key, value] of this.attempts) if (value.expires <= now) this.attempts.delete(key);
-    const key = req.ip ?? 'local';
+    const key = normalizeRateIp(req.ip ?? 'local');
     const attempt = this.attempts.get(key) ?? { count: 0, expires: now + 15 * 60 * 1000 };
-    if (attempt.count >= 20 || this.attempts.size > 10000) throw new UnauthorizedException('Terlalu banyak percobaan. Coba lagi dalam 15 menit.');
+    if (attempt.count >= 20) throw new UnauthorizedException('Terlalu banyak percobaan. Coba lagi dalam 15 menit.');
+    if (!this.attempts.has(key) && this.attempts.size >= 10000) {
+      const oldest = this.attempts.keys().next().value;
+      if (oldest !== undefined) this.attempts.delete(oldest);
+    }
     attempt.count++; this.attempts.set(key, attempt);
     const user = await this.db.client.user.findUnique({ where: { username } });
     const [salt, hash] = (user?.passwordHash ?? `${'0'.repeat(32)}:${'0'.repeat(128)}`).split(':');

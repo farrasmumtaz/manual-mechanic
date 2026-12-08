@@ -2,7 +2,7 @@ import { Injectable } from '@nestjs/common';
 import { CONFIG } from '../config';
 import { DbService } from '../db/db.service';
 import { TOOL_SPECS, ToolsService } from '../tools/tools.service';
-import { CaseStore, Trace } from './case.store';
+import { CaseStore, OPEN_STATUSES, Trace } from './case.store';
 import type { ChatImageDto } from '../api/chat.dto';
 import { asksForInformation, type MaintenancePlan, type Risk } from '../domain';
 
@@ -195,7 +195,9 @@ export class LlmService {
     const current = caseId ? await this.cases.get(caseId) : null;
     const pumpId: string | null = units[0] ?? current?.pump_id ?? null;
     if (pumpId && !(await this.tools.getPump(pumpId))) return { reply: `${pumpId} tidak terdaftar.`, case: null };
-    return this.respond(message, pumpId, current?.pump_id === pumpId ? current : null, history, image);
+    const closedStatuses = ['selesai', 'ditolak', 'tidak_ada_gangguan', 'sensor_bermasalah', 'dipantau'];
+    const reuseClosed = current && closedStatuses.includes(current.status) && !asksForInformation(message) && units.length > 0;
+    return this.respond(message, pumpId, current?.pump_id === pumpId && !reuseClosed ? current : null, history, image);
   }
 
   private async respond(task: string, pumpId: string | null, current: Awaited<ReturnType<CaseStore['get']>> = null, history: { from: string; text: string }[] = [], image?: ChatImageDto) {
@@ -213,10 +215,15 @@ export class LlmService {
     } else id = await this.db.nextId('C', 'cases');
     if (current) {
       const claimed = await this.db.transaction(async () => {
+        if (pumpId) await this.db.q('SELECT id FROM pumps WHERE id=$1 FOR UPDATE', [pumpId]);
         await this.db.q('SELECT id FROM cases WHERE id=$1 FOR UPDATE', [id]);
         current = await this.cases.get(id);
         if (current?.mode !== 'llm' || !['menunggu_klarifikasi', 'selesai_llm', 'gagal'].includes(current.status)) return false;
         if (asksForInformation(task)) return false;
+        if (pumpId) {
+          const otherOpen = await this.db.client.maintenanceCase.findFirst({ where: { pump_id: pumpId, id: { not: id }, status: { in: OPEN_STATUSES } }, select: { id: true } });
+          if (otherOpen) return false;
+        }
         await this.db.x("UPDATE cases SET status='diproses' WHERE id=$1", [id]);
         return true;
       });
@@ -238,9 +245,9 @@ export class LlmService {
       throw error;
     }
     const { final, needs, escalated } = result;
-    const clarify = !needs && !escalated && state.plan && state.plan.confidence < CONFIG.CONF_ACT;
-    const status = needs ? state.plan ? 'menunggu_persetujuan' : 'gagal' : escalated ? 'dieskalasi' : clarify ? 'menunggu_klarifikasi' : 'selesai_llm';
-    const reply = needs ? state.plan ? `${final}\n\nRencana tindakan menunggu persetujuan supervisor di kasus ${id}.` : 'Tindakan ditahan karena belum ada rencana diagnosis yang valid. Periksa sensor dan ulangi analisis.' : final;
+    const clarify = !escalated && !needs && state.plan && state.plan.confidence < CONFIG.CONF_ACT;
+    const status = escalated ? 'dieskalasi' : needs ? state.plan ? 'menunggu_persetujuan' : 'gagal' : clarify ? 'menunggu_klarifikasi' : 'selesai_llm';
+    const reply = !escalated && needs ? state.plan ? `${final}\n\nRencana tindakan menunggu persetujuan supervisor di kasus ${id}.` : 'Tindakan ditahan karena belum ada rencana diagnosis yang valid. Periksa sensor dan ulangi analisis.' : final;
     if (clarify) state.question = final;
     await this.cases.save(id, trace, status, state, { ...metadata(), summary: reply });
     return { reply, case: pumpId || current || trace.items.some((i) => i.kind === 'tool') ? await this.cases.get(id) : null };

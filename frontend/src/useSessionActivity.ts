@@ -26,6 +26,8 @@ export function useSessionActivity(session: SessionInfo | null, enabled: boolean
   useEffect(() => {
     if (!enabled || !user || session?.expiresAt == null) return;
     const deadline = Math.min(session.expiresAt, session.absoluteExpiresAt ?? Infinity);
+    const skew = session.serverTime != null ? session.serverTime - Date.now() : 0;
+    const nowServer = () => Date.now() + skew;
     let expired = false, checking = false, disposed = false;
     const expire = () => {
       if (disposed) return;
@@ -34,17 +36,18 @@ export function useSessionActivity(session: SessionInfo | null, enabled: boolean
       publishSessionChange();
     };
     const check = () => {
-      if (expired || checking || Date.now() < deadline) return;
+      if (expired || checking || nowServer() < deadline) return;
       checking = true;
       // Another tab may have extended the same server session while this tab slept.
       void api.session().then(current => {
         if (disposed) return;
-        if (current.user?.username === user.username && current.user.role === user.role && (current.expiresAt ?? 0) > Date.now()) queryClient.setQueryData(['session'], current);
+        const currentNow = current.serverTime ?? nowServer();
+        if (current.user?.username === user.username && current.user.role === user.role && (current.expiresAt ?? 0) > currentNow) queryClient.setQueryData(['session'], current);
         else expire();
       }).catch(expire).finally(() => { checking = false; });
     };
-    const timer = window.setTimeout(check, Math.max(0, deadline - Date.now()));
+    const timer = window.setTimeout(check, Math.max(0, deadline - nowServer()));
     window.addEventListener('focus', check); document.addEventListener('visibilitychange', check);
     return () => { disposed = true; window.clearTimeout(timer); window.removeEventListener('focus', check); document.removeEventListener('visibilitychange', check); };
-  }, [enabled, user?.username, user?.role, session?.expiresAt, session?.absoluteExpiresAt]);
+  }, [enabled, user?.username, user?.role, session?.expiresAt, session?.absoluteExpiresAt, session?.serverTime]);
 }

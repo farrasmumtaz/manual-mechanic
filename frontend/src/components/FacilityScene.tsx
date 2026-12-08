@@ -16,12 +16,12 @@ const stateLabels: Record<Pump['status']['state'], string> = {
   ml_error: 'ML tidak tersedia', 'tidak ada data': 'Tidak ada data',
 };
 
-function zoneColor(location: string | null | undefined) {
+function zoneColor(location: string | null | undefined, dark: boolean) {
   const text = (location ?? '').toLowerCase();
-  if (text.includes('produksi')) return '#6594b1';
-  if (text.includes('fabrikasi')) return '#a48c6d';
-  if (text.includes('gudang')) return '#81a18d';
-  return '#a6b3b6';
+  if (text.includes('produksi')) return dark ? '#3e647d' : '#6594b1';
+  if (text.includes('fabrikasi')) return dark ? '#6e5c45' : '#a48c6d';
+  if (text.includes('gudang')) return dark ? '#4d6657' : '#81a18d';
+  return dark ? '#4f5a5f' : '#a6b3b6';
 }
 
 function Camera({ focus, zoom, rotation, width, depth, reducedMotion }: { focus: [number, number]; zoom: number; rotation: number; width: number; depth: number; reducedMotion: boolean }) {
@@ -92,8 +92,9 @@ function PanControls({ enabled, focus, width, depth, setPan }: { enabled: boolea
 
 function StatusLight({ state, pulse }: { state: Pump['status']['state']; pulse: boolean }) {
   const light = useRef<Mesh>(null);
+  const { invalidate } = useThree();
   const alert = state === 'kritis' || state === 'waspada';
-  useLayoutEffect(() => { light.current?.scale.setScalar(1); }, [state, pulse]);
+  useLayoutEffect(() => { light.current?.scale.setScalar(1); invalidate(); }, [state, pulse, invalidate]);
   useFrame(({ clock }) => {
     if (light.current && alert && pulse) {
       const pulse = 1 + (0.5 + Math.sin(clock.elapsedTime * (state === 'kritis' ? 4 : 2)) * 0.5) * 0.4;
@@ -121,7 +122,7 @@ function RefreshShadows({ layout }: { layout: string }) {
   return null;
 }
 
-function Apron({ size }: { size: number }) {
+function Apron({ size, dark }: { size: number; dark: boolean }) {
   const alphaMap = useMemo(() => {
     const canvas = document.createElement('canvas');
     canvas.width = canvas.height = 256;
@@ -134,29 +135,30 @@ function Apron({ size }: { size: number }) {
     return new CanvasTexture(canvas);
   }, []);
   useEffect(() => () => alphaMap.dispose(), [alphaMap]);
-  return <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, -0.34, 0]} receiveShadow><planeGeometry args={[size, size]} /><meshStandardMaterial color="#acaeaa" transparent opacity={0.55} alphaMap={alphaMap} depthWrite={false} roughness={1} /></mesh>;
+  return <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, -0.34, 0]} receiveShadow><planeGeometry args={[size, size]} /><meshStandardMaterial color={dark ? '#181e22' : '#acaeaa'} transparent opacity={0.55} alphaMap={alphaMap} depthWrite={false} roughness={1} /></mesh>;
 }
 
-function FloorMarkings({ width, depth }: { width: number; depth: number }) {
+function FloorMarkings({ width, depth, dark }: { width: number; depth: number; dark: boolean }) {
   const map = useMemo(() => {
     const canvas = document.createElement('canvas');
     canvas.width = canvas.height = 512;
     const ctx = canvas.getContext('2d');
     if (ctx) {
-      ctx.strokeStyle = 'rgba(105, 119, 116, 0.65)'; ctx.lineWidth = 3;
+      ctx.strokeStyle = dark ? 'rgba(160, 178, 190, 0.42)' : 'rgba(105, 119, 116, 0.65)'; ctx.lineWidth = 3;
       ctx.setLineDash([12, 8]); ctx.beginPath(); ctx.moveTo(20, 460); ctx.lineTo(492, 460); ctx.stroke();
       ctx.setLineDash([]); for (const x of [90, 422]) { ctx.beginPath(); ctx.moveTo(x - 18, 435); ctx.lineTo(x + 18, 435); ctx.moveTo(x + 7, 425); ctx.lineTo(x + 18, 435); ctx.lineTo(x + 7, 445); ctx.stroke(); }
     }
     return new CanvasTexture(canvas);
-  }, []);
+  }, [dark]);
   useEffect(() => () => map.dispose(), [map]);
   return <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, 0.043, 0]}><planeGeometry args={[width - 0.2, depth - 0.2]} /><meshBasicMaterial map={map} transparent depthWrite={false} /></mesh>;
 }
 
-function StatusRing({ state, selected, hovered, pulse }: { state: Pump['status']['state']; selected: boolean; hovered: boolean; pulse: boolean }) {
+function StatusRing({ state, selected, hovered, pulse, dark }: { state: Pump['status']['state']; selected: boolean; hovered: boolean; pulse: boolean; dark: boolean }) {
   const ring = useRef<Mesh>(null);
+  const { invalidate } = useThree();
   const alert = state === 'waspada' || state === 'kritis';
-  useLayoutEffect(() => { if (ring.current) { ring.current.scale.setScalar(1); (ring.current.material as MeshStandardMaterial).emissiveIntensity = 0.35; } }, [state, pulse]);
+  useLayoutEffect(() => { if (ring.current) { ring.current.scale.setScalar(1); (ring.current.material as MeshStandardMaterial).emissiveIntensity = 0.35; invalidate(); } }, [state, pulse, dark, invalidate]);
   useFrame(({ clock }) => {
     if (ring.current && alert && pulse) {
       const pulse = 0.5 + Math.sin(clock.elapsedTime * (state === 'kritis' ? 4 : 2)) * 0.5;
@@ -165,27 +167,28 @@ function StatusRing({ state, selected, hovered, pulse }: { state: Pump['status']
     }
   });
   if (!alert && !selected && !hovered) return null;
-  const color = alert ? colors[state] : '#2765a3';
+  const color = alert ? colors[state] : dark ? '#60a5fa' : '#1d4ed8';
   return <mesh ref={ring} position={[0, 0.157, 0]} rotation={[-Math.PI / 2, 0, 0]}><ringGeometry args={[0.87, 0.95, 48]} /><meshStandardMaterial color={color} emissive={color} emissiveIntensity={0.35} toneMapped={false} /></mesh>;
 }
 
-function Machine({ pump, position, active, index, direction, onSelect, pulse }: { pump: Pump; position: [number, number]; active: boolean; index: number; direction: [number, number]; onSelect: (id: string) => void; pulse: boolean }) {
+function Machine({ pump, position, active, index, direction, onSelect, pulse, dark }: { pump: Pump; position: [number, number]; active: boolean; index: number; direction: [number, number]; onSelect: (id: string) => void; pulse: boolean; dark: boolean }) {
   const [hovered, setHovered] = useState(false);
   const { gl, size } = useThree();
   useEffect(() => () => { gl.domElement.style.cursor = ''; }, [gl]);
+  const padColor = zoneColor(pump.location, dark);
   return <group position={[position[0], 0, position[1]]} onClick={(event) => { event.stopPropagation(); onSelect(pump.id); }} onPointerOver={(event) => { event.stopPropagation(); setHovered(true); gl.domElement.style.cursor = 'pointer'; }} onPointerOut={() => { setHovered(false); gl.domElement.style.cursor = ''; }}>
-    <mesh position={[0, 0.09, 0]} receiveShadow><boxGeometry args={[2.45, 0.12, 2.05]} /><meshStandardMaterial color={zoneColor(pump.location)} /></mesh>
-    <mesh position={[0, 0.158, 0.92]}><boxGeometry args={[2.15, 0.015, 0.065]} /><meshStandardMaterial color={zoneColor(pump.location)} /></mesh>
+    <mesh position={[0, 0.09, 0]} receiveShadow><boxGeometry args={[2.45, 0.12, 2.05]} /><meshStandardMaterial color={padColor} /></mesh>
+    <mesh position={[0, 0.158, 0.92]}><boxGeometry args={[2.15, 0.015, 0.065]} /><meshStandardMaterial color={padColor} /></mesh>
     <group rotation={[0, index % 2 ? Math.PI / 2 : 0, 0]}><HydraulicUnit /></group>
     <StatusLight state={pump.status.state} pulse={pulse} />
-    <StatusRing state={pump.status.state} selected={active} hovered={hovered} pulse={pulse} />
-    {active && <mesh position={[0, 0.16, 0]} rotation={[-Math.PI / 2, 0, 0]}><ringGeometry args={[1.02, 1.055, 48]} /><meshBasicMaterial color="#2365a5" /></mesh>}
-    <mesh position={[1.02, 0.59, 0.80]}><cylinderGeometry args={[0.035, 0.035, 0.86, 8]} /><meshStandardMaterial color="#71858c" /></mesh>
+    <StatusRing state={pump.status.state} selected={active} hovered={hovered} pulse={pulse} dark={dark} />
+    {active && <mesh position={[0, 0.16, 0]} rotation={[-Math.PI / 2, 0, 0]}><ringGeometry args={[1.02, 1.055, 48]} /><meshBasicMaterial color={dark ? '#60a5fa' : '#1d4ed8'} /></mesh>}
+    <mesh position={[1.02, 0.59, 0.80]}><cylinderGeometry args={[0.035, 0.035, 0.86, 8]} /><meshStandardMaterial color={dark ? '#5a6870' : '#71858c'} /></mesh>
     <Html position={[direction[0] * 1.05, 0.18, direction[1] * 1.48]} center distanceFactor={size.width > 700 ? 0.025 : undefined} zIndexRange={[5, 0]}><button type="button" className="unit-chip" data-status={pump.status.state} aria-pressed={active} aria-label={`${pump.id} · ${stateLabels[pump.status.state] ?? pump.status.state}`} onClick={(event) => { event.stopPropagation(); onSelect(pump.id); }}><span className="unit-chip-symbol" aria-hidden="true">{pump.status.state === 'normal' ? '●' : pump.status.state === 'waspada' ? '▲' : pump.status.state === 'kritis' ? '✖' : '◆'}</span><span className="unit-chip-id">{pump.id}{pump.status.state !== 'normal' && <span className="unit-chip-status"> · {pump.status.state === 'sensor' ? 'Sensor' : pump.status.state === 'ml_error' ? 'ML error' : pump.status.state === 'tidak ada data' ? 'Tanpa data' : stateLabels[pump.status.state]}</span>}</span></button></Html>
   </group>;
 }
 
-export default function FacilityScene({ pumps, selected, focusSelected, onSelect, zoom, rotation, pan, setPan, reducedMotion }: { pumps: Pump[]; selected: string | null; focusSelected: boolean; onSelect: (id: string) => void; zoom: number; rotation: number; pan: [number, number]; setPan: Dispatch<SetStateAction<[number, number]>>; reducedMotion: boolean }) {
+export default function FacilityScene({ pumps, selected, focusSelected, onSelect, zoom, rotation, pan, setPan, reducedMotion, dark = false }: { pumps: Pump[]; selected: string | null; focusSelected: boolean; onSelect: (id: string) => void; zoom: number; rotation: number; pan: [number, number]; setPan: Dispatch<SetStateAction<[number, number]>>; reducedMotion: boolean; dark?: boolean }) {
   const columns = Math.max(2, Math.ceil(Math.sqrt(pumps.length)));
   const rows = Math.ceil(pumps.length / columns);
   const position = (index: number): [number, number] => {
@@ -212,29 +215,31 @@ export default function FacilityScene({ pumps, selected, focusSelected, onSelect
   const slabD = rows * 4.3 + 3.2;
   const padRects = pumps.map((_, index) => { const [x, z] = position(index); return { x: x + 0.2, z: z + 0.45, w: 3.3, d: 3.5 }; });
   const keepOut = [...padRects, { x: 0, z: 0, w: 0.8, d: slabD }, { x: 0, z: -slabD / 2 + 0.35, w: slabW, d: 0.7 }];
-  return <Canvas orthographic frameloop={animated ? 'always' : 'demand'} dpr={[1, 1.5]} shadows={{ type: PCFSoftShadowMap }} camera={{ position: [10, 12, 12], zoom: 50, near: 0.1, far: 100 }} gl={{ antialias: true, toneMapping: ACESFilmicToneMapping, toneMappingExposure: 1.15 }} onCreated={({ gl }) => { gl.shadowMap.autoUpdate = false; gl.shadowMap.needsUpdate = true; }}>
+  const wallColor = dark ? '#323a42' : '#b3c1c2';
+  const railColor = dark ? '#58646b' : '#889596';
+  return <Canvas orthographic frameloop={animated ? 'always' : 'demand'} dpr={[1, 1.5]} shadows={{ type: PCFSoftShadowMap }} camera={{ position: [10, 12, 12], zoom: 50, near: 0.1, far: 100 }} gl={{ antialias: true, toneMapping: ACESFilmicToneMapping, toneMappingExposure: dark ? 1.05 : 1.15 }} onCreated={({ gl }) => { gl.shadowMap.autoUpdate = false; gl.shadowMap.needsUpdate = true; }}>
     <Camera focus={focus} zoom={zoom} rotation={rotation} width={slabW} depth={slabD} reducedMotion={reducedMotion} />
     <PanControls enabled={zoom > 1} focus={baseFocus} width={slabW} depth={slabD} setPan={setPan} />
-    <RefreshShadows layout={`${layout}-${rotation}`} />
-    <hemisphereLight args={['#e4eef2', '#9aabae', 0.65]} />
-    <directionalLight position={[8, 12, 6]} intensity={1.7} castShadow shadow-mapSize-width={1024} shadow-mapSize-height={1024} shadow-camera-left={-slabW} shadow-camera-right={slabW} shadow-camera-top={slabD} shadow-camera-bottom={-slabD} shadow-bias={-0.0004} shadow-normalBias={0.02} />
-    <Environment resolution={128} frames={1}><Lightformer form="rect" intensity={2} position={[0, 6, 4]} scale={[10, 4, 1]} /><Lightformer form="rect" intensity={0.8} position={[-6, 3, -4]} scale={[8, 3, 1]} /></Environment>
-    <Apron size={Math.hypot(slabW, slabD) * 3} />
-    <mesh position={[0, -0.18, 0]} receiveShadow><boxGeometry args={[slabW, 0.3, slabD]} /><meshStandardMaterial color="#aabec2" /></mesh>
-    <mesh position={[0, 0, 0]} receiveShadow><boxGeometry args={[slabW - 0.2, 0.08, slabD - 0.2]} /><meshStandardMaterial color="#e6eeec" /></mesh>
-    <FloorMarkings width={slabW} depth={slabD} />
-    {[-0.08, 0.08].map((x) => <mesh key={x} position={[x, 0.05, 0]}><boxGeometry args={[0.06, 0.02, slabD - 0.3]} /><meshStandardMaterial color="#b5a283" /></mesh>)}
-    <mesh position={[0, 0.55, -direction[1] * (slabD / 2 - 0.1)]} receiveShadow><boxGeometry args={[slabW, 1.1, 0.16]} /><meshStandardMaterial color="#b3c1c2" /></mesh>
-    <mesh position={[-direction[0] * (slabW / 2 - 0.1), 0.55, 0]} receiveShadow><boxGeometry args={[0.16, 1.1, slabD]} /><meshStandardMaterial color="#b3c1c2" /></mesh>
-    {[-0.32, 0, 0.32].map((part) => <mesh key={part} position={[-direction[0] * (slabW / 2 - 0.2), 0.58, part * slabD]}><boxGeometry args={[0.16, 1.16, 0.12]} /><meshStandardMaterial color="#839493" metalness={0.2} /></mesh>)}
+    <RefreshShadows layout={`${layout}-${rotation}-${dark ? 'd' : 'l'}`} />
+    <hemisphereLight args={dark ? ['#93a8b8', '#22282e', 0.55] : ['#e4eef2', '#9aabae', 0.65]} />
+    <directionalLight position={[8, 12, 6]} intensity={dark ? 1.35 : 1.7} castShadow shadow-mapSize-width={1024} shadow-mapSize-height={1024} shadow-camera-left={-slabW} shadow-camera-right={slabW} shadow-camera-top={slabD} shadow-camera-bottom={-slabD} shadow-bias={-0.0004} shadow-normalBias={0.02} />
+    <Environment resolution={128} frames={1}><Lightformer form="rect" intensity={dark ? 1.4 : 2} position={[0, 6, 4]} scale={[10, 4, 1]} /><Lightformer form="rect" intensity={0.8} position={[-6, 3, -4]} scale={[8, 3, 1]} /></Environment>
+    <Apron size={Math.hypot(slabW, slabD) * 3} dark={dark} />
+    <mesh position={[0, -0.18, 0]} receiveShadow><boxGeometry args={[slabW, 0.3, slabD]} /><meshStandardMaterial color={dark ? '#232b31' : '#aabec2'} /></mesh>
+    <mesh position={[0, 0, 0]} receiveShadow><boxGeometry args={[slabW - 0.2, 0.08, slabD - 0.2]} /><meshStandardMaterial color={dark ? '#2b333a' : '#e6eeec'} /></mesh>
+    <FloorMarkings width={slabW} depth={slabD} dark={dark} />
+    {[-0.08, 0.08].map((x) => <mesh key={x} position={[x, 0.05, 0]}><boxGeometry args={[0.06, 0.02, slabD - 0.3]} /><meshStandardMaterial color={dark ? '#8a795f' : '#b5a283'} /></mesh>)}
+    <mesh position={[0, 0.55, -direction[1] * (slabD / 2 - 0.1)]} receiveShadow><boxGeometry args={[slabW, 1.1, 0.16]} /><meshStandardMaterial color={wallColor} /></mesh>
+    <mesh position={[-direction[0] * (slabW / 2 - 0.1), 0.55, 0]} receiveShadow><boxGeometry args={[0.16, 1.1, slabD]} /><meshStandardMaterial color={wallColor} /></mesh>
+    {[-0.32, 0, 0.32].map((part) => <mesh key={part} position={[-direction[0] * (slabW / 2 - 0.2), 0.58, part * slabD]}><boxGeometry args={[0.16, 1.16, 0.12]} /><meshStandardMaterial color={dark ? '#434d55' : '#839493'} metalness={0.2} /></mesh>)}
     <group position={[0, 0.04, -direction[1] * (slabD / 2 - 0.4)]}><PipeRack length={slabW - 1} /></group>
-    {Array.from({ length: columns }, (_, index) => <mesh key={index} position={[(index - (columns - 1) / 2) * 3.6 + 1.5, 0.055, 0]} receiveShadow><boxGeometry args={[0.12, 0.03, slabD - 1]} /><meshStandardMaterial color="#889596" metalness={0.4} /></mesh>)}
-    {pumps.map((pump, index) => { const [x, z] = position(index); return <group key={pump.id} position={[x + 1.35, 0, z]}><mesh position={[0, 0.055, 0]}><boxGeometry args={[0.42, 0.03, 0.12]} /><meshStandardMaterial color="#889596" metalness={0.4} /></mesh><mesh position={[-0.18, 0.2, 0]}><boxGeometry args={[0.09, 0.3, 0.09]} /><meshStandardMaterial color="#889596" metalness={0.4} /></mesh></group>; })}
+    {Array.from({ length: columns }, (_, index) => <mesh key={index} position={[(index - (columns - 1) / 2) * 3.6 + 1.5, 0.055, 0]} receiveShadow><boxGeometry args={[0.12, 0.03, slabD - 1]} /><meshStandardMaterial color={railColor} metalness={0.4} /></mesh>)}
+    {pumps.map((pump, index) => { const [x, z] = position(index); return <group key={pump.id} position={[x + 1.35, 0, z]}><mesh position={[0, 0.055, 0]}><boxGeometry args={[0.42, 0.03, 0.12]} /><meshStandardMaterial color={railColor} metalness={0.4} /></mesh><mesh position={[-0.18, 0.2, 0]}><boxGeometry args={[0.09, 0.3, 0.09]} /><meshStandardMaterial color={railColor} metalness={0.4} /></mesh></group>; })}
     <FactoryProps width={slabW} depth={slabD} keepOut={keepOut} direction={direction} />
-    <ContactShadows key={`${layout}-${rotation}`} position={[0, 0.16, 0]} scale={[slabW, slabD]} opacity={0.3} blur={2.5} far={4} resolution={512} frames={1} />
+    <ContactShadows key={`${layout}-${rotation}-${dark ? 'd' : 'l'}`} position={[0, 0.16, 0]} scale={[slabW, slabD]} opacity={dark ? 0.45 : 0.3} blur={2.5} far={4} resolution={512} frames={1} />
     {pumps.map((pump, index) => {
       const [x, z] = position(index);
-      return <Machine key={pump.id} pump={pump} position={[x, z]} active={pump.id === selected} index={index} direction={direction} onSelect={onSelect} pulse={animated} />;
+      return <Machine key={pump.id} pump={pump} position={[x, z]} active={pump.id === selected} index={index} direction={direction} onSelect={onSelect} pulse={animated} dark={dark} />;
     })}
   </Canvas>;
 }

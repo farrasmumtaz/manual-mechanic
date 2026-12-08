@@ -34,7 +34,14 @@ export function CaseDetail({ id, role, labels, flash, onChanged, overview, updat
   const [decision, setDecision] = useState<'approve' | 'reject' | null>(null);
   const decisionRef = useRef<HTMLDivElement>(null);
   useEffect(() => { if (decision) decisionRef.current?.focus(); }, [decision]);
-  useUnsavedChanges(!!text || !!note || busy);
+  const canClarify = c?.status === 'menunggu_klarifikasi' && !!c.question;
+  const canDecide = c?.status === 'menunggu_persetujuan' && !!c.plan;
+  useEffect(() => {
+    if (c && !canClarify) setText('');
+    if (c && !canDecide) { setNote(''); setDecision(null); }
+  }, [c?.status, canClarify, canDecide]);
+  const hasDraft = (canClarify && !!text) || (canDecide && !!note);
+  useUnsavedChanges(hasDraft || busy);
 
   if (!c) return <div className="card card-b"><RequestState {...detail} retry={detail.refresh} /></div>;
 
@@ -48,27 +55,27 @@ export function CaseDetail({ id, role, labels, flash, onChanged, overview, updat
   const current = overview?.pumps.find((pump) => pump.id === c.pump_id);
   const evidence = (c.trace ?? []).filter((item) => item.title === 'Perbandingan dengan kondisi sehat' || item.tool === 'check_sensor_validity' || item.tool === 'get_sensor_data').filter((item) => item.detail || item.result).slice(0, 3);
   const preview = context.data?.preview;
-  const hypotheses = probs.length > 0 && <section aria-label="Hipotesis diagnosis"><b>Perbandingan hipotesis</b><div className="comp">{probs.map(([k, v]) => <div className="comp-row" key={k}><div className="top"><span>{labels[k] ?? k}</span><span className="num">{pct(v)}</span></div><div className="bar"><i className="acc" style={{ width: `${Math.max(2, v * 100)}%` }} /></div></div>)}</div><p className="sub">Angka keyakinan belum dikalibrasi pada mesin nyata. Perbedaan kecil perlu diperiksa dengan bukti lapangan.</p></section>;
-  const relatedInfo = c.pump_id && <section className="case-related"><h4>Kasus terkait dan work order</h4>{context.error ? <p role="alert">Data terkait tidak tersedia. <button className="btn sm" onClick={() => void context.refresh()}>Coba lagi</button></p> : !context.data ? <p>Memuat data terkait…</p> : <>{context.data.orders.length ? <ul>{context.data.orders.map((order) => <li key={order.id}><b>{order.id}</b> · {order.title} · {WO_LABEL[order.status] ?? order.status} · {order.technician ?? 'belum ada teknisi'}{order.scheduled_at ? ` · ${order.scheduled_at}` : ''}</li>)}</ul> : <p>Tidak ada work order aktif yang ditemukan.</p>}{context.data.related.length ? <ul>{context.data.related.map((related) => <li key={related.id}>{onSelectCase ? <button className="link-button" onClick={() => onSelectCase(related.id)}>{related.id}</button> : related.id} · {labels[related.fault ?? ''] ?? related.fault ?? 'diagnosis belum tersedia'} · {CASE[related.status]?.[1] ?? related.status} · {caseAge(related.created_at)}</li>)}</ul> : <p>Tidak ada kasus terkait yang ditemukan.</p>}{context.data.recent_closed.length > 0 && <details><summary>Pekerjaan selesai atau dibatalkan ({context.data.recent_closed.length})</summary><ul>{context.data.recent_closed.map((order) => <li key={order.id}><b>{order.id}</b> · {order.title} · {WO_LABEL[order.status] ?? order.status} · {order.technician ?? 'teknisi tidak tersedia'}</li>)}</ul></details>}<p className="sub">Maksimal 10 kasus, 50 work order aktif, dan 10 pekerjaan selesai/dibatalkan terbaru untuk unit ini.</p></>}</section>;
+  const hypotheses = probs.length > 0 && <section aria-label="Hipotesis diagnosis"><b>Perbandingan hipotesis</b><div className="comp">{probs.map(([k, v]) => <div className="comp-row" key={k}><div className="top"><span>{labels[k] ?? k}</span><span className="num">{pct(v)}</span></div><div className="bar"><i className="acc" style={{ transform: `scaleX(${Math.max(0.02, Math.min(1, v))})` }} /></div></div>)}</div><p className="sub">Angka keyakinan belum dikalibrasi pada mesin nyata. Perbedaan kecil perlu diperiksa dengan bukti lapangan.</p></section>;
+  const relatedInfo = c.pump_id && <section className="case-related"><h4>Kasus terkait dan work order</h4>{context.error ? <p role="alert">Data terkait tidak tersedia. <button className="btn sm" onClick={() => void context.refresh()}>Coba lagi</button></p> : !context.data ? <p>Memuat data terkait…</p> : <>{context.data.orders.length ? <ul>{context.data.orders.map((order) => <li key={order.id}><span className="plate">{order.id}</span> · {order.title} · {WO_LABEL[order.status] ?? order.status} · {order.technician ?? 'belum ada teknisi'}{order.scheduled_at ? ` · ${order.scheduled_at}` : ''}</li>)}</ul> : <p>Tidak ada work order aktif yang ditemukan.</p>}{context.data.related.length ? <ul>{context.data.related.map((related) => <li key={related.id}>{onSelectCase ? <button className="link-button" onClick={() => onSelectCase(related.id)}><span className="plate">{related.id}</span></button> : <span className="plate">{related.id}</span>} · {labels[related.fault ?? ''] ?? related.fault ?? 'diagnosis belum tersedia'} · {CASE[related.status]?.[1] ?? related.status} · {caseAge(related.created_at)}</li>)}</ul> : <p>Tidak ada kasus terkait yang ditemukan.</p>}{context.data.recent_closed.length > 0 && <details><summary>Pekerjaan selesai atau dibatalkan ({context.data.recent_closed.length})</summary><ul>{context.data.recent_closed.map((order) => <li key={order.id}><span className="plate">{order.id}</span> · {order.title} · {WO_LABEL[order.status] ?? order.status} · {order.technician ?? 'teknisi tidak tersedia'}</li>)}</ul></details>}<p className="sub">Maksimal 10 kasus, 50 work order aktif, dan 10 pekerjaan selesai/dibatalkan terbaru untuk unit ini.</p></>}</section>;
 
   return (
     <div className="grid">
       <RequestState {...detail} retry={detail.refresh} showUpdated={false} />
       {actionError && c.status !== 'menunggu_persetujuan' && <div className="notice bad" role="alert">{actionError}</div>}
-      {(text || note) && <div className="notice warn" role="status">Ada jawaban atau catatan yang belum dikirim.</div>}
+      {hasDraft && <div className="notice warn" role="status">Ada jawaban atau catatan yang belum dikirim.</div>}
       <div className="card">
         <div className="card-h">
-          <div className="row wrap"><h3>{c.id}</h3><span className="sub">{c.pump_id ?? 'Tanpa unit'} · {fmtTime(c.created_at)} · {caseAge(c.created_at)}</span></div>
-          <div className="row wrap"><CaseBadge status={c.status} /><RiskBadge risk={c.risk} />{c.mode === 'llm' && <span className="sub">mode LLM</span>}</div>
+          <div className="row wrap"><h3><span className="plate">{c.id}</span></h3><span className="sub">{c.pump_id ? <span className="plate">{c.pump_id}</span> : 'Tanpa unit'} · <span className="mono">{fmtTime(c.created_at)}</span> · {caseAge(c.created_at)}</span></div>
+          <div className="row wrap"><CaseBadge status={c.status} /><RiskBadge risk={c.risk} />{c.mode === 'llm' && <span className="sub mono">mode LLM</span>}</div>
         </div>
         <div className="card-b grid">
           {c.summary && c.status !== 'menunggu_persetujuan' && <div className="callout markdown"><Markdown skipHtml components={{ a: ({ children, href }) => <a href={href} target="_blank" rel="noopener noreferrer">{children}</a> }}>{c.summary}</Markdown></div>}
-          {c.pump_id && <div className="case-current"><b>Status unit terakhir:</b> {current ? <StateBadge state={current.status.state} /> : 'Belum tersedia'}{updated != null && <span className="sub"> · data diterima {new Date(updated).toLocaleTimeString('id-ID')}</span>}{onOpenUnit && <button className="btn sm" onClick={() => onOpenUnit(c.pump_id!)}>Lihat detail unit</button>}</div>}
+          {c.pump_id && <div className="case-current"><b>Status unit terakhir:</b> {current ? <StateBadge state={current.status.state} /> : 'Belum tersedia'}{updated != null && <span className="sub"> · data diterima <span className="mono">{new Date(updated).toLocaleTimeString('id-ID')}</span></span>}{onOpenUnit && <button className="btn sm" onClick={() => onOpenUnit(c.pump_id!)}>Lihat detail unit</button>}</div>}
 
           {c.status === 'menunggu_klarifikasi' && c.question && (
             <div className="callout warn">
               <b>Agent bertanya</b>
-              <div style={{ margin: '6px 0 10px' }}>{c.question}</div>
+              <div style={{ margin: '8px 0 12px' }}>{c.question}</div>
               <label className="field">Jawaban dari pengamatan lapangan<textarea className="textarea" placeholder="Tulis jawaban dari pengamatan di lapangan" value={text} onChange={(e) => setText(e.target.value)} /></label>
               <div className="row" style={{ marginTop: 8 }}>
                 <button className="btn primary" disabled={busy || !text.trim()} onClick={() => act(() => api.answer(c.id, text), 'Jawaban diterima, agent menimbang ulang').then((ok) => { if (ok) setText(''); })}>{busy ? 'Mengirim…' : 'Kirim jawaban'}</button>
@@ -80,8 +87,8 @@ export function CaseDetail({ id, role, labels, flash, onChanged, overview, updat
             <div className="callout warn">
               <b>Menunggu keputusan supervisor</b>
               <p className="sub">Kasus dibuat {caseAge(c.created_at)} ({fmtTime(c.created_at)}). Kondisi sensor saat ini dapat berubah; periksa unit sebelum mengambil keputusan.</p>
-              <dl className="kv" style={{ margin: '8px 0 10px' }}>
-                <dt>Diagnosis</dt><dd>{labels[c.plan.fault] ?? c.plan.fault} ({pct(c.plan.confidence)})</dd>
+              <dl className="kv" style={{ margin: '8px 0 12px' }}>
+                <dt>Diagnosis</dt><dd>{labels[c.plan.fault] ?? c.plan.fault} (<span className="num">{pct(c.plan.confidence)}</span>)</dd>
                 <dt>Risiko</dt><dd>{c.plan.risk}</dd>
                 <dt>Dasar</dt><dd>{c.plan.citation}</dd>
                 {c.plan.advice && <><dt>Saran tindakan</dt><dd>{c.plan.advice}</dd></>}
@@ -113,12 +120,12 @@ export function CaseDetail({ id, role, labels, flash, onChanged, overview, updat
       </div>
 
       <div className="card">
-        <div className="card-h"><h3>Jejak penalaran dan tindakan</h3><span className="sub">{c.trace?.length ?? 0} langkah</span></div>
+        <div className="card-h"><h3>Jejak penalaran dan tindakan</h3><span className="sub num">{c.trace?.length ?? 0} langkah</span></div>
         <div className="card-b">
           <ol className="timeline">
             {(c.trace ?? []).map((t) => (
               <li key={t.n}>
-                <span className={`dot ${t.kind}`}>{t.n}</span>
+                <span className={`dot ${t.kind}`}>{String(t.n).padStart(2, '0')}</span>
                 <div>
                   <div className="step-t"><span className="tag">{KIND[t.kind] ?? t.kind}</span>{t.title}</div>
                   {t.detail && <div className="step-d">{t.detail}</div>}
@@ -165,7 +172,7 @@ export default function Cases({ role, labels, flash, selected, onSelect, onClear
           {result.data && list.length === 0 && <Empty>{query || status ? 'Tidak ada kasus yang cocok dengan filter.' : 'Belum ada kasus pada halaman ini.'}</Empty>}
           {list.map((c) => (
             <button key={c.id} className={`list-item ${c.id === selected ? 'sel' : ''}`} aria-pressed={c.id === selected} onClick={() => onSelect(c.id)}>
-              <div className="l1"><span className="id">{c.id} · {c.pump_id ?? 'Tanpa unit'}</span><CaseBadge status={c.status} /></div>
+              <div className="l1"><span className="id"><span className="plate">{c.id}</span> · {c.pump_id ?? 'Tanpa unit'}</span><CaseBadge status={c.status} /></div>
               <div className="l2">{labels[c.fault ?? ''] ?? c.fault ?? (c.pump_id ? 'Diagnosis belum tersedia' : 'Arsip percakapan')} · {caseAge(c.created_at)}</div>
             </button>
           ))}

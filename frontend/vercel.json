@@ -15,6 +15,7 @@
     { "source": "/api/:path*", "destination": "https://manualmechanic-api.vercel.app/api/:path*" },
     { "source": "/profile", "destination": "/index.html" },
     { "source": "/tasks", "destination": "/index.html" },
+    { "source": "/team", "destination": "/index.html" },
     { "source": "/3d", "destination": "/index.html" },
     { "source": "/3d/:id", "destination": "/index.html" },
     { "source": "/units/:id", "destination": "/index.html" },

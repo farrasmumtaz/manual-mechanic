@@ -7,7 +7,7 @@ import { now } from '../domain';
 import { RagService } from '../rag/rag.service';
 import { SimService } from '../sim/sim.service';
 import { ToolsService } from '../tools/tools.service';
-import { PumpStatus, StatusStore } from './status.store';
+import { classifyStatusState, PumpStatus, StatusStore } from './status.store';
 
 /** Monitor: tiap siklus bangkitkan data, hitung status tiap unit, picu agent otomatis bila perlu. */
 @Injectable()
@@ -47,10 +47,7 @@ export class MonitorService implements OnApplicationBootstrap, OnModuleDestroy {
     if (!valid.valid) return { state: 'sensor', label: 'sensor', confidence: 0, suspect: valid.suspect_sensors, latest };
     const an: any = await this.tools.analyze(pumpId);
     if (an.error) return { state: 'ml_error', error: an.error, latest };
-    let state: PumpStatus['state'];
-    if (an.flags.length) state = 'kritis';
-    else if ((an.label !== 'normal' && an.confidence >= 0.6) || (an.is_anomaly && an.anomaly_score > an.threshold * 1.5)) state = 'waspada';
-    else state = 'normal';
+    const state = classifyStatusState(an);
     return {
       state, label: an.label, confidence: an.confidence, anomaly_score: an.anomaly_score, threshold: an.threshold,
       is_anomaly: an.is_anomaly, probs: an.probs, flags: an.flags, components: an.components, latest,
@@ -89,7 +86,8 @@ export class MonitorService implements OnApplicationBootstrap, OnModuleDestroy {
         if ((await this.hasOpenWork(pid)) || (await this.cases.openFor(pid))) continue;
         const last = await this.db.one('SELECT created_at FROM cases WHERE pump_id=$1 ORDER BY created_at DESC', [pid]);
         if (last && t - Number(last.created_at) < 30) continue;
-        await this.agent.diagnose(pid, '', 'auto');
+        try { await this.agent.diagnose(pid, '', 'auto'); }
+        catch (error: unknown) { this.log.error(`Diagnosis otomatis gagal untuk ${pid}: ${error instanceof Error ? error.message : String(error)}`); }
       }
     } finally {
       this.busy = false;
