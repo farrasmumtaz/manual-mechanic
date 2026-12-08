@@ -27,6 +27,9 @@ model Pump {
   cases MaintenanceCase[]
   orders WorkOrder[]
   history CaseHistory[]
+  components AssetComponent[]
+  verifications TechnicalVerification[]
+  purchaseOrders PurchaseOrder[]
   @@map("pumps")
 }
 
@@ -46,7 +49,16 @@ model Inventory {
   stock Int?
   location String?
   min_stock Int?
+  part_number String?
+  unit String @default("pcs")
+  spec_summary String?
   movements StockMovement[]
+  compatibilities ComponentPartCompatibility[]
+  supplierOffers SupplierOffer[]
+  reservations InventoryReservation[]
+  poLines PurchaseOrderLine[]
+  goodsReceiptLines GoodsReceiptLine[]
+  verifications TechnicalVerification[]
   @@map("inventory")
 }
 
@@ -80,6 +92,8 @@ model Technician {
 model MaintenanceCase {
   id String @id
   pump_id String?
+  component_id String?
+  demo_session_id String?
   status String?
   fault String?
   confidence Float?
@@ -93,9 +107,13 @@ model MaintenanceCase {
   pump Pump? @relation(fields: [pump_id], references: [id], onDelete: Restrict)
   orders WorkOrder[]
   logs AgentLog[]
+  verifications TechnicalVerification[]
+  purchaseOrders PurchaseOrder[]
+  reservations InventoryReservation[]
   @@index([pump_id, created_at(sort: Desc)], map: "idx_cases_pump")
   @@index([created_at(sort: Desc), id(sort: Desc)], map: "idx_cases_page")
   @@index([status, created_at(sort: Desc), id(sort: Desc)], map: "idx_cases_status_page")
+  @@index([demo_session_id])
   @@map("cases")
 }
 
@@ -103,6 +121,8 @@ model WorkOrder {
   id String @id
   pump_id String?
   case_id String?
+  component_id String?
+  demo_session_id String?
   title String?
   description String?
   priority String?
@@ -110,6 +130,7 @@ model WorkOrder {
   technician_id String?
   scheduled_at String?
   part String?
+  part_consumed_qty Int @default(0)
   created_at Float?
   closed_at Float?
   pump Pump? @relation(fields: [pump_id], references: [id], onDelete: Restrict)
@@ -117,9 +138,12 @@ model WorkOrder {
   technician Technician? @relation(fields: [technician_id], references: [id], onDelete: Restrict)
   purchases PurchaseRequest[]
   history CaseHistory?
+  purchaseOrders PurchaseOrder[]
+  reservations InventoryReservation[]
   @@index([pump_id, status])
   @@index([case_id])
   @@index([technician_id])
+  @@index([demo_session_id])
   @@index([created_at(sort: Desc), id(sort: Desc)], map: "idx_orders_page")
   @@index([status, created_at(sort: Desc), id(sort: Desc)], map: "idx_orders_status_page")
   @@map("work_orders")
@@ -161,9 +185,16 @@ model CaseHistory {
   action String?
   duration_min Float?
   work_order_id String? @unique
+  verified Boolean @default(true)
+  part_used String?
+  post_check_result String?
+  verified_by String?
+  verified_at DateTime?
+  demo_session_id String?
   pump Pump? @relation(fields: [pump_id], references: [id], onDelete: Restrict)
   workOrder WorkOrder? @relation(fields: [work_order_id], references: [id], onDelete: Restrict)
   @@index([pump_id, ts(sort: Desc)])
+  @@index([verified, demo_session_id])
   @@map("case_history")
 }
 
@@ -223,4 +254,293 @@ model ConsumedRefreshToken {
   @@index([sessionId])
   @@index([expiresAt])
   @@map("consumed_refresh_tokens")
+}
+
+// ============================================================
+// ManualMechanic v2 — Components, Compatibility & Procurement
+// ============================================================
+
+model AssetComponent {
+  id String @id
+  pump_id String
+  component_key String
+  name String
+  installed_part_number String
+  spec_summary String?
+  status_override String?
+  status_source String @default("model")
+  last_inspected_at DateTime?
+  demo_session_id String?
+  pump Pump @relation(fields: [pump_id], references: [id], onDelete: Restrict)
+  verifications TechnicalVerification[]
+  purchaseOrders PurchaseOrder[]
+  @@unique([pump_id, component_key])
+  @@index([pump_id])
+  @@map("asset_components")
+}
+
+model ComponentPartCompatibility {
+  id String @id
+  pump_model String
+  component_key String
+  installed_part_number String
+  spare_part_id String
+  part_number String
+  compatibility_spec Json
+  verification_status String @default("verified")
+  source String
+  approved Boolean @default(true)
+  sparePart Inventory @relation(fields: [spare_part_id], references: [part_id], onDelete: Restrict)
+  @@unique([pump_model, component_key, spare_part_id])
+  @@index([pump_model, component_key])
+  @@index([spare_part_id])
+  @@map("component_part_compatibilities")
+}
+
+model Supplier {
+  id String @id
+  code String @unique
+  name String
+  city String
+  currency String @default("IDR")
+  is_demo Boolean @default(true)
+  active Boolean @default(true)
+  contact_label String
+  offers SupplierOffer[]
+  purchaseOrders PurchaseOrder[]
+  @@map("suppliers")
+}
+
+model SupplierOffer {
+  id String @id
+  supplier_id String
+  spare_part_id String
+  part_number String
+  spec_match Json
+  unit_price_idr BigInt
+  shipping_cost_idr BigInt
+  tax_rate_bps Int @default(0)
+  currency String @default("IDR")
+  available_qty Int
+  lead_time_days Int
+  warranty_months Int?
+  is_demo Boolean @default(true)
+  updated_at DateTime
+  valid_until DateTime
+  supplier Supplier @relation(fields: [supplier_id], references: [id], onDelete: Restrict)
+  sparePart Inventory @relation(fields: [spare_part_id], references: [part_id], onDelete: Restrict)
+  poLines PurchaseOrderLine[]
+  @@index([spare_part_id, valid_until])
+  @@index([supplier_id])
+  @@map("supplier_offers")
+}
+
+model TechnicalVerification {
+  id String @id
+  case_id String?
+  pump_id String
+  component_id String
+  demo_session_id String?
+  status String
+  severity_override String?
+  findings String
+  confirmed_spare_part_id String?
+  confirmed_part_number String?
+  required_qty Int @default(1)
+  uncertainty_reason String?
+  verified_by String
+  verified_role String
+  created_at DateTime @default(now())
+  updated_at DateTime @updatedAt
+  case MaintenanceCase? @relation(fields: [case_id], references: [id], onDelete: Restrict)
+  pump Pump @relation(fields: [pump_id], references: [id], onDelete: Restrict)
+  component AssetComponent @relation(fields: [component_id], references: [id], onDelete: Restrict)
+  confirmedPart Inventory? @relation(fields: [confirmed_spare_part_id], references: [part_id], onDelete: Restrict)
+  purchaseOrders PurchaseOrder[]
+  @@index([case_id])
+  @@index([component_id])
+  @@index([demo_session_id])
+  @@map("technical_verifications")
+}
+
+model InventoryReservation {
+  id String @id
+  part_id String
+  case_id String?
+  work_order_id String?
+  demo_session_id String?
+  qty Int
+  status String @default("active")
+  actor String
+  created_at DateTime @default(now())
+  released_at DateTime?
+  part Inventory @relation(fields: [part_id], references: [part_id], onDelete: Restrict)
+  case MaintenanceCase? @relation(fields: [case_id], references: [id], onDelete: Restrict)
+  workOrder WorkOrder? @relation(fields: [work_order_id], references: [id], onDelete: Restrict)
+  @@index([part_id, status])
+  @@index([demo_session_id])
+  @@map("inventory_reservations")
+}
+
+model PurchaseOrder {
+  id String @id
+  po_number String @unique
+  case_id String?
+  work_order_id String?
+  pump_id String
+  component_id String?
+  verification_id String?
+  supplier_id String
+  demo_session_id String?
+  status String
+  version Int @default(1)
+  snapshot_hash String
+  currency String @default("IDR")
+  subtotal_idr BigInt
+  shipping_idr BigInt
+  tax_idr BigInt
+  total_idr BigInt
+  estimated_delivery_days Int
+  offer_source String
+  recommendation_reason String
+  is_demo Boolean @default(true)
+  idempotency_key String? @unique
+  dispatch_idempotency_key String? @unique
+  approved_by String?
+  approved_at DateTime?
+  approved_version Int?
+  approved_snapshot_hash String?
+  dispatched_at DateTime?
+  dispatch_status String @default("not_sent")
+  created_by String
+  created_at DateTime @default(now())
+  updated_at DateTime @updatedAt
+  case MaintenanceCase? @relation(fields: [case_id], references: [id], onDelete: Restrict)
+  workOrder WorkOrder? @relation(fields: [work_order_id], references: [id], onDelete: Restrict)
+  pump Pump @relation(fields: [pump_id], references: [id], onDelete: Restrict)
+  component AssetComponent? @relation(fields: [component_id], references: [id], onDelete: Restrict)
+  verification TechnicalVerification? @relation(fields: [verification_id], references: [id], onDelete: Restrict)
+  supplier Supplier @relation(fields: [supplier_id], references: [id], onDelete: Restrict)
+  lines PurchaseOrderLine[]
+  approvals PoApproval[]
+  receipts GoodsReceipt[]
+  @@index([case_id])
+  @@index([status, created_at(sort: Desc)])
+  @@index([demo_session_id])
+  @@map("purchase_orders")
+}
+
+model PurchaseOrderLine {
+  id String @id
+  purchase_order_id String
+  offer_id String
+  spare_part_id String
+  part_number String
+  part_name String
+  qty Int
+  unit_price_idr BigInt
+  line_total_idr BigInt
+  offer_valid_until DateTime
+  offer_updated_at DateTime
+  purchaseOrder PurchaseOrder @relation(fields: [purchase_order_id], references: [id], onDelete: Cascade)
+  offer SupplierOffer @relation(fields: [offer_id], references: [id], onDelete: Restrict)
+  sparePart Inventory @relation(fields: [spare_part_id], references: [part_id], onDelete: Restrict)
+  receiptLines GoodsReceiptLine[]
+  @@index([purchase_order_id])
+  @@index([spare_part_id])
+  @@map("purchase_order_lines")
+}
+
+model PoApproval {
+  id String @id
+  purchase_order_id String
+  version Int
+  snapshot_hash String
+  decision String
+  actor String
+  actor_role String
+  note String?
+  created_at DateTime @default(now())
+  purchaseOrder PurchaseOrder @relation(fields: [purchase_order_id], references: [id], onDelete: Cascade)
+  @@index([purchase_order_id, created_at(sort: Desc)])
+  @@map("po_approvals")
+}
+
+model GoodsReceipt {
+  id String @id
+  purchase_order_id String
+  demo_session_id String?
+  idempotency_key String @unique
+  received_by String
+  notes String?
+  received_at DateTime @default(now())
+  purchaseOrder PurchaseOrder @relation(fields: [purchase_order_id], references: [id], onDelete: Restrict)
+  lines GoodsReceiptLine[]
+  @@index([purchase_order_id])
+  @@index([demo_session_id])
+  @@map("goods_receipts")
+}
+
+model GoodsReceiptLine {
+  id String @id
+  goods_receipt_id String
+  po_line_id String
+  spare_part_id String
+  qty_received Int
+  goodsReceipt GoodsReceipt @relation(fields: [goods_receipt_id], references: [id], onDelete: Cascade)
+  poLine PurchaseOrderLine @relation(fields: [po_line_id], references: [id], onDelete: Restrict)
+  sparePart Inventory @relation(fields: [spare_part_id], references: [part_id], onDelete: Restrict)
+  @@index([po_line_id])
+  @@map("goods_receipt_lines")
+}
+
+model NotificationDelivery {
+  id String @id
+  entity_type String
+  entity_id String
+  demo_session_id String?
+  channel String @default("telegram")
+  destination_label String
+  payload_summary String
+  status String
+  attempts Int @default(0)
+  last_error String?
+  idempotency_key String @unique
+  created_at DateTime @default(now())
+  sent_at DateTime?
+  @@index([entity_type, entity_id])
+  @@index([demo_session_id])
+  @@map("notification_deliveries")
+}
+
+model AuditEvent {
+  id BigInt @id @default(autoincrement())
+  actor String
+  actor_role String
+  action String
+  entity_type String
+  entity_id String
+  demo_session_id String?
+  version Int?
+  changes Json?
+  outcome String
+  reason String?
+  created_at DateTime @default(now())
+  @@index([entity_type, entity_id, created_at(sort: Desc)])
+  @@index([demo_session_id, created_at(sort: Desc)])
+  @@map("audit_events")
+}
+
+model DemoSession {
+  id String @id
+  token_hash String @unique
+  scenario String
+  active_role String @default("teknisi")
+  reset_count Int @default(0)
+  call_count Int @default(0)
+  expires_at DateTime
+  created_at DateTime @default(now())
+  last_active_at DateTime @default(now())
+  @@index([expires_at])
+  @@map("demo_sessions")
 }

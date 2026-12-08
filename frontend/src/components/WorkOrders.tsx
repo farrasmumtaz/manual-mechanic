@@ -36,6 +36,9 @@ export default function WorkOrders({ role = 'teknisi', mine = false, flash, onCh
   const [assignment, setAssignment] = useState<string | null>(null);
   const [cause, setCause] = useState('');
   const [action, setAction] = useState('');
+  const [partUsed, setPartUsed] = useState('');
+  const [postCheck, setPostCheck] = useState('');
+  const [verifyForRag, setVerifyForRag] = useState(false);
 
   const [busy, setBusy] = useState(false);
   const saving = useRef(false);
@@ -55,9 +58,12 @@ export default function WorkOrders({ role = 'teknisi', mine = false, flash, onCh
     if (!cause.trim() || !action.trim()) { setError('Akar masalah dan tindakan wajib diisi.'); return; }
     saving.current = true; setBusy(true); setError('');
     try {
-      await api.complete(id, cause.trim(), action.trim());
-      flash(`${id} selesai. Riwayat disimpan dan indeks pengetahuan agent diperbarui`);
-      setOpen(null); setCause(''); setAction(''); await result.refresh(); onChanged();
+      const v2Fields = partUsed.trim() || postCheck.trim() || verifyForRag
+        ? { part_used: partUsed.trim() || undefined, post_check_result: postCheck.trim() || undefined, verified_for_rag: verifyForRag }
+        : undefined;
+      await api.complete(id, cause.trim(), action.trim(), v2Fields);
+      flash(verifyForRag ? `${id} selesai. Catatan terverifikasi dimasukkan ke pencarian RAG (bukan melatih ulang model ML).` : `${id} selesai. Riwayat disimpan dan menunggu verifikasi sebelum masuk ke RAG.`);
+      setOpen(null); setCause(''); setAction(''); setPartUsed(''); setPostCheck(''); setVerifyForRag(false); await result.refresh(); onChanged();
     } catch (e: unknown) { setError(errorMessage(e)); }
     finally { saving.current = false; setBusy(false); }
   };
@@ -89,7 +95,7 @@ export default function WorkOrders({ role = 'teknisi', mine = false, flash, onCh
                     <td data-label="Prioritas"><PriorityBadge priority={w.priority} /></td>
                     <td data-label="Status"><WorkOrderBadge status={w.status} /></td>
                     <td data-label="Teknisi">{w.technician ?? (['selesai', 'dibatalkan'].includes(w.status) ? 'Tanpa penugasan' : 'Belum ditugaskan')}<div className="sub">{w.scheduled_at ?? w.assignment_reason ?? ''}</div></td>
-                    <td className="work-order-actions">{!['selesai', 'dibatalkan'].includes(w.status) && <div className="row wrap">{canSupervise(role) && <button className="btn sm" disabled={busy} onClick={() => { if (discardCompletion()) setAssignment(assignment === w.id ? null : w.id); }}>{w.technician ? 'Ubah teknisi' : 'Tugaskan teknisi'}</button>}{(canSupervise(role) || w.can_complete !== false) && <button className="btn sm" disabled={busy} onClick={() => { const next = open === w.id ? null : w.id; if (discardCompletion(() => { setAssignment(null); setOpen(next); })) { setAssignment(null); setOpen(next); } }}>Selesaikan</button>}</div>}</td>
+                    <td className="work-order-actions"><div className="row wrap"><a className="btn sm" href={api.woPdfUrl(w.id)} target="_blank" rel="noreferrer">PDF</a>{!['selesai', 'dibatalkan'].includes(w.status) && <>{canSupervise(role) && <button className="btn sm" disabled={busy} onClick={() => { if (discardCompletion()) setAssignment(assignment === w.id ? null : w.id); }}>{w.technician ? 'Ubah teknisi' : 'Tugaskan teknisi'}</button>}{(canSupervise(role) || w.can_complete !== false) && <button className="btn sm" disabled={busy} onClick={() => { const next = open === w.id ? null : w.id; if (discardCompletion(() => { setAssignment(null); setOpen(next); })) { setAssignment(null); setOpen(next); } }}>Selesaikan</button>}</>}</div></td>
                   </tr>
                   {assignment === w.id && canSupervise(role) && <tr className="work-order-report"><td colSpan={7}><WorkOrderAssignment orderId={w.id} onBusy={setBusy} onCancel={() => setAssignment(null)} onDone={assigned => { setAssignment(null); flash(`${w.id} ditugaskan kepada ${assigned.technician}.`); void result.refresh(); onChanged(); }} /></td></tr>}
                   {open === w.id && (
@@ -97,6 +103,12 @@ export default function WorkOrders({ role = 'teknisi', mine = false, flash, onCh
                       <form className="row wrap" aria-busy={busy} onSubmit={(e) => { e.preventDefault(); void complete(w.id); }}>
                         <label className="field">Akar masalah<textarea className="textarea" rows={3} required maxLength={2000} disabled={busy} placeholder="Akar masalah yang ditemukan" value={cause} onChange={(e) => setCause(e.target.value)} /></label>
                         <label className="field">Tindakan<textarea className="textarea" rows={3} required maxLength={2000} disabled={busy} placeholder="Tindakan yang dilakukan" value={action} onChange={(e) => setAction(e.target.value)} /></label>
+                        <label className="field">Part yang benar-benar digunakan (opsional)<input className="input" maxLength={200} disabled={busy} placeholder="Contoh: SP-002 (COIL-PR24-55)" value={partUsed} onChange={(e) => setPartUsed(e.target.value)} /></label>
+                        <label className="field">Hasil pemeriksaan pasca-perbaikan (opsional)<input className="input" maxLength={1000} disabled={busy} placeholder="Contoh: tekanan stabil 185 bar, respons katup normal" value={postCheck} onChange={(e) => setPostCheck(e.target.value)} /></label>
+                        <label className="row" style={{ gap: 6, width: '100%' }}>
+                          <input type="checkbox" disabled={busy} checked={verifyForRag} onChange={(e) => setVerifyForRag(e.target.checked)} />
+                          <span>Konfirmasi teknisi: masukkan catatan terverifikasi ini ke basis pengetahuan RAG <em>(menambah referensi pencarian, bukan melatih ulang model ML)</em></span>
+                        </label>
                         {w.part?.trim() && <p className="sub">Menyelesaikan pekerjaan akan mengurangi stok {w.part} sebanyak 1 unit.</p>}
                         <button className="btn primary" disabled={busy || !cause.trim() || !action.trim()}>{busy ? 'Menyimpan…' : 'Simpan dan tutup'}</button>
                         {error && <div className="form-error" role="alert">{error}</div>}

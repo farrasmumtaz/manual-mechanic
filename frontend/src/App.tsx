@@ -5,6 +5,7 @@ import Chat from './components/Chat';
 import Dashboard from './components/Dashboard';
 import FacilityMap from './components/FacilityMap';
 import Inventory from './components/Inventory';
+import Procurement from './components/Procurement';
 import Profile from './components/Profile';
 import ProfileAvatar from './components/ProfileAvatar';
 import NotificationBell from './components/NotificationBell';
@@ -13,14 +14,22 @@ import WorkOrders from './components/WorkOrders';
 import SupervisorTasks from './components/SupervisorTasks';
 import TeamManagement from './components/TeamManagement';
 import { canSupervise } from './types';
-import type { Role, AuthUser } from './types';
+import type { Role, AuthUser, DemoSessionInfo } from './types';
 import SessionGate from './SessionGate';
 import ConnectionStatus from './components/ConnectionStatus';
 import { RequestState, usePolling, errorMessage } from './usePolling';
 import { useNavigation, type Tab } from './navigation';
 import { UnsavedChangesPrompt } from './useUnsavedChanges';
 
-const TABS: [Tab, string][] = [['tugas', 'Tugas saya'], ['kasus', 'Kasus'], ['wo', 'Work order'], ['inventaris', 'Inventaris'], ['tim', 'Tim'], ['asisten', 'Asisten']];
+const TABS: [Tab, string][] = [
+  ['tugas', 'Tugas saya'],
+  ['kasus', 'Kasus'],
+  ['wo', 'Work order'],
+  ['inventaris', 'Inventaris'],
+  ['pengadaan', 'Pengadaan'],
+  ['tim', 'Tim'],
+  ['asisten', 'Asisten'],
+];
 
 const store = {
   get(k: string, d: string) { try { return localStorage.getItem(k) ?? d; } catch { return d; } },
@@ -28,10 +37,39 @@ const store = {
 };
 
 export default function App() {
-  return <><ConnectionStatus /><UnsavedChangesPrompt /><SessionGate>{(user, logout, loggingOut) => <Workspace key={user ? `${user.username}:${user.role}` : 'demo'} user={user} logout={logout} loggingOut={loggingOut} />}</SessionGate></>;
+  return (
+    <>
+      <ConnectionStatus />
+      <UnsavedChangesPrompt />
+      <SessionGate>
+        {(user, logout, loggingOut, demoSession, refreshDemo) => (
+          <Workspace
+            key={demoSession ? `demo:${demoSession.id}:${demoSession.active_role}` : user ? `${user.username}:${user.role}` : 'demo'}
+            user={user}
+            logout={logout}
+            loggingOut={loggingOut}
+            demoSession={demoSession}
+            refreshDemo={refreshDemo}
+          />
+        )}
+      </SessionGate>
+    </>
+  );
 }
 
-function Workspace({ user, logout, loggingOut }: { user: AuthUser | null; logout: (serverAlreadyClosed?: boolean) => Promise<void>; loggingOut: boolean }) {
+function Workspace({
+  user,
+  logout,
+  loggingOut,
+  demoSession,
+  refreshDemo,
+}: {
+  user: AuthUser | null;
+  logout: (serverAlreadyClosed?: boolean) => Promise<void>;
+  loggingOut: boolean;
+  demoSession: DemoSessionInfo | null;
+  refreshDemo: () => Promise<void>;
+}) {
   const { tab, caseId, pumpId, navigate } = useNavigation();
   const overview = usePolling(api.overview, 15000, true, ['overview'], 10000);
   const ov = overview.data;
@@ -39,8 +77,10 @@ function Workspace({ user, logout, loggingOut }: { user: AuthUser | null; logout
   const [role, setRoleState] = useState<Role>(user?.role ?? (store.get('mm_role', 'teknisi') === 'supervisor' ? 'supervisor' : 'teknisi'));
   const [useLlm, setUseLlm] = useState(store.get('mm_llm', '0') === '1');
   const [autoBusy, setAutoBusy] = useState(false);
+  const [demoBusy, setDemoBusy] = useState(false);
   const [toast, setToast] = useState('');
   const [selectedMachine, setSelectedMachine] = useState<string | null>(null);
+  const [procTarget, setProcTarget] = useState<{ pumpId: string; componentId: string } | null>(null);
   const tt = useRef<number>();
   const settings = useRef<HTMLDetailsElement>(null);
 
@@ -58,10 +98,35 @@ function Workspace({ user, logout, loggingOut }: { user: AuthUser | null; logout
 
   const flash = (m: string) => { setToast(m); window.clearTimeout(tt.current); tt.current = window.setTimeout(() => setToast(''), 3800); };
   const openCase = (id: string) => navigate('kasus', id);
+  const openProcurement = (targetPumpId: string, targetCompId: string) => {
+    setProcTarget({ pumpId: targetPumpId, componentId: targetCompId });
+    navigate('pengadaan');
+  };
   const toggleAuto = async () => {
     if (!ov || autoBusy) return;
     setAutoBusy(true);
     try { await api.auto(!ov.auto); await refresh(); } catch (error: unknown) { flash(errorMessage(error)); } finally { setAutoBusy(false); }
+  };
+
+  const handleDemoRoleSwitch = async (nextRole: 'teknisi' | 'supervisor' | 'procurement') => {
+    if (demoBusy) return;
+    setDemoBusy(true);
+    try {
+      await api.demoSwitchRole(nextRole);
+      await refreshDemo();
+      flash(`Peran sandbox demo diubah ke ${nextRole}.`);
+    } catch (err: unknown) { flash(errorMessage(err)); } finally { setDemoBusy(false); }
+  };
+
+  const handleDemoReset = async () => {
+    if (demoBusy) return;
+    setDemoBusy(true);
+    try {
+      await api.demoReset();
+      await refreshDemo();
+      await refresh();
+      flash('Sesi demo direset ke kondisi awal skenario.');
+    } catch (err: unknown) { flash(errorMessage(err)); } finally { setDemoBusy(false); }
   };
 
   const waiting = ov?.pumps.filter((p) => p.open_case).length ?? 0;
@@ -78,7 +143,7 @@ function Workspace({ user, logout, loggingOut }: { user: AuthUser | null; logout
             <span className="brand-name">ManualMechanic</span>
           </a>
           <nav className="nav" aria-label="Navigasi utama">
-            {TABS.filter(([k]) => k !== 'tim' || canSupervise(role)).map(([k, l]) => (
+            {TABS.filter(([k]) => (k !== 'tim' || (canSupervise(role) && !demoSession))).map(([k, l]) => (
               <button key={k} className={tab === k ? 'on' : ''} aria-current={tab === k ? 'page' : undefined} onClick={() => navigate(k)}>
                 {l}
                 {k === 'kasus' && waiting > 0 && <span className="count alert">{waiting}</span>}
@@ -87,7 +152,7 @@ function Workspace({ user, logout, loggingOut }: { user: AuthUser | null; logout
             ))}
           </nav>
           <details className="controls agent-settings" ref={settings}><summary>Pengaturan agent</summary><div className="agent-settings-panel card">
-            {!user && <label className="ctl">Peran demo
+            {!user && !demoSession && <label className="ctl">Peran demo
               <select className="sel" value={role} onChange={(e) => setRoleState(e.target.value as Role)}>
                 <option value="teknisi">Teknisi</option><option value="supervisor">Supervisor</option>
               </select>
@@ -98,27 +163,54 @@ function Workspace({ user, logout, loggingOut }: { user: AuthUser | null; logout
             </label>
             {!ov?.llm_available && <span className="sub">Mode LLM belum tersedia pada layanan.</span>}
             <label className="ctl">Agent otomatis
-              <button role="switch" aria-checked={!!ov?.auto} className={`switch ${ov?.auto ? 'on' : ''}`} disabled={!canSupervise(role) || !ov || autoBusy || !!overview.error} onClick={toggleAuto} aria-label="Agent otomatis" title={!canSupervise(role) ? 'Hanya owner atau supervisor yang dapat mengubah agent otomatis.' : undefined} />
+              <button role="switch" aria-checked={!!ov?.auto} className={`switch ${ov?.auto ? 'on' : ''}`} disabled={!canSupervise(role) || !!demoSession || !ov || autoBusy || !!overview.error} onClick={toggleAuto} aria-label="Agent otomatis" title={!canSupervise(role) ? 'Hanya owner atau supervisor yang dapat mengubah agent otomatis.' : undefined} />
               {!canSupervise(role) && <span className="sub">Hanya owner atau supervisor</span>}
             </label>
             <p className="sub">Mode LLM mengubah cara Asisten menjawab. Agent otomatis memantau unit dan dapat membuat kasus serta tindakan; risiko tinggi memerlukan persetujuan supervisor.</p>
           </div></details>
-          <NotificationBell onOpenCase={openCase} demo={!user} />
-          {user && <ProfileAvatar user={user} active={tab === 'profil'} onClick={() => navigate('profil')} />}
+          <NotificationBell onOpenCase={openCase} demo={!user || !!demoSession} />
+          {user && !demoSession && <ProfileAvatar user={user} active={tab === 'profil'} onClick={() => navigate('profil')} />}
         </div>
       </header>
 
+      {demoSession && (
+        <div className="demo-sandbox-bar" role="region" aria-label="Banner Sesi Demo Terisolasi">
+          <div className="page row wrap" style={{ justifyContent: 'space-between', alignItems: 'center' }}>
+            <div>
+              <strong>Sesi Demo Terisolasi ({demoSession.id})</strong> · Skenario: <code>{demoSession.scenario}</code> · {demoSession.labels.sensor_data} · {demoSession.labels.supplier_catalog} · {demoSession.labels.transactions}
+            </div>
+            <div className="row wrap" style={{ gap: 6 }}>
+              <label style={{ display: 'inline-flex', alignItems: 'center', gap: 4 }}>
+                <span>Peran Sandbox:</span>
+                <select className="sel" aria-label="Peran Sandbox Demo" disabled={demoBusy} value={demoSession.active_role} onChange={(e) => void handleDemoRoleSwitch(e.target.value as any)}>
+                  <option value="teknisi">Teknisi</option>
+                  <option value="supervisor">Supervisor</option>
+                  <option value="procurement">Procurement</option>
+                </select>
+              </label>
+              <button type="button" className="btn sm" disabled={demoBusy || demoSession.remaining_resets <= 0} onClick={() => void handleDemoReset()}>
+                Reset Demo ({demoSession.remaining_resets})
+              </button>
+              <button type="button" className="btn sm" disabled={loggingOut} onClick={() => void logout()}>
+                Keluar Demo
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
+
       <main id="main-content">
       <div className="page service-container"><ServiceStatus /></div>
-      {tab !== 'profil' && tab !== 'tugas' && (!isMap || !ov) && <div className="page connection"><RequestState {...overview} retry={refresh} />{!user && <span className="sub">Lingkungan demo · Pergantian peran bukan autentikasi pengguna.</span>}</div>}
-      {user && tab === 'profil' && <Profile logout={logout} loggingOut={loggingOut} />}
+      {tab !== 'profil' && tab !== 'tugas' && (!isMap || !ov) && <div className="page connection"><RequestState {...overview} retry={refresh} />{!user && !demoSession && <span className="sub">Lingkungan demo · Pergantian peran bukan autentikasi pengguna.</span>}</div>}
+      {user && !demoSession && tab === 'profil' && <Profile logout={logout} loggingOut={loggingOut} />}
       {tab === 'tugas' && (canSupervise(role) ? <SupervisorTasks role={role} onOpenCase={openCase} flash={flash} onChanged={refresh} /> : <WorkOrders role={role} mine flash={flash} onChanged={refresh} onOpenCase={openCase} />)}
-      {tab === 'tim' && <TeamManagement role={role} />}
+      {tab === 'tim' && !demoSession && <TeamManagement role={role} />}
       {ov && tab === 'ringkasan' && pumpId && <Dashboard ov={ov} canManage={canSupervise(role)} selected={pumpId} onSelect={(id) => navigate('ringkasan', id, true)} onOpenCase={openCase} onBack={() => { setSelectedMachine(null); navigate('ringkasan'); }} flash={flash} refresh={refresh} />}
-      {ov && isMap && <FacilityMap ov={ov} updated={overview.updated} freshness={<RequestState {...overview} retry={refresh} />} demoRole={!user} selected={selectedMachine ?? (tab === 'tampilan3d' ? pumpId : null)} onSelect={(id) => { if (tab === 'tampilan3d') navigate('ringkasan'); setSelectedMachine(id); }} onOpenCase={openCase} onOpenUnit={(id) => navigate('ringkasan', id, true)} onChanged={refresh} />}
-      {ov && tab === 'kasus' && <Cases role={role} labels={ov.fault_labels} overview={ov} updated={overview.updated} onOpenUnit={(id) => navigate('ringkasan', id, true)} flash={flash} selected={caseId} onSelect={openCase} onClear={() => navigate('kasus')} onChanged={refresh} authenticated={!!user} />}
+      {ov && isMap && <FacilityMap ov={ov} updated={overview.updated} freshness={<RequestState {...overview} retry={refresh} />} demoRole={!user || !!demoSession} selected={selectedMachine ?? (tab === 'tampilan3d' ? pumpId : null)} onSelect={(id) => { if (tab === 'tampilan3d') navigate('ringkasan'); setSelectedMachine(id); }} onOpenCase={openCase} onOpenUnit={(id) => navigate('ringkasan', id, true)} onOpenProcurement={openProcurement} onChanged={refresh} />}
+      {ov && tab === 'kasus' && <Cases role={role} labels={ov.fault_labels} overview={ov} updated={overview.updated} onOpenUnit={(id) => navigate('ringkasan', id, true)} flash={flash} selected={caseId} onSelect={openCase} onClear={() => navigate('kasus')} onChanged={refresh} authenticated={!!user && !demoSession} />}
       {ov && tab === 'wo' && <WorkOrders role={role} flash={flash} onChanged={refresh} onOpenCase={openCase} />}
       {ov && tab === 'inventaris' && <Inventory role={role} />}
+      {ov && tab === 'pengadaan' && <Procurement ov={ov} role={demoSession?.active_role ?? role} initialPumpId={procTarget?.pumpId} initialComponentId={procTarget?.componentId} flash={flash} />}
       {ov && <div hidden={tab !== 'asisten'}><Chat username={user?.username ?? 'demo'} useLlm={useLlm && ov.llm_available} onOpenCase={openCase} onChanged={refresh} /></div>}
       </main>
       {toast && <div className="toast" role="status">{toast}</div>}

@@ -10,7 +10,17 @@ const MAX_STEPS = 12;
 const LLM_BUDGET_MS = 45000;
 const TOOL_ALLOWANCE_MS = 12000;
 const DEADLINE_MESSAGE = 'Agent mencapai batas waktu. Periksa jejak tindakan sebelum mencoba ulang.';
-const READ_ONLY_TOOLS = new Set(['get_sensor_data', 'check_sensor_validity', 'detect_anomaly', 'classify_fault', 'search_manual', 'search_history', 'check_inventory']);
+const READ_ONLY_TOOLS = new Set([
+  'get_sensor_data',
+  'check_sensor_validity',
+  'detect_anomaly',
+  'classify_fault',
+  'search_manual',
+  'search_history',
+  'check_inventory',
+  'search_supplier_catalog',
+  'compare_procurement_options',
+]);
 function timeLeft(deadline: number, reserve = 0): number {
   const remaining = deadline - Date.now();
   if (remaining <= reserve) throw new Error(DEADLINE_MESSAGE);
@@ -59,6 +69,7 @@ CARA MENJAWAB
   Dasar: sitasi manual (sumber dan bagian) bila memakai search_manual.
 - Untuk pertanyaan sederhana (stok, daftar work order, penjelasan istilah) jawab langsung dan ringkas tanpa judul bagian, lalu tambahkan konteks yang membantu, misalnya apa artinya stok itu bagi pekerjaan yang sedang berjalan.
 - Format: boleh memakai **tebal** untuk poin penting, daftar berawalan "- " atau "1.", dan baris kosong antarbagian. Jangan pakai tanda pagar (#), garis pemisah (---), tabel, rumus LaTeX atau tanda dolar, dan jangan menyebut nama tool internal (misalnya get_sensor_data) di jawaban; ganti dengan bahasa biasa seperti "saya membaca data sensor".
+- Untuk pengadaan sparepart: jangan pernah mengarang part number atau mengklaim kompatibilitas tanpa data tool. Gunakan check_inventory, search_supplier_catalog, dan compare_procurement_options (biarkan tool menghitung angka secara deterministik; kamu hanya menjelaskan hasil dan asumsinya). Draf PO hanya boleh dibuat setelah part diverifikasi teknisi; pengiriman PO selalu membutuhkan persetujuan supervisor di backend. Jangan tampilkan chain-of-thought internal.
 - Bila ada hal yang tidak pasti, katakan tingkat ketidakpastiannya dan apa yang akan menguranginya.`;
 
 /** Mode LLM: Gemini function calling di atas tool yang sama. Guardrail tetap di lapisan tool. */

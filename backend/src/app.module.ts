@@ -17,10 +17,37 @@ import { RagService } from './rag/rag.service';
 import { SimService } from './sim/sim.service';
 import { ToolsService } from './tools/tools.service';
 import { NotificationDispatcher } from './tools/notification-dispatcher.service';
+import { ProcurementCoreModule } from './procurement/procurement.module';
+import { ComponentsService } from './procurement/components.service';
+import { VerificationService } from './procurement/verification.service';
+import { ProcurementService } from './procurement/procurement.service';
+import { DemoController } from './procurement/demo.controller';
+import { ProcurementController } from './procurement/procurement.controller';
 
 @Module({
-  imports: [DbModule, SecurityModule, AuthModule, InventoryModule],
-  controllers: [ApiController, RecordsController, ServicesController, WorkOrderAssignmentController],
-  providers: [MlService, SimService, RagService, ToolsService, NotificationDispatcher, CaseStore, LlmService, StatusStore, AgentService, MonitorService],
+  imports: [DbModule, SecurityModule, AuthModule, InventoryModule, ProcurementCoreModule],
+  controllers: [
+    ApiController,
+    RecordsController,
+    ServicesController,
+    WorkOrderAssignmentController,
+    DemoController,
+    ProcurementController,
+  ],
+  providers: [
+    MlService,
+    SimService,
+    RagService,
+    ToolsService,
+    NotificationDispatcher,
+    CaseStore,
+    LlmService,
+    StatusStore,
+    AgentService,
+    MonitorService,
+    ComponentsService,
+    VerificationService,
+    ProcurementService,
+  ],
 })
 export class AppModule {}

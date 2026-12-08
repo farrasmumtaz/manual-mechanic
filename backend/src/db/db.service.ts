@@ -8,6 +8,7 @@ import { CONFIG, ROOT } from '../config';
 import { now } from '../domain';
 import { ADDITIONAL_DEMO_PUMPS } from './additional-demo-pumps';
 import { runtimeDatabaseUrl } from './connection-url';
+import { seedV2Catalog } from './v2-seed';
 
 /** Shape of legacy SQL projections. New mutations use generated Prisma model types. */
 export interface DbRow {
@@ -43,6 +44,7 @@ export class DbService implements OnModuleInit, OnModuleDestroy {
     if (process.env.SEED_DEMO_DATA === 'true') await this.transaction(async () => {
       await this.q('SELECT pg_advisory_xact_lock(157001)::text');
       await this.seed();
+      await seedV2Catalog(this);
     });
     this.log.log(`Database siap (${this.mode})`);
   }

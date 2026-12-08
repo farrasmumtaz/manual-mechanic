@@ -161,7 +161,14 @@ export class ApiController {
     const user = this.auth.enabled ? await this.auth.current(req) : null;
     if (this.auth.enabled && !user) throw bad('Sesi berakhir. Silakan masuk kembali.', 401);
     const actor = user ? { userId: await this.auth.accountId(req), role: user.role } : undefined;
-    return this.fail(await this.agent.completeWorkOrder(id, b.root_cause.trim(), b.action.trim(), b.duration_min ?? 60, actor));
+    return this.fail(await this.agent.completeWorkOrder(
+      id,
+      b.root_cause.trim(),
+      b.action.trim(),
+      b.duration_min ?? 60,
+      actor,
+      { partUsed: b.part_used?.trim(), postCheckResult: b.post_check_result?.trim(), verifiedForRag: b.verified_for_rag },
+    ));
   }
 
   @Get('inventory')

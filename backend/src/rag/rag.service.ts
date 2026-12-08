@@ -52,7 +52,7 @@ export class RagService {
 
   async build(): Promise<number> {
     const chunks = this.manualChunks();
-    const hist = await this.db.q('SELECT * FROM case_history');
+    const hist = await this.db.q('SELECT * FROM case_history WHERE verified = true AND demo_session_id IS NULL');
     for (const h of hist) {
       chunks.push({
         source: 'Riwayat perbaikan', file: h.id, locator: h.id, heading: `${h.pump_id} - ${h.fault}`, kind: 'history',
