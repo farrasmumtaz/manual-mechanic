@@ -44,7 +44,7 @@ export function applyEvidence(probs: Record<string, number>, text: string): [Rec
 export class AgentService {
   private log = new Logger('Agent');
   constructor(private db: DbService, private tools: ToolsService, private cases: CaseStore, private llm: LlmService,
-    private sim: SimService, private status: StatusStore) {}
+    private sim: SimService, private status: StatusStore) { }
 
   // ------------------------------------------------------------ eksekusi rencana
   private async prewarmAnalysis(pumpId?: string | null) {
@@ -357,99 +357,129 @@ export class AgentService {
     const pre = await this.cases.get(caseId);
     if (pre?.pump_id) await this.prewarmAnalysis(pre.pump_id);
     return this.db.transaction(async () => {
-    await this.db.q('SELECT id FROM cases WHERE id=$1 FOR UPDATE', [caseId]);
-    const c = await this.cases.get(caseId);
-    if (!c || c.status !== 'menunggu_persetujuan') return { error: 'kasus tidak menunggu persetujuan' };
-    if (!c.state?.plan) return { error: 'kasus ini tidak memiliki rencana tindakan untuk disetujui' };
-    c.state.approved_by = by;
-    await this.cases.save(caseId, this.cases.trace(caseId, c.trace), c.status, c.state, { fault: c.fault, conf: c.confidence, risk: c.risk, summary: c.summary });
-    const trace = this.cases.trace(caseId, c.trace);
-    trace.add('decision', 'Disetujui supervisor', `Tindakan dijalankan setelah persetujuan manusia (${by}).`);
-    const { result, ok } = await this.execute(caseId, trace, c.state, true);
-    await this.cases.save(caseId, trace, ok ? 'disetujui_dijalankan' : 'gagal', c.state, {
-      fault: c.fault, conf: c.confidence, risk: c.risk,
-      summary: ok ? this.summaryAfter(c.state, result) : 'Persetujuan diberikan tetapi tindakan gagal dijalankan.',
-    });
-    return this.cases.get(caseId);
+      await this.db.q('SELECT id FROM cases WHERE id=$1 FOR UPDATE', [caseId]);
+      const c = await this.cases.get(caseId);
+      if (!c || c.status !== 'menunggu_persetujuan') return { error: 'kasus tidak menunggu persetujuan' };
+      if (!c.state?.plan) return { error: 'kasus ini tidak memiliki rencana tindakan untuk disetujui' };
+      c.state.approved_by = by;
+      await this.cases.save(caseId, this.cases.trace(caseId, c.trace), c.status, c.state, { fault: c.fault, conf: c.confidence, risk: c.risk, summary: c.summary });
+      const trace = this.cases.trace(caseId, c.trace);
+      trace.add('decision', 'Disetujui supervisor', `Tindakan dijalankan setelah persetujuan manusia (${by}).`);
+      const { result, ok } = await this.execute(caseId, trace, c.state, true);
+      await this.cases.save(caseId, trace, ok ? 'disetujui_dijalankan' : 'gagal', c.state, {
+        fault: c.fault, conf: c.confidence, risk: c.risk,
+        summary: ok ? this.summaryAfter(c.state, result) : 'Persetujuan diberikan tetapi tindakan gagal dijalankan.',
+      });
+      return this.cases.get(caseId);
     });
   }
 
   async reject(caseId: string, note = '') {
     return this.db.transaction(async () => {
-    await this.db.q('SELECT id FROM cases WHERE id=$1 FOR UPDATE', [caseId]);
-    const c = await this.cases.get(caseId);
-    if (!c || !['menunggu_klarifikasi', 'menunggu_persetujuan'].includes(c.status)) return { error: 'kasus tidak dapat ditolak' };
-    if ((c.risk === 'tinggi' || c.state?.plan?.risk === 'tinggi') && !note.trim()) return { error: 'alasan penolakan wajib diisi untuk risiko tinggi' };
-    const trace = this.cases.trace(caseId, c.trace);
-    trace.add('decision', 'Ditolak supervisor', note.trim() || 'Tidak ada tindakan dijalankan.');
-    await this.cases.save(caseId, trace, 'ditolak', c.state, { fault: c.fault, conf: c.confidence, risk: c.risk, summary: 'Rekomendasi ditolak oleh supervisor. Tidak ada tindakan dijalankan.' });
-    return this.cases.get(caseId);
+      await this.db.q('SELECT id FROM cases WHERE id=$1 FOR UPDATE', [caseId]);
+      const c = await this.cases.get(caseId);
+      if (!c || !['menunggu_klarifikasi', 'menunggu_persetujuan'].includes(c.status)) return { error: 'kasus tidak dapat ditolak' };
+      if ((c.risk === 'tinggi' || c.state?.plan?.risk === 'tinggi') && !note.trim()) return { error: 'alasan penolakan wajib diisi untuk risiko tinggi' };
+      const trace = this.cases.trace(caseId, c.trace);
+      trace.add('decision', 'Ditolak supervisor', note.trim() || 'Tidak ada tindakan dijalankan.');
+      await this.cases.save(caseId, trace, 'ditolak', c.state, { fault: c.fault, conf: c.confidence, risk: c.risk, summary: 'Rekomendasi ditolak oleh supervisor. Tidak ada tindakan dijalankan.' });
+      return this.cases.get(caseId);
     });
   }
 
-  async completeWorkOrder(woId: string, rootCause = '', action = '', durationMin = 60, actor?: { userId: string; role: Role }) {
+  async completeWorkOrder(
+    woId: string,
+    rootCause = '',
+    action = '',
+    durationMin = 60,
+    actor?: { userId: string; role: Role },
+    v2Meta?: { partUsed?: string; postCheckResult?: string; verifiedForRag?: boolean },
+  ) {
     const result = await this.db.transaction(async () => {
-    await this.db.q('SELECT id FROM work_orders WHERE id=$1 FOR UPDATE', [woId]);
-    const wo = await this.db.one('SELECT * FROM work_orders WHERE id=$1', [woId]);
-    if (!wo) return { error: 'work order tidak ditemukan' };
-    if (actor && !canSupervise(actor.role)) {
-      const technician = await this.db.client.technician.findFirst({ where: { id: wo.technician_id ?? '__unassigned__', userId: actor.userId, user: { active: true, role: 'teknisi' } } });
-      if (!technician) throw new ForbiddenException('Anda hanya dapat menyelesaikan pekerjaan yang ditugaskan kepada akun Anda.');
-    }
-    if (wo.status === 'selesai') {
-      if (!wo.pump_id || !wo.closed_at) return { error: 'work order sudah selesai' };
-      const latest = await this.db.one<{ ts: number }>('SELECT ts FROM sensor_readings WHERE pump_id=$1 ORDER BY id DESC LIMIT 1', [wo.pump_id]);
-      // Repair old demo completions only when no sensor reading followed the closure.
-      if (latest && Number(latest.ts) >= Number(wo.closed_at)) return { error: 'work order sudah selesai' };
-      const recovery = await this.sim.recover(wo.pump_id);
-      await this.db.client.agentLog.create({ data: {
-        ts: now(), case_id: wo.case_id || null, step: 'recovery_reconciliation', tool: 'recover_demo_readings',
-        input: JSON.stringify({ work_order_id: woId, pump_id: wo.pump_id }), output: JSON.stringify({ readings: recovery.length }),
-      } });
-      return { ok: true as const, work_order: woId, pump_id: wo.pump_id, recovery };
-    }
-    const partName = String(wo.part ?? '').trim();
-    let parts: { part_id: string; stock: number | null }[] = [];
-    if (partName) {
-      const byId = await this.db.q<{ part_id: string; stock: number | null }>('SELECT part_id, stock FROM inventory WHERE part_id=$1 ORDER BY part_id FOR UPDATE', [partName]);
-      parts = byId.length ? byId : await this.db.q<{ part_id: string; stock: number | null }>('SELECT part_id, stock FROM inventory WHERE LOWER(name)=LOWER($1) ORDER BY part_id FOR UPDATE', [partName]);
-    }
-    if (partName && parts.length !== 1) return { error: 'Part WO tidak ditemukan secara unik di inventaris. Periksa nama atau ID part sebelum menyelesaikan pekerjaan.' };
-    const part = parts[0];
-    if (part && (part.stock ?? 0) < 1) return { error: 'Stok part WO kosong. Tambahkan stok sebelum menyelesaikan pekerjaan.' };
-    const closed = await this.db.one<{ id: string }>("UPDATE work_orders SET status='selesai', closed_at=$1 WHERE id=$2 AND status NOT IN ('selesai','dibatalkan') RETURNING id", [now(), woId]);
-    if (!closed) return { error: 'work order sudah selesai atau dibatalkan' };
-    if (part) {
-      // shortcut: one unit per listed part; add quantities when WO supports multiple units.
-      const balance = Number(part.stock) - 1;
-      await this.db.client.inventory.update({ where: { part_id: part.part_id }, data: { stock: balance } });
-      await this.db.client.stockMovement.create({ data: {
-        id: `wo-complete:${woId}`, partId: part.part_id, delta: -1, balance,
-        reason: `Pemakaian part ${woId}`, actor: 'work-order',
-      } });
-    }
-    if (wo.technician_id) {
-      const remaining = await this.db.client.workOrder.count({ where: { technician_id: wo.technician_id, status: { notIn: ['selesai', 'dibatalkan'] } } });
-      if (!remaining) await this.db.x('UPDATE technicians SET available=true WHERE id=$1', [wo.technician_id]);
-    }
-    const c = wo.case_id ? await this.cases.get(wo.case_id) : null;
-    await this.db.client.caseHistory.create({ data: {
-      id: await this.db.nextId('H', 'case_history'), work_order_id: woId, ts: now(),
-      pump_id: wo.pump_id, symptoms: (c?.summary || wo.title).slice(0, 200), fault: c?.fault || 'normal',
-      root_cause: rootCause || 'Sesuai diagnosis agent', action: action || String(wo.description).slice(0, 200), duration_min: durationMin,
-    } });
-    if (c && ['selesai_otomatis', 'disetujui_dijalankan', 'dieskalasi', 'selesai_llm'].includes(c.status)) {
-      const trace = this.cases.trace(c.id, c.trace);
-      trace.add('action', 'Pekerjaan selesai', `${woId} ditutup. Hasil disimpan ke riwayat kasus.`);
-      await this.cases.save(c.id, trace, 'selesai', c.state, { fault: c.fault, conf: c.confidence, risk: c.risk, summary: c.summary });
-    }
-    const recovery = wo.pump_id ? await this.sim.recover(wo.pump_id) : [];
-    return { ok: true as const, work_order: woId, pump_id: wo.pump_id, recovery };
+      await this.db.q('SELECT id FROM work_orders WHERE id=$1 FOR UPDATE', [woId]);
+      const wo = await this.db.one('SELECT * FROM work_orders WHERE id=$1', [woId]);
+      if (!wo) return { error: 'work order tidak ditemukan' };
+      if (actor && !canSupervise(actor.role)) {
+        const technician = await this.db.client.technician.findFirst({ where: { id: wo.technician_id ?? '__unassigned__', userId: actor.userId, user: { active: true, role: 'teknisi' } } });
+        if (!technician) throw new ForbiddenException('Anda hanya dapat menyelesaikan pekerjaan yang ditugaskan kepada akun Anda.');
+      }
+      if (wo.status === 'selesai') {
+        if (!wo.pump_id || !wo.closed_at) return { error: 'work order sudah selesai' };
+        const latest = await this.db.one<{ ts: number }>('SELECT ts FROM sensor_readings WHERE pump_id=$1 ORDER BY id DESC LIMIT 1', [wo.pump_id]);
+        // Repair old demo completions only when no sensor reading followed the closure.
+        if (latest && Number(latest.ts) >= Number(wo.closed_at)) return { error: 'work order sudah selesai' };
+        const recovery = await this.sim.recover(wo.pump_id);
+        await this.db.client.agentLog.create({
+          data: {
+            ts: now(), case_id: wo.case_id || null, step: 'recovery_reconciliation', tool: 'recover_demo_readings',
+            input: JSON.stringify({ work_order_id: woId, pump_id: wo.pump_id }), output: JSON.stringify({ readings: recovery.length }),
+          }
+        });
+        return { ok: true as const, work_order: woId, pump_id: wo.pump_id, recovery };
+      }
+      const partName = String(wo.part ?? '').trim();
+      let parts: { part_id: string; stock: number | null }[] = [];
+      if (partName) {
+        const byId = await this.db.q<{ part_id: string; stock: number | null }>('SELECT part_id, stock FROM inventory WHERE part_id=$1 ORDER BY part_id FOR UPDATE', [partName]);
+        parts = byId.length ? byId : await this.db.q<{ part_id: string; stock: number | null }>('SELECT part_id, stock FROM inventory WHERE LOWER(name)=LOWER($1) ORDER BY part_id FOR UPDATE', [partName]);
+      }
+      if (partName && parts.length !== 1) return { error: 'Part WO tidak ditemukan secara unik di inventaris. Periksa nama atau ID part sebelum menyelesaikan pekerjaan.' };
+      const part = parts[0];
+      if (part && (part.stock ?? 0) < 1) return { error: 'Stok part WO kosong. Tambahkan stok sebelum menyelesaikan pekerjaan.' };
+      const closed = await this.db.one<{ id: string }>("UPDATE work_orders SET status='selesai', closed_at=$1, part_consumed_qty=$3 WHERE id=$2 AND status NOT IN ('selesai','dibatalkan') RETURNING id", [now(), woId, part ? 1 : 0]);
+      if (!closed) return { error: 'work order sudah selesai atau dibatalkan' };
+      if (part) {
+        // shortcut: one unit per listed part; add quantities when WO supports multiple units.
+        const balance = Number(part.stock) - 1;
+        await this.db.client.inventory.update({ where: { part_id: part.part_id }, data: { stock: balance } });
+        await this.db.client.stockMovement.create({
+          data: {
+            id: `wo-complete:${woId}`, partId: part.part_id, delta: -1, balance,
+            reason: `Pemakaian part ${woId}`, actor: 'work-order',
+          }
+        });
+        // Consume any active reservation tied to this work order so reserved stock does not stay locked.
+        await this.db.client.inventoryReservation.updateMany({
+          where: { work_order_id: woId, part_id: part.part_id, status: 'active' },
+          data: { status: 'consumed', released_at: new Date() },
+        });
+      }
+      if (wo.technician_id) {
+        const remaining = await this.db.client.workOrder.count({ where: { technician_id: wo.technician_id, status: { notIn: ['selesai', 'dibatalkan'] } } });
+        if (!remaining) await this.db.x('UPDATE technicians SET available=true WHERE id=$1', [wo.technician_id]);
+      }
+      const c = wo.case_id ? await this.cases.get(wo.case_id) : null;
+      const historyId = await this.db.nextId('H', 'case_history');
+      // Unverified closure notes stay out of RAG until explicitly verified.
+      const verified = v2Meta?.verifiedForRag === true;
+      await this.db.client.caseHistory.create({
+        data: {
+          id: historyId, work_order_id: woId, ts: now(),
+          pump_id: wo.pump_id, symptoms: (c?.summary || wo.title).slice(0, 200), fault: c?.fault || 'normal',
+          root_cause: rootCause || 'Sesuai diagnosis agent', action: action || String(wo.description).slice(0, 200), duration_min: durationMin,
+          part_used: v2Meta?.partUsed || (part ? part.part_id : null),
+          post_check_result: v2Meta?.postCheckResult || null,
+          verified,
+          verified_by: verified ? (actor?.userId ?? 'technician') : null,
+          verified_at: verified ? new Date() : null,
+          demo_session_id: (wo as any).demo_session_id ?? null,
+        }
+      });
+      if (c && ['selesai_otomatis', 'disetujui_dijalankan', 'dieskalasi', 'selesai_llm'].includes(c.status)) {
+        const trace = this.cases.trace(c.id, c.trace);
+        trace.add('action', 'Pekerjaan selesai', `${woId} ditutup. Hasil disimpan ke riwayat kasus (${verified ? 'terverifikasi untuk RAG' : 'menunggu verifikasi untuk RAG'}).`);
+        await this.cases.save(c.id, trace, 'selesai', c.state, { fault: c.fault, conf: c.confidence, risk: c.risk, summary: c.summary });
+      }
+      const recovery = wo.pump_id ? await this.sim.recover(wo.pump_id) : [];
+      return { ok: true as const, work_order: woId, case_history_id: historyId, verified_for_rag: verified, pump_id: wo.pump_id, recovery };
     });
     if ('ok' in result && result.ok) {
       if (result.pump_id) this.sim.applyRecovery(result.pump_id, result.recovery);
       try { await this.tools.refreshKnowledge(); }
       catch { this.log.warn(`Work order ${woId} selesai; pembaruan indeks panduan tertunda.`); }
+      if (v2Meta && (v2Meta.partUsed !== undefined || v2Meta.postCheckResult !== undefined || v2Meta.verifiedForRag !== undefined)) {
+        return { ok: true, work_order: woId, case_history_id: result.case_history_id, verified_for_rag: result.verified_for_rag };
+      }
       return { ok: true, work_order: woId };
     }
     return result;

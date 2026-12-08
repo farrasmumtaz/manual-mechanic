@@ -1,13 +1,14 @@
-import { Injectable, Logger } from '@nestjs/common';
+import { Injectable, Logger, Optional } from '@nestjs/common';
 import { CONFIG } from '../config';
 import { assessRisk, COMP_KEYS, DISPLAY_SENSORS, FAULT_LABEL, FAULT_QUERY, type MaintenancePlan, asObj, now } from '../domain';
 import { DbService } from '../db/db.service';
 import { Analysis, MlService } from '../ml/ml.service';
+import { ProcurementService } from '../procurement/procurement.service';
 import { RagService } from '../rag/rag.service';
 import { SimService } from '../sim/sim.service';
 import { assignmentRequirements, technicianReason, unassignedReason } from './technician-assignment';
 
-const S = { type: 'STRING' }, I = { type: 'INTEGER' }, B = { type: 'BOOLEAN' };
+const S = { type: 'STRING' }, I = { type: 'INTEGER' }, B = { type: 'BOOLEAN' }, N = { type: 'NUMBER' };
 const obj = (properties: any, required: string[]) => ({ type: 'OBJECT', properties, required });
 
 export const TOOL_SPECS: [string, string, any][] = [
@@ -17,7 +18,11 @@ export const TOOL_SPECS: [string, string, any][] = [
   ['classify_fault', 'Klasifikasi gangguan (normal/pump/valve/cooler/accumulator) dengan probabilitas, dari model Random Forest per komponen.', obj({ pump_id: S }, ['pump_id'])],
   ['search_manual', 'Cari manual dan panduan perawatan (RAG) dan kembalikan potongan dengan sitasi.', obj({ query: S }, ['query'])],
   ['search_history', 'Cari riwayat perbaikan untuk unit dan/atau jenis gangguan.', obj({ pump_id: S, fault: S }, [])],
-  ['check_inventory', 'Cek stok spare part berdasarkan nama.', obj({ part_name: S }, ['part_name'])],
+  ['check_inventory', 'Cek stok fisik, stok direservasi, stok tersedia, dan barang dalam pesanan berdasarkan nama atau ID part.', obj({ part_name: S, required_qty: I }, ['part_name'])],
+  ['search_supplier_catalog', 'Cari penawaran katalog supplier demo untuk sparepart yang sudah diverifikasi kompatibilitasnya.', obj({ spare_part_id: S, required_qty: I }, ['spare_part_id'])],
+  ['compare_procurement_options', 'Bandingkan opsi pengadaan secara deterministik (harga, ongkir, lead time, dan estimasi downtime jika tarif diberikan).', obj({ spare_part_id: S, required_qty: I, downtime_cost_per_hour_idr: N, operating_hours_per_day: I }, ['spare_part_id', 'required_qty'])],
+  ['draft_purchase_order', 'Buat draf PO (status DRAFT) setelah kebutuhan sparepart terverifikasi teknisi dan penawaran masih berlaku.', obj({ pump_id: S, component_id: S, verification_id: S, offer_id: S, qty: I, recommendation_reason: S, case_id: S }, ['pump_id', 'component_id', 'verification_id', 'offer_id', 'qty', 'recommendation_reason'])],
+  ['dispatch_supplier_po', 'Kirim PO ke tujuan demo HANYA setelah PO memiliki approval backend yang valid.', obj({ purchase_order_id: S, idempotency_key: S }, ['purchase_order_id'])],
   ['create_purchase_request', 'Buat permintaan pembelian part.', obj({ part_name: S, qty: I, reason: S, work_order_id: S }, ['part_name', 'qty', 'reason'])],
   ['create_work_order', "Buat work order. Risiko 'tinggi' ditolak kecuali sudah disetujui manusia.", obj({ pump_id: S, title: S, description: S, priority: S, part: S, risk: S }, ['pump_id', 'title', 'description', 'priority', 'risk'])],
   ['schedule_technician', 'Jadwalkan teknisi untuk work order. skill: mekanik atau listrik.', obj({ work_order_id: S, skill: S, senior: B }, ['work_order_id', 'skill'])],
@@ -35,7 +40,13 @@ export class ToolsService {
   private cache = new Map<string, { version: string | number; a: Analysis }>();
   private zeroable?: Set<string>;
 
-  constructor(private db: DbService, private ml: MlService, private sim: SimService, private rag: RagService) {}
+  constructor(
+    private db: DbService,
+    private ml: MlService,
+    private sim: SimService,
+    private rag: RagService,
+    @Optional() private procurement?: ProcurementService,
+  ) {}
   async refreshKnowledge() { await this.rag.build(); }
 
   get names(): Record<string, string> {
@@ -153,15 +164,54 @@ export class ToolsService {
     return { pump_id: a.pump_id, fault: a.fault, cases: await this.db.q(sql + ' ORDER BY ts DESC', params) };
   }
 
-  // ---------------------------------------------------------- inventory
+  // ---------------------------------------------------------- inventory & procurement
   private escapeLike(value: string): string { return value.toLowerCase().replace(/[\\%_]/g, '\\$&'); }
 
-  async check_inventory(a: { part_name: string }) {
+  async check_inventory(a: { part_name: string; required_qty?: number }) {
     const query = a.part_name?.trim();
     if (!query) return { error: 'nama part kosong' };
+    if (this.procurement) {
+      return this.procurement.checkInventory(query, a.required_qty ?? 1, null);
+    }
     const r = await this.db.one("SELECT * FROM inventory WHERE part_id=$1 OR LOWER(name) LIKE $2 ESCAPE '\\' ORDER BY CASE WHEN part_id=$1 THEN 0 WHEN LOWER(name)=LOWER($1) THEN 1 ELSE 2 END, part_id LIMIT 1", [query, `%${this.escapeLike(query)}%`]);
     if (!r) return { found: false, part_name: a.part_name };
-    return { found: true, part_id: r.part_id, name: r.name, stock: Number(r.stock), available: Number(r.stock) > 0, location: r.location };
+    const stock = Number(r.stock);
+    return {
+      found: true, part_id: r.part_id, name: r.name, stock, physical_stock: stock,
+      reserved_stock: 0, available_stock: stock, required_qty: a.required_qty ?? 1,
+      on_order_qty: 0, available: stock > 0, sufficient: stock >= (a.required_qty ?? 1), location: r.location,
+    };
+  }
+
+  async search_supplier_catalog(a: { spare_part_id: string; required_qty?: number }) {
+    if (!this.procurement) return { error: 'layanan procurement belum tersedia' };
+    return this.procurement.searchSupplierCatalog(a.spare_part_id, a.required_qty ?? 1, false);
+  }
+
+  async compare_procurement_options(a: {
+    spare_part_id: string; required_qty: number; downtime_cost_per_hour_idr?: number; operating_hours_per_day?: number;
+  }) {
+    if (!this.procurement) return { error: 'layanan procurement belum tersedia' };
+    return this.procurement.compareOptions({
+      spare_part_id: a.spare_part_id,
+      required_qty: a.required_qty ?? 1,
+      downtime_cost_per_hour_idr: a.downtime_cost_per_hour_idr,
+      operating_hours_per_day: a.operating_hours_per_day,
+    });
+  }
+
+  async draft_purchase_order(a: {
+    pump_id: string; component_id: string; verification_id: string; offer_id: string;
+    qty: number; recommendation_reason: string; case_id?: string;
+  }) {
+    if (!this.procurement) return { error: 'layanan procurement belum tersedia' };
+    return this.procurement.draftPurchaseOrder(a, { username: 'agent', role: 'teknisi', demoSessionId: null });
+  }
+
+  async dispatch_supplier_po(a: { purchase_order_id: string; idempotency_key?: string }) {
+    if (!this.procurement) return { error: 'layanan procurement belum tersedia' };
+    // Agent/LLM cannot self-authorize PO dispatch without backend approval; service enforces APPROVED status & RBAC.
+    return { error: 'Pengiriman PO memerlukan persetujuan supervisor melalui antarmuka approval backend.', requires_approval: true, purchase_order_id: a.purchase_order_id };
   }
 
   async create_purchase_request(a: { part_name: string; qty: number; reason: string; work_order_id?: string }) {

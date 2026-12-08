@@ -73,3 +73,241 @@ export interface RecordsPage<T> { items: T[]; total: number; page: number; pageS
 export interface WorkOrdersPage extends RecordsPage<WorkOrder> { technicians: { id: string; name: string }[]; units: string[] }
 export interface LlmConnectionStatus { state: 'unconfigured' | 'unchecked' | 'ready' | 'error'; checkedAt: number | null; code: string | null; message: string }
 export interface ServicesStatus { checkedAt: number; database: { ok: boolean }; ml: { ok: boolean }; llm: LlmConnectionStatus }
+
+// ============================================================
+// ManualMechanic v2 — 3D Components, Procurement & Demo Mode
+// ============================================================
+export type ComponentDisplayState = 'abu-abu' | 'hijau' | 'kuning' | 'merah';
+export type ComponentDataQuality = 'fresh' | 'stale' | 'invalid' | 'missing';
+
+export interface AssetComponentSummary {
+  id: string;
+  pump_id: string;
+  pump_name: string | null;
+  pump_model: string;
+  pump_location: string | null;
+  component_key: 'pump' | 'valve' | 'cooler' | 'accumulator';
+  name: string;
+  installed_part_number: string;
+  spec_summary: string | null;
+  confirmed_part_number: string | null;
+  display_state: ComponentDisplayState;
+  status_icon: string;
+  status_text: string;
+  status_source: 'model' | 'rule' | 'technician';
+  fault_type: string;
+  severity: number | null;
+  severity_label: string;
+  model_confidence: number | null;
+  confidence_disclaimer: string;
+  technician_confirmation: 'unconfirmed' | 'confirmed_part' | 'needs_investigation' | 'rejected_false_alarm';
+  data_quality: ComponentDataQuality;
+  data_age_sec: number | null;
+  last_checked_at: string | null;
+}
+
+export interface CompatiblePart {
+  id: string;
+  spare_part_id: string;
+  part_number: string;
+  part_name: string | null;
+  verification_status: 'verified' | 'provisional' | 'unverified';
+  approved: boolean;
+  source: string;
+  spec: Record<string, unknown>;
+}
+
+export interface TechnicalVerification {
+  id: string;
+  case_id: string | null;
+  pump_id: string;
+  component_id: string;
+  status: 'pending' | 'confirmed_part' | 'needs_investigation' | 'rejected_false_alarm';
+  severity_override: 'waspada' | 'kritis' | null;
+  findings: string;
+  confirmed_spare_part_id: string | null;
+  confirmed_part_number: string | null;
+  confirmed_part_name: string | null;
+  required_qty: number;
+  uncertainty_reason: string | null;
+  verified_by: string;
+  verified_role: string;
+  created_at: string;
+  updated_at?: string;
+}
+
+export interface AssetComponentDetail extends AssetComponentSummary {
+  representative_visual_notice: string;
+  sensor_evidence: { timestamp: string; readings: Record<string, number>; nominal: Record<string, number> } | null;
+  manual_references: { citation: string; heading: string; excerpt: string; score: number }[];
+  maintenance_history: { id: string; ts: string | null; fault: string | null; root_cause: string | null; action: string | null; part_used: string | null; verified: boolean }[];
+  compatible_parts: CompatiblePart[];
+  stock_availability: {
+    part_id: string; part_number: string | null; name: string | null; location: string | null;
+    physical_stock: number; reserved_stock: number; available_stock: number; min_stock: number;
+  } | null;
+  latest_verification: TechnicalVerification | null;
+  allowed_actions: { id: string; label: string; allowed: boolean }[];
+}
+
+export interface InventoryCheckResult {
+  found: boolean;
+  part_id?: string;
+  part_number?: string | null;
+  name?: string | null;
+  location?: string | null;
+  min_stock?: number;
+  stock?: number;
+  physical_stock?: number;
+  reserved_stock?: number;
+  available_stock?: number;
+  required_qty?: number;
+  on_order_qty?: number;
+  available?: boolean;
+  sufficient?: boolean;
+  low_stock_note?: string | null;
+}
+
+export interface ComparedOfferItem {
+  offer_id: string;
+  supplier_id: string;
+  supplier_name: string;
+  supplier_city: string;
+  spare_part_id: string;
+  part_number: string;
+  required_qty: number;
+  available_qty: number;
+  sufficient_qty: boolean;
+  expired: boolean;
+  is_demo: boolean;
+  currency: string;
+  unit_price_idr: number;
+  purchase_cost_idr: number;
+  shipping_cost_idr: number;
+  tax_idr: number;
+  direct_total_idr: number;
+  lead_time_days: number;
+  estimated_wait_hours: number | null;
+  estimated_downtime_loss_idr: number | null;
+  estimated_total_idr: number;
+  warranty_months: number | null;
+  updated_at: string;
+  valid_until: string;
+  completeness_note: string;
+}
+
+export interface ProcurementComparisonResult {
+  catalog_label: string;
+  spare_part_id: string;
+  part_name: string | null;
+  part_number: string | null;
+  deterministic: true;
+  currency: string;
+  required_qty: number;
+  downtime_included: boolean;
+  assumptions: string[];
+  limitations: string[];
+  recommended_offer_id: string | null;
+  recommendation_basis: string;
+  options: ComparedOfferItem[];
+}
+
+export interface PurchaseOrderLine {
+  id: string;
+  offer_id: string;
+  spare_part_id: string;
+  part_number: string;
+  part_name: string;
+  qty: number;
+  received_qty: number;
+  remaining_qty: number;
+  unit_price_idr: number;
+  line_total_idr: number;
+  offer_valid_until: string;
+  offer_updated_at: string;
+}
+
+export interface NotificationDelivery {
+  id: string;
+  entity_type: string;
+  entity_id: string;
+  channel: string;
+  destination_label: string;
+  payload_summary: string;
+  status: 'queued' | 'sent' | 'failed' | 'simulated';
+  attempts: number;
+  last_error: string | null;
+  created_at: string;
+  sent_at: string | null;
+}
+
+export interface AuditEvent {
+  id: number;
+  actor: string;
+  actor_role: string;
+  action: string;
+  entity_type: string;
+  entity_id: string;
+  version: number | null;
+  changes: Record<string, unknown> | null;
+  outcome: 'success' | 'denied' | 'failed';
+  reason: string | null;
+  created_at: string;
+}
+
+export interface PurchaseOrder {
+  id: string;
+  po_number: string;
+  case_id: string | null;
+  work_order_id: string | null;
+  pump_id: string;
+  pump_name: string;
+  component_id: string | null;
+  verification_id: string | null;
+  supplier_id: string;
+  supplier_name: string;
+  supplier_city: string;
+  status: 'DRAFT' | 'PENDING_APPROVAL' | 'APPROVED' | 'DISPATCHED' | 'REJECTED' | 'CANCELLED';
+  version: number;
+  snapshot_hash: string;
+  currency: string;
+  subtotal_idr: number;
+  shipping_idr: number;
+  tax_idr: number;
+  total_idr: number;
+  estimated_delivery_days: number;
+  offer_source: string;
+  recommendation_reason: string;
+  is_demo: boolean;
+  approved_by: string | null;
+  approved_at: string | null;
+  approved_version: number | null;
+  dispatched_at: string | null;
+  dispatch_status: string;
+  created_by: string;
+  created_at: string;
+  updated_at: string;
+  lines: PurchaseOrderLine[];
+  approvals: { id: string; version: number; snapshot_hash: string; decision: string; actor: string; actor_role: string; note: string | null; created_at: string }[];
+  receipts: { id: string; received_by: string; notes: string | null; received_at: string; lines: { id: string; po_line_id: string; spare_part_id: string; qty_received: number }[] }[];
+  notifications?: NotificationDelivery[];
+  audit_events?: AuditEvent[];
+}
+
+export type DemoScenario = 'normal_procurement' | 'stock_sufficient' | 'invalid_sensor' | 'ambiguous_part' | 'offer_expired' | 'telegram_failure';
+
+export interface DemoSessionInfo {
+  id: string;
+  scenario: DemoScenario;
+  active_role: 'teknisi' | 'supervisor' | 'procurement';
+  reset_count: number;
+  remaining_resets: number;
+  expires_at: string;
+  labels: {
+    sensor_data: string;
+    supplier_catalog: string;
+    transactions: string;
+    telegram: string;
+  };
+  seeded?: { case_id: string; pump_id: string; component_id: string; scenario: DemoScenario };
+}

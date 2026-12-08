@@ -1,0 +1,110 @@
+import { QueryClientProvider } from '@tanstack/react-query';
+import { fireEvent, render, screen, waitFor } from '@testing-library/react';
+import { describe, expect, it, vi } from 'vitest';
+import { api } from '../src/api';
+import Procurement from '../src/components/Procurement';
+import { queryClient } from '../src/queryClient';
+import type { Overview } from '../src/types';
+
+const ov: Overview = {
+  pumps: [
+    {
+      id: 'Pump-03',
+      name: 'HPU Pengepres Logam',
+      location: 'Fabrikasi, Area B',
+      model: 'HPU-55',
+      criticality: 'sedang',
+      status: { state: 'waspada', label: 'valve', confidence: 0.8 },
+      open_work_orders: 0,
+      open_case: null,
+    },
+  ],
+  auto: false,
+  llm_available: false,
+  llm_model: null,
+  db: 'postgres/prisma',
+  tick_seconds: 3,
+  simulator: true,
+  ml: { ok: true, source: 'uci_real' },
+  fault_labels: { valve: 'Katup proporsional' },
+};
+
+describe('v2 Procurement Workbench UI (AC-5, AC-6, AC-7, AC-8)', () => {
+  it('shows stock-sufficient non-purchase path and blocks non-supervisor from approving pending PO', async () => {
+    vi.spyOn(api, 'components').mockResolvedValue([
+      {
+        id: 'Pump-03:pump', pump_id: 'Pump-03', pump_name: 'HPU', pump_model: 'HPU-55', pump_location: 'Area B',
+        component_key: 'pump', name: 'Pompa Hidrolik Utama', installed_part_number: 'PMP-AX55-01',
+        spec_summary: null, confirmed_part_number: null, display_state: 'kuning', status_icon: '▲',
+        status_text: 'Indikasi gangguan', status_source: 'model', fault_type: 'Kebocoran', severity: 0.5,
+        severity_label: 'Waspada', model_confidence: 0.8, confidence_disclaimer: 'Bukan % kerusakan',
+        technician_confirmation: 'unconfirmed', data_quality: 'fresh', data_age_sec: 2, last_checked_at: null,
+      },
+    ]);
+    vi.spyOn(api, 'componentDetail').mockResolvedValue({
+      id: 'Pump-03:pump', pump_id: 'Pump-03', pump_name: 'HPU', pump_model: 'HPU-55', pump_location: 'Area B',
+      component_key: 'pump', name: 'Pompa Hidrolik Utama', installed_part_number: 'PMP-AX55-01',
+      spec_summary: null, confirmed_part_number: null, display_state: 'kuning', status_icon: '▲',
+      status_text: 'Indikasi gangguan', status_source: 'model', fault_type: 'Kebocoran', severity: 0.5,
+      severity_label: 'Waspada', model_confidence: 0.8, confidence_disclaimer: 'Bukan % kerusakan',
+      technician_confirmation: 'unconfirmed', data_quality: 'fresh', data_age_sec: 2, last_checked_at: null,
+      representative_visual_notice: 'Visualisasi representatif',
+      sensor_evidence: null, manual_references: [], maintenance_history: [],
+      compatible_parts: [
+        { id: 'C1', spare_part_id: 'SP-001', part_number: 'SK-AX55-VTON', part_name: 'Seal kit pompa', verification_status: 'verified', approved: true, source: 'BOM', spec: {} },
+        { id: 'C2', spare_part_id: 'SP-006', part_number: 'FLT-HYD-10M', part_name: 'Filter oli', verification_status: 'unverified', approved: false, source: 'Unverified', spec: {} },
+      ],
+      stock_availability: { part_id: 'SP-001', part_number: 'SK-AX55-VTON', name: 'Seal kit pompa', location: 'Gudang A-1', physical_stock: 2, reserved_stock: 0, available_stock: 2, min_stock: 1 },
+      latest_verification: null, allowed_actions: [],
+    });
+    vi.spyOn(api, 'inventoryCheck').mockResolvedValue({
+      found: true, part_id: 'SP-001', part_number: 'SK-AX55-VTON', name: 'Seal kit pompa', location: 'Gudang A-1',
+      physical_stock: 2, reserved_stock: 0, available_stock: 2, required_qty: 1, on_order_qty: 0, sufficient: true,
+    });
+    vi.spyOn(api, 'verifications').mockResolvedValue([]);
+    const reserveSpy = vi.spyOn(api, 'reserveStock').mockResolvedValue({ id: 'RES-0001' });
+    vi.spyOn(api, 'purchaseOrders').mockResolvedValue([
+      {
+        id: 'PO-0001', po_number: 'PO-0001-2026', case_id: null, work_order_id: null, pump_id: 'Pump-03', pump_name: 'HPU',
+        component_id: 'Pump-03:valve', verification_id: 'TV-0001', supplier_id: 'SUP-01', supplier_name: 'PT Hidrolik Nusantara (Demo)',
+        supplier_city: 'Bekasi', status: 'PENDING_APPROVAL', version: 1, snapshot_hash: 'abc123', currency: 'IDR',
+        subtotal_idr: 3450000, shipping_idr: 150000, tax_idr: 0, total_idr: 3600000, estimated_delivery_days: 1,
+        offer_source: 'Demo', recommendation_reason: 'Tercepat', is_demo: true, approved_by: null, approved_at: null,
+        approved_version: null, dispatched_at: null, dispatch_status: 'not_sent', created_by: 'teknisi',
+        created_at: new Date().toISOString(), updated_at: new Date().toISOString(), lines: [], approvals: [], receipts: [],
+      },
+    ]);
+    vi.spyOn(api, 'purchaseOrder').mockResolvedValue({
+      id: 'PO-0001', po_number: 'PO-0001-2026', case_id: null, work_order_id: null, pump_id: 'Pump-03', pump_name: 'HPU',
+      component_id: 'Pump-03:valve', verification_id: 'TV-0001', supplier_id: 'SUP-01', supplier_name: 'PT Hidrolik Nusantara (Demo)',
+      supplier_city: 'Bekasi', status: 'PENDING_APPROVAL', version: 1, snapshot_hash: 'abc123', currency: 'IDR',
+      subtotal_idr: 3450000, shipping_idr: 150000, tax_idr: 0, total_idr: 3600000, estimated_delivery_days: 1,
+      offer_source: 'Demo', recommendation_reason: 'Tercepat', is_demo: true, approved_by: null, approved_at: null,
+      approved_version: null, dispatched_at: null, dispatch_status: 'not_sent', created_by: 'teknisi',
+      created_at: new Date().toISOString(), updated_at: new Date().toISOString(), lines: [], approvals: [], receipts: [],
+      audit_events: [],
+    });
+
+    const flash = vi.fn();
+    render(
+      <QueryClientProvider client={queryClient}>
+        <Procurement ov={ov} role="teknisi" initialPumpId="Pump-03" initialComponentId="Pump-03:pump" flash={flash} />
+      </QueryClientProvider>,
+    );
+
+    // AC-5: Unverified part option is disabled
+    const unverifiedOpt = await screen.findByRole('option', { name: /FLT-HYD-10M/i }) as HTMLOptionElement;
+    expect(unverifiedOpt.disabled).toBe(true);
+
+    // AC-6: Stock-sufficient button reserves warehouse stock without PO
+    const reserveBtn = await screen.findByRole('button', { name: /Reservasi Stok Gudang \(Tanpa PO\)/i });
+    fireEvent.click(reserveBtn);
+    await waitFor(() => expect(reserveSpy).toHaveBeenCalledWith({ part_id: 'SP-001', qty: 1 }));
+
+    // AC-8: Teknisi sees PO but cannot approve it
+    const poBtn = await screen.findByRole('button', { name: /PO-0001-2026/i });
+    fireEvent.click(poBtn);
+    expect(await screen.findByText(/Peran Anda tidak berwenang menyetujui PO/i)).toBeTruthy();
+    expect(screen.queryByRole('button', { name: /^Setujui PO$/i })).toBeNull();
+  });
+});

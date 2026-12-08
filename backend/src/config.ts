@@ -47,4 +47,7 @@ export const CONFIG = {
   WINDOW: 30,
   CONF_ACT: 0.8,
   CONF_CONFIRM: 0.5,
+  DATA_STALE_SECONDS: Number(env('DATA_STALE_SECONDS', '600')),
+  PROCUREMENT_TAX_RATE_BPS: Number(env('PROCUREMENT_TAX_RATE_BPS', '0')),
+  TELEGRAM_DEMO_LABEL: env('TELEGRAM_DEMO_LABEL', 'Channel Demo Maintenance & Procurement'),
 };

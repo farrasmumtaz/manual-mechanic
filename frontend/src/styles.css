@@ -642,3 +642,26 @@ button:focus-visible, a:focus-visible, summary:focus-visible { outline: 2px soli
 .skeleton-title { width: 45%; height: 20px; margin-bottom: 20px; }
 .skeleton-row { display: grid; grid-template-columns: 1fr 2fr 1fr; gap: 24px; margin-top: 16px; }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { scroll-behavior: auto !important; transition: none !important; animation: none !important; } }
+
+
+/* ManualMechanic v2 — 3D Components, Procurement Workbench & Demo Sandbox */
+.component-chip { background: var(--surface); color: var(--text); border: 1px solid var(--border-strong); border-radius: 999px; padding: 3px 9px; font-size: 11px; font-weight: 600; cursor: pointer; white-space: nowrap; box-shadow: 0 2px 6px rgba(16,24,40,0.14); }
+.component-chip.is-selected { border-color: var(--accent); background: var(--accent-soft); color: var(--accent); }
+.component-chip[data-state="merah"] { border-color: var(--bad); color: var(--bad); }
+.component-chip[data-state="kuning"] { border-color: var(--warn); color: var(--warn); }
+.component-chip[data-state="hijau"] { border-color: var(--ok); color: var(--ok); }
+.component-list-fallback { margin-top: 12px; padding-top: 10px; border-top: 1px solid var(--border); }
+.component-list-fallback h4 { margin: 0 0 8px; font-size: 13px; }
+.component-list-grid { display: grid; gap: 6px; }
+.component-detail { margin-top: 14px; }
+.component-detail-body { display: grid; gap: 10px; margin-top: 8px; }
+.component-section h4 { margin: 0 0 6px; font-size: 13px; }
+.sensor-pills { display: flex; flex-wrap: wrap; gap: 6px; }
+.compact-list { margin: 4px 0 0; padding-left: 18px; display: grid; gap: 4px; font-size: 13px; }
+.procurement-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 16px; margin-top: 16px; }
+.procurement-page > .card { margin-top: 16px; }
+.sub-box { margin-top: 12px; padding: 10px 12px; background: var(--bg); border: 1px solid var(--border); border-radius: 8px; font-size: 13px; }
+.po-detail-box { border: 1px solid var(--border); border-radius: 8px; padding: 14px; background: #fafbfc; }
+.table-wrap { overflow-x: auto; margin-top: 8px; }
+.demo-sandbox-bar { background: var(--warn-bg); border-bottom: 1px solid #fec84b; padding: 8px 0; font-size: 13px; color: #7a2e0e; }
+.demo-entry-box { display: grid; gap: 8px; }

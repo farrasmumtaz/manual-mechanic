@@ -4,6 +4,17 @@ import type { TeamData, NewAccount, NewTechnician } from './types';
 import type { Inbox } from './types';
 import type { RecordsPage, WorkOrdersPage } from './types';
 import type { ServicesStatus, LlmConnectionStatus, ChatImage, AssignmentOptions, AssignmentResult, ActionSummary } from './types';
+import type {
+  AssetComponentDetail,
+  AssetComponentSummary,
+  AuditEvent,
+  DemoScenario,
+  DemoSessionInfo,
+  InventoryCheckResult,
+  ProcurementComparisonResult,
+  PurchaseOrder,
+  TechnicalVerification,
+} from './types';
 import { invalidateAfterMutation } from './mutationCache';
 
 export const API = (import.meta.env.VITE_API_URL as string | undefined)?.replace(/\/$/, '') || '/api';
@@ -100,7 +111,9 @@ export const api = {
   workOrders: (signal?: AbortSignal) => req<WorkOrder[]>('/work-orders', { signal }),
   assignmentOptions: (id: string, signal?: AbortSignal) => req<AssignmentOptions>(`/work-orders/${encodeURIComponent(id)}/assignment`, { signal }),
   assignTechnician: (id: string, technician_id: string | null, expected_technician_id: string | null) => post<AssignmentResult>(`/work-orders/${encodeURIComponent(id)}/assign`, { technician_id, expected_technician_id }),
-  complete: (id: string, root_cause: string, action: string) => post(`/work-orders/${encodeURIComponent(id)}/complete`, { root_cause, action }),
+  complete: (id: string, root_cause: string, action: string, v2?: { part_used?: string; post_check_result?: string; verified_for_rag?: boolean }) =>
+    post(`/work-orders/${encodeURIComponent(id)}/complete`, { root_cause, action, ...v2 }),
+  verifyCaseHistory: (id: string) => post<{ id: string; verified: boolean; note: string }>(`/case-history/${encodeURIComponent(id)}/verify`),
   inventory: (signal?: AbortSignal) => req<InventoryItem[]>('/inventory', { signal }),
   createPart: (data: InventoryItem) => post<InventoryItem>('/inventory', data),
   adjustStock: (id: string, data: { operationId: string; delta: number; expectedStock: number; reason: string }) => post(`/inventory/${encodeURIComponent(id)}/stock`, data),
@@ -121,4 +134,56 @@ export const api = {
   scenarioDropout: (pump_id: string, sensor: string | null) => post('/scenario/dropout', { pump_id, sensor }),
   scenarioReset: () => post('/scenario/reset'),
   mlMeta: () => req<unknown>('/ml/meta'),
+
+  // v2 Components, Verification, Procurement & Isolated Demo Mode
+  components: (pumpId: string, signal?: AbortSignal) => req<AssetComponentSummary[]>(`/components?pump_id=${encodeURIComponent(pumpId)}`, { signal }),
+  componentDetail: (componentId: string, signal?: AbortSignal) => req<AssetComponentDetail>(`/components/${encodeURIComponent(componentId)}`, { signal }),
+  verifications: (params: { case_id?: string; component_id?: string } = {}, signal?: AbortSignal) => {
+    const q = new URLSearchParams();
+    if (params.case_id) q.set('case_id', params.case_id);
+    if (params.component_id) q.set('component_id', params.component_id);
+    return req<TechnicalVerification[]>(`/verifications${q.toString() ? `?${q}` : ''}`, { signal });
+  },
+  createVerification: (body: {
+    case_id?: string; pump_id: string; component_id: string;
+    status: 'confirmed_part' | 'needs_investigation' | 'rejected_false_alarm';
+    severity_override?: 'waspada' | 'kritis'; findings: string;
+    confirmed_spare_part_id?: string; required_qty?: number; uncertainty_reason?: string;
+  }) => post<TechnicalVerification>('/verifications', body),
+  inventoryCheck: (part: string, qty = 1, signal?: AbortSignal) => req<InventoryCheckResult>(`/procurement/inventory-check?part=${encodeURIComponent(part)}&qty=${qty}`, { signal }),
+  reserveStock: (body: { part_id: string; qty: number; case_id?: string; work_order_id?: string }) => post('/procurement/reservations', body),
+  compareProcurement: (body: {
+    spare_part_id: string; required_qty: number; downtime_cost_per_hour_idr?: number;
+    operating_hours_per_day?: number; technician_wait_hours?: number; installation_hours?: number;
+    assumption_label?: string; include_expired?: boolean;
+  }) => post<ProcurementComparisonResult>('/procurement/compare', body),
+  purchaseOrders: (signal?: AbortSignal) => req<PurchaseOrder[]>('/procurement/purchase-orders', { signal }),
+  purchaseOrder: (id: string, signal?: AbortSignal) => req<PurchaseOrder>(`/procurement/purchase-orders/${encodeURIComponent(id)}`, { signal }),
+  draftPurchaseOrder: (body: {
+    case_id?: string; work_order_id?: string; pump_id: string; component_id: string;
+    verification_id: string; offer_id: string; qty: number; recommendation_reason: string; idempotency_key?: string;
+  }) => post<PurchaseOrder>('/procurement/purchase-orders', body),
+  updatePurchaseOrderDraft: (id: string, body: { offer_id?: string; qty?: number; recommendation_reason?: string }) =>
+    post<PurchaseOrder & { approval_invalidated?: boolean }>(`/procurement/purchase-orders/${encodeURIComponent(id)}/update`, body),
+  submitPurchaseOrder: (id: string) => post<PurchaseOrder>(`/procurement/purchase-orders/${encodeURIComponent(id)}/submit`),
+  approvePurchaseOrder: (id: string, note?: string) => post<PurchaseOrder>(`/procurement/purchase-orders/${encodeURIComponent(id)}/approve`, { note }),
+  rejectPurchaseOrder: (id: string, note: string) => post<PurchaseOrder>(`/procurement/purchase-orders/${encodeURIComponent(id)}/reject`, { note }),
+  cancelPurchaseOrder: (id: string, note?: string) => post<PurchaseOrder>(`/procurement/purchase-orders/${encodeURIComponent(id)}/cancel`, { note }),
+  dispatchPurchaseOrder: (id: string, idempotency_key?: string) => post<PurchaseOrder>(`/procurement/purchase-orders/${encodeURIComponent(id)}/dispatch`, { idempotency_key }),
+  retryPoNotification: (id: string) => post(`/procurement/purchase-orders/${encodeURIComponent(id)}/retry-notification`),
+  recordGoodsReceipt: (id: string, body: { po_line_id: string; qty_received: number; idempotency_key: string; notes?: string }) =>
+    post(`/procurement/purchase-orders/${encodeURIComponent(id)}/receipts`, body),
+  auditEvents: (params: { entity_type?: string; entity_id?: string } = {}, signal?: AbortSignal) => {
+    const q = new URLSearchParams();
+    if (params.entity_type) q.set('entity_type', params.entity_type);
+    if (params.entity_id) q.set('entity_id', params.entity_id);
+    return req<AuditEvent[]>(`/audit-events${q.toString() ? `?${q}` : ''}`, { signal });
+  },
+  poPdfUrl: (id: string) => `${API}/procurement/purchase-orders/${encodeURIComponent(id)}/pdf`,
+  woPdfUrl: (id: string) => `${API}/work-orders/${encodeURIComponent(id)}/pdf`,
+  demoCurrent: (signal?: AbortSignal) => req<{ active: boolean; session: DemoSessionInfo | null }>('/demo/sessions/current', { signal }),
+  demoStart: (scenario: DemoScenario) => post<DemoSessionInfo>('/demo/sessions', { scenario }),
+  demoSwitchRole: (nextRole: 'teknisi' | 'supervisor' | 'procurement') => post<DemoSessionInfo>('/demo/sessions/role', { role: nextRole }),
+  demoReset: (scenario?: DemoScenario) => post<DemoSessionInfo>('/demo/sessions/reset', scenario ? { scenario } : {}),
+  demoExit: () => post<{ ok: boolean }>('/demo/sessions/exit'),
 };

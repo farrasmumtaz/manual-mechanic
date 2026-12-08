@@ -4,8 +4,116 @@ import { useEffect, useLayoutEffect, useMemo, useRef, useState, type Dispatch, t
 import { ACESFilmicToneMapping, CanvasTexture, Mesh, PCFSoftShadowMap, Vector3, type MeshStandardMaterial } from 'three';
 import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
 import { MeshoptDecoder } from 'three/examples/jsm/libs/meshopt_decoder.module.js';
-import type { Pump } from '../types';
+import type { AssetComponentSummary, ComponentDisplayState, Pump } from '../types';
 import { FactoryProps, PipeRack } from './FactoryProps';
+
+const COMP_COLORS: Record<ComponentDisplayState, string> = {
+  hijau: '#16845a',
+  kuning: '#df9b22',
+  merah: '#d74438',
+  'abu-abu': '#667085',
+};
+
+const COMP_EXPLODE_OFFSETS: Record<'pump' | 'valve' | 'cooler' | 'accumulator', { base: [number, number, number]; exploded: [number, number, number]; label: string }> = {
+  pump: { base: [-0.25, 0.95, 0], exploded: [-1.15, 1.45, -0.55], label: 'Pompa' },
+  valve: { base: [0.4, 0.95, 0], exploded: [1.15, 1.55, -0.45], label: 'Katup' },
+  cooler: { base: [-0.2, 0.55, 0.4], exploded: [-1.05, 1.2, 0.95], label: 'Pendingin' },
+  accumulator: { base: [0.35, 0.55, 0.4], exploded: [1.1, 1.25, 0.9], label: 'Akumulator' },
+};
+
+function ExplodedComponentNode({
+  component,
+  exploded,
+  selected,
+  reducedMotion,
+  skipAnimation,
+  onSelectComponent,
+}: {
+  component: AssetComponentSummary;
+  exploded: boolean;
+  selected: boolean;
+  reducedMotion: boolean;
+  skipAnimation: boolean;
+  onSelectComponent: (id: string) => void;
+}) {
+  const groupRef = useRef<any>(null);
+  const { invalidate } = useThree();
+  const cfg = COMP_EXPLODE_OFFSETS[component.component_key] ?? COMP_EXPLODE_OFFSETS.pump;
+  const target = exploded ? cfg.exploded : cfg.base;
+  const color = COMP_COLORS[component.display_state] ?? '#667085';
+
+  useLayoutEffect(() => {
+    if (groupRef.current && (reducedMotion || skipAnimation)) {
+      groupRef.current.position.set(target[0], target[1], target[2]);
+      invalidate();
+    }
+  }, [target[0], target[1], target[2], reducedMotion, skipAnimation, invalidate]);
+
+  useFrame((_, delta) => {
+    if (!groupRef.current || reducedMotion || skipAnimation) return;
+    const alpha = 1 - Math.exp(-8 * Math.min(delta, 0.1));
+    groupRef.current.position.x += (target[0] - groupRef.current.position.x) * alpha;
+    groupRef.current.position.y += (target[1] - groupRef.current.position.y) * alpha;
+    groupRef.current.position.z += (target[2] - groupRef.current.position.z) * alpha;
+    const dist =
+      Math.abs(target[0] - groupRef.current.position.x) +
+      Math.abs(target[1] - groupRef.current.position.y) +
+      Math.abs(target[2] - groupRef.current.position.z);
+    if (dist > 0.002) invalidate();
+  });
+
+  if (!exploded) return null;
+
+  return (
+    <group
+      ref={groupRef}
+      position={cfg.base}
+      onClick={(event) => {
+        event.stopPropagation();
+        onSelectComponent(component.id);
+      }}
+    >
+      {component.component_key === 'pump' && (
+        <mesh castShadow>
+          <cylinderGeometry args={[0.24, 0.24, 0.56, 20]} />
+          <meshStandardMaterial color={color} emissive={color} emissiveIntensity={selected ? 0.6 : 0.2} metalness={0.35} roughness={0.4} />
+        </mesh>
+      )}
+      {component.component_key === 'valve' && (
+        <mesh castShadow>
+          <boxGeometry args={[0.42, 0.34, 0.42]} />
+          <meshStandardMaterial color={color} emissive={color} emissiveIntensity={selected ? 0.6 : 0.2} metalness={0.4} roughness={0.35} />
+        </mesh>
+      )}
+      {component.component_key === 'cooler' && (
+        <mesh castShadow>
+          <boxGeometry args={[0.52, 0.38, 0.24]} />
+          <meshStandardMaterial color={color} emissive={color} emissiveIntensity={selected ? 0.6 : 0.2} metalness={0.3} roughness={0.5} />
+        </mesh>
+      )}
+      {component.component_key === 'accumulator' && (
+        <mesh castShadow>
+          <capsuleGeometry args={[0.17, 0.36, 8, 16]} />
+          <meshStandardMaterial color={color} emissive={color} emissiveIntensity={selected ? 0.6 : 0.2} metalness={0.25} roughness={0.45} />
+        </mesh>
+      )}
+      <Html position={[0, 0.42, 0]} center zIndexRange={[10, 0]}>
+        <button
+          type="button"
+          className={`component-chip ${selected ? 'is-selected' : ''}`}
+          data-state={component.display_state}
+          aria-pressed={selected}
+          onClick={(event) => {
+            event.stopPropagation();
+            onSelectComponent(component.id);
+          }}
+        >
+          <span aria-hidden="true">{component.status_icon}</span> {cfg.label}
+        </button>
+      </Html>
+    </group>
+  );
+}
 
 const colors: Record<Pump['status']['state'], string> = {
   normal: '#16845a', waspada: '#df9b22', kritis: '#d74438', sensor: '#778899',
@@ -171,7 +279,7 @@ function StatusRing({ state, selected, hovered, pulse, dark }: { state: Pump['st
   return <mesh ref={ring} position={[0, 0.157, 0]} rotation={[-Math.PI / 2, 0, 0]}><ringGeometry args={[0.87, 0.95, 48]} /><meshStandardMaterial color={color} emissive={color} emissiveIntensity={0.35} toneMapped={false} /></mesh>;
 }
 
-function Machine({ pump, position, active, index, direction, onSelect, pulse, dark }: { pump: Pump; position: [number, number]; active: boolean; index: number; direction: [number, number]; onSelect: (id: string) => void; pulse: boolean; dark: boolean }) {
+function Machine({ pump, position, active, index, direction, onSelect, pulse, dark, exploded, components, selectedComponentId, onSelectComponent, reducedMotion, skipAnimation }: { pump: Pump; position: [number, number]; active: boolean; index: number; direction: [number, number]; onSelect: (id: string) => void; pulse: boolean; dark: boolean; exploded?: boolean; components?: AssetComponentSummary[]; selectedComponentId?: string | null; onSelectComponent?: (id: string) => void; reducedMotion?: boolean; skipAnimation?: boolean }) {
   const [hovered, setHovered] = useState(false);
   const { gl, size } = useThree();
   useEffect(() => () => { gl.domElement.style.cursor = ''; }, [gl]);
@@ -180,6 +288,17 @@ function Machine({ pump, position, active, index, direction, onSelect, pulse, da
     <mesh position={[0, 0.09, 0]} receiveShadow><boxGeometry args={[2.45, 0.12, 2.05]} /><meshStandardMaterial color={padColor} /></mesh>
     <mesh position={[0, 0.158, 0.92]}><boxGeometry args={[2.15, 0.015, 0.065]} /><meshStandardMaterial color={padColor} /></mesh>
     <group rotation={[0, index % 2 ? Math.PI / 2 : 0, 0]}><HydraulicUnit /></group>
+    {active && exploded && components && onSelectComponent && components.map((comp) => (
+      <ExplodedComponentNode
+        key={comp.id}
+        component={comp}
+        exploded={!!exploded}
+        selected={selectedComponentId === comp.id}
+        reducedMotion={!!reducedMotion}
+        skipAnimation={!!skipAnimation}
+        onSelectComponent={onSelectComponent}
+      />
+    ))}
     <StatusLight state={pump.status.state} pulse={pulse} />
     <StatusRing state={pump.status.state} selected={active} hovered={hovered} pulse={pulse} dark={dark} />
     {active && <mesh position={[0, 0.16, 0]} rotation={[-Math.PI / 2, 0, 0]}><ringGeometry args={[1.02, 1.055, 48]} /><meshBasicMaterial color={dark ? '#60a5fa' : '#1d4ed8'} /></mesh>}
@@ -188,7 +307,7 @@ function Machine({ pump, position, active, index, direction, onSelect, pulse, da
   </group>;
 }
 
-export default function FacilityScene({ pumps, selected, focusSelected, onSelect, zoom, rotation, pan, setPan, reducedMotion, dark = false }: { pumps: Pump[]; selected: string | null; focusSelected: boolean; onSelect: (id: string) => void; zoom: number; rotation: number; pan: [number, number]; setPan: Dispatch<SetStateAction<[number, number]>>; reducedMotion: boolean; dark?: boolean }) {
+export default function FacilityScene({ pumps, selected, focusSelected, onSelect, zoom, rotation, pan, setPan, reducedMotion, dark = false, exploded = false, components = [], selectedComponentId = null, onSelectComponent, skipAnimation = false }: { pumps: Pump[]; selected: string | null; focusSelected: boolean; onSelect: (id: string) => void; zoom: number; rotation: number; pan: [number, number]; setPan: Dispatch<SetStateAction<[number, number]>>; reducedMotion: boolean; dark?: boolean; exploded?: boolean; components?: AssetComponentSummary[]; selectedComponentId?: string | null; onSelectComponent?: (id: string) => void; skipAnimation?: boolean }) {
   const columns = Math.max(2, Math.ceil(Math.sqrt(pumps.length)));
   const rows = Math.ceil(pumps.length / columns);
   const position = (index: number): [number, number] => {
@@ -239,7 +358,7 @@ export default function FacilityScene({ pumps, selected, focusSelected, onSelect
     <ContactShadows key={`${layout}-${rotation}-${dark ? 'd' : 'l'}`} position={[0, 0.16, 0]} scale={[slabW, slabD]} opacity={dark ? 0.45 : 0.3} blur={2.5} far={4} resolution={512} frames={1} />
     {pumps.map((pump, index) => {
       const [x, z] = position(index);
-      return <Machine key={pump.id} pump={pump} position={[x, z]} active={pump.id === selected} index={index} direction={direction} onSelect={onSelect} pulse={animated} dark={dark} />;
+      return <Machine key={pump.id} pump={pump} position={[x, z]} active={pump.id === selected} index={index} direction={direction} onSelect={onSelect} pulse={animated} dark={dark} exploded={exploded} components={pump.id === selected ? components : []} selectedComponentId={selectedComponentId} onSelectComponent={onSelectComponent} reducedMotion={reducedMotion} skipAnimation={skipAnimation} />;
     })}
   </Canvas>;
 }

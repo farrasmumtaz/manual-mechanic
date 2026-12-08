@@ -192,3 +192,41 @@ Respons inferensi memuat `anomaly: {score, threshold, is_anomaly}`, `components`
 | 503 | Model/dependency/store belum siap |
 
 Respons dapat memakai `detail` atau `message`. Tidak semua kegagalan domain dipetakan ke status yang sama; beberapa alur agent mengembalikan informasi kegagalan pada payload. Catat `X-Request-Id` jika tersedia, tanpa membagikan cookie atau secret. Jangan mengulang mutasi berulang kali tanpa memeriksa apakah tindakan sebelumnya sudah tercatat.
+
+
+---
+
+## Endpoint ManualMechanic v2 (Components, Procurement, PDF, Audit & Demo Sandbox)
+
+Semua mutasi menggunakan metode `POST` dan wajib menyertakan header `x-mm-client: web` (sesuai kebijakan keamanan HTTP backend).
+
+| Method & Path | Akses | Fungsi |
+| --- | --- | --- |
+| `GET /api/components?pump_id=Pump-03` | Auth / Demo | Daftar 4 komponen stabil (`pump`, `valve`, `cooler`, `accumulator`) beserta status terpisah & kebaruan data |
+| `GET /api/components/:id` | Auth / Demo | Detail lengkap komponen (part terpasang, bukti sensor, sitasi manual RAG, riwayat, stok, kompatibilitas) |
+| `GET /api/verifications` | Auth / Demo | Daftar catatan pemeriksaan & verifikasi teknis sesi aktif |
+| `POST /api/verifications` | Auth / Demo | Mencatat hasil inspeksi teknisi; menolak part tidak kompatibel/belum terverifikasi |
+| `GET /api/procurement/inventory-check?part=SP-002&qty=1` | Auth / Demo | Cek stok fisik, reservasi, tersedia, dan dalam pesanan (`on_order_qty`) |
+| `POST /api/procurement/reservations` | Auth / Demo | Reservasi stok gudang untuk menyelesaikan kasus tanpa menerbitkan PO |
+| `GET /api/procurement/catalog?spare_part_id=SP-002&qty=1` | Auth / Demo | Cari penawaran aktif pada katalog supplier demo untuk part terverifikasi |
+| `POST /api/procurement/compare` | Auth / Demo | Perbandingan opsi pengadaan deterministik (BigInt IDR + asumsi downtime opsional) |
+| `GET /api/procurement/purchase-orders` | Auth / Demo | Daftar PO terisolasi sesuai sesi |
+| `GET /api/procurement/purchase-orders/:id` | Auth / Demo | Detail PO beserta baris item, riwayat approval, Goods Receipt, notifikasi, dan audit trail |
+| `POST /api/procurement/purchase-orders` | Auth / Demo | Membuat draf PO (`DRAFT`) setelah part terverifikasi & penawaran masih berlaku (idempoten) |
+| `POST /api/procurement/purchase-orders/:id/update` | Auth / Demo | Mengubah draf PO; menaikkan `version`, memperbarui `snapshot_hash`, dan membatalkan approval lama |
+| `POST /api/procurement/purchase-orders/:id/submit` | Auth / Demo | Mengajukan draf `DRAFT → PENDING_APPROVAL` |
+| `POST /api/procurement/purchase-orders/:id/approve` | Supervisor / Owner | Menyetujui PO terikat pada `version` dan `snapshot_hash` |
+| `POST /api/procurement/purchase-orders/:id/reject` | Supervisor / Owner | Menolak PO (alasan wajib diisi) |
+| `POST /api/procurement/purchase-orders/:id/cancel` | Auth / Demo | Membatalkan PO yang belum `DISPATCHED` |
+| `POST /api/procurement/purchase-orders/:id/dispatch` | Supervisor / Owner | Mengirim PO (`APPROVED → DISPATCHED`, idempoten, tidak menambah stok, kirim notifikasi demo) |
+| `POST /api/procurement/purchase-orders/:id/retry-notification` | Supervisor / Owner | Mencoba ulang pengiriman Telegram yang gagal tanpa menggandakan PO |
+| `POST /api/procurement/purchase-orders/:id/receipts` | Auth / Demo | Mencatat Goods Receipt pada PO `DISPATCHED` (idempoten, mencegah double-count, menambah stok) |
+| `GET /api/procurement/purchase-orders/:id/pdf` | Auth / Demo | Unduh PDF Purchase Order dari snapshot tersimpan (berlabel DEMO jika simulasi) |
+| `GET /api/work-orders/:id/pdf` | Auth / Demo | Unduh PDF Work Order |
+| `GET /api/audit-events` | Auth / Demo | Jejak audit terstruktur per entitas dan sesi |
+| `POST /api/case-history/:id/verify` | Auth / Demo | Verifikasi catatan penyelesaian agar masuk ke indeks RAG (bukan retraining ML) |
+| `POST /api/demo/sessions` | Publik | Mulai sesi demo terisolasi (`mm_demo_session` HttpOnly cookie) |
+| `GET /api/demo/sessions/current` | Publik | Info sesi demo aktif |
+| `POST /api/demo/sessions/role` | Demo | Ganti peran sandbox (`teknisi` / `supervisor` / `procurement`) khusus dalam sesi demo |
+| `POST /api/demo/sessions/reset` | Demo | Reset data sesi demo (dibatasi kuota reset) |
+| `POST /api/demo/sessions/exit` | Demo | Hapus sesi demo dan bersihkan cookie |

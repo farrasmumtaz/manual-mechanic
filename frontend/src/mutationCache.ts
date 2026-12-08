@@ -9,6 +9,9 @@ export function invalidateAfterMutation(path: string): void {
   else if (path.startsWith('/technicians')) roots = ['team', 'technicians', 'work-orders', 'assignment-options', 'case-context'];
   else if (path.startsWith('/inventory')) roots = ['inventory', 'stock-movements', 'overview', 'case-context'];
   else if (path === '/auto') roots = ['overview'];
+  else if (path.startsWith('/procurement') || path.startsWith('/verifications') || path.startsWith('/case-history') || path.startsWith('/demo')) {
+    roots = ['components', 'component-detail', 'verifications', 'purchase-orders', 'purchase-order', 'audit-events', 'inventory', 'stock-movements', 'overview', 'cases', 'work-orders', 'demo-session'];
+  }
   else if (/^\/(cases|work-orders|scenario)\//.test(path) || ['/diagnose', '/chat', '/triage'].includes(path)) {
     roots = ['overview', 'readings', 'cases', 'case', 'case-context', 'work-orders', 'assignment-options', 'inventory', 'stock-movements', 'technicians', 'team', 'purchases', 'notifications', 'inbox'];
   }
