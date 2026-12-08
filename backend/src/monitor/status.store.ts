@@ -7,6 +7,12 @@ export interface PumpStatus {
   latest?: Record<string, number>;
 }
 
+export function classifyStatusState(an: { flags: string[]; label: string; confidence: number; is_anomaly: boolean; anomaly_score: number; threshold: number }): PumpStatus['state'] {
+  if (an.flags.length) return 'kritis';
+  if ((an.label !== 'normal' && an.confidence >= 0.6) || (an.is_anomaly && an.anomaly_score <= an.threshold)) return 'waspada';
+  return 'normal';
+}
+
 @Injectable()
 export class StatusStore {
   map: Record<string, PumpStatus> = {};

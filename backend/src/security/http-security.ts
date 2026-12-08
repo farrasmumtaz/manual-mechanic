@@ -54,7 +54,7 @@ export function configureHttpSecurity(app: INestApplication, options: { origins?
   const standardJson = json({ limit: '128kb', strict: true, inflate: false });
   const chatJson = json({ limit: '3mb', strict: true, inflate: false });
   app.use((req: Request, res: Response, next: NextFunction) => {
-    const parser = req.method === 'POST' && req.path === '/api/chat' ? chatJson : standardJson;
+    const parser = req.method === 'POST' && /^\/api\/chat\/?$/.test(req.path) ? chatJson : standardJson;
     parser(req, res, next);
   });
   app.useGlobalPipes(new ValidationPipe({ whitelist: true, forbidNonWhitelisted: true, transform: true, forbidUnknownValues: true, validationError: { target: false, value: false } }));

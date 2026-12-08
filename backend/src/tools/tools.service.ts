@@ -1,4 +1,4 @@
-import { Injectable } from '@nestjs/common';
+import { Injectable, Logger } from '@nestjs/common';
 import { CONFIG } from '../config';
 import { assessRisk, COMP_KEYS, DISPLAY_SENSORS, FAULT_LABEL, FAULT_QUERY, type MaintenancePlan, asObj, now } from '../domain';
 import { DbService } from '../db/db.service';
@@ -31,6 +31,7 @@ export const TOOL_SPECS: [string, string, any][] = [
  */
 @Injectable()
 export class ToolsService {
+  private readonly log = new Logger('Tools');
   private cache = new Map<string, { version: string | number; a: Analysis }>();
   private zeroable?: Set<string>;
 
@@ -48,7 +49,8 @@ export class ToolsService {
   // ---------------------------------------------------------- sensor & ML
   async get_sensor_data(a: { pump_id: string; window?: number }) {
     if (!(await this.getPump(a.pump_id))) return { error: `unit tidak ditemukan: ${a.pump_id}` };
-    const n = Math.max(1, Math.min(Number(a.window ?? CONFIG.WINDOW), 300));
+    const rawWindow = Math.trunc(Number(a.window ?? CONFIG.WINDOW));
+    const n = Math.max(1, Math.min(Number.isFinite(rawWindow) && rawWindow > 0 ? rawWindow : CONFIG.WINDOW, 300));
     const rows = await this.sim.recent(a.pump_id, n);
     if (!rows.length) return { error: 'belum ada data sensor' };
     const last = rows[rows.length - 1];
@@ -114,7 +116,10 @@ export class ToolsService {
     const r: any = await this.analyze(a.pump_id);
     if (r.error) return r;
     const comps: any = {};
-    for (const k of COMP_KEYS) comps[k] = { level: r.components[k].level, severity: r.components[k].severity, confidence: r.components[k].confidence };
+    for (const k of COMP_KEYS) {
+      const c = r.components?.[k];
+      if (c) comps[k] = { level: c.level, severity: c.severity, confidence: c.confidence };
+    }
     return { pump_id: a.pump_id, label: r.label, confidence: r.confidence, probs: r.probs, components: comps };
   }
 
@@ -149,9 +154,12 @@ export class ToolsService {
   }
 
   // ---------------------------------------------------------- inventory
+  private escapeLike(value: string): string { return value.toLowerCase().replace(/[\\%_]/g, '\\$&'); }
+
   async check_inventory(a: { part_name: string }) {
-    if (!a.part_name) return { error: 'nama part kosong' };
-    const r = await this.db.one('SELECT * FROM inventory WHERE LOWER(name) LIKE $1', [`%${a.part_name.toLowerCase()}%`]);
+    const query = a.part_name?.trim();
+    if (!query) return { error: 'nama part kosong' };
+    const r = await this.db.one("SELECT * FROM inventory WHERE part_id=$1 OR LOWER(name) LIKE $2 ESCAPE '\\' ORDER BY CASE WHEN part_id=$1 THEN 0 WHEN LOWER(name)=LOWER($1) THEN 1 ELSE 2 END, part_id LIMIT 1", [query, `%${this.escapeLike(query)}%`]);
     if (!r) return { found: false, part_name: a.part_name };
     return { found: true, part_id: r.part_id, name: r.name, stock: Number(r.stock), available: Number(r.stock) > 0, location: r.location };
   }
@@ -185,18 +193,36 @@ export class ToolsService {
       if ('error' in analysis) return { error: `Tindakan ditunda: ${analysis.error}` };
       if (!(await this.check_sensor_validity({ pump_id: a.pump_id })).valid) return { error: 'Sensor perlu diperiksa sebelum perbaikan.' };
       const highRisk = [a.risk, approvedCase?.risk, state.risk, state.plan?.risk, assessRisk(analysis.label, analysis.components, analysis.flags)].includes('tinggi');
-      const approved = a.approved === true && state.approved_by && approvedCase?.status === 'menunggu_persetujuan' && state.plan;
-      if (highRisk && !(approved && state.plan.risk === 'tinggi')) return { error: 'tindakan berisiko tinggi membutuhkan persetujuan manusia', requires_approval: true };
+      const approved = a.approved === true && !!state.approved_by && approvedCase?.status === 'menunggu_persetujuan' && !!state.plan;
+      if (highRisk && !approved) return { error: 'tindakan berisiko tinggi membutuhkan persetujuan manusia', requires_approval: true };
       const confidence = state.plan?.confidence ?? analysis.confidence;
       if (confidence < CONFIG.CONF_ACT && !approved) return { error: 'Keyakinan diagnosis belum cukup untuk perbaikan otomatis. Minta klarifikasi atau eskalasi inspeksi.', requires_clarification: true };
-      if (analysis.label === 'normal') return { error: 'Belum ada diagnosis gangguan untuk perbaikan. Gunakan jalur inspeksi.' };
+      if (analysis.label === 'normal' && !approved && (!state.plan?.fault || state.plan.fault === 'normal')) return { error: 'Belum ada diagnosis gangguan untuk perbaikan. Gunakan jalur inspeksi.' };
+    }
+    let resolvedPart = '';
+    const rawPart = String(a.part ?? '').trim();
+    if (rawPart && !/^(-|none|n\/a|tidak ada|kosong)$/i.test(rawPart)) {
+      if (typeof this.db.q === 'function') {
+        const byId = await this.db.q<{ part_id: string; name: string | null }>('SELECT part_id, name FROM inventory WHERE part_id=$1 ORDER BY part_id', [rawPart]);
+        if (byId.length === 1) resolvedPart = byId[0].part_id;
+        else {
+          const exact = await this.db.q<{ part_id: string; name: string | null }>('SELECT part_id, name FROM inventory WHERE LOWER(name)=LOWER($1) ORDER BY part_id', [rawPart]);
+          if (exact.length === 1) resolvedPart = exact[0].name ?? exact[0].part_id;
+          else if (exact.length > 1) return { error: 'Nama part cocok dengan beberapa item inventaris. Gunakan ID part dari check_inventory.' };
+          else {
+            const partial = await this.db.q<{ part_id: string; name: string | null }>("SELECT part_id, name FROM inventory WHERE LOWER(name) LIKE $1 ESCAPE '\\' ORDER BY part_id", [`%${this.escapeLike(rawPart)}%`]);
+            if (partial.length === 1) resolvedPart = partial[0].name ?? partial[0].part_id;
+            else return { error: 'Part tidak ditemukan secara unik di inventaris. Periksa nama atau ID part melalui check_inventory.' };
+          }
+        }
+      } else resolvedPart = rawPart;
     }
     return this.db.transaction(async () => {
       if (!await this.db.one('SELECT id FROM pumps WHERE id=$1 FOR UPDATE', [a.pump_id])) return { error: 'unit tidak ditemukan' };
       const duplicate = await this.db.client.workOrder.findFirst({ where: { pump_id: a.pump_id, OR: [{ title: a.title }, ...(a.case_id ? [{ case_id: a.case_id }] : [])], status: { notIn: ['selesai', 'dibatalkan'] } } });
       if (duplicate) return { id: duplicate.id, duplicate: true };
       const id = await this.db.nextId('WO', 'work_orders');
-      await this.db.client.workOrder.create({ data: { id, pump_id: a.pump_id, case_id: a.case_id || null, title: a.title, description: a.description, priority: a.priority, status: 'terbuka', part: a.part ?? '', created_at: now() } });
+      await this.db.client.workOrder.create({ data: { id, pump_id: a.pump_id, case_id: a.case_id || null, title: a.title, description: a.description, priority: a.priority, status: 'terbuka', part: resolvedPart, created_at: now() } });
       return { id, pump_id: a.pump_id, priority: a.priority, status: 'terbuka' };
     });
   }
@@ -274,10 +300,13 @@ export class ToolsService {
   }
 
   async escalate_to_senior(a: { pump_id: string; summary: string; case_id?: string }) {
-    const wo: any = await this.create_work_order({ pump_id: a.pump_id, title: `Eskalasi diagnosis ${a.pump_id}`, description: `Inspeksi oleh teknisi senior; perbaikan berisiko tetap membutuhkan persetujuan supervisor. ${a.summary}`, priority: 'tinggi', case_id: a.case_id, risk: 'sedang' }, true);
-    const sched: any = wo.id ? await this.schedule_technician({ work_order_id: wo.id, skill: 'mekanik', senior: true }) : {};
-    const n = await this.send_notification({ recipient: sched.technician ?? 'supervisor', message: `ESKALASI ${a.pump_id}: ${a.summary}` });
-    return { work_order: wo, schedule: sched, notification: n };
+    return this.db.transaction(async () => {
+      const wo: any = await this.create_work_order({ pump_id: a.pump_id, title: `Eskalasi diagnosis ${a.pump_id}`, description: `Inspeksi oleh teknisi senior; perbaikan berisiko tetap membutuhkan persetujuan supervisor. ${a.summary}`, priority: 'tinggi', case_id: a.case_id, risk: 'sedang' }, true);
+      if (!wo.id) return { error: wo.error ?? 'work order eskalasi gagal dibuat', work_order: wo };
+      const sched: any = await this.schedule_technician({ work_order_id: wo.id, skill: 'mekanik', senior: true });
+      const n = await this.send_notification({ recipient: sched.technician ?? 'supervisor', message: `ESKALASI ${a.pump_id}: ${a.summary}` });
+      return { work_order: wo, schedule: sched, notification: n };
+    });
   }
 
   // ---------------------------------------------------------- riwayat
@@ -297,7 +326,11 @@ export class ToolsService {
       if (name === 'get_sensor_data' && res && typeof res === 'object') { const { rows, ...rest } = res; return rest; }
       return res;
     } catch (e: any) {
-      return { error: `${e?.name ?? 'Error'}: ${e?.message ?? e}` };
+      const code = typeof e?.code === 'string' ? e.code : '';
+      const isDbError = /^P\d{4}$/.test(code) || /^[0-9A-Z]{5}$/.test(code) || String(e?.name ?? '').startsWith('Prisma');
+      if (this.db.inTransaction && isDbError) throw e;
+      this.log.error(`Tool ${name} gagal: ${e instanceof Error ? e.message : String(e)}`);
+      return { error: `Tool ${name} gagal dijalankan.` };
     }
   }
 }

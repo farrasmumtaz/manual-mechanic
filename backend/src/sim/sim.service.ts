@@ -49,9 +49,11 @@ export class SimService {
   async init(pumpIds: string[]) {
     for (const id of pumpIds) {
       this.state[id] = { fault: null, severity: 0, rate: 0, dropout: null };
+      if (!CONFIG.SIM_ENABLED) continue;
       const rows = await this.db.q('SELECT ts, features FROM sensor_readings WHERE pump_id=$1 ORDER BY id DESC LIMIT $2', [id, KEEP]);
       this.ring[id] = rows.reverse().map((r: any) => ({ ts: Number(r.ts), features: asObj(r.features) }));
     }
+    if (!CONFIG.SIM_ENABLED) return;
     for (const id of pumpIds) {
       if (this.ring[id].length < 40) {
         const t0 = now() - 40 * CONFIG.TICK_SECONDS;
@@ -103,9 +105,16 @@ export class SimService {
   }
 
   async recent(id: string, n: number): Promise<Reading[]> {
-    if (CONFIG.SIM_ENABLED) return (this.ring[id] || []).slice(-n);
+    const limit = Math.max(1, Math.min(Number.isFinite(n) ? Math.trunc(n) : 1, 300));
+    if (CONFIG.SIM_ENABLED) {
+      if (!this.ring[id]) {
+        const rows = await this.db.q('SELECT ts, features FROM sensor_readings WHERE pump_id=$1 ORDER BY id DESC LIMIT $2', [id, KEEP]);
+        this.ring[id] = rows.reverse().map((r: any) => ({ ts: Number(r.ts), features: asObj(r.features) }));
+      }
+      return this.ring[id].slice(-limit);
+    }
     // Serverless instances must read committed data rather than another instance's old snapshot.
-    const rows = await this.db.q<{ id: bigint; ts: number; features: unknown }>('SELECT id, ts, features FROM sensor_readings WHERE pump_id=$1 ORDER BY id DESC LIMIT $2', [id, n]);
+    const rows = await this.db.q<{ id: bigint; ts: number; features: unknown }>('SELECT id, ts, features FROM sensor_readings WHERE pump_id=$1 ORDER BY id DESC LIMIT $2', [id, limit]);
     return rows.reverse().map(row => ({
       id: String(row.id), ts: Number(row.ts), features: asObj(row.features, {}) as Record<string, number>,
     }));

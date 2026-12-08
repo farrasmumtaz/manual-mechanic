@@ -37,6 +37,7 @@ export class DbService implements OnModuleInit, OnModuleDestroy {
     this.prisma = new PrismaClient({ adapter: new PrismaPg({ connectionString: url.toString(), ssl: supabase ? { rejectUnauthorized: true, ca: readFileSync(join(ROOT, 'certs', 'supabase-ca.crt'), 'utf8') } : undefined, max: Number(process.env.DB_POOL_MAX || 5), connectionTimeoutMillis: 10000 }) });
   }
   get client(): Prisma.TransactionClient { return this.context.getStore() ?? this.prisma; }
+  get inTransaction(): boolean { return !!this.context.getStore(); }
   async onModuleInit() {
     await this.prisma.$connect();
     // Schema changes are explicit Prisma migrations, never performed by application startup.

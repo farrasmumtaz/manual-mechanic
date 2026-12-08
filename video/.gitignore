@@ -1,0 +1,10 @@
+node_modules/
+.venv/
+output/
+private/
+.env
+public/audio/
+public/clips/
+public/captures/
+public/models/
+public/capture-manifest.json

@@ -73,8 +73,12 @@ export class ApiController {
   async readings(@Param('id') id: string, @Query('limit') limit = '60') {
     const p = await this.db.one('SELECT * FROM pumps WHERE id=$1', [id]);
     if (!p) throw bad('unit tidak ditemukan', 404);
-    const n = Math.max(2, Math.min(Number(limit) || 60, 240));
+    const rawLimit = Math.trunc(Number(limit));
+    const n = Math.max(2, Math.min(Number.isFinite(rawLimit) && rawLimit > 0 ? rawLimit : 60, 240));
     const rows = (await this.sim.recent(id, n)).map((r) => ({ ts: r.ts, ...this.sim.display(r.features) }));
+    if ((!CONFIG.SIM_ENABLED || !this.status.map[id]) && typeof this.monitor?.computeStatus === 'function') {
+      this.status.map[id] = await this.monitor.computeStatus(id);
+    }
     const sensors = DISPLAY_SENSORS.map((s) => ({ key: s, ...this.sim.profiles.sensors[s] }));
     return { pump: p, sensors, nominal: this.sim.nominalDisplay(), readings: rows, status: this.status.map[id] ?? null, components: this.sim.profiles.components };
   }
@@ -98,7 +102,10 @@ export class ApiController {
 
   @Post('triage')
   @RatePolicy('ai')
-  triage() { return this.agent.triage('manual'); }
+  async triage() {
+    if (!CONFIG.SIM_ENABLED && typeof this.monitor?.refreshStatus === 'function') await this.monitor.refreshStatus();
+    return this.agent.triage('manual');
+  }
 
   @Get('cases')
   listCases() { return this.cases.list(40); }
@@ -122,7 +129,8 @@ export class ApiController {
     let preview: { title: string; priority: string; part: string | null; stock: number | null; inventory_found: boolean; skill: string; senior: boolean; existing_order: string | null } | null = null;
     if (plan && FAULT_LABEL[plan.fault]) {
       const part = FAULT_PART[plan.fault] ?? '';
-      const inventory = part ? await this.db.one('SELECT name, stock FROM inventory WHERE LOWER(name) LIKE $1', [`%${part.toLowerCase()}%`]) : null;
+      const escapedPart = part.toLowerCase().replace(/[\\%_]/g, '\\$&');
+      const inventory = part ? await this.db.one("SELECT name, stock FROM inventory WHERE LOWER(name) LIKE $1 ESCAPE '\\' ORDER BY part_id LIMIT 1", [`%${escapedPart}%`]) : null;
       const title = `${FAULT_LABEL[plan.fault]} pada ${c.pump_id}`;
       const existing = await this.db.client.workOrder.findFirst({ where: { pump_id: c.pump_id, title, status: { notIn: ['selesai', 'dibatalkan'] } }, select: { id: true } });
       preview = { title, priority: ['rendah', 'sedang', 'tinggi'].includes(plan.risk) ? plan.risk : 'sedang', part: part || null, stock: inventory ? Number(inventory.stock) : null, inventory_found: !!inventory, skill: FAULT_SKILL[plan.fault] ?? 'mekanik', senior: plan.risk === 'tinggi', existing_order: existing?.id ?? null };
@@ -137,9 +145,10 @@ export class ApiController {
 
   @Post('cases/:id/approve')
   @SetMetadata('roles', ['supervisor'])
-  async approve(@Param('id') id: string, @Headers('x-role') role?: string) {
+  async approve(@Param('id') id: string, @Headers('x-role') role?: string, @Req() req?: Request) {
     this.needSupervisor(role);
-    return this.fail(await this.agent.approve(id));
+    const actor = req && typeof this.auth?.current === 'function' ? (await this.auth.current(req))?.username ?? (role || 'supervisor') : (role || 'supervisor');
+    return this.fail(await this.agent.approve(id, actor));
   }
 
   @Post('cases/:id/reject')
@@ -168,7 +177,7 @@ export class ApiController {
   inventory() { return this.db.q('SELECT * FROM inventory ORDER BY part_id'); }
 
   @Get('technicians')
-  technicians() { return this.db.q('SELECT * FROM technicians ORDER BY id'); }
+  technicians() { return this.db.q('SELECT id, name, skill, level, available, contact FROM technicians ORDER BY id'); }
 
   @Get('purchase-requests')
   async purchases() {

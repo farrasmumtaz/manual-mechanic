@@ -24,9 +24,9 @@ function Health({ data, labels }: { data: ReadingsResp; labels: Record<string, s
           <div className="comp-row" key={k}>
             <div className="top">
               <span className="name">{meta?.name ?? k}</span>
-              <span className="sub">{meta?.meaning[String(c.level)] ?? c.level} · {pct(c.confidence)}</span>
+              <span className="sub num">{meta?.meaning[String(c.level)] ?? c.level} · {pct(c.confidence)}</span>
             </div>
-            <div className="bar"><i className={tone} style={{ width: `${Math.max(4, c.p_degraded * 100)}%` }} /></div>
+            <div className="bar"><i className={tone} style={{ transform: `scaleX(${Math.max(0.04, Math.min(1, c.p_degraded))})` }} /></div>
           </div>
         );
       })}
@@ -37,8 +37,9 @@ function Health({ data, labels }: { data: ReadingsResp; labels: Record<string, s
 
 export default function Dashboard({ ov, canManage, selected, onSelect, onOpenCase, onBack, flash, refresh }: { ov: Overview; canManage: boolean; selected: string | null; onSelect: (id: string) => void; onOpenCase: (id: string) => void; onBack?: () => void; flash: (m: string) => void; refresh: () => void }) {
   const sel = selected ?? ov.pumps[0]?.id ?? '';
+  const pump: Pump | undefined = ov.pumps.find((p) => p.id === sel);
   const loadReadings = useCallback((signal: AbortSignal) => api.readings(sel, 60, signal), [sel]);
-  const readings = usePolling(loadReadings, Math.max(10000, ov.tick_seconds * 1000), !!sel, ['readings', sel, 60], 10000);
+  const readings = usePolling(loadReadings, Math.max(10000, ov.tick_seconds * 1000), !!pump, ['readings', sel, 60], 10000);
   const data = readings.data;
   const cases = usePolling(api.cases, 30000, true, ['cases', 'all']);
   const workOrders = usePolling(api.workOrders, 30000, true, ['work-orders', 'all']);
@@ -54,12 +55,14 @@ export default function Dashboard({ ov, canManage, selected, onSelect, onOpenCas
   const [fault, setFault] = useState('cooler');
   const [sudden, setSudden] = useState(false);
   const [triageResult, setTriageResult] = useState<Awaited<ReturnType<typeof api.triage>> | null>(null);
+  const mounted = useRef(true);
+  useEffect(() => () => { mounted.current = false; }, []);
+  const simPump = ov.pumps.some((p) => p.id === faultPump) ? faultPump : (ov.pumps[0]?.id ?? '');
 
   const count = (s: string) => ov.pumps.filter((p) => p.status.state === s).length;
   const assessed = ov.pumps.filter((p) => ['normal', 'waspada', 'kritis'].includes(p.status.state)).length;
   const unassessed = ov.pumps.length - assessed;
   const openCases = ov.pumps.filter((p) => p.open_case).length;
-  const pump: Pump | undefined = ov.pumps.find((p) => p.id === sel);
   const heading = useRef<HTMLHeadingElement>(null);
   useEffect(() => { if (selected) heading.current?.focus(); }, [selected]);
   const pendingCases = cases.data?.filter((c) => ['menunggu_persetujuan', 'menunggu_klarifikasi'].includes(c.status)) ?? [];
@@ -67,14 +70,14 @@ export default function Dashboard({ ov, canManage, selected, onSelect, onOpenCas
 
   const run = async (fn: () => Promise<unknown>, ok: string) => {
     setBusy(true);
-    try { await fn(); flash(ok); refresh(); void readings.refresh(); void cases.refresh(); void workOrders.refresh(); } catch (e: unknown) { flash(errorMessage(e)); } finally { setBusy(false); }
+    try { await fn(); if (mounted.current) { flash(ok); refresh(); void readings.refresh(); void cases.refresh(); void workOrders.refresh(); } } catch (e: unknown) { if (mounted.current) flash(errorMessage(e)); } finally { if (mounted.current) setBusy(false); }
   };
 
   if (!ov.pumps.length) return <div className="page"><h1>Ringkasan unit</h1><div className="card" style={{ marginTop: 16 }}><Empty>Belum ada unit terdaftar. Hubungi supervisor untuk menyiapkan daftar unit yang akan dipantau.</Empty></div></div>;
 
   return (
     <div className="page">
-      {selected && <div className="page-head"><div><button type="button" className="link-button" onClick={onBack}>← Kembali ke peta</button><h1 ref={heading} tabIndex={-1}>{pump ? `${pump.id} · ${pump.name}` : 'Unit tidak ditemukan'}</h1>{pump && <p>{pump.location} · {pump.model} · <StateBadge state={pump.status.state} /></p>}</div></div>}
+      {selected && <div className="page-head"><div><button type="button" className="link-button" onClick={onBack}>← Kembali ke peta</button><h1 ref={heading} tabIndex={-1}>{pump ? <><span className="plate">{pump.id}</span> · {pump.name}</> : 'Unit tidak ditemukan'}</h1>{pump && <p>{pump.location} · {pump.model} · <StateBadge state={pump.status.state} /></p>}</div></div>}
       <details className="fleet-overview" open={selected ? undefined : true}><summary>Ringkasan seluruh unit dan tindakan</summary>
       <div className="page-head">
         <div>
@@ -105,10 +108,10 @@ export default function Dashboard({ ov, canManage, selected, onSelect, onOpenCas
       </div>
 
       {triageResult && <section className="card triage-result" aria-live="polite" aria-labelledby="triage-result-title">
-        <div className="card-h"><h3 id="triage-result-title">Hasil analisis prioritas</h3><span className="sub">{triageResult.cases.length} unit diproses</span></div>
+        <div className="card-h"><h3 id="triage-result-title">Hasil analisis prioritas</h3><span className="sub num">{triageResult.cases.length} unit diproses</span></div>
         <div className="card-b">
           {triageResult.cases.length === 0 ? <p>Tidak ada unit yang memerlukan analisis prioritas saat ini.</p> : triageResult.cases.map((result) => <div className="attention-row" key={result.pump_id}>
-            <div><b>{result.pump_id}</b><div className="sub">{result.status ? CASE[result.status]?.[1] ?? result.status : 'Status kasus belum tersedia'}</div></div>
+            <div><span className="plate">{result.pump_id}</span><div className="sub">{result.status ? CASE[result.status]?.[1] ?? result.status : 'Status kasus belum tersedia'}</div></div>
             {result.case_id && <button className="btn sm" onClick={() => onOpenCase(result.case_id!)}>Lihat kasus {result.case_id}</button>}
           </div>)}
         </div>
@@ -121,13 +124,13 @@ export default function Dashboard({ ov, canManage, selected, onSelect, onOpenCas
           {pendingCases.map((c) => {
             const current = ov.pumps.find((p) => p.id === c.pump_id);
             return <div className="attention-row" key={c.id}><div>
-              <b>{c.pump_id ?? 'Unit'} · {c.status === 'menunggu_persetujuan' ? 'Menunggu persetujuan supervisor' : 'Menunggu jawaban teknisi'}</b>
-              <div className="sub">Kasus {c.id} · Dibuat {fmtTime(c.created_at)}</div>
+              <b>{c.pump_id ? <span className="plate">{c.pump_id}</span> : 'Unit'} · {c.status === 'menunggu_persetujuan' ? 'Menunggu persetujuan supervisor' : 'Menunggu jawaban teknisi'}</b>
+              <div className="sub">Kasus <span className="mono">{c.id}</span> · Dibuat <span className="mono">{fmtTime(c.created_at)}</span></div>
               <div className="attention-summary">{c.summary}</div>
               {current && <div className="sub">Kondisi unit saat ini: <StateBadge state={current.status.state} /></div>}
             </div><button className="btn sm" onClick={() => onOpenCase(c.id)}>{c.status === 'menunggu_persetujuan' ? 'Tinjau persetujuan' : 'Jawab pertanyaan'} <span className="sr-only">{c.id}</span></button></div>;
           })}
-          {ov.pumps.filter((p) => ['kritis', 'sensor', 'ml_error'].includes(p.status.state) && !pendingCases.some((c) => c.id === p.open_case)).map((p) => <div className="attention-row" key={p.id}><div><b>{p.id} · {p.name}</b> <StateBadge state={p.status.state} /></div><button className="btn sm" onClick={() => p.open_case ? onOpenCase(p.open_case) : onSelect(p.id)}>Periksa unit</button></div>)}
+          {ov.pumps.filter((p) => ['kritis', 'sensor', 'ml_error'].includes(p.status.state) && !pendingCases.some((c) => c.id === p.open_case)).map((p) => <div className="attention-row" key={p.id}><div><b><span className="plate">{p.id}</span> · {p.name}</b> <StateBadge state={p.status.state} /></div><button className="btn sm" onClick={() => p.open_case ? onOpenCase(p.open_case) : onSelect(p.id)}>Periksa unit</button></div>)}
           {cases.data && !cases.data.some((c) => ['menunggu_persetujuan', 'menunggu_klarifikasi'].includes(c.status)) && !ov.pumps.some((p) => ['kritis', 'sensor', 'ml_error'].includes(p.status.state)) && <Empty>Tidak ada tindakan mendesak.</Empty>}
         </div>
       </section>
@@ -138,7 +141,7 @@ export default function Dashboard({ ov, canManage, selected, onSelect, onOpenCas
           <tbody>
             {visiblePumps.map((p) => (
               <tr key={p.id} className={p.id === sel ? 'sel' : ''}>
-                <td className="id"><button className="link-button" aria-pressed={p.id === sel} onClick={() => onSelect(p.id)}>{p.id}</button></td>
+                <td className="id"><button className="link-button" aria-pressed={p.id === sel} onClick={() => onSelect(p.id)}><span className="plate">{p.id}</span></button></td>
                 <td>{p.name}<div className="sub">{p.location}</div></td>
                 <td>{p.criticality}</td>
                 <td><StateBadge state={p.status.state} /></td>
@@ -160,11 +163,11 @@ export default function Dashboard({ ov, canManage, selected, onSelect, onOpenCas
         <div className="grid unit-detail">
           <div className="card">
             <div className="card-h">
-              <div><h3>{pump.id} · {pump.name}</h3><div className="sub">Grafik 60 siklus terakhir. Garis putus-putus = rata-rata kondisi sehat.</div>{pump.open_case && <div className="sub">Kasus {pump.open_case} masih terbuka; diagnosis sebelumnya dapat berbeda dari kondisi sensor saat ini.</div>}</div>
+              <div><h3><span className="plate">{pump.id}</span> · {pump.name}</h3><div className="sub">Grafik 60 siklus terakhir. Garis putus-putus = rata-rata kondisi sehat.</div>{pump.open_case && <div className="sub">Kasus <span className="mono">{pump.open_case}</span> masih terbuka; diagnosis sebelumnya dapat berbeda dari kondisi sensor saat ini.</div>}</div>
               <div className="row">
                 {pump.open_case && <button className="btn sm" onClick={() => onOpenCase(pump.open_case!)}>Buka kasus {pump.open_case}</button>}
                 <button className="btn sm primary" disabled={busy || !!pump.open_case}
-                  onClick={() => run(async () => { const c = await api.diagnose(pump.id, '', false); onOpenCase(c.id); }, 'Analisis selesai')}>
+                  onClick={() => run(async () => { const c = await api.diagnose(pump.id, '', false); if (mounted.current) onOpenCase(c.id); }, 'Analisis selesai')}>
                   Analisis unit ini
                 </button>
               </div>
@@ -177,7 +180,7 @@ export default function Dashboard({ ov, canManage, selected, onSelect, onOpenCas
               <div className="card-b"><Health data={data} labels={ov.fault_labels} /></div>
             </div>
             <div className="card"><div className="card-h"><h3>Tindakan berikutnya</h3></div><div className="card-b"><p>{pump.open_case ? 'Buka kasus untuk meninjau diagnosis, bukti, dan keputusan yang diperlukan.' : pump.status.state === 'normal' ? 'Terus pantau kondisi unit.' : 'Analisis unit untuk menentukan pemeriksaan berikutnya.'}</p><div className="sub">{pump.model} · {pump.location}</div>{pump.status.error && <p role="alert">{pump.status.error}</p>}</div></div>
-            <div className="card"><div className="card-h"><h3>Work order unit</h3></div><div className="card-b"><RequestState {...workOrders} retry={workOrders.refresh} />{workOrders.data?.filter((w) => w.pump_id === pump.id).map((w) => <div className="attention-row" key={w.id}><div><b>{w.id}</b><div>{w.title}</div><div className="sub"><WorkOrderBadge status={w.status} /> · {w.technician ?? 'Belum ditugaskan'}</div></div>{w.case_id && <button className="btn sm" onClick={() => onOpenCase(w.case_id)}>Kasus</button>}</div>)}{workOrders.data && !workOrders.data.some((w) => w.pump_id === pump.id) && <Empty>Belum ada work order untuk unit ini.</Empty>}</div></div>
+            <div className="card"><div className="card-h"><h3>Work order unit</h3></div><div className="card-b"><RequestState {...workOrders} retry={workOrders.refresh} />{workOrders.data?.filter((w) => w.pump_id === pump.id).map((w) => <div className="attention-row" key={w.id}><div><span className="plate">{w.id}</span><div>{w.title}</div><div className="sub"><WorkOrderBadge status={w.status} /> · {w.technician ?? 'Belum ditugaskan'}</div></div>{w.case_id && <button className="btn sm" onClick={() => onOpenCase(w.case_id)}>Kasus</button>}</div>)}{workOrders.data && !workOrders.data.some((w) => w.pump_id === pump.id) && <Empty>Belum ada work order untuk unit ini.</Empty>}</div></div>
             {data.status?.flags && data.status.flags.length > 0 && (
               <div className="callout warn"><b>Ambang kritis</b><div className="sub">{data.status.flags.join('; ')}</div></div>
             )}
@@ -194,11 +197,11 @@ export default function Dashboard({ ov, canManage, selected, onSelect, onOpenCas
         <div className="card-b row wrap">
           <button className="btn" disabled={busy} onClick={() => run(() => api.scenarioStart(), 'Skenario demo dimulai: Pump-02 memburuk bertahap, Pump-03 kebocoran berat mendadak')}>Mulai skenario demo</button>
           <span className="sub">atau</span>
-          <select aria-label="Unit simulasi" className="sel" value={faultPump} onChange={(e) => setFaultPump(e.target.value)}>{ov.pumps.map((p) => <option key={p.id}>{p.id}</option>)}</select>
+          <select aria-label="Unit simulasi" className="sel" value={simPump} onChange={(e) => setFaultPump(e.target.value)}>{ov.pumps.map((p) => <option key={p.id}>{p.id}</option>)}</select>
           <select aria-label="Jenis gangguan simulasi" className="sel" value={fault} onChange={(e) => setFault(e.target.value)}>{FAULTS.map(([k, l]) => <option key={k} value={k}>{l}</option>)}</select>
           <select aria-label="Perkembangan gangguan" className="sel" value={sudden ? 'y' : 'n'} onChange={(e) => setSudden(e.target.value === 'y')}><option value="n">Memburuk bertahap</option><option value="y">Langsung parah</option></select>
-          <button className="btn" disabled={busy} onClick={() => run(() => api.scenarioFault(faultPump, fault, sudden), `Gangguan disuntikkan ke ${faultPump}`)}>Suntik gangguan</button>
-          <button className="btn" disabled={busy} onClick={() => run(() => api.scenarioDropout(faultPump, 'VS1'), `Sensor getaran ${faultPump} dimatikan`)}>Matikan sensor getaran</button>
+          <button className="btn" disabled={busy || !simPump} onClick={() => run(() => api.scenarioFault(simPump, fault, sudden), `Gangguan disuntikkan ke ${simPump}`)}>Suntik gangguan</button>
+          <button className="btn" disabled={busy || !simPump} onClick={() => run(() => api.scenarioDropout(simPump, 'VS1'), `Sensor getaran ${simPump} dimatikan`)}>Matikan sensor getaran</button>
           <span className="spacer" />
           <button className="btn danger" disabled={busy} onClick={() => setConfirmReset(true)}>Reset semua unit</button>
         </div>
