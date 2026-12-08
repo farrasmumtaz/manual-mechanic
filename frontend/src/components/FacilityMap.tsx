@@ -217,7 +217,7 @@ export default function FacilityMap({ ov, updated, freshness, demoRole = false, 
     <section className="facility card" aria-labelledby="facility-title">
       <div className="facility-head">
         <div>
-          <h2 id="facility-title">Peta kondisi unit <span className="badge info">Visualisasi representatif</span></h2>
+          <h2 id="facility-title">Peta kondisi unit <span className="badge b-info">Visualisasi representatif</span></h2>
           <p>Model detail Blender (Draco GLB) memetakan seluruh 17 sensor &amp; 34 fitur ML UCI. {pump ? <strong>{PHASE_LABEL[explosion.phase]}</strong> : ''}</p>
         </div>
         {freshness ?? (updated != null && <span className="sub">Pembaruan terakhir: <time className="mono" dateTime={new Date(updated).toISOString()}>{new Date(updated).toLocaleTimeString('id-ID')}</time></span>)}
@@ -301,7 +301,7 @@ export default function FacilityMap({ ov, updated, freshness, demoRole = false, 
             <div className="facility-panel-head"><h3>Unit terpilih</h3><button className="btn sm" onClick={() => { setZoom(1); setPan([0, 0]); setSelectedItem(null); setExplosion(createInitialExplosionState()); onSelect(null); }}>Tutup</button></div>
             <strong><span className="plate">{pump.id}</span> · {pump.name}</strong>
             <span className="sub">{pump.location} · {pump.model}</span>
-            <div className="row wrap"><StateBadge state={pump.status.state} /><span className="badge info">{PHASE_LABEL[explosion.phase]}</span></div>
+            <div className="row wrap"><StateBadge state={pump.status.state} /><span className="badge b-info">{PHASE_LABEL[explosion.phase]}</span></div>
             <dl className="facility-facts"><div><dt>Dugaan model</dt><dd>{label && label !== 'sensor' ? ov.fault_labels[label] ?? label : 'Belum tersedia'}</dd></div><div><dt>Keyakinan</dt><dd className="num">{pct(pump.status.confidence)}</dd></div><div><dt>Work order terbuka</dt><dd className="num">{pump.open_work_orders}</dd></div><div><dt>Kasus terbuka</dt><dd>{pump.open_case ? <span className="plate">{pump.open_case}</span> : 'Tidak ada'}</dd></div></dl>
             {pump.status.error && <p role="status">{pump.status.error}</p>}
             {pump.status.flags && pump.status.flags.length > 0 && <p><b>Alasan perhatian:</b> {pump.status.flags.join('; ')}</p>}
@@ -327,7 +327,7 @@ export default function FacilityMap({ ov, updated, freshness, demoRole = false, 
                         onClick={() => partCfg && setSelectedItem({ kind: 'part', id: partCfg.id })}
                       >
                         <span>{comp.name}</span>
-                        <span className={`badge ${comp.display_state === 'hijau' ? 'ok' : comp.display_state === 'kuning' ? 'warn' : comp.display_state === 'merah' ? 'bad' : 'info'}`}>
+                        <span className={`badge ${comp.display_state === 'hijau' ? 'b-ok' : comp.display_state === 'kuning' ? 'b-warn' : comp.display_state === 'merah' ? 'b-bad' : 'b-info'}`}>
                           <span aria-hidden="true">{comp.status_icon}</span> {comp.display_state}
                         </span>
                       </button>

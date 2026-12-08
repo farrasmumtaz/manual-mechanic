@@ -25,12 +25,12 @@ export default function SensorDetailPanel({
   if (sensor) {
     const badgeClass =
       sensor.status === 'kritis'
-        ? 'bad'
+        ? 'b-bad'
         : sensor.status === 'waspada'
-          ? 'warn'
+          ? 'b-warn'
           : sensor.status === 'unavailable'
-            ? 'info'
-            : 'ok';
+            ? 'b-info'
+            : 'b-ok';
 
     return (
       <section className="component-detail card card-b" aria-label={`Detail sensor ${sensor.config.key}`}>
@@ -48,9 +48,9 @@ export default function SensorDetailPanel({
           <strong>{sensor.config.label}</strong>
           <span className={`badge ${badgeClass}`}>{sensor.statusLabel}</span>
           {sensor.config.virtual ? (
-            <span className="badge info">Sensor Virtual / Terhitung</span>
+            <span className="badge b-info">Sensor Virtual / Terhitung</span>
           ) : (
-            <span className="badge info">Sensor Fisik Sirkuit</span>
+            <span className="badge b-info">Sensor Fisik Sirkuit</span>
           )}
         </div>
 
@@ -131,7 +131,7 @@ export default function SensorDetailPanel({
         </div>
         <div className="row wrap" style={{ marginTop: 8 }}>
           <strong>{part.config.label}</strong>
-          <span className="badge info">{part.statusLabel}</span>
+          <span className="badge b-info">{part.statusLabel}</span>
         </div>
         <p className="sub" style={{ marginTop: 6 }}>
           Bagian mekanik pendukung ini tidak memiliki target klasifikasi tersendiri pada model ML UCI sehingga ditampilkan netral.

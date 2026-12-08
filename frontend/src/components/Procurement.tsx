@@ -277,10 +277,10 @@ export default function Procurement({
             <>
               <p><strong>{invCheckQuery.data.name}</strong> (<code>{invCheckQuery.data.part_number ?? invCheckQuery.data.part_id}</code>) · Lokasi {invCheckQuery.data.location}</p>
               <div className="row wrap">
-                <span className="badge info">Fisik: {invCheckQuery.data.physical_stock}</span>
-                <span className="badge info">Direservasi: {invCheckQuery.data.reserved_stock}</span>
-                <span className={`badge ${invCheckQuery.data.sufficient ? 'ok' : 'bad'}`}>Tersedia: {invCheckQuery.data.available_stock}</span>
-                <span className="badge info">Dalam Pesanan: {invCheckQuery.data.on_order_qty}</span>
+                <span className="badge b-info">Fisik: {invCheckQuery.data.physical_stock}</span>
+                <span className="badge b-info">Direservasi: {invCheckQuery.data.reserved_stock}</span>
+                <span className={`badge ${invCheckQuery.data.sufficient ? 'b-ok' : 'b-bad'}`}>Tersedia: {invCheckQuery.data.available_stock}</span>
+                <span className="badge b-info">Dalam Pesanan: {invCheckQuery.data.on_order_qty}</span>
               </div>
               {invCheckQuery.data.low_stock_note && <p className="sub">{invCheckQuery.data.low_stock_note}</p>}
               {invCheckQuery.data.sufficient ? (
@@ -337,7 +337,7 @@ export default function Procurement({
         <section className="card card-b" aria-labelledby="cmp-title">
           <div className="row wrap" style={{ justifyContent: 'space-between' }}>
             <h2 id="cmp-title">Hasil Perbandingan: {comparison.part_name} ({comparison.part_number})</h2>
-            <span className="badge warn">{comparison.catalog_label}</span>
+            <span className="badge b-warn">{comparison.catalog_label}</span>
           </div>
           <p><strong>Ringkasan:</strong> {comparison.recommendation_basis}</p>
           <div className="table-wrap">
@@ -366,7 +366,7 @@ export default function Procurement({
                     <td className="num">{opt.estimated_downtime_loss_idr != null ? `${idr(opt.estimated_downtime_loss_idr)} (${opt.estimated_wait_hours} jam)` : 'Tidak diestimasi'}</td>
                     <td className="num"><strong>{idr(opt.estimated_total_idr)}</strong></td>
                     <td>
-                      {opt.expired ? <span className="badge bad">Kedaluwarsa</span> : !opt.sufficient_qty ? <span className="badge warn">Stok kurang</span> : (
+                      {opt.expired ? <span className="badge b-bad">Kedaluwarsa</span> : !opt.sufficient_qty ? <span className="badge b-warn">Stok kurang</span> : (
                         <button
                           type="button"
                           className={`btn sm ${opt.offer_id === comparison.recommended_offer_id ? 'primary' : ''}`}
@@ -420,10 +420,10 @@ export default function Procurement({
                 <span className="sub">Unit: {selectedPo.pump_id} · Komponen: {selectedPo.component_id} · Supplier: {selectedPo.supplier_name}</span>
               </div>
               <div className="row wrap">
-                <span className={`badge ${selectedPo.status === 'DISPATCHED' || selectedPo.status === 'APPROVED' ? 'ok' : selectedPo.status === 'REJECTED' || selectedPo.status === 'CANCELLED' ? 'bad' : 'warn'}`}>
+                <span className={`badge ${selectedPo.status === 'DISPATCHED' || selectedPo.status === 'APPROVED' ? 'b-ok' : selectedPo.status === 'REJECTED' || selectedPo.status === 'CANCELLED' ? 'b-bad' : 'b-warn'}`}>
                   {selectedPo.status}
                 </span>
-                {selectedPo.is_demo && <span className="badge warn">DEMO</span>}
+                {selectedPo.is_demo && <span className="badge b-warn">DEMO</span>}
                 <a className="btn sm" href={api.poPdfUrl(selectedPo.id)} target="_blank" rel="noreferrer">Unduh PDF PO</a>
               </div>
             </div>

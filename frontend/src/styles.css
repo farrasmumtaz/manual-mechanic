@@ -661,6 +661,7 @@ button:focus-visible, a:focus-visible, summary:focus-visible { outline: 2px soli
 .component-list-fallback { margin-top: 12px; padding-top: 10px; border-top: 1px solid var(--border); }
 .component-list-fallback h4 { margin: 0 0 8px; font-size: 13px; }
 .component-list-grid { display: grid; gap: 6px; }
+.component-list-grid .facility-unit { width: 100%; justify-content: space-between; text-align: left; font-family: var(--font-sans); }
 .component-detail { margin-top: 14px; }
 .component-detail-body { display: grid; gap: 10px; margin-top: 8px; }
 .component-section h4 { margin: 0 0 6px; font-size: 13px; }
@@ -726,6 +727,7 @@ button:focus-visible, a:focus-visible, summary:focus-visible { outline: 2px soli
 .callout-pill[data-state="kritis"] .callout-sym { color: var(--bad); }
 .callout-pill[data-state="waspada"] { border-color: var(--warn); }
 .callout-pill[data-state="waspada"] .callout-sym { color: var(--warn); }
+.callout-pill[data-state="normal"] { border-color: var(--ok); }
 .callout-pill[data-state="normal"] .callout-sym { color: var(--ok); }
 
 .callout-sensor { border-radius: 5px; justify-content: space-between; font-variant-numeric: tabular-nums; }
@@ -735,6 +737,8 @@ button:focus-visible, a:focus-visible, summary:focus-visible { outline: 2px soli
 .callout-sensor[data-state="kritis"] strong { color: var(--bad); }
 .callout-sensor[data-state="waspada"] { border-color: var(--warn); }
 .callout-sensor[data-state="waspada"] strong { color: var(--warn); }
+.callout-sensor[data-state="normal"] { border-color: var(--ok); }
+.callout-sensor[data-state="normal"] strong { color: var(--ok); }
 
 .callout-marker {
   border-radius: 999px;
@@ -746,6 +750,7 @@ button:focus-visible, a:focus-visible, summary:focus-visible { outline: 2px soli
 }
 .callout-marker[data-state="kritis"] { border-color: var(--bad); color: var(--bad); }
 .callout-marker[data-state="waspada"] { border-color: var(--warn); color: var(--warn); }
+.callout-marker[data-state="normal"] { border-color: var(--ok); color: var(--ok); }
 .callout-marker .callout-marker-tip {
   display: none;
   position: absolute;

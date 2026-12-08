@@ -6,10 +6,10 @@ import { errorMessage } from '../usePolling';
 import { pct } from './ui';
 
 const STATE_CLASS: Record<ComponentDisplayState, string> = {
-  hijau: 'ok',
-  kuning: 'warn',
-  merah: 'bad',
-  'abu-abu': 'info',
+  hijau: 'b-ok',
+  kuning: 'b-warn',
+  merah: 'b-bad',
+  'abu-abu': 'b-info',
 };
 
 const SOURCE_LABEL: Record<string, string> = {
@@ -72,7 +72,7 @@ export default function ComponentDetailPanel({
             <span className={`badge ${STATE_CLASS[data.display_state]}`}>
               <span aria-hidden="true">{data.status_icon}</span> {data.display_state.toUpperCase()} · {data.severity_label}
             </span>
-            <span className="badge info">Visualisasi representatif</span>
+            <span className="badge b-info">Visualisasi representatif</span>
           </div>
           <p className="sub">{data.status_text}</p>
 
@@ -95,9 +95,9 @@ export default function ComponentDetailPanel({
                 <strong>{data.stock_availability.name}</strong> (<code>{data.stock_availability.part_number ?? data.stock_availability.part_id}</code>) · Lokasi: {data.stock_availability.location}
               </p>
               <div className="row wrap">
-                <span className="badge info">Fisik: {data.stock_availability.physical_stock}</span>
-                <span className="badge info">Direservasi: {data.stock_availability.reserved_stock}</span>
-                <span className={`badge ${data.stock_availability.available_stock > 0 ? 'ok' : 'bad'}`}>
+                <span className="badge b-info">Fisik: {data.stock_availability.physical_stock}</span>
+                <span className="badge b-info">Direservasi: {data.stock_availability.reserved_stock}</span>
+                <span className={`badge ${data.stock_availability.available_stock > 0 ? 'b-ok' : 'b-bad'}`}>
                   Tersedia: {data.stock_availability.available_stock}
                 </span>
               </div>
@@ -109,7 +109,7 @@ export default function ComponentDetailPanel({
               <h4>Bukti Sensor Terbaru</h4>
               <div className="sensor-pills">
                 {Object.entries(data.sensor_evidence.readings).slice(0, 6).map(([k, v]) => (
-                  <span key={k} className="badge info">{k}: {Number(v).toFixed(2)}</span>
+                  <span key={k} className="badge b-info">{k}: {Number(v).toFixed(2)}</span>
                 ))}
               </div>
             </div>
