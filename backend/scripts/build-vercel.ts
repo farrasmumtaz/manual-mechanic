@@ -2,7 +2,7 @@ import { build } from 'esbuild';
 
 await build({
   entryPoints: ['.vercel-esm/serverless/handler.js'],
-  outfile: 'api/index.mjs',
+  outfile: 'dist-vercel/handler.mjs',
   bundle: true,
   platform: 'node',
   target: 'node24',

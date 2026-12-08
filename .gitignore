@@ -14,4 +14,4 @@ backend/src/generated/
 backend/.test-cache/
 .vercel/
 backend/.vercel-esm/
-backend/api/index.mjs
+backend/dist-vercel/
