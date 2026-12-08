@@ -15,10 +15,10 @@ const COMP_COLORS: Record<ComponentDisplayState, string> = {
 };
 
 const COMP_EXPLODE_OFFSETS: Record<'pump' | 'valve' | 'cooler' | 'accumulator', { base: [number, number, number]; exploded: [number, number, number]; label: string }> = {
-  pump: { base: [-0.25, 0.95, 0], exploded: [-1.15, 1.45, -0.55], label: 'Pompa' },
-  valve: { base: [0.4, 0.95, 0], exploded: [1.15, 1.55, -0.45], label: 'Katup' },
-  cooler: { base: [-0.2, 0.55, 0.4], exploded: [-1.05, 1.2, 0.95], label: 'Pendingin' },
-  accumulator: { base: [0.35, 0.55, 0.4], exploded: [1.1, 1.25, 0.9], label: 'Akumulator' },
+  pump: { base: [-0.25, 0.95, 0], exploded: [-1.25, 1.75, -0.6], label: 'Pompa' },
+  valve: { base: [0.4, 0.95, 0], exploded: [1.25, 1.85, -0.5], label: 'Katup' },
+  cooler: { base: [-0.2, 0.55, 0.4], exploded: [-1.15, 1.55, 0.95], label: 'Pendingin' },
+  accumulator: { base: [0.35, 0.55, 0.4], exploded: [1.2, 1.6, 0.9], label: 'Akumulator' },
 };
 
 function ExplodedComponentNode({
@@ -45,9 +45,9 @@ function ExplodedComponentNode({
   useLayoutEffect(() => {
     if (groupRef.current && (reducedMotion || skipAnimation)) {
       groupRef.current.position.set(target[0], target[1], target[2]);
-      invalidate();
     }
-  }, [target[0], target[1], target[2], reducedMotion, skipAnimation, invalidate]);
+    invalidate();
+  }, [exploded, target[0], target[1], target[2], selected, reducedMotion, skipAnimation, invalidate]);
 
   useFrame((_, delta) => {
     if (!groupRef.current || reducedMotion || skipAnimation) return;
@@ -97,6 +97,10 @@ function ExplodedComponentNode({
           <meshStandardMaterial color={color} emissive={color} emissiveIntensity={selected ? 0.6 : 0.2} metalness={0.25} roughness={0.45} />
         </mesh>
       )}
+      <mesh position={[0, -0.35, 0]}>
+        <cylinderGeometry args={[0.015, 0.015, 0.45, 8]} />
+        <meshStandardMaterial color={color} transparent opacity={0.55} />
+      </mesh>
       <Html position={[0, 0.42, 0]} center zIndexRange={[10, 0]}>
         <button
           type="button"

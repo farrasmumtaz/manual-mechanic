@@ -1,6 +1,7 @@
 import { Injectable, NotFoundException } from '@nestjs/common';
 import { CONFIG } from '../config';
 import { DbService } from '../db/db.service';
+import { seedV2Catalog } from '../db/v2-seed';
 import { FAULT_LABEL, FAULT_QUERY, now } from '../domain';
 import { StatusStore } from '../monitor/status.store';
 import { RagService } from '../rag/rag.service';
@@ -21,18 +22,37 @@ export class ComponentsService {
   async listForPump(pumpId: string, demoSessionId: string | null = null) {
     const pump = await this.db.client.pump.findUnique({ where: { id: pumpId } });
     if (!pump) throw new NotFoundException(`Unit ${pumpId} tidak ditemukan.`);
-    const components = await this.db.client.assetComponent.findMany({
+    let components = await this.db.client.assetComponent.findMany({
       where: { pump_id: pumpId },
       orderBy: { id: 'asc' },
     });
+    // Ensure v2 component & supplier catalog exists even when SEED_DEMO_DATA=false on an existing DB.
+    if (!components.length) {
+      await this.db.transaction(() => seedV2Catalog(this.db));
+      components = await this.db.client.assetComponent.findMany({
+        where: { pump_id: pumpId },
+        orderBy: { id: 'asc' },
+      });
+    }
     return Promise.all(components.map((c) => this.buildSummary(pump, c, demoSessionId)));
   }
 
   async getComponentDetail(componentId: string, actorRole: string, demoSessionId: string | null = null) {
-    const component = await this.db.client.assetComponent.findUnique({
+    let component = await this.db.client.assetComponent.findUnique({
       where: { id: componentId },
       include: { pump: true },
     });
+    if (!component && componentId.includes(':')) {
+      const pumpId = componentId.split(':')[0];
+      const pumpExists = await this.db.client.pump.findUnique({ where: { id: pumpId }, select: { id: true } });
+      if (pumpExists) {
+        await this.db.transaction(() => seedV2Catalog(this.db));
+        component = await this.db.client.assetComponent.findUnique({
+          where: { id: componentId },
+          include: { pump: true },
+        });
+      }
+    }
     if (!component) throw new NotFoundException(`Komponen ${componentId} tidak ditemukan.`);
 
     const summary = await this.buildSummary(component.pump, component, demoSessionId);
