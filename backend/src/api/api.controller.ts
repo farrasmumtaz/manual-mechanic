@@ -75,12 +75,29 @@ export class ApiController {
     if (!p) throw bad('unit tidak ditemukan', 404);
     const rawLimit = Math.trunc(Number(limit));
     const n = Math.max(2, Math.min(Number.isFinite(rawLimit) && rawLimit > 0 ? rawLimit : 60, 240));
-    const rows = (await this.sim.recent(id, n)).map((r) => ({ ts: r.ts, ...this.sim.display(r.features) }));
+    const rawRows = await this.sim.recent(id, n);
+    const rows = rawRows.map((r) => ({ ts: r.ts, ...this.sim.display(r.features) }));
     if ((!CONFIG.SIM_ENABLED || !this.status.map[id]) && typeof this.monitor?.computeStatus === 'function') {
       this.status.map[id] = await this.monitor.computeStatus(id);
     }
     const sensors = DISPLAY_SENSORS.map((s) => ({ key: s, ...this.sim.profiles.sensors[s] }));
-    return { pump: p, sensors, nominal: this.sim.nominalDisplay(), readings: rows, status: this.status.map[id] ?? null, components: this.sim.profiles.components };
+    const all_sensors = Object.entries(this.sim.profiles.sensors).map(([key, meta]) => ({ key, ...meta }));
+    const latestRow = rawRows[rawRows.length - 1];
+    const latest_features = latestRow?.features ?? null;
+    const latest_ts = latestRow ? latestRow.ts : null;
+    const nominal_features = this.sim.nominalMap;
+    return {
+      pump: p,
+      sensors,
+      all_sensors,
+      nominal: this.sim.nominalDisplay(),
+      nominal_features,
+      latest_features,
+      latest_ts,
+      readings: rows,
+      status: this.status.map[id] ?? null,
+      components: this.sim.profiles.components,
+    };
   }
 
   @Post('diagnose')

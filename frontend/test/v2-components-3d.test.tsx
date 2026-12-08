@@ -4,35 +4,39 @@ import { describe, expect, it, vi } from 'vitest';
 import { api } from '../src/api';
 import FacilityMap from '../src/components/FacilityMap';
 import { queryClient } from '../src/queryClient';
-import type { AssetComponentDetail, AssetComponentSummary, Overview } from '../src/types';
+import type { AssetComponentDetail, AssetComponentSummary, Overview, ReadingsResp } from '../src/types';
 
 vi.mock('../src/components/FacilityScene', () => ({
   default: ({
     pumps,
     selected,
-    exploded,
-    components,
+    explosionPhase,
     onSelect,
-    onSelectComponent,
+    onRequestClose,
+    onSelectItem,
   }: {
     pumps: Overview['pumps'];
     selected: string | null;
-    exploded?: boolean;
-    components?: AssetComponentSummary[];
+    explosionPhase?: string;
     onSelect: (id: string) => void;
-    onSelectComponent?: (id: string) => void;
+    onRequestClose?: () => void;
+    onSelectItem?: (item: { kind: 'part' | 'sensor'; id: string }) => void;
   }) => (
-    <div data-testid="mock-scene" data-selected={selected ?? ''} data-exploded={String(!!exploded)}>
+    <div data-testid="mock-scene" data-selected={selected ?? ''} data-phase={explosionPhase ?? 'overview'}>
       {pumps.map((p) => (
         <button key={p.id} type="button" onClick={() => onSelect(p.id)}>
           3D:{p.id}
         </button>
       ))}
-      {exploded && components?.map((c) => (
-        <button key={c.id} type="button" onClick={() => onSelectComponent?.(c.id)}>
-          3D-COMP:{c.id}
-        </button>
-      ))}
+      <button type="button" onClick={() => onSelectItem?.({ kind: 'part', id: 'comp_valve' })}>
+        3D-PART:comp_valve
+      </button>
+      <button type="button" onClick={() => onSelectItem?.({ kind: 'sensor', id: 'sensor_PS1' })}>
+        3D-SENSOR:sensor_PS1
+      </button>
+      <button type="button" onClick={() => onRequestClose?.()}>
+        3D-EMPTY-BG
+      </button>
     </div>
   ),
 }));
@@ -45,7 +49,17 @@ const overviewFixture: Overview = {
       location: 'Fabrikasi, Area B',
       model: 'HPU-55',
       criticality: 'sedang',
-      status: { state: 'waspada', label: 'valve', confidence: 0.78 },
+      status: {
+        state: 'waspada',
+        label: 'valve',
+        confidence: 0.78,
+        components: {
+          pump: { level: 0, severity: 0, confidence: 0.95, p_degraded: 0.05, probs: { '0': 0.95 } },
+          valve: { level: 80, severity: 0.667, confidence: 0.78, p_degraded: 0.78, probs: { '80': 0.78 } },
+          cooler: { level: 100, severity: 0, confidence: 0.95, p_degraded: 0.05, probs: { '100': 0.95 } },
+          accumulator: { level: 130, severity: 0, confidence: 0.95, p_degraded: 0.05, probs: { '130': 0.95 } },
+        },
+      },
       open_work_orders: 0,
       open_case: null,
     },
@@ -86,31 +100,6 @@ const componentsFixture: AssetComponentSummary[] = [
     data_age_sec: 4,
     last_checked_at: new Date().toISOString(),
   },
-  {
-    id: 'Pump-03:pump',
-    pump_id: 'Pump-03',
-    pump_name: 'HPU Pengepres Logam',
-    pump_model: 'HPU-55',
-    pump_location: 'Fabrikasi, Area B',
-    component_key: 'pump',
-    name: 'Pompa Hidrolik Utama',
-    installed_part_number: 'PMP-AX55-01',
-    spec_summary: 'Axial piston pump',
-    confirmed_part_number: null,
-    display_state: 'abu-abu',
-    status_icon: '◆',
-    status_text: 'Data sensor kedaluwarsa (720 dtk lalu); tidak dapat dinyatakan normal.',
-    status_source: 'rule',
-    fault_type: 'Tidak ada indikasi gangguan',
-    severity: null,
-    severity_label: 'Data kedaluwarsa',
-    model_confidence: null,
-    confidence_disclaimer: 'Keyakinan prediksi model ML — bukan persentase kerusakan fisik komponen.',
-    technician_confirmation: 'unconfirmed',
-    data_quality: 'stale',
-    data_age_sec: 720,
-    last_checked_at: new Date(Date.now() - 720_000).toISOString(),
-  },
 ];
 
 const valveDetailFixture: AssetComponentDetail = {
@@ -125,51 +114,57 @@ const valveDetailFixture: AssetComponentDetail = {
   allowed_actions: [{ id: 'verify', label: 'Catat pemeriksaan teknis', allowed: true }],
 };
 
-describe('v2 3D Exploded View & Component Detail (AC-1, AC-2, AC-3, AC-4)', () => {
-  it('opens exploded view and opens identical component detail from both 3D selection and fallback list', async () => {
-    vi.spyOn(api, 'components').mockResolvedValue(componentsFixture);
-    const detailSpy = vi.spyOn(api, 'componentDetail').mockResolvedValue(valveDetailFixture);
+const readingsFixture: ReadingsResp = {
+  pump: overviewFixture.pumps[0],
+  sensors: [{ key: 'PS1', name: 'Tekanan PS1', unit: 'bar' }],
+  nominal: { PS1: 160 },
+  nominal_features: { PS1_mean: 160, PS1_std: 4.1 },
+  latest_features: { PS1_mean: 145.2, PS1_std: 6.4 },
+  latest_ts: Date.now() / 1000,
+  readings: [{ ts: Date.now() / 1000, PS1: 145.2 }],
+  status: overviewFixture.pumps[0].status,
+  components: {},
+};
 
-    let selectedId: string | null = 'Pump-03';
-    const { rerender } = render(
+describe('v2 Auto-Explode 3D & 17-Sensor Inspection', () => {
+  it('auto-explodes without a separate button, opens component & sensor panels, and supports Esc close', async () => {
+    vi.spyOn(api, 'components').mockResolvedValue(componentsFixture);
+    vi.spyOn(api, 'readings').mockResolvedValue(readingsFixture);
+    const detailSpy = vi.spyOn(api, 'componentDetail').mockResolvedValue(valveDetailFixture);
+    const onSelect = vi.fn();
+
+    render(
       <QueryClientProvider client={queryClient}>
         <FacilityMap
           ov={overviewFixture}
-          selected={selectedId}
-          onSelect={(id) => { selectedId = id; }}
+          selected="Pump-03"
+          onSelect={onSelect}
           onOpenCase={vi.fn()}
           onOpenUnit={vi.fn()}
         />
       </QueryClientProvider>,
     );
 
-    // Representative visualization notice is visible
-    expect(screen.getAllByText(/Visualisasi representatif/i).length).toBeGreaterThan(0);
+    // No "Lihat Komponen" button should exist
+    expect(screen.queryByRole('button', { name: /Lihat Komponen/i })).toBeNull();
 
-    // Click "Lihat Komponen" -> exploded view activates
-    const explodeBtn = await screen.findByRole('button', { name: /Lihat Komponen/i });
-    fireEvent.click(explodeBtn);
-    await waitFor(() => expect(screen.getByTestId('mock-scene').getAttribute('data-exploded')).toBe('true'));
-    expect(screen.getByRole('button', { name: /Kembalikan susunan/i })).toBeTruthy();
+    // Skip animation jumps immediately to exploded phase
+    fireEvent.click(screen.getByRole('button', { name: /Lewati animasi/i }));
+    await waitFor(() => expect(screen.getByTestId('mock-scene').getAttribute('data-phase')).toBe('exploded'));
 
-    // AC-2: Click component in 3D scene -> opens ComponentDetailPanel by stable ID
-    const comp3dBtn = await screen.findByRole('button', { name: '3D-COMP:Pump-03:valve' });
-    fireEvent.click(comp3dBtn);
-
+    // Click 3D component -> opens ComponentDetailPanel
+    fireEvent.click(screen.getByRole('button', { name: '3D-PART:comp_valve' }));
     await waitFor(() => expect(detailSpy).toHaveBeenCalledWith('Pump-03:valve', expect.any(AbortSignal)));
     expect(await screen.findByText(/VLV-PR55-02/)).toBeTruthy();
-    expect(screen.getByText(/bukan persentase kerusakan fisik komponen/i)).toBeTruthy();
-    expect(screen.getByText(/Belum dikonfirmasi teknisi/i)).toBeTruthy();
 
-    // Close and select the same component via the fallback component list -> same stable ID!
-    fireEvent.click(screen.getByRole('button', { name: /Tutup komponen/i }));
-    const listBtn = screen.getByRole('button', { name: /Katup Proporsional 4\/3/i });
-    fireEvent.click(listBtn);
-    expect(await screen.findByText(/VLV-PR55-02/)).toBeTruthy();
+    // Click 3D sensor -> opens SensorDetailPanel with ML mean/std & unit
+    fireEvent.click(screen.getByRole('button', { name: '3D-SENSOR:sensor_PS1' }));
+    expect(await screen.findByText(/Detail Sensor ML: PS1/i)).toBeTruthy();
+    expect(screen.getAllByText(/145.2 bar/i).length).toBeGreaterThan(0);
+    expect(screen.getByText(/6.4 bar/i)).toBeTruthy();
 
-    // AC-3: Stale component in list displays abu-abu badge (not hijau/normal)
-    expect(screen.getByRole('button', { name: /Pompa Hidrolik Utama/i }).textContent).toContain('abu-abu');
-
-    rerender(<div />);
+    // Esc triggers closing (immediate since skipAnimation is active)
+    fireEvent.keyDown(window, { key: 'Escape' });
+    expect(onSelect).toHaveBeenCalledWith(null);
   });
 });

@@ -665,3 +665,10 @@ button:focus-visible, a:focus-visible, summary:focus-visible { outline: 2px soli
 .table-wrap { overflow-x: auto; margin-top: 8px; }
 .demo-sandbox-bar { background: var(--warn-bg); border-bottom: 1px solid #fec84b; padding: 8px 0; font-size: 13px; color: #7a2e0e; }
 .demo-entry-box { display: grid; gap: 8px; }
+
+.sensor-chip { background: var(--surface); color: var(--text); border: 1px solid var(--border-strong); border-radius: 6px; padding: 2px 7px; font-size: 10.5px; cursor: pointer; white-space: nowrap; box-shadow: 0 1px 4px rgba(16,24,40,0.14); }
+.sensor-chip.is-selected { border-color: var(--accent); background: var(--accent-soft); color: var(--accent); }
+.sensor-chip[data-state="kritis"] { border-color: var(--bad); color: var(--bad); }
+.sensor-chip[data-state="waspada"] { border-color: var(--warn); color: var(--warn); }
+.sensor-chip[data-state="unavailable"] { border-color: #778899; color: #475467; }
+.sensor-group-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; padding: 6px 0 10px; }

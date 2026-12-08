@@ -25,6 +25,10 @@ export interface Overview {
 export interface SensorMeta { key: string; name: string; unit: string }
 export interface ReadingsResp {
   pump: Pump; sensors: SensorMeta[]; nominal: Record<string, number>;
+  all_sensors?: SensorMeta[];
+  latest_features?: Record<string, number> | null;
+  nominal_features?: Record<string, number>;
+  latest_ts?: number | null;
   readings: ({ ts: number } & Record<string, number>)[]; status: PumpStatus | null;
   components: Record<string, { name: string; levels: number[]; meaning: Record<string, string> }>;
 }
