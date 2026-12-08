@@ -22,8 +22,13 @@ export function useUrlFilters<T extends Filters>(defaults: T, beforeChange?: (re
   const signature = JSON.stringify(defaults);
   useEffect(() => {
     const update = () => setFilters(readFilters(defaults));
-    window.addEventListener('popstate', update); window.addEventListener(LOCATION_CHANGED, update);
-    return () => { window.removeEventListener('popstate', update); window.removeEventListener(LOCATION_CHANGED, update); };
+    const onPopState = () => {
+      // Do not apply blocked Back/Forward URLs while navigation.ts restores history.
+      if (!window.dispatchEvent(new Event('before-navigation', { cancelable: true }))) return;
+      update();
+    };
+    window.addEventListener('popstate', onPopState); window.addEventListener(LOCATION_CHANGED, update);
+    return () => { window.removeEventListener('popstate', onPopState); window.removeEventListener(LOCATION_CHANGED, update); };
   }, [signature]);
   const change = (patch: Partial<T>, replace = false) => {
     const values = { ...readFilters(defaults), ...patch };

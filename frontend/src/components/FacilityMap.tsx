@@ -6,6 +6,7 @@ import { errorMessage } from '../usePolling';
 import type { Overview } from '../types';
 import ComponentDetailPanel from './ComponentDetailPanel';
 import { StateBadge, pct } from './ui';
+import { useTheme } from '../useTheme';
 
 const FacilityScene = lazy(() => import('./FacilityScene'));
 
@@ -16,6 +17,7 @@ class SceneBoundary extends Component<{ children: ReactNode }, { failed: boolean
 }
 
 export default function FacilityMap({ ov, updated, freshness, demoRole = false, selected, onSelect, onOpenCase, onOpenUnit, onOpenProcurement, onChanged }: { ov: Overview; updated?: number | null; freshness?: ReactNode; demoRole?: boolean; selected: string | null; onSelect: (id: string | null) => void; onOpenCase: (id: string) => void; onOpenUnit: (id: string) => void; onOpenProcurement?: (pumpId: string, componentId: string) => void; onChanged?: () => void }) {
+  const { theme } = useTheme();
   const [zoom, setZoom] = useState(1);
   const [rotation, setRotation] = useState(0);
   const [pan, setPan] = useState<[number, number]>([0, 0]);
@@ -27,7 +29,9 @@ export default function FacilityMap({ ov, updated, freshness, demoRole = false, 
   const [analyzing, setAnalyzing] = useState(false);
   const [analysisError, setAnalysisError] = useState('');
   const pendingAnalysis = useRef(false);
-  const [reducedMotion, setReducedMotion] = useState(() => window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ?? false);
+  const mounted = useRef(true);
+  useEffect(() => () => { mounted.current = false; }, []);
+  const [reducedMotion, setReducedMotion] = useState(() => window.matchMedia?.('(prefers-reduced-motion: reduce)')?.matches ?? false);
 
   useEffect(() => {
     setAnalysisError('');
@@ -63,9 +67,9 @@ export default function FacilityMap({ ov, updated, freshness, demoRole = false, 
   const analyze = async (id: string) => {
     if (pendingAnalysis.current) return;
     pendingAnalysis.current = true; setAnalyzing(true); setAnalysisError('');
-    try { const result = await api.diagnose(id, '', false); onChanged?.(); onOpenCase(result.id); }
-    catch (error: unknown) { setAnalysisError(errorMessage(error)); }
-    finally { pendingAnalysis.current = false; setAnalyzing(false); }
+    try { const result = await api.diagnose(id, '', false); onChanged?.(); if (mounted.current) onOpenCase(result.id); }
+    catch (error: unknown) { if (mounted.current) setAnalysisError(errorMessage(error)); }
+    finally { pendingAnalysis.current = false; if (mounted.current) setAnalyzing(false); }
   };
   const rotate = (step: number) => { const next = rotation + step; setRotation(next); setAnnouncement(`Arah tampilan ${((next % 4 + 4) % 4) * 90} derajat.`); };
   const label = pump?.status.label;
@@ -85,7 +89,7 @@ export default function FacilityMap({ ov, updated, freshness, demoRole = false, 
           <h2 id="facility-title">Peta kondisi unit <span className="badge info">Visualisasi representatif</span></h2>
           <p>Posisi ilustratif. Warna dan ikon menandai analisis, bukan gerakan mesin fisik.</p>
         </div>
-        {freshness ?? (updated != null && <span className="sub">Pembaruan terakhir: <time dateTime={new Date(updated).toISOString()}>{new Date(updated).toLocaleTimeString('id-ID')}</time></span>)}
+        {freshness ?? (updated != null && <span className="sub">Pembaruan terakhir: <time className="mono" dateTime={new Date(updated).toISOString()}>{new Date(updated).toLocaleTimeString('id-ID')}</time></span>)}
       </div>
       {!ov.pumps.length ? <div className="facility-placeholder">Belum ada unit terdaftar.</div> : <>
         <div className={`facility-layout ${pump ? '' : 'facility-layout-overview'}`}>
@@ -105,6 +109,7 @@ export default function FacilityMap({ ov, updated, freshness, demoRole = false, 
                 pan={pan}
                 setPan={setPan}
                 reducedMotion={reducedMotion}
+                dark={theme === 'dark'}
                 exploded={exploded}
                 components={components}
                 selectedComponentId={selectedComponentId}
@@ -124,10 +129,10 @@ export default function FacilityMap({ ov, updated, freshness, demoRole = false, 
           </div></div>
           {pump && <div className="facility-panel">
             <div className="facility-panel-head"><h3>Unit terpilih</h3><button className="btn sm" onClick={() => { setZoom(1); setPan([0, 0]); setExploded(false); setSelectedComponentId(null); onSelect(null); }}>Tutup</button></div>
-            <strong>{pump.id} · {pump.name}</strong>
+            <strong><span className="plate">{pump.id}</span> · {pump.name}</strong>
             <span className="sub">{pump.location} · {pump.model}</span>
             <div className="row wrap"><StateBadge state={pump.status.state} /><span className="badge info">Visualisasi representatif</span></div>
-            <dl className="facility-facts"><div><dt>Dugaan model</dt><dd>{label && label !== 'sensor' ? ov.fault_labels[label] ?? label : 'Belum tersedia'}</dd></div><div><dt>Keyakinan</dt><dd>{pct(pump.status.confidence)}</dd></div><div><dt>Work order terbuka</dt><dd>{pump.open_work_orders}</dd></div><div><dt>Kasus terbuka</dt><dd>{pump.open_case ?? 'Tidak ada'}</dd></div></dl>
+            <dl className="facility-facts"><div><dt>Dugaan model</dt><dd>{label && label !== 'sensor' ? ov.fault_labels[label] ?? label : 'Belum tersedia'}</dd></div><div><dt>Keyakinan</dt><dd className="num">{pct(pump.status.confidence)}</dd></div><div><dt>Work order terbuka</dt><dd className="num">{pump.open_work_orders}</dd></div><div><dt>Kasus terbuka</dt><dd>{pump.open_case ? <span className="plate">{pump.open_case}</span> : 'Tidak ada'}</dd></div></dl>
             {pump.status.error && <p role="status">{pump.status.error}</p>}
             {pump.status.flags && pump.status.flags.length > 0 && <p><b>Alasan perhatian:</b> {pump.status.flags.join('; ')}</p>}
             {analysisError && <p className="form-error" role="alert">{analysisError}</p>}

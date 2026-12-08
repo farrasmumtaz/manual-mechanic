@@ -1,5 +1,5 @@
 import { useUrlFilters } from '../useUrlFilters';
-import { Fragment, useCallback, useRef, useState } from 'react';
+import { Fragment, useCallback, useEffect, useRef, useState } from 'react';
 import Pagination from './Pagination';
 import SearchField from './SearchField';
 import { useDebounced } from '../useDebounced';
@@ -44,7 +44,12 @@ export default function WorkOrders({ role = 'teknisi', mine = false, flash, onCh
   const saving = useRef(false);
   const [error, setError] = useState('');
   const [discard, setDiscard] = useState<{ run: () => void } | null>(null);
-  const dirty = !!cause || !!action;
+  const openVisible = !!open && rows.some((w) => w.id === open && !['selesai', 'dibatalkan'].includes(w.status));
+  const dirty = openVisible && (!!cause || !!action);
+  useEffect(() => {
+    if (result.data && open && !openVisible) { setOpen(null); setCause(''); setAction(''); setError(''); }
+    if (result.data && assignment && !rows.some((w) => w.id === assignment && !['selesai', 'dibatalkan'].includes(w.status))) setAssignment(null);
+  }, [result.data, open, openVisible, assignment, rows]);
   useUnsavedChanges(dirty || busy);
   const discardCompletion = (resume?: () => void) => {
     if (busy) return false;
@@ -89,17 +94,17 @@ export default function WorkOrders({ role = 'teknisi', mine = false, flash, onCh
               {rows.map((w) => (
                 <Fragment key={w.id}>
                   <tr className="work-order-row">
-                    <td className="id" data-label="Work order">{w.id}</td>
-                    <td data-label="Unit">{w.pump_id}</td>
-                    <td className="work-order-title" data-label="Pekerjaan">{w.title}<div className="sub">{fmtTime(w.created_at)}{w.part ? ` · Part: ${w.part}` : ''}{w.case_id ? <> · <a href="#kasus" onClick={(e) => { e.preventDefault(); onOpenCase(w.case_id); }}>{w.case_id}</a></> : null}</div></td>
+                    <td className="id" data-label="Work order"><span className="plate">{w.id}</span></td>
+                    <td data-label="Unit"><span className="plate">{w.pump_id}</span></td>
+                    <td className="work-order-title" data-label="Pekerjaan">{w.title}<div className="sub"><span className="mono">{fmtTime(w.created_at)}</span>{w.part ? ` · Part: ${w.part}` : ''}{w.case_id ? <> · <a href="#kasus" className="mono" onClick={(e) => { e.preventDefault(); onOpenCase(w.case_id!); }}>{w.case_id}</a></> : null}</div></td>
                     <td data-label="Prioritas"><PriorityBadge priority={w.priority} /></td>
                     <td data-label="Status"><WorkOrderBadge status={w.status} /></td>
                     <td data-label="Teknisi">{w.technician ?? (['selesai', 'dibatalkan'].includes(w.status) ? 'Tanpa penugasan' : 'Belum ditugaskan')}<div className="sub">{w.scheduled_at ?? w.assignment_reason ?? ''}</div></td>
-                    <td className="work-order-actions"><div className="row wrap"><a className="btn sm" href={api.woPdfUrl(w.id)} target="_blank" rel="noreferrer">PDF</a>{!['selesai', 'dibatalkan'].includes(w.status) && <>{canSupervise(role) && <button className="btn sm" disabled={busy} onClick={() => { if (discardCompletion()) setAssignment(assignment === w.id ? null : w.id); }}>{w.technician ? 'Ubah teknisi' : 'Tugaskan teknisi'}</button>}{(canSupervise(role) || w.can_complete !== false) && <button className="btn sm" disabled={busy} onClick={() => { const next = open === w.id ? null : w.id; if (discardCompletion(() => { setAssignment(null); setOpen(next); })) { setAssignment(null); setOpen(next); } }}>Selesaikan</button>}</>}</div></td>
+                    <td className="work-order-actions"><div className="row wrap"><a className="btn sm" href={api.woPdfUrl(w.id)} target="_blank" rel="noreferrer">PDF</a>{!['selesai', 'dibatalkan'].includes(w.status) && <>{canSupervise(role) && <button className="btn sm" disabled={busy} onClick={() => { const next = assignment === w.id ? null : w.id; if (discardCompletion(() => setAssignment(next))) setAssignment(next); }}>{w.technician ? 'Ubah teknisi' : 'Tugaskan teknisi'}</button>}{(canSupervise(role) || w.can_complete !== false) && <button className="btn sm" disabled={busy} onClick={() => { const next = open === w.id ? null : w.id; if (discardCompletion(() => { setAssignment(null); setOpen(next); })) { setAssignment(null); setOpen(next); } }}>Selesaikan</button>}</>}</div></td>
                   </tr>
-                  {assignment === w.id && canSupervise(role) && <tr className="work-order-report"><td colSpan={7}><WorkOrderAssignment orderId={w.id} onBusy={setBusy} onCancel={() => setAssignment(null)} onDone={assigned => { setAssignment(null); flash(`${w.id} ditugaskan kepada ${assigned.technician}.`); void result.refresh(); onChanged(); }} /></td></tr>}
-                  {open === w.id && (
-                    <tr className="work-order-report"><td colSpan={7} style={{ background: '#fafbfc' }}>
+                  {assignment === w.id && canSupervise(role) && !['selesai', 'dibatalkan'].includes(w.status) && <tr className="work-order-report"><td colSpan={7} className="work-order-report-cell"><WorkOrderAssignment orderId={w.id} onBusy={setBusy} onCancel={() => setAssignment(null)} onDone={assigned => { setAssignment(null); flash(`${w.id} ditugaskan kepada ${assigned.technician}.`); void result.refresh(); onChanged(); }} /></td></tr>}
+                  {open === w.id && !['selesai', 'dibatalkan'].includes(w.status) && (
+                    <tr className="work-order-report"><td colSpan={7} className="work-order-report-cell">
                       <form className="row wrap" aria-busy={busy} onSubmit={(e) => { e.preventDefault(); void complete(w.id); }}>
                         <label className="field">Akar masalah<textarea className="textarea" rows={3} required maxLength={2000} disabled={busy} placeholder="Akar masalah yang ditemukan" value={cause} onChange={(e) => setCause(e.target.value)} /></label>
                         <label className="field">Tindakan<textarea className="textarea" rows={3} required maxLength={2000} disabled={busy} placeholder="Tindakan yang dilakukan" value={action} onChange={(e) => setAction(e.target.value)} /></label>

@@ -67,7 +67,7 @@ export default function SessionGate({
     return () => { window.removeEventListener('session-expired', expired); window.removeEventListener('session-updated', updated); };
   }, [session.refresh]);
   useEffect(() => subscribeSessionChange(() => {
-    clearPrivateCache(); clearChats(); setLoggedOut(true);
+    clearPrivateCache(); clearChats(); setLoggedOut(true); setError('');
     void queryClient.cancelQueries({ queryKey: ['session'] }).then(async () => {
       queryClient.setQueryData(['session'], { enabled: true, user: null });
       await session.refresh(); setLoggedOut(false);

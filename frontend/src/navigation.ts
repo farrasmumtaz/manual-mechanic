@@ -37,8 +37,10 @@ export function useNavigation() {
         else window.history.pushState({ mmNavIndex: index.current }, '', currentPath.current);
         return;
       }
+      const wasConfirmed = confirmed.current;
       confirmed.current = false;
       index.current = Number(event.state?.mmNavIndex) || 0; currentPath.current = window.location.pathname + window.location.search; setRoute(readRoute());
+      if (wasConfirmed) window.dispatchEvent(new Event(LOCATION_CHANGED));
     };
     const changed = () => { index.current = Number(window.history.state?.mmNavIndex) || 0; currentPath.current = window.location.pathname + window.location.search; setRoute(readRoute()); };
     window.addEventListener('popstate', update); window.addEventListener(LOCATION_CHANGED, changed);

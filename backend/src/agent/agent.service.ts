@@ -4,7 +4,7 @@ import { ChatImageDto, validateChatImage } from '../api/chat.dto';
 import { CONFIG } from '../config';
 import { DbService } from '../db/db.service';
 import { asksForInformation, assessRisk, FAULT_LABEL, FAULT_PART, FAULT_QUERY, FAULT_SKILL, KEYWORDS, NEGATORS, QUESTION, now } from '../domain';
-import { StatusStore } from '../monitor/status.store';
+import { classifyStatusState, StatusStore } from '../monitor/status.store';
 import { SimService } from '../sim/sim.service';
 import { ToolsService } from '../tools/tools.service';
 import { CaseStore, OPEN_STATUSES, Trace } from './case.store';
@@ -47,39 +47,52 @@ export class AgentService {
     private sim: SimService, private status: StatusStore) { }
 
   // ------------------------------------------------------------ eksekusi rencana
-  private async execute(caseId: string, trace: Trace, state: any, approved = false) {
+  private async prewarmAnalysis(pumpId?: string | null) {
+    if (!pumpId || typeof this.tools?.analyze !== 'function') return;
+    await Promise.allSettled([this.tools.analyze(pumpId), this.tools.check_sensor_validity({ pump_id: pumpId })]);
+  }
+
+  private async execute(caseId: string, trace: Trace, state: any, approved = false, finalizeCase = false) {
+    // Warm cached ML inference before opening the transaction so HTTP waits never hold DB locks.
+    await this.prewarmAnalysis(state.pump_id);
     return this.db.transaction(async () => {
-      const plan = state.plan;
-      const pumpId = state.pump_id, label = plan.fault, risk = plan.risk;
-      const part = FAULT_PART[label] ?? '';
-      const inv = part ? await trace.tool('check_inventory', { part_name: part }) : { found: false };
-      const inStock = !!inv.available;
-      let desc = `Diagnosis agent: ${FAULT_LABEL[label]} (keyakinan ${pct(plan.confidence)}). Dasar: ${plan.citation}. ${plan.advice}`;
-      if (part && !inStock) desc += ` Stok ${part} kosong: lakukan tindakan sementara yang aman dan tunggu pengadaan.`;
-      const wo = await trace.tool('create_work_order', {
-        pump_id: pumpId, title: `${FAULT_LABEL[label]} pada ${pumpId}`, description: desc,
-        priority: ['rendah', 'sedang', 'tinggi'].includes(risk) ? risk : 'sedang', part, case_id: caseId, risk, approved,
-      });
-      const result: any = { work_order: wo.id ?? null, purchase_request: null, technician: null, notified: null };
-      if (!wo.id) {
-        trace.add('decision', 'Tindakan tidak dapat dijalankan', wo.error ?? 'work order gagal dibuat');
-        return { result, ok: false };
-      }
-      if (part && !inStock) {
-        const pr = await trace.tool('create_purchase_request', { part_name: part, qty: 1, reason: `Dibutuhkan untuk ${wo.id} (${FAULT_LABEL[label]} pada ${pumpId})`, work_order_id: wo.id });
-        result.purchase_request = pr.id ?? null;
-      }
-      const sched = await trace.tool('schedule_technician', { work_order_id: wo.id, skill: FAULT_SKILL[label] ?? 'mekanik', senior: risk === 'tinggi' });
-      if (!sched.scheduled) {
-        trace.add('decision', 'Teknisi belum tersedia', 'Work order tetap terbuka dan masuk antrean; supervisor diberi tahu.');
-        const n = await trace.tool('send_notification', { recipient: 'Dewi Anggraini', message: `${wo.id} untuk ${pumpId} (${FAULT_LABEL[label]}) belum punya teknisi tersedia. Mohon alokasikan.` });
-        result.notified = n.status;
-        return { result, ok: true };
-      }
-      result.technician = sched.technician;
-      const msg = `${wo.id} ${pumpId}: ${FAULT_LABEL[label]} (risiko ${risk}). Jadwal ${sched.scheduled_at}. Part ${part || '-'}: ${inStock ? 'tersedia' : 'KOSONG, pembelian diajukan'}. Dasar: ${plan.citation}.`;
-      result.notified = (await trace.tool('send_notification', { recipient: sched.technician, message: msg })).status;
-      return { result, ok: true };
+    const plan = state.plan;
+    const pumpId = state.pump_id, label = plan.fault, risk = plan.risk;
+    const part = FAULT_PART[label] ?? '';
+    const inv = part ? await trace.tool('check_inventory', { part_name: part }) : { found: false };
+    const inStock = !!inv.available;
+    let desc = `Diagnosis agent: ${FAULT_LABEL[label]} (keyakinan ${pct(plan.confidence)}). Dasar: ${plan.citation}. ${plan.advice}`;
+    if (part && !inStock) desc += ` Stok ${part} kosong: lakukan tindakan sementara yang aman dan tunggu pengadaan.`;
+    const wo = await trace.tool('create_work_order', {
+      pump_id: pumpId, title: `${FAULT_LABEL[label]} pada ${pumpId}`, description: desc,
+      priority: ['rendah', 'sedang', 'tinggi'].includes(risk) ? risk : 'sedang', part, case_id: caseId, risk, approved,
+    });
+    const result: any = { work_order: wo.id ?? null, purchase_request: null, technician: null, notified: null };
+    if (!wo.id) {
+      trace.add('decision', 'Tindakan tidak dapat dijalankan', wo.error ?? 'work order gagal dibuat');
+      const summary = this.summaryAfter(state, result);
+      if (finalizeCase) await this.cases.save(caseId, trace, 'gagal', state, { fault: label, conf: plan.confidence, risk, summary });
+      return { result, ok: false, summary };
+    }
+    if (part && !inStock) {
+      const pr = await trace.tool('create_purchase_request', { part_name: part, qty: 1, reason: `Dibutuhkan untuk ${wo.id} (${FAULT_LABEL[label]} pada ${pumpId})`, work_order_id: wo.id });
+      result.purchase_request = pr.id ?? null;
+    }
+    const sched = await trace.tool('schedule_technician', { work_order_id: wo.id, skill: FAULT_SKILL[label] ?? 'mekanik', senior: risk === 'tinggi' });
+    if (!sched.scheduled) {
+      trace.add('decision', 'Teknisi belum tersedia', 'Work order tetap terbuka dan masuk antrean; supervisor diberi tahu.');
+      const n = await trace.tool('send_notification', { recipient: 'Dewi Anggraini', message: `${wo.id} untuk ${pumpId} (${FAULT_LABEL[label]}) belum punya teknisi tersedia. Mohon alokasikan.` });
+      result.notified = n.status;
+      const summary = this.summaryAfter(state, result);
+      if (finalizeCase) await this.cases.save(caseId, trace, 'selesai_otomatis', state, { fault: label, conf: plan.confidence, risk, summary });
+      return { result, ok: true, summary };
+    }
+    result.technician = sched.technician;
+    const msg = `${wo.id} ${pumpId}: ${FAULT_LABEL[label]} (risiko ${risk}). Jadwal ${sched.scheduled_at}. Part ${part || '-'}: ${inStock ? 'tersedia' : 'KOSONG, pembelian diajukan'}. Dasar: ${plan.citation}.`;
+    result.notified = (await trace.tool('send_notification', { recipient: sched.technician, message: msg })).status;
+    const summary = this.summaryAfter(state, result);
+    if (finalizeCase) await this.cases.save(caseId, trace, 'selesai_otomatis', state, { fault: label, conf: plan.confidence, risk, summary });
+    return { result, ok: true, summary };
     });
   }
 
@@ -94,26 +107,32 @@ export class AgentService {
   }
 
   // ------------------------------------------------------------ keputusan
-  private async decide(caseId: string, trace: Trace, state: any): Promise<[string, string]> {
-    const ranked = Object.entries(state.probs as Record<string, number>).sort((a, b) => b[1] - a[1]);
+  private async decide(caseId: string, trace: Trace, state: any): Promise<[string, string, boolean]> {
+    const ranked = Object.entries((state.probs ?? {}) as Record<string, number>).sort((a, b) => b[1] - a[1]);
+    if (!ranked.length) {
+      const s = 'Data probabilitas diagnosis tidak tersedia untuk dilanjutkan secara otomatis.';
+      trace.add('decision', 'Eskalasi: data diagnosis tidak lengkap', s);
+      return ['gagal', s, false];
+    }
     const [label, conf] = ranked[0];
-    const second = ranked[1];
+    const second = ranked[1] ?? ['normal', 0];
     const { risk, pump_id: pumpId } = state;
     trace.add('reasoning', 'Penalaran gabungan',
       `Hipotesis teratas: ${FAULT_LABEL[label]} (${pct(conf)}), berikutnya ${FAULT_LABEL[second[0]]} (${pct(second[1])}). Risiko dinilai ${risk}. Ambang eksekusi otomatis ${pct(CONFIG.CONF_ACT)}, ambang eskalasi ${pct(CONFIG.CONF_CONFIRM)}.`);
 
     if (label === 'normal') {
-      const [best, pf] = ranked.find(([k]) => k !== 'normal')!;
-      if (pf >= 0.15 && !state.clarified) {
+      const alt = ranked.find(([k]) => k !== 'normal');
+      if (alt && alt[1] >= 0.15 && !state.clarified) {
+        const [best, pf] = alt;
         const q = `Pembacaan masih mendekati normal, tetapi ada sinyal awal ${FAULT_LABEL[best]} (${pct(pf)}). Mohon bantu konfirmasi di lapangan: ${QUESTION[best]}`;
         state.question = q;
         trace.add('decision', 'Tanya balik ke teknisi', q);
-        return ['menunggu_klarifikasi', 'Sinyal awal belum cukup kuat. Agent menunggu konfirmasi lapangan sebelum bertindak.'];
+        return ['menunggu_klarifikasi', 'Sinyal awal belum cukup kuat. Agent menunggu konfirmasi lapangan sebelum bertindak.', false];
       }
       const s = 'Sinyal awal masih lemah dan belum cukup untuk tindakan. Agent terus memantau dan akan menganalisis ulang bila pola menguat.';
       trace.add('decision', 'Dipantau, belum bertindak', s);
       state.plan = null;
-      return ['dipantau', s];
+      return ['dipantau', s, false];
     }
 
     if ((state.multi?.length ?? 0) >= 2) {
@@ -122,7 +141,7 @@ export class AgentService {
       trace.add('decision', 'Eskalasi: gangguan majemuk', s);
       await trace.tool('escalate_to_senior', { pump_id: pumpId, case_id: caseId, summary: `Gangguan majemuk pada ${pumpId}: ${names}. Perlu inspeksi langsung.` });
       state.plan = null;
-      return ['dieskalasi', s];
+      return ['dieskalasi', s, false];
     }
 
     if (conf < CONFIG.CONF_CONFIRM) {
@@ -133,7 +152,7 @@ export class AgentService {
         summary: `Anomali pada ${pumpId}, hipotesis: ${ranked.slice(0, 3).map(([k, v]) => `${FAULT_LABEL[k]} ${pct(v)}`).join(', ')}. Perlu inspeksi langsung.`,
       });
       state.plan = null;
-      return ['dieskalasi', s];
+      return ['dieskalasi', s, false];
     }
 
     const cites: string[] = state.citations ?? [];
@@ -143,8 +162,8 @@ export class AgentService {
     if (conf >= CONFIG.CONF_ACT && risk !== 'tinggi') {
       trace.add('decision', 'Eksekusi otomatis', 'Keyakinan tinggi dan risiko tidak tinggi, agent menjalankan rantai tindakan tanpa menunggu manusia.');
       await this.cases.save(caseId, trace, 'diproses', state, { fault: label, conf, risk });
-      const { result, ok } = await this.execute(caseId, trace, state, false);
-      return [ok ? 'selesai_otomatis' : 'gagal', this.summaryAfter(state, result)];
+      const { ok, summary } = await this.execute(caseId, trace, state, false, true);
+      return [ok ? 'selesai_otomatis' : 'gagal', summary, true];
     }
 
     if (risk === 'tinggi') {
@@ -153,20 +172,20 @@ export class AgentService {
         recipient: 'Dewi Anggraini',
         message: `PERSETUJUAN DIPERLUKAN ${pumpId}: ${FAULT_LABEL[label]} (${pct(conf)}), risiko tinggi. Buka dashboard untuk menyetujui atau menolak.`,
       });
-      return ['menunggu_persetujuan', `Diagnosis: ${FAULT_LABEL[label]} (keyakinan ${pct(conf)}), risiko tinggi. Menunggu persetujuan supervisor. Dasar: ${plan.citation}.`];
+      return ['menunggu_persetujuan', `Diagnosis: ${FAULT_LABEL[label]} (keyakinan ${pct(conf)}), risiko tinggi. Menunggu persetujuan supervisor. Dasar: ${plan.citation}.`, false];
     }
 
     if (!state.clarified) {
-      const [a, b] = [ranked[0][0], ranked[1][0]];
+      const [a, b] = [ranked[0][0], second[0]];
       const q = b === 'normal'
-        ? `Gejala awal mengarah ke ${FAULT_LABEL[a]} (${pct(ranked[0][1])}), tetapi belum cukup kuat dibanding kondisi normal (${pct(ranked[1][1])}). Mohon bantu konfirmasi di lapangan: ${QUESTION[a]}`
-        : `Gejala mengarah ke ${FAULT_LABEL[a]} (${pct(ranked[0][1])}) dan ${FAULT_LABEL[b]} (${pct(ranked[1][1])}). Untuk membedakan, pertama ${QUESTION[a]} Kedua, ${QUESTION[b]}`;
+        ? `Gejala awal mengarah ke ${FAULT_LABEL[a]} (${pct(ranked[0][1])}), tetapi belum cukup kuat dibanding kondisi normal (${pct(second[1])}). Mohon bantu konfirmasi di lapangan: ${QUESTION[a]}`
+        : `Gejala mengarah ke ${FAULT_LABEL[a]} (${pct(ranked[0][1])}) dan ${FAULT_LABEL[b]} (${pct(second[1])}). Untuk membedakan, pertama ${QUESTION[a]} Kedua, ${QUESTION[b]}`;
       state.question = q;
       trace.add('decision', 'Tanya balik ke teknisi', q);
-      return ['menunggu_klarifikasi', 'Keyakinan belum cukup. Agent menunggu jawaban teknisi untuk membedakan hipotesis.'];
+      return ['menunggu_klarifikasi', 'Keyakinan belum cukup. Agent menunggu jawaban teknisi untuk membedakan hipotesis.', false];
     }
     trace.add('decision', 'Minta konfirmasi', 'Setelah klarifikasi keyakinan masih di bawah ambang otomatis, jadi tindakan menunggu konfirmasi manusia.');
-    return ['menunggu_persetujuan', `Diagnosis: ${FAULT_LABEL[label]} (keyakinan ${pct(conf)}). Menunggu konfirmasi sebelum tindakan dijalankan.`];
+    return ['menunggu_persetujuan', `Diagnosis: ${FAULT_LABEL[label]} (keyakinan ${pct(conf)}). Menunggu konfirmasi sebelum tindakan dijalankan.`, false];
   }
 
   /** Potong teks di batas kalimat/kata agar tidak berhenti di tengah kata. */
@@ -185,18 +204,18 @@ export class AgentService {
 
   // ------------------------------------------------------------ diagnosis
   async diagnose(pumpId: string, complaint = '', trigger = 'manual', useLlm = false) {
-    try { return await this.diagnoseInternal(pumpId, complaint, trigger, useLlm); }
+    const owned: { caseId?: string } = {};
+    try { return await this.diagnoseInternal(pumpId, complaint, trigger, useLlm, owned); }
     catch (error: unknown) {
-      const open = await this.cases.openFor(pumpId);
-      if (open) {
-        const current = await this.cases.get(open.id);
+      if (owned.caseId) {
+        const current = await this.cases.get(owned.caseId);
         if (current?.status === 'diproses') await this.cases.save(current.id, this.cases.trace(current.id, current.trace), 'gagal', current.state, { summary: 'Analisis gagal; transaksi dibatalkan. Periksa layanan dan coba lagi.' });
       }
       throw error;
     }
   }
 
-  private async diagnoseInternal(pumpId: string, complaint = '', trigger = 'manual', useLlm = false): Promise<any> {
+  private async diagnoseInternal(pumpId: string, complaint = '', trigger = 'manual', useLlm = false, owned: { caseId?: string } = {}): Promise<any> {
     if (!(await this.tools.getPump(pumpId))) return { error: `unit tidak ditemukan: ${pumpId}` };
     const existing = await this.cases.openFor(pumpId);
     if (existing) return this.cases.get(existing.id);
@@ -210,6 +229,7 @@ export class AgentService {
     const reservation = await this.cases.reserve(pumpId, complaint);
     if (reservation.existing) return this.cases.get(reservation.id);
     const caseId = reservation.id;
+    owned.caseId = caseId;
     const trace = this.cases.trace(caseId);
     if (note) trace.add('reasoning', 'Peralihan mode', note);
     trace.add('reasoning', 'Pemicu analisis', `${trigger === 'auto' ? 'Otomatis oleh monitor' : 'Diminta pengguna'} untuk ${pumpId}.${complaint ? ` Keluhan: "${complaint}".` : ''}`);
@@ -232,7 +252,7 @@ export class AgentService {
       const wo = await trace.tool('create_work_order', {
         pump_id: pumpId, title: `Periksa sensor ${bad} pada ${pumpId}`,
         description: `Sensor ${bad} mengirim nilai nol. Verifikasi kabel dan sensor, bandingkan dengan pengukuran manual (panduan bagian 1.5).`,
-        priority: 'sedang', part: 'Sensor getaran VS1', case_id: caseId, risk: 'sedang',
+        priority: 'sedang', part: valid.suspect_sensors.includes('VS1') ? 'Sensor getaran VS1' : '', case_id: caseId, risk: 'sedang',
       }, true);
       if (wo.id) {
         const sched = await trace.tool('schedule_technician', { work_order_id: wo.id, skill: 'listrik' });
@@ -301,29 +321,41 @@ export class AgentService {
     const adv = this.adviceFrom(man);
     if (adv) state.advice = state.advice ? `${state.advice} Tindakan standar: ${this.clip(adv, 200)}` : adv;
 
-    const [status, summary] = await this.decide(caseId, trace, state);
-    const ranked = Object.entries(state.probs as Record<string, number>).sort((a, b) => b[1] - a[1]);
-    await this.cases.save(caseId, trace, status, state, { fault: ranked[0][0], conf: ranked[0][1], risk, summary });
+    const [status, summary, alreadySaved] = await this.decide(caseId, trace, state);
+    if (!alreadySaved) {
+      const ranked = Object.entries(state.probs as Record<string, number>).sort((a, b) => b[1] - a[1]);
+      await this.cases.save(caseId, trace, status, state, { fault: ranked[0]?.[0] ?? null, conf: ranked[0]?.[1] ?? null, risk, summary });
+    }
     return this.cases.get(caseId);
   }
 
   async continueCase(caseId: string, text: string) {
-    const c = await this.cases.get(caseId);
-    if (!c) return { error: 'kasus tidak ditemukan' };
-    if (c.status !== 'menunggu_klarifikasi') return { error: `kasus berstatus ${c.status}, tidak menunggu klarifikasi` };
-    const state = c.state;
-    const trace = this.cases.trace(caseId, c.trace);
-    trace.add('reasoning', 'Jawaban teknisi', text);
-    const [probs, notes] = applyEvidence(state.probs, text);
-    trace.add('reasoning', 'Pembaruan hipotesis', notes.length ? notes.join('; ') : 'Jawaban tidak mengandung bukti yang dikenali, keyakinan tidak berubah.');
-    Object.assign(state, { probs, clarified: true, question: null });
-    const [status, summary] = await this.decide(caseId, trace, state);
-    const ranked = Object.entries(state.probs as Record<string, number>).sort((a, b) => b[1] - a[1]);
-    await this.cases.save(caseId, trace, status, state, { fault: ranked[0][0], conf: ranked[0][1], risk: state.risk, summary });
-    return this.cases.get(caseId);
+    const initial = await this.cases.get(caseId);
+    if (initial?.pump_id) await this.prewarmAnalysis(initial.pump_id);
+    return this.db.transaction(async () => {
+      await this.db.q('SELECT id FROM cases WHERE id=$1 FOR UPDATE', [caseId]);
+      const c = await this.cases.get(caseId);
+      if (!c) return { error: 'kasus tidak ditemukan' };
+      if (c.mode === 'llm') return { error: 'kasus mode LLM harus dilanjutkan melalui chat' };
+      if (c.status !== 'menunggu_klarifikasi') return { error: `kasus berstatus ${c.status}, tidak menunggu klarifikasi` };
+      const state = c.state;
+      const trace = this.cases.trace(caseId, c.trace);
+      trace.add('reasoning', 'Jawaban teknisi', text);
+      const [probs, notes] = applyEvidence(state.probs ?? {}, text);
+      trace.add('reasoning', 'Pembaruan hipotesis', notes.length ? notes.join('; ') : 'Jawaban tidak mengandung bukti yang dikenali, keyakinan tidak berubah.');
+      Object.assign(state, { probs, clarified: true, question: null });
+      const [status, summary, alreadySaved] = await this.decide(caseId, trace, state);
+      if (!alreadySaved) {
+        const ranked = Object.entries(state.probs as Record<string, number>).sort((a, b) => b[1] - a[1]);
+        await this.cases.save(caseId, trace, status, state, { fault: ranked[0]?.[0] ?? null, conf: ranked[0]?.[1] ?? null, risk: state.risk, summary });
+      }
+      return this.cases.get(caseId);
+    });
   }
 
   async approve(caseId: string, by = 'supervisor') {
+    const pre = await this.cases.get(caseId);
+    if (pre?.pump_id) await this.prewarmAnalysis(pre.pump_id);
     return this.db.transaction(async () => {
       await this.db.q('SELECT id FROM cases WHERE id=$1 FOR UPDATE', [caseId]);
       const c = await this.cases.get(caseId);
@@ -386,9 +418,11 @@ export class AgentService {
         return { ok: true as const, work_order: woId, pump_id: wo.pump_id, recovery };
       }
       const partName = String(wo.part ?? '').trim();
-      const parts = partName ? await this.db.q<{ part_id: string; stock: number | null }>(
-        'SELECT part_id, stock FROM inventory WHERE part_id=$1 OR LOWER(name)=LOWER($1) ORDER BY part_id FOR UPDATE', [partName],
-      ) : [];
+      let parts: { part_id: string; stock: number | null }[] = [];
+      if (partName) {
+        const byId = await this.db.q<{ part_id: string; stock: number | null }>('SELECT part_id, stock FROM inventory WHERE part_id=$1 ORDER BY part_id FOR UPDATE', [partName]);
+        parts = byId.length ? byId : await this.db.q<{ part_id: string; stock: number | null }>('SELECT part_id, stock FROM inventory WHERE LOWER(name)=LOWER($1) ORDER BY part_id FOR UPDATE', [partName]);
+      }
       if (partName && parts.length !== 1) return { error: 'Part WO tidak ditemukan secara unik di inventaris. Periksa nama atau ID part sebelum menyelesaikan pekerjaan.' };
       const part = parts[0];
       if (part && (part.stock ?? 0) < 1) return { error: 'Stok part WO kosong. Tambahkan stok sebelum menyelesaikan pekerjaan.' };
@@ -410,7 +444,10 @@ export class AgentService {
           data: { status: 'consumed', released_at: new Date() },
         });
       }
-      if (wo.technician_id) await this.db.x('UPDATE technicians SET available=true WHERE id=$1', [wo.technician_id]);
+      if (wo.technician_id) {
+        const remaining = await this.db.client.workOrder.count({ where: { technician_id: wo.technician_id, status: { notIn: ['selesai', 'dibatalkan'] } } });
+        if (!remaining) await this.db.x('UPDATE technicians SET available=true WHERE id=$1', [wo.technician_id]);
+      }
       const c = wo.case_id ? await this.cases.get(wo.case_id) : null;
       const historyId = await this.db.nextId('H', 'case_history');
       // Unverified closure notes stay out of RAG until explicitly verified.
@@ -449,10 +486,32 @@ export class AgentService {
   }
 
   // ------------------------------------------------------------ triage & chat
+  private async ensureStatuses(pumps: { id: string }[]) {
+    if (CONFIG.SIM_ENABLED && pumps.every((p) => this.status.map[p.id])) return;
+    if (typeof this.sim?.recent !== 'function' || typeof this.tools?.analyze !== 'function') return;
+    for (let i = 0; i < pumps.length; i += 3) {
+      await Promise.all(pumps.slice(i, i + 3).map(async (p) => {
+        const rows = await this.sim.recent(p.id, 1);
+        if (!rows.length) { this.status.map[p.id] = { state: 'tidak ada data' }; return; }
+        const latest = this.sim.display(rows[0].features);
+        const valid = await this.tools.check_sensor_validity({ pump_id: p.id });
+        if (!valid.valid) { this.status.map[p.id] = { state: 'sensor', label: 'sensor', confidence: 0, suspect: valid.suspect_sensors, latest }; return; }
+        const an: any = await this.tools.analyze(p.id);
+        if (an.error) { this.status.map[p.id] = { state: 'ml_error', error: an.error, latest }; return; }
+        this.status.map[p.id] = {
+          state: classifyStatusState(an), label: an.label, confidence: an.confidence, anomaly_score: an.anomaly_score,
+          threshold: an.threshold, is_anomaly: an.is_anomaly, probs: an.probs, flags: an.flags, components: an.components, latest,
+        };
+      }));
+    }
+  }
+
   async triage(trigger = 'manual') {
     const crit: Record<string, number> = { tinggi: 2, sedang: 1 };
+    const pumps = await this.db.q('SELECT * FROM pumps ORDER BY id');
+    await this.ensureStatuses(pumps);
     const ranking: any[] = [];
-    for (const p of await this.db.q('SELECT * FROM pumps')) {
+    for (const p of pumps) {
       const st = this.status.map[p.id];
       if (!st || st.state === 'normal' || st.state === 'tidak ada data') continue;
       const score = (st.state === 'kritis' ? 2 : 1) * 10 + (crit[p.criticality] ?? 0) * 3 + (1 - (st.confidence ?? 0));
@@ -477,6 +536,7 @@ export class AgentService {
       if (!sameUnit) caseId = null;
       if (sameUnit && caseId && !asksForInformation(message) && current?.mode !== 'llm' && current?.status === 'menunggu_klarifikasi') {
         const result = await this.continueCase(caseId, message);
+        if (result?.error) return { reply: `Klarifikasi tidak dapat diproses: ${result.error}`, case: await this.cases.get(caseId) };
         return { reply: result.summary || 'Jawaban diterima.', case: result };
       }
     }
@@ -516,12 +576,13 @@ export class AgentService {
       }
       if (c && c.status === 'menunggu_klarifikasi' && !asksForInformation(msg)) {
         const r = await this.continueCase(caseId, msg);
+        if (r?.error) return { reply: `Klarifikasi tidak dapat diproses: ${r.error}`, case: await this.cases.get(caseId) };
         return { reply: r.summary || 'Jawaban diterima.', case: r };
       }
     }
-    const m = low.match(/(?:pompa|pump|unit)[\s-]*0?(\d)/);
+    const m = low.match(/\b(?:pompa|pump|unit)[\s-]*0*(\d+)\b/);
     if (m) {
-      const pid = `Pump-0${m[1]}`;
+      const pid = `Pump-${m[1].padStart(2, '0')}`;
       if (!(await this.tools.getPump(pid))) return { reply: `${pid} tidak terdaftar.`, case: null };
       const r = await this.diagnose(pid, msg);
       return { reply: r.summary || 'Analisis selesai.', case: r };
@@ -532,11 +593,14 @@ export class AgentService {
       return { reply: 'Urutan prioritas penanganan:\n' + t.ranking.map((r, i) => `${i + 1}. ${r.pump_id} (${r.state}, ${FAULT_LABEL[r.label] ?? r.label})`).join('\n'), case: null };
     }
     if (low.includes('work order') || /\bwo\b/.test(low)) {
-      const wos = await this.db.q("SELECT * FROM work_orders WHERE status<>'selesai' ORDER BY created_at DESC LIMIT 8");
+      const wos = await this.db.q("SELECT * FROM work_orders WHERE status NOT IN ('selesai','dibatalkan') ORDER BY created_at DESC LIMIT 8");
       return { reply: wos.length ? 'Work order terbuka: ' + wos.map((w: any) => `${w.id} ${w.pump_id} (${w.status})`).join('; ') : 'Tidak ada work order terbuka.', case: null };
     }
     if (low.includes('status') || low.includes('kondisi')) {
-      return { reply: 'Status unit: ' + Object.entries(this.status.map).map(([k, v]) => `${k} ${v.state}`).join('; '), case: null };
+      const pumps = await this.db.q('SELECT id FROM pumps ORDER BY id');
+      await this.ensureStatuses(pumps);
+      const summary = pumps.map((p: any) => `${p.id} ${this.status.map[p.id]?.state ?? 'tidak ada data'}`);
+      return { reply: summary.length ? 'Status unit: ' + summary.join('; ') : 'Belum ada unit terdaftar.', case: null };
     }
     return { reply: 'Saya bisa menganalisis unit (contoh: "Unit 3 oli cepat panas"), menampilkan prioritas, stok part, atau work order terbuka.', case: null };
   }

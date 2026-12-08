@@ -13,7 +13,7 @@ export function invalidateAfterMutation(path: string): void {
     roots = ['components', 'component-detail', 'verifications', 'purchase-orders', 'purchase-order', 'audit-events', 'inventory', 'stock-movements', 'overview', 'cases', 'work-orders', 'demo-session'];
   }
   else if (/^\/(cases|work-orders|scenario)\//.test(path) || ['/diagnose', '/chat', '/triage'].includes(path)) {
-    roots = ['overview', 'readings', 'cases', 'case', 'case-context', 'work-orders', 'assignment-options', 'inventory', 'stock-movements', 'technicians', 'purchases', 'notifications', 'inbox'];
+    roots = ['overview', 'readings', 'cases', 'case', 'case-context', 'work-orders', 'assignment-options', 'inventory', 'stock-movements', 'technicians', 'team', 'purchases', 'notifications', 'inbox'];
   }
   if (roots.length) void queryClient.invalidateQueries({ predicate: (query) => roots.includes(String(query.queryKey[0])) });
 }

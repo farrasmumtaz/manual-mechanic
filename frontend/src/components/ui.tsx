@@ -1,15 +1,24 @@
 import type { ReactNode } from 'react';
 
 type Tone = 'ok' | 'warn' | 'bad' | 'info' | 'acc';
-export const Badge = ({ tone, children }: { tone: Tone; children: ReactNode }) => <span className={`badge b-${tone}`}>{children}</span>;
+export const Badge = ({ tone, symbol, children }: { tone: Tone; symbol?: string; children: ReactNode }) => (
+  <span className={`badge b-${tone}`}>
+    {symbol ? <span className="badge-sym" aria-hidden="true">{symbol}</span> : <span className="badge-dot" aria-hidden="true" />}
+    {children}
+  </span>
+);
 
-const STATE: Record<string, [Tone, string]> = {
-  normal: ['ok', 'Normal'], waspada: ['warn', 'Waspada'], kritis: ['bad', 'Kritis'], sensor: ['info', 'Sensor bermasalah'],
-  ml_error: ['bad', 'ML tidak tersedia'], 'tidak ada data': ['info', 'Tidak ada data'],
+const STATE: Record<string, [Tone, string, string]> = {
+  normal: ['ok', 'Normal', '●'],
+  waspada: ['warn', 'Waspada', '▲'],
+  kritis: ['bad', 'Kritis', '✖'],
+  sensor: ['info', 'Sensor bermasalah', '◆'],
+  ml_error: ['bad', 'ML tidak tersedia', '◆'],
+  'tidak ada data': ['info', 'Tidak ada data', '◆'],
 };
 export const StateBadge = ({ state }: { state: string }) => {
-  const [t, l] = STATE[state] ?? ['info', state];
-  return <Badge tone={t}>{l}</Badge>;
+  const [t, l, sym] = STATE[state] ?? ['info', state, '◆'];
+  return <Badge tone={t} symbol={sym}>{l}</Badge>;
 };
 
 export const CASE: Record<string, [Tone, string]> = {

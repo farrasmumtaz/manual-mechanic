@@ -58,10 +58,11 @@ async function req<T>(path: string, init?: RequestInit, retry = true): Promise<T
   });
   const data: unknown = await r.json().catch(() => null);
   if (!r.ok) {
-    const protectedRequest = !path.startsWith('/auth/') || path === '/auth/activity';
+    const body = data && typeof data === 'object' ? data as Record<string, unknown> : {};
+    const passwordCheckError = body.code === 'INVALID_PASSWORD';
+    const protectedRequest = !passwordCheckError && (!path.startsWith('/auth/') || path === '/auth/activity');
     if (r.status === 401 && protectedRequest && retry && await renewAccess()) return req<T>(path, init, false);
     if (r.status === 401 && protectedRequest) window.dispatchEvent(new Event('session-expired'));
-    const body = data && typeof data === 'object' ? data as Record<string, unknown> : {};
     throw new ApiError(r.status, String(body.detail || body.message || `Permintaan gagal (${r.status})`));
   }
   if (data === null) throw new Error('Respons server tidak valid');
@@ -87,7 +88,7 @@ export const api = {
   },
   login: (username: string, password: string) => post<SessionInfo>('/auth/login', { username, password }),
   logout: () => post('/auth/logout'),
-  activity: () => post<{ expiresAt: number; absoluteExpiresAt: number }>('/auth/activity'),
+  activity: () => post<{ expiresAt: number; absoluteExpiresAt: number; serverTime?: number }>('/auth/activity'),
   profile: (signal?: AbortSignal) => req<UserProfile>('/profile', { signal }),
   updateProfile: (body: { name: string; email: string; username: string }) => post<UserProfile>('/profile', body),
   changePassword: (body: { currentPassword: string; newPassword: string }) => post('/profile/password', body),
@@ -103,15 +104,15 @@ export const api = {
   getCase: (id: string, signal?: AbortSignal) => req<Case>(`/cases/${encodeURIComponent(id)}`, { signal }),
   diagnose: (pump_id: string, complaint: string, use_llm: boolean) => post<Case>('/diagnose', { pump_id, complaint, use_llm }),
   chat: (message: string, case_id: string | null, use_llm: boolean, history: { from: string; text: string }[] = [], image?: ChatImage) => post<{ reply: string; case: Case | null; llm_error?: string; action_summary?: ActionSummary | null; action_summary_error?: string }>('/chat', { message, case_id, use_llm, history, image }),
-  answer: (id: string, text: string) => post<Case>(`/cases/${id}/answer`, { text }),
-  approve: (id: string) => post<Case>(`/cases/${id}/approve`),
-  reject: (id: string, note: string) => post<Case>(`/cases/${id}/reject`, { note }),
+  answer: (id: string, text: string) => post<Case>(`/cases/${encodeURIComponent(id)}/answer`, { text }),
+  approve: (id: string) => post<Case>(`/cases/${encodeURIComponent(id)}/approve`),
+  reject: (id: string, note: string) => post<Case>(`/cases/${encodeURIComponent(id)}/reject`, { note }),
   triage: () => post<{ ranking: unknown[]; cases: { pump_id: string; case_id?: string | null; status?: string }[] }>('/triage'),
   workOrders: (signal?: AbortSignal) => req<WorkOrder[]>('/work-orders', { signal }),
   assignmentOptions: (id: string, signal?: AbortSignal) => req<AssignmentOptions>(`/work-orders/${encodeURIComponent(id)}/assignment`, { signal }),
   assignTechnician: (id: string, technician_id: string | null, expected_technician_id: string | null) => post<AssignmentResult>(`/work-orders/${encodeURIComponent(id)}/assign`, { technician_id, expected_technician_id }),
   complete: (id: string, root_cause: string, action: string, v2?: { part_used?: string; post_check_result?: string; verified_for_rag?: boolean }) =>
-    post(`/work-orders/${id}/complete`, { root_cause, action, ...v2 }),
+    post(`/work-orders/${encodeURIComponent(id)}/complete`, { root_cause, action, ...v2 }),
   verifyCaseHistory: (id: string) => post<{ id: string; verified: boolean; note: string }>(`/case-history/${encodeURIComponent(id)}/verify`),
   inventory: (signal?: AbortSignal) => req<InventoryItem[]>('/inventory', { signal }),
   createPart: (data: InventoryItem) => post<InventoryItem>('/inventory', data),

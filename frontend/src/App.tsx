@@ -20,6 +20,7 @@ import ConnectionStatus from './components/ConnectionStatus';
 import { RequestState, usePolling, errorMessage } from './usePolling';
 import { useNavigation, type Tab } from './navigation';
 import { UnsavedChangesPrompt } from './useUnsavedChanges';
+import { useTheme } from './useTheme';
 
 const TABS: [Tab, string][] = [
   ['tugas', 'Tugas saya'],
@@ -71,10 +72,13 @@ function Workspace({
   refreshDemo: () => Promise<void>;
 }) {
   const { tab, caseId, pumpId, navigate } = useNavigation();
+  const { theme, toggleTheme } = useTheme();
   const overview = usePolling(api.overview, 15000, true, ['overview'], 10000);
   const ov = overview.data;
   const refresh = overview.refresh;
   const [role, setRoleState] = useState<Role>(user?.role ?? (store.get('mm_role', 'teknisi') === 'supervisor' ? 'supervisor' : 'teknisi'));
+  // Sync module-level x-role synchronously so child effects never send a stale demo role header.
+  setRole(role);
   const [useLlm, setUseLlm] = useState(store.get('mm_llm', '0') === '1');
   const [autoBusy, setAutoBusy] = useState(false);
   const [demoBusy, setDemoBusy] = useState(false);
@@ -139,15 +143,15 @@ function Workspace({
       <header className="topbar">
         <div className="topbar-in">
           <a className="brand" href="/" title="Kembali ke dashboard" aria-label="ManualMechanic — Dashboard" aria-current={tab === 'ringkasan' ? 'page' : undefined} onClick={(event) => { if (event.button === 0 && !event.ctrlKey && !event.metaKey && !event.shiftKey && !event.altKey) { event.preventDefault(); setSelectedMachine(null); navigate('ringkasan'); } }}>
-            <span className="brand-mark"><svg width="16" height="16" viewBox="0 0 32 32"><path d="M7 23V9l9 9 9-9v14" fill="none" stroke="#fff" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" /></svg></span>
+            <span className="brand-mark"><svg width="16" height="16" viewBox="0 0 32 32"><path d="M7 23V9l9 9 9-9v14" fill="none" stroke="#fff" strokeWidth="2.8" strokeLinecap="round" strokeLinejoin="round" /></svg></span>
             <span className="brand-name">ManualMechanic</span>
           </a>
           <nav className="nav" aria-label="Navigasi utama">
             {TABS.filter(([k]) => (k !== 'tim' || (canSupervise(role) && !demoSession))).map(([k, l]) => (
               <button key={k} className={tab === k ? 'on' : ''} aria-current={tab === k ? 'page' : undefined} onClick={() => navigate(k)}>
                 {l}
-                {k === 'kasus' && waiting > 0 && <span className="count alert">{waiting}</span>}
-                {k === 'wo' && woOpen > 0 && <span className="count">{woOpen}</span>}
+                {k === 'kasus' && waiting > 0 && <span className="count alert">{String(waiting).padStart(2, '0')}</span>}
+                {k === 'wo' && woOpen > 0 && <span className="count">{String(woOpen).padStart(2, '0')}</span>}
               </button>
             ))}
           </nav>
@@ -168,6 +172,24 @@ function Workspace({
             </label>
             <p className="sub">Mode LLM mengubah cara Asisten menjawab. Agent otomatis memantau unit dan dapat membuat kasus serta tindakan; risiko tinggi memerlukan persetujuan supervisor.</p>
           </div></details>
+          <button
+            type="button"
+            className="theme-toggle"
+            onClick={toggleTheme}
+            aria-label={theme === 'dark' ? 'Beralih ke mode terang' : 'Beralih ke mode gelap'}
+            title={theme === 'dark' ? 'Mode terang' : 'Mode gelap'}
+          >
+            {theme === 'dark' ? (
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="4" />
+                <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" />
+              </svg>
+            ) : (
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" />
+              </svg>
+            )}
+          </button>
           <NotificationBell onOpenCase={openCase} demo={!user || !!demoSession} />
           {user && !demoSession && <ProfileAvatar user={user} active={tab === 'profil'} onClick={() => navigate('profil')} />}
         </div>
@@ -203,6 +225,7 @@ function Workspace({
       <div className="page service-container"><ServiceStatus /></div>
       {tab !== 'profil' && tab !== 'tugas' && (!isMap || !ov) && <div className="page connection"><RequestState {...overview} retry={refresh} />{!user && !demoSession && <span className="sub">Lingkungan demo · Pergantian peran bukan autentikasi pengguna.</span>}</div>}
       {user && !demoSession && tab === 'profil' && <Profile logout={logout} loggingOut={loggingOut} />}
+      {(!user || demoSession) && tab === 'profil' && <div className="page"><p className="notice warn" role="status">Halaman profil hanya tersedia saat login akun aktif.</p></div>}
       {tab === 'tugas' && (canSupervise(role) ? <SupervisorTasks role={role} onOpenCase={openCase} flash={flash} onChanged={refresh} /> : <WorkOrders role={role} mine flash={flash} onChanged={refresh} onOpenCase={openCase} />)}
       {tab === 'tim' && !demoSession && <TeamManagement role={role} />}
       {ov && tab === 'ringkasan' && pumpId && <Dashboard ov={ov} canManage={canSupervise(role)} selected={pumpId} onSelect={(id) => navigate('ringkasan', id, true)} onOpenCase={openCase} onBack={() => { setSelectedMachine(null); navigate('ringkasan'); }} flash={flash} refresh={refresh} />}

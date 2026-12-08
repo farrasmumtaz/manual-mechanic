@@ -31,7 +31,7 @@ export default function Inventory({ role }: { role: Role }) {
         <div className="card">
           <div className="card-h"><h3>Stok spare part</h3></div>
           <table><thead><tr><th>Part</th><th>Lokasi</th><th>Stok</th></tr></thead><tbody>
-            {inv.filter((i) => `${i.name} ${i.location}`.toLowerCase().includes(search.toLowerCase())).map((i) => <tr key={i.part_id}><td>{i.name}</td><td className="sub">{i.location}</td><td>{typeof i.stock !== 'number' ? '—' : i.stock <= 0 ? <Badge tone="bad">Kosong</Badge> : typeof i.min_stock === 'number' && i.stock <= i.min_stock ? <><span className="num">{i.stock}</span> <Badge tone="warn">Stok menipis</Badge></> : <span className="num">{i.stock}</span>}</td></tr>)}
+            {inv.filter((i) => `${i.name} ${i.location}`.toLowerCase().includes(search.toLowerCase())).map((i) => <tr key={i.part_id}><td>{i.name}</td><td className="sub mono">{i.location}</td><td>{typeof i.stock !== 'number' ? '—' : i.stock <= 0 ? <Badge tone="bad">Kosong</Badge> : typeof i.min_stock === 'number' && i.stock <= i.min_stock ? <><span className="num">{i.stock}</span> <Badge tone="warn">Stok menipis</Badge></> : <span className="num">{i.stock}</span>}</td></tr>)}
           </tbody></table>
           {!inv.some((i) => `${i.name} ${i.location}`.toLowerCase().includes(search.toLowerCase())) && <Empty>Tidak ada spare part yang cocok.</Empty>}
         </div>
@@ -47,7 +47,7 @@ export default function Inventory({ role }: { role: Role }) {
           <RequestState {...purchases} retry={purchases.refresh} showUpdated={false} />
           {pr.length === 0 ? purchases.data && <Empty>Belum ada. Agent membuatnya bila stok part kosong.</Empty> : (
             <table><thead><tr><th>ID</th><th>Part</th><th>Qty</th><th>Status</th></tr></thead><tbody>
-              {pr.map((p) => <tr key={p.id}><td className="id">{p.id}</td><td>{p.part_name}<div className="sub">{p.reason}</div></td><td className="num">{p.qty}</td><td><Badge tone="warn">{p.status}</Badge></td></tr>)}
+              {pr.map((p) => <tr key={p.id}><td className="id"><span className="plate">{p.id}</span></td><td>{p.part_name}<div className="sub">{p.reason}</div></td><td className="num">{p.qty}</td><td><Badge tone="warn">{p.status}</Badge></td></tr>)}
             </tbody></table>
           )}
         </div>
