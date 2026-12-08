@@ -7,8 +7,8 @@ import { MeshoptDecoder } from 'three/examples/jsm/libs/meshopt_decoder.module.j
 import type { Pump } from '../types';
 import { FactoryProps, PipeRack } from './FactoryProps';
 import { ZOOM_MS, easeInOutCubic, type ExplosionPhase } from '../scene/explosionStateMachine';
-import type { SensorGroup } from '../scene/hydraulicConfig';
-import type { SelectedSceneItem } from '../scene/DetailedHydraulicUnit';
+import { EXPLODED_BOUNDS, type SensorGroup } from '../scene/hydraulicConfig';
+import type { ProjectedCalloutResult, SelectedSceneItem } from '../scene/DetailedHydraulicUnit';
 import type { PartTelemetryState, SensorTelemetryState } from '../scene/useHydraulicMlData';
 
 const DetailedHydraulicUnit = lazy(() => import('../scene/DetailedHydraulicUnit'));
@@ -43,6 +43,7 @@ function Camera({
   rotation,
   width,
   depth,
+  isExploding,
   reducedMotion,
   skipAnimation,
 }: {
@@ -51,6 +52,7 @@ function Camera({
   rotation: number;
   width: number;
   depth: number;
+  isExploding: boolean;
   reducedMotion: boolean;
   skipAnimation: boolean;
 }) {
@@ -59,31 +61,50 @@ function Camera({
   const xOffset = 10 * Math.cos(angle) + 12 * Math.sin(angle);
   const zOffset = 12 * Math.cos(angle) - 10 * Math.sin(angle);
   const horizontal = Math.hypot(xOffset, zOffset);
-  const projectedWidth = (width * Math.abs(zOffset) + depth * Math.abs(xOffset)) / horizontal;
-  const projectedHeight = (width * Math.abs(xOffset) + depth * Math.abs(zOffset)) / horizontal * 0.61 + 2.5 * 0.79;
-  const targetZoom = Math.min(Math.max(1, size.width - (size.width < 700 ? 50 : 100)) / projectedWidth, Math.max(1, size.height - 100) / projectedHeight) * zoom;
+
+  const overviewProjectedWidth = (width * Math.abs(zOffset) + depth * Math.abs(xOffset)) / horizontal;
+  const overviewProjectedHeight = (width * Math.abs(xOffset) + depth * Math.abs(zOffset)) / horizontal * 0.61 + 2.5 * 0.79;
+  const overviewZoom = Math.min(Math.max(1, size.width - (size.width < 700 ? 50 : 100)) / overviewProjectedWidth, Math.max(1, size.height - 100) / overviewProjectedHeight) * zoom;
+
+  const expW = EXPLODED_BOUNDS.width;
+  const expD = EXPLODED_BOUNDS.depth;
+  const expH = EXPLODED_BOUNDS.height;
+  const expProjectedWidth = (expW * Math.abs(zOffset) + expD * Math.abs(xOffset)) / horizontal;
+  const expProjectedHeight = (expW * Math.abs(xOffset) + expD * Math.abs(zOffset)) / horizontal * 0.61 + expH * 0.79;
+  const labelSideReserve = size.width < 900 ? 150 : 350;
+  const availW = Math.max(240, size.width - labelSideReserve);
+  const availH = Math.max(240, size.height - 56);
+  const explodedZoom = Math.min((availW * 0.94) / expProjectedWidth, (availH * 0.88) / expProjectedHeight) * (zoom / 2);
+
+  const targetZoom = isExploding ? explodedZoom : overviewZoom;
+  const targetY = isExploding ? EXPLODED_BOUNDS.centerY : 0;
+  const camY = isExploding ? 12 + EXPLODED_BOUNDS.centerY : 12;
 
   const anim = useRef<{
     startMs: number;
     fromFocus: [number, number];
-    fromPos: [number, number];
+    fromLookY: number;
+    fromPos: [number, number, number];
     fromZoom: number;
     active: boolean;
   }>({
     startMs: 0,
     fromFocus: [focus[0], focus[1]],
-    fromPos: [focus[0] + xOffset, focus[1] + zOffset],
+    fromLookY: targetY,
+    fromPos: [focus[0] + xOffset, camY, focus[1] + zOffset],
     fromZoom: targetZoom,
     active: false,
   });
   const ready = useRef(false);
   const curFocus = useRef<[number, number]>([focus[0], focus[1]]);
+  const curLookY = useRef<number>(targetY);
 
   useLayoutEffect(() => {
     if (reducedMotion || skipAnimation || !ready.current) {
       curFocus.current = [focus[0], focus[1]];
-      camera.position.set(focus[0] + xOffset, 12, focus[1] + zOffset);
-      camera.lookAt(focus[0], 0, focus[1]);
+      curLookY.current = targetY;
+      camera.position.set(focus[0] + xOffset, camY, focus[1] + zOffset);
+      camera.lookAt(focus[0], targetY, focus[1]);
       camera.zoom = targetZoom;
       camera.updateProjectionMatrix();
       anim.current.active = false;
@@ -92,26 +113,30 @@ function Camera({
       anim.current = {
         startMs: performance.now(),
         fromFocus: [curFocus.current[0], curFocus.current[1]],
-        fromPos: [camera.position.x, camera.position.z],
+        fromLookY: curLookY.current,
+        fromPos: [camera.position.x, camera.position.y, camera.position.z],
         fromZoom: camera.zoom,
         active: true,
       };
     }
     invalidate();
-  }, [camera, focus[0], focus[1], xOffset, zOffset, targetZoom, invalidate, reducedMotion, skipAnimation]);
+  }, [camera, focus[0], focus[1], xOffset, zOffset, camY, targetY, targetZoom, invalidate, reducedMotion, skipAnimation]);
 
   useFrame(() => {
     if (reducedMotion || skipAnimation || !anim.current.active) return;
     const t = Math.min(1, (performance.now() - anim.current.startMs) / ZOOM_MS);
     const e = easeInOutCubic(t);
     const fx = anim.current.fromFocus[0] + (focus[0] - anim.current.fromFocus[0]) * e;
+    const fy = anim.current.fromLookY + (targetY - anim.current.fromLookY) * e;
     const fz = anim.current.fromFocus[1] + (focus[1] - anim.current.fromFocus[1]) * e;
     curFocus.current = [fx, fz];
+    curLookY.current = fy;
     camera.position.x = anim.current.fromPos[0] + (focus[0] + xOffset - anim.current.fromPos[0]) * e;
-    camera.position.z = anim.current.fromPos[1] + (focus[1] + zOffset - anim.current.fromPos[1]) * e;
+    camera.position.y = anim.current.fromPos[1] + (camY - anim.current.fromPos[1]) * e;
+    camera.position.z = anim.current.fromPos[2] + (focus[1] + zOffset - anim.current.fromPos[2]) * e;
     camera.zoom = anim.current.fromZoom + (targetZoom - anim.current.fromZoom) * e;
     camera.updateProjectionMatrix();
-    camera.lookAt(fx, 0, fz);
+    camera.lookAt(fx, fy, fz);
     if (t < 1) invalidate();
     else anim.current.active = false;
   });
@@ -255,6 +280,7 @@ function Machine({
   position,
   active,
   dimmed,
+  isExploding,
   index,
   direction,
   onSelect,
@@ -266,7 +292,10 @@ function Machine({
   sensorsState,
   activeSensorGroup,
   selectedItem,
+  hoveredItem,
   onSelectItem,
+  onHoverItem,
+  onProjectCallouts,
   reducedMotion,
   skipAnimation,
 }: {
@@ -274,6 +303,7 @@ function Machine({
   position: [number, number];
   active: boolean;
   dimmed: boolean;
+  isExploding: boolean;
   index: number;
   direction: [number, number];
   onSelect: (id: string) => void;
@@ -285,7 +315,10 @@ function Machine({
   sensorsState: Record<string, SensorTelemetryState>;
   activeSensorGroup: SensorGroup | 'all';
   selectedItem: SelectedSceneItem;
+  hoveredItem: SelectedSceneItem;
   onSelectItem: (item: SelectedSceneItem) => void;
+  onHoverItem: (item: SelectedSceneItem) => void;
+  onProjectCallouts?: (result: ProjectedCalloutResult) => void;
   reducedMotion: boolean;
   skipAnimation: boolean;
 }) {
@@ -293,6 +326,9 @@ function Machine({
   const { gl, size } = useThree();
   const pointerDownPos = useRef<{ x: number; y: number } | null>(null);
   useEffect(() => () => { gl.domElement.style.cursor = ''; }, [gl]);
+
+  if (isExploding && !active) return null;
+
   const padColor = zoneColor(pump.location, dark);
   const useDetailed = active && explosionPhase !== 'overview';
 
@@ -307,7 +343,7 @@ function Machine({
         if (pointerDownPos.current && Math.hypot(event.clientX - pointerDownPos.current.x, event.clientY - pointerDownPos.current.y) >= 6) {
           return;
         }
-        onSelect(pump.id);
+        if (!useDetailed) onSelect(pump.id);
       }}
       onPointerOver={(event) => {
         event.stopPropagation();
@@ -319,8 +355,12 @@ function Machine({
         gl.domElement.style.cursor = '';
       }}
     >
-      <mesh position={[0, 0.09, 0]} receiveShadow><boxGeometry args={[2.45, 0.12, 2.05]} /><meshStandardMaterial color={padColor} transparent={dimmed} opacity={dimmed ? 0.35 : 1} /></mesh>
-      <mesh position={[0, 0.158, 0.92]}><boxGeometry args={[2.15, 0.015, 0.065]} /><meshStandardMaterial color={padColor} transparent={dimmed} opacity={dimmed ? 0.35 : 1} /></mesh>
+      {!isExploding && (
+        <>
+          <mesh position={[0, 0.09, 0]} receiveShadow><boxGeometry args={[2.45, 0.12, 2.05]} /><meshStandardMaterial color={padColor} transparent={dimmed} opacity={dimmed ? 0.35 : 1} /></mesh>
+          <mesh position={[0, 0.158, 0.92]}><boxGeometry args={[2.15, 0.015, 0.065]} /><meshStandardMaterial color={padColor} transparent={dimmed} opacity={dimmed ? 0.35 : 1} /></mesh>
+        </>
+      )}
       <group rotation={[0, index % 2 ? Math.PI / 2 : 0, 0]}>
         {useDetailed ? (
           <Suspense fallback={<HydraulicUnit dimmed={false} />}>
@@ -331,7 +371,11 @@ function Machine({
               sensorsState={sensorsState}
               activeSensorGroup={activeSensorGroup}
               selectedItem={selectedItem}
+              hoveredItem={hoveredItem}
               onSelectItem={onSelectItem}
+              onHoverItem={onHoverItem}
+              onProjectCallouts={onProjectCallouts}
+              dark={dark}
               reducedMotion={reducedMotion}
               skipAnimation={skipAnimation}
             />
@@ -340,16 +384,20 @@ function Machine({
           <HydraulicUnit dimmed={dimmed} />
         )}
       </group>
-      <StatusLight state={pump.status.state} pulse={pulse} />
-      <StatusRing state={pump.status.state} selected={active} hovered={hovered} pulse={pulse} dark={dark} />
-      {active && <mesh position={[0, 0.16, 0]} rotation={[-Math.PI / 2, 0, 0]}><ringGeometry args={[1.02, 1.055, 48]} /><meshBasicMaterial color={dark ? '#60a5fa' : '#1d4ed8'} /></mesh>}
-      <mesh position={[1.02, 0.59, 0.80]}><cylinderGeometry args={[0.035, 0.035, 0.86, 8]} /><meshStandardMaterial color={dark ? '#5a6870' : '#71858c'} /></mesh>
-      <Html position={[direction[0] * 1.05, 0.18, direction[1] * 1.48]} center distanceFactor={size.width > 700 ? 0.025 : undefined} zIndexRange={[5, 0]}>
-        <button type="button" className="unit-chip" style={dimmed ? { opacity: 0.4 } : undefined} data-status={pump.status.state} aria-pressed={active} aria-label={`${pump.id} · ${stateLabels[pump.status.state] ?? pump.status.state}`} onClick={(event) => { event.stopPropagation(); onSelect(pump.id); }}>
-          <span className="unit-chip-symbol" aria-hidden="true">{pump.status.state === 'normal' ? '●' : pump.status.state === 'waspada' ? '▲' : pump.status.state === 'kritis' ? '✖' : '◆'}</span>
-          <span className="unit-chip-id">{pump.id}{pump.status.state !== 'normal' && <span className="unit-chip-status"> · {pump.status.state === 'sensor' ? 'Sensor' : pump.status.state === 'ml_error' ? 'ML error' : pump.status.state === 'tidak ada data' ? 'Tanpa data' : stateLabels[pump.status.state]}</span>}</span>
-        </button>
-      </Html>
+      {!isExploding && (
+        <>
+          <StatusLight state={pump.status.state} pulse={pulse} />
+          <StatusRing state={pump.status.state} selected={active} hovered={hovered} pulse={pulse} dark={dark} />
+          {active && <mesh position={[0, 0.16, 0]} rotation={[-Math.PI / 2, 0, 0]}><ringGeometry args={[1.02, 1.055, 48]} /><meshBasicMaterial color={dark ? '#60a5fa' : '#1d4ed8'} /></mesh>}
+          <mesh position={[1.02, 0.59, 0.80]}><cylinderGeometry args={[0.035, 0.035, 0.86, 8]} /><meshStandardMaterial color={dark ? '#5a6870' : '#71858c'} /></mesh>
+          <Html position={[direction[0] * 1.05, 0.18, direction[1] * 1.48]} center distanceFactor={size.width > 700 ? 0.025 : undefined} zIndexRange={[5, 0]}>
+            <button type="button" className="unit-chip" style={dimmed ? { opacity: 0.4 } : undefined} data-status={pump.status.state} aria-pressed={active} aria-label={`${pump.id} · ${stateLabels[pump.status.state] ?? pump.status.state}`} onClick={(event) => { event.stopPropagation(); onSelect(pump.id); }}>
+              <span className="unit-chip-symbol" aria-hidden="true">{pump.status.state === 'normal' ? '●' : pump.status.state === 'waspada' ? '▲' : pump.status.state === 'kritis' ? '✖' : '◆'}</span>
+              <span className="unit-chip-id">{pump.id}{pump.status.state !== 'normal' && <span className="unit-chip-status"> · {pump.status.state === 'sensor' ? 'Sensor' : pump.status.state === 'ml_error' ? 'ML error' : pump.status.state === 'tidak ada data' ? 'Tanpa data' : stateLabels[pump.status.state]}</span>}</span>
+            </button>
+          </Html>
+        </>
+      )}
     </group>
   );
 }
@@ -372,7 +420,10 @@ export default function FacilityScene({
   sensorsState = {},
   activeSensorGroup = 'pressure',
   selectedItem = null,
+  hoveredItem = null,
   onSelectItem,
+  onHoverItem,
+  onProjectCallouts,
   skipAnimation = false,
 }: {
   pumps: Pump[];
@@ -392,7 +443,10 @@ export default function FacilityScene({
   sensorsState?: Record<string, SensorTelemetryState>;
   activeSensorGroup?: SensorGroup | 'all';
   selectedItem?: SelectedSceneItem;
+  hoveredItem?: SelectedSceneItem;
   onSelectItem?: (item: SelectedSceneItem) => void;
+  onHoverItem?: (item: SelectedSceneItem) => void;
+  onProjectCallouts?: (result: ProjectedCalloutResult) => void;
   skipAnimation?: boolean;
 }) {
   const columns = Math.max(2, Math.ceil(Math.sqrt(pumps.length)));
@@ -432,29 +486,52 @@ export default function FacilityScene({
       dpr={[1, 1.5]}
       shadows={{ type: PCFSoftShadowMap }}
       camera={{ position: [10, 12, 12], zoom: 50, near: 0.1, far: 100 }}
-      gl={{ antialias: true, toneMapping: ACESFilmicToneMapping, toneMappingExposure: dark ? 1.05 : 1.15 }}
+      gl={{ alpha: true, antialias: true, toneMapping: ACESFilmicToneMapping, toneMappingExposure: dark ? 1.08 : 1.16 }}
       onCreated={({ gl }) => { gl.shadowMap.autoUpdate = false; gl.shadowMap.needsUpdate = true; }}
       onPointerMissed={() => { if (isExploding) onRequestClose?.(); }}
     >
-      <Camera focus={focus} zoom={zoom} rotation={rotation} width={slabW} depth={slabD} reducedMotion={reducedMotion} skipAnimation={skipAnimation} />
+      <Camera focus={focus} zoom={zoom} rotation={rotation} width={slabW} depth={slabD} isExploding={isExploding} reducedMotion={reducedMotion} skipAnimation={skipAnimation} />
       <PanControls enabled={zoom > 1} focus={baseFocus} width={slabW} depth={slabD} setPan={setPan} />
-      <RefreshShadows layout={`${layout}-${rotation}-${dark ? 'd' : 'l'}`} />
-      <hemisphereLight args={dark ? ['#93a8b8', '#22282e', 0.55] : ['#e4eef2', '#9aabae', 0.65]} />
-      <directionalLight position={[8, 12, 6]} intensity={dark ? 1.35 : 1.7} castShadow shadow-mapSize-width={1024} shadow-mapSize-height={1024} shadow-camera-left={-slabW} shadow-camera-right={slabW} shadow-camera-top={slabD} shadow-camera-bottom={-slabD} shadow-bias={-0.0004} shadow-normalBias={0.02} />
+      <RefreshShadows layout={`${layout}-${rotation}-${dark ? 'd' : 'l'}-${isExploding ? 'e' : 'o'}`} />
+      <hemisphereLight args={dark ? ['#93a8b8', '#22282e', isExploding ? 0.7 : 0.55] : ['#e4eef2', '#9aabae', isExploding ? 0.78 : 0.65]} />
+      <directionalLight position={[8, 12, 6]} intensity={dark ? (isExploding ? 1.75 : 1.35) : (isExploding ? 2.1 : 1.7)} castShadow shadow-mapSize-width={1024} shadow-mapSize-height={1024} shadow-camera-left={-slabW} shadow-camera-right={slabW} shadow-camera-top={slabD} shadow-camera-bottom={-slabD} shadow-bias={-0.0004} shadow-normalBias={0.02} />
+      {isExploding && (
+        <>
+          <directionalLight position={[-8, 6, 5]} intensity={dark ? 0.85 : 0.95} color={dark ? '#bae6fd' : '#e0f2fe'} />
+          <directionalLight position={[-6, 8, -9]} intensity={dark ? 1.15 : 1.05} color={dark ? '#93c5fd' : '#ffffff'} />
+        </>
+      )}
       <Environment resolution={128} frames={1}><Lightformer form="rect" intensity={dark ? 1.4 : 2} position={[0, 6, 4]} scale={[10, 4, 1]} /><Lightformer form="rect" intensity={0.8} position={[-6, 3, -4]} scale={[8, 3, 1]} /></Environment>
-      <Apron size={Math.hypot(slabW, slabD) * 3} dark={dark} />
-      <mesh position={[0, -0.18, 0]} receiveShadow onClick={(e) => { if (isExploding) { e.stopPropagation(); onRequestClose?.(); } }}><boxGeometry args={[slabW, 0.3, slabD]} /><meshStandardMaterial color={dark ? '#232b31' : '#aabec2'} /></mesh>
-      <mesh position={[0, 0, 0]} receiveShadow onClick={(e) => { if (isExploding) { e.stopPropagation(); onRequestClose?.(); } }}><boxGeometry args={[slabW - 0.2, 0.08, slabD - 0.2]} /><meshStandardMaterial color={dark ? '#2b333a' : '#e6eeec'} /></mesh>
-      <FloorMarkings width={slabW} depth={slabD} dark={dark} />
-      {[-0.08, 0.08].map((x) => <mesh key={x} position={[x, 0.05, 0]}><boxGeometry args={[0.06, 0.02, slabD - 0.3]} /><meshStandardMaterial color={dark ? '#8a795f' : '#b5a283'} /></mesh>)}
-      <mesh position={[0, 0.55, -direction[1] * (slabD / 2 - 0.1)]} receiveShadow><boxGeometry args={[slabW, 1.1, 0.16]} /><meshStandardMaterial color={wallColor} /></mesh>
-      <mesh position={[-direction[0] * (slabW / 2 - 0.1), 0.55, 0]} receiveShadow><boxGeometry args={[0.16, 1.1, slabD]} /><meshStandardMaterial color={wallColor} /></mesh>
-      {[-0.32, 0, 0.32].map((part) => <mesh key={part} position={[-direction[0] * (slabW / 2 - 0.2), 0.58, part * slabD]}><boxGeometry args={[0.16, 1.16, 0.12]} /><meshStandardMaterial color={dark ? '#434d55' : '#839493'} metalness={0.2} /></mesh>)}
-      <group position={[0, 0.04, -direction[1] * (slabD / 2 - 0.4)]}><PipeRack length={slabW - 1} /></group>
-      {Array.from({ length: columns }, (_, index) => <mesh key={index} position={[(index - (columns - 1) / 2) * 3.6 + 1.5, 0.055, 0]} receiveShadow><boxGeometry args={[0.12, 0.03, slabD - 1]} /><meshStandardMaterial color={railColor} metalness={0.4} /></mesh>)}
-      {pumps.map((pump, index) => { const [x, z] = position(index); return <group key={pump.id} position={[x + 1.35, 0, z]}><mesh position={[0, 0.055, 0]}><boxGeometry args={[0.42, 0.03, 0.12]} /><meshStandardMaterial color={railColor} metalness={0.4} /></mesh><mesh position={[-0.18, 0.2, 0]}><boxGeometry args={[0.09, 0.3, 0.09]} /><meshStandardMaterial color={railColor} metalness={0.4} /></mesh></group>; })}
-      <FactoryProps width={slabW} depth={slabD} keepOut={keepOut} direction={direction} />
-      <ContactShadows key={`${layout}-${rotation}-${dark ? 'd' : 'l'}`} position={[0, 0.16, 0]} scale={[slabW, slabD]} opacity={dark ? 0.45 : 0.3} blur={2.5} far={4} resolution={512} frames={1} />
+
+      {!isExploding ? (
+        <>
+          <Apron size={Math.hypot(slabW, slabD) * 3} dark={dark} />
+          <mesh position={[0, -0.18, 0]} receiveShadow><boxGeometry args={[slabW, 0.3, slabD]} /><meshStandardMaterial color={dark ? '#232b31' : '#aabec2'} /></mesh>
+          <mesh position={[0, 0, 0]} receiveShadow><boxGeometry args={[slabW - 0.2, 0.08, slabD - 0.2]} /><meshStandardMaterial color={dark ? '#2b333a' : '#e6eeec'} /></mesh>
+          <FloorMarkings width={slabW} depth={slabD} dark={dark} />
+          {[-0.08, 0.08].map((x) => <mesh key={x} position={[x, 0.05, 0]}><boxGeometry args={[0.06, 0.02, slabD - 0.3]} /><meshStandardMaterial color={dark ? '#8a795f' : '#b5a283'} /></mesh>)}
+          <mesh position={[0, 0.55, -direction[1] * (slabD / 2 - 0.1)]} receiveShadow><boxGeometry args={[slabW, 1.1, 0.16]} /><meshStandardMaterial color={wallColor} /></mesh>
+          <mesh position={[-direction[0] * (slabW / 2 - 0.1), 0.55, 0]} receiveShadow><boxGeometry args={[0.16, 1.1, slabD]} /><meshStandardMaterial color={wallColor} /></mesh>
+          {[-0.32, 0, 0.32].map((part) => <mesh key={part} position={[-direction[0] * (slabW / 2 - 0.2), 0.58, part * slabD]}><boxGeometry args={[0.16, 1.16, 0.12]} /><meshStandardMaterial color={dark ? '#434d55' : '#839493'} metalness={0.2} /></mesh>)}
+          <group position={[0, 0.04, -direction[1] * (slabD / 2 - 0.4)]}><PipeRack length={slabW - 1} /></group>
+          {Array.from({ length: columns }, (_, index) => <mesh key={index} position={[(index - (columns - 1) / 2) * 3.6 + 1.5, 0.055, 0]} receiveShadow><boxGeometry args={[0.12, 0.03, slabD - 1]} /><meshStandardMaterial color={railColor} metalness={0.4} /></mesh>)}
+          {pumps.map((pump, index) => { const [x, z] = position(index); return <group key={pump.id} position={[x + 1.35, 0, z]}><mesh position={[0, 0.055, 0]}><boxGeometry args={[0.42, 0.03, 0.12]} /><meshStandardMaterial color={railColor} metalness={0.4} /></mesh><mesh position={[-0.18, 0.2, 0]}><boxGeometry args={[0.09, 0.3, 0.09]} /><meshStandardMaterial color={railColor} metalness={0.4} /></mesh></group>; })}
+          <FactoryProps width={slabW} depth={slabD} keepOut={keepOut} direction={direction} />
+          <ContactShadows key={`${layout}-${rotation}-${dark ? 'd' : 'l'}`} position={[0, 0.16, 0]} scale={[slabW, slabD]} opacity={dark ? 0.45 : 0.3} blur={2.5} far={4} resolution={512} frames={1} />
+        </>
+      ) : (
+        <ContactShadows
+          key={`studio-${selected ?? 'none'}-${dark ? 'd' : 'l'}`}
+          position={[baseFocus[0], 0.14, baseFocus[1]]}
+          scale={[8.2, 8.2]}
+          opacity={dark ? 0.55 : 0.36}
+          blur={2.4}
+          far={5.5}
+          resolution={512}
+          frames={1}
+        />
+      )}
+
       {pumps.map((pump, index) => {
         const [x, z] = position(index);
         const isActive = pump.id === selected;
@@ -465,6 +542,7 @@ export default function FacilityScene({
             position={[x, z]}
             active={isActive}
             dimmed={isExploding && !isActive}
+            isExploding={isExploding}
             index={index}
             direction={direction}
             onSelect={onSelect}
@@ -476,7 +554,10 @@ export default function FacilityScene({
             sensorsState={sensorsState}
             activeSensorGroup={activeSensorGroup}
             selectedItem={selectedItem}
+            hoveredItem={hoveredItem}
             onSelectItem={onSelectItem ?? (() => undefined)}
+            onHoverItem={onHoverItem ?? (() => undefined)}
+            onProjectCallouts={onProjectCallouts}
             reducedMotion={reducedMotion}
             skipAnimation={skipAnimation}
           />

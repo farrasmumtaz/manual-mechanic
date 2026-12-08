@@ -5,6 +5,7 @@ import { queryClient } from '../queryClient';
 import { errorMessage } from '../usePolling';
 import type { Overview } from '../types';
 import ComponentDetailPanel from './ComponentDetailPanel';
+import ExplodedCalloutOverlay from './ExplodedCalloutOverlay';
 import SensorDetailPanel from './SensorDetailPanel';
 import { StateBadge, pct } from './ui';
 import { useTheme } from '../useTheme';
@@ -24,7 +25,7 @@ import {
   type SensorGroup,
 } from '../scene/hydraulicConfig';
 import { useHydraulicMlData } from '../scene/useHydraulicMlData';
-import type { SelectedSceneItem } from '../scene/DetailedHydraulicUnit';
+import type { ProjectedCalloutResult, SelectedSceneItem } from '../scene/DetailedHydraulicUnit';
 
 const FacilityScene = lazy(() => import('./FacilityScene'));
 
@@ -53,10 +54,13 @@ export default function FacilityMap({ ov, updated, freshness, demoRole = false, 
   const [explosion, setExplosion] = useState<ExplosionControllerState>(createInitialExplosionState);
   const [activeSensorGroup, setActiveSensorGroup] = useState<SensorGroup | 'all'>('pressure');
   const [selectedItem, setSelectedItem] = useState<SelectedSceneItem>(null);
+  const [hoveredItem, setHoveredItem] = useState<SelectedSceneItem>(null);
+  const [projectedCallouts, setProjectedCallouts] = useState<ProjectedCalloutResult | null>(null);
   const [analyzing, setAnalyzing] = useState(false);
   const [analysisError, setAnalysisError] = useState('');
   const pendingAnalysis = useRef(false);
   const closeClearsSelection = useRef(false);
+  const canvasPanelRef = useRef<HTMLDivElement>(null);
   const mounted = useRef(true);
   useEffect(() => () => { mounted.current = false; }, []);
   const [reducedMotion, setReducedMotion] = useState(() => window.matchMedia?.('(prefers-reduced-motion: reduce)')?.matches ?? false);
@@ -101,11 +105,16 @@ export default function FacilityMap({ ov, updated, freshness, demoRole = false, 
   useEffect(() => {
     setAnalysisError('');
     setSelectedItem(null);
+    setHoveredItem(null);
+    setProjectedCallouts(null);
     if (selected) {
       setZoom(2);
       setPan([0, 0]);
       setFocusSelection(true);
       setExplosion((cur) => transitionOpen(cur, selected, performance.now(), immediate));
+      if (!immediate && typeof canvasPanelRef.current?.scrollIntoView === 'function') {
+        canvasPanelRef.current.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
     } else {
       setExplosion(createInitialExplosionState());
     }
@@ -199,6 +208,7 @@ export default function FacilityMap({ ov, updated, freshness, demoRole = false, 
   const selectedBackendComponentId = selectedPartObj?.assetComponentKey && pump ? `${pump.id}:${selectedPartObj.assetComponentKey}` : null;
   const selectedSensorTelemetry = selectedItem?.kind === 'sensor' ? sensorsState[selectedItem.id] : null;
   const selectedNeutralPart = selectedPartObj && !selectedPartObj.assetComponentKey ? partsState[selectedPartObj.id] : null;
+  const isExplodedView = Boolean(pump && explosion.phase !== 'overview');
 
   return <div className="page facility-page">
     <div className="page-head"><div><h1>Dashboard</h1><p>Klik mesin untuk zoom, membelah casing, dan memeriksa sparepart serta 17 sensor input model ML. Klik area kosong atau tekan Esc untuk menutup.</p></div></div>
@@ -213,8 +223,8 @@ export default function FacilityMap({ ov, updated, freshness, demoRole = false, 
         {freshness ?? (updated != null && <span className="sub">Pembaruan terakhir: <time className="mono" dateTime={new Date(updated).toISOString()}>{new Date(updated).toLocaleTimeString('id-ID')}</time></span>)}
       </div>
       {!ov.pumps.length ? <div className="facility-placeholder">Belum ada unit terdaftar.</div> : <>
-        <div className={`facility-layout ${pump ? '' : 'facility-layout-overview'}`}>
-          <div className="facility-canvas-panel"><div className="facility-meta">
+        <div className={`facility-layout ${pump ? '' : 'facility-layout-overview'} ${isExplodedView ? 'is-exploded' : ''}`}>
+          <div ref={canvasPanelRef} className="facility-canvas-panel"><div className="facility-meta">
             {zones.length > 0 && <div className="facility-zones" aria-label="Warna zona ilustratif">{zones.map(([key, name]) => <span key={key}><i className={`zone-dot zone-${key}`} aria-hidden="true" />{name}</span>)}</div>}
             <div className="facility-status-legend" aria-label="Keterangan status"><span><b className="symbol-normal" aria-hidden="true">●</b>Normal</span><span><b className="symbol-warning" aria-hidden="true">▲</b>Waspada</span><span><b className="symbol-critical" aria-hidden="true">✖</b>Kritis</span><span><b className="symbol-unavailable" aria-hidden="true">◆</b>Data bermasalah</span></div>
             <div className="facility-summary" aria-label="Ringkasan kondisi"><strong>{counts.kritis} kritis · {counts.waspada} waspada · {counts.normal} normal</strong>{counts.unavailable > 0 && <span>{counts.unavailable} data bermasalah</span>}</div>
@@ -237,7 +247,7 @@ export default function FacilityMap({ ov, updated, freshness, demoRole = false, 
             </div>
           )}
 
-          <div className="facility-visual">
+          <div className={`facility-visual ${isExplodedView ? 'is-exploded' : ''}`}>
             <SceneBoundary><Suspense fallback={<div className="facility-placeholder">Memuat peta 3D…</div>}>
               <FacilityScene
                 pumps={ov.pumps}
@@ -257,10 +267,25 @@ export default function FacilityMap({ ov, updated, freshness, demoRole = false, 
                 sensorsState={sensorsState}
                 activeSensorGroup={activeSensorGroup}
                 selectedItem={selectedItem}
+                hoveredItem={hoveredItem}
                 onSelectItem={setSelectedItem}
+                onHoverItem={setHoveredItem}
+                onProjectCallouts={setProjectedCallouts}
                 skipAnimation={skipAnimation}
               />
             </Suspense></SceneBoundary>
+            {pump && explosion.phase === 'exploded' && (
+              <ExplodedCalloutOverlay
+                projection={projectedCallouts}
+                partsState={partsState}
+                sensorsState={sensorsState}
+                activeSensorGroup={activeSensorGroup}
+                selectedItem={selectedItem}
+                hoveredItem={hoveredItem}
+                onSelectItem={setSelectedItem}
+                onHoverItem={setHoveredItem}
+              />
+            )}
             <div className="facility-controls" aria-label="Kontrol peta">
               <button className="btn sm" aria-label="Perbesar peta" onClick={() => setZoom((value) => Math.min(2.8, value + 0.25))}>+</button>
               <button className="btn sm" aria-label="Perkecil peta" onClick={() => setZoom((value) => Math.max(1, value - 0.25))}>−</button>
