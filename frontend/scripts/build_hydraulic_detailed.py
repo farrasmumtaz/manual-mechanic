@@ -36,21 +36,22 @@ def make_mat(name: str, color: tuple[float, float, float], metallic=0.1, roughne
     return mat
 
 
-MAT_BLUE = make_mat("HPU_PaintedBlue", (0.08, 0.22, 0.34), metallic=0.35, roughness=0.38)
-MAT_BODY = make_mat("HPU_ReservoirBody", (0.14, 0.33, 0.42), metallic=0.25, roughness=0.48)
-MAT_SHELL = make_mat("HPU_SplitShell", (0.19, 0.38, 0.48), metallic=0.30, roughness=0.42)
-MAT_STEEL = make_mat("HPU_MachinedSteel", (0.55, 0.62, 0.65), metallic=0.80, roughness=0.28)
-MAT_DARK = make_mat("HPU_DarkIron", (0.07, 0.09, 0.11), metallic=0.45, roughness=0.42)
-MAT_BRASS = make_mat("HPU_BrassFitting", (0.76, 0.57, 0.18), metallic=0.85, roughness=0.25)
-MAT_COPPER = make_mat("HPU_CopperFin", (0.72, 0.38, 0.22), metallic=0.75, roughness=0.32)
-MAT_RUBBER = make_mat("HPU_RubberBladder", (0.06, 0.07, 0.07), metallic=0.0, roughness=0.85)
-MAT_YELLOW = make_mat("HPU_SafetyYellow", (0.92, 0.64, 0.08), metallic=0.1, roughness=0.4)
-MAT_GLASS = make_mat("HPU_CutawayGlass", (0.78, 0.88, 0.92), metallic=0.05, roughness=0.15, alpha=0.45)
-MAT_SENSOR_PRESS = make_mat("HPU_SensorPressure", (0.16, 0.46, 0.78), metallic=0.4, roughness=0.32)
-MAT_SENSOR_FLOW = make_mat("HPU_SensorFlow", (0.10, 0.58, 0.48), metallic=0.4, roughness=0.32)
-MAT_SENSOR_TEMP = make_mat("HPU_SensorTemp", (0.82, 0.38, 0.14), metallic=0.4, roughness=0.32)
-MAT_SENSOR_VIB = make_mat("HPU_SensorVib", (0.58, 0.28, 0.74), metallic=0.4, roughness=0.32)
-MAT_SENSOR_VIRT = make_mat("HPU_SensorVirtual", (0.25, 0.66, 0.85), metallic=0.3, roughness=0.35)
+MAT_BLUE = make_mat("HPU_PaintedBlue", (0.10, 0.24, 0.36), metallic=0.20, roughness=0.56)
+MAT_BODY = make_mat("HPU_ReservoirBody", (0.14, 0.31, 0.42), metallic=0.20, roughness=0.56)
+MAT_SHELL = make_mat("HPU_SplitShell", (0.20, 0.38, 0.48), metallic=0.20, roughness=0.56)
+MAT_STEEL = make_mat("HPU_MachinedSteel", (0.72, 0.76, 0.80), metallic=0.88, roughness=0.22)
+MAT_DARK = make_mat("HPU_DarkIron", (0.09, 0.11, 0.13), metallic=0.45, roughness=0.46)
+MAT_BRASS = make_mat("HPU_BrassFitting", (0.86, 0.66, 0.20), metallic=0.90, roughness=0.20)
+MAT_COPPER = make_mat("HPU_CopperFin", (0.76, 0.40, 0.22), metallic=0.80, roughness=0.28)
+MAT_RUBBER = make_mat("HPU_RubberBladder", (0.035, 0.04, 0.045), metallic=0.0, roughness=0.90)
+MAT_YELLOW = make_mat("HPU_SafetyYellow", (0.94, 0.66, 0.08), metallic=0.10, roughness=0.40)
+MAT_GLASS = make_mat("HPU_CutawayGlass", (0.78, 0.88, 0.92), metallic=0.05, roughness=0.15, alpha=0.42)
+MAT_OIL = make_mat("HPU_HydraulicOil", (0.76, 0.52, 0.14), metallic=0.0, roughness=0.15, alpha=0.55)
+MAT_SENSOR_PRESS = make_mat("HPU_SensorPressure", (0.14, 0.52, 0.92), metallic=0.35, roughness=0.28)
+MAT_SENSOR_FLOW = make_mat("HPU_SensorFlow", (0.08, 0.68, 0.52), metallic=0.35, roughness=0.28)
+MAT_SENSOR_TEMP = make_mat("HPU_SensorTemp", (0.92, 0.40, 0.12), metallic=0.35, roughness=0.28)
+MAT_SENSOR_VIB = make_mat("HPU_SensorVib", (0.68, 0.30, 0.88), metallic=0.35, roughness=0.28)
+MAT_SENSOR_VIRT = make_mat("HPU_SensorVirtual", (0.14, 0.74, 0.92), metallic=0.25, roughness=0.30)
 
 
 def create_shared_bolt_mesh():
@@ -175,13 +176,24 @@ def join_as(name: str, objs: list, pivot: tuple[float, float, float]):
 
 
 # ============================================================
-# 1. Splitting Casing / Reservoir Cover / Base Frame
+# 1. Splitting Casing / Reservoir Cover / Hollow Base Tank
 # ============================================================
 base_parts = [
     add_box((0, 0, 0.09), (2.0, 1.25, 0.16), MAT_BLUE, 0.015),
-    add_box((-0.22, 0, 0.42), (1.36, 0.96, 0.50), MAT_BODY, 0.025),
-    add_box((-0.90, -0.49, 0.42), (0.10, 0.02, 0.30), MAT_STEEL, 0.004),
-    add_box((-0.90, -0.505, 0.40), (0.05, 0.01, 0.20), MAT_YELLOW, 0.003),
+    # Hollow tank bottom & 4 side walls so tank interior is visible when cover opens
+    add_box((-0.22, 0, 0.20), (1.36, 0.96, 0.06), MAT_BODY, 0.01),
+    add_box((-0.22, -0.45, 0.42), (1.36, 0.06, 0.46), MAT_BODY, 0.01),
+    add_box((-0.22, 0.45, 0.42), (1.36, 0.06, 0.46), MAT_BODY, 0.01),
+    add_box((-0.87, 0, 0.42), (0.06, 0.96, 0.46), MAT_BODY, 0.01),
+    add_box((0.43, 0, 0.42), (0.06, 0.96, 0.46), MAT_BODY, 0.01),
+    # Internal baffle plate, suction strainer screen, return diffuser, and amber oil level
+    add_box((-0.22, 0, 0.36), (0.04, 0.82, 0.30), MAT_STEEL, 0.005),
+    add_cyl((-0.56, -0.22, 0.32), 0.085, 0.22, MAT_BRASS, (0, math.pi / 2, 0), verts=16),
+    add_cyl((0.18, 0.22, 0.34), 0.065, 0.20, MAT_STEEL, (0, 0, 0), verts=16),
+    add_box((-0.22, 0, 0.33), (1.22, 0.82, 0.22), MAT_OIL, 0.005),
+    # Sight glass gauge on front wall
+    add_box((-0.905, -0.26, 0.42), (0.03, 0.12, 0.30), MAT_STEEL, 0.004),
+    add_box((-0.92, -0.26, 0.40), (0.015, 0.06, 0.20), MAT_YELLOW, 0.003),
 ]
 join_as("part_reservoir_base", base_parts, (-0.2, 0, 0.35))
 
@@ -299,26 +311,29 @@ join_as("part_piping", piping_parts, (0.0, 0.0, 0.95))
 
 
 # ============================================================
-# 5. All 17 UCI Hydraulic Sensors Mounted on the Circuit
+# 5. All 17 UCI Hydraulic Sensors Mounted on the Circuit (~1.5x scale)
 # ============================================================
 def make_sensor_transducer(name: str, pos: tuple[float, float, float], mat, kind: str = "cylinder"):
     parts = []
     x, y, z = pos
     if kind == "pressure":
-        parts.append(add_cyl((x, y, z), 0.026, 0.06, MAT_BRASS))
-        parts.append(add_cyl((x, y, z + 0.045), 0.036, 0.045, mat))
+        parts.append(add_cyl((x, y, z), 0.038, 0.085, MAT_BRASS, verts=6))
+        parts.append(add_cyl((x, y, z + 0.068), 0.054, 0.072, mat))
+        parts.append(add_cyl((x, y, z + 0.108), 0.028, 0.022, MAT_DARK))
     elif kind == "flow":
-        parts.append(add_box((x, y, z), (0.07, 0.07, 0.06), mat, 0.008))
-        parts.append(add_cyl((x, y, z + 0.04), 0.022, 0.03, MAT_STEEL))
+        parts.append(add_box((x, y, z), (0.105, 0.105, 0.090), mat, 0.012))
+        parts.append(add_cyl((x, y, z + 0.062), 0.034, 0.045, MAT_STEEL))
+        parts.append(add_cyl((x, y, z), 0.038, 0.135, MAT_BRASS, (0, math.pi / 2, 0), verts=12))
     elif kind == "temp":
-        parts.append(add_cyl((x, y, z), 0.016, 0.07, MAT_STEEL))
-        parts.append(add_box((x, y, z + 0.045), (0.045, 0.045, 0.035), mat, 0.005))
+        parts.append(add_cyl((x, y, z), 0.024, 0.105, MAT_STEEL))
+        parts.append(add_box((x, y, z + 0.068), (0.070, 0.070, 0.054), mat, 0.008))
+        parts.append(add_cyl((x, y, z + 0.030), 0.032, 0.022, MAT_BRASS, verts=6))
     elif kind == "vib":
-        parts.append(add_box((x, y, z), (0.055, 0.055, 0.055), mat, 0.006))
-        parts.append(add_cyl((x, y, z + 0.04), 0.015, 0.03, MAT_BRASS))
+        parts.append(add_box((x, y, z), (0.084, 0.084, 0.084), mat, 0.010))
+        parts.append(add_cyl((x, y, z + 0.062), 0.024, 0.045, MAT_BRASS))
     else:  # virtual / power CT
-        parts.append(add_box((x, y, z), (0.075, 0.055, 0.06), mat, 0.008))
-        parts.append(add_cyl((x, y, z + 0.04), 0.012, 0.025, MAT_YELLOW))
+        parts.append(add_box((x, y, z), (0.112, 0.084, 0.090), mat, 0.012))
+        parts.append(add_cyl((x, y, z + 0.062), 0.020, 0.038, MAT_YELLOW))
     join_as(name, parts, pos)
 
 
