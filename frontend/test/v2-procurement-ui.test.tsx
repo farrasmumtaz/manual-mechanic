@@ -101,6 +101,12 @@ describe('v2 Procurement Workbench UI (AC-5, AC-6, AC-7, AC-8)', () => {
     fireEvent.click(reserveBtn);
     await waitFor(() => expect(reserveSpy).toHaveBeenCalledWith({ part_id: 'SP-001', qty: 1 }));
 
+    const compare = vi.spyOn(api, 'compareProcurement').mockRejectedValue(new Error('Comparison fixture stopped'));
+    const rate = screen.getByLabelText(/Tarif Downtime/);
+    fireEvent.change(rate, { target: { value: '1000000' } });
+    expect((rate as HTMLInputElement).value).toBe('1,000,000');
+    fireEvent.click(screen.getByRole('button', { name: 'Bandingkan Opsi Supplier Demo' }));
+    await waitFor(() => expect(compare).toHaveBeenCalledWith(expect.objectContaining({ downtime_cost_per_hour_idr: 1000000 })));
     // AC-8: Teknisi sees PO but cannot approve it
     const poBtn = await screen.findByRole('button', { name: /PO-0001-2026/i });
     fireEvent.click(poBtn);

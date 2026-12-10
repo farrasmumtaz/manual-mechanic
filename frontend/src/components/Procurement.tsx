@@ -1,3 +1,4 @@
+import GroupedNumberInput, { groupNumber } from './GroupedNumberInput';
 import { useQuery } from '@tanstack/react-query';
 import { useEffect, useRef, useState } from 'react';
 import { api } from '../api';
@@ -6,7 +7,7 @@ import { errorMessage } from '../usePolling';
 
 function idr(n: number | null | undefined): string {
   if (n == null) return '—';
-  return `Rp ${Math.round(n).toLocaleString('id-ID')}`;
+  return `Rp ${Math.round(n).toLocaleString('en-US')}`;
 }
 
 export default function Procurement({
@@ -235,7 +236,7 @@ export default function Procurement({
                 </select>
               </label>
               <label className="field">Jumlah Kebutuhan
-                <input className="input" type="number" min={1} max={50} value={requiredQty} onChange={(e) => setRequiredQty(Math.max(1, Number(e.target.value) || 1))} />
+                <GroupedNumberInput className="input" min={1} max={50} value={requiredQty} onValueChange={(raw) => setRequiredQty(Math.max(1, Number(raw) || 1))} />
               </label>
             </>
           )}
@@ -277,10 +278,10 @@ export default function Procurement({
             <>
               <p><strong>{invCheckQuery.data.name}</strong> (<code>{invCheckQuery.data.part_number ?? invCheckQuery.data.part_id}</code>) · Lokasi {invCheckQuery.data.location}</p>
               <div className="row wrap">
-                <span className="badge b-info">Fisik: {invCheckQuery.data.physical_stock}</span>
-                <span className="badge b-info">Direservasi: {invCheckQuery.data.reserved_stock}</span>
-                <span className={`badge ${invCheckQuery.data.sufficient ? 'b-ok' : 'b-bad'}`}>Tersedia: {invCheckQuery.data.available_stock}</span>
-                <span className="badge b-info">Dalam Pesanan: {invCheckQuery.data.on_order_qty}</span>
+                <span className="badge b-info">Fisik: {groupNumber(invCheckQuery.data.physical_stock)}</span>
+                <span className="badge b-info">Direservasi: {groupNumber(invCheckQuery.data.reserved_stock)}</span>
+                <span className={`badge ${invCheckQuery.data.sufficient ? 'b-ok' : 'b-bad'}`}>Tersedia: {groupNumber(invCheckQuery.data.available_stock)}</span>
+                <span className="badge b-info">Dalam Pesanan: {groupNumber(invCheckQuery.data.on_order_qty)}</span>
               </div>
               {invCheckQuery.data.low_stock_note && <p className="sub">{invCheckQuery.data.low_stock_note}</p>}
               {invCheckQuery.data.sufficient ? (
@@ -294,7 +295,7 @@ export default function Procurement({
                 </div>
               ) : (
                 <div className="notice warn">
-                  Stok tersedia ({invCheckQuery.data.available_stock}) kurang dari kebutuhan ({requiredQty}). Lanjutkan ke perbandingan penawaran supplier di bawah.
+                  Stok tersedia ({groupNumber(invCheckQuery.data.available_stock)}) kurang dari kebutuhan ({requiredQty}). Lanjutkan ke perbandingan penawaran supplier di bawah.
                 </div>
               )}
             </>
@@ -307,16 +308,16 @@ export default function Procurement({
           <p className="sub">Semua angka dihitung deterministik oleh backend. Biaya downtime bersifat opsional dan hanya dihitung jika tarif diisi.</p>
           <div className="row wrap">
             <label className="field">Tarif Downtime / Jam (IDR, opsional)
-              <input className="input" type="number" min={0} placeholder="Kosongkan jika tidak diestimasi" value={downtimeRate} onChange={(e) => setDowntimeRate(e.target.value)} />
+              <GroupedNumberInput className="input" min={0} placeholder="Kosongkan jika tidak diestimasi" value={downtimeRate} onValueChange={(raw) => setDowntimeRate(raw)} />
             </label>
             <label className="field">Jam Operasi / Hari
-              <input className="input" type="number" min={1} max={24} value={opHours} onChange={(e) => setOpHours(e.target.value)} />
+              <GroupedNumberInput className="input" min={1} max={24} value={opHours} onValueChange={(raw) => setOpHours(raw)} />
             </label>
             <label className="field">Tunggu Teknisi (Jam)
-              <input className="input" type="number" min={0} value={techWaitHours} onChange={(e) => setTechWaitHours(e.target.value)} />
+              <GroupedNumberInput className="input" min={0} value={techWaitHours} onValueChange={(raw) => setTechWaitHours(raw)} />
             </label>
             <label className="field">Pemasangan (Jam)
-              <input className="input" type="number" min={0} value={installHours} onChange={(e) => setInstallHours(e.target.value)} />
+              <GroupedNumberInput className="input" min={0} value={installHours} onValueChange={(raw) => setInstallHours(raw)} />
             </label>
           </div>
           <label className="field">Label Asumsi Downtime
@@ -339,7 +340,7 @@ export default function Procurement({
             <h2 id="cmp-title">Hasil Perbandingan: {comparison.part_name} ({comparison.part_number})</h2>
             <span className="badge b-warn">{comparison.catalog_label}</span>
           </div>
-          <p><strong>Ringkasan:</strong> {comparison.recommendation_basis}</p>
+          <p><strong>Ringkasan:</strong> {comparison.recommendation_basis.replace(/Rp\s+(\d{1,3}(?:\.\d{3})+)\b/g, (_match, amount: string) => 'Rp ' + amount.replace(/\./g, ','))}</p>
           <div className="table-wrap">
             <table className="table">
               <thead>
@@ -446,7 +447,7 @@ export default function Procurement({
 
               {['DRAFT', 'PENDING_APPROVAL', 'APPROVED'].includes(selectedPo.status) && (
                 <div className="row" style={{ gap: 6 }}>
-                  <input className="input" style={{ width: 90 }} type="number" min={1} max={50} placeholder="Qty baru" value={editQty} onChange={(e) => setEditQty(e.target.value)} />
+                  <GroupedNumberInput className="input" style={{ width: 90 }} min={1} max={50} placeholder="Qty baru" value={editQty} onValueChange={(raw) => setEditQty(raw)} />
                   <button
                     type="button"
                     className="btn sm"
@@ -504,7 +505,7 @@ export default function Procurement({
                 <p className="sub">Stok gudang baru bertambah setelah penerimaan barang dicatat. Sisa belum diterima: <strong>{selectedPo.lines[0].remaining_qty}</strong> dari {selectedPo.lines[0].qty}.</p>
                 {selectedPo.lines[0].remaining_qty > 0 && (
                   <div className="row wrap">
-                    <input className="input" style={{ width: 90 }} type="number" min={1} max={selectedPo.lines[0].remaining_qty} value={grQty} onChange={(e) => setGrQty(e.target.value)} />
+                    <GroupedNumberInput className="input" style={{ width: 90 }} min={1} max={selectedPo.lines[0].remaining_qty} value={grQty} onValueChange={(raw) => setGrQty(raw)} />
                     <input className="input" placeholder="Catatan penerimaan (surat jalan / kondisi)…" value={grNotes} onChange={(e) => setGrNotes(e.target.value)} />
                     <button
                       type="button"
