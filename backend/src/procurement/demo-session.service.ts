@@ -248,13 +248,13 @@ export class DemoSessionService {
         summary: '[DEMO] Indikasi gangguan katup proporsional pada Pump-03. Stok SP-002 (COIL-PR24-55) = 0; lanjutkan verifikasi teknis dan perbandingan supplier.',
         fault: 'valve',
         risk: 'tinggi',
-        status: 'menunggu_persetujuan',
+        status: 'dipantau',
       },
       stock_sufficient: {
         summary: '[DEMO] Indikasi kebocoran internal pompa pada Pump-03. Stok gudang SP-001 (SK-AX55-VTON) tersedia; dapat diselesaikan tanpa pembelian PO.',
         fault: 'pump',
         risk: 'sedang',
-        status: 'menunggu_klarifikasi',
+        status: 'dipantau',
       },
       invalid_sensor: {
         summary: '[DEMO] Sensor VS1 mengirim nilai nol/tidak valid pada Pump-03. Diagnosis dan pengadaan ditunda sampai sensor diperiksa.',
@@ -266,19 +266,19 @@ export class DemoSessionService {
         summary: '[DEMO] Indikasi awal gangguan pada Pump-03 tetapi sparepart belum teridentifikasi pasti. Penerbitan PO diblokir sampai teknisi mengonfirmasi.',
         fault: 'valve',
         risk: 'sedang',
-        status: 'menunggu_klarifikasi',
+        status: 'dipantau',
       },
       offer_expired: {
         summary: '[DEMO] Pengujian cabang penawaran supplier kedaluwarsa (OFF-SP002-EXP) pada Pump-03.',
         fault: 'valve',
         risk: 'tinggi',
-        status: 'menunggu_persetujuan',
+        status: 'dipantau',
       },
       telegram_failure: {
         summary: '[DEMO] Simulasi kegagalan pengiriman Telegram saat dispatch PO — status transaksi tetap aman dan dapat dicoba ulang.',
         fault: 'valve',
         risk: 'tinggi',
-        status: 'menunggu_persetujuan',
+        status: 'dipantau',
       },
     };
 

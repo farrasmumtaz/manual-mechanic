@@ -35,7 +35,7 @@ export function CaseDetail({ id, role, labels, flash, onChanged, overview, updat
   const decisionRef = useRef<HTMLDivElement>(null);
   useEffect(() => { if (decision) decisionRef.current?.focus(); }, [decision]);
   const canClarify = c?.status === 'menunggu_klarifikasi' && !!c.question;
-  const canDecide = c?.status === 'menunggu_persetujuan' && !!c.plan;
+  const canDecide = c?.status === 'menunggu_persetujuan';
   useEffect(() => {
     if (c && !canClarify) setText('');
     if (c && !canDecide) { setNote(''); setDecision(null); }
@@ -69,7 +69,7 @@ export function CaseDetail({ id, role, labels, flash, onChanged, overview, updat
           <div className="row wrap"><CaseBadge status={c.status} /><RiskBadge risk={c.risk} />{c.mode === 'llm' && <span className="sub mono">mode LLM</span>}</div>
         </div>
         <div className="card-b grid">
-          {c.summary && c.status !== 'menunggu_persetujuan' && <div className="callout markdown"><Markdown skipHtml components={{ a: ({ children, href }) => <a href={href} target="_blank" rel="noopener noreferrer">{children}</a> }}>{c.summary}</Markdown></div>}
+          {c.summary && (c.status !== 'menunggu_persetujuan' || !c.plan) && <div className="callout markdown"><Markdown skipHtml components={{ a: ({ children, href }) => <a href={href} target="_blank" rel="noopener noreferrer">{children}</a> }}>{c.summary}</Markdown></div>}
           {c.pump_id && <div className="case-current"><b>Status unit terakhir:</b> {current ? <StateBadge state={current.status.state} /> : 'Belum tersedia'}{updated != null && <span className="sub"> · data diterima <span className="mono">{new Date(updated).toLocaleTimeString('id-ID')}</span></span>}{onOpenUnit && <button className="btn sm" onClick={() => onOpenUnit(c.pump_id!)}>Lihat detail unit</button>}</div>}
 
           {c.status === 'menunggu_klarifikasi' && c.question && (
@@ -108,20 +108,37 @@ export function CaseDetail({ id, role, labels, flash, onChanged, overview, updat
                 <button className="btn danger" disabled={busy || !isSup} onClick={() => { setActionError(''); setDecision('reject'); }}>Tolak</button>
               </div>
               {decision === 'approve' && <div ref={decisionRef} tabIndex={-1} className="case-confirm" role="region" aria-label="Konfirmasi persetujuan"><b>Konfirmasi persetujuan</b>{preview && <><p>{preview.title} · prioritas rencana {preview.priority}{preview.existing_order ? ` · gunakan ${preview.existing_order}` : ' · buat atau gunakan work order aktif'}.</p><p>Part: {preview.part ?? 'tidak ditentukan'}{preview.part ? preview.inventory_found ? ` · stok ${preview.stock}` : ' · tidak ditemukan' : ''}. Teknisi {preview.senior ? 'senior' : preview.skill} ditentukan saat tindakan dijalankan bila belum ditugaskan.</p></>}<p className="sub">Periksa kembali kondisi unit; stok dan ketersediaan dapat berubah.</p>{actionError && <p className="form-error" role="alert">{actionError}</p>}<div className="row wrap"><button className="btn primary" disabled={busy || !preview || !!context.error || context.loading} onClick={() => act(() => api.approve(c.id), (result) => result.status === 'disetujui_dijalankan' ? 'Persetujuan diproses. Lihat hasil tindakan pada kasus.' : result.summary ?? 'Tindakan belum berhasil. Periksa detail kasus.')}>{busy ? 'Memproses…' : 'Setujui dan jalankan'}</button><button className="btn" disabled={busy} onClick={() => { setActionError(''); setDecision(null); }}>Batal</button></div></div>}
-              {decision === 'reject' && <div ref={decisionRef} tabIndex={-1} className="case-confirm" role="region" aria-label="Alasan penolakan"><label className="field">Alasan penolakan {highRisk ? '(wajib)' : '(opsional)'}<textarea className="textarea" value={note} maxLength={2000} onChange={(e) => setNote(e.target.value)} /></label>{actionError && <p className="form-error" role="alert">{actionError}</p>}<div className="row wrap"><button className="btn danger" disabled={busy || (highRisk && !note.trim())} onClick={() => act(() => api.reject(c.id, note), 'Rekomendasi ditolak')}>{busy ? 'Memproses…' : 'Konfirmasi penolakan'}</button><button className="btn" disabled={busy} onClick={() => { setActionError(''); setDecision(null); setNote(''); }}>Batal</button></div></div>}
+
               {!isSup && <div className="sub" style={{ marginTop: 8 }}>{authenticated ? 'Persetujuan atau penolakan harus dilakukan oleh akun supervisor.' : 'Ubah peran demo ke Supervisor di bilah atas untuk menyetujui atau menolak.'}</div>}
             </div>
           )}
 
+          {c.mode === 'demo_sandbox' && (
+            <div className="callout" role="region" aria-label="Langkah pengadaan demo">
+              <b>Lanjutkan melalui Pengadaan</b>
+              <p>Kasus demo ini digunakan untuk verifikasi sparepart dan pengadaan. Buka Pengadaan, pilih unit dan komponen yang sama, lalu mulai dari Pemeriksaan &amp; Verifikasi Teknis. Persetujuan pembelian dilakukan setelah draft PO tersedia, bukan dari persetujuan perbaikan mesin di sini.</p>
+              <a className="btn primary" href="/procurement">Buka Pengadaan</a>
+            </div>
+          )}
+          {c.status === 'menunggu_persetujuan' && !c.plan && (
+            <div className="callout warn" role="region" aria-label="Kasus perlu dilengkapi">
+              <b>Rencana tindakan belum tersedia</b>
+              <p>Kasus ini menunggu persetujuan, tetapi belum memiliki rencana yang dapat ditinjau. Tidak ada tindakan yang dapat disetujui dari kasus ini.</p>
+              {c.mode !== 'demo_sandbox' && <p>Periksa informasi unit dan pekerjaan terkait. Supervisor dapat menolak kasus ini dengan alasan rencana tidak lengkap, lalu membuka detail unit untuk meminta analisis baru. Kasus terbuka lain pada unit yang sama mungkin masih perlu ditinjau.</p>}
+              {isSup && c.mode !== 'demo_sandbox' ? <button className="btn danger" disabled={busy} onClick={() => { setActionError(''); setDecision('reject'); }}>Tolak</button> : c.mode !== 'demo_sandbox' && <p>Hubungi owner atau supervisor untuk meninjau kasus ini.</p>}
+            </div>
+          )}
+          {decision === 'reject' && <div ref={decisionRef} tabIndex={-1} className="case-confirm" role="region" aria-label="Alasan penolakan"><label className="field">Alasan penolakan {highRisk ? '(wajib)' : '(opsional)'}<textarea className="textarea" value={note} maxLength={2000} onChange={(e) => setNote(e.target.value)} /></label>{actionError && <p className="form-error" role="alert">{actionError}</p>}<div className="row wrap"><button className="btn danger" disabled={busy || (highRisk && !note.trim())} onClick={() => act(() => api.reject(c.id, note), 'Rekomendasi ditolak')}>{busy ? 'Memproses…' : 'Konfirmasi penolakan'}</button><button className="btn" disabled={busy} onClick={() => { setActionError(''); setDecision(null); setNote(''); }}>Batal</button></div></div>}
           {c.status !== 'menunggu_persetujuan' && hypotheses}
           {c.status === 'dieskalasi' && <p>Kasus memerlukan pemeriksaan teknisi senior. Periksa work order terkait di bawah untuk penanggung jawab dan jadwal; jika belum ada, koordinasikan dengan supervisor.</p>}
-          {c.status !== 'menunggu_persetujuan' && relatedInfo}
+          {(c.status !== 'menunggu_persetujuan' || !c.plan) && relatedInfo}
         </div>
       </div>
 
       <div className="card">
         <div className="card-h"><h3>Jejak penalaran dan tindakan</h3><span className="sub num">{c.trace?.length ?? 0} langkah</span></div>
         <div className="card-b">
+          {!c.trace?.length && <p className="sub">Belum ada jejak analisis atau tindakan yang tercatat untuk kasus ini.</p>}
           <ol className="timeline">
             {(c.trace ?? []).map((t) => (
               <li key={t.n}>

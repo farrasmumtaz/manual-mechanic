@@ -88,3 +88,26 @@ it('keeps a failed approval visible inside the confirmation', async () => {
   fireEvent.click(approve);
   expect((await within(confirmation).findByRole('alert')).textContent).toContain('Koneksi terputus');
 });
+
+it('explains incomplete approval cases without exposing approval controls', async () => {
+  vi.mocked(api.getCase).mockResolvedValue({ ...testCase, plan: undefined, trace: [], summary: 'Rencana kasus tidak lengkap' });
+  const reject = vi.spyOn(api, 'reject').mockResolvedValue({ ...testCase, status: 'ditolak' });
+  render(<Cases role="supervisor" labels={{}} flash={vi.fn()} selected="C-001" onSelect={vi.fn()} onClear={vi.fn()} onChanged={vi.fn()} />);
+  expect(await screen.findByText('Rencana tindakan belum tersedia')).toBeTruthy();
+  expect(screen.getByText('Rencana kasus tidak lengkap')).toBeTruthy();
+  expect(screen.queryByRole('button', { name: 'Tinjau persetujuan' })).toBeNull();
+  fireEvent.click(screen.getByRole('button', { name: 'Tolak' }));
+  expect(screen.getByRole('button', { name: 'Konfirmasi penolakan' }).hasAttribute('disabled')).toBe(true);
+  fireEvent.change(screen.getByLabelText('Alasan penolakan (wajib)'), { target: { value: 'Rencana tidak lengkap' } });
+  fireEvent.click(screen.getByRole('button', { name: 'Konfirmasi penolakan' }));
+  await waitFor(() => expect(reject).toHaveBeenCalledWith('C-001', 'Rencana tidak lengkap'));
+});
+
+it('routes legacy procurement demo cases to verification instead of maintenance approval', async () => {
+  vi.mocked(api.getCase).mockResolvedValue({ ...testCase, mode: 'demo_sandbox', plan: undefined, trace: [], summary: 'Demo pengadaan' });
+  render(<Cases role="supervisor" labels={{}} flash={vi.fn()} selected="C-001" onSelect={vi.fn()} onClear={vi.fn()} onChanged={vi.fn()} />);
+  expect((await screen.findByRole('link', { name: 'Buka Pengadaan' })).getAttribute('href')).toBe('/procurement');
+  expect(screen.getByText('Demo pengadaan')).toBeTruthy();
+  expect(screen.queryByRole('button', { name: 'Tinjau persetujuan' })).toBeNull();
+  expect(screen.queryByRole('button', { name: 'Tolak' })).toBeNull();
+});

@@ -43,6 +43,11 @@ describe('ManualMechanic v2 — Isolated Demo Session Acceptance Suite (AC-15)',
       .expect(201);
 
     expect(sessionA.body.id).not.toBe(sessionB.body.id);
+    for (const seeded of [sessionA.body.seeded, sessionB.body.seeded]) {
+      const seededCase = await db.client.maintenanceCase.findUniqueOrThrow({ where: { id: seeded.case_id } });
+      expect(seededCase.status).toBe('dipantau');
+      expect(seededCase.mode).toBe('demo_sandbox');
+    }
 
     // Session A verifies SP-002 and drafts + submits PO
     const verA = await agentA
