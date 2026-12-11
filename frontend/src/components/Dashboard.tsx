@@ -35,7 +35,7 @@ function Health({ data, labels }: { data: ReadingsResp; labels: Record<string, s
   );
 }
 
-export default function Dashboard({ ov, canManage, selected, onSelect, onOpenCase, onBack, flash, refresh }: { ov: Overview; canManage: boolean; selected: string | null; onSelect: (id: string) => void; onOpenCase: (id: string) => void; onBack?: () => void; flash: (m: string) => void; refresh: () => void }) {
+export default function Dashboard({ ov, canManage, demo = false, selected, onSelect, onOpenCase, onBack, flash, refresh }: { ov: Overview; canManage: boolean; demo?: boolean; selected: string | null; onSelect: (id: string) => void; onOpenCase: (id: string) => void; onBack?: () => void; flash: (m: string) => void; refresh: () => void }) {
   const sel = selected ?? ov.pumps[0]?.id ?? '';
   const pump: Pump | undefined = ov.pumps.find((p) => p.id === sel);
   const loadReadings = useCallback((signal: AbortSignal) => api.readings(sel, 60, signal), [sel]);
@@ -85,9 +85,10 @@ export default function Dashboard({ ov, canManage, selected, onSelect, onOpenCas
           <p>Status tiap unit tenaga hidrolik dari pembacaan sensor, dianalisis model ML dan agent.</p>
         </div>
         <div className="overview-action">
-          <button className="btn primary" disabled={busy} onClick={() => run(async () => { setTriageResult(null); setTriageResult(await api.triage()); }, 'Analisis prioritas selesai')}>
+          <button className="btn primary" disabled={busy || demo} title={demo ? 'Analisis prioritas menulis ke data operasional, jadi tidak tersedia di sesi demo.' : undefined} onClick={() => run(async () => { setTriageResult(null); setTriageResult(await api.triage()); }, 'Analisis prioritas selesai')}>
             {busy ? 'Sedang memproses…' : 'Analisis unit prioritas'}
           </button>
+          {demo && <span className="sub">Analisis prioritas menulis ke data operasional, jadi tidak tersedia di sesi demo.</span>}
           <span className="sub">Menganalisis unit yang perlu perhatian. Agent dapat membuat kasus dan tindakan sesuai aturan risiko.</span>
         </div>
       </div>

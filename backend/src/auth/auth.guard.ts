@@ -6,6 +6,24 @@ import { allowedOrigins } from '../security/http-security';
 import { DemoSessionService } from '../procurement/demo-session.service';
 
 const DEMO_BLOCKED_PREFIXES = ['/api/profile', '/api/technicians', '/api/auto', '/api/scenario'];
+/**
+ * Mutations a demo session may perform. Every service behind these prefixes scopes its writes
+ * by demo_session_id. Any other write (case approval, stock adjustment, work order completion,
+ * chat/diagnose that can create operational cases) would touch operational data and is refused.
+ */
+const DEMO_WRITE_PREFIXES = ['/api/demo/', '/api/verifications', '/api/procurement/', '/api/case-history/'];
+const READ_METHODS = ['GET', 'HEAD', 'OPTIONS'];
+
+/** Throws when a request made with a demo session would reach operational endpoints. */
+export function assertDemoRequestAllowed(req: Request): void {
+  const path = (req.originalUrl || req.url || '').split('?')[0];
+  if (DEMO_BLOCKED_PREFIXES.some((prefix) => path.startsWith(prefix))) {
+    throw new ForbiddenException('Endpoint operasional tidak dapat diakses dari sesi demo.');
+  }
+  if (!READ_METHODS.includes(req.method) && !DEMO_WRITE_PREFIXES.some((prefix) => path === prefix.replace(/\/$/, '') || path.startsWith(prefix))) {
+    throw new ForbiddenException('Sesi demo hanya dapat mengubah data sandbox demo, bukan data operasional.');
+  }
+}
 
 @Injectable()
 export class AuthGuard implements CanActivate {
@@ -21,6 +39,7 @@ export class AuthGuard implements CanActivate {
       if (this.demo) {
         const session = await this.demo.resolve(req).catch(() => null);
         if (session) {
+          if (!this.reflector.getAllAndOverride<boolean>('public', [context.getHandler(), context.getClass()])) assertDemoRequestAllowed(req);
           (req as any).demoSession = session;
           req.headers['x-role'] = session.active_role;
         }
@@ -43,10 +62,7 @@ export class AuthGuard implements CanActivate {
     // Isolated Demo Mode fallback: only when a valid backend-issued DemoSession cookie exists
     const demoSession = this.demo ? await this.demo.resolve(req) : null;
     if (demoSession) {
-      const url = req.originalUrl || req.url || '';
-      if (DEMO_BLOCKED_PREFIXES.some((prefix) => url.startsWith(prefix))) {
-        throw new ForbiddenException('Endpoint operasional tidak dapat diakses dari sesi demo.');
-      }
+      assertDemoRequestAllowed(req);
       if (roles && !roles.includes(demoSession.active_role)) {
         throw new ForbiddenException('Peran sesi demo tidak memiliki izin untuk tindakan ini.');
       }

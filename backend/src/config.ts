@@ -48,6 +48,7 @@ export const CONFIG = {
   CONF_ACT: 0.8,
   CONF_CONFIRM: 0.5,
   DATA_STALE_SECONDS: Number(env('DATA_STALE_SECONDS', '600')),
+  RESERVATION_TTL_HOURS: Math.max(1, Number(env('RESERVATION_TTL_HOURS', '72')) || 72),
   PROCUREMENT_TAX_RATE_BPS: Number(env('PROCUREMENT_TAX_RATE_BPS', '0')),
   TELEGRAM_DEMO_LABEL: env('TELEGRAM_DEMO_LABEL', 'Channel Demo Maintenance & Procurement'),
 };

@@ -151,4 +151,25 @@ describe('ManualMechanic v2 — Isolated Demo Session Acceptance Suite (AC-15)',
     expect(currentB.body.active).toBe(true);
     expect(currentB.body.session.id).toBe(sessionB.body.id);
   });
+
+  it('refuses operational writes from a demo session switched to supervisor', async () => {
+    const agent = request.agent(app.getHttpServer());
+    await agent.post('/api/demo/sessions').set('x-mm-client', 'web').send({ scenario: 'normal_procurement' }).expect(201);
+    await agent.post('/api/demo/sessions/role').set('x-mm-client', 'web').send({ role: 'supervisor' }).expect(201);
+
+    const before = (await db.client.inventory.findUnique({ where: { part_id: 'SP-001' } }))!.stock;
+    await agent
+      .post('/api/inventory/SP-001/stock')
+      .set('x-mm-client', 'web')
+      .send({ operationId: '00000000-0000-4000-8000-000000000001', delta: 5, expectedStock: before, reason: 'demo mencoba ubah stok asli' })
+      .expect(403);
+    await agent.post('/api/cases/C-0001/approve').set('x-mm-client', 'web').expect(403);
+    await agent.post('/api/work-orders/WO-0001/complete').set('x-mm-client', 'web').send({ root_cause: 'x', action: 'y' }).expect(403);
+    await agent.post('/api/chat').set('x-mm-client', 'web').send({ message: 'Periksa Pump-03', use_llm: false }).expect(403);
+
+    const after = (await db.client.inventory.findUnique({ where: { part_id: 'SP-001' } }))!.stock;
+    expect(after).toBe(before);
+    // Reads and sandbox procurement still work.
+    await agent.get('/api/procurement/purchase-orders').expect(200);
+  });
 });
