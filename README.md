@@ -146,3 +146,5 @@ Klik **Coba Demo** langsung dari halaman login. Sistem membuat sesi sandbox teri
 
 - Dataset acuan ML: Helwig, N., Pignanelli, E., & Schütze, A. (2015), *Condition monitoring of hydraulic systems*, UCI Machine Learning Repository, DOI [10.24432/C5CW21](https://doi.org/10.24432/C5CW21).
 - Lisensi kode proyek mengikuti ketentuan repositori ManualMechanic (belum ditetapkan lisensi OSI eksplisit di root repositori).
+
+Panduan kontribusi, CI/CD, proteksi branch, dan Docker tim tersedia di [Workflow tim](docs/TEAM_WORKFLOW.md).

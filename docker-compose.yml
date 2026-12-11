@@ -29,9 +29,9 @@ services:
       ml: { condition: service_healthy }
     ports: ["127.0.0.1:8000:8000"]
     environment:
-      DATABASE_URL: ${DATABASE_URL:-postgresql://postgres:mm@db:5432/mm}
+      DATABASE_URL: postgresql://postgres:mm@db:5432/mm
       NODE_ENV: ${NODE_ENV:-production}
-      DIRECT_URL: ${DIRECT_URL:-}
+      DIRECT_URL: postgresql://postgres:mm@db:5432/mm
       SEED_DEMO_DATA: ${SEED_DEMO_DATA:-false}
       DEMO_SCENARIO: ${DEMO_SCENARIO:-false}
       SCENARIO_CONTROLS_ENABLED: ${SCENARIO_CONTROLS_ENABLED:-false}
@@ -67,7 +67,7 @@ services:
       args: { VITE_API_URL: /api }
     depends_on:
       backend: { condition: service_healthy }
-    ports: ["8080:80"]
+    ports: ["127.0.0.1:8080:80"]
 volumes:
   pgdata:
   ml_profiles:

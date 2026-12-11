@@ -1,0 +1,37 @@
+name: Deploy Vercel
+on:
+  workflow_run:
+    workflows: [CI]
+    types: [completed]
+    branches: [main]
+permissions:
+  contents: read
+concurrency:
+  group: production-deploy
+  cancel-in-progress: false
+jobs:
+  deploy:
+    if: github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.event == 'push'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    environment: production
+    steps:
+      # No checkout or execution of code from the triggering workflow.
+      - name: Trigger backend and frontend deployments
+        env:
+          FRONTEND_HOOK: ${{ secrets.VERCEL_FRONTEND_DEPLOY_HOOK }}
+          BACKEND_HOOK: ${{ secrets.VERCEL_BACKEND_DEPLOY_HOOK }}
+        shell: bash
+        run: |
+          if [[ -z "$FRONTEND_HOOK" || -z "$BACKEND_HOOK" ]]; then
+            echo 'Configure both Vercel Deploy Hook secrets in the production environment.' >&2
+            exit 1
+          fi
+          for hook in "$BACKEND_HOOK" "$FRONTEND_HOOK"; do
+            if [[ "$hook" != https://api.vercel.com/v1/integrations/deploy/* ]]; then
+              echo 'Invalid Vercel Deploy Hook URL.' >&2
+              exit 1
+            fi
+          done
+          curl --fail --silent --show-error --request POST "$BACKEND_HOOK" --output /dev/null
+          curl --fail --silent --show-error --request POST "$FRONTEND_HOOK" --output /dev/null

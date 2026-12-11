@@ -15,3 +15,5 @@ backend/.test-cache/
 .vercel/
 backend/.vercel-esm/
 backend/dist-vercel/
+
+.env.docker
