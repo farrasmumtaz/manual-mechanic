@@ -1,3 +1,5 @@
+Pilih base `dev` untuk perubahan fitur/fix. Untuk rilis, buat PR `dev` ke `main` dan sertakan hasil uji integrasi.
+
 ## Perubahan
 
 Jelaskan masalah dan perilaku setelah diperbaiki.
