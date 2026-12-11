@@ -34,8 +34,9 @@ function useFlip(keys: string[]) {
   return (key: string) => (el: HTMLElement | null) => { if (el) nodes.current.set(key, el); else nodes.current.delete(key); };
 }
 
-export default function ControlSide({ ov, selected, onSelect, onOpenUnit, onOpenCase, onOpenProcurement, flash, refresh }: {
+export default function ControlSide({ ov, demo = false, selected, onSelect, onOpenUnit, onOpenCase, onOpenProcurement, flash, refresh }: {
   ov: Overview;
+  demo?: boolean;
   selected: string | null;
   onSelect: (id: string) => void;
   onOpenUnit: (id: string) => void;
@@ -81,8 +82,9 @@ export default function ControlSide({ ov, selected, onSelect, onOpenUnit, onOpen
       <section className="side-section" aria-labelledby="board-title">
         <div className="side-head">
           <div><h2 id="board-title">Papan Unit</h2><span className="sub">Diurutkan dari yang paling mendesak</span></div>
-          <button type="button" className="btn sm primary" disabled={busy} onClick={triage}>{busy ? 'Menganalisis…' : 'Analisis prioritas'}</button>
+          <button type="button" className="btn sm primary" disabled={busy || demo} title={demo ? 'Analisis prioritas menulis ke data operasional, jadi tidak tersedia di sesi demo.' : undefined} onClick={triage}>{busy ? 'Menganalisis…' : 'Analisis prioritas'}</button>
         </div>
+        {demo && <p className="sub" style={{ padding: '0 18px', margin: '0 0 10px' }}>Analisis prioritas menulis ke data operasional, jadi tidak tersedia di sesi demo.</p>}
         <div className="board-summary">
           <div className={count('kritis') ? 'is-bad' : ''}><b>{count('kritis')}</b><span>Kritis</span></div>
           <div className={count('waspada') ? 'is-warn' : ''}><b>{count('waspada')}</b><span>Waspada</span></div>
