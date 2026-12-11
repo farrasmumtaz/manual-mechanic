@@ -3,6 +3,7 @@ import Markdown from 'react-markdown';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { api } from '../api';
 import type { Case, Overview, Role } from '../types';
+import { COMPONENT_LINE, Route, caseJourney } from './Route';
 import { CASE, CaseBadge, Empty, RiskBadge, StateBadge, WO_LABEL, fmtTime, pct } from './ui';
 import Pagination from './Pagination';
 import SearchField from './SearchField';
@@ -69,6 +70,7 @@ export function CaseDetail({ id, role, labels, flash, onChanged, overview, updat
           <div className="row wrap"><CaseBadge status={c.status} /><RiskBadge risk={c.risk} />{c.mode === 'llm' && <span className="sub mono">mode LLM</span>}</div>
         </div>
         <div className="card-b grid">
+          <div className="journey"><div className="journey-head"><b>Posisi kasus</b><span className="sub">{caseJourney(c.status).note}</span></div><Route journey={caseJourney(c.status)} color={c.fault ? COMPONENT_LINE[c.fault] : undefined} label={`Kasus ${c.id}`} /></div>
           {c.summary && c.status !== 'menunggu_persetujuan' && <div className="callout markdown"><Markdown skipHtml components={{ a: ({ children, href }) => <a href={href} target="_blank" rel="noopener noreferrer">{children}</a> }}>{c.summary}</Markdown></div>}
           {c.pump_id && <div className="case-current"><b>Status unit terakhir:</b> {current ? <StateBadge state={current.status.state} /> : 'Belum tersedia'}{updated != null && <span className="sub"> · data diterima <span className="mono">{new Date(updated).toLocaleTimeString('id-ID')}</span></span>}{onOpenUnit && <button className="btn sm" onClick={() => onOpenUnit(c.pump_id!)}>Lihat detail unit</button>}</div>}
 

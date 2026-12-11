@@ -1,7 +1,9 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { api, setRole } from './api';
 import Cases from './components/Cases';
 import Chat from './components/Chat';
+import CommandPalette, { type PaletteCommand } from './components/CommandPalette';
+import ControlSide from './components/ControlSide';
 import Dashboard from './components/Dashboard';
 import FacilityMap from './components/FacilityMap';
 import Inventory from './components/Inventory';
@@ -134,28 +136,88 @@ function Workspace({
   };
 
   const waiting = ov?.pumps.filter((p) => p.open_case).length ?? 0;
+  const critical = ov?.pumps.filter((p) => p.status.state === 'kritis').length ?? 0;
   const woOpen = ov?.pumps.reduce((a, p) => a + p.open_work_orders, 0) ?? 0;
   const isMap = (tab === 'ringkasan' && !pumpId) || tab === 'tampilan3d';
+  const [paletteOpen, setPaletteOpen] = useState(false);
+  const [railOpen, setRailOpen] = useState(false);
+  const go = (next: Tab) => { setRailOpen(false); if (next === 'ringkasan') setSelectedMachine(null); navigate(next); };
+  const openUnit = (id: string) => { setRailOpen(false); navigate('ringkasan', id, true); };
+
+  useEffect(() => {
+    const onKey = (event: KeyboardEvent) => {
+      if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === 'k') { event.preventDefault(); setPaletteOpen((open) => !open); }
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, []);
+
+  const facility = ov && isMap ? <FacilityMap ov={ov} updated={overview.updated} freshness={<RequestState {...overview} retry={refresh} />} demoRole={!user || !!demoSession} selected={selectedMachine ?? (tab === 'tampilan3d' ? pumpId : null)} onSelect={(id) => { if (tab === 'tampilan3d') navigate('ringkasan'); setSelectedMachine(id); }} onOpenCase={openCase} onOpenUnit={(id) => navigate('ringkasan', id, true)} onOpenProcurement={openProcurement} onChanged={refresh} /> : null;
+  const visibleTabs = TABS.filter(([k]) => k !== 'tim' || (canSupervise(role) && !demoSession));
+  const pageTitle = tab === 'ringkasan' ? (pumpId ? `Unit ${pumpId}` : 'Ruang kendali') : tab === 'tampilan3d' ? 'Peta 3D' : tab === 'profil' ? 'Profil' : TABS.find(([k]) => k === tab)?.[1] ?? '';
+  const commands: PaletteCommand[] = [
+    { id: 'go:ringkasan', group: 'Halaman', label: 'Ruang kendali', keywords: 'dashboard ringkasan peta', run: () => go('ringkasan') },
+    ...visibleTabs.map(([k, l]) => ({ id: `go:${k}`, group: 'Halaman', label: l, run: () => go(k) })),
+    { id: 'act:theme', group: 'Perintah', label: theme === 'dark' ? 'Beralih ke mode terang' : 'Beralih ke mode gelap', keywords: 'tema gelap terang', run: toggleTheme },
+    ...(ov?.llm_available ? [{ id: 'act:llm', group: 'Perintah', label: useLlm ? 'Matikan mode LLM' : 'Nyalakan mode LLM', keywords: 'gemini asisten', run: () => setUseLlm(!useLlm) }] : []),
+    ...(user && !demoSession ? [{ id: 'go:profil', group: 'Halaman', label: 'Profil saya', run: () => go('profil') }] : []),
+  ];
+  const stop = (k: Tab, label: string, badge?: ReactNode) => (
+    <button key={k} type="button" className="rail-stop" aria-current={tab === k && !(k === 'ringkasan' && pumpId) ? 'page' : undefined} onClick={() => go(k)}>
+      <span>{label}</span>{badge}
+    </button>
+  );
 
   return (
-    <>
+    <div className={`shell${railOpen ? ' rail-open' : ''}`}>
       <a className="skip-link" href="#main-content">Lewati ke konten utama</a>
+      <nav className="rail" aria-label="Navigasi utama">
+        <a className="rail-brand" href="/" aria-label="ManualMechanic — Ruang kendali" onClick={(event) => { if (event.button === 0 && !event.ctrlKey && !event.metaKey && !event.shiftKey && !event.altKey) { event.preventDefault(); go('ringkasan'); } }}>
+          <span className="brand-mark"><svg width="14" height="14" viewBox="0 0 32 32" aria-hidden="true"><path d="M7 23V9l9 9 9-9v14" fill="none" strokeWidth="3.4" strokeLinecap="round" strokeLinejoin="round" /></svg></span>
+          <span>ManualMechanic<small>Maintenance &amp; pengadaan HPU</small></span>
+        </a>
+        <div className="rail-line">
+          <div className="rail-group">
+            <div className="rail-group-label">Pantau</div>
+            {stop('ringkasan', 'Ruang kendali', critical > 0 ? <span className="count alert">{critical}</span> : undefined)}
+            {stop('tampilan3d', 'Peta 3D')}
+            {stop('tugas', 'Tugas saya')}
+          </div>
+          <div className="rail-group">
+            <div className="rail-group-label">Tangani</div>
+            {stop('kasus', 'Kasus', waiting > 0 ? <span className="count warn">{waiting}</span> : undefined)}
+            {stop('wo', 'Work order', woOpen > 0 ? <span className="count">{woOpen}</span> : undefined)}
+            {stop('asisten', 'Asisten')}
+          </div>
+          <div className="rail-group">
+            <div className="rail-group-label">Suku cadang</div>
+            {stop('inventaris', 'Inventaris')}
+            {stop('pengadaan', 'Pengadaan')}
+            {canSupervise(role) && !demoSession && stop('tim', 'Tim')}
+          </div>
+        </div>
+        <div className="rail-foot">
+          <div className="rail-who">
+            {user && !demoSession ? <ProfileAvatar user={user} active={tab === 'profil'} onClick={() => go('profil')} /> : <span className="demo-tag">DEMO</span>}
+            <div><b>{user && !demoSession ? (user.name || user.username) : demoSession ? 'Sesi demo' : 'Mode lokal'}</b><span>{demoSession?.active_role ?? role}</span></div>
+          </div>
+        </div>
+      </nav>
+
+      <div className="workspace-main">
       <header className="topbar">
         <div className="topbar-in">
-          <a className="brand" href="/" title="Kembali ke dashboard" aria-label="ManualMechanic — Dashboard" aria-current={tab === 'ringkasan' ? 'page' : undefined} onClick={(event) => { if (event.button === 0 && !event.ctrlKey && !event.metaKey && !event.shiftKey && !event.altKey) { event.preventDefault(); setSelectedMachine(null); navigate('ringkasan'); } }}>
-            <span className="brand-mark"><svg width="16" height="16" viewBox="0 0 32 32"><path d="M7 23V9l9 9 9-9v14" fill="none" stroke="#fff" strokeWidth="2.8" strokeLinecap="round" strokeLinejoin="round" /></svg></span>
-            <span className="brand-name">ManualMechanic</span>
-          </a>
-          <nav className="nav" aria-label="Navigasi utama">
-            {TABS.filter(([k]) => (k !== 'tim' || (canSupervise(role) && !demoSession))).map(([k, l]) => (
-              <button key={k} className={tab === k ? 'on' : ''} aria-current={tab === k ? 'page' : undefined} onClick={() => navigate(k)}>
-                {l}
-                {k === 'kasus' && waiting > 0 && <span className="count alert">{String(waiting).padStart(2, '0')}</span>}
-                {k === 'wo' && woOpen > 0 && <span className="count">{String(woOpen).padStart(2, '0')}</span>}
-              </button>
-            ))}
-          </nav>
-          <details className="controls agent-settings" ref={settings}><summary>Pengaturan agent</summary><div className="agent-settings-panel card">
+          <button type="button" className="icon-btn rail-toggle" aria-label="Buka navigasi" aria-expanded={railOpen} onClick={() => setRailOpen(!railOpen)}>
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" /></svg>
+          </button>
+          <div className="topbar-title">{pageTitle}{ov && tab === 'ringkasan' && !pumpId && <span> · {ov.pumps.length} unit dipantau</span>}</div>
+          <span className="spacer" />
+          <button type="button" className="palette-trigger" onClick={() => setPaletteOpen(true)} aria-label="Cari (Ctrl+K)">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7" /><path d="m20 20-3.5-3.5" /></svg>
+            <span className="label-long">Cari unit, kasus, atau perintah</span><span className="label-short">Cari</span>
+            <kbd>Ctrl K</kbd>
+          </button>
+          <details className="controls agent-settings" ref={settings}><summary className="icon-btn" aria-label="Pengaturan agent" title="Pengaturan agent"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0" /><circle cx="16" cy="6" r="2" /><circle cx="10" cy="12" r="2" /><circle cx="18" cy="18" r="2" /></svg></summary><div className="agent-settings-panel card">
             {!user && !demoSession && <label className="ctl">Peran demo
               <select className="sel" value={role} onChange={(e) => setRoleState(e.target.value as Role)}>
                 <option value="teknisi">Teknisi</option><option value="supervisor">Supervisor</option>
@@ -180,18 +242,12 @@ function Workspace({
             title={theme === 'dark' ? 'Mode terang' : 'Mode gelap'}
           >
             {theme === 'dark' ? (
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                <circle cx="12" cy="12" r="4" />
-                <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" />
-              </svg>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4" /><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" /></svg>
             ) : (
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" />
-              </svg>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" /></svg>
             )}
           </button>
           <NotificationBell onOpenCase={openCase} demo={!user || !!demoSession} />
-          {user && !demoSession && <ProfileAvatar user={user} active={tab === 'profil'} onClick={() => navigate('profil')} />}
         </div>
       </header>
 
@@ -199,7 +255,7 @@ function Workspace({
         <div className="demo-sandbox-bar" role="region" aria-label="Banner Sesi Demo Terisolasi">
           <div className="page row wrap" style={{ justifyContent: 'space-between', alignItems: 'center' }}>
             <div>
-              <strong>Sesi Demo Terisolasi ({demoSession.id})</strong> · Skenario: <code>{demoSession.scenario}</code> · {demoSession.labels.sensor_data} · {demoSession.labels.supplier_catalog} · {demoSession.labels.transactions}
+              <span className="demo-tag">DEMO</span> <strong>Sesi Demo Terisolasi ({demoSession.id})</strong> · Skenario: <code>{demoSession.scenario}</code> · {demoSession.labels.sensor_data} · {demoSession.labels.supplier_catalog} · {demoSession.labels.transactions}
             </div>
             <div className="row wrap" style={{ gap: 6 }}>
               <label style={{ display: 'inline-flex', alignItems: 'center', gap: 4 }}>
@@ -223,20 +279,22 @@ function Workspace({
 
       <main id="main-content">
       <div className="page service-container"><ServiceStatus /></div>
-      {tab !== 'profil' && tab !== 'tugas' && (!isMap || !ov) && <div className="page connection"><RequestState {...overview} retry={refresh} />{!user && !demoSession && <span className="sub">Lingkungan demo · Pergantian peran bukan autentikasi pengguna.</span>}</div>}
+      {tab !== 'profil' && tab !== 'tugas' && (!ov || !!overview.error) && <div className="page connection"><RequestState {...overview} retry={refresh} />{!user && !demoSession && <span className="sub">Lingkungan demo · Pergantian peran bukan autentikasi pengguna.</span>}</div>}
       {user && !demoSession && tab === 'profil' && <Profile logout={logout} loggingOut={loggingOut} />}
       {(!user || demoSession) && tab === 'profil' && <div className="page"><p className="notice warn" role="status">Halaman profil hanya tersedia saat login akun aktif.</p></div>}
       {tab === 'tugas' && (canSupervise(role) ? <SupervisorTasks role={role} onOpenCase={openCase} flash={flash} onChanged={refresh} /> : <WorkOrders role={role} mine flash={flash} onChanged={refresh} onOpenCase={openCase} />)}
       {tab === 'tim' && !demoSession && <TeamManagement role={role} />}
       {ov && tab === 'ringkasan' && pumpId && <Dashboard ov={ov} canManage={canSupervise(role)} selected={pumpId} onSelect={(id) => navigate('ringkasan', id, true)} onOpenCase={openCase} onBack={() => { setSelectedMachine(null); navigate('ringkasan'); }} flash={flash} refresh={refresh} />}
-      {ov && isMap && <FacilityMap ov={ov} updated={overview.updated} freshness={<RequestState {...overview} retry={refresh} />} demoRole={!user || !!demoSession} selected={selectedMachine ?? (tab === 'tampilan3d' ? pumpId : null)} onSelect={(id) => { if (tab === 'tampilan3d') navigate('ringkasan'); setSelectedMachine(id); }} onOpenCase={openCase} onOpenUnit={(id) => navigate('ringkasan', id, true)} onOpenProcurement={openProcurement} onChanged={refresh} />}
+      {facility && (tab === 'ringkasan' ? <div className="control-room">{facility}<ControlSide ov={ov!} selected={selectedMachine} onSelect={setSelectedMachine} onOpenUnit={openUnit} onOpenCase={openCase} onOpenProcurement={() => go('pengadaan')} flash={flash} refresh={refresh} /></div> : facility)}
       {ov && tab === 'kasus' && <Cases role={role} labels={ov.fault_labels} overview={ov} updated={overview.updated} onOpenUnit={(id) => navigate('ringkasan', id, true)} flash={flash} selected={caseId} onSelect={openCase} onClear={() => navigate('kasus')} onChanged={refresh} authenticated={!!user && !demoSession} />}
       {ov && tab === 'wo' && <WorkOrders role={role} flash={flash} onChanged={refresh} onOpenCase={openCase} />}
       {ov && tab === 'inventaris' && <Inventory role={role} />}
       {ov && tab === 'pengadaan' && <Procurement ov={ov} role={demoSession?.active_role ?? role} initialPumpId={procTarget?.pumpId} initialComponentId={procTarget?.componentId} flash={flash} />}
       {ov && <div hidden={tab !== 'asisten'}><Chat username={user?.username ?? 'demo'} useLlm={useLlm && ov.llm_available} onOpenCase={openCase} onChanged={refresh} /></div>}
       </main>
+      </div>
+      <CommandPalette open={paletteOpen} onClose={() => setPaletteOpen(false)} ov={ov ?? undefined} commands={commands} onOpenUnit={openUnit} onOpenCase={openCase} />
       {toast && <div className="toast" role="status">{toast}</div>}
-    </>
+    </div>
   );
 }

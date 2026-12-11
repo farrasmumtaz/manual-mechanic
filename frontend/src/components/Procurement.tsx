@@ -1,6 +1,7 @@
 import { useQuery } from '@tanstack/react-query';
 import { useEffect, useRef, useState } from 'react';
 import { api } from '../api';
+import { Route, poJourney } from './Route';
 import { canSupervise, type Overview, type ProcurementComparisonResult, type PurchaseOrder, type Role } from '../types';
 import { errorMessage } from '../usePolling';
 
@@ -431,6 +432,7 @@ export default function Procurement({
               </div>
             </div>
 
+            <div className="journey" style={{ margin: '12px 0' }}><div className="journey-head"><b>Posisi PO</b><span className="sub">{poJourney(selectedPo).note}</span></div><Route journey={poJourney(selectedPo)} label={`PO ${selectedPo.po_number}`} /></div>
             <dl className="facility-facts">
               <div><dt>Subtotal</dt><dd className="num">{idr(selectedPo.subtotal_idr)}</dd></div>
               <div><dt>Ongkir</dt><dd className="num">{idr(selectedPo.shipping_idr)}</dd></div>
