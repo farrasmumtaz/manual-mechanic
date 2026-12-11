@@ -156,14 +156,14 @@ export class ProcurementController {
   }
 
   @Post('procurement/purchase-orders/:id/dispatch')
-  @SetMetadata('roles', ['supervisor'])
+  @SetMetadata('roles', ['supervisor', 'procurement'])
   async dispatchPo(@Req() req: Request, @Param('id') id: string, @Body() dto: DispatchPurchaseOrderDto) {
     const actor = await this.actorFrom(req);
     return this.procurement.dispatchPurchaseOrder(id, dto.idempotency_key, actor);
   }
 
   @Post('procurement/purchase-orders/:id/retry-notification')
-  @SetMetadata('roles', ['supervisor'])
+  @SetMetadata('roles', ['supervisor', 'procurement'])
   async retryNotification(@Req() req: Request, @Param('id') id: string) {
     const actor = await this.actorFrom(req);
     return this.procurement.retryPoNotification(id, actor);
