@@ -2,25 +2,22 @@
 
 ## Alur Git
 
-1. Update dev dengan `git fetch origin`, `git switch dev`, lalu `git pull --ff-only origin dev`. Jika belum ada branch lokal, gunakan `git switch --track origin/dev`.
-2. Buat branch tugas dari dev, misalnya `git switch -c feat/procurement-guidance` atau `fix/session-expiry`. Anggota tim juga dapat memakai branch pribadi farras/yafi, tetapi PR integrasi ditujukan ke dev.
+1. Update main dengan `git switch main` lalu `git pull --ff-only origin main`.
+2. Buat branch tugas, misalnya `git switch -c feat/procurement-guidance` atau `fix/session-expiry`. Branch farras tetap didukung CI untuk transisi.
 3. Ubah satu tujuan per PR. Jalankan test dan build pada service terkait. Gunakan `npm ci` agar versi mengikuti package-lock.json.
-4. Push branch dengan `git push -u origin HEAD`, buat PR ke dev, dan minta satu rekan review.
-5. Setelah CI hijau, squash merge PR fitur ke dev. Tim menguji integrasi di dev melalui Docker lokal atau preview terisolasi jika tersedia. Preview harus memakai database dan secrets staging tersendiri.
-6. Ketika versi dev siap dirilis, buat PR dev ke main. Sertakan hasil pengujian tim dan perubahan database/env. CI berjalan kembali pada PR rilis.
-7. Merge PR dev ke main menggunakan merge commit agar riwayat kedua branch tetap terhubung. Gunakan squash hanya untuk PR fitur ke dev.
-8. Setelah CI push main lulus, workflow CD memicu production. Periksa status Ready serta login, dashboard 3D, dan alur fitur yang berubah.
-9. Jika hotfix darurat masuk melalui PR ke main, buat PR main ke dev setelah rilis agar perbaikannya ikut dalam pengembangan berikutnya.
+4. Push branch dengan `git push -u origin HEAD`, buat PR ke main, dan minta satu rekan review.
+5. Merge squash setelah pemeriksaan CI hijau. Hapus branch tugas sesudah merge.
+6. Periksa deployment Vercel dan uji login, dashboard 3D, serta halaman fitur yang berubah.
 
 ## GitHub Actions
 
-`CI` berjalan pada PR ke dev/main, push dev/main/farras, dan manual. Branch tugas lainnya diperiksa melalui PR. Ada empat pemeriksaan: frontend test/build, backend test/build, ML tests, dan build image Docker. Tes backend memakai PGlite terisolasi. CI tidak memerlukan akses database production atau API LLM. Node 22 dipakai CI, .nvmrc, dan image Node. Python 3.12 dipakai CI serta ML Docker. npm ci mengikuti lockfile; paket ML runtime dan alat tes memakai versi eksplisit.
+`CI` berjalan pada PR ke main, push main/farras, dan manual. Ada empat pemeriksaan: frontend test/build, backend test/build, ML tests, dan build image Docker. Tes backend memakai PGlite terisolasi. CI tidak memerlukan akses database production atau API LLM. Node 22 dipakai CI, .nvmrc, dan image Node. Python 3.12 dipakai CI serta ML Docker. npm ci mengikuti lockfile; paket ML runtime dan alat tes memakai versi eksplisit.
 
 Tag image dan versi mayor Node/Python masih menerima pembaruan patch. Untuk reproduksi byte-identik, tim perlu memperbarui dan mengunci digest image lewat proses terpisah.
 
-## Aktifkan proteksi dev dan main
+## Aktifkan proteksi main
 
-Maintainer membuka GitHub Settings → Rules → Rulesets, membuat aturan untuk dev dan main, lalu mengaktifkan PR wajib, satu approval, penyelesaian percakapan, serta required status checks. Setelah CI pertama berjalan, pilih seluruh check dari workflow CI. Larang force push dan penghapusan dev/main. Untuk main, review memastikan PR rilis berasal dari dev, kecuali hotfix darurat yang kemudian disinkronkan kembali. Pengaturan remote ini belum diterapkan oleh file repository.
+Maintainer membuka GitHub Settings → Rules → Rulesets, membuat aturan untuk main, lalu mengaktifkan PR wajib, satu approval, penyelesaian percakapan, serta required status checks. Setelah CI pertama berjalan, pilih seluruh check dari workflow CI. Larang force push dan penghapusan main. Pengaturan remote ini belum diterapkan oleh file repository.
 
 ## Aktifkan CD Vercel
 
