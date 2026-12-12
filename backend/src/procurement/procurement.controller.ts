@@ -29,6 +29,11 @@ export class ProcurementController {
   ) {}
 
   private async actorFrom(req: Request): Promise<ActorContext> {
+    // A logged-in account always wins over a leftover demo cookie, matching AuthGuard's order.
+    const loggedIn = this.auth.enabled ? await this.auth.current(req) : null;
+    if (loggedIn) {
+      return { username: loggedIn.username, role: loggedIn.role, demoSessionId: null };
+    }
     const cachedDemo = (req as any).demoSession;
     const demoSession = cachedDemo ?? (await this.demo.resolve(req).catch(() => null));
     if (demoSession) {
@@ -37,10 +42,6 @@ export class ProcurementController {
         role: demoSession.active_role,
         demoSessionId: demoSession.id,
       };
-    }
-    const user = this.auth.enabled ? await this.auth.current(req) : null;
-    if (user) {
-      return { username: user.username, role: user.role, demoSessionId: null };
     }
     const headerRole = String(req.headers['x-role'] ?? 'teknisi').toLowerCase();
     const role = ['owner', 'supervisor', 'teknisi', 'procurement'].includes(headerRole) ? headerRole : 'teknisi';
@@ -88,6 +89,12 @@ export class ProcurementController {
   async reserveStock(@Req() req: Request, @Body() dto: ReserveStockDto) {
     const actor = await this.actorFrom(req);
     return this.procurement.reserveStockForCase(dto, actor);
+  }
+
+  @Post('procurement/reservations/:id/release')
+  async releaseReservation(@Req() req: Request, @Param('id') id: string, @Body() body: { reason?: string }) {
+    const actor = await this.actorFrom(req);
+    return this.procurement.releaseReservation(id, actor, typeof body?.reason === 'string' ? body.reason.slice(0, 500) : undefined);
   }
 
   @Get('procurement/catalog')
@@ -156,14 +163,14 @@ export class ProcurementController {
   }
 
   @Post('procurement/purchase-orders/:id/dispatch')
-  @SetMetadata('roles', ['supervisor'])
+  @SetMetadata('roles', ['supervisor', 'procurement'])
   async dispatchPo(@Req() req: Request, @Param('id') id: string, @Body() dto: DispatchPurchaseOrderDto) {
     const actor = await this.actorFrom(req);
     return this.procurement.dispatchPurchaseOrder(id, dto.idempotency_key, actor);
   }
 
   @Post('procurement/purchase-orders/:id/retry-notification')
-  @SetMetadata('roles', ['supervisor'])
+  @SetMetadata('roles', ['supervisor', 'procurement'])
   async retryNotification(@Req() req: Request, @Param('id') id: string) {
     const actor = await this.actorFrom(req);
     return this.procurement.retryPoNotification(id, actor);

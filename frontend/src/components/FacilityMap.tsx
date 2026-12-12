@@ -211,7 +211,7 @@ export default function FacilityMap({ ov, updated, freshness, demoRole = false, 
   const isExplodedView = Boolean(pump && explosion.phase !== 'overview');
 
   return <div className="page facility-page">
-    <div className="page-head"><div><h1>Dashboard</h1><p>Klik mesin untuk zoom, membelah casing, dan memeriksa sparepart serta 17 sensor input model ML. Klik area kosong atau tekan Esc untuk menutup.</p></div></div>
+    <div className="page-head"><div><h1>Peta kondisi</h1><p>Klik mesin untuk zoom, membelah casing, dan memeriksa sparepart serta 17 sensor input model ML. Klik area kosong atau tekan Esc untuk menutup.</p></div></div>
     {(ov.simulator || ov.ml.source === 'demo_synthetic' || demoRole) && <div className="notice warn facility-demo">Demo: {[ov.simulator && 'sensor simulasi', ov.ml.source === 'demo_synthetic' && 'model dilatih dengan data sintetis', demoRole && 'peran demo bukan autentikasi'].filter(Boolean).join(' · ')}.</div>}
     {!ov.ml.ok && <div className="notice bad">Layanan ML tidak tersedia. Status terakhir mungkin belum mencerminkan kondisi terbaru.</div>}
     <section className="facility card" aria-labelledby="facility-title">

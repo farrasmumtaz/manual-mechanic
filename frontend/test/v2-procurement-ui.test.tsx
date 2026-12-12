@@ -113,4 +113,29 @@ describe('v2 Procurement Workbench UI (AC-5, AC-6, AC-7, AC-8)', () => {
     expect(await screen.findByText(/Peran Anda tidak berwenang menyetujui PO/i)).toBeTruthy();
     expect(screen.queryByRole('button', { name: /^Setujui PO$/i })).toBeNull();
   });
+
+  it('lets the procurement role dispatch an approved PO', async () => {
+    const approvedPo = {
+      id: 'PO-0002', po_number: 'PO-0002-2026', case_id: null, work_order_id: null, pump_id: 'Pump-03', pump_name: 'HPU',
+      component_id: 'Pump-03:valve', verification_id: 'TV-0001', supplier_id: 'SUP-01', supplier_name: 'PT Hidrolik Nusantara (Demo)',
+      supplier_city: 'Bekasi', status: 'APPROVED', version: 1, snapshot_hash: 'abc123', currency: 'IDR',
+      subtotal_idr: 3450000, shipping_idr: 150000, tax_idr: 0, total_idr: 3600000, estimated_delivery_days: 1,
+      offer_source: 'Demo', recommendation_reason: 'Tercepat', is_demo: true, approved_by: 'supervisor', approved_at: new Date().toISOString(),
+      approved_version: 1, dispatched_at: null, dispatch_status: 'not_sent', created_by: 'teknisi',
+      created_at: new Date().toISOString(), updated_at: new Date().toISOString(), lines: [], approvals: [], receipts: [],
+    } as const;
+    vi.spyOn(api, 'purchaseOrders').mockResolvedValue([approvedPo] as any);
+    vi.spyOn(api, 'purchaseOrder').mockResolvedValue({ ...approvedPo, audit_events: [] } as any);
+    const dispatchSpy = vi.spyOn(api, 'dispatchPurchaseOrder').mockResolvedValue({ ...approvedPo, status: 'DISPATCHED' } as any);
+
+    render(
+      <QueryClientProvider client={queryClient}>
+        <Procurement ov={ov} role="procurement" initialPumpId="Pump-03" initialComponentId="Pump-03:pump" flash={vi.fn()} />
+      </QueryClientProvider>,
+    );
+
+    fireEvent.click(await screen.findByRole('button', { name: /PO-0002-2026/i }));
+    fireEvent.click(await screen.findByRole('button', { name: /Kirim PO \(Dispatch Demo\)/i }));
+    await waitFor(() => expect(dispatchSpy).toHaveBeenCalledWith('PO-0002', 'dispatch:PO-0002:v1'));
+  });
 });

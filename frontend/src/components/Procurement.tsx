@@ -2,6 +2,7 @@ import GroupedNumberInput, { groupNumber } from './GroupedNumberInput';
 import { useQuery } from '@tanstack/react-query';
 import { useEffect, useRef, useState } from 'react';
 import { api } from '../api';
+import { Route, poJourney } from './Route';
 import { canSupervise, type Overview, type ProcurementComparisonResult, type PurchaseOrder, type Role } from '../types';
 import { errorMessage } from '../usePolling';
 
@@ -104,6 +105,7 @@ export default function Procurement({
 
   const latestConfirmedVerification = verificationsQuery.data?.find((v) => v.status === 'confirmed_part') ?? null;
   const isSupervisor = role === 'supervisor' || role === 'owner';
+  const canDispatch = isSupervisor || role === 'procurement';
 
   const runAction = async (fn: () => Promise<void>) => {
     if (submitLock.current) return;
@@ -169,7 +171,9 @@ export default function Procurement({
       offer_id: offerId,
       qty: requiredQty,
       recommendation_reason: basis,
-      idempotency_key: `draft:${latestConfirmedVerification.id}:${offerId}:${requiredQty}`,
+      // One key per click: the busy flag already blocks double submits, and a fixed key would make the
+      // backend return an earlier REJECTED/CANCELLED PO instead of drafting a new one.
+      idempotency_key: `draft:${latestConfirmedVerification.id}:${crypto.randomUUID()}`,
     });
     setSelectedPoId(created.id);
     flash(`Draf PO ${created.po_number} dibuat.`);
@@ -429,6 +433,7 @@ export default function Procurement({
               </div>
             </div>
 
+            <div className="journey" style={{ margin: '12px 0' }}><div className="journey-head"><b>Posisi PO</b><span className="sub">{poJourney(selectedPo).note}</span></div><Route journey={poJourney(selectedPo)} label={`PO ${selectedPo.po_number}`} /></div>
             <dl className="facility-facts">
               <div><dt>Subtotal</dt><dd className="num">{idr(selectedPo.subtotal_idr)}</dd></div>
               <div><dt>Ongkir</dt><dd className="num">{idr(selectedPo.shipping_idr)}</dd></div>
@@ -478,7 +483,7 @@ export default function Procurement({
                 <span className="sub">Menunggu persetujuan Supervisor/Owner. Peran Anda tidak berwenang menyetujui PO.</span>
               )}
 
-              {selectedPo.status === 'APPROVED' && isSupervisor && (
+              {selectedPo.status === 'APPROVED' && canDispatch && (
                 <button
                   type="button"
                   className="btn sm primary"
@@ -492,7 +497,7 @@ export default function Procurement({
                 </button>
               )}
 
-              {selectedPo.status === 'DISPATCHED' && selectedPo.dispatch_status === 'failed' && isSupervisor && (
+              {selectedPo.status === 'DISPATCHED' && selectedPo.dispatch_status === 'failed' && canDispatch && (
                 <button type="button" className="btn sm" disabled={busy} onClick={() => runAction(async () => { await api.retryPoNotification(selectedPo.id); flash('Pengiriman ulang Telegram diproses.'); })}>
                   Coba Kirim Ulang Telegram
                 </button>

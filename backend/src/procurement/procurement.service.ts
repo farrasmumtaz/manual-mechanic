@@ -55,6 +55,7 @@ export class ProcurementService {
     });
     if (!part) return { found: false, part_name: query, required_qty: qty };
 
+    await this.expireStaleReservations(part.part_id);
     const activeRes = await this.db.client.inventoryReservation.aggregate({
       where: { part_id: part.part_id, status: 'active', demo_session_id: demoSessionId },
       _sum: { qty: true },
@@ -108,6 +109,44 @@ export class ProcurementService {
         ? 'Stok mendekati/di bawah batas minimum, tetapi pembelian untuk kasus ini tetap bergantung pada kecukupan stok tersedia.'
         : null,
     };
+  }
+
+  /** Reservations not tied to a work order lapse after RESERVATION_TTL_HOURS so stock does not stay locked forever. */
+  private async expireStaleReservations(partId: string) {
+    const cutoff = new Date(Date.now() - CONFIG.RESERVATION_TTL_HOURS * 3600_000);
+    await this.db.client.inventoryReservation.updateMany({
+      where: { part_id: partId, status: 'active', work_order_id: null, created_at: { lt: cutoff } },
+      data: { status: 'released', released_at: new Date() }, // the status CHECK allows active|consumed|released
+    });
+  }
+
+  async releaseReservation(id: string, actor: ActorContext, reason?: string) {
+    return this.db.transaction(async () => {
+      await this.db.q('SELECT id FROM inventory_reservations WHERE id=$1 FOR UPDATE', [id]);
+      const res = await this.db.client.inventoryReservation.findUnique({ where: { id } });
+      if (!res || res.demo_session_id !== actor.demoSessionId) throw new NotFoundException(`Reservasi ${id} tidak ditemukan.`);
+      if (res.status !== 'active') throw new ConflictException(`Reservasi berstatus ${res.status}, tidak dapat dilepas.`);
+      const privileged = actor.role === 'supervisor' || actor.role === 'owner';
+      if (!privileged && res.actor !== actor.username) {
+        throw new ForbiddenException('Hanya pembuat reservasi atau supervisor yang dapat melepas reservasi ini.');
+      }
+      const updated = await this.db.client.inventoryReservation.update({
+        where: { id },
+        data: { status: 'released', released_at: new Date() },
+      });
+      await this.audit.record({
+        actor: actor.username,
+        actorRole: actor.role,
+        action: 'inventory_reservation_released',
+        entityType: 'inventory_reservation',
+        entityId: id,
+        demoSessionId: actor.demoSessionId,
+        changes: { part_id: res.part_id, qty: res.qty },
+        outcome: 'success',
+        reason: reason?.trim() || 'Reservasi dilepas manual.',
+      });
+      return { id: updated.id, part_id: updated.part_id, qty: updated.qty, status: updated.status };
+    });
   }
 
   async reserveStockForCase(dto: ReserveStockDto, actor: ActorContext) {
@@ -209,7 +248,7 @@ export class ProcurementService {
       spec_match: o.spec_match,
       unit_price_idr: Number(o.unit_price_idr),
       shipping_cost_idr: Number(o.shipping_cost_idr),
-      tax_rate_bps: o.tax_rate_bps || CONFIG.PROCUREMENT_TAX_RATE_BPS,
+      tax_rate_bps: o.tax_rate_bps ?? CONFIG.PROCUREMENT_TAX_RATE_BPS,
       currency: o.currency,
       available_qty: o.available_qty,
       sufficient_qty: o.available_qty >= requiredQty,
@@ -352,7 +391,7 @@ export class ProcurementService {
 
       const lineTotal = offer.unit_price_idr * BigInt(dto.qty);
       const shipping = offer.shipping_cost_idr;
-      const taxRateBps = offer.tax_rate_bps || CONFIG.PROCUREMENT_TAX_RATE_BPS;
+      const taxRateBps = offer.tax_rate_bps ?? CONFIG.PROCUREMENT_TAX_RATE_BPS;
       const tax = computeTaxIdr(lineTotal, taxRateBps);
       const total = lineTotal + shipping + tax;
 
@@ -476,7 +515,7 @@ export class ProcurementService {
 
       const subtotal = offer.unit_price_idr * BigInt(nextQty);
       const shipping = offer.shipping_cost_idr;
-      const tax = computeTaxIdr(subtotal, offer.tax_rate_bps || CONFIG.PROCUREMENT_TAX_RATE_BPS);
+      const tax = computeTaxIdr(subtotal, offer.tax_rate_bps ?? CONFIG.PROCUREMENT_TAX_RATE_BPS);
       const total = subtotal + shipping + tax;
       const nextVersion = po.version + 1;
       const nextHash = canonicalPoSnapshot({
@@ -625,6 +664,10 @@ export class ProcurementService {
       }
 
       if (decision === 'APPROVED') {
+        // Separation of duties: whoever drafted the PO cannot be the one who approves it.
+        if (po.created_by === actor.username) {
+          throw new ForbiddenException('PO tidak dapat disetujui oleh pembuatnya sendiri. Minta supervisor lain untuk meninjau.');
+        }
         if (!po.verification || po.verification.status !== 'confirmed_part') {
           throw new BadRequestException('Verifikasi teknis sparepart tidak valid.');
         }
