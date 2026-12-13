@@ -81,9 +81,11 @@ const componentsFixture: AssetComponentSummary[] = [
     pump_name: 'HPU Pengepres Logam',
     pump_model: 'HPU-55',
     pump_location: 'Fabrikasi, Area B',
-    component_key: 'valve',
+    component_key: 'valve', position_code: 'valve', component_role: 'control_valve', ml_target: 'valve',
+    pump_manufacturer: null, pump_configuration_code: null, pump_identity_source: 'Simulasi', is_demo: true,
+    manufacturer: null, model: null, series: null, identity_source: 'Simulasi', identity_status: 'simulated',
     name: 'Katup Proporsional 4/3',
-    installed_part_number: 'VLV-PR55-02',
+    installed_part_number: null,
     spec_summary: 'Proportional valve',
     confirmed_part_number: null,
     display_state: 'kuning',
@@ -106,7 +108,7 @@ const valveDetailFixture: AssetComponentDetail = {
   ...componentsFixture[0],
   representative_visual_notice: 'Visualisasi representatif (bukan model CAD internal detail).',
   sensor_evidence: { timestamp: new Date().toISOString(), readings: { PS1: 145.2, FS1: 6.1 }, nominal: { PS1: 160, FS1: 6.5 } },
-  manual_references: [{ citation: 'Katup Proporsional, bagian 4.1', heading: 'Respons lambat', excerpt: 'Periksa kumparan 24VDC.', score: 0.85 }],
+  manual_references: [{ citation: 'Katup Proporsional, bagian 4.1', heading: 'Respons lambat', excerpt: 'Periksa kumparan 24VDC.', score: 0.85, scope: 'general' }],
   maintenance_history: [],
   compatible_parts: [],
   stock_availability: { part_id: 'SP-002', part_number: 'COIL-PR24-55', name: 'Kumparan katup proporsional', location: 'Gudang A-2', physical_stock: 0, reserved_stock: 0, available_stock: 0, min_stock: 1 },
@@ -155,7 +157,7 @@ describe('v2 Auto-Explode 3D & 17-Sensor Inspection', () => {
     // Click 3D component -> opens ComponentDetailPanel
     fireEvent.click(screen.getByRole('button', { name: '3D-PART:comp_valve' }));
     await waitFor(() => expect(detailSpy).toHaveBeenCalledWith('Pump-03:valve', expect.any(AbortSignal)));
-    expect(await screen.findByText(/VLV-PR55-02/)).toBeTruthy();
+    expect((await screen.findAllByText('Belum teridentifikasi')).length).toBeGreaterThan(0);
 
     // Click 3D sensor -> opens SensorDetailPanel with ML mean/std & unit
     fireEvent.click(screen.getByRole('button', { name: '3D-SENSOR:sensor_PS1' }));

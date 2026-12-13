@@ -20,6 +20,7 @@ export default function Inventory({ role }: { role: Role }) {
   const inv = result.data ?? [];
   const tech = technicians.data ?? [];
   const pr = purchases.data ?? [];
+  const matched = inv.filter((item) => [item.name, item.part_number, item.location].join(' ').toLowerCase().includes(search.toLowerCase()));
 
   return (
     <div className="page">
@@ -32,9 +33,9 @@ export default function Inventory({ role }: { role: Role }) {
         <div className="card">
           <div className="card-h"><h3>Stok spare part</h3></div>
           <table><thead><tr><th>Part</th><th>Lokasi</th><th>Stok</th></tr></thead><tbody>
-            {inv.filter((i) => `${i.name} ${i.location}`.toLowerCase().includes(search.toLowerCase())).map((i) => <tr key={i.part_id}><td>{i.name}</td><td className="sub mono">{i.location}</td><td>{typeof i.stock !== 'number' ? '—' : i.stock <= 0 ? <Badge tone="bad">Kosong</Badge> : typeof i.min_stock === 'number' && i.stock <= i.min_stock ? <><span className="num">{groupNumber(i.stock)}</span> <Badge tone="warn">Stok menipis</Badge></> : <span className="num">{groupNumber(i.stock)}</span>}</td></tr>)}
+            {matched.map((i) => <tr key={i.part_id}><td>{i.name}<div className="sub">{i.part_number || 'Nomor part belum teridentifikasi'}</div></td><td className="sub mono">{i.location}</td><td>{typeof i.stock !== 'number' ? '—' : i.stock <= 0 ? <Badge tone="bad">Kosong</Badge> : typeof i.min_stock === 'number' && i.stock <= i.min_stock ? <><span className="num">{groupNumber(i.stock)}</span> <Badge tone="warn">Stok menipis</Badge></> : <span className="num">{groupNumber(i.stock)}</span>}</td></tr>)}
           </tbody></table>
-          {!inv.some((i) => `${i.name} ${i.location}`.toLowerCase().includes(search.toLowerCase())) && <Empty>Tidak ada spare part yang cocok.</Empty>}
+          {!matched.length && <Empty>Tidak ada spare part yang cocok.</Empty>}
         </div>
         <div className="card">
           <div className="card-h"><h3>Teknisi</h3></div>

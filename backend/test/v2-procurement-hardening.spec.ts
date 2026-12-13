@@ -50,15 +50,18 @@ describe('Procurement hardening: separation of duties, reservations, actor resol
   });
 
   it('releases a reservation for its creator only, restoring available stock', async () => {
-    const before = await request(app.getHttpServer()).get('/api/procurement/inventory-check?part=SP-001&qty=1').expect(200);
-    const res = await as('teknisi').post('/api/procurement/reservations').send({ part_id: 'SP-001', qty: 1 }).expect(201);
+    const partId = 'reservation-release-fixture';
+    await db.client.inventory.create({ data: { part_id: partId, part_number: 'PN-RELEASE-FIXTURE', stock: 2 } });
+    const url = `/api/procurement/inventory-check?part=${partId}&qty=1`;
+    const before = await request(app.getHttpServer()).get(url).expect(200);
+    const res = await as('teknisi').post('/api/procurement/reservations').send({ part_id: partId, qty: 1 }).expect(201);
 
     await as('procurement').post(`/api/procurement/reservations/${res.body.id}/release`).send({}).expect(403);
     const released = await as('teknisi').post(`/api/procurement/reservations/${res.body.id}/release`).send({ reason: 'batal dipakai' }).expect(201);
     expect(released.body.status).toBe('released');
     await as('teknisi').post(`/api/procurement/reservations/${res.body.id}/release`).send({}).expect(409);
 
-    const after = await request(app.getHttpServer()).get('/api/procurement/inventory-check?part=SP-001&qty=1').expect(200);
+    const after = await request(app.getHttpServer()).get(url).expect(200);
     expect(after.body.available_stock).toBe(before.body.available_stock);
   });
 

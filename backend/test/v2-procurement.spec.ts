@@ -9,6 +9,10 @@ import { compareProcurementOptions } from '../src/procurement/procurement.math';
 import { RagService } from '../src/rag/rag.service';
 import { configureHttpSecurity } from '../src/security/http-security';
 import { SimService } from '../src/sim/sim.service';
+import { ToolsService } from '../src/tools/tools.service';
+import { mkdtemp, rm, writeFile } from 'node:fs/promises';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
 
 describe('ManualMechanic v2 — Maintenance-to-Procurement Acceptance Suite', () => {
   let app: INestApplication;
@@ -37,14 +41,139 @@ describe('ManualMechanic v2 — Maintenance-to-Procurement Acceptance Suite', ()
     await app?.close();
   });
 
-  it('AC-3 & AC-4: marks stale sensor data as abu-abu (never normal) and unconfirmed ML prediction as unconfirmed', async () => {
-    // Insert a stale reading (> DATA_STALE_SECONDS old) for Pump-04
-    const staleTs = Date.now() / 1000 - (CONFIG.DATA_STALE_SECONDS + 120);
-    await db.client.sensorReading.deleteMany({ where: { pump_id: 'Pump-04' } });
-    await db.client.sensorReading.create({
-      data: { pump_id: 'Pump-04', ts: staleTs, features: { PS1_mean: 160 } },
+  it('keeps diagnosis, manuals, history and parts scoped to two pump instances on one HPU', async () => {
+    const pumpId = 'HPU-two-pumps-fixture';
+    const proof = { evidence_kind: 'installed_unit', evidence_document: 'Register fixture', evidence_revision: '1', evidence_location: 'Bagian 1', evidence_review: 'Diperiksa pada fixture' };
+    const api = request(app.getHttpServer());
+    const supervisor = { 'x-mm-client': 'web', 'x-role': 'supervisor' };
+    await db.client.pump.create({ data: { id: pumpId } });
+    await api.post(`/api/pumps/${pumpId}/identity`).set(supervisor).send({
+      ...proof, manufacturer: 'Fixture', model: 'HPU Uji', configuration_code: 'Dok-A', identity_source: 'Register fixture',
+    }).expect(201);
+    const add = (name: string, position: string, model?: string) => api.post('/api/components').set(supervisor).send({
+      pump_id: pumpId, name, position_code: position, component_key: 'pump',
+      component_role: position, ...(model ? {
+        ...proof, manufacturer: 'Fixture', model, series: 'S1', installed_part_number: 'INST-S1',
+        identity_source: 'Pelat fixture', identity_verified: true,
+      } : {}),
     });
-    status.map['Pump-04'] = {
+    const primary = (await add('Pompa utama', 'main_pump', 'P100').expect(201)).body;
+    const cooling = (await add('Pompa pendingin', 'cooling_pump').expect(201)).body;
+    expect(cooling).toMatchObject({ component_key: 'pump', model: null, installed_part_number: null, identity_status: 'unknown' });
+    expect(cooling.id).not.toBe(primary.id);
+    await add('Bentrok posisi', 'cooling_pump').expect(409);
+    await db.client.assetComponent.update({ where: { id: primary.id }, data: { ml_target: 'pump' } });
+    await db.client.sensorReading.create({ data: { pump_id: pumpId, ts: Date.now() / 1000, features: {} } });
+    status.map[pumpId] = {
+      state: 'waspada', label: 'pump', confidence: 0.8,
+      components: { pump: { level: 1, severity: 0.5, confidence: 0.8, p_degraded: 0.8, probs: { '1': 0.8 } } },
+    };
+
+    for (const instance of [primary, cooling]) {
+      const order = await app.get(ToolsService).create_work_order({
+        pump_id: pumpId, component_id: instance.id, title: 'Pemeriksaan pompa', description: 'Fixture identitas', priority: 'rendah',
+      }, true);
+      if (!('id' in order) || !order.id) throw new Error(`Fixture work order gagal: ${order.error}`);
+      await api.post(`/api/work-orders/${order.id}/complete`).set(supervisor).send({
+        root_cause: instance.name, action: 'Catat hasil inspeksi', verified_for_rag: false,
+      }).expect(201);
+    }
+    const unknownDetail = (await api.get(`/api/components/${cooling.id}`).expect(200)).body;
+    expect(unknownDetail).toMatchObject({ display_state: 'abu-abu', severity: null, model_confidence: null });
+    expect(unknownDetail.maintenance_history.map((row: { root_cause: string }) => row.root_cause)).toEqual(['Pompa pendingin']);
+    const primaryDetail = (await api.get(`/api/components/${primary.id}`).expect(200)).body;
+    expect(primaryDetail).toMatchObject({ display_state: 'kuning', severity: 0.5, pump_configuration_code: 'Dok-A' });
+    expect(primaryDetail.maintenance_history.map((row: { root_cause: string }) => row.root_cause)).toEqual(['Pompa utama']);
+
+    const part = { spare_part_id: 'SP-001', source: 'BOM fixture S1' };
+    await api.post(`/api/components/${primary.id}/compatibilities`).set(supervisor).send(part)
+      .expect(201).expect(({ body }) => expect(body).toMatchObject({ verification_status: 'pending', approved: false }));
+    const confirm = (component_id: string) => api.post('/api/verifications').set(supervisor).send({
+      pump_id: pumpId, component_id, status: 'confirmed_part', findings: 'Hasil inspeksi', confirmed_spare_part_id: part.spare_part_id,
+    });
+    await confirm(primary.id).expect(400);
+    await api.post(`/api/components/${primary.id}/compatibilities`).set(supervisor)
+      .send({ ...part, decision: 'verified', review_note: 'Cocok pada instance utama fixture' })
+      .expect(201).expect(({ body }) => expect(body).toMatchObject({ approved: true, reviewed_by: 'local-supervisor' }));
+    await confirm(primary.id).expect(201);
+    await confirm(cooling.id).expect(400);
+    await api.post('/api/procurement/reservations').set(supervisor)
+      .send({ part_id: part.spare_part_id, component_id: cooling.id, qty: 1 }).expect(400);
+    await api.get(`/api/procurement/catalog?spare_part_id=SP-001&component_id=${cooling.id}`)
+      .expect(200).expect(({ body }) => expect(body).toMatchObject({ verified_compatibility: false, offers: [] }));
+
+    const directory = await mkdtemp(join(tmpdir(), 'mm-manual-'));
+    const previous = CONFIG.KNOWLEDGE_DIR;
+    try {
+      CONFIG.KNOWLEDGE_DIR = directory;
+      for (const series of ['S1', 'S2']) {
+        const file = join(directory, series);
+        await writeFile(`${file}.md`, `# Manual fixture ${series}\n\n## 4.1 Pemeriksaan\nPompa uji pompa pompa pompa.`);
+        await writeFile(`${file}.json`, JSON.stringify({
+          scope: 'specific', manufacturer: 'Fixture', revision: series, document_number: 'DOC-100',
+          url: 'https://example.com/manual', locations: { '4.1 Pemeriksaan': { pdf_page: 8, printed_page: '6' } },
+          applicability: [{ component_id: primary.id, model: 'P100', series, source: 'Register fixture', reviewed_by: 'supervisor fixture' }],
+        }));
+      }
+      await writeFile(join(directory, 'umum.md'), '# Panduan fixture umum\n\n## Pemeriksaan\nPompa uji.');
+      await writeFile(join(directory, 'umum.json'), '{"scope":"general"}');
+      await rag.build();
+      const tools = app.get(ToolsService);
+      const results = (await tools.search_manual({ pump_id: pumpId, component_id: primary.id, query: 'pompa uji' })).results ?? [];
+      expect(results).toHaveLength(2);
+      expect(results).toContainEqual(expect.objectContaining({
+        scope: 'specific', document: expect.objectContaining({ revision: 'S1' }),
+        location: expect.objectContaining({ pdf_page: 8, printed_page: '6' }),
+      }));
+      expect(results.some((hit) => hit.document?.revision === 'S2')).toBe(false);
+      const unknown = await tools.search_manual({ pump_id: pumpId, component_id: cooling.id, query: 'pompa uji' });
+      expect(unknown.results?.map((hit) => hit.scope)).toEqual(['general']);
+    } finally {
+      CONFIG.KNOWLEDGE_DIR = previous;
+      await rag.build();
+      await rm(directory, { recursive: true, force: true });
+    }
+    await api.post(`/api/components/${primary.id}/identity`).set(supervisor)
+      .send({ ...proof, manufacturer: 'Fixture', model: 'P100', series: 'S2', installed_part_number: 'INST-S1', identity_source: 'Pelat terbaca ulang', identity_verified: true })
+      .expect(201);
+    await confirm(primary.id).expect(400);
+  });
+
+  it('records public evidence on simulators without assigning real installed identity', async () => {
+    const api = request(app.getHttpServer());
+    const headers = { 'x-mm-client': 'web', 'x-role': 'supervisor' };
+    const publicEvidence = {
+      evidence_kind: 'public_product', evidence_document: 'Dokumen uji', evidence_revision: 'A',
+      evidence_url: 'https://example.com/manual', evidence_location: 'Halaman 2', evidence_review: 'Referensi produk',
+    };
+    await api.post('/api/pumps/Pump-06/identity').set(headers).send({ identity_source: 'uji', ...publicEvidence })
+      .expect(201).expect(({ body }) => expect(body).toMatchObject({ is_demo: true, model: 'HPU-37', manufacturer: null }));
+    const input = { pump_id: 'Pump-06', name: 'Pompa fixture', position_code: 'test-cooling', component_key: 'pump', component_role: 'cooling_pump' };
+    await api.post('/api/components').set(headers).send({ ...input, ...publicEvidence, model: 'Tidak sesuai' }).expect(400);
+    const { body } = await api.post('/api/components').set(headers).send({ ...input, ...publicEvidence }).expect(201);
+    await api.get(`/api/components/${body.id}`).expect(200).expect(({ body: detail }) => {
+      expect(detail).toMatchObject({
+        identity_status: 'simulated', model: null, installed_part_number: null, compatible_parts: [],
+        public_evidence: { kind: 'public_product', revision: 'A', location: 'Halaman 2' },
+      });
+      expect(detail.manual_references.every((ref: { scope: string }) => ref.scope === 'general')).toBe(true);
+    });
+  });
+
+  it('AC-3 & AC-4: marks stale sensor data as abu-abu (never normal) and unconfirmed ML prediction as unconfirmed', async () => {
+    const pumpId = 'HPU-status-fixture';
+    await db.client.pump.create({ data: { id: pumpId } });
+    await db.client.assetComponent.createMany({
+      data: ['pump', 'valve'].map((type) => ({
+        id: `${pumpId}:${type}`, pump_id: pumpId, component_key: type, component_role: type,
+        ml_target: type, position_code: type, name: type,
+      })),
+    });
+    const staleTs = Date.now() / 1000 - (CONFIG.DATA_STALE_SECONDS + 120);
+    await db.client.sensorReading.create({
+      data: { pump_id: pumpId, ts: staleTs, features: { PS1_mean: 160 } },
+    });
+    status.map[pumpId] = {
       state: 'normal',
       label: 'normal',
       confidence: 0.99,
@@ -57,18 +186,18 @@ describe('ManualMechanic v2 — Maintenance-to-Procurement Acceptance Suite', ()
     };
 
     const staleRes = await request(app.getHttpServer())
-      .get('/api/components/Pump-04:pump')
+      .get(`/api/components/${pumpId}:pump`)
       .expect(200);
     expect(staleRes.body.data_quality).toBe('stale');
     expect(staleRes.body.display_state).toBe('abu-abu');
     expect(staleRes.body.display_state).not.toBe('hijau');
 
-    // Fresh reading with unconfirmed ML moderate degradation on Pump-03:valve
+    // Fresh reading with unconfirmed ML moderate degradation on the fixture valve
     const freshTs = Date.now() / 1000 - 5;
     await db.client.sensorReading.create({
-      data: { pump_id: 'Pump-03', ts: freshTs, features: { PS1_mean: 145 } },
+      data: { pump_id: pumpId, ts: freshTs, features: { PS1_mean: 145 } },
     });
-    status.map['Pump-03'] = {
+    status.map[pumpId] = {
       state: 'waspada',
       label: 'valve',
       confidence: 0.78,
@@ -81,7 +210,7 @@ describe('ManualMechanic v2 — Maintenance-to-Procurement Acceptance Suite', ()
     };
 
     const unconfirmedRes = await request(app.getHttpServer())
-      .get('/api/components/Pump-03:valve')
+      .get(`/api/components/${pumpId}:valve`)
       .expect(200);
     expect(unconfirmedRes.body.data_quality).toBe('fresh');
     expect(unconfirmedRes.body.display_state).toBe('kuning');
@@ -452,10 +581,12 @@ describe('ManualMechanic v2 — Maintenance-to-Procurement Acceptance Suite', ()
   it('AC-16: unverified resolution notes stay out of RAG until explicitly verified', async () => {
     const token = `kavitasiunik${Date.now()}`;
     const woId = `WO-RAG-${Date.now()}`;
+    const pumpId = 'HPU-RAG-fixture';
+    await db.client.pump.create({ data: { id: pumpId } });
     await db.client.workOrder.create({
       data: {
         id: woId,
-        pump_id: 'Pump-03',
+        pump_id: pumpId,
         title: 'Uji catatan RAG',
         description: 'Pemeriksaan pasca perbaikan',
         priority: 'sedang',

@@ -3,8 +3,29 @@ import { fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { describe, expect, it, vi } from 'vitest';
 import { api } from '../src/api';
 import Procurement from '../src/components/Procurement';
+import AssetIdentityForm from '../src/components/AssetIdentityForm';
 import { queryClient } from '../src/queryClient';
 import type { Overview } from '../src/types';
+
+it('submits public configuration evidence with a new simulator component and omits real identity fields', async () => {
+  const saved = vi.spyOn(api, 'saveComponentIdentity').mockResolvedValue({ id: 'cooling-fixture' } as Awaited<ReturnType<typeof api.saveComponentIdentity>>);
+  const onSaved = vi.fn().mockResolvedValue(undefined);
+  render(<AssetIdentityForm pumpId="Pump-03" simulator onSaved={onSaved} />);
+  fireEvent.change(screen.getByLabelText('Data yang dikelola'), { target: { value: 'new' } });
+  for (const [label, value] of Object.entries({
+    'Nama komponen': 'Pompa pendingin', 'Kode posisi': 'cooling-1', Jenis: 'pump', Peran: 'cooling_pump',
+    'Jenis bukti': 'public_product', Dokumen: 'Catatan produk', Revisi: 'A',
+    URL: 'https://example.com/manual', 'Halaman atau bagian': '2', 'Catatan peninjauan': 'Konteks publik',
+  })) fireEvent.change(screen.getByLabelText(label, { exact: true }), { target: { value } });
+  fireEvent.click(screen.getByRole('button', { name: 'Simpan identitas' }));
+  await waitFor(() => expect(onSaved).toHaveBeenCalledWith('cooling-fixture'));
+  expect(saved).toHaveBeenCalledWith(null, {
+    pump_id: 'Pump-03', name: 'Pompa pendingin', position_code: 'cooling-1', component_key: 'pump',
+    component_role: 'cooling_pump', evidence_kind: 'public_product', evidence_document: 'Catatan produk',
+    evidence_revision: 'A', evidence_url: 'https://example.com/manual', evidence_location: '2', evidence_review: 'Konteks publik',
+  });
+  saved.mockRestore();
+});
 
 const ov: Overview = {
   pumps: [
@@ -34,7 +55,9 @@ describe('v2 Procurement Workbench UI (AC-5, AC-6, AC-7, AC-8)', () => {
     vi.spyOn(api, 'components').mockResolvedValue([
       {
         id: 'Pump-03:pump', pump_id: 'Pump-03', pump_name: 'HPU', pump_model: 'HPU-55', pump_location: 'Area B',
-        component_key: 'pump', name: 'Pompa Hidrolik Utama', installed_part_number: 'PMP-AX55-01',
+        component_key: 'pump', position_code: 'pump', component_role: 'main_pump', ml_target: 'pump',
+      pump_manufacturer: null, pump_configuration_code: null, pump_identity_source: 'Simulasi', is_demo: true,
+      manufacturer: null, model: null, series: null, identity_source: 'Simulasi', identity_status: 'simulated', name: 'Pompa Hidrolik Utama', installed_part_number: null,
         spec_summary: null, confirmed_part_number: null, display_state: 'kuning', status_icon: '▲',
         status_text: 'Indikasi gangguan', status_source: 'model', fault_type: 'Kebocoran', severity: 0.5,
         severity_label: 'Waspada', model_confidence: 0.8, confidence_disclaimer: 'Bukan % kerusakan',
@@ -43,7 +66,9 @@ describe('v2 Procurement Workbench UI (AC-5, AC-6, AC-7, AC-8)', () => {
     ]);
     vi.spyOn(api, 'componentDetail').mockResolvedValue({
       id: 'Pump-03:pump', pump_id: 'Pump-03', pump_name: 'HPU', pump_model: 'HPU-55', pump_location: 'Area B',
-      component_key: 'pump', name: 'Pompa Hidrolik Utama', installed_part_number: 'PMP-AX55-01',
+      component_key: 'pump', position_code: 'pump', component_role: 'main_pump', ml_target: 'pump',
+      pump_manufacturer: null, pump_configuration_code: null, pump_identity_source: 'Simulasi', is_demo: true,
+      manufacturer: null, model: null, series: null, identity_source: 'Simulasi', identity_status: 'simulated', name: 'Pompa Hidrolik Utama', installed_part_number: null,
       spec_summary: null, confirmed_part_number: null, display_state: 'kuning', status_icon: '▲',
       status_text: 'Indikasi gangguan', status_source: 'model', fault_type: 'Kebocoran', severity: 0.5,
       severity_label: 'Waspada', model_confidence: 0.8, confidence_disclaimer: 'Bukan % kerusakan',
@@ -51,8 +76,8 @@ describe('v2 Procurement Workbench UI (AC-5, AC-6, AC-7, AC-8)', () => {
       representative_visual_notice: 'Visualisasi representatif',
       sensor_evidence: null, manual_references: [], maintenance_history: [],
       compatible_parts: [
-        { id: 'C1', spare_part_id: 'SP-001', part_number: 'SK-AX55-VTON', part_name: 'Seal kit pompa', verification_status: 'verified', approved: true, source: 'BOM', spec: {} },
-        { id: 'C2', spare_part_id: 'SP-006', part_number: 'FLT-HYD-10M', part_name: 'Filter oli', verification_status: 'unverified', approved: false, source: 'Unverified', spec: {} },
+        { id: 'C1', spare_part_id: 'SP-001', part_number: 'SK-AX55-VTON', part_name: 'Seal kit pompa', verification_status: 'simulated', approved: false, eligible: true, source: 'Demo', reviewed_at: null, reviewed_by: null, review_note: null, spec: {} },
+        { id: 'C2', spare_part_id: 'SP-006', part_number: 'FLT-HYD-10M', part_name: 'Filter oli', verification_status: 'unverified', approved: false, eligible: false, source: 'Unverified', reviewed_at: null, reviewed_by: null, review_note: null, spec: {} },
       ],
       stock_availability: { part_id: 'SP-001', part_number: 'SK-AX55-VTON', name: 'Seal kit pompa', location: 'Gudang A-1', physical_stock: 2, reserved_stock: 0, available_stock: 2, min_stock: 1 },
       latest_verification: null, allowed_actions: [],
@@ -99,7 +124,7 @@ describe('v2 Procurement Workbench UI (AC-5, AC-6, AC-7, AC-8)', () => {
     // AC-6: Stock-sufficient button reserves warehouse stock without PO
     const reserveBtn = await screen.findByRole('button', { name: /Reservasi Stok Gudang \(Tanpa PO\)/i });
     fireEvent.click(reserveBtn);
-    await waitFor(() => expect(reserveSpy).toHaveBeenCalledWith({ part_id: 'SP-001', qty: 1 }));
+    await waitFor(() => expect(reserveSpy).toHaveBeenCalledWith({ part_id: 'SP-001', component_id: 'Pump-03:pump', qty: 1 }));
 
     const compare = vi.spyOn(api, 'compareProcurement').mockRejectedValue(new Error('Comparison fixture stopped'));
     const rate = screen.getByLabelText(/Tarif Downtime/);

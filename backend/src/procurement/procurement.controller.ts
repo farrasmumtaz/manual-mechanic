@@ -1,4 +1,4 @@
-import { Body, Controller, Get, Param, Post, Query, Req, Res, SetMetadata } from '@nestjs/common';
+import { Body, Controller, ForbiddenException, Get, Param, Post, Query, Req, Res, SetMetadata } from '@nestjs/common';
 import type { Request, Response } from 'express';
 import { AuthService } from '../auth/auth.service';
 import { AuditService } from './audit.service';
@@ -6,12 +6,16 @@ import { ComponentsService } from './components.service';
 import { DemoSessionService } from './demo-session.service';
 import {
   CompareProcurementDto,
+  ComponentIdentityDto,
+  CreateComponentDto,
   CreateVerificationDto,
   DecidePurchaseOrderDto,
   DispatchPurchaseOrderDto,
   DraftPurchaseOrderDto,
   GoodsReceiptDto,
+  HpuIdentityDto,
   ReserveStockDto,
+  RecordCompatibilityDto,
   UpdatePurchaseOrderDraftDto,
 } from './procurement.dto';
 import { ProcurementService } from './procurement.service';
@@ -61,6 +65,39 @@ export class ProcurementController {
     return this.components.getComponentDetail(id, actor.role, actor.demoSessionId);
   }
 
+  @Post('components')
+  @SetMetadata('roles', ['supervisor'])
+  async createComponent(@Req() req: Request, @Body() dto: CreateComponentDto) {
+    return this.components.createComponent(dto, await this.requireAssetEditor(req));
+  }
+
+  @Post('components/:id/identity')
+  @SetMetadata('roles', ['supervisor'])
+  async updateComponentIdentity(@Req() req: Request, @Param('id') id: string, @Body() dto: ComponentIdentityDto) {
+    return this.components.updateIdentity(id, dto, await this.requireAssetEditor(req));
+  }
+
+  @Post('pumps/:id/identity')
+  @SetMetadata('roles', ['supervisor'])
+  async updateHpuIdentity(@Req() req: Request, @Param('id') id: string, @Body() dto: HpuIdentityDto) {
+    return this.components.updateHpuIdentity(id, dto, await this.requireAssetEditor(req));
+  }
+
+  @Post('components/:id/compatibilities')
+  @SetMetadata('roles', ['supervisor'])
+  async recordCompatibility(@Req() req: Request, @Param('id') id: string, @Body() dto: RecordCompatibilityDto) {
+    const actor = await this.requireAssetEditor(req);
+    return this.procurement.recordCompatibility(id, dto, actor);
+  }
+
+  private async requireAssetEditor(req: Request) {
+    const actor = await this.actorFrom(req);
+    if (actor.demoSessionId || !['owner', 'supervisor'].includes(actor.role)) {
+      throw new ForbiddenException('Perubahan data aset memerlukan akun supervisor atau owner.');
+    }
+    return actor;
+  }
+
   // ------------------------------------------------------------------ Technical Verifications
   @Get('verifications')
   async listVerifications(
@@ -102,8 +139,9 @@ export class ProcurementController {
     @Query('spare_part_id') sparePartId: string,
     @Query('qty') qty = '1',
     @Query('include_expired') includeExpired = 'false',
+    @Query('component_id') componentId?: string,
   ) {
-    return this.procurement.searchSupplierCatalog(sparePartId, Number(qty) || 1, includeExpired === 'true');
+    return this.procurement.searchSupplierCatalog(sparePartId, Number(qty) || 1, includeExpired === 'true', componentId);
   }
 
   @Post('procurement/compare')

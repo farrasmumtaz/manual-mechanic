@@ -6,15 +6,18 @@ import {
   Logger,
   NotFoundException,
 } from '@nestjs/common';
+import { randomUUID } from 'node:crypto';
 import { CONFIG } from '../config';
 import { DbService } from '../db/db.service';
 import { RagService } from '../rag/rag.service';
 import { AuditService } from './audit.service';
+import { eligibleCompatibility } from './component-compatibility';
 import { PdfBuilderService } from './pdf.builder';
 import type {
   CompareProcurementDto,
   DraftPurchaseOrderDto,
   GoodsReceiptDto,
+  RecordCompatibilityDto,
   ReserveStockDto,
   UpdatePurchaseOrderDraftDto,
 } from './procurement.dto';
@@ -94,6 +97,7 @@ export class ProcurementService {
       found: true,
       part_id: part.part_id,
       part_number: part.part_number,
+      part_number_identified: !!part.part_number?.trim(),
       name: part.name,
       location: part.location,
       min_stock: part.min_stock ?? 0,
@@ -154,17 +158,34 @@ export class ProcurementService {
       await this.db.q('SELECT part_id FROM inventory WHERE part_id=$1 FOR UPDATE', [dto.part_id]);
       const check = await this.checkInventory(dto.part_id, dto.qty, actor.demoSessionId);
       if (!check.found) throw new NotFoundException(`Part ${dto.part_id} tidak ditemukan.`);
+      if (check.part_id !== dto.part_id || !check.part_number?.trim()) {
+        throw new BadRequestException('Nomor part inventaris belum teridentifikasi.');
+      }
       if (!check.sufficient) {
         throw new ConflictException(
           `Stok tersedia (${check.available_stock}) tidak mencukupi kebutuhan (${dto.qty}). Lanjutkan ke perbandingan supplier.`,
         );
       }
 
-      if (dto.case_id) {
-        const kase = await this.db.client.maintenanceCase.findUnique({ where: { id: dto.case_id } });
-        if (!kase || kase.demo_session_id !== actor.demoSessionId) {
-          throw new ForbiddenException('Kasus tidak berada dalam sesi aktif.');
+      const order = dto.work_order_id ? await this.db.client.workOrder.findUnique({ where: { id: dto.work_order_id } }) : null;
+      const kase = dto.case_id ? await this.db.client.maintenanceCase.findUnique({ where: { id: dto.case_id } }) : null;
+      if ((dto.work_order_id && (!order || order.demo_session_id !== actor.demoSessionId))
+        || (dto.case_id && (!kase || kase.demo_session_id !== actor.demoSessionId))) {
+        throw new ForbiddenException('Kasus atau work order tidak berada dalam sesi aktif.');
+      }
+      const instanceIds = [dto.component_id, order?.component_id, kase?.component_id].filter(Boolean);
+      if (new Set(instanceIds).size > 1) throw new BadRequestException('Reservasi merujuk ke instance yang berbeda.');
+      const componentId = dto.component_id ?? order?.component_id ?? kase?.component_id;
+      if (componentId) {
+        const component = await this.db.client.assetComponent.findUnique({ where: { id: componentId }, include: { pump: true } });
+        const compatible = component && await this.db.client.componentPartCompatibility.findFirst({
+          where: { ...eligibleCompatibility(component), spare_part_id: dto.part_id, part_number: check.part_number },
+        });
+        if (!component || !compatible || (order && order.pump_id !== component.pump_id) || (kase && kase.pump_id !== component.pump_id)) {
+          throw new BadRequestException('Part belum disetujui untuk instance yang akan memakai stok.');
         }
+      } else if (order || kase) {
+        throw new BadRequestException('Reservasi untuk kasus atau work order memerlukan instance komponen.');
       }
 
       const id = await this.db.nextId('RES', 'inventory_reservations');
@@ -174,6 +195,7 @@ export class ProcurementService {
           part_id: dto.part_id,
           case_id: dto.case_id ?? null,
           work_order_id: dto.work_order_id ?? null,
+          component_id: componentId ?? null,
           demo_session_id: actor.demoSessionId,
           qty: dto.qty,
           status: 'active',
@@ -188,7 +210,7 @@ export class ProcurementService {
         entityType: 'inventory_reservation',
         entityId: res.id,
         demoSessionId: actor.demoSessionId,
-        changes: { part_id: dto.part_id, qty: dto.qty, case_id: dto.case_id ?? null },
+        changes: { part_id: dto.part_id, qty: dto.qty, case_id: dto.case_id ?? null, component_id: componentId ?? null },
         outcome: 'success',
         reason: 'Stok gudang mencukupi; diselesaikan tanpa pembelian PO.',
       });
@@ -200,6 +222,7 @@ export class ProcurementService {
         status: res.status,
         case_id: res.case_id,
         work_order_id: res.work_order_id,
+        component_id: res.component_id,
         procurement_required: false,
         created_at: res.created_at.toISOString(),
       };
@@ -207,14 +230,62 @@ export class ProcurementService {
   }
 
   // ------------------------------------------------------------------ Catalog & Deterministic Comparison
-  async searchSupplierCatalog(sparePartId: string, requiredQty = 1, includeExpired = false) {
+  async recordCompatibility(componentId: string, dto: RecordCompatibilityDto, actor: ActorContext) {
+    return this.db.transaction(async () => {
+      await this.db.q('SELECT id FROM asset_components WHERE id=$1 FOR UPDATE', [componentId]);
+      const component = await this.db.client.assetComponent.findUnique({ where: { id: componentId }, include: { pump: true } });
+      const part = await this.db.client.inventory.findUnique({ where: { part_id: dto.spare_part_id } });
+      if (!component || !part) throw new NotFoundException('Instance komponen atau part inventaris tidak ditemukan.');
+      if (component.pump.is_demo || actor.demoSessionId || !['owner', 'supervisor'].includes(actor.role)) {
+        throw new ForbiddenException('Peninjauan kompatibilitas berlaku untuk aset operasional oleh supervisor atau owner.');
+      }
+      const decision = dto.decision ?? 'pending';
+      const source = dto.source.trim();
+      const note = dto.review_note?.trim() || null;
+      if (!source || (decision !== 'pending' && !note)) throw new BadRequestException('Sumber bukti dan catatan untuk keputusan peninjauan wajib diisi.');
+      if (!part.part_number?.trim() || (decision === 'verified' && (!component.installed_part_number?.trim() || component.identity_status !== 'verified'))) {
+        throw new BadRequestException('Nomor part belum teridentifikasi atau identitas instance belum diverifikasi.');
+      }
+      const review = {
+        installed_part_number: component.installed_part_number,
+        part_number: part.part_number,
+        source, verification_status: decision, approved: decision === 'verified',
+        reviewed_by: decision === 'pending' ? null : actor.username,
+        reviewed_at: decision === 'pending' ? null : new Date(),
+        review_note: note,
+      };
+      const row = await this.db.client.componentPartCompatibility.upsert({
+        where: { component_id_spare_part_id: { component_id: componentId, spare_part_id: part.part_id } },
+        create: { id: randomUUID(), component_id: componentId, spare_part_id: part.part_id, compatibility_spec: {}, ...review },
+        update: review,
+      });
+      await this.audit.record({
+        actor: actor.username, actorRole: actor.role, action: 'component_compatibility_review',
+        entityType: 'component_part_compatibility', entityId: row.id, outcome: 'success',
+        changes: { component_id: componentId, spare_part_id: part.part_id, decision, source, note },
+      });
+      return row;
+    });
+  }
+
+  async searchSupplierCatalog(sparePartId: string, requiredQty = 1, includeExpired = false, componentId?: string) {
     const part = await this.db.client.inventory.findUnique({ where: { part_id: sparePartId } });
     if (!part) throw new NotFoundException(`Sparepart ${sparePartId} tidak ditemukan.`);
 
-    const verifiedCompat = await this.db.client.componentPartCompatibility.findFirst({
-      where: { spare_part_id: sparePartId, approved: true, verification_status: 'verified' },
-    });
-    if (!verifiedCompat) {
+    const component = componentId ? await this.db.client.assetComponent.findUnique({
+      where: { id: componentId }, include: { pump: true },
+    }) : null;
+    const compatibility = part.part_number?.trim() && (component || !componentId)
+      ? await this.db.client.componentPartCompatibility.findFirst({
+        where: {
+          ...(component ? eligibleCompatibility(component) : {
+            verification_status: 'simulated', component: { identity_status: 'simulated', pump: { is_demo: true } },
+          }),
+          spare_part_id: sparePartId,
+          part_number: part.part_number,
+        },
+      }) : null;
+    if (!compatibility) {
       return {
         spare_part_id: sparePartId,
         part_name: part.name,
@@ -222,7 +293,7 @@ export class ProcurementService {
         catalog_label: 'Katalog Supplier Demo (Simulasi)',
         verified_compatibility: false,
         offers: [],
-        message: 'Part belum memiliki pemetaan kompatibilitas terverifikasi sehingga pencarian penawaran dibatasi.',
+        message: 'Nomor part atau bukti kompatibilitas untuk instance ini belum tersedia. Penawaran ditahan.',
       };
     }
 
@@ -230,7 +301,9 @@ export class ProcurementService {
     const rawOffers = await this.db.client.supplierOffer.findMany({
       where: {
         spare_part_id: sparePartId,
-        supplier: { active: true },
+        part_number: compatibility.part_number,
+        is_demo: compatibility.verification_status === 'simulated',
+        supplier: { active: true, is_demo: compatibility.verification_status === 'simulated' },
         ...(includeExpired ? {} : { valid_until: { gt: nowDate } }),
       },
       include: { supplier: true, sparePart: true },
@@ -264,8 +337,8 @@ export class ProcurementService {
       spare_part_id: sparePartId,
       part_name: part.name,
       part_number: part.part_number,
-      catalog_label: 'Katalog Supplier Demo (Simulasi)',
-      verified_compatibility: true,
+      catalog_label: compatibility.verification_status === 'simulated' ? 'Katalog Supplier Demo (Simulasi)' : 'Katalog Supplier',
+      verified_compatibility: compatibility.verification_status === 'verified',
       required_qty: requiredQty,
       offers,
       message: offers.length ? null : 'Tidak ada supplier kompatibel dengan penawaran aktif untuk part ini.',
@@ -273,7 +346,7 @@ export class ProcurementService {
   }
 
   async compareOptions(dto: CompareProcurementDto) {
-    const catalog = await this.searchSupplierCatalog(dto.spare_part_id, dto.required_qty, dto.include_expired ?? false);
+    const catalog = await this.searchSupplierCatalog(dto.spare_part_id, dto.required_qty, dto.include_expired ?? false, dto.component_id);
     const forComp: OfferForComparison[] = catalog.offers.map((o) => ({
       id: o.id,
       supplier_id: o.supplier_id,
@@ -299,6 +372,8 @@ export class ProcurementService {
       spare_part_id: catalog.spare_part_id,
       part_name: catalog.part_name,
       part_number: catalog.part_number,
+      verified_compatibility: catalog.verified_compatibility,
+      message: catalog.message,
       ...compareProcurementOptions(forComp, dto.required_qty, {
         downtime_cost_per_hour_idr: dto.downtime_cost_per_hour_idr,
         operating_hours_per_day: dto.operating_hours_per_day,
@@ -374,19 +449,28 @@ export class ProcurementService {
         throw new BadRequestException(`Stok supplier (${offer.available_qty}) kurang dari jumlah diminta (${dto.qty}).`);
       }
 
-      // Double-check curated compatibility
-      const pumpModel = verification.component.pump.model || 'HPU-55';
       const compat = await this.db.client.componentPartCompatibility.findFirst({
         where: {
-          pump_model: pumpModel,
-          component_key: verification.component.component_key,
+          ...eligibleCompatibility(verification.component),
           spare_part_id: offer.spare_part_id,
-          approved: true,
-          verification_status: 'verified',
+          part_number: offer.part_number,
         },
       });
-      if (!compat) {
-        throw new BadRequestException('Sparepart tidak memiliki verifikasi kompatibilitas aktif untuk model mesin ini.');
+      if (!compat || offer.part_number !== verification.confirmed_part_number
+        || offer.part_number !== offer.sparePart.part_number || offer.is_demo !== verification.component.pump.is_demo
+        || offer.supplier.is_demo !== offer.is_demo || (actor.demoSessionId && !offer.is_demo)
+        || (compat.reviewed_at && compat.reviewed_at > verification.created_at)) {
+        throw new BadRequestException('Sparepart belum memiliki kompatibilitas aktif untuk instance dan penawaran ini.');
+      }
+      if (dto.case_id && dto.case_id !== verification.case_id) {
+        throw new BadRequestException('Kasus tidak sesuai dengan verifikasi teknis.');
+      }
+      if (dto.work_order_id) {
+        const order = await this.db.client.workOrder.findUnique({ where: { id: dto.work_order_id } });
+        if (!order || order.demo_session_id !== actor.demoSessionId || order.pump_id !== dto.pump_id
+          || (order.component_id ?? (order.case_id === verification.case_id && order.case_id ? verification.component_id : null)) !== dto.component_id) {
+          throw new BadRequestException('Work order tidak merujuk ke instance pada verifikasi teknis.');
+        }
       }
 
       const lineTotal = offer.unit_price_idr * BigInt(dto.qty);
@@ -506,6 +590,10 @@ export class ProcurementService {
       if (offer.spare_part_id !== line.spare_part_id) {
         throw new BadRequestException('Penawaran pengganti harus untuk sparepart terverifikasi yang sama.');
       }
+      if (offer.part_number !== line.part_number || offer.part_number !== offer.sparePart.part_number
+        || offer.is_demo !== po.pump.is_demo || offer.supplier.is_demo !== offer.is_demo) {
+        throw new BadRequestException('Nomor part atau cakupan penawaran tidak sesuai dengan instance PO.');
+      }
       if (offer.valid_until.getTime() <= Date.now()) {
         throw new BadRequestException('Penawaran baru sudah kedaluwarsa.');
       }
@@ -611,6 +699,7 @@ export class ProcurementService {
       if (po.status !== 'DRAFT') {
         throw new ConflictException(`Hanya PO berstatus DRAFT yang dapat diajukan approval (status saat ini: ${po.status}).`);
       }
+      await this.assertOrderCompatibility(po);
       for (const line of po.lines) {
         if (line.offer_valid_until.getTime() <= Date.now()) {
           throw new BadRequestException(`Penawaran pada baris ${line.part_number} sudah kedaluwarsa. Perbarui draf terlebih dahulu.`);
@@ -671,6 +760,7 @@ export class ProcurementService {
         if (!po.verification || po.verification.status !== 'confirmed_part') {
           throw new BadRequestException('Verifikasi teknis sparepart tidak valid.');
         }
+        await this.assertOrderCompatibility(po);
         for (const line of po.lines) {
           if (line.offer_valid_until.getTime() <= Date.now()) {
             throw new BadRequestException(`Penawaran pada baris ${line.part_number} sudah kedaluwarsa; PO tidak dapat disetujui.`);
@@ -811,6 +901,7 @@ export class ProcurementService {
       if (po.approved_version !== po.version || po.approved_snapshot_hash !== po.snapshot_hash) {
         throw new ConflictException('Draf PO telah berubah setelah disetujui. Diperlukan approval ulang.');
       }
+      await this.assertOrderCompatibility(po);
 
       for (const line of po.lines) {
         if (line.offer_valid_until.getTime() <= Date.now()) {
@@ -1186,7 +1277,7 @@ export class ProcurementService {
 
   // ------------------------------------------------------------------ Verified RAG Ingestion
   async verifyCaseHistoryForRag(historyId: string, actor: ActorContext) {
-    const row = await this.db.client.caseHistory.findUnique({ where: { id: historyId } });
+    const row = await this.db.client.caseHistory.findUnique({ where: { id: historyId }, include: { pump: true } });
     if (!row || row.demo_session_id !== actor.demoSessionId) {
       throw new NotFoundException(`Catatan penyelesaian ${historyId} tidak ditemukan.`);
     }
@@ -1208,7 +1299,8 @@ export class ProcurementService {
       outcome: 'success',
       reason: 'Catatan penyelesaian diverifikasi untuk basis pengetahuan RAG (bukan retraining model ML).',
     });
-    if (!actor.demoSessionId) {
+    const indexed = !actor.demoSessionId && !row.pump?.is_demo;
+    if (indexed) {
       await this.rag.build();
     }
     return {
@@ -1216,11 +1308,28 @@ export class ProcurementService {
       verified: updated.verified,
       verified_by: updated.verified_by,
       verified_at: updated.verified_at?.toISOString() ?? null,
-      note: 'Catatan diverifikasi dan ditambahkan ke pencarian RAG. Ini tidak melatih ulang model ML.',
+      note: indexed ? 'Catatan diverifikasi dan ditambahkan ke pencarian RAG.' : 'Catatan diverifikasi untuk riwayat simulasi.',
     };
   }
 
   // ------------------------------------------------------------------ Helpers
+  private async assertOrderCompatibility(po: {
+    component_id: string | null;
+    lines: { spare_part_id: string; part_number: string }[];
+  }) {
+    const component = po.component_id && await this.db.client.assetComponent.findUnique({
+      where: { id: po.component_id }, include: { pump: true },
+    });
+    if (!component) throw new BadRequestException('PO belum terhubung ke instance komponen.');
+    const compatible = await this.db.client.componentPartCompatibility.findMany({
+      where: eligibleCompatibility(component), include: { sparePart: true },
+    });
+    if (po.lines.some((line) => !compatible.some((part) => part.spare_part_id === line.spare_part_id
+      && part.part_number === line.part_number && part.sparePart.part_number === line.part_number))) {
+      throw new BadRequestException('Kompatibilitas salah satu part PO belum disetujui untuk instance ini.');
+    }
+  }
+
   private readonly poInclude = {
     pump: true,
     supplier: true,

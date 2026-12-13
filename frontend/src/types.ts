@@ -13,6 +13,7 @@ export interface PumpStatus {
   suspect?: string[]; components?: Record<string, Comp>; is_anomaly?: boolean; anomaly_score?: number; threshold?: number; error?: string;
 }
 export interface Pump {
+  is_demo?: boolean;
   id: string; name: string; location: string; model: string; criticality: string;
   status: PumpStatus; open_work_orders: number; open_case: string | null;
 }
@@ -64,7 +65,7 @@ export interface ActionSummary {
   orders: { id: string; status: string | null; technician: string | null; scheduled_at: string | null; purchases: { id: string; part_name: string | null; qty: number | null; status: string | null }[] }[];
 }
 export interface ChatMsg { from: 'user' | 'agent'; text: string; case?: Case | null; caseId?: string; image?: ChatImage; imageName?: string; actionSummary?: ActionSummary | null; actionSummaryError?: string }
-export interface InventoryItem { part_id: string; name: string; stock: number; location: string; min_stock: number }
+export interface InventoryItem { part_id: string; name: string; stock: number; location: string; min_stock: number; part_number?: string | null }
 export interface Technician { id: string; name: string; skill: string; level: string; available: boolean }
 export interface TeamAccount { username: string; name: string | null; role: Role; active: boolean }
 export interface TeamData { technicians: (Technician & { user: TeamAccount | null })[]; accounts: TeamAccount[]; supervisors: TeamAccount[] }
@@ -88,17 +89,33 @@ export interface AssetComponentSummary {
   id: string;
   pump_id: string;
   pump_name: string | null;
-  pump_model: string;
+  pump_model: string | null;
+  pump_manufacturer: string | null;
+  pump_configuration_code: string | null;
+  pump_identity_source: string | null;
+  is_demo: boolean;
   pump_location: string | null;
-  component_key: 'pump' | 'valve' | 'cooler' | 'accumulator';
+  component_key: string;
+  position_code: string;
+  component_role: string;
+  ml_target: string | null;
+  manufacturer: string | null;
+  model: string | null;
+  series: string | null;
+  identity_source: string | null;
+  identity_evidence?: IdentityEvidence | null;
+  pump_identity_evidence?: IdentityEvidence | null;
+  public_evidence?: IdentityEvidence | null;
+  pump_public_evidence?: IdentityEvidence | null;
+  identity_status: 'unknown' | 'pending' | 'verified' | 'simulated';
   name: string;
-  installed_part_number: string;
+  installed_part_number: string | null;
   spec_summary: string | null;
   confirmed_part_number: string | null;
   display_state: ComponentDisplayState;
   status_icon: string;
   status_text: string;
-  status_source: 'model' | 'rule' | 'technician';
+  status_source: 'model' | 'rule' | 'technician' | 'unknown';
   fault_type: string;
   severity: number | null;
   severity_label: string;
@@ -110,14 +127,28 @@ export interface AssetComponentSummary {
   last_checked_at: string | null;
 }
 
+export interface IdentityEvidence {
+  kind: 'public_product' | 'installed_unit';
+  document: string;
+  revision: string | null;
+  url: string | null;
+  location: string;
+  review: string;
+  reviewer: string;
+}
+
 export interface CompatiblePart {
   id: string;
   spare_part_id: string;
   part_number: string;
   part_name: string | null;
-  verification_status: 'verified' | 'provisional' | 'unverified';
+  verification_status: 'pending' | 'verified' | 'rejected' | 'simulated' | 'provisional' | 'unverified';
+  eligible: boolean;
   approved: boolean;
   source: string;
+  reviewed_by: string | null;
+  reviewed_at: string | null;
+  review_note: string | null;
   spec: Record<string, unknown>;
 }
 
@@ -143,7 +174,12 @@ export interface TechnicalVerification {
 export interface AssetComponentDetail extends AssetComponentSummary {
   representative_visual_notice: string;
   sensor_evidence: { timestamp: string; readings: Record<string, number>; nominal: Record<string, number> } | null;
-  manual_references: { citation: string; heading: string; excerpt: string; score: number }[];
+  manual_references: {
+    citation: string; heading: string; excerpt: string; score: number;
+    scope: 'general' | 'specific';
+    document?: { manufacturer?: string; document_number?: string; revision?: string; url?: string };
+    location?: { section?: string; pdf_page?: number; printed_page?: string };
+  }[];
   maintenance_history: { id: string; ts: string | null; fault: string | null; root_cause: string | null; action: string | null; part_used: string | null; verified: boolean }[];
   compatible_parts: CompatiblePart[];
   stock_availability: {

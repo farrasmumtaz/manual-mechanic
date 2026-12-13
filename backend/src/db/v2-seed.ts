@@ -1,6 +1,6 @@
 import type { DbService } from './db.service';
 
-const PART_METADATA: Record<string, { part_number: string; unit: string; spec_summary: string }> = {
+export const DEMO_PART_METADATA: Record<string, { part_number: string; unit: string; spec_summary: string }> = {
   'SP-001': { part_number: 'SK-AX55-VTON', unit: 'set', spec_summary: 'Viton shaft & piston seal kit, 250 bar, max 120°C' },
   'SP-002': { part_number: 'COIL-PR24-55', unit: 'pcs', spec_summary: 'Kumparan katup proporsional 24VDC, 1.2A, IP65, DIN 43650' },
   'SP-003': { part_number: 'ELM-OC55-AL', unit: 'pcs', spec_summary: 'Core pendingin oli plate-fin aluminium, 60 L/min, 16 bar' },
@@ -10,11 +10,11 @@ const PART_METADATA: Record<string, { part_number: string; unit: string; spec_su
   'SP-007': { part_number: 'SNS-VS1-01', unit: 'pcs', spec_summary: 'Sensor getaran piezoelektrik 4-20mA, 0-25 mm/s' },
 };
 
-export const COMPONENT_META: Record<string, { name: string; partPrefix: string; spec: string }> = {
-  pump: { name: 'Pompa Hidrolik Utama', partPrefix: 'PMP-AX', spec: 'Axial piston variable displacement pump, 210 bar' },
-  valve: { name: 'Katup Proporsional 4/3', partPrefix: 'VLV-PR', spec: 'Proportional directional control valve 24VDC' },
-  cooler: { name: 'Pendingin Oli Hidrolik', partPrefix: 'CLR-OC', spec: 'Air/water oil cooler core, target < 55°C' },
-  accumulator: { name: 'Akumulator Hidrolik', partPrefix: 'ACC-BL', spec: 'Bladder hydraulic accumulator, N2 pre-charge 110 bar' },
+export const COMPONENT_META: Record<string, { name: string; role: string; spec: string }> = {
+  pump: { name: 'Pompa Hidrolik Utama', role: 'main_pump', spec: 'Axial piston variable displacement pump, 210 bar' },
+  valve: { name: 'Katup Proporsional 4/3', role: 'control_valve', spec: 'Proportional directional control valve 24VDC' },
+  cooler: { name: 'Pendingin Oli Hidrolik', role: 'oil_cooler', spec: 'Air/water oil cooler core, target < 55°C' },
+  accumulator: { name: 'Akumulator Hidrolik', role: 'pressure_accumulator', spec: 'Bladder hydraulic accumulator, N2 pre-charge 110 bar' },
 };
 
 const COMP_PART_MAP: Record<string, string> = {
@@ -24,94 +24,55 @@ const COMP_PART_MAP: Record<string, string> = {
   accumulator: 'SP-004',
 };
 
-/** Idempotent v2 catalog seed: enriches inventory part numbers, asset components, compatibility matrix, and 3 demo suppliers/offers. */
+/** Idempotent seed for components, compatibility and offers in the demo catalog. */
 export async function seedV2Catalog(db: DbService): Promise<void> {
-  // 1. Enrich inventory part numbers & specs (non-destructive)
-  for (const [partId, meta] of Object.entries(PART_METADATA)) {
-    await db.x(
-      `UPDATE inventory SET part_number = COALESCE(part_number, $2), unit = COALESCE(NULLIF(unit, ''), $3), spec_summary = COALESCE(spec_summary, $4) WHERE part_id = $1`,
-      [partId, meta.part_number, meta.unit, meta.spec_summary],
-    );
-  }
-
-  // 2. Ensure 4 stable AssetComponent rows for every existing pump
-  const pumps = await db.q<{ id: string; model: string | null }>('SELECT id, model FROM pumps ORDER BY id');
-  const models = new Set<string>(['HPU-75', 'HPU-55', 'HPU-37']);
+  const pumps = await db.client.pump.findMany({ where: { is_demo: true } });
+  if (!pumps.length) return;
+  const inventory = await db.client.inventory.findMany({
+    where: { part_id: { in: Object.keys(DEMO_PART_METADATA) } },
+    select: { part_id: true, part_number: true },
+  });
+  const existingInv = new Set(inventory.filter((part) =>
+    part.part_number === DEMO_PART_METADATA[part.part_id].part_number).map((part) => part.part_id));
   for (const pump of pumps) {
-    const model = pump.model || 'HPU-55';
-    models.add(model);
-    const modelNum = model.replace(/[^0-9]/g, '') || '55';
-    for (const key of ['pump', 'valve', 'cooler', 'accumulator'] as const) {
-      const meta = COMPONENT_META[key];
+    for (const [key, meta] of Object.entries(COMPONENT_META)) {
       const compId = `${pump.id}:${key}`;
-      const installedPartNo = `${meta.partPrefix}${modelNum}-${key === 'pump' ? '01' : key === 'valve' ? '02' : key === 'cooler' ? '03' : '04'}`;
-      await db.client.assetComponent.upsert({
+      const component = await db.client.assetComponent.upsert({
         where: { id: compId },
         create: {
           id: compId,
           pump_id: pump.id,
           component_key: key,
+          position_code: key,
+          component_role: meta.role,
+          ml_target: key,
           name: meta.name,
-          installed_part_number: installedPartNo,
-          spec_summary: `${meta.spec} (${model})`,
+          spec_summary: meta.spec,
+          identity_source: 'Simulator ManualMechanic',
+          identity_status: 'simulated',
           status_source: 'model',
         },
         update: {},
       });
-    }
-  }
 
-  // 3. Curated ComponentPartCompatibility matrix (verified mappings + 1 unverified provisional mapping for testing)
-  const existingInv = new Set((await db.q<{ part_id: string }>('SELECT part_id FROM inventory')).map((r) => r.part_id));
-  for (const model of models) {
-    const modelNum = model.replace(/[^0-9]/g, '') || '55';
-    for (const [compKey, sparePartId] of Object.entries(COMP_PART_MAP)) {
-      if (!existingInv.has(sparePartId)) continue;
-      const compMeta = COMPONENT_META[compKey];
-      const partMeta = PART_METADATA[sparePartId];
-      const installedPartNo = `${compMeta.partPrefix}${modelNum}-${compKey === 'pump' ? '01' : compKey === 'valve' ? '02' : compKey === 'cooler' ? '03' : '04'}`;
-      const compatId = `COMPAT-${model}-${compKey}-${sparePartId}`;
-      await db.client.componentPartCompatibility.upsert({
-        where: { id: compatId },
-        create: {
-          id: compatId,
-          pump_model: model,
-          component_key: compKey,
-          installed_part_number: installedPartNo,
-          spare_part_id: sparePartId,
-          part_number: partMeta.part_number,
-          compatibility_spec: {
-            pump_model: model,
-            component_key: compKey,
-            spec: partMeta.spec_summary,
-            curated_demo: true,
+      if (component.identity_status !== 'simulated') continue;
+      const partIds = key === 'pump' ? [COMP_PART_MAP[key], 'SP-006'] : [COMP_PART_MAP[key]];
+      for (const partId of partIds) {
+        if (!existingInv.has(partId)) continue;
+        await db.client.componentPartCompatibility.upsert({
+          where: { component_id_spare_part_id: { component_id: compId, spare_part_id: partId } },
+          create: {
+            id: `DEMO-COMPAT-${compId}-${partId}`,
+            component_id: compId,
+            spare_part_id: partId,
+            part_number: DEMO_PART_METADATA[partId].part_number,
+            compatibility_spec: { curated_demo: true },
+            verification_status: partId === 'SP-006' ? 'pending' : 'simulated',
+            source: 'Katalog simulasi ManualMechanic',
           },
-          verification_status: 'verified',
-          source: 'BOM Internal HPU (Kurasi Demo v2)',
-          approved: true,
-        },
-        update: {},
-      });
-    }
-    // Add an explicitly unverified mapping (SP-006 Filter oli on pump) to test blocking unverified/ambiguous parts
-    if (existingInv.has('SP-006')) {
-      const unverifiedId = `COMPAT-${model}-pump-SP-006`;
-      await db.client.componentPartCompatibility.upsert({
-        where: { id: unverifiedId },
-        create: {
-          id: unverifiedId,
-          pump_model: model,
-          component_key: 'pump',
-          installed_part_number: `PMP-AX${modelNum}-01`,
-          spare_part_id: 'SP-006',
-          part_number: PART_METADATA['SP-006'].part_number,
-          compatibility_spec: { note: 'Belum diverifikasi kesesuaian mikron untuk seri pompa ini.' },
-          verification_status: 'unverified',
-          source: 'Catatan lapangan belum diverifikasi',
-          approved: false,
-        },
-        update: {},
-      });
+          update: {},
+        });
+      }
     }
   }
 
@@ -164,14 +125,14 @@ export async function seedV2Catalog(db: DbService): Promise<void> {
 
   for (const off of offers) {
     if (!existingInv.has(off.spare_part_id)) continue;
-    const partMeta = PART_METADATA[off.spare_part_id];
+    const partMeta = DEMO_PART_METADATA[off.spare_part_id];
     await db.client.supplierOffer.upsert({
       where: { id: off.id },
       create: {
         id: off.id,
         supplier_id: off.supplier_id,
         spare_part_id: off.spare_part_id,
-        part_number: partMeta?.part_number ?? off.spare_part_id,
+        part_number: partMeta.part_number,
         spec_match: { spec: partMeta?.spec_summary ?? '', note: off.note, catalog: 'DEMO_SIMULATED' },
         unit_price_idr: off.unit_price_idr,
         shipping_cost_idr: off.shipping_cost_idr,

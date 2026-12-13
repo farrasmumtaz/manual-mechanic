@@ -38,7 +38,13 @@ beforeAll(async () => {
   app = mod.createNestApplication();
   app.setGlobalPrefix('api');
   await app.init();
-  await app.get(require('../src/monitor/monitor.service').MonitorService).onApplicationBootstrap();
+  const db = app.get(DbService);
+  const sim = app.get(SimService);
+  await db.client.sensorReading.createMany({
+    data: ['Pump-01', 'Pump-02', 'Pump-03', 'Pump-04', 'Pump-05', 'Pump-06'].map((pump_id) => ({
+      pump_id, ts: Date.now() / 1000, features: sim.vec2obj(sim.profiles.healthy[0]),
+    })),
+  });
 });
 afterAll(async () => { global.fetch = realFetch; if (app) await app.close(); });
 
@@ -214,15 +220,27 @@ describe('ManualMechanic end-to-end', () => {
   run('duplicate requests share one order, purchase, and technician assignment', async () => {
     const db = app.get(DbService);
     const tools = app.get(ToolsService) as import('../src/tools/tools.service').ToolsService;
-    await db.client.pump.create({ data: { id: 'Pump-Test', name: 'Concurrency fixture' } });
+    const fixture = 'idempotency-fixture';
+    await db.client.pump.create({ data: { id: 'Pump-Test', name: 'Concurrency fixture', is_demo: true } });
+    await db.client.assetComponent.create({ data: {
+      id: fixture, pump_id: 'Pump-Test', position_code: 'main', component_key: 'pump',
+      component_role: 'main_pump', name: 'Pompa fixture', identity_status: 'simulated',
+    } });
+    await db.client.inventory.create({ data: { part_id: fixture, part_number: 'PN-FIXTURE', stock: 1 } });
+    await db.client.componentPartCompatibility.create({ data: {
+      id: fixture, component_id: fixture, spare_part_id: fixture, part_number: 'PN-FIXTURE',
+      compatibility_spec: {}, verification_status: 'simulated', source: 'Fixture idempotensi',
+    } });
     await db.client.technician.create({ data: { id: 'T-Test', name: 'Fixture', skill: 'fixture', available: true } });
-    const orders = await Promise.all([0, 1].map(() => tools.create_work_order({ pump_id: 'Pump-Test', title: 'Idempotency fixture', description: 'fixture', priority: 'rendah' }, true)));
+    const orders = await Promise.all([0, 1].map(() => tools.create_work_order({
+      pump_id: 'Pump-Test', component_id: fixture, part: fixture, title: 'Idempotency fixture', description: 'fixture', priority: 'rendah',
+    }, true)));
     const [first, second] = orders;
     if (!('id' in first) || !('id' in second)) throw new Error('Fixture orders failed');
     expect(first.id).toBe(second.id);
     const id = first.id;
     if (!id) throw new Error('Fixture order not created');
-    const purchases = await Promise.all([0, 1].map(() => tools.create_purchase_request({ work_order_id: id, part_name: 'Fixture seal', qty: 1, reason: 'fixture' })));
+    const purchases = await Promise.all([0, 1].map(() => tools.create_purchase_request({ work_order_id: id, part_name: fixture, qty: 1, reason: 'fixture' })));
     const [firstPurchase, secondPurchase] = purchases;
     if (!('id' in firstPurchase) || !('id' in secondPurchase)) throw new Error('Fixture purchases failed');
     expect(firstPurchase.id).toBe(secondPurchase.id);

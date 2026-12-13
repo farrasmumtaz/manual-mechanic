@@ -1,4 +1,5 @@
-import { Injectable, NotFoundException } from '@nestjs/common';
+import { BadRequestException, ConflictException, Injectable, NotFoundException } from '@nestjs/common';
+import { randomUUID } from 'node:crypto';
 import { CONFIG } from '../config';
 import { DbService } from '../db/db.service';
 import { seedV2Catalog } from '../db/v2-seed';
@@ -6,6 +7,11 @@ import { FAULT_LABEL, FAULT_QUERY, now } from '../domain';
 import { StatusStore } from '../monitor/status.store';
 import { RagService } from '../rag/rag.service';
 import { SimService } from '../sim/sim.service';
+import type { AssetComponent, Pump } from '../generated/prisma/client';
+import { eligibleCompatibility } from './component-compatibility';
+import type { ComponentIdentityDto, CreateComponentDto, HpuIdentityDto, IdentityEvidenceDto } from './procurement.dto';
+import { AuditService } from './audit.service';
+import type { ActorContext } from './verification.service';
 
 export type DisplayState = 'abu-abu' | 'hijau' | 'kuning' | 'merah';
 export type DataQuality = 'fresh' | 'stale' | 'invalid' | 'missing';
@@ -17,6 +23,7 @@ export class ComponentsService {
     private readonly sim: SimService,
     private readonly status: StatusStore,
     private readonly rag: RagService,
+    private readonly audit: AuditService,
   ) {}
 
   async listForPump(pumpId: string, demoSessionId: string | null = null) {
@@ -27,7 +34,7 @@ export class ComponentsService {
       orderBy: { id: 'asc' },
     });
     // Ensure v2 component & supplier catalog exists even when SEED_DEMO_DATA=false on an existing DB.
-    if (!components.length) {
+    if (!components.length && pump.is_demo) {
       await this.db.transaction(() => seedV2Catalog(this.db));
       components = await this.db.client.assetComponent.findMany({
         where: { pump_id: pumpId },
@@ -37,6 +44,138 @@ export class ComponentsService {
     return Promise.all(components.map((c) => this.buildSummary(pump, c, demoSessionId)));
   }
 
+  private evidenceData(dto: IdentityEvidenceDto, pump: Pump, actor: ActorContext) {
+    if (!dto.evidence_kind) {
+      if ([dto.evidence_document, dto.evidence_revision, dto.evidence_url, dto.evidence_location, dto.evidence_review].some(Boolean)) {
+        throw new BadRequestException('Pilih jenis bukti terlebih dahulu.');
+      }
+      return undefined;
+    }
+    const document = dto.evidence_document?.trim();
+    const review = dto.evidence_review?.trim();
+    const location = dto.evidence_location?.trim();
+    const revision = dto.evidence_revision?.trim() || null;
+    const url = dto.evidence_url || null;
+    if (!document || !review || !location || (dto.evidence_kind === 'public_product' && !url)) {
+      throw new BadRequestException('Isi dokumen, halaman atau bagian, catatan peninjauan, dan URL untuk sumber publik.');
+    }
+    if (pump.is_demo && dto.evidence_kind === 'installed_unit') {
+      throw new BadRequestException('Unit simulator hanya menerima dokumentasi publik sebagai referensi.');
+    }
+    return { kind: dto.evidence_kind, document, revision, url, location, review, reviewer: actor.username };
+  }
+
+  private identityData(dto: ComponentIdentityDto, pump: Pump, actor: ActorContext) {
+    const identity = {
+      manufacturer: dto.manufacturer?.trim() || null,
+      model: dto.model?.trim() || null,
+      series: dto.series?.trim() || null,
+      identity_source: dto.identity_source?.trim() || dto.evidence_document?.trim() || null,
+      installed_part_number: dto.installed_part_number?.trim() || null,
+    };
+    const identity_evidence = this.evidenceData(dto, pump, actor);
+    const identified = identity.manufacturer || identity.model || identity.series || identity.installed_part_number;
+    if (identified && identity_evidence?.kind !== 'installed_unit') {
+      throw new BadRequestException('Identitas terpasang memerlukan bukti dari unit yang sama.');
+    }
+    if (dto.identity_verified && (pump.is_demo || !identity.manufacturer || !identity.model || !identity.series || !identity.identity_source)) {
+      throw new BadRequestException('Verifikasi identitas memerlukan unit operasional, produsen, model, seri, dan sumber bukti.');
+    }
+    return {
+      ...identity,
+      identity_evidence: identity_evidence?.kind === 'installed_unit' ? identity_evidence : undefined,
+      public_evidence: identity_evidence?.kind === 'public_product' ? identity_evidence : undefined,
+      identity_status: pump.is_demo ? 'simulated' : dto.identity_verified ? 'verified' : identity.identity_source ? 'pending' : 'unknown',
+    };
+  }
+
+  async createComponent(dto: CreateComponentDto, actor: ActorContext) {
+    const pump = await this.db.client.pump.findUnique({ where: { id: dto.pump_id } });
+    if (!pump) throw new NotFoundException('Unit HPU tidak ditemukan.');
+    const identity = this.identityData(dto, pump, actor);
+    const position_code = dto.position_code.trim().toLowerCase();
+    const component_key = dto.component_key.trim().toLowerCase();
+    const component_role = dto.component_role.trim().toLowerCase();
+    const name = dto.name.trim();
+    if (!position_code || !component_key || !component_role || !name) {
+      throw new BadRequestException('Kode posisi, jenis, peran, dan nama komponen wajib diisi.');
+    }
+    try {
+      const component = await this.db.transaction(async () => {
+        const row = await this.db.client.assetComponent.create({
+          data: { ...identity, id: randomUUID(), pump_id: pump.id, position_code, component_key, component_role, name },
+        });
+        await this.audit.record({
+          actor: actor.username, actorRole: actor.role, action: 'component_identity_recorded',
+          entityType: 'component', entityId: row.id, outcome: 'success', changes: identity,
+        });
+        return row;
+      });
+      return this.buildSummary(pump, component, null);
+    } catch (error) {
+      if ((error as { code?: string }).code === 'P2002') throw new ConflictException('Kode posisi sudah digunakan pada unit ini.');
+      throw error;
+    }
+  }
+
+  async updateIdentity(componentId: string, dto: ComponentIdentityDto, actor: ActorContext) {
+    return this.db.transaction(async () => {
+      await this.db.q('SELECT id FROM asset_components WHERE id=$1 FOR UPDATE', [componentId]);
+      const row = await this.db.client.assetComponent.findUnique({ where: { id: componentId }, include: { pump: true } });
+      if (!row) throw new NotFoundException('Instance komponen tidak ditemukan.');
+      const identity = this.identityData(dto, row.pump, actor);
+      const data = identity.public_evidence ? { public_evidence: identity.public_evidence } : identity;
+      const changed = !identity.public_evidence && ((identity.identity_evidence && Object.entries(identity.identity_evidence).some(([key, value]) => (row.identity_evidence as Record<string, unknown> | null)?.[key] !== value)) || row.manufacturer !== identity.manufacturer || row.model !== identity.model
+        || row.series !== identity.series || row.installed_part_number !== identity.installed_part_number
+        || row.identity_status !== identity.identity_status);
+      if (changed && !row.pump.is_demo) {
+        await this.db.client.componentPartCompatibility.updateMany({
+          where: { component_id: row.id, approved: true },
+          data: { approved: false, verification_status: 'pending', review_note: 'Identitas instance berubah. Diperlukan tinjauan ulang.' },
+        });
+      }
+      const component = await this.db.client.assetComponent.update({ where: { id: row.id }, data });
+      await this.audit.record({
+        actor: actor.username, actorRole: actor.role, action: 'component_identity_updated',
+        entityType: 'component', entityId: row.id, outcome: 'success', changes: identity,
+      });
+      return this.buildSummary(row.pump, component, null);
+    });
+  }
+
+  async updateHpuIdentity(pumpId: string, dto: HpuIdentityDto, actor: ActorContext) {
+    const source = dto.identity_source.trim();
+    if (!source) throw new BadRequestException('Sumber identitas unit wajib diisi.');
+    return this.db.transaction(async () => {
+      const pump = await this.db.client.pump.findUnique({ where: { id: pumpId } });
+      if (!pump) throw new NotFoundException('Unit HPU tidak ditemukan.');
+      const identity_evidence = this.evidenceData(dto, pump, actor);
+      if ([dto.manufacturer, dto.model, dto.configuration_code].some((value) => value?.trim()) && identity_evidence?.kind !== 'installed_unit') {
+        throw new BadRequestException('Identitas unit memerlukan bukti konfigurasi unit yang sama.');
+      }
+      const identity = {
+        manufacturer: dto.manufacturer?.trim() || null, model: dto.model?.trim() || null,
+        configuration_code: dto.configuration_code?.trim() || null, identity_source: source,
+      };
+      const publicOnly = pump.is_demo || identity_evidence?.kind === 'public_product';
+      const data = publicOnly ? { public_evidence: identity_evidence } : { ...identity, identity_evidence };
+      const updated = await this.db.client.pump.update({ where: { id: pump.id }, data });
+      if (!publicOnly && (pump.model !== identity.model || pump.manufacturer !== identity.manufacturer
+        || pump.configuration_code !== identity.configuration_code || (identity_evidence && Object.entries(identity_evidence)
+          .some(([key, value]) => (pump.identity_evidence as Record<string, unknown> | null)?.[key] !== value)))) {
+        await this.db.client.componentPartCompatibility.updateMany({
+          where: { component: { pump_id: pump.id }, approved: true },
+          data: { approved: false, verification_status: 'pending', review_note: 'Konfigurasi HPU berubah. Diperlukan tinjauan ulang.' },
+        });
+      }
+      await this.audit.record({
+        actor: actor.username, actorRole: actor.role, action: 'hpu_identity_updated',
+        entityType: 'pump', entityId: pump.id, outcome: 'success', changes: data,
+      });
+      return updated;
+    });
+  }
+
   async getComponentDetail(componentId: string, actorRole: string, demoSessionId: string | null = null) {
     let component = await this.db.client.assetComponent.findUnique({
       where: { id: componentId },
@@ -44,8 +183,8 @@ export class ComponentsService {
     });
     if (!component && componentId.includes(':')) {
       const pumpId = componentId.split(':')[0];
-      const pumpExists = await this.db.client.pump.findUnique({ where: { id: pumpId }, select: { id: true } });
-      if (pumpExists) {
+      const pump = await this.db.client.pump.findUnique({ where: { id: pumpId }, select: { is_demo: true } });
+      if (pump?.is_demo) {
         await this.db.transaction(() => seedV2Catalog(this.db));
         component = await this.db.client.assetComponent.findUnique({
           where: { id: componentId },
@@ -56,15 +195,20 @@ export class ComponentsService {
     if (!component) throw new NotFoundException(`Komponen ${componentId} tidak ditemukan.`);
 
     const summary = await this.buildSummary(component.pump, component, demoSessionId);
-    const pumpModel = component.pump.model || 'HPU-55';
-
     const compatibilities = await this.db.client.componentPartCompatibility.findMany({
-      where: { pump_model: pumpModel, component_key: component.component_key },
+      where: { component_id: component.id },
       include: { sparePart: true },
       orderBy: { id: 'asc' },
     });
 
-    const primaryCompat = compatibilities.find((c) => c.approved && c.verification_status === 'verified') ?? null;
+    const eligibleRows = await this.db.client.componentPartCompatibility.findMany({
+      where: eligibleCompatibility(component),
+      include: { sparePart: true },
+      orderBy: { id: 'asc' },
+    });
+    const eligibleIds = new Set(eligibleRows.filter((row) =>
+      row.sparePart.part_number && row.part_number === row.sparePart.part_number).map((row) => row.id));
+    const primaryCompat = compatibilities.find((row) => eligibleIds.has(row.id));
     const stockSummary = primaryCompat
       ? await this.stockSnapshot(primaryCompat.spare_part_id, demoSessionId)
       : null;
@@ -78,12 +222,12 @@ export class ComponentsService {
         }
       : null;
 
-    const manualRefs = await this.rag.search(FAULT_QUERY[component.component_key] ?? component.name, 3, 'manual');
+    const manualRefs = await this.rag.search(FAULT_QUERY[component.component_key] ?? component.name, 3, 'manual', component);
 
     const historyRows = await this.db.client.caseHistory.findMany({
       where: {
         pump_id: component.pump_id,
-        fault: component.component_key,
+        component_id: component.id,
         OR: demoSessionId ? [{ demo_session_id: null }, { demo_session_id: demoSessionId }] : [{ demo_session_id: null }],
       },
       orderBy: { ts: 'desc' },
@@ -112,6 +256,9 @@ export class ComponentsService {
         heading: h.heading,
         excerpt: h.text.slice(0, 260),
         score: h.score,
+        scope: h.scope,
+        document: h.document,
+        location: h.location,
       })),
       maintenance_history: historyRows.map((h) => ({
         id: h.id,
@@ -129,7 +276,11 @@ export class ComponentsService {
         part_name: c.sparePart.name,
         verification_status: c.verification_status,
         approved: c.approved,
+        eligible: eligibleIds.has(c.id),
         source: c.source,
+        reviewed_by: c.reviewed_by,
+        reviewed_at: c.reviewed_at?.toISOString() ?? null,
+        review_note: c.review_note,
         spec: c.compatibility_spec,
       })),
       stock_availability: stockSummary,
@@ -154,12 +305,8 @@ export class ComponentsService {
   }
 
   private async buildSummary(
-    pump: { id: string; name: string | null; model: string | null; location: string | null },
-    component: {
-      id: string; pump_id: string; component_key: string; name: string;
-      installed_part_number: string; spec_summary: string | null;
-      status_override: string | null; status_source: string; last_inspected_at: Date | null;
-    },
+    pump: Pump,
+    component: AssetComponent,
     demoSessionId: string | null,
   ) {
     const latest = await this.sim.recent(pump.id, 1);
@@ -187,13 +334,15 @@ export class ComponentsService {
       orderBy: { created_at: 'desc' },
     });
 
-    const compMl = pumpStatus?.components?.[component.component_key];
-    const faultType = compMl && compMl.severity > 0 ? FAULT_LABEL[component.component_key] ?? component.component_key : 'Tidak ada indikasi gangguan';
+    const compMl = component.ml_target ? pumpStatus?.components?.[component.ml_target] : null;
+    const faultType = compMl
+      ? compMl.severity > 0 ? FAULT_LABEL[component.ml_target!] ?? component.component_key : 'Tidak ada indikasi gangguan'
+      : 'Belum ada diagnosis ML untuk instance ini';
     const modelConfidence = compMl?.confidence ?? null;
     const mlSeverity = compMl?.severity ?? null;
 
     let technicianConfirmation: 'unconfirmed' | 'confirmed_part' | 'needs_investigation' | 'rejected_false_alarm' = 'unconfirmed';
-    let statusSource: 'model' | 'rule' | 'technician' = 'model';
+    let statusSource: 'model' | 'rule' | 'technician' | 'unknown' = 'unknown';
     let displayState: DisplayState = 'abu-abu';
     let severityLabel = 'Belum dievaluasi';
     let statusText = 'Data belum tersedia atau kedaluwarsa';
@@ -214,6 +363,8 @@ export class ComponentsService {
         severityLabel = 'Perlu tindak lanjut (terverifikasi teknisi)';
         statusText = demoVerification.status === 'confirmed_part' ? 'Kebutuhan sparepart terkonfirmasi teknisi' : 'Memerlukan investigasi lanjutan';
       }
+    } else if (!component.ml_target) {
+      statusText = 'Instance ini belum memiliki cakupan diagnosis ML.';
     } else if (dataQuality === 'missing' || dataQuality === 'stale' || dataQuality === 'invalid') {
       displayState = 'abu-abu';
       statusSource = 'rule';
@@ -241,20 +392,31 @@ export class ComponentsService {
         severityLabel = 'Normal pada pemeriksaan terakhir';
         statusText = 'Tidak ada indikasi gangguan pada pemeriksaan terakhir.';
       }
-    } else if (pumpStatus?.state === 'normal') {
-      displayState = 'hijau';
-      statusSource = 'model';
-      severityLabel = 'Normal pada pemeriksaan terakhir';
-      statusText = 'Tidak ada indikasi gangguan pada pemeriksaan terakhir.';
     }
 
     return {
       id: component.id,
       pump_id: pump.id,
       pump_name: pump.name,
-      pump_model: pump.model || 'HPU-55',
+      pump_model: pump.model,
+      pump_manufacturer: pump.manufacturer,
+      pump_configuration_code: pump.configuration_code,
+      pump_identity_source: pump.identity_source,
+      pump_identity_evidence: pump.identity_evidence,
+      pump_public_evidence: pump.public_evidence,
+      is_demo: pump.is_demo,
       pump_location: pump.location,
       component_key: component.component_key,
+      position_code: component.position_code,
+      component_role: component.component_role,
+      ml_target: component.ml_target,
+      manufacturer: component.manufacturer,
+      model: component.model,
+      series: component.series,
+      identity_source: component.identity_source,
+      identity_evidence: component.identity_evidence,
+      public_evidence: component.public_evidence,
+      identity_status: component.identity_status,
       name: component.name,
       installed_part_number: component.installed_part_number,
       spec_summary: component.spec_summary,
@@ -271,7 +433,8 @@ export class ComponentsService {
       technician_confirmation: technicianConfirmation,
       data_quality: dataQuality,
       data_age_sec: dataAgeSec,
-      last_checked_at: demoVerification?.created_at?.toISOString() ?? component.last_inspected_at?.toISOString() ?? lastCheckedAt,
+      last_checked_at: demoVerification?.created_at?.toISOString() ?? component.last_inspected_at?.toISOString()
+        ?? (component.ml_target ? lastCheckedAt : null),
     };
   }
 

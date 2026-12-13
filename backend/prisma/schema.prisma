@@ -22,6 +22,12 @@ model Pump {
   name String?
   location String?
   model String?
+  manufacturer String?
+  configuration_code String?
+  identity_source String?
+  identity_evidence Json?
+  public_evidence Json?
+  is_demo Boolean @default(false)
   criticality String?
   readings SensorReading[]
   cases MaintenanceCase[]
@@ -185,7 +191,9 @@ model CaseHistory {
   action String?
   duration_min Float?
   work_order_id String? @unique
-  verified Boolean @default(true)
+  verified Boolean @default(false)
+  component_id String?
+  component AssetComponent? @relation(fields: [component_id], references: [id], onDelete: Restrict)
   part_used String?
   post_check_result String?
   verified_by String?
@@ -195,6 +203,7 @@ model CaseHistory {
   workOrder WorkOrder? @relation(fields: [work_order_id], references: [id], onDelete: Restrict)
   @@index([pump_id, ts(sort: Desc)])
   @@index([verified, demo_session_id])
+  @@index([component_id, ts(sort: Desc)])
   @@map("case_history")
 }
 
@@ -264,35 +273,54 @@ model AssetComponent {
   id String @id
   pump_id String
   component_key String
+  position_code String
+  component_role String
+  ml_target String?
   name String
-  installed_part_number String
+  manufacturer String?
+  model String?
+  series String?
+  identity_source String?
+  identity_evidence Json?
+  public_evidence Json?
+  identity_status String @default("unknown")
+  installed_part_number String?
+  legacy_installed_part_number String?
   spec_summary String?
   status_override String?
-  status_source String @default("model")
+  status_source String @default("unknown")
   last_inspected_at DateTime?
   demo_session_id String?
   pump Pump @relation(fields: [pump_id], references: [id], onDelete: Restrict)
   verifications TechnicalVerification[]
   purchaseOrders PurchaseOrder[]
-  @@unique([pump_id, component_key])
+  history CaseHistory[]
+  compatibilities ComponentPartCompatibility[]
+  reservations InventoryReservation[]
+  @@unique([pump_id, position_code])
+  @@unique([pump_id, ml_target])
   @@index([pump_id])
   @@map("asset_components")
 }
 
 model ComponentPartCompatibility {
   id String @id
-  pump_model String
-  component_key String
-  installed_part_number String
+  pump_model String?
+  component_key String?
+  component_id String?
+  installed_part_number String?
   spare_part_id String
   part_number String
   compatibility_spec Json
-  verification_status String @default("verified")
+  verification_status String @default("pending")
   source String
-  approved Boolean @default(true)
+  approved Boolean @default(false)
+  reviewed_by String?
+  reviewed_at DateTime?
+  review_note String?
+  component AssetComponent? @relation(fields: [component_id], references: [id], onDelete: Restrict)
   sparePart Inventory @relation(fields: [spare_part_id], references: [part_id], onDelete: Restrict)
-  @@unique([pump_model, component_key, spare_part_id])
-  @@index([pump_model, component_key])
+  @@unique([component_id, spare_part_id])
   @@index([spare_part_id])
   @@map("component_part_compatibilities")
 }
@@ -368,6 +396,7 @@ model InventoryReservation {
   part_id String
   case_id String?
   work_order_id String?
+  component_id String?
   demo_session_id String?
   qty Int
   status String @default("active")
@@ -377,8 +406,10 @@ model InventoryReservation {
   part Inventory @relation(fields: [part_id], references: [part_id], onDelete: Restrict)
   case MaintenanceCase? @relation(fields: [case_id], references: [id], onDelete: Restrict)
   workOrder WorkOrder? @relation(fields: [work_order_id], references: [id], onDelete: Restrict)
+  component AssetComponent? @relation(fields: [component_id], references: [id], onDelete: Restrict)
   @@index([part_id, status])
   @@index([demo_session_id])
+  @@index([component_id])
   @@map("inventory_reservations")
 }
 

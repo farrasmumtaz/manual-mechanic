@@ -20,7 +20,7 @@ export default function InventoryEditor({ parts, refresh }: { parts: InventoryIt
   const trimmedDelta = deltaText.trim();
   const delta = /^-?\d+$/.test(trimmedDelta) ? Number(trimmedDelta) : NaN;
   const validDelta = Number.isSafeInteger(delta) && delta !== 0 && Math.abs(delta) <= 1000000;
-  const newPartDirty = !!part.part_id || !!part.name || !!part.location || part.stock !== 0 || part.min_stock !== 1;
+  const newPartDirty = !!part.part_id || !!part.name || !!part.part_number || !!part.location || part.stock !== 0 || part.min_stock !== 1;
   const stockDirty = !!reason || deltaText !== '1';
   useUnsavedChanges(newPartDirty || stockDirty || busy);
   const load = useCallback((signal: AbortSignal) => api.stockMovements(selected, signal), [selected]);
@@ -38,6 +38,7 @@ export default function InventoryEditor({ parts, refresh }: { parts: InventoryIt
     <div className="profile-grid">
       <form onSubmit={(event) => { event.preventDefault(); void run(async () => { await api.createPart(part); setPart({ part_id: '', name: '', location: '', stock: 0, min_stock: 1 }); setMessage('Part berhasil ditambahkan.'); }); }}><h3>Tambah spare part</h3><fieldset className="form-stack" disabled={busy}>
         {(['part_id', 'name', 'location'] as const).map((key) => <label className="field" key={key}>{key === 'part_id' ? 'ID part' : key === 'name' ? 'Nama part' : 'Lokasi'}<input className="input" required maxLength={key === 'part_id' ? 40 : key === 'name' ? 160 : 100} value={part[key]} onChange={(e) => setPart({ ...part, [key]: e.target.value })} /></label>)}
+        <label className="field">Nomor part (jika diketahui)<input className="input" maxLength={160} value={part.part_number ?? ''} onChange={(e) => setPart({ ...part, part_number: e.target.value })} /></label>
         {(['stock', 'min_stock'] as const).map((key) => <label className="field" key={key}>{key === 'stock' ? 'Stok awal' : 'Stok minimum'}<GroupedNumberInput className="input" required min={0} max={1000000} step={1} value={part[key]} onValueChange={(raw) => setPart({ ...part, [key]: Number(raw) })} /></label>)}
         <button className="btn primary">Tambah part</button>
       </fieldset></form>

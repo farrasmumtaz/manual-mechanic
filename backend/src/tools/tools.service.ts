@@ -4,6 +4,7 @@ import { assessRisk, COMP_KEYS, DISPLAY_SENSORS, FAULT_LABEL, FAULT_QUERY, type 
 import { DbService } from '../db/db.service';
 import { Analysis, MlService } from '../ml/ml.service';
 import { ProcurementService } from '../procurement/procurement.service';
+import { eligibleCompatibility } from '../procurement/component-compatibility';
 import { RagService } from '../rag/rag.service';
 import { SimService } from '../sim/sim.service';
 import { assignmentRequirements, technicianReason, unassignedReason } from './technician-assignment';
@@ -16,15 +17,16 @@ export const TOOL_SPECS: [string, string, any][] = [
   ['check_sensor_validity', 'Cek apakah sensor mengirim data valid (bukan nol/hilang).', obj({ pump_id: S }, ['pump_id'])],
   ['detect_anomaly', 'Jalankan model deteksi anomali (Isolation Forest) pada data terbaru unit.', obj({ pump_id: S }, ['pump_id'])],
   ['classify_fault', 'Klasifikasi gangguan (normal/pump/valve/cooler/accumulator) dengan probabilitas, dari model Random Forest per komponen.', obj({ pump_id: S }, ['pump_id'])],
-  ['search_manual', 'Cari manual dan panduan perawatan (RAG) dan kembalikan potongan dengan sitasi.', obj({ query: S }, ['query'])],
-  ['search_history', 'Cari riwayat perbaikan untuk unit dan/atau jenis gangguan.', obj({ pump_id: S, fault: S }, [])],
-  ['check_inventory', 'Cek stok fisik, stok direservasi, stok tersedia, dan barang dalam pesanan berdasarkan nama atau ID part.', obj({ part_name: S, required_qty: I }, ['part_name'])],
-  ['search_supplier_catalog', 'Cari penawaran katalog supplier demo untuk sparepart yang sudah diverifikasi kompatibilitasnya.', obj({ spare_part_id: S, required_qty: I }, ['spare_part_id'])],
-  ['compare_procurement_options', 'Bandingkan opsi pengadaan secara deterministik (harga, ongkir, lead time, dan estimasi downtime jika tarif diberikan).', obj({ spare_part_id: S, required_qty: I, downtime_cost_per_hour_idr: N, operating_hours_per_day: I }, ['spare_part_id', 'required_qty'])],
+  ['list_asset_components', 'Lihat ID instance, posisi, peran, dan identitas part pada satu HPU.', obj({ pump_id: S }, ['pump_id'])],
+  ['search_manual', 'Cari referensi umum; untuk manual spesifik sertakan ID unit dan instance yang berlaku.', obj({ query: S, pump_id: S, component_id: S }, ['query'])],
+  ['search_history', 'Cari riwayat perbaikan unit; sertakan ID instance untuk riwayat khusus komponen.', obj({ pump_id: S, component_id: S, fault: S }, [])],
+  ['check_inventory', 'Cek stok part. Sertakan ID instance untuk mengecek kecocokan part pada unit.', obj({ part_name: S, component_id: S, required_qty: I }, ['part_name'])],
+  ['search_supplier_catalog', 'Cari penawaran katalog supplier untuk instance dan sparepart yang cocok.', obj({ component_id: S, spare_part_id: S, required_qty: I }, ['spare_part_id', 'component_id'])],
+  ['compare_procurement_options', 'Bandingkan opsi pengadaan untuk instance yang ditentukan.', obj({ component_id: S, spare_part_id: S, required_qty: I, downtime_cost_per_hour_idr: N, operating_hours_per_day: I }, ['spare_part_id', 'component_id', 'required_qty'])],
   ['draft_purchase_order', 'Buat draf PO (status DRAFT) setelah kebutuhan sparepart terverifikasi teknisi dan penawaran masih berlaku.', obj({ pump_id: S, component_id: S, verification_id: S, offer_id: S, qty: I, recommendation_reason: S, case_id: S }, ['pump_id', 'component_id', 'verification_id', 'offer_id', 'qty', 'recommendation_reason'])],
   ['dispatch_supplier_po', 'Kirim PO ke tujuan demo HANYA setelah PO memiliki approval backend yang valid.', obj({ purchase_order_id: S, idempotency_key: S }, ['purchase_order_id'])],
-  ['create_purchase_request', 'Buat permintaan pembelian part.', obj({ part_name: S, qty: I, reason: S, work_order_id: S }, ['part_name', 'qty', 'reason'])],
-  ['create_work_order', "Buat work order. Risiko 'tinggi' ditolak kecuali sudah disetujui manusia.", obj({ pump_id: S, title: S, description: S, priority: S, part: S, risk: S }, ['pump_id', 'title', 'description', 'priority', 'risk'])],
+  ['create_purchase_request', 'Buat permintaan pembelian part untuk work order yang memiliki instance dengan kompatibilitas aktif.', obj({ part_name: S, qty: I, reason: S, work_order_id: S }, ['part_name', 'qty', 'reason', 'work_order_id'])],
+  ['create_work_order', "Buat work order. Risiko 'tinggi' ditolak kecuali sudah disetujui manusia.", obj({ pump_id: S, component_id: S, title: S, description: S, priority: S, part: S, risk: S }, ['pump_id', 'title', 'description', 'priority', 'risk'])],
   ['schedule_technician', 'Jadwalkan teknisi untuk work order. skill: mekanik atau listrik.', obj({ work_order_id: S, skill: S, senior: B }, ['work_order_id', 'skill'])],
   ['send_notification', 'Kirim notifikasi ke teknisi atau supervisor.', obj({ recipient: S, message: S }, ['recipient', 'message'])],
   ['escalate_to_senior', 'Eskalasi kasus ke teknisi senior dengan ringkasan.', obj({ pump_id: S, summary: S }, ['pump_id', 'summary'])],
@@ -127,9 +129,17 @@ export class ToolsService {
     const r: any = await this.analyze(a.pump_id);
     if (r.error) return r;
     const comps: any = {};
+    const instances = await this.db.client.assetComponent.findMany({
+      where: { pump_id: a.pump_id, ml_target: { not: null } },
+      select: { id: true, ml_target: true, component_role: true },
+    });
     for (const k of COMP_KEYS) {
       const c = r.components?.[k];
-      if (c) comps[k] = { level: c.level, severity: c.severity, confidence: c.confidence };
+      const instance = instances.find((item) => item.ml_target === k);
+      if (c) comps[k] = {
+        level: c.level, severity: c.severity, confidence: c.confidence,
+        component_id: instance?.id ?? null, component_role: instance?.component_role ?? null,
+      };
     }
     return { pump_id: a.pump_id, label: r.label, confidence: r.confidence, probs: r.probs, components: comps };
   }
@@ -140,60 +150,109 @@ export class ToolsService {
     const validity = await this.check_sensor_validity({ pump_id: pumpId });
     if (!validity.valid) return { error: 'Sensor perlu diperiksa sebelum merencanakan perbaikan.' };
     if (analysis.label === 'normal') return { analysis, plan: null };
-    const manual = await this.search_manual({ query: FAULT_QUERY[analysis.label] });
+    const component = await this.componentForDiagnosis(pumpId, analysis.label);
+    const manual = await this.search_manual({ query: FAULT_QUERY[analysis.label], pump_id: pumpId, component_id: component?.id });
     const plan: MaintenancePlan = {
       fault: analysis.label, confidence: analysis.confidence,
       risk: assessRisk(analysis.label, analysis.components, analysis.flags),
       citation: manual.results?.[0]?.citation ?? 'belum ada sitasi',
-      advice: manual.results?.[0]?.text?.slice(0, 600) ?? 'Periksa unit bersama teknisi sebelum perbaikan.',
+      advice: manual.results?.find((hit) => hit.scope === 'specific')?.text.slice(0, 600)
+        ?? 'Periksa identitas komponen dan manual yang berlaku bersama teknisi sebelum perbaikan.',
     };
     return { analysis, plan };
   }
 
   // ---------------------------------------------------------- RAG
-  async search_manual(a: { query: string; k?: number }) {
-    if (!a.query?.trim()) return { error: 'query kosong' };
-    return { query: a.query, results: await this.rag.search(a.query, a.k ?? 3, 'manual') };
+  async list_asset_components(a: { pump_id: string }) {
+    const components = await this.db.client.assetComponent.findMany({
+      where: { pump_id: a.pump_id },
+      select: {
+        id: true, position_code: true, name: true, component_key: true, component_role: true,
+        manufacturer: true, model: true, series: true, installed_part_number: true,
+        identity_status: true, identity_source: true, ml_target: true,
+      },
+    });
+    return { pump_id: a.pump_id, components };
   }
 
-  async search_history(a: { pump_id?: string; fault?: string; days?: number }) {
+  async componentForDiagnosis(pumpId: string, fault: string, caseId?: string) {
+    const kase = caseId && await this.db.client.maintenanceCase.findUnique({ where: { id: caseId } });
+    return this.db.client.assetComponent.findFirst({
+      where: { pump_id: pumpId, ml_target: fault, ...(kase && kase.component_id ? { id: kase.component_id } : {}) },
+    });
+  }
+
+  async search_manual(a: { query: string; k?: number; pump_id?: string; component_id?: string }) {
+    if (!a.query?.trim()) return { error: 'query kosong' };
+    const component = a.component_id && a.pump_id ? await this.db.client.assetComponent.findFirst({
+      where: { id: a.component_id, pump_id: a.pump_id },
+    }) : null;
+    if (a.component_id && !component) return { error: 'Instance komponen tidak ditemukan pada unit.' };
+    return { query: a.query, component_id: component?.id ?? null, results: await this.rag.search(a.query, a.k ?? 3, 'manual', component ?? undefined) };
+  }
+
+  async search_history(a: { pump_id?: string; component_id?: string; fault?: string; days?: number }) {
     const params: any[] = [now() - (a.days ?? 365) * 86400];
-    let sql = 'SELECT * FROM case_history WHERE ts >= $1';
+    let sql = 'SELECT * FROM case_history WHERE ts >= $1 AND demo_session_id IS NULL';
     if (a.pump_id) { params.push(a.pump_id); sql += ` AND pump_id=$${params.length}`; }
     if (a.fault) { params.push(a.fault); sql += ` AND fault=$${params.length}`; }
-    return { pump_id: a.pump_id, fault: a.fault, cases: await this.db.q(sql + ' ORDER BY ts DESC', params) };
+    if (a.component_id) { params.push(a.component_id); sql += ` AND component_id=$${params.length}`; }
+    return { pump_id: a.pump_id, component_id: a.component_id, fault: a.fault, cases: await this.db.q(sql + ' ORDER BY ts DESC', params) };
   }
 
   // ---------------------------------------------------------- inventory & procurement
   private escapeLike(value: string): string { return value.toLowerCase().replace(/[\\%_]/g, '\\$&'); }
 
-  async check_inventory(a: { part_name: string; required_qty?: number }) {
+  private async compatiblePart(componentId: string, partId: string, caseId?: string | null) {
+    const component = await this.db.client.assetComponent.findUnique({ where: { id: componentId }, include: { pump: true } });
+    if (!component) return null;
+    const compatibility = await this.db.client.componentPartCompatibility.findFirst({
+      where: { ...eligibleCompatibility(component), spare_part_id: partId },
+      include: { sparePart: true },
+    });
+    if (!compatibility?.sparePart.part_number || compatibility.part_number !== compatibility.sparePart.part_number) return null;
+    if (caseId !== undefined && !component.pump.is_demo) {
+      if (!caseId) return null;
+      const verification = await this.db.client.technicalVerification.findFirst({
+        where: { case_id: caseId, component_id: componentId, demo_session_id: null },
+        orderBy: [{ created_at: 'desc' }, { id: 'desc' }],
+      });
+      if (verification?.status !== 'confirmed_part' || verification.confirmed_spare_part_id !== partId
+        || verification.confirmed_part_number !== compatibility.part_number) return null;
+    }
+    return compatibility;
+  }
+
+  async check_inventory(a: { part_name: string; required_qty?: number; component_id?: string; case_id?: string }) {
     const query = a.part_name?.trim();
     if (!query) return { error: 'nama part kosong' };
     if (this.procurement) {
-      return this.procurement.checkInventory(query, a.required_qty ?? 1, null);
+      const stock = await this.procurement.checkInventory(query, a.required_qty ?? 1, null);
+      const match = stock.found && stock.part_id && a.component_id ? await this.compatiblePart(a.component_id, stock.part_id, a.case_id) : null;
+      return { ...stock, compatible: !!match, compatibility_status: match?.verification_status ?? 'unknown' };
     }
     const r = await this.db.one("SELECT * FROM inventory WHERE part_id=$1 OR LOWER(name) LIKE $2 ESCAPE '\\' ORDER BY CASE WHEN part_id=$1 THEN 0 WHEN LOWER(name)=LOWER($1) THEN 1 ELSE 2 END, part_id LIMIT 1", [query, `%${this.escapeLike(query)}%`]);
     if (!r) return { found: false, part_name: a.part_name };
     const stock = Number(r.stock);
     return {
-      found: true, part_id: r.part_id, name: r.name, stock, physical_stock: stock,
+      found: true, part_id: r.part_id, name: r.name, part_number: r.part_number ?? null, stock, physical_stock: stock,
       reserved_stock: 0, available_stock: stock, required_qty: a.required_qty ?? 1,
       on_order_qty: 0, available: stock > 0, sufficient: stock >= (a.required_qty ?? 1), location: r.location,
     };
   }
 
-  async search_supplier_catalog(a: { spare_part_id: string; required_qty?: number }) {
+  async search_supplier_catalog(a: { spare_part_id: string; required_qty?: number; component_id?: string }) {
     if (!this.procurement) return { error: 'layanan procurement belum tersedia' };
-    return this.procurement.searchSupplierCatalog(a.spare_part_id, a.required_qty ?? 1, false);
+    return this.procurement.searchSupplierCatalog(a.spare_part_id, a.required_qty ?? 1, false, a.component_id);
   }
 
   async compare_procurement_options(a: {
-    spare_part_id: string; required_qty: number; downtime_cost_per_hour_idr?: number; operating_hours_per_day?: number;
+    spare_part_id: string; component_id?: string; required_qty: number; downtime_cost_per_hour_idr?: number; operating_hours_per_day?: number;
   }) {
     if (!this.procurement) return { error: 'layanan procurement belum tersedia' };
     return this.procurement.compareOptions({
       spare_part_id: a.spare_part_id,
+      component_id: a.component_id,
       required_qty: a.required_qty ?? 1,
       downtime_cost_per_hour_idr: a.downtime_cost_per_hour_idr,
       operating_hours_per_day: a.operating_hours_per_day,
@@ -218,19 +277,23 @@ export class ToolsService {
     const qty = Number(a.qty);
     if (!Number.isInteger(qty) || qty < 1 || qty > 50) return { error: 'qty harus bilangan bulat 1-50' };
     return this.db.transaction(async () => {
-      if (a.work_order_id) {
-        const order = await this.db.one('SELECT id FROM work_orders WHERE id=$1 FOR UPDATE', [a.work_order_id]);
-        if (!order) return { error: 'work order tidak ditemukan' };
-        const duplicate = await this.db.client.purchaseRequest.findFirst({ where: { work_order_id: a.work_order_id, part_name: a.part_name, status: 'menunggu persetujuan' } });
-        if (duplicate) return { id: duplicate.id, duplicate: true };
+      if (!a.work_order_id) return { error: 'Permintaan pembelian memerlukan work order dengan instance komponen.' };
+      const order = await this.db.one('SELECT component_id, case_id, part FROM work_orders WHERE id=$1 FOR UPDATE', [a.work_order_id]);
+      if (!order) return { error: 'work order tidak ditemukan' };
+      const inventory = await this.check_inventory({ part_name: a.part_name });
+      if (!order.component_id || !inventory.found || !inventory.part_id
+        || order.part !== inventory.part_id || !await this.compatiblePart(order.component_id, inventory.part_id, order.case_id ?? null)) {
+        return { error: 'Pengadaan tertahan. Identifikasi dan verifikasi part untuk instance pada work order terlebih dahulu.' };
       }
+      const duplicate = await this.db.client.purchaseRequest.findFirst({ where: { work_order_id: a.work_order_id, part_name: inventory.part_id, status: 'menunggu persetujuan' } });
+      if (duplicate) return { id: duplicate.id, duplicate: true };
       const id = await this.db.nextId('PR', 'purchase_requests');
-      await this.db.client.purchaseRequest.create({ data: { id, part_name: a.part_name, qty, reason: a.reason, work_order_id: a.work_order_id || null, status: 'menunggu persetujuan', created_at: now() } });
-      return { id, part_name: a.part_name, qty, status: 'menunggu persetujuan' };
+      await this.db.client.purchaseRequest.create({ data: { id, part_name: inventory.part_id, qty, reason: a.reason, work_order_id: a.work_order_id, status: 'menunggu persetujuan', created_at: now() } });
+      return { id, part_name: inventory.part_id, qty, status: 'menunggu persetujuan' };
     });
   }
 
-  async create_work_order(a: { pump_id: string; title: string; description: string; priority: string; part?: string; case_id?: string; risk?: string; approved?: boolean }, inspection = false) {
+  async create_work_order(a: { pump_id: string; component_id?: string; title: string; description: string; priority: string; part?: string; case_id?: string; risk?: string; approved?: boolean }, inspection = false) {
     if (!['rendah', 'sedang', 'tinggi'].includes(a.priority)) return { error: 'priority harus rendah|sedang|tinggi' };
     if (!a.title || !a.description) return { error: 'title dan description wajib' };
     if (a.risk && !['rendah', 'sedang', 'tinggi'].includes(a.risk)) return { error: 'risk harus rendah|sedang|tinggi' };
@@ -238,10 +301,18 @@ export class ToolsService {
     const approvedCase = a.case_id ? await this.db.client.maintenanceCase.findUnique({ where: { id: a.case_id } }) : null;
     const state = asObj(approvedCase?.state, {});
     if (a.case_id && (!approvedCase || approvedCase.pump_id !== a.pump_id || state.pump_id !== a.pump_id)) return { error: 'kasus tidak sesuai dengan unit tindakan' };
+    const componentId = a.component_id ?? approvedCase?.component_id ?? null;
+    const component = componentId ? await this.db.client.assetComponent.findFirst({ where: { id: componentId, pump_id: a.pump_id } }) : null;
+    if (componentId && (!component || (approvedCase?.component_id && approvedCase.component_id !== componentId))) {
+      return { error: 'Instance pada work order tidak sesuai dengan unit atau kasus.' };
+    }
     if (!inspection) {
       const analysis = await this.analyze(a.pump_id);
       if ('error' in analysis) return { error: `Tindakan ditunda: ${analysis.error}` };
       if (!(await this.check_sensor_validity({ pump_id: a.pump_id })).valid) return { error: 'Sensor perlu diperiksa sebelum perbaikan.' };
+      if (component && component.ml_target !== (state.plan?.fault ?? analysis.label)) {
+        return { error: 'Diagnosis ML tidak mencakup instance ini. Gunakan pemeriksaan teknis.' };
+      }
       const highRisk = [a.risk, approvedCase?.risk, state.risk, state.plan?.risk, assessRisk(analysis.label, analysis.components, analysis.flags)].includes('tinggi');
       const approved = a.approved === true && !!state.approved_by && approvedCase?.status === 'menunggu_persetujuan' && !!state.plan;
       if (highRisk && !approved) return { error: 'tindakan berisiko tinggi membutuhkan persetujuan manusia', requires_approval: true };
@@ -257,22 +328,32 @@ export class ToolsService {
         if (byId.length === 1) resolvedPart = byId[0].part_id;
         else {
           const exact = await this.db.q<{ part_id: string; name: string | null }>('SELECT part_id, name FROM inventory WHERE LOWER(name)=LOWER($1) ORDER BY part_id', [rawPart]);
-          if (exact.length === 1) resolvedPart = exact[0].name ?? exact[0].part_id;
+          if (exact.length === 1) resolvedPart = exact[0].part_id;
           else if (exact.length > 1) return { error: 'Nama part cocok dengan beberapa item inventaris. Gunakan ID part dari check_inventory.' };
           else {
             const partial = await this.db.q<{ part_id: string; name: string | null }>("SELECT part_id, name FROM inventory WHERE LOWER(name) LIKE $1 ESCAPE '\\' ORDER BY part_id", [`%${this.escapeLike(rawPart)}%`]);
-            if (partial.length === 1) resolvedPart = partial[0].name ?? partial[0].part_id;
+            if (partial.length === 1) resolvedPart = partial[0].part_id;
             else return { error: 'Part tidak ditemukan secara unik di inventaris. Periksa nama atau ID part melalui check_inventory.' };
           }
         }
       } else resolvedPart = rawPart;
+      if (!componentId || !await this.compatiblePart(componentId, resolvedPart, a.case_id ?? null)) {
+        return { error: 'Part belum disetujui untuk instance ini. Buat work order pemeriksaan tanpa part.' };
+      }
     }
     return this.db.transaction(async () => {
       if (!await this.db.one('SELECT id FROM pumps WHERE id=$1 FOR UPDATE', [a.pump_id])) return { error: 'unit tidak ditemukan' };
-      const duplicate = await this.db.client.workOrder.findFirst({ where: { pump_id: a.pump_id, OR: [{ title: a.title }, ...(a.case_id ? [{ case_id: a.case_id }] : [])], status: { notIn: ['selesai', 'dibatalkan'] } } });
+      if (a.case_id && componentId) {
+        const linked = await this.db.client.maintenanceCase.updateMany({
+          where: { id: a.case_id, OR: [{ component_id: null }, { component_id: componentId }] },
+          data: { component_id: componentId },
+        });
+        if (!linked.count) return { error: 'Kasus merujuk ke instance komponen lain.' };
+      }
+      const duplicate = await this.db.client.workOrder.findFirst({ where: { pump_id: a.pump_id, component_id: componentId, OR: [{ title: a.title }, ...(a.case_id ? [{ case_id: a.case_id }] : [])], status: { notIn: ['selesai', 'dibatalkan'] } } });
       if (duplicate) return { id: duplicate.id, duplicate: true };
       const id = await this.db.nextId('WO', 'work_orders');
-      await this.db.client.workOrder.create({ data: { id, pump_id: a.pump_id, case_id: a.case_id || null, title: a.title, description: a.description, priority: a.priority, status: 'terbuka', part: resolvedPart, created_at: now() } });
+      await this.db.client.workOrder.create({ data: { id, pump_id: a.pump_id, component_id: componentId, case_id: a.case_id || null, title: a.title, description: a.description, priority: a.priority, status: 'terbuka', part: resolvedPart, created_at: now() } });
       return { id, pump_id: a.pump_id, priority: a.priority, status: 'terbuka' };
     });
   }

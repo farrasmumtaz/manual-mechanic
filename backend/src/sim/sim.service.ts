@@ -100,13 +100,13 @@ export class SimService {
       await this.push(id, this.sample(id));
     }
     if (this.tickN % 50 === 0) {
-      await this.db.x('DELETE FROM sensor_readings WHERE id IN (SELECT id FROM (SELECT id, ROW_NUMBER() OVER (PARTITION BY pump_id ORDER BY id DESC) rn FROM sensor_readings) t WHERE rn > $1)', [KEEP]);
+      await this.db.x('DELETE FROM sensor_readings WHERE id IN (SELECT id FROM (SELECT s.id, ROW_NUMBER() OVER (PARTITION BY s.pump_id ORDER BY s.id DESC) rn FROM sensor_readings s JOIN pumps p ON p.id = s.pump_id WHERE p.is_demo) t WHERE rn > $1)', [KEEP]);
     }
   }
 
   async recent(id: string, n: number): Promise<Reading[]> {
     const limit = Math.max(1, Math.min(Number.isFinite(n) ? Math.trunc(n) : 1, 300));
-    if (CONFIG.SIM_ENABLED) {
+    if (CONFIG.SIM_ENABLED && this.state[id]) {
       if (!this.ring[id]) {
         const rows = await this.db.q('SELECT ts, features FROM sensor_readings WHERE pump_id=$1 ORDER BY id DESC LIMIT $2', [id, KEEP]);
         this.ring[id] = rows.reverse().map((r: any) => ({ ts: Number(r.ts), features: asObj(r.features) }));
@@ -142,6 +142,7 @@ export class SimService {
 
   /** Persist demo recovery inside the work-order transaction; publish memory only after commit. */
   async recover(id: string, n = 5): Promise<Reading[]> {
+    if (!this.state[id]) return [];
     const readings: Reading[] = [];
     const t = now();
     for (let i = 0; i < n; i++) {

@@ -77,10 +77,14 @@ export default function ComponentDetailPanel({
           <p className="sub">{data.status_text}</p>
 
           <dl className="facility-facts">
-            <div><dt>Model aset</dt><dd>{data.pump_id} · {data.pump_model}</dd></div>
-            <div><dt>Part number terpasang</dt><dd><code>{data.installed_part_number}</code></dd></div>
-            <div><dt>Part terverifikasi</dt><dd>{data.confirmed_part_number ? <code>{data.confirmed_part_number}</code> : 'Belum terverifikasi'}</dd></div>
-            <div><dt>Sumber status</dt><dd>{SOURCE_LABEL[data.status_source] ?? data.status_source}</dd></div>
+            <div><dt>Unit HPU</dt><dd>{data.pump_id} · {data.pump_model ?? 'Model belum teridentifikasi'} {data.is_demo && '· Simulator'}</dd></div>
+            <div><dt>Identitas unit</dt><dd>{[data.pump_manufacturer, data.pump_configuration_code, data.pump_identity_source].filter(Boolean).join(' · ') || 'Belum didokumentasikan'}</dd></div>
+            <div><dt>Posisi · Jenis · Peran</dt><dd>{[data.position_code, data.component_key, data.component_role].filter(Boolean).join(' · ')}</dd></div>
+            <div><dt>Model dan seri komponen</dt><dd>{[data.manufacturer, data.model, data.series].filter(Boolean).join(' · ') || 'Belum teridentifikasi'}</dd></div>
+            <div><dt>Sumber identitas</dt><dd>{data.identity_source ?? 'Belum didokumentasikan'}</dd></div>
+            <div><dt>Part number terpasang</dt><dd>{data.installed_part_number ? <code>{data.installed_part_number}</code> : 'Belum teridentifikasi'}</dd></div>
+            <div><dt>{data.is_demo ? 'Part pengganti simulasi' : 'Part dikonfirmasi teknisi'}</dt><dd>{data.confirmed_part_number ? <code>{data.confirmed_part_number}</code> : 'Belum dikonfirmasi'}</dd></div>
+            <div><dt>Sumber status</dt><dd>{data.status_source === 'unknown' ? 'Belum diketahui' : SOURCE_LABEL[data.status_source] ?? data.status_source}</dd></div>
             <div><dt>Jenis gangguan</dt><dd>{data.fault_type}</dd></div>
             <div><dt>Keyakinan prediksi</dt><dd>{data.model_confidence != null ? pct(data.model_confidence) : '—'} <span className="sub">({data.confidence_disclaimer})</span></dd></div>
             <div><dt>Konfirmasi teknisi</dt><dd>{CONFIRM_LABEL[data.technician_confirmation] ?? data.technician_confirmation}</dd></div>
@@ -106,7 +110,7 @@ export default function ComponentDetailPanel({
 
           {data.sensor_evidence && (
             <div className="component-section">
-              <h4>Bukti Sensor Terbaru</h4>
+              <h4>Pembacaan Sensor Unit</h4>
               <div className="sensor-pills">
                 {Object.entries(data.sensor_evidence.readings).slice(0, 6).map(([k, v]) => (
                   <span key={k} className="badge b-info">{k}: {Number(v).toFixed(2)}</span>
@@ -120,7 +124,13 @@ export default function ComponentDetailPanel({
               <h4>Referensi Manual (RAG)</h4>
               <ul className="compact-list">
                 {data.manual_references.map((ref) => (
-                  <li key={ref.citation}><strong>{ref.citation}</strong>: {ref.excerpt}</li>
+                  <li key={ref.citation}>
+                    <span className="badge b-info">{ref.scope === 'specific' ? 'Berlaku untuk instance ini' : 'Referensi umum'}</span>{' '}
+                    <strong>{ref.citation}</strong>
+                    {ref.document?.manufacturer && <span> · {ref.document.manufacturer}</span>}
+                    {' '}{ref.excerpt}
+                    {ref.document?.url && /^https?:\/\//i.test(ref.document.url) && <> <a href={ref.document.url} target="_blank" rel="noreferrer">Buka dokumen</a></>}
+                  </li>
                 ))}
               </ul>
             </div>
@@ -132,7 +142,7 @@ export default function ComponentDetailPanel({
               <ul className="compact-list">
                 {data.maintenance_history.map((h) => (
                   <li key={h.id}>
-                    <strong>{h.id}</strong> ({h.verified ? 'Terverifikasi RAG' : 'Belum diverifikasi'}): {h.root_cause} — {h.action}
+                    <strong>{h.id}</strong> ({h.verified ? 'Ditinjau teknisi' : 'Belum ditinjau'}): {h.root_cause} — {h.action}
                   </li>
                 ))}
               </ul>

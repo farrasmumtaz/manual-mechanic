@@ -243,6 +243,9 @@ it('runs the autonomous monitor workflow without a chat request and skips the ne
   await sim.init(['Pump-91']);
   status.auto.enabled = true;
   const monitor = new MonitorService(db, sim, tools, agent, cases, testModule.get(RagService), status);
+  const computeStatus = monitor.computeStatus.bind(monitor);
+  jest.spyOn(monitor, 'computeStatus').mockImplementation(async (pumpId) =>
+    pumpId === 'Pump-91' ? computeStatus(pumpId) : { state: 'tidak ada data' });
   const fetch = jest.spyOn(global, 'fetch');
   await monitor.tick();
   const stored = await db.client.maintenanceCase.findFirst({ where: { pump_id: 'Pump-91' } });

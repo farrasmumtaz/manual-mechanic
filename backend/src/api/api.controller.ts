@@ -15,6 +15,7 @@ import { MlService } from '../ml/ml.service';
 import { MonitorService } from '../monitor/monitor.service';
 import { StatusStore } from '../monitor/status.store';
 import { SimService } from '../sim/sim.service';
+import { ToolsService } from '../tools/tools.service';
 
 const bad = (msg: string, code = 400) => new HttpException({ detail: msg }, code);
 const num = (v: any) => (v == null ? v : Number(v));
@@ -23,7 +24,8 @@ const num = (v: any) => (v == null ? v : Number(v));
 @UsePipes(new ValidationPipe({ whitelist: true, forbidNonWhitelisted: true, transform: true }))
 export class ApiController {
   constructor(private db: DbService, private agent: AgentService, private cases: CaseStore, private llm: LlmService,
-    private sim: SimService, private ml: MlService, private monitor: MonitorService, private status: StatusStore, private auth: AuthService) {}
+    private sim: SimService, private ml: MlService, private monitor: MonitorService, private status: StatusStore, private auth: AuthService,
+    private tools?: ToolsService) {}
 
   private fail<T>(r: T): T {
     if (r && typeof r === 'object' && (r as any).error) throw bad((r as any).error);
@@ -145,12 +147,14 @@ export class ApiController {
     const plan = c.plan;
     let preview: { title: string; priority: string; part: string | null; stock: number | null; inventory_found: boolean; skill: string; senior: boolean; existing_order: string | null } | null = null;
     if (plan && FAULT_LABEL[plan.fault]) {
-      const part = FAULT_PART[plan.fault] ?? '';
-      const escapedPart = part.toLowerCase().replace(/[\\%_]/g, '\\$&');
-      const inventory = part ? await this.db.one("SELECT name, stock FROM inventory WHERE LOWER(name) LIKE $1 ESCAPE '\\' ORDER BY part_id LIMIT 1", [`%${escapedPart}%`]) : null;
+      const component = await this.tools?.componentForDiagnosis(c.pump_id, plan.fault, id);
+      const candidate = FAULT_PART[plan.fault];
+      const stock = component && candidate ? await this.tools?.check_inventory({ part_name: candidate, component_id: component.id, case_id: id }) : null;
+      const inventory = stock?.found && 'compatible' in stock && stock.compatible ? stock : null;
+      const part = inventory?.name ?? null;
       const title = `${FAULT_LABEL[plan.fault]} pada ${c.pump_id}`;
       const existing = await this.db.client.workOrder.findFirst({ where: { pump_id: c.pump_id, title, status: { notIn: ['selesai', 'dibatalkan'] } }, select: { id: true } });
-      preview = { title, priority: ['rendah', 'sedang', 'tinggi'].includes(plan.risk) ? plan.risk : 'sedang', part: part || null, stock: inventory ? Number(inventory.stock) : null, inventory_found: !!inventory, skill: FAULT_SKILL[plan.fault] ?? 'mekanik', senior: plan.risk === 'tinggi', existing_order: existing?.id ?? null };
+      preview = { title, priority: ['rendah', 'sedang', 'tinggi'].includes(plan.risk) ? plan.risk : 'sedang', part, stock: inventory ? Number(inventory.stock) : null, inventory_found: !!inventory, skill: FAULT_SKILL[plan.fault] ?? 'mekanik', senior: plan.risk === 'tinggi', existing_order: existing?.id ?? null };
     }
     return { related, orders: orders.map((order) => ({ ...order, technician: order.technician?.name ?? null })), recent_closed: recentClosed.map((order) => ({ ...order, technician: order.technician?.name ?? null })), preview };
   }

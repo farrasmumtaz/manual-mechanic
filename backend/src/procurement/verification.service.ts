@@ -1,6 +1,7 @@
 import { BadRequestException, Injectable, NotFoundException } from '@nestjs/common';
 import { DbService } from '../db/db.service';
 import { AuditService } from './audit.service';
+import { eligibleCompatibility } from './component-compatibility';
 import type { CreateVerificationDto } from './procurement.dto';
 
 export interface ActorContext {
@@ -27,14 +28,17 @@ export class VerificationService {
 
     if (dto.case_id) {
       const kase = await this.db.client.maintenanceCase.findUnique({ where: { id: dto.case_id } });
-      if (!kase || kase.demo_session_id !== actor.demoSessionId) {
+      if (!kase || kase.demo_session_id !== actor.demoSessionId || kase.pump_id !== component.pump_id) {
         throw new NotFoundException(`Kasus ${dto.case_id} tidak ditemukan pada sesi aktif.`);
+      }
+      if (kase.component_id && kase.component_id !== component.id) {
+        throw new BadRequestException('Kasus merujuk ke instance komponen lain.');
       }
     }
 
     let confirmedPartId: string | null = null;
     let confirmedPartNumber: string | null = null;
-    const pumpModel = component.pump.model || 'HPU-55';
+    const pumpModel = component.pump.model;
 
     if (dto.status === 'confirmed_part') {
       if (!dto.confirmed_spare_part_id) {
@@ -53,17 +57,14 @@ export class VerificationService {
 
       const compat = await this.db.client.componentPartCompatibility.findFirst({
         where: {
-          pump_model: pumpModel,
-          component_key: component.component_key,
+          ...eligibleCompatibility(component),
           spare_part_id: dto.confirmed_spare_part_id,
         },
         include: { sparePart: true },
       });
 
-      if (!compat || !compat.approved || compat.verification_status !== 'verified') {
-        const reason = !compat
-          ? `Part ${dto.confirmed_spare_part_id} tidak terdaftar kompatibel untuk ${component.name} (${pumpModel}).`
-          : `Kompatibilitas part ${dto.confirmed_spare_part_id} masih berstatus '${compat.verification_status}' dan belum disetujui untuk PO.`;
+      if (!compat || !compat.sparePart.part_number || compat.part_number !== compat.sparePart.part_number) {
+        const reason = `Kompatibilitas part ${dto.confirmed_spare_part_id} belum disetujui untuk instance ${component.name} atau nomor part belum teridentifikasi.`;
         await this.audit.record({
           actor: actor.username,
           actorRole: actor.role,
@@ -82,6 +83,13 @@ export class VerificationService {
     }
 
     return this.db.transaction(async () => {
+      if (dto.case_id) {
+        const linked = await this.db.client.maintenanceCase.updateMany({
+          where: { id: dto.case_id, OR: [{ component_id: null }, { component_id: component.id }] },
+          data: { component_id: component.id },
+        });
+        if (!linked.count) throw new BadRequestException('Kasus merujuk ke instance komponen lain.');
+      }
       const id = await this.db.nextId('TV', 'technical_verifications');
       const row = await this.db.client.technicalVerification.create({
         data: {

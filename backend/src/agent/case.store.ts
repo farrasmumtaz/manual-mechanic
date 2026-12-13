@@ -75,7 +75,7 @@ export class CaseStore {
     const t = now();
     const exists = await this.db.one('SELECT id FROM cases WHERE id=$1', [caseId]);
     if (!exists) {
-      await this.db.x('INSERT INTO cases VALUES ($1,$2,$3,$4,$5,$6,$7,$8::jsonb,$9::jsonb,$10,$11,$12)',
+      await this.db.x('INSERT INTO cases (id,pump_id,status,fault,confidence,risk,summary,trace,state,created_at,updated_at,mode) VALUES ($1,$2,$3,$4,$5,$6,$7,$8::jsonb,$9::jsonb,$10,$11,$12)',
         [caseId, state?.pump_id ?? null, status, o.fault ?? null, o.conf ?? null, o.risk ?? null, o.summary ?? null,
           JSON.stringify(trace.items), JSON.stringify(state ?? {}), t, t, o.mode ?? 'policy']);
     } else {

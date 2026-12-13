@@ -1,5 +1,90 @@
 import { Type } from 'class-transformer';
-import { IsBoolean, IsIn, IsInt, IsNumber, IsOptional, IsString, Max, MaxLength, Min, MinLength } from 'class-validator';
+import { IsBoolean, IsIn, IsInt, IsNumber, IsOptional, IsString, IsUrl, Max, MaxLength, Min, MinLength } from 'class-validator';
+
+export class IdentityEvidenceDto {
+  @IsOptional() @IsIn(['public_product', 'installed_unit'])
+  evidence_kind?: 'public_product' | 'installed_unit';
+
+  @IsOptional() @IsString() @MaxLength(200)
+  evidence_document?: string;
+
+  @IsOptional() @IsString() @MaxLength(100)
+  evidence_revision?: string;
+
+  @IsOptional() @IsUrl({ protocols: ['http', 'https'], require_protocol: true }) @MaxLength(500)
+  evidence_url?: string;
+
+  @IsOptional() @IsString() @MaxLength(200)
+  evidence_location?: string;
+
+  @IsOptional() @IsString() @MaxLength(1000)
+  evidence_review?: string;
+}
+
+export class ComponentIdentityDto extends IdentityEvidenceDto {
+  @IsOptional() @IsString() @MaxLength(160)
+  manufacturer?: string;
+
+  @IsOptional() @IsString() @MaxLength(160)
+  model?: string;
+
+  @IsOptional() @IsString() @MaxLength(160)
+  series?: string;
+
+  @IsOptional() @IsString() @MaxLength(160)
+  installed_part_number?: string;
+
+  @IsOptional() @IsString() @MaxLength(1000)
+  identity_source?: string;
+
+  @IsOptional() @IsBoolean()
+  identity_verified?: boolean;
+}
+
+export class CreateComponentDto extends ComponentIdentityDto {
+  @IsString() @MinLength(1) @MaxLength(64)
+  pump_id!: string;
+
+  @IsString() @MinLength(1) @MaxLength(64)
+  position_code!: string;
+
+  @IsString() @MinLength(1) @MaxLength(64)
+  component_key!: string;
+
+  @IsString() @MinLength(1) @MaxLength(64)
+  component_role!: string;
+
+  @IsString() @MinLength(1) @MaxLength(160)
+  name!: string;
+}
+
+export class HpuIdentityDto extends IdentityEvidenceDto {
+  @IsOptional() @IsString() @MaxLength(160)
+  manufacturer?: string;
+
+  @IsOptional() @IsString() @MaxLength(160)
+  model?: string;
+
+  @IsOptional() @IsString() @MaxLength(160)
+  configuration_code?: string;
+
+  @IsString() @MinLength(1) @MaxLength(1000)
+  identity_source!: string;
+}
+
+export class RecordCompatibilityDto {
+  @IsString() @MinLength(1) @MaxLength(64)
+  spare_part_id!: string;
+
+  @IsString() @MinLength(1) @MaxLength(1000)
+  source!: string;
+
+  @IsOptional() @IsIn(['pending', 'verified', 'rejected'])
+  decision?: 'pending' | 'verified' | 'rejected';
+
+  @IsOptional() @IsString() @MaxLength(1000)
+  review_note?: string;
+}
 
 export class CreateVerificationDto {
   @IsOptional() @IsString() @MaxLength(64)
@@ -34,6 +119,9 @@ export class ReserveStockDto {
   @IsString() @MinLength(1) @MaxLength(64)
   part_id!: string;
 
+  @IsOptional() @IsString() @MaxLength(80)
+  component_id?: string;
+
   @Type(() => Number) @IsInt() @Min(1) @Max(50)
   qty!: number;
 
@@ -45,6 +133,9 @@ export class ReserveStockDto {
 }
 
 export class CompareProcurementDto {
+  @IsOptional() @IsString() @MaxLength(80)
+  component_id?: string;
+
   @IsString() @MinLength(1) @MaxLength(64)
   spare_part_id!: string;
 

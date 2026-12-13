@@ -54,6 +54,11 @@ export default function FacilityMap({ ov, updated, freshness, demoRole = false, 
   const [explosion, setExplosion] = useState<ExplosionControllerState>(createInitialExplosionState);
   const [activeSensorGroup, setActiveSensorGroup] = useState<SensorGroup | 'all'>('pressure');
   const [selectedItem, setSelectedItem] = useState<SelectedSceneItem>(null);
+  const [selectedComponentId, setSelectedComponentId] = useState<string | null>(null);
+  const selectSceneItem = useCallback((item: SelectedSceneItem) => {
+    setSelectedComponentId(null);
+    setSelectedItem(item);
+  }, []);
   const [hoveredItem, setHoveredItem] = useState<SelectedSceneItem>(null);
   const [projectedCallouts, setProjectedCallouts] = useState<ProjectedCalloutResult | null>(null);
   const [analyzing, setAnalyzing] = useState(false);
@@ -105,6 +110,7 @@ export default function FacilityMap({ ov, updated, freshness, demoRole = false, 
   useEffect(() => {
     setAnalysisError('');
     setSelectedItem(null);
+    setSelectedComponentId(null);
     setHoveredItem(null);
     setProjectedCallouts(null);
     if (selected) {
@@ -125,6 +131,7 @@ export default function FacilityMap({ ov, updated, freshness, demoRole = false, 
   const requestClose = useCallback(() => {
     closeClearsSelection.current = true;
     setSelectedItem(null);
+    setSelectedComponentId(null);
     if (immediate) {
       setExplosion(createInitialExplosionState());
       setZoom(1);
@@ -143,6 +150,7 @@ export default function FacilityMap({ ov, updated, freshness, demoRole = false, 
     setPan([0, 0]);
     setFocusSelection(false);
     setSelectedItem(null);
+    setSelectedComponentId(null);
     setExplosion((cur) => transitionClose(cur, performance.now(), immediate));
     setAnnouncement('Tampilan peta direset.');
   };
@@ -205,7 +213,10 @@ export default function FacilityMap({ ov, updated, freshness, demoRole = false, 
   ].filter(([key]) => ov.pumps.some((item) => (item.location ?? '').toLowerCase().includes(key)));
 
   const selectedPartObj = selectedItem?.kind === 'part' ? PARTS_3D.find((p) => p.id === selectedItem.id) : null;
-  const selectedBackendComponentId = selectedPartObj?.assetComponentKey && pump ? `${pump.id}:${selectedPartObj.assetComponentKey}` : null;
+  const selectedBackendComponentId = components.find((component) => component.id === selectedComponentId)?.id
+    ?? (selectedPartObj?.assetComponentKey
+      ? components.find((component) => component.ml_target === selectedPartObj.assetComponentKey)?.id
+      : null);
   const selectedSensorTelemetry = selectedItem?.kind === 'sensor' ? sensorsState[selectedItem.id] : null;
   const selectedNeutralPart = selectedPartObj && !selectedPartObj.assetComponentKey ? partsState[selectedPartObj.id] : null;
   const isExplodedView = Boolean(pump && explosion.phase !== 'overview');
@@ -268,7 +279,7 @@ export default function FacilityMap({ ov, updated, freshness, demoRole = false, 
                 activeSensorGroup={activeSensorGroup}
                 selectedItem={selectedItem}
                 hoveredItem={hoveredItem}
-                onSelectItem={setSelectedItem}
+                onSelectItem={selectSceneItem}
                 onHoverItem={setHoveredItem}
                 onProjectCallouts={setProjectedCallouts}
                 skipAnimation={skipAnimation}
@@ -282,7 +293,7 @@ export default function FacilityMap({ ov, updated, freshness, demoRole = false, 
                 activeSensorGroup={activeSensorGroup}
                 selectedItem={selectedItem}
                 hoveredItem={hoveredItem}
-                onSelectItem={setSelectedItem}
+                onSelectItem={selectSceneItem}
                 onHoverItem={setHoveredItem}
               />
             )}
@@ -312,11 +323,10 @@ export default function FacilityMap({ ov, updated, freshness, demoRole = false, 
             </div>
 
             <div className="component-list-fallback" aria-label="Daftar komponen unit">
-              <h4>Komponen Prediksi ML ({pump.id})</h4>
+              <h4>Komponen terpasang ({pump.id})</h4>
               {componentsQuery.isLoading ? <span className="sub">Memuat komponen…</span> : (
                 <div className="component-list-grid">
                   {components.map((comp) => {
-                    const partCfg = PARTS_3D.find((p) => p.assetComponentKey === comp.component_key);
                     const isSel = selectedBackendComponentId === comp.id;
                     return (
                       <button
@@ -324,9 +334,9 @@ export default function FacilityMap({ ov, updated, freshness, demoRole = false, 
                         type="button"
                         className={`facility-unit ${isSel ? 'is-selected' : ''}`}
                         aria-pressed={isSel}
-                        onClick={() => partCfg && setSelectedItem({ kind: 'part', id: partCfg.id })}
+                        onClick={() => { setSelectedItem(null); setSelectedComponentId(comp.id); }}
                       >
-                        <span>{comp.name}</span>
+                        <span>{comp.name} {comp.position_code && <small>· {comp.position_code}</small>}</span>
                         <span className={`badge ${comp.display_state === 'hijau' ? 'b-ok' : comp.display_state === 'kuning' ? 'b-warn' : comp.display_state === 'merah' ? 'b-bad' : 'b-info'}`}>
                           <span aria-hidden="true">{comp.status_icon}</span> {comp.display_state}
                         </span>
@@ -349,7 +359,7 @@ export default function FacilityMap({ ov, updated, freshness, demoRole = false, 
                       type="button"
                       className={`facility-unit ${isSel ? 'is-selected' : ''}`}
                       aria-pressed={isSel}
-                      onClick={() => setSelectedItem({ kind: 'sensor', id: s.id })}
+                      onClick={() => selectSceneItem({ kind: 'sensor', id: s.id })}
                     >
                       <span><strong>{s.key}</strong> · {s.virtual ? 'Virtual' : 'Fisik'}</span>
                       <span className="num">{st?.mean != null ? `${st.mean} ${s.unit}` : '—'}</span>
@@ -364,7 +374,7 @@ export default function FacilityMap({ ov, updated, freshness, demoRole = false, 
         {selectedBackendComponentId && (
           <ComponentDetailPanel
             componentId={selectedBackendComponentId}
-            onClose={() => setSelectedItem(null)}
+            onClose={() => selectSceneItem(null)}
             onOpenProcurement={onOpenProcurement}
           />
         )}

@@ -138,6 +138,10 @@ export const api = {
   // v2 Components, Verification, Procurement & Isolated Demo Mode
   components: (pumpId: string, signal?: AbortSignal) => req<AssetComponentSummary[]>(`/components?pump_id=${encodeURIComponent(pumpId)}`, { signal }),
   componentDetail: (componentId: string, signal?: AbortSignal) => req<AssetComponentDetail>(`/components/${encodeURIComponent(componentId)}`, { signal }),
+  saveHpuIdentity: (id: string, body: Record<string, string | boolean>) => post(`/pumps/${encodeURIComponent(id)}/identity`, body),
+  saveComponentIdentity: (id: string | null, body: Record<string, string | boolean>) => post<AssetComponentSummary>(
+    id ? `/components/${encodeURIComponent(id)}/identity` : '/components', body,
+  ),
   verifications: (params: { case_id?: string; component_id?: string } = {}, signal?: AbortSignal) => {
     const q = new URLSearchParams();
     if (params.case_id) q.set('case_id', params.case_id);
@@ -151,9 +155,9 @@ export const api = {
     confirmed_spare_part_id?: string; required_qty?: number; uncertainty_reason?: string;
   }) => post<TechnicalVerification>('/verifications', body),
   inventoryCheck: (part: string, qty = 1, signal?: AbortSignal) => req<InventoryCheckResult>(`/procurement/inventory-check?part=${encodeURIComponent(part)}&qty=${qty}`, { signal }),
-  reserveStock: (body: { part_id: string; qty: number; case_id?: string; work_order_id?: string }) => post('/procurement/reservations', body),
+  reserveStock: (body: { part_id: string; qty: number; component_id?: string; case_id?: string; work_order_id?: string }) => post('/procurement/reservations', body),
   compareProcurement: (body: {
-    spare_part_id: string; required_qty: number; downtime_cost_per_hour_idr?: number;
+    spare_part_id: string; component_id?: string; required_qty: number; downtime_cost_per_hour_idr?: number;
     operating_hours_per_day?: number; technician_wait_hours?: number; installation_hours?: number;
     assumption_label?: string; include_expired?: boolean;
   }) => post<ProcurementComparisonResult>('/procurement/compare', body),

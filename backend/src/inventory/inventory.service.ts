@@ -5,7 +5,7 @@ import { AdjustStockDto, CreatePartDto } from './inventory.dto';
 export class InventoryService {
   constructor(private readonly db: DbService) {}
   async create(data: CreatePartDto) {
-    try { return await this.db.client.inventory.create({ data }); }
+    try { return await this.db.client.inventory.create({ data: { ...data, part_number: data.part_number?.trim() || null } }); }
     catch (error: unknown) {
       if (error && typeof error === 'object' && 'code' in error && error.code === 'P2002') throw new ConflictException('ID part sudah digunakan.');
       throw error;

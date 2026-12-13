@@ -22,7 +22,7 @@ export class MonitorService implements OnApplicationBootstrap, OnModuleDestroy {
 
   async onApplicationBootstrap() {
     this.status.auto.enabled = CONFIG.AUTO_AGENT;
-    const pumps = await this.db.q('SELECT id FROM pumps ORDER BY id');
+    const pumps = await this.db.q('SELECT id FROM pumps WHERE is_demo ORDER BY id');
     await this.sim.init(pumps.map((p: any) => p.id));
     if (CONFIG.SIM_ENABLED && CONFIG.DEMO_SCENARIO) {
       this.sim.startScenario();

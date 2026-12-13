@@ -8,7 +8,7 @@ import { CONFIG, ROOT } from '../config';
 import { now } from '../domain';
 import { ADDITIONAL_DEMO_PUMPS } from './additional-demo-pumps';
 import { runtimeDatabaseUrl } from './connection-url';
-import { seedV2Catalog } from './v2-seed';
+import { DEMO_PART_METADATA, seedV2Catalog } from './v2-seed';
 
 /** Shape of legacy SQL projections. New mutations use generated Prisma model types. */
 export interface DbRow {
@@ -19,6 +19,7 @@ export interface DbRow {
   fault: string; confidence: number; risk: string; summary: string; mode: string;
   symptoms: string; root_cause: string; action: string; duration_min: number;
   stock: number; part_id: string; location: string; available: boolean; skill: string; level: string; contact: string;
+  component_id: string | null; part_number: string | null;
 }
 
 @Injectable()
@@ -74,7 +75,7 @@ export class DbService implements OnModuleInit, OnModuleDestroy {
       ['Pump-04', 'HPU Conveyor Hidrolik', 'Gudang, Area C', 'HPU-37', 'sedang'],
       ...ADDITIONAL_DEMO_PUMPS.map((pump) => [pump.id, pump.name, pump.location, pump.model, pump.criticality]),
     ];
-    for (const p of pumps) await this.x('INSERT INTO pumps VALUES ($1,$2,$3,$4,$5)', p);
+    for (const p of pumps) await this.x("INSERT INTO pumps (id,name,location,model,criticality,is_demo,identity_source) VALUES ($1,$2,$3,$4,$5,true,'Simulator ManualMechanic')", p);
     const inv = [
       ['SP-001', 'Seal kit pompa hidrolik', 2, 'Gudang A-1', 1],
       ['SP-002', 'Kumparan katup proporsional', 0, 'Gudang A-2', 1],
@@ -84,7 +85,11 @@ export class DbService implements OnModuleInit, OnModuleDestroy {
       ['SP-006', 'Filter oli', 8, 'Gudang C-1', 4],
       ['SP-007', 'Sensor getaran VS1', 1, 'Gudang C-2', 1],
     ];
-    for (const i of inv) await this.x('INSERT INTO inventory VALUES ($1,$2,$3,$4,$5)', i);
+    for (const i of inv) {
+      const part = DEMO_PART_METADATA[String(i[0])];
+      await this.x('INSERT INTO inventory (part_id,name,stock,location,min_stock,part_number,unit,spec_summary) VALUES ($1,$2,$3,$4,$5,$6,$7,$8)',
+        [...i, part.part_number, part.unit, part.spec_summary]);
+    }
     const techs = [
       ['T-01', 'Andi Pratama', 'mekanik', 'junior', true, '@andi'],
       ['T-02', 'Budi Santoso', 'listrik', 'junior', true, '@budi'],

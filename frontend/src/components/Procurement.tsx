@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from 'react';
 import { api } from '../api';
 import { Route, poJourney } from './Route';
 import { canSupervise, type Overview, type ProcurementComparisonResult, type PurchaseOrder, type Role } from '../types';
+import AssetIdentityForm from './AssetIdentityForm';
 import { errorMessage } from '../usePolling';
 
 function idr(n: number | null | undefined): string {
@@ -67,8 +68,8 @@ export default function Procurement({
   });
 
   useEffect(() => {
-    if (compsQuery.data?.length && !compsQuery.data.some((c) => c.id === componentId)) {
-      setComponentId(compsQuery.data[0].id);
+    if (compsQuery.data && !compsQuery.data.some((c) => c.id === componentId)) {
+      setComponentId(compsQuery.data[0]?.id ?? '');
     }
   }, [compsQuery.data, componentId]);
 
@@ -78,7 +79,9 @@ export default function Procurement({
     enabled: !!componentId,
   });
 
-  const activePartId = selectedPartId || compDetailQuery.data?.compatible_parts.find((c) => c.approved && c.verification_status === 'verified')?.spare_part_id || '';
+  const eligibleParts = compDetailQuery.data?.compatible_parts.filter((c) => c.eligible) ?? [];
+  const activePartId = eligibleParts.find((part) => part.spare_part_id === selectedPartId)?.spare_part_id
+    ?? eligibleParts[0]?.spare_part_id ?? '';
 
   const invCheckQuery = useQuery({
     queryKey: ['inventory-check', activePartId, requiredQty],
@@ -103,7 +106,9 @@ export default function Procurement({
     enabled: !!selectedPoId,
   });
 
-  const latestConfirmedVerification = verificationsQuery.data?.find((v) => v.status === 'confirmed_part') ?? null;
+  const latestVerification = verificationsQuery.data?.[0];
+  const latestConfirmedVerification = latestVerification?.status === 'confirmed_part'
+    && latestVerification.confirmed_spare_part_id === activePartId ? latestVerification : null;
   const isSupervisor = role === 'supervisor' || role === 'owner';
   const canDispatch = isSupervisor || role === 'procurement';
 
@@ -139,7 +144,7 @@ export default function Procurement({
 
   const handleReserveStock = () => runAction(async () => {
     if (!activePartId) return;
-    await api.reserveStock({ part_id: activePartId, qty: requiredQty });
+    await api.reserveStock({ part_id: activePartId, component_id: componentId, qty: requiredQty });
     flash('Stok gudang berhasil direservasi tanpa menerbitkan PO.');
   });
 
@@ -148,6 +153,7 @@ export default function Procurement({
     const rateNum = downtimeRate.trim() ? Number(downtimeRate) : undefined;
     const result = await api.compareProcurement({
       spare_part_id: activePartId,
+      component_id: componentId,
       required_qty: requiredQty,
       downtime_cost_per_hour_idr: rateNum && Number.isFinite(rateNum) ? rateNum : undefined,
       operating_hours_per_day: Number(opHours) || 8,
@@ -214,6 +220,27 @@ export default function Procurement({
         </div>
       </section>
 
+      {pumpId && isSupervisor && (
+        <AssetIdentityForm key={pumpId} pumpId={pumpId}
+          simulator={compDetailQuery.data?.is_demo ?? ov.pumps.find((pump) => pump.id === pumpId)?.is_demo ?? true}
+          component={compDetailQuery.data}
+          onSaved={async (id) => {
+            setComparison(null); setSelectedPartId('');
+            await compsQuery.refetch();
+            if (id && id !== componentId) setComponentId(id);
+            else if (componentId) await compDetailQuery.refetch();
+          }}
+        />
+      )}
+      {!!compDetailQuery.data?.manual_references.length && (
+        <details className="card card-b">
+          <summary>Referensi manual komponen terpilih</summary>
+          <ul>{compDetailQuery.data.manual_references.map((ref) => (
+            <li key={ref.citation}>{ref.scope === 'specific' ? 'Berlaku untuk instance ini' : 'Referensi umum'} · {ref.citation}</li>
+          ))}</ul>
+        </details>
+      )}
+
       <div className="procurement-grid">
         {/* Step 1: Pemeriksaan & Verifikasi Teknis */}
         <section className="card card-b" aria-labelledby="ver-title">
@@ -231,10 +258,11 @@ export default function Procurement({
           {verStatus === 'confirmed_part' && (
             <>
               <label className="field">Sparepart Kompatibel ({compDetailQuery.data?.pump_model ?? 'HPU'})
-                <select className="sel" value={activePartId} onChange={(e) => setSelectedPartId(e.target.value)}>
+                <select className="sel" value={activePartId} onChange={(e) => { setSelectedPartId(e.target.value); setComparison(null); }}>
+                  {!activePartId && <option value="">Belum ada part yang disetujui</option>}
                   {(compDetailQuery.data?.compatible_parts ?? []).map((cp) => (
-                    <option key={cp.id} value={cp.spare_part_id} disabled={!cp.approved || cp.verification_status !== 'verified'}>
-                      {cp.part_number} — {cp.part_name} ({cp.approved && cp.verification_status === 'verified' ? 'Terverifikasi' : `Belum disetujui: ${cp.verification_status}`})
+                    <option key={cp.id} value={cp.spare_part_id} disabled={!cp.eligible}>
+                      {cp.part_number} — {cp.part_name} ({cp.eligible ? cp.verification_status === 'simulated' ? 'Simulasi' : 'Terverifikasi' : 'Belum disetujui'})
                     </option>
                   ))}
                 </select>
@@ -263,7 +291,7 @@ export default function Procurement({
             <textarea className="input" rows={3} value={findings} onChange={(e) => setFindings(e.target.value)} placeholder="Catat hasil pengecekan fisik, tekanan, suhu, atau suara komponen…" />
           </label>
 
-          <button type="button" className="btn primary" disabled={busy || findings.trim().length < 3} onClick={handleSaveVerification}>
+          <button type="button" className="btn primary" disabled={busy || !componentId || findings.trim().length < 3 || (verStatus === 'confirmed_part' && !activePartId)} onClick={handleSaveVerification}>
             Simpan Verifikasi Teknis
           </button>
 
@@ -280,7 +308,7 @@ export default function Procurement({
           <h2 id="stock-title">2. Ketersediaan Stok Gudang</h2>
           {invCheckQuery.data?.found ? (
             <>
-              <p><strong>{invCheckQuery.data.name}</strong> (<code>{invCheckQuery.data.part_number ?? invCheckQuery.data.part_id}</code>) · Lokasi {invCheckQuery.data.location}</p>
+              <p><strong>{invCheckQuery.data.name}</strong> (<code>{invCheckQuery.data.part_number ?? 'Nomor part belum teridentifikasi'}</code>) · Lokasi {invCheckQuery.data.location}</p>
               <div className="row wrap">
                 <span className="badge b-info">Fisik: {groupNumber(invCheckQuery.data.physical_stock)}</span>
                 <span className="badge b-info">Direservasi: {groupNumber(invCheckQuery.data.reserved_stock)}</span>

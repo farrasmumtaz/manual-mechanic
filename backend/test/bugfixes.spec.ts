@@ -64,11 +64,11 @@ describe('Regression tests for audited backend bugs', () => {
     } as unknown as Analysis);
     const created = await tools.create_work_order({
       pump_id: 'Pump-01', title: 'Kebocoran pompa', description: 'Ganti seal',
-      priority: 'tinggi', risk: 'sedang', part: 'seal kit', case_id: 'C-1', approved: true,
+      priority: 'tinggi', risk: 'sedang', case_id: 'C-1', approved: true,
     });
     expect(created).toMatchObject({ id: 'WO-9999', status: 'terbuka' });
     expect(db.client.workOrder.create).toHaveBeenCalledWith(expect.objectContaining({
-      data: expect.objectContaining({ part: 'Seal kit pompa hidrolik' }),
+      data: expect.objectContaining({ part: '' }),
     }));
   });
 
