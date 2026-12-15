@@ -9,8 +9,10 @@ pub mod types;
 use crate::index::RagIndexCore;
 use crate::types::{
     ChunkInput, IndexStats, QueryVectorInfo, SearchHit, TermCountEntry, TermWeightEntry,
+    TimedSearchResult,
 };
 use napi_derive::napi;
+use std::time::Instant;
 
 #[napi]
 pub fn add(a: i32, b: i32) -> i32 {
@@ -89,6 +91,22 @@ impl NativeRagIndex {
         self.inner
             .search(&query, &eligible_chunk_ids, top_k)
             .map_err(napi::Error::from_reason)
+    }
+
+    #[napi]
+    pub fn search_timed(
+        &self,
+        query: String,
+        eligible_chunk_ids: Vec<String>,
+        top_k: u32,
+    ) -> napi::Result<TimedSearchResult> {
+        let start = Instant::now();
+        let hits = self
+            .inner
+            .search(&query, &eligible_chunk_ids, top_k)
+            .map_err(napi::Error::from_reason)?;
+        let internal_us = start.elapsed().as_secs_f64() * 1_000_000.0;
+        Ok(TimedSearchResult { hits, internal_us })
     }
 
     #[napi]

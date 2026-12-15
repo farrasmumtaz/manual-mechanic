@@ -44,6 +44,13 @@ pub struct SearchHit {
     pub score: f64,
 }
 
+#[napi(object)]
+#[derive(Debug, Clone)]
+pub struct TimedSearchResult {
+    pub hits: Vec<SearchHit>,
+    pub internal_us: f64,
+}
+
 #[derive(Debug, Clone)]
 pub struct IndexedChunk {
     pub id: String,

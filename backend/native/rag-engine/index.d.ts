@@ -13,6 +13,7 @@ export declare class NativeRagIndex {
   constructor()
   buildIndex(chunks: Array<ChunkInput>): IndexStats
   search(query: string, eligibleChunkIds: Array<string>, topK: number): Array<SearchHit>
+  searchTimed(query: string, eligibleChunkIds: Array<string>, topK: number): TimedSearchResult
   stats(): IndexStats
   docFrequency(term: string): number
   idfValue(term: string): number | null
@@ -59,6 +60,11 @@ export interface TermCountEntry {
 export interface TermWeightEntry {
   term: string
   weight: number
+}
+
+export interface TimedSearchResult {
+  hits: Array<SearchHit>
+  internalUs: number
 }
 
 export declare function tokenize(input: string): Array<string>
