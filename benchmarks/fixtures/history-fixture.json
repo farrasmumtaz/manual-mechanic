@@ -1,0 +1,89 @@
+{
+  "description": "Controlled deterministic maintenance history fixture for offline RAG baseline benchmarking (never touches production database).",
+  "records": [
+    {
+      "id": "HIST-FIX-001",
+      "pump_id": "Pump-01",
+      "component_id": "Pump-01:pump",
+      "fault": "pump",
+      "symptoms": "Tekanan keluaran PS1 turun di bawah 145 bar disertai suara kavitasi",
+      "root_cause": "Seal poros pompa utama aus akibat kontaminasi partikel",
+      "action": "LOTO, bongkar pompa, ganti seal kit SK-AX75-VIT dan bilas tangki oli",
+      "verified": true,
+      "verified_by": "supervisor",
+      "verified_at": "2026-12-01T08:30:00.000Z",
+      "demo_session_id": null,
+      "pump_is_demo": false
+    },
+    {
+      "id": "HIST-FIX-002",
+      "pump_id": "Pump-02",
+      "component_id": "Pump-02:cooler",
+      "fault": "cooler",
+      "symptoms": "Suhu outlet TS2 naik di atas 62°C dan efisiensi CE turun di bawah 30%",
+      "root_cause": "Sirip pendingin tersumbat debu pabrik dan aliran FS2 terhambat",
+      "action": "Bersihkan sirip pendingin dengan udara bertekanan rendah dan periksa filter bypass",
+      "verified": true,
+      "verified_by": "supervisor",
+      "verified_at": "2026-12-02T10:15:00.000Z",
+      "demo_session_id": null,
+      "pump_is_demo": false
+    },
+    {
+      "id": "HIST-FIX-003",
+      "pump_id": "Pump-03",
+      "component_id": "Pump-03:valve",
+      "fault": "valve",
+      "symptoms": "Katup proporsional 4/3 lambat merespons perubahan tekanan PS2",
+      "root_cause": "Kumparan solenoid 24VDC melemah dan spool lengket oleh varnish",
+      "action": "Ganti kumparan COIL-PR24-55 dan bersihkan spool dengan pelarut non-korosif",
+      "verified": true,
+      "verified_by": "owner",
+      "verified_at": "2026-12-03T14:00:00.000Z",
+      "demo_session_id": null,
+      "pump_is_demo": false
+    },
+    {
+      "id": "HIST-FIX-004",
+      "pump_id": "Pump-01",
+      "component_id": "Pump-01:accumulator",
+      "fault": "accumulator",
+      "symptoms": "Denyut tekanan PS4 membesar saat aktuator bergerak cepat",
+      "root_cause": "Tekanan pre-charge nitrogen turun akibat permeasi alami",
+      "action": "Depresurisasi sistem dan isi ulang nitrogen 99.99% memakai alat uji RE 50170",
+      "verified": true,
+      "verified_by": "supervisor",
+      "verified_at": "2026-12-04T09:20:00.000Z",
+      "demo_session_id": null,
+      "pump_is_demo": false
+    },
+    {
+      "id": "HIST-FIX-UNVERIFIED",
+      "pump_id": "Pump-01",
+      "component_id": "Pump-01:pump",
+      "fault": "pump",
+      "symptoms": "Dugaan awal belum dikonfirmasi teknisi",
+      "root_cause": "Belum diperiksa",
+      "action": "Menunggu pemeriksaan",
+      "verified": false,
+      "verified_by": null,
+      "verified_at": null,
+      "demo_session_id": null,
+      "pump_is_demo": false
+    },
+    {
+      "id": "HIST-FIX-DEMO",
+      "pump_id": "Pump-02",
+      "component_id": "Pump-02:cooler",
+      "fault": "cooler",
+      "symptoms": "Simulasi gangguan pendingin demo sandbox",
+      "root_cause": "Data simulasi",
+      "action": "Tidak boleh masuk RAG operasional",
+      "verified": true,
+      "verified_by": "demo-supervisor",
+      "verified_at": "2026-12-05T11:00:00.000Z",
+      "demo_session_id": "DEMO-FIX-001",
+      "pump_is_demo": true
+    }
+  ]
+}

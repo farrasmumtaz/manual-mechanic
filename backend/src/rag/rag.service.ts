@@ -35,7 +35,7 @@ interface Chunk {
   location?: CitationLocation;
 }
 
-function manualMatches(manual: ManualMetadata, component?: ManualComponent): boolean {
+export function manualMatches(manual: ManualMetadata, component?: ManualComponent): boolean {
   if (manual.scope === 'general') return true;
   if (manual.scope !== 'specific' || component?.identity_status !== 'verified') return false;
   const normalize = (value: unknown) => typeof value === 'string' ? value.trim().toLowerCase() : '';
@@ -54,8 +54,8 @@ const GENERAL_MANUALS = new Set([
   '06_akumulator_hidrolik.md', '07_interpretasi_sensor_dan_kebijakan_agent.md', '08_daftar_sparepart_dan_faq.md',
 ]);
 
-const STOP = new Set(['yang', 'dan', 'di', 'ke', 'dari', 'untuk', 'pada', 'atau', 'dengan', 'itu', 'ini', 'the', 'of', 'a']);
-const tokens = (s: string) => {
+export const STOP = new Set(['yang', 'dan', 'di', 'ke', 'dari', 'untuk', 'pada', 'atau', 'dengan', 'itu', 'ini', 'the', 'of', 'a']);
+export const tokens = (s: string) => {
   const w = (s.toLowerCase().match(/[a-z0-9]+/g) || []).filter((x) => !STOP.has(x));
   const out = [...w];
   for (let i = 0; i < w.length - 1; i++) out.push(`${w[i]}_${w[i + 1]}`);

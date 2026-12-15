@@ -16,7 +16,10 @@
     "start:dev": "nest start --watch",
     "prestart:dev": "prisma generate",
     "pretest": "prisma generate",
-    "test": "node --experimental-vm-modules node_modules/jest/bin/jest.js --runInBand --forceExit"
+    "test": "node --experimental-vm-modules node_modules/jest/bin/jest.js --runInBand --forceExit",
+    "benchmark:rag:baseline": "npm run build && node ../benchmarks/scripts/run-rag-benchmark.mjs --mode=baseline",
+    "benchmark:rag:quick": "npm run build && node ../benchmarks/scripts/run-rag-benchmark.mjs --mode=quick",
+    "benchmark:rag:full": "npm run build && node ../benchmarks/scripts/run-rag-benchmark.mjs --mode=full"
   },
   "dependencies": {
     "@nestjs/common": "12.1.3",

@@ -1,0 +1,170 @@
+[
+  {
+    "id": "q01-id-pump-leak",
+    "category": "indonesian_hydraulic",
+    "query": "kebocoran internal pompa tekanan ps1 turun drastis",
+    "k": 3,
+    "kind": "manual"
+  },
+  {
+    "id": "q02-en-bladder-precharge",
+    "category": "english_technical",
+    "query": "bladder accumulator nitrogen precharge pressure check procedure",
+    "k": 3,
+    "kind": "manual"
+  },
+  {
+    "id": "q03-model-hab4x",
+    "category": "model_component_number",
+    "query": "HAB-4X RE 50170-B R901200926",
+    "k": 3,
+    "kind": "manual"
+  },
+  {
+    "id": "q04-model-pgh3x",
+    "category": "model_component_number",
+    "query": "PGH-3X RE 10227-B ABUKG 4X",
+    "k": 3,
+    "kind": "manual"
+  },
+  {
+    "id": "q05-short-cooler",
+    "category": "short",
+    "query": "pendingin oli",
+    "k": 3,
+    "kind": "manual"
+  },
+  {
+    "id": "q06-short-loto",
+    "category": "short",
+    "query": "LOTO",
+    "k": 3,
+    "kind": "manual"
+  },
+  {
+    "id": "q07-long-troubleshooting",
+    "category": "long",
+    "query": "katup proporsional mengalami respons lambat atau tersendat saat tekanan kerja meningkat suhu oli TS1 dan TS2 naik melebihi batas normal aliran FS1 menurun pada sirkuit utama",
+    "k": 5,
+    "kind": null
+  },
+  {
+    "id": "q08-long-maintenance",
+    "category": "long",
+    "query": "prosedur keselamatan pelepasan tekanan hidrolik sebelum penggantian seal kit pompa utama dan pemeriksaan kekencangan baut flange serta pembersihan sirip pendingin",
+    "k": 5,
+    "kind": "manual"
+  },
+  {
+    "id": "q09-zero-hit",
+    "category": "zero_hit",
+    "query": "xyznonexistenttoken998877 quantumfluxcapacitor",
+    "k": 3,
+    "kind": null
+  },
+  {
+    "id": "q10-stopwords-only",
+    "category": "stopwords_only",
+    "query": "yang dan di ke dari untuk pada atau dengan itu ini the of a",
+    "k": 3,
+    "kind": null
+  },
+  {
+    "id": "q11-bigram-exact",
+    "category": "bigram",
+    "query": "tekanan_kerja kebocoran_internal katup_proporsional",
+    "k": 3,
+    "kind": "manual"
+  },
+  {
+    "id": "q12-bigram-phrase",
+    "category": "bigram",
+    "query": "sirip pendingin tersumbat debu",
+    "k": 3,
+    "kind": "manual"
+  },
+  {
+    "id": "q13-unicode-symbols",
+    "category": "unicode",
+    "query": "suhu oli ≥ 65°C ± 2°C viskositas ISO VG 46 — pemeriksaan",
+    "k": 3,
+    "kind": null
+  },
+  {
+    "id": "q14-unicode-accents",
+    "category": "unicode",
+    "query": "précision contrôle pression hydraulique µm filter 10µm",
+    "k": 3,
+    "kind": null
+  },
+  {
+    "id": "q15-filter-verified-comp",
+    "category": "eligibility_filter",
+    "query": "pre-charge nitrogen akumulator bladder",
+    "k": 3,
+    "kind": "manual",
+    "component": {
+      "id": "Pump-01:accumulator",
+      "manufacturer": "Bosch Rexroth",
+      "model": "HAB",
+      "series": "4X",
+      "identity_status": "verified"
+    }
+  },
+  {
+    "id": "q16-filter-unverified-comp",
+    "category": "eligibility_filter",
+    "query": "pre-charge nitrogen akumulator bladder",
+    "k": 3,
+    "kind": "manual",
+    "component": {
+      "id": "Pump-02:accumulator",
+      "manufacturer": "Bosch Rexroth",
+      "model": "HAB",
+      "series": "4X",
+      "identity_status": "pending"
+    }
+  },
+  {
+    "id": "q17-history-pump",
+    "category": "history_filter",
+    "query": "seal pompa aus kebocoran internal tekanan turun",
+    "k": 3,
+    "kind": "history",
+    "component": {
+      "id": "Pump-01:pump",
+      "manufacturer": null,
+      "model": null,
+      "series": null,
+      "identity_status": "unknown"
+    }
+  },
+  {
+    "id": "q18-history-cooler",
+    "category": "history_filter",
+    "query": "sirip pendingin kotor suhu oli tinggi",
+    "k": 3,
+    "kind": "history",
+    "component": {
+      "id": "Pump-02:cooler",
+      "manufacturer": null,
+      "model": null,
+      "series": null,
+      "identity_status": "unknown"
+    }
+  },
+  {
+    "id": "q19-sensor-thresholds",
+    "category": "indonesian_hydraulic",
+    "query": "interpretasi sensor CE CP SE anomali threshold confidence",
+    "k": 3,
+    "kind": "manual"
+  },
+  {
+    "id": "q20-sparepart-sku",
+    "category": "model_component_number",
+    "query": "SK-AX75-VIT COIL-PR24-75 FLT-HYD-10M",
+    "k": 3,
+    "kind": null
+  }
+]
