@@ -20,6 +20,7 @@
     "test:native:parity": "npm run build && node native/rag-engine/test-tokenizer-parity.mjs",
     "test:native:tfidf-parity": "npm run build && node native/rag-engine/test-tfidf-parity.mjs",
     "test:native:retrieval-parity": "npm run build && node native/rag-engine/test-retrieval-parity.mjs",
+    "test:native:dual-parity": "npm run build && node native/rag-engine/test-dual-engine-parity.mjs",
     "benchmark:rag:baseline": "npm run build && node --expose-gc ../benchmarks/scripts/run-rag-benchmark.mjs --mode=baseline --revision=rev2",
     "benchmark:rag:quick": "npm run build && node --expose-gc ../benchmarks/scripts/run-rag-benchmark.mjs --mode=quick",
     "benchmark:rag:full": "npm run build && node --expose-gc ../benchmarks/scripts/run-rag-benchmark.mjs --mode=full"

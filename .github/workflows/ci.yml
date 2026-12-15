@@ -134,4 +134,5 @@ jobs:
           node native/rag-engine/test-tokenizer-parity.mjs
           node native/rag-engine/test-tfidf-parity.mjs
           node native/rag-engine/test-retrieval-parity.mjs
+          node native/rag-engine/test-dual-engine-parity.mjs
 
