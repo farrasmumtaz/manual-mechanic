@@ -16,6 +16,16 @@ assert.throws(
   (err) => err instanceof Error && err.message.includes('Input cannot be empty'),
 );
 
+assert.deepEqual(native.tokenize('Tekanan dan suhu pada pompa'), [
+  'tekanan',
+  'suhu',
+  'pompa',
+  'tekanan_suhu',
+  'suhu_pompa',
+]);
+assert.deepEqual(native.tokenize(''), []);
+assert.deepEqual(native.tokenize('yang dan di the of a'), []);
+
 console.log(
   JSON.stringify({
     status: 'PASS',

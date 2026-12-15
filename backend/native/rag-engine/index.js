@@ -839,4 +839,5 @@ module.exports.add = nativeBinding.add
 module.exports.engineVersion = nativeBinding.engineVersion
 module.exports.normalizeLabel = nativeBinding.normalizeLabel
 module.exports.splitKeywords = nativeBinding.splitKeywords
+module.exports.tokenize = nativeBinding.tokenize
 module.exports.validateNonEmpty = nativeBinding.validateNonEmpty

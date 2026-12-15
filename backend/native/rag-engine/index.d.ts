@@ -17,4 +17,6 @@ export declare function normalizeLabel(input: string): string
 
 export declare function splitKeywords(input: string): Array<string>
 
+export declare function tokenize(input: string): Array<string>
+
 export declare function validateNonEmpty(input: string): string

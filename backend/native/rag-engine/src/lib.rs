@@ -1,5 +1,7 @@
 #![deny(clippy::all)]
 
+pub mod tokenizer;
+
 use napi_derive::napi;
 
 #[napi]
@@ -37,6 +39,11 @@ pub fn validate_non_empty(input: String) -> napi::Result<String> {
     Ok(trimmed.to_string())
 }
 
+#[napi]
+pub fn tokenize(input: String) -> Vec<String> {
+    tokenizer::tokenize(&input)
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -70,5 +77,13 @@ mod tests {
         assert_eq!(validate_non_empty("  ok  ".to_string()).unwrap(), "ok");
         let err = validate_non_empty("   ".to_string()).unwrap_err();
         assert!(err.reason.contains("Input cannot be empty"));
+    }
+
+    #[test]
+    fn test_tokenize_export() {
+        assert_eq!(
+            tokenize("Tekanan dan suhu pada pompa".to_string()),
+            vec!["tekanan", "suhu", "pompa", "tekanan_suhu", "suhu_pompa"]
+        );
     }
 }

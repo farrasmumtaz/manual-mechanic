@@ -17,6 +17,7 @@
     "prestart:dev": "prisma generate",
     "pretest": "prisma generate",
     "test": "node --experimental-vm-modules node_modules/jest/bin/jest.js --runInBand --forceExit",
+    "test:native:parity": "npm run build && node native/rag-engine/test-tokenizer-parity.mjs",
     "benchmark:rag:baseline": "npm run build && node --expose-gc ../benchmarks/scripts/run-rag-benchmark.mjs --mode=baseline --revision=rev2",
     "benchmark:rag:quick": "npm run build && node --expose-gc ../benchmarks/scripts/run-rag-benchmark.mjs --mode=quick",
     "benchmark:rag:full": "npm run build && node --expose-gc ../benchmarks/scripts/run-rag-benchmark.mjs --mode=full"
