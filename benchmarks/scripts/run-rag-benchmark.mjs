@@ -1,4 +1,4 @@
-import { execSync } from 'node:child_process';
+import { execFileSync, execSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
 import * as fs from 'node:fs';
 import * as os from 'node:os';
@@ -19,23 +19,103 @@ const { CONFIG } = require(path.join(BACKEND_DIR, 'dist', 'config.js'));
 const { RagService, tokens, manualMatches } = require(path.join(BACKEND_DIR, 'dist', 'rag', 'rag.service.js'));
 
 function parseArgs(argv) {
-  const opts = { mode: 'quick', maxChunks: Infinity };
+  const opts = { mode: 'quick', maxChunks: Infinity, revision: null };
   for (const arg of argv) {
     if (arg.startsWith('--mode=')) opts.mode = arg.slice(7);
     else if (arg.startsWith('--max-chunks=')) opts.maxChunks = Number(arg.slice(13)) || Infinity;
+    else if (arg.startsWith('--revision=')) opts.revision = arg.slice(11) || null;
   }
   return opts;
 }
 
 function gitInfo() {
+  const runGit = (cmd) => execSync(cmd, { cwd: ROOT_DIR, encoding: 'utf8' }).trim();
   try {
-    const sha = execSync('git rev-parse --short HEAD', { cwd: ROOT_DIR, encoding: 'utf8' }).trim();
-    const fullSha = execSync('git rev-parse HEAD', { cwd: ROOT_DIR, encoding: 'utf8' }).trim();
-    const branch = execSync('git branch --show-current', { cwd: ROOT_DIR, encoding: 'utf8' }).trim();
-    const status = execSync('git status --short', { cwd: ROOT_DIR, encoding: 'utf8' }).trim();
-    return { sha, fullSha, branch, dirty: status.length > 0, workingTreeFiles: status ? status.split(/\r?\n/).length : 0 };
+    const sha = runGit('git rev-parse --short HEAD');
+    const fullSha = runGit('git rev-parse HEAD');
+    const branch = runGit('git branch --show-current');
+    const status = runGit('git status --short');
+    let sourceCommitSha = fullSha;
+    let harnessCommitSha = fullSha;
+    try {
+      sourceCommitSha = runGit('git log -n 1 --format=%H -- backend/src/rag') || fullSha;
+    } catch { /* fallback */ }
+    try {
+      harnessCommitSha = runGit('git log -n 1 --format=%H -- benchmarks') || fullSha;
+    } catch { /* fallback */ }
+    const changedFiles = status ? status.split(/\r?\n/) : [];
+    return {
+      sha,
+      fullSha,
+      branch,
+      sourceCommitSha,
+      harnessCommitSha,
+      dirty: changedFiles.length > 0,
+      workingTreeFiles: changedFiles.length,
+      workingTreeStatusSummary: changedFiles.slice(0, 30),
+    };
   } catch {
-    return { sha: 'unknown', fullSha: 'unknown', branch: 'unknown', dirty: true, workingTreeFiles: -1 };
+    return {
+      sha: 'unknown',
+      fullSha: 'unknown',
+      branch: 'unknown',
+      sourceCommitSha: 'unknown',
+      harnessCommitSha: 'unknown',
+      dirty: true,
+      workingTreeFiles: -1,
+      workingTreeStatusSummary: [],
+    };
+  }
+}
+
+function sampleExternalOsMemory() {
+  if (process.platform === 'win32') {
+    try {
+      const out = execFileSync(
+        'powershell.exe',
+        [
+          '-NoProfile',
+          '-Command',
+          `(Get-Process -Id ${process.pid}) | Select-Object WorkingSet64,PeakWorkingSet64,PrivateMemorySize64 | ConvertTo-Json -Compress`,
+        ],
+        { encoding: 'utf8', timeout: 5000 },
+      ).trim();
+      const parsed = JSON.parse(out);
+      return {
+        method: 'windows_get_process_PeakWorkingSet64',
+        working_set_bytes: parsed.WorkingSet64 ?? null,
+        peak_working_set_bytes: parsed.PeakWorkingSet64 ?? null,
+        private_memory_bytes: parsed.PrivateMemorySize64 ?? null,
+        note: 'PeakWorkingSet64 is the OS process-lifetime high-water mark across all scenarios in this Node process.',
+      };
+    } catch (err) {
+      return {
+        method: 'windows_get_process_PeakWorkingSet64',
+        error: String(err?.message || err),
+        working_set_bytes: null,
+        peak_working_set_bytes: null,
+        private_memory_bytes: null,
+      };
+    }
+  }
+  try {
+    const status = fs.readFileSync('/proc/self/status', 'utf8');
+    const vmRssKb = Number(status.match(/VmRSS:\s+(\d+)/)?.[1] || 0);
+    const vmHwmKb = Number(status.match(/VmHWM:\s+(\d+)/)?.[1] || 0);
+    return {
+      method: 'linux_proc_self_status_VmHWM',
+      working_set_bytes: vmRssKb * 1024,
+      peak_working_set_bytes: vmHwmKb * 1024,
+      private_memory_bytes: null,
+      note: 'VmHWM is the OS process-lifetime high-water mark across all scenarios in this Node process.',
+    };
+  } catch {
+    return {
+      method: 'unavailable',
+      working_set_bytes: null,
+      peak_working_set_bytes: null,
+      private_memory_bytes: null,
+    };
   }
 }
 
@@ -88,7 +168,6 @@ function computeCorpusStats(knowledgeDir, historyRows) {
   let totalTokens = 0;
   const vocab = new Set();
   const chunkLengths = [];
-  const chunkTokenCounts = [];
   let manualChunkCount = 0;
   const hash = createHash('sha256');
 
@@ -109,7 +188,6 @@ function computeCorpusStats(knowledgeDir, historyRows) {
       manualChunkCount++;
       chunkLengths.push(chunkText.length);
       const toks = tokens(chunkText);
-      chunkTokenCounts.push(toks.length);
       totalTokens += toks.length;
       for (const t of toks) vocab.add(t);
     }
@@ -125,7 +203,6 @@ function computeCorpusStats(knowledgeDir, historyRows) {
     hash.update(chunkText);
     chunkLengths.push(chunkText.length);
     const toks = tokens(chunkText);
-    chunkTokenCounts.push(toks.length);
     totalTokens += toks.length;
     for (const t of toks) vocab.add(t);
   }
@@ -156,7 +233,6 @@ function measureStageBreakdown(rag, queries) {
   const chunks = rag.chunks;
   const idf = rag.idf;
 
-  // 1. Tokenization micro-benchmark
   const tokSamples = [];
   for (const q of queries) {
     const t0 = performance.now();
@@ -164,7 +240,6 @@ function measureStageBreakdown(rag, queries) {
     tokSamples.push(performance.now() - t0);
   }
 
-  // 2. Index TF-IDF math micro-benchmark (isolated from file/DB I/O)
   const tIdx0 = performance.now();
   const df = new Map();
   const docTfs = new Array(chunks.length);
@@ -187,7 +262,6 @@ function measureStageBreakdown(rag, queries) {
   }
   const indexComputeOnlyMs = Math.round((performance.now() - tIdx0) * 10000) / 10000;
 
-  // 3. Query vector, eligibility filtering, cosine similarity, ranking, citation
   const qvSamples = [];
   const filterSamples = [];
   const cosineSamples = [];
@@ -195,7 +269,6 @@ function measureStageBreakdown(rag, queries) {
   const citationSamples = [];
 
   for (const q of queries) {
-    // Query vector construction
     const tQv0 = performance.now();
     const qt = new Map();
     for (const t of tokens(q.query)) qt.set(t, (qt.get(t) || 0) + 1);
@@ -211,7 +284,6 @@ function measureStageBreakdown(rag, queries) {
     qn = Math.sqrt(qn) || 1;
     qvSamples.push(performance.now() - tQv0);
 
-    // Eligibility filtering
     const tF0 = performance.now();
     const eligible = [];
     for (let i = 0; i < chunks.length; i++) {
@@ -223,7 +295,6 @@ function measureStageBreakdown(rag, queries) {
     }
     filterSamples.push(performance.now() - tF0);
 
-    // Cosine similarity
     const tC0 = performance.now();
     const scored = [];
     for (let i = 0; i < eligible.length; i++) {
@@ -238,13 +309,11 @@ function measureStageBreakdown(rag, queries) {
     }
     cosineSamples.push(performance.now() - tC0);
 
-    // Ranking
     const tR0 = performance.now();
     scored.sort((a, b) => b[0] - a[0]);
     const topK = scored.slice(0, q.k || 3);
     rankSamples.push(performance.now() - tR0);
 
-    // Citation construction
     const tCit0 = performance.now();
     topK.map(([s, c]) => {
       const document = c.manual && {
@@ -279,11 +348,148 @@ function measureStageBreakdown(rag, queries) {
   };
 }
 
-async function runScenario({ name, knowledgeDir, historyRows, queries, warmupRuns, repetitions, rawRowsOut }) {
+async function measureEventLoopContention(rag, queries, chunkCount) {
+  const elMonitor = monitorEventLoopDelay({ resolution: 10 });
+  elMonitor.enable();
+  const eluStart = performance.eventLoopUtilization();
+
+  const intervalMs = 10;
+  let lastTick = performance.now();
+  const drifts = [];
+  const timer = setInterval(() => {
+    const now = performance.now();
+    const drift = Math.max(0, now - lastTick - intervalMs);
+    drifts.push(drift);
+    lastTick = now;
+  }, intervalMs);
+
+  const ticks = chunkCount >= 5000 ? 25 : 40;
+  const queriesPerTick = chunkCount >= 5000 ? 1 : 10;
+  let qIdx = 0;
+
+  try {
+    for (let t = 0; t < ticks; t++) {
+      for (let j = 0; j < queriesPerTick; j++) {
+        const q = queries[qIdx % queries.length];
+        qIdx++;
+        await rag.search(q.query, q.k || 3, q.kind || undefined, q.component || undefined);
+      }
+      await new Promise((resolve) => setImmediate(resolve));
+    }
+    await new Promise((resolve) => setTimeout(resolve, 25));
+  } finally {
+    clearInterval(timer);
+    elMonitor.disable();
+  }
+
+  const eluDelta = performance.eventLoopUtilization(eluStart);
+  const driftSummary = summarizeLatencies(drifts);
+  return {
+    workload: 'async_interleaved_setImmediate_with_10ms_timer_probe',
+    ticks_executed: ticks,
+    queries_per_tick: queriesPerTick,
+    event_loop_delay_p50_ms: Math.round((elMonitor.percentile(50) / 1e6) * 1000) / 1000,
+    event_loop_delay_p95_ms: Math.round((elMonitor.percentile(95) / 1e6) * 1000) / 1000,
+    event_loop_delay_p99_ms: Math.round((elMonitor.percentile(99) / 1e6) * 1000) / 1000,
+    event_loop_delay_max_ms: Math.round((elMonitor.max / 1e6) * 1000) / 1000,
+    event_loop_utilization: Math.round(eluDelta.utilization * 10000) / 10000,
+    elu_active_ms: Math.round(eluDelta.active * 1000) / 1000,
+    elu_idle_ms: Math.round(eluDelta.idle * 1000) / 1000,
+    timer_probe: {
+      interval_ms: intervalMs,
+      ticks_observed: drifts.length,
+      drift_p50_ms: driftSummary.p50Ms,
+      drift_p95_ms: driftSummary.p95Ms,
+      drift_max_ms: driftSummary.maxMs,
+    },
+  };
+}
+
+async function measureInstrumentationOverhead(knowledgeDir, historyRows, queries) {
+  const prevDir = CONFIG.KNOWLEDGE_DIR;
+  CONFIG.KNOWLEDGE_DIR = knowledgeDir;
+  const reps = 10;
+  try {
+    const rag = new RagService(makeMockDb(historyRows));
+    await rag.build();
+    // Warm-up
+    for (let w = 0; w < 2; w++) {
+      for (const q of queries) {
+        await rag.search(q.query, q.k || 3, q.kind || undefined, q.component || undefined);
+      }
+    }
+
+    // 1. Uninstrumented control pass (only outer performance.now)
+    const u0 = performance.now();
+    for (let rep = 0; rep < reps; rep++) {
+      for (const q of queries) {
+        await rag.search(q.query, q.k || 3, q.kind || undefined, q.component || undefined);
+      }
+    }
+    const uninstrumentedMs = performance.now() - u0;
+
+    // 2. Instrumented treatment pass (GC observer, EL delay, 5ms RSS sampler, per-query timing, CSV formatting)
+    let gcEvents = 0;
+    const gcObs = new PerformanceObserver((list) => {
+      gcEvents += list.getEntries().length;
+    });
+    gcObs.observe({ entryTypes: ['gc'] });
+    const elMonitor = monitorEventLoopDelay({ resolution: 10 });
+    elMonitor.enable();
+    let peak = 0;
+    const sampler = setInterval(() => {
+      const r = process.memoryUsage().rss;
+      if (r > peak) peak = r;
+    }, 5);
+    const dummyCsv = [];
+
+    const i0 = performance.now();
+    for (let rep = 0; rep < reps; rep++) {
+      for (const q of queries) {
+        const t0 = performance.now();
+        const hits = await rag.search(q.query, q.k || 3, q.kind || undefined, q.component || undefined);
+        const dt = performance.now() - t0;
+        dummyCsv.push(`${rep},${q.id},${Math.round(dt * 10000) / 10000},${hits.length}`);
+      }
+    }
+    const instrumentedMs = performance.now() - i0;
+
+    clearInterval(sampler);
+    elMonitor.disable();
+    gcObs.disconnect();
+
+    const overheadMs = instrumentedMs - uninstrumentedMs;
+    const overheadPct = uninstrumentedMs > 0 ? (overheadMs / uninstrumentedMs) * 100 : 0;
+    return {
+      scenario: 'synthetic_1000',
+      queries_per_pass: reps * queries.length,
+      uninstrumented_wall_ms: Math.round(uninstrumentedMs * 1000) / 1000,
+      instrumented_wall_ms: Math.round(instrumentedMs * 1000) / 1000,
+      overhead_ms: Math.round(overheadMs * 1000) / 1000,
+      overhead_pct: Math.round(overheadPct * 100) / 100,
+      gc_events_during_treatment: gcEvents,
+      verdict: Math.abs(overheadPct) <= 5 ? 'negligible (<= 5%)' : 'moderate (> 5%)',
+    };
+  } finally {
+    CONFIG.KNOWLEDGE_DIR = prevDir;
+  }
+}
+
+async function runScenario({
+  name,
+  corpusClassification,
+  knowledgeDir,
+  historyRows,
+  queries,
+  warmupRuns,
+  repetitions,
+  rawRowsOut,
+}) {
   const prevDir = CONFIG.KNOWLEDGE_DIR;
   CONFIG.KNOWLEDGE_DIR = knowledgeDir;
 
-  // GC & Event Loop Observers
+  if (typeof global.gc === 'function') global.gc();
+
   let gcCount = 0;
   let gcTotalDurationMs = 0;
   const gcObs = new PerformanceObserver((list) => {
@@ -294,45 +500,60 @@ async function runScenario({ name, knowledgeDir, historyRows, queries, warmupRun
   });
   gcObs.observe({ entryTypes: ['gc'] });
 
-  const elMonitor = monitorEventLoopDelay({ resolution: 10 });
-  elMonitor.enable();
-
   const initialMem = process.memoryUsage();
-  let peakRss = initialMem.rss;
+  let overallPeakRss = initialMem.rss;
+  let activePhase = 'init';
+  let buildPeakRss = initialMem.rss;
+  let searchPeakRss = 0;
+  let rebuildPeakRss = 0;
+
   const memSampler = setInterval(() => {
     const r = process.memoryUsage().rss;
-    if (r > peakRss) peakRss = r;
+    if (r > overallPeakRss) overallPeakRss = r;
+    if (activePhase === 'build' && r > buildPeakRss) buildPeakRss = r;
+    else if (activePhase === 'search' && r > searchPeakRss) searchPeakRss = r;
+    else if (activePhase === 'rebuild' && r > rebuildPeakRss) rebuildPeakRss = r;
   }, 5);
 
   try {
     const corpusStats = computeCorpusStats(knowledgeDir, historyRows);
+
+    // Phase 1: Isolated corpus file + history load memory delta (before TF-IDF)
+    let tempCorpusHold = [];
+    const mdFiles = fs.existsSync(knowledgeDir) ? fs.readdirSync(knowledgeDir).filter((f) => f.endsWith('.md')).sort() : [];
+    for (const f of mdFiles) {
+      tempCorpusHold.push(fs.readFileSync(path.join(knowledgeDir, f), 'utf8'));
+    }
+    tempCorpusHold.push(...historyRows);
+    const afterCorpusMem = process.memoryUsage();
+    tempCorpusHold = null;
+
     const rag = new RagService(makeMockDb(historyRows));
 
-    // Cold build (includes disk + mock DB loading + TF-IDF construction)
+    // Phase 2: Cold Index Build
+    activePhase = 'build';
     const tBuild0 = performance.now();
     const builtChunks = await rag.build();
     const coldBuildMs = Math.round((performance.now() - tBuild0) * 10000) / 10000;
-    const postIndexMem = process.memoryUsage();
-    if (postIndexMem.rss > peakRss) peakRss = postIndexMem.rss;
+    const afterIndexMem = process.memoryUsage();
+    if (afterIndexMem.rss > buildPeakRss) buildPeakRss = afterIndexMem.rss;
+    if (afterIndexMem.rss > overallPeakRss) overallPeakRss = afterIndexMem.rss;
 
-    // Warm index rebuild
-    const rebuildTimes = [];
-    for (let r = 0; r < 2; r++) {
-      const tRb0 = performance.now();
-      await rag.build();
-      rebuildTimes.push(Math.round((performance.now() - tRb0) * 10000) / 10000);
-    }
-
-    // Warm-up queries (JIT compilation)
+    // Phase 3: Warm-up (JIT compilation) -> Steady-state snapshot
+    activePhase = 'warmup';
     for (let w = 0; w < warmupRuns; w++) {
       for (const q of queries) {
         await rag.search(q.query, q.k || 3, q.kind || undefined, q.component || undefined);
       }
     }
+    const steadyStateMem = process.memoryUsage();
+    searchPeakRss = steadyStateMem.rss;
 
-    // Measured complete RAG retrieval runs
+    // Phase 4: Measured Search Loop
+    activePhase = 'search';
+    const gcCountBeforeSearch = gcCount;
+    const gcDurationBeforeSearch = gcTotalDurationMs;
     const cpuStart = process.cpuUsage();
-    const eluStart = performance.eventLoopUtilization();
     const wallStart = performance.now();
 
     const allSamplesMs = [];
@@ -376,16 +597,35 @@ async function runScenario({ name, knowledgeDir, historyRows, queries, warmupRun
 
     const totalWallMs = performance.now() - wallStart;
     const cpuDelta = process.cpuUsage(cpuStart);
-    const eluDelta = performance.eventLoopUtilization(eluStart);
-    const postBenchMem = process.memoryUsage();
-    if (postBenchMem.rss > peakRss) peakRss = postBenchMem.rss;
-    const resUsage = process.resourceUsage();
+    const searchGcCount = gcCount - gcCountBeforeSearch;
+    const searchGcDurationMs = gcTotalDurationMs - gcDurationBeforeSearch;
+    const postSearchMem = process.memoryUsage();
+    if (postSearchMem.rss > searchPeakRss) searchPeakRss = postSearchMem.rss;
+    if (postSearchMem.rss > overallPeakRss) overallPeakRss = postSearchMem.rss;
 
-    const stageBreakdown = measureStageBreakdown(rag, queries);
+    // Phase 5: Warm Index Rebuild (isolated peak RSS)
+    activePhase = 'rebuild';
+    rebuildPeakRss = postSearchMem.rss;
+    const rebuildTimes = [];
+    for (let r = 0; r < 2; r++) {
+      const tRb0 = performance.now();
+      await rag.build();
+      rebuildTimes.push(Math.round((performance.now() - tRb0) * 10000) / 10000);
+    }
+    const postRebuildMem = process.memoryUsage();
+    if (postRebuildMem.rss > rebuildPeakRss) rebuildPeakRss = postRebuildMem.rss;
+    if (postRebuildMem.rss > overallPeakRss) overallPeakRss = postRebuildMem.rss;
 
-    elMonitor.disable();
-    gcObs.disconnect();
+    activePhase = 'done';
     clearInterval(memSampler);
+    gcObs.disconnect();
+
+    // Phase 6: Stage Breakdown + Async Event Loop Contention Probe
+    const stageBreakdown = measureStageBreakdown(rag, queries);
+    const runtimeContention = await measureEventLoopContention(rag, queries, corpusStats.searchable_chunks);
+
+    const resUsage = process.resourceUsage();
+    const externalOsMem = sampleExternalOsMemory();
 
     const cpuUserMs = Math.round((cpuDelta.user / 1000) * 1000) / 1000;
     const cpuSystemMs = Math.round((cpuDelta.system / 1000) * 1000) / 1000;
@@ -393,6 +633,8 @@ async function runScenario({ name, knowledgeDir, historyRows, queries, warmupRun
 
     return {
       scenario: name,
+      corpus_classification: corpusClassification,
+      is_production_corpus: false,
       skipped: false,
       built_chunks: builtChunks,
       corpus: corpusStats,
@@ -412,32 +654,43 @@ async function runScenario({ name, knowledgeDir, historyRows, queries, warmupRun
       repetitions: perRepSummary,
       stages: stageBreakdown,
       memory: {
-        measurement_method: '5ms interval sampler on process.memoryUsage().rss plus process.resourceUsage().maxRSS',
+        measurement_method: '5ms interval sampler on process.memoryUsage().rss + phase snapshots + external OS PeakWorkingSet64 + process.resourceUsage().maxRSS',
         initial_rss_bytes: initialMem.rss,
-        after_index_rss_bytes: postIndexMem.rss,
-        peak_rss_bytes: peakRss,
-        process_max_rss_kb: resUsage.maxRSS,
-        after_benchmark_rss_bytes: postBenchMem.rss,
-        heap_used_bytes: postBenchMem.heapUsed,
-        heap_total_bytes: postBenchMem.heapTotal,
-        external_bytes: postBenchMem.external,
-        memory_growth_bytes: postBenchMem.rss - initialMem.rss,
+        initial_heap_used_bytes: initialMem.heapUsed,
+        after_corpus_load_rss_bytes: afterCorpusMem.rss,
+        after_corpus_load_heap_used_bytes: afterCorpusMem.heapUsed,
+        corpus_memory_delta_rss_bytes: afterCorpusMem.rss - initialMem.rss,
+        corpus_memory_delta_heap_bytes: afterCorpusMem.heapUsed - initialMem.heapUsed,
+        after_index_rss_bytes: afterIndexMem.rss,
+        after_index_heap_used_bytes: afterIndexMem.heapUsed,
+        index_memory_delta_rss_bytes: afterIndexMem.rss - initialMem.rss,
+        index_memory_delta_heap_bytes: afterIndexMem.heapUsed - initialMem.heapUsed,
+        build_peak_rss_bytes: buildPeakRss,
+        steady_state_rss_bytes: steadyStateMem.rss,
+        steady_state_heap_used_bytes: steadyStateMem.heapUsed,
+        search_peak_rss_bytes: searchPeakRss,
+        rebuild_peak_rss_bytes: rebuildPeakRss,
+        peak_rss_bytes: overallPeakRss,
+        after_benchmark_rss_bytes: postRebuildMem.rss,
+        heap_used_bytes: postRebuildMem.heapUsed,
+        heap_total_bytes: postRebuildMem.heapTotal,
+        external_bytes: postRebuildMem.external,
+        memory_growth_bytes: postRebuildMem.rss - initialMem.rss,
+        process_resource_usage_max_rss_bytes: resUsage.maxRSS * 1024,
+        external_os_verification: externalOsMem,
       },
       cpu: {
         user_ms: cpuUserMs,
         system_ms: cpuSystemMs,
         total_ms: cpuTotalMs,
         cpu_ms_per_query: completedQueries ? Math.round((cpuTotalMs / completedQueries) * 10000) / 10000 : 0,
+        measurement_note: 'On Windows, process.cpuUsage() uses GetProcessTimes with ~15.625ms clock tick resolution; sub-15ms total workloads may report 0ms.',
       },
       runtime: {
-        event_loop_delay_p50_ms: Math.round((elMonitor.percentile(50) / 1e6) * 1000) / 1000,
-        event_loop_delay_p95_ms: Math.round((elMonitor.percentile(95) / 1e6) * 1000) / 1000,
-        event_loop_delay_p99_ms: Math.round((elMonitor.percentile(99) / 1e6) * 1000) / 1000,
-        event_loop_delay_max_ms: Math.round((elMonitor.max / 1e6) * 1000) / 1000,
-        event_loop_utilization: Math.round(eluDelta.utilization * 10000) / 10000,
-        gc_count: gcCount,
-        gc_total_duration_ms: Math.round(gcTotalDurationMs * 1000) / 1000,
-        gc_avg_duration_ms: gcCount ? Math.round((gcTotalDurationMs / gcCount) * 1000) / 1000 : 0,
+        ...runtimeContention,
+        gc_count: searchGcCount,
+        gc_total_duration_ms: Math.round(searchGcDurationMs * 1000) / 1000,
+        gc_avg_duration_ms: searchGcCount ? Math.round((searchGcDurationMs / searchGcCount) * 1000) / 1000 : 0,
       },
     };
   } finally {
@@ -479,6 +732,8 @@ async function buildCorrectnessSnapshot(knowledgeDir, historyRows, queries) {
         indexed_verified_non_demo: rag.chunks.filter((c) => c.kind === 'history').length,
         unverified_excluded: !rag.chunks.some((c) => c.locator === 'HIST-FIX-UNVERIFIED'),
         demo_excluded: !rag.chunks.some((c) => c.locator === 'HIST-FIX-DEMO'),
+        missing_verifier_excluded: !rag.chunks.some((c) => c.locator === 'HIST-FIX-NO-VERIFIER'),
+        pump_is_demo_excluded: !rag.chunks.some((c) => c.locator === 'HIST-FIX-PUMP-IS-DEMO'),
       },
       queries: queryResults,
     };
@@ -488,32 +743,54 @@ async function buildCorrectnessSnapshot(knowledgeDir, historyRows, queries) {
 }
 
 function fmtBytes(bytes) {
+  if (bytes == null) return '-';
   return `${(bytes / (1024 * 1024)).toFixed(2)} MB`;
 }
 
-function buildMarkdownReport({ runId, mode, envMeta, scenarios, knownLimitations }) {
+function buildMarkdownReport({ runId, revision, mode, envMeta, scenarios, overheadResult, knownLimitations }) {
   const lines = [
-    `# ManualMechanic RAG TypeScript Baseline Report (${mode.toUpperCase()})`,
+    `# ManualMechanic RAG TypeScript Baseline Report (${mode.toUpperCase()} - ${revision})`,
     '',
     `- **Run ID:** \`${runId}\``,
+    `- **Experiment Group:** Group A (\`typescript_existing_algorithm\`)`,
     `- **Timestamp:** ${envMeta.timestamp}`,
-    `- **Git Commit:** \`${envMeta.git.sha}\` (branch \`${envMeta.git.branch}\`, dirty: ${envMeta.git.dirty})`,
+    `- **HEAD Commit:** \`${envMeta.git.fullSha}\` (branch \`${envMeta.git.branch}\`, dirty: ${envMeta.git.dirty})`,
+    `- **RAG Source Commit:** \`${envMeta.git.sourceCommitSha}\``,
+    `- **Benchmark Harness Commit:** \`${envMeta.git.harnessCommitSha}\``,
     `- **Hardware:** ${envMeta.hardware.cpu_model} (${envMeta.hardware.logical_cpus} vCPU), RAM ${(envMeta.hardware.total_ram_bytes / 1024 ** 3).toFixed(2)} GB`,
     `- **Runtime:** Node ${envMeta.node_version} (${envMeta.os.platform} ${envMeta.os.release} ${envMeta.os.arch}), build mode \`${envMeta.build_mode}\``,
     '',
     '## Ringkasan Perbandingan Antarukuran Corpus',
     '',
-    '| Skenario | Chunks | Cold Build (ms) | Rebuild Mean (ms) | Search Mean (ms) | Search p50 (ms) | Search p95 (ms) | Search p99 (ms) | QPS | Peak RSS | CPU ms/query |',
-    '| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |',
+    '| Skenario | Klasifikasi | Chunks | Samples | Cold Build (ms) | Rebuild Mean (ms) | Mean (ms) | p50 (ms) | p95 (ms) | p99 (ms) | QPS | Search Peak RSS | CPU ms/query |',
+    '| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |',
   ];
 
   for (const s of scenarios) {
     if (s.skipped) {
-      lines.push(`| ${s.scenario} | ${s.target_chunks} | SKIPPED | - | - | - | - | - | - | - | ${s.skipped_reason} |`);
+      lines.push(`| ${s.scenario} | ${s.corpus_classification || '-'} | ${s.target_chunks} | 0 | SKIPPED | - | - | - | - | - | - | - | ${s.skipped_reason} |`);
       continue;
     }
     lines.push(
-      `| ${s.scenario} | ${s.corpus.searchable_chunks} | ${s.index.cold_build_ms} | ${s.index.rebuild_mean_ms} | ${s.latency.meanMs} | ${s.latency.p50Ms} | ${s.latency.p95Ms} | ${s.latency.p99Ms} | ${s.throughput.queries_per_second} | ${fmtBytes(s.memory.peak_rss_bytes)} | ${s.cpu.cpu_ms_per_query} |`,
+      `| ${s.scenario} | ${s.corpus_classification} | ${s.corpus.searchable_chunks} | ${s.throughput.total_completed_queries} | ${s.index.cold_build_ms} | ${s.index.rebuild_mean_ms} | ${s.latency.meanMs} | ${s.latency.p50Ms} | ${s.latency.p95Ms} | ${s.latency.p99Ms} | ${s.throughput.queries_per_second} | ${fmtBytes(s.memory.search_peak_rss_bytes)} | ${s.cpu.cpu_ms_per_query} |`,
+    );
+  }
+
+  lines.push('', '## Pemisahan Memori & Verifikasi OS Peak RSS', '');
+  lines.push('| Skenario | Initial RSS | Corpus Delta RSS | Index Delta RSS | Steady-State RSS | Search Peak RSS | Rebuild Peak RSS | OS PeakWorkingSet64 |');
+  lines.push('| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |');
+  for (const s of scenarios.filter((x) => !x.skipped)) {
+    lines.push(
+      `| ${s.scenario} | ${fmtBytes(s.memory.initial_rss_bytes)} | ${fmtBytes(s.memory.corpus_memory_delta_rss_bytes)} | ${fmtBytes(s.memory.index_memory_delta_rss_bytes)} | ${fmtBytes(s.memory.steady_state_rss_bytes)} | ${fmtBytes(s.memory.search_peak_rss_bytes)} | ${fmtBytes(s.memory.rebuild_peak_rss_bytes)} | ${fmtBytes(s.memory.external_os_verification?.peak_working_set_bytes)} |`,
+    );
+  }
+
+  lines.push('', '## Event Loop Contention & Timer Drift (Async Interleaved Probe)', '');
+  lines.push('| Skenario | EL Delay p50 (ms) | EL Delay p95 (ms) | EL Delay p99 (ms) | EL Delay Max (ms) | ELU | Timer Drift p95 (ms) | GC Count |');
+  lines.push('| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |');
+  for (const s of scenarios.filter((x) => !x.skipped)) {
+    lines.push(
+      `| ${s.scenario} | ${s.runtime.event_loop_delay_p50_ms} | ${s.runtime.event_loop_delay_p95_ms} | ${s.runtime.event_loop_delay_p99_ms} | ${s.runtime.event_loop_delay_max_ms} | ${s.runtime.event_loop_utilization} | ${s.runtime.timer_probe.drift_p95_ms} | ${s.runtime.gc_count} |`,
     );
   }
 
@@ -526,6 +803,14 @@ function buildMarkdownReport({ runId, mode, envMeta, scenarios, knownLimitations
     );
   }
 
+  if (overheadResult) {
+    lines.push('', '## Verifikasi Overhead Instrumentasi (A/B pada synthetic_1000)', '');
+    lines.push(`- **Queries per pass:** ${overheadResult.queries_per_pass}`);
+    lines.push(`- **Uninstrumented wall:** ${overheadResult.uninstrumented_wall_ms} ms`);
+    lines.push(`- **Instrumented wall:** ${overheadResult.instrumented_wall_ms} ms`);
+    lines.push(`- **Overhead:** ${overheadResult.overhead_ms} ms (${overheadResult.overhead_pct}%) — **${overheadResult.verdict}**`);
+  }
+
   lines.push('', '## Keterbatasan Pengujian', '');
   for (const lim of knownLimitations) {
     lines.push(`- ${lim}`);
@@ -534,29 +819,60 @@ function buildMarkdownReport({ runId, mode, envMeta, scenarios, knownLimitations
   return lines.join('\n');
 }
 
+function getScenarioSamplingConfig(mode, sizeKey) {
+  if (mode === 'quick') {
+    const table = {
+      actual: { warmup: 2, reps: 10 },
+      100: { warmup: 2, reps: 8 },
+      1000: { warmup: 1, reps: 5 },
+    };
+    return table[sizeKey] || { warmup: 1, reps: 3 };
+  }
+  const table = {
+    actual: { warmup: 5, reps: 50 },
+    100: { warmup: 4, reps: 35 },
+    1000: { warmup: 3, reps: 15 },
+    5000: { warmup: 2, reps: 10 },
+    10000: { warmup: 2, reps: 7 },
+    50000: { warmup: 1, reps: 4 },
+    100000: { warmup: 1, reps: 4 },
+  };
+  return table[sizeKey] || { warmup: 1, reps: 4 };
+}
+
 async function main() {
   const opts = parseArgs(process.argv.slice(2));
   const mode = opts.mode === 'full' ? 'full' : opts.mode === 'baseline' ? 'baseline' : 'quick';
+  const revision = opts.revision || (mode === 'baseline' ? 'rev2' : 'run');
 
   const queriesPath = path.join(BENCH_DIR, 'fixtures', 'queries.json');
   const historyPath = path.join(BENCH_DIR, 'fixtures', 'history-fixture.json');
   const queriesRaw = fs.readFileSync(queriesPath, 'utf8');
+  const historyRaw = fs.readFileSync(historyPath, 'utf8');
   const queries = JSON.parse(queriesRaw);
-  const historyFixture = JSON.parse(fs.readFileSync(historyPath, 'utf8'));
+  const historyFixture = JSON.parse(historyRaw);
   const queryFixtureHash = createHash('sha256').update(queriesRaw).digest('hex');
+  const historyFixtureHash = createHash('sha256').update(historyRaw).digest('hex');
 
   const backendPkg = JSON.parse(fs.readFileSync(path.join(BACKEND_DIR, 'package.json'), 'utf8'));
   const git = gitInfo();
   const timestamp = new Date().toISOString().replace(/[:.]/g, '-');
-  const runId = `${timestamp}-${git.sha}`;
+  const runId = `${revision}-${timestamp}-${git.sha}`;
   const subFolder = mode === 'baseline' ? 'baseline' : mode;
   const runDir = path.join(BENCH_DIR, 'results', subFolder, runId);
   fs.mkdirSync(runDir, { recursive: true });
 
   const envMeta = {
-    schema_version: '1.0.0',
+    schema_version: '2.0.0',
+    revision,
     engine: 'typescript-original',
     group: 'A',
+    experiment_groups: {
+      A: 'typescript_existing_algorithm',
+      B: 'rust_napi_equivalent_algorithm',
+      C: 'typescript_optimized_algorithm',
+      D: 'rust_napi_optimized_algorithm',
+    },
     run_id: runId,
     mode,
     timestamp: new Date().toISOString(),
@@ -570,72 +886,93 @@ async function main() {
     os: { platform: os.platform(), release: os.release(), arch: os.arch() },
     node_version: process.version,
     build_mode: 'production-compiled (backend/dist)',
+    gc_exposed: typeof global.gc === 'function',
     package_versions: {
       backend: backendPkg.version,
       nestjs_common: backendPkg.dependencies['@nestjs/common'],
       prisma_client: backendPkg.dependencies['@prisma/client'],
     },
     query_fixture_hash_sha256: queryFixtureHash,
+    history_fixture_hash_sha256: historyFixtureHash,
     query_count: queries.length,
   };
 
-  const warmupRuns = mode === 'quick' ? 1 : 2;
-  const repetitions = mode === 'quick' ? 3 : 5;
   const syntheticSizes = mode === 'quick' ? [100, 1000] : [100, 1000, 5000, 10000, 50000, 100000];
   const knownLimitations = [
-    'Maintenance history pada corpus aktual menggunakan fixture terkontrol (benchmarks/fixtures/history-fixture.json), tidak mengakses database production Supabase.',
+    'Corpus aktual menggunakan manual lokal (backend/knowledge) + fixture maintenance history terkontrol (benchmarks/fixtures/history-fixture.json); tidak mengakses database production Supabase.',
     'Synthetic corpus dibuat deterministik (seed=20261215) untuk menguji skalabilitas TF-IDF; distribusi istilah merupakan simulasi domain hidrolik.',
+    'Pada Windows, process.cpuUsage() menggunakan GetProcessTimes dengan resolusi tick ~15.625 ms sehingga workload total <15 ms dapat terbaca 0 ms.',
+    'process.resourceUsage().maxRSS dan Windows PeakWorkingSet64 merupakan high-water mark sepanjang umur proses Node, sedangkan search_peak_rss_bytes mengukur peak per fase skenario.',
   ];
 
   const rawRowsOut = ['scenario,chunks,repetition,query_id,category,latency_ms,hit_count,top_score'];
   const results = [];
 
-  // 1. Actual corpus
+  // 1. Actual manuals + controlled history fixture
   const actualKnowledgeDir = path.join(BACKEND_DIR, 'knowledge');
+  const actualCfg = getScenarioSamplingConfig(mode, 'actual');
   const actualResult = await runScenario({
     name: 'actual',
+    corpusClassification: 'actual_manuals_plus_controlled_history_fixture',
     knowledgeDir: actualKnowledgeDir,
     historyRows: historyFixture.records,
     queries,
-    warmupRuns,
-    repetitions,
+    warmupRuns: actualCfg.warmup,
+    repetitions: actualCfg.reps,
     rawRowsOut,
   });
   results.push(actualResult);
 
-  // Correctness snapshot on actual corpus
   const correctness = await buildCorrectnessSnapshot(actualKnowledgeDir, historyFixture.records, queries);
 
-  // 2. Synthetic corpora
+  // 2. Synthetic corpora + instrumentation overhead check on synthetic_1000
+  let overheadResult = null;
   const tmpRoot = fs.mkdtempSync(path.join(os.tmpdir(), 'mm-bench-synth-'));
   try {
     for (const targetChunks of syntheticSizes) {
       if (targetChunks > opts.maxChunks) {
-        results.push({ scenario: `synthetic_${targetChunks}`, target_chunks: targetChunks, skipped: true, skipped_reason: 'Melebihi --max-chunks' });
+        results.push({
+          scenario: `synthetic_${targetChunks}`,
+          corpus_classification: 'deterministic_synthetic_corpus',
+          target_chunks: targetChunks,
+          skipped: true,
+          skipped_reason: 'Melebihi --max-chunks',
+        });
         continue;
       }
       const freeMemMb = os.freemem() / (1024 * 1024);
       if (targetChunks >= 50000 && freeMemMb < 1536) {
         const reason = `Free RAM terlalu rendah (${freeMemMb.toFixed(0)} MB < 1536 MB) untuk workload ${targetChunks} chunks`;
         knownLimitations.push(reason);
-        results.push({ scenario: `synthetic_${targetChunks}`, target_chunks: targetChunks, skipped: true, skipped_reason: reason });
+        results.push({
+          scenario: `synthetic_${targetChunks}`,
+          corpus_classification: 'deterministic_synthetic_corpus',
+          target_chunks: targetChunks,
+          skipped: true,
+          skipped_reason: reason,
+        });
         continue;
       }
 
       const synthDir = path.join(tmpRoot, `c_${targetChunks}`);
       const { historyRows } = writeSyntheticCorpus(synthDir, targetChunks, 20261215);
-      const repsForSize = targetChunks >= 50000 ? 2 : repetitions;
-      const warmForSize = targetChunks >= 50000 ? 1 : warmupRuns;
+      const cfg = getScenarioSamplingConfig(mode, targetChunks);
       const res = await runScenario({
         name: `synthetic_${targetChunks}`,
+        corpusClassification: 'deterministic_synthetic_corpus',
         knowledgeDir: synthDir,
         historyRows,
         queries,
-        warmupRuns: warmForSize,
-        repetitions: repsForSize,
+        warmupRuns: cfg.warmup,
+        repetitions: cfg.reps,
         rawRowsOut,
       });
       results.push(res);
+
+      if (targetChunks === 1000) {
+        overheadResult = await measureInstrumentationOverhead(synthDir, historyRows, queries);
+      }
+
       fs.rmSync(synthDir, { recursive: true, force: true });
     }
   } finally {
@@ -643,25 +980,52 @@ async function main() {
   }
 
   const metricsPayload = {
-    schema_version: '1.0.0',
+    schema_version: '2.0.0',
+    revision,
     run_id: runId,
     engine: 'typescript-original',
     group: 'A',
+    experiment_groups: envMeta.experiment_groups,
     mode,
-    config: { warmup_runs: warmupRuns, repetitions, synthetic_sizes: syntheticSizes },
+    provenance: {
+      head_commit_sha: git.fullSha,
+      source_commit_sha: git.sourceCommitSha,
+      benchmark_harness_commit_sha: git.harnessCommitSha,
+      query_fixture_hash_sha256: queryFixtureHash,
+      history_fixture_hash_sha256: historyFixtureHash,
+      working_tree_dirty: git.dirty,
+      production_database_accessed: false,
+    },
+    instrumentation_overhead: overheadResult,
     scenarios: results,
     known_limitations: knownLimitations,
   };
 
   const corpusPayload = {
-    actual: actualResult.corpus,
-    synthetic: results.filter((r) => r.scenario.startsWith('synthetic_') && !r.skipped).map((r) => ({
-      scenario: r.scenario,
-      ...r.corpus,
-    })),
+    actual: {
+      corpus_classification: 'actual_manuals_plus_controlled_history_fixture',
+      is_production_corpus: false,
+      ...actualResult.corpus,
+    },
+    synthetic: results
+      .filter((r) => r.scenario.startsWith('synthetic_') && !r.skipped)
+      .map((r) => ({
+        scenario: r.scenario,
+        corpus_classification: r.corpus_classification,
+        is_production_corpus: false,
+        ...r.corpus,
+      })),
   };
 
-  const reportMd = buildMarkdownReport({ runId, mode, envMeta, scenarios: results, knownLimitations });
+  const reportMd = buildMarkdownReport({
+    runId,
+    revision,
+    mode,
+    envMeta,
+    scenarios: results,
+    overheadResult,
+    knownLimitations,
+  });
 
   fs.writeFileSync(path.join(runDir, 'environment.json'), JSON.stringify(envMeta, null, 2), 'utf8');
   fs.writeFileSync(path.join(runDir, 'corpus.json'), JSON.stringify(corpusPayload, null, 2), 'utf8');
@@ -670,16 +1034,21 @@ async function main() {
   fs.writeFileSync(path.join(runDir, 'raw-results.csv'), rawRowsOut.join('\n'), 'utf8');
   fs.writeFileSync(path.join(runDir, 'report.md'), reportMd, 'utf8');
 
-  console.log(`\n=== ManualMechanic RAG Benchmark (${mode}) ===`);
+  console.log(`\n=== ManualMechanic RAG Benchmark (${mode} / ${revision}) ===`);
   console.log(`Output directory: ${runDir}`);
   for (const s of results) {
     if (s.skipped) {
       console.log(`- ${s.scenario}: SKIPPED (${s.skipped_reason})`);
     } else {
       console.log(
-        `- ${s.scenario} (${s.corpus.searchable_chunks} chunks): build=${s.index.cold_build_ms}ms, mean=${s.latency.meanMs}ms, p95=${s.latency.p95Ms}ms, QPS=${s.throughput.queries_per_second}, peakRSS=${fmtBytes(s.memory.peak_rss_bytes)}`,
+        `- ${s.scenario} (${s.corpus.searchable_chunks} chunks, ${s.throughput.total_completed_queries} samples): build=${s.index.cold_build_ms}ms, mean=${s.latency.meanMs}ms, p95=${s.latency.p95Ms}ms, p99=${s.latency.p99Ms}ms, QPS=${s.throughput.queries_per_second}, searchPeakRSS=${fmtBytes(s.memory.search_peak_rss_bytes)}, elDelayP95=${s.runtime.event_loop_delay_p95_ms}ms`,
       );
     }
+  }
+  if (overheadResult) {
+    console.log(
+      `- Instrumentation overhead (${overheadResult.scenario}, ${overheadResult.queries_per_pass} queries): ${overheadResult.overhead_ms}ms (${overheadResult.overhead_pct}%) -> ${overheadResult.verdict}`,
+    );
   }
 }
 

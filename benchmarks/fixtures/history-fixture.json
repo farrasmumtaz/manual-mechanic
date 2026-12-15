@@ -84,6 +84,48 @@
       "verified_at": "2026-12-05T11:00:00.000Z",
       "demo_session_id": "DEMO-FIX-001",
       "pump_is_demo": true
+    },
+    {
+      "id": "HIST-FIX-005",
+      "pump_id": "Pump-01",
+      "component_id": "Pump-01:pump",
+      "fault": "pump",
+      "symptoms": "Keausan roda gigi internal pompa menyebabkan tekanan PS1 berfluktuasi dan aliran FS1 turun",
+      "root_cause": "Celah aksial gear pump melebar melebihi toleransi",
+      "action": "LOTO, ukur clearance gear pump, ganti kit kartrid internal PGH-3X",
+      "verified": true,
+      "verified_by": "owner",
+      "verified_at": "2026-12-06T09:00:00.000Z",
+      "demo_session_id": null,
+      "pump_is_demo": false
+    },
+    {
+      "id": "HIST-FIX-NO-VERIFIER",
+      "pump_id": "Pump-01",
+      "component_id": "Pump-01:pump",
+      "fault": "pump",
+      "symptoms": "Catatan unverifiedmarker771 tanpa verifier dan timestamp",
+      "root_cause": "Verifikasi tidak lengkap",
+      "action": "Tidak boleh masuk RAG",
+      "verified": true,
+      "verified_by": null,
+      "verified_at": null,
+      "demo_session_id": null,
+      "pump_is_demo": false
+    },
+    {
+      "id": "HIST-FIX-PUMP-IS-DEMO",
+      "pump_id": "Pump-99",
+      "component_id": "Pump-99:pump",
+      "fault": "pump",
+      "symptoms": "Catatan pumpdemomarker882 dari unit demo tanpa demo_session_id",
+      "root_cause": "Simulasi unit demo",
+      "action": "Tidak boleh masuk RAG",
+      "verified": true,
+      "verified_by": "supervisor",
+      "verified_at": "2026-12-06T12:00:00.000Z",
+      "demo_session_id": null,
+      "pump_is_demo": true
     }
   ]
 }

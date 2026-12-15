@@ -189,4 +189,135 @@ describe('RAG Baseline Correctness', () => {
       fs.rmSync(dir, { recursive: true, force: true });
     }
   });
+
+  it('handles tokenization edge cases (empty, punctuation, Unicode, case-folding, duplicates, single-char)', () => {
+    expect(tokens('')).toEqual([]);
+    expect(tokens('--- /// !!! @@@')).toEqual([]);
+    expect(tokens('a b 1 2')).toEqual(['b', '1', '2', 'b_1', '1_2']);
+    expect(tokens('KEBOCORAN INTERNAL POMPA')).toEqual([
+      'kebocoran',
+      'internal',
+      'pompa',
+      'kebocoran_internal',
+      'internal_pompa',
+    ]);
+    // ASCII regex [a-z0-9]+ splits on degree/micro symbols
+    expect(tokens('suhu oli ≥ 65°C ± 2°C 10µm')).toEqual([
+      'suhu',
+      'oli',
+      '65',
+      'c',
+      '2',
+      'c',
+      '10',
+      'm',
+      'suhu_oli',
+      'oli_65',
+      '65_c',
+      'c_2',
+      '2_c',
+      'c_10',
+      '10_m',
+    ]);
+    // Duplicate terms are preserved for sublinear TF scaling (1 + log(tf))
+    expect(tokens('pompa pompa')).toEqual(['pompa', 'pompa', 'pompa_pompa']);
+  });
+
+  it('enforces manualMatches edge cases (wrong manufacturer, missing applicability, general with component)', () => {
+    const comp = {
+      id: 'Pump-01:accumulator',
+      manufacturer: 'Bosch Rexroth',
+      model: 'HAB',
+      series: '4X',
+      identity_status: 'verified',
+    };
+    const specificMeta = {
+      scope: 'specific' as const,
+      manufacturer: 'Bosch Rexroth',
+      document_number: 'RE 50170-B',
+      revision: '10.08',
+      url: 'https://www.boschrexroth.com/hab-4x',
+      applicability: [
+        {
+          component_id: 'Pump-01:accumulator',
+          model: 'HAB',
+          series: '4X',
+          source: 'BOM',
+          reviewed_by: 'supervisor',
+        },
+      ],
+    };
+
+    expect(manualMatches({ scope: 'general' }, comp)).toBe(true);
+    expect(manualMatches(specificMeta, { ...comp, manufacturer: 'Parker' })).toBe(false);
+    expect(manualMatches({ ...specificMeta, applicability: undefined }, comp)).toBe(false);
+    expect(manualMatches(specificMeta, undefined)).toBe(false);
+  });
+
+  it('validates golden fixtures (30 queries & 9 history rows) against backend/knowledge', async () => {
+    const rootDir = path.resolve(__dirname, '..', '..');
+    const queries = JSON.parse(
+      fs.readFileSync(path.join(rootDir, 'benchmarks', 'fixtures', 'queries.json'), 'utf8'),
+    );
+    const historyFixture = JSON.parse(
+      fs.readFileSync(path.join(rootDir, 'benchmarks', 'fixtures', 'history-fixture.json'), 'utf8'),
+    );
+    expect(queries).toHaveLength(30);
+    expect(historyFixture.records).toHaveLength(9);
+
+    const mockDb = {
+      q: async (sql: string) => {
+        if (sql.includes('FROM case_history')) {
+          return historyFixture.records.filter(
+            (h: any) =>
+              h.verified === true &&
+              h.verified_by != null &&
+              h.verified_at != null &&
+              h.demo_session_id == null &&
+              h.pump_is_demo !== true,
+          );
+        }
+        return [];
+      },
+    } as any;
+
+    const rag = new RagService(mockDb);
+    await rag.build();
+
+    const historyChunks = ((rag as any).chunks as any[]).filter((c) => c.kind === 'history');
+    expect(historyChunks).toHaveLength(5);
+    expect(historyChunks.some((c) => c.locator === 'HIST-FIX-UNVERIFIED')).toBe(false);
+    expect(historyChunks.some((c) => c.locator === 'HIST-FIX-DEMO')).toBe(false);
+    expect(historyChunks.some((c) => c.locator === 'HIST-FIX-NO-VERIFIER')).toBe(false);
+    expect(historyChunks.some((c) => c.locator === 'HIST-FIX-PUMP-IS-DEMO')).toBe(false);
+
+    const byId = new Map<string, any>();
+    for (const q of queries) {
+      const hits = await rag.search(q.query, q.k || 3, q.kind || undefined, q.component || undefined);
+      byId.set(q.id, hits);
+      expect(hits.length).toBeLessThanOrEqual(q.k || 3);
+      for (let i = 0; i < hits.length; i++) {
+        expect(hits[i].score).toBeGreaterThan(0.01);
+        expect(hits[i].score).toBe(Math.round(hits[i].score * 1000) / 1000);
+        if (i > 0) expect(hits[i - 1].score).toBeGreaterThanOrEqual(hits[i].score);
+      }
+    }
+
+    expect(byId.get('q09-zero-hit')).toHaveLength(0);
+    expect(byId.get('q10-stopwords-only')).toHaveLength(0);
+    expect(byId.get('q21-empty-string')).toHaveLength(0);
+    expect(byId.get('q28-history-missing-verifier')).toHaveLength(0);
+    expect(byId.get('q26-history-unverified-exclusion').some((h: any) => h.locator === 'HIST-FIX-UNVERIFIED')).toBe(false);
+    expect(byId.get('q27-history-demo-exclusion').some((h: any) => h.locator === 'HIST-FIX-DEMO')).toBe(false);
+
+    const valveHist = byId.get('q29-history-component-valve');
+    expect(valveHist).toHaveLength(1);
+    expect(valveHist[0].locator).toBe('HIST-FIX-003');
+
+    const pumpHist = byId.get('q17-history-pump');
+    expect(pumpHist.length).toBeGreaterThanOrEqual(1);
+    for (const h of pumpHist) {
+      expect(['HIST-FIX-001', 'HIST-FIX-005']).toContain(h.locator);
+    }
+  });
 });

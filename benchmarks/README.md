@@ -21,15 +21,27 @@ npm run benchmark:rag:full
 npm run benchmark:rag:baseline
 ```
 
-## Struktur Output
+## Struktur Output (Rev2 — Schema v2.0.0)
 
-Setiap run menghasilkan folder unik `<timestamp>-<commit-sha>` berisi:
-- `environment.json`: detail hardware, OS, Node.js, Git SHA, dan hash fixture.
-- `corpus.json`: statistik corpus aktual dan sintetis (file, chunk, byte UTF-8, token, vocabulary).
-- `metrics.json`: metrik latency, throughput, memory (termasuk peak RSS), CPU, event loop delay/utilization, GC, dan stage micro-benchmarks (siap dipakai untuk perbandingan Group A/B/C dan dashboard `/developer/performance` nanti).
+Setiap run menghasilkan folder unik `<revision>-<timestamp>-<commit-sha>` tanpa menimpa baseline v1 (`2026-12-15T15-10-20-733Z-7fba5f5/`), berisi:
+- `environment.json`: detail hardware, OS, Node.js, `source_commit_sha`, `benchmark_harness_commit_sha`, `head_commit_sha`, `working_tree_status`, serta hash fixture.
+- `corpus.json`: statistik corpus dengan klasifikasi eksplisit (`actual_manuals_plus_controlled_history_fixture` vs `deterministic_synthetic_corpus`, bukan `production_corpus`).
+- `metrics.json`: metrik latency (`min`, `max`, `mean`, `p50`, `p95`, `p99`, `stddev`), throughput, pemisahan memori per fase (`initial`, `corpus_delta`, `index_delta`, `steady_state`, `search_peak`, `rebuild_peak`) beserta verifikasi OS (`PeakWorkingSet64` / `resourceUsage().maxRSS`), CPU, event loop contention (`setImmediate` + 10ms timer probe), GC, stage micro-benchmarks, dan verifikasi overhead instrumentasi (A/B).
 - `raw-results.csv`: latency mentah tiap query per repetisi.
-- `correctness.json`: snapshot hasil tokenisasi, skor, ranking, sitasi, dan filter untuk uji paritas Rust kelak.
+- `correctness.json`: snapshot hasil tokenisasi, skor, ranking, sitasi, dan filter (30 golden queries & 9 history records) untuk uji paritas Rust kelak.
 - `report.md`: ringkasan tabel Markdown.
+
+## Empat Kelompok Eksperimen
+
+1. **Group A:** TypeScript existing dengan algoritma existing (`typescript_existing_algorithm`).
+2. **Group B:** Rust + NAPI-RS dengan algoritma **setara** TypeScript existing (`rust_napi_equivalent_algorithm`).
+3. **Group C:** TypeScript optimized (inverted index, compact vectors, partial sort).
+4. **Group D:** Rust + NAPI-RS optimized setara Group C.
+
+## Keterbatasan Diketahui
+
+- **Resolusi CPU Time Windows:** `process.cpuUsage()` pada Windows memakai `GetProcessTimes` (~15.625 ms tick), sehingga workload total <15 ms bisa terbaca `0 ms`.
+- **High-Water Mark OS:** `PeakWorkingSet64` dan `process.resourceUsage().maxRSS` bersifat kumulatif sepanjang umur proses Node; gunakan `search_peak_rss_bytes` untuk peak per skenario.
 
 ## Strategi Penyimpanan Artifact
 

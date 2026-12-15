@@ -166,5 +166,89 @@
     "query": "SK-AX75-VIT COIL-PR24-75 FLT-HYD-10M",
     "k": 3,
     "kind": null
+  },
+  {
+    "id": "q21-empty-string",
+    "category": "edge_empty",
+    "query": "",
+    "k": 3,
+    "kind": null
+  },
+  {
+    "id": "q22-punctuation-only",
+    "category": "edge_punctuation",
+    "query": "--- /// !!! @@@ 123",
+    "k": 3,
+    "kind": null
+  },
+  {
+    "id": "q23-uppercase-casefold",
+    "category": "case_folding",
+    "query": "KEBOCORAN INTERNAL POMPA PS1 TEKANAN",
+    "k": 3,
+    "kind": "manual"
+  },
+  {
+    "id": "q24-duplicate-terms",
+    "category": "tf_sublinear",
+    "query": "pompa pompa pompa tekanan tekanan",
+    "k": 3,
+    "kind": "manual"
+  },
+  {
+    "id": "q25-wrong-series-specific",
+    "category": "eligibility_filter",
+    "query": "pre-charge nitrogen akumulator bladder",
+    "k": 3,
+    "kind": "manual",
+    "component": {
+      "id": "Pump-01:accumulator",
+      "manufacturer": "Bosch Rexroth",
+      "model": "HAB",
+      "series": "3X",
+      "identity_status": "verified"
+    }
+  },
+  {
+    "id": "q26-history-unverified-exclusion",
+    "category": "history_isolation",
+    "query": "dugaan awal belum dikonfirmasi teknisi",
+    "k": 3,
+    "kind": "history"
+  },
+  {
+    "id": "q27-history-demo-exclusion",
+    "category": "history_isolation",
+    "query": "simulasi gangguan pendingin demo sandbox",
+    "k": 3,
+    "kind": "history"
+  },
+  {
+    "id": "q28-history-missing-verifier",
+    "category": "history_isolation",
+    "query": "unverifiedmarker771 pumpdemomarker882",
+    "k": 3,
+    "kind": "history"
+  },
+  {
+    "id": "q29-history-component-valve",
+    "category": "history_filter",
+    "query": "katup proporsional kumparan solenoid spool lengket",
+    "k": 3,
+    "kind": "history",
+    "component": {
+      "id": "Pump-03:valve",
+      "manufacturer": null,
+      "model": null,
+      "series": null,
+      "identity_status": "unknown"
+    }
+  },
+  {
+    "id": "q30-multi-hit-ranking-k5",
+    "category": "ranking_tiebreak",
+    "query": "tekanan suhu oli aliran pompa katup pendingin akumulator",
+    "k": 5,
+    "kind": null
   }
 ]
