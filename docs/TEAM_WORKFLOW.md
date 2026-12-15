@@ -3,15 +3,15 @@
 ## Alur Git
 
 1. Update main dengan `git switch main` lalu `git pull --ff-only origin main`.
-2. Buat branch tugas, misalnya `git switch -c feat/procurement-guidance` atau `fix/session-expiry`. Branch farras tetap didukung CI untuk transisi.
+2. Pindah ke `farras` dan sinkronkan dengan `main` sebelum mulai fitur baru.
 3. Ubah satu tujuan per PR. Jalankan test dan build pada service terkait. Gunakan `npm ci` agar versi mengikuti package-lock.json.
-4. Push branch dengan `git push -u origin HEAD`, buat PR ke main, dan minta satu rekan review.
-5. Merge squash setelah pemeriksaan CI hijau. Hapus branch tugas sesudah merge.
+4. Push ke `farras` dan cek CI pada commit yang dipush. Buat PR dari `farras` ke `main`.
+5. Merge setelah CI hijau. Setelah merge, periksa juga CI untuk commit di `main`.
 6. Periksa deployment Vercel dan uji login, dashboard 3D, serta halaman fitur yang berubah.
 
 ## GitHub Actions
 
-`CI` berjalan pada PR ke main, push main/farras, dan manual. Ada empat pemeriksaan: frontend test/build, backend test/build, ML tests, dan build image Docker. Tes backend memakai PGlite terisolasi. CI tidak memerlukan akses database production atau API LLM. Node 22 dipakai CI, .nvmrc, dan image Node. Python 3.12 dipakai CI serta ML Docker. npm ci mengikuti lockfile; paket ML runtime dan alat tes memakai versi eksplisit.
+`CI` berjalan pada PR ke main, push main/farras, dan manual. Ada empat pemeriksaan: frontend test/build, backend test/build, ML tests, dan build image Docker. Tes backend memakai PGlite terisolasi dan layanan ML lokal. CI tidak memerlukan akses database production atau API LLM. Job frontend memakai Node 22 dan job backend memakai Node 24. Python 3.12 dipakai CI serta ML Docker. npm ci mengikuti lockfile dan paket ML runtime serta alat tes memakai versi eksplisit.
 
 Tag image dan versi mayor Node/Python masih menerima pembaruan patch. Untuk reproduksi byte-identik, tim perlu memperbarui dan mengunci digest image lewat proses terpisah.
 
@@ -19,15 +19,9 @@ Tag image dan versi mayor Node/Python masih menerima pembaruan patch. Untuk repr
 
 Maintainer membuka GitHub Settings → Rules → Rulesets, membuat aturan untuk main, lalu mengaktifkan PR wajib, satu approval, penyelesaian percakapan, serta required status checks. Setelah CI pertama berjalan, pilih seluruh check dari workflow CI. Larang force push dan penghapusan main. Pengaturan remote ini belum diterapkan oleh file repository.
 
-## Aktifkan CD Vercel
+## Deploy Vercel
 
-Deployment production sudah terhubung ke Git Vercel. Untuk menggunakan gerbang CI dari workflow baru:
-
-1. Di masing-masing proyek Vercel frontend dan backend, buat Deploy Hook untuk branch main melalui Settings → Git.
-2. Buat GitHub Environment `production`. Simpan URL hook sebagai secret `VERCEL_FRONTEND_DEPLOY_HOOK` dan `VERCEL_BACKEND_DEPLOY_HOOK`. Jangan commit URL tersebut.
-3. Setelah secrets tersedia, matikan automatic Git deployments Vercel untuk kedua proyek agar jalur otomatis lama tidak menerbitkan commit sebelum CI selesai. Pertahankan branch production main.
-4. Workflow `Deploy Vercel` dipicu hanya setelah CI push main sukses. Jika secret belum terisi, workflow gagal dengan petunjuk konfigurasi. Hook memulai build main terbaru di Vercel. Proteksi main wajib aktif agar setiap perubahan di branch tersebut sudah lulus CI melalui PR.
-5. Workflow mengonfirmasi penerimaan request hook. Status Ready dan health aplikasi tetap diperiksa di Vercel. Hook tidak menunggu build selesai dan tidak menjalankan migration database production.
+Integrasi Git Vercel memicu deployment produksi frontend dan backend saat commit masuk ke `main`. Build Vercel dapat berjalan bersamaan dengan CI `main`. Setelah merge, periksa hasil CI di GitHub serta status Ready dan health aplikasi di Vercel.
 
 ML tetap dikelola lewat proses deployment layanan ML yang ada. Untuk rollback, gunakan deployment sehat sebelumnya di Vercel. Migration database harus ditinjau dan diterapkan sebagai langkah rilis tersendiri karena rollback aplikasi tidak membatalkan migration.
 
