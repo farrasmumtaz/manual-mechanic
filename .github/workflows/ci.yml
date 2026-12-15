@@ -90,3 +90,36 @@ jobs:
         run: docker compose --env-file .env.docker.example config --quiet
       - name: Build services
         run: docker compose --env-file .env.docker.example build
+  native-poc:
+    name: Native NAPI-RS PoC (Linux x64 GNU)
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: backend/native/rag-engine
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '24'
+          cache: npm
+          cache-dependency-path: backend/native/rag-engine/package-lock.json
+      - name: Install Rust 1.88 toolchain
+        run: |
+          rustup toolchain install 1.88.0 --profile minimal --component rustfmt clippy
+          rustup default 1.88.0
+          rustc --version
+          cargo --version
+      - name: Rust formatting, lint, and unit tests
+        run: |
+          cargo fmt --check
+          cargo clippy --all-targets -- -D warnings
+          cargo test
+      - name: Install npm dependencies and build NAPI-RS release addon
+        run: |
+          npm ci
+          npm run build
+          npm run test:smoke
+

@@ -1,0 +1,22 @@
+[package]
+name = "manualmechanic-rag-engine"
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.88"
+description = "Minimal NAPI-RS proof of concept for ManualMechanic native interoperability"
+license = "MIT"
+publish = false
+
+[lib]
+crate-type = ["cdylib"]
+
+[dependencies]
+napi = { version = "=3.17.0", default-features = false, features = ["napi9"] }
+napi-derive = "=3.8.0"
+
+[build-dependencies]
+napi-build = "=2.7.0"
+
+[profile.release]
+lto = true
+strip = "symbols"
