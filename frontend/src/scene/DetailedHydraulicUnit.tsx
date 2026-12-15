@@ -9,8 +9,8 @@ import {
   MeshStandardMaterial,
   Vector3,
 } from 'three';
-import { DRACOLoader } from 'three/examples/jsm/loaders/DRACOLoader.js';
 import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
+import { MeshoptDecoder } from 'three/examples/jsm/libs/meshopt_decoder.module.js';
 import {
   CLOSE_MS,
   OPEN_MS,
@@ -24,7 +24,6 @@ import { PARTS_3D, SENSORS_3D, type SensorGroup } from './hydraulicConfig';
 import { STATUS_COLORS, type PartTelemetryState, type SensorTelemetryState } from './useHydraulicMlData';
 import type { CalloutAnchor } from './calloutLayout';
 
-const DRACO_PATH = `${import.meta.env.BASE_URL}draco/`;
 const MODEL_URL = `${import.meta.env.BASE_URL}models/hydraulic-unit-detailed.glb`;
 
 export type SelectedSceneItem =
@@ -68,9 +67,7 @@ export default function DetailedHydraulicUnit({
   skipAnimation: boolean;
 }) {
   const gltf = useLoader(GLTFLoader, MODEL_URL, (loader) => {
-    const draco = new DRACOLoader();
-    draco.setDecoderPath(DRACO_PATH);
-    loader.setDRACOLoader(draco);
+    loader.setMeshoptDecoder(MeshoptDecoder);
   });
 
   const { camera, size, invalidate } = useThree();

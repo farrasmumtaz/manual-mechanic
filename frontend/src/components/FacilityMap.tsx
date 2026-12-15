@@ -32,6 +32,7 @@ const FacilityScene = lazy(() => import('./FacilityScene'));
 class SceneBoundary extends Component<{ children: ReactNode }, { failed: boolean }> {
   state = { failed: false };
   static getDerivedStateFromError() { return { failed: true }; }
+  componentDidCatch(error: unknown) { console.error('[3D SceneBoundary]', error); }
   render() { return this.state.failed ? <div className="facility-placeholder" role="status">Peta 3D tidak dapat ditampilkan di browser ini. Pilih unit dari daftar di bawah.</div> : this.props.children; }
 }
 

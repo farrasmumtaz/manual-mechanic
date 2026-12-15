@@ -378,7 +378,6 @@ bpy.ops.export_scene.gltf(
     filepath=str(glb_out),
     export_format='GLB',
     export_apply=True,
-    export_draco_mesh_compression_enable=True,
-    export_draco_mesh_compression_level=6,
+    export_draco_mesh_compression_enable=False,
 )
 print(f"Saved {blend_out} and exported {glb_out}")

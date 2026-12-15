@@ -28,16 +28,16 @@ describe('ML 34-feature / 17-sensor mapping, GLB nodes, and explosion state mach
     expect(ALL_ML_FEATURES_EXPECTED).toEqual(expect.arrayContaining(expectedFeatures));
   });
 
-  it('verifies hydraulic-unit-detailed.glb is Draco-compressed with all 29 named nodes and 0 images', () => {
+  it('verifies hydraulic-unit-detailed.glb is CSP-safe (no Draco worker) with all 29 named nodes and 0 images', () => {
     const asset = readFileSync('public/models/hydraulic-unit-detailed.glb');
     expect(asset.toString('ascii', 0, 4)).toBe('glTF');
     const jsonLength = asset.readUInt32LE(12);
     const gltf = JSON.parse(asset.subarray(20, 20 + jsonLength).toString('utf8')) as {
-      extensionsRequired: string[];
+      extensionsRequired?: string[];
       images?: unknown[];
       nodes: { name: string }[];
     };
-    expect(gltf.extensionsRequired).toContain('KHR_draco_mesh_compression');
+    expect(gltf.extensionsRequired ?? []).not.toContain('KHR_draco_mesh_compression');
     expect(gltf.images ?? []).toHaveLength(0);
 
     const nodeNames = new Set(gltf.nodes.map((n) => n.name));
