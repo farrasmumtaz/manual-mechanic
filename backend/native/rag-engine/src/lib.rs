@@ -1,7 +1,12 @@
 #![deny(clippy::all)]
 
+pub mod index;
+pub mod tfidf;
 pub mod tokenizer;
+pub mod types;
 
+use crate::index::RagIndexCore;
+use crate::types::{ChunkInput, IndexStats, QueryVectorInfo, TermCountEntry, TermWeightEntry};
 use napi_derive::napi;
 
 #[napi]
@@ -42,6 +47,75 @@ pub fn validate_non_empty(input: String) -> napi::Result<String> {
 #[napi]
 pub fn tokenize(input: String) -> Vec<String> {
     tokenizer::tokenize(&input)
+}
+
+#[napi]
+pub struct NativeRagIndex {
+    inner: RagIndexCore,
+}
+
+impl Default for NativeRagIndex {
+    fn default() -> Self {
+        Self::new()
+    }
+}
+
+#[napi]
+impl NativeRagIndex {
+    #[napi(constructor)]
+    pub fn new() -> Self {
+        Self {
+            inner: RagIndexCore::new(),
+        }
+    }
+
+    #[napi]
+    pub fn build_index(&mut self, chunks: Vec<ChunkInput>) -> IndexStats {
+        self.inner.rebuild(&chunks)
+    }
+
+    #[napi]
+    pub fn stats(&self) -> IndexStats {
+        self.inner.stats()
+    }
+
+    #[napi]
+    pub fn doc_frequency(&self, term: String) -> u32 {
+        self.inner.doc_frequency(&term)
+    }
+
+    #[napi]
+    pub fn idf_value(&self, term: String) -> Option<f64> {
+        self.inner.idf_value(&term)
+    }
+
+    #[napi]
+    pub fn doc_norm(&self, chunk_id: String) -> Option<f64> {
+        self.inner.doc_norm(&chunk_id)
+    }
+
+    #[napi]
+    pub fn doc_tf(&self, chunk_id: String) -> Option<Vec<TermCountEntry>> {
+        self.inner.doc_tf(&chunk_id)
+    }
+
+    #[napi]
+    pub fn doc_tfidf_weights(&self, chunk_id: String) -> Option<Vec<TermWeightEntry>> {
+        self.inner.doc_tfidf_weights(&chunk_id)
+    }
+
+    #[napi]
+    pub fn query_vector(&self, query: String) -> QueryVectorInfo {
+        let qv = self.inner.query_vector(&query);
+        QueryVectorInfo {
+            weights: qv
+                .weights
+                .into_iter()
+                .map(|(term, weight)| TermWeightEntry { term, weight })
+                .collect(),
+            norm: qv.norm,
+        }
+    }
 }
 
 #[cfg(test)]

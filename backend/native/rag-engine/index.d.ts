@@ -9,13 +9,51 @@
  */
 export declare const __napiBindingTarget: 'native' | 'wasm32-wasi' | 'wasm32-wasip1'
 
+export declare class NativeRagIndex {
+  constructor()
+  buildIndex(chunks: Array<ChunkInput>): IndexStats
+  stats(): IndexStats
+  docFrequency(term: string): number
+  idfValue(term: string): number | null
+  docNorm(chunkId: string): number | null
+  docTf(chunkId: string): Array<TermCountEntry> | null
+  docTfidfWeights(chunkId: string): Array<TermWeightEntry> | null
+  queryVector(query: string): QueryVectorInfo
+}
+
 export declare function add(a: number, b: number): number
+
+export interface ChunkInput {
+  id: string
+  text: string
+}
 
 export declare function engineVersion(): string
 
+export interface IndexStats {
+  chunkCount: number
+  vocabularySize: number
+  totalTokens: number
+}
+
 export declare function normalizeLabel(input: string): string
 
+export interface QueryVectorInfo {
+  weights: Array<TermWeightEntry>
+  norm: number
+}
+
 export declare function splitKeywords(input: string): Array<string>
+
+export interface TermCountEntry {
+  term: string
+  count: number
+}
+
+export interface TermWeightEntry {
+  term: string
+  weight: number
+}
 
 export declare function tokenize(input: string): Array<string>
 
