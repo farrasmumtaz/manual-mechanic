@@ -23,7 +23,8 @@
     "test:native:dual-parity": "npm run build && node native/rag-engine/test-dual-engine-parity.mjs",
     "benchmark:rag:baseline": "npm run build && node --expose-gc ../benchmarks/scripts/run-rag-benchmark.mjs --mode=baseline --revision=rev2",
     "benchmark:rag:quick": "npm run build && node --expose-gc ../benchmarks/scripts/run-rag-benchmark.mjs --mode=quick",
-    "benchmark:rag:full": "npm run build && node --expose-gc ../benchmarks/scripts/run-rag-benchmark.mjs --mode=full"
+    "benchmark:rag:full": "npm run build && node --expose-gc ../benchmarks/scripts/run-rag-benchmark.mjs --mode=full",
+    "benchmark:rag:compare": "npm run build && node ../benchmarks/scripts/run-comparative-benchmark.mjs"
   },
   "dependencies": {
     "@nestjs/common": "12.1.3",

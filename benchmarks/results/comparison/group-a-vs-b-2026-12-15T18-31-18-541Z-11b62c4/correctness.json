@@ -1,0 +1,39 @@
+{
+  "scenarios": [
+    {
+      "scenario": "actual",
+      "parity_ok": true,
+      "queries_compared": 30
+    },
+    {
+      "scenario": "synthetic_100",
+      "parity_ok": true,
+      "queries_compared": 30
+    },
+    {
+      "scenario": "synthetic_1000",
+      "parity_ok": true,
+      "queries_compared": 30
+    },
+    {
+      "scenario": "synthetic_5000",
+      "parity_ok": true,
+      "queries_compared": 30
+    },
+    {
+      "scenario": "synthetic_10000",
+      "parity_ok": true,
+      "queries_compared": 30
+    },
+    {
+      "scenario": "synthetic_50000",
+      "parity_ok": true,
+      "queries_compared": 30
+    },
+    {
+      "scenario": "synthetic_100000",
+      "parity_ok": true,
+      "queries_compared": 30
+    }
+  ]
+}

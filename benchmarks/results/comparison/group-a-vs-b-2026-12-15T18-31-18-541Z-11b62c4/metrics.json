@@ -1,0 +1,615 @@
+{
+  "schema_version": "3.0.0",
+  "run_id": "group-a-vs-b-2026-12-15T18-31-18-541Z-11b62c4",
+  "scenarios": [
+    {
+      "scenario": "actual",
+      "chunks": 33,
+      "typescript_retest": {
+        "independent_runs": 3,
+        "total_samples": 1800,
+        "cold_build_ms": 21.637,
+        "rebuild_mean_ms": 21.4319,
+        "latency": {
+          "minMs": 0.0046,
+          "maxMs": 2.1122,
+          "meanMs": 0.0829,
+          "medianMs": 0.0513,
+          "p50Ms": 0.0511,
+          "p95Ms": 0.2303,
+          "p99Ms": 0.6906,
+          "stddevMs": 0.133
+        },
+        "qps": 11441.43,
+        "cpu_ms_per_query": 0.1822,
+        "memory": {
+          "initial_rss_bytes": 69970603,
+          "corpus_delta_rss_bytes": 4096,
+          "index_delta_rss_bytes": 8192,
+          "steady_state_rss_bytes": 70272341,
+          "search_peak_rss_bytes": 72318976,
+          "rebuild_peak_rss_bytes": 72679424,
+          "os_peak_working_set_bytes": 77770752
+        },
+        "runtime": {
+          "event_loop_delay_p95_ms": 14.3717,
+          "timer_drift_p95_ms": 8.9597,
+          "elu": 0.3989
+        },
+        "napi_overhead": null,
+        "engine_info": {
+          "requestedEngine": "typescript",
+          "activeEngine": "typescript",
+          "nativeInitMs": null,
+          "nativeBinaryPath": null,
+          "nativeBinarySizeBytes": null
+        }
+      },
+      "rust_group_b": {
+        "independent_runs": 3,
+        "total_samples": 1800,
+        "cold_build_ms": 22.5215,
+        "rebuild_mean_ms": 22.1032,
+        "latency": {
+          "minMs": 0.0077,
+          "maxMs": 1.1133,
+          "meanMs": 0.0833,
+          "medianMs": 0.0712,
+          "p50Ms": 0.0712,
+          "p95Ms": 0.1922,
+          "p99Ms": 0.347,
+          "stddevMs": 0.0769
+        },
+        "qps": 11440.41,
+        "cpu_ms_per_query": 0.0861,
+        "memory": {
+          "initial_rss_bytes": 69944661,
+          "corpus_delta_rss_bytes": 2731,
+          "index_delta_rss_bytes": 1075883,
+          "steady_state_rss_bytes": 71172096,
+          "search_peak_rss_bytes": 71507968,
+          "rebuild_peak_rss_bytes": 71966720,
+          "os_peak_working_set_bytes": 72830976
+        },
+        "runtime": {
+          "event_loop_delay_p95_ms": 18.653,
+          "timer_drift_p95_ms": 5.9812,
+          "elu": 0.4192
+        },
+        "napi_overhead": {
+          "samples_per_tier": 90,
+          "tier_a_full_adapter_mean_ms": 0.0884,
+          "tier_b_direct_napi_mean_ms": 0.0628,
+          "tier_c_internal_rust_mean_ms": 0.0295,
+          "ts_eligibility_and_citation_overhead_ms": 0.0256,
+          "napi_boundary_marshaling_overhead_ms": 0.0333
+        },
+        "engine_info": {
+          "requestedEngine": "rust",
+          "activeEngine": "rust",
+          "nativeInitMs": 15.6213,
+          "nativeBinaryPath": "C:\\manual-mechanic\\backend\\native\\rag-engine\\rag-engine.win32-x64-msvc.node",
+          "nativeBinarySizeBytes": 559616
+        }
+      }
+    },
+    {
+      "scenario": "synthetic_100",
+      "chunks": 100,
+      "typescript_retest": {
+        "independent_runs": 3,
+        "total_samples": 1350,
+        "cold_build_ms": 51.5783,
+        "rebuild_mean_ms": 34.8026,
+        "latency": {
+          "minMs": 0.0067,
+          "maxMs": 1.7428,
+          "meanMs": 0.2109,
+          "medianMs": 0.1503,
+          "p50Ms": 0.1503,
+          "p95Ms": 0.6405,
+          "p99Ms": 1.2023,
+          "stddevMs": 0.2358
+        },
+        "qps": 4614.97,
+        "cpu_ms_per_query": 0.3593,
+        "memory": {
+          "initial_rss_bytes": 70044331,
+          "corpus_delta_rss_bytes": -116053,
+          "index_delta_rss_bytes": 1774933,
+          "steady_state_rss_bytes": 78678699,
+          "search_peak_rss_bytes": 80162816,
+          "rebuild_peak_rss_bytes": 81801216,
+          "os_peak_working_set_bytes": 84152320
+        },
+        "runtime": {
+          "event_loop_delay_p95_ms": 16.417,
+          "timer_drift_p95_ms": 8.9123,
+          "elu": 0.6223
+        },
+        "napi_overhead": null,
+        "engine_info": {
+          "requestedEngine": "typescript",
+          "activeEngine": "typescript",
+          "nativeInitMs": null,
+          "nativeBinaryPath": null,
+          "nativeBinarySizeBytes": null
+        }
+      },
+      "rust_group_b": {
+        "independent_runs": 3,
+        "total_samples": 1350,
+        "cold_build_ms": 40.419,
+        "rebuild_mean_ms": 37.2584,
+        "latency": {
+          "minMs": 0.0086,
+          "maxMs": 1.4581,
+          "meanMs": 0.1739,
+          "medianMs": 0.1522,
+          "p50Ms": 0.1522,
+          "p95Ms": 0.4106,
+          "p99Ms": 0.6901,
+          "stddevMs": 0.1469
+        },
+        "qps": 5586.48,
+        "cpu_ms_per_query": 0.2089,
+        "memory": {
+          "initial_rss_bytes": 70134443,
+          "corpus_delta_rss_bytes": 5461,
+          "index_delta_rss_bytes": 2068480,
+          "steady_state_rss_bytes": 72660309,
+          "search_peak_rss_bytes": 73818112,
+          "rebuild_peak_rss_bytes": 74653696,
+          "os_peak_working_set_bytes": 75472896
+        },
+        "runtime": {
+          "event_loop_delay_p95_ms": 15.005,
+          "timer_drift_p95_ms": 8.7037,
+          "elu": 0.5966
+        },
+        "napi_overhead": null,
+        "engine_info": {
+          "requestedEngine": "rust",
+          "activeEngine": "rust",
+          "nativeInitMs": 16.5255,
+          "nativeBinaryPath": "C:\\manual-mechanic\\backend\\native\\rag-engine\\rag-engine.win32-x64-msvc.node",
+          "nativeBinarySizeBytes": 559616
+        }
+      }
+    },
+    {
+      "scenario": "synthetic_1000",
+      "chunks": 1000,
+      "typescript_retest": {
+        "independent_runs": 3,
+        "total_samples": 900,
+        "cold_build_ms": 311.1118,
+        "rebuild_mean_ms": 291.6904,
+        "latency": {
+          "minMs": 0.0242,
+          "maxMs": 28.1103,
+          "meanMs": 1.7797,
+          "medianMs": 1.3894,
+          "p50Ms": 1.3883,
+          "p95Ms": 4.9129,
+          "p99Ms": 7.5008,
+          "stddevMs": 1.986
+        },
+        "qps": 558.11,
+        "cpu_ms_per_query": 1.8211,
+        "memory": {
+          "initial_rss_bytes": 70094848,
+          "corpus_delta_rss_bytes": 9976491,
+          "index_delta_rss_bytes": 27099136,
+          "steady_state_rss_bytes": 107334315,
+          "search_peak_rss_bytes": 107667456,
+          "rebuild_peak_rss_bytes": 135090176,
+          "os_peak_working_set_bytes": 158765056
+        },
+        "runtime": {
+          "event_loop_delay_p95_ms": 21.9057,
+          "timer_drift_p95_ms": 15.7044,
+          "elu": 0.9258
+        },
+        "napi_overhead": null,
+        "engine_info": {
+          "requestedEngine": "typescript",
+          "activeEngine": "typescript",
+          "nativeInitMs": null,
+          "nativeBinaryPath": null,
+          "nativeBinarySizeBytes": null
+        }
+      },
+      "rust_group_b": {
+        "independent_runs": 3,
+        "total_samples": 900,
+        "cold_build_ms": 332.2202,
+        "rebuild_mean_ms": 367.8092,
+        "latency": {
+          "minMs": 0.0333,
+          "maxMs": 5.3141,
+          "meanMs": 1.3581,
+          "medianMs": 1.2596,
+          "p50Ms": 1.2589,
+          "p95Ms": 2.9874,
+          "p99Ms": 3.5997,
+          "stddevMs": 0.9172
+        },
+        "qps": 730.37,
+        "cpu_ms_per_query": 1.3544,
+        "memory": {
+          "initial_rss_bytes": 70049792,
+          "corpus_delta_rss_bytes": 9902763,
+          "index_delta_rss_bytes": 28860416,
+          "steady_state_rss_bytes": 100110336,
+          "search_peak_rss_bytes": 101322752,
+          "rebuild_peak_rss_bytes": 101978112,
+          "os_peak_working_set_bytes": 121188352
+        },
+        "runtime": {
+          "event_loop_delay_p95_ms": 21.4357,
+          "timer_drift_p95_ms": 11.4184,
+          "elu": 0.9179
+        },
+        "napi_overhead": {
+          "samples_per_tier": 90,
+          "tier_a_full_adapter_mean_ms": 1.4116,
+          "tier_b_direct_napi_mean_ms": 1.2248,
+          "tier_c_internal_rust_mean_ms": 0.644,
+          "ts_eligibility_and_citation_overhead_ms": 0.1868,
+          "napi_boundary_marshaling_overhead_ms": 0.5808
+        },
+        "engine_info": {
+          "requestedEngine": "rust",
+          "activeEngine": "rust",
+          "nativeInitMs": 20.5367,
+          "nativeBinaryPath": "C:\\manual-mechanic\\backend\\native\\rag-engine\\rag-engine.win32-x64-msvc.node",
+          "nativeBinarySizeBytes": 559616
+        }
+      }
+    },
+    {
+      "scenario": "synthetic_5000",
+      "chunks": 5000,
+      "typescript_retest": {
+        "independent_runs": 3,
+        "total_samples": 540,
+        "cold_build_ms": 728.1513,
+        "rebuild_mean_ms": 710.7904,
+        "latency": {
+          "minMs": 0.0642,
+          "maxMs": 43.4663,
+          "meanMs": 5.5868,
+          "medianMs": 2.9279,
+          "p50Ms": 2.9216,
+          "p95Ms": 23.5529,
+          "p99Ms": 32.1851,
+          "stddevMs": 7.8289
+        },
+        "qps": 178.68,
+        "cpu_ms_per_query": 5.2963,
+        "memory": {
+          "initial_rss_bytes": 70765227,
+          "corpus_delta_rss_bytes": 10407936,
+          "index_delta_rss_bytes": 128468309,
+          "steady_state_rss_bytes": 254659243,
+          "search_peak_rss_bytes": 282095616,
+          "rebuild_peak_rss_bytes": 361394176,
+          "os_peak_working_set_bytes": 362635264
+        },
+        "runtime": {
+          "event_loop_delay_p95_ms": 24.2757,
+          "timer_drift_p95_ms": 18.9946,
+          "elu": 0.7211
+        },
+        "napi_overhead": null,
+        "engine_info": {
+          "requestedEngine": "typescript",
+          "activeEngine": "typescript",
+          "nativeInitMs": null,
+          "nativeBinaryPath": null,
+          "nativeBinarySizeBytes": null
+        }
+      },
+      "rust_group_b": {
+        "independent_runs": 3,
+        "total_samples": 540,
+        "cold_build_ms": 724.3585,
+        "rebuild_mean_ms": 519.5467,
+        "latency": {
+          "minMs": 0.0544,
+          "maxMs": 20.1653,
+          "meanMs": 3.7582,
+          "medianMs": 2.2641,
+          "p50Ms": 2.2582,
+          "p95Ms": 12.6517,
+          "p99Ms": 17.3148,
+          "stddevMs": 4.0603
+        },
+        "qps": 265.58,
+        "cpu_ms_per_query": 3.587,
+        "memory": {
+          "initial_rss_bytes": 70544043,
+          "corpus_delta_rss_bytes": 10708309,
+          "index_delta_rss_bytes": 104405675,
+          "steady_state_rss_bytes": 196900181,
+          "search_peak_rss_bytes": 198762496,
+          "rebuild_peak_rss_bytes": 205205504,
+          "os_peak_working_set_bytes": 288395264
+        },
+        "runtime": {
+          "event_loop_delay_p95_ms": 19.2787,
+          "timer_drift_p95_ms": 9.2619,
+          "elu": 0.6147
+        },
+        "napi_overhead": null,
+        "engine_info": {
+          "requestedEngine": "rust",
+          "activeEngine": "rust",
+          "nativeInitMs": 16.2331,
+          "nativeBinaryPath": "C:\\manual-mechanic\\backend\\native\\rag-engine\\rag-engine.win32-x64-msvc.node",
+          "nativeBinarySizeBytes": 559616
+        }
+      }
+    },
+    {
+      "scenario": "synthetic_10000",
+      "chunks": 10000,
+      "typescript_retest": {
+        "independent_runs": 3,
+        "total_samples": 360,
+        "cold_build_ms": 671.7073,
+        "rebuild_mean_ms": 716.7967,
+        "latency": {
+          "minMs": 0.1174,
+          "maxMs": 14.2249,
+          "meanMs": 4.9574,
+          "medianMs": 5.4039,
+          "p50Ms": 5.3881,
+          "p95Ms": 10.6793,
+          "p99Ms": 13.9012,
+          "stddevMs": 3.8169
+        },
+        "qps": 201.48,
+        "cpu_ms_per_query": 4.9083,
+        "memory": {
+          "initial_rss_bytes": 70563157,
+          "corpus_delta_rss_bytes": 11535701,
+          "index_delta_rss_bytes": 219495083,
+          "steady_state_rss_bytes": 314914133,
+          "search_peak_rss_bytes": 349597696,
+          "rebuild_peak_rss_bytes": 484896768,
+          "os_peak_working_set_bytes": 492965888
+        },
+        "runtime": {
+          "event_loop_delay_p95_ms": 17.583,
+          "timer_drift_p95_ms": 9.2231,
+          "elu": 0.7841
+        },
+        "napi_overhead": null,
+        "engine_info": {
+          "requestedEngine": "typescript",
+          "activeEngine": "typescript",
+          "nativeInitMs": null,
+          "nativeBinaryPath": null,
+          "nativeBinarySizeBytes": null
+        }
+      },
+      "rust_group_b": {
+        "independent_runs": 3,
+        "total_samples": 360,
+        "cold_build_ms": 744.1461,
+        "rebuild_mean_ms": 788.5824,
+        "latency": {
+          "minMs": 0.108,
+          "maxMs": 12.1219,
+          "meanMs": 4.3235,
+          "medianMs": 4.0537,
+          "p50Ms": 4.0516,
+          "p95Ms": 9.7786,
+          "p99Ms": 11.9881,
+          "stddevMs": 3.1833
+        },
+        "qps": 231.06,
+        "cpu_ms_per_query": 4.5556,
+        "memory": {
+          "initial_rss_bytes": 70329685,
+          "corpus_delta_rss_bytes": 11608064,
+          "index_delta_rss_bytes": 209222315,
+          "steady_state_rss_bytes": 315962709,
+          "search_peak_rss_bytes": 336568320,
+          "rebuild_peak_rss_bytes": 341565440,
+          "os_peak_working_set_bytes": 606322688
+        },
+        "runtime": {
+          "event_loop_delay_p95_ms": 19.721,
+          "timer_drift_p95_ms": 9.7386,
+          "elu": 0.8031
+        },
+        "napi_overhead": {
+          "samples_per_tier": 90,
+          "tier_a_full_adapter_mean_ms": 4.895,
+          "tier_b_direct_napi_mean_ms": 4.1368,
+          "tier_c_internal_rust_mean_ms": 3.3067,
+          "ts_eligibility_and_citation_overhead_ms": 0.7582,
+          "napi_boundary_marshaling_overhead_ms": 0.8301
+        },
+        "engine_info": {
+          "requestedEngine": "rust",
+          "activeEngine": "rust",
+          "nativeInitMs": 3.8482,
+          "nativeBinaryPath": "C:\\manual-mechanic\\backend\\native\\rag-engine\\rag-engine.win32-x64-msvc.node",
+          "nativeBinarySizeBytes": 559616
+        }
+      }
+    },
+    {
+      "scenario": "synthetic_50000",
+      "chunks": 50000,
+      "typescript_retest": {
+        "independent_runs": 2,
+        "total_samples": 180,
+        "cold_build_ms": 3273.7032,
+        "rebuild_mean_ms": 3210.4758,
+        "latency": {
+          "minMs": 0.7928,
+          "maxMs": 69.1434,
+          "meanMs": 26.6918,
+          "medianMs": 29.7467,
+          "p50Ms": 29.6657,
+          "p95Ms": 58.1939,
+          "p99Ms": 67.3272,
+          "stddevMs": 19.2767
+        },
+        "qps": 37.45,
+        "cpu_ms_per_query": 27.35,
+        "memory": {
+          "initial_rss_bytes": 72126464,
+          "corpus_delta_rss_bytes": 40863744,
+          "index_delta_rss_bytes": 600944640,
+          "steady_state_rss_bytes": 702765056,
+          "search_peak_rss_bytes": 800243712,
+          "rebuild_peak_rss_bytes": 1618493440,
+          "os_peak_working_set_bytes": 1651392512
+        },
+        "runtime": {
+          "event_loop_delay_p95_ms": 58.7695,
+          "timer_drift_p95_ms": 69.5501,
+          "elu": 0.9543
+        },
+        "napi_overhead": null,
+        "engine_info": {
+          "requestedEngine": "typescript",
+          "activeEngine": "typescript",
+          "nativeInitMs": null,
+          "nativeBinaryPath": null,
+          "nativeBinarySizeBytes": null
+        }
+      },
+      "rust_group_b": {
+        "independent_runs": 2,
+        "total_samples": 180,
+        "cold_build_ms": 3794.2536,
+        "rebuild_mean_ms": 4129.273,
+        "latency": {
+          "minMs": 0.6435,
+          "maxMs": 67.179,
+          "meanMs": 26.8344,
+          "medianMs": 27.3556,
+          "p50Ms": 27.2517,
+          "p95Ms": 54.9326,
+          "p99Ms": 65.2915,
+          "stddevMs": 17.782
+        },
+        "qps": 37.25,
+        "cpu_ms_per_query": 26.7389,
+        "memory": {
+          "initial_rss_bytes": 72204288,
+          "corpus_delta_rss_bytes": 40761344,
+          "index_delta_rss_bytes": 1048270848,
+          "steady_state_rss_bytes": 1227360256,
+          "search_peak_rss_bytes": 1227976704,
+          "rebuild_peak_rss_bytes": 1382379520,
+          "os_peak_working_set_bytes": 2173579264
+        },
+        "runtime": {
+          "event_loop_delay_p95_ms": 57.0985,
+          "timer_drift_p95_ms": 47.0849,
+          "elu": 0.9581
+        },
+        "napi_overhead": null,
+        "engine_info": {
+          "requestedEngine": "rust",
+          "activeEngine": "rust",
+          "nativeInitMs": 4.1859,
+          "nativeBinaryPath": "C:\\manual-mechanic\\backend\\native\\rag-engine\\rag-engine.win32-x64-msvc.node",
+          "nativeBinarySizeBytes": 559616
+        }
+      }
+    },
+    {
+      "scenario": "synthetic_100000",
+      "chunks": 100000,
+      "typescript_retest": {
+        "independent_runs": 2,
+        "total_samples": 120,
+        "cold_build_ms": 7636.1645,
+        "rebuild_mean_ms": 7296.5596,
+        "latency": {
+          "minMs": 1.8146,
+          "maxMs": 148.4327,
+          "meanMs": 54.6006,
+          "medianMs": 60.711,
+          "p50Ms": 60.1614,
+          "p95Ms": 107.2931,
+          "p99Ms": 143.3173,
+          "stddevMs": 39.4351
+        },
+        "qps": 18.31,
+        "cpu_ms_per_query": 55.475,
+        "memory": {
+          "initial_rss_bytes": 77377536,
+          "corpus_delta_rss_bytes": 78151680,
+          "index_delta_rss_bytes": 1062623232,
+          "steady_state_rss_bytes": 1250709504,
+          "search_peak_rss_bytes": 1536167936,
+          "rebuild_peak_rss_bytes": 3024027648,
+          "os_peak_working_set_bytes": 3090644992
+        },
+        "runtime": {
+          "event_loop_delay_p95_ms": 151.618,
+          "timer_drift_p95_ms": 178.0932,
+          "elu": 0.9756
+        },
+        "napi_overhead": null,
+        "engine_info": {
+          "requestedEngine": "typescript",
+          "activeEngine": "typescript",
+          "nativeInitMs": null,
+          "nativeBinaryPath": null,
+          "nativeBinarySizeBytes": null
+        }
+      },
+      "rust_group_b": {
+        "independent_runs": 2,
+        "total_samples": 120,
+        "cold_build_ms": 7579.8788,
+        "rebuild_mean_ms": 8775.1278,
+        "latency": {
+          "minMs": 1.5803,
+          "maxMs": 137.0395,
+          "meanMs": 56.3096,
+          "medianMs": 57.2845,
+          "p50Ms": 56.711,
+          "p95Ms": 113.7506,
+          "p99Ms": 132.9573,
+          "stddevMs": 36.5521
+        },
+        "qps": 17.75,
+        "cpu_ms_per_query": 56.1167,
+        "memory": {
+          "initial_rss_bytes": 77445120,
+          "corpus_delta_rss_bytes": 78034944,
+          "index_delta_rss_bytes": 2047111168,
+          "steady_state_rss_bytes": 2199390208,
+          "search_peak_rss_bytes": 2223722496,
+          "rebuild_peak_rss_bytes": 2478260224,
+          "os_peak_working_set_bytes": 4053323776
+        },
+        "runtime": {
+          "event_loop_delay_p95_ms": 121.5695,
+          "timer_drift_p95_ms": 111.534,
+          "elu": 0.9794
+        },
+        "napi_overhead": null,
+        "engine_info": {
+          "requestedEngine": "rust",
+          "activeEngine": "rust",
+          "nativeInitMs": 4.1164,
+          "nativeBinaryPath": "C:\\manual-mechanic\\backend\\native\\rag-engine\\rag-engine.win32-x64-msvc.node",
+          "nativeBinarySizeBytes": 559616
+        }
+      }
+    }
+  ]
+}
