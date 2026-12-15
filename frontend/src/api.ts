@@ -191,4 +191,119 @@ export const api = {
   demoSwitchRole: (nextRole: 'teknisi' | 'supervisor' | 'procurement') => post<DemoSessionInfo>('/demo/sessions/role', { role: nextRole }),
   demoReset: (scenario?: DemoScenario) => post<DemoSessionInfo>('/demo/sessions/reset', scenario ? { scenario } : {}),
   demoExit: () => post<{ ok: boolean }>('/demo/sessions/exit'),
+  performanceLab: (runId?: string, signal?: AbortSignal) =>
+    req<PerformanceLabPayload>(
+      `/developer/performance${runId ? `?run=${encodeURIComponent(runId)}` : ''}`,
+      { signal },
+    ),
 };
+
+export interface PerformanceEngineMetrics {
+  independent_runs: number;
+  total_samples: number;
+  cold_build_ms: number;
+  rebuild_mean_ms: number;
+  latency: {
+    minMs: number;
+    maxMs: number;
+    meanMs: number;
+    medianMs: number;
+    p50Ms: number;
+    p95Ms: number;
+    p99Ms: number;
+    stddevMs: number;
+  };
+  qps: number;
+  cpu_ms_per_query: number;
+  memory: {
+    initial_rss_bytes: number;
+    corpus_delta_rss_bytes: number;
+    index_delta_rss_bytes: number;
+    steady_state_rss_bytes: number;
+    search_peak_rss_bytes: number;
+    rebuild_peak_rss_bytes: number;
+    os_peak_working_set_bytes: number;
+  };
+  runtime: {
+    event_loop_delay_p95_ms: number;
+    timer_drift_p95_ms: number;
+    elu: number;
+  };
+  napi_overhead: {
+    samples_per_tier: number;
+    tier_a_full_adapter_mean_ms: number;
+    tier_b_direct_napi_mean_ms: number;
+    tier_c_internal_rust_mean_ms: number;
+    ts_eligibility_and_citation_overhead_ms: number;
+    napi_boundary_marshaling_overhead_ms: number;
+  } | null;
+  engine_info: {
+    requestedEngine: 'typescript' | 'rust';
+    activeEngine: 'typescript' | 'rust';
+    nativeInitMs: number | null;
+    nativeBinaryPath: string | null;
+    nativeBinarySizeBytes: number | null;
+  };
+}
+
+export interface PerformanceComparisonRow {
+  scenario: string;
+  chunks: number;
+  samples_per_engine: number;
+  parity_ok: boolean;
+  skipped?: boolean;
+  reason?: string;
+  historical_reference: { rev1_mean_ms: number | null; rev2_mean_ms: number | null };
+  typescript_retest: PerformanceEngineMetrics;
+  rust_group_b: PerformanceEngineMetrics;
+  // Extensible slots for future Group C & Group D benchmarks
+  typescript_optimized?: PerformanceEngineMetrics | null;
+  rust_group_d?: PerformanceEngineMetrics | null;
+  delta: {
+    latency_speedup_x: number;
+    latency_reduction_pct: number;
+    throughput_improvement_pct: number;
+    index_build_improvement_pct: number;
+    search_peak_rss_reduction_pct: number;
+    cpu_reduction_pct: number;
+  };
+}
+
+export interface PerformanceLabPayload {
+  schema_version: string;
+  supported_groups: string[];
+  selected_run_id: string | null;
+  available_runs: { run_id: string; timestamp: string | null; experiment: string; commit_sha: string | null }[];
+  active_comparison: {
+    run_id: string;
+    environment: {
+      run_id: string;
+      timestamp: string;
+      git: { sha: string; fullSha: string; branch: string; dirty: boolean };
+      hardware: { cpu_model: string; logical_cpus: number; total_ram_bytes: number };
+      os: { platform: string; release: string; arch: string };
+      node_version: string;
+      build_mode: string;
+      native_binary_size_bytes: number | null;
+      native_init_ms: number | null;
+      query_fixture_hash_sha256: string;
+      historical_references: { rev1: string; rev2: string };
+    } | null;
+    corpus: {
+      actual: { searchable_chunks: number; total_tokens: number; unique_vocabulary: number; corpus_sha256: string } | null;
+      synthetic: Array<{ scenario: string; searchable_chunks: number; total_tokens: number; unique_vocabulary: number; corpus_sha256: string }>;
+    } | null;
+    correctness: { scenarios: Array<{ scenario: string; parity_ok: boolean; queries_compared: number }> } | null;
+    comparisons: PerformanceComparisonRow[];
+  } | null;
+  historical_baselines: {
+    rev1: { run_id: string; scenarios: any[] } | null;
+    rev2: { run_id: string; scenarios: any[]; instrumentation_overhead: any; known_limitations: string[] } | null;
+  };
+  investigation: {
+    generated_at: string;
+    historical_raw_csv_comparison: Record<string, any>;
+    controlled_experiments: any[];
+    conclusion: string[];
+  } | null;
+}

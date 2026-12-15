@@ -5,7 +5,7 @@ import { AuthService } from './auth.service';
 import { allowedOrigins } from '../security/http-security';
 import { DemoSessionService } from '../procurement/demo-session.service';
 
-const DEMO_BLOCKED_PREFIXES = ['/api/profile', '/api/technicians', '/api/auto', '/api/scenario'];
+const DEMO_BLOCKED_PREFIXES = ['/api/profile', '/api/technicians', '/api/auto', '/api/scenario', '/api/developer/performance'];
 /**
  * Mutations a demo session may perform. Every service behind these prefixes scopes its writes
  * by demo_session_id. Any other write (case approval, stock adjustment, work order completion,
