@@ -37,6 +37,13 @@ pub struct IndexStats {
     pub total_tokens: u32,
 }
 
+#[napi(object)]
+#[derive(Debug, Clone)]
+pub struct SearchHit {
+    pub id: String,
+    pub score: f64,
+}
+
 #[derive(Debug, Clone)]
 pub struct IndexedChunk {
     pub id: String,

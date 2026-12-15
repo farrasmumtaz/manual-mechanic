@@ -38,6 +38,16 @@ assert.ok(idx.idfValue('pompa') > 1.0);
 assert.ok(idx.docNorm('c1') > 1.0);
 assert.ok(idx.queryVector('pompa').norm > 0);
 
+const hits = idx.search('tekanan pompa', ['c1', 'c2'], 3);
+assert.equal(hits.length, 1);
+assert.equal(hits[0].id, 'c1');
+assert.ok(hits[0].score > 0.01);
+assert.deepEqual(idx.search('tekanan pompa', ['c2'], 3), []);
+assert.deepEqual(idx.search('tekanan pompa', [], 3), []);
+assert.deepEqual(idx.search('tekanan pompa', ['c1'], 0), []);
+assert.throws(() => idx.search('pompa', ['invalid-id'], 3), /Invalid eligible chunk ID/);
+assert.throws(() => idx.search('pompa', ['c1', 'c1'], 3), /Duplicate eligible chunk ID/);
+
 const emptyStats = idx.buildIndex([]);
 assert.equal(emptyStats.chunkCount, 0);
 assert.equal(idx.queryVector('pompa').norm, 1.0);

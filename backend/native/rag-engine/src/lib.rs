@@ -1,12 +1,15 @@
 #![deny(clippy::all)]
 
 pub mod index;
+pub mod search;
 pub mod tfidf;
 pub mod tokenizer;
 pub mod types;
 
 use crate::index::RagIndexCore;
-use crate::types::{ChunkInput, IndexStats, QueryVectorInfo, TermCountEntry, TermWeightEntry};
+use crate::types::{
+    ChunkInput, IndexStats, QueryVectorInfo, SearchHit, TermCountEntry, TermWeightEntry,
+};
 use napi_derive::napi;
 
 #[napi]
@@ -70,8 +73,22 @@ impl NativeRagIndex {
     }
 
     #[napi]
-    pub fn build_index(&mut self, chunks: Vec<ChunkInput>) -> IndexStats {
-        self.inner.rebuild(&chunks)
+    pub fn build_index(&mut self, chunks: Vec<ChunkInput>) -> napi::Result<IndexStats> {
+        self.inner
+            .rebuild(&chunks)
+            .map_err(napi::Error::from_reason)
+    }
+
+    #[napi]
+    pub fn search(
+        &self,
+        query: String,
+        eligible_chunk_ids: Vec<String>,
+        top_k: u32,
+    ) -> napi::Result<Vec<SearchHit>> {
+        self.inner
+            .search(&query, &eligible_chunk_ids, top_k)
+            .map_err(napi::Error::from_reason)
     }
 
     #[napi]

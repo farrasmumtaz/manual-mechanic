@@ -12,6 +12,7 @@ export declare const __napiBindingTarget: 'native' | 'wasm32-wasi' | 'wasm32-was
 export declare class NativeRagIndex {
   constructor()
   buildIndex(chunks: Array<ChunkInput>): IndexStats
+  search(query: string, eligibleChunkIds: Array<string>, topK: number): Array<SearchHit>
   stats(): IndexStats
   docFrequency(term: string): number
   idfValue(term: string): number | null
@@ -41,6 +42,11 @@ export declare function normalizeLabel(input: string): string
 export interface QueryVectorInfo {
   weights: Array<TermWeightEntry>
   norm: number
+}
+
+export interface SearchHit {
+  id: string
+  score: number
 }
 
 export declare function splitKeywords(input: string): Array<string>

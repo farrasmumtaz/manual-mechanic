@@ -123,4 +123,15 @@ jobs:
           npm ci
           npx napi build --platform --release -- --locked
           npm run test:smoke
+      - name: Build backend for parity checks
+        working-directory: backend
+        run: |
+          npm ci
+          npm run build
+      - name: Run TypeScript vs Rust parity suites (no silent fallback)
+        working-directory: backend
+        run: |
+          node native/rag-engine/test-tokenizer-parity.mjs
+          node native/rag-engine/test-tfidf-parity.mjs
+          node native/rag-engine/test-retrieval-parity.mjs
 

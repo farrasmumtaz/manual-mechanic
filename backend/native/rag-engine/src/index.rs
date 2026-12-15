@@ -1,7 +1,8 @@
+use crate::search;
 use crate::tfidf;
 use crate::tokenizer;
 use crate::types::{
-    ChunkInput, IndexStats, IndexedChunk, QueryVector, TermCountEntry, TermWeightEntry,
+    ChunkInput, IndexStats, IndexedChunk, QueryVector, SearchHit, TermCountEntry, TermWeightEntry,
 };
 use std::collections::HashMap;
 
@@ -26,20 +27,25 @@ impl RagIndexCore {
 
     /// Rebuilds the entire index from `chunks` using a fresh snapshot,
     /// computing DF and IDF across the full corpus `N = chunks.len()`.
-    pub fn rebuild(&mut self, chunks: &[ChunkInput]) -> IndexStats {
+    /// Rejects duplicate chunk IDs without mutating the existing snapshot.
+    pub fn rebuild(&mut self, chunks: &[ChunkInput]) -> Result<IndexStats, String> {
         let mut df: HashMap<String, u32> = HashMap::new();
         let mut staged = Vec::with_capacity(chunks.len());
         let mut chunk_pos_by_id = HashMap::with_capacity(chunks.len());
         let mut total_tokens: u32 = 0;
 
         for (idx, input) in chunks.iter().enumerate() {
+            if chunk_pos_by_id.contains_key(&input.id) {
+                return Err(format!("Duplicate chunk ID in corpus: {}", input.id));
+            }
+            chunk_pos_by_id.insert(input.id.clone(), idx);
+
             let toks = tokenizer::tokenize(&input.text);
             total_tokens = total_tokens.saturating_add(toks.len() as u32);
             let (tf, term_order) = tfidf::compute_term_frequencies(&toks);
             for term in &term_order {
                 *df.entry(term.clone()).or_insert(0) += 1;
             }
-            chunk_pos_by_id.insert(input.id.clone(), idx);
             staged.push((input.id.clone(), tf, term_order));
         }
 
@@ -63,7 +69,16 @@ impl RagIndexCore {
             total_tokens,
         };
 
-        self.stats()
+        Ok(self.stats())
+    }
+
+    pub fn search(
+        &self,
+        query: &str,
+        eligible_chunk_ids: &[String],
+        top_k: u32,
+    ) -> Result<Vec<SearchHit>, String> {
+        search::search_snapshot(&self.snapshot, query, eligible_chunk_ids, top_k)
     }
 
     pub fn stats(&self) -> IndexStats {
@@ -149,16 +164,18 @@ mod tests {
     #[test]
     fn test_empty_corpus_and_empty_document() {
         let mut idx = RagIndexCore::new();
-        let stats = idx.rebuild(&[]);
+        let stats = idx.rebuild(&[]).unwrap();
         assert_eq!(stats.chunk_count, 0);
         assert_eq!(stats.vocabulary_size, 0);
         assert_eq!(stats.total_tokens, 0);
         assert_eq!(idx.query_vector("pompa").norm, 1.0);
 
-        let stats_empty_doc = idx.rebuild(&[ChunkInput {
-            id: "empty".to_string(),
-            text: "   ".to_string(),
-        }]);
+        let stats_empty_doc = idx
+            .rebuild(&[ChunkInput {
+                id: "empty".to_string(),
+                text: "   ".to_string(),
+            }])
+            .unwrap();
         assert_eq!(stats_empty_doc.chunk_count, 1);
         assert_eq!(stats_empty_doc.vocabulary_size, 0);
         assert_eq!(idx.doc_norm("empty"), Some(1.0));
@@ -169,15 +186,33 @@ mod tests {
         let mut idx_a = RagIndexCore::new();
         let idx_b = RagIndexCore::new();
 
-        idx_a.rebuild(&sample_chunks());
+        idx_a.rebuild(&sample_chunks()).unwrap();
         assert_eq!(idx_a.stats().chunk_count, 2);
         assert_eq!(idx_a.doc_frequency("pompa"), 1);
         assert_eq!(idx_b.stats().chunk_count, 0);
 
-        idx_a.rebuild(&[ChunkInput {
-            id: "c3".to_string(),
-            text: "Akumulator nitrogen".to_string(),
-        }]);
+        // Failed rebuild with duplicate IDs leaves existing snapshot untouched.
+        let dup_err = idx_a
+            .rebuild(&[
+                ChunkInput {
+                    id: "dup".to_string(),
+                    text: "a".to_string(),
+                },
+                ChunkInput {
+                    id: "dup".to_string(),
+                    text: "b".to_string(),
+                },
+            ])
+            .unwrap_err();
+        assert!(dup_err.contains("Duplicate chunk ID"));
+        assert_eq!(idx_a.stats().chunk_count, 2);
+
+        idx_a
+            .rebuild(&[ChunkInput {
+                id: "c3".to_string(),
+                text: "Akumulator nitrogen".to_string(),
+            }])
+            .unwrap();
         assert_eq!(idx_a.stats().chunk_count, 1);
         assert_eq!(idx_a.doc_frequency("pompa"), 0);
         assert_eq!(idx_a.doc_norm("c1"), None);
