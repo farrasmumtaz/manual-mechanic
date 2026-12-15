@@ -23,3 +23,9 @@
 | Warm-up 5 | 0.278 | 2.2299 |
 | Child process tanpa --expose-gc | 0.3523 | 2.2794 |
 | Child process dengan --expose-gc | 0.3416 | 2.4258 |
+
+## 3. Kesimpulan & Protokol Comparative Benchmark
+
+- Perlambatan Rev2 tidak berhasil direproduksi pada pengujian terkontrol. Kondisi host sementara merupakan kemungkinan penyebab, tetapi CPU throttling, background workload, dan penyebab spesifik lainnya belum terkonfirmasi.
+- Untuk comparative benchmark final, gunakan corpus dan query hash yang sama, independent process runs, release build, serta urutan pengujian TypeScript dan Rust yang bergantian.
+

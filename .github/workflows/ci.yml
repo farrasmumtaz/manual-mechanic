@@ -106,20 +106,20 @@ jobs:
           node-version: '24'
           cache: npm
           cache-dependency-path: backend/native/rag-engine/package-lock.json
-      - name: Install Rust 1.88 toolchain
+      - name: Install Rust toolchain from rust-toolchain.toml
+        working-directory: backend/native/rag-engine
         run: |
-          rustup toolchain install 1.88.0 --profile minimal --component rustfmt clippy
-          rustup default 1.88.0
+          rustup show
           rustc --version
           cargo --version
       - name: Rust formatting, lint, and unit tests
         run: |
           cargo fmt --check
-          cargo clippy --all-targets -- -D warnings
-          cargo test
+          cargo clippy --locked --all-targets -- -D warnings
+          cargo test --locked
       - name: Install npm dependencies and build NAPI-RS release addon
         run: |
           npm ci
-          npm run build
+          npx napi build --platform --release -- --locked
           npm run test:smoke
 

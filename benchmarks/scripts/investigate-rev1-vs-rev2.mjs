@@ -288,7 +288,14 @@ async function main() {
   for (const [label, v1, v5] of rows) {
     md.push(`| ${label} | ${v1} | ${v5} |`);
   }
-  md.push('');
+  md.push(
+    '',
+    '## 3. Kesimpulan & Protokol Comparative Benchmark',
+    '',
+    '- Perlambatan Rev2 tidak berhasil direproduksi pada pengujian terkontrol. Kondisi host sementara merupakan kemungkinan penyebab, tetapi CPU throttling, background workload, dan penyebab spesifik lainnya belum terkonfirmasi.',
+    '- Untuk comparative benchmark final, gunakan corpus dan query hash yang sama, independent process runs, release build, serta urutan pengujian TypeScript dan Rust yang bergantian.',
+    '',
+  );
   fs.writeFileSync(path.join(outDir, 'rev1-vs-rev2-report.md'), md.join('\n'), 'utf8');
 
   console.log(md.join('\n'));

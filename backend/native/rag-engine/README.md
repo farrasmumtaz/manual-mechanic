@@ -19,8 +19,9 @@ Proof of Concept (PoC) minimal untuk memverifikasi interoperabilitas **Rust + NA
 
 | File | Fungsi |
 | --- | --- |
+| `rust-toolchain.toml` | Mengunci versi Rust `1.88.0` beserta komponen `rustfmt` dan `clippy` di tingkat project tanpa mengubah default toolchain global. |
 | `Cargo.toml` | Manifest paket Rust (`cdylib` untuk menghasilkan library dinamis `.dll`/`.so` yang dibungkus menjadi `.node`), pin exact versi `napi`, `napi-derive`, `napi-build`, dan profil release (`lto = true`, `strip = "symbols"`). |
-| `Cargo.lock` | Lockfile versi dependensi transitif Rust agar build di lokal, Docker, dan CI 100% reproducible. |
+| `Cargo.lock` | Lockfile versi dependensi transitif Rust agar build di lokal, Docker, dan CI 100% reproducible (`--locked`). |
 | `build.rs` | Script build-time Rust yang memanggil `napi_build::setup()` untuk mengonfigurasi linker N-API pada Windows/Linux/macOS. |
 | `src/lib.rs` | Kode Rust dengan makro `#[napi]` untuk mengekspor 5 fungsi PoC (`add`, `engineVersion`, `normalizeLabel`, `splitKeywords`, `validateNonEmpty`) + unit test `#[cfg(test)]`. |
 | `package.json` | Konfigurasi `@napi-rs/cli` v3 (`napi.binaryName`, `napi.packageName`, `napi.targets`) dan script `build` / `test:smoke`. |
@@ -37,9 +38,9 @@ Proof of Concept (PoC) minimal untuk memverifikasi interoperabilitas **Rust + NA
 
 - **`build-vercel.ts`:** Menggunakan `esbuild` (`platform: 'node'`, `target: 'node24'`, `format: 'esm'`, `packages: 'external'`) dengan banner `createRequire(import.meta.url)` — kompatibel untuk memuat modul CJS `index.js` dari NAPI-RS selama binary `.node` Linux tersedia di runtime.
 - **`vercel.json`:** Saat ini mengatur `includeFiles: "{assets/**,knowledge/**,certs/**,package.json,dist-vercel/**}"`.
-- **Persyaratan Vercel Preview (Linux x64 GNU):**
-  1. Binary yang disertakan wajib `linux-x64-gnu` (jangan pernah mengirim binary Windows `.win32-x64-msvc.node` ke Vercel).
-  2. Image build standar Vercel Node.js **tidak** menyediakan `rustc`/`cargo` secara bawaan. Oleh karena itu, agar addon native tersedia di Vercel Preview, kita harus memilih salah satu dari:
-     - Mengunduh artifact binary `linux-x64-gnu` prebuilt hasil CI saat `build:vercel` dan menyertakannya ke `includeFiles` (mis. `dist-vercel/**` atau `native/rag-engine/*.node`), **atau**
-     - Mempublikasikan optional npm package `@manualmechanic/rag-engine-native-linux-x64-gnu` ke registry privat/GitHub Packages.
-  3. Tidak ada public debugging endpoint yang ditambahkan dan TypeScript tetap menjadi default engine.
+- **Evaluasi Mekanisme Distribusi Binary Linux untuk Vercel Preview:**
+  1. **Build Rust langsung di environment build Vercel:** Image standar Vercel Node.js tidak menyediakan `rustc`/`cargo`. Menginstal `rustup` saat build Vercel menambah waktu build, risiko timeout/kuota disk, dan tidak ideal untuk serverless deployment cepat.
+  2. **Prebuilt artifact distribution dengan versi & checksum SHA-256:** Artifact GitHub Actions tidak otomatis tersedia pada native Git deployment Vercel. Untuk pendekatan ini, binary `rag-engine.linux-x64-gnu.node` perlu dipublikasikan ke GitHub Release (berversi + file `SHA256SUMS`) dan diunduh + diverifikasi checksum-nya saat `build:vercel` lalu masuk ke `includeFiles`.
+  3. **Platform-specific npm package (`@manualmechanic/rag-engine-native-linux-x64-gnu`):** NAPI-RS secara native mendukung penerbitan optional package per platform (`optionalDependencies`) sehingga `npm ci` di Vercel otomatis hanya mengunduh binary Linux x64 GNU tanpa compiler Rust.
+- **Pilihan Paling Sederhana & Reproducible:** Untuk fase PoC, CI GitHub Actions memverifikasi build Linux x64 GNU (`--locked`). Untuk Vercel Preview tahap implementasi nanti, **prebuilt artifact berversi + verifikasi SHA-256** (atau **optional npm platform package** pada registry) adalah opsi paling reproducible tanpa kompilasi Rust di Vercel.
+- **Aturan Ketat:** Jangan pernah menyertakan binary Windows (`*.win32-x64-msvc.node`) pada deployment Linux Vercel, jangan menambahkan public debugging endpoint, dan jangan mengaktifkan Rust sebagai default engine di production.
