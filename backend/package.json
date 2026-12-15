@@ -3,8 +3,9 @@
   "version": "1.0.0",
   "private": true,
   "scripts": {
-    "build": "prisma generate && nest build",
-    "build:vercel": "prisma generate && tsc -p tsconfig.vercel.json && node scripts/build-vercel.ts",
+    "build": "prisma generate && node scripts/bundle-performance-artifacts.mjs && nest build",
+    "build:vercel": "prisma generate && node scripts/bundle-performance-artifacts.mjs && tsc -p tsconfig.vercel.json && node scripts/build-vercel.ts",
+    "bundle:perf-artifacts": "node scripts/bundle-performance-artifacts.mjs",
     "db:generate": "prisma generate",
     "db:migrate": "prisma migrate deploy",
     "db:studio": "prisma studio",

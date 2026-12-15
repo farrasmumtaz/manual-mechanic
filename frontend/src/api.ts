@@ -265,6 +265,8 @@ export interface PerformanceComparisonRow {
     throughput_improvement_pct: number;
     index_build_improvement_pct: number;
     search_peak_rss_reduction_pct: number;
+    memory_reduction_pct?: number;
+    memory_usage_change_pct?: number;
     cpu_reduction_pct: number;
   };
 }

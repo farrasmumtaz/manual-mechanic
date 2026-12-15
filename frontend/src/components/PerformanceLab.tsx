@@ -67,7 +67,18 @@ export default function PerformanceLab() {
 
   const convertTime = (ms: number) => (timeUnit === 'us' ? ms * 1000 : ms);
   const fmtTime = (ms: number) =>
-    timeUnit === 'us' ? `${(ms * 1000).toFixed(1)} µs` : `${ms.toFixed(ms >= 10 ? 2 : 3)} ms`;
+    timeUnit === 'us'
+      ? `${(ms * 1000).toFixed(1)} µs`
+      : `${ms.toFixed(ms < 1 ? 4 : ms < 10 ? 3 : 2)} ms`;
+  const memChangePct = (r: PerformanceComparisonRow) => {
+    if (typeof r.delta.memory_usage_change_pct === 'number') return r.delta.memory_usage_change_pct;
+    const ts = r.typescript_retest.memory.search_peak_rss_bytes;
+    const ru = r.rust_group_b.memory.search_peak_rss_bytes;
+    return ts > 0 ? Math.round(((ru - ts) / ts) * 10000) / 100 : 0;
+  };
+  const memReductionPct = (r: PerformanceComparisonRow) =>
+    r.delta.memory_reduction_pct ?? r.delta.search_peak_rss_reduction_pct;
+  const fmtSignedPct = (v: number) => `${v > 0 ? '+' : ''}${v.toFixed(2)}%`;
   const convertMem = (bytes: number) =>
     memUnit === 'GB' ? bytes / (1024 ** 3) : bytes / (1024 ** 2);
   const fmtMem = (bytes: number) =>
@@ -280,7 +291,9 @@ export default function PerformanceLab() {
               {row100k ? `${row100k.delta.latency_speedup_x.toFixed(2)}x` : '-'}
             </div>
             <p className="sub">
-              Rust lebih lambat {row100k ? `${row100k.delta.latency_reduction_pct}%` : '-'} dan Search Peak RSS{' '}
+              Rust lebih lambat {row100k ? `${row100k.delta.latency_reduction_pct}%` : '-'} · Memory usage change{' '}
+              <strong>{row100k ? fmtSignedPct(memChangePct(row100k)) : '-'}</strong> (reduction{' '}
+              {row100k ? `${memReductionPct(row100k).toFixed(2)}%` : '-'}):{' '}
               {row100k ? fmtMem(row100k.rust_group_b.memory.search_peak_rss_bytes) : '-'} vs TS{' '}
               {row100k ? fmtMem(row100k.typescript_retest.memory.search_peak_rss_bytes) : '-'}.
             </p>
@@ -434,7 +447,11 @@ export default function PerformanceLab() {
             }))}
           />
           <p className="sub">
-            Di 50k &amp; 100k, Rust Group B memakai RSS lebih tinggi (+53.5% &amp; +44.8%) karena duplikasi string di
+            Di 50k &amp; 100k, Rust Group B memakai RSS lebih tinggi (usage change{' '}
+            <code>{row50k ? fmtSignedPct(memChangePct(row50k)) : '-'}</code> &amp;{' '}
+            <code>{row100k ? fmtSignedPct(memChangePct(row100k)) : '-'}</code>; memory reduction{' '}
+            <code>{row50k ? `${memReductionPct(row50k).toFixed(2)}%` : '-'}</code> &amp;{' '}
+            <code>{row100k ? `${memReductionPct(row100k).toFixed(2)}%` : '-'}</code>) karena duplikasi string di{' '}
             <code>IndexedChunk</code> (<code>tf</code> + <code>term_order</code>) sementara TS masih memegang{' '}
             <code>CorpusSnapshot</code>.
           </p>
@@ -552,7 +569,8 @@ export default function PerformanceLab() {
                 <th>Rust QPS</th>
                 <th>TS Peak RSS</th>
                 <th>Rust Peak RSS</th>
-                <th>RSS Δ%</th>
+                <th>RSS Usage Δ%</th>
+                <th>RSS Reduction%</th>
               </tr>
             </thead>
             <tbody>
@@ -572,8 +590,11 @@ export default function PerformanceLab() {
                   <td className="mono">{r.rust_group_b.qps.toLocaleString('id-ID')}</td>
                   <td className="mono">{fmtMem(r.typescript_retest.memory.search_peak_rss_bytes)}</td>
                   <td className="mono">{fmtMem(r.rust_group_b.memory.search_peak_rss_bytes)}</td>
-                  <td className={`mono ${r.delta.search_peak_rss_reduction_pct < 0 ? 'perf-neg' : ''}`}>
-                    {r.delta.search_peak_rss_reduction_pct}%
+                  <td className={`mono ${memChangePct(r) > 0 ? 'perf-neg' : ''}`}>
+                    {fmtSignedPct(memChangePct(r))}
+                  </td>
+                  <td className={`mono ${memReductionPct(r) < 0 ? 'perf-neg' : ''}`}>
+                    {memReductionPct(r).toFixed(2)}%
                   </td>
                 </tr>
               ))}

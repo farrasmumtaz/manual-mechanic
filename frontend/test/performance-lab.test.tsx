@@ -162,9 +162,12 @@ describe('PerformanceLab', () => {
     expect(screen.getByText('8. NAPI Overhead Analysis (Tier A / B / C)')).toBeTruthy();
     expect(screen.getByText('13. Benchmark Limitations')).toBeTruthy();
 
-    // Negative 100k Rust values must remain visible
+    // Negative 100k Rust values must remain visible (+44.76% usage change & -44.76% reduction)
     expect(screen.getAllByText(/0\.97x \(-3\.13%\)/).length).toBeGreaterThan(0);
-    expect(screen.getByText('-44.76%')).toBeTruthy();
+    expect(screen.getAllByText('+44.76%').length).toBeGreaterThan(0);
+    expect(screen.getAllByText('-44.76%').length).toBeGreaterThan(0);
+    expect(screen.getAllByText('0.0829 ms').length).toBeGreaterThan(0);
+    expect(screen.getAllByText('0.0833 ms').length).toBeGreaterThan(0);
 
     // Switch time unit to microseconds and verify conversion
     fireEvent.click(screen.getByRole('button', { name: 'µs' }));
