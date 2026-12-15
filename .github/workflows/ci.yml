@@ -112,11 +112,12 @@ jobs:
           rustup show
           rustc --version
           cargo --version
-      - name: Rust formatting, lint, and unit tests
-        run: |
-          cargo fmt --check
-          cargo clippy --locked --all-targets -- -D warnings
-          cargo test --locked
+      - name: Rust formatting (cargo fmt --check)
+        run: cargo fmt --check
+      - name: Rust lint (cargo clippy)
+        run: cargo clippy --locked --all-targets -- -D warnings
+      - name: Rust unit tests (cargo test --features noop)
+        run: cargo test --locked --features noop
       - name: Install npm dependencies and build NAPI-RS release addon
         run: |
           npm ci
