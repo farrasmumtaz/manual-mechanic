@@ -43,7 +43,7 @@ const PHASE_LABEL: Record<ExplosionControllerState['phase'], string> = {
   closing: 'Menutup kembali…',
 };
 
-export default function FacilityMap({ ov, updated, freshness, demoRole = false, selected, onSelect, onOpenCase, onOpenUnit, onOpenProcurement, onChanged }: { ov: Overview; updated?: number | null; freshness?: ReactNode; demoRole?: boolean; selected: string | null; onSelect: (id: string | null) => void; onOpenCase: (id: string) => void; onOpenUnit: (id: string) => void; onOpenProcurement?: (pumpId: string, componentId: string) => void; onChanged?: () => void }) {
+export default function FacilityMap({ ov, updated, freshness, demoRole = false, selected, onSelect, onOpenCase, onOpenUnit, onOpenProcurement, onOpenGuide, onChanged }: { ov: Overview; updated?: number | null; freshness?: ReactNode; demoRole?: boolean; selected: string | null; onSelect: (id: string | null) => void; onOpenCase: (id: string) => void; onOpenUnit: (id: string) => void; onOpenProcurement?: (pumpId: string, componentId: string) => void; onOpenGuide?: () => void; onChanged?: () => void }) {
   const { theme } = useTheme();
   const [zoom, setZoom] = useState(1);
   const [rotation, setRotation] = useState(0);
@@ -63,11 +63,28 @@ export default function FacilityMap({ ov, updated, freshness, demoRole = false, 
   const [projectedCallouts, setProjectedCallouts] = useState<ProjectedCalloutResult | null>(null);
   const [analyzing, setAnalyzing] = useState(false);
   const [analysisError, setAnalysisError] = useState('');
+  const [analysisElapsedSec, setAnalysisElapsedSec] = useState(0);
   const pendingAnalysis = useRef(false);
   const closeClearsSelection = useRef(false);
   const canvasPanelRef = useRef<HTMLDivElement>(null);
   const mounted = useRef(true);
-  useEffect(() => () => { mounted.current = false; }, []);
+  useEffect(() => {
+    mounted.current = true;
+    return () => { mounted.current = false; };
+  }, []);
+
+  useEffect(() => {
+    if (!analyzing) {
+      setAnalysisElapsedSec(0);
+      return;
+    }
+    const start = Date.now();
+    setAnalysisElapsedSec(0);
+    const id = window.setInterval(() => {
+      setAnalysisElapsedSec(Math.floor((Date.now() - start) / 1000));
+    }, 500);
+    return () => window.clearInterval(id);
+  }, [analyzing]);
   const [reducedMotion, setReducedMotion] = useState(() => window.matchMedia?.('(prefers-reduced-motion: reduce)')?.matches ?? false);
 
   useEffect(() => {
@@ -318,9 +335,54 @@ export default function FacilityMap({ ov, updated, freshness, demoRole = false, 
             {pump.status.flags && pump.status.flags.length > 0 && <p><b>Alasan perhatian:</b> {pump.status.flags.join('; ')}</p>}
             {analysisError && <p className="form-error" role="alert">{analysisError}</p>}
             <div className="row wrap">
-              {pump.open_case ? <button className="btn sm" onClick={() => onOpenCase(pump.open_case!)}>Buka kasus</button> : <button className="btn sm primary" disabled={analyzing || !ov.ml.ok} onClick={() => void analyze(pump.id)}>{analyzing ? 'Menganalisis…' : 'Analisis unit ini'}</button>}
+              {pump.open_case ? <button className="btn sm" onClick={() => onOpenCase(pump.open_case!)}>Buka kasus</button> : <button className="btn sm primary" disabled={analyzing || !ov.ml.ok || demoRole} title={demoRole ? 'Pembuatan kasus baru tidak tersedia di Sesi Demo; klik komponen merah di 3D untuk verifikasi & pengadaan.' : undefined} onClick={() => void analyze(pump.id)}>{analyzing ? 'Menganalisis…' : 'Analisis unit ini'}</button>}
               <button className="btn sm" onClick={() => onOpenUnit(pump.id)}>Lihat detail unit</button>
             </div>
+
+            {analyzing && (
+              <div className="analysis-progress" role="status" aria-live="polite" aria-label={`Progres analisis ${pump.id}`}>
+                <div className="analysis-progress-head">
+                  <span className="analysis-spinner" aria-hidden="true" />
+                  <strong>Menganalisis {pump.id}…</strong>
+                  <span className="num sub">{analysisElapsedSec} dtk</span>
+                </div>
+                <ol className="analysis-steps">
+                  {[
+                    'Membaca & memvalidasi sensor',
+                    'Analisis ML (anomali & komponen)',
+                    'Mencari manual (RAG) & riwayat',
+                    'Menyusun rekomendasi & membuka kasus',
+                  ].map((stepLabel, idx) => {
+                    const activeIdx = analysisElapsedSec < 2 ? 0 : analysisElapsedSec < 6 ? 1 : analysisElapsedSec < 11 ? 2 : 3;
+                    const stateCls = idx < activeIdx ? 'is-done' : idx === activeIdx ? 'is-active' : 'is-pending';
+                    return (
+                      <li key={stepLabel} className={`analysis-step ${stateCls}`}>
+                        <span className="analysis-step-mark" aria-hidden="true">{idx < activeIdx ? '✓' : idx === activeIdx ? '●' : '○'}</span>
+                        <span>{stepLabel}</span>
+                      </li>
+                    );
+                  })}
+                </ol>
+              </div>
+            )}
+
+            {(pump.status.state === 'kritis' || pump.status.state === 'waspada') && (
+              <div className="next-step-guide" role="note" aria-label="Langkah berikutnya">
+                <strong>Langkah berikutnya</strong>
+                <p>
+                  {pump.open_case
+                    ? `Buka kasus ${pump.open_case} untuk melihat diagnosis, atau klik komponen merah di 3D untuk verifikasi & pengadaan sparepart.`
+                    : demoRole
+                      ? 'Klik komponen merah di 3D atau daftar di bawah, lalu pilih "Verifikasi Teknis & Pengadaan".'
+                      : 'Klik "Analisis unit ini" untuk membuat kasus, atau klik komponen merah di 3D untuk cek manual & stok.'}
+                </p>
+                {onOpenGuide && (
+                  <button type="button" className="link-button" onClick={onOpenGuide}>
+                    Panduan lengkap →
+                  </button>
+                )}
+              </div>
+            )}
 
             <div className="component-list-fallback" aria-label="Daftar komponen unit">
               <h4>Komponen terpasang ({pump.id})</h4>

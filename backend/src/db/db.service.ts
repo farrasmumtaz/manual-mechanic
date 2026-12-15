@@ -36,7 +36,7 @@ export class DbService implements OnModuleInit, OnModuleDestroy {
     const supabase = hostname.endsWith('.supabase.com') || hostname.endsWith('.supabase.co');
     this.log.log(`Database connection: provider=${supabase ? 'supabase' : 'postgres'}, mode=${hostname.endsWith('.pooler.supabase.com') ? url.port === '6543' ? 'transaction' : 'session' : 'direct'}, poolMax=${Number(process.env.DB_POOL_MAX || 5)}`);
     if (supabase) for (const key of ['sslmode', 'sslcert', 'sslrootcert', 'sslaccept']) url.searchParams.delete(key);
-    this.prisma = new PrismaClient({ adapter: new PrismaPg({ connectionString: url.toString(), ssl: supabase ? { rejectUnauthorized: true, ca: readFileSync(join(ROOT, 'certs', 'supabase-ca.crt'), 'utf8') } : undefined, max: Number(process.env.DB_POOL_MAX || 5), connectionTimeoutMillis: 10000 }) });
+    this.prisma = new PrismaClient({ adapter: new PrismaPg({ connectionString: url.toString(), ssl: supabase ? { rejectUnauthorized: true, ca: readFileSync(join(ROOT, 'certs', 'supabase-ca.crt'), 'utf8') } : undefined, max: Number(process.env.DB_POOL_MAX || 5), connectionTimeoutMillis: 10000, idleTimeoutMillis: 20000, keepAlive: true, keepAliveInitialDelayMillis: 10000, query_timeout: 25000 }) });
   }
   get client(): Prisma.TransactionClient { return this.context.getStore() ?? this.prisma; }
   get inTransaction(): boolean { return !!this.context.getStore(); }

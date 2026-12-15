@@ -56,7 +56,10 @@ export default function Dashboard({ ov, canManage, demo = false, selected, onSel
   const [sudden, setSudden] = useState(false);
   const [triageResult, setTriageResult] = useState<Awaited<ReturnType<typeof api.triage>> | null>(null);
   const mounted = useRef(true);
-  useEffect(() => () => { mounted.current = false; }, []);
+  useEffect(() => {
+    mounted.current = true;
+    return () => { mounted.current = false; };
+  }, []);
   const simPump = ov.pumps.some((p) => p.id === faultPump) ? faultPump : (ov.pumps[0]?.id ?? '');
 
   const count = (s: string) => ov.pumps.filter((p) => p.status.state === s).length;

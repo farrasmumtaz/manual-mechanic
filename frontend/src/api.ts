@@ -46,7 +46,8 @@ async function req<T>(path: string, init?: RequestInit, retry = true): Promise<T
   init?.signal?.addEventListener('abort', abort, { once: true });
   if (init?.signal?.aborted) timeout.abort();
   let timeoutMs = 15000;
-  if (init?.method === 'POST') timeoutMs = 130000;
+  if (path === '/diagnose') timeoutMs = 45000;
+  else if (init?.method === 'POST') timeoutMs = 130000;
   else if (path === '/overview' || path === '/services') timeoutMs = 45000;
   const timer = window.setTimeout(() => timeout.abort(), timeoutMs);
   try {

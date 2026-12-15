@@ -1,4 +1,5 @@
-import { cleanup, fireEvent, render, screen, within } from '@testing-library/react';
+import { StrictMode } from 'react';
+import { cleanup, fireEvent, render, screen, waitFor, within } from '@testing-library/react';
 import { afterEach, expect, it, vi } from 'vitest';
 import FacilityMap from '../src/components/FacilityMap';
 import { api } from '../src/api';
@@ -71,5 +72,29 @@ it('starts analysis for a selected unit without a case and displays its status f
   expect(await screen.findByRole('button', { name: 'Analisis unit ini' })).toBeTruthy();
   expect(diagnose).toHaveBeenCalledWith('Pump-01', '', false);
   expect(open).toHaveBeenCalledWith('C-003');
+  diagnose.mockRestore();
+});
+
+it('shows analysis progress and finishes cleanly under React StrictMode', async () => {
+  const pump: Pump = { id: 'Pump-02', name: 'Injeksi', location: 'Produksi', model: 'HPU-75', criticality: 'tinggi', status: { state: 'kritis', flags: ['Pendingin lambat'] }, open_work_orders: 0, open_case: null };
+  const ov: Overview = { pumps: [pump], auto: false, llm_available: false, llm_model: null, db: 'test', tick_seconds: 3, simulator: false, ml: { ok: true }, fault_labels: {} };
+  let resolveDiagnose!: (val: Awaited<ReturnType<typeof api.diagnose>>) => void;
+  const diagnose = vi.spyOn(api, 'diagnose').mockImplementation(() => new Promise((res) => { resolveDiagnose = res; }));
+  const open = vi.fn();
+
+  render(
+    <StrictMode>
+      <FacilityMap ov={ov} selected="Pump-02" onSelect={() => {}} onOpenCase={open} onOpenUnit={() => {}} />
+    </StrictMode>,
+  );
+
+  fireEvent.click(screen.getByRole('button', { name: 'Analisis unit ini' }));
+  expect(await screen.findByRole('status', { name: 'Progres analisis Pump-02' })).toBeTruthy();
+  expect(screen.getByText(/Membaca & memvalidasi sensor/i)).toBeTruthy();
+
+  resolveDiagnose({ id: 'C-0999' } as Awaited<ReturnType<typeof api.diagnose>>);
+  await waitFor(() => expect(open).toHaveBeenCalledWith('C-0999'));
+  expect(screen.queryByRole('status', { name: 'Progres analisis Pump-02' })).toBeNull();
+  expect(screen.getByRole('button', { name: 'Analisis unit ini' })).toBeTruthy();
   diagnose.mockRestore();
 });

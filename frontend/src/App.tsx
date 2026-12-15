@@ -15,6 +15,7 @@ import ServiceStatus from './components/ServiceStatus';
 import WorkOrders from './components/WorkOrders';
 import SupervisorTasks from './components/SupervisorTasks';
 import TeamManagement from './components/TeamManagement';
+import WorkflowGuide from './components/WorkflowGuide';
 import { canSupervise } from './types';
 import type { Role, AuthUser, DemoSessionInfo } from './types';
 import SessionGate from './SessionGate';
@@ -140,6 +141,7 @@ function Workspace({
   const woOpen = ov?.pumps.reduce((a, p) => a + p.open_work_orders, 0) ?? 0;
   const isMap = (tab === 'ringkasan' && !pumpId) || tab === 'tampilan3d';
   const [paletteOpen, setPaletteOpen] = useState(false);
+  const [guideOpen, setGuideOpen] = useState(false);
   const [railOpen, setRailOpen] = useState(false);
   const go = (next: Tab) => { setRailOpen(false); if (next === 'ringkasan') setSelectedMachine(null); navigate(next); };
   const openUnit = (id: string) => { setRailOpen(false); navigate('ringkasan', id, true); };
@@ -152,12 +154,13 @@ function Workspace({
     return () => window.removeEventListener('keydown', onKey);
   }, []);
 
-  const facility = ov && isMap ? <FacilityMap ov={ov} updated={overview.updated} freshness={<RequestState {...overview} retry={refresh} />} demoRole={!user || !!demoSession} selected={selectedMachine ?? (tab === 'tampilan3d' ? pumpId : null)} onSelect={(id) => { if (tab === 'tampilan3d') navigate('ringkasan'); setSelectedMachine(id); }} onOpenCase={openCase} onOpenUnit={(id) => navigate('ringkasan', id, true)} onOpenProcurement={openProcurement} onChanged={refresh} /> : null;
+  const facility = ov && isMap ? <FacilityMap ov={ov} updated={overview.updated} freshness={<RequestState {...overview} retry={refresh} />} demoRole={!user || !!demoSession} selected={selectedMachine ?? (tab === 'tampilan3d' ? pumpId : null)} onSelect={(id) => { if (tab === 'tampilan3d') navigate('ringkasan'); setSelectedMachine(id); }} onOpenCase={openCase} onOpenUnit={(id) => navigate('ringkasan', id, true)} onOpenProcurement={openProcurement} onOpenGuide={() => setGuideOpen(true)} onChanged={refresh} /> : null;
   const visibleTabs = TABS.filter(([k]) => k !== 'tim' || (canSupervise(role) && !demoSession));
   const pageTitle = tab === 'ringkasan' ? (pumpId ? `Unit ${pumpId}` : 'Ruang kendali') : tab === 'tampilan3d' ? 'Peta 3D' : tab === 'profil' ? 'Profil' : TABS.find(([k]) => k === tab)?.[1] ?? '';
   const commands: PaletteCommand[] = [
     { id: 'go:ringkasan', group: 'Halaman', label: 'Ruang kendali', keywords: 'dashboard ringkasan peta', run: () => go('ringkasan') },
     ...visibleTabs.map(([k, l]) => ({ id: `go:${k}`, group: 'Halaman', label: l, run: () => go(k) })),
+    { id: 'act:guide', group: 'Perintah', label: 'Buka panduan penanganan gangguan', keywords: 'panduan help guide cara pakai error', run: () => setGuideOpen(true) },
     { id: 'act:theme', group: 'Perintah', label: theme === 'dark' ? 'Beralih ke mode terang' : 'Beralih ke mode gelap', keywords: 'tema gelap terang', run: toggleTheme },
     ...(ov?.llm_available ? [{ id: 'act:llm', group: 'Perintah', label: useLlm ? 'Matikan mode LLM' : 'Nyalakan mode LLM', keywords: 'gemini asisten', run: () => setUseLlm(!useLlm) }] : []),
     ...(user && !demoSession ? [{ id: 'go:profil', group: 'Halaman', label: 'Profil saya', run: () => go('profil') }] : []),
@@ -212,6 +215,9 @@ function Workspace({
           </button>
           <div className="topbar-title">{pageTitle}{ov && tab === 'ringkasan' && !pumpId && <span> · {ov.pumps.length} unit dipantau</span>}</div>
           <span className="spacer" />
+          <button type="button" className="btn sm topbar-guide-btn" onClick={() => setGuideOpen(true)} aria-label="Buka panduan penggunaan">
+            <span aria-hidden="true">?</span> <span>Panduan</span>
+          </button>
           <button type="button" className="palette-trigger" onClick={() => setPaletteOpen(true)} aria-label="Cari (Ctrl+K)">
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7" /><path d="m20 20-3.5-3.5" /></svg>
             <span className="label-long">Cari unit, kasus, atau perintah</span><span className="label-short">Cari</span>
@@ -294,6 +300,19 @@ function Workspace({
       </main>
       </div>
       <CommandPalette open={paletteOpen} onClose={() => setPaletteOpen(false)} ov={ov ?? undefined} commands={commands} onOpenUnit={openUnit} onOpenCase={openCase} />
+      <WorkflowGuide
+        open={guideOpen}
+        onClose={() => setGuideOpen(false)}
+        ov={ov ?? null}
+        role={demoSession?.active_role ?? role}
+        demo={!!demoSession}
+        onSelectCriticalUnit={(id) => {
+          navigate('ringkasan');
+          setSelectedMachine(id);
+        }}
+        onOpenCase={openCase}
+        onNavigate={go}
+      />
       {toast && <div className="toast" role="status">{toast}</div>}
     </div>
   );
