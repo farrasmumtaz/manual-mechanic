@@ -21,6 +21,7 @@ export const TOOL_SPECS: [string, string, any][] = [
   ['search_manual', 'Cari referensi umum; untuk manual spesifik sertakan ID unit dan instance yang berlaku.', obj({ query: S, pump_id: S, component_id: S }, ['query'])],
   ['search_history', 'Cari riwayat perbaikan unit; sertakan ID instance untuk riwayat khusus komponen.', obj({ pump_id: S, component_id: S, fault: S }, [])],
   ['check_inventory', 'Cek stok part. Sertakan ID instance untuk mengecek kecocokan part pada unit.', obj({ part_name: S, component_id: S, required_qty: I }, ['part_name'])],
+  ['check_procurement_readiness', 'Periksa kesiapan pengadaan read-only (identitas komponen, verifikasi teknis, kompatibilitas part, stok, penawaran supplier, dan konflik bukti).', obj({ pump_id: S, component_id: S, case_id: S, spare_part_id: S, required_qty: I }, ['pump_id'])],
   ['search_supplier_catalog', 'Cari penawaran katalog supplier untuk instance dan sparepart yang cocok.', obj({ component_id: S, spare_part_id: S, required_qty: I }, ['spare_part_id', 'component_id'])],
   ['compare_procurement_options', 'Bandingkan opsi pengadaan untuk instance yang ditentukan.', obj({ component_id: S, spare_part_id: S, required_qty: I, downtime_cost_per_hour_idr: N, operating_hours_per_day: I }, ['spare_part_id', 'component_id', 'required_qty'])],
   ['draft_purchase_order', 'Buat draf PO (status DRAFT) setelah kebutuhan sparepart terverifikasi teknisi dan penawaran masih berlaku.', obj({ pump_id: S, component_id: S, verification_id: S, offer_id: S, qty: I, recommendation_reason: S, case_id: S }, ['pump_id', 'component_id', 'verification_id', 'offer_id', 'qty', 'recommendation_reason'])],
@@ -259,11 +260,166 @@ export class ToolsService {
     });
   }
 
+  private isStaleApproval(state: any): boolean {
+    const approvedAt = state?.approved_evidence_assessed_at;
+    const assessedAt = state?.evidence_summary?.assessed_at;
+    return approvedAt != null && assessedAt != null && approvedAt !== assessedAt;
+  }
+
+  private hasUnresolvedConflict(state: any, approved: boolean): boolean {
+    if (!state?.evidence_summary?.has_significant_conflict) return false;
+    return !approved || this.isStaleApproval(state);
+  }
+
+  async check_procurement_readiness(a: {
+    pump_id: string;
+    component_id?: string;
+    case_id?: string;
+    spare_part_id?: string;
+    required_qty?: number;
+  }) {
+    const requiredQty = Math.max(1, Math.trunc(Number(a.required_qty ?? 1) || 1));
+    const checks: Array<{ key: string; label: string; ok: boolean; detail: string }> = [];
+    const blockers: string[] = [];
+
+    const kase = a.case_id && this.db.client?.maintenanceCase?.findUnique
+      ? await this.db.client.maintenanceCase.findUnique({ where: { id: a.case_id } })
+      : null;
+    const caseState = asObj(kase?.state, {});
+    const componentId = a.component_id ?? kase?.component_id ?? null;
+
+    const component = componentId && this.db.client?.assetComponent?.findFirst
+      ? await this.db.client.assetComponent.findFirst({
+          where: { id: componentId, pump_id: a.pump_id },
+          include: { pump: true },
+        })
+      : null;
+
+    const identityOk = !!component && component.identity_status === 'verified';
+    checks.push({
+      key: 'component_identity',
+      label: 'Identitas komponen terverifikasi',
+      ok: identityOk,
+      detail: !component
+        ? 'Komponen target belum dipilih pada unit ini.'
+        : identityOk
+          ? `${component.name} terverifikasi.`
+          : `Status identitas komponen masih ${component.identity_status}.`,
+    });
+    if (!identityOk) blockers.push('Identitas komponen belum terverifikasi.');
+
+    const caseApproved = !!caseState.approved_by && !this.isStaleApproval(caseState);
+    const conflictBlocked = this.hasUnresolvedConflict(caseState, caseApproved);
+    checks.push({
+      key: 'evidence_conflict',
+      label: 'Tidak ada konflik bukti signifikan',
+      ok: !conflictBlocked,
+      detail: conflictBlocked
+        ? 'Terdapat konflik bukti signifikan atau persetujuan lama sudah kedaluwarsa setelah pembaruan bukti.'
+        : 'Tidak ada konflik bukti signifikan yang menahan pengadaan.',
+    });
+    if (conflictBlocked) blockers.push('Konflik bukti signifikan belum diselesaikan.');
+
+    const verification = componentId && a.case_id && this.db.client?.technicalVerification?.findFirst
+      ? await this.db.client.technicalVerification.findFirst({
+          where: {
+            case_id: a.case_id,
+            component_id: componentId,
+            ...(component?.pump?.is_demo ? {} : { demo_session_id: null }),
+          },
+          orderBy: [{ created_at: 'desc' }, { id: 'desc' }],
+        })
+      : null;
+    const verifiedPartId = verification?.status === 'confirmed_part' ? verification.confirmed_spare_part_id : null;
+    const verificationOk = !!verifiedPartId;
+    checks.push({
+      key: 'technical_verification',
+      label: 'Verifikasi teknis part tercatat',
+      ok: verificationOk,
+      detail: verificationOk
+        ? `Part terkonfirmasi oleh teknisi (${verification?.confirmed_part_number ?? verifiedPartId}).`
+        : 'Belum ada verifikasi teknis (confirmed_part) untuk komponen dan kasus ini.',
+    });
+    if (!verificationOk) blockers.push('Verifikasi teknis teknisi belum tersedia.');
+
+    const targetPartId = a.spare_part_id ?? verifiedPartId ?? null;
+    const compat = componentId && targetPartId
+      ? await this.compatiblePart(componentId, targetPartId, a.case_id ?? null)
+      : null;
+    const compatOk = !!compat;
+    checks.push({
+      key: 'part_compatibility',
+      label: 'Kompatibilitas part terverifikasi',
+      ok: compatOk,
+      detail: compatOk
+        ? `Part ${compat?.part_number ?? targetPartId} kompatibel untuk komponen ini.`
+        : 'Part belum terpetakan atau belum lolos verifikasi kompatibilitas.',
+    });
+    if (!compatOk) blockers.push('Kompatibilitas part belum terverifikasi.');
+
+    const stock: any = targetPartId ? await this.check_inventory({ part_name: targetPartId, required_qty: requiredQty }) : null;
+    const stockSufficient = !!(stock?.found && stock.sufficient);
+    checks.push({
+      key: 'inventory_stock',
+      label: 'Ketersediaan stok internal',
+      ok: stockSufficient,
+      detail: !targetPartId
+        ? 'Part target belum ditentukan.'
+        : !stock?.found
+          ? `Part ${targetPartId} belum tercatat di inventaris.`
+          : stockSufficient
+            ? `Stok mencukupi (${stock.available_stock ?? stock.stock} tersedia, butuh ${requiredQty}).`
+            : `Stok tidak mencukupi (${stock.available_stock ?? stock.stock} tersedia, butuh ${requiredQty}).`,
+    });
+
+    let offersOk = false;
+    if (!stockSufficient && targetPartId && this.procurement) {
+      const cat: any = await this.procurement.searchSupplierCatalog(targetPartId, requiredQty, false, componentId ?? undefined);
+      const offersCount = Array.isArray(cat?.offers) ? cat.offers.length : 0;
+      offersOk = offersCount > 0;
+      checks.push({
+        key: 'supplier_offers',
+        label: 'Penawaran supplier aktif',
+        ok: offersOk,
+        detail: offersOk
+          ? `${offersCount} penawaran supplier aktif ditemukan.`
+          : 'Belum ada penawaran supplier aktif yang memenuhi kebutuhan.',
+      });
+      if (!offersOk) blockers.push('Penawaran supplier aktif belum tersedia.');
+    }
+
+    const corePassed = identityOk && !conflictBlocked && verificationOk && compatOk;
+    const status: 'ready_for_draft_po' | 'stock_sufficient' | 'blocked' = !corePassed
+      ? 'blocked'
+      : stockSufficient
+        ? 'stock_sufficient'
+        : offersOk
+          ? 'ready_for_draft_po'
+          : 'blocked';
+
+    return {
+      status,
+      pump_id: a.pump_id,
+      component_id: componentId,
+      part_id: targetPartId,
+      required_qty: requiredQty,
+      checks,
+      blockers,
+    };
+  }
+
   async draft_purchase_order(a: {
     pump_id: string; component_id: string; verification_id: string; offer_id: string;
     qty: number; recommendation_reason: string; case_id?: string;
   }) {
     if (!this.procurement) return { error: 'layanan procurement belum tersedia' };
+    if (a.case_id && this.db.client?.maintenanceCase?.findUnique) {
+      const kase = await this.db.client.maintenanceCase.findUnique({ where: { id: a.case_id } });
+      const caseState = asObj(kase?.state, {});
+      if (this.hasUnresolvedConflict(caseState, false)) {
+        return { error: 'Pengadaan tertahan: konflik bukti signifikan pada kasus belum diselesaikan.', requires_approval: true };
+      }
+    }
     return this.procurement.draftPurchaseOrder(a, { username: 'agent', role: 'teknisi', demoSessionId: null });
   }
 
@@ -280,6 +436,13 @@ export class ToolsService {
       if (!a.work_order_id) return { error: 'Permintaan pembelian memerlukan work order dengan instance komponen.' };
       const order = await this.db.one('SELECT component_id, case_id, part FROM work_orders WHERE id=$1 FOR UPDATE', [a.work_order_id]);
       if (!order) return { error: 'work order tidak ditemukan' };
+      if (order.case_id && this.db.client?.maintenanceCase?.findUnique) {
+        const kase = await this.db.client.maintenanceCase.findUnique({ where: { id: order.case_id } });
+        const caseState = asObj(kase?.state, {});
+        if (this.hasUnresolvedConflict(caseState, false)) {
+          return { error: 'Permintaan pembelian tertahan: konflik bukti signifikan pada kasus belum diselesaikan.', requires_approval: true };
+        }
+      }
       const inventory = await this.check_inventory({ part_name: a.part_name });
       if (!order.component_id || !inventory.found || !inventory.part_id
         || order.part !== inventory.part_id || !await this.compatiblePart(order.component_id, inventory.part_id, order.case_id ?? null)) {
@@ -314,8 +477,11 @@ export class ToolsService {
         return { error: 'Diagnosis ML tidak mencakup instance ini. Gunakan pemeriksaan teknis.' };
       }
       const highRisk = [a.risk, approvedCase?.risk, state.risk, state.plan?.risk, assessRisk(analysis.label, analysis.components, analysis.flags)].includes('tinggi');
-      const approved = a.approved === true && !!state.approved_by && approvedCase?.status === 'menunggu_persetujuan' && !!state.plan;
+      const approved = a.approved === true && !!state.approved_by && approvedCase?.status === 'menunggu_persetujuan' && !!state.plan && !this.isStaleApproval(state);
       if (highRisk && !approved) return { error: 'tindakan berisiko tinggi membutuhkan persetujuan manusia', requires_approval: true };
+      if (this.hasUnresolvedConflict(state, approved)) {
+        return { error: 'Konflik bukti signifikan memerlukan klarifikasi atau persetujuan manusia sebelum perbaikan otomatis.', requires_approval: true };
+      }
       const confidence = state.plan?.confidence ?? analysis.confidence;
       if (confidence < CONFIG.CONF_ACT && !approved) return { error: 'Keyakinan diagnosis belum cukup untuk perbaikan otomatis. Minta klarifikasi atau eskalasi inspeksi.', requires_clarification: true };
       if (analysis.label === 'normal' && !approved && (!state.plan?.fault || state.plan.fault === 'normal')) return { error: 'Belum ada diagnosis gangguan untuk perbaikan. Gunakan jalur inspeksi.' };

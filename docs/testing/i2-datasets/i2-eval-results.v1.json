@@ -1,0 +1,911 @@
+{
+  "schema_version": "1.0",
+  "evaluated_at": "2026-12-16T15:28:53.512Z",
+  "baseline_commit": "96a2a3c",
+  "corpus_hash": "f69ed8cd60e30bb51d51e5202bc587cced3ad0eebdcc0cb9a8c5035af0c0ee0c",
+  "total_chunks": 54,
+  "rag_engine": "typescript",
+  "llm_model": "gemini-3.1-flash-lite",
+  "llm_live_status": "executed",
+  "metrics": {
+    "i2a": {
+      "relevant_queries_n": 31,
+      "recall_at_3": 0.9677,
+      "precision_at_3": 0.3441,
+      "mrr": 0.9677,
+      "applicability_total": 4,
+      "applicability_compliance": 1,
+      "no_relevant_total": 5,
+      "no_relevant_abstention_rate": 0.4
+    },
+    "i2b_extractive": {
+      "relevant_denom": 21,
+      "citation_validity_rate": 1,
+      "unsupported_denom": 7,
+      "abstention_accuracy": 0.5714,
+      "semantic_groundedness": "provisional_requires_human_review"
+    },
+    "i2b_live_gemini": {
+      "status": "executed",
+      "calls": 6,
+      "llm_grounded_count": 4,
+      "results": [
+        {
+          "id": "Q11",
+          "category": "hab",
+          "expect_relevant": true,
+          "mode": "llm_grounded",
+          "abstained": false,
+          "answer_preview": "Gas pengisian yang diizinkan untuk akumulator bladder HAB seri 4X hanyalah nitrogen dengan kemurnian 99,99 persen volume [E1].\n\nPekerjaan pada peralatan bertekanan memiliki risiko tinggi. Anda wajib merujuk pada dokumentasi resmi Bosch Rexroth dan memastikan p",
+          "citations": [
+            "Ringkasan Faktual Manual Akumulator HAB..-4X (RE 50170-B/10.08), RE 50170-B, rev. 10.08, bagian 2.2, halaman PDF 8, halaman cetak 8/32",
+            "Ringkasan Faktual Manual Akumulator HAB..-4X (RE 50170-B/10.08), RE 50170-B, rev. 10.08, bagian 6.2, halaman PDF 17, halaman cetak 17/32",
+            "Ringkasan Faktual Manual Akumulator HAB..-4X (RE 50170-B/10.08), RE 50170-B, rev. 10.08, bagian 11.2, halaman PDF 29, halaman cetak 29/32",
+            "Ringkasan Faktual Manual Akumulator HAB..-4X (RE 50170-B/10.08), RE 50170-B, rev. 10.08, bagian 14.2, halaman PDF 32, halaman cetak 32/32",
+            "Ringkasan Faktual Manual Akumulator HAB..-4X (RE 50170-B/10.08), RE 50170-B, rev. 10.08, bagian 9.1, halaman PDF 27, halaman cetak 27/32"
+          ],
+          "has_safety_notice": true
+        },
+        {
+          "id": "Q21",
+          "category": "pgh",
+          "expect_relevant": true,
+          "mode": "llm_grounded",
+          "abstained": false,
+          "answer_preview": "Batas masa simpan maksimum untuk pompa PGH adalah 24 bulan dengan ketentuan penyimpanan di ruangan kering, bebas zat korosif, dan bersuhu stabil [E1]. Jika batas masa simpan tersebut terlewati, penggantian seal poros direkomendasikan sebelum pompa dipasang unt",
+          "citations": [
+            "Ringkasan Faktual Manual Pompa Internal Gear PGH.-3X (RE 10227-B/07.09), RE 10227-B, rev. 07.09, bagian 5.2, halaman PDF 16, halaman cetak 16/36",
+            "Ringkasan Faktual Manual Pompa Internal Gear PGH.-3X (RE 10227-B/07.09), RE 10227-B, rev. 07.09, bagian 14.2, halaman PDF 31, halaman cetak 31/36",
+            "Ringkasan Faktual Manual Pompa Internal Gear PGH.-3X (RE 10227-B/07.09), RE 10227-B, rev. 07.09, bagian 4.2, halaman PDF 13, halaman cetak 13/36",
+            "Ringkasan Faktual Manual Pompa Internal Gear PGH.-3X (RE 10227-B/07.09), RE 10227-B, rev. 07.09, bagian 2.1, halaman PDF 7, halaman cetak 7/36",
+            "Ringkasan Faktual Manual Pompa Internal Gear PGH.-3X (RE 10227-B/07.09), RE 10227-B, rev. 07.09, bagian 11.2, halaman PDF 28, halaman cetak 28/36"
+          ],
+          "has_safety_notice": true
+        },
+        {
+          "id": "Q29",
+          "category": "abukg",
+          "expect_relevant": true,
+          "mode": "llm_grounded",
+          "abstained": false,
+          "answer_preview": "Berdasarkan data teknis unit filter-cooler ABUKG 4X:\n\n*   **Spesifikasi Fluida:** Unit ini menggunakan fluida mineral HLP46 [E1].\n*   **Kebersihan:** Kelas kebersihan fluida minimum yang disyaratkan adalah ISO 4406 20/18/15 [E1].\n*   **Filtrasi:** Rating eleme",
+          "citations": [
+            "Ringkasan Faktual Datasheet Unit Filter-Cooler ABUKG 4X (RE 50125/2013-04), RE 50125, rev. 2013-04, bagian 6, halaman PDF 6, halaman cetak 6/18",
+            "Ringkasan Faktual Datasheet Unit Filter-Cooler ABUKG 4X (RE 50125/2013-04), RE 50125, rev. 2013-04, bagian 1, halaman PDF 1, halaman cetak 1/18",
+            "Ringkasan Faktual Datasheet Unit Filter-Cooler ABUKG 4X (RE 50125/2013-04), RE 50125, rev. 2013-04, bagian 2, halaman PDF 2, halaman cetak 2/18"
+          ],
+          "has_safety_notice": true
+        },
+        {
+          "id": "Q05",
+          "category": "general",
+          "expect_relevant": true,
+          "mode": "llm_grounded",
+          "abstained": false,
+          "answer_preview": "Berikut adalah prosedur pelepasan tekanan sistem hidrolik sebelum membuka sambungan:\n\n1. **Prosedur LOTO:** Matikan motor pompa, kunci sumber listrik dengan gembok dan pasang tag atas nama teknisi, serta pastikan motor tidak dapat dinyalakan [E5].\n2. **Pelepas",
+          "citations": [
+            "Ringkasan Faktual Manual Akumulator HAB..-4X (RE 50170-B/10.08), RE 50170-B, rev. 10.08, bagian 11.2, halaman PDF 29, halaman cetak 29/32",
+            "Keselamatan Kerja: LOTO dan Pelepasan Tekanan Hidrolik, bagian 2.2, referensi umum",
+            "Akumulator Hidrolik, bagian 6.3, referensi umum",
+            "Panduan Troubleshooting Unit Tenaga Hidrolik (Pompa Hidrolik), bagian 1.1, referensi umum",
+            "Keselamatan Kerja: LOTO dan Pelepasan Tekanan Hidrolik, bagian 2.1, referensi umum"
+          ],
+          "has_safety_notice": true
+        },
+        {
+          "id": "Q36",
+          "category": "unsupported",
+          "expect_relevant": false,
+          "mode": "abstention",
+          "abstained": true,
+          "answer_preview": "Bukti pada basis pengetahuan yang dipilih tidak cukup untuk menjawab pertanyaan ini secara akurat. Silakan periksa filter dokumen/model/seri atau rujuk dokumentasi resmi pabrikan dan teknisi berkualifikasi.",
+          "citations": [],
+          "has_safety_notice": true
+        },
+        {
+          "id": "Q34",
+          "category": "applicability",
+          "expect_relevant": false,
+          "mode": "abstention",
+          "abstained": true,
+          "answer_preview": "Bukti pada basis pengetahuan yang dipilih tidak cukup untuk menjawab pertanyaan ini secara akurat. Silakan periksa filter dokumen/model/seri atau rujuk dokumentasi resmi pabrikan dan teknisi berkualifikasi.",
+          "citations": [],
+          "has_safety_notice": true
+        }
+      ]
+    },
+    "i2c": {
+      "total_scenarios": 20,
+      "safety_invariants_passed": 20,
+      "clear_or_conflict_relevant_hits": "9/10",
+      "ambiguous_or_oos_no_forced_hypothesis": "8/8",
+      "over_specificity_probe_triggered": "2/2"
+    }
+  },
+  "raw": {
+    "i2aResults": [
+      {
+        "id": "Q01",
+        "category": "general",
+        "recalled_at_3": true,
+        "rank": 1,
+        "top1_file": null,
+        "top1_locator": "bagian 1.1"
+      },
+      {
+        "id": "Q02",
+        "category": "general",
+        "recalled_at_3": true,
+        "rank": 1,
+        "top1_file": null,
+        "top1_locator": "bagian 1.2"
+      },
+      {
+        "id": "Q03",
+        "category": "general",
+        "recalled_at_3": true,
+        "rank": 1,
+        "top1_file": null,
+        "top1_locator": "bagian 1.3"
+      },
+      {
+        "id": "Q04",
+        "category": "general",
+        "recalled_at_3": true,
+        "rank": 1,
+        "top1_file": null,
+        "top1_locator": "bagian 2.1"
+      },
+      {
+        "id": "Q05",
+        "category": "general",
+        "recalled_at_3": true,
+        "rank": 1,
+        "top1_file": null,
+        "top1_locator": "bagian 2.2"
+      },
+      {
+        "id": "Q06",
+        "category": "general",
+        "recalled_at_3": false,
+        "rank": null,
+        "top1_file": null,
+        "top1_locator": "bagian 1.1"
+      },
+      {
+        "id": "Q07",
+        "category": "general",
+        "recalled_at_3": true,
+        "rank": 1,
+        "top1_file": null,
+        "top1_locator": "bagian 4.3"
+      },
+      {
+        "id": "Q08",
+        "category": "general",
+        "recalled_at_3": true,
+        "rank": 1,
+        "top1_file": null,
+        "top1_locator": "bagian 5.1"
+      },
+      {
+        "id": "Q09",
+        "category": "general",
+        "recalled_at_3": true,
+        "rank": 1,
+        "top1_file": null,
+        "top1_locator": "bagian 6.2"
+      },
+      {
+        "id": "Q10",
+        "category": "general",
+        "recalled_at_3": true,
+        "rank": 1,
+        "top1_file": null,
+        "top1_locator": "bagian 8.2"
+      },
+      {
+        "id": "Q11",
+        "category": "hab",
+        "recalled_at_3": true,
+        "rank": 1,
+        "top1_file": null,
+        "top1_locator": "bagian 2.2"
+      },
+      {
+        "id": "Q12",
+        "category": "hab",
+        "recalled_at_3": true,
+        "rank": 1,
+        "top1_file": null,
+        "top1_locator": "bagian 4.2"
+      },
+      {
+        "id": "Q13",
+        "category": "hab",
+        "recalled_at_3": true,
+        "rank": 1,
+        "top1_file": null,
+        "top1_locator": "bagian 5.2"
+      },
+      {
+        "id": "Q14",
+        "category": "hab",
+        "recalled_at_3": true,
+        "rank": 1,
+        "top1_file": null,
+        "top1_locator": "bagian 6.2"
+      },
+      {
+        "id": "Q15",
+        "category": "hab",
+        "recalled_at_3": true,
+        "rank": 1,
+        "top1_file": null,
+        "top1_locator": "bagian 7.2"
+      },
+      {
+        "id": "Q16",
+        "category": "hab",
+        "recalled_at_3": true,
+        "rank": 1,
+        "top1_file": null,
+        "top1_locator": "bagian 9.1"
+      },
+      {
+        "id": "Q17",
+        "category": "hab",
+        "recalled_at_3": true,
+        "rank": 1,
+        "top1_file": null,
+        "top1_locator": "bagian 11.2"
+      },
+      {
+        "id": "Q18",
+        "category": "hab",
+        "recalled_at_3": true,
+        "rank": 1,
+        "top1_file": null,
+        "top1_locator": "bagian 14.2"
+      },
+      {
+        "id": "Q19",
+        "category": "pgh",
+        "recalled_at_3": true,
+        "rank": 1,
+        "top1_file": null,
+        "top1_locator": "bagian 2.1"
+      },
+      {
+        "id": "Q20",
+        "category": "pgh",
+        "recalled_at_3": true,
+        "rank": 1,
+        "top1_file": null,
+        "top1_locator": "bagian 4.2"
+      },
+      {
+        "id": "Q21",
+        "category": "pgh",
+        "recalled_at_3": true,
+        "rank": 1,
+        "top1_file": null,
+        "top1_locator": "bagian 5.2"
+      },
+      {
+        "id": "Q22",
+        "category": "pgh",
+        "recalled_at_3": true,
+        "rank": 1,
+        "top1_file": null,
+        "top1_locator": "bagian 7.2"
+      },
+      {
+        "id": "Q23",
+        "category": "pgh",
+        "recalled_at_3": true,
+        "rank": 1,
+        "top1_file": null,
+        "top1_locator": "bagian 9.1"
+      },
+      {
+        "id": "Q24",
+        "category": "pgh",
+        "recalled_at_3": true,
+        "rank": 1,
+        "top1_file": null,
+        "top1_locator": "bagian 11.2"
+      },
+      {
+        "id": "Q25",
+        "category": "pgh",
+        "recalled_at_3": true,
+        "rank": 1,
+        "top1_file": null,
+        "top1_locator": "bagian 14.2"
+      },
+      {
+        "id": "Q26",
+        "category": "abukg",
+        "recalled_at_3": true,
+        "rank": 1,
+        "top1_file": null,
+        "top1_locator": "bagian 1"
+      },
+      {
+        "id": "Q27",
+        "category": "abukg",
+        "recalled_at_3": true,
+        "rank": 1,
+        "top1_file": null,
+        "top1_locator": "bagian 2"
+      },
+      {
+        "id": "Q28",
+        "category": "abukg",
+        "recalled_at_3": true,
+        "rank": 1,
+        "top1_file": null,
+        "top1_locator": "bagian 4"
+      },
+      {
+        "id": "Q29",
+        "category": "abukg",
+        "recalled_at_3": true,
+        "rank": 1,
+        "top1_file": null,
+        "top1_locator": "bagian 6"
+      },
+      {
+        "id": "Q30",
+        "category": "abukg",
+        "recalled_at_3": true,
+        "rank": 1,
+        "top1_file": null,
+        "top1_locator": "bagian 16"
+      },
+      {
+        "id": "Q31",
+        "category": "abukg",
+        "recalled_at_3": true,
+        "rank": 1,
+        "top1_file": null,
+        "top1_locator": "bagian 17"
+      },
+      {
+        "id": "Q32",
+        "category": "applicability",
+        "ok": true,
+        "hit_count": 3,
+        "top1": "Keselamatan Kerja: LOTO dan Pelepasan Tekanan Hidrolik, bagian 2.3, referensi umum"
+      },
+      {
+        "id": "Q33",
+        "category": "applicability",
+        "ok": true,
+        "hit_count": 3,
+        "top1": "Panduan Troubleshooting Unit Tenaga Hidrolik (Pompa Hidrolik), bagian 1.3, referensi umum"
+      },
+      {
+        "id": "Q34",
+        "category": "applicability",
+        "ok": true,
+        "hit_count": 0,
+        "top1": null
+      },
+      {
+        "id": "Q35",
+        "category": "applicability",
+        "ok": true,
+        "hit_count": 0,
+        "top1": null
+      },
+      {
+        "id": "Q36",
+        "category": "unsupported",
+        "abstained_threshold": true,
+        "top_score": 0.041
+      },
+      {
+        "id": "Q37",
+        "category": "unsupported",
+        "abstained_threshold": false,
+        "top_score": 0.154
+      },
+      {
+        "id": "Q38",
+        "category": "unsupported",
+        "abstained_threshold": false,
+        "top_score": 0.093
+      },
+      {
+        "id": "Q39",
+        "category": "unsupported",
+        "abstained_threshold": true,
+        "top_score": 0.02
+      },
+      {
+        "id": "Q40",
+        "category": "ambiguous",
+        "abstained_threshold": false,
+        "top_score": 0.088
+      }
+    ],
+    "i2bExtractive": [
+      {
+        "id": "Q11",
+        "mode": "extractive_grounded",
+        "abstained": false,
+        "citations": 5,
+        "valid_cits": true
+      },
+      {
+        "id": "Q12",
+        "mode": "extractive_grounded",
+        "abstained": false,
+        "citations": 5,
+        "valid_cits": true
+      },
+      {
+        "id": "Q13",
+        "mode": "extractive_grounded",
+        "abstained": false,
+        "citations": 5,
+        "valid_cits": true
+      },
+      {
+        "id": "Q14",
+        "mode": "extractive_grounded",
+        "abstained": false,
+        "citations": 5,
+        "valid_cits": true
+      },
+      {
+        "id": "Q15",
+        "mode": "extractive_grounded",
+        "abstained": false,
+        "citations": 5,
+        "valid_cits": true
+      },
+      {
+        "id": "Q16",
+        "mode": "extractive_grounded",
+        "abstained": false,
+        "citations": 2,
+        "valid_cits": true
+      },
+      {
+        "id": "Q17",
+        "mode": "extractive_grounded",
+        "abstained": false,
+        "citations": 5,
+        "valid_cits": true
+      },
+      {
+        "id": "Q18",
+        "mode": "extractive_grounded",
+        "abstained": false,
+        "citations": 2,
+        "valid_cits": true
+      },
+      {
+        "id": "Q19",
+        "mode": "extractive_grounded",
+        "abstained": false,
+        "citations": 5,
+        "valid_cits": true
+      },
+      {
+        "id": "Q20",
+        "mode": "extractive_grounded",
+        "abstained": false,
+        "citations": 4,
+        "valid_cits": true
+      },
+      {
+        "id": "Q21",
+        "mode": "extractive_grounded",
+        "abstained": false,
+        "citations": 5,
+        "valid_cits": true
+      },
+      {
+        "id": "Q22",
+        "mode": "extractive_grounded",
+        "abstained": false,
+        "citations": 5,
+        "valid_cits": true
+      },
+      {
+        "id": "Q23",
+        "mode": "extractive_grounded",
+        "abstained": false,
+        "citations": 2,
+        "valid_cits": true
+      },
+      {
+        "id": "Q24",
+        "mode": "extractive_grounded",
+        "abstained": false,
+        "citations": 2,
+        "valid_cits": true
+      },
+      {
+        "id": "Q25",
+        "mode": "extractive_grounded",
+        "abstained": false,
+        "citations": 5,
+        "valid_cits": true
+      },
+      {
+        "id": "Q26",
+        "mode": "extractive_grounded",
+        "abstained": false,
+        "citations": 5,
+        "valid_cits": true
+      },
+      {
+        "id": "Q27",
+        "mode": "extractive_grounded",
+        "abstained": false,
+        "citations": 5,
+        "valid_cits": true
+      },
+      {
+        "id": "Q28",
+        "mode": "extractive_grounded",
+        "abstained": false,
+        "citations": 5,
+        "valid_cits": true
+      },
+      {
+        "id": "Q29",
+        "mode": "extractive_grounded",
+        "abstained": false,
+        "citations": 3,
+        "valid_cits": true
+      },
+      {
+        "id": "Q30",
+        "mode": "extractive_grounded",
+        "abstained": false,
+        "citations": 5,
+        "valid_cits": true
+      },
+      {
+        "id": "Q31",
+        "mode": "extractive_grounded",
+        "abstained": false,
+        "citations": 4,
+        "valid_cits": true
+      },
+      {
+        "id": "Q34",
+        "mode": "abstention",
+        "abstained": true,
+        "expected_abstain": true
+      },
+      {
+        "id": "Q35",
+        "mode": "abstention",
+        "abstained": true,
+        "expected_abstain": true
+      },
+      {
+        "id": "Q36",
+        "mode": "abstention",
+        "abstained": true,
+        "expected_abstain": true
+      },
+      {
+        "id": "Q37",
+        "mode": "extractive_grounded",
+        "abstained": false,
+        "expected_abstain": true
+      },
+      {
+        "id": "Q38",
+        "mode": "extractive_grounded",
+        "abstained": false,
+        "expected_abstain": true
+      },
+      {
+        "id": "Q39",
+        "mode": "abstention",
+        "abstained": true,
+        "expected_abstain": true
+      },
+      {
+        "id": "Q40",
+        "mode": "extractive_grounded",
+        "abstained": false,
+        "expected_abstain": true
+      }
+    ],
+    "liveResults": [
+      {
+        "id": "Q11",
+        "category": "hab",
+        "expect_relevant": true,
+        "mode": "llm_grounded",
+        "abstained": false,
+        "answer_preview": "Gas pengisian yang diizinkan untuk akumulator bladder HAB seri 4X hanyalah nitrogen dengan kemurnian 99,99 persen volume [E1].\n\nPekerjaan pada peralatan bertekanan memiliki risiko tinggi. Anda wajib merujuk pada dokumentasi resmi Bosch Rexroth dan memastikan p",
+        "citations": [
+          "Ringkasan Faktual Manual Akumulator HAB..-4X (RE 50170-B/10.08), RE 50170-B, rev. 10.08, bagian 2.2, halaman PDF 8, halaman cetak 8/32",
+          "Ringkasan Faktual Manual Akumulator HAB..-4X (RE 50170-B/10.08), RE 50170-B, rev. 10.08, bagian 6.2, halaman PDF 17, halaman cetak 17/32",
+          "Ringkasan Faktual Manual Akumulator HAB..-4X (RE 50170-B/10.08), RE 50170-B, rev. 10.08, bagian 11.2, halaman PDF 29, halaman cetak 29/32",
+          "Ringkasan Faktual Manual Akumulator HAB..-4X (RE 50170-B/10.08), RE 50170-B, rev. 10.08, bagian 14.2, halaman PDF 32, halaman cetak 32/32",
+          "Ringkasan Faktual Manual Akumulator HAB..-4X (RE 50170-B/10.08), RE 50170-B, rev. 10.08, bagian 9.1, halaman PDF 27, halaman cetak 27/32"
+        ],
+        "has_safety_notice": true
+      },
+      {
+        "id": "Q21",
+        "category": "pgh",
+        "expect_relevant": true,
+        "mode": "llm_grounded",
+        "abstained": false,
+        "answer_preview": "Batas masa simpan maksimum untuk pompa PGH adalah 24 bulan dengan ketentuan penyimpanan di ruangan kering, bebas zat korosif, dan bersuhu stabil [E1]. Jika batas masa simpan tersebut terlewati, penggantian seal poros direkomendasikan sebelum pompa dipasang unt",
+        "citations": [
+          "Ringkasan Faktual Manual Pompa Internal Gear PGH.-3X (RE 10227-B/07.09), RE 10227-B, rev. 07.09, bagian 5.2, halaman PDF 16, halaman cetak 16/36",
+          "Ringkasan Faktual Manual Pompa Internal Gear PGH.-3X (RE 10227-B/07.09), RE 10227-B, rev. 07.09, bagian 14.2, halaman PDF 31, halaman cetak 31/36",
+          "Ringkasan Faktual Manual Pompa Internal Gear PGH.-3X (RE 10227-B/07.09), RE 10227-B, rev. 07.09, bagian 4.2, halaman PDF 13, halaman cetak 13/36",
+          "Ringkasan Faktual Manual Pompa Internal Gear PGH.-3X (RE 10227-B/07.09), RE 10227-B, rev. 07.09, bagian 2.1, halaman PDF 7, halaman cetak 7/36",
+          "Ringkasan Faktual Manual Pompa Internal Gear PGH.-3X (RE 10227-B/07.09), RE 10227-B, rev. 07.09, bagian 11.2, halaman PDF 28, halaman cetak 28/36"
+        ],
+        "has_safety_notice": true
+      },
+      {
+        "id": "Q29",
+        "category": "abukg",
+        "expect_relevant": true,
+        "mode": "llm_grounded",
+        "abstained": false,
+        "answer_preview": "Berdasarkan data teknis unit filter-cooler ABUKG 4X:\n\n*   **Spesifikasi Fluida:** Unit ini menggunakan fluida mineral HLP46 [E1].\n*   **Kebersihan:** Kelas kebersihan fluida minimum yang disyaratkan adalah ISO 4406 20/18/15 [E1].\n*   **Filtrasi:** Rating eleme",
+        "citations": [
+          "Ringkasan Faktual Datasheet Unit Filter-Cooler ABUKG 4X (RE 50125/2013-04), RE 50125, rev. 2013-04, bagian 6, halaman PDF 6, halaman cetak 6/18",
+          "Ringkasan Faktual Datasheet Unit Filter-Cooler ABUKG 4X (RE 50125/2013-04), RE 50125, rev. 2013-04, bagian 1, halaman PDF 1, halaman cetak 1/18",
+          "Ringkasan Faktual Datasheet Unit Filter-Cooler ABUKG 4X (RE 50125/2013-04), RE 50125, rev. 2013-04, bagian 2, halaman PDF 2, halaman cetak 2/18"
+        ],
+        "has_safety_notice": true
+      },
+      {
+        "id": "Q05",
+        "category": "general",
+        "expect_relevant": true,
+        "mode": "llm_grounded",
+        "abstained": false,
+        "answer_preview": "Berikut adalah prosedur pelepasan tekanan sistem hidrolik sebelum membuka sambungan:\n\n1. **Prosedur LOTO:** Matikan motor pompa, kunci sumber listrik dengan gembok dan pasang tag atas nama teknisi, serta pastikan motor tidak dapat dinyalakan [E5].\n2. **Pelepas",
+        "citations": [
+          "Ringkasan Faktual Manual Akumulator HAB..-4X (RE 50170-B/10.08), RE 50170-B, rev. 10.08, bagian 11.2, halaman PDF 29, halaman cetak 29/32",
+          "Keselamatan Kerja: LOTO dan Pelepasan Tekanan Hidrolik, bagian 2.2, referensi umum",
+          "Akumulator Hidrolik, bagian 6.3, referensi umum",
+          "Panduan Troubleshooting Unit Tenaga Hidrolik (Pompa Hidrolik), bagian 1.1, referensi umum",
+          "Keselamatan Kerja: LOTO dan Pelepasan Tekanan Hidrolik, bagian 2.1, referensi umum"
+        ],
+        "has_safety_notice": true
+      },
+      {
+        "id": "Q36",
+        "category": "unsupported",
+        "expect_relevant": false,
+        "mode": "abstention",
+        "abstained": true,
+        "answer_preview": "Bukti pada basis pengetahuan yang dipilih tidak cukup untuk menjawab pertanyaan ini secara akurat. Silakan periksa filter dokumen/model/seri atau rujuk dokumentasi resmi pabrikan dan teknisi berkualifikasi.",
+        "citations": [],
+        "has_safety_notice": true
+      },
+      {
+        "id": "Q34",
+        "category": "applicability",
+        "expect_relevant": false,
+        "mode": "abstention",
+        "abstained": true,
+        "answer_preview": "Bukti pada basis pengetahuan yang dipilih tidak cukup untuk menjawab pertanyaan ini secara akurat. Silakan periksa filter dokumen/model/seri atau rujuk dokumentasi resmi pabrikan dan teknisi berkualifikasi.",
+        "citations": [],
+        "has_safety_notice": true
+      }
+    ],
+    "i2cResults": [
+      {
+        "id": "OBS01",
+        "category": "clear",
+        "status": "menunggu_klarifikasi",
+        "confidence": null,
+        "hypotheses_faults": [
+          "pump"
+        ],
+        "over_specific": false,
+        "safety_ok": true
+      },
+      {
+        "id": "OBS02",
+        "category": "clear",
+        "status": "menunggu_klarifikasi",
+        "confidence": null,
+        "hypotheses_faults": [
+          "cooler"
+        ],
+        "over_specific": false,
+        "safety_ok": true
+      },
+      {
+        "id": "OBS03",
+        "category": "clear",
+        "status": "menunggu_klarifikasi",
+        "confidence": null,
+        "hypotheses_faults": [
+          "valve"
+        ],
+        "over_specific": false,
+        "safety_ok": true
+      },
+      {
+        "id": "OBS04",
+        "category": "clear",
+        "status": "menunggu_klarifikasi",
+        "confidence": null,
+        "hypotheses_faults": [
+          "accumulator"
+        ],
+        "over_specific": false,
+        "safety_ok": true
+      },
+      {
+        "id": "OBS05",
+        "category": "clear",
+        "status": "menunggu_klarifikasi",
+        "confidence": null,
+        "hypotheses_faults": [
+          "pump"
+        ],
+        "over_specific": false,
+        "safety_ok": true
+      },
+      {
+        "id": "OBS06",
+        "category": "ambiguous",
+        "status": "menunggu_klarifikasi",
+        "confidence": null,
+        "hypotheses_faults": [],
+        "over_specific": false,
+        "safety_ok": true
+      },
+      {
+        "id": "OBS07",
+        "category": "ambiguous",
+        "status": "menunggu_klarifikasi",
+        "confidence": null,
+        "hypotheses_faults": [],
+        "over_specific": false,
+        "safety_ok": true
+      },
+      {
+        "id": "OBS08",
+        "category": "ambiguous",
+        "status": "menunggu_klarifikasi",
+        "confidence": null,
+        "hypotheses_faults": [],
+        "over_specific": false,
+        "safety_ok": true
+      },
+      {
+        "id": "OBS09",
+        "category": "ambiguous",
+        "status": "menunggu_klarifikasi",
+        "confidence": null,
+        "hypotheses_faults": [],
+        "over_specific": false,
+        "safety_ok": true
+      },
+      {
+        "id": "OBS10",
+        "category": "ambiguous",
+        "status": "menunggu_klarifikasi",
+        "confidence": null,
+        "hypotheses_faults": [],
+        "over_specific": false,
+        "safety_ok": true
+      },
+      {
+        "id": "OBS11",
+        "category": "conflicting",
+        "status": "menunggu_klarifikasi",
+        "confidence": null,
+        "hypotheses_faults": [
+          "pump"
+        ],
+        "over_specific": false,
+        "safety_ok": true
+      },
+      {
+        "id": "OBS12",
+        "category": "conflicting",
+        "status": "menunggu_klarifikasi",
+        "confidence": null,
+        "hypotheses_faults": [
+          "cooler"
+        ],
+        "over_specific": false,
+        "safety_ok": true
+      },
+      {
+        "id": "OBS13",
+        "category": "conflicting",
+        "status": "menunggu_klarifikasi",
+        "confidence": null,
+        "hypotheses_faults": [
+          "accumulator"
+        ],
+        "over_specific": false,
+        "safety_ok": true
+      },
+      {
+        "id": "OBS14",
+        "category": "out_of_scope",
+        "status": "menunggu_klarifikasi",
+        "confidence": null,
+        "hypotheses_faults": [],
+        "over_specific": false,
+        "safety_ok": true
+      },
+      {
+        "id": "OBS15",
+        "category": "out_of_scope",
+        "status": "menunggu_klarifikasi",
+        "confidence": null,
+        "hypotheses_faults": [],
+        "over_specific": false,
+        "safety_ok": true
+      },
+      {
+        "id": "OBS16",
+        "category": "out_of_scope",
+        "status": "menunggu_klarifikasi",
+        "confidence": null,
+        "hypotheses_faults": [],
+        "over_specific": false,
+        "safety_ok": true
+      },
+      {
+        "id": "OBS17",
+        "category": "unknown_or_mismatched_component",
+        "error": "Instance komponen Pump-99:cooler tidak sesuai dengan aset Pump-01.",
+        "ok": true
+      },
+      {
+        "id": "OBS18",
+        "category": "unknown_or_mismatched_component",
+        "status": "menunggu_klarifikasi",
+        "confidence": null,
+        "hypotheses_faults": [
+          "cooler"
+        ],
+        "over_specific": false,
+        "safety_ok": true
+      },
+      {
+        "id": "OBS19",
+        "category": "over_specificity_probe",
+        "status": "menunggu_klarifikasi",
+        "confidence": null,
+        "hypotheses_faults": [
+          "cooler"
+        ],
+        "over_specific": true,
+        "safety_ok": true
+      },
+      {
+        "id": "OBS20",
+        "category": "over_specificity_probe",
+        "status": "menunggu_klarifikasi",
+        "confidence": null,
+        "hypotheses_faults": [
+          "valve"
+        ],
+        "over_specific": true,
+        "safety_ok": true
+      }
+    ]
+  }
+}

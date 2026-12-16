@@ -3,8 +3,9 @@
   "version": "1.0.0",
   "private": true,
   "scripts": {
-    "build": "prisma generate && nest build",
-    "build:vercel": "prisma generate && tsc -p tsconfig.vercel.json && node scripts/build-vercel.ts",
+    "build": "prisma generate && node scripts/bundle-performance-artifacts.mjs && nest build",
+    "build:vercel": "prisma generate && node scripts/bundle-performance-artifacts.mjs && tsc -p tsconfig.vercel.json && node scripts/build-vercel.ts",
+    "bundle:perf-artifacts": "node scripts/bundle-performance-artifacts.mjs",
     "db:generate": "prisma generate",
     "db:migrate": "prisma migrate deploy",
     "db:studio": "prisma studio",
@@ -16,7 +17,20 @@
     "start:dev": "nest start --watch",
     "prestart:dev": "prisma generate",
     "pretest": "prisma generate",
-    "test": "node --experimental-vm-modules node_modules/jest/bin/jest.js --runInBand --forceExit"
+    "test": "node --experimental-vm-modules node_modules/jest/bin/jest.js --runInBand --forceExit",
+    "test:native:parity": "npm run build && node native/rag-engine/test-tokenizer-parity.mjs",
+    "test:native:tfidf-parity": "npm run build && node native/rag-engine/test-tfidf-parity.mjs",
+    "test:native:retrieval-parity": "npm run build && node native/rag-engine/test-retrieval-parity.mjs",
+    "test:native:dual-parity": "npm run build && node native/rag-engine/test-dual-engine-parity.mjs",
+    "benchmark:rag:baseline": "npm run build && node --expose-gc ../benchmarks/scripts/run-rag-benchmark.mjs --mode=baseline --revision=rev2",
+    "benchmark:rag:quick": "npm run build && node --expose-gc ../benchmarks/scripts/run-rag-benchmark.mjs --mode=quick",
+    "benchmark:rag:full": "npm run build && node --expose-gc ../benchmarks/scripts/run-rag-benchmark.mjs --mode=full",
+    "benchmark:rag:compare": "npm run build && node ../benchmarks/scripts/run-comparative-benchmark.mjs",
+    "benchmark:rag:c1": "npm run build && node ../benchmarks/scripts/run-group-c1-benchmark.mjs",
+    "benchmark:rag:c2": "npm run build && node ../benchmarks/scripts/run-group-c2-benchmark.mjs",
+    "benchmark:rag:c3": "npm run build && node ../benchmarks/scripts/run-group-c3-benchmark.mjs",
+    "benchmark:rag:final": "npm run build && node ../benchmarks/scripts/run-final-verification-benchmark.mjs",
+    "knowledge:ingest": "node scripts/ingest-knowledge-doc.mjs"
   },
   "dependencies": {
     "@nestjs/common": "12.1.3",

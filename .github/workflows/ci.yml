@@ -90,3 +90,49 @@ jobs:
         run: docker compose --env-file .env.docker.example config --quiet
       - name: Build services
         run: docker compose --env-file .env.docker.example build
+  native-poc:
+    name: Native NAPI-RS PoC (Linux x64 GNU)
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: backend/native/rag-engine
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '24'
+          cache: npm
+          cache-dependency-path: backend/native/rag-engine/package-lock.json
+      - name: Install Rust toolchain from rust-toolchain.toml
+        working-directory: backend/native/rag-engine
+        run: |
+          rustup show
+          rustc --version
+          cargo --version
+      - name: Rust formatting (cargo fmt --check)
+        run: cargo fmt --check
+      - name: Rust lint (cargo clippy)
+        run: cargo clippy --locked --all-targets -- -D warnings
+      - name: Rust unit tests (cargo test --features noop)
+        run: cargo test --locked --features noop
+      - name: Install npm dependencies and build NAPI-RS release addon
+        run: |
+          npm ci
+          npx napi build --platform --release -- --locked
+          npm run test:smoke
+      - name: Build backend for parity checks
+        working-directory: backend
+        run: |
+          npm ci
+          npm run build
+      - name: Run TypeScript vs Rust parity suites (no silent fallback)
+        working-directory: backend
+        run: |
+          node native/rag-engine/test-tokenizer-parity.mjs
+          node native/rag-engine/test-tfidf-parity.mjs
+          node native/rag-engine/test-retrieval-parity.mjs
+          node native/rag-engine/test-dual-engine-parity.mjs
+

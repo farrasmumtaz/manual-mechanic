@@ -1,0 +1,51 @@
+{
+  "actual": {
+    "source_files": 8,
+    "searchable_chunks": 33,
+    "manual_chunks": 28,
+    "maintenance_history_chunks": 5,
+    "total_utf8_bytes": 12367,
+    "total_tokens": 2703,
+    "unique_vocabulary": 1562,
+    "avg_chunk_length_chars": 327.7,
+    "corpus_sha256": "91c90786525d72f859869c7549f9f1a1c21520dae9ae632718c14737dc62d293"
+  },
+  "synthetic": [
+    {
+      "scenario": "synthetic_1000",
+      "source_files": 34,
+      "searchable_chunks": 1000,
+      "manual_chunks": 850,
+      "maintenance_history_chunks": 150,
+      "total_utf8_bytes": 438889,
+      "total_tokens": 117104,
+      "unique_vocabulary": 5396,
+      "avg_chunk_length_chars": 427.88,
+      "corpus_sha256": "c486fded187bda8212c89af3920f641bf51169da4bf45ff5cbf95564036cd14d"
+    },
+    {
+      "scenario": "synthetic_10000",
+      "source_files": 340,
+      "searchable_chunks": 10000,
+      "manual_chunks": 8500,
+      "maintenance_history_chunks": 1500,
+      "total_utf8_bytes": 4393144,
+      "total_tokens": 1169392,
+      "unique_vocabulary": 9219,
+      "avg_chunk_length_chars": 427.5,
+      "corpus_sha256": "009669485407cbd3da342ef6320aa59dc612340e9886a913b22191253805fd8e"
+    },
+    {
+      "scenario": "synthetic_100000",
+      "source_files": 3400,
+      "searchable_chunks": 100000,
+      "manual_chunks": 85000,
+      "maintenance_history_chunks": 15000,
+      "total_utf8_bytes": 44013093,
+      "total_tokens": 11694676,
+      "unique_vocabulary": 9545,
+      "avg_chunk_length_chars": 427.44,
+      "corpus_sha256": "e4de5733fcabcf30ce77c1bc0f93a9170049f1dea5da143cf9af3a62026c6878"
+    }
+  ]
+}

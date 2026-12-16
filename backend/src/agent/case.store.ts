@@ -88,7 +88,7 @@ export class CaseStore {
     const c = await this.db.one('SELECT * FROM cases WHERE id=$1', [caseId]);
     if (!c) return null;
     const state = asObj(c.state, {});
-    return { ...c, state, trace: asObj(c.trace, []), confidence: c.confidence == null ? null : Number(c.confidence), created_at: Number(c.created_at), updated_at: Number(c.updated_at), question: c.status === 'menunggu_klarifikasi' ? state.question ?? null : null, plan: c.status === 'menunggu_persetujuan' ? state.plan ?? null : null, probs: state.probs ?? null };
+    return { ...c, state, trace: asObj(c.trace, []), confidence: c.confidence == null ? null : Number(c.confidence), created_at: Number(c.created_at), updated_at: Number(c.updated_at), question: c.status === 'menunggu_klarifikasi' ? state.question ?? null : null, plan: c.status === 'menunggu_persetujuan' ? state.plan ?? null : null, probs: state.probs ?? null, evidence_summary: state.evidence_summary ?? null, investigation_mode: state.investigation_mode ?? 'sensor_based', sensor_availability: state.sensor_availability ?? null, ml_execution_status: state.ml_execution_status ?? null, preliminary_hypotheses: state.preliminary_hypotheses ?? null };
   }
 
   async list(limit = 30) {

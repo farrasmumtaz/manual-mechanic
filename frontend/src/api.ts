@@ -1,4 +1,4 @@
-import type { Case, CaseContext, Overview, ReadingsResp, Role, WorkOrder, InventoryItem, Technician, PurchaseRequest, Notification, SessionInfo } from './types';
+import type { Case, CaseContext, CaseReport, Overview, ReadingsResp, Role, WorkOrder, InventoryItem, Technician, PurchaseRequest, Notification, SessionInfo } from './types';
 import type { UserProfile } from './types';
 import type { TeamData, NewAccount, NewTechnician } from './types';
 import type { Inbox } from './types';
@@ -101,9 +101,18 @@ export const api = {
   cases: (signal?: AbortSignal) => req<Case[]>('/cases', { signal }),
   casesPage: (query: URLSearchParams, signal?: AbortSignal) => req<RecordsPage<Case>>(`/records/cases?${query}`, { signal }),
   caseContext: (id: string, signal?: AbortSignal) => req<CaseContext>(`/cases/${encodeURIComponent(id)}/context`, { signal }),
+  caseReport: (id: string, signal?: AbortSignal) => req<CaseReport>(`/cases/${encodeURIComponent(id)}/report`, { signal }),
   workOrdersPage: (query: URLSearchParams, signal?: AbortSignal) => req<WorkOrdersPage>(`/records/work-orders?${query}`, { signal }),
   getCase: (id: string, signal?: AbortSignal) => req<Case>(`/cases/${encodeURIComponent(id)}`, { signal }),
-  diagnose: (pump_id: string, complaint: string, use_llm: boolean) => post<Case>('/diagnose', { pump_id, complaint, use_llm }),
+  diagnose: (
+    pump_id: string,
+    complaint: string,
+    use_llm: boolean,
+    opts?: {
+      investigation_mode?: 'auto' | 'sensor_based' | 'observation_based';
+      observation?: { symptoms: string; component_id?: string; severity?: 'rendah' | 'sedang' | 'tinggi'; operating_condition?: string };
+    },
+  ) => post<Case>('/diagnose', { pump_id, complaint, use_llm, ...opts }),
   chat: (message: string, case_id: string | null, use_llm: boolean, history: { from: string; text: string }[] = [], image?: ChatImage) => post<{ reply: string; case: Case | null; llm_error?: string; action_summary?: ActionSummary | null; action_summary_error?: string }>('/chat', { message, case_id, use_llm, history, image }),
   answer: (id: string, text: string) => post<Case>(`/cases/${encodeURIComponent(id)}/answer`, { text }),
   approve: (id: string) => post<Case>(`/cases/${encodeURIComponent(id)}/approve`),
@@ -191,4 +200,200 @@ export const api = {
   demoSwitchRole: (nextRole: 'teknisi' | 'supervisor' | 'procurement') => post<DemoSessionInfo>('/demo/sessions/role', { role: nextRole }),
   demoReset: (scenario?: DemoScenario) => post<DemoSessionInfo>('/demo/sessions/reset', scenario ? { scenario } : {}),
   demoExit: () => post<{ ok: boolean }>('/demo/sessions/exit'),
+  performanceLab: (runId?: string, signal?: AbortSignal) =>
+    req<PerformanceLabPayload>(
+      `/developer/performance${runId ? `?run=${encodeURIComponent(runId)}` : ''}`,
+      { signal },
+    ),
+  knowledgeDocuments: (signal?: AbortSignal) => req<KnowledgeDocumentSummary[]>('/knowledge/documents', { signal }),
+  knowledgeSearch: (body: KnowledgeExploreRequest) => post<KnowledgeExploreResponse>('/knowledge/search', body),
+  knowledgeAsk: (body: KnowledgeExploreRequest) => post<KnowledgeAskResponse>('/knowledge/ask', body),
 };
+
+export interface KnowledgeDocumentSummary {
+  file: string;
+  title: string;
+  scope: 'general' | 'specific';
+  manufacturer: string | null;
+  publisher: string | null;
+  source_host: string | null;
+  document_number: string | null;
+  revision: string | null;
+  url: string | null;
+  source_sha256: string | null;
+  rights_status: string | null;
+  applicability_count: number;
+  applicability_status: 'unverified_runtime_empty' | 'verified_assets_mapped' | 'general_reference';
+  chunk_count: number;
+  sections: { section: string; heading: string; pdf_page?: number; printed_page?: string }[];
+}
+
+export interface KnowledgeExploreRequest {
+  query: string;
+  k?: number;
+  document_number?: string;
+  manufacturer?: string;
+  model?: string;
+  series?: string;
+  scope?: 'general' | 'specific';
+}
+
+export interface KnowledgeHit {
+  source: string;
+  locator: string;
+  heading: string;
+  score: number;
+  kind: string;
+  citation: string;
+  text: string;
+  scope?: 'general' | 'specific';
+  document?: {
+    scope: 'general' | 'specific';
+    manufacturer?: string;
+    document_number?: string;
+    revision?: string;
+    url?: string;
+  };
+  location?: { section?: string; pdf_page?: number; printed_page?: string };
+}
+
+export interface KnowledgeExploreResponse {
+  context: 'knowledge_exploration';
+  read_only: true;
+  applicability_disclaimer: string;
+  hits: KnowledgeHit[];
+}
+
+export interface KnowledgeAskResponse {
+  context: 'knowledge_exploration';
+  read_only: true;
+  abstained: boolean;
+  mode: 'abstention' | 'llm_grounded' | 'extractive_grounded';
+  answer: string;
+  safety_notice: string;
+  applicability_disclaimer: string;
+  citations: Array<{
+    source: string;
+    locator: string;
+    citation: string;
+    score: number;
+    document_number?: string;
+    revision?: string;
+    url?: string;
+    pdf_page?: number;
+    printed_page?: string;
+  }>;
+  hits: KnowledgeHit[];
+}
+
+export interface PerformanceEngineMetrics {
+  independent_runs: number;
+  total_samples: number;
+  cold_build_ms: number;
+  rebuild_mean_ms: number;
+  latency: {
+    minMs: number;
+    maxMs: number;
+    meanMs: number;
+    medianMs: number;
+    p50Ms: number;
+    p95Ms: number;
+    p99Ms: number;
+    stddevMs: number;
+  };
+  qps: number;
+  cpu_ms_per_query: number;
+  memory: {
+    initial_rss_bytes: number;
+    corpus_delta_rss_bytes: number;
+    index_delta_rss_bytes: number;
+    steady_state_rss_bytes: number;
+    search_peak_rss_bytes: number;
+    rebuild_peak_rss_bytes: number;
+    os_peak_working_set_bytes: number;
+  };
+  runtime: {
+    event_loop_delay_p95_ms: number;
+    timer_drift_p95_ms: number;
+    elu: number;
+  };
+  napi_overhead: {
+    samples_per_tier: number;
+    tier_a_full_adapter_mean_ms: number;
+    tier_b_direct_napi_mean_ms: number;
+    tier_c_internal_rust_mean_ms: number;
+    ts_eligibility_and_citation_overhead_ms: number;
+    napi_boundary_marshaling_overhead_ms: number;
+  } | null;
+  engine_info: {
+    requestedEngine: 'typescript' | 'rust';
+    activeEngine: 'typescript' | 'rust';
+    nativeInitMs: number | null;
+    nativeBinaryPath: string | null;
+    nativeBinarySizeBytes: number | null;
+  };
+}
+
+export interface PerformanceComparisonRow {
+  scenario: string;
+  chunks: number;
+  samples_per_engine: number;
+  parity_ok: boolean;
+  skipped?: boolean;
+  reason?: string;
+  historical_reference: { rev1_mean_ms: number | null; rev2_mean_ms: number | null };
+  typescript_retest: PerformanceEngineMetrics;
+  rust_group_b: PerformanceEngineMetrics;
+  // Extensible slots for future Group C & Group D benchmarks
+  typescript_optimized?: PerformanceEngineMetrics | null;
+  rust_group_d?: PerformanceEngineMetrics | null;
+  delta: {
+    latency_speedup_x: number;
+    latency_reduction_pct: number;
+    throughput_improvement_pct: number;
+    index_build_improvement_pct: number;
+    search_peak_rss_reduction_pct: number;
+    memory_reduction_pct?: number;
+    memory_usage_change_pct?: number;
+    cpu_reduction_pct: number;
+  };
+}
+
+export interface PerformanceLabPayload {
+  schema_version: string;
+  supported_groups: string[];
+  selected_run_id: string | null;
+  available_runs: { run_id: string; timestamp: string | null; experiment: string; commit_sha: string | null }[];
+  active_comparison: {
+    run_id: string;
+    environment: {
+      run_id: string;
+      timestamp: string;
+      git: { sha: string; fullSha: string; branch: string; dirty: boolean };
+      hardware: { cpu_model: string; logical_cpus: number; total_ram_bytes: number };
+      os: { platform: string; release: string; arch: string };
+      node_version: string;
+      build_mode: string;
+      native_binary_size_bytes: number | null;
+      native_init_ms: number | null;
+      query_fixture_hash_sha256: string;
+      historical_references: { rev1: string; rev2: string };
+    } | null;
+    corpus: {
+      actual: { searchable_chunks: number; total_tokens: number; unique_vocabulary: number; corpus_sha256: string } | null;
+      synthetic: Array<{ scenario: string; searchable_chunks: number; total_tokens: number; unique_vocabulary: number; corpus_sha256: string }>;
+    } | null;
+    correctness: { scenarios: Array<{ scenario: string; parity_ok: boolean; queries_compared: number }> } | null;
+    comparisons: PerformanceComparisonRow[];
+  } | null;
+  historical_baselines: {
+    rev1: { run_id: string; scenarios: any[] } | null;
+    rev2: { run_id: string; scenarios: any[]; instrumentation_overhead: any; known_limitations: string[] } | null;
+  };
+  investigation: {
+    generated_at: string;
+    historical_raw_csv_comparison: Record<string, any>;
+    controlled_experiments: any[];
+    conclusion: string[];
+  } | null;
+}

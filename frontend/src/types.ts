@@ -36,16 +36,94 @@ export interface ReadingsResp {
 export interface TraceItem {
   n: number; kind: 'reasoning' | 'tool' | 'decision' | 'action'; title: string; detail: string; tool: string | null; result?: string; ts: number;
 }
+export interface EvidenceSummary {
+  schema_version: string;
+  assessed_at: number;
+  diagnosis_status: 'blocked_sensor' | 'normal' | 'needs_clarification' | 'needs_human_review' | 'ready';
+  needs_clarification: boolean;
+  has_significant_conflict: boolean;
+  ml_confidence: number | null;
+  items: { id: string; kind: string; source: string; status: string; summary: string; reference?: string | null; heuristic?: boolean }[];
+  gaps: { code: string; severity: 'info' | 'warning' | 'blocking'; affected_decision: string; message: string }[];
+  conflicts: { code: string; severity: 'warning' | 'significant'; heuristic: boolean; evidence_ids: string[]; message: string }[];
+}
+export interface PreliminaryHypothesis {
+  fault: string;
+  label: string;
+  status: 'unconfirmed';
+  heuristic: true;
+  evidence_ids: string[];
+  rationale: string;
+  limitation: string;
+}
 export interface Case {
   id: string; pump_id: string | null; status: string; fault: string | null; confidence: number | null; risk: string | null;
   summary: string | null; created_at: number; mode: string;
   trace?: TraceItem[]; question?: string | null; plan?: { fault: string; confidence: number; risk: string; citation: string; advice?: string } | null; probs?: Record<string, number> | null;
+  evidence_summary?: EvidenceSummary | null;
+  investigation_mode?: 'sensor_based' | 'observation_based';
+  sensor_availability?: 'available' | 'invalid' | 'unavailable' | 'unknown' | null;
+  ml_execution_status?: 'executed' | 'skipped_observation_mode' | 'failed_service_unavailable' | 'not_run' | null;
+  preliminary_hypotheses?: PreliminaryHypothesis[] | null;
+}
+export interface ProcurementReadiness {
+  status: 'ready_for_draft_po' | 'stock_sufficient' | 'blocked';
+  pump_id: string;
+  component_id: string | null;
+  part_id: string | null;
+  required_qty: number;
+  checks: { key: string; label: string; ok: boolean; detail: string }[];
+  blockers: string[];
+}
+export interface CaseReport {
+  schema_version: string;
+  generated_at: number;
+  environment: 'simulation' | 'production';
+  case_id: string;
+  status: string;
+  status_label: string;
+  markdown: string;
+}
+export interface LifecycleEvent {
+  id: string;
+  ts: number;
+  type: string;
+  label: string;
+  source: string;
+  reference?: string | null;
+  detail?: string | null;
+}
+export interface WorkflowNextAction {
+  code: string;
+  label: string;
+  actor_role: 'teknisi' | 'supervisor' | 'none';
+  reason: string;
+  target_route: string | null;
+  advisory_only: true;
+}
+export interface MaintenanceOutcome {
+  id: string;
+  work_order_id: string | null;
+  ts: number;
+  root_cause: string;
+  action: string;
+  part_used: string | null;
+  post_check_result: string | null;
+  verified: boolean;
+  verified_by: string | null;
+  verified_at: number | null;
+  rag_eligible: boolean;
+  rag_eligibility_note: string;
 }
 export interface CaseContext {
   related: { id: string; status: string; fault: string | null; created_at: number }[];
   orders: WorkOrder[];
   recent_closed: WorkOrder[];
   preview: { title: string; priority: string; part: string | null; stock: number | null; inventory_found: boolean; skill: string; senior: boolean; existing_order: string | null } | null;
+  procurement_readiness?: ProcurementReadiness | null;
+  lifecycle_timeline?: LifecycleEvent[];
+  next_action?: WorkflowNextAction | null;
+  outcomes?: MaintenanceOutcome[];
 }
 export interface WorkOrder {
   id: string; pump_id: string; case_id: string; title: string; description: string; priority: string; status: string;

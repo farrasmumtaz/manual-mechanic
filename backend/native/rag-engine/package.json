@@ -1,0 +1,24 @@
+{
+  "name": "@manualmechanic/rag-engine-native",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Minimal NAPI-RS PoC native addon for ManualMechanic",
+  "main": "index.js",
+  "types": "index.d.ts",
+  "napi": {
+    "binaryName": "rag-engine",
+    "packageName": "@manualmechanic/rag-engine-native",
+    "targets": [
+      "x86_64-pc-windows-msvc",
+      "x86_64-unknown-linux-gnu"
+    ]
+  },
+  "scripts": {
+    "build": "napi build --platform --release",
+    "build:debug": "napi build --platform",
+    "test:smoke": "node test-smoke.mjs"
+  },
+  "devDependencies": {
+    "@napi-rs/cli": "3.11.1"
+  }
+}

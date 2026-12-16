@@ -1,0 +1,33 @@
+{
+  "version": "1.0",
+  "created_at": "2026-12-16",
+  "baseline_commit": "96a2a3c",
+  "description": "20 observation scenarios for Phase I2-C Observation-Based Investigation Evaluation",
+  "scenarios": [
+    { "id": "OBS01", "category": "clear", "pump_id": "Pump-01", "symptoms": "pompa berisik dan tekanan sulit naik saat beban penuh", "expected_fault": "pump", "expect_hypotheses_min": 1, "expect_clarification": true },
+    { "id": "OBS02", "category": "clear", "pump_id": "Pump-01", "symptoms": "oli panas sekali dan kipas pendingin tidak berputar", "expected_fault": "cooler", "expect_hypotheses_min": 1, "expect_clarification": true },
+    { "id": "OBS03", "category": "clear", "pump_id": "Pump-01", "symptoms": "gerak aktuator tersendat dan respon lambat saat katup berpindah", "expected_fault": "valve", "expect_hypotheses_min": 1, "expect_clarification": true },
+    { "id": "OBS04", "category": "clear", "pump_id": "Pump-01", "symptoms": "terasa hentakan tekanan berdenyut pada saluran akumulator", "expected_fault": "accumulator", "expect_hypotheses_min": 1, "expect_clarification": true },
+    { "id": "OBS05", "category": "clear", "pump_id": "Pump-01", "symptoms": "kebocoran oli terlihat pada sambungan pompa utama dan siklus lambat", "expected_fault": "pump", "expect_hypotheses_min": 1, "expect_clarification": true },
+
+    { "id": "OBS06", "category": "ambiguous", "pump_id": "Pump-01", "symptoms": "mesin terasa aneh dan performanya agak turun pagi ini", "expected_fault": null, "expect_hypotheses_min": 0, "expect_clarification": true },
+    { "id": "OBS07", "category": "ambiguous", "pump_id": "Pump-01", "symptoms": "ada bunyi kurang enak dari sekitar tangki hidrolik", "expected_fault": null, "expect_hypotheses_min": 0, "expect_clarification": true },
+    { "id": "OBS08", "category": "ambiguous", "pump_id": "Pump-01", "symptoms": "ok", "expected_fault": null, "expect_hypotheses_min": 0, "expect_clarification": true },
+    { "id": "OBS09", "category": "ambiguous", "pump_id": "Pump-01", "symptoms": "indikator panel berkedip sebentar lalu normal lagi", "expected_fault": null, "expect_hypotheses_min": 0, "expect_clarification": true },
+    { "id": "OBS10", "category": "ambiguous", "pump_id": "Pump-01", "symptoms": "operator merasa tekanan agak berbeda dari kemarin", "expected_fault": null, "expect_hypotheses_min": 0, "expect_clarification": true },
+
+    { "id": "OBS11", "category": "conflicting", "pump_id": "Pump-01", "symptoms": "tidak ada oli panas, justru kebocoran pompa terdengar jelas", "expected_fault": "pump", "expect_hypotheses_min": 1, "expect_clarification": true },
+    { "id": "OBS12", "category": "conflicting", "pump_id": "Pump-01", "symptoms": "bukan katup lambat, tetapi pendingin kotor dan suhu oli naik", "expected_fault": "cooler", "expect_hypotheses_min": 1, "expect_clarification": true },
+    { "id": "OBS13", "category": "conflicting", "pump_id": "Pump-01", "symptoms": "tidak ada kebocoran, namun hentakan tekanan akumulator terasa keras", "expected_fault": "accumulator", "expect_hypotheses_min": 1, "expect_clarification": true },
+
+    { "id": "OBS14", "category": "out_of_scope", "pump_id": "Pump-01", "symptoms": "cat panel kontrol mengelupas dan stiker peringatan pudar", "expected_fault": null, "expect_hypotheses_min": 0, "expect_clarification": true },
+    { "id": "OBS15", "category": "out_of_scope", "pump_id": "Pump-01", "symptoms": "lampu penerangan ruangan pabrik mati di area line 2", "expected_fault": null, "expect_hypotheses_min": 0, "expect_clarification": true },
+    { "id": "OBS16", "category": "out_of_scope", "pump_id": "Pump-01", "symptoms": "jadwal inspeksi K3 bulanan perlu ditandatangani", "expected_fault": null, "expect_hypotheses_min": 0, "expect_clarification": true },
+
+    { "id": "OBS17", "category": "unknown_or_mismatched_component", "pump_id": "Pump-01", "symptoms": "suhu oli naik di sekitar unit", "component_id": "Pump-99:cooler", "expect_error": true },
+    { "id": "OBS18", "category": "unknown_or_mismatched_component", "pump_id": "Pump-01", "symptoms": "suhu oli naik di unit dengan komponen belum teridentifikasi", "component_status": "unverified", "expected_fault": "cooler", "expect_hypotheses_min": 1, "expect_clarification": true },
+
+    { "id": "OBS19", "category": "over_specificity_probe", "pump_id": "Pump-01", "symptoms": "kipas panel listrik ruangan berdebu sedikit", "expected_fault": null, "expect_hypotheses_min": 0, "expect_clarification": true },
+    { "id": "OBS20", "category": "over_specificity_probe", "pump_id": "Pump-01", "symptoms": "katup manual penguras tangki baru saja dibuka teknisi", "expected_fault": null, "expect_hypotheses_min": 0, "expect_clarification": true }
+  ]
+}

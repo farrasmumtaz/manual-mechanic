@@ -1,0 +1,55 @@
+{
+  "scenarios": [
+    {
+      "scenario": "actual",
+      "chunks": 54,
+      "parity_a_vs_b": true,
+      "parity_a_vs_c3": true,
+      "queries_compared": 30
+    },
+    {
+      "scenario": "synthetic_100",
+      "chunks": 100,
+      "parity_a_vs_b": true,
+      "parity_a_vs_c3": true,
+      "queries_compared": 30
+    },
+    {
+      "scenario": "synthetic_1000",
+      "chunks": 1000,
+      "parity_a_vs_b": true,
+      "parity_a_vs_c3": true,
+      "queries_compared": 30
+    },
+    {
+      "scenario": "synthetic_5000",
+      "chunks": 5000,
+      "parity_a_vs_b": true,
+      "parity_a_vs_c3": true,
+      "queries_compared": 30
+    },
+    {
+      "scenario": "synthetic_10000",
+      "chunks": 10000,
+      "parity_a_vs_b": true,
+      "parity_a_vs_c3": true,
+      "queries_compared": 30
+    },
+    {
+      "scenario": "synthetic_50000",
+      "chunks": 50000,
+      "parity_a_vs_b": true,
+      "parity_a_vs_c3": true,
+      "queries_compared": 30
+    },
+    {
+      "scenario": "synthetic_100000",
+      "chunks": 100000,
+      "parity_a_vs_b": true,
+      "parity_a_vs_c3": true,
+      "queries_compared": 30
+    }
+  ],
+  "i2_parity_a_vs_b": true,
+  "i2_parity_a_vs_c3": true
+}

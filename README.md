@@ -61,6 +61,7 @@ Lihat contoh lengkap pada [backend/.env.example](backend/.env.example).
 | `TELEGRAM_BOT_TOKEN`, `TELEGRAM_CHAT_ID` | Opsional | Tujuan demo Telegram (tanpa ini notifikasi dicatat dalam mode simulasi) |
 | `TELEGRAM_DEMO_LABEL` | Opsional | Label tujuan channel demo pada riwayat pengiriman |
 | `DATA_STALE_SECONDS` | Opsional | Batas umur data sensor sebelum ditandai kedaluwarsa (default `600` dtk) |
+| `RAG_ENGINE` | Opsional | Engine RAG: default `typescript-c3` (rollback: `typescript`; eksperimental: `rust`) |
 | `PROCUREMENT_TAX_RATE_BPS` | Opsional | Tarif pajak default dalam basis points (default `0`, mis. `1100` = 11%) |
 | `SEED_DEMO_DATA` | Opsional | Set `true` saat inisialisasi pertama agar unit, komponen, kompatibilitas, dan 3 supplier demo ter-seed secara idempoten |
 

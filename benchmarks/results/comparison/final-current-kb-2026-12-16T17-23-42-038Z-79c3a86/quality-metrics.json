@@ -1,0 +1,56 @@
+{
+  "schema_version": "1.0",
+  "evaluated_at": "2026-12-16T17:37:16.855Z",
+  "i2_parity_a_vs_b": true,
+  "i2_parity_a_vs_c3": true,
+  "engines": {
+    "typescript": {
+      "engine": "typescript",
+      "chunks": 54,
+      "recall_at_3": 0.9677,
+      "precision_at_3": 0.3441,
+      "mrr": 0.9677,
+      "applicability_compliance": 1,
+      "no_relevant_abstention": 0.4,
+      "citation_validity": 1,
+      "denominators": {
+        "relevant": 31,
+        "applicability": 4,
+        "no_relevant": 5,
+        "citation": 21
+      }
+    },
+    "rust": {
+      "engine": "rust",
+      "chunks": 54,
+      "recall_at_3": 0.9677,
+      "precision_at_3": 0.3441,
+      "mrr": 0.9677,
+      "applicability_compliance": 1,
+      "no_relevant_abstention": 0.4,
+      "citation_validity": 1,
+      "denominators": {
+        "relevant": 31,
+        "applicability": 4,
+        "no_relevant": 5,
+        "citation": 21
+      }
+    },
+    "typescript-c3": {
+      "engine": "typescript-c3",
+      "chunks": 54,
+      "recall_at_3": 0.9677,
+      "precision_at_3": 0.3441,
+      "mrr": 0.9677,
+      "applicability_compliance": 1,
+      "no_relevant_abstention": 0.4,
+      "citation_validity": 1,
+      "denominators": {
+        "relevant": 31,
+        "applicability": 4,
+        "no_relevant": 5,
+        "citation": 21
+      }
+    }
+  }
+}
