@@ -8,6 +8,7 @@ Isinya hal-hal yang terlihat salah di layar, tetapi penyebabnya ada di backend. 
 
 | No | Masalah | Prioritas |
 |---|---|---|
+| 11 | Lima tes `phase-i1` gagal setelah `main` digabung ke `yafi` | Tinggi, menahan merge ke `main` |
 | 1 | Bukti LOTO hanya tersimpan di browser teknisi | Tinggi, menyangkut keselamatan |
 | 2 | Mesin kritis tidak dibuatkan masalah saat pemantauan otomatis mati | Tinggi |
 | 3 | Notifikasi selalu ditujukan ke "Dewi Anggraini" | Tinggi |
@@ -106,3 +107,13 @@ Analisis bisa berjalan belasan detik dan frontend tidak tahu sedang sampai mana.
 **Sementara ini.** Frontend tidak lagi menyediakan tombol dengan kalimat itu.
 
 **Yang dibutuhkan.** Jawab dengan peringkat dari status yang sudah ada, tanpa memanggil `diagnose`.
+
+## 11. Lima tes `phase-i1-functional-integration.spec.ts` gagal setelah `main` digabung ke `yafi`
+
+**Yang terjadi.** Tes 1, 2, 3, 4, dan 7 memakai pembacaan sensor dengan `ts: 100` (tahun 1970). Commit `7a6b1f7` di `yafi` menunda diagnosis bila data lebih tua dari `DATA_STALE_SECONDS` (10 menit), jadi statusnya `gagal`. Tes lain di backend lolos (294 dari 299).
+
+**Yang dibutuhkan.** Dua perubahan di data tiruan tes itu:
+- Ganti `ts: 100` dengan waktu sekarang, misalnya `ts: Date.now() / 1000`.
+- Tambahkan `sensors: {}` di `sim.profiles`, karena `check_sensor_validity` sekarang juga membaca batas fisik sensor dari sana.
+
+Dua perubahan ini belum dicoba.
