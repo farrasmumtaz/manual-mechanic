@@ -102,7 +102,7 @@ export function CaseDetail({ id, role, labels, flash, onChanged, overview, updat
       <div className="card">
         <div className="card-h">
           <div className="row wrap"><h3><span className="plate">{c.id}</span></h3><span className="sub">{c.pump_id ? <span className="plate">{c.pump_id}</span> : 'Tanpa unit'} · <span className="mono">{fmtTime(c.created_at)}</span> · {caseAge(c.created_at)}</span></div>
-          <div className="row wrap"><CaseBadge status={c.status} /><RiskBadge risk={c.risk} />{c.mode === 'llm' && <span className="sub mono">mode LLM</span>}</div>
+          <div className="row wrap"><CaseBadge status={c.status} /><RiskBadge risk={c.risk} />{c.investigation_mode === 'observation_based' ? <span className="plate">Mode Observasi</span> : <span className="sub mono">Mode Sensor</span>}{c.ml_execution_status && c.ml_execution_status !== 'executed' && <span className="sub mono">ML: {c.ml_execution_status}</span>}{c.mode === 'llm' && <span className="sub mono">mode LLM</span>}</div>
         </div>
         <div className="card-b grid">
           <div className="journey"><div className="journey-head"><b>Posisi kasus</b><span className="sub">{caseJourney(c.status).note}</span></div><Route journey={caseJourney(c.status)} color={c.fault ? COMPONENT_LINE[c.fault] : undefined} label={`Kasus ${c.id}`} /></div>
@@ -181,6 +181,20 @@ export function CaseDetail({ id, role, labels, flash, onChanged, overview, updat
           )}
           {decision === 'reject' && <div ref={decisionRef} tabIndex={-1} className="case-confirm" role="region" aria-label="Alasan penolakan"><label className="field">Alasan penolakan {highRisk ? '(wajib)' : '(opsional)'}<textarea className="textarea" value={note} maxLength={2000} onChange={(e) => setNote(e.target.value)} /></label>{actionError && <p className="form-error" role="alert">{actionError}</p>}<div className="row wrap"><button className="btn danger" disabled={busy || (highRisk && !note.trim())} onClick={() => act(() => api.reject(c.id, note), 'Rekomendasi ditolak')}>{busy ? 'Memproses…' : 'Konfirmasi penolakan'}</button><button className="btn" disabled={busy} onClick={() => { setActionError(''); setDecision(null); setNote(''); }}>Batal</button></div></div>}
           {c.status !== 'menunggu_persetujuan' && hypotheses}
+          {!probs.length && c.preliminary_hypotheses && c.preliminary_hypotheses.length > 0 && (
+            <section className="callout" aria-label="Hipotesis awal kualitatif">
+              <b>Hipotesis awal kualitatif (belum terkonfirmasi)</b>
+              <ul>
+                {c.preliminary_hypotheses.map((h, idx) => (
+                  <li key={idx}>
+                    <b>{h.label}</b> <span className="plate">{h.status}</span>{' '}
+                    <span className="sub">(heuristik · {h.evidence_ids.join(', ')})</span>: {h.rationale}
+                  </li>
+                ))}
+              </ul>
+              <p className="sub">Mode berbasis observasi tidak menjalankan ML dan tidak menghasilkan confidence numerik.</p>
+            </section>
+          )}
           {c.evidence_summary && (
             <section className="callout" aria-label="Penilaian bukti terstruktur">
               <div className="row wrap" style={{ justifyContent: 'space-between' }}>
@@ -291,13 +305,57 @@ export default function Cases({ role, labels, flash, selected, onSelect, onClear
   const load = useCallback((signal: AbortSignal) => api.casesPage(new URLSearchParams({ page: String(page), pageSize: String(pageSize), q: search, status }), signal), [page, pageSize, search, status]);
   const result = usePolling(load, 30000, true, ['cases', page, pageSize, search, status]);
   const list = result.data?.items ?? [];
+  const [obsOpen, setObsOpen] = useState(false);
+  const [obsPump, setObsPump] = useState('Pump-01');
+  const [obsSymptoms, setObsSymptoms] = useState('');
+  const [obsSeverity, setObsSeverity] = useState<'rendah' | 'sedang' | 'tinggi'>('sedang');
+  const [obsBusy, setObsBusy] = useState(false);
+  useEffect(() => {
+    if (overview?.pumps?.length && !overview.pumps.some((p) => p.id === obsPump)) setObsPump(overview.pumps[0].id);
+  }, [overview?.pumps, obsPump]);
+  const submitObservation = async () => {
+    if (obsSymptoms.trim().length < 3) return;
+    setObsBusy(true);
+    try {
+      const created = await api.diagnose(obsPump, obsSymptoms.trim(), false, {
+        investigation_mode: 'observation_based',
+        observation: { symptoms: obsSymptoms.trim(), severity: obsSeverity },
+      });
+      setObsSymptoms('');
+      setObsOpen(false);
+      flash(`Investigasi observasi ${created.id} dibuat.`);
+      await result.refresh();
+      onChanged();
+      if (created.id) onSelect(created.id);
+    } catch (e: unknown) {
+      flash(errorMessage(e));
+    } finally {
+      setObsBusy(false);
+    }
+  };
   useEffect(() => {
     if (selected && window.matchMedia?.('(max-width: 1000px)').matches) window.scrollTo({ top: 0 });
   }, [selected]);
 
   return (
     <div className={`page cases-page${selected ? ' case-selected' : ''}`}>
-      <div className="page-head"><div><h1>Kasus</h1><p>Setiap analisis agent tersimpan sebagai kasus lengkap dengan jejak langkahnya.</p></div></div>
+      <div className="page-head">
+        <div><h1>Kasus</h1><p>Setiap analisis agent tersimpan sebagai kasus lengkap dengan jejak langkahnya.</p></div>
+        <button type="button" className="btn sm no-print" onClick={() => setObsOpen((v) => !v)}>{obsOpen ? 'Tutup Form Observasi' : 'Lapor Gangguan (Tanpa Sensor)'}</button>
+      </div>
+      {obsOpen && (
+        <section className="callout no-print" aria-label="Laporan gangguan tanpa sensor">
+          <b>Investigasi berbasis observasi operator/teknisi</b>
+          <div className="row wrap" style={{ marginTop: 8, gap: 12 }}>
+            <label className="field">Unit<select className="sel" value={obsPump} onChange={(e) => setObsPump(e.target.value)}>{(overview?.pumps ?? [{ id: 'Pump-01', name: 'Pump-01' }]).map((p) => <option key={p.id} value={p.id}>{p.id} · {p.name}</option>)}</select></label>
+            <label className="field">Keparahan dilaporkan<select className="sel" value={obsSeverity} onChange={(e) => setObsSeverity(e.target.value as any)}><option value="rendah">Rendah</option><option value="sedang">Sedang</option><option value="tinggi">Tinggi</option></select></label>
+          </div>
+          <label className="field" style={{ marginTop: 8 }}>Gejala / observasi lapangan<textarea className="textarea" placeholder="Contoh: terdengar suara kavitasi pada pompa utama dan oli tampak berbusa" value={obsSymptoms} onChange={(e) => setObsSymptoms(e.target.value)} /></label>
+          <div className="row wrap" style={{ marginTop: 8 }}>
+            <button type="button" className="btn primary" disabled={obsBusy || obsSymptoms.trim().length < 3} onClick={() => void submitObservation()}>{obsBusy ? 'Mengirim…' : 'Buat Investigasi Observasi'}</button>
+          </div>
+        </section>
+      )}
       <div aria-label="Kesegaran daftar kasus"><span className="sub">Daftar kasus</span><RequestState {...result} retry={result.refresh} /></div>
       {selected && <button type="button" className="btn mobile-case-back" onClick={onClear}>← Kembali ke daftar kasus</button>}
       <div className="case-list-controls">

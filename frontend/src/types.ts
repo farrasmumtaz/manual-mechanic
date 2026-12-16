@@ -47,11 +47,24 @@ export interface EvidenceSummary {
   gaps: { code: string; severity: 'info' | 'warning' | 'blocking'; affected_decision: string; message: string }[];
   conflicts: { code: string; severity: 'warning' | 'significant'; heuristic: boolean; evidence_ids: string[]; message: string }[];
 }
+export interface PreliminaryHypothesis {
+  fault: string;
+  label: string;
+  status: 'unconfirmed';
+  heuristic: true;
+  evidence_ids: string[];
+  rationale: string;
+  limitation: string;
+}
 export interface Case {
   id: string; pump_id: string | null; status: string; fault: string | null; confidence: number | null; risk: string | null;
   summary: string | null; created_at: number; mode: string;
   trace?: TraceItem[]; question?: string | null; plan?: { fault: string; confidence: number; risk: string; citation: string; advice?: string } | null; probs?: Record<string, number> | null;
   evidence_summary?: EvidenceSummary | null;
+  investigation_mode?: 'sensor_based' | 'observation_based';
+  sensor_availability?: 'available' | 'invalid' | 'unavailable' | 'unknown' | null;
+  ml_execution_status?: 'executed' | 'skipped_observation_mode' | 'failed_service_unavailable' | 'not_run' | null;
+  preliminary_hypotheses?: PreliminaryHypothesis[] | null;
 }
 export interface ProcurementReadiness {
   status: 'ready_for_draft_po' | 'stock_sufficient' | 'blocked';

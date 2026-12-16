@@ -1,5 +1,5 @@
 import { FAULT_LABEL, now } from '../domain';
-import type { EvidenceSummary } from './evidence.analyzer';
+import type { EvidenceSummary, InvestigationMode, MlExecutionStatus, PreliminaryHypothesis, SensorAvailability } from './evidence.analyzer';
 
 export const CASE_REPORT_SCHEMA_VERSION = '1.0' as const;
 
@@ -40,6 +40,10 @@ export interface CaseReportInput {
     state?: Record<string, any> | null;
     plan?: { fault?: string; confidence?: number; risk?: string; citation?: string; advice?: string } | null;
     evidence_summary?: EvidenceSummary | null;
+    investigation_mode?: InvestigationMode;
+    sensor_availability?: SensorAvailability | null;
+    ml_execution_status?: MlExecutionStatus | null;
+    preliminary_hypotheses?: PreliminaryHypothesis[] | null;
   };
   pump?: { id: string; name?: string | null; is_demo?: boolean | null } | null;
   component?: {
@@ -69,6 +73,9 @@ export interface CaseReport {
   schema_version: typeof CASE_REPORT_SCHEMA_VERSION;
   generated_at: number;
   environment: 'simulation' | 'production';
+  investigation_mode: InvestigationMode;
+  sensor_availability: SensorAvailability;
+  ml_execution_status: MlExecutionStatus;
   case_id: string;
   status: string;
   status_label: string;
@@ -98,6 +105,7 @@ export interface CaseReport {
     diagnosis_status: string;
     calibration_notice: string;
   };
+  preliminary_hypotheses: PreliminaryHypothesis[];
   evidence: {
     legacy_without_evidence_summary: boolean;
     available: string[];
@@ -141,13 +149,17 @@ export function buildCaseReport(input: CaseReportInput): CaseReport {
   const { kase, pump, component } = input;
   const state = kase.state ?? {};
   const ev = kase.evidence_summary ?? state.evidence_summary ?? null;
+  const investigationMode: InvestigationMode = kase.investigation_mode ?? state.investigation_mode ?? ev?.investigation_mode ?? 'sensor_based';
+  const sensorAvailability: SensorAvailability = kase.sensor_availability ?? state.sensor_availability ?? ev?.sensor_availability ?? 'unknown';
+  const mlExecutionStatus: MlExecutionStatus = kase.ml_execution_status ?? state.ml_execution_status ?? ev?.ml_execution_status ?? 'not_run';
+  const preliminaryHypotheses: PreliminaryHypothesis[] = kase.preliminary_hypotheses ?? state.preliminary_hypotheses ?? [];
   const generatedAt = input.generatedAt ?? now();
   const isDemo = Boolean(pump?.is_demo) || Boolean(input.isSimulation);
   const environment: 'simulation' | 'production' = isDemo ? 'simulation' : 'production';
 
   const fault = kase.fault ?? kase.plan?.fault ?? state.plan?.fault ?? null;
   const faultLabel = fault ? (FAULT_LABEL[fault] ?? fault) : 'Belum tersedia';
-  const confidence = ev?.ml_confidence ?? (kase.confidence != null ? Number(kase.confidence) : null);
+  const confidence = investigationMode === 'observation_based' ? null : (ev?.ml_confidence ?? (kase.confidence != null ? Number(kase.confidence) : null));
   const mlItem = ev?.items.find((i) => i.id === 'EV-ML');
   const isAnomaly = mlItem ? mlItem.summary.includes('anomali=ya') : null;
   const diagnosisStatus = ev?.diagnosis_status ?? 'tidak_tersedia';
@@ -205,6 +217,8 @@ export function buildCaseReport(input: CaseReportInput): CaseReport {
     `**Case ID:** ${kase.id}  `,
     `**Asset:** ${assetLabel}  `,
     `**Status:** ${statusLabel}  `,
+    `**Mode Investigasi:** ${investigationMode === 'observation_based' ? 'Berbasis Observasi' : 'Berbasis Sensor'}  `,
+    `**Sensor / ML:** ${sensorAvailability} / ${mlExecutionStatus}  `,
     `**Lingkungan:** ${envLabel}  `,
     `**Schema / Dibuat:** v${CASE_REPORT_SCHEMA_VERSION} · ${formatIso(generatedAt)}`,
     '',
@@ -214,10 +228,21 @@ export function buildCaseReport(input: CaseReportInput): CaseReport {
     '',
     '### 2. Hasil Machine Learning',
     '',
-    `- Anomali: ${isAnomaly === null ? 'Tidak tersedia' : isAnomaly ? 'Terdeteksi' : 'Tidak terdeteksi'}.`,
-    `- Indikasi klasifikasi: ${faultLabel}.`,
-    `- Confidence model: ${confidence !== null ? `${(confidence * 100).toFixed(0)}%` : 'Tidak tersedia'}.`,
-    `- Status diagnosis: ${diagnosisStatus}.`,
+    ...(investigationMode === 'observation_based'
+      ? [
+          '- Status ML: Tidak dijalankan (mode investigasi berbasis observasi).',
+          '- Confidence model: Tidak tersedia (mode observasi tidak menghasilkan confidence numerik).',
+          `- Status diagnosis: ${diagnosisStatus}.`,
+          ...(preliminaryHypotheses.length
+            ? ['', 'Hipotesis awal kualitatif (unconfirmed, heuristik):', ...preliminaryHypotheses.map((h) => `- ${h.label}: ${h.rationale}`)]
+            : []),
+        ]
+      : [
+          `- Anomali: ${isAnomaly === null ? 'Tidak tersedia' : isAnomaly ? 'Terdeteksi' : 'Tidak terdeteksi'}.`,
+          `- Indikasi klasifikasi: ${faultLabel}.`,
+          `- Confidence model: ${confidence !== null ? `${(confidence * 100).toFixed(0)}%` : 'Tidak tersedia'}.`,
+          `- Status diagnosis: ${diagnosisStatus}.`,
+        ]),
     '',
     'Confidence model tidak merepresentasikan kepastian diagnosis pada peralatan industri nyata.',
     '',
@@ -272,6 +297,9 @@ export function buildCaseReport(input: CaseReportInput): CaseReport {
     schema_version: CASE_REPORT_SCHEMA_VERSION,
     generated_at: generatedAt,
     environment,
+    investigation_mode: investigationMode,
+    sensor_availability: sensorAvailability,
+    ml_execution_status: mlExecutionStatus,
     case_id: kase.id,
     status: kase.status,
     status_label: statusLabel,
@@ -303,6 +331,7 @@ export function buildCaseReport(input: CaseReportInput): CaseReport {
       diagnosis_status: diagnosisStatus,
       calibration_notice: 'Confidence model tidak merepresentasikan kepastian diagnosis pada peralatan industri nyata.',
     },
+    preliminary_hypotheses: preliminaryHypotheses,
     evidence: {
       legacy_without_evidence_summary: !ev,
       available,

@@ -1,10 +1,18 @@
-import { Transform } from 'class-transformer';
-import { IsBoolean, IsIn, IsNumber, IsOptional, IsString, Length, Max, MaxLength, Min } from 'class-validator';
+import { Transform, Type } from 'class-transformer';
+import { IsBoolean, IsIn, IsNumber, IsOptional, IsString, Length, Max, MaxLength, Min, ValidateNested } from 'class-validator';
 const trim = ({ value }: { value: unknown }): unknown => typeof value === 'string' ? value.trim() : value;
 export class PumpRequestDto { @Transform(trim) @IsString() @Length(1, 80) pump_id!: string; }
+export class ObservationIntakeDto {
+  @Transform(trim) @IsString() @Length(3, 4000) symptoms!: string;
+  @IsOptional() @Transform(trim) @IsString() @Length(1, 120) component_id?: string;
+  @IsOptional() @IsIn(['rendah', 'sedang', 'tinggi']) severity?: 'rendah' | 'sedang' | 'tinggi';
+  @IsOptional() @Transform(trim) @IsString() @MaxLength(500) operating_condition?: string;
+}
 export class DiagnoseDto extends PumpRequestDto {
-  @IsString() @MaxLength(4000) complaint = '';
-  @IsBoolean() use_llm = false;
+  @IsOptional() @Transform(trim) @IsString() @MaxLength(4000) complaint = '';
+  @IsOptional() @IsBoolean() use_llm = false;
+  @IsOptional() @IsIn(['auto', 'sensor_based', 'observation_based']) investigation_mode?: 'auto' | 'sensor_based' | 'observation_based';
+  @IsOptional() @ValidateNested() @Type(() => ObservationIntakeDto) observation?: ObservationIntakeDto;
 }
 export class AnswerDto { @Transform(trim) @IsString() @Length(1, 4000) text!: string; }
 export class RejectDto { @Transform(trim) @IsString() @MaxLength(2000) note = ''; }

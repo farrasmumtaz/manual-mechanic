@@ -104,7 +104,15 @@ export const api = {
   caseReport: (id: string, signal?: AbortSignal) => req<CaseReport>(`/cases/${encodeURIComponent(id)}/report`, { signal }),
   workOrdersPage: (query: URLSearchParams, signal?: AbortSignal) => req<WorkOrdersPage>(`/records/work-orders?${query}`, { signal }),
   getCase: (id: string, signal?: AbortSignal) => req<Case>(`/cases/${encodeURIComponent(id)}`, { signal }),
-  diagnose: (pump_id: string, complaint: string, use_llm: boolean) => post<Case>('/diagnose', { pump_id, complaint, use_llm }),
+  diagnose: (
+    pump_id: string,
+    complaint: string,
+    use_llm: boolean,
+    opts?: {
+      investigation_mode?: 'auto' | 'sensor_based' | 'observation_based';
+      observation?: { symptoms: string; component_id?: string; severity?: 'rendah' | 'sedang' | 'tinggi'; operating_condition?: string };
+    },
+  ) => post<Case>('/diagnose', { pump_id, complaint, use_llm, ...opts }),
   chat: (message: string, case_id: string | null, use_llm: boolean, history: { from: string; text: string }[] = [], image?: ChatImage) => post<{ reply: string; case: Case | null; llm_error?: string; action_summary?: ActionSummary | null; action_summary_error?: string }>('/chat', { message, case_id, use_llm, history, image }),
   answer: (id: string, text: string) => post<Case>(`/cases/${encodeURIComponent(id)}/answer`, { text }),
   approve: (id: string) => post<Case>(`/cases/${encodeURIComponent(id)}/approve`),

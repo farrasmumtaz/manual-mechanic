@@ -106,7 +106,10 @@ export class ApiController {
   @Post('diagnose')
   @RatePolicy('ai')
   async diagnose(@Body() b: DiagnoseDto) {
-    return this.fail(await this.agent.diagnose(b.pump_id, b.complaint, 'manual', b.use_llm));
+    return this.fail(await this.agent.diagnose(b.pump_id, b.complaint, 'manual', b.use_llm, {
+      investigationMode: b.investigation_mode,
+      observation: b.observation,
+    }));
   }
 
   @Post('chat')

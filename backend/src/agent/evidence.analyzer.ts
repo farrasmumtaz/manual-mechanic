@@ -3,6 +3,24 @@ import { FAULT_LABEL, KEYWORDS, NEGATORS, now } from '../domain';
 
 export const EVIDENCE_SCHEMA_VERSION = '1.0' as const;
 
+export type InvestigationMode = 'sensor_based' | 'observation_based';
+export type SensorAvailability = 'available' | 'invalid' | 'unavailable' | 'unknown';
+export type MlExecutionStatus =
+  | 'executed'
+  | 'skipped_observation_mode'
+  | 'failed_service_unavailable'
+  | 'not_run';
+
+export interface PreliminaryHypothesis {
+  fault: string;
+  label: string;
+  status: 'unconfirmed';
+  heuristic: true;
+  evidence_ids: string[];
+  rationale: string;
+  limitation: string;
+}
+
 export type EvidenceKind =
   | 'sensor'
   | 'ml'
@@ -28,6 +46,8 @@ export interface EvidenceItem {
 export interface EvidenceGap {
   code:
     | 'SENSOR_INVALID'
+    | 'SENSOR_UNAVAILABLE'
+    | 'ML_NOT_EXECUTED'
     | 'COMPONENT_IDENTITY_UNVERIFIED'
     | 'NO_SPECIFIC_MANUAL_APPLICABLE'
     | 'TECHNICAL_VERIFICATION_MISSING'
@@ -48,6 +68,9 @@ export interface EvidenceConflict {
 export interface EvidenceSummary {
   schema_version: typeof EVIDENCE_SCHEMA_VERSION;
   assessed_at: number;
+  investigation_mode: InvestigationMode;
+  sensor_availability: SensorAvailability;
+  ml_execution_status: MlExecutionStatus;
   diagnosis_status:
     | 'blocked_sensor'
     | 'normal'
@@ -64,6 +87,9 @@ export interface EvidenceSummary {
 
 export interface EvidenceAnalysisInput {
   pumpId: string;
+  investigationMode?: InvestigationMode;
+  sensorAvailability?: SensorAvailability;
+  mlExecutionStatus?: MlExecutionStatus;
   sensorValid: boolean;
   suspectSensors?: string[];
   sensorWindow?: number;
@@ -158,24 +184,51 @@ export function analyzeEvidence(input: EvidenceAnalysisInput): EvidenceSummary {
   const gaps: EvidenceGap[] = [];
   const conflicts: EvidenceConflict[] = [];
 
+  const investigationMode: InvestigationMode = input.investigationMode ?? 'sensor_based';
+  const sensorAvailability: SensorAvailability =
+    input.sensorAvailability ?? (input.sensorValid ? 'available' : 'invalid');
+  const mlExecutionStatus: MlExecutionStatus =
+    input.mlExecutionStatus ??
+    (input.ml ? 'executed' : investigationMode === 'observation_based' ? 'skipped_observation_mode' : 'not_run');
+
   const suspect = input.suspectSensors ?? [];
+  const sensorItemStatus: EvidenceStatus =
+    sensorAvailability === 'invalid'
+      ? 'invalid'
+      : sensorAvailability === 'available'
+        ? 'available'
+        : 'missing';
   items.push({
     id: 'EV-SENSOR',
     kind: 'sensor',
     source: `Sensor ${input.pumpId}`,
-    status: input.sensorValid ? 'available' : 'invalid',
-    summary: input.sensorValid
-      ? `Pembacaan sensor valid (${input.sensorWindow ?? CONFIG.WINDOW} sampel).`
-      : `Sensor mencurigakan (nilai nol/hilang): ${suspect.join(', ') || 'tidak diketahui'}.`,
+    status: sensorItemStatus,
+    summary:
+      sensorAvailability === 'invalid'
+        ? `Sensor mencurigakan (nilai nol/hilang): ${suspect.join(', ') || 'tidak diketahui'}.`
+        : sensorAvailability === 'available'
+          ? investigationMode === 'observation_based'
+            ? 'Data sensor tersedia, namun pengguna memilih mode investigasi berbasis observasi.'
+            : `Pembacaan sensor valid (${input.sensorWindow ?? CONFIG.WINDOW} sampel).`
+          : sensorAvailability === 'unavailable'
+            ? 'Data sensor belum tersedia untuk unit ini; investigasi menggunakan jalur observasi.'
+            : 'Status konfigurasi atau ketersediaan sensor belum diketahui (unknown).',
     reference: input.pumpId,
   });
 
-  if (!input.sensorValid) {
+  if (sensorAvailability === 'invalid') {
     gaps.push({
       code: 'SENSOR_INVALID',
       severity: 'blocking',
       affected_decision: 'diagnosis',
       message: `Sensor ${suspect.join(', ') || 'terkait'} tidak valid; diagnosis gangguan mekanis ditunda.`,
+    });
+  } else if (sensorAvailability === 'unavailable') {
+    gaps.push({
+      code: 'SENSOR_UNAVAILABLE',
+      severity: 'warning',
+      affected_decision: 'diagnosis',
+      message: 'Data sensor belum tersedia; analisis dilanjutkan secara kualitatif melalui observasi operator.',
     });
   }
 
@@ -188,9 +241,23 @@ export function analyzeEvidence(input: EvidenceAnalysisInput): EvidenceSummary {
     status: input.ml ? 'available' : 'missing',
     summary: input.ml
       ? `Prediksi ${FAULT_LABEL[mlLabel] ?? mlLabel} (${(input.ml.confidence * 100).toFixed(0)}%), anomali=${input.ml.is_anomaly ? 'ya' : 'tidak'}.`
-      : 'Output ML tidak tersedia.',
+      : mlExecutionStatus === 'failed_service_unavailable'
+        ? 'Layanan ML (FastAPI) tidak tersedia saat sensor valid.'
+        : 'Model ML tidak dijalankan pada mode investigasi berbasis observasi.',
     reference: input.ml ? mlLabel : null,
   });
+
+  if (!input.ml) {
+    gaps.push({
+      code: 'ML_NOT_EXECUTED',
+      severity: 'info',
+      affected_decision: 'diagnosis',
+      message:
+        mlExecutionStatus === 'failed_service_unavailable'
+          ? 'Layanan ML offline sehingga klasifikasi otomatis tidak tersedia.'
+          : 'ML tidak dijalankan pada mode berbasis observasi; tidak ada confidence numerik yang dihasilkan.',
+    });
+  }
 
   const comp = input.component;
   const compVerified = !!comp && comp.identity_status === 'verified';
@@ -297,8 +364,12 @@ export function analyzeEvidence(input: EvidenceAnalysisInput): EvidenceSummary {
 
   const hasSignificantConflict = conflicts.some((c) => c.severity === 'significant');
   let diagnosisStatus: EvidenceSummary['diagnosis_status'] = 'ready';
-  if (!input.sensorValid) {
+  if (sensorAvailability === 'invalid' || (!input.sensorValid && investigationMode === 'sensor_based')) {
     diagnosisStatus = 'blocked_sensor';
+  } else if (investigationMode === 'observation_based') {
+    diagnosisStatus = input.clarified ? 'needs_human_review' : 'needs_clarification';
+  } else if (mlExecutionStatus === 'failed_service_unavailable') {
+    diagnosisStatus = 'needs_human_review';
   } else if (hasSignificantConflict) {
     diagnosisStatus = input.clarified ? 'needs_human_review' : 'needs_clarification';
   } else if (input.ml && input.ml.label === 'normal' && !input.ml.is_anomaly) {
@@ -311,11 +382,14 @@ export function analyzeEvidence(input: EvidenceAnalysisInput): EvidenceSummary {
         : 'needs_human_review';
   }
 
-  const needsClarification = hasSignificantConflict && !input.clarified || diagnosisStatus === 'needs_clarification';
+  const needsClarification = (hasSignificantConflict && !input.clarified) || diagnosisStatus === 'needs_clarification';
 
   return {
     schema_version: EVIDENCE_SCHEMA_VERSION,
     assessed_at: input.assessedAt ?? now(),
+    investigation_mode: investigationMode,
+    sensor_availability: sensorAvailability,
+    ml_execution_status: mlExecutionStatus,
     diagnosis_status: diagnosisStatus,
     needs_clarification: needsClarification,
     has_significant_conflict: hasSignificantConflict,
