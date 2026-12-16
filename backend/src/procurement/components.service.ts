@@ -329,12 +329,15 @@ export class ComponentsService {
       }
     }
 
-    const demoVerification = await this.db.client.technicalVerification.findFirst({
+    const latestVerification = await this.db.client.technicalVerification.findFirst({
       where: { component_id: component.id, demo_session_id: demoSessionId },
       orderBy: { created_at: 'desc' },
     });
 
+    const demoVerification = latestVerification && await this.verificationApplies(latestVerification, component, demoSessionId) ? latestVerification : null;
+
     const compMl = component.ml_target ? pumpStatus?.components?.[component.ml_target] : null;
+    const modelCritical = dataQuality === 'fresh' && !!compMl && compMl.severity >= 1 && compMl.confidence >= 0.6;
     const faultType = compMl
       ? compMl.severity > 0 ? FAULT_LABEL[component.ml_target!] ?? component.component_key : 'Tidak ada indikasi gangguan'
       : 'Belum ada diagnosis ML untuk instance ini';
@@ -350,7 +353,11 @@ export class ComponentsService {
     if (demoVerification) {
       technicianConfirmation = demoVerification.status as any;
       statusSource = 'technician';
-      if (demoVerification.status === 'rejected_false_alarm') {
+      if (demoVerification.status === 'rejected_false_alarm' && modelCritical) {
+        displayState = 'kuning';
+        severityLabel = 'Perlu pemeriksaan ulang';
+        statusText = 'Teknisi menyatakan normal, tetapi model masih menunjukkan indikasi kritis pada data terbaru.';
+      } else if (demoVerification.status === 'rejected_false_alarm') {
         displayState = 'hijau';
         severityLabel = 'Normal (terverifikasi teknisi)';
         statusText = 'Dinyatakan normal setelah pemeriksaan teknisi';
@@ -358,6 +365,10 @@ export class ComponentsService {
         displayState = 'merah';
         severityLabel = 'Kritis (dikonfirmasi teknisi)';
         statusText = 'Kondisi kritis terkonfirmasi teknisi';
+      } else if (modelCritical) {
+        displayState = 'merah';
+        severityLabel = 'Kritis (aturan ambang model; pemeriksaan teknisi masih berjalan)';
+        statusText = 'Model menunjukkan indikasi kritis pada data terbaru; tindak lanjut teknisi belum selesai.';
       } else {
         displayState = 'kuning';
         severityLabel = 'Perlu tindak lanjut (terverifikasi teknisi)';
@@ -376,7 +387,7 @@ export class ComponentsService {
           : 'Belum ada data sensor untuk komponen ini.';
     } else if (compMl) {
       // Explicit rule: model never marks "merah" unless explicit critical rule (severity >= 1 && confidence >= 0.6)
-      if (compMl.severity >= 1 && compMl.confidence >= 0.6) {
+      if (modelCritical) {
         displayState = 'merah';
         statusSource = 'rule';
         severityLabel = 'Kritis (aturan ambang model — belum dikonfirmasi teknisi)';
@@ -433,9 +444,21 @@ export class ComponentsService {
       technician_confirmation: technicianConfirmation,
       data_quality: dataQuality,
       data_age_sec: dataAgeSec,
-      last_checked_at: demoVerification?.created_at?.toISOString() ?? component.last_inspected_at?.toISOString()
+      last_checked_at: latestVerification?.created_at?.toISOString() ?? component.last_inspected_at?.toISOString()
         ?? (component.ml_target ? lastCheckedAt : null),
     };
+  }
+
+  /** Verifikasi berhenti menentukan status bila pekerjaannya sudah selesai, atau bila "alarm palsu"-nya sudah terlalu lama. */
+  private async verificationApplies(verification: { status: string; created_at: Date }, component: { id: string; pump_id: string; component_key: string; ml_target: string | null }, demoSessionId: string | null) {
+    if (verification.status === 'rejected_false_alarm') {
+      return Date.now() - verification.created_at.getTime() <= CONFIG.VERIFICATION_VALID_HOURS * 3600_000;
+    }
+    const repaired = await this.db.client.caseHistory.findFirst({
+      where: { OR: [{ component_id: component.id }, { component_id: null, pump_id: component.pump_id, fault: component.ml_target ?? component.component_key }], demo_session_id: demoSessionId, ts: { gt: verification.created_at.getTime() / 1000 } },
+      select: { id: true },
+    });
+    return !repaired;
   }
 
   private async stockSnapshot(partId: string, demoSessionId: string | null) {

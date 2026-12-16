@@ -10,7 +10,7 @@ import { randomUUID } from 'node:crypto';
 import { CONFIG } from '../config';
 import { DbService } from '../db/db.service';
 import { RagService } from '../rag/rag.service';
-import { AuditService } from './audit.service';
+import { AuditService, type AuditInput } from './audit.service';
 import { eligibleCompatibility } from './component-compatibility';
 import { PdfBuilderService } from './pdf.builder';
 import type {
@@ -30,6 +30,8 @@ import {
 } from './procurement.math';
 import type { ActorContext } from './verification.service';
 
+const isSupervisor = (actor: ActorContext) => actor.role === 'supervisor' || actor.role === 'owner';
+
 @Injectable()
 export class ProcurementService {
   private readonly log = new Logger('Procurement');
@@ -40,6 +42,34 @@ export class ProcurementService {
     private readonly pdf: PdfBuilderService,
     private readonly rag: RagService,
   ) {}
+
+  /**
+   * Transaksi yang bisa menolak permintaan. Catatan penolakan ditulis SETELAH rollback;
+   * bila ditulis di dalam transaksi, catatannya ikut hilang bersama perubahan yang dibatalkan.
+   */
+  private async auditedTransaction<T>(actor: ActorContext, work: (deny: (input: Pick<AuditInput, 'action' | 'entityType' | 'entityId' | 'reason' | 'version'>) => void) => Promise<T>): Promise<T> {
+    let denied: AuditInput | null = null;
+    try {
+      return await this.db.transaction(() => work((input) => {
+        denied = { ...input, actor: actor.username, actorRole: actor.role, demoSessionId: actor.demoSessionId, outcome: 'denied' };
+      }));
+    } catch (error: unknown) {
+      if (denied) await this.audit.record(denied);
+      throw error;
+    }
+  }
+
+  /** Verifikasi part hanya berlaku selama belum dibantah pemeriksaan yang lebih baru pada komponen yang sama. */
+  private async assertVerificationCurrent(verification: { component_id: string; demo_session_id: string | null; created_at: Date }) {
+    const newer = await this.db.client.technicalVerification.findFirst({
+      where: {
+        component_id: verification.component_id, demo_session_id: verification.demo_session_id,
+        status: { not: 'confirmed_part' }, created_at: { gt: verification.created_at },
+      },
+      orderBy: { created_at: 'desc' },
+    });
+    if (newer) throw new BadRequestException(`Verifikasi terbaru (${newer.id}) tidak lagi mengonfirmasi kebutuhan sparepart. Lakukan verifikasi ulang sebelum melanjutkan PO.`);
+  }
 
   // ------------------------------------------------------------------ Inventory check & reservation
   async checkInventory(partIdOrName: string, requiredQty = 1, demoSessionId: string | null = null) {
@@ -155,6 +185,13 @@ export class ProcurementService {
 
   async reserveStockForCase(dto: ReserveStockDto, actor: ActorContext) {
     return this.db.transaction(async () => {
+      // Urutan kunci sama dengan penutupan work order (WO lalu inventaris) agar keduanya tidak saling menunggu.
+      if (dto.work_order_id) {
+        await this.db.q('SELECT id FROM work_orders WHERE id=$1 FOR UPDATE', [dto.work_order_id]);
+        const order = await this.db.client.workOrder.findUnique({ where: { id: dto.work_order_id } });
+        if (!order || order.demo_session_id !== actor.demoSessionId) throw new NotFoundException(`Work order ${dto.work_order_id} tidak ditemukan pada sesi aktif.`);
+        if (['selesai', 'dibatalkan'].includes(order.status ?? '')) throw new ConflictException(`Work order ${dto.work_order_id} sudah ${order.status}.`);
+      }
       await this.db.q('SELECT part_id FROM inventory WHERE part_id=$1 FOR UPDATE', [dto.part_id]);
       const check = await this.checkInventory(dto.part_id, dto.qty, actor.demoSessionId);
       if (!check.found) throw new NotFoundException(`Part ${dto.part_id} tidak ditemukan.`);
@@ -386,7 +423,7 @@ export class ProcurementService {
 
   // ------------------------------------------------------------------ Purchase Order Lifecycle
   async draftPurchaseOrder(dto: DraftPurchaseOrderDto, actor: ActorContext) {
-    return this.db.transaction(async () => {
+    return this.auditedTransaction(actor, async (deny) => {
       if (dto.idempotency_key) {
         const existing = await this.db.client.purchaseOrder.findUnique({
           where: { idempotency_key: dto.idempotency_key },
@@ -408,14 +445,10 @@ export class ProcurementService {
         throw new NotFoundException('Verifikasi teknis tidak ditemukan pada sesi ini.');
       }
       if (verification.status !== 'confirmed_part' || !verification.confirmed_spare_part_id) {
-        await this.audit.record({
-          actor: actor.username,
-          actorRole: actor.role,
+        deny({
           action: 'po_draft_blocked_unverified',
           entityType: 'technical_verification',
           entityId: verification.id,
-          demoSessionId: actor.demoSessionId,
-          outcome: 'denied',
           reason: `Status verifikasi '${verification.status}' belum mengonfirmasi sparepart untuk PO.`,
         });
         throw new BadRequestException('Penerbitan draf PO diblokir sampai kebutuhan sparepart terverifikasi oleh teknisi.');
@@ -423,6 +456,7 @@ export class ProcurementService {
       if (verification.pump_id !== dto.pump_id || verification.component_id !== dto.component_id) {
         throw new BadRequestException('Unit atau komponen tidak sesuai dengan catatan verifikasi teknis.');
       }
+      await this.assertVerificationCurrent(verification);
 
       const offer = await this.db.client.supplierOffer.findUnique({
         where: { id: dto.offer_id },
@@ -433,14 +467,10 @@ export class ProcurementService {
         throw new BadRequestException('Penawaran supplier tidak cocok dengan sparepart yang diverifikasi.');
       }
       if (offer.valid_until.getTime() <= Date.now()) {
-        await this.audit.record({
-          actor: actor.username,
-          actorRole: actor.role,
+        deny({
           action: 'po_draft_blocked_expired_offer',
           entityType: 'supplier_offer',
           entityId: offer.id,
-          demoSessionId: actor.demoSessionId,
-          outcome: 'denied',
           reason: 'Penawaran supplier sudah kedaluwarsa.',
         });
         throw new BadRequestException('Penawaran supplier sudah kedaluwarsa. Pilih penawaran yang masih berlaku.');
@@ -569,12 +599,16 @@ export class ProcurementService {
   }
 
   async updateDraftPurchaseOrder(poId: string, dto: UpdatePurchaseOrderDraftDto, actor: ActorContext) {
-    return this.db.transaction(async () => {
+    return this.auditedTransaction(actor, async (deny) => {
       await this.db.q('SELECT id FROM purchase_orders WHERE id=$1 FOR UPDATE', [poId]);
       const po = await this.db.client.purchaseOrder.findUnique({ where: { id: poId }, include: this.poInclude });
       this.assertPoAccess(po, actor.demoSessionId);
       if (!['DRAFT', 'PENDING_APPROVAL', 'APPROVED'].includes(po.status)) {
         throw new ConflictException(`PO berstatus ${po.status} tidak dapat diubah.`);
+      }
+      if (po.status === 'APPROVED' && !isSupervisor(actor) && actor.role !== 'procurement') {
+        deny({ action: 'po_update_denied', entityType: 'purchase_order', entityId: po.id, version: po.version, reason: `Peran '${actor.role}' tidak berwenang mengubah PO yang sudah disetujui.` });
+        throw new ForbiddenException('PO yang sudah disetujui hanya dapat diubah oleh supervisor, owner, atau procurement.');
       }
 
       const line = po.lines[0];
@@ -740,7 +774,7 @@ export class ProcurementService {
       throw new ForbiddenException('Hanya supervisor atau owner yang berwenang menyetujui atau menolak PO.');
     }
 
-    return this.db.transaction(async () => {
+    return this.auditedTransaction(actor, async (deny) => {
       await this.db.q('SELECT id FROM purchase_orders WHERE id=$1 FOR UPDATE', [poId]);
       const po = await this.db.client.purchaseOrder.findUnique({ where: { id: poId }, include: this.poInclude });
       this.assertPoAccess(po, actor.demoSessionId);
@@ -753,14 +787,21 @@ export class ProcurementService {
       }
 
       if (decision === 'APPROVED') {
-        // Separation of duties: whoever drafted the PO cannot be the one who approves it.
-        if (po.created_by === actor.username) {
-          throw new ForbiddenException('PO tidak dapat disetujui oleh pembuatnya sendiri. Minta supervisor lain untuk meninjau.');
+        // Separation of duties: whoever drafted OR edited the PO cannot be the one who approves it.
+        const edited = po.created_by === actor.username ? null : await this.db.client.auditEvent.findFirst({
+          where: { entity_type: 'purchase_order', entity_id: po.id, actor: actor.username, action: { in: ['po_draft_updated', 'po_approval_invalidated'] } },
+          select: { id: true },
+        });
+        if (po.created_by === actor.username || edited) {
+          const who = edited ? 'orang yang mengubah isinya' : 'pembuatnya sendiri';
+          deny({ action: 'po_approved_denied', entityType: 'purchase_order', entityId: po.id, version: po.version, reason: `PO tidak dapat disetujui oleh ${who}.` });
+          throw new ForbiddenException(`PO tidak dapat disetujui oleh ${who}. Minta supervisor lain untuk meninjau.`);
         }
         if (!po.verification || po.verification.status !== 'confirmed_part') {
           throw new BadRequestException('Verifikasi teknis sparepart tidak valid.');
         }
         await this.assertOrderCompatibility(po);
+        await this.assertVerificationCurrent(po.verification);
         for (const line of po.lines) {
           if (line.offer_valid_until.getTime() <= Date.now()) {
             throw new BadRequestException(`Penawaran pada baris ${line.part_number} sudah kedaluwarsa; PO tidak dapat disetujui.`);
@@ -838,12 +879,17 @@ export class ProcurementService {
   }
 
   async cancelPurchaseOrder(poId: string, reason: string | undefined, actor: ActorContext) {
-    return this.db.transaction(async () => {
+    return this.auditedTransaction(actor, async (deny) => {
       await this.db.q('SELECT id FROM purchase_orders WHERE id=$1 FOR UPDATE', [poId]);
       const po = await this.db.client.purchaseOrder.findUnique({ where: { id: poId }, include: this.poInclude });
       this.assertPoAccess(po, actor.demoSessionId);
       if (po.status === 'DISPATCHED') {
         throw new ConflictException('PO yang sudah dikirim (DISPATCHED) tidak dapat dibatalkan.');
+      }
+      if (['REJECTED', 'CANCELLED'].includes(po.status)) throw new ConflictException(`PO berstatus ${po.status} tidak perlu dibatalkan.`);
+      if (!isSupervisor(actor) && (po.status === 'APPROVED' || po.created_by !== actor.username)) {
+        deny({ action: 'po_cancel_denied', entityType: 'purchase_order', entityId: po.id, version: po.version, reason: `Peran '${actor.role}' tidak berwenang membatalkan PO berstatus ${po.status} ini.` });
+        throw new ForbiddenException('Hanya supervisor atau owner yang dapat membatalkan PO ini. Pembuat dapat membatalkan drafnya sebelum disetujui.');
       }
       const updated = await this.db.client.purchaseOrder.update({
         where: { id: po.id },
@@ -870,7 +916,7 @@ export class ProcurementService {
       throw new ForbiddenException('Peran Anda tidak berwenang mengirim PO.');
     }
 
-    const txResult = await this.db.transaction(async () => {
+    const txResult = await this.auditedTransaction(actor, async (deny) => {
       await this.db.q('SELECT id FROM purchase_orders WHERE id=$1 FOR UPDATE', [poId]);
       const po = await this.db.client.purchaseOrder.findUnique({ where: { id: poId }, include: this.poInclude });
       this.assertPoAccess(po, actor.demoSessionId);
@@ -884,15 +930,11 @@ export class ProcurementService {
       }
 
       if (po.status !== 'APPROVED' || !po.approved_by || !po.approved_snapshot_hash) {
-        await this.audit.record({
-          actor: actor.username,
-          actorRole: actor.role,
+        deny({
           action: 'po_dispatch_denied_unapproved',
           entityType: 'purchase_order',
           entityId: po.id,
-          demoSessionId: actor.demoSessionId,
           version: po.version,
-          outcome: 'denied',
           reason: 'PO belum memiliki approval backend yang valid.',
         });
         throw new ForbiddenException('Pengiriman PO ditolak: memerlukan approval backend yang valid.');
@@ -1018,8 +1060,13 @@ export class ProcurementService {
     const delivery = await this.db.client.notificationDelivery.findUnique({ where: { id: deliveryId } });
     if (!delivery) throw new NotFoundException('NotificationDelivery tidak ditemukan.');
 
+    // Skenario demo "kegagalan Telegram": percobaan pertama selalu gagal tanpa menghubungi Telegram, percobaan ulang berjalan normal.
+    const scenario = delivery.demo_session_id && delivery.attempts === 0
+      ? (await this.db.client.demoSession.findUnique({ where: { id: delivery.demo_session_id }, select: { scenario: true } }))?.scenario
+      : null;
+    const simulateFailure = scenario === 'telegram_failure';
     const configured = !!CONFIG.TELEGRAM_BOT_TOKEN && !!CONFIG.TELEGRAM_CHAT_ID;
-    if (!configured) {
+    if (!configured && !simulateFailure) {
       const simulated = await this.db.client.notificationDelivery.update({
         where: { id: deliveryId },
         data: {
@@ -1037,6 +1084,7 @@ export class ProcurementService {
     }
 
     try {
+      if (simulateFailure) throw new Error('Simulasi kegagalan Telegram (skenario demo)');
       const response = await fetch(`https://api.telegram.org/bot${CONFIG.TELEGRAM_BOT_TOKEN}/sendMessage`, {
         method: 'POST',
         headers: { 'content-type': 'application/json' },
@@ -1083,6 +1131,8 @@ export class ProcurementService {
   // ------------------------------------------------------------------ Goods Receipt (Only place PO adds stock)
   async recordGoodsReceipt(poId: string, dto: GoodsReceiptDto, actor: ActorContext) {
     return this.db.transaction(async () => {
+      // Kunci PO sebelum memeriksa kunci idempotensi, agar dua permintaan bersamaan tidak sama-sama mengira belum tercatat.
+      await this.db.q('SELECT id FROM purchase_orders WHERE id=$1 FOR UPDATE', [poId]);
       const existingGr = await this.db.client.goodsReceipt.findUnique({
         where: { idempotency_key: dto.idempotency_key },
         include: { lines: true },
@@ -1094,7 +1144,6 @@ export class ProcurementService {
         return { ...this.serializeGoodsReceipt(existingGr), duplicate: true };
       }
 
-      await this.db.q('SELECT id FROM purchase_orders WHERE id=$1 FOR UPDATE', [poId]);
       const po = await this.db.client.purchaseOrder.findUnique({ where: { id: poId }, include: this.poInclude });
       this.assertPoAccess(po, actor.demoSessionId);
 

@@ -8,7 +8,7 @@ import { DbService } from '../db/db.service';
 type Vec = number[];
 interface Profiles {
   source: string; features: string[]; healthy: Vec[]; banks: Record<string, Record<string, Vec[]>>;
-  sensors: Record<string, { name: string; unit: string }>;
+  sensors: Record<string, { name: string; unit: string; min?: number; max?: number }>;
   components: Record<string, { name: string; levels: number[]; meaning: Record<string, string> }>;
 }
 export interface Reading { id?: string; ts: number; features: Record<string, number> }
@@ -17,7 +17,7 @@ interface PumpSim { fault: string | null; severity: number; rate: number; dropou
 const KEEP = 240;
 
 /**
- * Simulator sensor: memutar ulang siklus NYATA dari bank profiles.json (diekspor oleh ml/train.py dari split uji).
+ * Simulator sensor: memutar ulang siklus NYATA dari bank profiles.json (diekspor oleh ml/train.py; untuk putar ulang demo, bukan evaluasi).
  * Gangguan berkembang bertahap: severity naik, bank tingkat kerusakan yang dipakai ikut naik.
  */
 @Injectable()

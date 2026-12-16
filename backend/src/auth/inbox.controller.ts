@@ -14,8 +14,8 @@ export class InboxController {
     const [notifications, unread, approvals, approvalCount] = await Promise.all([
       this.db.client.notification.findMany({ orderBy: { id: 'desc' }, take: 20 }),
       this.db.client.notification.count({ where: { id: { gt: user.notificationsReadThrough } } }),
-      this.db.client.maintenanceCase.findMany({ where: { status: 'menunggu_persetujuan' }, orderBy: { created_at: 'desc' }, take: 5, select: { id: true, pump_id: true, summary: true } }),
-      this.db.client.maintenanceCase.count({ where: { status: 'menunggu_persetujuan' } }),
+      this.db.client.maintenanceCase.findMany({ where: { demo_session_id: null, status: 'menunggu_persetujuan' }, orderBy: { created_at: 'desc' }, take: 5, select: { id: true, pump_id: true, summary: true } }),
+      this.db.client.maintenanceCase.count({ where: { demo_session_id: null, status: 'menunggu_persetujuan' } }),
     ]);
     return { unread, approvalCount, approvals, notifications: notifications.map((item) => ({ ...item, id: Number(item.id), read: item.id <= user.notificationsReadThrough })) };
   }

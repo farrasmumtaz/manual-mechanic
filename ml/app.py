@@ -41,6 +41,7 @@ def model():
                 loaded = joblib.load(p)
             sample = pd.DataFrame([[0.0] * len(loaded["features"])], columns=loaded["features"])
             loaded["iso"].score_samples(sample)
+            loaded["ranges"].items()
             for rf in loaded["rfs"].values():
                 rf.predict_proba(sample)
             _m = loaded
@@ -86,6 +87,9 @@ def predict(req: Req):
     if not np.isfinite(x.to_numpy()).all():
         raise HTTPException(422, "fitur memuat nilai tidak valid")
     score = float(m["iso"].score_samples(x)[0])
+    # Hutan acak tidak bisa mengekstrapolasi: nilai jauh di luar data latih tidak boleh lolos sebagai normal.
+    out_of_range = [f for f, (lo, hi) in m["ranges"].items()
+                    if not lo - (hi - lo) <= req.features[f] <= hi + (hi - lo)]
     comps = {}
     for c, rf in m["rfs"].items():
         p = rf.predict_proba(x)[0]
@@ -96,5 +100,5 @@ def predict(req: Req):
             "probs": {str(int(cl)): round(float(v), 4) for cl, v in zip(rf.classes_, p)},
             "p_degraded": round(float(1 - p[list(rf.classes_).index(COMPONENTS[c]["levels"][0])]), 4),
         }
-    return {"anomaly": {"score": round(score, 4), "threshold": round(m["threshold"], 4), "is_anomaly": score < m["threshold"]},
-            "components": comps, "source": m["source"]}
+    return {"anomaly": {"score": round(score, 4), "threshold": round(m["threshold"], 4), "is_anomaly": bool(out_of_range) or score < m["threshold"]},
+            "out_of_range": out_of_range, "components": comps, "source": m["source"]}

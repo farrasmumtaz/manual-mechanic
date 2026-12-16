@@ -1,5 +1,5 @@
 import { createHash, randomBytes, randomUUID } from 'crypto';
-import { BadRequestException, ForbiddenException, Injectable, UnauthorizedException } from '@nestjs/common';
+import { BadRequestException, ForbiddenException, Injectable, Logger, UnauthorizedException } from '@nestjs/common';
 import type { Request, Response } from 'express';
 import { CONFIG } from '../config';
 import { DbService } from '../db/db.service';
@@ -10,6 +10,7 @@ export const DEMO_COOKIE_NAME = 'mm_demo_session';
 const DEMO_TTL_MS = 4 * 60 * 60 * 1000; // 4 hours
 const MAX_RESETS = 10;
 const MAX_CALLS = 400;
+const PURGE_BATCH = 5;
 
 export type DemoScenario =
   | 'normal_procurement'
@@ -46,6 +47,7 @@ function parseCookie(req: Request, name: string): string | null {
 
 @Injectable()
 export class DemoSessionService {
+  private readonly log = new Logger('DemoSession');
   constructor(
     private readonly db: DbService,
     private readonly audit: AuditService,
@@ -63,6 +65,7 @@ export class DemoSessionService {
   }
 
   async start(scenario: DemoScenario, res: Response) {
+    await this.purgeExpired();
     const id = `DEMO-${randomUUID().slice(0, 8).toUpperCase()}`;
     const rawToken = `${id}.${randomBytes(32).toString('hex')}`;
     const tokenHash = hashToken(rawToken);
@@ -107,16 +110,19 @@ export class DemoSessionService {
     };
   }
 
-  async resolve(req: Request): Promise<ActiveDemoSession | null> {
+  /** Sesi yang masih berlaku, tanpa menghitung panggilan: reset dan keluar harus tetap bisa setelah batas tercapai. */
+  private async lookup(req: Request) {
     const rawToken = parseCookie(req, DEMO_COOKIE_NAME);
     if (!rawToken) return null;
     const session = await this.db.client.demoSession.findUnique({
       where: { token_hash: hashToken(rawToken) },
     });
+    return session && session.expires_at.getTime() > Date.now() ? session : null;
+  }
+
+  async resolve(req: Request): Promise<ActiveDemoSession | null> {
+    const session = await this.lookup(req);
     if (!session) return null;
-    if (session.expires_at.getTime() <= Date.now()) {
-      return null;
-    }
     if (session.call_count >= MAX_CALLS) {
       throw new ForbiddenException('Batas pemanggilan sesi demo tercapai. Silakan reset atau mulai sesi demo baru.');
     }
@@ -168,7 +174,7 @@ export class DemoSessionService {
   }
 
   async reset(req: Request, nextScenario?: DemoScenario) {
-    const session = await this.resolve(req);
+    const session = await this.lookup(req);
     if (!session) throw new UnauthorizedException('Tidak ada sesi demo aktif.');
     if (session.reset_count >= MAX_RESETS) {
       throw new ForbiddenException(`Batas reset sesi demo (${MAX_RESETS}x) tercapai.`);
@@ -210,13 +216,24 @@ export class DemoSessionService {
   }
 
   async exit(req: Request, res: Response) {
-    const session = await this.resolve(req).catch(() => null);
+    const session = await this.lookup(req);
     if (session) {
       await this.purgeSessionData(session.id);
       await this.db.client.demoSession.delete({ where: { id: session.id } }).catch(() => undefined);
     }
     res.clearCookie(DEMO_COOKIE_NAME, { path: '/api' });
     return { ok: true };
+  }
+
+  /** Sesi kedaluwarsa tidak bisa dibuka lagi; bersihkan sedikit demi sedikit saat sesi baru dimulai. */
+  private async purgeExpired() {
+    const expired = await this.db.client.demoSession.findMany({ where: { expires_at: { lte: new Date() } }, orderBy: { expires_at: 'asc' }, take: PURGE_BATCH, select: { id: true } });
+    for (const { id } of expired) {
+      try {
+        await this.purgeSessionData(id);
+        await this.db.client.demoSession.deleteMany({ where: { id } });
+      } catch (error: unknown) { this.log.warn(`Sesi demo ${id} belum terhapus: ${error instanceof Error ? error.message : String(error)}`); }
+    }
   }
 
   private async purgeSessionData(demoSessionId: string) {

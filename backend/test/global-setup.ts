@@ -13,6 +13,7 @@ export default async function setup() {
       else reject(new Error('Test database did not provide a URL'));
     });
   });
+  process.env.TZ = 'UTC'; // sama dengan server produksi, agar bug zona waktu tidak tersembunyi oleh laptop WIB
   process.env.DATABASE_URL = url;
   process.env.DIRECT_URL = url;
   process.env.DB_POOL_MAX = '1';

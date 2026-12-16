@@ -11,7 +11,7 @@ Non-destructive audit script:
 - Does NOT overwrite production ml/artifacts/model.joblib.
 
 Usage:
-  python evaluate_calibration.py --data ../data/uci_hydraulic
+  python evaluate_calibration.py --data data/uci
 """
 from __future__ import annotations
 
@@ -22,10 +22,11 @@ from pathlib import Path
 import numpy as np
 from sklearn.calibration import CalibratedClassifierCV
 from sklearn.ensemble import RandomForestClassifier
+from sklearn.frozen import FrozenEstimator
 from sklearn.metrics import f1_score, log_loss
 from sklearn.model_selection import train_test_split
 
-from data import COMPONENTS, load_dataset
+from data import COMPONENTS, load_uci
 
 
 def multiclass_brier(y_true: np.ndarray, proba: np.ndarray, classes: np.ndarray) -> float:
@@ -55,8 +56,8 @@ def reliability_bins(y_true: np.ndarray, proba: np.ndarray, classes: np.ndarray,
     return bins
 
 
-def evaluate(data_dir: Path) -> dict:
-    x, targets, feature_names = load_dataset(data_dir)
+def evaluate(data_dir: Path, n_estimators: int = 250) -> dict:
+    x, targets = load_uci(data_dir)
     strat = targets["cooler"].astype(str) + "_" + targets["pump"].astype(str)
     idx = np.arange(len(x))
     idx_train_cal, idx_test = train_test_split(idx, test_size=0.20, random_state=42, stratify=strat)
@@ -69,13 +70,13 @@ def evaluate(data_dir: Path) -> dict:
         "n_train": int(len(idx_train)),
         "n_calibration": int(len(idx_cal)),
         "n_test": int(len(idx_test)),
-        "feature_count": len(feature_names),
+        "feature_count": x.shape[1],
         "components": {},
     }
 
     for comp in COMPONENTS:
         y = targets[comp].to_numpy()
-        rf = RandomForestClassifier(n_estimators=250, class_weight="balanced", random_state=42)
+        rf = RandomForestClassifier(n_estimators=n_estimators, n_jobs=-1, class_weight="balanced", random_state=42)
         rf.fit(x.iloc[idx_train], y[idx_train])
         classes = rf.classes_
 
@@ -92,7 +93,7 @@ def evaluate(data_dir: Path) -> dict:
         }
 
         for method in ("sigmoid", "isotonic"):
-            cal = CalibratedClassifierCV(rf, method=method, cv="prefit")
+            cal = CalibratedClassifierCV(FrozenEstimator(rf), method=method)
             cal.fit(x.iloc[idx_cal], y[idx_cal])
             cal_proba = cal.predict_proba(x.iloc[idx_test])
             cal_pred = classes[np.argmax(cal_proba, axis=1)]

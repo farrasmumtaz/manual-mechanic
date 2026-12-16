@@ -1,3 +1,5 @@
+import { CONFIG } from './config';
+
 export type Fault = 'normal' | 'pump' | 'valve' | 'cooler' | 'accumulator';
 export type Risk = 'rendah' | 'sedang' | 'tinggi';
 export interface MaintenancePlan { fault: Fault; confidence: number; risk: Risk; citation: string; advice: string }
@@ -6,6 +8,10 @@ export function assessRisk(label: string, components: Record<string, { severity:
   if (flags.length || (components[label]?.severity ?? 0) >= 1) return 'tinggi';
   return (components[label]?.severity ?? 0) >= 0.5 ? 'sedang' : 'rendah';
 }
+/** Kata perintah/pertanyaan dalam chat. Bila tidak ada yang tersisa setelah dibuang, pesan itu bukan keluhan. */
+const NOT_COMPLAINT = /\b(?:tolong|mohon|coba|cek|check|periksa|lihat|tampilkan|analisis|analisa|diagnosis|diagnosa|status|kondisi(?:nya)?|bagaimana|gimana|apa|apakah|ada|masalah|saat|ini|sekarang|terkini|terbaru|untuk|pada|di|dan|yang|dong|ya|normal|sehat|aman|baik|pump|pompa|unit)\b|[\d\p{P}\p{S}]+/giu;
+export const complaintFrom = (message: string) => message.replace(NOT_COMPLAINT, ' ').trim() ? message : '';
+
 export const COMP_KEYS = ['pump', 'valve', 'cooler', 'accumulator'] as const;
 
 export const DISPLAY_SENSORS = ['PS1', 'EPS1', 'FS1', 'TS1', 'VS1', 'CE', 'CP', 'SE'];
@@ -51,3 +57,11 @@ export const asObj = (v: any, d: any = {}) => {
   return v;
 };
 export const now = () => Date.now() / 1000;
+
+/** Pesan bila pembacaan terlalu lama untuk dianggap kondisi terkini; null bila masih segar. */
+export function staleReading(ts: number): string | null {
+  const age = now() - Number(ts);
+  if (age <= CONFIG.DATA_STALE_SECONDS) return null;
+  const label = age >= 172800 ? `${Math.floor(age / 86400)} hari` : age >= 7200 ? `${Math.floor(age / 3600)} jam` : `${Math.floor(age / 60)} menit`;
+  return `data sensor kedaluwarsa (terakhir ${label} lalu)`;
+}

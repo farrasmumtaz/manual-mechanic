@@ -1,4 +1,5 @@
 import { Module } from '@nestjs/common';
+import { APP_INTERCEPTOR } from '@nestjs/core';
 import { AuthModule } from './auth/auth.module';
 import { InventoryModule } from './inventory/inventory.module';
 import { RecordsController } from './api/records.controller';
@@ -16,7 +17,7 @@ import { StatusStore } from './monitor/status.store';
 import { RagService } from './rag/rag.service';
 import { SimService } from './sim/sim.service';
 import { ToolsService } from './tools/tools.service';
-import { NotificationDispatcher } from './tools/notification-dispatcher.service';
+import { NotificationDispatcher, OutboxFlushInterceptor } from './tools/notification-dispatcher.service';
 import { ProcurementCoreModule } from './procurement/procurement.module';
 import { ComponentsService } from './procurement/components.service';
 import { VerificationService } from './procurement/verification.service';
@@ -40,6 +41,7 @@ import { ProcurementController } from './procurement/procurement.controller';
     RagService,
     ToolsService,
     NotificationDispatcher,
+    { provide: APP_INTERCEPTOR, useClass: OutboxFlushInterceptor },
     CaseStore,
     LlmService,
     StatusStore,

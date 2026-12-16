@@ -60,7 +60,10 @@ Lihat contoh lengkap pada [backend/.env.example](backend/.env.example).
 | `GEMINI_API_KEY`, `GEMINI_MODEL` | Opsional | Mode LLM function calling (tanpa ini mode policy tetap jalan) |
 | `TELEGRAM_BOT_TOKEN`, `TELEGRAM_CHAT_ID` | Opsional | Tujuan demo Telegram (tanpa ini notifikasi dicatat dalam mode simulasi) |
 | `TELEGRAM_DEMO_LABEL` | Opsional | Label tujuan channel demo pada riwayat pengiriman |
-| `DATA_STALE_SECONDS` | Opsional | Batas umur data sensor sebelum ditandai kedaluwarsa (default `600` dtk) |
+| `DATA_STALE_SECONDS` | Opsional | Batas umur data sensor sebelum ditandai kedaluwarsa dan diagnosis ditunda (default `600` dtk) |
+| `VERIFICATION_VALID_HOURS` | Opsional | Masa berlaku verifikasi "alarm palsu" pada status komponen (default `24` jam) |
+| `SIMULATE_RECOVERY` | Opsional | `true` hanya untuk demo: menutup work order menulis pembacaan sehat buatan (default `false`; selalu aktif saat simulator hidup) |
+| `PLANT_TIMEZONE` | Opsional | Zona waktu jadwal teknisi (default `Asia/Jakarta`) |
 | `PROCUREMENT_TAX_RATE_BPS` | Opsional | Tarif pajak default dalam basis points (default `0`, mis. `1100` = 11%) |
 | `SEED_DEMO_DATA` | Opsional | Set `true` saat inisialisasi pertama agar unit, komponen, kompatibilitas, dan 3 supplier demo ter-seed secara idempoten |
 

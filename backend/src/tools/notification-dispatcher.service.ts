@@ -1,4 +1,5 @@
-import { Injectable, Logger, OnApplicationBootstrap, OnModuleDestroy } from '@nestjs/common';
+import { CallHandler, ExecutionContext, Injectable, Logger, NestInterceptor, OnApplicationBootstrap, OnModuleDestroy } from '@nestjs/common';
+import { mergeMap } from 'rxjs';
 import { DbService } from '../db/db.service';
 import { CONFIG } from '../config';
 
@@ -37,5 +38,28 @@ export class NotificationDispatcher implements OnApplicationBootstrap, OnModuleD
         }
       }
     } finally { this.busy = false; }
+  }
+}
+
+const FLUSH_BEFORE_MS = 40000; // sisakan waktu untuk dua pengiriman 8 detik sebelum batas fungsi 60 detik
+
+/**
+ * Pada serverless tidak ada timer yang hidup di antara permintaan, jadi antrean dikirim di akhir permintaan yang mengubah data.
+ * Pesan yang belum terkirim (gagal atau melewati batas waktu) dicoba lagi pada permintaan berikutnya.
+ */
+@Injectable()
+export class OutboxFlushInterceptor implements NestInterceptor {
+  private readonly log = new Logger('NotificationOutbox');
+  constructor(private readonly outbox: NotificationDispatcher) {}
+  intercept(context: ExecutionContext, next: CallHandler) {
+    if (process.env.VERCEL !== '1' || context.getType() !== 'http' || context.switchToHttp().getRequest<{ method: string }>().method !== 'POST') return next.handle();
+    const started = Date.now();
+    return next.handle().pipe(mergeMap(async (value: unknown) => {
+      if (Date.now() - started < FLUSH_BEFORE_MS) {
+        try { await this.outbox.deliver(2); }
+        catch (error: unknown) { this.log.error(error instanceof Error ? error.message : 'Pengiriman gagal'); }
+      }
+      return value;
+    }));
   }
 }

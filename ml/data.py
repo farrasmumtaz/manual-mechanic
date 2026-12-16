@@ -32,6 +32,14 @@ SENSOR_INFO = {
     "SE": ("Faktor efisiensi", "%"),
 }
 
+# Batas fisik wajar rata-rata siklus. Di luar batas ini yang dicurigai adalah sensornya, bukan mesinnya.
+SENSOR_LIMITS = {
+    **{s: (0, 400) for s in ("PS1", "PS2", "PS3", "PS4", "PS5", "PS6")},
+    "EPS1": (0, 20000), "FS1": (0, 200), "FS2": (0, 200),
+    **{s: (0, 120) for s in ("TS1", "TS2", "TS3", "TS4")},
+    "VS1": (0, 50), "CE": (0, 100), "CP": (0, 50), "SE": (0, 100),
+}
+
 # Kolom profile.txt -> nama komponen, dan nilai tiap kolom berurutan dari sehat ke paling parah.
 COMPONENTS = {
     "cooler": {"column": 0, "levels": [100, 20, 3],
