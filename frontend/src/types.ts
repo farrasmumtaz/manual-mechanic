@@ -36,10 +36,22 @@ export interface ReadingsResp {
 export interface TraceItem {
   n: number; kind: 'reasoning' | 'tool' | 'decision' | 'action'; title: string; detail: string; tool: string | null; result?: string; ts: number;
 }
+export interface EvidenceSummary {
+  schema_version: string;
+  assessed_at: number;
+  diagnosis_status: 'blocked_sensor' | 'normal' | 'needs_clarification' | 'needs_human_review' | 'ready';
+  needs_clarification: boolean;
+  has_significant_conflict: boolean;
+  ml_confidence: number | null;
+  items: { id: string; kind: string; source: string; status: string; summary: string; reference?: string | null; heuristic?: boolean }[];
+  gaps: { code: string; severity: 'info' | 'warning' | 'blocking'; affected_decision: string; message: string }[];
+  conflicts: { code: string; severity: 'warning' | 'significant'; heuristic: boolean; evidence_ids: string[]; message: string }[];
+}
 export interface Case {
   id: string; pump_id: string | null; status: string; fault: string | null; confidence: number | null; risk: string | null;
   summary: string | null; created_at: number; mode: string;
   trace?: TraceItem[]; question?: string | null; plan?: { fault: string; confidence: number; risk: string; citation: string; advice?: string } | null; probs?: Record<string, number> | null;
+  evidence_summary?: EvidenceSummary | null;
 }
 export interface CaseContext {
   related: { id: string; status: string; fault: string | null; created_at: number }[];

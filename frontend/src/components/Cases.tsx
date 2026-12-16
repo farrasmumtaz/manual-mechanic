@@ -132,6 +132,52 @@ export function CaseDetail({ id, role, labels, flash, onChanged, overview, updat
           )}
           {decision === 'reject' && <div ref={decisionRef} tabIndex={-1} className="case-confirm" role="region" aria-label="Alasan penolakan"><label className="field">Alasan penolakan {highRisk ? '(wajib)' : '(opsional)'}<textarea className="textarea" value={note} maxLength={2000} onChange={(e) => setNote(e.target.value)} /></label>{actionError && <p className="form-error" role="alert">{actionError}</p>}<div className="row wrap"><button className="btn danger" disabled={busy || (highRisk && !note.trim())} onClick={() => act(() => api.reject(c.id, note), 'Rekomendasi ditolak')}>{busy ? 'Memproses…' : 'Konfirmasi penolakan'}</button><button className="btn" disabled={busy} onClick={() => { setActionError(''); setDecision(null); setNote(''); }}>Batal</button></div></div>}
           {c.status !== 'menunggu_persetujuan' && hypotheses}
+          {c.evidence_summary && (
+            <section className="callout" aria-label="Penilaian bukti terstruktur">
+              <div className="row wrap" style={{ justifyContent: 'space-between' }}>
+                <b>Penilaian bukti</b>
+                <span className="sub mono">
+                  status: {c.evidence_summary.diagnosis_status}
+                  {c.evidence_summary.ml_confidence != null ? ` · ML ${pct(c.evidence_summary.ml_confidence)}` : ''}
+                </span>
+              </div>
+              {c.evidence_summary.conflicts.length > 0 && (
+                <div className="callout warn" style={{ marginTop: 8 }}>
+                  <b>Konflik bukti ({c.evidence_summary.conflicts.length})</b>
+                  <ul>
+                    {c.evidence_summary.conflicts.map((cf, idx) => (
+                      <li key={idx}>
+                        <span className="plate">{cf.code}</span> · {cf.message}
+                        {cf.heuristic ? <span className="sub"> (heuristik)</span> : null}
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              )}
+              {c.evidence_summary.gaps.length > 0 && (
+                <div style={{ marginTop: 8 }}>
+                  <b className="sub">Celah bukti ({c.evidence_summary.gaps.length})</b>
+                  <ul>
+                    {c.evidence_summary.gaps.map((g, idx) => (
+                      <li key={idx}>
+                        <span className="plate">{g.affected_decision}</span> · {g.message}
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              )}
+              <details style={{ marginTop: 6 }}>
+                <summary className="sub">Sumber bukti ({c.evidence_summary.items.length})</summary>
+                <ul>
+                  {c.evidence_summary.items.map((item) => (
+                    <li key={item.id}>
+                      <span className="mono">{item.id}</span> · {item.source} ({item.status}): {item.summary}
+                    </li>
+                  ))}
+                </ul>
+              </details>
+            </section>
+          )}
           {c.status === 'dieskalasi' && <p>Kasus memerlukan pemeriksaan teknisi senior. Periksa work order terkait di bawah untuk penanggung jawab dan jadwal; jika belum ada, koordinasikan dengan supervisor.</p>}
           {(c.status !== 'menunggu_persetujuan' || !c.plan) && relatedInfo}
         </div>

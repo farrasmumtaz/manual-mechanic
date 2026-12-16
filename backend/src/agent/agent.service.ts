@@ -8,6 +8,7 @@ import { classifyStatusState, StatusStore } from '../monitor/status.store';
 import { SimService } from '../sim/sim.service';
 import { ToolsService } from '../tools/tools.service';
 import { CaseStore, OPEN_STATUSES, Trace } from './case.store';
+import { analyzeEvidence } from './evidence.analyzer';
 import { LlmService } from './llm.service';
 
 const pct = (v: number) => `${(v * 100).toFixed(0)}%`;
@@ -164,6 +165,17 @@ export class AgentService {
     state.plan = plan;
 
     if (conf >= CONFIG.CONF_ACT && risk !== 'tinggi') {
+      if (state.evidence_summary?.has_significant_conflict) {
+        const conflictMsg = state.evidence_summary.conflicts.map((c: { message: string }) => c.message).join(' ');
+        if (!state.clarified) {
+          const q = `${conflictMsg} Mohon konfirmasi kondisi di lapangan: ${QUESTION[label]}`;
+          state.question = q;
+          trace.add('decision', 'Konflik bukti signifikan: butuh klarifikasi', q);
+          return ['menunggu_klarifikasi', 'Konflik bukti signifikan terdeteksi. Agent meminta klarifikasi teknisi sebelum bertindak.', false];
+        }
+        trace.add('decision', 'Konflik bukti signifikan: butuh persetujuan manusia', conflictMsg);
+        return ['menunggu_persetujuan', `Diagnosis: ${FAULT_LABEL[label]} (${pct(conf)}), namun terdapat konflik bukti signifikan yang memerlukan persetujuan manusia.`, false];
+      }
       trace.add('decision', 'Eksekusi otomatis', 'Keyakinan tinggi dan risiko tidak tinggi, agent menjalankan rantai tindakan tanpa menunggu manusia.');
       await this.cases.save(caseId, trace, 'diproses', state, { fault: label, conf, risk });
       const { ok, summary } = await this.execute(caseId, trace, state, false, true);
@@ -253,6 +265,12 @@ export class AgentService {
     const valid = await trace.tool('check_sensor_validity', { pump_id: pumpId });
     if (!valid.valid) {
       const bad = valid.suspect_sensors.join(', ');
+      state.evidence_summary = analyzeEvidence({
+        pumpId,
+        sensorValid: false,
+        suspectSensors: valid.suspect_sensors,
+        technicianText: complaint,
+      });
       trace.add('decision', 'Sensor mencurigakan, diagnosis ditunda',
         `Sensor ${bad} mengirim nilai nol sementara sensor lain tidak menunjukkan pola gangguan. Agent tidak menyimpulkan kerusakan dari satu sensor.`);
       const wo = await trace.tool('create_work_order', {
@@ -293,6 +311,13 @@ export class AgentService {
     state.sensor_probs = an.probs;
 
     if (an.label === 'normal' && !an.is_anomaly && (!complaint || (probs.normal ?? 0) >= 0.8)) {
+      state.evidence_summary = analyzeEvidence({
+        pumpId,
+        sensorValid: true,
+        ml: { label: an.label, confidence: an.confidence, is_anomaly: an.is_anomaly, probs },
+        technicianText: complaint,
+        risk: 'rendah',
+      });
       let summary = `Tidak ada gangguan terdeteksi pada cakupan model untuk ${pumpId}.`;
       if (complaint) {
         summary += ' Karena ada keluhan, disarankan inspeksi fisik untuk memastikan.';
@@ -324,7 +349,31 @@ export class AgentService {
     const man = await trace.tool('search_manual', { pump_id: pumpId, component_id: component?.id, query: FAULT_QUERY[label] ?? 'anomali unit hidrolik', k: 5 });
     man.results = [...(man.results ?? [])].sort((a: any, b: any) => (a.text.includes('Tindakan:') ? 0 : 1) - (b.text.includes('Tindakan:') ? 0 : 1)).slice(0, 3);
     const cites = man.results.map((h: any) => h.citation);
-    Object.assign(state, { probs, risk, citations: cites });
+    const techVerification = component && this.db.client?.technicalVerification?.findFirst
+      ? await this.db.client.technicalVerification.findFirst({
+          where: { case_id: caseId, component_id: component.id, status: 'confirmed_part', demo_session_id: null },
+          select: { id: true },
+        })
+      : null;
+    const evidenceContext = {
+      pumpId,
+      sensorValid: true,
+      ml: { label: an.label, confidence: an.confidence, is_anomaly: an.is_anomaly, probs },
+      component: component ? {
+        id: component.id, name: component.name, identity_status: component.identity_status,
+        manufacturer: component.manufacturer, model: component.model, series: component.series,
+      } : null,
+      manualHits: man.results ?? [],
+      historyCases: rec.cases ?? [],
+      hasTechnicalVerification: !!techVerification,
+      risk,
+    };
+    const evidenceSummary = analyzeEvidence({ ...evidenceContext, technicianText: complaint, clarified: false });
+    if (evidenceSummary.gaps.length || evidenceSummary.conflicts.length) {
+      trace.add('reasoning', 'Penilaian bukti terstruktur',
+        `Celah: ${evidenceSummary.gaps.map((g) => g.code).join(', ') || 'tidak ada'}; Konflik: ${evidenceSummary.conflicts.map((c) => c.code).join(', ') || 'tidak ada'}.`);
+    }
+    Object.assign(state, { probs, risk, citations: cites, evidence_context: evidenceContext, evidence_summary: evidenceSummary });
     const adv = this.adviceFrom(man);
     if (adv) state.advice = state.advice ? `${state.advice} ${this.clip(adv, 200)}` : adv;
 
@@ -350,7 +399,15 @@ export class AgentService {
       trace.add('reasoning', 'Jawaban teknisi', text);
       const [probs, notes] = applyEvidence(state.probs ?? {}, text);
       trace.add('reasoning', 'Pembaruan hipotesis', notes.length ? notes.join('; ') : 'Jawaban tidak mengandung bukti yang dikenali, keyakinan tidak berubah.');
-      Object.assign(state, { probs, clarified: true, question: null });
+      const combinedText = [state.complaint, text].filter(Boolean).join(' | ');
+      const evidenceSummary = analyzeEvidence({
+        ...(state.evidence_context ?? { pumpId: state.pump_id, sensorValid: true }),
+        technicianText: combinedText,
+        clarified: true,
+        risk: state.risk,
+      });
+      trace.add('reasoning', 'Pembaruan penilaian bukti', `Status bukti: ${evidenceSummary.diagnosis_status}; Konflik signifikan: ${evidenceSummary.has_significant_conflict ? 'ya' : 'tidak'}.`);
+      Object.assign(state, { probs, clarified: true, question: null, evidence_summary: evidenceSummary });
       const [status, summary, alreadySaved] = await this.decide(caseId, trace, state);
       if (!alreadySaved) {
         const ranked = Object.entries(state.probs as Record<string, number>).sort((a, b) => b[1] - a[1]);

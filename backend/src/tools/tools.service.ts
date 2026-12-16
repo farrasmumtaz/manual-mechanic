@@ -316,6 +316,9 @@ export class ToolsService {
       const highRisk = [a.risk, approvedCase?.risk, state.risk, state.plan?.risk, assessRisk(analysis.label, analysis.components, analysis.flags)].includes('tinggi');
       const approved = a.approved === true && !!state.approved_by && approvedCase?.status === 'menunggu_persetujuan' && !!state.plan;
       if (highRisk && !approved) return { error: 'tindakan berisiko tinggi membutuhkan persetujuan manusia', requires_approval: true };
+      if (state.evidence_summary?.has_significant_conflict && !approved) {
+        return { error: 'Konflik bukti signifikan memerlukan klarifikasi atau persetujuan manusia sebelum perbaikan otomatis.', requires_approval: true };
+      }
       const confidence = state.plan?.confidence ?? analysis.confidence;
       if (confidence < CONFIG.CONF_ACT && !approved) return { error: 'Keyakinan diagnosis belum cukup untuk perbaikan otomatis. Minta klarifikasi atau eskalasi inspeksi.', requires_clarification: true };
       if (analysis.label === 'normal' && !approved && (!state.plan?.fault || state.plan.fault === 'normal')) return { error: 'Belum ada diagnosis gangguan untuk perbaikan. Gunakan jalur inspeksi.' };
