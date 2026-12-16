@@ -178,6 +178,30 @@ export function CaseDetail({ id, role, labels, flash, onChanged, overview, updat
               </details>
             </section>
           )}
+          {context.data?.procurement_readiness && (
+            <section className="callout" aria-label="Kesiapan pengadaan">
+              <div className="row wrap" style={{ justifyContent: 'space-between' }}>
+                <b>Kesiapan pengadaan</b>
+                <span className="plate">
+                  {context.data.procurement_readiness.status === 'ready_for_draft_po'
+                    ? 'Siap draf PO'
+                    : context.data.procurement_readiness.status === 'stock_sufficient'
+                      ? 'Stok mencukupi'
+                      : 'Tertahan'}
+                </span>
+              </div>
+              <ul style={{ marginTop: 8 }}>
+                {context.data.procurement_readiness.checks.map((chk) => (
+                  <li key={chk.key}>
+                    <span className="mono">{chk.ok ? '✓' : '✗'}</span> <b>{chk.label}:</b> {chk.detail}
+                  </li>
+                ))}
+              </ul>
+              {context.data.procurement_readiness.blockers.length > 0 && (
+                <p className="sub">Penahan aktif: {context.data.procurement_readiness.blockers.join(' · ')}</p>
+              )}
+            </section>
+          )}
           {c.status === 'dieskalasi' && <p>Kasus memerlukan pemeriksaan teknisi senior. Periksa work order terkait di bawah untuk penanggung jawab dan jadwal; jika belum ada, koordinasikan dengan supervisor.</p>}
           {(c.status !== 'menunggu_persetujuan' || !c.plan) && relatedInfo}
         </div>

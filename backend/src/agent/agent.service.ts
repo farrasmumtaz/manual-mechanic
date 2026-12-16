@@ -426,6 +426,7 @@ export class AgentService {
       if (!c || c.status !== 'menunggu_persetujuan') return { error: 'kasus tidak menunggu persetujuan' };
       if (!c.state?.plan) return { error: 'kasus ini tidak memiliki rencana tindakan untuk disetujui' };
       c.state.approved_by = by;
+      c.state.approved_evidence_assessed_at = c.state.evidence_summary?.assessed_at ?? null;
       await this.cases.save(caseId, this.cases.trace(caseId, c.trace), c.status, c.state, { fault: c.fault, conf: c.confidence, risk: c.risk, summary: c.summary });
       const trace = this.cases.trace(caseId, c.trace);
       trace.add('decision', 'Disetujui supervisor', `Tindakan dijalankan setelah persetujuan manusia (${by}).`);

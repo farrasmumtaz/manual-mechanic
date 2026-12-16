@@ -53,11 +53,21 @@ export interface Case {
   trace?: TraceItem[]; question?: string | null; plan?: { fault: string; confidence: number; risk: string; citation: string; advice?: string } | null; probs?: Record<string, number> | null;
   evidence_summary?: EvidenceSummary | null;
 }
+export interface ProcurementReadiness {
+  status: 'ready_for_draft_po' | 'stock_sufficient' | 'blocked';
+  pump_id: string;
+  component_id: string | null;
+  part_id: string | null;
+  required_qty: number;
+  checks: { key: string; label: string; ok: boolean; detail: string }[];
+  blockers: string[];
+}
 export interface CaseContext {
   related: { id: string; status: string; fault: string | null; created_at: number }[];
   orders: WorkOrder[];
   recent_closed: WorkOrder[];
   preview: { title: string; priority: string; part: string | null; stock: number | null; inventory_found: boolean; skill: string; senior: boolean; existing_order: string | null } | null;
+  procurement_readiness?: ProcurementReadiness | null;
 }
 export interface WorkOrder {
   id: string; pump_id: string; case_id: string; title: string; description: string; priority: string; status: string;

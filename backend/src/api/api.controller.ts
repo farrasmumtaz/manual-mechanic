@@ -156,7 +156,21 @@ export class ApiController {
       const existing = await this.db.client.workOrder.findFirst({ where: { pump_id: c.pump_id, title, status: { notIn: ['selesai', 'dibatalkan'] } }, select: { id: true } });
       preview = { title, priority: ['rendah', 'sedang', 'tinggi'].includes(plan.risk) ? plan.risk : 'sedang', part, stock: inventory ? Number(inventory.stock) : null, inventory_found: !!inventory, skill: FAULT_SKILL[plan.fault] ?? 'mekanik', senior: plan.risk === 'tinggi', existing_order: existing?.id ?? null };
     }
-    return { related, orders: orders.map((order) => ({ ...order, technician: order.technician?.name ?? null })), recent_closed: recentClosed.map((order) => ({ ...order, technician: order.technician?.name ?? null })), preview };
+    let procurement_readiness: any = null;
+    if (this.tools && typeof this.tools.check_procurement_readiness === 'function') {
+      try {
+        procurement_readiness = await this.tools.check_procurement_readiness({
+          pump_id: c.pump_id,
+          component_id: c.component_id ?? undefined,
+          case_id: id,
+          spare_part_id: preview?.part ?? undefined,
+          required_qty: 1,
+        });
+      } catch {
+        procurement_readiness = null;
+      }
+    }
+    return { related, orders: orders.map((order) => ({ ...order, technician: order.technician?.name ?? null })), recent_closed: recentClosed.map((order) => ({ ...order, technician: order.technician?.name ?? null })), preview, procurement_readiness };
   }
 
   @Post('cases/:id/answer')
