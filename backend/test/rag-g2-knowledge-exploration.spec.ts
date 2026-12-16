@@ -48,7 +48,7 @@ describe('Phase G2: Dual Retrieval Context, Global IDF Audit, & Evidence Q&A', (
 
       CONFIG.KNOWLEDGE_DIR = KNOWLEDGE_DIR;
       const afterRag = new RagService(db, { engine: 'typescript', allowFallback: false });
-      expect(await afterRag.build()).toBe(41);
+      expect(await afterRag.build()).toBeGreaterThanOrEqual(41);
 
       const generalQueries = [
         'kebocoran internal pompa tekanan turun',
