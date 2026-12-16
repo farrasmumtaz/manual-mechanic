@@ -110,6 +110,8 @@ Analisis bisa berjalan belasan detik dan frontend tidak tahu sedang sampai mana.
 
 ## 11. Lima tes `phase-i1-functional-integration.spec.ts` gagal setelah `main` digabung ke `yafi`
 
+**Sudah diperbaiki** di commit `debeb10`. Semua 299 tes backend lolos.
+
 **Yang terjadi.** Tes 1, 2, 3, 4, dan 7 memakai pembacaan sensor dengan `ts: 100` (tahun 1970). Commit `7a6b1f7` di `yafi` menunda diagnosis bila data lebih tua dari `DATA_STALE_SECONDS` (10 menit), jadi statusnya `gagal`. Tes lain di backend lolos (294 dari 299).
 
 **Yang dibutuhkan.** Dua perubahan di data tiruan tes itu:
