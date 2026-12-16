@@ -196,7 +196,86 @@ export const api = {
       `/developer/performance${runId ? `?run=${encodeURIComponent(runId)}` : ''}`,
       { signal },
     ),
+  knowledgeDocuments: (signal?: AbortSignal) => req<KnowledgeDocumentSummary[]>('/knowledge/documents', { signal }),
+  knowledgeSearch: (body: KnowledgeExploreRequest) => post<KnowledgeExploreResponse>('/knowledge/search', body),
+  knowledgeAsk: (body: KnowledgeExploreRequest) => post<KnowledgeAskResponse>('/knowledge/ask', body),
 };
+
+export interface KnowledgeDocumentSummary {
+  file: string;
+  title: string;
+  scope: 'general' | 'specific';
+  manufacturer: string | null;
+  publisher: string | null;
+  source_host: string | null;
+  document_number: string | null;
+  revision: string | null;
+  url: string | null;
+  source_sha256: string | null;
+  rights_status: string | null;
+  applicability_count: number;
+  applicability_status: 'unverified_runtime_empty' | 'verified_assets_mapped' | 'general_reference';
+  chunk_count: number;
+  sections: { section: string; heading: string; pdf_page?: number; printed_page?: string }[];
+}
+
+export interface KnowledgeExploreRequest {
+  query: string;
+  k?: number;
+  document_number?: string;
+  manufacturer?: string;
+  model?: string;
+  series?: string;
+  scope?: 'general' | 'specific';
+}
+
+export interface KnowledgeHit {
+  source: string;
+  locator: string;
+  heading: string;
+  score: number;
+  kind: string;
+  citation: string;
+  text: string;
+  scope?: 'general' | 'specific';
+  document?: {
+    scope: 'general' | 'specific';
+    manufacturer?: string;
+    document_number?: string;
+    revision?: string;
+    url?: string;
+  };
+  location?: { section?: string; pdf_page?: number; printed_page?: string };
+}
+
+export interface KnowledgeExploreResponse {
+  context: 'knowledge_exploration';
+  read_only: true;
+  applicability_disclaimer: string;
+  hits: KnowledgeHit[];
+}
+
+export interface KnowledgeAskResponse {
+  context: 'knowledge_exploration';
+  read_only: true;
+  abstained: boolean;
+  mode: 'abstention' | 'llm_grounded' | 'extractive_grounded';
+  answer: string;
+  safety_notice: string;
+  applicability_disclaimer: string;
+  citations: Array<{
+    source: string;
+    locator: string;
+    citation: string;
+    score: number;
+    document_number?: string;
+    revision?: string;
+    url?: string;
+    pdf_page?: number;
+    printed_page?: string;
+  }>;
+  hits: KnowledgeHit[];
+}
 
 export interface PerformanceEngineMetrics {
   independent_runs: number;

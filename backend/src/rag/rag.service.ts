@@ -23,10 +23,44 @@ type CitationLocation = { section?: string; pdf_page?: number; printed_page?: st
 interface ManualMetadata {
   scope: 'general' | 'specific';
   manufacturer?: string;
+  publisher?: string;
+  source_host?: string;
   document_number?: string;
   revision?: string;
   url?: string;
+  source_sha256?: string;
+  rights_status?: string;
+  covered_model?: string;
+  covered_series?: string;
   applicability?: { component_id: string; model: string; series: string; source: string; reviewed_by: string }[];
+}
+
+export interface KnowledgeExploreFilters {
+  k?: number;
+  document_number?: string;
+  manufacturer?: string;
+  model?: string;
+  series?: string;
+  scope?: 'general' | 'specific';
+}
+
+export interface KnowledgeDocumentSummary {
+  file: string;
+  title: string;
+  scope: 'general' | 'specific';
+  manufacturer: string | null;
+  publisher: string | null;
+  source_host: string | null;
+  document_number: string | null;
+  revision: string | null;
+  url: string | null;
+  source_sha256: string | null;
+  rights_status: string | null;
+  applicability_count: number;
+  applicability_status: 'unverified_runtime_empty' | 'verified_assets_mapped' | 'general_reference';
+  applicability: NonNullable<ManualMetadata['applicability']>;
+  chunk_count: number;
+  sections: { section: string; heading: string; pdf_page?: number; printed_page?: string }[];
 }
 interface ManualComponent {
   id: string;
@@ -221,6 +255,9 @@ export class RagService {
 
     const chunkById = new Map<string, Chunk>();
     const engineInputs = chunks.map((c) => {
+      if (!c.id || chunkById.has(c.id)) {
+        throw new Error(`Invalid or duplicate chunk ID during RAG build: ${c.id}`);
+      }
       chunkById.set(c.id, c);
       return { id: c.id, text: c.text };
     });
@@ -295,6 +332,102 @@ export class RagService {
     }
     const rawHits = this.engine.search(query, eligibleIds, k);
     return { hits: this.formatHits(snap, eligibleSet, rawHits), internalUs: null };
+  }
+
+  /**
+   * Context 2 (Read-only Knowledge Exploration): lists manual documents and provenance
+   * without claiming applicability to any unverified plant asset.
+   */
+  async listKnowledgeDocuments(): Promise<KnowledgeDocumentSummary[]> {
+    if (!this.snapshot.chunks.length) await this.build();
+    const byFile = new Map<string, KnowledgeDocumentSummary>();
+    for (const c of this.snapshot.chunks) {
+      if (c.kind !== 'manual') continue;
+      let doc = byFile.get(c.file);
+      if (!doc) {
+        const m = c.manual ?? { scope: 'general' as const };
+        const app = Array.isArray(m.applicability) ? m.applicability : [];
+        const applicability_status =
+          m.scope === 'general'
+            ? 'general_reference'
+            : app.length > 0
+              ? 'verified_assets_mapped'
+              : 'unverified_runtime_empty';
+        doc = {
+          file: c.file,
+          title: c.source,
+          scope: m.scope,
+          manufacturer: m.manufacturer ?? null,
+          publisher: m.publisher ?? null,
+          source_host: m.source_host ?? null,
+          document_number: m.document_number ?? null,
+          revision: m.revision ?? null,
+          url: m.url ?? null,
+          source_sha256: m.source_sha256 ?? null,
+          rights_status: m.rights_status ?? (m.scope === 'general' ? 'internal_reference' : null),
+          applicability_count: app.length,
+          applicability_status,
+          applicability: app,
+          chunk_count: 0,
+          sections: [],
+        };
+        byFile.set(c.file, doc);
+      }
+      doc.chunk_count++;
+      doc.sections.push({
+        section: c.location?.section ?? c.locator,
+        heading: c.heading,
+        pdf_page: c.location?.pdf_page,
+        printed_page: c.location?.printed_page,
+      });
+    }
+    return [...byFile.values()];
+  }
+
+  /**
+   * Context 2 (Read-only Knowledge Exploration): searches manual chunks by document/manufacturer/model/series
+   * without modifying or bypassing `search()` (Asset Diagnosis context).
+   */
+  async exploreKnowledge(query: string, filters: KnowledgeExploreFilters = {}) {
+    if (!this.snapshot.chunks.length) await this.build();
+    const snap = this.snapshot;
+    const norm = (v?: string) => (typeof v === 'string' ? v.trim().toLowerCase() : '');
+    const fDoc = norm(filters.document_number);
+    const fMfg = norm(filters.manufacturer);
+    const fModel = norm(filters.model);
+    const fSeries = norm(filters.series);
+
+    const eligibleIds: string[] = [];
+    const eligibleSet = new Set<string>();
+    for (const c of snap.chunks) {
+      if (c.kind !== 'manual') continue;
+      const m = c.manual ?? { scope: 'general' as const };
+      if (filters.scope && m.scope !== filters.scope) continue;
+      if (fDoc && norm(m.document_number) !== fDoc) continue;
+      if (fMfg && !norm(m.manufacturer).includes(fMfg)) continue;
+      if (fModel) {
+        const hay = `${c.source} ${m.covered_model ?? ''} ${m.document_number ?? ''}`.toLowerCase();
+        const appMatch = (m.applicability ?? []).some((a) => norm(a.model) === fModel);
+        if (!hay.includes(fModel) && !appMatch) continue;
+      }
+      if (fSeries) {
+        const hay = `${c.source} ${m.covered_series ?? ''}`.toLowerCase();
+        const appMatch = (m.applicability ?? []).some((a) => norm(a.series) === fSeries);
+        if (!hay.includes(fSeries) && !appMatch) continue;
+      }
+      eligibleIds.push(c.id);
+      eligibleSet.add(c.id);
+    }
+
+    const k = Math.min(10, Math.max(1, Number(filters.k) || 5));
+    const rawHits = eligibleIds.length ? this.engine.search(query, eligibleIds, k) : [];
+    return {
+      context: 'knowledge_exploration' as const,
+      read_only: true as const,
+      applicability_disclaimer:
+        'Mode eksplorasi referensi bersifat read-only dan tidak menyatakan kecocokan atau applicability terhadap aset pabrik sebelum identitas komponen terverifikasi.',
+      hits: this.formatHits(snap, eligibleSet, rawHits),
+    };
   }
 
   /** Benchmark-only breakdown of eligibility filtering, engine search, and citation construction. */

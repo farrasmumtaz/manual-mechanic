@@ -17,6 +17,7 @@ import SupervisorTasks from './components/SupervisorTasks';
 import TeamManagement from './components/TeamManagement';
 import WorkflowGuide from './components/WorkflowGuide';
 import PerformanceLab from './components/PerformanceLab';
+import KnowledgeBase from './components/KnowledgeBase';
 import { canSupervise } from './types';
 import type { Role, AuthUser, DemoSessionInfo } from './types';
 import SessionGate from './SessionGate';
@@ -34,6 +35,7 @@ const TABS: [Tab, string][] = [
   ['pengadaan', 'Pengadaan'],
   ['tim', 'Tim'],
   ['asisten', 'Asisten'],
+  ['pengetahuan', 'Basis pengetahuan'],
 ];
 
 const store = {
@@ -193,6 +195,7 @@ function Workspace({
             {stop('kasus', 'Kasus', waiting > 0 ? <span className="count warn">{waiting}</span> : undefined)}
             {stop('wo', 'Work order', woOpen > 0 ? <span className="count">{woOpen}</span> : undefined)}
             {stop('asisten', 'Asisten')}
+            {stop('pengetahuan', 'Basis pengetahuan')}
           </div>
           <div className="rail-group">
             <div className="rail-group-label">Suku cadang</div>
@@ -298,6 +301,7 @@ function Workspace({
       {(!user || demoSession) && tab === 'profil' && <div className="page"><p className="notice warn" role="status">Halaman profil hanya tersedia saat login akun aktif.</p></div>}
       {tab === 'tugas' && (canSupervise(role) ? <SupervisorTasks role={role} onOpenCase={openCase} flash={flash} onChanged={refresh} /> : <WorkOrders role={role} mine flash={flash} onChanged={refresh} onOpenCase={openCase} />)}
       {tab === 'tim' && !demoSession && <TeamManagement role={role} />}
+      {tab === 'pengetahuan' && <KnowledgeBase />}
       {tab === 'performance' && (canSupervise(role) && !demoSession
         ? <PerformanceLab />
         : <div className="page"><p className="notice warn" role="status">Performance Lab hanya tersedia untuk owner atau supervisor di luar sesi demo.</p></div>)}
