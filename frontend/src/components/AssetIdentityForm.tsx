@@ -43,7 +43,7 @@ export default function AssetIdentityForm({ pumpId, simulator, component, onSave
     finally { setBusy(false); }
   };
   return <details className="card card-b">
-    <summary>Kelola identitas HPU dan komponen</summary>
+    <summary>Data mesin dan komponen</summary>
     {simulator && <p className="sub">Unit simulator. Dokumentasi publik dicatat sebagai referensi produk.</p>}
     <label className="field">Data yang dikelola
       <select className="sel" value={mode} disabled={busy} onChange={(event) => {

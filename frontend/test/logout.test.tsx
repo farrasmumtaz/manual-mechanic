@@ -22,10 +22,10 @@ it('opens the dashboard after logout from profile and login as a different accou
   await screen.findByText('account-A:profil');
   fireEvent.click(screen.getByText('Logout'));
   await screen.findByText('Masuk ke ManualMechanic');
-  fireEvent.change(screen.getByLabelText('Username'), { target: { value: 'account-B' } });
+  fireEvent.change(screen.getByLabelText('Nama pengguna'), { target: { value: 'account-B' } });
   fireEvent.change(screen.getByLabelText('Kata sandi'), { target: { value: 'test-password' } });
   fireEvent.click(screen.getByRole('button', { name: 'Masuk' }));
-  await screen.findByText('account-B:ringkasan');
+  await screen.findByText('account-B:tugas');
   expect(window.location.pathname + window.location.search + window.location.hash).toBe('/');
 });
 
@@ -35,7 +35,7 @@ it('keeps the route when login is rejected', async () => {
   vi.spyOn(api, 'login').mockRejectedValue(new Error('Kata sandi salah'));
   render(<SessionGate>{() => <span>Private</span>}</SessionGate>);
   await screen.findByText('Masuk ke ManualMechanic');
-  fireEvent.change(screen.getByLabelText('Username'), { target: { value: 'account-B' } });
+  fireEvent.change(screen.getByLabelText('Nama pengguna'), { target: { value: 'account-B' } });
   fireEvent.change(screen.getByLabelText('Kata sandi'), { target: { value: 'wrong-password' } });
   fireEvent.click(screen.getByRole('button', { name: 'Masuk' }));
   await screen.findByText('Kata sandi salah');

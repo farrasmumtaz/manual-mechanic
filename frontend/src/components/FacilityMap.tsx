@@ -240,14 +240,14 @@ export default function FacilityMap({ ov, updated, freshness, demoRole = false, 
   const isExplodedView = Boolean(pump && explosion.phase !== 'overview');
 
   return <div className="page facility-page">
-    <div className="page-head"><div><h1>Peta kondisi</h1><p>Klik mesin untuk zoom, membelah casing, dan memeriksa sparepart serta 17 sensor input model ML. Klik area kosong atau tekan Esc untuk menutup.</p></div></div>
+    <div className="page-head"><div><h1>Ruang kendali</h1><p>Klik mesin untuk melihat bagian dalamnya. Klik area kosong atau tekan Esc untuk kembali.</p></div></div>
     {(ov.simulator || ov.ml.source === 'demo_synthetic' || demoRole) && <div className="notice warn facility-demo">Demo: {[ov.simulator && 'sensor simulasi', ov.ml.source === 'demo_synthetic' && 'model dilatih dengan data sintetis', demoRole && 'peran demo bukan autentikasi'].filter(Boolean).join(' · ')}.</div>}
     {!ov.ml.ok && <div className="notice bad">Layanan ML tidak tersedia. Status terakhir mungkin belum mencerminkan kondisi terbaru.</div>}
     <section className="facility card" aria-labelledby="facility-title">
       <div className="facility-head">
         <div>
-          <h2 id="facility-title">Peta kondisi unit <span className="badge b-info">Visualisasi representatif</span></h2>
-          <p>Model detail Blender (Draco GLB) memetakan seluruh 17 sensor &amp; 34 fitur ML UCI. {pump ? <strong>{PHASE_LABEL[explosion.phase]}</strong> : ''}</p>
+          <h2 id="facility-title">Peta kondisi mesin</h2>
+          <p>Gambar 3D ini ilustrasi, warnanya mengikuti kondisi sebenarnya. {pump ? <strong>{PHASE_LABEL[explosion.phase]}</strong> : ''}</p>
         </div>
         {freshness ?? (updated != null && <span className="sub">Pembaruan terakhir: <time className="mono" dateTime={new Date(updated).toISOString()}>{new Date(updated).toLocaleTimeString('id-ID')}</time></span>)}
       </div>
@@ -327,16 +327,17 @@ export default function FacilityMap({ ov, updated, freshness, demoRole = false, 
           </div></div>
 
           {pump && <div className="facility-panel">
-            <div className="facility-panel-head"><h3>Unit terpilih</h3><button className="btn sm" onClick={() => { setZoom(1); setPan([0, 0]); setSelectedItem(null); setExplosion(createInitialExplosionState()); onSelect(null); }}>Tutup</button></div>
+            <div className="facility-panel-head"><h3>Mesin terpilih</h3><button className="btn sm" onClick={() => { setZoom(1); setPan([0, 0]); setSelectedItem(null); setExplosion(createInitialExplosionState()); onSelect(null); }}>Tutup</button></div>
             <strong><span className="plate">{pump.id}</span> · {pump.name}</strong>
             <span className="sub">{pump.location} · {pump.model}</span>
-            <div className="row wrap"><StateBadge state={pump.status.state} /><span className="badge b-info">{PHASE_LABEL[explosion.phase]}</span></div>
-            <dl className="facility-facts"><div><dt>Dugaan model</dt><dd>{label && label !== 'sensor' ? ov.fault_labels[label] ?? label : 'Belum tersedia'}</dd></div><div><dt>Keyakinan</dt><dd className="num">{pct(pump.status.confidence)}</dd></div><div><dt>Work order terbuka</dt><dd className="num">{pump.open_work_orders}</dd></div><div><dt>Kasus terbuka</dt><dd>{pump.open_case ? <span className="plate">{pump.open_case}</span> : 'Tidak ada'}</dd></div></dl>
+            <div className="row wrap"><StateBadge state={pump.status.state} stale={pump.status.stale} /><span className="badge b-info">{PHASE_LABEL[explosion.phase]}</span></div>
+            <dl className="facility-facts"><div><dt>Dugaan sistem</dt><dd>{label && label !== 'sensor' ? ov.fault_labels[label] ?? label : 'Belum tersedia'}</dd></div><div><dt>Keyakinan</dt><dd className="num">{pct(pump.status.confidence)}</dd></div><div><dt>Perintah kerja berjalan</dt><dd className="num">{pump.open_work_orders}</dd></div><div><dt>Masalah terbuka</dt><dd>{pump.open_case ? <span className="plate">{pump.open_case}</span> : 'Tidak ada'}</dd></div></dl>
             {pump.status.error && <p role="status">{pump.status.error}</p>}
+            {pump.status.stale_reason && <p role="status">Diagnosis ditunda: {pump.status.stale_reason}.</p>}
             {pump.status.flags && pump.status.flags.length > 0 && <p><b>Alasan perhatian:</b> {pump.status.flags.join('; ')}</p>}
             {analysisError && <p className="form-error" role="alert">{analysisError}</p>}
             <div className="row wrap">
-              {pump.open_case ? <button className="btn sm" onClick={() => onOpenCase(pump.open_case!)}>Buka kasus</button> : <button className="btn sm primary" disabled={analyzing || !ov.ml.ok || demoRole} title={demoRole ? 'Pembuatan kasus baru tidak tersedia di Sesi Demo; klik komponen merah di 3D untuk verifikasi & pengadaan.' : undefined} onClick={() => void analyze(pump.id)}>{analyzing ? 'Menganalisis…' : 'Analisis unit ini'}</button>}
+              {pump.open_case ? <button className="btn sm" onClick={() => onOpenCase(pump.open_case!)}>Buka masalah</button> : <button className="btn sm primary" disabled={analyzing || !ov.ml.ok || demoRole} title={demoRole ? 'Pembuatan kasus baru tidak tersedia di Sesi Demo; klik komponen merah di 3D untuk verifikasi & pengadaan.' : undefined} onClick={() => void analyze(pump.id)}>{analyzing ? 'Menganalisis…' : 'Analisis unit ini'}</button>}
               <button className="btn sm" onClick={() => onOpenUnit(pump.id)}>Lihat detail unit</button>
             </div>
 
@@ -386,7 +387,7 @@ export default function FacilityMap({ ov, updated, freshness, demoRole = false, 
             )}
 
             <div className="component-list-fallback" aria-label="Daftar komponen unit">
-              <h4>Komponen terpasang ({pump.id})</h4>
+              <h4>Bagian mesin ({pump.id})</h4>
               {componentsQuery.isLoading ? <span className="sub">Memuat komponen…</span> : (
                 <div className="component-list-grid">
                   {components.map((comp) => {
@@ -451,7 +452,7 @@ export default function FacilityMap({ ov, updated, freshness, demoRole = false, 
           />
         )}
 
-        <details className="facility-unit-list"><summary>Pilih dari daftar unit</summary><div className="facility-units" aria-label="Pilih unit pada peta">{ov.pumps.map((item) => <button key={item.id} className={`facility-unit ${pump?.id === item.id ? 'is-selected' : ''}`} aria-pressed={pump?.id === item.id} onClick={() => selectUnit(item.id)}><span>{item.id}</span><StateBadge state={item.status.state} /></button>)}</div></details>
+        <details className="facility-unit-list"><summary>Pilih dari daftar mesin</summary><div className="facility-units" aria-label="Pilih unit pada peta">{ov.pumps.map((item) => <button key={item.id} className={`facility-unit ${pump?.id === item.id ? 'is-selected' : ''}`} aria-pressed={pump?.id === item.id} onClick={() => selectUnit(item.id)}><span>{item.id}</span><StateBadge state={item.status.state} stale={item.status.stale} /></button>)}</div></details>
       </>}
     </section>
   </div>;

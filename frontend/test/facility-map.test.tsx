@@ -18,15 +18,15 @@ it('selects an actual unit and keeps its unavailable status and case accessible'
   const openCase = vi.fn();
   const openUnit = vi.fn();
   const view = render(<FacilityMap ov={ov} selected={null} onSelect={select} onOpenCase={openCase} onOpenUnit={openUnit} />);
-  expect(screen.queryByText('Unit terpilih')).toBeNull();
-  fireEvent.click(screen.getByText('Pilih dari daftar unit'));
+  expect(screen.queryByText('Mesin terpilih')).toBeNull();
+  fireEvent.click(screen.getByText('Pilih dari daftar mesin'));
   const list = screen.getByLabelText('Pilih unit pada peta');
   fireEvent.click(within(list).getByRole('button', { name: /Pump-02/ }));
   expect(select).toHaveBeenCalledWith('Pump-02');
   view.rerender(<FacilityMap ov={ov} selected="Pump-02" onSelect={select} onOpenCase={openCase} onOpenUnit={openUnit} />);
   expect(within(list).getByRole('button', { name: /Pump-02/ }).getAttribute('aria-pressed')).toBe('true');
   expect(screen.getByText('C-002')).toBeTruthy();
-  fireEvent.click(screen.getByRole('button', { name: 'Buka kasus' }));
+  fireEvent.click(screen.getByRole('button', { name: 'Buka masalah' }));
   expect(openCase).toHaveBeenCalledWith('C-002');
   fireEvent.click(screen.getByRole('button', { name: 'Lihat detail unit' }));
   expect(openUnit).toHaveBeenCalledWith('Pump-02');
@@ -58,7 +58,7 @@ it('zooms relative to the fitted view and resets the selection', async () => {
   expect(scene.getAttribute('data-rotation')).toBe('0');
   expect(scene.getAttribute('data-focus-selected')).toBe('false');
   expect(select).not.toHaveBeenCalled();
-  expect(screen.getByText('Unit terpilih')).toBeTruthy();
+  expect(screen.getByText('Mesin terpilih')).toBeTruthy();
 });
 
 it('starts analysis for a selected unit without a case and displays its status flags', async () => {

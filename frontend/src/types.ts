@@ -11,6 +11,7 @@ export interface PumpStatus {
   state: 'normal' | 'waspada' | 'kritis' | 'sensor' | 'tidak ada data' | 'ml_error';
   label?: string; confidence?: number; probs?: Record<string, number>; flags?: string[];
   suspect?: string[]; components?: Record<string, Comp>; is_anomaly?: boolean; anomaly_score?: number; threshold?: number; error?: string;
+  stale?: boolean; stale_reason?: string;
 }
 export interface Pump {
   is_demo?: boolean;
@@ -52,6 +53,7 @@ export interface WorkOrder {
   technician: string | null; scheduled_at: string | null; part: string; created_at: number;
   technician_id?: string | null; assignment_reason?: string | null;
   can_complete?: boolean;
+  component_id?: string | null;
 }
 export interface AssignmentOptions {
   work_order_id: string; current_technician_id: string | null; status: string;

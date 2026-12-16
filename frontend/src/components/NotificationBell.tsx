@@ -21,18 +21,18 @@ export default function NotificationBell({ onOpenCase, demo = false }: { onOpenC
   }, []);
   const unread = inbox.data?.unread ?? 0;
   return <details className="notification-bell" ref={details}>
-    <summary aria-label={demo ? 'Notifikasi operasional, mode demo' : `Notifikasi, ${unread} belum dibaca`} title="Notifikasi operasional">
+    <summary aria-label={demo ? 'Pemberitahuan, mode demo' : `Pemberitahuan, ${unread} belum dibaca`} title="Pemberitahuan">
       <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4" /></svg>
       {unread > 0 && <span className="notification-count">{unread > 99 ? '99+' : unread}</span>}
     </summary>
-    <section className="notification-panel card card-b" aria-label="Notifikasi operasional">
-      <h3>Notifikasi operasional</h3><RequestState {...inbox} retry={inbox.refresh} />
+    <section className="notification-panel card card-b" aria-label="Pemberitahuan">
+      <h3>Pemberitahuan</h3><RequestState {...inbox} retry={inbox.refresh} />
       {error && <div className="notice bad" role="alert">{error}</div>}
-      {!!inbox.data?.approvalCount && <div className="callout warn"><b>{inbox.data.approvalCount} kasus menunggu supervisor</b>{inbox.data.approvals.map((item) => <button type="button" className="link-button" key={item.id} onClick={() => { if (details.current) details.current.open = false; onOpenCase(item.id); }}><span className="plate">{item.id}</span> · {item.pump_id ?? 'Beberapa unit'}</button>)}</div>}
-      {demo && <p className="sub">Mode demo: notifikasi hanya dapat dilihat; status dibaca tidak disimpan.</p>}
+      {!!inbox.data?.approvalCount && <div className="callout warn"><b>{inbox.data.approvalCount} masalah menunggu keputusan</b>{inbox.data.approvals.map((item) => <button type="button" className="link-button" key={item.id} onClick={() => { if (details.current) details.current.open = false; onOpenCase(item.id); }}><span className="plate">{item.id}</span> · {item.pump_id ?? 'Beberapa mesin'}</button>)}</div>}
+      {demo && <p className="sub">Mode demo: pemberitahuan hanya bisa dilihat.</p>}
       {inbox.data && <>{!demo && <button type="button" className="btn sm" disabled={busy || !unread} onClick={async () => {
         setBusy(true); setError(''); try { await api.readInbox(inbox.data?.notifications[0]?.id ?? 0); await inbox.refresh(); } catch (failure: unknown) { setError(errorMessage(failure)); } finally { setBusy(false); }
-      }}>Tandai semua dibaca</button>}<ul className="notification-list">{inbox.data.notifications.map((item) => <li key={item.id} className={item.read ? '' : 'unread'}><b>{item.recipient}</b><p>{item.message}</p><span className="sub">{fmtTime(item.ts)} · {item.status}</span></li>)}</ul>{inbox.data.notifications.length === 0 && <p className="sub">Belum ada notifikasi.</p>}</>}
+      }}>Tandai semua dibaca</button>}<ul className="notification-list">{inbox.data.notifications.map((item) => <li key={item.id} className={item.read ? '' : 'unread'}><b>{item.recipient}</b><p>{item.message}</p><span className="sub">{fmtTime(item.ts)} · {item.status}</span></li>)}</ul>{inbox.data.notifications.length === 0 && <p className="sub">Belum ada pemberitahuan.</p>}</>}
     </section>
   </details>;
 }

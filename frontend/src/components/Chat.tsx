@@ -77,7 +77,7 @@ export default function Chat({ username, useLlm, onOpenCase, onChanged }: { user
 
   return (
     <div className="page" style={{ maxWidth: 860 }}>
-      <div className="page-head"><div><h1>Asisten lapangan</h1><p>Laporan teknisi masuk ke kasus yang sama dengan anomali dari sensor.{useLlm ? ' Mode LLM aktif.' : ''}</p></div></div>
+      <div className="page-head"><div><h1>Tanya asisten</h1><p>Ceritakan gejala mesin atau tanyakan isi manual. Laporan Anda tercatat bersama data sensornya.</p></div></div>
       <div className="row wrap"><button type="button" className="btn sm" disabled={busy || readingImage} onClick={() => setConfirmClear(true)}>Percakapan baru</button></div>
       {storageFailed && <div className="notice warn" role="status">Browser tidak mengizinkan penyimpanan riwayat. Percakapan hanya bertahan selama halaman terbuka.</div>}
       <div className="card chat">
@@ -97,14 +97,14 @@ export default function Chat({ username, useLlm, onOpenCase, onChanged }: { user
               )}
             </div>
           ))}
-          {busy && <div className="msg agent sub">Agent bekerja…</div>}
+          {busy && <div className="msg agent sub">Asisten sedang mencari jawaban…</div>}
           <div ref={end} />
         </div>
         <div className="chips">{SUGGEST.map((s) => <button key={s} className="chip" disabled={busy || readingImage || !!attachment} onClick={() => send(s)}>{s}</button>)}</div>
         <div className="chat-attachment-area">
           {attachment && <div className="chat-attachment"><img src={`data:${attachment.image.mimeType};base64,${attachment.image.data}`} alt="Pratinjau lampiran" /><span>{attachment.name}</span><button type="button" className="btn sm" disabled={busy} onClick={() => { setAttachment(null); setImageError(''); }}>Hapus gambar</button></div>}
           {imageError && <p className="notice bad" role="alert">{imageError}</p>}
-          {(readingImage || !useLlm) && <p className="sub" id="chat-image-help">{readingImage ? 'Membaca gambar…' : 'Aktifkan Mode LLM untuk mengirim gambar.'}</p>}
+          {(readingImage || !useLlm) && <p className="sub" id="chat-image-help">{readingImage ? 'Membaca gambar…' : 'Nyalakan Jawaban AI lengkap di pengaturan untuk mengirim gambar.'}</p>}
         </div>
         <form className="composer" onSubmit={(e) => { e.preventDefault(); void send(text); }}>
           <input ref={fileInput} type="file" accept="image/jpeg,image/png,image/webp" aria-label="Unggah gambar" aria-describedby={readingImage || !useLlm ? 'chat-image-help' : undefined} hidden disabled={busy || readingImage || !useLlm} onChange={chooseImage} />

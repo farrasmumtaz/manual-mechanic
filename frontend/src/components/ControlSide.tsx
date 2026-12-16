@@ -4,7 +4,9 @@ import { api } from '../api';
 import { queryClient } from '../queryClient';
 import type { Overview, Pump } from '../types';
 import { errorMessage } from '../usePolling';
-import { StateBadge, pct } from './ui';
+import { FAULT, problemTitle } from '../plain';
+import { poName } from '../tasks';
+import { StateBadge } from './ui';
 import { COMPONENT_LINE, Route, caseJourney, poJourney } from './Route';
 
 const URGENCY: Record<string, number> = { kritis: 0, sensor: 1, ml_error: 1, waspada: 2, 'tidak ada data': 3, normal: 4 };
@@ -41,7 +43,7 @@ export default function ControlSide({ ov, demo = false, selected, onSelect, onOp
   onSelect: (id: string) => void;
   onOpenUnit: (id: string) => void;
   onOpenCase: (id: string) => void;
-  onOpenProcurement: () => void;
+  onOpenProcurement: (id?: string) => void;
   flash: (m: string) => void;
   refresh: () => void;
 }) {
@@ -72,65 +74,50 @@ export default function ControlSide({ ov, demo = false, selected, onSelect, onOp
   const count = (s: string) => ov.pumps.filter((p) => p.status.state === s).length;
   const triage = async () => {
     setBusy(true);
-    try { const r = await api.triage(); flash(`Analisis prioritas selesai: ${r.cases.length} unit diproses.`); refresh(); void cases.refetch(); }
+    try { const r = await api.triage(); flash(`Pemeriksaan selesai: ${r.cases.length} mesin diperiksa.`); refresh(); void cases.refetch(); }
     catch (e: unknown) { flash(errorMessage(e)); }
     finally { setBusy(false); }
   };
 
   return (
-    <aside className="control-side" aria-label="Papan unit dan jalur kasus">
+    <aside className="control-side" aria-label="Daftar mesin dan pekerjaan">
       <section className="side-section" aria-labelledby="board-title">
         <div className="side-head">
-          <div><h2 id="board-title">Papan Unit</h2><span className="sub">Diurutkan dari yang paling mendesak</span></div>
-          <button type="button" className="btn sm primary" disabled={busy || demo} title={demo ? 'Analisis prioritas menulis ke data operasional, jadi tidak tersedia di sesi demo.' : undefined} onClick={triage}>{busy ? 'Menganalisis…' : 'Analisis prioritas'}</button>
+          <div><h2 id="board-title">Daftar mesin</h2><span className="sub">Yang paling mendesak di atas</span></div>
+          <button type="button" className="btn sm primary" disabled={busy || demo} title={demo ? 'Pemeriksaan baru tidak tersedia di mode demo.' : undefined} onClick={triage}>{busy ? 'Memeriksa…' : 'Periksa mesin bermasalah'}</button>
         </div>
-        {demo && <p className="sub" style={{ padding: '0 18px', margin: '0 0 10px' }}>Analisis prioritas menulis ke data operasional, jadi tidak tersedia di sesi demo.</p>}
+        {demo && <p className="sub" style={{ padding: '0 18px', margin: '0 0 10px' }}>Pemeriksaan baru tidak tersedia di mode demo.</p>}
         <div className="board-summary">
           <div className={count('kritis') ? 'is-bad' : ''}><b>{count('kritis')}</b><span>Kritis</span></div>
           <div className={count('waspada') ? 'is-warn' : ''}><b>{count('waspada')}</b><span>Waspada</span></div>
           <div><b>{count('normal')}</b><span>Normal</span></div>
-          <div><b>{ov.pumps.filter((p) => p.open_case).length}</b><span>Kasus</span></div>
+          <div><b>{ov.pumps.filter((p) => p.open_case).length}</b><span>Masalah</span></div>
         </div>
-        <ul className="board">
+        <ul className="machine-list">
           {ranked.map((p) => {
-            const label = p.status.label && p.status.label !== 'sensor' ? ov.fault_labels[p.status.label] ?? p.status.label : null;
+            const label = p.status.label;
+            const normal = p.status.state === 'normal';
+            const name = label && FAULT[label] ? FAULT[label].problem : label && label !== 'sensor' ? ov.fault_labels[label] ?? label : null;
             return (
-              <li
-                key={p.id}
-                ref={ref(p.id)}
-                data-state={p.status.state}
-                className={`board-row${changed.has(p.id) ? ' changed' : ''}${selected === p.id ? ' selected' : ''}`}
-                tabIndex={0}
-                aria-label={`${p.id} ${p.name}, status ${p.status.state}${changed.has(p.id) ? ', baru berubah' : ''}`}
-                onMouseEnter={() => acknowledge(p.id)}
-                onFocus={() => acknowledge(p.id)}
-                onClick={() => onSelect(p.id)}
-                onDoubleClick={() => onOpenUnit(p.id)}
-                onKeyDown={(e) => { if (e.key === 'Enter') onOpenUnit(p.id); else if (e.key === ' ') { e.preventDefault(); onSelect(p.id); } }}
-              >
-                <span className="lane" aria-hidden="true" />
-                <span className="plate">{p.id}</span>
-                <span className="who"><b>{p.name}</b><span>{label ? `Dugaan: ${label}` : p.location}{p.open_work_orders ? ` · ${p.open_work_orders} WO` : ''}</span></span>
-                <span className="meta"><StateBadge state={p.status.state} />{p.status.confidence != null && <span className="conf">yakin {pct(p.status.confidence)}</span>}</span>
+              <li key={p.id} ref={ref(p.id)} data-state={p.status.state} className={`${changed.has(p.id) ? 'changed' : ''}${selected === p.id ? ' selected' : ''}`.trim() || undefined} onMouseEnter={() => acknowledge(p.id)} onFocus={() => acknowledge(p.id)}>
+                <button type="button" className="machine-pick" aria-pressed={selected === p.id} aria-label={`Sorot ${p.id} ${p.name} di peta${changed.has(p.id) ? ', baru berubah' : ''}`} onClick={() => onSelect(p.id)}>
+                  <span className="row wrap"><span className="plate">{p.id}</span><StateBadge state={p.status.state} stale={p.status.stale} /></span>
+                  <b>{!normal && name ? name : p.name}</b>
+                  <span>{!normal && name ? `${p.name}, ${p.location}` : p.location}</span>
+                </button>
+                <button type="button" className="btn sm" aria-label={`Lihat detail ${p.id}`} onClick={() => onOpenUnit(p.id)}>Lihat detail</button>
               </li>
             );
           })}
         </ul>
-        <p className="sub" style={{ padding: '0 18px 14px', margin: 0 }}>Klik untuk menyorot di peta, klik dua kali atau Enter untuk membuka detail unit. Keyakinan model bukan persentase kerusakan.</p>
       </section>
 
       <section className="side-section" aria-labelledby="lines-title">
-        <div className="side-head"><div><h2 id="lines-title">Jalur Kasus</h2><span className="sub">Posisi setiap kasus terbuka di alurnya</span></div></div>
-        <div className="legend" aria-hidden="true">
-          <span><i style={{ background: 'var(--line-pump)' }} />Pompa</span>
-          <span><i style={{ background: 'var(--line-valve)' }} />Katup</span>
-          <span><i style={{ background: 'var(--line-cooler)' }} />Pendingin</span>
-          <span><i style={{ background: 'var(--line-accumulator)' }} />Akumulator</span>
-        </div>
+        <div className="side-head"><div><h2 id="lines-title">Masalah yang berjalan</h2><span className="sub">Sudah sampai langkah mana</span></div></div>
         <div className="case-lines">
-          {cases.isLoading && <p className="sub">Memuat kasus…</p>}
-          {cases.error && <p className="sub" role="alert">Kasus belum dapat dimuat. <button type="button" className="link-button" onClick={() => void cases.refetch()}>Coba lagi</button></p>}
-          {cases.data && openCases.length === 0 && <p className="sub">Tidak ada kasus terbuka. Semua jalur kosong.</p>}
+          {cases.isLoading && <p className="sub">Memuat masalah…</p>}
+          {cases.error && <p className="sub" role="alert">Masalah belum dapat dimuat. <button type="button" className="link-button" onClick={() => void cases.refetch()}>Coba lagi</button></p>}
+          {cases.data && openCases.length === 0 && <p className="sub">Tidak ada masalah yang berjalan.</p>}
           {openCases.map((c) => {
             const journey = caseJourney(c.status);
             return (
@@ -138,9 +125,9 @@ export default function ControlSide({ ov, demo = false, selected, onSelect, onOp
                 <div className="case-line-head">
                   <span className="plate">{c.id}</span>
                   {c.pump_id && <b>{c.pump_id}</b>}
-                  <span className="grow">{c.summary ?? (c.fault ? ov.fault_labels[c.fault] ?? c.fault : 'Kasus baru')}</span>
+                  <span className="grow">{problemTitle(c, ov.fault_labels)}</span>
                 </div>
-                <Route journey={journey} color={c.fault ? COMPONENT_LINE[c.fault] : undefined} label={`Kasus ${c.id}`} />
+                <Route journey={journey} color={c.fault ? COMPONENT_LINE[c.fault] : undefined} label={`Masalah ${c.id}`} />
               </button>
             );
           })}
@@ -148,13 +135,13 @@ export default function ControlSide({ ov, demo = false, selected, onSelect, onOp
       </section>
 
       <section className="side-section" aria-labelledby="po-title">
-        <div className="side-head"><div><h2 id="po-title">Jalur Pengadaan</h2><span className="sub">PO yang masih berjalan</span></div><button type="button" className="btn sm" onClick={onOpenProcurement}>Buka</button></div>
+        <div className="side-head"><div><h2 id="po-title">Pembelian yang berjalan</h2><span className="sub">Dari pengajuan sampai barang tiba</span></div><button type="button" className="btn sm" onClick={() => onOpenProcurement()}>Lihat semua</button></div>
         <div className="case-lines">
-          {pos.data && livePos.length === 0 && <p className="sub">Tidak ada PO yang sedang berjalan.</p>}
+          {pos.data && livePos.length === 0 && <p className="sub">Tidak ada pembelian yang sedang berjalan.</p>}
           {livePos.map((po) => (
-            <button type="button" key={po.id} className="case-line" onClick={onOpenProcurement}>
-              <div className="case-line-head"><span className="plate">{po.po_number}</span><span className="grow">{po.supplier_name} · {po.pump_id}</span><span className="num">Rp{po.total_idr.toLocaleString('id-ID')}</span></div>
-              <Route journey={poJourney(po)} label={`PO ${po.po_number}`} />
+            <button type="button" key={po.id} className="case-line" onClick={() => onOpenProcurement(po.id)}>
+              <div className="case-line-head"><span className="plate">{po.po_number}</span><span className="grow">{poName(po)} untuk {po.pump_id}</span><span className="num">Rp{po.total_idr.toLocaleString('id-ID')}</span></div>
+              <Route journey={poJourney(po)} label={`Pembelian ${po.po_number}`} />
             </button>
           ))}
         </div>

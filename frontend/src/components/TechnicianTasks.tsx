@@ -1,0 +1,141 @@
+import { useEffect, useRef, useState } from 'react';
+import { useQuery } from '@tanstack/react-query';
+import { api } from '../api';
+import { queryClient } from '../queryClient';
+import type { WorkOrder } from '../types';
+import { FAULT, GENERIC_STEPS } from '../plain';
+import { jobFault, jobTitle, type TaskTarget, type useTasks } from '../tasks';
+import { errorMessage } from '../usePolling';
+import PartInstalled from './PartInstalled';
+import { useUnsavedChanges } from '../useUnsavedChanges';
+import GroupedNumberInput from './GroupedNumberInput';
+import LoadingSkeleton from './LoadingSkeleton';
+import { TaskRow, TopTask } from './MyTasks';
+import Sheet from './Sheet';
+
+const saved = {
+  key: (id: string) => `mm_steps:${id}`,
+  get(id: string) { try { return Number(localStorage.getItem(this.key(id))) || 0; } catch { return 0; } },
+  set(id: string, n: number) { try { if (n) localStorage.setItem(this.key(id), String(n)); else localStorage.removeItem(this.key(id)); } catch { /* progress only lives in this view */ } },
+};
+
+export default function TechnicianTasks({ name, tasks, workId, onWork, onOpen, onAsk, onChanged }: {
+  name: string; tasks: ReturnType<typeof useTasks>; workId: string | null; onWork: (id: string | null) => void;
+  onOpen: (target: TaskTarget) => void; onAsk: () => void; onChanged: () => void;
+}) {
+  const [sent, setSent] = useState<{ title: string; text: string; next?: TaskTarget } | null>(null);
+  const open = (target: TaskTarget) => { setSent(null); if (target.to === 'work') onWork(target.order.id); else onOpen(target); };
+  // Leave the job URL only once the sent report has unmounted, or its draft guard would ask to discard it.
+  useEffect(() => { if (sent && workId) onWork(null); }, [sent]);
+  const job = workId ? tasks.mine?.find(w => w.id === workId) : undefined;
+  const [first, ...rest] = tasks.items;
+
+  if (sent) return <div className="page tech-page"><section className="card done-card" role="status"><span className="done-mark" aria-hidden="true">✓</span><h1>{sent.title}</h1><p>{sent.text}</p>
+    {sent.next && <button type="button" className="btn primary big" onClick={() => open(sent.next!)}>Siapkan suku cadang</button>}
+    <button type="button" className={`btn big${sent.next ? '' : ' primary'}`} onClick={() => setSent(null)}>Kembali ke Tugas saya</button></section></div>;
+  if (workId && job) return <Job key={job.id} order={job} onBack={() => onWork(null)} onAsk={onAsk} onSent={result => { setSent(result); onChanged(); }} />;
+  if (workId && tasks.mine) return <div className="page tech-page"><div className="page-head"><h1>Pekerjaan tidak ditemukan</h1></div><p>{workId} sudah selesai atau tidak ditugaskan kepada Anda.</p><button type="button" className="btn" onClick={() => onWork(null)}>Kembali ke Tugas saya</button></div>;
+
+  return <div className="page tech-page">
+    <div className="page-head"><div><h1>Halo, {name}</h1><p role="status">{!tasks.ready ? 'Memeriksa pekerjaan Anda…' : tasks.total ? `${tasks.total} pekerjaan menunggu Anda.` : tasks.failed.length ? 'Pekerjaan belum dapat dimuat.' : 'Tidak ada pekerjaan yang menunggu Anda.'}</p></div></div>
+    {tasks.failed.length > 0 && <div className="notice bad" role="alert">Sebagian tugas gagal dimuat: {tasks.failed[0].error} <button type="button" className="btn sm" onClick={tasks.refresh}>Coba lagi</button></div>}
+    {first ? <TopTask task={first} onOpen={open} /> : !tasks.ready ? <LoadingSkeleton /> : !tasks.failed.length && <section className="card empty-state"><h2>Semua beres</h2><p>Tugas baru dari supervisor akan muncul di sini.</p></section>}
+    {rest.length > 0 && <section aria-labelledby="next-title"><h2 id="next-title" className="section-title">Berikutnya</h2><ul className="card task-rows">{rest.map(task => <TaskRow key={task.key} task={task} onOpen={open} />)}</ul></section>}
+    {tasks.waiting.length > 0 && <p className="sub">{tasks.waiting.length} pembelian suku cadang sedang diproses. Anda tidak perlu melakukan apa pun.</p>}
+    {tasks.finished.length > 0 && <section className="card card-b"><h2 className="section-title">Terakhir selesai</h2><ul className="plain-list">{tasks.finished.slice(0, 3).map(w => <li key={w.id}><b>{jobTitle(w)}</b><span className="plate">{w.pump_id}</span></li>)}</ul></section>}
+  </div>;
+}
+
+function Job({ order, onBack, onAsk, onSent }: { order: WorkOrder; onBack: () => void; onAsk: () => void; onSent: (result: { title: string; text: string; next?: TaskTarget }) => void }) {
+  const fault = jobFault(order);
+  const steps = fault ? FAULT[fault].steps : GENERIC_STEPS;
+  const [done, setDone] = useState(() => Math.min(saved.get(order.id), steps.length));
+  const [sheet, setSheet] = useState<'loto' | 'help' | null>(null);
+  const title = useRef<HTMLHeadingElement>(null);
+  useEffect(() => { title.current?.focus({ preventScroll: true }); }, [done >= steps.length]);
+  const move = (next: number) => { setDone(next); saved.set(order.id, next); };
+  const step = steps[done];
+
+  return <div className="page tech-page">
+    <div className="job-head"><button type="button" className="btn" onClick={onBack}>← Tugas saya</button><h1 ref={title} tabIndex={-1}>{jobTitle(order)}</h1></div>
+    <div className="job-meta"><span><span className="plate">{order.pump_id}</span> <span className="plate">{order.id}</span></span><b>{step ? `Langkah ${done + 1} dari ${steps.length}` : 'Laporan hasil'}</b></div>
+    {step ? <>
+      <ol className="card job-steps">{steps.map((s, i) => <li key={s.title} className={i < done ? 'is-done' : i === done ? 'is-now' : ''} aria-current={i === done ? 'step' : undefined}>
+        <span className="job-num" aria-hidden="true">{i < done ? '✓' : i + 1}</span>
+        <div><b>{s.title}</b>{i < done && <span className="sr-only"> (selesai)</span>}{s.loto && <button type="button" className="term" onClick={() => setSheet('loto')}>Apa itu LOTO?</button>}{i === done && s.help && <p>{s.help}</p>}</div>
+      </li>)}</ol>
+      {step.caution && <p className="notice warn job-caution"><b>Hati-hati.</b> {step.caution}</p>}
+      <div className="job-actions"><button type="button" className="btn primary big" onClick={() => move(done + 1)}>{step.done}</button>
+        {done > 0 && <button type="button" className="btn big" onClick={() => move(done - 1)}>Kembali satu langkah</button>}
+        <button type="button" className="link-button" onClick={() => setSheet('help')}>Saya butuh bantuan</button></div>
+      <p className="sub">Langkah ini ringkasan. Ikuti juga manual pabrikan dan aturan keselamatan di tempat kerja Anda.</p>
+      {order.description && <details className="card card-b"><summary>Catatan dari sistem</summary><p>{order.description}</p></details>}
+    </> : <Report order={order} fault={fault} onBack={() => move(steps.length - 1)} onSent={result => { saved.set(order.id, 0); onSent(result); }} />}
+    {sheet === 'loto' && <Sheet title="Apa itu LOTO?" onClose={() => setSheet(null)}><p>LOTO singkatan dari Lockout-Tagout. Artinya mengunci sumber energi mesin dan memasang tanda peringatan, supaya mesin tidak bisa dinyalakan selama Anda bekerja.</p><p className="sub">Hanya orang yang memasang kunci yang boleh melepasnya. Bila ragu, tanya supervisor sebelum lanjut.</p></Sheet>}
+    {sheet === 'help' && <Sheet title="Butuh bantuan?" closeLabel="Kembali ke langkah kerja" onClose={() => setSheet(null)}><p>Kalau ada risiko keselamatan, berhenti dulu dan hubungi supervisor Anda langsung.</p><p>Untuk pertanyaan teknis, Asisten bisa mencarikan jawabannya di manual mesin.</p><button type="button" className="btn big" onClick={onAsk}>Tanya asisten</button></Sheet>}
+  </div>;
+}
+
+type Outcome = 'fixed' | 'part' | 'other';
+function Report({ order, fault, onBack, onSent }: { order: WorkOrder; fault: string | null; onBack: () => void; onSent: (result: { title: string; text: string; next?: TaskTarget }) => void }) {
+  const componentId = order.component_id ?? (fault ? `${order.pump_id}:${fault}` : null);
+  const [outcome, setOutcome] = useState<Outcome | null>(null);
+  const [found, setFound] = useState(''), [did, setDid] = useState(''), [check, setCheck] = useState('');
+  const [share, setShare] = useState(false);
+  const [partId, setPartId] = useState(''), [qty, setQty] = useState(1), [usedPart, setUsedPart] = useState('');
+  const listedPart = order.part?.trim() ?? '';
+  const [installed, setInstalled] = useState<boolean | null>(null);
+  const [busy, setBusy] = useState(false), [error, setError] = useState('');
+  const lock = useRef(false);
+  const detail = useQuery({ queryKey: ['component-detail', componentId], queryFn: ({ signal }) => api.componentDetail(componentId!, signal), enabled: !!componentId && outcome === 'part' }, queryClient);
+  const parts = detail.data?.compatible_parts.filter(p => p.eligible) ?? [];
+  const part = parts.find(p => p.spare_part_id === partId) ?? parts[0];
+  useUnsavedChanges(!!found || !!did || !!check || busy);
+
+  const missing = !outcome ? 'Pilih dulu hasil pekerjaannya.' : outcome === 'fixed' && order.can_complete === false ? 'Akun Anda tidak dapat menutup pekerjaan ini. Hubungi supervisor.'
+    : found.trim().length < 3 ? 'Isi dulu apa yang Anda temukan.' : outcome === 'fixed' && !did.trim() ? 'Isi dulu apa yang Anda lakukan.' : outcome === 'fixed' && listedPart && installed === null ? 'Pilih dulu apakah suku cadangnya dipasang.'
+      : outcome === 'part' && !part ? 'Belum ada suku cadang yang disetujui untuk bagian ini. Hubungi supervisor.' : outcome === 'other' && !componentId ? 'Bagian mesin belum diketahui. Hubungi supervisor.' : '';
+  const send = async () => {
+    if (lock.current || missing) return;
+    lock.current = true; setBusy(true); setError('');
+    const name = fault ? FAULT[fault].part : 'bagian ini';
+    try {
+      if (outcome === 'fixed') {
+        const extra = listedPart || usedPart.trim() || check.trim() || share ? { ...(listedPart ? { part_installed: installed! } : {}), part_used: usedPart.trim() || undefined, post_check_result: check.trim() || undefined, verified_for_rag: share } : undefined;
+        await api.complete(order.id, found.trim(), did.trim(), extra);
+        onSent({ title: 'Laporan terkirim', text: `${order.id} sudah ditutup. Hasilnya masuk ke riwayat ${order.pump_id}.` });
+      } else if (outcome === 'part') {
+        await api.createVerification({ ...(order.case_id ? { case_id: order.case_id } : {}), pump_id: order.pump_id, component_id: componentId!, status: 'confirmed_part', findings: found.trim(), confirmed_spare_part_id: part!.spare_part_id, required_qty: qty });
+        onSent({ title: 'Kebutuhan suku cadang tercatat', text: `${order.id} tetap terbuka sampai suku cadang terpasang. Berikutnya, cek stok gudang atau ajukan pembelian.`, next: { to: 'need', pumpId: order.pump_id, componentId: componentId! } });
+      } else {
+        await api.createVerification({ ...(order.case_id ? { case_id: order.case_id } : {}), pump_id: order.pump_id, component_id: componentId!, status: 'needs_investigation', findings: found.trim(), uncertainty_reason: `Teknisi menilai masalahnya bukan di ${name}.` });
+        onSent({ title: 'Temuan tersimpan', text: `${order.id} tetap terbuka. Beri tahu supervisor Anda supaya pemeriksaan diarahkan ke bagian lain.` });
+      }
+    } catch (e: unknown) { setError(errorMessage(e)); } finally { lock.current = false; setBusy(false); }
+  };
+  const pick = (value: Outcome, label: string, text: string) => <label className={`choice${outcome === value ? ' is-on' : ''}`}><input type="radio" name="outcome" checked={outcome === value} disabled={busy} onChange={() => setOutcome(value)} /><span><b>{label}</b><small>{text}</small></span></label>;
+
+  return <form className="card card-b form-stack" aria-busy={busy} onSubmit={e => { e.preventDefault(); void send(); }}>
+    <fieldset className="choices"><legend>Bagaimana hasilnya?</legend>
+      {pick('fixed', 'Sudah diperbaiki', 'Mesin sudah dicek dan pekerjaan bisa ditutup.')}
+      {pick('part', 'Perlu ganti suku cadang', 'Pekerjaan tetap terbuka sampai barangnya terpasang.')}
+      {pick('other', `Masalahnya bukan di ${fault ? FAULT[fault].part : 'bagian ini'}`, 'Pekerjaan tetap terbuka untuk diperiksa lagi.')}
+    </fieldset>
+    {outcome === 'part' && (detail.isLoading ? <p className="sub">Memuat suku cadang yang cocok…</p> : detail.error ? <p className="form-error" role="alert">{errorMessage(detail.error)}</p> : parts.length > 0 && <>
+      <label className="field">Suku cadang yang dibutuhkan<select className="sel" value={part?.spare_part_id} disabled={busy} onChange={e => setPartId(e.target.value)}>{parts.map(p => <option key={p.id} value={p.spare_part_id}>{p.part_name ?? p.part_number} ({p.part_number})</option>)}</select></label>
+      <label className="field">Jumlah<GroupedNumberInput className="input" min={1} max={50} value={qty} onValueChange={raw => setQty(Math.max(1, Number(raw) || 1))} /></label></>)}
+    {outcome && <label className="field">Apa yang Anda temukan?<textarea className="textarea" rows={3} maxLength={2000} value={found} disabled={busy} placeholder="Contoh: saringan air penuh kerak" onChange={e => setFound(e.target.value)} /></label>}
+    {outcome === 'fixed' && <>
+      <label className="field">Apa yang Anda lakukan?<textarea className="textarea" rows={3} maxLength={2000} value={did} disabled={busy} placeholder="Contoh: saringan dibersihkan, aliran air kembali normal" onChange={e => setDid(e.target.value)} /></label>
+      {listedPart && <PartInstalled partId={listedPart} value={installed} onChange={setInstalled} disabled={busy} />}
+      <details><summary>Keterangan tambahan (boleh dilewati)</summary><div className="form-stack">
+        <label className="field">Suku cadang yang dipakai<input className="input" maxLength={200} value={usedPart} disabled={busy} onChange={e => setUsedPart(e.target.value)} /></label>
+        <label className="field">Hasil cek setelah perbaikan<input className="input" maxLength={1000} value={check} disabled={busy} placeholder="Contoh: suhu oli kembali 45 °C" onChange={e => setCheck(e.target.value)} /></label>
+        <label className="check"><input type="checkbox" checked={share} disabled={busy} onChange={e => setShare(e.target.checked)} /><span>Jadikan catatan ini acuan Asisten untuk masalah serupa</span></label></div></details>
+</>}
+    {error && <p className="form-error" role="alert">{error}</p>}
+    {missing && <p className="sub" id="report-missing">{missing}</p>}
+    <button className="btn primary big" disabled={busy || !!missing} aria-describedby={missing ? 'report-missing' : undefined}>{busy ? 'Mengirim…' : 'Kirim laporan'}</button>
+    <button type="button" className="btn big" disabled={busy} onClick={onBack}>Kembali ke langkah kerja</button>
+  </form>;
+}

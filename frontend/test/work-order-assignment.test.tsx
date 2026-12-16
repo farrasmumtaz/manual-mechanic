@@ -32,8 +32,8 @@ it('shows assignment only to supervisors and explains an unassigned order', asyn
   expect(screen.queryByRole('button', { name: 'Tugaskan teknisi' })).toBeNull();
   view.rerender(<WorkOrders {...props} role="supervisor" />);
   fireEvent.click(screen.getByRole('button', { name: 'Tugaskan teknisi' }));
-  await screen.findByLabelText('Pilih teknisi');
-  expect((screen.getByRole('option', { name: /Budi/ }) as HTMLOptionElement).disabled).toBe(true);
+  await screen.findByRole('group', { name: 'Pilih teknisi' });
+  expect((screen.getByRole('radio', { name: /Budi/ }) as HTMLInputElement).disabled).toBe(true);
 });
 
 it('retains selection and inline failure, then saves the selected technician', async () => {
@@ -41,12 +41,12 @@ it('retains selection and inline failure, then saves the selected technician', a
   const save = vi.spyOn(api, 'assignTechnician').mockRejectedValueOnce(new Error('Teknisi sedang sibuk atau tidak tersedia.')).mockResolvedValueOnce({ scheduled: true, technician: 'Adi', technician_id: 'T-1', scheduled_at: '2026-11-09 08:00' });
   const done = vi.fn();
   render(<WorkOrderAssignment orderId="WO-1" onDone={done} onBusy={vi.fn()} onCancel={vi.fn()} />);
-  fireEvent.change(await screen.findByLabelText('Pilih teknisi'), { target: { value: 'T-1' } });
-  fireEvent.click(screen.getByRole('button', { name: 'Simpan penugasan' }));
+  fireEvent.click(await screen.findByRole('radio', { name: /Adi/ }));
+  fireEvent.click(screen.getByRole('button', { name: 'Tugaskan Adi' }));
   expect((await screen.findByRole('alert')).textContent).toContain('sedang sibuk');
-  expect((screen.getByLabelText('Pilih teknisi') as HTMLSelectElement).value).toBe('T-1');
+  expect((screen.getByRole('radio', { name: /Adi/ }) as HTMLInputElement).checked).toBe(true);
   expect(done).not.toHaveBeenCalled();
-  fireEvent.click(screen.getByRole('button', { name: 'Simpan penugasan' }));
+  fireEvent.click(screen.getByRole('button', { name: 'Tugaskan Adi' }));
   await waitFor(() => expect(done).toHaveBeenCalledOnce());
   expect(save).toHaveBeenLastCalledWith('WO-1', 'T-1', null);
 });
@@ -56,14 +56,14 @@ it('supports automatic assignment and sends the current assignment snapshot when
   const save = vi.spyOn(api, 'assignTechnician').mockResolvedValue({ scheduled: true, technician: 'Adi', technician_id: 'T-1', scheduled_at: null });
   const props = { orderId: 'WO-1', onDone: vi.fn(), onBusy: vi.fn(), onCancel: vi.fn() };
   const view = render(<WorkOrderAssignment {...props} />);
-  await screen.findByLabelText('Pilih teknisi');
-  fireEvent.click(screen.getByRole('button', { name: 'Simpan penugasan' }));
+  await screen.findByRole('group', { name: 'Pilih teknisi' });
+  fireEvent.click(screen.getByRole('button', { name: 'Tugaskan teknisi' }));
   await waitFor(() => expect(save).toHaveBeenCalledWith('WO-1', null, null));
   view.unmount();
   load.mockResolvedValue({ ...options, current_technician_id: 'T-old', technicians: [...options.technicians, { ...options.technicians[0], id: 'T-old', name: 'Teknisi saat ini', current: true }] });
   render(<WorkOrderAssignment {...props} />);
-  await waitFor(() => expect((screen.getByLabelText('Pilih teknisi') as HTMLSelectElement).value).toBe('T-old'));
-  fireEvent.change(screen.getByLabelText('Pilih teknisi'), { target: { value: 'T-1' } });
-  fireEvent.click(screen.getByRole('button', { name: 'Simpan penugasan' }));
+  await waitFor(() => expect((screen.getByRole('radio', { name: /Teknisi saat ini/ }) as HTMLInputElement).checked).toBe(true));
+  fireEvent.click(screen.getByRole('radio', { name: /Adi/ }));
+  fireEvent.click(screen.getByRole('button', { name: 'Tugaskan Adi' }));
   await waitFor(() => expect(save).toHaveBeenLastCalledWith('WO-1', 'T-1', 'T-old'));
 });

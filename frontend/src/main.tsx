@@ -6,6 +6,7 @@ import { queryClient } from './queryClient';
 import { initTheme } from './useTheme';
 import './styles.css';
 import './jalur.css';
+import './baru.css';
 
 initTheme();
 

@@ -1,18 +1,24 @@
 import { useUrlFilters } from '../useUrlFilters';
 import Markdown from 'react-markdown';
 import { useCallback, useEffect, useRef, useState } from 'react';
+import { useQuery } from '@tanstack/react-query';
 import { api } from '../api';
-import type { Case, Overview, Role } from '../types';
+import { queryClient } from '../queryClient';
+import type { Case, Overview, Role, WorkOrder } from '../types';
 import { COMPONENT_LINE, Route, caseJourney } from './Route';
 import { CASE, CaseBadge, Empty, RiskBadge, StateBadge, WO_LABEL, fmtTime, pct } from './ui';
 import Pagination from './Pagination';
 import SearchField from './SearchField';
+import TechnicianPicker from './TechnicianPicker';
+import WorkOrderAssignment from './WorkOrderAssignment';
+import { COMPONENT_KEYS, FAULT, guess, guessText, nextStep, problemText, problemTitle, when } from '../plain';
+import { jobTitle } from '../tasks';
 import { useDebounced } from '../useDebounced';
 import { RequestState, usePolling, errorMessage } from '../usePolling';
 import { useUnsavedChanges } from '../useUnsavedChanges';
 
-const KIND: Record<string, string> = { reasoning: 'Penalaran', tool: 'Tool', decision: 'Keputusan', action: 'Tindakan' };
-const QUICK_FILTERS = [['keputusan', 'Perlu keputusan'], ['eskalasi', 'Eskalasi'], ['dijalankan', 'Dijalankan'], ['selesai', 'Selesai']] as const;
+const KIND: Record<string, string> = { reasoning: 'Pertimbangan', tool: 'Pengecekan', decision: 'Keputusan', action: 'Tindakan' };
+const QUICK_FILTERS = [['keputusan', 'Perlu keputusan'], ['dijalankan', 'Sedang dikerjakan'], ['eskalasi', 'Butuh teknisi senior'], ['selesai', 'Selesai']] as const;
 function caseAge(ts: number | null | undefined) {
   if (typeof ts !== 'number' || !Number.isFinite(ts) || ts <= 0) return 'waktu tidak tersedia';
   const minutes = Math.max(0, Math.floor((Date.now() / 1000 - ts) / 60));
@@ -22,182 +28,188 @@ function caseAge(ts: number | null | undefined) {
   return `${Math.floor(minutes / 1440)} hari lalu`;
 }
 
-export function CaseDetail({ id, role, labels, flash, onChanged, overview, updated, onOpenUnit, onSelectCase, authenticated = false }: { id: string; role: Role; labels: Record<string, string>; flash: (m: string) => void; onChanged: () => void; overview?: Overview | null; updated?: number | null; onOpenUnit?: (id: string) => void; onSelectCase?: (id: string) => void; authenticated?: boolean }) {
+type CaseProps = { role: Role; labels: Record<string, string>; flash: (m: string) => void; onChanged: () => void; overview?: Overview | null; updated?: number | null; onOpenUnit?: (id: string) => void; authenticated?: boolean; onHome?: () => void; onOpenProcurement?: (pumpId: string, componentId: string) => void };
+
+/** Sensor text for reading, not for logs: 157.449 becomes 157,4. */
+const short = (text: string) => text.replace(/\b(\d+)\.(\d)\d*\b/g, '$1,$2').replace(/ C\b/g, ' °C');
+
+export function CaseDetail({ id, role, labels, flash, onChanged, overview, updated, onOpenUnit, onSelectCase, onHome, onOpenProcurement, authenticated = false }: CaseProps & { id: string; onSelectCase?: (id: string) => void }) {
   const load = useCallback((signal: AbortSignal) => api.getCase(id, signal), [id]);
   const detail = usePolling(load, 30000, true, ['case', id]);
   const c = detail.data;
   const loadContext = useCallback((signal: AbortSignal) => api.caseContext(id, signal), [id]);
   const context = usePolling(loadContext, 30000, !!c?.pump_id, ['case-context', id], 0);
+  const isSup = role === 'supervisor' || role === 'owner';
+  const team = useQuery({ queryKey: ['technicians', authenticated], queryFn: async ({ signal }) => {
+    // With real accounts, the server refuses a technician who cannot sign in, so the list must know that too.
+    if (!authenticated) return (await api.technicians(signal)).map((t) => ({ ...t, canSignIn: true }));
+    return (await api.team(signal)).technicians.map((t) => ({ ...t, canSignIn: t.user?.active === true }));
+  }, enabled: isSup && c?.status === 'menunggu_persetujuan' && !!c.plan }, queryClient);
   const [text, setText] = useState('');
   const [note, setNote] = useState('');
+  const [chosen, setChosen] = useState('');
   const [busy, setBusy] = useState(false);
   const [actionError, setActionError] = useState('');
-  const [decision, setDecision] = useState<'approve' | 'reject' | null>(null);
-  const decisionRef = useRef<HTMLDivElement>(null);
-  useEffect(() => { if (decision) decisionRef.current?.focus(); }, [decision]);
+  const [rejecting, setRejecting] = useState(false);
+  const [assigning, setAssigning] = useState<string | null>(null);
+  const [assigned, setAssigned] = useState<{ who: string | null; problem?: string } | null>(null);
+  const rejectRef = useRef<HTMLDivElement>(null);
+  const doneRef = useRef<HTMLHeadingElement>(null);
+  useEffect(() => { if (rejecting) rejectRef.current?.focus(); }, [rejecting]);
+  useEffect(() => { if (assigned) doneRef.current?.focus(); }, [assigned]);
   const canClarify = c?.status === 'menunggu_klarifikasi' && !!c.question;
   const canDecide = c?.status === 'menunggu_persetujuan';
   useEffect(() => {
     if (c && !canClarify) setText('');
-    if (c && !canDecide) { setNote(''); setDecision(null); }
+    if (c && !canDecide) { setNote(''); setRejecting(false); }
   }, [c?.status, canClarify, canDecide]);
   const hasDraft = (canClarify && !!text) || (canDecide && !!note);
   useUnsavedChanges(hasDraft || busy);
 
   if (!c) return <div className="card card-b"><RequestState {...detail} retry={detail.refresh} /></div>;
 
-  const act = async (fn: () => Promise<Case>, msg: string | ((result: Case) => string)) => {
-    setBusy(true); setActionError('');
-    try { const result = await fn(); if (decision && result.status === 'gagal') { setActionError(result.summary ?? 'Tindakan belum berhasil. Periksa detail kasus.'); await detail.refresh(); onChanged(); return false; } setText(''); setNote(''); setDecision(null); await detail.refresh(); flash(typeof msg === 'function' ? msg(result) : msg); onChanged(); return true; } catch (e: unknown) { if (decision) setActionError(errorMessage(e)); else flash(errorMessage(e)); return false; } finally { setBusy(false); }
-  };
-  const probs = c.probs ? Object.entries(c.probs).sort((a, b) => b[1] - a[1]).slice(0, 5) : [];
-  const isSup = role === 'supervisor' || role === 'owner';
-  const highRisk = c.risk === 'tinggi' || c.plan?.risk === 'tinggi';
+  const plan = c.plan;
+  const fault = c.fault ?? plan?.fault ?? null;
+  const part = fault && FAULT[fault]?.part;
+  const highRisk = c.risk === 'tinggi' || plan?.risk === 'tinggi';
   const current = overview?.pumps.find((pump) => pump.id === c.pump_id);
+  const probs = c.probs ? Object.entries(c.probs).sort((a, b) => b[1] - a[1]).slice(0, 5) : [];
+  const runnerUp = probs.find(([k]) => k !== fault && k !== 'normal');
   const evidence = (c.trace ?? []).filter((item) => item.title === 'Perbandingan dengan kondisi sehat' || item.tool === 'check_sensor_validity' || item.tool === 'get_sensor_data').filter((item) => item.detail || item.result).slice(0, 3);
   const preview = context.data?.preview;
-  const hypotheses = probs.length > 0 && <section aria-label="Hipotesis diagnosis"><b>Perbandingan hipotesis</b><div className="comp">{probs.map(([k, v]) => <div className="comp-row" key={k}><div className="top"><span>{labels[k] ?? k}</span><span className="num">{pct(v)}</span></div><div className="bar"><i className="acc" style={{ transform: `scaleX(${Math.max(0.02, Math.min(1, v))})` }} /></div></div>)}</div><p className="sub">Angka keyakinan belum dikalibrasi pada mesin nyata. Perbedaan kecil perlu diperiksa dengan bukti lapangan.</p></section>;
-  const relatedInfo = c.pump_id && <section className="case-related"><h4>Kasus terkait dan work order</h4>{context.error ? <p role="alert">Data terkait tidak tersedia. <button className="btn sm" onClick={() => void context.refresh()}>Coba lagi</button></p> : !context.data ? <p>Memuat data terkait…</p> : <>{context.data.orders.length ? <ul>{context.data.orders.map((order) => <li key={order.id}><span className="plate">{order.id}</span> · {order.title} · {WO_LABEL[order.status] ?? order.status} · {order.technician ?? 'belum ada teknisi'}{order.scheduled_at ? ` · ${order.scheduled_at}` : ''}</li>)}</ul> : <p>Tidak ada work order aktif yang ditemukan.</p>}{context.data.related.length ? <ul>{context.data.related.map((related) => <li key={related.id}>{onSelectCase ? <button className="link-button" onClick={() => onSelectCase(related.id)}><span className="plate">{related.id}</span></button> : <span className="plate">{related.id}</span>} · {labels[related.fault ?? ''] ?? related.fault ?? 'diagnosis belum tersedia'} · {CASE[related.status]?.[1] ?? related.status} · {caseAge(related.created_at)}</li>)}</ul> : <p>Tidak ada kasus terkait yang ditemukan.</p>}{context.data.recent_closed.length > 0 && <details><summary>Pekerjaan selesai atau dibatalkan ({context.data.recent_closed.length})</summary><ul>{context.data.recent_closed.map((order) => <li key={order.id}><span className="plate">{order.id}</span> · {order.title} · {WO_LABEL[order.status] ?? order.status} · {order.technician ?? 'teknisi tidak tersedia'}</li>)}</ul></details>}<p className="sub">Maksimal 10 kasus, 50 work order aktif, dan 10 pekerjaan selesai/dibatalkan terbaru untuk unit ini.</p></>}</section>;
+  const people = (team.data ?? []).map((t) => {
+    const reason = !t.canSignIn ? 'belum punya akun' : !t.available ? 'sedang bertugas' : preview?.senior && t.level !== 'senior' ? 'perlu teknisi senior' : preview && t.skill !== preview.skill ? `perlu ahli ${preview.skill}` : null;
+    return { ...t, current: false, eligible: !reason, reason };
+  });
+  const pick = people.find((t) => t.id === chosen && t.eligible);
+  const orders = (context.data?.orders ?? []).filter((o) => o.case_id === c.id);
+  const supply = c.pump_id && fault && COMPONENT_KEYS.includes(fault) && onOpenProcurement ? () => onOpenProcurement(c.pump_id!, `${c.pump_id}:${fault}`) : null;
+  const refresh = async () => { await Promise.all([detail.refresh(), context.refresh()]); onChanged(); };
 
-  return (
-    <div className="grid">
-      <RequestState {...detail} retry={detail.refresh} showUpdated={false} />
-      {actionError && c.status !== 'menunggu_persetujuan' && <div className="notice bad" role="alert">{actionError}</div>}
-      {hasDraft && <div className="notice warn" role="status">Ada jawaban atau catatan yang belum dikirim.</div>}
-      <div className="card">
-        <div className="card-h">
-          <div className="row wrap"><h3><span className="plate">{c.id}</span></h3><span className="sub">{c.pump_id ? <span className="plate">{c.pump_id}</span> : 'Tanpa unit'} · <span className="mono">{fmtTime(c.created_at)}</span> · {caseAge(c.created_at)}</span></div>
-          <div className="row wrap"><CaseBadge status={c.status} /><RiskBadge risk={c.risk} />{c.mode === 'llm' && <span className="sub mono">mode LLM</span>}</div>
-        </div>
-        <div className="card-b grid">
-          <div className="journey"><div className="journey-head"><b>Posisi kasus</b><span className="sub">{caseJourney(c.status).note}</span></div><Route journey={caseJourney(c.status)} color={c.fault ? COMPONENT_LINE[c.fault] : undefined} label={`Kasus ${c.id}`} /></div>
-          {c.summary && (c.status !== 'menunggu_persetujuan' || !c.plan) && <div className="callout markdown"><Markdown skipHtml components={{ a: ({ children, href }) => <a href={href} target="_blank" rel="noopener noreferrer">{children}</a> }}>{c.summary}</Markdown></div>}
-          {c.pump_id && <div className="case-current"><b>Status unit terakhir:</b> {current ? <StateBadge state={current.status.state} /> : 'Belum tersedia'}{updated != null && <span className="sub"> · data diterima <span className="mono">{new Date(updated).toLocaleTimeString('id-ID')}</span></span>}{onOpenUnit && <button className="btn sm" onClick={() => onOpenUnit(c.pump_id!)}>Lihat detail unit</button>}</div>}
+  const run = async (fn: () => Promise<void>) => {
+    if (busy) return;
+    setBusy(true); setActionError('');
+    try { await fn(); } catch (e: unknown) { setActionError(errorMessage(e)); } finally { setBusy(false); }
+  };
+  const answer = () => run(async () => { await api.answer(c.id, text); setText(''); await refresh(); flash('Jawaban terkirim. Sistem menimbang ulang dugaannya.'); });
+  const reject = () => run(async () => { await api.reject(c.id, note); setNote(''); setRejecting(false); await refresh(); flash('Dugaan ditolak. Alasan Anda tersimpan.'); });
+  const approve = () => run(async () => {
+    const result = await api.approve(c.id);
+    if (result.status !== 'disetujui_dijalankan') { await detail.refresh(); onChanged(); setActionError(result.summary ?? 'Tindakan belum berhasil. Periksa lagi masalah ini.'); return; }
+    // The backend picks a technician while approving; a specific choice is applied to that work order right after.
+    let order: WorkOrder | undefined, problem: string | undefined;
+    try {
+      const open = (await api.caseContext(c.id)).orders;
+      order = open.find((o) => o.case_id === c.id) ?? open.find((o) => o.title === preview?.title);
+      if (pick && order && order.technician_id !== pick.id) order = { ...order, technician: (await api.assignTechnician(order.id, pick.id, order.technician_id ?? null)).technician };
+      else if (pick && !order) problem = 'Perintah kerja belum ditemukan, jadi pilihan teknisi belum tersimpan.';
+    } catch (e: unknown) { problem = pick ? `${pick.name} belum bisa ditugaskan: ${errorMessage(e)}` : undefined; }
+    setAssigned({ who: order?.technician ?? null, problem });
+    await refresh();
+  });
 
-          {c.status === 'menunggu_klarifikasi' && c.question && (
-            <div className="callout warn">
-              <b>Agent bertanya</b>
-              <div style={{ margin: '8px 0 12px' }}>{c.question}</div>
-              <label className="field">Jawaban dari pengamatan lapangan<textarea className="textarea" placeholder="Tulis jawaban dari pengamatan di lapangan" value={text} onChange={(e) => setText(e.target.value)} /></label>
-              <div className="row" style={{ marginTop: 8 }}>
-                <button className="btn primary" disabled={busy || !text.trim()} onClick={() => act(() => api.answer(c.id, text), 'Jawaban diterima, agent menimbang ulang').then((ok) => { if (ok) setText(''); })}>{busy ? 'Mengirim…' : 'Kirim jawaban'}</button>
-              </div>
-            </div>
-          )}
+  const orderLine = (o: WorkOrder) => <li key={o.id}><b>{o.technician ?? 'Belum ada teknisi'}</b><span><span className="plate">{o.id}</span> {jobTitle(o)} · {WO_LABEL[o.status] ?? o.status}{o.scheduled_at ? ` · ${when(o.scheduled_at)}` : ''}</span></li>;
+  const summary = c.summary && c.summary !== problemText(c) && <div className="markdown sub"><Markdown skipHtml components={{ a: ({ children, href }) => <a href={href} target="_blank" rel="noopener noreferrer">{children}</a> }}>{c.summary}</Markdown></div>;
+  const data = <details className="card card-b case-data"><summary>Lihat data sensor dan manual</summary>
+    {c.fault && summary && <section><h3>Ringkasan dari sistem</h3>{summary}</section>}
+    <section aria-label="Bukti saat diagnosis"><h3>Data sensor saat masalah ditemukan</h3>{evidence.length ? evidence.map((item) => <p key={item.n}>{item.detail || item.result}</p>) : <p>Rincian sensor tidak tersimpan untuk masalah ini.</p>}</section>
+    {probs.length > 0 && <section aria-label="Kemungkinan penyebab"><h3>Kemungkinan penyebab menurut sistem</h3><div className="comp">{probs.map(([k, v]) => <div className="comp-row" key={k}><div className="top"><span>{FAULT[k]?.problem ?? labels[k] ?? k}</span><span className="num">{pct(v)}</span></div><div className="bar"><i className="acc" style={{ transform: `scaleX(${Math.max(0.02, Math.min(1, v))})` }} /></div></div>)}</div><p className="sub">Ini tingkat keyakinan sistem, bukan persen kerusakan. Angkanya belum diuji pada mesin nyata.</p></section>}
+    {plan && <section><h3>Dasar dari manual</h3><p>{plan.citation}</p>{plan.advice && <p>{plan.advice}</p>}</section>}
+    {c.pump_id && <section><h3>Riwayat {c.pump_id}</h3>{context.error ? <p role="alert">Riwayat tidak dapat dimuat. <button className="btn sm" onClick={() => void context.refresh()}>Coba lagi</button></p> : !context.data ? <p>Memuat riwayat…</p> : <>
+      {context.data.orders.length ? <ul className="plain-list">{context.data.orders.map(orderLine)}</ul> : <p>Tidak ada pekerjaan yang sedang berjalan.</p>}
+      {context.data.related.length > 0 && <ul className="plain-list">{context.data.related.map((r) => <li key={r.id}>{onSelectCase ? <button className="link-button" onClick={() => onSelectCase(r.id)}>{r.id}</button> : <b>{r.id}</b>}<span>{problemTitle({ ...r, pump_id: c.pump_id }, labels)} · {CASE[r.status]?.[1] ?? r.status} · {caseAge(r.created_at)}</span></li>)}</ul>}
+      {context.data.recent_closed.length > 0 && <details><summary>Pekerjaan yang sudah ditutup ({context.data.recent_closed.length})</summary><ul className="plain-list">{context.data.recent_closed.map(orderLine)}</ul></details>}</>}</section>}
+    <section><h3>Catatan langkah sistem ({c.trace?.length ?? 0})</h3>{!c.trace?.length && <p className="sub">Belum ada langkah yang tercatat.</p>}
+      <ol className="timeline">{(c.trace ?? []).map((t) => <li key={t.n}><span className={`dot ${t.kind}`}>{String(t.n).padStart(2, '0')}</span><div><div className="step-t"><span className="tag">{KIND[t.kind] ?? t.kind}</span>{t.title}</div>{t.detail && <div className="step-d">{t.detail}</div>}</div></li>)}</ol></section>
+  </details>;
 
-          {c.status === 'menunggu_persetujuan' && c.plan && (
-            <div className="callout warn">
-              <b>Menunggu keputusan supervisor</b>
-              <p className="sub">Kasus dibuat {caseAge(c.created_at)} ({fmtTime(c.created_at)}). Kondisi sensor saat ini dapat berubah; periksa unit sebelum mengambil keputusan.</p>
-              <dl className="kv" style={{ margin: '8px 0 12px' }}>
-                <dt>Diagnosis</dt><dd>{labels[c.plan.fault] ?? c.plan.fault} (<span className="num">{pct(c.plan.confidence)}</span>)</dd>
-                <dt>Risiko</dt><dd>{c.plan.risk}</dd>
-                <dt>Dasar</dt><dd>{c.plan.citation}</dd>
-                {c.plan.advice && <><dt>Saran tindakan</dt><dd>{c.plan.advice}</dd></>}
-              </dl>
-              {hypotheses}
-              {!probs.length && <p className="sub">Angka keyakinan belum dikalibrasi pada mesin nyata; periksa bukti lapangan sebelum memutuskan.</p>}
-              {c.mode === 'policy' && <p className="sub">Pada aturan policy, keyakinan di bawah 50% dapat memicu eskalasi; risiko dan gangguan majemuk juga memengaruhi keputusan.</p>}
-              {c.plan.advice && /\bLOTO\b/i.test(c.plan.advice) && <p className="sub">LOTO: penguncian dan penandaan sumber energi sebelum pekerjaan.</p>}
-              {c.plan.advice && /spool/i.test(c.plan.advice) && <p className="sub">Spool adalah bagian katup yang bergerak untuk mengatur aliran.</p>}
-              <section className="case-evidence" aria-label="Bukti saat diagnosis"><b>Bukti saat diagnosis</b>{evidence.length ? evidence.map((item) => <p key={item.n}>{item.detail || item.result}</p>) : <p>Rincian sensor saat diagnosis tidak tersedia di jejak kasus ini.</p>}</section>
-              <section className="case-impact" aria-label="Rencana setelah persetujuan"><b>Rencana setelah persetujuan</b>
-                {context.error ? <p role="alert">Rencana dan data terkait tidak dapat dimuat. <button className="btn sm" onClick={() => void context.refresh()}>Coba lagi</button></p> : !context.data ? <p>Memuat rencana dan data terkait…</p> : !preview ? <p>Rencana tindakan tidak tersedia untuk kasus ini.</p> : <><p>Work order: {preview.title} · prioritas rencana {preview.priority}{preview.existing_order ? ` · gunakan ${preview.existing_order} yang masih aktif` : ' · dibuat jika belum ada yang sama'}.</p><p>Part: {preview.part ?? 'tidak ditentukan'}{preview.part ? preview.inventory_found ? ` · stok ${preview.stock}` : ' · tidak ditemukan di inventaris' : ''}. {preview.part && (preview.stock == null || preview.stock <= 0) ? 'Sistem akan mencoba mengajukan pembelian.' : ''}</p><p>Teknisi: {preview.senior ? 'senior' : `keahlian ${preview.skill}`} dipilih saat dijalankan jika work order belum memiliki teknisi; bila tidak tersedia, work order tetap terbuka.</p><p className="sub">{context.updated ? `Data diperiksa ${new Date(context.updated).toLocaleTimeString('id-ID')}. ` : ''}Stok dan ketersediaan dapat berubah sebelum tindakan dijalankan.</p></>}
-              </section>
-              {relatedInfo}
-              <div className="case-action-bar row wrap">
-                <button className="btn primary" disabled={busy || !isSup || !preview || !!context.error} onClick={() => { setActionError(''); setDecision('approve'); void context.refresh(); }}>Tinjau persetujuan</button>
-                <button className="btn danger" disabled={busy || !isSup} onClick={() => { setActionError(''); setDecision('reject'); }}>Tolak</button>
-              </div>
-              {decision === 'approve' && <div ref={decisionRef} tabIndex={-1} className="case-confirm" role="region" aria-label="Konfirmasi persetujuan"><b>Konfirmasi persetujuan</b>{preview && <><p>{preview.title} · prioritas rencana {preview.priority}{preview.existing_order ? ` · gunakan ${preview.existing_order}` : ' · buat atau gunakan work order aktif'}.</p><p>Part: {preview.part ?? 'tidak ditentukan'}{preview.part ? preview.inventory_found ? ` · stok ${preview.stock}` : ' · tidak ditemukan' : ''}. Teknisi {preview.senior ? 'senior' : preview.skill} ditentukan saat tindakan dijalankan bila belum ditugaskan.</p></>}<p className="sub">Periksa kembali kondisi unit; stok dan ketersediaan dapat berubah.</p>{actionError && <p className="form-error" role="alert">{actionError}</p>}<div className="row wrap"><button className="btn primary" disabled={busy || !preview || !!context.error || context.loading} onClick={() => act(() => api.approve(c.id), (result) => result.status === 'disetujui_dijalankan' ? 'Persetujuan diproses. Lihat hasil tindakan pada kasus.' : result.summary ?? 'Tindakan belum berhasil. Periksa detail kasus.')}>{busy ? 'Memproses…' : 'Setujui dan jalankan'}</button><button className="btn" disabled={busy} onClick={() => { setActionError(''); setDecision(null); }}>Batal</button></div></div>}
+  const rejectForm = <div ref={rejectRef} tabIndex={-1} className="form-stack" role="region" aria-label="Alasan penolakan">
+    <h2>Mengapa bukan ini masalahnya?</h2>
+    <label className="field">Alasan Anda {highRisk ? '(wajib)' : '(boleh dikosongkan)'}<textarea className="textarea" rows={4} value={note} maxLength={2000} onChange={(e) => setNote(e.target.value)} /></label>
+    {actionError && <p className="form-error" role="alert">{actionError}</p>}
+    <button className="btn danger big" disabled={busy || (highRisk && !note.trim())} onClick={reject}>{busy ? 'Menyimpan…' : 'Tolak dugaan ini'}</button>
+    <button className="btn big" disabled={busy} onClick={() => { setActionError(''); setRejecting(false); setNote(''); }}>Batal</button>
+  </div>;
 
-              {!isSup && <div className="sub" style={{ marginTop: 8 }}>{authenticated ? 'Persetujuan atau penolakan harus dilakukan oleh akun supervisor.' : 'Ubah peran demo ke Supervisor di bilah atas untuk menyetujui atau menolak.'}</div>}
-            </div>
-          )}
+  let action;
+  if (assigned) action = <div className="done-inline" role="status"><span className="done-mark" aria-hidden="true">✓</span><h2 ref={doneRef} tabIndex={-1}>{assigned.who ? 'Berhasil ditugaskan' : 'Perintah kerja dibuat'}</h2>
+    <p>{assigned.who ? `${assigned.who} akan memeriksa ${c.pump_id}. Tugasnya sudah muncul di halaman Tugas saya miliknya.` : 'Belum ada teknisi yang tersedia. Pekerjaan ini muncul di Tugas saya sampai Anda menunjuk seseorang.'}</p>
+    {assigned.problem && <p className="notice warn">{assigned.problem}</p>}
+    {onHome && <button className="btn primary big" onClick={onHome}>Kembali ke Tugas saya</button>}{supply && <button className="btn big" onClick={supply}>Siapkan suku cadang</button>}</div>;
+  else if (c.mode === 'demo_sandbox') action = <section role="region" aria-label="Langkah berikutnya"><h2>Siapkan suku cadang</h2><p>Masalah latihan ini dipakai untuk mencoba pembelian suku cadang, dari pemeriksaan sampai barang diterima.</p>{supply ? <button className="btn primary big" onClick={supply}>Siapkan suku cadang</button> : <a className="btn primary big" href="/procurement">Buka Beli suku cadang</a>}</section>;
+  else if (rejecting) action = rejectForm;
+  else if (canDecide && !plan) action = <section role="region" aria-label="Masalah perlu dilengkapi"><h2>Rencana belum tersedia</h2><p>Sistem belum punya rencana untuk masalah ini, jadi belum ada yang bisa disetujui.</p>{isSup ? <><p>Tolak dengan alasan rencananya tidak lengkap, lalu minta analisis baru dari halaman mesin.</p><button className="btn danger big" disabled={busy} onClick={() => setRejecting(true)}>Tolak</button></> : <p>Hubungi supervisor untuk meninjaunya.</p>}</section>;
+  else if (canDecide && isSup) action = <form className="form-stack" aria-busy={busy} onSubmit={(e) => { e.preventDefault(); void approve(); }}>
+    <h2>Siapa yang akan memeriksa?</h2>
+    {context.error ? <p className="notice bad" role="alert">Rencana tidak dapat dimuat. <button type="button" className="btn sm" onClick={() => void context.refresh()}>Coba lagi</button></p> : !context.data ? <p className="sub">Memuat rencana…</p> : !preview ? <p className="notice warn">Rencana tindakan tidak tersedia untuk masalah ini.</p> : <>
+      <TechnicianPicker people={people} value={pick ? chosen : ''} onChange={setChosen} disabled={busy} autoText={team.data && !people.some((t) => t.eligible) ? 'Belum ada yang bisa ditugaskan sekarang. Perintah kerja tetap dibuat dan menunggu teknisi.' : undefined} />
+      <div className="sub"><p>{preview.existing_order ? `Pekerjaan ini masuk ke ${preview.existing_order} yang masih berjalan.` : 'Teknisi akan melihat tugas ini di halaman Tugas saya.'}</p>
+        {preview.part && <p>Suku cadang yang mungkin dibutuhkan: {preview.part} ({preview.inventory_found ? `stok ${preview.stock}` : 'tidak ada di gudang'}).{(preview.stock ?? 0) <= 0 && ' Sistem akan ikut mengajukan pembelian.'}</p>}</div></>}
+    {actionError && <p className="form-error" role="alert">{actionError}</p>}
+    <button className="btn primary big" disabled={busy || !preview || !!context.error}>{busy ? 'Menugaskan…' : pick ? `Tugaskan ${pick.name}` : 'Tugaskan teknisi'}</button>
+    <button type="button" className="btn big" disabled={busy} onClick={() => { setActionError(''); setRejecting(true); }}>Saya rasa bukan ini masalahnya</button>
+  </form>;
+  else if (canDecide) action = <section><h2>Menunggu supervisor</h2><p>{authenticated ? 'Supervisor perlu memutuskan siapa yang memeriksa mesin ini.' : 'Ganti peran ke Supervisor untuk memutuskan.'} Anda tidak perlu melakukan apa pun sekarang.</p></section>;
+  else if (canClarify) action = <form className="form-stack" aria-busy={busy} onSubmit={(e) => { e.preventDefault(); void answer(); }}><h2>Sistem perlu bantuan Anda</h2><p>{c.question}</p>
+    <label className="field">Jawaban dari pengamatan di mesin<textarea className="textarea" rows={4} value={text} onChange={(e) => setText(e.target.value)} /></label>
+    {actionError && <p className="form-error" role="alert">{actionError}</p>}<button className="btn primary big" disabled={busy || !text.trim()}>{busy ? 'Mengirim…' : 'Kirim jawaban'}</button></form>;
+  else {
+    const [step, who] = nextStep(c);
+    const open = assigning ? null : orders.filter((o) => !['selesai', 'dibatalkan'].includes(o.status));
+    action = assigning ? <WorkOrderAssignment orderId={assigning} onBusy={setBusy} onCancel={() => setAssigning(null)} onDone={(r) => { setAssigning(null); setAssigned({ who: r.technician }); void refresh(); }} />
+      : <section><h2>Langkah berikutnya</h2><p>{step}{who !== 'Tidak ada' && who !== 'Sistem' ? `, oleh ${who.toLowerCase()}` : ''}.</p>
+        {actionError && <p className="form-error" role="alert">{actionError}</p>}
+        {open && open.length > 0 && <ul className="plain-list">{open.map(orderLine)}</ul>}
+        {isSup && open?.map((o) => <button key={o.id} className={`btn big${o.technician ? '' : ' primary'}`} onClick={() => setAssigning(o.id)}>{o.technician ? `Ganti teknisi ${open.length > 1 ? o.id : ''}` : `Tugaskan teknisi ${open.length > 1 ? o.id : ''}`}</button>)}
+        {supply && !['selesai', 'ditolak', 'tidak_ada_gangguan'].includes(c.status) && <button className="btn big" onClick={supply}>Siapkan suku cadang</button>}</section>;
+  }
 
-          {c.mode === 'demo_sandbox' && (
-            <div className="callout" role="region" aria-label="Langkah pengadaan demo">
-              <b>Lanjutkan melalui Pengadaan</b>
-              <p>Kasus demo ini digunakan untuk verifikasi sparepart dan pengadaan. Buka Pengadaan, pilih unit dan komponen yang sama, lalu mulai dari Pemeriksaan &amp; Verifikasi Teknis. Persetujuan pembelian dilakukan setelah draft PO tersedia, bukan dari persetujuan perbaikan mesin di sini.</p>
-              <a className="btn primary" href="/procurement">Buka Pengadaan</a>
-            </div>
-          )}
-          {c.status === 'menunggu_persetujuan' && !c.plan && (
-            <div className="callout warn" role="region" aria-label="Kasus perlu dilengkapi">
-              <b>Rencana tindakan belum tersedia</b>
-              <p>Kasus ini menunggu persetujuan, tetapi belum memiliki rencana yang dapat ditinjau. Tidak ada tindakan yang dapat disetujui dari kasus ini.</p>
-              {c.mode !== 'demo_sandbox' && <p>Periksa informasi unit dan pekerjaan terkait. Supervisor dapat menolak kasus ini dengan alasan rencana tidak lengkap, lalu membuka detail unit untuk meminta analisis baru. Kasus terbuka lain pada unit yang sama mungkin masih perlu ditinjau.</p>}
-              {isSup && c.mode !== 'demo_sandbox' ? <button className="btn danger" disabled={busy} onClick={() => { setActionError(''); setDecision('reject'); }}>Tolak</button> : c.mode !== 'demo_sandbox' && <p>Hubungi owner atau supervisor untuk meninjau kasus ini.</p>}
-            </div>
-          )}
-          {decision === 'reject' && <div ref={decisionRef} tabIndex={-1} className="case-confirm" role="region" aria-label="Alasan penolakan"><label className="field">Alasan penolakan {highRisk ? '(wajib)' : '(opsional)'}<textarea className="textarea" value={note} maxLength={2000} onChange={(e) => setNote(e.target.value)} /></label>{actionError && <p className="form-error" role="alert">{actionError}</p>}<div className="row wrap"><button className="btn danger" disabled={busy || (highRisk && !note.trim())} onClick={() => act(() => api.reject(c.id, note), 'Rekomendasi ditolak')}>{busy ? 'Memproses…' : 'Konfirmasi penolakan'}</button><button className="btn" disabled={busy} onClick={() => { setActionError(''); setDecision(null); setNote(''); }}>Batal</button></div></div>}
-          {c.status !== 'menunggu_persetujuan' && hypotheses}
-          {c.status === 'dieskalasi' && <p>Kasus memerlukan pemeriksaan teknisi senior. Periksa work order terkait di bawah untuk penanggung jawab dan jadwal; jika belum ada, koordinasikan dengan supervisor.</p>}
-          {(c.status !== 'menunggu_persetujuan' || !c.plan) && relatedInfo}
-        </div>
+  return <div className="case-detail">
+    <RequestState {...detail} retry={detail.refresh} showUpdated={false} />
+    <header className="detail-head"><div className="row wrap">{c.pump_id && <span className="plate">{c.pump_id}</span>}<span className="plate">{c.id}</span><CaseBadge status={c.status} /><RiskBadge risk={c.risk} /></div>
+      <h1>{problemTitle(c, labels)}</h1><p className="sub">Ditemukan {caseAge(c.created_at)} ({fmtTime(c.created_at)})</p></header>
+    <div className="card card-b"><Route journey={caseJourney(c.status)} color={fault ? COMPONENT_LINE[fault] : undefined} label={`Masalah ${c.id}`} /></div>
+    <div className="detail-grid">
+      <div className="detail-main">
+        <section className="card card-b"><h2>Apa yang terjadi?</h2><p>{problemText(c)}</p>
+          {!c.fault && summary}
+          {c.pump_id && <p className="row wrap">Kondisi mesin sekarang: {current ? <StateBadge state={current.status.state} stale={current.status.stale} /> : 'belum tersedia'}{updated != null && <span className="sub">per {new Date(updated).toLocaleTimeString('id-ID')}</span>}{onOpenUnit && <button type="button" className="link-button" onClick={() => onOpenUnit(c.pump_id!)}>Lihat mesin</button>}</p>}</section>
+        {(evidence.length > 0 || plan) && <section className="card card-b"><h2>{part ? `Mengapa sistem menduga ${part}?` : 'Dasar dugaan sistem'}</h2>
+          {evidence.length > 0 ? <p>Data sensor berbeda dari kondisi sehat: {short(evidence[0].detail || evidence[0].result || '')}</p> : <p>Pola sensornya mirip dengan gangguan ini.</p>}{plan?.citation && <p className="sub">Sumber: {plan.citation}</p>}</section>}
+        {(c.confidence != null || canDecide) && <section className="card card-b"><h2>Yang belum pasti</h2><p>{guessText(c.confidence)}.{runnerUp && runnerUp[1] >= 0.15 ? ` Kemungkinan lain: ${(FAULT[runnerUp[0]]?.problem ?? labels[runnerUp[0]] ?? runnerUp[0]).toLowerCase()} (${guess(runnerUp[1]).toLowerCase()}).` : ''}</p>{canDecide && <p className="sub">Kondisi mesin bisa berubah sejak masalah ini ditemukan.</p>}</section>}
+        {data}
       </div>
-
-      <div className="card">
-        <div className="card-h"><h3>Jejak penalaran dan tindakan</h3><span className="sub num">{c.trace?.length ?? 0} langkah</span></div>
-        <div className="card-b">
-          {!c.trace?.length && <p className="sub">Belum ada jejak analisis atau tindakan yang tercatat untuk kasus ini.</p>}
-          <ol className="timeline">
-            {(c.trace ?? []).map((t) => (
-              <li key={t.n}>
-                <span className={`dot ${t.kind}`}>{String(t.n).padStart(2, '0')}</span>
-                <div>
-                  <div className="step-t"><span className="tag">{KIND[t.kind] ?? t.kind}</span>{t.title}</div>
-                  {t.detail && <div className="step-d">{t.detail}</div>}
-                </div>
-              </li>
-            ))}
-          </ol>
-        </div>
-      </div>
+      <aside className="card card-b detail-action" aria-label="Yang perlu dilakukan">{action}</aside>
     </div>
-  );
+  </div>;
 }
 
-export default function Cases({ role, labels, flash, selected, onSelect, onClear, onChanged, overview, updated, onOpenUnit, authenticated = false }: { role: Role; labels: Record<string, string>; flash: (m: string) => void; selected: string | null; onSelect: (id: string) => void; onClear: () => void; onChanged: () => void; overview?: Overview | null; updated?: number | null; onOpenUnit?: (id: string) => void; authenticated?: boolean }) {
+export default function Cases({ selected, onSelect, onClear, ...rest }: CaseProps & { selected: string | null; onSelect: (id: string) => void; onClear: () => void }) {
+  const { role, labels } = rest;
   const [filters, updateFilters] = useUrlFilters({ q: '', status: '', page: 1, pageSize: 20 });
-  const query = filters.q;
-  const setQuery = (value: string) => updateFilters({ q: value, page: 1 }, true);
-  const status = filters.status;
-  const setStatus = (value: string) => updateFilters({ status: value, page: 1 });
-  const page = filters.page;
-  const setPage = (value: number) => updateFilters({ page: value });
-  const pageSize = filters.pageSize;
-  const setPageSize = (value: number) => updateFilters({ pageSize: value, page: 1 });
+  const { q: query, status, page, pageSize } = filters;
   const search = useDebounced(query);
   const load = useCallback((signal: AbortSignal) => api.casesPage(new URLSearchParams({ page: String(page), pageSize: String(pageSize), q: search, status }), signal), [page, pageSize, search, status]);
-  const result = usePolling(load, 30000, true, ['cases', page, pageSize, search, status]);
+  const result = usePolling(load, 30000, !selected, ['cases', page, pageSize, search, status]);
   const list = result.data?.items ?? [];
-  useEffect(() => {
-    if (selected && window.matchMedia?.('(max-width: 1000px)').matches) window.scrollTo({ top: 0 });
-  }, [selected]);
+  const counts = result.data?.counts;
+  useEffect(() => { if (selected) window.scrollTo?.({ top: 0 }); }, [selected]);
+  if (selected) return <div className="page cases-page"><button type="button" className="btn crumb" onClick={onClear}>← Semua masalah</button><CaseDetail key={selected} id={selected} onSelectCase={onSelect} {...rest} /></div>;
+  const boss = role !== 'teknisi';
 
-  return (
-    <div className={`page cases-page${selected ? ' case-selected' : ''}`}>
-      <div className="page-head"><div><h1>Kasus</h1><p>Setiap analisis agent tersimpan sebagai kasus lengkap dengan jejak langkahnya.</p></div></div>
-      <div aria-label="Kesegaran daftar kasus"><span className="sub">Daftar kasus</span><RequestState {...result} retry={result.refresh} /></div>
-      {selected && <button type="button" className="btn mobile-case-back" onClick={onClear}>← Kembali ke daftar kasus</button>}
-      <div className="case-list-controls">
-        <div className="case-quick-filters" role="group" aria-label="Filter cepat kasus">{QUICK_FILTERS.map(([key, title]) => <button key={key} className="btn sm" aria-pressed={status === `group:${key}`} onClick={() => setStatus(status === `group:${key}` ? '' : `group:${key}`)}>{title}{result.data?.counts ? ` (${result.data.counts[key] ?? 0})` : ''}</button>)}</div>
-        <div className="filters"><SearchField label="Cari kasus" value={query} onChange={(value) => { setQuery(value); }} placeholder="ID, unit, atau ringkasan" pending={query !== search} /><label>Status<select className="sel" value={status} onChange={(e) => { setStatus(e.target.value); }}><option value="">Semua status</option>{QUICK_FILTERS.map(([key, title]) => <option key={key} value={`group:${key}`}>{title}</option>)}{Object.entries(CASE).map(([key, [, label]]) => <option key={key} value={key}>{label}</option>)}</select></label></div>
-        {(page > 1 || (result.data?.total ?? 0) > pageSize) && <Pagination page={page} pageSize={pageSize} total={result.data?.total ?? 0} loading={result.loading} onPage={setPage} onPageSize={(size) => { setPageSize(size); }} />}
-      </div>
-      <div className="split">
-        <div className="card cases-list">
-          {result.data && list.length === 0 && <Empty>{query || status ? 'Tidak ada kasus yang cocok dengan filter.' : 'Belum ada kasus pada halaman ini.'}</Empty>}
-          {list.map((c) => (
-            <button key={c.id} className={`list-item ${c.id === selected ? 'sel' : ''}`} aria-pressed={c.id === selected} onClick={() => onSelect(c.id)}>
-              <div className="l1"><span className="id"><span className="plate">{c.id}</span> · {c.pump_id ?? 'Tanpa unit'}</span><CaseBadge status={c.status} /></div>
-              <div className="l2">{labels[c.fault ?? ''] ?? c.fault ?? (c.pump_id ? 'Diagnosis belum tersedia' : 'Arsip percakapan')} · {caseAge(c.created_at)}</div>
-            </button>
-          ))}
-        </div>
-        {selected ? <CaseDetail key={selected} id={selected} role={role} labels={labels} overview={overview} updated={updated} onOpenUnit={onOpenUnit} onSelectCase={onSelect} flash={flash} onChanged={onChanged} authenticated={authenticated} /> : <div className="card"><Empty>Pilih kasus untuk melihat diagnosis dan tindakan.</Empty></div>}
-      </div>
-    </div>
-  );
+  return <div className="page cases-page">
+    <div className="page-head"><div><h1>Masalah mesin</h1><p>{counts?.keputusan ? `${counts.keputusan} masalah perlu keputusan ${boss ? 'Anda' : 'supervisor'}.` : 'Tidak ada masalah yang menunggu keputusan.'}</p></div></div>
+    <div className="tabs" role="group" aria-label="Saring masalah"><button aria-pressed={!status} onClick={() => updateFilters({ status: '', page: 1 })}>Semua</button>{QUICK_FILTERS.map(([key, title]) => <button key={key} aria-pressed={status === `group:${key}`} onClick={() => updateFilters({ status: status === `group:${key}` ? '' : `group:${key}`, page: 1 })}>{title}{counts ? ` (${counts[key] ?? 0})` : ''}</button>)}</div>
+    <div className="filters"><SearchField label="Cari masalah" value={query} onChange={(value) => updateFilters({ q: value, page: 1 }, true)} placeholder="Mesin atau nomor masalah" pending={query !== search} /><label>Status<select className="sel" value={status} onChange={(e) => updateFilters({ status: e.target.value, page: 1 })}><option value="">Semua status</option>{QUICK_FILTERS.map(([key, title]) => <option key={key} value={`group:${key}`}>{title}</option>)}{Object.entries(CASE).filter(([key, [, label]]) => key === status || !QUICK_FILTERS.some(([, title]) => title === label)).map(([key, [, label]]) => <option key={key} value={key}>{label}</option>)}</select></label></div>
+    <RequestState {...result} retry={result.refresh} showUpdated={false} />
+    {result.data && list.length === 0 && <div className="card"><Empty>{query || status ? 'Tidak ada masalah yang cocok dengan pilihan ini.' : 'Belum ada masalah yang ditemukan.'}</Empty></div>}
+    <ul className="problem-list">{list.map((c) => {
+      const [step, who] = nextStep(c);
+      return <li key={c.id} className="card card-b"><div><div className="row wrap">{c.pump_id && <span className="plate">{c.pump_id}</span>}<span className="plate">{c.id}</span><CaseBadge status={c.status} />{c.mode === 'demo_sandbox' && <span className="demo-tag">LATIHAN</span>}</div>
+        <h2>{c.pump_id ? problemTitle(c, labels) : 'Percakapan dengan asisten'}</h2>
+        <dl className="plain-rows"><div><dt>Langkah berikutnya</dt><dd>{step}</dd></div><div><dt>Yang bertindak</dt><dd>{who}</dd></div><div><dt>Ditemukan</dt><dd>{caseAge(c.created_at)}</dd></div></dl></div>
+        <button className={`btn${c.status === 'menunggu_persetujuan' && boss && c.mode !== 'demo_sandbox' ? ' primary' : ''}`} aria-label={`Buka masalah ${c.id}`} onClick={() => onSelect(c.id)}>{c.status === 'menunggu_persetujuan' && boss && c.mode !== 'demo_sandbox' ? 'Baca dan putuskan' : 'Lihat detail'}</button></li>;
+    })}</ul>
+    {(page > 1 || (result.data?.total ?? 0) > pageSize) && <Pagination page={page} pageSize={pageSize} total={result.data?.total ?? 0} loading={result.loading} onPage={(value) => updateFilters({ page: value })} onPageSize={(size) => updateFilters({ pageSize: size, page: 1 })} />}
+  </div>;
 }

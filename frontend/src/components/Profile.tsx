@@ -54,12 +54,12 @@ export default function Profile({ logout, loggingOut }: { logout: (serverAlready
   };
   const remove = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
-    if (deleteConfirmation !== profile.data?.username) { setError('Ketik username untuk mengonfirmasi penghapusan.'); return; }
+    if (deleteConfirmation !== profile.data?.username) { setError('Ketik nama pengguna untuk mengonfirmasi penghapusan.'); return; }
     void run(async () => { await api.deleteAccount(deletePassword); await logout(true); });
   };
   const disabled = busy || loggingOut;
   return <div className="page profile-page">
-    <h1>Profil saya</h1><p className="sub">Kelola identitas, keamanan, dan sesi akun.</p>
+    <h1>Profil saya</h1><p className="sub">Nama, kata sandi, dan cara keluar dari akun.</p>
     <RequestState {...profile} retry={profile.refresh} showUpdated={false} />
     {dirty && <div className="notice warn" role="status">Ada perubahan yang belum disimpan.</div>}
     {error && <div className="notice bad" role="alert">{error}</div>}
@@ -70,29 +70,29 @@ export default function Profile({ logout, loggingOut }: { logout: (serverAlready
           <fieldset disabled={disabled}>
             <label className="field">Nama<input className="input" autoComplete="name" required maxLength={100} value={name} onChange={(e) => setName(e.target.value)} /></label>
             <label className="field">Email<input className="input" type="email" autoComplete="email" required maxLength={254} value={email} onChange={(e) => setEmail(e.target.value)} /></label>
-            <label className="field">Username<input className="input" autoComplete="username" required minLength={3} maxLength={100} pattern="[a-zA-Z0-9_.\-]+" value={username} onChange={(e) => setUsername(e.target.value)} /></label>
-            <label className="field">Role<input className="input" value={profile.data.role} readOnly /></label>
+            <label className="field">Nama pengguna<input className="input" autoComplete="username" required minLength={3} maxLength={100} pattern="[a-zA-Z0-9_.\-]+" value={username} onChange={(e) => setUsername(e.target.value)} /></label>
+            <label className="field">Peran<input className="input" value={profile.data.role} readOnly /></label>
             <button className="btn primary" disabled={!name.trim() || !email.trim() || !username.trim()}>Simpan profil</button>
             <button className="btn" type="button" disabled={!dirty} onClick={() => { if (savedProfile) { setName(savedProfile.name); setEmail(savedProfile.email); setUsername(savedProfile.username); } setCurrentPassword(''); setNewPassword(''); setConfirmation(''); setDeletePassword(''); setDeleteConfirmation(''); setError(''); setMessage(''); }}>Batalkan perubahan</button>
           </fieldset>
         </form>
       </section>
-      <section className="card card-b"><h2>Ubah password</h2>
-        <p className="sub">Gunakan minimal 12 karakter. Setelah password diubah, semua sesi akan keluar dan kamu perlu login kembali.</p>
+      <section className="card card-b"><h2>Ubah kata sandi</h2>
+        <p className="sub">Gunakan minimal 12 karakter. Setelah diubah, Anda keluar dari semua perangkat dan perlu masuk lagi.</p>
         <form className="profile-form" onSubmit={password}><fieldset disabled={disabled}>
-          <div className="field"><label htmlFor="current-password">Password saat ini</label><PasswordInput id="current-password" autoComplete="current-password" required maxLength={256} value={currentPassword} onChange={(e) => setCurrentPassword(e.target.value)} /></div>
-          <div className="field"><label htmlFor="new-password">Password baru</label><PasswordInput id="new-password" autoComplete="new-password" required minLength={12} maxLength={256} value={newPassword} onChange={(e) => setNewPassword(e.target.value)} /></div>
-          <div className="field"><label htmlFor="confirm-password">Konfirmasi password baru</label><PasswordInput id="confirm-password" autoComplete="new-password" required minLength={12} maxLength={256} value={confirmation} onChange={(e) => setConfirmation(e.target.value)} /></div>
-          <button className="btn primary">Ubah password</button>
+          <div className="field"><label htmlFor="current-password">Kata sandi saat ini</label><PasswordInput id="current-password" autoComplete="current-password" required maxLength={256} value={currentPassword} onChange={(e) => setCurrentPassword(e.target.value)} /></div>
+          <div className="field"><label htmlFor="new-password">Kata sandi baru</label><PasswordInput id="new-password" autoComplete="new-password" required minLength={12} maxLength={256} value={newPassword} onChange={(e) => setNewPassword(e.target.value)} /></div>
+          <div className="field"><label htmlFor="confirm-password">Ulangi kata sandi baru</label><PasswordInput id="confirm-password" autoComplete="new-password" required minLength={12} maxLength={256} value={confirmation} onChange={(e) => setConfirmation(e.target.value)} /></div>
+          <button className="btn primary">Ubah kata sandi</button>
         </fieldset></form>
       </section>
-      <section className="card card-b"><h2>Sesi akun</h2><p className="sub">Keluar dari akun pada sesi browser ini.</p>
-        <button type="button" className="btn danger" disabled={disabled} aria-busy={loggingOut} onClick={() => void logout()}>{loggingOut ? 'Keluar…' : 'Logout'}</button>
+      <section className="card card-b"><h2>Keluar</h2><p className="sub">Keluar dari akun di perangkat ini.</p>
+        <button type="button" className="btn danger" disabled={disabled} aria-busy={loggingOut} onClick={() => void logout()}>{loggingOut ? 'Sedang keluar…' : 'Keluar'}</button>
       </section>
-      <section className="card card-b danger-zone"><h2>Hapus akun</h2><p className="sub">Akun dan seluruh sesi login akan dihapus permanen. Riwayat operasional tetap disimpan. Supervisor terakhir tidak dapat dihapus.</p>
+      <section className="card card-b danger-zone"><h2>Hapus akun</h2><p className="sub">Akun Anda dihapus selamanya. Riwayat operasional tetap disimpan. Supervisor terakhir tidak dapat dihapus.</p>
         {!deleting ? <button className="btn danger" type="button" disabled={disabled} onClick={() => setDeleting(true)}>Hapus akun</button> :
           <form className="profile-form" onSubmit={remove}><fieldset disabled={disabled}>
-            <div className="field"><label htmlFor="delete-password">Password untuk hapus akun</label><PasswordInput id="delete-password" autoComplete="current-password" required maxLength={256} value={deletePassword} onChange={(e) => setDeletePassword(e.target.value)} /></div>
+            <div className="field"><label htmlFor="delete-password">Kata sandi untuk hapus akun</label><PasswordInput id="delete-password" autoComplete="current-password" required maxLength={256} value={deletePassword} onChange={(e) => setDeletePassword(e.target.value)} /></div>
             <label className="field">Ketik {profile.data.username} untuk konfirmasi<input className="input" autoComplete="off" required value={deleteConfirmation} onChange={(e) => setDeleteConfirmation(e.target.value)} /></label>
             <div className="profile-actions"><button className="btn danger" disabled={deleteConfirmation !== profile.data.username}>Hapus akun permanen</button><button className="btn" type="button" onClick={() => { setDeleting(false); setDeletePassword(''); setDeleteConfirmation(''); }}>Batal</button></div>
           </fieldset></form>}

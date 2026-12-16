@@ -1,45 +1,84 @@
-import { fireEvent, render, screen, waitFor, within } from '@testing-library/react';
-import { expect, it, vi } from 'vitest';
-import SupervisorTasks from '../src/components/SupervisorTasks';
+import { act, fireEvent, render, renderHook, screen, waitFor } from '@testing-library/react';
+import { beforeEach, expect, it, vi } from 'vitest';
+import MyTasks from '../src/components/MyTasks';
+import TechnicianTasks from '../src/components/TechnicianTasks';
+import { useTasks, type UiRole } from '../src/tasks';
 import { api } from '../src/api';
-import type { Case, WorkOrder } from '../src/types';
+import { queryClient } from '../src/queryClient';
+import type { Case, PurchaseOrder, WorkOrder } from '../src/types';
 
 const current: Case = { id: 'C-1', pump_id: 'Pump-01', status: 'menunggu_persetujuan', fault: 'pump', confidence: .9, risk: 'tinggi', summary: 'Tinjau bukti pompa', created_at: 1, mode: 'policy' };
-const order: WorkOrder = { id: 'WO-1', pump_id: 'Pump-01', case_id: 'C-1', title: 'Periksa pompa', description: '', priority: 'tinggi', status: 'terbuka', technician: null, scheduled_at: null, part: '', created_at: 1, assignment_reason: 'Belum ada teknisi tersedia.' };
-const props = { onOpenCase: vi.fn(), flash: vi.fn(), onChanged: vi.fn() };
-it('prevents technician access without fetching supervisor queues', () => {
-  const cases = vi.spyOn(api, 'casesPage'); const orders = vi.spyOn(api, 'workOrdersPage');
-  render(<SupervisorTasks {...props} role="teknisi" />);
-  expect(screen.getByRole('alert').textContent).toContain('hanya tersedia untuk supervisor');
-  expect(cases).not.toHaveBeenCalled(); expect(orders).not.toHaveBeenCalled();
-});
-it('shows queue totals, opens a decision and assigns an unassigned order', async () => {
-  vi.spyOn(api, 'casesPage').mockImplementation(async query => ({ items: [current], total: query.get('status') === 'group:keputusan' ? 12 : 1, page: 1, pageSize: 5 }));
-  const orders = vi.spyOn(api, 'workOrdersPage').mockResolvedValue({ items: [order], total: 1, page: 1, pageSize: 5, units: [], technicians: [] });
+const order: WorkOrder = { id: 'WO-1', pump_id: 'Pump-02', case_id: 'C-9', title: 'Periksa pompa', description: '', priority: 'tinggi', status: 'terbuka', technician: null, scheduled_at: null, part: '', created_at: 1 };
+const po = (status: string, created_by: string) => ({ id: `PO-${created_by}`, po_number: `PO-${created_by}`, pump_id: 'Pump-03', component_id: 'Pump-03:valve', supplier_name: 'PT Demo', status, version: 1, total_idr: 10, created_by, created_at: '2026-12-16T00:00:00Z', updated_at: '2026-12-16T00:00:00Z', lines: [{ id: 'L1', part_name: 'Seal', part_number: 'S', qty: 1, remaining_qty: 1 }], receipts: [], approvals: [] }) as unknown as PurchaseOrder;
+const pages = (cases: Case[], orders: WorkOrder[], pos: PurchaseOrder[] = []) => {
+  vi.spyOn(api, 'casesPage').mockImplementation(async q => { const items = cases.filter(c => !q.get('status') || q.get('status') === 'group:keputusan' && c.status === 'menunggu_persetujuan' || q.get('status') === c.status); return { items, total: items.length, page: 1, pageSize: 20 }; });
+  vi.spyOn(api, 'workOrdersPage').mockResolvedValue({ items: orders, total: orders.length, page: 1, pageSize: 20, units: [], technicians: [] });
+  vi.spyOn(api, 'workOrders').mockResolvedValue(orders);
+  vi.spyOn(api, 'cases').mockResolvedValue(cases);
+  vi.spyOn(api, 'purchaseOrders').mockResolvedValue(pos);
+  vi.spyOn(api, 'inventory').mockResolvedValue([]);
+};
+const props = { ov: null, flash: vi.fn(), onChanged: vi.fn(), onOpen: vi.fn(), onNavigate: vi.fn() };
+function Page({ role, me = 'saya' }: { role: UiRole; me?: string }) { return <MyTasks {...props} role={role} tasks={useTasks(role, false, me)} />; }
+beforeEach(() => { queryClient.clear(); vi.restoreAllMocks(); localStorage.clear(); });
+
+it('puts the decision first and opens it, then assigns an order from the list', async () => {
+  pages([current], [order]);
   vi.spyOn(api, 'assignmentOptions').mockResolvedValue({ work_order_id: 'WO-1', current_technician_id: null, status: 'terbuka', requirements: { skill: 'mekanik', senior: true }, reason: null, technicians: [] });
   vi.spyOn(api, 'assignTechnician').mockResolvedValue({ scheduled: true, technician: 'Adi', technician_id: 'T-1', scheduled_at: null });
-  render(<SupervisorTasks {...props} role="supervisor" />);
-  fireEvent.click(await screen.findByRole('button', { name: 'Tinjau keputusan' }));
-  expect(props.onOpenCase).toHaveBeenCalledWith('C-1');
-  expect(within(screen.getByRole('region', { name: 'Persetujuan supervisor' })).getByRole('heading').textContent).toContain('12');
-  expect(orders.mock.calls[0][0].get('status')).toBe('group:active');
-  fireEvent.click(screen.getByRole('button', { name: 'Tugaskan WO-1' }));
-  await screen.findByLabelText('Pilih teknisi');
-  fireEvent.click(screen.getByRole('button', { name: 'Simpan penugasan' }));
+  render(<Page role="supervisor" />);
+  const top = await screen.findByRole('region', { name: 'Tugas paling mendesak' });
+  await waitFor(() => expect(screen.getByText(/2 hal menunggu Anda/)).toBeTruthy());
+  fireEvent.click(top.querySelector('button')!);
+  expect(props.onOpen).toHaveBeenCalledWith(expect.objectContaining({ to: 'case', id: 'C-1' }));
+  fireEvent.click(screen.getByRole('button', { name: /WO-1/ }));
+  fireEvent.click(await screen.findByRole('button', { name: 'Tugaskan teknisi' }));
   await waitFor(() => expect(props.flash).toHaveBeenCalledWith('WO-1 ditugaskan kepada Adi.'));
 });
-it('isolates queue errors and supports retry while other queues remain usable', async () => {
-  let fails = true;
-  vi.spyOn(api, 'casesPage').mockImplementation(async query => {
-    if (fails && query.get('status') === 'group:keputusan') throw new Error('Antrean keputusan gagal dimuat');
-    return { items: [], total: 0, page: 1, pageSize: 5 };
-  });
-  vi.spyOn(api, 'workOrdersPage').mockResolvedValue({ items: [order], total: 1, page: 1, pageSize: 5, units: [], technicians: [] });
-  render(<SupervisorTasks {...props} role="supervisor" />);
-  expect((await screen.findByRole('alert')).textContent).toContain('Antrean keputusan gagal dimuat');
-  expect(screen.getByRole('button', { name: 'Tugaskan WO-1' })).toBeTruthy();
-  fails = false;
+it('keeps other queues usable when one fails and recovers on retry', async () => {
+  pages([], [order]);
+  vi.mocked(api.purchaseOrders).mockRejectedValue(new Error('Pembelian gagal dimuat'));
+  render(<Page role="supervisor" />);
+  expect((await screen.findByRole('alert', {}, { timeout: 5000 })).textContent).toContain('Pembelian gagal dimuat');
+  expect(screen.getByRole('region', { name: 'Tugas paling mendesak' })).toBeTruthy();
+  vi.mocked(api.purchaseOrders).mockResolvedValue([]);
   fireEvent.click(screen.getByRole('button', { name: 'Coba lagi' }));
-  await screen.findByText('Tidak ada persetujuan tertunda.');
-  expect(screen.queryByRole('alert')).toBeNull();
+  await waitFor(() => expect(screen.queryByRole('alert')).toBeNull());
+}, 10000);
+it('asks nobody to approve their own purchase and hides machine work from procurement', async () => {
+  pages([current], [order], [po('PENDING_APPROVAL', 'saya'), po('PENDING_APPROVAL', 'lain')]);
+  const boss = renderHook(() => useTasks('owner', false, 'saya'));
+  await waitFor(() => expect(boss.result.current.ready).toBe(true));
+  const ids = boss.result.current.items.filter(t => t.target.to === 'po').map(t => (t.target as { id: string }).id);
+  expect(ids).toEqual(['PO-lain']);
+  boss.unmount(); queryClient.clear();
+  pages([current], [order], [po('APPROVED', 'lain')]);
+  const buyer = renderHook(() => useTasks('procurement', false, 'saya'));
+  await waitFor(() => expect(buyer.result.current.total).toBe(1));
+  expect(buyer.result.current.items[0].target).toEqual({ to: 'po', id: 'PO-lain' });
+});
+it('walks a technician through the steps and closes the job with a report', async () => {
+  pages([], [{ ...order, component_id: 'Pump-02:cooler', part: 'SP-003', status: 'terjadwal', technician: 'Adi', can_complete: true }]);
+  const complete = vi.spyOn(api, 'complete').mockResolvedValue({});
+  const onWork = vi.fn();
+  const Tech = () => <TechnicianTasks name="Adi" tasks={useTasks('teknisi', false, 'adi')} workId="WO-1" onWork={onWork} onOpen={vi.fn()} onAsk={vi.fn()} onChanged={vi.fn()} />;
+  render(<Tech />);
+  const label = (await screen.findByText(/Langkah 1 dari/)).textContent!;
+  const total = Number(label.match(/dari (\d+)/)![1]);
+  fireEvent.click(screen.getByRole('button', { name: 'Apa itu LOTO?' }));
+  expect(screen.getByRole('dialog', { name: 'Apa itu LOTO?' })).toBeTruthy();
+  fireEvent.keyDown(window, { key: 'Escape' });
+  for (let i = 0; i < total; i++) await act(async () => { fireEvent.click(document.querySelector('.job-actions .btn.primary')!); });
+  expect(localStorage.getItem('mm_steps:WO-1')).toBe(String(total));
+  fireEvent.click(screen.getByLabelText(/Sudah diperbaiki/));
+  expect((screen.getByRole('button', { name: 'Kirim laporan' }) as HTMLButtonElement).disabled).toBe(true);
+  fireEvent.change(screen.getByLabelText('Apa yang Anda temukan?'), { target: { value: 'Saringan kotor' } });
+  fireEvent.change(screen.getByLabelText('Apa yang Anda lakukan?'), { target: { value: 'Dibersihkan' } });
+  expect(screen.getByText('Pilih dulu apakah suku cadangnya dipasang.')).toBeTruthy();
+  fireEvent.click(screen.getByRole('radio', { name: /Tidak dipakai/ }));
+  fireEvent.click(screen.getByRole('button', { name: 'Kirim laporan' }));
+  await screen.findByText('Laporan terkirim');
+  expect(complete).toHaveBeenCalledWith('WO-1', 'Saringan kotor', 'Dibersihkan', expect.objectContaining({ part_installed: false }));
+  expect(onWork).toHaveBeenCalledWith(null);
+  expect(localStorage.getItem('mm_steps:WO-1')).toBeNull();
 });
