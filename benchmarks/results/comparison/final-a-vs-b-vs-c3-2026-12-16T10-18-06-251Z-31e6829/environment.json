@@ -1,0 +1,34 @@
+{
+  "schema_version": "3.0.0",
+  "experiment": "Final Verification: Group A (TypeScript) vs Group B (Rust + NAPI-RS) vs Group C3 (TypeScript compact postings)",
+  "run_id": "final-a-vs-b-vs-c3-2026-12-16T10-18-06-251Z-31e6829",
+  "timestamp": "2026-12-16T10:21:50.149Z",
+  "git": {
+    "sha": "31e6829",
+    "fullSha": "31e682986606b3046d9e01d4ae5aca98cfca8f51",
+    "branch": "farras",
+    "dirty": true
+  },
+  "hardware": {
+    "cpu_model": "13th Gen Intel(R) Core(TM) i7-13650HX",
+    "logical_cpus": 20,
+    "total_ram_bytes": 25480257536
+  },
+  "os": {
+    "platform": "win32",
+    "release": "10.0.26300",
+    "arch": "x64"
+  },
+  "node_version": "v24.12.0",
+  "build_mode": "release (backend/dist + release .node)",
+  "native_binary_size_bytes": 559616,
+  "native_init_ms": 14.6848,
+  "query_fixture_hash_sha256": "553ed180a69ad31d252e78cc44f20743e5ca73d4b81b5287de52e92d41b1e8e3",
+  "reference_corpus": "group-a-vs-b-2026-12-15T18-31-18-541Z-11b62c4/corpus.json",
+  "memory_unit": "MiB = bytes / 1048576",
+  "limitations": [
+    "Bounded scenarios (actual, 1k, 10k, 100k); 100k uses a single run per engine.",
+    "Single host; no cause is claimed for run-to-run variance.",
+    "Production engine remains TypeScript (Group A)."
+  ]
+}
