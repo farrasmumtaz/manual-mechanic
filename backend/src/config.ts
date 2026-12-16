@@ -43,9 +43,9 @@ export const CONFIG = {
   DEMO_SCENARIO: ['1', 'true', 'yes'].includes(env('DEMO_SCENARIO', 'false').toLowerCase()),
   SCENARIO_CONTROLS_ENABLED: ['1', 'true', 'yes'].includes(env('SCENARIO_CONTROLS_ENABLED', process.env.NODE_ENV === 'production' ? 'false' : 'true').toLowerCase()),
   KNOWLEDGE_DIR: path.join(ROOT, 'knowledge'),
-  RAG_ENGINE: (['rust', 'typescript-optimized', 'typescript-c2', 'typescript-c3'].includes(env('RAG_ENGINE', 'typescript').toLowerCase())
-    ? env('RAG_ENGINE', 'typescript').toLowerCase()
-    : 'typescript') as 'typescript' | 'rust' | 'typescript-optimized' | 'typescript-c2' | 'typescript-c3',
+  RAG_ENGINE: (['typescript', 'rust', 'typescript-optimized', 'typescript-c2', 'typescript-c3'].includes(env('RAG_ENGINE', 'typescript-c3').toLowerCase())
+    ? env('RAG_ENGINE', 'typescript-c3').toLowerCase()
+    : 'typescript-c3') as 'typescript' | 'rust' | 'typescript-optimized' | 'typescript-c2' | 'typescript-c3',
   RAG_ENGINE_FALLBACK: ['1', 'true', 'yes'].includes(env('RAG_ENGINE_FALLBACK', 'false').toLowerCase()),
   ASSETS_DIR: env('ASSETS_DIR', path.join(ROOT, 'assets')),
   WINDOW: 30,
