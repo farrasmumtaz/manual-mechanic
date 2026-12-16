@@ -203,3 +203,6 @@
 .choices-blocked > .choices { margin-top: 4px; }
 .side-head { flex-wrap: wrap; }
 .side-head .btn { white-space: nowrap; flex: none; }
+
+/* Report buttons and preview between the route card and the case columns */
+.case-detail > .row.no-print, .case-detail > .case-report-print { margin-top: 14px; }

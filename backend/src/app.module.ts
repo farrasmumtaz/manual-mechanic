@@ -4,6 +4,10 @@ import { AuthModule } from './auth/auth.module';
 import { InventoryModule } from './inventory/inventory.module';
 import { RecordsController } from './api/records.controller';
 import { ServicesController } from './api/services.controller';
+import { PerformanceController } from './api/performance.controller';
+import { PerformanceService } from './api/performance.service';
+import { KnowledgeController } from './api/knowledge.controller';
+import { KnowledgeService } from './api/knowledge.service';
 import { WorkOrderAssignmentController } from './api/work-order-assignment.controller';
 import { SecurityModule } from './security/security.module';
 import { AgentService } from './agent/agent.service';
@@ -31,6 +35,8 @@ import { ProcurementController } from './procurement/procurement.controller';
     ApiController,
     RecordsController,
     ServicesController,
+    PerformanceController,
+    KnowledgeController,
     WorkOrderAssignmentController,
     DemoController,
     ProcurementController,
@@ -39,6 +45,8 @@ import { ProcurementController } from './procurement/procurement.controller';
     MlService,
     SimService,
     RagService,
+    PerformanceService,
+    KnowledgeService,
     ToolsService,
     NotificationDispatcher,
     { provide: APP_INTERCEPTOR, useClass: OutboxFlushInterceptor },

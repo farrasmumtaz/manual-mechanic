@@ -1,0 +1,1289 @@
+{
+  "generated_at": "2026-12-15T15:29:06.329Z",
+  "history_filter_check": {
+    "fixture_total": 9,
+    "indexed_verified_non_demo": 5,
+    "unverified_excluded": true,
+    "demo_excluded": true,
+    "missing_verifier_excluded": true,
+    "pump_is_demo_excluded": true
+  },
+  "queries": [
+    {
+      "id": "q01-id-pump-leak",
+      "category": "indonesian_hydraulic",
+      "tokens": [
+        "kebocoran",
+        "internal",
+        "pompa",
+        "tekanan",
+        "ps1",
+        "turun",
+        "drastis",
+        "kebocoran_internal",
+        "internal_pompa",
+        "pompa_tekanan",
+        "tekanan_ps1",
+        "ps1_turun",
+        "turun_drastis"
+      ],
+      "hit_count": 3,
+      "hits": [
+        {
+          "source": "Perawatan Pompa Hidrolik",
+          "locator": "bagian 3.2",
+          "heading": "Uji kebocoran internal",
+          "kind": "manual",
+          "score": 0.212,
+          "citation": "Perawatan Pompa Hidrolik, bagian 3.2, referensi umum",
+          "scope": "general",
+          "pump_id": null
+        },
+        {
+          "source": "Panduan Troubleshooting Unit Tenaga Hidrolik (Pompa Hidrolik)",
+          "locator": "bagian 1.1",
+          "heading": "Kebocoran internal pompa",
+          "kind": "manual",
+          "score": 0.205,
+          "citation": "Panduan Troubleshooting Unit Tenaga Hidrolik (Pompa Hidrolik), bagian 1.1, referensi umum",
+          "scope": "general",
+          "pump_id": null
+        },
+        {
+          "source": "Panduan Troubleshooting Unit Tenaga Hidrolik (Pompa Hidrolik)",
+          "locator": "bagian 1.3",
+          "heading": "Pendingin oli tidak efisien",
+          "kind": "manual",
+          "score": 0.083,
+          "citation": "Panduan Troubleshooting Unit Tenaga Hidrolik (Pompa Hidrolik), bagian 1.3, referensi umum",
+          "scope": "general",
+          "pump_id": null
+        }
+      ]
+    },
+    {
+      "id": "q02-en-bladder-precharge",
+      "category": "english_technical",
+      "tokens": [
+        "bladder",
+        "accumulator",
+        "nitrogen",
+        "precharge",
+        "pressure",
+        "check",
+        "procedure",
+        "bladder_accumulator",
+        "accumulator_nitrogen",
+        "nitrogen_precharge",
+        "precharge_pressure",
+        "pressure_check",
+        "check_procedure"
+      ],
+      "hit_count": 3,
+      "hits": [
+        {
+          "source": "Akumulator Hidrolik",
+          "locator": "bagian 6.3",
+          "heading": "Penggantian bladder",
+          "kind": "manual",
+          "score": 0.136,
+          "citation": "Akumulator Hidrolik, bagian 6.3, referensi umum",
+          "scope": "general",
+          "pump_id": null
+        },
+        {
+          "source": "Akumulator Hidrolik",
+          "locator": "bagian 6.1",
+          "heading": "Pre-charge nitrogen",
+          "kind": "manual",
+          "score": 0.128,
+          "citation": "Akumulator Hidrolik, bagian 6.1, referensi umum",
+          "scope": "general",
+          "pump_id": null
+        },
+        {
+          "source": "Panduan Troubleshooting Unit Tenaga Hidrolik (Pompa Hidrolik)",
+          "locator": "bagian 1.4",
+          "heading": "Tekanan akumulator turun",
+          "kind": "manual",
+          "score": 0.127,
+          "citation": "Panduan Troubleshooting Unit Tenaga Hidrolik (Pompa Hidrolik), bagian 1.4, referensi umum",
+          "scope": "general",
+          "pump_id": null
+        }
+      ]
+    },
+    {
+      "id": "q03-model-hab4x",
+      "category": "model_component_number",
+      "tokens": [
+        "hab",
+        "4x",
+        "re",
+        "50170",
+        "b",
+        "r901200926",
+        "hab_4x",
+        "4x_re",
+        "re_50170",
+        "50170_b",
+        "b_r901200926"
+      ],
+      "hit_count": 0,
+      "hits": []
+    },
+    {
+      "id": "q04-model-pgh3x",
+      "category": "model_component_number",
+      "tokens": [
+        "pgh",
+        "3x",
+        "re",
+        "10227",
+        "b",
+        "abukg",
+        "4x",
+        "pgh_3x",
+        "3x_re",
+        "re_10227",
+        "10227_b",
+        "b_abukg",
+        "abukg_4x"
+      ],
+      "hit_count": 0,
+      "hits": []
+    },
+    {
+      "id": "q05-short-cooler",
+      "category": "short",
+      "tokens": [
+        "pendingin",
+        "oli",
+        "pendingin_oli"
+      ],
+      "hit_count": 3,
+      "hits": [
+        {
+          "source": "Panduan Troubleshooting Unit Tenaga Hidrolik (Pompa Hidrolik)",
+          "locator": "bagian 1.3",
+          "heading": "Pendingin oli tidak efisien",
+          "kind": "manual",
+          "score": 0.216,
+          "citation": "Panduan Troubleshooting Unit Tenaga Hidrolik (Pompa Hidrolik), bagian 1.3, referensi umum",
+          "scope": "general",
+          "pump_id": null
+        },
+        {
+          "source": "Daftar Spare Part dan FAQ Operator",
+          "locator": "bagian 8.1",
+          "heading": "Spare part standar unit hidrolik",
+          "kind": "manual",
+          "score": 0.171,
+          "citation": "Daftar Spare Part dan FAQ Operator, bagian 8.1, referensi umum",
+          "scope": "general",
+          "pump_id": null
+        },
+        {
+          "source": "Perawatan Pendingin Oli",
+          "locator": "bagian 5.1",
+          "heading": "Pemeriksaan efisiensi pendingin",
+          "kind": "manual",
+          "score": 0.137,
+          "citation": "Perawatan Pendingin Oli, bagian 5.1, referensi umum",
+          "scope": "general",
+          "pump_id": null
+        }
+      ]
+    },
+    {
+      "id": "q06-short-loto",
+      "category": "short",
+      "tokens": [
+        "loto"
+      ],
+      "hit_count": 3,
+      "hits": [
+        {
+          "source": "Akumulator Hidrolik",
+          "locator": "bagian 6.3",
+          "heading": "Penggantian bladder",
+          "kind": "manual",
+          "score": 0.096,
+          "citation": "Akumulator Hidrolik, bagian 6.3, referensi umum",
+          "scope": "general",
+          "pump_id": null
+        },
+        {
+          "source": "Perawatan Pendingin Oli",
+          "locator": "bagian 5.2",
+          "heading": "Pembersihan elemen",
+          "kind": "manual",
+          "score": 0.088,
+          "citation": "Perawatan Pendingin Oli, bagian 5.2, referensi umum",
+          "scope": "general",
+          "pump_id": null
+        },
+        {
+          "source": "Perawatan Katup Proporsional",
+          "locator": "bagian 4.2",
+          "heading": "Penggantian kumparan",
+          "kind": "manual",
+          "score": 0.084,
+          "citation": "Perawatan Katup Proporsional, bagian 4.2, referensi umum",
+          "scope": "general",
+          "pump_id": null
+        }
+      ]
+    },
+    {
+      "id": "q07-long-troubleshooting",
+      "category": "long",
+      "tokens": [
+        "katup",
+        "proporsional",
+        "mengalami",
+        "respons",
+        "lambat",
+        "tersendat",
+        "saat",
+        "tekanan",
+        "kerja",
+        "meningkat",
+        "suhu",
+        "oli",
+        "ts1",
+        "ts2",
+        "naik",
+        "melebihi",
+        "batas",
+        "normal",
+        "aliran",
+        "fs1",
+        "menurun",
+        "sirkuit",
+        "utama",
+        "katup_proporsional",
+        "proporsional_mengalami",
+        "mengalami_respons",
+        "respons_lambat",
+        "lambat_tersendat",
+        "tersendat_saat",
+        "saat_tekanan",
+        "tekanan_kerja",
+        "kerja_meningkat",
+        "meningkat_suhu",
+        "suhu_oli",
+        "oli_ts1",
+        "ts1_ts2",
+        "ts2_naik",
+        "naik_melebihi",
+        "melebihi_batas",
+        "batas_normal",
+        "normal_aliran",
+        "aliran_fs1",
+        "fs1_menurun",
+        "menurun_sirkuit",
+        "sirkuit_utama"
+      ],
+      "hit_count": 5,
+      "hits": [
+        {
+          "source": "Panduan Troubleshooting Unit Tenaga Hidrolik (Pompa Hidrolik)",
+          "locator": "bagian 1.2",
+          "heading": "Katup proporsional lambat atau aus",
+          "kind": "manual",
+          "score": 0.177,
+          "citation": "Panduan Troubleshooting Unit Tenaga Hidrolik (Pompa Hidrolik), bagian 1.2, referensi umum",
+          "scope": "general",
+          "pump_id": null
+        },
+        {
+          "source": "Perawatan Pendingin Oli",
+          "locator": "bagian 5.3",
+          "heading": "Batas suhu oli",
+          "kind": "manual",
+          "score": 0.127,
+          "citation": "Perawatan Pendingin Oli, bagian 5.3, referensi umum",
+          "scope": "general",
+          "pump_id": null
+        },
+        {
+          "source": "Panduan Troubleshooting Unit Tenaga Hidrolik (Pompa Hidrolik)",
+          "locator": "bagian 1.1",
+          "heading": "Kebocoran internal pompa",
+          "kind": "manual",
+          "score": 0.122,
+          "citation": "Panduan Troubleshooting Unit Tenaga Hidrolik (Pompa Hidrolik), bagian 1.1, referensi umum",
+          "scope": "general",
+          "pump_id": null
+        },
+        {
+          "source": "Riwayat perbaikan",
+          "locator": "HIST-FIX-002",
+          "heading": "Pump-02 - cooler",
+          "kind": "history",
+          "score": 0.108,
+          "citation": "Riwayat perbaikan, HIST-FIX-002",
+          "scope": null,
+          "pump_id": "Pump-02"
+        },
+        {
+          "source": "Perawatan Katup Proporsional",
+          "locator": "bagian 4.1",
+          "heading": "Uji respons katup",
+          "kind": "manual",
+          "score": 0.108,
+          "citation": "Perawatan Katup Proporsional, bagian 4.1, referensi umum",
+          "scope": "general",
+          "pump_id": null
+        }
+      ]
+    },
+    {
+      "id": "q08-long-maintenance",
+      "category": "long",
+      "tokens": [
+        "prosedur",
+        "keselamatan",
+        "pelepasan",
+        "tekanan",
+        "hidrolik",
+        "sebelum",
+        "penggantian",
+        "seal",
+        "kit",
+        "pompa",
+        "utama",
+        "pemeriksaan",
+        "kekencangan",
+        "baut",
+        "flange",
+        "serta",
+        "pembersihan",
+        "sirip",
+        "pendingin",
+        "prosedur_keselamatan",
+        "keselamatan_pelepasan",
+        "pelepasan_tekanan",
+        "tekanan_hidrolik",
+        "hidrolik_sebelum",
+        "sebelum_penggantian",
+        "penggantian_seal",
+        "seal_kit",
+        "kit_pompa",
+        "pompa_utama",
+        "utama_pemeriksaan",
+        "pemeriksaan_kekencangan",
+        "kekencangan_baut",
+        "baut_flange",
+        "flange_serta",
+        "serta_pembersihan",
+        "pembersihan_sirip",
+        "sirip_pendingin"
+      ],
+      "hit_count": 5,
+      "hits": [
+        {
+          "source": "Perawatan Pompa Hidrolik",
+          "locator": "bagian 3.1",
+          "heading": "Penggantian seal kit",
+          "kind": "manual",
+          "score": 0.172,
+          "citation": "Perawatan Pompa Hidrolik, bagian 3.1, referensi umum",
+          "scope": "general",
+          "pump_id": null
+        },
+        {
+          "source": "Panduan Troubleshooting Unit Tenaga Hidrolik (Pompa Hidrolik)",
+          "locator": "bagian 1.1",
+          "heading": "Kebocoran internal pompa",
+          "kind": "manual",
+          "score": 0.162,
+          "citation": "Panduan Troubleshooting Unit Tenaga Hidrolik (Pompa Hidrolik), bagian 1.1, referensi umum",
+          "scope": "general",
+          "pump_id": null
+        },
+        {
+          "source": "Daftar Spare Part dan FAQ Operator",
+          "locator": "bagian 8.1",
+          "heading": "Spare part standar unit hidrolik",
+          "kind": "manual",
+          "score": 0.148,
+          "citation": "Daftar Spare Part dan FAQ Operator, bagian 8.1, referensi umum",
+          "scope": "general",
+          "pump_id": null
+        },
+        {
+          "source": "Akumulator Hidrolik",
+          "locator": "bagian 6.3",
+          "heading": "Penggantian bladder",
+          "kind": "manual",
+          "score": 0.129,
+          "citation": "Akumulator Hidrolik, bagian 6.3, referensi umum",
+          "scope": "general",
+          "pump_id": null
+        },
+        {
+          "source": "Perawatan Katup Proporsional",
+          "locator": "bagian 4.2",
+          "heading": "Penggantian kumparan",
+          "kind": "manual",
+          "score": 0.095,
+          "citation": "Perawatan Katup Proporsional, bagian 4.2, referensi umum",
+          "scope": "general",
+          "pump_id": null
+        }
+      ]
+    },
+    {
+      "id": "q09-zero-hit",
+      "category": "zero_hit",
+      "tokens": [
+        "xyznonexistenttoken998877",
+        "quantumfluxcapacitor",
+        "xyznonexistenttoken998877_quantumfluxcapacitor"
+      ],
+      "hit_count": 0,
+      "hits": []
+    },
+    {
+      "id": "q10-stopwords-only",
+      "category": "stopwords_only",
+      "tokens": [],
+      "hit_count": 0,
+      "hits": []
+    },
+    {
+      "id": "q11-bigram-exact",
+      "category": "bigram",
+      "tokens": [
+        "tekanan",
+        "kerja",
+        "kebocoran",
+        "internal",
+        "katup",
+        "proporsional",
+        "tekanan_kerja",
+        "kerja_kebocoran",
+        "kebocoran_internal",
+        "internal_katup",
+        "katup_proporsional"
+      ],
+      "hit_count": 3,
+      "hits": [
+        {
+          "source": "Perawatan Pompa Hidrolik",
+          "locator": "bagian 3.2",
+          "heading": "Uji kebocoran internal",
+          "kind": "manual",
+          "score": 0.241,
+          "citation": "Perawatan Pompa Hidrolik, bagian 3.2, referensi umum",
+          "scope": "general",
+          "pump_id": null
+        },
+        {
+          "source": "Panduan Troubleshooting Unit Tenaga Hidrolik (Pompa Hidrolik)",
+          "locator": "bagian 1.2",
+          "heading": "Katup proporsional lambat atau aus",
+          "kind": "manual",
+          "score": 0.16,
+          "citation": "Panduan Troubleshooting Unit Tenaga Hidrolik (Pompa Hidrolik), bagian 1.2, referensi umum",
+          "scope": "general",
+          "pump_id": null
+        },
+        {
+          "source": "Panduan Troubleshooting Unit Tenaga Hidrolik (Pompa Hidrolik)",
+          "locator": "bagian 1.1",
+          "heading": "Kebocoran internal pompa",
+          "kind": "manual",
+          "score": 0.148,
+          "citation": "Panduan Troubleshooting Unit Tenaga Hidrolik (Pompa Hidrolik), bagian 1.1, referensi umum",
+          "scope": "general",
+          "pump_id": null
+        }
+      ]
+    },
+    {
+      "id": "q12-bigram-phrase",
+      "category": "bigram",
+      "tokens": [
+        "sirip",
+        "pendingin",
+        "tersumbat",
+        "debu",
+        "sirip_pendingin",
+        "pendingin_tersumbat",
+        "tersumbat_debu"
+      ],
+      "hit_count": 3,
+      "hits": [
+        {
+          "source": "Perawatan Pendingin Oli",
+          "locator": "bagian 5.2",
+          "heading": "Pembersihan elemen",
+          "kind": "manual",
+          "score": 0.123,
+          "citation": "Perawatan Pendingin Oli, bagian 5.2, referensi umum",
+          "scope": "general",
+          "pump_id": null
+        },
+        {
+          "source": "Panduan Troubleshooting Unit Tenaga Hidrolik (Pompa Hidrolik)",
+          "locator": "bagian 1.3",
+          "heading": "Pendingin oli tidak efisien",
+          "kind": "manual",
+          "score": 0.104,
+          "citation": "Panduan Troubleshooting Unit Tenaga Hidrolik (Pompa Hidrolik), bagian 1.3, referensi umum",
+          "scope": "general",
+          "pump_id": null
+        },
+        {
+          "source": "Perawatan Pendingin Oli",
+          "locator": "bagian 5.1",
+          "heading": "Pemeriksaan efisiensi pendingin",
+          "kind": "manual",
+          "score": 0.053,
+          "citation": "Perawatan Pendingin Oli, bagian 5.1, referensi umum",
+          "scope": "general",
+          "pump_id": null
+        }
+      ]
+    },
+    {
+      "id": "q13-unicode-symbols",
+      "category": "unicode",
+      "tokens": [
+        "suhu",
+        "oli",
+        "65",
+        "c",
+        "2",
+        "c",
+        "viskositas",
+        "iso",
+        "vg",
+        "46",
+        "pemeriksaan",
+        "suhu_oli",
+        "oli_65",
+        "65_c",
+        "c_2",
+        "2_c",
+        "c_viskositas",
+        "viskositas_iso",
+        "iso_vg",
+        "vg_46",
+        "46_pemeriksaan"
+      ],
+      "hit_count": 3,
+      "hits": [
+        {
+          "source": "Perawatan Pendingin Oli",
+          "locator": "bagian 5.3",
+          "heading": "Batas suhu oli",
+          "kind": "manual",
+          "score": 0.232,
+          "citation": "Perawatan Pendingin Oli, bagian 5.3, referensi umum",
+          "scope": "general",
+          "pump_id": null
+        },
+        {
+          "source": "Perawatan Pendingin Oli",
+          "locator": "bagian 5.1",
+          "heading": "Pemeriksaan efisiensi pendingin",
+          "kind": "manual",
+          "score": 0.129,
+          "citation": "Perawatan Pendingin Oli, bagian 5.1, referensi umum",
+          "scope": "general",
+          "pump_id": null
+        },
+        {
+          "source": "Riwayat perbaikan",
+          "locator": "HIST-FIX-002",
+          "heading": "Pump-02 - cooler",
+          "kind": "history",
+          "score": 0.103,
+          "citation": "Riwayat perbaikan, HIST-FIX-002",
+          "scope": null,
+          "pump_id": "Pump-02"
+        }
+      ]
+    },
+    {
+      "id": "q14-unicode-accents",
+      "category": "unicode",
+      "tokens": [
+        "pr",
+        "cision",
+        "contr",
+        "le",
+        "pression",
+        "hydraulique",
+        "m",
+        "filter",
+        "10",
+        "m",
+        "pr_cision",
+        "cision_contr",
+        "contr_le",
+        "le_pression",
+        "pression_hydraulique",
+        "hydraulique_m",
+        "m_filter",
+        "filter_10",
+        "10_m"
+      ],
+      "hit_count": 3,
+      "hits": [
+        {
+          "source": "Perawatan Pompa Hidrolik",
+          "locator": "bagian 3.3",
+          "heading": "Kebersihan oli",
+          "kind": "manual",
+          "score": 0.114,
+          "citation": "Perawatan Pompa Hidrolik, bagian 3.3, referensi umum",
+          "scope": "general",
+          "pump_id": null
+        },
+        {
+          "source": "Perawatan Katup Proporsional",
+          "locator": "bagian 4.3",
+          "heading": "Pembersihan spool",
+          "kind": "manual",
+          "score": 0.109,
+          "citation": "Perawatan Katup Proporsional, bagian 4.3, referensi umum",
+          "scope": "general",
+          "pump_id": null
+        },
+        {
+          "source": "Panduan Troubleshooting Unit Tenaga Hidrolik (Pompa Hidrolik)",
+          "locator": "bagian 1.1",
+          "heading": "Kebocoran internal pompa",
+          "kind": "manual",
+          "score": 0.102,
+          "citation": "Panduan Troubleshooting Unit Tenaga Hidrolik (Pompa Hidrolik), bagian 1.1, referensi umum",
+          "scope": "general",
+          "pump_id": null
+        }
+      ]
+    },
+    {
+      "id": "q15-filter-verified-comp",
+      "category": "eligibility_filter",
+      "tokens": [
+        "pre",
+        "charge",
+        "nitrogen",
+        "akumulator",
+        "bladder",
+        "pre_charge",
+        "charge_nitrogen",
+        "nitrogen_akumulator",
+        "akumulator_bladder"
+      ],
+      "hit_count": 3,
+      "hits": [
+        {
+          "source": "Akumulator Hidrolik",
+          "locator": "bagian 6.1",
+          "heading": "Pre-charge nitrogen",
+          "kind": "manual",
+          "score": 0.31,
+          "citation": "Akumulator Hidrolik, bagian 6.1, referensi umum",
+          "scope": "general",
+          "pump_id": null
+        },
+        {
+          "source": "Panduan Troubleshooting Unit Tenaga Hidrolik (Pompa Hidrolik)",
+          "locator": "bagian 1.4",
+          "heading": "Tekanan akumulator turun",
+          "kind": "manual",
+          "score": 0.269,
+          "citation": "Panduan Troubleshooting Unit Tenaga Hidrolik (Pompa Hidrolik), bagian 1.4, referensi umum",
+          "scope": "general",
+          "pump_id": null
+        },
+        {
+          "source": "Keselamatan Kerja: LOTO dan Pelepasan Tekanan Hidrolik",
+          "locator": "bagian 2.3",
+          "heading": "Akumulator",
+          "kind": "manual",
+          "score": 0.252,
+          "citation": "Keselamatan Kerja: LOTO dan Pelepasan Tekanan Hidrolik, bagian 2.3, referensi umum",
+          "scope": "general",
+          "pump_id": null
+        }
+      ]
+    },
+    {
+      "id": "q16-filter-unverified-comp",
+      "category": "eligibility_filter",
+      "tokens": [
+        "pre",
+        "charge",
+        "nitrogen",
+        "akumulator",
+        "bladder",
+        "pre_charge",
+        "charge_nitrogen",
+        "nitrogen_akumulator",
+        "akumulator_bladder"
+      ],
+      "hit_count": 3,
+      "hits": [
+        {
+          "source": "Akumulator Hidrolik",
+          "locator": "bagian 6.1",
+          "heading": "Pre-charge nitrogen",
+          "kind": "manual",
+          "score": 0.31,
+          "citation": "Akumulator Hidrolik, bagian 6.1, referensi umum",
+          "scope": "general",
+          "pump_id": null
+        },
+        {
+          "source": "Panduan Troubleshooting Unit Tenaga Hidrolik (Pompa Hidrolik)",
+          "locator": "bagian 1.4",
+          "heading": "Tekanan akumulator turun",
+          "kind": "manual",
+          "score": 0.269,
+          "citation": "Panduan Troubleshooting Unit Tenaga Hidrolik (Pompa Hidrolik), bagian 1.4, referensi umum",
+          "scope": "general",
+          "pump_id": null
+        },
+        {
+          "source": "Keselamatan Kerja: LOTO dan Pelepasan Tekanan Hidrolik",
+          "locator": "bagian 2.3",
+          "heading": "Akumulator",
+          "kind": "manual",
+          "score": 0.252,
+          "citation": "Keselamatan Kerja: LOTO dan Pelepasan Tekanan Hidrolik, bagian 2.3, referensi umum",
+          "scope": "general",
+          "pump_id": null
+        }
+      ]
+    },
+    {
+      "id": "q17-history-pump",
+      "category": "history_filter",
+      "tokens": [
+        "seal",
+        "pompa",
+        "aus",
+        "kebocoran",
+        "internal",
+        "tekanan",
+        "turun",
+        "seal_pompa",
+        "pompa_aus",
+        "aus_kebocoran",
+        "kebocoran_internal",
+        "internal_tekanan",
+        "tekanan_turun"
+      ],
+      "hit_count": 2,
+      "hits": [
+        {
+          "source": "Riwayat perbaikan",
+          "locator": "HIST-FIX-001",
+          "heading": "Pump-01 - pump",
+          "kind": "history",
+          "score": 0.16,
+          "citation": "Riwayat perbaikan, HIST-FIX-001",
+          "scope": null,
+          "pump_id": "Pump-01"
+        },
+        {
+          "source": "Riwayat perbaikan",
+          "locator": "HIST-FIX-005",
+          "heading": "Pump-01 - pump",
+          "kind": "history",
+          "score": 0.119,
+          "citation": "Riwayat perbaikan, HIST-FIX-005",
+          "scope": null,
+          "pump_id": "Pump-01"
+        }
+      ]
+    },
+    {
+      "id": "q18-history-cooler",
+      "category": "history_filter",
+      "tokens": [
+        "sirip",
+        "pendingin",
+        "kotor",
+        "suhu",
+        "oli",
+        "tinggi",
+        "sirip_pendingin",
+        "pendingin_kotor",
+        "kotor_suhu",
+        "suhu_oli",
+        "oli_tinggi"
+      ],
+      "hit_count": 1,
+      "hits": [
+        {
+          "source": "Riwayat perbaikan",
+          "locator": "HIST-FIX-002",
+          "heading": "Pump-02 - cooler",
+          "kind": "history",
+          "score": 0.229,
+          "citation": "Riwayat perbaikan, HIST-FIX-002",
+          "scope": null,
+          "pump_id": "Pump-02"
+        }
+      ]
+    },
+    {
+      "id": "q19-sensor-thresholds",
+      "category": "indonesian_hydraulic",
+      "tokens": [
+        "interpretasi",
+        "sensor",
+        "ce",
+        "cp",
+        "se",
+        "anomali",
+        "threshold",
+        "confidence",
+        "interpretasi_sensor",
+        "sensor_ce",
+        "ce_cp",
+        "cp_se",
+        "se_anomali",
+        "anomali_threshold",
+        "threshold_confidence"
+      ],
+      "hit_count": 3,
+      "hits": [
+        {
+          "source": "Interpretasi Sensor dan Kebijakan Agent",
+          "locator": "bagian 7.1",
+          "heading": "Sensor dan satuan",
+          "kind": "manual",
+          "score": 0.231,
+          "citation": "Interpretasi Sensor dan Kebijakan Agent, bagian 7.1, referensi umum",
+          "scope": "general",
+          "pump_id": null
+        },
+        {
+          "source": "Panduan Troubleshooting Unit Tenaga Hidrolik (Pompa Hidrolik)",
+          "locator": "bagian 1.3",
+          "heading": "Pendingin oli tidak efisien",
+          "kind": "manual",
+          "score": 0.096,
+          "citation": "Panduan Troubleshooting Unit Tenaga Hidrolik (Pompa Hidrolik), bagian 1.3, referensi umum",
+          "scope": "general",
+          "pump_id": null
+        },
+        {
+          "source": "Interpretasi Sensor dan Kebijakan Agent",
+          "locator": "bagian 7.4",
+          "heading": "Sensor mencurigakan",
+          "kind": "manual",
+          "score": 0.068,
+          "citation": "Interpretasi Sensor dan Kebijakan Agent, bagian 7.4, referensi umum",
+          "scope": "general",
+          "pump_id": null
+        }
+      ]
+    },
+    {
+      "id": "q20-sparepart-sku",
+      "category": "model_component_number",
+      "tokens": [
+        "sk",
+        "ax75",
+        "vit",
+        "coil",
+        "pr24",
+        "75",
+        "flt",
+        "hyd",
+        "10m",
+        "sk_ax75",
+        "ax75_vit",
+        "vit_coil",
+        "coil_pr24",
+        "pr24_75",
+        "75_flt",
+        "flt_hyd",
+        "hyd_10m"
+      ],
+      "hit_count": 3,
+      "hits": [
+        {
+          "source": "Riwayat perbaikan",
+          "locator": "HIST-FIX-001",
+          "heading": "Pump-01 - pump",
+          "kind": "history",
+          "score": 0.239,
+          "citation": "Riwayat perbaikan, HIST-FIX-001",
+          "scope": null,
+          "pump_id": "Pump-01"
+        },
+        {
+          "source": "Riwayat perbaikan",
+          "locator": "HIST-FIX-003",
+          "heading": "Pump-03 - valve",
+          "kind": "history",
+          "score": 0.135,
+          "citation": "Riwayat perbaikan, HIST-FIX-003",
+          "scope": null,
+          "pump_id": "Pump-03"
+        },
+        {
+          "source": "Panduan Troubleshooting Unit Tenaga Hidrolik (Pompa Hidrolik)",
+          "locator": "bagian 1.2",
+          "heading": "Katup proporsional lambat atau aus",
+          "kind": "manual",
+          "score": 0.024,
+          "citation": "Panduan Troubleshooting Unit Tenaga Hidrolik (Pompa Hidrolik), bagian 1.2, referensi umum",
+          "scope": "general",
+          "pump_id": null
+        }
+      ]
+    },
+    {
+      "id": "q21-empty-string",
+      "category": "edge_empty",
+      "tokens": [],
+      "hit_count": 0,
+      "hits": []
+    },
+    {
+      "id": "q22-punctuation-only",
+      "category": "edge_punctuation",
+      "tokens": [
+        "123"
+      ],
+      "hit_count": 0,
+      "hits": []
+    },
+    {
+      "id": "q23-uppercase-casefold",
+      "category": "case_folding",
+      "tokens": [
+        "kebocoran",
+        "internal",
+        "pompa",
+        "ps1",
+        "tekanan",
+        "kebocoran_internal",
+        "internal_pompa",
+        "pompa_ps1",
+        "ps1_tekanan"
+      ],
+      "hit_count": 3,
+      "hits": [
+        {
+          "source": "Perawatan Pompa Hidrolik",
+          "locator": "bagian 3.2",
+          "heading": "Uji kebocoran internal",
+          "kind": "manual",
+          "score": 0.202,
+          "citation": "Perawatan Pompa Hidrolik, bagian 3.2, referensi umum",
+          "scope": "general",
+          "pump_id": null
+        },
+        {
+          "source": "Panduan Troubleshooting Unit Tenaga Hidrolik (Pompa Hidrolik)",
+          "locator": "bagian 1.1",
+          "heading": "Kebocoran internal pompa",
+          "kind": "manual",
+          "score": 0.19,
+          "citation": "Panduan Troubleshooting Unit Tenaga Hidrolik (Pompa Hidrolik), bagian 1.1, referensi umum",
+          "scope": "general",
+          "pump_id": null
+        },
+        {
+          "source": "Panduan Troubleshooting Unit Tenaga Hidrolik (Pompa Hidrolik)",
+          "locator": "bagian 1.3",
+          "heading": "Pendingin oli tidak efisien",
+          "kind": "manual",
+          "score": 0.081,
+          "citation": "Panduan Troubleshooting Unit Tenaga Hidrolik (Pompa Hidrolik), bagian 1.3, referensi umum",
+          "scope": "general",
+          "pump_id": null
+        }
+      ]
+    },
+    {
+      "id": "q24-duplicate-terms",
+      "category": "tf_sublinear",
+      "tokens": [
+        "pompa",
+        "pompa",
+        "pompa",
+        "tekanan",
+        "tekanan",
+        "pompa_pompa",
+        "pompa_pompa",
+        "pompa_tekanan",
+        "tekanan_tekanan"
+      ],
+      "hit_count": 3,
+      "hits": [
+        {
+          "source": "Perawatan Pompa Hidrolik",
+          "locator": "bagian 3.2",
+          "heading": "Uji kebocoran internal",
+          "kind": "manual",
+          "score": 0.171,
+          "citation": "Perawatan Pompa Hidrolik, bagian 3.2, referensi umum",
+          "scope": "general",
+          "pump_id": null
+        },
+        {
+          "source": "Panduan Troubleshooting Unit Tenaga Hidrolik (Pompa Hidrolik)",
+          "locator": "bagian 1.1",
+          "heading": "Kebocoran internal pompa",
+          "kind": "manual",
+          "score": 0.097,
+          "citation": "Panduan Troubleshooting Unit Tenaga Hidrolik (Pompa Hidrolik), bagian 1.1, referensi umum",
+          "scope": "general",
+          "pump_id": null
+        },
+        {
+          "source": "Daftar Spare Part dan FAQ Operator",
+          "locator": "bagian 8.2",
+          "heading": "Bagaimana membedakan kebocoran pompa dan pendingin kotor",
+          "kind": "manual",
+          "score": 0.083,
+          "citation": "Daftar Spare Part dan FAQ Operator, bagian 8.2, referensi umum",
+          "scope": "general",
+          "pump_id": null
+        }
+      ]
+    },
+    {
+      "id": "q25-wrong-series-specific",
+      "category": "eligibility_filter",
+      "tokens": [
+        "pre",
+        "charge",
+        "nitrogen",
+        "akumulator",
+        "bladder",
+        "pre_charge",
+        "charge_nitrogen",
+        "nitrogen_akumulator",
+        "akumulator_bladder"
+      ],
+      "hit_count": 3,
+      "hits": [
+        {
+          "source": "Akumulator Hidrolik",
+          "locator": "bagian 6.1",
+          "heading": "Pre-charge nitrogen",
+          "kind": "manual",
+          "score": 0.31,
+          "citation": "Akumulator Hidrolik, bagian 6.1, referensi umum",
+          "scope": "general",
+          "pump_id": null
+        },
+        {
+          "source": "Panduan Troubleshooting Unit Tenaga Hidrolik (Pompa Hidrolik)",
+          "locator": "bagian 1.4",
+          "heading": "Tekanan akumulator turun",
+          "kind": "manual",
+          "score": 0.269,
+          "citation": "Panduan Troubleshooting Unit Tenaga Hidrolik (Pompa Hidrolik), bagian 1.4, referensi umum",
+          "scope": "general",
+          "pump_id": null
+        },
+        {
+          "source": "Keselamatan Kerja: LOTO dan Pelepasan Tekanan Hidrolik",
+          "locator": "bagian 2.3",
+          "heading": "Akumulator",
+          "kind": "manual",
+          "score": 0.252,
+          "citation": "Keselamatan Kerja: LOTO dan Pelepasan Tekanan Hidrolik, bagian 2.3, referensi umum",
+          "scope": "general",
+          "pump_id": null
+        }
+      ]
+    },
+    {
+      "id": "q26-history-unverified-exclusion",
+      "category": "history_isolation",
+      "tokens": [
+        "dugaan",
+        "awal",
+        "belum",
+        "dikonfirmasi",
+        "teknisi",
+        "dugaan_awal",
+        "awal_belum",
+        "belum_dikonfirmasi",
+        "dikonfirmasi_teknisi"
+      ],
+      "hit_count": 0,
+      "hits": []
+    },
+    {
+      "id": "q27-history-demo-exclusion",
+      "category": "history_isolation",
+      "tokens": [
+        "simulasi",
+        "gangguan",
+        "pendingin",
+        "demo",
+        "sandbox",
+        "simulasi_gangguan",
+        "gangguan_pendingin",
+        "pendingin_demo",
+        "demo_sandbox"
+      ],
+      "hit_count": 3,
+      "hits": [
+        {
+          "source": "Riwayat perbaikan",
+          "locator": "HIST-FIX-002",
+          "heading": "Pump-02 - cooler",
+          "kind": "history",
+          "score": 0.158,
+          "citation": "Riwayat perbaikan, HIST-FIX-002",
+          "scope": null,
+          "pump_id": "Pump-02"
+        },
+        {
+          "source": "Riwayat perbaikan",
+          "locator": "HIST-FIX-004",
+          "heading": "Pump-01 - accumulator",
+          "kind": "history",
+          "score": 0.069,
+          "citation": "Riwayat perbaikan, HIST-FIX-004",
+          "scope": null,
+          "pump_id": "Pump-01"
+        },
+        {
+          "source": "Riwayat perbaikan",
+          "locator": "HIST-FIX-003",
+          "heading": "Pump-03 - valve",
+          "kind": "history",
+          "score": 0.068,
+          "citation": "Riwayat perbaikan, HIST-FIX-003",
+          "scope": null,
+          "pump_id": "Pump-03"
+        }
+      ]
+    },
+    {
+      "id": "q28-history-missing-verifier",
+      "category": "history_isolation",
+      "tokens": [
+        "unverifiedmarker771",
+        "pumpdemomarker882",
+        "unverifiedmarker771_pumpdemomarker882"
+      ],
+      "hit_count": 0,
+      "hits": []
+    },
+    {
+      "id": "q29-history-component-valve",
+      "category": "history_filter",
+      "tokens": [
+        "katup",
+        "proporsional",
+        "kumparan",
+        "solenoid",
+        "spool",
+        "lengket",
+        "katup_proporsional",
+        "proporsional_kumparan",
+        "kumparan_solenoid",
+        "solenoid_spool",
+        "spool_lengket"
+      ],
+      "hit_count": 1,
+      "hits": [
+        {
+          "source": "Riwayat perbaikan",
+          "locator": "HIST-FIX-003",
+          "heading": "Pump-03 - valve",
+          "kind": "history",
+          "score": 0.392,
+          "citation": "Riwayat perbaikan, HIST-FIX-003",
+          "scope": null,
+          "pump_id": "Pump-03"
+        }
+      ]
+    },
+    {
+      "id": "q30-multi-hit-ranking-k5",
+      "category": "ranking_tiebreak",
+      "tokens": [
+        "tekanan",
+        "suhu",
+        "oli",
+        "aliran",
+        "pompa",
+        "katup",
+        "pendingin",
+        "akumulator",
+        "tekanan_suhu",
+        "suhu_oli",
+        "oli_aliran",
+        "aliran_pompa",
+        "pompa_katup",
+        "katup_pendingin",
+        "pendingin_akumulator"
+      ],
+      "hit_count": 5,
+      "hits": [
+        {
+          "source": "Perawatan Pendingin Oli",
+          "locator": "bagian 5.3",
+          "heading": "Batas suhu oli",
+          "kind": "manual",
+          "score": 0.246,
+          "citation": "Perawatan Pendingin Oli, bagian 5.3, referensi umum",
+          "scope": "general",
+          "pump_id": null
+        },
+        {
+          "source": "Perawatan Pendingin Oli",
+          "locator": "bagian 5.1",
+          "heading": "Pemeriksaan efisiensi pendingin",
+          "kind": "manual",
+          "score": 0.236,
+          "citation": "Perawatan Pendingin Oli, bagian 5.1, referensi umum",
+          "scope": "general",
+          "pump_id": null
+        },
+        {
+          "source": "Daftar Spare Part dan FAQ Operator",
+          "locator": "bagian 8.2",
+          "heading": "Bagaimana membedakan kebocoran pompa dan pendingin kotor",
+          "kind": "manual",
+          "score": 0.176,
+          "citation": "Daftar Spare Part dan FAQ Operator, bagian 8.2, referensi umum",
+          "scope": "general",
+          "pump_id": null
+        },
+        {
+          "source": "Panduan Troubleshooting Unit Tenaga Hidrolik (Pompa Hidrolik)",
+          "locator": "bagian 1.3",
+          "heading": "Pendingin oli tidak efisien",
+          "kind": "manual",
+          "score": 0.167,
+          "citation": "Panduan Troubleshooting Unit Tenaga Hidrolik (Pompa Hidrolik), bagian 1.3, referensi umum",
+          "scope": "general",
+          "pump_id": null
+        },
+        {
+          "source": "Keselamatan Kerja: LOTO dan Pelepasan Tekanan Hidrolik",
+          "locator": "bagian 2.3",
+          "heading": "Akumulator",
+          "kind": "manual",
+          "score": 0.138,
+          "citation": "Keselamatan Kerja: LOTO dan Pelepasan Tekanan Hidrolik, bagian 2.3, referensi umum",
+          "scope": "general",
+          "pump_id": null
+        }
+      ]
+    }
+  ]
+}

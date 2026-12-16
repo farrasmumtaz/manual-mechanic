@@ -1,0 +1,65 @@
+{
+  "slug": "pgh_3x_re10227_b_summary",
+  "title": "Ringkasan Faktual Manual Pompa Internal Gear PGH.-3X (RE 10227-B/07.09)",
+  "scope": "specific",
+  "manufacturer": "Bosch Rexroth",
+  "publisher": "Bosch Rexroth AG",
+  "source_host": "HYQUIP (hyquip.co.uk)",
+  "document_number": "RE 10227-B",
+  "revision": "07.09",
+  "url": "https://hyquip.co.uk/modules/teapotknowledgehub/uploads/re10227b_200907-669fa98e9bc35.pdf",
+  "source_sha256": "2e803d13726f5bc54fb203ed9d22f8f9c34c17981b1f4e9f2d38126bec564528",
+  "rights_status": "factual_summary_only",
+  "applicability": [],
+  "sections": [
+    {
+      "section": "2.1",
+      "heading": "Batasan penggunaan dan keselamatan pompa PGH.-3X",
+      "pdf_page": 7,
+      "printed_page": "7/36",
+      "summary": "Ringkasan ini bukan pengganti manual resmi. Manual membatasi pompa internal gear PGH seri 3X hanya untuk integrasi ke dalam sistem hidrolik industri, melarang pengoperasian di area berpotensi ledakan (ATEX), dan menegaskan bahwa perbaikan hanya boleh dilakukan oleh pabrikan atau agen layanan resmi Bosch Rexroth."
+    },
+    {
+      "section": "4.2",
+      "heading": "Identifikasi pompa melalui nameplate",
+      "pdf_page": 13,
+      "printed_page": "13/36",
+      "summary": "Identitas pompa PGH.-3X dibaca dari nameplate yang memuat kode tipe, material number, serial number, serta data dasar unit. Spesifikasi teknis lengkap, kurva kinerja, dan batas operasi merujuk pada datasheet terpisah RE 10227, bukan pada ringkasan ini."
+    },
+    {
+      "section": "5.2",
+      "heading": "Penyimpanan dan batas masa simpan pompa",
+      "pdf_page": 16,
+      "printed_page": "16/36",
+      "summary": "Manual menjelaskan bahwa pompa harus disimpan di ruangan kering, bebas zat korosif, dan bersuhu stabil dengan batas masa simpan maksimum 24 bulan. Apabila batas masa simpan terlewati, penggantian seal poros direkomendasikan sebelum pemasangan untuk mencegah kebocoran."
+    },
+    {
+      "section": "7.2",
+      "heading": "Referensi komisioning awal dan pembuangan udara",
+      "pdf_page": 22,
+      "printed_page": "22/36",
+      "summary": "Manual menyebutkan perlunya pra-pengisian oli hidrolik tersaring dan pembuangan udara (bleeding) sebelum operasi penuh agar pompa tidak berjalan kering. Pekerjaan komisioning pada sistem bertekanan hanya boleh dilakukan oleh teknisi berkualifikasi dengan mengikuti manual sistem dan manual resmi Bosch Rexroth."
+    },
+    {
+      "section": "9.1",
+      "heading": "Pemantauan operasi dan perawatan berkala",
+      "pdf_page": 26,
+      "printed_page": "26/36",
+      "summary": "Selama operasi, manual mengarahkan pemantauan rutin terhadap kebisingan abnormal, getaran, suhu, busa pada tangki, dan kebocoran eksternal. Untuk perawatan preventif, manual menyebut penggantian berkala elemen kopling plastik dan shaft sealing ring paling lama setiap 5 tahun oleh teknisi berkualifikasi atau layanan resmi."
+    },
+    {
+      "section": "11.2",
+      "heading": "Persiapan pembongkaran bebas tekanan dan energi",
+      "pdf_page": 28,
+      "printed_page": "28/36",
+      "summary": "Sebelum pembongkaran pompa PGH.-3X, sistem harus dihentikan sepenuhnya, diisolasi dari sumber energi, dan dipastikan bebas tekanan pada sisi P maupun saluran terkait. Pekerjaan pembongkaran berisiko tinggi dan harus merujuk dokumentasi resmi serta dilakukan oleh teknisi berkualifikasi."
+    },
+    {
+      "section": "14.2",
+      "heading": "Ringkasan gejala gangguan pompa PGH.-3X",
+      "pdf_page": 31,
+      "printed_page": "31/36",
+      "summary": "Bab gangguan manual mengelompokkan gejala utama seperti pompa tidak menghisap oli, tekanan sistem tidak tercapai, kebisingan tinggi atau kavitasi, kebocoran pada seal poros, viskositas oli di luar batas, serta kontaminasi fluida. Penanganan lanjutan dan verifikasi batas teknis dirujuk ke datasheet RE 10227 dan layanan resmi Bosch Rexroth."
+    }
+  ]
+}

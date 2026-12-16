@@ -1,0 +1,93 @@
+{
+  "schema_version": "3.0.0",
+  "run_id": "final-current-kb-2026-12-16T17-23-42-038Z-79c3a86",
+  "timestamp": "2026-12-16T17:37:16.855Z",
+  "git": {
+    "sha": "79c3a86",
+    "fullSha": "79c3a86d859416f610b966440209ddcc5f5733b7",
+    "branch": "farras",
+    "dirty": true
+  },
+  "hardware": {
+    "cpu_model": "13th Gen Intel(R) Core(TM) i7-13650HX",
+    "logical_cpus": 20,
+    "total_ram_bytes": 25480257536
+  },
+  "os": {
+    "platform": "win32",
+    "release": "10.0.26300",
+    "arch": "x64"
+  },
+  "node_version": "v24.12.0",
+  "rust_version": "unknown",
+  "native_target": {
+    "requestedEngine": "rust",
+    "activeEngine": "rust",
+    "nativeInitMs": 27.9536,
+    "nativeBinaryPath": "C:\\manual-mechanic\\backend\\native\\rag-engine\\rag-engine.win32-x64-msvc.node",
+    "nativeBinarySizeBytes": 559616
+  },
+  "gc_config": "--expose-gc (independent processes per engine per round)",
+  "execution_order": [
+    "Round 1: A -> B -> C3",
+    "Round 2: B -> C3 -> A",
+    "Round 3: C3 -> A -> B"
+  ],
+  "corpus_hash_actual": "426e3bf51bb311a1d2e68d37f80ed48b0b8c2b99f8cf596f12132f6748e010f1",
+  "query_fixture_hash_sha256": "553ed180a69ad31d252e78cc44f20743e5ca73d4b81b5287de52e92d41b1e8e3",
+  "sample_plan": [
+    {
+      "name": "actual",
+      "size": 0,
+      "warmup": 2,
+      "reps": 10,
+      "runs": 3
+    },
+    {
+      "name": "synthetic_100",
+      "size": 100,
+      "warmup": 2,
+      "reps": 10,
+      "runs": 3
+    },
+    {
+      "name": "synthetic_1000",
+      "size": 1000,
+      "warmup": 2,
+      "reps": 10,
+      "runs": 3
+    },
+    {
+      "name": "synthetic_5000",
+      "size": 5000,
+      "warmup": 1,
+      "reps": 5,
+      "runs": 3
+    },
+    {
+      "name": "synthetic_10000",
+      "size": 10000,
+      "warmup": 1,
+      "reps": 5,
+      "runs": 3
+    },
+    {
+      "name": "synthetic_50000",
+      "size": 50000,
+      "warmup": 1,
+      "reps": 2,
+      "runs": 3
+    },
+    {
+      "name": "synthetic_100000",
+      "size": 100000,
+      "warmup": 1,
+      "reps": 2,
+      "runs": 3
+    }
+  ],
+  "limitations": [
+    "50k and 100k scenarios use 60 total samples per engine (p99 less representative than <=10k).",
+    "QPS is isolated retrieval benchmark throughput, not production HTTP capacity."
+  ]
+}

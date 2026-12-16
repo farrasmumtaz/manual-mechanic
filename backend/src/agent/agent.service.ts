@@ -8,6 +8,13 @@ import { classifyStatusState, StatusStore } from '../monitor/status.store';
 import { SimService } from '../sim/sim.service';
 import { ToolsService } from '../tools/tools.service';
 import { CaseStore, OPEN_STATUSES, Trace } from './case.store';
+import {
+  analyzeEvidence,
+  type InvestigationMode,
+  type MlExecutionStatus,
+  type PreliminaryHypothesis,
+  type SensorAvailability,
+} from './evidence.analyzer';
 import { LlmService } from './llm.service';
 
 const pct = (v: number) => `${(v * 100).toFixed(0)}%`;
@@ -164,6 +171,17 @@ export class AgentService {
     state.plan = plan;
 
     if (conf >= CONFIG.CONF_ACT && risk !== 'tinggi') {
+      if (state.evidence_summary?.has_significant_conflict) {
+        const conflictMsg = state.evidence_summary.conflicts.map((c: { message: string }) => c.message).join(' ');
+        if (!state.clarified) {
+          const q = `${conflictMsg} Mohon konfirmasi kondisi di lapangan: ${QUESTION[label]}`;
+          state.question = q;
+          trace.add('decision', 'Konflik bukti signifikan: butuh klarifikasi', q);
+          return ['menunggu_klarifikasi', 'Konflik bukti signifikan terdeteksi. Agent meminta klarifikasi teknisi sebelum bertindak.', false];
+        }
+        trace.add('decision', 'Konflik bukti signifikan: butuh persetujuan manusia', conflictMsg);
+        return ['menunggu_persetujuan', `Diagnosis: ${FAULT_LABEL[label]} (${pct(conf)}), namun terdapat konflik bukti signifikan yang memerlukan persetujuan manusia.`, false];
+      }
       trace.add('decision', 'Eksekusi otomatis', 'Keyakinan tinggi dan risiko tidak tinggi, agent menjalankan rantai tindakan tanpa menunggu manusia.');
       await this.cases.save(caseId, trace, 'diproses', state, { fault: label, conf, risk });
       const { ok, summary } = await this.execute(caseId, trace, state, false, true);
@@ -208,10 +226,171 @@ export class AgentService {
     return m ? this.clip(m[1].trim(), 260) : '';
   }
 
+  private buildQualitativeHypotheses(
+    text: string,
+    hasManual: boolean,
+    historyCases: Array<{ id: string; fault?: string | null }>,
+  ): PreliminaryHypothesis[] {
+    const clean = text.trim().toLowerCase();
+    if (clean.length < 3) return [];
+    const out: PreliminaryHypothesis[] = [];
+    for (const [fault, words] of Object.entries(KEYWORDS)) {
+      for (const w of words) {
+        const idx = clean.indexOf(w);
+        if (idx < 0) continue;
+        const before = (clean.slice(Math.max(0, idx - 28), idx).match(/[a-z0-9]+/g) || []).slice(-3);
+        if (before.some((b) => NEGATORS.includes(b))) continue;
+        const evidenceIds = ['EV-TECH'];
+        if (hasManual) evidenceIds.push('EV-MANUAL');
+        const histMatch = historyCases.find((h) => h.fault === fault);
+        if (histMatch) evidenceIds.push('EV-HISTORY');
+        out.push({
+          fault,
+          label: FAULT_LABEL[fault] ?? fault,
+          status: 'unconfirmed',
+          heuristic: true,
+          evidence_ids: evidenceIds,
+          rationale: `Laporan observasi menyebut gejala "${w}" yang relevan dengan ${FAULT_LABEL[fault] ?? fault}${histMatch ? ` (didukung riwayat terverifikasi ${histMatch.id})` : ''}.`,
+          limitation: 'Hipotesis awal kualitatif berbasis heuristik kata kunci tanpa data ML/sensor; wajib dikonfirmasi pemeriksaan teknis.',
+        });
+        break;
+      }
+    }
+    return out.slice(0, 3);
+  }
+
+  private async diagnoseObservationBased(
+    caseId: string,
+    trace: Trace,
+    pumpId: string,
+    effectiveComplaint: string,
+    sensorAvailability: SensorAvailability,
+    mlExecutionStatus: MlExecutionStatus,
+    observation?: { symptoms: string; component_id?: string; severity?: 'rendah' | 'sedang' | 'tinggi'; operating_condition?: string },
+    validatedComponent?: any,
+  ) {
+    const risk = observation?.severity ?? 'sedang';
+    const state: any = {
+      pump_id: pumpId,
+      complaint: effectiveComplaint,
+      investigation_mode: 'observation_based' as InvestigationMode,
+      sensor_availability: sensorAvailability,
+      ml_execution_status: mlExecutionStatus,
+      observation: observation ?? { symptoms: effectiveComplaint },
+      risk,
+    };
+
+    trace.add(
+      'reasoning',
+      'Mode investigasi berbasis observasi',
+      `Sensor: ${sensorAvailability}; ML: ${mlExecutionStatus}. Tidak menjalankan ML atau membuat pembacaan sensor buatan.`,
+    );
+
+    if (effectiveComplaint.length < 3) {
+      const evidenceSummary = analyzeEvidence({
+        pumpId,
+        investigationMode: 'observation_based',
+        sensorAvailability,
+        mlExecutionStatus,
+        sensorValid: sensorAvailability === 'available',
+        ml: null,
+        component: validatedComponent ?? null,
+        manualHits: [],
+        historyCases: [],
+        hasTechnicalVerification: false,
+        technicianText: effectiveComplaint,
+        clarified: false,
+        risk,
+      });
+      const q = 'Laporan observasi belum cukup rinci. Mohon jelaskan gejala spesifik yang terlihat/terdengar (misalnya kebocoran, suhu oli, suara pompa, atau gerak katup).';
+      Object.assign(state, { preliminary_hypotheses: [], evidence_summary: evidenceSummary, question: q, citations: [] });
+      trace.add('decision', 'Butuh rincian observasi', q);
+      await this.cases.save(caseId, trace, 'menunggu_klarifikasi', state, {
+        fault: null,
+        conf: null,
+        risk,
+        summary: 'Investigasi berbasis observasi membutuhkan rincian gejala dari operator/teknisi.',
+      });
+      return this.cases.get(caseId);
+    }
+
+    const hist = await trace.tool('search_history', {
+      pump_id: pumpId,
+      component_id: validatedComponent?.id,
+      days: 180,
+    });
+    const man = await trace.tool('search_manual', {
+      pump_id: pumpId,
+      component_id: validatedComponent?.id,
+      query: effectiveComplaint.slice(0, 300),
+      k: 3,
+    });
+    const manualResults = man.results ?? [];
+    const cites = manualResults.map((h: any) => h.citation);
+    const hypotheses = this.buildQualitativeHypotheses(effectiveComplaint, manualResults.length > 0, hist.cases ?? []);
+
+    const techVerification = validatedComponent && this.db.client?.technicalVerification?.findFirst
+      ? await this.db.client.technicalVerification.findFirst({
+          where: { case_id: caseId, component_id: validatedComponent.id, status: 'confirmed_part', demo_session_id: null },
+          select: { id: true },
+        })
+      : null;
+
+    const evidenceContext = {
+      pumpId,
+      investigationMode: 'observation_based' as InvestigationMode,
+      sensorAvailability,
+      mlExecutionStatus,
+      sensorValid: sensorAvailability === 'available',
+      ml: null,
+      component: validatedComponent ? {
+        id: validatedComponent.id,
+        name: validatedComponent.name,
+        identity_status: validatedComponent.identity_status,
+        manufacturer: validatedComponent.manufacturer,
+        model: validatedComponent.model,
+        series: validatedComponent.series,
+      } : null,
+      manualHits: manualResults,
+      historyCases: hist.cases ?? [],
+      hasTechnicalVerification: !!techVerification,
+      risk,
+    };
+    const evidenceSummary = analyzeEvidence({ ...evidenceContext, technicianText: effectiveComplaint, clarified: false });
+    const q = hypotheses.length > 0
+      ? `Berdasarkan observasi, muncul indikasi awal kualitatif (belum terkonfirmasi): ${hypotheses.map((h) => h.label).join(', ')}. ${QUESTION[hypotheses[0].fault] ?? 'Mohon lengkapi hasil pemeriksaan fisik di lapangan.'}`
+      : 'Belum ada pola gejala yang cukup untuk menyusun hipotesis awal. Mohon jelaskan bagian yang terdampak dan kondisi operasi saat gangguan muncul.';
+
+    Object.assign(state, {
+      citations: cites,
+      preliminary_hypotheses: hypotheses,
+      evidence_context: evidenceContext,
+      evidence_summary: evidenceSummary,
+      question: q,
+    });
+    trace.add('decision', 'Menunggu klarifikasi & inspeksi observasi', q);
+    await this.cases.save(caseId, trace, 'menunggu_klarifikasi', state, {
+      fault: null,
+      conf: null,
+      risk,
+      summary: `Investigasi berbasis observasi (${hypotheses.length} hipotesis awal kualitatif, tanpa confidence numerik ML). Menunggu klarifikasi lapangan.`,
+    });
+    return this.cases.get(caseId);
+  }
+
   // ------------------------------------------------------------ diagnosis
-  async diagnose(pumpId: string, complaint = '', trigger = 'manual', useLlm = false) {
+  async diagnose(
+    pumpId: string,
+    complaint = '',
+    trigger = 'manual',
+    useLlm = false,
+    opts?: {
+      investigationMode?: 'auto' | 'sensor_based' | 'observation_based';
+      observation?: { symptoms: string; component_id?: string; severity?: 'rendah' | 'sedang' | 'tinggi'; operating_condition?: string };
+    },
+  ) {
     const owned: { caseId?: string } = {};
-    try { return await this.diagnoseInternal(pumpId, complaint, trigger, useLlm, owned); }
+    try { return await this.diagnoseInternal(pumpId, complaint, trigger, useLlm, owned, opts); }
     catch (error: unknown) {
       if (owned.caseId) {
         const current = await this.cases.get(owned.caseId);
@@ -221,28 +400,87 @@ export class AgentService {
     }
   }
 
-  private async diagnoseInternal(pumpId: string, complaint = '', trigger = 'manual', useLlm = false, owned: { caseId?: string } = {}): Promise<any> {
+  private async diagnoseInternal(
+    pumpId: string,
+    complaint = '',
+    trigger = 'manual',
+    useLlm = false,
+    owned: { caseId?: string } = {},
+    opts?: {
+      investigationMode?: 'auto' | 'sensor_based' | 'observation_based';
+      observation?: { symptoms: string; component_id?: string; severity?: 'rendah' | 'sedang' | 'tinggi'; operating_condition?: string };
+    },
+  ): Promise<any> {
     if (!(await this.tools.getPump(pumpId))) return { error: `unit tidak ditemukan: ${pumpId}` };
+    const validatedComponent = opts?.observation?.component_id && this.db.client?.assetComponent?.findFirst
+      ? await this.db.client.assetComponent.findFirst({ where: { id: opts.observation.component_id, pump_id: pumpId } })
+      : null;
+    if (opts?.observation?.component_id && !validatedComponent) {
+      return { error: `Instance komponen ${opts.observation.component_id} tidak sesuai dengan aset ${pumpId}.` };
+    }
     const existing = await this.cases.openFor(pumpId);
     if (existing) return this.cases.get(existing.id);
 
+    const requestedMode = opts?.investigationMode ?? 'auto';
+    const effectiveComplaint = (opts?.observation?.symptoms || complaint || '').trim();
+
     let note = '';
-    if (useLlm && this.llm.enabled) {
-      try { return await this.llm.diagnose(pumpId, complaint); }
+    if (useLlm && this.llm.enabled && requestedMode !== 'observation_based') {
+      try { return await this.llm.diagnose(pumpId, effectiveComplaint); }
       catch (e: any) { note = `Mode LLM gagal (${String(e?.message ?? e).slice(0, 160)}); beralih ke mode policy.`; this.log.warn(note); }
     }
 
-    const reservation = await this.cases.reserve(pumpId, complaint);
+    const reservation = await this.cases.reserve(pumpId, effectiveComplaint);
     if (reservation.existing) return this.cases.get(reservation.id);
     const caseId = reservation.id;
     owned.caseId = caseId;
     const trace = this.cases.trace(caseId);
     if (note) trace.add('reasoning', 'Peralihan mode', note);
-    trace.add('reasoning', 'Pemicu analisis', `${trigger === 'auto' ? 'Otomatis oleh monitor' : 'Diminta pengguna'} untuk ${pumpId}.${complaint ? ` Keluhan: "${complaint}".` : ''}`);
+    trace.add('reasoning', 'Pemicu analisis', `${trigger === 'auto' ? 'Otomatis oleh monitor' : 'Diminta pengguna'} untuk ${pumpId} (mode diminta: ${requestedMode}).${effectiveComplaint ? ` Keluhan: "${effectiveComplaint}".` : ''}`);
+
+    if (requestedMode === 'observation_based') {
+      return this.diagnoseObservationBased(
+        caseId,
+        trace,
+        pumpId,
+        effectiveComplaint,
+        'unknown',
+        'skipped_observation_mode',
+        opts?.observation,
+        validatedComponent,
+      );
+    }
 
     const data = await trace.tool('get_sensor_data', { pump_id: pumpId, window: CONFIG.WINDOW });
-    const state: any = { pump_id: pumpId, complaint };
+    const state: any = {
+      pump_id: pumpId,
+      complaint: effectiveComplaint,
+      investigation_mode: 'sensor_based' as InvestigationMode,
+      sensor_availability: 'available' as SensorAvailability,
+      ml_execution_status: 'not_run' as MlExecutionStatus,
+    };
     if (data.error) {
+      if (requestedMode === 'auto' && effectiveComplaint.length >= 3) {
+        return this.diagnoseObservationBased(
+          caseId,
+          trace,
+          pumpId,
+          effectiveComplaint,
+          'unavailable',
+          'not_run',
+          opts?.observation,
+          validatedComponent,
+        );
+      }
+      state.sensor_availability = 'unavailable';
+      state.evidence_summary = analyzeEvidence({
+        pumpId,
+        investigationMode: 'sensor_based',
+        sensorAvailability: 'unavailable',
+        mlExecutionStatus: 'not_run',
+        sensorValid: false,
+        technicianText: effectiveComplaint,
+      });
       trace.add('decision', 'Data tidak tersedia', data.error);
       await this.cases.save(caseId, trace, 'gagal', state, { summary: data.error });
       return this.cases.get(caseId);
@@ -258,6 +496,16 @@ export class AgentService {
     const valid = await trace.tool('check_sensor_validity', { pump_id: pumpId });
     if (!valid.valid) {
       const bad = valid.suspect_sensors.join(', ');
+      state.sensor_availability = 'invalid';
+      state.evidence_summary = analyzeEvidence({
+        pumpId,
+        investigationMode: 'sensor_based',
+        sensorAvailability: 'invalid',
+        mlExecutionStatus: 'not_run',
+        sensorValid: false,
+        suspectSensors: valid.suspect_sensors,
+        technicianText: effectiveComplaint,
+      });
       trace.add('decision', 'Sensor mencurigakan, diagnosis ditunda',
         `Sensor ${bad} mengirim nilai nol, hilang, macet, atau di luar batas fisik. Agent tidak menyimpulkan kerusakan mesin dari sensor yang diragukan.`);
       const wo = await trace.tool('create_work_order', {
@@ -277,10 +525,22 @@ export class AgentService {
     await trace.tool('detect_anomaly', { pump_id: pumpId });
     await trace.tool('classify_fault', { pump_id: pumpId });
     if (an.error) {
+      state.sensor_availability = 'available';
+      state.ml_execution_status = 'failed_service_unavailable';
+      state.evidence_summary = analyzeEvidence({
+        pumpId,
+        investigationMode: 'sensor_based',
+        sensorAvailability: 'available',
+        mlExecutionStatus: 'failed_service_unavailable',
+        sensorValid: true,
+        ml: null,
+        technicianText: effectiveComplaint,
+      });
       trace.add('decision', 'Analisis ML tidak tersedia', an.error);
-      await this.cases.save(caseId, trace, 'gagal', state, { summary: `Analisis ML gagal: ${an.error}` });
+      await this.cases.save(caseId, trace, 'gagal', state, { summary: `Analisis ML gagal (sensor tetap valid): ${an.error}` });
       return this.cases.get(caseId);
     }
+    state.ml_execution_status = 'executed';
 
     let probs: Record<string, number> = { ...an.probs };
     if (an.is_anomaly && an.label === 'normal') {
@@ -298,6 +558,13 @@ export class AgentService {
     state.sensor_probs = an.probs;
 
     if (an.label === 'normal' && !an.is_anomaly && (!complaint || (probs.normal ?? 0) >= 0.8)) {
+      state.evidence_summary = analyzeEvidence({
+        pumpId,
+        sensorValid: true,
+        ml: { label: an.label, confidence: an.confidence, is_anomaly: an.is_anomaly, probs },
+        technicianText: complaint,
+        risk: 'rendah',
+      });
       let summary = `Tidak ada gangguan terdeteksi pada cakupan model untuk ${pumpId}.`;
       if (complaint) {
         summary += ' Karena ada keluhan, disarankan inspeksi fisik untuk memastikan.';
@@ -332,7 +599,31 @@ export class AgentService {
     const man = await trace.tool('search_manual', { pump_id: pumpId, component_id: component?.id, query: FAULT_QUERY[label] ?? 'anomali unit hidrolik', k: 5 });
     man.results = [...(man.results ?? [])].sort((a: any, b: any) => (a.text.includes('Tindakan:') ? 0 : 1) - (b.text.includes('Tindakan:') ? 0 : 1)).slice(0, 3);
     const cites = man.results.map((h: any) => h.citation);
-    Object.assign(state, { probs, risk, citations: cites });
+    const techVerification = component && this.db.client?.technicalVerification?.findFirst
+      ? await this.db.client.technicalVerification.findFirst({
+          where: { case_id: caseId, component_id: component.id, status: 'confirmed_part', demo_session_id: null },
+          select: { id: true },
+        })
+      : null;
+    const evidenceContext = {
+      pumpId,
+      sensorValid: true,
+      ml: { label: an.label, confidence: an.confidence, is_anomaly: an.is_anomaly, probs },
+      component: component ? {
+        id: component.id, name: component.name, identity_status: component.identity_status,
+        manufacturer: component.manufacturer, model: component.model, series: component.series,
+      } : null,
+      manualHits: man.results ?? [],
+      historyCases: rec.cases ?? [],
+      hasTechnicalVerification: !!techVerification,
+      risk,
+    };
+    const evidenceSummary = analyzeEvidence({ ...evidenceContext, technicianText: complaint, clarified: false });
+    if (evidenceSummary.gaps.length || evidenceSummary.conflicts.length) {
+      trace.add('reasoning', 'Penilaian bukti terstruktur',
+        `Celah: ${evidenceSummary.gaps.map((g) => g.code).join(', ') || 'tidak ada'}; Konflik: ${evidenceSummary.conflicts.map((c) => c.code).join(', ') || 'tidak ada'}.`);
+    }
+    Object.assign(state, { probs, risk, citations: cites, evidence_context: evidenceContext, evidence_summary: evidenceSummary });
     const adv = this.adviceFrom(man);
     if (adv) state.advice = state.advice ? `${state.advice} ${this.clip(adv, 200)}` : adv;
 
@@ -356,9 +647,40 @@ export class AgentService {
       const state = c.state;
       const trace = this.cases.trace(caseId, c.trace);
       trace.add('reasoning', 'Jawaban teknisi', text);
+      const combinedText = [state.complaint, text].filter(Boolean).join(' | ');
+      if (state.investigation_mode === 'observation_based') {
+        const ctx = state.evidence_context ?? {
+          pumpId: state.pump_id,
+          investigationMode: 'observation_based' as InvestigationMode,
+          sensorAvailability: state.sensor_availability ?? 'unknown',
+          mlExecutionStatus: state.ml_execution_status ?? 'skipped_observation_mode',
+          sensorValid: state.sensor_availability === 'available',
+          ml: null,
+        };
+        const hypotheses = this.buildQualitativeHypotheses(combinedText, (ctx.manualHits?.length ?? 0) > 0, ctx.historyCases ?? []);
+        const evidenceSummary = analyzeEvidence({
+          ...ctx,
+          investigationMode: 'observation_based',
+          technicianText: combinedText,
+          clarified: true,
+          risk: state.risk,
+        });
+        trace.add('reasoning', 'Pembaruan penilaian bukti observasi', `Mode tetap observation_based; hipotesis kualitatif: ${hypotheses.length}.`);
+        Object.assign(state, { clarified: true, question: null, preliminary_hypotheses: hypotheses, evidence_summary: evidenceSummary });
+        const summary = `Klarifikasi observasi diterima (${hypotheses.length} hipotesis kualitatif unconfirmed, tanpa confidence ML). Pemeriksaan teknis dan persetujuan manusia tetap diperlukan.`;
+        await this.cases.save(caseId, trace, 'menunggu_persetujuan', state, { fault: null, conf: null, risk: state.risk ?? 'sedang', summary });
+        return this.cases.get(caseId);
+      }
       const [probs, notes] = applyEvidence(state.probs ?? {}, text);
       trace.add('reasoning', 'Pembaruan hipotesis', notes.length ? notes.join('; ') : 'Jawaban tidak mengandung bukti yang dikenali, keyakinan tidak berubah.');
-      Object.assign(state, { probs, clarified: true, question: null });
+      const evidenceSummary = analyzeEvidence({
+        ...(state.evidence_context ?? { pumpId: state.pump_id, sensorValid: true }),
+        technicianText: combinedText,
+        clarified: true,
+        risk: state.risk,
+      });
+      trace.add('reasoning', 'Pembaruan penilaian bukti', `Status bukti: ${evidenceSummary.diagnosis_status}; Konflik signifikan: ${evidenceSummary.has_significant_conflict ? 'ya' : 'tidak'}.`);
+      Object.assign(state, { probs, clarified: true, question: null, evidence_summary: evidenceSummary });
       const [status, summary, alreadySaved] = await this.decide(caseId, trace, state);
       if (!alreadySaved) {
         const ranked = Object.entries(state.probs as Record<string, number>).sort((a, b) => b[1] - a[1]);
@@ -377,6 +699,7 @@ export class AgentService {
       if (!c || c.status !== 'menunggu_persetujuan') return { error: 'kasus tidak menunggu persetujuan' };
       if (!c.state?.plan) return { error: 'kasus ini tidak memiliki rencana tindakan untuk disetujui' };
       c.state.approved_by = by;
+      c.state.approved_evidence_assessed_at = c.state.evidence_summary?.assessed_at ?? null;
       await this.cases.save(caseId, this.cases.trace(caseId, c.trace), c.status, c.state, { fault: c.fault, conf: c.confidence, risk: c.risk, summary: c.summary });
       const trace = this.cases.trace(caseId, c.trace);
       trace.add('decision', 'Disetujui supervisor', `Tindakan dijalankan setelah persetujuan manusia (${by}).`);

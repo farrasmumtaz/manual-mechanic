@@ -27,6 +27,8 @@
     { "source": "/procurement", "destination": "/index.html" },
     { "source": "/procurement/:id", "destination": "/index.html" },
     { "source": "/inventory", "destination": "/index.html" },
-    { "source": "/assistant", "destination": "/index.html" }
+    { "source": "/assistant", "destination": "/index.html" },
+    { "source": "/knowledge", "destination": "/index.html" },
+    { "source": "/developer/performance", "destination": "/index.html" }
   ]
 }

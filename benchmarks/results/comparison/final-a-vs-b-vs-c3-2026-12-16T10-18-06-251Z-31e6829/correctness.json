@@ -1,0 +1,32 @@
+{
+  "scenarios": [
+    {
+      "scenario": "actual",
+      "corpus_hash_matches_reference": true,
+      "parity_a_vs_b": true,
+      "parity_a_vs_c3": true,
+      "queries_compared": 30
+    },
+    {
+      "scenario": "synthetic_1000",
+      "corpus_hash_matches_reference": true,
+      "parity_a_vs_b": true,
+      "parity_a_vs_c3": true,
+      "queries_compared": 30
+    },
+    {
+      "scenario": "synthetic_10000",
+      "corpus_hash_matches_reference": true,
+      "parity_a_vs_b": true,
+      "parity_a_vs_c3": true,
+      "queries_compared": 30
+    },
+    {
+      "scenario": "synthetic_100000",
+      "corpus_hash_matches_reference": true,
+      "parity_a_vs_b": true,
+      "parity_a_vs_c3": true,
+      "queries_compared": 30
+    }
+  ]
+}

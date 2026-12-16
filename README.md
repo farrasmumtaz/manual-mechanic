@@ -64,6 +64,7 @@ Lihat contoh lengkap pada [backend/.env.example](backend/.env.example).
 | `VERIFICATION_VALID_HOURS` | Opsional | Masa berlaku verifikasi "alarm palsu" pada status komponen (default `24` jam) |
 | `SIMULATE_RECOVERY` | Opsional | `true` hanya untuk demo: menutup work order menulis pembacaan sehat buatan (default `false`; selalu aktif saat simulator hidup) |
 | `PLANT_TIMEZONE` | Opsional | Zona waktu jadwal teknisi (default `Asia/Jakarta`) |
+| `RAG_ENGINE` | Opsional | Engine RAG: default `typescript-c3` (rollback: `typescript`; eksperimental: `rust`) |
 | `PROCUREMENT_TAX_RATE_BPS` | Opsional | Tarif pajak default dalam basis points (default `0`, mis. `1100` = 11%) |
 | `SEED_DEMO_DATA` | Opsional | Set `true` saat inisialisasi pertama agar unit, komponen, kompatibilitas, dan 3 supplier demo ter-seed secara idempoten |
 

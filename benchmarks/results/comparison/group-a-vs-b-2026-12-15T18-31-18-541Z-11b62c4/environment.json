@@ -1,0 +1,31 @@
+{
+  "schema_version": "3.0.0",
+  "experiment": "Group A (TypeScript Retest) vs Group B (Rust + NAPI-RS Equivalent)",
+  "run_id": "group-a-vs-b-2026-12-15T18-31-18-541Z-11b62c4",
+  "timestamp": "2026-12-15T18:38:11.621Z",
+  "git": {
+    "sha": "11b62c4",
+    "fullSha": "11b62c4677b5fb468c2584fa53b4430ba3aee79d",
+    "branch": "farras",
+    "dirty": true
+  },
+  "hardware": {
+    "cpu_model": "13th Gen Intel(R) Core(TM) i7-13650HX",
+    "logical_cpus": 20,
+    "total_ram_bytes": 25480257536
+  },
+  "os": {
+    "platform": "win32",
+    "release": "10.0.26300",
+    "arch": "x64"
+  },
+  "node_version": "v24.12.0",
+  "build_mode": "release (backend/dist + release .node)",
+  "native_binary_size_bytes": 559616,
+  "native_init_ms": 15.6213,
+  "query_fixture_hash_sha256": "553ed180a69ad31d252e78cc44f20743e5ca73d4b81b5287de52e92d41b1e8e3",
+  "historical_references": {
+    "rev1": "2026-12-15T15-10-20-733Z-7fba5f5",
+    "rev2": "rev2-2026-12-15T15-29-03-920Z-c79aad5"
+  }
+}

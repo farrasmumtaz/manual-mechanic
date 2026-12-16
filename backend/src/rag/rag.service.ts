@@ -1,8 +1,16 @@
-import { Injectable, Logger } from '@nestjs/common';
+import { Injectable, Logger, Optional } from '@nestjs/common';
 import * as fs from 'fs';
 import * as path from 'path';
 import { CONFIG } from '../config';
 import { DbService } from '../db/db.service';
+import { RagEngineKind, RagEngineRuntimeInfo, RagSearchEngine } from './rag-engine.interface';
+import { RustRagEngine } from './rust-rag.engine';
+import { TypeScriptC2RagEngine } from './typescript-c2-rag.engine';
+import { TypeScriptC3RagEngine } from './typescript-c3-rag.engine';
+import { OptimizedIndexDiagnostics, TypeScriptOptimizedRagEngine } from './typescript-optimized-rag.engine';
+import { STOP, tokens, TypeScriptRagEngine } from './typescript-rag.engine';
+
+export { STOP, tokens };
 
 export interface Hit {
   source: string; locator: string; heading: string; score: number; kind: string; citation: string; text: string;
@@ -15,10 +23,44 @@ type CitationLocation = { section?: string; pdf_page?: number; printed_page?: st
 interface ManualMetadata {
   scope: 'general' | 'specific';
   manufacturer?: string;
+  publisher?: string;
+  source_host?: string;
   document_number?: string;
   revision?: string;
   url?: string;
+  source_sha256?: string;
+  rights_status?: string;
+  covered_model?: string;
+  covered_series?: string;
   applicability?: { component_id: string; model: string; series: string; source: string; reviewed_by: string }[];
+}
+
+export interface KnowledgeExploreFilters {
+  k?: number;
+  document_number?: string;
+  manufacturer?: string;
+  model?: string;
+  series?: string;
+  scope?: 'general' | 'specific';
+}
+
+export interface KnowledgeDocumentSummary {
+  file: string;
+  title: string;
+  scope: 'general' | 'specific';
+  manufacturer: string | null;
+  publisher: string | null;
+  source_host: string | null;
+  document_number: string | null;
+  revision: string | null;
+  url: string | null;
+  source_sha256: string | null;
+  rights_status: string | null;
+  applicability_count: number;
+  applicability_status: 'unverified_runtime_empty' | 'verified_assets_mapped' | 'general_reference';
+  applicability: NonNullable<ManualMetadata['applicability']>;
+  chunk_count: number;
+  sections: { section: string; heading: string; pdf_page?: number; printed_page?: string }[];
 }
 interface ManualComponent {
   id: string;
@@ -28,14 +70,27 @@ interface ManualComponent {
   identity_status: string;
 }
 interface Chunk {
+  id: string;
   source: string; file: string; locator: string; heading: string; text: string; kind: 'manual' | 'history';
-  pump_id?: string; fault?: string; tf: Map<string, number>; norm: number;
+  pump_id?: string; fault?: string;
   component_id?: string;
   manual?: ManualMetadata;
   location?: CitationLocation;
 }
 
-function manualMatches(manual: ManualMetadata, component?: ManualComponent): boolean {
+export interface RagServiceOptions {
+  engine?: RagEngineKind;
+  allowFallback?: boolean;
+  nativeModulePath?: string;
+}
+
+interface CorpusSnapshot {
+  version: number;
+  chunks: Chunk[];
+  chunkById: Map<string, Chunk>;
+}
+
+export function manualMatches(manual: ManualMetadata, component?: ManualComponent): boolean {
   if (manual.scope === 'general') return true;
   if (manual.scope !== 'specific' || component?.identity_status !== 'verified') return false;
   const normalize = (value: unknown) => typeof value === 'string' ? value.trim().toLowerCase() : '';
@@ -54,21 +109,88 @@ const GENERAL_MANUALS = new Set([
   '06_akumulator_hidrolik.md', '07_interpretasi_sensor_dan_kebijakan_agent.md', '08_daftar_sparepart_dan_faq.md',
 ]);
 
-const STOP = new Set(['yang', 'dan', 'di', 'ke', 'dari', 'untuk', 'pada', 'atau', 'dengan', 'itu', 'ini', 'the', 'of', 'a']);
-const tokens = (s: string) => {
-  const w = (s.toLowerCase().match(/[a-z0-9]+/g) || []).filter((x) => !STOP.has(x));
-  const out = [...w];
-  for (let i = 0; i < w.length - 1; i++) out.push(`${w[i]}_${w[i + 1]}`);
-  return out;
-};
-
-/** RAG ringan: potongan per bagian "## x.y Judul" dari manual markdown + riwayat perbaikan, TF-IDF + cosine, dengan sitasi. */
+/** RAG ringan dengan dual-engine adapter (TypeScript default, opsional Rust NAPI-RS). */
 @Injectable()
 export class RagService {
-  private chunks: Chunk[] = [];
-  private idf = new Map<string, number>();
+  private readonly logger = new Logger(RagService.name);
+  private readonly requestedEngine: RagEngineKind;
+  private readonly engine: RagSearchEngine;
+  private snapshot: CorpusSnapshot = { version: 0, chunks: [], chunkById: new Map() };
+  private buildInFlight: Promise<number> | null = null;
 
-  constructor(private db: DbService) {}
+  constructor(private db: DbService, @Optional() options?: RagServiceOptions) {
+    this.requestedEngine = options?.engine ?? CONFIG.RAG_ENGINE;
+    const allowFallback = options?.allowFallback ?? CONFIG.RAG_ENGINE_FALLBACK;
+
+    if (this.requestedEngine === 'rust') {
+      try {
+        this.engine = new RustRagEngine(options?.nativeModulePath);
+      } catch (err) {
+        if (!allowFallback) {
+          throw err;
+        }
+        this.logger.warn(`Gagal memuat Rust native RAG engine (${String(err)}), fallback ke TypeScript engine`);
+        this.engine = new TypeScriptRagEngine();
+      }
+    } else if (this.requestedEngine === 'typescript-optimized') {
+      this.engine = new TypeScriptOptimizedRagEngine();
+    } else if (this.requestedEngine === 'typescript-c2') {
+      this.engine = new TypeScriptC2RagEngine();
+    } else if (this.requestedEngine === 'typescript-c3') {
+      this.engine = new TypeScriptC3RagEngine();
+    } else {
+      this.engine = new TypeScriptRagEngine();
+    }
+  }
+
+  getEngineInfo(): RagEngineRuntimeInfo {
+    if (this.engine instanceof RustRagEngine) {
+      return {
+        requestedEngine: this.requestedEngine,
+        activeEngine: 'rust',
+        nativeInitMs: this.engine.initDurationMs,
+        nativeBinaryPath: this.engine.binaryPath,
+        nativeBinarySizeBytes: this.engine.binarySizeBytes,
+      };
+    }
+    return {
+      requestedEngine: this.requestedEngine,
+      activeEngine: this.engine.kind,
+      nativeInitMs: null,
+      nativeBinaryPath: null,
+      nativeBinarySizeBytes: null,
+    };
+  }
+
+  getOptimizedDiagnostics(): OptimizedIndexDiagnostics | null {
+    if (
+      this.engine instanceof TypeScriptOptimizedRagEngine ||
+      this.engine instanceof TypeScriptC2RagEngine ||
+      this.engine instanceof TypeScriptC3RagEngine
+    ) {
+      return this.engine.getDiagnostics();
+    }
+    return null;
+  }
+
+  /** Kompatibilitas untuk benchmark/parity script: expose chunk metadata + stats TS (bila TS aktif). */
+  get chunks(): Array<Chunk & { tf: Map<string, number>; norm: number }> {
+    const tsEngine =
+      this.engine instanceof TypeScriptRagEngine || this.engine instanceof TypeScriptOptimizedRagEngine
+        ? this.engine
+        : null;
+    return this.snapshot.chunks.map((c) => {
+      const stats = tsEngine?.getChunkStats(c.id);
+      return { ...c, tf: stats?.tf ?? new Map(), norm: stats?.norm ?? 1 };
+    });
+  }
+
+  /** Kompatibilitas untuk benchmark/parity script: hanya terisi bila TypeScript engine aktif. */
+  get idf(): Map<string, number> {
+    if (this.engine instanceof TypeScriptRagEngine) return this.engine.idf;
+    if (this.engine instanceof TypeScriptOptimizedRagEngine) return this.engine.getIdf();
+    return new Map();
+  }
 
   private manualChunks(): Chunk[] {
     const out: Chunk[] = [];
@@ -84,8 +206,8 @@ export class RagService {
           const { locations: sections, ...document } = metadata;
           manual = document;
           locations = sections ?? {};
-        } catch (error) {
-          new Logger(RagService.name).warn(`Metadata dokumen tidak dapat dibaca: ${f}`);
+        } catch {
+          this.logger.warn(`Metadata dokumen tidak dapat dibaca: ${f}`);
           continue;
         }
       } else if (!GENERAL_MANUALS.has(f)) continue;
@@ -96,9 +218,11 @@ export class RagService {
         const head = (nl < 0 ? p : p.slice(0, nl)).trim();
         const body = nl < 0 ? '' : p.slice(nl + 1).trim();
         const m = head.match(/^([\d.]+)\s+(.*)/);
+        const locator = m ? `bagian ${m[1]}` : head;
         out.push({
-          source: title, file: f, locator: m ? `bagian ${m[1]}` : head, heading: m ? m[2] : head,
-          text: `${m ? m[2] : head}. ${body}`, kind: 'manual', tf: new Map(), norm: 0,
+          id: `manual:${out.length}:${f}:${locator}`,
+          source: title, file: f, locator, heading: m ? m[2] : head,
+          text: `${m ? m[2] : head}. ${body}`, kind: 'manual',
           manual, location: { section: m?.[1] ?? head, ...locations[head] },
         });
       }
@@ -107,54 +231,69 @@ export class RagService {
   }
 
   async build(): Promise<number> {
+    if (this.buildInFlight) return this.buildInFlight;
+    const run = this.executeBuild().finally(() => {
+      if (this.buildInFlight === run) this.buildInFlight = null;
+    });
+    this.buildInFlight = run;
+    return run;
+  }
+
+  private async executeBuild(): Promise<number> {
     const chunks = this.manualChunks();
     const hist = await this.db.q(`SELECT h.* FROM case_history h LEFT JOIN pumps p ON p.id = h.pump_id
       WHERE h.verified AND h.verified_by IS NOT NULL AND h.verified_at IS NOT NULL
         AND h.demo_session_id IS NULL AND p.is_demo IS DISTINCT FROM true`);
     for (const h of hist) {
       chunks.push({
+        id: `history:${chunks.length}:${h.id}`,
         source: 'Riwayat perbaikan', file: h.id, locator: h.id, heading: `${h.pump_id} - ${h.fault}`, kind: 'history',
         text: `Gejala: ${h.symptoms}. Jenis gangguan: ${h.fault}. Penyebab: ${h.root_cause}. Tindakan: ${h.action}.`,
-        pump_id: h.pump_id, fault: h.fault, component_id: h.component_id ?? undefined, tf: new Map(), norm: 0,
+        pump_id: h.pump_id, fault: h.fault, component_id: h.component_id ?? undefined,
       });
     }
-    const df = new Map<string, number>();
-    for (const c of chunks) {
-      for (const t of tokens(c.text)) c.tf.set(t, (c.tf.get(t) || 0) + 1);
-      for (const t of c.tf.keys()) df.set(t, (df.get(t) || 0) + 1);
-    }
-    const N = chunks.length;
-    const idf = new Map<string, number>();
-    for (const [t, d] of df) idf.set(t, Math.log((1 + N) / (1 + d)) + 1);
-    for (const c of chunks) {
-      let s = 0;
-      for (const [t, f] of c.tf) { const w = (1 + Math.log(f)) * (idf.get(t) || 0); s += w * w; }
-      c.norm = Math.sqrt(s) || 1;
-    }
-    this.chunks = chunks; this.idf = idf;
-    return N;
+
+    const chunkById = new Map<string, Chunk>();
+    const engineInputs = chunks.map((c) => {
+      if (!c.id || chunkById.has(c.id)) {
+        throw new Error(`Invalid or duplicate chunk ID during RAG build: ${c.id}`);
+      }
+      chunkById.set(c.id, c);
+      return { id: c.id, text: c.text };
+    });
+
+    // Build engine index BEFORE swapping snapshot so a failure never desyncs metadata & engine index.
+    this.engine.buildIndex(engineInputs);
+    this.snapshot = {
+      version: this.snapshot.version + 1,
+      chunks,
+      chunkById,
+    };
+    return chunks.length;
   }
 
-  async search(query: string, k = 3, kind?: 'manual' | 'history', component?: ManualComponent): Promise<Hit[]> {
-    if (!this.chunks.length) await this.build();
-    const qt = new Map<string, number>();
-    for (const t of tokens(query)) qt.set(t, (qt.get(t) || 0) + 1);
-    let qn = 0;
-    const qw = new Map<string, number>();
-    for (const [t, f] of qt) { const w = (1 + Math.log(f)) * (this.idf.get(t) || 0); if (w) { qw.set(t, w); qn += w * w; } }
-    qn = Math.sqrt(qn) || 1;
-    const scored: [number, Chunk][] = [];
-    for (const c of this.chunks) {
+  private collectEligible(snap: CorpusSnapshot, kind?: 'manual' | 'history', component?: ManualComponent): { eligibleIds: string[]; eligibleSet: Set<string> } {
+    const eligibleIds: string[] = [];
+    const eligibleSet = new Set<string>();
+    for (const c of snap.chunks) {
       if (kind && c.kind !== kind) continue;
       if (c.manual && !manualMatches(c.manual, component)) continue;
       if (c.kind === 'history' && component && c.component_id !== component.id) continue;
-      let dot = 0;
-      for (const [t, w] of qw) { const f = c.tf.get(t); if (f) dot += w * (1 + Math.log(f)) * (this.idf.get(t) || 0); }
-      const s = dot / (qn * c.norm);
-      if (s > 0.01) scored.push([s, c]);
+      eligibleIds.push(c.id);
+      eligibleSet.add(c.id);
     }
-    scored.sort((a, b) => b[0] - a[0]);
-    return scored.slice(0, k).map(([s, c]) => {
+    return { eligibleIds, eligibleSet };
+  }
+
+  private formatHits(snap: CorpusSnapshot, eligibleSet: Set<string>, rawHits: { id: string; score: number }[]): Hit[] {
+    return rawHits.map((hit) => {
+      if (!eligibleSet.has(hit.id)) {
+        throw new Error(`Engine returned ineligible chunk ID: ${hit.id}`);
+      }
+      const c = snap.chunkById.get(hit.id);
+      if (!c) {
+        throw new Error(`Engine returned unknown chunk ID: ${hit.id}`);
+      }
       const document = c.manual && {
         scope: c.manual.scope, manufacturer: c.manual.manufacturer,
         document_number: c.manual.document_number, revision: c.manual.revision,
@@ -167,10 +306,190 @@ export class RagService {
         document?.scope === 'general' && 'referensi umum',
       ].filter(Boolean).join(', ');
       return {
-        source: c.source, locator: c.locator, heading: c.heading, score: Math.round(s * 1000) / 1000, kind: c.kind,
+        source: c.source, locator: c.locator, heading: c.heading, score: Math.round(hit.score * 1000) / 1000, kind: c.kind,
         citation, text: c.text.slice(0, 700), pump_id: c.pump_id, fault: c.fault,
         scope: document?.scope, document, location: c.location,
       };
     });
+  }
+
+  async search(query: string, k = 3, kind?: 'manual' | 'history', component?: ManualComponent): Promise<Hit[]> {
+    if (!this.snapshot.chunks.length) await this.build();
+    const snap = this.snapshot;
+    const { eligibleIds, eligibleSet } = this.collectEligible(snap, kind, component);
+    const rawHits = this.engine.search(query, eligibleIds, k);
+    return this.formatHits(snap, eligibleSet, rawHits);
+  }
+
+  /** Pengukuran overhead NAPI (Section 7C): hanya untuk benchmark, bukan endpoint publik. */
+  async searchTimedForBenchmark(query: string, k = 3, kind?: 'manual' | 'history', component?: ManualComponent): Promise<{ hits: Hit[]; internalUs: number | null }> {
+    if (!this.snapshot.chunks.length) await this.build();
+    const snap = this.snapshot;
+    const { eligibleIds, eligibleSet } = this.collectEligible(snap, kind, component);
+    if (this.engine instanceof RustRagEngine) {
+      const timed = this.engine.searchTimed(query, eligibleIds, k);
+      return { hits: this.formatHits(snap, eligibleSet, timed.hits), internalUs: timed.internalUs };
+    }
+    const rawHits = this.engine.search(query, eligibleIds, k);
+    return { hits: this.formatHits(snap, eligibleSet, rawHits), internalUs: null };
+  }
+
+  /**
+   * Context 2 (Read-only Knowledge Exploration): lists manual documents and provenance
+   * without claiming applicability to any unverified plant asset.
+   */
+  async listKnowledgeDocuments(): Promise<KnowledgeDocumentSummary[]> {
+    if (!this.snapshot.chunks.length) await this.build();
+    const byFile = new Map<string, KnowledgeDocumentSummary>();
+    for (const c of this.snapshot.chunks) {
+      if (c.kind !== 'manual') continue;
+      let doc = byFile.get(c.file);
+      if (!doc) {
+        const m = c.manual ?? { scope: 'general' as const };
+        const app = Array.isArray(m.applicability) ? m.applicability : [];
+        const applicability_status =
+          m.scope === 'general'
+            ? 'general_reference'
+            : app.length > 0
+              ? 'verified_assets_mapped'
+              : 'unverified_runtime_empty';
+        doc = {
+          file: c.file,
+          title: c.source,
+          scope: m.scope,
+          manufacturer: m.manufacturer ?? null,
+          publisher: m.publisher ?? null,
+          source_host: m.source_host ?? null,
+          document_number: m.document_number ?? null,
+          revision: m.revision ?? null,
+          url: m.url ?? null,
+          source_sha256: m.source_sha256 ?? null,
+          rights_status: m.rights_status ?? (m.scope === 'general' ? 'internal_reference' : null),
+          applicability_count: app.length,
+          applicability_status,
+          applicability: app,
+          chunk_count: 0,
+          sections: [],
+        };
+        byFile.set(c.file, doc);
+      }
+      doc.chunk_count++;
+      doc.sections.push({
+        section: c.location?.section ?? c.locator,
+        heading: c.heading,
+        pdf_page: c.location?.pdf_page,
+        printed_page: c.location?.printed_page,
+      });
+    }
+    return [...byFile.values()];
+  }
+
+  /**
+   * Context 2 (Read-only Knowledge Exploration): searches manual chunks by document/manufacturer/model/series
+   * without modifying or bypassing `search()` (Asset Diagnosis context).
+   */
+  async exploreKnowledge(query: string, filters: KnowledgeExploreFilters = {}) {
+    if (!this.snapshot.chunks.length) await this.build();
+    const snap = this.snapshot;
+    const norm = (v?: string) => (typeof v === 'string' ? v.trim().toLowerCase() : '');
+    const fDoc = norm(filters.document_number);
+    const fMfg = norm(filters.manufacturer);
+    const fModel = norm(filters.model);
+    const fSeries = norm(filters.series);
+
+    const eligibleIds: string[] = [];
+    const eligibleSet = new Set<string>();
+    for (const c of snap.chunks) {
+      if (c.kind !== 'manual') continue;
+      const m = c.manual ?? { scope: 'general' as const };
+      if (filters.scope && m.scope !== filters.scope) continue;
+      if (fDoc && norm(m.document_number) !== fDoc) continue;
+      if (fMfg && !norm(m.manufacturer).includes(fMfg)) continue;
+      if (fModel) {
+        const hay = `${c.source} ${m.covered_model ?? ''} ${m.document_number ?? ''}`.toLowerCase();
+        const appMatch = (m.applicability ?? []).some((a) => norm(a.model) === fModel);
+        if (!hay.includes(fModel) && !appMatch) continue;
+      }
+      if (fSeries) {
+        const hay = `${c.source} ${m.covered_series ?? ''}`.toLowerCase();
+        const appMatch = (m.applicability ?? []).some((a) => norm(a.series) === fSeries);
+        if (!hay.includes(fSeries) && !appMatch) continue;
+      }
+      eligibleIds.push(c.id);
+      eligibleSet.add(c.id);
+    }
+
+    const k = Math.min(10, Math.max(1, Number(filters.k) || 5));
+    const rawHits = eligibleIds.length ? this.engine.search(query, eligibleIds, k) : [];
+    return {
+      context: 'knowledge_exploration' as const,
+      read_only: true as const,
+      applicability_disclaimer:
+        'Mode eksplorasi referensi bersifat read-only dan tidak menyatakan kecocokan atau applicability terhadap aset pabrik sebelum identitas komponen terverifikasi.',
+      hits: this.formatHits(snap, eligibleSet, rawHits),
+    };
+  }
+
+  /** Benchmark-only breakdown of eligibility filtering, engine search, and citation construction. */
+  async searchBreakdownForBenchmark(query: string, k = 3, kind?: 'manual' | 'history', component?: ManualComponent) {
+    if (!this.snapshot.chunks.length) await this.build();
+    const snap = this.snapshot;
+
+    let manualMatchesMs = 0;
+    let metadataCheckMs = 0;
+    const tAlloc0 = performance.now();
+    const eligibleIds: string[] = [];
+    const eligibleSet = new Set<string>();
+    for (const c of snap.chunks) {
+      const tMeta0 = performance.now();
+      if (kind && c.kind !== kind) {
+        metadataCheckMs += performance.now() - tMeta0;
+        continue;
+      }
+      if (c.manual) {
+        const tMm0 = performance.now();
+        const ok = manualMatches(c.manual, component);
+        manualMatchesMs += performance.now() - tMm0;
+        if (!ok) {
+          metadataCheckMs += performance.now() - tMeta0;
+          continue;
+        }
+      }
+      if (c.kind === 'history' && component && c.component_id !== component.id) {
+        metadataCheckMs += performance.now() - tMeta0;
+        continue;
+      }
+      metadataCheckMs += performance.now() - tMeta0;
+      eligibleIds.push(c.id);
+      eligibleSet.add(c.id);
+    }
+    const eligibilityTotalMs = performance.now() - tAlloc0;
+    const eligibleAllocMs = Math.max(0, eligibilityTotalMs - metadataCheckMs);
+
+    const tEng0 = performance.now();
+    const rawHits = this.engine.search(query, eligibleIds, k);
+    const engineSearchMs = performance.now() - tEng0;
+
+    const tCit0 = performance.now();
+    const hits = this.formatHits(snap, eligibleSet, rawHits);
+    const citationMs = performance.now() - tCit0;
+
+    const engineBreakdown =
+      this.engine instanceof TypeScriptOptimizedRagEngine ||
+      this.engine instanceof TypeScriptC2RagEngine ||
+      this.engine instanceof TypeScriptC3RagEngine
+        ? this.engine.searchWithBreakdown(query, eligibleIds, k)
+        : null;
+
+    return {
+      hits,
+      eligibilityTotalMs,
+      manualMatchesMs,
+      metadataCheckMs: Math.max(0, metadataCheckMs - manualMatchesMs),
+      eligibleAllocMs,
+      engineSearchMs,
+      citationMs,
+      engineBreakdown,
+    };
   }
 }

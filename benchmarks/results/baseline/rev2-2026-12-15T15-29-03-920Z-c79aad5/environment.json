@@ -1,0 +1,55 @@
+{
+  "schema_version": "2.0.0",
+  "revision": "rev2",
+  "engine": "typescript-original",
+  "group": "A",
+  "experiment_groups": {
+    "A": "typescript_existing_algorithm",
+    "B": "rust_napi_equivalent_algorithm",
+    "C": "typescript_optimized_algorithm",
+    "D": "rust_napi_optimized_algorithm"
+  },
+  "run_id": "rev2-2026-12-15T15-29-03-920Z-c79aad5",
+  "mode": "baseline",
+  "timestamp": "2026-12-15T15:29:03.921Z",
+  "git": {
+    "sha": "c79aad5",
+    "fullSha": "c79aad57899e586c7d68a435159aaed97aa8e319",
+    "branch": "farras",
+    "sourceCommitSha": "c79aad57899e586c7d68a435159aaed97aa8e319",
+    "harnessCommitSha": "c79aad57899e586c7d68a435159aaed97aa8e319",
+    "dirty": true,
+    "workingTreeFiles": 7,
+    "workingTreeStatusSummary": [
+      "M backend/package.json",
+      " M backend/test/rag-baseline-correctness.spec.ts",
+      " M benchmarks/README.md",
+      " M benchmarks/fixtures/history-fixture.json",
+      " M benchmarks/fixtures/queries.json",
+      " M benchmarks/scripts/run-rag-benchmark.mjs",
+      "?? AGENTS.md"
+    ]
+  },
+  "hardware": {
+    "cpu_model": "13th Gen Intel(R) Core(TM) i7-13650HX",
+    "logical_cpus": 20,
+    "total_ram_bytes": 25480257536,
+    "free_ram_at_start_bytes": 5404487680
+  },
+  "os": {
+    "platform": "win32",
+    "release": "10.0.26300",
+    "arch": "x64"
+  },
+  "node_version": "v24.12.0",
+  "build_mode": "production-compiled (backend/dist)",
+  "gc_exposed": true,
+  "package_versions": {
+    "backend": "1.0.0",
+    "nestjs_common": "12.1.3",
+    "prisma_client": "7.10.1"
+  },
+  "query_fixture_hash_sha256": "553ed180a69ad31d252e78cc44f20743e5ca73d4b81b5287de52e92d41b1e8e3",
+  "history_fixture_hash_sha256": "dcf8f30ad79744d99291f2a60a83d596bf323668a2302815a954260eb40f5c7a",
+  "query_count": 30
+}

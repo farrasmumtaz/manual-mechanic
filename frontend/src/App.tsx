@@ -18,6 +18,8 @@ import TechnicianTasks from './components/TechnicianTasks';
 import Welcome from './components/Welcome';
 import TeamManagement from './components/TeamManagement';
 import WorkflowGuide from './components/WorkflowGuide';
+import PerformanceLab from './components/PerformanceLab';
+import KnowledgeBase from './components/KnowledgeBase';
 import { canSupervise } from './types';
 import type { Role, AuthUser, DemoSessionInfo } from './types';
 import SessionGate from './SessionGate';
@@ -37,6 +39,7 @@ const TABS: [Tab, string][] = [
   ['inventaris', 'Stok suku cadang'],
   ['pengadaan', 'Beli suku cadang'],
   ['asisten', 'Tanya asisten'],
+  ['pengetahuan', 'Basis pengetahuan'],
   ['tim', 'Kelola tim'],
 ];
 const BUYER_TABS: Tab[] = ['tugas', 'inventaris', 'pengadaan'];
@@ -179,10 +182,11 @@ function Workspace({
 
   const facility = ov && isMap ? <FacilityMap ov={ov} updated={overview.updated} freshness={<RequestState {...overview} retry={refresh} />} demoRole={!user || !!demoSession} selected={selectedMachine ?? (tab === 'tampilan3d' ? pumpId : null)} onSelect={(id) => { if (tab === 'tampilan3d') navigate('ringkasan'); setSelectedMachine(id); }} onOpenCase={openCase} onOpenUnit={(id) => navigate('ringkasan', id, true)} onOpenProcurement={openProcurement} onOpenGuide={() => setGuideOpen(true)} onChanged={refresh} /> : null;
   const visibleTabs = TABS.filter(([k]) => uiRole === 'procurement' ? BUYER_TABS.includes(k) : k !== 'tim' || (canSupervise(role) && !demoSession));
-  const pageTitle = tab === 'ringkasan' ? (pumpId ? `Mesin ${pumpId}` : 'Ruang kendali') : tab === 'tampilan3d' ? 'Peta 3D' : tab === 'profil' ? 'Profil' : TABS.find(([k]) => k === tab)?.[1] ?? '';
+  const pageTitle = tab === 'ringkasan' ? (pumpId ? `Mesin ${pumpId}` : 'Ruang kendali') : tab === 'tampilan3d' ? 'Peta 3D' : tab === 'profil' ? 'Profil' : tab === 'performance' ? 'Performance Lab' : TABS.find(([k]) => k === tab)?.[1] ?? '';
   useEffect(() => { document.title = [pageTitle, 'ManualMechanic'].filter(Boolean).join(', '); }, [pageTitle]);
   const commands: PaletteCommand[] = [
     ...visibleTabs.map(([k, l]) => ({ id: `go:${k}`, group: 'Halaman', label: l, keywords: { kasus: 'kasus', wo: 'work order wo', inventaris: 'inventaris gudang sparepart', pengadaan: 'pengadaan po supplier', ringkasan: 'dashboard peta 3d unit' }[k as string] ?? '', run: () => go(k) })),
+    ...(canSupervise(role) && !demoSession ? [{ id: 'go:performance', group: 'Pengembang', label: 'Performance Lab (RAG Benchmark)', keywords: 'performance lab rust benchmark', run: () => go('performance') }] : []),
     { id: 'act:guide', group: 'Perintah', label: 'Buka panduan', keywords: 'panduan help guide cara pakai error', run: () => setGuideOpen(true) },
     { id: 'act:theme', group: 'Perintah', label: theme === 'dark' ? 'Beralih ke mode terang' : 'Beralih ke mode gelap', keywords: 'tema gelap terang', run: toggleTheme },
     ...(ov?.llm_available ? [{ id: 'act:llm', group: 'Perintah', label: useLlm ? 'Matikan jawaban AI lengkap' : 'Nyalakan jawaban AI lengkap', keywords: 'gemini asisten', run: () => setUseLlm(!useLlm) }] : []),
@@ -204,6 +208,12 @@ function Workspace({
         </a>
         <div className="rail-line">
           <div className="rail-group">{visibleTabs.map(([k, label]) => stop(k, label, k === 'tugas' && tasks.total > 0 ? <span className="count alert">{tasks.total}<span className="sr-only"> menunggu Anda</span></span> : k === 'ringkasan' && critical > 0 ? <span className="count warn">{critical}<span className="sr-only"> mesin kritis</span></span> : undefined))}</div>
+          {canSupervise(role) && !demoSession && (
+            <div className="rail-group">
+              <div className="rail-group-label">Pengembang</div>
+              {stop('performance', 'Performance Lab')}
+            </div>
+          )}
         </div>
         <div className="rail-foot">
           <div className="rail-who">
@@ -291,6 +301,10 @@ function Workspace({
         ? <TechnicianTasks name={user && !demoSession ? user.name || user.username : 'Teknisi'} tasks={tasks} workId={workId} onWork={(id) => navigate('tugas', id ?? undefined)} onOpen={openTask} onAsk={() => go('asisten')} onChanged={refresh} />
         : <MyTasks role={uiRole} tasks={tasks} ov={ov} flash={flash} onChanged={refresh} onOpen={openTask} onNavigate={go} />)}
       {tab === 'tim' && !demoSession && <TeamManagement role={role} />}
+      {tab === 'pengetahuan' && <KnowledgeBase />}
+      {tab === 'performance' && (canSupervise(role) && !demoSession
+        ? <PerformanceLab />
+        : <div className="page"><p className="notice warn" role="status">Performance Lab hanya tersedia untuk owner atau supervisor di luar sesi demo.</p></div>)}
       {ov && tab === 'ringkasan' && pumpId && <Dashboard ov={ov} canManage={canSupervise(role)} demo={!!demoSession} selected={pumpId} onSelect={(id) => navigate('ringkasan', id, true)} onOpenCase={openCase} onBack={() => { setSelectedMachine(null); navigate('ringkasan'); }} flash={flash} refresh={refresh} />}
       {facility && (tab === 'ringkasan' ? <div className="control-room">{facility}<ControlSide ov={ov!} demo={!!demoSession} selected={selectedMachine} onSelect={setSelectedMachine} onOpenUnit={openUnit} onOpenCase={openCase} onOpenCases={() => go('kasus')} onOpenProcurement={(id) => id ? navigate('pengadaan', id) : go('pengadaan')} flash={flash} refresh={refresh} /></div> : facility)}
       {ov && tab === 'kasus' && <Cases role={role} onHome={() => go('tugas')} onOpenProcurement={openProcurement} labels={ov.fault_labels} overview={ov} updated={overview.updated} onOpenUnit={(id) => navigate('ringkasan', id, true)} flash={flash} selected={caseId} onSelect={openCase} onClear={() => navigate('kasus')} onChanged={refresh} authenticated={!!user && !demoSession} />}

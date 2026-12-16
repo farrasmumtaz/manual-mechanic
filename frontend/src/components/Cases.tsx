@@ -4,7 +4,7 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import { useQuery } from '@tanstack/react-query';
 import { api } from '../api';
 import { queryClient } from '../queryClient';
-import type { Case, Overview, Role, WorkOrder } from '../types';
+import type { Case, CaseReport, Overview, Role, WorkOrder } from '../types';
 import { COMPONENT_LINE, Route, caseJourney } from './Route';
 import { CASE, CaseBadge, Empty, RiskBadge, StateBadge, WO_LABEL, fmtTime, pct } from './ui';
 import Pagination from './Pagination';
@@ -53,8 +53,13 @@ export function CaseDetail({ id, role, labels, flash, onChanged, overview, updat
   const [rejecting, setRejecting] = useState(false);
   const [assigning, setAssigning] = useState<string | null>(null);
   const [assigned, setAssigned] = useState<{ who: string | null; problem?: string } | null>(null);
+  const [reportData, setReportData] = useState<CaseReport | null>(null);
+  const [reportOpen, setReportOpen] = useState(false);
+  const [reportBusy, setReportBusy] = useState(false);
+  const [reportError, setReportError] = useState('');
   const rejectRef = useRef<HTMLDivElement>(null);
   const doneRef = useRef<HTMLHeadingElement>(null);
+  useEffect(() => { setReportData(null); setReportOpen(false); setReportError(''); }, [id]);
   useEffect(() => { if (rejecting) rejectRef.current?.focus(); }, [rejecting]);
   useEffect(() => { if (assigned) doneRef.current?.focus(); }, [assigned]);
   const canClarify = c?.status === 'menunggu_klarifikasi' && !!c.question;
@@ -107,6 +112,37 @@ export function CaseDetail({ id, role, labels, flash, onChanged, overview, updat
     setAssigned({ who: order?.technician ?? null, problem });
     await refresh();
   });
+
+  const fetchReport = async () => {
+    if (reportData) return reportData;
+    setReportBusy(true); setReportError('');
+    try {
+      const r = await api.caseReport(c.id);
+      setReportData(r);
+      return r;
+    } catch (e: unknown) {
+      setReportError(errorMessage(e));
+      return null;
+    } finally {
+      setReportBusy(false);
+    }
+  };
+  const handleToggleReport = async () => {
+    if (reportOpen) { setReportOpen(false); return; }
+    const r = await fetchReport();
+    if (r) setReportOpen(true);
+  };
+  const handleDownloadReport = async () => {
+    const r = await fetchReport();
+    if (!r) return;
+    const blob = new Blob([r.markdown], { type: 'text/markdown;charset=utf-8' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = `${c.id}-report.md`;
+    a.click();
+    URL.revokeObjectURL(url);
+  };
 
   const orderLine = (o: WorkOrder) => <li key={o.id}><b>{o.technician ?? 'Belum ada teknisi'}</b><span><span className="plate">{o.id}</span> {jobTitle(o)}. {WO_LABEL[o.status] ?? o.status}{o.scheduled_at ? `, ${when(o.scheduled_at)}` : ''}</span></li>;
   const summary = c.summary && c.summary !== problemText(c) && <div className="markdown sub"><Markdown skipHtml components={{ a: ({ children, href }) => <a href={href} target="_blank" rel="noopener noreferrer">{children}</a> }}>{c.summary}</Markdown></div>;
@@ -166,9 +202,23 @@ export function CaseDetail({ id, role, labels, flash, onChanged, overview, updat
 
   return <div className="case-detail">
     <RequestState {...detail} retry={detail.refresh} showUpdated={false} />
-    <header className="detail-head"><div className="row wrap">{c.pump_id && <span className="plate">{c.pump_id}</span>}<span className="plate">{c.id}</span><CaseBadge status={c.status} /><RiskBadge risk={c.risk} /></div>
+    <header className="detail-head"><div className="row wrap">{c.pump_id && <span className="plate">{c.pump_id}</span>}<span className="plate">{c.id}</span><CaseBadge status={c.status} /><RiskBadge risk={c.risk} />{c.investigation_mode === 'observation_based' ? <span className="plate">Mode Observasi</span> : <span className="sub mono">Mode Sensor</span>}{c.ml_execution_status && c.ml_execution_status !== 'executed' && <span className="sub mono">ML: {c.ml_execution_status}</span>}</div>
       <h1>{problemTitle(c, labels)}</h1><p className="sub">Ditemukan {caseAge(c.created_at)} ({fmtTime(c.created_at)})</p></header>
     <div className="card card-b"><Route journey={caseJourney(c.status)} color={fault ? COMPONENT_LINE[fault] : undefined} label={`Masalah ${c.id}`} /></div>
+    <div className="row wrap no-print">
+      <button className="btn sm" disabled={reportBusy} onClick={() => void handleToggleReport()}>{reportBusy ? 'Memuat…' : reportOpen ? 'Tutup Laporan' : 'Lihat Laporan'}</button>
+      <button className="btn sm" disabled={reportBusy} onClick={() => void handleDownloadReport()}>Unduh Laporan</button>
+    </div>
+    {reportError && <div className="notice bad no-print" role="alert">{reportError}</div>}
+    {reportOpen && reportData && (
+      <section className="callout markdown case-report-print" aria-label="Laporan investigasi kasus">
+        <div className="row wrap no-print" style={{ justifyContent: 'space-between', marginBottom: 8 }}>
+          <span className="sub mono">Schema v{reportData.schema_version} · {reportData.environment}</span>
+          <button className="btn sm" onClick={() => window.print()}>Cetak A4</button>
+        </div>
+        <Markdown skipHtml>{reportData.markdown}</Markdown>
+      </section>
+    )}
     <div className="detail-grid">
       <div className="detail-main">
         <section className="card card-b"><h2>Apa yang terjadi?</h2><p>{problemText(c)}</p>
@@ -177,6 +227,135 @@ export function CaseDetail({ id, role, labels, flash, onChanged, overview, updat
         {(evidence.length > 0 || plan) && <section className="card card-b"><h2>{part ? `Mengapa sistem menduga ${part}?` : 'Dasar dugaan sistem'}</h2>
           {evidence.length > 0 ? <p>Data sensor berbeda dari kondisi sehat: {short(evidence[0].detail || evidence[0].result || '')}</p> : <p>Pola sensornya mirip dengan gangguan ini.</p>}{plan?.citation && <p className="sub">Sumber: {plan.citation}</p>}</section>}
         {(c.confidence != null || canDecide) && <section className="card card-b"><h2>Yang belum pasti</h2><p>{guessText(c.confidence)}.{runnerUp && runnerUp[1] >= 0.15 ? ` Kemungkinan lain: ${(FAULT[runnerUp[0]]?.problem ?? labels[runnerUp[0]] ?? runnerUp[0]).toLowerCase()} (${guess(runnerUp[1]).toLowerCase()}).` : ''}</p>{canDecide && <p className="sub">Kondisi mesin bisa berubah sejak masalah ini ditemukan.</p>}</section>}
+        {!probs.length && c.preliminary_hypotheses && c.preliminary_hypotheses.length > 0 && (
+          <section className="callout" aria-label="Hipotesis awal kualitatif">
+            <b>Hipotesis awal kualitatif (belum terkonfirmasi)</b>
+            <ul>
+              {c.preliminary_hypotheses.map((h, idx) => (
+                <li key={idx}>
+                  <b>{h.label}</b> <span className="plate">{h.status}</span>{' '}
+                  <span className="sub">(heuristik · {h.evidence_ids.join(', ')})</span>: {h.rationale}
+                </li>
+              ))}
+            </ul>
+            <p className="sub">Mode berbasis observasi tidak menjalankan ML dan tidak menghasilkan confidence numerik.</p>
+          </section>
+        )}
+        {c.evidence_summary && (
+          <section className="callout" aria-label="Penilaian bukti terstruktur">
+            <div className="row wrap" style={{ justifyContent: 'space-between' }}>
+              <b>Penilaian bukti</b>
+              <span className="sub mono">
+                status: {c.evidence_summary.diagnosis_status}
+                {c.evidence_summary.ml_confidence != null ? ` · ML ${pct(c.evidence_summary.ml_confidence)}` : ''}
+              </span>
+            </div>
+            {c.evidence_summary.conflicts.length > 0 && (
+              <div className="callout warn" style={{ marginTop: 8 }}>
+                <b>Konflik bukti ({c.evidence_summary.conflicts.length})</b>
+                <ul>
+                  {c.evidence_summary.conflicts.map((cf, idx) => (
+                    <li key={idx}>
+                      <span className="plate">{cf.code}</span> · {cf.message}
+                      {cf.heuristic ? <span className="sub"> (heuristik)</span> : null}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            )}
+            {c.evidence_summary.gaps.length > 0 && (
+              <div style={{ marginTop: 8 }}>
+                <b className="sub">Celah bukti ({c.evidence_summary.gaps.length})</b>
+                <ul>
+                  {c.evidence_summary.gaps.map((g, idx) => (
+                    <li key={idx}>
+                      <span className="plate">{g.affected_decision}</span> · {g.message}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            )}
+            <details style={{ marginTop: 6 }}>
+              <summary className="sub">Sumber bukti ({c.evidence_summary.items.length})</summary>
+              <ul>
+                {c.evidence_summary.items.map((item) => (
+                  <li key={item.id}>
+                    <span className="mono">{item.id}</span> · {item.source} ({item.status}): {item.summary}
+                  </li>
+                ))}
+              </ul>
+            </details>
+          </section>
+        )}
+        {context.data?.procurement_readiness && (
+          <section className="callout" aria-label="Kesiapan pengadaan">
+            <div className="row wrap" style={{ justifyContent: 'space-between' }}>
+              <b>Kesiapan pengadaan</b>
+              <span className="plate">
+                {context.data.procurement_readiness.status === 'ready_for_draft_po'
+                  ? 'Siap draf PO'
+                  : context.data.procurement_readiness.status === 'stock_sufficient'
+                    ? 'Stok mencukupi'
+                    : 'Tertahan'}
+              </span>
+            </div>
+            <ul style={{ marginTop: 8 }}>
+              {context.data.procurement_readiness.checks.map((chk) => (
+                <li key={chk.key}>
+                  <span className="mono">{chk.ok ? '✓' : '✗'}</span> <b>{chk.label}:</b> {chk.detail}
+                </li>
+              ))}
+            </ul>
+            {context.data.procurement_readiness.blockers.length > 0 && (
+              <p className="sub">Penahan aktif: {context.data.procurement_readiness.blockers.join(' · ')}</p>
+            )}
+          </section>
+        )}
+        {context.data?.next_action && (
+          <section className="callout" aria-label="Langkah berikutnya">
+            <div className="row wrap" style={{ justifyContent: 'space-between' }}>
+              <b>Langkah berikutnya: {context.data.next_action.label}</b>
+              <span className="plate">Peran: {context.data.next_action.actor_role}</span>
+            </div>
+            <p style={{ margin: '6px 0' }}>{context.data.next_action.reason}</p>
+            <div className="row wrap">
+              <span className="sub">Rekomendasi sistem (bukan eksekusi otomatis; izin tetap mengikuti RBAC &amp; approval).</span>
+              {context.data.next_action.target_route && (
+                <a className="btn sm" href={context.data.next_action.target_route}>Buka halaman terkait</a>
+              )}
+            </div>
+          </section>
+        )}
+        {context.data?.outcomes && context.data.outcomes.length > 0 && (
+          <section className="callout" aria-label="Hasil perbaikan dan riwayat">
+            <b>Hasil perbaikan &amp; riwayat ({context.data.outcomes.length})</b>
+            <ul style={{ marginTop: 8 }}>
+              {context.data.outcomes.map((o) => (
+                <li key={o.id}>
+                  <span className="plate">{o.id}</span> · Akar masalah: {o.root_cause} · Tindakan: {o.action}
+                  {o.part_used ? ` · Part: ${o.part_used}` : ''}
+                  {o.post_check_result ? ` · Uji pasca: ${o.post_check_result}` : ''}
+                  <div className="sub">{o.rag_eligibility_note}</div>
+                </li>
+              ))}
+            </ul>
+          </section>
+        )}
+        {context.data?.lifecycle_timeline && context.data.lifecycle_timeline.length > 0 && (
+          <section className="callout" aria-label="Timeline siklus kasus">
+            <details>
+              <summary><b>Timeline siklus kasus ({context.data.lifecycle_timeline.length} event)</b></summary>
+              <ol style={{ marginTop: 8 }}>
+                {context.data.lifecycle_timeline.map((ev) => (
+                  <li key={ev.id}>
+                    <span className="mono">{fmtTime(ev.ts)}</span> · <span className="plate">{ev.type}</span> · {ev.label}
+                    {ev.detail ? <span className="sub"> — {ev.detail}</span> : null}
+                  </li>
+                ))}
+              </ol>
+            </details>
+          </section>
+        )}
         {data}
       </div>
       <aside className="card card-b detail-action" aria-label="Yang perlu dilakukan">{action}</aside>
@@ -185,7 +364,7 @@ export function CaseDetail({ id, role, labels, flash, onChanged, overview, updat
 }
 
 export default function Cases({ selected, onSelect, onClear, ...rest }: CaseProps & { selected: string | null; onSelect: (id: string) => void; onClear: () => void }) {
-  const { role, labels } = rest;
+  const { role, labels, flash, onChanged, overview } = rest;
   const [filters, updateFilters] = useUrlFilters({ q: '', status: '', page: 1, pageSize: 20 });
   const { q: query, status, page, pageSize } = filters;
   const search = useDebounced(query);
@@ -193,12 +372,53 @@ export default function Cases({ selected, onSelect, onClear, ...rest }: CaseProp
   const result = usePolling(load, 30000, !selected, ['cases', page, pageSize, search, status]);
   const list = result.data?.items ?? [];
   const counts = result.data?.counts;
+  const [obsOpen, setObsOpen] = useState(false);
+  const [obsPump, setObsPump] = useState('Pump-01');
+  const [obsSymptoms, setObsSymptoms] = useState('');
+  const [obsSeverity, setObsSeverity] = useState<'rendah' | 'sedang' | 'tinggi'>('sedang');
+  const [obsBusy, setObsBusy] = useState(false);
+  useEffect(() => {
+    if (overview?.pumps?.length && !overview.pumps.some((p) => p.id === obsPump)) setObsPump(overview.pumps[0].id);
+  }, [overview?.pumps, obsPump]);
+  const submitObservation = async () => {
+    if (obsSymptoms.trim().length < 3) return;
+    setObsBusy(true);
+    try {
+      const created = await api.diagnose(obsPump, obsSymptoms.trim(), false, {
+        investigation_mode: 'observation_based',
+        observation: { symptoms: obsSymptoms.trim(), severity: obsSeverity },
+      });
+      setObsSymptoms('');
+      setObsOpen(false);
+      flash(`Investigasi observasi ${created.id} dibuat.`);
+      await result.refresh();
+      onChanged();
+      if (created.id) onSelect(created.id);
+    } catch (e: unknown) {
+      flash(errorMessage(e));
+    } finally {
+      setObsBusy(false);
+    }
+  };
   useEffect(() => { if (selected) window.scrollTo?.({ top: 0 }); }, [selected]);
   if (selected) return <div className="page cases-page"><button type="button" className="btn crumb" onClick={onClear}>← Semua masalah</button><CaseDetail key={selected} id={selected} onSelectCase={onSelect} {...rest} /></div>;
   const boss = role !== 'teknisi';
 
   return <div className="page cases-page">
-    <div className="page-head"><div><h1>Masalah mesin</h1><p>{!counts ? (result.error ? 'Daftar masalah belum dapat dimuat.' : 'Memuat masalah…') : counts.keputusan ? `${counts.keputusan} masalah perlu keputusan ${boss ? 'Anda' : 'supervisor'}.` : 'Tidak ada masalah yang menunggu keputusan.'}</p></div></div>
+    <div className="page-head"><div><h1>Masalah mesin</h1><p>{!counts ? (result.error ? 'Daftar masalah belum dapat dimuat.' : 'Memuat masalah…') : counts.keputusan ? `${counts.keputusan} masalah perlu keputusan ${boss ? 'Anda' : 'supervisor'}.` : 'Tidak ada masalah yang menunggu keputusan.'}</p></div><button type="button" className="btn sm no-print" onClick={() => setObsOpen((v) => !v)}>{obsOpen ? 'Tutup Form Observasi' : 'Lapor Gangguan (Tanpa Sensor)'}</button></div>
+    {obsOpen && (
+      <section className="callout no-print" aria-label="Laporan gangguan tanpa sensor">
+        <b>Investigasi berbasis observasi operator/teknisi</b>
+        <div className="row wrap" style={{ marginTop: 8, gap: 12 }}>
+          <label className="field">Unit<select className="sel" value={obsPump} onChange={(e) => setObsPump(e.target.value)}>{(overview?.pumps ?? [{ id: 'Pump-01', name: 'Pump-01' }]).map((p) => <option key={p.id} value={p.id}>{p.id} · {p.name}</option>)}</select></label>
+          <label className="field">Keparahan dilaporkan<select className="sel" value={obsSeverity} onChange={(e) => setObsSeverity(e.target.value as any)}><option value="rendah">Rendah</option><option value="sedang">Sedang</option><option value="tinggi">Tinggi</option></select></label>
+        </div>
+        <label className="field" style={{ marginTop: 8 }}>Gejala / observasi lapangan<textarea className="textarea" placeholder="Contoh: terdengar suara kavitasi pada pompa utama dan oli tampak berbusa" value={obsSymptoms} onChange={(e) => setObsSymptoms(e.target.value)} /></label>
+        <div className="row wrap" style={{ marginTop: 8 }}>
+          <button type="button" className="btn primary" disabled={obsBusy || obsSymptoms.trim().length < 3} onClick={() => void submitObservation()}>{obsBusy ? 'Mengirim…' : 'Buat Investigasi Observasi'}</button>
+        </div>
+      </section>
+    )}
     <div className="tabs" role="group" aria-label="Saring masalah"><button aria-pressed={!status} onClick={() => updateFilters({ status: '', page: 1 })}>Semua</button>{QUICK_FILTERS.map(([key, title]) => <button key={key} aria-pressed={status === `group:${key}`} onClick={() => updateFilters({ status: status === `group:${key}` ? '' : `group:${key}`, page: 1 })}>{title}{counts ? ` (${counts[key] ?? 0})` : ''}</button>)}</div>
     <div className="filters"><SearchField label="Cari masalah" value={query} onChange={(value) => updateFilters({ q: value, page: 1 }, true)} placeholder="Mesin atau nomor masalah" pending={query !== search} /><label>Status<select className="sel" value={status} onChange={(e) => updateFilters({ status: e.target.value, page: 1 })}><option value="">Semua status</option>{QUICK_FILTERS.map(([key, title]) => <option key={key} value={`group:${key}`}>{title}</option>)}{Object.entries(CASE).filter(([key, [, label]]) => key === status || !QUICK_FILTERS.some(([, title]) => title === label)).map(([key, [, label]]) => <option key={key} value={key}>{label}</option>)}</select></label></div>
     <RequestState {...result} retry={result.refresh} showUpdated={false} />

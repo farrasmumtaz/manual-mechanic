@@ -1,0 +1,258 @@
+{
+  "generatedAt": "2026-12-16T08:26:06.647Z",
+  "nodeVersion": "v24.12.0",
+  "platform": "win32 x64",
+  "cpuModel": "13th Gen Intel(R) Core(TM) i7-13650HX",
+  "profiles": {
+    "actual": {
+      "chunkCount": 13,
+      "vocabularySize": 1770,
+      "totalTokens": 3101,
+      "avgUniqueTermsPerChunk": 188.38,
+      "buildMs": 1.459,
+      "rebuildMs": 1.383,
+      "engineSearch": {
+        "count": 120,
+        "minMs": 0.0001,
+        "maxMs": 0.0422,
+        "meanMs": 0.004,
+        "p50Ms": 0.0003,
+        "p95Ms": 0.017,
+        "p99Ms": 0.0343
+      },
+      "stagesMeanMs": {
+        "tokenizationMs": 0.0013,
+        "queryVectorMs": 0.0039,
+        "eligibilityMaskMs": 0.0009,
+        "linearScanCosineMs": 0.0015,
+        "sortTopKMs": 0.0003
+      },
+      "linearScanSharePct": 18.99,
+      "gcDuringSearch": {
+        "count": 0,
+        "totalDurationMs": 0
+      },
+      "memoryMb": {
+        "rssAfterBuild": 69.62,
+        "rssAfterSearch": 72.39,
+        "heapUsedAfterSearch": 14.32
+      },
+      "ragServiceRetrieve": {
+        "count": 60,
+        "minMs": 0.0053,
+        "maxMs": 0.1403,
+        "meanMs": 0.0292,
+        "p50Ms": 0.023,
+        "p95Ms": 0.0704,
+        "p99Ms": 0.1403
+      }
+    },
+    "synthetic_1000": {
+      "chunkCount": 1034,
+      "vocabularySize": 6331,
+      "totalTokens": 121056,
+      "avgUniqueTermsPerChunk": 113.69,
+      "buildMs": 27.566,
+      "rebuildMs": 37.903,
+      "engineSearch": {
+        "count": 120,
+        "minMs": 0.0004,
+        "maxMs": 0.6803,
+        "meanMs": 0.0326,
+        "p50Ms": 0.0013,
+        "p95Ms": 0.1695,
+        "p99Ms": 0.2765
+      },
+      "stagesMeanMs": {
+        "tokenizationMs": 0.0012,
+        "queryVectorMs": 0.0062,
+        "eligibilityMaskMs": 0.0643,
+        "linearScanCosineMs": 0.0314,
+        "sortTopKMs": 0.0034
+      },
+      "linearScanSharePct": 29.48,
+      "gcDuringSearch": {
+        "count": 0,
+        "totalDurationMs": 0
+      },
+      "memoryMb": {
+        "rssAfterBuild": 110.24,
+        "rssAfterSearch": 206.07,
+        "heapUsedAfterSearch": 77.88
+      },
+      "ragServiceRetrieve": {
+        "count": 60,
+        "minMs": 0.0121,
+        "maxMs": 1.3244,
+        "meanMs": 0.3502,
+        "p50Ms": 0.2931,
+        "p95Ms": 0.8356,
+        "p99Ms": 1.3244
+      }
+    },
+    "synthetic_5000": {
+      "chunkCount": 5170,
+      "vocabularySize": 12820,
+      "totalTokens": 604296,
+      "avgUniqueTermsPerChunk": 113.51,
+      "buildMs": 149.162,
+      "rebuildMs": 141.869,
+      "engineSearch": {
+        "count": 120,
+        "minMs": 0.0012,
+        "maxMs": 1.6636,
+        "meanMs": 0.15,
+        "p50Ms": 0.0058,
+        "p95Ms": 0.8008,
+        "p99Ms": 1.1515
+      },
+      "stagesMeanMs": {
+        "tokenizationMs": 0.0021,
+        "queryVectorMs": 0.0079,
+        "eligibilityMaskMs": 0.3185,
+        "linearScanCosineMs": 0.1573,
+        "sortTopKMs": 0.0185
+      },
+      "linearScanSharePct": 31.19,
+      "gcDuringSearch": {
+        "count": 0,
+        "totalDurationMs": 0
+      },
+      "memoryMb": {
+        "rssAfterBuild": 279.02,
+        "rssAfterSearch": 375.16,
+        "heapUsedAfterSearch": 155.18
+      },
+      "ragServiceRetrieve": {
+        "count": 60,
+        "minMs": 0.0661,
+        "maxMs": 7.6048,
+        "meanMs": 2.2646,
+        "p50Ms": 2.2486,
+        "p95Ms": 5.0804,
+        "p99Ms": 7.6048
+      }
+    },
+    "synthetic_10000": {
+      "chunkCount": 10340,
+      "vocabularySize": 18201,
+      "totalTokens": 1208900,
+      "avgUniqueTermsPerChunk": 113.55,
+      "buildMs": 271.335,
+      "rebuildMs": 285.024,
+      "engineSearch": {
+        "count": 60,
+        "minMs": 0.0019,
+        "maxMs": 3.2504,
+        "meanMs": 0.344,
+        "p50Ms": 0.0098,
+        "p95Ms": 1.8358,
+        "p99Ms": 3.2504
+      },
+      "stagesMeanMs": {
+        "tokenizationMs": 0.0024,
+        "queryVectorMs": 0.0105,
+        "eligibilityMaskMs": 0.7221,
+        "linearScanCosineMs": 0.4295,
+        "sortTopKMs": 0.0386
+      },
+      "linearScanSharePct": 35.7,
+      "gcDuringSearch": {
+        "count": 0,
+        "totalDurationMs": 0
+      },
+      "memoryMb": {
+        "rssAfterBuild": 373.11,
+        "rssAfterSearch": 586,
+        "heapUsedAfterSearch": 346.42
+      },
+      "ragServiceRetrieve": {
+        "count": 60,
+        "minMs": 0.1207,
+        "maxMs": 13.874,
+        "meanMs": 4.8165,
+        "p50Ms": 4.9316,
+        "p95Ms": 10.8652,
+        "p99Ms": 13.874
+      }
+    }
+  },
+  "anomalyInvestigation5kVs10k": {
+    "runs": [
+      {
+        "run": 1,
+        "size": 5000,
+        "engineMeanMs": 0.1487,
+        "engineP95Ms": 0.7966,
+        "engineP99Ms": 1.1014,
+        "linearScanMs": 0.1767,
+        "ragServiceMeanMs": 2.2082,
+        "gcCount": 0,
+        "gcDurationMs": 0
+      },
+      {
+        "run": 2,
+        "size": 10000,
+        "engineMeanMs": 0.3772,
+        "engineP95Ms": 2.0011,
+        "engineP99Ms": 3.82,
+        "linearScanMs": 0.4102,
+        "ragServiceMeanMs": 5.024,
+        "gcCount": 0,
+        "gcDurationMs": 0
+      },
+      {
+        "run": 3,
+        "size": 10000,
+        "engineMeanMs": 0.4051,
+        "engineP95Ms": 1.9413,
+        "engineP99Ms": 4.1893,
+        "linearScanMs": 0.5016,
+        "ragServiceMeanMs": 5.0461,
+        "gcCount": 0,
+        "gcDurationMs": 0
+      },
+      {
+        "run": 4,
+        "size": 5000,
+        "engineMeanMs": 0.1796,
+        "engineP95Ms": 0.8995,
+        "engineP99Ms": 1.9539,
+        "linearScanMs": 0.1555,
+        "ragServiceMeanMs": 2.2361,
+        "gcCount": 0,
+        "gcDurationMs": 0
+      },
+      {
+        "run": 5,
+        "size": 5000,
+        "engineMeanMs": 0.1501,
+        "engineP95Ms": 0.7636,
+        "engineP99Ms": 1.1422,
+        "linearScanMs": 0.161,
+        "ragServiceMeanMs": 2.1777,
+        "gcCount": 0,
+        "gcDurationMs": 0
+      },
+      {
+        "run": 6,
+        "size": 10000,
+        "engineMeanMs": 0.3364,
+        "engineP95Ms": 1.7732,
+        "engineP99Ms": 2.9549,
+        "linearScanMs": 0.4172,
+        "ragServiceMeanMs": 4.6848,
+        "gcCount": 0,
+        "gcDurationMs": 0
+      }
+    ],
+    "summary": {
+      "mean5kEngineMs": 0.1595,
+      "mean10kEngineMs": 0.3729,
+      "mean5kServiceMs": 2.2073,
+      "mean10kServiceMs": 4.9183,
+      "reproduced5kSlowerThan10k": false,
+      "conclusion": "Anomali historis 5k > 10k TIDAK tereproduksi pada independent alternating runs; pada eksekusi terkontrol, latensi 10k (~2x corpus) skalanya linear lebih tinggi dari 5k, menunjukkan bahwa anomali historis kemungkinan disebabkan jitter JIT/GC sementara atau beban latar belakang host saat itu."
+    }
+  }
+}

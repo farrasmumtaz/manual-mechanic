@@ -19,6 +19,7 @@ const READ_ONLY_TOOLS = new Set([
   'search_manual',
   'search_history',
   'check_inventory',
+  'check_procurement_readiness',
   'search_supplier_catalog',
   'compare_procurement_options',
 ]);

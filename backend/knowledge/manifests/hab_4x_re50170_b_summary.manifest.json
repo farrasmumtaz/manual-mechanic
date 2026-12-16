@@ -1,0 +1,72 @@
+{
+  "slug": "hab_4x_re50170_b_summary",
+  "title": "Ringkasan Faktual Manual Akumulator HAB..-4X (RE 50170-B/10.08)",
+  "scope": "specific",
+  "manufacturer": "Bosch Rexroth",
+  "publisher": "Bosch Rexroth AG",
+  "source_host": "CMA/Flodyne/Hydradyne (www.cmafh.com)",
+  "document_number": "RE 50170-B",
+  "revision": "10.08",
+  "url": "https://www.boschrexroth.com/various/utilities/mediadirectory",
+  "source_sha256": "0ad9c256c68ed85c67127eb549fb912112d720541c967bc62d89ec98b34c2e6e",
+  "rights_status": "factual_summary_only",
+  "applicability": [],
+  "sections": [
+    {
+      "section": "2.2",
+      "heading": "Batasan penggunaan dan gas pengisian",
+      "pdf_page": 8,
+      "printed_page": "8/32",
+      "summary": "Ringkasan ini bukan pengganti manual resmi. Manual membatasi akumulator bladder HAB seri 4X pada penggunaan yang dimaksudkan, melarang modifikasi dan pengelasan, dan menyatakan gas pengisian yang diizinkan hanyalah nitrogen dengan kemurnian 99,99 persen volume. Pekerjaan pada peralatan bertekanan harus mengikuti dokumentasi resmi Bosch Rexroth dan dilakukan oleh teknisi berkualifikasi."
+    },
+    {
+      "section": "4.2",
+      "heading": "Identifikasi unit melalui type cap",
+      "pdf_page": 14,
+      "printed_page": "14/32",
+      "summary": "Identitas akumulator dibaca dari type cap pada unit: tipe, kapasitas, tekanan operasi maksimum, rentang suhu, tekanan pra-isi, dan data lain. Unit hanya boleh dioperasikan bila type cap terpasang dan terbaca. Data teknis lengkap dan batas kinerja berada pada datasheet RE 50170, bukan pada ringkasan ini."
+    },
+    {
+      "section": "5.2",
+      "heading": "Penyimpanan dan batas masa simpan",
+      "pdf_page": 16,
+      "printed_page": "16/32",
+      "summary": "Manual menjelaskan bahwa penyimpanan dilakukan di tempat kering tanpa zat atau gas korosif dengan suhu yang idealnya stabil, dan menyebut batas masa simpan maksimum lima tahun. Setelah batas itu terlewati, unit perlu diperiksa dan layanan Rexroth yang kompeten harus memeriksanya; masa garansi dan interval uji tidak diperpanjang oleh lama penyimpanan."
+    },
+    {
+      "section": "6.2",
+      "heading": "Kondisi pemasangan dan ruang bebas katup gas",
+      "pdf_page": 17,
+      "printed_page": "17/32",
+      "summary": "Manual menekankan fiksasi yang aman terhadap berat dan getaran, perlindungan tekanan sesuai ketentuan peralatan bertekanan, serta kebersihan. Posisi vertikal dengan katup gas di atas lebih disarankan dan perlu ruang bebas di atas katup gas untuk alat isi dan uji. Rincian dan angka mengikuti manual resmi."
+    },
+    {
+      "section": "7.2",
+      "heading": "Referensi komisioning dan tekanan pra-isi",
+      "pdf_page": 23,
+      "printed_page": "23/32",
+      "summary": "Tekanan pra-isi mengacu pada skema hidrolik sistem dan harus diatur dengan alat isi dan uji resmi sesuai RE 50170 saat sistem tidak bertekanan. Kegiatan ini berisiko dan hanya boleh dilakukan teknisi berkualifikasi yang mengikuti manual resmi; ringkasan ini tidak memuat prosedurnya."
+    },
+    {
+      "section": "9.1",
+      "heading": "Interval pemeriksaan perawatan berkala",
+      "pdf_page": 27,
+      "printed_page": "27/32",
+      "summary": "Manual menyatakan akumulator hampir bebas perawatan setelah diisi, tetapi tetap perlu pemeriksaan tekanan pra-isi, perangkat pengaman, sambungan, dan fiksasi. Jadwal pemeriksaan bertahap dimulai dalam satu minggu, lalu tiga bulan, lalu tahunan bila tidak ada kehilangan gas, dengan pemeriksaan visual internal sepuluh tahunan sesuai ketentuan nasional. Perbaikan hanya oleh pabrikan atau agen resmi."
+    },
+    {
+      "section": "11.2",
+      "heading": "Persiapan pembongkaran dan pelepasan tekanan",
+      "pdf_page": 29,
+      "printed_page": "29/32",
+      "summary": "Sebelum pembongkaran, sistem harus dihentikan sesuai manual sistem serta bebas tekanan hidrolik dan energi. Tekanan gas masih dapat tersisa setelah pelepasan tekanan hidrolik. Pelepasan gas dan pembongkaran berisiko, sehingga hanya dilakukan teknisi berkualifikasi mengikuti dokumentasi resmi."
+    },
+    {
+      "section": "14.2",
+      "heading": "Ringkasan gejala gangguan umum akumulator",
+      "pdf_page": 32,
+      "printed_page": "32/32",
+      "summary": "Tabel gangguan manual mengelompokkan gejala seperti perubahan tekanan gas saat operasi, retak pada bejana, korosi internal, penipisan dinding, kebocoran oli pada sambungan luar, dan kegagalan perakitan. Untuk kerusakan struktural seperti retak, manual mengarahkan penghentian sistem dan penggantian unit; kasus lain dirujuk ke layanan resmi Bosch Rexroth."
+    }
+  ]
+}

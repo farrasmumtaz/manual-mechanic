@@ -1,0 +1,35 @@
+{
+  "schema_version": "1.0.0",
+  "engine": "typescript-original",
+  "group": "A",
+  "run_id": "2026-12-15T15-10-20-733Z-7fba5f5",
+  "mode": "baseline",
+  "timestamp": "2026-12-15T15:10:20.734Z",
+  "git": {
+    "sha": "7fba5f5",
+    "fullSha": "7fba5f5af2436eeeef1f767d5ffc88e9b3aed6a1",
+    "branch": "farras",
+    "dirty": true,
+    "workingTreeFiles": 5
+  },
+  "hardware": {
+    "cpu_model": "13th Gen Intel(R) Core(TM) i7-13650HX",
+    "logical_cpus": 20,
+    "total_ram_bytes": 25480257536,
+    "free_ram_at_start_bytes": 6888927232
+  },
+  "os": {
+    "platform": "win32",
+    "release": "10.0.26300",
+    "arch": "x64"
+  },
+  "node_version": "v24.12.0",
+  "build_mode": "production-compiled (backend/dist)",
+  "package_versions": {
+    "backend": "1.0.0",
+    "nestjs_common": "12.1.3",
+    "prisma_client": "7.10.1"
+  },
+  "query_fixture_hash_sha256": "1a8c5754e36e5218d238da6f38dccd14b4301013d96b4042e9f93ed1648b0b0e",
+  "query_count": 20
+}
