@@ -43,7 +43,9 @@ export const CONFIG = {
   DEMO_SCENARIO: ['1', 'true', 'yes'].includes(env('DEMO_SCENARIO', 'false').toLowerCase()),
   SCENARIO_CONTROLS_ENABLED: ['1', 'true', 'yes'].includes(env('SCENARIO_CONTROLS_ENABLED', process.env.NODE_ENV === 'production' ? 'false' : 'true').toLowerCase()),
   KNOWLEDGE_DIR: path.join(ROOT, 'knowledge'),
-  RAG_ENGINE: (env('RAG_ENGINE', 'typescript').toLowerCase() === 'rust' ? 'rust' : 'typescript') as 'typescript' | 'rust',
+  RAG_ENGINE: (['rust', 'typescript-optimized'].includes(env('RAG_ENGINE', 'typescript').toLowerCase())
+    ? env('RAG_ENGINE', 'typescript').toLowerCase()
+    : 'typescript') as 'typescript' | 'rust' | 'typescript-optimized',
   RAG_ENGINE_FALLBACK: ['1', 'true', 'yes'].includes(env('RAG_ENGINE_FALLBACK', 'false').toLowerCase()),
   ASSETS_DIR: env('ASSETS_DIR', path.join(ROOT, 'assets')),
   WINDOW: 30,

@@ -1,4 +1,4 @@
-export type RagEngineKind = 'typescript' | 'rust';
+export type RagEngineKind = 'typescript' | 'rust' | 'typescript-optimized';
 
 export interface EngineChunkInput {
   id: string;

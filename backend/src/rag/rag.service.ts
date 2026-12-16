@@ -5,6 +5,7 @@ import { CONFIG } from '../config';
 import { DbService } from '../db/db.service';
 import { RagEngineKind, RagEngineRuntimeInfo, RagSearchEngine } from './rag-engine.interface';
 import { RustRagEngine } from './rust-rag.engine';
+import { OptimizedIndexDiagnostics, TypeScriptOptimizedRagEngine } from './typescript-optimized-rag.engine';
 import { STOP, tokens, TypeScriptRagEngine } from './typescript-rag.engine';
 
 export { STOP, tokens };
@@ -95,6 +96,8 @@ export class RagService {
         this.logger.warn(`Gagal memuat Rust native RAG engine (${String(err)}), fallback ke TypeScript engine`);
         this.engine = new TypeScriptRagEngine();
       }
+    } else if (this.requestedEngine === 'typescript-optimized') {
+      this.engine = new TypeScriptOptimizedRagEngine();
     } else {
       this.engine = new TypeScriptRagEngine();
     }
@@ -112,16 +115,23 @@ export class RagService {
     }
     return {
       requestedEngine: this.requestedEngine,
-      activeEngine: 'typescript',
+      activeEngine: this.engine.kind,
       nativeInitMs: null,
       nativeBinaryPath: null,
       nativeBinarySizeBytes: null,
     };
   }
 
+  getOptimizedDiagnostics(): OptimizedIndexDiagnostics | null {
+    return this.engine instanceof TypeScriptOptimizedRagEngine ? this.engine.getDiagnostics() : null;
+  }
+
   /** Kompatibilitas untuk benchmark/parity script: expose chunk metadata + stats TS (bila TS aktif). */
   get chunks(): Array<Chunk & { tf: Map<string, number>; norm: number }> {
-    const tsEngine = this.engine instanceof TypeScriptRagEngine ? this.engine : null;
+    const tsEngine =
+      this.engine instanceof TypeScriptRagEngine || this.engine instanceof TypeScriptOptimizedRagEngine
+        ? this.engine
+        : null;
     return this.snapshot.chunks.map((c) => {
       const stats = tsEngine?.getChunkStats(c.id);
       return { ...c, tf: stats?.tf ?? new Map(), norm: stats?.norm ?? 1 };
@@ -130,7 +140,9 @@ export class RagService {
 
   /** Kompatibilitas untuk benchmark/parity script: hanya terisi bila TypeScript engine aktif. */
   get idf(): Map<string, number> {
-    return this.engine instanceof TypeScriptRagEngine ? this.engine.idf : new Map();
+    if (this.engine instanceof TypeScriptRagEngine) return this.engine.idf;
+    if (this.engine instanceof TypeScriptOptimizedRagEngine) return this.engine.getIdf();
+    return new Map();
   }
 
   private manualChunks(): Chunk[] {

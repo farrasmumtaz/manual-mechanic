@@ -1,0 +1,58 @@
+{
+  "actual": {
+    "label": "Actual (33 chunks)",
+    "chunk_count": 5,
+    "vocabulary_size": 283,
+    "total_posting_entries": 328,
+    "avg_posting_length": 1.16,
+    "max_posting_length": 5
+  },
+  "synthetic_100": {
+    "label": "Synthetic 100",
+    "chunk_count": 100,
+    "vocabulary_size": 1505,
+    "total_posting_entries": 11449,
+    "avg_posting_length": 7.61,
+    "max_posting_length": 100
+  },
+  "synthetic_1000": {
+    "label": "Synthetic 1,000",
+    "chunk_count": 1000,
+    "vocabulary_size": 5396,
+    "total_posting_entries": 114486,
+    "avg_posting_length": 21.22,
+    "max_posting_length": 1000
+  },
+  "synthetic_5000": {
+    "label": "Synthetic 5,000",
+    "chunk_count": 5000,
+    "vocabulary_size": 8339,
+    "total_posting_entries": 571398,
+    "avg_posting_length": 68.52,
+    "max_posting_length": 5000
+  },
+  "synthetic_10000": {
+    "label": "Synthetic 10,000",
+    "chunk_count": 10000,
+    "vocabulary_size": 9219,
+    "total_posting_entries": 1143176,
+    "avg_posting_length": 124,
+    "max_posting_length": 10000
+  },
+  "synthetic_50000": {
+    "label": "Synthetic 50,000",
+    "chunk_count": 50000,
+    "vocabulary_size": 9545,
+    "total_posting_entries": 5714974,
+    "avg_posting_length": 598.74,
+    "max_posting_length": 50000
+  },
+  "synthetic_100000": {
+    "label": "Synthetic 100,000",
+    "chunk_count": 100000,
+    "vocabulary_size": 9545,
+    "total_posting_entries": 11431219,
+    "avg_posting_length": 1197.61,
+    "max_posting_length": 100000
+  }
+}
