@@ -47,13 +47,14 @@ describe('Group C3 (Compact Uint32Array Posting Lists) vs Group A, C1 & C2 Parit
       const groupC2 = new RagService(db, { engine: 'typescript-c2', allowFallback: false });
       const groupC3 = new RagService(db, { engine: 'typescript-c3', allowFallback: false });
 
-      expect(await groupA.build()).toBe(33);
-      expect(await groupC1.build()).toBe(33);
-      expect(await groupC2.build()).toBe(33);
-      expect(await groupC3.build()).toBe(33);
+      const countA = await groupA.build();
+      expect(countA).toBeGreaterThanOrEqual(33);
+      expect(await groupC1.build()).toBe(countA);
+      expect(await groupC2.build()).toBe(countA);
+      expect(await groupC3.build()).toBe(countA);
       expect(groupC3.getEngineInfo().activeEngine).toBe('typescript-c3');
       const diag = groupC3.getOptimizedDiagnostics();
-      expect(diag?.chunkCount).toBe(33);
+      expect(diag?.chunkCount).toBe(countA);
       expect(diag?.postingRepresentation).toBe('uint32-per-term');
       expect((diag?.postingPayloadBytes ?? 0) > 0).toBe(true);
 

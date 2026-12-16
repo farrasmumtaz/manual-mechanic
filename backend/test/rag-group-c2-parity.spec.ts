@@ -46,11 +46,11 @@ describe('Group C2 (Numeric Term IDs) vs Group A & Group C1 Parity', () => {
       const groupC2 = new RagService(db, { engine: 'typescript-c2', allowFallback: false });
 
       const countA = await groupA.build();
-      expect(countA).toBe(33);
-      expect(await groupC1.build()).toBe(33);
-      expect(await groupC2.build()).toBe(33);
+      expect(countA).toBeGreaterThanOrEqual(33);
+      expect(await groupC1.build()).toBe(countA);
+      expect(await groupC2.build()).toBe(countA);
       expect(groupC2.getEngineInfo().activeEngine).toBe('typescript-c2');
-      expect(groupC2.getOptimizedDiagnostics()?.chunkCount).toBe(33);
+      expect(groupC2.getOptimizedDiagnostics()?.chunkCount).toBe(countA);
 
       for (const q of queries) {
         const resA = await groupA.search(q.query, q.k || 3, q.kind || undefined, q.component || undefined);

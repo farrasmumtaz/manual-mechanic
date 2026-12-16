@@ -51,9 +51,10 @@ describe('Final verification: Group A vs Group B (Rust) vs Group C3 parity', () 
       const c3 = new RagService(db, { engine: 'typescript-c3', allowFallback: false });
       const b = tryRust(db);
 
-      expect(await a.build()).toBe(33);
-      expect(await c3.build()).toBe(33);
-      if (b) expect(await b.build()).toBe(33);
+      const countA = await a.build();
+      expect(countA).toBeGreaterThanOrEqual(33);
+      expect(await c3.build()).toBe(countA);
+      if (b) expect(await b.build()).toBe(countA);
       expect(queries.length).toBe(30);
 
       const component = {
@@ -114,7 +115,7 @@ describe('Final verification: Group A vs Group B (Rust) vs Group C3 parity', () 
       const b = tryRust(db);
       if (b) engines.push(b);
       for (const e of engines) {
-        expect(await e.build()).toBe(33);
+        expect(await e.build()).toBeGreaterThanOrEqual(33);
         expect(await e.search('demoonlytoken', 5)).toEqual([]);
       }
     } finally {

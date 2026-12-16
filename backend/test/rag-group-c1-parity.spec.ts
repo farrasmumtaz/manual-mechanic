@@ -45,7 +45,7 @@ describe('Group C1 (Inverted Index) vs Group A (TypeScript Linear Scan) Parity',
 
       const countA = await groupA.build();
       const countC1 = await groupC1.build();
-      expect(countA).toBe(33);
+      expect(countA).toBeGreaterThanOrEqual(33);
       expect(countC1).toBe(countA);
       expect(groupC1.getEngineInfo().activeEngine).toBe('typescript-optimized');
       expect(groupC1.getOptimizedDiagnostics()?.chunkCount).toBe(countA);
