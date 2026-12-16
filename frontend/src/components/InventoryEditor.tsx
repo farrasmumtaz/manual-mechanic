@@ -32,30 +32,30 @@ export default function InventoryEditor({ parts, refresh }: { parts: InventoryIt
   };
   const current = parts.find((item) => item.part_id === selected);
   const choosePart = (id: string) => { setSelected(id); setReason(''); setDeltaText('1'); operation.current = undefined; };
-  return <details className="card card-b inventory-editor"><summary>Kelola inventaris</summary>
-    {(newPartDirty || stockDirty) && <div className="notice warn" role="status">Ada perubahan inventaris yang belum disimpan.</div>}
+  return <details className="card card-b inventory-editor"><summary>Ubah stok dan daftar barang</summary>
+    {(newPartDirty || stockDirty) && <div className="notice warn" role="status">Ada perubahan stok yang belum disimpan.</div>}
     {error && <div role="alert" className="notice bad">{error}</div>}{message && <div role="status" className="notice">{message}</div>}
     <div className="profile-grid">
-      <form onSubmit={(event) => { event.preventDefault(); void run(async () => { await api.createPart(part); setPart({ part_id: '', name: '', location: '', stock: 0, min_stock: 1 }); setMessage('Part berhasil ditambahkan.'); }); }}><h3>Tambah spare part</h3><fieldset className="form-stack" disabled={busy}>
-        {(['part_id', 'name', 'location'] as const).map((key) => <label className="field" key={key}>{key === 'part_id' ? 'ID part' : key === 'name' ? 'Nama part' : 'Lokasi'}<input className="input" required maxLength={key === 'part_id' ? 40 : key === 'name' ? 160 : 100} value={part[key]} onChange={(e) => setPart({ ...part, [key]: e.target.value })} /></label>)}
-        <label className="field">Nomor part (jika diketahui)<input className="input" maxLength={160} value={part.part_number ?? ''} onChange={(e) => setPart({ ...part, part_number: e.target.value })} /></label>
+      <form onSubmit={(event) => { event.preventDefault(); void run(async () => { await api.createPart(part); setPart({ part_id: '', name: '', location: '', stock: 0, min_stock: 1 }); setMessage('Suku cadang ditambahkan.'); }); }}><h3>Tambah suku cadang</h3><fieldset className="form-stack" disabled={busy}>
+        {(['part_id', 'name', 'location'] as const).map((key) => <label className="field" key={key}>{key === 'part_id' ? 'Kode suku cadang' : key === 'name' ? 'Nama suku cadang' : 'Lokasi'}<input className="input" required maxLength={key === 'part_id' ? 40 : key === 'name' ? 160 : 100} value={part[key]} onChange={(e) => setPart({ ...part, [key]: e.target.value })} /></label>)}
+        <label className="field">Nomor dari pabrik (boleh dikosongkan)<input className="input" maxLength={160} value={part.part_number ?? ''} onChange={(e) => setPart({ ...part, part_number: e.target.value })} /></label>
         {(['stock', 'min_stock'] as const).map((key) => <label className="field" key={key}>{key === 'stock' ? 'Stok awal' : 'Stok minimum'}<GroupedNumberInput className="input" required min={0} max={1000000} step={1} value={part[key]} onValueChange={(raw) => setPart({ ...part, [key]: Number(raw) })} /></label>)}
-        <button className="btn primary">Tambah part</button>
+        <button className="btn primary">Tambah suku cadang</button>
       </fieldset></form>
       <form onSubmit={(event) => { event.preventDefault(); if (!current || !validDelta) return; void run(async () => {
         const payload = JSON.stringify({ selected, delta, reason: reason.trim() });
         if (operation.current?.payload !== payload) operation.current = { payload, id: crypto.randomUUID(), expectedStock: current.stock };
         await api.adjustStock(selected, { operationId: operation.current.id, delta, reason: reason.trim(), expectedStock: operation.current.expectedStock });
         operation.current = undefined; setReason(''); setDeltaText('1'); setMessage('Perubahan stok tersimpan.'); await history.refresh();
-      }); }}><h3>Stok masuk / koreksi</h3><fieldset className="form-stack" disabled={busy}>
-        <label className="field">Spare part<select className="sel" required value={selected} onChange={(e) => { const next = e.target.value; if (stockDirty) setPendingPart(next); else choosePart(next); }}><option value="">Pilih part</option>{parts.map((item) => <option value={item.part_id} key={item.part_id}>{item.name} — stok {groupNumber(item.stock)}</option>)}</select></label>
+      }); }}><h3>Catat stok masuk atau keluar</h3><fieldset className="form-stack" disabled={busy}>
+        <label className="field">Suku cadang<select className="sel" required value={selected} onChange={(e) => { const next = e.target.value; if (stockDirty) setPendingPart(next); else choosePart(next); }}><option value="">Pilih suku cadang</option>{parts.map((item) => <option value={item.part_id} key={item.part_id}>{item.name}, stok {groupNumber(item.stock)}</option>)}</select></label>
         <label className="field">Perubahan jumlah (+ masuk, − keluar)<GroupedNumberInput className="input" required min={-1000000} max={1000000} step={1} value={deltaText} onValueChange={(raw) => setDeltaText(raw)} /></label>
         <label className="field">Alasan perubahan<textarea className="textarea" required minLength={5} maxLength={500} value={reason} onChange={(e) => setReason(e.target.value)} /></label>
         <p className="sub">Stok setelah perubahan: {current && validDelta ? groupNumber(current.stock + delta) : '—'}</p>
         <button className="btn primary" disabled={!current || !validDelta || current.stock + delta < 0}>Simpan perubahan stok</button>
       </fieldset></form>
     </div>
-    {selected && <section><h3>Riwayat perubahan stok</h3><RequestState {...history} retry={history.refresh} /><ul>{history.data?.map((item) => <li key={item.id}>{new Date(item.createdAt).toLocaleString('id-ID')} · {item.actor}: {item.delta > 0 ? '+' : ''}{groupNumber(item.delta)} → {groupNumber(item.balance)}. {item.reason}</li>)}</ul>{history.data?.length === 0 && <p className="sub">Belum ada perubahan stok tercatat.</p>}</section>}
-    {pendingPart !== null && <ConfirmDialog title="Ganti spare part?" description="Perubahan stok yang belum disimpan akan dibuang." confirmLabel="Buang dan ganti" onCancel={() => setPendingPart(null)} onConfirm={() => { choosePart(pendingPart); setPendingPart(null); }} />}
+    {selected && <section><h3>Riwayat perubahan stok</h3><RequestState {...history} retry={history.refresh} /><ul>{history.data?.map((item) => <li key={item.id}>{new Date(item.createdAt).toLocaleString('id-ID')}, {item.actor}: {item.delta > 0 ? '+' : ''}{groupNumber(item.delta)}, stok menjadi {groupNumber(item.balance)}. {item.reason}</li>)}</ul>{history.data?.length === 0 && <p className="sub">Belum ada perubahan stok tercatat.</p>}</section>}
+    {pendingPart !== null && <ConfirmDialog title="Ganti suku cadang?" description="Perubahan stok yang belum disimpan akan dibuang." confirmLabel="Buang dan ganti" onCancel={() => setPendingPart(null)} onConfirm={() => { choosePart(pendingPart); setPendingPart(null); }} />}
   </details>;
 }

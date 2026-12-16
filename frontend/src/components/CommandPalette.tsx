@@ -3,7 +3,7 @@ import { useQuery } from '@tanstack/react-query';
 import { api } from '../api';
 import { queryClient } from '../queryClient';
 import type { Overview } from '../types';
-import { CASE } from './ui';
+import { CASE, STATE_LABEL } from './ui';
 
 export interface PaletteCommand { id: string; group: string; label: string; hint?: string; keywords?: string; run: () => void }
 
@@ -37,11 +37,11 @@ export default function CommandPalette({ open, onClose, ov, commands, onOpenUnit
     const all: PaletteCommand[] = [
       ...commands,
       ...(ov?.pumps ?? []).map((p) => ({
-        id: `unit:${p.id}`, group: 'Mesin', label: `${p.id} · ${p.name}`, hint: p.status.state, keywords: `${p.location} ${p.model}`,
+        id: `unit:${p.id}`, group: 'Mesin', label: `${p.id}, ${p.name}`, hint: STATE_LABEL[p.status.state] ?? p.status.state, keywords: `${p.location} ${p.model}`,
         run: () => onOpenUnit(p.id),
       })),
       ...(cases.data ?? []).slice(0, 40).map((c) => ({
-        id: `case:${c.id}`, group: 'Masalah', label: `${c.id}${c.pump_id ? ` · ${c.pump_id}` : ''}`, hint: CASE[c.status]?.[1] ?? c.status, keywords: c.summary ?? '',
+        id: `case:${c.id}`, group: 'Masalah', label: `${c.id}${c.pump_id ? `, ${c.pump_id}` : ''}`, hint: CASE[c.status]?.[1] ?? c.status, keywords: c.summary ?? '',
         run: () => onOpenCase(c.id),
       })),
     ];

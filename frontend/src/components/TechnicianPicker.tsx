@@ -13,7 +13,7 @@ export default function TechnicianPicker({ people, value, onChange, disabled, au
       <span><b>{name}</b><small>{text}</small></span>
     </label>
   );
-  const person = (t: Candidate) => card(t.id, t.name ?? t.id, [t.skill === 'listrik' ? 'Ahli listrik' : t.skill === 'mekanik' ? 'Ahli mekanik' : t.skill ?? 'Keahlian belum diisi', t.level === 'senior' ? 'senior' : t.level === 'junior' ? 'junior' : '', t.current ? 'ditugaskan sekarang' : t.eligible ? 'tersedia' : t.reason ?? 'tidak tersedia'].filter(Boolean).join(' · '), !t.eligible && !t.current);
+  const person = (t: Candidate) => card(t.id, t.name ?? t.id, [t.skill === 'listrik' ? 'Ahli listrik' : t.skill === 'mekanik' ? 'Ahli mekanik' : t.skill ?? 'Keahlian belum diisi', t.level === 'senior' ? 'senior' : t.level === 'junior' ? 'junior' : '', t.current ? 'ditugaskan sekarang' : t.eligible ? 'tersedia' : t.reason ?? 'tidak tersedia'].filter(Boolean).join(', '), !t.eligible && !t.current);
   const open = sorted.filter(t => t.eligible || t.current), blocked = sorted.filter(t => !t.eligible && !t.current);
   return <fieldset className="choices" aria-label="Pilih teknisi">
     {card('', autoLabel, autoText)}

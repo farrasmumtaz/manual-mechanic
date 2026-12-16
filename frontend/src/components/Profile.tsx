@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState, type FormEvent } from 'react';
 import { api } from '../api';
+import { roleName } from '../plain';
 import { errorMessage, RequestState, usePolling } from '../usePolling';
 import PasswordInput from './PasswordInput';
 import { useUnsavedChanges } from '../useUnsavedChanges';
@@ -71,7 +72,7 @@ export default function Profile({ logout, loggingOut }: { logout: (serverAlready
             <label className="field">Nama<input className="input" autoComplete="name" required maxLength={100} value={name} onChange={(e) => setName(e.target.value)} /></label>
             <label className="field">Email<input className="input" type="email" autoComplete="email" required maxLength={254} value={email} onChange={(e) => setEmail(e.target.value)} /></label>
             <label className="field">Nama pengguna<input className="input" autoComplete="username" required minLength={3} maxLength={100} pattern="[a-zA-Z0-9_.\-]+" value={username} onChange={(e) => setUsername(e.target.value)} /></label>
-            <label className="field">Peran<input className="input" value={profile.data.role} readOnly /></label>
+            <label className="field">Peran<input className="input" value={roleName[profile.data.role] ?? profile.data.role} readOnly /></label>
             <button className="btn primary" disabled={!name.trim() || !email.trim() || !username.trim()}>Simpan profil</button>
             <button className="btn" type="button" disabled={!dirty} onClick={() => { if (savedProfile) { setName(savedProfile.name); setEmail(savedProfile.email); setUsername(savedProfile.username); } setCurrentPassword(''); setNewPassword(''); setConfirmation(''); setDeletePassword(''); setDeleteConfirmation(''); setError(''); setMessage(''); }}>Batalkan perubahan</button>
           </fieldset>
@@ -87,7 +88,7 @@ export default function Profile({ logout, loggingOut }: { logout: (serverAlready
         </fieldset></form>
       </section>
       <section className="card card-b"><h2>Keluar</h2><p className="sub">Keluar dari akun di perangkat ini.</p>
-        <button type="button" className="btn danger" disabled={disabled} aria-busy={loggingOut} onClick={() => void logout()}>{loggingOut ? 'Sedang keluar…' : 'Keluar'}</button>
+        <button type="button" className="btn" disabled={disabled} aria-busy={loggingOut} onClick={() => void logout()}>{loggingOut ? 'Sedang keluar…' : 'Keluar'}</button>
       </section>
       <section className="card card-b danger-zone"><h2>Hapus akun</h2><p className="sub">Akun Anda dihapus selamanya. Riwayat operasional tetap disimpan. Supervisor terakhir tidak dapat dihapus.</p>
         {!deleting ? <button className="btn danger" type="button" disabled={disabled} onClick={() => setDeleting(true)}>Hapus akun</button> :

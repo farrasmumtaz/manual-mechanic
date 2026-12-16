@@ -124,7 +124,8 @@
 
 /* Shell */
 .palette-trigger .label-long { white-space: nowrap; }
-.demo-bar-in { justify-content: space-between; gap: 8px 20px; }
+.demo-bar-in { justify-content: space-between; gap: 8px 12px; }
+.demo-bar-in .demo-text { flex: 1; } .demo-bar-in .btn { gap: 0.3em; }
 .demo-sandbox-bar .sel { min-height: 36px; width: auto; } .demo-sandbox-bar option { background: var(--surface); color: var(--text); }
 .phone-nav { display: none; }
 
@@ -135,6 +136,31 @@
 .machine-list .machine-pick { display: grid; gap: 4px; padding: 0; border: 0; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; }
 .machine-list .machine-pick b { font-size: 0.95rem; line-height: 1.3; } .machine-list .machine-pick > span:last-child { color: var(--muted); font-size: 0.85rem; }
 .machine-list .selected { background: var(--accent-soft); } .machine-list .changed { box-shadow: inset 0 0 0 2px var(--warn-line); }
+
+/* Halaman mesin: apa masalahnya, lalu apa yang dilakukan */
+.machine-page .page-head { align-items: center; padding-top: 14px; }
+.machine-page h1 .plate { margin-right: 6px; vertical-align: 0.12em; }
+.machine-answer { margin-bottom: 18px; line-height: 1.55; }
+.machine-answer.is-active { border: 2px solid var(--accent-ink); }
+.machine-answer h2 { margin: 0 0 6px; font-size: clamp(1.2rem, 2.2vw, 1.45rem); font-weight: 800; text-wrap: balance; }
+.machine-answer p { margin: 0 0 10px; }
+.machine-answer .btn.big { width: auto; min-width: 260px; margin: 4px 0 10px; }
+.machine-answer > :last-child { margin-bottom: 0; }
+.machine-page .demo-panel { margin-top: 16px; }
+
+/* Panel mesin di ruang kendali */
+.facility-page .page-head { padding-top: 4px; }
+.sensor-group-bar { padding: 8px 12px 10px; }
+.side-note { margin: 0 0 10px; padding: 0 18px; }
+.facility-panel .component-list-fallback { width: 100%; }
+.component-detail h3 { font-size: 1rem; font-weight: 800; color: var(--text); }
+.component-detail p { margin: 0; } .component-detail .facility-panel-head { margin-bottom: 8px; } .component-detail .facility-panel-head .plate { margin-right: 4px; }
+.component-detail summary { min-height: 32px; align-content: center; cursor: pointer; font-weight: 700; }
+.component-detail .btn { justify-self: start; }
+.analysis-progress { grid-template-columns: auto 1fr auto; align-items: center; font-size: 0.86rem; }
+.agent-settings-panel .service-status { border-top: 1px solid var(--border); padding-top: 12px; }
+.agent-settings-panel .service-status > .card { padding: 0; border: 0; background: none; box-shadow: none; }
+.login-form hr { width: 100%; margin: 16px 0; border: 0; border-top: 1px solid var(--border); }
 
 /* Kelola tim */
 .team-grid { display: grid; grid-template-columns: minmax(0, 1fr) 380px; gap: 20px; align-items: start; }
@@ -158,11 +184,18 @@
   .input, .sel, .textarea { font-size: 16px; }
   .sheet-backdrop { place-items: end stretch; padding: 0; }
   .sheet { width: 100%; max-height: 88dvh; border-radius: 12px 12px 0 0; padding-bottom: calc(24px + env(safe-area-inset-bottom)); }
-  .task-top { padding: 18px; } .task-top .btn.big { width: 100%; }
+  .task-top { padding: 18px; } :is(.task-top, .machine-answer) .btn.big { width: 100%; }
   .problem-list > li { display: grid; gap: 14px; }
   .page-head { flex-wrap: wrap; }
-  .demo-bar-in > span { font-size: 0.8rem; }
+  /* One row: the long explanation stays available to screen readers. */
+  .demo-sandbox-bar .page { padding-top: 6px; padding-bottom: 6px; }
+  .demo-bar-in, .demo-bar-in > .row { flex-wrap: nowrap; }
+  .demo-bar-in > .row { flex: 1; min-width: 0; gap: 8px; }
+  .demo-bar-in label { flex: 1; min-width: 0; }
+  .demo-bar-in .sel { width: 100%; min-width: 0; }
+  .demo-bar-in .demo-text, .demo-bar-in .label-long { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
   .demo-sandbox-bar :is(.sel, .btn) { min-height: 44px; }
+  .chips { flex-wrap: nowrap; overflow-x: auto; } .chips .chip { flex: none; }
   .topbar .icon-btn, .topbar .theme-toggle, .topbar .notification-bell > summary { min-width: 40px; min-height: 44px; }
   .topbar-in { gap: 4px; }
 }

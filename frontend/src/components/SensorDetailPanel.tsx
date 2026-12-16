@@ -1,21 +1,21 @@
 import type { PumpStatus } from '../types';
-import type { PartTelemetryState, SensorTelemetryState } from '../scene/useHydraulicMlData';
+import { componentStatusFromMl, type PartTelemetryState, type SensorTelemetryState, type VisualStatusLevel } from '../scene/useHydraulicMlData';
+import { FAULT, num } from '../plain';
+import { StateBadge } from './ui';
 
-const TARGET_LABEL: Record<string, string> = {
-  pump: 'Pompa (kebocoran internal)',
-  valve: 'Katup proporsional',
-  cooler: 'Pendingin oli',
-  accumulator: 'Akumulator hidrolik',
-  anomaly: 'Detektor Anomali (Isolation Forest)',
-};
+const value = (v: number | null, unit: string) => v == null ? 'Belum ada data' : `${num(v, 1)} ${unit}`;
 
-export default function SensorDetailPanel({
-  sensor,
-  part,
-  pumpId,
-  pumpStatus,
-  onClose,
-}: {
+/** Compares the latest value with the healthy one; 8% is the same limit the sensor charts use. */
+function meaning(sensor: SensorTelemetryState): string {
+  if (sensor.suspect) return 'Nilainya tidak masuk akal. Periksa kabel dan sensornya dulu sebelum memakai angka ini.';
+  if (sensor.mean == null) return 'Belum ada data dari sensor ini.';
+  if (!sensor.nominalMean) return 'Belum ada nilai pembanding saat mesin sehat.';
+  const delta = ((sensor.mean - sensor.nominalMean) / Math.abs(sensor.nominalMean)) * 100;
+  return Math.abs(delta) < 8 ? 'Nilainya dekat dengan saat mesin sehat.' : `Nilainya ${num(Math.abs(delta), 0)}% lebih ${delta > 0 ? 'tinggi' : 'rendah'} daripada saat mesin sehat.`;
+}
+const stateOf = (level: VisualStatusLevel) => level === 'unavailable' || level === 'neutral' ? 'tidak ada data' : level;
+
+export default function SensorDetailPanel({ sensor, part, pumpId, pumpStatus, onClose }: {
   sensor?: SensorTelemetryState | null;
   part?: PartTelemetryState | null;
   pumpId: string;
@@ -23,119 +23,46 @@ export default function SensorDetailPanel({
   onClose: () => void;
 }) {
   if (sensor) {
-    const badgeClass =
-      sensor.status === 'kritis'
-        ? 'b-bad'
-        : sensor.status === 'waspada'
-          ? 'b-warn'
-          : sensor.status === 'unavailable'
-            ? 'b-info'
-            : 'b-ok';
-
+    const { config } = sensor;
     return (
-      <section className="component-detail card card-b" aria-label={`Detail sensor ${sensor.config.key}`}>
+      <section className="component-detail card card-b" aria-label={`Detail sensor ${config.key}`}>
         <div className="facility-panel-head">
-          <div>
-            <h3>Detail Sensor ML: {sensor.config.key}</h3>
-            <span className="sub">
-              Unit: <strong>{pumpId}</strong> · Mesh 3D: <code>{sensor.config.id}</code>
-            </span>
-          </div>
+          <div><h3>{config.label}</h3><span className="sub"><span className="plate">{pumpId}</span> {config.mountPoint}</span></div>
           <button type="button" className="btn sm" onClick={onClose}>Tutup sensor</button>
         </div>
-
-        <div className="row wrap" style={{ marginTop: 8 }}>
-          <strong>{sensor.config.label}</strong>
-          <span className={`badge ${badgeClass}`}>{sensor.statusLabel}</span>
-          {sensor.config.virtual ? (
-            <span className="badge b-info">Sensor Virtual / Terhitung</span>
-          ) : (
-            <span className="badge b-info">Sensor Fisik Sirkuit</span>
-          )}
-        </div>
-
-        <dl className="facility-facts" style={{ marginTop: 10 }}>
-          <div>
-            <dt>Nilai Terbaru ({sensor.config.features[0]})</dt>
-            <dd className="num">
-              {sensor.mean != null ? `${sensor.mean} ${sensor.config.unit}` : 'Tidak tersedia'}
-            </dd>
-          </div>
-          <div>
-            <dt>Simpangan Baku ({sensor.config.features[1]})</dt>
-            <dd className="num">
-              {sensor.std != null ? `${sensor.std} ${sensor.config.unit}` : 'Tidak tersedia'}
-            </dd>
-          </div>
-          <div>
-            <dt>Baseline Nominal Sehat</dt>
-            <dd className="num">
-              {sensor.nominalMean != null
-                ? `${sensor.nominalMean} ± ${sensor.nominalStd ?? 0} ${sensor.config.unit}`
-                : '—'}
-            </dd>
-          </div>
-          <div>
-            <dt>Satuan</dt>
-            <dd>{sensor.config.unit}</dd>
-          </div>
-          <div>
-            <dt>Titik Pemasangan</dt>
-            <dd>{sensor.config.mountPoint}</dd>
-          </div>
-          <div>
-            <dt>Waktu Data</dt>
-            <dd>{sensor.ts ? new Date(sensor.ts * 1000).toLocaleString('id-ID') : 'Belum ada data'}</dd>
-          </div>
+        <p><b>{meaning(sensor)}</b></p>
+        <dl className="facility-facts">
+          <div><dt>Sekarang</dt><dd className="num">{value(sensor.mean, config.unit)}</dd></div>
+          <div><dt>Saat mesin sehat</dt><dd className="num">{value(sensor.nominalMean, config.unit)}</dd></div>
+          <div><dt>Dibaca pada</dt><dd>{sensor.ts ? new Date(sensor.ts * 1000).toLocaleString('id-ID') : 'Belum ada data'}</dd></div>
         </dl>
-
         <div className="component-section">
-          <h4>Prediksi ML Terkait</h4>
+          <h4>Dipakai untuk menilai</h4>
           <ul className="compact-list">
-            {sensor.config.targets.map((target) => {
-              if (target === 'anomaly') {
-                return (
-                  <li key={target}>
-                    <strong>{TARGET_LABEL.anomaly}:</strong>{' '}
-                    {pumpStatus?.is_anomaly != null
-                      ? `${pumpStatus.is_anomaly ? 'Anomali terdeteksi' : 'Normal'} (skor ${pumpStatus.anomaly_score}, ambang ${pumpStatus.threshold})`
-                      : 'Belum dievaluasi'}
-                  </li>
-                );
-              }
-              const comp = pumpStatus?.components?.[target];
-              return (
-                <li key={target}>
-                  <strong>{TARGET_LABEL[target]}:</strong>{' '}
-                  {comp
-                    ? `level ${comp.level}, severity ${comp.severity}, keyakinan ${(comp.confidence * 100).toFixed(0)}%`
-                    : 'Belum tersedia'}
-                </li>
-              );
-            })}
+            {config.targets.map((target) => target !== 'anomaly' && <li key={target}><span className="row wrap">{FAULT[target].part.replace(/^./, (c) => c.toUpperCase())} <StateBadge state={stateOf(componentStatusFromMl(target, pumpStatus).level)} /></span></li>)}
           </ul>
         </div>
+        <details className="component-section">
+          <summary>Data teknis</summary>
+          <dl className="facility-facts">
+            <div><dt>Kode sensor</dt><dd><code>{config.key}</code>{config.virtual ? ', dihitung dari sensor lain' : ''}</dd></div>
+            <div><dt>Simpangan baku sekarang</dt><dd className="num">{value(sensor.std, config.unit)}</dd></div>
+            <div><dt>Simpangan baku saat sehat</dt><dd className="num">{value(sensor.nominalStd, config.unit)}</dd></div>
+            <div><dt>Skor pola tidak wajar</dt><dd className="num">{pumpStatus?.is_anomaly != null ? `${pumpStatus.anomaly_score} (batas ${pumpStatus.threshold})` : 'Belum dihitung'}</dd></div>
+          </dl>
+        </details>
       </section>
     );
   }
 
   if (part) {
     return (
-      <section className="component-detail card card-b" aria-label={`Detail komponen ${part.config.id}`}>
+      <section className="component-detail card card-b" aria-label={`Detail bagian ${part.config.label}`}>
         <div className="facility-panel-head">
-          <div>
-            <h3>Detail Sparepart / Bagian Mekanik</h3>
-            <span className="sub">Unit: <strong>{pumpId}</strong> · Mesh 3D: <code>{part.config.id}</code></span>
-          </div>
+          <div><h3>{part.config.label}</h3><span className="plate">{pumpId}</span></div>
           <button type="button" className="btn sm" onClick={onClose}>Tutup</button>
         </div>
-        <div className="row wrap" style={{ marginTop: 8 }}>
-          <strong>{part.config.label}</strong>
-          <span className="badge b-info">{part.statusLabel}</span>
-        </div>
-        <p className="sub" style={{ marginTop: 6 }}>
-          Bagian mekanik pendukung ini tidak memiliki target klasifikasi tersendiri pada model ML UCI sehingga ditampilkan netral.
-        </p>
+        <p className="sub">Sistem tidak menilai bagian ini, jadi warnanya abu-abu. Kondisinya perlu dilihat langsung di mesin.</p>
       </section>
     );
   }

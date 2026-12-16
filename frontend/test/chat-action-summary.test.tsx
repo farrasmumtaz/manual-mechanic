@@ -12,9 +12,9 @@ it('separates LLM claims from persisted orders and purchases and opens the evide
   fireEvent.change(screen.getByLabelText('Pesan untuk asisten'), { target: { value: 'Pump-01 oli panas' } });
   fireEvent.click(screen.getByRole('button', { name: 'Kirim' }));
   const summary = await screen.findByRole('region', { name: 'Hasil tersimpan C-1' });
-  expect(within(summary).getByText('Belum ditugaskan ke teknisi.')).toBeTruthy();
-  expect(within(summary).getByText(/Pengajuan PR-1: Seal × 2/)).toBeTruthy();
-  fireEvent.click(within(summary).getByRole('button', { name: 'Periksa jejak kasus' }));
+  expect(within(summary).getByText('Belum ada teknisi')).toBeTruthy();
+  expect(within(summary).getByText(/Pengajuan PR-1: 2 Seal/)).toBeTruthy();
+  fireEvent.click(within(summary).getByRole('button', { name: 'Buka masalah C-1' }));
   expect(open).toHaveBeenCalledWith('C-1');
 });
 it('keeps a successful chat reply when its result summary could not be loaded', async () => {

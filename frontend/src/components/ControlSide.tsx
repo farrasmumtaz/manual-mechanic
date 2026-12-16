@@ -4,12 +4,13 @@ import { api } from '../api';
 import { queryClient } from '../queryClient';
 import type { Overview, Pump } from '../types';
 import { errorMessage } from '../usePolling';
-import { FAULT, problemTitle } from '../plain';
+import { FAULT, problemTitle, rupiah } from '../plain';
 import { poName } from '../tasks';
 import { StateBadge } from './ui';
 import { COMPONENT_LINE, Route, caseJourney, poJourney } from './Route';
 
 const URGENCY: Record<string, number> = { kritis: 0, sensor: 1, ml_error: 1, waspada: 2, 'tidak ada data': 3, normal: 4 };
+const SHOWN_CASES = 8, SHOWN_POS = 4;
 const CLOSED = new Set(['selesai', 'tidak_ada_gangguan', 'ditolak']);
 
 function rank(pumps: Pump[]): Pump[] {
@@ -36,13 +37,14 @@ function useFlip(keys: string[]) {
   return (key: string) => (el: HTMLElement | null) => { if (el) nodes.current.set(key, el); else nodes.current.delete(key); };
 }
 
-export default function ControlSide({ ov, demo = false, selected, onSelect, onOpenUnit, onOpenCase, onOpenProcurement, flash, refresh }: {
+export default function ControlSide({ ov, demo = false, selected, onSelect, onOpenUnit, onOpenCase, onOpenCases, onOpenProcurement, flash, refresh }: {
   ov: Overview;
   demo?: boolean;
   selected: string | null;
   onSelect: (id: string) => void;
   onOpenUnit: (id: string) => void;
   onOpenCase: (id: string) => void;
+  onOpenCases?: () => void;
   onOpenProcurement: (id?: string) => void;
   flash: (m: string) => void;
   refresh: () => void;
@@ -68,8 +70,8 @@ export default function ControlSide({ ov, demo = false, selected, onSelect, onOp
 
   const cases = useQuery({ queryKey: ['cases', 'all'], queryFn: ({ signal }) => api.cases(signal), staleTime: 15000, refetchInterval: 30000 }, queryClient);
   const pos = useQuery({ queryKey: ['purchase-orders'], queryFn: ({ signal }) => api.purchaseOrders(signal), staleTime: 15000, refetchInterval: 30000 }, queryClient);
-  const openCases = (cases.data ?? []).filter((c) => !CLOSED.has(c.status)).slice(0, 8);
-  const livePos = (pos.data ?? []).filter((p) => !['CANCELLED', 'REJECTED'].includes(p.status) && !poJourney(p).complete).slice(0, 4);
+  const openCases = (cases.data ?? []).filter((c) => !CLOSED.has(c.status));
+  const livePos = (pos.data ?? []).filter((p) => !['CANCELLED', 'REJECTED'].includes(p.status) && !poJourney(p).complete);
 
   const count = (s: string) => ov.pumps.filter((p) => p.status.state === s).length;
   const triage = async () => {
@@ -84,14 +86,14 @@ export default function ControlSide({ ov, demo = false, selected, onSelect, onOp
       <section className="side-section" aria-labelledby="board-title">
         <div className="side-head">
           <div><h2 id="board-title">Daftar mesin</h2><span className="sub">Yang paling mendesak di atas</span></div>
-          <button type="button" className="btn sm primary" disabled={busy || demo} title={demo ? 'Pemeriksaan baru tidak tersedia di mode demo.' : undefined} onClick={triage}>{busy ? 'Memeriksa…' : 'Periksa mesin bermasalah'}</button>
+          <button type="button" className="btn sm primary" disabled={busy || demo} onClick={triage}>{busy ? 'Memeriksa…' : 'Periksa mesin bermasalah'}</button>
         </div>
-        {demo && <p className="sub" style={{ padding: '0 18px', margin: '0 0 10px' }}>Pemeriksaan baru tidak tersedia di mode demo.</p>}
+        {demo && <p className="sub side-note">Pemeriksaan baru tidak tersedia di mode demo.</p>}
         <div className="board-summary">
           <div className={count('kritis') ? 'is-bad' : ''}><b>{count('kritis')}</b><span>Kritis</span></div>
           <div className={count('waspada') ? 'is-warn' : ''}><b>{count('waspada')}</b><span>Waspada</span></div>
           <div><b>{count('normal')}</b><span>Normal</span></div>
-          <div><b>{ov.pumps.filter((p) => p.open_case).length}</b><span>Masalah</span></div>
+          <div><b>{cases.data ? openCases.length : '—'}</b><span>Masalah</span></div>
         </div>
         <ul className="machine-list">
           {ranked.map((p) => {
@@ -113,12 +115,12 @@ export default function ControlSide({ ov, demo = false, selected, onSelect, onOp
       </section>
 
       <section className="side-section" aria-labelledby="lines-title">
-        <div className="side-head"><div><h2 id="lines-title">Masalah yang berjalan</h2><span className="sub">Sudah sampai langkah mana</span></div></div>
+        <div className="side-head"><div><h2 id="lines-title">Masalah yang berjalan</h2><span className="sub">{openCases.length > SHOWN_CASES ? `${SHOWN_CASES} terbaru dari ${openCases.length}` : 'Sudah sampai langkah mana'}</span></div>{onOpenCases && openCases.length > SHOWN_CASES && <button type="button" className="btn sm" aria-label="Lihat semua masalah" onClick={onOpenCases}>Lihat semua</button>}</div>
         <div className="case-lines">
           {cases.isLoading && <p className="sub">Memuat masalah…</p>}
           {cases.error && <p className="sub" role="alert">Masalah belum dapat dimuat. <button type="button" className="link-button" onClick={() => void cases.refetch()}>Coba lagi</button></p>}
           {cases.data && openCases.length === 0 && <p className="sub">Tidak ada masalah yang berjalan.</p>}
-          {openCases.map((c) => {
+          {openCases.slice(0, SHOWN_CASES).map((c) => {
             const journey = caseJourney(c.status);
             return (
               <button type="button" key={c.id} className="case-line" onClick={() => onOpenCase(c.id)}>
@@ -135,12 +137,14 @@ export default function ControlSide({ ov, demo = false, selected, onSelect, onOp
       </section>
 
       <section className="side-section" aria-labelledby="po-title">
-        <div className="side-head"><div><h2 id="po-title">Pembelian yang berjalan</h2><span className="sub">Dari pengajuan sampai barang tiba</span></div><button type="button" className="btn sm" onClick={() => onOpenProcurement()}>Lihat semua</button></div>
+        <div className="side-head"><div><h2 id="po-title">Pembelian yang berjalan</h2><span className="sub">{livePos.length > SHOWN_POS ? `${SHOWN_POS} terbaru dari ${livePos.length}` : 'Dari pengajuan sampai barang tiba'}</span></div><button type="button" className="btn sm" aria-label="Lihat semua pembelian" onClick={() => onOpenProcurement()}>Lihat semua</button></div>
         <div className="case-lines">
+          {pos.isLoading && <p className="sub">Memuat pembelian…</p>}
+          {pos.error && <p className="sub" role="alert">Pembelian belum dapat dimuat. <button type="button" className="link-button" onClick={() => void pos.refetch()}>Coba lagi</button></p>}
           {pos.data && livePos.length === 0 && <p className="sub">Tidak ada pembelian yang sedang berjalan.</p>}
-          {livePos.map((po) => (
+          {livePos.slice(0, SHOWN_POS).map((po) => (
             <button type="button" key={po.id} className="case-line" onClick={() => onOpenProcurement(po.id)}>
-              <div className="case-line-head"><span className="plate">{po.po_number}</span><span className="grow">{poName(po)} untuk {po.pump_id}</span><span className="num">Rp{po.total_idr.toLocaleString('id-ID')}</span></div>
+              <div className="case-line-head"><span className="plate">{po.po_number}</span><span className="grow">{poName(po)} untuk {po.pump_id}</span><span className="num">{rupiah(po.total_idr)}</span></div>
               <Route journey={poJourney(po)} label={`Pembelian ${po.po_number}`} />
             </button>
           ))}

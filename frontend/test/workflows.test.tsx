@@ -85,9 +85,9 @@ describe('Web workflow regressions', () => {
     render(<WorkOrders flash={() => {}} onChanged={() => {}} onOpenCase={() => {}} />);
     fireEvent.click(await screen.findByText('Selesaikan'));
     expect((screen.getByText('Simpan dan tutup') as HTMLButtonElement).disabled).toBe(true);
-    fireEvent.change(screen.getByLabelText('Akar masalah'), { target: { value: 'Seal aus' } });
-    fireEvent.change(screen.getByLabelText('Tindakan'), { target: { value: 'Ganti seal' } });
-    const form = screen.getByLabelText('Akar masalah').closest('form');
+    fireEvent.change(screen.getByLabelText('Apa penyebabnya?'), { target: { value: 'Seal aus' } });
+    fireEvent.change(screen.getByLabelText('Apa yang dilakukan?'), { target: { value: 'Ganti seal' } });
+    const form = screen.getByLabelText('Apa penyebabnya?').closest('form');
     if (!form) throw new Error('Completion form not found');
     fireEvent.submit(form); fireEvent.submit(form);
     expect(complete).toHaveBeenCalledTimes(1);

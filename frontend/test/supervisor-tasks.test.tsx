@@ -5,7 +5,7 @@ import TechnicianTasks from '../src/components/TechnicianTasks';
 import { useTasks, type UiRole } from '../src/tasks';
 import { api } from '../src/api';
 import { queryClient } from '../src/queryClient';
-import type { Case, PurchaseOrder, WorkOrder } from '../src/types';
+import type { Case, Pump, PurchaseOrder, WorkOrder } from '../src/types';
 
 const current: Case = { id: 'C-1', pump_id: 'Pump-01', status: 'menunggu_persetujuan', fault: 'pump', confidence: .9, risk: 'tinggi', summary: 'Tinjau bukti pompa', created_at: 1, mode: 'policy' };
 const order: WorkOrder = { id: 'WO-1', pump_id: 'Pump-02', case_id: 'C-9', title: 'Periksa pompa', description: '', priority: 'tinggi', status: 'terbuka', technician: null, scheduled_at: null, part: '', created_at: 1 };
@@ -81,4 +81,17 @@ it('walks a technician through the steps and closes the job with a report', asyn
   expect(complete).toHaveBeenCalledWith('WO-1', 'Saringan kotor', 'Dibersihkan', expect.objectContaining({ part_installed: false }));
   expect(onWork).toHaveBeenCalledWith(null);
   expect(localStorage.getItem('mm_steps:WO-1')).toBeNull();
+});
+it('puts a critical machine nobody handles in front of the supervisor, but only when it needs someone', async () => {
+  pages([current], []);
+  const machine = (id: string, extra: object = {}) => ({ id, name: id, location: 'A', model: 'HPU', criticality: 'tinggi', status: { state: 'kritis', label: 'cooler', confidence: .9 }, open_work_orders: 0, open_case: null, ...extra }) as Pump;
+  const pumps = [machine('Pump-01', { open_case: 'C-1' }), machine('Pump-02'), machine('Pump-03', { open_work_orders: 1 }), machine('Pump-04', { status: { state: 'kritis', stale: true } })];
+  const boss = renderHook(() => useTasks('supervisor', false, 'saya', pumps));
+  await waitFor(() => expect(boss.result.current.ready).toBe(true));
+  expect(boss.result.current.items[0].target).toEqual({ to: 'machine', id: 'Pump-02' });
+  expect(boss.result.current.items.filter(t => t.target.to === 'machine')).toHaveLength(1);
+  boss.unmount(); queryClient.clear();
+  const tech = renderHook(() => useTasks('teknisi', false, 'saya', pumps));
+  await waitFor(() => expect(tech.result.current.ready).toBe(true));
+  expect(tech.result.current.items.some(t => t.target.to === 'machine')).toBe(false);
 });

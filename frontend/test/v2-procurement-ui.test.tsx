@@ -13,11 +13,11 @@ it('submits public configuration evidence with a new simulator component and omi
   render(<AssetIdentityForm pumpId="Pump-03" simulator onSaved={onSaved} />);
   fireEvent.change(screen.getByLabelText('Data yang dikelola'), { target: { value: 'new' } });
   for (const [label, value] of Object.entries({
-    'Nama komponen': 'Pompa pendingin', 'Kode posisi': 'cooling-1', Jenis: 'pump', Peran: 'cooling_pump',
+    'Nama bagian': 'Pompa pendingin', 'Kode posisi': 'cooling-1', Jenis: 'pump', Peran: 'cooling_pump',
     'Jenis bukti': 'public_product', Dokumen: 'Catatan produk', Revisi: 'A',
-    URL: 'https://example.com/manual', 'Halaman atau bagian': '2', 'Catatan peninjauan': 'Konteks publik',
+    'Alamat web (URL)': 'https://example.com/manual', 'Halaman atau bagian': '2', 'Catatan peninjauan': 'Konteks publik',
   })) fireEvent.change(screen.getByLabelText(label, { exact: true }), { target: { value } });
-  fireEvent.click(screen.getByRole('button', { name: 'Simpan identitas' }));
+  fireEvent.click(screen.getByRole('button', { name: 'Simpan data' }));
   await waitFor(() => expect(onSaved).toHaveBeenCalledWith('cooling-fixture'));
   expect(saved).toHaveBeenCalledWith(null, {
     pump_id: 'Pump-03', name: 'Pompa pendingin', position_code: 'cooling-1', component_key: 'pump',
@@ -118,6 +118,11 @@ describe('v2 Procurement Workbench UI (AC-5, AC-6, AC-7, AC-8)', () => {
         <Procurement ov={ov} role="teknisi" actor="teknisi-a" onOrder={vi.fn()} onHome={vi.fn()} initialPumpId="Pump-03" initialComponentId="Pump-03:pump" flash={flash} />
       </QueryClientProvider>,
     );
+
+    // The answer is never pre-selected: nothing can be saved until the technician picks one
+    const save = await screen.findByRole('button', { name: 'Simpan hasil pemeriksaan' }) as HTMLButtonElement;
+    expect(save.disabled).toBe(true);
+    fireEvent.click(await screen.findByRole('radio', { name: /Perlu ganti suku cadang/ }));
 
     // AC-5: Unverified part option is disabled
     const unverifiedOpt = await screen.findByRole('option', { name: /FLT-HYD-10M/i }) as HTMLOptionElement;

@@ -108,7 +108,7 @@ export function CaseDetail({ id, role, labels, flash, onChanged, overview, updat
     await refresh();
   });
 
-  const orderLine = (o: WorkOrder) => <li key={o.id}><b>{o.technician ?? 'Belum ada teknisi'}</b><span><span className="plate">{o.id}</span> {jobTitle(o)} · {WO_LABEL[o.status] ?? o.status}{o.scheduled_at ? ` · ${when(o.scheduled_at)}` : ''}</span></li>;
+  const orderLine = (o: WorkOrder) => <li key={o.id}><b>{o.technician ?? 'Belum ada teknisi'}</b><span><span className="plate">{o.id}</span> {jobTitle(o)}. {WO_LABEL[o.status] ?? o.status}{o.scheduled_at ? `, ${when(o.scheduled_at)}` : ''}</span></li>;
   const summary = c.summary && c.summary !== problemText(c) && <div className="markdown sub"><Markdown skipHtml components={{ a: ({ children, href }) => <a href={href} target="_blank" rel="noopener noreferrer">{children}</a> }}>{c.summary}</Markdown></div>;
   const data = <details className="card card-b case-data"><summary>Lihat data sensor dan manual</summary>
     {c.fault && summary && <section><h3>Ringkasan dari sistem</h3>{summary}</section>}
@@ -117,7 +117,7 @@ export function CaseDetail({ id, role, labels, flash, onChanged, overview, updat
     {plan && <section><h3>Dasar dari manual</h3><p>{plan.citation}</p>{plan.advice && <p>{plan.advice}</p>}</section>}
     {c.pump_id && <section><h3>Riwayat {c.pump_id}</h3>{context.error ? <p role="alert">Riwayat tidak dapat dimuat. <button className="btn sm" onClick={() => void context.refresh()}>Coba lagi</button></p> : !context.data ? <p>Memuat riwayat…</p> : <>
       {context.data.orders.length ? <ul className="plain-list">{context.data.orders.map(orderLine)}</ul> : <p>Tidak ada pekerjaan yang sedang berjalan.</p>}
-      {context.data.related.length > 0 && <ul className="plain-list">{context.data.related.map((r) => <li key={r.id}>{onSelectCase ? <button className="link-button" onClick={() => onSelectCase(r.id)}>{r.id}</button> : <b>{r.id}</b>}<span>{problemTitle({ ...r, pump_id: c.pump_id }, labels)} · {CASE[r.status]?.[1] ?? r.status} · {caseAge(r.created_at)}</span></li>)}</ul>}
+      {context.data.related.length > 0 && <ul className="plain-list">{context.data.related.map((r) => <li key={r.id}>{onSelectCase ? <button className="link-button" onClick={() => onSelectCase(r.id)}>{r.id}</button> : <b>{r.id}</b>}<span>{problemTitle({ ...r, pump_id: c.pump_id }, labels)}. {CASE[r.status]?.[1] ?? r.status}, {caseAge(r.created_at)}</span></li>)}</ul>}
       {context.data.recent_closed.length > 0 && <details><summary>Pekerjaan yang sudah ditutup ({context.data.recent_closed.length})</summary><ul className="plain-list">{context.data.recent_closed.map(orderLine)}</ul></details>}</>}</section>}
     <section><h3>Catatan langkah sistem ({c.trace?.length ?? 0})</h3>{!c.trace?.length && <p className="sub">Belum ada langkah yang tercatat.</p>}
       <ol className="timeline">{(c.trace ?? []).map((t) => <li key={t.n}><span className={`dot ${t.kind}`}>{String(t.n).padStart(2, '0')}</span><div><div className="step-t"><span className="tag">{KIND[t.kind] ?? t.kind}</span>{t.title}</div>{t.detail && <div className="step-d">{t.detail}</div>}</div></li>)}</ol></section>
@@ -198,7 +198,7 @@ export default function Cases({ selected, onSelect, onClear, ...rest }: CaseProp
   const boss = role !== 'teknisi';
 
   return <div className="page cases-page">
-    <div className="page-head"><div><h1>Masalah mesin</h1><p>{counts?.keputusan ? `${counts.keputusan} masalah perlu keputusan ${boss ? 'Anda' : 'supervisor'}.` : 'Tidak ada masalah yang menunggu keputusan.'}</p></div></div>
+    <div className="page-head"><div><h1>Masalah mesin</h1><p>{!counts ? (result.error ? 'Daftar masalah belum dapat dimuat.' : 'Memuat masalah…') : counts.keputusan ? `${counts.keputusan} masalah perlu keputusan ${boss ? 'Anda' : 'supervisor'}.` : 'Tidak ada masalah yang menunggu keputusan.'}</p></div></div>
     <div className="tabs" role="group" aria-label="Saring masalah"><button aria-pressed={!status} onClick={() => updateFilters({ status: '', page: 1 })}>Semua</button>{QUICK_FILTERS.map(([key, title]) => <button key={key} aria-pressed={status === `group:${key}`} onClick={() => updateFilters({ status: status === `group:${key}` ? '' : `group:${key}`, page: 1 })}>{title}{counts ? ` (${counts[key] ?? 0})` : ''}</button>)}</div>
     <div className="filters"><SearchField label="Cari masalah" value={query} onChange={(value) => updateFilters({ q: value, page: 1 }, true)} placeholder="Mesin atau nomor masalah" pending={query !== search} /><label>Status<select className="sel" value={status} onChange={(e) => updateFilters({ status: e.target.value, page: 1 })}><option value="">Semua status</option>{QUICK_FILTERS.map(([key, title]) => <option key={key} value={`group:${key}`}>{title}</option>)}{Object.entries(CASE).filter(([key, [, label]]) => key === status || !QUICK_FILTERS.some(([, title]) => title === label)).map(([key, [, label]]) => <option key={key} value={key}>{label}</option>)}</select></label></div>
     <RequestState {...result} retry={result.refresh} showUpdated={false} />

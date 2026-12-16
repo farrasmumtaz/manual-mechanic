@@ -25,7 +25,7 @@ export function TopTask({ task, disabled, onOpen }: { task: Task; disabled?: boo
 /** Start page for supervisor, owner and procurement: one thing to do now, then the rest. */
 export default function MyTasks({ role, tasks, ov, flash, onChanged, onOpen, onNavigate }: {
   role: UiRole; tasks: ReturnType<typeof useTasks>; ov: Overview | null; flash: (text: string) => void; onChanged: () => void;
-  onOpen: (target: TaskTarget) => void; onNavigate: (tab: 'ringkasan' | 'kasus' | 'pengadaan') => void;
+  onOpen: (target: TaskTarget) => void; onNavigate: (tab: 'ringkasan' | 'kasus' | 'wo' | 'pengadaan') => void;
 }) {
   const [assignment, setAssignment] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
@@ -37,6 +37,8 @@ export default function MyTasks({ role, tasks, ov, flash, onChanged, onOpen, onN
   const buying = role === 'procurement';
   const count = (state: string) => ov?.pumps.filter(p => p.status.state === state).length ?? 0;
   const noun = buying ? 'pesanan' : 'hal';
+  const critical = buying ? 0 : count('kritis');
+  const unknown = !buying && !ov;
 
   return <div className="page tasks-page">
     <div className="page-head"><div><h1 ref={title} tabIndex={-1} className="task-heading">Tugas saya</h1>
@@ -45,9 +47,12 @@ export default function MyTasks({ role, tasks, ov, flash, onChanged, onOpen, onN
     <div className="tasks-grid">
       <div className="tasks-main">
         {assignment && <div className="card card-b"><WorkOrderAssignment key={assignment} orderId={assignment} onBusy={setBusy} onCancel={() => setAssignment(null)} onDone={result => { const id = assignment; setAssignment(null); flash(`${id} ditugaskan kepada ${result.technician}.`); onChanged(); }} /></div>}
-        {first ? !assignment && <TopTask task={first} disabled={busy} onOpen={open} /> : !tasks.ready ? <LoadingSkeleton /> : !tasks.failed.length && <section className="card empty-state"><h2>Semua beres</h2><p>{buying ? 'Pesanan baru akan muncul di sini setelah disetujui.' : 'Masalah baru akan muncul di sini begitu sistem menemukannya.'}</p></section>}
+        {first ? !assignment && <TopTask task={first} disabled={busy} onOpen={open} /> : !tasks.ready ? <LoadingSkeleton /> : !tasks.failed.length && <section className="card empty-state">
+          <h2>{critical ? `${critical} mesin masih kritis` : 'Tidak ada tugas untuk Anda'}</h2>
+          <p>{buying ? 'Pesanan baru akan muncul di sini setelah disetujui.' : critical ? 'Belum ada keputusan yang menunggu Anda, tetapi mesinnya belum pulih. Pantau dari ruang kendali.' : unknown ? 'Kondisi mesin belum berhasil dimuat, jadi belum tentu semuanya normal.' : 'Masalah baru akan muncul di sini begitu sistem menemukannya.'}</p></section>}
         {rest.length > 0 && <section aria-labelledby="next-title"><h2 id="next-title" className="section-title">Berikutnya</h2><ul className="card task-rows">{rest.map(task => <TaskRow key={task.key} task={task} disabled={busy} onOpen={open} />)}</ul></section>}
-        {tasks.more > 0 && <p><button type="button" className="link-button" onClick={() => onNavigate('kasus')}>Lihat {tasks.more} lainnya di Masalah mesin</button></p>}
+        {tasks.moreCases > 0 && <p><button type="button" className="link-button" onClick={() => onNavigate('kasus')}>Lihat {tasks.moreCases} lainnya di Masalah mesin</button></p>}
+        {tasks.moreOrders > 0 && <p><button type="button" className="link-button" onClick={() => onNavigate('wo')}>Lihat {tasks.moreOrders} lainnya di Perintah kerja</button></p>}
       </div>
       <aside className="tasks-side" aria-label="Yang sedang berjalan">
         {!buying && ov && <section className="card card-b"><h2>Kondisi {ov.pumps.length} mesin</h2>

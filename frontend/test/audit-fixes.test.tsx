@@ -32,8 +32,8 @@ describe('Laporan work order', () => {
     fireEvent.click(screen.getByLabelText(/acuan Asisten/));
     fireEvent.click(screen.getAllByRole('button', { name: 'Selesaikan' })[1]);
     fireEvent.click(screen.getByRole('button', { name: 'Buang laporan' }));
-    fireEvent.change(screen.getByLabelText('Akar masalah'), { target: { value: 'Seal aus' } });
-    fireEvent.change(screen.getByLabelText('Tindakan'), { target: { value: 'Ganti' } });
+    fireEvent.change(screen.getByLabelText('Apa penyebabnya?'), { target: { value: 'Seal aus' } });
+    fireEvent.change(screen.getByLabelText('Apa yang dilakukan?'), { target: { value: 'Ganti' } });
     expect((screen.getByRole('button', { name: 'Simpan dan tutup' }) as HTMLButtonElement).disabled).toBe(true);
     fireEvent.click(screen.getByRole('radio', { name: /Ya, sudah dipasang/ }));
     fireEvent.click(screen.getByRole('button', { name: 'Simpan dan tutup' }));
@@ -65,7 +65,7 @@ describe('Pengadaan', () => {
   it('memblokir draf PO bila verifikasi terbaru membantah yang lama', async () => {
     show('teknisi', [{ id: 'TV-2', status: 'rejected_false_alarm', required_qty: 1 }, confirmed]);
     await screen.findByText(/TV-2/);
-    expect(screen.getByRole('button', { name: 'Simpan dan cek stok' })).toBeTruthy();
+    expect(screen.getByRole('button', { name: 'Simpan hasil pemeriksaan' })).toBeTruthy();
     expect(screen.queryByRole('button', { name: /Pakai stok gudang|Tetap ajukan pembelian|Ajukan pembelian/ })).toBeNull();
     expect(api.compareProcurement).not.toHaveBeenCalled();
   });
@@ -91,7 +91,7 @@ it('menampilkan data kedaluwarsa, bukan sekadar tanpa data', async () => {
   vi.spyOn(api, 'cases').mockResolvedValue([]);
   vi.spyOn(api, 'workOrders').mockResolvedValue([]);
   const ov = overview({ state: 'tidak ada data', stale: true, stale_reason: 'data sensor kedaluwarsa (terakhir 3 hari lalu)' });
-  render(<QueryClientProvider client={queryClient}><Dashboard ov={ov} selected={null} onSelect={vi.fn()} onBack={vi.fn()} onOpenCase={vi.fn()} refresh={vi.fn()} flash={vi.fn()} canManage={false} /></QueryClientProvider>);
+  render(<QueryClientProvider client={queryClient}><Dashboard ov={ov} selected={ov.pumps[0].id} onSelect={vi.fn()} onBack={vi.fn()} onOpenCase={vi.fn()} refresh={vi.fn()} flash={vi.fn()} canManage={false} /></QueryClientProvider>);
   expect((await screen.findAllByText('Data kedaluwarsa')).length).toBeGreaterThan(0);
   expect(screen.getByText(/terakhir 3 hari lalu/)).toBeTruthy();
 });

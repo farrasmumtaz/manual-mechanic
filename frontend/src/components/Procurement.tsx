@@ -53,7 +53,7 @@ function NewPurchase({ ov, role, target, flash, onBack, onHome, onCreated }: { o
   const { busy, error, run } = useAction();
   const [pumpId, setPumpId] = useState(target.pumpId);
   const [wanted, setWanted] = useState(target.componentId);
-  const [verdict, setVerdict] = useState<Verdict>('confirmed_part');
+  const [verdict, setVerdict] = useState<Verdict | ''>('');
   const [severity, setSeverity] = useState<'' | 'waspada' | 'kritis'>('');
   const [findings, setFindings] = useState('');
   const [doubt, setDoubt] = useState('');
@@ -106,10 +106,11 @@ function NewPurchase({ ov, role, target, flash, onBack, onHome, onCreated }: { o
   const jobs = (orders.data ?? []).filter((w) => w.pump_id === pumpId && !['selesai', 'dibatalkan'].includes(w.status));
   const partName = part?.part_name ?? part?.part_number ?? 'suku cadang';
   const component = comps.data?.find((c) => c.id === componentId);
-  const reset = () => { setPartChoice(''); setQtyChoice(null); setRecheck(false); setBuyAnyway(false); setOfferChoice(''); setReserved(false); };
+  const reset = () => { setVerdict(''); setPartChoice(''); setQtyChoice(null); setRecheck(false); setBuyAnyway(false); setOfferChoice(''); setReserved(false); };
   const journey: Journey = { stations: STEPS, index: step, state: 'now', note: `langkah ${step + 1} dari 5`, complete: false };
 
   const saveCheck = () => run(async () => {
+    if (!verdict) return;
     await api.createVerification({
       pump_id: pumpId, component_id: componentId, status: verdict, severity_override: severity || undefined, findings: findings.trim(),
       confirmed_spare_part_id: verdict === 'confirmed_part' ? partId : undefined, required_qty: qty, uncertainty_reason: verdict !== 'confirmed_part' ? doubt.trim() || undefined : undefined,
@@ -141,13 +142,13 @@ function NewPurchase({ ov, role, target, flash, onBack, onHome, onCreated }: { o
     <h2 ref={heading} tabIndex={-1}>Apa hasil pemeriksaan di mesin?</h2>
     {latest && <p className="sub">Pemeriksaan terakhir ({latest.id}): {LAST_CHECK[latest.status] ?? latest.status}.</p>}
     <fieldset className="choices" aria-label="Hasil pemeriksaan">{verdictCard('confirmed_part', 'Perlu ganti suku cadang', 'Lanjut ke cek stok gudang.')}{verdictCard('needs_investigation', 'Belum yakin', 'Pembelian ditahan sampai diperiksa lagi.')}{verdictCard('rejected_false_alarm', 'Ternyata tidak rusak', 'Tidak perlu membeli apa pun.')}</fieldset>
-    {verdict !== 'confirmed_part' ? <label className="field">Apa yang membuat Anda ragu? (boleh dikosongkan)<input className="input" value={doubt} disabled={busy} onChange={(e) => setDoubt(e.target.value)} /></label>
+    {!verdict ? null : verdict !== 'confirmed_part' ? <label className="field">Apa yang membuat Anda ragu? (boleh dikosongkan)<input className="input" value={doubt} disabled={busy} onChange={(e) => setDoubt(e.target.value)} /></label>
       : !usable.length ? <p className="notice warn">Belum ada suku cadang yang disetujui untuk {component?.name ?? 'bagian ini'}. {boss ? 'Daftarkan di bagian Data mesin dan komponen di bawah.' : 'Minta supervisor mendaftarkannya dulu.'}</p>
         : <><label className="field">Suku cadang yang cocok<select className="sel" value={partId} disabled={busy} onChange={(e) => setPartChoice(e.target.value)}>{parts.map((p) => <option key={p.id} value={p.spare_part_id} disabled={!p.eligible}>{p.part_name} ({p.part_number}){p.eligible ? '' : ', belum disetujui'}</option>)}</select></label>{quantity}</>}
     <label className="field">Apa yang Anda temukan?<textarea className="textarea" rows={3} value={findings} disabled={busy} placeholder="Contoh: seal aus dan oli merembes" onChange={(e) => setFindings(e.target.value)} /></label>
     <details><summary>Ubah tingkat bahaya (boleh dilewati)</summary><label className="field">Tingkat bahaya menurut Anda<select className="sel" value={severity} onChange={(e) => setSeverity(e.target.value as typeof severity)}><option value="">Ikuti penilaian sistem</option><option value="waspada">Waspada</option><option value="kritis">Kritis</option></select></label></details>
-    <button className="btn primary big" disabled={busy || findings.trim().length < 3 || (verdict === 'confirmed_part' && !partId)}>{busy ? 'Menyimpan…' : verdict === 'confirmed_part' ? 'Simpan dan cek stok' : 'Simpan hasil pemeriksaan'}</button>
-    {findings.trim().length < 3 && <p className="sub">Isi dulu apa yang Anda temukan.</p>}</form>;
+    <button className="btn primary big" disabled={busy || !verdict || findings.trim().length < 3 || (verdict === 'confirmed_part' && !partId)}>{busy ? 'Menyimpan…' : verdict === 'confirmed_part' ? 'Simpan dan cek stok' : 'Simpan hasil pemeriksaan'}</button>
+    {(!verdict || findings.trim().length < 3) && <p className="sub">{!verdict ? 'Pilih dulu hasil pemeriksaannya.' : 'Isi dulu apa yang Anda temukan.'}</p>}</form>;
   else if (step === 1) main = <section className="card card-b form-stack"><h2 ref={heading} tabIndex={-1}>{!stock.data ? 'Mengecek stok gudang' : reserved ? 'Barang sudah disisihkan' : 'Barangnya ada di gudang'}</h2>
     {stock.error ? failed('Stok tidak dapat dicek', stock.error, () => void stock.refetch()) : !stock.data ? <LoadingSkeleton />
       : reserved ? <><p>{qty} {partName.toLowerCase()} disisihkan untuk pekerjaan ini. Ambil di {stock.data.location}.</p><button type="button" className="btn primary big" onClick={onHome}>Kembali ke Tugas saya</button></>

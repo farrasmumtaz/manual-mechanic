@@ -28,11 +28,11 @@ export default function NotificationBell({ onOpenCase, demo = false }: { onOpenC
     <section className="notification-panel card card-b" aria-label="Pemberitahuan">
       <h3>Pemberitahuan</h3><RequestState {...inbox} retry={inbox.refresh} />
       {error && <div className="notice bad" role="alert">{error}</div>}
-      {!!inbox.data?.approvalCount && <div className="callout warn"><b>{inbox.data.approvalCount} masalah menunggu keputusan</b>{inbox.data.approvals.map((item) => <button type="button" className="link-button" key={item.id} onClick={() => { if (details.current) details.current.open = false; onOpenCase(item.id); }}><span className="plate">{item.id}</span> · {item.pump_id ?? 'Beberapa mesin'}</button>)}</div>}
+      {!!inbox.data?.approvalCount && <div className="callout warn"><b>{inbox.data.approvalCount} masalah menunggu keputusan</b>{inbox.data.approvals.map((item) => <button type="button" className="link-button" key={item.id} onClick={() => { if (details.current) details.current.open = false; onOpenCase(item.id); }}><span className="plate">{item.id}</span> {item.pump_id ?? 'Beberapa mesin'}</button>)}</div>}
       {demo && <p className="sub">Mode demo: pemberitahuan hanya bisa dilihat.</p>}
       {inbox.data && <>{!demo && <button type="button" className="btn sm" disabled={busy || !unread} onClick={async () => {
         setBusy(true); setError(''); try { await api.readInbox(inbox.data?.notifications[0]?.id ?? 0); await inbox.refresh(); } catch (failure: unknown) { setError(errorMessage(failure)); } finally { setBusy(false); }
-      }}>Tandai semua dibaca</button>}<ul className="notification-list">{inbox.data.notifications.map((item) => <li key={item.id} className={item.read ? '' : 'unread'}><b>{item.recipient}</b><p>{item.message}</p><span className="sub">{fmtTime(item.ts)} · {item.status}</span></li>)}</ul>{inbox.data.notifications.length === 0 && <p className="sub">Belum ada pemberitahuan.</p>}</>}
+      }}>Tandai semua dibaca</button>}<ul className="notification-list">{inbox.data.notifications.map((item) => <li key={item.id} className={item.read ? '' : 'unread'}><p>{item.message}</p><span className="sub">{fmtTime(item.ts)}, untuk {item.recipient}</span></li>)}</ul>{inbox.data.notifications.length === 0 && <p className="sub">Belum ada pemberitahuan.</p>}</>}
     </section>
   </details>;
 }

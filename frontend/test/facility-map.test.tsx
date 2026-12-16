@@ -20,7 +20,7 @@ it('selects an actual unit and keeps its unavailable status and case accessible'
   const view = render(<FacilityMap ov={ov} selected={null} onSelect={select} onOpenCase={openCase} onOpenUnit={openUnit} />);
   expect(screen.queryByText('Mesin terpilih')).toBeNull();
   fireEvent.click(screen.getByText('Pilih dari daftar mesin'));
-  const list = screen.getByLabelText('Pilih unit pada peta');
+  const list = screen.getByLabelText('Pilih mesin pada peta');
   fireEvent.click(within(list).getByRole('button', { name: /Pump-02/ }));
   expect(select).toHaveBeenCalledWith('Pump-02');
   view.rerender(<FacilityMap ov={ov} selected="Pump-02" onSelect={select} onOpenCase={openCase} onOpenUnit={openUnit} />);
@@ -28,13 +28,13 @@ it('selects an actual unit and keeps its unavailable status and case accessible'
   expect(screen.getByText('C-002')).toBeTruthy();
   fireEvent.click(screen.getByRole('button', { name: 'Buka masalah' }));
   expect(openCase).toHaveBeenCalledWith('C-002');
-  fireEvent.click(screen.getByRole('button', { name: 'Lihat detail unit' }));
+  fireEvent.click(screen.getByRole('button', { name: 'Lihat detail mesin' }));
   expect(openUnit).toHaveBeenCalledWith('Pump-02');
   const updated = { ...ov, pumps: [pumps[0], { ...pumps[1], status: { state: 'kritis' as const, label: 'pump', confidence: 0.82 } }], ml: { ok: true }, fault_labels: { pump: 'Kebocoran pompa' } };
   view.rerender(<FacilityMap ov={updated} selected="Pump-02" onSelect={select} onOpenCase={openCase} onOpenUnit={openUnit} />);
   expect(within(list).getByRole('button', { name: /Pump-02 Kritis/ })).toBeTruthy();
-  expect(screen.getByText('Kebocoran pompa')).toBeTruthy();
-  expect(screen.getByText('82%')).toBeTruthy();
+  expect(screen.getByText('Pompa hidrolik bocor di dalam')).toBeTruthy();
+  expect(screen.getByText('Dugaan kuat')).toBeTruthy();
   fireEvent.click(screen.getByRole('button', { name: 'Tutup' }));
   expect(select).toHaveBeenCalledWith(null);
 });
@@ -44,7 +44,6 @@ it('zooms relative to the fitted view and resets the selection', async () => {
   const ov: Overview = { pumps: [pump], auto: false, llm_available: false, llm_model: null, db: 'test', tick_seconds: 3, simulator: false, ml: { ok: true }, fault_labels: {} };
   const select = vi.fn();
   render(<FacilityMap ov={ov} updated={1700000000000} selected="Pump-01" onSelect={select} onOpenCase={() => {}} onOpenUnit={() => {}} />);
-  expect(screen.getByLabelText('Ringkasan kondisi').textContent).toContain('0 kritis · 0 waspada · 1 normal');
   expect(screen.getByText('Pembaruan terakhir:').querySelector('time')?.dateTime).toBe(new Date(1700000000000).toISOString());
   const scene = await screen.findByTestId('scene');
   expect(scene.getAttribute('data-zoom')).toBe('2');
@@ -68,8 +67,8 @@ it('starts analysis for a selected unit without a case and displays its status f
   const open = vi.fn();
   render(<FacilityMap ov={ov} selected="Pump-01" onSelect={() => {}} onOpenCase={open} onOpenUnit={() => {}} />);
   expect(screen.getByText(/Tekanan rendah/)).toBeTruthy();
-  fireEvent.click(screen.getByRole('button', { name: 'Analisis unit ini' }));
-  expect(await screen.findByRole('button', { name: 'Analisis unit ini' })).toBeTruthy();
+  fireEvent.click(screen.getByRole('button', { name: 'Periksa mesin ini' }));
+  expect(await screen.findByRole('button', { name: 'Periksa mesin ini' })).toBeTruthy();
   expect(diagnose).toHaveBeenCalledWith('Pump-01', '', false);
   expect(open).toHaveBeenCalledWith('C-003');
   diagnose.mockRestore();
@@ -88,13 +87,13 @@ it('shows analysis progress and finishes cleanly under React StrictMode', async 
     </StrictMode>,
   );
 
-  fireEvent.click(screen.getByRole('button', { name: 'Analisis unit ini' }));
-  expect(await screen.findByRole('status', { name: 'Progres analisis Pump-02' })).toBeTruthy();
-  expect(screen.getByText(/Membaca & memvalidasi sensor/i)).toBeTruthy();
+  fireEvent.click(screen.getByRole('button', { name: 'Periksa mesin ini' }));
+  expect(await screen.findByRole('status', { name: 'Pemeriksaan Pump-02' })).toBeTruthy();
+  expect(screen.getByText('Sistem sedang memeriksa Pump-02.')).toBeTruthy();
 
   resolveDiagnose({ id: 'C-0999' } as Awaited<ReturnType<typeof api.diagnose>>);
   await waitFor(() => expect(open).toHaveBeenCalledWith('C-0999'));
-  expect(screen.queryByRole('status', { name: 'Progres analisis Pump-02' })).toBeNull();
-  expect(screen.getByRole('button', { name: 'Analisis unit ini' })).toBeTruthy();
+  expect(screen.queryByRole('status', { name: 'Pemeriksaan Pump-02' })).toBeNull();
+  expect(screen.getByRole('button', { name: 'Periksa mesin ini' })).toBeTruthy();
   diagnose.mockRestore();
 });

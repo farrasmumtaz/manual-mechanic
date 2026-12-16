@@ -6,8 +6,10 @@ export interface Journey { stations: string[]; index: number; state: Exclude<Sta
 /** A route line: stations before `index` are passed, `index` is where the case stands now. */
 export function Route({ journey, color, label }: { journey: Journey; color?: string; label: string }) {
   const { stations, index, state, complete } = journey;
-  const progress = stations.length > 1 ? (complete ? 1 : index / (stations.length - 1)) : 1;
-  const style = { '--progress': progress, ...(color ? { '--route': color } : {}) } as CSSProperties;
+  // The first and last dots sit at the edges, the others in the middle of their column; the line must end at a dot.
+  const last = stations.length - 1;
+  const reach = complete || index >= last ? 'calc(100% - 16px)' : index <= 0 ? '0px' : `calc(${((index + 0.5) / stations.length) * 100}% - 8px)`;
+  const style = { '--reach': reach, ...(color ? { '--route': color } : {}) } as CSSProperties;
   return (
     <ol className="route" style={style} aria-label={`${label}: ${stations[index]} (${journey.note})`}>
       <li className="route-fill" aria-hidden="true" />

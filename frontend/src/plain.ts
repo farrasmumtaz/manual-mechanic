@@ -108,5 +108,8 @@ export function when(text: string | null | undefined, today = new Date()): strin
   return `${name}, ${m[4]}.${m[5]}`;
 }
 
+/** Indonesian number format: 48,5 and not 48.5. Large values need no decimals. */
+export const num = (value: number, digits = Math.abs(value) >= 100 ? 0 : Math.abs(value) >= 10 ? 1 : 2) =>
+  value.toLocaleString('id-ID', { minimumFractionDigits: 0, maximumFractionDigits: digits });
 export const rupiah = (n: number | null | undefined) => (n == null ? '—' : `Rp${Math.round(n).toLocaleString('id-ID')}`);
 export const roleName: Record<string, string> = { teknisi: 'Teknisi', supervisor: 'Supervisor', owner: 'Owner', procurement: 'Pengadaan' };

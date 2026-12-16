@@ -11,14 +11,12 @@ import SearchField from './SearchField';
 
 export default function Inventory({ role }: { role: Role }) {
   const result = usePolling(api.inventory, 60000, true, ['inventory']);
-  const technicians = usePolling(api.technicians, 300000, true, ['technicians'], 300000);
   const purchases = usePolling(api.purchases, 60000, true, ['purchases']);
   const [filters, updateFilters] = useUrlFilters({ q: '' });
   const query = filters.q;
   const setQuery = (value: string) => updateFilters({ q: value }, true);
   const search = useDebounced(query);
   const inv = result.data ?? [];
-  const tech = technicians.data ?? [];
   const pr = purchases.data ?? [];
   const matched = inv.filter((item) => [item.name, item.part_number, item.location].join(' ').toLowerCase().includes(search.toLowerCase()));
 
@@ -38,18 +36,11 @@ export default function Inventory({ role }: { role: Role }) {
           {!matched.length && <Empty>Tidak ada suku cadang yang cocok.</Empty>}
         </div>
         <div className="card">
-          <div className="card-h"><h3>Teknisi</h3></div>
-          <RequestState {...technicians} retry={technicians.refresh} showUpdated={false} />
-          <table><thead><tr><th>Nama</th><th>Keahlian</th><th>Tingkat</th><th>Status</th></tr></thead><tbody>
-            {tech.map((t) => <tr key={t.id}><td>{t.name}</td><td>{t.skill}</td><td>{t.level}</td><td>{t.available ? <Badge tone="ok">Tersedia</Badge> : <Badge tone="warn">Bertugas</Badge>}</td></tr>)}
-          </tbody></table>
-        </div>
-        <div className="card">
           <div className="card-h"><h3>Permintaan pembelian otomatis</h3></div>
           <RequestState {...purchases} retry={purchases.refresh} showUpdated={false} />
-          {pr.length === 0 ? purchases.data && <Empty>Belum ada. Sistem membuatnya bila stok kosong.</Empty> : (
+          {pr.length === 0 ? purchases.data && <Empty>Belum ada. Sistem membuatnya sendiri bila suku cadang yang dibutuhkan kosong.</Empty> : (
             <table><thead><tr><th>Nomor</th><th>Suku cadang</th><th>Jumlah</th><th>Status</th></tr></thead><tbody>
-              {pr.map((p) => <tr key={p.id}><td className="id"><span className="plate">{p.id}</span></td><td>{p.part_name}<div className="sub">{p.reason}</div></td><td className="num">{groupNumber(p.qty)}</td><td><Badge tone="warn">{p.status}</Badge></td></tr>)}
+              {pr.map((p) => <tr key={p.id}><td className="id"><span className="plate">{p.id}</span></td><td>{inv.find((i) => i.part_id === p.part_name)?.name ?? p.part_name}<div className="sub">{p.reason}</div></td><td className="num">{groupNumber(p.qty)}</td><td><Badge tone="warn">{p.status.charAt(0).toUpperCase() + p.status.slice(1)}</Badge></td></tr>)}
             </tbody></table>
           )}
         </div>

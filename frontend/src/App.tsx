@@ -103,6 +103,7 @@ function Workspace({
   const [procTarget, setProcTarget] = useState<{ pumpId: string; componentId: string } | null>(null);
   const tt = useRef<number>();
   const settings = useRef<HTMLDetailsElement>(null);
+  const [settingsOpen, setSettingsOpen] = useState(false);
 
   useEffect(() => { setRole(role); store.set('mm_role', role); }, [role]);
   useEffect(() => { if (user) setRoleState(user.role); }, [user?.role]);
@@ -130,12 +131,13 @@ function Workspace({
 
   const uiRole: UiRole = demoSession?.active_role ?? role;
   const me = demoSession ? `demo:${demoSession.id}:${demoSession.active_role}` : user?.username ?? `local-${role}`;
-  const tasks = useTasks(uiRole, !!demoSession, me);
+  const tasks = useTasks(uiRole, !!demoSession, me, ov?.pumps);
   const openTask = (target: TaskTarget) => {
     if (target.to === 'case') openCase(target.id);
     else if (target.to === 'po') navigate('pengadaan', target.id);
     else if (target.to === 'need') openProcurement(target.pumpId, target.componentId);
     else if (target.to === 'work') navigate('tugas', target.order.id);
+    else if (target.to === 'machine') navigate('ringkasan', target.id, true);
   };
 
   const handleDemoRoleSwitch = async (nextRole: 'teknisi' | 'supervisor' | 'procurement') => {
@@ -178,15 +180,16 @@ function Workspace({
   const facility = ov && isMap ? <FacilityMap ov={ov} updated={overview.updated} freshness={<RequestState {...overview} retry={refresh} />} demoRole={!user || !!demoSession} selected={selectedMachine ?? (tab === 'tampilan3d' ? pumpId : null)} onSelect={(id) => { if (tab === 'tampilan3d') navigate('ringkasan'); setSelectedMachine(id); }} onOpenCase={openCase} onOpenUnit={(id) => navigate('ringkasan', id, true)} onOpenProcurement={openProcurement} onOpenGuide={() => setGuideOpen(true)} onChanged={refresh} /> : null;
   const visibleTabs = TABS.filter(([k]) => uiRole === 'procurement' ? BUYER_TABS.includes(k) : k !== 'tim' || (canSupervise(role) && !demoSession));
   const pageTitle = tab === 'ringkasan' ? (pumpId ? `Mesin ${pumpId}` : 'Ruang kendali') : tab === 'tampilan3d' ? 'Peta 3D' : tab === 'profil' ? 'Profil' : TABS.find(([k]) => k === tab)?.[1] ?? '';
+  useEffect(() => { document.title = [pageTitle, 'ManualMechanic'].filter(Boolean).join(', '); }, [pageTitle]);
   const commands: PaletteCommand[] = [
-    ...visibleTabs.map(([k, l]) => ({ id: `go:${k}`, group: 'Halaman', label: l, keywords: { kasus: 'kasus', wo: 'work order wo', inventaris: 'inventaris gudang', pengadaan: 'pengadaan po supplier', ringkasan: 'dashboard peta 3d unit' }[k as string] ?? '', run: () => go(k) })),
+    ...visibleTabs.map(([k, l]) => ({ id: `go:${k}`, group: 'Halaman', label: l, keywords: { kasus: 'kasus', wo: 'work order wo', inventaris: 'inventaris gudang sparepart', pengadaan: 'pengadaan po supplier', ringkasan: 'dashboard peta 3d unit' }[k as string] ?? '', run: () => go(k) })),
     { id: 'act:guide', group: 'Perintah', label: 'Buka panduan', keywords: 'panduan help guide cara pakai error', run: () => setGuideOpen(true) },
     { id: 'act:theme', group: 'Perintah', label: theme === 'dark' ? 'Beralih ke mode terang' : 'Beralih ke mode gelap', keywords: 'tema gelap terang', run: toggleTheme },
     ...(ov?.llm_available ? [{ id: 'act:llm', group: 'Perintah', label: useLlm ? 'Matikan jawaban AI lengkap' : 'Nyalakan jawaban AI lengkap', keywords: 'gemini asisten', run: () => setUseLlm(!useLlm) }] : []),
     ...(user && !demoSession ? [{ id: 'go:profil', group: 'Halaman', label: 'Profil saya', run: () => go('profil') }] : []),
   ];
   const stop = (k: Tab, label: string, badge?: ReactNode) => (
-    <button key={k} type="button" className="rail-stop" aria-current={tab === k && !(k === 'ringkasan' && pumpId) ? 'page' : undefined} onClick={() => go(k)}>
+    <button key={k} type="button" className="rail-stop" aria-current={tab !== k ? undefined : k === 'ringkasan' && pumpId ? 'location' : 'page'} onClick={() => go(k)}>
       <span>{label}</span>{badge}
     </button>
   );
@@ -216,7 +219,7 @@ function Workspace({
           <button type="button" className="icon-btn rail-toggle" aria-label="Buka navigasi" aria-expanded={railOpen} onClick={() => setRailOpen(!railOpen)}>
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" /></svg>
           </button>
-          <div className="topbar-title">{pageTitle}{ov && tab === 'ringkasan' && !pumpId && <span> · {ov.pumps.length} mesin</span>}</div>
+          <div className="topbar-title">{pageTitle}</div>
           <button type="button" className="palette-trigger" onClick={() => setPaletteOpen(true)} aria-label="Cari (Ctrl+K)">
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7" /><path d="m20 20-3.5-3.5" /></svg>
             <span className="label-long">Cari mesin, masalah, atau suku cadang</span><span className="label-short">Cari</span>
@@ -226,13 +229,13 @@ function Workspace({
           <button type="button" className="btn sm topbar-guide-btn" onClick={() => setGuideOpen(true)} aria-label="Buka panduan penggunaan">
             <span>Panduan</span>
           </button>
-          <details className="controls agent-settings" ref={settings}><summary className="icon-btn" aria-label="Pengaturan sistem" title="Pengaturan sistem"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0" /><circle cx="16" cy="6" r="2" /><circle cx="10" cy="12" r="2" /><circle cx="18" cy="18" r="2" /></svg></summary><div className="agent-settings-panel card">
+          <details className="controls agent-settings" ref={settings} onToggle={(event) => setSettingsOpen(event.currentTarget.open)}><summary className="icon-btn" aria-label="Pengaturan sistem" title="Pengaturan sistem"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0" /><circle cx="16" cy="6" r="2" /><circle cx="10" cy="12" r="2" /><circle cx="18" cy="18" r="2" /></svg></summary><div className="agent-settings-panel card">
             {!user && !demoSession && <label className="ctl">Peran demo
               <select className="sel" value={role} onChange={(e) => setRoleState(e.target.value as Role)}>
                 <option value="teknisi">Teknisi</option><option value="supervisor">Supervisor</option>
               </select>
             </label>}
-            <label className="ctl" title={ov?.llm_available ? `Gemini: ${ov.llm_model}` : 'GEMINI_API_KEY belum diisi di backend'}>
+            <label className="ctl" title={ov?.llm_available ? `Memakai ${ov.llm_model}` : undefined}>
               Jawaban AI lengkap
               <button role="switch" aria-checked={useLlm && !!ov?.llm_available} className={`switch ${useLlm && ov?.llm_available ? 'on' : ''}`} disabled={!ov?.llm_available} onClick={() => setUseLlm(!useLlm)} aria-label="Jawaban AI lengkap" />
             </label>
@@ -242,6 +245,7 @@ function Workspace({
               {!canSupervise(role) && <span className="sub">Hanya owner atau supervisor</span>}
             </label>
             <p className="sub">Pemantauan otomatis memeriksa mesin terus-menerus dan membuat masalah baru bila ada yang tidak wajar. Masalah berisiko tinggi tetap menunggu persetujuan supervisor.</p>
+            {settingsOpen && canSupervise(role) && !demoSession && <ServiceStatus />}
           </div></details>
           <button
             type="button"
@@ -263,25 +267,24 @@ function Workspace({
       {demoSession && (
         <div className="demo-sandbox-bar" role="region" aria-label="Mode demo">
           <div className="page row wrap demo-bar-in">
-            <span><span className="demo-tag">DEMO</span> Data latihan, tidak memengaruhi mesin atau supplier sungguhan.</span>
+            <span className="demo-tag">DEMO</span><span className="demo-text grow">Data latihan, tidak memengaruhi mesin atau supplier sungguhan.</span>
             <div className="row wrap">
-              <label className="row">Coba sebagai
+              <label className="row"><span className="label-long">Coba sebagai</span>
                 <select className="sel" aria-label="Coba sebagai" disabled={demoBusy} value={demoSession.active_role} onChange={(e) => void handleDemoRoleSwitch(e.target.value as 'teknisi' | 'supervisor' | 'procurement')}>
                   <option value="teknisi">Teknisi</option>
                   <option value="supervisor">Supervisor</option>
                   <option value="procurement">Pengadaan</option>
                 </select>
               </label>
-              <button type="button" className="btn sm" disabled={demoBusy || demoSession.remaining_resets <= 0} onClick={() => void handleDemoReset()}>Ulangi demo ({demoSession.remaining_resets})</button>
-              <button type="button" className="btn sm" disabled={loggingOut} onClick={() => void logout()}>Keluar demo</button>
+              <button type="button" className="btn sm" disabled={demoBusy || demoSession.remaining_resets <= 0} onClick={() => void handleDemoReset()}><span>Ulangi</span><span className="label-long">demo ({demoSession.remaining_resets} kali lagi)</span></button>
+              <button type="button" className="btn sm" disabled={loggingOut} onClick={() => void logout()}><span>Keluar</span><span className="label-long">demo</span></button>
             </div>
           </div>
         </div>
       )}
 
       <main id="main-content">
-      {tab === 'ringkasan' && !pumpId && <div className="page service-container"><ServiceStatus /></div>}
-      {tab !== 'profil' && tab !== 'tugas' && (!ov || !!overview.error) && <div className="page connection"><RequestState {...overview} retry={refresh} />{!user && !demoSession && <span className="sub">Lingkungan demo · Pergantian peran bukan autentikasi pengguna.</span>}</div>}
+      {tab !== 'profil' && tab !== 'tugas' && (!ov || !!overview.error) && <div className="page connection"><RequestState {...overview} retry={refresh} />{!user && !demoSession && <span className="sub">Mode lokal tanpa akun.</span>}</div>}
       {user && !demoSession && tab === 'profil' && <Profile logout={logout} loggingOut={loggingOut} />}
       {(!user || demoSession) && tab === 'profil' && <div className="page"><p className="notice warn" role="status">Halaman profil hanya tersedia saat login akun aktif.</p></div>}
       {tab === 'tugas' && (uiRole === 'teknisi'
@@ -289,7 +292,7 @@ function Workspace({
         : <MyTasks role={uiRole} tasks={tasks} ov={ov} flash={flash} onChanged={refresh} onOpen={openTask} onNavigate={go} />)}
       {tab === 'tim' && !demoSession && <TeamManagement role={role} />}
       {ov && tab === 'ringkasan' && pumpId && <Dashboard ov={ov} canManage={canSupervise(role)} demo={!!demoSession} selected={pumpId} onSelect={(id) => navigate('ringkasan', id, true)} onOpenCase={openCase} onBack={() => { setSelectedMachine(null); navigate('ringkasan'); }} flash={flash} refresh={refresh} />}
-      {facility && (tab === 'ringkasan' ? <div className="control-room">{facility}<ControlSide ov={ov!} demo={!!demoSession} selected={selectedMachine} onSelect={setSelectedMachine} onOpenUnit={openUnit} onOpenCase={openCase} onOpenProcurement={(id) => id ? navigate('pengadaan', id) : go('pengadaan')} flash={flash} refresh={refresh} /></div> : facility)}
+      {facility && (tab === 'ringkasan' ? <div className="control-room">{facility}<ControlSide ov={ov!} demo={!!demoSession} selected={selectedMachine} onSelect={setSelectedMachine} onOpenUnit={openUnit} onOpenCase={openCase} onOpenCases={() => go('kasus')} onOpenProcurement={(id) => id ? navigate('pengadaan', id) : go('pengadaan')} flash={flash} refresh={refresh} /></div> : facility)}
       {ov && tab === 'kasus' && <Cases role={role} onHome={() => go('tugas')} onOpenProcurement={openProcurement} labels={ov.fault_labels} overview={ov} updated={overview.updated} onOpenUnit={(id) => navigate('ringkasan', id, true)} flash={flash} selected={caseId} onSelect={openCase} onClear={() => navigate('kasus')} onChanged={refresh} authenticated={!!user && !demoSession} />}
       {ov && tab === 'wo' && <WorkOrders role={role} flash={flash} onChanged={refresh} onOpenCase={openCase} />}
       {ov && tab === 'inventaris' && <Inventory role={role} />}

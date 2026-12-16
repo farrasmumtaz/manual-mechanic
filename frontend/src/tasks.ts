@@ -1,12 +1,12 @@
 import { useCallback } from 'react';
 import { api } from './api';
 import { usePolling } from './usePolling';
-import type { Case, PurchaseOrder, Role, WorkOrder } from './types';
+import type { Case, Pump, PurchaseOrder, Role, WorkOrder } from './types';
 import { FAULT, guessText, nextStep, problemText, problemTitle, rupiah, when } from './plain';
 
 export type UiRole = Role | 'procurement';
 type Tone = 'ok' | 'warn' | 'bad' | 'info' | 'acc';
-export type TaskTarget = { to: 'case'; id: string } | { to: 'assign'; id: string } | { to: 'po'; id: string } | { to: 'work'; order: WorkOrder } | { to: 'need'; pumpId: string; componentId: string };
+export type TaskTarget = { to: 'case'; id: string } | { to: 'assign'; id: string } | { to: 'po'; id: string } | { to: 'work'; order: WorkOrder } | { to: 'need'; pumpId: string; componentId: string } | { to: 'machine'; id: string };
 export interface Task {
   key: string; plates: string[]; badge: [Tone, string]; title: string; text: string;
   rows: [string, string][]; action: string; short: string; target: TaskTarget;
@@ -31,7 +31,7 @@ const caseTask = (c: Case, action: string, short: string): Task => {
 };
 
 /** Everything that waits for the signed-in role, most urgent first. `me` is the actor name the backend records. */
-export function useTasks(role: UiRole, demo: boolean, me: string) {
+export function useTasks(role: UiRole, demo: boolean, me: string, pumps: Pump[] = []) {
   const boss = role === 'owner' || role === 'supervisor';
   const tech = role === 'teknisi';
   const page = (status: string, size = 5) => (signal: AbortSignal) => api.casesPage(new URLSearchParams({ status, pageSize: String(size) }), signal);
@@ -63,6 +63,9 @@ export function useTasks(role: UiRole, demo: boolean, me: string) {
   const needs = tech ? (demoCases.data?.items ?? []).filter(c => c.mode === 'demo_sandbox' && c.pump_id && c.status !== 'sensor_bermasalah' && !livePump.has(`${c.pump_id}:${c.fault}`)) : [];
   const sensors = tech ? (demoCases.data?.items ?? []).filter(c => c.status === 'sensor_bermasalah') : [];
 
+  // The system opens no case while automatic monitoring is off, so a critical machine nobody handles is a task by itself.
+  const unhandled = boss && !demo ? pumps.filter(p => p.status.state === 'kritis' && !p.status.stale && !p.open_case && !p.open_work_orders) : [];
+
   const items: Task[] = [
     ...(mine.data?.items ?? []).map((w): Task => {
       const fault = jobFault(w);
@@ -72,6 +75,13 @@ export function useTasks(role: UiRole, demo: boolean, me: string) {
       };
     }),
     ...(questions.data?.items ?? []).map(c => caseTask(c, 'Jawab pertanyaan', 'Jawab')),
+    ...unhandled.map((p): Task => {
+      const fault = p.status.label ? FAULT[p.status.label] : undefined;
+      return {
+        key: `pump:${p.id}`, plates: [p.id], badge: ['bad', 'Mesin kritis'], title: fault?.problem ?? `Periksa ${p.name}`, text: fault?.symptom ?? 'Kondisi mesin ini kritis dan belum ada yang menanganinya.',
+        rows: [['Langkah berikutnya', 'Periksa mesin ini lewat sistem'], ['Yang bertindak', 'Anda'], ['Keyakinan sistem', guessText(p.status.confidence)]], action: `Buka ${p.id}`, short: 'Buka', target: { to: 'machine', id: p.id },
+      };
+    }),
     ...(decisions.data?.items ?? []).map(c => caseTask(c, 'Baca dan tugaskan teknisi', 'Baca')),
     ...(unassigned.data?.items ?? []).map((w): Task => ({
       key: `wo:${w.id}`, plates: [w.pump_id, w.id], badge: riskBadge(w.priority), title: jobTitle(w), text: 'Pekerjaan sudah dibuat, tetapi belum ada teknisi yang mengerjakannya.',
@@ -85,11 +95,12 @@ export function useTasks(role: UiRole, demo: boolean, me: string) {
     ...drafts.map(po => poTask(po, { badge: ['info', 'Belum dikirim'], title: `Lanjutkan pembelian ${part(po)}`, text: 'Pengajuan ini belum dikirim untuk disetujui.', action: 'Lanjutkan pengajuan', short: 'Lanjutkan' }, 'Ajukan untuk disetujui')),
     ...(escalated.data?.items ?? []).filter(c => !unassigned.data?.items.some(w => w.case_id === c.id)).map(c => caseTask(c, 'Lihat tindak lanjut', 'Lihat')),
   ];
-  const more = [decisions, unassigned, escalated, questions, mine].reduce((sum, q) => sum + Math.max(0, (q.data?.total ?? 0) - (q.data?.items.length ?? 0)), 0);
+  const beyond = (queues: { data: { total: number; items: unknown[] } | null }[]) => queues.reduce((sum, q) => sum + Math.max(0, (q.data?.total ?? 0) - (q.data?.items.length ?? 0)), 0);
+  const moreCases = beyond([decisions, escalated, questions]), moreOrders = beyond([unassigned, mine]);
   const waiting = pos.filter(po => (po.status === 'PENDING_APPROVAL' && !approvals.includes(po)) || (po.status === 'APPROVED' && !send.includes(po)) || (po.status === 'DISPATCHED' && !poReceived(po) && !receive.includes(po)));
   const active = [...(boss ? [decisions, unassigned, escalated, running] : []), ...(tech ? [questions, mine, finished] : []), ...(demo && role !== 'procurement' ? [demoCases] : []), orders];
   return {
-    items, total: items.length + more, more, waiting, running: running.data?.items ?? [], finished: finished.data?.items ?? [], mine: mine.data?.items ?? null,
+    items, total: items.length + moreCases + moreOrders, moreCases, moreOrders, waiting, running: running.data?.items ?? [], finished: finished.data?.items ?? [], mine: mine.data?.items ?? null,
     ready: active.every(q => q.data || q.error), failed: active.filter(q => q.error), refresh: () => { active.forEach(q => void q.refresh()); },
   };
 }

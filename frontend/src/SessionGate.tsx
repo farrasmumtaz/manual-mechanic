@@ -134,12 +134,13 @@ export default function SessionGate({
       <div className="field"><label htmlFor="login-password">Kata sandi</label><PasswordInput id="login-password" autoComplete="current-password" required maxLength={256} disabled={busy} value={password} onChange={(e) => setPassword(e.target.value)} /></div>
       {error && <div className="notice bad" role="alert">{error}</div>}
       <button className="btn primary" disabled={busy || loggingOut || !username.trim() || !password}>{loggingOut ? 'Menyiapkan sesi…' : busy ? 'Memeriksa…' : 'Masuk'}</button>
+      <p className="sub">Lupa kata sandi? Hubungi owner atau supervisor Anda. Kata sandi belum bisa diganti sendiri dari halaman ini.</p>
 
-      <hr style={{ margin: '16px 0' }} />
+      <hr />
       <div className="demo-entry-box">
         <strong>Belum punya akun? Coba dulu dengan data latihan</strong>
         <p className="sub">Anda bisa mencoba semua peran. Tidak ada mesin atau supplier sungguhan yang terpengaruh.</p>
-        <label className="field">Contoh kasus
+        <label className="field">Contoh keadaan
           <select className="sel" value={demoScenario} disabled={busy} onChange={(e) => setDemoScenario(e.target.value as DemoScenario)}>
             {DEMO_SCENARIOS.map((s) => <option key={s.id} value={s.id}>{s.label}</option>)}
           </select>

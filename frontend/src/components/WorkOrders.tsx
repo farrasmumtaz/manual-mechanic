@@ -101,7 +101,7 @@ export default function WorkOrders({ role = 'teknisi', mine = false, flash, onCh
                   <tr className="work-order-row">
                     <td className="id" data-label="Nomor"><span className="plate">{w.id}</span></td>
                     <td data-label="Mesin"><span className="plate">{w.pump_id}</span></td>
-                    <td className="work-order-title" data-label="Pekerjaan">{w.title}<div className="sub"><span className="mono">{fmtTime(w.created_at)}</span>{w.part ? ` · Suku cadang: ${w.part}` : ''}{w.case_id ? <> · <a href="#kasus" className="mono" onClick={(e) => { e.preventDefault(); onOpenCase(w.case_id!); }}>{w.case_id}</a></> : null}</div></td>
+                    <td className="work-order-title" data-label="Pekerjaan">{w.title}<div className="sub"><span className="mono">{fmtTime(w.created_at)}</span>{w.part ? `, suku cadang ${w.part}` : ''}{w.case_id ? <>, <a href={`/cases/${encodeURIComponent(w.case_id)}`} className="mono" onClick={(e) => { if (e.button !== 0 || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return; e.preventDefault(); onOpenCase(w.case_id!); }}>{w.case_id}</a></> : null}</div></td>
                     <td data-label="Prioritas"><PriorityBadge priority={w.priority} /></td>
                     <td data-label="Status"><WorkOrderBadge status={w.status} /></td>
                     <td data-label="Teknisi">{w.technician ?? (['selesai', 'dibatalkan'].includes(w.status) ? 'Tanpa penugasan' : 'Belum ditugaskan')}<div className="sub">{w.scheduled_at ? when(w.scheduled_at) : w.assignment_reason ?? ''}</div></td>
@@ -111,8 +111,8 @@ export default function WorkOrders({ role = 'teknisi', mine = false, flash, onCh
                   {open === w.id && !['selesai', 'dibatalkan'].includes(w.status) && (
                     <tr className="work-order-report"><td colSpan={7} className="work-order-report-cell">
                       <form className="row wrap" aria-busy={busy} onSubmit={(e) => { e.preventDefault(); void complete(w.id, !!w.part?.trim()); }}>
-                        <label className="field">Akar masalah<textarea className="textarea" rows={3} required maxLength={2000} disabled={busy} placeholder="Akar masalah yang ditemukan" value={cause} onChange={(e) => setCause(e.target.value)} /></label>
-                        <label className="field">Tindakan<textarea className="textarea" rows={3} required maxLength={2000} disabled={busy} placeholder="Tindakan yang dilakukan" value={action} onChange={(e) => setAction(e.target.value)} /></label>
+                        <label className="field">Apa penyebabnya?<textarea className="textarea" rows={3} required maxLength={2000} disabled={busy} value={cause} onChange={(e) => setCause(e.target.value)} /></label>
+                        <label className="field">Apa yang dilakukan?<textarea className="textarea" rows={3} required maxLength={2000} disabled={busy} value={action} onChange={(e) => setAction(e.target.value)} /></label>
                         <label className="field">Suku cadang yang dipakai (boleh dikosongkan)<input className="input" maxLength={200} disabled={busy} placeholder="Contoh: SP-002 (COIL-PR24-55)" value={partUsed} onChange={(e) => setPartUsed(e.target.value)} /></label>
                         <label className="field">Hasil cek setelah perbaikan (boleh dikosongkan)<input className="input" maxLength={1000} disabled={busy} placeholder="Contoh: tekanan stabil 185 bar, respons katup normal" value={postCheck} onChange={(e) => setPostCheck(e.target.value)} /></label>
                         <label className="row" style={{ gap: 6, width: '100%' }}>

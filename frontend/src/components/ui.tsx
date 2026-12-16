@@ -16,6 +16,7 @@ const STATE: Record<string, [Tone, string, string]> = {
   ml_error: ['bad', 'Belum bisa dinilai', '◆'],
   'tidak ada data': ['info', 'Tidak ada data', '◆'],
 };
+export const STATE_LABEL: Record<string, string> = Object.fromEntries(Object.entries(STATE).map(([key, [, label]]) => [key, label]));
 export const StateBadge = ({ state, stale }: { state: string; stale?: boolean }) => {
   if (stale) return <Badge tone="warn" symbol="◆">Data kedaluwarsa</Badge>;
   const [t, l, sym] = STATE[state] ?? ['info', state, '◆'];
