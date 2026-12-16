@@ -283,4 +283,65 @@ export class RagService {
     const rawHits = this.engine.search(query, eligibleIds, k);
     return { hits: this.formatHits(snap, eligibleSet, rawHits), internalUs: null };
   }
+
+  /** Benchmark-only breakdown of eligibility filtering, engine search, and citation construction. */
+  async searchBreakdownForBenchmark(query: string, k = 3, kind?: 'manual' | 'history', component?: ManualComponent) {
+    if (!this.snapshot.chunks.length) await this.build();
+    const snap = this.snapshot;
+
+    let manualMatchesMs = 0;
+    let metadataCheckMs = 0;
+    const tAlloc0 = performance.now();
+    const eligibleIds: string[] = [];
+    const eligibleSet = new Set<string>();
+    for (const c of snap.chunks) {
+      const tMeta0 = performance.now();
+      if (kind && c.kind !== kind) {
+        metadataCheckMs += performance.now() - tMeta0;
+        continue;
+      }
+      if (c.manual) {
+        const tMm0 = performance.now();
+        const ok = manualMatches(c.manual, component);
+        manualMatchesMs += performance.now() - tMm0;
+        if (!ok) {
+          metadataCheckMs += performance.now() - tMeta0;
+          continue;
+        }
+      }
+      if (c.kind === 'history' && component && c.component_id !== component.id) {
+        metadataCheckMs += performance.now() - tMeta0;
+        continue;
+      }
+      metadataCheckMs += performance.now() - tMeta0;
+      eligibleIds.push(c.id);
+      eligibleSet.add(c.id);
+    }
+    const eligibilityTotalMs = performance.now() - tAlloc0;
+    const eligibleAllocMs = Math.max(0, eligibilityTotalMs - metadataCheckMs);
+
+    const tEng0 = performance.now();
+    const rawHits = this.engine.search(query, eligibleIds, k);
+    const engineSearchMs = performance.now() - tEng0;
+
+    const tCit0 = performance.now();
+    const hits = this.formatHits(snap, eligibleSet, rawHits);
+    const citationMs = performance.now() - tCit0;
+
+    const engineBreakdown =
+      this.engine instanceof TypeScriptOptimizedRagEngine
+        ? this.engine.searchWithBreakdown(query, eligibleIds, k)
+        : null;
+
+    return {
+      hits,
+      eligibilityTotalMs,
+      manualMatchesMs,
+      metadataCheckMs: Math.max(0, metadataCheckMs - manualMatchesMs),
+      eligibleAllocMs,
+      engineSearchMs,
+      citationMs,
+      engineBreakdown,
+    };
+  }
 }

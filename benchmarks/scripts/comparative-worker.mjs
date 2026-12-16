@@ -261,15 +261,68 @@ async function measureNapiOverheadBreakdown(rag, queries) {
   };
 }
 
+async function measureStageBreakdown(rag, queries) {
+  const eligTotal = [];
+  const manualMm = [];
+  const metaCheck = [];
+  const eligAlloc = [];
+  const engSearch = [];
+  const citation = [];
+  const maskMs = [];
+  const qVecMs = [];
+  const termLookupMs = [];
+  const candGenMs = [];
+  const cosineMs = [];
+
+  for (const q of queries) {
+    const b = await rag.searchBreakdownForBenchmark(q.query, q.k || 3, q.kind || undefined, q.component || undefined);
+    eligTotal.push(b.eligibilityTotalMs);
+    manualMm.push(b.manualMatchesMs);
+    metaCheck.push(b.metadataCheckMs);
+    eligAlloc.push(b.eligibleAllocMs);
+    engSearch.push(b.engineSearchMs);
+    citation.push(b.citationMs);
+    if (b.engineBreakdown) {
+      maskMs.push(b.engineBreakdown.maskMs);
+      qVecMs.push(b.engineBreakdown.queryVectorMs);
+      termLookupMs.push(b.engineBreakdown.termLookupMs);
+      candGenMs.push(b.engineBreakdown.candidateGenMs);
+      cosineMs.push(b.engineBreakdown.cosineScoreMs);
+    }
+  }
+  const mean = (arr) =>
+    arr.length ? Math.round((arr.reduce((a, v) => a + v, 0) / arr.length) * 10000) / 10000 : null;
+
+  return {
+    eligibility_filtering_mean_ms: mean(eligTotal),
+    manual_matches_mean_ms: mean(manualMm),
+    metadata_check_mean_ms: mean(metaCheck),
+    eligible_alloc_mean_ms: mean(eligAlloc),
+    engine_search_mean_ms: mean(engSearch),
+    citation_construction_mean_ms: mean(citation),
+    engine_internal: maskMs.length
+      ? {
+          mask_mean_ms: mean(maskMs),
+          query_vector_mean_ms: mean(qVecMs),
+          term_lookup_mean_ms: mean(termLookupMs),
+          candidate_gen_mean_ms: mean(candGenMs),
+          cosine_score_mean_ms: mean(cosineMs),
+        }
+      : null,
+  };
+}
+
 async function main() {
   const opts = parseArgs(process.argv.slice(2));
-  const engine = opts.engine === 'rust' ? 'rust' : 'typescript';
+  const allowedEngines = ['typescript', 'rust', 'typescript-optimized', 'typescript-c2'];
+  const engine = allowedEngines.includes(opts.engine) ? opts.engine : 'typescript';
   const knowledgeDir = opts['knowledge-dir'];
   const historyPath = opts['history-path'];
   const queriesPath = opts['queries-path'];
   const warmupRuns = Number(opts.warmup || 2);
   const repetitions = Number(opts.reps || 5);
   const measureOverhead = opts['measure-overhead'] === '1';
+  const measureBreakdown = opts['measure-breakdown'] === '1';
   const outPath = opts.out;
 
   const historyRows = JSON.parse(fs.readFileSync(historyPath, 'utf8')).records ?? JSON.parse(fs.readFileSync(historyPath, 'utf8'));
@@ -351,6 +404,7 @@ async function main() {
     const samplesMs = [];
     const rawRows = [];
     const hitDigests = {};
+    const candidateCounts = [];
     let errors = 0;
 
     for (let rep = 1; rep <= repetitions; rep++) {
@@ -361,6 +415,8 @@ async function main() {
           const dt = performance.now() - t0;
           samplesMs.push(dt);
           rawRows.push({ rep, query_id: q.id, category: q.category, latency_ms: Math.round(dt * 10000) / 10000, hit_count: hits.length, top_score: hits[0]?.score ?? 0 });
+          const diag = typeof rag.getOptimizedDiagnostics === 'function' ? rag.getOptimizedDiagnostics() : null;
+          if (diag) candidateCounts.push(diag.lastCandidateCount);
           if (rep === 1) {
             hitDigests[q.id] = hits.map((h) => ({ locator: h.locator, score: h.score, kind: h.kind }));
           }
@@ -397,6 +453,16 @@ async function main() {
 
     const runtimeContention = await measureEventLoopContention(rag, queries, corpusStats.searchable_chunks);
     const napiOverhead = measureOverhead && engine === 'rust' ? await measureNapiOverheadBreakdown(rag, queries) : null;
+    const stageBreakdown = measureBreakdown ? await measureStageBreakdown(rag, queries) : null;
+    const diagEnd = typeof rag.getOptimizedDiagnostics === 'function' ? rag.getOptimizedDiagnostics() : null;
+    const meanCandidates = candidateCounts.length
+      ? Math.round((candidateCounts.reduce((a, b) => a + b, 0) / candidateCounts.length) * 100) / 100
+      : null;
+    const maxCandidates = candidateCounts.length ? Math.max(...candidateCounts) : null;
+    const candidateReductionPct =
+      meanCandidates !== null && corpusStats.searchable_chunks > 0
+        ? Math.round((1 - meanCandidates / corpusStats.searchable_chunks) * 10000) / 100
+        : null;
     const resUsage = process.resourceUsage();
     const osMem = sampleOsMemory();
 
@@ -434,6 +500,18 @@ async function main() {
         gc_total_duration_ms: Math.round(searchGcMs * 1000) / 1000,
       },
       napi_overhead: napiOverhead,
+      stage_breakdown: stageBreakdown,
+      inverted_index: diagEnd
+        ? {
+            vocabulary_size: diagEnd.vocabularySize,
+            total_posting_entries: diagEnd.totalPostingEntries,
+            avg_posting_length: diagEnd.avgPostingLength,
+            max_posting_length: diagEnd.maxPostingLength,
+            mean_candidates: meanCandidates,
+            max_candidates: maxCandidates,
+            candidate_reduction_pct: candidateReductionPct,
+          }
+        : null,
       hit_digests: hitDigests,
       raw_rows: rawRows,
     };

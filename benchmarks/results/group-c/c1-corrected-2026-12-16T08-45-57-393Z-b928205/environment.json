@@ -1,0 +1,17 @@
+{
+  "run_id": "c1-corrected-2026-12-16T08-45-57-393Z-b928205",
+  "generated_at": "2026-12-16T08:50:40.898Z",
+  "git": {
+    "sha": "b928205",
+    "fullSha": "b92820507de9d1ee77071bbbcba8ccec240eff05",
+    "branch": "farras",
+    "dirty": true
+  },
+  "node_version": "v24.12.0",
+  "platform": "win32 x64",
+  "cpu_model": "13th Gen Intel(R) Core(TM) i7-13650HX",
+  "logical_cpus": 20,
+  "total_ram_gb": 23.73,
+  "query_fixture_sha256": "553ed180a69ad31d252e78cc44f20743e5ca73d4b81b5287de52e92d41b1e8e3",
+  "reference_corpus": "group-a-vs-b-2026-12-15T18-31-18-541Z-11b62c4/corpus.json"
+}

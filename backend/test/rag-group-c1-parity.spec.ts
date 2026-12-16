@@ -37,7 +37,7 @@ describe('Group C1 (Inverted Index) vs Group A (TypeScript Linear Scan) Parity',
   it('matches Group A identically across all golden queries on actual corpus + controlled history', async () => {
     const { queries, historyRows } = loadFixtures();
     const prevDir = CONFIG.KNOWLEDGE_DIR;
-    CONFIG.KNOWLEDGE_DIR = path.join(ROOT_DIR, 'knowledge');
+    CONFIG.KNOWLEDGE_DIR = path.join(ROOT_DIR, 'backend', 'knowledge');
     try {
       const db = makeMockDb(historyRows);
       const groupA = new RagService(db, { engine: 'typescript', allowFallback: false });
@@ -45,6 +45,7 @@ describe('Group C1 (Inverted Index) vs Group A (TypeScript Linear Scan) Parity',
 
       const countA = await groupA.build();
       const countC1 = await groupC1.build();
+      expect(countA).toBe(33);
       expect(countC1).toBe(countA);
       expect(groupC1.getEngineInfo().activeEngine).toBe('typescript-optimized');
       expect(groupC1.getOptimizedDiagnostics()?.chunkCount).toBe(countA);

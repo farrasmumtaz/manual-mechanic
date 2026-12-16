@@ -1,0 +1,191 @@
+{
+  "actual": {
+    "chunks": 33,
+    "group_a": {
+      "eligibility_filtering_mean_ms": 0.0135,
+      "manual_matches_mean_ms": 0.0018,
+      "metadata_check_mean_ms": 0.0059,
+      "eligible_alloc_mean_ms": 0.0057,
+      "engine_search_mean_ms": 0.0107,
+      "citation_construction_mean_ms": 0.0017,
+      "engine_internal": null
+    },
+    "group_c1": {
+      "eligibility_filtering_mean_ms": 0.014,
+      "manual_matches_mean_ms": 0.0018,
+      "metadata_check_mean_ms": 0.0055,
+      "eligible_alloc_mean_ms": 0.0066,
+      "engine_search_mean_ms": 0.0126,
+      "citation_construction_mean_ms": 0.0023,
+      "engine_internal": {
+        "mask_mean_ms": 0.0017,
+        "query_vector_mean_ms": 0.0085,
+        "term_lookup_mean_ms": 0.0133,
+        "candidate_gen_mean_ms": 0.0019,
+        "cosine_score_mean_ms": 0.039
+      }
+    }
+  },
+  "synthetic_100": {
+    "chunks": 100,
+    "group_a": {
+      "eligibility_filtering_mean_ms": 0.0455,
+      "manual_matches_mean_ms": 0.0104,
+      "metadata_check_mean_ms": 0.018,
+      "eligible_alloc_mean_ms": 0.0171,
+      "engine_search_mean_ms": 0.0408,
+      "citation_construction_mean_ms": 0.002,
+      "engine_internal": null
+    },
+    "group_c1": {
+      "eligibility_filtering_mean_ms": 0.0481,
+      "manual_matches_mean_ms": 0.006,
+      "metadata_check_mean_ms": 0.0167,
+      "eligible_alloc_mean_ms": 0.0254,
+      "engine_search_mean_ms": 0.045,
+      "citation_construction_mean_ms": 0.0027,
+      "engine_internal": {
+        "mask_mean_ms": 0.0069,
+        "query_vector_mean_ms": 0.0104,
+        "term_lookup_mean_ms": 0.0612,
+        "candidate_gen_mean_ms": 0.0073,
+        "cosine_score_mean_ms": 0.1485
+      }
+    }
+  },
+  "synthetic_1000": {
+    "chunks": 1000,
+    "group_a": {
+      "eligibility_filtering_mean_ms": 0.2601,
+      "manual_matches_mean_ms": 0.0444,
+      "metadata_check_mean_ms": 0.1054,
+      "eligible_alloc_mean_ms": 0.1103,
+      "engine_search_mean_ms": 0.297,
+      "citation_construction_mean_ms": 0.0054,
+      "engine_internal": null
+    },
+    "group_c1": {
+      "eligibility_filtering_mean_ms": 0.2642,
+      "manual_matches_mean_ms": 0.0439,
+      "metadata_check_mean_ms": 0.1165,
+      "eligible_alloc_mean_ms": 0.1038,
+      "engine_search_mean_ms": 0.3032,
+      "citation_construction_mean_ms": 0.0069,
+      "engine_internal": {
+        "mask_mean_ms": 0.036,
+        "query_vector_mean_ms": 0.0107,
+        "term_lookup_mean_ms": 0.4024,
+        "candidate_gen_mean_ms": 0.0419,
+        "cosine_score_mean_ms": 0.7959
+      }
+    }
+  },
+  "synthetic_5000": {
+    "chunks": 5000,
+    "group_a": {
+      "eligibility_filtering_mean_ms": 1.0291,
+      "manual_matches_mean_ms": 0.1778,
+      "metadata_check_mean_ms": 0.4266,
+      "eligible_alloc_mean_ms": 0.4247,
+      "engine_search_mean_ms": 2.2694,
+      "citation_construction_mean_ms": 0.0113,
+      "engine_internal": null
+    },
+    "group_c1": {
+      "eligibility_filtering_mean_ms": 1.04,
+      "manual_matches_mean_ms": 0.1866,
+      "metadata_check_mean_ms": 0.429,
+      "eligible_alloc_mean_ms": 0.4244,
+      "engine_search_mean_ms": 1.8378,
+      "citation_construction_mean_ms": 0.0107,
+      "engine_internal": {
+        "mask_mean_ms": 0.1433,
+        "query_vector_mean_ms": 0.0124,
+        "term_lookup_mean_ms": 2.2746,
+        "candidate_gen_mean_ms": 0.0612,
+        "cosine_score_mean_ms": 3.594
+      }
+    }
+  },
+  "synthetic_10000": {
+    "chunks": 10000,
+    "group_a": {
+      "eligibility_filtering_mean_ms": 2.0801,
+      "manual_matches_mean_ms": 0.3533,
+      "metadata_check_mean_ms": 0.8514,
+      "eligible_alloc_mean_ms": 0.8753,
+      "engine_search_mean_ms": 4.3718,
+      "citation_construction_mean_ms": 0.013,
+      "engine_internal": null
+    },
+    "group_c1": {
+      "eligibility_filtering_mean_ms": 2.1436,
+      "manual_matches_mean_ms": 0.367,
+      "metadata_check_mean_ms": 0.8739,
+      "eligible_alloc_mean_ms": 0.9027,
+      "engine_search_mean_ms": 4.4232,
+      "citation_construction_mean_ms": 0.0151,
+      "engine_internal": {
+        "mask_mean_ms": 0.2509,
+        "query_vector_mean_ms": 0.0221,
+        "term_lookup_mean_ms": 5.4074,
+        "candidate_gen_mean_ms": 0.0934,
+        "cosine_score_mean_ms": 7.7742
+      }
+    }
+  },
+  "synthetic_50000": {
+    "chunks": 50000,
+    "group_a": {
+      "eligibility_filtering_mean_ms": 11.0168,
+      "manual_matches_mean_ms": 1.6128,
+      "metadata_check_mean_ms": 3.9481,
+      "eligible_alloc_mean_ms": 5.4558,
+      "engine_search_mean_ms": 25.4578,
+      "citation_construction_mean_ms": 0.0164,
+      "engine_internal": null
+    },
+    "group_c1": {
+      "eligibility_filtering_mean_ms": 11.3396,
+      "manual_matches_mean_ms": 1.6519,
+      "metadata_check_mean_ms": 4.0407,
+      "eligible_alloc_mean_ms": 5.6469,
+      "engine_search_mean_ms": 23.5491,
+      "citation_construction_mean_ms": 0.0189,
+      "engine_internal": {
+        "mask_mean_ms": 1.9526,
+        "query_vector_mean_ms": 0.0282,
+        "term_lookup_mean_ms": 25.4986,
+        "candidate_gen_mean_ms": 0.3548,
+        "cosine_score_mean_ms": 36.8678
+      }
+    }
+  },
+  "synthetic_100000": {
+    "chunks": 100000,
+    "group_a": {
+      "eligibility_filtering_mean_ms": 23.8002,
+      "manual_matches_mean_ms": 3.2679,
+      "metadata_check_mean_ms": 7.9666,
+      "eligible_alloc_mean_ms": 12.5657,
+      "engine_search_mean_ms": 51.4232,
+      "citation_construction_mean_ms": 0.0215,
+      "engine_internal": null
+    },
+    "group_c1": {
+      "eligibility_filtering_mean_ms": 23.8688,
+      "manual_matches_mean_ms": 3.1748,
+      "metadata_check_mean_ms": 8.0545,
+      "eligible_alloc_mean_ms": 12.6396,
+      "engine_search_mean_ms": 51.1622,
+      "citation_construction_mean_ms": 0.0212,
+      "engine_internal": {
+        "mask_mean_ms": 4.1182,
+        "query_vector_mean_ms": 0.0294,
+        "term_lookup_mean_ms": 54.1771,
+        "candidate_gen_mean_ms": 0.7164,
+        "cosine_score_mean_ms": 77.7368
+      }
+    }
+  }
+}
