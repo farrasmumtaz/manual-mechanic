@@ -942,3 +942,10 @@ button:focus-visible, a:focus-visible, summary:focus-visible { outline: 2px soli
 @media (max-width: 960px) {
   .perf-two-col { grid-template-columns: 1fr; }
 }
+@media print {
+  @page { size: A4; margin: 16mm; }
+  body { background: #fff !important; color: #000 !important; }
+  aside, nav, header, .no-print, .btn, .journey { display: none !important; }
+  .card, .callout { border: 1px solid #000 !important; background: #fff !important; color: #000 !important; box-shadow: none !important; }
+  .case-report-print { font-size: 11pt; line-height: 1.45; }
+}

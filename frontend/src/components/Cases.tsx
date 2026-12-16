@@ -2,7 +2,7 @@ import { useUrlFilters } from '../useUrlFilters';
 import Markdown from 'react-markdown';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { api } from '../api';
-import type { Case, Overview, Role } from '../types';
+import type { Case, CaseReport, Overview, Role } from '../types';
 import { COMPONENT_LINE, Route, caseJourney } from './Route';
 import { CASE, CaseBadge, Empty, RiskBadge, StateBadge, WO_LABEL, fmtTime, pct } from './ui';
 import Pagination from './Pagination';
@@ -33,7 +33,12 @@ export function CaseDetail({ id, role, labels, flash, onChanged, overview, updat
   const [busy, setBusy] = useState(false);
   const [actionError, setActionError] = useState('');
   const [decision, setDecision] = useState<'approve' | 'reject' | null>(null);
+  const [reportData, setReportData] = useState<CaseReport | null>(null);
+  const [reportOpen, setReportOpen] = useState(false);
+  const [reportBusy, setReportBusy] = useState(false);
+  const [reportError, setReportError] = useState('');
   const decisionRef = useRef<HTMLDivElement>(null);
+  useEffect(() => { setReportData(null); setReportOpen(false); setReportError(''); }, [id]);
   useEffect(() => { if (decision) decisionRef.current?.focus(); }, [decision]);
   const canClarify = c?.status === 'menunggu_klarifikasi' && !!c.question;
   const canDecide = c?.status === 'menunggu_persetujuan';
@@ -49,6 +54,36 @@ export function CaseDetail({ id, role, labels, flash, onChanged, overview, updat
   const act = async (fn: () => Promise<Case>, msg: string | ((result: Case) => string)) => {
     setBusy(true); setActionError('');
     try { const result = await fn(); if (decision && result.status === 'gagal') { setActionError(result.summary ?? 'Tindakan belum berhasil. Periksa detail kasus.'); await detail.refresh(); onChanged(); return false; } setText(''); setNote(''); setDecision(null); await detail.refresh(); flash(typeof msg === 'function' ? msg(result) : msg); onChanged(); return true; } catch (e: unknown) { if (decision) setActionError(errorMessage(e)); else flash(errorMessage(e)); return false; } finally { setBusy(false); }
+  };
+  const fetchReport = async () => {
+    if (reportData) return reportData;
+    setReportBusy(true); setReportError('');
+    try {
+      const r = await api.caseReport(c.id);
+      setReportData(r);
+      return r;
+    } catch (e: unknown) {
+      setReportError(errorMessage(e));
+      return null;
+    } finally {
+      setReportBusy(false);
+    }
+  };
+  const handleToggleReport = async () => {
+    if (reportOpen) { setReportOpen(false); return; }
+    const r = await fetchReport();
+    if (r) setReportOpen(true);
+  };
+  const handleDownloadReport = async () => {
+    const r = await fetchReport();
+    if (!r) return;
+    const blob = new Blob([r.markdown], { type: 'text/markdown;charset=utf-8' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = `${c.id}-report.md`;
+    a.click();
+    URL.revokeObjectURL(url);
   };
   const probs = c.probs ? Object.entries(c.probs).sort((a, b) => b[1] - a[1]).slice(0, 5) : [];
   const isSup = role === 'supervisor' || role === 'owner';
@@ -74,6 +109,20 @@ export function CaseDetail({ id, role, labels, flash, onChanged, overview, updat
           {c.summary && (c.status !== 'menunggu_persetujuan' || !c.plan) && <div className="callout markdown"><Markdown skipHtml components={{ a: ({ children, href }) => <a href={href} target="_blank" rel="noopener noreferrer">{children}</a> }}>{c.summary}</Markdown></div>}
           {c.pump_id && <div className="case-current"><b>Status unit terakhir:</b> {current ? <StateBadge state={current.status.state} /> : 'Belum tersedia'}{updated != null && <span className="sub"> · data diterima <span className="mono">{new Date(updated).toLocaleTimeString('id-ID')}</span></span>}{onOpenUnit && <button className="btn sm" onClick={() => onOpenUnit(c.pump_id!)}>Lihat detail unit</button>}</div>}
 
+          <div className="row wrap no-print">
+            <button className="btn sm" disabled={reportBusy} onClick={() => void handleToggleReport()}>{reportBusy ? 'Memuat…' : reportOpen ? 'Tutup Laporan' : 'Lihat Laporan'}</button>
+            <button className="btn sm" disabled={reportBusy} onClick={() => void handleDownloadReport()}>Unduh Laporan</button>
+          </div>
+          {reportError && <div className="notice bad no-print" role="alert">{reportError}</div>}
+          {reportOpen && reportData && (
+            <section className="callout markdown case-report-print" aria-label="Laporan investigasi kasus">
+              <div className="row wrap no-print" style={{ justifyContent: 'space-between', marginBottom: 8 }}>
+                <span className="sub mono">Schema v{reportData.schema_version} · {reportData.environment}</span>
+                <button className="btn sm" onClick={() => window.print()}>Cetak A4</button>
+              </div>
+              <Markdown skipHtml>{reportData.markdown}</Markdown>
+            </section>
+          )}
           {c.status === 'menunggu_klarifikasi' && c.question && (
             <div className="callout warn">
               <b>Agent bertanya</b>

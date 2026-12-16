@@ -6,6 +6,7 @@ import { ChatDto } from './chat.dto';
 import { RatePolicy } from '../security/rate-policy';
 import { AnswerDto, AutoDto, DiagnoseDto, DropoutDto, FaultDto, RejectDto } from './operations.dto';
 import { AgentService } from '../agent/agent.service';
+import { buildCaseReport } from '../agent/case-report.builder';
 import { CaseStore } from '../agent/case.store';
 import { LlmService } from '../agent/llm.service';
 import { CONFIG } from '../config';
@@ -171,6 +172,89 @@ export class ApiController {
       }
     }
     return { related, orders: orders.map((order) => ({ ...order, technician: order.technician?.name ?? null })), recent_closed: recentClosed.map((order) => ({ ...order, technician: order.technician?.name ?? null })), preview, procurement_readiness };
+  }
+
+  @Get('cases/:id/report')
+  async caseReport(@Param('id') id: string) {
+    const c = await this.cases.get(id);
+    if (!c) throw bad('kasus tidak ditemukan', 404);
+
+    const pump = c.pump_id && this.db.client?.pump?.findUnique
+      ? await this.db.client.pump.findUnique({ where: { id: c.pump_id }, select: { id: true, name: true, is_demo: true } })
+      : null;
+    const isDemo = Boolean(pump?.is_demo);
+    const demoFilter = isDemo ? {} : { demo_session_id: null };
+
+    const componentId = c.component_id ?? c.state?.evidence_context?.component?.id ?? null;
+    const component = componentId && this.db.client?.assetComponent?.findFirst
+      ? await this.db.client.assetComponent.findFirst({
+          where: { id: componentId, ...(c.pump_id ? { pump_id: c.pump_id } : {}) },
+          select: { id: true, name: true, manufacturer: true, model: true, series: true, identity_status: true },
+        })
+      : null;
+
+    const workOrders = this.db.client?.workOrder?.findMany
+      ? await this.db.client.workOrder.findMany({
+          where: { case_id: id, ...demoFilter },
+          orderBy: [{ created_at: 'desc' }, { id: 'desc' }],
+          take: 20,
+          select: { id: true, title: true, status: true, priority: true, part: true },
+        })
+      : [];
+
+    const woIds = workOrders.map((w) => w.id);
+    const purchaseRequests = woIds.length && this.db.client?.purchaseRequest?.findMany
+      ? await this.db.client.purchaseRequest.findMany({
+          where: { work_order_id: { in: woIds } },
+          orderBy: { id: 'asc' },
+          take: 20,
+          select: { id: true, part_name: true, qty: true, status: true },
+        })
+      : [];
+
+    const purchaseOrders = this.db.client?.purchaseOrder?.findMany
+      ? await this.db.client.purchaseOrder.findMany({
+          where: { case_id: id, ...demoFilter },
+          orderBy: { created_at: 'desc' },
+          take: 20,
+          select: { id: true, po_number: true, status: true },
+        })
+      : [];
+
+    const verifications = this.db.client?.technicalVerification?.findMany
+      ? await this.db.client.technicalVerification.findMany({
+          where: { case_id: id, ...demoFilter },
+          orderBy: [{ created_at: 'desc' }, { id: 'desc' }],
+          take: 10,
+          select: { id: true, status: true, confirmed_part_number: true, created_at: true },
+        })
+      : [];
+
+    let procurementReadiness: any = null;
+    if (c.pump_id && this.tools && typeof this.tools.check_procurement_readiness === 'function') {
+      try {
+        procurementReadiness = await this.tools.check_procurement_readiness({
+          pump_id: c.pump_id,
+          component_id: componentId ?? undefined,
+          case_id: id,
+          required_qty: 1,
+        });
+      } catch {
+        procurementReadiness = null;
+      }
+    }
+
+    return buildCaseReport({
+      kase: c,
+      pump,
+      component,
+      procurementReadiness,
+      workOrders,
+      purchaseRequests,
+      purchaseOrders,
+      verifications,
+      isSimulation: CONFIG.SIM_ENABLED || isDemo,
+    });
   }
 
   @Post('cases/:id/answer')

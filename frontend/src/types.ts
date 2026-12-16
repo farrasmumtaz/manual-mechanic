@@ -62,6 +62,15 @@ export interface ProcurementReadiness {
   checks: { key: string; label: string; ok: boolean; detail: string }[];
   blockers: string[];
 }
+export interface CaseReport {
+  schema_version: string;
+  generated_at: number;
+  environment: 'simulation' | 'production';
+  case_id: string;
+  status: string;
+  status_label: string;
+  markdown: string;
+}
 export interface CaseContext {
   related: { id: string; status: string; fault: string | null; created_at: number }[];
   orders: WorkOrder[];
