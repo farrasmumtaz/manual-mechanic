@@ -14,6 +14,8 @@ export interface OptimizedIndexDiagnostics {
   avgPostingLength: number;
   maxPostingLength: number;
   lastCandidateCount: number;
+  postingPayloadBytes?: number;
+  postingRepresentation?: string;
 }
 
 /**

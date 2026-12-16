@@ -314,7 +314,7 @@ async function measureStageBreakdown(rag, queries) {
 
 async function main() {
   const opts = parseArgs(process.argv.slice(2));
-  const allowedEngines = ['typescript', 'rust', 'typescript-optimized', 'typescript-c2'];
+  const allowedEngines = ['typescript', 'rust', 'typescript-optimized', 'typescript-c2', 'typescript-c3'];
   const engine = allowedEngines.includes(opts.engine) ? opts.engine : 'typescript';
   const knowledgeDir = opts['knowledge-dir'];
   const historyPath = opts['history-path'];
@@ -488,7 +488,13 @@ async function main() {
         corpus_delta_rss_bytes: afterCorpusMem.rss - initialMem.rss,
         index_delta_rss_bytes: afterIndexMem.rss - initialMem.rss,
         steady_state_rss_bytes: steadyMem.rss,
+        steady_heap_used_bytes: steadyMem.heapUsed,
+        steady_external_bytes: steadyMem.external,
+        steady_array_buffers_bytes: steadyMem.arrayBuffers,
         search_peak_rss_bytes: searchPeakRss,
+        post_search_heap_used_bytes: postSearchMem.heapUsed,
+        post_search_external_bytes: postSearchMem.external,
+        post_search_array_buffers_bytes: postSearchMem.arrayBuffers,
         rebuild_peak_rss_bytes: rebuildPeakRss,
         overall_peak_rss_bytes: overallPeakRss,
         process_max_rss_bytes: resUsage.maxRSS * 1024,
@@ -510,6 +516,8 @@ async function main() {
             mean_candidates: meanCandidates,
             max_candidates: maxCandidates,
             candidate_reduction_pct: candidateReductionPct,
+            posting_payload_bytes: diagEnd.postingPayloadBytes ?? null,
+            posting_representation: diagEnd.postingRepresentation ?? null,
           }
         : null,
       hit_digests: hitDigests,

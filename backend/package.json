@@ -27,7 +27,8 @@
     "benchmark:rag:full": "npm run build && node --expose-gc ../benchmarks/scripts/run-rag-benchmark.mjs --mode=full",
     "benchmark:rag:compare": "npm run build && node ../benchmarks/scripts/run-comparative-benchmark.mjs",
     "benchmark:rag:c1": "npm run build && node ../benchmarks/scripts/run-group-c1-benchmark.mjs",
-    "benchmark:rag:c2": "npm run build && node ../benchmarks/scripts/run-group-c2-benchmark.mjs"
+    "benchmark:rag:c2": "npm run build && node ../benchmarks/scripts/run-group-c2-benchmark.mjs",
+    "benchmark:rag:c3": "npm run build && node ../benchmarks/scripts/run-group-c3-benchmark.mjs"
   },
   "dependencies": {
     "@nestjs/common": "12.1.3",

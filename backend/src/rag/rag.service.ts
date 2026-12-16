@@ -6,6 +6,7 @@ import { DbService } from '../db/db.service';
 import { RagEngineKind, RagEngineRuntimeInfo, RagSearchEngine } from './rag-engine.interface';
 import { RustRagEngine } from './rust-rag.engine';
 import { TypeScriptC2RagEngine } from './typescript-c2-rag.engine';
+import { TypeScriptC3RagEngine } from './typescript-c3-rag.engine';
 import { OptimizedIndexDiagnostics, TypeScriptOptimizedRagEngine } from './typescript-optimized-rag.engine';
 import { STOP, tokens, TypeScriptRagEngine } from './typescript-rag.engine';
 
@@ -101,6 +102,8 @@ export class RagService {
       this.engine = new TypeScriptOptimizedRagEngine();
     } else if (this.requestedEngine === 'typescript-c2') {
       this.engine = new TypeScriptC2RagEngine();
+    } else if (this.requestedEngine === 'typescript-c3') {
+      this.engine = new TypeScriptC3RagEngine();
     } else {
       this.engine = new TypeScriptRagEngine();
     }
@@ -126,7 +129,11 @@ export class RagService {
   }
 
   getOptimizedDiagnostics(): OptimizedIndexDiagnostics | null {
-    if (this.engine instanceof TypeScriptOptimizedRagEngine || this.engine instanceof TypeScriptC2RagEngine) {
+    if (
+      this.engine instanceof TypeScriptOptimizedRagEngine ||
+      this.engine instanceof TypeScriptC2RagEngine ||
+      this.engine instanceof TypeScriptC3RagEngine
+    ) {
       return this.engine.getDiagnostics();
     }
     return null;
@@ -335,7 +342,9 @@ export class RagService {
     const citationMs = performance.now() - tCit0;
 
     const engineBreakdown =
-      this.engine instanceof TypeScriptOptimizedRagEngine || this.engine instanceof TypeScriptC2RagEngine
+      this.engine instanceof TypeScriptOptimizedRagEngine ||
+      this.engine instanceof TypeScriptC2RagEngine ||
+      this.engine instanceof TypeScriptC3RagEngine
         ? this.engine.searchWithBreakdown(query, eligibleIds, k)
         : null;
 

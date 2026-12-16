@@ -1,0 +1,17 @@
+{
+  "run_id": "c3-compact-postings-2026-12-16T09-49-44-839Z-0cc4c9e",
+  "generated_at": "2026-12-16T10:05:10.459Z",
+  "git": {
+    "sha": "0cc4c9e",
+    "fullSha": "0cc4c9e93d4614b37a2cd2e52967d71f7674685e",
+    "branch": "farras",
+    "dirty": true
+  },
+  "node_version": "v24.12.0",
+  "platform": "win32 x64",
+  "cpu_model": "13th Gen Intel(R) Core(TM) i7-13650HX",
+  "logical_cpus": 20,
+  "total_ram_gb": 23.73,
+  "query_fixture_sha256": "553ed180a69ad31d252e78cc44f20743e5ca73d4b81b5287de52e92d41b1e8e3",
+  "reference_corpus": "group-a-vs-b-2026-12-15T18-31-18-541Z-11b62c4/corpus.json"
+}
