@@ -265,6 +265,51 @@ export function CaseDetail({ id, role, labels, flash, onChanged, overview, updat
               )}
             </section>
           )}
+          {context.data?.next_action && (
+            <section className="callout" aria-label="Langkah berikutnya">
+              <div className="row wrap" style={{ justifyContent: 'space-between' }}>
+                <b>Langkah berikutnya: {context.data.next_action.label}</b>
+                <span className="plate">Peran: {context.data.next_action.actor_role}</span>
+              </div>
+              <p style={{ margin: '6px 0' }}>{context.data.next_action.reason}</p>
+              <div className="row wrap">
+                <span className="sub">Rekomendasi sistem (bukan eksekusi otomatis; izin tetap mengikuti RBAC &amp; approval).</span>
+                {context.data.next_action.target_route && (
+                  <a className="btn sm" href={context.data.next_action.target_route}>Buka halaman terkait</a>
+                )}
+              </div>
+            </section>
+          )}
+          {context.data?.outcomes && context.data.outcomes.length > 0 && (
+            <section className="callout" aria-label="Hasil perbaikan dan riwayat">
+              <b>Hasil perbaikan &amp; riwayat ({context.data.outcomes.length})</b>
+              <ul style={{ marginTop: 8 }}>
+                {context.data.outcomes.map((o) => (
+                  <li key={o.id}>
+                    <span className="plate">{o.id}</span> · Akar masalah: {o.root_cause} · Tindakan: {o.action}
+                    {o.part_used ? ` · Part: ${o.part_used}` : ''}
+                    {o.post_check_result ? ` · Uji pasca: ${o.post_check_result}` : ''}
+                    <div className="sub">{o.rag_eligibility_note}</div>
+                  </li>
+                ))}
+              </ul>
+            </section>
+          )}
+          {context.data?.lifecycle_timeline && context.data.lifecycle_timeline.length > 0 && (
+            <section className="callout" aria-label="Timeline siklus kasus">
+              <details>
+                <summary><b>Timeline siklus kasus ({context.data.lifecycle_timeline.length} event)</b></summary>
+                <ol style={{ marginTop: 8 }}>
+                  {context.data.lifecycle_timeline.map((ev) => (
+                    <li key={ev.id}>
+                      <span className="mono">{fmtTime(ev.ts)}</span> · <span className="plate">{ev.type}</span> · {ev.label}
+                      {ev.detail ? <span className="sub"> — {ev.detail}</span> : null}
+                    </li>
+                  ))}
+                </ol>
+              </details>
+            </section>
+          )}
           {c.status === 'dieskalasi' && <p>Kasus memerlukan pemeriksaan teknisi senior. Periksa work order terkait di bawah untuk penanggung jawab dan jadwal; jika belum ada, koordinasikan dengan supervisor.</p>}
           {(c.status !== 'menunggu_persetujuan' || !c.plan) && relatedInfo}
         </div>

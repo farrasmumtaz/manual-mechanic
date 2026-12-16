@@ -84,12 +84,46 @@ export interface CaseReport {
   status_label: string;
   markdown: string;
 }
+export interface LifecycleEvent {
+  id: string;
+  ts: number;
+  type: string;
+  label: string;
+  source: string;
+  reference?: string | null;
+  detail?: string | null;
+}
+export interface WorkflowNextAction {
+  code: string;
+  label: string;
+  actor_role: 'teknisi' | 'supervisor' | 'none';
+  reason: string;
+  target_route: string | null;
+  advisory_only: true;
+}
+export interface MaintenanceOutcome {
+  id: string;
+  work_order_id: string | null;
+  ts: number;
+  root_cause: string;
+  action: string;
+  part_used: string | null;
+  post_check_result: string | null;
+  verified: boolean;
+  verified_by: string | null;
+  verified_at: number | null;
+  rag_eligible: boolean;
+  rag_eligibility_note: string;
+}
 export interface CaseContext {
   related: { id: string; status: string; fault: string | null; created_at: number }[];
   orders: WorkOrder[];
   recent_closed: WorkOrder[];
   preview: { title: string; priority: string; part: string | null; stock: number | null; inventory_found: boolean; skill: string; senior: boolean; existing_order: string | null } | null;
   procurement_readiness?: ProcurementReadiness | null;
+  lifecycle_timeline?: LifecycleEvent[];
+  next_action?: WorkflowNextAction | null;
+  outcomes?: MaintenanceOutcome[];
 }
 export interface WorkOrder {
   id: string; pump_id: string; case_id: string; title: string; description: string; priority: string; status: string;

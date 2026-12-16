@@ -6,6 +6,7 @@ import { ChatDto } from './chat.dto';
 import { RatePolicy } from '../security/rate-policy';
 import { AnswerDto, AutoDto, DiagnoseDto, DropoutDto, FaultDto, RejectDto } from './operations.dto';
 import { AgentService } from '../agent/agent.service';
+import { buildCaseLifecycleTimeline, computeNextAction, formatMaintenanceOutcomes } from '../agent/case-lifecycle.builder';
 import { buildCaseReport } from '../agent/case-report.builder';
 import { CaseStore } from '../agent/case.store';
 import { LlmService } from '../agent/llm.service';
@@ -174,7 +175,77 @@ export class ApiController {
         procurement_readiness = null;
       }
     }
-    return { related, orders: orders.map((order) => ({ ...order, technician: order.technician?.name ?? null })), recent_closed: recentClosed.map((order) => ({ ...order, technician: order.technician?.name ?? null })), preview, procurement_readiness };
+
+    const pump = c.pump_id && this.db.client?.pump?.findUnique
+      ? await this.db.client.pump.findUnique({ where: { id: c.pump_id }, select: { id: true, is_demo: true } })
+      : null;
+    const isDemo = Boolean(pump?.is_demo);
+    const demoFilter = isDemo ? {} : { demo_session_id: null };
+
+    const caseOrders = this.db.client?.workOrder?.findMany
+      ? await this.db.client.workOrder.findMany({
+          where: { case_id: id, ...demoFilter },
+          orderBy: [{ created_at: 'desc' }, { id: 'desc' }],
+          take: 20,
+          select: { id: true, title: true, status: true, created_at: true, closed_at: true },
+        })
+      : [];
+    const caseVerifications = this.db.client?.technicalVerification?.findMany
+      ? await this.db.client.technicalVerification.findMany({
+          where: { case_id: id, ...demoFilter },
+          orderBy: [{ created_at: 'desc' }, { id: 'desc' }],
+          take: 10,
+          select: { id: true, status: true, confirmed_part_number: true, created_at: true },
+        })
+      : [];
+    const casePos = this.db.client?.purchaseOrder?.findMany
+      ? await this.db.client.purchaseOrder.findMany({
+          where: { case_id: id, ...demoFilter },
+          orderBy: { created_at: 'desc' },
+          take: 20,
+          include: {
+            approvals: { select: { id: true, decision: true, created_at: true } },
+            receipts: { select: { id: true, received_at: true } },
+          },
+        })
+      : [];
+    const caseAudits = this.db.client?.auditEvent?.findMany
+      ? await this.db.client.auditEvent.findMany({
+          where: { entity_id: id, ...demoFilter },
+          orderBy: { created_at: 'desc' },
+          take: 20,
+          select: { id: true, action: true, entity_type: true, entity_id: true, outcome: true, reason: true, created_at: true },
+        })
+      : [];
+    const woIdsCtx = caseOrders.map((w) => w.id);
+    const historyRowsCtx = woIdsCtx.length && this.db.client?.caseHistory?.findMany
+      ? await this.db.client.caseHistory.findMany({
+          where: { work_order_id: { in: woIdsCtx }, ...demoFilter },
+          orderBy: { ts: 'desc' },
+          take: 20,
+        })
+      : [];
+    const outcomes = formatMaintenanceOutcomes(historyRowsCtx, isDemo);
+    const lifecycle_timeline = buildCaseLifecycleTimeline({
+      kase: c,
+      verifications: caseVerifications,
+      workOrders: caseOrders,
+      purchaseOrders: casePos,
+      auditEvents: caseAudits,
+      outcomes,
+    });
+    const next_action = computeNextAction({
+      caseId: id,
+      status: c.status,
+      evidenceSummary: c.evidence_summary ?? null,
+      approvedBy: c.state?.approved_by ?? null,
+      approvedEvidenceAssessedAt: c.state?.approved_evidence_assessed_at ?? null,
+      procurementReadiness: procurement_readiness,
+      workOrders: caseOrders,
+      purchaseOrders: casePos,
+    });
+
+    return { related, orders: orders.map((order) => ({ ...order, technician: order.technician?.name ?? null })), recent_closed: recentClosed.map((order) => ({ ...order, technician: order.technician?.name ?? null })), preview, procurement_readiness, lifecycle_timeline, next_action, outcomes };
   }
 
   @Get('cases/:id/report')
@@ -233,6 +304,15 @@ export class ApiController {
         })
       : [];
 
+    const historyRows = woIds.length && this.db.client?.caseHistory?.findMany
+      ? await this.db.client.caseHistory.findMany({
+          where: { work_order_id: { in: woIds }, ...demoFilter },
+          orderBy: { ts: 'desc' },
+          take: 20,
+        })
+      : [];
+    const outcomes = formatMaintenanceOutcomes(historyRows, isDemo);
+
     let procurementReadiness: any = null;
     if (c.pump_id && this.tools && typeof this.tools.check_procurement_readiness === 'function') {
       try {
@@ -256,6 +336,7 @@ export class ApiController {
       purchaseRequests,
       purchaseOrders,
       verifications,
+      outcomes,
       isSimulation: CONFIG.SIM_ENABLED || isDemo,
     });
   }

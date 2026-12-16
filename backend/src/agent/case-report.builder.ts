@@ -1,4 +1,5 @@
 import { FAULT_LABEL, now } from '../domain';
+import type { MaintenanceOutcome } from './case-lifecycle.builder';
 import type { EvidenceSummary, InvestigationMode, MlExecutionStatus, PreliminaryHypothesis, SensorAvailability } from './evidence.analyzer';
 
 export const CASE_REPORT_SCHEMA_VERSION = '1.0' as const;
@@ -65,6 +66,7 @@ export interface CaseReportInput {
   purchaseRequests?: Array<{ id: string; part_name: string | null; qty: number | null; status: string | null }>;
   purchaseOrders?: Array<{ id: string; po_number?: string | null; status: string; total_amount_idr?: number | null }>;
   verifications?: Array<{ id: string; status: string; confirmed_part_number?: string | null; created_at?: any }>;
+  outcomes?: MaintenanceOutcome[];
   isSimulation?: boolean;
   generatedAt?: number;
 }
@@ -125,6 +127,7 @@ export interface CaseReport {
     purchase_requests: Array<{ id: string; part_name: string | null; qty: number | null; status: string | null }>;
     purchase_orders: Array<{ id: string; po_number?: string | null; status: string; total_amount_idr?: number | null }>;
   };
+  outcomes: MaintenanceOutcome[];
   limitations: string[];
   markdown: string;
 }
@@ -195,6 +198,7 @@ export function buildCaseReport(input: CaseReportInput): CaseReport {
   const workOrders = input.workOrders ?? [];
   const purchaseRequests = input.purchaseRequests ?? [];
   const purchaseOrders = input.purchaseOrders ?? [];
+  const outcomes = input.outcomes ?? [];
   const readiness = input.procurementReadiness ?? null;
 
   const limitations: string[] = [
@@ -288,7 +292,16 @@ export function buildCaseReport(input: CaseReportInput): CaseReport {
     ...purchaseRequests.map((pr) => `- PR ${pr.id}: ${pr.part_name} x${pr.qty} (${pr.status})`),
     ...purchaseOrders.map((po) => `- PO ${po.po_number ?? po.id}: ${po.status}`),
     '',
-    '### 8. Kesimpulan & Keterbatasan',
+    '### 8. Hasil Perbaikan & Riwayat Terverifikasi',
+    '',
+    ...(outcomes.length
+      ? outcomes.flatMap((o) => [
+          `- **${o.id}** (WO: ${o.work_order_id ?? 'tidak ada'}): Akar masalah: ${o.root_cause}. Tindakan: ${o.action}. Part: ${o.part_used ?? 'tidak tercatat'}. Hasil uji pasca-perbaikan: ${o.post_check_result ?? 'belum tercatat'}.`,
+          `  Status verifikasi: ${o.verified ? `Terverifikasi oleh ${o.verified_by ?? 'teknisi'}` : 'Belum terverifikasi'} · Kebijakan RAG: ${o.rag_eligibility_note}`,
+        ])
+      : ['Belum ada riwayat penyelesaian perbaikan (CaseHistory) yang tercatat untuk kasus ini.']),
+    '',
+    '### 9. Kesimpulan & Keterbatasan',
     '',
     ...limitations.map((l) => `- ${l}`),
   ];
@@ -351,6 +364,7 @@ export function buildCaseReport(input: CaseReportInput): CaseReport {
       purchase_requests: purchaseRequests,
       purchase_orders: purchaseOrders,
     },
+    outcomes,
     limitations,
     markdown: mdLines.join('\n'),
   };
