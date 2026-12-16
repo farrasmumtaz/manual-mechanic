@@ -1,0 +1,30 @@
+{
+  "actual": {
+    "query_count": 30,
+    "parity_ok": true
+  },
+  "synthetic_100": {
+    "query_count": 30,
+    "parity_ok": true
+  },
+  "synthetic_1000": {
+    "query_count": 30,
+    "parity_ok": true
+  },
+  "synthetic_5000": {
+    "query_count": 30,
+    "parity_ok": true
+  },
+  "synthetic_10000": {
+    "query_count": 30,
+    "parity_ok": true
+  },
+  "synthetic_50000": {
+    "query_count": 30,
+    "parity_ok": true
+  },
+  "synthetic_100000": {
+    "query_count": 30,
+    "parity_ok": true
+  }
+}

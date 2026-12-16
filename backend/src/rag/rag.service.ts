@@ -5,6 +5,7 @@ import { CONFIG } from '../config';
 import { DbService } from '../db/db.service';
 import { RagEngineKind, RagEngineRuntimeInfo, RagSearchEngine } from './rag-engine.interface';
 import { RustRagEngine } from './rust-rag.engine';
+import { TypeScriptC2RagEngine } from './typescript-c2-rag.engine';
 import { OptimizedIndexDiagnostics, TypeScriptOptimizedRagEngine } from './typescript-optimized-rag.engine';
 import { STOP, tokens, TypeScriptRagEngine } from './typescript-rag.engine';
 
@@ -98,6 +99,8 @@ export class RagService {
       }
     } else if (this.requestedEngine === 'typescript-optimized') {
       this.engine = new TypeScriptOptimizedRagEngine();
+    } else if (this.requestedEngine === 'typescript-c2') {
+      this.engine = new TypeScriptC2RagEngine();
     } else {
       this.engine = new TypeScriptRagEngine();
     }
@@ -123,7 +126,10 @@ export class RagService {
   }
 
   getOptimizedDiagnostics(): OptimizedIndexDiagnostics | null {
-    return this.engine instanceof TypeScriptOptimizedRagEngine ? this.engine.getDiagnostics() : null;
+    if (this.engine instanceof TypeScriptOptimizedRagEngine || this.engine instanceof TypeScriptC2RagEngine) {
+      return this.engine.getDiagnostics();
+    }
+    return null;
   }
 
   /** Kompatibilitas untuk benchmark/parity script: expose chunk metadata + stats TS (bila TS aktif). */
@@ -329,7 +335,7 @@ export class RagService {
     const citationMs = performance.now() - tCit0;
 
     const engineBreakdown =
-      this.engine instanceof TypeScriptOptimizedRagEngine
+      this.engine instanceof TypeScriptOptimizedRagEngine || this.engine instanceof TypeScriptC2RagEngine
         ? this.engine.searchWithBreakdown(query, eligibleIds, k)
         : null;
 
