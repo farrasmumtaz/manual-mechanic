@@ -85,7 +85,7 @@ async function main() {
   try {
     // Suite 1: Actual corpus (33 chunks) + 30 golden queries
     CONFIG.KNOWLEDGE_DIR = path.join(BACKEND_DIR, 'knowledge');
-    const rag = new RagService(mockDb);
+    const rag = new RagService(mockDb, { engine: 'typescript' });
     await rag.build();
 
     const idForChunk = (c, i) => `${c.kind}:${i}:${c.locator}`;
@@ -144,7 +144,7 @@ async function main() {
       fs.writeFileSync(path.join(tmpDir, 'edge.json'), JSON.stringify({ scope: 'general' }), 'utf8');
 
       CONFIG.KNOWLEDGE_DIR = tmpDir;
-      const edgeRag = new RagService({ q: async () => [] });
+      const edgeRag = new RagService({ q: async () => [] }, { engine: 'typescript' });
       await edgeRag.build();
 
       const edgeIdx = new native.NativeRagIndex();

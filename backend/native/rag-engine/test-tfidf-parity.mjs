@@ -60,7 +60,7 @@ async function main() {
   let maxQueryNormDiff = 0;
 
   try {
-    const rag = new RagService(mockDb);
+    const rag = new RagService(mockDb, { engine: 'typescript' });
     await rag.build();
     const tsChunks = rag.chunks;
     const tsIdf = rag.idf;
