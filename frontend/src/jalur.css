@@ -191,8 +191,6 @@ main#main-content { flex: 1; }
 .btn:active:not(:disabled) { transform: translateY(1px); }
 .btn.primary { background: var(--accent); border-color: var(--accent); color: #fff; box-shadow: 0 1px 0 rgba(0, 0, 0, 0.18), 0 4px 10px -4px color-mix(in srgb, var(--accent) 70%, transparent); }
 .btn.primary:hover:not(:disabled) { background: var(--accent-hover); border-color: var(--accent-hover); }
-.btn.danger { color: var(--bad); border-color: var(--bad-border); }
-.btn.danger:hover:not(:disabled) { background: var(--bad-bg); }
 .btn.sm { height: 30px; padding: 0 10px; font-size: 0.82rem; }
 .btn:disabled { opacity: 0.48; cursor: not-allowed; }
 .link-button { font: inherit; color: var(--accent-ink); background: none; border: 0; padding: 0; cursor: pointer; font-weight: 700; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
