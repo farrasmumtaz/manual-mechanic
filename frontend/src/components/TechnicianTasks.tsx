@@ -4,7 +4,7 @@ import { api } from '../api';
 import { queryClient } from '../queryClient';
 import type { WorkOrder } from '../types';
 import { FAULT, GENERIC_STEPS } from '../plain';
-import { jobFault, jobTitle, type TaskTarget, type useTasks } from '../tasks';
+import { jobFault, jobTitle, type JobStage, type TaskTarget, type useTasks } from '../tasks';
 import { errorMessage } from '../usePolling';
 import PartInstalled from './PartInstalled';
 import { useUnsavedChanges } from '../useUnsavedChanges';
@@ -33,7 +33,7 @@ export default function TechnicianTasks({ name, tasks, workId, onWork, onOpen, o
   if (sent) return <div className="page tech-page"><section className="card done-card" role="status"><span className="done-mark" aria-hidden="true">✓</span><h1>{sent.title}</h1><p>{sent.text}</p>
     {sent.next && <button type="button" className="btn primary big" onClick={() => open(sent.next!)}>Siapkan suku cadang</button>}
     <button type="button" className={`btn big${sent.next ? '' : ' primary'}`} onClick={() => setSent(null)}>Kembali ke Tugas saya</button></section></div>;
-  if (workId && job) return <Job key={job.id} order={job} onBack={() => onWork(null)} onAsk={onAsk} onSent={result => { setSent(result); onChanged(); }} />;
+  if (workId && job) return <Job key={job.id} order={job} stage={tasks.stage(job.id)} onNeed={open} onBack={() => onWork(null)} onAsk={onAsk} onSent={result => { setSent(result); onChanged(); }} />;
   if (workId && tasks.mine) return <div className="page tech-page"><div className="page-head"><h1>Pekerjaan tidak ditemukan</h1></div><p>{workId} sudah selesai atau tidak ditugaskan kepada Anda.</p><button type="button" className="btn" onClick={() => onWork(null)}>Kembali ke Tugas saya</button></div>;
 
   return <div className="page tech-page">
@@ -41,12 +41,13 @@ export default function TechnicianTasks({ name, tasks, workId, onWork, onOpen, o
     {tasks.failed.length > 0 && <div className="notice bad" role="alert">Sebagian tugas gagal dimuat: {tasks.failed[0].error} <button type="button" className="btn sm" onClick={tasks.refresh}>Coba lagi</button></div>}
     {first ? <TopTask task={first} onOpen={open} /> : !tasks.ready ? <LoadingSkeleton /> : !tasks.failed.length && <section className="card empty-state"><h2>Semua beres</h2><p>Tugas baru dari supervisor akan muncul di sini.</p></section>}
     {rest.length > 0 && <section aria-labelledby="next-title"><h2 id="next-title" className="section-title">Berikutnya</h2><ul className="card task-rows">{rest.map(task => <TaskRow key={task.key} task={task} onOpen={open} />)}</ul></section>}
+    {tasks.blocked.length > 0 && <section aria-labelledby="held-title"><h2 id="held-title" className="section-title">Menunggu pihak lain</h2><ul className="card task-rows">{tasks.blocked.map(task => <TaskRow key={task.key} task={task} onOpen={open} />)}</ul></section>}
     {tasks.waiting.length > 0 && <p className="sub">{tasks.waiting.length} pembelian suku cadang sedang diproses. Anda tidak perlu melakukan apa pun.</p>}
     {tasks.finished.length > 0 && <section className="card card-b"><h2 className="section-title">Terakhir selesai</h2><ul className="plain-list">{tasks.finished.slice(0, 3).map(w => <li key={w.id}><b>{jobTitle(w)}</b><span className="plate">{w.pump_id}</span></li>)}</ul></section>}
   </div>;
 }
 
-function Job({ order, onBack, onAsk, onSent }: { order: WorkOrder; onBack: () => void; onAsk: () => void; onSent: (result: { title: string; text: string; next?: TaskTarget }) => void }) {
+function Job({ order, stage, onNeed, onBack, onAsk, onSent }: { order: WorkOrder; stage: JobStage | null; onNeed: (target: TaskTarget) => void; onBack: () => void; onAsk: () => void; onSent: (result: { title: string; text: string; next?: TaskTarget }) => void }) {
   const fault = jobFault(order);
   const steps = fault ? FAULT[fault].steps : GENERIC_STEPS;
   const [done, setDone] = useState(() => Math.min(saved.get(order.id), steps.length));
@@ -59,6 +60,7 @@ function Job({ order, onBack, onAsk, onSent }: { order: WorkOrder; onBack: () =>
   return <div className="page tech-page">
     <div className="job-head"><button type="button" className="btn" onClick={onBack}>← Tugas saya</button><h1 ref={title} tabIndex={-1}>{jobTitle(order)}</h1></div>
     <div className="job-meta"><span><span className="plate">{order.pump_id}</span> <span className="plate">{order.id}</span></span><b>{step ? `Langkah ${done + 1} dari ${steps.length}` : 'Laporan hasil'}</b></div>
+    {stage && <StageNotice order={order} stage={stage} onNeed={onNeed} />}
     {step ? <>
       <ol className="card job-steps">{steps.map((s, i) => <li key={s.title} className={i < done ? 'is-done' : i === done ? 'is-now' : ''} aria-current={i === done ? 'step' : undefined}>
         <span className="job-num" aria-hidden="true">{i < done ? '✓' : i + 1}</span>
@@ -74,6 +76,15 @@ function Job({ order, onBack, onAsk, onSent }: { order: WorkOrder; onBack: () =>
     {sheet === 'loto' && <Sheet title="Apa itu LOTO?" onClose={() => setSheet(null)}><p>LOTO singkatan dari Lockout-Tagout. Artinya mengunci sumber energi mesin dan memasang tanda peringatan, supaya mesin tidak bisa dinyalakan selama Anda bekerja.</p><p className="sub">Hanya orang yang memasang kunci yang boleh melepasnya. Bila ragu, tanya supervisor sebelum lanjut.</p></Sheet>}
     {sheet === 'help' && <Sheet title="Butuh bantuan?" closeLabel="Kembali ke langkah kerja" onClose={() => setSheet(null)}><p>Kalau ada risiko keselamatan, berhenti dulu dan hubungi supervisor Anda langsung.</p><p>Untuk pertanyaan teknis, Asisten bisa mencarikan jawabannya di manual mesin.</p><button type="button" className="btn big" onClick={onAsk}>Tanya asisten</button></Sheet>}
   </div>;
+}
+
+/** Tells a technician who reopens a job what their last report started and what is left for them. */
+function StageNotice({ order, stage, onNeed }: { order: WorkOrder; stage: JobStage; onNeed: (target: TaskTarget) => void }) {
+  if (stage.kind === 'need') return <div className="notice warn" role="status"><p><b>Suku cadang dibutuhkan: {stage.part}.</b> Ambil dari gudang atau ajukan pembelian dulu. Setelah terpasang, pilih "Sudah diperbaiki" di laporan dan tandai suku cadangnya dipasang.</p>
+    <button type="button" className="btn" onClick={() => onNeed({ to: 'need', pumpId: order.pump_id, componentId: stage.componentId })}>Siapkan suku cadang</button></div>;
+  if (stage.kind === 'arrived') return <p className="notice ok" role="status"><b>{stage.part} sudah tiba.</b> Pasang suku cadangnya, lalu di laporan pilih "Sudah diperbaiki" dan tandai suku cadangnya dipasang. Pekerjaan tertutup setelah laporan terkirim.</p>;
+  if (stage.kind === 'ordered') return <p className="notice" role="status"><b>Menunggu {stage.part}.</b> {stage.step}. Kembali ke pekerjaan ini setelah barangnya tiba; tugas Anda akan berubah menjadi "Suku cadang tiba".</p>;
+  return <p className="notice" role="status"><b>Menunggu supervisor.</b> Laporan Anda sudah masuk. Lanjutkan setelah supervisor menentukan langkah berikutnya.</p>;
 }
 
 type Outcome = 'fixed' | 'part' | 'other';

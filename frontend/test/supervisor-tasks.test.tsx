@@ -5,7 +5,7 @@ import TechnicianTasks from '../src/components/TechnicianTasks';
 import { useTasks, type UiRole } from '../src/tasks';
 import { api } from '../src/api';
 import { queryClient } from '../src/queryClient';
-import type { Case, Pump, PurchaseOrder, WorkOrder } from '../src/types';
+import type { Case, Pump, PurchaseOrder, TechnicalVerification, WorkOrder } from '../src/types';
 
 const current: Case = { id: 'C-1', pump_id: 'Pump-01', status: 'menunggu_persetujuan', fault: 'pump', confidence: .9, risk: 'tinggi', summary: 'Tinjau bukti pompa', created_at: 1, mode: 'policy' };
 const order: WorkOrder = { id: 'WO-1', pump_id: 'Pump-02', case_id: 'C-9', title: 'Periksa pompa', description: '', priority: 'tinggi', status: 'terbuka', technician: null, scheduled_at: null, part: '', created_at: 1 };
@@ -17,6 +17,7 @@ const pages = (cases: Case[], orders: WorkOrder[], pos: PurchaseOrder[] = []) =>
   vi.spyOn(api, 'cases').mockResolvedValue(cases);
   vi.spyOn(api, 'purchaseOrders').mockResolvedValue(pos);
   vi.spyOn(api, 'inventory').mockResolvedValue([]);
+  vi.spyOn(api, 'verifications').mockResolvedValue([]);
 };
 const props = { ov: null, flash: vi.fn(), onChanged: vi.fn(), onOpen: vi.fn(), onNavigate: vi.fn() };
 function Page({ role, me = 'saya' }: { role: UiRole; me?: string }) { return <MyTasks {...props} role={role} tasks={useTasks(role, false, me)} />; }
@@ -94,4 +95,36 @@ it('puts a critical machine nobody handles in front of the supervisor, but only 
   const tech = renderHook(() => useTasks('teknisi', false, 'saya', pumps));
   await waitFor(() => expect(tech.result.current.ready).toBe(true));
   expect(tech.result.current.items.some(t => t.target.to === 'machine')).toBe(false);
+});
+
+const report = (status: TechnicalVerification['status']) => ({ id: 'V-1', case_id: 'C-9', pump_id: 'Pump-02', component_id: 'Pump-02:cooler', status, severity_override: null, findings: 'Bocor', confirmed_spare_part_id: 'SP-1', confirmed_part_number: 'CL-1', confirmed_part_name: 'Pendingin oli', required_qty: 1, uncertainty_reason: null, verified_by: 'adi', verified_role: 'teknisi', created_at: '2026-12-20T00:00:00Z' }) as TechnicalVerification;
+const job = { ...order, status: 'terjadwal', technician: 'Adi' };
+const buy = (status: string, remaining: number) => ({ ...po(status, 'adi'), pump_id: 'Pump-02', component_id: 'Pump-02:cooler', work_order_id: 'WO-1', lines: [{ id: 'L1', part_name: 'Pendingin oli', part_number: 'CL-1', qty: 1, remaining_qty: remaining }] }) as unknown as PurchaseOrder;
+const techTasks = async () => { const hook = renderHook(() => useTasks('teknisi', false, 'adi')); await waitFor(() => expect(hook.result.current.ready && hook.result.current.stage('WO-1')).toBeTruthy()); return hook.result.current; };
+
+it('asks the technician to prepare the part after a part report with no purchase yet', async () => {
+  pages([], [job]); vi.mocked(api.verifications).mockResolvedValue([report('confirmed_part')]);
+  const t = await techTasks();
+  expect(t.items[0]).toMatchObject({ badge: ['warn', 'Perlu suku cadang'], action: 'Lanjutkan pekerjaan' });
+  expect(t.blocked).toEqual([]);
+});
+it('moves a job waiting on a purchase out of the to-do list', async () => {
+  pages([], [job], [buy('PENDING_APPROVAL', 1)]); vi.mocked(api.verifications).mockResolvedValue([report('confirmed_part')]);
+  const t = await techTasks();
+  expect(t.items.some(i => i.key === 'wo:WO-1')).toBe(false);
+  expect(t.blocked[0]).toMatchObject({ badge: ['info', 'Menunggu suku cadang'], rows: [['Status pembelian', 'Menunggu persetujuan supervisor'], ['Yang bertindak', 'Bagian pembelian']] });
+});
+it('puts the job back on top once the part has arrived', async () => {
+  pages([], [job], [buy('DISPATCHED', 0)]); vi.mocked(api.verifications).mockResolvedValue([report('confirmed_part')]);
+  const t = await techTasks();
+  expect(t.items[0]).toMatchObject({ key: 'wo:WO-1', badge: ['ok', 'Suku cadang tiba'], action: 'Pasang suku cadang & tutup pekerjaan' });
+});
+it('shows a job handed back to the supervisor as waiting, with a note inside the job', async () => {
+  pages([], [job]); vi.mocked(api.verifications).mockResolvedValue([report('needs_investigation')]);
+  const Tech = ({ workId }: { workId: string | null }) => <TechnicianTasks name="Adi" tasks={useTasks('teknisi', false, 'adi')} workId={workId} onWork={vi.fn()} onOpen={vi.fn()} onAsk={vi.fn()} onChanged={vi.fn()} />;
+  const view = render(<Tech workId={null} />);
+  expect(await screen.findByRole('heading', { name: 'Menunggu pihak lain' })).toBeTruthy();
+  expect(await screen.findByText('Menunggu supervisor')).toBeTruthy();
+  view.rerender(<Tech workId="WO-1" />);
+  expect((await screen.findByText('Menunggu supervisor.')).closest('[role=status]')?.textContent).toContain('Laporan Anda sudah masuk');
 });

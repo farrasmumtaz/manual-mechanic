@@ -1,7 +1,7 @@
 import { useCallback } from 'react';
 import { api } from './api';
 import { usePolling } from './usePolling';
-import type { Case, Pump, PurchaseOrder, Role, WorkOrder } from './types';
+import type { Case, Pump, PurchaseOrder, Role, TechnicalVerification, WorkOrder } from './types';
 import { FAULT, guessText, nextStep, problemText, problemTitle, rupiah, when } from './plain';
 
 export type UiRole = Role | 'procurement';
@@ -15,6 +15,26 @@ export interface Task {
 export const poOpenQty = (po: PurchaseOrder) => (po.lines ?? []).reduce((sum, line) => sum + line.remaining_qty, 0);
 export const poReceived = (po: PurchaseOrder) => po.status === 'DISPATCHED' && (po.lines ?? []).length > 0 && poOpenQty(po) === 0;
 export const poName = (po: PurchaseOrder) => po.lines?.[0]?.part_name ?? 'suku cadang';
+const poStep: Record<string, string> = { DRAFT: 'Pengajuan belum dikirim', PENDING_APPROVAL: 'Menunggu persetujuan supervisor', APPROVED: 'Disetujui, menunggu dipesan', DISPATCHED: 'Dalam perjalanan' };
+
+/** Where a job stands after the technician's last report: still to do, waiting on a part, or waiting on the supervisor. */
+export type JobStage =
+  | { kind: 'need'; part: string; componentId: string }
+  | { kind: 'ordered'; part: string; step: string }
+  | { kind: 'arrived'; part: string }
+  | { kind: 'supervisor' };
+export function jobStage(order: WorkOrder, checks: TechnicalVerification[], pos: PurchaseOrder[]): JobStage | null {
+  // Verifications come newest first; the latest one for this job's case (or machine part) is the technician's last report.
+  const last = checks.find(v => v.pump_id === order.pump_id && (order.case_id ? v.case_id === order.case_id : !!order.component_id && v.component_id === order.component_id));
+  if (!last) return null;
+  if (last.status === 'needs_investigation') return { kind: 'supervisor' };
+  if (last.status !== 'confirmed_part') return null;
+  const part = last.confirmed_part_name ?? last.confirmed_part_number ?? 'suku cadang';
+  const po = pos.find(o => !['REJECTED', 'CANCELLED'].includes(o.status) && (o.work_order_id === order.id || o.verification_id === last.id || o.component_id === last.component_id));
+  if (!po) return { kind: 'need', part, componentId: last.component_id };
+  if (poReceived(po)) return { kind: 'arrived', part: poName(po) };
+  return { kind: 'ordered', part: poName(po), step: poStep[po.status] ?? po.status };
+}
 const lower = (text: string) => text.charAt(0).toLowerCase() + text.slice(1);
 const qty = (po: PurchaseOrder) => `${(po.lines ?? []).reduce((sum, line) => sum + line.qty, 0) || 1} buah, ${rupiah(po.total_idr)}`;
 const faultOf = (title: string) => Object.entries({ pendingin: 'cooler', katup: 'valve', akumulator: 'accumulator', pompa: 'pump' }).find(([word]) => title.toLowerCase().includes(word))?.[1];
@@ -45,6 +65,7 @@ export function useTasks(role: UiRole, demo: boolean, me: string, pumps: Pump[] 
   const finished = usePolling(useCallback((signal: AbortSignal) => api.workOrdersPage(new URLSearchParams({ mine: 'true', status: 'selesai', pageSize: '5' }), signal), []), 30000, tech, ['work-orders', 'task-finished']);
   const parts = usePolling(api.inventory, 60000, tech && !!mine.data?.items.some(w => w.part), ['inventory']);
   const orders = usePolling(api.purchaseOrders, 30000, true, ['purchase-orders']);
+  const checks = usePolling(useCallback((signal: AbortSignal) => api.verifications({}, signal), []), 30000, tech && !!mine.data?.items.length, ['verifications', 'task-mine']);
 
   const pos = orders.data ?? [];
   // Only the procurement role, a supervisor or the owner may send an order; outside the demo there is no procurement account.
@@ -66,14 +87,25 @@ export function useTasks(role: UiRole, demo: boolean, me: string, pumps: Pump[] 
   // The system opens no case while automatic monitoring is off, so a critical machine nobody handles is a task by itself.
   const unhandled = boss && !demo ? pumps.filter(p => p.status.state === 'kritis' && !p.status.stale && !p.open_case && !p.open_work_orders) : [];
 
+  const stages = new Map((mine.data?.items ?? []).map(w => [w.id, jobStage(w, checks.data ?? [], pos)] as const));
+  const jobTask = (w: WorkOrder): Task => {
+    const fault = jobFault(w), stage = stages.get(w.id);
+    const base = { key: `wo:${w.id}`, plates: [w.pump_id, w.id], title: jobTitle(w), target: { to: 'work', order: w } as TaskTarget };
+    if (stage?.kind === 'need') return { ...base, badge: ['warn', 'Perlu suku cadang'], text: `Laporan Anda sudah masuk. Ambil ${lower(stage.part)} dari gudang atau ajukan pembelian, lalu pasang.`, rows: [['Langkah berikutnya', 'Siapkan suku cadang'], ['Yang bertindak', 'Anda']], action: 'Lanjutkan pekerjaan', short: 'Lanjutkan' };
+    if (stage?.kind === 'arrived') return { ...base, badge: ['ok', 'Suku cadang tiba'], text: `${stage.part} sudah diterima. Pasang lalu tutup pekerjaan ini.`, rows: [['Langkah berikutnya', 'Pasang suku cadang dan tutup pekerjaan'], ['Yang bertindak', 'Anda']], action: 'Pasang suku cadang & tutup pekerjaan', short: 'Pasang' };
+    if (stage?.kind === 'ordered') return { ...base, badge: ['info', 'Menunggu suku cadang'], text: `Pembelian ${lower(stage.part)} sedang diproses. Tugas ini berubah saat barangnya tiba.`, rows: [['Status pembelian', stage.step], ['Yang bertindak', 'Bagian pembelian']], action: 'Lihat pekerjaan', short: 'Lihat' };
+    if (stage?.kind === 'supervisor') return { ...base, badge: ['info', 'Menunggu supervisor'], text: 'Laporan Anda sudah masuk. Supervisor sedang menentukan langkah berikutnya.', rows: [['Langkah berikutnya', 'Supervisor meninjau laporan Anda'], ['Yang bertindak', 'Supervisor']], action: 'Lihat pekerjaan', short: 'Lihat' };
+    return {
+      ...base, badge: riskBadge(w.priority), text: fault ? FAULT[fault].symptom : w.description || w.title,
+      rows: [['Jadwal', when(w.scheduled_at)], ...(w.part ? [['Suku cadang', parts.data?.find(p => p.part_id === w.part)?.name ?? w.part] as [string, string]] : [])], action: 'Mulai pekerjaan', short: 'Mulai',
+    };
+  };
+  const held = (w: WorkOrder) => ['ordered', 'supervisor'].includes(stages.get(w.id)?.kind ?? '');
+  // Jobs waiting on someone else are listed apart, so they never sit on top or count as work for the technician.
+  const blocked = (mine.data?.items ?? []).filter(held).map(jobTask);
+
   const items: Task[] = [
-    ...(mine.data?.items ?? []).map((w): Task => {
-      const fault = jobFault(w);
-      return {
-        key: `wo:${w.id}`, plates: [w.pump_id, w.id], badge: riskBadge(w.priority), title: jobTitle(w), text: fault ? FAULT[fault].symptom : w.description || w.title,
-        rows: [['Jadwal', when(w.scheduled_at)], ...(w.part ? [['Suku cadang', parts.data?.find(p => p.part_id === w.part)?.name ?? w.part] as [string, string]] : [])], action: 'Mulai pekerjaan', short: 'Mulai', target: { to: 'work', order: w },
-      };
-    }),
+    ...(mine.data?.items ?? []).filter(w => !held(w)).map(jobTask),
     ...(questions.data?.items ?? []).map(c => caseTask(c, 'Jawab pertanyaan', 'Jawab')),
     ...unhandled.map((p): Task => {
       const fault = p.status.label ? FAULT[p.status.label] : undefined;
@@ -100,7 +132,7 @@ export function useTasks(role: UiRole, demo: boolean, me: string, pumps: Pump[] 
   const waiting = pos.filter(po => (po.status === 'PENDING_APPROVAL' && !approvals.includes(po)) || (po.status === 'APPROVED' && !send.includes(po)) || (po.status === 'DISPATCHED' && !poReceived(po) && !receive.includes(po)));
   const active = [...(boss ? [decisions, unassigned, escalated, running] : []), ...(tech ? [questions, mine, finished] : []), ...(demo && role !== 'procurement' ? [demoCases] : []), orders];
   return {
-    items, total: items.length + moreCases + moreOrders, moreCases, moreOrders, waiting, running: running.data?.items ?? [], finished: finished.data?.items ?? [], mine: mine.data?.items ?? null,
+    items, blocked, stage: (id: string) => stages.get(id) ?? null, total: items.length + moreCases + moreOrders, moreCases, moreOrders, waiting, running: running.data?.items ?? [], finished: finished.data?.items ?? [], mine: mine.data?.items ?? null,
     ready: active.every(q => q.data || q.error), failed: active.filter(q => q.error), refresh: () => { active.forEach(q => void q.refresh()); },
   };
 }
