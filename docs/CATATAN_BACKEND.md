@@ -119,3 +119,9 @@ Analisis bisa berjalan belasan detik dan frontend tidak tahu sedang sampai mana.
 - Tambahkan `sensors: {}` di `sim.profiles`, karena `check_sensor_validity` sekarang juga membaca batas fisik sensor dari sana.
 
 Dua perubahan ini belum dicoba.
+
+## 12. Pencarian Basis pengetahuan ditolak di mode demo
+
+`POST /api/knowledge/search` dan `POST /api/knowledge/ask` hanya membaca data, tapi `assertDemoRequestAllowed` di `backend/src/auth/auth.guard.ts` menolaknya karena tidak ada di `DEMO_WRITE_PREFIXES`. Untuk sementara frontend mematikan pencarian di mode demo.
+
+**Saran:** izinkan dua alamat itu untuk sesi demo. Setelah itu, hapus `demo={!!demoSession}` pada `KnowledgeBase` di `frontend/src/App.tsx`.

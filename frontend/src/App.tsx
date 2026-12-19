@@ -301,7 +301,7 @@ function Workspace({
         ? <TechnicianTasks name={user && !demoSession ? user.name || user.username : 'Teknisi'} tasks={tasks} workId={workId} onWork={(id) => navigate('tugas', id ?? undefined)} onOpen={openTask} onAsk={() => go('asisten')} onChanged={refresh} />
         : <MyTasks role={uiRole} tasks={tasks} ov={ov} flash={flash} onChanged={refresh} onOpen={openTask} onNavigate={go} />)}
       {tab === 'tim' && !demoSession && <TeamManagement role={role} />}
-      {tab === 'pengetahuan' && <KnowledgeBase />}
+      {tab === 'pengetahuan' && <KnowledgeBase demo={!!demoSession} />}
       {tab === 'performance' && (canSupervise(role) && !demoSession
         ? <PerformanceLab />
         : <div className="page"><p className="notice warn" role="status">Performance Lab hanya tersedia untuk owner atau supervisor di luar sesi demo.</p></div>)}

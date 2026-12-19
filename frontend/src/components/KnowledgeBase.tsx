@@ -1,286 +1,128 @@
-import { useEffect, useState, type FormEvent } from 'react';
-import {
-  api,
-  type KnowledgeAskResponse,
-  type KnowledgeDocumentSummary,
-  type KnowledgeExploreResponse,
-} from '../api';
-import { errorMessage } from '../usePolling';
+import { useRef, useState, type FormEvent } from 'react';
+import { api, type KnowledgeAskResponse, type KnowledgeDocumentSummary, type KnowledgeHit } from '../api';
+import { useAction } from '../useAction';
+import { RequestState, usePolling } from '../usePolling';
+import { Empty } from './ui';
 
-const APP_STATUS_LABEL: Record<KnowledgeDocumentSummary['applicability_status'], string> = {
-  general_reference: 'Referensi umum (non-spesifik aset)',
-  unverified_runtime_empty: 'Belum berlaku pada aset mana pun (applicability kosong)',
-  verified_assets_mapped: 'Terpetakan ke aset terverifikasi',
+const MATCH: Record<KnowledgeDocumentSummary['applicability_status'], string> = {
+  general_reference: 'Panduan umum, tidak khusus satu mesin.',
+  unverified_runtime_empty: 'Belum dipastikan cocok dengan mesin di pabrik ini.',
+  verified_assets_mapped: 'Sudah dicocokkan dengan mesin di pabrik ini.',
 };
+const EXAMPLES = ['Cara memasang LOTO', 'Tekanan nitrogen akumulator', 'Membersihkan pendingin oli', 'Uji kebocoran pompa'];
+const NO_FILTER = { document_number: '', manufacturer: '', model: '', series: '' };
 
-export default function KnowledgeBase() {
-  const [docs, setDocs] = useState<KnowledgeDocumentSummary[]>([]);
-  const [loading, setLoading] = useState(true);
-  const [loadErr, setLoadErr] = useState('');
+interface Result { query: string; hits: KnowledgeHit[]; answer: KnowledgeAskResponse | null }
 
-  const [query, setQuery] = useState('nitrogen 99,99% akumulator HAB');
-  const [manufacturer, setManufacturer] = useState('');
-  const [model, setModel] = useState('');
-  const [series, setSeries] = useState('');
-  const [docNo, setDocNo] = useState('');
-  const [busy, setBusy] = useState(false);
-  const [searchErr, setSearchErr] = useState('');
-  const [exploreRes, setExploreRes] = useState<KnowledgeExploreResponse | null>(null);
-  const [askRes, setAskRes] = useState<KnowledgeAskResponse | null>(null);
+/** The passage repeats its heading, holds "Label: text" lines, and may be cut off by the server. */
+function Passage({ hit }: { hit: KnowledgeHit }) {
+  const text = (hit.text.startsWith(`${hit.heading}.`) ? hit.text.slice(hit.heading.length + 1) : hit.text).trim();
+  const lines = text.split(/\r?\n/).filter((line) => line.trim());
+  return <>{lines.map((line, i) => {
+    const label = /^([A-Z][^:.]{2,28}): (.+)$/.exec(line);
+    const end = i === lines.length - 1 && !/[.!?)]$/.test(line.trim()) ? '…' : '';
+    return <p key={i}>{label ? <><b>{label[1]}:</b> {label[2]}</> : line}{end}</p>;
+  })}</>;
+}
 
-  useEffect(() => {
-    const ctrl = new AbortController();
-    setLoading(true);
-    api
-      .knowledgeDocuments(ctrl.signal)
-      .then((list) => {
-        setDocs(list);
-        setLoadErr('');
-      })
-      .catch((err: unknown) => {
-        if ((err as { name?: string })?.name !== 'AbortError') setLoadErr(errorMessage(err));
-      })
-      .finally(() => setLoading(false));
-    return () => ctrl.abort();
-  }, []);
+function DocumentRow({ doc, onSearch }: { doc: KnowledgeDocumentSummary; onSearch?: () => void }) {
+  return <li><details>
+    <summary><span>{doc.title}</span><small>{[doc.manufacturer, doc.document_number, `${doc.chunk_count} bagian`].filter(Boolean).join(', ')}</small></summary>
+    <p className="sub">{MATCH[doc.applicability_status]}</p>
+    <ul className="doc-sections">{doc.sections.map((s) => <li key={`${s.section}-${s.heading}`}><span className="mono">{s.section}</span><span>{s.heading}{s.printed_page ? `, halaman ${s.printed_page}` : ''}</span></li>)}</ul>
+    {(onSearch || doc.url) && <p className="row wrap">
+      {onSearch && <button type="button" className="btn" onClick={onSearch}>Cari di manual ini</button>}
+      {doc.url && <a href={doc.url} target="_blank" rel="noreferrer">Buka sumbernya (tab baru)</a>}</p>}
+    <details className="doc-origin"><summary>Asal dokumen</summary><dl className="plain-rows">
+      {([['Penerbit', doc.publisher], ['Revisi', doc.revision], ['Salinan dari', doc.source_host], ['Hak isi', doc.rights_status], ['Nama file', doc.file], ['SHA-256', doc.source_sha256]] as const)
+        .map(([label, value]) => value && <div key={label}><dt>{label}</dt><dd>{value}</dd></div>)}
+    </dl></details>
+  </details></li>;
+}
 
-  const payload = () => ({
-    query: query.trim(),
-    k: 5,
-    manufacturer: manufacturer.trim() || undefined,
-    model: model.trim() || undefined,
-    series: series.trim() || undefined,
-    document_number: docNo.trim() || undefined,
-  });
+export default function KnowledgeBase({ demo = false }: { demo?: boolean }) {
+  const library = usePolling(api.knowledgeDocuments, 300000, true, ['knowledge-documents'], 300000);
+  const docs = library.data ?? [];
+  const [query, setQuery] = useState('');
+  const [filter, setFilter] = useState(NO_FILTER);
+  const [result, setResult] = useState<Result | null>(null);
+  const [asking, setAsking] = useState(false);
+  const { busy, error, run } = useAction();
+  const input = useRef<HTMLInputElement>(null);
+  const filtered = Object.values(filter).some((v) => v.trim());
+  const numbered = docs.filter((d) => d.document_number);
+  const makers = [...new Set(docs.flatMap((d) => d.manufacturer ?? []))];
 
-  const runSearch = async (e?: FormEvent) => {
-    e?.preventDefault();
-    if (!query.trim() || busy) return;
-    setBusy(true);
-    setSearchErr('');
-    try {
-      const res = await api.knowledgeSearch(payload());
-      setExploreRes(res);
-      setAskRes(null);
-    } catch (err: unknown) {
-      setSearchErr(errorMessage(err));
-    } finally {
-      setBusy(false);
-    }
+  const search = (text: string, ask: boolean) => {
+    const q = text.trim();
+    if (!q || demo) return;
+    setAsking(ask);
+    const value = (v: string) => v.trim() || undefined;
+    const body = { query: q, k: 5, document_number: value(filter.document_number), manufacturer: value(filter.manufacturer), model: value(filter.model), series: value(filter.series) };
+    void run(async () => {
+      const reply = ask ? await api.knowledgeAsk(body) : null;
+      const { hits } = reply ?? await api.knowledgeSearch(body);
+      setResult({ query: q, hits, answer: reply });
+    });
   };
+  const submit = (event: FormEvent) => { event.preventDefault(); search(query, false); };
+  const set = (key: keyof typeof NO_FILTER) => (event: { target: { value: string } }) => setFilter({ ...filter, [key]: event.target.value });
+  const searchIn = (number: string) => { setFilter({ ...NO_FILTER, document_number: number }); input.current?.focus(); };
+  const answer = result?.answer;
 
-  const runAsk = async () => {
-    if (!query.trim() || busy) return;
-    setBusy(true);
-    setSearchErr('');
-    try {
-      const res = await api.knowledgeAsk(payload());
-      setAskRes(res);
-      setExploreRes({
-        context: res.context,
-        read_only: res.read_only,
-        applicability_disclaimer: res.applicability_disclaimer,
-        hits: res.hits,
-      });
-    } catch (err: unknown) {
-      setSearchErr(errorMessage(err));
-    } finally {
-      setBusy(false);
-    }
-  };
+  return <div className="page knowledge-page">
+    <div className="page-head"><div><h1>Basis pengetahuan</h1><p>Cari isi panduan perawatan dan manual pabrikan. Halaman ini hanya untuk membaca.</p></div></div>
 
-  const totalChunks = docs.reduce((s, d) => s + d.chunk_count, 0);
-  const specificDocs = docs.filter((d) => d.scope === 'specific').length;
-  const generalDocs = docs.filter((d) => d.scope === 'general').length;
-
-  return (
-    <div className="page">
-      <div className="head-row">
-        <div>
-          <h1>Basis Pengetahuan &amp; Referensi Manual</h1>
-          <p className="sub">
-            Konteks eksplorasi <strong>read-only</strong>: menampilkan referensi dokumen teknis tanpa mengklaim
-            applicability terhadap aset pabrik dan tanpa memicu work order atau pengadaan.
-          </p>
+    <section className="card card-b knowledge-search" aria-label="Cari di manual">
+      <form onSubmit={submit}>
+        <label className="field" htmlFor="knowledge-query">Apa yang ingin Anda cari?</label>
+        <div className="knowledge-bar">
+          <input ref={input} id="knowledge-query" className="input" type="search" maxLength={500} disabled={demo} placeholder="Misalnya: tekanan nitrogen akumulator" value={query} onChange={(e) => setQuery(e.target.value)} />
+          <button type="submit" className="btn primary" disabled={demo || busy || !query.trim()}>{busy && !asking ? 'Mencari…' : 'Cari'}</button>
+          <button type="button" className="btn" disabled={demo || busy || !query.trim()} onClick={() => search(query, true)}>{busy && asking ? 'Mencari jawaban…' : 'Minta jawaban'}</button>
         </div>
-      </div>
+        {demo ? <p className="sub">Pencarian belum tersedia di mode demo. Daftar dokumen di bawah tetap bisa dibuka.</p>
+          : <div className="knowledge-examples">{EXAMPLES.map((x) => <button key={x} type="button" className="chip" disabled={busy} onClick={() => { setQuery(x); search(x, false); }}>{x}</button>)}</div>}
+        {!demo && <details><summary>Persempit pencarian{filtered ? ' (aktif)' : ''}</summary>
+          <div className="knowledge-filters">
+            <label className="field">Dokumen<select className="sel" value={filter.document_number} onChange={set('document_number')}><option value="">Semua dokumen</option>{numbered.map((d) => <option key={d.file} value={d.document_number!}>{d.document_number}, {d.title}</option>)}</select></label>
+            <label className="field">Produsen<select className="sel" value={filter.manufacturer} onChange={set('manufacturer')}><option value="">Semua produsen</option>{makers.map((m) => <option key={m}>{m}</option>)}</select></label>
+            <label className="field">Model<input className="input" placeholder="Misalnya: HAB" value={filter.model} onChange={set('model')} /></label>
+            <label className="field">Seri<input className="input" placeholder="Misalnya: 4X" value={filter.series} onChange={set('series')} /></label>
+          </div></details>}
+        {filtered && <p className="row wrap knowledge-active"><span>Hanya mencari di: {Object.values(filter).filter((v) => v.trim()).join(', ')}</span><button type="button" className="link-button" onClick={() => setFilter(NO_FILTER)}>Cari di semua dokumen</button></p>}
+      </form>
+      {error && <p className="notice bad" role="alert">{error}</p>}
+    </section>
 
-      <p className="notice warn" role="note">
-        <strong>Pemisahan Konteks:</strong> Diagnosis aset tetap mewajibkan verifikasi identitas komponen dan bukti
-        applicability. Dokumen pabrikan berstatus <code>applicability: []</code> hanya dapat ditelusuri di halaman ini.
-      </p>
+    <div aria-live="polite" aria-busy={busy}>{result && <section className="knowledge-results" aria-labelledby="knowledge-result-title">
+      <div className="row wrap knowledge-result-head"><h2 id="knowledge-result-title">{result.hits.length ? `${result.hits.length} bagian paling cocok untuk “${result.query}”` : `Tidak ada hasil untuk “${result.query}”`}</h2>
+        <button type="button" className="btn" onClick={() => { setResult(null); setQuery(''); input.current?.focus(); }}>Hapus hasil</button></div>
+      {answer && <div className={`card card-b knowledge-answer${answer.abstained ? ' is-unsure' : ''}`}>
+        <h3>{answer.abstained ? 'Manual belum cukup untuk menjawab' : answer.mode === 'llm_grounded' ? 'Jawaban AI dari manual' : 'Kutipan langsung dari manual'}</h3>
+        <p className="knowledge-text">{answer.mode === 'extractive_grounded' ? 'Tidak ada jawaban yang disusun AI. Baca bagian manual yang paling cocok di bawah ini.' : answer.answer}</p>
+        {answer.mode === 'llm_grounded' && <p className="sub">Tanda seperti [E1] menunjuk ke bagian manual di bawah.</p>}
+      </div>}
+      {result.hits.length > 0 ? <>
+        <p className="notice warn">{answer?.safety_notice ?? 'Isi ini belum tentu cocok dengan mesin Anda. Pastikan dulu tipe komponennya sebelum dipakai untuk bekerja.'}</p>
+        <ol className="card knowledge-hits">{result.hits.map((hit, i) => <li key={`${hit.source}-${hit.locator}-${i}`}>
+          <h3>{answer?.mode === 'llm_grounded' && <span className="mono">E{i + 1} </span>}{hit.heading}</h3>
+          <p className="sub">{hit.citation}{hit.document?.url && <>. <a href={hit.document.url} target="_blank" rel="noreferrer">Buka sumbernya (tab baru)</a></>}</p>
+          <Passage hit={hit} />
+        </li>)}</ol>
+      </> : !answer && <p>{filtered ? 'Coba cari di semua dokumen, atau pakai kata lain.' : 'Coba kata yang lebih umum, misalnya nama bagian mesinnya.'}</p>}
+    </section>}</div>
 
-      {/* Document Overview */}
-      <section className="grid-4" aria-label="Ringkasan Basis Pengetahuan" style={{ marginTop: 16 }}>
-        <div className="card">
-          <div className="sub">Total Dokumen</div>
-          <div style={{ fontSize: '1.5rem', fontWeight: 700 }}>{docs.length}</div>
-        </div>
-        <div className="card">
-          <div className="sub">Referensi Umum / Spesifik</div>
-          <div style={{ fontSize: '1.5rem', fontWeight: 700 }}>{generalDocs} / {specificDocs}</div>
-        </div>
-        <div className="card">
-          <div className="sub">Total Bagian Terindeks</div>
-          <div style={{ fontSize: '1.5rem', fontWeight: 700 }}>{totalChunks}</div>
-        </div>
-        <div className="card">
-          <div className="sub">Mode Eksplorasi</div>
-          <div style={{ fontSize: '1rem', fontWeight: 600 }}>Read-only · Non-aset</div>
-        </div>
-      </section>
-
-      {/* Search Playground & Evidence Q&A */}
-      <section className="card" style={{ marginTop: 16 }} aria-label="Search Playground dan Tanya Berbasis Bukti">
-        <h2>Eksplorasi Referensi &amp; Tanya Jawab Berbasis Bukti</h2>
-        <form onSubmit={runSearch} className="col" style={{ gap: 10, marginTop: 10 }}>
-          <div className="row wrap" style={{ gap: 8 }}>
-            <input
-              className="inp"
-              style={{ flex: '2 1 280px' }}
-              aria-label="Pertanyaan atau kata kunci referensi"
-              placeholder="Contoh: nitrogen 99,99% akumulator HAB atau jadwal pemeriksaan berkala"
-              value={query}
-              onChange={(e) => setQuery(e.target.value)}
-            />
-            <input
-              className="inp"
-              style={{ flex: '1 1 130px' }}
-              aria-label="Filter produsen"
-              placeholder="Produsen (mis. Bosch Rexroth)"
-              value={manufacturer}
-              onChange={(e) => setManufacturer(e.target.value)}
-            />
-            <input
-              className="inp"
-              style={{ flex: '1 1 100px' }}
-              aria-label="Filter model"
-              placeholder="Model (mis. HAB)"
-              value={model}
-              onChange={(e) => setModel(e.target.value)}
-            />
-            <input
-              className="inp"
-              style={{ flex: '1 1 90px' }}
-              aria-label="Filter seri"
-              placeholder="Seri (mis. 4X)"
-              value={series}
-              onChange={(e) => setSeries(e.target.value)}
-            />
-            <input
-              className="inp"
-              style={{ flex: '1 1 120px' }}
-              aria-label="Filter nomor dokumen"
-              placeholder="No. Dok (RE 50170-B)"
-              value={docNo}
-              onChange={(e) => setDocNo(e.target.value)}
-            />
-          </div>
-          <div className="row wrap" style={{ gap: 8 }}>
-            <button type="submit" className="btn pri" disabled={busy || !query.trim()}>
-              {busy ? 'Memproses...' : 'Cari Referensi'}
-            </button>
-            <button type="button" className="btn" disabled={busy || !query.trim()} onClick={runAsk}>
-              Tanya Berbasis Bukti
-            </button>
-          </div>
-        </form>
-
-        {searchErr && <p className="notice err" role="alert" style={{ marginTop: 10 }}>{searchErr}</p>}
-
-        {askRes && (
-          <div className="card" style={{ marginTop: 12, borderLeft: '4px solid var(--acc)' }}>
-            <div className="row wrap" style={{ justifyContent: 'space-between', alignItems: 'center' }}>
-              <strong>{askRes.abstained ? 'Abstention (Bukti Tidak Mencukupi)' : 'Jawaban Berbasis Bukti'}</strong>
-              <span className="sub">Mode: <code>{askRes.mode}</code> · Read-only</span>
-            </div>
-            <p style={{ whiteSpace: 'pre-wrap', marginTop: 8 }}>{askRes.answer}</p>
-            <p className="notice warn" style={{ marginTop: 8 }}>{askRes.safety_notice}</p>
-          </div>
-        )}
-
-        {exploreRes && (
-          <div style={{ marginTop: 12 }}>
-            <div className="sub" style={{ marginBottom: 8 }}>{exploreRes.applicability_disclaimer}</div>
-            {exploreRes.hits.length === 0 ? (
-              <p className="sub">Tidak ada bagian referensi yang cocok dengan query dan filter saat ini.</p>
-            ) : (
-              <div className="col" style={{ gap: 8 }}>
-                {exploreRes.hits.map((h, idx) => (
-                  <article key={`${h.source}-${h.locator}-${idx}`} className="card">
-                    <div className="row wrap" style={{ justifyContent: 'space-between', gap: 8 }}>
-                      <strong>{h.heading}</strong>
-                      <span className="sub">Skor: <code>{h.score.toFixed(3)}</code> · {h.scope ?? 'general'}</span>
-                    </div>
-                    <p style={{ marginTop: 6 }}>{h.text}</p>
-                    <div className="sub" style={{ marginTop: 6 }}>
-                      <strong>Sitasi:</strong> {h.citation}
-                      {h.document?.url && (
-                        <>
-                          {' · '}
-                          <a href={h.document.url} target="_blank" rel="noreferrer">
-                            Tautan sumber resmi
-                          </a>
-                        </>
-                      )}
-                    </div>
-                  </article>
-                ))}
-              </div>
-            )}
-          </div>
-        )}
-      </section>
-
-      {/* Document Library, Metadata, Provenance & Applicability Status */}
-      <section style={{ marginTop: 16 }} aria-label="Pustaka Dokumen">
-        <h2>Pustaka Dokumen &amp; Provenance</h2>
-        {loading && <p className="sub">Memuat daftar dokumen...</p>}
-        {loadErr && <p className="notice err">{loadErr}</p>}
-        <div className="col" style={{ gap: 10, marginTop: 10 }}>
-          {docs.map((d) => (
-            <article key={d.file} className="card">
-              <div className="row wrap" style={{ justifyContent: 'space-between', gap: 8 }}>
-                <div>
-                  <strong>{d.title}</strong>
-                  <div className="sub">
-                    File: <code>{d.file}</code> · Bagian: {d.chunk_count} · Scope: <code>{d.scope}</code>
-                  </div>
-                </div>
-                <span className={`pill ${d.applicability_status === 'verified_assets_mapped' ? 'ok' : ''}`}>
-                  {APP_STATUS_LABEL[d.applicability_status]}
-                </span>
-              </div>
-
-              {(d.manufacturer || d.document_number || d.rights_status) && (
-                <div className="sub" style={{ marginTop: 8, display: 'grid', gap: 4 }}>
-                  <div>
-                    <strong>Produsen / Penerbit:</strong> {d.manufacturer ?? '-'} / {d.publisher ?? '-'}
-                    {d.source_host && <> · <strong>Host salinan:</strong> {d.source_host}</>}
-                  </div>
-                  <div>
-                    <strong>Dokumen:</strong> {d.document_number ?? '-'} (rev. {d.revision ?? '-'}) ·{' '}
-                    <strong>Hak konten:</strong> <code>{d.rights_status ?? '-'}</code>
-                  </div>
-                  {d.source_sha256 && (
-                    <div>
-                      <strong>SHA-256 sumber:</strong> <code>{d.source_sha256}</code>
-                    </div>
-                  )}
-                  {d.url && (
-                    <div>
-                      <strong>Sumber resmi:</strong>{' '}
-                      <a href={d.url} target="_blank" rel="noreferrer">
-                        {d.url}
-                      </a>
-                    </div>
-                  )}
-                </div>
-              )}
-            </article>
-          ))}
-        </div>
-      </section>
-    </div>
-  );
+    <section aria-labelledby="knowledge-library-title">
+      <h2 id="knowledge-library-title" className="knowledge-library-title">Semua dokumen</h2>
+      {(library.error || !library.data) && <RequestState {...library} retry={library.refresh} showUpdated={false} />}
+      {library.data && (!docs.length ? <Empty>Belum ada dokumen.</Empty> : <div className="knowledge-library">
+        {([['Panduan perawatan', 'general'], ['Manual pabrikan', 'specific']] as const).map(([title, scope]) => {
+          const list = docs.filter((d) => d.scope === scope);
+          return list.length > 0 && <div key={scope} className="card card-b"><h3>{title}</h3>
+            <ul className="doc-list">{list.map((d) => <DocumentRow key={d.file} doc={d} onSearch={d.document_number && !demo ? () => searchIn(d.document_number!) : undefined} />)}</ul></div>;
+        })}
+      </div>)}
+    </section>
+  </div>;
 }
