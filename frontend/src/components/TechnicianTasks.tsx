@@ -89,8 +89,12 @@ function StageNotice({ order, stage, onNeed }: { order: WorkOrder; stage: JobSta
 
 type Outcome = 'fixed' | 'part' | 'other';
 function Report({ order, fault, onBack, onSent }: { order: WorkOrder; fault: string | null; onBack: () => void; onSent: (result: { title: string; text: string; next?: TaskTarget }) => void }) {
-  const known = order.component_id ?? (fault ? `${order.pump_id}:${fault}` : null);
   const [outcome, setOutcome] = useState<Outcome | null>(null);
+  // A job made without a machine part still belongs to a case that may already name one; the backend refuses any other part.
+  const kase = useQuery({ queryKey: ['case', order.case_id], queryFn: ({ signal }) => api.getCase(order.case_id, signal), enabled: !!order.case_id && !order.component_id }, queryClient);
+  const caseLoading = !!order.case_id && !order.component_id && kase.isLoading;
+  const fromCase = order.component_id ? null : kase.data?.component_id ?? null;
+  const known = order.component_id ?? fromCase ?? (fault ? `${order.pump_id}:${fault}` : null);
   const [picked, setPicked] = useState(''), [needName, setNeedName] = useState('');
   const componentId = known ?? (picked || null);
   const [found, setFound] = useState(''), [did, setDid] = useState(''), [check, setCheck] = useState('');
@@ -101,7 +105,8 @@ function Report({ order, fault, onBack, onSent }: { order: WorkOrder; fault: str
   const [busy, setBusy] = useState(false), [error, setError] = useState('');
   const lock = useRef(false);
   // A job opened by hand may not say which part of the machine failed; the technician picks it here.
-  const comps = useQuery({ queryKey: ['components', order.pump_id], queryFn: ({ signal }) => api.components(order.pump_id, signal), enabled: !known && (outcome === 'part' || outcome === 'other') }, queryClient);
+  const comps = useQuery({ queryKey: ['components', order.pump_id], queryFn: ({ signal }) => api.components(order.pump_id, signal), enabled: (!known || !!fromCase) && (outcome === 'part' || outcome === 'other') }, queryClient);
+  const caseName = fromCase ? comps.data?.find(c => c.id === fromCase)?.name ?? null : null;
   const detail = useQuery({ queryKey: ['component-detail', componentId], queryFn: ({ signal }) => api.componentDetail(componentId!, signal), enabled: !!componentId && outcome === 'part' }, queryClient);
   const parts = detail.data?.compatible_parts.filter(p => p.eligible) ?? [];
   const part = parts.find(p => p.spare_part_id === partId) ?? parts[0];
@@ -109,7 +114,7 @@ function Report({ order, fault, onBack, onSent }: { order: WorkOrder; fault: str
   const noPart = outcome === 'part' && detail.isSuccess && !part;
   useUnsavedChanges(!!found || !!did || !!check || busy);
 
-  const missing = !outcome ? 'Pilih dulu hasil pekerjaannya.' : outcome === 'fixed' && order.can_complete === false ? 'Akun Anda tidak dapat menutup pekerjaan ini. Hubungi supervisor.'
+  const missing = !outcome ? 'Pilih dulu hasil pekerjaannya.' : outcome !== 'fixed' && caseLoading ? 'Tunggu sebentar, data kasus sedang dimuat.' : outcome === 'fixed' && order.can_complete === false ? 'Akun Anda tidak dapat menutup pekerjaan ini. Hubungi supervisor.'
     : outcome !== 'fixed' && !componentId ? 'Pilih dulu bagian mesin yang rusak.' : found.trim().length < 3 ? 'Isi dulu apa yang Anda temukan.' : outcome === 'fixed' && !did.trim() ? 'Isi dulu apa yang Anda lakukan.' : outcome === 'fixed' && listedPart && installed === null ? 'Pilih dulu apakah suku cadangnya dipasang.'
       : outcome === 'part' && detail.isLoading ? 'Tunggu sebentar, daftar suku cadang sedang dimuat.'
         : outcome === 'part' && detail.error ? 'Daftar suku cadang gagal dimuat. Coba lagi.' : noPart && needName.trim().length < 2 ? 'Tulis dulu suku cadang yang dibutuhkan.' : '';
@@ -132,7 +137,10 @@ function Report({ order, fault, onBack, onSent }: { order: WorkOrder; fault: str
         await api.createVerification({ ...(order.case_id ? { case_id: order.case_id } : {}), pump_id: order.pump_id, component_id: componentId!, status: 'needs_investigation', findings: found.trim(), uncertainty_reason: `Teknisi menilai masalahnya bukan di ${name}.` });
         onSent({ title: 'Temuan tersimpan', text: `${order.id} tetap terbuka. Beri tahu supervisor Anda supaya pemeriksaan diarahkan ke bagian lain.` });
       }
-    } catch (e: unknown) { setError(errorMessage(e)); } finally { lock.current = false; setBusy(false); }
+    } catch (e: unknown) {
+      const text = errorMessage(e);
+      setError(/instance komponen lain/i.test(text) ? 'Kasus ini tercatat untuk bagian mesin yang lain. Laporkan bagian yang tercatat di kasus, atau minta supervisor membuat kasus baru untuk bagian ini.' : text);
+    } finally { lock.current = false; setBusy(false); }
   };
   const pick = (value: Outcome, label: string, text: string) => <label className={`choice${outcome === value ? ' is-on' : ''}`}><input type="radio" name="outcome" checked={outcome === value} disabled={busy} onChange={() => setOutcome(value)} /><span><b>{label}</b><small>{text}</small></span></label>;
 
@@ -142,7 +150,8 @@ function Report({ order, fault, onBack, onSent }: { order: WorkOrder; fault: str
       {pick('part', 'Perlu ganti suku cadang', 'Pekerjaan tetap terbuka sampai barangnya terpasang.')}
       {pick('other', `Masalahnya bukan di ${fault ? FAULT[fault].part : 'bagian ini'}`, 'Pekerjaan tetap terbuka untuk diperiksa lagi.')}
     </fieldset>
-    {outcome && outcome !== 'fixed' && !known && (comps.error ? <p className="form-error" role="alert">{errorMessage(comps.error)} <button type="button" className="btn sm" onClick={() => void comps.refetch()}>Coba lagi</button></p>
+    {outcome && outcome !== 'fixed' && fromCase && <p className="sub" role="status">Bagian mesin yang tercatat di kasus: <b>{caseName ?? 'memuat…'}</b>. Kalau yang rusak bagian lain, pilih "{`Masalahnya bukan di ${fault ? FAULT[fault].part : 'bagian ini'}`}" dan tulis temuannya.</p>}
+    {outcome && outcome !== 'fixed' && !known && !caseLoading && (comps.error ? <p className="form-error" role="alert">{errorMessage(comps.error)} <button type="button" className="btn sm" onClick={() => void comps.refetch()}>Coba lagi</button></p>
       : <label className="field">Bagian mesin yang rusak<select className="sel" value={picked} disabled={busy || !comps.data} onChange={e => { setPicked(e.target.value); setPartId(''); }}><option value="">{comps.data ? 'Pilih bagian mesin' : 'Memuat…'}</option>{comps.data?.map(c => <option key={c.id} value={c.id}>{c.name}</option>)}</select></label>)}
     {outcome === 'part' && componentId && (detail.isLoading ? <p className="sub">Memuat suku cadang yang cocok…</p> : detail.error ? <p className="form-error" role="alert">{errorMessage(detail.error)} <button type="button" className="btn sm" onClick={() => void detail.refetch()}>Coba lagi</button></p> : noPart ? <>
       <p className="notice warn">Belum ada suku cadang yang disetujui untuk bagian ini. Anda tetap bisa mengirim laporan. Tulis barang yang dibutuhkan, lalu supervisor yang memilihkan suku cadang yang cocok.</p>
