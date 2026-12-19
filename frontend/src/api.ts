@@ -152,6 +152,9 @@ export const api = {
   saveComponentIdentity: (id: string | null, body: Record<string, string | boolean>) => post<AssetComponentSummary>(
     id ? `/components/${encodeURIComponent(id)}/identity` : '/components', body,
   ),
+  reviewCompatibility: (componentId: string, body: { spare_part_id: string; source: string; decision: 'verified' | 'rejected'; review_note: string }) => post(
+    `/components/${encodeURIComponent(componentId)}/compatibilities`, body,
+  ),
   verifications: (params: { case_id?: string; component_id?: string } = {}, signal?: AbortSignal) => {
     const q = new URLSearchParams();
     if (params.case_id) q.set('case_id', params.case_id);

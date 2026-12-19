@@ -8,6 +8,7 @@ import { poName, type UiRole } from '../tasks';
 import { errorMessage, useAction } from '../useAction';
 import { useUnsavedChanges } from '../useUnsavedChanges';
 import AssetIdentityForm from './AssetIdentityForm';
+import PartApprovalForm from './PartApprovalForm';
 import GroupedNumberInput, { groupNumber } from './GroupedNumberInput';
 import LoadingSkeleton from './LoadingSkeleton';
 import OrderDetail, { poBadge } from './OrderDetail';
@@ -143,7 +144,7 @@ function NewPurchase({ ov, role, target, flash, onBack, onHome, onCreated }: { o
     {latest && <p className="sub">Pemeriksaan terakhir ({latest.id}): {LAST_CHECK[latest.status] ?? latest.status}.</p>}
     <fieldset className="choices" aria-label="Hasil pemeriksaan">{verdictCard('confirmed_part', 'Perlu ganti suku cadang', 'Lanjut ke cek stok gudang.')}{verdictCard('needs_investigation', 'Belum yakin', 'Pembelian ditahan sampai diperiksa lagi.')}{verdictCard('rejected_false_alarm', 'Ternyata tidak rusak', 'Tidak perlu membeli apa pun.')}</fieldset>
     {!verdict ? null : verdict !== 'confirmed_part' ? <label className="field">Apa yang membuat Anda ragu? (boleh dikosongkan)<input className="input" value={doubt} disabled={busy} onChange={(e) => setDoubt(e.target.value)} /></label>
-      : !usable.length ? <p className="notice warn">Belum ada suku cadang yang disetujui untuk {component?.name ?? 'bagian ini'}. {boss ? 'Daftarkan di bagian Data mesin dan komponen di bawah.' : 'Minta supervisor mendaftarkannya dulu.'}</p>
+      : !usable.length ? <p className="notice warn">Belum ada suku cadang yang disetujui untuk {component?.name ?? 'bagian ini'}. {boss ? 'Setujui dulu di bagian Suku cadang yang boleh dipakai di bawah.' : 'Minta supervisor menyetujuinya dulu.'}</p>
         : <><label className="field">Suku cadang yang cocok<select className="sel" value={partId} disabled={busy} onChange={(e) => setPartChoice(e.target.value)}>{parts.map((p) => <option key={p.id} value={p.spare_part_id} disabled={!p.eligible}>{p.part_name} ({p.part_number}){p.eligible ? '' : ', belum disetujui'}</option>)}</select></label>{quantity}</>}
     <label className="field">Apa yang Anda temukan?<textarea className="textarea" rows={3} value={findings} disabled={busy} placeholder="Contoh: seal aus dan oli merembes" onChange={(e) => setFindings(e.target.value)} /></label>
     <details><summary>Ubah tingkat bahaya (boleh dilewati)</summary><label className="field">Tingkat bahaya menurut Anda<select className="sel" value={severity} onChange={(e) => setSeverity(e.target.value as typeof severity)}><option value="">Ikuti penilaian sistem</option><option value="waspada">Waspada</option><option value="kritis">Kritis</option></select></label></details>
@@ -183,6 +184,7 @@ function NewPurchase({ ov, role, target, flash, onBack, onHome, onCreated }: { o
       <div className="detail-main">{main}
         {step > 0 && role !== 'procurement' && !reserved && <p><button type="button" className="link-button" onClick={() => { setRecheck(true); setBuyAnyway(false); }}>Ubah hasil pemeriksaan</button></p>}
         {!!detail.data?.manual_references?.length && <details className="card card-b"><summary>Sumber di buku manual</summary><ul>{detail.data.manual_references.map((r) => <li key={r.citation}>{r.citation}{r.scope === 'general' ? ' (umum)' : ''}</li>)}</ul></details>}
+        {boss && detail.data && <PartApprovalForm key={componentId} component={detail.data} onSaved={() => detail.refetch()} />}
         {boss && <AssetIdentityForm key={pumpId} pumpId={pumpId} simulator={detail.data?.is_demo ?? ov.pumps.find((p) => p.id === pumpId)?.is_demo ?? true} component={detail.data} onSaved={async (id) => { reset(); await comps.refetch(); if (id && id !== componentId) setWanted(id); else if (componentId) await detail.refetch(); }} />}
       </div>
       <aside className={`card card-b detail-action form-stack${step === 2 ? '' : ' is-plain'}`} aria-label={step === 2 ? 'Ringkasan pembelian' : 'Mesin yang dipilih'}>
