@@ -8,6 +8,7 @@ Isinya hal-hal yang terlihat salah di layar, tetapi penyebabnya ada di backend. 
 
 | No | Masalah | Prioritas |
 |---|---|---|
+| 13 | Di server online semua mesin "Data kedaluwarsa", tidak ada data sensor live | Tinggi, sementara diperbaiki dengan `SIM_ON_READ` |
 | 11 | Lima tes `phase-i1` gagal setelah `main` digabung ke `yafi` | Tinggi, menahan merge ke `main` |
 | 1 | Bukti LOTO hanya tersimpan di browser teknisi | Tinggi, menyangkut keselamatan |
 | 2 | Mesin kritis tidak dibuatkan masalah saat pemantauan otomatis mati | Tinggi |
@@ -19,6 +20,7 @@ Isinya hal-hal yang terlihat salah di layar, tetapi penyebabnya ada di backend. 
 | 7 | Demo: tombol periksa mesin selalu ditolak | Rendah, perlu keputusan |
 | 8 | Proses analisis tidak mengirim kemajuan | Opsional |
 | 9 | Kata sandi yang lupa tidak bisa diganti siapa pun | Sedang |
+| 12 | Pencarian Basis pengetahuan ditolak di mode demo | Rendah |
 
 ## 1. Bukti LOTO hanya tersimpan di browser teknisi
 
@@ -125,3 +127,32 @@ Dua perubahan ini belum dicoba.
 `POST /api/knowledge/search` dan `POST /api/knowledge/ask` hanya membaca data, tapi `assertDemoRequestAllowed` di `backend/src/auth/auth.guard.ts` menolaknya karena tidak ada di `DEMO_WRITE_PREFIXES`. Untuk sementara frontend mematikan pencarian di mode demo.
 
 **Saran:** izinkan dua alamat itu untuk sesi demo. Setelah itu, hapus `demo={!!demoSession}` pada `KnowledgeBase` di `frontend/src/App.tsx`.
+
+## 13. Di server online semua mesin "Data kedaluwarsa", tidak ada data sensor live
+
+Ditambahkan 20 Desember 2026, dari commit `6193938`.
+
+**Yang terjadi.** Di situs yang sudah online, Pump-01 sampai Pump-06 semuanya berlabel "Data kedaluwarsa". Status mesin, diagnosis otomatis, dan peta fasilitas jadi tidak berguna karena tidak ada data baru.
+
+**Penyebab.**
+- `staleReading()` di `backend/src/domain.ts` menganggap data kedaluwarsa bila bacaan terakhir lebih tua dari `DATA_STALE_SECONDS` (bawaan 600 detik).
+- Satu-satunya kode yang menulis ke tabel `sensor_readings` adalah simulator (`backend/src/sim/sim.service.ts`, baris 91 untuk detak biasa dan baris 150 untuk pemulihan setelah perintah kerja ditutup). Tidak ada endpoint untuk menerima data dari sensor sungguhan.
+- `backend/vercel.json` mengisi `"SIM_ENABLED": "false"`. Simulator perlu proses yang terus jalan dan berdetak tiap `TICK_SECONDS`, sedangkan fungsi Vercel hanya hidup saat ada request. Jadi tidak ada bacaan baru yang masuk.
+- `/api/health` di `manualmechanic-api.vercel.app` sehat dan database terhubung. Masalahnya hanya tidak ada yang mengisi data.
+
+**Yang dibutuhkan.** Pilih salah satu, atau keduanya:
+1. Untuk produksi: endpoint penerima data, misalnya `POST /api/readings` berisi `pump_id`, `ts`, `features`, dilindungi API key khusus perangkat. Data diisi gateway atau perangkat di pabrik. Validasi `features` sama dengan yang dipakai `check_sensor_validity`.
+2. Untuk demo online: endpoint detak, misalnya `POST /api/sim/tick` (dilindungi secret), yang menjalankan satu langkah simulator untuk semua pompa. Panggil secara terjadwal, misalnya lewat GitHub Actions `schedule` tiap 5 menit, supaya data tidak pernah lebih tua dari 10 menit. Cron Vercel paket Hobby hanya sekali sehari, jadi tidak cukup. Cara lain: jalankan backend di host yang selalu menyala dengan `SIM_ENABLED=true` (blueprint `render.yaml` sudah ada, tapi paket gratis Render tidur kalau tidak dipakai).
+
+**Jangan** menaikkan `DATA_STALE_SECONDS` untuk menyembunyikan label ini. Itu membuat data lama terlihat seperti kondisi terkini.
+
+**Dari sisi frontend.** Belum ada perubahan. Setelah ada sumber data, label akan hilang dengan sendirinya.
+
+**Perbaikan sementara (20 Desember 2026, dikerjakan di branch `yafi` atas permintaan Yafi).** Pengaturan baru `SIM_ON_READ`:
+- `SimService.topUp()` di `backend/src/sim/sim.service.ts`. Bila `SIM_ON_READ=true` dan `SIM_ENABLED=false`, setiap kali `recent()` membaca data, pompa `is_demo` yang bacaan terakhirnya lebih dari 30 detik lalu diisi sampai 40 bacaan sehat (cukup untuk jendela model `CONFIG.WINDOW`), berjarak `TICK_SECONDS`, berakhir di waktu sekarang. Pompa yang bukan `is_demo` tidak pernah disentuh.
+- Paling sering sekali tiap 30 detik per instance. `pg_try_advisory_xact_lock(157002)` mencegah dua instance mengisi bersamaan. Bila gagal, hanya dicatat di log dan tidak menggagalkan request.
+- Data lama dipangkas ke 240 bacaan per pompa demo, sama seperti simulator biasa (`prune()`).
+- `backend/vercel.json` sekarang mengisi `"SIM_ON_READ": "true"`. `overview.simulator` bernilai true, jadi Ruang kendali menulis "Data sensornya dari simulasi".
+- Tes: `backend/test/sim-on-read.spec.ts`.
+
+**Batasan.** Bacaan yang diisi selalu sehat, jadi mesin online akan tampil normal. Gangguan dari skenario simulator tidak tersimpan antar-request di serverless. Ini tetap simulasi, bukan pengganti endpoint data sensor sungguhan (pilihan 1 di atas).

@@ -65,7 +65,7 @@ export class ApiController {
     }
     return {
       pumps: out, auto: this.status.auto.enabled, llm_available: this.llm.enabled, llm_model: this.llm.enabled ? CONFIG.GEMINI_MODEL : null,
-      db: this.db.mode, tick_seconds: CONFIG.TICK_SECONDS, simulator: CONFIG.SIM_ENABLED,
+      db: this.db.mode, tick_seconds: CONFIG.TICK_SECONDS, simulator: CONFIG.SIM_ENABLED || CONFIG.SIM_ON_READ,
       scenario_controls_enabled: CONFIG.SCENARIO_CONTROLS_ENABLED,
       ml: meta.error ? { ok: false, error: meta.error } : { ok: true, source: meta.source, trained_at: meta.trained_at },
       fault_labels: FAULT_LABEL,

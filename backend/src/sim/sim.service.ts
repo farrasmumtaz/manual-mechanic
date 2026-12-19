@@ -15,6 +15,11 @@ export interface Reading { id?: string; ts: number; features: Record<string, num
 interface PumpSim { fault: string | null; severity: number; rate: number; dropout: string | null }
 
 const KEEP = 240;
+/** Seconds between top-ups, and the quiet gap that triggers one. */
+const TOP_UP_EVERY = 30;
+/** Readings written per pump in one top-up: enough for the model window (CONFIG.WINDOW). */
+const TOP_UP_MAX = 40;
+const TOP_UP_LOCK = 157002;
 
 /**
  * Simulator sensor: memutar ulang siklus NYATA dari bank profiles.json (diekspor oleh ml/train.py; untuk putar ulang demo, bukan evaluasi).
@@ -28,6 +33,7 @@ export class SimService {
   state: Record<string, PumpSim> = {};
   private ring: Record<string, Reading[]> = {};
   private tickN = 0;
+  private lastTopUp = 0;
 
   constructor(private db: DbService) {
     const p = path.join(CONFIG.ASSETS_DIR, 'profiles.json');
@@ -99,8 +105,45 @@ export class SimService {
       if (s.fault) s.severity = Math.min(1, s.severity + s.rate);
       await this.push(id, this.sample(id));
     }
-    if (this.tickN % 50 === 0) {
-      await this.db.x('DELETE FROM sensor_readings WHERE id IN (SELECT id FROM (SELECT s.id, ROW_NUMBER() OVER (PARTITION BY s.pump_id ORDER BY s.id DESC) rn FROM sensor_readings s JOIN pumps p ON p.id = s.pump_id WHERE p.is_demo) t WHERE rn > $1)', [KEEP]);
+    if (this.tickN % 50 === 0) await this.prune();
+  }
+
+  private async prune() {
+    await this.db.x('DELETE FROM sensor_readings WHERE id IN (SELECT id FROM (SELECT s.id, ROW_NUMBER() OVER (PARTITION BY s.pump_id ORDER BY s.id DESC) rn FROM sensor_readings s JOIN pumps p ON p.id = s.pump_id WHERE p.is_demo) t WHERE rn > $1)', [KEEP]);
+  }
+
+  /**
+   * SIM_ON_READ: no process ticks on a serverless host, so demo pumps whose data went quiet get healthy readings up to now.
+   * Runs at most every TOP_UP_EVERY seconds per instance; an advisory lock keeps two instances from writing the same span.
+   */
+  async topUp(): Promise<number> {
+    if (CONFIG.SIM_ENABLED || !CONFIG.SIM_ON_READ) return 0;
+    const t = now();
+    if (t - this.lastTopUp < TOP_UP_EVERY) return 0;
+    this.lastTopUp = t;
+    try {
+      return await this.db.transaction(async () => {
+        const lock = await this.db.one<{ ok: boolean }>(`SELECT pg_try_advisory_xact_lock(${TOP_UP_LOCK}) AS ok`);
+        if (!lock?.ok) return 0;
+        const pumps = await this.db.q<{ id: string; last: number | null }>('SELECT p.id, (SELECT MAX(s.ts) FROM sensor_readings s WHERE s.pump_id = p.id) AS last FROM pumps p WHERE p.is_demo ORDER BY p.id');
+        const rows: [string, number, string][] = [];
+        for (const pump of pumps) {
+          const gap = t - (pump.last == null ? 0 : Number(pump.last));
+          if (gap < TOP_UP_EVERY) continue;
+          const n = Math.min(TOP_UP_MAX, Math.floor(gap / CONFIG.TICK_SECONDS));
+          for (let i = 0; i < n; i++) rows.push([pump.id, t - (n - 1 - i) * CONFIG.TICK_SECONDS, JSON.stringify(this.sample(pump.id, true))]);
+        }
+        if (!rows.length) return 0;
+        const values = rows.map((_, i) => `($${i * 3 + 1},$${i * 3 + 2},$${i * 3 + 3}::jsonb)`).join(',');
+        await this.db.x(`INSERT INTO sensor_readings (pump_id, ts, features) VALUES ${values}`, rows.flat());
+        await this.prune();
+        return rows.length;
+      });
+    } catch (error) {
+      // A failed top-up must never break the read that triggered it; the next read retries.
+      this.lastTopUp = 0;
+      this.log.error(`Top-up data simulasi gagal: ${error instanceof Error ? error.message : String(error)}`);
+      return 0;
     }
   }
 
@@ -113,6 +156,7 @@ export class SimService {
       }
       return this.ring[id].slice(-limit);
     }
+    await this.topUp();
     // Serverless instances must read committed data rather than another instance's old snapshot.
     const rows = await this.db.q<{ id: bigint; ts: number; features: unknown }>('SELECT id, ts, features FROM sensor_readings WHERE pump_id=$1 ORDER BY id DESC LIMIT $2', [id, limit]);
     return rows.reverse().map(row => ({

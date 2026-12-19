@@ -40,6 +40,8 @@ export const CONFIG = {
   TICK_SECONDS: Number(env('TICK_SECONDS', '3')),
   AUTO_AGENT: ['1', 'true', 'yes'].includes(env('AUTO_AGENT', 'true').toLowerCase()),
   SIM_ENABLED: ['1', 'true', 'yes'].includes(env('SIM_ENABLED', 'true').toLowerCase()),
+  /** Serverless hosts cannot run the ticking simulator. With this on (and SIM_ENABLED off), reads top up demo pumps with healthy simulated readings up to now. */
+  SIM_ON_READ: ['1', 'true', 'yes'].includes(env('SIM_ON_READ', 'false').toLowerCase()),
   DEMO_SCENARIO: ['1', 'true', 'yes'].includes(env('DEMO_SCENARIO', 'false').toLowerCase()),
   SCENARIO_CONTROLS_ENABLED: ['1', 'true', 'yes'].includes(env('SCENARIO_CONTROLS_ENABLED', process.env.NODE_ENV === 'production' ? 'false' : 'true').toLowerCase()),
   KNOWLEDGE_DIR: path.join(ROOT, 'knowledge'),
