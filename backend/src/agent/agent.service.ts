@@ -61,8 +61,17 @@ export class AgentService {
     return optIn === true || process.env.MULTI_AGENT_ENABLED === 'true';
   }
 
+  /** Explicit execution-mode precedence: multi_agent (opt-in) > llm > policy. */
+  resolveExecutionMode(useLlm: boolean, optInMultiAgent?: boolean): 'multi_agent' | 'llm' | 'policy' {
+    if (this.isMultiAgentEnabled(optInMultiAgent)) return 'multi_agent';
+    if (useLlm && this.llm?.enabled) return 'llm';
+    return 'policy';
+  }
+
+  private readonly activeMultiAgentCases = new Set<string>();
+
   /**
-   * Opt-in runtime entry point for MultiAgentOrchestrator.
+   * Opt-in runtime entry point for MultiAgentOrchestrator with recursion/duplicate guard.
    * Persists collaboration trace + adaptive plan in cases.state without creating
    * a second work-order/procurement execution pipeline.
    */
@@ -73,7 +82,15 @@ export class AgentService {
     if (!this.multiAgent) {
       throw new ServiceUnavailableException('MultiAgentOrchestrator tidak tersedia pada runtime ini.');
     }
-    return this.multiAgent.run({ ...input, case_id: caseId });
+    if (this.activeMultiAgentCases.has(caseId)) {
+      throw new BadRequestException(`Investigasi multi-agent sedang berjalan untuk kasus ${caseId}.`);
+    }
+    this.activeMultiAgentCases.add(caseId);
+    try {
+      return await this.multiAgent.run({ ...input, case_id: caseId });
+    } finally {
+      this.activeMultiAgentCases.delete(caseId);
+    }
   }
 
   // ------------------------------------------------------------ eksekusi rencana

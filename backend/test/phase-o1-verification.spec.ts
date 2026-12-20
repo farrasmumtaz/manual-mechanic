@@ -217,6 +217,7 @@ describe('Phase O.1 — Multi-Agent Verification Closure', () => {
       has_technical_verification: true,
       clarified: true,
       use_llm_planner: true,
+      use_llm_specialists: false,
     });
 
     const evalReport = {

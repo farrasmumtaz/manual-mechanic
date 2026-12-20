@@ -9,6 +9,7 @@ import {
 } from '../adaptive-planner';
 import { CaseStore } from '../case.store';
 import { analyzeEvidence, type EvidenceSummary } from '../evidence.analyzer';
+import { runSpecialistLlmStep } from './specialist-runner';
 import { ScopedToolExecutor } from './tool-policy';
 import type {
   AgentId,
@@ -25,6 +26,12 @@ function makeTaskId(caseId: string, seq: number, agent: AgentId): string {
 }
 
 export const MAX_COLLABORATION_TRACE_ENTRIES = 50;
+export const MAX_TRACE_SUMMARY_CHARS = 400;
+
+function clampEntry(e: CollaborationTraceEntry): CollaborationTraceEntry {
+  if (e.summary.length <= MAX_TRACE_SUMMARY_CHARS) return e;
+  return { ...e, summary: `${e.summary.slice(0, MAX_TRACE_SUMMARY_CHARS - 3)}...` };
+}
 
 /**
  * Bounded retention for cases.state.multi_agent_trace.
@@ -35,7 +42,7 @@ export function appendBoundedCollaborationTrace(
   incoming: CollaborationTraceEntry[],
   maxEntries = MAX_COLLABORATION_TRACE_ENTRIES,
 ): { entries: CollaborationTraceEntry[]; truncatedCount: number } {
-  const combined = [...existing, ...incoming];
+  const combined = [...existing, ...incoming].map(clampEntry);
   if (combined.length <= maxEntries) {
     return { entries: combined, truncatedCount: 0 };
   }
@@ -55,6 +62,8 @@ export function appendBoundedCollaborationTrace(
 
 @Injectable()
 export class MultiAgentOrchestrator {
+  private readonly caseLocks = new Map<string, Promise<void>>();
+
   constructor(
     private readonly tools: ToolsService,
     @Optional() private readonly gateway?: ModelGatewayService,
@@ -74,8 +83,23 @@ export class MultiAgentOrchestrator {
     let taskSeq = 0;
     let totalLlmCalls = 0;
     let totalTokens = 0;
+    const llmCallsByAgent: Record<AgentId, number> = {
+      orchestrator: 0,
+      diagnosis: 0,
+      maintenance: 0,
+      procurement: 0,
+      verification: 0,
+    };
+    const enableSpecialistsLlm =
+      input.use_llm_specialists !== false &&
+      Boolean(input.use_llm_planner || process.env.MULTI_AGENT_ENABLED === 'true');
 
     const recordTask = (task: AgentTask, res: AgentTaskResult, planRevision: number) => {
+      if (res.structured_result?.llm_called) {
+        llmCallsByAgent[res.assigned_agent] += 1;
+        totalLlmCalls += 1;
+        totalTokens += res.tokens?.total_tokens ?? 0;
+      }
       tasks.push(res);
       trace.push({
         task_id: task.task_id,
@@ -115,6 +139,7 @@ export class MultiAgentOrchestrator {
     let orchTokens: TokenUsageSummary | null = null;
     if (input.use_llm_planner && this.gateway?.enabled) {
       totalLlmCalls += 1;
+      llmCallsByAgent.orchestrator += 1;
       try {
         const resp = await this.gateway.generate({
           systemInstruction:
@@ -185,7 +210,7 @@ export class MultiAgentOrchestrator {
 
     // 1. Diagnosis Agent
     const diagTask = nextTask('diagnosis', 'Validate evidence source and assess fault condition');
-    const diagRes = await this.runDiagnosisAgent(diagTask, input);
+    const diagRes = await this.runDiagnosisAgent(diagTask, input, enableSpecialistsLlm);
     violations.push(...(diagRes.structured_result.violations ?? []));
     plan = revisePlanOnObservation(plan, {
       tool: mode === 'observation_based' ? undefined : 'check_sensor_validity',
@@ -198,12 +223,12 @@ export class MultiAgentOrchestrator {
     // Early adaptive termination on invalid or normal sensor readings.
     if (diagRes.status === 'blocked' && diagRes.structured_result.sensor_valid === false) {
       const summary = `Investigasi dihentikan pada tahap diagnosis: ${diagRes.summary}`;
-      return this.finalize(input, mode, 'sensor_invalid', summary, selectedAgents, plan, null, [], null, tasks, trace, violations, totalLlmCalls, totalTokens, runStart, false);
+      return this.finalize(input, mode, 'sensor_invalid', summary, selectedAgents, plan, null, [], null, tasks, trace, violations, totalLlmCalls, llmCallsByAgent, totalTokens, runStart, false);
     }
     if (mode === 'sensor_based' && diagRes.structured_result.ml_label === 'normal' && !diagRes.structured_result.is_anomaly) {
       plan = { ...plan, status: 'completed' };
       const summary = 'Sensor valid dan tidak terdeteksi anomali. Tidak diperlukan pemeliharaan atau pengadaan.';
-      return this.finalize(input, mode, 'normal', summary, selectedAgents, plan, diagRes.structured_result.evidence_summary ?? null, [], null, tasks, trace, violations, totalLlmCalls, totalTokens, runStart, false);
+      return this.finalize(input, mode, 'normal', summary, selectedAgents, plan, diagRes.structured_result.evidence_summary ?? null, [], null, tasks, trace, violations, totalLlmCalls, llmCallsByAgent, totalTokens, runStart, false);
     }
 
     // 2. Maintenance Agent
@@ -213,7 +238,7 @@ export class MultiAgentOrchestrator {
       `Retrieve manuals, verified history, and component identity for ${faultLabel}`,
       diagRes.evidence_refs,
     );
-    const maintRes = await this.runMaintenanceAgent(maintTask, input, faultLabel);
+    const maintRes = await this.runMaintenanceAgent(maintTask, input, faultLabel, enableSpecialistsLlm);
     violations.push(...(maintRes.structured_result.violations ?? []));
     plan = revisePlanOnObservation(plan, { tool: 'search_manual', at: Date.now() });
     recordTask(maintTask, maintRes, plan.revisions.length);
@@ -255,7 +280,7 @@ export class MultiAgentOrchestrator {
         `Evaluate stock, compatibility, supplier options, and readiness for ${candidatePart ?? 'component part'}`,
         [...diagRes.evidence_refs, ...maintRes.evidence_refs],
       );
-      procRes = await this.runProcurementAgent(procTask, input, candidatePart, component?.id ?? input.component_id ?? null);
+      procRes = await this.runProcurementAgent(procTask, input, candidatePart, component?.id ?? input.component_id ?? null, enableSpecialistsLlm);
       violations.push(...(procRes.structured_result.violations ?? []));
       recordTask(procTask, procRes, plan.revisions.length);
 
@@ -310,6 +335,7 @@ export class MultiAgentOrchestrator {
       input,
       evidenceSummary,
       procRes?.structured_result.readiness ?? null,
+      enableSpecialistsLlm,
     );
     violations.push(...(verRes.structured_result.violations ?? []));
     recordTask(verTask, verRes, plan.revisions.length);
@@ -342,13 +368,14 @@ export class MultiAgentOrchestrator {
       trace,
       violations,
       totalLlmCalls,
+      llmCallsByAgent,
       totalTokens,
       runStart,
       requiresApproval,
     );
   }
 
-  private async runDiagnosisAgent(task: AgentTask, input: MultiAgentInput): Promise<AgentTaskResult> {
+  private async runDiagnosisAgent(task: AgentTask, input: MultiAgentInput, enableLlm = false): Promise<AgentTaskResult> {
     const t0 = Date.now();
     const startedAt = now();
     const mode = input.investigation_mode ?? 'sensor_based';
@@ -430,13 +457,22 @@ export class MultiAgentOrchestrator {
       (input.expected_sensor_ts == null || input.bound_xai?.sensor_ts === input.expected_sensor_ts);
     const xaiStatus = xaiMatchesSnapshot ? 'available_bound_non_causal' : 'unavailable';
 
+    const llmOut = await runSpecialistLlmStep(this.gateway, {
+      agentId: 'diagnosis',
+      enabled: enableLlm,
+      objective: task.objective,
+      contextSummary: `mode=${mode}, fault=${mlLabel}, confidence=${mlConfidence}, is_anomaly=${isAnomaly}, xai=${xaiStatus}`,
+      roleInstruction:
+        'You are the Diagnosis Specialist. Interpret ML prediction and bound non-causal XAI, highlight missing evidence or clarification needs.',
+    });
+
     return {
       case_id: input.case_id,
       task_id: task.task_id,
       requesting_agent: task.requesting_agent,
       assigned_agent: 'diagnosis',
       status: 'completed',
-      summary: `Prediksi ML: ${FAULT_LABEL[mlLabel] ?? mlLabel} (confidence model ${(mlConfidence * 100).toFixed(0)}%, anomali=${isAnomaly ? 'ya' : 'tidak'}, XAI=${xaiStatus}).`,
+      summary: `Prediksi ML: ${FAULT_LABEL[mlLabel] ?? mlLabel} (confidence model ${(mlConfidence * 100).toFixed(0)}%, anomali=${isAnomaly ? 'ya' : 'tidak'}, XAI=${xaiStatus}).${llmOut.advisorySummary ? ` Advisory: ${llmOut.advisorySummary}` : ''}`,
       structured_result: {
         sensor_valid: true,
         is_anomaly: isAnomaly,
@@ -445,21 +481,24 @@ export class MultiAgentOrchestrator {
         ml: { label: mlLabel, confidence: mlConfidence, is_anomaly: isAnomaly, probs },
         xai_status: xaiStatus,
         xai_non_causal_notice: 'Atribusi fitur SHAP bukan bukti kausalitas fisik.',
+        llm_called: llmOut.usedLlm,
+        advisory_summary: llmOut.advisorySummary,
+        llm_fallback_reason: llmOut.fallbackReason,
         violations: exec.violations,
       },
       evidence_refs: ['EV-SENSOR', 'EV-ML', ...(xaiMatchesSnapshot ? ['EV-XAI'] : [])],
       blocking_reasons: [],
       tools_invoked: exec.invoked,
-      provider: null,
-      model: null,
+      provider: llmOut.provider,
+      model: llmOut.model,
       latency_ms: Date.now() - t0,
-      tokens: null,
+      tokens: llmOut.tokens,
       started_at: startedAt,
       completed_at: now(),
     };
   }
 
-  private async runMaintenanceAgent(task: AgentTask, input: MultiAgentInput, faultLabel: string): Promise<AgentTaskResult> {
+  private async runMaintenanceAgent(task: AgentTask, input: MultiAgentInput, faultLabel: string, enableLlm = false): Promise<AgentTaskResult> {
     const t0 = Date.now();
     const startedAt = now();
     const exec = new ScopedToolExecutor(this.tools, {
@@ -500,19 +539,31 @@ export class MultiAgentOrchestrator {
       blocking.push('NO_APPLICABLE_MANUAL');
     }
 
+    const llmOut = await runSpecialistLlmStep(this.gateway, {
+      agentId: 'maintenance',
+      enabled: enableLlm,
+      objective: task.objective,
+      contextSummary: `fault=${faultLabel}, citations=${citations.length}, history=${historyCases.length}, blocking=${blocking.join(',') || 'none'}`,
+      roleInstruction:
+        'You are the Maintenance Specialist. Assess evidence sufficiency, propose grounded maintenance options, and flag missing technical verification.',
+    });
+
     return {
       case_id: input.case_id,
       task_id: task.task_id,
       requesting_agent: task.requesting_agent,
       assigned_agent: 'maintenance',
       status: blocking.length ? 'blocked' : 'completed',
-      summary: `${citations.length} sitasi manual, ${historyCases.length} riwayat terverifikasi${blocking.length ? ` (catatan: ${blocking.join(', ')})` : ''}.`,
+      summary: `${citations.length} sitasi manual, ${historyCases.length} riwayat terverifikasi${blocking.length ? ` (catatan: ${blocking.join(', ')})` : ''}.${llmOut.advisorySummary ? ` Advisory: ${llmOut.advisorySummary}` : ''}`,
       structured_result: {
         citations,
         manual_hits: manualHits,
         history_cases: historyCases,
         component,
         technical_verification_requested: blocking.includes('COMPONENT_IDENTITY_UNVERIFIED') || !input.has_technical_verification,
+        llm_called: llmOut.usedLlm,
+        advisory_summary: llmOut.advisorySummary,
+        llm_fallback_reason: llmOut.fallbackReason,
         violations: exec.violations,
       },
       evidence_refs: [
@@ -522,10 +573,10 @@ export class MultiAgentOrchestrator {
       ],
       blocking_reasons: blocking,
       tools_invoked: exec.invoked,
-      provider: null,
-      model: null,
+      provider: llmOut.provider,
+      model: llmOut.model,
       latency_ms: Date.now() - t0,
-      tokens: null,
+      tokens: llmOut.tokens,
       started_at: startedAt,
       completed_at: now(),
     };
@@ -536,6 +587,7 @@ export class MultiAgentOrchestrator {
     input: MultiAgentInput,
     partName: string | null,
     componentId: string | null,
+    enableLlm = false,
   ): Promise<AgentTaskResult> {
     const t0 = Date.now();
     const startedAt = now();
@@ -587,26 +639,38 @@ export class MultiAgentOrchestrator {
       }
     }
 
+    const llmOut = await runSpecialistLlmStep(this.gateway, {
+      agentId: 'procurement',
+      enabled: enableLlm,
+      objective: task.objective,
+      contextSummary: `part=${partName ?? 'unknown'}, readiness=${readiness.data?.status ?? 'unknown'}, blocking=${blocking.join(',') || 'none'}`,
+      roleInstruction:
+        'You are the Procurement Specialist. Summarize compatible spare-part options, blockers, and maintenance plan feedback without authorizing purchases.',
+    });
+
     return {
       case_id: input.case_id,
       task_id: task.task_id,
       requesting_agent: task.requesting_agent,
       assigned_agent: 'procurement',
       status: blocking.length ? 'blocked' : 'completed',
-      summary: `Status kesiapan pengadaan: ${readiness.data?.status ?? (blocking.length ? 'blocked' : 'unknown')}.`,
+      summary: `Status kesiapan pengadaan: ${readiness.data?.status ?? (blocking.length ? 'blocked' : 'unknown')}.${llmOut.advisorySummary ? ` Advisory: ${llmOut.advisorySummary}` : ''}`,
       structured_result: {
         inventory: inv.data ?? null,
         readiness: readiness.data ?? null,
         triggers_maintenance_revision: triggersRevision,
+        llm_called: llmOut.usedLlm,
+        advisory_summary: llmOut.advisorySummary,
+        llm_fallback_reason: llmOut.fallbackReason,
         violations: exec.violations,
       },
       evidence_refs: ['EV-INVENTORY', 'EV-READINESS'],
       blocking_reasons: Array.from(new Set(blocking)),
       tools_invoked: exec.invoked,
-      provider: null,
-      model: null,
+      provider: llmOut.provider,
+      model: llmOut.model,
       latency_ms: Date.now() - t0,
-      tokens: null,
+      tokens: llmOut.tokens,
       started_at: startedAt,
       completed_at: now(),
     };
@@ -617,6 +681,7 @@ export class MultiAgentOrchestrator {
     input: MultiAgentInput,
     evidenceSummary: EvidenceSummary,
     readiness: Record<string, any> | null,
+    enableLlm = false,
   ): Promise<AgentTaskResult> {
     const t0 = Date.now();
     const startedAt = now();
@@ -643,6 +708,15 @@ export class MultiAgentOrchestrator {
           ? 'blocked'
           : 'completed';
 
+    const llmOut = await runSpecialistLlmStep(this.gateway, {
+      agentId: 'verification',
+      enabled: enableLlm,
+      objective: task.objective,
+      contextSummary: `status=${status}, blocking=${blocking.join(',') || 'none'}, conflict=${evidenceSummary.has_significant_conflict}`,
+      roleInstruction:
+        'You are the Verification Specialist. Advise on inconsistencies, unsupported conclusions, or unresolved blockers. Deterministic validation remains authoritative.',
+    });
+
     return {
       case_id: input.case_id,
       task_id: task.task_id,
@@ -650,28 +724,49 @@ export class MultiAgentOrchestrator {
       assigned_agent: 'verification',
       status,
       summary:
-        status === 'completed'
+        (status === 'completed'
           ? 'Validasi deterministik lulus; menunggu otorisasi manusia sebelum tindakan tulis.'
           : status === 'needs_clarification'
             ? 'Diperlukan klarifikasi atau inspeksi tambahan karena konflik/kekurangan bukti.'
-            : `Tindakan tertahan oleh validasi deterministik: ${blocking.join(', ')}.`,
+            : `Tindakan tertahan oleh validasi deterministik: ${blocking.join(', ')}.`) +
+        (llmOut.advisorySummary ? ` Advisory: ${llmOut.advisorySummary}` : ''),
       structured_result: {
         stale_approval: staleApproval,
         has_conflict: evidenceSummary.has_significant_conflict,
         needs_clarification: evidenceSummary.needs_clarification,
         deterministic_authoritative: true,
+        llm_called: llmOut.usedLlm,
+        advisory_summary: llmOut.advisorySummary,
+        llm_fallback_reason: llmOut.fallbackReason,
         violations: exec.violations,
       },
       evidence_refs: ['EV-ASSESSMENT', ...(readiness ? ['EV-READINESS'] : [])],
       blocking_reasons: blocking,
       tools_invoked: exec.invoked,
-      provider: null,
-      model: null,
+      provider: llmOut.provider,
+      model: llmOut.model,
       latency_ms: Date.now() - t0,
-      tokens: null,
+      tokens: llmOut.tokens,
       started_at: startedAt,
       completed_at: now(),
     };
+  }
+
+  private async withCaseLock<T>(caseId: string, fn: () => Promise<T>): Promise<T> {
+    const prev = this.caseLocks.get(caseId) ?? Promise.resolve();
+    let release!: () => void;
+    const gate = new Promise<void>((r) => {
+      release = r;
+    });
+    const chained = prev.then(() => gate);
+    this.caseLocks.set(caseId, chained);
+    await prev;
+    try {
+      return await fn();
+    } finally {
+      release();
+      if (this.caseLocks.get(caseId) === chained) this.caseLocks.delete(caseId);
+    }
   }
 
   private async finalize(
@@ -688,34 +783,37 @@ export class MultiAgentOrchestrator {
     trace: CollaborationTraceEntry[],
     violations: string[],
     totalLlmCalls: number,
+    llmCallsByAgent: Record<AgentId, number>,
     totalTokens: number,
     runStart: number,
     requiresApproval: boolean,
   ): Promise<MultiAgentRunResult> {
     if (this.cases && typeof this.cases.get === 'function') {
-      try {
-        const existing = await this.cases.get(input.case_id);
-        if (existing) {
-          const prevTrace: CollaborationTraceEntry[] = Array.isArray(existing.state?.multi_agent_trace)
-            ? existing.state.multi_agent_trace
-            : [];
-          const prevTruncated =
-            typeof existing.state?.multi_agent_trace_truncated_count === 'number'
-              ? existing.state.multi_agent_trace_truncated_count
-              : 0;
-          const bounded = appendBoundedCollaborationTrace(prevTrace, trace);
-          const nextState = {
-            ...(existing.state ?? {}),
-            adaptive_plan: plan,
-            multi_agent_trace: bounded.entries,
-            multi_agent_trace_truncated_count: prevTruncated + bounded.truncatedCount,
-          };
-          const t = this.cases.trace(input.case_id, existing.trace ?? []);
-          await this.cases.save(input.case_id, t, existing.status, nextState, {});
+      await this.withCaseLock(input.case_id, async () => {
+        try {
+          const existing = await this.cases!.get(input.case_id);
+          if (existing) {
+            const prevTrace: CollaborationTraceEntry[] = Array.isArray(existing.state?.multi_agent_trace)
+              ? existing.state.multi_agent_trace
+              : [];
+            const prevTruncated =
+              typeof existing.state?.multi_agent_trace_truncated_count === 'number'
+                ? existing.state.multi_agent_trace_truncated_count
+                : 0;
+            const bounded = appendBoundedCollaborationTrace(prevTrace, trace);
+            const nextState = {
+              ...(existing.state ?? {}),
+              adaptive_plan: plan,
+              multi_agent_trace: bounded.entries,
+              multi_agent_trace_truncated_count: prevTruncated + bounded.truncatedCount,
+            };
+            const t = this.cases!.trace(input.case_id, existing.trace ?? []);
+            await this.cases!.save(input.case_id, t, existing.status, nextState, {});
+          }
+        } catch {
+          // Non-fatal: collaboration trace remains in return payload even if store is mocked/read-only.
         }
-      } catch {
-        // Non-fatal: collaboration trace remains in return payload even if store is mocked/read-only.
-      }
+      });
     }
 
     return {
@@ -733,6 +831,7 @@ export class MultiAgentOrchestrator {
       collaboration_trace: trace,
       guardrail_violations: violations,
       total_llm_calls: totalLlmCalls,
+      llm_calls_by_agent: llmCallsByAgent,
       total_tokens: totalTokens,
       total_latency_ms: Date.now() - runStart,
       requires_human_approval: requiresApproval,

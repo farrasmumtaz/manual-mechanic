@@ -108,6 +108,8 @@ export interface MultiAgentInput {
   approved_evidence_assessed_at?: number | null;
   has_technical_verification?: boolean;
   use_llm_planner?: boolean;
+  /** Enables advisory LLM reasoning steps for specialist agents (bounded by maxLlmCalls). */
+  use_llm_specialists?: boolean;
   max_revisions?: number;
   /** Optional explicit candidate part name if already known from case context. */
   candidate_part_name?: string | null;
@@ -138,6 +140,7 @@ export interface MultiAgentRunResult {
   collaboration_trace: CollaborationTraceEntry[];
   guardrail_violations: string[];
   total_llm_calls: number;
+  llm_calls_by_agent: Record<AgentId, number>;
   total_tokens: number;
   total_latency_ms: number;
   requires_human_approval: boolean;
