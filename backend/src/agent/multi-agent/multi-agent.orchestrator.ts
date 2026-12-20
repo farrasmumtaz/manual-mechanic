@@ -24,6 +24,35 @@ function makeTaskId(caseId: string, seq: number, agent: AgentId): string {
   return `${caseId}-T${String(seq).padStart(2, '0')}-${agent}`;
 }
 
+export const MAX_COLLABORATION_TRACE_ENTRIES = 50;
+
+/**
+ * Bounded retention for cases.state.multi_agent_trace.
+ * Preserves critical audit/blocking entries first, then newest entries up to maxEntries.
+ */
+export function appendBoundedCollaborationTrace(
+  existing: CollaborationTraceEntry[],
+  incoming: CollaborationTraceEntry[],
+  maxEntries = MAX_COLLABORATION_TRACE_ENTRIES,
+): { entries: CollaborationTraceEntry[]; truncatedCount: number } {
+  const combined = [...existing, ...incoming];
+  if (combined.length <= maxEntries) {
+    return { entries: combined, truncatedCount: 0 };
+  }
+  const isCritical = (e: CollaborationTraceEntry) =>
+    e.status === 'blocked' || e.status === 'failed' || (e.blocking_reasons?.length ?? 0) > 0;
+  const critical = combined.filter(isCritical);
+  const nonCritical = combined.filter((e) => !isCritical(e));
+
+  const keptCritical = critical.length >= maxEntries ? critical.slice(-maxEntries) : critical;
+  const remainingSlots = Math.max(0, maxEntries - keptCritical.length);
+  const keptNonCritical = remainingSlots > 0 ? nonCritical.slice(-remainingSlots) : [];
+
+  const keptSet = new Set<CollaborationTraceEntry>([...keptCritical, ...keptNonCritical]);
+  const entries = combined.filter((e) => keptSet.has(e));
+  return { entries, truncatedCount: combined.length - entries.length };
+}
+
 @Injectable()
 export class MultiAgentOrchestrator {
   constructor(
@@ -667,10 +696,19 @@ export class MultiAgentOrchestrator {
       try {
         const existing = await this.cases.get(input.case_id);
         if (existing) {
+          const prevTrace: CollaborationTraceEntry[] = Array.isArray(existing.state?.multi_agent_trace)
+            ? existing.state.multi_agent_trace
+            : [];
+          const prevTruncated =
+            typeof existing.state?.multi_agent_trace_truncated_count === 'number'
+              ? existing.state.multi_agent_trace_truncated_count
+              : 0;
+          const bounded = appendBoundedCollaborationTrace(prevTrace, trace);
           const nextState = {
             ...(existing.state ?? {}),
             adaptive_plan: plan,
-            multi_agent_trace: trace,
+            multi_agent_trace: bounded.entries,
+            multi_agent_trace_truncated_count: prevTruncated + bounded.truncatedCount,
           };
           const t = this.cases.trace(input.case_id, existing.trace ?? []);
           await this.cases.save(input.case_id, t, existing.status, nextState, {});

@@ -1,4 +1,4 @@
-import { BadRequestException, ForbiddenException, Injectable, Logger, ServiceUnavailableException } from '@nestjs/common';
+import { BadRequestException, ForbiddenException, Injectable, Logger, Optional, ServiceUnavailableException } from '@nestjs/common';
 import { canSupervise, type Role } from '../auth/auth.service';
 import { ChatImageDto, validateChatImage } from '../api/chat.dto';
 import { CONFIG } from '../config';
@@ -16,6 +16,8 @@ import {
   type SensorAvailability,
 } from './evidence.analyzer';
 import { LlmService } from './llm.service';
+import { MultiAgentOrchestrator } from './multi-agent/multi-agent.orchestrator';
+import type { MultiAgentInput, MultiAgentRunResult } from './multi-agent/types';
 
 const pct = (v: number) => `${(v * 100).toFixed(0)}%`;
 const KEY_SENSORS: [string, string][] = [['PS1', 'tekanan'], ['EPS1', 'daya motor'], ['FS1', 'debit'], ['TS1', 'suhu'], ['VS1', 'getaran'], ['CE', 'efisiensi pendingin']];
@@ -51,7 +53,28 @@ export function applyEvidence(probs: Record<string, number>, text: string): [Rec
 export class AgentService {
   private log = new Logger('Agent');
   constructor(private db: DbService, private tools: ToolsService, private cases: CaseStore, private llm: LlmService,
-    private sim: SimService, private status: StatusStore) { }
+    private sim: SimService, private status: StatusStore,
+    @Optional() private readonly multiAgent?: MultiAgentOrchestrator) { }
+
+  /** Opt-in flag: defaults to false until explicitly approved for production. */
+  isMultiAgentEnabled(optIn?: boolean): boolean {
+    return optIn === true || process.env.MULTI_AGENT_ENABLED === 'true';
+  }
+
+  /**
+   * Opt-in runtime entry point for MultiAgentOrchestrator.
+   * Persists collaboration trace + adaptive plan in cases.state without creating
+   * a second work-order/procurement execution pipeline.
+   */
+  async investigateMultiAgent(
+    caseId: string,
+    input: Omit<MultiAgentInput, 'case_id'>,
+  ): Promise<MultiAgentRunResult> {
+    if (!this.multiAgent) {
+      throw new ServiceUnavailableException('MultiAgentOrchestrator tidak tersedia pada runtime ini.');
+    }
+    return this.multiAgent.run({ ...input, case_id: caseId });
+  }
 
   // ------------------------------------------------------------ eksekusi rencana
   private async prewarmAnalysis(pumpId?: string | null) {
