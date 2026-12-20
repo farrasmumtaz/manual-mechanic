@@ -9,6 +9,7 @@ import { FactoryProps, PipeRack } from './FactoryProps';
 import { ConcreteFloor, MachineBay, MachinePlinth, zoneOf } from './FacilityFloor';
 import { BayOutline, FloorGlow, StackLight } from './StatusBeacon';
 import { MachineLabel } from './MachineLabel';
+import { TechnicianCrew, type CrewLayout } from './TechnicianCrew';
 import { ZOOM_MS, easeInOutCubic, environmentOpacity, type ExplosionPhase } from '../scene/explosionStateMachine';
 import { EXPLODED_BOUNDS, type SensorGroup } from '../scene/hydraulicConfig';
 import type { ProjectedCalloutResult, SelectedSceneItem } from '../scene/DetailedHydraulicUnit';
@@ -492,7 +493,9 @@ export default function FacilityScene({
   const slabW = columns * 3.6 + 3.2;
   const slabD = rows * 4.3 + 3.2;
   const padRects = pumps.map((_, index) => { const [x, z] = position(index); return { x: x + 0.2, z: z + 0.45, w: 3.3, d: 3.5 }; });
-  const keepOut = [...padRects, { x: 0, z: 0, w: 0.8, d: slabD }, { x: 0, z: -slabD / 2 + 0.35, w: slabW, d: 0.7 }];
+  const benchSide = direction[0];
+  const benchX = -benchSide * (slabW / 2 - 0.55);
+  const keepOut = [...padRects, { x: benchX, z: 0, w: 1.2, d: 2.6 }, { x: 0, z: 0, w: 0.8, d: slabD }, { x: 0, z: -slabD / 2 + 0.35, w: slabW, d: 0.7 }];
   const wallColor = dark ? '#343b41' : '#c4c8c2';
   const skirtColor = dark ? '#1f2428' : '#5d6863';
   const capColor = dark ? '#4a535a' : '#e2e4df';
@@ -500,6 +503,17 @@ export default function FacilityScene({
   const isExploding = explosionPhase !== 'overview';
   const showEnvironment = !isExploding || explosionPhase === 'zooming' || explosionPhase === 'closing';
   usePreloadDetailedUnit();
+  const crewLayout = useMemo<CrewLayout>(() => {
+    const rowZ = Array.from({ length: rows }, (_, r) => (r - (rows - 1) / 2) * 4.3);
+    const aisles = rowZ.map((z) => z + 2.15);
+    return {
+      machines: pumps.map((pump, index) => ({ id: pump.id, position: position(index) })),
+      bench: { position: [benchX, 0], rotationY: benchSide * Math.PI / 2 },
+      lanes: { aisleX: benchX + benchSide * 0.85, aisleZ: (z: number) => aisles.find((a) => a >= z - 0.01) ?? aisles[aisles.length - 1] },
+    };
+    // position() depends only on pumps, columns and rows
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [layout, rows, columns, benchX, benchSide]);
 
   return (
     <Canvas
@@ -547,6 +561,7 @@ export default function FacilityScene({
           {Array.from({ length: columns }, (_, index) => <mesh key={index} position={[(index - (columns - 1) / 2) * 3.6 + 1.5, 0.055, 0]} receiveShadow><boxGeometry args={[0.12, 0.03, slabD - 1]} /><meshStandardMaterial color={railColor} metalness={0.4} /></mesh>)}
           {pumps.map((pump, index) => { const [x, z] = position(index); return <group key={pump.id} position={[x + 1.35, 0, z]}><mesh position={[0, 0.055, 0]}><boxGeometry args={[0.42, 0.03, 0.12]} /><meshStandardMaterial color={railColor} metalness={0.4} /></mesh><mesh position={[-0.18, 0.2, 0]}><boxGeometry args={[0.09, 0.3, 0.09]} /><meshStandardMaterial color={railColor} metalness={0.4} /></mesh></group>; })}
           <FactoryProps width={slabW} depth={slabD} keepOut={keepOut} direction={direction} />
+          <TechnicianCrew layout={crewLayout} reducedMotion={reducedMotion} />
           <ContactShadows key={`${layout}-${rotation}-${dark ? 'd' : 'l'}`} position={[0, 0.16, 0]} scale={[slabW, slabD]} opacity={dark ? 0.45 : 0.3} blur={2.5} far={4} resolution={512} frames={1} />
         </FadeGroup>
       )}
