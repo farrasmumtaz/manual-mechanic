@@ -14,6 +14,8 @@ import { AgentService } from './agent/agent.service';
 import { CaseStore } from './agent/case.store';
 import { LlmService } from './agent/llm.service';
 import { MultiAgentOrchestrator } from './agent/multi-agent/multi-agent.orchestrator';
+import { A2aAdapterService } from './a2a/a2a.adapter';
+import { A2aController } from './a2a/a2a.controller';
 import { ModelGatewayService } from './llm/model-gateway.service';
 import { ApiController } from './api/api.controller';
 import { DbModule } from './db/db.module';
@@ -42,6 +44,7 @@ import { ProcurementController } from './procurement/procurement.controller';
     WorkOrderAssignmentController,
     DemoController,
     ProcurementController,
+    A2aController,
   ],
   providers: [
     MlService,
@@ -56,6 +59,7 @@ import { ProcurementController } from './procurement/procurement.controller';
     ModelGatewayService,
     LlmService,
     MultiAgentOrchestrator,
+    A2aAdapterService,
     StatusStore,
     AgentService,
     MonitorService,
