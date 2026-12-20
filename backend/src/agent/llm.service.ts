@@ -7,6 +7,12 @@ import type { ChatImageDto } from '../api/chat.dto';
 import { asksForInformation, type MaintenancePlan, type Risk } from '../domain';
 import { ModelGatewayService } from '../llm/model-gateway.service';
 import { ModelMessage, ModelProviderError, ModelResponse } from '../llm/model-provider.interface';
+import {
+  AdaptivePlan,
+  completePlan,
+  createInitialPlan,
+  revisePlanOnObservation,
+} from './adaptive-planner';
 
 const MAX_STEPS = 12;
 const LLM_BUDGET_MS = 45000;
@@ -36,6 +42,7 @@ interface LlmCaseState {
   probs?: Record<string, number>;
   risk?: Risk;
   question?: string;
+  adaptive_plan?: AdaptivePlan;
 }
 export interface LlmConnectionStatus {
   state: 'unconfigured' | 'unchecked' | 'ready' | 'error';
@@ -139,6 +146,9 @@ export class LlmService {
   }
 
   private async loop(task: string, trace: Trace, state: LlmCaseState, deadline: number, history: { from: string; text: string }[] = [], image?: ChatImageDto, readOnly = false) {
+    if (!readOnly && !state.adaptive_plan) {
+      state.adaptive_plan = createInitialPlan(task, 'llm');
+    }
     const messages: ModelMessage[] = history.slice(-8).filter((h) => h.text).map((h) => (
       h.from === 'user'
         ? { role: 'user', text: String(h.text).slice(0, 1500) }
@@ -206,13 +216,30 @@ export class LlmService {
           if (state.plan) state.plan.risk = state.risk = 'tinggi';
         }
         if (fc.name === 'escalate_to_senior' && toolRes?.work_order?.id) escalated = true;
+        if (!readOnly && state.adaptive_plan) {
+          state.adaptive_plan = revisePlanOnObservation(state.adaptive_plan, {
+            tool: fc.name,
+            error: typeof toolRes?.error === 'string' ? toolRes.error : undefined,
+            sensorValid: typeof toolRes?.valid === 'boolean' ? toolRes.valid : undefined,
+            requiresApproval: !!toolRes?.requires_approval,
+            escalated: fc.name === 'escalate_to_senior' && !!toolRes?.work_order?.id,
+            confidence: state.plan?.confidence,
+          });
+        }
         if (!readOnly) await this.cases.save(trace.caseId, trace, 'diproses', state, { mode: 'llm', risk: state.risk, fault: state.plan?.fault, conf: state.plan?.confidence });
         results.push({ callId: fc.id, name: fc.name, result: toolRes });
       }
       messages.push({ role: 'tool', results });
     }
     if (!final) throw new Error('Batas langkah agent tercapai. Periksa jejak sebelum mencoba ulang.');
-    return { final, needs: needs || state.plan?.risk === 'tinggi', escalated };
+    const needsApproval = needs || state.plan?.risk === 'tinggi';
+    if (!readOnly && state.adaptive_plan) {
+      state.adaptive_plan = completePlan(
+        state.adaptive_plan,
+        escalated ? 'escalated' : needsApproval ? 'waiting_approval' : 'completed',
+      );
+    }
+    return { final, needs: needsApproval, escalated };
   }
 
   async diagnose(pumpId: string, complaint = '') {
