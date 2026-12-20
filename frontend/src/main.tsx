@@ -7,6 +7,7 @@ import { initTheme } from './useTheme';
 import './styles.css';
 import './jalur.css';
 import './baru.css';
+import './auth.css';
 
 initTheme();
 

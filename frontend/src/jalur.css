@@ -294,7 +294,6 @@ ol.route { list-style: none; margin: 0; padding-left: 0; padding-right: 0; }
 @media (prefers-reduced-motion: reduce) { .palette, .palette-backdrop { animation: none; } }
 
 /* ---------- Login ---------- */
-.login-page { background: var(--bg); background-image: radial-gradient(circle at 1px 1px, var(--grid-solid) 1px, transparent 0); background-size: 22px 22px; }
 
 /* ---------- Responsive ---------- */
 @media (max-width: 1200px) {

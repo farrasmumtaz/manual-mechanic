@@ -160,7 +160,6 @@
 .analysis-progress { grid-template-columns: auto 1fr auto; align-items: center; font-size: 0.86rem; }
 .agent-settings-panel .service-status { border-top: 1px solid var(--border); padding-top: 12px; }
 .agent-settings-panel .service-status > .card { padding: 0; border: 0; background: none; box-shadow: none; }
-.login-form hr { width: 100%; margin: 16px 0; border: 0; border-top: 1px solid var(--border); }
 
 /* Kelola tim */
 .team-grid { display: grid; grid-template-columns: minmax(0, 1fr) 380px; gap: 20px; align-items: start; }

@@ -490,8 +490,6 @@ tr.sel td { background: var(--accent-soft); }
 }
 
 .connection { padding-top: 12px; padding-bottom: 0; }
-.login-page { min-height: 100dvh; display: grid; place-items: center; padding: 20px; }
-.login-form { width: min(100%, 420px); display: grid; gap: 16px; }
 .request-state { margin-bottom: 12px; }
 .request-state .notice:not(.bad) { background: var(--info-bg); border-color: var(--border); color: var(--text); }
 .unit-detail { grid-template-columns: minmax(0, 1fr) 320px; align-items: start; }
@@ -592,7 +590,6 @@ button:focus-visible, a:focus-visible, summary:focus-visible { outline: 2px soli
 .component-section h4 { margin: 0 0 6px; font-size: 13px; }
 .compact-list { margin: 4px 0 0; padding-left: 18px; display: grid; gap: 4px; font-size: 13px; }
 .procurement-page > .card { margin-top: 16px; }
-.demo-entry-box { display: grid; gap: 8px; }
 .sensor-group-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; padding: 6px 0 10px; }
 
 /* Two-column exploded-view callout overlay */

@@ -53,6 +53,16 @@ export default function SessionGate({
   const [username, setUsername] = useState('');
   const [password, setPassword] = useState('');
   const [error, setError] = useState('');
+  const [forgotOpen, setForgotOpen] = useState(false);
+  const [step, setStep] = useState<'login' | 'demo'>('login');
+  const stepHeading = useRef<HTMLHeadingElement>(null);
+  const focusStep = useRef(false);
+  const goToStep = (next: 'login' | 'demo') => { focusStep.current = true; setError(''); setStep(next); };
+  useEffect(() => {
+    if (!focusStep.current) return;
+    focusStep.current = false;
+    stepHeading.current?.focus();
+  }, [step]);
   const [busy, setBusy] = useState(false);
   const [loggingOut, setLoggingOut] = useState(false);
   const [loggedOut, setLoggedOut] = useState(false);
@@ -122,33 +132,84 @@ export default function SessionGate({
       {children(effectiveUser, logout, loggingOut, demoSession, refreshDemo)}
     </>;
   }
-  return <main className="login-page">
-    <form className="card card-b login-form" onSubmit={async (e) => {
-      e.preventDefault(); if (submitting.current) return;
-      submitting.current = true; setBusy(true); setError('');
-      try { await queryClient.cancelQueries({ queryKey: ['session'] }); const value = await api.login(username.trim(), password); clearPrivateCache(); writeLocation('/', true); identity.current = value.user ? `${value.user.username}:${value.user.role}` : null; queryClient.setQueryData(['session'], value); setLoggedOut(false); setPassword(''); publishSessionChange(); await session.refresh(); } catch (failure: unknown) { setError(errorMessage(failure)); } finally { submitting.current = false; setBusy(false); }
-    }}>
-      <h1>Masuk ke ManualMechanic</h1>
-      <RequestState {...session} retry={session.refresh} showUpdated={false} />
-      <label className="field">Nama pengguna<input className="input" autoComplete="username" required maxLength={100} disabled={busy} value={username} onChange={(e) => setUsername(e.target.value)} /></label>
-      <div className="field"><label htmlFor="login-password">Kata sandi</label><PasswordInput id="login-password" autoComplete="current-password" required maxLength={256} disabled={busy} value={password} onChange={(e) => setPassword(e.target.value)} /></div>
-      {error && <div className="notice bad" role="alert">{error}</div>}
-      <button className="btn primary" disabled={busy || loggingOut || !username.trim() || !password}>{loggingOut ? 'Menyiapkan sesi…' : busy ? 'Memeriksa…' : 'Masuk'}</button>
-      <p className="sub">Lupa kata sandi? Hubungi owner atau supervisor Anda. Kata sandi belum bisa diganti sendiri dari halaman ini.</p>
+  return <main className="auth">
+    <aside className="auth-brand" aria-hidden="true">
+      <span className="auth-ring auth-ring-a" />
+      <span className="auth-ring auth-ring-b" />
+      <span className="auth-ring auth-ring-c" />
+      <div className="auth-brand-mark"><BrandMark size={52} /><span>ManualMechanic</span></div>
+      <p className="auth-brand-line">Manual perawatan, data sensor, dan suku cadang mesin dalam satu tempat.</p>
+    </aside>
 
-      <hr />
-      <div className="demo-entry-box">
-        <strong>Belum punya akun? Coba dulu dengan data latihan</strong>
-        <p className="sub">Anda bisa mencoba semua peran. Tidak ada mesin atau supplier sungguhan yang terpengaruh.</p>
-        <label className="field">Contoh keadaan
-          <select className="sel" value={demoScenario} disabled={busy} onChange={(e) => setDemoScenario(e.target.value as DemoScenario)}>
-            {DEMO_SCENARIOS.map((s) => <option key={s.id} value={s.id}>{s.label}</option>)}
-          </select>
-        </label>
-        <button type="button" className="btn" disabled={busy || loggingOut} onClick={() => void startDemo()}>
-          Coba demo
-        </button>
+    <section className="auth-panel">
+      <div className="auth-inner">
+        <div className="auth-logo"><BrandMark size={34} /><span>ManualMechanic</span></div>
+
+        {step === 'demo' ? <>
+          <button type="button" className="auth-back" disabled={busy} onClick={() => goToStep('login')}>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6" /></svg>
+            Kembali ke halaman masuk
+          </button>
+
+          <header className="auth-head">
+            <h1 ref={stepHeading} tabIndex={-1}>Pilih contoh keadaan</h1>
+            <p>Coba aplikasi dengan data latihan. Semua peran bisa dicoba, dan tidak ada mesin atau supplier sungguhan yang terpengaruh.</p>
+          </header>
+
+          <form className="auth-form" onSubmit={(e) => { e.preventDefault(); void startDemo(); }}>
+            <fieldset className="auth-options" disabled={busy}>
+              <legend className="sr-only">Contoh keadaan</legend>
+              {DEMO_SCENARIOS.map((s) => <label key={s.id} className="auth-option">
+                <input type="radio" name="demo-scenario" value={s.id} checked={demoScenario === s.id} onChange={() => setDemoScenario(s.id)} />
+                <span>{s.label}</span>
+              </label>)}
+            </fieldset>
+            {error && <div className="notice bad" role="alert">{error}</div>}
+            <button className="auth-btn" disabled={busy || loggingOut}>{busy ? 'Menyiapkan demo…' : 'Mulai demo'}</button>
+          </form>
+        </> : <>
+        <header className="auth-head">
+          <h1 ref={stepHeading} tabIndex={-1}>Selamat datang kembali</h1>
+          <p>Masuk untuk melanjutkan pekerjaan perawatan mesin.</p>
+        </header>
+
+        <RequestState {...session} retry={session.refresh} showUpdated={false} />
+
+        <form className="auth-form" onSubmit={async (e) => {
+          e.preventDefault(); if (submitting.current) return;
+          submitting.current = true; setBusy(true); setError('');
+          try { await queryClient.cancelQueries({ queryKey: ['session'] }); const value = await api.login(username.trim(), password); clearPrivateCache(); writeLocation('/', true); identity.current = value.user ? `${value.user.username}:${value.user.role}` : null; queryClient.setQueryData(['session'], value); setLoggedOut(false); setPassword(''); publishSessionChange(); await session.refresh(); } catch (failure: unknown) { setError(errorMessage(failure)); } finally { submitting.current = false; setBusy(false); }
+        }}>
+          <div className="auth-field">
+            <label htmlFor="login-username">Nama pengguna</label>
+            <input id="login-username" className="input" placeholder="Masukkan nama pengguna" autoComplete="username" autoCapitalize="none" spellCheck={false} required maxLength={100} disabled={busy} value={username} onChange={(e) => setUsername(e.target.value)} />
+          </div>
+          <div className="auth-field">
+            <label htmlFor="login-password">Kata sandi</label>
+            <PasswordInput id="login-password" placeholder="Masukkan kata sandi" autoComplete="current-password" required maxLength={256} disabled={busy} value={password} onChange={(e) => setPassword(e.target.value)} />
+          </div>
+          <div className="auth-row">
+            <button type="button" className="auth-link" aria-expanded={forgotOpen} aria-controls="login-forgot" onClick={() => setForgotOpen((open) => !open)}>Lupa kata sandi?</button>
+          </div>
+          {forgotOpen && <p id="login-forgot" className="auth-hint">Hubungi owner atau supervisor Anda untuk mengatur ulang kata sandi. Kata sandi belum bisa diganti sendiri dari halaman ini.</p>}
+          {error && <div className="notice bad" role="alert">{error}</div>}
+          <button className="auth-btn" disabled={busy || loggingOut || !username.trim() || !password}>{loggingOut ? 'Menyiapkan sesi…' : busy ? 'Memeriksa…' : 'Masuk'}</button>
+        </form>
+
+        <div className="auth-or"><span>Atau</span></div>
+
+        <button type="button" className="auth-btn ghost" disabled={busy || loggingOut} onClick={() => goToStep('demo')}>Coba demo</button>
+
+        <p className="auth-foot">Belum punya akun? <span>Minta ke owner atau supervisor.</span></p>
+        </>}
       </div>
-    </form>
+    </section>
   </main>;
+}
+
+function BrandMark({ size }: { size: number }) {
+  return <svg className="auth-mark" width={size} height={size} viewBox="0 0 32 32" aria-hidden="true">
+    <rect width="32" height="32" rx="9" fill="currentColor" />
+    <path d="M8 22V10l8 8 8-8v12" fill="none" stroke="var(--auth-mark-ink)" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" />
+  </svg>;
 }
