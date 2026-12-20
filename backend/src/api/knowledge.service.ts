@@ -1,6 +1,6 @@
-import { Injectable } from '@nestjs/common';
-import { CONFIG } from '../config';
+import { Injectable, Optional } from '@nestjs/common';
 import { Hit, KnowledgeExploreFilters, RagService } from '../rag/rag.service';
+import { ModelGatewayService } from '../llm/model-gateway.service';
 
 export interface KnowledgeAskResult {
   context: 'knowledge_exploration';
@@ -30,7 +30,11 @@ const SAFETY_NOTICE =
 
 @Injectable()
 export class KnowledgeService {
-  constructor(private readonly rag: RagService) {}
+  private readonly gateway: ModelGatewayService;
+
+  constructor(private readonly rag: RagService, @Optional() gateway?: ModelGatewayService) {
+    this.gateway = gateway ?? new ModelGatewayService();
+  }
 
   getLibrary() {
     return this.rag.listKnowledgeDocuments();
@@ -104,38 +108,28 @@ export class KnowledgeService {
       };
     }
 
-    if (CONFIG.GEMINI_API_KEY) {
+    if (this.gateway.enabled) {
       try {
-        const res = await fetch(
-          `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(CONFIG.GEMINI_MODEL)}:generateContent?key=${encodeURIComponent(CONFIG.GEMINI_API_KEY)}`,
-          {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({
-              contents: [{ role: 'user', parts: [{ text: prompt }] }],
-              generationConfig: { temperature: 0.1, maxOutputTokens: 512 },
-            }),
-            signal: AbortSignal.timeout(12000),
-          },
-        );
-        if (res.ok) {
-          const data = (await res.json()) as {
-            candidates?: { content?: { parts?: { text?: string }[] } }[];
+        const res = await this.gateway.generate({
+          messages: [{ role: 'user', text: prompt }],
+          temperature: 0.1,
+          maxOutputTokens: 512,
+          timeoutMs: 12000,
+          retries: 0,
+        });
+        const text = res.text.trim();
+        if (text) {
+          return {
+            context: 'knowledge_exploration',
+            read_only: true,
+            abstained: false,
+            mode: 'llm_grounded',
+            answer: text,
+            safety_notice: SAFETY_NOTICE,
+            applicability_disclaimer: explored.applicability_disclaimer,
+            citations,
+            hits,
           };
-          const text = data.candidates?.[0]?.content?.parts?.map((p) => p.text ?? '').join('').trim();
-          if (text) {
-            return {
-              context: 'knowledge_exploration',
-              read_only: true,
-              abstained: false,
-              mode: 'llm_grounded',
-              answer: text,
-              safety_notice: SAFETY_NOTICE,
-              applicability_disclaimer: explored.applicability_disclaimer,
-              citations,
-              hits,
-            };
-          }
         }
       } catch {
         // Fallback ke sintesis ekstraktif deterministik bila LLM eksternal tidak tersedia

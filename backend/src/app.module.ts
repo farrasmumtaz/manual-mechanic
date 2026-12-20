@@ -13,6 +13,7 @@ import { SecurityModule } from './security/security.module';
 import { AgentService } from './agent/agent.service';
 import { CaseStore } from './agent/case.store';
 import { LlmService } from './agent/llm.service';
+import { ModelGatewayService } from './llm/model-gateway.service';
 import { ApiController } from './api/api.controller';
 import { DbModule } from './db/db.module';
 import { MlService } from './ml/ml.service';
@@ -51,6 +52,7 @@ import { ProcurementController } from './procurement/procurement.controller';
     NotificationDispatcher,
     { provide: APP_INTERCEPTOR, useClass: OutboxFlushInterceptor },
     CaseStore,
+    ModelGatewayService,
     LlmService,
     StatusStore,
     AgentService,
