@@ -51,6 +51,20 @@ const PHONE_TABS: [Tab, string, string][] = [
   ['asisten', 'Tanya', 'M4 5h16v11H9l-5 4V5ZM8 10h8'],
 ];
 
+/** Sidebar icon per page, drawn on a 24px grid. */
+const TAB_ICONS: Record<string, string> = {
+  tugas: 'M9 5h10M9 12h10M9 19h10M4 5l1 1 1.5-2M4 12l1 1 1.5-2M4 19l1 1 1.5-2',
+  ringkasan: 'M4 20V9l5 3V9l5 3V5h6v15H4ZM8 16h.01M12 16h.01M16 16h.01',
+  kasus: 'M12 4 3 20h18L12 4ZM12 10v4M12 17h.01',
+  wo: 'M9 3h6v4H9zM7 5H5v16h14V5h-2M8 12h8M8 16h5',
+  inventaris: 'm4 8 8-4 8 4v8l-8 4-8-4V8Zm0 0 8 4 8-4M12 12v8',
+  pengadaan: 'M3 4h2l2.5 11h11L21 8H6.5M9 20h.01M18 20h.01',
+  asisten: 'M4 5h16v11H9l-5 4V5ZM8 10h8',
+  pengetahuan: 'M5 4h13v16H7a2 2 0 0 1-2-2V4ZM5 18a2 2 0 0 1 2-2h11M9 8h5',
+  tim: 'M9 11a3 3 0 1 0 0-6 3 3 0 0 0 0 6ZM3 20a6 6 0 0 1 12 0M16 5a3 3 0 0 1 0 6M21 20a6 6 0 0 0-4-5.6',
+  performance: 'M4 17a8 8 0 1 1 16 0M12 17l4-5',
+};
+
 const store = {
   get(k: string, d: string) { try { return localStorage.getItem(k) ?? d; } catch { return d; } },
   set(k: string, v: string) { try { localStorage.setItem(k, v); } catch { /* abaikan */ } },
@@ -194,7 +208,7 @@ function Workspace({
   ];
   const stop = (k: Tab, label: string, badge?: ReactNode) => (
     <button key={k} type="button" className="rail-stop" aria-current={tab !== k ? undefined : k === 'ringkasan' && pumpId ? 'location' : 'page'} onClick={() => go(k)}>
-      <span>{label}</span>{badge}
+      <svg className="rail-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d={TAB_ICONS[k]} /></svg><span>{label}</span>{badge}
     </button>
   );
 
