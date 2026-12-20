@@ -1,23 +1,10 @@
-import { useEffect, useRef, useState, type ReactNode } from 'react';
+import { Suspense, lazy, useEffect, useRef, useState, type ReactNode } from 'react';
 import { api, setRole } from './api';
-import Cases from './components/Cases';
-import Chat from './components/Chat';
 import CommandPalette, { type PaletteCommand } from './components/CommandPalette';
 import ControlSide from './components/ControlSide';
-import Dashboard from './components/Dashboard';
-import FacilityMap from './components/FacilityMap';
-import Inventory from './components/Inventory';
-import Procurement from './components/Procurement';
-import Profile from './components/Profile';
 import ProfileAvatar from './components/ProfileAvatar';
 import NotificationBell from './components/NotificationBell';
 import ServiceStatus from './components/ServiceStatus';
-import WorkOrders from './components/WorkOrders';
-import SupervisorTasks from './components/SupervisorTasks';
-import TeamManagement from './components/TeamManagement';
-import WorkflowGuide from './components/WorkflowGuide';
-import PerformanceLab from './components/PerformanceLab';
-import KnowledgeBase from './components/KnowledgeBase';
 import { canSupervise } from './types';
 import type { Role, AuthUser, DemoSessionInfo } from './types';
 import SessionGate from './SessionGate';
@@ -26,6 +13,26 @@ import { RequestState, usePolling, errorMessage } from './usePolling';
 import { useNavigation, type Tab } from './navigation';
 import { UnsavedChangesPrompt } from './useUnsavedChanges';
 import { useTheme } from './useTheme';
+
+const Cases = lazy(() => import('./components/Cases'));
+const Chat = lazy(() => import('./components/Chat'));
+const Dashboard = lazy(() => import('./components/Dashboard'));
+const FacilityMap = lazy(() => import('./components/FacilityMap'));
+const Inventory = lazy(() => import('./components/Inventory'));
+const Procurement = lazy(() => import('./components/Procurement'));
+const Profile = lazy(() => import('./components/Profile'));
+const WorkOrders = lazy(() => import('./components/WorkOrders'));
+const SupervisorTasks = lazy(() => import('./components/SupervisorTasks'));
+const TeamManagement = lazy(() => import('./components/TeamManagement'));
+const WorkflowGuide = lazy(() => import('./components/WorkflowGuide'));
+const PerformanceLab = lazy(() => import('./components/PerformanceLab'));
+const KnowledgeBase = lazy(() => import('./components/KnowledgeBase'));
+
+const routeFallback = (
+  <div className="card card-b" role="status" aria-live="polite" style={{ minHeight: 240 }}>
+    Memuat tampilan…
+  </div>
+);
 
 const TABS: [Tab, string][] = [
   ['tugas', 'Tugas saya'],
@@ -146,6 +153,8 @@ function Workspace({
   const [paletteOpen, setPaletteOpen] = useState(false);
   const [guideOpen, setGuideOpen] = useState(false);
   const [railOpen, setRailOpen] = useState(false);
+  const [chatMounted, setChatMounted] = useState(tab === 'asisten');
+  useEffect(() => { if (tab === 'asisten') setChatMounted(true); }, [tab]);
   const go = (next: Tab) => { setRailOpen(false); if (next === 'ringkasan') setSelectedMachine(null); navigate(next); };
   const openUnit = (id: string) => { setRailOpen(false); navigate('ringkasan', id, true); };
 
@@ -297,6 +306,7 @@ function Workspace({
       <main id="main-content">
       <div className="page service-container"><ServiceStatus /></div>
       {tab !== 'profil' && tab !== 'tugas' && (!ov || !!overview.error) && <div className="page connection"><RequestState {...overview} retry={refresh} />{!user && !demoSession && <span className="sub">Lingkungan demo · Pergantian peran bukan autentikasi pengguna.</span>}</div>}
+      <Suspense fallback={routeFallback}>
       {user && !demoSession && tab === 'profil' && <Profile logout={logout} loggingOut={loggingOut} />}
       {(!user || demoSession) && tab === 'profil' && <div className="page"><p className="notice warn" role="status">Halaman profil hanya tersedia saat login akun aktif.</p></div>}
       {tab === 'tugas' && (canSupervise(role) ? <SupervisorTasks role={role} onOpenCase={openCase} flash={flash} onChanged={refresh} /> : <WorkOrders role={role} mine flash={flash} onChanged={refresh} onOpenCase={openCase} />)}
@@ -311,23 +321,28 @@ function Workspace({
       {ov && tab === 'wo' && <WorkOrders role={role} flash={flash} onChanged={refresh} onOpenCase={openCase} />}
       {ov && tab === 'inventaris' && <Inventory role={role} />}
       {ov && tab === 'pengadaan' && <Procurement ov={ov} role={demoSession?.active_role ?? role} initialPumpId={procTarget?.pumpId} initialComponentId={procTarget?.componentId} flash={flash} />}
-      {ov && <div hidden={tab !== 'asisten'}><Chat username={user?.username ?? 'demo'} useLlm={useLlm && ov.llm_available} onOpenCase={openCase} onChanged={refresh} /></div>}
+      {ov && chatMounted && <div hidden={tab !== 'asisten'}><Chat username={user?.username ?? 'demo'} useLlm={useLlm && ov.llm_available} onOpenCase={openCase} onChanged={refresh} /></div>}
+      </Suspense>
       </main>
       </div>
       <CommandPalette open={paletteOpen} onClose={() => setPaletteOpen(false)} ov={ov ?? undefined} commands={commands} onOpenUnit={openUnit} onOpenCase={openCase} />
-      <WorkflowGuide
-        open={guideOpen}
-        onClose={() => setGuideOpen(false)}
-        ov={ov ?? null}
-        role={demoSession?.active_role ?? role}
-        demo={!!demoSession}
-        onSelectCriticalUnit={(id) => {
-          navigate('ringkasan');
-          setSelectedMachine(id);
-        }}
-        onOpenCase={openCase}
-        onNavigate={go}
-      />
+      {guideOpen && (
+        <Suspense fallback={null}>
+          <WorkflowGuide
+            open={guideOpen}
+            onClose={() => setGuideOpen(false)}
+            ov={ov ?? null}
+            role={demoSession?.active_role ?? role}
+            demo={!!demoSession}
+            onSelectCriticalUnit={(id) => {
+              navigate('ringkasan');
+              setSelectedMachine(id);
+            }}
+            onOpenCase={openCase}
+            onNavigate={go}
+          />
+        </Suspense>
+      )}
       {toast && <div className="toast" role="status">{toast}</div>}
     </div>
   );
