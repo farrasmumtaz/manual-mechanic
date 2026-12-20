@@ -1,42 +1,39 @@
 import { useQuery } from '@tanstack/react-query';
 import { api } from '../api';
 import { queryClient } from '../queryClient';
-import type { ComponentDisplayState } from '../types';
+import type { AssetComponentDetail, ComponentDisplayState } from '../types';
 import { errorMessage } from '../usePolling';
-import { pct } from './ui';
+import { FAULT, guess, num } from '../plain';
+import { SENSORS_3D } from '../scene/hydraulicConfig';
+import { Badge } from './ui';
 
-const STATE_CLASS: Record<ComponentDisplayState, string> = {
-  hijau: 'b-ok',
-  kuning: 'b-warn',
-  merah: 'b-bad',
-  'abu-abu': 'b-info',
+/** Same words and symbols as every other condition in the app. */
+export const PART_STATE: Record<ComponentDisplayState, ['ok' | 'warn' | 'bad' | 'info', string, string]> = {
+  hijau: ['ok', 'Normal', '●'],
+  kuning: ['warn', 'Waspada', '▲'],
+  merah: ['bad', 'Kritis', '✖'],
+  'abu-abu': ['info', 'Belum bisa dinilai', '◆'],
 };
 
-const SOURCE_LABEL: Record<string, string> = {
-  model: 'Model ML',
-  rule: 'Aturan ambang',
-  technician: 'Konfirmasi teknisi',
-};
-
+const SOURCE_LABEL: Record<string, string> = { model: 'Dugaan sistem dari data sensor', rule: 'Batas nilai sensor', technician: 'Pemeriksaan teknisi' };
 const CONFIRM_LABEL: Record<string, string> = {
-  unconfirmed: 'Belum dikonfirmasi teknisi',
-  confirmed_part: 'Kebutuhan sparepart terkonfirmasi',
-  needs_investigation: 'Perlu investigasi lanjutan',
-  rejected_false_alarm: 'Dinyatakan normal oleh teknisi',
+  unconfirmed: 'Belum diperiksa teknisi',
+  confirmed_part: 'Teknisi memastikan suku cadangnya perlu diganti',
+  needs_investigation: 'Teknisi belum yakin, perlu diperiksa lagi',
+  rejected_false_alarm: 'Teknisi menyatakan bagian ini normal',
 };
+const QUALITY_LABEL: Record<string, string> = { fresh: 'Terbaru', stale: 'Sudah lama', invalid: 'Sensor tidak bisa dipercaya', missing: 'Belum ada data' };
 
-const QUALITY_LABEL: Record<string, string> = {
-  fresh: 'Segar / valid',
-  stale: 'Kedaluwarsa (stale)',
-  invalid: 'Sensor tidak valid',
-  missing: 'Data belum tersedia',
-};
+function explain(data: AssetComponentDetail): string {
+  if (data.display_state === 'hijau') return 'Tidak ada tanda gangguan di bagian ini.';
+  if (data.display_state === 'abu-abu') return data.status_text;
+  return (data.ml_target && FAULT[data.ml_target]?.symptom) || data.status_text;
+}
+/** Excerpts arrive cut at a fixed length; end on a whole word instead of half of one. */
+const cut = (text: string) => /[.!?:]$/.test(text.trim()) ? text : `${text.replace(/\s+\S*$/, '')}…`;
+const age = (sec: number) => sec < 90 ? `${Math.round(sec)} detik lalu` : sec < 5400 ? `${Math.round(sec / 60)} menit lalu` : `${Math.round(sec / 3600)} jam lalu`;
 
-export default function ComponentDetailPanel({
-  componentId,
-  onClose,
-  onOpenProcurement,
-}: {
+export default function ComponentDetailPanel({ componentId, onClose, onOpenProcurement }: {
   componentId: string;
   onClose: () => void;
   onOpenProcurement?: (pumpId: string, compId: string) => void;
@@ -46,90 +43,43 @@ export default function ComponentDetailPanel({
     queryFn: ({ signal }) => api.componentDetail(componentId, signal),
     staleTime: 10000,
   }, queryClient);
+  const stock = data?.stock_availability;
+  const join = (...parts: (string | null | undefined)[]) => parts.filter(Boolean).join(', ');
 
   return (
-    <section className="component-detail card card-b" aria-label={`Detail komponen ${componentId}`}>
+    <section className="component-detail card card-b" aria-label={data ? `Detail ${data.name}` : 'Detail bagian mesin'}>
       <div className="facility-panel-head">
-        <div>
-          <h3>Detail Komponen</h3>
-          <span className="sub">ID stabil: <code>{componentId}</code></span>
-        </div>
+        <div className="row wrap"><h3>{data?.name ?? 'Bagian mesin'}</h3>{data && <Badge tone={PART_STATE[data.display_state][0]} symbol={PART_STATE[data.display_state][2]}>{PART_STATE[data.display_state][1]}</Badge>}</div>
         <button type="button" className="btn sm" onClick={onClose}>Tutup komponen</button>
       </div>
 
-      {isLoading && <p className="sub">Memuat detail komponen…</p>}
+      {isLoading && <p className="sub">Memuat bagian mesin…</p>}
       {error && (
         <div className="notice bad" role="alert">
           {errorMessage(error)}{' '}
-          <button type="button" className="btn sm" onClick={() => void refetch()}>Muat ulang</button>
+          <button type="button" className="btn sm" onClick={() => void refetch()}>Coba lagi</button>
         </div>
       )}
 
       {data && (
         <div className="component-detail-body">
-          <div className="row wrap">
-            <strong>{data.name}</strong>
-            <span className={`badge ${STATE_CLASS[data.display_state]}`}>
-              <span aria-hidden="true">{data.status_icon}</span> {data.display_state.toUpperCase()} · {data.severity_label}
-            </span>
-            <span className="badge b-info">Visualisasi representatif</span>
-          </div>
-          <p className="sub">{data.status_text}</p>
-
+          <p>{explain(data)}</p>
           <dl className="facility-facts">
-            <div><dt>Unit HPU</dt><dd>{data.pump_id} · {data.pump_model ?? 'Model belum teridentifikasi'} {data.is_demo && '· Simulator'}</dd></div>
-            <div><dt>Identitas unit</dt><dd>{[data.pump_manufacturer, data.pump_configuration_code, data.pump_identity_source].filter(Boolean).join(' · ') || 'Belum didokumentasikan'}</dd></div>
-            <div><dt>Posisi · Jenis · Peran</dt><dd>{[data.position_code, data.component_key, data.component_role].filter(Boolean).join(' · ')}</dd></div>
-            <div><dt>Model dan seri komponen</dt><dd>{[data.manufacturer, data.model, data.series].filter(Boolean).join(' · ') || 'Belum teridentifikasi'}</dd></div>
-            <div><dt>Sumber identitas</dt><dd>{data.identity_source ?? 'Belum didokumentasikan'}</dd></div>
-            <div><dt>Part number terpasang</dt><dd>{data.installed_part_number ? <code>{data.installed_part_number}</code> : 'Belum teridentifikasi'}</dd></div>
-            <div><dt>{data.is_demo ? 'Part pengganti simulasi' : 'Part dikonfirmasi teknisi'}</dt><dd>{data.confirmed_part_number ? <code>{data.confirmed_part_number}</code> : 'Belum dikonfirmasi'}</dd></div>
-            <div><dt>Sumber status</dt><dd>{data.status_source === 'unknown' ? 'Belum diketahui' : SOURCE_LABEL[data.status_source] ?? data.status_source}</dd></div>
-            <div><dt>Jenis gangguan</dt><dd>{data.fault_type}</dd></div>
-            <div><dt>Keyakinan prediksi</dt><dd>{data.model_confidence != null ? pct(data.model_confidence) : '—'} <span className="sub">({data.confidence_disclaimer})</span></dd></div>
-            <div><dt>Konfirmasi teknisi</dt><dd>{CONFIRM_LABEL[data.technician_confirmation] ?? data.technician_confirmation}</dd></div>
-            <div><dt>Kualitas &amp; kebaruan data</dt><dd>{QUALITY_LABEL[data.data_quality] ?? data.data_quality}{data.data_age_sec != null ? ` (${data.data_age_sec} dtk lalu)` : ''}</dd></div>
-            <div><dt>Pemeriksaan terakhir</dt><dd>{data.last_checked_at ? new Date(data.last_checked_at).toLocaleString('id-ID') : 'Belum pernah'}</dd></div>
+            {['kuning', 'merah'].includes(data.display_state) && <div><dt>Keyakinan sistem</dt><dd>{guess(data.model_confidence)}</dd></div>}
+            <div><dt>Pemeriksaan teknisi</dt><dd>{CONFIRM_LABEL[data.technician_confirmation] ?? data.technician_confirmation}</dd></div>
+            {stock && <div><dt>Suku cadang di gudang</dt><dd>{stock.name}: {stock.available_stock > 0 ? `${num(stock.available_stock)} tersedia di ${stock.location}` : 'stok kosong'}{stock.reserved_stock > 0 ? ` (${num(stock.reserved_stock)} sudah disisihkan)` : ''}</dd></div>}
           </dl>
-
-          {data.stock_availability && (
-            <div className="component-section">
-              <h4>Ketersediaan Stok Sparepart Terkait</h4>
-              <p>
-                <strong>{data.stock_availability.name}</strong> (<code>{data.stock_availability.part_number ?? data.stock_availability.part_id}</code>) · Lokasi: {data.stock_availability.location}
-              </p>
-              <div className="row wrap">
-                <span className="badge b-info">Fisik: {data.stock_availability.physical_stock}</span>
-                <span className="badge b-info">Direservasi: {data.stock_availability.reserved_stock}</span>
-                <span className={`badge ${data.stock_availability.available_stock > 0 ? 'b-ok' : 'b-bad'}`}>
-                  Tersedia: {data.stock_availability.available_stock}
-                </span>
-              </div>
-            </div>
-          )}
-
-          {data.sensor_evidence && (
-            <div className="component-section">
-              <h4>Pembacaan Sensor Unit</h4>
-              <div className="sensor-pills">
-                {Object.entries(data.sensor_evidence.readings).slice(0, 6).map(([k, v]) => (
-                  <span key={k} className="badge b-info">{k}: {Number(v).toFixed(2)}</span>
-                ))}
-              </div>
-            </div>
-          )}
+          {onOpenProcurement && <button type="button" className="btn primary" onClick={() => onOpenProcurement(data.pump_id, data.id)}>Periksa kebutuhan suku cadang</button>}
 
           {data.manual_references.length > 0 && (
             <div className="component-section">
-              <h4>Referensi Manual (RAG)</h4>
+              <h4>Panduan di buku manual</h4>
               <ul className="compact-list">
                 {data.manual_references.map((ref) => (
                   <li key={ref.citation}>
-                    <span className="badge b-info">{ref.scope === 'specific' ? 'Berlaku untuk instance ini' : 'Referensi umum'}</span>{' '}
-                    <strong>{ref.citation}</strong>
-                    {ref.document?.manufacturer && <span> · {ref.document.manufacturer}</span>}
-                    {' '}{ref.excerpt}
-                    {ref.document?.url && /^https?:\/\//i.test(ref.document.url) && <> <a href={ref.document.url} target="_blank" rel="noreferrer">Buka dokumen</a></>}
+                    <strong>{ref.citation.replace(/, referensi (umum|khusus).*$/, '')}</strong> {ref.scope === 'specific' ? '(khusus mesin ini)' : '(umum)'}
+                    <div>{cut(ref.excerpt)}</div>
+                    {ref.document?.url && /^https?:\/\//i.test(ref.document.url) && <a href={ref.document.url} target="_blank" rel="noreferrer">Buka dokumen{ref.document.manufacturer ? ` ${ref.document.manufacturer}` : ''}</a>}
                   </li>
                 ))}
               </ul>
@@ -138,28 +88,33 @@ export default function ComponentDetailPanel({
 
           {data.maintenance_history.length > 0 && (
             <div className="component-section">
-              <h4>Riwayat Maintenance</h4>
+              <h4>Riwayat perbaikan</h4>
               <ul className="compact-list">
                 {data.maintenance_history.map((h) => (
-                  <li key={h.id}>
-                    <strong>{h.id}</strong> ({h.verified ? 'Ditinjau teknisi' : 'Belum ditinjau'}): {h.root_cause} — {h.action}
-                  </li>
+                  <li key={h.id}><span className="plate">{h.id}</span> {h.root_cause}. {h.action}{h.verified ? '' : ' (belum ditinjau)'}</li>
                 ))}
               </ul>
             </div>
           )}
 
-          <div className="row wrap">
-            {onOpenProcurement && (
-              <button
-                type="button"
-                className="btn sm primary"
-                onClick={() => onOpenProcurement(data.pump_id, data.id)}
-              >
-                Verifikasi Teknis &amp; Pengadaan
-              </button>
-            )}
-          </div>
+          <details className="component-section">
+            <summary>Data teknis</summary>
+            <dl className="facility-facts">
+              <div><dt>Merek dan model</dt><dd>{join(data.manufacturer, data.model, data.series) || 'Belum teridentifikasi'}</dd></div>
+              <div><dt>Nomor barang terpasang</dt><dd>{data.installed_part_number ? <code>{data.installed_part_number}</code> : 'Belum teridentifikasi'}</dd></div>
+              <div><dt>{data.is_demo ? 'Pengganti untuk simulasi' : 'Pengganti yang dipastikan teknisi'}</dt><dd>{data.confirmed_part_number ? <code>{data.confirmed_part_number}</code> : 'Belum dipastikan'}</dd></div>
+              <div><dt>Mesin</dt><dd>{join(data.pump_id, data.pump_manufacturer, data.pump_model, data.pump_configuration_code)}{data.is_demo ? ' (simulasi)' : ''}</dd></div>
+              <div><dt>Posisi</dt><dd>{data.position_code}</dd></div>
+              <div><dt>Asal data identitas</dt><dd>{data.identity_source ?? 'Belum dicatat'}</dd></div>
+              <div><dt>Kondisi dinilai dari</dt><dd>{SOURCE_LABEL[data.status_source] ?? 'Belum diketahui'}</dd></div>
+              <div><dt>Data sensor</dt><dd>{QUALITY_LABEL[data.data_quality] ?? data.data_quality}{data.data_age_sec != null ? `, ${age(data.data_age_sec)}` : ''}</dd></div>
+              <div><dt>Terakhir diperiksa</dt><dd>{data.last_checked_at ? new Date(data.last_checked_at).toLocaleString('id-ID') : 'Belum pernah'}</dd></div>
+              {data.sensor_evidence && Object.entries(data.sensor_evidence.readings).slice(0, 6).map(([k, v]) => {
+                const sensor = SENSORS_3D.find((s) => s.key === k);
+                return <div key={k}><dt>{sensor?.label ?? k}</dt><dd className="num">{num(Number(v), 1)} {sensor?.unit}</dd></div>;
+              })}
+            </dl>
+          </details>
         </div>
       )}
     </section>

@@ -1,5 +1,6 @@
 import { useId, useMemo, useState } from 'react';
 import type { ReadingsResp } from '../types';
+import { num } from '../plain';
 
 const W = 300;
 
@@ -8,11 +9,6 @@ function colorFor(delta: number) {
   if (a >= 20) return { tone: 'bad' as const, line: 'var(--bad-line)', bg: 'var(--bad-bg)', fg: 'var(--bad)' };
   if (a >= 8) return { tone: 'warn' as const, line: 'var(--warn-line)', bg: 'var(--warn-bg)', fg: 'var(--warn)' };
   return { tone: 'ok' as const, line: 'var(--accent-ink)', bg: 'var(--accent-soft)', fg: 'var(--accent-ink)' };
-}
-
-function formatNumber(value: number) {
-  const digits = Math.abs(value) >= 100 ? 0 : Math.abs(value) >= 10 ? 1 : 2;
-  return value.toFixed(digits);
 }
 
 function SensorCard({
@@ -53,10 +49,10 @@ function SensorCard({
       <div className="t">
         <span>{meta.name}</span>
         <span className="delta num" style={{ background: c.bg, color: c.fg }}>
-          {delta >= 0 ? '+' : ''}{delta.toFixed(0)}%{featured ? ' vs nominal' : ''}
+          {Math.round(delta) > 0 ? '+' : ''}{num(Math.round(delta), 0)}%{featured ? ' dari kondisi sehat' : ''}
         </span>
       </div>
-      <div className="val num">{formatNumber(shown)}<small>{meta.unit}</small></div>
+      <div className="val num">{num(shown)}<small>{meta.unit}</small></div>
       <svg
         viewBox={`0 0 ${W} ${height}`} preserveAspectRatio="none" role="img" aria-label={`Grafik ${meta.name}`}
         onMouseMove={(e) => {
@@ -78,8 +74,8 @@ function SensorCard({
       </svg>
       {featured && (
         <div className="chart-meta">
-          <span>Nominal {formatNumber(safeNominal)} {meta.unit}</span>
-          <span>Rentang {formatNumber(m.min)}–{formatNumber(m.max)} {meta.unit}</span>
+          <span>Saat sehat {num(safeNominal)} {meta.unit}</span>
+          <span>Terendah {num(m.min)}, tertinggi {num(m.max)} {meta.unit}</span>
         </div>
       )}
     </div>

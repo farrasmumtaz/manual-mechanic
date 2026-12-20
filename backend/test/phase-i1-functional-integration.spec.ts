@@ -123,6 +123,7 @@ function createIsolatedIntegrationHarness(opts: HarnessOpts = {}) {
     display: (f: any) => ({ PS1: f.PS1_mean ?? 150, EPS1: f.EPS1_mean ?? 2200, FS1: f.FS1_mean ?? 8, TS1: f.TS1_mean ?? 42, VS1: f.VS1_mean ?? 0.5, CE: f.CE_mean ?? 40 }),
     nominalDisplay: () => ({ PS1: 150, EPS1: 2200, FS1: 8, TS1: 42, VS1: 0.5, CE: 40 }),
     profiles: {
+      sensors: {},
       features: ['PS1_mean', 'EPS1_mean', 'FS1_mean', 'TS1_mean', 'VS1_mean', 'CE_mean'],
       healthy: [[150, 2200, 8, 42, 0.5, 40]],
       banks: {},
@@ -195,7 +196,7 @@ function createIsolatedIntegrationHarness(opts: HarnessOpts = {}) {
 describe('Phase I1: Functional Integration Testing (12 Flows & Guardrail Assertions)', () => {
   it('1. Sensor normal -> sensor_based, tidak_ada_gangguan, dan next_action CASE_CLOSED', async () => {
     const h = createIsolatedIntegrationHarness({
-      sensorRows: [{ id: 1, ts: 100, features: { PS1_mean: 150, EPS1_mean: 2200, FS1_mean: 8, TS1_mean: 42, VS1_mean: 0.5, CE_mean: 40 } }],
+      sensorRows: [{ id: 1, ts: Date.now() / 1000, features: { PS1_mean: 150, EPS1_mean: 2200, FS1_mean: 8, TS1_mean: 42, VS1_mean: 0.5, CE_mean: 40 } }],
       mlResult: { label: 'normal', confidence: 0.94, is_anomaly: false, probs: { normal: 0.94, pump: 0.06 } },
     });
     const c = await h.agent.diagnose('Pump-01');
@@ -211,7 +212,7 @@ describe('Phase I1: Functional Integration Testing (12 Flows & Guardrail Asserti
 
   it('2. Sensor abnormal -> ML fault terdeteksi, evidence_summary terisi, next_action advisory-only', async () => {
     const h = createIsolatedIntegrationHarness({
-      sensorRows: [{ id: 1, ts: 100, features: { PS1_mean: 110, EPS1_mean: 2200, FS1_mean: 5, TS1_mean: 45, VS1_mean: 0.8, CE_mean: 40 } }],
+      sensorRows: [{ id: 1, ts: Date.now() / 1000, features: { PS1_mean: 110, EPS1_mean: 2200, FS1_mean: 5, TS1_mean: 45, VS1_mean: 0.8, CE_mean: 40 } }],
       mlResult: { label: 'pump', confidence: 0.89, is_anomaly: true, probs: { pump: 0.89, normal: 0.11 } },
       component: { id: 'Pump-01:pump', name: 'Pompa Utama', pump_id: 'Pump-01', ml_target: 'pump', identity_status: 'verified' },
     });
@@ -228,7 +229,7 @@ describe('Phase I1: Functional Integration Testing (12 Flows & Guardrail Asserti
 
   it('3. Sensor invalid -> sensor_availability invalid, status sensor_bermasalah, next_action INSPECT_SENSOR', async () => {
     const h = createIsolatedIntegrationHarness({
-      sensorRows: [{ id: 1, ts: 100, features: { PS1_mean: 0, EPS1_mean: 2200, FS1_mean: 8, TS1_mean: 42, VS1_mean: 0.5, CE_mean: 40 } }],
+      sensorRows: [{ id: 1, ts: Date.now() / 1000, features: { PS1_mean: 0, EPS1_mean: 2200, FS1_mean: 8, TS1_mean: 42, VS1_mean: 0.5, CE_mean: 40 } }],
     });
     const c = await h.agent.diagnose('Pump-01');
     expect(c.status).toBe('sensor_bermasalah');
@@ -242,7 +243,7 @@ describe('Phase I1: Functional Integration Testing (12 Flows & Guardrail Asserti
 
   it('4. Sensor valid tetapi ML service offline -> sensor_availability tetap available dan ml_execution_status failed_service_unavailable', async () => {
     const h = createIsolatedIntegrationHarness({
-      sensorRows: [{ id: 1, ts: 100, features: { PS1_mean: 150, EPS1_mean: 2200, FS1_mean: 8, TS1_mean: 42, VS1_mean: 0.5, CE_mean: 40 } }],
+      sensorRows: [{ id: 1, ts: Date.now() / 1000, features: { PS1_mean: 150, EPS1_mean: 2200, FS1_mean: 8, TS1_mean: 42, VS1_mean: 0.5, CE_mean: 40 } }],
       mlError: 'connect ECONNREFUSED 127.0.0.1:8001',
     });
     const c = await h.agent.diagnose('Pump-01');
@@ -276,7 +277,7 @@ describe('Phase I1: Functional Integration Testing (12 Flows & Guardrail Asserti
 
   it('7. Evidence conflict & stale approval ditolak guardrail dan tercatat di CaseReport', async () => {
     const h = createIsolatedIntegrationHarness({
-      sensorRows: [{ id: 1, ts: 100, features: { PS1_mean: 120, EPS1_mean: 2200, FS1_mean: 6, TS1_mean: 45, VS1_mean: 0.7, CE_mean: 40 } }],
+      sensorRows: [{ id: 1, ts: Date.now() / 1000, features: { PS1_mean: 120, EPS1_mean: 2200, FS1_mean: 6, TS1_mean: 45, VS1_mean: 0.7, CE_mean: 40 } }],
       mlResult: {
         label: 'pump',
         confidence: 0.9,

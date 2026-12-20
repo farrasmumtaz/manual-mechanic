@@ -7,7 +7,7 @@ Pemakaian:
 
 Keluaran di artifacts/: model.joblib, metrics.json, profiles.json (juga disalin ke ../backend/assets/).
 Model:
-  - Isolation Forest, dilatih hanya pada siklus sehat -> deteksi anomali.
+  - Isolation Forest, dilatih hanya pada siklus yang keempat komponennya sehat -> deteksi anomali.
   - Random Forest per komponen (pendingin, katup, pompa, akumulator) -> tingkat kerusakan + probabilitas.
 """
 from __future__ import annotations
@@ -22,17 +22,19 @@ import joblib
 import numpy as np
 from sklearn.ensemble import IsolationForest, RandomForestClassifier
 from sklearn.metrics import accuracy_score, confusion_matrix, f1_score
-from sklearn.model_selection import train_test_split
+from sklearn.model_selection import KFold, train_test_split
 from sklearn.pipeline import make_pipeline
 from sklearn.preprocessing import StandardScaler
 
-from data import COMPONENTS, SENSOR_INFO, SENSORS, download_uci, load_uci, severity
+from data import COMPONENTS, SENSOR_INFO, SENSOR_LIMITS, SENSORS, download_uci, load_uci, severity
 import make_demo_data
 
 HERE = Path(__file__).resolve().parent
 ART = HERE / "artifacts"
 SEED = 42
 BANK_SIZE = 40
+MIN_HEALTHY = 10
+MIN_SINGLES = 8
 
 
 def healthy_mask(Y):
@@ -52,31 +54,76 @@ def dataset_source(folder):
     return source
 
 
+def new_forest():
+    return RandomForestClassifier(n_estimators=250, class_weight="balanced", n_jobs=-1, random_state=SEED)
+
+
+def degraded_count(Y):
+    return sum((Y[c].to_numpy() != spec["levels"][0]).astype(int) for c, spec in COMPONENTS.items())
+
+
+def fit_anomaly(X, Y):
+    """Latih Isolation Forest hanya pada siklus sehat. Ambang = skor terendah siklus sehat yang dinilai detektor
+    yang tidak dilatih dengannya (atau detektor akhir, bila lebih rendah), jadi alarm palsu pada siklus sehat ini nol karena definisi dan bukan bukti keandalan.
+    Ukuran yang jujur adalah false_alarm_rate_unseen_session."""
+    healthy = np.where(healthy_mask(Y))[0]
+    if len(healthy) < MIN_HEALTHY:
+        raise ValueError(f"hanya ada {len(healthy)} siklus sehat; detektor anomali butuh minimal {MIN_HEALTHY}")
+
+    def fit(idx):
+        return make_pipeline(StandardScaler(), IsolationForest(n_estimators=300, random_state=SEED)).fit(X.iloc[idx])
+
+    held_out = np.empty(len(healthy))
+    for a, b in KFold(n_splits=min(len(healthy), 21)).split(healthy):
+        held_out[b] = fit(healthy[a]).score_samples(X.iloc[healthy[b]])
+
+    iso = fit(healthy)
+    # Skor di bawah ambang = anomali. Margin kecil menyerap pembulatan bank siklus di profiles.json.
+    threshold = float(min(held_out.min(), iso.score_samples(X.iloc[healthy]).min())) - 0.001
+
+    # Siklus sehat yang berjauhan urutannya berasal dari sesi rekaman berbeda: ukur alarm palsu pada sesi yang tak pernah dilihat.
+    session = np.cumsum(np.r_[0, np.diff(healthy) > 30])
+    unseen = []
+    for k in np.unique(session):
+        if len(np.unique(session)) > 1 and (session != k).sum() >= MIN_HEALTHY:
+            unseen.extend(fit(healthy[session != k]).score_samples(X.iloc[healthy[session == k]]) < threshold)
+
+    faulty = iso.score_samples(X[~healthy_mask(Y)])
+    return iso, threshold, {
+        "trained_on_healthy_cycles": int(len(healthy)), "n_healthy_total": int(healthy_mask(Y).sum()),
+        "threshold": round(threshold, 4),
+        "n_healthy_sessions": int(len(np.unique(session))),
+        "false_alarm_rate_unseen_session": round(float(np.mean(unseen)), 4) if unseen else None,
+        "detection_rate_faulty": round(float((faulty < threshold).mean()), 4), "n_faulty": int(len(faulty)),
+    }
+
+
 def build_profiles(X, Y, source, Xall=None, Yall=None):
-    """Bank siklus nyata (dari split uji) untuk simulator: tiap (komponen, tingkat) dipilih siklus
-    yang komponen lain paling sehat."""
-    deg = np.zeros(len(Y), dtype=int)
-    for c, spec in COMPONENTS.items():
-        deg += (Y[c].to_numpy() != spec["levels"][0]).astype(int)
+    """Bank siklus nyata untuk simulator. Diutamakan siklus split uji yang HANYA komponen itu rusak; bila kurang dari
+    MIN_SINGLES, diambil dari seluruh dataset. Bank ini untuk putar ulang demo, bukan untuk mengukur akurasi."""
+    if Xall is None:
+        Xall, Yall = X, Y
     r = lambda arr: [[round(float(v), 4) for v in row] for row in arr]
     healthy = X[healthy_mask(Y)].to_numpy()
-    if len(healthy) < 10 and Xall is not None:   # split uji terlalu sedikit siklus sehat: ambil dari seluruh data
+    if len(healthy) < 10:   # split uji terlalu sedikit siklus sehat: ambil dari seluruh data
         healthy = Xall[healthy_mask(Yall)].to_numpy()
     banks = {}
     for c, spec in COMPONENTS.items():
         banks[c] = {}
         for lv in spec["levels"][1:]:
-            idx = np.where(Y[c].to_numpy() == lv)[0]
-            if len(idx) == 0:
-                continue
-            others = deg[idx] - 1
-            singles = idx[others == 0]
-            # utamakan siklus di mana HANYA komponen ini yang rusak; jika terlalu sedikit, ambil yang komponen lainnya paling sehat
-            idx = singles[:BANK_SIZE] if len(singles) >= 8 else idx[np.argsort(others, kind="stable")][:BANK_SIZE]
-            banks[c][str(lv)] = r(X.iloc[idx].to_numpy())
+            for Xs, Ys in ((X, Y), (Xall, Yall)):
+                idx = np.where((Ys[c].to_numpy() == lv) & (degraded_count(Ys) == 1))[0]
+                if len(idx) >= MIN_SINGLES:
+                    break
+            else:   # dataset tanpa cukup gangguan tunggal: ambil siklus yang komponen lainnya paling sehat
+                idx = np.where(Yall[c].to_numpy() == lv)[0]
+                idx = idx[np.argsort(degraded_count(Yall)[idx], kind="stable")]
+            if len(idx):
+                banks[c][str(lv)] = r(Xs.iloc[idx[:BANK_SIZE]].to_numpy())
     return {
         "source": source, "features": list(X.columns), "healthy": r(healthy[:BANK_SIZE * 2]), "banks": banks,
-        "sensors": {s: {"name": SENSOR_INFO[s][0], "unit": SENSOR_INFO[s][1]} for s in SENSORS},
+        "sensors": {s: {"name": SENSOR_INFO[s][0], "unit": SENSOR_INFO[s][1],
+                        "min": SENSOR_LIMITS[s][0], "max": SENSOR_LIMITS[s][1]} for s in SENSORS},
         "components": {c: {"name": v["name"], "levels": v["levels"], "meaning": {str(k): m for k, m in v["meaning"].items()}}
                        for c, v in COMPONENTS.items()},
     }
@@ -114,40 +161,23 @@ def main():
     metrics = {"source": source, "n_cycles": int(len(X)), "n_train": int(len(Xtr)), "n_test": int(len(Xte)),
                "split": "acak stratifikasi 75/25, seed 42", "components": {}}
     rfs = {}
+    cut = int(len(X) * 0.75)   # latih pada siklus awal, uji pada siklus akhir: ukuran generalisasi antar-sesi
     for c, spec in COMPONENTS.items():
-        rf = RandomForestClassifier(n_estimators=250, class_weight="balanced", n_jobs=-1, random_state=SEED)
-        rf.fit(Xtr, Ytr[c])
+        rf = new_forest().fit(Xtr, Ytr[c])
         pred = rf.predict(Xte)
         rfs[c] = rf
         metrics["components"][c] = {
             "accuracy": round(float(accuracy_score(Yte[c], pred)), 4),
             "macro_f1": round(float(f1_score(Yte[c], pred, average="macro")), 4),
+            "sequential_accuracy": round(float(accuracy_score(
+                Y[c].iloc[cut:], new_forest().fit(X.iloc[:cut], Y[c].iloc[:cut]).predict(X.iloc[cut:]))), 4),
             "classes": [int(v) for v in rf.classes_],
             "confusion_matrix": confusion_matrix(Yte[c], pred, labels=rf.classes_).tolist(),
         }
-        print(f"  {c:12s} acc={metrics['components'][c]['accuracy']:.4f} macroF1={metrics['components'][c]['macro_f1']:.4f}")
+        print(f"  {c:12s} acc={metrics['components'][c]['accuracy']:.4f} macroF1={metrics['components'][c]['macro_f1']:.4f}"
+              f" berurutan={metrics['components'][c]['sequential_accuracy']:.4f}")
 
-    # Detektor anomali: hanya siklus sehat.
-    htr = healthy_mask(Ytr)
-    if htr.sum() < 30:   # jaga-jaga bila dataset punya sangat sedikit siklus sehat sempurna
-        deg_tr = sum((Ytr[c].to_numpy() != spec["levels"][0]).astype(int) for c, spec in COMPONENTS.items())
-        htr = np.zeros(len(Ytr), dtype=bool)
-        htr[np.argsort(deg_tr, kind="stable")[:60]] = True
-        print("  peringatan: siklus sehat sempurna < 30, detektor anomali memakai 60 siklus paling sehat")
-    iso = make_pipeline(StandardScaler(), IsolationForest(n_estimators=300, random_state=SEED, contamination="auto"))
-    iso.fit(Xtr[htr])
-    s_h = iso.score_samples(Xtr[htr])
-    threshold = float(np.percentile(s_h, 15))   # skor di bawah ambang = anomali
-    s_te = iso.score_samples(Xte)
-    hte = healthy_mask(Yte)
-    if hte.sum() == 0:
-        hte = np.zeros(len(Yte), dtype=bool)
-    metrics["anomaly"] = {
-        "trained_on_healthy_cycles": int(htr.sum()), "threshold": round(threshold, 4),
-        "false_alarm_rate_healthy_test": round(float((s_te[hte] < threshold).mean()), 4) if hte.any() else None,
-        "detection_rate_faulty_test": round(float((s_te[~hte] < threshold).mean()), 4),
-        "n_healthy_test": int(hte.sum()), "n_faulty_test": int((~hte).sum()),
-    }
+    iso, threshold, metrics["anomaly"] = fit_anomaly(X, Y)
     print("  anomali:", metrics["anomaly"])
 
     # Evaluasi keputusan gabungan: apakah seluruh tingkat komponen benar pada satu siklus.
@@ -158,6 +188,7 @@ def main():
 
     ART.mkdir(exist_ok=True)
     joblib.dump({"features": list(X.columns), "iso": iso, "threshold": threshold, "rfs": rfs, "source": source,
+                 "ranges": {f: (float(X[f].min()), float(X[f].max())) for f in X.columns},
                  "trained_at": time.strftime("%Y-%m-%d %H:%M:%S")}, ART / "model.joblib", compress=3)
     (ART / "metrics.json").write_text(json.dumps(metrics, indent=2), encoding="utf-8")
     prof = build_profiles(Xte, Yte, source, X, Y)

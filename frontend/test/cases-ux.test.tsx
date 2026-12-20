@@ -1,4 +1,4 @@
-import { cleanup, fireEvent, render, screen, waitFor, within } from '@testing-library/react';
+import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { afterEach, beforeEach, expect, it, vi } from 'vitest';
 import { api } from '../src/api';
 import Cases from '../src/components/Cases';
@@ -31,8 +31,8 @@ it('renders case summaries as safe formatted text', async () => {
 it('offers a way back to the list and explains when the pending case was created', async () => {
   const onClear = vi.fn();
   render(<Cases role="supervisor" labels={{}} flash={vi.fn()} selected="C-001" onSelect={vi.fn()} onClear={onClear} onChanged={vi.fn()} />);
-  expect(await screen.findByText(/Kondisi sensor saat ini dapat berubah/)).toBeTruthy();
-  fireEvent.click(screen.getByRole('button', { name: '← Kembali ke daftar kasus' }));
+  expect(await screen.findByText(/^Ditemukan/)).toBeTruthy();
+  fireEvent.click(screen.getByRole('button', { name: '← Semua masalah' }));
   expect(onClear).toHaveBeenCalledOnce();
   expect(api.getCase).toHaveBeenCalledWith('C-001', expect.any(AbortSignal));
 });
@@ -41,19 +41,14 @@ it('does not claim a technician was scheduled when approved actions fail', async
   const flash = vi.fn();
   vi.spyOn(api, 'approve').mockResolvedValue({ ...testCase, status: 'gagal', summary: 'Persetujuan diberikan tetapi tindakan gagal dijalankan.' });
   render(<Cases role="supervisor" labels={{}} flash={flash} selected="C-001" onSelect={vi.fn()} onClear={vi.fn()} onChanged={vi.fn()} />);
-  const review = await screen.findByRole('button', { name: 'Tinjau persetujuan' });
+  const review = await screen.findByRole('button', { name: 'Tugaskan teknisi' });
   await waitFor(() => expect(review.hasAttribute('disabled')).toBe(false));
-  expect(within(screen.getByLabelText('Bukti saat diagnosis')).getByText('tekanan -20%')).toBeTruthy();
-  expect(screen.getByText(/Seal kit pompa hidrolik · stok 0/)).toBeTruthy();
+  expect(screen.getAllByText(/tekanan -20%/)[0]).toBeTruthy();
+  expect(screen.getByText(/Seal kit pompa hidrolik \(stok 0\)/)).toBeTruthy();
   expect(screen.getByRole('button', { name: 'C-000' })).toBeTruthy();
-  fireEvent.click(screen.getByText('Pekerjaan selesai atau dibatalkan (1)'));
+  fireEvent.click(screen.getByText('Pekerjaan yang sudah ditutup (1)'));
   expect(screen.getByText('WO-000')).toBeTruthy();
-  expect(screen.queryByRole('button', { name: 'Setujui dan jalankan' })).toBeNull();
   fireEvent.click(review);
-  const confirm = await screen.findByRole('region', { name: 'Konfirmasi persetujuan' });
-  const approve = within(confirm).getByRole('button', { name: 'Setujui dan jalankan' });
-  await waitFor(() => expect(approve.hasAttribute('disabled')).toBe(false));
-  fireEvent.click(approve);
   expect((await screen.findByRole('alert')).textContent).toContain('Persetujuan diberikan tetapi tindakan gagal dijalankan.');
   expect(flash).not.toHaveBeenCalled();
 });
@@ -61,10 +56,10 @@ it('does not claim a technician was scheduled when approved actions fail', async
 it('requires a reason before rejecting a high-risk recommendation', async () => {
   const reject = vi.spyOn(api, 'reject').mockResolvedValue({ ...testCase, status: 'ditolak' });
   render(<Cases role="supervisor" labels={{}} flash={vi.fn()} selected="C-001" onSelect={vi.fn()} onClear={vi.fn()} onChanged={vi.fn()} />);
-  fireEvent.click(await screen.findByRole('button', { name: 'Tolak' }));
-  const confirm = screen.getByRole('button', { name: 'Konfirmasi penolakan' });
+  fireEvent.click(await screen.findByRole('button', { name: 'Saya rasa bukan ini masalahnya' }));
+  const confirm = screen.getByRole('button', { name: 'Tolak dugaan ini' });
   expect(confirm.hasAttribute('disabled')).toBe(true);
-  fireEvent.change(screen.getByLabelText('Alasan penolakan (wajib)'), { target: { value: 'Perlu inspeksi lapangan' } });
+  fireEvent.change(screen.getByLabelText('Alasan Anda (wajib)'), { target: { value: 'Perlu inspeksi lapangan' } });
   fireEvent.click(confirm);
   await waitFor(() => expect(reject).toHaveBeenCalledWith('C-001', 'Perlu inspeksi lapangan'));
 });
@@ -72,42 +67,44 @@ it('requires a reason before rejecting a high-risk recommendation', async () => 
 it('does not allow review of an approval when the action preview cannot be loaded', async () => {
   vi.mocked(api.caseContext).mockRejectedValue(new Error('offline'));
   render(<Cases role="supervisor" labels={{}} flash={vi.fn()} selected="C-001" onSelect={vi.fn()} onClear={vi.fn()} onChanged={vi.fn()} />);
-  expect(await screen.findByText(/Rencana dan data terkait tidak dapat dimuat/)).toBeTruthy();
-  expect(screen.getByRole('button', { name: 'Tinjau persetujuan' }).hasAttribute('disabled')).toBe(true);
+  expect(await screen.findByText(/Rencana tidak dapat dimuat/)).toBeTruthy();
+  expect(screen.getByRole('button', { name: 'Tugaskan teknisi' }).hasAttribute('disabled')).toBe(true);
 });
 
 it('keeps a failed approval visible inside the confirmation', async () => {
   vi.spyOn(api, 'approve').mockRejectedValue(new Error('Koneksi terputus'));
   render(<Cases role="supervisor" labels={{}} flash={vi.fn()} selected="C-001" onSelect={vi.fn()} onClear={vi.fn()} onChanged={vi.fn()} />);
-  const review = await screen.findByRole('button', { name: 'Tinjau persetujuan' });
+  const review = await screen.findByRole('button', { name: 'Tugaskan teknisi' });
   await waitFor(() => expect(review.hasAttribute('disabled')).toBe(false));
   fireEvent.click(review);
-  const confirmation = screen.getByRole('region', { name: 'Konfirmasi persetujuan' });
-  const approve = within(confirmation).getByRole('button', { name: 'Setujui dan jalankan' });
-  await waitFor(() => expect(approve.hasAttribute('disabled')).toBe(false));
-  fireEvent.click(approve);
-  expect((await within(confirmation).findByRole('alert')).textContent).toContain('Koneksi terputus');
+  expect((await screen.findByRole('alert')).textContent).toContain('Koneksi terputus');
 });
 
 it('explains incomplete approval cases without exposing approval controls', async () => {
   vi.mocked(api.getCase).mockResolvedValue({ ...testCase, plan: undefined, trace: [], summary: 'Rencana kasus tidak lengkap' });
   const reject = vi.spyOn(api, 'reject').mockResolvedValue({ ...testCase, status: 'ditolak' });
   render(<Cases role="supervisor" labels={{}} flash={vi.fn()} selected="C-001" onSelect={vi.fn()} onClear={vi.fn()} onChanged={vi.fn()} />);
-  expect(await screen.findByText('Rencana tindakan belum tersedia')).toBeTruthy();
+  expect(await screen.findByText('Rencana belum tersedia')).toBeTruthy();
   expect(screen.getByText('Rencana kasus tidak lengkap')).toBeTruthy();
-  expect(screen.queryByRole('button', { name: 'Tinjau persetujuan' })).toBeNull();
+  expect(screen.queryByRole('button', { name: 'Tugaskan teknisi' })).toBeNull();
   fireEvent.click(screen.getByRole('button', { name: 'Tolak' }));
-  expect(screen.getByRole('button', { name: 'Konfirmasi penolakan' }).hasAttribute('disabled')).toBe(true);
-  fireEvent.change(screen.getByLabelText('Alasan penolakan (wajib)'), { target: { value: 'Rencana tidak lengkap' } });
-  fireEvent.click(screen.getByRole('button', { name: 'Konfirmasi penolakan' }));
+  expect(screen.getByRole('button', { name: 'Tolak dugaan ini' }).hasAttribute('disabled')).toBe(true);
+  fireEvent.change(screen.getByLabelText('Alasan Anda (wajib)'), { target: { value: 'Rencana tidak lengkap' } });
+  fireEvent.click(screen.getByRole('button', { name: 'Tolak dugaan ini' }));
   await waitFor(() => expect(reject).toHaveBeenCalledWith('C-001', 'Rencana tidak lengkap'));
 });
 
 it('routes legacy procurement demo cases to verification instead of maintenance approval', async () => {
   vi.mocked(api.getCase).mockResolvedValue({ ...testCase, mode: 'demo_sandbox', plan: undefined, trace: [], summary: 'Demo pengadaan' });
   render(<Cases role="supervisor" labels={{}} flash={vi.fn()} selected="C-001" onSelect={vi.fn()} onClear={vi.fn()} onChanged={vi.fn()} />);
-  expect((await screen.findByRole('link', { name: 'Buka Pengadaan' })).getAttribute('href')).toBe('/procurement');
+  expect((await screen.findByRole('link', { name: 'Buka Beli suku cadang' })).getAttribute('href')).toBe('/procurement');
   expect(screen.getByText('Demo pengadaan')).toBeTruthy();
-  expect(screen.queryByRole('button', { name: 'Tinjau persetujuan' })).toBeNull();
-  expect(screen.queryByRole('button', { name: 'Tolak' })).toBeNull();
+  expect(screen.queryByRole('button', { name: 'Tugaskan teknisi' })).toBeNull();
+  expect(screen.queryByRole('button', { name: 'Saya rasa bukan ini masalahnya' })).toBeNull();
+});
+it('does not offer a technician without an account, because the server would refuse them', async () => {
+  const person = (id: string, name: string, user: object | null) => ({ id, name, skill: 'mekanik', level: 'senior', available: true, contact: '', user });
+  vi.spyOn(api, 'team').mockResolvedValue({ technicians: [person('T-1', 'Adi', { active: true }), person('T-2', 'Budi', null)], accounts: [], supervisors: [] } as never);
+  render(<Cases authenticated role="supervisor" labels={{}} flash={vi.fn()} selected="C-001" onSelect={vi.fn()} onClear={vi.fn()} onChanged={vi.fn()} />);
+  expect((await screen.findByRole('radio', { name: /Budi.*belum punya akun/, hidden: true }) as HTMLInputElement).disabled).toBe(true);
 });

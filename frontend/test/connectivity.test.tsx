@@ -10,7 +10,7 @@ it('shows offline state without losing data freshness and hides it after reconne
   const online = vi.spyOn(navigator, 'onLine', 'get').mockReturnValue(false);
   render(<><ConnectionStatus /><RequestState error="" loading={false} updated={1000} retry={vi.fn()} /></>);
   expect(screen.getByText(/Koneksi internet terputus/)).toBeTruthy();
-  expect(screen.getByText('Data tersimpan · Offline', { exact: false })).toBeTruthy();
+  expect(screen.getByText('Sedang offline, menampilkan data tersimpan', { exact: false })).toBeTruthy();
   online.mockReturnValue(true);
   act(() => window.dispatchEvent(new Event('online')));
   expect(screen.queryByText(/Koneksi internet terputus/)).toBeNull();

@@ -1,6 +1,6 @@
 import { Injectable, Logger, Optional } from '@nestjs/common';
 import { CONFIG } from '../config';
-import { assessRisk, COMP_KEYS, DISPLAY_SENSORS, FAULT_LABEL, FAULT_QUERY, type MaintenancePlan, asObj, now } from '../domain';
+import { assessRisk, COMP_KEYS, DISPLAY_SENSORS, FAULT_LABEL, FAULT_QUERY, type MaintenancePlan, asObj, now, staleReading } from '../domain';
 import { DbService } from '../db/db.service';
 import { Analysis, MlService } from '../ml/ml.service';
 import { ProcurementService } from '../procurement/procurement.service';
@@ -14,12 +14,12 @@ const obj = (properties: any, required: string[]) => ({ type: 'OBJECT', properti
 
 export const TOOL_SPECS: [string, string, any][] = [
   ['get_sensor_data', 'Ambil data sensor terbaru sebuah unit hidrolik (tekanan PS1, daya motor EPS1, debit FS1, suhu TS1, getaran VS1, CE, CP, SE).', obj({ pump_id: S, window: I }, ['pump_id'])],
-  ['check_sensor_validity', 'Cek apakah sensor mengirim data valid (bukan nol/hilang).', obj({ pump_id: S }, ['pump_id'])],
+  ['check_sensor_validity', 'Cek apakah sensor mengirim data valid (bukan nol, hilang, macet, atau di luar batas fisik).', obj({ pump_id: S }, ['pump_id'])],
   ['detect_anomaly', 'Jalankan model deteksi anomali (Isolation Forest) pada data terbaru unit.', obj({ pump_id: S }, ['pump_id'])],
   ['classify_fault', 'Klasifikasi gangguan (normal/pump/valve/cooler/accumulator) dengan probabilitas, dari model Random Forest per komponen.', obj({ pump_id: S }, ['pump_id'])],
   ['list_asset_components', 'Lihat ID instance, posisi, peran, dan identitas part pada satu HPU.', obj({ pump_id: S }, ['pump_id'])],
   ['search_manual', 'Cari referensi umum; untuk manual spesifik sertakan ID unit dan instance yang berlaku.', obj({ query: S, pump_id: S, component_id: S }, ['query'])],
-  ['search_history', 'Cari riwayat perbaikan unit; sertakan ID instance untuk riwayat khusus komponen.', obj({ pump_id: S, component_id: S, fault: S }, [])],
+  ['search_history', 'Cari riwayat perbaikan terverifikasi; sertakan ID instance untuk riwayat khusus komponen. query mencari pengalaman serupa dari semua unit.', obj({ pump_id: S, component_id: S, fault: S, query: S }, [])],
   ['check_inventory', 'Cek stok part. Sertakan ID instance untuk mengecek kecocokan part pada unit.', obj({ part_name: S, component_id: S, required_qty: I }, ['part_name'])],
   ['check_procurement_readiness', 'Periksa kesiapan pengadaan read-only (identitas komponen, verifikasi teknis, kompatibilitas part, stok, penawaran supplier, dan konflik bukti).', obj({ pump_id: S, component_id: S, case_id: S, spare_part_id: S, required_qty: I }, ['pump_id'])],
   ['search_supplier_catalog', 'Cari penawaran katalog supplier untuk instance dan sparepart yang cocok.', obj({ component_id: S, spare_part_id: S, required_qty: I }, ['spare_part_id', 'component_id'])],
@@ -41,7 +41,7 @@ export const TOOL_SPECS: [string, string, any][] = [
 export class ToolsService {
   private readonly log = new Logger('Tools');
   private cache = new Map<string, { version: string | number; a: Analysis }>();
-  private zeroable?: Set<string>;
+  private zeroable?: Map<string, number>;
 
   constructor(
     private db: DbService,
@@ -68,20 +68,25 @@ export class ToolsService {
     const rows = await this.sim.recent(a.pump_id, n);
     if (!rows.length) return { error: 'belum ada data sensor' };
     const last = rows[rows.length - 1];
-    return { pump_id: a.pump_id, n: rows.length, latest: this.sim.display(last.features), nominal: this.sim.nominalDisplay(), rows };
+    const stale = staleReading(last.ts);
+    return { pump_id: a.pump_id, n: rows.length, ...(stale ? { stale: true, warning: stale } : {}), latest: this.sim.display(last.features), nominal: this.sim.nominalDisplay(), rows };
   }
 
-  /** Sensor yang di data nyata pernah tepat 0 (mis. PS4 pada kondisi rusak) bukan bukti sensor mati. */
-  private zeroableSensors(): Set<string> {
+  /**
+   * Sensor yang di data nyata pernah tepat 0 (PS4 saat pendingin rusak) bukan bukti sensor mati.
+   * Nilainya efisiensi pendingin (CE) tertinggi saat nol itu wajar; di atasnya, nol berarti sensor mati.
+   */
+  private zeroableSensors(): Map<string, number> {
     if (!this.zeroable) {
       const p = this.sim.profiles;
       const rows: number[][] = [...p.healthy];
       for (const comp of Object.values(p.banks)) for (const lv of Object.values(comp)) rows.push(...lv);
-      this.zeroable = new Set(
-        p.features
-          .map((n, j) => (n.endsWith('_mean') && rows.some((r) => r[j] === 0) ? n.replace('_mean', '') : ''))
-          .filter(Boolean),
-      );
+      const ce = p.features.indexOf('CE_mean');
+      this.zeroable = new Map();
+      p.features.forEach((n, j) => {
+        const zero = n.endsWith('_mean') ? rows.filter((r) => r[j] === 0) : [];
+        if (zero.length) this.zeroable!.set(n.replace('_mean', ''), Math.max(...zero.map((r) => r[ce])));
+      });
     }
     return this.zeroable;
   }
@@ -91,21 +96,29 @@ export class ToolsService {
     const bad: string[] = [];
     if (rows.length) {
       const zeroable = this.zeroableSensors();
+      const last = rows[rows.length - 1].features;
       for (const s of this.sim.profiles.features.filter((f) => f.endsWith('_mean')).map((f) => f.replace('_mean', ''))) {
         const vals = rows.map((r) => r.features[`${s}_mean`]);
         const missing = vals.some((v) => v == null || !Number.isFinite(v));
-        const allZero = !zeroable.has(s) && vals.every((v) => v === 0);
-        if (missing || allZero) bad.push(s);
+        const zeroAllowed = zeroable.has(s) && last.CE_mean <= zeroable.get(s)!;
+        const allZero = !zeroAllowed && vals.every((v) => v === 0);
+        // Sensor hidup selalu beriak: nilai sama persis tanpa simpangan pada 5 siklus berarti macet.
+        const stuck = rows.length >= 5 && vals[0] !== 0 && vals.every((v) => v === vals[0]) && rows.every((r) => r.features[`${s}_std`] === 0);
+        const { min = -Infinity, max = Infinity } = this.sim.profiles.sensors[s] ?? {};
+        const latest = last[`${s}_mean`];
+        if (missing || allZero || stuck || latest < min || latest > max) bad.push(s);
       }
     }
     return { valid: bad.length === 0, suspect_sensors: bad };
   }
 
   /** Analisis ML untuk satu unit, di-cache per pembacaan terbaru. */
-  async analyze(pump_id: string): Promise<Analysis | { error: string }> {
+  async analyze(pump_id: string): Promise<Analysis | { error: string; stale?: boolean }> {
     if (!(await this.getPump(pump_id))) return { error: `unit tidak ditemukan: ${pump_id}` };
     const rows = await this.sim.recent(pump_id, 1);
     if (!rows.length) return { error: 'belum ada data sensor' };
+    const stale = staleReading(rows[0].ts);
+    if (stale) return { error: stale, stale: true };
     const version = rows[0].id ?? rows[0].ts;
     const hit = this.cache.get(pump_id);
     if (hit && hit.version === version) return hit.a;
@@ -192,13 +205,15 @@ export class ToolsService {
     return { query: a.query, component_id: component?.id ?? null, results: await this.rag.search(a.query, a.k ?? 3, 'manual', component ?? undefined) };
   }
 
-  async search_history(a: { pump_id?: string; component_id?: string; fault?: string; days?: number }) {
+  /** cases: riwayat unit/gangguan dari database. similar: pengalaman terverifikasi dari semua unit lewat indeks RAG. */
+  async search_history(a: { pump_id?: string; component_id?: string; fault?: string; days?: number; query?: string }) {
     const params: any[] = [now() - (a.days ?? 365) * 86400];
-    let sql = 'SELECT * FROM case_history WHERE ts >= $1 AND demo_session_id IS NULL';
+    let sql = 'SELECT * FROM case_history WHERE ts >= $1 AND verified = true AND demo_session_id IS NULL';
     if (a.pump_id) { params.push(a.pump_id); sql += ` AND pump_id=$${params.length}`; }
     if (a.fault) { params.push(a.fault); sql += ` AND fault=$${params.length}`; }
     if (a.component_id) { params.push(a.component_id); sql += ` AND component_id=$${params.length}`; }
-    return { pump_id: a.pump_id, component_id: a.component_id, fault: a.fault, cases: await this.db.q(sql + ' ORDER BY ts DESC', params) };
+    const query = a.query?.trim() || FAULT_QUERY[a.fault ?? ''];
+    return { pump_id: a.pump_id, component_id: a.component_id, fault: a.fault, cases: await this.db.q(sql + ' ORDER BY ts DESC', params), similar: query ? await this.rag.search(query, 3, 'history') : [] };
   }
 
   // ---------------------------------------------------------- inventory & procurement
@@ -470,21 +485,24 @@ export class ToolsService {
       return { error: 'Instance pada work order tidak sesuai dengan unit atau kasus.' };
     }
     if (!inspection) {
+      const approved = a.approved === true && !!state.approved_by && approvedCase?.status === 'menunggu_persetujuan' && !!state.plan && !this.isStaleApproval(state);
       const analysis = await this.analyze(a.pump_id);
-      if ('error' in analysis) return { error: `Tindakan ditunda: ${analysis.error}` };
+      // Rencana yang sudah disetujui manusia tetap berlaku walau data menjadi basi selama menunggu persetujuan.
+      if ('error' in analysis && !(approved && analysis.stale)) return { error: `Tindakan ditunda: ${analysis.error}` };
       if (!(await this.check_sensor_validity({ pump_id: a.pump_id })).valid) return { error: 'Sensor perlu diperiksa sebelum perbaikan.' };
-      if (component && component.ml_target !== (state.plan?.fault ?? analysis.label)) {
+      if (component && component.ml_target !== (state.plan?.fault ?? ('error' in analysis ? undefined : analysis.label))) {
         return { error: 'Diagnosis ML tidak mencakup instance ini. Gunakan pemeriksaan teknis.' };
       }
-      const highRisk = [a.risk, approvedCase?.risk, state.risk, state.plan?.risk, assessRisk(analysis.label, analysis.components, analysis.flags)].includes('tinggi');
-      const approved = a.approved === true && !!state.approved_by && approvedCase?.status === 'menunggu_persetujuan' && !!state.plan && !this.isStaleApproval(state);
-      if (highRisk && !approved) return { error: 'tindakan berisiko tinggi membutuhkan persetujuan manusia', requires_approval: true };
-      if (this.hasUnresolvedConflict(state, approved)) {
-        return { error: 'Konflik bukti signifikan memerlukan klarifikasi atau persetujuan manusia sebelum perbaikan otomatis.', requires_approval: true };
+      if (!approved && !('error' in analysis)) {
+        const highRisk = [a.risk, approvedCase?.risk, state.risk, state.plan?.risk, assessRisk(analysis.label, analysis.components, analysis.flags)].includes('tinggi');
+        if (highRisk) return { error: 'tindakan berisiko tinggi membutuhkan persetujuan manusia', requires_approval: true };
+        if (this.hasUnresolvedConflict(state, approved)) {
+          return { error: 'Konflik bukti signifikan memerlukan klarifikasi atau persetujuan manusia sebelum perbaikan otomatis.', requires_approval: true };
+        }
+        const confidence = state.plan?.confidence ?? analysis.confidence;
+        if (confidence < CONFIG.CONF_ACT) return { error: 'Keyakinan diagnosis belum cukup untuk perbaikan otomatis. Minta klarifikasi atau eskalasi inspeksi.', requires_clarification: true };
+        if (analysis.label === 'normal' && (!state.plan?.fault || state.plan.fault === 'normal')) return { error: 'Belum ada diagnosis gangguan untuk perbaikan. Gunakan jalur inspeksi.' };
       }
-      const confidence = state.plan?.confidence ?? analysis.confidence;
-      if (confidence < CONFIG.CONF_ACT && !approved) return { error: 'Keyakinan diagnosis belum cukup untuk perbaikan otomatis. Minta klarifikasi atau eskalasi inspeksi.', requires_clarification: true };
-      if (analysis.label === 'normal' && !approved && (!state.plan?.fault || state.plan.fault === 'normal')) return { error: 'Belum ada diagnosis gangguan untuk perbaikan. Gunakan jalur inspeksi.' };
     }
     let resolvedPart = '';
     const rawPart = String(a.part ?? '').trim();
@@ -573,9 +591,9 @@ export class ToolsService {
       const reason = technicianReason({ ...technician, busy: !!active }, { skill: a.skill, senior: !!a.senior });
       if (reason) return { error: reason, scheduled: false };
       const when = new Date(Date.now() + (wo.priority === 'tinggi' ? 2 * 3600e3 : (wo.priority === 'sedang' ? 1 : 2) * 86400e3));
-      if (wo.priority !== 'tinggi') when.setHours(8, 0, 0, 0);
-      const pad = (v: number) => String(v).padStart(2, '0');
-      const scheduled_at = `${when.getFullYear()}-${pad(when.getMonth() + 1)}-${pad(when.getDate())} ${pad(when.getHours())}:${pad(when.getMinutes())}`;
+      // Server produksi memakai UTC; jadwal dibaca teknisi dalam waktu pabrik.
+      const local = new Intl.DateTimeFormat('sv-SE', { timeZone: CONFIG.PLANT_TIMEZONE, dateStyle: 'short', timeStyle: 'short' }).format(when);
+      const scheduled_at = wo.priority === 'tinggi' ? local : `${local.slice(0, 10)} 08:00`;
       await this.db.client.technician.update({ where: { id: technician.id }, data: { available: false } });
       await this.db.client.workOrder.update({ where: { id: wo.id }, data: { technician_id: technician.id, scheduled_at, status: 'terjadwal' } });
       if (wo.technician_id && wo.technician_id !== technician.id) {

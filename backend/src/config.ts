@@ -40,6 +40,8 @@ export const CONFIG = {
   TICK_SECONDS: Number(env('TICK_SECONDS', '3')),
   AUTO_AGENT: ['1', 'true', 'yes'].includes(env('AUTO_AGENT', 'true').toLowerCase()),
   SIM_ENABLED: ['1', 'true', 'yes'].includes(env('SIM_ENABLED', 'true').toLowerCase()),
+  /** Serverless hosts cannot run the ticking simulator. With this on (and SIM_ENABLED off), reads top up demo pumps with healthy simulated readings up to now. */
+  SIM_ON_READ: ['1', 'true', 'yes'].includes(env('SIM_ON_READ', 'false').toLowerCase()),
   DEMO_SCENARIO: ['1', 'true', 'yes'].includes(env('DEMO_SCENARIO', 'false').toLowerCase()),
   SCENARIO_CONTROLS_ENABLED: ['1', 'true', 'yes'].includes(env('SCENARIO_CONTROLS_ENABLED', process.env.NODE_ENV === 'production' ? 'false' : 'true').toLowerCase()),
   KNOWLEDGE_DIR: path.join(ROOT, 'knowledge'),
@@ -52,6 +54,11 @@ export const CONFIG = {
   CONF_ACT: 0.8,
   CONF_CONFIRM: 0.5,
   DATA_STALE_SECONDS: Number(env('DATA_STALE_SECONDS', '600')),
+  /** Lama verifikasi "alarm palsu" mengalahkan penilaian model. */
+  VERIFICATION_VALID_HOURS: Math.max(1, Number(env('VERIFICATION_VALID_HOURS', '24')) || 24),
+  /** Tulis data sensor sehat BUATAN saat work order ditutup. Hanya untuk demo tanpa simulator; selalu aktif bila SIM_ENABLED. */
+  SIMULATE_RECOVERY: ['1', 'true', 'yes'].includes(env('SIMULATE_RECOVERY', 'false').toLowerCase()),
+  PLANT_TIMEZONE: env('PLANT_TIMEZONE', 'Asia/Jakarta'),
   RESERVATION_TTL_HOURS: Math.max(1, Number(env('RESERVATION_TTL_HOURS', '72')) || 72),
   PROCUREMENT_TAX_RATE_BPS: Number(env('PROCUREMENT_TAX_RATE_BPS', '0')),
   TELEGRAM_DEMO_LABEL: env('TELEGRAM_DEMO_LABEL', 'Channel Demo Maintenance & Procurement'),

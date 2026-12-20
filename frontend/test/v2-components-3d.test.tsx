@@ -161,7 +161,7 @@ describe('v2 Auto-Explode 3D & 17-Sensor Inspection', () => {
 
     // Click 3D sensor -> opens SensorDetailPanel with ML mean/std & unit
     fireEvent.click(screen.getByRole('button', { name: '3D-SENSOR:sensor_PS1' }));
-    expect(await screen.findByText(/Detail Sensor ML: PS1/i)).toBeTruthy();
+    expect(await screen.findByRole('heading', { name: 'Tekanan keluaran pompa (PS1)' })).toBeTruthy();
     expect(screen.getAllByText(/145.2 bar/i).length).toBeGreaterThan(0);
     expect(screen.getByText(/6.4 bar/i)).toBeTruthy();
 

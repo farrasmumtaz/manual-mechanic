@@ -19,6 +19,7 @@ const { ToolsService } = require('../src/tools/tools.service');
 
 let app: INestApplication;
 let mlUp = false;
+let stock: { part_id: string; stock: number | null }[] = [];
 const realFetch = global.fetch;
 const SUP = { 'x-role': 'supervisor' };
 
@@ -38,15 +39,25 @@ beforeAll(async () => {
   app = mod.createNestApplication();
   app.setGlobalPrefix('api');
   await app.init();
-  const db = app.get(DbService);
-  const sim = app.get(SimService);
-  await db.client.sensorReading.createMany({
-    data: ['Pump-01', 'Pump-02', 'Pump-03', 'Pump-04', 'Pump-05', 'Pump-06'].map((pump_id) => ({
-      pump_id, ts: Date.now() / 1000, features: sim.vec2obj(sim.profiles.healthy[0]),
-    })),
-  });
+  await app.get(require('../src/monitor/monitor.service').MonitorService).onApplicationBootstrap();
+  stock = await app.get(DbService).client.inventory.findMany({ select: { part_id: true, stock: true } });
+  // Simulator mati, jadi pembacaan segar disiapkan di sini: tanpa data sensor status unit memang bukan "normal".
+  const sim = app.get(SimService), db = app.get(DbService);
+  for (const pump of await db.client.pump.findMany({ select: { id: true } })) {
+    await db.client.sensorReading.createMany({ data: Array.from({ length: 5 }, (_, i) => ({ pump_id: pump.id, ts: Date.now() / 1000 - 5 + i, features: sim.vec2obj(sim.profiles.healthy[i]) })) });
+  }
 });
-afterAll(async () => { global.fetch = realFetch; if (app) await app.close(); });
+afterAll(async () => {
+  global.fetch = realFetch;
+  if (!app) return;
+  // Basis data uji dipakai bersama: bersihkan stok, pekerjaan, teknisi, dan pembacaan sensor agar suite lain tidak bergantung pada urutan berjalan.
+  const db = app.get(DbService);
+  for (const { part_id, stock: value } of stock) await db.client.inventory.update({ where: { part_id }, data: { stock: value } });
+  await db.client.workOrder.updateMany({ where: { status: { notIn: ['selesai', 'dibatalkan'] } }, data: { status: 'dibatalkan' } });
+  await db.client.technician.updateMany({ data: { available: true } });
+  await db.client.sensorReading.deleteMany({});
+  await app.close();
+});
 
 const run = (name: string, fn: () => Promise<void>) => it(name, fn);
 
@@ -131,11 +142,28 @@ describe('ManualMechanic end-to-end', () => {
     const wo = (await api().get('/api/work-orders')).body.find((w: any) => w.pump_id === 'Pump-03');
     expect(wo).toBeTruthy();
     await api().post(`/api/work-orders/${wo.id}/complete`).send({ root_cause: ' ', action: '' }).expect(400);
-    const completions = await Promise.all([0, 1].map(() => api().post(`/api/work-orders/${wo.id}/complete`).send({ root_cause: 'Seal aus', action: 'Ganti seal kit' })));
+    const completions = await Promise.all([0, 1].map(() => api().post(`/api/work-orders/${wo.id}/complete`).send({ root_cause: 'Seal aus', action: 'Ganti seal kit', verified_for_rag: true })));
     expect(completions.map((r) => r.status).sort()).toEqual([201, 400]);
     const hist = await app.get(ToolsService).call('search_history', { pump_id: 'Pump-03' });
     expect(hist.cases.filter((h: { root_cause: string }) => h.root_cause === 'Seal aus')).toHaveLength(1);
     } finally { spy.mockRestore(); }
+  });
+
+  run('skenario demo Pump-03: ML nyata menunjuk pompa dan menunggu persetujuan, bukan eskalasi majemuk', async () => {
+    const ml = app.get(MlService), sim = app.get(SimService);
+    await app.get(DbService).client.inventory.updateMany({ data: { stock: 9 } }); // dipulihkan di afterAll
+    const worst = Object.values(sim.profiles.banks.pump).at(-1)!;
+    const labels = await Promise.all(worst.map(async (vec) => ml.toAnalysis(await ml.predict(sim.vec2obj(vec)), {}).label));
+    expect(labels.filter((label) => label === 'pump').length / labels.length).toBeGreaterThanOrEqual(0.9);
+    await closeFixtureWork('Pump-03');
+    await api().post('/api/scenario/reset').set(SUP);
+    await api().post('/api/scenario/fault').set(SUP).send({ pump_id: 'Pump-03', fault: 'pump', rate: 1 }).expect(201);
+    await tick(1);
+    const c = (await api().post('/api/diagnose').send({ pump_id: 'Pump-03' })).body;
+    expect(c).toMatchObject({ fault: 'pump', status: 'menunggu_persetujuan' });
+    await api().post(`/api/cases/${c.id}/approve`).set(SUP);
+    await closeFixtureWork('Pump-03');
+    await api().post('/api/scenario/reset').set(SUP);
   });
 
   run('sensor mati: agent tidak menuduh mesin, membuat tiket sensor', async () => {

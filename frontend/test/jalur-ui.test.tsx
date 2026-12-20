@@ -22,11 +22,11 @@ afterEach(() => { vi.restoreAllMocks(); queryClient.clear(); });
 describe('Route journeys', () => {
   it('places a case waiting for approval on the decision station', () => {
     const j = caseJourney('menunggu_persetujuan');
-    expect(j.stations[j.index]).toBe('Keputusan');
+    expect(j.stations[j.index]).toBe('Keputusan supervisor');
     expect(j.state).toBe('waiting');
-    render(<Route journey={j} label="Kasus C-1" />);
-    expect(screen.getByLabelText(/Kasus C-1: Keputusan/)).toBeTruthy();
-    expect(document.querySelector('[aria-current="step"]')?.textContent).toBe('Keputusan');
+    render(<Route journey={j} label="Masalah C-1" />);
+    expect(screen.getByLabelText(/Masalah C-1: Keputusan supervisor/)).toBeTruthy();
+    expect(document.querySelector('[aria-current="step"]')?.textContent).toBe('Keputusan supervisor');
   });
 
   it('marks a PO as received only when every line is fully received', () => {
@@ -37,7 +37,7 @@ describe('Route journeys', () => {
 });
 
 describe('ControlSide board', () => {
-  it('ranks units by urgency and opens a unit with Enter', async () => {
+  it('ranks units by urgency and opens a unit', async () => {
     vi.spyOn(api, 'cases').mockResolvedValue([
       { id: 'C-0001', pump_id: 'Pump-02', status: 'menunggu_persetujuan', fault: 'cooler', confidence: 0.9, risk: 'tinggi', summary: 'Pendingin tersumbat', created_at: 1, mode: 'policy' },
     ]);
@@ -50,9 +50,9 @@ describe('ControlSide board', () => {
           onSelect={vi.fn()} onOpenUnit={onOpenUnit} onOpenCase={onOpenCase} onOpenProcurement={vi.fn()} flash={vi.fn()} refresh={vi.fn()} />
       </QueryClientProvider>,
     );
-    const rows = within(screen.getByRole('list', { name: '' }).closest('ul')!).getAllByRole('listitem');
+    const rows = within(document.querySelector<HTMLElement>('.machine-list')!).getAllByRole('listitem');
     expect(rows.map((r) => r.querySelector('.plate')?.textContent)).toEqual(['Pump-02', 'Pump-03', 'Pump-01']);
-    fireEvent.keyDown(rows[0], { key: 'Enter' });
+    fireEvent.click(screen.getByRole('button', { name: 'Lihat detail Pump-02' }));
     expect(onOpenUnit).toHaveBeenCalledWith('Pump-02');
 
     const caseLine = await screen.findByRole('button', { name: /C-0001/ });

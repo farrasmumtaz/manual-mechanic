@@ -11,12 +11,12 @@ import { writeLocation } from './location';
 import { useSessionActivity } from './useSessionActivity';
 
 const DEMO_SCENARIOS: Array<{ id: DemoScenario; label: string }> = [
-  { id: 'normal_procurement', label: 'Pengadaan Normal (SP-002 stok 0)' },
-  { id: 'stock_sufficient', label: 'Stok Gudang Cukup (Tanpa PO)' },
-  { id: 'invalid_sensor', label: 'Data Sensor Tidak Valid' },
-  { id: 'ambiguous_part', label: 'Part Belum Teridentifikasi' },
-  { id: 'offer_expired', label: 'Penawaran Supplier Kedaluwarsa' },
-  { id: 'telegram_failure', label: 'Simulasi Kegagalan Telegram' },
+  { id: 'normal_procurement', label: 'Stok gudang habis, harus membeli' },
+  { id: 'stock_sufficient', label: 'Stok gudang masih cukup' },
+  { id: 'invalid_sensor', label: 'Data sensor bermasalah' },
+  { id: 'ambiguous_part', label: 'Suku cadang belum diketahui' },
+  { id: 'offer_expired', label: 'Penawaran supplier kedaluwarsa' },
+  { id: 'telegram_failure', label: 'Pemberitahuan ke supplier gagal' },
 ];
 
 export default function SessionGate({
@@ -130,22 +130,23 @@ export default function SessionGate({
     }}>
       <h1>Masuk ke ManualMechanic</h1>
       <RequestState {...session} retry={session.refresh} showUpdated={false} />
-      <label className="field">Username<input className="input" autoComplete="username" required maxLength={100} disabled={busy} value={username} onChange={(e) => setUsername(e.target.value)} /></label>
+      <label className="field">Nama pengguna<input className="input" autoComplete="username" required maxLength={100} disabled={busy} value={username} onChange={(e) => setUsername(e.target.value)} /></label>
       <div className="field"><label htmlFor="login-password">Kata sandi</label><PasswordInput id="login-password" autoComplete="current-password" required maxLength={256} disabled={busy} value={password} onChange={(e) => setPassword(e.target.value)} /></div>
       {error && <div className="notice bad" role="alert">{error}</div>}
       <button className="btn primary" disabled={busy || loggingOut || !username.trim() || !password}>{loggingOut ? 'Menyiapkan sesi…' : busy ? 'Memeriksa…' : 'Masuk'}</button>
+      <p className="sub">Lupa kata sandi? Hubungi owner atau supervisor Anda. Kata sandi belum bisa diganti sendiri dari halaman ini.</p>
 
-      <hr style={{ margin: '16px 0' }} />
+      <hr />
       <div className="demo-entry-box">
-        <strong>Atau coba langsung di Sandbox Terisolasi</strong>
-        <p className="sub">Data sensor simulasi · Katalog supplier demo · Transaksi nonkomersial · Tidak menyentuh data operasional.</p>
-        <label className="field">Skenario Demo
+        <strong>Belum punya akun? Coba dulu dengan data latihan</strong>
+        <p className="sub">Anda bisa mencoba semua peran. Tidak ada mesin atau supplier sungguhan yang terpengaruh.</p>
+        <label className="field">Contoh keadaan
           <select className="sel" value={demoScenario} disabled={busy} onChange={(e) => setDemoScenario(e.target.value as DemoScenario)}>
             {DEMO_SCENARIOS.map((s) => <option key={s.id} value={s.id}>{s.label}</option>)}
           </select>
         </label>
         <button type="button" className="btn" disabled={busy || loggingOut} onClick={() => void startDemo()}>
-          Coba Demo
+          Coba demo
         </button>
       </div>
     </form>

@@ -20,6 +20,8 @@ import { SimService } from '../sim/sim.service';
 import { ToolsService } from '../tools/tools.service';
 
 const bad = (msg: string, code = 400) => new HttpException({ detail: msg }, code);
+/** Sesi demo (dipasang AuthGuard) hanya boleh membaca datanya sendiri; null = data operasional. */
+const demoId = (req?: Request): string | null => (req as any)?.demoSession?.id ?? null;
 const num = (v: any) => (v == null ? v : Number(v));
 
 @Controller()
@@ -47,11 +49,11 @@ export class ApiController {
   health() { return { ok: true, db: this.db.mode, time: Date.now() / 1000 }; }
 
   @Get('overview')
-  async overview() {
+  async overview(@Req() req?: Request) {
     const [pumps, wos, openCases, meta] = await Promise.all([
       this.db.q('SELECT * FROM pumps ORDER BY id'),
-      this.db.q("SELECT pump_id, COUNT(*) AS n FROM work_orders WHERE status NOT IN ('selesai','dibatalkan') GROUP BY pump_id"),
-      this.db.q("SELECT DISTINCT ON (pump_id) id, pump_id FROM cases WHERE status IN ('diproses','menunggu_klarifikasi','menunggu_persetujuan') ORDER BY pump_id, created_at DESC, id DESC"),
+      this.db.q("SELECT pump_id, COUNT(*) AS n FROM work_orders WHERE demo_session_id IS NOT DISTINCT FROM $1::text AND status NOT IN ('selesai','dibatalkan') GROUP BY pump_id", [demoId(req)]),
+      this.db.q("SELECT DISTINCT ON (pump_id) id, pump_id FROM cases WHERE demo_session_id IS NOT DISTINCT FROM $1::text AND status IN ('diproses','menunggu_klarifikasi','menunggu_persetujuan') ORDER BY pump_id, created_at DESC, id DESC", [demoId(req)]),
       this.ml.meta(),
       CONFIG.SIM_ENABLED ? Promise.resolve() : this.monitor.refreshStatus(),
     ]);
@@ -63,7 +65,7 @@ export class ApiController {
     }
     return {
       pumps: out, auto: this.status.auto.enabled, llm_available: this.llm.enabled, llm_model: this.llm.enabled ? CONFIG.GEMINI_MODEL : null,
-      db: this.db.mode, tick_seconds: CONFIG.TICK_SECONDS, simulator: CONFIG.SIM_ENABLED,
+      db: this.db.mode, tick_seconds: CONFIG.TICK_SECONDS, simulator: CONFIG.SIM_ENABLED || CONFIG.SIM_ON_READ,
       scenario_controls_enabled: CONFIG.SCENARIO_CONTROLS_ENABLED,
       ml: meta.error ? { ok: false, error: meta.error } : { ok: true, source: meta.source, trained_at: meta.trained_at },
       fault_labels: FAULT_LABEL,
@@ -132,23 +134,24 @@ export class ApiController {
   }
 
   @Get('cases')
-  listCases() { return this.cases.list(40); }
+  listCases(@Req() req?: Request) { return this.cases.list(40, demoId(req)); }
 
   @Get('cases/:id')
-  async getCase(@Param('id') id: string) {
+  async getCase(@Param('id') id: string, @Req() req?: Request) {
     const c = await this.cases.get(id);
-    if (!c) throw bad('kasus tidak ditemukan', 404);
+    if (!c || (c.demo_session_id ?? null) !== demoId(req)) throw bad('kasus tidak ditemukan', 404);
     return c;
   }
 
   @Get('cases/:id/context')
-  async caseContext(@Param('id') id: string) {
+  async caseContext(@Param('id') id: string, @Req() req?: Request) {
     const c = await this.cases.get(id);
-    if (!c) throw bad('kasus tidak ditemukan', 404);
+    const demo_session_id = demoId(req);
+    if (!c || (c.demo_session_id ?? null) !== demo_session_id) throw bad('kasus tidak ditemukan', 404);
     if (!c.pump_id) return { related: [], orders: [], recent_closed: [], preview: null };
-    const related = await this.db.client.maintenanceCase.findMany({ where: { pump_id: c.pump_id, id: { not: id } }, orderBy: [{ created_at: 'desc' }, { id: 'desc' }], take: 10, select: { id: true, status: true, fault: true, created_at: true } });
-    const orders = await this.db.client.workOrder.findMany({ where: { pump_id: c.pump_id, status: { notIn: ['selesai', 'dibatalkan'] } }, orderBy: [{ created_at: 'desc' }, { id: 'desc' }], take: 50, include: { technician: { select: { name: true } } } });
-    const recentClosed = await this.db.client.workOrder.findMany({ where: { pump_id: c.pump_id, status: { in: ['selesai', 'dibatalkan'] } }, orderBy: [{ created_at: 'desc' }, { id: 'desc' }], take: 10, include: { technician: { select: { name: true } } } });
+    const related = await this.db.client.maintenanceCase.findMany({ where: { pump_id: c.pump_id, demo_session_id, id: { not: id } }, orderBy: [{ created_at: 'desc' }, { id: 'desc' }], take: 10, select: { id: true, status: true, fault: true, created_at: true } });
+    const orders = await this.db.client.workOrder.findMany({ where: { pump_id: c.pump_id, demo_session_id, status: { notIn: ['selesai', 'dibatalkan'] } }, orderBy: [{ created_at: 'desc' }, { id: 'desc' }], take: 50, include: { technician: { select: { name: true } } } });
+    const recentClosed = await this.db.client.workOrder.findMany({ where: { pump_id: c.pump_id, demo_session_id, status: { in: ['selesai', 'dibatalkan'] } }, orderBy: [{ created_at: 'desc' }, { id: 'desc' }], take: 10, include: { technician: { select: { name: true } } } });
     const plan = c.plan;
     let preview: { title: string; priority: string; part: string | null; stock: number | null; inventory_found: boolean; skill: string; senior: boolean; existing_order: string | null } | null = null;
     if (plan && FAULT_LABEL[plan.fault]) {
@@ -158,8 +161,8 @@ export class ApiController {
       const inventory = stock?.found && 'compatible' in stock && stock.compatible ? stock : null;
       const part = inventory?.name ?? null;
       const title = `${FAULT_LABEL[plan.fault]} pada ${c.pump_id}`;
-      const existing = await this.db.client.workOrder.findFirst({ where: { pump_id: c.pump_id, title, status: { notIn: ['selesai', 'dibatalkan'] } }, select: { id: true } });
-      preview = { title, priority: ['rendah', 'sedang', 'tinggi'].includes(plan.risk) ? plan.risk : 'sedang', part, stock: inventory ? Number(inventory.stock) : null, inventory_found: !!inventory, skill: FAULT_SKILL[plan.fault] ?? 'mekanik', senior: plan.risk === 'tinggi', existing_order: existing?.id ?? null };
+      const existing = await this.db.client.workOrder.findFirst({ where: { pump_id: c.pump_id, demo_session_id, title, status: { notIn: ['selesai', 'dibatalkan'] } }, select: { id: true } });
+      preview = { title, priority: ['rendah', 'sedang', 'tinggi'].includes(plan.risk) ? plan.risk : 'sedang', part: part || null, stock: inventory ? Number(inventory.stock) : null, inventory_found: !!inventory, skill: FAULT_SKILL[plan.fault] ?? 'mekanik', senior: plan.risk === 'tinggi', existing_order: existing?.id ?? null };
     }
     let procurement_readiness: any = null;
     if (this.tools && typeof this.tools.check_procurement_readiness === 'function') {
@@ -362,8 +365,8 @@ export class ApiController {
   }
 
   @Get('work-orders')
-  async workOrders() {
-    const r = await this.db.q('SELECT w.*, t.name AS technician FROM work_orders w LEFT JOIN technicians t ON t.id = w.technician_id ORDER BY w.created_at DESC LIMIT 60');
+  async workOrders(@Req() req?: Request) {
+    const r = await this.db.q('SELECT w.*, t.name AS technician FROM work_orders w LEFT JOIN technicians t ON t.id = w.technician_id WHERE w.demo_session_id IS NOT DISTINCT FROM $1::text ORDER BY w.created_at DESC LIMIT 60', [demoId(req)]);
     return r.map((w: any) => ({ ...w, created_at: num(w.created_at), closed_at: num(w.closed_at) }));
   }
 
@@ -379,7 +382,7 @@ export class ApiController {
       b.action.trim(),
       b.duration_min ?? 60,
       actor,
-      { partUsed: b.part_used?.trim(), postCheckResult: b.post_check_result?.trim(), verifiedForRag: b.verified_for_rag },
+      { partUsed: b.part_used?.trim(), partInstalled: b.part_installed, postCheckResult: b.post_check_result?.trim(), verifiedForRag: b.verified_for_rag },
     ));
   }
 
@@ -390,13 +393,15 @@ export class ApiController {
   technicians() { return this.db.q('SELECT id, name, skill, level, available, contact FROM technicians ORDER BY id'); }
 
   @Get('purchase-requests')
-  async purchases() {
-    const r = await this.db.q('SELECT * FROM purchase_requests ORDER BY created_at DESC LIMIT 40');
+  async purchases(@Req() req?: Request) {
+    const demo = demoId(req);
+    const r = await this.db.q(`SELECT p.* FROM purchase_requests p LEFT JOIN work_orders w ON w.id = p.work_order_id WHERE ${demo ? 'w.demo_session_id = $1' : '$1::text IS NULL AND w.demo_session_id IS NULL'} ORDER BY p.created_at DESC LIMIT 40`, [demo]);
     return r.map((x: any) => ({ ...x, created_at: num(x.created_at) }));
   }
 
   @Get('notifications')
-  async notifications() {
+  async notifications(@Req() req?: Request) {
+    if (demoId(req)) return []; // notifikasi agent selalu operasional; notifikasi PO demo ada di detail PO
     const r = await this.db.q('SELECT * FROM notifications ORDER BY id DESC LIMIT 40');
     return r.map((x: any) => ({ ...x, id: num(x.id), ts: num(x.ts) }));
   }

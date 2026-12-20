@@ -3,7 +3,7 @@ import { AgentService } from '../agent/agent.service';
 import { CaseStore } from '../agent/case.store';
 import { CONFIG } from '../config';
 import { DbService } from '../db/db.service';
-import { now } from '../domain';
+import { now, staleReading } from '../domain';
 import { RagService } from '../rag/rag.service';
 import { SimService } from '../sim/sim.service';
 import { ToolsService } from '../tools/tools.service';
@@ -43,6 +43,8 @@ export class MonitorService implements OnApplicationBootstrap, OnModuleDestroy {
     const rows = await this.sim.recent(pumpId, 1);
     if (!rows.length) return { state: 'tidak ada data' };
     const latest = this.sim.display(rows[0].features);
+    const stale = staleReading(rows[0].ts);
+    if (stale) return { state: 'tidak ada data', stale: true, stale_reason: stale, latest };
     const valid = await this.tools.check_sensor_validity({ pump_id: pumpId });
     if (!valid.valid) return { state: 'sensor', label: 'sensor', confidence: 0, suspect: valid.suspect_sensors, latest };
     const an: any = await this.tools.analyze(pumpId);
@@ -68,7 +70,7 @@ export class MonitorService implements OnApplicationBootstrap, OnModuleDestroy {
   }
 
   async hasOpenWork(pumpId: string) {
-    return !!(await this.db.one("SELECT id FROM work_orders WHERE pump_id=$1 AND status NOT IN ('selesai','dibatalkan')", [pumpId]));
+    return !!(await this.db.one("SELECT id FROM work_orders WHERE pump_id=$1 AND demo_session_id IS NULL AND status NOT IN ('selesai','dibatalkan')", [pumpId]));
   }
 
   async tick() {
@@ -84,7 +86,7 @@ export class MonitorService implements OnApplicationBootstrap, OnModuleDestroy {
         const pattern = st.state === 'waspada' && st.label && st.label !== 'normal';
         if (!(st.state === 'kritis' || st.state === 'sensor' || pattern)) continue;
         if ((await this.hasOpenWork(pid)) || (await this.cases.openFor(pid))) continue;
-        const last = await this.db.one('SELECT created_at FROM cases WHERE pump_id=$1 ORDER BY created_at DESC', [pid]);
+        const last = await this.db.one('SELECT created_at FROM cases WHERE pump_id=$1 AND demo_session_id IS NULL ORDER BY created_at DESC', [pid]);
         if (last && t - Number(last.created_at) < 30) continue;
         try { await this.agent.diagnose(pid, '', 'auto'); }
         catch (error: unknown) { this.log.error(`Diagnosis otomatis gagal untuk ${pid}: ${error instanceof Error ? error.message : String(error)}`); }

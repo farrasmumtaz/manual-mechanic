@@ -75,7 +75,7 @@ describe('ManualMechanic v2 — Maintenance-to-Procurement Acceptance Suite', ()
       }, true);
       if (!('id' in order) || !order.id) throw new Error(`Fixture work order gagal: ${order.error}`);
       await api.post(`/api/work-orders/${order.id}/complete`).set(supervisor).send({
-        root_cause: instance.name, action: 'Catat hasil inspeksi', verified_for_rag: false,
+        root_cause: instance.name, action: 'Catat hasil inspeksi', part_installed: false, verified_for_rag: false,
       }).expect(201);
     }
     const unknownDetail = (await api.get(`/api/components/${cooling.id}`).expect(200)).body;
@@ -448,10 +448,16 @@ describe('ManualMechanic v2 — Maintenance-to-Procurement Acceptance Suite', ()
     expect(approved1.body.approved_version).toBe(1);
 
     // 5. AC-9: Editing an APPROVED PO draft MUST invalidate prior approval
-    const edited = await request(app.getHttpServer())
+    await request(app.getHttpServer())
       .post(`/api/procurement/purchase-orders/${poId}/update`)
       .set('x-mm-client', 'web')
       .set('x-role', 'teknisi')
+      .send({ qty: 1 })
+      .expect(403);
+    const edited = await request(app.getHttpServer())
+      .post(`/api/procurement/purchase-orders/${poId}/update`)
+      .set('x-mm-client', 'web')
+      .set('x-role', 'procurement')
       .send({ qty: 1 })
       .expect(201);
     expect(edited.body.status).toBe('DRAFT');

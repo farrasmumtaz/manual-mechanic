@@ -19,7 +19,7 @@ const colors: Record<Pump['status']['state'], string> = {
 };
 const stateLabels: Record<Pump['status']['state'], string> = {
   normal: 'Normal', waspada: 'Waspada', kritis: 'Kritis', sensor: 'Sensor bermasalah',
-  ml_error: 'ML tidak tersedia', 'tidak ada data': 'Tidak ada data',
+  ml_error: 'Belum bisa dinilai', 'tidak ada data': 'Tidak ada data',
 };
 
 function zoneColor(location: string | null | undefined, dark: boolean) {
@@ -391,9 +391,9 @@ function Machine({
           {active && <mesh position={[0, 0.16, 0]} rotation={[-Math.PI / 2, 0, 0]}><ringGeometry args={[1.02, 1.055, 48]} /><meshBasicMaterial color={dark ? '#60a5fa' : '#1d4ed8'} /></mesh>}
           <mesh position={[1.02, 0.59, 0.80]}><cylinderGeometry args={[0.035, 0.035, 0.86, 8]} /><meshStandardMaterial color={dark ? '#5a6870' : '#71858c'} /></mesh>
           <Html position={[direction[0] * 1.05, 0.18, direction[1] * 1.48]} center distanceFactor={size.width > 700 ? 0.025 : undefined} zIndexRange={[5, 0]}>
-            <button type="button" className="unit-chip" style={dimmed ? { opacity: 0.4 } : undefined} data-status={pump.status.state} aria-pressed={active} aria-label={`${pump.id} · ${stateLabels[pump.status.state] ?? pump.status.state}`} onClick={(event) => { event.stopPropagation(); onSelect(pump.id); }}>
+            <button type="button" className="unit-chip" style={dimmed ? { opacity: 0.4 } : undefined} data-status={pump.status.state} aria-pressed={active} aria-label={`${pump.id}, ${stateLabels[pump.status.state] ?? pump.status.state}`} onClick={(event) => { event.stopPropagation(); onSelect(pump.id); }}>
               <span className="unit-chip-symbol" aria-hidden="true">{pump.status.state === 'normal' ? '●' : pump.status.state === 'waspada' ? '▲' : pump.status.state === 'kritis' ? '✖' : '◆'}</span>
-              <span className="unit-chip-id">{pump.id}{pump.status.state !== 'normal' && <span className="unit-chip-status"> · {pump.status.state === 'sensor' ? 'Sensor' : pump.status.state === 'ml_error' ? 'ML error' : pump.status.state === 'tidak ada data' ? 'Tanpa data' : stateLabels[pump.status.state]}</span>}</span>
+              <span className="unit-chip-id">{pump.id}{pump.status.state !== 'normal' && <span className="unit-chip-status"> {pump.status.state === 'sensor' ? 'Sensor' : pump.status.state === 'ml_error' ? 'Belum dinilai' : pump.status.state === 'tidak ada data' ? 'Tanpa data' : stateLabels[pump.status.state]}</span>}</span>
             </button>
           </Html>
         </>

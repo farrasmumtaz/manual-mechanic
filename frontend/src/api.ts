@@ -121,7 +121,7 @@ export const api = {
   workOrders: (signal?: AbortSignal) => req<WorkOrder[]>('/work-orders', { signal }),
   assignmentOptions: (id: string, signal?: AbortSignal) => req<AssignmentOptions>(`/work-orders/${encodeURIComponent(id)}/assignment`, { signal }),
   assignTechnician: (id: string, technician_id: string | null, expected_technician_id: string | null) => post<AssignmentResult>(`/work-orders/${encodeURIComponent(id)}/assign`, { technician_id, expected_technician_id }),
-  complete: (id: string, root_cause: string, action: string, v2?: { part_used?: string; post_check_result?: string; verified_for_rag?: boolean }) =>
+  complete: (id: string, root_cause: string, action: string, v2?: { part_used?: string; part_installed?: boolean; post_check_result?: string; verified_for_rag?: boolean }) =>
     post(`/work-orders/${encodeURIComponent(id)}/complete`, { root_cause, action, ...v2 }),
   verifyCaseHistory: (id: string) => post<{ id: string; verified: boolean; note: string }>(`/case-history/${encodeURIComponent(id)}/verify`),
   inventory: (signal?: AbortSignal) => req<InventoryItem[]>('/inventory', { signal }),
@@ -151,6 +151,9 @@ export const api = {
   saveHpuIdentity: (id: string, body: Record<string, string | boolean>) => post(`/pumps/${encodeURIComponent(id)}/identity`, body),
   saveComponentIdentity: (id: string | null, body: Record<string, string | boolean>) => post<AssetComponentSummary>(
     id ? `/components/${encodeURIComponent(id)}/identity` : '/components', body,
+  ),
+  reviewCompatibility: (componentId: string, body: { spare_part_id: string; source: string; decision: 'verified' | 'rejected'; review_note: string }) => post(
+    `/components/${encodeURIComponent(componentId)}/compatibilities`, body,
   ),
   verifications: (params: { case_id?: string; component_id?: string } = {}, signal?: AbortSignal) => {
     const q = new URLSearchParams();

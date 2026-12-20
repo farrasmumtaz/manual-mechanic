@@ -62,6 +62,6 @@ it('retires the oldest preview after the fourth upload without removing its repo
   }
   expect(screen.queryByAltText('Lampiran pompa-0.png')).toBeNull();
   expect(screen.getByText('Foto 0')).toBeTruthy();
-  expect(screen.getByText(/pompa-0.png.*Pratinjau tidak lagi disimpan/)).toBeTruthy();
+  expect(screen.getByText(/pompa-0.png.*gambarnya tidak lagi disimpan/)).toBeTruthy();
   expect(screen.getAllByRole('img', { name: /Lampiran pompa-/ })).toHaveLength(3);
 });

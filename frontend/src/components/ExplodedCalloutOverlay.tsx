@@ -1,3 +1,4 @@
+import { num } from '../plain';
 import { useMemo } from 'react';
 import { computeCalloutLayout, type PlacedCallout } from '../scene/calloutLayout';
 import type { SelectedSceneItem, ProjectedCalloutResult } from '../scene/DetailedHydraulicUnit';
@@ -135,8 +136,8 @@ export default function ExplodedCalloutOverlay({
         const sensor = SENSORS_3D.find((s) => s.id === item.id);
         const st = sensorsState[item.id];
         const status = st?.status ?? 'normal';
-        const valText = st?.mean != null ? `${st.mean} ${sensor?.unit ?? ''}` : '—';
-        const num = sensorIndexMap.get(item.id) ?? 0;
+        const valText = st?.mean != null ? `${num(st.mean, 1)} ${sensor?.unit ?? ''}` : '—';
+        const order = sensorIndexMap.get(item.id) ?? 0;
 
         if (isAllMode) {
           return (
@@ -151,7 +152,7 @@ export default function ExplodedCalloutOverlay({
                 width: `${item.labelWidth}px`,
                 height: `${item.labelHeight}px`,
               }}
-              aria-label={`${sensor?.key ?? item.id} ${valText}`}
+              aria-label={`${sensor?.label ?? item.id} ${valText}`}
               aria-pressed={selectedItem?.kind === 'sensor' && selectedItem.id === item.id}
               onMouseEnter={() => onHoverItem({ kind: 'sensor', id: item.id })}
               onMouseLeave={() => onHoverItem(null)}
@@ -162,9 +163,9 @@ export default function ExplodedCalloutOverlay({
                 onSelectItem({ kind: 'sensor', id: item.id });
               }}
             >
-              <span className="callout-num">{num}</span>
+              <span className="callout-num">{order}</span>
               <span className="callout-marker-tip">
-                <strong>{sensor?.key}</strong> · {valText}
+                <strong>{sensor?.label}</strong> {valText}
               </span>
             </button>
           );

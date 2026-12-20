@@ -11,45 +11,36 @@ import SearchField from './SearchField';
 
 export default function Inventory({ role }: { role: Role }) {
   const result = usePolling(api.inventory, 60000, true, ['inventory']);
-  const technicians = usePolling(api.technicians, 300000, true, ['technicians'], 300000);
   const purchases = usePolling(api.purchases, 60000, true, ['purchases']);
   const [filters, updateFilters] = useUrlFilters({ q: '' });
   const query = filters.q;
   const setQuery = (value: string) => updateFilters({ q: value }, true);
   const search = useDebounced(query);
   const inv = result.data ?? [];
-  const tech = technicians.data ?? [];
   const pr = purchases.data ?? [];
   const matched = inv.filter((item) => [item.name, item.part_number, item.location].join(' ').toLowerCase().includes(search.toLowerCase()));
 
   return (
     <div className="page">
-      <div className="page-head"><div><h1>Inventaris dan tim</h1><p>Data yang dibaca dan diubah agent lewat tool: stok, teknisi, dan permintaan pembelian.</p></div></div>
+      <div className="page-head"><div><h1>Stok suku cadang</h1><p>Barang yang ada di gudang dan letaknya.</p></div></div>
       <RequestState {...result} retry={result.refresh} />
       {canSupervise(role) && result.data && <InventoryEditor parts={inv} refresh={result.refresh} />}
-      {!canSupervise(role) && <p className="sub">Hanya owner atau supervisor yang dapat mengelola stok dan spare part.</p>}
-      <div className="filters"><SearchField label="Cari spare part" value={query} onChange={(value) => { setQuery(value); }} placeholder="Nama atau lokasi" pending={query !== search} /></div>
+      {!canSupervise(role) && <p className="sub">Hanya owner atau supervisor yang dapat mengubah stok.</p>}
+      <div className="filters"><SearchField label="Cari suku cadang" value={query} onChange={(value) => { setQuery(value); }} placeholder="Nama atau lokasi" pending={query !== search} /></div>
       {result.data && <div className="grid inventory-grid">
         <div className="card">
-          <div className="card-h"><h3>Stok spare part</h3></div>
-          <table><thead><tr><th>Part</th><th>Lokasi</th><th>Stok</th></tr></thead><tbody>
-            {matched.map((i) => <tr key={i.part_id}><td>{i.name}<div className="sub">{i.part_number || 'Nomor part belum teridentifikasi'}</div></td><td className="sub mono">{i.location}</td><td>{typeof i.stock !== 'number' ? '—' : i.stock <= 0 ? <Badge tone="bad">Kosong</Badge> : typeof i.min_stock === 'number' && i.stock <= i.min_stock ? <><span className="num">{groupNumber(i.stock)}</span> <Badge tone="warn">Stok menipis</Badge></> : <span className="num">{groupNumber(i.stock)}</span>}</td></tr>)}
+          <div className="card-h"><h3>Barang di gudang</h3></div>
+          <table><thead><tr><th>Suku cadang</th><th>Lokasi</th><th>Stok</th></tr></thead><tbody>
+            {matched.map((i) => <tr key={i.part_id}><td>{i.name}<div className="sub">{i.part_number || 'Nomor barang belum diisi'}</div></td><td className="sub mono">{i.location}</td><td>{typeof i.stock !== 'number' ? '—' : i.stock <= 0 ? <Badge tone="bad">Kosong</Badge> : typeof i.min_stock === 'number' && i.stock <= i.min_stock ? <><span className="num">{groupNumber(i.stock)}</span> <Badge tone="warn">Stok menipis</Badge></> : <span className="num">{groupNumber(i.stock)}</span>}</td></tr>)}
           </tbody></table>
-          {!matched.length && <Empty>Tidak ada spare part yang cocok.</Empty>}
+          {!matched.length && <Empty>Tidak ada suku cadang yang cocok.</Empty>}
         </div>
         <div className="card">
-          <div className="card-h"><h3>Teknisi</h3></div>
-          <RequestState {...technicians} retry={technicians.refresh} showUpdated={false} />
-          <table><thead><tr><th>Nama</th><th>Keahlian</th><th>Level</th><th>Status</th></tr></thead><tbody>
-            {tech.map((t) => <tr key={t.id}><td>{t.name}</td><td>{t.skill}</td><td>{t.level}</td><td>{t.available ? <Badge tone="ok">Tersedia</Badge> : <Badge tone="warn">Bertugas</Badge>}</td></tr>)}
-          </tbody></table>
-        </div>
-        <div className="card">
-          <div className="card-h"><h3>Permintaan pembelian</h3></div>
+          <div className="card-h"><h3>Permintaan pembelian otomatis</h3></div>
           <RequestState {...purchases} retry={purchases.refresh} showUpdated={false} />
-          {pr.length === 0 ? purchases.data && <Empty>Belum ada. Agent membuatnya bila stok part kosong.</Empty> : (
-            <table><thead><tr><th>ID</th><th>Part</th><th>Qty</th><th>Status</th></tr></thead><tbody>
-              {pr.map((p) => <tr key={p.id}><td className="id"><span className="plate">{p.id}</span></td><td>{p.part_name}<div className="sub">{p.reason}</div></td><td className="num">{groupNumber(p.qty)}</td><td><Badge tone="warn">{p.status}</Badge></td></tr>)}
+          {pr.length === 0 ? purchases.data && <Empty>Belum ada. Sistem membuatnya sendiri bila suku cadang yang dibutuhkan kosong.</Empty> : (
+            <table><thead><tr><th>Nomor</th><th>Suku cadang</th><th>Jumlah</th><th>Status</th></tr></thead><tbody>
+              {pr.map((p) => <tr key={p.id}><td className="id"><span className="plate">{p.id}</span></td><td>{inv.find((i) => i.part_id === p.part_name)?.name ?? p.part_name}<div className="sub">{p.reason}</div></td><td className="num">{groupNumber(p.qty)}</td><td><Badge tone="warn">{p.status.charAt(0).toUpperCase() + p.status.slice(1)}</Badge></td></tr>)}
             </tbody></table>
           )}
         </div>

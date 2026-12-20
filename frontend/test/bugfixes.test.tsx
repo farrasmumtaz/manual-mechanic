@@ -68,8 +68,8 @@ describe('Regression tests for audited frontend & deploy bugs', () => {
     const adjust = vi.spyOn(api, 'adjustStock').mockResolvedValue({ ok: true });
     const part = { part_id: 'SP-1', name: 'Seal kit', location: 'A-1', stock: 5, min_stock: 1 };
     render(<InventoryEditor parts={[part]} refresh={vi.fn().mockResolvedValue(undefined)} />);
-    fireEvent.click(screen.getByText('Kelola inventaris'));
-    fireEvent.change(screen.getByLabelText('Spare part'), { target: { value: 'SP-1' } });
+    fireEvent.click(screen.getByText('Ubah stok dan daftar barang'));
+    fireEvent.change(screen.getByLabelText('Suku cadang'), { target: { value: 'SP-1' } });
     const input = screen.getByLabelText('Perubahan jumlah (+ masuk, − keluar)') as HTMLInputElement;
     fireEvent.change(input, { target: { value: '' } });
     expect(input.value).toBe('');

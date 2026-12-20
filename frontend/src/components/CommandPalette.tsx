@@ -3,7 +3,7 @@ import { useQuery } from '@tanstack/react-query';
 import { api } from '../api';
 import { queryClient } from '../queryClient';
 import type { Overview } from '../types';
-import { CASE } from './ui';
+import { CASE, STATE_LABEL } from './ui';
 
 export interface PaletteCommand { id: string; group: string; label: string; hint?: string; keywords?: string; run: () => void }
 
@@ -37,11 +37,11 @@ export default function CommandPalette({ open, onClose, ov, commands, onOpenUnit
     const all: PaletteCommand[] = [
       ...commands,
       ...(ov?.pumps ?? []).map((p) => ({
-        id: `unit:${p.id}`, group: 'Unit', label: `${p.id} · ${p.name}`, hint: p.status.state, keywords: `${p.location} ${p.model}`,
+        id: `unit:${p.id}`, group: 'Mesin', label: `${p.id}, ${p.name}`, hint: STATE_LABEL[p.status.state] ?? p.status.state, keywords: `${p.location} ${p.model}`,
         run: () => onOpenUnit(p.id),
       })),
       ...(cases.data ?? []).slice(0, 40).map((c) => ({
-        id: `case:${c.id}`, group: 'Kasus', label: `${c.id}${c.pump_id ? ` · ${c.pump_id}` : ''}`, hint: CASE[c.status]?.[1] ?? c.status, keywords: c.summary ?? '',
+        id: `case:${c.id}`, group: 'Masalah', label: `${c.id}${c.pump_id ? `, ${c.pump_id}` : ''}`, hint: CASE[c.status]?.[1] ?? c.status, keywords: c.summary ?? '',
         run: () => onOpenCase(c.id),
       })),
     ];
@@ -68,14 +68,14 @@ export default function CommandPalette({ open, onClose, ov, commands, onOpenUnit
   let lastGroup = '';
   return (
     <div className="palette-backdrop" onMouseDown={(e) => { if (e.target === e.currentTarget) onClose(); }}>
-      <div className="palette" role="dialog" aria-modal="true" aria-label="Cari dan jalankan perintah" onKeyDown={onKeyDown}>
+      <div className="palette" role="dialog" aria-modal="true" aria-label="Cari" onKeyDown={onKeyDown}>
         <div className="palette-input">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7" /><path d="m20 20-3.5-3.5" /></svg>
           <input
             ref={input}
             value={query}
             onChange={(e) => setQuery(e.target.value)}
-            placeholder="Cari unit, kasus, halaman, atau perintah…"
+            placeholder="Cari mesin, masalah, atau halaman…"
             role="combobox"
             aria-expanded="true"
             aria-controls="palette-list"

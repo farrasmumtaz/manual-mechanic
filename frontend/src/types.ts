@@ -11,6 +11,7 @@ export interface PumpStatus {
   state: 'normal' | 'waspada' | 'kritis' | 'sensor' | 'tidak ada data' | 'ml_error';
   label?: string; confidence?: number; probs?: Record<string, number>; flags?: string[];
   suspect?: string[]; components?: Record<string, Comp>; is_anomaly?: boolean; anomaly_score?: number; threshold?: number; error?: string;
+  stale?: boolean; stale_reason?: string;
 }
 export interface Pump {
   is_demo?: boolean;
@@ -59,6 +60,8 @@ export interface PreliminaryHypothesis {
 export interface Case {
   id: string; pump_id: string | null; status: string; fault: string | null; confidence: number | null; risk: string | null;
   summary: string | null; created_at: number; mode: string;
+  /** The machine part the case is tied to; only the single-case endpoint returns it. */
+  component_id?: string | null;
   trace?: TraceItem[]; question?: string | null; plan?: { fault: string; confidence: number; risk: string; citation: string; advice?: string } | null; probs?: Record<string, number> | null;
   evidence_summary?: EvidenceSummary | null;
   investigation_mode?: 'sensor_based' | 'observation_based';
@@ -130,6 +133,7 @@ export interface WorkOrder {
   technician: string | null; scheduled_at: string | null; part: string; created_at: number;
   technician_id?: string | null; assignment_reason?: string | null;
   can_complete?: boolean;
+  component_id?: string | null;
 }
 export interface AssignmentOptions {
   work_order_id: string; current_technician_id: string | null; status: string;

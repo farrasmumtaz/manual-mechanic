@@ -59,9 +59,9 @@ export class CaseStore {
   async reserve(pumpId: string, complaint = '') {
     return this.db.transaction(async () => {
       await this.db.q('SELECT id FROM pumps WHERE id=$1 FOR UPDATE', [pumpId]);
-      const existing = await this.db.client.maintenanceCase.findFirst({ where: { pump_id: pumpId, status: { in: OPEN_STATUSES } } });
+      const existing = await this.db.client.maintenanceCase.findFirst({ where: { pump_id: pumpId, demo_session_id: null, status: { in: OPEN_STATUSES } } });
       if (existing) return { id: existing.id, existing: true };
-      const activeOrder = await this.db.client.workOrder.findFirst({ where: { pump_id: pumpId, case_id: { not: null }, status: { notIn: ['selesai', 'dibatalkan'] } }, select: { case_id: true } });
+      const activeOrder = await this.db.client.workOrder.findFirst({ where: { pump_id: pumpId, demo_session_id: null, case_id: { not: null }, status: { notIn: ['selesai', 'dibatalkan'] } }, select: { case_id: true } });
       if (activeOrder?.case_id) return { id: activeOrder.case_id, existing: true };
       const id = await this.db.nextId('C', 'cases');
       await this.db.client.maintenanceCase.create({ data: { id, pump_id: pumpId, status: 'diproses', state: { pump_id: pumpId, complaint }, trace: [], created_at: now(), updated_at: now(), mode: 'policy' } });
@@ -91,8 +91,8 @@ export class CaseStore {
     return { ...c, state, trace: asObj(c.trace, []), confidence: c.confidence == null ? null : Number(c.confidence), created_at: Number(c.created_at), updated_at: Number(c.updated_at), question: c.status === 'menunggu_klarifikasi' ? state.question ?? null : null, plan: c.status === 'menunggu_persetujuan' ? state.plan ?? null : null, probs: state.probs ?? null, evidence_summary: state.evidence_summary ?? null, investigation_mode: state.investigation_mode ?? 'sensor_based', sensor_availability: state.sensor_availability ?? null, ml_execution_status: state.ml_execution_status ?? null, preliminary_hypotheses: state.preliminary_hypotheses ?? null };
   }
 
-  async list(limit = 30) {
-    const rows = await this.db.q("SELECT id, pump_id, status, fault, confidence, risk, summary, created_at, mode FROM cases WHERE pump_id IS NOT NULL OR mode IS DISTINCT FROM 'llm' OR EXISTS (SELECT 1 FROM work_orders WHERE case_id=cases.id) ORDER BY created_at DESC LIMIT $1", [limit]);
+  async list(limit = 30, demoSessionId: string | null = null) {
+    const rows = await this.db.q("SELECT id, pump_id, status, fault, confidence, risk, summary, created_at, mode FROM cases WHERE demo_session_id IS NOT DISTINCT FROM $2::text AND (pump_id IS NOT NULL OR mode IS DISTINCT FROM 'llm' OR EXISTS (SELECT 1 FROM work_orders WHERE case_id=cases.id)) ORDER BY created_at DESC LIMIT $1", [limit, demoSessionId]);
     return rows.map((r: any) => ({ ...r, confidence: r.confidence == null ? null : Number(r.confidence), created_at: Number(r.created_at) }));
   }
 
@@ -104,6 +104,6 @@ export class CaseStore {
   }
 
   openFor(pumpId: string) {
-    return this.db.one("SELECT id FROM cases WHERE pump_id=$1 AND status IN ('diproses','menunggu_klarifikasi','menunggu_persetujuan') ORDER BY created_at DESC", [pumpId]);
+    return this.db.one("SELECT id FROM cases WHERE pump_id=$1 AND demo_session_id IS NULL AND status IN ('diproses','menunggu_klarifikasi','menunggu_persetujuan') ORDER BY created_at DESC", [pumpId]);
   }
 }

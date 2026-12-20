@@ -9,8 +9,8 @@ it('reuses the same stock operation after a lost response even if polling change
   const part = { part_id: 'SP-test', name: 'Test part', location: 'Test', stock: 2, min_stock: 1 };
   const refresh = vi.fn().mockResolvedValue(undefined);
   const view = render(<InventoryEditor parts={[part]} refresh={refresh} />);
-  fireEvent.click(screen.getByText('Kelola inventaris'));
-  fireEvent.change(screen.getByLabelText('Spare part'), { target: { value: part.part_id } });
+  fireEvent.click(screen.getByText('Ubah stok dan daftar barang'));
+  fireEvent.change(screen.getByLabelText('Suku cadang'), { target: { value: part.part_id } });
   fireEvent.change(screen.getByLabelText('Perubahan jumlah (+ masuk, − keluar)'), { target: { value: '3' } });
   fireEvent.change(screen.getByLabelText('Alasan perubahan'), { target: { value: 'Stok masuk gudang' } });
   fireEvent.click(screen.getByText('Simpan perubahan stok'));

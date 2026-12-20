@@ -12,6 +12,7 @@
   "rewrites": [{ "source": "/(.*)", "destination": "/api/index" }],
   "env": {
     "SIM_ENABLED": "false",
+    "SIM_ON_READ": "true",
     "AUTO_AGENT": "false",
     "DEMO_SCENARIO": "false",
     "SCENARIO_CONTROLS_ENABLED": "false",

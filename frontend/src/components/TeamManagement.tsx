@@ -27,41 +27,44 @@ export default function TeamManagement({ role }: { role: Role }) {
   };
   const unlinked = result.data?.technicians.filter(t => !t.user) ?? [];
   if (!enabled) return <div className="page"><p className="notice warn" role="alert">Halaman ini hanya tersedia untuk owner atau supervisor.</p></div>;
+  const team = result.data?.technicians ?? [], bosses = result.data?.supervisors.filter(a => a.active) ?? [];
+  const missing = !name.trim() || username.trim().length < 3 || !password ? 'Isi nama, nama pengguna, dan kata sandi dulu.' : password.length < 12 ? `Kata sandi kurang ${12 - password.length} karakter.` : '';
+  const roleCard = (value: 'teknisi' | 'supervisor', label: string, text: string) => <label className={`choice${kind === value ? ' is-on' : ''}`}><input type="radio" name="kind" checked={kind === value} onChange={() => setKind(value)} /><span><b>{label}</b><small>{text}</small></span></label>;
   return <div className="page">
-    <div className="page-head"><div><h1>Kelola tim</h1><p>{role === 'owner' ? 'Buat akun supervisor dan teknisi, lalu hubungkan penugasan ke orang yang tepat.' : 'Buat akun teknisi dan hubungkan profil tim dengan akun login.'}</p></div></div>
+    <div className="page-head"><div><h1>Kelola tim</h1><p>{!result.data ? 'Memuat anggota tim…' : `${team.length} teknisi${role === 'owner' ? ` dan ${bosses.length} supervisor` : ''}.${unlinked.length ? ` ${unlinked.length} teknisi belum punya akun untuk masuk.` : ''}`}</p></div></div>
     <RequestState {...result} retry={result.refresh} />
     {error && <div className="notice bad" role="alert">{error}</div>}
-    {message && <div className="notice" role="status">{message}</div>}
-    <div className="profile-grid">
-      <section className="card card-b"><h2>Tambah akun</h2>
-        <form onSubmit={event => { event.preventDefault(); void run(async () => {
+    {message && <div className="notice ok" role="status">{message}</div>}
+    <div className="team-grid"><div className="tasks-main">
+      <section className="card card-b"><h2>Teknisi</h2>{result.data && !team.length && <Empty>Belum ada teknisi. Tambahkan anggota pertama lewat formulir.</Empty>}
+        <ul className="task-list">{team.map(t => <li key={t.id}><div className="person-row"><div><div className="row wrap"><strong>{t.name}</strong>{!t.user ? <Badge tone="warn">Belum punya akun</Badge> : !t.user.active ? <Badge tone="info">Akun nonaktif</Badge> : <Badge tone={t.available ? 'ok' : 'acc'}>{t.available ? 'Tersedia' : 'Sedang bertugas'}</Badge>}</div><p className="sub">{[t.skill === 'listrik' ? 'Ahli listrik' : t.skill === 'mekanik' ? 'Ahli mekanik' : t.skill, t.level, t.user && `@${t.user.username}`].filter(Boolean).join(', ')}</p></div>
+          {!t.user && profileId !== t.id && !!result.data?.accounts.length && <button type="button" className="btn" disabled={busy} aria-label={`Hubungkan akun ${t.name}`} onClick={() => { setProfileId(t.id); setAccount(''); }}>Hubungkan akun</button>}</div>
+          {!t.user && profileId === t.id && <form className="row wrap" onSubmit={event => { event.preventDefault(); void run(async () => { await api.linkTechnician(profileId, account); setProfileId(''); setAccount(''); setMessage(`${t.name} sekarang bisa masuk dan menerima tugas.`); }); }}>
+            <label className="field">Akun milik {t.name}<select className="sel" required value={account} onChange={e => setAccount(e.target.value)}><option value="">Pilih akun</option>{result.data?.accounts.map(a => <option value={a.username} key={a.username}>{a.name ?? a.username} (@{a.username})</option>)}</select></label>
+            <button className="btn primary" disabled={busy || !account}>Simpan</button><button type="button" className="btn" onClick={() => setProfileId('')}>Batal</button></form>}</li>)}</ul></section>
+      {role === 'owner' && <section className="card card-b"><h2>Supervisor</h2>{result.data && !result.data.supervisors.length && <Empty>Belum ada akun supervisor.</Empty>}<ul className="task-list">{result.data?.supervisors.map(a => <li key={a.username} className="person-row"><div><div className="row wrap"><strong>{a.name ?? a.username}</strong><Badge tone={a.active ? 'ok' : 'info'}>{a.active ? 'Aktif' : 'Nonaktif'}</Badge></div><p className="sub">@{a.username}</p></div>{a.active && <button type="button" className="btn" disabled={busy} aria-label={`Nonaktifkan ${a.username}`} onClick={() => setDeactivate(a.username)}>Nonaktifkan</button>}</li>)}</ul></section>}
+    </div>
+      <section className="card card-b"><h2>Tambah anggota</h2>
+        <form onSubmit={event => { event.preventDefault(); if (missing) return; void run(async () => {
           const body = { name: name.trim(), username: username.trim(), password };
           if (kind === 'supervisor' && role === 'owner') await api.createSupervisor(body);
           else await api.createTechnician({ ...body, skill, level });
           setName(''); setUsername(''); setPassword(''); setMessage(`Akun ${body.username} berhasil dibuat.`);
         }); }}><fieldset className="form-stack" disabled={busy}>
-          {role === 'owner' ? <label className="field">Peran akun baru<select className="sel" value={kind} onChange={e => setKind(e.target.value as 'teknisi' | 'supervisor')}><option value="teknisi">Teknisi</option><option value="supervisor">Supervisor</option></select></label> : <p className="sub">Akun baru berperan teknisi. Hanya Owner yang dapat membuat supervisor.</p>}
-          <label className="field">Nama lengkap<input className="input" required maxLength={100} autoComplete="name" value={name} onChange={e => setName(e.target.value)} /></label>
-          <label className="field">Username<input className="input" required minLength={3} maxLength={100} pattern="[a-zA-Z0-9_.\-]+" autoComplete="off" autoCapitalize="none" value={username} onChange={e => setUsername(e.target.value)} /></label>
+          {role === 'owner' ? <fieldset className="choices"><legend>Perannya apa?</legend>{roleCard('teknisi', 'Teknisi', 'Mengerjakan perbaikan dan mengirim laporan.')}{roleCard('supervisor', 'Supervisor', 'Memutuskan masalah dan membagi tugas.')}</fieldset> : <p className="sub">Anda bisa menambah teknisi. Supervisor hanya bisa dibuat oleh owner.</p>}
+          <label className="field">Nama lengkap<input className="input" required maxLength={100} autoComplete="off" value={name} onChange={e => setName(e.target.value)} /></label>
+          <label className="field">Nama pengguna untuk masuk<input className="input" required minLength={3} maxLength={100} pattern="[a-zA-Z0-9_.\-]+" title="Huruf, angka, titik, garis bawah, atau tanda hubung" autoComplete="off" autoCapitalize="none" value={username} onChange={e => setUsername(e.target.value)} /></label>
           <label className="field">Kata sandi awal<PasswordInput required minLength={12} maxLength={256} autoComplete="new-password" value={password} onChange={e => setPassword(e.target.value)} /></label>
-          <p className="sub">Minimal 12 karakter. Bagikan kepada pemilik akun melalui jalur pribadi.</p>
+          <p className="sub">Minimal 12 karakter. Berikan langsung ke orangnya, jangan lewat grup.</p>
           {kind === 'teknisi' && <>
             <label className="field">Keahlian<select className="sel" value={skill} onChange={e => setSkill(e.target.value)}><option value="mekanik">Mekanik</option><option value="listrik">Listrik</option></select></label>
-            <label className="field">Tingkat teknisi<select className="sel" value={level} onChange={e => setLevel(e.target.value)}><option value="junior">Junior</option><option value="senior">Senior</option></select></label>
+            <label className="field">Tingkat<select className="sel" value={level} onChange={e => setLevel(e.target.value)}><option value="junior">Junior</option><option value="senior">Senior</option></select></label>
           </>}
-          <button className="btn primary">{busy ? 'Menyimpan…' : `Buat akun ${kind}`}</button>
+          <button className="btn primary big" disabled={busy || !!missing}>{busy ? 'Menyimpan…' : `Buat akun ${kind}`}</button>
+          {missing && <p className="sub">{missing}</p>}
         </fieldset></form>
       </section>
-      <section className="card card-b"><h2>Hubungkan akun yang sudah ada</h2><p className="sub">Pilih profil lama untuk menghubungkan riwayat penugasannya ke akun teknisi.</p>
-        {!result.data ? null : !unlinked.length || !result.data.accounts.length ? <Empty>Belum ada pasangan profil dan akun yang perlu dihubungkan.</Empty> : <form onSubmit={event => { event.preventDefault(); void run(async () => { await api.linkTechnician(profileId, account); setProfileId(''); setAccount(''); setMessage('Profil teknisi berhasil dihubungkan.'); }); }}><fieldset className="form-stack" disabled={busy}>
-          <label className="field">Profil teknisi<select className="sel" required value={profileId} onChange={e => setProfileId(e.target.value)}><option value="">Pilih profil</option>{unlinked.map(t => <option value={t.id} key={t.id}>{t.name} · {t.skill} · {t.level}</option>)}</select></label>
-          <label className="field">Akun teknisi<select className="sel" required value={account} onChange={e => setAccount(e.target.value)}><option value="">Pilih akun</option>{result.data.accounts.map(a => <option value={a.username} key={a.username}>{a.name ?? a.username} (@{a.username})</option>)}</select></label>
-          <button className="btn primary">Hubungkan akun</button>
-        </fieldset></form>}
-      </section>
     </div>
-    <section className="card card-b"><h2>Teknisi</h2>{result.data?.technicians.length === 0 && <Empty>Belum ada teknisi. Tambahkan akun pertama di atas.</Empty>}<ul className="task-list">{result.data?.technicians.map(t => <li key={t.id}><div className="row wrap"><strong>{t.name}</strong><Badge tone={t.user?.active ? 'ok' : 'warn'}>{t.user ? t.user.active ? `@${t.user.username}` : 'Akun nonaktif' : 'Belum terhubung ke akun'}</Badge></div><p className="sub">{t.skill} · {t.level} · {t.available ? 'Tersedia' : 'Sedang bertugas'}</p></li>)}</ul></section>
-    {role === 'owner' && <section className="card card-b"><h2>Supervisor</h2>{result.data && !result.data.supervisors.length && <Empty>Belum ada akun supervisor.</Empty>}<ul className="task-list">{result.data?.supervisors.map(a => <li key={a.username}><div className="row wrap"><strong>{a.name ?? a.username}</strong><span>@{a.username}</span><Badge tone={a.active ? 'ok' : 'info'}>{a.active ? 'Aktif' : 'Nonaktif'}</Badge>{a.active && <button className="btn sm" disabled={busy} onClick={() => setDeactivate(a.username)}>Nonaktifkan {a.username}</button>}</div></li>)}</ul></section>}
     {deactivate && <ConfirmDialog title="Nonaktifkan supervisor?" description={`Akun ${deactivate} akan keluar dan tidak bisa login kembali.`} confirmLabel="Nonaktifkan akun" onCancel={() => setDeactivate(null)} onConfirm={() => { const target = deactivate; setDeactivate(null); void run(async () => { await api.deactivateSupervisor(target); setMessage(`Akun ${target} dinonaktifkan.`); }); }} />}
   </div>;
 }

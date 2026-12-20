@@ -5,6 +5,8 @@ export interface PumpStatus {
   label?: string; confidence?: number; anomaly_score?: number; threshold?: number; is_anomaly?: boolean;
   probs?: Record<string, number>; flags?: string[]; suspect?: string[]; components?: any; error?: string;
   latest?: Record<string, number>;
+  /** Ada pembacaan, tetapi terlalu lama untuk menyatakan kondisi terkini. */
+  stale?: boolean; stale_reason?: string;
 }
 
 export function classifyStatusState(an: { flags: string[]; label: string; confidence: number; is_anomaly: boolean; anomaly_score: number; threshold: number }): PumpStatus['state'] {

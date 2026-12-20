@@ -49,8 +49,8 @@ describe('Control Room theme and sensor focus hierarchy', () => {
     const featured = container.querySelector('.chart-featured');
     expect(featured).toBeTruthy();
     expect(featured?.textContent).toContain('Suhu oli');
-    expect(featured?.textContent).toContain('+30% vs nominal');
-    expect(featured?.textContent).toContain('Nominal 40.0 °C');
+    expect(featured?.textContent).toContain('+30% dari kondisi sehat');
+    expect(featured?.textContent).toContain('Saat sehat 40 °C');
     expect(screen.getByRole('img', { name: 'Grafik Tekanan' })).toBeTruthy();
     expect(screen.getByRole('img', { name: 'Grafik Getaran' })).toBeTruthy();
   });

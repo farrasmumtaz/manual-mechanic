@@ -15,10 +15,13 @@ import { SimService } from '../src/sim/sim.service';
 import { ToolsService } from '../src/tools/tools.service';
 
 let moduleRef: TestingModule, db: DbService, agent: AgentService, sim: SimService, pumpId: string, orderId: string;
-const originalSimulation = CONFIG.SIM_ENABLED;
+const original = { SIM_ENABLED: CONFIG.SIM_ENABLED, SIMULATE_RECOVERY: CONFIG.SIMULATE_RECOVERY, DATA_STALE_SECONDS: CONFIG.DATA_STALE_SECONDS };
+// Nilai sah yang dipakai sebagai penanda unit rusak pada fixture ini (batas fisik PS1 0-250 bar).
+const BROKEN_PS1 = 1;
 
 beforeAll(async () => {
-  CONFIG.SIM_ENABLED = false;
+  // Pemulihan buatan hanya berlaku pada lingkungan demo; fixture memakai cap waktu kecil sehingga batas data basi dilonggarkan.
+  Object.assign(CONFIG, { SIM_ENABLED: false, SIMULATE_RECOVERY: true, DATA_STALE_SECONDS: Number.MAX_SAFE_INTEGER });
   moduleRef = await Test.createTestingModule({ providers: [DbService, MlService, SimService, RagService, ToolsService, CaseStore, LlmService, AgentService, StatusStore] }).compile();
   await moduleRef.init();
   db = moduleRef.get(DbService); agent = moduleRef.get(AgentService); sim = moduleRef.get(SimService);
@@ -28,7 +31,7 @@ beforeEach(async () => {
   CONFIG.SIM_ENABLED = false;
   pumpId = `recovery-${randomUUID()}`; orderId = `wo-${pumpId}`;
   await db.client.pump.create({ data: { id: pumpId } });
-  const features = { ...sim.vec2obj(sim.profiles.healthy[0]), PS1_mean: -999 };
+  const features = { ...sim.vec2obj(sim.profiles.healthy[0]), PS1_mean: BROKEN_PS1 };
   await db.client.sensorReading.createMany({ data: Array.from({ length: 40 }, (_, i) => ({ pump_id: pumpId, ts: i + 1, features })) });
   await db.client.workOrder.create({ data: { id: orderId, pump_id: pumpId, title: 'Perbaikan fixture', description: 'Perbaiki', status: 'terbuka' } });
   await sim.init([pumpId]);
@@ -37,6 +40,7 @@ beforeEach(async () => {
 afterEach(async () => {
   jest.restoreAllMocks(); CONFIG.SIM_ENABLED = false;
   await db.client.stockMovement.deleteMany({ where: { partId: pumpId } });
+  await db.client.inventoryReservation.deleteMany({ where: { part_id: pumpId } });
   await db.client.inventory.deleteMany({ where: { part_id: pumpId } });
   await db.client.agentLog.deleteMany({ where: { tool: 'recover_demo_readings', input: { contains: orderId } } });
   await db.client.caseHistory.deleteMany({ where: { pump_id: pumpId } });
@@ -44,7 +48,7 @@ afterEach(async () => {
   await db.client.sensorReading.deleteMany({ where: { pump_id: pumpId } });
   await db.client.pump.delete({ where: { id: pumpId } });
 });
-afterAll(async () => { CONFIG.SIM_ENABLED = originalSimulation; await moduleRef.close(); });
+afterAll(async () => { Object.assign(CONFIG, original); await moduleRef.close(); });
 
 const prediction = (broken: boolean): MlRaw => ({
   source: 'fixture', anomaly: { score: broken ? -1 : 0, threshold: -0.5, is_anomaly: broken },
@@ -59,6 +63,24 @@ it('consumes one part once when duplicate requests complete a work order', async
   expect(await db.client.stockMovement.findMany({ where: { partId: pumpId } })).toEqual([
     expect.objectContaining({ delta: -1, balance: 1, reason: `Pemakaian part ${orderId}` }),
   ]);
+});
+
+it('keeps stock and frees the reservation when the listed part was not installed', async () => {
+  await db.client.inventory.create({ data: { part_id: pumpId, name: `Seal ${pumpId}`, stock: 1 } });
+  await db.client.workOrder.update({ where: { id: orderId }, data: { part: pumpId } });
+  await db.client.inventoryReservation.create({ data: { id: `res-${pumpId}`, part_id: pumpId, work_order_id: orderId, qty: 1, status: 'active', actor: 'fixture' } });
+  expect(await agent.completeWorkOrder(orderId, 'Saringan kotor', 'Dibersihkan', 60, undefined, { partInstalled: false })).toMatchObject({ ok: true });
+  expect((await db.client.inventory.findUniqueOrThrow({ where: { part_id: pumpId } })).stock).toBe(1);
+  expect(await db.client.stockMovement.count({ where: { partId: pumpId } })).toBe(0);
+  expect(await db.client.inventoryReservation.findUniqueOrThrow({ where: { id: `res-${pumpId}` } })).toMatchObject({ status: 'released', released_at: expect.any(Date) });
+  expect(await db.client.workOrder.findUniqueOrThrow({ where: { id: orderId } })).toMatchObject({ status: 'selesai', part_consumed_qty: 0 });
+  expect((await db.client.caseHistory.findFirstOrThrow({ where: { work_order_id: orderId } })).part_used).toBeNull();
+});
+
+it('closes a job without its part even when the warehouse has none', async () => {
+  await db.client.inventory.create({ data: { part_id: pumpId, name: `Seal ${pumpId}`, stock: 0 } });
+  await db.client.workOrder.update({ where: { id: orderId }, data: { part: pumpId } });
+  expect(await agent.completeWorkOrder(orderId, 'Saringan kotor', 'Dibersihkan', 60, undefined, { partInstalled: false })).toMatchObject({ ok: true });
 });
 
 it('refuses completion when the listed part is missing or out of stock', async () => {
@@ -94,7 +116,7 @@ it('allows only one of two work orders to consume the last part', async () => {
 it('refreshes an already running instance after completion, even when reading timestamps match', async () => {
   const reader = new SimService(db); await reader.init([pumpId]);
   const ml = moduleRef.get(MlService), rag = moduleRef.get(RagService);
-  jest.spyOn(ml, 'predict').mockImplementation(async features => prediction(features.PS1_mean === -999));
+  jest.spyOn(ml, 'predict').mockImplementation(async features => prediction(features.PS1_mean === BROKEN_PS1));
   const tools = new ToolsService(db, ml, reader, rag);
   const monitor = new MonitorService(db, reader, tools, agent, moduleRef.get(CaseStore), rag, new StatusStore());
   expect((await monitor.computeStatus(pumpId)).state).toBe('kritis');
@@ -123,7 +145,7 @@ it('rolls back completion, history and partial recovery writes while preserving 
   failure.mockRestore();
   expect(await agent.completeWorkOrder(orderId, 'Seal aus', 'Ganti seal')).toEqual({ ok: true, work_order: orderId });
   expect(sim.state[pumpId].fault).toBeNull();
-  expect((await sim.recent(pumpId, 1))[0].features.PS1_mean).not.toBe(-999);
+  expect((await sim.recent(pumpId, 1))[0].features.PS1_mean).not.toBe(BROKEN_PS1);
   expect(await db.client.caseHistory.count({ where: { work_order_id: orderId } })).toBe(1);
 });
 
@@ -158,7 +180,7 @@ it('does not replace new sensor data for an already completed order', async () =
   await db.client.workOrder.update({ where: { id: orderId }, data: { status: 'selesai', closed_at: 30 } });
   expect(await agent.completeWorkOrder(orderId)).toMatchObject({ error: 'work order sudah selesai' });
   expect(await db.client.sensorReading.count({ where: { pump_id: pumpId } })).toBe(40);
-  expect((await sim.recent(pumpId, 1))[0].features.PS1_mean).toBe(-999);
+  expect((await sim.recent(pumpId, 1))[0].features.PS1_mean).toBe(BROKEN_PS1);
 });
 
 it('checks completion ownership before mutating work or inventory', async () => {
