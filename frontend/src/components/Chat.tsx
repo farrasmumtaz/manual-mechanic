@@ -92,6 +92,15 @@ export default function Chat({ username, useLlm, onOpenCase, onChanged }: { user
               {m.from === 'agent' ? <div className="markdown"><Markdown skipHtml components={{ a: ({ children, href }) => <a href={href} target="_blank" rel="noopener noreferrer">{children}</a> }}>{m.text}</Markdown></div> : m.text}
               {m.actionSummary && <ChatActionSummary summary={m.actionSummary} onOpenCase={onOpenCase} />}
               {m.actionSummaryError && <p className="notice warn" role="status">{m.actionSummaryError}</p>}
+              {m.case?.plan?.citation && (
+                <div className="citations" aria-label="Sumber jawaban">
+                  <span className="eyebrow">Sumber</span>
+                  <button type="button" className="citation-chip" title={m.case.plan.citation} onClick={() => onOpenCase(m.case!.id)}>
+                    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5v14z" /></svg>
+                    <span>{m.case.plan.citation}</span>
+                  </button>
+                </div>
+              )}
               {(m.case || m.caseId) && (
                 <div style={{ marginTop: 8 }} className="row wrap">
                   {m.case && <>{!m.actionSummary && <CaseBadge status={m.case.status} />}<RiskBadge risk={m.case.risk} /></>}

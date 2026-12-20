@@ -1,40 +1,55 @@
-# DESIGN.md — ManualMechanic "Jalur"
+# DESIGN.md — ManualMechanic "Industrial"
 
 <!-- impeccable:design-schema 1 -->
 
 ## Thesis
-Every case is a train on a line. The interface borrows the language of a commuter-rail network map: thick route lines, white station rings, one hue per component line. A case, a purchase order, and the navigation itself are all drawn as routes with stations.
+A restrained industrial control dashboard. Neutral canvas and white surfaces carry the data; ink is the primary action; terracotta appears only for critical states and the single next-step CTA; slate-violet marks model and analytics output. Stale, invalid and missing data are drawn in neutral slate with a dashed edge so they never read as normal.
 
 Mode: **Operate**. Precision and scanability come before expression.
 
-## Tokens (`frontend/src/jalur.css`)
+## Tokens (`frontend/src/industrial.css`)
 | Role | Light | Dark |
 |---|---|---|
-| `--bg` ground | `#e9ece7` cool paper | deep blue-grey |
-| `--surface` | `#fbfbf8` | raised dark |
-| `--text` | `#15191d` | near-white |
-| `--accent` | `#2338b8` ultramarine | lighter ultramarine |
-| ok / warn / bad | green / amber / red sets (`--ok`, `--warn`, `--bad`, plus `-line` variants) | |
+| `--bg` canvas | `#F5F6F7` | `#0E0C0C` |
+| `--surface` | `#FFFFFF` | `#171414` |
+| `--border` / `--border-strong` | `#DBDCDE` / `#BAC0C8` | `#2C2726` / `#433D3B` |
+| `--text` | `#090606` | `#F3F1EF` |
+| `--muted` | `#5B4745` warm neutral | `#C7BBB8` |
+| `--primary` (buttons) | `#090606` ink | `#F3F1EF` |
+| `--accent` (critical, next-step CTA) | `#CE4E25` fill; `--accent-fill #B9441F` behind white text; `--accent-ink #B03F1A` for text | `#E0663D` |
+| `--insight` (ML / analytics) | `#7475AA`; `--insight-ink #5A5B91` for text | `#9A9BCF` |
+| ok / warn / bad / stale | green / amber (awaiting human approval) / terracotta / slate dashed | |
 
-Component lines (case routes are coloured by fault):
-`--line-pump #1f5fbf` · `--line-valve #8a3fb0` · `--line-cooler #0b8f9c` · `--line-accumulator #c2367a`.
+`#CE4E25` and `#7475AA` are below 4.5:1 on white, so they are used for fills, lines and charts; the darker `-fill` / `-ink` variants carry text.
 
-Type: **Overpass** (UI) and **Overpass Mono** (ids, numbers, plates). Both are self-hosted variable woff2 files in `frontend/src/assets/fonts/`.
+Component lines: `--line-pump #3F5C8C` · `--line-valve #7475AA` · `--line-cooler #3D7F86` · `--line-accumulator #8C4A5E`.
+
+Type: **Inter Variable** (UI) and **IBM Plex Mono** with `tabular-nums` (IDs, readings, IDR, hashes), both from `@fontsource`.
 
 ## Layout
-- `.shell`: a left **rail** (236px) drawn as a line with stations, plus the main column. Below 900px the rail becomes an off-canvas drawer.
-- `.topbar`: page title, a command-palette trigger (Ctrl/⌘+K), agent settings, theme, and notifications.
-- **Ruang kendali** (`.control-room`): the 3D facility map on the left; on the right a 400px sticky column with **Papan Unit**, **Jalur Kasus**, and **Jalur Pengadaan**. Below 1200px the columns stack.
+- `.shell`: left rail 232px; 901–1279px an icon rail of 64px; ≤900px an off-canvas drawer, plus a bottom nav for technicians.
+- `.topbar` 56px: page title, Ctrl/⌘+K palette trigger, guide, settings, theme, notifications.
+- Content `.page`: max 1600px, 24px gutters (16px on phones).
+- **Ruang kendali** (`.control-room`): the four-question strip across the top (`QuestionStrip`: Ada apa? · Seberapa yakin? · Apa berikutnya? · Siapa bertindak?), then the 3D map and a 400px sticky side column. Selecting a unit opens the **Unit Inspector** (`UnitInspector`) at the top of that column: state, freshness, suspected fault, source, model confidence with "bukan persentase kerusakan", four sensor sparklines against nominal, and the next-step CTA. Below 1200px the columns stack; the strip becomes 2×2, then one column.
 
-## Primitives
-- **Route** (`components/Route.tsx`): an `<ol>` of stations with a fill track. Station states are `done`, `now` (pulses), `waiting` (amber), and `blocked` (red). `caseJourney()` maps a case status onto Terdeteksi → Diagnosis → Keputusan → Tindakan → Selesai. `poJourney()` maps a PO onto Draf → Approval → Disetujui → Dikirim → Diterima.
-- **Plate**: a dark mono tablet for ids (Pump-02, C-0001, PO numbers).
-- **Board row**: a status lane colour, plate, name with the suspected fault, and the state badge plus model confidence. Rows are reranked by urgency with a FLIP slide. A row whose state changed holds an amber halo until it is hovered or focused.
+## Primitives (`components/ui.tsx`)
+- `Badge` tones: `ok`, `warn`, `bad`, `info`, `acc` (insight), `run` (in progress, ink outline), `stale` (slate, dashed, hatched).
+- `StateBadge`: stale, sensor fault, ML error and no data all use the `stale` tone, never green.
+- `FreshnessTag`, `freshnessOf()`: fresh / stale / invalid / missing.
+- `ConfidenceMeter`: violet bar, always with the disclaimer.
+- `SourceTag`: model / aturan / teknisi.
+- `HashBadge`: truncated SHA-256 snapshot with a copy button (PO detail).
+- **Route** (`components/Route.tsx`): thin 2px stepper; `caseJourney()` Terdeteksi → Diagnosis → Keputusan → Tindakan → Selesai, `poJourney()` Draf → Approval → Disetujui → Dikirim → Diterima.
+- `.plate`: mono ID tablet. `.tabs`: filter chips. `.supplier-compare`: barang · kirim · tiba · total per supplier, with DEMO tags.
+- `.citation-chip`: manual / verified-case source under an assistant reply.
 
 ## Interaction
-- Ctrl/⌘+K command palette: pages, units, cases, and commands (theme, LLM mode), driven by arrow keys, Enter, and Esc.
-- Board: click selects the unit on the map; double-click or Enter opens the unit detail.
+- Ctrl/⌘+K command palette with arrow keys, Enter, Esc.
+- Selection states are ink, not accent; focus rings are terracotta.
 - Motion respects `prefers-reduced-motion`.
 
-## Bans kept
-No gradient text, no one-sided accent bars, no emoji icons (all icons are drawn SVG), no nested cards, no hero-metric template.
+## Rules kept
+- DEMO / simulasi labels on demo sessions, supplier catalogues, and PDFs.
+- Chronological-split accuracy for `valve` and `accumulator` is never shown as validated.
+- The 3D model (`hydraulic-unit.glb`) and its text-list fallback are unchanged.
+- No gradient text, no emoji icons, no nested cards, no hero-metric template.

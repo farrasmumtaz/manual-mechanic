@@ -8,6 +8,7 @@ import { FAULT, problemTitle, rupiah } from '../plain';
 import { poName } from '../tasks';
 import { StateBadge } from './ui';
 import { COMPONENT_LINE, Route, caseJourney, poJourney } from './Route';
+import UnitInspector from './UnitInspector';
 
 const URGENCY: Record<string, number> = { kritis: 0, sensor: 1, ml_error: 1, waspada: 2, 'tidak ada data': 3, normal: 4 };
 const SHOWN_CASES = 8, SHOWN_POS = 4;
@@ -41,7 +42,7 @@ export default function ControlSide({ ov, demo = false, selected, onSelect, onOp
   ov: Overview;
   demo?: boolean;
   selected: string | null;
-  onSelect: (id: string) => void;
+  onSelect: (id: string | null) => void;
   onOpenUnit: (id: string) => void;
   onOpenCase: (id: string) => void;
   onOpenCases?: () => void;
@@ -83,6 +84,7 @@ export default function ControlSide({ ov, demo = false, selected, onSelect, onOp
 
   return (
     <aside className="control-side" aria-label="Daftar mesin dan pekerjaan">
+      {selected && <UnitInspector key={selected} ov={ov} id={selected} onOpenUnit={onOpenUnit} onOpenCase={onOpenCase} onClose={() => onSelect(null)} />}
       <section className="side-section" aria-labelledby="board-title">
         <div className="side-head">
           <div><h2 id="board-title">Daftar mesin</h2><span className="sub">Yang paling mendesak di atas</span></div>

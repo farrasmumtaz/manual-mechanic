@@ -1,4 +1,4 @@
-/* Task-first screens: one clear next action per page. Tokens come from jalur.css. */
+/* Task-first screens: one clear next action per page. Tokens come from industrial.css. */
 
 /* Shared type and spacing */
 .task-heading:focus, [tabindex="-1"]:focus { outline: none; }
@@ -9,7 +9,7 @@
 :is(.tasks-page, .tech-page, .cases-page, .procurement-page, .knowledge-page) .card > :last-child { margin-bottom: 0; }
 :is(.tasks-page, .tech-page, .cases-page, .procurement-page, .knowledge-page) summary { min-height: 32px; display: list-item; align-content: center; cursor: pointer; font-weight: 700; }
 :is(.tasks-page, .tech-page, .cases-page, .procurement-page, .knowledge-page) details[open] > summary { margin-bottom: 10px; }
-.btn.big { height: auto; min-height: 48px; width: 100%; padding: 10px 16px; font-size: 1rem; white-space: normal; line-height: 1.3; }
+.btn.big { height: auto; min-height: 44px; width: 100%; padding: 10px 16px; font-size: 1rem; white-space: normal; line-height: 1.3; }
 .btn.crumb { margin: 20px 0 0; }
 .section-title { margin: 8px 0 10px; }
 
@@ -29,7 +29,7 @@
 /* Tugas saya */
 .tasks-grid, .detail-grid { display: grid; grid-template-columns: minmax(0, 1fr) 360px; gap: 20px; align-items: start; }
 .tasks-main, .tasks-side, .detail-main { display: grid; gap: 16px; min-width: 0; }
-.task-top { padding: 24px; border: 2px solid var(--accent-ink); }
+.task-top { padding: 24px; border: 1px solid var(--border-strong); }
 .task-top h2 { margin: 14px 0 8px; font-size: clamp(1.3rem, 2.4vw, 1.6rem); }
 .task-top .btn.big { width: auto; min-width: 260px; }
 .task-rows { list-style: none; margin: 0; padding: 0 18px; }
@@ -53,22 +53,22 @@
 .choice { display: flex; align-items: flex-start; gap: 12px; min-height: 48px; padding: 12px 14px; border: 1px solid var(--border-strong); border-radius: var(--radius); background: var(--surface); cursor: pointer; }
 .choice:hover:not(.is-off) { background: var(--surface-subtle); }
 .choice:focus-within { box-shadow: 0 0 0 3px var(--focus-ring); }
-.choice.is-on { border-color: var(--accent-ink); background: var(--accent-soft); box-shadow: inset 0 0 0 1px var(--accent-ink); }
+.choice.is-on { border-color: var(--text); background: var(--surface-subtle); box-shadow: inset 0 0 0 1px var(--text); }
 .choice.is-off { cursor: not-allowed; background: var(--surface-subtle); border-style: dashed; }
 .choice.is-off b { color: var(--muted); }
-.choice input { flex-shrink: 0; width: 18px; height: 18px; margin: 3px 0 0; accent-color: var(--accent); }
+.choice input { flex-shrink: 0; width: 18px; height: 18px; margin: 3px 0 0; accent-color: var(--text); }
 .choice > span { display: grid; gap: 2px; min-width: 0; }
 .choice b { font-weight: 700; line-height: 1.35; }
 .choice .choice-end { margin-left: auto; flex-shrink: 0; justify-items: end; gap: 6px; text-align: right; }
 .check { display: flex; align-items: flex-start; gap: 10px; min-height: 32px; cursor: pointer; }
-.check input { flex-shrink: 0; width: 18px; height: 18px; margin: 3px 0 0; accent-color: var(--accent); }
+.check input { flex-shrink: 0; width: 18px; height: 18px; margin: 3px 0 0; accent-color: var(--text); }
 
 /* Masalah dan pembelian */
 .detail-head { padding: 14px 0 18px; }
 .detail-head h1 { margin: 10px 0 4px; text-wrap: balance; }
 .detail-head p { margin: 0; }
 .detail-grid { margin-top: 16px; }
-.detail-action { position: sticky; top: 74px; border: 2px solid var(--accent-ink); }
+.detail-action { position: sticky; top: 72px; border: 1px solid var(--border-strong); }
 .detail-action.is-plain { border: 1px solid var(--border); }
 .detail-action .btn.big + .btn.big { margin-top: 8px; }
 .detail-action.form-stack .btn.big + .btn.big, .form-stack .btn.big + .btn.big { margin-top: 0; }
@@ -76,7 +76,7 @@
 .edit-qty { align-items: flex-end; margin: 14px 0; }
 .edit-qty .sub { width: 100%; margin: 0; }
 .tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
-.tabs button { min-height: 40px; padding: 0 14px; border: 1px solid var(--border-strong); border-radius: var(--radius-ctl); background: var(--surface); color: var(--text); font: inherit; font-weight: 700; font-size: 0.92rem; cursor: pointer; }
+.tabs button { min-height: 36px; padding: 0 14px; border: 1px solid var(--border-strong); border-radius: var(--radius-ctl); background: var(--surface); color: var(--text); font: inherit; font-weight: 700; font-size: 0.92rem; cursor: pointer; }
 .tabs button:hover { background: var(--surface-raised); }
 .tabs button[aria-pressed="true"] { background: var(--text); border-color: var(--text); color: var(--bg); }
 .problem-list { list-style: none; display: grid; gap: 12px; margin: 14px 0; padding: 0; }
@@ -103,9 +103,9 @@
 .job-steps p { margin: 6px 0 0; color: var(--text); }
 .job-steps .is-now { color: var(--text); } .job-steps .is-now b { font-size: 1.12rem; }
 .job-num { flex-shrink: 0; display: grid; place-items: center; width: 32px; height: 32px; border-radius: 50%; border: 2px solid var(--border-strong); font-family: var(--font-mono); font-weight: 700; font-size: 0.9rem; }
-.is-now .job-num { background: var(--accent); border-color: var(--accent); color: #fff; }
+.is-now .job-num { background: var(--primary); border-color: var(--primary); color: var(--primary-fg); }
 .is-done .job-num { background: var(--ok-bg); border-color: var(--ok-border); color: var(--ok); }
-.term { display: block; min-height: 32px; padding: 4px 0; border: 0; background: none; color: var(--accent-ink); font: inherit; font-weight: 700; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+.term { display: block; min-height: 32px; padding: 4px 0; border: 0; background: none; color: var(--text); font: inherit; font-weight: 600; text-decoration: underline; text-decoration-color: var(--border-strong); text-underline-offset: 3px; cursor: pointer; }
 .job-actions { display: grid; gap: 8px; } .job-actions .link-button { min-height: 44px; }
 .done-card { margin-top: 24px; padding: 28px 24px; display: grid; gap: 8px; } .done-card h1 { margin: 0; }
 
@@ -135,13 +135,13 @@
 .machine-list > li:first-child { border-top: 0; }
 .machine-list .machine-pick { display: grid; gap: 4px; padding: 0; border: 0; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; }
 .machine-list .machine-pick b { font-size: 0.95rem; line-height: 1.3; } .machine-list .machine-pick > span:last-child { color: var(--muted); font-size: 0.85rem; }
-.machine-list .selected { background: var(--accent-soft); } .machine-list .changed { box-shadow: inset 0 0 0 2px var(--warn-line); }
+.machine-list .selected { background: var(--surface-raised); } .machine-list .changed { box-shadow: inset 0 0 0 2px var(--warn-line); }
 
 /* Halaman mesin: apa masalahnya, lalu apa yang dilakukan */
 .machine-page .page-head { align-items: center; padding-top: 14px; }
 .machine-page h1 .plate { margin-right: 6px; vertical-align: 0.12em; }
 .machine-answer { margin-bottom: 18px; line-height: 1.55; }
-.machine-answer.is-active { border: 2px solid var(--accent-ink); }
+.machine-answer.is-active { border: 1px solid var(--border-strong); }
 .machine-answer h2 { margin: 0 0 6px; font-size: clamp(1.2rem, 2.2vw, 1.45rem); font-weight: 800; text-wrap: balance; }
 .machine-answer p { margin: 0 0 10px; }
 .machine-answer .btn.big { width: auto; min-width: 260px; margin: 4px 0 10px; }
@@ -173,7 +173,7 @@
 @media (max-width: 900px) {
   .has-phone-nav .phone-nav { position: fixed; inset: auto 0 0; z-index: 28; display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; padding-bottom: env(safe-area-inset-bottom); background: var(--surface); border-top: 1px solid var(--border-strong); }
   .phone-nav button { position: relative; display: grid; justify-items: center; gap: 2px; min-height: 60px; padding: 8px 2px; border: 0; background: none; color: var(--muted); font: inherit; font-size: 0.78rem; font-weight: 700; cursor: pointer; }
-  .phone-nav button[aria-current="page"] { color: var(--accent-ink); box-shadow: inset 0 3px 0 var(--accent-ink); }
+  .phone-nav button[aria-current="page"] { color: var(--text); box-shadow: inset 0 2px 0 var(--text); }
   .phone-nav .count { position: absolute; top: 5px; left: calc(50% + 8px); min-width: 18px; padding: 0 5px; border-radius: 9px; background: var(--bad); color: var(--surface); font-size: 0.72rem; line-height: 18px; }
   .has-phone-nav .workspace-main { padding-bottom: calc(68px + env(safe-area-inset-bottom)); }
   .has-phone-nav .toast { bottom: calc(80px + env(safe-area-inset-bottom)); }
@@ -220,7 +220,7 @@
 .knowledge-results { margin-top: 28px; }
 .knowledge-result-head { justify-content: space-between; margin-bottom: 12px; }
 .knowledge-result-head h2 { margin: 0; font-size: 1.2rem; overflow-wrap: anywhere; }
-.knowledge-answer { margin-bottom: 12px; border-color: var(--accent-ink); }
+.knowledge-answer { margin-bottom: 12px; border-color: var(--insight); }
 .knowledge-answer.is-unsure { border-color: var(--warn-border); background: var(--warn-bg); }
 .knowledge-text { white-space: pre-wrap; }
 .knowledge-page .notice { max-width: none; }
@@ -252,3 +252,9 @@
   .knowledge-examples .chip { min-height: 44px; }
   .knowledge-filters { grid-template-columns: 1fr; }
 }
+
+/* The one next-step CTA on a task/detail card is terracotta; every other primary button is ink. */
+:is(.task-top, .detail-action, .machine-answer.is-active) .btn.primary { background: var(--accent-fill); border-color: var(--accent-fill); color: #fff; }
+:is(.task-top, .detail-action, .machine-answer.is-active) .btn.primary:hover:not(:disabled) { background: var(--accent-hover); border-color: var(--accent-hover); }
+:is(.tasks-page, .tech-page, .cases-page, .procurement-page, .knowledge-page) :is(h2, h3) { font-weight: 650; }
+.choices legend, .tabs button { font-weight: 600; }

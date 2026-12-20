@@ -10,12 +10,12 @@ import { useUnsavedChanges } from '../useUnsavedChanges';
 import GroupedNumberInput from './GroupedNumberInput';
 import LoadingSkeleton from './LoadingSkeleton';
 import { Route, poJourney } from './Route';
-import { Badge } from './ui';
+import { Badge, HashBadge } from './ui';
 
-type Tone = 'ok' | 'warn' | 'bad' | 'info' | 'acc';
+type Tone = 'ok' | 'warn' | 'bad' | 'info' | 'acc' | 'run' | 'stale';
 const STATUS: Record<string, [Tone, string]> = {
   DRAFT: ['info', 'Belum diajukan'], PENDING_APPROVAL: ['warn', 'Menunggu persetujuan'], APPROVED: ['ok', 'Sudah disetujui'],
-  DISPATCHED: ['acc', 'Dalam perjalanan'], REJECTED: ['bad', 'Ditolak'], CANCELLED: ['info', 'Dibatalkan'],
+  DISPATCHED: ['run', 'Dalam perjalanan'], REJECTED: ['bad', 'Ditolak'], CANCELLED: ['info', 'Dibatalkan'],
 };
 export const poBadge = (po: PurchaseOrder): [Tone, string] => poReceived(po) ? ['ok', 'Selesai'] : STATUS[po.status] ?? ['info', po.status];
 
@@ -89,7 +89,7 @@ export default function OrderDetail({ id, role, actor, flash, onBack, onHome }: 
 
   const row = (label: string, value: string | number, num = false) => <div className={label === 'Total' ? 'is-total' : undefined}><dt>{label}</dt><dd className={num ? 'num' : undefined}>{value}</dd></div>;
   return <div className="page procurement-page">{back}
-    <header className="detail-head"><div className="row wrap"><span className="plate">{po.pump_id}</span><span className="plate">{po.po_number}</span><Badge tone={poBadge(po)[0]}>{poBadge(po)[1]}</Badge>{po.is_demo && <span className="demo-tag">DEMO</span>}</div><h1>Pembelian {poName(po).toLowerCase()}</h1></header>
+    <header className="detail-head"><div className="row wrap"><span className="plate">{po.pump_id}</span><span className="plate">{po.po_number}</span><Badge tone={poBadge(po)[0]}>{poBadge(po)[1]}</Badge>{po.is_demo && <span className="demo-tag">DEMO</span>}<HashBadge hash={po.snapshot_hash} label="Snapshot" /></div><h1>Pembelian {poName(po).toLowerCase()}</h1></header>
     <div className="card card-b"><Route journey={poJourney(po)} label={`Pembelian ${po.po_number}`} /></div>
     {error && <div className="notice bad" role="alert">{error}</div>}
     <div className="detail-grid"><div className="detail-main">

@@ -3,6 +3,7 @@ import { api, setRole } from './api';
 import Cases from './components/Cases';
 import Chat from './components/Chat';
 import CommandPalette, { type PaletteCommand } from './components/CommandPalette';
+import QuestionStrip from './components/QuestionStrip';
 import ControlSide from './components/ControlSide';
 import Dashboard from './components/Dashboard';
 import FacilityMap from './components/FacilityMap';
@@ -320,7 +321,7 @@ function Workspace({
         ? <PerformanceLab />
         : <div className="page"><p className="notice warn" role="status">Performance Lab hanya tersedia untuk owner atau supervisor di luar sesi demo.</p></div>)}
       {ov && tab === 'ringkasan' && pumpId && <Dashboard ov={ov} canManage={canSupervise(role)} demo={!!demoSession} selected={pumpId} onSelect={(id) => navigate('ringkasan', id, true)} onOpenCase={openCase} onBack={() => { setSelectedMachine(null); navigate('ringkasan'); }} flash={flash} refresh={refresh} />}
-      {facility && (tab === 'ringkasan' ? <div className="control-room">{facility}<ControlSide ov={ov!} demo={!!demoSession} selected={selectedMachine} onSelect={setSelectedMachine} onOpenUnit={openUnit} onOpenCase={openCase} onOpenCases={() => go('kasus')} onOpenProcurement={(id) => id ? navigate('pengadaan', id) : go('pengadaan')} flash={flash} refresh={refresh} /></div> : facility)}
+      {facility && (tab === 'ringkasan' ? <div className="control-room"><QuestionStrip ov={ov!} onOpenCase={openCase} onSelect={setSelectedMachine} />{facility}<ControlSide ov={ov!} demo={!!demoSession} selected={selectedMachine} onSelect={setSelectedMachine} onOpenUnit={openUnit} onOpenCase={openCase} onOpenCases={() => go('kasus')} onOpenProcurement={(id) => id ? navigate('pengadaan', id) : go('pengadaan')} flash={flash} refresh={refresh} /></div> : facility)}
       {ov && tab === 'kasus' && <Cases role={role} onHome={() => go('tugas')} onOpenProcurement={openProcurement} labels={ov.fault_labels} overview={ov} updated={overview.updated} onOpenUnit={(id) => navigate('ringkasan', id, true)} flash={flash} selected={caseId} onSelect={openCase} onClear={() => navigate('kasus')} onChanged={refresh} authenticated={!!user && !demoSession} />}
       {ov && tab === 'wo' && <WorkOrders role={role} flash={flash} onChanged={refresh} onOpenCase={openCase} />}
       {ov && tab === 'inventaris' && <Inventory role={role} />}
