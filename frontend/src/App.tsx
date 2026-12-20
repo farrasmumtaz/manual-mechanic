@@ -3,8 +3,8 @@ import { api, setRole } from './api';
 import Cases from './components/Cases';
 import Chat from './components/Chat';
 import CommandPalette, { type PaletteCommand } from './components/CommandPalette';
-import QuestionStrip from './components/QuestionStrip';
-import UnitInspector, { InspectorEmpty } from './components/UnitInspector';
+import ControlDeck, { HeroReadouts, worstUnit } from './components/ControlDeck';
+import UnitInspector from './components/UnitInspector';
 import ControlSide from './components/ControlSide';
 import Dashboard from './components/Dashboard';
 import FacilityMap from './components/FacilityMap';
@@ -209,7 +209,7 @@ function Workspace({
     ...(user && !demoSession ? [{ id: 'go:profil', group: 'Halaman', label: 'Profil saya', run: () => go('profil') }] : []),
   ];
   const stop = (k: Tab, label: string, badge?: ReactNode) => (
-    <button key={k} type="button" className="rail-stop" aria-current={tab !== k ? undefined : k === 'ringkasan' && pumpId ? 'location' : 'page'} onClick={() => go(k)}>
+    <button key={k} type="button" className="rail-stop" title={label} aria-current={tab !== k ? undefined : k === 'ringkasan' && pumpId ? 'location' : 'page'} onClick={() => go(k)}>
       <svg className="rail-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d={TAB_ICONS[k]} /></svg><span>{label}</span>{badge}
     </button>
   );
@@ -245,6 +245,7 @@ function Workspace({
           <button type="button" className="icon-btn rail-toggle" aria-label="Buka navigasi" aria-expanded={railOpen} onClick={() => setRailOpen(!railOpen)}>
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" /></svg>
           </button>
+          <svg className="topbar-logo" width="44" height="44" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" /><path d="M8 22V10l8 8 8-8v12" fill="none" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" /></svg>
           <div className="topbar-title">{pageTitle}</div>
           <button type="button" className="palette-trigger" onClick={() => setPaletteOpen(true)} aria-label="Cari (Ctrl+K)">
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7" /><path d="m20 20-3.5-3.5" /></svg>
@@ -322,7 +323,7 @@ function Workspace({
         ? <PerformanceLab />
         : <div className="page"><p className="notice warn" role="status">Performance Lab hanya tersedia untuk owner atau supervisor di luar sesi demo.</p></div>)}
       {ov && tab === 'ringkasan' && pumpId && <Dashboard ov={ov} canManage={canSupervise(role)} demo={!!demoSession} selected={pumpId} onSelect={(id) => navigate('ringkasan', id, true)} onOpenCase={openCase} onBack={() => { setSelectedMachine(null); navigate('ringkasan'); }} flash={flash} refresh={refresh} />}
-      {facility && (tab === 'ringkasan' ? <div className="control-room"><QuestionStrip ov={ov!} onOpenCase={openCase} onSelect={setSelectedMachine} /><div className="cr-map">{facility}</div><aside className="cr-inspector" aria-label="Inspektur unit">{selectedMachine ? <UnitInspector key={selectedMachine} ov={ov!} id={selectedMachine} onOpenUnit={openUnit} onOpenCase={openCase} onClose={() => setSelectedMachine(null)} /> : <InspectorEmpty ov={ov!} onSelect={setSelectedMachine} />}</aside><ControlSide ov={ov!} demo={!!demoSession} selected={selectedMachine} onSelect={setSelectedMachine} onOpenUnit={openUnit} onOpenCase={openCase} onOpenCases={() => go('kasus')} onOpenProcurement={(id) => id ? navigate('pengadaan', id) : go('pengadaan')} flash={flash} refresh={refresh} /></div> : facility)}
+      {facility && (tab === 'ringkasan' ? <div className="control-room"><div className="cr-hero">{facility}<HeroReadouts ov={ov!} id={selectedMachine ?? worstUnit(ov!.pumps)?.id ?? null} />{(selectedMachine ?? worstUnit(ov!.pumps)?.id) && <UnitInspector key={selectedMachine ?? 'top'} ov={ov!} id={(selectedMachine ?? worstUnit(ov!.pumps)!.id)} onOpenUnit={openUnit} onOpenCase={openCase} onClose={selectedMachine ? () => setSelectedMachine(null) : undefined} />}</div><ControlDeck ov={ov!} focusId={selectedMachine} onOpenCase={openCase} onOpenCases={() => go('kasus')} onSelect={setSelectedMachine} onOpenBoard={() => document.getElementById('board-title')?.scrollIntoView({ behavior: 'smooth', block: 'start' })} /><ControlSide ov={ov!} demo={!!demoSession} selected={selectedMachine} onSelect={setSelectedMachine} onOpenUnit={openUnit} onOpenCase={openCase} onOpenCases={() => go('kasus')} onOpenProcurement={(id) => id ? navigate('pengadaan', id) : go('pengadaan')} flash={flash} refresh={refresh} /></div> : facility)}
       {ov && tab === 'kasus' && <Cases role={role} onHome={() => go('tugas')} onOpenProcurement={openProcurement} labels={ov.fault_labels} overview={ov} updated={overview.updated} onOpenUnit={(id) => navigate('ringkasan', id, true)} flash={flash} selected={caseId} onSelect={openCase} onClear={() => navigate('kasus')} onChanged={refresh} authenticated={!!user && !demoSession} />}
       {ov && tab === 'wo' && <WorkOrders role={role} flash={flash} onChanged={refresh} onOpenCase={openCase} />}
       {ov && tab === 'inventaris' && <Inventory role={role} />}

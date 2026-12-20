@@ -1,7 +1,7 @@
 import { render, screen } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { api } from '../src/api';
-import QuestionStrip from '../src/components/QuestionStrip';
+import ControlDeck from '../src/components/ControlDeck';
 import UnitInspector from '../src/components/UnitInspector';
 import { StateBadge, freshnessOf } from '../src/components/ui';
 import { queryClient } from '../src/queryClient';
@@ -16,11 +16,16 @@ const kase = (extra: Partial<Case>): Case => ({ id: 'C-0001', pump_id: 'Pump-03'
 beforeEach(() => { queryClient.clear(); });
 afterEach(() => vi.restoreAllMocks());
 
-describe('Strip empat pertanyaan', () => {
+const noReadings = () => vi.spyOn(api, 'readings').mockResolvedValue({ pump: overview({ state: 'normal' }).pumps[0], sensors: [], nominal: {}, readings: [], status: null, components: {} });
+const deck = (ov: Overview) => <ControlDeck ov={ov} focusId={null} onOpenCase={() => {}} onOpenCases={() => {}} onSelect={() => {}} onOpenBoard={() => {}} />;
+
+describe('Kartu ruang kendali', () => {
   it('menyebut keyakinan model, bukan persentase kerusakan', async () => {
     vi.spyOn(api, 'cases').mockResolvedValue([kase({})]);
-    render(<QuestionStrip ov={overview({ state: 'kritis', label: 'pump', confidence: 0.82 })} onOpenCase={() => {}} onSelect={() => {}} />);
-    expect(screen.getByText('1 mesin kritis')).toBeTruthy();
+    noReadings();
+    render(deck(overview({ state: 'kritis', label: 'pump', confidence: 0.82 })));
+    expect(screen.getByText('perlu tindakan')).toBeTruthy();
+    expect(screen.getByText('Dugaan kuat')).toBeTruthy();
     expect(screen.getByText(/bukan persentase kerusakan/)).toBeTruthy();
     expect(await screen.findByText('Supervisor')).toBeTruthy();
     expect(screen.getByRole('button', { name: 'Buka C-0001' })).toBeTruthy();
@@ -28,9 +33,11 @@ describe('Strip empat pertanyaan', () => {
 
   it('data kedaluwarsa tidak dinilai sebagai dugaan', async () => {
     vi.spyOn(api, 'cases').mockResolvedValue([]);
-    render(<QuestionStrip ov={overview({ state: 'kritis', label: 'pump', confidence: 0.9, stale: true, stale_reason: 'terakhir 3 hari lalu' })} onOpenCase={() => {}} onSelect={() => {}} />);
+    noReadings();
+    render(deck(overview({ state: 'kritis', label: 'pump', confidence: 0.9, stale: true, stale_reason: 'terakhir 3 hari lalu' })));
     expect(screen.getByText('Belum bisa dinilai')).toBeTruthy();
     expect(screen.queryByText('Dugaan kuat')).toBeNull();
+    expect(screen.queryByText(/Keyakinan model \d/)).toBeNull();
   });
 });
 

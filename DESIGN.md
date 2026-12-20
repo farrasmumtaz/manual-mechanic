@@ -3,38 +3,35 @@
 <!-- impeccable:design-schema 1 -->
 
 ## Thesis
-An operations console for a maintenance office. A light grey canvas holds white rounded panels; three ink-black blocks carry what a supervisor reads first: the sidebar, the four-question status band, and the Unit Inspector. Ink is the primary action. Terracotta appears only for critical states and the single next-step CTA. Slate-violet marks model output. Stale, invalid and missing data are slate with a dashed edge, so they never read as normal.
+Drawn after the user's industrial dashboard reference (Vektora-style predictive maintenance). A soft grey canvas, translucent light cards with white tiles inside, the 3D machine as the hero with large readings floating beside it, a floating icon menu, and Poppins throughout. Orange marks critical states, the one next-step action and the first sensor series. Blue marks model output and the second series. Stale, invalid and missing data are slate with a dashed edge, so they never read as normal.
 
 Mode: **Operate**. Precision and scanability come before expression.
 
 ## Tokens (`frontend/src/industrial.css`)
 | Role | Light | Dark |
 |---|---|---|
-| `--bg` canvas | `#EEEFF1` | `#0B0909` |
-| `--surface` panels | `#FFFFFF` | `#161212` |
-| `--ink-block` (sidebar, status band, inspector) | `#120E0D` | `#1D1817` |
-| `--border` / `--border-strong` | `#E1E2E5` / `#BAC0C8` | `#2A2423` / `#433D3B` |
-| `--text` | `#090606` | `#F3F1EF` |
-| `--muted` | `#5B4745` warm neutral | `#C7BBB8` |
-| `--primary` (buttons) | `#090606` ink | `#F3F1EF` |
-| `--accent` (critical, next-step CTA) | `#CE4E25` fill; `--accent-fill #B9441F` behind white text; `--accent-ink #B03F1A` for text | `#E0663D` |
-| `--insight` (model output) | `#7475AA`; `--insight-ink #5A5B91` for text | `#9A9BCF` |
-| ok / warn / bad / stale | green / amber (awaiting human approval) / terracotta / slate dashed | |
+| `--bg` canvas | `#DCDEE1` | `#111214` |
+| `--card` (translucent card) / `--card-line` | `rgba(243,244,246,.86)` / white 85% | `rgba(30,31,34,.88)` |
+| `--surface` (tiles inside cards) | `#FFFFFF` | `#26272B` |
+| `--glass` (unit card over the scene) | `rgba(246,247,248,.80)` + blur | `rgba(30,31,34,.82)` |
+| `--text` / `--muted` / `--faint` | `#141414` / `#62676D` / `#7E838A` | `#F2F2F3` / `#A9AEB4` / `#8A8F95` |
+| `--primary` (buttons, active menu) | `#141414` | `#F2F2F3` |
+| `--accent` (critical, next step, series A, logo) | `#F47A1F`; `--accent-fill #C9580F` behind white text; `--accent-ink #B34D0B` for text | `#FF8A33` |
+| `--insight` (model output, series B) | `#3F7FE8`; `--insight-ink #2B63C4` for text | `#6E9CF0` |
+| ok / warn / bad / stale | green / amber (awaiting a human decision) / red / slate dashed | |
 
-The ink blocks re-scope the tokens (`.rail, .question-strip, .inspector`), so badges, plates, meters and buttons inside them need no per-component overrides.
+`#F47A1F` is 2.7:1 on white, so it is used only for dots, markers, the logo and fills behind no text; buttons use `--accent-fill`.
 
-`#CE4E25` and `#7475AA` are below 4.5:1 on white, so they are used for fills, lines and charts; the darker `-fill` / `-ink` variants carry text.
-
-Radii: controls 10px, panels 18px, pills 999px. Type: **Plus Jakarta Sans Variable** (UI) and **IBM Plex Mono** with `tabular-nums` (IDs, readings, IDR, hashes), both from `@fontsource`.
+Radii: controls and pills 999px, tiles 14–16px, cards 24px. Type: **Poppins** 300/400/500/600/700 from `@fontsource/poppins`, with tabular figures; big readings use weight 300. IBM Plex Mono only for code and hashes.
 
 ## Layout
-- `.shell`: ink sidebar 248px with a white pill for the active item; 901–1279px an icon rail of 76px; ≤900px an off-canvas drawer, plus a bottom nav for technicians.
-- `.topbar` 72px, no border: the page title at 1.45rem, a pill search (Ctrl/⌘+K), guide, settings, theme and notifications as round buttons.
-- **Ruang kendali** (`.control-room`) is a 12-column bento grid:
-  - row 1: the status band (`QuestionStrip`) across the full width — Ada apa? · Seberapa yakin? · Apa berikutnya? · Siapa bertindak?
-  - row 2: the 3D map panel (8 columns), with the map's own actions, guide and part list stacked under the scene; the sticky Unit Inspector (4 columns) beside it. With nothing selected the inspector lists the units that need attention.
-  - row 3: under the map, the machine list as a table (mesin · keadaan · dugaan · keyakinan model), then "Masalah yang berjalan" and "Pembelian yang berjalan" side by side with their steppers.
-  - Below 1280px everything stacks; the status band becomes 2×2, then one column.
+- `.shell`: a 92px column holding a floating pill of 44px round icon buttons (label in `title` and a visually hidden span; active = ink circle). ≤900px an off-canvas drawer with labels, plus a bottom nav for technicians.
+- `.topbar` 84px, transparent: orange logo tile, page title at 1.75rem, pill search (Ctrl/⌘+K), guide, and round settings, theme and notification buttons.
+- **Ruang kendali** (`.control-room`): two columns, then a full-width board.
+  - Left, `.cr-hero`: the FacilityMap markup is flattened (`display: contents`) into a grid so the scene can carry overlays: two large readings (`HeroReadouts`) at its top corners, the round map controls at the right edge, and the unit card (`UnitInspector`) at the bottom left — the selected unit, or the most urgent one when nothing is selected. The map's own actions, guide and part list sit in a card under the scene.
+  - Right, `ControlDeck`: **Ringkasan mesin** (kritis / waspada / data bermasalah tiles, share of normal units, a dot chart of the focus unit's last readings), **Alur masalah** (the most urgent case on a five-stage flow with an orange marker, who acts next, "Buka C-…"), **Pemantauan** (open cases with chips), **Dugaan model** (the unit ID large, the guess, a dot meter filled to the confidence, and the "bukan persentase kerusakan" sentence).
+  - Below: the machine table and the running cases and purchases (`ControlSide`).
+  - Below 1280px the columns stack; below 900px the unit card leaves the scene and follows it.
 ## Primitives (`components/ui.tsx`)
 - `Badge` tones: `ok`, `warn`, `bad`, `info`, `acc` (insight), `run` (in progress, ink outline), `stale` (slate, dashed, hatched).
 - `StateBadge`: stale, sensor fault, ML error and no data all use the `stale` tone, never green.
