@@ -31,7 +31,7 @@ export default function QuestionStrip({ ov, onOpenCase, onSelect }: { ov: Overvi
   return (
     <section className="question-strip" aria-label="Ringkasan keadaan pabrik">
       <div className={`question-tile ${whatTone}`}>
-        <span className="eyebrow">Ada apa?</span>
+        <h2>Ada apa?</h2>
         <strong>{critical ? `${critical} mesin kritis` : watch ? `${watch} mesin perlu diwaspadai` : unreliable ? `${unreliable} mesin datanya tidak bisa dipercaya` : 'Semua mesin normal'}</strong>
         <p>{top && top.status.state !== 'normal'
           ? <><span className="plate">{top.id}</span> {topStale ? (top.status.stale_reason ?? 'data sensor tidak baru') : topFault ?? 'perlu dicek'}</>
@@ -40,7 +40,7 @@ export default function QuestionStrip({ ov, onOpenCase, onSelect }: { ov: Overvi
       </div>
 
       <div className={`question-tile ${sureTone}`}>
-        <span className="eyebrow">Seberapa yakin?</span>
+        <h2>Seberapa yakin?</h2>
         <strong>{!top || top.status.state === 'normal' ? 'Tidak ada dugaan' : topStale ? 'Belum bisa dinilai' : guess(top.status.confidence)}</strong>
         <p>{topStale
           ? 'Data lama atau tidak valid tidak dipakai sebagai dasar keputusan.'
@@ -50,14 +50,14 @@ export default function QuestionStrip({ ov, onOpenCase, onSelect }: { ov: Overvi
       </div>
 
       <div className={`question-tile${waiting ? ' is-warn' : ''}`}>
-        <span className="eyebrow">Apa berikutnya?</span>
+        <h2>Apa berikutnya?</h2>
         <strong>{cases.isLoading ? 'Memuat…' : step ?? 'Tidak ada tindakan'}</strong>
         <p>{nextCase ? <><span className="plate">{nextCase.id}</span> {problemTitle(nextCase, ov.fault_labels)}</> : cases.error ? 'Daftar masalah belum dapat dimuat.' : 'Tidak ada masalah yang berjalan.'}</p>
         {nextCase && <button type="button" className="btn sm cta" onClick={() => onOpenCase(nextCase.id)}>Buka {nextCase.id}</button>}
       </div>
 
       <div className="question-tile">
-        <span className="eyebrow">Siapa bertindak?</span>
+        <h2>Siapa bertindak?</h2>
         <strong>{who ?? '—'}</strong>
         <p>{waiting ? `${waiting} masalah menunggu persetujuan manusia.` : open.length ? `${open.length} masalah berjalan.` : 'Belum ada yang perlu ditugaskan.'}</p>
       </div>

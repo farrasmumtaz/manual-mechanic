@@ -94,7 +94,7 @@ export default function Chat({ username, useLlm, onOpenCase, onChanged }: { user
               {m.actionSummaryError && <p className="notice warn" role="status">{m.actionSummaryError}</p>}
               {m.case?.plan?.citation && (
                 <div className="citations" aria-label="Sumber jawaban">
-                  <span className="eyebrow">Sumber</span>
+                  <span className="citations-label">Sumber</span>
                   <button type="button" className="citation-chip" title={m.case.plan.citation} onClick={() => onOpenCase(m.case!.id)}>
                     <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5v14z" /></svg>
                     <span>{m.case.plan.citation}</span>

@@ -52,47 +52,59 @@ export default function UnitInspector({ ov, id, onOpenUnit, onOpenCase, onClose 
   const source = s.state === 'sensor' ? 'rule' : s.confidence != null ? 'model' : null;
 
   return (
-    <section className="side-section inspector" aria-labelledby="inspector-title">
-      <div className="side-head">
+    <section className="inspector" aria-labelledby="inspector-title">
+      <header className="inspector-head">
         <div>
-          <span className="eyebrow">Inspektur unit</span>
           <h2 id="inspector-title"><span className="plate">{pump.id}</span> {pump.name}</h2>
           <span className="sub">{pump.location} · {pump.model}</span>
         </div>
         <button type="button" className="icon-btn" aria-label="Tutup inspektur unit" onClick={onClose}>
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" /></svg>
         </button>
+      </header>
+      <dl className="inspector-facts">
+        <div><dt>Keadaan</dt><dd><StateBadge state={s.state} stale={s.stale} /></dd></div>
+        <div><dt>Data</dt><dd><FreshnessTag freshness={freshness} at={readings.data?.latest_ts} /></dd></div>
+        <div><dt>Dugaan gangguan</dt><dd>{reliable ? fault ?? 'Tidak ada' : 'Tidak dinilai'}</dd></div>
+        <div><dt>Sumber</dt><dd>{source ? <SourceTag source={source} /> : '—'}</dd></div>
+      </dl>
+      {!reliable && <p className="inspector-note" role="status">{s.stale_reason ?? 'Data sensor tidak baru atau tidak valid.'} Status ini tidak ditampilkan sebagai normal.</p>}
+      {reliable && s.confidence != null && s.state !== 'normal' && <ConfidenceMeter value={s.confidence} />}
+
+      <div className="inspector-block">
+        <h3>Sensor teratas</h3>
+        {readings.isLoading && <p className="sub">Memuat bacaan…</p>}
+        {readings.error && <p className="sub" role="alert">Bacaan belum dapat dimuat. <button type="button" className="link-button" onClick={() => void readings.refetch()}>Coba lagi</button></p>}
+        {readings.data && <Sensors data={readings.data} />}
+        <small className="sub">Garis putus-putus: nilai nominal.</small>
       </div>
-      <div className="inspector-body">
-        <dl className="inspector-facts">
-          <div><dt>Keadaan</dt><dd><StateBadge state={s.state} stale={s.stale} /></dd></div>
-          <div><dt>Data</dt><dd><FreshnessTag freshness={freshness} at={readings.data?.latest_ts} /></dd></div>
-          <div><dt>Dugaan gangguan</dt><dd>{reliable ? fault ?? 'Tidak ada' : 'Tidak dinilai'}</dd></div>
-          <div><dt>Sumber</dt><dd>{source ? <SourceTag source={source} /> : '—'}</dd></div>
-        </dl>
-        {!reliable && <p className="notice warn inspector-note">{s.stale_reason ?? 'Data sensor tidak baru atau tidak valid.'} Status ini tidak ditampilkan sebagai normal.</p>}
-        {reliable && s.confidence != null && s.state !== 'normal' && <ConfidenceMeter value={s.confidence} />}
 
-        <div className="inspector-block">
-          <span className="eyebrow">Sensor, {SHOWN_SENSORS} teratas</span>
-          {readings.isLoading && <p className="sub">Memuat bacaan…</p>}
-          {readings.error && <p className="sub" role="alert">Bacaan belum dapat dimuat. <button type="button" className="link-button" onClick={() => void readings.refetch()}>Coba lagi</button></p>}
-          {readings.data && <Sensors data={readings.data} />}
-          <small className="sub">Garis tipis: nilai nominal.</small>
-        </div>
-
-        <div className="inspector-block">
-          <span className="eyebrow">Suku cadang</span>
-          <p className="sub">Stok yang cocok dengan komponen tampil saat komponen dipilih di tampilan terurai, atau di halaman detail.</p>
-        </div>
-
-        <div className="inspector-cta">
-          {pump.open_case
-            ? <button type="button" className="btn cta" onClick={() => onOpenCase(pump.open_case!)}>Lanjutkan masalah {pump.open_case}</button>
-            : <button type="button" className={`btn ${s.state === 'normal' ? '' : 'cta'}`} onClick={() => onOpenUnit(pump.id)}>{s.state === 'normal' ? 'Lihat detail mesin' : 'Periksa mesin ini'}</button>}
-          {pump.open_case && <button type="button" className="btn" onClick={() => onOpenUnit(pump.id)}>Detail mesin</button>}
-        </div>
+      <div className="inspector-block">
+        <h3>Suku cadang</h3>
+        <p className="sub">Stok yang cocok tampil saat Anda memilih bagian mesin di peta terurai.</p>
       </div>
+
+      <div className="inspector-cta">
+        {pump.open_case
+          ? <button type="button" className="btn cta" onClick={() => onOpenCase(pump.open_case!)}>Lanjutkan masalah {pump.open_case}</button>
+          : <button type="button" className={`btn ${s.state === 'normal' ? 'ghost' : 'cta'}`} onClick={() => onOpenUnit(pump.id)}>Buka halaman mesin</button>}
+        {pump.open_case && <button type="button" className="btn ghost" onClick={() => onOpenUnit(pump.id)}>Halaman mesin</button>}
+      </div>
+    </section>
+  );
+}
+
+const URGENT = new Set(['kritis', 'waspada', 'sensor', 'ml_error', 'tidak ada data']);
+/** Shown before any unit is picked: the units that need someone, as shortcuts. */
+export function InspectorEmpty({ ov, onSelect }: { ov: Overview; onSelect: (id: string) => void }) {
+  const urgent = ov.pumps.filter((p) => URGENT.has(p.status.state) || p.status.stale);
+  return (
+    <section className="inspector is-empty" aria-labelledby="inspector-empty-title">
+      <header className="inspector-head"><div><h2 id="inspector-empty-title">Pilih mesin</h2><span className="sub">Klik mesin di peta atau di daftar untuk melihat datanya di sini.</span></div></header>
+      {urgent.length > 0 && <div className="inspector-block">
+        <h3>Perlu dilihat</h3>
+        <ul className="inspector-shortcuts">{urgent.map((p) => <li key={p.id}><button type="button" onClick={() => onSelect(p.id)}><span className="plate">{p.id}</span><span>{p.name}</span><StateBadge state={p.status.state} stale={p.status.stale} /></button></li>)}</ul>
+      </div>}
     </section>
   );
 }

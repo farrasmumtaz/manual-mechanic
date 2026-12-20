@@ -58,7 +58,7 @@ export const FreshnessTag = ({ freshness, at }: { freshness: Freshness; at?: num
 /** Model confidence, never a damage percentage. */
 export const ConfidenceMeter = ({ value, label = 'Keyakinan model' }: { value: number | null | undefined; label?: string }) => (
   <div className="conf-meter">
-    <span className="eyebrow">{label}</span>
+    <span className="conf-meter-label">{label}</span>
     <div className="conf-meter-row">
       <span className="conf-meter-bar" aria-hidden="true"><i style={{ width: `${Math.max(0, Math.min(1, value ?? 0)) * 100}%` }} /></span>
       <b>{pct(value)}</b>
