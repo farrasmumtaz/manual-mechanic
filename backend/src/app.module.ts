@@ -13,6 +13,7 @@ import { SecurityModule } from './security/security.module';
 import { AgentService } from './agent/agent.service';
 import { CaseStore } from './agent/case.store';
 import { LlmService } from './agent/llm.service';
+import { MultiAgentOrchestrator } from './agent/multi-agent/multi-agent.orchestrator';
 import { ModelGatewayService } from './llm/model-gateway.service';
 import { ApiController } from './api/api.controller';
 import { DbModule } from './db/db.module';
@@ -54,6 +55,7 @@ import { ProcurementController } from './procurement/procurement.controller';
     CaseStore,
     ModelGatewayService,
     LlmService,
+    MultiAgentOrchestrator,
     StatusStore,
     AgentService,
     MonitorService,

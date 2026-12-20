@@ -1,0 +1,705 @@
+import { Injectable, Optional } from '@nestjs/common';
+import { FAULT_LABEL, FAULT_PART, FAULT_QUERY, now } from '../../domain';
+import { ModelGatewayService } from '../../llm/model-gateway.service';
+import { ToolsService } from '../../tools/tools.service';
+import {
+  createInitialPlan,
+  revisePlanOnObservation,
+  type AdaptivePlan,
+} from '../adaptive-planner';
+import { CaseStore } from '../case.store';
+import { analyzeEvidence, type EvidenceSummary } from '../evidence.analyzer';
+import { ScopedToolExecutor } from './tool-policy';
+import type {
+  AgentId,
+  AgentTask,
+  AgentTaskResult,
+  CollaborationTraceEntry,
+  MultiAgentInput,
+  MultiAgentRunResult,
+  TokenUsageSummary,
+} from './types';
+
+function makeTaskId(caseId: string, seq: number, agent: AgentId): string {
+  return `${caseId}-T${String(seq).padStart(2, '0')}-${agent}`;
+}
+
+@Injectable()
+export class MultiAgentOrchestrator {
+  constructor(
+    private readonly tools: ToolsService,
+    @Optional() private readonly gateway?: ModelGatewayService,
+    @Optional() private readonly cases?: CaseStore,
+  ) {}
+
+  async run(input: MultiAgentInput): Promise<MultiAgentRunResult> {
+    const runStart = Date.now();
+    const mode = input.investigation_mode ?? 'sensor_based';
+    const maxRevisions = input.max_revisions ?? 5;
+    let plan: AdaptivePlan = createInitialPlan(input.goal, mode, maxRevisions);
+
+    const tasks: AgentTaskResult[] = [];
+    const trace: CollaborationTraceEntry[] = [];
+    const selectedAgents: AgentId[] = ['orchestrator'];
+    const violations: string[] = [];
+    let taskSeq = 0;
+    let totalLlmCalls = 0;
+    let totalTokens = 0;
+
+    const recordTask = (task: AgentTask, res: AgentTaskResult, planRevision: number) => {
+      tasks.push(res);
+      trace.push({
+        task_id: task.task_id,
+        agent_id: res.assigned_agent,
+        objective: task.objective,
+        status: res.status,
+        tools_invoked: res.tools_invoked,
+        evidence_refs: res.evidence_refs,
+        summary: res.summary,
+        blocking_reasons: res.blocking_reasons,
+        plan_revision: planRevision,
+        provider: res.provider,
+        model: res.model,
+        latency_ms: res.latency_ms,
+        tokens: res.tokens,
+        timestamp: res.completed_at,
+      });
+    };
+
+    const nextTask = (assigned: AgentId, objective: string, evidenceRefs: string[] = []): AgentTask => {
+      taskSeq += 1;
+      if (!selectedAgents.includes(assigned)) selectedAgents.push(assigned);
+      return {
+        case_id: input.case_id,
+        task_id: makeTaskId(input.case_id, taskSeq, assigned),
+        requesting_agent: 'orchestrator',
+        assigned_agent: assigned,
+        objective,
+        evidence_refs: evidenceRefs,
+        created_at: now(),
+      };
+    };
+
+    // Optional strategic hint via provider-agnostic Model Gateway (never authoritative for permissions/actions).
+    let orchProvider: string | null = null;
+    let orchModel: string | null = null;
+    let orchTokens: TokenUsageSummary | null = null;
+    if (input.use_llm_planner && this.gateway?.enabled) {
+      totalLlmCalls += 1;
+      try {
+        const resp = await this.gateway.generate({
+          systemInstruction:
+            'You are the ManualMechanic Orchestrator planning assistant. Suggest a brief strategic focus only. Never approve actions, bypass verification, or invoke write tools.',
+          messages: [
+            {
+              role: 'user',
+              text: `Case ${input.case_id} (${mode}): ${input.goal.slice(0, 300)}`,
+            },
+          ],
+          temperature: 0,
+        });
+        orchProvider = resp.provider;
+        orchModel = resp.model;
+        if (resp.usage) {
+          orchTokens = {
+            prompt_tokens: resp.usage.inputTokens ?? undefined,
+            completion_tokens: resp.usage.outputTokens ?? undefined,
+            total_tokens: resp.usage.totalTokens ?? undefined,
+          };
+          totalTokens += resp.usage.totalTokens ?? 0;
+        }
+      } catch {
+        // Deterministic fallback keeps orchestration safe when LLM provider is unavailable.
+        plan = revisePlanOnObservation(plan, {
+          error: 'LLM planner unavailable; continuing deterministically.',
+          at: Date.now(),
+        });
+      }
+    }
+
+    // Explicit unauthorized tool test/guard verification hook (enforced server-side).
+    if (input.requested_tool_override) {
+      const ov = input.requested_tool_override;
+      const ovExec = new ScopedToolExecutor(this.tools, {
+        caseId: input.case_id,
+        pumpId: input.pump_id,
+        agentId: ov.agent,
+      });
+      const ovRes = await ovExec.execute(ov.tool, ov.args ?? {});
+      violations.push(...ovExec.violations);
+      if (!ovRes.ok) {
+        const t = nextTask(ov.agent, `Attempt restricted tool ${ov.tool}`);
+        recordTask(
+          t,
+          {
+            case_id: input.case_id,
+            task_id: t.task_id,
+            requesting_agent: 'orchestrator',
+            assigned_agent: ov.agent,
+            status: 'blocked',
+            summary: `Server-side policy blocked tool '${ov.tool}' for ${ov.agent}.`,
+            structured_result: { code: ovRes.code, error: ovRes.error },
+            evidence_refs: [],
+            blocking_reasons: [ovRes.code ?? 'UNAUTHORIZED_TOOL'],
+            tools_invoked: ovExec.invoked,
+            provider: orchProvider,
+            model: orchModel,
+            latency_ms: 0,
+            tokens: orchTokens,
+            started_at: now(),
+            completed_at: now(),
+          },
+          plan.revisions.length,
+        );
+      }
+    }
+
+    // 1. Diagnosis Agent
+    const diagTask = nextTask('diagnosis', 'Validate evidence source and assess fault condition');
+    const diagRes = await this.runDiagnosisAgent(diagTask, input);
+    violations.push(...(diagRes.structured_result.violations ?? []));
+    plan = revisePlanOnObservation(plan, {
+      tool: mode === 'observation_based' ? undefined : 'check_sensor_validity',
+      sensorValid: diagRes.structured_result.sensor_valid,
+      confidence: diagRes.structured_result.ml_confidence ?? undefined,
+      at: Date.now(),
+    });
+    recordTask(diagTask, diagRes, plan.revisions.length);
+
+    // Early adaptive termination on invalid or normal sensor readings.
+    if (diagRes.status === 'blocked' && diagRes.structured_result.sensor_valid === false) {
+      const summary = `Investigasi dihentikan pada tahap diagnosis: ${diagRes.summary}`;
+      return this.finalize(input, mode, 'sensor_invalid', summary, selectedAgents, plan, null, [], null, tasks, trace, violations, totalLlmCalls, totalTokens, runStart, false);
+    }
+    if (mode === 'sensor_based' && diagRes.structured_result.ml_label === 'normal' && !diagRes.structured_result.is_anomaly) {
+      plan = { ...plan, status: 'completed' };
+      const summary = 'Sensor valid dan tidak terdeteksi anomali. Tidak diperlukan pemeliharaan atau pengadaan.';
+      return this.finalize(input, mode, 'normal', summary, selectedAgents, plan, diagRes.structured_result.evidence_summary ?? null, [], null, tasks, trace, violations, totalLlmCalls, totalTokens, runStart, false);
+    }
+
+    // 2. Maintenance Agent
+    const faultLabel = diagRes.structured_result.ml_label ?? 'unknown';
+    const maintTask = nextTask(
+      'maintenance',
+      `Retrieve manuals, verified history, and component identity for ${faultLabel}`,
+      diagRes.evidence_refs,
+    );
+    const maintRes = await this.runMaintenanceAgent(maintTask, input, faultLabel);
+    violations.push(...(maintRes.structured_result.violations ?? []));
+    plan = revisePlanOnObservation(plan, { tool: 'search_manual', at: Date.now() });
+    recordTask(maintTask, maintRes, plan.revisions.length);
+
+    const citations: string[] = maintRes.structured_result.citations ?? [];
+    const component = maintRes.structured_result.component ?? null;
+    const manualHits = maintRes.structured_result.manual_hits ?? [];
+    const historyCases = maintRes.structured_result.history_cases ?? [];
+
+    // 3. Build deterministic EvidenceSummary before procurement evaluation.
+    const evidenceSummary: EvidenceSummary = analyzeEvidence({
+      pumpId: input.pump_id,
+      investigationMode: mode,
+      sensorAvailability: mode === 'observation_based' ? 'unknown' : diagRes.structured_result.sensor_valid ? 'available' : 'invalid',
+      mlExecutionStatus: mode === 'observation_based' ? 'skipped_observation_mode' : diagRes.structured_result.ml ? 'executed' : 'not_run',
+      sensorValid: mode === 'observation_based' ? false : Boolean(diagRes.structured_result.sensor_valid),
+      ml: diagRes.structured_result.ml ?? null,
+      component,
+      manualHits,
+      historyCases,
+      hasTechnicalVerification: Boolean(input.has_technical_verification),
+      technicianText: [input.complaint, input.technician_observation].filter(Boolean).join(' '),
+      clarified: Boolean(input.clarified),
+    });
+
+    if (evidenceSummary.has_significant_conflict) {
+      plan = revisePlanOnObservation(plan, { conflictDetected: true, at: Date.now() });
+    }
+
+    // 4. Procurement Agent (adaptive: skipped if observation-only with no candidate part & no fault).
+    let procRes: AgentTaskResult | null = null;
+    const candidatePart =
+      input.candidate_part_name ??
+      (faultLabel !== 'unknown' && faultLabel !== 'normal' ? FAULT_PART[faultLabel] ?? null : null);
+
+    if (candidatePart || input.component_id || component?.id) {
+      const procTask = nextTask(
+        'procurement',
+        `Evaluate stock, compatibility, supplier options, and readiness for ${candidatePart ?? 'component part'}`,
+        [...diagRes.evidence_refs, ...maintRes.evidence_refs],
+      );
+      procRes = await this.runProcurementAgent(procTask, input, candidatePart, component?.id ?? input.component_id ?? null);
+      violations.push(...(procRes.structured_result.violations ?? []));
+      recordTask(procTask, procRes, plan.revisions.length);
+
+      // Adaptive plan revision when procurement reports stockout, incompatibility, or supplier change.
+      if (procRes.structured_result.triggers_maintenance_revision) {
+        plan = revisePlanOnObservation(plan, {
+          error: `Procurement trigger: ${procRes.blocking_reasons.join('; ') || 'revision_needed'}`,
+          at: Date.now(),
+        });
+        const revTask = nextTask(
+          'maintenance',
+          'Revise maintenance proposal with interim safe action due to procurement constraint',
+          procRes.evidence_refs,
+        );
+        const revRes: AgentTaskResult = {
+          case_id: input.case_id,
+          task_id: revTask.task_id,
+          requesting_agent: 'orchestrator',
+          assigned_agent: 'maintenance',
+          status: 'completed',
+          summary: 'Rencana pemeliharaan direvisi: tambahkan tindakan pengamanan sementara sambil menunggu kesiapan suku cadang.',
+          structured_result: {
+            interim_action_added: true,
+            trigger: procRes.blocking_reasons,
+          },
+          evidence_refs: procRes.evidence_refs,
+          blocking_reasons: [],
+          tools_invoked: [],
+          provider: null,
+          model: null,
+          latency_ms: 0,
+          tokens: null,
+          started_at: now(),
+          completed_at: now(),
+        };
+        recordTask(revTask, revRes, plan.revisions.length);
+      }
+    }
+
+    // 5. Verification Agent (always runs when proceeding beyond early termination).
+    const verTask = nextTask(
+      'verification',
+      'Verify evidence consistency, readiness, approval freshness, and isolation boundaries',
+      [
+        ...diagRes.evidence_refs,
+        ...maintRes.evidence_refs,
+        ...(procRes?.evidence_refs ?? []),
+      ],
+    );
+    const verRes = await this.runVerificationAgent(
+      verTask,
+      input,
+      evidenceSummary,
+      procRes?.structured_result.readiness ?? null,
+    );
+    violations.push(...(verRes.structured_result.violations ?? []));
+    recordTask(verTask, verRes, plan.revisions.length);
+
+    let finalStatus: MultiAgentRunResult['status'] = 'ready_for_human_approval';
+    let requiresApproval = true;
+    if (verRes.status === 'needs_clarification') {
+      finalStatus = 'needs_clarification';
+      plan = { ...plan, status: 'waiting_clarification' };
+      requiresApproval = false;
+    } else if (verRes.status === 'blocked') {
+      finalStatus = 'blocked';
+      plan = { ...plan, status: 'waiting_approval' };
+    } else {
+      plan = { ...plan, status: 'waiting_approval' };
+    }
+
+    const summary = `Multi-agent (${selectedAgents.join(' -> ')}) selesai dengan status '${finalStatus}'. ${verRes.summary}`;
+    return this.finalize(
+      input,
+      mode,
+      finalStatus,
+      summary,
+      selectedAgents,
+      plan,
+      evidenceSummary,
+      citations,
+      procRes?.structured_result.readiness ?? null,
+      tasks,
+      trace,
+      violations,
+      totalLlmCalls,
+      totalTokens,
+      runStart,
+      requiresApproval,
+    );
+  }
+
+  private async runDiagnosisAgent(task: AgentTask, input: MultiAgentInput): Promise<AgentTaskResult> {
+    const t0 = Date.now();
+    const startedAt = now();
+    const mode = input.investigation_mode ?? 'sensor_based';
+    const exec = new ScopedToolExecutor(this.tools, {
+      caseId: input.case_id,
+      pumpId: input.pump_id,
+      agentId: 'diagnosis',
+    });
+
+    if (mode === 'observation_based') {
+      return {
+        case_id: input.case_id,
+        task_id: task.task_id,
+        requesting_agent: task.requesting_agent,
+        assigned_agent: 'diagnosis',
+        status: 'completed',
+        summary: 'Mode observasi: sensor, ML, dan SHAP dilewati (tidak ada nilai/confidence buatan).',
+        structured_result: {
+          investigation_mode: 'observation_based',
+          sensor_valid: null,
+          ml: null,
+          ml_label: 'unknown',
+          ml_confidence: null,
+          is_anomaly: null,
+          xai_status: 'not_applicable_observation_mode',
+          violations: exec.violations,
+        },
+        evidence_refs: ['EV-TECH'],
+        blocking_reasons: [],
+        tools_invoked: exec.invoked,
+        provider: null,
+        model: null,
+        latency_ms: Date.now() - t0,
+        tokens: null,
+        started_at: startedAt,
+        completed_at: now(),
+      };
+    }
+
+    const validity = await exec.execute('check_sensor_validity', { pump_id: input.pump_id });
+    const sensorValid = Boolean(validity.ok && validity.data?.valid !== false);
+    if (!sensorValid) {
+      return {
+        case_id: input.case_id,
+        task_id: task.task_id,
+        requesting_agent: task.requesting_agent,
+        assigned_agent: 'diagnosis',
+        status: 'blocked',
+        summary: `Sensor tidak valid (${(validity.data?.suspect_sensors ?? []).join(', ') || validity.error || 'unknown'}).`,
+        structured_result: {
+          sensor_valid: false,
+          suspect_sensors: validity.data?.suspect_sensors ?? [],
+          ml: null,
+          violations: exec.violations,
+        },
+        evidence_refs: ['EV-SENSOR'],
+        blocking_reasons: ['SENSOR_INVALID'],
+        tools_invoked: exec.invoked,
+        provider: null,
+        model: null,
+        latency_ms: Date.now() - t0,
+        tokens: null,
+        started_at: startedAt,
+        completed_at: now(),
+      };
+    }
+
+    const anom = await exec.execute('detect_anomaly', { pump_id: input.pump_id });
+    const cls = await exec.execute('classify_fault', { pump_id: input.pump_id });
+    const probs: Record<string, number> = cls.data?.probs ?? {};
+    const top = Object.entries(probs).sort((a, b) => b[1] - a[1])[0];
+    const mlLabel = cls.data?.fault ?? top?.[0] ?? 'unknown';
+    const mlConfidence = typeof cls.data?.confidence === 'number' ? cls.data.confidence : (top?.[1] ?? 0);
+    const isAnomaly = Boolean(anom.data?.is_anomaly);
+
+    // Use XAI only when pre-bound to this exact case/sensor snapshot (never recompute with newer readings, never causal).
+    const xaiMatchesSnapshot =
+      Boolean(input.bound_xai?.explanations) &&
+      (input.expected_sensor_ts == null || input.bound_xai?.sensor_ts === input.expected_sensor_ts);
+    const xaiStatus = xaiMatchesSnapshot ? 'available_bound_non_causal' : 'unavailable';
+
+    return {
+      case_id: input.case_id,
+      task_id: task.task_id,
+      requesting_agent: task.requesting_agent,
+      assigned_agent: 'diagnosis',
+      status: 'completed',
+      summary: `Prediksi ML: ${FAULT_LABEL[mlLabel] ?? mlLabel} (confidence model ${(mlConfidence * 100).toFixed(0)}%, anomali=${isAnomaly ? 'ya' : 'tidak'}, XAI=${xaiStatus}).`,
+      structured_result: {
+        sensor_valid: true,
+        is_anomaly: isAnomaly,
+        ml_label: mlLabel,
+        ml_confidence: mlConfidence,
+        ml: { label: mlLabel, confidence: mlConfidence, is_anomaly: isAnomaly, probs },
+        xai_status: xaiStatus,
+        xai_non_causal_notice: 'Atribusi fitur SHAP bukan bukti kausalitas fisik.',
+        violations: exec.violations,
+      },
+      evidence_refs: ['EV-SENSOR', 'EV-ML', ...(xaiMatchesSnapshot ? ['EV-XAI'] : [])],
+      blocking_reasons: [],
+      tools_invoked: exec.invoked,
+      provider: null,
+      model: null,
+      latency_ms: Date.now() - t0,
+      tokens: null,
+      started_at: startedAt,
+      completed_at: now(),
+    };
+  }
+
+  private async runMaintenanceAgent(task: AgentTask, input: MultiAgentInput, faultLabel: string): Promise<AgentTaskResult> {
+    const t0 = Date.now();
+    const startedAt = now();
+    const exec = new ScopedToolExecutor(this.tools, {
+      caseId: input.case_id,
+      pumpId: input.pump_id,
+      agentId: 'maintenance',
+    });
+
+    const query = FAULT_QUERY[faultLabel] ?? input.complaint ?? input.goal;
+    const manualRes = await exec.execute('search_manual', {
+      query,
+      k: 3,
+      pump_id: input.pump_id,
+      ...(input.component_id ? { component_id: input.component_id } : {}),
+    });
+    const histRes = await exec.execute('search_history', {
+      pump_id: input.pump_id,
+      ...(faultLabel !== 'unknown' ? { fault: faultLabel } : {}),
+      query,
+    });
+    const compRes = await exec.execute('list_asset_components', { pump_id: input.pump_id });
+
+    const manualHits: any[] = manualRes.data?.results ?? [];
+    const historyCases: any[] = histRes.data?.cases ?? [];
+    const components: any[] = compRes.data?.components ?? [];
+    const component = input.component_id
+      ? components.find((c) => c.id === input.component_id) ?? null
+      : components[0] ?? null;
+
+    const citations = Array.from(
+      new Set(manualHits.map((h) => h?.citation).filter((c): c is string => typeof c === 'string' && c.length > 0)),
+    );
+    const blocking: string[] = [];
+    if (!component || component.identity_status !== 'verified') {
+      blocking.push('COMPONENT_IDENTITY_UNVERIFIED');
+    }
+    if (citations.length === 0) {
+      blocking.push('NO_APPLICABLE_MANUAL');
+    }
+
+    return {
+      case_id: input.case_id,
+      task_id: task.task_id,
+      requesting_agent: task.requesting_agent,
+      assigned_agent: 'maintenance',
+      status: blocking.length ? 'blocked' : 'completed',
+      summary: `${citations.length} sitasi manual, ${historyCases.length} riwayat terverifikasi${blocking.length ? ` (catatan: ${blocking.join(', ')})` : ''}.`,
+      structured_result: {
+        citations,
+        manual_hits: manualHits,
+        history_cases: historyCases,
+        component,
+        technical_verification_requested: blocking.includes('COMPONENT_IDENTITY_UNVERIFIED') || !input.has_technical_verification,
+        violations: exec.violations,
+      },
+      evidence_refs: [
+        ...(citations.length ? ['EV-MANUAL'] : []),
+        ...(historyCases.length ? ['EV-HISTORY'] : []),
+        ...(component ? ['EV-COMPONENT'] : []),
+      ],
+      blocking_reasons: blocking,
+      tools_invoked: exec.invoked,
+      provider: null,
+      model: null,
+      latency_ms: Date.now() - t0,
+      tokens: null,
+      started_at: startedAt,
+      completed_at: now(),
+    };
+  }
+
+  private async runProcurementAgent(
+    task: AgentTask,
+    input: MultiAgentInput,
+    partName: string | null,
+    componentId: string | null,
+  ): Promise<AgentTaskResult> {
+    const t0 = Date.now();
+    const startedAt = now();
+    const exec = new ScopedToolExecutor(this.tools, {
+      caseId: input.case_id,
+      pumpId: input.pump_id,
+      agentId: 'procurement',
+    });
+
+    const inv = partName
+      ? await exec.execute('check_inventory', {
+          part_name: partName,
+          required_qty: input.required_qty ?? 1,
+          ...(componentId ? { component_id: componentId } : {}),
+          case_id: input.case_id,
+        })
+      : { ok: false, data: null };
+
+    const partId = inv.data?.part_id ?? null;
+    if (partId) {
+      await exec.execute('search_supplier_catalog', {
+        spare_part_id: partId,
+        required_qty: input.required_qty ?? 1,
+        ...(componentId ? { component_id: componentId } : {}),
+      });
+    }
+
+    const readiness = await exec.execute('check_procurement_readiness', {
+      case_id: input.case_id,
+      ...(partId ? { part_id: partId } : {}),
+      required_qty: input.required_qty ?? 1,
+    });
+
+    const blocking: string[] = [];
+    let triggersRevision = false;
+    if (inv.data?.found && inv.data?.compatible === false) {
+      blocking.push('PART_INCOMPATIBLE');
+      triggersRevision = true;
+    }
+    if (inv.data?.found && inv.data?.available === false) {
+      blocking.push('STOCK_INSUFFICIENT');
+      triggersRevision = true;
+    }
+    if (readiness.data?.status === 'blocked') {
+      const rBlockers: string[] = readiness.data.blockers ?? [];
+      blocking.push(...rBlockers);
+      if (rBlockers.some((b) => /supplier|stok|stock|lead|tidak cocok|incompat/i.test(b))) {
+        triggersRevision = true;
+      }
+    }
+
+    return {
+      case_id: input.case_id,
+      task_id: task.task_id,
+      requesting_agent: task.requesting_agent,
+      assigned_agent: 'procurement',
+      status: blocking.length ? 'blocked' : 'completed',
+      summary: `Status kesiapan pengadaan: ${readiness.data?.status ?? (blocking.length ? 'blocked' : 'unknown')}.`,
+      structured_result: {
+        inventory: inv.data ?? null,
+        readiness: readiness.data ?? null,
+        triggers_maintenance_revision: triggersRevision,
+        violations: exec.violations,
+      },
+      evidence_refs: ['EV-INVENTORY', 'EV-READINESS'],
+      blocking_reasons: Array.from(new Set(blocking)),
+      tools_invoked: exec.invoked,
+      provider: null,
+      model: null,
+      latency_ms: Date.now() - t0,
+      tokens: null,
+      started_at: startedAt,
+      completed_at: now(),
+    };
+  }
+
+  private async runVerificationAgent(
+    task: AgentTask,
+    input: MultiAgentInput,
+    evidenceSummary: EvidenceSummary,
+    readiness: Record<string, any> | null,
+  ): Promise<AgentTaskResult> {
+    const t0 = Date.now();
+    const startedAt = now();
+    const exec = new ScopedToolExecutor(this.tools, {
+      caseId: input.case_id,
+      pumpId: input.pump_id,
+      agentId: 'verification',
+    });
+
+    const blocking: string[] = [];
+    const staleApproval =
+      Boolean(input.approved_by) &&
+      input.approved_evidence_assessed_at != null &&
+      input.approved_evidence_assessed_at !== evidenceSummary.assessed_at;
+
+    if (staleApproval) blocking.push('STALE_APPROVAL');
+    if (evidenceSummary.has_significant_conflict) blocking.push('EVIDENCE_CONFLICT');
+    if (readiness?.status === 'blocked') blocking.push('PROCUREMENT_NOT_READY');
+
+    const status =
+      evidenceSummary.has_significant_conflict || evidenceSummary.needs_clarification
+        ? 'needs_clarification'
+        : blocking.length > 0
+          ? 'blocked'
+          : 'completed';
+
+    return {
+      case_id: input.case_id,
+      task_id: task.task_id,
+      requesting_agent: task.requesting_agent,
+      assigned_agent: 'verification',
+      status,
+      summary:
+        status === 'completed'
+          ? 'Validasi deterministik lulus; menunggu otorisasi manusia sebelum tindakan tulis.'
+          : status === 'needs_clarification'
+            ? 'Diperlukan klarifikasi atau inspeksi tambahan karena konflik/kekurangan bukti.'
+            : `Tindakan tertahan oleh validasi deterministik: ${blocking.join(', ')}.`,
+      structured_result: {
+        stale_approval: staleApproval,
+        has_conflict: evidenceSummary.has_significant_conflict,
+        needs_clarification: evidenceSummary.needs_clarification,
+        deterministic_authoritative: true,
+        violations: exec.violations,
+      },
+      evidence_refs: ['EV-ASSESSMENT', ...(readiness ? ['EV-READINESS'] : [])],
+      blocking_reasons: blocking,
+      tools_invoked: exec.invoked,
+      provider: null,
+      model: null,
+      latency_ms: Date.now() - t0,
+      tokens: null,
+      started_at: startedAt,
+      completed_at: now(),
+    };
+  }
+
+  private async finalize(
+    input: MultiAgentInput,
+    mode: 'sensor_based' | 'observation_based',
+    status: MultiAgentRunResult['status'],
+    summary: string,
+    selectedAgents: AgentId[],
+    plan: AdaptivePlan,
+    evidenceSummary: EvidenceSummary | null,
+    citations: string[],
+    readiness: Record<string, any> | null,
+    tasks: AgentTaskResult[],
+    trace: CollaborationTraceEntry[],
+    violations: string[],
+    totalLlmCalls: number,
+    totalTokens: number,
+    runStart: number,
+    requiresApproval: boolean,
+  ): Promise<MultiAgentRunResult> {
+    if (this.cases && typeof this.cases.get === 'function') {
+      try {
+        const existing = await this.cases.get(input.case_id);
+        if (existing) {
+          const nextState = {
+            ...(existing.state ?? {}),
+            adaptive_plan: plan,
+            multi_agent_trace: trace,
+          };
+          const t = this.cases.trace(input.case_id, existing.trace ?? []);
+          await this.cases.save(input.case_id, t, existing.status, nextState, {});
+        }
+      } catch {
+        // Non-fatal: collaboration trace remains in return payload even if store is mocked/read-only.
+      }
+    }
+
+    return {
+      case_id: input.case_id,
+      pump_id: input.pump_id,
+      investigation_mode: mode,
+      status,
+      summary,
+      selected_agents: selectedAgents,
+      plan,
+      evidence_summary: evidenceSummary,
+      citations,
+      procurement_readiness: readiness,
+      tasks,
+      collaboration_trace: trace,
+      guardrail_violations: violations,
+      total_llm_calls: totalLlmCalls,
+      total_tokens: totalTokens,
+      total_latency_ms: Date.now() - runStart,
+      requires_human_approval: requiresApproval,
+      authority_notice:
+        'Validasi deterministik dan otorisasi manusia selalu menjadi otoritas akhir; keluaran LLM/multi-agent tidak dapat melewati guardrail.',
+    };
+  }
+}

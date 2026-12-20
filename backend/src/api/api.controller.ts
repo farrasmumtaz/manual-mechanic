@@ -251,6 +251,24 @@ export class ApiController {
     return { related, orders: orders.map((order) => ({ ...order, technician: order.technician?.name ?? null })), recent_closed: recentClosed.map((order) => ({ ...order, technician: order.technician?.name ?? null })), preview, procurement_readiness, lifecycle_timeline, next_action, outcomes };
   }
 
+  @Get('cases/:id/collaboration')
+  async caseCollaboration(@Param('id') id: string) {
+    const c = await this.cases.get(id);
+    if (!c) throw bad('kasus tidak ditemukan', 404);
+    const trace = Array.isArray(c.state?.multi_agent_trace) ? c.state.multi_agent_trace : [];
+    const adaptivePlan = c.state?.adaptive_plan ?? null;
+    return {
+      case_id: id,
+      pump_id: c.pump_id,
+      investigation_mode: c.state?.investigation_mode ?? 'sensor_based',
+      adaptive_plan: adaptivePlan,
+      collaboration_trace: trace,
+      availability: trace.length > 0 ? 'available' : 'unavailable',
+      authority_notice:
+        'Validasi deterministik dan otorisasi manusia selalu menjadi otoritas akhir; keluaran multi-agent tidak dapat melewati guardrail.',
+    };
+  }
+
   @Get('cases/:id/explanation')
   async caseExplanation(@Param('id') id: string) {
     const c = await this.cases.get(id);
