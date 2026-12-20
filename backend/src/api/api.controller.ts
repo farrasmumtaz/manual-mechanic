@@ -251,6 +251,51 @@ export class ApiController {
     return { related, orders: orders.map((order) => ({ ...order, technician: order.technician?.name ?? null })), recent_closed: recentClosed.map((order) => ({ ...order, technician: order.technician?.name ?? null })), preview, procurement_readiness, lifecycle_timeline, next_action, outcomes };
   }
 
+  @Get('cases/:id/explanation')
+  async caseExplanation(@Param('id') id: string) {
+    const c = await this.cases.get(id);
+    if (!c) throw bad('kasus tidak ditemukan', 404);
+
+    if (c.state?.investigation_mode === 'observation_based') {
+      return {
+        case_id: id,
+        pump_id: c.pump_id,
+        investigation_mode: 'observation_based',
+        confidence: null,
+        availability: 'unavailable',
+        reason: 'Kasus berbasis observasi tidak memiliki prediksi ML maupun fitur sensor; gunakan bukti observasi dan sitasi manual.',
+        explanations: null,
+      };
+    }
+
+    const recent = c.pump_id ? await this.sim.recent(c.pump_id, 1) : [];
+    const latest = recent[0];
+    if (!latest?.features) {
+      return {
+        case_id: id,
+        pump_id: c.pump_id,
+        investigation_mode: c.state?.investigation_mode ?? 'sensor_based',
+        confidence: c.state?.plan?.confidence ?? null,
+        availability: 'unavailable',
+        reason: 'Data sensor terbaru tidak tersedia untuk menghasilkan penjelasan ML.',
+        explanations: null,
+      };
+    }
+
+    const explanations = await this.ml.explain(latest.features);
+    return {
+      case_id: id,
+      pump_id: c.pump_id,
+      investigation_mode: c.state?.investigation_mode ?? 'sensor_based',
+      sensor_ts: latest.ts,
+      confidence: c.state?.plan?.confidence ?? null,
+      availability: explanations.statistical_deviation.availability === 'available' || explanations.local_shap_attribution.availability === 'available'
+        ? 'available'
+        : 'unavailable',
+      explanations,
+    };
+  }
+
   @Get('cases/:id/report')
   async caseReport(@Param('id') id: string) {
     const c = await this.cases.get(id);

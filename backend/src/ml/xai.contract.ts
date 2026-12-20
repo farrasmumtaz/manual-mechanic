@@ -58,16 +58,44 @@ export interface GlobalFeatureImportanceExplanation {
   disclaimer: string;
 }
 
+export interface LocalShapClassifierResult {
+  schema_version?: '1.0';
+  model_id?: string;
+  model_version?: string;
+  predicted_class?: number;
+  explained_class?: number;
+  explanation_method?: 'shap_tree_explainer';
+  output_units?: 'probability';
+  baseline_value?: number;
+  model_output?: number;
+  additivity_error?: number;
+  top_contributing_features?: Array<{
+    feature_name: string;
+    sensor_id: string;
+    sensor_label: string;
+    feature_type: string;
+    unit: string;
+    observed_value: number;
+    contribution: number;
+  }>;
+  remaining_contribution?: number;
+  availability: ExplanationAvailability;
+  provenance?: string;
+  reason?: string;
+}
+
 export interface LocalShapExplanation {
   schema_version: '1.0';
   method: 'local_shap_attribution';
   availability: ExplanationAvailability;
   reason?: string;
+  classifiers?: Record<string, LocalShapClassifierResult>;
   contributions: Array<{
     feature_name: string;
     value: number;
     contribution: number;
   }>;
+  disclaimer?: string;
 }
 
 export interface MlExplanationBundle {

@@ -20,7 +20,13 @@ from pydantic import BaseModel
 from sklearn.exceptions import InconsistentVersionWarning
 
 from data import COMPONENTS, severity
-from explain import compute_reference_stats, global_feature_importance, statistical_deviation
+from explain import (
+    build_shap_explainers,
+    compute_reference_stats,
+    global_feature_importance,
+    local_shap_attribution,
+    statistical_deviation,
+)
 
 HERE = Path(__file__).resolve().parent
 ART = Path(os.getenv("ML_ARTIFACTS", HERE / "artifacts"))
@@ -29,6 +35,9 @@ API_KEY = os.getenv("ML_API_KEY", "").strip()
 app = FastAPI(title="ManualMechanic ML", version="1.0")
 _m = None
 _ref_stats: dict[str, dict[str, float]] | None = None
+_global_imp: dict[str, object] | None = None
+_explainers: dict[str, object] | None = None
+_cached_model_id: int | None = None
 
 
 def model():
@@ -79,21 +88,26 @@ def meta():
     return {"source": m["source"], "trained_at": m["trained_at"], "features": m["features"], "metrics": mt}
 
 
-def ref_stats(feature_names: list[str]) -> dict[str, dict[str, float]]:
-    global _ref_stats
-    if _ref_stats is None:
-        _ref_stats = compute_reference_stats(ART / "profiles.json", feature_names)
-    return _ref_stats
+def _ensure_explain_cache(m):
+    global _ref_stats, _global_imp, _explainers, _cached_model_id
+    mid = id(m)
+    if _cached_model_id != mid:
+        _ref_stats = compute_reference_stats(ART / "profiles.json", m["features"])
+        _global_imp = global_feature_importance(m["rfs"], m["features"])
+        _explainers = build_shap_explainers(m["rfs"])
+        _cached_model_id = mid
+    return _ref_stats, _global_imp, _explainers
 
 
 @app.get("/explain/global", dependencies=[Depends(auth)])
 def explain_global():
     m = model()
+    _, gimp, _ = _ensure_explain_cache(m)
     return {
         "source": m["source"],
         "trained_at": m["trained_at"],
         "feature_count": len(m["features"]),
-        **global_feature_importance(m["rfs"], m["features"]),
+        **gimp,
     }
 
 
@@ -101,19 +115,23 @@ def explain_global():
 def explain(req: Req):
     pred = predict(req)
     m = model()
+    ref_st, gimp, explainers = _ensure_explain_cache(m)
+    x_df = pd.DataFrame([[req.features[f] for f in m["features"]]], columns=m["features"])
     return {
         **pred,
         "explanations": {
             "schema_version": "1.0",
-            "statistical_deviation": statistical_deviation(req.features, m["features"], ref_stats(m["features"])),
-            "global_feature_importance": global_feature_importance(m["rfs"], m["features"]),
-            "local_shap_attribution": {
-                "schema_version": "1.0",
-                "method": "local_shap_attribution",
-                "availability": "unavailable",
-                "reason": "SHAP belum diinstal; menunggu persetujuan dependency (lihat docs/ai-architecture/PHASE_N_EXPLAINABLE_AI.md).",
-                "contributions": [],
-            },
+            "statistical_deviation": statistical_deviation(req.features, m["features"], ref_st),
+            "global_feature_importance": gimp,
+            "local_shap_attribution": local_shap_attribution(
+                explainers,
+                m["rfs"],
+                x_df,
+                m["features"],
+                pred["components"],
+                m["source"],
+                str(m.get("trained_at", "1.0")),
+            ),
             "isolation_forest_note": {
                 "method": "anomaly_score_context",
                 "availability": "available",

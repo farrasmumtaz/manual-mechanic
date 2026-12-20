@@ -1,4 +1,4 @@
-"""Tests and micro-benchmark for Phase N zero-dependency Explainable AI."""
+"""Tests and micro-benchmark for Phase N.1 Explainable AI (including local SHAP TreeExplainer)."""
 from __future__ import annotations
 
 import math
@@ -29,7 +29,6 @@ def test_statistical_deviation_handles_edge_cases():
     ref = {
         "PS1_mean": {"mean": 150.0, "std": 5.0, "count": 20.0},
         "PS1_std": {"mean": 1.0, "std": 0.0, "count": 20.0},
-        # TS1_mean intentionally missing reference
     }
     res = statistical_deviation(
         {"PS1_mean": 165.0, "PS1_std": 2.0, "TS1_mean": 40.0},
@@ -37,6 +36,7 @@ def test_statistical_deviation_handles_edge_cases():
         ref,
     )
     assert res["availability"] == "available"
+    assert res["reference_population"] == "uci_healthy_simulator_profiles"
     assert res["items"][0]["feature_name"] == "PS1_mean"
     assert math.isclose(res["items"][0]["z_score"], 3.0, abs_tol=1e-3)
     assert res["unavailable_count"] == 2
@@ -54,13 +54,13 @@ def test_global_feature_importance_covers_all_four_classifiers():
     res = global_feature_importance(m["rfs"], m["features"], top_k=5)
     assert res["availability"] == "available"
     assert set(res["classifiers"].keys()) == {"cooler", "valve", "pump", "accumulator"}
-    for comp, info in res["classifiers"].items():
+    for info in res["classifiers"].values():
         assert info["availability"] == "available"
         assert len(info["top_features"]) == 5
         assert all(f["feature_name"] in m["features"] for f in info["top_features"])
 
 
-def test_predict_and_explain_parity_and_shap_unavailable():
+def test_predict_and_explain_parity_and_local_shap_additivity():
     feats = _sample_features()
     p = client.post("/predict", json={"features": feats})
     e = client.post("/explain", json={"features": feats})
@@ -71,8 +71,18 @@ def test_predict_and_explain_parity_and_shap_unavailable():
     assert ej["components"] == pj["components"]
     assert ej["explanations"]["statistical_deviation"]["availability"] == "available"
     assert ej["explanations"]["global_feature_importance"]["availability"] == "available"
-    assert ej["explanations"]["local_shap_attribution"]["availability"] == "unavailable"
     assert ej["explanations"]["isolation_forest_note"]["is_probability"] is False
+
+    shap_block = ej["explanations"]["local_shap_attribution"]
+    assert shap_block["availability"] == "available"
+    for comp in ("cooler", "valve", "pump", "accumulator"):
+        info = shap_block["classifiers"][comp]
+        assert info["availability"] == "available"
+        assert info["explanation_method"] == "shap_tree_explainer"
+        assert info["output_units"] == "probability"
+        assert info["additivity_error"] < 1e-3, f"{comp} additivity error too high: {info['additivity_error']}"
+        assert info["predicted_class"] == pj["components"][comp]["level"]
+        assert len(info["top_contributing_features"]) > 0
 
 
 def test_explain_global_endpoint():
@@ -83,14 +93,15 @@ def test_explain_global_endpoint():
     assert body["feature_count"] == len(ml_app.model()["features"])
 
 
-def test_benchmark_predict_vs_explain():
+def test_benchmark_predict_vs_explain_with_shap():
     feats = _sample_features()
-    # Warm-up
     client.post("/predict", json={"features": feats})
+    t_cold = time.perf_counter()
     client.post("/explain", json={"features": feats})
+    cold_explain_ms = (time.perf_counter() - t_cold) * 1000
 
     pred_ms, exp_ms = [], []
-    for _ in range(30):
+    for _ in range(25):
         t0 = time.perf_counter()
         client.post("/predict", json={"features": feats})
         pred_ms.append((time.perf_counter() - t0) * 1000)
@@ -99,12 +110,13 @@ def test_benchmark_predict_vs_explain():
         exp_ms.append((time.perf_counter() - t1) * 1000)
 
     print(
-        "PHASE_N_BENCH:",
+        "PHASE_N1_BENCH:",
         {
-            "n": 30,
+            "n": 25,
+            "cold_explain_ms": round(cold_explain_ms, 2),
             "predict_median_ms": round(statistics.median(pred_ms), 2),
             "explain_median_ms": round(statistics.median(exp_ms), 2),
             "overhead_median_ms": round(statistics.median(exp_ms) - statistics.median(pred_ms), 2),
         },
     )
-    assert len(pred_ms) == 30
+    assert len(pred_ms) == 25

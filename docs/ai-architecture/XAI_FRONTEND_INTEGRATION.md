@@ -8,8 +8,9 @@ Existing `/health`, `/meta`, and `/predict` endpoints are **unchanged**.
 
 | Endpoint | Method | Auth | Purpose |
 | --- | --- | --- | --- |
-| `/explain/global` | `GET` | `x-api-key` (when `ML_API_KEY` set) | Global Random Forest Gini impurity feature importance for all 4 classifiers |
-| `/explain` | `POST` | `x-api-key` (when `ML_API_KEY` set) | Identical `/predict` payload + additive `explanations` object |
+| `/api/cases/:id/explanation` | `GET` | Session cookie (RBAC + demo isolation) | Authorized backend endpoint returning ML explanation bundle (`unavailable` with `confidence: null` for `observation_based` cases) |
+| `/explain/global` | `GET` | `x-api-key` (internal ML only) | Global Random Forest Gini impurity feature importance for all 4 classifiers |
+| `/explain` | `POST` | `x-api-key` (internal ML only) | Identical `/predict` payload + additive `explanations` including `local_shap_attribution` (`shap==0.54.1` `TreeExplainer`) |
 
 ### Request (`POST /explain`)
 ```json
