@@ -87,13 +87,14 @@ function Technician({ entry, layout, seats, reducedMotion }: {
   const machine = entry.target ? layout.machines.find((m) => m.id === entry.target)?.position ?? null : null;
   const seat = seats[entry.seat ?? 0];
   const goal: Point = machine ? standPoint(machine) : seat.seat;
-  const goalKey = machine ? `m:${entry.target}` : `s:${entry.seat}`;
+  // The seat's coordinates are part of the key, so a moved bench moves the technicians sitting on it.
+  const goalKey = machine ? `m:${entry.target}` : `s:${entry.seat}:${seat.seat[0].toFixed(2)},${seat.seat[1].toFixed(2)}`;
 
-  const sim = useRef<{ state: TechVisualState; pos: Point; heading: number; route: Point[] | null; dist: number; key: string; clip: string | null } | null>(null);
+  const sim = useRef<{ state: TechVisualState; pos: Point; heading: number; route: Point[] | null; dist: number; key: string; clip: string | null; front: Point } | null>(null);
   if (!sim.current) {
     sim.current = machine
-      ? { state: 'work_repair', pos: goal, heading: Math.PI, route: null, dist: 0, key: goalKey, clip: null }
-      : { state: 'idle_sit', pos: seat.seat, heading: seat.heading, route: null, dist: 0, key: goalKey, clip: null };
+      ? { state: 'work_repair', pos: goal, heading: Math.PI, route: null, dist: 0, key: goalKey, clip: null, front: seat.front }
+      : { state: 'idle_sit', pos: seat.seat, heading: seat.heading, route: null, dist: 0, key: goalKey, clip: null, front: seat.front };
   }
 
   const play = (clip: string) => {
@@ -115,11 +116,16 @@ function Technician({ entry, layout, seats, reducedMotion }: {
     if (!g) return;
     if (s.key !== goalKey) {
       s.key = goalKey;
-      s.state = nextVisualState(s.state, !!machine, false);
-      const seated = s.route === null && s.clip === 'idle_sit';
-      const from: Point = seated ? seat.front : s.pos;
-      s.route = machine ? routeBetween(from, goal, layout.lanes, machine) : routeBetween(from, seat.front, layout.lanes);
-      s.dist = 0;
+      const seated = s.route === null && s.state === 'idle_sit';
+      if (seated && !machine) {
+        // Still resting, only the seat moved: sit straight down on the new seat.
+        s.pos = seat.seat; s.heading = seat.heading; s.front = seat.front;
+      } else {
+        s.state = nextVisualState(s.state, !!machine, false);
+        const from: Point = seated ? s.front : s.pos;
+        s.route = machine ? routeBetween(from, goal, layout.lanes, machine) : routeBetween(from, seat.front, layout.lanes);
+        s.dist = 0;
+      }
     }
     if (s.route && (reducedMotion || routeLength(s.route) < 1e-3)) s.dist = Infinity;
     if (s.route) {
@@ -130,7 +136,7 @@ function Technician({ entry, layout, seats, reducedMotion }: {
       if (at.done) {
         s.route = null;
         s.state = nextVisualState(s.state, !!machine, true);
-        if (s.state === 'idle_sit') { s.pos = seat.seat; s.heading = seat.heading; }
+        if (s.state === 'idle_sit') { s.pos = seat.seat; s.heading = seat.heading; s.front = seat.front; }
         if (s.state === 'work_repair') s.heading = Math.PI;
       }
     }

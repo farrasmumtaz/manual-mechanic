@@ -543,7 +543,8 @@ export default function FacilityScene({
   const slabW = columns * 3.6 + 3.2;
   const slabD = rows * 4.3 + 3.2;
   const padRects = pumps.map((_, index) => { const [x, z] = position(index); return { x: x + 0.2, z: z + 0.45, w: 3.3, d: 3.5 }; });
-  const benchSide = direction[0];
+  // Fixed against the wall that is at the back in the starting view, so it never jumps while the map turns.
+  const benchSide = 1;
   const benchX = -benchSide * (slabW / 2 - 0.55);
   const keepOut = [...padRects, { x: benchX, z: 0, w: 1.2, d: 2.6 }, { x: 0, z: 0, w: 0.8, d: slabD }, { x: 0, z: -slabD / 2 + 0.35, w: slabW, d: 0.7 }];
   const wallColor = dark ? '#343b41' : '#c4c8c2';
