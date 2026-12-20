@@ -1,11 +1,14 @@
 import { Canvas, useFrame, useLoader, useThree } from '@react-three/fiber';
-import { ContactShadows, Environment, Html, Lightformer } from '@react-three/drei';
+import { ContactShadows, Environment, Lightformer } from '@react-three/drei';
 import { Suspense, lazy, useEffect, useLayoutEffect, useMemo, useRef, useState, type Dispatch, type ReactNode, type SetStateAction } from 'react';
 import { ACESFilmicToneMapping, CanvasTexture, Group, Mesh, MeshStandardMaterial, PCFSoftShadowMap, Vector3, type Material, type Object3D } from 'three';
 import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
 import { MeshoptDecoder } from 'three/examples/jsm/libs/meshopt_decoder.module.js';
 import type { Pump } from '../types';
 import { FactoryProps, PipeRack } from './FactoryProps';
+import { ConcreteFloor, MachineBay, MachinePlinth, zoneOf } from './FacilityFloor';
+import { BayOutline, FloorGlow, StackLight } from './StatusBeacon';
+import { MachineLabel } from './MachineLabel';
 import { ZOOM_MS, easeInOutCubic, environmentOpacity, type ExplosionPhase } from '../scene/explosionStateMachine';
 import { EXPLODED_BOUNDS, type SensorGroup } from '../scene/hydraulicConfig';
 import type { ProjectedCalloutResult, SelectedSceneItem } from '../scene/DetailedHydraulicUnit';
@@ -72,28 +75,6 @@ function FadeGroup({ phase, phaseStartMs, instant, children }: { phase: Explosio
   return <group ref={ref}>{children}</group>;
 }
 
-const colors: Record<Pump['status']['state'], string> = {
-  normal: '#16845a', waspada: '#df9b22', kritis: '#d74438', sensor: '#778899',
-  ml_error: '#778899', 'tidak ada data': '#778899',
-};
-const stateLabels: Record<Pump['status']['state'], string> = {
-  normal: 'Normal', waspada: 'Waspada', kritis: 'Kritis', sensor: 'Sensor bermasalah',
-  ml_error: 'Belum bisa dinilai', 'tidak ada data': 'Tidak ada data',
-};
-
-function zoneColor(location: string | null | undefined, dark: boolean) {
-  const text = (location ?? '').toLowerCase();
-  if (dark) {
-    if (text.includes('produksi')) return '#3b5c73';
-    if (text.includes('fabrikasi')) return '#6e5c47';
-    if (text.includes('gudang')) return '#4c6656';
-    return '#4b555b';
-  }
-  if (text.includes('produksi')) return '#6594b1';
-  if (text.includes('fabrikasi')) return '#a48c6d';
-  if (text.includes('gudang')) return '#81a18d';
-  return '#a6b3b6';
-}
 
 /** CameraController: smooth 800 ms easeInOutCubic zoom transition without per-frame React state updates. */
 function Camera({
@@ -232,21 +213,26 @@ function PanControls({ enabled, focus, width, depth, setPan }: { enabled: boolea
   return null;
 }
 
-function StatusLight({ state, pulse }: { state: Pump['status']['state']; pulse: boolean }) {
-  const light = useRef<Mesh>(null);
-  const alert = state === 'kritis' || state === 'waspada';
-  useLayoutEffect(() => { light.current?.scale.setScalar(1); }, [state, pulse]);
-  useFrame(({ clock }) => {
-    if (light.current && alert && pulse) {
-      const pulse = 1 + (0.5 + Math.sin(clock.elapsedTime * (state === 'kritis' ? 4 : 2)) * 0.5) * 0.4;
-      light.current.scale.setScalar(pulse);
-    }
+const HOVER_LIFT = 0.06;
+
+/** Lifts a hovered machine slightly so it reads as picked up; snaps when motion is reduced. */
+function HoverLift({ lifted, instant, children }: { lifted: boolean; instant: boolean; children: ReactNode }) {
+  const ref = useRef<Group>(null);
+  const { invalidate } = useThree();
+  useEffect(() => { invalidate(); }, [lifted, invalidate]);
+  useFrame((_, delta) => {
+    const group = ref.current;
+    if (!group) return;
+    const target = lifted ? HOVER_LIFT : 0;
+    const next = instant ? target : group.position.y + (target - group.position.y) * Math.min(1, delta * 14);
+    group.position.y = Math.abs(next - target) < 0.0005 ? target : next;
+    if (group.position.y !== target) invalidate();
   });
-  return <mesh ref={light} position={[1.02, 1.05, 0.80]} scale={1}><sphereGeometry args={[0.13, 16, 12]} /><meshStandardMaterial color={colors[state] ?? '#778899'} emissive={colors[state] ?? '#778899'} emissiveIntensity={0.45} /></mesh>;
+  return <group ref={ref}>{children}</group>;
 }
 
-function HydraulicUnit({ dimmed }: { dimmed: boolean }) {
-  const model = useLoader(GLTFLoader, `${import.meta.env.BASE_URL}models/hydraulic-unit.glb`, (loader) => loader.setMeshoptDecoder(MeshoptDecoder));
+function HydraulicUnit({ dimmed, highlight = false }: { dimmed: boolean; highlight?: boolean }) {
+  const model = useLoader(GLTFLoader, `${import.meta.env.BASE_URL}models/hydraulic-unit-lite.glb`, (loader) => loader.setMeshoptDecoder(MeshoptDecoder));
   const { gl, invalidate } = useThree();
   const scene = useMemo(() => {
     const clone = model.scene.clone(true);
@@ -268,12 +254,14 @@ function HydraulicUnit({ dimmed }: { dimmed: boolean }) {
         if (m instanceof MeshStandardMaterial) {
           m.transparent = dimmed;
           m.opacity = dimmed ? 0.28 : 1;
+          if (m.userData.baseEmissive === undefined) m.userData.baseEmissive = m.emissive.getHex();
+          m.emissive.setHex(highlight ? 0x1d3a66 : m.userData.baseEmissive);
           m.needsUpdate = true;
         }
       }
     });
     invalidate();
-  }, [scene, dimmed, invalidate]);
+  }, [scene, dimmed, highlight, invalidate]);
 
   useLayoutEffect(() => { gl.shadowMap.needsUpdate = true; invalidate(); }, [gl, invalidate, scene]);
   return <primitive object={scene} position={[0, 0.17, 0]} />;
@@ -299,39 +287,6 @@ function Apron({ size, dark }: { size: number; dark: boolean }) {
   }, []);
   useEffect(() => () => alphaMap.dispose(), [alphaMap]);
   return <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, -0.34, 0]} receiveShadow><planeGeometry args={[size, size]} /><meshStandardMaterial color={dark ? '#171b20' : '#acaeaa'} transparent opacity={0.55} alphaMap={alphaMap} depthWrite={false} roughness={1} /></mesh>;
-}
-
-function FloorMarkings({ width, depth, dark }: { width: number; depth: number; dark: boolean }) {
-  const map = useMemo(() => {
-    const canvas = document.createElement('canvas');
-    canvas.width = canvas.height = 512;
-    const ctx = canvas.getContext('2d');
-    if (ctx) {
-      ctx.strokeStyle = dark ? 'rgba(160, 178, 190, 0.42)' : 'rgba(105, 119, 116, 0.65)'; ctx.lineWidth = 3;
-      ctx.setLineDash([12, 8]); ctx.beginPath(); ctx.moveTo(20, 460); ctx.lineTo(492, 460); ctx.stroke();
-      ctx.setLineDash([]); for (const x of [90, 422]) { ctx.beginPath(); ctx.moveTo(x - 18, 435); ctx.lineTo(x + 18, 435); ctx.moveTo(x + 7, 425); ctx.lineTo(x + 18, 435); ctx.lineTo(x + 7, 445); ctx.stroke(); }
-    }
-    return new CanvasTexture(canvas);
-  }, [dark]);
-  useEffect(() => () => map.dispose(), [map]);
-  return <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, 0.043, 0]}><planeGeometry args={[width - 0.2, depth - 0.2]} /><meshBasicMaterial map={map} transparent depthWrite={false} /></mesh>;
-}
-
-function StatusRing({ state, selected, hovered, pulse, dark }: { state: Pump['status']['state']; selected: boolean; hovered: boolean; pulse: boolean; dark: boolean }) {
-  const ring = useRef<Mesh>(null);
-  const { invalidate } = useThree();
-  const alert = state === 'waspada' || state === 'kritis';
-  useLayoutEffect(() => { if (ring.current) { ring.current.scale.setScalar(1); (ring.current.material as MeshStandardMaterial).emissiveIntensity = 0.35; invalidate(); } }, [state, pulse, dark, invalidate]);
-  useFrame(({ clock }) => {
-    if (ring.current && alert && pulse) {
-      const pulse = 0.5 + Math.sin(clock.elapsedTime * (state === 'kritis' ? 4 : 2)) * 0.5;
-      ring.current.scale.setScalar(1 + pulse * 0.07);
-      (ring.current.material as MeshStandardMaterial).emissiveIntensity = 0.25 + pulse * 0.55;
-    }
-  });
-  if (!alert && !selected && !hovered) return null;
-  const color = alert ? colors[state] : dark ? '#60a5fa' : '#1d4ed8';
-  return <mesh ref={ring} position={[0, 0.157, 0]} rotation={[-Math.PI / 2, 0, 0]}><ringGeometry args={[0.87, 0.95, 48]} /><meshStandardMaterial color={color} emissive={color} emissiveIntensity={0.35} toneMapped={false} /></mesh>;
 }
 
 function Machine({
@@ -391,7 +346,7 @@ function Machine({
   const showSurroundings = !isExploding || fadingOut;
   const instantFade = reducedMotion || skipAnimation;
 
-  const padColor = zoneColor(pump.location, dark);
+  const zone = zoneOf(pump.location);
   const useDetailed = active && explosionPhase !== 'overview';
 
   return (
@@ -419,11 +374,11 @@ function Machine({
     >
       {showSurroundings && (
         <FadeGroup phase={explosionPhase} phaseStartMs={phaseStartMs} instant={instantFade}>
-          <mesh position={[0, 0.09, 0]} receiveShadow><boxGeometry args={[2.45, 0.12, 2.05]} /><meshStandardMaterial color={padColor} transparent={dimmed} opacity={dimmed ? 0.35 : 1} /></mesh>
-          <mesh position={[0, 0.158, 0.92]}><boxGeometry args={[2.15, 0.015, 0.065]} /><meshStandardMaterial color={padColor} transparent={dimmed} opacity={dimmed ? 0.35 : 1} /></mesh>
+          <MachineBay zone={zone} dark={dark} dimmed={dimmed} />
         </FadeGroup>
       )}
       <group rotation={[0, index % 2 ? Math.PI / 2 : 0, 0]}>
+        {showSurroundings && <FadeGroup phase={explosionPhase} phaseStartMs={phaseStartMs} instant={instantFade}><MachinePlinth dark={dark} dimmed={dimmed} /><StackLight state={pump.status.state} pulse={pulse} /></FadeGroup>}
         {useDetailed ? (
           <Suspense fallback={<HydraulicUnit dimmed={false} />}>
             <DetailedHydraulicUnit
@@ -443,27 +398,22 @@ function Machine({
             />
           </Suspense>
         ) : (
-          active ? <HydraulicUnit dimmed={dimmed} /> : (
-            <FadeGroup phase={explosionPhase} phaseStartMs={phaseStartMs} instant={instantFade}><HydraulicUnit dimmed={false} /></FadeGroup>
-          )
+          <HoverLift lifted={hovered && !isExploding} instant={instantFade}>
+            {active ? <HydraulicUnit dimmed={dimmed} highlight={hovered && !isExploding} /> : (
+              <FadeGroup phase={explosionPhase} phaseStartMs={phaseStartMs} instant={instantFade}><HydraulicUnit dimmed={false} highlight={hovered && !isExploding} /></FadeGroup>
+            )}
+          </HoverLift>
         )}
       </group>
       {showSurroundings && (
         <FadeGroup phase={explosionPhase} phaseStartMs={phaseStartMs} instant={instantFade}>
-          <StatusLight state={pump.status.state} pulse={pulse} />
-          <StatusRing state={pump.status.state} selected={active} hovered={hovered} pulse={pulse} dark={dark} />
-          {active && <mesh position={[0, 0.16, 0]} rotation={[-Math.PI / 2, 0, 0]}><ringGeometry args={[1.02, 1.055, 48]} /><meshBasicMaterial color={dark ? '#60a5fa' : '#1d4ed8'} /></mesh>}
-          <mesh position={[1.02, 0.59, 0.80]}><cylinderGeometry args={[0.035, 0.035, 0.86, 8]} /><meshStandardMaterial color={dark ? '#5a6870' : '#71858c'} /></mesh>
+          <FloorGlow state={pump.status.state} pulse={pulse} dark={dark} />
+          <BayOutline selected={active} hovered={hovered} dark={dark} />
         </FadeGroup>
       )}
       {!isExploding && (
         <>
-          <Html position={[direction[0] * 1.05, 0.18, direction[1] * 1.48]} center distanceFactor={size.width > 700 ? 0.025 : undefined} zIndexRange={[5, 0]}>
-            <button type="button" className="unit-chip" style={dimmed ? { opacity: 0.4 } : undefined} data-status={pump.status.state} aria-pressed={active} aria-label={`${pump.id}, ${stateLabels[pump.status.state] ?? pump.status.state}`} onClick={(event) => { event.stopPropagation(); onSelect(pump.id); }}>
-              <span className="unit-chip-symbol" aria-hidden="true">{pump.status.state === 'normal' ? '●' : pump.status.state === 'waspada' ? '▲' : pump.status.state === 'kritis' ? '✖' : '◆'}</span>
-              <span className="unit-chip-id">{pump.id}{pump.status.state !== 'normal' && <span className="unit-chip-status"> {pump.status.state === 'sensor' ? 'Sensor' : pump.status.state === 'ml_error' ? 'Belum dinilai' : pump.status.state === 'tidak ada data' ? 'Tanpa data' : stateLabels[pump.status.state]}</span>}</span>
-            </button>
-          </Html>
+          <MachineLabel position={[direction[0] * 0.95, 0.2, direction[1] * 1.85]} compact={size.width <= 700} pump={pump} hovered={hovered} active={active} dimmed={dimmed} onSelect={onSelect} />
         </>
       )}
     </group>
@@ -543,7 +493,9 @@ export default function FacilityScene({
   const slabD = rows * 4.3 + 3.2;
   const padRects = pumps.map((_, index) => { const [x, z] = position(index); return { x: x + 0.2, z: z + 0.45, w: 3.3, d: 3.5 }; });
   const keepOut = [...padRects, { x: 0, z: 0, w: 0.8, d: slabD }, { x: 0, z: -slabD / 2 + 0.35, w: slabW, d: 0.7 }];
-  const wallColor = dark ? '#323a42' : '#b3c1c2';
+  const wallColor = dark ? '#343b41' : '#c4c8c2';
+  const skirtColor = dark ? '#1f2428' : '#5d6863';
+  const capColor = dark ? '#4a535a' : '#e2e4df';
   const railColor = dark ? '#58646b' : '#889596';
   const isExploding = explosionPhase !== 'overview';
   const showEnvironment = !isExploding || explosionPhase === 'zooming' || explosionPhase === 'closing';
@@ -563,8 +515,8 @@ export default function FacilityScene({
       <Camera focus={focus} zoom={zoom} rotation={rotation} width={slabW} depth={slabD} isExploding={isExploding} reducedMotion={reducedMotion} skipAnimation={skipAnimation} />
       <PanControls enabled={zoom > 1} focus={baseFocus} width={slabW} depth={slabD} setPan={setPan} />
       <RefreshShadows layout={`${layout}-${rotation}-${dark ? 'd' : 'l'}-${isExploding ? 'e' : 'o'}`} />
-      <hemisphereLight args={dark ? ['#93a8b8', '#22282e', isExploding ? 0.7 : 0.55] : ['#e4eef2', '#9aabae', isExploding ? 0.78 : 0.65]} />
-      <directionalLight position={[8, 12, 6]} intensity={dark ? (isExploding ? 1.75 : 1.35) : (isExploding ? 2.1 : 1.7)} castShadow shadow-mapSize-width={1024} shadow-mapSize-height={1024} shadow-camera-left={-slabW} shadow-camera-right={slabW} shadow-camera-top={slabD} shadow-camera-bottom={-slabD} shadow-bias={-0.0004} shadow-normalBias={0.02} />
+      <hemisphereLight args={dark ? ['#93a8b8', '#22282e', isExploding ? 0.7 : 0.55] : ['#f1f3ef', '#a39d92', isExploding ? 0.78 : 0.62]} />
+      <directionalLight position={[8, 12, 6]} color={dark ? '#dfe8ff' : '#fff0da'} intensity={dark ? (isExploding ? 1.75 : 1.35) : (isExploding ? 2.1 : 1.7)} castShadow shadow-mapSize-width={1024} shadow-mapSize-height={1024} shadow-camera-left={-slabW} shadow-camera-right={slabW} shadow-camera-top={slabD} shadow-camera-bottom={-slabD} shadow-bias={-0.0004} shadow-normalBias={0.02} />
       {isExploding && (
         <>
           <directionalLight position={[-8, 6, 5]} intensity={dark ? 0.85 : 0.95} color={dark ? '#bae6fd' : '#e0f2fe'} />
@@ -577,12 +529,20 @@ export default function FacilityScene({
         <FadeGroup phase={explosionPhase} phaseStartMs={phaseStartMs} instant={reducedMotion || skipAnimation}>
           <Apron size={Math.hypot(slabW, slabD) * 3} dark={dark} />
           <mesh position={[0, -0.18, 0]} receiveShadow><boxGeometry args={[slabW, 0.3, slabD]} /><meshStandardMaterial color={dark ? '#232b31' : '#aabec2'} /></mesh>
-          <mesh position={[0, 0, 0]} receiveShadow><boxGeometry args={[slabW - 0.2, 0.08, slabD - 0.2]} /><meshStandardMaterial color={dark ? '#2b333a' : '#e6eeec'} /></mesh>
-          <FloorMarkings width={slabW} depth={slabD} dark={dark} />
+          <mesh position={[0, 0, 0]} receiveShadow><boxGeometry args={[slabW - 0.2, 0.08, slabD - 0.2]} /><meshStandardMaterial color={dark ? '#262c31' : '#b6bab4'} /></mesh>
+          <ConcreteFloor width={slabW} depth={slabD} dark={dark} />
           {[-0.08, 0.08].map((x) => <mesh key={x} position={[x, 0.05, 0]}><boxGeometry args={[0.06, 0.02, slabD - 0.3]} /><meshStandardMaterial color={dark ? '#8a795f' : '#b5a283'} /></mesh>)}
-          <mesh position={[0, 0.55, -direction[1] * (slabD / 2 - 0.1)]} receiveShadow><boxGeometry args={[slabW, 1.1, 0.16]} /><meshStandardMaterial color={wallColor} /></mesh>
-          <mesh position={[-direction[0] * (slabW / 2 - 0.1), 0.55, 0]} receiveShadow><boxGeometry args={[0.16, 1.1, slabD]} /><meshStandardMaterial color={wallColor} /></mesh>
-          {[-0.32, 0, 0.32].map((part) => <mesh key={part} position={[-direction[0] * (slabW / 2 - 0.2), 0.58, part * slabD]}><boxGeometry args={[0.16, 1.16, 0.12]} /><meshStandardMaterial color={dark ? '#434d55' : '#839493'} metalness={0.2} /></mesh>)}
+          {[
+            { pos: [0, -direction[1] * (slabD / 2 - 0.1)] as const, size: [slabW, 0.16] as const },
+            { pos: [-direction[0] * (slabW / 2 - 0.1), 0] as const, size: [0.16, slabD] as const },
+          ].map(({ pos, size: [w, d] }, i) => (
+            <group key={i} position={[pos[0], 0, pos[1]]}>
+              <mesh position={[0, 0.5, 0]} receiveShadow castShadow><boxGeometry args={[w, 0.92, d]} /><meshStandardMaterial color={wallColor} roughness={0.85} /></mesh>
+              <mesh position={[0, 0.16, 0]}><boxGeometry args={[w + 0.02, 0.24, d + 0.02]} /><meshStandardMaterial color={skirtColor} roughness={0.7} /></mesh>
+              <mesh position={[0, 0.975, 0]}><boxGeometry args={[w + 0.04, 0.035, d + 0.04]} /><meshStandardMaterial color={capColor} roughness={0.6} /></mesh>
+            </group>
+          ))}
+          {[-0.32, 0, 0.32].map((part) => <mesh key={part} position={[-direction[0] * (slabW / 2 - 0.22), 0.5, part * slabD]} castShadow><boxGeometry args={[0.12, 1.0, 0.12]} /><meshStandardMaterial color={dark ? '#434d55' : '#7d8784'} metalness={0.3} roughness={0.5} /></mesh>)}
           <group position={[0, 0.04, -direction[1] * (slabD / 2 - 0.4)]}><PipeRack length={slabW - 1} /></group>
           {Array.from({ length: columns }, (_, index) => <mesh key={index} position={[(index - (columns - 1) / 2) * 3.6 + 1.5, 0.055, 0]} receiveShadow><boxGeometry args={[0.12, 0.03, slabD - 1]} /><meshStandardMaterial color={railColor} metalness={0.4} /></mesh>)}
           {pumps.map((pump, index) => { const [x, z] = position(index); return <group key={pump.id} position={[x + 1.35, 0, z]}><mesh position={[0, 0.055, 0]}><boxGeometry args={[0.42, 0.03, 0.12]} /><meshStandardMaterial color={railColor} metalness={0.4} /></mesh><mesh position={[-0.18, 0.2, 0]}><boxGeometry args={[0.09, 0.3, 0.09]} /><meshStandardMaterial color={railColor} metalness={0.4} /></mesh></group>; })}
