@@ -97,7 +97,8 @@ export default async function handler(req, res) {
   }
 
   try {
-    const headers = buildForwardHeaders(req.headers, process.env.VERCEL_AUTOMATION_BYPASS_SECRET);
+    // Use non-reserved env name so Vercel's built-in VERCEL_AUTOMATION_BYPASS_SECRET never shadows the upstream secret.
+    const headers = buildForwardHeaders(req.headers, process.env.API_UPSTREAM_BYPASS_SECRET);
     const body = await readBody(req);
     const upstreamRes = await fetch(targetUrl, {
       method: (req.method || 'GET').toUpperCase(),

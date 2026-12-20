@@ -32,13 +32,16 @@ function mockRes() {
 
 describe('Preview API proxy & routing', () => {
   const origUpstream = process.env.API_UPSTREAM_URL;
-  const origBypass = process.env.VERCEL_AUTOMATION_BYPASS_SECRET;
+  const origBypass = process.env.API_UPSTREAM_BYPASS_SECRET;
+  const origReservedBypass = process.env.VERCEL_AUTOMATION_BYPASS_SECRET;
 
   afterEach(() => {
     if (origUpstream === undefined) delete process.env.API_UPSTREAM_URL;
     else process.env.API_UPSTREAM_URL = origUpstream;
-    if (origBypass === undefined) delete process.env.VERCEL_AUTOMATION_BYPASS_SECRET;
-    else process.env.VERCEL_AUTOMATION_BYPASS_SECRET = origBypass;
+    if (origBypass === undefined) delete process.env.API_UPSTREAM_BYPASS_SECRET;
+    else process.env.API_UPSTREAM_BYPASS_SECRET = origBypass;
+    if (origReservedBypass === undefined) delete process.env.VERCEL_AUTOMATION_BYPASS_SECRET;
+    else process.env.VERCEL_AUTOMATION_BYPASS_SECRET = origReservedBypass;
     vi.restoreAllMocks();
   });
 
@@ -88,7 +91,9 @@ describe('Preview API proxy & routing', () => {
 
   it('forwards method, query, body, status, Set-Cookie, and uses redirect: manual', async () => {
     process.env.API_UPSTREAM_URL = 'https://preview-api.vercel.app';
-    process.env.VERCEL_AUTOMATION_BYPASS_SECRET = 'super-secret-bypass';
+    process.env.API_UPSTREAM_BYPASS_SECRET = 'super-secret-bypass';
+    // Simulate Vercel injecting the frontend project's own reserved bypass secret.
+    process.env.VERCEL_AUTOMATION_BYPASS_SECRET = 'wrong-frontend-secret';
 
     const upstreamHeaders = new Headers({
       'content-type': 'application/json',
@@ -137,7 +142,7 @@ describe('Preview API proxy & routing', () => {
     expect(res503.statusCode).toBe(503);
 
     process.env.API_UPSTREAM_URL = 'https://secret-upstream.vercel.app';
-    process.env.VERCEL_AUTOMATION_BYPASS_SECRET = 'never-leak-this';
+    process.env.API_UPSTREAM_BYPASS_SECRET = 'never-leak-this';
     vi.spyOn(globalThis, 'fetch').mockRejectedValue(new Error('network error https://secret-upstream.vercel.app never-leak-this'));
 
     const res502 = mockRes();
