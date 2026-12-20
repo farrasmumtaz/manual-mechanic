@@ -28,6 +28,7 @@ from explain import (
     local_shap_attribution,
     statistical_deviation,
 )
+from xrl import explain_advisory
 
 HERE = Path(__file__).resolve().parent
 ART = Path(os.getenv("ML_ARTIFACTS", HERE / "artifacts"))
@@ -40,6 +41,11 @@ _global_imp: dict[str, object] | None = None
 _explainers: dict[str, object] | None = None
 _cached_model_id: int | None = None
 _cache_lock = threading.Lock()
+_xrl_policy: dict | None = None
+
+
+class XrlAdvisoryReq(BaseModel):
+    state: dict
 
 
 def model():
@@ -144,6 +150,13 @@ def explain(req: Req):
             },
         },
     }
+
+
+@app.post("/xrl/advisory", dependencies=[Depends(auth)])
+def xrl_advisory(req: XrlAdvisoryReq):
+    if os.getenv("XRL_ADVISORY_ENABLED", "").lower() != "true":
+        raise HTTPException(404, "XRL advisory endpoint disabled")
+    return explain_advisory(_xrl_policy, req.state)
 
 
 @app.post("/predict", dependencies=[Depends(auth)])
