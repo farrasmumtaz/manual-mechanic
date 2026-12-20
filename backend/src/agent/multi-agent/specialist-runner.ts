@@ -46,7 +46,7 @@ export async function runSpecialistLlmStep(
 
   const t0 = Date.now();
   try {
-    const resp = await gateway.generate({
+    const modelReq = {
       systemInstruction:
         `${opts.roleInstruction} ` +
         'Respond concisely (<= 2 sentences, plain text). ' +
@@ -54,13 +54,21 @@ export async function runSpecialistLlmStep(
         'never authorize writes/dispatch, never override deterministic validation or human approval, and never output private chain-of-thought.',
       messages: [
         {
-          role: 'user',
+          role: 'user' as const,
           text: `Agent: ${opts.agentId}\nObjective: ${opts.objective.slice(0, 200)}\nContext: ${opts.contextSummary.slice(0, 800)}`,
         },
       ],
       temperature: 0,
       maxOutputTokens: 160,
-    });
+    };
+    const resp =
+      typeof (gateway as any).generateRouted === 'function'
+        ? (await gateway.generateRouted(modelReq, {
+            task_type: 'specialist_advisory',
+            agent_role: opts.agentId,
+            complexity: 'lightweight',
+          })).response
+        : await gateway.generate(modelReq);
 
     const clean = (resp.text ?? '').replace(/\s+/g, ' ').trim().slice(0, MAX_ADVISORY_CHARS);
     const tokens: TokenUsageSummary | null = resp.usage

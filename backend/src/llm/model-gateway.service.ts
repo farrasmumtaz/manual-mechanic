@@ -13,13 +13,26 @@ import {
   ProviderCapabilities,
   ProviderProbeResult,
 } from './model-provider.interface';
+import {
+  buildRegistryFromProviders,
+  deriveTaskProfile,
+  executeRoutedGeneration,
+  type RegisteredModelEntry,
+  type RoutedModelResponse,
+  type RoutingDecisionTelemetry,
+  type RoutingTaskProfile,
+} from './model-router';
 
 export type TelemetrySink = (event: ModelTelemetryEvent) => void;
+export type RoutingTelemetrySink = (event: RoutingDecisionTelemetry) => void;
 
 export interface ModelGatewayOptions {
   providers?: ModelProvider[];
   defaultProvider?: ModelProviderName;
   telemetrySink?: TelemetrySink;
+  registry?: RegisteredModelEntry[];
+  routingEnabled?: boolean;
+  routingTelemetrySink?: RoutingTelemetrySink;
 }
 
 @Injectable()
@@ -28,6 +41,9 @@ export class ModelGatewayService {
   private readonly providers: Map<ModelProviderName, ModelProvider>;
   private defaultProvider: ModelProviderName;
   private telemetrySink?: TelemetrySink;
+  private customRegistry?: RegisteredModelEntry[];
+  private routingEnabledOverride?: boolean;
+  private routingTelemetrySink?: RoutingTelemetrySink;
 
   constructor() {
     this.providers = new Map<ModelProviderName, ModelProvider>([
@@ -46,7 +62,62 @@ export class ModelGatewayService {
     }
     if (options.defaultProvider) instance.defaultProvider = options.defaultProvider;
     if (options.telemetrySink) instance.telemetrySink = options.telemetrySink;
+    if (options.registry) instance.customRegistry = options.registry;
+    if (typeof options.routingEnabled === 'boolean') instance.routingEnabledOverride = options.routingEnabled;
+    if (options.routingTelemetrySink) instance.routingTelemetrySink = options.routingTelemetrySink;
     return instance;
+  }
+
+  isRoutingEnabled(): boolean {
+    if (typeof this.routingEnabledOverride === 'boolean') return this.routingEnabledOverride;
+    return process.env.MODEL_ROUTING_ENABLED === 'true';
+  }
+
+  getRegistry(): RegisteredModelEntry[] {
+    return this.customRegistry ?? buildRegistryFromProviders(this.providers.values());
+  }
+
+  /**
+   * Capability-, complexity-, and privacy-aware routed generation.
+   * Disabled by default (MODEL_ROUTING_ENABLED=true required); falls back directly
+   * to existing generate() behavior when disabled.
+   */
+  async generateRouted(
+    req: ModelRequest,
+    partialProfile: Partial<RoutingTaskProfile> = {},
+  ): Promise<RoutedModelResponse> {
+    const profile = deriveTaskProfile(req, partialProfile);
+    if (!this.isRoutingEnabled()) {
+      const response = await this.generate(req, partialProfile.preferred_provider_override);
+      return {
+        response,
+        routing: {
+          enabled: false,
+          task_type: profile.task_type,
+          agent_role: profile.agent_role,
+          complexity: profile.complexity,
+          data_sensitivity: profile.data_sensitivity,
+          selected_provider: response.provider,
+          selected_model: response.model,
+          reason_codes: ['ROUTING_DISABLED_DEFAULT'],
+          required_capabilities: ['text'],
+          fallback_attempts: 0,
+          status: 'ok',
+          routing_overhead_ms: 0,
+          end_to_end_latency_ms: response.latencyMs,
+          reported_input_tokens: response.usage?.inputTokens ?? 'unknown',
+          reported_output_tokens: response.usage?.outputTokens ?? 'unknown',
+          reported_total_tokens: response.usage?.totalTokens ?? 'unknown',
+          estimated_cost_usd: 'unknown',
+          error_category: null,
+        },
+      };
+    }
+
+    const result = await executeRoutedGeneration(req, profile, this.getRegistry(), this.providers);
+    if (this.routingTelemetrySink) this.routingTelemetrySink(result.routing);
+    else this.log.log(JSON.stringify({ routing: result.routing }));
+    return result;
   }
 
   get activeProviderName(): ModelProviderName {
