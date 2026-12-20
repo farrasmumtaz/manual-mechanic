@@ -104,3 +104,15 @@ git revert <phase-l-commit-sha>
 ## 10. Phase M Readiness
 
 Phase M (Adaptive Autonomous Agent) can now build directly on `ModelGatewayService` without provider lock-in, with token/latency telemetry in place for controlled evaluation.
+
+---
+
+## 11. Phase L.1 — Gateway Audit & Resource Check
+
+- **Resource / Timer Leak Audit (`backend/src/llm/*.ts`):**
+  - Zero `setInterval`, zero global event listeners, zero unbounded in-memory response caches.
+  - `AbortSignal.timeout()` is used for per-request timeouts; `GeminiProvider` retry uses a single bounded `await setTimeout(1500)` only when `attempt < retries`.
+  - `ModelGatewayService` emits metadata-only JSON logs and does not retain telemetry history in memory.
+- **Draft PR Status:** `gh` CLI is not installed on this Windows host; Draft PR link from `phase-l-model-gateway` → `farras`:
+  `https://github.com/farrasmumtaz/manual-mechanic/compare/farras...phase-l-model-gateway?expand=1`
+- **Live Provider Validation:** **NOT RUN** (no paid API calls or local Ollama installation executed). Mocked adapter validation remains `PASS`.
