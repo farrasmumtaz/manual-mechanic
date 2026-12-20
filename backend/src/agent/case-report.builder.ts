@@ -1,6 +1,7 @@
 import { FAULT_LABEL, now } from '../domain';
 import type { MaintenanceOutcome } from './case-lifecycle.builder';
 import type { EvidenceSummary, InvestigationMode, MlExecutionStatus, PreliminaryHypothesis, SensorAvailability } from './evidence.analyzer';
+import type { MlExplanationBundle } from '../ml/xai.contract';
 
 export const CASE_REPORT_SCHEMA_VERSION = '1.0' as const;
 
@@ -107,6 +108,14 @@ export interface CaseReport {
     diagnosis_status: string;
     calibration_notice: string;
   };
+  ml_explanation?: {
+    availability: 'available' | 'unavailable';
+    sensor_ts: number | null;
+    statistical_top_features: Array<{ feature_name: string; sensor_label: string; z_score: number | null }>;
+    local_shap_availability: 'available' | 'unavailable';
+    local_shap_provenance: string | null;
+    disclaimer: string;
+  } | null;
   preliminary_hypotheses: PreliminaryHypothesis[];
   evidence: {
     legacy_without_evidence_summary: boolean;
@@ -201,6 +210,35 @@ export function buildCaseReport(input: CaseReportInput): CaseReport {
   const outcomes = input.outcomes ?? [];
   const readiness = input.procurementReadiness ?? null;
 
+  // Additive XAI summary: only read pre-bound explanation persisted on the case state;
+  // never fetch latest sensor readings to explain a historical prediction.
+  const rawExp = state.ml_explanation as
+    | { sensor_ts?: number | null; explanations?: MlExplanationBundle | null }
+    | null
+    | undefined;
+  const expBundle = investigationMode !== 'observation_based' && rawExp?.explanations ? rawExp.explanations : null;
+  const mlExplanationSummary = expBundle
+    ? {
+        availability:
+          expBundle.statistical_deviation.availability === 'available' ||
+          expBundle.local_shap_attribution.availability === 'available'
+            ? ('available' as const)
+            : ('unavailable' as const),
+        sensor_ts: typeof rawExp?.sensor_ts === 'number' ? rawExp.sensor_ts : null,
+        statistical_top_features: (expBundle.statistical_deviation.items ?? []).slice(0, 5).map((item) => ({
+          feature_name: item.feature_name,
+          sensor_label: item.sensor_label,
+          z_score: item.z_score,
+        })),
+        local_shap_availability: expBundle.local_shap_attribution.availability,
+        local_shap_provenance:
+          Object.values(expBundle.local_shap_attribution.classifiers ?? {}).find((c) => c?.provenance)?.provenance ??
+          null,
+        disclaimer:
+          'Penjelasan model (XAI) bersifat informatif dan tidak mengubah confidence ML, verifikasi teknis, kesiapan pengadaan, maupun persetujuan manusia.',
+      }
+    : null;
+
   const limitations: string[] = [
     'Confidence model ML tidak merepresentasikan kepastian diagnosis pada peralatan industri nyata.',
     'Laporan ini merupakan dokumentasi pendukung keputusan, bukan pengganti pemeriksaan teknis atau dokumentasi resmi produsen.',
@@ -249,6 +287,19 @@ export function buildCaseReport(input: CaseReportInput): CaseReport {
         ]),
     '',
     'Confidence model tidak merepresentasikan kepastian diagnosis pada peralatan industri nyata.',
+    ...(mlExplanationSummary
+      ? [
+          '',
+          'Penjelasan Model ML (XAI — terkait prediksi tersimpan):',
+          `- Ketersediaan: ${mlExplanationSummary.availability} (SHAP lokal: ${mlExplanationSummary.local_shap_availability}${mlExplanationSummary.local_shap_provenance ? `, provenance: ${mlExplanationSummary.local_shap_provenance}` : ''}).`,
+          ...(mlExplanationSummary.statistical_top_features.length
+            ? mlExplanationSummary.statistical_top_features.map(
+                (f) => `- ${f.feature_name} (${f.sensor_label}): z-score ${f.z_score ?? 'n/a'}`,
+              )
+            : ['- Tidak ada item deviasi statistik yang tersedia.']),
+          `- ${mlExplanationSummary.disclaimer}`,
+        ]
+      : []),
     '',
     '### 3. Penilaian Bukti',
     '',
@@ -344,6 +395,7 @@ export function buildCaseReport(input: CaseReportInput): CaseReport {
       diagnosis_status: diagnosisStatus,
       calibration_notice: 'Confidence model tidak merepresentasikan kepastian diagnosis pada peralatan industri nyata.',
     },
+    ...(mlExplanationSummary ? { ml_explanation: mlExplanationSummary } : {}),
     preliminary_hypotheses: preliminaryHypotheses,
     evidence: {
       legacy_without_evidence_summary: !ev,

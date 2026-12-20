@@ -120,3 +120,85 @@ def test_benchmark_predict_vs_explain_with_shap():
         },
     )
     assert len(pred_ms) == 25
+
+
+def test_concurrent_explain_and_predict_requests():
+    from concurrent.futures import ThreadPoolExecutor
+
+    feats = _sample_features()
+    baseline = client.post("/predict", json={"features": feats}).json()
+
+    def _call(idx: int):
+        endpoint = "/explain" if idx % 2 == 0 else "/predict"
+        r = client.post(endpoint, json={"features": feats})
+        return endpoint, r.status_code, r.json()
+
+    with ThreadPoolExecutor(max_workers=8) as pool:
+        results = list(pool.map(_call, range(16)))
+
+    assert len(results) == 16
+    for endpoint, status, body in results:
+        assert status == 200
+        assert body["anomaly"] == baseline["anomaly"]
+        assert body["components"] == baseline["components"]
+        if endpoint == "/explain":
+            assert body["explanations"]["statistical_deviation"]["availability"] == "available"
+            assert body["explanations"]["global_feature_importance"]["availability"] == "available"
+
+
+def test_explain_cache_invalidates_on_model_reload():
+    orig_m = ml_app.model()
+    orig_id = id(orig_m)
+    ml_app._ensure_explain_cache(orig_m)
+    assert ml_app._cached_model_id == orig_id
+
+    # Shallow copy gives a new dict instance with a distinct id() while preserving artifacts.
+    reloaded = dict(orig_m)
+    assert id(reloaded) != orig_id
+    try:
+        ml_app._m = reloaded
+        ref_st, gimp, explainers = ml_app._ensure_explain_cache(reloaded)
+        assert ml_app._cached_model_id == id(reloaded)
+        assert ref_st is not None and gimp is not None and explainers is not None
+        assert set(explainers.keys()) == {"cooler", "valve", "pump", "accumulator"}
+    finally:
+        ml_app._m = orig_m
+        ml_app._cached_model_id = None
+        ml_app._ensure_explain_cache(orig_m)
+
+
+def test_shap_init_failure_degrades_gracefully_without_breaking_predict(monkeypatch):
+    import shap
+
+    def _boom(*args, **kwargs):
+        raise RuntimeError("simulated shap init failure")
+
+    feats = _sample_features()
+    baseline = client.post("/predict", json={"features": feats}).json()
+    orig_cached_id = ml_app._cached_model_id
+    orig_explainers = ml_app._explainers
+    orig_ref = ml_app._ref_stats
+    orig_imp = ml_app._global_imp
+
+    monkeypatch.setattr(shap, "TreeExplainer", _boom)
+    ml_app._cached_model_id = None
+    try:
+        p = client.post("/predict", json={"features": feats})
+        e = client.post("/explain", json={"features": feats})
+        assert p.status_code == 200
+        assert p.json()["anomaly"] == baseline["anomaly"]
+        assert p.json()["components"] == baseline["components"]
+        assert e.status_code == 200
+        ej = e.json()
+        assert ej["anomaly"] == baseline["anomaly"]
+        assert ej["components"] == baseline["components"]
+        assert ej["explanations"]["statistical_deviation"]["availability"] == "available"
+        assert ej["explanations"]["global_feature_importance"]["availability"] == "available"
+        assert ej["explanations"]["local_shap_attribution"]["availability"] == "unavailable"
+        for info in ej["explanations"]["local_shap_attribution"]["classifiers"].values():
+            assert info["availability"] == "unavailable"
+    finally:
+        ml_app._cached_model_id = orig_cached_id
+        ml_app._explainers = orig_explainers
+        ml_app._ref_stats = orig_ref
+        ml_app._global_imp = orig_imp

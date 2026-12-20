@@ -9,6 +9,7 @@ from __future__ import annotations
 
 import json
 import os
+import threading
 import warnings
 from pathlib import Path
 
@@ -38,6 +39,7 @@ _ref_stats: dict[str, dict[str, float]] | None = None
 _global_imp: dict[str, object] | None = None
 _explainers: dict[str, object] | None = None
 _cached_model_id: int | None = None
+_cache_lock = threading.Lock()
 
 
 def model():
@@ -92,10 +94,12 @@ def _ensure_explain_cache(m):
     global _ref_stats, _global_imp, _explainers, _cached_model_id
     mid = id(m)
     if _cached_model_id != mid:
-        _ref_stats = compute_reference_stats(ART / "profiles.json", m["features"])
-        _global_imp = global_feature_importance(m["rfs"], m["features"])
-        _explainers = build_shap_explainers(m["rfs"])
-        _cached_model_id = mid
+        with _cache_lock:
+            if _cached_model_id != mid:
+                _ref_stats = compute_reference_stats(ART / "profiles.json", m["features"])
+                _global_imp = global_feature_importance(m["rfs"], m["features"])
+                _explainers = build_shap_explainers(m["rfs"])
+                _cached_model_id = mid
     return _ref_stats, _global_imp, _explainers
 
 
