@@ -1,6 +1,7 @@
 import type { AdaptivePlan } from '../adaptive-planner';
 import type { EvidenceSummary, InvestigationMode } from '../evidence.analyzer';
 import type { MlExplanationBundle } from '../../ml/xai.contract';
+import type { CommunicationSummary } from './message-bus';
 
 export type AgentId =
   | 'orchestrator'
@@ -92,6 +93,8 @@ export interface PersistedXaiBinding {
 
 export interface MultiAgentInput {
   case_id: string;
+  /** Preserves investigation identity across clarification and resumption. */
+  investigation_id?: string;
   pump_id: string;
   component_id?: string | null;
   goal: string;
@@ -120,7 +123,9 @@ export interface MultiAgentInput {
 
 export interface MultiAgentRunResult {
   case_id: string;
+  investigation_id: string;
   pump_id: string;
+  communication_summary: CommunicationSummary;
   investigation_mode: InvestigationMode;
   status:
     | 'normal'

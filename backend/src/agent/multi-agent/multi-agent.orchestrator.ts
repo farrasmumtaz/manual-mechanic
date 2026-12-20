@@ -9,6 +9,7 @@ import {
 } from '../adaptive-planner';
 import { CaseStore } from '../case.store';
 import { analyzeEvidence, type EvidenceSummary } from '../evidence.analyzer';
+import { InternalMessageDispatcher, type CommunicationSummary } from './message-bus';
 import { runSpecialistLlmStep } from './specialist-runner';
 import { ScopedToolExecutor } from './tool-policy';
 import type {
@@ -74,6 +75,21 @@ export class MultiAgentOrchestrator {
     const runStart = Date.now();
     const mode = input.investigation_mode ?? 'sensor_based';
     const maxRevisions = input.max_revisions ?? 5;
+    const investigationId = input.investigation_id ?? `${input.case_id}-INV-${runStart}`;
+    const bus = new InternalMessageDispatcher(input.case_id, investigationId);
+    let msgSeq = 0;
+    const sendMsg = (
+      taskId: string,
+      sender: AgentId,
+      recipient: AgentId,
+      type: Parameters<InternalMessageDispatcher['buildEnvelope']>[4],
+      status: Parameters<InternalMessageDispatcher['buildEnvelope']>[5],
+      payload: Record<string, any>,
+      evidenceRefs: string[] = [],
+    ) => {
+      msgSeq += 1;
+      bus.dispatch(bus.buildEnvelope(msgSeq, taskId, sender, recipient, type, status, payload, evidenceRefs));
+    };
     let plan: AdaptivePlan = createInitialPlan(input.goal, mode, maxRevisions);
 
     const tasks: AgentTaskResult[] = [];
@@ -100,6 +116,57 @@ export class MultiAgentOrchestrator {
         totalLlmCalls += 1;
         totalTokens += res.tokens?.total_tokens ?? 0;
       }
+      const termState =
+        res.status === 'completed'
+          ? 'completed'
+          : res.status === 'blocked'
+            ? 'blocked'
+            : res.status === 'failed'
+              ? 'failed'
+              : 'completed';
+      bus.transitionTask(task.task_id, termState);
+      sendMsg(
+        task.task_id,
+        res.assigned_agent,
+        'orchestrator',
+        res.status === 'failed' ? 'TASK_FAILED' : 'TASK_RESULT',
+        termState,
+        { status: res.status, blocking_reasons: res.blocking_reasons },
+        res.evidence_refs,
+      );
+      if (res.assigned_agent === 'procurement' && res.structured_result?.triggers_maintenance_revision) {
+        sendMsg(
+          task.task_id,
+          'procurement',
+          'orchestrator',
+          'PLAN_REVISION_REQUEST',
+          termState,
+          { reason: res.blocking_reasons.join(', ') || 'procurement_constraint' },
+          res.evidence_refs,
+        );
+      }
+      if (res.assigned_agent === 'verification' && res.structured_result?.has_conflict) {
+        sendMsg(
+          task.task_id,
+          'verification',
+          'orchestrator',
+          'CONFLICT_DETECTED',
+          termState,
+          { blocking_reasons: res.blocking_reasons },
+          res.evidence_refs,
+        );
+      }
+      if (res.assigned_agent === 'verification' && res.status === 'needs_clarification') {
+        sendMsg(
+          task.task_id,
+          'verification',
+          'orchestrator',
+          'CLARIFICATION_REQUEST',
+          termState,
+          { needs_clarification: true },
+          res.evidence_refs,
+        );
+      }
       tasks.push(res);
       trace.push({
         task_id: task.task_id,
@@ -122,9 +189,13 @@ export class MultiAgentOrchestrator {
     const nextTask = (assigned: AgentId, objective: string, evidenceRefs: string[] = []): AgentTask => {
       taskSeq += 1;
       if (!selectedAgents.includes(assigned)) selectedAgents.push(assigned);
+      const taskId = makeTaskId(input.case_id, taskSeq, assigned);
+      bus.transitionTask(taskId, 'pending');
+      bus.transitionTask(taskId, 'running');
+      sendMsg(taskId, 'orchestrator', assigned, 'TASK_REQUEST', 'running', { objective: objective.slice(0, 200) }, evidenceRefs);
       return {
         case_id: input.case_id,
-        task_id: makeTaskId(input.case_id, taskSeq, assigned),
+        task_id: taskId,
         requesting_agent: 'orchestrator',
         assigned_agent: assigned,
         objective,
@@ -223,12 +294,12 @@ export class MultiAgentOrchestrator {
     // Early adaptive termination on invalid or normal sensor readings.
     if (diagRes.status === 'blocked' && diagRes.structured_result.sensor_valid === false) {
       const summary = `Investigasi dihentikan pada tahap diagnosis: ${diagRes.summary}`;
-      return this.finalize(input, mode, 'sensor_invalid', summary, selectedAgents, plan, null, [], null, tasks, trace, violations, totalLlmCalls, llmCallsByAgent, totalTokens, runStart, false);
+      return this.finalize(input, investigationId, bus.summary(), mode, 'sensor_invalid', summary, selectedAgents, plan, null, [], null, tasks, trace, violations, totalLlmCalls, llmCallsByAgent, totalTokens, runStart, false);
     }
     if (mode === 'sensor_based' && diagRes.structured_result.ml_label === 'normal' && !diagRes.structured_result.is_anomaly) {
       plan = { ...plan, status: 'completed' };
       const summary = 'Sensor valid dan tidak terdeteksi anomali. Tidak diperlukan pemeliharaan atau pengadaan.';
-      return this.finalize(input, mode, 'normal', summary, selectedAgents, plan, diagRes.structured_result.evidence_summary ?? null, [], null, tasks, trace, violations, totalLlmCalls, llmCallsByAgent, totalTokens, runStart, false);
+      return this.finalize(input, investigationId, bus.summary(), mode, 'normal', summary, selectedAgents, plan, diagRes.structured_result.evidence_summary ?? null, [], null, tasks, trace, violations, totalLlmCalls, llmCallsByAgent, totalTokens, runStart, false);
     }
 
     // 2. Maintenance Agent
@@ -356,6 +427,8 @@ export class MultiAgentOrchestrator {
     const summary = `Multi-agent (${selectedAgents.join(' -> ')}) selesai dengan status '${finalStatus}'. ${verRes.summary}`;
     return this.finalize(
       input,
+      investigationId,
+      bus.summary(),
       mode,
       finalStatus,
       summary,
@@ -771,6 +844,8 @@ export class MultiAgentOrchestrator {
 
   private async finalize(
     input: MultiAgentInput,
+    investigationId: string,
+    communicationSummary: CommunicationSummary,
     mode: 'sensor_based' | 'observation_based',
     status: MultiAgentRunResult['status'],
     summary: string,
@@ -803,6 +878,8 @@ export class MultiAgentOrchestrator {
             const bounded = appendBoundedCollaborationTrace(prevTrace, trace);
             const nextState = {
               ...(existing.state ?? {}),
+              investigation_id: investigationId,
+              communication_summary: communicationSummary,
               adaptive_plan: plan,
               multi_agent_trace: bounded.entries,
               multi_agent_trace_truncated_count: prevTruncated + bounded.truncatedCount,
@@ -818,7 +895,9 @@ export class MultiAgentOrchestrator {
 
     return {
       case_id: input.case_id,
+      investigation_id: investigationId,
       pump_id: input.pump_id,
+      communication_summary: communicationSummary,
       investigation_mode: mode,
       status,
       summary,

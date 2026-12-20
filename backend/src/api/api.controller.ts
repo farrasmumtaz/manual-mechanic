@@ -259,9 +259,11 @@ export class ApiController {
     const adaptivePlan = c.state?.adaptive_plan ?? null;
     return {
       case_id: id,
+      investigation_id: c.state?.investigation_id ?? null,
       pump_id: c.pump_id,
       investigation_mode: c.state?.investigation_mode ?? 'sensor_based',
       adaptive_plan: adaptivePlan,
+      communication_summary: c.state?.communication_summary ?? null,
       collaboration_trace: trace,
       availability: trace.length > 0 ? 'available' : 'unavailable',
       authority_notice:
