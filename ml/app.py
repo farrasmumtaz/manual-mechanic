@@ -20,6 +20,7 @@ from pydantic import BaseModel
 from sklearn.exceptions import InconsistentVersionWarning
 
 from data import COMPONENTS, severity
+from explain import compute_reference_stats, global_feature_importance, statistical_deviation
 
 HERE = Path(__file__).resolve().parent
 ART = Path(os.getenv("ML_ARTIFACTS", HERE / "artifacts"))
@@ -27,6 +28,7 @@ API_KEY = os.getenv("ML_API_KEY", "").strip()
 
 app = FastAPI(title="ManualMechanic ML", version="1.0")
 _m = None
+_ref_stats: dict[str, dict[str, float]] | None = None
 
 
 def model():
@@ -75,6 +77,51 @@ def meta():
     m = model()
     mt = json.loads((ART / "metrics.json").read_text(encoding="utf-8")) if (ART / "metrics.json").exists() else {}
     return {"source": m["source"], "trained_at": m["trained_at"], "features": m["features"], "metrics": mt}
+
+
+def ref_stats(feature_names: list[str]) -> dict[str, dict[str, float]]:
+    global _ref_stats
+    if _ref_stats is None:
+        _ref_stats = compute_reference_stats(ART / "profiles.json", feature_names)
+    return _ref_stats
+
+
+@app.get("/explain/global", dependencies=[Depends(auth)])
+def explain_global():
+    m = model()
+    return {
+        "source": m["source"],
+        "trained_at": m["trained_at"],
+        "feature_count": len(m["features"]),
+        **global_feature_importance(m["rfs"], m["features"]),
+    }
+
+
+@app.post("/explain", dependencies=[Depends(auth)])
+def explain(req: Req):
+    pred = predict(req)
+    m = model()
+    return {
+        **pred,
+        "explanations": {
+            "schema_version": "1.0",
+            "statistical_deviation": statistical_deviation(req.features, m["features"], ref_stats(m["features"])),
+            "global_feature_importance": global_feature_importance(m["rfs"], m["features"]),
+            "local_shap_attribution": {
+                "schema_version": "1.0",
+                "method": "local_shap_attribution",
+                "availability": "unavailable",
+                "reason": "SHAP belum diinstal; menunggu persetujuan dependency (lihat docs/ai-architecture/PHASE_N_EXPLAINABLE_AI.md).",
+                "contributions": [],
+            },
+            "isolation_forest_note": {
+                "method": "anomaly_score_context",
+                "availability": "available",
+                "is_probability": False,
+                "note": "Anomaly score Isolation Forest bukan probabilitas gangguan; gunakan statistical_deviation sebagai konteks pendukung.",
+            },
+        },
+    }
 
 
 @app.post("/predict", dependencies=[Depends(auth)])
