@@ -1,17 +1,76 @@
 import { Canvas, useFrame, useLoader, useThree } from '@react-three/fiber';
 import { ContactShadows, Environment, Html, Lightformer } from '@react-three/drei';
-import { Suspense, lazy, useEffect, useLayoutEffect, useMemo, useRef, useState, type Dispatch, type SetStateAction } from 'react';
-import { ACESFilmicToneMapping, CanvasTexture, Mesh, MeshStandardMaterial, PCFSoftShadowMap, Vector3 } from 'three';
+import { Suspense, lazy, useEffect, useLayoutEffect, useMemo, useRef, useState, type Dispatch, type ReactNode, type SetStateAction } from 'react';
+import { ACESFilmicToneMapping, CanvasTexture, Group, Mesh, MeshStandardMaterial, PCFSoftShadowMap, Vector3, type Material, type Object3D } from 'three';
 import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
 import { MeshoptDecoder } from 'three/examples/jsm/libs/meshopt_decoder.module.js';
 import type { Pump } from '../types';
 import { FactoryProps, PipeRack } from './FactoryProps';
-import { ZOOM_MS, easeInOutCubic, type ExplosionPhase } from '../scene/explosionStateMachine';
+import { ZOOM_MS, easeInOutCubic, environmentOpacity, type ExplosionPhase } from '../scene/explosionStateMachine';
 import { EXPLODED_BOUNDS, type SensorGroup } from '../scene/hydraulicConfig';
 import type { ProjectedCalloutResult, SelectedSceneItem } from '../scene/DetailedHydraulicUnit';
 import type { PartTelemetryState, SensorTelemetryState } from '../scene/useHydraulicMlData';
 
-const DetailedHydraulicUnit = lazy(() => import('../scene/DetailedHydraulicUnit'));
+const loadDetailedUnit = () => import('../scene/DetailedHydraulicUnit');
+const DetailedHydraulicUnit = lazy(loadDetailedUnit);
+const DETAILED_MODEL_URL = `${import.meta.env.BASE_URL}models/hydraulic-unit-detailed.glb`;
+
+/** Fetch the detailed model and its code while the overview is idle, so the first click has no loading jump. */
+function usePreloadDetailedUnit() {
+  useEffect(() => {
+    if (import.meta.env.MODE === 'test') return;
+    const run = () => {
+      void loadDetailedUnit();
+      useLoader.preload(GLTFLoader, DETAILED_MODEL_URL, (loader) => loader.setMeshoptDecoder(MeshoptDecoder));
+    };
+    const hasIdle = 'requestIdleCallback' in window;
+    const handle = hasIdle ? window.requestIdleCallback(run) : window.setTimeout(run, 1500);
+    return () => { if (hasIdle) window.cancelIdleCallback(handle); else window.clearTimeout(handle); };
+  }, []);
+}
+
+/** Multiply every material under `root` by `opacity`, remembering each material's own opacity and flags. */
+function applyFade(root: Object3D, opacity: number) {
+  root.visible = opacity > 0.001;
+  const fading = opacity < 0.999;
+  root.traverse((object) => {
+    const material = (object as Mesh).material as Material | Material[] | undefined;
+    if (!material) return;
+    for (const m of Array.isArray(material) ? material : [material]) {
+      const ud = m.userData;
+      if (ud.fadeBase === undefined) {
+        ud.fadeBase = m.opacity;
+        ud.fadeTransparent = m.transparent;
+        ud.fadeDepthWrite = m.depthWrite;
+      }
+      const transparent = ud.fadeTransparent || fading;
+      if (m.transparent !== transparent) {
+        m.transparent = transparent;
+        m.needsUpdate = true;
+      }
+      m.opacity = ud.fadeBase * opacity;
+      m.depthWrite = fading ? false : ud.fadeDepthWrite;
+    }
+  });
+}
+
+/** Fades its children with the explode phases instead of popping them in and out. */
+function FadeGroup({ phase, phaseStartMs, instant, children }: { phase: ExplosionPhase; phaseStartMs: number; instant: boolean; children: ReactNode }) {
+  const ref = useRef<Group>(null);
+  const last = useRef(1);
+  const { invalidate } = useThree();
+  useEffect(() => { invalidate(); }, [phase, phaseStartMs, invalidate]);
+  useFrame(() => {
+    const group = ref.current;
+    if (!group) return;
+    const opacity = instant ? (phase === 'overview' ? 1 : 0) : environmentOpacity(phase, performance.now() - phaseStartMs);
+    if (opacity === last.current && (opacity === 0 || opacity === 1)) return;
+    last.current = opacity;
+    applyFade(group, opacity);
+    if (opacity > 0 && opacity < 1) invalidate();
+  });
+  return <group ref={ref}>{children}</group>;
+}
 
 const colors: Record<Pump['status']['state'], string> = {
   normal: '#16845a', waspada: '#df9b22', kritis: '#d74438', sensor: '#778899',
@@ -327,7 +386,10 @@ function Machine({
   const pointerDownPos = useRef<{ x: number; y: number } | null>(null);
   useEffect(() => () => { gl.domElement.style.cursor = ''; }, [gl]);
 
-  if (isExploding && !active) return null;
+  const fadingOut = explosionPhase === 'zooming' || explosionPhase === 'closing';
+  if (isExploding && !active && !fadingOut) return null;
+  const showSurroundings = !isExploding || fadingOut;
+  const instantFade = reducedMotion || skipAnimation;
 
   const padColor = zoneColor(pump.location, dark);
   const useDetailed = active && explosionPhase !== 'overview';
@@ -355,11 +417,11 @@ function Machine({
         gl.domElement.style.cursor = '';
       }}
     >
-      {!isExploding && (
-        <>
+      {showSurroundings && (
+        <FadeGroup phase={explosionPhase} phaseStartMs={phaseStartMs} instant={instantFade}>
           <mesh position={[0, 0.09, 0]} receiveShadow><boxGeometry args={[2.45, 0.12, 2.05]} /><meshStandardMaterial color={padColor} transparent={dimmed} opacity={dimmed ? 0.35 : 1} /></mesh>
           <mesh position={[0, 0.158, 0.92]}><boxGeometry args={[2.15, 0.015, 0.065]} /><meshStandardMaterial color={padColor} transparent={dimmed} opacity={dimmed ? 0.35 : 1} /></mesh>
-        </>
+        </FadeGroup>
       )}
       <group rotation={[0, index % 2 ? Math.PI / 2 : 0, 0]}>
         {useDetailed ? (
@@ -381,15 +443,21 @@ function Machine({
             />
           </Suspense>
         ) : (
-          <HydraulicUnit dimmed={dimmed} />
+          active ? <HydraulicUnit dimmed={dimmed} /> : (
+            <FadeGroup phase={explosionPhase} phaseStartMs={phaseStartMs} instant={instantFade}><HydraulicUnit dimmed={false} /></FadeGroup>
+          )
         )}
       </group>
-      {!isExploding && (
-        <>
+      {showSurroundings && (
+        <FadeGroup phase={explosionPhase} phaseStartMs={phaseStartMs} instant={instantFade}>
           <StatusLight state={pump.status.state} pulse={pulse} />
           <StatusRing state={pump.status.state} selected={active} hovered={hovered} pulse={pulse} dark={dark} />
           {active && <mesh position={[0, 0.16, 0]} rotation={[-Math.PI / 2, 0, 0]}><ringGeometry args={[1.02, 1.055, 48]} /><meshBasicMaterial color={dark ? '#60a5fa' : '#1d4ed8'} /></mesh>}
           <mesh position={[1.02, 0.59, 0.80]}><cylinderGeometry args={[0.035, 0.035, 0.86, 8]} /><meshStandardMaterial color={dark ? '#5a6870' : '#71858c'} /></mesh>
+        </FadeGroup>
+      )}
+      {!isExploding && (
+        <>
           <Html position={[direction[0] * 1.05, 0.18, direction[1] * 1.48]} center distanceFactor={size.width > 700 ? 0.025 : undefined} zIndexRange={[5, 0]}>
             <button type="button" className="unit-chip" style={dimmed ? { opacity: 0.4 } : undefined} data-status={pump.status.state} aria-pressed={active} aria-label={`${pump.id}, ${stateLabels[pump.status.state] ?? pump.status.state}`} onClick={(event) => { event.stopPropagation(); onSelect(pump.id); }}>
               <span className="unit-chip-symbol" aria-hidden="true">{pump.status.state === 'normal' ? '●' : pump.status.state === 'waspada' ? '▲' : pump.status.state === 'kritis' ? '✖' : '◆'}</span>
@@ -478,6 +546,8 @@ export default function FacilityScene({
   const wallColor = dark ? '#323a42' : '#b3c1c2';
   const railColor = dark ? '#58646b' : '#889596';
   const isExploding = explosionPhase !== 'overview';
+  const showEnvironment = !isExploding || explosionPhase === 'zooming' || explosionPhase === 'closing';
+  usePreloadDetailedUnit();
 
   return (
     <Canvas
@@ -503,8 +573,8 @@ export default function FacilityScene({
       )}
       <Environment resolution={128} frames={1}><Lightformer form="rect" intensity={dark ? 1.4 : 2} position={[0, 6, 4]} scale={[10, 4, 1]} /><Lightformer form="rect" intensity={0.8} position={[-6, 3, -4]} scale={[8, 3, 1]} /></Environment>
 
-      {!isExploding ? (
-        <>
+      {showEnvironment && (
+        <FadeGroup phase={explosionPhase} phaseStartMs={phaseStartMs} instant={reducedMotion || skipAnimation}>
           <Apron size={Math.hypot(slabW, slabD) * 3} dark={dark} />
           <mesh position={[0, -0.18, 0]} receiveShadow><boxGeometry args={[slabW, 0.3, slabD]} /><meshStandardMaterial color={dark ? '#232b31' : '#aabec2'} /></mesh>
           <mesh position={[0, 0, 0]} receiveShadow><boxGeometry args={[slabW - 0.2, 0.08, slabD - 0.2]} /><meshStandardMaterial color={dark ? '#2b333a' : '#e6eeec'} /></mesh>
@@ -518,8 +588,9 @@ export default function FacilityScene({
           {pumps.map((pump, index) => { const [x, z] = position(index); return <group key={pump.id} position={[x + 1.35, 0, z]}><mesh position={[0, 0.055, 0]}><boxGeometry args={[0.42, 0.03, 0.12]} /><meshStandardMaterial color={railColor} metalness={0.4} /></mesh><mesh position={[-0.18, 0.2, 0]}><boxGeometry args={[0.09, 0.3, 0.09]} /><meshStandardMaterial color={railColor} metalness={0.4} /></mesh></group>; })}
           <FactoryProps width={slabW} depth={slabD} keepOut={keepOut} direction={direction} />
           <ContactShadows key={`${layout}-${rotation}-${dark ? 'd' : 'l'}`} position={[0, 0.16, 0]} scale={[slabW, slabD]} opacity={dark ? 0.45 : 0.3} blur={2.5} far={4} resolution={512} frames={1} />
-        </>
-      ) : (
+        </FadeGroup>
+      )}
+      {isExploding && (
         <ContactShadows
           key={`studio-${selected ?? 'none'}-${dark ? 'd' : 'l'}`}
           position={[baseFocus[0], 0.14, baseFocus[1]]}

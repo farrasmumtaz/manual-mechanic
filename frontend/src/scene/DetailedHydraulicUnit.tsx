@@ -16,7 +16,8 @@ import {
   OPEN_MS,
   PART_OUT_MS,
   STAGGER_MS,
-  easeInOutCubic,
+  liftArc,
+  shellProgress,
   staggerProgress,
   type ExplosionPhase,
 } from './explosionStateMachine';
@@ -233,46 +234,33 @@ export default function DetailedHydraulicUnit({
     let needsMore = false;
 
     if (!reducedMotion && !skipAnimation) {
-      const shellProgress =
-        phase === 'overview' || phase === 'zooming'
-          ? 0
-          : phase === 'opening'
-            ? easeInOutCubic(elapsed / OPEN_MS)
-            : phase === 'closing'
-              ? easeInOutCubic(1 - elapsed / CLOSE_MS)
-              : 1;
+      const shells = shellProgress(phase, elapsed);
+      if ((phase === 'opening' && elapsed < OPEN_MS) || (phase === 'closing' && elapsed < CLOSE_MS)) needsMore = true;
 
-      if (phase === 'opening' && elapsed < OPEN_MS) needsMore = true;
-      if (phase === 'closing' && elapsed < CLOSE_MS) needsMore = true;
+      // Components and sensors lift out on a small arc and settle with a slight overshoot;
+      // on close they return one by one in reverse order before the guard shells shut.
+      const place = (id: string, offset: readonly [number, number, number], f: number, lift: boolean) => {
+        const obj = scene.getObjectByName(id);
+        const base = basePositions.get(id);
+        if (!obj || !base) return;
+        const up = lift ? liftArc(f) : 0;
+        obj.position.set(base.x + offset[0] * f, base.y + offset[1] * f + up, base.z + offset[2] * f);
+      };
+      const itemProgress = (staggerIndex: number) => {
+        if (phase === 'exploded') {
+          if (elapsed < staggerIndex * STAGGER_MS + PART_OUT_MS) needsMore = true;
+          return staggerProgress(elapsed, staggerIndex, false);
+        }
+        if (phase === 'closing') return staggerProgress(elapsed, staggerIndex, true);
+        return 0;
+      };
 
       for (const part of PARTS_3D) {
-        const obj = scene.getObjectByName(part.id);
-        const base = basePositions.get(part.id);
-        if (!obj || !base) continue;
-        let f = 0;
-        if (part.role === 'shell') {
-          f = shellProgress;
-        } else if (phase === 'exploded') {
-          f = staggerProgress(elapsed, part.staggerIndex, false);
-          if (elapsed < part.staggerIndex * STAGGER_MS + PART_OUT_MS) needsMore = true;
-        } else if (phase === 'closing') {
-          f = staggerProgress(elapsed, part.staggerIndex, true, CLOSE_MS);
-        }
-        obj.position.set(base.x + part.explodeOffset[0] * f, base.y + part.explodeOffset[1] * f, base.z + part.explodeOffset[2] * f);
+        if (part.role === 'shell') place(part.id, part.explodeOffset, shells, false);
+        else place(part.id, part.explodeOffset, itemProgress(part.staggerIndex), true);
       }
-
       for (const sensor of SENSORS_3D) {
-        const obj = scene.getObjectByName(sensor.id);
-        const base = basePositions.get(sensor.id);
-        if (!obj || !base) continue;
-        let f = 0;
-        if (phase === 'exploded') {
-          f = staggerProgress(elapsed, sensor.staggerIndex, false);
-          if (elapsed < sensor.staggerIndex * STAGGER_MS + PART_OUT_MS) needsMore = true;
-        } else if (phase === 'closing') {
-          f = staggerProgress(elapsed, sensor.staggerIndex, true, CLOSE_MS);
-        }
-        obj.position.set(base.x + sensor.explodeOffset[0] * f, base.y + sensor.explodeOffset[1] * f, base.z + sensor.explodeOffset[2] * f);
+        place(sensor.id, sensor.explodeOffset, itemProgress(sensor.staggerIndex), true);
       }
     }
 
