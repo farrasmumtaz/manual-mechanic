@@ -215,6 +215,7 @@ export default function FacilityMap({ ov, updated, freshness, demoRole = false, 
     finally { pendingAnalysis.current = false; if (mounted.current) setAnalyzing(false); }
   };
 
+  const rotateBy = useCallback((quarterTurns: number) => setRotation((value) => value + quarterTurns), []);
   const rotate = (step: number) => { const next = rotation + step; setRotation(next); setAnnouncement(`Arah tampilan ${((next % 4 + 4) % 4) * 90} derajat.`); };
   const label = pump?.status.label;
   const zones = [
@@ -229,6 +230,10 @@ export default function FacilityMap({ ov, updated, freshness, demoRole = false, 
   const selectedSensorTelemetry = selectedItem?.kind === 'sensor' ? sensorsState[selectedItem.id] : null;
   const selectedNeutralPart = selectedPartObj && !selectedPartObj.assetComponentKey ? partsState[selectedPartObj.id] : null;
   const isExplodedView = Boolean(pump && explosion.phase !== 'overview');
+  const zoomBy = useCallback((delta: number) => setZoom((value) => {
+    const [min, max] = isExplodedView ? [1.2, 4] : [1, 2.8];
+    return Math.round(Math.max(min, Math.min(max, value + delta)) * 1000) / 1000;
+  }), [isExplodedView]);
 
   return <div className="page facility-page">
     <div className="page-head"><div><h1>Ruang kendali</h1><p>Pilih mesin untuk melihat bagian dalamnya.{!demoRole && (ov.simulator || ov.ml.source === 'demo_synthetic') && ' Data sensornya dari simulasi.'}</p></div>
@@ -271,6 +276,8 @@ export default function FacilityMap({ ov, updated, freshness, demoRole = false, 
                 rotation={rotation}
                 pan={pan}
                 setPan={setPan}
+                onRotate={rotateBy}
+                onZoom={zoomBy}
                 reducedMotion={reducedMotion}
                 dark={theme === 'dark'}
                 explosionPhase={explosion.phase}

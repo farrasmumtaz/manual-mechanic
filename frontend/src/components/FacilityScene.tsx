@@ -137,11 +137,18 @@ function Camera({
     active: false,
   });
   const ready = useRef(false);
+  const last = useRef({ rotation, zoom, isExploding, focus: [focus[0], focus[1]] as [number, number] });
   const curFocus = useRef<[number, number]>([focus[0], focus[1]]);
   const curLookY = useRef<number>(targetY);
 
   useLayoutEffect(() => {
-    if (reducedMotion || skipAnimation || !ready.current) {
+    const prev = last.current;
+    // Mouse drag and wheel change rotation/zoom a little at a time: follow them directly instead of easing.
+    const direct = prev.isExploding === isExploding && prev.focus[0] === focus[0] && prev.focus[1] === focus[1]
+      && Math.abs(rotation - prev.rotation) < 0.5 && Math.abs(zoom - prev.zoom) < 0.2;
+    last.current = { rotation, zoom, isExploding, focus: [focus[0], focus[1]] };
+    if (direct && anim.current.active) { invalidate(); return; }
+    if (reducedMotion || skipAnimation || !ready.current || direct) {
       curFocus.current = [focus[0], focus[1]];
       curLookY.current = targetY;
       camera.position.set(focus[0] + xOffset, camY, focus[1] + zOffset);
@@ -161,6 +168,7 @@ function Camera({
       };
     }
     invalidate();
+  // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [camera, focus[0], focus[1], xOffset, zOffset, camY, targetY, targetZoom, invalidate, reducedMotion, skipAnimation]);
 
   useFrame(() => {
@@ -185,32 +193,68 @@ function Camera({
   return null;
 }
 
-function PanControls({ enabled, focus, width, depth, setPan }: { enabled: boolean; focus: [number, number]; width: number; depth: number; setPan: Dispatch<SetStateAction<[number, number]>> }) {
+/** Quarter turns per pixel of horizontal drag: a 200 px drag turns the view 90 degrees. */
+const ROTATE_PER_PX = 1 / 200;
+/** Zoom change per wheel notch (100 px of deltaY). */
+const ZOOM_PER_NOTCH = 0.15;
+
+/**
+ * Mouse and touch controls on the canvas. Left-drag (or a one-finger drag when not zoomed in) turns the view, the wheel
+ * zooms (up = in), and right-drag or shift-drag (or a one-finger drag when zoomed in) pans. A drag never counts as a click.
+ */
+function MapControls({ panEnabled, focus, width, depth, setPan, onRotate, onZoom }: {
+  panEnabled: boolean; focus: [number, number]; width: number; depth: number;
+  setPan: Dispatch<SetStateAction<[number, number]>>;
+  onRotate?: (quarterTurns: number) => void;
+  onZoom?: (delta: number) => void;
+}) {
   const { camera, gl } = useThree();
   useEffect(() => {
     const canvas = gl.domElement;
-    canvas.style.touchAction = enabled ? 'none' : 'pan-y';
-    let drag: { id: number; x: number; y: number; startX: number; startY: number; moved: boolean } | null = null;
+    canvas.style.touchAction = panEnabled ? 'none' : 'pan-y';
+    let drag: { id: number; x: number; y: number; startX: number; startY: number; moved: boolean; mode: 'rotate' | 'pan' } | null = null;
     let suppressClick = false;
-    const down = (event: PointerEvent) => { if (enabled && event.isPrimary && event.button === 0) { suppressClick = false; drag = { id: event.pointerId, x: event.clientX, y: event.clientY, startX: event.clientX, startY: event.clientY, moved: false }; } };
+    const down = (event: PointerEvent) => {
+      if (!event.isPrimary) return;
+      const touchPan = event.pointerType === 'touch' && panEnabled;
+      const mode = event.button === 2 || event.shiftKey || touchPan ? 'pan' : event.button === 0 ? 'rotate' : null;
+      if (!mode || (mode === 'pan' && !panEnabled) || (mode === 'rotate' && !onRotate)) return;
+      suppressClick = false;
+      drag = { id: event.pointerId, x: event.clientX, y: event.clientY, startX: event.clientX, startY: event.clientY, moved: false, mode };
+    };
     const move = (event: PointerEvent) => {
       if (!drag || drag.id !== event.pointerId) return;
       if (!drag.moved && Math.hypot(event.clientX - drag.startX, event.clientY - drag.startY) < 6) return;
-      if (!drag.moved) { drag.moved = true; canvas.setPointerCapture(event.pointerId); }
+      if (!drag.moved) { drag.moved = true; canvas.setPointerCapture(event.pointerId); canvas.style.cursor = drag.mode === 'rotate' ? 'grabbing' : 'move'; }
       event.preventDefault();
-      const dx = (event.clientX - drag.x) / camera.zoom;
-      const dy = (event.clientY - drag.y) / camera.zoom;
+      const rawDx = event.clientX - drag.x;
+      const rawDy = event.clientY - drag.y;
       drag.x = event.clientX; drag.y = event.clientY;
+      if (drag.mode === 'rotate') { onRotate?.(-rawDx * ROTATE_PER_PX); return; }
+      const dx = rawDx / camera.zoom;
+      const dy = rawDy / camera.zoom;
       const forward = camera.getWorldDirection(new Vector3());
       const vx = -forward.x, vz = -forward.z, length = Math.hypot(vx, vz) || 1;
       const rightX = vz / length, rightZ = -vx / length;
       setPan(([x, z]) => [Math.max(-width / 2 - focus[0], Math.min(width / 2 - focus[0], x - dx * rightX + dy * vx / length)), Math.max(-depth / 2 - focus[1], Math.min(depth / 2 - focus[1], z - dx * rightZ + dy * vz / length))]);
     };
-    const up = (event: PointerEvent) => { if (drag?.id === event.pointerId) { suppressClick = drag.moved; drag = null; } };
+    const up = (event: PointerEvent) => { if (drag?.id === event.pointerId) { suppressClick = drag.moved; drag = null; canvas.style.cursor = ''; } };
     const click = (event: MouseEvent) => { if (suppressClick) { event.stopImmediatePropagation(); event.preventDefault(); suppressClick = false; } };
-    canvas.addEventListener('pointerdown', down); canvas.addEventListener('pointermove', move); canvas.addEventListener('pointerup', up); canvas.addEventListener('pointercancel', up); canvas.addEventListener('click', click, true);
-    return () => { canvas.style.touchAction = ''; canvas.removeEventListener('pointerdown', down); canvas.removeEventListener('pointermove', move); canvas.removeEventListener('pointerup', up); canvas.removeEventListener('pointercancel', up); canvas.removeEventListener('click', click, true); };
-  }, [camera, gl, enabled, focus[0], focus[1], width, depth, setPan]);
+    const menu = (event: MouseEvent) => { if (panEnabled) event.preventDefault(); };
+    const wheel = (event: WheelEvent) => {
+      if (!onZoom || event.ctrlKey) return;
+      event.preventDefault();
+      const notches = event.deltaMode === 1 ? event.deltaY / 3 : event.deltaY / 100;
+      onZoom(-Math.max(-3, Math.min(3, notches)) * ZOOM_PER_NOTCH);
+    };
+    canvas.addEventListener('pointerdown', down); canvas.addEventListener('pointermove', move); canvas.addEventListener('pointerup', up); canvas.addEventListener('pointercancel', up);
+    canvas.addEventListener('click', click, true); canvas.addEventListener('contextmenu', menu); canvas.addEventListener('wheel', wheel, { passive: false });
+    return () => {
+      canvas.style.touchAction = ''; canvas.style.cursor = '';
+      canvas.removeEventListener('pointerdown', down); canvas.removeEventListener('pointermove', move); canvas.removeEventListener('pointerup', up); canvas.removeEventListener('pointercancel', up);
+      canvas.removeEventListener('click', click, true); canvas.removeEventListener('contextmenu', menu); canvas.removeEventListener('wheel', wheel);
+    };
+  }, [camera, gl, panEnabled, focus[0], focus[1], width, depth, setPan, onRotate, onZoom]);
   return null;
 }
 
@@ -431,6 +475,8 @@ export default function FacilityScene({
   rotation,
   pan,
   setPan,
+  onRotate,
+  onZoom,
   reducedMotion,
   dark = false,
   explosionPhase = 'overview',
@@ -454,6 +500,10 @@ export default function FacilityScene({
   rotation: number;
   pan: [number, number];
   setPan: Dispatch<SetStateAction<[number, number]>>;
+  /** Turn the view by this many quarter turns (mouse drag). */
+  onRotate?: (quarterTurns: number) => void;
+  /** Change the zoom by this amount (mouse wheel; positive zooms in). */
+  onZoom?: (delta: number) => void;
   reducedMotion: boolean;
   dark?: boolean;
   explosionPhase?: ExplosionPhase;
@@ -527,7 +577,7 @@ export default function FacilityScene({
       onPointerMissed={() => { if (isExploding) onRequestClose?.(); }}
     >
       <Camera focus={focus} zoom={zoom} rotation={rotation} width={slabW} depth={slabD} isExploding={isExploding} reducedMotion={reducedMotion} skipAnimation={skipAnimation} />
-      <PanControls enabled={zoom > 1} focus={baseFocus} width={slabW} depth={slabD} setPan={setPan} />
+      <MapControls panEnabled={zoom > 1} focus={baseFocus} width={slabW} depth={slabD} setPan={setPan} onRotate={onRotate} onZoom={onZoom} />
       <RefreshShadows layout={`${layout}-${rotation}-${dark ? 'd' : 'l'}-${isExploding ? 'e' : 'o'}`} />
       <hemisphereLight args={dark ? ['#93a8b8', '#22282e', isExploding ? 0.7 : 0.55] : ['#f1f3ef', '#a39d92', isExploding ? 0.78 : 0.62]} />
       <directionalLight position={[8, 12, 6]} color={dark ? '#dfe8ff' : '#fff0da'} intensity={dark ? (isExploding ? 1.75 : 1.35) : (isExploding ? 2.1 : 1.7)} castShadow shadow-mapSize-width={1024} shadow-mapSize-height={1024} shadow-camera-left={-slabW} shadow-camera-right={slabW} shadow-camera-top={slabD} shadow-camera-bottom={-slabD} shadow-bias={-0.0004} shadow-normalBias={0.02} />
