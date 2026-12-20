@@ -114,6 +114,7 @@ export class LlmService {
     this.probePending = (async () => {
       const result = await this.gateway.probe();
       if (result.ok) this.connected();
+      else if (result.status) this.failed(result.status);
       else this.connection = { state: 'error', checkedAt: Date.now(), code: result.code ?? 'ERROR', message: result.message };
       return this.status();
     })().finally(() => { this.probePending = null; });

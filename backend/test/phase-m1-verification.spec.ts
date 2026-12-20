@@ -265,7 +265,7 @@ describe('Phase M.1 — Verification, Persistence, Eval Harness & Gateway Benchm
     });
     global.fetch = jest.fn(async () => new Response(mockBody, { status: 200 })) as any;
 
-    const gateway = new ModelGatewayService({
+    const gateway = ModelGatewayService.create({
       defaultProvider: 'gemini',
       providers: [new GeminiProvider({ apiKey: 'AIzaTestSecretKey1234567890', model: 'gemini-2.5-flash' })],
       telemetrySink: () => {},

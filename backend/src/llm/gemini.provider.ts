@@ -13,7 +13,7 @@ import {
 } from './model-provider.interface';
 
 export interface GeminiProviderConfig {
-  apiKey: string;
+  apiKey: string | (() => string);
   model: string;
   baseUrl?: string;
 }
@@ -72,13 +72,17 @@ export class GeminiProvider implements ModelProvider {
     images: true,
     usageMetadata: true,
   };
-  private readonly apiKey: string;
+  private readonly apiKeySource: string | (() => string);
   private readonly baseUrl: string;
 
   constructor(cfg: GeminiProviderConfig) {
-    this.apiKey = (cfg.apiKey ?? '').trim();
+    this.apiKeySource = cfg.apiKey;
     this.model = (cfg.model ?? '').trim() || 'gemini-2.5-flash';
     this.baseUrl = (cfg.baseUrl ?? 'https://generativelanguage.googleapis.com').replace(/\/$/, '');
+  }
+
+  private get apiKey(): string {
+    return (typeof this.apiKeySource === 'function' ? this.apiKeySource() : this.apiKeySource ?? '').trim();
   }
 
   get enabled(): boolean {

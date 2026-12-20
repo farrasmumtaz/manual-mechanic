@@ -208,7 +208,7 @@ describe('Phase L — Model Gateway & Provider Abstraction', () => {
 
   test('ModelGatewayService validates config/capabilities, emits metadata-only telemetry, and measures overhead', async () => {
     const events: ModelTelemetryEvent[] = [];
-    const gateway = new ModelGatewayService({
+    const gateway = ModelGatewayService.create({
       defaultProvider: 'ollama',
       providers: [
         new OllamaProvider({ baseUrl: 'http://127.0.0.1:11434', model: 'llama3.1', supportsTools: false }),
@@ -251,7 +251,7 @@ describe('Phase L — Model Gateway & Provider Abstraction', () => {
       }),
     } as any;
 
-    const gateway = new ModelGatewayService({
+    const gateway = ModelGatewayService.create({
       defaultProvider: 'gemini',
       providers: [new GeminiProvider({ apiKey: 'AIzaTestSecretKey1234567890', model: 'gemini-2.5-flash' })],
       telemetrySink: () => {},

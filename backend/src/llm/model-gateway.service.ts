@@ -1,4 +1,4 @@
-import { Injectable, Logger } from '@nestjs/common';
+import { Injectable, Logger, Optional } from '@nestjs/common';
 import { CONFIG } from '../config';
 import { GeminiProvider } from './gemini.provider';
 import { OllamaProvider } from './ollama.provider';
@@ -16,37 +16,37 @@ import {
 
 export type TelemetrySink = (event: ModelTelemetryEvent) => void;
 
+export interface ModelGatewayOptions {
+  providers?: ModelProvider[];
+  defaultProvider?: ModelProviderName;
+  telemetrySink?: TelemetrySink;
+}
+
 @Injectable()
 export class ModelGatewayService {
   private readonly log = new Logger('ModelGateway');
   private readonly providers: Map<ModelProviderName, ModelProvider>;
-  private readonly defaultProvider: ModelProviderName;
-  private readonly telemetrySink?: TelemetrySink;
+  private defaultProvider: ModelProviderName;
+  private telemetrySink?: TelemetrySink;
 
-  constructor(options?: {
-    providers?: ModelProvider[];
-    defaultProvider?: ModelProviderName;
-    telemetrySink?: TelemetrySink;
-  }) {
-    const list: ModelProvider[] = options?.providers ?? [
-      new GeminiProvider({
-        apiKey: CONFIG.GEMINI_API_KEY,
-        model: CONFIG.GEMINI_MODEL,
-      }),
-      new OllamaProvider({
-        baseUrl: CONFIG.OLLAMA_BASE_URL,
-        model: CONFIG.OLLAMA_MODEL,
-        supportsTools: CONFIG.OLLAMA_SUPPORTS_TOOLS,
-      }),
-      new OpenAiCompatibleProvider({
-        baseUrl: CONFIG.OPENAI_COMPAT_BASE_URL,
-        apiKey: CONFIG.OPENAI_COMPAT_API_KEY,
-        model: CONFIG.OPENAI_COMPAT_MODEL,
-      }),
-    ];
-    this.providers = new Map(list.map((p) => [p.name, p]));
-    this.defaultProvider = options?.defaultProvider ?? CONFIG.LLM_PROVIDER;
-    this.telemetrySink = options?.telemetrySink;
+  constructor() {
+    this.providers = new Map<ModelProviderName, ModelProvider>([
+      ['gemini', new GeminiProvider({ apiKey: () => CONFIG.GEMINI_API_KEY, model: CONFIG.GEMINI_MODEL })],
+      ['ollama', new OllamaProvider({ baseUrl: CONFIG.OLLAMA_BASE_URL, model: CONFIG.OLLAMA_MODEL, supportsTools: CONFIG.OLLAMA_SUPPORTS_TOOLS })],
+      ['openai-compatible', new OpenAiCompatibleProvider({ baseUrl: CONFIG.OPENAI_COMPAT_BASE_URL, apiKey: CONFIG.OPENAI_COMPAT_API_KEY, model: CONFIG.OPENAI_COMPAT_MODEL })],
+    ]);
+    this.defaultProvider = CONFIG.LLM_PROVIDER;
+  }
+
+  static create(options: ModelGatewayOptions): ModelGatewayService {
+    const instance = new ModelGatewayService();
+    if (options.providers) {
+      instance.providers.clear();
+      for (const p of options.providers) instance.providers.set(p.name, p);
+    }
+    if (options.defaultProvider) instance.defaultProvider = options.defaultProvider;
+    if (options.telemetrySink) instance.telemetrySink = options.telemetrySink;
+    return instance;
   }
 
   get activeProviderName(): ModelProviderName {
