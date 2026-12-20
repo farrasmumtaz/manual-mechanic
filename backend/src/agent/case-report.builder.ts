@@ -2,6 +2,7 @@ import { FAULT_LABEL, now } from '../domain';
 import type { MaintenanceOutcome } from './case-lifecycle.builder';
 import type { EvidenceSummary, InvestigationMode, MlExecutionStatus, PreliminaryHypothesis, SensorAvailability } from './evidence.analyzer';
 import type { MlExplanationBundle } from '../ml/xai.contract';
+import type { CbrResult } from './cbr/cbr.engine';
 
 export const CASE_REPORT_SCHEMA_VERSION = '1.0' as const;
 
@@ -68,6 +69,7 @@ export interface CaseReportInput {
   purchaseOrders?: Array<{ id: string; po_number?: string | null; status: string; total_amount_idr?: number | null }>;
   verifications?: Array<{ id: string; status: string; confirmed_part_number?: string | null; created_at?: any }>;
   outcomes?: MaintenanceOutcome[];
+  cbrSummary?: CbrResult | null;
   isSimulation?: boolean;
   generatedAt?: number;
 }
@@ -137,6 +139,13 @@ export interface CaseReport {
     purchase_orders: Array<{ id: string; po_number?: string | null; status: string; total_amount_idr?: number | null }>;
   };
   outcomes: MaintenanceOutcome[];
+  cbr_evidence?: {
+    abstained: boolean;
+    abstention_reason: string | null;
+    matches_count: number;
+    top_case_ids: string[];
+    disclaimer: string;
+  } | null;
   limitations: string[];
   markdown: string;
 }
@@ -209,6 +218,15 @@ export function buildCaseReport(input: CaseReportInput): CaseReport {
   const purchaseOrders = input.purchaseOrders ?? [];
   const outcomes = input.outcomes ?? [];
   const readiness = input.procurementReadiness ?? null;
+  const cbrEvidence = input.cbrSummary
+    ? {
+        abstained: input.cbrSummary.abstained,
+        abstention_reason: input.cbrSummary.abstention_reason,
+        matches_count: input.cbrSummary.matches.length,
+        top_case_ids: input.cbrSummary.matches.map((m) => m.case_id),
+        disclaimer: input.cbrSummary.disclaimer,
+      }
+    : null;
 
   // Additive XAI summary: only read pre-bound explanation persisted on the case state;
   // never fetch latest sensor readings to explain a historical prediction.
@@ -417,6 +435,7 @@ export function buildCaseReport(input: CaseReportInput): CaseReport {
       purchase_orders: purchaseOrders,
     },
     outcomes,
+    ...(cbrEvidence ? { cbr_evidence: cbrEvidence } : {}),
     limitations,
     markdown: mdLines.join('\n'),
   };

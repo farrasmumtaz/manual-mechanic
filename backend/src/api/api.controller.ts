@@ -7,6 +7,7 @@ import { RatePolicy } from '../security/rate-policy';
 import { AnswerDto, AutoDto, DiagnoseDto, DropoutDto, FaultDto, RejectDto } from './operations.dto';
 import { AgentService } from '../agent/agent.service';
 import { buildCaseLifecycleTimeline, computeNextAction, formatMaintenanceOutcomes } from '../agent/case-lifecycle.builder';
+import { retrieveSimilarCases, type CbrCaseRecord } from '../agent/cbr/cbr.engine';
 import { buildCaseReport } from '../agent/case-report.builder';
 import { CaseStore } from '../agent/case.store';
 import { LlmService } from '../agent/llm.service';
@@ -249,6 +250,56 @@ export class ApiController {
     });
 
     return { related, orders: orders.map((order) => ({ ...order, technician: order.technician?.name ?? null })), recent_closed: recentClosed.map((order) => ({ ...order, technician: order.technician?.name ?? null })), preview, procurement_readiness, lifecycle_timeline, next_action, outcomes };
+  }
+
+  @Get('cases/:id/cbr')
+  async caseCbr(@Param('id') id: string) {
+    const c = await this.cases.get(id);
+    if (!c) throw bad('kasus tidak ditemukan', 404);
+    const pump = c.pump_id && this.db.client?.pump?.findUnique
+      ? await this.db.client.pump.findUnique({ where: { id: c.pump_id }, select: { id: true, is_demo: true } })
+      : null;
+    const isDemo = Boolean(pump?.is_demo);
+    const rows = this.db.client?.caseHistory?.findMany
+      ? await this.db.client.caseHistory.findMany({
+          where: isDemo ? {} : { demo_session_id: null },
+          take: 200,
+        })
+      : [];
+    const candidates: CbrCaseRecord[] = (rows ?? []).map((r: any) => ({
+      case_id: String(r.id ?? r.case_id ?? ''),
+      pump_id: String(r.pump_id ?? ''),
+      component_id: r.component_id ?? null,
+      symptoms: r.symptoms ?? null,
+      failure_mode: r.fault ?? null,
+      root_cause: r.root_cause ?? null,
+      maintenance_action: r.action ?? null,
+      spare_parts_used: r.part_used ? [String(r.part_used)] : [],
+      verified: Boolean(r.verified ?? r.verified_by),
+      verified_at: r.verified_at ?? null,
+      outcome_status: r.outcome_status === 'unsuccessful' || r.outcome_status === 'partial' ? r.outcome_status : r.verified_by ? 'successful' : 'unknown',
+      is_demo: Boolean(r.demo_session_id),
+      demo_session_id: r.demo_session_id ?? null,
+      provenance: 'case_history',
+    }));
+    const result = retrieveSimilarCases(
+      {
+        case_id: c.id,
+        pump_id: c.pump_id ?? null,
+        component_id: c.component_id ?? c.state?.evidence_context?.component?.id ?? null,
+        investigation_mode: c.state?.investigation_mode ?? 'sensor_based',
+        symptoms: c.state?.complaint ?? c.summary ?? null,
+        failure_mode: c.fault ?? null,
+        is_demo: isDemo,
+      },
+      candidates,
+    );
+    return {
+      case_id: c.id,
+      pump_id: c.pump_id ?? null,
+      investigation_mode: c.state?.investigation_mode ?? 'sensor_based',
+      ...result,
+    };
   }
 
   @Get('cases/:id/collaboration')
