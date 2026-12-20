@@ -2,6 +2,7 @@ import type { AdaptivePlan } from '../adaptive-planner';
 import type { EvidenceSummary, InvestigationMode } from '../evidence.analyzer';
 import type { MlExplanationBundle } from '../../ml/xai.contract';
 import type { CommunicationSummary } from './message-bus';
+import type { CbrCaseRecord, CbrResult } from '../cbr/cbr.engine';
 
 export type AgentId =
   | 'orchestrator'
@@ -117,6 +118,8 @@ export interface MultiAgentInput {
   /** Optional explicit candidate part name if already known from case context. */
   candidate_part_name?: string | null;
   required_qty?: number;
+  /** Optional pre-authorized CBR candidate records for advisory historical retrieval (0 extra LLM calls). */
+  cbr_candidates?: CbrCaseRecord[];
   /** Optional test/simulation hook to verify unauthorized tool blocking. */
   requested_tool_override?: { agent: AgentId; tool: string; args?: Record<string, any> };
 }
@@ -141,6 +144,7 @@ export interface MultiAgentRunResult {
   evidence_summary: EvidenceSummary | null;
   citations: string[];
   procurement_readiness: Record<string, any> | null;
+  cbr_evidence?: CbrResult | null;
   tasks: AgentTaskResult[];
   collaboration_trace: CollaborationTraceEntry[];
   guardrail_violations: string[];

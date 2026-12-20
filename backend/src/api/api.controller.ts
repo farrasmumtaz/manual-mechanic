@@ -8,6 +8,7 @@ import { AnswerDto, AutoDto, DiagnoseDto, DropoutDto, FaultDto, RejectDto } from
 import { AgentService } from '../agent/agent.service';
 import { buildCaseLifecycleTimeline, computeNextAction, formatMaintenanceOutcomes } from '../agent/case-lifecycle.builder';
 import { retrieveSimilarCases, type CbrCaseRecord } from '../agent/cbr/cbr.engine';
+import { assessLearningFeedback } from '../agent/learning/learning.agent';
 import { buildCaseReport } from '../agent/case-report.builder';
 import { CaseStore } from '../agent/case.store';
 import { LlmService } from '../agent/llm.service';
@@ -250,6 +251,41 @@ export class ApiController {
     });
 
     return { related, orders: orders.map((order) => ({ ...order, technician: order.technician?.name ?? null })), recent_closed: recentClosed.map((order) => ({ ...order, technician: order.technician?.name ?? null })), preview, procurement_readiness, lifecycle_timeline, next_action, outcomes };
+  }
+
+  @Get('cases/:id/learning')
+  async caseLearning(@Param('id') id: string) {
+    const c = await this.cases.get(id);
+    if (!c) throw bad('kasus tidak ditemukan', 404);
+    const pump = c.pump_id && this.db.client?.pump?.findUnique
+      ? await this.db.client.pump.findUnique({ where: { id: c.pump_id }, select: { id: true, is_demo: true } })
+      : null;
+    const isDemo = Boolean(pump?.is_demo);
+    const histRows = this.db.client?.caseHistory?.findMany
+      ? await this.db.client.caseHistory.findMany({
+          where: { ...(c.pump_id ? { pump_id: c.pump_id } : {}), ...(isDemo ? {} : { demo_session_id: null }) },
+          take: 1,
+        })
+      : [];
+    const h = histRows[0];
+    const assessment = assessLearningFeedback({
+      feedback_id: h?.id ? `FB-${h.id}` : `FB-${id}`,
+      case_id: id,
+      asset_id: c.pump_id ?? 'unknown',
+      component_id: c.component_id ?? h?.component_id ?? null,
+      investigation_mode: c.state?.investigation_mode ?? 'sensor_based',
+      original_ml_prediction: c.fault ?? null,
+      symptoms: c.state?.complaint ?? c.summary ?? null,
+      verified_failure_mode: h?.fault ?? null,
+      verified_root_cause: h?.root_cause ?? null,
+      performed_action: h?.action ?? null,
+      post_maintenance_outcome: h?.verified && h?.verified_by ? 'successful' : 'unknown',
+      verification_status: h?.verified && h?.verified_by ? 'verified' : h ? 'pending' : 'unverified',
+      verified_by: h?.verified_by ?? null,
+      verified_at: h?.verified_at ? Math.floor(h.verified_at.getTime() / 1000) : null,
+      is_demo: isDemo,
+    });
+    return assessment;
   }
 
   @Get('cases/:id/cbr')

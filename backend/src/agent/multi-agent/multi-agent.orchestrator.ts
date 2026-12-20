@@ -9,6 +9,7 @@ import {
 } from '../adaptive-planner';
 import { CaseStore } from '../case.store';
 import { analyzeEvidence, type EvidenceSummary } from '../evidence.analyzer';
+import { retrieveSimilarCases, type CbrResult } from '../cbr/cbr.engine';
 import { InternalMessageDispatcher, type CommunicationSummary } from './message-bus';
 import { runSpecialistLlmStep } from './specialist-runner';
 import { ScopedToolExecutor } from './tool-policy';
@@ -319,6 +320,23 @@ export class MultiAgentOrchestrator {
     const manualHits = maintRes.structured_result.manual_hits ?? [];
     const historyCases = maintRes.structured_result.history_cases ?? [];
 
+    // Phase R closure: advisory CBR retrieval when authorized candidates are supplied (0 extra LLM calls).
+    const cbrEvidence: CbrResult | null =
+      Array.isArray(input.cbr_candidates) && input.cbr_candidates.length > 0
+        ? retrieveSimilarCases(
+            {
+              case_id: input.case_id,
+              pump_id: input.pump_id,
+              component_id: component?.id ?? input.component_id ?? null,
+              investigation_mode: mode,
+              symptoms: [input.complaint, input.technician_observation, input.goal].filter(Boolean).join(' '),
+              failure_mode: faultLabel !== 'unknown' ? faultLabel : null,
+              is_demo: Boolean(input.is_demo),
+            },
+            input.cbr_candidates,
+          )
+        : null;
+
     // 3. Build deterministic EvidenceSummary before procurement evaluation.
     const evidenceSummary: EvidenceSummary = analyzeEvidence({
       pumpId: input.pump_id,
@@ -445,6 +463,7 @@ export class MultiAgentOrchestrator {
       totalTokens,
       runStart,
       requiresApproval,
+      cbrEvidence,
     );
   }
 
@@ -862,6 +881,7 @@ export class MultiAgentOrchestrator {
     totalTokens: number,
     runStart: number,
     requiresApproval: boolean,
+    cbrEvidence: CbrResult | null = null,
   ): Promise<MultiAgentRunResult> {
     if (this.cases && typeof this.cases.get === 'function') {
       await this.withCaseLock(input.case_id, async () => {
@@ -906,6 +926,7 @@ export class MultiAgentOrchestrator {
       evidence_summary: evidenceSummary,
       citations,
       procurement_readiness: readiness,
+      ...(cbrEvidence ? { cbr_evidence: cbrEvidence } : {}),
       tasks,
       collaboration_trace: trace,
       guardrail_violations: violations,
