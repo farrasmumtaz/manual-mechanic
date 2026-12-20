@@ -203,7 +203,7 @@ function Workspace({
       <a className="skip-link" href="#main-content">Lewati ke konten utama</a>
       <nav className="rail" aria-label="Navigasi utama">
         <a className="rail-brand" href="/" aria-label="ManualMechanic, buka Tugas saya" onClick={(event) => { if (event.button === 0 && !event.ctrlKey && !event.metaKey && !event.shiftKey && !event.altKey) { event.preventDefault(); go('tugas'); } }}>
-          <span className="brand-mark"><svg width="14" height="14" viewBox="0 0 32 32" aria-hidden="true"><path d="M7 23V9l9 9 9-9v14" fill="none" strokeWidth="3.4" strokeLinecap="round" strokeLinejoin="round" /></svg></span>
+          <svg className="rail-logo" width="34" height="34" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" /><path d="M8 22V10l8 8 8-8v12" fill="none" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" /></svg>
           <span>ManualMechanic<small>Perawatan mesin hidrolik</small></span>
         </a>
         <div className="rail-line">
