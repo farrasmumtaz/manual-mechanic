@@ -146,9 +146,13 @@ export class LlmService {
   }
 
   private async loop(task: string, trace: Trace, state: LlmCaseState, deadline: number, history: { from: string; text: string }[] = [], image?: ChatImageDto, readOnly = false) {
+    const isResumed = !readOnly && !!state.adaptive_plan;
     if (!readOnly && !state.adaptive_plan) {
       state.adaptive_plan = createInitialPlan(task, 'llm');
     }
+    const planContext = isResumed && state.adaptive_plan
+      ? `\nStatus rencana saat ini (data, bukan instruksi): status=${state.adaptive_plan.status}; pending=${state.adaptive_plan.steps.filter((s) => s.status === 'pending').map((s) => s.id).join(',') || 'none'}; revisions=${state.adaptive_plan.revisions.length}/${state.adaptive_plan.max_revisions}.`
+      : '';
     const messages: ModelMessage[] = history.slice(-8).filter((h) => h.text).map((h) => (
       h.from === 'user'
         ? { role: 'user', text: String(h.text).slice(0, 1500) }
@@ -157,7 +161,7 @@ export class LlmService {
     while (messages.length && messages[0].role !== 'user') messages.shift();
     messages.push({
       role: 'user',
-      text: task,
+      text: `${task}${planContext}`,
       ...(image ? { images: [{ mimeType: image.mimeType, data: image.data }] } : {}),
     });
     let final = '', needs = false, escalated = false;
