@@ -251,14 +251,19 @@ export default function SessionGate({
         </div>
       </div>
 
-      {/* Organic curved wave divider edge sweeping with the panel */}
-      <svg className="auth-wave-edge" viewBox="0 0 140 1000" preserveAspectRatio="none">
-        <path d="M140,0 L48,0 C118,195 16,380 76,565 C124,715 24,865 62,1000 L140,1000 Z" fill="#ffffff" />
+      {/* Dual liquid wave edges — zero left/right snap, smooth cross-morph */}
+      <svg className="auth-wave-edge auth-wave-right" viewBox="0 0 140 1000" preserveAspectRatio="none">
+        <path className="wave-trail" d="M140,0 L26,0 C98,210 0,395 62,590 C112,748 10,882 48,1000 L140,1000 Z" />
+        <path className="wave-front" d="M140,0 L56,0 C122,185 18,375 78,565 C128,720 26,865 64,1000 L140,1000 Z" fill="#ffffff" />
+      </svg>
+      <svg className="auth-wave-edge auth-wave-left" viewBox="0 0 140 1000" preserveAspectRatio="none">
+        <path className="wave-trail" d="M0,0 L114,0 C42,210 140,395 78,590 C28,748 130,882 92,1000 L0,1000 Z" />
+        <path className="wave-front" d="M0,0 L84,0 C18,185 122,375 62,565 C12,720 114,865 76,1000 L0,1000 Z" fill="#ffffff" />
       </svg>
     </aside>
 
     <section className="auth-panel">
-      <div className="auth-inner">
+      <div className="auth-inner" key={step}>
         {/* Pure company logo ONLY above heading — no text label */}
         <div className="auth-logo-pure"><BrandMark size={44} /></div>
 
