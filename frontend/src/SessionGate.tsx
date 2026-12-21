@@ -133,18 +133,10 @@ export default function SessionGate({
       {children(effectiveUser, logout, loggingOut, demoSession, refreshDemo)}
     </>;
   }
-  return <main className="auth">
-    <aside className="auth-brand" aria-hidden="true">
-      <span className="auth-ring auth-ring-a" />
-      <span className="auth-ring auth-ring-b" />
-      <span className="auth-ring auth-ring-c" />
-      <div className="auth-brand-mark"><BrandMark size={52} /><span>ManualMechanic</span></div>
-      <p className="auth-brand-line">Manual perawatan, data sensor, dan suku cadang mesin dalam satu tempat.</p>
-    </aside>
-
+  return <main className="auth auth-saas">
     <section className="auth-panel">
       <div className="auth-inner">
-        <div className="auth-logo"><BrandMark size={34} /><span>ManualMechanic</span></div>
+        <div className="auth-logo"><BrandMark size={32} /><span>ManualMechanic</span></div>
 
         {step === 'demo' ? <>
           <button type="button" className="auth-back" disabled={busy} onClick={() => goToStep('login')}>
@@ -206,6 +198,79 @@ export default function SessionGate({
         <div className="auth-language"><LanguageSelect /></div>
       </div>
     </section>
+
+    <aside className="auth-brand" aria-hidden="true">
+      <div className="auth-brand-grid" />
+      <span className="auth-glow auth-glow-a" />
+      <span className="auth-glow auth-glow-b" />
+
+      <div className="auth-showcase">
+        <div className="auth-brand-mark"><BrandMark size={40} /><span>ManualMechanic</span></div>
+        <p className="auth-brand-line">Manual perawatan, data sensor, dan suku cadang mesin dalam satu tempat.</p>
+
+        <div className="auth-preview-stack">
+          <div className="auth-preview-card">
+            <div className="auth-preview-head">
+              <span className="auth-preview-dot" />
+              <span className="auth-preview-bar w-32" />
+              <span className="auth-preview-pill" />
+            </div>
+            <div className="auth-preview-kpis">
+              <div className="auth-preview-kpi">
+                <span className="auth-preview-bar w-14 muted" />
+                <span className="auth-preview-val" />
+                <span className="auth-preview-trend" />
+              </div>
+              <div className="auth-preview-kpi">
+                <span className="auth-preview-bar w-16 muted" />
+                <span className="auth-preview-val short" />
+                <span className="auth-preview-trend ok" />
+              </div>
+              <div className="auth-preview-kpi">
+                <span className="auth-preview-bar w-12 muted" />
+                <span className="auth-preview-val" />
+                <span className="auth-preview-trend warn" />
+              </div>
+            </div>
+            <svg className="auth-preview-chart" viewBox="0 0 360 112" fill="none">
+              <defs>
+                <linearGradient id="mm-chart-fill" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stopColor="#38BDF8" stopOpacity="0.34" />
+                  <stop offset="100%" stopColor="#1D4ED8" stopOpacity="0" />
+                </linearGradient>
+              </defs>
+              <line x1="0" y1="28" x2="360" y2="28" stroke="rgba(255,255,255,0.07)" strokeDasharray="3 4" />
+              <line x1="0" y1="60" x2="360" y2="60" stroke="rgba(255,255,255,0.07)" strokeDasharray="3 4" />
+              <line x1="0" y1="92" x2="360" y2="92" stroke="rgba(255,255,255,0.07)" strokeDasharray="3 4" />
+              <path d="M0 84 C34 78, 52 54, 88 58 C124 62, 144 34, 180 40 C216 46, 236 24, 272 28 C308 32, 330 16, 360 12 L360 112 L0 112 Z" fill="url(#mm-chart-fill)" />
+              <path d="M0 84 C34 78, 52 54, 88 58 C124 62, 144 34, 180 40 C216 46, 236 24, 272 28 C308 32, 330 16, 360 12" stroke="#38BDF8" strokeWidth="2.5" strokeLinecap="round" />
+              <circle cx="180" cy="40" r="4" fill="#0B2545" stroke="#38BDF8" strokeWidth="2.2" />
+              <circle cx="272" cy="28" r="4" fill="#0B2545" stroke="#60A5FA" strokeWidth="2.2" />
+              <circle cx="360" cy="12" r="4" fill="#38BDF8" />
+            </svg>
+            <div className="auth-preview-rows">
+              <div className="auth-preview-row"><span className="auth-preview-sq" /><span className="auth-preview-bar w-40" /><span className="auth-preview-chip" /></div>
+              <div className="auth-preview-row"><span className="auth-preview-sq cobalt" /><span className="auth-preview-bar w-32" /><span className="auth-preview-chip ok" /></div>
+            </div>
+          </div>
+
+          <div className="auth-preview-float">
+            <div className="auth-float-bars">
+              <span style={{ height: '38%' }} />
+              <span style={{ height: '64%' }} />
+              <span style={{ height: '48%' }} />
+              <span style={{ height: '82%' }} />
+              <span style={{ height: '94%' }} />
+              <span style={{ height: '72%' }} />
+            </div>
+            <div className="auth-float-meta">
+              <span className="auth-preview-bar w-20" />
+              <span className="auth-preview-bar w-14 muted" />
+            </div>
+          </div>
+        </div>
+      </div>
+    </aside>
   </main>;
 }
 
