@@ -313,8 +313,8 @@ tr.sel, tr.sel td { background: var(--surface-raised); }
 ol.route { list-style: none; margin: 0; padding-left: 0; padding-right: 0; }
 .station.waiting { --route: var(--warn-line); }
 .station.blocked { --route: var(--bad-line); }
-.route::before { content: ""; position: absolute; left: 8px; right: 8px; top: 10px; height: 3px; border-radius: 3px; background: var(--grid-solid); }
-.route-fill { position: absolute; left: 8px; top: 10px; height: 3px; border-radius: 3px; background: var(--route); width: var(--reach, 0); transition: width 800ms var(--ease); }
+.route::before { content: ""; position: absolute; left: 8px; right: 8px; top: 14px; height: 3px; border-radius: 3px; background: var(--grid-solid); }
+.route-fill { position: absolute; left: 8px; top: 14px; height: 3px; border-radius: 3px; background: var(--route); width: var(--reach, 0); transition: width 800ms var(--ease); }
 .station { position: relative; display: grid; justify-items: center; gap: 8px; text-align: center; min-width: 0; padding: 0 2px; background: none; border: 0; font: inherit; color: inherit; }
 .station:nth-child(2) { justify-items: start; text-align: left; }
 .station:last-child { justify-items: end; text-align: right; }
