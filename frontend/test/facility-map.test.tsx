@@ -5,7 +5,7 @@ import FacilityMap from '../src/components/FacilityMap';
 import { api } from '../src/api';
 import type { Overview, Pump } from '../src/types';
 
-vi.mock('../src/components/FacilityScene', () => ({ default: ({ zoom, rotation, tilt, selectedItem, onSelectItem, focusSelected }: { zoom: number; rotation: number; tilt: number; selectedItem: { id: string } | null; onSelectItem: (item: { kind: 'part'; id: string }) => void; focusSelected: boolean }) => <div data-testid="scene" data-tilt={Math.round(tilt)} data-item={selectedItem?.id ?? ''} onClick={() => onSelectItem({ kind: 'part', id: 'comp_pump' })} data-zoom={zoom} data-rotation={rotation} data-focus-selected={String(focusSelected)}>Peta tersedia</div> }));
+vi.mock('../src/components/FacilityScene', () => ({ default: ({ zoom, rotation, tilt, selectedItem, onSelectItem, focusSelected, zone, onSelectZone }: { zone: string | null; onSelectZone: (id: 'warehouse') => void; zoom: number; rotation: number; tilt: number; selectedItem: { id: string } | null; onSelectItem: (item: { kind: 'part'; id: string }) => void; focusSelected: boolean }) => <div data-testid="scene" data-tilt={Math.round(tilt)} data-item={selectedItem?.id ?? ''} onClick={() => onSelectItem({ kind: 'part', id: 'comp_pump' })} data-zoom={zoom} data-rotation={rotation} data-focus-selected={String(focusSelected)} data-zone={zone ?? ''} onDoubleClick={() => onSelectZone('warehouse')}>Peta tersedia</div> }));
 afterEach(cleanup);
 
 it('selects an actual unit and keeps its unavailable status and case accessible', () => {
@@ -138,4 +138,25 @@ it('shows the same part alone when it is picked from the text list', async () =>
   expect(scene.getAttribute('data-item')).toBe('comp_valve');
   expect(button.getAttribute('aria-pressed')).toBe('true');
   list.mockRestore(); detail.mockRestore();
+});
+
+it('moves to a room, and goes back when it is chosen again, reset, or a machine is opened', async () => {
+  const pump: Pump = { id: 'Pump-01', name: 'Press', location: 'Produksi', model: 'HPU', criticality: 'tinggi', status: { state: 'normal' }, open_work_orders: 0, open_case: null };
+  const ov: Overview = { pumps: [pump], auto: false, llm_available: false, llm_model: null, db: 'test', tick_seconds: 3, simulator: false, ml: { ok: true }, fault_labels: {} };
+  const map = (selected: string | null) => <FacilityMap ov={ov} selected={selected} onSelect={() => {}} onOpenCase={() => {}} onOpenUnit={() => {}} />;
+  const view = render(map(null));
+  const scene = await screen.findByTestId('scene');
+  const zone = () => scene.getAttribute('data-zone');
+  fireEvent.doubleClick(scene);
+  expect(zone()).toBe('warehouse');
+  expect(Number(scene.getAttribute('data-zoom'))).toBeGreaterThan(1);
+  expect(screen.getByText('Peta menampilkan Gudang.')).toBeTruthy();
+  fireEvent.doubleClick(scene);
+  expect([zone(), scene.getAttribute('data-zoom')]).toEqual(['', '1']);
+  fireEvent.doubleClick(scene);
+  fireEvent.click(screen.getByRole('button', { name: 'Reset tampilan' }));
+  expect(zone()).toBe('');
+  fireEvent.doubleClick(scene);
+  view.rerender(map('Pump-01'));
+  expect(zone()).toBe('');
 });

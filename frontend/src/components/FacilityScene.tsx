@@ -9,9 +9,12 @@ import { FactoryProps, PipeRack } from './FactoryProps';
 import { ConcreteFloor, MachineBay, MachinePlinth, zoneOf } from './FacilityFloor';
 import { BayOutline, FloorGlow, StackLight } from './StatusBeacon';
 import { MachineLabel } from './MachineLabel';
+import { FacilityZones, ZoneLabels, type ZonePage } from './FacilityZones';
 import { TechnicianCrew, type CrewLayout } from './TechnicianCrew';
 import { ZOOM_MS, easeInOutCubic, environmentOpacity, type ExplosionPhase } from '../scene/explosionStateMachine';
 import { DEFAULT_TILT, EXPLODED_BOUNDS, MIN_OVERVIEW_TILT, type SensorGroup } from '../scene/hydraulicConfig';
+import { floorCorners, siteBounds, siteCenter, siteCorners, siteHalfExtent, zoneLayout, type SiteBounds, type ZoneId } from '../scene/facilityZones';
+import type { Tab } from '../navigation';
 import type { IsolatedBounds, ProjectedCalloutResult, SelectedSceneItem } from '../scene/DetailedHydraulicUnit';
 import type { PartTelemetryState, SensorTelemetryState } from '../scene/useHydraulicMlData';
 
@@ -43,6 +46,7 @@ function applyFade(root: Object3D, opacity: number) {
     for (const m of Array.isArray(material) ? material : [material]) {
       const ud = m.userData;
       if (ud.fadeBase === undefined) {
+        if (!fading) continue;
         ud.fadeBase = m.opacity;
         ud.fadeTransparent = m.transparent;
         ud.fadeDepthWrite = m.depthWrite;
@@ -61,7 +65,8 @@ function applyFade(root: Object3D, opacity: number) {
 /** Fades its children with the explode phases instead of popping them in and out. */
 function FadeGroup({ phase, phaseStartMs, instant, children }: { phase: ExplosionPhase; phaseStartMs: number; instant: boolean; children: ReactNode }) {
   const ref = useRef<Group>(null);
-  const last = useRef(1);
+  // Starts unset: models kept by the loader can come back still transparent from the last fade-out.
+  const last = useRef(NaN);
   const { invalidate } = useThree();
   useEffect(() => { invalidate(); }, [phase, phaseStartMs, invalidate]);
   useFrame(() => {
@@ -77,7 +82,11 @@ function FadeGroup({ phase, phaseStartMs, instant, children }: { phase: Explosio
 }
 
 
-const CAMERA_DISTANCE = Math.hypot(10, 12, 12);
+/** Far enough back that no room is ever cut off by the camera; the view is orthographic, so size does not change. */
+const CAMERA_DISTANCE = 40;
+/** Below this canvas width the overview frames the machines only; the rooms run off the edges so machines stay big enough to tap. */
+const PHONE_WIDTH = 700;
+const BASE_HEADING = Math.atan2(10, 12);
 
 /** CameraController: smooth 800 ms easeInOutCubic zoom transition without per-frame React state updates. */
 function Camera({
@@ -85,8 +94,9 @@ function Camera({
   zoom,
   rotation,
   tilt,
-  width,
-  depth,
+  corners,
+  center,
+  lookY,
   isExploding,
   isolated,
   reducedMotion,
@@ -97,8 +107,11 @@ function Camera({
   rotation: number;
   /** Camera height in degrees: 90 looks straight down, below 0 looks up from underneath. */
   tilt: number;
-  width: number;
-  depth: number;
+  /** Corners of the whole site and the ground point the overview is centred on. */
+  corners: [number, number, number][];
+  center: [number, number];
+  /** Height the camera looks at when no machine is open. */
+  lookY: number;
   isExploding: boolean;
   isolated: IsolatedBounds | null;
   reducedMotion: boolean;
@@ -111,15 +124,14 @@ function Camera({
   const rise = Math.max(Math.sin(DEFAULT_TILT * Math.PI / 180), Math.abs(Math.sin(elevation)));
   const run = Math.cos(elevation);
   const horizontal = CAMERA_DISTANCE * run;
-  const heading = Math.atan2(10, 12) + angle;
+  const heading = BASE_HEADING + angle;
   const xOffset = horizontal * Math.sin(heading);
   const zOffset = horizontal * Math.cos(heading);
   const projectedWidth = (w: number, d: number) => w * Math.abs(Math.cos(heading)) + d * Math.abs(Math.sin(heading));
   const projectedHeight = (w: number, d: number, h: number) => (w * Math.abs(Math.sin(heading)) + d * Math.abs(Math.cos(heading))) * rise + h * run;
 
-  const overviewProjectedWidth = projectedWidth(width, depth);
-  const overviewProjectedHeight = projectedHeight(width, depth, 2.5);
-  const overviewZoom = Math.min(Math.max(1, size.width - (size.width < 700 ? 50 : 100)) / overviewProjectedWidth, Math.max(1, size.height - 40) / overviewProjectedHeight) * zoom;
+  const [halfW, halfH] = siteHalfExtent(corners, center, heading, rise, run);
+  const overviewZoom = Math.min(Math.max(1, size.width - (size.width < PHONE_WIDTH ? 50 : 100)) / (2 * halfW), Math.max(1, size.height - 40) / (2 * halfH)) * zoom;
 
   const expProjectedWidth = projectedWidth(EXPLODED_BOUNDS.width, EXPLODED_BOUNDS.depth);
   const expProjectedHeight = projectedHeight(EXPLODED_BOUNDS.width, EXPLODED_BOUNDS.depth, EXPLODED_BOUNDS.height);
@@ -134,7 +146,7 @@ function Camera({
     : 0;
 
   const targetZoom = isolated ? isolatedZoom : isExploding ? explodedZoom : overviewZoom;
-  const targetY = isolated ? isolated.center[1] : isExploding ? EXPLODED_BOUNDS.centerY : 0;
+  const targetY = isolated ? isolated.center[1] : isExploding ? EXPLODED_BOUNDS.centerY : lookY;
   const camY = targetY + CAMERA_DISTANCE * Math.sin(elevation);
 
   const anim = useRef<{
@@ -221,8 +233,8 @@ const ZOOM_PER_NOTCH = 0.15;
  * sideways and up or down, the wheel
  * zooms (up = in), and right-drag or shift-drag (or a one-finger drag when zoomed in) pans. A drag never counts as a click.
  */
-function MapControls({ panEnabled, focus, width, depth, setPan, onRotate, onTilt, onZoom }: {
-  panEnabled: boolean; focus: [number, number]; width: number; depth: number;
+function MapControls({ panEnabled, focus, bounds, setPan, onRotate, onTilt, onZoom }: {
+  panEnabled: boolean; focus: [number, number]; bounds: SiteBounds;
   setPan: Dispatch<SetStateAction<[number, number]>>;
   onRotate?: (quarterTurns: number) => void;
   onTilt?: (degrees: number) => void;
@@ -256,7 +268,7 @@ function MapControls({ panEnabled, focus, width, depth, setPan, onRotate, onTilt
       const dy = (forward.y > 0 ? -rawDy : rawDy) / camera.zoom;
       const vx = -forward.x, vz = -forward.z, length = Math.hypot(vx, vz) || 1;
       const rightX = vz / length, rightZ = -vx / length;
-      setPan(([x, z]) => [Math.max(-width / 2 - focus[0], Math.min(width / 2 - focus[0], x - dx * rightX + dy * vx / length)), Math.max(-depth / 2 - focus[1], Math.min(depth / 2 - focus[1], z - dx * rightZ + dy * vz / length))]);
+      setPan(([x, z]) => [Math.max(bounds.minX - focus[0], Math.min(bounds.maxX - focus[0], x - dx * rightX + dy * vx / length)), Math.max(bounds.minZ - focus[1], Math.min(bounds.maxZ - focus[1], z - dx * rightZ + dy * vz / length))]);
     };
     const up = (event: PointerEvent) => { if (drag?.id === event.pointerId) { suppressClick = drag.moved; drag = null; canvas.style.cursor = ''; } };
     const click = (event: MouseEvent) => { if (suppressClick) { event.stopImmediatePropagation(); event.preventDefault(); suppressClick = false; } };
@@ -274,7 +286,7 @@ function MapControls({ panEnabled, focus, width, depth, setPan, onRotate, onTilt
       canvas.removeEventListener('pointerdown', down); canvas.removeEventListener('pointermove', move); canvas.removeEventListener('pointerup', up); canvas.removeEventListener('pointercancel', up);
       canvas.removeEventListener('click', click, true); canvas.removeEventListener('contextmenu', menu); canvas.removeEventListener('wheel', wheel);
     };
-  }, [camera, gl, panEnabled, focus[0], focus[1], width, depth, setPan, onRotate, onTilt, onZoom]);
+  }, [camera, gl, panEnabled, focus[0], focus[1], bounds, setPan, onRotate, onTilt, onZoom]);
   return null;
 }
 
@@ -332,6 +344,13 @@ function HydraulicUnit({ dimmed, highlight = false }: { dimmed: boolean; highlig
   return <primitive object={scene} position={[0, 0.17, 0]} />;
 }
 
+/** Tells the scene, which sits outside the canvas, whether the canvas is phone-sized. */
+function WatchWidth({ onPhone }: { onPhone: (phone: boolean) => void }) {
+  const phone = useThree((state) => state.size.width < PHONE_WIDTH);
+  useLayoutEffect(() => { onPhone(phone); }, [onPhone, phone]);
+  return null;
+}
+
 function RefreshShadows({ layout }: { layout: string }) {
   const { gl, invalidate } = useThree();
   useLayoutEffect(() => { gl.shadowMap.needsUpdate = true; invalidate(); }, [gl, invalidate, layout]);
@@ -360,6 +379,7 @@ function Machine({
   active,
   dimmed,
   isExploding,
+  labelled,
   index,
   direction,
   onSelect,
@@ -382,6 +402,8 @@ function Machine({
   active: boolean;
   dimmed: boolean;
   isExploding: boolean;
+  /** Off while the camera is on a room, where enlarged machine labels would cover the panels. */
+  labelled: boolean;
   index: number;
   direction: [number, number];
   onSelect: (id: string) => void;
@@ -473,7 +495,7 @@ function Machine({
           <BayOutline selected={active} hovered={hovered} dark={dark} />
         </FadeGroup>
       )}
-      {!isExploding && (
+      {!isExploding && labelled && (
         <>
           <MachineLabel position={[direction[0] * 0.95, 0.2, direction[1] * 1.85]} compact={size.width <= 700} pump={pump} hovered={hovered} active={active} dimmed={dimmed} onSelect={onSelect} />
         </>
@@ -507,6 +529,10 @@ export default function FacilityScene({
   onSelectItem,
   onProjectCallouts,
   skipAnimation = false,
+  zone = null,
+  onSelectZone,
+  zonePages = [],
+  onOpenPage,
 }: {
   pumps: Pump[];
   selected: string | null;
@@ -535,6 +561,12 @@ export default function FacilityScene({
   onSelectItem?: (item: SelectedSceneItem) => void;
   onProjectCallouts?: (result: ProjectedCalloutResult) => void;
   skipAnimation?: boolean;
+  /** Room the camera is looking at. */
+  zone?: ZoneId | null;
+  onSelectZone?: (id: ZoneId) => void;
+  /** Pages this user may open from a room label. */
+  zonePages?: ZonePage[];
+  onOpenPage?: (page: Tab) => void;
 }) {
   const columns = Math.max(2, Math.ceil(Math.sqrt(pumps.length)));
   const rows = Math.ceil(pumps.length / columns);
@@ -545,7 +577,23 @@ export default function FacilityScene({
   };
   const selectedIndex = pumps.findIndex((pump) => pump.id === selected);
   const [isolated, setIsolated] = useState<IsolatedBounds | null>(null);
-  const baseFocus: [number, number] = isolated ? [isolated.center[0], isolated.center[2]] : selectedIndex < 0 || !focusSelected ? [0, 0] : position(selectedIndex);
+  const slabW = columns * 3.6 + 3.2;
+  const slabD = rows * 4.3 + 3.2;
+  const [phone, setPhone] = useState(false);
+  const site = useMemo(() => {
+    const corners = phone ? floorCorners(slabW, slabD) : siteCorners(slabW, slabD);
+    const elevation = DEFAULT_TILT * Math.PI / 180;
+    const bounds = siteBounds(slabW, slabD);
+    return {
+      corners, bounds,
+      center: phone ? [0, 0] as [number, number] : siteCenter(corners, BASE_HEADING, Math.sin(elevation), Math.cos(elevation)),
+      reach: Math.hypot(Math.max(-bounds.minX, bounds.maxX), Math.max(-bounds.minZ, bounds.maxZ)),
+      zones: zoneLayout(slabW, slabD),
+    };
+  }, [slabW, slabD, phone]);
+  const baseFocus: [number, number] = isolated ? [isolated.center[0], isolated.center[2]]
+    : zone && explosionPhase === 'overview' ? [site.zones[zone].x, site.zones[zone].z]
+      : selectedIndex < 0 || !focusSelected ? site.center : position(selectedIndex);
   const focus: [number, number] = [baseFocus[0] + pan[0], baseFocus[1] + pan[1]];
   const angle = rotation * Math.PI / 2;
   const direction: [number, number] = [Math.sign(10 * Math.cos(angle) + 12 * Math.sin(angle)), Math.sign(12 * Math.cos(angle) - 10 * Math.sin(angle))];
@@ -559,8 +607,6 @@ export default function FacilityScene({
     return () => { window.clearTimeout(timer); document.removeEventListener('visibilitychange', update); };
   }, [alertKey, hasAlert, reducedMotion]);
   const layout = JSON.stringify(pumps.map((pump) => [pump.id, pump.location]));
-  const slabW = columns * 3.6 + 3.2;
-  const slabD = rows * 4.3 + 3.2;
   const padRects = pumps.map((_, index) => { const [x, z] = position(index); return { x: x + 0.2, z: z + 0.45, w: 3.3, d: 3.5 }; });
   // Fixed against the wall that is at the back in the starting view, so it never jumps while the map turns.
   const benchSide = 1;
@@ -596,11 +642,12 @@ export default function FacilityScene({
       onCreated={({ gl }) => { gl.shadowMap.autoUpdate = false; gl.shadowMap.needsUpdate = true; }}
       onPointerMissed={() => { if (selectedItem && isExploding) onSelectItem?.(null); else if (isExploding) onRequestClose?.(); }}
     >
-      <Camera focus={focus} zoom={zoom} rotation={rotation} tilt={isExploding ? tilt : Math.max(MIN_OVERVIEW_TILT, tilt)} width={slabW} depth={slabD} isExploding={isExploding} isolated={isolated} reducedMotion={reducedMotion} skipAnimation={skipAnimation} />
-      <MapControls panEnabled={zoom > 1} focus={baseFocus} width={slabW} depth={slabD} setPan={setPan} onRotate={onRotate} onTilt={onTilt} onZoom={onZoom} />
+      <WatchWidth onPhone={setPhone} />
+      <Camera focus={focus} zoom={zoom} rotation={rotation} tilt={isExploding ? tilt : Math.max(MIN_OVERVIEW_TILT, tilt)} corners={site.corners} center={site.center} lookY={zone && !isExploding ? site.zones[zone].height / 2 : 0} isExploding={isExploding} isolated={isolated} reducedMotion={reducedMotion} skipAnimation={skipAnimation} />
+      <MapControls panEnabled={zoom > 1} focus={baseFocus} bounds={site.bounds} setPan={setPan} onRotate={onRotate} onTilt={onTilt} onZoom={onZoom} />
       <RefreshShadows layout={`${layout}-${rotation}-${dark ? 'd' : 'l'}-${isExploding ? 'e' : 'o'}`} />
       <hemisphereLight args={dark ? ['#93a8b8', '#22282e', isExploding ? 0.7 : 0.55] : ['#f1f3ef', '#a39d92', isExploding ? 0.78 : 0.62]} />
-      <directionalLight position={[8, 12, 6]} color={dark ? '#dfe8ff' : '#fff0da'} intensity={dark ? (isExploding ? 1.75 : 1.35) : (isExploding ? 2.1 : 1.7)} castShadow shadow-mapSize-width={1024} shadow-mapSize-height={1024} shadow-camera-left={-slabW} shadow-camera-right={slabW} shadow-camera-top={slabD} shadow-camera-bottom={-slabD} shadow-bias={-0.0004} shadow-normalBias={0.02} />
+      <directionalLight position={[8, 12, 6]} color={dark ? '#dfe8ff' : '#fff0da'} intensity={dark ? (isExploding ? 1.75 : 1.35) : (isExploding ? 2.1 : 1.7)} castShadow shadow-mapSize-width={2048} shadow-mapSize-height={2048} shadow-camera-left={-site.reach} shadow-camera-right={site.reach} shadow-camera-top={site.reach} shadow-camera-bottom={-site.reach} shadow-camera-near={-20} shadow-bias={-0.0004} shadow-normalBias={0.02} />
       {isExploding && (
         <>
           <directionalLight position={[-8, 6, 5]} intensity={dark ? 0.85 : 0.95} color={dark ? '#bae6fd' : '#e0f2fe'} />
@@ -631,10 +678,12 @@ export default function FacilityScene({
           {Array.from({ length: columns }, (_, index) => <mesh key={index} position={[(index - (columns - 1) / 2) * 3.6 + 1.5, 0.055, 0]} receiveShadow><boxGeometry args={[0.12, 0.03, slabD - 1]} /><meshStandardMaterial color={railColor} metalness={0.4} /></mesh>)}
           {pumps.map((pump, index) => { const [x, z] = position(index); return <group key={pump.id} position={[x + 1.35, 0, z]}><mesh position={[0, 0.055, 0]}><boxGeometry args={[0.42, 0.03, 0.12]} /><meshStandardMaterial color={railColor} metalness={0.4} /></mesh><mesh position={[-0.18, 0.2, 0]}><boxGeometry args={[0.09, 0.3, 0.09]} /><meshStandardMaterial color={railColor} metalness={0.4} /></mesh></group>; })}
           <FactoryProps width={slabW} depth={slabD} keepOut={keepOut} direction={direction} />
+          <FacilityZones slabW={slabW} slabD={slabD} dark={dark} />
           <TechnicianCrew layout={crewLayout} reducedMotion={reducedMotion} />
           <ContactShadows key={`${layout}-${rotation}-${dark ? 'd' : 'l'}`} position={[0, 0.16, 0]} scale={[slabW, slabD]} opacity={dark ? 0.45 : 0.3} blur={2.5} far={4} resolution={512} frames={1} />
         </FadeGroup>
       )}
+      {!isExploding && onSelectZone && <ZoneLabels phone={phone} slabW={slabW} slabD={slabD} active={zone} pages={zonePages} onSelect={onSelectZone} onOpenPage={onOpenPage} />}
       {isExploding && !isolated && (
         <ContactShadows
           key={`studio-${selected ?? 'none'}-${dark ? 'd' : 'l'}`}
@@ -659,6 +708,7 @@ export default function FacilityScene({
             active={isActive}
             dimmed={isExploding && !isActive}
             isExploding={isExploding}
+            labelled={!zone}
             index={index}
             direction={direction}
             onSelect={onSelect}

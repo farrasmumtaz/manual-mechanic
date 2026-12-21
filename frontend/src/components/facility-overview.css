@@ -9,3 +9,8 @@
 @media (max-width: 640px) {
   .unit-chip.unit-card { min-width: 0; max-width: 150px; padding: 3px 6px; }
 }
+/* Room labels: the name focuses the room, the buttons beside it open its pages. */
+.zone-label { display: flex; align-items: center; gap: 4px; }
+@media (max-width: 640px) { .zone-label { flex-direction: column; } }
+.zone-chip, .zone-link { font-family: var(--font-sans, inherit); }
+.zone-link { color: var(--accent-ink); }

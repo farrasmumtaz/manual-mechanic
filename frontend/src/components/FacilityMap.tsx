@@ -27,6 +27,9 @@ import {
   SENSOR_GROUP_LABELS,
   type SensorGroup,
 } from '../scene/hydraulicConfig';
+import { ZONES, type ZoneId } from '../scene/facilityZones';
+import type { ZonePage } from './FacilityZones';
+import type { Tab } from '../navigation';
 import { useHydraulicMlData } from '../scene/useHydraulicMlData';
 import type { ProjectedCalloutResult, SelectedSceneItem } from '../scene/DetailedHydraulicUnit';
 
@@ -41,13 +44,14 @@ class SceneBoundary extends Component<{ children: ReactNode }, { failed: boolean
   render() { return this.state.failed ? <div className="facility-placeholder" role="status">Peta 3D tidak dapat ditampilkan di browser ini. Pilih mesin dari daftar di bawah.</div> : this.props.children; }
 }
 
-export default function FacilityMap({ ov, updated, freshness, demoRole = false, selected, onSelect, onOpenCase, onOpenUnit, onOpenProcurement, onOpenGuide, onChanged }: { ov: Overview; updated?: number | null; freshness?: ReactNode; demoRole?: boolean; selected: string | null; onSelect: (id: string | null) => void; onOpenCase: (id: string) => void; onOpenUnit: (id: string) => void; onOpenProcurement?: (pumpId: string, componentId: string) => void; onOpenGuide?: () => void; onChanged?: () => void }) {
+export default function FacilityMap({ ov, updated, freshness, demoRole = false, selected, onSelect, onOpenCase, onOpenUnit, onOpenProcurement, onOpenGuide, onChanged, zonePages, onOpenPage }: { ov: Overview; updated?: number | null; freshness?: ReactNode; demoRole?: boolean; selected: string | null; onSelect: (id: string | null) => void; onOpenCase: (id: string) => void; onOpenUnit: (id: string) => void; onOpenProcurement?: (pumpId: string, componentId: string) => void; onOpenGuide?: () => void; onChanged?: () => void; zonePages?: ZonePage[]; onOpenPage?: (page: Tab) => void }) {
   const { theme } = useTheme();
   const scenePumps = useMemo(() => ov.pumps.map(mapPump), [ov.pumps]);
   const [zoom, setZoom] = useState(1);
   const [rotation, setRotation] = useState(0);
   const [tilt, setTilt] = useState(DEFAULT_TILT);
   const [pan, setPan] = useState<[number, number]>([0, 0]);
+  const [zone, setZone] = useState<ZoneId | null>(null);
   const [announcement, setAnnouncement] = useState('');
   const [focusSelection, setFocusSelection] = useState(true);
   const [skipAnimation, setSkipAnimation] = useState(false);
@@ -125,6 +129,7 @@ export default function FacilityMap({ ov, updated, freshness, demoRole = false, 
     setSelectedComponentId(null);
     setProjectedCallouts(null);
     if (selected) {
+      setZone(null);
       setZoom(2);
       setPan([0, 0]);
       setFocusSelection(true);
@@ -137,7 +142,7 @@ export default function FacilityMap({ ov, updated, freshness, demoRole = false, 
     }
   }, [selected, immediate]);
 
-  useEffect(() => { if (zoom <= 1) setPan([0, 0]); }, [zoom]);
+  useEffect(() => { if (zoom <= 1) { setPan([0, 0]); setZone(null); } }, [zoom]);
 
   /** Show one part or sensor on its own, or everything again when `item` is null. Opens the machine first if it is closed. */
   const selectSceneItem = useCallback((item: SelectedSceneItem, componentId: string | null = null) => {
@@ -212,7 +217,18 @@ export default function FacilityMap({ ov, updated, freshness, demoRole = false, 
     setZoom(2);
     setPan([0, 0]);
     setFocusSelection(true);
+    setZone(null);
     onSelect(id);
+  };
+
+  /** Move the camera to a room; choosing the same room again goes back to the whole map. */
+  const selectZone = (id: ZoneId) => {
+    const next = zone === id ? null : id;
+    setZone(next);
+    setFocusSelection(false);
+    setZoom(next ? 1.7 : 1);
+    setPan([0, 0]);
+    setAnnouncement(next ? `Peta menampilkan ${ZONES.find((item) => item.id === next)!.label}.` : 'Seluruh peta ditampilkan.');
   };
 
   const handleSkipAnimation = () => {
@@ -314,6 +330,10 @@ export default function FacilityMap({ ov, updated, freshness, demoRole = false, 
                 onSelectItem={selectSceneItem}
                 onProjectCallouts={setProjectedCallouts}
                 skipAnimation={skipAnimation}
+                zone={zone}
+                onSelectZone={selectZone}
+                zonePages={zonePages}
+                onOpenPage={onOpenPage}
               />
             </Suspense></SceneBoundary>
             {pump && explosion.phase === 'exploded' && (
