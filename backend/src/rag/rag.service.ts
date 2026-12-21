@@ -9,8 +9,10 @@ import { TypeScriptC2RagEngine } from './typescript-c2-rag.engine';
 import { TypeScriptC3RagEngine } from './typescript-c3-rag.engine';
 import { OptimizedIndexDiagnostics, TypeScriptOptimizedRagEngine } from './typescript-optimized-rag.engine';
 import { STOP, tokens, TypeScriptRagEngine } from './typescript-rag.engine';
+import { loadScientificPilot, ScientificMetadata, ScientificPilotOptions, ScientificPilotReport } from './scientific-pilot';
 
 export { STOP, tokens };
+export const MIN_EVIDENCE_SCORE = 0.08;
 
 export interface Hit {
   source: string; locator: string; heading: string; score: number; kind: string; citation: string; text: string;
@@ -18,6 +20,7 @@ export interface Hit {
   scope?: 'general' | 'specific';
   document?: Omit<ManualMetadata, 'applicability'>;
   location?: CitationLocation;
+  scientific?: ScientificMetadata;
 }
 type CitationLocation = { section?: string; pdf_page?: number; printed_page?: string };
 interface ManualMetadata {
@@ -42,6 +45,7 @@ export interface KnowledgeExploreFilters {
   model?: string;
   series?: string;
   scope?: 'general' | 'specific';
+  source_kind?: 'manual' | 'scientific';
 }
 
 export interface KnowledgeDocumentSummary {
@@ -62,7 +66,7 @@ export interface KnowledgeDocumentSummary {
   chunk_count: number;
   sections: { section: string; heading: string; pdf_page?: number; printed_page?: string }[];
 }
-interface ManualComponent {
+export interface ManualComponent {
   id: string;
   manufacturer: string | null;
   model: string | null;
@@ -71,17 +75,20 @@ interface ManualComponent {
 }
 interface Chunk {
   id: string;
-  source: string; file: string; locator: string; heading: string; text: string; kind: 'manual' | 'history';
+  source: string; file: string; locator: string; heading: string; text: string; kind: 'manual' | 'history' | 'scientific';
   pump_id?: string; fault?: string;
   component_id?: string;
   manual?: ManualMetadata;
   location?: CitationLocation;
+  scientific?: ScientificMetadata;
 }
 
 export interface RagServiceOptions {
   engine?: RagEngineKind;
   allowFallback?: boolean;
   nativeModulePath?: string;
+  knowledgeDir?: string;
+  scientificPilot?: ScientificPilotOptions;
 }
 
 interface CorpusSnapshot {
@@ -117,10 +124,14 @@ export class RagService {
   private readonly engine: RagSearchEngine;
   private snapshot: CorpusSnapshot = { version: 0, chunks: [], chunkById: new Map() };
   private buildInFlight: Promise<number> | null = null;
+  private scientificReport: ScientificPilotReport | null = null;
 
-  constructor(private db: DbService, @Optional() options?: RagServiceOptions) {
+  constructor(private db: DbService, @Optional() private readonly options?: RagServiceOptions) {
     this.requestedEngine = options?.engine ?? CONFIG.RAG_ENGINE;
     const allowFallback = options?.allowFallback ?? CONFIG.RAG_ENGINE_FALLBACK;
+    if (options?.scientificPilot && this.requestedEngine !== 'typescript-c3') {
+      throw new Error('Scientific pilot requires the existing TypeScript-C3 engine.');
+    }
 
     if (this.requestedEngine === 'rust') {
       try {
@@ -194,15 +205,18 @@ export class RagService {
 
   private manualChunks(): Chunk[] {
     const out: Chunk[] = [];
-    if (!fs.existsSync(CONFIG.KNOWLEDGE_DIR)) return out;
-    for (const f of fs.readdirSync(CONFIG.KNOWLEDGE_DIR).filter((x) => x.endsWith('.md')).sort()) {
-      const text = fs.readFileSync(path.join(CONFIG.KNOWLEDGE_DIR, f), 'utf8');
-      const sidecar = path.join(CONFIG.KNOWLEDGE_DIR, f.replace(/\.md$/, '.json'));
+    const knowledgeDir = this.options?.knowledgeDir ?? CONFIG.KNOWLEDGE_DIR;
+    if (!fs.existsSync(knowledgeDir)) return out;
+    for (const f of fs.readdirSync(knowledgeDir).filter((x) => x.endsWith('.md')).sort()) {
+      const text = fs.readFileSync(path.join(knowledgeDir, f), 'utf8');
+      const sidecar = path.join(knowledgeDir, f.replace(/\.md$/, '.json'));
       let manual: ManualMetadata = { scope: 'general' };
       let locations: Record<string, CitationLocation> = {};
       if (fs.existsSync(sidecar)) {
         try {
           const metadata = JSON.parse(fs.readFileSync(sidecar, 'utf8')) as ManualMetadata & { locations?: Record<string, CitationLocation> };
+          // Papers require the explicit reviewed loader; they must never masquerade as manuals.
+          if ('bibliography' in metadata) continue;
           const { locations: sections, ...document } = metadata;
           manual = document;
           locations = sections ?? {};
@@ -252,6 +266,8 @@ export class RagService {
         pump_id: h.pump_id, fault: h.fault, component_id: h.component_id ?? undefined,
       });
     }
+    const scientific = this.options?.scientificPilot ? loadScientificPilot(this.options.scientificPilot) : null;
+    if (scientific) chunks.push(...scientific.chunks);
 
     const chunkById = new Map<string, Chunk>();
     const engineInputs = chunks.map((c) => {
@@ -269,10 +285,15 @@ export class RagService {
       chunks,
       chunkById,
     };
+    this.scientificReport = scientific?.report ?? null;
     return chunks.length;
   }
 
-  private collectEligible(snap: CorpusSnapshot, kind?: 'manual' | 'history', component?: ManualComponent): { eligibleIds: string[]; eligibleSet: Set<string> } {
+  getScientificPilotReport(): ScientificPilotReport | null {
+    return this.scientificReport && JSON.parse(JSON.stringify(this.scientificReport)) as ScientificPilotReport | null;
+  }
+
+  private collectEligible(snap: CorpusSnapshot, kind?: 'manual' | 'history' | 'scientific', component?: ManualComponent): { eligibleIds: string[]; eligibleSet: Set<string> } {
     const eligibleIds: string[] = [];
     const eligibleSet = new Set<string>();
     for (const c of snap.chunks) {
@@ -299,7 +320,12 @@ export class RagService {
         document_number: c.manual.document_number, revision: c.manual.revision,
         url: c.manual.url,
       };
-      const citation = [
+      const citation = c.scientific ? [
+        'Scientific paper (general research; not asset applicability)', c.source,
+        `${c.scientific.authors.join('; ')} (${c.scientific.year})`, `DOI https://doi.org/${c.scientific.doi}`,
+        `halaman PDF ${c.location?.pdf_page}`, c.location?.printed_page,
+        `license ${c.scientific.license}`, `chunk ${c.scientific.chunk_id}`,
+      ].filter(Boolean).join(', ') : [
         c.source, document?.document_number, document?.revision && `rev. ${document.revision}`, c.locator,
         c.location?.pdf_page && `halaman PDF ${c.location.pdf_page}`,
         c.location?.printed_page && `halaman cetak ${c.location.printed_page}`,
@@ -307,18 +333,50 @@ export class RagService {
       ].filter(Boolean).join(', ');
       return {
         source: c.source, locator: c.locator, heading: c.heading, score: Math.round(hit.score * 1000) / 1000, kind: c.kind,
-        citation, text: c.text.slice(0, 700), pump_id: c.pump_id, fault: c.fault,
-        scope: document?.scope, document, location: c.location,
+        citation, text: c.scientific ? c.text : c.text.slice(0, 700), pump_id: c.pump_id, fault: c.fault,
+        scope: c.scientific ? 'general' : document?.scope, document,
+        location: c.scientific && c.location ? { ...c.location } : c.location,
+        scientific: c.scientific && { ...c.scientific, authors: [...c.scientific.authors],
+          source_spans: c.scientific.source_spans.map(span => ({ ...span })) },
       };
     });
   }
 
-  async search(query: string, k = 3, kind?: 'manual' | 'history', component?: ManualComponent): Promise<Hit[]> {
+  async search(query: string, k = 3, kind?: 'manual' | 'history' | 'scientific', component?: ManualComponent): Promise<Hit[]> {
     if (!this.snapshot.chunks.length) await this.build();
     const snap = this.snapshot;
     const { eligibleIds, eligibleSet } = this.collectEligible(snap, kind, component);
-    const rawHits = this.engine.search(query, eligibleIds, k);
+    let rawHits: { id: string; score: number }[];
+    if (this.options?.scientificPilot && component && kind !== 'scientific') {
+      const specific = eligibleIds.filter(id => snap.chunkById.get(id)?.manual?.scope === 'specific');
+      const preferred = new Set(specific);
+      rawHits = this.engine.search(query, specific, k);
+      rawHits.push(...this.engine.search(query, eligibleIds.filter(id => !preferred.has(id)), Math.max(0, k - rawHits.length)));
+    } else {
+      rawHits = this.engine.search(query, eligibleIds, k);
+    }
     return this.formatHits(snap, eligibleSet, rawHits);
+  }
+
+  /** Explicit evidence adequacy, not a technical action authorization or an entailment claim. */
+  async retrieveEvidence(query: string, context: { purpose: 'research' | 'asset_technical'; component?: ManualComponent; k?: number }) {
+    if (!this.snapshot.chunks.length) await this.build();
+    const k = Math.min(10, Math.max(1, context.k ?? 3));
+    const supportingResearch = await this.search(query, k, 'scientific');
+    let hits = supportingResearch;
+    let reason = 'no_verified_scientific_evidence';
+    if (context.purpose === 'asset_technical') {
+      const { component } = context;
+      reason = component?.identity_status === 'verified' ? 'no_asset_applicable_manual' : 'asset_identity_unverified';
+      const ids = component?.identity_status === 'verified' ? this.snapshot.chunks.filter(c =>
+        c.kind === 'manual' && c.manual?.scope === 'specific' && manualMatches(c.manual, component)).map(c => c.id) : [];
+      if (ids.length) reason = 'insufficient_relevant_asset_manual_evidence';
+      hits = this.formatHits(this.snapshot, new Set(ids), this.engine.search(query, ids, k));
+    }
+    hits = hits.filter(hit => hit.score >= MIN_EVIDENCE_SCORE);
+    return { hits, supporting_research: context.purpose === 'asset_technical' ? supportingResearch : [],
+      abstained: hits.length === 0, abstention_reason: hits.length ? null : reason,
+      applicability_disclaimer: 'Scientific papers are general research only; asset-specific technical applicability requires verified manufacturer evidence. No protected action is authorized.' };
   }
 
   /** Pengukuran overhead NAPI (Section 7C): hanya untuk benchmark, bukan endpoint publik. */
@@ -400,6 +458,14 @@ export class RagService {
     const eligibleIds: string[] = [];
     const eligibleSet = new Set<string>();
     for (const c of snap.chunks) {
+      if (filters.source_kind && c.kind !== filters.source_kind) continue;
+      if (c.kind === 'scientific') {
+        if (filters.manufacturer || filters.model || filters.series || filters.scope === 'specific') continue;
+        if (fDoc && norm(c.scientific?.doi) !== fDoc) continue;
+        eligibleIds.push(c.id);
+        eligibleSet.add(c.id);
+        continue;
+      }
       if (c.kind !== 'manual') continue;
       const m = c.manual ?? { scope: 'general' as const };
       if (filters.scope && m.scope !== filters.scope) continue;

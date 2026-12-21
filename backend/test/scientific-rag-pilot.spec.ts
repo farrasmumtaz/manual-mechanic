@@ -1,0 +1,231 @@
+import * as fs from 'fs';
+import * as path from 'path';
+import * as os from 'os';
+import { createHash } from 'crypto';
+import { RagService, ManualComponent } from '../src/rag/rag.service';
+import { loadScientificPilot } from '../src/rag/scientific-pilot';
+import { KnowledgeService } from '../src/api/knowledge.service';
+import { ModelGatewayService } from '../src/llm/model-gateway.service';
+import { DbService } from '../src/db/db.service';
+
+const ROOT = path.resolve(__dirname, '../..');
+const SOURCE = path.join(ROOT, 'output/scientific-pilot');
+const REVIEW = path.join(ROOT, 'output/scientific-rag-pilot/review.json');
+const MANUALS = path.join(ROOT, 'backend/knowledge');
+const digest = (data: Buffer | string) => createHash('sha256').update(data).digest('hex');
+const read = (file: string) => JSON.parse(fs.readFileSync(file, 'utf8'));
+const write = (file: string, data: unknown) => fs.writeFileSync(file, JSON.stringify(data, null, 2) + '\n');
+const db = { q: async () => [] } as unknown as DbService;
+const options = { sourceDir: SOURCE, reviewFile: REVIEW };
+const component: ManualComponent = { id: 'ISOLATED-PILOT:accumulator', manufacturer: 'Bosch Rexroth',
+  model: 'HAB', series: '4X', identity_status: 'verified' };
+
+function inventory(root: string): Record<string, string> {
+  const result: Record<string, string> = {};
+  for (const name of fs.readdirSync(root)) {
+    const file = path.join(root, name);
+    if (fs.statSync(file).isDirectory()) {
+      for (const [key, value] of Object.entries(inventory(file))) result[`${name}/${key}`] = value;
+    } else result[name] = digest(fs.readFileSync(file));
+  }
+  return result;
+}
+
+describe('Scientific C3 isolated pilot integration', () => {
+  let temp: string;
+  let isolatedManuals: string;
+  let originals: Record<string, string>;
+  let originalPapers: Record<string, string>;
+  let rag: RagService;
+  beforeAll(async () => {
+    originals = inventory(MANUALS);
+    originalPapers = inventory(SOURCE);
+    temp = fs.mkdtempSync(path.join(os.tmpdir(), 'mm-scientific-c3-'));
+    isolatedManuals = path.join(temp, 'manuals');
+    fs.cpSync(MANUALS, isolatedManuals, { recursive: true });
+    rag = new RagService(db, { engine: 'typescript-c3', knowledgeDir: isolatedManuals, scientificPilot: options });
+    await rag.build();
+  });
+  afterAll(() => {
+    expect(inventory(MANUALS)).toEqual(originals);
+    expect(inventory(SOURCE)).toEqual(originalPapers);
+    const relative = path.relative(fs.realpathSync(os.tmpdir()), fs.realpathSync(temp));
+    if (!relative || relative.startsWith('..') || path.isAbsolute(relative)) throw new Error('Unsafe test cleanup');
+    fs.rmSync(temp, { recursive: true, force: true });
+  });
+  function copyPilot(name: string) {
+    const dir = path.join(temp, name);
+    fs.cpSync(SOURCE, dir, { recursive: true });
+    const review = path.join(temp, name + '.review.json');
+    fs.copyFileSync(REVIEW, review);
+    return { sourceDir: dir, reviewFile: review };
+  }
+
+  it('accounts for all 301 candidates; indexes only 48 narrative chunks with the actual C3 engine', () => {
+    expect(rag.getEngineInfo().activeEngine).toBe('typescript-c3');
+    const report = rag.getScientificPilotReport()!;
+    expect(report.candidate_chunks).toBe(301);
+    expect(report.indexed_chunks).toBe(48);
+    expect(report.quarantined).toHaveLength(253);
+    const excluded = new Set(report.quarantined.map(q => q.chunk_id));
+    expect(rag.chunks.filter(c => c.kind === 'scientific')).toHaveLength(48);
+    expect(rag.chunks.some(c => c.scientific && excluded.has(c.scientific.chunk_id))).toBe(false);
+  });
+
+  it('keeps manufacturer/manual content identical and scientific loading disabled by default', async () => {
+    const normal = new RagService(db, { engine: 'typescript-c3', knowledgeDir: isolatedManuals });
+    await normal.build();
+    expect(normal.getScientificPilotReport()).toBeNull();
+    const project = (service: RagService) => service.chunks.filter(c => c.kind === 'manual').map(c => ({ id: c.id, text: c.text, metadata: c.manual }));
+    expect(project(rag)).toEqual(project(normal));
+    expect(normal.chunks.some(c => c.kind === 'scientific')).toBe(false);
+  });
+
+  it('prevents duplicate indexing across rebuilds', async () => {
+    const count = rag.chunks.length;
+    expect(await rag.build()).toBe(count);
+    expect(new Set(rag.chunks.map(c => c.id)).size).toBe(count);
+  });
+
+  it('skips duplicate DOI/hash ledger entries without dispatching a second ingestion path', () => {
+    const pilot = copyPilot('duplicate');
+    const ledgerFile = path.join(pilot.sourceDir, 'ledger.json');
+    const ledger = read(ledgerFile);
+    ledger.push(ledger[0]);
+    // Deliberately exercise duplicate identity handling without exceeding the five-doc pilot cap.
+    ledger.splice(1, 1);
+    write(ledgerFile, ledger);
+    const review = read(pilot.reviewFile);
+    review.source_ledger_sha256 = digest(fs.readFileSync(ledgerFile));
+    write(pilot.reviewFile, review);
+    const loaded = loadScientificPilot(pilot);
+    expect(loaded.report.duplicates_skipped).toBe(77);
+    expect(new Set(loaded.chunks.map(c => c.id)).size).toBe(loaded.chunks.length);
+  });
+
+  it('quarantines a changed scientific artifact', () => {
+    const pilot = copyPilot('tamper');
+    const ledger = read(path.join(pilot.sourceDir, 'ledger.json'));
+    fs.appendFileSync(path.join(pilot.sourceDir, ledger[0].slug, 'chunks.jsonl'), '\n');
+    const loaded = loadScientificPilot(pilot);
+    expect(loaded.report.quarantined.some(q => q.reason === 'ARTIFACT_INTEGRITY_MISMATCH')).toBe(true);
+    expect(loaded.chunks.some(c => c.scientific.doi === ledger[0].doi)).toBe(false);
+  });
+
+  it('quarantines incomplete review instead of implicitly accepting unknown chunks', () => {
+    const pilot = copyPilot('missing-review');
+    const review = read(pilot.reviewFile);
+    const doi = review.documents[0].doi;
+    review.documents[0].chunks.pop();
+    write(pilot.reviewFile, review);
+    const loaded = loadScientificPilot(pilot);
+    expect(loaded.report.quarantined.some(q => q.reason === 'INCOMPLETE_CHUNK_REVIEW')).toBe(true);
+    expect(loaded.chunks.some(c => c.scientific.doi === doi)).toBe(false);
+  });
+
+  it('rejects restrictive registry licensing even if a local proof checksum is updated', () => {
+    const pilot = copyPilot('bad-license');
+    const review = read(pilot.reviewFile);
+    const doc = review.documents[0];
+    const file = path.join(pilot.sourceDir, 'verification', doc.verification_file);
+    const proof = read(file);
+    proof.response.message.license = [{ URL: 'https://creativecommons.org/licenses/by-nc-nd/4.0/', 'content-version': 'vor', 'delay-in-days': 0 }];
+    write(file, proof);
+    doc.verification_sha256 = digest(fs.readFileSync(file));
+    write(pilot.reviewFile, review);
+    const loaded = loadScientificPilot(pilot);
+    expect(loaded.report.quarantined.some(q => q.reason === 'UNVERIFIED_SCIENTIFIC_METADATA_OR_LICENSE')).toBe(true);
+    expect(loaded.chunks.some(c => c.scientific.doi === doc.doi)).toBe(false);
+  });
+
+  it('returns scientific DOI/page/license/provenance citations and preserves them in existing KnowledgeService', async () => {
+    const hits = await rag.search('sensor faults hydraulic machinery', 3, 'scientific');
+    expect(hits.length).toBeGreaterThan(0);
+    for (const hit of hits) {
+      expect(hit.kind).toBe('scientific');
+      expect(hit.document).toBeUndefined();
+      expect(hit.scope).toBe('general');
+      expect(hit.citation).toContain(`https://doi.org/${hit.scientific!.doi}`);
+      expect(hit.citation).toContain(`halaman PDF ${hit.location!.pdf_page}`);
+      expect(hit.scientific!.license).toBe('https://creativecommons.org/licenses/by/4.0/');
+      expect(hit.scientific!.text_sha256).toBe(digest(hit.text));
+      expect(hit.scientific!.source_spans.length).toBeGreaterThan(0);
+    }
+    const knowledge = new KnowledgeService(rag, ModelGatewayService.create({ providers: [] }));
+    const result = await knowledge.ask('sensor faults hydraulic machinery', { source_kind: 'scientific' });
+    expect(result.mode).toBe('extractive_grounded');
+    expect(result.citations[0].scientific?.doi).toBeTruthy();
+    expect(result.citations[0].url).toContain('https://doi.org/');
+    expect(result.safety_notice).toContain('teknisi berkualifikasi');
+  });
+
+  it('explicitly abstains on unsupported scientific queries using the existing answer threshold', async () => {
+    const knowledge = new KnowledgeService(rag, ModelGatewayService.create({ providers: [] }));
+    const answer = await knowledge.ask('zzqxunsupportedtokennn', { source_kind: 'scientific' });
+    expect(answer.abstained).toBe(true);
+    expect(answer.citations).toEqual([]);
+    const result = await rag.retrieveEvidence('zzqxunsupportedtokennn', { purpose: 'research' });
+    expect(result.abstained).toBe(true);
+  });
+
+  it('does not allow a caller to mutate stored scientific citation metadata', async () => {
+    const first = (await rag.search('sensor faults hydraulic machinery', 1, 'scientific'))[0];
+    const expectedPage = first.location!.pdf_page;
+    const expectedAuthor = first.scientific!.authors[0];
+    first.location!.pdf_page = 999;
+    first.scientific!.authors[0] = 'changed by caller';
+    first.scientific!.source_spans[0].start = -1;
+    const next = (await rag.search('sensor faults hydraulic machinery', 1, 'scientific'))[0];
+    expect(next.location!.pdf_page).toBe(expectedPage);
+    expect(next.scientific!.authors[0]).toBe(expectedAuthor);
+    expect(next.scientific!.source_spans[0].start).toBeGreaterThanOrEqual(0);
+  });
+
+  it('does not substitute research for missing asset-specific manufacturer evidence', async () => {
+    const result = await rag.retrieveEvidence('sensor faults hydraulic machinery', { purpose: 'asset_technical', component });
+    expect(result.supporting_research.length).toBeGreaterThan(0);
+    expect(result.abstained).toBe(true);
+    expect(result.abstention_reason).toBe('no_asset_applicable_manual');
+    expect(result.hits).toEqual([]);
+    const unknown = await rag.retrieveEvidence('hydraulic', { purpose: 'asset_technical', component: { ...component, identity_status: 'unknown' } });
+    expect(unknown.abstention_reason).toBe('asset_identity_unverified');
+  });
+
+  it('prioritizes reviewed asset-specific manufacturer manuals and retains case/asset isolation', async () => {
+    const dir = path.join(temp, 'synthetic-approved-manual');
+    fs.cpSync(MANUALS, dir, { recursive: true });
+    const metadataFile = path.join(dir, 'hab_4x_re50170_b_summary.json');
+    const metadata = read(metadataFile);
+    metadata.applicability = [{ component_id: component.id, model: 'HAB', series: '4X',
+      source: 'ISOLATED SYNTHETIC TEST BOM, not a real installation', reviewed_by: 'synthetic-test-supervisor' }];
+    write(metadataFile, metadata);
+    const scoped = new RagService(db, { engine: 'typescript-c3', knowledgeDir: dir, scientificPilot: options });
+    await scoped.build();
+    const hits = await scoped.search('nitrogen tekanan hydraulic pressure', 10, undefined, component);
+    expect(hits[0].kind).toBe('manual');
+    expect(hits[0].document?.document_number).toBe('RE 50170-B');
+    expect(hits[0].scope).toBe('specific');
+    const technical = await scoped.retrieveEvidence('nitrogen tekanan', { purpose: 'asset_technical', component });
+    expect(technical.abstained).toBe(false);
+    expect(technical.hits.every(h => h.kind === 'manual' && h.scope === 'specific')).toBe(true);
+    const other = await scoped.retrieveEvidence('nitrogen tekanan', { purpose: 'asset_technical', component: { ...component, id: 'OTHER-ASSET' } });
+    expect(other.abstained).toBe(true);
+  });
+
+  it('does not infer manufacturer/model applicability from scientific search filters', async () => {
+    const result = await rag.exploreKnowledge('hydraulic', { source_kind: 'scientific', manufacturer: 'Bosch Rexroth' });
+    expect(result.hits).toEqual([]);
+    const manuals = await rag.search('tekanan', 5, 'manual');
+    expect(manuals.every(h => h.kind === 'manual')).toBe(true);
+  });
+
+  it('requires C3 and never loads science by treating its exported Markdown as manufacturer manuals', async () => {
+    expect(() => new RagService(db, { engine: 'typescript', scientificPilot: options })).toThrow('TypeScript-C3');
+    const dir = path.join(temp, 'misplaced-paper');
+    fs.mkdirSync(dir);
+    const ledger = read(path.join(SOURCE, 'ledger.json'));
+    for (const ext of ['.md', '.json']) fs.copyFileSync(path.join(SOURCE, ledger[0].slug, ledger[0].slug + ext), path.join(dir, ledger[0].slug + ext));
+    const service = new RagService(db, { engine: 'typescript-c3', knowledgeDir: dir });
+    expect(await service.build()).toBe(0);
+  });
+});

@@ -1,5 +1,6 @@
 import { Injectable, Optional } from '@nestjs/common';
-import { Hit, KnowledgeExploreFilters, RagService } from '../rag/rag.service';
+import { Hit, KnowledgeExploreFilters, MIN_EVIDENCE_SCORE, RagService } from '../rag/rag.service';
+import { ScientificMetadata } from '../rag/scientific-pilot';
 import { ModelGatewayService } from '../llm/model-gateway.service';
 
 export interface KnowledgeAskResult {
@@ -20,11 +21,11 @@ export interface KnowledgeAskResult {
     url?: string;
     pdf_page?: number;
     printed_page?: string;
+    scientific?: ScientificMetadata;
   }>;
   hits: Hit[];
 }
 
-const ABSTENTION_THRESHOLD = 0.08;
 const SAFETY_NOTICE =
   'Peringatan keselamatan: pekerjaan pada peralatan bertekanan dan komponen hidrolik hanya boleh dilakukan oleh teknisi berkualifikasi dengan mengacu langsung pada dokumentasi resmi pabrikan. Mode eksplorasi ini tidak mengeluarkan instruksi tindakan otomatis.';
 
@@ -53,7 +54,7 @@ export class KnowledgeService {
     const explored = await this.rag.exploreKnowledge(cleanQuery, filters);
     const hits = explored.hits;
 
-    if (!cleanQuery || !hits.length || hits[0].score < ABSTENTION_THRESHOLD) {
+    if (!cleanQuery || !hits.length || hits[0].score < MIN_EVIDENCE_SCORE) {
       return {
         context: 'knowledge_exploration',
         read_only: true,
@@ -73,11 +74,12 @@ export class KnowledgeService {
       locator: h.locator,
       citation: h.citation,
       score: h.score,
-      document_number: h.document?.document_number,
+      document_number: h.scientific?.doi ?? h.document?.document_number,
       revision: h.document?.revision,
-      url: h.document?.url,
+      url: h.scientific ? `https://doi.org/${h.scientific.doi}` : h.document?.url,
       pdf_page: h.location?.pdf_page,
       printed_page: h.location?.printed_page,
+      scientific: h.scientific,
     }));
 
     const evidenceBlock = hits
