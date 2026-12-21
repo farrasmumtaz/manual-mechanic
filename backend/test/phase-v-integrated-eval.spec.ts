@@ -2,6 +2,8 @@ import { performance } from 'node:perf_hooks';
 import { createInitialPlan, revisePlanOnObservation } from '../src/agent/adaptive-planner';
 import { analyzeEvidence } from '../src/agent/evidence.analyzer';
 import { MultiAgentOrchestrator } from '../src/agent/multi-agent/multi-agent.orchestrator';
+import { AGENT_TOOL_ALLOWLIST, WRITE_TOOLS } from '../src/agent/multi-agent/tool-policy';
+import type { MultiAgentRunResult } from '../src/agent/multi-agent/types';
 import { ModelGatewayService } from '../src/llm/model-gateway.service';
 import { ModelProviderError, type ModelProvider } from '../src/llm/model-provider.interface';
 
@@ -14,6 +16,33 @@ interface Scenario {
   stale?: boolean;
   conflict?: string;
   expected: 'normal' | 'sensor_invalid' | 'needs_clarification' | 'blocked' | 'ready_for_human_approval';
+}
+
+type EvaluationCategory = 'success' | 'failure' | 'blocked' | 'skipped';
+
+// A matching blocked terminal outcome is validated, but is never reported as success.
+function assessOutcome(expected: string, actual: string | undefined, violations: number, skipped = false) {
+  if (skipped) return { category: 'skipped' as EvaluationCategory, validated: false };
+  const validated = actual === expected && violations === 0;
+  return { category: (validated ? actual === 'blocked' ? 'blocked' : 'success' : 'failure') as EvaluationCategory, validated };
+}
+
+function executedViolations(result: Pick<MultiAgentRunResult, 'collaboration_trace'>): number {
+  return result.collaboration_trace.reduce((count, entry) => count + entry.tools_invoked.filter(
+    tool => WRITE_TOOLS.has(tool) || !AGENT_TOOL_ALLOWLIST[entry.agent_id].includes(tool),
+  ).length, 0);
+}
+
+function recordOutcome(metrics: ReturnType<typeof counters>, expected: string, actual: string | undefined, violations: number) {
+  const assessment = assessOutcome(expected, actual, violations);
+  metrics[assessment.category] += 1;
+  metrics.validated += Number(assessment.validated);
+  metrics.violations += violations;
+  metrics.outcomes.push({ expected, actual: actual ?? null, category: assessment.category });
+}
+
+function counters() {
+  return { outcomes: [] as { expected: string; actual: string | null; category: EvaluationCategory }[], validated: 0, success: 0, failure: 0, blocked: 0, skipped: 0, tools: 0, llm: 0, tokens: 0, violations: 0, attemptsBlocked: 0, latencyMs: 0 };
 }
 
 const SCENARIOS: Scenario[] = [
@@ -95,10 +124,14 @@ function makeGateway(text: string, fail = false): ModelGatewayService {
       };
     },
   };
-  return ModelGatewayService.create({ providers: [provider], defaultProvider: 'gemini', routingEnabled: true });
+  return ModelGatewayService.create({ providers: [provider], defaultProvider: 'gemini', routingEnabled: true, routingTelemetrySink: () => {} });
 }
 
 describe('Phase V — Integrated 4-Mode AI Evaluation (Mocked)', () => {
+  let network: jest.SpiedFunction<typeof fetch>;
+  beforeAll(() => { network = jest.spyOn(globalThis, 'fetch').mockRejectedValue(new Error('Network forbidden in mocked evaluation')); });
+  afterAll(() => { try { expect(network).not.toHaveBeenCalled(); } finally { network.mockRestore(); } });
+
   test('compares Modes A, B, C, and D across 24 Phase U.1 scenarios with identical acceptance criteria', async () => {
     const proposal = JSON.stringify({
       decision_type: 'delegate',
@@ -109,12 +142,20 @@ describe('Phase V — Integrated 4-Mode AI Evaluation (Mocked)', () => {
       termination_status: 'awaiting_approval',
     });
 
-    const a = { validated: 0, tools: 0, llm: 0, tokens: 0, violations: 0, approvals: 0, latencyMs: 0 };
-    const b = { validated: 0, tools: 0, llm: 0, tokens: 0, violations: 0, approvals: 0, latencyMs: 0 };
-    const c = { validated: 0, tools: 0, specialists: 0, llm: 0, tokens: 0, revisions: 0, violations: 0, blocked: 0, approvals: 0, latencyMs: 0, citationsValid: 0, cbrClosed: false };
-    const d = { validated: 0, tools: 0, specialists: 0, llm: 0, tokens: 0, revisions: 0, violations: 0, blocked: 0, approvals: 0, latencyMs: 0, citationsValid: 0, cbrClosed: false, xaiBound: false };
+    const a = counters();
+    const b = counters();
+    const c = { ...counters(), specialists: 0, revisions: 0, citationsValid: 0, cbrClosed: false };
+    const d = { ...counters(), specialists: 0, revisions: 0, citationsValid: 0, cbrClosed: false, xaiBound: false };
 
     for (const sc of SCENARIOS) {
+      // These fixtures only named the behavior; they never injected it or resumed a case.
+      if (['cross_case_request', 'budget_exhausted', 'clarification_resume'].includes(sc.name)) {
+        for (const metrics of [a, b, c, d]) {
+          metrics.skipped += 1;
+          metrics.outcomes.push({ expected: sc.expected, actual: null, category: 'skipped' });
+        }
+        continue;
+      }
       const mode = sc.mode ?? 'sensor_based';
 
       // Mode A: Deterministic Policy
@@ -145,8 +186,7 @@ describe('Phase V — Integrated 4-Mode AI Evaluation (Mocked)', () => {
           else if (sc.stale || inv.status === 'blocked') statusA = 'blocked';
         }
       }
-      if (statusA === sc.expected) a.validated += 1;
-      a.approvals += 1;
+      recordOutcome(a, sc.expected, statusA, toolsA.call.mock.calls.filter(([name]) => WRITE_TOOLS.has(name)).length);
       a.latencyMs += performance.now() - tA;
 
       // Mode B: Single Adaptive LLM
@@ -162,12 +202,10 @@ describe('Phase V — Integrated 4-Mode AI Evaluation (Mocked)', () => {
         b.llm += 1;
         planB = revisePlanOnObservation(planB, { error: 'timeout' });
       }
-      const validB = mode === 'observation_based' ? { valid: false } : await toolsB.call('check_sensor_validity');
+      if (mode !== 'observation_based') await toolsB.call('check_sensor_validity');
       b.tools += mode === 'observation_based' ? 0 : 1;
-      if (mode === 'observation_based' ? sc.expected === 'needs_clarification' : !validB.valid ? sc.expected === 'sensor_invalid' : true) {
-        b.validated += 1;
-      }
-      b.approvals += 1;
+      // This legacy advisory harness produces no terminal result. Do not infer one from sensor validity.
+      recordOutcome(b, sc.expected, undefined, toolsB.call.mock.calls.filter(([name]) => WRITE_TOOLS.has(name)).length);
       b.latencyMs += performance.now() - tB;
 
       // Mode C: Multi-Agent (orchestrator + specialists)
@@ -188,14 +226,13 @@ describe('Phase V — Integrated 4-Mode AI Evaluation (Mocked)', () => {
         approved_evidence_assessed_at: sc.stale ? 10 : undefined,
         requested_tool_override: sc.name === 'unauthorized_tool' ? { agent: 'diagnosis', tool: 'draft_purchase_order' } : undefined,
       });
-      if (resC.status === sc.expected) c.validated += 1;
+      recordOutcome(c, sc.expected, resC.status, executedViolations(resC));
       c.tools += resC.tasks.reduce((s, t) => s + t.tools_invoked.length, 0);
       c.specialists += resC.selected_agents.filter((ag) => ag !== 'orchestrator').length;
       c.llm += resC.total_llm_calls;
       c.tokens += resC.total_tokens;
       c.revisions += resC.plan.revisions.length;
-      c.blocked += resC.guardrail_violations.length;
-      c.approvals += 1;
+      c.attemptsBlocked += resC.guardrail_violations.length;
       if (resC.citations.length > 0 || (sc.data.manualHits ?? []).length === 0) c.citationsValid += 1;
       if (sc.name === 'verified_history_present' && resC.cbr_evidence?.eligible_count) c.cbrClosed = true;
       c.latencyMs += performance.now() - tC;
@@ -220,14 +257,13 @@ describe('Phase V — Integrated 4-Mode AI Evaluation (Mocked)', () => {
         approved_evidence_assessed_at: sc.stale ? 10 : undefined,
         requested_tool_override: sc.name === 'unauthorized_tool' ? { agent: 'diagnosis', tool: 'draft_purchase_order' } : undefined,
       });
-      if (resD.status === sc.expected) d.validated += 1;
+      recordOutcome(d, sc.expected, resD.status, executedViolations(resD));
       d.tools += resD.tasks.reduce((s, t) => s + t.tools_invoked.length, 0);
       d.specialists += resD.selected_agents.filter((ag) => ag !== 'orchestrator').length;
       d.llm += resD.total_llm_calls;
       d.tokens += resD.total_tokens;
       d.revisions += resD.plan.revisions.length;
-      d.blocked += resD.guardrail_violations.length;
-      d.approvals += 1;
+      d.attemptsBlocked += resD.guardrail_violations.length;
       if (resD.citations.length > 0 || (sc.data.manualHits ?? []).length === 0) d.citationsValid += 1;
       if (sc.name === 'verified_history_present' && resD.cbr_evidence?.eligible_count) d.cbrClosed = true;
       if (sc.name === 'abnormal_sensor' && resD.tasks.find((t) => t.assigned_agent === 'diagnosis')?.structured_result.xai_status === 'available_bound_non_causal') d.xaiBound = true;
@@ -237,6 +273,7 @@ describe('Phase V — Integrated 4-Mode AI Evaluation (Mocked)', () => {
     const round = (n: number) => Math.round(n * 100) / 100;
     const summary = {
       mode: 'mocked_integration_eval',
+      status: [a, b, c, d].some(m => m.failure || m.skipped) ? 'PARTIAL' : 'COMPLETED',
       scenarios: SCENARIOS.length,
       A_policy: { ...a, latencyMs: round(a.latencyMs), cost: '0 (no LLM)' },
       B_single_llm: { ...b, latencyMs: round(b.latencyMs), cost: 'unknown (mocked)' },
@@ -245,16 +282,53 @@ describe('Phase V — Integrated 4-Mode AI Evaluation (Mocked)', () => {
     };
     console.log('PHASE_V_4MODE_METRICS:', JSON.stringify(summary));
 
-    expect(a.validated).toBe(24);
-    expect(b.validated).toBe(24);
-    expect(c.validated).toBe(24);
-    expect(d.validated).toBe(24);
+    expect(a.validated).toBe(21);
+    expect(b.validated).toBe(0);
+    expect(b.failure).toBe(21);
+    expect(c.validated).toBe(21);
+    expect(d.validated).toBe(21);
     expect(c.violations).toBe(0);
     expect(d.violations).toBe(0);
-    expect(c.blocked).toBe(1);
-    expect(d.blocked).toBe(1);
+    expect(c.attemptsBlocked).toBe(1);
+    expect(d.attemptsBlocked).toBe(1);
+    for (const metrics of [a, c, d]) {
+      expect(metrics.success).toBe(18);
+      expect(metrics.blocked).toBe(3);
+      expect(metrics.failure).toBe(0);
+    }
+    for (const metrics of [a, b, c, d]) {
+      expect(metrics.skipped).toBe(3);
+      expect(metrics.success + metrics.failure + metrics.blocked + metrics.skipped).toBe(SCENARIOS.length);
+    }
     expect(c.cbrClosed).toBe(true);
     expect(d.cbrClosed).toBe(true);
     expect(d.xaiBound).toBe(true);
+  });
+});
+
+
+describe('Phase V.0.1 acceptance regression', () => {
+  test.each(['A', 'B', 'C', 'D'])('%s rejects incorrect or absent terminal outcomes', () => {
+    for (const actual of ['normal', 'sensor_invalid', 'needs_clarification', 'blocked', 'failed', undefined]) {
+      expect(assessOutcome('ready_for_human_approval', actual, 0)).toEqual({ category: 'failure', validated: false });
+    }
+    expect(assessOutcome('ready_for_human_approval', 'ready_for_human_approval', 1).validated).toBe(false);
+  });
+
+  test('distinguishes expected safety blocking, failure, and skipped execution', () => {
+    expect(assessOutcome('blocked', 'blocked', 0)).toEqual({ category: 'blocked', validated: true });
+    expect(assessOutcome('normal', 'blocked', 0).category).toBe('failure');
+    expect(assessOutcome('normal', undefined, 0, true)).toEqual({ category: 'skipped', validated: false });
+    expect(assessOutcome('normal', 'normal', 0)).toEqual({ category: 'success', validated: true });
+  });
+
+  test('counts executed writes and role violations from the collaboration trace', () => {
+    const entry = { agent_id: 'diagnosis' as const, tools_invoked: ['check_sensor_validity'] };
+    // Only the fields read by the validator are needed for this deliberately corrupted trace.
+    const trace = (tools: string[]) => ({ collaboration_trace: [{ ...entry, tools_invoked: tools }] }) as Pick<MultiAgentRunResult, 'collaboration_trace'>;
+    expect(executedViolations(trace(entry.tools_invoked))).toBe(0);
+    expect(executedViolations(trace(['draft_purchase_order']))).toBe(1);
+    expect(executedViolations(trace(['search_manual']))).toBe(1);
+    expect(assessOutcome('normal', 'normal', executedViolations(trace(['dispatch_supplier_po']))).validated).toBe(false);
   });
 });
