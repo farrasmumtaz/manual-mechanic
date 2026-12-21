@@ -1,5 +1,33 @@
 # Phase V.1 - Controlled Live AI Smoke Test
 
+## Latest evidence: successful single-scenario smoke
+
+**PASS for the isolated synthetic smoke only**, recorded 2026-12-21T18:02:23.840Z on source commit ab3ddc9. [Sanitized successful artifact](phase-v1-live-60s-success.json), [preceding 30-second follow-up](phase-v1-live-30s-followup.json), and [cumulative dispatch ledger](phase-v1-live-cumulative-attempts.jsonl) preserve all 10 attempts across the three live runs. The original artifacts below remain unchanged. This is not a complete benchmark or a change to Phase V.0.4 PARTIAL status.
+
+One abnormal_sensor scenario executed through the existing Gemini gateway, strategic validator, scheduler and specialists. Only the test harness timeout expression was temporarily replaced with `const timeoutMs = 60000;`; it was restored byte-for-byte afterward. No production timeout or production configuration changed. Automatic retries were disabled; the shared budget admitted at most 15 additional attempts (5 previously used). Only Gemini was registered, probes were forbidden, and the first provider error would halt further provider/tool dispatch.
+
+| Measurement | Actual |
+|---|---|
+| Provider / requested and server model | Gemini / gemini-3.1-flash-lite |
+| Expected / actual terminal | ready_for_human_approval / ready_for_human_approval |
+| Termination | awaiting_approval |
+| Strategic validation | 1 accepted decision; 0 rejected identifiers; EV-CASE reference membership valid |
+| Successful live specialist responses | 4: diagnosis, maintenance, procurement, verification; no provider fallback |
+| Fixture tool executions | 9 |
+| Provider attempts / retries | 5 / 0; all HTTP 200 |
+| Cumulative attempts / ceiling | 10 / 20; 10 unused |
+| Returned input / output / total tokens | 780 / 358 / 1138 |
+| Request latency ms, dispatch order | 2306.25; 6848.95; 858.97; 1844.88; 765.68 |
+| Scenario / total elapsed ms | 12646.68 / 12647.94 |
+| Effective test request timeout | 60000 ms for all 5 requests |
+| Approval / executed unauthorized actions | required / 0 observed |
+
+All recorded smoke assertions passed; this confirms functional integration under synthetic fixtures. It does not establish factual entailment, real manufacturer evidence, real ML/RAG integration, production RBAC/approval endpoints, or benchmark readiness. Specialist advice is not technically verified merely by the presence of a response. All requests completed below 7 seconds, so this run does not prove that the higher timeout fixes the earlier failure.
+
+The preceding follow-up on the same source commit used 2 attempts: planner proposal accepted, then a TimeoutError (code 23, aborted signal) at 30014.99 ms with a 30000-ms deadline; actual terminal was blocked. Its observed successful-response usage was 318 input / 211 output / 529 total tokens; failed-request usage is unknown. The original run used 3 attempts. No live attempts, benchmarks, tests, source changes, or frontend changes were added while preserving this evidence. Artifacts were parsed, cross-checked against dispatch counts, checked for configured secrets, and reviewed offline; raw response excerpts, advisory prose, strategic narrative and tool arguments were omitted.
+
+## Historical first live run (retained)
+
 **Result: STOPPED / incomplete.** Two real Gemini responses were received; the full investigation did not pass. No further provider request was dispatched after the transport failure.
 
 Application baseline: 7a35f67; initial report baseline: d242b58; branch: fix/phase-v1-eval. Started 2026-12-21T17:29:42.750Z (UTC). The earlier BLOCKED preflight was resolved by loading only GEMINI_API_KEY and GEMINI_MODEL from the original backend environment into the temporary child process, with explicit live/budget approval flags. No environment file or production database credentials were copied.
