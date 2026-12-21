@@ -68,7 +68,8 @@ export function setDictionary(next: Language, dictionary: Dictionary) {
   patterns = entries.filter(([from]) => from.includes('{0}')).map(([from, to]) => toPattern(from, to)).sort((a, b) => b.literal - a.literal);
 }
 
-const lowerFirst = (text: string) => /^\p{Lu}\p{Ll}/u.test(text) ? text.charAt(0).toLowerCase() + text.slice(1) : text;
+/** German writes nouns with a capital anywhere in a sentence, so its words keep theirs. */
+const lowerFirst = (text: string) => current !== 'de' && /^\p{Lu}\p{Ll}/u.test(text) ? text.charAt(0).toLowerCase() + text.slice(1) : text;
 
 function lookUp(text: string): string {
   const exact = words.get(text);

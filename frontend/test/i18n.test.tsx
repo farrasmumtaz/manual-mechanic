@@ -57,6 +57,13 @@ describe('translate', () => {
     if (problem) expect(translate('1 masalah perlu keputusan Anda.')).toBe(problem);
   });
 
+  it('keeps the capital of German nouns', async () => {
+    await setLanguage('de');
+    expect(translate('Pembelian seal kit katup')).toBe('Einkauf Ventildichtsatz');
+    await setLanguage('it');
+    expect(translate('Pembelian seal kit katup')).toBe('Acquisto kit guarnizioni valvola');
+  });
+
   it('does not half-translate a long sentence from the server', async () => {
     await setLanguage('en');
     const text = 'Periksa gejala berikut di unit ini, lalu catat hasilnya dengan lengkap sebelum pekerjaan diteruskan ke teknisi lain.';

@@ -90,7 +90,7 @@ export default function OrderDetail({ id, role, actor, flash, onBack, onHome }: 
 
   const row = (label: string, value: string | number, num = false) => <div className={label === 'Total' ? 'is-total' : undefined}><dt>{label}</dt><dd className={num ? 'num' : undefined}>{value}</dd></div>;
   return <div className="page procurement-page">{back}
-    <header className="detail-head"><div className="row wrap"><span className="plate">{po.pump_id}</span><span className="plate">{po.po_number}</span><Badge tone={poBadge(po)[0]}>{poBadge(po)[1]}</Badge>{po.is_demo && <span className="demo-tag">DEMO</span>}<HashBadge hash={po.snapshot_hash} label="Snapshot" /></div><h1>Pembelian {poName(po).toLowerCase()}</h1></header>
+    <header className="detail-head"><div className="row wrap"><span className="plate">{po.pump_id}</span><span className="plate">{po.po_number}</span><Badge tone={poBadge(po)[0]}>{poBadge(po)[1]}</Badge>{po.is_demo && <span className="demo-tag">DEMO</span>}<HashBadge hash={po.snapshot_hash} label="Snapshot" /></div><h1>{`Pembelian ${poName(po).toLowerCase()}`}</h1></header>
     <div className="card card-b"><Route journey={poJourney(po)} label={`Pembelian ${po.po_number}`} /></div>
     {error && <div className="notice bad" role="alert">{error}</div>}
     <div className="detail-grid"><div className="detail-main">
