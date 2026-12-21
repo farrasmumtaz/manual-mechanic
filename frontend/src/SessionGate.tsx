@@ -67,19 +67,8 @@ export default function SessionGate({
   const [busy, setBusy] = useState(false);
   const [loggingOut, setLoggingOut] = useState(false);
   const [loggedOut, setLoggedOut] = useState(false);
-  const [slide, setSlide] = useState(0);
-  const [carouselPaused, setCarouselPaused] = useState(false);
   useSessionActivity(session.data, !loggedOut && !!session.data?.enabled && !demoSession);
   const submitting = useRef(false);
-
-  useEffect(() => {
-    if (carouselPaused) return;
-    if (typeof window !== 'undefined' && window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) return;
-    const timer = window.setInterval(() => {
-      setSlide((current) => (current + 1) % 3);
-    }, 4800);
-    return () => window.clearInterval(timer);
-  }, [carouselPaused]);
 
   useEffect(() => { void refreshDemo(); }, [refreshDemo]);
   useEffect(() => {
@@ -144,380 +133,128 @@ export default function SessionGate({
       {children(effectiveUser, logout, loggingOut, demoSession, refreshDemo)}
     </>;
   }
-  return <main className="auth auth-light">
-    <aside
-      className="auth-brand"
-      onMouseEnter={() => setCarouselPaused(true)}
-      onMouseLeave={() => setCarouselPaused(false)}
-      onFocus={() => setCarouselPaused(true)}
-      onBlur={() => setCarouselPaused(false)}
-    >
+  return <main className="auth auth-light" data-step={step}>
+    <aside className="auth-brand" aria-hidden="true">
       <div className="auth-silk-bg" />
       <div className="auth-brand-top">
         <div className="auth-brand-mark"><BrandMark size={28} /><span>ManualMechanic</span></div>
       </div>
 
-      {/* Auto-swiping tilted multi-card floating showcase */}
-      <div className="auth-stage" aria-hidden="true">
-        <div className="auth-track" style={{ transform: `translate3d(-${slide * 100}%, 0, 0)` }}>
-          {/* Slide 0: Monitoring & Telemetri */}
-          <div className="auth-slide">
-            <div className="auth-collage">
-              <div className="cm-card cm-peek-top cm-float-c">
-                <div className="cm-kicker"><span className="cm-sq green" /><span>Accumulator</span></div>
-                <div className="cm-mini-row"><span className="cm-dot green" /><b>HPU-75</b><span className="cm-pill green">Fresh</span></div>
+      {/* Scattered individual floating UI cards drifting softly across the curved blue wave */}
+      <div className="auth-scatter">
+        {/* Card 1: Top-right peeking mini status */}
+        <div className="cm-card sc-card sc-1">
+          <div className="cm-kicker"><span className="cm-sq green" /><span>Accumulator</span></div>
+          <div className="cm-mini-row"><span className="cm-dot green" /><b>HPU-75</b><span className="cm-pill green">Fresh</span></div>
+        </div>
+
+        {/* Card 2: Hero stacked bar chart (center-left) */}
+        <div className="cm-card cm-chart-card sc-card sc-2">
+          <div className="cm-card-head">
+            <span className="cm-card-title">HPU-75 · Telemetry</span>
+            <span className="cm-dots">⋮</span>
+          </div>
+          <div className="cm-bars">
+            <div className="cm-bar-group">
+              <span className="cm-bar-val">182 bar</span>
+              <div className="cm-stack">
+                <i className="b-sky h-md" />
+                <i className="b-blue h-sm" />
+                <i className="b-navy h-xs" />
               </div>
-
-              <div className="cm-col cm-col-left">
-                <div className="cm-card cm-chart-card cm-float-a">
-                  <div className="cm-card-head">
-                    <span className="cm-card-title">HPU-75 · Telemetry</span>
-                    <span className="cm-dots">⋮</span>
-                  </div>
-                  <div className="cm-bars">
-                    <div className="cm-bar-group">
-                      <span className="cm-bar-val">182 bar</span>
-                      <div className="cm-stack">
-                        <i className="b-sky h-md" />
-                        <i className="b-blue h-sm" />
-                        <i className="b-navy h-xs" />
-                      </div>
-                      <span className="cm-bar-lbl">Pump</span>
-                    </div>
-                    <div className="cm-bar-group">
-                      <span className="cm-bar-val">168 bar</span>
-                      <div className="cm-stack">
-                        <i className="b-green h-lg" />
-                        <i className="b-amber h-sm" />
-                        <i className="b-sky h-xs" />
-                      </div>
-                      <span className="cm-bar-lbl">Valve</span>
-                    </div>
-                    <div className="cm-bar-group">
-                      <span className="cm-bar-val">194 bar</span>
-                      <div className="cm-stack">
-                        <i className="b-blue h-xl" />
-                        <i className="b-amber h-md" />
-                        <i className="b-green h-sm" />
-                      </div>
-                      <span className="cm-bar-lbl">Cooler</span>
-                    </div>
-                  </div>
-                  <div className="cm-legend">
-                    <span><i className="b-blue" />Pump</span>
-                    <span><i className="b-green" />Valve</span>
-                    <span><i className="b-amber" />Cooler</span>
-                  </div>
-                </div>
-
-                <div className="cm-card cm-kpi-card cm-float-b">
-                  <div className="cm-card-head">
-                    <div className="cm-kicker"><span className="cm-sq green">PO</span><span>Purchase Order</span></div>
-                    <span className="cm-dots">⋮</span>
-                  </div>
-                  <div className="cm-big-num">Rp 14.8M</div>
-                  <div className="cm-meta">
-                    <span className="cm-pill green">Approved ↗</span>
-                    <span className="cm-sub">Demo</span>
-                  </div>
-                  <div className="cm-float-badge emerald">
-                    <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.1" strokeLinecap="round" strokeLinejoin="round">
-                      <path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z" />
-                      <path d="m3.3 7 8.7 5 8.7-5M12 22V12" />
-                    </svg>
-                  </div>
-                </div>
+              <span className="cm-bar-lbl">Pump</span>
+            </div>
+            <div className="cm-bar-group">
+              <span className="cm-bar-val">168 bar</span>
+              <div className="cm-stack">
+                <i className="b-green h-lg" />
+                <i className="b-amber h-sm" />
+                <i className="b-sky h-xs" />
               </div>
-
-              <div className="cm-col cm-col-right">
-                <div className="cm-card cm-kpi-card cm-float-b">
-                  <div className="cm-card-head">
-                    <div className="cm-kicker"><span className="cm-sq blue">bar</span><span>Pump-01</span></div>
-                    <span className="cm-dots">⋮</span>
-                  </div>
-                  <div className="cm-big-num">186 bar</div>
-                  <div className="cm-meta">
-                    <span className="cm-pill green">+4.2% ↗</span>
-                    <span className="cm-sub">HPU-75</span>
-                  </div>
-                  <div className="cm-float-badge cobalt">
-                    <BrandMark size={38} />
-                  </div>
-                </div>
-
-                <div className="cm-card cm-kpi-card cm-float-c">
-                  <div className="cm-card-head">
-                    <div className="cm-kicker"><span className="cm-sq violet">3D</span><span>Active Units</span></div>
-                    <span className="cm-dots">⋮</span>
-                  </div>
-                  <div className="cm-big-num">6 / 6</div>
-                  <div className="cm-meta">
-                    <span className="cm-pill green">Fresh ↗</span>
-                    <span className="cm-sub">HPU-55</span>
-                  </div>
-                </div>
-
-                <div className="cm-card cm-kpi-card cm-float-a">
-                  <div className="cm-card-head">
-                    <div className="cm-kicker"><span className="cm-sq amber">WO</span><span>Work Order</span></div>
-                    <span className="cm-dots">⋮</span>
-                  </div>
-                  <div className="cm-big-num">12</div>
-                  <div className="cm-meta">
-                    <span className="cm-pill amber">3 Open</span>
-                    <span className="cm-sub">Demo</span>
-                  </div>
-                </div>
+              <span className="cm-bar-lbl">Valve</span>
+            </div>
+            <div className="cm-bar-group">
+              <span className="cm-bar-val">194 bar</span>
+              <div className="cm-stack">
+                <i className="b-blue h-xl" />
+                <i className="b-amber h-md" />
+                <i className="b-green h-sm" />
               </div>
+              <span className="cm-bar-lbl">Cooler</span>
             </div>
           </div>
-
-          {/* Slide 1: Pengadaan & Stok Gudang */}
-          <div className="auth-slide">
-            <div className="auth-collage">
-              <div className="cm-card cm-peek-top cm-float-b">
-                <div className="cm-kicker"><span className="cm-sq blue" /><span>Valve Spool</span></div>
-                <div className="cm-mini-row"><span className="cm-dot green" /><b>Bin A-04</b><span className="cm-pill green">Fresh</span></div>
-              </div>
-
-              <div className="cm-col cm-col-left">
-                <div className="cm-card cm-chart-card cm-float-c">
-                  <div className="cm-card-head">
-                    <span className="cm-card-title">Warehouse Stock</span>
-                    <span className="cm-dots">⋮</span>
-                  </div>
-                  <div className="cm-bars">
-                    <div className="cm-bar-group">
-                      <span className="cm-bar-val">142 pcs</span>
-                      <div className="cm-stack">
-                        <i className="b-blue h-lg" />
-                        <i className="b-sky h-sm" />
-                        <i className="b-navy h-xs" />
-                      </div>
-                      <span className="cm-bar-lbl">Seal</span>
-                    </div>
-                    <div className="cm-bar-group">
-                      <span className="cm-bar-val">86 pcs</span>
-                      <div className="cm-stack">
-                        <i className="b-sky h-md" />
-                        <i className="b-green h-sm" />
-                        <i className="b-blue h-xs" />
-                      </div>
-                      <span className="cm-bar-lbl">Spool</span>
-                    </div>
-                    <div className="cm-bar-group">
-                      <span className="cm-bar-val">48 pcs</span>
-                      <div className="cm-stack">
-                        <i className="b-amber h-sm" />
-                        <i className="b-green h-md" />
-                        <i className="b-navy h-xs" />
-                      </div>
-                      <span className="cm-bar-lbl">Filter</span>
-                    </div>
-                  </div>
-                  <div className="cm-legend">
-                    <span><i className="b-blue" />Seal</span>
-                    <span><i className="b-green" />Spool</span>
-                    <span><i className="b-amber" />Filter</span>
-                  </div>
-                </div>
-
-                <div className="cm-card cm-kpi-card cm-float-a">
-                  <div className="cm-card-head">
-                    <div className="cm-kicker"><span className="cm-sq violet">LT</span><span>Lead Time</span></div>
-                    <span className="cm-dots">⋮</span>
-                  </div>
-                  <div className="cm-big-num">4 days</div>
-                  <div className="cm-meta">
-                    <span className="cm-pill green">On Time ↗</span>
-                    <span className="cm-sub">PO-09</span>
-                  </div>
-                  <div className="cm-float-badge cobalt">
-                    <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.1" strokeLinecap="round" strokeLinejoin="round">
-                      <circle cx="12" cy="12" r="9" />
-                      <path d="M12 7v5l3 2" />
-                    </svg>
-                  </div>
-                </div>
-              </div>
-
-              <div className="cm-col cm-col-right">
-                <div className="cm-card cm-kpi-card cm-float-a">
-                  <div className="cm-card-head">
-                    <div className="cm-kicker"><span className="cm-sq amber">SK</span><span>Seal Kit</span></div>
-                    <span className="cm-dots">⋮</span>
-                  </div>
-                  <div className="cm-big-num">24 sets</div>
-                  <div className="cm-meta">
-                    <span className="cm-pill amber">Low Stock</span>
-                    <span className="cm-sub">Min 10</span>
-                  </div>
-                  <div className="cm-float-badge emerald">
-                    <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.1" strokeLinecap="round" strokeLinejoin="round">
-                      <path d="m9 11 3 3L22 4" />
-                      <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11" />
-                    </svg>
-                  </div>
-                </div>
-
-                <div className="cm-card cm-kpi-card cm-float-b">
-                  <div className="cm-card-head">
-                    <div className="cm-kicker"><span className="cm-sq green">SP</span><span>Supplier PO</span></div>
-                    <span className="cm-dots">⋮</span>
-                  </div>
-                  <div className="cm-big-num">6 Orders</div>
-                  <div className="cm-meta">
-                    <span className="cm-pill green">Dispatched</span>
-                    <span className="cm-sub">Demo</span>
-                  </div>
-                </div>
-
-                <div className="cm-card cm-kpi-card cm-float-c">
-                  <div className="cm-card-head">
-                    <div className="cm-kicker"><span className="cm-sq blue">SC</span><span>Stock Check</span></div>
-                    <span className="cm-dots">⋮</span>
-                  </div>
-                  <div className="cm-big-num">94%</div>
-                  <div className="cm-meta">
-                    <span className="cm-pill green">Verified</span>
-                    <span className="cm-sub">Bin A-04</span>
-                  </div>
-                </div>
-              </div>
-            </div>
+          <div className="cm-legend">
+            <span><i className="b-blue" />Pump</span>
+            <span><i className="b-green" />Valve</span>
+            <span><i className="b-amber" />Cooler</span>
           </div>
+        </div>
 
-          {/* Slide 2: Diagnostik & Perawatan */}
-          <div className="auth-slide">
-            <div className="auth-collage">
-              <div className="cm-card cm-peek-top cm-float-a">
-                <div className="cm-kicker"><span className="cm-sq amber" /><span>HPU-37</span></div>
-                <div className="cm-mini-row"><span className="cm-dot amber" /><b>Pump-01</b><span className="cm-pill amber">Stale</span></div>
-              </div>
-
-              <div className="cm-col cm-col-left">
-                <div className="cm-card cm-chart-card cm-float-b">
-                  <div className="cm-card-head">
-                    <span className="cm-card-title">Data Quality</span>
-                    <span className="cm-dots">⋮</span>
-                  </div>
-                  <div className="cm-bars">
-                    <div className="cm-bar-group">
-                      <span className="cm-bar-val">92%</span>
-                      <div className="cm-stack">
-                        <i className="b-green h-xl" />
-                        <i className="b-sky h-sm" />
-                        <i className="b-blue h-xs" />
-                      </div>
-                      <span className="cm-bar-lbl">Fresh</span>
-                    </div>
-                    <div className="cm-bar-group">
-                      <span className="cm-bar-val">94%</span>
-                      <div className="cm-stack">
-                        <i className="b-blue h-lg" />
-                        <i className="b-sky h-md" />
-                        <i className="b-navy h-xs" />
-                      </div>
-                      <span className="cm-bar-lbl">Valid</span>
-                    </div>
-                    <div className="cm-bar-group">
-                      <span className="cm-bar-val">3 Open</span>
-                      <div className="cm-stack">
-                        <i className="b-amber h-sm" />
-                        <i className="b-sky h-xs" />
-                        <i className="b-green h-xs" />
-                      </div>
-                      <span className="cm-bar-lbl">Stale</span>
-                    </div>
-                  </div>
-                  <div className="cm-legend">
-                    <span><i className="b-green" />Fresh</span>
-                    <span><i className="b-amber" />Stale</span>
-                    <span><i className="b-blue" />Missing</span>
-                  </div>
-                </div>
-
-                <div className="cm-card cm-kpi-card cm-float-c">
-                  <div className="cm-card-head">
-                    <div className="cm-kicker"><span className="cm-sq blue">RAG</span><span>Manual RAG</span></div>
-                    <span className="cm-dots">⋮</span>
-                  </div>
-                  <div className="cm-big-num">33 chunks</div>
-                  <div className="cm-meta">
-                    <span className="cm-pill green">Cited ↗</span>
-                    <span className="cm-sub">Exact</span>
-                  </div>
-                  <div className="cm-float-badge cobalt">
-                    <BrandMark size={38} />
-                  </div>
-                </div>
-              </div>
-
-              <div className="cm-col cm-col-right">
-                <div className="cm-card cm-kpi-card cm-float-c">
-                  <div className="cm-card-head">
-                    <div className="cm-kicker"><span className="cm-sq violet">3D</span><span>Exploded 3D</span></div>
-                    <span className="cm-dots">⋮</span>
-                  </div>
-                  <div className="cm-big-num">4 Parts</div>
-                  <div className="cm-meta">
-                    <span className="cm-pill green">Interactive</span>
-                    <span className="cm-sub">HPU-75</span>
-                  </div>
-                  <div className="cm-float-badge emerald">
-                    <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.1" strokeLinecap="round" strokeLinejoin="round">
-                      <path d="M12 3 2 8l10 5 10-5-10-5Z" />
-                      <path d="m2 16 10 5 10-5" />
-                      <path d="m2 12 10 5 10-5" />
-                    </svg>
-                  </div>
-                </div>
-
-                <div className="cm-card cm-kpi-card cm-float-a">
-                  <div className="cm-card-head">
-                    <div className="cm-kicker"><span className="cm-sq green">MT</span><span>Maintenance</span></div>
-                    <span className="cm-dots">⋮</span>
-                  </div>
-                  <div className="cm-big-num">98%</div>
-                  <div className="cm-meta">
-                    <span className="cm-pill green">On Track</span>
-                    <span className="cm-sub">Shift A</span>
-                  </div>
-                </div>
-
-                <div className="cm-card cm-kpi-card cm-float-b">
-                  <div className="cm-card-head">
-                    <div className="cm-kicker"><span className="cm-sq amber">CT</span><span>Crew Tasks</span></div>
-                    <span className="cm-dots">⋮</span>
-                  </div>
-                  <div className="cm-big-num">5 Today</div>
-                  <div className="cm-meta">
-                    <span className="cm-pill amber">2 Active</span>
-                    <span className="cm-sub">Demo</span>
-                  </div>
-                </div>
-              </div>
-            </div>
+        {/* Card 3: Floating Pump-01 pressure KPI (upper-center/right) */}
+        <div className="cm-card cm-kpi-card sc-card sc-3">
+          <div className="cm-card-head">
+            <div className="cm-kicker"><span className="cm-sq blue">bar</span><span>Pump-01</span></div>
+            <span className="cm-dots">⋮</span>
           </div>
+          <div className="cm-big-num">186 bar</div>
+          <div className="cm-meta">
+            <span className="cm-pill green">+4.2% ↗</span>
+            <span className="cm-sub">HPU-75</span>
+          </div>
+          <div className="cm-float-badge cobalt">
+            <BrandMark size={34} />
+          </div>
+        </div>
+
+        {/* Card 4: Scattered Active Units card (lower-left) */}
+        <div className="cm-card cm-kpi-card sc-card sc-4">
+          <div className="cm-card-head">
+            <div className="cm-kicker"><span className="cm-sq violet">3D</span><span>Active Units</span></div>
+            <span className="cm-dots">⋮</span>
+          </div>
+          <div className="cm-big-num">6 / 6</div>
+          <div className="cm-meta">
+            <span className="cm-pill green">Fresh ↗</span>
+            <span className="cm-sub">HPU-55</span>
+          </div>
+        </div>
+
+        {/* Card 5: Scattered Purchase Order card (bottom-center/right) */}
+        <div className="cm-card cm-kpi-card sc-card sc-5">
+          <div className="cm-card-head">
+            <div className="cm-kicker"><span className="cm-sq green">PO</span><span>Purchase Order</span></div>
+            <span className="cm-dots">⋮</span>
+          </div>
+          <div className="cm-big-num">Rp 14.8M</div>
+          <div className="cm-meta">
+            <span className="cm-pill green">Approved ↗</span>
+            <span className="cm-sub">Demo</span>
+          </div>
+          <div className="cm-float-badge emerald">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.1" strokeLinecap="round" strokeLinejoin="round">
+              <path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z" />
+              <path d="m3.3 7 8.7 5 8.7-5M12 22V12" />
+            </svg>
+          </div>
+        </div>
+
+        {/* Card 6: Small drifting Seal Kit badge (mid-right) */}
+        <div className="cm-card sc-card sc-6">
+          <div className="cm-kicker"><span className="cm-sq amber">SK</span><span>Seal Kit</span></div>
+          <div className="cm-mini-row"><b>24 sets</b><span className="cm-pill amber">Low Stock</span></div>
+        </div>
+
+        {/* Card 7: Small drifting Manual RAG card (top-left below logo) */}
+        <div className="cm-card sc-card sc-7">
+          <div className="cm-kicker"><span className="cm-sq blue">RAG</span><span>Manual RAG</span></div>
+          <div className="cm-mini-row"><b>33 chunks</b><span className="cm-pill green">Cited ↗</span></div>
         </div>
       </div>
 
-      {/* Story-style progress indicator pills */}
-      <div className={`auth-pager${carouselPaused ? ' is-paused' : ''}`} role="tablist" aria-label="Showcase">
-        {['Monitoring', 'Inventory', 'Diagnostics'].map((label, idx) => (
-          <button
-            key={label}
-            type="button"
-            role="tab"
-            aria-selected={slide === idx}
-            aria-label={label}
-            className={`auth-pager-pill${slide === idx ? ' is-active' : ''}`}
-            onClick={() => setSlide(idx)}
-          >
-            <span className="auth-pager-fill" key={slide === idx ? `active-${slide}` : `idle-${idx}`} />
-          </button>
-        ))}
-      </div>
+      {/* Organic curved wave divider edge sweeping with the panel */}
+      <svg className="auth-wave-edge" viewBox="0 0 140 1000" preserveAspectRatio="none">
+        <path d="M140,0 L48,0 C118,195 16,380 76,565 C124,715 24,865 62,1000 L140,1000 Z" fill="#ffffff" />
+      </svg>
     </aside>
 
     <section className="auth-panel">
