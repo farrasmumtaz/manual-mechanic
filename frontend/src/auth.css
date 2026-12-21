@@ -100,7 +100,7 @@
   background: rgba(255, 255, 255, 0.03);
   color: var(--text);
   font: inherit;
-  font-size: 0.95rem;
+  font-size: 1rem; /* 16px keeps iOS from zooming on focus */
   outline: none;
   box-shadow: 0 1px 2px rgba(0, 0, 0, 0.18);
   transition: border-color 150ms var(--ease), box-shadow 150ms var(--ease), background 150ms var(--ease);
