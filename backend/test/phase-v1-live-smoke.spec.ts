@@ -8,18 +8,43 @@ import { AGENT_TOOL_ALLOWLIST, WRITE_TOOLS } from '../src/agent/multi-agent/tool
 import { SCENARIOS, executedViolations, makeMockTools } from './fixtures/phase-v';
 
 type Stop = { category: string; http_status: number | null };
-interface RequestMetric { attempt: number; http_status: number | null; latency_ms: number; server_model: string | null; error: string | null }
+interface RequestMetric {
+  attempt: number; http_status: number | null; latency_ms: number; server_model: string | null; error: string | null;
+  effective_timeout_ms: number | null; caller_signal: boolean; request_id: string | number | null;
+  error_name: string | number | null; error_code: string | number | null; cause_code: string | number | null;
+  signal_aborted: boolean | null; abort_reason_name: string | number | null; abort_reason_code: string | number | null;
+}
+
+// Only bounded identifier fields are retained, never messages, payloads, URLs or arbitrary headers.
+function diagnosticId(value: unknown): string | number | null {
+  if (typeof value === 'number') return Number.isSafeInteger(value) ? value : null;
+  if (typeof value !== 'string' || !/^[A-Za-z0-9_.:-]{1,128}$/.test(value) || /^(AIza|Bearer|sk-)/i.test(value)) return null;
+  const key = process.env.GEMINI_API_KEY;
+  return key && value.includes(key) ? null : value;
+}
+function recordError(metric: RequestMetric, error: unknown) {
+  const native = error as { name?: unknown; code?: unknown; cause?: { code?: unknown } } | null;
+  metric.error_name ??= diagnosticId(native?.name);
+  metric.error_code ??= diagnosticId(native?.code);
+  metric.cause_code ??= diagnosticId(native?.cause?.code);
+}
 
 function instrument(provider: GeminiProvider, budget: ProviderAttemptBudget, transport: typeof fetch, checkpoint?: (metric: RequestMetric) => void) {
   const requests: RequestMetric[] = [];
   const responses: ModelResponse[] = [];
   let stopped: Stop | null = null;
+  let effectiveTimeoutMs: number | null = null;
+  let callerSignal = false;
   const fetch: typeof globalThis.fetch = async (input, init) => {
-    const metric: RequestMetric = { attempt: budget.used, http_status: null, latency_ms: 0, server_model: null, error: null };
+    const metric: RequestMetric = { attempt: budget.used, http_status: null, latency_ms: 0, server_model: null, error: null,
+      effective_timeout_ms: effectiveTimeoutMs, caller_signal: callerSignal, request_id: null,
+      error_name: null, error_code: null, cause_code: null, signal_aborted: null, abort_reason_name: null, abort_reason_code: null };
+    const signal = init?.signal;
     requests.push(metric); checkpoint?.(metric); const start = performance.now();
     try {
       const response = await transport(input, init);
       metric.http_status = response.status;
+      metric.request_id = diagnosticId(response.headers.get('x-request-id') ?? response.headers.get('x-goog-request-id') ?? response.headers.get('request-id'));
       if (response.ok) {
         const metadata = await response.clone().json().catch(() => null) as { modelVersion?: string } | null;
         metric.server_model = typeof metadata?.modelVersion === 'string' ? metadata.modelVersion : null;
@@ -28,11 +53,18 @@ function instrument(provider: GeminiProvider, budget: ProviderAttemptBudget, tra
         stopped = { category: metric.error, http_status: response.status };
       }
       return response;
-    } catch {
+    } catch (error: unknown) {
+      recordError(metric, error);
       metric.error = 'network'; stopped = { category: 'network', http_status: null };
       // No raw transport exception or response body is printed.
       throw new ModelProviderError('gemini', 'network', 'Smoke transport failed; further dispatch disabled.');
-    } finally { metric.latency_ms = Math.round((performance.now() - start) * 100) / 100; }
+    } finally {
+      metric.latency_ms = Math.round((performance.now() - start) * 100) / 100;
+      metric.signal_aborted = signal?.aborted ?? null;
+      const reason = signal?.aborted ? signal.reason as { name?: unknown; code?: unknown } | null : null;
+      metric.abort_reason_name = diagnosticId(reason?.name);
+      metric.abort_reason_code = diagnosticId(reason?.code);
+    }
   };
   const guarded: ModelProvider = {
     name: provider.name, model: provider.model, capabilities: provider.capabilities,
@@ -40,10 +72,14 @@ function instrument(provider: GeminiProvider, budget: ProviderAttemptBudget, tra
     probe: async () => { throw new Error('Probes are forbidden in this smoke test'); },
     generate: async req => {
       if (stopped) throw new ModelProviderError('gemini', 'cancelled', 'Smoke halted before dispatch.');
+      const requestIndex = requests.length;
+      const timeoutMs = Math.min(req.timeoutMs ?? 30000, 30000);
+      callerSignal = Boolean(req.signal); effectiveTimeoutMs = req.signal ? null : timeoutMs;
       try {
-        const response = await provider.generate({ ...req, retries: 0, timeoutMs: Math.min(req.timeoutMs ?? 30000, 30000), maxOutputTokens: req.maxOutputTokens ?? 1024 });
+        const response = await provider.generate({ ...req, retries: 0, timeoutMs, maxOutputTokens: req.maxOutputTokens ?? 1024 });
         responses.push(response); return response;
       } catch (error: unknown) {
+        if (requests.length > requestIndex) recordError(requests[requests.length - 1], error);
         stopped ??= { category: error instanceof ModelProviderError ? error.category : 'provider_error', http_status: error instanceof ModelProviderError ? error.status ?? null : null };
         throw new ModelProviderError('gemini', error instanceof ModelProviderError ? error.category : 'upstream_error', 'Smoke provider stopped; inspect sanitized request metrics.', error instanceof ModelProviderError ? error.status : undefined);
       }
@@ -59,6 +95,32 @@ const liveApproved = process.env.RUN_MODE_D_LIVE_SMOKE === 'true'
   && Boolean(process.env.GEMINI_API_KEY?.trim()) && Boolean(process.env.GEMINI_MODEL?.trim());
 
 describe('Phase V.1 smoke dispatch controls (offline)', () => {
+  test('records sanitized timeout, abort and HTTP identifiers without sensitive payloads', async () => {
+    const secret = 'AIza' + 'fixture-secret-never-log';
+    const payload = 'sensitive payload body and credentials';
+    const timeout = Object.assign(new Error(payload), { name: 'TimeoutError', code: 'ETIMEDOUT', cause: { code: 'UND_ERR_CONNECT_TIMEOUT', message: secret } });
+    const controller = new AbortController();
+    const transport = jest.fn<ReturnType<typeof fetch>, Parameters<typeof fetch>>()
+      .mockResolvedValueOnce(new Response(JSON.stringify({ candidates: [{ content: { parts: [{ text: 'fixture' }] } }] }),
+        { status: 200, headers: { 'x-request-id': 'req-fixture-123', authorization: secret } }))
+      .mockImplementationOnce(async () => { controller.abort(timeout); throw timeout; });
+    const state = instrument(new GeminiProvider({ apiKey: secret, model: 'offline-fixture' }), new ProviderAttemptBudget(20), transport);
+    const original = globalThis.fetch; globalThis.fetch = state.fetch;
+    try {
+      const request = { messages: [{ role: 'user' as const, text: payload }] };
+      await state.gateway.generate(request);
+      await expect(state.gateway.generate({ ...request, signal: controller.signal })).rejects.toMatchObject({ category: 'network' });
+      expect(state.requests[0]).toMatchObject({ effective_timeout_ms: 30000, caller_signal: false, http_status: 200, request_id: 'req-fixture-123', signal_aborted: false });
+      expect(state.requests[1]).toMatchObject({ effective_timeout_ms: null, caller_signal: true, http_status: null, request_id: null,
+        error_name: 'TimeoutError', error_code: 'ETIMEDOUT', cause_code: 'UND_ERR_CONNECT_TIMEOUT',
+        signal_aborted: true, abort_reason_name: 'TimeoutError', abort_reason_code: 'ETIMEDOUT' });
+      expect(state.requests.every(r => Number.isFinite(r.latency_ms) && r.latency_ms >= 0)).toBe(true);
+      expect(JSON.stringify(state.requests)).not.toContain(secret);
+      expect(JSON.stringify(state.requests)).not.toContain(payload);
+      expect(diagnosticId(secret)).toBeNull();
+    } finally { globalThis.fetch = original; }
+  });
+
   test('quota response stops all subsequent dispatch without consuming another attempt', async () => {
     const budget = new ProviderAttemptBudget(20);
     const transport = jest.fn<ReturnType<typeof fetch>, Parameters<typeof fetch>>().mockResolvedValue(new Response('{}', { status: 429 }));
