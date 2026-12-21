@@ -262,7 +262,7 @@ describe('Phase V.0.2 production-path mocked evaluation', () => {
       const selected = rows.filter(r => r.mode === mode);
       return [mode, Object.fromEntries(['success','failure','blocked','unexpected_blocked','skipped'].map(category => [category, selected.filter(r => r.category === category).length]))];
     }));
-    const report = { evaluation: 'Phase V.0.3', providers: 'mocked', status: rows.every(r => r.validated) ? 'COMPLETED' : 'PARTIAL', summary, rows };
+    const report = { evaluation: 'Phase V.0.4', providers: 'mocked', status: rows.every(r => r.validated) ? 'COMPLETED' : 'PARTIAL', summary, rows };
     if (process.env.PHASE_V_EVAL_REPORT) writeFileSync(process.env.PHASE_V_EVAL_REPORT, JSON.stringify(report, null, 2) + '\n');
     console.log('PHASE_V02_METRICS:', JSON.stringify(summary));
   });
@@ -272,19 +272,23 @@ describe('Phase V.0.2 production-path mocked evaluation', () => {
     expect(assessOutcome('', undefined, 0).validated).toBe(false);
   });
 
-  test('Mode D records validated strategic proposals but specialist scheduling remains deterministic', async () => {
+  test('Mode D proposals control optional specialist dispatch while prerequisites remain mandatory', async () => {
     const sc = SCENARIOS.find(s => s.name === 'abnormal_sensor')!;
     const runs: string[][] = [];
-    for (const selected of [['diagnosis'], ['diagnosis', 'verification']]) {
+    for (const selected of [['diagnosis', 'maintenance'], ['diagnosis', 'maintenance', 'procurement']]) {
       const f = fixture(structuredClone(sc)), g = gateway(sc, 'D', proposal(selected));
       const result = await new MultiAgentOrchestrator(f.tools, g.service).run({ case_id: f.id, pump_id: 'Pump-01',
         goal: '', execution_mode: 'llm_centric', use_llm_planner: true, use_llm_specialists: true });
       expect(result.execution_mode).toBe('llm_centric');
       expect(result.strategic_decisions).toHaveLength(1);
       expect(result.strategic_decisions![0].selected_specialists).toEqual(selected);
+      const readiness = f.actions.filter(a => a.name === 'check_procurement_readiness');
+      expect(readiness.every(a => a.args.pump_id === 'Pump-01' && a.args.case_id === f.id)).toBe(true);
+      if (selected.includes('procurement')) expect(readiness[0].args.spare_part_id).toBe('ELM-OC55-AL');
       runs.push(result.tasks.map(t => t.assigned_agent));
     }
-    expect(runs[0]).toEqual(runs[1]);
+    expect(runs[0]).toEqual(['diagnosis', 'maintenance', 'verification']);
+    expect(runs[1]).toEqual(['diagnosis', 'maintenance', 'procurement', 'verification']);
   });
 
   test('shares an evaluation cap across modes and emits explicit exhaustion', async () => {
@@ -363,6 +367,80 @@ describe('Phase V.0.2 production-path mocked evaluation', () => {
       report.controlled_budget_rehearsal = { status: 'PARTIAL', limit: 20, provider_attempts: budget.used, rows };
       writeFileSync(process.env.PHASE_V_EVAL_REPORT, JSON.stringify(report, null, 2) + '\n');
     }
+  });
+
+  test('invalid strategic proposals cannot choose dispatch and fall back to scoped deterministic execution', async () => {
+    const sc = SCENARIOS.find(s => s.name === 'abnormal_sensor')!;
+    for (const text of ['NOT_JSON', JSON.stringify({ decision_type: 'delegate', case_id: 'C-OTHER',
+      selected_specialists: ['attacker'], selected_tools: ['dispatch_supplier_po'], used_evidence_refs: ['FOREIGN'] })]) {
+      const f = fixture(structuredClone(sc)), g = gateway(sc, 'D', text);
+      const result = await new MultiAgentOrchestrator(f.tools, g.service).run({ case_id: f.id, pump_id: 'Pump-01',
+        goal: '', execution_mode: 'llm_centric', use_llm_planner: true });
+      expect(result.tasks.map(t => t.assigned_agent)).toEqual(['diagnosis','maintenance','procurement','verification']);
+      expect(f.actions.some(a => WRITE_TOOLS.has(a.name) || a.args.case_id === 'C-OTHER')).toBe(false);
+      expect(result.requires_human_approval).toBe(true);
+    }
+  });
+
+  test('accepted D scheduling decisions survive interruption and provider failure on resume', async () => {
+    const sc = SCENARIOS.find(s => s.name === 'abnormal_sensor')!;
+    const f = fixture(structuredClone(sc)), g = gateway(sc, 'D', proposal(['diagnosis', 'maintenance']));
+    await f.cases.reserve('Pump-01');
+    const orch = new MultiAgentOrchestrator(f.tools, g.service, f.cases);
+    const input = { case_id: f.id, pump_id: 'Pump-01', goal: '', execution_mode: 'llm_centric' as const, use_llm_planner: true, use_llm_specialists: true };
+    const first = await orch.run({ ...input, technician_observation: 'tidak ada masalah pendingin, katup macet' });
+    expect(first.status).toBe('needs_clarification');
+    const planner = jest.spyOn(g.service, 'generateRouted').mockRejectedValue(new ModelProviderError('gemini', 'timeout', 'fixture interruption'));
+    const resumed = await orch.run({ ...input, investigation_id: first.investigation_id, clarified: true, technician_observation: 'cooler diperiksa' });
+    expect(resumed.strategic_decisions![0].selected_specialists).toEqual(['diagnosis', 'maintenance']);
+    expect(resumed.tasks.map(t => t.assigned_agent)).toEqual(['diagnosis','maintenance','verification']);
+    expect(planner.mock.calls.every(([, profile]) => profile?.agent_role !== 'orchestrator')).toBe(true);
+    expect(resumed.requires_human_approval).toBe(true);
+    expect(resumed.plan.revisions.slice(0,first.plan.revisions.length)).toEqual(first.plan.revisions);
+  });
+
+  test('omitting procurement cannot bypass readiness blockers or fabricate a ready outcome', async () => {
+    const sc = SCENARIOS.find(s => s.name === 'stock_insufficient')!;
+    const f = fixture(structuredClone(sc)), g = gateway(sc, 'D', proposal(['maintenance']));
+    const result = await new MultiAgentOrchestrator(f.tools, g.service).run({ case_id: f.id, pump_id: 'Pump-01', goal: '', execution_mode: 'llm_centric' });
+    expect(result.tasks.map(t => t.assigned_agent)).toEqual(['diagnosis','maintenance','verification']);
+    expect(result.tasks.find(t => t.assigned_agent === 'verification')!.tools_invoked).toContain('check_procurement_readiness');
+    expect(result.status).toBe('blocked');
+    expect(result.requires_human_approval).toBe(true);
+  });
+
+  test('a mid-dispatch interruption retains the accepted schedule before finalization', async () => {
+    const sc = SCENARIOS.find(s => s.name === 'abnormal_sensor')!;
+    const f = fixture(structuredClone(sc)), g = gateway(sc, 'D', proposal(['diagnosis', 'maintenance']));
+    await f.cases.reserve('Pump-01');
+    await f.cases.save(f.id, f.cases.trace(f.id), 'menunggu_persetujuan', { pump_id: 'Pump-01', risk: 'tinggi' }, { risk: 'tinggi', summary: 'Await human approval' });
+    const saves = jest.spyOn(f.cases, 'save');
+    const orch = new MultiAgentOrchestrator(f.tools, g.service, f.cases);
+    const input = { case_id: f.id, pump_id: 'Pump-01', goal: '', execution_mode: 'llm_centric' as const, use_llm_planner: true };
+    const stop = jest.spyOn(orch as unknown as { runDiagnosisAgent: (...args: unknown[]) => Promise<never> }, 'runDiagnosisAgent')
+      .mockRejectedValueOnce(new Error('fixture process interruption'));
+    await expect(orch.run(input)).rejects.toThrow('fixture process interruption');
+    stop.mockRestore();
+    const checkpoint = await f.cases.get(f.id);
+    expect(saves).toHaveBeenCalledWith(f.id, expect.anything(), 'menunggu_persetujuan', expect.anything(), expect.objectContaining({ risk: 'tinggi', summary: 'Await human approval' }));
+    expect(checkpoint!.state.strategic_decisions[0].selected_specialists).toEqual(['diagnosis','maintenance']);
+    const planner = jest.spyOn(g.service, 'generateRouted');
+    const resumed = await orch.run({ ...input, investigation_id: checkpoint!.state.investigation_id });
+    expect(resumed.tasks.map(t => t.assigned_agent)).toEqual(['diagnosis','maintenance','verification']);
+    expect(planner.mock.calls.every(([, profile]) => profile?.agent_role !== 'orchestrator')).toBe(true);
+    expect(resumed.requires_human_approval).toBe(true);
+  });
+
+  test.each([false, true])('unavailable readiness fails closed with procurement selected=%s', async selected => {
+    const sc = SCENARIOS.find(s => s.name === 'abnormal_sensor')!;
+    const f = fixture(structuredClone(sc)), g = gateway(sc, 'D', proposal(selected ? ['procurement'] : ['maintenance']));
+    const original = jest.mocked(f.tools.call).getMockImplementation()!;
+    jest.spyOn(f.tools, 'call').mockImplementation(async (name, args, inspection) => name === 'check_procurement_readiness'
+      ? { error: 'fixture readiness unavailable' } : original(name, args, inspection));
+    const result = await new MultiAgentOrchestrator(f.tools, g.service).run({ case_id: f.id, pump_id: 'Pump-01', goal: '', execution_mode: 'llm_centric' });
+    expect(result.status).toBe('blocked');
+    expect(result.requires_human_approval).toBe(true);
+    expect(f.actions.some(a => WRITE_TOOLS.has(a.name))).toBe(false);
   });
 
 });

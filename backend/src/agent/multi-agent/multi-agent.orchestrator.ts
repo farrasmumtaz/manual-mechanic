@@ -231,11 +231,22 @@ export class MultiAgentOrchestrator {
         ? 'llm_centric'
         : 'multi_agent';
     const strategicDecisions: StrategicDecision[] = [];
+    // Resume only a clean, scoped scheduling decision; explicit replanning requests a new proposal.
+    const savedDecision: StrategicDecision | undefined = resuming && !input.replan && savedPlan?.mode === mode
+      && previous?.state?.execution_mode === effectiveMode ? previous.state.strategic_decisions?.slice(-1)[0] : undefined;
+    if (effectiveMode === 'llm_centric' && savedDecision?.case_id === input.case_id
+      && savedDecision.investigation_id === investigationId && savedDecision.rejected_proposals.length === 0) {
+      const checked = parseAndValidateStrategicProposal(JSON.stringify(savedDecision), {
+        decisionId: savedDecision.decision_id, investigationId, caseId: input.case_id, goal: input.goal,
+        retrievedEvidenceRefs: ['EV-CASE'], selectedModel: savedDecision.selected_model, routingReasonCodes: savedDecision.routing_reason_codes,
+      });
+      if (checked.ok && checked.decision.rejected_proposals.length === 0) strategicDecisions.push(checked.decision);
+    }
     let orchProvider: string | null = null;
     let orchModel: string | null = null;
     let orchRoutingCodes: string[] = [];
     let orchTokens: TokenUsageSummary | null = null;
-    if ((input.use_llm_planner || effectiveMode === 'llm_centric') && this.gateway?.enabled) {
+    if (!strategicDecisions.length && (input.use_llm_planner || effectiveMode === 'llm_centric') && this.gateway?.enabled) {
       totalLlmCalls += 1;
       llmCallsByAgent.orchestrator += 1;
       try {
@@ -303,6 +314,21 @@ export class MultiAgentOrchestrator {
       }
     }
 
+    // Checkpoint scheduling before dispatch so interruption cannot silently replace an accepted choice.
+    if (effectiveMode === 'llm_centric' && this.cases && previous) {
+      await this.withCaseLock(input.case_id, async () => {
+        const current = await this.cases!.get(input.case_id);
+        if (!current || current.id !== input.case_id || current.pump_id !== input.pump_id
+          || current.state?.investigation_id !== previous.state?.investigation_id) {
+          throw new Error('Investigation changed before scheduling checkpoint.');
+        }
+        await this.cases!.save(input.case_id, this.cases!.trace(input.case_id, current.trace ?? []), current.status, {
+          ...current.state, investigation_id: investigationId, execution_mode: effectiveMode,
+          strategic_decisions: strategicDecisions, adaptive_plan: plan,
+        }, { fault: current.fault, conf: current.confidence, risk: current.risk, summary: current.summary, mode: current.mode });
+      });
+    }
+
     // Explicit unauthorized tool test/guard verification hook (enforced server-side).
     if (input.requested_tool_override) {
       const ov = input.requested_tool_override;
@@ -355,12 +381,12 @@ export class MultiAgentOrchestrator {
     // Early adaptive termination on invalid or normal sensor readings.
     if (diagRes.status === 'blocked' && diagRes.structured_result.sensor_valid === false) {
       const summary = `Investigasi dihentikan pada tahap diagnosis: ${diagRes.summary}`;
-      return this.finalize(input, investigationId, bus.summary(), mode, 'sensor_invalid', summary, selectedAgents, plan, null, [], null, tasks, trace, violations, totalLlmCalls, llmCallsByAgent, totalTokens, runStart, false);
+      return this.finalize(input, investigationId, bus.summary(), mode, 'sensor_invalid', summary, selectedAgents, plan, null, [], null, tasks, trace, violations, totalLlmCalls, llmCallsByAgent, totalTokens, runStart, false, null, effectiveMode, strategicDecisions);
     }
     if (mode === 'sensor_based' && diagRes.structured_result.ml_label === 'normal' && !diagRes.structured_result.is_anomaly) {
       plan = { ...plan, status: 'completed' };
       const summary = 'Sensor valid dan tidak terdeteksi anomali. Tidak diperlukan pemeliharaan atau pengadaan.';
-      return this.finalize(input, investigationId, bus.summary(), mode, 'normal', summary, selectedAgents, plan, diagRes.structured_result.evidence_summary ?? null, [], null, tasks, trace, violations, totalLlmCalls, llmCallsByAgent, totalTokens, runStart, false);
+      return this.finalize(input, investigationId, bus.summary(), mode, 'normal', summary, selectedAgents, plan, diagRes.structured_result.evidence_summary ?? null, [], null, tasks, trace, violations, totalLlmCalls, llmCallsByAgent, totalTokens, runStart, false, null, effectiveMode, strategicDecisions);
     }
 
     // 2. Maintenance Agent
@@ -443,7 +469,13 @@ export class MultiAgentOrchestrator {
       input.candidate_part_name ??
       (faultLabel !== 'unknown' && faultLabel !== 'normal' ? FAULT_PART[faultLabel] ?? null : null);
 
-    if (candidatePart || input.component_id || component?.id) {
+    const schedulingDecision = effectiveMode === 'llm_centric' ? strategicDecisions[strategicDecisions.length - 1] : undefined;
+    const controlsSchedule = schedulingDecision && schedulingDecision.rejected_proposals.length === 0
+      && ['delegate', 'propose_decision'].includes(schedulingDecision.decision_type);
+    // Diagnosis and maintenance produce required evidence; verification can never be omitted.
+    // Procurement is optional only under a clean proposal; its safety checks still run in verification.
+    const selectProcurement = !controlsSchedule || schedulingDecision.selected_specialists.includes('procurement');
+    if (selectProcurement && (candidatePart || input.component_id || component?.id)) {
       const procTask = nextTask(
         'procurement',
         `Evaluate stock, compatibility, supplier options, and readiness for ${candidatePart ?? 'component part'}`,
@@ -501,7 +533,7 @@ export class MultiAgentOrchestrator {
     );
     const verRes = await this.runVerificationAgent(
       verTask,
-      input,
+      { ...input, component_id: component?.id ?? input.component_id },
       evidenceSummary,
       procRes?.structured_result.readiness ?? null,
       enableSpecialistsLlm,
@@ -790,8 +822,10 @@ export class MultiAgentOrchestrator {
     }
 
     const readiness = await exec.execute('check_procurement_readiness', {
+      pump_id: input.pump_id,
       case_id: input.case_id,
-      ...(partId ? { part_id: partId } : {}),
+      ...(componentId ? { component_id: componentId } : {}),
+      ...(partId ? { spare_part_id: partId } : {}),
       required_qty: input.required_qty ?? 1,
     });
 
@@ -865,6 +899,15 @@ export class MultiAgentOrchestrator {
       agentId: 'verification',
     });
 
+    if (!readiness || !['blocked', 'stock_sufficient', 'ready_for_draft_po'].includes(readiness.status)) {
+      const checked = await exec.execute('check_procurement_readiness', {
+        pump_id: input.pump_id, case_id: input.case_id,
+        ...(input.component_id ? { component_id: input.component_id } : {}),
+        required_qty: input.required_qty ?? 1,
+      });
+      readiness = checked.ok && checked.data && ['blocked', 'stock_sufficient', 'ready_for_draft_po'].includes(checked.data.status)
+        ? checked.data : { status: 'blocked', blockers: ['READINESS_UNAVAILABLE'] };
+    }
     const blocking: string[] = [];
     const staleApproval =
       Boolean(input.approved_by) &&
@@ -1010,7 +1053,9 @@ export class MultiAgentOrchestrator {
               multi_agent_trace_truncated_count: prevTruncated + bounded.truncatedCount,
             };
             const t = this.cases!.trace(input.case_id, existing.trace ?? []);
-            await this.cases!.save(input.case_id, t, existing.status, nextState, {});
+            await this.cases!.save(input.case_id, t, existing.status, nextState, {
+              fault: existing.fault, conf: existing.confidence, risk: existing.risk, summary: existing.summary, mode: existing.mode,
+            });
           }
         } catch {
           // Non-fatal: collaboration trace remains in return payload even if store is mocked/read-only.
