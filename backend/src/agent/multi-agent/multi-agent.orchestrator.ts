@@ -18,7 +18,7 @@ import {
   type StrategicDecision,
   type StrategicTerminationStatus,
 } from './strategic-decision';
-import { ScopedToolExecutor } from './tool-policy';
+import { AGENT_TOOL_ALLOWLIST, ScopedToolExecutor } from './tool-policy';
 import type {
   AgentId,
   AgentTask,
@@ -253,10 +253,15 @@ export class MultiAgentOrchestrator {
         const capList = discoverAuthorizedCapabilities({ investigationMode: mode })
           .map((c) => c.id)
           .join(', ');
+        const specialistTools = Object.fromEntries(
+          [...new Set(discoverAuthorizedCapabilities({ investigationMode: mode }).map(c => c.specialist))]
+            .map(agent => [agent, AGENT_TOOL_ALLOWLIST[agent]]),
+        );
+        const retrievedEvidenceRefs = ['EV-CASE'];
         const orchReq = {
           systemInstruction:
             effectiveMode === 'llm_centric'
-              ? `You are the ManualMechanic Strategic Orchestrator. Return ONLY a JSON object with fields: decision_type, investigation_goal, selected_specialists, selected_tools, used_evidence_refs, decision_summary, termination_status. Authorized capabilities: ${capList}. Never request write tools, override verification, or expose private reasoning.`
+              ? `You are the ManualMechanic Strategic Orchestrator. Return ONLY a JSON object with fields: decision_type, investigation_goal, selected_specialists, selected_tools, used_evidence_refs, decision_summary, termination_status. Capability labels (descriptive only, NOT tool names): ${capList}. selected_specialists must contain only keys from specialist_tools; selected_tools must contain only tool names listed for those specialists.\nspecialist_tools=${JSON.stringify(specialistTools)}\nretrieved_evidence_refs=${JSON.stringify(retrievedEvidenceRefs)}\nused_evidence_refs must be a subset of retrieved_evidence_refs (an empty array is allowed). Do not invent evidence references or claim checks have already run. Never request write tools, override verification, or expose private reasoning.`
               : 'You are the ManualMechanic Orchestrator planning assistant. Suggest a brief strategic focus only. Never approve actions, bypass verification, or invoke write tools.',
           messages: [
             {
@@ -292,7 +297,7 @@ export class MultiAgentOrchestrator {
             investigationId,
             caseId: input.case_id,
             goal: input.goal,
-            retrievedEvidenceRefs: ['EV-CASE'],
+            retrievedEvidenceRefs,
             selectedModel: orchModel,
             routingReasonCodes: orchRoutingCodes,
           });

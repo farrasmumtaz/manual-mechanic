@@ -1,3 +1,4 @@
+import { AGENT_TOOL_ALLOWLIST } from '../src/agent/multi-agent/tool-policy';
 import { AgentService } from '../src/agent/agent.service';
 import { MultiAgentOrchestrator } from '../src/agent/multi-agent/multi-agent.orchestrator';
 import {
@@ -216,4 +217,34 @@ describe('Phase U.1 — LLM-Centric Strategic Decision Architecture', () => {
       estimated_cost: 'N/A (mocked)',
     }));
   });
+});
+
+
+test('advertised Mode D identifiers round-trip through the strategic validator', async () => {
+  const gateway = makeScriptedGateway('{}');
+  const provider = gateway.getProvider();
+  const original = provider.generate.bind(provider);
+  let advertised: Record<string, string[]> = {};
+  let references: string[] = [];
+  jest.spyOn(provider, 'generate').mockImplementation(async request => {
+    const prompt = request.systemInstruction ?? '';
+    expect(prompt).toContain('descriptive only, NOT tool names');
+    advertised = JSON.parse(prompt.match(/^specialist_tools=(.+)$/m)![1]);
+    references = JSON.parse(prompt.match(/^retrieved_evidence_refs=(.+)$/m)![1]);
+    return { ...await original(request), text: JSON.stringify({ decision_type: 'delegate',
+      selected_specialists: Object.keys(advertised), selected_tools: [...new Set(Object.values(advertised).flat())],
+      used_evidence_refs: references, decision_summary: 'Investigate using supplied evidence.', termination_status: 'awaiting_approval' }) };
+  });
+  const result = await new MultiAgentOrchestrator(makeMockTools({ sensorValid: true, isAnomaly: true, fault: 'cooler' }) as never, gateway).run({
+    case_id: 'C-prompt-contract', pump_id: 'Pump-01', goal: 'Investigate cooler fault',
+    execution_mode: 'llm_centric', use_llm_planner: true, use_llm_specialists: false,
+  });
+  const { orchestrator: ignored, ...specialists } = AGENT_TOOL_ALLOWLIST;
+  expect(advertised).toEqual(specialists);
+  expect(references).toEqual(['EV-CASE']);
+  expect(result.strategic_decisions).toHaveLength(1);
+  expect(result.strategic_decisions![0].rejected_proposals).toEqual([]);
+  expect(result.strategic_decisions![0].selected_specialists).toEqual(Object.keys(advertised));
+  expect(result.strategic_decisions![0].selected_tools).toEqual([...new Set(Object.values(advertised).flat())]);
+  expect(result.strategic_decisions![0].used_evidence_refs).toEqual(references);
 });
