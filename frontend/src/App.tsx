@@ -209,7 +209,7 @@ function Workspace({
     ...(user && !demoSession ? [{ id: 'go:profil', group: 'Halaman', label: 'Profil saya', run: () => go('profil') }] : []),
   ];
   const stop = (k: Tab, label: string, badge?: ReactNode) => (
-    <button key={k} type="button" className="rail-stop" title={label} aria-current={tab !== k ? undefined : k === 'ringkasan' && pumpId ? 'location' : 'page'} onClick={() => go(k)}>
+    <button key={k} type="button" className="rail-stop" aria-current={tab !== k ? undefined : k === 'ringkasan' && pumpId ? 'location' : 'page'} onClick={() => go(k)}>
       <svg className="rail-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d={TAB_ICONS[k]} /></svg><span>{label}</span>{badge}
     </button>
   );
