@@ -48,6 +48,7 @@ Radii: controls and pills 999px, tiles 14–16px, cards 24px. Type: **Poppins** 
 - `.citation-chip`: manual / verified-case source under an assistant reply.
 
 ## Interaction
+- Language: Indonesia, English or 中文, chosen in the settings menu and on the sign-in page. Write UI text in Indonesian in the components and add its English and Chinese to `frontend/src/i18n/en.json` and `zh.json`; the i18n test fails on a missing entry. Text from the backend stays as written.
 - Ctrl/⌘+K command palette with arrow keys, Enter, Esc.
 - Selection states are ink, not accent; focus rings are terracotta.
 - Motion respects `prefers-reduced-motion`.

@@ -5,6 +5,7 @@ import type { InventoryItem } from '../types';
 import { errorMessage, RequestState, usePolling } from '../usePolling';
 import { useUnsavedChanges } from '../useUnsavedChanges';
 import ConfirmDialog from './ConfirmDialog';
+import { locale } from '../i18n/translate';
 
 export default function InventoryEditor({ parts, refresh }: { parts: InventoryItem[]; refresh: () => Promise<void> }) {
   const [part, setPart] = useState<InventoryItem>({ part_id: '', name: '', location: '', stock: 0, min_stock: 1 });
@@ -55,7 +56,7 @@ export default function InventoryEditor({ parts, refresh }: { parts: InventoryIt
         <button className="btn primary" disabled={!current || !validDelta || current.stock + delta < 0}>Simpan perubahan stok</button>
       </fieldset></form>
     </div>
-    {selected && <section><h3>Riwayat perubahan stok</h3><RequestState {...history} retry={history.refresh} /><ul>{history.data?.map((item) => <li key={item.id}>{new Date(item.createdAt).toLocaleString('id-ID')}, {item.actor}: {item.delta > 0 ? '+' : ''}{groupNumber(item.delta)}, stok menjadi {groupNumber(item.balance)}. {item.reason}</li>)}</ul>{history.data?.length === 0 && <p className="sub">Belum ada perubahan stok tercatat.</p>}</section>}
+    {selected && <section><h3>Riwayat perubahan stok</h3><RequestState {...history} retry={history.refresh} /><ul>{history.data?.map((item) => <li key={item.id}>{new Date(item.createdAt).toLocaleString(locale())}, {item.actor}: {item.delta > 0 ? '+' : ''}{groupNumber(item.delta)}, stok menjadi {groupNumber(item.balance)}. {item.reason}</li>)}</ul>{history.data?.length === 0 && <p className="sub">Belum ada perubahan stok tercatat.</p>}</section>}
     {pendingPart !== null && <ConfirmDialog title="Ganti suku cadang?" description="Perubahan stok yang belum disimpan akan dibuang." confirmLabel="Buang dan ganti" onCancel={() => setPendingPart(null)} onConfirm={() => { choosePart(pendingPart); setPendingPart(null); }} />}
   </details>;
 }

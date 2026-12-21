@@ -1,4 +1,5 @@
 import type { ReactNode } from 'react';
+import { locale } from '../i18n/translate';
 
 export type Tone = 'ok' | 'warn' | 'bad' | 'info' | 'acc' | 'run' | 'stale';
 export const Badge = ({ tone, symbol, children }: { tone: Tone; symbol?: string; children: ReactNode }) => (
@@ -35,7 +36,7 @@ export const CaseBadge = ({ status }: { status: string }) => {
 };
 
 export const RiskBadge = ({ risk }: { risk: string | null }) =>
-  !risk ? null : <Badge tone={risk === 'tinggi' ? 'bad' : risk === 'sedang' ? 'warn' : 'ok'}>Risiko {risk}</Badge>;
+  !risk ? null : <Badge tone={risk === 'tinggi' ? 'bad' : risk === 'sedang' ? 'warn' : 'ok'}>{`Risiko ${risk}`}</Badge>;
 
 export const WO_TONE: Record<string, Tone> = { terbuka: 'warn', terjadwal: 'run', selesai: 'ok', dibatalkan: 'info' };
 export const WO_LABEL: Record<string, string> = { terbuka: 'Belum ditugaskan', terjadwal: 'Sedang dikerjakan', selesai: 'Selesai', dibatalkan: 'Dibatalkan' };
@@ -44,7 +45,7 @@ export const WorkOrderBadge = ({ status }: { status: string }) => <Badge tone={W
 export const PriorityBadge = ({ priority }: { priority: string }) => <Badge tone={priority === 'tinggi' ? 'bad' : priority === 'sedang' ? 'warn' : 'info'}>{PRIORITY_LABEL[priority] ?? priority}</Badge>;
 
 export const fmtTime = (ts: number) =>
-  new Date(ts * 1000).toLocaleString('id-ID', { day: '2-digit', month: 'short', hour: '2-digit', minute: '2-digit' });
+  new Date(ts * 1000).toLocaleString(locale(), { day: '2-digit', month: 'short', hour: '2-digit', minute: '2-digit' });
 export const pct = (v: number | null | undefined) => (v == null ? '-' : `${Math.round(v * 100)}%`);
 
 export type Freshness = 'fresh' | 'stale' | 'invalid' | 'missing';
@@ -81,6 +82,6 @@ export const HashBadge = ({ hash, label = 'SHA-256' }: { hash: string | null | u
   </span>
 );
 
-export const fmtIdr = (v: number | null | undefined) => v == null ? '-' : `Rp ${Math.round(v).toLocaleString('id-ID')}`;
+export const fmtIdr = (v: number | null | undefined) => v == null ? '-' : `Rp ${Math.round(v).toLocaleString(locale())}`;
 
 export const Empty = ({ children }: { children: ReactNode }) => <div className="empty">{children}</div>;

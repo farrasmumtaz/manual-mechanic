@@ -6,6 +6,7 @@ import { useUnsavedChanges } from '../useUnsavedChanges';
 import LoadingSkeleton from './LoadingSkeleton';
 import WorkOrderAssignment from './WorkOrderAssignment';
 import { Badge } from './ui';
+import { translate } from '../i18n/translate';
 
 /** Closes a case whose machine reads normal again; asks once before closing, because a closed case cannot be reopened here. */
 function CloseCase({ id, big, disabled, onClose }: { id: string; big?: boolean; disabled?: boolean; onClose: (id: string) => Promise<void> }) {
@@ -26,7 +27,7 @@ export function TaskRow({ task, disabled, onOpen, onClose }: { task: Task; disab
       <b>{task.title}</b><p className="sub">{task.rows[0][0]}: {task.rows[0][1]}</p></div>
     <div className="row wrap">
       {task.closeCase && onClose && <CloseCase id={task.closeCase} disabled={disabled} onClose={onClose} />}
-      <button type="button" className="btn" disabled={disabled} aria-label={`${task.action}: ${task.title} ${task.plates[1] ?? ''}`} onClick={() => onOpen(task.target)}>{task.short}</button>
+      <button type="button" className="btn" disabled={disabled} aria-label={`${translate(task.action)}: ${translate(task.title)} ${task.plates[1] ?? ''}`} onClick={() => onOpen(task.target)}>{task.short}</button>
     </div>
   </li>;
 }

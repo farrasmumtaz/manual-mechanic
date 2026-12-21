@@ -1,4 +1,5 @@
 import type { Case, Pump } from './types';
+import { locale } from './i18n/translate';
 
 /** Plain-language names for the four faults the model can suspect. Work steps summarise backend/knowledge 01–06. */
 export interface WorkStep { title: string; help?: string; caution?: string; done: string; loto?: boolean }
@@ -104,14 +105,14 @@ export function when(text: string | null | undefined, today = new Date()): strin
   if (!m) return text ?? 'Belum dijadwalkan';
   const day = new Date(+m[1], +m[2] - 1, +m[3]);
   const days = Math.round((day.getTime() - new Date(today.getFullYear(), today.getMonth(), today.getDate()).getTime()) / 86400000);
-  const name = days === 0 ? 'Hari ini' : days === 1 ? 'Besok' : days === -1 ? 'Kemarin' : day.toLocaleDateString('id-ID', { weekday: 'long', day: 'numeric', month: 'long' });
+  const name = days === 0 ? 'Hari ini' : days === 1 ? 'Besok' : days === -1 ? 'Kemarin' : day.toLocaleDateString(locale(), { weekday: 'long', day: 'numeric', month: 'long' });
   return `${name}, ${m[4]}.${m[5]}`;
 }
 
 /** Indonesian number format: 48,5 and not 48.5. Large values need no decimals. */
 export const num = (value: number, digits = Math.abs(value) >= 100 ? 0 : Math.abs(value) >= 10 ? 1 : 2) =>
-  value.toLocaleString('id-ID', { minimumFractionDigits: 0, maximumFractionDigits: digits });
-export const rupiah = (n: number | null | undefined) => (n == null ? '—' : `Rp${Math.round(n).toLocaleString('id-ID')}`);
+  value.toLocaleString(locale(), { minimumFractionDigits: 0, maximumFractionDigits: digits });
+export const rupiah = (n: number | null | undefined) => (n == null ? '—' : `Rp${Math.round(n).toLocaleString(locale())}`);
 export const roleName: Record<string, string> = { teknisi: 'Teknisi', supervisor: 'Supervisor', owner: 'Owner', procurement: 'Pengadaan' };
 
 /** What the map may show: an old reading never keeps its colour, so a stale machine is drawn as "no data". */

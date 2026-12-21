@@ -4,6 +4,7 @@ import { api } from '../api';
 import { queryClient } from '../queryClient';
 import type { Overview } from '../types';
 import { CASE, STATE_LABEL } from './ui';
+import { translate } from '../i18n/translate';
 
 export interface PaletteCommand { id: string; group: string; label: string; hint?: string; keywords?: string; run: () => void }
 
@@ -46,7 +47,7 @@ export default function CommandPalette({ open, onClose, ov, commands, onOpenUnit
       })),
     ];
     return all
-      .map((item) => ({ item, s: score(`${item.label} ${item.keywords ?? ''} ${item.group}`, query) }))
+      .map((item) => ({ item, s: score([translate(item.label), item.label, item.keywords, translate(item.group), item.group].join(' '), query) }))
       .filter((x) => x.s > 0)
       .sort((a, b) => (query ? b.s - a.s : 0))
       .slice(0, 30)

@@ -1,5 +1,6 @@
 import { useEffect, useMemo } from 'react';
 import { CanvasTexture, RepeatWrapping, SRGBColorSpace } from 'three';
+import { translate } from '../i18n/translate';
 
 export type Zone = 'produksi' | 'fabrikasi' | 'gudang';
 
@@ -91,7 +92,7 @@ const BAY_D = 3.4;
  */
 export function MachineBay({ zone, dark, dimmed }: { zone: Zone | null; dark: boolean; dimmed: boolean }) {
   const paint = zonePaint(zone, dark);
-  const label = zone ? ZONE_LABEL[zone].toUpperCase() : '';
+  const label = zone ? translate(ZONE_LABEL[zone]).toUpperCase() : '';
   const decal = useCanvasTexture(512, (ctx, n) => {
     const h = Math.round(n * (BAY_D / BAY_W));
     ctx.canvas.height = h;

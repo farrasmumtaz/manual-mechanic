@@ -32,6 +32,9 @@ import { UnsavedChangesPrompt } from './useUnsavedChanges';
 import { useTheme } from './useTheme';
 import { useTasks, type TaskTarget, type UiRole } from './tasks';
 import { roleName } from './plain';
+import LanguageSelect from './components/LanguageSelect';
+import { useLanguage } from './i18n/language';
+import { translate } from './i18n/translate';
 
 const TABS: [Tab, string][] = [
   ['tugas', 'Tugas saya'],
@@ -108,6 +111,7 @@ function Workspace({
 }) {
   const { tab, caseId, pumpId, workId, poId, navigate } = useNavigation();
   const { theme, toggleTheme } = useTheme();
+  const lang = useLanguage();
   const overview = usePolling(api.overview, 15000, true, ['overview'], 10000);
   const ov = overview.data;
   const refresh = overview.refresh;
@@ -199,7 +203,7 @@ function Workspace({
   const visibleTabs = TABS.filter(([k]) => uiRole === 'procurement' ? BUYER_TABS.includes(k) : k !== 'tim' || (canSupervise(role) && !demoSession));
   const facility = ov && isMap ? <FacilityMap ov={ov} updated={overview.updated} freshness={<RequestState {...overview} retry={refresh} />} demoRole={!user || !!demoSession} selected={selectedMachine ?? (tab === 'tampilan3d' ? pumpId : null)} onSelect={(id) => { if (tab === 'tampilan3d') navigate('ringkasan'); setSelectedMachine(id); }} onOpenCase={openCase} onOpenUnit={(id) => navigate('ringkasan', id, true)} onOpenProcurement={openProcurement} onOpenGuide={() => setGuideOpen(true)} onChanged={refresh} zonePages={visibleTabs.map(([id, label]) => ({ id, label }))} onOpenPage={go} /> : null;
   const pageTitle = tab === 'ringkasan' ? (pumpId ? `Mesin ${pumpId}` : 'Ruang kendali') : tab === 'tampilan3d' ? 'Peta 3D' : tab === 'profil' ? 'Profil' : tab === 'performance' ? 'Performance Lab' : TABS.find(([k]) => k === tab)?.[1] ?? '';
-  useEffect(() => { document.title = [pageTitle, 'ManualMechanic'].filter(Boolean).join(', '); }, [pageTitle]);
+  useEffect(() => { document.title = [translate(pageTitle), 'ManualMechanic'].filter(Boolean).join(', '); }, [pageTitle, lang]);
   const commands: PaletteCommand[] = [
     ...visibleTabs.map(([k, l]) => ({ id: `go:${k}`, group: 'Halaman', label: l, keywords: { kasus: 'kasus', wo: 'work order wo', inventaris: 'inventaris gudang sparepart', pengadaan: 'pengadaan po supplier', ringkasan: 'dashboard peta 3d unit' }[k as string] ?? '', run: () => go(k) })),
     ...(canSupervise(role) && !demoSession ? [{ id: 'go:performance', group: 'Pengembang', label: 'Performance Lab (RAG Benchmark)', keywords: 'performance lab rust benchmark', run: () => go('performance') }] : []),
@@ -257,6 +261,7 @@ function Workspace({
             <span>Panduan</span>
           </button>
           <details className="controls agent-settings" ref={settings} onToggle={(event) => setSettingsOpen(event.currentTarget.open)}><summary className="icon-btn" aria-label="Pengaturan sistem" title="Pengaturan sistem"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0" /><circle cx="16" cy="6" r="2" /><circle cx="10" cy="12" r="2" /><circle cx="18" cy="18" r="2" /></svg></summary><div className="agent-settings-panel card">
+            <LanguageSelect />
             {!user && !demoSession && <label className="ctl">Peran demo
               <select className="sel" value={role} onChange={(e) => setRoleState(e.target.value as Role)}>
                 <option value="teknisi">Teknisi</option><option value="supervisor">Supervisor</option>

@@ -2,6 +2,7 @@ import { Html } from '@react-three/drei';
 import type { Pump, PumpStatus } from '../types';
 import { FAULT } from '../plain';
 import './facility-overview.css';
+import { translate } from '../i18n/translate';
 
 type State = Pump['status']['state'];
 
@@ -40,7 +41,7 @@ export function MachineLabelContent({ pump, hovered, active, dimmed, onSelect }:
       style={dimmed ? { opacity: 0.4 } : undefined}
       data-status={state}
       aria-pressed={active}
-      aria-label={`${pump.id}, ${stateName}`}
+      aria-label={`${pump.id}, ${translate(stateName)}`}
       onClick={(event) => { event.stopPropagation(); onSelect(pump.id); }}
     >
       <span className="unit-card-head">

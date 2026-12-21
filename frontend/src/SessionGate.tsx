@@ -9,6 +9,7 @@ import { clearPrivateCache, queryClient } from './queryClient';
 import { publishSessionChange, subscribeSessionChange } from './sessionSync';
 import { writeLocation } from './location';
 import { useSessionActivity } from './useSessionActivity';
+import LanguageSelect from './components/LanguageSelect';
 
 const DEMO_SCENARIOS: Array<{ id: DemoScenario; label: string }> = [
   { id: 'normal_procurement', label: 'Stok gudang habis, harus membeli' },
@@ -202,6 +203,7 @@ export default function SessionGate({
 
         <p className="auth-foot">Belum punya akun? <span>Minta ke owner atau supervisor.</span></p>
         </>}
+        <div className="auth-language"><LanguageSelect /></div>
       </div>
     </section>
   </main>;

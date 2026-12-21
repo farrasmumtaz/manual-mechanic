@@ -32,6 +32,7 @@ import type { ZonePage } from './FacilityZones';
 import type { Tab } from '../navigation';
 import { useHydraulicMlData } from '../scene/useHydraulicMlData';
 import type { ProjectedCalloutResult, SelectedSceneItem } from '../scene/DetailedHydraulicUnit';
+import { locale, translateList } from '../i18n/translate';
 
 const itemLabel = (item: NonNullable<SelectedSceneItem>) => (item.kind === 'part' ? PARTS_3D : SENSORS_3D).find((p) => p.id === item.id)?.label ?? item.id;
 
@@ -270,7 +271,7 @@ export default function FacilityMap({ ov, updated, freshness, demoRole = false, 
 
   return <div className="page facility-page">
     <div className="page-head"><div><h1>Ruang kendali</h1><p>Pilih mesin untuk melihat bagian dalamnya.{!demoRole && (ov.simulator || ov.ml.source === 'demo_synthetic') && ' Data sensornya dari simulasi.'}</p></div>
-      {freshness ?? (updated != null && <span className="sub">Pembaruan terakhir: <time className="mono" dateTime={new Date(updated).toISOString()}>{new Date(updated).toLocaleTimeString('id-ID')}</time></span>)}</div>
+      {freshness ?? (updated != null && <span className="sub">Pembaruan terakhir: <time className="mono" dateTime={new Date(updated).toISOString()}>{new Date(updated).toLocaleTimeString(locale())}</time></span>)}</div>
     {!ov.ml.ok && <div className="notice bad">Pemeriksaan otomatis sedang tidak tersedia. Kondisi di peta bisa jadi sudah lama.</div>}
     <section className="facility card" aria-label="Peta kondisi mesin">
       {!ov.pumps.length ? <div className="facility-placeholder">Belum ada mesin terdaftar. Hubungi supervisor untuk menyiapkannya.</div> : <>
@@ -367,7 +368,7 @@ export default function FacilityMap({ ov, updated, freshness, demoRole = false, 
             <dl className="facility-facts"><div><dt>Dugaan sistem</dt><dd>{label && label !== 'sensor' ? FAULT[label]?.problem ?? (label === 'normal' ? 'Tidak ada gangguan' : ov.fault_labels[label] ?? label) : 'Belum tersedia'}</dd></div>{label && label !== 'sensor' && label !== 'normal' && <div><dt>Keyakinan sistem</dt><dd>{guess(pump.status.confidence)}</dd></div>}<div><dt>Perintah kerja berjalan</dt><dd className="num">{pump.open_work_orders}</dd></div><div><dt>Masalah terbuka</dt><dd>{pump.open_case ? <span className="plate">{pump.open_case}</span> : 'Tidak ada'}</dd></div></dl>
             {pump.status.error && <p role="status">{pump.status.error}</p>}
             {pump.status.stale_reason && <p role="status">Kondisi belum bisa dinilai: {pump.status.stale_reason}.</p>}
-            {pump.status.flags && pump.status.flags.length > 0 && <p><b>Yang tidak wajar:</b> {pump.status.flags.join('; ')}</p>}
+            {pump.status.flags && pump.status.flags.length > 0 && <p><b>Yang tidak wajar:</b> {translateList(pump.status.flags, '; ')}</p>}
             {analysisError && <p className="form-error" role="alert">{analysisError}</p>}
             <div className="row wrap">
               {pump.open_case ? <button className="btn sm" onClick={() => onOpenCase(pump.open_case!)}>Buka masalah</button> : <button className="btn sm primary" disabled={analyzing || !ov.ml.ok || demoRole} aria-describedby={demoRole ? 'map-check-demo' : undefined} onClick={() => void analyze(pump.id)}>{analyzing ? 'Memeriksa…' : 'Periksa mesin ini'}</button>}

@@ -8,6 +8,7 @@ import { readChat, retainChatMessages, writeChat } from '../chatSession';
 import { useUnsavedChanges } from '../useUnsavedChanges';
 import ConfirmDialog from './ConfirmDialog';
 import ChatActionSummary from './ChatActionSummary';
+import { translate } from '../i18n/translate';
 
 /** A report opens a real case, so its example only fills the box. Questions are safe to send at once. */
 const EXAMPLES = ['Pump-03 oli cepat panas dan tekanan sulit naik', 'Pump-02 gerakan mesin tersendat'];
@@ -68,7 +69,7 @@ export default function Chat({ username, useLlm, onOpenCase, onChanged }: { user
     try {
       const r = await api.chat(m, openCase, useLlm, msgs.slice(-8).map((item) => ({ from: item.from, text: item.text.slice(0, 1500) })), sentAttachment?.image);
       setAttachment(null); setImageError('');
-      const warn = r.llm_error ? `\n\nJawaban AI lengkap sedang gagal (${r.llm_error}). Ini jawaban dari mode biasa.` : '';
+      const warn = r.llm_error ? `\n\n${translate(`Jawaban AI lengkap sedang gagal (${r.llm_error}). Ini jawaban dari mode biasa.`)}` : '';
       appendMessage({ from: 'agent', text: r.reply + warn, case: r.case, actionSummary: r.action_summary, actionSummaryError: r.action_summary_error });
       setOpenCase(r.case?.id ?? openCase);
       onChanged();
@@ -89,7 +90,7 @@ export default function Chat({ username, useLlm, onOpenCase, onChanged }: { user
             <div key={i} className={`msg ${m.from}`}>
               {m.image && <img className="chat-image" src={`data:${m.image.mimeType};base64,${m.image.data}`} alt={`Lampiran ${m.imageName ?? 'gambar'}`} />}
               {m.imageName && <span className="chat-image-name">{m.imageName}{!m.image && ' (gambarnya tidak lagi disimpan)'}</span>}
-              {m.from === 'agent' ? <div className="markdown"><Markdown skipHtml components={{ a: ({ children, href }) => <a href={href} target="_blank" rel="noopener noreferrer">{children}</a> }}>{m.text}</Markdown></div> : m.text}
+              {m.from === 'agent' ? <div className="markdown"><Markdown skipHtml components={{ a: ({ children, href }) => <a href={href} target="_blank" rel="noopener noreferrer">{children}</a> }}>{translate(m.text)}</Markdown></div> : m.text}
               {m.actionSummary && <ChatActionSummary summary={m.actionSummary} onOpenCase={onOpenCase} />}
               {m.actionSummaryError && <p className="notice warn" role="status">{m.actionSummaryError}</p>}
               {m.case?.plan?.citation && (

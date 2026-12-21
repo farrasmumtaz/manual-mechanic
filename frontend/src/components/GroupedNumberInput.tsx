@@ -1,4 +1,5 @@
 import { useLayoutEffect, useRef, type ComponentPropsWithoutRef } from 'react';
+import { translate } from '../i18n/translate';
 
 export function groupNumber(value: string | number | null | undefined): string {
   if (value == null) return '—';
@@ -28,7 +29,7 @@ export default function GroupedNumberInput({ value, onValueChange, min, max, ste
       const units = (number - Number(min ?? 0)) / Number(step);
       if (Math.abs(units - Math.round(units)) > 1e-8) error = `Gunakan kelipatan ${step}.`;
     }
-    element.setCustomValidity(error);
+    element.setCustomValidity(translate(error));
     if (caret.current !== null && document.activeElement === element) {
       let position = 0, digits = 0;
       while (position < display.length && digits < caret.current) {

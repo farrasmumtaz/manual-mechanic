@@ -16,6 +16,7 @@ import { jobTitle } from '../tasks';
 import { useDebounced } from '../useDebounced';
 import { RequestState, usePolling, errorMessage } from '../usePolling';
 import { useUnsavedChanges } from '../useUnsavedChanges';
+import { locale, translateList } from '../i18n/translate';
 
 const KIND: Record<string, string> = { reasoning: 'Pertimbangan', tool: 'Pengecekan', decision: 'Keputusan', action: 'Tindakan' };
 const QUICK_FILTERS = [['keputusan', 'Perlu keputusan'], ['dijalankan', 'Sedang dikerjakan'], ['eskalasi', 'Butuh teknisi senior'], ['selesai', 'Selesai']] as const;
@@ -223,7 +224,7 @@ export function CaseDetail({ id, role, labels, flash, onChanged, overview, updat
       <div className="detail-main">
         <section className="card card-b"><h2>Apa yang terjadi?</h2><p>{problemText(c)}</p>
           {!c.fault && summary}
-          {c.pump_id && <p className="row wrap">Kondisi mesin sekarang: {current ? <StateBadge state={current.status.state} stale={current.status.stale} /> : 'belum tersedia'}{updated != null && <span className="sub">per {new Date(updated).toLocaleTimeString('id-ID')}</span>}{onOpenUnit && <button type="button" className="link-button" onClick={() => onOpenUnit(c.pump_id!)}>Lihat mesin</button>}</p>}</section>
+          {c.pump_id && <p className="row wrap">Kondisi mesin sekarang: {current ? <StateBadge state={current.status.state} stale={current.status.stale} /> : 'belum tersedia'}{updated != null && <span className="sub">per {new Date(updated).toLocaleTimeString(locale())}</span>}{onOpenUnit && <button type="button" className="link-button" onClick={() => onOpenUnit(c.pump_id!)}>Lihat mesin</button>}</p>}</section>
         {(evidence.length > 0 || plan) && <section className="card card-b"><h2>{part ? `Mengapa sistem menduga ${part}?` : 'Dasar dugaan sistem'}</h2>
           {evidence.length > 0 ? <p>Data sensor berbeda dari kondisi sehat: {short(evidence[0].detail || evidence[0].result || '')}</p> : <p>Pola sensornya mirip dengan gangguan ini.</p>}{plan?.citation && <p className="sub">Sumber: {plan.citation}</p>}</section>}
         {(c.confidence != null || canDecide) && <section className="card card-b"><h2>Yang belum pasti</h2><p>{guessText(c.confidence)}.{runnerUp && runnerUp[1] >= 0.15 ? ` Kemungkinan lain: ${(FAULT[runnerUp[0]]?.problem ?? labels[runnerUp[0]] ?? runnerUp[0]).toLowerCase()} (${guess(runnerUp[1]).toLowerCase()}).` : ''}</p>{canDecide && <p className="sub">Kondisi mesin bisa berubah sejak masalah ini ditemukan.</p>}</section>}
@@ -307,7 +308,7 @@ export function CaseDetail({ id, role, labels, flash, onChanged, overview, updat
               ))}
             </ul>
             {context.data.procurement_readiness.blockers.length > 0 && (
-              <p className="sub">Penahan aktif: {context.data.procurement_readiness.blockers.join(' · ')}</p>
+              <p className="sub">Penahan aktif: {translateList(context.data.procurement_readiness.blockers, ' · ')}</p>
             )}
           </section>
         )}

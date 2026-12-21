@@ -2,6 +2,7 @@ import type { PumpStatus } from '../types';
 import { componentStatusFromMl, type PartTelemetryState, type SensorTelemetryState, type VisualStatusLevel } from '../scene/useHydraulicMlData';
 import { FAULT, num } from '../plain';
 import { StateBadge } from './ui';
+import { locale } from '../i18n/translate';
 
 const value = (v: number | null, unit: string) => v == null ? 'Belum ada data' : `${num(v, 1)} ${unit}`;
 
@@ -11,7 +12,7 @@ function meaning(sensor: SensorTelemetryState): string {
   if (sensor.mean == null) return 'Belum ada data dari sensor ini.';
   if (!sensor.nominalMean) return 'Belum ada nilai pembanding saat mesin sehat.';
   const delta = ((sensor.mean - sensor.nominalMean) / Math.abs(sensor.nominalMean)) * 100;
-  return Math.abs(delta) < 8 ? 'Nilainya dekat dengan saat mesin sehat.' : `Nilainya ${num(Math.abs(delta), 0)}% lebih ${delta > 0 ? 'tinggi' : 'rendah'} daripada saat mesin sehat.`;
+  return Math.abs(delta) < 8 ? 'Nilainya dekat dengan saat mesin sehat.' : delta > 0 ? `Nilainya ${num(Math.abs(delta), 0)}% lebih tinggi daripada saat mesin sehat.` : `Nilainya ${num(Math.abs(delta), 0)}% lebih rendah daripada saat mesin sehat.`;
 }
 const stateOf = (level: VisualStatusLevel) => level === 'unavailable' || level === 'neutral' ? 'tidak ada data' : level;
 
@@ -34,7 +35,7 @@ export default function SensorDetailPanel({ sensor, part, pumpId, pumpStatus, on
         <dl className="facility-facts">
           <div><dt>Sekarang</dt><dd className="num">{value(sensor.mean, config.unit)}</dd></div>
           <div><dt>Saat mesin sehat</dt><dd className="num">{value(sensor.nominalMean, config.unit)}</dd></div>
-          <div><dt>Dibaca pada</dt><dd>{sensor.ts ? new Date(sensor.ts * 1000).toLocaleString('id-ID') : 'Belum ada data'}</dd></div>
+          <div><dt>Dibaca pada</dt><dd>{sensor.ts ? new Date(sensor.ts * 1000).toLocaleString(locale()) : 'Belum ada data'}</dd></div>
         </dl>
         <div className="component-section">
           <h4>Dipakai untuk menilai</h4>

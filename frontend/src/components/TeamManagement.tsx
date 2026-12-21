@@ -6,6 +6,7 @@ import { useUnsavedChanges } from '../useUnsavedChanges';
 import PasswordInput from './PasswordInput';
 import ConfirmDialog from './ConfirmDialog';
 import { Badge, Empty } from './ui';
+import { translateList } from '../i18n/translate';
 
 export default function TeamManagement({ role }: { role: Role }) {
   const enabled = canSupervise(role);
@@ -37,7 +38,7 @@ export default function TeamManagement({ role }: { role: Role }) {
     {message && <div className="notice ok" role="status">{message}</div>}
     <div className="team-grid"><div className="tasks-main">
       <section className="card card-b"><h2>Teknisi</h2>{result.data && !team.length && <Empty>Belum ada teknisi. Tambahkan anggota pertama lewat formulir.</Empty>}
-        <ul className="task-list">{team.map(t => <li key={t.id}><div className="person-row"><div><div className="row wrap"><strong>{t.name}</strong>{!t.user ? <Badge tone="warn">Belum punya akun</Badge> : !t.user.active ? <Badge tone="info">Akun nonaktif</Badge> : <Badge tone={t.available ? 'ok' : 'run'}>{t.available ? 'Tersedia' : 'Sedang bertugas'}</Badge>}</div><p className="sub">{[t.skill === 'listrik' ? 'Ahli listrik' : t.skill === 'mekanik' ? 'Ahli mekanik' : t.skill, t.level, t.user && `@${t.user.username}`].filter(Boolean).join(', ')}</p></div>
+        <ul className="task-list">{team.map(t => <li key={t.id}><div className="person-row"><div><div className="row wrap"><strong>{t.name}</strong>{!t.user ? <Badge tone="warn">Belum punya akun</Badge> : !t.user.active ? <Badge tone="info">Akun nonaktif</Badge> : <Badge tone={t.available ? 'ok' : 'run'}>{t.available ? 'Tersedia' : 'Sedang bertugas'}</Badge>}</div><p className="sub">{translateList([t.skill === 'listrik' ? 'Ahli listrik' : t.skill === 'mekanik' ? 'Ahli mekanik' : t.skill, t.level, t.user && `@${t.user.username}`])}</p></div>
           {!t.user && profileId !== t.id && !!result.data?.accounts.length && <button type="button" className="btn" disabled={busy} aria-label={`Hubungkan akun ${t.name}`} onClick={() => { setProfileId(t.id); setAccount(''); }}>Hubungkan akun</button>}</div>
           {!t.user && profileId === t.id && <form className="row wrap" onSubmit={event => { event.preventDefault(); void run(async () => { await api.linkTechnician(profileId, account); setProfileId(''); setAccount(''); setMessage(`${t.name} sekarang bisa masuk dan menerima tugas.`); }); }}>
             <label className="field">Akun milik {t.name}<select className="sel" required value={account} onChange={e => setAccount(e.target.value)}><option value="">Pilih akun</option>{result.data?.accounts.map(a => <option value={a.username} key={a.username}>{a.name ?? a.username} (@{a.username})</option>)}</select></label>

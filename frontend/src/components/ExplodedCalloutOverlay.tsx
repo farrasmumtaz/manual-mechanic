@@ -4,6 +4,7 @@ import { computeCalloutLayout, type PlacedCallout } from '../scene/calloutLayout
 import type { SelectedSceneItem, ProjectedCalloutResult } from '../scene/DetailedHydraulicUnit';
 import { PARTS_3D, SENSORS_3D, type SensorGroup } from '../scene/hydraulicConfig';
 import { STATUS_COLORS, type PartTelemetryState, type SensorTelemetryState } from '../scene/useHydraulicMlData';
+import { translate } from '../i18n/translate';
 
 export default function ExplodedCalloutOverlay({
   projection,
@@ -111,7 +112,7 @@ export default function ExplodedCalloutOverlay({
                 width: `${item.labelWidth}px`,
                 height: `${item.labelHeight}px`,
               }}
-              aria-label={`${sensor?.label ?? item.id} ${valText}`}
+              aria-label={`${translate(sensor?.label ?? item.id)} ${translate(valText)}`}
               aria-pressed={selectedItem?.kind === 'sensor' && selectedItem.id === item.id}
               onClick={(e) => {
                 e.stopPropagation();

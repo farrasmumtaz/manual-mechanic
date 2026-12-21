@@ -3,6 +3,7 @@ import { api, type KnowledgeAskResponse, type KnowledgeDocumentSummary, type Kno
 import { useAction } from '../useAction';
 import { RequestState, usePolling } from '../usePolling';
 import { Empty } from './ui';
+import { translate } from '../i18n/translate';
 
 const MATCH: Record<KnowledgeDocumentSummary['applicability_status'], string> = {
   general_reference: 'Panduan umum, tidak khusus satu mesin.',
@@ -27,7 +28,7 @@ function Passage({ hit }: { hit: KnowledgeHit }) {
 
 function DocumentRow({ doc, onSearch }: { doc: KnowledgeDocumentSummary; onSearch?: () => void }) {
   return <li><details>
-    <summary><span>{doc.title}</span><small>{[doc.manufacturer, doc.document_number, `${doc.chunk_count} bagian`].filter(Boolean).join(', ')}</small></summary>
+    <summary><span>{doc.title}</span><small>{[doc.manufacturer, doc.document_number, translate(`${doc.chunk_count} bagian`)].filter(Boolean).join(', ')}</small></summary>
     <p className="sub">{MATCH[doc.applicability_status]}</p>
     <ul className="doc-sections">{doc.sections.map((s) => <li key={`${s.section}-${s.heading}`}><span className="mono">{s.section}</span><span>{s.heading}{s.printed_page ? `, halaman ${s.printed_page}` : ''}</span></li>)}</ul>
     {(onSearch || doc.url) && <p className="row wrap">
@@ -86,7 +87,7 @@ export default function KnowledgeBase({ demo = false }: { demo?: boolean }) {
         {!demo && <details><summary>Persempit pencarian{filtered ? ' (aktif)' : ''}</summary>
           <div className="knowledge-filters">
             <label className="field">Dokumen<select className="sel" value={filter.document_number} onChange={set('document_number')}><option value="">Semua dokumen</option>{numbered.map((d) => <option key={d.file} value={d.document_number!}>{d.document_number}, {d.title}</option>)}</select></label>
-            <label className="field">Produsen<select className="sel" value={filter.manufacturer} onChange={set('manufacturer')}><option value="">Semua produsen</option>{makers.map((m) => <option key={m}>{m}</option>)}</select></label>
+            <label className="field">Produsen<select className="sel" value={filter.manufacturer} onChange={set('manufacturer')}><option value="">Semua produsen</option>{makers.map((m) => <option key={m} value={m}>{m}</option>)}</select></label>
             <label className="field">Model<input className="input" placeholder="Misalnya: HAB" value={filter.model} onChange={set('model')} /></label>
             <label className="field">Seri<input className="input" placeholder="Misalnya: 4X" value={filter.series} onChange={set('series')} /></label>
           </div></details>}

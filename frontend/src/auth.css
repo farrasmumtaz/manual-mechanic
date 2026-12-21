@@ -180,3 +180,5 @@
 @media (prefers-reduced-motion: reduce) {
   .auth-inner { animation: none; }
 }
+
+.auth-language { margin-top: 20px; }

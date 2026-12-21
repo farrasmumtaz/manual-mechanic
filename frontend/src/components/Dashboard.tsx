@@ -7,6 +7,7 @@ import { jobTitle } from '../tasks';
 import SensorChart from './SensorChart';
 import ConfirmDialog from './ConfirmDialog';
 import { Badge, Empty, StateBadge, WorkOrderBadge } from './ui';
+import { translate, translateList } from '../i18n/translate';
 
 const FAULTS: [string, string][] = [['pump', 'Kebocoran pompa'], ['valve', 'Katup lambat'], ['cooler', 'Pendingin'], ['accumulator', 'Akumulator']];
 
@@ -22,7 +23,7 @@ function Health({ data }: { data: ReadingsResp }) {
           <div className="comp-row" key={k}>
             <div className="top">
               <span className="name">{FAULT[k]?.part.replace(/^./, (first) => first.toUpperCase()) ?? meta?.name ?? k}</span>
-              <span className="sub">{c.severity >= 1 ? 'Parah' : c.severity > 0 ? 'Mulai menurun' : 'Baik'}{c.severity > 0 && `, ${guess(c.confidence).toLowerCase()}`}</span>
+              <span className="sub">{c.severity >= 1 ? 'Parah' : c.severity > 0 ? 'Mulai menurun' : 'Baik'}{c.severity > 0 && `, ${translate(guess(c.confidence).toLowerCase())}`}</span>
             </div>
             <div className="bar"><i className={tone} style={{ transform: `scaleX(${Math.max(0.04, Math.min(1, c.p_degraded))})` }} /></div>
           </div>
@@ -91,7 +92,7 @@ export default function Dashboard({ ov, canManage, demo = false, selected, onSel
         <h2 id="machine-answer">{title}</h2>
         <p>{text}</p>
         {abnormal && <p className="sub">{guessText(pump.status.confidence)}.</p>}
-        {abnormal && !!pump.status.flags?.length && <p className="sub">Yang tidak wajar: {pump.status.flags.join('; ')}.</p>}
+        {abnormal && !!pump.status.flags?.length && <p className="sub">Yang tidak wajar: {translateList(pump.status.flags, '; ')}.</p>}
         {pump.open_case ? <>
           <button className="btn primary big" onClick={() => onOpenCase(pump.open_case!)}>Buka masalah {pump.open_case}</button>
           <p className="sub">Masalah ini dicatat sebelumnya, jadi dugaannya bisa berbeda dari kondisi sensor sekarang.</p>
@@ -126,7 +127,7 @@ export default function Dashboard({ ov, canManage, demo = false, selected, onSel
         <div className="card-b row wrap">
           <button className="btn" disabled={busy} onClick={() => run(() => api.scenarioStart(), 'Skenario demo dimulai. Pump-02 memburuk bertahap, Pump-03 langsung bocor berat.')}>Mulai skenario demo</button>
           <span className="sub">atau</span>
-          <select aria-label="Mesin simulasi" className="sel" value={simPump} onChange={(e) => setFaultPump(e.target.value)}>{ov.pumps.map((p) => <option key={p.id}>{p.id}</option>)}</select>
+          <select aria-label="Mesin simulasi" className="sel" value={simPump} onChange={(e) => setFaultPump(e.target.value)}>{ov.pumps.map((p) => <option key={p.id} value={p.id}>{p.id}</option>)}</select>
           <select aria-label="Jenis gangguan simulasi" className="sel" value={fault} onChange={(e) => setFault(e.target.value)}>{FAULTS.map(([k, l]) => <option key={k} value={k}>{l}</option>)}</select>
           <select aria-label="Perkembangan gangguan" className="sel" value={sudden ? 'y' : 'n'} onChange={(e) => setSudden(e.target.value === 'y')}><option value="n">Memburuk bertahap</option><option value="y">Langsung parah</option></select>
           <button className="btn" disabled={busy || !simPump} onClick={() => run(() => api.scenarioFault(simPump, fault, sudden), `Gangguan dimulai di ${simPump}.`)}>Mulai gangguan</button>

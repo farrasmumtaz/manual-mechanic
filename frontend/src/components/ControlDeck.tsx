@@ -5,6 +5,7 @@ import { queryClient } from '../queryClient';
 import type { Case, Overview, Pump, ReadingsResp } from '../types';
 import { FAULT, guess, nextStep, problemTitle } from '../plain';
 import { caseJourney } from './Route';
+import { locale, translate } from '../i18n/translate';
 
 const URGENCY: Record<string, number> = { kritis: 0, sensor: 1, ml_error: 1, waspada: 2, 'tidak ada data': 3, normal: 4 };
 const CLOSED = new Set(['selesai', 'tidak_ada_gangguan', 'ditolak']);
@@ -20,7 +21,7 @@ export const faultName = (p: Pump, labels: Record<string, string>) => {
 };
 /** Shared with the inspector so the unit's readings are fetched once. */
 export const useUnitReadings = (id: string | null) => useQuery({ queryKey: ['readings', id, 'inspector'], queryFn: ({ signal }) => api.readings(id!, 30, signal), enabled: !!id, staleTime: 10000, refetchInterval: 20000 }, queryClient);
-export const fmtNum = (v: number | undefined | null, digits = v != null && Math.abs(v) >= 1000 ? 0 : 1) => v == null || !Number.isFinite(v) ? '—' : v.toLocaleString('id-ID', { maximumFractionDigits: digits });
+export const fmtNum = (v: number | undefined | null, digits = v != null && Math.abs(v) >= 1000 ? 0 : 1) => v == null || !Number.isFinite(v) ? '—' : v.toLocaleString(locale(), { maximumFractionDigits: digits });
 
 function lastValue(data: ReadingsResp, key: string) {
   for (let i = data.readings.length - 1; i >= 0; i -= 1) { const v = data.readings[i][key]; if (typeof v === 'number' && Number.isFinite(v)) return v; }
@@ -75,7 +76,7 @@ export function MachineSwitcher({ pumps, id, onSelect }: { pumps: Pump[]; id: st
 }
 
 const LINE_H = 72;
-const clock = (ts: number) => new Date(ts * (ts < 1e12 ? 1000 : 1)).toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' });
+const clock = (ts: number) => new Date(ts * (ts < 1e12 ? 1000 : 1)).toLocaleTimeString(locale(), { hour: '2-digit', minute: '2-digit' });
 const finite = (v: unknown): v is number => typeof v === 'number' && Number.isFinite(v);
 
 /** One line per sensor, each on its own scale, sharing one time axis. Pointing at either line reads both at that moment. */
@@ -102,7 +103,7 @@ export function LineChart({ data }: { data: ReadingsResp }) {
     }).join(' ');
     return { s, y, d, min, max };
   });
-  const reading = (i: number) => lines.map(({ s }) => { const v = rows[i][s.key]; return `${s.name} ${finite(v) ? `${fmtNum(v)} ${s.unit}` : 'tidak ada data'}`; }).join(', ');
+  const reading = (i: number) => lines.map(({ s }) => { const v = rows[i][s.key]; return `${translate(s.name)} ${finite(v) ? `${fmtNum(v)} ${s.unit}` : translate('tidak ada data')}`; }).join(', ');
   const onKey = (e: KeyboardEvent) => {
     const now = at ?? last;
     const to = { ArrowLeft: now - 1, ArrowRight: now + 1, Home: 0, End: last }[e.key];
@@ -116,7 +117,7 @@ export function LineChart({ data }: { data: ReadingsResp }) {
   };
   return (
     <div className="line-chart">
-      <div className="line-plots" role="slider" tabIndex={0} aria-label={`Grafik ${sensors.map((s) => s.name).join(' dan ')}`} aria-valuemin={0} aria-valuemax={last} aria-valuenow={at ?? last} aria-valuetext={`${clock(rows[at ?? last].ts)}, ${reading(at ?? last)}`}
+      <div className="line-plots" role="slider" tabIndex={0} aria-label={`Grafik ${sensors.map((s) => translate(s.name)).join(translate(' dan '))}`} aria-valuemin={0} aria-valuemax={last} aria-valuenow={at ?? last} aria-valuetext={`${clock(rows[at ?? last].ts)}, ${reading(at ?? last)}`}
         onPointerMove={point} onPointerDown={point} onPointerLeave={() => setHover(null)} onBlur={() => setHover(null)} onKeyDown={onKey}>
         {lines.map(({ s, y, d, min, max }, n) => {
           const v = at == null ? undefined : rows[at][s.key];

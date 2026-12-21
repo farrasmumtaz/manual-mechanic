@@ -11,6 +11,7 @@ import GroupedNumberInput from './GroupedNumberInput';
 import LoadingSkeleton from './LoadingSkeleton';
 import { Route, poJourney } from './Route';
 import { Badge, HashBadge } from './ui';
+import { locale } from '../i18n/translate';
 
 type Tone = 'ok' | 'warn' | 'bad' | 'info' | 'acc' | 'run' | 'stale';
 const STATUS: Record<string, [Tone, string]> = {
@@ -23,7 +24,7 @@ const EVENT: Record<string, string> = {
   po_draft_created: 'Pengajuan dibuat', po_draft_updated: 'Pengajuan diubah', po_submitted_for_approval: 'Diajukan untuk disetujui', po_approved: 'Disetujui', po_rejected: 'Ditolak',
   po_cancelled: 'Dibatalkan', po_dispatched: 'Dikirim ke supplier', goods_receipt_recorded: 'Barang diterima', po_notification_retried: 'Pemberitahuan dikirim ulang',
 };
-const when = (iso: string) => new Date(iso).toLocaleString('id-ID', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' });
+const when = (iso: string) => new Date(iso).toLocaleString(locale(), { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' });
 
 export default function OrderDetail({ id, role, actor, flash, onBack, onHome }: { id: string; role: UiRole; actor: string; flash: (m: string) => void; onBack: () => void; onHome: () => void }) {
   const query = useQuery({ queryKey: ['purchase-order', id], queryFn: ({ signal }) => api.purchaseOrder(id, signal) }, queryClient);
