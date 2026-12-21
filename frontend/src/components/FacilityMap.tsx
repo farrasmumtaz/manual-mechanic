@@ -1,5 +1,5 @@
 import { useQuery } from '@tanstack/react-query';
-import { Component, lazy, Suspense, useCallback, useEffect, useRef, useState, type ReactNode } from 'react';
+import { Component, lazy, Suspense, useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { api } from '../api';
 import { queryClient } from '../queryClient';
 import { errorMessage } from '../usePolling';
@@ -8,7 +8,7 @@ import ComponentDetailPanel, { PART_STATE } from './ComponentDetailPanel';
 import ExplodedCalloutOverlay from './ExplodedCalloutOverlay';
 import SensorDetailPanel from './SensorDetailPanel';
 import { Badge, StateBadge } from './ui';
-import { FAULT, guess, num } from '../plain';
+import { FAULT, guess, mapPump, num } from '../plain';
 import { useTheme } from '../useTheme';
 import {
   CLOSE_MS,
@@ -39,6 +39,7 @@ class SceneBoundary extends Component<{ children: ReactNode }, { failed: boolean
 
 export default function FacilityMap({ ov, updated, freshness, demoRole = false, selected, onSelect, onOpenCase, onOpenUnit, onOpenProcurement, onOpenGuide, onChanged }: { ov: Overview; updated?: number | null; freshness?: ReactNode; demoRole?: boolean; selected: string | null; onSelect: (id: string | null) => void; onOpenCase: (id: string) => void; onOpenUnit: (id: string) => void; onOpenProcurement?: (pumpId: string, componentId: string) => void; onOpenGuide?: () => void; onChanged?: () => void }) {
   const { theme } = useTheme();
+  const scenePumps = useMemo(() => ov.pumps.map(mapPump), [ov.pumps]);
   const [zoom, setZoom] = useState(1);
   const [rotation, setRotation] = useState(0);
   const [pan, setPan] = useState<[number, number]>([0, 0]);
@@ -267,7 +268,7 @@ export default function FacilityMap({ ov, updated, freshness, demoRole = false, 
           <div className={`facility-visual ${isExplodedView ? 'is-exploded' : ''}`}>
             <SceneBoundary><Suspense fallback={<div className="facility-placeholder">Memuat peta 3D…</div>}>
               <FacilityScene
-                pumps={ov.pumps}
+                pumps={scenePumps}
                 selected={pump?.id ?? null}
                 focusSelected={focusSelection}
                 onSelect={selectUnit}

@@ -105,7 +105,7 @@ function Camera({
 
   const overviewProjectedWidth = (width * Math.abs(zOffset) + depth * Math.abs(xOffset)) / horizontal;
   const overviewProjectedHeight = (width * Math.abs(xOffset) + depth * Math.abs(zOffset)) / horizontal * 0.61 + 2.5 * 0.79;
-  const overviewZoom = Math.min(Math.max(1, size.width - (size.width < 700 ? 50 : 100)) / overviewProjectedWidth, Math.max(1, size.height - 100) / overviewProjectedHeight) * zoom;
+  const overviewZoom = Math.min(Math.max(1, size.width - (size.width < 700 ? 50 : 100)) / overviewProjectedWidth, Math.max(1, size.height - 40) / overviewProjectedHeight) * zoom;
 
   const expW = EXPLODED_BOUNDS.width;
   const expD = EXPLODED_BOUNDS.depth;

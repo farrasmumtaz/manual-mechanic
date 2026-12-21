@@ -1,4 +1,4 @@
-import type { Case } from './types';
+import type { Case, Pump } from './types';
 
 /** Plain-language names for the four faults the model can suspect. Work steps summarise backend/knowledge 01–06. */
 export interface WorkStep { title: string; help?: string; caution?: string; done: string; loto?: boolean }
@@ -113,3 +113,8 @@ export const num = (value: number, digits = Math.abs(value) >= 100 ? 0 : Math.ab
   value.toLocaleString('id-ID', { minimumFractionDigits: 0, maximumFractionDigits: digits });
 export const rupiah = (n: number | null | undefined) => (n == null ? '—' : `Rp${Math.round(n).toLocaleString('id-ID')}`);
 export const roleName: Record<string, string> = { teknisi: 'Teknisi', supervisor: 'Supervisor', owner: 'Owner', procurement: 'Pengadaan' };
+
+/** What the map may show: an old reading never keeps its colour, so a stale machine is drawn as "no data". */
+export function mapPump(pump: Pump): Pump {
+  return pump.status.stale ? { ...pump, status: { ...pump.status, state: 'tidak ada data' } } : pump;
+}

@@ -28,7 +28,9 @@ export function labelReason(status: PumpStatus): string {
 type Props = { pump: Pump; hovered: boolean; active: boolean; dimmed: boolean; onSelect: (id: string) => void };
 
 export function MachineLabelContent({ pump, hovered, active, dimmed, onSelect }: Props) {
-  const { state } = pump.status;
+  const { state, stale } = pump.status;
+  const stateName = stale ? 'Data kedaluwarsa' : STATE_LABEL[state] ?? state;
+  const shortState = stale ? 'Data lama' : SHORT_STATE[state] ?? STATE_LABEL[state];
   const mode = labelMode(state, hovered);
   const reason = labelReason(pump.status);
   return (
@@ -38,12 +40,12 @@ export function MachineLabelContent({ pump, hovered, active, dimmed, onSelect }:
       style={dimmed ? { opacity: 0.4 } : undefined}
       data-status={state}
       aria-pressed={active}
-      aria-label={`${pump.id}, ${STATE_LABEL[state] ?? state}`}
+      aria-label={`${pump.id}, ${stateName}`}
       onClick={(event) => { event.stopPropagation(); onSelect(pump.id); }}
     >
       <span className="unit-card-head">
         <span className="unit-chip-symbol" aria-hidden="true">{SYMBOL[state] ?? '◆'}</span>
-        <span className="unit-chip-id">{pump.id}{state !== 'normal' && <span className="unit-chip-status"> {SHORT_STATE[state] ?? STATE_LABEL[state]}</span>}</span>
+        <span className="unit-chip-id">{pump.id}{(stale || state !== 'normal') && <span className="unit-chip-status"> {shortState}</span>}</span>
       </span>
       {mode === 'card' && (
         <span className="unit-card-body">
