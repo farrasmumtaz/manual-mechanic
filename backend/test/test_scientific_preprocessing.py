@@ -1,0 +1,196 @@
+"""Targeted offline regressions; synthetic fixtures are not pilot measurements."""
+import copy
+import csv
+import importlib.util
+import json
+from pathlib import Path
+import tempfile
+import unittest
+from unittest.mock import patch
+
+SCRIPT = Path(__file__).resolve().parents[1] / 'scripts' / 'preprocess-scientific-papers.py'
+spec = importlib.util.spec_from_file_location('scientific_preprocess', SCRIPT)
+p = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(p)
+DOI = '10.3390/test123'
+
+
+def fixture_pages():
+    return [
+        'Research title\nTest Author\nPublished: 9 January 2021\n' + DOI + '\n'
+        'https://creativecommons.org/licenses/by/4.0/\nAbstract: synthetic research.\n'
+        + '\n'.join(f'Observation {i}: Hydraulic pressure evidence is retained with its physical page and source offset.' for i in range(25)),
+        'Journal 2021, 1, 1 2 of 3\n1. Methods\n'
+        + '\n'.join(f'Method {i}: Different synthetic sensor measurements preserve scientific uncertainty and verification.' for i in range(25)),
+        'Journal 2021, 1, 1 3 of 3\n2. Conclusion\nA retained conclusion before the bibliography.\nReferences\n1. Reference text must not be indexed.\n',
+    ]
+
+
+def record():
+    return {'response': {'message': {'DOI': DOI, 'title': ['Research title'], 'author': [{'given': 'Test', 'family': 'Author'}],
+            'published': {'date-parts': [[2021, 1, 9]]}, 'publisher': 'Test Publisher', 'container-title': ['Test Journal'],
+            'type': 'journal-article', 'license': [{'content-version': 'vor', 'delay-in-days': 0, 'URL': p.LICENSE}]}},
+            'endpoint': 'https://api.crossref.org/works/' + DOI.replace('/', '%2F'), 'retrieved_at': '2026-12-21T00:00:00Z'}
+
+
+class PreprocessingTests(unittest.TestCase):
+    def test_rejects_placeholder_doi(self):
+        with self.assertRaisesRegex(p.Quarantine, 'INVALID_OR_PLACEHOLDER'):
+            p.canonical_doi('10.1287/xxxx.0000.0000')
+
+    def test_verifies_bibliography_and_explicit_vor_license(self):
+        self.assertEqual(p.verify_metadata(DOI, record(), fixture_pages())['authors'], ['Test Author'])
+
+    def test_quarantines_wrong_title_authors_year_or_front_doi(self):
+        for field, replacement in [('title', ['Wrong title']), ('author', [{'given': 'Other', 'family': 'Person'}]),
+                                   ('published', {'date-parts': [[2020]]})]:
+            with self.subTest(field=field):
+                r = record()
+                r['response']['message'][field] = replacement
+                with self.assertRaises(p.Quarantine):
+                    p.verify_metadata(DOI, r, fixture_pages())
+        pages = fixture_pages()
+        pages[0] = pages[0].replace(DOI, '')
+        with self.assertRaisesRegex(p.Quarantine, 'FRONT_DOI'):
+            p.verify_metadata(DOI, record(), pages)
+
+    def test_quarantines_unknown_restrictive_or_non_vor_license(self):
+        for license in [[], [{'content-version': 'vor', 'delay-in-days': 0, 'URL': p.LICENSE.replace('/by/', '/by-nc-nd/')}],
+                        [{'content-version': 'am', 'delay-in-days': 0, 'URL': p.LICENSE}]]:
+            r = record()
+            r['response']['message']['license'] = license
+            with self.assertRaisesRegex(p.Quarantine, 'VERIFIED_VOR'):
+                p.verify_metadata(DOI, r, fixture_pages())
+        pages = fixture_pages()
+        pages[0] = pages[0].replace('/by/4.0', '/by-nc-nd/4.0')
+        with self.assertRaisesRegex(p.Quarantine, 'PDF_LICENSE'):
+            p.verify_metadata(DOI, record(), pages)
+
+    def test_missing_or_tampered_offline_evidence_is_quarantined(self):
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            with self.assertRaisesRegex(p.Quarantine, 'EVIDENCE_MISSING'):
+                p.registry_record(DOI, root, offline=True)
+            r = record()
+            r['canonical_response_sha256'] = p.sha(json.dumps(r['response'], sort_keys=True))
+            r['response']['message']['publisher'] = 'tampered'
+            p.json_write(root / (p.sha(DOI) + '.json'), r)
+            with self.assertRaisesRegex(p.Quarantine, 'INTEGRITY'):
+                p.registry_record(DOI, root, offline=True)
+
+    def test_reference_cutoff_does_not_remove_body_reference_mentions(self):
+        pages = fixture_pages()
+        pages[1] += '\nReferences to prior observations remain part of the body.\n'
+        cleaned = p.clean_pages(pages)
+        text = ' '.join(l['text'] for page in cleaned for l in page['lines'])
+        self.assertIn('References to prior observations', text)
+        self.assertNotIn('Reference text must not be indexed', text)
+
+    def test_removes_repeated_edges_and_glyph_noise_without_changing_body_numbers(self):
+        pages = fixture_pages()
+        pages = ['Repeated header\n' + text + '\nRepeated footer\n' for text in pages]
+        pages[1] += 'Measured /gid00031 pressure was 42 bar.\n'
+        cleaned = p.clean_pages(pages)
+        text = ' '.join(l['text'] for page in cleaned for l in page['lines'])
+        self.assertNotIn('Repeated header', text)
+        self.assertNotIn('Repeated footer', text)
+        self.assertNotIn('/gid', text)
+        self.assertIn('pressure was 42 bar.', text)
+
+    def test_missing_reference_boundary_fails_closed(self):
+        pages = fixture_pages()
+        pages[2] = pages[2].replace('\nReferences\n', '\nUncertain heading\n')
+        with self.assertRaisesRegex(p.Quarantine, 'BOUNDARY'):
+            p.clean_pages(pages)
+
+    def test_page_bounded_chunks_and_tampered_citations(self):
+        pages = fixture_pages()
+        chunks = p.make_chunks(p.clean_pages(pages), DOI, 'a' * 64, 500)
+        p.validate_citations(chunks, pages)
+        for field, value in [('pdf_page', 99), ('text', 'Invented conclusion'), ('source_spans', [{'start': 0, 'end': 10, 'raw_sha256': 'bad'}])]:
+            bad = copy.deepcopy(chunks)
+            bad[0][field] = value
+            with self.assertRaises(p.Quarantine):
+                p.validate_citations(bad, pages)
+
+    def test_numeric_table_rows_and_units_do_not_become_section_headings(self):
+        pages = fixture_pages()
+        pages[1] += '\n10 Hz, and temperature and vibration at 1 Hz.\n100 Full efficiency\n2.1. Sensor measurements\nMeasured values.\n'
+        chunks = p.make_chunks(p.clean_pages(pages), DOI, 'a' * 64, 500)
+        headings = {c['source_heading'] for c in chunks}
+        self.assertIn('2.1. Sensor measurements', headings)
+        self.assertFalse(any(h.startswith(('10 Hz', '100 Full')) for h in headings))
+        p.validate_citations(chunks, pages)
+
+    def test_export_uses_real_contract_and_retains_attribution(self):
+        pages = fixture_pages()
+        metadata = p.verify_metadata(DOI, record(), pages)
+        chunks = p.make_chunks(p.clean_pages(pages), DOI, 'a' * 64)
+        manifest = p.export_manifest(metadata, 'a' * 64, chunks)
+        output = p.contract_outputs(manifest)
+        self.assertEqual(output['sidecar']['scope'], 'general')
+        self.assertEqual(output['sidecar']['applicability'], [])
+        self.assertEqual(output['sidecar']['bibliography']['license'], p.LICENSE)
+        self.assertIn('Authors: Test Author', output['markdown'])
+        self.assertEqual(len(output['sidecar']['locations']), len(chunks))
+        manifest['scope'] = 'specific'
+        with self.assertRaisesRegex(p.Quarantine, 'CONTRACT_REJECTED'):
+            p.contract_outputs(manifest)
+
+    def test_staging_deduplicates_quarantines_changes_and_checks_output_integrity(self):
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            corpus = root / 'corpus'
+            corpus.mkdir()
+            source = corpus / 'paper.pdf'
+            source.write_bytes(b'synthetic PDF stand-in for isolated unit test')
+            audit = root / 'audit.csv'
+            with audit.open('w', newline='', encoding='utf8') as f:
+                writer = csv.DictWriter(f, fieldnames=['path', 'doi_candidate', 'disposition', 'domain_screen', 'sha256'])
+                writer.writeheader()
+                writer.writerow({'path': 'paper.pdf', 'doi_candidate': DOI, 'disposition': 'hold_for_curation',
+                                 'domain_screen': 'core_hydraulics', 'sha256': p.sha(source.read_bytes())})
+            reader = type('Reader', (), {'is_encrypted': False, 'pages': [type('Page', (), {'extract_text': lambda self, t=t: t})() for t in fixture_pages()]})()
+            out = root / 'staging'
+            with patch.object(p, 'PdfReader', return_value=reader), patch.object(p, 'registry_record', return_value=record()) as registry:
+                first = p.preprocess(audit, corpus, out, [DOI])
+                self.assertEqual(len(first['staged']), 1)
+                for artifact in (out / first['staged'][0]['slug']).iterdir():
+                    self.assertNotIn(b'\r\n', artifact.read_bytes())
+                self.assertEqual(len(p.preprocess(audit, corpus, out, [DOI])['skipped']), 1)
+                self.assertEqual(registry.call_count, 1)
+                file = out / first['staged'][0]['slug'] / 'chunks.jsonl'
+                file.write_text('tampered', encoding='utf8')
+                self.assertEqual(p.preprocess(audit, corpus, out, [DOI])['quarantined'][0]['reason'], 'LEDGER_OUTPUT_MISSING_OR_CHANGED')
+                source.write_bytes(b'changed source')
+                self.assertEqual(p.preprocess(audit, corpus, out, [DOI])['quarantined'][0]['reason'], 'AUDIT_HASH_MISMATCH')
+
+    def test_corpus_and_production_output_paths_are_forbidden(self):
+        with tempfile.TemporaryDirectory() as temp:
+            for out in [Path(temp) / 'inside', p.REPO / 'backend' / 'knowledge' / 'pilot']:
+                with self.assertRaisesRegex(ValueError, 'isolated'):
+                    p.preprocess('unused', Path(temp), out, [DOI])
+
+    def test_same_content_under_different_doi_is_quarantined_before_network(self):
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            corpus, out = root / 'corpus', root / 'staging'
+            corpus.mkdir()
+            out.mkdir()
+            file = corpus / 'copy.pdf'
+            file.write_bytes(b'previously staged content')
+            digest = p.sha(file.read_bytes())
+            p.json_write(out / 'ledger.json', [{'doi': '10.3390/other', 'sha256': digest, 'slug': 'existing'}])
+            audit = root / 'audit.csv'
+            with audit.open('w', newline='', encoding='utf8') as f:
+                w = csv.DictWriter(f, fieldnames=['path', 'doi_candidate', 'domain_screen', 'sha256'])
+                w.writeheader()
+                w.writerow({'path': 'copy.pdf', 'doi_candidate': DOI, 'domain_screen': 'core_hydraulics', 'sha256': digest})
+            with patch.object(p, 'registry_record') as network:
+                result = p.preprocess(audit, corpus, out, [DOI])
+                network.assert_not_called()
+            self.assertEqual(result['quarantined'][0]['reason'], 'DUPLICATE_IDENTITY_CONTENT_CONFLICT')
+
+
+if __name__ == '__main__':
+    unittest.main()

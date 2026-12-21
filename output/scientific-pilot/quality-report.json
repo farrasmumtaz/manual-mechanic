@@ -1,0 +1,214 @@
+{
+  "method": "All chunks checked during preprocessing; separate source-page re-extraction for first/middle/last chunk of each paper. Text-level checks, not rendered-layout or scientific validity certification.",
+  "papers": [
+    {
+      "doi": "10.3390/s21020433",
+      "title": "Sensor and Component Fault Detection and Diagnosis for Hydraulic Machinery Integrating LSTM Autoencoder Detector and Diagnostic Classifiers",
+      "year": 2021,
+      "license": "https://creativecommons.org/licenses/by/4.0/",
+      "physical_pages": 22,
+      "chunks": 77,
+      "all_source_spans_checked": 1153,
+      "independently_reextracted_samples": [
+        {
+          "chunk_id": "bd8ec29b45622d9e:p1:1:44600f309581",
+          "pdf_page": 1,
+          "printed_page": "not detected; PDF p. 1",
+          "source_heading": "Abstract",
+          "text_sha256": "44600f309581c13297910a3c0ab2e3694078c08deab2af545d4c733bdc519393"
+        },
+        {
+          "chunk_id": "bd8ec29b45622d9e:p11:39:05b7438e5f97",
+          "pdf_page": 11,
+          "printed_page": "11 of 22",
+          "source_heading": "4.1.1. LSTM Autoencoder for Sensor Signal Reconstruction",
+          "text_sha256": "05b7438e5f971cee8bf3542757ce91d8df2730ee6135ba21b779cd52c7425c1e"
+        },
+        {
+          "chunk_id": "bd8ec29b45622d9e:p20:77:666fe551aaff",
+          "pdf_page": 20,
+          "printed_page": "20 of 22",
+          "source_heading": "5. Conclusion and Discussion",
+          "text_sha256": "666fe551aaff2dc6fd67c30afd0cf08baf55c8d2d8c2ae77cc9fd517c253599a"
+        }
+      ],
+      "removals": {
+        "front_matter": 33,
+        "repeated_margin_or_page_number": 19,
+        "blank_or_noise": 14,
+        "references_and_trailing_matter": 78
+      },
+      "contract_chunk_location_parity": true,
+      "cleaned_artifact_hashes_valid": true,
+      "original_pdf_hash_unchanged": true
+    },
+    {
+      "doi": "10.3390/s22072479",
+      "title": "Anomaly Detection with Feature Extraction Based on Machine Learning Using Hydraulic System IoT Sensor Data",
+      "year": 2022,
+      "license": "https://creativecommons.org/licenses/by/4.0/",
+      "physical_pages": 24,
+      "chunks": 71,
+      "all_source_spans_checked": 1139,
+      "independently_reextracted_samples": [
+        {
+          "chunk_id": "48f76be26365f955:p1:1:0b38b951207e",
+          "pdf_page": 1,
+          "printed_page": "not detected; PDF p. 1",
+          "source_heading": "Abstract",
+          "text_sha256": "0b38b951207e9388d362b5b8378bba64245ed35897e1fd8eb84d4a7a6f8aa229"
+        },
+        {
+          "chunk_id": "48f76be26365f955:p11:36:b89ba4ff2ea1",
+          "pdf_page": 11,
+          "printed_page": "11 of 24",
+          "source_heading": "3.4.4. Decision Tree",
+          "text_sha256": "b89ba4ff2ea1c750333aae9eec928151e2525ab9dec5917cc1eb77b088f0248d"
+        },
+        {
+          "chunk_id": "48f76be26365f955:p23:71:186f82469d8d",
+          "pdf_page": 23,
+          "printed_page": "23 of 24",
+          "source_heading": "6. Conclusions",
+          "text_sha256": "186f82469d8d7e918951db447550e11c9a6e82e5a27a1f988c603a86555f83e9"
+        }
+      ],
+      "removals": {
+        "front_matter": 35,
+        "repeated_margin_or_page_number": 22,
+        "references_and_trailing_matter": 50
+      },
+      "contract_chunk_location_parity": true,
+      "cleaned_artifact_hashes_valid": true,
+      "original_pdf_hash_unchanged": true
+    },
+    {
+      "doi": "10.3390/app10175933",
+      "title": "Real-Time and Robust Hydraulic System Fault Detection via Edge Computing",
+      "year": 2020,
+      "license": "https://creativecommons.org/licenses/by/4.0/",
+      "physical_pages": 19,
+      "chunks": 56,
+      "all_source_spans_checked": 1025,
+      "independently_reextracted_samples": [
+        {
+          "chunk_id": "42cf6bab313d034d:p1:1:92264797de9e",
+          "pdf_page": 1,
+          "printed_page": "not detected; PDF p. 1",
+          "source_heading": "Abstract",
+          "text_sha256": "92264797de9e9c3a7181a20fc0026145d424592cca7938308532e1a752c7e87d"
+        },
+        {
+          "chunk_id": "42cf6bab313d034d:p8:29:c720f8c59995",
+          "pdf_page": 8,
+          "printed_page": "8 of 19",
+          "source_heading": "6. Correlation and Redundancy-Aware Feature Selection Using a Genetic Algorithm",
+          "text_sha256": "c720f8c59995f791c90f54d99b0b8f03479f88247c2bb6d54e9e0dcb58b846c4"
+        },
+        {
+          "chunk_id": "42cf6bab313d034d:p17:56:0cb35f21d6d3",
+          "pdf_page": 17,
+          "printed_page": "17 of 19",
+          "source_heading": "9. Conclusions",
+          "text_sha256": "0cb35f21d6d36ff95fae65aa9048e7b0c680aa0193fc495eb06ab3701db31f45"
+        }
+      ],
+      "removals": {
+        "front_matter": 13,
+        "repeated_margin_or_page_number": 17,
+        "references_and_trailing_matter": 114
+      },
+      "contract_chunk_location_parity": true,
+      "cleaned_artifact_hashes_valid": true,
+      "original_pdf_hash_unchanged": true
+    },
+    {
+      "doi": "10.3390/s20113307",
+      "title": "Sensitivity Analysis of Sensors in a Hydraulic Condition Monitoring System Using CNN Models",
+      "year": 2020,
+      "license": "https://creativecommons.org/licenses/by/4.0/",
+      "physical_pages": 19,
+      "chunks": 46,
+      "all_source_spans_checked": 669,
+      "independently_reextracted_samples": [
+        {
+          "chunk_id": "e063254c5cdeac31:p1:1:3a64a6f02191",
+          "pdf_page": 1,
+          "printed_page": "not detected; PDF p. 1",
+          "source_heading": "Abstract",
+          "text_sha256": "3a64a6f021916e7a68c748b2ed807fbec23777e15e00483e582b2fb59b867352"
+        },
+        {
+          "chunk_id": "e063254c5cdeac31:p8:24:63262486e66b",
+          "pdf_page": 8,
+          "printed_page": "8 of 19",
+          "source_heading": "6. Classification Results",
+          "text_sha256": "63262486e66b757b75992a3d476bad7754a6dddabac03112b611cb488051e039"
+        },
+        {
+          "chunk_id": "e063254c5cdeac31:p17:46:e9c08d09471a",
+          "pdf_page": 17,
+          "printed_page": "17 of 19",
+          "source_heading": "9. Conclusions",
+          "text_sha256": "e9c08d09471a0be58a82a08abcbea124b6cb2c53be5e830330610fe88dd3f242"
+        }
+      ],
+      "removals": {
+        "front_matter": 15,
+        "repeated_margin_or_page_number": 16,
+        "references_and_trailing_matter": 106
+      },
+      "contract_chunk_location_parity": true,
+      "cleaned_artifact_hashes_valid": true,
+      "original_pdf_hash_unchanged": true
+    },
+    {
+      "doi": "10.3390/s23167152",
+      "title": "Fault Classification for Cooling System of Hydraulic Machinery Using AI",
+      "year": 2023,
+      "license": "https://creativecommons.org/licenses/by/4.0/",
+      "physical_pages": 16,
+      "chunks": 51,
+      "all_source_spans_checked": 779,
+      "independently_reextracted_samples": [
+        {
+          "chunk_id": "20229ee8e7cc7a06:p1:1:6a63f81ee2ba",
+          "pdf_page": 1,
+          "printed_page": "not detected; PDF p. 1",
+          "source_heading": "Abstract",
+          "text_sha256": "6a63f81ee2ba330d040ca62659b3e5b0a9a69023db903d2962fa6cbedc828e97"
+        },
+        {
+          "chunk_id": "20229ee8e7cc7a06:p7:26:acd9bd133c4c",
+          "pdf_page": 7,
+          "printed_page": "7 of 16",
+          "source_heading": "2. Materials and Methods",
+          "text_sha256": "acd9bd133c4c08d67cf8da111157871a2ebcbf8752eea9291e72d77c2c7331ee"
+        },
+        {
+          "chunk_id": "20229ee8e7cc7a06:p15:51:ea810a4bafa5",
+          "pdf_page": 15,
+          "printed_page": "15 of 16",
+          "source_heading": "5. Conclusions",
+          "text_sha256": "ea810a4bafa5b45077a698f7abfd0d1498b45c8cd62e66ea70476e10c07f8f95"
+        }
+      ],
+      "removals": {
+        "front_matter": 35,
+        "repeated_margin_or_page_number": 14,
+        "blank_or_noise": 36,
+        "references_and_trailing_matter": 77
+      },
+      "contract_chunk_location_parity": true,
+      "cleaned_artifact_hashes_valid": true,
+      "original_pdf_hash_unchanged": true
+    }
+  ],
+  "papers_processed": 5,
+  "pages": 100,
+  "chunks": 301,
+  "source_spans": 4765,
+  "sample_citations_checked": 15,
+  "unique_regression_tests_passed": 14,
+  "offline_replay_skipped": 5
+}

@@ -1,0 +1,685 @@
+{
+  "endpoint": "https://api.crossref.org/works/10.3390%2Fapp10175933",
+  "retrieved_at": "2026-12-21T18:36:11.509995+00:00",
+  "response_sha256": "37a361f49a0a70b813dc40f21a359367368c0c1241d4b7493f1fea3b714e4d85",
+  "response": {
+    "status": "ok",
+    "message-type": "work",
+    "message-version": "1.0.0",
+    "message": {
+      "indexed": {
+        "date-parts": [
+          [
+            2026,
+            12,
+            14
+          ]
+        ],
+        "date-time": "2026-12-14T13:07:22Z",
+        "timestamp": 1797253642756,
+        "version": "4.11.3"
+      },
+      "reference-count": 53,
+      "publisher": "MDPI AG",
+      "issue": "17",
+      "license": [
+        {
+          "start": {
+            "date-parts": [
+              [
+                2020,
+                8,
+                27
+              ]
+            ],
+            "date-time": "2020-08-27T00:00:00Z",
+            "timestamp": 1598486400000
+          },
+          "content-version": "vor",
+          "delay-in-days": 0,
+          "URL": "https://creativecommons.org/licenses/by/4.0/"
+        }
+      ],
+      "funder": [
+        {
+          "DOI": "10.13039/501100003725",
+          "name": "National Research Foundation of Korea",
+          "doi-asserted-by": "publisher",
+          "award": [
+            "2018R1D1A1B07049355"
+          ],
+          "award-info": [
+            {
+              "award-number": [
+                "2018R1D1A1B07049355"
+              ]
+            }
+          ],
+          "id": [
+            {
+              "id": "10.13039/501100003725",
+              "id-type": "DOI",
+              "asserted-by": "publisher"
+            }
+          ]
+        }
+      ],
+      "content-domain": {
+        "domain": [],
+        "crossmark-restriction": false
+      },
+      "short-container-title": [
+        "Applied Sciences"
+      ],
+      "abstract": "<jats:p>We consider fault detection in a hydraulic system that maintains multivariate time-series sensor data. Such a real-world industrial environment could suffer from noisy data resulting from inaccuracies in hardware sensing or external interference. Thus, we propose a real-time and robust fault detection method for hydraulic systems that leverages cooperation between cloud and edge servers. The cloud server employs a new approach that includes a genetic algorithm (GA)-based feature selection that identifies feature-to-label correlations and feature-to-feature redundancies. A GA can efficiently process large search spaces, such as solving a combinatorial optimization problem to identify the optimal feature subset. By using fewer important features that require transmission and processing, this approach reduces detection time and improves model performance. We propose a long short-term memory autoencoder for a robust fault detection model that leverages temporal information on time-series sensor data and effectively handles noisy data. This detection model is then deployed at edge servers that provide computing resources near the data source to reduce latency. Our experimental results suggest that this method outperforms prior approaches by demonstrating lower detection times, higher accuracy, and increased robustness to noisy data. While we have a 63% reduction of features, our model obtains a high accuracy of approximately 98% and is robust to noisy data with a signal-to-noise ratio near 0 dB. Our method also performs at an average detection time of only 9.42 ms with a reduced average packet size of 179.98 KB from the maximum of 343.78 KB.</jats:p>",
+      "DOI": "10.3390/app10175933",
+      "type": "journal-article",
+      "created": {
+        "date-parts": [
+          [
+            2020,
+            8,
+            27
+          ]
+        ],
+        "date-time": "2020-08-27T08:05:18Z",
+        "timestamp": 1598515518000
+      },
+      "page": "5933",
+      "update-policy": "https://doi.org/10.3390/mdpi_crossmark_policy",
+      "source": "Crossref",
+      "is-referenced-by-count": 31,
+      "title": [
+        "Real-Time and Robust Hydraulic System Fault Detection via Edge Computing"
+      ],
+      "prefix": "10.3390",
+      "volume": "10",
+      "author": [
+        {
+          "ORCID": "https://orcid.org/0000-0003-4005-417X",
+          "authenticated-orcid": false,
+          "given": "Dzaky Zakiyal",
+          "family": "Fawwaz",
+          "sequence": "first",
+          "affiliation": [
+            {
+              "name": "School of Computer Science and Engineering, Pusan National University, Busan 46241, Korea"
+            }
+          ],
+          "role": [
+            {
+              "vocabulary": "crossref",
+              "role": "author"
+            }
+          ]
+        },
+        {
+          "given": "Sang-Hwa",
+          "family": "Chung",
+          "sequence": "additional",
+          "affiliation": [
+            {
+              "name": "School of Computer Science and Engineering, Pusan National University, Busan 46241, Korea"
+            }
+          ],
+          "role": [
+            {
+              "vocabulary": "crossref",
+              "role": "author"
+            }
+          ]
+        }
+      ],
+      "member": "1968",
+      "published-online": {
+        "date-parts": [
+          [
+            2020,
+            8,
+            27
+          ]
+        ]
+      },
+      "reference": [
+        {
+          "key": "ref_1",
+          "doi-asserted-by": "crossref",
+          "first-page": "390",
+          "DOI": "10.1016/j.measurement.2013.12.010",
+          "article-title": "Fault diagnosis of hydraulic system in large forging hydraulic press",
+          "volume": "49",
+          "author": "Fu",
+          "year": "2014",
+          "journal-title": "Measurement"
+        },
+        {
+          "key": "ref_2",
+          "doi-asserted-by": "crossref",
+          "first-page": "436",
+          "DOI": "10.1016/j.ymssp.2014.08.007",
+          "article-title": "Fault diagnosis of automobile hydraulic brake system using statistical features and support vector machines",
+          "volume": "52",
+          "author": "Jegadeeshwaran",
+          "year": "2015",
+          "journal-title": "Mech. Syst. Signal Process."
+        },
+        {
+          "key": "ref_3",
+          "doi-asserted-by": "crossref",
+          "first-page": "949",
+          "DOI": "10.1016/j.proeng.2011.08.175",
+          "article-title": "Fault diagnosis approach of hydraulic system using FARX model",
+          "volume": "15",
+          "author": "He",
+          "year": "2011",
+          "journal-title": "Procedia Eng."
+        },
+        {
+          "key": "ref_4",
+          "doi-asserted-by": "crossref",
+          "first-page": "392",
+          "DOI": "10.1016/j.ast.2017.09.040",
+          "article-title": "A multi-source information fusion fault diagnosis for aviation hydraulic pump based on the new evidence similarity distance",
+          "volume": "71",
+          "author": "Lu",
+          "year": "2017",
+          "journal-title": "Aerosp. Sci. Technol."
+        },
+        {
+          "key": "ref_5",
+          "doi-asserted-by": "crossref",
+          "first-page": "2049",
+          "DOI": "10.1007/s12206-019-0408-9",
+          "article-title": "Deep forest based intelligent fault diagnosis of hydraulic turbine",
+          "volume": "33",
+          "author": "Liu",
+          "year": "2019",
+          "journal-title": "J. Mech. Sci. Technol."
+        },
+        {
+          "key": "ref_6",
+          "doi-asserted-by": "crossref",
+          "first-page": "70",
+          "DOI": "10.1016/j.ijpe.2004.06.057",
+          "article-title": "The role of maintenance in improving companies’ productivity and profitability",
+          "volume": "105",
+          "author": "Alsyouf",
+          "year": "2007",
+          "journal-title": "Int. J. Prod. Econ."
+        },
+        {
+          "key": "ref_7",
+          "doi-asserted-by": "crossref",
+          "first-page": "3752",
+          "DOI": "10.1109/TIE.2015.2417511",
+          "article-title": "Real-time fault diagnosis and fault-tolerant control",
+          "volume": "62",
+          "author": "Gao",
+          "year": "2015",
+          "journal-title": "IEEE Trans. Ind. Electron."
+        },
+        {
+          "key": "ref_8",
+          "doi-asserted-by": "crossref",
+          "first-page": "17368",
+          "DOI": "10.1109/ACCESS.2017.2731945",
+          "article-title": "Industrial big data for fault diagnosis: Taxonomy, review, and applications",
+          "volume": "5",
+          "author": "Xu",
+          "year": "2017",
+          "journal-title": "IEEE Access"
+        },
+        {
+          "key": "ref_9",
+          "unstructured": "Tan, Y.L., Sehgal, V., and Shahri, H.H. (2020, July 30). Sensoclean: Handling Noisy and Incomplete Data in Sensor Networks Using Modeling. Available online: https://pdfs.semanticscholar.org/d3d4/91fe3ea49c5d03b98b6fc517eee2bd27cabf.pdf."
+        },
+        {
+          "key": "ref_10",
+          "doi-asserted-by": "crossref",
+          "first-page": "2941",
+          "DOI": "10.1080/00207543.2018.1444806",
+          "article-title": "Industry 4.0: State of the art and future trends",
+          "volume": "56",
+          "author": "Xu",
+          "year": "2018",
+          "journal-title": "Int. J. Prod. Res."
+        },
+        {
+          "key": "ref_11",
+          "doi-asserted-by": "crossref",
+          "first-page": "616",
+          "DOI": "10.1016/J.ENG.2017.05.015",
+          "article-title": "Intelligent manufacturing in the context of industry 4.0: A review",
+          "volume": "3",
+          "author": "Zhong",
+          "year": "2017",
+          "journal-title": "Engineering"
+        },
+        {
+          "key": "ref_12",
+          "doi-asserted-by": "crossref",
+          "first-page": "55419",
+          "DOI": "10.1109/ACCESS.2018.2871724",
+          "article-title": "Artificial intelligence for cloud-assisted smart factory",
+          "volume": "6",
+          "author": "Wan",
+          "year": "2018",
+          "journal-title": "IEEE Access"
+        },
+        {
+          "key": "ref_13",
+          "doi-asserted-by": "crossref",
+          "first-page": "637",
+          "DOI": "10.1109/JIOT.2016.2579198",
+          "article-title": "Edge computing: Vision and challenges",
+          "volume": "3",
+          "author": "Shi",
+          "year": "2016",
+          "journal-title": "IEEE Internet Things J."
+        },
+        {
+          "key": "ref_14",
+          "doi-asserted-by": "crossref",
+          "unstructured": "Bangui, H., Rakrak, S., Raghay, S., and Buhnova, B. (2018). Moving to the edge-cloud-of-things: Recent advances and future research directions. Electronics, 7.",
+          "DOI": "10.3390/electronics7110309"
+        },
+        {
+          "key": "ref_15",
+          "doi-asserted-by": "crossref",
+          "unstructured": "Helwig, N., Pignanelli, E., and Schütze, A. (2015, January 11–14). Condition monitoring of a complex hydraulic system using multivariate statistics. Proceedings of the 2015 IEEE International Instrumentation and Measurement Technology Conference (I2MTC), Pisa, Italy.",
+          "DOI": "10.1109/I2MTC.2015.7151267"
+        },
+        {
+          "key": "ref_16",
+          "doi-asserted-by": "crossref",
+          "unstructured": "Park, D., Kim, S., An, Y., and Jung, J.Y. (2018). Lired: A light-weight real-time fault detection system for edge computing using lstm recurrent neural networks. Sensors, 18.",
+          "DOI": "10.3390/s18072110"
+        },
+        {
+          "key": "ref_17",
+          "doi-asserted-by": "crossref",
+          "unstructured": "Syafrudin, M., Fitriyani, N.L., Alfian, G., and Rhee, J. (2019). An affordable fast early warning system for edge computing in assembly line. Appl. Sci., 9.",
+          "DOI": "10.3390/app9010084"
+        },
+        {
+          "key": "ref_18",
+          "doi-asserted-by": "crossref",
+          "first-page": "4665",
+          "DOI": "10.1109/TII.2018.2842821",
+          "article-title": "Deep learning for smart industry: Efficient manufacture inspection system with fog computing",
+          "volume": "14",
+          "author": "Li",
+          "year": "2018",
+          "journal-title": "IEEE Trans. Ind. Inform."
+        },
+        {
+          "key": "ref_19",
+          "doi-asserted-by": "crossref",
+          "first-page": "3465",
+          "DOI": "10.1007/s00170-017-0882-0",
+          "article-title": "A fast and robust convolutional neural network-based defect detection model in product quality control",
+          "volume": "94",
+          "author": "Wang",
+          "year": "2018",
+          "journal-title": "Int. J. Adv. Manuf. Technol."
+        },
+        {
+          "key": "ref_20",
+          "doi-asserted-by": "crossref",
+          "first-page": "094002",
+          "DOI": "10.1088/1361-6501/aad1d4",
+          "article-title": "Industrial condition monitoring with smart sensors using automated feature extraction and selection",
+          "volume": "29",
+          "author": "Schneider",
+          "year": "2018",
+          "journal-title": "Meas. Sci. Technol."
+        },
+        {
+          "key": "ref_21",
+          "first-page": "49",
+          "article-title": "Feature-based classification of time-series data",
+          "volume": "10",
+          "author": "Nanopoulos",
+          "year": "2001",
+          "journal-title": "Int. J. Comput. Res."
+        },
+        {
+          "key": "ref_22",
+          "first-page": "86",
+          "article-title": "A linear discriminant analysis classification algorithm based on Mahalanobis distance",
+          "volume": "8",
+          "author": "Li",
+          "year": "2006",
+          "journal-title": "Comput. Simul."
+        },
+        {
+          "key": "ref_23",
+          "doi-asserted-by": "crossref",
+          "first-page": "107225",
+          "DOI": "10.1016/j.measurement.2019.107225",
+          "article-title": "Health prediction of hydraulic cooling circuit using deep neural network with ensemble feature ranking technique",
+          "volume": "151",
+          "author": "Prakash",
+          "year": "2020",
+          "journal-title": "Measurement"
+        },
+        {
+          "key": "ref_24",
+          "doi-asserted-by": "crossref",
+          "unstructured": "Chen, T., and Guestrin, C. (2016, January 13–17). Xgboost: A scalable tree boosting system. Proceedings of the 22nd Acm Sigkdd International Conference on Knowledge Discovery and Data Mining, San Francisco, CA, USA.",
+          "DOI": "10.1145/2939672.2939785"
+        },
+        {
+          "key": "ref_25",
+          "doi-asserted-by": "crossref",
+          "unstructured": "Lei, Y., Jiang, W., Jiang, A., Zhu, Y., Niu, H., and Zhang, S. (2019). Fault diagnosis method for hydraulic directional valves integrating PCA and XGBoost. Processes, 7.",
+          "DOI": "10.3390/pr7090589"
+        },
+        {
+          "key": "ref_26",
+          "doi-asserted-by": "crossref",
+          "first-page": "433",
+          "DOI": "10.1002/wics.101",
+          "article-title": "Principal component analysis",
+          "volume": "2",
+          "author": "Abdi",
+          "year": "2010",
+          "journal-title": "Wiley Interdiscip. Rev. Comput. Stat."
+        },
+        {
+          "key": "ref_27",
+          "doi-asserted-by": "crossref",
+          "unstructured": "König, C., and Helmi, A.M. (2020). Sensitivity Analysis of Sensors in a Hydraulic Condition Monitoring System Using CNN Models. Sensors, 20.",
+          "DOI": "10.3390/s20113307"
+        },
+        {
+          "key": "ref_28",
+          "doi-asserted-by": "crossref",
+          "first-page": "418",
+          "DOI": "10.1093/nsr/nwz190",
+          "article-title": "A general end-to-end diagnosis framework for manufacturing systems",
+          "volume": "7",
+          "author": "Yuan",
+          "year": "2020",
+          "journal-title": "Nat. Sci. Rev."
+        },
+        {
+          "key": "ref_29",
+          "first-page": "1995",
+          "article-title": "Convolutional networks for images, speech, and time series",
+          "volume": "3361",
+          "author": "LeCun",
+          "year": "1995",
+          "journal-title": "Handb. Brain Theory Neural Netw."
+        },
+        {
+          "key": "ref_30",
+          "doi-asserted-by": "crossref",
+          "first-page": "42",
+          "DOI": "10.1186/s40537-018-0151-6",
+          "article-title": "A survey on addressing high-class imbalance in big data",
+          "volume": "5",
+          "author": "Leevy",
+          "year": "2018",
+          "journal-title": "J. Big Data"
+        },
+        {
+          "key": "ref_31",
+          "doi-asserted-by": "crossref",
+          "unstructured": "Kramer, O. (2017). Genetic Algorithm Essentials. Studies in Computational Intelligence, Springer.",
+          "DOI": "10.1007/978-3-319-52156-5"
+        },
+        {
+          "key": "ref_32",
+          "doi-asserted-by": "crossref",
+          "unstructured": "Yang, J., and Honavar, V. (1998). Feature Subset Selection Using a Genetic Algorithm. Feature Extraction, Construction and Selection: A Data Mining Perspective, Springer.",
+          "DOI": "10.1007/978-1-4615-5725-8_8"
+        },
+        {
+          "key": "ref_33",
+          "doi-asserted-by": "crossref",
+          "first-page": "182",
+          "DOI": "10.1109/4235.996017",
+          "article-title": "A fast and elitist multiobjective genetic algorithm: NSGA-II",
+          "volume": "6",
+          "author": "Deb",
+          "year": "2002",
+          "journal-title": "IEEE Trans. Evol. Comput."
+        },
+        {
+          "key": "ref_34",
+          "first-page": "1205",
+          "article-title": "Efficient feature selection via analysis of relevance and redundancy",
+          "volume": "5",
+          "author": "Yu",
+          "year": "2004",
+          "journal-title": "J. Mach. Learn. Res."
+        },
+        {
+          "key": "ref_35",
+          "doi-asserted-by": "crossref",
+          "unstructured": "Benesty, J., Chen, J., Huang, Y., and Cohen, I. (2009). Pearson correlation coefficient. Noise Reduction in Speech Processing, Springer.",
+          "DOI": "10.1007/978-3-642-00296-0_5"
+        },
+        {
+          "key": "ref_36",
+          "first-page": "447",
+          "article-title": "Neural Networks for Time Series Processing",
+          "volume": "6",
+          "author": "Dorffner",
+          "year": "1996",
+          "journal-title": "Neural Netw. World"
+        },
+        {
+          "key": "ref_37",
+          "doi-asserted-by": "crossref",
+          "first-page": "1735",
+          "DOI": "10.1162/neco.1997.9.8.1735",
+          "article-title": "Long short-term memory",
+          "volume": "9",
+          "author": "Hochreiter",
+          "year": "1997",
+          "journal-title": "Neural Comput."
+        },
+        {
+          "key": "ref_38",
+          "doi-asserted-by": "crossref",
+          "first-page": "107",
+          "DOI": "10.1142/S0218488598000094",
+          "article-title": "The vanishing gradient problem during learning recurrent neural nets and problem solutions",
+          "volume": "6",
+          "author": "Hochreiter",
+          "year": "1998",
+          "journal-title": "Int. J. Uncertain. Fuzziness Knowl.-Based Syst."
+        },
+        {
+          "key": "ref_39",
+          "doi-asserted-by": "crossref",
+          "first-page": "232",
+          "DOI": "10.1016/j.neucom.2015.08.104",
+          "article-title": "Auto-Encoder Based Dimensionality Reduction",
+          "volume": "184",
+          "author": "Wang",
+          "year": "2016",
+          "journal-title": "Neurocomputing"
+        },
+        {
+          "key": "ref_40",
+          "doi-asserted-by": "crossref",
+          "unstructured": "Vincent, P., Larochelle, H., Bengio, Y., and Manzagol, P.A. (2008, January 5–9). Extracting and composing robust features with denoising autoencoders. Proceedings of the 25th International Conference on Machine Learning, Helsinki, Finland.",
+          "DOI": "10.1145/1390156.1390294"
+        },
+        {
+          "key": "ref_41",
+          "unstructured": "Sutskever, I., Vinyals, O., and Le, Q.V. (2014). Sequence to sequence learning with neural networks. Advances in Neural Information Processing Systems, Curran Associates, Inc."
+        },
+        {
+          "key": "ref_42",
+          "unstructured": "Erhan, D., Courville, A., Bengio, Y., and Vincent, P. (2010, January 13–15). Why does unsupervised pre-training help deep learning?. Proceedings of the Thirteenth International Conference on Artificial Intelligence and Statistics, Sardinia, Italy."
+        },
+        {
+          "key": "ref_43",
+          "doi-asserted-by": "crossref",
+          "first-page": "85",
+          "DOI": "10.1016/j.neunet.2014.09.003",
+          "article-title": "Deep learning in neural networks: An overview",
+          "volume": "61",
+          "author": "Schmidhuber",
+          "year": "2015",
+          "journal-title": "Neural Netw."
+        },
+        {
+          "key": "ref_44",
+          "first-page": "1929",
+          "article-title": "Dropout: A simple way to prevent neural networks from overfitting",
+          "volume": "15",
+          "author": "Srivastava",
+          "year": "2014",
+          "journal-title": "J. Mach. Learn. Res."
+        },
+        {
+          "key": "ref_45",
+          "doi-asserted-by": "crossref",
+          "unstructured": "Bridle, J.S. (1990). Probabilistic interpretation of feedforward classification network outputs, with relationships to statistical pattern recognition. Neurocomputing, Springer.",
+          "DOI": "10.1007/978-3-642-76153-9_28"
+        },
+        {
+          "key": "ref_46",
+          "doi-asserted-by": "crossref",
+          "unstructured": "Janocha, K., and Czarnecki, W.M. (2017). On loss functions for deep neural networks in classification. arXiv.",
+          "DOI": "10.4467/20838476SI.16.004.6185"
+        },
+        {
+          "key": "ref_47",
+          "doi-asserted-by": "crossref",
+          "first-page": "100598",
+          "DOI": "10.1016/j.swevo.2019.100598",
+          "article-title": "jMetalPy: A python framework for multi-objective optimization with metaheuristics",
+          "volume": "51",
+          "author": "Nebro",
+          "year": "2019",
+          "journal-title": "Swarm Evol. Comput."
+        },
+        {
+          "key": "ref_48",
+          "unstructured": "Abadi, M., Barham, P., Chen, J., Chen, Z., Davis, A., Dean, J., Devin, M., Ghemawat, S., Irving, G., and Isard, M. (2016, January 2–4). Tensorflow: A system for large-scale machine learning. Proceedings of the 12th Symposium on Operating Systems Design and Implementation, Savannah, GA, USA."
+        },
+        {
+          "key": "ref_49",
+          "unstructured": "Chollet, F. (2020, July 30). Keras. Available online: https://keras.io."
+        },
+        {
+          "key": "ref_50",
+          "doi-asserted-by": "crossref",
+          "first-page": "217",
+          "DOI": "10.1162/EVCO_a_00130",
+          "article-title": "Fitness probability distribution of bit-flip mutation",
+          "volume": "23",
+          "author": "Chicano",
+          "year": "2015",
+          "journal-title": "Evol. Comput."
+        },
+        {
+          "key": "ref_51",
+          "first-page": "9",
+          "article-title": "An analysis of reproduction and crossover in a binary-coded genetic algorithm",
+          "volume": "878",
+          "author": "Bridges",
+          "year": "1987",
+          "journal-title": "Grefenstette"
+        },
+        {
+          "key": "ref_52",
+          "first-page": "181",
+          "article-title": "Tournament selection",
+          "volume": "1",
+          "author": "Blickle",
+          "year": "2000",
+          "journal-title": "Evol. Comput."
+        },
+        {
+          "key": "ref_53",
+          "unstructured": "Kingma, D.P., and Ba, J. (2014). Adam: A method for stochastic optimization. arXiv."
+        }
+      ],
+      "container-title": [
+        "Applied Sciences"
+      ],
+      "original-title": [],
+      "language": "en",
+      "link": [
+        {
+          "URL": "https://www.mdpi.com/2076-3417/10/17/5933/pdf",
+          "content-type": "unspecified",
+          "content-version": "vor",
+          "intended-application": "similarity-checking"
+        }
+      ],
+      "deposited": {
+        "date-parts": [
+          [
+            2025,
+            10,
+            11
+          ]
+        ],
+        "date-time": "2025-10-11T10:07:32Z",
+        "timestamp": 1760177252000
+      },
+      "score": 1,
+      "resource": {
+        "primary": {
+          "URL": "https://www.mdpi.com/2076-3417/10/17/5933"
+        }
+      },
+      "subtitle": [],
+      "short-title": [],
+      "issued": {
+        "date-parts": [
+          [
+            2020,
+            8,
+            27
+          ]
+        ]
+      },
+      "references-count": 53,
+      "journal-issue": {
+        "issue": "17",
+        "published-online": {
+          "date-parts": [
+            [
+              2020,
+              9
+            ]
+          ]
+        }
+      },
+      "alternative-id": [
+        "app10175933"
+      ],
+      "URL": "https://doi.org/10.3390/app10175933",
+      "relation": {},
+      "ISSN": [
+        "2076-3417"
+      ],
+      "issn-type": [
+        {
+          "value": "2076-3417",
+          "type": "electronic"
+        }
+      ],
+      "subject": [],
+      "published": {
+        "date-parts": [
+          [
+            2020,
+            8,
+            27
+          ]
+        ]
+      }
+    }
+  },
+  "canonical_response_sha256": "38f0f616926163bb58b309495e52325d576e6d136a74349f1320e2f3d4d35ef8"
+}

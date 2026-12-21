@@ -1,0 +1,35 @@
+{
+  "pipeline_version": "1",
+  "extractor": "pypdf 6.15.0",
+  "code_sha256": {
+    "pipeline": "68939482ccad3409398bfdbf78fa295757af85c2258ab8b17a217e16acb35e12",
+    "contract_adapter": "6cfc8a218d0fc2c00153d941e2c9c0ba9d7f6a925737eb5b53328dc9705df1ac"
+  },
+  "audit_manifest_sha256": "7f67387b417fa3dfbbca88c29e6c725619076f99ca0e8b9a558f934db258c9b0",
+  "created_at": "2026-12-21T18:46:28.684536+00:00",
+  "staged": [],
+  "skipped": [
+    {
+      "doi": "10.3390/s21020433",
+      "reason": "ALREADY_STAGED_IDENTITY_AND_HASH"
+    },
+    {
+      "doi": "10.3390/s22072479",
+      "reason": "ALREADY_STAGED_IDENTITY_AND_HASH"
+    },
+    {
+      "doi": "10.3390/app10175933",
+      "reason": "ALREADY_STAGED_IDENTITY_AND_HASH"
+    },
+    {
+      "doi": "10.3390/s20113307",
+      "reason": "ALREADY_STAGED_IDENTITY_AND_HASH"
+    },
+    {
+      "doi": "10.3390/s23167152",
+      "reason": "ALREADY_STAGED_IDENTITY_AND_HASH"
+    }
+  ],
+  "quarantined": [],
+  "production_ingestion": false
+}
