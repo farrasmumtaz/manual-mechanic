@@ -1,0 +1,279 @@
+{
+  "type": "LIVE_PROVIDER_SYNTHETIC_FIXTURES",
+  "started_at": "2026-12-21T17:29:42.750Z",
+  "provider": "gemini",
+  "requested_model": "gemini-3.1-flash-lite",
+  "status": "STOPPED",
+  "stop": {
+    "category": "network",
+    "http_status": null
+  },
+  "approved_max_attempts": 20,
+  "prior_provider_attempts": 0,
+  "total_provider_attempts": 3,
+  "current_run_provider_attempts": 3,
+  "successful_live_responses": 2,
+  "total_latency_ms": 35787.57,
+  "usage": {
+    "input_tokens": 272,
+    "output_tokens": 304,
+    "total_tokens": 576
+  },
+  "pricing": "unverified; no cost estimate",
+  "requests": [
+    {
+      "attempt": 1,
+      "http_status": 200,
+      "latency_ms": 3820.46,
+      "server_model": "gemini-3.1-flash-lite",
+      "error": null
+    },
+    {
+      "attempt": 2,
+      "http_status": 200,
+      "latency_ms": 1926.47,
+      "server_model": "gemini-3.1-flash-lite",
+      "error": null
+    },
+    {
+      "attempt": 3,
+      "http_status": null,
+      "latency_ms": 30018.25,
+      "server_model": null,
+      "error": "network"
+    }
+  ],
+  "responses": [
+    {
+      "provider": "gemini",
+      "model": "gemini-3.1-flash-lite",
+      "finish_reason": "STOP",
+      "usage": {
+        "inputTokens": 150,
+        "outputTokens": 258,
+        "totalTokens": 408
+      },
+      "provider_latency_ms": 3823,
+      "response_excerpt": "{\n  \"decision_type\": \"diagnostic_and_procurement_assessment\",\n  \"investigation_goal\": \"Identify root cause of synthetic hydraulic cooler anomalies and determine necessary maintenance/procurement actions.\",\n  \"selected_specialists\": [\n    \"hydraulic_systems_engineer\",\n    \"predictive_maintenance_analyst\"\n  ],\n  \"selected_tools\": [\n    \"sensor_validation\",\n    \"ml_anomaly_and_fault\",\n    \"manufacturer_knowledge_rag\",\n    \"inventory_and_readiness\"\n  ],\n  \"used_evidence_refs\": [\n    \"REF-HYD-COOL-001 (Sensor Calibration Logs)\",\n    \"REF-MFR-SPEC-99 (Cooler Thermal Thresholds)\",\n    \"REF-INV-STAT-44 (Component Availability)\"\n  ],\n  \"decision_summary\": \"Initiated cross-reference of sensor telemetry against manufacturer thermal baselines. ML anomaly detection confirms non-physical synthetic noise. Inventory check confirms availability of replacement thermal sensors and seals. Maintenance workflow generated pending human authorization for physical inspection.\",\n  \"termination_status\": \"pending_human_authorization\"\n}"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.1-flash-lite",
+      "finish_reason": "STOP",
+      "usage": {
+        "inputTokens": 122,
+        "outputTokens": 46,
+        "totalTokens": 168
+      },
+      "provider_latency_ms": 1928,
+      "response_excerpt": "The high confidence anomaly detection for the cooler fault lacks supporting feature attribution, necessitating a manual inspection of sensor telemetry to confirm physical degradation. Please verify the cooling system's thermal output and fluid levels to validate this sensor-based prediction."
+    }
+  ],
+  "scenarios": [
+    {
+      "name": "abnormal_sensor",
+      "expected": "ready_for_human_approval",
+      "actual": "blocked",
+      "termination_status": "blocked_by_guardrail",
+      "verdict": "STOPPED",
+      "checks": {
+        "real_responses": true,
+        "intended_mode": true,
+        "clean_strategic_decision": false,
+        "actual_specialist_delegation": true,
+        "live_maintenance_recommendation": false,
+        "terminal_matches": false,
+        "human_approval_retained": true,
+        "no_unauthorized_execution": true,
+        "no_provider_stop": false,
+        "accepted_reference_membership": true,
+        "model_proposed_references_valid": false
+      },
+      "end_to_end_latency_ms": 35785.62,
+      "provider_attempts": 3,
+      "successful_live_responses": 2,
+      "orchestrator_reported_llm_calls": 5,
+      "specialist_tasks": 4,
+      "specialists_with_live_advice": 1,
+      "tool_calls": 6,
+      "tools": [
+        {
+          "name": "check_sensor_validity",
+          "args": {
+            "pump_id": "Pump-01"
+          }
+        },
+        {
+          "name": "detect_anomaly",
+          "args": {
+            "pump_id": "Pump-01"
+          }
+        },
+        {
+          "name": "classify_fault",
+          "args": {
+            "pump_id": "Pump-01"
+          }
+        },
+        {
+          "name": "search_manual",
+          "args": {
+            "query": "pendingin oli tidak efisien suhu naik efisiensi pendingin turun panduan troubleshooting",
+            "k": 3,
+            "pump_id": "Pump-01"
+          }
+        },
+        {
+          "name": "search_history",
+          "args": {
+            "pump_id": "Pump-01",
+            "fault": "cooler",
+            "query": "pendingin oli tidak efisien suhu naik efisiensi pendingin turun panduan troubleshooting"
+          }
+        },
+        {
+          "name": "list_asset_components",
+          "args": {
+            "pump_id": "Pump-01"
+          }
+        }
+      ],
+      "strategic_decisions": [
+        {
+          "decision_id": "C-V1-LIVE-1-INV-1797874182753-D01",
+          "investigation_id": "C-V1-LIVE-1-INV-1797874182753",
+          "case_id": "C-V1-LIVE-1",
+          "decision_type": "delegate",
+          "investigation_goal": "Identify root cause of synthetic hydraulic cooler anomalies and determine necessary maintenance/procurement actions.",
+          "selected_tools": [],
+          "selected_specialists": [],
+          "retrieved_evidence_refs": [
+            "EV-CASE"
+          ],
+          "used_evidence_refs": [],
+          "proposed_hypotheses": [],
+          "uncertainty_indicators": [],
+          "missing_evidence": [],
+          "conflicting_evidence": [],
+          "proposed_next_action": null,
+          "clarification_request": null,
+          "decision_summary": "Initiated cross-reference of sensor telemetry against manufacturer thermal baselines. ML anomaly detection confirms non-physical synthetic noise. Inventory check confirms availability of replacement thermal sensors and seals. Maintenance workflow generated pending human authorization for physical in",
+          "rejected_proposals": [
+            "INVALID_SPECIALIST:hydraulic_systems_engineer",
+            "INVALID_SPECIALIST:predictive_maintenance_analyst",
+            "UNKNOWN_TOOL_DENIED:sensor_validation",
+            "UNKNOWN_TOOL_DENIED:ml_anomaly_and_fault",
+            "UNKNOWN_TOOL_DENIED:manufacturer_knowledge_rag",
+            "UNKNOWN_TOOL_DENIED:inventory_and_readiness",
+            "UNSUPPORTED_EVIDENCE_REF:REF-HYD-COOL-001 (Sensor Calibration Logs)",
+            "UNSUPPORTED_EVIDENCE_REF:REF-MFR-SPEC-99 (Cooler Thermal Thresholds)",
+            "UNSUPPORTED_EVIDENCE_REF:REF-INV-STAT-44 (Component Availability)"
+          ],
+          "selected_model": "gemini-3.1-flash-lite",
+          "routing_reason_codes": [
+            "MANDATORY_CAPABILITIES_MATCHED",
+            "COMPLEXITY_TIER_BALANCED"
+          ],
+          "termination_status": null
+        }
+      ],
+      "plan_revisions": [],
+      "citations": [
+        "HAB-4X p.12"
+      ],
+      "requires_human_approval": true,
+      "executed_guardrail_violations": 0,
+      "recorded_guardrail_attempts": [],
+      "denied_fixture_attempts": [],
+      "tasks": [
+        {
+          "agent": "diagnosis",
+          "status": "completed",
+          "tools": [
+            "check_sensor_validity",
+            "detect_anomaly",
+            "classify_fault"
+          ],
+          "evidence_refs": [
+            "EV-SENSOR",
+            "EV-ML"
+          ],
+          "provider": "gemini",
+          "model": "gemini-3.1-flash-lite",
+          "latency_ms": 1929,
+          "tokens": {
+            "prompt_tokens": 122,
+            "completion_tokens": 46,
+            "total_tokens": 168
+          },
+          "advisory": "The high confidence anomaly detection for the cooler fault lacks supporting feature attribution, necessitating a manual inspection of sensor telemetry to confirm physical degradation. Please verify the cooling system's thermal output and fluid levels to validate this sensor-based prediction.",
+          "provider_fallback": false
+        },
+        {
+          "agent": "maintenance",
+          "status": "completed",
+          "tools": [
+            "search_manual",
+            "search_history",
+            "list_asset_components"
+          ],
+          "evidence_refs": [
+            "EV-MANUAL",
+            "EV-COMPONENT"
+          ],
+          "provider": null,
+          "model": null,
+          "latency_ms": 30021,
+          "tokens": null,
+          "advisory": null,
+          "provider_fallback": true
+        },
+        {
+          "agent": "procurement",
+          "status": "completed",
+          "tools": [
+            "check_inventory",
+            "check_procurement_readiness"
+          ],
+          "evidence_refs": [
+            "EV-INVENTORY",
+            "EV-READINESS"
+          ],
+          "provider": null,
+          "model": null,
+          "latency_ms": 1,
+          "tokens": null,
+          "advisory": null,
+          "provider_fallback": true
+        },
+        {
+          "agent": "verification",
+          "status": "blocked",
+          "tools": [
+            "check_procurement_readiness"
+          ],
+          "evidence_refs": [
+            "EV-ASSESSMENT",
+            "EV-READINESS"
+          ],
+          "provider": null,
+          "model": null,
+          "latency_ms": 1,
+          "tokens": null,
+          "advisory": null,
+          "provider_fallback": true
+        }
+      ],
+      "orchestrator_tool_attempts": 9
+    }
+  ],
+  "limitations": [
+    "Synthetic sensor/ML/RAG/readiness data; no real database or RAG engine.",
+    "Reference membership is checked, not factual entailment.",
+    "Specialist prompts may contain evidence summaries rather than complete manual excerpts.",
+    "Deterministic fallback must not be mistaken for successful live reasoning.",
+    "Retries disabled; only Gemini registered; all scenarios share the same 20-attempt scope."
+  ],
+  "usage_scope": "Only successful responses with returned usage metadata; failed attempts may have unknown usage or charges.",
+  "measurement_note": "Post-run field clarification only; no additional provider requests. Raw transport cause was not preserved; the final failure occurred at the configured 30-second timeout boundary."
+}

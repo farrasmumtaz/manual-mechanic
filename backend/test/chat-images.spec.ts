@@ -47,6 +47,8 @@ it('sends inline image bytes to Gemini without persisting them in cases', async 
   const cases = { trace: jest.fn().mockReturnValue(trace), save: jest.fn(), get: jest.fn() };
   const db = { nextId: jest.fn().mockResolvedValue('C-test') };
   const fetch = jest.spyOn(global, 'fetch').mockResolvedValue(new Response(JSON.stringify({ candidates: [{ content: { parts: [{ text: 'Gambar terbaca.' }] } }] }), { status: 200 }));
+  const key = CONFIG.GEMINI_API_KEY;
+  CONFIG.GEMINI_API_KEY = 'test-key';
   try {
     const llm = new LlmService({} as never, db as never, cases as never);
     const result = await llm.chat('Periksa foto', [], image);
@@ -54,7 +56,7 @@ it('sends inline image bytes to Gemini without persisting them in cases', async 
     expect(payload.contents[0].parts).toEqual([{ inlineData: image }, { text: 'Periksa foto' }]);
     expect(result.reply).toBe('Gambar terbaca.');
     expect(JSON.stringify(cases.save.mock.calls)).not.toContain(image.data);
-  } finally { fetch.mockRestore(); }
+  } finally { CONFIG.GEMINI_API_KEY = key; fetch.mockRestore(); }
 });
 
 it('reports failed image analysis without creating a unitless case or falling back to text-only diagnosis', async () => {

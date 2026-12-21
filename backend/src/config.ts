@@ -32,8 +32,17 @@ export const CONFIG = {
   DATABASE_URL: env('DATABASE_URL'),
   ML_URL: env('ML_URL', 'http://127.0.0.1:8100'),
   ML_API_KEY: env('ML_API_KEY'),
+  LLM_PROVIDER: (['gemini', 'ollama', 'openai-compatible'].includes(env('LLM_PROVIDER', 'gemini').toLowerCase())
+    ? env('LLM_PROVIDER', 'gemini').toLowerCase()
+    : 'gemini') as 'gemini' | 'ollama' | 'openai-compatible',
   GEMINI_API_KEY: env('GEMINI_API_KEY'),
   GEMINI_MODEL: env('GEMINI_MODEL', 'gemini-2.5-flash'),
+  OLLAMA_BASE_URL: env('OLLAMA_BASE_URL', 'http://127.0.0.1:11434'),
+  OLLAMA_MODEL: env('OLLAMA_MODEL', 'llama3.1'),
+  OLLAMA_SUPPORTS_TOOLS: ['1', 'true', 'yes'].includes(env('OLLAMA_SUPPORTS_TOOLS', 'false').toLowerCase()),
+  OPENAI_COMPAT_BASE_URL: env('OPENAI_COMPAT_BASE_URL'),
+  OPENAI_COMPAT_API_KEY: env('OPENAI_COMPAT_API_KEY'),
+  OPENAI_COMPAT_MODEL: env('OPENAI_COMPAT_MODEL'),
   TELEGRAM_BOT_TOKEN: env('TELEGRAM_BOT_TOKEN'),
   TELEGRAM_CHAT_ID: env('TELEGRAM_CHAT_ID'),
   FRONTEND_ORIGIN: env('FRONTEND_ORIGIN', 'http://localhost:5173,http://localhost:8080'),
