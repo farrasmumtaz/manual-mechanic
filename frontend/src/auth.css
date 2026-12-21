@@ -42,24 +42,30 @@
   color: var(--text);
 }
 
-/* Left showcase panel — vivid blue silk gradient + tilted UI collage */
+/* Left showcase panel — layered silk blue mesh + generously rounded edge */
 .auth-brand {
   position: relative;
   overflow: hidden;
-  min-height: 100dvh;
+  min-height: calc(100dvh - 28px);
+  margin: 14px 0 14px 14px;
+  border-radius: 36px;
+  box-shadow: 0 22px 54px rgba(8, 24, 68, 0.16);
   background:
-    radial-gradient(ellipse 80% 60% at 15% 10%, #38bdf8 0%, transparent 55%),
-    radial-gradient(ellipse 75% 70% at 88% 85%, #0ea5e9 0%, transparent 52%),
-    radial-gradient(ellipse 90% 80% at 50% 45%, #2563eb 0%, #1d4ed8 45%, #0f2c72 100%);
+    radial-gradient(ellipse 68% 54% at 10% 8%, #7dd3fc 0%, rgba(56, 189, 248, 0.35) 36%, transparent 66%),
+    radial-gradient(ellipse 58% 62% at 92% 16%, #4f46e5 0%, rgba(37, 99, 235, 0.25) 42%, transparent 68%),
+    radial-gradient(ellipse 74% 64% at 86% 92%, #06b6d4 0%, rgba(14, 165, 233, 0.38) 38%, transparent 66%),
+    radial-gradient(ellipse 62% 58% at 18% 84%, #1e40af 0%, transparent 62%),
+    linear-gradient(142deg, #071947 0%, #1d4ed8 48%, #0284c7 100%);
   color: #fff;
 }
 .auth-silk-bg {
   position: absolute;
-  inset: -20%;
+  inset: -24%;
   background:
-    linear-gradient(122deg, transparent 22%, rgba(125, 211, 252, 0.34) 38%, transparent 50%),
-    linear-gradient(138deg, transparent 42%, rgba(15, 35, 95, 0.42) 56%, transparent 72%),
-    linear-gradient(112deg, transparent 58%, rgba(56, 189, 248, 0.28) 70%, transparent 82%);
+    linear-gradient(118deg, transparent 14%, rgba(224, 242, 254, 0.28) 26%, rgba(56, 189, 248, 0.16) 33%, transparent 42%),
+    linear-gradient(132deg, transparent 36%, rgba(7, 25, 71, 0.48) 49%, transparent 62%),
+    linear-gradient(108deg, transparent 52%, rgba(125, 211, 252, 0.32) 63%, rgba(79, 70, 229, 0.2) 71%, transparent 80%),
+    repeating-linear-gradient(124deg, rgba(255, 255, 255, 0.03) 0px, rgba(255, 255, 255, 0.03) 2px, transparent 2px, transparent 26px);
   pointer-events: none;
 }
 
@@ -86,41 +92,42 @@
 }
 .auth-mark { flex-shrink: 0; display: block; object-fit: contain; }
 
-/* Diagonal tilted masonry collage */
+/* Diagonal tilted masonry collage — scaled edge-to-edge so cards bleed past all 4 sides */
 .auth-collage {
   position: absolute;
   top: 50%;
   left: 50%;
-  width: 680px;
+  width: 820px;
   display: grid;
-  grid-template-columns: 318px 318px;
-  gap: 24px;
-  transform: translate(-50%, -48%) rotate(-15deg);
+  grid-template-columns: 390px 390px;
+  gap: 28px;
+  transform: translate(-48%, -49%) rotate(-16deg) scale(1.18);
+  transform-origin: center center;
   pointer-events: none;
 }
-.cm-col { display: grid; gap: 24px; align-content: start; }
-.cm-col-left { padding-top: 24px; }
+.cm-col { display: grid; gap: 28px; align-content: start; }
+.cm-col-left { padding-top: 32px; }
 .cm-col-right { padding-top: 0; }
 
 .cm-card {
   position: relative;
-  padding: 20px 22px;
-  border-radius: 22px;
+  padding: 26px 28px;
+  border-radius: 26px;
   background: #ffffff;
   color: #0f172a;
   box-shadow:
-    0 24px 48px rgba(7, 22, 62, 0.28),
+    0 24px 52px rgba(7, 22, 62, 0.3),
     0 4px 14px rgba(15, 23, 42, 0.12);
-  border: 1px solid rgba(255, 255, 255, 0.9);
+  border: 1px solid rgba(255, 255, 255, 0.92);
 }
 .cm-peek-top {
   position: absolute;
-  top: -102px;
-  left: 224px;
-  width: 248px;
-  padding: 16px 18px;
+  top: -118px;
+  left: 256px;
+  width: 310px;
+  padding: 20px 24px;
   display: grid;
-  gap: 10px;
+  gap: 12px;
 }
 .cm-mini-row { display: flex; align-items: center; gap: 8px; font-size: 0.86rem; }
 .cm-mini-row b { font-weight: 700; color: #0f172a; }
