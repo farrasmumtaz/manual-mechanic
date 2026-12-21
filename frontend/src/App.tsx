@@ -223,7 +223,7 @@ function Workspace({
       <a className="skip-link" href="#main-content">Lewati ke konten utama</a>
       <nav className="rail" aria-label="Navigasi utama">
         <a className="rail-brand" href="/" aria-label="ManualMechanic, buka Tugas saya" onClick={(event) => { if (event.button === 0 && !event.ctrlKey && !event.metaKey && !event.shiftKey && !event.altKey) { event.preventDefault(); go('tugas'); } }}>
-          <svg className="rail-logo" width="34" height="34" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" /><path d="M8 22V10l8 8 8-8v12" fill="none" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" /></svg>
+          <img className="rail-logo" src="/logo-mark.svg" width={36} height={36} alt="" aria-hidden="true" />
           <span>ManualMechanic<small>Perawatan mesin hidrolik</small></span>
         </a>
         <div className="rail-line">
@@ -249,7 +249,7 @@ function Workspace({
           <button type="button" className="icon-btn rail-toggle" aria-label="Buka navigasi" aria-expanded={railOpen} onClick={() => setRailOpen(!railOpen)}>
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" /></svg>
           </button>
-          <svg className="topbar-logo" width="44" height="44" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" /><path d="M8 22V10l8 8 8-8v12" fill="none" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" /></svg>
+          <img className="topbar-logo" src="/logo-mark.svg" width={44} height={44} alt="" aria-hidden="true" />
           <div className="topbar-title">{pageTitle}</div>
           <button type="button" className="palette-trigger" onClick={() => setPaletteOpen(true)} aria-label="Cari (Ctrl+K)">
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7" /><path d="m20 20-3.5-3.5" /></svg>

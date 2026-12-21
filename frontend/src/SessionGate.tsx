@@ -210,8 +210,5 @@ export default function SessionGate({
 }
 
 function BrandMark({ size }: { size: number }) {
-  return <svg className="auth-mark" width={size} height={size} viewBox="0 0 32 32" aria-hidden="true">
-    <rect width="32" height="32" rx="9" fill="currentColor" />
-    <path d="M8 22V10l8 8 8-8v12" fill="none" stroke="var(--auth-mark-ink)" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" />
-  </svg>;
+  return <img className="auth-mark" src="/logo-mark.svg" width={size} height={size} alt="" aria-hidden="true" />;
 }
