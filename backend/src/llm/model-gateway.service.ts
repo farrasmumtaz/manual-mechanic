@@ -4,6 +4,7 @@ import { GeminiProvider } from './gemini.provider';
 import { OllamaProvider } from './ollama.provider';
 import { OpenAiCompatibleProvider } from './openai-compatible.provider';
 import {
+  ProviderAttemptBudget,
   ModelProvider,
   ModelProviderError,
   ModelProviderName,
@@ -27,6 +28,7 @@ export type TelemetrySink = (event: ModelTelemetryEvent) => void;
 export type RoutingTelemetrySink = (event: RoutingDecisionTelemetry) => void;
 
 export interface ModelGatewayOptions {
+  attemptBudget?: ProviderAttemptBudget;
   providers?: ModelProvider[];
   defaultProvider?: ModelProviderName;
   telemetrySink?: TelemetrySink;
@@ -39,6 +41,8 @@ export interface ModelGatewayOptions {
 export class ModelGatewayService {
   private readonly log = new Logger('ModelGateway');
   private readonly providers: Map<ModelProviderName, ModelProvider>;
+  private attemptBudget?: ProviderAttemptBudget;
+  get budgetExhausted(): boolean { return this.attemptBudget?.exhausted ?? false; }
   private defaultProvider: ModelProviderName;
   private telemetrySink?: TelemetrySink;
   private customRegistry?: RegisteredModelEntry[];
@@ -59,6 +63,21 @@ export class ModelGatewayService {
     if (options.providers) {
       instance.providers.clear();
       for (const p of options.providers) instance.providers.set(p.name, p);
+    }
+    if (options.attemptBudget) {
+      instance.attemptBudget = options.attemptBudget;
+      const budget = options.attemptBudget;
+      for (const [name, provider] of instance.providers) {
+        instance.providers.set(name, {
+          name, model: provider.model, capabilities: provider.capabilities,
+          get enabled() { return provider.enabled; },
+          probe: async () => { throw new ModelProviderError(name, 'invalid_config', 'Probes are disabled for budgeted evaluation gateways.'); },
+          generate: async req => {
+            if (!provider.countsTransportAttempts) budget.consume(name);
+            return provider.generate({ ...req, attemptBudget: budget });
+          },
+        });
+      }
     }
     if (options.defaultProvider) instance.defaultProvider = options.defaultProvider;
     if (options.telemetrySink) instance.telemetrySink = options.telemetrySink;

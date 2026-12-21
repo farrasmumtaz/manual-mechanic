@@ -116,6 +116,8 @@ export interface MultiAgentInput {
   /** Enables advisory LLM reasoning steps for specialist agents (bounded by maxLlmCalls). */
   use_llm_specialists?: boolean;
   max_revisions?: number;
+  /** Explicitly replace a persisted plan after evidence invalidation; historical tasks remain auditable. */
+  replan?: boolean;
   /** Optional explicit candidate part name if already known from case context. */
   candidate_part_name?: string | null;
   required_qty?: number;

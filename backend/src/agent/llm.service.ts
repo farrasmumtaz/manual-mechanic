@@ -36,7 +36,13 @@ function timeLeft(deadline: number, reserve = 0): number {
   if (remaining <= reserve) throw new Error(DEADLINE_MESSAGE);
   return remaining;
 }
+export interface InvestigationOutcome {
+  schema_version: '1.0';
+  status: 'escalated' | 'normal' | 'sensor_invalid' | 'needs_clarification' | 'ready_for_human_approval' | 'blocked' | 'budget_exhausted' | 'failed' | 'evidence_collected' | 'insufficient_evidence';
+  source_tools: string[];
+}
 interface LlmCaseState {
+  investigation_outcome?: InvestigationOutcome;
   pump_id: string | null;
   plan?: MaintenancePlan | null;
   probs?: Record<string, number>;
@@ -138,6 +144,7 @@ export class LlmService {
       return res;
     } catch (e: unknown) {
       if (e instanceof ModelProviderError) {
+        if (e.category === 'budget_exhausted') throw e;
         this.failed(e.status);
         throw new Error(e.category === 'timeout' ? DEADLINE_MESSAGE : e.message);
       }
@@ -166,6 +173,10 @@ export class LlmService {
       ...(image ? { images: [{ mimeType: image.mimeType, data: image.data }] } : {}),
     });
     let final = '', needs = false, escalated = false;
+    let sensorValid: boolean | undefined, anomaly: boolean | undefined, fault: string | undefined;
+    let readinessBlocked = false;
+    const observedTools = new Set<string>();
+    if (!readOnly) delete state.investigation_outcome;
     for (let i = 0; i < MAX_STEPS; i++) {
       const res = await this.call(messages, deadline, readOnly);
       messages.push({
@@ -215,8 +226,16 @@ export class LlmService {
           else if (state.plan?.risk === 'tinggi') error = 'Rencana berisiko tinggi menunggu persetujuan supervisor.';
         }
         const toolRes = error ? { error } : await trace.tool(fc.name, args);
+        if (!readOnly && toolRes && typeof toolRes === 'object' && !toolRes.error) {
+          observedTools.add(fc.name);
+          if (fc.name === 'check_sensor_validity' && typeof toolRes.valid === 'boolean') sensorValid = toolRes.valid;
+          if (fc.name === 'detect_anomaly' && typeof toolRes.is_anomaly === 'boolean') anomaly = toolRes.is_anomaly;
+          if (fc.name === 'classify_fault' && typeof toolRes.fault === 'string') fault = toolRes.fault;
+          if (fc.name === 'check_procurement_readiness' && toolRes.status === 'blocked') readinessBlocked = true;
+        }
         if (error) trace.add('decision', 'Tool ditahan', error);
         if (toolRes?.requires_approval) {
+          if (!readOnly) observedTools.add(fc.name);
           needs = true;
           if (state.plan) state.plan.risk = state.risk = 'tinggi';
         }
@@ -243,6 +262,16 @@ export class LlmService {
         state.adaptive_plan,
         escalated ? 'escalated' : needsApproval ? 'waiting_approval' : 'completed',
       );
+    }
+    if (!readOnly) {
+      // Observable investigation evidence only; a generated answer never proves maintenance completion.
+      const status: InvestigationOutcome['status'] = escalated ? 'escalated' : sensorValid === false ? 'sensor_invalid'
+        : readinessBlocked ? 'blocked'
+        : sensorValid === true && anomaly === false && fault === 'normal' ? 'normal'
+        : needs && !!state.plan ? 'ready_for_human_approval'
+        : state.plan && state.plan.confidence < CONFIG.CONF_ACT ? 'needs_clarification'
+        : observedTools.size ? 'evidence_collected' : 'insufficient_evidence';
+      state.investigation_outcome = { schema_version: '1.0', status, source_tools: [...observedTools] };
     }
     return { final, needs: needsApproval, escalated };
   }
@@ -303,6 +332,7 @@ export class LlmService {
     let result: { final: string; needs: boolean; escalated: boolean };
     try { result = await this.loop(pumpId ? `Konteks kasus ${id}, unit ${pumpId}. ${task}` : task, trace, state, deadline, history, image); }
     catch (error: unknown) {
+      state.investigation_outcome = { schema_version: '1.0', status: error instanceof ModelProviderError && error.category === 'budget_exhausted' ? 'budget_exhausted' : 'failed', source_tools: [] };
       await this.cases.save(id, trace, state.plan?.risk === 'tinggi' ? 'menunggu_persetujuan' : 'gagal', state, { ...metadata(), summary: 'Layanan LLM gagal. Periksa rencana dan jejak tindakan sebelum mencoba ulang.' });
       throw error;
     }

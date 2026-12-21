@@ -388,6 +388,7 @@ export async function executeRoutedGeneration(
         },
       };
     } catch (err) {
+      if (err instanceof ModelProviderError && err.category === 'budget_exhausted') throw err;
       lastError =
         err instanceof ModelProviderError
           ? err

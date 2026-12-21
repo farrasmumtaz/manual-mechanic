@@ -41,6 +41,8 @@ export interface ModelRequest {
   timeoutMs?: number;
   signal?: AbortSignal;
   retries?: number;
+  /** Opt-in evaluation scope; consumed at each transport attempt. */
+  attemptBudget?: ProviderAttemptBudget;
 }
 
 export interface ModelUsage {
@@ -61,6 +63,7 @@ export interface ModelResponse {
 }
 
 export type ModelErrorCategory =
+  | 'budget_exhausted'
   | 'unconfigured'
   | 'invalid_config'
   | 'unsupported_capability'
@@ -82,6 +85,24 @@ export class ModelProviderError extends Error {
   ) {
     super(message);
     this.name = 'ModelProviderError';
+  }
+}
+
+/** Shared only by explicitly budgeted evaluation gateways; production defaults are unchanged. */
+export class ProviderAttemptBudget {
+  private attempts = 0;
+  private denied = false;
+  get used(): number { return this.attempts; }
+  get exhausted(): boolean { return this.denied; }
+  constructor(readonly limit: number) {
+    if (!Number.isInteger(limit) || limit < 0 || limit > 20) throw new Error('Evaluation attempt budget must be an integer between 0 and 20.');
+  }
+  consume(provider: ModelProviderName): void {
+    if (this.used >= this.limit) {
+      this.denied = true;
+      throw new ModelProviderError(provider, 'budget_exhausted', 'Evaluation provider attempt budget exhausted.');
+    }
+    this.attempts++;
   }
 }
 
@@ -107,6 +128,8 @@ export interface ProviderProbeResult {
 }
 
 export interface ModelProvider {
+  /** Built-in providers charge the scope immediately before each fetch, including retries. */
+  readonly countsTransportAttempts?: true;
   readonly name: ModelProviderName;
   readonly model: string;
   readonly enabled: boolean;

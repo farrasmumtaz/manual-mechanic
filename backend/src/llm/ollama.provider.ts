@@ -63,6 +63,7 @@ function parseUsage(data: Record<string, unknown>): ModelUsage | null {
 }
 
 export class OllamaProvider implements ModelProvider {
+  readonly countsTransportAttempts = true as const;
   readonly name = 'ollama' as const;
   readonly model: string;
   readonly capabilities: ProviderCapabilities;
@@ -131,6 +132,7 @@ export class OllamaProvider implements ModelProvider {
         : req.timeoutMs
           ? AbortSignal.timeout(Math.max(1, req.timeoutMs))
           : undefined;
+      req.attemptBudget?.consume(this.name);
       const r = await fetch(`${this.baseUrl}/api/chat`, {
         method: 'POST',
         headers: { 'content-type': 'application/json' },

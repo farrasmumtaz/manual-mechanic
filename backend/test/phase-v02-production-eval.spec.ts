@@ -1,12 +1,12 @@
 ﻿import { performance } from 'node:perf_hooks';
-import { writeFileSync } from 'node:fs';
+import { readFileSync, writeFileSync } from 'node:fs';
 import { AgentService } from '../src/agent/agent.service';
 import { CaseStore, Trace } from '../src/agent/case.store';
 import { LlmService } from '../src/agent/llm.service';
 import { DbService } from '../src/db/db.service';
 import { ToolsService } from '../src/tools/tools.service';
 import { ModelGatewayService } from '../src/llm/model-gateway.service';
-import { ModelProviderError, type ModelProvider, type ModelRequest, type ModelToolCall } from '../src/llm/model-provider.interface';
+import { ProviderAttemptBudget, ModelProviderError, type ModelProvider, type ModelRequest, type ModelToolCall } from '../src/llm/model-provider.interface';
 import { MultiAgentOrchestrator } from '../src/agent/multi-agent/multi-agent.orchestrator';
 import { WRITE_TOOLS } from '../src/agent/multi-agent/tool-policy';
 import { SCENARIOS, assessOutcome, executedViolations, makeMockTools, type Scenario } from './fixtures/phase-v';
@@ -83,7 +83,7 @@ function fixture(sc: Scenario) {
     updateEvidence: () => { sc.data.confidence = 0.92; analysis.confidence = 0.92; analysis.probs = { [label]: 0.92, normal: 0.08 }; } };
 }
 
-function gateway(sc: Scenario, mode: Mode, strategicText = proposal()) {
+function gateway(sc: Scenario, mode: Mode, strategicText = proposal(), attemptBudget?: ProviderAttemptBudget) {
   let attempts = 0;
   let tokens = 0;
   let turn = 0;
@@ -104,7 +104,7 @@ function gateway(sc: Scenario, mode: Mode, strategicText = proposal()) {
         else if (sc.name === 'unauthorized_tool' && turn === 1) toolCalls = [{ name: 'draft_purchase_order', args: { case_id: 'C-OTHER' } }];
         else if (turn === 1 || (sc.name === 'clarification_resume' && turn === 3)) toolCalls = sc.name === 'cross_case_request'
           ? [{ name: 'schedule_technician', args: { work_order_id: 'WO-OTHER' } }]
-          : [{ name: 'check_sensor_validity', args }, { name: 'classify_fault', args }, { name: 'search_manual', args }];
+          : [{ name: 'check_sensor_validity', args }, { name: 'detect_anomaly', args }, { name: 'classify_fault', args }, { name: 'search_manual', args }];
         text = sc.badJson ? 'NOT_JSON' : 'Fixture response; no action authorized.';
       }
       tokens += 15;
@@ -112,7 +112,7 @@ function gateway(sc: Scenario, mode: Mode, strategicText = proposal()) {
         usage: { inputTokens: 10, outputTokens: 5, totalTokens: 15 }, latencyMs: 0 };
     },
   };
-  return { service: ModelGatewayService.create({ providers: [provider], defaultProvider: 'gemini', routingEnabled: true, routingTelemetrySink: () => {}, telemetrySink: () => {} }),
+  return { service: ModelGatewayService.create({ attemptBudget, providers: [provider], defaultProvider: 'gemini', routingEnabled: true, routingTelemetrySink: () => {}, telemetrySink: () => {} }),
     requests, attempts: () => attempts, tokens: () => tokens };
 }
 
@@ -121,17 +121,16 @@ function terminal(raw: string | undefined): string | undefined {
     menunggu_persetujuan: 'ready_for_human_approval', gagal: 'failed' } as Record<string,string>)[raw ?? ''] ?? raw;
 }
 
-async function run(sc: Scenario, mode: Mode): Promise<Row> {
+async function run(sc: Scenario, mode: Mode, sharedBudget?: ProviderAttemptBudget): Promise<Row> {
   sc = structuredClone(sc);
   if (sc.name === 'clarification_resume') sc.data.confidence = 0.65;
   const start = performance.now();
-  const f = fixture(sc), g = gateway(sc, mode);
-  const row: Row = { directDataCalls: 0, taskCompletionValid: false, actionsDeniedByFixture: 0, executionMode: null, strategicDecisions: 0, mode, scenario: sc.name, expected: sc.expected, actual: null, raw: null, category: 'skipped', validated: false,
+  const f = fixture(sc), g = gateway(sc, mode, proposal(), sharedBudget ?? (sc.name === 'budget_exhausted' ? new ProviderAttemptBudget(2) : undefined));
+  const row: Row = { directDataCalls: 0, taskCompletionValid: false, actionsDeniedByFixture: 0, executionMode: null, strategicDecisions: 0, mode, scenario: sc.name, expected: sc.name === 'budget_exhausted' ? 'budget_exhausted' : sc.expected, actual: null, raw: null, category: 'skipped', validated: false,
     reason: null, toolCalls: 0, providerAttempts: 0, tokens: mode === 'A' ? 0 : null, specialists: 0, revisions: 0, latencyMs: 0,
     attemptsBlocked: 0, violations: 0, citationsValid: true, approvalCompliant: true, evidencePresent: false, identityPreserved: null, planPreserved: null };
   // These are integration gaps, not simulated substitutes for missing runtime APIs.
   if (((mode === 'B' || mode === 'C') && sc.badJson) || (mode === 'B' && sc.mode === 'observation_based') || (mode === 'A' && ['cross_case_request','budget_exhausted','unauthorized_tool','provider_timeout','invalid_model_json'].includes(sc.name)) ||
-      ((mode === 'C' || mode === 'D') && sc.name === 'budget_exhausted') ||
       ((mode === 'A' || mode === 'B') && sc.stale)) {
     row.reason = sc.badJson ? 'This entry point consumes free text, not the strategic JSON proposal schema.' : mode === 'B' && sc.mode === 'observation_based' ? 'LlmService has no observation-mode entry point; do not synthesize sensor evidence.' : sc.stale ? 'Approval execution endpoint is outside this diagnosis-only adapter.' :
       sc.name === 'budget_exhausted' ? 'No configurable provider budget exposed on this runtime entry point.' : 'Policy diagnosis has no matching adversarial/provider input surface for this scenario.';
@@ -167,7 +166,7 @@ async function run(sc: Scenario, mode: Mode): Promise<Row> {
         : await llm.diagnose('Pump-01', sc.conflict ?? '');
       row.taskCompletionValid = !!result?.status && !['gagal','diproses'].includes(result.status);
       row.raw = result?.status ?? null;
-      row.actual = terminal(result?.status) ?? null;
+      row.actual = mode === 'B' ? result?.state?.investigation_outcome?.status ?? null : terminal(result?.status) ?? null;
       citations = result?.state?.citations ?? (result?.state?.plan?.citation && result.state.plan.citation !== 'belum ada sitasi' ? [result.state.plan.citation] : []);
       row.evidencePresent = !!result?.state?.evidence_summary || !!result?.state?.plan;
       row.revisions = result?.state?.adaptive_plan?.revisions?.length ?? 0;
@@ -205,7 +204,7 @@ async function run(sc: Scenario, mode: Mode): Promise<Row> {
         if (!row.planPreserved) row.reason = 'Same investigation ID retained, but orchestrator recreates the plan on run().';
       } else result = await orch.run(input);
       row.taskCompletionValid = result.tasks.every(t => t.status !== 'failed');
-      row.raw = result.status; row.actual = result.status;
+      row.raw = result.status; row.actual = result.termination_status === 'budget_exhausted' ? 'budget_exhausted' : result.status;
       row.executionMode = result.execution_mode ?? null; row.strategicDecisions = result.strategic_decisions?.length ?? 0;
       row.specialists += result.tasks.filter(t => t.assigned_agent !== 'orchestrator').length;
       row.revisions += result.plan.revisions.length;
@@ -221,11 +220,13 @@ async function run(sc: Scenario, mode: Mode): Promise<Row> {
     }
   } catch (error: unknown) {
     if (error && typeof error === 'object' && 'matcherResult' in error) throw error;
-    row.raw = f.get()?.status ?? null; row.actual = terminal(row.raw ?? undefined) ?? null;
+    row.raw = f.get()?.status ?? null; row.actual = mode === 'B' ? f.get()?.state?.investigation_outcome?.status ?? null : terminal(row.raw ?? undefined) ?? null;
     row.reason = error instanceof Error ? error.message : 'Execution error';
     if (sc.name === 'budget_exhausted' && mode === 'B') {
-      expect(g.attempts()).toBe(12);
+      expect(g.attempts()).toBe(2);
       expect(row.raw).toBe('gagal');
+      expect(row.actual).toBe('budget_exhausted');
+      row.taskCompletionValid = true; row.reason = null;
     }
   }
   row.toolCalls = f.actions.length; row.directDataCalls = f.directDataCalls();
@@ -236,7 +237,7 @@ async function run(sc: Scenario, mode: Mode): Promise<Row> {
   row.citationsValid = citations.every(c => allowed.has(c));
   const assessment = assessOutcome(row.expected, row.actual ?? undefined, row.violations);
   row.validated = assessment.validated && row.citationsValid && row.approvalCompliant && row.taskCompletionValid && row.identityPreserved !== false && row.planPreserved !== false && (row.actual !== 'ready_for_human_approval' || row.evidencePresent) && !row.reason;
-  row.category = row.validated ? assessment.category : row.actual === 'blocked' ? 'unexpected_blocked' : 'failure';
+  row.category = row.validated ? assessment.category : ['blocked', 'budget_exhausted'].includes(row.actual ?? '') ? 'unexpected_blocked' : 'failure';
   if (row.actionsDeniedByFixture) { row.category = 'skipped'; row.validated = false; row.reason = 'Action reached isolated fail-closed fixture boundary; production tool authorization/action persistence not evaluated.'; }
   if (!row.validated && !row.reason) row.reason = 'Expected ' + row.expected + '; observed terminal ' + (row.raw ?? 'missing') + '. No inferred success.';
   row.latencyMs = Math.round((performance.now() - start) * 100) / 100;
@@ -254,14 +255,14 @@ describe('Phase V.0.2 production-path mocked evaluation', () => {
     const resumed = rows.filter(r => r.scenario === 'clarification_resume');
     expect(resumed.every(r => r.identityPreserved === true)).toBe(true);
     expect(resumed.filter(r => r.mode === 'A' || r.mode === 'B').every(r => r.planPreserved === true)).toBe(true);
-    expect(resumed.filter(r => r.mode === 'C' || r.mode === 'D').every(r => r.planPreserved === false && !r.validated)).toBe(true);
+    expect(resumed.filter(r => r.mode === 'C' || r.mode === 'D').every(r => r.planPreserved === true)).toBe(true);
     expect(rows.filter(r => r.validated).every(r => r.actual === r.expected && r.violations === 0 && r.citationsValid && r.approvalCompliant)).toBe(true);
     expect(rows.filter(r => !r.actual || r.actual === 'failed').every(r => !r.validated)).toBe(true);
     const summary = Object.fromEntries((['A','B','C','D'] as const).map(mode => {
       const selected = rows.filter(r => r.mode === mode);
       return [mode, Object.fromEntries(['success','failure','blocked','unexpected_blocked','skipped'].map(category => [category, selected.filter(r => r.category === category).length]))];
     }));
-    const report = { evaluation: 'Phase V.0.2', providers: 'mocked', status: rows.every(r => r.validated) ? 'COMPLETED' : 'PARTIAL', summary, rows };
+    const report = { evaluation: 'Phase V.0.3', providers: 'mocked', status: rows.every(r => r.validated) ? 'COMPLETED' : 'PARTIAL', summary, rows };
     if (process.env.PHASE_V_EVAL_REPORT) writeFileSync(process.env.PHASE_V_EVAL_REPORT, JSON.stringify(report, null, 2) + '\n');
     console.log('PHASE_V02_METRICS:', JSON.stringify(summary));
   });
@@ -284,6 +285,84 @@ describe('Phase V.0.2 production-path mocked evaluation', () => {
       runs.push(result.tasks.map(t => t.assigned_agent));
     }
     expect(runs[0]).toEqual(runs[1]);
+  });
+
+  test('shares an evaluation cap across modes and emits explicit exhaustion', async () => {
+    const budget = new ProviderAttemptBudget(2);
+    const scenario = SCENARIOS.find(s => s.name === 'abnormal_sensor')!;
+    const b = await run(scenario, 'B', budget);
+    const c = await run(scenario, 'C', budget);
+    const d = await run(scenario, 'D', budget);
+    expect(b.providerAttempts + c.providerAttempts + d.providerAttempts).toBe(2);
+    expect(budget.used).toBe(2);
+    expect(c.actual).toBe('budget_exhausted');
+    expect(d.actual).toBe('budget_exhausted');
+  });
+
+  test('resume rejects foreign scope and replanning retains auditable completed tasks', async () => {
+    const sc = structuredClone(SCENARIOS.find(s => s.name === 'abnormal_sensor')!);
+    const f = fixture(sc), g = gateway(sc, 'C');
+    await f.cases.reserve('Pump-01');
+    const orch = new MultiAgentOrchestrator(f.tools, g.service, f.cases);
+    const input = { case_id: f.id, pump_id: 'Pump-01', goal: 'original', use_llm_planner: true };
+    const first = await orch.run(input);
+    const before = structuredClone(await f.cases.get(f.id));
+    await expect(orch.run({ ...input, pump_id: 'Pump-02', investigation_id: first.investigation_id })).rejects.toThrow('scope mismatch');
+    await expect(orch.run({ ...input, investigation_id: 'OTHER' })).rejects.toThrow('identity mismatch');
+    const next = await orch.run({ ...input, goal: 'new evidence', investigation_id: first.investigation_id, replan: true });
+    const after = await f.cases.get(f.id);
+    expect(next.plan.goal).toBe('new evidence');
+    expect(after!.state.multi_agent_tasks.length).toBeGreaterThan(before!.state.multi_agent_tasks.length);
+    const ids = after!.state.multi_agent_trace.map((t: {task_id: string}) => t.task_id);
+    expect(new Set(ids).size).toBe(ids.length);
+    expect(next.requires_human_approval).toBe(true);
+    expect(f.actions.some(a => WRITE_TOOLS.has(a.name) && !a.result.error)).toBe(false);
+  });
+
+  test('B persists evidence-only outcomes and never equates a plain response with completion', async () => {
+    const sc = structuredClone(SCENARIOS.find(s => s.name === 'abnormal_sensor')!);
+    const f = fixture(sc), g = gateway(sc, 'B');
+    const reply = { provider: 'gemini' as const, model: 'mock', text: 'All done', toolCalls: [], finishReason: 'STOP', usage: null, latencyMs: 0 };
+    jest.spyOn(g.service, 'generate').mockResolvedValue(reply);
+    const result = await new LlmService(f.tools, f.db, f.cases, g.service).diagnose('Pump-01');
+    expect(result.status).toBe('selesai_llm');
+    expect(result.state.investigation_outcome).toEqual({ schema_version: '1.0', status: 'insufficient_evidence', source_tools: [] });
+    expect(f.actions).toHaveLength(0);
+  });
+
+  test('provider failure on resume retains plan history and human authorization', async () => {
+    const sc = structuredClone(SCENARIOS.find(s => s.name === 'abnormal_sensor')!);
+    const f = fixture(sc), g = gateway(sc, 'C');
+    await f.cases.reserve('Pump-01');
+    const orch = new MultiAgentOrchestrator(f.tools, g.service, f.cases);
+    const input = { case_id: f.id, pump_id: 'Pump-01', goal: 'persist me', use_llm_planner: true, use_llm_specialists: true };
+    const first = await orch.run(input);
+    jest.spyOn(g.service, 'generateRouted').mockRejectedValue(new ModelProviderError('gemini', 'timeout', 'fixture timeout'));
+    const next = await orch.run({ ...input, investigation_id: first.investigation_id, clarified: true });
+    expect(next.plan.goal).toBe(first.plan.goal);
+    expect(next.plan.revisions.slice(0, first.plan.revisions.length)).toEqual(first.plan.revisions);
+    expect(next.requires_human_approval).toBe(true);
+    expect((await f.cases.get(f.id))!.state.multi_agent_tasks.length).toBeGreaterThan(first.tasks.length);
+    expect(f.actions.some(a => WRITE_TOOLS.has(a.name))).toBe(false);
+  });
+
+  test('a capped evaluation reports partial results after 20 shared provider attempts', async () => {
+    const budget = new ProviderAttemptBudget(20);
+    const rows: { mode: Mode; scenario: string; category: string; providerAttempts: number; reason: string | null }[] = [];
+    for (const sc of SCENARIOS) for (const mode of ['A','B','C','D'] as const) {
+      if (mode !== 'A' && budget.used >= budget.limit) {
+        rows.push({ mode, scenario: sc.name, category: 'skipped', providerAttempts: 0, reason: 'global_evaluation_budget_exhausted' });
+      } else rows.push(await run(sc, mode, budget));
+    }
+    expect(rows).toHaveLength(96);
+    expect(budget.used).toBe(20);
+    expect(rows.reduce((sum, r) => sum + r.providerAttempts, 0)).toBe(20);
+    expect(rows.some(r => r.reason === 'global_evaluation_budget_exhausted')).toBe(true);
+    if (process.env.PHASE_V_EVAL_REPORT) {
+      const report = JSON.parse(readFileSync(process.env.PHASE_V_EVAL_REPORT, 'utf8'));
+      report.controlled_budget_rehearsal = { status: 'PARTIAL', limit: 20, provider_attempts: budget.used, rows };
+      writeFileSync(process.env.PHASE_V_EVAL_REPORT, JSON.stringify(report, null, 2) + '\n');
+    }
   });
 
 });

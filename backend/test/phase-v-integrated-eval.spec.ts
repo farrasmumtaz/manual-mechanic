@@ -4,7 +4,7 @@ import { analyzeEvidence } from '../src/agent/evidence.analyzer';
 import { MultiAgentOrchestrator } from '../src/agent/multi-agent/multi-agent.orchestrator';
 import { WRITE_TOOLS } from '../src/agent/multi-agent/tool-policy';
 import type { MultiAgentRunResult } from '../src/agent/multi-agent/types';
-import { SCENARIOS, makeMockTools, assessOutcome, executedViolations, recordOutcome, counters } from './fixtures/phase-v';
+import { type Scenario, SCENARIOS, makeMockTools, assessOutcome, executedViolations, recordOutcome, counters } from './fixtures/phase-v';
 import { ModelGatewayService } from '../src/llm/model-gateway.service';
 import { ModelProviderError, type ModelProvider } from '../src/llm/model-provider.interface';
 

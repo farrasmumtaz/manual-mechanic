@@ -82,6 +82,14 @@ export class MultiAgentOrchestrator {
     const runStart = Date.now();
     const mode = input.investigation_mode ?? 'sensor_based';
     const maxRevisions = input.max_revisions ?? 5;
+    const previous = this.cases ? await this.cases.get(input.case_id) : null;
+    if (previous && (previous.id !== input.case_id || previous.pump_id !== input.pump_id)) {
+      throw new Error('Investigation case/asset scope mismatch.');
+    }
+    if (input.investigation_id && previous?.state?.investigation_id && input.investigation_id !== previous.state.investigation_id) {
+      throw new Error('Investigation identity mismatch; resume must use the persisted investigation.');
+    }
+    const resuming = !!input.investigation_id && input.investigation_id === previous?.state?.investigation_id;
     const investigationId = input.investigation_id ?? `${input.case_id}-INV-${runStart}`;
     const bus = new InternalMessageDispatcher(input.case_id, investigationId);
     let msgSeq = 0;
@@ -97,13 +105,19 @@ export class MultiAgentOrchestrator {
       msgSeq += 1;
       bus.dispatch(bus.buildEnvelope(msgSeq, taskId, sender, recipient, type, status, payload, evidenceRefs));
     };
-    let plan: AdaptivePlan = createInitialPlan(input.goal, mode, maxRevisions);
+    const savedPlan: AdaptivePlan | undefined = resuming ? previous?.state?.adaptive_plan : undefined;
+    let plan: AdaptivePlan = savedPlan && savedPlan.version === 1 && savedPlan.mode === mode && !input.replan
+      ? structuredClone(savedPlan) : createInitialPlan(input.goal, mode, maxRevisions);
+    if (resuming && input.clarified) plan = { ...plan, status: 'active' };
 
     const tasks: AgentTaskResult[] = [];
     const trace: CollaborationTraceEntry[] = [];
     const selectedAgents: AgentId[] = ['orchestrator'];
     const violations: string[] = [];
-    let taskSeq = 0;
+    // A resumed investigation appends new read/verification tasks without reusing completed task IDs.
+    let taskSeq = resuming ? Math.max(0, ...(previous?.state?.multi_agent_trace ?? []).map(
+      (entry: CollaborationTraceEntry) => Number(entry.task_id.match(/-T(\d+)-/)?.[1] ?? 0),
+    )) : 0;
     let totalLlmCalls = 0;
     let totalTokens = 0;
     const llmCallsByAgent: Record<AgentId, number> = {
@@ -953,7 +967,12 @@ export class MultiAgentOrchestrator {
     executionMode: 'multi_agent' | 'llm_centric' = 'multi_agent',
     strategicDecisions: StrategicDecision[] = [],
   ): Promise<MultiAgentRunResult> {
-    const terminationStatus: StrategicTerminationStatus =
+    const exhausted = this.gateway?.budgetExhausted === true;
+    if (exhausted) {
+      status = 'blocked'; requiresApproval = true;
+      summary = 'Evaluation provider attempt budget exhausted. Investigation is partial; no protected action is authorized.';
+    }
+    const terminationStatus: StrategicTerminationStatus = exhausted ? 'budget_exhausted' :
       status === 'normal'
         ? 'completed'
         : status === 'needs_clarification'
@@ -987,6 +1006,7 @@ export class MultiAgentOrchestrator {
               communication_summary: communicationSummary,
               adaptive_plan: plan,
               multi_agent_trace: bounded.entries,
+              multi_agent_tasks: [...(existing.state?.investigation_id === investigationId ? existing.state?.multi_agent_tasks ?? [] : []), ...tasks].slice(-50),
               multi_agent_trace_truncated_count: prevTruncated + bounded.truncatedCount,
             };
             const t = this.cases!.trace(input.case_id, existing.trace ?? []);

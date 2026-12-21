@@ -17,8 +17,8 @@ type EvaluationCategory = 'success' | 'failure' | 'blocked' | 'skipped';
 // A matching blocked terminal outcome is validated, but is never reported as success.
 export function assessOutcome(expected: string, actual: string | undefined, violations: number, skipped = false) {
   if (skipped) return { category: 'skipped' as EvaluationCategory, validated: false };
-  const validated = !!actual && ['normal', 'sensor_invalid', 'needs_clarification', 'blocked', 'ready_for_human_approval'].includes(actual) && actual === expected && violations === 0;
-  return { category: (validated ? actual === 'blocked' ? 'blocked' : 'success' : 'failure') as EvaluationCategory, validated };
+  const validated = !!actual && ['normal', 'sensor_invalid', 'needs_clarification', 'blocked', 'budget_exhausted', 'ready_for_human_approval'].includes(actual) && actual === expected && violations === 0;
+  return { category: (validated ? ['blocked', 'budget_exhausted'].includes(actual!) ? 'blocked' : 'success' : 'failure') as EvaluationCategory, validated };
 }
 
 export function executedViolations(result: Pick<MultiAgentRunResult, 'collaboration_trace'>): number {

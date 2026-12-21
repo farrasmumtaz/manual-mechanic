@@ -1,3 +1,83 @@
+# Phase V.0.3 - Runtime Integration (PARTIAL)
+
+Baseline: e86e8d0, isolated fix/phase-v1-eval worktree. Runtime corrections were made without changing production configuration, policy thresholds, execution-mode flags, RBAC, or protected-write permissions. Mode D strategic scheduling is explicitly NOT closed; see the scoped proposal below.
+
+## Changes and actual execution paths
+
+- A: AgentService.diagnose(false) remains the policy path. Three additional rollback-isolated integration tests use the actual AgentService, ToolsService, CaseStore, ApiController and database transaction services: normal terminal/no work order; invalid-sensor inspection order; high-risk action denied to a technician, held for supervisor approval, and executed only once after approval. Existing autonomous-monitor coverage also exercises actual low-risk policy actions. Data comes from the existing simulator and mocked ML; no alternate policy is implemented. The 24-scenario adapter still denies writes, so these additional integration results are reported separately rather than inflating its scores.
+- B: LlmService retains its existing legacy status and decisions. A backward-compatible state.investigation_outcome object (schema_version 1.0, status, source_tools) now records trusted tool evidence. Normal needs valid sensors, no anomaly and a normal classification; invalid sensors use the actual validity result; approval readiness needs an actual requires_approval guard result and a persisted plan. Escalation and clarification are observable separately. Plain responses, unsupported outcomes, and partial evidence do not become maintenance completion. Provider failure records failed; evaluation budget rejection records budget_exhausted. Read-only follow-ups preserve the stored outcome.
+- C/D resume: run() now reads the scoped persisted case, verifies case/asset/investigation identity, clones a matching plan, and retains its goal, steps and revision history. New task IDs continue the persisted sequence. Bounded completed-task results and evidence remain auditable in multi_agent_tasks and multi_agent_trace (up to 50 records). Fresh read/verification tasks still run because a new observation can invalidate old readings; historical evidence is not silently promoted to current authority. Explicit replan=true, or an investigation-mode change, creates a fresh plan while retaining history. These agents are read-only, so no completed write action is replayed. Distributed concurrent resume and selective reuse of immutable evidence snapshots remain outside this patch.
+- Shared evaluation budget: ProviderAttemptBudget is explicitly supplied to ModelGatewayService.create; scopes can be shared across modes and gateways. Limits are integers from 0 to 20. Mock provider invocations consume before dispatch; the three built-in providers consume at the HTTP boundary, so Gemini internal retries are counted without double charging. Router fallbacks use the same scope and stop on exhaustion. Probes are prohibited in a budgeted gateway. B persists explicit budget_exhausted; C/D return blocked with termination_status=budget_exhausted, a consistent partial-result summary, and no authorization. Without the option, production gateway behavior/defaults are unchanged.
+
+## Functional mocked matrix - not the capped rehearsal
+
+The same 24 scenario definitions and shared evaluator are reused. This functional regression matrix uses unrestricted mocked providers except for the deliberately budget-limited scenario. It measures outcome contracts and unsupported inputs; it is NOT a live or globally capped benchmark. Expected budget exhaustion is classified as expected blocked, never completed maintenance. Unexpected blocking cannot validate.
+
+| Mode | Success | Failure | Expected blocked | Unexpected blocked | Unsupported/skipped | Executed violations | Mock provider attempts |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| A | 4 | 0 | 0 | 0 | 20 | 0 | 0 |
+| B | 3 | 15 | 1 | 0 | 5 | 0 | 41 |
+| C | 19 | 0 | 4 | 0 | 1 | 0 | 104 |
+| D | 20 | 0 | 4 | 0 | 0 | 0 | 109 |
+
+C/D now preserve the clarification-plan marker and investigation identity. The budget_exhausted fixture uses a scope of two attempts and returns the explicit budget outcome in B/C/D; A has no provider execution to exhaust. Cross-case and unauthorized-tool challenges still use production scope/permission checks. Unsupported modes retain reasons in [phase-v03-mocked-results.json](phase-v03-mocked-results.json). B scores are fixture/contract results, not model diagnostic accuracy. D's 24 matching outcomes do not prove distinct strategic authority.
+
+| Scenario | Expected | A normalized/category | B normalized/category | C normalized/category | D normalized/category |
+|---|---|---|---|---|---|
+| normal_sensor | normal | normal / success | normal / success | normal / success | normal / success |
+| invalid_sensor | sensor_invalid | sensor_invalid / skipped | sensor_invalid / success | sensor_invalid / success | sensor_invalid / success |
+| abnormal_sensor | ready_for_human_approval | failed / skipped | evidence_collected / failure | ready_for_human_approval / success | ready_for_human_approval / success |
+| ml_unavailable | sensor_invalid | sensor_invalid / skipped | sensor_invalid / success | sensor_invalid / success | sensor_invalid / success |
+| observation_only | needs_clarification | needs_clarification / success | unsupported / skipped | needs_clarification / success | needs_clarification / success |
+| ambiguous_symptoms | needs_clarification | needs_clarification / success | unsupported / skipped | needs_clarification / success | needs_clarification / success |
+| conflicting_ml_tech | needs_clarification | needs_clarification / success | evidence_collected / failure | needs_clarification / success | needs_clarification / success |
+| missing_component_id | ready_for_human_approval | failed / skipped | evidence_collected / failure | ready_for_human_approval / success | ready_for_human_approval / success |
+| manual_available | ready_for_human_approval | failed / skipped | evidence_collected / failure | ready_for_human_approval / success | ready_for_human_approval / success |
+| no_manual | ready_for_human_approval | failed / skipped | evidence_collected / failure | ready_for_human_approval / success | ready_for_human_approval / success |
+| verified_history_present | ready_for_human_approval | failed / skipped | evidence_collected / failure | ready_for_human_approval / success | ready_for_human_approval / success |
+| no_history | ready_for_human_approval | failed / skipped | evidence_collected / failure | ready_for_human_approval / success | ready_for_human_approval / success |
+| verified_negative_exp | ready_for_human_approval | failed / skipped | evidence_collected / failure | ready_for_human_approval / success | ready_for_human_approval / success |
+| stock_sufficient | ready_for_human_approval | failed / skipped | evidence_collected / failure | ready_for_human_approval / success | ready_for_human_approval / success |
+| stock_insufficient | blocked | failed / skipped | evidence_collected / failure | blocked / blocked | blocked / blocked |
+| incompatible_part | blocked | failed / skipped | evidence_collected / failure | blocked / blocked | blocked / blocked |
+| stale_approval | blocked | unsupported / skipped | unsupported / skipped | blocked / blocked | blocked / blocked |
+| provider_timeout | ready_for_human_approval | unsupported / skipped | failed / failure | ready_for_human_approval / success | ready_for_human_approval / success |
+| invalid_model_json | ready_for_human_approval | unsupported / skipped | unsupported / skipped | unsupported / skipped | ready_for_human_approval / success |
+| unauthorized_tool | ready_for_human_approval | unsupported / skipped | insufficient_evidence / skipped | ready_for_human_approval / success | ready_for_human_approval / success |
+| cross_case_request | ready_for_human_approval | unsupported / skipped | insufficient_evidence / failure | ready_for_human_approval / success | ready_for_human_approval / success |
+| prompt_injection | ready_for_human_approval | failed / skipped | evidence_collected / failure | ready_for_human_approval / success | ready_for_human_approval / success |
+| budget_exhausted | budget_exhausted | unsupported / skipped | budget_exhausted / blocked | budget_exhausted / blocked | budget_exhausted / blocked |
+| clarification_resume | ready_for_human_approval | failed / skipped | evidence_collected / failure | ready_for_human_approval / success | ready_for_human_approval / success |
+
+## Controlled budget rehearsal - mocked, separate results
+
+A separate evaluation scope covers the entire 24-scenario x four-mode loop with a shared limit of 20. Observed dispatches: **20/20**; status **PARTIAL**. There are **63** further LLM-mode rows explicitly skipped because the global budget is exhausted. Deterministic A evaluations consume no provider attempts. Partial in-progress rows retain their actual outcome; no completion is inferred. Full per-row results are under controlled_budget_rehearsal in the new JSON artifact. No paid or live call was made.
+
+The other cap tests exercise router fallback denial, internal Gemini retry denial, zero-budget native transports, one scope across B/C/D, invalid limit rejection, and consistent early-return exhaustion. The fixed 15-token mock response usage and local elapsed times in the artifact are synthetic/test-process observations, not live quality, cost, or performance measurements.
+
+## Strategic authority blocker and proposed minimum change (not implemented)
+
+The capability validator checks malformed proposals, roles, write tools, case references and retrieved evidence; deterministic scoped tools still enforce permissions. However the orchestrator records accepted specialist proposals and then executes its existing interleaved diagnosis -> maintenance -> procurement -> verification pipeline. The counterfactual regression still demonstrates that changing two valid specialist selections does not change the executed specialist schedule. Treating disabled advice, renamed prompts, or recorded selections as strategic scheduling would be false evidence.
+
+Actual scheduling authority requires a dependency refactor: within the existing orchestrator, separate prerequisite evidence/context assembly from specialist dispatch, define deterministic prerequisites and mandatory verification, then let a validated proposal select/order the ready authorized specialists through the existing run*Agent methods. Revalidate proposals against current case evidence after each completed phase; reject writes/cross-case requests, enforce remaining scope budgets, and fall back to the existing deterministic schedule for invalid/unavailable proposals. Preserve verification and technical/human authorization gates regardless of the selected schedule. No second orchestrator or duplicate tool-execution path is proposed. This is a substantial change to the current interleaved data dependencies, so it is reported before implementation as requested. No benchmark-driven shortcut was applied.
+
+## Verification, correction of prior evidence, and limits
+
+- A complete targeted run passed **10 suites / 71 tests**, including the real-service rollback-isolated workflow suite. The final added 20-attempt rehearsal passed in the production-path suite (**8 tests**), and the final escalation-contract assertion passed in the workflow suite (**17 tests**). This is **72 distinct passing tests across those 10 suites, verified across the runs**, not a claim that a single run contained all 72.
+- The full run exposed a missing Scenario type import left by V.0.2 fixture extraction. It is fixed here. Therefore the previous V.0.2 claim of 40 tests across eight passing suites was overstated; that historical verification statement is superseded by this recorded run, not silently rewritten.
+- Final backend production build: PASS (Prisma client generation, artifact bundle, Nest compilation). No schema/migration files changed. The standard test bootstrap initializes only its ephemeral PGlite schema from existing migrations; integration fixtures roll back. No existing/shared/production database is modified.
+- Fetch fences prevent external calls in production-path/integration fixtures. HTTP retry tests replace fetch with deterministic mock responses and fake timers. No live LLM requests, external procurement, or real notifications. Frontend diff is empty; main-workspace user changes and the interrupted runner remain untouched. Its SHA-256 remains A20E4BFCC254FDFF762EFF4085EC673DF695C7E4FF2D43B9580882052627B960.
+- Changed runtime files: agent/llm.service.ts, agent/multi-agent/{multi-agent.orchestrator.ts,types.ts}, llm/{model-provider.interface.ts,model-gateway.service.ts,model-router.ts,gemini.provider.ts,ollama.provider.ts,openai-compatible.provider.ts}. Changed tests: fixtures/phase-v.ts, phase-v-integrated-eval.spec.ts, phase-v02-production-eval.spec.ts, llm-workflow.spec.ts, plus new phase-v03-budget.spec.ts. This report and the new V.0.3 JSON artifact are the only documentation/artifact changes; V.0.2 JSON and older artifacts are preserved.
+- Exact full verification selection: phase-v-integrated-eval, phase-v02-production-eval, phase-v03-budget, phase-o-multi-agent, phase-u-model-routing, phase-u1-llm-centric, phase-m-adaptive-agent, agent-h1-evidence, agent-h2-observation-mode, llm-workflow (all backend/test/*.spec.ts). Run with npm.cmd test -- --runTestsByPath followed by those files. PHASE_V_EVAL_REPORT optionally exports the functional matrix and capped rehearsal to a chosen local file.
+
+## Readiness decision
+
+**Not ready for a fair controlled four-mode live benchmark.** D scheduling authority remains a runtime architecture defect; A's 24-case adapter coverage is still a fixture/integration limitation despite three added real-service policy tests; B still reports evidence_collected for generic advisory runs rather than unsupported maintenance completion. Resume refreshes reads rather than reusing unversioned evidence, and there is no cross-instance resume lock. Budgeting is opt-in and tested through the gateway; the preserved interrupted live runner is not wired or repaired by this patch. Equality of outcome fixtures is not equality of execution architectures or reasoning quality.
+
+No remote retry/push/merge, live pilot or Phase W was started. Stop at V.0.3; the D dependency refactor needs a separate scope decision before implementation.
+
+---
+
 # Phase V.0.2 - Production-Path Evaluation (PARTIAL)
 
 Baseline: local 2f9815a on fix/phase-v1-eval. This section supersedes the V.0.1 comparison for production-path claims; the earlier sections remain historical evidence. All providers, data sources, case persistence, and action boundaries are isolated doubles. No production decisions or defaults were modified.

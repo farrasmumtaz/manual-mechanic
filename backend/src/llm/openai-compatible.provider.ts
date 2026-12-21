@@ -62,6 +62,7 @@ function parseUsage(raw: unknown): ModelUsage | null {
 }
 
 export class OpenAiCompatibleProvider implements ModelProvider {
+  readonly countsTransportAttempts = true as const;
   readonly name = 'openai-compatible' as const;
   readonly model: string;
   readonly capabilities: ProviderCapabilities = {
@@ -126,6 +127,7 @@ export class OpenAiCompatibleProvider implements ModelProvider {
         : req.timeoutMs
           ? AbortSignal.timeout(Math.max(1, req.timeoutMs))
           : undefined;
+      req.attemptBudget?.consume(this.name);
       const r = await fetch(`${this.baseUrl}/chat/completions`, {
         method: 'POST',
         headers,

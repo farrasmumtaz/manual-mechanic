@@ -63,6 +63,7 @@ function parseUsage(raw: unknown): ModelUsage | null {
 }
 
 export class GeminiProvider implements ModelProvider {
+  readonly countsTransportAttempts = true as const;
   readonly name = 'gemini' as const;
   readonly model: string;
   readonly capabilities: ProviderCapabilities = {
@@ -155,6 +156,7 @@ export class GeminiProvider implements ModelProvider {
           : req.timeoutMs
             ? AbortSignal.timeout(Math.max(1, req.timeoutMs))
             : undefined;
+        req.attemptBudget?.consume(this.name);
         const r = await fetch(this.endpoint(), {
           method: 'POST',
           headers: { 'content-type': 'application/json', 'x-goog-api-key': this.apiKey },
