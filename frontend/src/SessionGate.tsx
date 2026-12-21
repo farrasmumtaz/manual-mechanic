@@ -56,9 +56,38 @@ export default function SessionGate({
   const [error, setError] = useState('');
   const [forgotOpen, setForgotOpen] = useState(false);
   const [step, setStep] = useState<'login' | 'demo'>('login');
+  const [wavePhase, setWavePhase] = useState<'idle' | 'ebb' | 'prep' | 'flow'>('idle');
+  const waveTimers = useRef<number[]>([]);
   const stepHeading = useRef<HTMLHeadingElement>(null);
   const focusStep = useRef(false);
-  const goToStep = (next: 'login' | 'demo') => { focusStep.current = true; setError(''); setStep(next); };
+  const clearWaveTimers = useCallback(() => {
+    waveTimers.current.forEach((id) => window.clearTimeout(id));
+    waveTimers.current = [];
+  }, []);
+  useEffect(() => clearWaveTimers, [clearWaveTimers]);
+  const goToStep = (next: 'login' | 'demo') => {
+    if (next === step || wavePhase !== 'idle') return;
+    focusStep.current = true;
+    setError('');
+    if (typeof window !== 'undefined' && window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) {
+      setStep(next);
+      return;
+    }
+    clearWaveTimers();
+    setWavePhase('ebb');
+    const t1 = window.setTimeout(() => {
+      setStep(next);
+      setWavePhase('prep');
+      window.requestAnimationFrame(() => {
+        window.requestAnimationFrame(() => {
+          setWavePhase('flow');
+          const t2 = window.setTimeout(() => setWavePhase('idle'), 680);
+          waveTimers.current.push(t2);
+        });
+      });
+    }, 390);
+    waveTimers.current.push(t1);
+  };
   useEffect(() => {
     if (!focusStep.current) return;
     focusStep.current = false;
@@ -133,23 +162,23 @@ export default function SessionGate({
       {children(effectiveUser, logout, loggingOut, demoSession, refreshDemo)}
     </>;
   }
-  return <main className="auth auth-light" data-step={step}>
+  return <main className="auth auth-light" data-step={step} data-phase={wavePhase}>
     <aside className="auth-brand" aria-hidden="true">
       <div className="auth-silk-bg" />
       <div className="auth-brand-top">
         <div className="auth-brand-mark"><BrandMark size={28} /><span>ManualMechanic</span></div>
       </div>
 
-      {/* Scattered individual floating UI cards drifting softly across the curved blue wave */}
+      {/* Scattered individual floating UI cards drifting smoothly on GPU transform */}
       <div className="auth-scatter">
-        {/* Card 1: Top-right peeking mini status */}
-        <div className="cm-card sc-card sc-1">
+        {/* Card 1: Top-right mini status */}
+        <div className="sc-card sc-1"><div className="cm-card cm-drift-1">
           <div className="cm-kicker"><span className="cm-sq green" /><span>Accumulator</span></div>
           <div className="cm-mini-row"><span className="cm-dot green" /><b>HPU-75</b><span className="cm-pill green">Fresh</span></div>
-        </div>
+        </div></div>
 
         {/* Card 2: Hero stacked bar chart (center-left) */}
-        <div className="cm-card cm-chart-card sc-card sc-2">
+        <div className="sc-card sc-2"><div className="cm-card cm-chart-card cm-drift-2">
           <div className="cm-card-head">
             <span className="cm-card-title">HPU-75 · Telemetry</span>
             <span className="cm-dots">⋮</span>
@@ -188,10 +217,10 @@ export default function SessionGate({
             <span><i className="b-green" />Valve</span>
             <span><i className="b-amber" />Cooler</span>
           </div>
-        </div>
+        </div></div>
 
-        {/* Card 3: Floating Pump-01 pressure KPI (upper-center/right) */}
-        <div className="cm-card cm-kpi-card sc-card sc-3">
+        {/* Card 3: Pump-01 pressure KPI (upper-right) */}
+        <div className="sc-card sc-3"><div className="cm-card cm-kpi-card cm-drift-3">
           <div className="cm-card-head">
             <div className="cm-kicker"><span className="cm-sq blue">bar</span><span>Pump-01</span></div>
             <span className="cm-dots">⋮</span>
@@ -202,12 +231,12 @@ export default function SessionGate({
             <span className="cm-sub">HPU-75</span>
           </div>
           <div className="cm-float-badge cobalt">
-            <BrandMark size={34} />
+            <BrandMark size={36} />
           </div>
-        </div>
+        </div></div>
 
-        {/* Card 4: Scattered Active Units card (lower-left) */}
-        <div className="cm-card cm-kpi-card sc-card sc-4">
+        {/* Card 4: Active Units card (lower-left) */}
+        <div className="sc-card sc-4"><div className="cm-card cm-kpi-card cm-drift-4">
           <div className="cm-card-head">
             <div className="cm-kicker"><span className="cm-sq violet">3D</span><span>Active Units</span></div>
             <span className="cm-dots">⋮</span>
@@ -217,10 +246,10 @@ export default function SessionGate({
             <span className="cm-pill green">Fresh ↗</span>
             <span className="cm-sub">HPU-55</span>
           </div>
-        </div>
+        </div></div>
 
-        {/* Card 5: Scattered Purchase Order card (bottom-center/right) */}
-        <div className="cm-card cm-kpi-card sc-card sc-5">
+        {/* Card 5: Purchase Order card (bottom-right) */}
+        <div className="sc-card sc-5"><div className="cm-card cm-kpi-card cm-drift-5">
           <div className="cm-card-head">
             <div className="cm-kicker"><span className="cm-sq green">PO</span><span>Purchase Order</span></div>
             <span className="cm-dots">⋮</span>
@@ -231,24 +260,37 @@ export default function SessionGate({
             <span className="cm-sub">Demo</span>
           </div>
           <div className="cm-float-badge emerald">
-            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.1" strokeLinecap="round" strokeLinejoin="round">
+            <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.1" strokeLinecap="round" strokeLinejoin="round">
               <path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z" />
               <path d="m3.3 7 8.7 5 8.7-5M12 22V12" />
             </svg>
           </div>
-        </div>
+        </div></div>
 
-        {/* Card 6: Small drifting Seal Kit badge (mid-right) */}
-        <div className="cm-card sc-card sc-6">
+        {/* Card 6: Seal Kit card (mid-right) */}
+        <div className="sc-card sc-6"><div className="cm-card cm-drift-1">
           <div className="cm-kicker"><span className="cm-sq amber">SK</span><span>Seal Kit</span></div>
           <div className="cm-mini-row"><b>24 sets</b><span className="cm-pill amber">Low Stock</span></div>
-        </div>
+        </div></div>
 
-        {/* Card 7: Small drifting Manual RAG card (top-left below logo) */}
-        <div className="cm-card sc-card sc-7">
+        {/* Card 7: Manual RAG card (upper-left) */}
+        <div className="sc-card sc-7"><div className="cm-card cm-drift-3">
           <div className="cm-kicker"><span className="cm-sq blue">RAG</span><span>Manual RAG</span></div>
           <div className="cm-mini-row"><b>33 chunks</b><span className="cm-pill green">Cited ↗</span></div>
-        </div>
+        </div></div>
+
+        {/* Card 8: Work Order card (center bridge filling empty middle space) */}
+        <div className="sc-card sc-8"><div className="cm-card cm-kpi-card cm-drift-4">
+          <div className="cm-card-head">
+            <div className="cm-kicker"><span className="cm-sq amber">WO</span><span>Work Order</span></div>
+            <span className="cm-dots">⋮</span>
+          </div>
+          <div className="cm-big-num">12</div>
+          <div className="cm-meta">
+            <span className="cm-pill amber">3 Open</span>
+            <span className="cm-sub">Demo</span>
+          </div>
+        </div></div>
       </div>
 
       {/* Dual liquid wave edges — zero left/right snap, smooth cross-morph */}
