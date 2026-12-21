@@ -1,4 +1,4 @@
-import type { CSSProperties } from 'react';
+import { useState, type KeyboardEvent, type PointerEvent } from 'react';
 import { useQuery } from '@tanstack/react-query';
 import { api } from '../api';
 import { queryClient } from '../queryClient';
@@ -20,7 +20,7 @@ export const faultName = (p: Pump, labels: Record<string, string>) => {
 };
 /** Shared with the inspector so the unit's readings are fetched once. */
 export const useUnitReadings = (id: string | null) => useQuery({ queryKey: ['readings', id, 'inspector'], queryFn: ({ signal }) => api.readings(id!, 30, signal), enabled: !!id, staleTime: 10000, refetchInterval: 20000 }, queryClient);
-export const fmtNum = (v: number | undefined | null, digits = 1) => v == null || !Number.isFinite(v) ? '—' : v.toLocaleString('id-ID', { maximumFractionDigits: digits });
+export const fmtNum = (v: number | undefined | null, digits = v != null && Math.abs(v) >= 1000 ? 0 : 1) => v == null || !Number.isFinite(v) ? '—' : v.toLocaleString('id-ID', { maximumFractionDigits: digits });
 
 function lastValue(data: ReadingsResp, key: string) {
   for (let i = data.readings.length - 1; i >= 0; i -= 1) { const v = data.readings[i][key]; if (typeof v === 'number' && Number.isFinite(v)) return v; }
@@ -28,6 +28,7 @@ function lastValue(data: ReadingsResp, key: string) {
 }
 
 const Arrow = () => <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9" /></svg>;
+const Chevron = ({ d }: { d: string }) => <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d={d} /></svg>;
 function CardHead({ id, title, sub, action, actionLabel }: { id: string; title: string; sub?: string; action?: () => void; actionLabel?: string }) {
   return (
     <header className="deck-head">
@@ -57,42 +58,84 @@ export function HeroReadouts({ ov, id }: { ov: Overview; id: string | null }) {
   );
 }
 
-/** Dot columns for two sensors, each scaled to its own range: blue for the first, sky blue for the second. */
-function DotChart({ data }: { data: ReadingsResp }) {
-  const [a, b] = data.sensors;
-  const rows = data.readings.slice(-24);
-  if (!a || rows.length < 2) return <p className="sub">Belum ada bacaan untuk digambar.</p>;
-  const LEVELS = 9;
-  const scale = (key: string) => {
-    const vals = rows.map((r) => r[key]).filter((v): v is number => typeof v === 'number' && Number.isFinite(v));
-    const min = Math.min(...vals), max = Math.max(...vals), span = max - min || 1;
-    return (v: unknown) => typeof v === 'number' && Number.isFinite(v) ? Math.round(((v - min) / span) * (LEVELS - 3)) : null;
-  };
-  const sa = scale(a.key), sb = b ? scale(b.key) : null;
-  const ticks = [0, Math.floor(rows.length / 3), Math.floor((2 * rows.length) / 3), rows.length - 1];
-  const time = (ts: number) => new Date(ts * (ts < 1e12 ? 1000 : 1)).toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' });
+/** Steps through the machines on the 3D map one by one, in number order, and wraps around at either end. */
+export function MachineSwitcher({ pumps, id, onSelect }: { pumps: Pump[]; id: string | null; onSelect: (id: string) => void }) {
+  const list = [...pumps].sort((a, b) => a.id.localeCompare(b.id, 'id', { numeric: true }));
+  const at = list.findIndex((p) => p.id === id);
+  if (at < 0 || list.length < 2) return null;
+  const prev = list[(at + list.length - 1) % list.length];
+  const next = list[(at + 1) % list.length];
   return (
-    <figure className="dot-chart">
-      <div className="dot-grid" style={{ '--cols': rows.length } as CSSProperties} aria-hidden="true">
-        {rows.map((r) => {
-          const la = sa(r[a.key]);
-          const lb = sb && b ? sb(r[b.key]) : null;
-          // Level 0 is the bottom row. Sensor A paints three dots from its level up, sensor B two dots, A wins a shared cell.
-          const cells = Array.from({ length: LEVELS }, (_, row) => {
-            const level = LEVELS - 1 - row;
-            if (la != null && level >= la && level < la + 3) return 'a';
-            if (lb != null && level >= lb && level < lb + 2) return 'b';
-            return '';
-          });
-          return <span key={r.ts} className="dot-col">{cells.map((c, i) => <i key={i} className={c ? `dot-${c}` : ''} />)}</span>;
+    <div className="machine-switch" role="group" aria-label="Ganti mesin">
+      <button type="button" className="round-btn" aria-label={`Mesin sebelumnya, ${prev.id}`} onClick={() => onSelect(prev.id)}><Chevron d="m15 6-6 6 6 6" /></button>
+      <p aria-live="polite"><b>{list[at].id}</b><span>{at + 1} dari {list.length} mesin</span></p>
+      <button type="button" className="round-btn" aria-label={`Mesin berikutnya, ${next.id}`} onClick={() => onSelect(next.id)}><Chevron d="m9 6 6 6-6 6" /></button>
+    </div>
+  );
+}
+
+const LINE_H = 72;
+const clock = (ts: number) => new Date(ts * (ts < 1e12 ? 1000 : 1)).toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' });
+const finite = (v: unknown): v is number => typeof v === 'number' && Number.isFinite(v);
+
+/** One line per sensor, each on its own scale, sharing one time axis. Pointing at either line reads both at that moment. */
+export function LineChart({ data }: { data: ReadingsResp }) {
+  const [hover, setHover] = useState<number | null>(null);
+  const sensors = data.sensors.slice(0, 2);
+  const rows = data.readings.slice(-30);
+  if (!sensors.length || rows.length < 2) return <p className="sub">Belum ada bacaan untuk digambar.</p>;
+  const last = rows.length - 1;
+  const at = hover == null ? null : Math.min(hover, last);
+  const pct = (i: number) => (i / last) * 100;
+  const lines = sensors.map((s) => {
+    const vals = rows.map((r) => r[s.key]).filter(finite);
+    const min = vals.length ? Math.min(...vals) : 0, max = vals.length ? Math.max(...vals) : 0;
+    const y = (v: number) => max === min ? LINE_H / 2 : 6 + (1 - (v - min) / (max - min)) * (LINE_H - 12);
+    // A missing reading breaks the line instead of being bridged as if it had been measured.
+    let pen = false;
+    const d = rows.map((r, i) => {
+      const v = r[s.key];
+      if (!finite(v)) { pen = false; return ''; }
+      const cmd = `${pen ? 'L' : 'M'}${pct(i).toFixed(2)},${y(v).toFixed(2)}`;
+      pen = true;
+      return cmd;
+    }).join(' ');
+    return { s, y, d, min, max };
+  });
+  const reading = (i: number) => lines.map(({ s }) => { const v = rows[i][s.key]; return `${s.name} ${finite(v) ? `${fmtNum(v)} ${s.unit}` : 'tidak ada data'}`; }).join(', ');
+  const onKey = (e: KeyboardEvent) => {
+    const now = at ?? last;
+    const to = { ArrowLeft: now - 1, ArrowRight: now + 1, Home: 0, End: last }[e.key];
+    if (to == null) return;
+    e.preventDefault();
+    setHover(Math.max(0, Math.min(last, to)));
+  };
+  const point = (e: PointerEvent<HTMLDivElement>) => {
+    const r = e.currentTarget.getBoundingClientRect();
+    if (r.width) setHover(Math.max(0, Math.min(last, Math.round(((e.clientX - r.left) / r.width) * last))));
+  };
+  return (
+    <div className="line-chart">
+      <div className="line-plots" role="slider" tabIndex={0} aria-label={`Grafik ${sensors.map((s) => s.name).join(' dan ')}`} aria-valuemin={0} aria-valuemax={last} aria-valuenow={at ?? last} aria-valuetext={`${clock(rows[at ?? last].ts)}, ${reading(at ?? last)}`}
+        onPointerMove={point} onPointerDown={point} onPointerLeave={() => setHover(null)} onBlur={() => setHover(null)} onKeyDown={onKey}>
+        {lines.map(({ s, y, d, min, max }, n) => {
+          const v = at == null ? undefined : rows[at][s.key];
+          return (
+            <div key={s.key} className={`line-plot series-${n ? 'b' : 'a'}`}>
+              <div className="line-name"><span>{s.name}</span><b>{fmtNum(lastValue(data, s.key))} {s.unit}</b></div>
+              <div className="line-area">
+                <svg viewBox={`0 0 100 ${LINE_H}`} preserveAspectRatio="none" aria-hidden="true"><path d={d} vectorEffect="non-scaling-stroke" /></svg>
+                {at != null && <i className="line-cursor" style={{ left: `${pct(at)}%` }} />}
+                {at != null && finite(v) && <i className="line-dot" style={{ left: `${pct(at)}%`, top: y(v) }} />}
+                {at != null && <span className={`line-tip${pct(at) > 50 ? ' is-left' : ''}`} style={{ left: `${pct(at)}%`, top: finite(v) ? y(v) : LINE_H / 2 }}><b>{finite(v) ? `${fmtNum(v)} ${s.unit}` : 'Tidak ada data'}</b> {clock(rows[at].ts)}</span>}
+              </div>
+              <span className="line-range">Terendah {fmtNum(min)}, tertinggi {fmtNum(max)} {s.unit}</span>
+            </div>
+          );
         })}
       </div>
-      <div className="dot-axis" aria-hidden="true">{ticks.map((t) => <span key={t}>{time(rows[t].ts)}</span>)}</div>
-      <figcaption className="dot-legend">
-        <span><i className="dot-a" aria-hidden="true" />{a.name} <b>{fmtNum(lastValue(data, a.key))} {a.unit}</b></span>
-        {b && <span><i className="dot-b" aria-hidden="true" />{b.name} <b>{fmtNum(lastValue(data, b.key))} {b.unit}</b></span>}
-      </figcaption>
-    </figure>
+      <div className="line-axis" aria-hidden="true">{[0, Math.round(last / 3), Math.round((2 * last) / 3), last].map((t, i) => <span key={i}>{clock(rows[t].ts)}</span>)}</div>
+    </div>
   );
 }
 
@@ -149,7 +192,7 @@ export default function ControlDeck({ ov, focusId, onOpenCase, onOpenCases, onSe
             {readings.isLoading && <p className="sub">Memuat bacaan…</p>}
             {readings.data && (focus && isUnreliable(focus)
               ? <p className="deck-stale-note">Data {focus.id} tidak baru atau tidak valid, jadi grafiknya tidak ditampilkan sebagai normal.</p>
-              : <DotChart data={readings.data} />)}
+              : <LineChart key={focus?.id} data={readings.data} />)}
           </div>
         </div>
       </section>

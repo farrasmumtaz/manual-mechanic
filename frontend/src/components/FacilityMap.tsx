@@ -248,7 +248,7 @@ export default function FacilityMap({ ov, updated, freshness, demoRole = false, 
             <div className="facility-status-legend" aria-label="Keterangan status"><span><b className="symbol-normal" aria-hidden="true">●</b>Normal</span><span><b className="symbol-warning" aria-hidden="true">▲</b>Waspada</span><span><b className="symbol-critical" aria-hidden="true">✖</b>Kritis</span><span><b className="symbol-unavailable" aria-hidden="true">◆</b>Data bermasalah</span></div>
           </div>
 
-          {pump && explosion.phase === 'exploded' && (
+          {pump && isExplodedView && (
             <div className="sensor-group-bar" role="toolbar" aria-label="Pilih sensor yang ditampilkan">
               <span className="sub">Tampilkan sensor:</span>
               {(Object.keys(SENSOR_GROUP_LABELS) as (SensorGroup | 'all')[]).map((grp) => (

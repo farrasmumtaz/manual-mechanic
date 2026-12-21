@@ -1,7 +1,7 @@
-import { render, screen } from '@testing-library/react';
+import { fireEvent, render, screen } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { api } from '../src/api';
-import ControlDeck from '../src/components/ControlDeck';
+import ControlDeck, { LineChart, MachineSwitcher } from '../src/components/ControlDeck';
 import UnitInspector from '../src/components/UnitInspector';
 import { StateBadge, freshnessOf } from '../src/components/ui';
 import { queryClient } from '../src/queryClient';
@@ -57,5 +57,41 @@ describe('Status data', () => {
     render(<UnitInspector ov={overview({ state: 'kritis', label: 'pump', confidence: 0.9, stale: true })} id="Pump-03" onOpenUnit={() => {}} onOpenCase={() => {}} onClose={() => {}} />);
     expect(screen.getByText('Tidak dinilai')).toBeTruthy();
     expect(screen.queryByText(/Keyakinan model/)).toBeNull();
+  });
+});
+
+describe('Ganti mesin di peta', () => {
+  const pumps = ['Pump-03', 'Pump-01', 'Pump-02'].map((id) => ({ ...overview({ state: 'normal' }).pumps[0], id }));
+
+  it('panah berjalan urut nomor dan kembali ke awal', () => {
+    const onSelect = vi.fn();
+    const { rerender } = render(<MachineSwitcher pumps={pumps} id="Pump-01" onSelect={onSelect} />);
+    fireEvent.click(screen.getByRole('button', { name: 'Mesin berikutnya, Pump-02' }));
+    expect(onSelect).toHaveBeenLastCalledWith('Pump-02');
+    rerender(<MachineSwitcher pumps={pumps} id="Pump-03" onSelect={onSelect} />);
+    expect(screen.getByText('3 dari 3 mesin')).toBeTruthy();
+    fireEvent.click(screen.getByRole('button', { name: 'Mesin berikutnya, Pump-01' }));
+    expect(onSelect).toHaveBeenLastCalledWith('Pump-01');
+  });
+});
+
+describe('Grafik bacaan terakhir', () => {
+  const data = {
+    pump: overview({ state: 'normal' }).pumps[0], nominal: {}, status: null, components: {},
+    sensors: [{ key: 'PS1', name: 'Tekanan utama', unit: 'bar' }, { key: 'TS1', name: 'Suhu oli', unit: '°C' }],
+    readings: [{ ts: 1000, PS1: 150, TS1: 40 }, { ts: 1060, PS1: null, TS1: 41 }, { ts: 1120, PS1: 140, TS1: 42 }],
+  } as unknown as Parameters<typeof LineChart>[0]['data'];
+
+  it('menunjukkan angka di titik yang disorot, dan data kosong tidak disambung', () => {
+    const { container } = render(<LineChart data={data} />);
+    const plot = screen.getByRole('slider', { name: 'Grafik Tekanan utama dan Suhu oli' });
+    expect(container.querySelector('.line-tip')).toBeNull();
+    fireEvent.keyDown(plot, { key: 'Home' });
+    expect([...container.querySelectorAll('.line-tip b')].map((b) => b.textContent)).toEqual(['150 bar', '40 °C']);
+    fireEvent.keyDown(plot, { key: 'ArrowRight' });
+    expect([...container.querySelectorAll('.line-tip b')].map((b) => b.textContent)).toEqual(['Tidak ada data', '41 °C']);
+    expect(container.querySelector('path')!.getAttribute('d')!.match(/M/g)).toHaveLength(2);
+    fireEvent.blur(plot);
+    expect(container.querySelector('.line-tip')).toBeNull();
   });
 });
