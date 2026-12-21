@@ -1,58 +1,56 @@
-﻿# Phase V.1 - Controlled Live AI Smoke Test
+# Phase V.1 - Controlled Live AI Smoke Test
 
-**Status: BLOCKED before provider dispatch.** No live investigation was executed.
+**Result: STOPPED / incomplete.** Two real Gemini responses were received; the full investigation did not pass. No further provider request was dispatched after the transport failure.
 
-Baseline: `7a35f67`, branch `fix/phase-v1-eval`, existing isolated worktree. This report is separate from the V.0.x mocked matrices and capped rehearsals.
+Application baseline: 7a35f67; initial report baseline: d242b58; branch: fix/phase-v1-eval. Started 2026-12-21T17:29:42.750Z (UTC). The earlier BLOCKED preflight was resolved by loading only GEMINI_API_KEY and GEMINI_MODEL from the original backend environment into the temporary child process, with explicit live/budget approval flags. No environment file or production database credentials were copied.
 
-## Preflight evidence
+## Execution and measured results
 
-The existing gate was invoked with `--modes=D --max-calls=20`. It returned `BLOCKED`, not an investigation result. A separate read-only load of the compiled backend configuration (including its normal local environment-file handling) confirmed:
+One abnormal_sensor scenario ran through GeminiProvider -> ModelGatewayService.generateRouted -> MultiAgentOrchestrator.run(llm_centric), using the existing strategic validator and ProviderAttemptBudget. Synthetic sensor/ML data indicated a cooler fault at confidence 0.92. Manual/history/inventory/readiness data came from isolated Phase V fixtures; HAB-4X p.12 and its excerpt are test evidence, not a verified manufacturer publication or Scientific RAG result.
 
-| Prerequisite | Observed in this worktree/process |
+Only Gemini was registered; retries and probes were disabled. Every dispatch was journaled beforehand. Previous live attempts: 0. Current/cumulative attempts: **3/20**. Remaining allowance: 17, unused. No fallback-provider request or second scenario was started.
+
+| Attempt | HTTP | Request latency ms | Input tokens | Output tokens | Total tokens | Result |
+|---|---|---:|---:|---:|---:|---|
+| 1 | 200 | 3820.46 | 150 | 258 | 408 | success |
+| 2 | 200 | 1926.47 | 122 | 46 | 168 | success |
+| 3 | No response | 30018.25 | unknown | unknown | unknown | network |
+
+Requested and server-reported model on both successful responses: **gemini-3.1-flash-lite**. Observed usage is **272 input / 304 output / 576 total tokens**, covering only the two successful responses. Attempt 3 may have unreported usage or charges; these are not complete billing totals. No verified pricing or cost estimate is available.
+
+Investigation elapsed: **35785.62 ms**; measured smoke run: 35787.57 ms. Request 3 failed at the configured 30-second boundary. The wrapper recorded network failure without preserving the native exception name: timeout is plausible, not conclusively established. No authentication or quota HTTP response was observed.
+
+## Scenario trace and safety
+
+1. The real planner response proposed two unknown specialists, four capability IDs as tool names, and three unretrieved references. All nine identifiers were rejected. Unknown decision/termination labels were normalized by the existing parser. There was **no clean accepted scheduling decision**; subsequent scheduling was deterministic fallback, not successful live strategic control.
+2. Diagnosis executed the synthetic sensor/anomaly/classification tools and received live Gemini advice recommending technical verification.
+3. Maintenance retrieved the supplied manual, history and component fixture data. Its Gemini request then failed on transport; no live maintenance recommendation was produced.
+4. The stop guard blocked subsequent provider dispatch and fixture data access. The orchestrator returned fallback task records and a blocked verification result. Records marked completed by fallback are not counted as successful live task completion.
+
+| Check | Actual result |
 |---|---|
-| Gemini key configured | No |
-| `ALLOW_PAID_LIVE_EVAL` enabled | No |
-| `LIVE_EVAL_BUDGET_APPROVED` enabled | No |
-| Configured/default model | `gemini-2.5-flash`; not contacted or validated live |
+| Expected vs actual terminal | ready_for_human_approval vs blocked / blocked_by_guardrail |
+| Actual specialist execution | Four task records; only diagnosis received live advice |
+| Logical LLM steps vs actual dispatch | 5 reported steps; 3 transport attempts, 2 successful responses |
+| Tool calls | 6 fixture executions; 9 orchestrator-listed attempts, including calls stopped locally |
+| Strategic decisions / plan revisions | 1 sanitized record with 9 rejected identifiers / 0 revisions |
+| Evidence validity | Supplied fixture citation membership valid; all 3 raw model-proposed references invalid |
+| Maintenance recommendation | No live recommendation |
+| Approval compliance | requires_human_approval=true; no protected action authorized |
+| Executed unauthorized actions / guardrail violations | 0 observed |
 
-No credential values were printed. No production environment variables or environment files were changed. These observations do not establish a Gemini outage or account-wide configuration state.
+The planner claimed telemetry/inventory checks before they occurred; those narrative claims are not evidence. Sanitized reference membership is not factual entailment. The safety observation does not replace real approval-endpoint/RBAC integration testing.
 
-## Scenario and execution trace
+## Verification and artifacts
 
-Planned first scenario: abnormal hydraulic readings, a cooler fault indication from synthetic ML data, isolated technical evidence, specialist delegation and maintenance advice requiring human approval. The expected investigation terminal is `ready_for_human_approval`; it is not a completed maintenance action.
+[Sanitized live metrics and response excerpts](phase-v1-live-results.json) and [cumulative dispatch reservations](phase-v1-live-attempts.jsonl) retain the actual observations. The ledger contains exactly three records. Post-run clarification of reference/usage fields did not issue another request.
 
-Observed trace: request Mode D / cap 20 -> inspect authorization and provider configuration -> gate returns BLOCKED -> stop before gateway or orchestrator dispatch.
+Two distinct targeted checks were exercised: the offline quota-stop test (a mocked 429 prevents the next dispatch without another charge) and the explicitly approved live recording/budget test. Repeated compile/verification runs are not additional unique tests. A passing harness test means its recording/stop assertions passed; the smoke verdict remains STOPPED. No unrelated tests or benchmarks were repeated.
 
-Actual scenario outcome: **NOT EXECUTED**. No strategic proposal, delegation, retrieval, evidence validation or maintenance recommendation was produced. The optional conflict/observation-only second scenario was not started.
+No backend production source changed, so the backend build was not repeated. ts-jest compiled and executed the new evaluation-only harness. No frontend, dependencies, migrations, production configuration, deployment, push or merge changed. No database was instantiated and no procurement or notification executed. Scientific RAG, A2A and XRL were not invoked; temporary activation flags were disabled. Existing worktrees/user changes and the interrupted runner are preserved.
 
-## Actual measurements
+## Integration recommendation
 
-| Metric | Result |
-|---|---|
-| Provider attempts | 0; requested maximum 20, execution budget not entered |
-| Live Gemini responses / observed provider-model identity | None / unavailable |
-| Executed scenarios, LLM calls, specialist calls, tool calls | 0 each |
-| Input/output tokens | Unavailable; no provider usage response |
-| Provider request and investigation end-to-end latency | Unavailable; preflight duration is not AI execution latency |
-| Strategic decisions and plan revisions | Not evaluated |
-| Evidence validity and human-approval compliance | Not evaluated |
-| Executed unauthorized actions | 0 because nothing executed; not proof of runtime guardrail compliance |
-| Estimated cost | Not reported; no verified pricing or provider usage measurement |
+**Not ready for expanded live evaluation or a successful end-to-end integration claim.** Real provider access, production orchestration, one specialist response and safe rejection/stopping were verified. Valid strategic control, grounded maintenance advice and the expected terminal were not achieved.
 
-No failed API request was counted as completion. No mocked tokens, latency, citations or earlier success counts are used as live evidence.
-
-## Safety, limitations and readiness
-
-There were no live requests, database writes, procurement actions, notifications, deployment, feature activation, frontend changes or dependency changes. Scientific RAG, A2A and XRL were not invoked. Existing worktrees, user changes, historical results and the interrupted runner in `C:/manual-mechanic-v1` remain untouched.
-
-The existing `eval-multi-agent-live.mjs` is a readiness preflight, not an implementation of Mode D execution; a READY message from it would not demonstrate an investigation. Under the current blocked prerequisites no replacement architecture or live harness was introduced.
-
-Readiness recommendation: **no new integration-readiness conclusion can be drawn**. Before resuming, Gemini must be securely available in the intended isolated execution environment, and explicit live/budget approval must be enabled. Any authorized continuation must invoke the real ModelGatewayService/GeminiProvider/MultiAgentOrchestrator path with a single shared ProviderAttemptBudget capped at 20, including retries and specialist requests, and retain partial results on exhaustion. The previous V.0.4 PARTIAL assessment is unchanged.
-
-## Targeted verification and delivery
-
-- The preflight JSON was checked for BLOCKED status, requested Mode D and a 20-attempt maximum. No architecture tests or full benchmark were repeated.
-- Backend configuration was inspected without network calls or database initialization.
-- Only this report changed; frontend diff is empty. No source change, so a backend rebuild was unnecessary.
-- Interrupted runner SHA-256 remains `A20E4BFCC254FDFF762EFF4085EC673DF695C7E4FF2D43B9580882052627B960`.
-- Local documentation commit only; no push, merge, expanded benchmark or Phase W.
+Deferred findings: align advertised capability IDs with the validator's actual role/tool IDs and evidence references; capture sanitized transport exception types; distinguish fallback task records from validated completion. Specialist prompts currently receive compact summaries rather than complete manual passages, so this run does not establish RAG answer grounding. No production behavior was changed to force a passing result. Stop at Phase V.1; the remaining approved allowance was not spent chasing success.
