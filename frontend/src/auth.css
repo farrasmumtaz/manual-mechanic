@@ -1,12 +1,11 @@
-/* Modern SaaS Sign-In UI — split-screen layout with minimal form (left)
-   and elevated analytics showcase panel (right) in ManualMechanic corporate blue. */
+/* Split-screen Login Page inspired by Logistics Supply Chain x Login Page (ZAN)
+   with an animated closed-loop hydraulic pipe & machine network on the showcase panel. */
 .auth {
-  --auth-navy: #0b2545;
+  --auth-navy: #0a1a62;
   --auth-blue: #1d4ed8;
   --auth-blue-hover: #1e40af;
   --auth-sky: #38bdf8;
   --auth-bg: #0f141c;
-  --auth-panel: #131923;
   --auth-line: rgba(255, 255, 255, 0.11);
   --auth-line-hover: rgba(255, 255, 255, 0.24);
   --auth-label: #e2e8f0;
@@ -36,7 +35,7 @@
   color-scheme: dark;
   min-height: 100dvh;
   display: grid;
-  grid-template-columns: minmax(0, 0.94fr) minmax(0, 1.06fr);
+  grid-template-columns: minmax(0, 0.86fr) minmax(0, 1.14fr);
   background: var(--auth-bg);
   color: var(--text);
 }
@@ -49,7 +48,7 @@
   background: var(--auth-bg);
 }
 .auth-inner {
-  width: min(100%, 400px);
+  width: min(100%, 392px);
   display: grid;
   gap: 22px;
   animation: auth-in 420ms var(--ease) both;
@@ -201,19 +200,19 @@
 .auth-foot span { display: inline-block; color: #f8fafc; font-weight: 600; }
 .auth-language { margin-top: 6px; display: flex; justify-content: center; }
 
-/* Right showcase panel with analytics preview */
+/* Right showcase panel — Animated Hydraulic Pipe & Machine Network */
 .auth-brand {
   position: relative;
   overflow: hidden;
   display: grid;
   place-items: center;
   margin: 14px 14px 14px 0;
-  padding: 48px 44px;
+  padding: 36px 40px;
   border-radius: 24px;
   background:
-    radial-gradient(620px 460px at 85% 12%, rgba(56, 189, 248, 0.24), transparent 60%),
-    radial-gradient(560px 520px at 12% 92%, rgba(29, 78, 216, 0.44), transparent 60%),
-    linear-gradient(155deg, #0b2545 0%, #091c34 55%, #071426 100%);
+    radial-gradient(640px 480px at 84% 12%, rgba(56, 189, 248, 0.2), transparent 60%),
+    radial-gradient(580px 520px at 14% 92%, rgba(10, 26, 98, 0.65), transparent 60%),
+    linear-gradient(155deg, #0b2248 0%, #081834 55%, #061226 100%);
   border: 1px solid rgba(255, 255, 255, 0.09);
   color: #fff;
 }
@@ -221,108 +220,114 @@
   position: absolute;
   inset: 0;
   background-image:
-    linear-gradient(to right, rgba(255, 255, 255, 0.035) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
-  background-size: 38px 38px;
-  mask-image: radial-gradient(ellipse at center, black 35%, transparent 82%);
+    linear-gradient(to right, rgba(255, 255, 255, 0.032) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.032) 1px, transparent 1px);
+  background-size: 36px 36px;
+  mask-image: radial-gradient(ellipse at center, black 40%, transparent 86%);
   pointer-events: none;
 }
-.auth-glow { position: absolute; border-radius: 50%; pointer-events: none; filter: blur(48px); }
-.auth-glow-a { top: -40px; right: -40px; width: 220px; height: 220px; background: rgba(56, 189, 248, 0.2); }
-.auth-glow-b { bottom: -60px; left: -30px; width: 260px; height: 260px; background: rgba(37, 99, 235, 0.28); }
+.auth-glow { position: absolute; border-radius: 50%; pointer-events: none; filter: blur(52px); }
+.auth-glow-a { top: -50px; right: -40px; width: 240px; height: 240px; background: rgba(56, 189, 248, 0.18); }
+.auth-glow-b { bottom: -60px; left: -20px; width: 280px; height: 280px; background: rgba(29, 78, 216, 0.28); }
 
 .auth-showcase {
   position: relative;
   z-index: 1;
-  width: min(100%, 460px);
+  width: min(100%, 620px);
   display: grid;
-  gap: 20px;
+  gap: 18px;
 }
 .auth-brand-mark {
   display: flex;
   align-items: center;
   gap: 12px;
-  font-size: 1.55rem;
+  font-size: 1.45rem;
   font-weight: 700;
   letter-spacing: -0.025em;
 }
 .auth-brand-line {
-  margin: -6px 0 6px;
-  max-width: 38ch;
-  font-size: 1rem;
-  line-height: 1.55;
-  color: rgba(226, 232, 240, 0.84);
+  margin: 0;
+  max-width: 48ch;
+  font-size: 0.96rem;
+  line-height: 1.5;
+  color: rgba(222, 225, 232, 0.82);
 }
 
-/* Decorative dashboard analytics preview card */
-.auth-preview-stack { position: relative; padding-bottom: 24px; }
-.auth-preview-card {
-  padding: 20px;
-  border-radius: 18px;
-  background: linear-gradient(180deg, rgba(15, 29, 52, 0.86) 0%, rgba(10, 22, 42, 0.92) 100%);
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  box-shadow: 0 24px 60px rgba(2, 8, 23, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.08);
-  backdrop-filter: blur(14px);
-  display: grid;
-  gap: 16px;
+.auth-hydraulic-stage {
+  padding: 18px 20px;
+  border-radius: 20px;
+  background: linear-gradient(180deg, rgba(12, 27, 52, 0.72) 0%, rgba(7, 17, 34, 0.86) 100%);
+  border: 1px solid rgba(56, 189, 248, 0.18);
+  box-shadow: 0 28px 64px rgba(2, 8, 23, 0.56), inset 0 1px 0 rgba(255, 255, 255, 0.07);
+  backdrop-filter: blur(12px);
 }
-.auth-preview-head { display: flex; align-items: center; gap: 10px; }
-.auth-preview-dot { width: 9px; height: 9px; border-radius: 50%; background: #38bdf8; box-shadow: 0 0 10px rgba(56, 189, 248, 0.65); }
-.auth-preview-bar { display: block; height: 8px; border-radius: 999px; background: rgba(255, 255, 255, 0.22); }
-.auth-preview-bar.muted { height: 6px; background: rgba(255, 255, 255, 0.11); }
-.auth-preview-bar.w-12 { width: 40px; }
-.auth-preview-bar.w-14 { width: 52px; }
-.auth-preview-bar.w-16 { width: 60px; }
-.auth-preview-bar.w-20 { width: 76px; }
-.auth-preview-bar.w-32 { width: 118px; }
-.auth-preview-bar.w-40 { width: 152px; }
-.auth-preview-pill { margin-left: auto; width: 54px; height: 18px; border-radius: 999px; background: rgba(56, 189, 248, 0.16); border: 1px solid rgba(56, 189, 248, 0.28); }
-
-.auth-preview-kpis { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
-.auth-preview-kpi {
-  padding: 12px;
-  border-radius: 12px;
-  background: rgba(255, 255, 255, 0.035);
-  border: 1px solid rgba(255, 255, 255, 0.07);
-  display: grid;
-  gap: 8px;
+.auth-hydraulic-svg {
+  width: 100%;
+  height: auto;
+  display: block;
 }
-.auth-preview-val { width: 68%; height: 14px; border-radius: 6px; background: rgba(255, 255, 255, 0.78); }
-.auth-preview-val.short { width: 52%; }
-.auth-preview-trend { width: 38%; height: 6px; border-radius: 999px; background: rgba(56, 189, 248, 0.55); }
-.auth-preview-trend.ok { background: rgba(74, 222, 128, 0.58); }
-.auth-preview-trend.warn { background: rgba(251, 191, 36, 0.62); }
 
-.auth-preview-chart { width: 100%; height: auto; display: block; }
-
-.auth-preview-rows { display: grid; gap: 9px; padding-top: 2px; border-top: 1px solid rgba(255, 255, 255, 0.07); }
-.auth-preview-row { display: flex; align-items: center; gap: 10px; padding-top: 8px; }
-.auth-preview-sq { width: 24px; height: 24px; border-radius: 7px; background: rgba(56, 189, 248, 0.22); border: 1px solid rgba(56, 189, 248, 0.3); }
-.auth-preview-sq.cobalt { background: rgba(37, 99, 235, 0.28); border-color: rgba(96, 165, 250, 0.35); }
-.auth-preview-chip { margin-left: auto; width: 44px; height: 16px; border-radius: 999px; background: rgba(255, 255, 255, 0.12); }
-.auth-preview-chip.ok { background: rgba(74, 222, 128, 0.22); }
-
-.auth-preview-float {
-  position: absolute;
-  right: -18px;
-  bottom: 0;
-  width: 176px;
-  padding: 14px;
-  border-radius: 14px;
-  background: rgba(11, 37, 69, 0.94);
-  border: 1px solid rgba(56, 189, 248, 0.26);
-  box-shadow: 0 18px 40px rgba(2, 8, 23, 0.52);
-  display: grid;
-  gap: 10px;
+/* Hydraulic flow & mechanical animations */
+.fluid-flow { stroke-dasharray: 18 14; }
+.fluid-flow.fast { animation: mm-flow 0.95s linear infinite; }
+.fluid-flow.med { animation: mm-flow 1.35s linear infinite; }
+.fluid-flow.slow { animation: mm-flow 1.75s linear infinite; }
+@keyframes mm-flow {
+  from { stroke-dashoffset: 32; }
+  to { stroke-dashoffset: 0; }
 }
-.auth-float-bars { height: 42px; display: flex; align-items: flex-end; gap: 6px; }
-.auth-float-bars span {
-  flex: 1;
-  border-radius: 4px 4px 2px 2px;
-  background: linear-gradient(180deg, #38bdf8 0%, #1d4ed8 100%);
-  opacity: 0.9;
+
+.pump-spin { animation: mm-spin 2.6s linear infinite; }
+.pump-spin.slow { animation: mm-spin 4.2s linear infinite reverse; }
+@keyframes mm-spin {
+  to { transform: rotate(360deg); }
 }
-.auth-float-meta { display: grid; gap: 6px; }
+
+.valve-spool { animation: mm-spool 3.4s ease-in-out infinite; }
+@keyframes mm-spool {
+  0%, 100% { transform: translateX(0); }
+  50% { transform: translateX(40px); }
+}
+
+.gauge-needle { animation: mm-needle 2.8s ease-in-out infinite; }
+.gauge-needle.alt { animation: mm-needle-alt 3.3s ease-in-out infinite; }
+@keyframes mm-needle {
+  0%, 100% { transform: rotate(-18deg); }
+  50% { transform: rotate(28deg); }
+}
+@keyframes mm-needle-alt {
+  0%, 100% { transform: rotate(22deg); }
+  50% { transform: rotate(-16deg); }
+}
+
+.tank-wave-x { animation: mm-wave-x 3.2s linear infinite; }
+.tank-wave-x.back { animation: mm-wave-x 4.6s linear infinite reverse; }
+@keyframes mm-wave-x {
+  from { transform: translateX(0); }
+  to { transform: translateX(-40px); }
+}
+.tank-wave-y { animation: mm-wave-y 4.5s ease-in-out infinite; }
+@keyframes mm-wave-y {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-7px); }
+}
+
+.piston-move { animation: mm-piston 3.2s ease-in-out infinite; }
+@keyframes mm-piston {
+  0%, 100% { transform: translateY(0); }
+  45%, 55% { transform: translateY(18px); }
+}
+.press-fluid { animation: mm-press-liq 3.2s ease-in-out infinite; transform-origin: center top; }
+@keyframes mm-press-liq {
+  0%, 100% { transform: scaleY(1); opacity: 0.35; }
+  45%, 55% { transform: scaleY(1.75); opacity: 0.62; }
+}
+
+.led-pulse { animation: mm-led 1.8s ease-in-out infinite; }
+@keyframes mm-led {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.4; }
+}
 
 /* Demo step */
 .auth-head h1:focus { outline: none; }
@@ -412,5 +417,16 @@
   .auth .input, .auth-btn { height: 44px; min-height: 44px; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .auth-inner { animation: none; }
+  .auth-inner,
+  .fluid-flow,
+  .pump-spin,
+  .valve-spool,
+  .gauge-needle,
+  .tank-wave-x,
+  .tank-wave-y,
+  .piston-move,
+  .press-fluid,
+  .led-pulse {
+    animation: none;
+  }
 }
