@@ -9,9 +9,15 @@ import {
 } from '../adaptive-planner';
 import { CaseStore } from '../case.store';
 import { analyzeEvidence, type EvidenceSummary } from '../evidence.analyzer';
-import { retrieveSimilarCases, type CbrResult } from '../cbr/cbr.engine';
+import { retrieveSimilarCases, type CbrCaseRecord, type CbrResult } from '../cbr/cbr.engine';
 import { InternalMessageDispatcher, type CommunicationSummary } from './message-bus';
 import { runSpecialistLlmStep } from './specialist-runner';
+import {
+  discoverAuthorizedCapabilities,
+  parseAndValidateStrategicProposal,
+  type StrategicDecision,
+  type StrategicTerminationStatus,
+} from './strategic-decision';
 import { ScopedToolExecutor } from './tool-policy';
 import type {
   AgentId,
@@ -205,27 +211,48 @@ export class MultiAgentOrchestrator {
       };
     };
 
-    // Optional strategic hint via provider-agnostic Model Gateway (never authoritative for permissions/actions).
+    // Optional strategic hint / LLM-centric proposal via Model Gateway + Router (never authoritative for permissions/actions).
+    const effectiveMode: 'multi_agent' | 'llm_centric' =
+      input.execution_mode === 'llm_centric' || process.env.LLM_CENTRIC_ENABLED === 'true'
+        ? 'llm_centric'
+        : 'multi_agent';
+    const strategicDecisions: StrategicDecision[] = [];
     let orchProvider: string | null = null;
     let orchModel: string | null = null;
+    let orchRoutingCodes: string[] = [];
     let orchTokens: TokenUsageSummary | null = null;
-    if (input.use_llm_planner && this.gateway?.enabled) {
+    if ((input.use_llm_planner || effectiveMode === 'llm_centric') && this.gateway?.enabled) {
       totalLlmCalls += 1;
       llmCallsByAgent.orchestrator += 1;
       try {
-        const resp = await this.gateway.generate({
+        const capList = discoverAuthorizedCapabilities({ investigationMode: mode })
+          .map((c) => c.id)
+          .join(', ');
+        const orchReq = {
           systemInstruction:
-            'You are the ManualMechanic Orchestrator planning assistant. Suggest a brief strategic focus only. Never approve actions, bypass verification, or invoke write tools.',
+            effectiveMode === 'llm_centric'
+              ? `You are the ManualMechanic Strategic Orchestrator. Return ONLY a JSON object with fields: decision_type, investigation_goal, selected_specialists, selected_tools, used_evidence_refs, decision_summary, termination_status. Authorized capabilities: ${capList}. Never request write tools, override verification, or expose private reasoning.`
+              : 'You are the ManualMechanic Orchestrator planning assistant. Suggest a brief strategic focus only. Never approve actions, bypass verification, or invoke write tools.',
           messages: [
             {
-              role: 'user',
+              role: 'user' as const,
               text: `Case ${input.case_id} (${mode}): ${input.goal.slice(0, 300)}`,
             },
           ],
           temperature: 0,
-        });
+        };
+        const routedOrDirect =
+          typeof (this.gateway as any).generateRouted === 'function'
+            ? await this.gateway.generateRouted(orchReq, {
+                task_type: 'orchestrator_plan',
+                agent_role: 'orchestrator',
+                complexity: mode === 'observation_based' ? 'balanced' : 'balanced',
+              })
+            : { response: await this.gateway.generate(orchReq), routing: null };
+        const resp = routedOrDirect.response;
         orchProvider = resp.provider;
         orchModel = resp.model;
+        orchRoutingCodes = routedOrDirect.routing?.reason_codes ?? [];
         if (resp.usage) {
           orchTokens = {
             prompt_tokens: resp.usage.inputTokens ?? undefined,
@@ -233,6 +260,25 @@ export class MultiAgentOrchestrator {
             total_tokens: resp.usage.totalTokens ?? undefined,
           };
           totalTokens += resp.usage.totalTokens ?? 0;
+        }
+        if (effectiveMode === 'llm_centric') {
+          const validated = parseAndValidateStrategicProposal(resp.text ?? '', {
+            decisionId: `${investigationId}-D01`,
+            investigationId,
+            caseId: input.case_id,
+            goal: input.goal,
+            retrievedEvidenceRefs: ['EV-CASE'],
+            selectedModel: orchModel,
+            routingReasonCodes: orchRoutingCodes,
+          });
+          if (validated.ok) {
+            strategicDecisions.push(validated.decision);
+          } else {
+            plan = revisePlanOnObservation(plan, {
+              error: `Strategic proposal rejected: ${validated.code}`,
+              at: Date.now(),
+            });
+          }
         }
       } catch {
         // Deterministic fallback keeps orchestration safe when LLM provider is unavailable.
@@ -320,9 +366,29 @@ export class MultiAgentOrchestrator {
     const manualHits = maintRes.structured_result.manual_hits ?? [];
     const historyCases = maintRes.structured_result.history_cases ?? [];
 
-    // Phase R closure: advisory CBR retrieval when authorized candidates are supplied (0 extra LLM calls).
-    const cbrEvidence: CbrResult | null =
+    // Phase R/U.1 closure: advisory CBR from explicit candidates OR persisted verified history returned by search_history.
+    const derivedCbrCandidates: CbrCaseRecord[] =
       Array.isArray(input.cbr_candidates) && input.cbr_candidates.length > 0
+        ? input.cbr_candidates
+        : historyCases
+            .filter((h: any) => Boolean(h?.verified) && !h?.demo_session_id === !input.is_demo)
+            .map((h: any) => ({
+              case_id: String(h.id ?? h.case_id ?? ''),
+              pump_id: String(h.pump_id ?? input.pump_id),
+              component_id: h.component_id ?? null,
+              symptoms: h.symptoms ?? null,
+              failure_mode: h.fault ?? null,
+              root_cause: h.root_cause ?? null,
+              maintenance_action: h.action ?? null,
+              verified: true,
+              outcome_status: h.outcome_status === 'unsuccessful' ? 'unsuccessful' : 'successful',
+              is_demo: Boolean(h.demo_session_id),
+              demo_session_id: h.demo_session_id ?? null,
+              provenance: 'persisted_verified_history',
+            }));
+
+    const cbrEvidence: CbrResult | null =
+      derivedCbrCandidates.length > 0
         ? retrieveSimilarCases(
             {
               case_id: input.case_id,
@@ -333,7 +399,7 @@ export class MultiAgentOrchestrator {
               failure_mode: faultLabel !== 'unknown' ? faultLabel : null,
               is_demo: Boolean(input.is_demo),
             },
-            input.cbr_candidates,
+            derivedCbrCandidates,
           )
         : null;
 
@@ -464,6 +530,8 @@ export class MultiAgentOrchestrator {
       runStart,
       requiresApproval,
       cbrEvidence,
+      effectiveMode,
+      strategicDecisions,
     );
   }
 
@@ -882,7 +950,21 @@ export class MultiAgentOrchestrator {
     runStart: number,
     requiresApproval: boolean,
     cbrEvidence: CbrResult | null = null,
+    executionMode: 'multi_agent' | 'llm_centric' = 'multi_agent',
+    strategicDecisions: StrategicDecision[] = [],
   ): Promise<MultiAgentRunResult> {
+    const terminationStatus: StrategicTerminationStatus =
+      status === 'normal'
+        ? 'completed'
+        : status === 'needs_clarification'
+          ? 'needs_clarification'
+          : status === 'ready_for_human_approval'
+            ? 'awaiting_approval'
+            : status === 'escalated'
+              ? 'escalated'
+              : status === 'blocked' || status === 'sensor_invalid'
+                ? 'blocked_by_guardrail'
+                : 'insufficient_evidence';
     if (this.cases && typeof this.cases.get === 'function') {
       await this.withCaseLock(input.case_id, async () => {
         try {
@@ -899,6 +981,9 @@ export class MultiAgentOrchestrator {
             const nextState = {
               ...(existing.state ?? {}),
               investigation_id: investigationId,
+              execution_mode: executionMode,
+              termination_status: terminationStatus,
+              strategic_decisions: strategicDecisions.slice(-10),
               communication_summary: communicationSummary,
               adaptive_plan: plan,
               multi_agent_trace: bounded.entries,
@@ -927,6 +1012,9 @@ export class MultiAgentOrchestrator {
       citations,
       procurement_readiness: readiness,
       ...(cbrEvidence ? { cbr_evidence: cbrEvidence } : {}),
+      execution_mode: executionMode,
+      ...(strategicDecisions.length ? { strategic_decisions: strategicDecisions } : {}),
+      termination_status: terminationStatus,
       tasks,
       collaboration_trace: trace,
       guardrail_violations: violations,

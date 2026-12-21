@@ -349,8 +349,11 @@ export class ApiController {
       investigation_id: c.state?.investigation_id ?? null,
       pump_id: c.pump_id,
       investigation_mode: c.state?.investigation_mode ?? 'sensor_based',
+      execution_mode: c.state?.execution_mode ?? null,
       adaptive_plan: adaptivePlan,
       communication_summary: c.state?.communication_summary ?? null,
+      strategic_decisions: Array.isArray(c.state?.strategic_decisions) ? c.state.strategic_decisions : [],
+      termination_status: c.state?.termination_status ?? null,
       collaboration_trace: trace,
       availability: trace.length > 0 ? 'available' : 'unavailable',
       authority_notice:

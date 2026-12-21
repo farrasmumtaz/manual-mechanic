@@ -3,6 +3,7 @@ import type { EvidenceSummary, InvestigationMode } from '../evidence.analyzer';
 import type { MlExplanationBundle } from '../../ml/xai.contract';
 import type { CommunicationSummary } from './message-bus';
 import type { CbrCaseRecord, CbrResult } from '../cbr/cbr.engine';
+import type { StrategicDecision, StrategicTerminationStatus } from './strategic-decision';
 
 export type AgentId =
   | 'orchestrator'
@@ -118,6 +119,9 @@ export interface MultiAgentInput {
   /** Optional explicit candidate part name if already known from case context. */
   candidate_part_name?: string | null;
   required_qty?: number;
+  /** Explicit execution mode (llm_centric is disabled by default unless opted in). */
+  execution_mode?: 'multi_agent' | 'llm_centric';
+  max_planning_rounds?: number;
   /** Optional pre-authorized CBR candidate records for advisory historical retrieval (0 extra LLM calls). */
   cbr_candidates?: CbrCaseRecord[];
   /** Optional test/simulation hook to verify unauthorized tool blocking. */
@@ -145,6 +149,9 @@ export interface MultiAgentRunResult {
   citations: string[];
   procurement_readiness: Record<string, any> | null;
   cbr_evidence?: CbrResult | null;
+  execution_mode?: 'multi_agent' | 'llm_centric';
+  strategic_decisions?: StrategicDecision[];
+  termination_status?: StrategicTerminationStatus;
   tasks: AgentTaskResult[];
   collaboration_trace: CollaborationTraceEntry[];
   guardrail_violations: string[];

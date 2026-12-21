@@ -61,8 +61,18 @@ export class AgentService {
     return optIn === true || process.env.MULTI_AGENT_ENABLED === 'true';
   }
 
-  /** Explicit execution-mode precedence: multi_agent (opt-in) > llm > policy. */
-  resolveExecutionMode(useLlm: boolean, optInMultiAgent?: boolean): 'multi_agent' | 'llm' | 'policy' {
+  /** Opt-in flag for Mode D (LLM-centric adaptive multi-agent): defaults to false. */
+  isLlmCentricEnabled(optIn?: boolean): boolean {
+    return optIn === true || process.env.LLM_CENTRIC_ENABLED === 'true';
+  }
+
+  /** Explicit execution-mode precedence: llm_centric (opt-in) > multi_agent (opt-in) > llm > policy. */
+  resolveExecutionMode(
+    useLlm: boolean,
+    optInMultiAgent?: boolean,
+    optInLlmCentric?: boolean,
+  ): 'llm_centric' | 'multi_agent' | 'llm' | 'policy' {
+    if (this.isLlmCentricEnabled(optInLlmCentric)) return 'llm_centric';
     if (this.isMultiAgentEnabled(optInMultiAgent)) return 'multi_agent';
     if (useLlm && this.llm?.enabled) return 'llm';
     return 'policy';
