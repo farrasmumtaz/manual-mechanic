@@ -48,7 +48,7 @@ export function HeroReadouts({ ov, id }: { ov: Overview; id: string | null }) {
     <div className={`hero-readouts${stale ? ' is-stale' : ''}`} aria-label={`Bacaan terakhir ${pump.id}`}>
       {shown.map((s) => (
         <div key={s.key} className="hero-readout">
-          <span>{s.name}</span>
+          <span>{s.name} <strong>{pump.id}</strong></span>
           <b>{fmtNum(lastValue(readings.data!, s.key))}<small>{s.unit}</small></b>
         </div>
       ))}
@@ -57,7 +57,7 @@ export function HeroReadouts({ ov, id }: { ov: Overview; id: string | null }) {
   );
 }
 
-/** Dot columns for two sensors, each scaled to its own range: orange for the first, blue for the second. */
+/** Dot columns for two sensors, each scaled to its own range: blue for the first, sky blue for the second. */
 function DotChart({ data }: { data: ReadingsResp }) {
   const [a, b] = data.sensors;
   const rows = data.readings.slice(-24);
