@@ -1,7 +1,7 @@
 import { useFrame, useLoader, useThree } from '@react-three/fiber';
 import { useEffect, useLayoutEffect, useMemo, useRef } from 'react';
 import {
-  Color,
+  Box3,
   EdgesGeometry,
   LineBasicMaterial,
   LineSegments,
@@ -38,6 +38,12 @@ export interface ProjectedCalloutResult {
   height: number;
 }
 
+/** Where the only visible item sits in the scene once it has fully moved out, so the camera can frame it. */
+export interface IsolatedBounds {
+  center: [number, number, number];
+  size: [number, number, number];
+}
+
 export default function DetailedHydraulicUnit({
   phase,
   phaseStartMs,
@@ -45,9 +51,8 @@ export default function DetailedHydraulicUnit({
   sensorsState,
   activeSensorGroup,
   selectedItem,
-  hoveredItem = null,
   onSelectItem,
-  onHoverItem,
+  onIsolate,
   onProjectCallouts,
   dark = false,
   reducedMotion,
@@ -59,9 +64,8 @@ export default function DetailedHydraulicUnit({
   sensorsState: Record<string, SensorTelemetryState>;
   activeSensorGroup: SensorGroup | 'all';
   selectedItem: SelectedSceneItem;
-  hoveredItem?: SelectedSceneItem;
   onSelectItem: (item: SelectedSceneItem) => void;
-  onHoverItem?: (item: SelectedSceneItem) => void;
+  onIsolate?: (bounds: IsolatedBounds | null) => void;
   onProjectCallouts?: (result: ProjectedCalloutResult) => void;
   dark?: boolean;
   reducedMotion: boolean;
@@ -71,7 +75,7 @@ export default function DetailedHydraulicUnit({
     loader.setMeshoptDecoder(MeshoptDecoder);
   });
 
-  const { camera, size, invalidate } = useThree();
+  const { camera, gl, size, invalidate } = useThree();
   const rootGroupRef = useRef<any>(null);
   const pointerStart = useRef<{ x: number; y: number } | null>(null);
   const lastProjectionSig = useRef<string>('');
@@ -81,7 +85,7 @@ export default function DetailedHydraulicUnit({
   const { scene, basePositions, outlines } = useMemo(() => {
     const clone = gltf.scene.clone(true);
     const bases = new Map<string, Vector3>();
-    const edgeList: { ownerName: string; isSensor: boolean; line: LineSegments; mat: LineBasicMaterial }[] = [];
+    const edgeList: { isSensor: boolean; line: LineSegments; mat: LineBasicMaterial }[] = [];
 
     clone.traverse((obj) => {
       if (obj.name) bases.set(obj.name, obj.position.clone());
@@ -91,15 +95,6 @@ export default function DetailedHydraulicUnit({
         obj.material = Array.isArray(obj.material)
           ? obj.material.map((m) => m.clone())
           : obj.material.clone();
-
-        const mats = Array.isArray(obj.material) ? obj.material : [obj.material];
-        for (const m of mats) {
-          if (m instanceof MeshStandardMaterial) {
-            m.userData.origOpacity = m.opacity;
-            m.userData.origTransparent = m.transparent;
-            m.userData.origColor = m.color.clone();
-          }
-        }
 
         // Determine logical owner name for outline styling
         let owner = obj.name;
@@ -120,90 +115,64 @@ export default function DetailedHydraulicUnit({
         const line = new LineSegments(edges, lineMat);
         line.raycast = () => undefined;
         obj.add(line);
-        edgeList.push({ ownerName: owner, isSensor, line, mat: lineMat });
+        edgeList.push({ isSensor, line, mat: lineMat });
       }
     });
     return { scene: clone, basePositions: bases, outlines: edgeList };
   }, [gltf.scene]);
 
-  const activeFocus = hoveredItem ?? selectedItem;
+  // A selected part or sensor is shown on its own once the unit is fully open.
+  const isolatedId = phase === 'exploded' ? selectedItem?.id ?? null : null;
 
-  // Apply ML status emissive highlights, outline colors, and focus dimming
+  useLayoutEffect(() => {
+    for (const item of [...PARTS_3D, ...SENSORS_3D]) {
+      const obj = scene.getObjectByName(item.id);
+      if (obj) obj.visible = !isolatedId || item.id === isolatedId;
+    }
+    gl.shadowMap.needsUpdate = true;
+    lastProjectionSig.current = '';
+    invalidate();
+
+    const item = isolatedId ? [...PARTS_3D, ...SENSORS_3D].find((p) => p.id === isolatedId) : undefined;
+    const obj = item && scene.getObjectByName(item.id);
+    const base = item && basePositions.get(item.id);
+    if (!item || !obj || !base) { onIsolate?.(null); return; }
+    // Measure at the final spot, not wherever the part is mid-flight.
+    const current = obj.position.clone();
+    obj.position.set(base.x + item.explodeOffset[0], base.y + item.explodeOffset[1], base.z + item.explodeOffset[2]);
+    obj.updateWorldMatrix(true, true);
+    const box = new Box3().setFromObject(obj);
+    obj.position.copy(current);
+    obj.updateWorldMatrix(false, true);
+    onIsolate?.({ center: box.getCenter(new Vector3()).toArray(), size: box.getSize(new Vector3()).toArray() });
+  }, [scene, basePositions, isolatedId, gl, invalidate, onIsolate]);
+
+  useEffect(() => () => onIsolate?.(null), [onIsolate]);
+
+  // Tint parts and sensors by their status
   useEffect(() => {
-    const hasFocus = activeFocus != null;
-    const focusedId = activeFocus?.id ?? null;
-
-    const applyPartOrSensorStyle = (
-      objName: string,
-      hex: string,
-      isFocused: boolean,
-      isNeutral: boolean,
-      isSensor: boolean,
-    ) => {
-      const obj = scene.getObjectByName(objName);
-      if (!obj) return;
-      const dimmed = hasFocus && !isFocused;
-
-      obj.traverse((child) => {
+    const tint = (objName: string, hex: string, intensity: number) => {
+      scene.getObjectByName(objName)?.traverse((child) => {
         if (!(child instanceof Mesh)) return;
-        const mats = Array.isArray(child.material) ? child.material : [child.material];
-        for (const m of mats) {
+        for (const m of Array.isArray(child.material) ? child.material : [child.material]) {
           if (!(m instanceof MeshStandardMaterial)) continue;
-          const origOpacity: number = m.userData.origOpacity ?? 1;
-          const origTransparent: boolean = m.userData.origTransparent ?? false;
-          const origColor: Color | undefined = m.userData.origColor;
-
-          if (origColor) {
-            m.color.copy(origColor);
-            if (dimmed) {
-              m.color.lerp(new Color(dark ? '#1e293b' : '#cbd5e1'), 0.35);
-            }
-          }
-
-          m.transparent = dimmed || origTransparent;
-          m.opacity = dimmed ? Math.min(origOpacity, 0.42) : origOpacity;
-
-          if (!isNeutral) {
-            m.emissive.set(hex);
-            m.emissiveIntensity = isFocused ? 0.62 : dimmed ? 0.05 : isSensor ? 0.24 : 0.16;
-          } else {
-            m.emissive.set(isFocused ? '#2563eb' : '#000000');
-            m.emissiveIntensity = isFocused ? 0.38 : 0;
-          }
-          m.needsUpdate = true;
+          m.emissive.set(hex);
+          m.emissiveIntensity = intensity;
         }
       });
     };
-
     for (const part of PARTS_3D) {
       const st = partsState[part.id];
-      const hex = STATUS_COLORS[st?.status ?? 'neutral'];
-      applyPartOrSensorStyle(part.id, hex, focusedId === part.id, st?.status === 'neutral', false);
+      if (st?.status === 'neutral') tint(part.id, '#000000', 0);
+      else tint(part.id, STATUS_COLORS[st?.status ?? 'neutral'], 0.16);
     }
-    for (const sensor of SENSORS_3D) {
-      const st = sensorsState[sensor.id];
-      const hex = STATUS_COLORS[st?.status ?? 'unavailable'];
-      applyPartOrSensorStyle(sensor.id, hex, focusedId === sensor.id, false, true);
-    }
-
+    for (const sensor of SENSORS_3D) tint(sensor.id, STATUS_COLORS[sensorsState[sensor.id]?.status ?? 'unavailable'], 0.24);
     for (const entry of outlines) {
-      const isFocused = focusedId === entry.ownerName;
-      const dimmed = hasFocus && !isFocused;
-      if (isFocused) {
-        const stColor = entry.isSensor
-          ? STATUS_COLORS[sensorsState[entry.ownerName]?.status ?? 'normal']
-          : STATUS_COLORS[partsState[entry.ownerName]?.status ?? 'normal'];
-        entry.mat.color.set(stColor || '#2563eb');
-        entry.mat.opacity = 0.95;
-      } else {
-        entry.mat.color.set(dark ? (entry.isSensor ? '#e2e8f0' : '#94a3b8') : (entry.isSensor ? '#0f172a' : '#1e293b'));
-        entry.mat.opacity = dimmed ? 0.08 : entry.isSensor ? (dark ? 0.68 : 0.56) : (dark ? 0.30 : 0.22);
-      }
-      entry.mat.needsUpdate = true;
+      entry.mat.color.set(dark ? (entry.isSensor ? '#e2e8f0' : '#94a3b8') : (entry.isSensor ? '#0f172a' : '#1e293b'));
+      entry.mat.opacity = entry.isSensor ? (dark ? 0.68 : 0.56) : (dark ? 0.30 : 0.22);
     }
-
     invalidate();
-  }, [scene, outlines, partsState, sensorsState, activeFocus, dark, invalidate]);
+  }, [scene, outlines, partsState, sensorsState, dark, invalidate]);
 
   // Ref-driven animation loop: zero React setState inside useFrame except throttled callout projection
   useLayoutEffect(() => {
@@ -283,16 +252,14 @@ export default function DetailedHydraulicUnit({
       };
 
       for (const part of PARTS_3D) {
-        if (part.role === 'component') {
+        if (isolatedId ? part.id === isolatedId : part.role === 'component') {
           projectObj(part.id, 'part');
         }
       }
       for (const sensor of SENSORS_3D) {
-        const visible =
-          activeSensorGroup === 'all' ||
-          sensor.group === activeSensorGroup ||
-          (selectedItem?.kind === 'sensor' && selectedItem.id === sensor.id) ||
-          (hoveredItem?.kind === 'sensor' && hoveredItem.id === sensor.id);
+        const visible = isolatedId
+          ? sensor.id === isolatedId
+          : activeSensorGroup === 'all' || sensor.group === activeSensorGroup;
         if (visible) {
           projectObj(sensor.id, 'sensor');
         }
@@ -332,17 +299,14 @@ export default function DetailedHydraulicUnit({
       onPointerDown={(e) => {
         pointerStart.current = { x: e.clientX, y: e.clientY };
       }}
-      onPointerOver={(e) => {
-        e.stopPropagation();
-        const hit = resolveMeshTarget(e.object);
-        onHoverItem?.(hit);
-      }}
-      onPointerOut={() => {
-        onHoverItem?.(null);
-      }}
       onClick={(e) => {
         e.stopPropagation();
         if (pointerStart.current && Math.hypot(e.clientX - pointerStart.current.x, e.clientY - pointerStart.current.y) >= 6) {
+          return;
+        }
+        // Hidden parts still catch the ray, so a click that misses the one visible item counts as empty space.
+        if (isolatedId) {
+          if (!e.intersections.some((i) => resolveMeshTarget(i.object)?.id === isolatedId)) onSelectItem(null);
           return;
         }
         const hit = resolveMeshTarget(e.object);

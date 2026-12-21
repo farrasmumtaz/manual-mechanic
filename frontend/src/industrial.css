@@ -352,7 +352,8 @@ ol.route { list-style: none; margin: 0; padding-left: 0; padding-right: 0; }
 .cr-hero .sensor-group-bar { padding: 6px 0; background: transparent; border: 0; }
 .cr-hero .sensor-group-bar .btn.sm { border-radius: 999px; border-color: var(--card-line); background: var(--chrome); }
 .cr-hero .sensor-group-bar .btn.sm.primary { background: var(--primary); border-color: var(--primary); color: var(--primary-fg); }
-.cr-hero .facility-controls { left: auto; right: 8px; bottom: 24px; flex-direction: column; align-items: flex-end; gap: 10px; }
+.cr-hero .facility-controls { left: auto; right: 8px; bottom: 24px; display: grid; grid-template-columns: repeat(2, auto); justify-content: end; justify-items: end; gap: 10px; }
+.cr-hero .facility-controls .btn.sm:nth-child(n + 7) { grid-column: 1 / -1; }
 .cr-hero .facility-controls .btn.sm { min-width: 46px; height: 46px; padding: 0 16px; border-radius: 999px; border: 1px solid var(--card-line); background: var(--chrome); box-shadow: var(--shadow-card); font-size: 0.8rem; backdrop-filter: blur(10px); }
 .cr-hero .facility-controls .btn.sm:hover { background: var(--surface); }
 .cr-hero .facility-panel { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr); align-items: start; gap: 12px 22px; margin-top: 12px; padding: 20px 22px; border: 1px solid var(--card-line); border-radius: var(--radius-lg); background: var(--card); }
@@ -608,14 +609,22 @@ button:focus-visible, a:focus-visible, summary:focus-visible { outline: 2px soli
 .next-step-guide strong { color: var(--accent-ink); }
 .analysis-spinner { border-color: var(--insight); border-top-color: transparent; }
 .brand-mark { background: var(--accent); }
-.callout-item.is-focused, .callout-item.is-selected { border-color: var(--text); }
 .link-button .plate { color: var(--text); background: var(--surface-raised); }
-.callout-item.is-focused, .callout-item.is-selected { border-color: var(--text); box-shadow: 0 6px 16px -6px rgba(9, 6, 6, 0.28); }
+.callout-item:hover, .callout-item:focus-visible, .callout-item.is-selected { border-color: var(--text); box-shadow: 0 6px 16px -6px rgba(9, 6, 6, 0.28); }
 
 /* ---------- Responsive ---------- */
 @media (max-width: 1280px) {
   .deck-summary, .deck-flow { grid-column: 1 / -1; }
   .cr-hero .facility-visual, .cr-hero .facility-visual.is-exploded { height: clamp(480px, 70vh, 720px); }
+  /* The scene is too narrow for buttons beside the part labels, so they and the unit card go under it. */
+  .cr-hero .facility-visual, .cr-hero .facility-visual.is-exploded { overflow: visible; margin-bottom: 62px; }
+  .cr-hero .facility-controls { display: flex; flex-flow: row wrap; justify-content: center; inset: calc(100% + 8px) 0 auto; gap: 8px; }
+  .cr-hero > .machine-switch { margin-bottom: 78px; }
+  .cr-hero > .inspector { grid-row: 6; width: auto; margin: 12px 0 0; justify-self: stretch; }
+  .cr-hero .facility-panel { grid-row: 7; }
+  .cr-hero .component-detail { grid-row: 8; }
+  .cr-hero .component-detail ~ .component-detail { grid-row: 9; }
+  .cr-hero .facility-unit-list { grid-row: 10; }
   .control-board > .panel:nth-last-child(2), .control-board > .panel:last-child { grid-column: 1 / -1; }
 }
 @media (max-width: 1100px) {
@@ -644,14 +653,9 @@ button:focus-visible, a:focus-visible, summary:focus-visible { outline: 2px soli
   .control-room { padding: 4px 16px 24px; gap: 14px; }
   .demo-sandbox-bar { margin: 0 12px 8px; }
   .cr-hero .facility-page > .page-head h1 { position: static; width: auto; height: auto; clip-path: none; }
-  .cr-hero .facility-visual, .cr-hero .facility-visual.is-exploded { height: clamp(360px, 62vh, 560px); }
-  .cr-hero > .inspector { grid-row: 6; width: auto; margin: 12px 0 0; justify-self: stretch; }
-  .cr-hero .facility-panel { grid-row: 7; }
-  .cr-hero .component-detail { grid-row: 8; }
-  .cr-hero .component-detail ~ .component-detail { grid-row: 9; }
-  .cr-hero .facility-unit-list { grid-row: 10; }
+  .cr-hero .facility-visual, .cr-hero .facility-visual.is-exploded { height: clamp(360px, 62vh, 560px); margin-bottom: 116px; }
   .hero-readouts { padding-top: 12px; }
-  .cr-hero > .machine-switch { justify-self: start; margin-bottom: 16px; }
+  .cr-hero > .machine-switch { margin-bottom: 128px; }
   .machine-switch { gap: 2px; padding: 4px; }
   .machine-switch p { min-width: 92px; }
   .hero-readout b { font-size: 2rem; }

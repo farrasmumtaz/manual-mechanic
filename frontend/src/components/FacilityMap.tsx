@@ -20,6 +20,8 @@ import {
   type ExplosionControllerState,
 } from '../scene/explosionStateMachine';
 import {
+  DEFAULT_TILT,
+  MIN_OVERVIEW_TILT,
   PARTS_3D,
   SENSORS_3D,
   SENSOR_GROUP_LABELS,
@@ -27,6 +29,8 @@ import {
 } from '../scene/hydraulicConfig';
 import { useHydraulicMlData } from '../scene/useHydraulicMlData';
 import type { ProjectedCalloutResult, SelectedSceneItem } from '../scene/DetailedHydraulicUnit';
+
+const itemLabel = (item: NonNullable<SelectedSceneItem>) => (item.kind === 'part' ? PARTS_3D : SENSORS_3D).find((p) => p.id === item.id)?.label ?? item.id;
 
 const FacilityScene = lazy(() => import('./FacilityScene'));
 
@@ -42,6 +46,7 @@ export default function FacilityMap({ ov, updated, freshness, demoRole = false, 
   const scenePumps = useMemo(() => ov.pumps.map(mapPump), [ov.pumps]);
   const [zoom, setZoom] = useState(1);
   const [rotation, setRotation] = useState(0);
+  const [tilt, setTilt] = useState(DEFAULT_TILT);
   const [pan, setPan] = useState<[number, number]>([0, 0]);
   const [announcement, setAnnouncement] = useState('');
   const [focusSelection, setFocusSelection] = useState(true);
@@ -50,11 +55,6 @@ export default function FacilityMap({ ov, updated, freshness, demoRole = false, 
   const [activeSensorGroup, setActiveSensorGroup] = useState<SensorGroup | 'all'>('pressure');
   const [selectedItem, setSelectedItem] = useState<SelectedSceneItem>(null);
   const [selectedComponentId, setSelectedComponentId] = useState<string | null>(null);
-  const selectSceneItem = useCallback((item: SelectedSceneItem) => {
-    setSelectedComponentId(null);
-    setSelectedItem(item);
-  }, []);
-  const [hoveredItem, setHoveredItem] = useState<SelectedSceneItem>(null);
   const [projectedCallouts, setProjectedCallouts] = useState<ProjectedCalloutResult | null>(null);
   const [analyzing, setAnalyzing] = useState(false);
   const [analysisError, setAnalysisError] = useState('');
@@ -123,7 +123,6 @@ export default function FacilityMap({ ov, updated, freshness, demoRole = false, 
     setAnalysisError('');
     setSelectedItem(null);
     setSelectedComponentId(null);
-    setHoveredItem(null);
     setProjectedCallouts(null);
     if (selected) {
       setZoom(2);
@@ -139,6 +138,20 @@ export default function FacilityMap({ ov, updated, freshness, demoRole = false, 
   }, [selected, immediate]);
 
   useEffect(() => { if (zoom <= 1) setPan([0, 0]); }, [zoom]);
+
+  /** Show one part or sensor on its own, or everything again when `item` is null. Opens the machine first if it is closed. */
+  const selectSceneItem = useCallback((item: SelectedSceneItem, componentId: string | null = null) => {
+    setSelectedComponentId(componentId);
+    setSelectedItem(item);
+    setPan([0, 0]);
+    if (!item) { setAnnouncement('Semua bagian mesin ditampilkan.'); return; }
+    setZoom(2);
+    setAnnouncement(`Hanya menampilkan ${itemLabel(item)}.`);
+    if (selected) {
+      setFocusSelection(true);
+      setExplosion((cur) => cur.phase === 'exploded' && cur.targetPumpId === selected ? cur : transitionOpen(cur, selected, performance.now(), immediate));
+    }
+  }, [selected, immediate]);
 
   const requestClose = useCallback(() => {
     closeClearsSelection.current = true;
@@ -159,6 +172,7 @@ export default function FacilityMap({ ov, updated, freshness, demoRole = false, 
     closeClearsSelection.current = false;
     setZoom(1);
     setRotation(0);
+    setTilt(DEFAULT_TILT);
     setPan([0, 0]);
     setFocusSelection(false);
     setSelectedItem(null);
@@ -216,8 +230,11 @@ export default function FacilityMap({ ov, updated, freshness, demoRole = false, 
     finally { pendingAnalysis.current = false; if (mounted.current) setAnalyzing(false); }
   };
 
+  const isExplodedView = Boolean(pump && explosion.phase !== 'overview');
   const rotateBy = useCallback((quarterTurns: number) => setRotation((value) => value + quarterTurns), []);
   const rotate = (step: number) => { const next = rotation + step; setRotation(next); setAnnouncement(`Arah tampilan ${((next % 4 + 4) % 4) * 90} derajat.`); };
+  const tiltBy = useCallback((degrees: number) => setTilt((value) => Math.max(isExplodedView ? -45 : MIN_OVERVIEW_TILT, Math.min(88, value + degrees))), [isExplodedView]);
+  const tiltStep = (degrees: number) => { tiltBy(degrees); setAnnouncement(degrees > 0 ? 'Peta dilihat dari lebih atas.' : 'Peta dilihat dari lebih bawah.'); };
   const label = pump?.status.label;
   const zones = [
     ['produksi', 'Produksi'], ['fabrikasi', 'Fabrikasi'], ['gudang', 'Gudang'],
@@ -230,7 +247,6 @@ export default function FacilityMap({ ov, updated, freshness, demoRole = false, 
       : null);
   const selectedSensorTelemetry = selectedItem?.kind === 'sensor' ? sensorsState[selectedItem.id] : null;
   const selectedNeutralPart = selectedPartObj && !selectedPartObj.assetComponentKey ? partsState[selectedPartObj.id] : null;
-  const isExplodedView = Boolean(pump && explosion.phase !== 'overview');
   const zoomBy = useCallback((delta: number) => setZoom((value) => {
     const [min, max] = isExplodedView ? [1.2, 4] : [1, 2.8];
     return Math.round(Math.max(min, Math.min(max, value + delta)) * 1000) / 1000;
@@ -248,7 +264,13 @@ export default function FacilityMap({ ov, updated, freshness, demoRole = false, 
             <div className="facility-status-legend" aria-label="Keterangan status"><span><b className="symbol-normal" aria-hidden="true">●</b>Normal</span><span><b className="symbol-warning" aria-hidden="true">▲</b>Waspada</span><span><b className="symbol-critical" aria-hidden="true">✖</b>Kritis</span><span><b className="symbol-unavailable" aria-hidden="true">◆</b>Data bermasalah</span></div>
           </div>
 
-          {pump && isExplodedView && (
+          {pump && isExplodedView && selectedItem && (
+            <div className="sensor-group-bar" role="group" aria-label="Bagian yang ditampilkan">
+              <button type="button" className="btn sm primary" onClick={() => selectSceneItem(null)}>Tampilkan semua bagian</button>
+              <span className="sub">Hanya menampilkan <b>{itemLabel(selectedItem)}</b></span>
+            </div>
+          )}
+          {pump && isExplodedView && !selectedItem && (
             <div className="sensor-group-bar" role="toolbar" aria-label="Pilih sensor yang ditampilkan">
               <span className="sub">Tampilkan sensor:</span>
               {(Object.keys(SENSOR_GROUP_LABELS) as (SensorGroup | 'all')[]).map((grp) => (
@@ -275,9 +297,11 @@ export default function FacilityMap({ ov, updated, freshness, demoRole = false, 
                 onRequestClose={requestClose}
                 zoom={zoom}
                 rotation={rotation}
+                tilt={tilt}
                 pan={pan}
                 setPan={setPan}
                 onRotate={rotateBy}
+                onTilt={tiltBy}
                 onZoom={zoomBy}
                 reducedMotion={reducedMotion}
                 dark={theme === 'dark'}
@@ -287,9 +311,7 @@ export default function FacilityMap({ ov, updated, freshness, demoRole = false, 
                 sensorsState={sensorsState}
                 activeSensorGroup={activeSensorGroup}
                 selectedItem={selectedItem}
-                hoveredItem={hoveredItem}
                 onSelectItem={selectSceneItem}
-                onHoverItem={setHoveredItem}
                 onProjectCallouts={setProjectedCallouts}
                 skipAnimation={skipAnimation}
               />
@@ -301,9 +323,7 @@ export default function FacilityMap({ ov, updated, freshness, demoRole = false, 
                 sensorsState={sensorsState}
                 activeSensorGroup={activeSensorGroup}
                 selectedItem={selectedItem}
-                hoveredItem={hoveredItem}
                 onSelectItem={selectSceneItem}
-                onHoverItem={setHoveredItem}
               />
             )}
             <div className="facility-controls" aria-label="Kontrol peta">
@@ -311,6 +331,8 @@ export default function FacilityMap({ ov, updated, freshness, demoRole = false, 
               <button className="btn sm" aria-label="Perkecil peta" onClick={() => setZoom((value) => Math.max(1, value - 0.25))}>−</button>
               <button className="btn sm" aria-label="Putar peta ke kiri 90 derajat" onClick={() => rotate(-1)}>↶</button>
               <button className="btn sm" aria-label="Putar peta ke kanan 90 derajat" onClick={() => rotate(1)}>↷</button>
+              <button className="btn sm" aria-label="Lihat peta dari lebih atas" onClick={() => tiltStep(15)}>↑</button>
+              <button className="btn sm" aria-label="Lihat peta dari lebih bawah" onClick={() => tiltStep(-15)}>↓</button>
               {!reducedMotion && <button className="btn sm" aria-pressed={skipAnimation} onClick={handleSkipAnimation}>{skipAnimation ? 'Animasi dilewati' : 'Lewati animasi'}</button>}
               <button className="btn sm" onClick={handleResetView}>Reset tampilan</button>
             </div>
@@ -365,7 +387,7 @@ export default function FacilityMap({ ov, updated, freshness, demoRole = false, 
                         type="button"
                         className={`facility-unit ${isSel ? 'is-selected' : ''}`}
                         aria-pressed={isSel}
-                        onClick={() => { setSelectedItem(null); setSelectedComponentId(comp.id); }}
+                        onClick={() => { const part = PARTS_3D.find((p) => p.assetComponentKey && p.assetComponentKey === comp.ml_target); if (part) selectSceneItem({ kind: 'part', id: part.id }, comp.id); else { setSelectedItem(null); setSelectedComponentId(comp.id); } }}
                       >
                         <span>{comp.name}{components.some((other) => other.id !== comp.id && other.name === comp.name) && <small> {comp.position_code}</small>}</span>
                         <Badge tone={PART_STATE[comp.display_state][0]} symbol={PART_STATE[comp.display_state][2]}>{PART_STATE[comp.display_state][1]}</Badge>
@@ -413,7 +435,7 @@ export default function FacilityMap({ ov, updated, freshness, demoRole = false, 
             part={selectedNeutralPart}
             pumpId={pump.id}
             pumpStatus={pump.status}
-            onClose={() => setSelectedItem(null)}
+            onClose={() => selectSceneItem(null)}
           />
         )}
 
