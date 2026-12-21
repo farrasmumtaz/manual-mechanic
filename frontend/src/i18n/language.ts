@@ -3,11 +3,17 @@ import { language, locale, setDictionary, type Language } from './translate';
 
 const STORAGE_KEY = 'mm_lang';
 /** Each name is written in its own language, so it can be found from any other one. */
-export const LANGUAGES: [Language, string][] = [['id', 'Indonesia'], ['en', 'English'], ['zh', '中文']];
+export const LANGUAGES: [Language, string][] = [['id', 'Indonesia'], ['en', 'English'], ['zh', '中文'], ['ja', '日本語'],
+  ['es', 'Español'], ['fr', 'Français'], ['de', 'Deutsch'], ['it', 'Italiano']];
 
 const load: Record<Exclude<Language, 'id'>, () => Promise<{ default: Record<string, string> }>> = {
   en: () => import('./en.json'),
   zh: () => import('./zh.json'),
+  ja: () => import('./ja.json'),
+  es: () => import('./es.json'),
+  fr: () => import('./fr.json'),
+  de: () => import('./de.json'),
+  it: () => import('./it.json'),
 };
 const listeners = new Set<() => void>();
 let request = 0;

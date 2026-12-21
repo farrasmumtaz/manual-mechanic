@@ -68,6 +68,10 @@
   color-scheme: light;
 }
 
+/* Poppins has no Japanese or Chinese letters; name the plain system font, or the browser may pick a handwriting one. */
+:root:lang(ja) { --font-sans: "Poppins", "Yu Gothic UI", "Hiragino Sans", "Noto Sans JP", "Noto Sans CJK JP", Meiryo, system-ui, sans-serif; }
+:root:lang(zh) { --font-sans: "Poppins", "Microsoft YaHei UI", "PingFang SC", "Noto Sans SC", "Noto Sans CJK SC", system-ui, sans-serif; }
+
 [data-theme="dark"] {
   --bg: #0F1319; --card: rgba(25, 30, 39, 0.88); --card-line: rgba(255, 255, 255, 0.06); --glass: rgba(25, 30, 39, 0.84);
   --surface: #212835; --surface-subtle: #28303E; --surface-raised: #303949;
@@ -324,7 +328,7 @@ ol.route { list-style: none; margin: 0; padding-left: 0; padding-right: 0; }
 .station.now .station-dot::after { content: ""; position: absolute; inset: 4px; border-radius: 50%; background: var(--route); }
 .station.blocked .station-dot { border-color: var(--bad-line); }
 .station.waiting .station-dot { border-color: var(--warn-line); }
-.station-name { font-size: 0.72rem; font-weight: 400; color: var(--faint); line-height: 1.25; max-width: 12ch; }
+.station-name { font-size: 0.72rem; font-weight: 400; color: var(--faint); line-height: 1.25; max-width: min(12ch, 100%); overflow-wrap: anywhere; hyphens: auto; }
 .station.done .station-name, .station.now .station-name { color: var(--text); }
 .station.now .station-name { font-weight: 600; }
 .journey { border: 1px solid var(--card-line); border-radius: var(--radius-lg); background: var(--card); padding: 18px 20px 14px; }

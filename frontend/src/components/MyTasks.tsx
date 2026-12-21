@@ -78,8 +78,8 @@ export default function MyTasks({ role, tasks, ov, flash, onChanged, onOpen, onN
           <h2>{critical ? `${critical} mesin masih kritis` : 'Tidak ada tugas untuk Anda'}</h2>
           <p>{buying ? 'Pesanan baru akan muncul di sini setelah disetujui.' : critical ? 'Belum ada keputusan yang menunggu Anda, tetapi mesinnya belum pulih. Pantau dari ruang kendali.' : unknown ? 'Kondisi mesin belum berhasil dimuat, jadi belum tentu semuanya normal.' : 'Masalah baru akan muncul di sini begitu sistem menemukannya.'}</p></section>}
         {rest.length > 0 && <section aria-labelledby="next-title"><h2 id="next-title" className="section-title">Berikutnya</h2><ul className="card task-rows">{rest.map(task => <TaskRow key={task.key} task={task} disabled={busy} onOpen={open} onClose={close} />)}</ul></section>}
-        {tasks.moreCases > 0 && <p><button type="button" className="link-button" onClick={() => onNavigate('kasus')}>Lihat {tasks.moreCases} lainnya di Masalah mesin</button></p>}
-        {tasks.moreOrders > 0 && <p><button type="button" className="link-button" onClick={() => onNavigate('wo')}>Lihat {tasks.moreOrders} lainnya di Perintah kerja</button></p>}
+        {tasks.moreCases > 0 && <p><button type="button" className="link-button" onClick={() => onNavigate('kasus')}>{`Lihat ${tasks.moreCases} lainnya di Masalah mesin`}</button></p>}
+        {tasks.moreOrders > 0 && <p><button type="button" className="link-button" onClick={() => onNavigate('wo')}>{`Lihat ${tasks.moreOrders} lainnya di Perintah kerja`}</button></p>}
       </div>
       <aside className="tasks-side" aria-label="Yang sedang berjalan">
         {!buying && ov && <section className="card card-b"><h2>Kondisi {ov.pumps.length} mesin</h2>

@@ -3,7 +3,12 @@ import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import { extract } from '../scripts/i18n/extract.mjs';
 import same from '../scripts/i18n/same.json';
 import LanguageSelect from '../src/components/LanguageSelect';
+import de from '../src/i18n/de.json';
 import en from '../src/i18n/en.json';
+import es from '../src/i18n/es.json';
+import fr from '../src/i18n/fr.json';
+import it_ from '../src/i18n/it.json';
+import ja from '../src/i18n/ja.json';
 import { initLanguage, setLanguage, useLanguage } from '../src/i18n/language';
 import { language, locale, translate } from '../src/i18n/translate';
 import zh from '../src/i18n/zh.json';
@@ -12,17 +17,17 @@ beforeEach(() => localStorage.clear());
 afterEach(() => act(() => setLanguage('id')));
 
 describe('dictionaries', () => {
-  it('cover every Indonesian text in src/ (add new text to en.json and zh.json, or to same.json when it needs no translation)', () => {
+  it('cover every Indonesian text in src/ (add new text to every file in src/i18n/, or to same.json when it needs no translation)', () => {
     const { shown, maybe } = extract('src');
     const known = new Set([...Object.keys(en), ...same]);
     expect(shown.size).toBeGreaterThan(500);
     expect([...shown, ...maybe].filter(([text]) => !known.has(text)).map(([text, file]) => `${file}: ${text}`)).toEqual([]);
   });
 
-  it('hold the same texts with the same values in both languages', () => {
-    expect(Object.keys(zh)).toEqual(Object.keys(en));
+  it.each(Object.entries({ en, zh, ja, es, fr, de, it: it_ }))('%s holds the same texts with the same values', (_, words) => {
+    expect(Object.keys(words)).toEqual(Object.keys(en));
     const slots = (text: string) => (text.match(/\{\d+\}/g) ?? []).sort().join();
-    for (const words of [en, zh]) for (const [from, to] of Object.entries(words)) expect(slots(to), from).toBe(slots(from));
+    for (const [from, to] of Object.entries(words)) expect(slots(to), from).toBe(slots(from));
   });
 });
 
@@ -37,6 +42,19 @@ describe('translate', () => {
     expect(translate(' menunggu Anda')).toBe(' waiting for you');
     expect(translate('dugaan kuat')).toBe('strong suspicion');
     expect(translate('data sensor kedaluwarsa (terakhir 3 hari lalu)')).toBe('sensor data out of date (last 3 days ago)');
+  });
+
+  it.each([
+    ['es', 'hace 1 minuto', '1 problema necesita una decisión de usted.', 'hace 11 minutos'],
+    ['fr', 'il y a 1 minute', '1 problème attend une décision de vous.', 'il y a 11 minutes'],
+    ['de', 'vor 1 Minute', '1 Problem braucht eine Entscheidung von Ihnen.', 'vor 11 Minuten'],
+    ['it', '1 minuto fa', '1 problema richiede una decisione da Lei.', '11 minuti fa'],
+    ['ja', '1分前', undefined, '11分前'],
+  ] as const)('uses the singular after 1 in %s', async (code, minute, problem, minutes) => {
+    await setLanguage(code);
+    expect(translate('1 menit lalu')).toBe(minute);
+    expect(translate('11 menit lalu')).toBe(minutes);
+    if (problem) expect(translate('1 masalah perlu keputusan Anda.')).toBe(problem);
   });
 
   it('does not half-translate a long sentence from the server', async () => {
@@ -61,7 +79,7 @@ describe('language choice', () => {
     expect(screen.getByRole('heading').title).toBe('机器');
     expect((screen.getByPlaceholderText('搜索') as HTMLInputElement).value).toBe('Mesin');
     expect(screen.getAllByText('Mesin')).toHaveLength(2);
-    expect(screen.getAllByRole('option').map((o) => o.textContent)).toEqual(['Indonesia', 'English', '中文']);
+    expect(screen.getAllByRole('option').map((o) => o.textContent)).toEqual(['Indonesia', 'English', '中文', '日本語', 'Español', 'Français', 'Deutsch', 'Italiano']);
     expect(document.documentElement.lang).toBe('zh-CN');
 
     fireEvent.change(screen.getByRole('combobox'), { target: { value: 'en' } });
