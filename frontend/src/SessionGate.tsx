@@ -135,90 +135,124 @@ export default function SessionGate({
   }
   return <main className="auth auth-light">
     <aside className="auth-brand" aria-hidden="true">
+      <div className="auth-silk-bg" />
       <div className="auth-brand-top">
-        <div className="auth-brand-mark"><BrandMark size={30} /><span>ManualMechanic</span></div>
+        <div className="auth-brand-mark"><BrandMark size={28} /><span>ManualMechanic</span></div>
       </div>
 
-      <div className="auth-showcase">
-        <p className="auth-brand-line">Manual perawatan, data sensor, dan suku cadang mesin dalam satu tempat.</p>
+      {/* Diagonal tilted multi-card floating collage matching Ahmad Ghani's reference */}
+      <div className="auth-collage">
+        {/* Top edge peeking card */}
+        <div className="cm-card cm-peek-top">
+          <div className="cm-kicker"><span className="cm-sq green" /><span>Accumulator</span></div>
+          <div className="cm-mini-row"><span className="cm-dot green" /><b>HPU-75</b><span className="cm-pill green">Fresh</span></div>
+        </div>
 
-        {/* Light-mode dashboard window mockup matching ManualMechanic's shell UI */}
-        <div className="dash-mock">
-          <div className="dash-mock-bar">
-            <span className="dash-dot" /><span className="dash-dot" /><span className="dash-dot" />
-            <div className="dash-mock-url" />
-          </div>
-          <div className="dash-mock-body">
-            {/* Floating icon rail matching .rail-line in industrial.css */}
-            <div className="dash-rail">
-              <span className="dash-rail-item active" />
-              <span className="dash-rail-item" />
-              <span className="dash-rail-item" />
-              <span className="dash-rail-item" />
-              <span className="dash-rail-item" />
-              <span className="dash-rail-avatar" />
+        {/* Left column */}
+        <div className="cm-col cm-col-left">
+          {/* Stacked rounded bar chart card */}
+          <div className="cm-card cm-chart-card">
+            <div className="cm-card-head">
+              <span className="cm-card-title">HPU-75 · Telemetry</span>
+              <span className="cm-dots">⋮</span>
             </div>
-
-            <div className="dash-main">
-              {/* Topbar */}
-              <div className="dash-topbar">
-                <BrandMark size={20} />
-                <span className="dash-skel w-24 h-3" />
-                <span className="dash-search" />
-                <span className="dash-chip-btn" />
+            <div className="cm-bars">
+              <div className="cm-bar-group">
+                <span className="cm-bar-val">182 bar</span>
+                <div className="cm-stack">
+                  <i className="b-sky h-md" />
+                  <i className="b-blue h-sm" />
+                  <i className="b-navy h-xs" />
+                </div>
+                <span className="cm-bar-lbl">Pump</span>
               </div>
-
-              {/* KPI strip */}
-              <div className="dash-kpis">
-                <div className="dash-kpi">
-                  <span className="dash-skel w-12 h-2 muted" />
-                  <span className="dash-skel w-16 h-4 dark" />
-                  <span className="dash-pill blue" />
+              <div className="cm-bar-group">
+                <span className="cm-bar-val">168 bar</span>
+                <div className="cm-stack">
+                  <i className="b-green h-lg" />
+                  <i className="b-amber h-sm" />
+                  <i className="b-sky h-xs" />
                 </div>
-                <div className="dash-kpi">
-                  <span className="dash-skel w-14 h-2 muted" />
-                  <span className="dash-skel w-12 h-4 dark" />
-                  <span className="dash-pill green" />
-                </div>
-                <div className="dash-kpi">
-                  <span className="dash-skel w-10 h-2 muted" />
-                  <span className="dash-skel w-14 h-4 dark" />
-                  <span className="dash-pill amber" />
-                </div>
+                <span className="cm-bar-lbl">Valve</span>
               </div>
-
-              {/* Main grid: trend chart card + unit list */}
-              <div className="dash-grid">
-                <div className="dash-card">
-                  <div className="dash-card-head">
-                    <span className="dash-skel w-20 h-2.5 dark" />
-                    <span className="dash-pill blue" />
-                  </div>
-                  <svg className="dash-chart" viewBox="0 0 260 96" fill="none">
-                    <defs>
-                      <linearGradient id="mm-dash-grad" x1="0" y1="0" x2="0" y2="1">
-                        <stop offset="0%" stopColor="#2563EB" stopOpacity="0.24" />
-                        <stop offset="100%" stopColor="#2563EB" stopOpacity="0" />
-                      </linearGradient>
-                    </defs>
-                    <line x1="0" y1="24" x2="260" y2="24" stroke="#E2E8F0" strokeDasharray="3 3" />
-                    <line x1="0" y1="52" x2="260" y2="52" stroke="#E2E8F0" strokeDasharray="3 3" />
-                    <line x1="0" y1="80" x2="260" y2="80" stroke="#E2E8F0" strokeDasharray="3 3" />
-                    <path d="M0 74 C28 68, 42 46, 70 50 C98 54, 114 28, 146 34 C178 40, 198 18, 226 22 C244 25, 252 15, 260 12 L260 96 L0 96 Z" fill="url(#mm-dash-grad)" />
-                    <path d="M0 74 C28 68, 42 46, 70 50 C98 54, 114 28, 146 34 C178 40, 198 18, 226 22 C244 25, 252 15, 260 12" stroke="#1D4ED8" strokeWidth="2.4" strokeLinecap="round" />
-                    <circle cx="146" cy="34" r="3.5" fill="#fff" stroke="#1D4ED8" strokeWidth="2" />
-                    <circle cx="226" cy="22" r="3.5" fill="#fff" stroke="#2563EB" strokeWidth="2" />
-                  </svg>
+              <div className="cm-bar-group">
+                <span className="cm-bar-val">194 bar</span>
+                <div className="cm-stack">
+                  <i className="b-blue h-xl" />
+                  <i className="b-amber h-md" />
+                  <i className="b-green h-sm" />
                 </div>
-
-                <div className="dash-card dash-list">
-                  <span className="dash-skel w-16 h-2.5 dark" />
-                  <div className="dash-row"><span className="dash-badge blue" /><span className="dash-skel w-20 h-2" /><span className="dash-dot-sm ok" /></div>
-                  <div className="dash-row"><span className="dash-badge sky" /><span className="dash-skel w-16 h-2" /><span className="dash-dot-sm ok" /></div>
-                  <div className="dash-row"><span className="dash-badge slate" /><span className="dash-skel w-20 h-2" /><span className="dash-dot-sm warn" /></div>
-                  <div className="dash-row"><span className="dash-badge blue" /><span className="dash-skel w-14 h-2" /><span className="dash-dot-sm ok" /></div>
-                </div>
+                <span className="cm-bar-lbl">Cooler</span>
               </div>
+            </div>
+            <div className="cm-legend">
+              <span><i className="b-blue" />Pump</span>
+              <span><i className="b-green" />Valve</span>
+              <span><i className="b-amber" />Cooler</span>
+            </div>
+          </div>
+
+          {/* Bottom-left KPI card with floating overlapping badge */}
+          <div className="cm-card cm-kpi-card">
+            <div className="cm-card-head">
+              <div className="cm-kicker"><span className="cm-sq green">PO</span><span>Purchase Order</span></div>
+              <span className="cm-dots">⋮</span>
+            </div>
+            <div className="cm-big-num">Rp 14.8M</div>
+            <div className="cm-meta">
+              <span className="cm-pill green">Approved ↗</span>
+              <span className="cm-sub">Demo</span>
+            </div>
+            <div className="cm-float-badge emerald">
+              <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.1" strokeLinecap="round" strokeLinejoin="round">
+                <path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z" />
+                <path d="m3.3 7 8.7 5 8.7-5M12 22V12" />
+              </svg>
+            </div>
+          </div>
+        </div>
+
+        {/* Right column */}
+        <div className="cm-col cm-col-right">
+          {/* Top-right KPI card with floating overlapping logo badge */}
+          <div className="cm-card cm-kpi-card">
+            <div className="cm-card-head">
+              <div className="cm-kicker"><span className="cm-sq blue">bar</span><span>Pump-01</span></div>
+              <span className="cm-dots">⋮</span>
+            </div>
+            <div className="cm-big-num">186 bar</div>
+            <div className="cm-meta">
+              <span className="cm-pill green">+4.2% ↗</span>
+              <span className="cm-sub">HPU-75</span>
+            </div>
+            <div className="cm-float-badge cobalt">
+              <BrandMark size={38} />
+            </div>
+          </div>
+
+          {/* Mid-right card */}
+          <div className="cm-card cm-kpi-card">
+            <div className="cm-card-head">
+              <div className="cm-kicker"><span className="cm-sq violet">3D</span><span>Active Units</span></div>
+              <span className="cm-dots">⋮</span>
+            </div>
+            <div className="cm-big-num">6 / 6</div>
+            <div className="cm-meta">
+              <span className="cm-pill green">Fresh ↗</span>
+              <span className="cm-sub">HPU-55</span>
+            </div>
+          </div>
+
+          {/* Bottom-right card */}
+          <div className="cm-card cm-kpi-card">
+            <div className="cm-card-head">
+              <div className="cm-kicker"><span className="cm-sq amber">WO</span><span>Work Order</span></div>
+              <span className="cm-dots">⋮</span>
+            </div>
+            <div className="cm-big-num">12</div>
+            <div className="cm-meta">
+              <span className="cm-pill amber">3 Open</span>
+              <span className="cm-sub">Demo</span>
             </div>
           </div>
         </div>
