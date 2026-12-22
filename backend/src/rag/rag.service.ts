@@ -10,9 +10,18 @@ import { TypeScriptC3RagEngine } from './typescript-c3-rag.engine';
 import { OptimizedIndexDiagnostics, TypeScriptOptimizedRagEngine } from './typescript-optimized-rag.engine';
 import { STOP, tokens, TypeScriptRagEngine } from './typescript-rag.engine';
 import { loadScientificPilot, ScientificMetadata, ScientificPilotOptions, ScientificPilotReport } from './scientific-pilot';
+import { fileHash, readJsonLines } from './index-files';
+import { createHash } from 'crypto';
 
 export { STOP, tokens };
 export const MIN_EVIDENCE_SCORE = 0.08;
+
+function researchRoles(query: string): string[] {
+  if (/procure|supplier|inventory|pricing|econom|purchas/i.test(query)) return ['procurement_economics', 'safety'];
+  if (/maintenan|repair|fault|hydraul|sensor|pump|diagnos/i.test(query)) return ['technical_diagnosis', 'maintenance', 'safety'];
+  if (/\bAI\b|LLM|neural|language.model|learning|agent|retrieval/i.test(query)) return ['ai_research', 'safety'];
+  return ['technical_diagnosis', 'maintenance', 'procurement_economics', 'safety'];
+}
 
 export interface Hit {
   source: string; locator: string; heading: string; score: number; kind: string; citation: string; text: string;
@@ -74,6 +83,7 @@ export interface ManualComponent {
   identity_status: string;
 }
 interface Chunk {
+  research_scope?: 'general';
   id: string;
   source: string; file: string; locator: string; heading: string; text: string; kind: 'manual' | 'history' | 'scientific';
   pump_id?: string; fault?: string;
@@ -89,6 +99,7 @@ export interface RagServiceOptions {
   nativeModulePath?: string;
   knowledgeDir?: string;
   scientificPilot?: ScientificPilotOptions;
+  isolatedIndexDirectory?: string;
 }
 
 interface CorpusSnapshot {
@@ -129,7 +140,7 @@ export class RagService {
   constructor(private db: DbService, @Optional() private readonly options?: RagServiceOptions) {
     this.requestedEngine = options?.engine ?? CONFIG.RAG_ENGINE;
     const allowFallback = options?.allowFallback ?? CONFIG.RAG_ENGINE_FALLBACK;
-    if (options?.scientificPilot && this.requestedEngine !== 'typescript-c3') {
+    if ((options?.scientificPilot || options?.isolatedIndexDirectory) && this.requestedEngine !== 'typescript-c3') {
       throw new Error('Scientific pilot requires the existing TypeScript-C3 engine.');
     }
 
@@ -254,6 +265,31 @@ export class RagService {
   }
 
   private async executeBuild(): Promise<number> {
+    if (this.options?.isolatedIndexDirectory) {
+      const root = this.options.isolatedIndexDirectory;
+      const manifest = JSON.parse(fs.readFileSync(path.join(root, 'corpus-manifest.json'), 'utf8'));
+      if (manifest.version !== 1 || !Number.isSafeInteger(manifest.memory_budget_bytes) || manifest.memory_budget_bytes < 1
+        || manifest.memory_budget_bytes > 2 * 1024 ** 3 || fileHash(path.join(root, 'corpus.jsonl')) !== manifest.corpus_sha256
+        || fileHash(path.join(root, 'engine/manifest.json')) !== manifest.engine_manifest_sha256) throw new Error('CORPUS_INDEX_INTEGRITY_ERROR');
+      const chunks: Chunk[] = []; const chunkById = new Map<string, Chunk>();
+      for (const value of readJsonLines(path.join(root, 'corpus.jsonl'))) {
+        const c = value as Chunk;
+        if (!c.id || chunkById.has(c.id) || !['manual', 'scientific'].includes(c.kind) || typeof c.text !== 'string') throw new Error('INVALID_INDEXED_CHUNK');
+        if (c.kind === 'scientific' && (c.manual || c.research_scope !== 'general' || !c.scientific || c.scientific.text_sha256 !== createHash('sha256').update(c.text).digest('hex')
+          || c.scientific.chunk_id !== c.locator || !c.location?.pdf_page || !c.scientific.source_spans.length
+          || !['technical_diagnosis', 'maintenance', 'procurement_economics', 'safety', 'ai_research'].includes(c.scientific.evidence_role ?? ''))) throw new Error('INVALID_SCIENTIFIC_PROVENANCE_OR_ROLE');
+        chunks.push(c); chunkById.set(c.id, c);
+        if (process.memoryUsage().rss > manifest.memory_budget_bytes) throw new Error('CORPUS_MEMORY_BUDGET_EXHAUSTED');
+      }
+      if (chunks.length !== manifest.chunks) throw new Error('CORPUS_COUNT_MISMATCH');
+      const engine = this.engine as TypeScriptC3RagEngine;
+      engine.loadIndex(path.join(root, 'engine'), manifest.memory_budget_bytes);
+      if (engine.getDiagnostics().chunkCount !== chunks.length) throw new Error('ENGINE_CORPUS_COUNT_MISMATCH');
+      this.snapshot = { version: this.snapshot.version + 1, chunks, chunkById };
+      this.scientificReport = { candidate_chunks: manifest.scientific_chunks, indexed_chunks: manifest.scientific_chunks,
+        duplicates_skipped: manifest.duplicates_skipped, quarantined: [] };
+      return chunks.length;
+    }
     const chunks = this.manualChunks();
     const hist = await this.db.q(`SELECT h.* FROM case_history h LEFT JOIN pumps p ON p.id = h.pump_id
       WHERE h.verified AND h.verified_by IS NOT NULL AND h.verified_at IS NOT NULL
@@ -345,9 +381,17 @@ export class RagService {
   async search(query: string, k = 3, kind?: 'manual' | 'history' | 'scientific', component?: ManualComponent): Promise<Hit[]> {
     if (!this.snapshot.chunks.length) await this.build();
     const snap = this.snapshot;
-    const { eligibleIds, eligibleSet } = this.collectEligible(snap, kind, component);
+    let { eligibleIds, eligibleSet } = this.collectEligible(snap, kind, component);
+    if (this.options?.isolatedIndexDirectory) {
+      const roles = researchRoles(query);
+      eligibleIds = eligibleIds.filter(id => {
+        const c = snap.chunkById.get(id)!;
+        return c.kind !== 'scientific' || roles.includes(c.scientific?.evidence_role ?? '');
+      });
+      eligibleSet = new Set(eligibleIds);
+    }
     let rawHits: { id: string; score: number }[];
-    if (this.options?.scientificPilot && component && kind !== 'scientific') {
+    if ((this.options?.scientificPilot || this.options?.isolatedIndexDirectory) && component && kind !== 'scientific') {
       const specific = eligibleIds.filter(id => snap.chunkById.get(id)?.manual?.scope === 'specific');
       const preferred = new Set(specific);
       rawHits = this.engine.search(query, specific, k);
@@ -460,6 +504,7 @@ export class RagService {
     for (const c of snap.chunks) {
       if (filters.source_kind && c.kind !== filters.source_kind) continue;
       if (c.kind === 'scientific') {
+        if (this.options?.isolatedIndexDirectory && !researchRoles(query).includes(c.scientific?.evidence_role ?? '')) continue;
         if (filters.manufacturer || filters.model || filters.series || filters.scope === 'specific') continue;
         if (fDoc && norm(c.scientific?.doi) !== fDoc) continue;
         eligibleIds.push(c.id);

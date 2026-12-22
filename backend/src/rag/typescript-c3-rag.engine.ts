@@ -1,3 +1,8 @@
+import * as fs from 'fs';
+import * as path from 'path';
+import { createHash, randomUUID } from 'crypto';
+import { getHeapStatistics } from 'v8';
+import { readJsonLines, fileHash } from './index-files';
 import { EngineBuildStats, EngineChunkInput, EngineSearchHit, RagSearchEngine } from './rag-engine.interface';
 import { OptimizedIndexDiagnostics } from './typescript-optimized-rag.engine';
 import { tokens } from './typescript-rag.engine';
@@ -6,14 +11,36 @@ const MAX_UINT32 = 0xffffffff;
 
 interface NumericIndexedChunk {
   id: string;
-  tf: Map<number, number>;
+  tf: CompactTf;
   norm: number;
+}
+
+/** Preserve insertion order for exact norm accumulation; compact retained frequencies. */
+class CompactTf {
+  private readonly terms: Uint32Array;
+  private readonly frequencies: Uint32Array;
+  constructor(tf: Map<number, number>) {
+    for (const [term, f] of tf) {
+      if (!Number.isInteger(term) || term < 0 || term > MAX_UINT32 || !Number.isInteger(f) || f < 1 || f > MAX_UINT32) throw new Error('INVALID_C3_UINT32_VECTOR');
+    }
+    this.terms = Uint32Array.from(tf.keys());
+    this.frequencies = Uint32Array.from(tf.values());
+  }
+  get(term: number): number | undefined {
+    const i = this.terms.indexOf(term);
+    return i < 0 ? undefined : this.frequencies[i];
+  }
+  has(term: number): boolean { return this.terms.indexOf(term) >= 0; }
+  *keys(): Generator<number> { yield* this.terms; }
+  *[Symbol.iterator](): Generator<[number, number]> {
+    for (let i = 0; i < this.terms.length; i++) yield [this.terms[i], this.frequencies[i]];
+  }
 }
 
 /**
  * Group C (Phase C3): TypeScript inverted index with numeric term IDs and
  * compact `Uint32Array` posting lists per term (2-pass exact allocation).
- * Preserves C2's TF maps, IDF, cosine dot-product order, threshold (> 0.01),
+ * Preserves C2's term frequencies, IDF, cosine dot-product order, threshold (> 0.01),
  * and original corpus tie-breaking order.
  */
 export class TypeScriptC3RagEngine implements RagSearchEngine {
@@ -46,98 +73,129 @@ export class TypeScriptC3RagEngine implements RagSearchEngine {
   }
 
   buildIndex(inputs: EngineChunkInput[]): EngineBuildStats {
-    if (inputs.length > MAX_UINT32) {
-      throw new RangeError(`Chunk count exceeds Uint32 range: ${inputs.length}`);
-    }
+    return this.buildFrom(() => inputs);
+  }
 
+  /** Reopenable input: two global passes, retaining no source text or first-pass TF maps. */
+  buildFrom(source: () => Iterable<EngineChunkInput>, budgetBytes = 2 * 1024 ** 3): EngineBuildStats {
     const termToId = new Map<string, number>();
     const df: number[] = [];
-    const rawTfs: Map<number, number>[] = new Array(inputs.length);
+    const ids: string[] = [];
+    const contentHashes: string[] = [];
     const idToPos = new Map<string, number>();
     let totalTokens = 0;
-    let totalPostingEntries = 0;
-
-    // Pass 1: tokenize, assign deterministic term IDs, and count df[termId]
-    for (let i = 0; i < inputs.length; i++) {
-      const c = inputs[i];
-      idToPos.set(c.id, i);
-      const toks = tokens(c.text);
-      totalTokens += toks.length;
-      const tf = new Map<number, number>();
-
-      for (let k = 0; k < toks.length; k++) {
-        const t = toks[k];
-        let termId = termToId.get(t);
-        if (termId === undefined) {
-          termId = termToId.size;
-          termToId.set(t, termId);
-          df.push(0);
-        }
-        tf.set(termId, (tf.get(termId) || 0) + 1);
-      }
-
-      for (const termId of tf.keys()) {
-        df[termId] += 1;
-        totalPostingEntries++;
-      }
-      rawTfs[i] = tf;
-    }
-
-    TypeScriptC3RagEngine.validateRange(inputs.length, totalPostingEntries);
-
-    // Pass 2: allocate exact-sized Uint32Array per term and fill deterministically in corpus order
-    const vocabSize = termToId.size;
-    const postings: Uint32Array[] = new Array(vocabSize);
-    const cursors = new Uint32Array(vocabSize);
-    let maxPostingLength = 0;
-    let postingPayloadBytes = 0;
-
-    for (let termId = 0; termId < vocabSize; termId++) {
-      const len = df[termId];
-      const arr = new Uint32Array(len);
-      postings[termId] = arr;
-      postingPayloadBytes += arr.byteLength;
-      if (len > maxPostingLength) maxPostingLength = len;
-    }
-
-    for (let i = 0; i < rawTfs.length; i++) {
-      for (const termId of rawTfs[i].keys()) {
-        postings[termId][cursors[termId]++] = i;
-      }
-    }
-
-    const n = Math.max(1, inputs.length);
-    const idf = new Array<number>(vocabSize);
-    for (let termId = 0; termId < vocabSize; termId++) {
-      idf[termId] = Math.log((n + 1) / (df[termId] + 1)) + 1;
-    }
-
-    const indexed: NumericIndexedChunk[] = new Array(inputs.length);
-    for (let i = 0; i < inputs.length; i++) {
-      const tf = rawTfs[i];
-      let norm2 = 0;
-      for (const [termId, f] of tf) {
-        const w = (1 + Math.log(f)) * idf[termId];
-        norm2 += w * w;
-      }
-      indexed[i] = { id: inputs[i].id, tf, norm: Math.sqrt(norm2) || 1 };
-    }
-
-    this.chunks = indexed;
-    this.termToId = termToId;
-    this.idf = idf;
-    this.idToPos = idToPos;
-    this.postings = postings;
-    this.totalPostingEntries = totalPostingEntries;
-    this.maxPostingLength = maxPostingLength;
-    this.postingPayloadBytes = postingPayloadBytes;
-    this.lastCandidateCount = 0;
-
-    return {
-      chunkCount: indexed.length,
-      vocabularySize: vocabSize,
-      totalTokens,
+    let entries = 0;
+    const check = () => {
+      if (process.memoryUsage().rss > budgetBytes) throw new Error('C3_MEMORY_BUDGET_EXHAUSTED');
+      if (process.memoryUsage().heapUsed > getHeapStatistics().heap_size_limit * 0.8) throw new Error('C3_HEAP_BUDGET_EXHAUSTED');
     };
+    for (const c of source()) {
+      if (!c.id || idToPos.has(c.id)) throw new Error('DUPLICATE_OR_EMPTY_CHUNK_ID');
+      idToPos.set(c.id, ids.length);
+      ids.push(c.id);
+      contentHashes.push(createHash('sha256').update(c.text).digest('hex'));
+      const unique = new Set<number>();
+      const words = tokens(c.text);
+      totalTokens += words.length;
+      for (const t of words) {
+        let id = termToId.get(t);
+        if (id === undefined) { id = termToId.size; termToId.set(t, id); df.push(0); }
+        unique.add(id);
+      }
+      for (const id of unique) { df[id]++; entries++; }
+      if (ids.length % 128 === 0) check();
+    }
+    TypeScriptC3RagEngine.validateRange(ids.length, entries);
+    check();
+    // Reserve posting payload before allocation. TF maps remain subject to the RSS guard.
+    if (entries * 12 + process.memoryUsage().rss > budgetBytes) throw new Error('C3_MEMORY_BUDGET_EXHAUSTED');
+    const postings = df.map(n => new Uint32Array(n));
+    const cursors = new Uint32Array(df.length);
+    const idf = df.map(n => Math.log((Math.max(1, ids.length) + 1) / (n + 1)) + 1);
+    const indexed: NumericIndexedChunk[] = [];
+    for (const c of source()) {
+      const pos = indexed.length;
+      if (c.id !== ids[pos] || createHash('sha256').update(c.text).digest('hex') !== contentHashes[pos]) throw new Error('C3_SOURCE_CHANGED_BETWEEN_PASSES');
+      const tf = new Map<number, number>();
+      for (const word of tokens(c.text)) {
+        const id = termToId.get(word);
+        if (id === undefined) throw new Error('C3_SOURCE_CHANGED_BETWEEN_PASSES');
+        tf.set(id, (tf.get(id) ?? 0) + 1);
+      }
+      let norm2 = 0;
+      for (const [id, f] of tf) {
+        if (cursors[id] >= postings[id].length) throw new Error('C3_SOURCE_CHANGED_BETWEEN_PASSES');
+        postings[id][cursors[id]++] = pos;
+        const w = (1 + Math.log(f)) * idf[id]; norm2 += w * w;
+      }
+      indexed.push({ id: c.id, tf: new CompactTf(tf), norm: Math.sqrt(norm2) || 1 });
+      if (indexed.length % 128 === 0) check();
+    }
+    if (indexed.length !== ids.length || df.some((n, id) => n !== cursors[id])) throw new Error('C3_SOURCE_CHANGED_BETWEEN_PASSES');
+    check();
+    this.chunks = indexed; this.termToId = termToId; this.idf = idf;
+    this.idToPos = idToPos; this.postings = postings;
+    this.totalPostingEntries = entries; this.postingPayloadBytes = entries * 4;
+    this.maxPostingLength = df.reduce((a, b) => Math.max(a, b), 0); this.lastCandidateCount = 0;
+    return { chunkCount: indexed.length, vocabularySize: df.length, totalTokens };
+  }
+
+  saveIndex(directory: string): void {
+    if (fs.existsSync(directory)) throw new Error('INDEX_DESTINATION_EXISTS');
+    const temp = directory + '.pending-' + randomUUID();
+    fs.mkdirSync(temp, { recursive: true });
+    const write = (name: string, rows: Iterable<unknown>) => {
+      const fd = fs.openSync(path.join(temp, name), 'wx');
+      try { for (const row of rows) fs.writeSync(fd, JSON.stringify(row) + '\n'); fs.fsyncSync(fd); }
+      finally { fs.closeSync(fd); }
+    };
+    const self = this;
+    write('chunks.jsonl', (function* () { for (const c of self.chunks) yield { id: c.id, tf: [...c.tf], norm: c.norm }; })());
+    write('terms.jsonl', (function* () { for (const [term, id] of self.termToId) yield { term, id, idf: self.idf[id], postings: Array.from(self.postings[id]) }; })());
+    const files = Object.fromEntries(['chunks.jsonl', 'terms.jsonl'].map(n => [n, { sha256: fileHash(path.join(temp, n)), bytes: fs.statSync(path.join(temp, n)).size }]));
+    fs.writeFileSync(path.join(temp, 'manifest.json'), JSON.stringify({ version: 1, tokenizer: createHash('sha256').update(tokens.toString()).digest('hex'), chunks: this.chunks.length, terms: this.idf.length, files }));
+    fs.renameSync(temp, directory);
+  }
+
+  loadIndex(directory: string, budgetBytes = 2 * 1024 ** 3): void {
+    const m = JSON.parse(fs.readFileSync(path.join(directory, 'manifest.json'), 'utf8'));
+    if (m.version !== 1 || m.tokenizer !== createHash('sha256').update(tokens.toString()).digest('hex')) throw new Error('INCOMPATIBLE_C3_INDEX');
+    for (const name of ['chunks.jsonl', 'terms.jsonl']) {
+      const file = path.join(directory, name);
+      if (m.files?.[name]?.sha256 !== fileHash(file) || m.files[name].bytes !== fs.statSync(file).size) throw new Error('C3_INDEX_INTEGRITY_ERROR');
+    }
+    const fresh = new TypeScriptC3RagEngine();
+    for (const row of readJsonLines(path.join(directory, 'chunks.jsonl'))) {
+      const c = row as { id: string; tf: [number, number][]; norm: number };
+      if (!c.id || fresh.idToPos.has(c.id) || !Number.isFinite(c.norm) || c.norm <= 0
+        || !Array.isArray(c.tf) || c.tf.some(([id, f]) => !Number.isInteger(id) || id < 0 || !Number.isInteger(f) || f <= 0)
+        || new Set(c.tf.map(t => t[0])).size !== c.tf.length) throw new Error('INVALID_C3_VECTOR');
+      fresh.idToPos.set(c.id, fresh.chunks.length);
+      fresh.chunks.push({ id: c.id, tf: new CompactTf(new Map(c.tf)), norm: c.norm });
+      if (process.memoryUsage().rss > budgetBytes) throw new Error('C3_MEMORY_BUDGET_EXHAUSTED');
+    }
+    for (const row of readJsonLines(path.join(directory, 'terms.jsonl'))) {
+      const t = row as { term: string; id: number; idf: number; postings: number[] };
+      if (t.id !== fresh.idf.length || typeof t.term !== 'string' || fresh.termToId.has(t.term)
+        || !Array.isArray(t.postings) || t.idf !== Math.log((Math.max(1, fresh.chunks.length) + 1) / (t.postings.length + 1)) + 1
+        || t.postings.some((pos, i) => !Number.isInteger(pos) || pos < 0 || pos >= fresh.chunks.length
+          || (i > 0 && pos <= t.postings[i - 1]) || !fresh.chunks[pos].tf.has(t.id))) throw new Error('INVALID_C3_POSTING');
+      fresh.termToId.set(t.term, t.id); fresh.idf.push(t.idf); fresh.postings.push(Uint32Array.from(t.postings));
+      fresh.totalPostingEntries += t.postings.length; fresh.maxPostingLength = Math.max(fresh.maxPostingLength, t.postings.length);
+      if (process.memoryUsage().rss > budgetBytes) throw new Error('C3_MEMORY_BUDGET_EXHAUSTED');
+    }
+    let total = 0;
+    for (const c of fresh.chunks) {
+      let norm = 0;
+      for (const [id, f] of c.tf) {
+        if (id >= fresh.idf.length) throw new Error('INVALID_C3_TERM');
+        const w = (1 + Math.log(f)) * fresh.idf[id]; norm += w * w; total++;
+      }
+      if ((Math.sqrt(norm) || 1) !== c.norm) throw new Error('INVALID_C3_NORMALIZATION');
+    }
+    if (fresh.chunks.length !== m.chunks || fresh.idf.length !== m.terms || total !== fresh.totalPostingEntries) throw new Error('INVALID_C3_COUNTS');
+    fresh.postingPayloadBytes = fresh.totalPostingEntries * 4;
+    Object.assign(this, fresh);
   }
 
   search(query: string, eligibleChunkIds: string[], topK: number): EngineSearchHit[] {

@@ -7,6 +7,7 @@ export interface ScientificMetadata {
   doi: string; title: string; authors: string[]; year: number; publisher: string; license: string;
   registry_endpoint: string; verified_at: string;
   acceptance_policy?: 'local_research'; source_id?: string;
+  evidence_role?: 'technical_diagnosis' | 'maintenance' | 'procurement_economics' | 'safety' | 'ai_research';
   source_sha256: string; chunk_id: string; text_sha256: string;
   source_spans: { start: number; end: number; raw_sha256: string }[];
   offset_unit: string;
