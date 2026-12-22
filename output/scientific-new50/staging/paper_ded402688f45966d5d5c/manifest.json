@@ -1,0 +1,1102 @@
+{
+  "slug": "paper_ded402688f45966d5d5c",
+  "title": "What Do Additional Agents Buy? A Controlled Comparison of Single- & Multi-Agent Systems",
+  "scope": "general",
+  "manufacturer": "Not applicable: scientific research, not manufacturer documentation",
+  "publisher": "Not established",
+  "source_host": "doi.org (resolver; original download host not established)",
+  "document_number": "sha256:1aae7983f90a43de40d7a25b65c735817c2d26b8c35af0be051714f48e5a2b59",
+  "revision": "Not stated: source identified by DOI or SHA-256",
+  "url": "https://manualmechanic.invalid/local-source/1aae7983f90a43de40d7a25b65c735817c2d26b8c35af0be051714f48e5a2b59",
+  "source_sha256": "1aae7983f90a43de40d7a25b65c735817c2d26b8c35af0be051714f48e5a2b59",
+  "rights_status": "local_research_unverified",
+  "applicability": [],
+  "bibliography": {
+    "doi": "",
+    "source_id": "sha256:1aae7983f90a43de40d7a25b65c735817c2d26b8c35af0be051714f48e5a2b59",
+    "title": "What Do Additional Agents Buy? A Controlled Comparison of Single- & Multi-Agent Systems",
+    "authors": [
+      "Max Ruiz Luyten",
+      "Rahul Duggal",
+      "Tomas Pfister",
+      "Mihaela van der Schaar",
+      "Jinsung Yoon"
+    ],
+    "year": 2026,
+    "publisher": "Not established",
+    "venue": "arXiv",
+    "license": "Not evaluated: local research policy",
+    "registry_endpoint": "",
+    "verified_at": "2026-12-22T07:49:05.051079+00:00",
+    "acceptance_policy": "local_research",
+    "verification_scope": "Audit core metadata matched to local PDF; license and registry not evaluated"
+  },
+  "content_type": "local_research_source_text",
+  "modification_notice": "Front matter, reference section and trailing matter, repeated margins and extraction noise removed; whitespace/Unicode normalized; page-bounded chunks. Not technical approval.",
+  "sections": [
+    {
+      "section": "1",
+      "heading": "PDF p. 1: Abstract (1aae7983f90a43de:p1:1:48c8d53ae329)",
+      "pdf_page": 1,
+      "printed_page": "not detected; PDF p. 1",
+      "summary": "2026-12-18 What Do Additional Agents Buy? A Controlled Comparison of Single- & Multi-Agent Systems Max Ruiz Luyten1,2,†, Rahul Duggal2, Tomas Pfister2, Mihaela van der Schaar1 and Jinsung Yoon2 1University of Cambridge,2Google Cloud AI Research Should developers optimize a single-agent system (SAS) or build a multi-agent system (MAS)? Intuition suggests that additional agents, through specialized workflows and separate context windows, should im- prove performance by scaling test-time compute, dividing subtasks, and avoiding context contamination; we ask whether an optimized SAS can match those gains on modern backbones. We compare optimized SAS and MAS across reasoning, business automation, document research, and software engineering tasks with Claude Sonnet 4.6 and 5, Gemini 3.8 Flash, and Qwen3-235B. With the newest models tested (Sonnet 5 and Gemini 3.8 Flash), SAS match or beat every MAS across our benchmarks, usually at lower cost (up to three times cheaper) and up to three times lower median latency. In fact, when an optimizer can build either, it explores both but usually returns a SAS, as SAS candidates score best. More generally, on these models, no MAS outperforms running the same workflow in one context, provided the SAS uses the same test-time compute. On SWE-bench Lite, WideSearch, ADRS, and SkyDiscover, our SAS also match or beat human-designed published MAS, including recent systems reporting state-of-the-art or"
+    },
+    {
+      "section": "2",
+      "heading": "PDF p. 1: Abstract (1aae7983f90a43de:p1:2:6473784410b8)",
+      "pdf_page": 1,
+      "printed_page": "not detected; PDF p. 1",
+      "summary": "expert-level results. Across all settings, a MAS outperforms the best SAS only on the older or weaker backbones, Sonnet 4.6 and Qwen3-235B, where fresh subagent contexts counteract early stopping or accuracy plateaus on long trajectories. These results support a practical default on modern backbones: optimize a SAS first, and add agents only when a controlled comparison shows that they help."
+    },
+    {
+      "section": "3",
+      "heading": "PDF p. 1: 1. Introduction (1aae7983f90a43de:p1:3:b6cc314dd7aa)",
+      "pdf_page": 1,
+      "printed_page": "not detected; PDF p. 1",
+      "summary": "1. Introduction Teams of LLM agents, often called multi-agent systems (MAS), are a common design for hard tasks"
+    },
+    {
+      "section": "4",
+      "heading": "PDF p. 1: 1. Introduction (1aae7983f90a43de:p1:4:eed12214f6a2)",
+      "pdf_page": 1,
+      "printed_page": "not detected; PDF p. 1",
+      "summary": "(Zhang et al., 2024; Parmar et al., 2025; Chen et al., 2025; Meng et al., 2026), so much so that"
+    },
+    {
+      "section": "5",
+      "heading": "PDF p. 1: 1. Introduction (1aae7983f90a43de:p1:5:b24466ab5704)",
+      "pdf_page": 1,
+      "printed_page": "not detected; PDF p. 1",
+      "summary": "several automated methods to optimize them have been proposed (Zhang et al., 2025b; Yuan et al., 2026). In such systems, agents take specialized roles, check one another’s work, explore paths in"
+    },
+    {
+      "section": "6",
+      "heading": "PDF p. 1: 1. Introduction (1aae7983f90a43de:p1:6:05d577ab490e)",
+      "pdf_page": 1,
+      "printed_page": "not detected; PDF p. 1",
+      "summary": "parallel, and split larger tasks (Wu et al., 2024; Hong et al., 2024; Du et al., 2024; Anthropic, 2025)."
+    },
+    {
+      "section": "7",
+      "heading": "PDF p. 1: 1. Introduction (1aae7983f90a43de:p1:7:6b56a7781e2a)",
+      "pdf_page": 1,
+      "printed_page": "not detected; PDF p. 1",
+      "summary": "But a single-agent system (SAS) can also plan, use tools, and revise its answer, and evidence suggests a model can play several roles within one context (Wang et al., 2024); furthermore, optimizing a SAS can substantially improve its performance (Agrawal et al., 2026; Park et al., 2026). Clearly,an optimized MAS should beat a weak SAS, but can it also beat an optimized SAS? More specifically, we ask what additional agents provide when both the MAS and SAS receive"
+    },
+    {
+      "section": "8",
+      "heading": "PDF p. 1: 1. Introduction (1aae7983f90a43de:p1:8:17df8a584bb4)",
+      "pdf_page": 1,
+      "printed_page": "not detected; PDF p. 1",
+      "summary": "comparable optimization effort (Figure 1). Prior work attributes MAS gains to a better workflow of"
+    },
+    {
+      "section": "9",
+      "heading": "PDF p. 1: 1. Introduction (1aae7983f90a43de:p1:9:9525c6a1dac6)",
+      "pdf_page": 1,
+      "printed_page": "not detected; PDF p. 1",
+      "summary": "specialized roles, in which agents check one another’s work (Hong et al., 2024; Du et al., 2024); more compute (Anthropic, 2025); independent attempts, whose answers are then aggregated (Wang et al., 2025; Choi et al., 2025); and a fresh context window for each part of a large task (Zhang et al., 2024; Anthropic, 2025). None of these obviously requires separate agents, especially as SAS gain more elaborate tools and behaviors, and we should not assume that a model, like a person, necessarily struggles to switch roles or to temporarily set an earlier attempt aside. In principle, given the same budget, a SAS could play the MAS’s roles in sequence, spend the budget of a second attempt investigating further, and compact earlier turns or keep retrievable notes when a task outgrows its context window. †Work done during an internship at Google Cloud AI Research. arXiv:2612.28759v1 [cs.AI] 17 Dec 2026"
+    },
+    {
+      "section": "10",
+      "heading": "PDF p. 2: 1. Introduction (1aae7983f90a43de:p2:10:9046c3df957f)",
+      "pdf_page": 2,
+      "printed_page": "not detected; PDF p. 2",
+      "summary": "A What changes when agents are added? SAS: one context Search, check and revise. Independent attempts Answer separately; then select. Communicating MAS Exchange evidence; synthesize. B What does optimization find? Dots are complete candidate systems SAS-only MAS-permitted Starting agent Explored system Selected system C Do optimized MAS score higher? Best MAS minus best SAS, in points Sonnet 5 Gemini 3.8 Flash Sonnet 4.6 Qwen3-235B AutomationBench BBEH BrowseComp-Plus SWE-bench Lite Published MAS WideSearch ADRS Gemini 3.1 Pro"
+    },
+    {
+      "section": "11",
+      "heading": "PDF p. 2: 1. Introduction (1aae7983f90a43de:p2:11:980cb857bb93)",
+      "pdf_page": 2,
+      "printed_page": "not detected; PDF p. 2",
+      "summary": "−15 −10 0 +10 +15"
+    },
+    {
+      "section": "12",
+      "heading": "PDF p. 2: 1. Introduction (1aae7983f90a43de:p2:12:a5220c768f31)",
+      "pdf_page": 2,
+      "printed_page": "not detected; PDF p. 2",
+      "summary": "← SAS better MAS better →"
+    },
+    {
+      "section": "13",
+      "heading": "PDF p. 2: 1. Introduction (1aae7983f90a43de:p2:13:453d5ebcadde)",
+      "pdf_page": 2,
+      "printed_page": "not detected; PDF p. 2",
+      "summary": "Figure 1| What additional agents buy, and how we test it. (a)A SAS follows one persistent context,"
+    },
+    {
+      "section": "14",
+      "heading": "PDF p. 2: 1. Introduction (1aae7983f90a43de:p2:14:afce15017535)",
+      "pdf_page": 2,
+      "printed_page": "not detected; PDF p. 2",
+      "summary": "potentially through many turns, while a MAS produces an answer based on two or more separate contexts, whose outputs are aggregated or shared as messages before the answer.(b)Both sides are optimized from the same starting agent (e.g., SAS-only versus MAS-permitted search), selected, and evaluated on separate splits.(c)Best MAS minus best SAS at the base budget across our experiments, including automatically optimized, hand-designed, and single-context systems (Sections 3–5). In a controlled setting, we first compare published SAS and MAS optimizers on three benchmarks: BBEH (Kazemi et al., 2025), AutomationBench (Shepard and Salimans, 2026), and BrowseComp-Plus (Chen et al., 2026b). We also compare hand-designed systems on BrowseComp-Plus and SWE-bench"
+    },
+    {
+      "section": "15",
+      "heading": "PDF p. 2: 1. Introduction (1aae7983f90a43de:p2:15:83425a27c7ca)",
+      "pdf_page": 2,
+      "printed_page": "not detected; PDF p. 2",
+      "summary": "Lite (Jimenez et al., 2024; Badertdinov et al., 2025), spanning Claude Sonnet 4.6 and 5, Gemini 3.8"
+    },
+    {
+      "section": "16",
+      "heading": "PDF p. 2: 1. Introduction (1aae7983f90a43de:p2:16:13925ba908f0)",
+      "pdf_page": 2,
+      "printed_page": "not detected; PDF p. 2",
+      "summary": "Flash, and Qwen3-235B. Finally, we turn to practical comparisons against human-designed published MAS on SWE-bench Lite (Phan et al., 2025), WideSearch (Wong et al., 2025), and systems-research and algorithm-discovery problems from ADRS and SkyDiscover (Cheng et al., 2025; Liu et al., 2026a). Overall, we answer three questions. • Do optimized MAS beat optimized SAS?Not with the newer models.With Sonnet 5 and Gemini 3.8 Flash, automated MAS do not fare better than the best SAS, and when the same optimizer is allowed to build either, it usually returns a SAS. Similarly, on BrowseComp-Plus and SWE-bench Lite, hand-designed SAS match or outperform matched MAS, usually at lower cost and at lower median latency. Throughout our comparisons, a MAS significantly outperforms the best SAS only on the older Sonnet 4.6 and Qwen3-235B (Sections 3–4). • What can separate contexts do that one context cannot?We do not find inherent accuracy gains from separate contexts on newer models.Running each MAS workflow sequentially in one context matches or beats the MAS outside BrowseComp-Plus, and matching test-time compute closestheremainingBrowseComp-PlusgaponSonnet5andGemini3.8Flash. Separatecontexts raise accuracy only on older or weaker backbones during open-ended document search, where fresh subagent contexts overcome early stopping in Sonnet 4.6 and single-context accuracy plateaus in Qwen3-235B (Section 4). • Do the findings extend to human-designed published MAS?Yes.On SWE-bench Lite, an"
+    },
+    {
+      "section": "17",
+      "heading": "PDF p. 2: 1. Introduction (1aae7983f90a43de:p2:17:e3b18914577d)",
+      "pdf_page": 2,
+      "printed_page": "not detected; PDF p. 2",
+      "summary": "optimized SAS outscores HyperAgent, an established human-designed coding MAS (Phan et al., 2025), at two-thirds of its cost. On WideSearch, a SAS with a notebook and compaction matches or outperforms A-MapReduce, a recent MAS that reports SOTA results (Chen et al., 2026a), at about a third of its cost on frontier models. And on four ADRS and five SkyDiscover problems (Cheng et al., 2025; Liu et al., 2026a), a SAS also matches or outperforms ScientistOne’s discovery system (Meng et al., 2026) (Section 5)."
+    },
+    {
+      "section": "18",
+      "heading": "PDF p. 3: 1. Introduction (1aae7983f90a43de:p3:18:1794ba3e8e13)",
+      "pdf_page": 3,
+      "printed_page": "not detected; PDF p. 3",
+      "summary": "Together, these results support a practical recommendation:optimize a SAS before exploring a MAS. A SAS is simpler, usually cheaper and faster at the median, and on newer models, no MAS in our experiments significantly outperforms the best SAS. This is, however, not a broad case against MAS. Parallel subagents can cut tail latency on certain tasks (Section 4.2), and we expect highly parallel MAS designs to result in significant latency improvements, even if at a comparable or lower performance per token. Heterogeneous designs are a separate question: our mixed-capability MAS, a frontier coordinator with cheaper subagents, traded substantial BrowseComp-Plus accuracy for its lower cost (Section 4.2), but heterogeneous MAS or SAS with per-call model routing may still reach new points on the accuracy-vs.-cost Pareto frontier (Chen et al., 2024b; Ong et al., 2025)."
+    },
+    {
+      "section": "19",
+      "heading": "PDF p. 3: 2. Setup and definitions (1aae7983f90a43de:p3:19:08bc2f90c279)",
+      "pdf_page": 3,
+      "printed_page": "not detected; PDF p. 3",
+      "summary": "2. Setup and definitions"
+    },
+    {
+      "section": "20",
+      "heading": "PDF p. 3: 2.1. Single-agent systems, multi-agent systems, and optimization (1aae7983f90a43de:p3:20:73af8fafaa18)",
+      "pdf_page": 3,
+      "printed_page": "not detected; PDF p. 3",
+      "summary": "2.1. Single-agent systems, multi-agent systems, and optimization We refer toa contextas the sequence of messages, tool calls, and tool results that one model instance conditions on while working on a task. Asingle-agent system (SAS)produces its answer from one context, so every model call sees all earlier steps of that context, or a summary of them. It may make any number of model and tool calls, include instructions to play several roles (Wang et al., 2024), revise its own answer (Madaan et al., 2023), and compact its context by replacing earlier turns with a summary. Amulti-agent system (MAS)produces its answer from two or more contexts that are started separately, so each agent sees only its own context and what the others send it (Wu et al., 2024; Anthropic, 2025). In acommunicating MAS, agents exchange messages while they work, as in role-based MAS and debates (Hong et al., 2024; Du et al., 2024). Anindependent-attemptsMAS runs agents separately and combines their answers through a selector or vote, as in self-consistency and repeated sampling (Wang et al., 2023; Brown et al., 2024). We refer tooptimizationas proposing, evaluating, and selecting systems (either SAS or MAS) on development tasks. Published optimizers do this automatically by editing prompts and code, adding or removing subagents, or modifying MAS workflows (Agrawal et al., 2026; Park et al., 2026; Zhang et al., 2025b; Yuan et al., 2026);hand-designedsystems are instead refined iteratively without an"
+    },
+    {
+      "section": "21",
+      "heading": "PDF p. 3: 2.1. Single-agent systems, multi-agent systems, and optimization (1aae7983f90a43de:p3:21:02cf3f6234a9)",
+      "pdf_page": 3,
+      "printed_page": "not detected; PDF p. 3",
+      "summary": "optimizer, on the same development tasks and without viewing test tasks. In practice, an optimizer designed to build MAS (Zhang et al., 2025b; Yuan et al., 2026) can yield a single-context system, so we classify each system by the contexts actually run rather than by whether its optimizer could explore MAS. To ensure a fair comparison, each experiment gives all optimizers the same development tasks and optimization budget (Appendices A.1 and A.3)."
+    },
+    {
+      "section": "22",
+      "heading": "PDF p. 3: 2.2. Benchmarks and test tasks (1aae7983f90a43de:p3:22:45dd5aa86dc7)",
+      "pdf_page": 3,
+      "printed_page": "not detected; PDF p. 3",
+      "summary": "2.2. Benchmarks and test tasks Our benchmark selection follows recent work on MAS and focuses on benchmarks where newer"
+    },
+    {
+      "section": "23",
+      "heading": "PDF p. 3: 2.2. Benchmarks and test tasks (1aae7983f90a43de:p3:23:f14a2699e03a)",
+      "pdf_page": 3,
+      "printed_page": "not detected; PDF p. 3",
+      "summary": "models still have room for improvement (Hu et al., 2026) (Table 1).BBEH(BIG-Bench Extra Hard)"
+    },
+    {
+      "section": "24",
+      "heading": "PDF p. 3: 2.2. Benchmarks and test tasks (1aae7983f90a43de:p3:24:742e753f44ef)",
+      "pdf_page": 3,
+      "printed_page": "not detected; PDF p. 3",
+      "summary": "tests reasoning without tools across 23 task families (Kazemi et al., 2025); EvoMAS, a recent MAS optimizer, also reports results on it (Hu et al., 2026).AutomationBenchasks an agent to carry out business tasks across applications such as a CRM, email, and calendar through APIs, and scores the applications’ final state (Shepard and Salimans, 2026). It is recent and far from saturated, so we use it instead of WorkBench, the tool-use benchmark in EvoMAS and in a recent study of MAS scaling (Hu et al., 2026; Kim et al., 2026).BrowseComp-Plusrequires an agent to find evidence in a fixed document corpus, with answers scored by a model judge (Chen et al., 2026b). Document research is a typical setting for MAS (Anthropic, 2025; Kim et al., 2026), and the same scaling study also uses this benchmark (Kim et al., 2026).SWE-bench Litetests repository-level software engineering on all 300 of its test instances across 12 Python repositories (Jimenez et al., 2024). Because its"
+    },
+    {
+      "section": "25",
+      "heading": "PDF p. 4: 2.2. Benchmarks and test tasks (1aae7983f90a43de:p4:25:16ebbb79ac0a)",
+      "pdf_page": 4,
+      "printed_page": "not detected; PDF p. 4",
+      "summary": "official development split has only 23 instances, we draw additional development instances from SWE-rebench (Badertdinov et al., 2025) and evaluate only on SWE-bench Lite’s 300 test instances."
+    },
+    {
+      "section": "26",
+      "heading": "PDF p. 4: 2.2. Benchmarks and test tasks (1aae7983f90a43de:p4:26:b54f6a61236b)",
+      "pdf_page": 4,
+      "printed_page": "not detected; PDF p. 4",
+      "summary": "Table 1| Benchmarks and experiments.Entries give the section reporting each experiment; –"
+    },
+    {
+      "section": "27",
+      "heading": "PDF p. 4: 2.2. Benchmarks and test tasks (1aae7983f90a43de:p4:27:5f89bc01ab75)",
+      "pdf_page": 4,
+      "printed_page": "not detected; PDF p. 4",
+      "summary": "indicates combinations not run. Details are in Appendices A.2–A.3. Benchmark Automated optimizers Hand-designed SAS vs. MAS Single-context versions Compute scaling Published MAS BBEH §3.2 – §4.1 – – AutomationBench §3.2 – §4.1 – –"
+    },
+    {
+      "section": "28",
+      "heading": "PDF p. 4: 2.2. Benchmarks and test tasks (1aae7983f90a43de:p4:28:f553c03f1819)",
+      "pdf_page": 4,
+      "printed_page": "not detected; PDF p. 4",
+      "summary": "BrowseComp-Plus §3.2 §3.2 §4.1 §4.2 –"
+    },
+    {
+      "section": "29",
+      "heading": "PDF p. 4: 2.2. Benchmarks and test tasks (1aae7983f90a43de:p4:29:f2a8d0c87b73)",
+      "pdf_page": 4,
+      "printed_page": "not detected; PDF p. 4",
+      "summary": "SWE-bench Lite – §3.2 §4.1, §5 §4.2 §5"
+    },
+    {
+      "section": "30",
+      "heading": "PDF p. 4: 2.2. Benchmarks and test tasks (1aae7983f90a43de:p4:30:45df7bf6264a)",
+      "pdf_page": 4,
+      "printed_page": "not detected; PDF p. 4",
+      "summary": "WideSearch – – §4.1, §5 – §5 ADRS & SkyDiscover – – – – §5 We also include two longer-horizon settings with recently published MAS.WideSearchevaluates tables built from many web facts (Wong et al., 2025), while four systems-research problems (ADRS) plus five mathematical and signal-processing problems (SkyDiscover) test how well an agent improves a program against a fixed metric (Cheng et al., 2025; Liu et al., 2026a). These tasks are too long and costly for the iterative evaluations automated optimizers need. We therefore compare hand-built SAS against the published MAS built for them: A-MapReduce (Chen et al., 2026a) and ScientistOne’s discovery system (Meng et al., 2026) (Section 5). On SWE-bench Lite, we likewise compare our optimized SAS against HyperAgent, a human-designed four-role coding MAS (Phan et al., 2025). On each benchmark, thestarting agent S0 is a SAS based on the benchmark’s baseline and prompts, whose scores we report next to every optimized system (Appendix A.4).1 Our experiments span Gemini 3.8 Flash and Claude Sonnet 5 alongside an older generation, Sonnet 4.6, and a weaker open-weight model, Qwen3-235B, to test how model capability shapes the comparison. The ScientistOne evaluation runs on its published backbone, Gemini 3.1 Pro, and a mixed-capability test"
+    },
+    {
+      "section": "31",
+      "heading": "PDF p. 4: 2.2. Benchmarks and test tasks (1aae7983f90a43de:p4:31:7e9ad9a54694)",
+      "pdf_page": 4,
+      "printed_page": "not detected; PDF p. 4",
+      "summary": "in Section 4.2 pairs Sonnet 5 with Claude Haiku 4.5 (Appendix A.3). Before any optimization, we split"
+    },
+    {
+      "section": "32",
+      "heading": "PDF p. 4: 2.2. Benchmarks and test tasks (1aae7983f90a43de:p4:32:3e1f55a9f50e)",
+      "pdf_page": 4,
+      "printed_page": "not detected; PDF p. 4",
+      "summary": "each experiment’s tasks intotraining tasks, on which optimizers revise candidate systems,validation tasks, which choose the system each method returns, andtest tasks(Dwork et al., 2015). Splits are random but balanced across BBEH’s task families and AutomationBench’s domains (Appendix A.2). We compare two systems by their paired difference on the same test tasks: the MAS’s score minus the SAS’s, in percentage points (points), so positive values favor the MAS. Pairing cancels differences in task difficulty, so the difference interval is more precise than the intervals for the two scores. Bracketed ranges are 95% confidence intervals. Result tables color MAS-minus-SAS differences that remain significant after Holm correction (Appendix B) when favoring the SAS or the MAS, and gray otherwise."
+    },
+    {
+      "section": "33",
+      "heading": "PDF p. 4: 3. Do optimized MAS beat optimized SAS? (1aae7983f90a43de:p4:33:9b98220e7820)",
+      "pdf_page": 4,
+      "printed_page": "not detected; PDF p. 4",
+      "summary": "3. Do optimized MAS beat optimized SAS?"
+    },
+    {
+      "section": "34",
+      "heading": "PDF p. 4: 3.1. Optimizers and selection (1aae7983f90a43de:p4:34:22698d1fb4ce)",
+      "pdf_page": 4,
+      "printed_page": "not detected; PDF p. 4",
+      "summary": "3.1. Optimizers and selection We test automated optimization in three steps that progressively isolate the effect of adding agents from differences between optimizers (Appendix A.1).First, ouroptimizer surveycompares published SAS and MAS optimizers under shared optimization budgets. Two optimize SAS fromS0: GEPA (Agrawal et al., 2026) revises instructions, and AutoSaddler (Park et al., 2026) revises both code and 1Reporting S0 alongside every optimized pair makes validation overfitting visible when a selected candidate trailsS0 on the broader test set."
+    },
+    {
+      "section": "35",
+      "heading": "PDF p. 5: 3.1. Optimizers and selection (1aae7983f90a43de:p5:35:4a9d66fe6cff)",
+      "pdf_page": 5,
+      "printed_page": "not detected; PDF p. 5",
+      "summary": "prompts; AFlow (Zhang et al., 2025b) and FlowBank (Yuan et al., 2026) search over MAS workflows from their own templates. We also include a code-editing GEPA variant that edits both code and prompts, either with permission to build MAS (MAS-permitted) or without it (SAS-only). From the returned systems (includingS0 in the SAS pool), we compare the validation winners: theselected SAS and theselected MAS. Because optimizers differ in their templates and search operators, two further designs hold the optimizer and its starting point fixed, varying only what search may build.Second, starting from our strongest SAS on each benchmark (theseed agent), we run code-editing GEPA repeatedly under theMAS-permittedandSAS-onlypolicies to test whether allowing additional agents on top of an optimized SAS helps.Third, starting fromS0, we run AutoSaddler three times underMAS-required (keeping only MAS candidates) versusSAS-onlyto test how the two kinds of search compare under the same optimizer. Sonnet 5 proposes candidate edits for both SAS and MAS searches, holding proposal quality fixed across sides (replicated with Sonnet 4.6 proposing in Appendix C.4)."
+    },
+    {
+      "section": "36",
+      "heading": "PDF p. 5: 3.2. Results (1aae7983f90a43de:p5:36:9beeaf02404b)",
+      "pdf_page": 5,
+      "printed_page": "not detected; PDF p. 5",
+      "summary": "3.2. Results Optimizer survey.With Sonnet 5 and Gemini 3.8 Flash, the selected MAS significantly outperforms"
+    },
+    {
+      "section": "37",
+      "heading": "PDF p. 5: 3.2. Results (1aae7983f90a43de:p5:37:d2efafb184d7)",
+      "pdf_page": 5,
+      "printed_page": "not detected; PDF p. 5",
+      "summary": "the selected SAS only on AutomationBench with Gemini 3.8 Flash (Table 2, top), where that SAS"
+    },
+    {
+      "section": "38",
+      "heading": "PDF p. 5: 3.2. Results (1aae7983f90a43de:p5:38:026931a9164e)",
+      "pdf_page": 5,
+      "printed_page": "not detected; PDF p. 5",
+      "summary": "overfit validation and trails evenS0, and FlowBank’s own workflow run in one context, itself a SAS, matches the MAS (55.5%versus56 .0%; Appendix C.1). The two tie within noise on AutomationBench with Sonnet 5 and on BrowseComp-Plus with Sonnet 5, whereas on BBEH the SAS scores significantly higher on both models (Appendix C.1). Upon inspection, we trace this BBEH SAS lead to a prompt instruction discovered by AutoSaddler that boosts one task family, rather than to single-context superiority itself (Appendix C.2). Sequential subagent handoffs also make the selected MAS 1.2 to 2.7 times slower at the median and up to 2.5 times as costly, so penalizing cost or latency still favors the SAS (Appendix G). Controlled searches.When allowed to build MAS, the MAS-permitted GEPA optimizer explores them, but a MAS rarely wins on validation. On BBEH, 35.0% of its candidates are MAS, yet only 1 of 24 searches returned one; similarly, only 1 of 28 searches returned a MAS on BrowseComp-Plus. Consequently, averaged across Sonnet 5 and Gemini 3.8 Flash, permitting MAS leaves the expected test score of a returned system unchanged (−0.1points on BBEH and+0.3points on BrowseComp-Plus;"
+    },
+    {
+      "section": "39",
+      "heading": "PDF p. 5: 3.2. Results (1aae7983f90a43de:p5:39:e4b8f39943fe)",
+      "pdf_page": 5,
+      "printed_page": "not detected; PDF p. 5",
+      "summary": "Table 11 in Appendix C.3)."
+    },
+    {
+      "section": "40",
+      "heading": "PDF p. 5: 3.2. Results (1aae7983f90a43de:p5:40:79161e561c50)",
+      "pdf_page": 5,
+      "printed_page": "not detected; PDF p. 5",
+      "summary": "Exceptions with Sonnet 4.6.Apart from AutomationBench with Gemini 3.8 Flash, across our comparisons of automatically optimized systems, a MAS significantly outperforms its SAS counterpart only on the older Sonnet 4.6. In the BrowseComp-Plus survey, the selected MAS leads by 4.1 points because SAS optimizers returnedS0 unchanged while separate subagent contexts use more search"
+    },
+    {
+      "section": "41",
+      "heading": "PDF p. 5: 3.2. Results (1aae7983f90a43de:p5:41:a0c6dbe15d60)",
+      "pdf_page": 5,
+      "printed_page": "not detected; PDF p. 5",
+      "summary": "budget by design (Table 2; Section 4). Similarly, when AutoSaddler is forced to build a MAS on BBEH,"
+    },
+    {
+      "section": "42",
+      "heading": "PDF p. 5: 3.2. Results (1aae7983f90a43de:p5:42:12332c5ec42e)",
+      "pdf_page": 5,
+      "printed_page": "not detected; PDF p. 5",
+      "summary": "it beats its SAS-only variant on Sonnet 4.6 alone (+4.5to +7.3points; Table 12). In the winning"
+    },
+    {
+      "section": "43",
+      "heading": "PDF p. 5: 3.2. Results (1aae7983f90a43de:p5:43:ee60d73b7ecc)",
+      "pdf_page": 5,
+      "printed_page": "not detected; PDF p. 5",
+      "summary": "MAS, the gain comes from a reviewer agent that simply repairs malformed final answers. Running that same workflow in one context matches or beats the MAS (Appendix C.4), showing that separate contexts are not causing the gain. Hand-designed systems.Selecting among many candidates on about 100 validation tasks can overfit, as on AutomationBench with Gemini 3.8 Flash and BrowseComp-Plus with Sonnet 5. To test whether automated search misses stronger multi-agent designs, we hand-design a SAS and a"
+    },
+    {
+      "section": "44",
+      "heading": "PDF p. 6: 3.2. Results (1aae7983f90a43de:p6:44:b396c1d19695)",
+      "pdf_page": 6,
+      "printed_page": "not detected; PDF p. 6",
+      "summary": "Table 2| Optimized SAS and MAS.Test score (%) ofS0, the optimized SAS, and the optimized"
+    },
+    {
+      "section": "45",
+      "heading": "PDF p. 6: 3.2. Results (1aae7983f90a43de:p6:45:279026ffa417)",
+      "pdf_page": 6,
+      "printed_page": "not detected; PDF p. 6",
+      "summary": "MAS (best in bold, second-best underlined), and MAS minus SAS in points (Appendix A.2). Top: automated optimizer survey; bottom: hand-designed systems under matched optimization budgets. Benchmark ModelS 0 SAS MAS MAS−SAS (points) Automated optimizer survey"
+    },
+    {
+      "section": "46",
+      "heading": "PDF p. 6: 3.2. Results (1aae7983f90a43de:p6:46:5cff8ea8bf5e)",
+      "pdf_page": 6,
+      "printed_page": "not detected; PDF p. 6",
+      "summary": "AutomationBench Claude Sonnet 5 26.837.533.2 −4.3[−8.0,−0.7]"
+    },
+    {
+      "section": "47",
+      "heading": "PDF p. 6: 3.2. Results (1aae7983f90a43de:p6:47:45c1f4e85c5e)",
+      "pdf_page": 6,
+      "printed_page": "not detected; PDF p. 6",
+      "summary": "Gemini 3.8 Flash 48.5 47.256.0+8.8[+5.2,+12.5]"
+    },
+    {
+      "section": "48",
+      "heading": "PDF p. 6: 3.2. Results (1aae7983f90a43de:p6:48:2c78555aeca1)",
+      "pdf_page": 6,
+      "printed_page": "not detected; PDF p. 6",
+      "summary": "Claude Sonnet 4.6 23.831.826.0 −5.8[−9.2,−2.3]"
+    },
+    {
+      "section": "49",
+      "heading": "PDF p. 6: 3.2. Results (1aae7983f90a43de:p6:49:6b8367019992)",
+      "pdf_page": 6,
+      "printed_page": "not detected; PDF p. 6",
+      "summary": "BBEH Claude Sonnet 5 74.3 77.773.6−4.0[−6.6,−1.4]"
+    },
+    {
+      "section": "50",
+      "heading": "PDF p. 6: 3.2. Results (1aae7983f90a43de:p6:50:260e9b2a3eee)",
+      "pdf_page": 6,
+      "printed_page": "not detected; PDF p. 6",
+      "summary": "Gemini 3.8 Flash 76.582.078.0 −4.0[−5.9,−2.1]"
+    },
+    {
+      "section": "51",
+      "heading": "PDF p. 6: 3.2. Results (1aae7983f90a43de:p6:51:8493e6205291)",
+      "pdf_page": 6,
+      "printed_page": "not detected; PDF p. 6",
+      "summary": "Claude Sonnet 4.6 69.476.074.9 −1.1[−3.7,+1.5]"
+    },
+    {
+      "section": "52",
+      "heading": "PDF p. 6: 3.2. Results (1aae7983f90a43de:p6:52:fe8c21cdda1e)",
+      "pdf_page": 6,
+      "printed_page": "not detected; PDF p. 6",
+      "summary": "BrowseComp-Plus Claude Sonnet 569.367.1 68.4 +1.3[−1.0,+3.6]"
+    },
+    {
+      "section": "53",
+      "heading": "PDF p. 6: 3.2. Results (1aae7983f90a43de:p6:53:9fe893c128ed)",
+      "pdf_page": 6,
+      "printed_page": "not detected; PDF p. 6",
+      "summary": "Gemini 3.8 Flash80.1 80.1– –"
+    },
+    {
+      "section": "54",
+      "heading": "PDF p. 6: 3.2. Results (1aae7983f90a43de:p6:54:cc79903c654f)",
+      "pdf_page": 6,
+      "printed_page": "not detected; PDF p. 6",
+      "summary": "Claude Sonnet 4.6 66.1 66.1 70.2+4.1[+2.1,+6.2]"
+    },
+    {
+      "section": "55",
+      "heading": "PDF p. 6: 3.2. Results (1aae7983f90a43de:p6:55:c15ca21e1e2a)",
+      "pdf_page": 6,
+      "printed_page": "not detected; PDF p. 6",
+      "summary": "Hand-designed systems"
+    },
+    {
+      "section": "56",
+      "heading": "PDF p. 6: 3.2. Results (1aae7983f90a43de:p6:56:b1ae193b3ddf)",
+      "pdf_page": 6,
+      "printed_page": "not detected; PDF p. 6",
+      "summary": "BrowseComp-Plus Claude Sonnet 5 69.379.077.3 −1.7[−3.9,+0.4]"
+    },
+    {
+      "section": "57",
+      "heading": "PDF p. 6: 3.2. Results (1aae7983f90a43de:p6:57:2bee5d84d2c4)",
+      "pdf_page": 6,
+      "printed_page": "not detected; PDF p. 6",
+      "summary": "Gemini 3.8 Flash 80.186.183.4 −2.7[−4.5,−0.9]"
+    },
+    {
+      "section": "58",
+      "heading": "PDF p. 6: 3.2. Results (1aae7983f90a43de:p6:58:dbd67003a5d3)",
+      "pdf_page": 6,
+      "printed_page": "not detected; PDF p. 6",
+      "summary": "Claude Sonnet 4.6 66.175.073.2 −1.8[−4.8,+1.1]"
+    },
+    {
+      "section": "59",
+      "heading": "PDF p. 6: 3.2. Results (1aae7983f90a43de:p6:59:b51ce00852ed)",
+      "pdf_page": 6,
+      "printed_page": "not detected; PDF p. 6",
+      "summary": "SWE-bench Lite Claude Sonnet 5 73.5 74.372.7−1.7[−5.8,+1.4]"
+    },
+    {
+      "section": "60",
+      "heading": "PDF p. 6: 3.2. Results (1aae7983f90a43de:p6:60:2db49fe014ed)",
+      "pdf_page": 6,
+      "printed_page": "not detected; PDF p. 6",
+      "summary": "Gemini 3.8 Flash 61.069.866.8 −3.0[−6.3,−1.3]"
+    },
+    {
+      "section": "61",
+      "heading": "PDF p. 6: 3.2. Results (1aae7983f90a43de:p6:61:a4642b4ad297)",
+      "pdf_page": 6,
+      "printed_page": "not detected; PDF p. 6",
+      "summary": "Claude Sonnet 4.667.066.8 65.3−1.5[−3.3,0.0]"
+    },
+    {
+      "section": "62",
+      "heading": "PDF p. 6: 3.2. Results (1aae7983f90a43de:p6:62:20c25de25148)",
+      "pdf_page": 6,
+      "printed_page": "not detected; PDF p. 6",
+      "summary": "Qwen3-235B29.8 29.828.7 −1.2[−4.3,+4.0]"
+    },
+    {
+      "section": "63",
+      "heading": "PDF p. 6: 3.2. Results (1aae7983f90a43de:p6:63:bdef0ffc50e7)",
+      "pdf_page": 6,
+      "printed_page": "not detected; PDF p. 6",
+      "summary": "S0 won SAS validation (SAS=S 0) in the BrowseComp-Plus survey (Gemini 3.8 Flash, Sonnet 4.6) and on SWE-bench Lite"
+    },
+    {
+      "section": "64",
+      "heading": "PDF p. 6: 3.2. Results (1aae7983f90a43de:p6:64:fa39b1e7b1f4)",
+      "pdf_page": 6,
+      "printed_page": "not detected; PDF p. 6",
+      "summary": "(Qwen3-235B); – indicates all optimizers returned a SAS."
+    },
+    {
+      "section": "65",
+      "heading": "PDF p. 6: 3.2. Results (1aae7983f90a43de:p6:65:aeb00b06bb4a)",
+      "pdf_page": 6,
+      "printed_page": "not detected; PDF p. 6",
+      "summary": "MAS under comparable budgets on BrowseComp-Plus and SWE-bench Lite (Table 2, bottom). On"
+    },
+    {
+      "section": "66",
+      "heading": "PDF p. 6: 3.2. Results (1aae7983f90a43de:p6:66:aee6fe7bac8f)",
+      "pdf_page": 6,
+      "printed_page": "not detected; PDF p. 6",
+      "summary": "BrowseComp-Plus,aparallel-researchMASthatdispatchesconcurrentsubagentsbeatstheunoptimized S0 with Sonnet 5 (Appendix C.5), showing how comparing an engineered MAS against a plainS0 can overstate the inherent benefit of multiple agents. Once it undergoes optimization, the SAS matches"
+    },
+    {
+      "section": "67",
+      "heading": "PDF p. 6: 3.2. Results (1aae7983f90a43de:p6:67:c99c93c556e2)",
+      "pdf_page": 6,
+      "printed_page": "not detected; PDF p. 6",
+      "summary": "the MAS on Claude Sonnet 4.6 and 5, and significantly beats it on Gemini 3.8 Flash (Appendix C.5)."
+    },
+    {
+      "section": "68",
+      "heading": "PDF p. 6: 3.2. Results (1aae7983f90a43de:p6:68:52d0a7544084)",
+      "pdf_page": 6,
+      "printed_page": "not detected; PDF p. 6",
+      "summary": "The same pattern holds on SWE-bench Lite, where our MAS separates repository localization and fault specification from patch editing (Appendix C.5). On Gemini 3.8 Flash, the MAS beatsS0 by 5.8 points before SAS optimization. Matched SAS optimization, however, raises accuracy by 8.8 points,"
+    },
+    {
+      "section": "69",
+      "heading": "PDF p. 6: 3.2. Results (1aae7983f90a43de:p6:69:45eba184f910)",
+      "pdf_page": 6,
+      "printed_page": "not detected; PDF p. 6",
+      "summary": "leaving the SAS ahead of the MAS (Table 2, bottom). Optimization on both sides changes scores far"
+    },
+    {
+      "section": "70",
+      "heading": "PDF p. 6: 3.2. Results (1aae7983f90a43de:p6:70:cf9731c0becb)",
+      "pdf_page": 6,
+      "printed_page": "not detected; PDF p. 6",
+      "summary": "less on Claude Sonnet 4.6 and 5 and Qwen3-235B. Even so, the SAS matches or leads the MAS across all four models at equal or lower cost and lower latency (Appendix G). We also testClaude Codewith subagents enabled, which also fails to outperform our SAS, incurring a higher cost (Appendix C.5)."
+    },
+    {
+      "section": "71",
+      "heading": "PDF p. 6: 4. What can separate contexts do that one context cannot? (1aae7983f90a43de:p6:71:37f85c607e5a)",
+      "pdf_page": 6,
+      "printed_page": "not detected; PDF p. 6",
+      "summary": "4. What can separate contexts do that one context cannot?"
+    },
+    {
+      "section": "72",
+      "heading": "PDF p. 6: 4.1. Running MAS workflows in one context (1aae7983f90a43de:p6:72:e69faf3a1d85)",
+      "pdf_page": 6,
+      "printed_page": "not detected; PDF p. 6",
+      "summary": "4.1. Running MAS workflows in one context Section 3 compares separately optimized systems, which still differ in their prompts and workflows. To test directly whether any helpful MAS behavior requires separate contexts, we hold the workflow, prompts, tools, and budget fixed and vary only whether agents run in isolated contexts. Following OneFlow (Xu et al., 2026), we run each MAS’s exact program as sequential turns of one continuing context (itssingle-context version) across Section 3’s systems and two published MAS from Section 5."
+    },
+    {
+      "section": "73",
+      "heading": "PDF p. 7: 4.1. Running MAS workflows in one context (1aae7983f90a43de:p7:73:638410f58949)",
+      "pdf_page": 7,
+      "printed_page": "not detected; PDF p. 7",
+      "summary": "Table 3| MAS vs. their single-context versions.MAS minus its single-context version (points) across"
+    },
+    {
+      "section": "74",
+      "heading": "PDF p. 7: 4.1. Running MAS workflows in one context (1aae7983f90a43de:p7:74:a682b4f78041)",
+      "pdf_page": 7,
+      "printed_page": "not detected; PDF p. 7",
+      "summary": "our benchmarks (Appendices D and F). Benchmark MAS Sonnet 5 Gemini 3.8 Flash Sonnet 4.6 Qwen3-235B"
+    },
+    {
+      "section": "75",
+      "heading": "PDF p. 7: 4.1. Running MAS workflows in one context (1aae7983f90a43de:p7:75:160c2ff4ba8d)",
+      "pdf_page": 7,
+      "printed_page": "not detected; PDF p. 7",
+      "summary": "AutomationBench Selected−5.2[−8.7,−1.7] +0.5[−2.0,+3.0] −5.2[−8.7,−1.8]–"
+    },
+    {
+      "section": "76",
+      "heading": "PDF p. 7: 4.1. Running MAS workflows in one context (1aae7983f90a43de:p7:76:865a26d52f2f)",
+      "pdf_page": 7,
+      "printed_page": "not detected; PDF p. 7",
+      "summary": "MAS-required+4.3[−5.5,+14.3] +0.8[−1.1,+2.7] +0.8[−1.3,+2.9]–"
+    },
+    {
+      "section": "77",
+      "heading": "PDF p. 7: 4.1. Running MAS workflows in one context (1aae7983f90a43de:p7:77:415aabb679ec)",
+      "pdf_page": 7,
+      "printed_page": "not detected; PDF p. 7",
+      "summary": "BBEH Selected−0.1[−0.9,+0.8] −1.4[−2.1,−0.7] +0.5[−0.4,+1.3] +2.2[−1.6,+6.1]"
+    },
+    {
+      "section": "78",
+      "heading": "PDF p. 7: 4.1. Running MAS workflows in one context (1aae7983f90a43de:p7:78:c7e57e102f80)",
+      "pdf_page": 7,
+      "printed_page": "not detected; PDF p. 7",
+      "summary": "MAS-required+0.4[−0.7,+1.5] +0.5[−0.4,+1.5] −1.8[−3.0,−0.5] +1.0[−0.6,+2.6]"
+    },
+    {
+      "section": "79",
+      "heading": "PDF p. 7: 4.1. Running MAS workflows in one context (1aae7983f90a43de:p7:79:66f5d198ae30)",
+      "pdf_page": 7,
+      "printed_page": "not detected; PDF p. 7",
+      "summary": "BrowseComp-Plus Selected+2.9[+0.5,+5.3]–+3.6[+1.5,+5.8]–"
+    },
+    {
+      "section": "80",
+      "heading": "PDF p. 7: 4.1. Running MAS workflows in one context (1aae7983f90a43de:p7:80:de3d9f800367)",
+      "pdf_page": 7,
+      "printed_page": "not detected; PDF p. 7",
+      "summary": "Parallel-research+7.0[+5.0,+9.1] −0.5[−2.1,+1.2] +4.5[+1.9,+7.1]–"
+    },
+    {
+      "section": "81",
+      "heading": "PDF p. 7: 4.1. Running MAS workflows in one context (1aae7983f90a43de:p7:81:fb7d738f7e55)",
+      "pdf_page": 7,
+      "printed_page": "not detected; PDF p. 7",
+      "summary": "SWE-bench Lite Hand-designed−0.5[−1.8,+2.1] −3.0[−6.5,−0.2] −1.0[−3.3,+1.1] +2.5[−2.1,+9.4]"
+    },
+    {
+      "section": "82",
+      "heading": "PDF p. 7: 4.1. Running MAS workflows in one context (1aae7983f90a43de:p7:82:aa852bc8c6e1)",
+      "pdf_page": 7,
+      "printed_page": "not detected; PDF p. 7",
+      "summary": "HyperAgent – –−1.7[−4.8,+1.6]–"
+    },
+    {
+      "section": "83",
+      "heading": "PDF p. 7: 4.1. Running MAS workflows in one context (1aae7983f90a43de:p7:83:35efea9b3ac6)",
+      "pdf_page": 7,
+      "printed_page": "not detected; PDF p. 7",
+      "summary": "WideSearch Ported A-MapReduce+1.8[−2.2,+5.9] −10.8[−16.2,−5.5] −11.2[−17.2,−5.3] +0.9[−2.0,+3.8]"
+    },
+    {
+      "section": "84",
+      "heading": "PDF p. 7: 4.1. Running MAS workflows in one context (1aae7983f90a43de:p7:84:ad6ee6d3dbbf)",
+      "pdf_page": 7,
+      "printed_page": "not detected; PDF p. 7",
+      "summary": "– indicates all optimizers returned a SAS or the model was not run. On WideSearch, the single-context version also reads web pages differently (Appendix F.2). If role specialization, self-critique, or staged verification works inherently better on isolated contexts, the MAS should beat its single-context version. Outside BrowseComp-Plus, no MAS significantly outperforms its single-context version on any"
+    },
+    {
+      "section": "85",
+      "heading": "PDF p. 7: 4.1. Running MAS workflows in one context (1aae7983f90a43de:p7:85:c520d86566da)",
+      "pdf_page": 7,
+      "printed_page": "not detected; PDF p. 7",
+      "summary": "model, and several score significantly worse (Table 3). Across reasoning, business automation,"
+    },
+    {
+      "section": "86",
+      "heading": "PDF p. 7: 4.1. Running MAS workflows in one context (1aae7983f90a43de:p7:86:d664cd618e5d)",
+      "pdf_page": 7,
+      "printed_page": "not detected; PDF p. 7",
+      "summary": "software engineering, and table construction, one continuing context is sufficient to execute multi-role workflows, review steps, and staged plans at least as accurately as separate agents, while avoiding handoff loss when subagents drop needed context. BrowseComp-Plus on Claude Sonnet 4.6 and 5 is the only exception: both the selected MAS and the parallel-research MAS significantly beat their single-context versions (+2.9to +7.0points;"
+    },
+    {
+      "section": "87",
+      "heading": "PDF p. 7: 4.1. Running MAS workflows in one context (1aae7983f90a43de:p7:87:460c9c2183ef)",
+      "pdf_page": 7,
+      "printed_page": "not detected; PDF p. 7",
+      "summary": "Table 3). When three research phases share one growing context, Sonnet 5 curtails later phases early,"
+    },
+    {
+      "section": "88",
+      "heading": "PDF p. 7: 4.1. Running MAS workflows in one context (1aae7983f90a43de:p7:88:ee418d02e24b)",
+      "pdf_page": 7,
+      "printed_page": "not detected; PDF p. 7",
+      "summary": "averaging roughly 10, 4, and 3 model calls across the three phases versus 12 to 13 per subagent in"
+    },
+    {
+      "section": "89",
+      "heading": "PDF p. 7: 4.1. Running MAS workflows in one context (1aae7983f90a43de:p7:89:37fa99437693)",
+      "pdf_page": 7,
+      "printed_page": "not detected; PDF p. 7",
+      "summary": "separate contexts (Appendix D). Separate contexts on BrowseComp-Plus therefore act as an implicit mechanism to spend more test-time compute, motivating a direct test of whether one context matches a MAS once both spend the same compute budget."
+    },
+    {
+      "section": "90",
+      "heading": "PDF p. 7: 4.2. How should extra compute be spent? (1aae7983f90a43de:p7:90:dec4b8f16cfd)",
+      "pdf_page": 7,
+      "printed_page": "not detected; PDF p. 7",
+      "summary": "4.2. How should extra compute be spent? To separate fresh contexts from test-time compute (Liu et al., 2026b; Li et al., 2026), we compare four designs on BrowseComp-Plus at 1×, 2×, and 4×budgets (Appendix E): • Base agent(1×, SAS): Section 3’s hand-designed SAS. In one context, it searches and reads documents, checks every constraint of the query against opened passages, and resumes search before answering if any constraint remains unverified (Appendix C.5). • Continuation agent(2× and 4×, SAS): extends the base agent with an iterative check-and- search loop in one compacting context. After drafting an initial answer, it audits that answer for unverified constraints or open alternatives and runs follow-up search rounds until confident or out of budget. • Attempts with selection(2× and 4×, MAS): runs two or four independent copies of the 1× base agent in separate contexts, then passes their answers, reports, and retrieved passages to a selector agent. • Communicating MAS(1×, 2×, and 4×, MAS): follows the same multi-round audit-and-search loop as the continuation agent, but a coordinator dispatches three parallel researcher subagents in separate contexts and synthesizes their findings."
+    },
+    {
+      "section": "91",
+      "heading": "PDF p. 8: 4.2. How should extra compute be spent? (1aae7983f90a43de:p8:91:99a52e2c3bc0)",
+      "pdf_page": 8,
+      "printed_page": "not detected; PDF p. 8",
+      "summary": "Table 4| Scaling with budget on BrowseComp-Plus.Accuracy (%) on 368 test queries (120 for"
+    },
+    {
+      "section": "92",
+      "heading": "PDF p. 8: 4.2. How should extra compute be spent? (1aae7983f90a43de:p8:92:2ea076f13056)",
+      "pdf_page": 8,
+      "printed_page": "not detected; PDF p. 8",
+      "summary": "Qwen3-235B),meancostperquery(US$)inparentheses, anddifferencefromthebaseorcontinuation agent in points (model calls and latencies in Appendix E). Sonnet 5 Gemini 3.8 Flash Sonnet 4.6 Qwen3-235B System Acc. ($) Diff. Acc. ($) Diff. Acc. ($) Diff. Acc. ($) Diff. 1×budget"
+    },
+    {
+      "section": "93",
+      "heading": "PDF p. 8: 4.2. How should extra compute be spent? (1aae7983f90a43de:p8:93:c7b9934ae2c4)",
+      "pdf_page": 8,
+      "printed_page": "not detected; PDF p. 8",
+      "summary": "Base 78.0 (1.24) – 87.5 (0.45) – 76.4 (3.08) – 17.5 (0.52) –"
+    },
+    {
+      "section": "94",
+      "heading": "PDF p. 8: 4.2. How should extra compute be spent? (1aae7983f90a43de:p8:94:010bc7e98964)",
+      "pdf_page": 8,
+      "printed_page": "not detected; PDF p. 8",
+      "summary": "MAS 66.8 (0.90)−11.1[−15.5,−6.8]86.1 (0.47)−1.4[−3.8,+1.1]66.3 (2.84)−10.1[−14.1,−6.3]31.7 (0.37)+14.2[+6.7,+21.7]"
+    },
+    {
+      "section": "95",
+      "heading": "PDF p. 8: 4.2. How should extra compute be spent? (1aae7983f90a43de:p8:95:af3dc8794049)",
+      "pdf_page": 8,
+      "printed_page": "not detected; PDF p. 8",
+      "summary": "2×budget"
+    },
+    {
+      "section": "96",
+      "heading": "PDF p. 8: 4.2. How should extra compute be spent? (1aae7983f90a43de:p8:96:5824717cb13b)",
+      "pdf_page": 8,
+      "printed_page": "not detected; PDF p. 8",
+      "summary": "Cont. 82.6 (2.60) – 90.2 (0.65) – 77.2 (4.51) – 21.7 (1.11) –"
+    },
+    {
+      "section": "97",
+      "heading": "PDF p. 8: 4.2. How should extra compute be spent? (1aae7983f90a43de:p8:97:a1ce359edcb4)",
+      "pdf_page": 8,
+      "printed_page": "not detected; PDF p. 8",
+      "summary": "2 att. 84.2 (2.62)+1.6[−1.6,+4.6]87.2 (0.95)−3.0[−5.4,−0.5]81.3 (6.09)+4.1[+0.8,+7.3]21.7 (1.10)0.0[−6.7,+7.5]"
+    },
+    {
+      "section": "98",
+      "heading": "PDF p. 8: 4.2. How should extra compute be spent? (1aae7983f90a43de:p8:98:0a8db916e9c4)",
+      "pdf_page": 8,
+      "printed_page": "not detected; PDF p. 8",
+      "summary": "MAS 83.7 (3.03)+1.1[−1.9,+4.4]89.1 (0.80)−1.1[−3.3,+1.1]80.4 (6.87)+3.3[−0.3,+6.8]34.2 (0.99)+12.5[+5.0,+20.0]"
+    },
+    {
+      "section": "99",
+      "heading": "PDF p. 8: 4.2. How should extra compute be spent? (1aae7983f90a43de:p8:99:014b99a963a7)",
+      "pdf_page": 8,
+      "printed_page": "not detected; PDF p. 8",
+      "summary": "4×budget"
+    },
+    {
+      "section": "100",
+      "heading": "PDF p. 8: 4.2. How should extra compute be spent? (1aae7983f90a43de:p8:100:9da628385d6b)",
+      "pdf_page": 8,
+      "printed_page": "not detected; PDF p. 8",
+      "summary": "Cont. 85.3 (3.10) – 90.5 (0.76) – 77.2 (6.14) – 21.7 (1.65) –"
+    },
+    {
+      "section": "101",
+      "heading": "PDF p. 8: 4.2. How should extra compute be spent? (1aae7983f90a43de:p8:101:3573767590f5)",
+      "pdf_page": 8,
+      "printed_page": "not detected; PDF p. 8",
+      "summary": "4 att. 87.0 (5.32)+1.6[−1.4,+4.6]89.4 (1.93)−1.1[−3.3,+1.1]84.0 (12.17)+6.8[+3.3,+10.3]26.7 (2.21)+5.0[−2.5,+12.5]"
+    },
+    {
+      "section": "102",
+      "heading": "PDF p. 8: 4.2. How should extra compute be spent? (1aae7983f90a43de:p8:102:b046f6e90abe)",
+      "pdf_page": 8,
+      "printed_page": "not detected; PDF p. 8",
+      "summary": "MAS 87.0 (4.14)+1.6[−1.6,+4.9]90.2 (1.25)−0.3[−2.2,+1.6]82.6 (9.91)+5.4[+1.9,+9.0]37.5 (2.02)+15.8[+7.5,+24.2]"
+    },
+    {
+      "section": "103",
+      "heading": "PDF p. 8: 4.2. How should extra compute be spent? (1aae7983f90a43de:p8:103:b93de9ec50c0)",
+      "pdf_page": 8,
+      "printed_page": "not detected; PDF p. 8",
+      "summary": "Newer models scale well in one context.On Gemini 3.8 Flash and Sonnet 5, explicit continuation in one compacting context matches both the communicating MAS and independent attempts at 2×"
+    },
+    {
+      "section": "104",
+      "heading": "PDF p. 8: 4.2. How should extra compute be spent? (1aae7983f90a43de:p8:104:daeab96de8df)",
+      "pdf_page": 8,
+      "printed_page": "not detected; PDF p. 8",
+      "summary": "and 4× (Table 4). Conversely, running that multi-round MAS at the 1× budget splits 60 model calls"
+    },
+    {
+      "section": "105",
+      "heading": "PDF p. 8: 4.2. How should extra compute be spent? (1aae7983f90a43de:p8:105:7a48299abf0e)",
+      "pdf_page": 8,
+      "printed_page": "not detected; PDF p. 8",
+      "summary": "across rounds and researchers, starving each context of verification turns and hurting accuracy on"
+    },
+    {
+      "section": "106",
+      "heading": "PDF p. 8: 4.2. How should extra compute be spent? (1aae7983f90a43de:p8:106:7d5a8d273c73)",
+      "pdf_page": 8,
+      "printed_page": "not detected; PDF p. 8",
+      "summary": "Sonnet 4.6, Sonnet 5, and Gemini 3.8 Flash (significantly so on Claude Sonnet 4.6 and 5)."
+    },
+    {
+      "section": "107",
+      "heading": "PDF p. 8: 4.2. How should extra compute be spent? (1aae7983f90a43de:p8:107:83bf70bbbefd)",
+      "pdf_page": 8,
+      "printed_page": "not detected; PDF p. 8",
+      "summary": "Cost and tail latency.On Sonnet 5 and Gemini 3.8 Flash, under shared model-call limits, the MAS costs 1.2 to 1.6 times as much as the continuation agent. A SAS reuses most of its prefix from the cache at reduced rates, whereas a MAS writes each subagent context fresh and generates 1.7 times as many output tokens in handoff reports (Appendix G). Because its researchers query documents concurrently, however, the MAS’s 90th-percentile latency is 0.68 to 0.88 times that of the SAS. Older or weaker backbones benefit from fresh contexts in open-ended search.Whether a SAS converts a larger budget into higher accuracy depends on its ability to sustain a long single-context investigation. Running these frontier-tuned systems on Sonnet 4.6, the continuation agent stops early and its accuracy stays flat across budgets, so independent attempts and subagents both raise accuracy by spending the unused budget. On Qwen3-235B, the continuation agent uses the increased budget but plateaus in accuracy, whereas dividing the search into narrower subagent subtasks significantly"
+    },
+    {
+      "section": "108",
+      "heading": "PDF p. 8: 4.2. How should extra compute be spent? (1aae7983f90a43de:p8:108:f416ba520654)",
+      "pdf_page": 8,
+      "printed_page": "not detected; PDF p. 8",
+      "summary": "raises accuracy as budget increases (Table 4; Appendix E). Across our four models, the 4× MAS gain"
+    },
+    {
+      "section": "109",
+      "heading": "PDF p. 8: 4.2. How should extra compute be spent? (1aae7983f90a43de:p8:109:c9aa2574ff0b)",
+      "pdf_page": 8,
+      "printed_page": "not detected; PDF p. 8",
+      "summary": "over continuation shrinks monotonically with model capability:+15.8points on Qwen3-235B,+5.4"
+    },
+    {
+      "section": "110",
+      "heading": "PDF p. 8: 4.2. How should extra compute be spent? (1aae7983f90a43de:p8:110:c08f917f3eb3)",
+      "pdf_page": 8,
+      "printed_page": "not detected; PDF p. 8",
+      "summary": "on Sonnet 4.6,+1.6on Sonnet 5, and−0.3on Gemini 3.8 Flash. This behavior contrasts with settings"
+    },
+    {
+      "section": "111",
+      "heading": "PDF p. 8: 4.2. How should extra compute be spent? (1aae7983f90a43de:p8:111:a580586df33e)",
+      "pdf_page": 8,
+      "printed_page": "not detected; PDF p. 8",
+      "summary": "where there is external feedback indicating whether further effort is needed, such as in SWE-bench Lite: guided by failing tests, Sonnet 4.6 sustains effort and matches the MAS (Appendix E.2). Mixed-capability MAS.A natural reason to use a MAS is to pair a frontier coordinator with cheaper worker subagents. As a small check on one such setting, we combine a Sonnet 5 coordinator with"
+    },
+    {
+      "section": "112",
+      "heading": "PDF p. 8: 4.2. How should extra compute be spent? (1aae7983f90a43de:p8:112:0fff31c76185)",
+      "pdf_page": 8,
+      "printed_page": "not detected; PDF p. 8",
+      "summary": "parallel Haiku 4.5 researchers at 1×and 2×budgets on BrowseComp-Plus (Appendix E.3). Relative"
+    },
+    {
+      "section": "113",
+      "heading": "PDF p. 8: 4.2. How should extra compute be spent? (1aae7983f90a43de:p8:113:c6a345156b6d)",
+      "pdf_page": 8,
+      "printed_page": "not detected; PDF p. 8",
+      "summary": "to just 2× Haiku 4.5 continuation, the Sonnet 5 coordinator raises accuracy by+20.4points, and"
+    },
+    {
+      "section": "114",
+      "heading": "PDF p. 8: 4.2. How should extra compute be spent? (1aae7983f90a43de:p8:114:ca4b5d7c3d11)",
+      "pdf_page": 8,
+      "printed_page": "not detected; PDF p. 8",
+      "summary": "compared with the Sonnet 5 SAS, this MAS cuts cost to 0.39× and 0.56× but scores much lower. In fact, the Sonnet 5 base agent beats the 2× mixed MAS on both accuracy and cost. Of course, this is a small test in one setting, so we make no general claim about heterogeneous MAS; comparing broader mixed-model MAS designs against mixed-model optimized SAS is an open direction for future work."
+    },
+    {
+      "section": "115",
+      "heading": "PDF p. 9: 5. Can SAS match the performance of published MAS? (1aae7983f90a43de:p9:115:a582ea17d334)",
+      "pdf_page": 9,
+      "printed_page": "not detected; PDF p. 9",
+      "summary": "5. Can SAS match the performance of published MAS? Beyond our own hand-designed systems, we test whether SAS also match human-designed published MAS, including a more established SWE-bench MAS and two more recent systems reporting state-of- the-art results on long-horizon tasks."
+    },
+    {
+      "section": "116",
+      "heading": "PDF p. 9: 5.1. HyperAgent on SWE-bench Lite (1aae7983f90a43de:p9:116:ebc007d47022)",
+      "pdf_page": 9,
+      "printed_page": "not detected; PDF p. 9",
+      "summary": "5.1. HyperAgent on SWE-bench Lite HyperAgent is a published human-designed MAS that orchestrates Planner, Navigator, Editor, and Executor subagents in separate contexts (Phan et al., 2025). We test our optimized SAS from Section 3 against HyperAgent on Sonnet 4.6 on SWE-bench Lite (Appendix F.1). Our SAS achieves66.2%at"
+    },
+    {
+      "section": "117",
+      "heading": "PDF p. 9: 5.1. HyperAgent on SWE-bench Lite (1aae7983f90a43de:p9:117:6aa352adc560)",
+      "pdf_page": 9,
+      "printed_page": "not detected; PDF p. 9",
+      "summary": "US$0.87 per instance versus60.0%at US$1.29 for HyperAgent, a MAS-minus-SAS difference of−6.2"
+    },
+    {
+      "section": "118",
+      "heading": "PDF p. 9: 5.1. HyperAgent on SWE-bench Lite (1aae7983f90a43de:p9:118:cdb0627c5e17)",
+      "pdf_page": 9,
+      "printed_page": "not detected; PDF p. 9",
+      "summary": "points[−8.1,− 1.6]. HyperAgent also scores−1.7points [−4.8,+ 1.6] relative to its own single-context"
+    },
+    {
+      "section": "119",
+      "heading": "PDF p. 9: 5.1. HyperAgent on SWE-bench Lite (1aae7983f90a43de:p9:119:42c168260df3)",
+      "pdf_page": 9,
+      "printed_page": "not detected; PDF p. 9",
+      "summary": "version, so isolating its four roles across subagents raises cost without improving accuracy."
+    },
+    {
+      "section": "120",
+      "heading": "PDF p. 9: 5.2. WideSearch (1aae7983f90a43de:p9:120:922635d94264)",
+      "pdf_page": 9,
+      "printed_page": "not detected; PDF p. 9",
+      "summary": "5.2. WideSearch Task and published MAS.WideSearch asks an agent to assemble a table of up to 1,458 rows from many separately found facts (Wong et al., 2025), a long-horizon task where fresh context windows should help. A-MapReduce, a MAS built for this benchmark, splits the table into batches for parallel map agents that read model-summarized web pages and merges their rows (Chen et al., 2026a). Notebook SAS and matched optimization.We built a SAS for this benchmark, thenotebook agent: it records rows and sources in a host-rendered notebook, recalls read passages on demand, and compacts its context near 90,000 estimated tokens. For fairness, we optimized the notebook agent across five iterations on 32 development tasks with Sonnet 5, and likewise optimized A-MapReduce across five iterations with adaptations for each model (Appendix F.2). Alongside both optimized systems, we evaluate A-MapReduce as published (ported A-MapReduce) and its single-context version, theprocedure in one context, with compaction. Higher accuracy at one-third the cost and lower median latency.Across all four models, our"
+    },
+    {
+      "section": "121",
+      "heading": "PDF p. 9: 5.2. WideSearch (1aae7983f90a43de:p9:121:df1c56ff4914)",
+      "pdf_page": 9,
+      "printed_page": "not detected; PDF p. 9",
+      "summary": "SAS notebook agent matches or outperforms both the original and optimized A-MapReduce (Table 5),"
+    },
+    {
+      "section": "122",
+      "heading": "PDF p. 9: 5.2. WideSearch (1aae7983f90a43de:p9:122:74559abac673)",
+      "pdf_page": 9,
+      "printed_page": "not detected; PDF p. 9",
+      "summary": "at roughly a third of the cost on the frontier models. Although A-MapReduce runs map workers in parallel, its median time is 1.2 to 2.9 times slower on the frontier models: manager decomposition, page summarization, and row merging multiply total work to roughly five times as many model calls. A-MapReduce also trails its own procedure in one context on Gemini 3.8 Flash and Sonnet 4.6. Compaction avoids large context windows.The notebook agent does not rely on an uncompacted"
+    },
+    {
+      "section": "123",
+      "heading": "PDF p. 9: 5.2. WideSearch (1aae7983f90a43de:p9:123:7fbfdbcd01a9)",
+      "pdf_page": 9,
+      "printed_page": "not detected; PDF p. 9",
+      "summary": "long context window: it compacts in 79 to 93% of runs, keeping median peak prompts at 132,000 to"
+    },
+    {
+      "section": "124",
+      "heading": "PDF p. 9: 5.2. WideSearch (1aae7983f90a43de:p9:124:64929111d55a)",
+      "pdf_page": 9,
+      "printed_page": "not detected; PDF p. 9",
+      "summary": "160,000 tokens (Appendix A.3)."
+    },
+    {
+      "section": "125",
+      "heading": "PDF p. 9: 5.3. ScientistOne’s discovery system on ADRS and SkyDiscover (1aae7983f90a43de:p9:125:4b49ca521281)",
+      "pdf_page": 9,
+      "printed_page": "not detected; PDF p. 9",
+      "summary": "5.3. ScientistOne’s discovery system on ADRS and SkyDiscover Systems and benchmarks.ScientistOne is a four-stage research pipeline whose core program- evolution engine is its Stage 2 parallel multi-agent discovery system, which explores five branches across five iterations using ideator, solver, auditor, and checkpointer roles (Meng et al., 2026). To isolate this discovery system, our SAS runs ScientistOne’s solver with its coding tools and context compaction as one continuing context, guided by a plan, hypothesis table, and evidence log. Both systems run on Gemini 3.1 Pro with the same task specification and evaluation budget. We evaluate five runs per system on the four ADRS systems problems (Cheng et al., 2025) that ScientistOne was developed on. We also compare an independent SAS we built separately, and test ScientistOne’s discovery system against our SAS on five SkyDiscover problems (Liu et al., 2026a) (Appendix F.3)."
+    },
+    {
+      "section": "126",
+      "heading": "PDF p. 10: 5.3. ScientistOne’s discovery system on ADRS and SkyDiscover (1aae7983f90a43de:p10:126:51c258e1329c)",
+      "pdf_page": 10,
+      "printed_page": "not detected; PDF p. 10",
+      "summary": "Table 5| WideSearch.Row F1 and item F1 (%, best in bold), mean cost per task (US$), and Row F1"
+    },
+    {
+      "section": "127",
+      "heading": "PDF p. 10: 5.3. ScientistOne’s discovery system on ADRS and SkyDiscover (1aae7983f90a43de:p10:127:294f5702bf67)",
+      "pdf_page": 10,
+      "printed_page": "not detected; PDF p. 10",
+      "summary": "differences (points) across four models (Appendix F). System / comparison Sonnet 5 Gemini"
+    },
+    {
+      "section": "128",
+      "heading": "PDF p. 10: 3.8 Flash Sonnet 4.6 Qwen3-235B (1aae7983f90a43de:p10:128:384b281d3569)",
+      "pdf_page": 10,
+      "printed_page": "not detected; PDF p. 10",
+      "summary": "3.8 Flash Sonnet 4.6 Qwen3-235B Row F1 / item F1 (%) and mean cost per task (US$)"
+    },
+    {
+      "section": "129",
+      "heading": "PDF p. 10: 3.8 Flash Sonnet 4.6 Qwen3-235B (1aae7983f90a43de:p10:129:11caf69a009c)",
+      "pdf_page": 10,
+      "printed_page": "not detected; PDF p. 10",
+      "summary": "Notebook agent (SAS)49.5 / 73.8($3.14)52.3 / 75.9($2.64)48.4 / 73.8($6.64)19.9 / 45.1($1.07)"
+    },
+    {
+      "section": "130",
+      "heading": "PDF p. 10: 3.8 Flash Sonnet 4.6 Qwen3-235B (1aae7983f90a43de:p10:130:53f546f4aa7e)",
+      "pdf_page": 10,
+      "printed_page": "not detected; PDF p. 10",
+      "summary": "Optimized A-MapReduce 43.9 / 66.0 ($8.94) 49.0 / 72.2 ($8.53) 43.1 / 64.0 ($21.48) 13.0 / 37.0 ($0.71)"
+    },
+    {
+      "section": "131",
+      "heading": "PDF p. 10: 3.8 Flash Sonnet 4.6 Qwen3-235B (1aae7983f90a43de:p10:131:b6c2f444ab4c)",
+      "pdf_page": 10,
+      "printed_page": "not detected; PDF p. 10",
+      "summary": "Ported A-MapReduce 43.7 / 64.5 ($13.76) 31.3 / 45.4 ($7.67) 30.0 / 42.0 ($16.61) 12.8 / 37.5 ($0.31)"
+    },
+    {
+      "section": "132",
+      "heading": "PDF p. 10: 3.8 Flash Sonnet 4.6 Qwen3-235B (1aae7983f90a43de:p10:132:cd30503cf181)",
+      "pdf_page": 10,
+      "printed_page": "not detected; PDF p. 10",
+      "summary": "Procedure in one context 41.8 / 66.5 ($2.69) 42.0 / 64.0 ($1.64) 37.8 / 54.6 ($6.45) 11.9 / 33.6 ($0.33)"
+    },
+    {
+      "section": "133",
+      "heading": "PDF p. 10: 3.8 Flash Sonnet 4.6 Qwen3-235B (1aae7983f90a43de:p10:133:bdc1fcfad58b)",
+      "pdf_page": 10,
+      "printed_page": "not detected; PDF p. 10",
+      "summary": "Row F1 differences Optimized A-MapReduce− SAS"
+    },
+    {
+      "section": "134",
+      "heading": "PDF p. 10: 3.8 Flash Sonnet 4.6 Qwen3-235B (1aae7983f90a43de:p10:134:61a9f07efa16)",
+      "pdf_page": 10,
+      "printed_page": "not detected; PDF p. 10",
+      "summary": "−5.6[−9.5,−1.9] −3.3[−7.0,+0.4] −5.3[−9.2,−1.7] −6.9[−10.2,−3.8]"
+    },
+    {
+      "section": "135",
+      "heading": "PDF p. 10: 3.8 Flash Sonnet 4.6 Qwen3-235B (1aae7983f90a43de:p10:135:8b43ea6c75da)",
+      "pdf_page": 10,
+      "printed_page": "not detected; PDF p. 10",
+      "summary": "A-MapReduce−SAS−5.9[−10.2,−1.9] −21.0[−26.8,−15.5] −18.4[−24.0,−13.1] −7.1[−10.8,−3.6]"
+    },
+    {
+      "section": "136",
+      "heading": "PDF p. 10: 3.8 Flash Sonnet 4.6 Qwen3-235B (1aae7983f90a43de:p10:136:b0af85321eb0)",
+      "pdf_page": 10,
+      "printed_page": "not detected; PDF p. 10",
+      "summary": "Optimized−A-MapReduce+0.3[−2.7,+3.6] +17.7[+12.5,+23.1] +13.1[+8.3,+18.2] +0.2[−2.9,+3.2]"
+    },
+    {
+      "section": "137",
+      "heading": "PDF p. 10: 3.8 Flash Sonnet 4.6 Qwen3-235B (1aae7983f90a43de:p10:137:74465d2aa4f2)",
+      "pdf_page": 10,
+      "printed_page": "not detected; PDF p. 10",
+      "summary": "A-MapReduce−one context+1.8[−2.2,+5.9] −10.8[−16.2,−5.5] −11.2[−17.2,−5.3] +0.9[−2.0,+3.8]"
+    },
+    {
+      "section": "138",
+      "heading": "PDF p. 10: 3.8 Flash Sonnet 4.6 Qwen3-235B (1aae7983f90a43de:p10:138:8f1b8364d850)",
+      "pdf_page": 10,
+      "printed_page": "not detected; PDF p. 10",
+      "summary": "Optimized A-MapReduce− ported one context"
+    },
+    {
+      "section": "139",
+      "heading": "PDF p. 10: 3.8 Flash Sonnet 4.6 Qwen3-235B (1aae7983f90a43de:p10:139:17f44fc04ba7)",
+      "pdf_page": 10,
+      "printed_page": "not detected; PDF p. 10",
+      "summary": "+2.1[−1.2,+5.4] +7.0[+3.0,+11.0] −1.4[−6.2,+3.6] +1.1[−2.0,+4.2]"
+    },
+    {
+      "section": "140",
+      "heading": "PDF p. 10: 3.8 Flash Sonnet 4.6 Qwen3-235B (1aae7983f90a43de:p10:140:275387bf55a6)",
+      "pdf_page": 10,
+      "printed_page": "not detected; PDF p. 10",
+      "summary": "Table 6| ScientistOne’s discovery system and our SAS with Gemini 3.1 Pro.Raw metrics and"
+    },
+    {
+      "section": "141",
+      "heading": "PDF p. 10: 3.8 Flash Sonnet 4.6 Qwen3-235B (1aae7983f90a43de:p10:141:8fbfa3d9be57)",
+      "pdf_page": 10,
+      "printed_page": "not detected; PDF p. 10",
+      "summary": "mean improvement over the initial program (points, five runs per problem; bold marks the better evaluated system) on four ADRS problems and five SkyDiscover problems (Appendix F.3). ScientistOne discovery (MAS) SAS Problem Initial Published Mean Best Impr. Mean Best Impr."
+    },
+    {
+      "section": "142",
+      "heading": "PDF p. 10: 3.8 Flash Sonnet 4.6 Qwen3-235B (1aae7983f90a43de:p10:142:d3201e3c95b3)",
+      "pdf_page": 10,
+      "printed_page": "not detected; PDF p. 10",
+      "summary": "Cloudcast (↓) 1035.14 618.08 620.68618.0740.0618.07 618.07 40.3"
+    },
+    {
+      "section": "143",
+      "heading": "PDF p. 10: 3.8 Flash Sonnet 4.6 Qwen3-235B (1aae7983f90a43de:p10:143:3d001635f10d)",
+      "pdf_page": 10,
+      "printed_page": "not detected; PDF p. 10",
+      "summary": "EPLB (↑) 0.1264 0.1459 0.1381 0.1451 9.20.1451 0.1452 14.8"
+    },
+    {
+      "section": "144",
+      "heading": "PDF p. 10: 3.8 Flash Sonnet 4.6 Qwen3-235B (1aae7983f90a43de:p10:144:0e27addfe549)",
+      "pdf_page": 10,
+      "printed_page": "not detected; PDF p. 10",
+      "summary": "LLM-SQL (↑) 0.6756 0.7222 0.7171 0.7265 6.20.7277 0.7314 7.7"
+    },
+    {
+      "section": "145",
+      "heading": "PDF p. 10: 3.8 Flash Sonnet 4.6 Qwen3-235B (1aae7983f90a43de:p10:145:61e016b587be)",
+      "pdf_page": 10,
+      "printed_page": "not detected; PDF p. 10",
+      "summary": "Transaction scheduling (↑) 2702 3906 3671 3999 35.93772 4119 39.6"
+    },
+    {
+      "section": "146",
+      "heading": "PDF p. 10: 3.8 Flash Sonnet 4.6 Qwen3-235B (1aae7983f90a43de:p10:146:7d1b01de53a4)",
+      "pdf_page": 10,
+      "printed_page": "not detected; PDF p. 10",
+      "summary": "SkyDiscover (5 problems) – – – – 60.8 – –74.6 Higher program improvements, even at equal spend.On all four ADRS problems, our single- context adaptation matches or beats ScientistOne’s discovery system, and the independent SAS leads on average, trailing within noise only on LLM-SQL (Tables 6 and 20). Because longer prompts push 17.5% of SAS model calls into Gemini 3.1 Pro’s long-context rate, we also cap SAS runs at ScientistOne’s per-problem dollar spend, which still leaves the SAS ahead on every ADRS problem"
+    },
+    {
+      "section": "147",
+      "heading": "PDF p. 10: 3.8 Flash Sonnet 4.6 Qwen3-235B (1aae7983f90a43de:p10:147:16801536b3a7)",
+      "pdf_page": 10,
+      "printed_page": "not detected; PDF p. 10",
+      "summary": "and on SkyDiscover (Table 20). At cost parity, our SAS leads on all five SkyDiscover problems, and its"
+    },
+    {
+      "section": "148",
+      "heading": "PDF p. 10: 3.8 Flash Sonnet 4.6 Qwen3-235B (1aae7983f90a43de:p10:148:a72531ebe2e7)",
+      "pdf_page": 10,
+      "printed_page": "not detected; PDF p. 10",
+      "summary": "best programs also match or surpass the human SOTA reference scores in Liu et al. (2026a) on all four mathematical problems (Appendix F.3)."
+    },
+    {
+      "section": "149",
+      "heading": "PDF p. 10: 6. Related work (1aae7983f90a43de:p10:149:fba359f15802)",
+      "pdf_page": 10,
+      "printed_page": "not detected; PDF p. 10",
+      "summary": "6. Related work Test-time compute.Repeated sampling, voting, and search improve accuracy as inference compute grows (Wang et al., 2023; Brown et al., 2024; Snell et al., 2025), but extra compute does not help automatically (Chen et al., 2024a): agents need an explicit procedure to spend a larger budget well (Zhu et al., 2025; Liu et al., 2026b; Li et al., 2026). Here we test whether spending that budget effectively requires multiple agents or whether one continuing context suffices. MAS and their automatic design.Recent optimizers search automatically over multi-agent prompts, graphs, code, and workflows (Zhuge et al., 2024; Hu et al., 2025; Zhang et al., 2025b,a; Zhou et al., 2026; Yuan et al., 2026), while parallel work optimizes SAS prompts and controller code"
+    },
+    {
+      "section": "150",
+      "heading": "PDF p. 11: 6. Related work (1aae7983f90a43de:p11:150:a9cfc5353600)",
+      "pdf_page": 11,
+      "printed_page": "not detected; PDF p. 11",
+      "summary": "(Agrawal et al., 2026; Park et al., 2026). Our survey evaluates representative methods from both lines under shared task-evaluation budgets. Do MAS help?Failure analyses trace multi-agent breakdowns to design, coordination, and verification errors (Cemri et al., 2025), and prior work suggests that majority voting alone accounts for most gains attributed to multi-agent debate (Choi et al., 2025; Jwalapuram et al., 2026). More broadly, recent studies find that MAS gains depend strongly on the task and interaction structure (Kim et al., 2026; Zhang et al., 2026; Yoon et al., 2026). Closest to ours, OneFlow runs MAS workflows in one context (Xu et al., 2026), and recent studies compare SAS and MAS at equal token or inference cost (Tran and Kiela, 2026; Dylan et al., 2026). We add matched optimization of both sides with published SAS and MAS optimizers, so that gains from optimization are not credited to additional agents, a comparison across model generations that shows where MAS still help, and head-to-head tests against human-designed published MAS, including state-of-the-art systems."
+    },
+    {
+      "section": "151",
+      "heading": "PDF p. 11: 7. Conclusion (1aae7983f90a43de:p11:151:25af982a5907)",
+      "pdf_page": 11,
+      "printed_page": "not detected; PDF p. 11",
+      "summary": "7. Conclusion What, then, do additional agents buy? Most gains credited to MAS come from stronger workflows and fuller use of test-time compute rather than from separate contexts themselves. Designing a MAS often makes structured steps such as planning, verification, and format repair explicit, yet running that same workflow in one continuing context matches or beats the MAS while avoiding handoff loss and prompt-cache misses. Fresh subagent contexts do raise accuracy in open-ended search when a model struggles to sustain a long investigation, overcoming early stopping on Sonnet 4.6 and accuracy plateaus on Qwen3-235B. Yet on Sonnet 5 and Gemini 3.8 Flash, explicit continuation and context compaction scale compute just as well in one context. On these models, parallel subagents mainly buy lower tail latency when subtasks run concurrently, at the price of higher cost. Because modern frontier models can already switch roles, verify their own drafts, and compact long contexts effectively, adding agents rarely buys higher accuracy. Across Sonnet 5 and Gemini 3.8 Flash, no optimized MAS significantly outperforms the best SAS, and our SAS match or beat human- designed published MAS (including recent state-of-the-art systems) at up to three times lower cost. Separate contexts remain useful where one context is inherently limited, most clearly concurrency: a MAS may not buy more accuracy per token or dollar, but it can buy performance per unit of time."
+    },
+    {
+      "section": "152",
+      "heading": "PDF p. 11: 7. Conclusion (1aae7983f90a43de:p11:152:86eda2b56256)",
+      "pdf_page": 11,
+      "printed_page": "not detected; PDF p. 11",
+      "summary": "Routing subtasks across models of different cost and capability also remains promising (Chen et al., 2024b; Ong et al., 2025); our mixed-capability check covers only one coordinator–worker pairing. For general agent design on modern frontier models, however, the evidence points to a sensible default: optimize a SAS thoroughly first, and add agents only when a controlled comparison shows they earn their complexity.2 2A reader might reasonably ask whether our expectations unconsciously favored SAS when designing systems. Several experimental controls guard against this risk: Section 3 leads with automated optimizers under minimal human intervention, and Section 4.1 applies a mechanical conversion that runs each MAS in one context. Section 5 further evaluates published MAS engineered by their original authors, providing broad evidence that does not depend on our own engineering."
+    }
+  ]
+}

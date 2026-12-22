@@ -1,0 +1,1704 @@
+{
+  "slug": "paper_563989b5be7c8877788d",
+  "title": "An interpretable algorithm unrolling network inspired by Laplace norm for fault diagnosis of rotating machinery",
+  "scope": "general",
+  "manufacturer": "Not applicable: scientific research, not manufacturer documentation",
+  "publisher": "Not established",
+  "source_host": "doi.org (resolver; original download host not established)",
+  "document_number": "sha256:25d075461b968aa11b6f7de0217e7d9759f26becdfcbf1365cf76ee437e81e6b",
+  "revision": "Not stated: source identified by DOI or SHA-256",
+  "url": "https://manualmechanic.invalid/local-source/25d075461b968aa11b6f7de0217e7d9759f26becdfcbf1365cf76ee437e81e6b",
+  "source_sha256": "25d075461b968aa11b6f7de0217e7d9759f26becdfcbf1365cf76ee437e81e6b",
+  "rights_status": "local_research_unverified",
+  "applicability": [],
+  "bibliography": {
+    "doi": "",
+    "source_id": "sha256:25d075461b968aa11b6f7de0217e7d9759f26becdfcbf1365cf76ee437e81e6b",
+    "title": "An interpretable algorithm unrolling network inspired by Laplace norm for fault diagnosis of rotating machinery",
+    "authors": [
+      "Haoran Sun",
+      "Jinduo Zhang",
+      "Tianyu Han",
+      "Lei Qian",
+      "Xi Shi"
+    ],
+    "year": 2026,
+    "publisher": "Not established",
+    "venue": "arXiv",
+    "license": "Not evaluated: local research policy",
+    "registry_endpoint": "",
+    "verified_at": "2026-12-22T07:48:35.824147+00:00",
+    "acceptance_policy": "local_research",
+    "verification_scope": "Audit core metadata matched to local PDF; license and registry not evaluated"
+  },
+  "content_type": "local_research_source_text",
+  "modification_notice": "Front matter, reference section and trailing matter, repeated margins and extraction noise removed; whitespace/Unicode normalized; page-bounded chunks. Not technical approval.",
+  "sections": [
+    {
+      "section": "1",
+      "heading": "PDF p. 1: Abstract (25d075461b968aa1:p1:1:2590b449a3a8)",
+      "pdf_page": 1,
+      "printed_page": "not detected; PDF p. 1",
+      "summary": "Graphical Abstract An interpretable algorithm unrolling network inspired by Laplace norm for fault diagnosis of rotating machinery Haoran Sun, Jinduo Zhang, Tianyu Han, Lei Qian, Xi Shi arXiv:2612.30547v1 [cs.NI] 18 Dec 2026"
+    },
+    {
+      "section": "2",
+      "heading": "PDF p. 2: Abstract (25d075461b968aa1:p2:2:c380cceccada)",
+      "pdf_page": 2,
+      "printed_page": "not detected; PDF p. 2",
+      "summary": "Highlights An interpretable algorithm unrolling network inspired by Laplace norm for fault diagnosis of rotating machinery Haoran Sun, Jinduo Zhang, Tianyu Han, Lei Qian, Xi Shi •Iterative difference soft thresholding is unrolled into an interpretable network. •A multi-layer energy module exploits sparse features across unrolling layers. •LaplaceMENet achieves high accuracy under various noise levels and sample sizes."
+    },
+    {
+      "section": "3",
+      "heading": "PDF p. 3: Abstract (25d075461b968aa1:p3:3:6d61d0f4373c)",
+      "pdf_page": 3,
+      "printed_page": "not detected; PDF p. 3",
+      "summary": "An interpretable algorithm unrolling network inspired by Laplace norm for fault diagnosis of rotating machinery Haoran Sun, Jinduo Zhang, Tianyu Han, Lei Qian and Xi Shi∗ School of Mechanical Engineering, Shanghai Jiao Tong University, 200240, Shanghai, China ARTICLE INFO Keywords: Algorithm unrolling Fault diagnosis Interpretable neural network Laplace norm Rotating machinery ABSTRACT When applying intelligent fault diagnosis (IFD) to rotating machinery, most conventional deep learning models suffer from limited interpretability in their architectural design. To address this issue,thisstudyproposesaninterpretableunrollingnetworkinspiredbytheLaplacenorm,called theLaplaceMENet.First,theiterativedifferencesoftthresholding(IDST)algorithmforsolving the sparse coding optimization problem with Laplace norm regularization is unrolled into a neural network architecture. The features extracted at each unrolling layer can be directly inter- preted as sparse coefficients. Second, a multi-layer energy extraction mechanism is introduced to fully exploit the sparse features obtained from multiple unrolling layers. Since the backbone of LaplaceMENet inherits the prior knowledge from regularization Laplace norm minimization problem, the proposed network is inherently interpretable. Finally, extensive experiments on the PU bearing, WT-Planetary gearbox, and BJTU-RAO bogie datasets demonstrate that, comparedwithseveralstate-of-the-artIFDmodels,LaplaceMENetachievessuperiordiagnostic"
+    },
+    {
+      "section": "4",
+      "heading": "PDF p. 3: Abstract (25d075461b968aa1:p3:4:fd40cd416aa6)",
+      "pdf_page": 3,
+      "printed_page": "not detected; PDF p. 3",
+      "summary": "performance across different training set sizes and noise levels."
+    },
+    {
+      "section": "5",
+      "heading": "PDF p. 3: 1. Introduction (25d075461b968aa1:p3:5:615b5fcf0f9b)",
+      "pdf_page": 3,
+      "printed_page": "not detected; PDF p. 3",
+      "summary": "1. Introduction Effective intelligent fault diagnosis (IFD) models can assist maintenance in making reliable decisions by rapidly identifying fault types and fault locations, thereby enabling timely maintenance actions and reducing maintenance costs [1, 2]. Consequently, the development of reliable IFD models for rotating machinery has attracted significant attention in both academia and industry [3, 4]. Generic deep learning (DL) models, such as convolutional neural network (CNN), residual network (ResNet), Transformer, and their variants, have been widely applied to IFD of rotating machinery. However, the architectures of these models are predominantly designed through empirical trial- and-error or by incorporating architectural components from existing networks [5]. Consequently, conventional DL modelsgenerallylackinherentinterpretabilityintheirarchitecturaldesign,whichlimitstheirfurtherdevelopmentand deployment in fault diagnosis of rotating machinery. Interpretable neural networks have attracted increasing attention because they can provide more reliable and trustworthydiagnosticresults[6].Existinginterpretablemodelscangenerallybeclassifiedintotwocategories,namely post hoc interpretability and ante hoc interpretability [7, 8]. Regarding post hoc interpretability, class activation mapping (CAM)-based techniques and its variants are used to identify the regions of the input signal that contribute"
+    },
+    {
+      "section": "6",
+      "heading": "PDF p. 3: 1. Introduction (25d075461b968aa1:p3:6:7c4ac5b18d59)",
+      "pdf_page": 3,
+      "printed_page": "not detected; PDF p. 3",
+      "summary": "most to diagnostic decisions, thereby explaining the underlying basis of the model predictions [9, 10]. Besides, SHapley Additive exPlanations (SHAP) has also been introduced to evaluate the importance of frequency-domain information [11]. However, these visualization-based approaches are applicable only to trained models and do not provide interpretability for the architectural design itself. Therefore, they offer limited insights for improving model architectures or guiding the development of more interpretable diagnostic frameworks [12]. Ante hoc interpretability aims to improve model transparency from the perspective of architectural design. Motivated by regular convolution mechanisms, several studies have incorporated domain knowledge from signal processing into deep learning models by replacing conventional convolutional kernels with physically meaningful wavelets or Sinc functions. So, the convolution results exhibit explicit physical interpretations, thereby improving the interpretability of the feature extraction process. For example, Zhong et al. [13] designed a convolutional layer based ∗Corresponding author haoransun@sjtu.edu.cn(H. Sun);mezhangjd@sjtu.edu.cn(J. Zhang);tianyuhan@sjtu.edu.cn(T. Han); kaede@sjtu.edu.cn(L. Qian);xishi@sjtu.edu.cn(X. Shi)"
+    },
+    {
+      "section": "7",
+      "heading": "PDF p. 3: 1. Introduction (25d075461b968aa1:p3:7:d7b74e05c3c1)",
+      "pdf_page": 3,
+      "printed_page": "not detected; PDF p. 3",
+      "summary": "ORCID(s):0000-0003-4736-4963(H. Sun);0009-0005-5123-9964(J. Zhang);0000-0002-6837-4901(T. Han);"
+    },
+    {
+      "section": "8",
+      "heading": "PDF p. 3: 1. Introduction (25d075461b968aa1:p3:8:fd1ad1efdc29)",
+      "pdf_page": 3,
+      "printed_page": "not detected; PDF p. 3",
+      "summary": "0009-0002-2428-4602(L. Qian);0000-0002-5613-7861(X. Shi)"
+    },
+    {
+      "section": "9",
+      "heading": "PDF p. 4: 1. Introduction (25d075461b968aa1:p4:9:57f6c81691b4)",
+      "pdf_page": 4,
+      "printed_page": "not detected; PDF p. 4",
+      "summary": "on the Sinc function, enabling the extraction of both high-frequency and low-frequency features through multi-scale convolutionalkernels.Renetal.[14]parameterizedtheDb6waveletusingthreetrainablefactors—scaling,translation, andflipping—andproposedaconvolutionalneuralnetworkbasedonlearnableDaubechieswaveletsforfaultdiagnosis ofhigh-speedtrainbogies.Lietal.[15]proposedWaveletKernelNet(WKN),whichreplacesthefirstlayerofstandard CNNorResNetarchitectureswithwavelet-basedconvolutionallayers,suchasMorletandMexhatwavelets.Chenetal. [16]proposedatime-frequencynetwork(TFN),whichembedstime-frequencytransform(TFT),suchastheshort-time Fouriertransform(STFT)orchirplettransform(CT),intoconvolutionallayersastrainablepreprocessingmodules.The main limitation of these models is that interpretable convolutional layers are typically introduced only in the first or the initial few layers, while the remaining network components follow CNN or ResNet architectures. As a result, the overall interpretability of the model is weakened. In recent years, algorithm unrolling networks provide a new perspective on ante hoc interpretability by unrolling eachiterationofaniterativeoptimizationalgorithmintoanetworklayer[17].GregorandLeCun[18]werethefirstto unrolltheiterativesoftthresholdingalgorithm(ISTA)intoaneuralnetworkarchitecturereferredtoasthelearnedISTA (LISTA). The learnable parameters in algorithm unrolling networks are obtained by parameterizing the predefined"
+    },
+    {
+      "section": "10",
+      "heading": "PDF p. 4: 1. Introduction (25d075461b968aa1:p4:10:98b04415518e)",
+      "pdf_page": 4,
+      "printed_page": "not detected; PDF p. 4",
+      "summary": "parameters of the raw iterative algorithm. Moreover, the network architecture is directly derived from iterative algorithms,therebyeffectivelyaddressingthelackoftransparencyinmostneuralnetworks[19].Anetal.[20]proposed NISTA-Net, which was constructed by unrolling the nested iterative soft thresholding algorithm (NISTA) and applied tointelligentfaultdiagnosis(IFD)ofrotatingmachinery.Raoetal.[21]unrolledtheconvolutionaliterativeshrinkage- thresholding algorithm (CISTA) for the convolutional sparse coding optimization problem into a neural network named CISTA-Net. Wang et al. [22] presented LWU-Net by unrolling the lifting wavelet sparse denoising model with learnable lifting-wavelet dictionaries. These learnable dictionaries provide an accurate and efficient representation of fault features while requiring fewer trainable parameters. Yuan et al. [23] unrolled the alternating direction method of multipliers (ADMM) algorithm for the generalized convolutional sparse coding (GCSC) optimization problem into a neural network termed GADMM-Net. By revisiting the sparse coding optimization problem and its associated iterative algorithms, other unrolled architectures can be derived, which have the potential to further improve diagnostic performance [23]. Recently, regularization Laplace norm minimization problem has been demonstrated to be effective in sparse signal extraction"
+    },
+    {
+      "section": "11",
+      "heading": "PDF p. 4: 1. Introduction (25d075461b968aa1:p4:11:d896144449a3)",
+      "pdf_page": 4,
+      "printed_page": "not detected; PDF p. 4",
+      "summary": "[24]. Inspired by this property, an algorithm unrolling network termed LaplaceMENet is developed, which integrates a Laplace norm unrolled module with a multi-layer energy extraction module. First, the iterative difference soft thresholding(IDST)algorithmisintroducedtosolvethisnonconvexoptimizationproblem.Byunrollingeachiteration of IDST algorithm into a network layer, the Laplace norm unrolled module is obtained. Furthermore, to fully exploit sparsefeatureinformationfrommultipleunrollinglayers,amulti-layerenergyextractionmoduleisintroduced.Finally, the proposed network is trained using a joint loss function consisting of a classification loss (i.e., cross-entropy loss) and a reconstruction loss (i.e., mean squared error (MSE) loss). The main contributions of this article are presented below. (1) AnovelLaplacenormunrolledmoduleisproposedbyunrollingtheIDSTalgorithmintoanetworkarchitecture. Tothebestofourknowledge,thisisthefirststudytounrolltheIDSTalgorithmforregularizationLaplacenorm minimization problem into an interpretable neural network architecture for IFD. (2) Each layer of Laplace norm unrolled module extracts features that can be explicitly interpreted as sparse coefficients with clear physical meaning. Meanwhile, a multi-layer energy extraction module is introduced to fully exploit multi-layer features. (3) Based on Laplace norm unrolled module and multi-layer energy extraction module, an interpretable fault"
+    },
+    {
+      "section": "12",
+      "heading": "PDF p. 4: 1. Introduction (25d075461b968aa1:p4:12:ed437e90d3ba)",
+      "pdf_page": 4,
+      "printed_page": "not detected; PDF p. 4",
+      "summary": "diagnosis network named LaplaceMENet is constructed. Extensive experiments are conducted on two bearing datasets and one planetary gearbox dataset. The results demonstrate that LaplaceMENet exhibits well feature extraction capability and diagnostic performance. Therestofthisstudyisasfollows.Section2introducesthebasictheoryofthesparsecodingoptimizationproblem with Laplace norm regularization. Section 3 presents the proposed LaplaceMENet and detailed principles. In section 4, the performance of the proposed network is thoroughly investigated and comprehensively compared with some state-of-the-art IFD models from multiple perspectives. Section 5 concludes the contents of the study."
+    },
+    {
+      "section": "13",
+      "heading": "PDF p. 5: 1. Introduction (25d075461b968aa1:p5:13:e94585ccb152)",
+      "pdf_page": 5,
+      "printed_page": "not detected; PDF p. 5",
+      "summary": "Figure 1:Comparison of Laplace norm and thel0-norm."
+    },
+    {
+      "section": "14",
+      "heading": "PDF p. 5: 2. Preliminary (25d075461b968aa1:p5:14:02ee47b382bf)",
+      "pdf_page": 5,
+      "printed_page": "not detected; PDF p. 5",
+      "summary": "2. Preliminary"
+    },
+    {
+      "section": "15",
+      "heading": "PDF p. 5: 2.1. Sparse coding optimization problem with Laplace norm regularization (25d075461b968aa1:p5:15:dc7ca66b2e45)",
+      "pdf_page": 5,
+      "printed_page": "not detected; PDF p. 5",
+      "summary": "2.1. Sparse coding optimization problem with Laplace norm regularization"
+    },
+    {
+      "section": "16",
+      "heading": "PDF p. 5: 2.1. Sparse coding optimization problem with Laplace norm regularization (25d075461b968aa1:p5:16:7e814081f724)",
+      "pdf_page": 5,
+      "printed_page": "not detected; PDF p. 5",
+      "summary": "In the field of fault diagnosis, assuming the measured vibration signaly∈Rn can be modeled as"
+    },
+    {
+      "section": "17",
+      "heading": "PDF p. 5: 2.1. Sparse coding optimization problem with Laplace norm regularization (25d075461b968aa1:p5:17:b02d6b7abcfa)",
+      "pdf_page": 5,
+      "printed_page": "not detected; PDF p. 5",
+      "summary": "y=Ax+ε, (1)"
+    },
+    {
+      "section": "18",
+      "heading": "PDF p. 5: 2.1. Sparse coding optimization problem with Laplace norm regularization (25d075461b968aa1:p5:18:4be157008d6f)",
+      "pdf_page": 5,
+      "printed_page": "not detected; PDF p. 5",
+      "summary": "whereA∈R n×m denotes the dictionary,x∈R m denotes the sparse representation corresponding to the signal where"
+    },
+    {
+      "section": "19",
+      "heading": "PDF p. 5: 2.1. Sparse coding optimization problem with Laplace norm regularization (25d075461b968aa1:p5:19:b53eaceefed6)",
+      "pdf_page": 5,
+      "printed_page": "not detected; PDF p. 5",
+      "summary": "m<n, andεdenotes the background noise."
+    },
+    {
+      "section": "20",
+      "heading": "PDF p. 5: 2.1. Sparse coding optimization problem with Laplace norm regularization (25d075461b968aa1:p5:20:43d183ed5b06)",
+      "pdf_page": 5,
+      "printed_page": "not detected; PDF p. 5",
+      "summary": "The Laplace norm is a nonconvex norm to relax thel0-norm‖x‖ 0, and is defined as"
+    },
+    {
+      "section": "21",
+      "heading": "PDF p. 5: 2.1. Sparse coding optimization problem with Laplace norm regularization (25d075461b968aa1:p5:21:7d59dada402c)",
+      "pdf_page": 5,
+      "printed_page": "not detected; PDF p. 5",
+      "summary": "|||x|||γ ="
+    },
+    {
+      "section": "22",
+      "heading": "PDF p. 5: 2.1. Sparse coding optimization problem with Laplace norm regularization (25d075461b968aa1:p5:22:5085d4d8c40b)",
+      "pdf_page": 5,
+      "printed_page": "not detected; PDF p. 5",
+      "summary": "m∑"
+    },
+    {
+      "section": "23",
+      "heading": "PDF p. 5: 2.1. Sparse coding optimization problem with Laplace norm regularization (25d075461b968aa1:p5:23:3762bf925b6f)",
+      "pdf_page": 5,
+      "printed_page": "not detected; PDF p. 5",
+      "summary": "i=1"
+    },
+    {
+      "section": "24",
+      "heading": "PDF p. 5: 2.1. Sparse coding optimization problem with Laplace norm regularization (25d075461b968aa1:p5:24:f95fe5884d56)",
+      "pdf_page": 5,
+      "printed_page": "not detected; PDF p. 5",
+      "summary": "( 1−e −|xi|"
+    },
+    {
+      "section": "25",
+      "heading": "PDF p. 5: 2.1. Sparse coding optimization problem with Laplace norm regularization (25d075461b968aa1:p5:25:adbccba1f4f9)",
+      "pdf_page": 5,
+      "printed_page": "not detected; PDF p. 5",
+      "summary": "γ"
+    },
+    {
+      "section": "26",
+      "heading": "PDF p. 5: 2.1. Sparse coding optimization problem with Laplace norm regularization (25d075461b968aa1:p5:26:ba5ec51d07a4)",
+      "pdf_page": 5,
+      "printed_page": "not detected; PDF p. 5",
+      "summary": ")"
+    },
+    {
+      "section": "27",
+      "heading": "PDF p. 5: 2.1. Sparse coding optimization problem with Laplace norm regularization (25d075461b968aa1:p5:27:28cb1e5203f5)",
+      "pdf_page": 5,
+      "printed_page": "not detected; PDF p. 5",
+      "summary": ", γ >0(2)"
+    },
+    {
+      "section": "28",
+      "heading": "PDF p. 5: 2.1. Sparse coding optimization problem with Laplace norm regularization (25d075461b968aa1:p5:28:2eb5e2305c14)",
+      "pdf_page": 5,
+      "printed_page": "not detected; PDF p. 5",
+      "summary": "whereγis the order of the Laplace norm. The Laplace norm can be considered an ideal relaxation of thel0-norm."
+    },
+    {
+      "section": "29",
+      "heading": "PDF p. 5: 2.1. Sparse coding optimization problem with Laplace norm regularization (25d075461b968aa1:p5:29:c5232bb5f48c)",
+      "pdf_page": 5,
+      "printed_page": "not detected; PDF p. 5",
+      "summary": "By adopting the Laplace norm as the regularization term, the regularization Laplace norm minimization problem is formulated as"
+    },
+    {
+      "section": "30",
+      "heading": "PDF p. 5: 2.1. Sparse coding optimization problem with Laplace norm regularization (25d075461b968aa1:p5:30:8786b1a9a489)",
+      "pdf_page": 5,
+      "printed_page": "not detected; PDF p. 5",
+      "summary": "x∗=argminx"
+    },
+    {
+      "section": "31",
+      "heading": "PDF p. 5: 2.1. Sparse coding optimization problem with Laplace norm regularization (25d075461b968aa1:p5:31:9c1b1c256a84)",
+      "pdf_page": 5,
+      "printed_page": "not detected; PDF p. 5",
+      "summary": "{‖y−Ax‖ 2"
+    },
+    {
+      "section": "32",
+      "heading": "PDF p. 5: 2.1. Sparse coding optimization problem with Laplace norm regularization (25d075461b968aa1:p5:32:e1a99dcbe3dc)",
+      "pdf_page": 5,
+      "printed_page": "not detected; PDF p. 5",
+      "summary": "2+λ|||x|||γ"
+    },
+    {
+      "section": "33",
+      "heading": "PDF p. 5: 2.1. Sparse coding optimization problem with Laplace norm regularization (25d075461b968aa1:p5:33:b9a520d66728)",
+      "pdf_page": 5,
+      "printed_page": "not detected; PDF p. 5",
+      "summary": "}.(3)"
+    },
+    {
+      "section": "34",
+      "heading": "PDF p. 5: 2.1. Sparse coding optimization problem with Laplace norm regularization (25d075461b968aa1:p5:34:fd2d132c98e9)",
+      "pdf_page": 5,
+      "printed_page": "not detected; PDF p. 5",
+      "summary": "IthasbeentheoreticallyproventhatsparsesignalscanbeextractedeffectivelybysolvingtheregularizationLaplace norm minimization problem [24]. As illustrated in Fig. 1, the Laplace norm provides an approximately unbiased estimation, therefore, the Laplace norm is expected to provide sparsity promotion."
+    },
+    {
+      "section": "35",
+      "heading": "PDF p. 5: 3. Methodology (25d075461b968aa1:p5:35:962eaadcf88f)",
+      "pdf_page": 5,
+      "printed_page": "not detected; PDF p. 5",
+      "summary": "3. Methodology"
+    },
+    {
+      "section": "36",
+      "heading": "PDF p. 5: 3.1. Laplace norm unrolled module (25d075461b968aa1:p5:36:45b542f0dea0)",
+      "pdf_page": 5,
+      "printed_page": "not detected; PDF p. 5",
+      "summary": "3.1. Laplace norm unrolled module Owing to the nonconvexity of the Laplace norm, the direct solver of problem in equation (3) is challenging. The iterative difference soft thresholding (IDST) algorithm is introduced to solve the above optimization problem. First, the corresponding operator is constructed as follows:"
+    },
+    {
+      "section": "37",
+      "heading": "PDF p. 5: 3.1. Laplace norm unrolled module (25d075461b968aa1:p5:37:70845d97a027)",
+      "pdf_page": 5,
+      "printed_page": "not detected; PDF p. 5",
+      "summary": "C(x)=‖y−Ax‖ 2"
+    },
+    {
+      "section": "38",
+      "heading": "PDF p. 5: 3.1. Laplace norm unrolled module (25d075461b968aa1:p5:38:ce832270e450)",
+      "pdf_page": 5,
+      "printed_page": "not detected; PDF p. 5",
+      "summary": "2+λ|||x|||γ,(4)"
+    },
+    {
+      "section": "39",
+      "heading": "PDF p. 5: 3.1. Laplace norm unrolled module (25d075461b968aa1:p5:39:1409196490fc)",
+      "pdf_page": 5,
+      "printed_page": "not detected; PDF p. 5",
+      "summary": "C(x∣u)=‖y−Ax‖ 2"
+    },
+    {
+      "section": "40",
+      "heading": "PDF p. 5: 3.1. Laplace norm unrolled module (25d075461b968aa1:p5:40:7055ec01f3d5)",
+      "pdf_page": 5,
+      "printed_page": "not detected; PDF p. 5",
+      "summary": "2+λ|||x|||γ−‖Ax−Au‖ 2"
+    },
+    {
+      "section": "41",
+      "heading": "PDF p. 5: 3.1. Laplace norm unrolled module (25d075461b968aa1:p5:41:5229bd6835e3)",
+      "pdf_page": 5,
+      "printed_page": "not detected; PDF p. 5",
+      "summary": "2+‖x−u‖ 2 2.(5)"
+    },
+    {
+      "section": "42",
+      "heading": "PDF p. 5: 3.1. Laplace norm unrolled module (25d075461b968aa1:p5:42:f160723a33aa)",
+      "pdf_page": 5,
+      "printed_page": "not detected; PDF p. 5",
+      "summary": "Clearly,C(x|x)=C(x).Assumethat‖A‖ 2 ≤1,foranyλ>0,ifx ∗ istheoptimalsolutionofprobleminequation(3)"
+    },
+    {
+      "section": "43",
+      "heading": "PDF p. 5: 3.1. Laplace norm unrolled module (25d075461b968aa1:p5:43:c60da9d79633)",
+      "pdf_page": 5,
+      "printed_page": "not detected; PDF p. 5",
+      "summary": "C(x∣x ∗)=‖y−Ax‖ 2"
+    },
+    {
+      "section": "44",
+      "heading": "PDF p. 5: 3.1. Laplace norm unrolled module (25d075461b968aa1:p5:44:0bedbd97d21a)",
+      "pdf_page": 5,
+      "printed_page": "not detected; PDF p. 5",
+      "summary": "2+λ|||x|||γ−‖Ax−Ax ∗‖2"
+    },
+    {
+      "section": "45",
+      "heading": "PDF p. 5: 3.1. Laplace norm unrolled module (25d075461b968aa1:p5:45:09f2daaf85bc)",
+      "pdf_page": 5,
+      "printed_page": "not detected; PDF p. 5",
+      "summary": "2 +‖x−x ∗‖2 2"
+    },
+    {
+      "section": "46",
+      "heading": "PDF p. 5: 3.1. Laplace norm unrolled module (25d075461b968aa1:p5:46:7d1013790640)",
+      "pdf_page": 5,
+      "printed_page": "not detected; PDF p. 5",
+      "summary": "≥‖y−Ax‖ 2"
+    },
+    {
+      "section": "47",
+      "heading": "PDF p. 5: 3.1. Laplace norm unrolled module (25d075461b968aa1:p5:47:e1a99dcbe3dc)",
+      "pdf_page": 5,
+      "printed_page": "not detected; PDF p. 5",
+      "summary": "2+λ|||x|||γ"
+    },
+    {
+      "section": "48",
+      "heading": "PDF p. 6: 3.1. Laplace norm unrolled module (25d075461b968aa1:p6:48:0e1747e7fa50)",
+      "pdf_page": 6,
+      "printed_page": "not detected; PDF p. 6",
+      "summary": "=C(x)≥C(x ∗)=C(x ∗∣x ∗).(6)"
+    },
+    {
+      "section": "49",
+      "heading": "PDF p. 6: 3.1. Laplace norm unrolled module (25d075461b968aa1:p6:49:194334337f10)",
+      "pdf_page": 6,
+      "printed_page": "not detected; PDF p. 6",
+      "summary": "After that, the functionC(x|u)can be rewritten as"
+    },
+    {
+      "section": "50",
+      "heading": "PDF p. 6: 3.1. Laplace norm unrolled module (25d075461b968aa1:p6:50:f0d22155945b)",
+      "pdf_page": 6,
+      "printed_page": "not detected; PDF p. 6",
+      "summary": "C(x∣u)= ‖‖‖x− (u+A ⊤(y−Au) )‖‖‖"
+    },
+    {
+      "section": "51",
+      "heading": "PDF p. 6: 3.1. Laplace norm unrolled module (25d075461b968aa1:p6:51:04412575067f)",
+      "pdf_page": 6,
+      "printed_page": "not detected; PDF p. 6",
+      "summary": "2 2"
+    },
+    {
+      "section": "52",
+      "heading": "PDF p. 6: 3.1. Laplace norm unrolled module (25d075461b968aa1:p6:52:916421c0d241)",
+      "pdf_page": 6,
+      "printed_page": "not detected; PDF p. 6",
+      "summary": "+λ|||x|||γ+‖y‖2"
+    },
+    {
+      "section": "53",
+      "heading": "PDF p. 6: 3.1. Laplace norm unrolled module (25d075461b968aa1:p6:53:3d29e8ac5cc3)",
+      "pdf_page": 6,
+      "printed_page": "not detected; PDF p. 6",
+      "summary": "2 +‖u‖2 2−‖Au‖2 2−‖‖‖u+A ⊤(y−Au) ‖‖‖ 2 2"
+    },
+    {
+      "section": "54",
+      "heading": "PDF p. 6: 3.1. Laplace norm unrolled module (25d075461b968aa1:p6:54:bdf05e7b8082)",
+      "pdf_page": 6,
+      "printed_page": "not detected; PDF p. 6",
+      "summary": "=‖x−B(u)‖ 2"
+    },
+    {
+      "section": "55",
+      "heading": "PDF p. 6: 3.1. Laplace norm unrolled module (25d075461b968aa1:p6:55:c269d0c4df9f)",
+      "pdf_page": 6,
+      "printed_page": "not detected; PDF p. 6",
+      "summary": "2+λ|||x|||γ+‖y‖2"
+    },
+    {
+      "section": "56",
+      "heading": "PDF p. 6: 3.1. Laplace norm unrolled module (25d075461b968aa1:p6:56:95631648cf2d)",
+      "pdf_page": 6,
+      "printed_page": "not detected; PDF p. 6",
+      "summary": "2+‖u‖2 2 −‖Au‖2 2−‖B(u)‖ 2 2,(7)"
+    },
+    {
+      "section": "57",
+      "heading": "PDF p. 6: 3.1. Laplace norm unrolled module (25d075461b968aa1:p6:57:dc5555adcb42)",
+      "pdf_page": 6,
+      "printed_page": "not detected; PDF p. 6",
+      "summary": "whereB(u)=u+A ⊤(y−Au). Based on the above derivations, a thresholding algorithm for solving problem (3) can"
+    },
+    {
+      "section": "58",
+      "heading": "PDF p. 6: 3.1. Laplace norm unrolled module (25d075461b968aa1:p6:58:3b75ba56abe7)",
+      "pdf_page": 6,
+      "printed_page": "not detected; PDF p. 6",
+      "summary": "be reformulated as:"
+    },
+    {
+      "section": "59",
+      "heading": "PDF p. 6: 3.1. Laplace norm unrolled module (25d075461b968aa1:p6:59:b89b0628180c)",
+      "pdf_page": 6,
+      "printed_page": "not detected; PDF p. 6",
+      "summary": "xk=argminx"
+    },
+    {
+      "section": "60",
+      "heading": "PDF p. 6: 3.1. Laplace norm unrolled module (25d075461b968aa1:p6:60:82542e6c20fa)",
+      "pdf_page": 6,
+      "printed_page": "not detected; PDF p. 6",
+      "summary": "{‖x−B(x k−1)‖2"
+    },
+    {
+      "section": "61",
+      "heading": "PDF p. 6: 3.1. Laplace norm unrolled module (25d075461b968aa1:p6:61:e1a99dcbe3dc)",
+      "pdf_page": 6,
+      "printed_page": "not detected; PDF p. 6",
+      "summary": "2+λ|||x|||γ"
+    },
+    {
+      "section": "62",
+      "heading": "PDF p. 6: 3.1. Laplace norm unrolled module (25d075461b968aa1:p6:62:7d258cd2bd48)",
+      "pdf_page": 6,
+      "printed_page": "not detected; PDF p. 6",
+      "summary": "}.(8)"
+    },
+    {
+      "section": "63",
+      "heading": "PDF p. 6: 3.1. Laplace norm unrolled module (25d075461b968aa1:p6:63:4850a5b394bf)",
+      "pdf_page": 6,
+      "printed_page": "not detected; PDF p. 6",
+      "summary": "Theobjectivefunctionofprobleminequation(8)istransformedintothedifferenceoftwoconvexfunctionsP 1(x) andP2(x), where"
+    },
+    {
+      "section": "64",
+      "heading": "PDF p. 6: 3.1. Laplace norm unrolled module (25d075461b968aa1:p6:64:6bb06f3acb52)",
+      "pdf_page": 6,
+      "printed_page": "not detected; PDF p. 6",
+      "summary": "P1(x)=‖x−B(x k−1)‖2"
+    },
+    {
+      "section": "65",
+      "heading": "PDF p. 6: 3.1. Laplace norm unrolled module (25d075461b968aa1:p6:65:aed9000316d6)",
+      "pdf_page": 6,
+      "printed_page": "not detected; PDF p. 6",
+      "summary": "2+αλ‖x‖ 1,(9)"
+    },
+    {
+      "section": "66",
+      "heading": "PDF p. 6: 3.1. Laplace norm unrolled module (25d075461b968aa1:p6:66:b82b955ef945)",
+      "pdf_page": 6,
+      "printed_page": "not detected; PDF p. 6",
+      "summary": "P2(x)=αλ‖x‖ 1−λ|||x|||γ.(10)"
+    },
+    {
+      "section": "67",
+      "heading": "PDF p. 6: 3.1. Laplace norm unrolled module (25d075461b968aa1:p6:67:1aa1f76c39d3)",
+      "pdf_page": 6,
+      "printed_page": "not detected; PDF p. 6",
+      "summary": "Thus, problem in equation (8) can be rewritten as"
+    },
+    {
+      "section": "68",
+      "heading": "PDF p. 6: 3.1. Laplace norm unrolled module (25d075461b968aa1:p6:68:b89b0628180c)",
+      "pdf_page": 6,
+      "printed_page": "not detected; PDF p. 6",
+      "summary": "xk=argminx"
+    },
+    {
+      "section": "69",
+      "heading": "PDF p. 6: 3.1. Laplace norm unrolled module (25d075461b968aa1:p6:69:40f6bbe67504)",
+      "pdf_page": 6,
+      "printed_page": "not detected; PDF p. 6",
+      "summary": "{P1(x)−P 2(x)} (11)"
+    },
+    {
+      "section": "70",
+      "heading": "PDF p. 6: 3.1. Laplace norm unrolled module (25d075461b968aa1:p6:70:1514446f1fdf)",
+      "pdf_page": 6,
+      "printed_page": "not detected; PDF p. 6",
+      "summary": "LinearizeP 2(x)atx k−1:"
+    },
+    {
+      "section": "71",
+      "heading": "PDF p. 6: 3.1. Laplace norm unrolled module (25d075461b968aa1:p6:71:93b3412538c0)",
+      "pdf_page": 6,
+      "printed_page": "not detected; PDF p. 6",
+      "summary": "P2(x)≈P 2(xk−1)+⟨∇P 2(xk−1),x−x k−1⟩.(12)"
+    },
+    {
+      "section": "72",
+      "heading": "PDF p. 6: 3.1. Laplace norm unrolled module (25d075461b968aa1:p6:72:1053d16561c6)",
+      "pdf_page": 6,
+      "printed_page": "not detected; PDF p. 6",
+      "summary": "Then the right hand side of (12) is used as surrogate ofP2(x), and updatexk by solving"
+    },
+    {
+      "section": "73",
+      "heading": "PDF p. 6: 3.1. Laplace norm unrolled module (25d075461b968aa1:p6:73:b89b0628180c)",
+      "pdf_page": 6,
+      "printed_page": "not detected; PDF p. 6",
+      "summary": "xk=argminx"
+    },
+    {
+      "section": "74",
+      "heading": "PDF p. 6: 3.1. Laplace norm unrolled module (25d075461b968aa1:p6:74:021fb596db81)",
+      "pdf_page": 6,
+      "printed_page": "not detected; PDF p. 6",
+      "summary": "{"
+    },
+    {
+      "section": "75",
+      "heading": "PDF p. 6: 3.1. Laplace norm unrolled module (25d075461b968aa1:p6:75:2831c5f41dbb)",
+      "pdf_page": 6,
+      "printed_page": "not detected; PDF p. 6",
+      "summary": "P1(x)−P 2(xk−1)"
+    },
+    {
+      "section": "76",
+      "heading": "PDF p. 6: 3.1. Laplace norm unrolled module (25d075461b968aa1:p6:76:aed4b9b98285)",
+      "pdf_page": 6,
+      "printed_page": "not detected; PDF p. 6",
+      "summary": "−⟨∇P2(xk−1),x−x k−1⟩}"
+    },
+    {
+      "section": "77",
+      "heading": "PDF p. 6: 3.1. Laplace norm unrolled module (25d075461b968aa1:p6:77:843b6aecaf89)",
+      "pdf_page": 6,
+      "printed_page": "not detected; PDF p. 6",
+      "summary": "=argmin"
+    },
+    {
+      "section": "78",
+      "heading": "PDF p. 6: 3.1. Laplace norm unrolled module (25d075461b968aa1:p6:78:2d711642b726)",
+      "pdf_page": 6,
+      "printed_page": "not detected; PDF p. 6",
+      "summary": "x"
+    },
+    {
+      "section": "79",
+      "heading": "PDF p. 6: 3.1. Laplace norm unrolled module (25d075461b968aa1:p6:79:eca62e18d8c8)",
+      "pdf_page": 6,
+      "printed_page": "not detected; PDF p. 6",
+      "summary": "{‖‖‖‖"
+    },
+    {
+      "section": "80",
+      "heading": "PDF p. 6: 3.1. Laplace norm unrolled module (25d075461b968aa1:p6:80:eb748deae1c7)",
+      "pdf_page": 6,
+      "printed_page": "not detected; PDF p. 6",
+      "summary": "x−B(x k−1)− 1 2 v(xk−1)‖‖‖‖ 2 2"
+    },
+    {
+      "section": "81",
+      "heading": "PDF p. 6: 3.1. Laplace norm unrolled module (25d075461b968aa1:p6:81:6c6734d10606)",
+      "pdf_page": 6,
+      "printed_page": "not detected; PDF p. 6",
+      "summary": "+αλ‖x‖ 1"
+    },
+    {
+      "section": "82",
+      "heading": "PDF p. 6: 3.1. Laplace norm unrolled module (25d075461b968aa1:p6:82:d10b36aa74a5)",
+      "pdf_page": 6,
+      "printed_page": "not detected; PDF p. 6",
+      "summary": "}"
+    },
+    {
+      "section": "83",
+      "heading": "PDF p. 6: 3.1. Laplace norm unrolled module (25d075461b968aa1:p6:83:4ef8442a7df3)",
+      "pdf_page": 6,
+      "printed_page": "not detected; PDF p. 6",
+      "summary": "(13)"
+    },
+    {
+      "section": "84",
+      "heading": "PDF p. 6: 3.1. Laplace norm unrolled module (25d075461b968aa1:p6:84:e65420f1a507)",
+      "pdf_page": 6,
+      "printed_page": "not detected; PDF p. 6",
+      "summary": "wherev(x k−1) = (αλ−(λ∕γ)e−|xk−1|∕γ)⊙sign(x k−1)with⊙denotes elementwise multiplication, and the optimal"
+    },
+    {
+      "section": "85",
+      "heading": "PDF p. 6: 3.1. Laplace norm unrolled module (25d075461b968aa1:p6:85:f044ffd15faf)",
+      "pdf_page": 6,
+      "printed_page": "not detected; PDF p. 6",
+      "summary": "solutionx k of problem in equation (13) can be obtained:"
+    },
+    {
+      "section": "86",
+      "heading": "PDF p. 6: 3.1. Laplace norm unrolled module (25d075461b968aa1:p6:86:50cd0ed7662f)",
+      "pdf_page": 6,
+      "printed_page": "not detected; PDF p. 6",
+      "summary": "xk=Soft αλ"
+    },
+    {
+      "section": "87",
+      "heading": "PDF p. 6: 3.1. Laplace norm unrolled module (25d075461b968aa1:p6:87:3b88a6d5300d)",
+      "pdf_page": 6,
+      "printed_page": "not detected; PDF p. 6",
+      "summary": "2 ( B(xk−1)+ 1 2 v(xk−1) ) (14) whereSoft(⋅)represents the soft thresholding operator defined as"
+    },
+    {
+      "section": "88",
+      "heading": "PDF p. 6: 3.1. Laplace norm unrolled module (25d075461b968aa1:p6:88:9293399ac4e0)",
+      "pdf_page": 6,
+      "printed_page": "not detected; PDF p. 6",
+      "summary": "Softθ(x)=max(|x|−θ,0)⊙sign(x)(15)"
+    },
+    {
+      "section": "89",
+      "heading": "PDF p. 6: 3.1. Laplace norm unrolled module (25d075461b968aa1:p6:89:9846a2d2b71d)",
+      "pdf_page": 6,
+      "printed_page": "not detected; PDF p. 6",
+      "summary": "TheproposedunrollingarchitectureisderivedfromtheiterativeprocedureoftheIDSTalgorithmforregularization Laplace norm minimization. By applying the variable substitution technique commonly used in algorithm unrolling [25], the iterative procedure can be reformulated as follows:"
+    },
+    {
+      "section": "90",
+      "heading": "PDF p. 6: 3.1. Laplace norm unrolled module (25d075461b968aa1:p6:90:1f928c300551)",
+      "pdf_page": 6,
+      "printed_page": "not detected; PDF p. 6",
+      "summary": "xk=S k"
+    },
+    {
+      "section": "91",
+      "heading": "PDF p. 6: 3.1. Laplace norm unrolled module (25d075461b968aa1:p6:91:7914540d0240)",
+      "pdf_page": 6,
+      "printed_page": "not detected; PDF p. 6",
+      "summary": "αλk"
+    },
+    {
+      "section": "92",
+      "heading": "PDF p. 6: 3.1. Laplace norm unrolled module (25d075461b968aa1:p6:92:716b10c2f36b)",
+      "pdf_page": 6,
+      "printed_page": "not detected; PDF p. 6",
+      "summary": "2 ("
+    },
+    {
+      "section": "93",
+      "heading": "PDF p. 6: 3.1. Laplace norm unrolled module (25d075461b968aa1:p6:93:fcca626e59d3)",
+      "pdf_page": 6,
+      "printed_page": "not detected; PDF p. 6",
+      "summary": "Φkxk−1+r k+1"
+    },
+    {
+      "section": "94",
+      "heading": "PDF p. 6: 3.1. Laplace norm unrolled module (25d075461b968aa1:p6:94:81a620634cfa)",
+      "pdf_page": 6,
+      "printed_page": "not detected; PDF p. 6",
+      "summary": "2 vk(xk−1) ) ,(16)"
+    },
+    {
+      "section": "95",
+      "heading": "PDF p. 7: 3.1. Laplace norm unrolled module (25d075461b968aa1:p7:95:b4397b07cf54)",
+      "pdf_page": 7,
+      "printed_page": "not detected; PDF p. 7",
+      "summary": "rk="
+    },
+    {
+      "section": "96",
+      "heading": "PDF p. 7: 3.1. Laplace norm unrolled module (25d075461b968aa1:p7:96:021fb596db81)",
+      "pdf_page": 7,
+      "printed_page": "not detected; PDF p. 7",
+      "summary": "{"
+    },
+    {
+      "section": "97",
+      "heading": "PDF p. 7: 3.1. Laplace norm unrolled module (25d075461b968aa1:p7:97:0e347095d9a8)",
+      "pdf_page": 7,
+      "printed_page": "not detected; PDF p. 7",
+      "summary": "Φ1 yk=1,"
+    },
+    {
+      "section": "98",
+      "heading": "PDF p. 7: 3.1. Laplace norm unrolled module (25d075461b968aa1:p7:98:1923c1cbe442)",
+      "pdf_page": 7,
+      "printed_page": "not detected; PDF p. 7",
+      "summary": "Pk rk−1 k≥2,"
+    },
+    {
+      "section": "99",
+      "heading": "PDF p. 7: 3.1. Laplace norm unrolled module (25d075461b968aa1:p7:99:4f6d004231f8)",
+      "pdf_page": 7,
+      "printed_page": "not detected; PDF p. 7",
+      "summary": "(17)"
+    },
+    {
+      "section": "100",
+      "heading": "PDF p. 7: 3.1. Laplace norm unrolled module (25d075461b968aa1:p7:100:6275ce060fc8)",
+      "pdf_page": 7,
+      "printed_page": "not detected; PDF p. 7",
+      "summary": "vk(xk−1)=(αλ k− λk"
+    },
+    {
+      "section": "101",
+      "heading": "PDF p. 7: 3.1. Laplace norm unrolled module (25d075461b968aa1:p7:101:01b9b5cd6cee)",
+      "pdf_page": 7,
+      "printed_page": "not detected; PDF p. 7",
+      "summary": "γ e−|xk−1|"
+    },
+    {
+      "section": "102",
+      "heading": "PDF p. 7: 3.1. Laplace norm unrolled module (25d075461b968aa1:p7:102:e5c0fe2ca4df)",
+      "pdf_page": 7,
+      "printed_page": "not detected; PDF p. 7",
+      "summary": "γ )⊙tanh xk−1"
+    },
+    {
+      "section": "103",
+      "heading": "PDF p. 7: 3.1. Laplace norm unrolled module (25d075461b968aa1:p7:103:63d32ab8d0eb)",
+      "pdf_page": 7,
+      "printed_page": "not detected; PDF p. 7",
+      "summary": "ρ ,(18)"
+    },
+    {
+      "section": "104",
+      "heading": "PDF p. 7: 3.1. Laplace norm unrolled module (25d075461b968aa1:p7:104:0034f1178b0c)",
+      "pdf_page": 7,
+      "printed_page": "not detected; PDF p. 7",
+      "summary": "whereI−A ⊤AcanbeimplementedbythelearnableconvolutionaldictionaryΦ k toconvolvethesparserepresentation"
+    },
+    {
+      "section": "105",
+      "heading": "PDF p. 7: 3.1. Laplace norm unrolled module (25d075461b968aa1:p7:105:75eed68e0758)",
+      "pdf_page": 7,
+      "printed_page": "not detected; PDF p. 7",
+      "summary": "fromthepreviouslayer.Thedata-fidelitytermA ⊤yisrealizedbyusingthefirstresponser 1=Φ 1y,whichiscomputed"
+    },
+    {
+      "section": "106",
+      "heading": "PDF p. 7: 3.1. Laplace norm unrolled module (25d075461b968aa1:p7:106:2ead7a49cc9e)",
+      "pdf_page": 7,
+      "printed_page": "not detected; PDF p. 7",
+      "summary": "onlyonceandprogressivelydownsampledbytheaveragepoolingoperatorP k tomatchthetemporalresolutionofeach subsequent layer. Projection operatorSk"
+    },
+    {
+      "section": "107",
+      "heading": "PDF p. 7: 3.1. Laplace norm unrolled module (25d075461b968aa1:p7:107:846e52bfd6b5)",
+      "pdf_page": 7,
+      "printed_page": "not detected; PDF p. 7",
+      "summary": "θ(x) = Softθ(Pk(x)). The fixed thresholdλis replaced with a set of learnable"
+    },
+    {
+      "section": "108",
+      "heading": "PDF p. 7: 3.1. Laplace norm unrolled module (25d075461b968aa1:p7:108:17d62b2171d3)",
+      "pdf_page": 7,
+      "printed_page": "not detected; PDF p. 7",
+      "summary": "thresholdsλk (initializedas0.1).Toavoidthenon-differentiabilityofthesignfunctionatzero,thehyperbolictangent"
+    },
+    {
+      "section": "109",
+      "heading": "PDF p. 7: 3.1. Laplace norm unrolled module (25d075461b968aa1:p7:109:e46414ce50d8)",
+      "pdf_page": 7,
+      "printed_page": "not detected; PDF p. 7",
+      "summary": "function is adopted as a smooth approximation, with the smoothing parameterρset as0.01. The order of the Laplace"
+    },
+    {
+      "section": "110",
+      "heading": "PDF p. 7: 3.1. Laplace norm unrolled module (25d075461b968aa1:p7:110:3f36e0c393a8)",
+      "pdf_page": 7,
+      "printed_page": "not detected; PDF p. 7",
+      "summary": "normγis0.1.ThetotalnumberofunrollinglayersKissetto3.Finally,asparseoutputvectorx K thatcharacterizesthe"
+    },
+    {
+      "section": "111",
+      "heading": "PDF p. 7: 3.1. Laplace norm unrolled module (25d075461b968aa1:p7:111:a362f21f5825)",
+      "pdf_page": 7,
+      "printed_page": "not detected; PDF p. 7",
+      "summary": "signal can be obtained. The signal can be reconstructed through multiple deconvolution operatorsDk and the sparse vector:"
+    },
+    {
+      "section": "112",
+      "heading": "PDF p. 7: 3.1. Laplace norm unrolled module (25d075461b968aa1:p7:112:e9fd1f8cb293)",
+      "pdf_page": 7,
+      "printed_page": "not detected; PDF p. 7",
+      "summary": "Figure 2:Schematic of the LaplaceMENet"
+    },
+    {
+      "section": "113",
+      "heading": "PDF p. 7: 3.1. Laplace norm unrolled module (25d075461b968aa1:p7:113:1d3384153256)",
+      "pdf_page": 7,
+      "printed_page": "not detected; PDF p. 7",
+      "summary": "̂y=D 1D2⋯DK xK. (19)"
+    },
+    {
+      "section": "114",
+      "heading": "PDF p. 7: 3.1. Laplace norm unrolled module (25d075461b968aa1:p7:114:870bb846ed4a)",
+      "pdf_page": 7,
+      "printed_page": "not detected; PDF p. 7",
+      "summary": "In summary, the proposed module is derived from the optimization procedure of the IDST algorithm for solving the regularization Laplace norm minimization problem, which is essentially an iterative optimization process for"
+    },
+    {
+      "section": "115",
+      "heading": "PDF p. 8: 3.1. Laplace norm unrolled module (25d075461b968aa1:p8:115:ec9ba494b1c2)",
+      "pdf_page": 8,
+      "printed_page": "not detected; PDF p. 8",
+      "summary": "Table 1"
+    },
+    {
+      "section": "116",
+      "heading": "PDF p. 8: 3.1. Laplace norm unrolled module (25d075461b968aa1:p8:116:f013ce7ca4ce)",
+      "pdf_page": 8,
+      "printed_page": "not detected; PDF p. 8",
+      "summary": "Health conditions of the PU bearing dataset Health condition Label State Normal state 0 K002 Outer race fault 1 KA15 Outer race fault 2 KA16 Outer race fault 3 KA22 Outer race fault 4 KA30 Outer race and inner race fault 5 KB23 Outer race and inner race fault 6 KB24 Outer race and inner race fault 7 KB27 Inner race fault 8 KI14 Inner race fault 9 KI16 Inner race fault 10 KI17 Inner race fault 11 KI18 Inner race fault 12 KI21"
+    },
+    {
+      "section": "117",
+      "heading": "PDF p. 8: 3.1. Laplace norm unrolled module (25d075461b968aa1:p8:117:b07138db48b9)",
+      "pdf_page": 8,
+      "printed_page": "not detected; PDF p. 8",
+      "summary": "sparsecoefficients.Byreplacingtheexpert-dependentpredefinedparameters,suchasAandλ,withlearnablenetwork"
+    },
+    {
+      "section": "118",
+      "heading": "PDF p. 8: 3.1. Laplace norm unrolled module (25d075461b968aa1:p8:118:37a0af5c2c3b)",
+      "pdf_page": 8,
+      "printed_page": "not detected; PDF p. 8",
+      "summary": "parameters, the module gains more flexibility in extracting sparse features from the input signals. Finally, the Laplace norm unrolled module can be naturally interpreted as a sparse feature extraction network that establishes a mapping from the input signal to its corresponding sparse coefficients."
+    },
+    {
+      "section": "119",
+      "heading": "PDF p. 8: 3.2. Multi-layer energy extraction module (25d075461b968aa1:p8:119:8c7097259f7b)",
+      "pdf_page": 8,
+      "printed_page": "not detected; PDF p. 8",
+      "summary": "3.2. Multi-layer energy extraction module Thesparsecoefficientsobtainedfromdifferentlayerscontainrichanddiversefault-relatedfeatures.Relyingsolely on features extracted from a single layer is insufficient to fully characterize the signal. Meanwhile, since the obtained sparse coefficients exhibit an alternating-sign characteristic, direct global averaging may lead to the cancellation of positive and negative responses, thereby obscuring the energy information associated with fault-induced impulses. Therefore, the first-moment energy of the sparse coefficients is calculated at each unrolled layer: ek"
+    },
+    {
+      "section": "120",
+      "heading": "PDF p. 8: 3.2. Multi-layer energy extraction module (25d075461b968aa1:p8:120:d98d0d704445)",
+      "pdf_page": 8,
+      "printed_page": "not detected; PDF p. 8",
+      "summary": "c = 1"
+    },
+    {
+      "section": "121",
+      "heading": "PDF p. 8: 3.2. Multi-layer energy extraction module (25d075461b968aa1:p8:121:b05155c4157f)",
+      "pdf_page": 8,
+      "printed_page": "not detected; PDF p. 8",
+      "summary": "Lk"
+    },
+    {
+      "section": "122",
+      "heading": "PDF p. 8: 3.2. Multi-layer energy extraction module (25d075461b968aa1:p8:122:643951b283f3)",
+      "pdf_page": 8,
+      "printed_page": "not detected; PDF p. 8",
+      "summary": "Lk∑"
+    },
+    {
+      "section": "123",
+      "heading": "PDF p. 8: 3.2. Multi-layer energy extraction module (25d075461b968aa1:p8:123:35d8a879e1c1)",
+      "pdf_page": 8,
+      "printed_page": "not detected; PDF p. 8",
+      "summary": "t=1"
+    },
+    {
+      "section": "124",
+      "heading": "PDF p. 8: 3.2. Multi-layer energy extraction module (25d075461b968aa1:p8:124:82ccc39c1ce3)",
+      "pdf_page": 8,
+      "printed_page": "not detected; PDF p. 8",
+      "summary": "|||xk"
+    },
+    {
+      "section": "125",
+      "heading": "PDF p. 8: 3.2. Multi-layer energy extraction module (25d075461b968aa1:p8:125:3200b9054d43)",
+      "pdf_page": 8,
+      "printed_page": "not detected; PDF p. 8",
+      "summary": "c(t)|||, c=1,...,C.(20)"
+    },
+    {
+      "section": "126",
+      "heading": "PDF p. 8: 3.2. Multi-layer energy extraction module (25d075461b968aa1:p8:126:edb6bac44ca3)",
+      "pdf_page": 8,
+      "printed_page": "not detected; PDF p. 8",
+      "summary": "The resulting energy value directly reflects the activation strength of the sparse coefficients in thec-th channel of the signal.Subsequently,theenergyvectorsobtainedfromdifferentunrollinglayersareconcatenatedtoformamulti-layer"
+    },
+    {
+      "section": "127",
+      "heading": "PDF p. 8: 3.2. Multi-layer energy extraction module (25d075461b968aa1:p8:127:fd1ba9502c77)",
+      "pdf_page": 8,
+      "printed_page": "not detected; PDF p. 8",
+      "summary": "energy representationz=[e 1,...,e k,...,e K]∈R KC. After that, the multi-layer energy representation is subsequently"
+    },
+    {
+      "section": "128",
+      "heading": "PDF p. 8: 3.2. Multi-layer energy extraction module (25d075461b968aa1:p8:128:ad6c25e1cb25)",
+      "pdf_page": 8,
+      "printed_page": "not detected; PDF p. 8",
+      "summary": "fedintoaLayerNormlayer,adropoutlayer,asinglefullyconnectedlayer,andasoftmaxlayer,whichtogetherconstitute the fault classifier:"
+    },
+    {
+      "section": "129",
+      "heading": "PDF p. 8: 3.2. Multi-layer energy extraction module (25d075461b968aa1:p8:129:192265fece8d)",
+      "pdf_page": 8,
+      "printed_page": "not detected; PDF p. 8",
+      "summary": "̂p=softmax (WDropout(LN(z))+b ) (21)"
+    },
+    {
+      "section": "130",
+      "heading": "PDF p. 8: 3.3. Loss function (25d075461b968aa1:p8:130:d6624a9d6e0e)",
+      "pdf_page": 8,
+      "printed_page": "not detected; PDF p. 8",
+      "summary": "3.3. Loss function In addition to fault classification, the proposed model is capable of signal reconstruction, which enhances the physicalinterpretabilityofthelearnedsparsefeaturerepresentations.Toensurediagnosticaccuracywhilemakingthe model output interpretable, the joint loss function is formulated as follows:"
+    },
+    {
+      "section": "131",
+      "heading": "PDF p. 8: 3.3. Loss function (25d075461b968aa1:p8:131:446d2f7ae443)",
+      "pdf_page": 8,
+      "printed_page": "not detected; PDF p. 8",
+      "summary": "L=(1−β)L C+βL R (22)"
+    },
+    {
+      "section": "132",
+      "heading": "PDF p. 8: 3.3. Loss function (25d075461b968aa1:p8:132:8476ab91c7f8)",
+      "pdf_page": 8,
+      "printed_page": "not detected; PDF p. 8",
+      "summary": "LC =cross−entropy( ̂p,p)(23)"
+    },
+    {
+      "section": "133",
+      "heading": "PDF p. 8: 3.3. Loss function (25d075461b968aa1:p8:133:1730f021ba6f)",
+      "pdf_page": 8,
+      "printed_page": "not detected; PDF p. 8",
+      "summary": "LR=MSE( ̂y,y) (24)"
+    },
+    {
+      "section": "134",
+      "heading": "PDF p. 8: 3.3. Loss function (25d075461b968aa1:p8:134:9dd6c6ff033d)",
+      "pdf_page": 8,
+      "printed_page": "not detected; PDF p. 8",
+      "summary": "whereL C represents the classification loss which is defined as the cross-entropy loss,̂pis the predicted label vector, andprepresentsthetruelabelvector.L R representsthereconstructionlosswhichusestheMSEloss, ̂yrepresentsthe"
+    },
+    {
+      "section": "135",
+      "heading": "PDF p. 9: 3.3. Loss function (25d075461b968aa1:p9:135:f7b6a62f57f5)",
+      "pdf_page": 9,
+      "printed_page": "not detected; PDF p. 9",
+      "summary": "Table 2"
+    },
+    {
+      "section": "136",
+      "heading": "PDF p. 9: 3.3. Loss function (25d075461b968aa1:p9:136:da256398caf7)",
+      "pdf_page": 9,
+      "printed_page": "not detected; PDF p. 9",
+      "summary": "Health conditions of the WT-Planetary gearbox dataset Health condition Label State Broken tooth at 20Hz 0 B1_20 Broken tooth at 30Hz 1 B1_30 Missing tooth at 20Hz 2 M1_20 Missing tooth at 30Hz 3 M1_30 Normal state at 20Hz 4 N1_20 Normal state at 30Hz 5 N1_30 Root crack at 20Hz 6 R1_20 Root crack at 30Hz 7 R1_30 Tooth surface wear at 20Hz 8 W1_20 Tooth surface wear at 30Hz 9 W1_30"
+    },
+    {
+      "section": "137",
+      "heading": "PDF p. 9: 3.3. Loss function (25d075461b968aa1:p9:137:2ee889ca18c8)",
+      "pdf_page": 9,
+      "printed_page": "not detected; PDF p. 9",
+      "summary": "Table 3"
+    },
+    {
+      "section": "138",
+      "heading": "PDF p. 9: 3.3. Loss function (25d075461b968aa1:p9:138:eff3d74c89eb)",
+      "pdf_page": 9,
+      "printed_page": "not detected; PDF p. 9",
+      "summary": "Health conditions of the BJTU-RAO bogie dataset Health condition Label State Normal state 0 M0_G0_LA0_RA0_20Hz+10kN Inner race fault 1 M0_G0_LA1_RA0_20Hz+10kN Outer race fault 2 M0_G0_LA2_RA0_20Hz+10kN Rolling element fault 3 M0_G0_LA3_RA0_20Hz+10kN Cage fault 4 M0_G0_LA4_RA0_20Hz+10kN Normal state 5 M0_G0_LA0_RA0_40Hz+10kN Inner race fault 6 M0_G0_LA1_RA0_40Hz+10kN Outer race fault 7 M0_G0_LA2_RA0_40Hz+10kN Rolling element fault 8 M0_G0_LA3_RA0_40Hz+10kN Cage fault 9 M0_G0_LA4_RA0_40Hz+10kN"
+    },
+    {
+      "section": "139",
+      "heading": "PDF p. 9: 3.3. Loss function (25d075461b968aa1:p9:139:a0f0ed9e2a29)",
+      "pdf_page": 9,
+      "printed_page": "not detected; PDF p. 9",
+      "summary": "reconstructed signal, andyis the input signal.βdenotes the weighting parameter. In this study,βis set as 0.5. Based"
+    },
+    {
+      "section": "140",
+      "heading": "PDF p. 9: 3.3. Loss function (25d075461b968aa1:p9:140:62cd4f227ede)",
+      "pdf_page": 9,
+      "printed_page": "not detected; PDF p. 9",
+      "summary": "on the above descriptions, the overall architecture of the proposed LaplaceMENet is illustrated in Fig. 2."
+    },
+    {
+      "section": "141",
+      "heading": "PDF p. 9: 4. Experimental validation (25d075461b968aa1:p9:141:f5b4276019dc)",
+      "pdf_page": 9,
+      "printed_page": "not detected; PDF p. 9",
+      "summary": "4. Experimental validation The effectiveness of the LaplaceMENet is comprehensively validated by using the PU bearing dataset, the WT- Planetarygearboxdataset,andtheBJTU-RAObogiedataset.Subsequently,comprehensiveanalysesareconductedto further evaluate the proposed model, including hyperparameter selection, model complexity evaluation, and features extracted by the unrolling layers."
+    },
+    {
+      "section": "142",
+      "heading": "PDF p. 9: 4.1. Data preparation (25d075461b968aa1:p9:142:9f875b5c5a39)",
+      "pdf_page": 9,
+      "printed_page": "not detected; PDF p. 9",
+      "summary": "4.1. Data preparation The PU bearing dataset was provided by the Chair of Design and Drive Technology, Paderborn University [26]. TheusedbearingtestrigisshowninFig.3(a).Thetestbenchconsistsofanelectricmotor,atorquemeasurementshaft, arollingbearingtestmodule,aflywheel,andaloadmotor.Thisdatasetcontainsmultiplefaulttypesfrom32bearings, including both artificially induced and naturally occurring damage. In this study, the selected conditions include one healthy bearing and bearings with naturally occurring damage for classification. The detailed fault parameters of the"
+    },
+    {
+      "section": "143",
+      "heading": "PDF p. 9: 4.1. Data preparation (25d075461b968aa1:p9:143:9edeb627c27e)",
+      "pdf_page": 9,
+      "printed_page": "not detected; PDF p. 9",
+      "summary": "selected bearings are listed in Table 1."
+    },
+    {
+      "section": "144",
+      "heading": "PDF p. 9: 4.1. Data preparation (25d075461b968aa1:p9:144:ea12903339b4)",
+      "pdf_page": 9,
+      "printed_page": "not detected; PDF p. 9",
+      "summary": "TheWT-PlanetarygearboxdatasetwascollectedfromagearboxtestrigdevelopedbyBeijingJiaotongUniversity [27], as shown in Fig. 3(b). The test rig consists of a planetary gearbox, a fixed-axis gearbox, an electric motor, and a loading device. During the experiments, the sampling frequency of all channels was set to 48 kHz. A total of 10 vibration signal datasets corresponding to different gear health conditions are used for evaluation, as detailed in Table 2. The BJTU-RAO bogie dataset was provided by the State Key Lab of Advanced Rail Autonomous Operation at Beijing Jiaotong University [28]. This dataset comprises multisensor data collected from the drivetrain system of a"
+    },
+    {
+      "section": "145",
+      "heading": "PDF p. 10: 4.1. Data preparation (25d075461b968aa1:p10:145:b851b96bfa27)",
+      "pdf_page": 10,
+      "printed_page": "not detected; PDF p. 10",
+      "summary": "Figure 3:Experimentalplatforms.(a)StructureofthePUbearingexperimentalplatform.(b)StructureoftheWT-Planetary"
+    },
+    {
+      "section": "146",
+      "heading": "PDF p. 10: 4.1. Data preparation (25d075461b968aa1:p10:146:1fc8a871f736)",
+      "pdf_page": 10,
+      "printed_page": "not detected; PDF p. 10",
+      "summary": "gearbox experimental platform. (c) Structure of the BJTU-RAO bogie experimental platform."
+    },
+    {
+      "section": "147",
+      "heading": "PDF p. 10: 4.1. Data preparation (25d075461b968aa1:p10:147:e5950cdf4e6d)",
+      "pdf_page": 10,
+      "printed_page": "not detected; PDF p. 10",
+      "summary": "Table 4"
+    },
+    {
+      "section": "148",
+      "heading": "PDF p. 10: 4.1. Data preparation (25d075461b968aa1:p10:148:fbf2a15f8d01)",
+      "pdf_page": 10,
+      "printed_page": "not detected; PDF p. 10",
+      "summary": "Network architecture parameters. Layer Type Kernel size Stride Channel Output dimension"
+    },
+    {
+      "section": "149",
+      "heading": "PDF p. 10: 4.1. Data preparation (25d075461b968aa1:p10:149:4f48ad3cd213)",
+      "pdf_page": 10,
+      "printed_page": "not detected; PDF p. 10",
+      "summary": "Φ1 Convolution31×1 1×13232×2048"
+    },
+    {
+      "section": "150",
+      "heading": "PDF p. 10: 4.1. Data preparation (25d075461b968aa1:p10:150:18d350ba7dde)",
+      "pdf_page": 10,
+      "printed_page": "not detected; PDF p. 10",
+      "summary": "P1 Average pooling2×1 2×1–32×1024"
+    },
+    {
+      "section": "151",
+      "heading": "PDF p. 10: 4.1. Data preparation (25d075461b968aa1:p10:151:8ac61dd22e59)",
+      "pdf_page": 10,
+      "printed_page": "not detected; PDF p. 10",
+      "summary": "Φ2 Convolution31×1 1×13232×1024"
+    },
+    {
+      "section": "152",
+      "heading": "PDF p. 10: 4.1. Data preparation (25d075461b968aa1:p10:152:2bf5974015d2)",
+      "pdf_page": 10,
+      "printed_page": "not detected; PDF p. 10",
+      "summary": "P2 Average pooling2×1 2×1–32×512"
+    },
+    {
+      "section": "153",
+      "heading": "PDF p. 10: 4.1. Data preparation (25d075461b968aa1:p10:153:e0ecc14f022a)",
+      "pdf_page": 10,
+      "printed_page": "not detected; PDF p. 10",
+      "summary": "Φ3 Convolution31×1 1×13232×512"
+    },
+    {
+      "section": "154",
+      "heading": "PDF p. 10: 4.1. Data preparation (25d075461b968aa1:p10:154:4a3fb952b5fa)",
+      "pdf_page": 10,
+      "printed_page": "not detected; PDF p. 10",
+      "summary": "P3 Average pooling2×1 2×1–32×256"
+    },
+    {
+      "section": "155",
+      "heading": "PDF p. 10: 4.1. Data preparation (25d075461b968aa1:p10:155:3ef75382cdd5)",
+      "pdf_page": 10,
+      "printed_page": "not detected; PDF p. 10",
+      "summary": "D3 Deconvolution31×1 2×13232×512"
+    },
+    {
+      "section": "156",
+      "heading": "PDF p. 10: 4.1. Data preparation (25d075461b968aa1:p10:156:71ce05174996)",
+      "pdf_page": 10,
+      "printed_page": "not detected; PDF p. 10",
+      "summary": "D2 Deconvolution31×1 2×13232×1024"
+    },
+    {
+      "section": "157",
+      "heading": "PDF p. 10: 4.1. Data preparation (25d075461b968aa1:p10:157:32b5f80e036a)",
+      "pdf_page": 10,
+      "printed_page": "not detected; PDF p. 10",
+      "summary": "D1 Deconvolution31×1 2×111×2048"
+    },
+    {
+      "section": "158",
+      "heading": "PDF p. 10: 4.1. Data preparation (25d075461b968aa1:p10:158:04ee2aa817d3)",
+      "pdf_page": 10,
+      "printed_page": "not detected; PDF p. 10",
+      "summary": "metro train bogie under fault simulation experiments, covering 51 distinct health conditions. In this study, the bearing fault data from the left axle box under a load condition of 10 kN are utilized. A total of 10 health categories are"
+    },
+    {
+      "section": "159",
+      "heading": "PDF p. 10: 4.1. Data preparation (25d075461b968aa1:p10:159:1bf21c5b1454)",
+      "pdf_page": 10,
+      "printed_page": "not detected; PDF p. 10",
+      "summary": "considered, and the corresponding class descriptions are summarized in Table 3."
+    },
+    {
+      "section": "160",
+      "heading": "PDF p. 10: 4.1. Data preparation (25d075461b968aa1:p10:160:5329233e8951)",
+      "pdf_page": 10,
+      "printed_page": "not detected; PDF p. 10",
+      "summary": "To better simulate the influence of noise encountered in practical industrial environments, inspired by [29], Gaussian noise with signal-to-noise ratios (SNRs) of 5 dB, 0 dB, and -5 dB is firstly added to the original signals. These settings are used to simulate weak, medium, and strong noise interference conditions, respectively. After that, for each health condition, the raw data sequences are segmented into overlapping samples using a sliding window"
+    },
+    {
+      "section": "161",
+      "heading": "PDF p. 10: 4.1. Data preparation (25d075461b968aa1:p10:161:27f93855f3cc)",
+      "pdf_page": 10,
+      "printed_page": "not detected; PDF p. 10",
+      "summary": "of length 2048, with an overlap ratio of 50% between adjacent segments. A total of 240, 400, and 400 samples are"
+    },
+    {
+      "section": "162",
+      "heading": "PDF p. 10: 4.1. Data preparation (25d075461b968aa1:p10:162:70f754262aab)",
+      "pdf_page": 10,
+      "printed_page": "not detected; PDF p. 10",
+      "summary": "obtained for each health condition in the PU bearing dataset, WT-Planetary gearbox dataset, and BJTU-RAO bogie dataset, respectively. Considering that vibration signals of rotating machinery are continuously collected over time,"
+    },
+    {
+      "section": "163",
+      "heading": "PDF p. 11: 4.1. Data preparation (25d075461b968aa1:p11:163:3ba9337df955)",
+      "pdf_page": 11,
+      "printed_page": "not detected; PDF p. 11",
+      "summary": "all samples are split into training and testing sets in temporal order [30]. The first 40% of the samples in each health condition constitute the training set, and the remaining 60% constitute the test set, resulting in a training-to-test ratio of 4:6."
+    },
+    {
+      "section": "164",
+      "heading": "PDF p. 11: 4.2. Experimental setting and model configuration (25d075461b968aa1:p11:164:b0a87b155ff7)",
+      "pdf_page": 11,
+      "printed_page": "not detected; PDF p. 11",
+      "summary": "4.2. Experimental setting and model configuration"
+    },
+    {
+      "section": "165",
+      "heading": "PDF p. 11: 4.2. Experimental setting and model configuration (25d075461b968aa1:p11:165:5525e11fc5b3)",
+      "pdf_page": 11,
+      "printed_page": "not detected; PDF p. 11",
+      "summary": "LaplaceMENet is implemented using PyTorch 2.8.0 and Python 3.9.19. All experiments were carried out on a"
+    },
+    {
+      "section": "166",
+      "heading": "PDF p. 11: 4.2. Experimental setting and model configuration (25d075461b968aa1:p11:166:7b9370cb2714)",
+      "pdf_page": 11,
+      "printed_page": "not detected; PDF p. 11",
+      "summary": "workstation running Windows 10 and equipped with an NVIDIA GeForce RTX 3050 GPU. The final diagnostic accuracy reported for each model is the average accuracy over ten independent trials evaluated on the same test set. The proposed network consists of laplace norm unrolling layers, a multi-layer energy extraction layer, and a final classifier.ThecorrespondingarchitecturalhyperparametersaresummarizedinTable4.Thehyperparametersusedfor"
+    },
+    {
+      "section": "167",
+      "heading": "PDF p. 11: 4.2. Experimental setting and model configuration (25d075461b968aa1:p11:167:0ee3df491677)",
+      "pdf_page": 11,
+      "printed_page": "not detected; PDF p. 11",
+      "summary": "training are set as follows: the number of epochs is 100, the batch size is 32, and the weight decay is1×10−5. The"
+    },
+    {
+      "section": "168",
+      "heading": "PDF p. 11: 4.2. Experimental setting and model configuration (25d075461b968aa1:p11:168:3490fb69dd35)",
+      "pdf_page": 11,
+      "printed_page": "not detected; PDF p. 11",
+      "summary": "learning rate was set to1×10−3 for the first 50 epochs and decreased to1×10−4 for the remaining 50 epochs.The"
+    },
+    {
+      "section": "169",
+      "heading": "PDF p. 11: 4.2. Experimental setting and model configuration (25d075461b968aa1:p11:169:93ad420f94e8)",
+      "pdf_page": 11,
+      "printed_page": "not detected; PDF p. 11",
+      "summary": "Adam optimizer is used for optimization."
+    },
+    {
+      "section": "170",
+      "heading": "PDF p. 11: 4.3. Diagnostic performance analysis (25d075461b968aa1:p11:170:ea8329706e5c)",
+      "pdf_page": 11,
+      "printed_page": "not detected; PDF p. 11",
+      "summary": "4.3. Diagnostic performance analysis The proposed model is evaluated against seven state-of-the-art models. Among them, LiConvFormer [31] is transformer-based improved models; MWACNN [32], TFN [16], and WKN [15] are advanced interpretable models; while NISTA-Net [20], CISTA-Net [21], and GADMM-Net [23] are interpretable algorithm unrolling architectures. Among the above models, CISTA-Net and GADMM-Net use two-dimensional time-frequency representations as input, while the remaining comparison models use one-dimensional time-domain signals as input. The architectures, hyperparameter settings, and data preprocessing methods of the above comparison models are consistent with those reported in their original publications. The detailed classification results on the three benchmark datasets are"
+    },
+    {
+      "section": "171",
+      "heading": "PDF p. 11: 4.3. Diagnostic performance analysis (25d075461b968aa1:p11:171:081ab047983f)",
+      "pdf_page": 11,
+      "printed_page": "not detected; PDF p. 11",
+      "summary": "summarized in Table 5. It can be observed that LaplaceMENet consistently achieves higher diagnostic accuracy"
+    },
+    {
+      "section": "172",
+      "heading": "PDF p. 11: 4.3. Diagnostic performance analysis (25d075461b968aa1:p11:172:332aed7be440)",
+      "pdf_page": 11,
+      "printed_page": "not detected; PDF p. 11",
+      "summary": "than all comparison models across all experimental settings and noise levels. In particular, under the strong noise"
+    },
+    {
+      "section": "173",
+      "heading": "PDF p. 11: 4.3. Diagnostic performance analysis (25d075461b968aa1:p11:173:bc70a6e129fe)",
+      "pdf_page": 11,
+      "printed_page": "not detected; PDF p. 11",
+      "summary": "condition(SNR=-5dB),LaplaceMENetsurpassesthesecond-bestmodelby9.49%,5.29%,and11.11%onthethree"
+    },
+    {
+      "section": "174",
+      "heading": "PDF p. 11: 4.3. Diagnostic performance analysis (25d075461b968aa1:p11:174:fc838b81f6e0)",
+      "pdf_page": 11,
+      "printed_page": "not detected; PDF p. 11",
+      "summary": "datasets, respectively. Meanwhile, LaplaceMENet also achieves the lowest standard deviation in all cases except on the WT-Planetary dataset at -5 dB, where GADMM-Net has a standard deviation of 0.38% compared with 1.15% for LaplaceMENet. Despite this greater variability, LaplaceMENet achieves a mean accuracy of 83.08%, exceeding that of GADMM-Net by 5.29%. LiConvFormer exhibits lower diagnostic performance than LaplaceMENet across the evaluated experiments. Furthermore, unlike the proposed model, its network architectures lacks inherent interpretability. MWA-CNN, WKN, and TFN improve the interpretability of conventional deep learning models by incorporating interpretable signal processing operations, to replace one or more convolutional layers. Although the coefficients produced by these interpretable layers possess clear physical meanings, they are subsequently processed by conventional neural network layers, causing the physical interpretability of the learned features to gradually diminish. NISTA-Net and CISTA- Net belong to the same family of algorithm unrolling networks, whereas GADMM-Net is derived from the general convolutional sparse coding (GCSC) model framework. Although these models possess inherent interpretability, they consistently achieve lower diagnostic accuracy than LaplaceMENet. A possible explanation is that the unrolling architecture derived from the Laplace norm regularized minimization problem provides a more effective sparse"
+    },
+    {
+      "section": "175",
+      "heading": "PDF p. 11: 4.3. Diagnostic performance analysis (25d075461b968aa1:p11:175:9bd2d10c2b00)",
+      "pdf_page": 11,
+      "printed_page": "not detected; PDF p. 11",
+      "summary": "representation of fault-related signals, while the proposed model utilizes the sparse features captured across multiple unrolling stages. To further investigate the feature extraction capability of each model, t-distributed stochastic neighbor embedding (t-SNE)[33]isemployedtovisualizethefeaturedistributionsofdifferentmodelsonthePUbearingdatasetunderthe 0 dB noise condition. Fig. 4 presents the clustering results of each model in this case. Compared with the competing models,theproposedmodelproducesmorecompactintra-classdistributionsandbetterinter-classseparation,thereby enabling more accurate discrimination among different health conditions."
+    },
+    {
+      "section": "176",
+      "heading": "PDF p. 11: 4.4. Training set size requirement (25d075461b968aa1:p11:176:f88f9385ef9b)",
+      "pdf_page": 11,
+      "printed_page": "not detected; PDF p. 11",
+      "summary": "4.4. Training set size requirement Inthisexperiment,theproportionoftrainingsamplesisgraduallyreducedfrom0.4to0.3,0.2,and0.1.Meanwhile, Gaussian noise with SNRs of 5 dB, 0 dB, and -5 dB is added to each sample to further increase the difficulty of fault diagnosis. Accordingly, the diagnostic accuracies of each model are presented in Fig. 5 to provide performance comparison. Obviously, reducing the size of the training set leads to a decline in the diagnostic accuracy of all models. LaplaceMENet consistently achieves the highest diagnostic accuracy across all training ratios and SNR levels."
+    },
+    {
+      "section": "177",
+      "heading": "PDF p. 12: 4.4. Training set size requirement (25d075461b968aa1:p12:177:d238a9669d80)",
+      "pdf_page": 12,
+      "printed_page": "not detected; PDF p. 12",
+      "summary": "Table 5"
+    },
+    {
+      "section": "178",
+      "heading": "PDF p. 12: 4.4. Training set size requirement (25d075461b968aa1:p12:178:524bbcb7e032)",
+      "pdf_page": 12,
+      "printed_page": "not detected; PDF p. 12",
+      "summary": "Diagnostic accuracy of each model on three test bench datasets (Order 4:6)"
+    },
+    {
+      "section": "179",
+      "heading": "PDF p. 12: 4.4. Training set size requirement (25d075461b968aa1:p12:179:2573aabe214b)",
+      "pdf_page": 12,
+      "printed_page": "not detected; PDF p. 12",
+      "summary": "Dataset Model Average testing accuracy±STD (%)"
+    },
+    {
+      "section": "180",
+      "heading": "PDF p. 12: 4.4. Training set size requirement (25d075461b968aa1:p12:180:ac3d7abc9f40)",
+      "pdf_page": 12,
+      "printed_page": "not detected; PDF p. 12",
+      "summary": "5 dB 0 dB -5 dB PU"
+    },
+    {
+      "section": "181",
+      "heading": "PDF p. 12: 4.4. Training set size requirement (25d075461b968aa1:p12:181:577265b18e66)",
+      "pdf_page": 12,
+      "printed_page": "not detected; PDF p. 12",
+      "summary": "LiConvFormer 93.89±1.00 85.65±1.63 65.67±2.53"
+    },
+    {
+      "section": "182",
+      "heading": "PDF p. 12: 4.4. Training set size requirement (25d075461b968aa1:p12:182:2a5a19b26dcc)",
+      "pdf_page": 12,
+      "printed_page": "not detected; PDF p. 12",
+      "summary": "MWA-CNN 89.72±2.99 84.88±2.65 66.44±3.41"
+    },
+    {
+      "section": "183",
+      "heading": "PDF p. 12: 4.4. Training set size requirement (25d075461b968aa1:p12:183:6349126bcb60)",
+      "pdf_page": 12,
+      "printed_page": "not detected; PDF p. 12",
+      "summary": "WKN 89.79±1.87 74.65±2.14 58.07±2.43"
+    },
+    {
+      "section": "184",
+      "heading": "PDF p. 12: 4.4. Training set size requirement (25d075461b968aa1:p12:184:24a91813bd02)",
+      "pdf_page": 12,
+      "printed_page": "not detected; PDF p. 12",
+      "summary": "TFN 90.78±1.29 79.36±2.48 56.68±3.39"
+    },
+    {
+      "section": "185",
+      "heading": "PDF p. 12: 4.4. Training set size requirement (25d075461b968aa1:p12:185:04cb99650c7e)",
+      "pdf_page": 12,
+      "printed_page": "not detected; PDF p. 12",
+      "summary": "NISTA-Net 85.09±1.05 78.83±0.58 48.12±2.32"
+    },
+    {
+      "section": "186",
+      "heading": "PDF p. 12: 4.4. Training set size requirement (25d075461b968aa1:p12:186:5ef68211d509)",
+      "pdf_page": 12,
+      "printed_page": "not detected; PDF p. 12",
+      "summary": "CISTA-Net 94.64±2.29 89.27±2.50 74.12±2.52"
+    },
+    {
+      "section": "187",
+      "heading": "PDF p. 12: 4.4. Training set size requirement (25d075461b968aa1:p12:187:ed08336bfae5)",
+      "pdf_page": 12,
+      "printed_page": "not detected; PDF p. 12",
+      "summary": "GADMM-Net 96.03±0.59 92.40±0.81 77.33±1.27"
+    },
+    {
+      "section": "188",
+      "heading": "PDF p. 12: 4.4. Training set size requirement (25d075461b968aa1:p12:188:de72a304d1ac)",
+      "pdf_page": 12,
+      "printed_page": "not detected; PDF p. 12",
+      "summary": "LaplaceMENet99.09±0.21 97.16±0.43 86.82±0.72"
+    },
+    {
+      "section": "189",
+      "heading": "PDF p. 12: 4.4. Training set size requirement (25d075461b968aa1:p12:189:ddf1a870c8d1)",
+      "pdf_page": 12,
+      "printed_page": "not detected; PDF p. 12",
+      "summary": "WT-Planetary"
+    },
+    {
+      "section": "190",
+      "heading": "PDF p. 12: 4.4. Training set size requirement (25d075461b968aa1:p12:190:4de8f91cfb0a)",
+      "pdf_page": 12,
+      "printed_page": "not detected; PDF p. 12",
+      "summary": "LiConvFormer 89.89±1.49 82.90±1.35 67.51±1.61"
+    },
+    {
+      "section": "191",
+      "heading": "PDF p. 12: 4.4. Training set size requirement (25d075461b968aa1:p12:191:7cd83dfd4afd)",
+      "pdf_page": 12,
+      "printed_page": "not detected; PDF p. 12",
+      "summary": "MWA-CNN 92.28±1.55 88.40±1.36 72.16±2.61"
+    },
+    {
+      "section": "192",
+      "heading": "PDF p. 12: 4.4. Training set size requirement (25d075461b968aa1:p12:192:1e703ed37353)",
+      "pdf_page": 12,
+      "printed_page": "not detected; PDF p. 12",
+      "summary": "WKN 93.43±0.42 83.91±1.05 63.45±1.28"
+    },
+    {
+      "section": "193",
+      "heading": "PDF p. 12: 4.4. Training set size requirement (25d075461b968aa1:p12:193:8c6619d6c3a7)",
+      "pdf_page": 12,
+      "printed_page": "not detected; PDF p. 12",
+      "summary": "TFN 94.34±0.56 88.77±0.65 73.08±1.01"
+    },
+    {
+      "section": "194",
+      "heading": "PDF p. 12: 4.4. Training set size requirement (25d075461b968aa1:p12:194:ab0f28daf666)",
+      "pdf_page": 12,
+      "printed_page": "not detected; PDF p. 12",
+      "summary": "NISTA-Net 60.38±0.91 55.11±0.91 42.22±0.99"
+    },
+    {
+      "section": "195",
+      "heading": "PDF p. 12: 4.4. Training set size requirement (25d075461b968aa1:p12:195:753e073b750e)",
+      "pdf_page": 12,
+      "printed_page": "not detected; PDF p. 12",
+      "summary": "CISTA-Net 95.28±0.72 89.23±0.68 69.93±1.96"
+    },
+    {
+      "section": "196",
+      "heading": "PDF p. 12: 4.4. Training set size requirement (25d075461b968aa1:p12:196:4b59674e5d1b)",
+      "pdf_page": 12,
+      "printed_page": "not detected; PDF p. 12",
+      "summary": "GADMM-Net 94.05±0.75 90.68±0.42 77.79±0.38"
+    },
+    {
+      "section": "197",
+      "heading": "PDF p. 12: 4.4. Training set size requirement (25d075461b968aa1:p12:197:1fca76e2dfdc)",
+      "pdf_page": 12,
+      "printed_page": "not detected; PDF p. 12",
+      "summary": "LaplaceMENet98.47±0.20 95.23±0.40 83.08±1.15"
+    },
+    {
+      "section": "198",
+      "heading": "PDF p. 12: 4.4. Training set size requirement (25d075461b968aa1:p12:198:534addb3d1ef)",
+      "pdf_page": 12,
+      "printed_page": "not detected; PDF p. 12",
+      "summary": "BJTU-RAO"
+    },
+    {
+      "section": "199",
+      "heading": "PDF p. 12: 4.4. Training set size requirement (25d075461b968aa1:p12:199:7c944b690ed5)",
+      "pdf_page": 12,
+      "printed_page": "not detected; PDF p. 12",
+      "summary": "LiConvFormer 92.03±0.86 86.50±0.89 73.96±1.26"
+    },
+    {
+      "section": "200",
+      "heading": "PDF p. 12: 4.4. Training set size requirement (25d075461b968aa1:p12:200:a37e31fd1a5e)",
+      "pdf_page": 12,
+      "printed_page": "not detected; PDF p. 12",
+      "summary": "MWA-CNN 93.13±1.02 86.27±1.30 78.17±2.48"
+    },
+    {
+      "section": "201",
+      "heading": "PDF p. 12: 4.4. Training set size requirement (25d075461b968aa1:p12:201:67aba558645f)",
+      "pdf_page": 12,
+      "printed_page": "not detected; PDF p. 12",
+      "summary": "WKN 91.51±0.99 80.87±1.03 59.04±1.26"
+    },
+    {
+      "section": "202",
+      "heading": "PDF p. 12: 4.4. Training set size requirement (25d075461b968aa1:p12:202:26a5a22aa81d)",
+      "pdf_page": 12,
+      "printed_page": "not detected; PDF p. 12",
+      "summary": "TFN 91.63±0.57 84.31±0.79 67.28±1.13"
+    },
+    {
+      "section": "203",
+      "heading": "PDF p. 12: 4.4. Training set size requirement (25d075461b968aa1:p12:203:7c1786b3abb8)",
+      "pdf_page": 12,
+      "printed_page": "not detected; PDF p. 12",
+      "summary": "NISTA-Net 88.94±0.39 89.35±1.80 69.07±0.91"
+    },
+    {
+      "section": "204",
+      "heading": "PDF p. 12: 4.4. Training set size requirement (25d075461b968aa1:p12:204:504fa3c8e643)",
+      "pdf_page": 12,
+      "printed_page": "not detected; PDF p. 12",
+      "summary": "CISTA-Net 93.73±0.86 89.22±0.68 78.15±1.03"
+    },
+    {
+      "section": "205",
+      "heading": "PDF p. 12: 4.4. Training set size requirement (25d075461b968aa1:p12:205:5c91f7426bd4)",
+      "pdf_page": 12,
+      "printed_page": "not detected; PDF p. 12",
+      "summary": "GADMM-Net 95.48±0.34 89.98±0.66 77.82±0.55"
+    },
+    {
+      "section": "206",
+      "heading": "PDF p. 12: 4.4. Training set size requirement (25d075461b968aa1:p12:206:8e725a98a537)",
+      "pdf_page": 12,
+      "printed_page": "not detected; PDF p. 12",
+      "summary": "LaplaceMENet98.43±0.15 96.85±0.27 89.28±0.51"
+    },
+    {
+      "section": "207",
+      "heading": "PDF p. 12: 4.4. Training set size requirement (25d075461b968aa1:p12:207:ef568e1b894a)",
+      "pdf_page": 12,
+      "printed_page": "not detected; PDF p. 12",
+      "summary": "Although GADMM-Net exhibits a relatively gradual performance degradation on the WT-Planetary gearbox dataset, this can be partially attributed to its relatively low baseline accuracy, which leaves less room for further performance deterioration.Evenunderthemostchallenging1:9training-to-testingsplit,theperformanceofLaplaceMENetremains betterthanthatofGADMM-Net.Forexample,underthe-5dBnoisecondition,LaplaceMENetoutperformsGADMM- Net by 3.59% on the WT-Planetary gearbox dataset. A possible reason is that LaplaceMENet inherits the superior sparsity promoting capability of Laplace norm regularization through the algorithm unrolling framework. This prior knowledge provides additional guidance for feature learning, thereby reducing the model’s dependence on large-scale training samples while simultaneously enhancing its robustness to noise."
+    },
+    {
+      "section": "208",
+      "heading": "PDF p. 12: 4.5. Model parameters and inference time (25d075461b968aa1:p12:208:47aabb4f3e9a)",
+      "pdf_page": 12,
+      "printed_page": "not detected; PDF p. 12",
+      "summary": "4.5. Model parameters and inference time In addition to diagnostic accuracy, model complexity and inference efficiency are also important criteria for"
+    },
+    {
+      "section": "209",
+      "heading": "PDF p. 12: 4.5. Model parameters and inference time (25d075461b968aa1:p12:209:35da5d30bb04)",
+      "pdf_page": 12,
+      "printed_page": "not detected; PDF p. 12",
+      "summary": "evaluatingIFDmodels.Table6presentsacomparisonofthemodelparametersandinferencetimeofdifferentmodels."
+    },
+    {
+      "section": "210",
+      "heading": "PDF p. 12: 4.5. Model parameters and inference time (25d075461b968aa1:p12:210:757103946861)",
+      "pdf_page": 12,
+      "printed_page": "not detected; PDF p. 12",
+      "summary": "Although LaplaceMENet contains more parameters than CISTA-Net and a parameter count comparable to GADMM- Net, it achieves a noticeably faster inference speed than both algorithm unrolling networks."
+    },
+    {
+      "section": "211",
+      "heading": "PDF p. 12: 4.6. Ablation study (25d075461b968aa1:p12:211:b0a76716c2dd)",
+      "pdf_page": 12,
+      "printed_page": "not detected; PDF p. 12",
+      "summary": "4.6. Ablation study The ablation study is conducted to verify the effectiveness of the proposed multi-layer energy extraction strategy andtheLaplacenorm.Specifically,Model1usesonlytheenergydescriptorextractedfromthefinalunrollinglayerfor"
+    },
+    {
+      "section": "212",
+      "heading": "PDF p. 13: 4.6. Ablation study (25d075461b968aa1:p13:212:7d8e57e0019c)",
+      "pdf_page": 13,
+      "printed_page": "not detected; PDF p. 13",
+      "summary": "Figure 4:Feature visualization via t-SNE of each model."
+    },
+    {
+      "section": "213",
+      "heading": "PDF p. 13: 4.6. Ablation study (25d075461b968aa1:p13:213:67f639890e7e)",
+      "pdf_page": 13,
+      "printed_page": "not detected; PDF p. 13",
+      "summary": "Table 6"
+    },
+    {
+      "section": "214",
+      "heading": "PDF p. 13: 4.6. Ablation study (25d075461b968aa1:p13:214:20c455e40c2b)",
+      "pdf_page": 13,
+      "printed_page": "not detected; PDF p. 13",
+      "summary": "Comparison of parameter storage and inference time. Method Params (MB) Inference time (s) LiConvFormer 1.2313 0.2880 MWA-CNN 5.2898 0.2960 WKN 14.6812 0.9347 TFN 0.7136 0.7644 NISTA-Net 0.8924 0.3077 CISTA-Net 0.1046 1.0565 GADMM-Net 0.4785 0.7988 LaplaceMENet 0.4970 0.3701 fault classification. Model 2 directly applies conventional global average pooling to the sparse features obtained from the three unrolling layers before feeding them into the classifier. In Model 3, the Laplace norm is replaced with thel1 norm, while the remaining network design and training parameters remain unchanged. Similarly, Model 4 introduces"
+    },
+    {
+      "section": "215",
+      "heading": "PDF p. 13: 4.6. Ablation study (25d075461b968aa1:p13:215:e0807ce6701f)",
+      "pdf_page": 13,
+      "printed_page": "not detected; PDF p. 13",
+      "summary": "thenonconvexl p normwithp=0.5,anditsunrollinglayersaredesignedbasedontheGeneralizedIteratedShrinkage"
+    },
+    {
+      "section": "216",
+      "heading": "PDF p. 13: 4.6. Ablation study (25d075461b968aa1:p13:216:69e83fb16eb9)",
+      "pdf_page": 13,
+      "printed_page": "not detected; PDF p. 13",
+      "summary": "Algorithm proposed in [34]. The proposed model and the four ablation variants are evaluated on the three benchmark datasets under the 0 dB noise condition, and the corresponding classification results are compared as shown in Fig. 6. ThecomparisonwithModel1demonstratesthatincorporatingsparseenergydescriptorsfrommultipleunrollinglayers ismoreeffectivethanusingonlytheenergydescriptorfromthefinallayer.Byexploitingthefault-relatedinformation captured at multiple layers of the unrolling network, the proposed multi-layer strategy achieves an improvement of 1.72%—4.09%inclassificationaccuracyacrossdifferentdatasets.Notably,evenwhenusingonlythefeaturesextracted from the final unrolling layer, Model 1 still achieves higher diagnostic accuracy than the aforementioned comparative models. Then, the results of Model 2 indicate that applying global average pooling to the sparse coefficients learned by the unrolling network leads to a loss of discriminative information. As a result, the diagnostic accuracy decreases"
+    },
+    {
+      "section": "217",
+      "heading": "PDF p. 13: 4.6. Ablation study (25d075461b968aa1:p13:217:f935d390c431)",
+      "pdf_page": 13,
+      "printed_page": "not detected; PDF p. 13",
+      "summary": "by approximately 5.03%-–9.20% across three datasets. Finally, the results of Model 3 and Model 4 demonstrate that,"
+    },
+    {
+      "section": "218",
+      "heading": "PDF p. 13: 4.6. Ablation study (25d075461b968aa1:p13:218:a0c610a6ad20)",
+      "pdf_page": 13,
+      "printed_page": "not detected; PDF p. 13",
+      "summary": "withintheproposedunrollingnetworkframework,theunrollinglayersconstructedfromtheLaplacenormregularized"
+    },
+    {
+      "section": "219",
+      "heading": "PDF p. 14: 4.6. Ablation study (25d075461b968aa1:p14:219:6b87bfa777f4)",
+      "pdf_page": 14,
+      "printed_page": "not detected; PDF p. 14",
+      "summary": "Figure 5:Diagnostic accuracies of each model at different training ratios and SNR"
+    },
+    {
+      "section": "220",
+      "heading": "PDF p. 14: 4.6. Ablation study (25d075461b968aa1:p14:220:89e78a870fda)",
+      "pdf_page": 14,
+      "printed_page": "not detected; PDF p. 14",
+      "summary": "minimization problem achieve the best diagnostic performance, outperforming those based on thel1 andl p norms by"
+    },
+    {
+      "section": "221",
+      "heading": "PDF p. 14: 4.6. Ablation study (25d075461b968aa1:p14:221:b6e3c0c0f844)",
+      "pdf_page": 14,
+      "printed_page": "not detected; PDF p. 14",
+      "summary": "1.45%–3.54% and 1.97%-–3.57%, respectively."
+    },
+    {
+      "section": "222",
+      "heading": "PDF p. 14: 4.6. Ablation study (25d075461b968aa1:p14:222:26bd392aa523)",
+      "pdf_page": 14,
+      "printed_page": "not detected; PDF p. 14",
+      "summary": "Figure 6:Ablation experimental results."
+    },
+    {
+      "section": "223",
+      "heading": "PDF p. 15: 4.7. Hyperparameter analysis (25d075461b968aa1:p15:223:fdacdefeed87)",
+      "pdf_page": 15,
+      "printed_page": "not detected; PDF p. 15",
+      "summary": "4.7. Hyperparameter analysis In this section, the effects of the model hyperparameters on diagnostic performance are evaluated. Specifically, the average classification accuracy on the three datasets under the 0 dB noise condition is used as the performance benchmark. Meanwhile, the computational cost is quantified by the average single-step training time of the model."
+    },
+    {
+      "section": "224",
+      "heading": "PDF p. 15: 4.7. Hyperparameter analysis (25d075461b968aa1:p15:224:08466dab6f5c)",
+      "pdf_page": 15,
+      "printed_page": "not detected; PDF p. 15",
+      "summary": "Figure 7:Accuracy comparison under different model architecture hyperparameters. (a) Convolutional kernel sizes. (b)"
+    },
+    {
+      "section": "225",
+      "heading": "PDF p. 15: 4.7. Hyperparameter analysis (25d075461b968aa1:p15:225:9b86c94eb91c)",
+      "pdf_page": 15,
+      "printed_page": "not detected; PDF p. 15",
+      "summary": "Convolutional channels. (c) Number of layers."
+    },
+    {
+      "section": "226",
+      "heading": "PDF p. 15: 4.7. Hyperparameter analysis (25d075461b968aa1:p15:226:56f7da322a24)",
+      "pdf_page": 15,
+      "printed_page": "not detected; PDF p. 15",
+      "summary": "Figure 8:Accuracy comparison with different reconstruction loss weight."
+    },
+    {
+      "section": "227",
+      "heading": "PDF p. 15: 4.7. Hyperparameter analysis (25d075461b968aa1:p15:227:d391b7398668)",
+      "pdf_page": 15,
+      "printed_page": "not detected; PDF p. 15",
+      "summary": "(1)Kernel Size: The kernel size of convolution operator determines the size of the features learned by the network and therefore plays an important role in feature learning. Larger kernels are capable of capturing broader contextual information; however, they also increase model complexity and computational cost, resulting in longer training time. Therefore, the kernel size should be carefully selected to balance feature extraction capability and computational efficiency.As shownin Fig.7(a),a kernelsize of31yields relativelyhightest accuracywhile maintainingamoderate computational cost, providing the best trade-off between diagnostic performance and efficiency. (2)Number of Channels: Similarly, increasing the number of convolutional channels enables the model to capture richer feature representations; however, an excessive number of channels also leads to increased training time. As shown in Fig. 7(b), a channel number of 32 is selected as a trade-off between performance and computational cost."
+    },
+    {
+      "section": "228",
+      "heading": "PDF p. 16: 4.7. Hyperparameter analysis (25d075461b968aa1:p16:228:11111bda522f)",
+      "pdf_page": 16,
+      "printed_page": "not detected; PDF p. 16",
+      "summary": "Table 7"
+    },
+    {
+      "section": "229",
+      "heading": "PDF p. 16: 4.7. Hyperparameter analysis (25d075461b968aa1:p16:229:13148ecb21c5)",
+      "pdf_page": 16,
+      "printed_page": "not detected; PDF p. 16",
+      "summary": "Sparsity ratios of different unrolling layer features of LaplaceMENet Dataset Sparsity ratio (%) x1 x2 x3 PU 50.74 60.73 50.79 WT-Planetary 57.82 64.25 47.06 BJTU-RAO 33.70 42.44 28.13"
+    },
+    {
+      "section": "230",
+      "heading": "PDF p. 16: 4.7. Hyperparameter analysis (25d075461b968aa1:p16:230:ed3b1e710637)",
+      "pdf_page": 16,
+      "printed_page": "not detected; PDF p. 16",
+      "summary": "Figure 9:Original and noisy signals for different fault samples, together with the sparse features extracted by the final"
+    },
+    {
+      "section": "231",
+      "heading": "PDF p. 16: 4.7. Hyperparameter analysis (25d075461b968aa1:p16:231:41dbde60b9a2)",
+      "pdf_page": 16,
+      "printed_page": "not detected; PDF p. 16",
+      "summary": "unrolled layer and their corresponding sparsity ratios. (3)Number of Layers: The number of unrolling layers plays a crucial role in the architectural design of the model andaffectsthetrainingtime.AsshowninFig.7(c),relativelyhighdiagnosticaccuracyisachievedwhenthenumberof unrolling layers is set to 3 or 4. However, beyond 3 layers, no significant performance improvement can be observed, and further increasing the unrolling layer leads to overfitting and degraded performance. (4)ReconstructionLossWeight:Inthenetworkdesign,areconstructionlossisintroducedtopromotejointlearning between signal reconstruction and signal classification, thereby enhancing the interpretability of the network outputs"
+    },
+    {
+      "section": "232",
+      "heading": "PDF p. 16: 4.7. Hyperparameter analysis (25d075461b968aa1:p16:232:3e76e85ef0a0)",
+      "pdf_page": 16,
+      "printed_page": "not detected; PDF p. 16",
+      "summary": "[21]. To further investigate the impact of the reconstruction loss weightβ, the proposed model is evaluated under"
+    },
+    {
+      "section": "233",
+      "heading": "PDF p. 16: 4.7. Hyperparameter analysis (25d075461b968aa1:p16:233:92362948ac12)",
+      "pdf_page": 16,
+      "printed_page": "not detected; PDF p. 16",
+      "summary": "different values ofβon the test set, as shown in Fig. 8. The experimental results indicate that incorporating the"
+    },
+    {
+      "section": "234",
+      "heading": "PDF p. 16: 4.7. Hyperparameter analysis (25d075461b968aa1:p16:234:fb2d5047b83b)",
+      "pdf_page": 16,
+      "printed_page": "not detected; PDF p. 16",
+      "summary": "reconstructionlosseffectivelyimprovesthelearningcapabilityofthemodel,whiletheratiobetweenthereconstruction loss and the classification loss has a negligible effect in the considered scenarios. Therefore, the weight of the reconstruction loss is empirically set to 0.5."
+    },
+    {
+      "section": "235",
+      "heading": "PDF p. 16: 4.8. Feature analysis from the unrolling layers (25d075461b968aa1:p16:235:836cb3b8cb11)",
+      "pdf_page": 16,
+      "printed_page": "not detected; PDF p. 16",
+      "summary": "4.8. Feature analysis from the unrolling layers This section analyzes the feature outputs of the unrolled layers of the models obtained on the three datasets under the 0 dB noise condition. The developed LaplaceMENet contains three unrolling layers. For each unrolling layer, the average sparsity of all output features was calculated, where sparsity is defined as the proportion of zero-valued elements.TheresultsaresummarizedintheTable7.Thestatisticalresultsinthetableindicatethatthefeaturesobtained by LaplaceMENet exhibit varying degrees of sparsity. Then, representative fault samples and their corresponding"
+    },
+    {
+      "section": "236",
+      "heading": "PDF p. 17: 4.8. Feature analysis from the unrolling layers (25d075461b968aa1:p17:236:7123041e726d)",
+      "pdf_page": 17,
+      "printed_page": "not detected; PDF p. 17",
+      "summary": "sparse featuresx3 are selected and shown in Fig. 9. These samples include one outer race fault (label 2 from the PU bearing dataset), one missing tooth fault (label 2 from the WT-Planetary gearbox dataset), and one inner race fault (label 6 from the BJTU-RAO bogie dataset). The four sparse features corresponding to each sample are selected at equally spaced intervals after ranking them by sparsity ratio from highest to lowest. The sparsity ratio of each feature is shown in the upper-right corner of its subplot. As shown in Fig. 9, when prominent fault impulses (highlighted by the shaded regions) are present in the original signal, the sparse features obtained by LaplaceMENet tend to be concentrated around these impulses. This also provides some interpretability for the superior diagnostic performance of LaplaceMENet."
+    },
+    {
+      "section": "237",
+      "heading": "PDF p. 17: 5. Conclusion (25d075461b968aa1:p17:237:e209593b501f)",
+      "pdf_page": 17,
+      "printed_page": "not detected; PDF p. 17",
+      "summary": "5. Conclusion In this study, a novel LaplaceMENet model is proposed. The backbone architecture is derived from the iterative difference soft thresholding (IDST) algorithm for solving the regularization Laplace norm minimization problem. Therefore, the design of LaplaceMENet is inherently interpretable. In addition, a multi-layer energy extraction mechanism is introduced to exploit the sparse features obtained from multiple unrolling layers, further improving diagnosis performance. Extensive experiments on the PU bearing dataset, WT-Planetary gearbox dataset, and BJTU- RAO bogie dataset demonstrate that LaplaceMENet achieves higher diagnostic accuracy, lower requirements on training sample size, and improved noise robustness compared with several state-of-the-art IFD models.In addition, the selection of hyperparameters for LaplaceMENet and the output features of its unrolling layers are analyzed and discussed. Nevertheless, the proposed model still requires further improvement. In this study, LaplaceMENet was evaluated underconstant-speedconditions.FutureresearchwillevaluatetheperformanceofLaplaceMENetundervariable-speed conditions.Inaddition,forfaultdiagnosisacrossoperatingconditionsandmachines,futurestudywillexploredomain adaptationmethodsusingLaplaceMENetasafeatureextractorcombinedwithadversarialtrainingoramaximummean discrepancy (MMD) loss function. Acknowledgments ThisworkwassupportedbytheNationalKeyResearchandDevelopmentProgramofChinaunder2025YFE0199300."
+    },
+    {
+      "section": "238",
+      "heading": "PDF p. 17: 5. Conclusion (25d075461b968aa1:p17:238:67af1fb7627d)",
+      "pdf_page": 17,
+      "printed_page": "not detected; PDF p. 17",
+      "summary": "CRediT authorship contribution statement Haoran Sun:Conceptualization, Methodology, Investigation, Software, Validation, Visualization, Writing - original draft, Writing - review & editing.Jinduo Zhang:Data curation.Tianyu Han:Writing – review & editing. Lei Qian:Data curation.Xi Shi:Funding acquisition, Project administration, Supervision. Declaration of competing interest Theauthorsdeclarethattheyhavenoknowncompetingfinancialinterestsorpersonalrelationshipsthatcouldhave appeared to influence the work reported in this paper."
+    }
+  ]
+}

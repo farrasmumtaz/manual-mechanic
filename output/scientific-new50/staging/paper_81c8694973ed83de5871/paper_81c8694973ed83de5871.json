@@ -1,0 +1,853 @@
+{
+  "scope": "general",
+  "manufacturer": "Not applicable: scientific research, not manufacturer documentation",
+  "publisher": "Not established",
+  "source_host": "doi.org (resolver; original download host not established)",
+  "document_number": "sha256:70bf46ef3120404ba80e4a036c7e3c1dd123d07817440285e6a1f4769e95da90",
+  "revision": "Not stated: source identified by DOI or SHA-256",
+  "url": "https://manualmechanic.invalid/local-source/70bf46ef3120404ba80e4a036c7e3c1dd123d07817440285e6a1f4769e95da90",
+  "source_sha256": "70bf46ef3120404ba80e4a036c7e3c1dd123d07817440285e6a1f4769e95da90",
+  "rights_status": "local_research_unverified",
+  "applicability": [],
+  "locations": {
+    "1 PDF p. 1: Abstract (70bf46ef3120404b:p1:1:1672e6823ba1)": {
+      "section": "1",
+      "pdf_page": 1,
+      "printed_page": "not detected; PDF p. 1"
+    },
+    "2 PDF p. 1: Abstract (70bf46ef3120404b:p1:2:9c59867a7932)": {
+      "section": "2",
+      "pdf_page": 1,
+      "printed_page": "not detected; PDF p. 1"
+    },
+    "3 PDF p. 1: Abstract (70bf46ef3120404b:p1:3:de5f5f8cc3c9)": {
+      "section": "3",
+      "pdf_page": 1,
+      "printed_page": "not detected; PDF p. 1"
+    },
+    "4 PDF p. 2: Abstract (70bf46ef3120404b:p2:4:3094243a0991)": {
+      "section": "4",
+      "pdf_page": 2,
+      "printed_page": "not detected; PDF p. 2"
+    },
+    "5 PDF p. 2: Abstract (70bf46ef3120404b:p2:5:6bb562b60063)": {
+      "section": "5",
+      "pdf_page": 2,
+      "printed_page": "not detected; PDF p. 2"
+    },
+    "6 PDF p. 2: Abstract (70bf46ef3120404b:p2:6:5770e48e713f)": {
+      "section": "6",
+      "pdf_page": 2,
+      "printed_page": "not detected; PDF p. 2"
+    },
+    "7 PDF p. 2: Abstract (70bf46ef3120404b:p2:7:fd8893f3309f)": {
+      "section": "7",
+      "pdf_page": 2,
+      "printed_page": "not detected; PDF p. 2"
+    },
+    "8 PDF p. 2: Abstract (70bf46ef3120404b:p2:8:376ce4b09248)": {
+      "section": "8",
+      "pdf_page": 2,
+      "printed_page": "not detected; PDF p. 2"
+    },
+    "9 PDF p. 2: Abstract (70bf46ef3120404b:p2:9:bd3d1eb4c124)": {
+      "section": "9",
+      "pdf_page": 2,
+      "printed_page": "not detected; PDF p. 2"
+    },
+    "10 PDF p. 2: Abstract (70bf46ef3120404b:p2:10:1c410174536f)": {
+      "section": "10",
+      "pdf_page": 2,
+      "printed_page": "not detected; PDF p. 2"
+    },
+    "11 PDF p. 2: Abstract (70bf46ef3120404b:p2:11:e78a83d8d208)": {
+      "section": "11",
+      "pdf_page": 2,
+      "printed_page": "not detected; PDF p. 2"
+    },
+    "12 PDF p. 2: Abstract (70bf46ef3120404b:p2:12:5601f9dbd0bf)": {
+      "section": "12",
+      "pdf_page": 2,
+      "printed_page": "not detected; PDF p. 2"
+    },
+    "13 PDF p. 2: Abstract (70bf46ef3120404b:p2:13:50cd0284a929)": {
+      "section": "13",
+      "pdf_page": 2,
+      "printed_page": "not detected; PDF p. 2"
+    },
+    "14 PDF p. 2: Abstract (70bf46ef3120404b:p2:14:7c7f22f31c41)": {
+      "section": "14",
+      "pdf_page": 2,
+      "printed_page": "not detected; PDF p. 2"
+    },
+    "15 PDF p. 2: Abstract (70bf46ef3120404b:p2:15:939c27b9c401)": {
+      "section": "15",
+      "pdf_page": 2,
+      "printed_page": "not detected; PDF p. 2"
+    },
+    "16 PDF p. 2: Abstract (70bf46ef3120404b:p2:16:e1a51762bd1b)": {
+      "section": "16",
+      "pdf_page": 2,
+      "printed_page": "not detected; PDF p. 2"
+    },
+    "17 PDF p. 3: Abstract (70bf46ef3120404b:p3:17:92344ce766ed)": {
+      "section": "17",
+      "pdf_page": 3,
+      "printed_page": "not detected; PDF p. 3"
+    },
+    "18 PDF p. 3: Abstract (70bf46ef3120404b:p3:18:5539883d4245)": {
+      "section": "18",
+      "pdf_page": 3,
+      "printed_page": "not detected; PDF p. 3"
+    },
+    "19 PDF p. 3: Abstract (70bf46ef3120404b:p3:19:937a5189933f)": {
+      "section": "19",
+      "pdf_page": 3,
+      "printed_page": "not detected; PDF p. 3"
+    },
+    "20 PDF p. 3: Abstract (70bf46ef3120404b:p3:20:7eea839f7cc0)": {
+      "section": "20",
+      "pdf_page": 3,
+      "printed_page": "not detected; PDF p. 3"
+    },
+    "21 PDF p. 3: Abstract (70bf46ef3120404b:p3:21:a535861f7052)": {
+      "section": "21",
+      "pdf_page": 3,
+      "printed_page": "not detected; PDF p. 3"
+    },
+    "22 PDF p. 3: Abstract (70bf46ef3120404b:p3:22:b78f8be2eba5)": {
+      "section": "22",
+      "pdf_page": 3,
+      "printed_page": "not detected; PDF p. 3"
+    },
+    "23 PDF p. 3: Abstract (70bf46ef3120404b:p3:23:e4fbb4919660)": {
+      "section": "23",
+      "pdf_page": 3,
+      "printed_page": "not detected; PDF p. 3"
+    },
+    "24 PDF p. 3: Abstract (70bf46ef3120404b:p3:24:42a99a6ef5e1)": {
+      "section": "24",
+      "pdf_page": 3,
+      "printed_page": "not detected; PDF p. 3"
+    },
+    "25 PDF p. 3: Abstract (70bf46ef3120404b:p3:25:fcfc4b8aa206)": {
+      "section": "25",
+      "pdf_page": 3,
+      "printed_page": "not detected; PDF p. 3"
+    },
+    "26 PDF p. 3: Abstract (70bf46ef3120404b:p3:26:b8ddc71b16c8)": {
+      "section": "26",
+      "pdf_page": 3,
+      "printed_page": "not detected; PDF p. 3"
+    },
+    "27 PDF p. 3: Abstract (70bf46ef3120404b:p3:27:63924dd36c9e)": {
+      "section": "27",
+      "pdf_page": 3,
+      "printed_page": "not detected; PDF p. 3"
+    },
+    "28 PDF p. 3: Abstract (70bf46ef3120404b:p3:28:5e12e4ad60fa)": {
+      "section": "28",
+      "pdf_page": 3,
+      "printed_page": "not detected; PDF p. 3"
+    },
+    "29 PDF p. 3: Abstract (70bf46ef3120404b:p3:29:799daecac517)": {
+      "section": "29",
+      "pdf_page": 3,
+      "printed_page": "not detected; PDF p. 3"
+    },
+    "30 PDF p. 4: Abstract (70bf46ef3120404b:p4:30:883828d7f2e9)": {
+      "section": "30",
+      "pdf_page": 4,
+      "printed_page": "not detected; PDF p. 4"
+    },
+    "31 PDF p. 4: Abstract (70bf46ef3120404b:p4:31:885b98d91611)": {
+      "section": "31",
+      "pdf_page": 4,
+      "printed_page": "not detected; PDF p. 4"
+    },
+    "32 PDF p. 4: Abstract (70bf46ef3120404b:p4:32:68188e765d2b)": {
+      "section": "32",
+      "pdf_page": 4,
+      "printed_page": "not detected; PDF p. 4"
+    },
+    "33 PDF p. 4: Abstract (70bf46ef3120404b:p4:33:a4aad40c3bc8)": {
+      "section": "33",
+      "pdf_page": 4,
+      "printed_page": "not detected; PDF p. 4"
+    },
+    "34 PDF p. 4: Abstract (70bf46ef3120404b:p4:34:2a612f81bbfe)": {
+      "section": "34",
+      "pdf_page": 4,
+      "printed_page": "not detected; PDF p. 4"
+    },
+    "35 PDF p. 4: Abstract (70bf46ef3120404b:p4:35:201e2217c200)": {
+      "section": "35",
+      "pdf_page": 4,
+      "printed_page": "not detected; PDF p. 4"
+    },
+    "36 PDF p. 4: Abstract (70bf46ef3120404b:p4:36:553228c1a0e8)": {
+      "section": "36",
+      "pdf_page": 4,
+      "printed_page": "not detected; PDF p. 4"
+    },
+    "37 PDF p. 4: Abstract (70bf46ef3120404b:p4:37:10e22d3fd579)": {
+      "section": "37",
+      "pdf_page": 4,
+      "printed_page": "not detected; PDF p. 4"
+    },
+    "38 PDF p. 4: Abstract (70bf46ef3120404b:p4:38:e40f7fdd64bc)": {
+      "section": "38",
+      "pdf_page": 4,
+      "printed_page": "not detected; PDF p. 4"
+    },
+    "39 PDF p. 4: Abstract (70bf46ef3120404b:p4:39:b7ab36520c08)": {
+      "section": "39",
+      "pdf_page": 4,
+      "printed_page": "not detected; PDF p. 4"
+    },
+    "40 PDF p. 4: Abstract (70bf46ef3120404b:p4:40:1523e4cd1dff)": {
+      "section": "40",
+      "pdf_page": 4,
+      "printed_page": "not detected; PDF p. 4"
+    },
+    "41 PDF p. 4: Abstract (70bf46ef3120404b:p4:41:b87ba0201010)": {
+      "section": "41",
+      "pdf_page": 4,
+      "printed_page": "not detected; PDF p. 4"
+    },
+    "42 PDF p. 4: Abstract (70bf46ef3120404b:p4:42:506f2a644b31)": {
+      "section": "42",
+      "pdf_page": 4,
+      "printed_page": "not detected; PDF p. 4"
+    },
+    "43 PDF p. 4: Abstract (70bf46ef3120404b:p4:43:f2f5339e7a4d)": {
+      "section": "43",
+      "pdf_page": 4,
+      "printed_page": "not detected; PDF p. 4"
+    },
+    "44 PDF p. 4: Abstract (70bf46ef3120404b:p4:44:45d042293204)": {
+      "section": "44",
+      "pdf_page": 4,
+      "printed_page": "not detected; PDF p. 4"
+    },
+    "45 PDF p. 4: Abstract (70bf46ef3120404b:p4:45:be32733af5ae)": {
+      "section": "45",
+      "pdf_page": 4,
+      "printed_page": "not detected; PDF p. 4"
+    },
+    "46 PDF p. 4: Abstract (70bf46ef3120404b:p4:46:8458c68df3b5)": {
+      "section": "46",
+      "pdf_page": 4,
+      "printed_page": "not detected; PDF p. 4"
+    },
+    "47 PDF p. 4: Abstract (70bf46ef3120404b:p4:47:b3b199183793)": {
+      "section": "47",
+      "pdf_page": 4,
+      "printed_page": "not detected; PDF p. 4"
+    },
+    "48 PDF p. 4: Abstract (70bf46ef3120404b:p4:48:fcfc4b8aa206)": {
+      "section": "48",
+      "pdf_page": 4,
+      "printed_page": "not detected; PDF p. 4"
+    },
+    "49 PDF p. 4: Abstract (70bf46ef3120404b:p4:49:851cd877a895)": {
+      "section": "49",
+      "pdf_page": 4,
+      "printed_page": "not detected; PDF p. 4"
+    },
+    "50 PDF p. 4: Abstract (70bf46ef3120404b:p4:50:445d18bbfc2f)": {
+      "section": "50",
+      "pdf_page": 4,
+      "printed_page": "not detected; PDF p. 4"
+    },
+    "51 PDF p. 4: Abstract (70bf46ef3120404b:p4:51:748953ff06eb)": {
+      "section": "51",
+      "pdf_page": 4,
+      "printed_page": "not detected; PDF p. 4"
+    },
+    "52 PDF p. 4: Abstract (70bf46ef3120404b:p4:52:2ab6c5f4dab6)": {
+      "section": "52",
+      "pdf_page": 4,
+      "printed_page": "not detected; PDF p. 4"
+    },
+    "53 PDF p. 4: Abstract (70bf46ef3120404b:p4:53:9ae1354b0025)": {
+      "section": "53",
+      "pdf_page": 4,
+      "printed_page": "not detected; PDF p. 4"
+    },
+    "54 PDF p. 4: Abstract (70bf46ef3120404b:p4:54:fcfc4b8aa206)": {
+      "section": "54",
+      "pdf_page": 4,
+      "printed_page": "not detected; PDF p. 4"
+    },
+    "55 PDF p. 4: Abstract (70bf46ef3120404b:p4:55:152033db4ff1)": {
+      "section": "55",
+      "pdf_page": 4,
+      "printed_page": "not detected; PDF p. 4"
+    },
+    "56 PDF p. 4: Abstract (70bf46ef3120404b:p4:56:037e97274716)": {
+      "section": "56",
+      "pdf_page": 4,
+      "printed_page": "not detected; PDF p. 4"
+    },
+    "57 PDF p. 4: Abstract (70bf46ef3120404b:p4:57:e2c504f8bc3b)": {
+      "section": "57",
+      "pdf_page": 4,
+      "printed_page": "not detected; PDF p. 4"
+    },
+    "58 PDF p. 4: Abstract (70bf46ef3120404b:p4:58:36fb8073d722)": {
+      "section": "58",
+      "pdf_page": 4,
+      "printed_page": "not detected; PDF p. 4"
+    },
+    "59 PDF p. 5: Abstract (70bf46ef3120404b:p5:59:d282dac87af2)": {
+      "section": "59",
+      "pdf_page": 5,
+      "printed_page": "not detected; PDF p. 5"
+    },
+    "60 PDF p. 5: Abstract (70bf46ef3120404b:p5:60:0e67b4cfbec3)": {
+      "section": "60",
+      "pdf_page": 5,
+      "printed_page": "not detected; PDF p. 5"
+    },
+    "61 PDF p. 5: Abstract (70bf46ef3120404b:p5:61:2a1f65224c22)": {
+      "section": "61",
+      "pdf_page": 5,
+      "printed_page": "not detected; PDF p. 5"
+    },
+    "62 PDF p. 5: Abstract (70bf46ef3120404b:p5:62:f826d7413c72)": {
+      "section": "62",
+      "pdf_page": 5,
+      "printed_page": "not detected; PDF p. 5"
+    },
+    "63 PDF p. 5: Abstract (70bf46ef3120404b:p5:63:35711b0e4681)": {
+      "section": "63",
+      "pdf_page": 5,
+      "printed_page": "not detected; PDF p. 5"
+    },
+    "64 PDF p. 5: Abstract (70bf46ef3120404b:p5:64:d21d444e96db)": {
+      "section": "64",
+      "pdf_page": 5,
+      "printed_page": "not detected; PDF p. 5"
+    },
+    "65 PDF p. 5: Abstract (70bf46ef3120404b:p5:65:64da0e0e9e13)": {
+      "section": "65",
+      "pdf_page": 5,
+      "printed_page": "not detected; PDF p. 5"
+    },
+    "66 PDF p. 5: Abstract (70bf46ef3120404b:p5:66:6ba980b503ee)": {
+      "section": "66",
+      "pdf_page": 5,
+      "printed_page": "not detected; PDF p. 5"
+    },
+    "67 PDF p. 5: Abstract (70bf46ef3120404b:p5:67:c12269e7ad18)": {
+      "section": "67",
+      "pdf_page": 5,
+      "printed_page": "not detected; PDF p. 5"
+    },
+    "68 PDF p. 5: Abstract (70bf46ef3120404b:p5:68:ad36b40e9ffd)": {
+      "section": "68",
+      "pdf_page": 5,
+      "printed_page": "not detected; PDF p. 5"
+    },
+    "69 PDF p. 5: Abstract (70bf46ef3120404b:p5:69:a6bd1fa68b11)": {
+      "section": "69",
+      "pdf_page": 5,
+      "printed_page": "not detected; PDF p. 5"
+    },
+    "70 PDF p. 5: Abstract (70bf46ef3120404b:p5:70:bf60b7110cfa)": {
+      "section": "70",
+      "pdf_page": 5,
+      "printed_page": "not detected; PDF p. 5"
+    },
+    "71 PDF p. 5: Abstract (70bf46ef3120404b:p5:71:d9a2df418ba0)": {
+      "section": "71",
+      "pdf_page": 5,
+      "printed_page": "not detected; PDF p. 5"
+    },
+    "72 PDF p. 5: Abstract (70bf46ef3120404b:p5:72:98d47c851484)": {
+      "section": "72",
+      "pdf_page": 5,
+      "printed_page": "not detected; PDF p. 5"
+    },
+    "73 PDF p. 5: Abstract (70bf46ef3120404b:p5:73:6fcee043b8a9)": {
+      "section": "73",
+      "pdf_page": 5,
+      "printed_page": "not detected; PDF p. 5"
+    },
+    "74 PDF p. 5: Abstract (70bf46ef3120404b:p5:74:1610497d8246)": {
+      "section": "74",
+      "pdf_page": 5,
+      "printed_page": "not detected; PDF p. 5"
+    },
+    "75 PDF p. 5: Abstract (70bf46ef3120404b:p5:75:9b29f57989ee)": {
+      "section": "75",
+      "pdf_page": 5,
+      "printed_page": "not detected; PDF p. 5"
+    },
+    "76 PDF p. 5: Abstract (70bf46ef3120404b:p5:76:d1569533a7ed)": {
+      "section": "76",
+      "pdf_page": 5,
+      "printed_page": "not detected; PDF p. 5"
+    },
+    "77 PDF p. 5: Abstract (70bf46ef3120404b:p5:77:dc409c645e37)": {
+      "section": "77",
+      "pdf_page": 5,
+      "printed_page": "not detected; PDF p. 5"
+    },
+    "78 PDF p. 6: Abstract (70bf46ef3120404b:p6:78:9145d69dcf5f)": {
+      "section": "78",
+      "pdf_page": 6,
+      "printed_page": "not detected; PDF p. 6"
+    },
+    "79 PDF p. 6: Abstract (70bf46ef3120404b:p6:79:97c8081e3459)": {
+      "section": "79",
+      "pdf_page": 6,
+      "printed_page": "not detected; PDF p. 6"
+    },
+    "80 PDF p. 6: Abstract (70bf46ef3120404b:p6:80:443e4a660a20)": {
+      "section": "80",
+      "pdf_page": 6,
+      "printed_page": "not detected; PDF p. 6"
+    },
+    "81 PDF p. 6: Abstract (70bf46ef3120404b:p6:81:9b84274f0651)": {
+      "section": "81",
+      "pdf_page": 6,
+      "printed_page": "not detected; PDF p. 6"
+    },
+    "82 PDF p. 6: Abstract (70bf46ef3120404b:p6:82:9402f6663781)": {
+      "section": "82",
+      "pdf_page": 6,
+      "printed_page": "not detected; PDF p. 6"
+    },
+    "83 PDF p. 6: Abstract (70bf46ef3120404b:p6:83:2f6169669bef)": {
+      "section": "83",
+      "pdf_page": 6,
+      "printed_page": "not detected; PDF p. 6"
+    },
+    "84 PDF p. 6: Abstract (70bf46ef3120404b:p6:84:27c3aae771f1)": {
+      "section": "84",
+      "pdf_page": 6,
+      "printed_page": "not detected; PDF p. 6"
+    },
+    "85 PDF p. 6: Abstract (70bf46ef3120404b:p6:85:89d55db85df6)": {
+      "section": "85",
+      "pdf_page": 6,
+      "printed_page": "not detected; PDF p. 6"
+    },
+    "86 PDF p. 6: Abstract (70bf46ef3120404b:p6:86:070b9a4ef9be)": {
+      "section": "86",
+      "pdf_page": 6,
+      "printed_page": "not detected; PDF p. 6"
+    },
+    "87 PDF p. 6: Abstract (70bf46ef3120404b:p6:87:d53537519448)": {
+      "section": "87",
+      "pdf_page": 6,
+      "printed_page": "not detected; PDF p. 6"
+    },
+    "88 PDF p. 6: Abstract (70bf46ef3120404b:p6:88:caa4885a9792)": {
+      "section": "88",
+      "pdf_page": 6,
+      "printed_page": "not detected; PDF p. 6"
+    },
+    "89 PDF p. 6: Abstract (70bf46ef3120404b:p6:89:2f9455b31ea7)": {
+      "section": "89",
+      "pdf_page": 6,
+      "printed_page": "not detected; PDF p. 6"
+    },
+    "90 PDF p. 6: Abstract (70bf46ef3120404b:p6:90:d65a46e6e871)": {
+      "section": "90",
+      "pdf_page": 6,
+      "printed_page": "not detected; PDF p. 6"
+    },
+    "91 PDF p. 6: Abstract (70bf46ef3120404b:p6:91:42b355b04eae)": {
+      "section": "91",
+      "pdf_page": 6,
+      "printed_page": "not detected; PDF p. 6"
+    },
+    "92 PDF p. 6: Abstract (70bf46ef3120404b:p6:92:437261cbb9e4)": {
+      "section": "92",
+      "pdf_page": 6,
+      "printed_page": "not detected; PDF p. 6"
+    },
+    "93 PDF p. 6: Abstract (70bf46ef3120404b:p6:93:eb023a2f4dad)": {
+      "section": "93",
+      "pdf_page": 6,
+      "printed_page": "not detected; PDF p. 6"
+    },
+    "94 PDF p. 6: Abstract (70bf46ef3120404b:p6:94:a13c7307d37a)": {
+      "section": "94",
+      "pdf_page": 6,
+      "printed_page": "not detected; PDF p. 6"
+    },
+    "95 PDF p. 6: Abstract (70bf46ef3120404b:p6:95:4fc96f57f98e)": {
+      "section": "95",
+      "pdf_page": 6,
+      "printed_page": "not detected; PDF p. 6"
+    },
+    "96 PDF p. 6: Abstract (70bf46ef3120404b:p6:96:3ef949e23669)": {
+      "section": "96",
+      "pdf_page": 6,
+      "printed_page": "not detected; PDF p. 6"
+    },
+    "97 PDF p. 6: Abstract (70bf46ef3120404b:p6:97:2804305a454c)": {
+      "section": "97",
+      "pdf_page": 6,
+      "printed_page": "not detected; PDF p. 6"
+    },
+    "98 PDF p. 6: Abstract (70bf46ef3120404b:p6:98:c828f45de82f)": {
+      "section": "98",
+      "pdf_page": 6,
+      "printed_page": "not detected; PDF p. 6"
+    },
+    "99 PDF p. 6: Abstract (70bf46ef3120404b:p6:99:f980a40b8c8c)": {
+      "section": "99",
+      "pdf_page": 6,
+      "printed_page": "not detected; PDF p. 6"
+    },
+    "100 PDF p. 6: Abstract (70bf46ef3120404b:p6:100:31859489ce58)": {
+      "section": "100",
+      "pdf_page": 6,
+      "printed_page": "not detected; PDF p. 6"
+    },
+    "101 PDF p. 6: Abstract (70bf46ef3120404b:p6:101:12dfa541317d)": {
+      "section": "101",
+      "pdf_page": 6,
+      "printed_page": "not detected; PDF p. 6"
+    },
+    "102 PDF p. 7: Abstract (70bf46ef3120404b:p7:102:40758c44017c)": {
+      "section": "102",
+      "pdf_page": 7,
+      "printed_page": "not detected; PDF p. 7"
+    },
+    "103 PDF p. 7: Abstract (70bf46ef3120404b:p7:103:7fc764c94749)": {
+      "section": "103",
+      "pdf_page": 7,
+      "printed_page": "not detected; PDF p. 7"
+    },
+    "104 PDF p. 7: Abstract (70bf46ef3120404b:p7:104:06b35ff9e910)": {
+      "section": "104",
+      "pdf_page": 7,
+      "printed_page": "not detected; PDF p. 7"
+    },
+    "105 PDF p. 7: Abstract (70bf46ef3120404b:p7:105:0c0796b927fa)": {
+      "section": "105",
+      "pdf_page": 7,
+      "printed_page": "not detected; PDF p. 7"
+    },
+    "106 PDF p. 7: Abstract (70bf46ef3120404b:p7:106:12e909db5966)": {
+      "section": "106",
+      "pdf_page": 7,
+      "printed_page": "not detected; PDF p. 7"
+    },
+    "107 PDF p. 7: Abstract (70bf46ef3120404b:p7:107:2c1d5d4a016b)": {
+      "section": "107",
+      "pdf_page": 7,
+      "printed_page": "not detected; PDF p. 7"
+    },
+    "108 PDF p. 7: Abstract (70bf46ef3120404b:p7:108:82c51ab2ed7f)": {
+      "section": "108",
+      "pdf_page": 7,
+      "printed_page": "not detected; PDF p. 7"
+    },
+    "109 PDF p. 7: Abstract (70bf46ef3120404b:p7:109:2bc6610c88fe)": {
+      "section": "109",
+      "pdf_page": 7,
+      "printed_page": "not detected; PDF p. 7"
+    },
+    "110 PDF p. 7: Abstract (70bf46ef3120404b:p7:110:7fc764c94749)": {
+      "section": "110",
+      "pdf_page": 7,
+      "printed_page": "not detected; PDF p. 7"
+    },
+    "111 PDF p. 7: Abstract (70bf46ef3120404b:p7:111:7880755cbc45)": {
+      "section": "111",
+      "pdf_page": 7,
+      "printed_page": "not detected; PDF p. 7"
+    },
+    "112 PDF p. 7: Abstract (70bf46ef3120404b:p7:112:c9fe97c5fc83)": {
+      "section": "112",
+      "pdf_page": 7,
+      "printed_page": "not detected; PDF p. 7"
+    },
+    "113 PDF p. 7: Abstract (70bf46ef3120404b:p7:113:4ba931b3849a)": {
+      "section": "113",
+      "pdf_page": 7,
+      "printed_page": "not detected; PDF p. 7"
+    },
+    "114 PDF p. 7: Abstract (70bf46ef3120404b:p7:114:0bb716df7a82)": {
+      "section": "114",
+      "pdf_page": 7,
+      "printed_page": "not detected; PDF p. 7"
+    },
+    "115 PDF p. 7: Abstract (70bf46ef3120404b:p7:115:a7549a45cd35)": {
+      "section": "115",
+      "pdf_page": 7,
+      "printed_page": "not detected; PDF p. 7"
+    },
+    "116 PDF p. 7: Abstract (70bf46ef3120404b:p7:116:2fd518059de2)": {
+      "section": "116",
+      "pdf_page": 7,
+      "printed_page": "not detected; PDF p. 7"
+    },
+    "117 PDF p. 7: Abstract (70bf46ef3120404b:p7:117:53f0db83c1e2)": {
+      "section": "117",
+      "pdf_page": 7,
+      "printed_page": "not detected; PDF p. 7"
+    },
+    "118 PDF p. 7: Abstract (70bf46ef3120404b:p7:118:c6469640bdd9)": {
+      "section": "118",
+      "pdf_page": 7,
+      "printed_page": "not detected; PDF p. 7"
+    },
+    "119 PDF p. 7: Abstract (70bf46ef3120404b:p7:119:bb6497416260)": {
+      "section": "119",
+      "pdf_page": 7,
+      "printed_page": "not detected; PDF p. 7"
+    },
+    "120 PDF p. 7: Abstract (70bf46ef3120404b:p7:120:b9d2fc150310)": {
+      "section": "120",
+      "pdf_page": 7,
+      "printed_page": "not detected; PDF p. 7"
+    },
+    "121 PDF p. 7: Abstract (70bf46ef3120404b:p7:121:0219437c289a)": {
+      "section": "121",
+      "pdf_page": 7,
+      "printed_page": "not detected; PDF p. 7"
+    },
+    "122 PDF p. 7: Abstract (70bf46ef3120404b:p7:122:64d8f5ad7605)": {
+      "section": "122",
+      "pdf_page": 7,
+      "printed_page": "not detected; PDF p. 7"
+    },
+    "123 PDF p. 7: Abstract (70bf46ef3120404b:p7:123:d4a4e12a6701)": {
+      "section": "123",
+      "pdf_page": 7,
+      "printed_page": "not detected; PDF p. 7"
+    },
+    "124 PDF p. 7: Abstract (70bf46ef3120404b:p7:124:5ef46effe594)": {
+      "section": "124",
+      "pdf_page": 7,
+      "printed_page": "not detected; PDF p. 7"
+    },
+    "125 PDF p. 7: Abstract (70bf46ef3120404b:p7:125:38ac2eefdf1c)": {
+      "section": "125",
+      "pdf_page": 7,
+      "printed_page": "not detected; PDF p. 7"
+    },
+    "126 PDF p. 7: Abstract (70bf46ef3120404b:p7:126:3a007495bfc8)": {
+      "section": "126",
+      "pdf_page": 7,
+      "printed_page": "not detected; PDF p. 7"
+    },
+    "127 PDF p. 7: Abstract (70bf46ef3120404b:p7:127:a01c570e6930)": {
+      "section": "127",
+      "pdf_page": 7,
+      "printed_page": "not detected; PDF p. 7"
+    },
+    "128 PDF p. 7: Abstract (70bf46ef3120404b:p7:128:fc66d74b6290)": {
+      "section": "128",
+      "pdf_page": 7,
+      "printed_page": "not detected; PDF p. 7"
+    },
+    "129 PDF p. 7: Abstract (70bf46ef3120404b:p7:129:ff8883507f71)": {
+      "section": "129",
+      "pdf_page": 7,
+      "printed_page": "not detected; PDF p. 7"
+    },
+    "130 PDF p. 7: Abstract (70bf46ef3120404b:p7:130:c3a83da51445)": {
+      "section": "130",
+      "pdf_page": 7,
+      "printed_page": "not detected; PDF p. 7"
+    },
+    "131 PDF p. 7: Abstract (70bf46ef3120404b:p7:131:8e1b58925788)": {
+      "section": "131",
+      "pdf_page": 7,
+      "printed_page": "not detected; PDF p. 7"
+    },
+    "132 PDF p. 7: Abstract (70bf46ef3120404b:p7:132:c9c798b17523)": {
+      "section": "132",
+      "pdf_page": 7,
+      "printed_page": "not detected; PDF p. 7"
+    },
+    "133 PDF p. 7: Abstract (70bf46ef3120404b:p7:133:12bb36567ad6)": {
+      "section": "133",
+      "pdf_page": 7,
+      "printed_page": "not detected; PDF p. 7"
+    },
+    "134 PDF p. 7: Abstract (70bf46ef3120404b:p7:134:a357f0316619)": {
+      "section": "134",
+      "pdf_page": 7,
+      "printed_page": "not detected; PDF p. 7"
+    },
+    "135 PDF p. 7: Abstract (70bf46ef3120404b:p7:135:a2ef1481d75f)": {
+      "section": "135",
+      "pdf_page": 7,
+      "printed_page": "not detected; PDF p. 7"
+    },
+    "136 PDF p. 7: Abstract (70bf46ef3120404b:p7:136:504dc9276822)": {
+      "section": "136",
+      "pdf_page": 7,
+      "printed_page": "not detected; PDF p. 7"
+    },
+    "137 PDF p. 7: Abstract (70bf46ef3120404b:p7:137:fa92fca3e514)": {
+      "section": "137",
+      "pdf_page": 7,
+      "printed_page": "not detected; PDF p. 7"
+    },
+    "138 PDF p. 7: Abstract (70bf46ef3120404b:p7:138:a7d5c08f8660)": {
+      "section": "138",
+      "pdf_page": 7,
+      "printed_page": "not detected; PDF p. 7"
+    },
+    "139 PDF p. 8: Abstract (70bf46ef3120404b:p8:139:41ff5239e98d)": {
+      "section": "139",
+      "pdf_page": 8,
+      "printed_page": "not detected; PDF p. 8"
+    },
+    "140 PDF p. 8: Abstract (70bf46ef3120404b:p8:140:a4791c803406)": {
+      "section": "140",
+      "pdf_page": 8,
+      "printed_page": "not detected; PDF p. 8"
+    },
+    "141 PDF p. 8: Abstract (70bf46ef3120404b:p8:141:eb2edee7f31b)": {
+      "section": "141",
+      "pdf_page": 8,
+      "printed_page": "not detected; PDF p. 8"
+    },
+    "142 PDF p. 8: Abstract (70bf46ef3120404b:p8:142:9b594c8b7ffd)": {
+      "section": "142",
+      "pdf_page": 8,
+      "printed_page": "not detected; PDF p. 8"
+    },
+    "143 PDF p. 8: Abstract (70bf46ef3120404b:p8:143:99f0765c2eee)": {
+      "section": "143",
+      "pdf_page": 8,
+      "printed_page": "not detected; PDF p. 8"
+    },
+    "144 PDF p. 8: Abstract (70bf46ef3120404b:p8:144:c2aaed7177dc)": {
+      "section": "144",
+      "pdf_page": 8,
+      "printed_page": "not detected; PDF p. 8"
+    },
+    "145 PDF p. 8: Abstract (70bf46ef3120404b:p8:145:2cbd56dc62f1)": {
+      "section": "145",
+      "pdf_page": 8,
+      "printed_page": "not detected; PDF p. 8"
+    },
+    "146 PDF p. 8: Abstract (70bf46ef3120404b:p8:146:694105906563)": {
+      "section": "146",
+      "pdf_page": 8,
+      "printed_page": "not detected; PDF p. 8"
+    },
+    "147 PDF p. 8: Abstract (70bf46ef3120404b:p8:147:042cb102c62a)": {
+      "section": "147",
+      "pdf_page": 8,
+      "printed_page": "not detected; PDF p. 8"
+    },
+    "148 PDF p. 8: Abstract (70bf46ef3120404b:p8:148:460f9f721e00)": {
+      "section": "148",
+      "pdf_page": 8,
+      "printed_page": "not detected; PDF p. 8"
+    },
+    "149 PDF p. 8: Abstract (70bf46ef3120404b:p8:149:9be528b9d128)": {
+      "section": "149",
+      "pdf_page": 8,
+      "printed_page": "not detected; PDF p. 8"
+    },
+    "150 PDF p. 8: Abstract (70bf46ef3120404b:p8:150:52c2e74b0290)": {
+      "section": "150",
+      "pdf_page": 8,
+      "printed_page": "not detected; PDF p. 8"
+    },
+    "151 PDF p. 8: Abstract (70bf46ef3120404b:p8:151:d0cbc410906b)": {
+      "section": "151",
+      "pdf_page": 8,
+      "printed_page": "not detected; PDF p. 8"
+    },
+    "152 PDF p. 8: Abstract (70bf46ef3120404b:p8:152:d058294e41f5)": {
+      "section": "152",
+      "pdf_page": 8,
+      "printed_page": "not detected; PDF p. 8"
+    },
+    "153 PDF p. 8: Abstract (70bf46ef3120404b:p8:153:8b8b07eeb041)": {
+      "section": "153",
+      "pdf_page": 8,
+      "printed_page": "not detected; PDF p. 8"
+    },
+    "154 PDF p. 9: Abstract (70bf46ef3120404b:p9:154:d38b44a96376)": {
+      "section": "154",
+      "pdf_page": 9,
+      "printed_page": "not detected; PDF p. 9"
+    },
+    "155 PDF p. 9: Abstract (70bf46ef3120404b:p9:155:f70a10ce5e72)": {
+      "section": "155",
+      "pdf_page": 9,
+      "printed_page": "not detected; PDF p. 9"
+    },
+    "156 PDF p. 9: Abstract (70bf46ef3120404b:p9:156:134c20c3febf)": {
+      "section": "156",
+      "pdf_page": 9,
+      "printed_page": "not detected; PDF p. 9"
+    },
+    "157 PDF p. 9: Abstract (70bf46ef3120404b:p9:157:a9ee1a8aed7c)": {
+      "section": "157",
+      "pdf_page": 9,
+      "printed_page": "not detected; PDF p. 9"
+    },
+    "158 PDF p. 9: Abstract (70bf46ef3120404b:p9:158:6fd46a598193)": {
+      "section": "158",
+      "pdf_page": 9,
+      "printed_page": "not detected; PDF p. 9"
+    },
+    "159 PDF p. 9: Abstract (70bf46ef3120404b:p9:159:f4ab673cd936)": {
+      "section": "159",
+      "pdf_page": 9,
+      "printed_page": "not detected; PDF p. 9"
+    },
+    "160 PDF p. 9: Abstract (70bf46ef3120404b:p9:160:5b8ce59d4078)": {
+      "section": "160",
+      "pdf_page": 9,
+      "printed_page": "not detected; PDF p. 9"
+    },
+    "161 PDF p. 9: Abstract (70bf46ef3120404b:p9:161:4c409dae9fe4)": {
+      "section": "161",
+      "pdf_page": 9,
+      "printed_page": "not detected; PDF p. 9"
+    },
+    "162 PDF p. 9: Abstract (70bf46ef3120404b:p9:162:c11a767dec0f)": {
+      "section": "162",
+      "pdf_page": 9,
+      "printed_page": "not detected; PDF p. 9"
+    },
+    "163 PDF p. 9: Abstract (70bf46ef3120404b:p9:163:38d187cd98e0)": {
+      "section": "163",
+      "pdf_page": 9,
+      "printed_page": "not detected; PDF p. 9"
+    },
+    "164 PDF p. 9: Abstract (70bf46ef3120404b:p9:164:5bd37c0360a5)": {
+      "section": "164",
+      "pdf_page": 9,
+      "printed_page": "not detected; PDF p. 9"
+    }
+  },
+  "bibliography": {
+    "doi": "",
+    "source_id": "sha256:70bf46ef3120404ba80e4a036c7e3c1dd123d07817440285e6a1f4769e95da90",
+    "title": "Retrieval-Augmented Memory Is Not Enough: The Monotonic Retrieval Paradox in Long-Term Conversations",
+    "authors": [
+      "Chi-Jen Wu",
+      "Jerry Chun-Wei Lin"
+    ],
+    "year": 2026,
+    "publisher": "Not established",
+    "venue": "arXiv",
+    "license": "Not evaluated: local research policy",
+    "registry_endpoint": "",
+    "verified_at": "2026-12-22T07:48:54.322511+00:00",
+    "acceptance_policy": "local_research",
+    "verification_scope": "Audit core metadata matched to local PDF; license and registry not evaluated"
+  },
+  "modification_notice": "Front matter, reference section and trailing matter, repeated margins and extraction noise removed; whitespace/Unicode normalized; page-bounded chunks. Not technical approval.",
+  "content_type": "local_research_source_text"
+}

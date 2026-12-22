@@ -1,0 +1,1650 @@
+{
+  "slug": "paper_468c740c670dc05202f6",
+  "title": "CNS-Adapter: Exploring Cross-View Normal Support in Industrial Anomaly Detection",
+  "scope": "general",
+  "manufacturer": "Not applicable: scientific research, not manufacturer documentation",
+  "publisher": "Not established",
+  "source_host": "doi.org (resolver; original download host not established)",
+  "document_number": "sha256:97fb228a74f28f089feb0d8f06f4936b8133ce1947b932933438a265a1be7929",
+  "revision": "Not stated: source identified by DOI or SHA-256",
+  "url": "https://manualmechanic.invalid/local-source/97fb228a74f28f089feb0d8f06f4936b8133ce1947b932933438a265a1be7929",
+  "source_sha256": "97fb228a74f28f089feb0d8f06f4936b8133ce1947b932933438a265a1be7929",
+  "rights_status": "local_research_unverified",
+  "applicability": [],
+  "bibliography": {
+    "doi": "",
+    "source_id": "sha256:97fb228a74f28f089feb0d8f06f4936b8133ce1947b932933438a265a1be7929",
+    "title": "CNS-Adapter: Exploring Cross-View Normal Support in Industrial Anomaly Detection",
+    "authors": [
+      "Zhenyu Fan",
+      "Yunkang Cao",
+      "Xiaokai Bai",
+      "Guifang Duan",
+      "Zhenyu Liu",
+      "Hui-liang Shen",
+      "Jianrong Tan"
+    ],
+    "year": 2026,
+    "publisher": "Not established",
+    "venue": "arXiv",
+    "license": "Not evaluated: local research policy",
+    "registry_endpoint": "",
+    "verified_at": "2026-12-22T07:48:48.876754+00:00",
+    "acceptance_policy": "local_research",
+    "verification_scope": "Audit core metadata matched to local PDF; license and registry not evaluated"
+  },
+  "content_type": "local_research_source_text",
+  "modification_notice": "Front matter, reference section and trailing matter, repeated margins and extraction noise removed; whitespace/Unicode normalized; page-bounded chunks. Not technical approval.",
+  "sections": [
+    {
+      "section": "1",
+      "heading": "PDF p. 1: Abstract (97fb228a74f28f08:p1:1:d251a3e2c71b)",
+      "pdf_page": 1,
+      "printed_page": "not detected; PDF p. 1",
+      "summary": "Abstract Industrial anomaly detection (IAD) across viewpoints is re- stricted by view-induced variance and limited training data. Existing paradigms directly derive and integrate intrinsic normality from multi-view samples, but they rely on spe- cific view configurations or extensive training data. Al- though reference-based AD methods provide an effective way in data scarcity settings, the variance between query and references from different views constrains their appli- cability. To address these, we propose a new solution for multi-view normality modeling termed Cross-view Normal Support (CNS), focusing on the reliable cross-view associ- ations between references and the query. Building on CNS, we propose CNS-Adapter, a plug-in method that enhances the reconstruction backbone for cross-view anomaly detec- tion with limited training data. Specifically, we introduce the coupled correspondence and identity anchors to estab- lish and fully exploit CNS as the reconstruction guidance. The proposed dual-source anomaly scoring additionally ex- tends CNS to final discrepancy comparison. All these CNS- based components complementarily contribute to the new state-of-the-art performance on four benchmarks and six backbones, demonstrating the effectiveness and versatility of our CNS-Adapter. Code will be available soon."
+    },
+    {
+      "section": "2",
+      "heading": "PDF p. 1: 1. Introduction (97fb228a74f28f08:p1:2:6e62ee82e3df)",
+      "pdf_page": 1,
+      "printed_page": "not detected; PDF p. 1",
+      "summary": "1. Introduction"
+    },
+    {
+      "section": "3",
+      "heading": "PDF p. 1: 1. Introduction (97fb228a74f28f08:p1:3:8166fa8acf9d)",
+      "pdf_page": 1,
+      "printed_page": "not detected; PDF p. 1",
+      "summary": "Industrial anomaly detection (IAD) [3, 6, 13, 40] across"
+    },
+    {
+      "section": "4",
+      "heading": "PDF p. 1: 1. Introduction (97fb228a74f28f08:p1:4:7c56c866bf72)",
+      "pdf_page": 1,
+      "printed_page": "not detected; PDF p. 1",
+      "summary": "multiple viewpoints is attracting increasing attention, as a single image reveals only part of the surfaces and structures of multi-faced industrial products. However, these visual observations vary in appearance, occlusion, and illumina- tion, so normal patterns derived in one view may not fit for others. The fundamental challenge therefore arises to estab- *Equal contribution. †Corresponding author. ...View 1View N Pose 1Pose N... Variant View Any View Base Block Fixed View Joint-view learning View 1View 2View 3View 4View 5 · Ref 5Ref 1 Ref 3Ref 4Ref 2 (a) (b) (c)ViewDependencyData Dependency 3DModel How about Cross-view NormalSupport (CNS) betweenmultiple views ?Scarce DataAny View Plug-inCNS Extract and integratedata-intrinsicnormality"
+    },
+    {
+      "section": "5",
+      "heading": "PDF p. 1: 1. Introduction (97fb228a74f28f08:p1:5:46fe2f7ba9e8)",
+      "pdf_page": 1,
+      "printed_page": "not detected; PDF p. 1",
+      "summary": "Figure 1.Comparison of different AD paradigms across views."
+    },
+    {
+      "section": "6",
+      "heading": "PDF p. 1: 1. Introduction (97fb228a74f28f08:p1:6:7e204aa3bd44)",
+      "pdf_page": 1,
+      "printed_page": "not detected; PDF p. 1",
+      "summary": "Existing paradigms are constrained by view dependency and data dependency. (a) Pose-agnostic AD relies on explicit camera pa- rameters while (b) multi-view AD is based on fixed view configu- rations. Both of them require abundant training data for modeling normality. (c) We explore the effect of Cross-view Normal Sup- port (CNS) within reference evidence, achieving generality and reliability across view settings. lish the cross-view shared normality under view variance. As illustrated in Fig. 1(a) and (b), existing IAD meth- ods under generalized multi-view settings follow two main paradigms. Multi-view AD [16, 48, 49] processes a fixed set of inspection views to learn view-specific representa- tions and joint-view dependencies. This ties normality modeling to a prescribed view configuration and restricts the generalization. Representative pose-agnostic AD meth- ods [20, 25, 47] instead construct an explicit 3D represen- tation of the normal object and render a counterpart in the estimated query pose. However, they rely on explicit geo- metric parameters for training. Both paradigms are further constrained by limited training data due to the sparse cover- age of normal appearance and structure. These limitations stem from the commonality of their mechanisms, which ex- tract intrinsic normality from training observations across arXiv:2612.30461v1 [cs.CV] 18 Dec 2026"
+    },
+    {
+      "section": "7",
+      "heading": "PDF p. 2: 1. Introduction (97fb228a74f28f08:p2:7:dc54fff1b80d)",
+      "pdf_page": 2,
+      "printed_page": "not detected; PDF p. 2",
+      "summary": "views while integrating it by view-dependent design. This essentially leads to inherent data dependency on the cov- erage of training observations and view dependency on the specific configurations or explicit geometry. These dependencies motivate us to reconsider how avail- able observations across views contribute to normality mod- eling. We draw inspiration from recent reference-based AD methods, which utilize a few reference images as explicit normal evidence to assess anomaly deviations [24, 30, 36]. In multi-view inspection, however, the view-induced varia- tion between references and queries hinders the match for comparable normal content. PADFormer [38] advances this direction through cross-view masked reconstruction, which connects references with queries based on affine alignment and patch similarity. But it still requires abundant training data and repeated reconstruction with random masks. Despite the above limitations, such reference-guided re- construction strategy provides a way to adaptively organize normal evidence into the query under cross-view variance. The successive reconstruction stages can also serve as a natural interface for reference guidance. As illustrated in Fig. 1(c), within this framework, we shift the focus from fixed references or intrinsic normality within training data to reliable cross-view associations between references and query. Our key insight is that shared normality can be di-"
+    },
+    {
+      "section": "8",
+      "heading": "PDF p. 2: 1. Introduction (97fb228a74f28f08:p2:8:70dc60f88dac)",
+      "pdf_page": 2,
+      "printed_page": "not detected; PDF p. 2",
+      "summary": "rectly inferred through the corresponding normal evidence across a few reference views along with the query itself. We formulate such correspondences, supported normal con- tent and their reliability asCross-view Normal Support (CNS). It reduces reliance on specific view configurations and extensive training data, while providing more relevant normal evidence than direct references. Building on CNS, we proposeCNS-Adapter, an ef- fective and versatile plug-in adapter that enhances recon- struction backbones for cross-view anomaly detection with limited training data. The CNS is established and applied through two coupled attention anchors within intermedi- ate reconstruction layers, while also extended to the final anomaly assessment through a dual-source scoring head. Specifically, the correspondence anchor learns to establish reliable associations between query and references, directly retrieving relevant normal evidence to guide the reconstruc- tion without abundant training data or particular view set- tings. The identity anchor converts the above matching agreement into normal support weights, which selectively preserves query-specific normal details for precise recon- struction. Dual-source anomaly scoring head additionally compares the query with matched references in addition to the reconstructed counterpart to reduce spurious detec- tion response. Experiments across four benchmarks and six backbones demonstrate the effectiveness of CNS-Adapter"
+    },
+    {
+      "section": "9",
+      "heading": "PDF p. 2: 1. Introduction (97fb228a74f28f08:p2:9:a4c9c664a7ec)",
+      "pdf_page": 2,
+      "printed_page": "not detected; PDF p. 2",
+      "summary": "in both multi-view AD and pose-agnostic AD settings with limited training data. A series of ablation studies further reveal that CNS derived from five uniform reference views can already provide effective normal evidence. Our main contributions are as follows: • We reformulate multi-view normality modeling through Cross-view Normal Support (CNS) and propose CNS- Adapter, an effective and versatile plug-in method for cross-view anomaly detection under limited training data. • We propose coupled attention anchors to establish and ap- ply the CNS as the reconstruction guidance, reducing the reliance on training data as well as view configurations. • We introduce dual-source anomaly scoring to further ex- tend CNS into the discrepancy comparison, which com- plementarily alleviates the false detection response. • We conduct extensive experiments with diverse back- bones across different viewing settings, demonstrating the effectiveness and versatility of CNS-Adapter."
+    },
+    {
+      "section": "10",
+      "heading": "PDF p. 2: 2. Related Work (97fb228a74f28f08:p2:10:af39e47cb1cb)",
+      "pdf_page": 2,
+      "printed_page": "not detected; PDF p. 2",
+      "summary": "2. Related Work"
+    },
+    {
+      "section": "11",
+      "heading": "PDF p. 2: 2.1. Anomaly Detection Across Viewpoints (97fb228a74f28f08:p2:11:96b6b5043ba8)",
+      "pdf_page": 2,
+      "printed_page": "not detected; PDF p. 2",
+      "summary": "2.1. Anomaly Detection Across Viewpoints Multi-view ADexploits complementary observations from a prescribed set of inspection views. Attention-based meth- ods [15, 48, 49] aggregate view-specific features through learned cross-view dependencies, while geometry-aware approaches [8, 27] establish associations through voxel fu- sion or homography alignment. IMMoE [16] addresses incomplete observations, and MATCH [22] adopts flow matching to model view-conditioned normal distributions. These mechanisms improve joint-view modeling, but their learned relationships remain associated with the training view configuration and are unsuitable to generalize. Pose-agnostic ADtargets queries from arbitrary, un- known viewpoints. Representative methods establish the explicit 3D representation to render a normal counterpart at the estimated query pose. They start with the NeRF- based OmniposeAD [28, 50] and subsequently adopt Gaus- sian representations [20, 21, 25], while some works also im- proved pose estimation mechanism [47]. PIAD [42] and Wave-Pose3D [33] further address illumination. However, these 3D-based approaches require precise camera param- eters for reconstruction and query pose registration. PAD- Former [38] instead uses affine feature alignment and patch selection to guide the masked reconstruction with normal references, firstly removing geometric reliance. But it often fails in reconstruction quality under random masks. Moreover, most existing methods are established on"
+    },
+    {
+      "section": "12",
+      "heading": "PDF p. 2: 2.1. Anomaly Detection Across Viewpoints (97fb228a74f28f08:p2:12:bd81939a5f22)",
+      "pdf_page": 2,
+      "printed_page": "not detected; PDF p. 2",
+      "summary": "abundant training data. In contrast, we propose the cross- view normal support (CNS) to provide a general mechanism for these generalized multi-view AD tasks, alleviating the dependency on data and view configurations."
+    },
+    {
+      "section": "13",
+      "heading": "PDF p. 3: 2.1. Anomaly Detection Across Viewpoints (97fb228a74f28f08:p3:13:dfe82ca3018b)",
+      "pdf_page": 3,
+      "printed_page": "not detected; PDF p. 3",
+      "summary": "Dual-Source Anomaly Scoring Query xq"
+    },
+    {
+      "section": "14",
+      "heading": "PDF p. 3: 2.1. Anomaly Detection Across Viewpoints (97fb228a74f28f08:p3:14:0255319b5dbc)",
+      "pdf_page": 3,
+      "printed_page": "not detected; PDF p. 3",
+      "summary": "KNormalReferences{xk}"
+    },
+    {
+      "section": "15",
+      "heading": "PDF p. 3: 2.1. Anomaly Detection Across Viewpoints (97fb228a74f28f08:p3:15:bcc2cc095ac9)",
+      "pdf_page": 3,
+      "printed_page": "not detected; PDF p. 3",
+      "summary": "zqlrklReconstruction Backbone(e.g., Dinomaly2)"
+    },
+    {
+      "section": "16",
+      "heading": "PDF p. 3: 2.1. Anomaly Detection Across Viewpoints (97fb228a74f28f08:p3:16:5c6d18049bd3)",
+      "pdf_page": 3,
+      "printed_page": "not detected; PDF p. 3",
+      "summary": "{rk}"
+    },
+    {
+      "section": "17",
+      "heading": "PDF p. 3: 2.1. Anomaly Detection Across Viewpoints (97fb228a74f28f08:p3:17:8d122cb84de9)",
+      "pdf_page": 3,
+      "printed_page": "not detected; PDF p. 3",
+      "summary": "zq minsrec"
+    },
+    {
+      "section": "18",
+      "heading": "PDF p. 3: 2.1. Anomaly Detection Across Viewpoints (97fb228a74f28f08:p3:18:36072e886a32)",
+      "pdf_page": 3,
+      "printed_page": "not detected; PDF p. 3",
+      "summary": "sref×λ"
+    },
+    {
+      "section": "19",
+      "heading": "PDF p. 3: 2.1. Anomaly Detection Across Viewpoints (97fb228a74f28f08:p3:19:28b2bb2c3f7d)",
+      "pdf_page": 3,
+      "printed_page": "not detected; PDF p. 3",
+      "summary": "sq Anomaly Map SqFrozenTrainableSumProductQueryReconstruct stateReferenceNormal supportQuery tokenMatch tokenAdapterDiscrepancy (a) CNS (S) ...r1rk HBidirectionalDiscrepancy MatchregionSz̅q Coupled Attention Anchors (stage l) Correspondence Anchor Identity Anchor Projection zq cosargmax jik, sik mutualcheckwikH Local ReferenceAttentionGlobal ReferenceAttentionClocC Calibrationq50, q95 dN"
+    },
+    {
+      "section": "20",
+      "heading": "PDF p. 3: 2.1. Anomaly Detection Across Viewpoints (97fb228a74f28f08:p3:20:0e5e304142c2)",
+      "pdf_page": 3,
+      "printed_page": "not detected; PDF p. 3",
+      "summary": "Attnself(3×3)γ I"
+    },
+    {
+      "section": "21",
+      "heading": "PDF p. 3: 2.1. Anomaly Detection Across Viewpoints (97fb228a74f28f08:p3:21:ff2478cafe73)",
+      "pdf_page": 3,
+      "printed_page": "not detected; PDF p. 3",
+      "summary": "CglbS{rk}"
+    },
+    {
+      "section": "22",
+      "heading": "PDF p. 3: 2.1. Anomaly Detection Across Viewpoints (97fb228a74f28f08:p3:22:05973511eb91)",
+      "pdf_page": 3,
+      "printed_page": "not detected; PDF p. 3",
+      "summary": "Backbone Block"
+    },
+    {
+      "section": "23",
+      "heading": "PDF p. 3: 2.1. Anomaly Detection Across Viewpoints (97fb228a74f28f08:p3:23:188cf31afc8c)",
+      "pdf_page": 3,
+      "printed_page": "not detected; PDF p. 3",
+      "summary": "}L"
+    },
+    {
+      "section": "24",
+      "heading": "PDF p. 3: 2.1. Anomaly Detection Across Viewpoints (97fb228a74f28f08:p3:24:51f8beb5e29a)",
+      "pdf_page": 3,
+      "printed_page": "not detected; PDF p. 3",
+      "summary": "CNS-AdapterHl (b) (c) (d)Houtltol+1 z̅q EncoderDecoderCi(m)selection comparison"
+    },
+    {
+      "section": "25",
+      "heading": "PDF p. 3: 2.1. Anomaly Detection Across Viewpoints (97fb228a74f28f08:p3:25:e87f80a2a9d1)",
+      "pdf_page": 3,
+      "printed_page": "not detected; PDF p. 3",
+      "summary": "Figure 2.Overview of CNS-Adapter.(a) Each query is reconstructed withKcross-view normal references, the frozen encoder extracts"
+    },
+    {
+      "section": "26",
+      "heading": "PDF p. 3: 2.1. Anomaly Detection Across Viewpoints (97fb228a74f28f08:p3:26:5b5b62d89ebc)",
+      "pdf_page": 3,
+      "printed_page": "not detected; PDF p. 3",
+      "summary": "their multi-scale features and integrates them to corresponding decoder stages. (b) The coupled attention anchors exploit the bidirectional CNS guidance: correspondence anchor retrieves normal reference evidence from both local details and global context, while the identity anchor selectively retains the self-normality within the query under correspondence guidance. (c) Dual-source anomaly scoring further complements the reconstructed discrepancy with another CNS-selected reference evidence. (d) Illustration of our proposed CNS guidance."
+    },
+    {
+      "section": "27",
+      "heading": "PDF p. 3: 2.2. Reference-Based Anomaly Detection (97fb228a74f28f08:p3:27:b3070cd3ab64)",
+      "pdf_page": 3,
+      "printed_page": "not detected; PDF p. 3",
+      "summary": "2.2. Reference-Based Anomaly Detection Feature-level reference prototypesare widely adopted to identify anomalies with limited training data. Patch- Core [32] and WinCLIP+ [19] match query patches against normal reference features for direct detection. RegAD [17] and MetaUAS [10] reduce geometric mismatch through fea- ture alignment, while IDEAL [36] utilizes both normal and anomalous references. However, cross-view variance in ap- pearance and visibility inevitably complicates the query- reference match for these methods. Reference-guided reconstructionintegrates normal reference evidence to recover the normal counterpart of query. FastRecon [9] and FastRef [24] reconstruct with a few normal references through regression. OneNIP [11] incorporates a normal image prompt into a learned recon- struction model, while Flownomaly [30] learns a flow-based recovery operator from normal support features. The result- ing counterpart enables local anomaly assessment through reconstruction discrepancies. Beyond the cross-view vari- ance, the reconstruction errors within normal regions can additionally affect the detection performance. Our CNS-Adapter, in another way, adaptively establishes the reference-query associations across views, fully exploit- ing the reliable normal evidence throughout the entire re- construction process."
+    },
+    {
+      "section": "28",
+      "heading": "PDF p. 3: 3. Method (97fb228a74f28f08:p3:28:d3807eccd681)",
+      "pdf_page": 3,
+      "printed_page": "not detected; PDF p. 3",
+      "summary": "3. Method"
+    },
+    {
+      "section": "29",
+      "heading": "PDF p. 3: 3.1. Preliminaries (97fb228a74f28f08:p3:29:74cdeb33ba94)",
+      "pdf_page": 3,
+      "printed_page": "not detected; PDF p. 3",
+      "summary": "3.1. Preliminaries Considering its transferability and flexibility, we adopt the"
+    },
+    {
+      "section": "30",
+      "heading": "PDF p. 3: 3.1. Preliminaries (97fb228a74f28f08:p3:30:9f3d52f72a4f)",
+      "pdf_page": 3,
+      "printed_page": "not detected; PDF p. 3",
+      "summary": "reconstruction-based AD [2, 5, 39, 43] methods for CNS-"
+    },
+    {
+      "section": "31",
+      "heading": "PDF p. 3: 3.1. Preliminaries (97fb228a74f28f08:p3:31:259bb548f9c8)",
+      "pdf_page": 3,
+      "printed_page": "not detected; PDF p. 3",
+      "summary": "Adapter, including the vision and generative backbones. Let xq denote the query image andy q its reconstruction target,"
+    },
+    {
+      "section": "32",
+      "heading": "PDF p. 3: 3.1. Preliminaries (97fb228a74f28f08:p3:32:7e749f209bb2)",
+      "pdf_page": 3,
+      "printed_page": "not detected; PDF p. 3",
+      "summary": "withy q =x q for image-level reconstruction ory q =φ(x q)"
+    },
+    {
+      "section": "33",
+      "heading": "PDF p. 3: 3.1. Preliminaries (97fb228a74f28f08:p3:33:6e27bb79ccfb)",
+      "pdf_page": 3,
+      "printed_page": "not detected; PDF p. 3",
+      "summary": "for feature-level reconstruction, whereφis a visual encoder."
+    },
+    {
+      "section": "34",
+      "heading": "PDF p. 3: 3.1. Preliminaries (97fb228a74f28f08:p3:34:9d8ec4e59e4c)",
+      "pdf_page": 3,
+      "printed_page": "not detected; PDF p. 3",
+      "summary": "Given the reconstructed counterpart ̄y q, anomalies are as- sessed through discrepancies in a shared comparison space:"
+    },
+    {
+      "section": "35",
+      "heading": "PDF p. 3: 3.1. Preliminaries (97fb228a74f28f08:p3:35:253a9be9d93f)",
+      "pdf_page": 3,
+      "printed_page": "not detected; PDF p. 3",
+      "summary": "sq(u) =D"
+    },
+    {
+      "section": "36",
+      "heading": "PDF p. 3: 3.1. Preliminaries (97fb228a74f28f08:p3:36:fcfc4b8aa206)",
+      "pdf_page": 3,
+      "printed_page": "not detected; PDF p. 3",
+      "summary": "(︁"
+    },
+    {
+      "section": "37",
+      "heading": "PDF p. 3: 3.1. Preliminaries (97fb228a74f28f08:p3:37:a0805a187fcb)",
+      "pdf_page": 3,
+      "printed_page": "not detected; PDF p. 3",
+      "summary": "ψ(yq)(u), ψ( ̄yq)(u)"
+    },
+    {
+      "section": "38",
+      "heading": "PDF p. 3: 3.1. Preliminaries (97fb228a74f28f08:p3:38:d823b00d2aef)",
+      "pdf_page": 3,
+      "printed_page": "not detected; PDF p. 3",
+      "summary": ")︁ ,(1)"
+    },
+    {
+      "section": "39",
+      "heading": "PDF p. 3: 3.1. Preliminaries (97fb228a74f28f08:p3:39:89e58c5f8090)",
+      "pdf_page": 3,
+      "printed_page": "not detected; PDF p. 3",
+      "summary": "whereψmaps both representations into the comparison"
+    },
+    {
+      "section": "40",
+      "heading": "PDF p. 3: 3.1. Preliminaries (97fb228a74f28f08:p3:40:6d7bc285ff2b)",
+      "pdf_page": 3,
+      "printed_page": "not detected; PDF p. 3",
+      "summary": "space,Dmeasures their discrepancy, anduindexes a spa- tial location. We provide a detailed formulation of the re- construction process and an analysis of different paradigms in Sec. A of the supplementary material."
+    },
+    {
+      "section": "41",
+      "heading": "PDF p. 3: 3.2. Overview (97fb228a74f28f08:p3:41:67730188a4b1)",
+      "pdf_page": 3,
+      "printed_page": "not detected; PDF p. 3",
+      "summary": "3.2. Overview We describe the overall implementation using Dino- maly2 [12] as the example backbone. As shown in Fig. 2, our CNS-Adapter is integrated into mid-stages and the end of the decoder. It processes each queryx q separately with"
+    },
+    {
+      "section": "42",
+      "heading": "PDF p. 3: 3.2. Overview (97fb228a74f28f08:p3:42:c9db42058f90)",
+      "pdf_page": 3,
+      "printed_page": "not detected; PDF p. 3",
+      "summary": "K-view normal references{x k}K"
+    },
+    {
+      "section": "43",
+      "heading": "PDF p. 3: 3.2. Overview (97fb228a74f28f08:p3:43:86f56ad46886)",
+      "pdf_page": 3,
+      "printed_page": "not detected; PDF p. 3",
+      "summary": "k=1 of the same category."
+    },
+    {
+      "section": "44",
+      "heading": "PDF p. 3: 3.2. Overview (97fb228a74f28f08:p3:44:0f0e0e45a078)",
+      "pdf_page": 3,
+      "printed_page": "not detected; PDF p. 3",
+      "summary": "The pretrained encoder first extracts multi-level query fea-"
+    },
+    {
+      "section": "45",
+      "heading": "PDF p. 3: 3.2. Overview (97fb228a74f28f08:p3:45:92737cd7898f)",
+      "pdf_page": 3,
+      "printed_page": "not detected; PDF p. 3",
+      "summary": "turesz q and reference features{r k}K"
+    },
+    {
+      "section": "46",
+      "heading": "PDF p. 3: 3.2. Overview (97fb228a74f28f08:p3:46:899080a153d8)",
+      "pdf_page": 3,
+      "printed_page": "not detected; PDF p. 3",
+      "summary": "k=1. At the following"
+    },
+    {
+      "section": "47",
+      "heading": "PDF p. 3: 3.2. Overview (97fb228a74f28f08:p3:47:b8d851c30188)",
+      "pdf_page": 3,
+      "printed_page": "not detected; PDF p. 3",
+      "summary": "reconstruction stagel∈ {1, . . . , L}, the correspondence"
+    },
+    {
+      "section": "48",
+      "heading": "PDF p. 3: 3.2. Overview (97fb228a74f28f08:p3:48:723e8ef6d995)",
+      "pdf_page": 3,
+      "printed_page": "not detected; PDF p. 3",
+      "summary": "anchor establishes CNSSand retrieves a reference up-"
+    },
+    {
+      "section": "49",
+      "heading": "PDF p. 4: 3.2. Overview (97fb228a74f28f08:p4:49:dfacc2c66d97)",
+      "pdf_page": 4,
+      "printed_page": "not detected; PDF p. 4",
+      "summary": "dateC l, while the identity anchor assigns correspondence-"
+    },
+    {
+      "section": "50",
+      "heading": "PDF p. 4: 3.2. Overview (97fb228a74f28f08:p4:50:7b9818cf9e07)",
+      "pdf_page": 4,
+      "printed_page": "not detected; PDF p. 4",
+      "summary": "derived supportγ l to produce a query updateI l. Both"
+    },
+    {
+      "section": "51",
+      "heading": "PDF p. 4: 3.2. Overview (97fb228a74f28f08:p4:51:32c2b590abc5)",
+      "pdf_page": 4,
+      "printed_page": "not detected; PDF p. 4",
+      "summary": "updates are added to the intermediate reconstruct stateH l to guide recovery of the normal counterpart ̄z q. A dual- source scoring headDthen combines reconstruction and CNS-guided reference discrepancies,s rec ands ref, into the anomaly mapS q."
+    },
+    {
+      "section": "52",
+      "heading": "PDF p. 4: 3.3. Coupled Attention Anchors (97fb228a74f28f08:p4:52:5a2e874752b5)",
+      "pdf_page": 4,
+      "printed_page": "not detected; PDF p. 4",
+      "summary": "3.3. Coupled Attention Anchors Normal reference prototypes may provide incomplete or poorly matched evidence for query from different views. PADFormer [38] addresses this through learned affine alignment. However, it relies on sufficient training data and discards query information with random masking. We re- veal that normal evidence can be derived from both refer- ences and queries, while transferring the normality focus to their cross associations. The designed coupled correspon- dence and identity anchors adopt bidirectional CNS guid- ance to coordinate reference retrieval with selective reten- tion of query information."
+    },
+    {
+      "section": "53",
+      "heading": "PDF p. 4: 3.3. Coupled Attention Anchors (97fb228a74f28f08:p4:53:a2bb83b45b4d)",
+      "pdf_page": 4,
+      "printed_page": "not detected; PDF p. 4",
+      "summary": "At each reconstruction layer, letH, z q ∈R N×d denote"
+    },
+    {
+      "section": "54",
+      "heading": "PDF p. 4: 3.3. Coupled Attention Anchors (97fb228a74f28f08:p4:54:165b6554757c)",
+      "pdf_page": 4,
+      "printed_page": "not detected; PDF p. 4",
+      "summary": "the current reconstructed features and corresponding frozen query features, respectively, whereNis the number of spa- tial tokens anddis the channel dimension. Features from"
+    },
+    {
+      "section": "55",
+      "heading": "PDF p. 4: 3.3. Coupled Attention Anchors (97fb228a74f28f08:p4:55:227bf57b160b)",
+      "pdf_page": 4,
+      "printed_page": "not detected; PDF p. 4",
+      "summary": "Knormal reference views are stacked intoR∈R KN×d ."
+    },
+    {
+      "section": "56",
+      "heading": "PDF p. 4: 3.3. Coupled Attention Anchors (97fb228a74f28f08:p4:56:52f770390909)",
+      "pdf_page": 4,
+      "printed_page": "not detected; PDF p. 4",
+      "summary": "Layer indiceslare omitted for clarity."
+    },
+    {
+      "section": "57",
+      "heading": "PDF p. 4: 3.3.1. Correspondence Anchor (97fb228a74f28f08:p4:57:54fdd9a1c377)",
+      "pdf_page": 4,
+      "printed_page": "not detected; PDF p. 4",
+      "summary": "3.3.1. Correspondence Anchor The correspondence anchors adaptively establish the CNS to identify compatible regions, while retrieving the ref- erence evidence through local and global attention under the query-to-ref CNS guidance. Local attention supplies matched details, while global attention provides context be- yond the selected neighborhoods. For each query token, we first locate its most similar to- ken within each reference view:"
+    },
+    {
+      "section": "58",
+      "heading": "PDF p. 4: 3.3.1. Correspondence Anchor (97fb228a74f28f08:p4:58:ad27ae40ddf0)",
+      "pdf_page": 4,
+      "printed_page": "not detected; PDF p. 4",
+      "summary": "jik = arg max"
+    },
+    {
+      "section": "59",
+      "heading": "PDF p. 4: 3.3.1. Correspondence Anchor (97fb228a74f28f08:p4:59:189f40034be7)",
+      "pdf_page": 4,
+      "printed_page": "not detected; PDF p. 4",
+      "summary": "j"
+    },
+    {
+      "section": "60",
+      "heading": "PDF p. 4: 3.3.1. Correspondence Anchor (97fb228a74f28f08:p4:60:7373a45a55e2)",
+      "pdf_page": 4,
+      "printed_page": "not detected; PDF p. 4",
+      "summary": "cos(zi, rkj ), s ik = cos(zi, rkjik ), (2)"
+    },
+    {
+      "section": "61",
+      "heading": "PDF p. 4: 3.3.1. Correspondence Anchor (97fb228a74f28f08:p4:61:ddc444a213ad)",
+      "pdf_page": 4,
+      "printed_page": "not detected; PDF p. 4",
+      "summary": "wherez i is the frozen query featurez q at locationiandj ik is the location of the token in viewkthat is most similar to zi.r kj is the feature at locationjin reference viewk, and sik measures the similarity of the selected pair. To filter out associations within anomaly regions that lack circular spatial consistency, we then match each se- lected reference token back to the query:"
+    },
+    {
+      "section": "62",
+      "heading": "PDF p. 4: 3.3.1. Correspondence Anchor (97fb228a74f28f08:p4:62:fc7c087d066e)",
+      "pdf_page": 4,
+      "printed_page": "not detected; PDF p. 4",
+      "summary": "̃iik = arg max"
+    },
+    {
+      "section": "63",
+      "heading": "PDF p. 4: 3.3.1. Correspondence Anchor (97fb228a74f28f08:p4:63:78a80c818024)",
+      "pdf_page": 4,
+      "printed_page": "not detected; PDF p. 4",
+      "summary": "i′"
+    },
+    {
+      "section": "64",
+      "heading": "PDF p. 4: 3.3.1. Correspondence Anchor (97fb228a74f28f08:p4:64:5923a89800bd)",
+      "pdf_page": 4,
+      "printed_page": "not detected; PDF p. 4",
+      "summary": "cos(rkjik , zi′),K i ="
+    },
+    {
+      "section": "65",
+      "heading": "PDF p. 4: 3.3.1. Correspondence Anchor (97fb228a74f28f08:p4:65:7b9e420ab20a)",
+      "pdf_page": 4,
+      "printed_page": "not detected; PDF p. 4",
+      "summary": "{︁"
+    },
+    {
+      "section": "66",
+      "heading": "PDF p. 4: 3.3.1. Correspondence Anchor (97fb228a74f28f08:p4:66:1bd8902fea8c)",
+      "pdf_page": 4,
+      "printed_page": "not detected; PDF p. 4",
+      "summary": "k| ̃iik ∈ N(i)"
+    },
+    {
+      "section": "67",
+      "heading": "PDF p. 4: 3.3.1. Correspondence Anchor (97fb228a74f28f08:p4:67:f2cd5eafc9a6)",
+      "pdf_page": 4,
+      "printed_page": "not detected; PDF p. 4",
+      "summary": "}︁"
+    },
+    {
+      "section": "68",
+      "heading": "PDF p. 4: 3.3.1. Correspondence Anchor (97fb228a74f28f08:p4:68:c55fbd95d58a)",
+      "pdf_page": 4,
+      "printed_page": "not detected; PDF p. 4",
+      "summary": ", (3) where ̃iik is the reverse-matched query location andN(i)is the3×3neighborhood of the original locationi. The set Ki obtained from mutual check therefore contains reference views with spatially consistent matches for this query token. The retained matching scores ̃sik are normalized across reference views:"
+    },
+    {
+      "section": "69",
+      "heading": "PDF p. 4: 3.3.1. Correspondence Anchor (97fb228a74f28f08:p4:69:4827c0ab2684)",
+      "pdf_page": 4,
+      "printed_page": "not detected; PDF p. 4",
+      "summary": "wik = softmaxk∈Ki ( ̃sik),(4)"
+    },
+    {
+      "section": "70",
+      "heading": "PDF p. 4: 3.3.1. Correspondence Anchor (97fb228a74f28f08:p4:70:380c23bbc4da)",
+      "pdf_page": 4,
+      "printed_page": "not detected; PDF p. 4",
+      "summary": "where ̃sik is obtained by applying learnable scaling tos ik. Reliability weightsw ik ofkoutsideK i are set to zero. We conceptually denote CNSSas correspondences be- tween references and the query, along with their matched normal evidence and reliability:"
+    },
+    {
+      "section": "71",
+      "heading": "PDF p. 4: 3.3.1. Correspondence Anchor (97fb228a74f28f08:p4:71:d2cf2db9b1c8)",
+      "pdf_page": 4,
+      "printed_page": "not detected; PDF p. 4",
+      "summary": "S= (R, zq,A),A={(K i, wik)}i=1,...,N , (5)"
+    },
+    {
+      "section": "72",
+      "heading": "PDF p. 4: 3.3.1. Correspondence Anchor (97fb228a74f28f08:p4:72:187cbe4f6594)",
+      "pdf_page": 4,
+      "printed_page": "not detected; PDF p. 4",
+      "summary": "whereAspecifies the refined correspondence with matched regionsK i, along with their reliabilitywik, guiding the cou- pled anchors for normal reconstruction. Local reference attention.Each retained match iden- tifies a reference neighborhood from which normal details can be retrieved. The local attention reads are pooled across reference views:"
+    },
+    {
+      "section": "73",
+      "heading": "PDF p. 4: 3.3.1. Correspondence Anchor (97fb228a74f28f08:p4:73:165bdfa0f22a)",
+      "pdf_page": 4,
+      "printed_page": "not detected; PDF p. 4",
+      "summary": "Cloc,i ="
+    },
+    {
+      "section": "74",
+      "heading": "PDF p. 4: 3.3.1. Correspondence Anchor (97fb228a74f28f08:p4:74:f498fd15c81e)",
+      "pdf_page": 4,
+      "printed_page": "not detected; PDF p. 4",
+      "summary": "K∑︂"
+    },
+    {
+      "section": "75",
+      "heading": "PDF p. 4: 3.3.1. Correspondence Anchor (97fb228a74f28f08:p4:75:9b19467654ae)",
+      "pdf_page": 4,
+      "printed_page": "not detected; PDF p. 4",
+      "summary": "k=1"
+    },
+    {
+      "section": "76",
+      "heading": "PDF p. 4: 3.3.1. Correspondence Anchor (97fb228a74f28f08:p4:76:28b7d3fc87f9)",
+      "pdf_page": 4,
+      "printed_page": "not detected; PDF p. 4",
+      "summary": "wik Attnloc (︁ hi, Rk,N(j ik) )︁ ,(6) whereN(j ik)is the3×3neighborhood around the matched reference location, andR k,N(j ik) contains its reference fea- tures. The operatorAttn loc performs cross-attention from hi to these features. The per-view outputs are aggregated usingw ik and mapped to the backbone feature space, yield- ingC loc,i that are then stacked intoC loc with the same shape asH. This local read retrieves corresponding ref- erence normal details while accommodating small spatial deviations in the matches. Global reference attention.Local neighborhoods pro- vide detailed matches but may omit some useful context. The global branch therefore attends to the complete ref- erence set, using correspondence confidence to emphasize relevant regions. We construct an attention biasB i,(k,j) as"
+    },
+    {
+      "section": "77",
+      "heading": "PDF p. 4: 3.3.1. Correspondence Anchor (97fb228a74f28f08:p4:77:0089c4df3b4c)",
+      "pdf_page": 4,
+      "printed_page": "not detected; PDF p. 4",
+      "summary": "Bi,(k,j) = [sik]+"
+    },
+    {
+      "section": "78",
+      "heading": "PDF p. 4: 3.3.1. Correspondence Anchor (97fb228a74f28f08:p4:78:78a3b8bf200b)",
+      "pdf_page": 4,
+      "printed_page": "not detected; PDF p. 4",
+      "summary": "wik maxk′ wik′"
+    },
+    {
+      "section": "79",
+      "heading": "PDF p. 4: 3.3.1. Correspondence Anchor (97fb228a74f28f08:p4:79:8c9b4417d0c2)",
+      "pdf_page": 4,
+      "printed_page": "not detected; PDF p. 4",
+      "summary": "I[j∈ N(jik)],(7)"
+    },
+    {
+      "section": "80",
+      "heading": "PDF p. 4: 3.3.1. Correspondence Anchor (97fb228a74f28f08:p4:80:8d06eac6716e)",
+      "pdf_page": 4,
+      "printed_page": "not detected; PDF p. 4",
+      "summary": "where[·] + = max(·,0),I[·]is the indicator function, and"
+    },
+    {
+      "section": "81",
+      "heading": "PDF p. 4: 3.3.1. Correspondence Anchor (97fb228a74f28f08:p4:81:60d330764c77)",
+      "pdf_page": 4,
+      "printed_page": "not detected; PDF p. 4",
+      "summary": "the column index(k, j)identifies locationjin reference viewk. The bias favors matched neighborhoods according to their positive similarity and relative view weight. Combining the localC loc and global readsC glb gives"
+    },
+    {
+      "section": "82",
+      "heading": "PDF p. 4: 3.3.1. Correspondence Anchor (97fb228a74f28f08:p4:82:5071319cf9d3)",
+      "pdf_page": 4,
+      "printed_page": "not detected; PDF p. 4",
+      "summary": "C=C loc +C glb, C glb = Attnref (H, R;B), (8)"
+    },
+    {
+      "section": "83",
+      "heading": "PDF p. 4: 3.3.1. Correspondence Anchor (97fb228a74f28f08:p4:83:8b7e4fa567ec)",
+      "pdf_page": 4,
+      "printed_page": "not detected; PDF p. 4",
+      "summary": "whereAttn ref denotes cross-attention fromHto all refer- ence featuresR, withBadded to the attention logits. The combined updateCsupplies corresponding normal details together with broader reference context for reconstruction."
+    },
+    {
+      "section": "84",
+      "heading": "PDF p. 5: 3.3.2. Identity Anchor (97fb228a74f28f08:p5:84:151641eb5ba9)",
+      "pdf_page": 5,
+      "printed_page": "not detected; PDF p. 5",
+      "summary": "3.3.2. Identity Anchor The identity anchor instead focuses on the contrary ref- to-query direction of CNS. It implements selective query preservation under the above query-reference correspon- dence to regulate self information propagation, retaining supported details while limiting unsupported contributions. We assign one normal support weight to each query to-"
+    },
+    {
+      "section": "85",
+      "heading": "PDF p. 5: 3.3.2. Identity Anchor (97fb228a74f28f08:p5:85:ef022217234f)",
+      "pdf_page": 5,
+      "printed_page": "not detected; PDF p. 5",
+      "summary": "ken, formingγ∈[0,1] N×1 . Considering the variation of"
+    },
+    {
+      "section": "86",
+      "heading": "PDF p. 5: 3.3.2. Identity Anchor (97fb228a74f28f08:p5:86:4612a826ab6d)",
+      "pdf_page": 5,
+      "printed_page": "not detected; PDF p. 5",
+      "summary": "matching agreement, we calibrate query-reference distances dN i against their distribution on normal training observa-"
+    },
+    {
+      "section": "87",
+      "heading": "PDF p. 5: 3.3.2. Identity Anchor (97fb228a74f28f08:p5:87:f2e4d0bfc795)",
+      "pdf_page": 5,
+      "printed_page": "not detected; PDF p. 5",
+      "summary": "tions to obtain thisγ:"
+    },
+    {
+      "section": "88",
+      "heading": "PDF p. 5: 3.3.2. Identity Anchor (97fb228a74f28f08:p5:88:533c87a5c3d8)",
+      "pdf_page": 5,
+      "printed_page": "not detected; PDF p. 5",
+      "summary": "dN"
+    },
+    {
+      "section": "89",
+      "heading": "PDF p. 5: 3.3.2. Identity Anchor (97fb228a74f28f08:p5:89:22a2de7b599f)",
+      "pdf_page": 5,
+      "printed_page": "not detected; PDF p. 5",
+      "summary": "i = 1−"
+    },
+    {
+      "section": "90",
+      "heading": "PDF p. 5: 3.3.2. Identity Anchor (97fb228a74f28f08:p5:90:f498fd15c81e)",
+      "pdf_page": 5,
+      "printed_page": "not detected; PDF p. 5",
+      "summary": "K∑︂"
+    },
+    {
+      "section": "91",
+      "heading": "PDF p. 5: 3.3.2. Identity Anchor (97fb228a74f28f08:p5:91:9b19467654ae)",
+      "pdf_page": 5,
+      "printed_page": "not detected; PDF p. 5",
+      "summary": "k=1"
+    },
+    {
+      "section": "92",
+      "heading": "PDF p. 5: 3.3.2. Identity Anchor (97fb228a74f28f08:p5:92:a6a9c8497367)",
+      "pdf_page": 5,
+      "printed_page": "not detected; PDF p. 5",
+      "summary": "wik[sik]+, γi = exp"
+    },
+    {
+      "section": "93",
+      "heading": "PDF p. 5: 3.3.2. Identity Anchor (97fb228a74f28f08:p5:93:06f3d963cf72)",
+      "pdf_page": 5,
+      "printed_page": "not detected; PDF p. 5",
+      "summary": "(︃ − [dN i −q 95]+ q95 −q 50 )︃ . (9) Similar to [1],q 95 andq 50 are separately the 95th percentile and median ofd N i on normal training samples. The sup- port reflects the query–reference similarity in another way, which is further relative to the observed normal variation. The identity anchor uses these weights to retain local query information, and its updateIis added alongside the correspondence updateC:"
+    },
+    {
+      "section": "94",
+      "heading": "PDF p. 5: 3.3.2. Identity Anchor (97fb228a74f28f08:p5:94:1afc86f5b825)",
+      "pdf_page": 5,
+      "printed_page": "not detected; PDF p. 5",
+      "summary": "I=γ⊙Attn self (H;γ), H out =H+C+I. (10)"
+    },
+    {
+      "section": "95",
+      "heading": "PDF p. 5: 3.3.2. Identity Anchor (97fb228a74f28f08:p5:95:b33320c78809)",
+      "pdf_page": 5,
+      "printed_page": "not detected; PDF p. 5",
+      "summary": "Here,Attn self reads each token’s3×3neighborhood inH where the source value features are weighted by their corre-"
+    },
+    {
+      "section": "96",
+      "heading": "PDF p. 5: 3.3.2. Identity Anchor (97fb228a74f28f08:p5:96:efe368efdc10)",
+      "pdf_page": 5,
+      "printed_page": "not detected; PDF p. 5",
+      "summary": "sponding support weightsγto suppress unsupported query"
+    },
+    {
+      "section": "97",
+      "heading": "PDF p. 5: 3.3.2. Identity Anchor (97fb228a74f28f08:p5:97:d1308ce6d01e)",
+      "pdf_page": 5,
+      "printed_page": "not detected; PDF p. 5",
+      "summary": "content. The outer multiplication controls how much in- formation each target token retains. The resulting identity updateIhas the same shape asH, retaining supported lo- cal details and attenuating unsupported content within the identity branch. In general,Csupplies observed normal reference con- tent andIretains supported information from the current query representation. Together, their coupling realizes bidi- rectional CNS guidance within each adapter, where the same matching evidence guides both reference transfer and query preservation. The updated featuresH out then enter the next reconstruction layer."
+    },
+    {
+      "section": "98",
+      "heading": "PDF p. 5: 3.4. Dual-Source Anomaly Scoring (97fb228a74f28f08:p5:98:af7ac8fbd907)",
+      "pdf_page": 5,
+      "printed_page": "not detected; PDF p. 5",
+      "summary": "3.4. Dual-Source Anomaly Scoring Reconstruction-based detection typically compares each query only with its reconstructed counterpart, in which re- construction errors in normal regions may be mistaken for genuine anomalies. To address this, we further extend CNS to propose dual-source anomaly scoring, which introduces normal references as a complementary comparison basis, reducing spurious responses and reliance on reconstruction quality. We first establish new CNS matches using the recon-"
+    },
+    {
+      "section": "99",
+      "heading": "PDF p. 5: 3.4. Dual-Source Anomaly Scoring (97fb228a74f28f08:p5:99:db64259721dd)",
+      "pdf_page": 5,
+      "printed_page": "not detected; PDF p. 5",
+      "summary": "structed features at the deepest decoder stagel= 1:"
+    },
+    {
+      "section": "100",
+      "heading": "PDF p. 5: 3.4. Dual-Source Anomaly Scoring (97fb228a74f28f08:p5:100:ad27ae40ddf0)",
+      "pdf_page": 5,
+      "printed_page": "not detected; PDF p. 5",
+      "summary": "jik = arg max"
+    },
+    {
+      "section": "101",
+      "heading": "PDF p. 5: 3.4. Dual-Source Anomaly Scoring (97fb228a74f28f08:p5:101:e4b1e64dc021)",
+      "pdf_page": 5,
+      "printed_page": "not detected; PDF p. 5",
+      "summary": "j cos (︁ ̄z1 i , r1 kj )︁ .(11) For each query locationiand reference viewk, we com- pute the displacementj i′k −i ′ for each neighboring query"
+    },
+    {
+      "section": "102",
+      "heading": "PDF p. 5: 3.4. Dual-Source Anomaly Scoring (97fb228a74f28f08:p5:102:61159d3154d4)",
+      "pdf_page": 5,
+      "printed_page": "not detected; PDF p. 5",
+      "summary": "locationi ′ ∈ N(i). Their coordinate-wise median defines"
+    },
+    {
+      "section": "103",
+      "heading": "PDF p. 5: 3.4. Dual-Source Anomaly Scoring (97fb228a74f28f08:p5:103:6998a7fbd9b5)",
+      "pdf_page": 5,
+      "printed_page": "not detected; PDF p. 5",
+      "summary": "a local displacement estimateδ ik. Reference viewkis ac-"
+    },
+    {
+      "section": "104",
+      "heading": "PDF p. 5: 3.4. Dual-Source Anomaly Scoring (97fb228a74f28f08:p5:104:5bdcea1c246c)",
+      "pdf_page": 5,
+      "printed_page": "not detected; PDF p. 5",
+      "summary": "cepted for locationiif at leastmof the nine original dis-"
+    },
+    {
+      "section": "105",
+      "heading": "PDF p. 5: 3.4. Dual-Source Anomaly Scoring (97fb228a74f28f08:p5:105:4ba976ab1e67)",
+      "pdf_page": 5,
+      "printed_page": "not detected; PDF p. 5",
+      "summary": "placements differ fromδ ik by at most one grid cell along"
+    },
+    {
+      "section": "106",
+      "heading": "PDF p. 5: 3.4. Dual-Source Anomaly Scoring (97fb228a74f28f08:p5:106:12c09bf83122)",
+      "pdf_page": 5,
+      "printed_page": "not detected; PDF p. 5",
+      "summary": "each axis. Each accepted view contributes a3×3reference"
+    },
+    {
+      "section": "107",
+      "heading": "PDF p. 5: 3.4. Dual-Source Anomaly Scoring (97fb228a74f28f08:p5:107:d84811af1b8b)",
+      "pdf_page": 5,
+      "printed_page": "not detected; PDF p. 5",
+      "summary": "window centered ati+δ ik. The union of these windows"
+    },
+    {
+      "section": "108",
+      "heading": "PDF p. 5: 3.4. Dual-Source Anomaly Scoring (97fb228a74f28f08:p5:108:0707a45fc0a2)",
+      "pdf_page": 5,
+      "printed_page": "not detected; PDF p. 5",
+      "summary": "forms the reference candidate setC i(m), which is shared across stages. At each stage, we compare the query features with both their reconstructed counterparts ̄zi and the reference candi- dates inC i(m):"
+    },
+    {
+      "section": "109",
+      "heading": "PDF p. 5: 3.4. Dual-Source Anomaly Scoring (97fb228a74f28f08:p5:109:603d2bc90d7a)",
+      "pdf_page": 5,
+      "printed_page": "not detected; PDF p. 5",
+      "summary": "srec(i) = 1−cos(z i, ̄zi),"
+    },
+    {
+      "section": "110",
+      "heading": "PDF p. 5: 3.4. Dual-Source Anomaly Scoring (97fb228a74f28f08:p5:110:e3ebdafdcbc2)",
+      "pdf_page": 5,
+      "printed_page": "not detected; PDF p. 5",
+      "summary": "sref (i) = min"
+    },
+    {
+      "section": "111",
+      "heading": "PDF p. 5: 3.4. Dual-Source Anomaly Scoring (97fb228a74f28f08:p5:111:f6a9289633e7)",
+      "pdf_page": 5,
+      "printed_page": "not detected; PDF p. 5",
+      "summary": "(k,j)∈C i(m)"
+    },
+    {
+      "section": "112",
+      "heading": "PDF p. 5: 3.4. Dual-Source Anomaly Scoring (97fb228a74f28f08:p5:112:31d80f73df2e)",
+      "pdf_page": 5,
+      "printed_page": "not detected; PDF p. 5",
+      "summary": "[1−cos(z i, rkj )], (12) in which the reconstructed features determine where to compare, while original query features are compared with both normal sources. We fuse these discrepancies as"
+    },
+    {
+      "section": "113",
+      "heading": "PDF p. 5: 3.4. Dual-Source Anomaly Scoring (97fb228a74f28f08:p5:113:50a1da48b912)",
+      "pdf_page": 5,
+      "printed_page": "not detected; PDF p. 5",
+      "summary": "sq(i) = min (srec(i), λsref (i)),(13)"
+    },
+    {
+      "section": "114",
+      "heading": "PDF p. 5: 3.4. Dual-Source Anomaly Scoring (97fb228a74f28f08:p5:114:ea6bc0d77ee0)",
+      "pdf_page": 5,
+      "printed_page": "not detected; PDF p. 5",
+      "summary": "whereλscales the reference discrepancy. Fused scores are"
+    },
+    {
+      "section": "115",
+      "heading": "PDF p. 5: 3.4. Dual-Source Anomaly Scoring (97fb228a74f28f08:p5:115:f6b5a9adf192)",
+      "pdf_page": 5,
+      "printed_page": "not detected; PDF p. 5",
+      "summary": "averaged across stages and upsampled to obtain the final anomaly mapS q. The minimum allows either normal source to explain the query, retaining high anomaly scores where both discrep- ancies remain large. DSAS thereby complements the re- constructed discrepancy with another CNS-selected normal evidence, where normal details recovered imperfectly can still receive a low anomaly score rather than false-positives."
+    },
+    {
+      "section": "116",
+      "heading": "PDF p. 5: 3.5. Training Scheme (97fb228a74f28f08:p5:116:cf05b23a9c00)",
+      "pdf_page": 5,
+      "printed_page": "not detected; PDF p. 5",
+      "summary": "3.5. Training Scheme Despite the plug-in attributes, our proposed CNS-Adapter shifts normality modeling from extracting intrinsic nor- mal patterns toward establishing and applying the proposed"
+    },
+    {
+      "section": "117",
+      "heading": "PDF p. 5: 3.5. Training Scheme (97fb228a74f28f08:p5:117:3e34cf657d6a)",
+      "pdf_page": 5,
+      "printed_page": "not detected; PDF p. 5",
+      "summary": "CNS. For vision backbones [12, 14, 26, 34], we adopt the"
+    },
+    {
+      "section": "118",
+      "heading": "PDF p. 5: 3.5. Training Scheme (97fb228a74f28f08:p5:118:29b8b3ad8ff4)",
+      "pdf_page": 5,
+      "printed_page": "not detected; PDF p. 5",
+      "summary": "synthetic anomaly strategy [44] to jointly train the trainable parts of CNS-Adapter and the original backbone. We also follow the two-stage reference training strategy of [38]. It starts from self-augmented queries to learn the geometric invariance and robust features, laying foundation for adapt- ing to the more complex cross-view references in the second stage. We keep the original resolution, optimizer, loss and evaluation protocol of original base methods. More details are provided in Supplementary Sec. B."
+    },
+    {
+      "section": "119",
+      "heading": "PDF p. 5: 4. Experiments (97fb228a74f28f08:p5:119:fb0d06641402)",
+      "pdf_page": 5,
+      "printed_page": "not detected; PDF p. 5",
+      "summary": "4. Experiments"
+    },
+    {
+      "section": "120",
+      "heading": "PDF p. 5: 4.1. Experimental Settings (97fb228a74f28f08:p5:120:601fe925bd4d)",
+      "pdf_page": 5,
+      "printed_page": "not detected; PDF p. 5",
+      "summary": "4.1. Experimental Settings Datasets.Our experiments are conducted on 4 datasets across changes in viewpoint, product appearance, and il- lumination. Pose-agnostic AD datasets MAD sim [50] and"
+    },
+    {
+      "section": "121",
+      "heading": "PDF p. 6: 4.1. Experimental Settings (97fb228a74f28f08:p6:121:38ac8e8cbec7)",
+      "pdf_page": 6,
+      "printed_page": "not detected; PDF p. 6",
+      "summary": "Table 1.Quantitative results on MAD sim[50]and PIAD synt[42] under 10% and 20% sparse-view settings. The best inboldand the"
+    },
+    {
+      "section": "122",
+      "heading": "PDF p. 6: 4.1. Experimental Settings (97fb228a74f28f08:p6:122:a13fa9f4ddd4)",
+      "pdf_page": 6,
+      "printed_page": "not detected; PDF p. 6",
+      "summary": "second-highest is underlined, while↑indicate gains."
+    },
+    {
+      "section": "123",
+      "heading": "PDF p. 6: 4.1. Experimental Settings (97fb228a74f28f08:p6:123:24b2a44a4fec)",
+      "pdf_page": 6,
+      "printed_page": "not detected; PDF p. 6",
+      "summary": "Method MADsim (10%) MADsim (20%) PIADsynt (10%) PIADsynt (20%)"
+    },
+    {
+      "section": "124",
+      "heading": "PDF p. 6: 4.1. Experimental Settings (97fb228a74f28f08:p6:124:50017ae16306)",
+      "pdf_page": 6,
+      "printed_page": "not detected; PDF p. 6",
+      "summary": "P-AUC AUPRO I-AUC I-APP-AUC AUPRO I-AUC I-APP-AUC AUPRO I-AUC I-APP-AUC AUPRO I-AUC I-AP"
+    },
+    {
+      "section": "125",
+      "heading": "PDF p. 6: 4.1. Experimental Settings (97fb228a74f28f08:p6:125:9ea5392b8cdb)",
+      "pdf_page": 6,
+      "printed_page": "not detected; PDF p. 6",
+      "summary": "OmniposeAD [50]89.1 – 57.0 – 90.2 – 59.7 – 92.6 – 61.9 – 93.8 – 69.7 –"
+    },
+    {
+      "section": "126",
+      "heading": "PDF p. 6: 4.1. Experimental Settings (97fb228a74f28f08:p6:126:1d22141ec2b2)",
+      "pdf_page": 6,
+      "printed_page": "not detected; PDF p. 6",
+      "summary": "SplatPose [21] 90.4 77.4 59.3 86.9 92.5 76.2 66.9 91.3 95.1 72.9 71.8 91.7 95.8 74.8 73.8 92.0"
+    },
+    {
+      "section": "127",
+      "heading": "PDF p. 6: 4.1. Experimental Settings (97fb228a74f28f08:p6:127:9dba10ffde23)",
+      "pdf_page": 6,
+      "printed_page": "not detected; PDF p. 6",
+      "summary": "PIAD [42] 91.6 82.4 64.2 92.9 93.0 83.6 64.5 93.0 96.3 73.5 74.4 91.8 97.3 75.0 82.2 94.5"
+    },
+    {
+      "section": "128",
+      "heading": "PDF p. 6: 4.1. Experimental Settings (97fb228a74f28f08:p6:128:c3896691ccf0)",
+      "pdf_page": 6,
+      "printed_page": "not detected; PDF p. 6",
+      "summary": "DropGaussian [29]93.1 – 62.3 – 93.6 – 67.5 – 95.6 – 70.1 – 97.3 – 77.8 –"
+    },
+    {
+      "section": "129",
+      "heading": "PDF p. 6: 4.1. Experimental Settings (97fb228a74f28f08:p6:129:937465a4ec13)",
+      "pdf_page": 6,
+      "printed_page": "not detected; PDF p. 6",
+      "summary": "Wave-Pose3D [33]94.0– 64.6 – 95.1– 69.1 – 96.3 – 73.2 – 97.8– 82.3 –"
+    },
+    {
+      "section": "130",
+      "heading": "PDF p. 6: 4.1. Experimental Settings (97fb228a74f28f08:p6:130:6f8eea0ee0f0)",
+      "pdf_page": 6,
+      "printed_page": "not detected; PDF p. 6",
+      "summary": "SD2.1 [31] 88.2 72.5 56.0 91.1 88.2 72.5 56.0 91.1 94.4 81.4 66.4 91.2 94.4 81.4 66.4 91.2"
+    },
+    {
+      "section": "131",
+      "heading": "PDF p. 6: 4.1. Experimental Settings (97fb228a74f28f08:p6:131:7816b9ff6f44)",
+      "pdf_page": 6,
+      "printed_page": "not detected; PDF p. 6",
+      "summary": "+Ours 90.32.1↑ 77.75.2↑ 60.84.8↑ 92.41.3↑91.43.2↑ 79.57.0↑ 64.58.5↑ 93.01.9↑96.72.3↑ 83.01.6↑ 78.111.7↑94.43.2↑97.22.8↑ 83.31.9↑ 82.115.7↑95.44.2↑"
+    },
+    {
+      "section": "132",
+      "heading": "PDF p. 6: 4.1. Experimental Settings (97fb228a74f28f08:p6:132:26ef92823939)",
+      "pdf_page": 6,
+      "printed_page": "not detected; PDF p. 6",
+      "summary": "FLUX.2-klein [4]88.6 74.5 56.0 91.1 88.6 74.5 56.0 91.1 95.1 83.5 70.5 92.5 95.1 83.5 70.5 92.5"
+    },
+    {
+      "section": "133",
+      "heading": "PDF p. 6: 4.1. Experimental Settings (97fb228a74f28f08:p6:133:f287ac1351d1)",
+      "pdf_page": 6,
+      "printed_page": "not detected; PDF p. 6",
+      "summary": "+Ours 92.43.8↑ 83.79.2↑ 70.614.6↑94.63.5↑93.34.7↑84.910.4↑70.914.9↑94.33.2↑97.01.9↑ 83.90.4↑ 80.29.7↑ 95.02.5↑97.52.4↑ 84.81.3↑ 83.412.9↑96.23.7↑"
+    },
+    {
+      "section": "134",
+      "heading": "PDF p. 6: 4.1. Experimental Settings (97fb228a74f28f08:p6:134:b0b44ce52dea)",
+      "pdf_page": 6,
+      "printed_page": "not detected; PDF p. 6",
+      "summary": "Table 2.Quantitative results on Real-IAD[35] under 1-, 2-, and 4-shot settings. The best inboldand the second-highest is underlined ,"
+    },
+    {
+      "section": "135",
+      "heading": "PDF p. 6: 4.1. Experimental Settings (97fb228a74f28f08:p6:135:c15b8503bce8)",
+      "pdf_page": 6,
+      "printed_page": "not detected; PDF p. 6",
+      "summary": "while↑indicate gains. Method Real-IAD (1-shot) Real-IAD (2-shot) Real-IAD (4-shot) O-AUC P-AUC AUPRO I-AUC I-APO-AUC P-AUC AUPRO I-AUC I-APO-AUC P-AUC AUPRO I-AUC I-AP"
+    },
+    {
+      "section": "136",
+      "heading": "PDF p. 6: 4.1. Experimental Settings (97fb228a74f28f08:p6:136:4f589407ad81)",
+      "pdf_page": 6,
+      "printed_page": "not detected; PDF p. 6",
+      "summary": "MV AD [15] 66.7 93.0 78.5 64.4 61.9 74.7 94.8 83.4 71.1 68.2 79.6 96.2 86.9 76.5 74.4"
+    },
+    {
+      "section": "137",
+      "heading": "PDF p. 6: 4.1. Experimental Settings (97fb228a74f28f08:p6:137:701d7197c30e)",
+      "pdf_page": 6,
+      "printed_page": "not detected; PDF p. 6",
+      "summary": "MATCH [22] 70.4 95.7 83.7 70.6 54.4 77.1 96.5 87.0 76.0 56.5 82.8 97.2 89.6 80.8 59.8"
+    },
+    {
+      "section": "138",
+      "heading": "PDF p. 6: 4.1. Experimental Settings (97fb228a74f28f08:p6:138:13b9ebd994c1)",
+      "pdf_page": 6,
+      "printed_page": "not detected; PDF p. 6",
+      "summary": "SubspaceAD [23]86.1 98.3 92.9 83.9 81.1 89.8 98.6 95.7 86.6 83.6 91.1 98.7 95.9 87.5 84.6"
+    },
+    {
+      "section": "139",
+      "heading": "PDF p. 6: 4.1. Experimental Settings (97fb228a74f28f08:p6:139:6d260f20ea5b)",
+      "pdf_page": 6,
+      "printed_page": "not detected; PDF p. 6",
+      "summary": "FastRef [24] – 96.3 – 77.8 – – 96.8 – 79.8 – – 96.7 – 81.3 –"
+    },
+    {
+      "section": "140",
+      "heading": "PDF p. 6: 4.1. Experimental Settings (97fb228a74f28f08:p6:140:a07af00cf381)",
+      "pdf_page": 6,
+      "printed_page": "not detected; PDF p. 6",
+      "summary": "RAD [46] 72.2 95.4 83.7 66.5 61.6 85.2 96.5 87.1 70.8 65.2 88.2 97.1 89.2 75.3 69.0"
+    },
+    {
+      "section": "141",
+      "heading": "PDF p. 6: 4.1. Experimental Settings (97fb228a74f28f08:p6:141:6e57518e86cf)",
+      "pdf_page": 6,
+      "printed_page": "not detected; PDF p. 6",
+      "summary": "FoundAD [45] 75.6 97.4 89.4 74.3 69.8 75.7 97.3 89.2 74.1 69.3 76.4 97.2 88.8 74.0 69.2"
+    },
+    {
+      "section": "142",
+      "heading": "PDF p. 6: 4.1. Experimental Settings (97fb228a74f28f08:p6:142:64cdb436c340)",
+      "pdf_page": 6,
+      "printed_page": "not detected; PDF p. 6",
+      "summary": "RD++ [34] 71.8 94.6 82.5 69.5 66.4 77.2 95.6 85.4 73.7 70.8 81.7 96.2 86.7 77.8 74.6"
+    },
+    {
+      "section": "143",
+      "heading": "PDF p. 6: 4.1. Experimental Settings (97fb228a74f28f08:p6:143:242db60870ed)",
+      "pdf_page": 6,
+      "printed_page": "not detected; PDF p. 6",
+      "summary": "+Ours 78.26.4↑ 96.82.2↑ 88.45.9↑ 76.57.0↑ 73.97.5↑ 82.65.4↑ 97.51.9↑ 90.14.7↑ 80.26.5↑ 77.66.8↑ 86.44.7↑ 97.61.4↑ 90.94.2↑ 83.25.4↑ 80.86.2↑"
+    },
+    {
+      "section": "144",
+      "heading": "PDF p. 6: 4.1. Experimental Settings (97fb228a74f28f08:p6:144:82cdf2439420)",
+      "pdf_page": 6,
+      "printed_page": "not detected; PDF p. 6",
+      "summary": "MambaAD [14] 75.1 95.2 81.5 71.8 69.2 80.8 96.3 84.8 76.3 74.2 84.1 97.1 87.2 80.2 78.3"
+    },
+    {
+      "section": "145",
+      "heading": "PDF p. 6: 4.1. Experimental Settings (97fb228a74f28f08:p6:145:19156ecbbb80)",
+      "pdf_page": 6,
+      "printed_page": "not detected; PDF p. 6",
+      "summary": "+Ours 80.75.6↑ 97.62.4↑ 88.06.5↑ 79.27.4↑ 77.28.0↑ 84.23.4↑ 97.91.6↑ 89.44.6↑ 81.95.6↑ 80.05.8↑ 87.33.2↑ 98.21.1↑ 90.43.2↑ 84.34.1↑ 82.54.2↑"
+    },
+    {
+      "section": "146",
+      "heading": "PDF p. 6: 4.1. Experimental Settings (97fb228a74f28f08:p6:146:c3c11ecae77b)",
+      "pdf_page": 6,
+      "printed_page": "not detected; PDF p. 6",
+      "summary": "INP-Former [26]84.4 98.3 92.6 82.5 79.2 87.4 98.5 93.6 85.8 82.7 88.6 98.7 93.7 86.9 83.6"
+    },
+    {
+      "section": "147",
+      "heading": "PDF p. 6: 4.1. Experimental Settings (97fb228a74f28f08:p6:147:82fc7b0e2760)",
+      "pdf_page": 6,
+      "printed_page": "not detected; PDF p. 6",
+      "summary": "+Ours 87.63.2↑ 98.50.2↑ 93.30.7↑ 85.22.8↑ 83.44.2↑ 88.81.4↑ 98.60.1↑ 93.80.2↑ 86.60.8↑ 84.61.9↑ 89.81.2↑ 98.70.0↑ 93.80.1↑ 87.20.3↑ 85.11.5↑"
+    },
+    {
+      "section": "148",
+      "heading": "PDF p. 6: 4.1. Experimental Settings (97fb228a74f28f08:p6:148:3dc02f964e5b)",
+      "pdf_page": 6,
+      "printed_page": "not detected; PDF p. 6",
+      "summary": "Dinomaly2 [12] 86.6 98.4 94.4 85.2 82.5 89.5 98.8 95.4 88.0 85.4 90.7 99.0 95.9 89.1 86.4"
+    },
+    {
+      "section": "149",
+      "heading": "PDF p. 6: 4.1. Experimental Settings (97fb228a74f28f08:p6:149:a42b46b274e8)",
+      "pdf_page": 6,
+      "printed_page": "not detected; PDF p. 6",
+      "summary": "+Ours 88.51.9↑ 98.50.1↑ 94.60.2↑ 86.00.8↑ 83.40.9↑ 91.11.6↑ 98.90.1↑ 95.80.4↑ 89.31.3↑ 86.81.4↑ 92.31.6↑ 99.10.1↑ 96.20.3↑ 90.41.3↑ 88.11.7↑"
+    },
+    {
+      "section": "150",
+      "heading": "PDF p. 6: 4.1. Experimental Settings (97fb228a74f28f08:p6:150:2f49e0b6331a)",
+      "pdf_page": 6,
+      "printed_page": "not detected; PDF p. 6",
+      "summary": "PIAD synt [42], contain 20 synthetic LEGO categories and 16 industrial objects, respectively, with different training and test viewpoints. For multi-view AD dataset, Real- IAD [35] contains 30 categories with five fixed views per instance, while M2AD [7] contains 10 categories with 12 viewpoints and 10 illumination conditions per instance. Metrics.Following [33, 41], we report object-level AU- ROC (O-AUC) and image-level AUC / average precision (I-AUC / I-AP) for detection, and pixel-level AUROC / area under the per-region overlap curve (P-AUC / AUPRO) for localization. Results are averaged across categories. See more results in Supplementary Sec. E."
+    },
+    {
+      "section": "151",
+      "heading": "PDF p. 6: 4.1. Experimental Settings (97fb228a74f28f08:p6:151:03ff0ae3c2aa)",
+      "pdf_page": 6,
+      "printed_page": "not detected; PDF p. 6",
+      "summary": "Implementation Details.We useK= 4reference"
+    },
+    {
+      "section": "152",
+      "heading": "PDF p. 6: 4.1. Experimental Settings (97fb228a74f28f08:p6:152:3b9442ca6d1f)",
+      "pdf_page": 6,
+      "printed_page": "not detected; PDF p. 6",
+      "summary": "views on Real-IAD andK= 5on the other datasets. In"
+    },
+    {
+      "section": "153",
+      "heading": "PDF p. 6: 4.1. Experimental Settings (97fb228a74f28f08:p6:153:36600dd811e4)",
+      "pdf_page": 6,
+      "printed_page": "not detected; PDF p. 6",
+      "summary": "DSAS we setλ= 1for multi-view AD datasets andλ= 2"
+    },
+    {
+      "section": "154",
+      "heading": "PDF p. 6: 4.1. Experimental Settings (97fb228a74f28f08:p6:154:f32e7164c5a4)",
+      "pdf_page": 6,
+      "printed_page": "not detected; PDF p. 6",
+      "summary": "for pose-agnostic AD, with a sharedm= 6. For vision"
+    },
+    {
+      "section": "155",
+      "heading": "PDF p. 6: 4.1. Experimental Settings (97fb228a74f28f08:p6:155:e0a620e432f2)",
+      "pdf_page": 6,
+      "printed_page": "not detected; PDF p. 6",
+      "summary": "backbones [12, 14, 26], our coupled anchors are inserted into the end of each decoder block for joint training. The generative backbones [4, 31] instead keep frozen, while in- tegrated anchors in parallel with attention layers are trained. See more details in Supplementary Sec. B."
+    },
+    {
+      "section": "156",
+      "heading": "PDF p. 6: 4.2. Main Results (97fb228a74f28f08:p6:156:29a366d377ef)",
+      "pdf_page": 6,
+      "printed_page": "not detected; PDF p. 6",
+      "summary": "4.2. Main Results Our CNS-Adapter is integrated into multiple backbones [4,"
+    },
+    {
+      "section": "157",
+      "heading": "PDF p. 6: 4.2. Main Results (97fb228a74f28f08:p6:157:396a90b0c184)",
+      "pdf_page": 6,
+      "printed_page": "not detected; PDF p. 6",
+      "summary": "12, 14, 26, 31, 34] and compared with representative ap-"
+    },
+    {
+      "section": "158",
+      "heading": "PDF p. 6: 4.2. Main Results (97fb228a74f28f08:p6:158:31cf74710f63)",
+      "pdf_page": 6,
+      "printed_page": "not detected; PDF p. 6",
+      "summary": "proaches along with the standalone backbones on each dataset under limited training data. Pose-agnostic AD results.To simulate the sparse- view setting, only 10% or 20% normal samples of the pose-agnostic AD datasets are retained for training. We set FLUX.2-klein-4B-base [4] and Stable Diffusion 2.1- base [31] as the generative backbones, evenly selecting the references from available samples. The comparison includes OmniposeAD [50], SplatPose [21], PIAD [42], DropGaussian [29], and Wave-Pose3D [33]. As shown in"
+    },
+    {
+      "section": "159",
+      "heading": "PDF p. 6: 4.2. Main Results (97fb228a74f28f08:p6:159:362bc505c1b1)",
+      "pdf_page": 6,
+      "printed_page": "not detected; PDF p. 6",
+      "summary": "Table 1, FLUX with CNS-Adapter achieves new SOTA per-"
+    },
+    {
+      "section": "160",
+      "heading": "PDF p. 6: 4.2. Main Results (97fb228a74f28f08:p6:160:5dece53d506c)",
+      "pdf_page": 6,
+      "printed_page": "not detected; PDF p. 6",
+      "summary": "formance on image-level AUC/AP and AUPRO across all settings. Compared with the best 3D-based results, it im- proves these metrics by an average of 3.7↑/2.0↑/5.7↑, re- spectively. Without fine-tuning the backbone, CNS-Adapter"
+    },
+    {
+      "section": "161",
+      "heading": "PDF p. 6: 4.2. Main Results (97fb228a74f28f08:p6:161:ad8cbd6c65ad)",
+      "pdf_page": 6,
+      "printed_page": "not detected; PDF p. 6",
+      "summary": "achieves 2.9↑/4.6↑/11.6↑/2.9↑average improvement across"
+    },
+    {
+      "section": "162",
+      "heading": "PDF p. 6: 4.2. Main Results (97fb228a74f28f08:p6:162:66925270dfd9)",
+      "pdf_page": 6,
+      "printed_page": "not detected; PDF p. 6",
+      "summary": "four metrics relative to the generative baseline results. Multi-view AD results.We retain onlyNgroups of normal samples for training under theN-shot settings. The CNS-Adapter is integrated into four reconstruction- based AD methods of different vision backbones: CNN- based RD++ [34], Mamba-based MambaAD [14], ViT- based INP-Former [26] and Dinomaly2 [12], compared with specialized multi-view AD methods MV AD [15] and MATCH [22], as well as recent few-shot AD ap- proaches SubspaceAD [23], FastRef [24], RAD [46] and"
+    },
+    {
+      "section": "163",
+      "heading": "PDF p. 6: 4.2. Main Results (97fb228a74f28f08:p6:163:49f2ba091ba7)",
+      "pdf_page": 6,
+      "printed_page": "not detected; PDF p. 6",
+      "summary": "FoundAD [45]. As shown in Table 2 and Table 3, our"
+    },
+    {
+      "section": "164",
+      "heading": "PDF p. 7: 4.2. Main Results (97fb228a74f28f08:p7:164:8e7fd396d1d6)",
+      "pdf_page": 7,
+      "printed_page": "not detected; PDF p. 7",
+      "summary": "Table 3.Quantitative results on M2AD[7] under 1-, 2-, and 4-shot settings. The best inboldand the second-highest is underlined , while"
+    },
+    {
+      "section": "165",
+      "heading": "PDF p. 7: 4.2. Main Results (97fb228a74f28f08:p7:165:bedfaf0edf84)",
+      "pdf_page": 7,
+      "printed_page": "not detected; PDF p. 7",
+      "summary": "↑indicate gains. Method M2AD (1-shot) M2AD (2-shot) M2AD (4-shot) O-AUC P-AUC AUPRO I-AUC I-APO-AUC P-AUC AUPRO I-AUC I-APO-AUC P-AUC AUPRO I-AUC I-AP"
+    },
+    {
+      "section": "166",
+      "heading": "PDF p. 7: 4.2. Main Results (97fb228a74f28f08:p7:166:9dbe3dabae36)",
+      "pdf_page": 7,
+      "printed_page": "not detected; PDF p. 7",
+      "summary": "MV AD [15] 59.8 91.7 71.9 53.6 62.9 62.2 92.1 72.8 58.1 66.8 66.9 93.3 75.8 63.0 71.3"
+    },
+    {
+      "section": "167",
+      "heading": "PDF p. 7: 4.2. Main Results (97fb228a74f28f08:p7:167:18dbee3979d0)",
+      "pdf_page": 7,
+      "printed_page": "not detected; PDF p. 7",
+      "summary": "MATCH [22] 62.2 93.2 75.2 58.2 63.7 68.9 94.1 77.7 62.3 65.8 73.3 94.6 79.1 65.8 67.7"
+    },
+    {
+      "section": "168",
+      "heading": "PDF p. 7: 4.2. Main Results (97fb228a74f28f08:p7:168:3287dc032c0b)",
+      "pdf_page": 7,
+      "printed_page": "not detected; PDF p. 7",
+      "summary": "SubspaceAD [23]79.5 95.6 81.3 70.2 77.9 87.4 95.8 85.4 75.582.3 88.996.0 85.7 77.7 83.8"
+    },
+    {
+      "section": "169",
+      "heading": "PDF p. 7: 4.2. Main Results (97fb228a74f28f08:p7:169:eec0b53882fd)",
+      "pdf_page": 7,
+      "printed_page": "not detected; PDF p. 7",
+      "summary": "RAD [46] 61.2 93.1 76.0 59.1 66.1 71.4 94.3 79.4 65.1 71.6 76.6 94.6 81.0 69.9 76.0"
+    },
+    {
+      "section": "170",
+      "heading": "PDF p. 7: 4.2. Main Results (97fb228a74f28f08:p7:170:c07ef84f6f9f)",
+      "pdf_page": 7,
+      "printed_page": "not detected; PDF p. 7",
+      "summary": "FoundAD [45] 76.3 94.8 82.8 66.0 73.9 79.5 95.2 83.7 69.3 76.5 83.2 95.2 84.5 71.2 78.9"
+    },
+    {
+      "section": "171",
+      "heading": "PDF p. 7: 4.2. Main Results (97fb228a74f28f08:p7:171:0a9b28d89f4d)",
+      "pdf_page": 7,
+      "printed_page": "not detected; PDF p. 7",
+      "summary": "RD++ [34] 60.8 91.0 72.8 57.1 66.3 71.0 92.8 74.7 62.7 70.8 70.4 92.6 74.8 64.2 71.8"
+    },
+    {
+      "section": "172",
+      "heading": "PDF p. 7: 4.2. Main Results (97fb228a74f28f08:p7:172:b22fc4dffbd8)",
+      "pdf_page": 7,
+      "printed_page": "not detected; PDF p. 7",
+      "summary": "+Ours 61.30.5↑ 91.10.1↑ 73.50.7↑ 58.00.9↑ 66.90.6↑ 76.95.9↑ 92.90.1↑ 76.21.5↑ 65.32.6↑ 73.93.1↑ 75.65.2↑ 93.50.9↑ 77.93.1↑ 68.03.8↑ 76.14.3↑"
+    },
+    {
+      "section": "173",
+      "heading": "PDF p. 7: 4.2. Main Results (97fb228a74f28f08:p7:173:47ff65f06a0b)",
+      "pdf_page": 7,
+      "printed_page": "not detected; PDF p. 7",
+      "summary": "MambaAD [14] 62.6 92.1 71.1 58.7 66.5 70.5 92.3 71.0 62.1 70.2 73.5 92.5 72.3 65.2 72.7"
+    },
+    {
+      "section": "174",
+      "heading": "PDF p. 7: 4.2. Main Results (97fb228a74f28f08:p7:174:c109ccd85699)",
+      "pdf_page": 7,
+      "printed_page": "not detected; PDF p. 7",
+      "summary": "+Ours 64.72.1↑ 92.10.0↑ 71.60.5↑ 59.60.9↑ 67.91.4↑ 75.95.4↑ 92.80.5↑ 72.71.7↑ 64.32.2↑ 72.92.7↑ 77.13.6↑ 92.90.4↑ 73.71.4↑ 67.22.0↑ 75.32.6↑"
+    },
+    {
+      "section": "175",
+      "heading": "PDF p. 7: 4.2. Main Results (97fb228a74f28f08:p7:175:507a14fe1277)",
+      "pdf_page": 7,
+      "printed_page": "not detected; PDF p. 7",
+      "summary": "INP-Former [26]72.7 95.0 77.7 63.1 71.2 78.6 94.9 77.2 66.7 73.7 85.5 96.3 83.5 73.8 81.4"
+    },
+    {
+      "section": "176",
+      "heading": "PDF p. 7: 4.2. Main Results (97fb228a74f28f08:p7:176:0401898cb633)",
+      "pdf_page": 7,
+      "printed_page": "not detected; PDF p. 7",
+      "summary": "+Ours 82.810.1↑ 95.80.8↑ 81.63.9↑ 71.98.8↑ 80.08.8↑ 87.38.7↑ 95.91.0↑ 81.34.1↑ 74.88.1↑ 82.79.0↑ 87.72.2↑ 96.40.1↑ 83.70.2↑ 77.23.4↑ 84.73.3↑"
+    },
+    {
+      "section": "177",
+      "heading": "PDF p. 7: 4.2. Main Results (97fb228a74f28f08:p7:177:0f29c3c17a87)",
+      "pdf_page": 7,
+      "printed_page": "not detected; PDF p. 7",
+      "summary": "Dinomaly2 [12] 78.7 94.8 82.0 67.6 76.0 88.1 95.5 84.1 71.5 79.1 88.1 95.7 85.0 74.0 81.1"
+    },
+    {
+      "section": "178",
+      "heading": "PDF p. 7: 4.2. Main Results (97fb228a74f28f08:p7:178:627b9437dffd)",
+      "pdf_page": 7,
+      "printed_page": "not detected; PDF p. 7",
+      "summary": "+Ours 80.41.7↑ 95.40.6↑ 83.51.5↑ 68.91.3↑ 77.01.0↑ 89.71.6↑ 96.20.7↑ 86.52.4↑ 75.54.0↑ 83.14.0↑ 88.90.8↑ 96.20.5↑ 86.81.8↑ 78.54.5↑ 85.44.3↑"
+    },
+    {
+      "section": "179",
+      "heading": "PDF p. 7: 4.2. Main Results (97fb228a74f28f08:p7:179:603105d63773)",
+      "pdf_page": 7,
+      "printed_page": "not detected; PDF p. 7",
+      "summary": "Figure 3.Qualitative results of anomaly localizationwith and without CNS-Adapter on four datasets under 2-shot (for [7, 35]) or 20%"
+    },
+    {
+      "section": "180",
+      "heading": "PDF p. 7: 4.2. Main Results (97fb228a74f28f08:p7:180:dbdf1db3372c)",
+      "pdf_page": 7,
+      "printed_page": "not detected; PDF p. 7",
+      "summary": "sparse-view (for [42, 50]) setting. CNS-Adapter variants achieve new SOTA results across the few-shot settings and datasets, with average improvement"
+    },
+    {
+      "section": "181",
+      "heading": "PDF p. 7: 4.2. Main Results (97fb228a74f28f08:p7:181:f8c4e0d4d164)",
+      "pdf_page": 7,
+      "printed_page": "not detected; PDF p. 7",
+      "summary": "of 1.6↑/0.2↑/0.6↑/1.0↑/1.4↑, respectively. Our variants also"
+    },
+    {
+      "section": "182",
+      "heading": "PDF p. 7: 4.2. Main Results (97fb228a74f28f08:p7:182:82c6288ac1ee)",
+      "pdf_page": 7,
+      "printed_page": "not detected; PDF p. 7",
+      "summary": "present consistent gains over these baselines by an average"
+    },
+    {
+      "section": "183",
+      "heading": "PDF p. 7: 4.2. Main Results (97fb228a74f28f08:p7:183:4104efdfed19)",
+      "pdf_page": 7,
+      "printed_page": "not detected; PDF p. 7",
+      "summary": "of 3.7↑/0.7↑/2.2↑/3.6↑/4.0↑across all metrics."
+    },
+    {
+      "section": "184",
+      "heading": "PDF p. 7: 4.2. Main Results (97fb228a74f28f08:p7:184:bef65940a48d)",
+      "pdf_page": 7,
+      "printed_page": "not detected; PDF p. 7",
+      "summary": "These results demonstrate that our CNS-Adapter pro- vides effective normal guidance across diverse reconstruc- tion backbones and inspection settings, enabling general cross-view anomaly detection with limited training data. Visualization results.As shown in Fig. 3, we com- pare the detection output from different backbones with and without CNS-Adapter. Compared with the standalone back- bones, our CNS-Adapter variants produce anomaly maps with fewer spurious responses in normal regions and more focused responses among genuine anomalies. Additional examples and detailed analysis are provided in Sec. F."
+    },
+    {
+      "section": "185",
+      "heading": "PDF p. 7: 4.3. Ablation Study (97fb228a74f28f08:p7:185:13b9b6a7efd2)",
+      "pdf_page": 7,
+      "printed_page": "not detected; PDF p. 7",
+      "summary": "4.3. Ablation Study"
+    },
+    {
+      "section": "186",
+      "heading": "PDF p. 7: 4.3.1. Overall Ablation (97fb228a74f28f08:p7:186:e6bea0f39614)",
+      "pdf_page": 7,
+      "printed_page": "not detected; PDF p. 7",
+      "summary": "4.3.1. Overall Ablation"
+    },
+    {
+      "section": "187",
+      "heading": "PDF p. 7: 4.3.1. Overall Ablation (97fb228a74f28f08:p7:187:ea1d0c6536c9)",
+      "pdf_page": 7,
+      "printed_page": "not detected; PDF p. 7",
+      "summary": "As shown in Table 4, we conduct comprehensive experi-"
+    },
+    {
+      "section": "188",
+      "heading": "PDF p. 7: 4.3.1. Overall Ablation (97fb228a74f28f08:p7:188:18d7b38a4f1f)",
+      "pdf_page": 7,
+      "printed_page": "not detected; PDF p. 7",
+      "summary": "ments to separately examine the contributions of the pro- posed correspondence anchor (CA), identity anchor (IA) and dual-source anomaly scoring (DSAS). The baselines compared adopt the synthetic anomaly strategy, while the other ablation settings follow the scheme in Sec. 3.5. Com-"
+    },
+    {
+      "section": "189",
+      "heading": "PDF p. 7: 4.3.1. Overall Ablation (97fb228a74f28f08:p7:189:4e3a3697138e)",
+      "pdf_page": 7,
+      "printed_page": "not detected; PDF p. 7",
+      "summary": "Table 4.Overall ablationon MAD sim (10%, FLUX.2-klein) and"
+    },
+    {
+      "section": "190",
+      "heading": "PDF p. 7: 4.3.1. Overall Ablation (97fb228a74f28f08:p7:190:152715efed2d)",
+      "pdf_page": 7,
+      "printed_page": "not detected; PDF p. 7",
+      "summary": "Real-IAD (1-shot, MambaAD). All metrics are AUROC. Components MADsim Real-IAD CA IA DSAS Pixel Image Object Pixel Image"
+    },
+    {
+      "section": "191",
+      "heading": "PDF p. 7: 4.3.1. Overall Ablation (97fb228a74f28f08:p7:191:86cd5d364154)",
+      "pdf_page": 7,
+      "printed_page": "not detected; PDF p. 7",
+      "summary": "88.6 56.0 75.2 95.6 72.4"
+    },
+    {
+      "section": "192",
+      "heading": "PDF p. 7: 4.3.1. Overall Ablation (97fb228a74f28f08:p7:192:b17e6197527d)",
+      "pdf_page": 7,
+      "printed_page": "not detected; PDF p. 7",
+      "summary": "✓ 88.9 55.8 78.4 97.2 76.9"
+    },
+    {
+      "section": "193",
+      "heading": "PDF p. 7: 4.3.1. Overall Ablation (97fb228a74f28f08:p7:193:f4b400180a0f)",
+      "pdf_page": 7,
+      "printed_page": "not detected; PDF p. 7",
+      "summary": "✓ 89.3 61.0 79.9 96.5 75.8"
+    },
+    {
+      "section": "194",
+      "heading": "PDF p. 7: 4.3.1. Overall Ablation (97fb228a74f28f08:p7:194:f5cfb6118940)",
+      "pdf_page": 7,
+      "printed_page": "not detected; PDF p. 7",
+      "summary": "✓ ✓ 89.8 61.8 80.1 97.0 78.3"
+    },
+    {
+      "section": "195",
+      "heading": "PDF p. 7: 4.3.1. Overall Ablation (97fb228a74f28f08:p7:195:581397cc1c7f)",
+      "pdf_page": 7,
+      "printed_page": "not detected; PDF p. 7",
+      "summary": "✓ ✓ 92.1 69.1 79.8 96.6 76.2"
+    },
+    {
+      "section": "196",
+      "heading": "PDF p. 7: 4.3.1. Overall Ablation (97fb228a74f28f08:p7:196:9f0b54be3177)",
+      "pdf_page": 7,
+      "printed_page": "not detected; PDF p. 7",
+      "summary": "✓ ✓ ✓ 92.4 70.6 80.7 97.6 79.2"
+    },
+    {
+      "section": "197",
+      "heading": "PDF p. 7: 4.3.1. Overall Ablation (97fb228a74f28f08:p7:197:d9523a61c72c)",
+      "pdf_page": 7,
+      "printed_page": "not detected; PDF p. 7",
+      "summary": "pared to baseline performance, the integration of CA im- proves overall performance, which arises from the reliable normal reference evidence injected under CNS guidance. The coupled IA further increases the detection precision es- pecially for arbitrary view settings. This profits from the se- lective preservation of query-specific normal content, where Fig. 4 provides a more intuitive demonstration of this CNS- guided retention. Moreover, the final-stage DSAS also con- tributes a lot for the performance improvement. As visually illustrated in Fig. 5, the overlap between output normal and anomaly pixel-score distributions can be inhibited by the extra source of direct references. The best results across all metrics validate the complementary roles of these designed components in CNS-Adapter."
+    },
+    {
+      "section": "198",
+      "heading": "PDF p. 8: 4.3.1. Overall Ablation (97fb228a74f28f08:p8:198:2004819597ae)",
+      "pdf_page": 8,
+      "printed_page": "not detected; PDF p. 8",
+      "summary": "Table 5.Different association intervention resultson MAD sim"
+    },
+    {
+      "section": "199",
+      "heading": "PDF p. 8: 4.3.1. Overall Ablation (97fb228a74f28f08:p8:199:7a867f6c779d)",
+      "pdf_page": 8,
+      "printed_page": "not detected; PDF p. 8",
+      "summary": "(10%, FLUX.2-klein) and Real-IAD (1-shot, MambaAD). Association MADsim Real-IAD Pixel Image Object Pixel Image"
+    },
+    {
+      "section": "200",
+      "heading": "PDF p. 8: 4.3.1. Overall Ablation (97fb228a74f28f08:p8:200:93a3262e7cfd)",
+      "pdf_page": 8,
+      "printed_page": "not detected; PDF p. 8",
+      "summary": "Uniform 88.8 58.2 78.0 97.3 77.2"
+    },
+    {
+      "section": "201",
+      "heading": "PDF p. 8: 4.3.1. Overall Ablation (97fb228a74f28f08:p8:201:a24282d7ac70)",
+      "pdf_page": 8,
+      "printed_page": "not detected; PDF p. 8",
+      "summary": "Shuffled 88.3 58.0 67.9 94.6 65.1"
+    },
+    {
+      "section": "202",
+      "heading": "PDF p. 8: 4.3.1. Overall Ablation (97fb228a74f28f08:p8:202:9a56a012f48e)",
+      "pdf_page": 8,
+      "printed_page": "not detected; PDF p. 8",
+      "summary": "Original 92.4 70.6 80.7 97.6 79.2"
+    },
+    {
+      "section": "203",
+      "heading": "PDF p. 8: 4.3.2. Analysis of Cross-View Normal Support (97fb228a74f28f08:p8:203:92097e3b81f7)",
+      "pdf_page": 8,
+      "printed_page": "not detected; PDF p. 8",
+      "summary": "4.3.2. Analysis of Cross-View Normal Support We conduct a series of experiments for a deeper analysis of the proposed CNS, which consists of cross-view correspon- dences, supported normal content and their reliability. Visualization of the CNS.Fig. 6 visualizes CNS within the coupled anchors. Despite changes in orientation and position, the correspondence anchor effectively associates the annotated query regions with corresponding reference content. These associations support our CA design, where mutual-consistency filtering and reliability-weighted atten- tion retrieve compatible normal evidence across views. The CNS further guides identity anchor to assign higher sup- port to intact query regions and lower support near anoma- lies. This pattern supports our query-reference agreement to distinguish normal details from potential anomaly content within the query. Together, these observations demonstrate how CNS couples reference retrieval with selective query preservation to guide normal reconstruction. Correspondence and Matching Reliability.As shown"
+    },
+    {
+      "section": "204",
+      "heading": "PDF p. 8: 4.3.2. Analysis of Cross-View Normal Support (97fb228a74f28f08:p8:204:885c195f48df)",
+      "pdf_page": 8,
+      "printed_page": "not detected; PDF p. 8",
+      "summary": "in Table 5, we adjust the CA mechanisms to intervene the"
+    },
+    {
+      "section": "205",
+      "heading": "PDF p. 8: 4.3.2. Analysis of Cross-View Normal Support (97fb228a74f28f08:p8:205:81163ea5c574)",
+      "pdf_page": 8,
+      "printed_page": "not detected; PDF p. 8",
+      "summary": "CNS associations. InUniformsetting, we assign equal"
+    },
+    {
+      "section": "206",
+      "heading": "PDF p. 8: 4.3.2. Analysis of Cross-View Normal Support (97fb228a74f28f08:p8:206:e25b926be52d)",
+      "pdf_page": 8,
+      "printed_page": "not detected; PDF p. 8",
+      "summary": "scores in Eq. 4 to the matched regions, while preserving"
+    },
+    {
+      "section": "207",
+      "heading": "PDF p. 8: 4.3.2. Analysis of Cross-View Normal Support (97fb228a74f28f08:p8:207:14ba40315027)",
+      "pdf_page": 8,
+      "printed_page": "not detected; PDF p. 8",
+      "summary": "their original values but disrupting the matched indices in Shuffledsetting. The degraded performance in both settings reveals that naive reference-based strategy like uniform ag- gregation or arbitrary injection can conversely weaken the normal guidance. These results highlight the importance of both adaptive weighting and accurate correspondences in our CNS rather than naive implementation. Influence of Reference Configurations.We also ex- tend to different reference view configurations for analy- sis, since references are the primary normal evidence source"
+    },
+    {
+      "section": "208",
+      "heading": "PDF p. 8: 4.3.2. Analysis of Cross-View Normal Support (97fb228a74f28f08:p8:208:fe6486a9b66a)",
+      "pdf_page": 8,
+      "printed_page": "not detected; PDF p. 8",
+      "summary": "within CNS. Figure 7 shows that larger viewpoint gaps af-"
+    },
+    {
+      "section": "209",
+      "heading": "PDF p. 8: 4.3.2. Analysis of Cross-View Normal Support (97fb228a74f28f08:p8:209:07bc8d2be576)",
+      "pdf_page": 8,
+      "printed_page": "not detected; PDF p. 8",
+      "summary": "fect detection performance by reducing valid associations between query and reference tokens. The coverage metric"
+    },
+    {
+      "section": "210",
+      "heading": "PDF p. 8: 4.3.2. Analysis of Cross-View Normal Support (97fb228a74f28f08:p8:210:dca0d0b4a34a)",
+      "pdf_page": 8,
+      "printed_page": "not detected; PDF p. 8",
+      "summary": "denotes the percentage of matched query tokens. Figure 8"
+    },
+    {
+      "section": "211",
+      "heading": "PDF p. 8: 4.3.2. Analysis of Cross-View Normal Support (97fb228a74f28f08:p8:211:3ff7292d8f45)",
+      "pdf_page": 8,
+      "printed_page": "not detected; PDF p. 8",
+      "summary": "shows that five references can already provide sufficient cross-view evidence, while additional views offer no con- sistent gain. Together, these experiments essentially reflect the influence of available normal evidence in CNS, while also demonstrating our adaptability to different configura- tions of reference counts and viewpoints. See more details in Supplementary Sec. D."
+    },
+    {
+      "section": "212",
+      "heading": "PDF p. 8: 4.3.2. Analysis of Cross-View Normal Support (97fb228a74f28f08:p8:212:2db607845816)",
+      "pdf_page": 8,
+      "printed_page": "not detected; PDF p. 8",
+      "summary": "Figure 4.Visualizations of the impact of identity anchors (IA)."
+    },
+    {
+      "section": "213",
+      "heading": "PDF p. 8: 4.3.2. Analysis of Cross-View Normal Support (97fb228a74f28f08:p8:213:dbb1d6393f48)",
+      "pdf_page": 8,
+      "printed_page": "not detected; PDF p. 8",
+      "summary": "(a) Input anomaly samples and ground truth. (b) Output map with- out IA. (c) Output map with IA."
+    },
+    {
+      "section": "214",
+      "heading": "PDF p. 8: 4.3.2. Analysis of Cross-View Normal Support (97fb228a74f28f08:p8:214:0d4bec4be3c8)",
+      "pdf_page": 8,
+      "printed_page": "not detected; PDF p. 8",
+      "summary": "0.0 0.2 0.4 0.6 0.8 1.0"
+    },
+    {
+      "section": "215",
+      "heading": "PDF p. 8: 4.3.2. Analysis of Cross-View Normal Support (97fb228a74f28f08:p8:215:bf2b1def4169)",
+      "pdf_page": 8,
+      "printed_page": "not detected; PDF p. 8",
+      "summary": "Anomaly Score (normalized) 0 2 4 6Density phone battery KDE of normal pixels w/o DSAS KDE of normal pixels w/ DSAS KDE of anomalous pixels w/o DSAS KDE of anomalous pixels w/ DSAS"
+    },
+    {
+      "section": "216",
+      "heading": "PDF p. 8: 4.3.2. Analysis of Cross-View Normal Support (97fb228a74f28f08:p8:216:0d4bec4be3c8)",
+      "pdf_page": 8,
+      "printed_page": "not detected; PDF p. 8",
+      "summary": "0.0 0.2 0.4 0.6 0.8 1.0"
+    },
+    {
+      "section": "217",
+      "heading": "PDF p. 8: 4.3.2. Analysis of Cross-View Normal Support (97fb228a74f28f08:p8:217:943b0d4672c5)",
+      "pdf_page": 8,
+      "printed_page": "not detected; PDF p. 8",
+      "summary": "Anomaly Score (normalized) 0 1 2 3 4 5 6Density usb"
+    },
+    {
+      "section": "218",
+      "heading": "PDF p. 8: 4.3.2. Analysis of Cross-View Normal Support (97fb228a74f28f08:p8:218:9ecaf86957f5)",
+      "pdf_page": 8,
+      "printed_page": "not detected; PDF p. 8",
+      "summary": "Figure 5.Visualizations of the impact of dual-source anomaly"
+    },
+    {
+      "section": "219",
+      "heading": "PDF p. 8: 4.3.2. Analysis of Cross-View Normal Support (97fb228a74f28f08:p8:219:50d8f2c7744b)",
+      "pdf_page": 8,
+      "printed_page": "not detected; PDF p. 8",
+      "summary": "scoring. We plot the Kernel Density Estimation (KDE) for the phone battery and usb categories in the Real-IAD dataset to esti- mate the probability density of the anomaly scores."
+    },
+    {
+      "section": "220",
+      "heading": "PDF p. 8: 4.3.2. Analysis of Cross-View Normal Support (97fb228a74f28f08:p8:220:5cf82a8fcbb0)",
+      "pdf_page": 8,
+      "printed_page": "not detected; PDF p. 8",
+      "summary": "Figure 6.Visualizations of CNS.Normal support indicates the"
+    },
+    {
+      "section": "221",
+      "heading": "PDF p. 8: 4.3.2. Analysis of Cross-View Normal Support (97fb228a74f28f08:p8:221:87a9fc46daee)",
+      "pdf_page": 8,
+      "printed_page": "not detected; PDF p. 8",
+      "summary": "query-specific evidence, while following columns represent refer- ence normal content matched with red box in the input."
+    },
+    {
+      "section": "222",
+      "heading": "PDF p. 8: 4.3.2. Analysis of Cross-View Normal Support (97fb228a74f28f08:p8:222:a8557517a722)",
+      "pdf_page": 8,
+      "printed_page": "not detected; PDF p. 8",
+      "summary": "0° 30° 60° 90° 120°"
+    },
+    {
+      "section": "223",
+      "heading": "PDF p. 8: 4.3.2. Analysis of Cross-View Normal Support (97fb228a74f28f08:p8:223:c954298fb248)",
+      "pdf_page": 8,
+      "printed_page": "not detected; PDF p. 8",
+      "summary": "Viewpoint gap view 75 80 85 90 95Detection metric (%) M2AD 0 15° 15 30° 30 60° 60 90° Viewpoint gap view 60 70 80 90 MAD 65 70 75 80 5 10 15 20 25 Coverage (%) O-AUROC I-AUROC I-AP P-AUROC AUPRO Coverage"
+    },
+    {
+      "section": "224",
+      "heading": "PDF p. 8: 4.3.2. Analysis of Cross-View Normal Support (97fb228a74f28f08:p8:224:c442c007c528)",
+      "pdf_page": 8,
+      "printed_page": "not detected; PDF p. 8",
+      "summary": "Figure 7.Performance under different viewpoint gapson"
+    },
+    {
+      "section": "225",
+      "heading": "PDF p. 8: 4.3.2. Analysis of Cross-View Normal Support (97fb228a74f28f08:p8:225:cea995fd992f)",
+      "pdf_page": 8,
+      "printed_page": "not detected; PDF p. 8",
+      "summary": "MAD sim (10%, FLUX.2-klein) and M2AD (1-shot, Dinomaly2). The coverage metric uses the right vertical axis."
+    },
+    {
+      "section": "226",
+      "heading": "PDF p. 8: 5. Conclusion (97fb228a74f28f08:p8:226:461bccc1b12b)",
+      "pdf_page": 8,
+      "printed_page": "not detected; PDF p. 8",
+      "summary": "5. Conclusion We presented CNS-Adapter, a plug-in method that fully explores the Cross-view Normal Support (CNS) for cross- view anomaly detection with limited training data. The inner CNS combines cross-view matched normal content with matching correspondence and their reliability, guid-"
+    },
+    {
+      "section": "227",
+      "heading": "PDF p. 9: 5. Conclusion (97fb228a74f28f08:p9:227:8fd7d9c56449)",
+      "pdf_page": 9,
+      "printed_page": "not detected; PDF p. 9",
+      "summary": "I-AUROC I-AP I-F1_max P-AUROC AUPROP-F1_max O-AUROC O-AP O-F1_max M2AD I-AUROC I-AP I-F1_max P-AUROC AUPRO P-F1_max MAD"
+    },
+    {
+      "section": "228",
+      "heading": "PDF p. 9: 5. Conclusion (97fb228a74f28f08:p9:228:1ab15c435b39)",
+      "pdf_page": 9,
+      "printed_page": "not detected; PDF p. 9",
+      "summary": "=3 =4 =5 =6 =7K K K K K"
+    },
+    {
+      "section": "229",
+      "heading": "PDF p. 9: 5. Conclusion (97fb228a74f28f08:p9:229:f9d5065ddbde)",
+      "pdf_page": 9,
+      "printed_page": "not detected; PDF p. 9",
+      "summary": "Figure 8.Effect of reference countKon MAD sim (10%,"
+    },
+    {
+      "section": "230",
+      "heading": "PDF p. 9: 5. Conclusion (97fb228a74f28f08:p9:230:878c4d096b54)",
+      "pdf_page": 9,
+      "printed_page": "not detected; PDF p. 9",
+      "summary": "FLUX.2-klein) and M2AD (1-shot, Dinomaly2). ing the backbone throughout the entire reconstruction pro- cess. Coupled correspondence and identity anchors are designed to progressively integrate mid-stage normal evi- dence, while a dual-source scoring head extends CNS to the final anomaly assessment. Experiments on multiple bench- marks and backbones demonstrate the effectiveness and versatility of CNS-Adapter in both multi-view and pose- agnostic AD tasks. These results support CNS as a gen- eral solution for cross-view normality modeling with lim- ited data under different inspection settings. LLM Usage Statement ChatGPT and Claude were used to assist us with manuscript polishing, data and visualization preparation. The authors verified all citations, technical descriptions, analysis, exper- iment data, figures and take full responsibility for the pa- per."
+    }
+  ]
+}

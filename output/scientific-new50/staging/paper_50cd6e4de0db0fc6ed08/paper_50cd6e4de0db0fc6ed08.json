@@ -1,0 +1,876 @@
+{
+  "scope": "general",
+  "manufacturer": "Not applicable: scientific research, not manufacturer documentation",
+  "publisher": "Not established",
+  "source_host": "doi.org (resolver; original download host not established)",
+  "document_number": "sha256:a8e84df2f04fbaddda3199474369daae7da360aa3f3a268a718b29d136e2eb45",
+  "revision": "Not stated: source identified by DOI or SHA-256",
+  "url": "https://manualmechanic.invalid/local-source/a8e84df2f04fbaddda3199474369daae7da360aa3f3a268a718b29d136e2eb45",
+  "source_sha256": "a8e84df2f04fbaddda3199474369daae7da360aa3f3a268a718b29d136e2eb45",
+  "rights_status": "local_research_unverified",
+  "applicability": [],
+  "locations": {
+    "1 PDF p. 1: Abstract (a8e84df2f04fbadd:p1:1:2191a9229bba)": {
+      "section": "1",
+      "pdf_page": 1,
+      "printed_page": "not detected; PDF p. 1"
+    },
+    "2 PDF p. 1: Abstract (a8e84df2f04fbadd:p1:2:3a4e4373093b)": {
+      "section": "2",
+      "pdf_page": 1,
+      "printed_page": "not detected; PDF p. 1"
+    },
+    "3 PDF p. 1: Abstract (a8e84df2f04fbadd:p1:3:ba0828c555f8)": {
+      "section": "3",
+      "pdf_page": 1,
+      "printed_page": "not detected; PDF p. 1"
+    },
+    "4 PDF p. 2: Abstract (a8e84df2f04fbadd:p2:4:edc5c2ad4d18)": {
+      "section": "4",
+      "pdf_page": 2,
+      "printed_page": "not detected; PDF p. 2"
+    },
+    "5 PDF p. 2: Abstract (a8e84df2f04fbadd:p2:5:eac668fb095f)": {
+      "section": "5",
+      "pdf_page": 2,
+      "printed_page": "not detected; PDF p. 2"
+    },
+    "6 PDF p. 2: Abstract (a8e84df2f04fbadd:p2:6:20634cc069f5)": {
+      "section": "6",
+      "pdf_page": 2,
+      "printed_page": "not detected; PDF p. 2"
+    },
+    "7 PDF p. 2: Abstract (a8e84df2f04fbadd:p2:7:2b0a7f0c3d4a)": {
+      "section": "7",
+      "pdf_page": 2,
+      "printed_page": "not detected; PDF p. 2"
+    },
+    "8 PDF p. 2: Abstract (a8e84df2f04fbadd:p2:8:db4accf98517)": {
+      "section": "8",
+      "pdf_page": 2,
+      "printed_page": "not detected; PDF p. 2"
+    },
+    "9 PDF p. 2: Abstract (a8e84df2f04fbadd:p2:9:66e4f3e15aa0)": {
+      "section": "9",
+      "pdf_page": 2,
+      "printed_page": "not detected; PDF p. 2"
+    },
+    "10 PDF p. 2: Abstract (a8e84df2f04fbadd:p2:10:ad0d80f034bf)": {
+      "section": "10",
+      "pdf_page": 2,
+      "printed_page": "not detected; PDF p. 2"
+    },
+    "11 PDF p. 3: Abstract (a8e84df2f04fbadd:p3:11:981e45f01169)": {
+      "section": "11",
+      "pdf_page": 3,
+      "printed_page": "not detected; PDF p. 3"
+    },
+    "12 PDF p. 3: Abstract (a8e84df2f04fbadd:p3:12:e4e0a2f5796e)": {
+      "section": "12",
+      "pdf_page": 3,
+      "printed_page": "not detected; PDF p. 3"
+    },
+    "13 PDF p. 3: Abstract (a8e84df2f04fbadd:p3:13:23de13782a69)": {
+      "section": "13",
+      "pdf_page": 3,
+      "printed_page": "not detected; PDF p. 3"
+    },
+    "14 PDF p. 3: 3.1 Private branches and shared context (a8e84df2f04fbadd:p3:14:2672621d0ef5)": {
+      "section": "14",
+      "pdf_page": 3,
+      "printed_page": "not detected; PDF p. 3"
+    },
+    "15 PDF p. 3: 3.1 Private branches and shared context (a8e84df2f04fbadd:p3:15:4b46c06f3773)": {
+      "section": "15",
+      "pdf_page": 3,
+      "printed_page": "not detected; PDF p. 3"
+    },
+    "16 PDF p. 4: 1. Adaptive Planner (a8e84df2f04fbadd:p4:16:15613757793d)": {
+      "section": "16",
+      "pdf_page": 4,
+      "printed_page": "not detected; PDF p. 4"
+    },
+    "17 PDF p. 4: 2. Branch A (a8e84df2f04fbadd:p4:17:6c2459c98446)": {
+      "section": "17",
+      "pdf_page": 4,
+      "printed_page": "not detected; PDF p. 4"
+    },
+    "18 PDF p. 4: 3. GateAgent (a8e84df2f04fbadd:p4:18:04825ae1cd09)": {
+      "section": "18",
+      "pdf_page": 4,
+      "printed_page": "not detected; PDF p. 4"
+    },
+    "19 PDF p. 4: 2. Branch B (a8e84df2f04fbadd:p4:19:0ab894ac5997)": {
+      "section": "19",
+      "pdf_page": 4,
+      "printed_page": "not detected; PDF p. 4"
+    },
+    "20 PDF p. 4: 5. Completion check (a8e84df2f04fbadd:p4:20:b82d9c43326d)": {
+      "section": "20",
+      "pdf_page": 4,
+      "printed_page": "not detected; PDF p. 4"
+    },
+    "21 PDF p. 4: 5. Completion check (a8e84df2f04fbadd:p4:21:5de8cff28a66)": {
+      "section": "21",
+      "pdf_page": 4,
+      "printed_page": "not detected; PDF p. 4"
+    },
+    "22 PDF p. 4: 5. Completion check (a8e84df2f04fbadd:p4:22:3312b22b5077)": {
+      "section": "22",
+      "pdf_page": 4,
+      "printed_page": "not detected; PDF p. 4"
+    },
+    "23 PDF p. 4: 3.2 Record lifecycle and applicability (a8e84df2f04fbadd:p4:23:c0f00d89a95d)": {
+      "section": "23",
+      "pdf_page": 4,
+      "printed_page": "not detected; PDF p. 4"
+    },
+    "24 PDF p. 5: 3.2 Record lifecycle and applicability (a8e84df2f04fbadd:p5:24:5dad299d01c9)": {
+      "section": "24",
+      "pdf_page": 5,
+      "printed_page": "not detected; PDF p. 5"
+    },
+    "25 PDF p. 5: 3.3 Recipient-specific delivery (a8e84df2f04fbadd:p5:25:5ce7108c7635)": {
+      "section": "25",
+      "pdf_page": 5,
+      "printed_page": "not detected; PDF p. 5"
+    },
+    "26 PDF p. 5: 3.3 Recipient-specific delivery (a8e84df2f04fbadd:p5:26:02f9168831a4)": {
+      "section": "26",
+      "pdf_page": 5,
+      "printed_page": "not detected; PDF p. 5"
+    },
+    "27 PDF p. 5: 3.3 Recipient-specific delivery (a8e84df2f04fbadd:p5:27:a78429c56536)": {
+      "section": "27",
+      "pdf_page": 5,
+      "printed_page": "not detected; PDF p. 5"
+    },
+    "28 PDF p. 5: 3.3 Recipient-specific delivery (a8e84df2f04fbadd:p5:28:aa058a39e5b1)": {
+      "section": "28",
+      "pdf_page": 5,
+      "printed_page": "not detected; PDF p. 5"
+    },
+    "29 PDF p. 5: 3.3 Recipient-specific delivery (a8e84df2f04fbadd:p5:29:09f781bac633)": {
+      "section": "29",
+      "pdf_page": 5,
+      "printed_page": "not detected; PDF p. 5"
+    },
+    "30 PDF p. 5: 3.4 Feedback-driven branch planning (a8e84df2f04fbadd:p5:30:5760b4d668ed)": {
+      "section": "30",
+      "pdf_page": 5,
+      "printed_page": "not detected; PDF p. 5"
+    },
+    "31 PDF p. 5: 3.4 Feedback-driven branch planning (a8e84df2f04fbadd:p5:31:fc01dc69eaa0)": {
+      "section": "31",
+      "pdf_page": 5,
+      "printed_page": "not detected; PDF p. 5"
+    },
+    "32 PDF p. 5: 3.4 Feedback-driven branch planning (a8e84df2f04fbadd:p5:32:03f095958da4)": {
+      "section": "32",
+      "pdf_page": 5,
+      "printed_page": "not detected; PDF p. 5"
+    },
+    "33 PDF p. 5: 3.4 Feedback-driven branch planning (a8e84df2f04fbadd:p5:33:ea2dac0b505f)": {
+      "section": "33",
+      "pdf_page": 5,
+      "printed_page": "not detected; PDF p. 5"
+    },
+    "34 PDF p. 5: 4.1 Evaluation settings (a8e84df2f04fbadd:p5:34:7fb5dbed640e)": {
+      "section": "34",
+      "pdf_page": 5,
+      "printed_page": "not detected; PDF p. 5"
+    },
+    "35 PDF p. 6: 4.1 Evaluation settings (a8e84df2f04fbadd:p6:35:4088c1ba2ac9)": {
+      "section": "35",
+      "pdf_page": 6,
+      "printed_page": "not detected; PDF p. 6"
+    },
+    "36 PDF p. 6: 4.1 Evaluation settings (a8e84df2f04fbadd:p6:36:750076d37105)": {
+      "section": "36",
+      "pdf_page": 6,
+      "printed_page": "not detected; PDF p. 6"
+    },
+    "37 PDF p. 6: 4.1 Evaluation settings (a8e84df2f04fbadd:p6:37:dedc0a621c69)": {
+      "section": "37",
+      "pdf_page": 6,
+      "printed_page": "not detected; PDF p. 6"
+    },
+    "38 PDF p. 6: 4.2 Main results (a8e84df2f04fbadd:p6:38:b8698b9fa86a)": {
+      "section": "38",
+      "pdf_page": 6,
+      "printed_page": "not detected; PDF p. 6"
+    },
+    "39 PDF p. 6: 4.2 Main results (a8e84df2f04fbadd:p6:39:ab84727a77f4)": {
+      "section": "39",
+      "pdf_page": 6,
+      "printed_page": "not detected; PDF p. 6"
+    },
+    "40 PDF p. 6: 4.2 Main results (a8e84df2f04fbadd:p6:40:f168267cddb1)": {
+      "section": "40",
+      "pdf_page": 6,
+      "printed_page": "not detected; PDF p. 6"
+    },
+    "41 PDF p. 6: 4.2 Main results (a8e84df2f04fbadd:p6:41:9bcdded4b01a)": {
+      "section": "41",
+      "pdf_page": 6,
+      "printed_page": "not detected; PDF p. 6"
+    },
+    "42 PDF p. 6: 4.2 Main results (a8e84df2f04fbadd:p6:42:83033e32458a)": {
+      "section": "42",
+      "pdf_page": 6,
+      "printed_page": "not detected; PDF p. 6"
+    },
+    "43 PDF p. 6: 4.2 Main results (a8e84df2f04fbadd:p6:43:8efd4aa5f78a)": {
+      "section": "43",
+      "pdf_page": 6,
+      "printed_page": "not detected; PDF p. 6"
+    },
+    "44 PDF p. 6: 4.2 Main results (a8e84df2f04fbadd:p6:44:341af35c63f7)": {
+      "section": "44",
+      "pdf_page": 6,
+      "printed_page": "not detected; PDF p. 6"
+    },
+    "45 PDF p. 6: 4.2 Main results (a8e84df2f04fbadd:p6:45:9ad8055078bf)": {
+      "section": "45",
+      "pdf_page": 6,
+      "printed_page": "not detected; PDF p. 6"
+    },
+    "46 PDF p. 6: 4.2 Main results (a8e84df2f04fbadd:p6:46:5ea38955de6f)": {
+      "section": "46",
+      "pdf_page": 6,
+      "printed_page": "not detected; PDF p. 6"
+    },
+    "47 PDF p. 6: 4.2 Main results (a8e84df2f04fbadd:p6:47:17771475a596)": {
+      "section": "47",
+      "pdf_page": 6,
+      "printed_page": "not detected; PDF p. 6"
+    },
+    "48 PDF p. 6: 4.2 Main results (a8e84df2f04fbadd:p6:48:072ed72d2825)": {
+      "section": "48",
+      "pdf_page": 6,
+      "printed_page": "not detected; PDF p. 6"
+    },
+    "49 PDF p. 6: 4.2 Main results (a8e84df2f04fbadd:p6:49:bbf5cc45804a)": {
+      "section": "49",
+      "pdf_page": 6,
+      "printed_page": "not detected; PDF p. 6"
+    },
+    "50 PDF p. 6: 4.2 Main results (a8e84df2f04fbadd:p6:50:4cfe9f89b3f4)": {
+      "section": "50",
+      "pdf_page": 6,
+      "printed_page": "not detected; PDF p. 6"
+    },
+    "51 PDF p. 6: 4.2 Main results (a8e84df2f04fbadd:p6:51:9d4b86e26641)": {
+      "section": "51",
+      "pdf_page": 6,
+      "printed_page": "not detected; PDF p. 6"
+    },
+    "52 PDF p. 6: 4.2 Main results (a8e84df2f04fbadd:p6:52:5b18cf67aac1)": {
+      "section": "52",
+      "pdf_page": 6,
+      "printed_page": "not detected; PDF p. 6"
+    },
+    "53 PDF p. 6: 4.2 Main results (a8e84df2f04fbadd:p6:53:995018ac53be)": {
+      "section": "53",
+      "pdf_page": 6,
+      "printed_page": "not detected; PDF p. 6"
+    },
+    "54 PDF p. 6: 4.2 Main results (a8e84df2f04fbadd:p6:54:853bc24a827a)": {
+      "section": "54",
+      "pdf_page": 6,
+      "printed_page": "not detected; PDF p. 6"
+    },
+    "55 PDF p. 6: 4.2 Main results (a8e84df2f04fbadd:p6:55:68b0deb943ad)": {
+      "section": "55",
+      "pdf_page": 6,
+      "printed_page": "not detected; PDF p. 6"
+    },
+    "56 PDF p. 6: 4.2 Main results (a8e84df2f04fbadd:p6:56:7e5df16700bd)": {
+      "section": "56",
+      "pdf_page": 6,
+      "printed_page": "not detected; PDF p. 6"
+    },
+    "57 PDF p. 6: 4.2 Main results (a8e84df2f04fbadd:p6:57:f7ceed045377)": {
+      "section": "57",
+      "pdf_page": 6,
+      "printed_page": "not detected; PDF p. 6"
+    },
+    "58 PDF p. 6: 4.2 Main results (a8e84df2f04fbadd:p6:58:850f73b173d6)": {
+      "section": "58",
+      "pdf_page": 6,
+      "printed_page": "not detected; PDF p. 6"
+    },
+    "59 PDF p. 7: 4.2 Main results (a8e84df2f04fbadd:p7:59:829073232f3d)": {
+      "section": "59",
+      "pdf_page": 7,
+      "printed_page": "not detected; PDF p. 7"
+    },
+    "60 PDF p. 7: 4.2 Main results (a8e84df2f04fbadd:p7:60:c1a54f34f70d)": {
+      "section": "60",
+      "pdf_page": 7,
+      "printed_page": "not detected; PDF p. 7"
+    },
+    "61 PDF p. 7: 4.2 Main results (a8e84df2f04fbadd:p7:61:343b8e2bf3b4)": {
+      "section": "61",
+      "pdf_page": 7,
+      "printed_page": "not detected; PDF p. 7"
+    },
+    "62 PDF p. 7: 4.2 Main results (a8e84df2f04fbadd:p7:62:5146e41518e1)": {
+      "section": "62",
+      "pdf_page": 7,
+      "printed_page": "not detected; PDF p. 7"
+    },
+    "63 PDF p. 7: 4.2 Main results (a8e84df2f04fbadd:p7:63:cee9c9c1fd37)": {
+      "section": "63",
+      "pdf_page": 7,
+      "printed_page": "not detected; PDF p. 7"
+    },
+    "64 PDF p. 7: 5.1 Component ablation (a8e84df2f04fbadd:p7:64:56f38a3e84f0)": {
+      "section": "64",
+      "pdf_page": 7,
+      "printed_page": "not detected; PDF p. 7"
+    },
+    "65 PDF p. 7: 5.1 Component ablation (a8e84df2f04fbadd:p7:65:c8644ac64d2f)": {
+      "section": "65",
+      "pdf_page": 7,
+      "printed_page": "not detected; PDF p. 7"
+    },
+    "66 PDF p. 7: 5.1 Component ablation (a8e84df2f04fbadd:p7:66:b74f619bd371)": {
+      "section": "66",
+      "pdf_page": 7,
+      "printed_page": "not detected; PDF p. 7"
+    },
+    "67 PDF p. 7: 5.1 Component ablation (a8e84df2f04fbadd:p7:67:8109832a2e95)": {
+      "section": "67",
+      "pdf_page": 7,
+      "printed_page": "not detected; PDF p. 7"
+    },
+    "68 PDF p. 7: 5.1 Component ablation (a8e84df2f04fbadd:p7:68:829875106759)": {
+      "section": "68",
+      "pdf_page": 7,
+      "printed_page": "not detected; PDF p. 7"
+    },
+    "69 PDF p. 7: 5.1 Component ablation (a8e84df2f04fbadd:p7:69:5228b0f78191)": {
+      "section": "69",
+      "pdf_page": 7,
+      "printed_page": "not detected; PDF p. 7"
+    },
+    "70 PDF p. 7: 5.1 Component ablation (a8e84df2f04fbadd:p7:70:10bdba713e7a)": {
+      "section": "70",
+      "pdf_page": 7,
+      "printed_page": "not detected; PDF p. 7"
+    },
+    "71 PDF p. 7: 5.1 Component ablation (a8e84df2f04fbadd:p7:71:946b15321ba6)": {
+      "section": "71",
+      "pdf_page": 7,
+      "printed_page": "not detected; PDF p. 7"
+    },
+    "72 PDF p. 8: 5.1 Component ablation (a8e84df2f04fbadd:p8:72:24b58547dc22)": {
+      "section": "72",
+      "pdf_page": 8,
+      "printed_page": "not detected; PDF p. 8"
+    },
+    "73 PDF p. 8: 5.1 Component ablation (a8e84df2f04fbadd:p8:73:bbe13b163a87)": {
+      "section": "73",
+      "pdf_page": 8,
+      "printed_page": "not detected; PDF p. 8"
+    },
+    "74 PDF p. 8: 5.2 Context management effectiveness (a8e84df2f04fbadd:p8:74:af05daa136c5)": {
+      "section": "74",
+      "pdf_page": 8,
+      "printed_page": "not detected; PDF p. 8"
+    },
+    "75 PDF p. 8: 5.2 Context management effectiveness (a8e84df2f04fbadd:p8:75:8bacd0cc9940)": {
+      "section": "75",
+      "pdf_page": 8,
+      "printed_page": "not detected; PDF p. 8"
+    },
+    "76 PDF p. 8: 5.2 Context management effectiveness (a8e84df2f04fbadd:p8:76:5441bf544434)": {
+      "section": "76",
+      "pdf_page": 8,
+      "printed_page": "not detected; PDF p. 8"
+    },
+    "77 PDF p. 8: 5.2 Context management effectiveness (a8e84df2f04fbadd:p8:77:81856ec3e00d)": {
+      "section": "77",
+      "pdf_page": 8,
+      "printed_page": "not detected; PDF p. 8"
+    },
+    "78 PDF p. 8: 5.2 Context management effectiveness (a8e84df2f04fbadd:p8:78:684a061fa3d0)": {
+      "section": "78",
+      "pdf_page": 8,
+      "printed_page": "not detected; PDF p. 8"
+    },
+    "79 PDF p. 8: 5.2 Context management effectiveness (a8e84df2f04fbadd:p8:79:d09d94face74)": {
+      "section": "79",
+      "pdf_page": 8,
+      "printed_page": "not detected; PDF p. 8"
+    },
+    "80 PDF p. 8: 5.2 Context management effectiveness (a8e84df2f04fbadd:p8:80:f9064311648a)": {
+      "section": "80",
+      "pdf_page": 8,
+      "printed_page": "not detected; PDF p. 8"
+    },
+    "81 PDF p. 8: 5.2 Context management effectiveness (a8e84df2f04fbadd:p8:81:575c2676a7bc)": {
+      "section": "81",
+      "pdf_page": 8,
+      "printed_page": "not detected; PDF p. 8"
+    },
+    "82 PDF p. 8: 5.2 Context management effectiveness (a8e84df2f04fbadd:p8:82:8e706e7043e0)": {
+      "section": "82",
+      "pdf_page": 8,
+      "printed_page": "not detected; PDF p. 8"
+    },
+    "83 PDF p. 8: 5.2 Context management effectiveness (a8e84df2f04fbadd:p8:83:d3aa616f9b2c)": {
+      "section": "83",
+      "pdf_page": 8,
+      "printed_page": "not detected; PDF p. 8"
+    },
+    "84 PDF p. 8: 5.2 Context management effectiveness (a8e84df2f04fbadd:p8:84:a879ede186d3)": {
+      "section": "84",
+      "pdf_page": 8,
+      "printed_page": "not detected; PDF p. 8"
+    },
+    "85 PDF p. 8: 5.2 Context management effectiveness (a8e84df2f04fbadd:p8:85:35a9116aa3cc)": {
+      "section": "85",
+      "pdf_page": 8,
+      "printed_page": "not detected; PDF p. 8"
+    },
+    "86 PDF p. 8: 5.2 Context management effectiveness (a8e84df2f04fbadd:p8:86:dadc8e2b80a1)": {
+      "section": "86",
+      "pdf_page": 8,
+      "printed_page": "not detected; PDF p. 8"
+    },
+    "87 PDF p. 8: 5.2 Context management effectiveness (a8e84df2f04fbadd:p8:87:6feee1db87ea)": {
+      "section": "87",
+      "pdf_page": 8,
+      "printed_page": "not detected; PDF p. 8"
+    },
+    "88 PDF p. 8: 5.2 Context management effectiveness (a8e84df2f04fbadd:p8:88:45bd319d46d8)": {
+      "section": "88",
+      "pdf_page": 8,
+      "printed_page": "not detected; PDF p. 8"
+    },
+    "89 PDF p. 8: 5.2 Context management effectiveness (a8e84df2f04fbadd:p8:89:358f735adc90)": {
+      "section": "89",
+      "pdf_page": 8,
+      "printed_page": "not detected; PDF p. 8"
+    },
+    "90 PDF p. 8: 5.2 Context management effectiveness (a8e84df2f04fbadd:p8:90:6b43a67c8575)": {
+      "section": "90",
+      "pdf_page": 8,
+      "printed_page": "not detected; PDF p. 8"
+    },
+    "91 PDF p. 8: 5.2 Context management effectiveness (a8e84df2f04fbadd:p8:91:d8f082297fea)": {
+      "section": "91",
+      "pdf_page": 8,
+      "printed_page": "not detected; PDF p. 8"
+    },
+    "92 PDF p. 8: 5.2 Context management effectiveness (a8e84df2f04fbadd:p8:92:baf2f35206f8)": {
+      "section": "92",
+      "pdf_page": 8,
+      "printed_page": "not detected; PDF p. 8"
+    },
+    "93 PDF p. 8: 5.2 Context management effectiveness (a8e84df2f04fbadd:p8:93:d6fe4e177486)": {
+      "section": "93",
+      "pdf_page": 8,
+      "printed_page": "not detected; PDF p. 8"
+    },
+    "94 PDF p. 8: 5.3 Branch scalability and role complementarity (a8e84df2f04fbadd:p8:94:da43e898f0a0)": {
+      "section": "94",
+      "pdf_page": 8,
+      "printed_page": "not detected; PDF p. 8"
+    },
+    "95 PDF p. 9: 5.3 Branch scalability and role complementarity (a8e84df2f04fbadd:p9:95:14445ca6439b)": {
+      "section": "95",
+      "pdf_page": 9,
+      "printed_page": "not detected; PDF p. 9"
+    },
+    "96 PDF p. 9: 5.3 Branch scalability and role complementarity (a8e84df2f04fbadd:p9:96:f1720e954321)": {
+      "section": "96",
+      "pdf_page": 9,
+      "printed_page": "not detected; PDF p. 9"
+    },
+    "97 PDF p. 9: 5.3 Branch scalability and role complementarity (a8e84df2f04fbadd:p9:97:3b601110439c)": {
+      "section": "97",
+      "pdf_page": 9,
+      "printed_page": "not detected; PDF p. 9"
+    },
+    "98 PDF p. 9: 5.3 Branch scalability and role complementarity (a8e84df2f04fbadd:p9:98:f935578b562d)": {
+      "section": "98",
+      "pdf_page": 9,
+      "printed_page": "not detected; PDF p. 9"
+    },
+    "99 PDF p. 9: 5.3 Branch scalability and role complementarity (a8e84df2f04fbadd:p9:99:3c3a4b24f79d)": {
+      "section": "99",
+      "pdf_page": 9,
+      "printed_page": "not detected; PDF p. 9"
+    },
+    "100 PDF p. 9: 5.3 Branch scalability and role complementarity (a8e84df2f04fbadd:p9:100:14445ca6439b)": {
+      "section": "100",
+      "pdf_page": 9,
+      "printed_page": "not detected; PDF p. 9"
+    },
+    "101 PDF p. 9: 5.3 Branch scalability and role complementarity (a8e84df2f04fbadd:p9:101:7853456103aa)": {
+      "section": "101",
+      "pdf_page": 9,
+      "printed_page": "not detected; PDF p. 9"
+    },
+    "102 PDF p. 9: 5.3 Branch scalability and role complementarity (a8e84df2f04fbadd:p9:102:cfc67e26f859)": {
+      "section": "102",
+      "pdf_page": 9,
+      "printed_page": "not detected; PDF p. 9"
+    },
+    "103 PDF p. 9: 5.3 Branch scalability and role complementarity (a8e84df2f04fbadd:p9:103:a147614a763d)": {
+      "section": "103",
+      "pdf_page": 9,
+      "printed_page": "not detected; PDF p. 9"
+    },
+    "104 PDF p. 9: 5.3 Branch scalability and role complementarity (a8e84df2f04fbadd:p9:104:c55db5d4c905)": {
+      "section": "104",
+      "pdf_page": 9,
+      "printed_page": "not detected; PDF p. 9"
+    },
+    "105 PDF p. 9: 5.3 Branch scalability and role complementarity (a8e84df2f04fbadd:p9:105:b6683e5a01ce)": {
+      "section": "105",
+      "pdf_page": 9,
+      "printed_page": "not detected; PDF p. 9"
+    },
+    "106 PDF p. 9: 5.3 Branch scalability and role complementarity (a8e84df2f04fbadd:p9:106:14445ca6439b)": {
+      "section": "106",
+      "pdf_page": 9,
+      "printed_page": "not detected; PDF p. 9"
+    },
+    "107 PDF p. 9: 5.3 Branch scalability and role complementarity (a8e84df2f04fbadd:p9:107:7853456103aa)": {
+      "section": "107",
+      "pdf_page": 9,
+      "printed_page": "not detected; PDF p. 9"
+    },
+    "108 PDF p. 9: 5.3 Branch scalability and role complementarity (a8e84df2f04fbadd:p9:108:b308eb5c7475)": {
+      "section": "108",
+      "pdf_page": 9,
+      "printed_page": "not detected; PDF p. 9"
+    },
+    "109 PDF p. 9: 5.3 Branch scalability and role complementarity (a8e84df2f04fbadd:p9:109:058ae5334438)": {
+      "section": "109",
+      "pdf_page": 9,
+      "printed_page": "not detected; PDF p. 9"
+    },
+    "110 PDF p. 9: 5.3 Branch scalability and role complementarity (a8e84df2f04fbadd:p9:110:fce1c2301222)": {
+      "section": "110",
+      "pdf_page": 9,
+      "printed_page": "not detected; PDF p. 9"
+    },
+    "111 PDF p. 9: 5.3 Branch scalability and role complementarity (a8e84df2f04fbadd:p9:111:4bf22cf03540)": {
+      "section": "111",
+      "pdf_page": 9,
+      "printed_page": "not detected; PDF p. 9"
+    },
+    "112 PDF p. 9: 5.3 Branch scalability and role complementarity (a8e84df2f04fbadd:p9:112:14445ca6439b)": {
+      "section": "112",
+      "pdf_page": 9,
+      "printed_page": "not detected; PDF p. 9"
+    },
+    "113 PDF p. 9: 5.3 Branch scalability and role complementarity (a8e84df2f04fbadd:p9:113:f1720e954321)": {
+      "section": "113",
+      "pdf_page": 9,
+      "printed_page": "not detected; PDF p. 9"
+    },
+    "114 PDF p. 9: 5.3 Branch scalability and role complementarity (a8e84df2f04fbadd:p9:114:aa549becae1a)": {
+      "section": "114",
+      "pdf_page": 9,
+      "printed_page": "not detected; PDF p. 9"
+    },
+    "115 PDF p. 9: 5.3 Branch scalability and role complementarity (a8e84df2f04fbadd:p9:115:fe366564ed52)": {
+      "section": "115",
+      "pdf_page": 9,
+      "printed_page": "not detected; PDF p. 9"
+    },
+    "116 PDF p. 9: 5.3 Branch scalability and role complementarity (a8e84df2f04fbadd:p9:116:d743d96c080f)": {
+      "section": "116",
+      "pdf_page": 9,
+      "printed_page": "not detected; PDF p. 9"
+    },
+    "117 PDF p. 9: 5.3 Branch scalability and role complementarity (a8e84df2f04fbadd:p9:117:14445ca6439b)": {
+      "section": "117",
+      "pdf_page": 9,
+      "printed_page": "not detected; PDF p. 9"
+    },
+    "118 PDF p. 9: 5.3 Branch scalability and role complementarity (a8e84df2f04fbadd:p9:118:7853456103aa)": {
+      "section": "118",
+      "pdf_page": 9,
+      "printed_page": "not detected; PDF p. 9"
+    },
+    "119 PDF p. 9: 5.3 Branch scalability and role complementarity (a8e84df2f04fbadd:p9:119:86cea4aea099)": {
+      "section": "119",
+      "pdf_page": 9,
+      "printed_page": "not detected; PDF p. 9"
+    },
+    "120 PDF p. 9: 5.3 Branch scalability and role complementarity (a8e84df2f04fbadd:p9:120:02747653479b)": {
+      "section": "120",
+      "pdf_page": 9,
+      "printed_page": "not detected; PDF p. 9"
+    },
+    "121 PDF p. 9: 5.3 Branch scalability and role complementarity (a8e84df2f04fbadd:p9:121:ec9ee9c3d370)": {
+      "section": "121",
+      "pdf_page": 9,
+      "printed_page": "not detected; PDF p. 9"
+    },
+    "122 PDF p. 9: 5.3 Branch scalability and role complementarity (a8e84df2f04fbadd:p9:122:18708eeb9e24)": {
+      "section": "122",
+      "pdf_page": 9,
+      "printed_page": "not detected; PDF p. 9"
+    },
+    "123 PDF p. 9: 5.3 Branch scalability and role complementarity (a8e84df2f04fbadd:p9:123:14445ca6439b)": {
+      "section": "123",
+      "pdf_page": 9,
+      "printed_page": "not detected; PDF p. 9"
+    },
+    "124 PDF p. 9: 5.3 Branch scalability and role complementarity (a8e84df2f04fbadd:p9:124:7853456103aa)": {
+      "section": "124",
+      "pdf_page": 9,
+      "printed_page": "not detected; PDF p. 9"
+    },
+    "125 PDF p. 9: 5.3 Branch scalability and role complementarity (a8e84df2f04fbadd:p9:125:6c6aa09806cd)": {
+      "section": "125",
+      "pdf_page": 9,
+      "printed_page": "not detected; PDF p. 9"
+    },
+    "126 PDF p. 9: 5.3 Branch scalability and role complementarity (a8e84df2f04fbadd:p9:126:39bd3d8320ef)": {
+      "section": "126",
+      "pdf_page": 9,
+      "printed_page": "not detected; PDF p. 9"
+    },
+    "127 PDF p. 9: 5.3 Branch scalability and role complementarity (a8e84df2f04fbadd:p9:127:a93e128eab98)": {
+      "section": "127",
+      "pdf_page": 9,
+      "printed_page": "not detected; PDF p. 9"
+    },
+    "128 PDF p. 9: 5.3 Branch scalability and role complementarity (a8e84df2f04fbadd:p9:128:68e499831dc5)": {
+      "section": "128",
+      "pdf_page": 9,
+      "printed_page": "not detected; PDF p. 9"
+    },
+    "129 PDF p. 9: 5.3 Branch scalability and role complementarity (a8e84df2f04fbadd:p9:129:e403ee2506f2)": {
+      "section": "129",
+      "pdf_page": 9,
+      "printed_page": "not detected; PDF p. 9"
+    },
+    "130 PDF p. 9: 5.3 Branch scalability and role complementarity (a8e84df2f04fbadd:p9:130:621e2c7fcd2c)": {
+      "section": "130",
+      "pdf_page": 9,
+      "printed_page": "not detected; PDF p. 9"
+    },
+    "131 PDF p. 9: 5.3 Branch scalability and role complementarity (a8e84df2f04fbadd:p9:131:bd86e84a138a)": {
+      "section": "131",
+      "pdf_page": 9,
+      "printed_page": "not detected; PDF p. 9"
+    },
+    "132 PDF p. 9: 5.3 Branch scalability and role complementarity (a8e84df2f04fbadd:p9:132:271ef26615ba)": {
+      "section": "132",
+      "pdf_page": 9,
+      "printed_page": "not detected; PDF p. 9"
+    },
+    "133 PDF p. 9: 5.3 Branch scalability and role complementarity (a8e84df2f04fbadd:p9:133:9c68572e87e2)": {
+      "section": "133",
+      "pdf_page": 9,
+      "printed_page": "not detected; PDF p. 9"
+    },
+    "134 PDF p. 9: 5.3 Branch scalability and role complementarity (a8e84df2f04fbadd:p9:134:b6e92ffed3b4)": {
+      "section": "134",
+      "pdf_page": 9,
+      "printed_page": "not detected; PDF p. 9"
+    },
+    "135 PDF p. 9: 5.3 Branch scalability and role complementarity (a8e84df2f04fbadd:p9:135:9a2afe96fa3c)": {
+      "section": "135",
+      "pdf_page": 9,
+      "printed_page": "not detected; PDF p. 9"
+    },
+    "136 PDF p. 9: 5.3 Branch scalability and role complementarity (a8e84df2f04fbadd:p9:136:4c14783899bb)": {
+      "section": "136",
+      "pdf_page": 9,
+      "printed_page": "not detected; PDF p. 9"
+    },
+    "137 PDF p. 9: 5.3 Branch scalability and role complementarity (a8e84df2f04fbadd:p9:137:981a271d8060)": {
+      "section": "137",
+      "pdf_page": 9,
+      "printed_page": "not detected; PDF p. 9"
+    },
+    "138 PDF p. 9: 5.3 Branch scalability and role complementarity (a8e84df2f04fbadd:p9:138:63d9219a6006)": {
+      "section": "138",
+      "pdf_page": 9,
+      "printed_page": "not detected; PDF p. 9"
+    },
+    "139 PDF p. 9: 5.3 Branch scalability and role complementarity (a8e84df2f04fbadd:p9:139:68843b874eaa)": {
+      "section": "139",
+      "pdf_page": 9,
+      "printed_page": "not detected; PDF p. 9"
+    },
+    "140 PDF p. 9: 5.3 Branch scalability and role complementarity (a8e84df2f04fbadd:p9:140:e1c6f278f4f3)": {
+      "section": "140",
+      "pdf_page": 9,
+      "printed_page": "not detected; PDF p. 9"
+    },
+    "141 PDF p. 9: 5.3 Branch scalability and role complementarity (a8e84df2f04fbadd:p9:141:ce66150d770a)": {
+      "section": "141",
+      "pdf_page": 9,
+      "printed_page": "not detected; PDF p. 9"
+    },
+    "142 PDF p. 9: 5.3 Branch scalability and role complementarity (a8e84df2f04fbadd:p9:142:53432140975c)": {
+      "section": "142",
+      "pdf_page": 9,
+      "printed_page": "not detected; PDF p. 9"
+    },
+    "143 PDF p. 9: 5.3 Branch scalability and role complementarity (a8e84df2f04fbadd:p9:143:30b42daacadc)": {
+      "section": "143",
+      "pdf_page": 9,
+      "printed_page": "not detected; PDF p. 9"
+    },
+    "144 PDF p. 9: 5.3 Branch scalability and role complementarity (a8e84df2f04fbadd:p9:144:020c760449b3)": {
+      "section": "144",
+      "pdf_page": 9,
+      "printed_page": "not detected; PDF p. 9"
+    },
+    "145 PDF p. 9: 5.3 Branch scalability and role complementarity (a8e84df2f04fbadd:p9:145:bf6c562596cd)": {
+      "section": "145",
+      "pdf_page": 9,
+      "printed_page": "not detected; PDF p. 9"
+    },
+    "146 PDF p. 9: 5.3 Branch scalability and role complementarity (a8e84df2f04fbadd:p9:146:63d9219a6006)": {
+      "section": "146",
+      "pdf_page": 9,
+      "printed_page": "not detected; PDF p. 9"
+    },
+    "147 PDF p. 9: 5.3 Branch scalability and role complementarity (a8e84df2f04fbadd:p9:147:ad25dc8efa1f)": {
+      "section": "147",
+      "pdf_page": 9,
+      "printed_page": "not detected; PDF p. 9"
+    },
+    "148 PDF p. 9: 5.3 Branch scalability and role complementarity (a8e84df2f04fbadd:p9:148:9e625ce8705f)": {
+      "section": "148",
+      "pdf_page": 9,
+      "printed_page": "not detected; PDF p. 9"
+    },
+    "149 PDF p. 9: 5.3 Branch scalability and role complementarity (a8e84df2f04fbadd:p9:149:57090ff145f7)": {
+      "section": "149",
+      "pdf_page": 9,
+      "printed_page": "not detected; PDF p. 9"
+    },
+    "150 PDF p. 10: 5.3 Branch scalability and role complementarity (a8e84df2f04fbadd:p10:150:0fa817878710)": {
+      "section": "150",
+      "pdf_page": 10,
+      "printed_page": "not detected; PDF p. 10"
+    },
+    "151 PDF p. 10: 5.3 Branch scalability and role complementarity (a8e84df2f04fbadd:p10:151:5ec3f7315374)": {
+      "section": "151",
+      "pdf_page": 10,
+      "printed_page": "not detected; PDF p. 10"
+    },
+    "152 PDF p. 10: 5.3 Branch scalability and role complementarity (a8e84df2f04fbadd:p10:152:0fe40efd2ec1)": {
+      "section": "152",
+      "pdf_page": 10,
+      "printed_page": "not detected; PDF p. 10"
+    },
+    "153 PDF p. 10: 5.3 Branch scalability and role complementarity (a8e84df2f04fbadd:p10:153:dd37e7e9fc08)": {
+      "section": "153",
+      "pdf_page": 10,
+      "printed_page": "not detected; PDF p. 10"
+    },
+    "154 PDF p. 10: 5.3 Branch scalability and role complementarity (a8e84df2f04fbadd:p10:154:83e5c5046ea5)": {
+      "section": "154",
+      "pdf_page": 10,
+      "printed_page": "not detected; PDF p. 10"
+    },
+    "155 PDF p. 10: 5.3 Branch scalability and role complementarity (a8e84df2f04fbadd:p10:155:5676a5b48ce5)": {
+      "section": "155",
+      "pdf_page": 10,
+      "printed_page": "not detected; PDF p. 10"
+    },
+    "156 PDF p. 10: 5.3 Branch scalability and role complementarity (a8e84df2f04fbadd:p10:156:a3e3ba74ab3d)": {
+      "section": "156",
+      "pdf_page": 10,
+      "printed_page": "not detected; PDF p. 10"
+    },
+    "157 PDF p. 10: 5.3 Branch scalability and role complementarity (a8e84df2f04fbadd:p10:157:78ce1cd2e32b)": {
+      "section": "157",
+      "pdf_page": 10,
+      "printed_page": "not detected; PDF p. 10"
+    },
+    "158 PDF p. 10: 5.3 Branch scalability and role complementarity (a8e84df2f04fbadd:p10:158:5c0107d23f7d)": {
+      "section": "158",
+      "pdf_page": 10,
+      "printed_page": "not detected; PDF p. 10"
+    },
+    "159 PDF p. 10: 5.4 Failure modes and trajectory analysis (a8e84df2f04fbadd:p10:159:a745f5bf7fc4)": {
+      "section": "159",
+      "pdf_page": 10,
+      "printed_page": "not detected; PDF p. 10"
+    },
+    "160 PDF p. 10: 5.4 Failure modes and trajectory analysis (a8e84df2f04fbadd:p10:160:c772907733d8)": {
+      "section": "160",
+      "pdf_page": 10,
+      "printed_page": "not detected; PDF p. 10"
+    },
+    "161 PDF p. 10: 5.4 Failure modes and trajectory analysis (a8e84df2f04fbadd:p10:161:9b4c02584fe2)": {
+      "section": "161",
+      "pdf_page": 10,
+      "printed_page": "not detected; PDF p. 10"
+    },
+    "162 PDF p. 10: 5.4 Failure modes and trajectory analysis (a8e84df2f04fbadd:p10:162:4aa23d1c80af)": {
+      "section": "162",
+      "pdf_page": 10,
+      "printed_page": "not detected; PDF p. 10"
+    },
+    "163 PDF p. 10: 5.4 Failure modes and trajectory analysis (a8e84df2f04fbadd:p10:163:99b2423cc61c)": {
+      "section": "163",
+      "pdf_page": 10,
+      "printed_page": "not detected; PDF p. 10"
+    },
+    "164 PDF p. 10: 5.4 Failure modes and trajectory analysis (a8e84df2f04fbadd:p10:164:095f214cb2da)": {
+      "section": "164",
+      "pdf_page": 10,
+      "printed_page": "not detected; PDF p. 10"
+    },
+    "165 PDF p. 10: 5.4 Failure modes and trajectory analysis (a8e84df2f04fbadd:p10:165:8df10463094d)": {
+      "section": "165",
+      "pdf_page": 10,
+      "printed_page": "not detected; PDF p. 10"
+    },
+    "166 PDF p. 10: 5.4 Failure modes and trajectory analysis (a8e84df2f04fbadd:p10:166:306e9254fd56)": {
+      "section": "166",
+      "pdf_page": 10,
+      "printed_page": "not detected; PDF p. 10"
+    },
+    "167 PDF p. 10: 5.4 Failure modes and trajectory analysis (a8e84df2f04fbadd:p10:167:e6dcb9b15809)": {
+      "section": "167",
+      "pdf_page": 10,
+      "printed_page": "not detected; PDF p. 10"
+    },
+    "168 PDF p. 11: 5.4 Failure modes and trajectory analysis (a8e84df2f04fbadd:p11:168:961e1956b8bf)": {
+      "section": "168",
+      "pdf_page": 11,
+      "printed_page": "not detected; PDF p. 11"
+    }
+  },
+  "bibliography": {
+    "doi": "",
+    "source_id": "sha256:a8e84df2f04fbaddda3199474369daae7da360aa3f3a268a718b29d136e2eb45",
+    "title": "GateTree: Gated Context Sharing for Adaptive Multi-Agent Collaboration",
+    "authors": [
+      "Chen Han",
+      "Xijin Tang",
+      "Wenxiang Jiao",
+      "Yuan Lu",
+      "Guo Yi"
+    ],
+    "year": 2026,
+    "publisher": "Not established",
+    "venue": "arXiv",
+    "license": "Not evaluated: local research policy",
+    "registry_endpoint": "",
+    "verified_at": "2026-12-22T07:48:59.512903+00:00",
+    "acceptance_policy": "local_research",
+    "verification_scope": "Audit core metadata matched to local PDF; license and registry not evaluated"
+  },
+  "modification_notice": "Front matter, reference section and trailing matter, repeated margins and extraction noise removed; whitespace/Unicode normalized; page-bounded chunks. Not technical approval.",
+  "content_type": "local_research_source_text"
+}

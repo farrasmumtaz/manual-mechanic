@@ -1,0 +1,1905 @@
+{
+  "scope": "general",
+  "manufacturer": "Not applicable: scientific research, not manufacturer documentation",
+  "publisher": "Not established",
+  "source_host": "doi.org (resolver; original download host not established)",
+  "document_number": "sha256:a87d7a6cc496c35a2a93ff79653f705e7885df17e3748d818005ddc32fc0ac03",
+  "revision": "Not stated: source identified by DOI or SHA-256",
+  "url": "https://manualmechanic.invalid/local-source/a87d7a6cc496c35a2a93ff79653f705e7885df17e3748d818005ddc32fc0ac03",
+  "source_sha256": "a87d7a6cc496c35a2a93ff79653f705e7885df17e3748d818005ddc32fc0ac03",
+  "rights_status": "local_research_unverified",
+  "applicability": [],
+  "locations": {
+    "1 PDF p. 1: Abstract (a87d7a6cc496c35a:p1:1:6175c9dd0f3e)": {
+      "section": "1",
+      "pdf_page": 1,
+      "printed_page": "not detected; PDF p. 1"
+    },
+    "2 PDF p. 1: Abstract (a87d7a6cc496c35a:p1:2:19491436d7ed)": {
+      "section": "2",
+      "pdf_page": 1,
+      "printed_page": "not detected; PDF p. 1"
+    },
+    "3 PDF p. 1: 1. Introduction (a87d7a6cc496c35a:p1:3:70797d95ff01)": {
+      "section": "3",
+      "pdf_page": 1,
+      "printed_page": "not detected; PDF p. 1"
+    },
+    "4 PDF p. 2: 1. Introduction (a87d7a6cc496c35a:p2:4:61206e6a91c9)": {
+      "section": "4",
+      "pdf_page": 2,
+      "printed_page": "not detected; PDF p. 2"
+    },
+    "5 PDF p. 2: 1. Introduction (a87d7a6cc496c35a:p2:5:e733f5b2f011)": {
+      "section": "5",
+      "pdf_page": 2,
+      "printed_page": "not detected; PDF p. 2"
+    },
+    "6 PDF p. 2: 1. Introduction (a87d7a6cc496c35a:p2:6:158a074b510c)": {
+      "section": "6",
+      "pdf_page": 2,
+      "printed_page": "not detected; PDF p. 2"
+    },
+    "7 PDF p. 2: 1. Introduction (a87d7a6cc496c35a:p2:7:d431b28c42e6)": {
+      "section": "7",
+      "pdf_page": 2,
+      "printed_page": "not detected; PDF p. 2"
+    },
+    "8 PDF p. 3: 1. Introduction (a87d7a6cc496c35a:p3:8:fe2ac99fd151)": {
+      "section": "8",
+      "pdf_page": 3,
+      "printed_page": "not detected; PDF p. 3"
+    },
+    "9 PDF p. 3: 1. Introduction (a87d7a6cc496c35a:p3:9:697af06a816d)": {
+      "section": "9",
+      "pdf_page": 3,
+      "printed_page": "not detected; PDF p. 3"
+    },
+    "10 PDF p. 3: 1. Introduction (a87d7a6cc496c35a:p3:10:ff98c03f6648)": {
+      "section": "10",
+      "pdf_page": 3,
+      "printed_page": "not detected; PDF p. 3"
+    },
+    "11 PDF p. 4: 1. Introduction (a87d7a6cc496c35a:p4:11:ad0b1b6d4496)": {
+      "section": "11",
+      "pdf_page": 4,
+      "printed_page": "not detected; PDF p. 4"
+    },
+    "12 PDF p. 4: 1. Introduction (a87d7a6cc496c35a:p4:12:cff502ea5a3c)": {
+      "section": "12",
+      "pdf_page": 4,
+      "printed_page": "not detected; PDF p. 4"
+    },
+    "13 PDF p. 4: 1. Introduction (a87d7a6cc496c35a:p4:13:6e0548e34b3b)": {
+      "section": "13",
+      "pdf_page": 4,
+      "printed_page": "not detected; PDF p. 4"
+    },
+    "14 PDF p. 4: 1. A meta learning fault diagnosis model based on Cycle-GAN is proposed to address the issue of (a87d7a6cc496c35a:p4:14:23733ce6cc2b)": {
+      "section": "14",
+      "pdf_page": 4,
+      "printed_page": "not detected; PDF p. 4"
+    },
+    "15 PDF p. 4: 2. To generate fault samples that closely align with the specific target domain, an auxiliary classifier (a87d7a6cc496c35a:p4:15:101bef34d755)": {
+      "section": "15",
+      "pdf_page": 4,
+      "printed_page": "not detected; PDF p. 4"
+    },
+    "16 PDF p. 4: 3. To ensure the practical engineering significance of this paper, the proposed method is validated (a87d7a6cc496c35a:p4:16:88ce5507dfa3)": {
+      "section": "16",
+      "pdf_page": 4,
+      "printed_page": "not detected; PDF p. 4"
+    },
+    "17 PDF p. 4: 2. Related Theory (a87d7a6cc496c35a:p4:17:7d713005d632)": {
+      "section": "17",
+      "pdf_page": 4,
+      "printed_page": "not detected; PDF p. 4"
+    },
+    "18 PDF p. 4: 2.1. Model Agnostic Meta Learning (a87d7a6cc496c35a:p4:18:f3c27f7f9bf2)": {
+      "section": "18",
+      "pdf_page": 4,
+      "printed_page": "not detected; PDF p. 4"
+    },
+    "19 PDF p. 4: 2.1. Model Agnostic Meta Learning (a87d7a6cc496c35a:p4:19:b8d4c20499ea)": {
+      "section": "19",
+      "pdf_page": 4,
+      "printed_page": "not detected; PDF p. 4"
+    },
+    "20 PDF p. 4: 2.1. Model Agnostic Meta Learning (a87d7a6cc496c35a:p4:20:2aace5bdcc69)": {
+      "section": "20",
+      "pdf_page": 4,
+      "printed_page": "not detected; PDF p. 4"
+    },
+    "21 PDF p. 4: 2.1. Model Agnostic Meta Learning (a87d7a6cc496c35a:p4:21:d85741c4238a)": {
+      "section": "21",
+      "pdf_page": 4,
+      "printed_page": "not detected; PDF p. 4"
+    },
+    "22 PDF p. 4: 2.1. Model Agnostic Meta Learning (a87d7a6cc496c35a:p4:22:b7743f077026)": {
+      "section": "22",
+      "pdf_page": 4,
+      "printed_page": "not detected; PDF p. 4"
+    },
+    "23 PDF p. 4: 2.1. Model Agnostic Meta Learning (a87d7a6cc496c35a:p4:23:eb713445f267)": {
+      "section": "23",
+      "pdf_page": 4,
+      "printed_page": "not detected; PDF p. 4"
+    },
+    "24 PDF p. 4: 2.1. Model Agnostic Meta Learning (a87d7a6cc496c35a:p4:24:7690a34e8700)": {
+      "section": "24",
+      "pdf_page": 4,
+      "printed_page": "not detected; PDF p. 4"
+    },
+    "25 PDF p. 4: 2.1. Model Agnostic Meta Learning (a87d7a6cc496c35a:p4:25:deb1883ab71e)": {
+      "section": "25",
+      "pdf_page": 4,
+      "printed_page": "not detected; PDF p. 4"
+    },
+    "26 PDF p. 5: 2.1. Model Agnostic Meta Learning (a87d7a6cc496c35a:p5:26:dcb150dd71c8)": {
+      "section": "26",
+      "pdf_page": 5,
+      "printed_page": "not detected; PDF p. 5"
+    },
+    "27 PDF p. 5: 2.1. Model Agnostic Meta Learning (a87d7a6cc496c35a:p5:27:7d41ccd51a56)": {
+      "section": "27",
+      "pdf_page": 5,
+      "printed_page": "not detected; PDF p. 5"
+    },
+    "28 PDF p. 5: 2.1. Model Agnostic Meta Learning (a87d7a6cc496c35a:p5:28:1f069a260f10)": {
+      "section": "28",
+      "pdf_page": 5,
+      "printed_page": "not detected; PDF p. 5"
+    },
+    "29 PDF p. 5: 2.1. Model Agnostic Meta Learning (a87d7a6cc496c35a:p5:29:b147d859ac28)": {
+      "section": "29",
+      "pdf_page": 5,
+      "printed_page": "not detected; PDF p. 5"
+    },
+    "30 PDF p. 5: 2.1. Model Agnostic Meta Learning (a87d7a6cc496c35a:p5:30:dd47bd346758)": {
+      "section": "30",
+      "pdf_page": 5,
+      "printed_page": "not detected; PDF p. 5"
+    },
+    "31 PDF p. 5: 2.1. Model Agnostic Meta Learning (a87d7a6cc496c35a:p5:31:6e8457fddadb)": {
+      "section": "31",
+      "pdf_page": 5,
+      "printed_page": "not detected; PDF p. 5"
+    },
+    "32 PDF p. 5: 2.1. Model Agnostic Meta Learning (a87d7a6cc496c35a:p5:32:3eaa3247e98b)": {
+      "section": "32",
+      "pdf_page": 5,
+      "printed_page": "not detected; PDF p. 5"
+    },
+    "33 PDF p. 5: 2.1. Model Agnostic Meta Learning (a87d7a6cc496c35a:p5:33:f502dffe3716)": {
+      "section": "33",
+      "pdf_page": 5,
+      "printed_page": "not detected; PDF p. 5"
+    },
+    "34 PDF p. 5: 2.1. Model Agnostic Meta Learning (a87d7a6cc496c35a:p5:34:fab20e3faf8c)": {
+      "section": "34",
+      "pdf_page": 5,
+      "printed_page": "not detected; PDF p. 5"
+    },
+    "35 PDF p. 5: 2.1. Model Agnostic Meta Learning (a87d7a6cc496c35a:p5:35:9763d4d18f6c)": {
+      "section": "35",
+      "pdf_page": 5,
+      "printed_page": "not detected; PDF p. 5"
+    },
+    "36 PDF p. 5: 2.1. Model Agnostic Meta Learning (a87d7a6cc496c35a:p5:36:6eebfc3d2bf0)": {
+      "section": "36",
+      "pdf_page": 5,
+      "printed_page": "not detected; PDF p. 5"
+    },
+    "37 PDF p. 5: 2.1. Model Agnostic Meta Learning (a87d7a6cc496c35a:p5:37:8bda17d16f00)": {
+      "section": "37",
+      "pdf_page": 5,
+      "printed_page": "not detected; PDF p. 5"
+    },
+    "38 PDF p. 5: 2.1. Model Agnostic Meta Learning (a87d7a6cc496c35a:p5:38:ef7ffc76642c)": {
+      "section": "38",
+      "pdf_page": 5,
+      "printed_page": "not detected; PDF p. 5"
+    },
+    "39 PDF p. 5: 2.1. Model Agnostic Meta Learning (a87d7a6cc496c35a:p5:39:3d8152f881c8)": {
+      "section": "39",
+      "pdf_page": 5,
+      "printed_page": "not detected; PDF p. 5"
+    },
+    "40 PDF p. 5: 2.1. Model Agnostic Meta Learning (a87d7a6cc496c35a:p5:40:36998095d72a)": {
+      "section": "40",
+      "pdf_page": 5,
+      "printed_page": "not detected; PDF p. 5"
+    },
+    "41 PDF p. 5: 2.1. Model Agnostic Meta Learning (a87d7a6cc496c35a:p5:41:873650e73015)": {
+      "section": "41",
+      "pdf_page": 5,
+      "printed_page": "not detected; PDF p. 5"
+    },
+    "42 PDF p. 5: 2.1. Model Agnostic Meta Learning (a87d7a6cc496c35a:p5:42:38f0e286cef5)": {
+      "section": "42",
+      "pdf_page": 5,
+      "printed_page": "not detected; PDF p. 5"
+    },
+    "43 PDF p. 5: 2.2. Generative Adversarial Network (a87d7a6cc496c35a:p5:43:03501e7a6163)": {
+      "section": "43",
+      "pdf_page": 5,
+      "printed_page": "not detected; PDF p. 5"
+    },
+    "44 PDF p. 5: 2.2. Generative Adversarial Network (a87d7a6cc496c35a:p5:44:27102c05e32e)": {
+      "section": "44",
+      "pdf_page": 5,
+      "printed_page": "not detected; PDF p. 5"
+    },
+    "45 PDF p. 5: 2.2. Generative Adversarial Network (a87d7a6cc496c35a:p5:45:9f22eec61b1b)": {
+      "section": "45",
+      "pdf_page": 5,
+      "printed_page": "not detected; PDF p. 5"
+    },
+    "46 PDF p. 6: 2.2. Generative Adversarial Network (a87d7a6cc496c35a:p6:46:8a25e202683d)": {
+      "section": "46",
+      "pdf_page": 6,
+      "printed_page": "not detected; PDF p. 6"
+    },
+    "47 PDF p. 6: 2.2. Generative Adversarial Network (a87d7a6cc496c35a:p6:47:17f5778ecf88)": {
+      "section": "47",
+      "pdf_page": 6,
+      "printed_page": "not detected; PDF p. 6"
+    },
+    "48 PDF p. 6: 2.2. Generative Adversarial Network (a87d7a6cc496c35a:p6:48:feefdf84b78b)": {
+      "section": "48",
+      "pdf_page": 6,
+      "printed_page": "not detected; PDF p. 6"
+    },
+    "49 PDF p. 6: 2.2. Generative Adversarial Network (a87d7a6cc496c35a:p6:49:62209ef432a2)": {
+      "section": "49",
+      "pdf_page": 6,
+      "printed_page": "not detected; PDF p. 6"
+    },
+    "50 PDF p. 6: 3. Proposed Method (a87d7a6cc496c35a:p6:50:d4f29946ef40)": {
+      "section": "50",
+      "pdf_page": 6,
+      "printed_page": "not detected; PDF p. 6"
+    },
+    "51 PDF p. 6: 3. Proposed Method (a87d7a6cc496c35a:p6:51:5f084e2b8c17)": {
+      "section": "51",
+      "pdf_page": 6,
+      "printed_page": "not detected; PDF p. 6"
+    },
+    "52 PDF p. 6: 3.1. Problem Formulation (a87d7a6cc496c35a:p6:52:d8d8591d5804)": {
+      "section": "52",
+      "pdf_page": 6,
+      "printed_page": "not detected; PDF p. 6"
+    },
+    "53 PDF p. 6: 3.1. Problem Formulation (a87d7a6cc496c35a:p6:53:3612781abe87)": {
+      "section": "53",
+      "pdf_page": 6,
+      "printed_page": "not detected; PDF p. 6"
+    },
+    "54 PDF p. 6: 3.1. Problem Formulation (a87d7a6cc496c35a:p6:54:74114cb3c267)": {
+      "section": "54",
+      "pdf_page": 6,
+      "printed_page": "not detected; PDF p. 6"
+    },
+    "55 PDF p. 6: 3.1. Problem Formulation (a87d7a6cc496c35a:p6:55:121c14878ed4)": {
+      "section": "55",
+      "pdf_page": 6,
+      "printed_page": "not detected; PDF p. 6"
+    },
+    "56 PDF p. 6: 3.1. Problem Formulation (a87d7a6cc496c35a:p6:56:e9fc14a2bcbf)": {
+      "section": "56",
+      "pdf_page": 6,
+      "printed_page": "not detected; PDF p. 6"
+    },
+    "57 PDF p. 6: 3.1. Problem Formulation (a87d7a6cc496c35a:p6:57:e367febf0cfc)": {
+      "section": "57",
+      "pdf_page": 6,
+      "printed_page": "not detected; PDF p. 6"
+    },
+    "58 PDF p. 6: 3.1. Problem Formulation (a87d7a6cc496c35a:p6:58:bf64baeaa5bc)": {
+      "section": "58",
+      "pdf_page": 6,
+      "printed_page": "not detected; PDF p. 6"
+    },
+    "59 PDF p. 6: 3.1. Problem Formulation (a87d7a6cc496c35a:p6:59:1a41abc0bc0e)": {
+      "section": "59",
+      "pdf_page": 6,
+      "printed_page": "not detected; PDF p. 6"
+    },
+    "60 PDF p. 6: 3.1. Problem Formulation (a87d7a6cc496c35a:p6:60:c3f86bf9654c)": {
+      "section": "60",
+      "pdf_page": 6,
+      "printed_page": "not detected; PDF p. 6"
+    },
+    "61 PDF p. 6: 3.1. Problem Formulation (a87d7a6cc496c35a:p6:61:b962a6ce4c0f)": {
+      "section": "61",
+      "pdf_page": 6,
+      "printed_page": "not detected; PDF p. 6"
+    },
+    "62 PDF p. 7: 3.1. Problem Formulation (a87d7a6cc496c35a:p7:62:cdaed4bbb141)": {
+      "section": "62",
+      "pdf_page": 7,
+      "printed_page": "not detected; PDF p. 7"
+    },
+    "63 PDF p. 7: 3.1. Problem Formulation (a87d7a6cc496c35a:p7:63:136569408752)": {
+      "section": "63",
+      "pdf_page": 7,
+      "printed_page": "not detected; PDF p. 7"
+    },
+    "64 PDF p. 7: 3.1. Problem Formulation (a87d7a6cc496c35a:p7:64:6b429a40a544)": {
+      "section": "64",
+      "pdf_page": 7,
+      "printed_page": "not detected; PDF p. 7"
+    },
+    "65 PDF p. 7: 3.1. Problem Formulation (a87d7a6cc496c35a:p7:65:615ccf5980b5)": {
+      "section": "65",
+      "pdf_page": 7,
+      "printed_page": "not detected; PDF p. 7"
+    },
+    "66 PDF p. 7: 3.1. Problem Formulation (a87d7a6cc496c35a:p7:66:5ce24a96ba02)": {
+      "section": "66",
+      "pdf_page": 7,
+      "printed_page": "not detected; PDF p. 7"
+    },
+    "67 PDF p. 7: 3.2. Data Preprocessing (a87d7a6cc496c35a:p7:67:35eb0dc1300a)": {
+      "section": "67",
+      "pdf_page": 7,
+      "printed_page": "not detected; PDF p. 7"
+    },
+    "68 PDF p. 7: 3.3. Model Training (a87d7a6cc496c35a:p7:68:f743b2099b03)": {
+      "section": "68",
+      "pdf_page": 7,
+      "printed_page": "not detected; PDF p. 7"
+    },
+    "69 PDF p. 8: 3.3. Model Training (a87d7a6cc496c35a:p8:69:a290c1c08821)": {
+      "section": "69",
+      "pdf_page": 8,
+      "printed_page": "not detected; PDF p. 8"
+    },
+    "70 PDF p. 8: 3.3. Model Training (a87d7a6cc496c35a:p8:70:f0e5175df16c)": {
+      "section": "70",
+      "pdf_page": 8,
+      "printed_page": "not detected; PDF p. 8"
+    },
+    "71 PDF p. 8: 3.3. Model Training (a87d7a6cc496c35a:p8:71:92c90b308cfc)": {
+      "section": "71",
+      "pdf_page": 8,
+      "printed_page": "not detected; PDF p. 8"
+    },
+    "72 PDF p. 8: 3.3. Model Training (a87d7a6cc496c35a:p8:72:20242c0f9dbf)": {
+      "section": "72",
+      "pdf_page": 8,
+      "printed_page": "not detected; PDF p. 8"
+    },
+    "73 PDF p. 8: 3.3. Model Training (a87d7a6cc496c35a:p8:73:86cb8a359c81)": {
+      "section": "73",
+      "pdf_page": 8,
+      "printed_page": "not detected; PDF p. 8"
+    },
+    "74 PDF p. 8: 3.3. Model Training (a87d7a6cc496c35a:p8:74:e52b8b881bcc)": {
+      "section": "74",
+      "pdf_page": 8,
+      "printed_page": "not detected; PDF p. 8"
+    },
+    "75 PDF p. 8: 3.3. Model Training (a87d7a6cc496c35a:p8:75:a5a355337f61)": {
+      "section": "75",
+      "pdf_page": 8,
+      "printed_page": "not detected; PDF p. 8"
+    },
+    "76 PDF p. 8: 3.3. Model Training (a87d7a6cc496c35a:p8:76:43ffbcc6dadd)": {
+      "section": "76",
+      "pdf_page": 8,
+      "printed_page": "not detected; PDF p. 8"
+    },
+    "77 PDF p. 8: 3.3. Model Training (a87d7a6cc496c35a:p8:77:93f0f2724c5a)": {
+      "section": "77",
+      "pdf_page": 8,
+      "printed_page": "not detected; PDF p. 8"
+    },
+    "78 PDF p. 8: 3.3. Model Training (a87d7a6cc496c35a:p8:78:1d5fe064f27c)": {
+      "section": "78",
+      "pdf_page": 8,
+      "printed_page": "not detected; PDF p. 8"
+    },
+    "79 PDF p. 9: 3.3. Model Training (a87d7a6cc496c35a:p9:79:7fedc23615a8)": {
+      "section": "79",
+      "pdf_page": 9,
+      "printed_page": "not detected; PDF p. 9"
+    },
+    "80 PDF p. 9: 3.3. Model Training (a87d7a6cc496c35a:p9:80:7a0997e2aa44)": {
+      "section": "80",
+      "pdf_page": 9,
+      "printed_page": "not detected; PDF p. 9"
+    },
+    "81 PDF p. 9: 3.3. Model Training (a87d7a6cc496c35a:p9:81:4c536291a750)": {
+      "section": "81",
+      "pdf_page": 9,
+      "printed_page": "not detected; PDF p. 9"
+    },
+    "82 PDF p. 9: 3.3. Model Training (a87d7a6cc496c35a:p9:82:483ebaa0946f)": {
+      "section": "82",
+      "pdf_page": 9,
+      "printed_page": "not detected; PDF p. 9"
+    },
+    "83 PDF p. 9: 3.3. Model Training (a87d7a6cc496c35a:p9:83:122bffb32342)": {
+      "section": "83",
+      "pdf_page": 9,
+      "printed_page": "not detected; PDF p. 9"
+    },
+    "84 PDF p. 9: 3.3. Model Training (a87d7a6cc496c35a:p9:84:c96b102eaa4f)": {
+      "section": "84",
+      "pdf_page": 9,
+      "printed_page": "not detected; PDF p. 9"
+    },
+    "85 PDF p. 10: 3.3. Model Training (a87d7a6cc496c35a:p10:85:df3c53cda619)": {
+      "section": "85",
+      "pdf_page": 10,
+      "printed_page": "not detected; PDF p. 10"
+    },
+    "86 PDF p. 10: 3.3. Model Training (a87d7a6cc496c35a:p10:86:3ba0e1b8dadb)": {
+      "section": "86",
+      "pdf_page": 10,
+      "printed_page": "not detected; PDF p. 10"
+    },
+    "87 PDF p. 10: 3.3. Model Training (a87d7a6cc496c35a:p10:87:8ce86a6ae65d)": {
+      "section": "87",
+      "pdf_page": 10,
+      "printed_page": "not detected; PDF p. 10"
+    },
+    "88 PDF p. 10: 3.3. Model Training (a87d7a6cc496c35a:p10:88:c9ff13b220ce)": {
+      "section": "88",
+      "pdf_page": 10,
+      "printed_page": "not detected; PDF p. 10"
+    },
+    "89 PDF p. 10: 3.3. Model Training (a87d7a6cc496c35a:p10:89:37ccaeb6c802)": {
+      "section": "89",
+      "pdf_page": 10,
+      "printed_page": "not detected; PDF p. 10"
+    },
+    "90 PDF p. 10: 3.3. Model Training (a87d7a6cc496c35a:p10:90:09e94a0f72c0)": {
+      "section": "90",
+      "pdf_page": 10,
+      "printed_page": "not detected; PDF p. 10"
+    },
+    "91 PDF p. 10: 3.3. Model Training (a87d7a6cc496c35a:p10:91:4cac568b047b)": {
+      "section": "91",
+      "pdf_page": 10,
+      "printed_page": "not detected; PDF p. 10"
+    },
+    "92 PDF p. 10: 3.3. Model Training (a87d7a6cc496c35a:p10:92:52c4602f52ac)": {
+      "section": "92",
+      "pdf_page": 10,
+      "printed_page": "not detected; PDF p. 10"
+    },
+    "93 PDF p. 10: 3.3. Model Training (a87d7a6cc496c35a:p10:93:fc2050c2ff97)": {
+      "section": "93",
+      "pdf_page": 10,
+      "printed_page": "not detected; PDF p. 10"
+    },
+    "94 PDF p. 10: 3.3. Model Training (a87d7a6cc496c35a:p10:94:bd0f835fbbac)": {
+      "section": "94",
+      "pdf_page": 10,
+      "printed_page": "not detected; PDF p. 10"
+    },
+    "95 PDF p. 10: 3.3. Model Training (a87d7a6cc496c35a:p10:95:6868b88ae86e)": {
+      "section": "95",
+      "pdf_page": 10,
+      "printed_page": "not detected; PDF p. 10"
+    },
+    "96 PDF p. 10: 3.3. Model Training (a87d7a6cc496c35a:p10:96:d96997e9361d)": {
+      "section": "96",
+      "pdf_page": 10,
+      "printed_page": "not detected; PDF p. 10"
+    },
+    "97 PDF p. 10: 3.3. Model Training (a87d7a6cc496c35a:p10:97:9b84a99fce5a)": {
+      "section": "97",
+      "pdf_page": 10,
+      "printed_page": "not detected; PDF p. 10"
+    },
+    "98 PDF p. 10: 3.3. Model Training (a87d7a6cc496c35a:p10:98:f91fa6bbe7b9)": {
+      "section": "98",
+      "pdf_page": 10,
+      "printed_page": "not detected; PDF p. 10"
+    },
+    "99 PDF p. 11: 3.3. Model Training (a87d7a6cc496c35a:p11:99:53c31af99cb7)": {
+      "section": "99",
+      "pdf_page": 11,
+      "printed_page": "not detected; PDF p. 11"
+    },
+    "100 PDF p. 11: 3.3. Model Training (a87d7a6cc496c35a:p11:100:97ede92090d1)": {
+      "section": "100",
+      "pdf_page": 11,
+      "printed_page": "not detected; PDF p. 11"
+    },
+    "101 PDF p. 11: 3.3. Model Training (a87d7a6cc496c35a:p11:101:6f63d1ad8c83)": {
+      "section": "101",
+      "pdf_page": 11,
+      "printed_page": "not detected; PDF p. 11"
+    },
+    "102 PDF p. 11: 3.3. Model Training (a87d7a6cc496c35a:p11:102:f843c2b04fac)": {
+      "section": "102",
+      "pdf_page": 11,
+      "printed_page": "not detected; PDF p. 11"
+    },
+    "103 PDF p. 11: 3.3. Model Training (a87d7a6cc496c35a:p11:103:c6bfb72f5038)": {
+      "section": "103",
+      "pdf_page": 11,
+      "printed_page": "not detected; PDF p. 11"
+    },
+    "104 PDF p. 11: 3.3. Model Training (a87d7a6cc496c35a:p11:104:f59ecb3a0e7b)": {
+      "section": "104",
+      "pdf_page": 11,
+      "printed_page": "not detected; PDF p. 11"
+    },
+    "105 PDF p. 11: 3.3. Model Training (a87d7a6cc496c35a:p11:105:647eb4e45bf1)": {
+      "section": "105",
+      "pdf_page": 11,
+      "printed_page": "not detected; PDF p. 11"
+    },
+    "106 PDF p. 11: 3.3. Model Training (a87d7a6cc496c35a:p11:106:4d4c81669b94)": {
+      "section": "106",
+      "pdf_page": 11,
+      "printed_page": "not detected; PDF p. 11"
+    },
+    "107 PDF p. 11: 3.3. Model Training (a87d7a6cc496c35a:p11:107:1499f91917a2)": {
+      "section": "107",
+      "pdf_page": 11,
+      "printed_page": "not detected; PDF p. 11"
+    },
+    "108 PDF p. 11: 3.3. Model Training (a87d7a6cc496c35a:p11:108:7ac4c3929875)": {
+      "section": "108",
+      "pdf_page": 11,
+      "printed_page": "not detected; PDF p. 11"
+    },
+    "109 PDF p. 11: 3.3. Model Training (a87d7a6cc496c35a:p11:109:81116842897f)": {
+      "section": "109",
+      "pdf_page": 11,
+      "printed_page": "not detected; PDF p. 11"
+    },
+    "110 PDF p. 11: 3.3. Model Training (a87d7a6cc496c35a:p11:110:df49dea2fc72)": {
+      "section": "110",
+      "pdf_page": 11,
+      "printed_page": "not detected; PDF p. 11"
+    },
+    "111 PDF p. 11: 3.3. Model Training (a87d7a6cc496c35a:p11:111:4388106bb137)": {
+      "section": "111",
+      "pdf_page": 11,
+      "printed_page": "not detected; PDF p. 11"
+    },
+    "112 PDF p. 11: 3.3. Model Training (a87d7a6cc496c35a:p11:112:3f39d5c348e5)": {
+      "section": "112",
+      "pdf_page": 11,
+      "printed_page": "not detected; PDF p. 11"
+    },
+    "113 PDF p. 11: 3.3. Model Training (a87d7a6cc496c35a:p11:113:6c7c842c2447)": {
+      "section": "113",
+      "pdf_page": 11,
+      "printed_page": "not detected; PDF p. 11"
+    },
+    "114 PDF p. 11: 3.3. Model Training (a87d7a6cc496c35a:p11:114:6073a54663e0)": {
+      "section": "114",
+      "pdf_page": 11,
+      "printed_page": "not detected; PDF p. 11"
+    },
+    "115 PDF p. 11: 3.3. Model Training (a87d7a6cc496c35a:p11:115:21d9ad9ec6c3)": {
+      "section": "115",
+      "pdf_page": 11,
+      "printed_page": "not detected; PDF p. 11"
+    },
+    "116 PDF p. 11: 3.3. Model Training (a87d7a6cc496c35a:p11:116:09118a9a42b4)": {
+      "section": "116",
+      "pdf_page": 11,
+      "printed_page": "not detected; PDF p. 11"
+    },
+    "117 PDF p. 11: 3.3. Model Training (a87d7a6cc496c35a:p11:117:b73a1bbfac16)": {
+      "section": "117",
+      "pdf_page": 11,
+      "printed_page": "not detected; PDF p. 11"
+    },
+    "118 PDF p. 11: 3.3. Model Training (a87d7a6cc496c35a:p11:118:fca02c6cca88)": {
+      "section": "118",
+      "pdf_page": 11,
+      "printed_page": "not detected; PDF p. 11"
+    },
+    "119 PDF p. 11: 3.3. Model Training (a87d7a6cc496c35a:p11:119:4388106bb137)": {
+      "section": "119",
+      "pdf_page": 11,
+      "printed_page": "not detected; PDF p. 11"
+    },
+    "120 PDF p. 11: 3.3. Model Training (a87d7a6cc496c35a:p11:120:333e0a1e2781)": {
+      "section": "120",
+      "pdf_page": 11,
+      "printed_page": "not detected; PDF p. 11"
+    },
+    "121 PDF p. 11: 3.3. Model Training (a87d7a6cc496c35a:p11:121:6c7c842c2447)": {
+      "section": "121",
+      "pdf_page": 11,
+      "printed_page": "not detected; PDF p. 11"
+    },
+    "122 PDF p. 11: 3.3. Model Training (a87d7a6cc496c35a:p11:122:6073a54663e0)": {
+      "section": "122",
+      "pdf_page": 11,
+      "printed_page": "not detected; PDF p. 11"
+    },
+    "123 PDF p. 11: 3.3. Model Training (a87d7a6cc496c35a:p11:123:2f281798f793)": {
+      "section": "123",
+      "pdf_page": 11,
+      "printed_page": "not detected; PDF p. 11"
+    },
+    "124 PDF p. 11: 3.3. Model Training (a87d7a6cc496c35a:p11:124:d90fef3cad9c)": {
+      "section": "124",
+      "pdf_page": 11,
+      "printed_page": "not detected; PDF p. 11"
+    },
+    "125 PDF p. 11: 3.3. Model Training (a87d7a6cc496c35a:p11:125:7a8f1b5678aa)": {
+      "section": "125",
+      "pdf_page": 11,
+      "printed_page": "not detected; PDF p. 11"
+    },
+    "126 PDF p. 11: 3.3. Model Training (a87d7a6cc496c35a:p11:126:3b531e663f30)": {
+      "section": "126",
+      "pdf_page": 11,
+      "printed_page": "not detected; PDF p. 11"
+    },
+    "127 PDF p. 11: 3.3. Model Training (a87d7a6cc496c35a:p11:127:0be477336d3e)": {
+      "section": "127",
+      "pdf_page": 11,
+      "printed_page": "not detected; PDF p. 11"
+    },
+    "128 PDF p. 11: 3.3. Model Training (a87d7a6cc496c35a:p11:128:df795546a6ba)": {
+      "section": "128",
+      "pdf_page": 11,
+      "printed_page": "not detected; PDF p. 11"
+    },
+    "129 PDF p. 11: 3.3. Model Training (a87d7a6cc496c35a:p11:129:6b23c0d5f35d)": {
+      "section": "129",
+      "pdf_page": 11,
+      "printed_page": "not detected; PDF p. 11"
+    },
+    "130 PDF p. 11: 3.3. Model Training (a87d7a6cc496c35a:p11:130:6c7c842c2447)": {
+      "section": "130",
+      "pdf_page": 11,
+      "printed_page": "not detected; PDF p. 11"
+    },
+    "131 PDF p. 11: 3.3. Model Training (a87d7a6cc496c35a:p11:131:173584ede566)": {
+      "section": "131",
+      "pdf_page": 11,
+      "printed_page": "not detected; PDF p. 11"
+    },
+    "132 PDF p. 11: 3.3. Model Training (a87d7a6cc496c35a:p11:132:65690303a216)": {
+      "section": "132",
+      "pdf_page": 11,
+      "printed_page": "not detected; PDF p. 11"
+    },
+    "133 PDF p. 11: 3.3. Model Training (a87d7a6cc496c35a:p11:133:570ce74d53d0)": {
+      "section": "133",
+      "pdf_page": 11,
+      "printed_page": "not detected; PDF p. 11"
+    },
+    "134 PDF p. 12: 3.3. Model Training (a87d7a6cc496c35a:p12:134:c9821fb454b8)": {
+      "section": "134",
+      "pdf_page": 12,
+      "printed_page": "not detected; PDF p. 12"
+    },
+    "135 PDF p. 12: 3.3. Model Training (a87d7a6cc496c35a:p12:135:e78c3bdaaaaa)": {
+      "section": "135",
+      "pdf_page": 12,
+      "printed_page": "not detected; PDF p. 12"
+    },
+    "136 PDF p. 12: 3.3. Model Training (a87d7a6cc496c35a:p12:136:c990a5185774)": {
+      "section": "136",
+      "pdf_page": 12,
+      "printed_page": "not detected; PDF p. 12"
+    },
+    "137 PDF p. 12: 3.3. Model Training (a87d7a6cc496c35a:p12:137:823feff6c876)": {
+      "section": "137",
+      "pdf_page": 12,
+      "printed_page": "not detected; PDF p. 12"
+    },
+    "138 PDF p. 12: 3.3. Model Training (a87d7a6cc496c35a:p12:138:13f36b6c211b)": {
+      "section": "138",
+      "pdf_page": 12,
+      "printed_page": "not detected; PDF p. 12"
+    },
+    "139 PDF p. 12: 3.3. Model Training (a87d7a6cc496c35a:p12:139:357ff2c1fa2f)": {
+      "section": "139",
+      "pdf_page": 12,
+      "printed_page": "not detected; PDF p. 12"
+    },
+    "140 PDF p. 12: 3.3. Model Training (a87d7a6cc496c35a:p12:140:7231d1de3589)": {
+      "section": "140",
+      "pdf_page": 12,
+      "printed_page": "not detected; PDF p. 12"
+    },
+    "141 PDF p. 12: 3.3. Model Training (a87d7a6cc496c35a:p12:141:bbff6e17063d)": {
+      "section": "141",
+      "pdf_page": 12,
+      "printed_page": "not detected; PDF p. 12"
+    },
+    "142 PDF p. 12: 3.3. Model Training (a87d7a6cc496c35a:p12:142:c199b0f4cfd6)": {
+      "section": "142",
+      "pdf_page": 12,
+      "printed_page": "not detected; PDF p. 12"
+    },
+    "143 PDF p. 12: 3.3. Model Training (a87d7a6cc496c35a:p12:143:00aa60c7fcaf)": {
+      "section": "143",
+      "pdf_page": 12,
+      "printed_page": "not detected; PDF p. 12"
+    },
+    "144 PDF p. 12: 3.3. Model Training (a87d7a6cc496c35a:p12:144:20b38aa7f6b3)": {
+      "section": "144",
+      "pdf_page": 12,
+      "printed_page": "not detected; PDF p. 12"
+    },
+    "145 PDF p. 12: 3.3. Model Training (a87d7a6cc496c35a:p12:145:2c8603b06903)": {
+      "section": "145",
+      "pdf_page": 12,
+      "printed_page": "not detected; PDF p. 12"
+    },
+    "146 PDF p. 12: 3.3. Model Training (a87d7a6cc496c35a:p12:146:e737cab3d8b4)": {
+      "section": "146",
+      "pdf_page": 12,
+      "printed_page": "not detected; PDF p. 12"
+    },
+    "147 PDF p. 12: 3.3. Model Training (a87d7a6cc496c35a:p12:147:79145d44107a)": {
+      "section": "147",
+      "pdf_page": 12,
+      "printed_page": "not detected; PDF p. 12"
+    },
+    "148 PDF p. 12: 3.3. Model Training (a87d7a6cc496c35a:p12:148:72a6252f4e38)": {
+      "section": "148",
+      "pdf_page": 12,
+      "printed_page": "not detected; PDF p. 12"
+    },
+    "149 PDF p. 12: 3.3. Model Training (a87d7a6cc496c35a:p12:149:3c8d09cc6bad)": {
+      "section": "149",
+      "pdf_page": 12,
+      "printed_page": "not detected; PDF p. 12"
+    },
+    "150 PDF p. 12: 3.3. Model Training (a87d7a6cc496c35a:p12:150:c1ab76b610ac)": {
+      "section": "150",
+      "pdf_page": 12,
+      "printed_page": "not detected; PDF p. 12"
+    },
+    "151 PDF p. 13: 3.4. Optimization Strategy and Stability (a87d7a6cc496c35a:p13:151:fd82e1284ccb)": {
+      "section": "151",
+      "pdf_page": 13,
+      "printed_page": "not detected; PDF p. 13"
+    },
+    "152 PDF p. 13: 3.5. Feature Transformation (a87d7a6cc496c35a:p13:152:edab42d73047)": {
+      "section": "152",
+      "pdf_page": 13,
+      "printed_page": "not detected; PDF p. 13"
+    },
+    "153 PDF p. 13: 3.5. Feature Transformation (a87d7a6cc496c35a:p13:153:3aef73d0a560)": {
+      "section": "153",
+      "pdf_page": 13,
+      "printed_page": "not detected; PDF p. 13"
+    },
+    "154 PDF p. 13: 3.5. Feature Transformation (a87d7a6cc496c35a:p13:154:72ddcae365b9)": {
+      "section": "154",
+      "pdf_page": 13,
+      "printed_page": "not detected; PDF p. 13"
+    },
+    "155 PDF p. 14: 3.5. Feature Transformation (a87d7a6cc496c35a:p14:155:31ac4716b63b)": {
+      "section": "155",
+      "pdf_page": 14,
+      "printed_page": "not detected; PDF p. 14"
+    },
+    "156 PDF p. 14: 3.5. Feature Transformation (a87d7a6cc496c35a:p14:156:8ef28e3b9d07)": {
+      "section": "156",
+      "pdf_page": 14,
+      "printed_page": "not detected; PDF p. 14"
+    },
+    "157 PDF p. 14: 3.6. Theoretical Rationale for Integration (a87d7a6cc496c35a:p14:157:47f5dba806a5)": {
+      "section": "157",
+      "pdf_page": 14,
+      "printed_page": "not detected; PDF p. 14"
+    },
+    "158 PDF p. 14: 3.7. Sample Evaluation and Fault Diagnosis (a87d7a6cc496c35a:p14:158:c976b702592b)": {
+      "section": "158",
+      "pdf_page": 14,
+      "printed_page": "not detected; PDF p. 14"
+    },
+    "159 PDF p. 14: 3.7. Sample Evaluation and Fault Diagnosis (a87d7a6cc496c35a:p14:159:614a7f983369)": {
+      "section": "159",
+      "pdf_page": 14,
+      "printed_page": "not detected; PDF p. 14"
+    },
+    "160 PDF p. 15: 3.7. Sample Evaluation and Fault Diagnosis (a87d7a6cc496c35a:p15:160:0a626d6c1fdf)": {
+      "section": "160",
+      "pdf_page": 15,
+      "printed_page": "not detected; PDF p. 15"
+    },
+    "161 PDF p. 15: 3.7. Sample Evaluation and Fault Diagnosis (a87d7a6cc496c35a:p15:161:718de8492712)": {
+      "section": "161",
+      "pdf_page": 15,
+      "printed_page": "not detected; PDF p. 15"
+    },
+    "162 PDF p. 15: 3.7. Sample Evaluation and Fault Diagnosis (a87d7a6cc496c35a:p15:162:d0e14cb1341c)": {
+      "section": "162",
+      "pdf_page": 15,
+      "printed_page": "not detected; PDF p. 15"
+    },
+    "163 PDF p. 15: 3.7. Sample Evaluation and Fault Diagnosis (a87d7a6cc496c35a:p15:163:3ac3f690e7d8)": {
+      "section": "163",
+      "pdf_page": 15,
+      "printed_page": "not detected; PDF p. 15"
+    },
+    "164 PDF p. 15: 3.7. Sample Evaluation and Fault Diagnosis (a87d7a6cc496c35a:p15:164:e21fa5b86d8b)": {
+      "section": "164",
+      "pdf_page": 15,
+      "printed_page": "not detected; PDF p. 15"
+    },
+    "165 PDF p. 15: 3.7. Sample Evaluation and Fault Diagnosis (a87d7a6cc496c35a:p15:165:ab21d0362bda)": {
+      "section": "165",
+      "pdf_page": 15,
+      "printed_page": "not detected; PDF p. 15"
+    },
+    "166 PDF p. 15: 4. Experimental Validation (a87d7a6cc496c35a:p15:166:62b5053ff237)": {
+      "section": "166",
+      "pdf_page": 15,
+      "printed_page": "not detected; PDF p. 15"
+    },
+    "167 PDF p. 15: 4.1. Experimental Protocol and Statistical Analysis (a87d7a6cc496c35a:p15:167:f2ddeaac71d9)": {
+      "section": "167",
+      "pdf_page": 15,
+      "printed_page": "not detected; PDF p. 15"
+    },
+    "168 PDF p. 15: 4.1. Experimental Protocol and Statistical Analysis (a87d7a6cc496c35a:p15:168:5fccd8ef908c)": {
+      "section": "168",
+      "pdf_page": 15,
+      "printed_page": "not detected; PDF p. 15"
+    },
+    "169 PDF p. 15: 4.1. Experimental Protocol and Statistical Analysis (a87d7a6cc496c35a:p15:169:3a1bb5d9f3c9)": {
+      "section": "169",
+      "pdf_page": 15,
+      "printed_page": "not detected; PDF p. 15"
+    },
+    "170 PDF p. 15: 4.1. Experimental Protocol and Statistical Analysis (a87d7a6cc496c35a:p15:170:813d78c2816d)": {
+      "section": "170",
+      "pdf_page": 15,
+      "printed_page": "not detected; PDF p. 15"
+    },
+    "171 PDF p. 15: 4.1. Experimental Protocol and Statistical Analysis (a87d7a6cc496c35a:p15:171:e1fa9c246988)": {
+      "section": "171",
+      "pdf_page": 15,
+      "printed_page": "not detected; PDF p. 15"
+    },
+    "172 PDF p. 15: 4.1. Experimental Protocol and Statistical Analysis (a87d7a6cc496c35a:p15:172:3a4af61ac0de)": {
+      "section": "172",
+      "pdf_page": 15,
+      "printed_page": "not detected; PDF p. 15"
+    },
+    "173 PDF p. 15: 4.1. Experimental Protocol and Statistical Analysis (a87d7a6cc496c35a:p15:173:ce53dcd97761)": {
+      "section": "173",
+      "pdf_page": 15,
+      "printed_page": "not detected; PDF p. 15"
+    },
+    "174 PDF p. 15: 4.2. Case I: Case Western Reserve University Bearing Dataset (a87d7a6cc496c35a:p15:174:3e6d0a9c53ae)": {
+      "section": "174",
+      "pdf_page": 15,
+      "printed_page": "not detected; PDF p. 15"
+    },
+    "175 PDF p. 15: 4.2. Case I: Case Western Reserve University Bearing Dataset (a87d7a6cc496c35a:p15:175:83a03deddd55)": {
+      "section": "175",
+      "pdf_page": 15,
+      "printed_page": "not detected; PDF p. 15"
+    },
+    "176 PDF p. 15: 4.2. Case I: Case Western Reserve University Bearing Dataset (a87d7a6cc496c35a:p15:176:6e6ff856d0a5)": {
+      "section": "176",
+      "pdf_page": 15,
+      "printed_page": "not detected; PDF p. 15"
+    },
+    "177 PDF p. 16: 4.2. Case I: Case Western Reserve University Bearing Dataset (a87d7a6cc496c35a:p16:177:544623febc27)": {
+      "section": "177",
+      "pdf_page": 16,
+      "printed_page": "not detected; PDF p. 16"
+    },
+    "178 PDF p. 16: 4.2. Case I: Case Western Reserve University Bearing Dataset (a87d7a6cc496c35a:p16:178:fbf1a14a5de2)": {
+      "section": "178",
+      "pdf_page": 16,
+      "printed_page": "not detected; PDF p. 16"
+    },
+    "179 PDF p. 16: 4.2. Case I: Case Western Reserve University Bearing Dataset (a87d7a6cc496c35a:p16:179:5712feb8e683)": {
+      "section": "179",
+      "pdf_page": 16,
+      "printed_page": "not detected; PDF p. 16"
+    },
+    "180 PDF p. 16: 4.2. Case I: Case Western Reserve University Bearing Dataset (a87d7a6cc496c35a:p16:180:a542edbe8b03)": {
+      "section": "180",
+      "pdf_page": 16,
+      "printed_page": "not detected; PDF p. 16"
+    },
+    "181 PDF p. 16: 4.2. Case I: Case Western Reserve University Bearing Dataset (a87d7a6cc496c35a:p16:181:891dab35e8fe)": {
+      "section": "181",
+      "pdf_page": 16,
+      "printed_page": "not detected; PDF p. 16"
+    },
+    "182 PDF p. 16: 4.2. Case I: Case Western Reserve University Bearing Dataset (a87d7a6cc496c35a:p16:182:4702467fd473)": {
+      "section": "182",
+      "pdf_page": 16,
+      "printed_page": "not detected; PDF p. 16"
+    },
+    "183 PDF p. 16: 4.2. Case I: Case Western Reserve University Bearing Dataset (a87d7a6cc496c35a:p16:183:e40b7a325660)": {
+      "section": "183",
+      "pdf_page": 16,
+      "printed_page": "not detected; PDF p. 16"
+    },
+    "184 PDF p. 16: 4.2. Case I: Case Western Reserve University Bearing Dataset (a87d7a6cc496c35a:p16:184:fc36fd0ab829)": {
+      "section": "184",
+      "pdf_page": 16,
+      "printed_page": "not detected; PDF p. 16"
+    },
+    "185 PDF p. 16: 4.2. Case I: Case Western Reserve University Bearing Dataset (a87d7a6cc496c35a:p16:185:ec3eff400628)": {
+      "section": "185",
+      "pdf_page": 16,
+      "printed_page": "not detected; PDF p. 16"
+    },
+    "186 PDF p. 16: 4.2. Case I: Case Western Reserve University Bearing Dataset (a87d7a6cc496c35a:p16:186:5187a1d36dc4)": {
+      "section": "186",
+      "pdf_page": 16,
+      "printed_page": "not detected; PDF p. 16"
+    },
+    "187 PDF p. 16: 4.2. Case I: Case Western Reserve University Bearing Dataset (a87d7a6cc496c35a:p16:187:1e719d779034)": {
+      "section": "187",
+      "pdf_page": 16,
+      "printed_page": "not detected; PDF p. 16"
+    },
+    "188 PDF p. 16: 4.2. Case I: Case Western Reserve University Bearing Dataset (a87d7a6cc496c35a:p16:188:20d75602f5c4)": {
+      "section": "188",
+      "pdf_page": 16,
+      "printed_page": "not detected; PDF p. 16"
+    },
+    "189 PDF p. 16: 4.2. Case I: Case Western Reserve University Bearing Dataset (a87d7a6cc496c35a:p16:189:c3f1a37af315)": {
+      "section": "189",
+      "pdf_page": 16,
+      "printed_page": "not detected; PDF p. 16"
+    },
+    "190 PDF p. 16: 4.2. Case I: Case Western Reserve University Bearing Dataset (a87d7a6cc496c35a:p16:190:f2ce481c00c3)": {
+      "section": "190",
+      "pdf_page": 16,
+      "printed_page": "not detected; PDF p. 16"
+    },
+    "191 PDF p. 16: 4.2. Case I: Case Western Reserve University Bearing Dataset (a87d7a6cc496c35a:p16:191:e104493da827)": {
+      "section": "191",
+      "pdf_page": 16,
+      "printed_page": "not detected; PDF p. 16"
+    },
+    "192 PDF p. 16: 4.2. Case I: Case Western Reserve University Bearing Dataset (a87d7a6cc496c35a:p16:192:6807e9b4904d)": {
+      "section": "192",
+      "pdf_page": 16,
+      "printed_page": "not detected; PDF p. 16"
+    },
+    "193 PDF p. 16: 4.2. Case I: Case Western Reserve University Bearing Dataset (a87d7a6cc496c35a:p16:193:ec1bc8975368)": {
+      "section": "193",
+      "pdf_page": 16,
+      "printed_page": "not detected; PDF p. 16"
+    },
+    "194 PDF p. 16: 4.2. Case I: Case Western Reserve University Bearing Dataset (a87d7a6cc496c35a:p16:194:27d551a488bb)": {
+      "section": "194",
+      "pdf_page": 16,
+      "printed_page": "not detected; PDF p. 16"
+    },
+    "195 PDF p. 16: 4.2. Case I: Case Western Reserve University Bearing Dataset (a87d7a6cc496c35a:p16:195:a3131070c887)": {
+      "section": "195",
+      "pdf_page": 16,
+      "printed_page": "not detected; PDF p. 16"
+    },
+    "196 PDF p. 16: 4.2. Case I: Case Western Reserve University Bearing Dataset (a87d7a6cc496c35a:p16:196:830249fb9d0e)": {
+      "section": "196",
+      "pdf_page": 16,
+      "printed_page": "not detected; PDF p. 16"
+    },
+    "197 PDF p. 16: 4.2. Case I: Case Western Reserve University Bearing Dataset (a87d7a6cc496c35a:p16:197:6af99a3424a9)": {
+      "section": "197",
+      "pdf_page": 16,
+      "printed_page": "not detected; PDF p. 16"
+    },
+    "198 PDF p. 16: 4.2. Case I: Case Western Reserve University Bearing Dataset (a87d7a6cc496c35a:p16:198:5dfd0385136b)": {
+      "section": "198",
+      "pdf_page": 16,
+      "printed_page": "not detected; PDF p. 16"
+    },
+    "199 PDF p. 16: 4.2. Case I: Case Western Reserve University Bearing Dataset (a87d7a6cc496c35a:p16:199:1d08508f1586)": {
+      "section": "199",
+      "pdf_page": 16,
+      "printed_page": "not detected; PDF p. 16"
+    },
+    "200 PDF p. 17: 4.2. Case I: Case Western Reserve University Bearing Dataset (a87d7a6cc496c35a:p17:200:be5d3c0f6879)": {
+      "section": "200",
+      "pdf_page": 17,
+      "printed_page": "not detected; PDF p. 17"
+    },
+    "201 PDF p. 17: 4.2. Case I: Case Western Reserve University Bearing Dataset (a87d7a6cc496c35a:p17:201:63bba4a7293d)": {
+      "section": "201",
+      "pdf_page": 17,
+      "printed_page": "not detected; PDF p. 17"
+    },
+    "202 PDF p. 17: 4.2. Case I: Case Western Reserve University Bearing Dataset (a87d7a6cc496c35a:p17:202:449817ee0f60)": {
+      "section": "202",
+      "pdf_page": 17,
+      "printed_page": "not detected; PDF p. 17"
+    },
+    "203 PDF p. 17: 4.2. Case I: Case Western Reserve University Bearing Dataset (a87d7a6cc496c35a:p17:203:90a46a883c84)": {
+      "section": "203",
+      "pdf_page": 17,
+      "printed_page": "not detected; PDF p. 17"
+    },
+    "204 PDF p. 17: 4.2. Case I: Case Western Reserve University Bearing Dataset (a87d7a6cc496c35a:p17:204:143e0329c5c4)": {
+      "section": "204",
+      "pdf_page": 17,
+      "printed_page": "not detected; PDF p. 17"
+    },
+    "205 PDF p. 17: 4.2. Case I: Case Western Reserve University Bearing Dataset (a87d7a6cc496c35a:p17:205:4b83b16fc6de)": {
+      "section": "205",
+      "pdf_page": 17,
+      "printed_page": "not detected; PDF p. 17"
+    },
+    "206 PDF p. 17: 4.2. Case I: Case Western Reserve University Bearing Dataset (a87d7a6cc496c35a:p17:206:248e5c34247a)": {
+      "section": "206",
+      "pdf_page": 17,
+      "printed_page": "not detected; PDF p. 17"
+    },
+    "207 PDF p. 18: 4.2. Case I: Case Western Reserve University Bearing Dataset (a87d7a6cc496c35a:p18:207:a446404b714c)": {
+      "section": "207",
+      "pdf_page": 18,
+      "printed_page": "not detected; PDF p. 18"
+    },
+    "208 PDF p. 18: 4.2. Case I: Case Western Reserve University Bearing Dataset (a87d7a6cc496c35a:p18:208:c9f4060be296)": {
+      "section": "208",
+      "pdf_page": 18,
+      "printed_page": "not detected; PDF p. 18"
+    },
+    "209 PDF p. 18: 4.2. Case I: Case Western Reserve University Bearing Dataset (a87d7a6cc496c35a:p18:209:17614ca4c30b)": {
+      "section": "209",
+      "pdf_page": 18,
+      "printed_page": "not detected; PDF p. 18"
+    },
+    "210 PDF p. 18: 4.2. Case I: Case Western Reserve University Bearing Dataset (a87d7a6cc496c35a:p18:210:46760890c108)": {
+      "section": "210",
+      "pdf_page": 18,
+      "printed_page": "not detected; PDF p. 18"
+    },
+    "211 PDF p. 18: 4.2. Case I: Case Western Reserve University Bearing Dataset (a87d7a6cc496c35a:p18:211:5d96c33262f0)": {
+      "section": "211",
+      "pdf_page": 18,
+      "printed_page": "not detected; PDF p. 18"
+    },
+    "212 PDF p. 18: 4.2. Case I: Case Western Reserve University Bearing Dataset (a87d7a6cc496c35a:p18:212:d770fd74f507)": {
+      "section": "212",
+      "pdf_page": 18,
+      "printed_page": "not detected; PDF p. 18"
+    },
+    "213 PDF p. 18: 4.2. Case I: Case Western Reserve University Bearing Dataset (a87d7a6cc496c35a:p18:213:31caf0d2bee6)": {
+      "section": "213",
+      "pdf_page": 18,
+      "printed_page": "not detected; PDF p. 18"
+    },
+    "214 PDF p. 18: 4.2. Case I: Case Western Reserve University Bearing Dataset (a87d7a6cc496c35a:p18:214:5ec37843f3d7)": {
+      "section": "214",
+      "pdf_page": 18,
+      "printed_page": "not detected; PDF p. 18"
+    },
+    "215 PDF p. 18: 4.2. Case I: Case Western Reserve University Bearing Dataset (a87d7a6cc496c35a:p18:215:c9f9cd4146f7)": {
+      "section": "215",
+      "pdf_page": 18,
+      "printed_page": "not detected; PDF p. 18"
+    },
+    "216 PDF p. 18: 4.2. Case I: Case Western Reserve University Bearing Dataset (a87d7a6cc496c35a:p18:216:b1462bab0c3c)": {
+      "section": "216",
+      "pdf_page": 18,
+      "printed_page": "not detected; PDF p. 18"
+    },
+    "217 PDF p. 18: 4.2. Case I: Case Western Reserve University Bearing Dataset (a87d7a6cc496c35a:p18:217:79908d790c96)": {
+      "section": "217",
+      "pdf_page": 18,
+      "printed_page": "not detected; PDF p. 18"
+    },
+    "218 PDF p. 19: 4.2. Case I: Case Western Reserve University Bearing Dataset (a87d7a6cc496c35a:p19:218:c0c83f2df4a8)": {
+      "section": "218",
+      "pdf_page": 19,
+      "printed_page": "not detected; PDF p. 19"
+    },
+    "219 PDF p. 19: 4.2. Case I: Case Western Reserve University Bearing Dataset (a87d7a6cc496c35a:p19:219:1b4f61155211)": {
+      "section": "219",
+      "pdf_page": 19,
+      "printed_page": "not detected; PDF p. 19"
+    },
+    "220 PDF p. 19: 4.2. Case I: Case Western Reserve University Bearing Dataset (a87d7a6cc496c35a:p19:220:adf9ffa845fa)": {
+      "section": "220",
+      "pdf_page": 19,
+      "printed_page": "not detected; PDF p. 19"
+    },
+    "221 PDF p. 19: 4.2. Case I: Case Western Reserve University Bearing Dataset (a87d7a6cc496c35a:p19:221:656c015dc7c9)": {
+      "section": "221",
+      "pdf_page": 19,
+      "printed_page": "not detected; PDF p. 19"
+    },
+    "222 PDF p. 19: 4.2. Case I: Case Western Reserve University Bearing Dataset (a87d7a6cc496c35a:p19:222:f264fa91458d)": {
+      "section": "222",
+      "pdf_page": 19,
+      "printed_page": "not detected; PDF p. 19"
+    },
+    "223 PDF p. 19: 4.2. Case I: Case Western Reserve University Bearing Dataset (a87d7a6cc496c35a:p19:223:922ec433045d)": {
+      "section": "223",
+      "pdf_page": 19,
+      "printed_page": "not detected; PDF p. 19"
+    },
+    "224 PDF p. 19: 4.2. Case I: Case Western Reserve University Bearing Dataset (a87d7a6cc496c35a:p19:224:d208aea591b7)": {
+      "section": "224",
+      "pdf_page": 19,
+      "printed_page": "not detected; PDF p. 19"
+    },
+    "225 PDF p. 19: 4.2. Case I: Case Western Reserve University Bearing Dataset (a87d7a6cc496c35a:p19:225:fc36fd0ab829)": {
+      "section": "225",
+      "pdf_page": 19,
+      "printed_page": "not detected; PDF p. 19"
+    },
+    "226 PDF p. 19: 4.2. Case I: Case Western Reserve University Bearing Dataset (a87d7a6cc496c35a:p19:226:ec3eff400628)": {
+      "section": "226",
+      "pdf_page": 19,
+      "printed_page": "not detected; PDF p. 19"
+    },
+    "227 PDF p. 19: 4.2. Case I: Case Western Reserve University Bearing Dataset (a87d7a6cc496c35a:p19:227:6ed71722d476)": {
+      "section": "227",
+      "pdf_page": 19,
+      "printed_page": "not detected; PDF p. 19"
+    },
+    "228 PDF p. 19: 4.2. Case I: Case Western Reserve University Bearing Dataset (a87d7a6cc496c35a:p19:228:2f03b9691481)": {
+      "section": "228",
+      "pdf_page": 19,
+      "printed_page": "not detected; PDF p. 19"
+    },
+    "229 PDF p. 19: 4.2. Case I: Case Western Reserve University Bearing Dataset (a87d7a6cc496c35a:p19:229:8bbf0dfa1137)": {
+      "section": "229",
+      "pdf_page": 19,
+      "printed_page": "not detected; PDF p. 19"
+    },
+    "230 PDF p. 19: 4.2. Case I: Case Western Reserve University Bearing Dataset (a87d7a6cc496c35a:p19:230:86f26962a735)": {
+      "section": "230",
+      "pdf_page": 19,
+      "printed_page": "not detected; PDF p. 19"
+    },
+    "231 PDF p. 19: 4.2. Case I: Case Western Reserve University Bearing Dataset (a87d7a6cc496c35a:p19:231:2322525a0872)": {
+      "section": "231",
+      "pdf_page": 19,
+      "printed_page": "not detected; PDF p. 19"
+    },
+    "232 PDF p. 19: 4.2. Case I: Case Western Reserve University Bearing Dataset (a87d7a6cc496c35a:p19:232:5d633015201f)": {
+      "section": "232",
+      "pdf_page": 19,
+      "printed_page": "not detected; PDF p. 19"
+    },
+    "233 PDF p. 19: 4.2. Case I: Case Western Reserve University Bearing Dataset (a87d7a6cc496c35a:p19:233:ec2d527cfb24)": {
+      "section": "233",
+      "pdf_page": 19,
+      "printed_page": "not detected; PDF p. 19"
+    },
+    "234 PDF p. 19: 4.2. Case I: Case Western Reserve University Bearing Dataset (a87d7a6cc496c35a:p19:234:a94b2fa14968)": {
+      "section": "234",
+      "pdf_page": 19,
+      "printed_page": "not detected; PDF p. 19"
+    },
+    "235 PDF p. 19: 4.2. Case I: Case Western Reserve University Bearing Dataset (a87d7a6cc496c35a:p19:235:4085f52ab220)": {
+      "section": "235",
+      "pdf_page": 19,
+      "printed_page": "not detected; PDF p. 19"
+    },
+    "236 PDF p. 19: 4.2. Case I: Case Western Reserve University Bearing Dataset (a87d7a6cc496c35a:p19:236:a95358482444)": {
+      "section": "236",
+      "pdf_page": 19,
+      "printed_page": "not detected; PDF p. 19"
+    },
+    "237 PDF p. 19: 4.2. Case I: Case Western Reserve University Bearing Dataset (a87d7a6cc496c35a:p19:237:d65956566aaa)": {
+      "section": "237",
+      "pdf_page": 19,
+      "printed_page": "not detected; PDF p. 19"
+    },
+    "238 PDF p. 19: 4.2. Case I: Case Western Reserve University Bearing Dataset (a87d7a6cc496c35a:p19:238:ff6517378f53)": {
+      "section": "238",
+      "pdf_page": 19,
+      "printed_page": "not detected; PDF p. 19"
+    },
+    "239 PDF p. 19: 4.2. Case I: Case Western Reserve University Bearing Dataset (a87d7a6cc496c35a:p19:239:e5fb9b9082e3)": {
+      "section": "239",
+      "pdf_page": 19,
+      "printed_page": "not detected; PDF p. 19"
+    },
+    "240 PDF p. 20: 4.2. Case I: Case Western Reserve University Bearing Dataset (a87d7a6cc496c35a:p20:240:db6a0b58d33c)": {
+      "section": "240",
+      "pdf_page": 20,
+      "printed_page": "not detected; PDF p. 20"
+    },
+    "241 PDF p. 20: 4.2. Case I: Case Western Reserve University Bearing Dataset (a87d7a6cc496c35a:p20:241:708890ad5d1e)": {
+      "section": "241",
+      "pdf_page": 20,
+      "printed_page": "not detected; PDF p. 20"
+    },
+    "242 PDF p. 20: 4.2. Case I: Case Western Reserve University Bearing Dataset (a87d7a6cc496c35a:p20:242:661d30b4f788)": {
+      "section": "242",
+      "pdf_page": 20,
+      "printed_page": "not detected; PDF p. 20"
+    },
+    "243 PDF p. 20: 4.2. Case I: Case Western Reserve University Bearing Dataset (a87d7a6cc496c35a:p20:243:4790a573a33d)": {
+      "section": "243",
+      "pdf_page": 20,
+      "printed_page": "not detected; PDF p. 20"
+    },
+    "244 PDF p. 20: 4.2. Case I: Case Western Reserve University Bearing Dataset (a87d7a6cc496c35a:p20:244:0369f205940c)": {
+      "section": "244",
+      "pdf_page": 20,
+      "printed_page": "not detected; PDF p. 20"
+    },
+    "245 PDF p. 20: 4.2. Case I: Case Western Reserve University Bearing Dataset (a87d7a6cc496c35a:p20:245:e2c606d92fee)": {
+      "section": "245",
+      "pdf_page": 20,
+      "printed_page": "not detected; PDF p. 20"
+    },
+    "246 PDF p. 20: 4.2. Case I: Case Western Reserve University Bearing Dataset (a87d7a6cc496c35a:p20:246:b525f9e1caaa)": {
+      "section": "246",
+      "pdf_page": 20,
+      "printed_page": "not detected; PDF p. 20"
+    },
+    "247 PDF p. 21: 4.2. Case I: Case Western Reserve University Bearing Dataset (a87d7a6cc496c35a:p21:247:e91783880a4a)": {
+      "section": "247",
+      "pdf_page": 21,
+      "printed_page": "not detected; PDF p. 21"
+    },
+    "248 PDF p. 21: 4.2. Case I: Case Western Reserve University Bearing Dataset (a87d7a6cc496c35a:p21:248:2f6af45b0cc3)": {
+      "section": "248",
+      "pdf_page": 21,
+      "printed_page": "not detected; PDF p. 21"
+    },
+    "249 PDF p. 21: 4.2. Case I: Case Western Reserve University Bearing Dataset (a87d7a6cc496c35a:p21:249:fbff18a3d40b)": {
+      "section": "249",
+      "pdf_page": 21,
+      "printed_page": "not detected; PDF p. 21"
+    },
+    "250 PDF p. 21: 4.2. Case I: Case Western Reserve University Bearing Dataset (a87d7a6cc496c35a:p21:250:5f09a01c4964)": {
+      "section": "250",
+      "pdf_page": 21,
+      "printed_page": "not detected; PDF p. 21"
+    },
+    "251 PDF p. 22: 4.2. Case I: Case Western Reserve University Bearing Dataset (a87d7a6cc496c35a:p22:251:0595428a1671)": {
+      "section": "251",
+      "pdf_page": 22,
+      "printed_page": "not detected; PDF p. 22"
+    },
+    "252 PDF p. 22: 4.2. Case I: Case Western Reserve University Bearing Dataset (a87d7a6cc496c35a:p22:252:f9c46e157720)": {
+      "section": "252",
+      "pdf_page": 22,
+      "printed_page": "not detected; PDF p. 22"
+    },
+    "253 PDF p. 22: 4.2. Case I: Case Western Reserve University Bearing Dataset (a87d7a6cc496c35a:p22:253:706477679dba)": {
+      "section": "253",
+      "pdf_page": 22,
+      "printed_page": "not detected; PDF p. 22"
+    },
+    "254 PDF p. 22: 4.2. Case I: Case Western Reserve University Bearing Dataset (a87d7a6cc496c35a:p22:254:da48b526921d)": {
+      "section": "254",
+      "pdf_page": 22,
+      "printed_page": "not detected; PDF p. 22"
+    },
+    "255 PDF p. 22: 4.2. Case I: Case Western Reserve University Bearing Dataset (a87d7a6cc496c35a:p22:255:adee4ee77c21)": {
+      "section": "255",
+      "pdf_page": 22,
+      "printed_page": "not detected; PDF p. 22"
+    },
+    "256 PDF p. 22: 4.2. Case I: Case Western Reserve University Bearing Dataset (a87d7a6cc496c35a:p22:256:3cbdef9cdfe7)": {
+      "section": "256",
+      "pdf_page": 22,
+      "printed_page": "not detected; PDF p. 22"
+    },
+    "257 PDF p. 22: 4.2. Case I: Case Western Reserve University Bearing Dataset (a87d7a6cc496c35a:p22:257:92f92bc0c9c1)": {
+      "section": "257",
+      "pdf_page": 22,
+      "printed_page": "not detected; PDF p. 22"
+    },
+    "258 PDF p. 22: 4.2. Case I: Case Western Reserve University Bearing Dataset (a87d7a6cc496c35a:p22:258:660ccf29daec)": {
+      "section": "258",
+      "pdf_page": 22,
+      "printed_page": "not detected; PDF p. 22"
+    },
+    "259 PDF p. 22: 4.2. Case I: Case Western Reserve University Bearing Dataset (a87d7a6cc496c35a:p22:259:a362139b902a)": {
+      "section": "259",
+      "pdf_page": 22,
+      "printed_page": "not detected; PDF p. 22"
+    },
+    "260 PDF p. 22: 4.2. Case I: Case Western Reserve University Bearing Dataset (a87d7a6cc496c35a:p22:260:2457fe0654d4)": {
+      "section": "260",
+      "pdf_page": 22,
+      "printed_page": "not detected; PDF p. 22"
+    },
+    "261 PDF p. 22: 4.2. Case I: Case Western Reserve University Bearing Dataset (a87d7a6cc496c35a:p22:261:dfafca6c6363)": {
+      "section": "261",
+      "pdf_page": 22,
+      "printed_page": "not detected; PDF p. 22"
+    },
+    "262 PDF p. 22: 4.2. Case I: Case Western Reserve University Bearing Dataset (a87d7a6cc496c35a:p22:262:f3a4bd8cd4cc)": {
+      "section": "262",
+      "pdf_page": 22,
+      "printed_page": "not detected; PDF p. 22"
+    },
+    "263 PDF p. 22: 4.2. Case I: Case Western Reserve University Bearing Dataset (a87d7a6cc496c35a:p22:263:3cbdef9cdfe7)": {
+      "section": "263",
+      "pdf_page": 22,
+      "printed_page": "not detected; PDF p. 22"
+    },
+    "264 PDF p. 22: 4.2. Case I: Case Western Reserve University Bearing Dataset (a87d7a6cc496c35a:p22:264:758a86ca7687)": {
+      "section": "264",
+      "pdf_page": 22,
+      "printed_page": "not detected; PDF p. 22"
+    },
+    "265 PDF p. 22: 4.2. Case I: Case Western Reserve University Bearing Dataset (a87d7a6cc496c35a:p22:265:4f18cbe02f49)": {
+      "section": "265",
+      "pdf_page": 22,
+      "printed_page": "not detected; PDF p. 22"
+    },
+    "266 PDF p. 22: 4.2. Case I: Case Western Reserve University Bearing Dataset (a87d7a6cc496c35a:p22:266:16bf5f8b717f)": {
+      "section": "266",
+      "pdf_page": 22,
+      "printed_page": "not detected; PDF p. 22"
+    },
+    "267 PDF p. 22: 4.2. Case I: Case Western Reserve University Bearing Dataset (a87d7a6cc496c35a:p22:267:0de4f0ed5c05)": {
+      "section": "267",
+      "pdf_page": 22,
+      "printed_page": "not detected; PDF p. 22"
+    },
+    "268 PDF p. 22: 4.2. Case I: Case Western Reserve University Bearing Dataset (a87d7a6cc496c35a:p22:268:af3884aded8b)": {
+      "section": "268",
+      "pdf_page": 22,
+      "printed_page": "not detected; PDF p. 22"
+    },
+    "269 PDF p. 22: 4.2. Case I: Case Western Reserve University Bearing Dataset (a87d7a6cc496c35a:p22:269:e0e24cd38b5d)": {
+      "section": "269",
+      "pdf_page": 22,
+      "printed_page": "not detected; PDF p. 22"
+    },
+    "270 PDF p. 22: 4.2. Case I: Case Western Reserve University Bearing Dataset (a87d7a6cc496c35a:p22:270:7da028a44ad5)": {
+      "section": "270",
+      "pdf_page": 22,
+      "printed_page": "not detected; PDF p. 22"
+    },
+    "271 PDF p. 22: 4.2. Case I: Case Western Reserve University Bearing Dataset (a87d7a6cc496c35a:p22:271:63ff4a8defe9)": {
+      "section": "271",
+      "pdf_page": 22,
+      "printed_page": "not detected; PDF p. 22"
+    },
+    "272 PDF p. 22: 4.2. Case I: Case Western Reserve University Bearing Dataset (a87d7a6cc496c35a:p22:272:664b06020700)": {
+      "section": "272",
+      "pdf_page": 22,
+      "printed_page": "not detected; PDF p. 22"
+    },
+    "273 PDF p. 22: 4.2. Case I: Case Western Reserve University Bearing Dataset (a87d7a6cc496c35a:p22:273:9f703294ee6c)": {
+      "section": "273",
+      "pdf_page": 22,
+      "printed_page": "not detected; PDF p. 22"
+    },
+    "274 PDF p. 22: 4.2. Case I: Case Western Reserve University Bearing Dataset (a87d7a6cc496c35a:p22:274:a37f36a20b76)": {
+      "section": "274",
+      "pdf_page": 22,
+      "printed_page": "not detected; PDF p. 22"
+    },
+    "275 PDF p. 22: 4.2. Case I: Case Western Reserve University Bearing Dataset (a87d7a6cc496c35a:p22:275:8c382f572282)": {
+      "section": "275",
+      "pdf_page": 22,
+      "printed_page": "not detected; PDF p. 22"
+    },
+    "276 PDF p. 22: 4.2. Case I: Case Western Reserve University Bearing Dataset (a87d7a6cc496c35a:p22:276:ad40f005b5fc)": {
+      "section": "276",
+      "pdf_page": 22,
+      "printed_page": "not detected; PDF p. 22"
+    },
+    "277 PDF p. 22: 4.2. Case I: Case Western Reserve University Bearing Dataset (a87d7a6cc496c35a:p22:277:1849f0151a88)": {
+      "section": "277",
+      "pdf_page": 22,
+      "printed_page": "not detected; PDF p. 22"
+    },
+    "278 PDF p. 22: 0.0471. Adding FT produces the full accuracy of 97.75% and macro-F1 of 97.62%. Its raw-space MMD (a87d7a6cc496c35a:p22:278:7553018274aa)": {
+      "section": "278",
+      "pdf_page": 22,
+      "printed_page": "not detected; PDF p. 22"
+    },
+    "279 PDF p. 23: 0.0471. Adding FT produces the full accuracy of 97.75% and macro-F1 of 97.62%. Its raw-space MMD (a87d7a6cc496c35a:p23:279:54a40be8d576)": {
+      "section": "279",
+      "pdf_page": 23,
+      "printed_page": "not detected; PDF p. 23"
+    },
+    "280 PDF p. 23: 0.0471. Adding FT produces the full accuracy of 97.75% and macro-F1 of 97.62%. Its raw-space MMD (a87d7a6cc496c35a:p23:280:dc1ebc070ba6)": {
+      "section": "280",
+      "pdf_page": 23,
+      "printed_page": "not detected; PDF p. 23"
+    },
+    "281 PDF p. 23: 0.0471. Adding FT produces the full accuracy of 97.75% and macro-F1 of 97.62%. Its raw-space MMD (a87d7a6cc496c35a:p23:281:f245e9985a9a)": {
+      "section": "281",
+      "pdf_page": 23,
+      "printed_page": "not detected; PDF p. 23"
+    },
+    "282 PDF p. 23: 0.0471. Adding FT produces the full accuracy of 97.75% and macro-F1 of 97.62%. Its raw-space MMD (a87d7a6cc496c35a:p23:282:dfdf02c169fb)": {
+      "section": "282",
+      "pdf_page": 23,
+      "printed_page": "not detected; PDF p. 23"
+    },
+    "283 PDF p. 23: 0.0471. Adding FT produces the full accuracy of 97.75% and macro-F1 of 97.62%. Its raw-space MMD (a87d7a6cc496c35a:p23:283:2cabc00a3be5)": {
+      "section": "283",
+      "pdf_page": 23,
+      "printed_page": "not detected; PDF p. 23"
+    },
+    "284 PDF p. 23: 0.0471. Adding FT produces the full accuracy of 97.75% and macro-F1 of 97.62%. Its raw-space MMD (a87d7a6cc496c35a:p23:284:051b5171ad2e)": {
+      "section": "284",
+      "pdf_page": 23,
+      "printed_page": "not detected; PDF p. 23"
+    },
+    "285 PDF p. 23: 0.0471. Adding FT produces the full accuracy of 97.75% and macro-F1 of 97.62%. Its raw-space MMD (a87d7a6cc496c35a:p23:285:8463cd7fe0e9)": {
+      "section": "285",
+      "pdf_page": 23,
+      "printed_page": "not detected; PDF p. 23"
+    },
+    "286 PDF p. 23: 4.3. Case II: Paderborn University Bearing Dataset (a87d7a6cc496c35a:p23:286:8c8d2efc0013)": {
+      "section": "286",
+      "pdf_page": 23,
+      "printed_page": "not detected; PDF p. 23"
+    },
+    "287 PDF p. 23: 4.3. Case II: Paderborn University Bearing Dataset (a87d7a6cc496c35a:p23:287:60ff9103f338)": {
+      "section": "287",
+      "pdf_page": 23,
+      "printed_page": "not detected; PDF p. 23"
+    },
+    "288 PDF p. 23: 4.3. Case II: Paderborn University Bearing Dataset (a87d7a6cc496c35a:p23:288:ebb82d2fc7f0)": {
+      "section": "288",
+      "pdf_page": 23,
+      "printed_page": "not detected; PDF p. 23"
+    },
+    "289 PDF p. 23: 4.3. Case II: Paderborn University Bearing Dataset (a87d7a6cc496c35a:p23:289:30afc034d3f7)": {
+      "section": "289",
+      "pdf_page": 23,
+      "printed_page": "not detected; PDF p. 23"
+    },
+    "290 PDF p. 23: 4.3. Case II: Paderborn University Bearing Dataset (a87d7a6cc496c35a:p23:290:9040ac47d6a5)": {
+      "section": "290",
+      "pdf_page": 23,
+      "printed_page": "not detected; PDF p. 23"
+    },
+    "291 PDF p. 24: 4.3. Case II: Paderborn University Bearing Dataset (a87d7a6cc496c35a:p24:291:34cb862c5b8d)": {
+      "section": "291",
+      "pdf_page": 24,
+      "printed_page": "not detected; PDF p. 24"
+    },
+    "292 PDF p. 24: 4.3. Case II: Paderborn University Bearing Dataset (a87d7a6cc496c35a:p24:292:ece8f9fd6e7a)": {
+      "section": "292",
+      "pdf_page": 24,
+      "printed_page": "not detected; PDF p. 24"
+    },
+    "293 PDF p. 24: 4.3. Case II: Paderborn University Bearing Dataset (a87d7a6cc496c35a:p24:293:fc36fd0ab829)": {
+      "section": "293",
+      "pdf_page": 24,
+      "printed_page": "not detected; PDF p. 24"
+    },
+    "294 PDF p. 24: 4.3. Case II: Paderborn University Bearing Dataset (a87d7a6cc496c35a:p24:294:ec3eff400628)": {
+      "section": "294",
+      "pdf_page": 24,
+      "printed_page": "not detected; PDF p. 24"
+    },
+    "295 PDF p. 24: 4.3. Case II: Paderborn University Bearing Dataset (a87d7a6cc496c35a:p24:295:8105e07bd5a2)": {
+      "section": "295",
+      "pdf_page": 24,
+      "printed_page": "not detected; PDF p. 24"
+    },
+    "296 PDF p. 24: 4.3. Case II: Paderborn University Bearing Dataset (a87d7a6cc496c35a:p24:296:e9e5281458e4)": {
+      "section": "296",
+      "pdf_page": 24,
+      "printed_page": "not detected; PDF p. 24"
+    },
+    "297 PDF p. 24: 4.3. Case II: Paderborn University Bearing Dataset (a87d7a6cc496c35a:p24:297:10ef88cb0672)": {
+      "section": "297",
+      "pdf_page": 24,
+      "printed_page": "not detected; PDF p. 24"
+    },
+    "298 PDF p. 24: 4.3. Case II: Paderborn University Bearing Dataset (a87d7a6cc496c35a:p24:298:11134710bbb2)": {
+      "section": "298",
+      "pdf_page": 24,
+      "printed_page": "not detected; PDF p. 24"
+    },
+    "299 PDF p. 24: 4.3. Case II: Paderborn University Bearing Dataset (a87d7a6cc496c35a:p24:299:b69d71ce33c6)": {
+      "section": "299",
+      "pdf_page": 24,
+      "printed_page": "not detected; PDF p. 24"
+    },
+    "300 PDF p. 24: 4.3. Case II: Paderborn University Bearing Dataset (a87d7a6cc496c35a:p24:300:50e760b1c008)": {
+      "section": "300",
+      "pdf_page": 24,
+      "printed_page": "not detected; PDF p. 24"
+    },
+    "301 PDF p. 24: 4.3. Case II: Paderborn University Bearing Dataset (a87d7a6cc496c35a:p24:301:f89929e8dfc3)": {
+      "section": "301",
+      "pdf_page": 24,
+      "printed_page": "not detected; PDF p. 24"
+    },
+    "302 PDF p. 24: 4.3. Case II: Paderborn University Bearing Dataset (a87d7a6cc496c35a:p24:302:6940b11a30b2)": {
+      "section": "302",
+      "pdf_page": 24,
+      "printed_page": "not detected; PDF p. 24"
+    },
+    "303 PDF p. 24: 4.3. Case II: Paderborn University Bearing Dataset (a87d7a6cc496c35a:p24:303:b8381e61b496)": {
+      "section": "303",
+      "pdf_page": 24,
+      "printed_page": "not detected; PDF p. 24"
+    },
+    "304 PDF p. 24: 4.3. Case II: Paderborn University Bearing Dataset (a87d7a6cc496c35a:p24:304:1613c0eef3b5)": {
+      "section": "304",
+      "pdf_page": 24,
+      "printed_page": "not detected; PDF p. 24"
+    },
+    "305 PDF p. 24: 4.3. Case II: Paderborn University Bearing Dataset (a87d7a6cc496c35a:p24:305:547a7eba19bf)": {
+      "section": "305",
+      "pdf_page": 24,
+      "printed_page": "not detected; PDF p. 24"
+    },
+    "306 PDF p. 24: 4.3. Case II: Paderborn University Bearing Dataset (a87d7a6cc496c35a:p24:306:c3869426fb14)": {
+      "section": "306",
+      "pdf_page": 24,
+      "printed_page": "not detected; PDF p. 24"
+    },
+    "307 PDF p. 24: 4.3. Case II: Paderborn University Bearing Dataset (a87d7a6cc496c35a:p24:307:bc2511f21b4a)": {
+      "section": "307",
+      "pdf_page": 24,
+      "printed_page": "not detected; PDF p. 24"
+    },
+    "308 PDF p. 25: 4.3. Case II: Paderborn University Bearing Dataset (a87d7a6cc496c35a:p25:308:fe863a54d610)": {
+      "section": "308",
+      "pdf_page": 25,
+      "printed_page": "not detected; PDF p. 25"
+    },
+    "309 PDF p. 25: 4.3. Case II: Paderborn University Bearing Dataset (a87d7a6cc496c35a:p25:309:736994c6ba23)": {
+      "section": "309",
+      "pdf_page": 25,
+      "printed_page": "not detected; PDF p. 25"
+    },
+    "310 PDF p. 25: 4.3. Case II: Paderborn University Bearing Dataset (a87d7a6cc496c35a:p25:310:4aa9f04d5052)": {
+      "section": "310",
+      "pdf_page": 25,
+      "printed_page": "not detected; PDF p. 25"
+    },
+    "311 PDF p. 25: 4.3. Case II: Paderborn University Bearing Dataset (a87d7a6cc496c35a:p25:311:8881d36c8545)": {
+      "section": "311",
+      "pdf_page": 25,
+      "printed_page": "not detected; PDF p. 25"
+    },
+    "312 PDF p. 25: 4.3. Case II: Paderborn University Bearing Dataset (a87d7a6cc496c35a:p25:312:a94d86718a3b)": {
+      "section": "312",
+      "pdf_page": 25,
+      "printed_page": "not detected; PDF p. 25"
+    },
+    "313 PDF p. 25: 4.3. Case II: Paderborn University Bearing Dataset (a87d7a6cc496c35a:p25:313:895631b38689)": {
+      "section": "313",
+      "pdf_page": 25,
+      "printed_page": "not detected; PDF p. 25"
+    },
+    "314 PDF p. 25: 4.3. Case II: Paderborn University Bearing Dataset (a87d7a6cc496c35a:p25:314:1af598e74df3)": {
+      "section": "314",
+      "pdf_page": 25,
+      "printed_page": "not detected; PDF p. 25"
+    },
+    "315 PDF p. 25: 4.3. Case II: Paderborn University Bearing Dataset (a87d7a6cc496c35a:p25:315:251a9fadbb77)": {
+      "section": "315",
+      "pdf_page": 25,
+      "printed_page": "not detected; PDF p. 25"
+    },
+    "316 PDF p. 25: 4.3. Case II: Paderborn University Bearing Dataset (a87d7a6cc496c35a:p25:316:4f57beafdbda)": {
+      "section": "316",
+      "pdf_page": 25,
+      "printed_page": "not detected; PDF p. 25"
+    },
+    "317 PDF p. 25: 4.3. Case II: Paderborn University Bearing Dataset (a87d7a6cc496c35a:p25:317:a1cc36fc7cef)": {
+      "section": "317",
+      "pdf_page": 25,
+      "printed_page": "not detected; PDF p. 25"
+    },
+    "318 PDF p. 25: 4.3. Case II: Paderborn University Bearing Dataset (a87d7a6cc496c35a:p25:318:3d74db3fb0b2)": {
+      "section": "318",
+      "pdf_page": 25,
+      "printed_page": "not detected; PDF p. 25"
+    },
+    "319 PDF p. 25: 4.3. Case II: Paderborn University Bearing Dataset (a87d7a6cc496c35a:p25:319:df3daa232ee2)": {
+      "section": "319",
+      "pdf_page": 25,
+      "printed_page": "not detected; PDF p. 25"
+    },
+    "320 PDF p. 25: 4.3. Case II: Paderborn University Bearing Dataset (a87d7a6cc496c35a:p25:320:3fd46f5bd117)": {
+      "section": "320",
+      "pdf_page": 25,
+      "printed_page": "not detected; PDF p. 25"
+    },
+    "321 PDF p. 25: 4.3. Case II: Paderborn University Bearing Dataset (a87d7a6cc496c35a:p25:321:42afa7f28ea2)": {
+      "section": "321",
+      "pdf_page": 25,
+      "printed_page": "not detected; PDF p. 25"
+    },
+    "322 PDF p. 25: 4.3. Case II: Paderborn University Bearing Dataset (a87d7a6cc496c35a:p25:322:74756e1c5d29)": {
+      "section": "322",
+      "pdf_page": 25,
+      "printed_page": "not detected; PDF p. 25"
+    },
+    "323 PDF p. 25: 4.3. Case II: Paderborn University Bearing Dataset (a87d7a6cc496c35a:p25:323:fbb7c134c8a6)": {
+      "section": "323",
+      "pdf_page": 25,
+      "printed_page": "not detected; PDF p. 25"
+    },
+    "324 PDF p. 25: 4.3. Case II: Paderborn University Bearing Dataset (a87d7a6cc496c35a:p25:324:1f2e4056a946)": {
+      "section": "324",
+      "pdf_page": 25,
+      "printed_page": "not detected; PDF p. 25"
+    },
+    "325 PDF p. 25: 4.3. Case II: Paderborn University Bearing Dataset (a87d7a6cc496c35a:p25:325:913bc4f4721e)": {
+      "section": "325",
+      "pdf_page": 25,
+      "printed_page": "not detected; PDF p. 25"
+    },
+    "326 PDF p. 25: 4.3. Case II: Paderborn University Bearing Dataset (a87d7a6cc496c35a:p25:326:57454d843f95)": {
+      "section": "326",
+      "pdf_page": 25,
+      "printed_page": "not detected; PDF p. 25"
+    },
+    "327 PDF p. 25: 4.3. Case II: Paderborn University Bearing Dataset (a87d7a6cc496c35a:p25:327:06d2852340bf)": {
+      "section": "327",
+      "pdf_page": 25,
+      "printed_page": "not detected; PDF p. 25"
+    },
+    "328 PDF p. 25: 4.3. Case II: Paderborn University Bearing Dataset (a87d7a6cc496c35a:p25:328:8be8a6b93994)": {
+      "section": "328",
+      "pdf_page": 25,
+      "printed_page": "not detected; PDF p. 25"
+    },
+    "329 PDF p. 25: 4.3. Case II: Paderborn University Bearing Dataset (a87d7a6cc496c35a:p25:329:a359b2d8795a)": {
+      "section": "329",
+      "pdf_page": 25,
+      "printed_page": "not detected; PDF p. 25"
+    },
+    "330 PDF p. 25: 4.3. Case II: Paderborn University Bearing Dataset (a87d7a6cc496c35a:p25:330:2cebad48ef18)": {
+      "section": "330",
+      "pdf_page": 25,
+      "printed_page": "not detected; PDF p. 25"
+    },
+    "331 PDF p. 25: 4.3. Case II: Paderborn University Bearing Dataset (a87d7a6cc496c35a:p25:331:177a03255220)": {
+      "section": "331",
+      "pdf_page": 25,
+      "printed_page": "not detected; PDF p. 25"
+    },
+    "332 PDF p. 25: 4.3. Case II: Paderborn University Bearing Dataset (a87d7a6cc496c35a:p25:332:b59d53065b7e)": {
+      "section": "332",
+      "pdf_page": 25,
+      "printed_page": "not detected; PDF p. 25"
+    },
+    "333 PDF p. 25: 4.3. Case II: Paderborn University Bearing Dataset (a87d7a6cc496c35a:p25:333:2678f516a839)": {
+      "section": "333",
+      "pdf_page": 25,
+      "printed_page": "not detected; PDF p. 25"
+    },
+    "334 PDF p. 25: 4.3. Case II: Paderborn University Bearing Dataset (a87d7a6cc496c35a:p25:334:f10ff261aa98)": {
+      "section": "334",
+      "pdf_page": 25,
+      "printed_page": "not detected; PDF p. 25"
+    },
+    "335 PDF p. 25: 4.3. Case II: Paderborn University Bearing Dataset (a87d7a6cc496c35a:p25:335:8ddfba556f56)": {
+      "section": "335",
+      "pdf_page": 25,
+      "printed_page": "not detected; PDF p. 25"
+    },
+    "336 PDF p. 25: 4.3. Case II: Paderborn University Bearing Dataset (a87d7a6cc496c35a:p25:336:83e7fabcd49d)": {
+      "section": "336",
+      "pdf_page": 25,
+      "printed_page": "not detected; PDF p. 25"
+    },
+    "337 PDF p. 25: 4.4. Case III: Real-Time Air Compressor Dataset (a87d7a6cc496c35a:p25:337:46ba259af521)": {
+      "section": "337",
+      "pdf_page": 25,
+      "printed_page": "not detected; PDF p. 25"
+    },
+    "338 PDF p. 26: 4.4. Case III: Real-Time Air Compressor Dataset (a87d7a6cc496c35a:p26:338:8477bc668baf)": {
+      "section": "338",
+      "pdf_page": 26,
+      "printed_page": "not detected; PDF p. 26"
+    },
+    "339 PDF p. 26: 4.4. Case III: Real-Time Air Compressor Dataset (a87d7a6cc496c35a:p26:339:e9f5cf59b578)": {
+      "section": "339",
+      "pdf_page": 26,
+      "printed_page": "not detected; PDF p. 26"
+    },
+    "340 PDF p. 26: 4.4. Case III: Real-Time Air Compressor Dataset (a87d7a6cc496c35a:p26:340:a45eacb52c99)": {
+      "section": "340",
+      "pdf_page": 26,
+      "printed_page": "not detected; PDF p. 26"
+    },
+    "341 PDF p. 26: 4.4. Case III: Real-Time Air Compressor Dataset (a87d7a6cc496c35a:p26:341:70887c3f00b4)": {
+      "section": "341",
+      "pdf_page": 26,
+      "printed_page": "not detected; PDF p. 26"
+    },
+    "342 PDF p. 26: 4.4. Case III: Real-Time Air Compressor Dataset (a87d7a6cc496c35a:p26:342:465ed95d5fe6)": {
+      "section": "342",
+      "pdf_page": 26,
+      "printed_page": "not detected; PDF p. 26"
+    },
+    "343 PDF p. 26: 4.4. Case III: Real-Time Air Compressor Dataset (a87d7a6cc496c35a:p26:343:1f63d3738b21)": {
+      "section": "343",
+      "pdf_page": 26,
+      "printed_page": "not detected; PDF p. 26"
+    },
+    "344 PDF p. 26: 4.4. Case III: Real-Time Air Compressor Dataset (a87d7a6cc496c35a:p26:344:d87d0886cd70)": {
+      "section": "344",
+      "pdf_page": 26,
+      "printed_page": "not detected; PDF p. 26"
+    },
+    "345 PDF p. 26: 4.4. Case III: Real-Time Air Compressor Dataset (a87d7a6cc496c35a:p26:345:e5a78aa5032b)": {
+      "section": "345",
+      "pdf_page": 26,
+      "printed_page": "not detected; PDF p. 26"
+    },
+    "346 PDF p. 26: 4.4. Case III: Real-Time Air Compressor Dataset (a87d7a6cc496c35a:p26:346:aa93f08334b3)": {
+      "section": "346",
+      "pdf_page": 26,
+      "printed_page": "not detected; PDF p. 26"
+    },
+    "347 PDF p. 26: 4.4. Case III: Real-Time Air Compressor Dataset (a87d7a6cc496c35a:p26:347:db92202d1500)": {
+      "section": "347",
+      "pdf_page": 26,
+      "printed_page": "not detected; PDF p. 26"
+    },
+    "348 PDF p. 26: 4.4. Case III: Real-Time Air Compressor Dataset (a87d7a6cc496c35a:p26:348:4bb28fc46704)": {
+      "section": "348",
+      "pdf_page": 26,
+      "printed_page": "not detected; PDF p. 26"
+    },
+    "349 PDF p. 26: 4.4. Case III: Real-Time Air Compressor Dataset (a87d7a6cc496c35a:p26:349:213d8d7699b3)": {
+      "section": "349",
+      "pdf_page": 26,
+      "printed_page": "not detected; PDF p. 26"
+    },
+    "350 PDF p. 26: 4.4. Case III: Real-Time Air Compressor Dataset (a87d7a6cc496c35a:p26:350:741e5ce7e0e5)": {
+      "section": "350",
+      "pdf_page": 26,
+      "printed_page": "not detected; PDF p. 26"
+    },
+    "351 PDF p. 26: 4.4. Case III: Real-Time Air Compressor Dataset (a87d7a6cc496c35a:p26:351:8c382f572282)": {
+      "section": "351",
+      "pdf_page": 26,
+      "printed_page": "not detected; PDF p. 26"
+    },
+    "352 PDF p. 26: 4.4. Case III: Real-Time Air Compressor Dataset (a87d7a6cc496c35a:p26:352:cf72607ef4c5)": {
+      "section": "352",
+      "pdf_page": 26,
+      "printed_page": "not detected; PDF p. 26"
+    },
+    "353 PDF p. 26: 4.4. Case III: Real-Time Air Compressor Dataset (a87d7a6cc496c35a:p26:353:64a6d94a2132)": {
+      "section": "353",
+      "pdf_page": 26,
+      "printed_page": "not detected; PDF p. 26"
+    },
+    "354 PDF p. 26: 4.4. Case III: Real-Time Air Compressor Dataset (a87d7a6cc496c35a:p26:354:86dbcb9b4183)": {
+      "section": "354",
+      "pdf_page": 26,
+      "printed_page": "not detected; PDF p. 26"
+    },
+    "355 PDF p. 26: 4.4. Case III: Real-Time Air Compressor Dataset (a87d7a6cc496c35a:p26:355:8c528de75d50)": {
+      "section": "355",
+      "pdf_page": 26,
+      "printed_page": "not detected; PDF p. 26"
+    },
+    "356 PDF p. 27: 4.4. Case III: Real-Time Air Compressor Dataset (a87d7a6cc496c35a:p27:356:cddf2f0ce6fd)": {
+      "section": "356",
+      "pdf_page": 27,
+      "printed_page": "not detected; PDF p. 27"
+    },
+    "357 PDF p. 27: 4.4. Case III: Real-Time Air Compressor Dataset (a87d7a6cc496c35a:p27:357:b61f9a1f4d0a)": {
+      "section": "357",
+      "pdf_page": 27,
+      "printed_page": "not detected; PDF p. 27"
+    },
+    "358 PDF p. 27: 4.4. Case III: Real-Time Air Compressor Dataset (a87d7a6cc496c35a:p27:358:303883abcc24)": {
+      "section": "358",
+      "pdf_page": 27,
+      "printed_page": "not detected; PDF p. 27"
+    },
+    "359 PDF p. 27: 4.4. Case III: Real-Time Air Compressor Dataset (a87d7a6cc496c35a:p27:359:22101b6608bc)": {
+      "section": "359",
+      "pdf_page": 27,
+      "printed_page": "not detected; PDF p. 27"
+    },
+    "360 PDF p. 27: 4.4. Case III: Real-Time Air Compressor Dataset (a87d7a6cc496c35a:p27:360:759d56171f32)": {
+      "section": "360",
+      "pdf_page": 27,
+      "printed_page": "not detected; PDF p. 27"
+    },
+    "361 PDF p. 27: 4.5. Noise Robustness and Cross-Condition Generalization (a87d7a6cc496c35a:p27:361:eab28707c6db)": {
+      "section": "361",
+      "pdf_page": 27,
+      "printed_page": "not detected; PDF p. 27"
+    },
+    "362 PDF p. 27: 4.5. Noise Robustness and Cross-Condition Generalization (a87d7a6cc496c35a:p27:362:5ac3be01ab24)": {
+      "section": "362",
+      "pdf_page": 27,
+      "printed_page": "not detected; PDF p. 27"
+    },
+    "363 PDF p. 27: 4.5. Noise Robustness and Cross-Condition Generalization (a87d7a6cc496c35a:p27:363:c93bbad171f9)": {
+      "section": "363",
+      "pdf_page": 27,
+      "printed_page": "not detected; PDF p. 27"
+    },
+    "364 PDF p. 28: 4.5. Noise Robustness and Cross-Condition Generalization (a87d7a6cc496c35a:p28:364:1376893e5e87)": {
+      "section": "364",
+      "pdf_page": 28,
+      "printed_page": "not detected; PDF p. 28"
+    },
+    "365 PDF p. 28: 4.5. Noise Robustness and Cross-Condition Generalization (a87d7a6cc496c35a:p28:365:ce80036432c5)": {
+      "section": "365",
+      "pdf_page": 28,
+      "printed_page": "not detected; PDF p. 28"
+    },
+    "366 PDF p. 28: 4.5. Noise Robustness and Cross-Condition Generalization (a87d7a6cc496c35a:p28:366:2090d810d0ff)": {
+      "section": "366",
+      "pdf_page": 28,
+      "printed_page": "not detected; PDF p. 28"
+    },
+    "367 PDF p. 28: 4.5. Noise Robustness and Cross-Condition Generalization (a87d7a6cc496c35a:p28:367:b02775b3a329)": {
+      "section": "367",
+      "pdf_page": 28,
+      "printed_page": "not detected; PDF p. 28"
+    },
+    "368 PDF p. 28: 4.5. Noise Robustness and Cross-Condition Generalization (a87d7a6cc496c35a:p28:368:39b9ee3848be)": {
+      "section": "368",
+      "pdf_page": 28,
+      "printed_page": "not detected; PDF p. 28"
+    },
+    "369 PDF p. 28: 4.5. Noise Robustness and Cross-Condition Generalization (a87d7a6cc496c35a:p28:369:c4b4b942605f)": {
+      "section": "369",
+      "pdf_page": 28,
+      "printed_page": "not detected; PDF p. 28"
+    },
+    "370 PDF p. 28: 4.5. Noise Robustness and Cross-Condition Generalization (a87d7a6cc496c35a:p28:370:aedf41e4627a)": {
+      "section": "370",
+      "pdf_page": 28,
+      "printed_page": "not detected; PDF p. 28"
+    },
+    "371 PDF p. 28: 4.5. Noise Robustness and Cross-Condition Generalization (a87d7a6cc496c35a:p28:371:0460287b44b8)": {
+      "section": "371",
+      "pdf_page": 28,
+      "printed_page": "not detected; PDF p. 28"
+    },
+    "372 PDF p. 28: 5. Conclusion (a87d7a6cc496c35a:p28:372:d119d98fca70)": {
+      "section": "372",
+      "pdf_page": 28,
+      "printed_page": "not detected; PDF p. 28"
+    },
+    "373 PDF p. 28: 5. Conclusion (a87d7a6cc496c35a:p28:373:793a57829283)": {
+      "section": "373",
+      "pdf_page": 28,
+      "printed_page": "not detected; PDF p. 28"
+    },
+    "374 PDF p. 29: 6. Declaration of generative AI in scientific writing (a87d7a6cc496c35a:p29:374:bf0e47a83b94)": {
+      "section": "374",
+      "pdf_page": 29,
+      "printed_page": "not detected; PDF p. 29"
+    }
+  },
+  "bibliography": {
+    "doi": "",
+    "source_id": "sha256:a87d7a6cc496c35a2a93ff79653f705e7885df17e3748d818005ddc32fc0ac03",
+    "title": "A Cycle-Consistent Generative Meta Learning Model Using Limited Data for Intelligent Fault Diagnosis",
+    "authors": [
+      "Wenjie Liao",
+      "Like Wu",
+      "Shihui Xu",
+      "Shigeru Fujimura"
+    ],
+    "year": 2026,
+    "publisher": "Not established",
+    "venue": "arXiv",
+    "license": "Not evaluated: local research policy",
+    "registry_endpoint": "",
+    "verified_at": "2026-12-22T07:48:38.272777+00:00",
+    "acceptance_policy": "local_research",
+    "verification_scope": "Audit core metadata matched to local PDF; license and registry not evaluated"
+  },
+  "modification_notice": "Front matter, reference section and trailing matter, repeated margins and extraction noise removed; whitespace/Unicode normalized; page-bounded chunks. Not technical approval.",
+  "content_type": "local_research_source_text"
+}

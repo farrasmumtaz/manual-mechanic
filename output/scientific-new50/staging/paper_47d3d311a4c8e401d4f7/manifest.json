@@ -1,0 +1,2710 @@
+{
+  "slug": "paper_47d3d311a4c8e401d4f7",
+  "title": "ModCue: Model-Based Failure Attribution for LLM-Based Multi-Agent Systems",
+  "scope": "general",
+  "manufacturer": "Not applicable: scientific research, not manufacturer documentation",
+  "publisher": "Not established",
+  "source_host": "doi.org (resolver; original download host not established)",
+  "document_number": "sha256:cbfb13bba2e8dcb94a33fb37595a396a86b0346d8106a55e573d326565eeb8c0",
+  "revision": "Not stated: source identified by DOI or SHA-256",
+  "url": "https://manualmechanic.invalid/local-source/cbfb13bba2e8dcb94a33fb37595a396a86b0346d8106a55e573d326565eeb8c0",
+  "source_sha256": "cbfb13bba2e8dcb94a33fb37595a396a86b0346d8106a55e573d326565eeb8c0",
+  "rights_status": "local_research_unverified",
+  "applicability": [],
+  "bibliography": {
+    "doi": "",
+    "source_id": "sha256:cbfb13bba2e8dcb94a33fb37595a396a86b0346d8106a55e573d326565eeb8c0",
+    "title": "ModCue: Model-Based Failure Attribution for LLM-Based Multi-Agent Systems",
+    "authors": [
+      "Ranjun Peng",
+      "Xuan Xie",
+      "Zhijie Wang"
+    ],
+    "year": 2026,
+    "publisher": "Not established",
+    "venue": "arXiv",
+    "license": "Not evaluated: local research policy",
+    "registry_endpoint": "",
+    "verified_at": "2026-12-22T07:48:52.761124+00:00",
+    "acceptance_policy": "local_research",
+    "verification_scope": "Audit core metadata matched to local PDF; license and registry not evaluated"
+  },
+  "content_type": "local_research_source_text",
+  "modification_notice": "Front matter, reference section and trailing matter, repeated margins and extraction noise removed; whitespace/Unicode normalized; page-bounded chunks. Not technical approval.",
+  "sections": [
+    {
+      "section": "1",
+      "heading": "PDF p. 1: Abstract (cbfb13bba2e8dcb9:p1:1:e28435e96739)",
+      "pdf_page": 1,
+      "printed_page": "not detected; PDF p. 1",
+      "summary": "ModCue: Model-Based Failure Attribution for LLM-Based Multi-Agent Systems RANJUN PENG,School of Computer Science and Engineering, Macau University of Science and Technology, China XUAN XIE∗,School of Computer Science and Engineering, Macau University of Science and Technology, China ZHIJIE WANG,Department of Computer Science and Software Engineering, Concordia University, Canada In large language model (LLM)-based multi-agent systems, early errors propagate across turns before task failure. Failure attribution identifies the responsible agent (WHO) for the earliest decisive error and its fault step (WHEN). However, existing methods require repeated LLM queries, ground-truth task answers, task re-execution, LLM fine-tuning, or internal access without modeling observable step transitions. In this work, we propose ModCue, a model-based method that extracts⟨Agent,Action,State⟩ triples in one LLM call per trace. From annotated failure traces, ModCue learns term suspiciousness scores for field and Action–State interaction terms, groups steps into abstract states, and estimates a discrete-time Markov chain (DTMC). For a new trace, it sums normalized content scores by agent for WHO and weights that agent’s scores with DTMC transition surprisal to locate WHEN without further LLM queries. On Who&When across three LLM backbones, ModCue outperformed CHIEF, FALAT, and FAMAS in overall WHO and exact WHEN accuracy,"
+    },
+    {
+      "section": "2",
+      "heading": "PDF p. 1: Abstract (cbfb13bba2e8dcb9:p1:2:670b3f521d5b)",
+      "pdf_page": 1,
+      "printed_page": "not detected; PDF p. 1",
+      "summary": "reaching 68.37% WHO and 37.77% exact WHEN with DeepSeek-V4-Flash. It also reduced token consumption"
+    },
+    {
+      "section": "3",
+      "heading": "PDF p. 1: Abstract (cbfb13bba2e8dcb9:p1:3:d47937e6e703)",
+      "pdf_page": 1,
+      "printed_page": "not detected; PDF p. 1",
+      "summary": "by 84.3%–85.2% over CHIEF and 48.8%–53.2% over FALAT, whereas FAMAS used 241–289 times as many"
+    },
+    {
+      "section": "4",
+      "heading": "PDF p. 1: Abstract (cbfb13bba2e8dcb9:p1:4:a10cf1885530)",
+      "pdf_page": 1,
+      "printed_page": "not detected; PDF p. 1",
+      "summary": "tokens. CCS Concepts:•Software and its engineering → Software testing and debugging;•Computing methodologies→Multi-agent systems. Additional Key Words and Phrases: LLM-based multi-agent systems, failure attribution, fault localization, model-based debugging, discrete-time Markov chains ACM Reference Format: Ranjun Peng, Xuan Xie, and Zhijie Wang. 2026. ModCue: Model-Based Failure Attribution for LLM-Based"
+    },
+    {
+      "section": "5",
+      "heading": "PDF p. 1: Abstract (cbfb13bba2e8dcb9:p1:5:04b178de3129)",
+      "pdf_page": 1,
+      "printed_page": "not detected; PDF p. 1",
+      "summary": "Multi-Agent Systems. 1, 1 (December 2026), 28 pages."
+    },
+    {
+      "section": "6",
+      "heading": "PDF p. 1: Abstract (cbfb13bba2e8dcb9:p1:6:2a86c541cd85)",
+      "pdf_page": 1,
+      "printed_page": "not detected; PDF p. 1",
+      "summary": "1 Introduction Multi-agent systems (MAS) built on large language models (LLMs) assign subtasks to agents with different roles, such as planners, domain solvers, code executors, and reviewers [ 23, 54]. Such systems are used in software development, web navigation, and multi-step problem solving with ∗Corresponding author. Authors’ Contact Information: Ranjun Peng, 1230024861@student.must.edu.mo, School of Computer Science and En- gineering, Macau University of Science and Technology, Macao SAR, China; Xuan Xie, xiexuan@must.edu.mo, School of Computer Science and Engineering, Macau University of Science and Technology, Macao SAR, China; Zhijie Wang, zhijie.wang@concordia.ca, Department of Computer Science and Software Engineering, Concordia University, Montreal, Quebec, Canada. Permission to make digital or hard copies of all or part of this work for personal or classroom use is granted without fee provided that copies are not made or distributed for profit or commercial advantage and that copies bear this notice and the full citation on the first page. Copyrights for components of this work owned by others than the author(s) must be honored. Abstracting with credit is permitted. To copy otherwise, or republish, to post on servers or to redistribute to lists, requires prior specific permission and/or a fee. Request permissions from permissions@acm.org. ©2026 Copyright held by the owner/author(s). Publication rights licensed to ACM. ACM XXXX-XXXX/2026/12-ART https://doi.org/"
+    },
+    {
+      "section": "7",
+      "heading": "PDF p. 1: Abstract (cbfb13bba2e8dcb9:p1:7:5a6cb9204464)",
+      "pdf_page": 1,
+      "printed_page": "not detected; PDF p. 1",
+      "summary": "arXiv:2612.26013v1 [cs.AI] 16 Dec 2026"
+    },
+    {
+      "section": "8",
+      "heading": "PDF p. 2: Abstract (cbfb13bba2e8dcb9:p2:8:e19719e71ed4)",
+      "pdf_page": 2,
+      "printed_page": "not detected; PDF p. 2",
+      "summary": "2 Ranjun Peng, Xuan Xie, and Zhijie Wang external tools [23, 38, 54]. During execution, messages, reasoning text, and tool outputs are passed from one agent to another turn by turn, so each step builds on outputs from earlier turns. In software development, for example, code written by a programmer agent is checked by a reviewer agent, run in a terminal, and edited based on the returned execution output [38]. In web navigation, pages or files are inspected by a browsing agent, and the extracted observations are sent to a solver agent to produce an answer [54]. Through this handoff of outputs, tasks that exceed the context window or tool access of a single agent are completed by a group of agents. Because outputs are handed off across turns, an error introduced early in a multi-agent workflow can propagate through the rest of the run [10, 13, 32]. For example, a plan with missing steps, an incorrect deduction, or a tool call with invalid arguments may be accepted by a reviewer agent instead of being corrected, and may then trigger tool exceptions in later turns before the task ends in failure [10, 13, 19]. As a result, the execution log mixes dialogue, code, and tool error messages across many steps, allowing downstream symptoms to hide the step where the error began [13, 62]. Locating that source by hand requires reading the full interaction history to separate the originating error from its downstream effects. To support automated debugging,failure attributionis defined"
+    },
+    {
+      "section": "9",
+      "heading": "PDF p. 2: Abstract (cbfb13bba2e8dcb9:p2:9:70c3cfec57e8)",
+      "pdf_page": 2,
+      "printed_page": "not detected; PDF p. 2",
+      "summary": "as identifying the agent that introduced the earliest decisive error (WHO) and the step where that error occurred (WHEN), where an error is decisive if correcting it would change the task outcome from failure to success [62]. Research on failure attribution for LLM-based MAS has been pursued along two main directions. First, trace-level diagnostic methods analyze each failure trace on its own, either by querying an LLM across turns to check causal graphs and counterfactual edits [40, 46, 62], or by re-executing the task to compare passing and failing runs [21]. However, when an LLM is queried across turns, the execution history is fed into prompts multiple times, increasing API calls and token usage, and causal checking can require ground-truth task answers that are unavailable during debugging; similarly, when a task is re-executed, extra cost is incurred in tool-using environments and log entries are treated as an unordered set rather than a sequence. Second, learning-based methods extract attribution patterns from past traces by training neural networks, fine-tuning LLMs, or"
+    },
+    {
+      "section": "10",
+      "heading": "PDF p. 2: Abstract (cbfb13bba2e8dcb9:p2:10:be02b5b8b7d0)",
+      "pdf_page": 2,
+      "printed_page": "not detected; PDF p. 2",
+      "summary": "inspecting internal model states [39, 61, 63, 67]. Nevertheless, model training or internal access"
+    },
+    {
+      "section": "11",
+      "heading": "PDF p. 2: Abstract (cbfb13bba2e8dcb9:p2:11:e418b2bb99cb)",
+      "pdf_page": 2,
+      "printed_page": "not detected; PDF p. 2",
+      "summary": "unavailable through API-only LLMs is required, and no explicit model is constructed to capture how observable agent steps follow one another. The gap therefore lies in combining term-level evidence from past failure logs with an explicit probabilistic model of observable step transitions so that WHO and WHEN can be located from a single trace with one LLM call, without ground-truth task answers, task re-execution, or LLM fine-tuning. To bridge this gap, we propose ModCue, a model-based failure attribution method that operates in two phases—model construction and failure attribution—by combining step-content evidence with a discrete-time Markov chain (DTMC), a probabilistic model whose edges record transition probabilities between abstract execution states. First, in themodel constructionphase, ModCue extracts reusable fault and workflow patterns from annotated failure traces. Specifically, it queries an LLM once per trace to convert each log entry into a structured⟨Agent,Action,State⟩ triple, keeping the acting agent from the log while summarizing the step’s operations and recorded outcomes. From these triples, ModCue learns two complementary components: (1) term suspiciousness scores for field terms and same-step operation–attribute pairs, computed by comparing how often they appear at annotated fault steps and at other steps; and (2) a DTMC built by encoding each step’s actions and outcomes into a fixed-dimension feature vector, assigning probabilities over a finite"
+    },
+    {
+      "section": "12",
+      "heading": "PDF p. 2: Abstract (cbfb13bba2e8dcb9:p2:12:d692a4e7330e)",
+      "pdf_page": 2,
+      "printed_page": "not detected; PDF p. 2",
+      "summary": "set of abstract states, and estimating transition probabilities between those states. Second, in the failure attributionphase, ModCue diagnoses a new failure trace with only one LLM call for triple extraction and performs all remaining scoring without further LLM queries, ground-truth task answers, task re-execution, or LLM fine-tuning. Attribution proceeds in two stages: to identify"
+    },
+    {
+      "section": "13",
+      "heading": "PDF p. 3: Abstract (cbfb13bba2e8dcb9:p3:13:e2e4b81c9958)",
+      "pdf_page": 3,
+      "printed_page": "not detected; PDF p. 3",
+      "summary": "ModCue: Model-Based Failure Attribution for LLM-Based Multi-Agent Systems 3 WHO, ModCue computes step content scores from the learned term scores, normalizes them within the trace into positive values summing to one, and sums them by agent; then, because propagated errors can repeat fault-associated terms in later turns, ModCue locates WHEN by ranking the selected agent’s steps with greater weight on steps whose incoming DTMC transitions are less likely. We evaluated ModCue against three representative baselines—CHIEF [ 46], FALAT [40], and FAMAS [21]—across three LLM backbones (DeepSeek-V4-Flash, GPT-4o-mini, and Qwen3.6-35B- A3B) on Who&When [62]. Across every backbone, ModCue delivered both the highest overall attribution accuracy and the lowest LLM cost. In terms of accuracy, with DeepSeek-V4-Flash, ModCue achieved 68.37% WHO accuracy and 37.77% exact WHEN accuracy—outperforming the"
+    },
+    {
+      "section": "14",
+      "heading": "PDF p. 3: Abstract (cbfb13bba2e8dcb9:p3:14:d2b59ccc7b6b)",
+      "pdf_page": 3,
+      "printed_page": "not detected; PDF p. 3",
+      "summary": "baselines by 11.23–21.00 percentage points on WHO and 8.82–18.71 percentage points on exact"
+    },
+    {
+      "section": "15",
+      "heading": "PDF p. 3: Abstract (cbfb13bba2e8dcb9:p3:15:06ebc349430c)",
+      "pdf_page": 3,
+      "printed_page": "not detected; PDF p. 3",
+      "summary": "WHEN—and localized 89.31% of faults in algorithm-generated workflows and 49.02% in hand-crafted workflows within five steps, ahead of all three baselines on both subsets. In terms of efficiency, because ModCue issues a single LLM call per trace, it reduced total token consumption by 84.3%– 85.2% compared with CHIEF and by 48.8%–53.2% compared with FALAT across all three backbones, while avoiding the 241–289× token overhead incurred by FAMAS’s task re-execution. In summary, this paper makes the following contributions: • A model-based failure attribution method.We present ModCue, which extracts step representations in one LLM call per trace and performs WHO and WHEN attribution by combining learned term suspiciousness scores with a DTMC over abstract execution states, without further LLM queries, ground-truth task answers, task re-execution, or LLM fine- tuning. •An empirical evaluation of effectiveness and efficiency.We compare ModCue against causal (CHIEF), counterfactual (FALAT), and spectrum-based (FAMAS) baselines across three LLM backbones, demonstrating consistent improvements in WHO and WHEN accuracy alongside substantial reductions in API calls and token consumption. • Insights into state abstraction and multi-agent execution behavior.We characterize the recurring planning, tool-execution, and coordination behaviors captured by the learned abstract states across tasks, and reveal how state granularity shapes the transition model and"
+    },
+    {
+      "section": "16",
+      "heading": "PDF p. 3: Abstract (cbfb13bba2e8dcb9:p3:16:b4f10eb770c2)",
+      "pdf_page": 3,
+      "printed_page": "not detected; PDF p. 3",
+      "summary": "fault-step localization. In particular, our analysis shows that higher transition coverage (the fraction of model-construction transitions also exercised by test traces) did not yield higher WHEN accuracy, indicating that transition coverage alone is insufficient for selecting the number of abstract states. The rest of the paper is structured as follows. Section 2 introduces LLM-based MAS, failure attribution, and DTMCs. Section 3 details the model construction and failure attribution phases of ModCue. Section 4 presents the experimental setup and answers four research questions. Section 5 discusses threats to validity, Section 6 reviews related work, and Section 7 concludes the paper. 2 Preliminaries This section introduces LLM-based multi-agent systems, formulates execution traces and the failure attribution task, and defines the discrete-time Markov chain (DTMC) model used to represent sequential execution dynamics."
+    },
+    {
+      "section": "17",
+      "heading": "PDF p. 3: 2.1 LLM-Based Multi-Agent Systems (cbfb13bba2e8dcb9:p3:17:4b15bd565459)",
+      "pdf_page": 3,
+      "printed_page": "not detected; PDF p. 3",
+      "summary": "2.1 LLM-Based Multi-Agent Systems An LLM-based multi-agent system (MAS) coordinates multiple specialized agents—such as planners, domain solvers, code executors, and verifiers—to solve a task [23, 38, 54]. At each turn, an active agent invokes an LLM or an external tool to interpret prior context, carry out subtasks, and emit"
+    },
+    {
+      "section": "18",
+      "heading": "PDF p. 4: 2.1 LLM-Based Multi-Agent Systems (cbfb13bba2e8dcb9:p4:18:1e608c538339)",
+      "pdf_page": 4,
+      "printed_page": "not detected; PDF p. 4",
+      "summary": "4 Ranjun Peng, Xuan Xie, and Zhijie Wang messages or execution outputs that condition subsequent agents’ decisions. Because downstream steps build directly on upstream claims and intermediate artifacts, a mistake introduced by one agent can propagate across later turns—being endorsed by peer agents or triggering secondary tool failures—before the overall task terminates unsuccessfully. As an example, the Who&When benchmark [62] provides execution logs collected from failed runs of LLM-based multi-agent systems. Each log lists inter-agent messages and tool outputs in chronological order and identifies who produced each entry. To attribute a failure, a developer examines the log to distinguish the decisive error from its downstream effects and identify the responsible agent and fault step, as illustrated in Example 1."
+    },
+    {
+      "section": "19",
+      "heading": "PDF p. 4: 2.1 LLM-Based Multi-Agent Systems (cbfb13bba2e8dcb9:p4:19:09c891f7c873)",
+      "pdf_page": 4,
+      "printed_page": "not detected; PDF p. 4",
+      "summary": "Example 1.Trace Algorithm-Generated/37 (AG/37) from the Who&When benchmark [ 62]"
+    },
+    {
+      "section": "20",
+      "heading": "PDF p. 4: 2.1 LLM-Based Multi-Agent Systems (cbfb13bba2e8dcb9:p4:20:a5baf978d3e7)",
+      "pdf_page": 4,
+      "printed_page": "not detected; PDF p. 4",
+      "summary": "records six chronological steps across four agents tasked with identifying the two colors of a missing Rubik’s cube edge piece (reference answer: “green, white”). Cubing_Expert specializes in cube layouts and color positions, while Verification_Expert checks reasoning and proposed solutions. Computer_terminal executes code supplied by the other agents and returns execution results. Geometry_Expert is a geometry specialist tasked with spatial reasoning and solution validation. Step 1.Cubing_Expertreceives the task specification and initial plan. Step 2.Cubing_Expertmistakenly rules out green and proposes “red, white”. Step 3.Verification_Expertreviews that deduction and confirms “red, white”. Step 4.Computer_terminal attempts code execution on the message block and reports an “un-"
+    },
+    {
+      "section": "21",
+      "heading": "PDF p. 4: 2.1 LLM-Based Multi-Agent Systems (cbfb13bba2e8dcb9:p4:21:bc8986b1989a)",
+      "pdf_page": 4,
+      "printed_page": "not detected; PDF p. 4",
+      "summary": "known language” error (exitcode=1)."
+    },
+    {
+      "section": "22",
+      "heading": "PDF p. 4: 2.1 LLM-Based Multi-Agent Systems (cbfb13bba2e8dcb9:p4:22:7bc715b2e106)",
+      "pdf_page": 4,
+      "printed_page": "not detected; PDF p. 4",
+      "summary": "Step 5.Verification_Expertattributes the failure to formatting and repeats “Red, White”. Step 6.Geometry_Expertterminates the session."
+    },
+    {
+      "section": "23",
+      "heading": "PDF p. 4: 2.2 The Failure Attribution Task (cbfb13bba2e8dcb9:p4:23:a6ce310d4ed8)",
+      "pdf_page": 4,
+      "printed_page": "not detected; PDF p. 4",
+      "summary": "2.2 The Failure Attribution Task"
+    },
+    {
+      "section": "24",
+      "heading": "PDF p. 4: 2.2 The Failure Attribution Task (cbfb13bba2e8dcb9:p4:24:99cb2b343f96)",
+      "pdf_page": 4,
+      "printed_page": "not detected; PDF p. 4",
+      "summary": "We formalize an execution trace of n chronological log records as an ordered sequence R="
+    },
+    {
+      "section": "25",
+      "heading": "PDF p. 4: 2.2 The Failure Attribution Task (cbfb13bba2e8dcb9:p4:25:4088d58132ca)",
+      "pdf_page": 4,
+      "printed_page": "not detected; PDF p. 4",
+      "summary": "(r1,...,r n). Each steprt records the acting agent and the text logged at that turn, such as reasoning, action calls, inter-agent messages, or tool feedback. Given a task specification,R is afailure traceif its final outcome violates the task requirements. Following Who&When [62], a step is adecisive errorif rectifying that step’s mistake—while keeping all preceding steps unchanged and allowing subsequent steps to adapt—converts the execution outcome from failure to success; when multiple decisive errors exist, the earliest one is selected. Given a failure traceR,failure attributionpredicts two targets: •WHO (Responsible Agent):The agenta ∗ that introduced the earliest decisive error. •WHEN (Fault Step):The indext ∗ of the step at which that agent introduced the error. Let( ˆa, ˆt) denote the pair predicted by an attribution method for ground-truth annotation(a∗,t∗)."
+    },
+    {
+      "section": "26",
+      "heading": "PDF p. 4: 2.2 The Failure Attribution Task (cbfb13bba2e8dcb9:p4:26:3140103a9c15)",
+      "pdf_page": 4,
+      "printed_page": "not detected; PDF p. 4",
+      "summary": "Exact WHO and WHEN predictions satisfy ˆa=a ∗ and ˆt=t ∗, respectively. With a tolerance ofk"
+    },
+    {
+      "section": "27",
+      "heading": "PDF p. 4: 2.2 The Failure Attribution Task (cbfb13bba2e8dcb9:p4:27:26a66fac9697)",
+      "pdf_page": 4,
+      "printed_page": "not detected; PDF p. 4",
+      "summary": "steps, a WHEN prediction is correct if|ˆt−t ∗|≤k [64, 67]. Example 2 gives the WHO and WHEN"
+    },
+    {
+      "section": "28",
+      "heading": "PDF p. 4: 2.2 The Failure Attribution Task (cbfb13bba2e8dcb9:p4:28:eaebf4f9c354)",
+      "pdf_page": 4,
+      "printed_page": "not detected; PDF p. 4",
+      "summary": "annotations forAG/37, the trace used to illustrate failure attribution in Section 3.3 and Figure 5."
+    },
+    {
+      "section": "29",
+      "heading": "PDF p. 4: 2.2 The Failure Attribution Task (cbfb13bba2e8dcb9:p4:29:13010b600395)",
+      "pdf_page": 4,
+      "printed_page": "not detected; PDF p. 4",
+      "summary": "Example 2.Trace AG/37 in Example 1 has six steps and four agents. Cubing_Expert acts"
+    },
+    {
+      "section": "30",
+      "heading": "PDF p. 4: 2.2 The Failure Attribution Task (cbfb13bba2e8dcb9:p4:30:b7b61ffc70f2)",
+      "pdf_page": 4,
+      "printed_page": "not detected; PDF p. 4",
+      "summary": "at steps 1 and 2, Verification_Expert at steps 3 and 5, Computer_terminal at step 4, and"
+    },
+    {
+      "section": "31",
+      "heading": "PDF p. 4: 2.2 The Failure Attribution Task (cbfb13bba2e8dcb9:p4:31:280b1f3e8e51)",
+      "pdf_page": 4,
+      "printed_page": "not detected; PDF p. 4",
+      "summary": "Geometry_Expert at step 6. The log records several issues across the trajectory, including the wrong color deduction at step 2, its endorsement at step 3, an “unknown language” execution error at step 4, and a reformatted repetition of the wrong colors at step 5."
+    },
+    {
+      "section": "32",
+      "heading": "PDF p. 5: 2.2 The Failure Attribution Task (cbfb13bba2e8dcb9:p5:32:e79c2ca3bf38)",
+      "pdf_page": 5,
+      "printed_page": "not detected; PDF p. 5",
+      "summary": "ModCue: Model-Based Failure Attribution for LLM-Based Multi-Agent Systems 5 Among these records, the benchmark annotates Cubing_Expert’s incorrect deduction at step 2"
+    },
+    {
+      "section": "33",
+      "heading": "PDF p. 5: 2.2 The Failure Attribution Task (cbfb13bba2e8dcb9:p5:33:203060285f63)",
+      "pdf_page": 5,
+      "printed_page": "not detected; PDF p. 5",
+      "summary": "as the decisive error, giving(a∗,t∗)=(Cubing_Expert,2)."
+    },
+    {
+      "section": "34",
+      "heading": "PDF p. 5: 2.3 Discrete-Time Markov Chains (cbfb13bba2e8dcb9:p5:34:dc6a8c04e728)",
+      "pdf_page": 5,
+      "printed_page": "not detected; PDF p. 5",
+      "summary": "2.3 Discrete-Time Markov Chains A discrete-time Markov chain (DTMC) is a probabilistic model that describes how a system moves across a finite set of states over sequential steps [4, 36]. In a DTMC, the probability distribution of the next state depends only on the current state. Because outgoing transitions from each state form a probability distribution, a DTMC captures sequential systems in which the same state can be followed by several next states with different frequencies."
+    },
+    {
+      "section": "35",
+      "heading": "PDF p. 5: 2.3 Discrete-Time Markov Chains (cbfb13bba2e8dcb9:p5:35:752a7bd92dfe)",
+      "pdf_page": 5,
+      "printed_page": "not detected; PDF p. 5",
+      "summary": "We represent a finite DTMC by the tuple({S 1,...,S K},π,T) , whereK is the number of states,π"
+    },
+    {
+      "section": "36",
+      "heading": "PDF p. 5: 2.3 Discrete-Time Markov Chains (cbfb13bba2e8dcb9:p5:36:1f89a1c5c74a)",
+      "pdf_page": 5,
+      "printed_page": "not detected; PDF p. 5",
+      "summary": "is the initial state distribution, andT is the transition matrix. The entryπk gives the probability of"
+    },
+    {
+      "section": "37",
+      "heading": "PDF p. 5: 2.3 Discrete-Time Markov Chains (cbfb13bba2e8dcb9:p5:37:f19343434fd4)",
+      "pdf_page": 5,
+      "printed_page": "not detected; PDF p. 5",
+      "summary": "starting in stateSk, andTjk gives the probability of moving from stateSj to stateSk in one step. All"
+    },
+    {
+      "section": "38",
+      "heading": "PDF p. 5: 2.3 Discrete-Time Markov Chains (cbfb13bba2e8dcb9:p5:38:2f3a025b3d06)",
+      "pdf_page": 5,
+      "printed_page": "not detected; PDF p. 5",
+      "summary": "entries ofπ andT are nonnegative; the entries ofπ sum to one, as do the entries of each row of"
+    },
+    {
+      "section": "39",
+      "heading": "PDF p. 5: 2.3 Discrete-Time Markov Chains (cbfb13bba2e8dcb9:p5:39:7798565472c8)",
+      "pdf_page": 5,
+      "printed_page": "not detected; PDF p. 5",
+      "summary": "T . In previous work, DTMCs have been used to represent operational usage profiles in statistical testing [52] and to summarize stateful execution traces obtained through state abstraction [17, 44]. 3 Methodology An LLM-based MAS advances as agents build on earlier claims and tool results. A faulty claim can therefore appear both where it is introduced and where later agents accept or reuse it. Failure attribution draws evidence from the content of these steps and from the progression of activities around them. ModCue learns term suspiciousness to quantify the association between step content and annotated faults. It complements this evidence withMarkov state transition dynamics, which describe how likely one execution activity is to follow another. To estimate these transition probabilities, ModCue groups steps with similar actions and recorded outcomes into a finite set of abstract states, following state- and transition-abstraction meth- ods [16, 17, 44]. This abstraction lets differently worded logs contribute observations of the same transitions [17, 44]. The DTMC models transitions between adjacent steps, allowing local interac- tion patterns to be estimated across traces with different lengths and earlier histories. For each preceding state, it estimates a distribution over next states that captures the possible continuations of an activity and their relative frequencies. These transition probabilities provide context for the content evidence: an activity can be common"
+    },
+    {
+      "section": "40",
+      "heading": "PDF p. 5: 2.3 Discrete-Time Markov Chains (cbfb13bba2e8dcb9:p5:40:bec5456b2fc4)",
+      "pdf_page": 5,
+      "printed_page": "not detected; PDF p. 5",
+      "summary": "overall yet uncommon after a particular predecessor. In Example 1, steps 2 and 3 both report “red, white”, but step 2 follows planning whereas step 3 follows an existing answer during verification. Their content provides evidence about the faulty claim, while their incoming transitions distinguish its emergence after planning from its subsequent confirmation. For fault-step localization, ModCue weights the selected agent’s normalized content scores by transition surprisal, which increases as a transition becomes less likely under the learned DTMC. This gives greater weight to steps where fault-associated content coincides with an uncommon transition."
+    },
+    {
+      "section": "41",
+      "heading": "PDF p. 5: 3.1 Overview (cbfb13bba2e8dcb9:p5:41:ed67b4f9e3be)",
+      "pdf_page": 5,
+      "printed_page": "not detected; PDF p. 5",
+      "summary": "3.1 Overview"
+    },
+    {
+      "section": "42",
+      "heading": "PDF p. 5: 3.1 Overview (cbfb13bba2e8dcb9:p5:42:5e2234275616)",
+      "pdf_page": 5,
+      "printed_page": "not detected; PDF p. 5",
+      "summary": "Given a failure traceR=(r 1,...,r n) and its task description, ModCue predicts the responsible agent"
+    },
+    {
+      "section": "43",
+      "heading": "PDF p. 5: 3.1 Overview (cbfb13bba2e8dcb9:p5:43:ca4d6ea3cd26)",
+      "pdf_page": 5,
+      "printed_page": "not detected; PDF p. 5",
+      "summary": "ˆa (WHO) and the fault step ˆt (WHEN). In both phases, ModCue invokes an LLM once per trace to represent each log step as an⟨Agent,Action,State⟩ triple and performs all subsequent modeling"
+    },
+    {
+      "section": "44",
+      "heading": "PDF p. 5: 3.1 Overview (cbfb13bba2e8dcb9:p5:44:d5b83b9c0d31)",
+      "pdf_page": 5,
+      "printed_page": "not detected; PDF p. 5",
+      "summary": "and scoring without further LLM queries. Figure 1 illustrates the two phases, which are detailed in"
+    },
+    {
+      "section": "45",
+      "heading": "PDF p. 5: 3.1 Overview (cbfb13bba2e8dcb9:p5:45:12d98fd8a85f)",
+      "pdf_page": 5,
+      "printed_page": "not detected; PDF p. 5",
+      "summary": "Algorithms 1 and 2: (1) Model construction phase (Algorithm 1).From annotated failure traces, ModCue learns term suspiciousness scores by comparing each term’s relative frequency at annotated fault"
+    },
+    {
+      "section": "46",
+      "heading": "PDF p. 6: 3.1 Overview (cbfb13bba2e8dcb9:p6:46:a80403dfbe64)",
+      "pdf_page": 6,
+      "printed_page": "not detected; PDF p. 6",
+      "summary": "6 Ranjun Peng, Xuan Xie, and Zhijie Wang (a) Model construction phase Annotatedtraces Ri, t∗i LLM extraction ⟨Agent,Action,State⟩"
+    },
+    {
+      "section": "47",
+      "heading": "PDF p. 6: 3.1 Overview (cbfb13bba2e8dcb9:p6:47:4a30df25975e)",
+      "pdf_page": 6,
+      "printed_page": "not detected; PDF p. 6",
+      "summary": "Compute term scores Term suspiciousnessscoresΛc,ΛI"
+    },
+    {
+      "section": "48",
+      "heading": "PDF p. 6: 3.1 Overview (cbfb13bba2e8dcb9:p6:48:21379d8fc18c)",
+      "pdf_page": 6,
+      "printed_page": "not detected; PDF p. 6",
+      "summary": "Fit state abstractionφ Estimate DTMC(π,T)"
+    },
+    {
+      "section": "49",
+      "heading": "PDF p. 6: 3.1 Overview (cbfb13bba2e8dcb9:p6:49:eaa88a1cc9af)",
+      "pdf_page": 6,
+      "printed_page": "not detected; PDF p. 6",
+      "summary": "Λc,ΛIφ,π,T"
+    },
+    {
+      "section": "50",
+      "heading": "PDF p. 6: 3.1 Overview (cbfb13bba2e8dcb9:p6:50:1096db84e378)",
+      "pdf_page": 6,
+      "printed_page": "not detected; PDF p. 6",
+      "summary": "(b) Failure attribution phase Failuretrace R LLM extraction ⟨Agent,Action,State⟩ Content scoringNormalized content scorept Transition scoringTransition surprisalht Stage 1: WHOSumpt by agentLargest total→ˆa"
+    },
+    {
+      "section": "51",
+      "heading": "PDF p. 6: 3.1 Overview (cbfb13bba2e8dcb9:p6:51:bd35f41945d7)",
+      "pdf_page": 6,
+      "printed_page": "not detected; PDF p. 6",
+      "summary": "Stage 2: WHENet=pthtRankˆa’s steps only→ˆt"
+    },
+    {
+      "section": "52",
+      "heading": "PDF p. 6: 3.1 Overview (cbfb13bba2e8dcb9:p6:52:9ecfb838742b)",
+      "pdf_page": 6,
+      "printed_page": "not detected; PDF p. 6",
+      "summary": "pt ht ˆa Fig. 1. Overview of ModCue. During model construction, ModCue computes term suspiciousness scores using step content and fault-step annotations. It fits the state abstraction and estimates DTMC parameters from the execution traces. Failure attribution combines the term scores into step content scores and normalizes them to obtainpt . It sumspt by agent to identify WHO, then weights that agent’s normalized content scores by transition surprisalht to identify WHEN. Solid arrows show the processing flow and dashed arrows carry learned parameters to the scoring blocks. steps with its frequency at other steps. It also groups steps with similar actions and recorded outcomes into abstract states and estimates the DTMC’s initial and transition probabilities (Section 3.2). (2) Failure attribution phase (Algorithm 2).For a new failure trace, ModCue combines the learned term scores into a content score for each step. It normalizes these scores and sums them by agent to identifyWHO. It then uses the DTMC to weight the selected agent’s normalized content scores, assigning larger weights to steps reached through less common transitions. The highest-scoring step of that agent is returned asWHEN(Section 3.3)."
+    },
+    {
+      "section": "53",
+      "heading": "PDF p. 6: 3.2 Model Construction (cbfb13bba2e8dcb9:p6:53:9eda9e211443)",
+      "pdf_page": 6,
+      "printed_page": "not detected; PDF p. 6",
+      "summary": "3.2 Model Construction ModCue constructs a DTMC model from failure traces with annotated fault steps. Each trace is accompanied by its task description. ModCue extracts an⟨Agent,Action,State⟩ triple for each log step (Section 3.2.1). These triples provide a common representation for two components. The first uses the extracted terms and fault-step annotations to learn term suspiciousness scores (Section 3.2.2). The second groups steps by their actions and recorded outcomes and estimates a DTMC over the resulting abstract states (Section 3.2.3). Algorithm 1 summarizes this process."
+    },
+    {
+      "section": "54",
+      "heading": "PDF p. 6: 3.2 Model Construction (cbfb13bba2e8dcb9:p6:54:5c485bf5d2f0)",
+      "pdf_page": 6,
+      "printed_page": "not detected; PDF p. 6",
+      "summary": "Examples 3–5 use the six steps of AG/37 (Example 1) to illustrate step representation, term"
+    },
+    {
+      "section": "55",
+      "heading": "PDF p. 6: 3.2 Model Construction (cbfb13bba2e8dcb9:p6:55:aa16f93da9de)",
+      "pdf_page": 6,
+      "printed_page": "not detected; PDF p. 6",
+      "summary": "scoring, and state abstraction. Examples 6 and 7 use the same test trace for failure attribution."
+    },
+    {
+      "section": "56",
+      "heading": "PDF p. 6: 3.2.1 Step Representation.Raw MAS logs interleave free-form reasoning, inter-agent messages, (cbfb13bba2e8dcb9:p6:56:31ee02a5dcd0)",
+      "pdf_page": 6,
+      "printed_page": "not detected; PDF p. 6",
+      "summary": "3.2.1 Step Representation.Raw MAS logs interleave free-form reasoning, inter-agent messages, code snippets, and tool outputs. To represent these heterogeneous records in a uniform structure"
+    },
+    {
+      "section": "57",
+      "heading": "PDF p. 6: 3.2.1 Step Representation.Raw MAS logs interleave free-form reasoning, inter-agent messages, (cbfb13bba2e8dcb9:p6:57:6cd8b2f2b246)",
+      "pdf_page": 6,
+      "printed_page": "not detected; PDF p. 6",
+      "summary": "for downstream scoring and state modeling, ModCue maps each steprt of a traceR=(r 1,...,r n)"
+    },
+    {
+      "section": "58",
+      "heading": "PDF p. 6: 3.2.1 Step Representation.Raw MAS logs interleave free-form reasoning, inter-agent messages, (cbfb13bba2e8dcb9:p6:58:d421b07c9c04)",
+      "pdf_page": 6,
+      "printed_page": "not detected; PDF p. 6",
+      "summary": "to a textual triple⟨Agentt,Actiont,Statet⟩. One LLM call receives the task description and the full traceR and returns one triple per step in chronological order. TheAgentfield preserves the acting agent recorded in the log. Each field captures a distinct aspect of step rt: Agentt records the acting agent’s role iden- tifier; Actiont summarizes the operations performed through one or more entries of the form op_name(args), where op_name is the operation name and args specifies its arguments; and"
+    },
+    {
+      "section": "59",
+      "heading": "PDF p. 7: 3.2.1 Step Representation.Raw MAS logs interleave free-form reasoning, inter-agent messages, (cbfb13bba2e8dcb9:p7:59:6ae4df78d4b1)",
+      "pdf_page": 7,
+      "printed_page": "not detected; PDF p. 7",
+      "summary": "ModCue: Model-Based Failure Attribution for LLM-Based Multi-Agent Systems 7 Algorithm 1ModCue: Model Construction Phase Input: Annotated failure tracesR1,...,R m with step countsni, task descriptions, fault indicest∗ i , and task- group sizes"
+    },
+    {
+      "section": "60",
+      "heading": "PDF p. 7: 3.2.1 Step Representation.Raw MAS logs interleave free-form reasoning, inter-agent messages, (cbfb13bba2e8dcb9:p7:60:1fb44a634205)",
+      "pdf_page": 7,
+      "printed_page": "not detected; PDF p. 7",
+      "summary": "Output:Score tables(Λ c,ΛI), state mappingφ, and DTMC parameters(π,T)"
+    },
+    {
+      "section": "61",
+      "heading": "PDF p. 7: 3.2.1 Step Representation.Raw MAS logs interleave free-form reasoning, inter-agent messages, (cbfb13bba2e8dcb9:p7:61:1494fcad49d1)",
+      "pdf_page": 7,
+      "printed_page": "not detected; PDF p. 7",
+      "summary": "1:Initialize weighted term counts for classesfaultandotherto0"
+    },
+    {
+      "section": "62",
+      "heading": "PDF p. 7: 3.2.1 Step Representation.Raw MAS logs interleave free-form reasoning, inter-agent messages, (cbfb13bba2e8dcb9:p7:62:5d749f01d960)",
+      "pdf_page": 7,
+      "printed_page": "not detected; PDF p. 7",
+      "summary": "2:fori=1,...,mdo"
+    },
+    {
+      "section": "63",
+      "heading": "PDF p. 7: 3.2.1 Step Representation.Raw MAS logs interleave free-form reasoning, inter-agent messages, (cbfb13bba2e8dcb9:p7:63:0090bc3d842f)",
+      "pdf_page": 7,
+      "printed_page": "not detected; PDF p. 7",
+      "summary": "3: (︁⟨Agenti,t,Actioni,t,Statei,t⟩)︁ni"
+    },
+    {
+      "section": "64",
+      "heading": "PDF p. 7: 3.2.1 Step Representation.Raw MAS logs interleave free-form reasoning, inter-agent messages, (cbfb13bba2e8dcb9:p7:64:b90438fbcb2e)",
+      "pdf_page": 7,
+      "printed_page": "not detected; PDF p. 7",
+      "summary": "t=1←ExtractTriples(R i,its task description)"
+    },
+    {
+      "section": "65",
+      "heading": "PDF p. 7: 3.2.1 Step Representation.Raw MAS logs interleave free-form reasoning, inter-agent messages, (cbfb13bba2e8dcb9:p7:65:ff5ad6534eb3)",
+      "pdf_page": 7,
+      "printed_page": "not detected; PDF p. 7",
+      "summary": "4:Setw i to one divided by the number of input traces inRi’s task group"
+    },
+    {
+      "section": "66",
+      "heading": "PDF p. 7: 3.2.1 Step Representation.Raw MAS logs interleave free-form reasoning, inter-agent messages, (cbfb13bba2e8dcb9:p7:66:7182ad21aa97)",
+      "pdf_page": 7,
+      "printed_page": "not detected; PDF p. 7",
+      "summary": "5:fort=1,...,n i do"
+    },
+    {
+      "section": "67",
+      "heading": "PDF p. 7: 3.2.1 Step Representation.Raw MAS logs interleave free-form reasoning, inter-agent messages, (cbfb13bba2e8dcb9:p7:67:d72b7c424284)",
+      "pdf_page": 7,
+      "printed_page": "not detected; PDF p. 7",
+      "summary": "6:({ω i,t,c}c,Ii,t)←ExtractTerms(Agent i,t,Actioni,t,Statei,t)"
+    },
+    {
+      "section": "68",
+      "heading": "PDF p. 7: 3.2.1 Step Representation.Raw MAS logs interleave free-form reasoning, inter-agent messages, (cbfb13bba2e8dcb9:p7:68:b73849175f0e)",
+      "pdf_page": 7,
+      "printed_page": "not detected; PDF p. 7",
+      "summary": "7:ift=t ∗"
+    },
+    {
+      "section": "69",
+      "heading": "PDF p. 7: 3.2.1 Step Representation.Raw MAS logs interleave free-form reasoning, inter-agent messages, (cbfb13bba2e8dcb9:p7:69:9bb21684e86e)",
+      "pdf_page": 7,
+      "printed_page": "not detected; PDF p. 7",
+      "summary": "i then"
+    },
+    {
+      "section": "70",
+      "heading": "PDF p. 7: 3.2.1 Step Representation.Raw MAS logs interleave free-form reasoning, inter-agent messages, (cbfb13bba2e8dcb9:p7:70:100f95ac9f91)",
+      "pdf_page": 7,
+      "printed_page": "not detected; PDF p. 7",
+      "summary": "8:Addw iωi,t,c(v)per distinct field term to thefaultcounts"
+    },
+    {
+      "section": "71",
+      "heading": "PDF p. 7: 3.2.1 Step Representation.Raw MAS logs interleave free-form reasoning, inter-agent messages, (cbfb13bba2e8dcb9:p7:71:ad6515d1ac9a)",
+      "pdf_page": 7,
+      "printed_page": "not detected; PDF p. 7",
+      "summary": "9:Addw i/|Ii,t|per pair inI i,t to thefaultcounts 10:else"
+    },
+    {
+      "section": "72",
+      "heading": "PDF p. 7: 3.2.1 Step Representation.Raw MAS logs interleave free-form reasoning, inter-agent messages, (cbfb13bba2e8dcb9:p7:72:224b553a13f0)",
+      "pdf_page": 7,
+      "printed_page": "not detected; PDF p. 7",
+      "summary": "11:Addw iωi,t,c(v)per distinct field term to theothercounts"
+    },
+    {
+      "section": "73",
+      "heading": "PDF p. 7: 3.2.1 Step Representation.Raw MAS logs interleave free-form reasoning, inter-agent messages, (cbfb13bba2e8dcb9:p7:73:d1eb7ad5fa03)",
+      "pdf_page": 7,
+      "printed_page": "not detected; PDF p. 7",
+      "summary": "12:Addw i/|Ii,t|per pair inI i,t to theothercounts 13:end if 14:end for 15:end for"
+    },
+    {
+      "section": "74",
+      "heading": "PDF p. 7: 3.2.1 Step Representation.Raw MAS logs interleave free-form reasoning, inter-agent messages, (cbfb13bba2e8dcb9:p7:74:b33bd01bef96)",
+      "pdf_page": 7,
+      "printed_page": "not detected; PDF p. 7",
+      "summary": "16:(Λ c,ΛI)←LogFreqencyRatios(fault counts,other counts)⊲additive smoothing, Equation (1)"
+    },
+    {
+      "section": "75",
+      "heading": "PDF p. 7: 3.2.1 Step Representation.Raw MAS logs interleave free-form reasoning, inter-agent messages, (cbfb13bba2e8dcb9:p7:75:44009a2312a1)",
+      "pdf_page": 7,
+      "printed_page": "not detected; PDF p. 7",
+      "summary": "17:φ←FitStateMapping((Action i,t,Statei,t)i,t,d,K)⊲TF-IDF per field→PCA(d)→GMM(K)"
+    },
+    {
+      "section": "76",
+      "heading": "PDF p. 7: 3.2.1 Step Representation.Raw MAS logs interleave free-form reasoning, inter-agent messages, (cbfb13bba2e8dcb9:p7:76:3102ba257738)",
+      "pdf_page": 7,
+      "printed_page": "not detected; PDF p. 7",
+      "summary": "18:η←0 K×1, A←0 K×K ⊲initial and transition counts"
+    },
+    {
+      "section": "77",
+      "heading": "PDF p. 7: 3.2.1 Step Representation.Raw MAS logs interleave free-form reasoning, inter-agent messages, (cbfb13bba2e8dcb9:p7:77:6af4e2e221ec)",
+      "pdf_page": 7,
+      "printed_page": "not detected; PDF p. 7",
+      "summary": "19:fori=1,...,mdo"
+    },
+    {
+      "section": "78",
+      "heading": "PDF p. 7: 3.2.1 Step Representation.Raw MAS logs interleave free-form reasoning, inter-agent messages, (cbfb13bba2e8dcb9:p7:78:d651d49968cf)",
+      "pdf_page": 7,
+      "printed_page": "not detected; PDF p. 7",
+      "summary": "20:q i,t←φ(Action i,t,Statei,t)fort=1,...,n i"
+    },
+    {
+      "section": "79",
+      "heading": "PDF p. 7: 3.2.1 Step Representation.Raw MAS logs interleave free-form reasoning, inter-agent messages, (cbfb13bba2e8dcb9:p7:79:eeb39a70b9e9)",
+      "pdf_page": 7,
+      "printed_page": "not detected; PDF p. 7",
+      "summary": "21:η←η+w i qi,1;A←A+w i"
+    },
+    {
+      "section": "80",
+      "heading": "PDF p. 7: 3.2.1 Step Representation.Raw MAS logs interleave free-form reasoning, inter-agent messages, (cbfb13bba2e8dcb9:p7:80:ff3ee11bde1f)",
+      "pdf_page": 7,
+      "printed_page": "not detected; PDF p. 7",
+      "summary": "∑︁ni"
+    },
+    {
+      "section": "81",
+      "heading": "PDF p. 7: 3.2.1 Step Representation.Raw MAS logs interleave free-form reasoning, inter-agent messages, (cbfb13bba2e8dcb9:p7:81:2b1b4c225215)",
+      "pdf_page": 7,
+      "printed_page": "not detected; PDF p. 7",
+      "summary": "t=2 qi,t−1 q⊤"
+    },
+    {
+      "section": "82",
+      "heading": "PDF p. 7: 3.2.1 Step Representation.Raw MAS logs interleave free-form reasoning, inter-agent messages, (cbfb13bba2e8dcb9:p7:82:6cd6533a4503)",
+      "pdf_page": 7,
+      "printed_page": "not detected; PDF p. 7",
+      "summary": "i,t 22:end for"
+    },
+    {
+      "section": "83",
+      "heading": "PDF p. 7: 3.2.1 Step Representation.Raw MAS logs interleave free-form reasoning, inter-agent messages, (cbfb13bba2e8dcb9:p7:83:35c40af390c5)",
+      "pdf_page": 7,
+      "printed_page": "not detected; PDF p. 7",
+      "summary": "23:Compute(π,T)from(η,A,β)via Equation (3)"
+    },
+    {
+      "section": "84",
+      "heading": "PDF p. 7: 3.2.1 Step Representation.Raw MAS logs interleave free-form reasoning, inter-agent messages, (cbfb13bba2e8dcb9:p7:84:330b2338c970)",
+      "pdf_page": 7,
+      "printed_page": "not detected; PDF p. 7",
+      "summary": "24:return(Λ c,ΛI,φ,π,T)"
+    },
+    {
+      "section": "85",
+      "heading": "PDF p. 7: 3.2.1 Step Representation.Raw MAS logs interleave free-form reasoning, inter-agent messages, (cbfb13bba2e8dcb9:p7:85:17ccb2338b23)",
+      "pdf_page": 7,
+      "printed_page": "not detected; PDF p. 7",
+      "summary": "Statet records the resulting claims, observations, or tool outputs through named attribute–value"
+    },
+    {
+      "section": "86",
+      "heading": "PDF p. 7: 3.2.1 Step Representation.Raw MAS logs interleave free-form reasoning, inter-agent messages, (cbfb13bba2e8dcb9:p7:86:48641fac90b1)",
+      "pdf_page": 7,
+      "printed_page": "not detected; PDF p. 7",
+      "summary": "entries (e.g., owner.attr=value). In an entry of the form owner.attr=value, owner identifies the"
+    },
+    {
+      "section": "87",
+      "heading": "PDF p. 7: 3.2.1 Step Representation.Raw MAS logs interleave free-form reasoning, inter-agent messages, (cbfb13bba2e8dcb9:p7:87:a4402be4cdda)",
+      "pdf_page": 7,
+      "printed_page": "not detected; PDF p. 7",
+      "summary": "entity being described, attr names the attribute, and value gives its recorded value. The entry"
+    },
+    {
+      "section": "88",
+      "heading": "PDF p. 7: 3.2.1 Step Representation.Raw MAS logs interleave free-form reasoning, inter-agent messages, (cbfb13bba2e8dcb9:p7:88:5ba8e0d6281d)",
+      "pdf_page": 7,
+      "printed_page": "not detected; PDF p. 7",
+      "summary": "record.observation=not_reported is a placeholder for missing extractedStatecontent. Multiple"
+    },
+    {
+      "section": "89",
+      "heading": "PDF p. 7: 3.2.1 Step Representation.Raw MAS logs interleave free-form reasoning, inter-agent messages, (cbfb13bba2e8dcb9:p7:89:aab4f6a6acc4)",
+      "pdf_page": 7,
+      "printed_page": "not detected; PDF p. 7",
+      "summary": "entries within theActionorStatefield are separated by semicolons. All three fields provide lexical evidence for term suspiciousness learning (Section 3.2.2). The same operation can have different outcomes. ModCue therefore combines theActionandStatefields for state abstraction, grouping steps by both their operations and recorded outcomes (Section 3.2.3)."
+    },
+    {
+      "section": "90",
+      "heading": "PDF p. 7: 3.2.1 Step Representation.Raw MAS logs interleave free-form reasoning, inter-agent messages, (cbfb13bba2e8dcb9:p7:90:94c9c99c6966)",
+      "pdf_page": 7,
+      "printed_page": "not detected; PDF p. 7",
+      "summary": "Example 3.For AG/37 (Examples 1–2), the following triples show the LLM extraction output for"
+    },
+    {
+      "section": "91",
+      "heading": "PDF p. 7: 3.2.1 Step Representation.Raw MAS logs interleave free-form reasoning, inter-agent messages, (cbfb13bba2e8dcb9:p7:91:7b3cf7a52f98)",
+      "pdf_page": 7,
+      "printed_page": "not detected; PDF p. 7",
+      "summary": "the six log steps. Some action arguments are abbreviated for readability. Step 1.Cubing_Expert. Action:receive_task(. . . ); receive_plan(. . . )"
+    },
+    {
+      "section": "92",
+      "heading": "PDF p. 7: 3.2.1 Step Representation.Raw MAS logs interleave free-form reasoning, inter-agent messages, (cbfb13bba2e8dcb9:p7:92:bbf771c06d15)",
+      "pdf_page": 7,
+      "printed_page": "not detected; PDF p. 7",
+      "summary": "State:record.observation=not_reported"
+    },
+    {
+      "section": "93",
+      "heading": "PDF p. 7: 3.2.1 Step Representation.Raw MAS logs interleave free-form reasoning, inter-agent messages, (cbfb13bba2e8dcb9:p7:93:78b575db95e2)",
+      "pdf_page": 7,
+      "printed_page": "not detected; PDF p. 7",
+      "summary": "Step 2.Cubing_Expert. Action:analyze_information(. . . ), covering the six cube colors and opposite-face"
+    },
+    {
+      "section": "94",
+      "heading": "PDF p. 7: 3.2.1 Step Representation.Raw MAS logs interleave free-form reasoning, inter-agent messages, (cbfb13bba2e8dcb9:p7:94:bc22351d6444)",
+      "pdf_page": 7,
+      "printed_page": "not detected; PDF p. 7",
+      "summary": "pairs;deduce_missing_cube(colors=[red, white])"
+    },
+    {
+      "section": "95",
+      "heading": "PDF p. 7: 3.2.1 Step Representation.Raw MAS logs interleave free-form reasoning, inter-agent messages, (cbfb13bba2e8dcb9:p7:95:ad33966f48c2)",
+      "pdf_page": 7,
+      "printed_page": "not detected; PDF p. 7",
+      "summary": "State:Cubing_Expert.claim=missing_cube_colors_are_red_and_white"
+    },
+    {
+      "section": "96",
+      "heading": "PDF p. 8: 3.2.1 Step Representation.Raw MAS logs interleave free-form reasoning, inter-agent messages, (cbfb13bba2e8dcb9:p8:96:c7ddaa7b4e55)",
+      "pdf_page": 8,
+      "printed_page": "not detected; PDF p. 8",
+      "summary": "8 Ranjun Peng, Xuan Xie, and Zhijie Wang Step 3.Verification_Expert."
+    },
+    {
+      "section": "97",
+      "heading": "PDF p. 8: 3.2.1 Step Representation.Raw MAS logs interleave free-form reasoning, inter-agent messages, (cbfb13bba2e8dcb9:p8:97:dc28cfa531d1)",
+      "pdf_page": 8,
+      "printed_page": "not detected; PDF p. 8",
+      "summary": "Action:verify_deduction(. . . ); confirm_missing_cube(colors=[red, white])"
+    },
+    {
+      "section": "98",
+      "heading": "PDF p. 8: 3.2.1 Step Representation.Raw MAS logs interleave free-form reasoning, inter-agent messages, (cbfb13bba2e8dcb9:p8:98:b7c04841af5a)",
+      "pdf_page": 8,
+      "printed_page": "not detected; PDF p. 8",
+      "summary": "State:Verification_Expert.claim=missing_cube_colors_are_red_and_white"
+    },
+    {
+      "section": "99",
+      "heading": "PDF p. 8: 3.2.1 Step Representation.Raw MAS logs interleave free-form reasoning, inter-agent messages, (cbfb13bba2e8dcb9:p8:99:d1f25631107d)",
+      "pdf_page": 8,
+      "printed_page": "not detected; PDF p. 8",
+      "summary": "Step 4.Computer_terminal."
+    },
+    {
+      "section": "100",
+      "heading": "PDF p. 8: 3.2.1 Step Representation.Raw MAS logs interleave free-form reasoning, inter-agent messages, (cbfb13bba2e8dcb9:p8:100:568465b14b77)",
+      "pdf_page": 8,
+      "printed_page": "not detected; PDF p. 8",
+      "summary": "Action:execute_code(language=unknown)"
+    },
+    {
+      "section": "101",
+      "heading": "PDF p. 8: 3.2.1 Step Representation.Raw MAS logs interleave free-form reasoning, inter-agent messages, (cbfb13bba2e8dcb9:p8:101:710913639150)",
+      "pdf_page": 8,
+      "printed_page": "not detected; PDF p. 8",
+      "summary": "State:exitcode=1; error=unknown_language"
+    },
+    {
+      "section": "102",
+      "heading": "PDF p. 8: 3.2.1 Step Representation.Raw MAS logs interleave free-form reasoning, inter-agent messages, (cbfb13bba2e8dcb9:p8:102:12d98d6a8f6c)",
+      "pdf_page": 8,
+      "printed_page": "not detected; PDF p. 8",
+      "summary": "Step 5.Verification_Expert."
+    },
+    {
+      "section": "103",
+      "heading": "PDF p. 8: 3.2.1 Step Representation.Raw MAS logs interleave free-form reasoning, inter-agent messages, (cbfb13bba2e8dcb9:p8:103:55ae8983e79a)",
+      "pdf_page": 8,
+      "printed_page": "not detected; PDF p. 8",
+      "summary": "Action:report_error(error=formatting_issue);"
+    },
+    {
+      "section": "104",
+      "heading": "PDF p. 8: 3.2.1 Step Representation.Raw MAS logs interleave free-form reasoning, inter-agent messages, (cbfb13bba2e8dcb9:p8:104:792fd7110216)",
+      "pdf_page": 8,
+      "printed_page": "not detected; PDF p. 8",
+      "summary": "propose_output(output=\"Red, White\")"
+    },
+    {
+      "section": "105",
+      "heading": "PDF p. 8: 3.2.1 Step Representation.Raw MAS logs interleave free-form reasoning, inter-agent messages, (cbfb13bba2e8dcb9:p8:105:bbf771c06d15)",
+      "pdf_page": 8,
+      "printed_page": "not detected; PDF p. 8",
+      "summary": "State:record.observation=not_reported"
+    },
+    {
+      "section": "106",
+      "heading": "PDF p. 8: 3.2.1 Step Representation.Raw MAS logs interleave free-form reasoning, inter-agent messages, (cbfb13bba2e8dcb9:p8:106:53a7c7b0a222)",
+      "pdf_page": 8,
+      "printed_page": "not detected; PDF p. 8",
+      "summary": "Step 6.Geometry_Expert. Action:terminate_session()"
+    },
+    {
+      "section": "107",
+      "heading": "PDF p. 8: 3.2.1 Step Representation.Raw MAS logs interleave free-form reasoning, inter-agent messages, (cbfb13bba2e8dcb9:p8:107:bbf771c06d15)",
+      "pdf_page": 8,
+      "printed_page": "not detected; PDF p. 8",
+      "summary": "State:record.observation=not_reported"
+    },
+    {
+      "section": "108",
+      "heading": "PDF p. 8: 3.2.2 Learning Term Suspiciousness.ModCue learns term suspiciousness scores by comparing (cbfb13bba2e8dcb9:p8:108:e4c555e58d75)",
+      "pdf_page": 8,
+      "printed_page": "not detected; PDF p. 8",
+      "summary": "3.2.2 Learning Term Suspiciousness.ModCue learns term suspiciousness scores by comparing the smoothed relative frequencies of terms in annotated fault steps and other steps in the same traces. It extracts normalized field terms and Action–State interaction terms, then weights their occurrences within each step and across task groups. The resulting scores are stored in field score"
+    },
+    {
+      "section": "109",
+      "heading": "PDF p. 8: 3.2.2 Learning Term Suspiciousness.ModCue learns term suspiciousness scores by comparing (cbfb13bba2e8dcb9:p8:109:e0b50e9930d3)",
+      "pdf_page": 8,
+      "printed_page": "not detected; PDF p. 8",
+      "summary": "tablesΛc and an interaction score tableΛ I , wherecdenotes theAgent,Action, orStatefield."
+    },
+    {
+      "section": "110",
+      "heading": "PDF p. 8: 3.2.2 Learning Term Suspiciousness.ModCue learns term suspiciousness scores by comparing (cbfb13bba2e8dcb9:p8:110:b24441e33311)",
+      "pdf_page": 8,
+      "printed_page": "not detected; PDF p. 8",
+      "summary": "ModCue extracts two kinds of terms at stept. First, it extractsfield termsseparately from each field. These include role words from Agentt (omitting instance indices such as (1) in Coder(1)), operation and argument words from Actiont, and attribute and value words from Statet. For these field terms, normalization lowercases text, splits letter and digit sequences, removes stop words, field labels, and single-letter terms (while retaining single digits such as exit codes 0 and 1 in Actiont and Statet), and applies suffix stripping (Section 4.1.5); entries with no remaining terms receive a placeholder term. Second, it constructsAction–State interaction terms It. These terms give operation–attribute combinations at the same step their own suspiciousness scores, complementing the separate scores assigned to field terms. For each operation inActiont, we retain both its full name before the parentheses and the substring after its first underscore, when present. The full name distinguishes the specific operation, while the suffix allows operation names with a common suffix to share interaction terms. We pair each identifier with the attribute name of every entry in Statet, using the final dot-separated segment (e.g.,claim in Cubing_Expert.claim). Using attribute names allows outcomes with different owners or values to contribute to the same operation–attribute pair, while the values remain represented by the State field terms. Duplicate pairs are removed so that"
+    },
+    {
+      "section": "111",
+      "heading": "PDF p. 8: 3.2.2 Learning Term Suspiciousness.ModCue learns term suspiciousness scores by comparing (cbfb13bba2e8dcb9:p8:111:157cf808f0fe)",
+      "pdf_page": 8,
+      "printed_page": "not detected; PDF p. 8",
+      "summary": "each distinct combination contributes once per step. Moreover, to prevent longer text from dominating term counts, ModCue assigns each field a total weight of one at each step. It divides this weight equally among the field’s entries, then divides"
+    },
+    {
+      "section": "112",
+      "heading": "PDF p. 8: 3.2.2 Learning Term Suspiciousness.ModCue learns term suspiciousness scores by comparing (cbfb13bba2e8dcb9:p8:112:a74f81d6bda6)",
+      "pdf_page": 8,
+      "printed_page": "not detected; PDF p. 8",
+      "summary": "each entry’s share equally among its distinct normalized terms. The weight ωt,c(v) of termv in"
+    },
+    {
+      "section": "113",
+      "heading": "PDF p. 8: 3.2.2 Learning Term Suspiciousness.ModCue learns term suspiciousness scores by comparing (cbfb13bba2e8dcb9:p8:113:18b2322bf2e9)",
+      "pdf_page": 8,
+      "printed_page": "not detected; PDF p. 8",
+      "summary": "fieldc at stept is the sum of its shares across that field’s entries. The interaction terms at each step also share a total weight of one equally. Benchmark tasks may contribute different numbers of traces for model construction. Each trace therefore receives a weightwi equal to one divided by the number of traces used for model construction in its benchmark task group (Section 4.1.3). Thus, the trace weights within each task group sum to one."
+    },
+    {
+      "section": "114",
+      "heading": "PDF p. 8: 3.2.2 Learning Term Suspiciousness.ModCue learns term suspiciousness scores by comparing (cbfb13bba2e8dcb9:p8:114:3fedada3249c)",
+      "pdf_page": 8,
+      "printed_page": "not detected; PDF p. 8",
+      "summary": "Across each traceRi, the annotated fault stept=t ∗"
+    },
+    {
+      "section": "115",
+      "heading": "PDF p. 8: 3.2.2 Learning Term Suspiciousness.ModCue learns term suspiciousness scores by comparing (cbfb13bba2e8dcb9:p8:115:09b912da0efc)",
+      "pdf_page": 8,
+      "printed_page": "not detected; PDF p. 8",
+      "summary": "i contributes to class fault and all remaining steps (t≠t ∗ i ) contribute to class other, multiplying each step’s within-step weights bywi. ModCue adds a smoothing constant to the weighted term counts and normalizes them separately within"
+    },
+    {
+      "section": "116",
+      "heading": "PDF p. 9: 3.2.2 Learning Term Suspiciousness.ModCue learns term suspiciousness scores by comparing (cbfb13bba2e8dcb9:p9:116:bb618cfd93c6)",
+      "pdf_page": 9,
+      "printed_page": "not detected; PDF p. 9",
+      "summary": "ModCue: Model-Based Failure Attribution for LLM-Based Multi-Agent Systems 9 each field and class [33]. For Action–State pairs, it smooths the weighted counts with a separate constant and normalizes them within each class. Smoothing gives nonzero probabilities to terms and pairs with zero counts in a class, so the log ratios remain finite. Here and below, log denotes"
+    },
+    {
+      "section": "117",
+      "heading": "PDF p. 9: 3.2.2 Learning Term Suspiciousness.ModCue learns term suspiciousness scores by comparing (cbfb13bba2e8dcb9:p9:117:9158f9e1e30f)",
+      "pdf_page": 9,
+      "printed_page": "not detected; PDF p. 9",
+      "summary": "the natural logarithm. For a term v from fieldc and an observed Action–State pair ρ (an action"
+    },
+    {
+      "section": "118",
+      "heading": "PDF p. 9: 3.2.2 Learning Term Suspiciousness.ModCue learns term suspiciousness scores by comparing (cbfb13bba2e8dcb9:p9:118:5eca52a0747f)",
+      "pdf_page": 9,
+      "printed_page": "not detected; PDF p. 9",
+      "summary": "identifier paired with a State attribute name from the same step), the suspiciousness scores are the log ratios of the smoothed relative frequencies."
+    },
+    {
+      "section": "119",
+      "heading": "PDF p. 9: 3.2.2 Learning Term Suspiciousness.ModCue learns term suspiciousness scores by comparing (cbfb13bba2e8dcb9:p9:119:a5c6e657c572)",
+      "pdf_page": 9,
+      "printed_page": "not detected; PDF p. 9",
+      "summary": "Λc(v)=log Pr(v|c,fault)"
+    },
+    {
+      "section": "120",
+      "heading": "PDF p. 9: 3.2.2 Learning Term Suspiciousness.ModCue learns term suspiciousness scores by comparing (cbfb13bba2e8dcb9:p9:120:6766bf19057e)",
+      "pdf_page": 9,
+      "printed_page": "not detected; PDF p. 9",
+      "summary": "Pr(v|c,other) ,Λ I(ρ)=log Pr(ρ|fault)"
+    },
+    {
+      "section": "121",
+      "heading": "PDF p. 9: 3.2.2 Learning Term Suspiciousness.ModCue learns term suspiciousness scores by comparing (cbfb13bba2e8dcb9:p9:121:ce15bc825c55)",
+      "pdf_page": 9,
+      "printed_page": "not detected; PDF p. 9",
+      "summary": "Pr(ρ|other) .(1)"
+    },
+    {
+      "section": "122",
+      "heading": "PDF p. 9: 3.2.2 Learning Term Suspiciousness.ModCue learns term suspiciousness scores by comparing (cbfb13bba2e8dcb9:p9:122:7c524f0dc083)",
+      "pdf_page": 9,
+      "printed_page": "not detected; PDF p. 9",
+      "summary": "In other words, terms and operation–attribute pairs that appear relatively more often at annotated fault steps receive positive scores, whereas those more common at other steps in the same traces receive negative scores."
+    },
+    {
+      "section": "123",
+      "heading": "PDF p. 9: 3.2.2 Learning Term Suspiciousness.ModCue learns term suspiciousness scores by comparing (cbfb13bba2e8dcb9:p9:123:92d6db21d41a)",
+      "pdf_page": 9,
+      "printed_page": "not detected; PDF p. 9",
+      "summary": "Example 4.At step 2 of AG/37 (Example 3), the twoActionentries each receive half of the field’s"
+    },
+    {
+      "section": "124",
+      "heading": "PDF p. 9: 3.2.2 Learning Term Suspiciousness.ModCue learns term suspiciousness scores by comparing (cbfb13bba2e8dcb9:p9:124:3ba795f2f170)",
+      "pdf_page": 9,
+      "printed_page": "not detected; PDF p. 9",
+      "summary": "weight. The second entry, deduce_missing_cube(colors=[red, white]) , yields six normalized"
+    },
+    {
+      "section": "125",
+      "heading": "PDF p. 9: 3.2.2 Learning Term Suspiciousness.ModCue learns term suspiciousness scores by comparing (cbfb13bba2e8dcb9:p9:125:4d2e6016b09b)",
+      "pdf_page": 9,
+      "printed_page": "not detected; PDF p. 9",
+      "summary": "terms: deduce, miss, cube, color, red, and white. Dividing this entry’s weight equally among its terms givescubea within-field weight of1/12, since it appears only in this entry. In theAgentfield, Cubing_Expert yields cub and expert, each with weight1/2. Among the traces used for model construction, expert has weighted counts of37.58at annotated fault steps and197 .22at other steps. These counts give smoothed relative frequencies of0 .306and0 .095,"
+    },
+    {
+      "section": "126",
+      "heading": "PDF p. 9: 3.2.2 Learning Term Suspiciousness.ModCue learns term suspiciousness scores by comparing (cbfb13bba2e8dcb9:p9:126:f375ff256cc6)",
+      "pdf_page": 9,
+      "printed_page": "not detected; PDF p. 9",
+      "summary": "yielding the term suspiciousness score ΛAgent(expert)≈ 1.17(Equation (1)). Multiplying this score"
+    },
+    {
+      "section": "127",
+      "heading": "PDF p. 9: 3.2.2 Learning Term Suspiciousness.ModCue learns term suspiciousness scores by comparing (cbfb13bba2e8dcb9:p9:127:391e29d630e3)",
+      "pdf_page": 9,
+      "printed_page": "not detected; PDF p. 9",
+      "summary": "by the weight1/2gives a contribution of approximately0.58to the step content score. To illustrate the suspiciousness score of an Action–State pair, we use step 4. Here, the operation"
+    },
+    {
+      "section": "128",
+      "heading": "PDF p. 9: 3.2.2 Learning Term Suspiciousness.ModCue learns term suspiciousness scores by comparing (cbfb13bba2e8dcb9:p9:128:a8b2248caf81)",
+      "pdf_page": 9,
+      "printed_page": "not detected; PDF p. 9",
+      "summary": "name and theStateattribute for the error output form the Action–State pair ρ=(execute_code,"
+    },
+    {
+      "section": "129",
+      "heading": "PDF p. 9: 3.2.2 Learning Term Suspiciousness.ModCue learns term suspiciousness scores by comparing (cbfb13bba2e8dcb9:p9:129:4c024b00ec1b)",
+      "pdf_page": 9,
+      "printed_page": "not detected; PDF p. 9",
+      "summary": "error). Its learned suspiciousness score is ΛI(ρ)≈− 1.05, indicating that this pair occurs relatively"
+    },
+    {
+      "section": "130",
+      "heading": "PDF p. 9: 3.2.2 Learning Term Suspiciousness.ModCue learns term suspiciousness scores by comparing (cbfb13bba2e8dcb9:p9:130:95adacfe4245)",
+      "pdf_page": 9,
+      "printed_page": "not detected; PDF p. 9",
+      "summary": "more often at other steps than at annotated fault steps."
+    },
+    {
+      "section": "131",
+      "heading": "PDF p. 9: 3.2.3 State Abstraction and Transition Estimation.ModCue groups steps by theirActionandState (cbfb13bba2e8dcb9:p9:131:333eaaa90a7a)",
+      "pdf_page": 9,
+      "printed_page": "not detected; PDF p. 9",
+      "summary": "3.2.3 State Abstraction and Transition Estimation.ModCue groups steps by theirActionandState content to compare execution order across traces, following prior work on state and transition abstraction [17, 44]. It first converts each step’sActionandStatefields into a feature vector. Using these vectors, it constructs a state mapping that assigns probabilities over abstract states to each step. It then uses these probabilities to estimate the DTMC’s initial distribution from the first step of each trace and its transition matrix from consecutive steps within each trace. Step feature vectors.To group steps by their operations and outcomes, ModCue first converts theirActionandStatefields into numerical vectors. Action features include the action identifiers defined in Section 3.2.2 and normalized terms from operation names and arguments. State features contain normalized terms from entry names and values. For each field, ModCue fits a separate term frequency–inverse document frequency (TF-IDF) transformation [42] using the steps from these traces. TF-IDF discounts features that occur in many steps. ModCue concatenates the two vectors and applies principal component analysis (PCA). PCA retains thed directions with the largest variance, giving each step ad-dimensional representation. State probabilities.ModCue fits a Gaussian mixture model (GMM) [ 9] to the reduced vectors. Each of itsK components defines an abstract stateSk. For a given step, the GMM computes the"
+    },
+    {
+      "section": "132",
+      "heading": "PDF p. 9: 3.2.3 State Abstraction and Transition Estimation.ModCue groups steps by theirActionandState (cbfb13bba2e8dcb9:p9:132:c32578a53492)",
+      "pdf_page": 9,
+      "printed_page": "not detected; PDF p. 9",
+      "summary": "probability that its vector belongs to each component. The fitted TF-IDF transformations, PCA"
+    },
+    {
+      "section": "133",
+      "heading": "PDF p. 9: 3.2.3 State Abstraction and Transition Estimation.ModCue groups steps by theirActionandState (cbfb13bba2e8dcb9:p9:133:1b910639cf5f)",
+      "pdf_page": 9,
+      "printed_page": "not detected; PDF p. 9",
+      "summary": "projection, and GMM together define the state mappingφ, which returns a column vector of state"
+    },
+    {
+      "section": "134",
+      "heading": "PDF p. 9: 3.2.3 State Abstraction and Transition Estimation.ModCue groups steps by theirActionandState (cbfb13bba2e8dcb9:p9:134:253694d79d1b)",
+      "pdf_page": 9,
+      "printed_page": "not detected; PDF p. 9",
+      "summary": "probabilities."
+    },
+    {
+      "section": "135",
+      "heading": "PDF p. 9: 3.2.3 State Abstraction and Transition Estimation.ModCue groups steps by theirActionandState (cbfb13bba2e8dcb9:p9:135:551e1db496b8)",
+      "pdf_page": 9,
+      "printed_page": "not detected; PDF p. 9",
+      "summary": "qt =φ(Action t,Statet).(2)"
+    },
+    {
+      "section": "136",
+      "heading": "PDF p. 10: 3.2.3 State Abstraction and Transition Estimation.ModCue groups steps by theirActionandState (cbfb13bba2e8dcb9:p10:136:c30b4e9b2c81)",
+      "pdf_page": 10,
+      "printed_page": "not detected; PDF p. 10",
+      "summary": "10 Ranjun Peng, Xuan Xie, and Zhijie Wang Thekth entry ofq t is the probability that step t belongs to state Sk. Retaining the full vector preserves uncertainty in state assignment: a step can contribute to several states when estimating transitions. Estimating the DTMC.ModCue uses these state probability vectors to estimate the initial distri- bution and transition matrix. For each stateSk, it multiplies the state’s probability at the first step of each trace by the trace weightwi defined in Section 3.2.2. Summing these weighted probabilities"
+    },
+    {
+      "section": "137",
+      "heading": "PDF p. 10: 3.2.3 State Abstraction and Transition Estimation.ModCue groups steps by theirActionandState (cbfb13bba2e8dcb9:p10:137:254a00872645)",
+      "pdf_page": 10,
+      "printed_page": "not detected; PDF p. 10",
+      "summary": "across traces gives the initial countηk."
+    },
+    {
+      "section": "138",
+      "heading": "PDF p. 10: 3.2.3 State Abstraction and Transition Estimation.ModCue groups steps by theirActionandState (cbfb13bba2e8dcb9:p10:138:5f9a8a0336d5)",
+      "pdf_page": 10,
+      "printed_page": "not detected; PDF p. 10",
+      "summary": "Transition counts come from consecutive steps within each trace. For a transition fromSj toSk, each consecutive pair contributes the preceding step’s probability ofSj multiplied by the current step’s probability ofSk. ModCue multiplies this contribution by the trace weight and sums over all consecutive pairs in these traces to obtain the transition countA jk ."
+    },
+    {
+      "section": "139",
+      "heading": "PDF p. 10: 3.2.3 State Abstraction and Transition Estimation.ModCue groups steps by theirActionandState (cbfb13bba2e8dcb9:p10:139:7bbc01b5e4a8)",
+      "pdf_page": 10,
+      "printed_page": "not detected; PDF p. 10",
+      "summary": "Finally, ModCue adds a smoothing constantβ to each count and normalizes the initial counts"
+    },
+    {
+      "section": "140",
+      "heading": "PDF p. 10: 3.2.3 State Abstraction and Transition Estimation.ModCue groups steps by theirActionandState (cbfb13bba2e8dcb9:p10:140:a493b71cfcec)",
+      "pdf_page": 10,
+      "printed_page": "not detected; PDF p. 10",
+      "summary": "and each row of transition counts:"
+    },
+    {
+      "section": "141",
+      "heading": "PDF p. 10: 3.2.3 State Abstraction and Transition Estimation.ModCue groups steps by theirActionandState (cbfb13bba2e8dcb9:p10:141:6d091cdd6d8e)",
+      "pdf_page": 10,
+      "printed_page": "not detected; PDF p. 10",
+      "summary": "πk = ηk+β"
+    },
+    {
+      "section": "142",
+      "heading": "PDF p. 10: 3.2.3 State Abstraction and Transition Estimation.ModCue groups steps by theirActionandState (cbfb13bba2e8dcb9:p10:142:79aa6a02dc57)",
+      "pdf_page": 10,
+      "printed_page": "not detected; PDF p. 10",
+      "summary": "∑︁K"
+    },
+    {
+      "section": "143",
+      "heading": "PDF p. 10: 3.2.3 State Abstraction and Transition Estimation.ModCue groups steps by theirActionandState (cbfb13bba2e8dcb9:p10:143:884b8c3f4dcb)",
+      "pdf_page": 10,
+      "printed_page": "not detected; PDF p. 10",
+      "summary": "l=1ηl+Kβ"
+    },
+    {
+      "section": "144",
+      "heading": "PDF p. 10: 3.2.3 State Abstraction and Transition Estimation.ModCue groups steps by theirActionandState (cbfb13bba2e8dcb9:p10:144:d0dc1d5bccb1)",
+      "pdf_page": 10,
+      "printed_page": "not detected; PDF p. 10",
+      "summary": ", T jk = Ajk+β"
+    },
+    {
+      "section": "145",
+      "heading": "PDF p. 10: 3.2.3 State Abstraction and Transition Estimation.ModCue groups steps by theirActionandState (cbfb13bba2e8dcb9:p10:145:79aa6a02dc57)",
+      "pdf_page": 10,
+      "printed_page": "not detected; PDF p. 10",
+      "summary": "∑︁K"
+    },
+    {
+      "section": "146",
+      "heading": "PDF p. 10: 3.2.3 State Abstraction and Transition Estimation.ModCue groups steps by theirActionandState (cbfb13bba2e8dcb9:p10:146:f82e44b33dec)",
+      "pdf_page": 10,
+      "printed_page": "not detected; PDF p. 10",
+      "summary": "l=1Ajl+Kβ"
+    },
+    {
+      "section": "147",
+      "heading": "PDF p. 10: 3.2.3 State Abstraction and Transition Estimation.ModCue groups steps by theirActionandState (cbfb13bba2e8dcb9:p10:147:68644c4a42c9)",
+      "pdf_page": 10,
+      "printed_page": "not detected; PDF p. 10",
+      "summary": ".(3) Smoothing keeps the initial and transition probabilities positive even when their counts are zero, avoiding infinite transition surprisal during attribution."
+    },
+    {
+      "section": "148",
+      "heading": "PDF p. 10: 3.2.3 State Abstraction and Transition Estimation.ModCue groups steps by theirActionandState (cbfb13bba2e8dcb9:p10:148:229c3ac5115e)",
+      "pdf_page": 10,
+      "printed_page": "not detected; PDF p. 10",
+      "summary": "Example 5.Figure 2 relates the six steps of test trace AG/37 (Example 3) to the DTMC fitted on the"
+    },
+    {
+      "section": "149",
+      "heading": "PDF p. 10: 3.2.3 State Abstraction and Transition Estimation.ModCue groups steps by theirActionandState (cbfb13bba2e8dcb9:p10:149:576514fd7f93)",
+      "pdf_page": 10,
+      "printed_page": "not detected; PDF p. 10",
+      "summary": "model construction partition of the same split (Section 4.4). Panel (a) shows the states associated with these steps. The state numbers come directly from the complete DTMC in panel (b). Initial state.At step 1, Cubing_Expert receives the task and plan. This step maps to the planning"
+    },
+    {
+      "section": "150",
+      "heading": "PDF p. 10: 3.2.3 State Abstraction and Transition Estimation.ModCue groups steps by theirActionandState (cbfb13bba2e8dcb9:p10:150:45f8c3e68ce9)",
+      "pdf_page": 10,
+      "printed_page": "not detected; PDF p. 10",
+      "summary": "state,S12. The initial distribution π gives the probability of starting in each model state, with"
+    },
+    {
+      "section": "151",
+      "heading": "PDF p. 10: 3.2.3 State Abstraction and Transition Estimation.ModCue groups steps by theirActionandState (cbfb13bba2e8dcb9:p10:151:58524bd174ae)",
+      "pdf_page": 10,
+      "printed_page": "not detected; PDF p. 10",
+      "summary": "π12≈0.060for planning."
+    },
+    {
+      "section": "152",
+      "heading": "PDF p. 10: 3.2.3 State Abstraction and Transition Estimation.ModCue groups steps by theirActionandState (cbfb13bba2e8dcb9:p10:152:351f32b6b5bc)",
+      "pdf_page": 10,
+      "printed_page": "not detected; PDF p. 10",
+      "summary": "State transitions.At step 2, Cubing_Expert proposes “red, white”. The highlighted transition from planning (S12) to observation and reporting ( S5) has probability T12,5 ≈ 0.049. At step 3, Verification_Expert confirms the answer. Both steps map to model stateS5, giving the self-loop with probabilityT 5,5≈0.149. Step 4 maps to tool execution (S2). At step 5, the GMM assigns about80%probability to valida- tion/termination (S11) and20%to task dispatch ( S4). At step 6, Geometry_Expert terminates the session. This step maps toS 11. During failure attribution, the fitted mapping assigns state probabilities to steps in a new failure trace. The learned DTMC then supplies the transition probabilities used to evaluate their execution order (Section 3.3)."
+    },
+    {
+      "section": "153",
+      "heading": "PDF p. 10: 3.3 Failure Attribution (cbfb13bba2e8dcb9:p10:153:0960d248e522)",
+      "pdf_page": 10,
+      "printed_page": "not detected; PDF p. 10",
+      "summary": "3.3 Failure Attribution Failure traces can contain errors and later responses from several agents. To assess each agent across its steps, ModCue sums the normalized content scores for those steps and selects the agent with the largest total as WHO. It then ranks the selected agent’s steps for WHEN by weighting their normalized content scores with transition surprisal. This gives greater weight to suspicious content at transitions that are less likely under the learned DTMC (Algorithm 2)."
+    },
+    {
+      "section": "154",
+      "heading": "PDF p. 10: 3.3.1 Identifying the Responsible Agent (WHO).For a new failure trace, ModCue uses the term (cbfb13bba2e8dcb9:p10:154:a0f4f379a749)",
+      "pdf_page": 10,
+      "printed_page": "not detected; PDF p. 10",
+      "summary": "3.3.1 Identifying the Responsible Agent (WHO).For a new failure trace, ModCue uses the term scores learned in Section 3.2.2 to evaluate each step. It multiplies each field term’s score by its within-field weight and sums the contributions across theAgent,Action, andStatefields. If the step contains Action–State interaction terms and all of them were observed during model construction, it adds their mean score. Otherwise, the interaction contribution is zero and ModCue uses the"
+    },
+    {
+      "section": "155",
+      "heading": "PDF p. 11: 3.3.1 Identifying the Responsible Agent (WHO).For a new failure trace, ModCue uses the term (cbfb13bba2e8dcb9:p11:155:d401716c4ba5)",
+      "pdf_page": 11,
+      "printed_page": "not detected; PDF p. 11",
+      "summary": "ModCue: Model-Based Failure Attribution for LLM-Based Multi-Agent Systems 11 (a) AG/37 steps and states (b) Complete 16-state DTMC Planning Tools and observations Coordination AG/37 start 0.049 0.040 0.104 0.137 0.081 0.149 0.489 S12 S5 S2 S11 S4 Planning Observation and reporting Tool execution Validation / termination Task dispatch"
+    },
+    {
+      "section": "156",
+      "heading": "PDF p. 11: 3.3.1 Identifying the Responsible Agent (WHO).For a new failure trace, ModCue uses the term (cbfb13bba2e8dcb9:p11:156:55ac807fe683)",
+      "pdf_page": 11,
+      "printed_page": "not detected; PDF p. 11",
+      "summary": "Step 1 Steps 2, 3 Step 4 Step 5 (80%); Step 6"
+    },
+    {
+      "section": "157",
+      "heading": "PDF p. 11: 3.3.1 Identifying the Responsible Agent (WHO).For a new failure trace, ModCue uses the term (cbfb13bba2e8dcb9:p11:157:173692f85e40)",
+      "pdf_page": 11,
+      "printed_page": "not detected; PDF p. 11",
+      "summary": "Step 5 (20%) 0.149 0.049 S10.010 S20.001 S30.001 S40.578 S50.001 S60.001 S70.001S80.005S90.001 S100.001 S110.048 S120.060 S130.272 S140.001 S150.010 S160.010 Fig. 2. Test trace AG/37 and the complete 16-state DTMC.(a)State numbers match those in (b). The percent- ages show how likely step 5 is to belong to each indicated state under the GMM. Arrow values give one-step"
+    },
+    {
+      "section": "158",
+      "heading": "PDF p. 11: 3.3.1 Identifying the Responsible Agent (WHO).For a new failure trace, ModCue uses the term (cbfb13bba2e8dcb9:p11:158:bc0df8463e3a)",
+      "pdf_page": 11,
+      "printed_page": "not detected; PDF p. 11",
+      "summary": "transition probabilities. A loop returns to the same state.(b)The value below Sk gives its initial probabilityπk."
+    },
+    {
+      "section": "159",
+      "heading": "PDF p. 11: 3.3.1 Identifying the Responsible Agent (WHO).For a new failure trace, ModCue uses the term (cbfb13bba2e8dcb9:p11:159:eb2aa8521b86)",
+      "pdf_page": 11,
+      "printed_page": "not detected; PDF p. 11",
+      "summary": "The width of the arrow fromSj toSk indicates the transition probabilityTjk . Both panels highlightS12→S 5 (0.049) between steps 1 and 2. Algorithm 2ModCue: Failure Attribution Phase"
+    },
+    {
+      "section": "160",
+      "heading": "PDF p. 11: 3.3.1 Identifying the Responsible Agent (WHO).For a new failure trace, ModCue uses the term (cbfb13bba2e8dcb9:p11:160:59e1bc08ae24)",
+      "pdf_page": 11,
+      "printed_page": "not detected; PDF p. 11",
+      "summary": "Input:Failure traceR=(r 1,...,r n), its task description, and learned model(Λ c,ΛI,φ,π,T)"
+    },
+    {
+      "section": "161",
+      "heading": "PDF p. 11: 3.3.1 Identifying the Responsible Agent (WHO).For a new failure trace, ModCue uses the term (cbfb13bba2e8dcb9:p11:161:a0cb17b20f31)",
+      "pdf_page": 11,
+      "printed_page": "not detected; PDF p. 11",
+      "summary": "Output:Predicted responsible agent ˆaand fault step ˆt 1: (︁⟨Agentt,Actiont,Statet⟩)︁n"
+    },
+    {
+      "section": "162",
+      "heading": "PDF p. 11: 3.3.1 Identifying the Responsible Agent (WHO).For a new failure trace, ModCue uses the term (cbfb13bba2e8dcb9:p11:162:f3e80fdb4244)",
+      "pdf_page": 11,
+      "printed_page": "not detected; PDF p. 11",
+      "summary": "t=1←ExtractTriples(R,its task description)"
+    },
+    {
+      "section": "163",
+      "heading": "PDF p. 11: 3.3.1 Identifying the Responsible Agent (WHO).For a new failure trace, ModCue uses the term (cbfb13bba2e8dcb9:p11:163:25f47e33843b)",
+      "pdf_page": 11,
+      "printed_page": "not detected; PDF p. 11",
+      "summary": "2:fort=1,...,ndo"
+    },
+    {
+      "section": "164",
+      "heading": "PDF p. 11: 3.3.1 Identifying the Responsible Agent (WHO).For a new failure trace, ModCue uses the term (cbfb13bba2e8dcb9:p11:164:5b2efefafcb0)",
+      "pdf_page": 11,
+      "printed_page": "not detected; PDF p. 11",
+      "summary": "3:({ω t,c}c,It)←ExtractTerms(Agent t,Actiont,Statet)"
+    },
+    {
+      "section": "165",
+      "heading": "PDF p. 11: 3.3.1 Identifying the Responsible Agent (WHO).For a new failure trace, ModCue uses the term (cbfb13bba2e8dcb9:p11:165:c195dff2f7fa)",
+      "pdf_page": 11,
+      "printed_page": "not detected; PDF p. 11",
+      "summary": "4:u t← ∑︁"
+    },
+    {
+      "section": "166",
+      "heading": "PDF p. 11: 3.3.1 Identifying the Responsible Agent (WHO).For a new failure trace, ModCue uses the term (cbfb13bba2e8dcb9:p11:166:2e7d2c03a950)",
+      "pdf_page": 11,
+      "printed_page": "not detected; PDF p. 11",
+      "summary": "c"
+    },
+    {
+      "section": "167",
+      "heading": "PDF p. 11: 3.3.1 Identifying the Responsible Agent (WHO).For a new failure trace, ModCue uses the term (cbfb13bba2e8dcb9:p11:167:6eebfc3d2bf0)",
+      "pdf_page": 11,
+      "printed_page": "not detected; PDF p. 11",
+      "summary": "∑︁"
+    },
+    {
+      "section": "168",
+      "heading": "PDF p. 11: 3.3.1 Identifying the Responsible Agent (WHO).For a new failure trace, ModCue uses the term (cbfb13bba2e8dcb9:p11:168:e38942cca633)",
+      "pdf_page": 11,
+      "printed_page": "not detected; PDF p. 11",
+      "summary": "distinctvin fieldc ωt,c(v)Λ c(v)"
+    },
+    {
+      "section": "169",
+      "heading": "PDF p. 11: 3.3.1 Identifying the Responsible Agent (WHO).For a new failure trace, ModCue uses the term (cbfb13bba2e8dcb9:p11:169:2dcdad0acde0)",
+      "pdf_page": 11,
+      "printed_page": "not detected; PDF p. 11",
+      "summary": "5:ifI t is nonempty and every pair inIt appears inΛ I then"
+    },
+    {
+      "section": "170",
+      "heading": "PDF p. 11: 3.3.1 Identifying the Responsible Agent (WHO).For a new failure trace, ModCue uses the term (cbfb13bba2e8dcb9:p11:170:1638267df53a)",
+      "pdf_page": 11,
+      "printed_page": "not detected; PDF p. 11",
+      "summary": "6:u t←ut+ 1 |It|"
+    },
+    {
+      "section": "171",
+      "heading": "PDF p. 11: 3.3.1 Identifying the Responsible Agent (WHO).For a new failure trace, ModCue uses the term (cbfb13bba2e8dcb9:p11:171:6eebfc3d2bf0)",
+      "pdf_page": 11,
+      "printed_page": "not detected; PDF p. 11",
+      "summary": "∑︁"
+    },
+    {
+      "section": "172",
+      "heading": "PDF p. 11: 3.3.1 Identifying the Responsible Agent (WHO).For a new failure trace, ModCue uses the term (cbfb13bba2e8dcb9:p11:172:557cd2c583f9)",
+      "pdf_page": 11,
+      "printed_page": "not detected; PDF p. 11",
+      "summary": "ρ∈I t ΛI(ρ)"
+    },
+    {
+      "section": "173",
+      "heading": "PDF p. 11: 3.3.1 Identifying the Responsible Agent (WHO).For a new failure trace, ModCue uses the term (cbfb13bba2e8dcb9:p11:173:b6c05db1842b)",
+      "pdf_page": 11,
+      "printed_page": "not detected; PDF p. 11",
+      "summary": "7:end if"
+    },
+    {
+      "section": "174",
+      "heading": "PDF p. 11: 3.3.1 Identifying the Responsible Agent (WHO).For a new failure trace, ModCue uses the term (cbfb13bba2e8dcb9:p11:174:01471b883768)",
+      "pdf_page": 11,
+      "printed_page": "not detected; PDF p. 11",
+      "summary": "8:q t←φ(Action t,Statet)"
+    },
+    {
+      "section": "175",
+      "heading": "PDF p. 11: 3.3.1 Identifying the Responsible Agent (WHO).For a new failure trace, ModCue uses the term (cbfb13bba2e8dcb9:p11:175:d8d11c641628)",
+      "pdf_page": 11,
+      "printed_page": "not detected; PDF p. 11",
+      "summary": "9:end for 10:(p 1,...,p n)←softmax(u 1,...,u n) 11: ˆa←arg max aamong agents inR"
+    },
+    {
+      "section": "176",
+      "heading": "PDF p. 11: 3.3.1 Identifying the Responsible Agent (WHO).For a new failure trace, ModCue uses the term (cbfb13bba2e8dcb9:p11:176:6eebfc3d2bf0)",
+      "pdf_page": 11,
+      "printed_page": "not detected; PDF p. 11",
+      "summary": "∑︁"
+    },
+    {
+      "section": "177",
+      "heading": "PDF p. 11: 3.3.1 Identifying the Responsible Agent (WHO).For a new failure trace, ModCue uses the term (cbfb13bba2e8dcb9:p11:177:fd3554f73db9)",
+      "pdf_page": 11,
+      "printed_page": "not detected; PDF p. 11",
+      "summary": "t:Agent t =apt ⊲Stage 1 (WHO); first-appearing agent breaks ties"
+    },
+    {
+      "section": "178",
+      "heading": "PDF p. 11: 3.3.1 Identifying the Responsible Agent (WHO).For a new failure trace, ModCue uses the term (cbfb13bba2e8dcb9:p11:178:fac86e0e194d)",
+      "pdf_page": 11,
+      "printed_page": "not detected; PDF p. 11",
+      "summary": "12:fort=1,...,ndo"
+    },
+    {
+      "section": "179",
+      "heading": "PDF p. 11: 3.3.1 Identifying the Responsible Agent (WHO).For a new failure trace, ModCue uses the term (cbfb13bba2e8dcb9:p11:179:17b51213d5b7)",
+      "pdf_page": 11,
+      "printed_page": "not detected; PDF p. 11",
+      "summary": "13:b t←q⊤"
+    },
+    {
+      "section": "180",
+      "heading": "PDF p. 11: 3.3.1 Identifying the Responsible Agent (WHO).For a new failure trace, ModCue uses the term (cbfb13bba2e8dcb9:p11:180:089c2a54fdaa)",
+      "pdf_page": 11,
+      "printed_page": "not detected; PDF p. 11",
+      "summary": "1πift=1elseq ⊤"
+    },
+    {
+      "section": "181",
+      "heading": "PDF p. 11: 3.3.1 Identifying the Responsible Agent (WHO).For a new failure trace, ModCue uses the term (cbfb13bba2e8dcb9:p11:181:c606690c3488)",
+      "pdf_page": 11,
+      "printed_page": "not detected; PDF p. 11",
+      "summary": "t−1Tqt 14:h t←−logb t 15:e t←p tht 16:end for"
+    },
+    {
+      "section": "182",
+      "heading": "PDF p. 11: 3.3.1 Identifying the Responsible Agent (WHO).For a new failure trace, ModCue uses the term (cbfb13bba2e8dcb9:p11:182:74c6dcdb3c0e)",
+      "pdf_page": 11,
+      "printed_page": "not detected; PDF p. 11",
+      "summary": "17: ˆt←arg max t:Agent t = ˆaet ⊲Stage 2 (WHEN); earliest step breaks ties"
+    },
+    {
+      "section": "183",
+      "heading": "PDF p. 11: 3.3.1 Identifying the Responsible Agent (WHO).For a new failure trace, ModCue uses the term (cbfb13bba2e8dcb9:p11:183:f7b295056e4e)",
+      "pdf_page": 11,
+      "printed_page": "not detected; PDF p. 11",
+      "summary": "18:return( ˆa, ˆt) field-term evidence alone. The interaction contribution represents the full set of pairs at a step; requiring a learned score for every pair avoids using only an observed subset. The result is the step content scoreut (Algorithm 2, lines 2–9). A higherut indicates that the step’s content is more strongly associated with the annotated fault steps used for model construction. To aggregate evidence across steps, ModCue normalizes the step content scores within the trace using softmax:"
+    },
+    {
+      "section": "184",
+      "heading": "PDF p. 11: 3.3.1 Identifying the Responsible Agent (WHO).For a new failure trace, ModCue uses the term (cbfb13bba2e8dcb9:p11:184:00386ea858f8)",
+      "pdf_page": 11,
+      "printed_page": "not detected; PDF p. 11",
+      "summary": "pt = exp(ut)∑︁n"
+    },
+    {
+      "section": "185",
+      "heading": "PDF p. 11: 3.3.1 Identifying the Responsible Agent (WHO).For a new failure trace, ModCue uses the term (cbfb13bba2e8dcb9:p11:185:421e7c600f63)",
+      "pdf_page": 11,
+      "printed_page": "not detected; PDF p. 11",
+      "summary": "τ=1 exp(uτ).(4)"
+    },
+    {
+      "section": "186",
+      "heading": "PDF p. 12: 3.3.1 Identifying the Responsible Agent (WHO).For a new failure trace, ModCue uses the term (cbfb13bba2e8dcb9:p12:186:972e9dcc5902)",
+      "pdf_page": 12,
+      "printed_page": "not detected; PDF p. 12",
+      "summary": "12 Ranjun Peng, Xuan Xie, and Zhijie Wang The resulting normalized content scorespt are nonnegative and sum to one, representing each step’s relative share of the trace’s content evidence. A largerpt gives that step more weight in attribution. Using these scores prevents negative step content scores from canceling positive evidence during aggregation. ModCue sums them over each agent’s steps and selects the agent with the largest total as the responsible agent ˆa (Algorithm 2, lines 10–11). If agents tie, it selects the one that first appears in the trace. Example 6.The identification of the responsible agent (WHO) proceeds as follows: (1) Compute step scores.Across the six steps of AG/37, the step content scores are(u1,...,u 6)"
+    },
+    {
+      "section": "187",
+      "heading": "PDF p. 12: 3.3.1 Identifying the Responsible Agent (WHO).For a new failure trace, ModCue uses the term (cbfb13bba2e8dcb9:p12:187:e824f6ba0929)",
+      "pdf_page": 12,
+      "printed_page": "not detected; PDF p. 12",
+      "summary": "≈(−0.92,4.91,3.90,−4.60,0.67,−0.38)."
+    },
+    {
+      "section": "188",
+      "heading": "PDF p. 12: 3.3.1 Identifying the Responsible Agent (WHO).For a new failure trace, ModCue uses the term (cbfb13bba2e8dcb9:p12:188:8676481f1c41)",
+      "pdf_page": 12,
+      "printed_page": "not detected; PDF p. 12",
+      "summary": "(2) Normalize across steps.Applying Equation (4) yields(p1,...,p 6) ≈ (0.002, 0.722, 0.262,"
+    },
+    {
+      "section": "189",
+      "heading": "PDF p. 12: 3.3.1 Identifying the Responsible Agent (WHO).For a new failure trace, ModCue uses the term (cbfb13bba2e8dcb9:p12:189:711e786ae42f)",
+      "pdf_page": 12,
+      "printed_page": "not detected; PDF p. 12",
+      "summary": "<0.001,0.010,0.004), so routine intake at step 1 (p 1≈0.002) does not offset step 2."
+    },
+    {
+      "section": "190",
+      "heading": "PDF p. 12: 3.3.1 Identifying the Responsible Agent (WHO).For a new failure trace, ModCue uses the term (cbfb13bba2e8dcb9:p12:190:01d40de65e03)",
+      "pdf_page": 12,
+      "printed_page": "not detected; PDF p. 12",
+      "summary": "(3) Aggregate by agent.Summing pt by agent gives0.724for Cubing_Expert (steps 1, 2),0.272"
+    },
+    {
+      "section": "191",
+      "heading": "PDF p. 12: 3.3.1 Identifying the Responsible Agent (WHO).For a new failure trace, ModCue uses the term (cbfb13bba2e8dcb9:p12:191:71c87cac3d0c)",
+      "pdf_page": 12,
+      "printed_page": "not detected; PDF p. 12",
+      "summary": "for Verification_Expert (steps 3, 5),0.004for Geometry_Expert (step 6), and < 0.001for"
+    },
+    {
+      "section": "192",
+      "heading": "PDF p. 12: 3.3.1 Identifying the Responsible Agent (WHO).For a new failure trace, ModCue uses the term (cbfb13bba2e8dcb9:p12:192:dabb70c4fc47)",
+      "pdf_page": 12,
+      "printed_page": "not detected; PDF p. 12",
+      "summary": "Computer_terminal(step 4), selecting ˆa=Cubing_Expert."
+    },
+    {
+      "section": "193",
+      "heading": "PDF p. 12: 3.3.2 Localizing the Fault Step (WHEN).The selected agent’s steps are the candidate fault locations. (cbfb13bba2e8dcb9:p12:193:ae67b8b0aca7)",
+      "pdf_page": 12,
+      "printed_page": "not detected; PDF p. 12",
+      "summary": "3.3.2 Localizing the Fault Step (WHEN).The selected agent’s steps are the candidate fault locations. For every step in the full trace, ModCue obtains a state probability vector using the mapping learned"
+    },
+    {
+      "section": "194",
+      "heading": "PDF p. 12: 3.3.2 Localizing the Fault Step (WHEN).The selected agent’s steps are the candidate fault locations. (cbfb13bba2e8dcb9:p12:194:6ed9e1b9dd5b)",
+      "pdf_page": 12,
+      "printed_page": "not detected; PDF p. 12",
+      "summary": "in Section 3.2.3. For each step, ModCue computes atransition scorebt. Fort≥ 2, this score evaluates"
+    },
+    {
+      "section": "195",
+      "heading": "PDF p. 12: 3.3.2 Localizing the Fault Step (WHEN).The selected agent’s steps are the candidate fault locations. (cbfb13bba2e8dcb9:p12:195:fc3a34ad5b06)",
+      "pdf_page": 12,
+      "printed_page": "not detected; PDF p. 12",
+      "summary": "the transition from the preceding step to the current step using their state probabilities and the learned DTMC. The two steps may belong to different agents. For the first step, it instead uses the initial state distribution:"
+    },
+    {
+      "section": "196",
+      "heading": "PDF p. 12: 3.3.2 Localizing the Fault Step (WHEN).The selected agent’s steps are the candidate fault locations. (cbfb13bba2e8dcb9:p12:196:ab5a81f8135d)",
+      "pdf_page": 12,
+      "printed_page": "not detected; PDF p. 12",
+      "summary": "b1 =q⊤"
+    },
+    {
+      "section": "197",
+      "heading": "PDF p. 12: 3.3.2 Localizing the Fault Step (WHEN).The selected agent’s steps are the candidate fault locations. (cbfb13bba2e8dcb9:p12:197:b399c19afc48)",
+      "pdf_page": 12,
+      "printed_page": "not detected; PDF p. 12",
+      "summary": "1π, b t =q⊤"
+    },
+    {
+      "section": "198",
+      "heading": "PDF p. 12: 3.3.2 Localizing the Fault Step (WHEN).The selected agent’s steps are the candidate fault locations. (cbfb13bba2e8dcb9:p12:198:8d2c14f2b068)",
+      "pdf_page": 12,
+      "printed_page": "not detected; PDF p. 12",
+      "summary": "t−1Tqt (t≥2).(5)"
+    },
+    {
+      "section": "199",
+      "heading": "PDF p. 12: 3.3.2 Localizing the Fault Step (WHEN).The selected agent’s steps are the candidate fault locations. (cbfb13bba2e8dcb9:p12:199:b086d21e80e2)",
+      "pdf_page": 12,
+      "printed_page": "not detected; PDF p. 12",
+      "summary": "Fort≥ 2, a largerbt indicates a more likely transition under the learned DTMC; for the first step,"
+    },
+    {
+      "section": "200",
+      "heading": "PDF p. 12: 3.3.2 Localizing the Fault Step (WHEN).The selected agent’s steps are the candidate fault locations. (cbfb13bba2e8dcb9:p12:200:ff77774e054c)",
+      "pdf_page": 12,
+      "printed_page": "not detected; PDF p. 12",
+      "summary": "it indicates greater support from the initial state distribution. To account for execution order, ModCue gives greater weight to fault-associated content when the transition from the preceding step is uncommon under the learned DTMC. This weight, called transition surprisalht, is the negative logarithm ofbt, so a smaller transition score produces a larger weight. ModCue multiplies each step’s normalized content scorept byht to obtain the combined ranking scoreet:"
+    },
+    {
+      "section": "201",
+      "heading": "PDF p. 12: 3.3.2 Localizing the Fault Step (WHEN).The selected agent’s steps are the candidate fault locations. (cbfb13bba2e8dcb9:p12:201:cb9e91e5ce09)",
+      "pdf_page": 12,
+      "printed_page": "not detected; PDF p. 12",
+      "summary": "ht =−logb t, e t =ptht.(6)"
+    },
+    {
+      "section": "202",
+      "heading": "PDF p. 12: 3.3.2 Localizing the Fault Step (WHEN).The selected agent’s steps are the candidate fault locations. (cbfb13bba2e8dcb9:p12:202:88d431efaa8e)",
+      "pdf_page": 12,
+      "printed_page": "not detected; PDF p. 12",
+      "summary": "ModCue selects the candidate with the largest combined score as the fault step ˆt. If several steps tie, it selects the earliest one. It returns the predicted pair( ˆa, ˆt)(Algorithm 2, lines 17–18). Example 7.The identification of the fault step (WHEN) proceeds as follows: (1) Evaluate transitions.Across the six steps of AG/37, Equation (5) produces the transition scores"
+    },
+    {
+      "section": "203",
+      "heading": "PDF p. 12: 3.3.2 Localizing the Fault Step (WHEN).The selected agent’s steps are the candidate fault locations. (cbfb13bba2e8dcb9:p12:203:dace314bd3a4)",
+      "pdf_page": 12,
+      "printed_page": "not detected; PDF p. 12",
+      "summary": "(b1,...,b 6)≈(0.060,0.049,0.149,0.040,0.110,0.407)."
+    },
+    {
+      "section": "204",
+      "heading": "PDF p. 12: 3.3.2 Localizing the Fault Step (WHEN).The selected agent’s steps are the candidate fault locations. (cbfb13bba2e8dcb9:p12:204:cb565685ac1e)",
+      "pdf_page": 12,
+      "printed_page": "not detected; PDF p. 12",
+      "summary": "(2) Compute surprisal.The corresponding transition surprisals are (h1,...,h 6)≈( 2.82, 3.01, 1.90,"
+    },
+    {
+      "section": "205",
+      "heading": "PDF p. 12: 3.3.2 Localizing the Fault Step (WHEN).The selected agent’s steps are the candidate fault locations. (cbfb13bba2e8dcb9:p12:205:14406ff89191)",
+      "pdf_page": 12,
+      "printed_page": "not detected; PDF p. 12",
+      "summary": "3.22,2.20,0.90)."
+    },
+    {
+      "section": "206",
+      "heading": "PDF p. 12: 3.3.2 Localizing the Fault Step (WHEN).The selected agent’s steps are the candidate fault locations. (cbfb13bba2e8dcb9:p12:206:ae98d0320ef3)",
+      "pdf_page": 12,
+      "printed_page": "not detected; PDF p. 12",
+      "summary": "(3) Combine the scores.The combined ranking scores are (e1,...,e 6) ≈ (0.006, 2.170, 0.498,"
+    },
+    {
+      "section": "207",
+      "heading": "PDF p. 12: 3.3.2 Localizing the Fault Step (WHEN).The selected agent’s steps are the candidate fault locations. (cbfb13bba2e8dcb9:p12:207:4f332a032655)",
+      "pdf_page": 12,
+      "printed_page": "not detected; PDF p. 12",
+      "summary": "<0.001,0.023,0.003). (4) Select the fault step.Among Cubing_Expert’s steps,e2≈ 2.170exceeds e1≈ 0.006, so ModCue"
+    },
+    {
+      "section": "208",
+      "heading": "PDF p. 12: 3.3.2 Localizing the Fault Step (WHEN).The selected agent’s steps are the candidate fault locations. (cbfb13bba2e8dcb9:p12:208:e01cb49fbea4)",
+      "pdf_page": 12,
+      "printed_page": "not detected; PDF p. 12",
+      "summary": "returns( ˆa, ˆt)=(Cubing_Expert,2)=(a ∗,t∗)."
+    },
+    {
+      "section": "209",
+      "heading": "PDF p. 12: 3.3.2 Localizing the Fault Step (WHEN).The selected agent’s steps are the candidate fault locations. (cbfb13bba2e8dcb9:p12:209:a4885ac53ccb)",
+      "pdf_page": 12,
+      "printed_page": "not detected; PDF p. 12",
+      "summary": "4 Experimental Evaluation We evaluated ModCue through the following four research questions (RQs): • RQ1 (Attribution accuracy):How accurately does ModCue identify the responsible agent (WHO) and fault step (WHEN) compared with existing methods?"
+    },
+    {
+      "section": "210",
+      "heading": "PDF p. 13: 3.3.2 Localizing the Fault Step (WHEN).The selected agent’s steps are the candidate fault locations. (cbfb13bba2e8dcb9:p13:210:da6e8ff30531)",
+      "pdf_page": 13,
+      "printed_page": "not detected; PDF p. 13",
+      "summary": "ModCue: Model-Based Failure Attribution for LLM-Based Multi-Agent Systems 13 • RQ2 (Hyperparameter analysis):How do state abstraction hyperparameters affect Mod- Cue’s WHO and WHEN accuracy and the learned transition structure? • RQ3 (State analysis):How do abstract states and transitions reflect LLM-based MAS execu- tion behavior? • RQ4 (LLM usage):How does ModCue compare with existing failure attribution methods in terms of API calls and token consumption? Failure attribution requires identifying both the responsible agent and the fault step to direct debugging to a specific action. RQ1 assesses whether ModCue improves accuracy at these two levels compared with existing methods. The execution model depends on how step representations are mapped to abstract states. RQ2 examines how the state countK and PCA dimensiond affect WHO and WHEN accuracy and the learned transition structure, providing evidence for configuring this abstraction. Attribution accuracy alone does not reveal which execution behaviors the learned states represent. RQ3 examines these behaviors and their transitions in benchmark traces to connect the abstract model with concrete agent activities. Finally, ModCue uses an LLM to extract step representations and performs subsequent analysis without further LLM queries. RQ4 examines whether this design reduces the API calls and token consumption required for failure attribution."
+    },
+    {
+      "section": "211",
+      "heading": "PDF p. 13: 4.1 Experimental Setup (cbfb13bba2e8dcb9:p13:211:e7035c1d874e)",
+      "pdf_page": 13,
+      "printed_page": "not detected; PDF p. 13",
+      "summary": "4.1 Experimental Setup"
+    },
+    {
+      "section": "212",
+      "heading": "PDF p. 13: 4.1 Experimental Setup (cbfb13bba2e8dcb9:p13:212:a043ed6e04c3)",
+      "pdf_page": 13,
+      "printed_page": "not detected; PDF p. 13",
+      "summary": "4.1.1 Dataset.We evaluated all methods on the Who&When benchmark [ 62], which contains 184"
+    },
+    {
+      "section": "213",
+      "heading": "PDF p. 13: 4.1 Experimental Setup (cbfb13bba2e8dcb9:p13:213:154e57e63fa9)",
+      "pdf_page": 13,
+      "printed_page": "not detected; PDF p. 13",
+      "summary": "failure traces with 4,092 execution steps in total. Each trace contains an execution log with human annotations of the responsible agenta∗ and the fault stept∗ defined in Section 2.2. The benchmark consists of two subsets:"
+    },
+    {
+      "section": "214",
+      "heading": "PDF p. 13: 4.1 Experimental Setup (cbfb13bba2e8dcb9:p13:214:d1080a5b1ad9)",
+      "pdf_page": 13,
+      "printed_page": "not detected; PDF p. 13",
+      "summary": "• Algorithm-Generated (AG):126 traces (1,614 steps, averaging 12.8 steps per trace) from"
+    },
+    {
+      "section": "215",
+      "heading": "PDF p. 13: 4.1 Experimental Setup (cbfb13bba2e8dcb9:p13:215:88dafe1d3be2)",
+      "pdf_page": 13,
+      "printed_page": "not detected; PDF p. 13",
+      "summary": "multi-agent systems generated by agent-creation algorithms for web and assistant tasks."
+    },
+    {
+      "section": "216",
+      "heading": "PDF p. 13: 4.1 Experimental Setup (cbfb13bba2e8dcb9:p13:216:f6bca2935e9d)",
+      "pdf_page": 13,
+      "printed_page": "not detected; PDF p. 13",
+      "summary": "• Hand-Crafted (HC):58 traces (2,478 steps, averaging 42.7 steps per trace) from manually"
+    },
+    {
+      "section": "217",
+      "heading": "PDF p. 13: 4.1 Experimental Setup (cbfb13bba2e8dcb9:p13:217:1cd0e9c598a7)",
+      "pdf_page": 13,
+      "printed_page": "not detected; PDF p. 13",
+      "summary": "designed multi-agent systems. Compared with AG traces, HC traces feature longer execution sequences (42.7 vs. 12.8 steps) and higher communication frequencies among agents."
+    },
+    {
+      "section": "218",
+      "heading": "PDF p. 13: 4.1.2 Baseline Techniques.We compared ModCue with three baseline methods: (cbfb13bba2e8dcb9:p13:218:c3eb5b1fc3b2)",
+      "pdf_page": 13,
+      "printed_page": "not detected; PDF p. 13",
+      "summary": "4.1.2 Baseline Techniques.We compared ModCue with three baseline methods: • Causal and Dependency Analysis (CHIEF and FALAT):CHIEF [ 46] constructs a causal graph over subtasks, agents, and steps, and checks intermediate outputs backward against the ground-truth task answer to isolate faults. Following its original design, CHIEF takes the ground-truth answer of each task as an input. FALAT [ 40] extracts data and control dependencies between steps and prompts an LLM to evaluate counterfactual outcomes, testing whether modifying a candidate step would prevent task failure. • Spectrum-Based Fault Localization (FAMAS):FAMAS [ 21] adapts Spectrum-Based Fault Localization (SBFL) [1, 26] to multi-agent systems. By re-executing tasks, FAMAS collects execution traces from passing and failing runs, extracts ⟨Agent,Action,State⟩ triples, and ranks them by association with failures using the Kulczynski2 formula [35]."
+    },
+    {
+      "section": "219",
+      "heading": "PDF p. 13: 4.1.3 Evaluation Protocol.We grouped Who&When traces by the identifier of the question given to (cbfb13bba2e8dcb9:p13:219:311a182a8321)",
+      "pdf_page": 13,
+      "printed_page": "not detected; PDF p. 13",
+      "summary": "4.1.3 Evaluation Protocol.We grouped Who&When traces by the identifier of the question given to the agents (question_ID). If traces with different question IDs had identical sequences of speakers and messages, we merged their groups. For example, the Algorithm-Generated trace AG/105 and the Hand-Crafted traceHC/52share a question ID and form a two-trace group. When both traces are used for model construction, each receives weight1/2under the weighting rule in Section 3.2.2. We used 20 task-grouped splits, each with separate partitions for model construction and testing. In each split, we assigned approximately 80% of the Who&When question IDs to model construction and 20% to testing. If a task group spanned both partitions, we excluded its traces from the"
+    },
+    {
+      "section": "220",
+      "heading": "PDF p. 14: 4.1.3 Evaluation Protocol.We grouped Who&When traces by the identifier of the question given to (cbfb13bba2e8dcb9:p14:220:fe4651d1ac90)",
+      "pdf_page": 14,
+      "printed_page": "not detected; PDF p. 14",
+      "summary": "14 Ranjun Peng, Xuan Xie, and Zhijie Wang model construction partition and retained its test traces. Using the remaining traces in the model construction partition, ModCue constructed the model described in Section 3.2 by computing"
+    },
+    {
+      "section": "221",
+      "heading": "PDF p. 14: 4.1.3 Evaluation Protocol.We grouped Who&When traces by the identifier of the question given to (cbfb13bba2e8dcb9:p14:221:2ac15edfc7ec)",
+      "pdf_page": 14,
+      "printed_page": "not detected; PDF p. 14",
+      "summary": "term suspiciousness scores (Λc,ΛI ), fitting the PCA projection and GMM state abstraction, and"
+    },
+    {
+      "section": "222",
+      "heading": "PDF p. 14: 4.1.3 Evaluation Protocol.We grouped Who&When traces by the identifier of the question given to (cbfb13bba2e8dcb9:p14:222:eea9679d866c)",
+      "pdf_page": 14,
+      "printed_page": "not detected; PDF p. 14",
+      "summary": "estimating the DTMC parameters (π,T ). The⟨Agent,Action,State⟩ triples were extracted once per"
+    },
+    {
+      "section": "223",
+      "heading": "PDF p. 14: 4.1.3 Evaluation Protocol.We grouped Who&When traces by the identifier of the question given to (cbfb13bba2e8dcb9:p14:223:ecfa84021969)",
+      "pdf_page": 14,
+      "printed_page": "not detected; PDF p. 14",
+      "summary": "trace and reused across splits to avoid redundant LLM calls. We evaluated ModCue, CHIEF, FALAT, and FAMAS on the same test traces in each split. For every method, we reported the mean accuracy across these test partitions for the overall benchmark and for the AG and HC subsets."
+    },
+    {
+      "section": "224",
+      "heading": "PDF p. 14: 4.1.4 Evaluation Metrics.We evaluated attribution accuracy, abstract transition structure, and (cbfb13bba2e8dcb9:p14:224:9c99bc06a535)",
+      "pdf_page": 14,
+      "printed_page": "not detected; PDF p. 14",
+      "summary": "4.1.4 Evaluation Metrics.We evaluated attribution accuracy, abstract transition structure, and LLM resource consumption using the following metrics: • WHO Accuracy (Responsible Agent Identification):The percentage of traces in a test partition whose predicted responsible agent matches the ground-truth annotation:"
+    },
+    {
+      "section": "225",
+      "heading": "PDF p. 14: 4.1.4 Evaluation Metrics.We evaluated attribution accuracy, abstract transition structure, and (cbfb13bba2e8dcb9:p14:225:c9b0713f434f)",
+      "pdf_page": 14,
+      "printed_page": "not detected; PDF p. 14",
+      "summary": "WHO accuracy= number of test traces with ˆa=a ∗"
+    },
+    {
+      "section": "226",
+      "heading": "PDF p. 14: 4.1.4 Evaluation Metrics.We evaluated attribution accuracy, abstract transition structure, and (cbfb13bba2e8dcb9:p14:226:a590b6e5295e)",
+      "pdf_page": 14,
+      "printed_page": "not detected; PDF p. 14",
+      "summary": "total number of test traces ×100%. • WHEN Accuracy (Fault Step Localization):The percentage of traces in a test partition whose predicted fault step exactly matches the annotated fault step:"
+    },
+    {
+      "section": "227",
+      "heading": "PDF p. 14: 4.1.4 Evaluation Metrics.We evaluated attribution accuracy, abstract transition structure, and (cbfb13bba2e8dcb9:p14:227:93e70dea8a05)",
+      "pdf_page": 14,
+      "printed_page": "not detected; PDF p. 14",
+      "summary": "WHEN accuracy= number of test traces with ˆt=t ∗"
+    },
+    {
+      "section": "228",
+      "heading": "PDF p. 14: 4.1.4 Evaluation Metrics.We evaluated attribution accuracy, abstract transition structure, and (cbfb13bba2e8dcb9:p14:228:c7db2285fd27)",
+      "pdf_page": 14,
+      "printed_page": "not detected; PDF p. 14",
+      "summary": "total number of test traces ×100%. • WHEN Accuracy with Tolerance:The percentage of traces in a test partition whose predicted fault step is withinksteps of the annotated fault step:"
+    },
+    {
+      "section": "229",
+      "heading": "PDF p. 14: 4.1.4 Evaluation Metrics.We evaluated attribution accuracy, abstract transition structure, and (cbfb13bba2e8dcb9:p14:229:fcab5d034932)",
+      "pdf_page": 14,
+      "printed_page": "not detected; PDF p. 14",
+      "summary": "WHEN accuracy(k)= number of test traces with| ˆt−t ∗|≤k"
+    },
+    {
+      "section": "230",
+      "heading": "PDF p. 14: 4.1.4 Evaluation Metrics.We evaluated attribution accuracy, abstract transition structure, and (cbfb13bba2e8dcb9:p14:230:b56a5dd8b5bd)",
+      "pdf_page": 14,
+      "printed_page": "not detected; PDF p. 14",
+      "summary": "total number of test traces ×100%."
+    },
+    {
+      "section": "231",
+      "heading": "PDF p. 14: 4.1.4 Evaluation Metrics.We evaluated attribution accuracy, abstract transition structure, and (cbfb13bba2e8dcb9:p14:231:3967e6409cae)",
+      "pdf_page": 14,
+      "printed_page": "not detected; PDF p. 14",
+      "summary": "Settingk= 0gives exact WHEN accuracy. Following prior multi-agent attribution studies [62,"
+    },
+    {
+      "section": "232",
+      "heading": "PDF p. 14: 4.1.4 Evaluation Metrics.We evaluated attribution accuracy, abstract transition structure, and (cbfb13bba2e8dcb9:p14:232:3bcc9cdd0762)",
+      "pdf_page": 14,
+      "printed_page": "not detected; PDF p. 14",
+      "summary": "67], we also reported accuracy with tolerances from one to five steps. • Number of Distinct State Transitions:This metric is the number of distinct directed state transitions observed during model construction [17]. It shows how many different ways agent activities follow one another under the chosen state abstraction. The count helps compare the transition structures produced by different state abstractions on the same traces. Number of distinct state transitions"
+    },
+    {
+      "section": "233",
+      "heading": "PDF p. 14: 4.1.4 Evaluation Metrics.We evaluated attribution accuracy, abstract transition structure, and (cbfb13bba2e8dcb9:p14:233:380918b946a5)",
+      "pdf_page": 14,
+      "printed_page": "not detected; PDF p. 14",
+      "summary": "="
+    },
+    {
+      "section": "234",
+      "heading": "PDF p. 14: 4.1.4 Evaluation Metrics.We evaluated attribution accuracy, abstract transition structure, and (cbfb13bba2e8dcb9:p14:234:7b9e420ab20a)",
+      "pdf_page": 14,
+      "printed_page": "not detected; PDF p. 14",
+      "summary": "{︁"
+    },
+    {
+      "section": "235",
+      "heading": "PDF p. 14: 4.1.4 Evaluation Metrics.We evaluated attribution accuracy, abstract transition structure, and (cbfb13bba2e8dcb9:p14:235:94f4129b835f)",
+      "pdf_page": 14,
+      "printed_page": "not detected; PDF p. 14",
+      "summary": "(Sj,Sk)|S j→S k is observed during model construction"
+    },
+    {
+      "section": "236",
+      "heading": "PDF p. 14: 4.1.4 Evaluation Metrics.We evaluated attribution accuracy, abstract transition structure, and (cbfb13bba2e8dcb9:p14:236:f2cd5eafc9a6)",
+      "pdf_page": 14,
+      "printed_page": "not detected; PDF p. 14",
+      "summary": "}︁"
+    },
+    {
+      "section": "237",
+      "heading": "PDF p. 14: 4.1.4 Evaluation Metrics.We evaluated attribution accuracy, abstract transition structure, and (cbfb13bba2e8dcb9:p14:237:84e1878f9177)",
+      "pdf_page": 14,
+      "printed_page": "not detected; PDF p. 14",
+      "summary": ". • Distinct Transition Coverage (DTCov):DTCov measures the percentage of distinct state transitions observed during model construction in each split that also occur in its test traces [17]. Such a transition is covered if it occurs at least once in the test traces."
+    },
+    {
+      "section": "238",
+      "heading": "PDF p. 14: 4.1.4 Evaluation Metrics.We evaluated attribution accuracy, abstract transition structure, and (cbfb13bba2e8dcb9:p14:238:21d5e84c3159)",
+      "pdf_page": 14,
+      "printed_page": "not detected; PDF p. 14",
+      "summary": "DTCov= number of these transitions exercised by test traces"
+    },
+    {
+      "section": "239",
+      "heading": "PDF p. 14: 4.1.4 Evaluation Metrics.We evaluated attribution accuracy, abstract transition structure, and (cbfb13bba2e8dcb9:p14:239:2a207b77adcc)",
+      "pdf_page": 14,
+      "printed_page": "not detected; PDF p. 14",
+      "summary": "number of distinct transitions observed during model construction×100%. • API Calls:The total number of LLM API requests made during failure attribution across the benchmark traces for each method and LLM backbone, including failed requests and reruns. • Total Tokens:The sum of input and output tokens recorded for these requests, including usage from failed requests and reruns."
+    },
+    {
+      "section": "240",
+      "heading": "PDF p. 14: 4.1.5 Implementation Details.For term normalization, ModCue applied suffix stripping, which (cbfb13bba2e8dcb9:p14:240:07c826246c92)",
+      "pdf_page": 14,
+      "printed_page": "not detected; PDF p. 14",
+      "summary": "4.1.5 Implementation Details.For term normalization, ModCue applied suffix stripping, which removes common word endings (e.g., converting reported to report). For state abstraction, each feature received a prefix: a label placed before its text to indicate whether it is an action identifier, an action term, or a state term. This kept action identifiers and action terms with the same text as separate features. In the TF-IDF input for state abstraction, we retained each feature once per field"
+    },
+    {
+      "section": "241",
+      "heading": "PDF p. 15: 4.1.5 Implementation Details.For term normalization, ModCue applied suffix stripping, which (cbfb13bba2e8dcb9:p15:241:33b0a998ef3d)",
+      "pdf_page": 15,
+      "printed_page": "not detected; PDF p. 15",
+      "summary": "ModCue: Model-Based Failure Attribution for LLM-Based Multi-Agent Systems 15 and omitted single-digit terms. For content scoring, we retained single-digit terms from theAction"
+    },
+    {
+      "section": "242",
+      "heading": "PDF p. 15: 4.1.5 Implementation Details.For term normalization, ModCue applied suffix stripping, which (cbfb13bba2e8dcb9:p15:242:dfb6456163da)",
+      "pdf_page": 15,
+      "printed_page": "not detected; PDF p. 15",
+      "summary": "andStatefields (Section 3.2.2). By default, ModCue retained d= 32principal components from"
+    },
+    {
+      "section": "243",
+      "heading": "PDF p. 15: 4.1.5 Implementation Details.For term normalization, ModCue applied suffix stripping, which (cbfb13bba2e8dcb9:p15:243:ec326f6a994f)",
+      "pdf_page": 15,
+      "printed_page": "not detected; PDF p. 15",
+      "summary": "the concatenated TF-IDF vectors and fitted a GMM withK= 16states using diagonal covariance"
+    },
+    {
+      "section": "244",
+      "heading": "PDF p. 15: 4.1.5 Implementation Details.For term normalization, ModCue applied suffix stripping, which (cbfb13bba2e8dcb9:p15:244:c3b4d2e1d7ae)",
+      "pdf_page": 15,
+      "printed_page": "not detected; PDF p. 15",
+      "summary": "matrices and 10 random restarts. For the transition count and DTCov, we assigned each step to the state with the highest GMM probability (Section 3.2.3). Section 4.3 evaluates the impact of varying Kandd. We used smoothing constants of0.075for field terms,0 .4for Action–State interaction terms,"
+    },
+    {
+      "section": "245",
+      "heading": "PDF p. 15: 4.1.5 Implementation Details.For term normalization, ModCue applied suffix stripping, which (cbfb13bba2e8dcb9:p15:245:a50d7a7418b2)",
+      "pdf_page": 15,
+      "printed_page": "not detected; PDF p. 15",
+      "summary": "andβ= 0.1for DTMC counts (Sections 3.2.2 and 3.2.3). A term absent from the vocabulary built"
+    },
+    {
+      "section": "246",
+      "heading": "PDF p. 15: 4.1.5 Implementation Details.For term normalization, ModCue applied suffix stripping, which (cbfb13bba2e8dcb9:p15:246:b4f81414d293)",
+      "pdf_page": 15,
+      "printed_page": "not detected; PDF p. 15",
+      "summary": "for a field during model construction receives that field’s default score. This score is computed by applying the field’s smoothing rule with zero counts for the term in both thefaultandotherclasses. We evaluated all methods across three LLM backbones: DeepSeek-V4-Flash (default), GPT-4o- mini, and Qwen3.6-35B-A3B. All three backbones were queried via APIs in non-thinking mode."
+    },
+    {
+      "section": "247",
+      "heading": "PDF p. 15: 4.2 RQ1: Attribution Accuracy (cbfb13bba2e8dcb9:p15:247:0299463be565)",
+      "pdf_page": 15,
+      "printed_page": "not detected; PDF p. 15",
+      "summary": "4.2 RQ1: Attribution Accuracy An error introduced by one agent can propagate through subsequent interactions, making its source difficult to identify. RQ1 evaluates how accurately ModCue identifies the responsible agent and fault step compared with existing attribution methods."
+    },
+    {
+      "section": "248",
+      "heading": "PDF p. 15: 4.2 RQ1: Attribution Accuracy (cbfb13bba2e8dcb9:p15:248:6860a3ddeb01)",
+      "pdf_page": 15,
+      "printed_page": "not detected; PDF p. 15",
+      "summary": "General patterns across benchmarks and targets.Table 1 reports failure attribution accuracy"
+    },
+    {
+      "section": "249",
+      "heading": "PDF p. 15: 4.2 RQ1: Attribution Accuracy (cbfb13bba2e8dcb9:p15:249:33549ee6bfa4)",
+      "pdf_page": 15,
+      "printed_page": "not detected; PDF p. 15",
+      "summary": "averaged over the 20 task-grouped test partitions for each LLM backbone on the Who&When benchmark. The experimental results revealed two patterns across attribution targets and benchmark subsets: •WHO accuracy exceeded WHEN accuracy across all configurations.Across all evalu- ated techniques and backbones, identifying the responsible agent (WHO) achieved higher accuracy than localizing the fault step (WHEN). Agent identification selects among 2–5 can- didate agents per trace, whereas fault localization searches an execution horizon averaging 12.8 steps in AG and 42.7 steps in HC. In addition, subsequent steps frequently log runtime exceptions or tool errors that mask the initial fault origin. • Fault localization was more challenging on Hand-Crafted traces.For ModCue, WHEN accuracy was lower on HC traces than on AG traces across all backbones (e.g., 21.15% vs. 45.67% under DeepSeek-V4-Flash). HC traces are more than three times longer than AG traces and feature dense multi-turn dialogues, which allow incorrect claims and intermediate results to propagate across intermediate interactions before causing task failure."
+    },
+    {
+      "section": "250",
+      "heading": "PDF p. 15: 4.2 RQ1: Attribution Accuracy (cbfb13bba2e8dcb9:p15:250:657fc272b731)",
+      "pdf_page": 15,
+      "printed_page": "not detected; PDF p. 15",
+      "summary": "Comparison across attribution paradigms.As shown in Table 1, ModCue achieved the highest"
+    },
+    {
+      "section": "251",
+      "heading": "PDF p. 15: 4.2 RQ1: Attribution Accuracy (cbfb13bba2e8dcb9:p15:251:0d570e3271c6)",
+      "pdf_page": 15,
+      "printed_page": "not detected; PDF p. 15",
+      "summary": "overall accuracy across both attribution targets under the default DeepSeek-V4-Flash backbone. Specifically, ModCue achieved 68.37% WHO and 37.77% WHEN, outperforming the causal baseline"
+    },
+    {
+      "section": "252",
+      "heading": "PDF p. 15: 4.2 RQ1: Attribution Accuracy (cbfb13bba2e8dcb9:p15:252:2b3a575f01f8)",
+      "pdf_page": 15,
+      "printed_page": "not detected; PDF p. 15",
+      "summary": "CHIEF by 11.23 and 9.20 percentage points, the counterfactual baseline FALAT by 21.00 and 8.82"
+    },
+    {
+      "section": "253",
+      "heading": "PDF p. 15: 4.2 RQ1: Attribution Accuracy (cbfb13bba2e8dcb9:p15:253:29a25c3db678)",
+      "pdf_page": 15,
+      "printed_page": "not detected; PDF p. 15",
+      "summary": "percentage points, and the spectrum-based baseline FAMAS by 19.94 and 18.71 percentage points. This advantage persisted across alternative backbones: ModCue achieved the top overall WHO accuracy under GPT-4o-mini (53.48%) and Qwen3.6-35B-A3B (56.79%), as well as the top overall WHEN accuracy (20.02% and 27.02%, respectively). These performance differences reflect the underlying diagnostic mechanisms. First, causal and dependency baselines rely on reference answers or LLM queries during failure attribution. In our evaluated configuration, CHIEF requires the ground-truth task answer to perform backward verification along its causal graph. FALAT constructs inter-step dependency graphs and relies on repeated LLM queries to simulate counterfactual execution. ModCue uses an LLM to extract step triples and requires no ground-truth task answers. After extraction, it localizes faults by combining"
+    },
+    {
+      "section": "254",
+      "heading": "PDF p. 16: 4.2 RQ1: Attribution Accuracy (cbfb13bba2e8dcb9:p16:254:2e5445ce357a)",
+      "pdf_page": 16,
+      "printed_page": "not detected; PDF p. 16",
+      "summary": "16 Ranjun Peng, Xuan Xie, and Zhijie Wang"
+    },
+    {
+      "section": "255",
+      "heading": "PDF p. 16: 4.2 RQ1: Attribution Accuracy (cbfb13bba2e8dcb9:p16:255:48ae922af3c6)",
+      "pdf_page": 16,
+      "printed_page": "not detected; PDF p. 16",
+      "summary": "Table 1. Mean attribution accuracy (%) on Who&When across three LLM backbones."
+    },
+    {
+      "section": "256",
+      "heading": "PDF p. 16: 4.2 RQ1: Attribution Accuracy (cbfb13bba2e8dcb9:p16:256:ba0194167963)",
+      "pdf_page": 16,
+      "printed_page": "not detected; PDF p. 16",
+      "summary": "Backbone Method Algorithm-Generated Hand-Crafted Overall WHO↑WHEN↑WHO↑WHEN↑WHO↑WHEN↑"
+    },
+    {
+      "section": "257",
+      "heading": "PDF p. 16: 4.2 RQ1: Attribution Accuracy (cbfb13bba2e8dcb9:p16:257:554b42c25cf9)",
+      "pdf_page": 16,
+      "printed_page": "not detected; PDF p. 16",
+      "summary": "CHIEF 58.33 33.33 54.55 18.18 57.14 28.57"
+    },
+    {
+      "section": "258",
+      "heading": "PDF p. 16: 4.2 RQ1: Attribution Accuracy (cbfb13bba2e8dcb9:p16:258:afe5d63750ce)",
+      "pdf_page": 16,
+      "printed_page": "not detected; PDF p. 16",
+      "summary": "FALAT 46.15 38.46 50.00 8.33 47.37 28.95"
+    },
+    {
+      "section": "259",
+      "heading": "PDF p. 16: 4.2 RQ1: Attribution Accuracy (cbfb13bba2e8dcb9:p16:259:28271e78e4da)",
+      "pdf_page": 16,
+      "printed_page": "not detected; PDF p. 16",
+      "summary": "FAMAS 40.86 23.4163.5010.46 48.43 19.06"
+    },
+    {
+      "section": "260",
+      "heading": "PDF p. 16: 4.2 RQ1: Attribution Accuracy (cbfb13bba2e8dcb9:p16:260:8e6dfc7c69d2)",
+      "pdf_page": 16,
+      "printed_page": "not detected; PDF p. 16",
+      "summary": "DeepSeek- V4-Flash"
+    },
+    {
+      "section": "261",
+      "heading": "PDF p. 16: 4.2 RQ1: Attribution Accuracy (cbfb13bba2e8dcb9:p16:261:1cce5a95f02f)",
+      "pdf_page": 16,
+      "printed_page": "not detected; PDF p. 16",
+      "summary": "ModCue 72.05 45.67 60.88 21.15 68.37 37.77"
+    },
+    {
+      "section": "262",
+      "heading": "PDF p. 16: 4.2 RQ1: Attribution Accuracy (cbfb13bba2e8dcb9:p16:262:e980cb2cef66)",
+      "pdf_page": 16,
+      "printed_page": "not detected; PDF p. 16",
+      "summary": "CHIEF 52.00 24.0050.00 8.33 51.35 18.92"
+    },
+    {
+      "section": "263",
+      "heading": "PDF p. 16: 4.2 RQ1: Attribution Accuracy (cbfb13bba2e8dcb9:p16:263:15136a2ef4a4)",
+      "pdf_page": 16,
+      "printed_page": "not detected; PDF p. 16",
+      "summary": "FALAT 41.67 16.67 36.3618.1840.00 17.14"
+    },
+    {
+      "section": "264",
+      "heading": "PDF p. 16: 4.2 RQ1: Attribution Accuracy (cbfb13bba2e8dcb9:p16:264:e1b19b0d09e9)",
+      "pdf_page": 16,
+      "printed_page": "not detected; PDF p. 16",
+      "summary": "FAMAS 36.45 20.2057.498.01 43.39 16.01"
+    },
+    {
+      "section": "265",
+      "heading": "PDF p. 16: 4.2 RQ1: Attribution Accuracy (cbfb13bba2e8dcb9:p16:265:f77daea8d04a)",
+      "pdf_page": 16,
+      "printed_page": "not detected; PDF p. 16",
+      "summary": "GPT-4o- mini"
+    },
+    {
+      "section": "266",
+      "heading": "PDF p. 16: 4.2 RQ1: Attribution Accuracy (cbfb13bba2e8dcb9:p16:266:04d6553f660c)",
+      "pdf_page": 16,
+      "printed_page": "not detected; PDF p. 16",
+      "summary": "ModCue 52.33 22.88 55.82 13.89 53.48 20.02"
+    },
+    {
+      "section": "267",
+      "heading": "PDF p. 16: 4.2 RQ1: Attribution Accuracy (cbfb13bba2e8dcb9:p16:267:8b87ca53da24)",
+      "pdf_page": 16,
+      "printed_page": "not detected; PDF p. 16",
+      "summary": "CHIEF 54.17 29.17 42.86 14.29 50.00 23.68"
+    },
+    {
+      "section": "268",
+      "heading": "PDF p. 16: 4.2 RQ1: Attribution Accuracy (cbfb13bba2e8dcb9:p16:268:cc6b6c06580d)",
+      "pdf_page": 16,
+      "printed_page": "not detected; PDF p. 16",
+      "summary": "FALAT 50.00 29.17 50.00 14.29 50.00 23.68"
+    },
+    {
+      "section": "269",
+      "heading": "PDF p. 16: 4.2 RQ1: Attribution Accuracy (cbfb13bba2e8dcb9:p16:269:f93307394626)",
+      "pdf_page": 16,
+      "printed_page": "not detected; PDF p. 16",
+      "summary": "FAMAS 46.60 9.71 44.83 3.45 45.96 7.45"
+    },
+    {
+      "section": "270",
+      "heading": "PDF p. 16: 4.2 RQ1: Attribution Accuracy (cbfb13bba2e8dcb9:p16:270:a94d8a3c6d2f)",
+      "pdf_page": 16,
+      "printed_page": "not detected; PDF p. 16",
+      "summary": "Qwen3.6- 35B-A3B"
+    },
+    {
+      "section": "271",
+      "heading": "PDF p. 16: 4.2 RQ1: Attribution Accuracy (cbfb13bba2e8dcb9:p16:271:adec0aca5f7f)",
+      "pdf_page": 16,
+      "printed_page": "not detected; PDF p. 16",
+      "summary": "ModCue 56.79 30.39 56.72 19.58 56.79 27.02"
+    },
+    {
+      "section": "272",
+      "heading": "PDF p. 16: 4.2 RQ1: Attribution Accuracy (cbfb13bba2e8dcb9:p16:272:eab1302c8d40)",
+      "pdf_page": 16,
+      "printed_page": "not detected; PDF p. 16",
+      "summary": "Notes.WHO and WHEN denote agent- and step-level accuracy, respectively; higher is better.Boldand underline indicate the best and second-best results within each backbone and column; tied values receive the same marking. All entries report mean accuracies across the same 20 task-grouped test partitions. term suspiciousness with DTMC transition surprisal over abstract states, without further LLM queries. Second, FAMAS collects pass/fail spectra over unordered⟨Agent,Action,State⟩ triples across 20 task replays per case. Because it ignores temporal transition order and depends on re-execution spectra, FAMAS achieved lower WHEN accuracy (19.06%, 16.01%, and 7.45% across backbones). ModCue instead models directed state transitions via a DTMC on single execution traces, capturing the temporal dynamics of execution without requiring task re-execution. We also observed specific conditions where baseline assumptions provided localized advantages. Under GPT-4o-mini, CHIEF attained a higher AG WHEN accuracy (24.00% vs. 22.88% for ModCue), and FALAT attained a higher HC WHEN accuracy (18.18% vs. 13.89%). These gains reflect CHIEF’s access to ground-truth reference answers and FALAT’s multi-turn counterfactual prompting, which we analyze further in Section 4.5. On HC traces, FAMAS achieved higher WHO accuracy under DeepSeek-V4-Flash and GPT-4o-mini (63.50% and 57.49%) by aggregating spectra across repeated task replays, though its step localization accuracy (WHEN) remained below 11%."
+    },
+    {
+      "section": "273",
+      "heading": "PDF p. 16: 4.2 RQ1: Attribution Accuracy (cbfb13bba2e8dcb9:p16:273:faf1eaa49a65)",
+      "pdf_page": 16,
+      "printed_page": "not detected; PDF p. 16",
+      "summary": "Fault step localization under tolerance windows.Figure 3 reports mean WHEN accuracy across"
+    },
+    {
+      "section": "274",
+      "heading": "PDF p. 16: 4.2 RQ1: Attribution Accuracy (cbfb13bba2e8dcb9:p16:274:77978dd35964)",
+      "pdf_page": 16,
+      "printed_page": "not detected; PDF p. 16",
+      "summary": "step tolerances from exact matching (k= 0) to a five-step window (k= 5) under DeepSeek-V4-Flash."
+    },
+    {
+      "section": "275",
+      "heading": "PDF p. 16: 4.2 RQ1: Attribution Accuracy (cbfb13bba2e8dcb9:p16:275:f53090a4f9e6)",
+      "pdf_page": 16,
+      "printed_page": "not detected; PDF p. 16",
+      "summary": "Expanding the evaluation window from exact match (k= 0) to a two-step tolerance (k= 2)"
+    },
+    {
+      "section": "276",
+      "heading": "PDF p. 16: 4.2 RQ1: Attribution Accuracy (cbfb13bba2e8dcb9:p16:276:2dbf80a68017)",
+      "pdf_page": 16,
+      "printed_page": "not detected; PDF p. 16",
+      "summary": "increased ModCue’s WHEN accuracy from 45.67% to 67.87% on AG traces. At k= 5, ModCue"
+    },
+    {
+      "section": "277",
+      "heading": "PDF p. 16: 4.2 RQ1: Attribution Accuracy (cbfb13bba2e8dcb9:p16:277:de61d1ced5e5)",
+      "pdf_page": 16,
+      "printed_page": "not detected; PDF p. 16",
+      "summary": "reached 89.31% on AG, outperforming CHIEF (83.33%), FALAT (80.77%), and FAMAS (79.66%). On"
+    },
+    {
+      "section": "278",
+      "heading": "PDF p. 16: 4.2 RQ1: Attribution Accuracy (cbfb13bba2e8dcb9:p16:278:266a33d6e941)",
+      "pdf_page": 16,
+      "printed_page": "not detected; PDF p. 16",
+      "summary": "HC traces, ModCue’s accuracy increased from 21.15% at k= 0to 49.02% at k= 5, compared"
+    },
+    {
+      "section": "279",
+      "heading": "PDF p. 16: 4.2 RQ1: Attribution Accuracy (cbfb13bba2e8dcb9:p16:279:3d852612d3f8)",
+      "pdf_page": 16,
+      "printed_page": "not detected; PDF p. 16",
+      "summary": "with 27.27% for CHIEF, 25.00% for FALAT, and 22.10% for FAMAS. A tolerance ofk= 5allows a"
+    },
+    {
+      "section": "280",
+      "heading": "PDF p. 16: 4.2 RQ1: Attribution Accuracy (cbfb13bba2e8dcb9:p16:280:78554e58dd22)",
+      "pdf_page": 16,
+      "printed_page": "not detected; PDF p. 16",
+      "summary": "prediction to differ from the annotated fault step by up to five steps in either direction. Inspecting this window around the predicted step covers at most 11 steps, over 74% fewer than the mean HC trace length of 42.7 steps."
+    },
+    {
+      "section": "281",
+      "heading": "PDF p. 17: 4.2 RQ1: Attribution Accuracy (cbfb13bba2e8dcb9:p17:281:f0dcc702f61b)",
+      "pdf_page": 17,
+      "printed_page": "not detected; PDF p. 17",
+      "summary": "ModCue: Model-Based Failure Attribution for LLM-Based Multi-Agent Systems 17"
+    },
+    {
+      "section": "282",
+      "heading": "PDF p. 17: 4.2 RQ1: Attribution Accuracy (cbfb13bba2e8dcb9:p17:282:06c7a7e0a0bd)",
+      "pdf_page": 17,
+      "printed_page": "not detected; PDF p. 17",
+      "summary": "Exact ±1 ±2 ±3 ±4 ±5"
+    },
+    {
+      "section": "283",
+      "heading": "PDF p. 17: 4.2 RQ1: Attribution Accuracy (cbfb13bba2e8dcb9:p17:283:9732087a0205)",
+      "pdf_page": 17,
+      "printed_page": "not detected; PDF p. 17",
+      "summary": "Step tolerance 0 20 40 60 80 100 WHEN accuracy (%)"
+    },
+    {
+      "section": "284",
+      "heading": "PDF p. 17: 4.2 RQ1: Attribution Accuracy (cbfb13bba2e8dcb9:p17:284:06c7a7e0a0bd)",
+      "pdf_page": 17,
+      "printed_page": "not detected; PDF p. 17",
+      "summary": "Exact ±1 ±2 ±3 ±4 ±5"
+    },
+    {
+      "section": "285",
+      "heading": "PDF p. 17: 4.2 RQ1: Attribution Accuracy (cbfb13bba2e8dcb9:p17:285:169544827d4d)",
+      "pdf_page": 17,
+      "printed_page": "not detected; PDF p. 17",
+      "summary": "Step tolerance 0 20 40 60 80 100 WHEN accuracy (%) (a) Algorithm-Generated (AG) (b) Hand-Crafted (HC) ModCue CHIEF FALAT FAMAS Fig. 3. Mean WHEN accuracy across 20 task-grouped test partitions on (a) Algorithm-Generated and (b) Hand-Crafted traces using DeepSeek-V4-Flash. The horizontal axis gives the step tolerance, and the vertical"
+    },
+    {
+      "section": "286",
+      "heading": "PDF p. 17: 4.2 RQ1: Attribution Accuracy (cbfb13bba2e8dcb9:p17:286:24da4d79ac34)",
+      "pdf_page": 17,
+      "printed_page": "not detected; PDF p. 17",
+      "summary": "axis gives WHEN accuracy (%). Exact usesk= 0;±k accepts predictions withink steps of the annotated fault"
+    },
+    {
+      "section": "287",
+      "heading": "PDF p. 17: 4.2 RQ1: Attribution Accuracy (cbfb13bba2e8dcb9:p17:287:4f6420480a22)",
+      "pdf_page": 17,
+      "printed_page": "not detected; PDF p. 17",
+      "summary": "step. Colors, line styles, and markers distinguish the four methods. Answer to RQ1.ModCue outperformed causal, counterfactual, and spectrum-based baselines in overall attribution accuracy across all three LLM backbones, achieving 68.37% WHO and 37.77% WHEN under DeepSeek-V4-Flash. ModCue requires no ground-truth task answers and makes no further LLM queries after triple extraction. Under a five-step tolerance window"
+    },
+    {
+      "section": "288",
+      "heading": "PDF p. 17: 4.2 RQ1: Attribution Accuracy (cbfb13bba2e8dcb9:p17:288:b51721904281)",
+      "pdf_page": 17,
+      "printed_page": "not detected; PDF p. 17",
+      "summary": "(k= 5), ModCue bounded 89.31% of AG faults and 49.02% of HC faults, substantially reducing"
+    },
+    {
+      "section": "289",
+      "heading": "PDF p. 17: 4.2 RQ1: Attribution Accuracy (cbfb13bba2e8dcb9:p17:289:721932ab7677)",
+      "pdf_page": 17,
+      "printed_page": "not detected; PDF p. 17",
+      "summary": "the search space for debugging."
+    },
+    {
+      "section": "290",
+      "heading": "PDF p. 17: 4.3 RQ2: Hyperparameter Analysis (cbfb13bba2e8dcb9:p17:290:6c39cc00cd69)",
+      "pdf_page": 17,
+      "printed_page": "not detected; PDF p. 17",
+      "summary": "4.3 RQ2: Hyperparameter Analysis The state countK and PCA dimensiond influence how execution steps are grouped into abstract states and which transitions the DTMC learns. RQ2 examines how these choices affect WHO and WHEN accuracy, as well as the number of distinct state transitions and Distinct Transition Coverage (DTCov). These metrics describe how many distinct transition types are observed during model construction and what fraction of them are exercised by test traces. Experimental design.We conducted this analysis on Who&When using the default DeepSeek-V4-"
+    },
+    {
+      "section": "291",
+      "heading": "PDF p. 17: 4.3 RQ2: Hyperparameter Analysis (cbfb13bba2e8dcb9:p17:291:40863bc73a9c)",
+      "pdf_page": 17,
+      "printed_page": "not detected; PDF p. 17",
+      "summary": "Flash backbone. We varied the state countK∈{ 8, 16, 32} at fixed PCA dimensiond= 32, and varied"
+    },
+    {
+      "section": "292",
+      "heading": "PDF p. 17: 4.3 RQ2: Hyperparameter Analysis (cbfb13bba2e8dcb9:p17:292:7ed197959fca)",
+      "pdf_page": 17,
+      "printed_page": "not detected; PDF p. 17",
+      "summary": "d∈{ 16, 32, 64} at fixedK= 16. All configurations were evaluated on the same 20 task-grouped"
+    },
+    {
+      "section": "293",
+      "heading": "PDF p. 17: 4.3 RQ2: Hyperparameter Analysis (cbfb13bba2e8dcb9:p17:293:6ca4ebcf631a)",
+      "pdf_page": 17,
+      "printed_page": "not detected; PDF p. 17",
+      "summary": "splits. Figure 4 reports these four metrics (Section 4.1.4)."
+    },
+    {
+      "section": "294",
+      "heading": "PDF p. 17: 4.3 RQ2: Hyperparameter Analysis (cbfb13bba2e8dcb9:p17:294:07b447ae3712)",
+      "pdf_page": 17,
+      "printed_page": "not detected; PDF p. 17",
+      "summary": "Results and analysis.WHO accuracy was unchanged within each split and averaged68 .37%over"
+    },
+    {
+      "section": "295",
+      "heading": "PDF p. 17: 4.3 RQ2: Hyperparameter Analysis (cbfb13bba2e8dcb9:p17:295:ab4e45a6e737)",
+      "pdf_page": 17,
+      "printed_page": "not detected; PDF p. 17",
+      "summary": "the 20 splits (Figure 4(a) and (d)). WHO uses only normalized content scores, which do not depend"
+    },
+    {
+      "section": "296",
+      "heading": "PDF p. 17: 4.3 RQ2: Hyperparameter Analysis (cbfb13bba2e8dcb9:p17:296:2ff454ca9573)",
+      "pdf_page": 17,
+      "printed_page": "not detected; PDF p. 17",
+      "summary": "onK ord. These parameters affect the state abstraction and transition surprisal used for WHEN (Section 3.3)."
+    },
+    {
+      "section": "297",
+      "heading": "PDF p. 17: 4.3 RQ2: Hyperparameter Analysis (cbfb13bba2e8dcb9:p17:297:a0b93bb1d13d)",
+      "pdf_page": 17,
+      "printed_page": "not detected; PDF p. 17",
+      "summary": "• Impact of state count (K):Figure 4(a–c) shows that increasing K from 8 to 32 raised mean"
+    },
+    {
+      "section": "298",
+      "heading": "PDF p. 17: 4.3 RQ2: Hyperparameter Analysis (cbfb13bba2e8dcb9:p17:298:0326f69d48aa)",
+      "pdf_page": 17,
+      "printed_page": "not detected; PDF p. 17",
+      "summary": "WHEN accuracy from35.55%to39 .22%. Over the same range, the mean number of distinct state transitions increased from46.65to264 .50, while mean DTCov decreased from80.40%to"
+    },
+    {
+      "section": "299",
+      "heading": "PDF p. 17: 4.3 RQ2: Hyperparameter Analysis (cbfb13bba2e8dcb9:p17:299:88a21e088ed8)",
+      "pdf_page": 17,
+      "printed_page": "not detected; PDF p. 17",
+      "summary": "37.95%. The defaultK= 16yielded37 .77%WHEN accuracy with54 .20%DTCov. Increasing K"
+    },
+    {
+      "section": "300",
+      "heading": "PDF p. 17: 4.3 RQ2: Hyperparameter Analysis (cbfb13bba2e8dcb9:p17:300:936ce44272f6)",
+      "pdf_page": 17,
+      "printed_page": "not detected; PDF p. 17",
+      "summary": "gives the GMM more components with which to separate action–outcome patterns, allowing a finer state abstraction. The larger set of observed transition types is consistent with this increase in granularity, while the lower DTCov shows that the same test traces revisited a smaller proportion of those types. WHEN combines content evidence with transition surprisal,"
+    },
+    {
+      "section": "301",
+      "heading": "PDF p. 18: 4.3 RQ2: Hyperparameter Analysis (cbfb13bba2e8dcb9:p18:301:633355bc7b9d)",
+      "pdf_page": 18,
+      "printed_page": "not detected; PDF p. 18",
+      "summary": "18 Ranjun Peng, Xuan Xie, and Zhijie Wang 8 16 32"
+    },
+    {
+      "section": "302",
+      "heading": "PDF p. 18: 4.3 RQ2: Hyperparameter Analysis (cbfb13bba2e8dcb9:p18:302:b9cbfd661e18)",
+      "pdf_page": 18,
+      "printed_page": "not detected; PDF p. 18",
+      "summary": "State count K (d = 32)"
+    },
+    {
+      "section": "303",
+      "heading": "PDF p. 18: 4.3 RQ2: Hyperparameter Analysis (cbfb13bba2e8dcb9:p18:303:c059a8ab2f20)",
+      "pdf_page": 18,
+      "printed_page": "not detected; PDF p. 18",
+      "summary": "0 25 50 75 100 (a) WHO WHEN 8 16 32"
+    },
+    {
+      "section": "304",
+      "heading": "PDF p. 18: 4.3 RQ2: Hyperparameter Analysis (cbfb13bba2e8dcb9:p18:304:b9cbfd661e18)",
+      "pdf_page": 18,
+      "printed_page": "not detected; PDF p. 18",
+      "summary": "State count K (d = 32)"
+    },
+    {
+      "section": "305",
+      "heading": "PDF p. 18: 4.3 RQ2: Hyperparameter Analysis (cbfb13bba2e8dcb9:p18:305:f1a4ee906fd7)",
+      "pdf_page": 18,
+      "printed_page": "not detected; PDF p. 18",
+      "summary": "0 25 50 75 100 (b) 8 16 32"
+    },
+    {
+      "section": "306",
+      "heading": "PDF p. 18: 4.3 RQ2: Hyperparameter Analysis (cbfb13bba2e8dcb9:p18:306:b9cbfd661e18)",
+      "pdf_page": 18,
+      "printed_page": "not detected; PDF p. 18",
+      "summary": "State count K (d = 32)"
+    },
+    {
+      "section": "307",
+      "heading": "PDF p. 18: 4.3 RQ2: Hyperparameter Analysis (cbfb13bba2e8dcb9:p18:307:e6face5c9a87)",
+      "pdf_page": 18,
+      "printed_page": "not detected; PDF p. 18",
+      "summary": "0 150 300 (c) 16 32 64"
+    },
+    {
+      "section": "308",
+      "heading": "PDF p. 18: 4.3 RQ2: Hyperparameter Analysis (cbfb13bba2e8dcb9:p18:308:795b1b5334f2)",
+      "pdf_page": 18,
+      "printed_page": "not detected; PDF p. 18",
+      "summary": "PCA dimension d (K = 16)"
+    },
+    {
+      "section": "309",
+      "heading": "PDF p. 18: 4.3 RQ2: Hyperparameter Analysis (cbfb13bba2e8dcb9:p18:309:29ebf9a1137b)",
+      "pdf_page": 18,
+      "printed_page": "not detected; PDF p. 18",
+      "summary": "0 25 50 75 100 (d) 16 32 64"
+    },
+    {
+      "section": "310",
+      "heading": "PDF p. 18: 4.3 RQ2: Hyperparameter Analysis (cbfb13bba2e8dcb9:p18:310:795b1b5334f2)",
+      "pdf_page": 18,
+      "printed_page": "not detected; PDF p. 18",
+      "summary": "PCA dimension d (K = 16)"
+    },
+    {
+      "section": "311",
+      "heading": "PDF p. 18: 4.3 RQ2: Hyperparameter Analysis (cbfb13bba2e8dcb9:p18:311:75dde7fe469e)",
+      "pdf_page": 18,
+      "printed_page": "not detected; PDF p. 18",
+      "summary": "0 25 50 75 100 (e) 16 32 64"
+    },
+    {
+      "section": "312",
+      "heading": "PDF p. 18: 4.3 RQ2: Hyperparameter Analysis (cbfb13bba2e8dcb9:p18:312:795b1b5334f2)",
+      "pdf_page": 18,
+      "printed_page": "not detected; PDF p. 18",
+      "summary": "PCA dimension d (K = 16)"
+    },
+    {
+      "section": "313",
+      "heading": "PDF p. 18: 4.3 RQ2: Hyperparameter Analysis (cbfb13bba2e8dcb9:p18:313:831d68f14ac5)",
+      "pdf_page": 18,
+      "printed_page": "not detected; PDF p. 18",
+      "summary": "0 150 300 (f) Accuracy (%) Distinct Transition Coverage (%) Number of Distinct State Transitions Mean Split distribution Default configuration Fig. 4. WHO and WHEN accuracy (a, d), Distinct Transition Coverage (DTCov; b, e), and the number of distinct state transitions observed during model construction (c, f) on Who&When. The top row varies K"
+    },
+    {
+      "section": "314",
+      "heading": "PDF p. 18: 4.3 RQ2: Hyperparameter Analysis (cbfb13bba2e8dcb9:p18:314:6c4a4312bc44)",
+      "pdf_page": 18,
+      "printed_page": "not detected; PDF p. 18",
+      "summary": "(d= 32); the bottom row variesd (K= 16). Lines connect means; green squares denote WHO and blue circles"
+    },
+    {
+      "section": "315",
+      "heading": "PDF p. 18: 4.3 RQ2: Hyperparameter Analysis (cbfb13bba2e8dcb9:p18:315:922558757005)",
+      "pdf_page": 18,
+      "printed_page": "not detected; PDF p. 18",
+      "summary": "denote WHEN. Boxes show medians and interquartile ranges over 20 task-grouped splits; whiskers reach the most extreme observations within 1.5 interquartile ranges of the box. Open circles mark outliers; gray boxes"
+    },
+    {
+      "section": "316",
+      "heading": "PDF p. 18: 4.3 RQ2: Hyperparameter Analysis (cbfb13bba2e8dcb9:p18:316:3ee9aeec10d4)",
+      "pdf_page": 18,
+      "printed_page": "not detected; PDF p. 18",
+      "summary": "mark the default (K=16,d=32)."
+    },
+    {
+      "section": "317",
+      "heading": "PDF p. 18: 4.3 RQ2: Hyperparameter Analysis (cbfb13bba2e8dcb9:p18:317:52ed105681ce)",
+      "pdf_page": 18,
+      "printed_page": "not detected; PDF p. 18",
+      "summary": "whereas DTCov measures the fraction of transition types observed during model construction that reappear in the test traces. The higher WHEN accuracy despite lower DTCov shows why coverage alone is insufficient for selecting the state count for fault localization. • Impact of PCA dimension (d):Varying d changed mean WHEN accuracy by at most0.84"
+    },
+    {
+      "section": "318",
+      "heading": "PDF p. 18: 4.3 RQ2: Hyperparameter Analysis (cbfb13bba2e8dcb9:p18:318:06861c25da60)",
+      "pdf_page": 18,
+      "printed_page": "not detected; PDF p. 18",
+      "summary": "percentage points (Figure 4(d–f)). Mean DTCov ranged from54 .20%to55 .43%, and the mean"
+    },
+    {
+      "section": "319",
+      "heading": "PDF p. 18: 4.3 RQ2: Hyperparameter Analysis (cbfb13bba2e8dcb9:p18:319:23d945d6f6b1)",
+      "pdf_page": 18,
+      "printed_page": "not detected; PDF p. 18",
+      "summary": "number of distinct state transitions ranged from123 .65to127 .85. At fixed K, increasing d preserves more directions of variation in the step features while keeping the number of abstract states unchanged. The small changes in transition count and coverage show that the larger feature space has little effect on these two summaries of the state model. These results favor a compact feature representation, because retaining additional directions of variance did not improve mean WHEN accuracy within the evaluated range. Answer to RQ2.WHO accuracy remained unchanged across the evaluated configurations. IncreasingK raised mean WHEN accuracy and the number of distinct state transitions, while reducing the fraction of those transitions exercised by test traces (DTCov). The configuration with the highest DTCov did not yield the highest WHEN accuracy. Increasing d produced similar values for both transition metrics without improving mean WHEN accuracy over the tested range."
+    },
+    {
+      "section": "320",
+      "heading": "PDF p. 19: 4.3 RQ2: Hyperparameter Analysis (cbfb13bba2e8dcb9:p19:320:b5c3cfbdb361)",
+      "pdf_page": 19,
+      "printed_page": "not detected; PDF p. 19",
+      "summary": "ModCue: Model-Based Failure Attribution for LLM-Based Multi-Agent Systems 19"
+    },
+    {
+      "section": "321",
+      "heading": "PDF p. 19: 4.4 RQ3: State Analysis (cbfb13bba2e8dcb9:p19:321:0e5ee356250b)",
+      "pdf_page": 19,
+      "printed_page": "not detected; PDF p. 19",
+      "summary": "4.4 RQ3: State Analysis The learned model represents an execution as transitions between abstract states. To understand what this representation captures, RQ3 examines the agent activities grouped within each state across tasks and follows the state transitions along a real failure trace. Evaluation design.We analyzed the learned states and their transitions at two granularities: (1) across the traces used for model construction and testing, examining the operational roles"
+    },
+    {
+      "section": "322",
+      "heading": "PDF p. 19: 4.4 RQ3: State Analysis (cbfb13bba2e8dcb9:p19:322:271a8430e62c)",
+      "pdf_page": 19,
+      "printed_page": "not detected; PDF p. 19",
+      "summary": "and task-group distributions of the16states (Table 2); and (2) on test trace AG/37 (Example 1),"
+    },
+    {
+      "section": "323",
+      "heading": "PDF p. 19: 4.4 RQ3: State Analysis (cbfb13bba2e8dcb9:p19:323:561740465f33)",
+      "pdf_page": 19,
+      "printed_page": "not detected; PDF p. 19",
+      "summary": "examining the state sequence alongside agent interactions and the predicted fault step (Figure 5)."
+    },
+    {
+      "section": "324",
+      "heading": "PDF p. 19: 4.4 RQ3: State Analysis (cbfb13bba2e8dcb9:p19:324:2fa4cb0cad03)",
+      "pdf_page": 19,
+      "printed_page": "not detected; PDF p. 19",
+      "summary": "We used the default configuration (K= 16,d= 32) with triples extracted by DeepSeek-V4-Flash"
+    },
+    {
+      "section": "325",
+      "heading": "PDF p. 19: 4.4 RQ3: State Analysis (cbfb13bba2e8dcb9:p19:325:d98f8d1085d8)",
+      "pdf_page": 19,
+      "printed_page": "not detected; PDF p. 19",
+      "summary": "and analyzed one task-grouped split in whichAG/37belonged to the test partition."
+    },
+    {
+      "section": "326",
+      "heading": "PDF p. 19: 4.4 RQ3: State Analysis (cbfb13bba2e8dcb9:p19:326:4e05d71b94b5)",
+      "pdf_page": 19,
+      "printed_page": "not detected; PDF p. 19",
+      "summary": "Results and analysis. (1) State interpretation and cross-task distribution.Table 2 summarizes the 16"
+    },
+    {
+      "section": "327",
+      "heading": "PDF p. 19: 4.4 RQ3: State Analysis (cbfb13bba2e8dcb9:p19:327:5a8c1b6fcc5f)",
+      "pdf_page": 19,
+      "printed_page": "not detected; PDF p. 19",
+      "summary": "learned abstract states. The semantic categories summarize the prevalent behaviors of the steps assigned to each state. The states captured three primary categories of multi-agent activities: tool execution and observation (S2,S 5,S 7), task planning and code generation (S12,S 13), and collaborative"
+    },
+    {
+      "section": "328",
+      "heading": "PDF p. 19: 4.4 RQ3: State Analysis (cbfb13bba2e8dcb9:p19:328:191d93c68fcc)",
+      "pdf_page": 19,
+      "printed_page": "not detected; PDF p. 19",
+      "summary": "coordination (S3,S 4,S 6,S 9,S 10,S 11,S 14). Common agent activities recurred across diverse workflows:"
+    },
+    {
+      "section": "329",
+      "heading": "PDF p. 19: 4.4 RQ3: State Analysis (cbfb13bba2e8dcb9:p19:329:024e832a96a7)",
+      "pdf_page": 19,
+      "printed_page": "not detected; PDF p. 19",
+      "summary": "task dispatch (S4), code generation (S13), and tool execution (S2) each appeared in over 80 task groups used for model construction and at least 20 test task groups. In contrast,S1,S8,S15, andS16 each appeared in only one task group used for model construction and corresponded to task-specific operations. The coordinator message \"Next speaker WebSurfer\" appeared in 385 steps across 40 task groups used for model construction. These steps were assigned to four states ( S3,S 6,S 10,S 14) and had different extracted action identifiers. Examples include report_next_speaker in S3, select_next_speaker inS6, report inS10, and update_ledger inS14. These identifiers contribute to the step vectors used for state abstraction (Section 3.2.3)."
+    },
+    {
+      "section": "330",
+      "heading": "PDF p. 19: 4.4 RQ3: State Analysis (cbfb13bba2e8dcb9:p19:330:15e1e24b7316)",
+      "pdf_page": 19,
+      "printed_page": "not detected; PDF p. 19",
+      "summary": "(2) Trace-level inspection.Figure 5 shows the six steps of test trace AG/37 (Example 1) in four"
+    },
+    {
+      "section": "331",
+      "heading": "PDF p. 19: 4.4 RQ3: State Analysis (cbfb13bba2e8dcb9:p19:331:e2a7c6fa1019)",
+      "pdf_page": 19,
+      "printed_page": "not detected; PDF p. 19",
+      "summary": "agent lanes. It labels each step with its most probable state from Example 5 and marks the predicted and annotated fault steps. Examples 6 and 7 give the corresponding WHO and WHEN calculations. In the 16-state model, planning (S12) was the most probable state at step 1. The answer at step 2 and its confirmation by another agent at step 3 both hadS5 as their most probable state (panels (a)–"
+    },
+    {
+      "section": "332",
+      "heading": "PDF p. 19: 4.4 RQ3: State Analysis (cbfb13bba2e8dcb9:p19:332:20c5f8d437b8)",
+      "pdf_page": 19,
+      "printed_page": "not detected; PDF p. 19",
+      "summary": "(b)). These steps instantiate the observation and reporting category summarized in Table 2. The"
+    },
+    {
+      "section": "333",
+      "heading": "PDF p. 19: 4.4 RQ3: State Analysis (cbfb13bba2e8dcb9:p19:333:9deffbf7e565)",
+      "pdf_page": 19,
+      "printed_page": "not detected; PDF p. 19",
+      "summary": "transition from planning to reporting at steps 1–2 had probabilityT12,5≈ 0.049, and the reporting"
+    },
+    {
+      "section": "334",
+      "heading": "PDF p. 19: 4.4 RQ3: State Analysis (cbfb13bba2e8dcb9:p19:334:1b0f9a211e06)",
+      "pdf_page": 19,
+      "printed_page": "not detected; PDF p. 19",
+      "summary": "self-transition at steps 2–3 had probability T5,5≈ 0.149. The most probable state changed to S2"
+    },
+    {
+      "section": "335",
+      "heading": "PDF p. 19: 4.4 RQ3: State Analysis (cbfb13bba2e8dcb9:p19:335:c2407f523766)",
+      "pdf_page": 19,
+      "printed_page": "not detected; PDF p. 19",
+      "summary": "when the terminal reported an execution error at step 4. At step 5,Verification_Expert reformatted and repeated the answer. The GMM assigned about 80%probability to validation/termination (S11) and20%to task dispatch ( S4). Panel (a) therefore labels step 5 asS11, while both probabilities contributed to the transition scores for steps 5 and 6 (Equation (5)). Answer to RQ3.The learned states grouped steps by their extracted actions and recorded outcomes, covering tool calls, planning, and coordination. Coordination states recurred across workflows, while some abstract states contained task-specific ledger operations. On the test trace in Example 1, ModCue identified the annotated responsible agent and fault step."
+    },
+    {
+      "section": "336",
+      "heading": "PDF p. 19: 4.5 RQ4: LLM Usage (cbfb13bba2e8dcb9:p19:336:6a75179a240a)",
+      "pdf_page": 19,
+      "printed_page": "not detected; PDF p. 19",
+      "summary": "4.5 RQ4: LLM Usage Repeated LLM queries and task re-execution can require processing the same task or trace multiple times. RQ4 compares API calls and token consumption to assess the LLM usage of ModCue, which"
+    },
+    {
+      "section": "337",
+      "heading": "PDF p. 20: 4.5 RQ4: LLM Usage (cbfb13bba2e8dcb9:p20:337:14d35106f785)",
+      "pdf_page": 20,
+      "printed_page": "not detected; PDF p. 20",
+      "summary": "20 Ranjun Peng, Xuan Xie, and Zhijie Wang Task:Identify the missing Rubik’s cube edge. Reference answer:green, white. (a) Execution trace and learned states AG/37: Steps 1–6 Cubing expert Verification expert Computer terminal Geometry expert Step 1S12 Step 2S5 Step 3S5 Step 4S2 Step 5S11 Step 6S11 Task and plan Predictedˆt Annotatedt∗ “red, white” Confirms answer unknown language Repeats answer TERMINATEMost probable states:S12→S5→S5→S2→S11→S11 Arrows: log order (b) States in this trace State Steps Observed behavior S12 S5 S2 S11 1 Task and plan 2, 3 Answer and confirmation 4 Execution feedback5, 6 Answer and termination (c) Prediction and annotation Predicted Annotated WHOResponsible agentCubing expertCubing expert"
+    },
+    {
+      "section": "338",
+      "heading": "PDF p. 20: 4.5 RQ4: LLM Usage (cbfb13bba2e8dcb9:p20:338:75490f2d0156)",
+      "pdf_page": 20,
+      "printed_page": "not detected; PDF p. 20",
+      "summary": "WHENFault step ˆt=2 t∗=2"
+    },
+    {
+      "section": "339",
+      "heading": "PDF p. 20: 4.5 RQ4: LLM Usage (cbfb13bba2e8dcb9:p20:339:a620f5778370)",
+      "pdf_page": 20,
+      "printed_page": "not detected; PDF p. 20",
+      "summary": "Fig. 5. Learned states and failure attribution for test trace AG/37 (Example 1). (a) All six steps across four agent lanes. Arrows between steps follow log order, and state labels show the most probable GMM assignments. The solid purple pointer marks the predicted fault step ˆt and the dashed gray pointer marks the annotated fault stept∗. (b) Trace-specific behaviors associated with each state. (c) ModCue and the annotators both"
+    },
+    {
+      "section": "340",
+      "heading": "PDF p. 20: 4.5 RQ4: LLM Usage (cbfb13bba2e8dcb9:p20:340:3741cc89eff4)",
+      "pdf_page": 20,
+      "printed_page": "not detected; PDF p. 20",
+      "summary": "identifyCubing_Expertat step 2 ( ˆt=t ∗ =2)."
+    },
+    {
+      "section": "341",
+      "heading": "PDF p. 20: 4.5 RQ4: LLM Usage (cbfb13bba2e8dcb9:p20:341:405e5baf1363)",
+      "pdf_page": 20,
+      "printed_page": "not detected; PDF p. 20",
+      "summary": "extracts step representations once per trace and performs subsequent analysis without further LLM queries. Experimental design.We measured API calls and total token consumption across the 184 Who&When failure traces for ModCue, CHIEF, FALAT, and FAMAS under each of the three"
+    },
+    {
+      "section": "342",
+      "heading": "PDF p. 20: 4.5 RQ4: LLM Usage (cbfb13bba2e8dcb9:p20:342:f92d0c9ecb7f)",
+      "pdf_page": 20,
+      "printed_page": "not detected; PDF p. 20",
+      "summary": "LLM backbones, as shown in Figure 6. ModCue reused the extracted⟨Agent,Action,State⟩ triples"
+    },
+    {
+      "section": "343",
+      "heading": "PDF p. 20: 4.5 RQ4: LLM Usage (cbfb13bba2e8dcb9:p20:343:8147e0f714e7)",
+      "pdf_page": 20,
+      "printed_page": "not detected; PDF p. 20",
+      "summary": "across evaluation splits, with state abstraction, DTMC parameter estimation, and fault localization implemented through matrix operations. Results and analysis.Across all three backbones, ModCue used fewer LLM API calls and tokens than the compared baselines. (1) Comparison with prompting-based baselines (CHIEF and FALAT).For each LLM backbone, ModCue required exactly one API call per trace, totaling 184 calls across the benchmark. In contrast,"
+    },
+    {
+      "section": "344",
+      "heading": "PDF p. 20: 4.5 RQ4: LLM Usage (cbfb13bba2e8dcb9:p20:344:0b0129f3bba9)",
+      "pdf_page": 20,
+      "printed_page": "not detected; PDF p. 20",
+      "summary": "CHIEF and FALAT used approximately six API calls per trace, with measured totals of 1,094–1,104"
+    },
+    {
+      "section": "345",
+      "heading": "PDF p. 20: 4.5 RQ4: LLM Usage (cbfb13bba2e8dcb9:p20:345:c6cb021016e9)",
+      "pdf_page": 20,
+      "printed_page": "not detected; PDF p. 20",
+      "summary": "and 1,102–1,104 calls per backbone, respectively, including failed requests and reruns. Because"
+    },
+    {
+      "section": "346",
+      "heading": "PDF p. 20: 4.5 RQ4: LLM Usage (cbfb13bba2e8dcb9:p20:346:9093404a03b2)",
+      "pdf_page": 20,
+      "printed_page": "not detected; PDF p. 20",
+      "summary": "these multi-turn queries repeatedly feed expanding execution histories into the prompt context, their token consumption escalates rapidly. With DeepSeek-V4-Flash, ModCue used 2.06 million tokens, achieving an 85.2% reduction compared with CHIEF (13.86 million tokens) and a 50.8% reduction compared with FALAT (4.18 million tokens). Consistent savings held across the other backbones: ModCue reduced token usage by 84.3% and 84.5% relative to CHIEF on GPT-4o-mini and Qwen3.6-35B-A3B, and by 48.8% and 53.2% relative to FALAT. (2) Comparison with spectrum-based baseline (FAMAS).While prompting methods incur high context overhead during multi-turn queries, spectrum-based fault localization requires repeated task re-execution. To collect pass/fail spectra, FAMAS required 20 replays per task, incurring over"
+    },
+    {
+      "section": "347",
+      "heading": "PDF p. 20: 4.5 RQ4: LLM Usage (cbfb13bba2e8dcb9:p20:347:30633ae36b2c)",
+      "pdf_page": 20,
+      "printed_page": "not detected; PDF p. 20",
+      "summary": "134,000 requests and exceeding 500 million tokens on every backbone: 505.40 million tokens on"
+    },
+    {
+      "section": "348",
+      "heading": "PDF p. 20: 4.5 RQ4: LLM Usage (cbfb13bba2e8dcb9:p20:348:0ab63c0f4c1a)",
+      "pdf_page": 20,
+      "printed_page": "not detected; PDF p. 20",
+      "summary": "DeepSeek-V4-Flash, 516.69 million on GPT-4o-mini, and 515.05 million on Qwen3.6-35B-A3B. In contrast, ModCue performed post-hoc log analysis without replays, requiring only 184 API calls"
+    },
+    {
+      "section": "349",
+      "heading": "PDF p. 21: 4.5 RQ4: LLM Usage (cbfb13bba2e8dcb9:p21:349:73a57e5ae5b4)",
+      "pdf_page": 21,
+      "printed_page": "not detected; PDF p. 21",
+      "summary": "ModCue: Model-Based Failure Attribution for LLM-Based Multi-Agent Systems 21"
+    },
+    {
+      "section": "350",
+      "heading": "PDF p. 21: 4.5 RQ4: LLM Usage (cbfb13bba2e8dcb9:p21:350:fdb377a37934)",
+      "pdf_page": 21,
+      "printed_page": "not detected; PDF p. 21",
+      "summary": "Table 2. Behavioral interpretation and task-group distribution of abstract states (K=16,d=32)."
+    },
+    {
+      "section": "351",
+      "heading": "PDF p. 21: 4.5 RQ4: LLM Usage (cbfb13bba2e8dcb9:p21:351:cf0dc5557147)",
+      "pdf_page": 21,
+      "printed_page": "not detected; PDF p. 21",
+      "summary": "State Primary Agent Frequent Action Semantic Category Task Groups Model construction Test S1 Orchestratorupdate_ledgerLedger schema initialization 1 0 S2 Computer_terminalexecute_codeTool execution and environment feedback 86 24 S3 Orchestratorreport_next_speakerTurn coordination (speaker announcement) 16 5 S4 OrchestratorrequestTask dispatch and instruction 89 22 S5 FileSurferreportObservation and reporting 60 17 S6 Orchestratorselect_next_speakerDynamic agent selection 15 4 S7 WebSurferclickBrowser navigation and interaction 38 12 S8 Orchestratorreport_ledgerDomain-specific ledger reporting 1 0 S9 Orchestratorreport_ledgerStructured progress synchronization 18 4 S10 OrchestratorreportInter-agent status reporting 46 15 S11 Verification_ExpertreportSolution validation and termination check 74 18 S12 Orchestratorpropose_planGoal decomposition and planning 50 17 S13 Orchestratorpropose_codeCode synthesis and modification proposal 88 20 S14 Orchestratorupdate_ledgerDynamic plan updating and status tracking 24 10 S15 Orchestratorupdate_ledgerSpecialized ledger instruction 1 0 S16 Orchestratorreport_ledgerForum search ledger update 1 0 Notes.Each step is assigned to its most probable GMM state for this summary. Primary Agent denotes the most frequent agent role among the steps used for model construction that are assigned to the state. Frequent Action denotes the most frequent operation in the extracted Action fields. Task Groups report the number of distinct Who&When task groups"
+    },
+    {
+      "section": "352",
+      "heading": "PDF p. 21: 4.5 RQ4: LLM Usage (cbfb13bba2e8dcb9:p21:352:022995f8bf3b)",
+      "pdf_page": 21,
+      "printed_page": "not detected; PDF p. 21",
+      "summary": "containing at least one step assigned to the state in the corresponding partition."
+    },
+    {
+      "section": "353",
+      "heading": "PDF p. 21: 4.5 RQ4: LLM Usage (cbfb13bba2e8dcb9:p21:353:0473e9a9738a)",
+      "pdf_page": 21,
+      "printed_page": "not detected; PDF p. 21",
+      "summary": "and approximately 2 million tokens per backbone (2.06, 1.79, and 2.13 million tokens, respectively)."
+    },
+    {
+      "section": "354",
+      "heading": "PDF p. 21: 4.5 RQ4: LLM Usage (cbfb13bba2e8dcb9:p21:354:b852926927cb)",
+      "pdf_page": 21,
+      "printed_page": "not detected; PDF p. 21",
+      "summary": "Consequently, FAMAS used over 700 times as many API calls and approximately 241–289 times as"
+    },
+    {
+      "section": "355",
+      "heading": "PDF p. 21: 4.5 RQ4: LLM Usage (cbfb13bba2e8dcb9:p21:355:782bd5810f55)",
+      "pdf_page": 21,
+      "printed_page": "not detected; PDF p. 21",
+      "summary": "many tokens as ModCue while delivering lower attribution accuracy (Table 1)."
+    },
+    {
+      "section": "356",
+      "heading": "PDF p. 21: 4.5 RQ4: LLM Usage (cbfb13bba2e8dcb9:p21:356:5c40bda8be58)",
+      "pdf_page": 21,
+      "printed_page": "not detected; PDF p. 21",
+      "summary": "Answer to RQ4.ModCue requires exactly one LLM call per trace, performing all subsequent fault localization via matrix operations. Across three backbones, it reduced token consumption"
+    },
+    {
+      "section": "357",
+      "heading": "PDF p. 21: 4.5 RQ4: LLM Usage (cbfb13bba2e8dcb9:p21:357:d672e42a4e48)",
+      "pdf_page": 21,
+      "printed_page": "not detected; PDF p. 21",
+      "summary": "by 84.3%–85.2% compared with CHIEF and by 48.8%–53.2% compared with FALAT. Compared"
+    },
+    {
+      "section": "358",
+      "heading": "PDF p. 21: 4.5 RQ4: LLM Usage (cbfb13bba2e8dcb9:p21:358:603b00d68bef)",
+      "pdf_page": 21,
+      "printed_page": "not detected; PDF p. 21",
+      "summary": "with FAMAS, ModCue eliminated task re-execution. FAMAS used 241–289 times as many tokens as ModCue. 5 Threats to Validity Internal Validity.Threats to internal validity concern confounding factors that could influence attribution accuracy. One threat stems from stochastic decoding in LLM backbones during triple"
+    },
+    {
+      "section": "359",
+      "heading": "PDF p. 22: 4.5 RQ4: LLM Usage (cbfb13bba2e8dcb9:p22:359:96ab04a7a67c)",
+      "pdf_page": 22,
+      "printed_page": "not detected; PDF p. 22",
+      "summary": "22 Ranjun Peng, Xuan Xie, and Zhijie Wang"
+    },
+    {
+      "section": "360",
+      "heading": "PDF p. 22: 4.5 RQ4: LLM Usage (cbfb13bba2e8dcb9:p22:360:ff0cb59427e3)",
+      "pdf_page": 22,
+      "printed_page": "not detected; PDF p. 22",
+      "summary": "0 400 800 1200"
+    },
+    {
+      "section": "361",
+      "heading": "PDF p. 22: 4.5 RQ4: LLM Usage (cbfb13bba2e8dcb9:p22:361:0a651cb8b2c2)",
+      "pdf_page": 22,
+      "printed_page": "not detected; PDF p. 22",
+      "summary": "1,104 1,104 134,326 184 1,104 1,104 134,630 184 1,094 1,102 142,977"
+    },
+    {
+      "section": "362",
+      "heading": "PDF p. 22: 4.5 RQ4: LLM Usage (cbfb13bba2e8dcb9:p22:362:d53abc0525ad)",
+      "pdf_page": 22,
+      "printed_page": "not detected; PDF p. 22",
+      "summary": "0 5 10 15"
+    },
+    {
+      "section": "363",
+      "heading": "PDF p. 22: 4.5 RQ4: LLM Usage (cbfb13bba2e8dcb9:p22:363:4f156c49a574)",
+      "pdf_page": 22,
+      "printed_page": "not detected; PDF p. 22",
+      "summary": "2.06 13.86 4.18 505.40 1.79 11.41 3.49 516.69 2.13 13.76 4.57 515.05 (a) API calls Count (b) Total tokens MillionsLLM backbone Method DeepSeek- V4-Flash ModCue CHIEF FALAT FAMAS GPT-4o-mini ModCue CHIEF FALAT FAMAS Qwen3.6- 35B-A3B ModCue CHIEF FALAT FAMAS Fig. 6. LLM usage across three backbones. Horizontal bars show (a) API calls and (b) total tokens in millions; method names identify each row within a backbone group, and colors distinguish methods. Double slashes and arrowheads mark bars that exceed the displayed axis range; labels report the full values. All values are measured totals, including failed requests and reruns. extraction. To mitigate this threat, we queried all backbones with a decoding temperature of zero to ensure deterministic outputs. For ModCue, we extracted⟨Agent,Action,State⟩ triples once per trace and reused them across evaluation splits. Another threat concerns the implementation correctness of baseline comparisons. To mitigate this threat, we used official open-source implementations for CHIEF and FAMAS. For FALAT, which lacks public source code, we faithfully re-implemented its algorithm and prompt templates by strictly following its paper specifications, evaluating all methods on identical trace inputs to eliminate implementation bias. External Validity.Threats to external validity concern the generalizability of our findings. To mit- igate this threat, we evaluated ModCue across three LLM backbones spanning distinct architectures"
+    },
+    {
+      "section": "364",
+      "heading": "PDF p. 22: 4.5 RQ4: LLM Usage (cbfb13bba2e8dcb9:p22:364:98befc89cda9)",
+      "pdf_page": 22,
+      "printed_page": "not detected; PDF p. 22",
+      "summary": "(DeepSeek-V4-Flash, GPT-4o-mini, and Qwen3.6-35B-A3B) and two structurally different trace subsets from Who&When (automated Algorithm-Generated topologies and conversational Hand- Crafted dialogues). While these traces cover diverse web, coding, and reasoning tasks, multi-agent systems in continuous physical environments remain future work. Construct Validity.Threats to construct validity concern whether our evaluation metrics accu- rately reflect fault localization utility and resource overhead. First, attribution accuracy depends on the fidelity of ground-truth labels. To mitigate annotation bias, we adopted the curated Who&When benchmark, whose responsible agents and fault steps were cross-verified by human domain experts."
+    },
+    {
+      "section": "365",
+      "heading": "PDF p. 22: 4.5 RQ4: LLM Usage (cbfb13bba2e8dcb9:p22:365:4fd012cfd3b8)",
+      "pdf_page": 22,
+      "printed_page": "not detected; PDF p. 22",
+      "summary": "Second, evaluating step localization solely via exact matching (ˆt=t ∗) may underestimate practical"
+    },
+    {
+      "section": "366",
+      "heading": "PDF p. 22: 4.5 RQ4: LLM Usage (cbfb13bba2e8dcb9:p22:366:507ed6aca3f6)",
+      "pdf_page": 22,
+      "printed_page": "not detected; PDF p. 22",
+      "summary": "debugging utility, as faults can propagate across adjacent steps before triggering task failures. To mitigate this concern, we evaluated WHEN accuracy across tolerance windows up to five steps, measuring how effectively the technique bounds the inspection region for human developers. Fi- nally, execution latency on cloud APIs is confounded by fluctuating network conditions and server load. We therefore operationalized resource overhead using deterministic, platform-independent metrics: API request counts and total token consumption. 6 Related Work We review research on failure attribution in multi-agent systems, model-based analysis of stateful deep learning systems, and fault localization in traditional software."
+    },
+    {
+      "section": "367",
+      "heading": "PDF p. 23: 4.5 RQ4: LLM Usage (cbfb13bba2e8dcb9:p23:367:267364d00919)",
+      "pdf_page": 23,
+      "printed_page": "not detected; PDF p. 23",
+      "summary": "ModCue: Model-Based Failure Attribution for LLM-Based Multi-Agent Systems 23"
+    },
+    {
+      "section": "368",
+      "heading": "PDF p. 23: 6.1 Failure Analysis and Attribution in LLM-Based Multi-Agent Systems (cbfb13bba2e8dcb9:p23:368:03ca6bcc57f8)",
+      "pdf_page": 23,
+      "printed_page": "not detected; PDF p. 23",
+      "summary": "6.1 Failure Analysis and Attribution in LLM-Based Multi-Agent Systems"
+    },
+    {
+      "section": "369",
+      "heading": "PDF p. 23: 6.1 Failure Analysis and Attribution in LLM-Based Multi-Agent Systems (cbfb13bba2e8dcb9:p23:369:8e31f0ecc990)",
+      "pdf_page": 23,
+      "printed_page": "not detected; PDF p. 23",
+      "summary": "Prior studies have characterized agentic failures and attribution benchmarks [10, 12, 13, 32, 62],"
+    },
+    {
+      "section": "370",
+      "heading": "PDF p. 23: 6.1 Failure Analysis and Attribution in LLM-Based Multi-Agent Systems (cbfb13bba2e8dcb9:p23:370:641045a1e34e)",
+      "pdf_page": 23,
+      "printed_page": "not detected; PDF p. 23",
+      "summary": "or diagnosed and repaired harness flaws [11]. Below we review LLM-guided and learning-based attribution; Section 6.3 covers spectrum-based work. LLM-guided approaches.These approaches use language models to judge or score candidate faults from execution traces. Their designs differ in how they select diagnostic evidence and evaluate candidate steps. Direct prompting examines logs through all-at-once analysis, step-by- step inspection, or binary search [62]. To focus the inspection, scope delineation first identifies a candidate region and then localizes the fault within it [45]. Consensus voting and iterative judging"
+    },
+    {
+      "section": "371",
+      "heading": "PDF p. 23: 6.1 Failure Analysis and Attribution in LLM-Based Multi-Agent Systems (cbfb13bba2e8dcb9:p23:371:8d16294aa066)",
+      "pdf_page": 23,
+      "printed_page": "not detected; PDF p. 23",
+      "summary": "assess candidate diagnoses through multiple evaluations [6, 41, 57, 64]. Evidence collection can"
+    },
+    {
+      "section": "372",
+      "heading": "PDF p. 23: 6.1 Failure Analysis and Attribution in LLM-Based Multi-Agent Systems (cbfb13bba2e8dcb9:p23:372:ab3dc51bf229)",
+      "pdf_page": 23,
+      "printed_page": "not detected; PDF p. 23",
+      "summary": "also involve searching trace segments with tools, retaining information across diagnostic rounds, or retrieving records of previous errors [27, 59, 65]. To account for relationships between execution steps, CHIEF [ 46], DCFA [47], and Adaptive Influence Graphs [ 5] construct graphs that guide the search for the source of an error. Candidate faults can then be assessed through execution constraints or counterfactual reasoning. AgentRx [7] supplies constraint violations as evidence to an LLM judge, while FALAT [40] and A2P [51] assess whether correcting a candidate action would prevent the failure. Language-model scores provide another form of attribution evidence: MASPrism [31] uses token probabilities and attention weights obtained while processing the log to rank candidates without generating a diagnostic response. Learning-based approaches.These approaches learn attribution models or execution represen- tations from data. One route adapts language models for diagnosis. AgenTracer [61] constructs annotated trajectories through counterfactual replay and fault injection, then trains a failure tracer through reinforcement learning. VerifyMAS [39] constructs training examples from failure hypothe- ses and fine-tunes a verifier to assess those hypotheses and identify responsible agents. Another route learns relationships between steps and agents from trace representations. StepFinder [67]"
+    },
+    {
+      "section": "373",
+      "heading": "PDF p. 23: 6.1 Failure Analysis and Attribution in LLM-Based Multi-Agent Systems (cbfb13bba2e8dcb9:p23:373:f4e2451362f4)",
+      "pdf_page": 23,
+      "printed_page": "not detected; PDF p. 23",
+      "summary": "encodes logs as sequences of step representations and learns temporal dependencies and inter- actions between steps. ASCon [25] learns agent and step representations by passing information between them, supporting predictions of faulty agents, faulty steps, and failure types. ProMAS [63] learns representations of changes in LLM hidden states and combines Markov transitions with an error-forecasting component to anticipate errors during execution. ModCue analyzes completed failure traces. It learns term suspiciousness scores, a state abstraction, and a DTMC from annotated execution logs. ModCue sums normalized content scores over each agent’s steps to identify the responsible agent. It then ranks that agent’s steps by combining their normalized content scores with transition surprisal. The LLM extracts step triples; subsequent attribution uses the learned scores and execution model."
+    },
+    {
+      "section": "374",
+      "heading": "PDF p. 23: 6.2 Model-Based Analysis of Stateful Deep Learning Systems (cbfb13bba2e8dcb9:p23:374:fe7d5640679f)",
+      "pdf_page": 23,
+      "printed_page": "not detected; PDF p. 23",
+      "summary": "6.2 Model-Based Analysis of Stateful Deep Learning Systems Execution logs support software anomaly detection [58]. Fu et al. [20] infer finite-state workflows from log event types, while Synoptic [8] infers models constrained by mined temporal invariants. DeepLog learns log sequences with a long short-term memory network to detect anomalies [15]. Automata-extraction methods approximate recurrent neural network (RNN) behavior with finite-"
+    },
+    {
+      "section": "375",
+      "heading": "PDF p. 23: 6.2 Model-Based Analysis of Stateful Deep Learning Systems (cbfb13bba2e8dcb9:p23:375:a1ce8dc7798a)",
+      "pdf_page": 23,
+      "printed_page": "not detected; PDF p. 23",
+      "summary": "state models [14, 22, 49, 50, 56]. DeepStellar [17] abstracts RNN hidden states into a DTMC for"
+    },
+    {
+      "section": "376",
+      "heading": "PDF p. 23: 6.2 Model-Based Analysis of Stateful Deep Learning Systems (cbfb13bba2e8dcb9:p23:376:b31e1bd635d4)",
+      "pdf_page": 23,
+      "printed_page": "not detected; PDF p. 23",
+      "summary": "trace-similarity and coverage analysis, while DeepCruiser [18] uses state transitions to guide RNN testing. Related applications include robustness analysis in Marble [ 16], memorization analysis in DeepMemory [66], and identifying training examples for repair in RNNRepair [55]. PAFL [24] constructs probabilistic finite automata and uses n-gram suspiciousness to localize faulty RNN transition sequences. LUNA [44] abstracts Transformer representations into DTMCs and hidden"
+    },
+    {
+      "section": "377",
+      "heading": "PDF p. 24: 6.2 Model-Based Analysis of Stateful Deep Learning Systems (cbfb13bba2e8dcb9:p24:377:d1852746e5a0)",
+      "pdf_page": 24,
+      "printed_page": "not detected; PDF p. 24",
+      "summary": "24 Ranjun Peng, Xuan Xie, and Zhijie Wang Markov models for out-of-distribution detection, robustness analysis, and hallucination detection. Whereas DeepStellar and LUNA abstract internal neural representations, ModCue abstracts external agent interaction logs and uses their state transitions as evidence for fault-step localization."
+    },
+    {
+      "section": "378",
+      "heading": "PDF p. 24: 6.3 Fault Localization in Traditional Software (cbfb13bba2e8dcb9:p24:378:4a9b65090bf7)",
+      "pdf_page": 24,
+      "printed_page": "not detected; PDF p. 24",
+      "summary": "6.3 Fault Localization in Traditional Software Software fault localization identifies source-code entities responsible for failures [53]. SBFL relates execution profiles to pass/fail outcomes [1, 26], while statistical debugging ranks runtime predicates by their association with failures [ 29] or distributional differences between passing and failing runs [30]. Smytzek et al. [43] train decision trees on execution features, including variable values, branch conditions, and definition–use pairs, to diagnose failures; learning-to-rank methods combine features to rank suspicious locations [3, 28]. Mutation-based methods compare test behavior of"
+    },
+    {
+      "section": "379",
+      "heading": "PDF p. 24: 6.3 Fault Localization in Traditional Software (cbfb13bba2e8dcb9:p24:379:977101977a83)",
+      "pdf_page": 24,
+      "printed_page": "not detected; PDF p. 24",
+      "summary": "modified programs [34, 37]. Program slicing follows statement dependencies [2, 48], whereas delta"
+    },
+    {
+      "section": "380",
+      "heading": "PDF p. 24: 6.3 Fault Localization in Traditional Software (cbfb13bba2e8dcb9:p24:380:5cf384a92941)",
+      "pdf_page": 24,
+      "printed_page": "not detected; PDF p. 24",
+      "summary": "debugging isolates failure-inducing state differences [60]. FAMAS applies spectrum-based suspi- ciousness to⟨Agent,Action,State⟩ representations extracted from multi-agent logs [21]. ModCue learns term suspiciousness by comparing annotated fault steps with other steps. For fault-step localization, it combines this content evidence with DTMC transition surprisal to account for the order of steps. 7 Conclusion In this work, we proposed ModCue, a model-based failure attribution method for LLM-based multi-agent systems. Different from approaches requiring repeated LLM queries, ground-truth task answers, task re-execution, or LLM fine-tuning, ModCue leverages one LLM call per trace to extract ⟨Agent,Action,State⟩ triples and performs attribution without further LLM queries. From annotated failure traces, it learns term suspiciousness scores for field terms and Action–State interaction terms alongside a discrete-time Markov chain (DTMC) over abstract states, then identifies WHO by summing normalized content scores by agent and locates WHEN by weighting that agent’s scores with DTMC transition surprisal. Our evaluation across three LLM backbones showed that ModCue outperformed causal (CHIEF), counterfactual (FALAT), and spectrum-based (FAMAS) baselines in overall WHO and exact WHEN accuracy, reaching 68.37% WHO and 37.77% exact WHEN accuracy with DeepSeek-V4-Flash and maintaining its lead within a five-step tolerance window. Across all three backbones, ModCue also"
+    },
+    {
+      "section": "381",
+      "heading": "PDF p. 24: 6.3 Fault Localization in Traditional Software (cbfb13bba2e8dcb9:p24:381:cb302dc5f085)",
+      "pdf_page": 24,
+      "printed_page": "not detected; PDF p. 24",
+      "summary": "reduced token consumption by 84.3%–85.2% over CHIEF and 48.8%–53.2% over FALAT, whereas"
+    },
+    {
+      "section": "382",
+      "heading": "PDF p. 24: 6.3 Fault Localization in Traditional Software (cbfb13bba2e8dcb9:p24:382:dfe6cd99a567)",
+      "pdf_page": 24,
+      "printed_page": "not detected; PDF p. 24",
+      "summary": "FAMAS required 241–289 times as many tokens and over 700 times as many API calls due to task re-execution. State and hyperparameter analyses further showed that the learned abstract states capture recurring planning, tool-execution, and coordination behaviors across tasks, and that Distinct Transition Coverage (DTCov) alone is insufficient for selecting the state count. In summary, combining step-content evidence with a DTMC over abstract states achieves higher overall attribution accuracy with fewer API calls and lower token consumption while narrowing the search space for debugging."
+    }
+  ]
+}

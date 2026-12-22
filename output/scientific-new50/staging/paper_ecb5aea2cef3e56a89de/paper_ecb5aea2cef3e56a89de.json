@@ -1,0 +1,725 @@
+{
+  "scope": "general",
+  "manufacturer": "Not applicable: scientific research, not manufacturer documentation",
+  "publisher": "Not established",
+  "source_host": "doi.org (resolver; original download host not established)",
+  "document_number": "sha256:07dab110aed9eb205d564cf000e4ce1966a04eb3f4801d1569039936d7b84eec",
+  "revision": "Not stated: source identified by DOI or SHA-256",
+  "url": "https://manualmechanic.invalid/local-source/07dab110aed9eb205d564cf000e4ce1966a04eb3f4801d1569039936d7b84eec",
+  "source_sha256": "07dab110aed9eb205d564cf000e4ce1966a04eb3f4801d1569039936d7b84eec",
+  "rights_status": "local_research_unverified",
+  "applicability": [],
+  "locations": {
+    "1 PDF p. 1: Abstract (07dab110aed9eb20:p1:1:ecef484259ae)": {
+      "section": "1",
+      "pdf_page": 1,
+      "printed_page": "not detected; PDF p. 1"
+    },
+    "2 PDF p. 1: Abstract (07dab110aed9eb20:p1:2:548d58b4ae39)": {
+      "section": "2",
+      "pdf_page": 1,
+      "printed_page": "not detected; PDF p. 1"
+    },
+    "3 PDF p. 1: Abstract (07dab110aed9eb20:p1:3:e5471cd305a1)": {
+      "section": "3",
+      "pdf_page": 1,
+      "printed_page": "not detected; PDF p. 1"
+    },
+    "4 PDF p. 2: Abstract (07dab110aed9eb20:p2:4:ab28db35ab56)": {
+      "section": "4",
+      "pdf_page": 2,
+      "printed_page": "not detected; PDF p. 2"
+    },
+    "5 PDF p. 2: Abstract (07dab110aed9eb20:p2:5:e1c6f278f4f3)": {
+      "section": "5",
+      "pdf_page": 2,
+      "printed_page": "not detected; PDF p. 2"
+    },
+    "6 PDF p. 2: Abstract (07dab110aed9eb20:p2:6:9e7847ab2822)": {
+      "section": "6",
+      "pdf_page": 2,
+      "printed_page": "not detected; PDF p. 2"
+    },
+    "7 PDF p. 2: Abstract (07dab110aed9eb20:p2:7:203c324e559d)": {
+      "section": "7",
+      "pdf_page": 2,
+      "printed_page": "not detected; PDF p. 2"
+    },
+    "8 PDF p. 2: Abstract (07dab110aed9eb20:p2:8:d1aa20914d7f)": {
+      "section": "8",
+      "pdf_page": 2,
+      "printed_page": "not detected; PDF p. 2"
+    },
+    "9 PDF p. 2: Abstract (07dab110aed9eb20:p2:9:5a9dcf25b61e)": {
+      "section": "9",
+      "pdf_page": 2,
+      "printed_page": "not detected; PDF p. 2"
+    },
+    "10 PDF p. 2: Abstract (07dab110aed9eb20:p2:10:ef76d00a010d)": {
+      "section": "10",
+      "pdf_page": 2,
+      "printed_page": "not detected; PDF p. 2"
+    },
+    "11 PDF p. 2: 2.1 Communication Topology Design (07dab110aed9eb20:p2:11:b58654c32cb7)": {
+      "section": "11",
+      "pdf_page": 2,
+      "printed_page": "not detected; PDF p. 2"
+    },
+    "12 PDF p. 3: 2.1 Communication Topology Design (07dab110aed9eb20:p3:12:daf27aefd1ed)": {
+      "section": "12",
+      "pdf_page": 3,
+      "printed_page": "not detected; PDF p. 3"
+    },
+    "13 PDF p. 3: 2.2 Topology Inference and Agent Security (07dab110aed9eb20:p3:13:772fd7d31c4a)": {
+      "section": "13",
+      "pdf_page": 3,
+      "printed_page": "not detected; PDF p. 3"
+    },
+    "14 PDF p. 3: 2.3 Communication Representation (07dab110aed9eb20:p3:14:3f08d1c9f45e)": {
+      "section": "14",
+      "pdf_page": 3,
+      "printed_page": "not detected; PDF p. 3"
+    },
+    "15 PDF p. 3: 3.1 System Model (07dab110aed9eb20:p3:15:bfcfec13ee20)": {
+      "section": "15",
+      "pdf_page": 3,
+      "printed_page": "not detected; PDF p. 3"
+    },
+    "16 PDF p. 3: 3.1 System Model (07dab110aed9eb20:p3:16:32916a2e9547)": {
+      "section": "16",
+      "pdf_page": 3,
+      "printed_page": "not detected; PDF p. 3"
+    },
+    "17 PDF p. 3: 3.1 System Model (07dab110aed9eb20:p3:17:3c1faf8e49e0)": {
+      "section": "17",
+      "pdf_page": 3,
+      "printed_page": "not detected; PDF p. 3"
+    },
+    "18 PDF p. 3: 3.1 System Model (07dab110aed9eb20:p3:18:53d9643a297c)": {
+      "section": "18",
+      "pdf_page": 3,
+      "printed_page": "not detected; PDF p. 3"
+    },
+    "19 PDF p. 3: 3.1 System Model (07dab110aed9eb20:p3:19:4c084140517c)": {
+      "section": "19",
+      "pdf_page": 3,
+      "printed_page": "not detected; PDF p. 3"
+    },
+    "20 PDF p. 3: 3.1 System Model (07dab110aed9eb20:p3:20:9cb08daa2029)": {
+      "section": "20",
+      "pdf_page": 3,
+      "printed_page": "not detected; PDF p. 3"
+    },
+    "21 PDF p. 3: 3.1 System Model (07dab110aed9eb20:p3:21:8d6a3ae48e7e)": {
+      "section": "21",
+      "pdf_page": 3,
+      "printed_page": "not detected; PDF p. 3"
+    },
+    "22 PDF p. 3: 3.1 System Model (07dab110aed9eb20:p3:22:3a87e9f59395)": {
+      "section": "22",
+      "pdf_page": 3,
+      "printed_page": "not detected; PDF p. 3"
+    },
+    "23 PDF p. 3: 3.1 System Model (07dab110aed9eb20:p3:23:7f762520873b)": {
+      "section": "23",
+      "pdf_page": 3,
+      "printed_page": "not detected; PDF p. 3"
+    },
+    "24 PDF p. 3: 3.1 System Model (07dab110aed9eb20:p3:24:1dce1346df25)": {
+      "section": "24",
+      "pdf_page": 3,
+      "printed_page": "not detected; PDF p. 3"
+    },
+    "25 PDF p. 3: 3.1 System Model (07dab110aed9eb20:p3:25:34289a561a11)": {
+      "section": "25",
+      "pdf_page": 3,
+      "printed_page": "not detected; PDF p. 3"
+    },
+    "26 PDF p. 3: 3.1 System Model (07dab110aed9eb20:p3:26:aa86eb1a8513)": {
+      "section": "26",
+      "pdf_page": 3,
+      "printed_page": "not detected; PDF p. 3"
+    },
+    "27 PDF p. 3: 3.1 System Model (07dab110aed9eb20:p3:27:f90f3863923e)": {
+      "section": "27",
+      "pdf_page": 3,
+      "printed_page": "not detected; PDF p. 3"
+    },
+    "28 PDF p. 3: 3.1 System Model (07dab110aed9eb20:p3:28:fcb0f9504add)": {
+      "section": "28",
+      "pdf_page": 3,
+      "printed_page": "not detected; PDF p. 3"
+    },
+    "29 PDF p. 3: 3.1 System Model (07dab110aed9eb20:p3:29:a6d6cde5020e)": {
+      "section": "29",
+      "pdf_page": 3,
+      "printed_page": "not detected; PDF p. 3"
+    },
+    "30 PDF p. 3: 3.1 System Model (07dab110aed9eb20:p3:30:4feff57be3ca)": {
+      "section": "30",
+      "pdf_page": 3,
+      "printed_page": "not detected; PDF p. 3"
+    },
+    "31 PDF p. 3: 3.1 System Model (07dab110aed9eb20:p3:31:8554fa070cb0)": {
+      "section": "31",
+      "pdf_page": 3,
+      "printed_page": "not detected; PDF p. 3"
+    },
+    "32 PDF p. 3: 3.1 System Model (07dab110aed9eb20:p3:32:9c33eacb741e)": {
+      "section": "32",
+      "pdf_page": 3,
+      "printed_page": "not detected; PDF p. 3"
+    },
+    "33 PDF p. 3: 3.1 System Model (07dab110aed9eb20:p3:33:4bf3deeea3fc)": {
+      "section": "33",
+      "pdf_page": 3,
+      "printed_page": "not detected; PDF p. 3"
+    },
+    "34 PDF p. 3: 3.1 System Model (07dab110aed9eb20:p3:34:067c38a253ab)": {
+      "section": "34",
+      "pdf_page": 3,
+      "printed_page": "not detected; PDF p. 3"
+    },
+    "35 PDF p. 3: 3.1 System Model (07dab110aed9eb20:p3:35:2185e2511c6c)": {
+      "section": "35",
+      "pdf_page": 3,
+      "printed_page": "not detected; PDF p. 3"
+    },
+    "36 PDF p. 3: 3.1 System Model (07dab110aed9eb20:p3:36:6a619b18efa9)": {
+      "section": "36",
+      "pdf_page": 3,
+      "printed_page": "not detected; PDF p. 3"
+    },
+    "37 PDF p. 3: 3.1 System Model (07dab110aed9eb20:p3:37:fb5c46025230)": {
+      "section": "37",
+      "pdf_page": 3,
+      "printed_page": "not detected; PDF p. 3"
+    },
+    "38 PDF p. 3: 3.1 System Model (07dab110aed9eb20:p3:38:ab7b3a8b4fb4)": {
+      "section": "38",
+      "pdf_page": 3,
+      "printed_page": "not detected; PDF p. 3"
+    },
+    "39 PDF p. 3: 3.1 System Model (07dab110aed9eb20:p3:39:d47c549c562b)": {
+      "section": "39",
+      "pdf_page": 3,
+      "printed_page": "not detected; PDF p. 3"
+    },
+    "40 PDF p. 3: 3.1 System Model (07dab110aed9eb20:p3:40:78d99d3b82b5)": {
+      "section": "40",
+      "pdf_page": 3,
+      "printed_page": "not detected; PDF p. 3"
+    },
+    "41 PDF p. 3: 3.1 System Model (07dab110aed9eb20:p3:41:a090497bc440)": {
+      "section": "41",
+      "pdf_page": 3,
+      "printed_page": "not detected; PDF p. 3"
+    },
+    "42 PDF p. 3: 3.1 System Model (07dab110aed9eb20:p3:42:92a4df566e7a)": {
+      "section": "42",
+      "pdf_page": 3,
+      "printed_page": "not detected; PDF p. 3"
+    },
+    "43 PDF p. 3: 3.1 System Model (07dab110aed9eb20:p3:43:d9b04ef7d505)": {
+      "section": "43",
+      "pdf_page": 3,
+      "printed_page": "not detected; PDF p. 3"
+    },
+    "44 PDF p. 3: 3.1 System Model (07dab110aed9eb20:p3:44:7c5288cab3a0)": {
+      "section": "44",
+      "pdf_page": 3,
+      "printed_page": "not detected; PDF p. 3"
+    },
+    "45 PDF p. 3: 3.1 System Model (07dab110aed9eb20:p3:45:daf05d387cb2)": {
+      "section": "45",
+      "pdf_page": 3,
+      "printed_page": "not detected; PDF p. 3"
+    },
+    "46 PDF p. 4: 3.2 Topology Inference Settings (07dab110aed9eb20:p4:46:42a03c1cd2ee)": {
+      "section": "46",
+      "pdf_page": 4,
+      "printed_page": "not detected; PDF p. 4"
+    },
+    "47 PDF p. 4: 3.2 Topology Inference Settings (07dab110aed9eb20:p4:47:6220e154da7d)": {
+      "section": "47",
+      "pdf_page": 4,
+      "printed_page": "not detected; PDF p. 4"
+    },
+    "48 PDF p. 4: 3.2 Topology Inference Settings (07dab110aed9eb20:p4:48:d79ba7fa9b14)": {
+      "section": "48",
+      "pdf_page": 4,
+      "printed_page": "not detected; PDF p. 4"
+    },
+    "49 PDF p. 4: 3.2 Topology Inference Settings (07dab110aed9eb20:p4:49:014b82f4d377)": {
+      "section": "49",
+      "pdf_page": 4,
+      "printed_page": "not detected; PDF p. 4"
+    },
+    "50 PDF p. 4: 3.2 Topology Inference Settings (07dab110aed9eb20:p4:50:db2a085b98b4)": {
+      "section": "50",
+      "pdf_page": 4,
+      "printed_page": "not detected; PDF p. 4"
+    },
+    "51 PDF p. 4: 3.2 Topology Inference Settings (07dab110aed9eb20:p4:51:0f76f9fd99fc)": {
+      "section": "51",
+      "pdf_page": 4,
+      "printed_page": "not detected; PDF p. 4"
+    },
+    "52 PDF p. 4: 3.2 Topology Inference Settings (07dab110aed9eb20:p4:52:43fb25fc740c)": {
+      "section": "52",
+      "pdf_page": 4,
+      "printed_page": "not detected; PDF p. 4"
+    },
+    "53 PDF p. 4: 3.2 Topology Inference Settings (07dab110aed9eb20:p4:53:af43a911e89f)": {
+      "section": "53",
+      "pdf_page": 4,
+      "printed_page": "not detected; PDF p. 4"
+    },
+    "54 PDF p. 4: 3.2 Topology Inference Settings (07dab110aed9eb20:p4:54:9faa1c79c220)": {
+      "section": "54",
+      "pdf_page": 4,
+      "printed_page": "not detected; PDF p. 4"
+    },
+    "55 PDF p. 4: 3.2 Topology Inference Settings (07dab110aed9eb20:p4:55:4ebaa8dc29fa)": {
+      "section": "55",
+      "pdf_page": 4,
+      "printed_page": "not detected; PDF p. 4"
+    },
+    "56 PDF p. 4: 3.2 Topology Inference Settings (07dab110aed9eb20:p4:56:070dabef5410)": {
+      "section": "56",
+      "pdf_page": 4,
+      "printed_page": "not detected; PDF p. 4"
+    },
+    "57 PDF p. 4: 3.2 Topology Inference Settings (07dab110aed9eb20:p4:57:69f9f4ed9a7c)": {
+      "section": "57",
+      "pdf_page": 4,
+      "printed_page": "not detected; PDF p. 4"
+    },
+    "58 PDF p. 4: 3.2 Topology Inference Settings (07dab110aed9eb20:p4:58:7fea0a23fc7b)": {
+      "section": "58",
+      "pdf_page": 4,
+      "printed_page": "not detected; PDF p. 4"
+    },
+    "59 PDF p. 4: 3.2 Topology Inference Settings (07dab110aed9eb20:p4:59:4a8a321e2d5b)": {
+      "section": "59",
+      "pdf_page": 4,
+      "printed_page": "not detected; PDF p. 4"
+    },
+    "60 PDF p. 4: 3.2 Topology Inference Settings (07dab110aed9eb20:p4:60:6def60ba89a8)": {
+      "section": "60",
+      "pdf_page": 4,
+      "printed_page": "not detected; PDF p. 4"
+    },
+    "61 PDF p. 4: 3.2 Topology Inference Settings (07dab110aed9eb20:p4:61:8ab2b81b6821)": {
+      "section": "61",
+      "pdf_page": 4,
+      "printed_page": "not detected; PDF p. 4"
+    },
+    "62 PDF p. 4: 3.2 Topology Inference Settings (07dab110aed9eb20:p4:62:53943b4e313f)": {
+      "section": "62",
+      "pdf_page": 4,
+      "printed_page": "not detected; PDF p. 4"
+    },
+    "63 PDF p. 4: 3.2 Topology Inference Settings (07dab110aed9eb20:p4:63:277acd8f23d2)": {
+      "section": "63",
+      "pdf_page": 4,
+      "printed_page": "not detected; PDF p. 4"
+    },
+    "64 PDF p. 4: 4.1 Overview (07dab110aed9eb20:p4:64:c189415a74df)": {
+      "section": "64",
+      "pdf_page": 4,
+      "printed_page": "not detected; PDF p. 4"
+    },
+    "65 PDF p. 4: 4.1 Overview (07dab110aed9eb20:p4:65:a6d6cde5020e)": {
+      "section": "65",
+      "pdf_page": 4,
+      "printed_page": "not detected; PDF p. 4"
+    },
+    "66 PDF p. 4: 4.1 Overview (07dab110aed9eb20:p4:66:7134dc3ab97a)": {
+      "section": "66",
+      "pdf_page": 4,
+      "printed_page": "not detected; PDF p. 4"
+    },
+    "67 PDF p. 4: 4.1 Overview (07dab110aed9eb20:p4:67:24a5cf08bd36)": {
+      "section": "67",
+      "pdf_page": 4,
+      "printed_page": "not detected; PDF p. 4"
+    },
+    "68 PDF p. 4: 4.2 Role-Specific Output Partitioning (07dab110aed9eb20:p4:68:134fd071e808)": {
+      "section": "68",
+      "pdf_page": 4,
+      "printed_page": "not detected; PDF p. 4"
+    },
+    "69 PDF p. 4: 4.2 Role-Specific Output Partitioning (07dab110aed9eb20:p4:69:b66e6660b919)": {
+      "section": "69",
+      "pdf_page": 4,
+      "printed_page": "not detected; PDF p. 4"
+    },
+    "70 PDF p. 4: 4.2 Role-Specific Output Partitioning (07dab110aed9eb20:p4:70:4ca0614f1f03)": {
+      "section": "70",
+      "pdf_page": 4,
+      "printed_page": "not detected; PDF p. 4"
+    },
+    "71 PDF p. 5: 4.2 Role-Specific Output Partitioning (07dab110aed9eb20:p5:71:a0ffbd0152d9)": {
+      "section": "71",
+      "pdf_page": 5,
+      "printed_page": "not detected; PDF p. 5"
+    },
+    "72 PDF p. 5: 4.3 Anonymous State Propagation (07dab110aed9eb20:p5:72:b8b86468e030)": {
+      "section": "72",
+      "pdf_page": 5,
+      "printed_page": "not detected; PDF p. 5"
+    },
+    "73 PDF p. 5: 4.3 Anonymous State Propagation (07dab110aed9eb20:p5:73:3c4433288910)": {
+      "section": "73",
+      "pdf_page": 5,
+      "printed_page": "not detected; PDF p. 5"
+    },
+    "74 PDF p. 5: 4.3 Anonymous State Propagation (07dab110aed9eb20:p5:74:eb0defc15a27)": {
+      "section": "74",
+      "pdf_page": 5,
+      "printed_page": "not detected; PDF p. 5"
+    },
+    "75 PDF p. 5: 4.3 Anonymous State Propagation (07dab110aed9eb20:p5:75:daa7890cab7d)": {
+      "section": "75",
+      "pdf_page": 5,
+      "printed_page": "not detected; PDF p. 5"
+    },
+    "76 PDF p. 5: 4.3 Anonymous State Propagation (07dab110aed9eb20:p5:76:5d735381e2bf)": {
+      "section": "76",
+      "pdf_page": 5,
+      "printed_page": "not detected; PDF p. 5"
+    },
+    "77 PDF p. 5: 4.3 Anonymous State Propagation (07dab110aed9eb20:p5:77:ef3ed1a8b82e)": {
+      "section": "77",
+      "pdf_page": 5,
+      "printed_page": "not detected; PDF p. 5"
+    },
+    "78 PDF p. 5: 4.3 Anonymous State Propagation (07dab110aed9eb20:p5:78:21fefe02b8d0)": {
+      "section": "78",
+      "pdf_page": 5,
+      "printed_page": "not detected; PDF p. 5"
+    },
+    "79 PDF p. 5: 4.3 Anonymous State Propagation (07dab110aed9eb20:p5:79:0cc38d2d2da9)": {
+      "section": "79",
+      "pdf_page": 5,
+      "printed_page": "not detected; PDF p. 5"
+    },
+    "80 PDF p. 5: 4.3 Anonymous State Propagation (07dab110aed9eb20:p5:80:f0f584cedcb8)": {
+      "section": "80",
+      "pdf_page": 5,
+      "printed_page": "not detected; PDF p. 5"
+    },
+    "81 PDF p. 5: 4.3 Anonymous State Propagation (07dab110aed9eb20:p5:81:89f158afeb1d)": {
+      "section": "81",
+      "pdf_page": 5,
+      "printed_page": "not detected; PDF p. 5"
+    },
+    "82 PDF p. 5: 4.3 Anonymous State Propagation (07dab110aed9eb20:p5:82:d5a476236733)": {
+      "section": "82",
+      "pdf_page": 5,
+      "printed_page": "not detected; PDF p. 5"
+    },
+    "83 PDF p. 5: 4.3 Anonymous State Propagation (07dab110aed9eb20:p5:83:357b0a5f3f11)": {
+      "section": "83",
+      "pdf_page": 5,
+      "printed_page": "not detected; PDF p. 5"
+    },
+    "84 PDF p. 5: 4.4 Order-Decoupled Contribution Release (07dab110aed9eb20:p5:84:3124ba26b689)": {
+      "section": "84",
+      "pdf_page": 5,
+      "printed_page": "not detected; PDF p. 5"
+    },
+    "85 PDF p. 5: 4.4 Order-Decoupled Contribution Release (07dab110aed9eb20:p5:85:34f7144f5d8e)": {
+      "section": "85",
+      "pdf_page": 5,
+      "printed_page": "not detected; PDF p. 5"
+    },
+    "86 PDF p. 5: 4.4 Order-Decoupled Contribution Release (07dab110aed9eb20:p5:86:6e24b1d2670e)": {
+      "section": "86",
+      "pdf_page": 5,
+      "printed_page": "not detected; PDF p. 5"
+    },
+    "87 PDF p. 5: 4.4 Order-Decoupled Contribution Release (07dab110aed9eb20:p5:87:c35044703c34)": {
+      "section": "87",
+      "pdf_page": 5,
+      "printed_page": "not detected; PDF p. 5"
+    },
+    "88 PDF p. 5: 4.4 Order-Decoupled Contribution Release (07dab110aed9eb20:p5:88:51ccb114470f)": {
+      "section": "88",
+      "pdf_page": 5,
+      "printed_page": "not detected; PDF p. 5"
+    },
+    "89 PDF p. 5: 4.4 Order-Decoupled Contribution Release (07dab110aed9eb20:p5:89:e7d98c43b9fa)": {
+      "section": "89",
+      "pdf_page": 5,
+      "printed_page": "not detected; PDF p. 5"
+    },
+    "90 PDF p. 5: 4.4 Order-Decoupled Contribution Release (07dab110aed9eb20:p5:90:a62f8410ef78)": {
+      "section": "90",
+      "pdf_page": 5,
+      "printed_page": "not detected; PDF p. 5"
+    },
+    "91 PDF p. 5: 4.4 Order-Decoupled Contribution Release (07dab110aed9eb20:p5:91:b9d9b80ae870)": {
+      "section": "91",
+      "pdf_page": 5,
+      "printed_page": "not detected; PDF p. 5"
+    },
+    "92 PDF p. 6: 4.4 Order-Decoupled Contribution Release (07dab110aed9eb20:p6:92:2c702a5c3983)": {
+      "section": "92",
+      "pdf_page": 6,
+      "printed_page": "not detected; PDF p. 6"
+    },
+    "93 PDF p. 6: 4.4 Order-Decoupled Contribution Release (07dab110aed9eb20:p6:93:e63607bdbd45)": {
+      "section": "93",
+      "pdf_page": 6,
+      "printed_page": "not detected; PDF p. 6"
+    },
+    "94 PDF p. 6: 4.4 Order-Decoupled Contribution Release (07dab110aed9eb20:p6:94:c9f4092e07ab)": {
+      "section": "94",
+      "pdf_page": 6,
+      "printed_page": "not detected; PDF p. 6"
+    },
+    "95 PDF p. 6: 4.4 Order-Decoupled Contribution Release (07dab110aed9eb20:p6:95:2cbf7f0ca308)": {
+      "section": "95",
+      "pdf_page": 6,
+      "printed_page": "not detected; PDF p. 6"
+    },
+    "96 PDF p. 6: 4.4 Order-Decoupled Contribution Release (07dab110aed9eb20:p6:96:49ea6b0ad829)": {
+      "section": "96",
+      "pdf_page": 6,
+      "printed_page": "not detected; PDF p. 6"
+    },
+    "97 PDF p. 6: 4.4 Order-Decoupled Contribution Release (07dab110aed9eb20:p6:97:90dfebfbd3c0)": {
+      "section": "97",
+      "pdf_page": 6,
+      "printed_page": "not detected; PDF p. 6"
+    },
+    "98 PDF p. 6: 5.1 Attack Protocols and Metrics (07dab110aed9eb20:p6:98:3cebf19a368e)": {
+      "section": "98",
+      "pdf_page": 6,
+      "printed_page": "not detected; PDF p. 6"
+    },
+    "99 PDF p. 6: 5.2 Datasets, Models, and Topologies (07dab110aed9eb20:p6:99:5e1cdf50c451)": {
+      "section": "99",
+      "pdf_page": 6,
+      "printed_page": "not detected; PDF p. 6"
+    },
+    "100 PDF p. 6: 5.3 Evaluation and Reporting (07dab110aed9eb20:p6:100:85a6f777e04c)": {
+      "section": "100",
+      "pdf_page": 6,
+      "printed_page": "not detected; PDF p. 6"
+    },
+    "101 PDF p. 7: 5.3 Evaluation and Reporting (07dab110aed9eb20:p7:101:53f81e5d8957)": {
+      "section": "101",
+      "pdf_page": 7,
+      "printed_page": "not detected; PDF p. 7"
+    },
+    "102 PDF p. 7: 5.3 Evaluation and Reporting (07dab110aed9eb20:p7:102:8e025b56403d)": {
+      "section": "102",
+      "pdf_page": 7,
+      "printed_page": "not detected; PDF p. 7"
+    },
+    "103 PDF p. 7: 5.3 Evaluation and Reporting (07dab110aed9eb20:p7:103:d55372b6ea3c)": {
+      "section": "103",
+      "pdf_page": 7,
+      "printed_page": "not detected; PDF p. 7"
+    },
+    "104 PDF p. 7: 5.3 Evaluation and Reporting (07dab110aed9eb20:p7:104:13ee6678bafb)": {
+      "section": "104",
+      "pdf_page": 7,
+      "printed_page": "not detected; PDF p. 7"
+    },
+    "105 PDF p. 7: 5.3 Evaluation and Reporting (07dab110aed9eb20:p7:105:073d76017953)": {
+      "section": "105",
+      "pdf_page": 7,
+      "printed_page": "not detected; PDF p. 7"
+    },
+    "106 PDF p. 7: 5.3 Evaluation and Reporting (07dab110aed9eb20:p7:106:c79747292e1d)": {
+      "section": "106",
+      "pdf_page": 7,
+      "printed_page": "not detected; PDF p. 7"
+    },
+    "107 PDF p. 7: 5.3 Evaluation and Reporting (07dab110aed9eb20:p7:107:1fc2ab003f33)": {
+      "section": "107",
+      "pdf_page": 7,
+      "printed_page": "not detected; PDF p. 7"
+    },
+    "108 PDF p. 7: 5.3 Evaluation and Reporting (07dab110aed9eb20:p7:108:9470390952c8)": {
+      "section": "108",
+      "pdf_page": 7,
+      "printed_page": "not detected; PDF p. 7"
+    },
+    "109 PDF p. 7: 5.3 Evaluation and Reporting (07dab110aed9eb20:p7:109:092b4582fe9a)": {
+      "section": "109",
+      "pdf_page": 7,
+      "printed_page": "not detected; PDF p. 7"
+    },
+    "110 PDF p. 7: 5.3 Evaluation and Reporting (07dab110aed9eb20:p7:110:23315ce1d284)": {
+      "section": "110",
+      "pdf_page": 7,
+      "printed_page": "not detected; PDF p. 7"
+    },
+    "111 PDF p. 7: 5.3 Evaluation and Reporting (07dab110aed9eb20:p7:111:6674608d44a0)": {
+      "section": "111",
+      "pdf_page": 7,
+      "printed_page": "not detected; PDF p. 7"
+    },
+    "112 PDF p. 7: 5.3 Evaluation and Reporting (07dab110aed9eb20:p7:112:3ebf62ccb6e3)": {
+      "section": "112",
+      "pdf_page": 7,
+      "printed_page": "not detected; PDF p. 7"
+    },
+    "113 PDF p. 7: 5.3 Evaluation and Reporting (07dab110aed9eb20:p7:113:b43d3068a156)": {
+      "section": "113",
+      "pdf_page": 7,
+      "printed_page": "not detected; PDF p. 7"
+    },
+    "114 PDF p. 7: 6.1 CIA Topology Recovery (07dab110aed9eb20:p7:114:a50d819f97aa)": {
+      "section": "114",
+      "pdf_page": 7,
+      "printed_page": "not detected; PDF p. 7"
+    },
+    "115 PDF p. 7: 6.1 CIA Topology Recovery (07dab110aed9eb20:p7:115:b3d57c835b55)": {
+      "section": "115",
+      "pdf_page": 7,
+      "printed_page": "not detected; PDF p. 7"
+    },
+    "116 PDF p. 7: 6.1 CIA Topology Recovery (07dab110aed9eb20:p7:116:b2b5cdc21a7b)": {
+      "section": "116",
+      "pdf_page": 7,
+      "printed_page": "not detected; PDF p. 7"
+    },
+    "117 PDF p. 7: 6.2 Compromised-Agent Topology Recovery (07dab110aed9eb20:p7:117:3f30d91e9ce5)": {
+      "section": "117",
+      "pdf_page": 7,
+      "printed_page": "not detected; PDF p. 7"
+    },
+    "118 PDF p. 7: 6.2 Compromised-Agent Topology Recovery (07dab110aed9eb20:p7:118:7de53e8f5f89)": {
+      "section": "118",
+      "pdf_page": 7,
+      "printed_page": "not detected; PDF p. 7"
+    },
+    "119 PDF p. 7: 6.2 Compromised-Agent Topology Recovery (07dab110aed9eb20:p7:119:c85a5c51fdca)": {
+      "section": "119",
+      "pdf_page": 7,
+      "printed_page": "not detected; PDF p. 7"
+    },
+    "120 PDF p. 7: 6.2 Compromised-Agent Topology Recovery (07dab110aed9eb20:p7:120:dece17c15e48)": {
+      "section": "120",
+      "pdf_page": 7,
+      "printed_page": "not detected; PDF p. 7"
+    },
+    "121 PDF p. 7: 6.2 Compromised-Agent Topology Recovery (07dab110aed9eb20:p7:121:1aab2ade250f)": {
+      "section": "121",
+      "pdf_page": 7,
+      "printed_page": "not detected; PDF p. 7"
+    },
+    "122 PDF p. 7: 6.3 Task Utility (07dab110aed9eb20:p7:122:cce474e88ed3)": {
+      "section": "122",
+      "pdf_page": 7,
+      "printed_page": "not detected; PDF p. 7"
+    },
+    "123 PDF p. 7: 6.3 Task Utility (07dab110aed9eb20:p7:123:d31bf94aa88b)": {
+      "section": "123",
+      "pdf_page": 7,
+      "printed_page": "not detected; PDF p. 7"
+    },
+    "124 PDF p. 7: 6.3 Task Utility (07dab110aed9eb20:p7:124:b480f026ff05)": {
+      "section": "124",
+      "pdf_page": 7,
+      "printed_page": "not detected; PDF p. 7"
+    },
+    "125 PDF p. 8: 6.3 Task Utility (07dab110aed9eb20:p8:125:5cb776089fa2)": {
+      "section": "125",
+      "pdf_page": 8,
+      "printed_page": "not detected; PDF p. 8"
+    },
+    "126 PDF p. 8: 6.3 Task Utility (07dab110aed9eb20:p8:126:9d1b33bfbbc8)": {
+      "section": "126",
+      "pdf_page": 8,
+      "printed_page": "not detected; PDF p. 8"
+    },
+    "127 PDF p. 8: 6.3 Task Utility (07dab110aed9eb20:p8:127:27f38576fdd1)": {
+      "section": "127",
+      "pdf_page": 8,
+      "printed_page": "not detected; PDF p. 8"
+    },
+    "128 PDF p. 8: 6.3 Task Utility (07dab110aed9eb20:p8:128:ab5fa820b520)": {
+      "section": "128",
+      "pdf_page": 8,
+      "printed_page": "not detected; PDF p. 8"
+    },
+    "129 PDF p. 8: 6.3 Task Utility (07dab110aed9eb20:p8:129:139625a79d38)": {
+      "section": "129",
+      "pdf_page": 8,
+      "printed_page": "not detected; PDF p. 8"
+    },
+    "130 PDF p. 8: 6.3 Task Utility (07dab110aed9eb20:p8:130:9583bc419efb)": {
+      "section": "130",
+      "pdf_page": 8,
+      "printed_page": "not detected; PDF p. 8"
+    },
+    "131 PDF p. 8: 6.3 Task Utility (07dab110aed9eb20:p8:131:0a5ae546ff8b)": {
+      "section": "131",
+      "pdf_page": 8,
+      "printed_page": "not detected; PDF p. 8"
+    },
+    "132 PDF p. 8: 6.3 Task Utility (07dab110aed9eb20:p8:132:3910de5c96be)": {
+      "section": "132",
+      "pdf_page": 8,
+      "printed_page": "not detected; PDF p. 8"
+    },
+    "133 PDF p. 8: 6.4 Ablation Study (07dab110aed9eb20:p8:133:a20eee64d999)": {
+      "section": "133",
+      "pdf_page": 8,
+      "printed_page": "not detected; PDF p. 8"
+    },
+    "134 PDF p. 8: 6.4 Ablation Study (07dab110aed9eb20:p8:134:d99191698816)": {
+      "section": "134",
+      "pdf_page": 8,
+      "printed_page": "not detected; PDF p. 8"
+    },
+    "135 PDF p. 8: 6.4 Ablation Study (07dab110aed9eb20:p8:135:7c647574715f)": {
+      "section": "135",
+      "pdf_page": 8,
+      "printed_page": "not detected; PDF p. 8"
+    },
+    "136 PDF p. 8: 6.5 Efficiency and Implementation Audit (07dab110aed9eb20:p8:136:cfee29d7a7f9)": {
+      "section": "136",
+      "pdf_page": 8,
+      "printed_page": "not detected; PDF p. 8"
+    },
+    "137 PDF p. 8: 6.5 Efficiency and Implementation Audit (07dab110aed9eb20:p8:137:31a8ad9d45e0)": {
+      "section": "137",
+      "pdf_page": 8,
+      "printed_page": "not detected; PDF p. 8"
+    },
+    "138 PDF p. 9: 6.5 Efficiency and Implementation Audit (07dab110aed9eb20:p9:138:0e6e498586d2)": {
+      "section": "138",
+      "pdf_page": 9,
+      "printed_page": "not detected; PDF p. 9"
+    }
+  },
+  "bibliography": {
+    "doi": "",
+    "source_id": "sha256:07dab110aed9eb205d564cf000e4ce1966a04eb3f4801d1569039936d7b84eec",
+    "title": "DecoTrace: Reducing Topology Traces in LLM Multi-Agent Systems",
+    "authors": [
+      "Junhui Chen",
+      "Yu Zhang",
+      "Lantian Li",
+      "Dong Wang"
+    ],
+    "year": 2026,
+    "publisher": "Not established",
+    "venue": "arXiv",
+    "license": "Not evaluated: local research policy",
+    "registry_endpoint": "",
+    "verified_at": "2026-12-22T07:49:02.741255+00:00",
+    "acceptance_policy": "local_research",
+    "verification_scope": "Audit core metadata matched to local PDF; license and registry not evaluated"
+  },
+  "modification_notice": "Front matter, reference section and trailing matter, repeated margins and extraction noise removed; whitespace/Unicode normalized; page-bounded chunks. Not technical approval.",
+  "content_type": "local_research_source_text"
+}

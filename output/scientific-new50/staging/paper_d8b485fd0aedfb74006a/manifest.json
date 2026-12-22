@@ -1,0 +1,1520 @@
+{
+  "slug": "paper_d8b485fd0aedfb74006a",
+  "title": "When Does Model Space Strip Nuisance Information? A Feasibility Theory and Closed-Form Mechanisms for Fault Diagnosis",
+  "scope": "general",
+  "manufacturer": "Not applicable: scientific research, not manufacturer documentation",
+  "publisher": "Not established",
+  "source_host": "doi.org (resolver; original download host not established)",
+  "document_number": "sha256:e1382c9601d0c93f33087a3c14446d8f5432c2fdf94cc20f394e7a7fde5830fa",
+  "revision": "Not stated: source identified by DOI or SHA-256",
+  "url": "https://manualmechanic.invalid/local-source/e1382c9601d0c93f33087a3c14446d8f5432c2fdf94cc20f394e7a7fde5830fa",
+  "source_sha256": "e1382c9601d0c93f33087a3c14446d8f5432c2fdf94cc20f394e7a7fde5830fa",
+  "rights_status": "local_research_unverified",
+  "applicability": [],
+  "bibliography": {
+    "doi": "",
+    "source_id": "sha256:e1382c9601d0c93f33087a3c14446d8f5432c2fdf94cc20f394e7a7fde5830fa",
+    "title": "When Does Model Space Strip Nuisance Information? A Feasibility Theory and Closed-Form Mechanisms for Fault Diagnosis",
+    "authors": [
+      "Ao Chen",
+      "Zi Zhang",
+      "Pengpeng Chen"
+    ],
+    "year": 2026,
+    "publisher": "Not established",
+    "venue": "arXiv",
+    "license": "Not evaluated: local research policy",
+    "registry_endpoint": "",
+    "verified_at": "2026-12-22T07:48:42.505463+00:00",
+    "acceptance_policy": "local_research",
+    "verification_scope": "Audit core metadata matched to local PDF; license and registry not evaluated"
+  },
+  "content_type": "local_research_source_text",
+  "modification_notice": "Front matter, reference section and trailing matter, repeated margins and extraction noise removed; whitespace/Unicode normalized; page-bounded chunks. Not technical approval.",
+  "sections": [
+    {
+      "section": "1",
+      "heading": "PDF p. 1: Abstract (e1382c9601d0c93f:p1:1:9867f778a6fc)",
+      "pdf_page": 1,
+      "printed_page": "not detected; PDF p. 1",
+      "summary": "Abstract The parameters of a dynamical model fitted to each segment of a machine’s vibration signal form a representation of that segment, but one that encodes the operating condition and the individual unit far more than an incipient fault. When can this model space strip the nuisance without task labels? We answer with a feasibility theory whose two quantities need onlyhealthydataandcandidatefaultdisplacements:thecom- ponenttransverseto the orbit that healthy data traces across operating conditions, setting the detection law, and the an- gularseparationbetweenfaultclasses,diagnosingdirectional typing.Afaultlandingontheorbit,thetheoryshows,isindis- tinguishable from an unseen operating condition unless that condition is measured. It also proves a floor: no procedure calibrates a new unit’s expected false-alarm rate more tightly than the units seen allow, no matter the window count. Each feasibleregimegetsaclosed-formmechanism,nofaultlabels required. Across four bearing and motor benchmarks under leakage-free protocols, the model-space representation im- proves on the same geometry applied to signal features, ties the strongest classical and learned baselines in our compari- sonatafractionofthelearnedmethods’cost,andwarnsearly where naive thresholds break down. Where the theory marks a regime infeasible, the method fails as predicted. Code—https://github.com/Alexs57/ModelSpace-Nuisance Introduction Consider the standard recipe of model-space learning: slice"
+    },
+    {
+      "section": "2",
+      "heading": "PDF p. 1: Abstract (e1382c9601d0c93f:p1:2:38be7ee5133a)",
+      "pdf_page": 1,
+      "printed_page": "not detected; PDF p. 1",
+      "summary": "avibrationsignalintosegments,fitasmalldynamicalmodel to each, and treat the fitted parameters as the representation ofthesegment(Chenetal.2014;RodanandTiňo2011).The recipe is attractive because it is closed-form and label-free, anditfailsinacharacteristicway:theparametersencodethe dynamics faithfully, but the dynamics are dominated by the operating condition (speed, load) and by unit-to-unit differ- ences rather than by the incipient fault of interest. A genera- tivefitspendsitscapacityonthelargestsourcesofvariance, and the fault is rarely among them. Thestandardresponseabandonstheunsupervisedsetting: given fault labels, invariant features can be learned discrim- inatively, and a large literature does so with adversarial and ∗Corresponding author. disentanglingobjectives(Ganinetal.2016;Guoetal.2025; Hua, Shi, and Dumond 2025). We pursue the question that label supervision sidesteps. Can thestructureof a model classseparatetask-relevantfromnuisanceinformationonits own, and when is that even possible? The literature offers nosharpanswer:featuredisentanglementassumesthelabels away, Koopman models study single systems, leaving unit and condition variation out of scope (Takeishi, Kawahara, and Yairi 2017; Lee et al. 2024), and identifiability theory (Khemakhemetal.2020;vonKügelgenetal.2021)recovers latent coordinates rather than deciding label-free feasibility. Our claim is that feasibility is charted by two geometric diagnostics,bothreadablefromhealthydataandacandidate"
+    },
+    {
+      "section": "3",
+      "heading": "PDF p. 1: Abstract (e1382c9601d0c93f:p1:3:2bc44b8047ce)",
+      "pdf_page": 1,
+      "printed_page": "not detected; PDF p. 1",
+      "summary": "fault displacement. Healthy segments recorded across oper- ating conditions trace an orbit in model space, and healthy dataalonefixesthatstructure:theorbit,thenuisancemetric, and the population null law, though never a new unit’s re- alized offset (Prop. A.7). A fault’s whitened displacement transverseto the orbit measures the signal that survives condition-blind deployment: Prop. 1 turns it into an AU- ROC law, and Prop. 2 shows that a displacement landing on the healthy family is provably undetectable unless the condition is measured. The angular separation between dif- ferent classes’ displacement directions diagnoses how much direction-only class information survives; when those direc- tionscollapse,adisplacementcarriesnoclasssignalbeyond severity-tracking magnitude, so ours instead recovers typing fromthemeasuredspeedthroughbearingphysics.Thesedi- agnostics, computed before any detector ran (from displace- ments constructed in advance on synthetic systems, and as a post-hoc audit of held-out damage on the benchmarks), matched which sub-tasks succeeded and which did not. This paper contributes: •A feasibility theorythat predicts which sub-tasks are possible before any detector runs, from two quantities computed from healthy data and a fault displacement (a candidate model before deployment, or held-out dam- age as a post-hoc audit), with a provably infeasible cell (Fig. 1). Its detection law restates classical results; its"
+    },
+    {
+      "section": "4",
+      "heading": "PDF p. 1: Abstract (e1382c9601d0c93f:p1:4:7519096cd3a1)",
+      "pdf_page": 1,
+      "printed_page": "not detected; PDF p. 1",
+      "summary": "calibration result does not: a minimax lower bound pric- ing a new unit’s false-alarm calibration in units seen, not windows collected, with a rate-matching upper bound. arXiv:2612.06701v2 [cs.LG] 8 Dec 2026"
+    },
+    {
+      "section": "5",
+      "heading": "PDF p. 2: Abstract (e1382c9601d0c93f:p2:5:7d6b4303eb6c)",
+      "pdf_page": 2,
+      "printed_page": "not detected; PDF p. 2",
+      "summary": "Figure1:(a)Eachsignalwindowbecomesapointinmodelspace.Healthyoperationtracesanorbitasspeedandloadvary,and"
+    },
+    {
+      "section": "6",
+      "heading": "PDF p. 2: Abstract (e1382c9601d0c93f:p2:6:a20ebd99b20e)",
+      "pdf_page": 2,
+      "printed_page": "not detected; PDF p. 2",
+      "summary": "units scatter around it (together, the nuisance). A displacement landing on the orbit mimics an unseen condition; a transverse one leaves the orbit and is detectable; a measured condition pins the reference. (b) The feasibility map. All four cells share one detectiontarget,poweraveragedoverarandomnewunit;thebracketmarkscalibrationofanewunit’sexpectedfalse-alarmrate (Prop.3).SyntheticR4anchorstheon-orbitcolumn,Paderbornthetransversecolumn,themotorrigthecondition-interpolation boundary, and XJTU-SY the calibration bracket. •Two closed-form mechanismsthat need no fault labels, one per feasible regime: orbit-local whitened residuals fordetection,andphysics-anchoredorder-domainscoring against known anchors (using bearing geometry and a measured speed) for selective typing (Algs. 1, 2). •Empirical validationon four bearing and motor bench- marks under leakage-free protocols, each pinning a map region, with failures reported alongside confirmations. Related Work Representing each signal segment by a fitted model, and learning in the resulting space of models, comes out of cog- nitive fault diagnosis (Chen et al. 2014; Rodan and Tiňo 2011),withsupervisedmetric(Chenetal.2015),continuous- time (Zhou et al. 2026), and anomaly-detection and fault- diagnosis (Chen, Zhou, and Chen 2025; Zhou et al. 2025) variants. That work gives us the representation but is silent on which of its coordinates carry the fault and which carry the operating condition, the question we take up."
+    },
+    {
+      "section": "7",
+      "heading": "PDF p. 2: Abstract (e1382c9601d0c93f:p2:7:4d709c66dd4e)",
+      "pdf_page": 2,
+      "printed_page": "not detected; PDF p. 2",
+      "summary": "Thedominantroutetocondition-invariantdiagnosislearns invariant features discriminatively, with causal, disentan- gled, or adversarial objectives (Guo et al. 2025; Xie et al. 2025; Hua, Shi, and Dumond 2025; Wang et al. 2026) and prototype-orcontrastiveopen-settraining(Pengetal.2023; Chen et al. 2026a; Sun, Xia, and Zhou 2026). That line of work needs fault labels or a fixed list of fault classes, and ourdiagnosticssaywhythisisnotincidental:ineveryunsu- pervised representation we test, the displacement directions of distinct fault classes are nearly collinear, so the labels re- solve what the geometry cannot. Two healthy-only lines are closest. Invariant anomaly detection regularizes a detector toward invariance across training environments using nor- maldataonly(Carvalhoetal.2023),anddatanormalization in structural health monitoring strips environmental and op- erationalvariationfromdamage-sensitivefeaturesofasingle monitored structure by subspace projection or cointegration (Sohn 2007; Cross, Worden, and Chen 2011). Our orbit is built in closed form across the units and conditions of a whole population, and we ask the prior question both lines take for granted, of whether a label-free quotient, a statistic thatcancelsconditionandunit,existsatall(Props.1,2,A.7). Thetheoryborrowsitsvocabularyfromidentifiabilitybut invertstheaim.iVAE(Khemakhemetal.2020)andcontent– style theory (von Kügelgen et al. 2021) recover latent coor-"
+    },
+    {
+      "section": "8",
+      "heading": "PDF p. 2: Abstract (e1382c9601d0c93f:p2:8:1be40c3aecba)",
+      "pdf_page": 2,
+      "printed_page": "not detected; PDF p. 2",
+      "summary": "dinates under generative assumptions; we ask only that a decision statisticbe invariant, not that coordinates be recov- ered (Reizinger et al. 2025), and the closed-form statistic needs none of the permutation alignment that comparing retrained networks demands (Ainsworth, Hayase, and Srini- vasa 2023). The same closed-form stance separates us from Koopman fault detection (Takeishi, Kawahara, and Yairi 2017; Bakhtiaridoust, Yadegar, and Meskin 2023; Lee et al. 2024),whichmodelssinglesystemsandsodoesnotmeetthe unitandconditionvariationthatmakestheopen-worldprob- lemhard.Thephysicalanchorsourtypingrestson(envelope analysis and bearing characteristic frequencies) are them- selves classical (Randall and Antoni 2011; Antoni 2006); whatweaddisthepaired-sidebandrobustnessdeviceandan account of when such anchoring is necessary at all. The Feasibility Map"
+    },
+    {
+      "section": "9",
+      "heading": "PDF p. 2: Abstract (e1382c9601d0c93f:p2:9:5f03c201aad5)",
+      "pdf_page": 2,
+      "printed_page": "not detected; PDF p. 2",
+      "summary": "A fixed closed-form mapφtakes a signal segmenty1:L to"
+    },
+    {
+      "section": "10",
+      "heading": "PDF p. 2: Abstract (e1382c9601d0c93f:p2:10:747e6b2fc95e)",
+      "pdf_page": 2,
+      "printed_page": "not detected; PDF p. 2",
+      "summary": "θ∈R d;wecallitachartbecauseitisacoordinatemapinto"
+    },
+    {
+      "section": "11",
+      "heading": "PDF p. 2: Abstract (e1382c9601d0c93f:p2:11:99f111d4e7e7)",
+      "pdf_page": 2,
+      "printed_page": "not detected; PDF p. 2",
+      "summary": "model space, fixed once and never trained. Thecarrierhalf solves ridge AR(p),"
+    },
+    {
+      "section": "12",
+      "heading": "PDF p. 2: Abstract (e1382c9601d0c93f:p2:12:784e0a9c6c9e)",
+      "pdf_page": 2,
+      "printed_page": "not detected; PDF p. 2",
+      "summary": "ˆa= arg min"
+    },
+    {
+      "section": "13",
+      "heading": "PDF p. 2: Abstract (e1382c9601d0c93f:p2:13:851e770ccb14)",
+      "pdf_page": 2,
+      "printed_page": "not detected; PDF p. 2",
+      "summary": "a X t yt − Pp"
+    },
+    {
+      "section": "14",
+      "heading": "PDF p. 2: Abstract (e1382c9601d0c93f:p2:14:e07b55d5065c)",
+      "pdf_page": 2,
+      "printed_page": "not detected; PDF p. 2",
+      "summary": "k=1 akyt−k"
+    },
+    {
+      "section": "15",
+      "heading": "PDF p. 2: Abstract (e1382c9601d0c93f:p2:15:d4735e3a265e)",
+      "pdf_page": 2,
+      "printed_page": "not detected; PDF p. 2",
+      "summary": "2"
+    },
+    {
+      "section": "16",
+      "heading": "PDF p. 2: Abstract (e1382c9601d0c93f:p2:16:1feaae5e3577)",
+      "pdf_page": 2,
+      "printed_page": "not detected; PDF p. 2",
+      "summary": "+λL∥a∥ 2,"
+    },
+    {
+      "section": "17",
+      "heading": "PDF p. 2: Abstract (e1382c9601d0c93f:p2:17:aeb93218e6ef)",
+      "pdf_page": 2,
+      "printed_page": "not detected; PDF p. 2",
+      "summary": "on the raw signal withp=24andλ >0. Theenvelope"
+    },
+    {
+      "section": "18",
+      "heading": "PDF p. 2: Abstract (e1382c9601d0c93f:p2:18:d3c51c06fcd8)",
+      "pdf_page": 2,
+      "printed_page": "not detected; PDF p. 2",
+      "summary": "half applies the same estimator (p=16) to the decimated"
+    },
+    {
+      "section": "19",
+      "heading": "PDF p. 2: Abstract (e1382c9601d0c93f:p2:19:1ff371a282b9)",
+      "pdf_page": 2,
+      "printed_page": "not detected; PDF p. 2",
+      "summary": "Hilbert envelope of the excited resonance band. The chartθ"
+    },
+    {
+      "section": "20",
+      "heading": "PDF p. 2: Abstract (e1382c9601d0c93f:p2:20:299239711088)",
+      "pdf_page": 2,
+      "printed_page": "not detected; PDF p. 2",
+      "summary": "concatenates both coefficient vectors with log-scale terms,"
+    },
+    {
+      "section": "21",
+      "heading": "PDF p. 2: Abstract (e1382c9601d0c93f:p2:21:e4ae5fdc89b8)",
+      "pdf_page": 2,
+      "printed_page": "not detected; PDF p. 2",
+      "summary": "givingd= 45. Both fits are unique convex minimizers and"
+    },
+    {
+      "section": "22",
+      "heading": "PDF p. 2: Abstract (e1382c9601d0c93f:p2:22:82cd7fa2a75d)",
+      "pdf_page": 2,
+      "printed_page": "not detected; PDF p. 2",
+      "summary": "involve no training, initialization, or labels. The geometry"
+    },
+    {
+      "section": "23",
+      "heading": "PDF p. 2: Abstract (e1382c9601d0c93f:p2:23:62cd2e707981)",
+      "pdf_page": 2,
+      "printed_page": "not detected; PDF p. 2",
+      "summary": "does not depend on the particular coordinates ofφ, and the"
+    },
+    {
+      "section": "24",
+      "heading": "PDF p. 3: Abstract (e1382c9601d0c93f:p3:24:7c53885ff9d3)",
+      "pdf_page": 3,
+      "printed_page": "not detected; PDF p. 3",
+      "summary": "construction accepts any chart: the experiments also run an augmented chart appending a competing detector’s quantile features. These coordinates respond to three factors at once, which we model as"
+    },
+    {
+      "section": "25",
+      "heading": "PDF p. 3: Abstract (e1382c9601d0c93f:p3:25:d5c2637f3a80)",
+      "pdf_page": 3,
+      "printed_page": "not detected; PDF p. 3",
+      "summary": "θ=m(h, c, u) +η,(1)"
+    },
+    {
+      "section": "26",
+      "heading": "PDF p. 3: Abstract (e1382c9601d0c93f:p3:26:6decf68537ab)",
+      "pdf_page": 3,
+      "printed_page": "not detected; PDF p. 3",
+      "summary": "withhealthstateh∈ {0}∪F(0healthy),operatingcondition"
+    },
+    {
+      "section": "27",
+      "heading": "PDF p. 3: Abstract (e1382c9601d0c93f:p3:27:ccb942f9cfb6)",
+      "pdf_page": 3,
+      "printed_page": "not detected; PDF p. 3",
+      "summary": "c∈ C,physicalunitu∈ U,andestimationnoiseη,cov(η) ="
+    },
+    {
+      "section": "28",
+      "heading": "PDF p. 3: Abstract (e1382c9601d0c93f:p3:28:c0235a8ee616)",
+      "pdf_page": 3,
+      "printed_page": "not detected; PDF p. 3",
+      "summary": "Σn. Healthy nuisance decomposes asm(0, c, u) =μ0 +"
+    },
+    {
+      "section": "29",
+      "heading": "PDF p. 3: Abstract (e1382c9601d0c93f:p3:29:c6c9220df28e)",
+      "pdf_page": 3,
+      "printed_page": "not detected; PDF p. 3",
+      "summary": "δc +δ u, where the unit offsetδu has covarianceΣ U; the"
+    },
+    {
+      "section": "30",
+      "heading": "PDF p. 3: Abstract (e1382c9601d0c93f:p3:30:6f5fd13db3a7)",
+      "pdf_page": 3,
+      "printed_page": "not detected; PDF p. 3",
+      "summary": "condition centroidsareμ c =μ 0 +δ c, and the span of their"
+    },
+    {
+      "section": "31",
+      "heading": "PDF p. 3: Abstract (e1382c9601d0c93f:p3:31:df82bc2cb4f6)",
+      "pdf_page": 3,
+      "printed_page": "not detected; PDF p. 3",
+      "summary": "differences(dimensionatmost|C| −1)isthecondition-orbit"
+    },
+    {
+      "section": "32",
+      "heading": "PDF p. 3: Abstract (e1382c9601d0c93f:p3:32:29b0e2f1a69d)",
+      "pdf_page": 3,
+      "printed_page": "not detected; PDF p. 3",
+      "summary": "spanV, withr= dimV. A fault displaces the chart by"
+    },
+    {
+      "section": "33",
+      "heading": "PDF p. 3: Abstract (e1382c9601d0c93f:p3:33:bdc401806157)",
+      "pdf_page": 3,
+      "printed_page": "not detected; PDF p. 3",
+      "summary": "df (c, u) =m(f, c, u)−m(0, c, u). We take the nuisance"
+    },
+    {
+      "section": "34",
+      "heading": "PDF p. 3: Abstract (e1382c9601d0c93f:p3:34:844778b208cb)",
+      "pdf_page": 3,
+      "printed_page": "not detected; PDF p. 3",
+      "summary": "δu +ηto be Gaussian and a fault to be a deterministic mean"
+    },
+    {
+      "section": "35",
+      "heading": "PDF p. 3: Abstract (e1382c9601d0c93f:p3:35:c15438e5b4bc)",
+      "pdf_page": 3,
+      "printed_page": "not detected; PDF p. 3",
+      "summary": "shift under that noise (formal assumptions in the appendix). What is observed differs sharply across the three factors. Theconditioncisoftencheaplymeasured(tachometer,load cell). Anewunit, by contrast, arrives uncalibrated, with"
+    },
+    {
+      "section": "36",
+      "heading": "PDF p. 3: Abstract (e1382c9601d0c93f:p3:36:e32422ce1bd7)",
+      "pdf_page": 3,
+      "printed_page": "not detected; PDF p. 3",
+      "summary": "its offsetδ u unobserved, and no fault labels are available."
+    },
+    {
+      "section": "37",
+      "heading": "PDF p. 3: Abstract (e1382c9601d0c93f:p3:37:5de27324ca7d)",
+      "pdf_page": 3,
+      "printed_page": "not detected; PDF p. 3",
+      "summary": "“Label-free” means exactly this: healthy training data carry conditionlabelsandunitidentities,thedetectorreadsneither theconditionnorthespeedattesttime,andameasuredcon- dition is used only for typing (with bearing geometry) and for faults that mimic a condition change (Prop. 2). A label-free decision must therefore discount that unob-"
+    },
+    {
+      "section": "38",
+      "heading": "PDF p. 3: Abstract (e1382c9601d0c93f:p3:38:3ba425818663)",
+      "pdf_page": 3,
+      "printed_page": "not detected; PDF p. 3",
+      "summary": "servedvariationbygeometry.LetW= ˆΣ−1/2 betheinvari-"
+    },
+    {
+      "section": "39",
+      "heading": "PDF p. 3: Abstract (e1382c9601d0c93f:p3:39:8f00bd2baad5)",
+      "pdf_page": 3,
+      "printed_page": "not detected; PDF p. 3",
+      "summary": "ancemetric,where ˆΣisthepooledwithin-condition,across-"
+    },
+    {
+      "section": "40",
+      "heading": "PDF p. 3: Abstract (e1382c9601d0c93f:p3:40:0cfc872646c4)",
+      "pdf_page": 3,
+      "printed_page": "not detected; PDF p. 3",
+      "summary": "unithealthy covariance, so that ˆΣ≈Σ U + Σn (Remark 1"
+    },
+    {
+      "section": "41",
+      "heading": "PDF p. 3: Abstract (e1382c9601d0c93f:p3:41:20cd60da43e9)",
+      "pdf_page": 3,
+      "printed_page": "not detected; PDF p. 3",
+      "summary": "explainswhythisscopeistherightone).Foradisplacement d,definetheinside-fractionandthetransversenoncentrality"
+    },
+    {
+      "section": "42",
+      "heading": "PDF p. 3: Abstract (e1382c9601d0c93f:p3:42:f33dc3913f9f)",
+      "pdf_page": 3,
+      "printed_page": "not detected; PDF p. 3",
+      "summary": "ρ(d) = ∥PW VW d∥"
+    },
+    {
+      "section": "43",
+      "heading": "PDF p. 3: Abstract (e1382c9601d0c93f:p3:43:83e4fe9ac033)",
+      "pdf_page": 3,
+      "printed_page": "not detected; PDF p. 3",
+      "summary": "∥W d∥ , λ ⊥(d) =∥W d∥2"
+    },
+    {
+      "section": "44",
+      "heading": "PDF p. 3: Abstract (e1382c9601d0c93f:p3:44:32aa48330a76)",
+      "pdf_page": 3,
+      "printed_page": "not detected; PDF p. 3",
+      "summary": "1−ρ(d) 2"
+    },
+    {
+      "section": "45",
+      "heading": "PDF p. 3: Abstract (e1382c9601d0c93f:p3:45:248ad3aa51c8)",
+      "pdf_page": 3,
+      "printed_page": "not detected; PDF p. 3",
+      "summary": ", (2) whereP W Vprojects onto the whitened orbit span. Here"
+    },
+    {
+      "section": "46",
+      "heading": "PDF p. 3: Abstract (e1382c9601d0c93f:p3:46:091b261cff9f)",
+      "pdf_page": 3,
+      "printed_page": "not detected; PDF p. 3",
+      "summary": "ρis the fraction of a displacement lying inside the orbit"
+    },
+    {
+      "section": "47",
+      "heading": "PDF p. 3: Abstract (e1382c9601d0c93f:p3:47:753a191630b2)",
+      "pdf_page": 3,
+      "printed_page": "not detected; PDF p. 3",
+      "summary": "span, andλ ⊥ is its squared transverse component in noise"
+    },
+    {
+      "section": "48",
+      "heading": "PDF p. 3: Abstract (e1382c9601d0c93f:p3:48:7602067d3014)",
+      "pdf_page": 3,
+      "printed_page": "not detected; PDF p. 3",
+      "summary": "units. Transverse detection power will be a function ofλ⊥"
+    },
+    {
+      "section": "49",
+      "heading": "PDF p. 3: Abstract (e1382c9601d0c93f:p3:49:8bdbcbf870af)",
+      "pdf_page": 3,
+      "printed_page": "not detected; PDF p. 3",
+      "summary": "(Prop.1);typinginformation,oftheanglesbetweentheW d f ofdifferentfaultclasses.Evaluatingeitherneedsnodetector and no training labels, but it does need a displacement to test:acandidatefaultmodelbeforedeployment,ordamaged data for a post-hoc audit. Healthy data alone identifies the orbit, the metric, and the population null law, but not the coordinates of any particular fault. Transversality and observability organize this geometry into a map (Fig. 1) for one detection target: power averaged over a randomly drawn new unit, with the level holding at everyunobservedconditionwhosecentroidliesintheorbit’s affine span. Transverse noncentrality governs a detectability law (Prop. 1); a displacement landing on the healthy family is provably blind unless the condition is measured (Prop. 2); and calibrating a new unit is priced in units, not windows (Prop. 3). The map is one characterization, though not in"
+    },
+    {
+      "section": "50",
+      "heading": "PDF p. 3: Abstract (e1382c9601d0c93f:p3:50:968c2fd63380)",
+      "pdf_page": 3,
+      "printed_page": "not detected; PDF p. 3",
+      "summary": "general an iff:λ⊥ >0suffices for detection, and a fault law"
+    },
+    {
+      "section": "51",
+      "heading": "PDF p. 3: Abstract (e1382c9601d0c93f:p3:51:585c5f71c86b)",
+      "pdf_page": 3,
+      "printed_page": "not detected; PDF p. 3",
+      "summary": "matching a healthy one makes it impossible. For Gaussian mean shifts the two meet when such centroids fill the orbit’s affinespan,theworstcasethetargetguardsagainst;faultsthat Algorithm 1Open-world detection (healthy data only) Require:healthywindowsoverconditions;newwindowy ∗"
+    },
+    {
+      "section": "52",
+      "heading": "PDF p. 3: Abstract (e1382c9601d0c93f:p3:52:621fcb8846a3)",
+      "pdf_page": 3,
+      "printed_page": "not detected; PDF p. 3",
+      "summary": "1:fit the chartθ i per window (closed-form ridge AR+"
+    },
+    {
+      "section": "53",
+      "heading": "PDF p. 3: Abstract (e1382c9601d0c93f:p3:53:99f3c66ec84f)",
+      "pdf_page": 3,
+      "printed_page": "not detected; PDF p. 3",
+      "summary": "envelope AR)"
+    },
+    {
+      "section": "54",
+      "heading": "PDF p. 3: Abstract (e1382c9601d0c93f:p3:54:df5fe0d3b130)",
+      "pdf_page": 3,
+      "printed_page": "not detected; PDF p. 3",
+      "summary": "2:standardize on healthy data; estimate ˆΣas the pooled"
+    },
+    {
+      "section": "55",
+      "heading": "PDF p. 3: Abstract (e1382c9601d0c93f:p3:55:5384ad53541b)",
+      "pdf_page": 3,
+      "printed_page": "not detected; PDF p. 3",
+      "summary": "within-condition, across-unitLedoit–Wolf covariance;"
+    },
+    {
+      "section": "56",
+      "heading": "PDF p. 3: Abstract (e1382c9601d0c93f:p3:56:9c52077918f4)",
+      "pdf_page": 3,
+      "printed_page": "not detected; PDF p. 3",
+      "summary": "W← ˆΣ−1/2"
+    },
+    {
+      "section": "57",
+      "heading": "PDF p. 3: Abstract (e1382c9601d0c93f:p3:57:72c5d18cbcaf)",
+      "pdf_page": 3,
+      "printed_page": "not detected; PDF p. 3",
+      "summary": "3:computeconditioncentroidsμ c onthestandardizeddata"
+    },
+    {
+      "section": "58",
+      "heading": "PDF p. 3: Abstract (e1382c9601d0c93f:p3:58:95518c9cc136)",
+      "pdf_page": 3,
+      "printed_page": "not detected; PDF p. 3",
+      "summary": "4:scores(y ∗)←min c ∥W(θ ∗ −μ c)∥"
+    },
+    {
+      "section": "59",
+      "heading": "PDF p. 3: Abstract (e1382c9601d0c93f:p3:59:a07cb01715f0)",
+      "pdf_page": 3,
+      "printed_page": "not detected; PDF p. 3",
+      "summary": "5:threshold by nested leave-one-unit calibration (conser- vative; see the audit) also alter the noise law can fall between them. Each section pairs a governing result (formal version and proof in the appendix)withthemechanismitpermitsanditsbenchmarks. The Transverse Cell: Detection A fault is detectable when its whitened displacement points awayfromthehealthyorbit,andtheAUROCisaclosed-form function of how far. Proposition 1(Transverse detectability; formal ver- sion Prop. A.2).For a purely transverse displacement"
+    },
+    {
+      "section": "60",
+      "heading": "PDF p. 3: Abstract (e1382c9601d0c93f:p3:60:b53bc095fa30)",
+      "pdf_page": 3,
+      "printed_page": "not detected; PDF p. 3",
+      "summary": "(PW VW d= 0), the known-condition whitened residual"
+    },
+    {
+      "section": "61",
+      "heading": "PDF p. 3: Abstract (e1382c9601d0c93f:p3:61:08499696c7fb)",
+      "pdf_page": 3,
+      "printed_page": "not detected; PDF p. 3",
+      "summary": "norm-square isχ2"
+    },
+    {
+      "section": "62",
+      "heading": "PDF p. 3: Abstract (e1382c9601d0c93f:p3:62:3d2468ccf661)",
+      "pdf_page": 3,
+      "printed_page": "not detected; PDF p. 3",
+      "summary": "d underH 0 and noncentralχ2"
+    },
+    {
+      "section": "63",
+      "heading": "PDF p. 3: Abstract (e1382c9601d0c93f:p3:63:0880426675e6)",
+      "pdf_page": 3,
+      "printed_page": "not detected; PDF p. 3",
+      "summary": "d(λ⊥)under"
+    },
+    {
+      "section": "64",
+      "heading": "PDF p. 3: Abstract (e1382c9601d0c93f:p3:64:41b32ddaaa1c)",
+      "pdf_page": 3,
+      "printed_page": "not detected; PDF p. 3",
+      "summary": "the fault. HenceAUROC =h d(λ⊥)withh d strictly in-"
+    },
+    {
+      "section": "65",
+      "heading": "PDF p. 3: Abstract (e1382c9601d0c93f:p3:65:817d472770aa)",
+      "pdf_page": 3,
+      "printed_page": "not detected; PDF p. 3",
+      "summary": "creasing andh d(λ)≈Φ"
+    },
+    {
+      "section": "66",
+      "heading": "PDF p. 3: Abstract (e1382c9601d0c93f:p3:66:634660a97605)",
+      "pdf_page": 3,
+      "printed_page": "not detected; PDF p. 3",
+      "summary": "λ/(2"
+    },
+    {
+      "section": "67",
+      "heading": "PDF p. 3: Abstract (e1382c9601d0c93f:p3:67:4ba002bdd74e)",
+      "pdf_page": 3,
+      "printed_page": "not detected; PDF p. 3",
+      "summary": "√"
+    },
+    {
+      "section": "68",
+      "heading": "PDF p. 3: Abstract (e1382c9601d0c93f:p3:68:e31728d7be37)",
+      "pdf_page": 3,
+      "printed_page": "not detected; PDF p. 3",
+      "summary": "d+λ)"
+    },
+    {
+      "section": "69",
+      "heading": "PDF p. 3: Abstract (e1382c9601d0c93f:p3:69:6f17c0d98a2f)",
+      "pdf_page": 3,
+      "printed_page": "not detected; PDF p. 3",
+      "summary": "; a heterogeneous"
+    },
+    {
+      "section": "70",
+      "heading": "PDF p. 3: Abstract (e1382c9601d0c93f:p3:70:13d1026658a9)",
+      "pdf_page": 3,
+      "printed_page": "not detected; PDF p. 3",
+      "summary": "population averageshd over itsλ⊥’s."
+    },
+    {
+      "section": "71",
+      "heading": "PDF p. 3: Abstract (e1382c9601d0c93f:p3:71:b1aae97b4aab)",
+      "pdf_page": 3,
+      "printed_page": "not detected; PDF p. 3",
+      "summary": "This is the feasibility diagnostic in quantitative form."
+    },
+    {
+      "section": "72",
+      "heading": "PDF p. 3: Abstract (e1382c9601d0c93f:p3:72:65ca3c55744d)",
+      "pdf_page": 3,
+      "printed_page": "not detected; PDF p. 3",
+      "summary": "Synthetic mechanisms succeed at√λ⊥ ≈3.7noise units"
+    },
+    {
+      "section": "73",
+      "heading": "PDF p. 3: Abstract (e1382c9601d0c93f:p3:73:568a36215fd8)",
+      "pdf_page": 3,
+      "printed_page": "not detected; PDF p. 3",
+      "summary": "and fail at0.3(Table 1), and the transverse displace-"
+    },
+    {
+      "section": "74",
+      "heading": "PDF p. 3: Abstract (e1382c9601d0c93f:p3:74:e266d87cadee)",
+      "pdf_page": 3,
+      "printed_page": "not detected; PDF p. 3",
+      "summary": "ments of Paderborn real damage span10–66, which is why detection is feasible there. A displacement need not be purely transverse. Projecting out the orbit span gives"
+    },
+    {
+      "section": "75",
+      "heading": "PDF p. 3: Abstract (e1382c9601d0c93f:p3:75:53373c9364bd)",
+      "pdf_page": 3,
+      "printed_page": "not detected; PDF p. 3",
+      "summary": "q(θ) =∥(I−P W V)W(θ−μ c)∥2,identicalforeveryadmis-"
+    },
+    {
+      "section": "76",
+      "heading": "PDF p. 3: Abstract (e1382c9601d0c93f:p3:76:c6f7041414ea)",
+      "pdf_page": 3,
+      "printed_page": "not detected; PDF p. 3",
+      "summary": "siblec, which isχ 2"
+    },
+    {
+      "section": "77",
+      "heading": "PDF p. 3: Abstract (e1382c9601d0c93f:p3:77:e7ccf20eb38e)",
+      "pdf_page": 3,
+      "printed_page": "not detected; PDF p. 3",
+      "summary": "d−r underH 0 and noncentralχ 2"
+    },
+    {
+      "section": "78",
+      "heading": "PDF p. 3: Abstract (e1382c9601d0c93f:p3:78:63bbad6e49d1)",
+      "pdf_page": 3,
+      "printed_page": "not detected; PDF p. 3",
+      "summary": "d−r(λ⊥)"
+    },
+    {
+      "section": "79",
+      "heading": "PDF p. 3: Abstract (e1382c9601d0c93f:p3:79:35878590fc64)",
+      "pdf_page": 3,
+      "printed_page": "not detected; PDF p. 3",
+      "summary": "under any mean-shift fault, whateverρ(Cor. A.1). The de-"
+    },
+    {
+      "section": "80",
+      "heading": "PDF p. 3: Abstract (e1382c9601d0c93f:p3:80:ee3d665ad94b)",
+      "pdf_page": 3,
+      "printed_page": "not detected; PDF p. 3",
+      "summary": "ployed scores(θ) = min c ∥W(θ−μ c)∥satisfiess 2 ="
+    },
+    {
+      "section": "81",
+      "heading": "PDF p. 3: Abstract (e1382c9601d0c93f:p3:81:fe0a592dec80)",
+      "pdf_page": 3,
+      "printed_page": "not detected; PDF p. 3",
+      "summary": "q+ min c ∥PW VW(θ−μ c)∥2, so a longitudinal component"
+    },
+    {
+      "section": "82",
+      "heading": "PDF p. 3: Abstract (e1382c9601d0c93f:p3:82:6f77eecd98f5)",
+      "pdf_page": 3,
+      "printed_page": "not detected; PDF p. 3",
+      "summary": "orawrongnearestcentroidcanonlyraiseit.Theselawshold forpopulationgeometry;thedeployedthresholdiscalibrated empirically (calibration section). Remark1(Whiteningscope;formalversionProp.A.1).The invariance metric must whiten by every nuisance the deci- sion should ignore. Pooling the healthy covariancewithin"
+    },
+    {
+      "section": "83",
+      "heading": "PDF p. 3: Abstract (e1382c9601d0c93f:p3:83:c597debb7736)",
+      "pdf_page": 3,
+      "printed_page": "not detected; PDF p. 3",
+      "summary": "conditions but across unitsestimatesΣtot = ΣU + Σn, the"
+    },
+    {
+      "section": "84",
+      "heading": "PDF p. 3: Abstract (e1382c9601d0c93f:p3:84:b9673763be7f)",
+      "pdf_page": 3,
+      "printed_page": "not detected; PDF p. 3",
+      "summary": "optimal scope under a diffuse fault prior; pooling within"
+    },
+    {
+      "section": "85",
+      "heading": "PDF p. 3: Abstract (e1382c9601d0c93f:p3:85:a626c19f17fc)",
+      "pdf_page": 3,
+      "printed_page": "not detected; PDF p. 3",
+      "summary": "(condition, unit) cells instead treats the unit offsetδu as sig-"
+    },
+    {
+      "section": "86",
+      "heading": "PDF p. 3: Abstract (e1382c9601d0c93f:p3:86:49bdf29e352e)",
+      "pdf_page": 3,
+      "printed_page": "not detected; PDF p. 3",
+      "summary": "nal. The ablation matches this prediction: the wrong scope"
+    },
+    {
+      "section": "87",
+      "heading": "PDF p. 3: Abstract (e1382c9601d0c93f:p3:87:696458c0675e)",
+      "pdf_page": 3,
+      "printed_page": "not detected; PDF p. 3",
+      "summary": "costs0.969→0.929(Table 3)."
+    },
+    {
+      "section": "88",
+      "heading": "PDF p. 3: Abstract (e1382c9601d0c93f:p3:88:d7d513f19feb)",
+      "pdf_page": 3,
+      "printed_page": "not detected; PDF p. 3",
+      "summary": "Remark 2(Distance to orbit; formal version Prop. A.3). The statisticsis invariant to which condition attains the minimum, so detection never needs the condition correctly assigned, thoughreportingit does (Prop. A.3). Algorithm 1 turns the residual statistic into a procedure on healthy data alone. Whitening byW, pooled within con-"
+    },
+    {
+      "section": "89",
+      "heading": "PDF p. 3: Abstract (e1382c9601d0c93f:p3:89:da286fca5528)",
+      "pdf_page": 3,
+      "printed_page": "not detected; PDF p. 3",
+      "summary": "dition and across units, folds down both the unit offsetδu"
+    },
+    {
+      "section": "90",
+      "heading": "PDF p. 4: Abstract (e1382c9601d0c93f:p4:90:1bfd26d76b1e)",
+      "pdf_page": 4,
+      "printed_page": "not detected; PDF p. 4",
+      "summary": "and the estimation noise, the two sources the decision must ignore (Remark 1); subtracting the nearest condition cen-"
+    },
+    {
+      "section": "91",
+      "heading": "PDF p. 4: Abstract (e1382c9601d0c93f:p4:91:84174286459a)",
+      "pdf_page": 4,
+      "printed_page": "not detected; PDF p. 4",
+      "summary": "troid removesδ c, and the minimum over conditions makes"
+    },
+    {
+      "section": "92",
+      "heading": "PDF p. 4: Abstract (e1382c9601d0c93f:p4:92:5d73582ca39f)",
+      "pdf_page": 4,
+      "printed_page": "not detected; PDF p. 4",
+      "summary": "the score thedistance to the orbitasa set, so a windowneed notbeassigneditstruecondition(Remark2).Theestimated quantities are centroids, scales, and one covariance, with no iterativetrainingandnofaultlabel.Underpopulationgeom-"
+    },
+    {
+      "section": "93",
+      "heading": "PDF p. 4: Abstract (e1382c9601d0c93f:p4:93:b5a5472311de)",
+      "pdf_page": 4,
+      "printed_page": "not detected; PDF p. 4",
+      "summary": "etry the minimum is stochastically smaller thanχ2"
+    },
+    {
+      "section": "94",
+      "heading": "PDF p. 4: Abstract (e1382c9601d0c93f:p4:94:6cbb86f74617)",
+      "pdf_page": 4,
+      "printed_page": "not detected; PDF p. 4",
+      "summary": "d, but the observed heavy tail lives between units rather than within them, so the threshold is a unit-level cross-conformal quan- tile (Alg. 1’s nested calibration), holding out whole units. Remark 3(Gauge invariance; formal version Prop. A.6). With the unshrunk empirical covariance,s(·)is pointwise invariant under any invertible affine reparametrization ap- pliedtoallwindows,theclosed-formsenseinwhichtherep- resentation is refit-stable; separately trained networks need nontrivial permutation alignment before their parameters can even be compared (Ainsworth, Hayase, and Srinivasa 2023). The deployed Ledoit–Wolf estimate (Ledoit and Wolf 2004) can change under a general affine reparametrization, by an amount bounded in Prop. A.6. Throughout, we fit the chart per window in closed form, fitthegeometryonhealthydataonly,andevaluatebyleaving out whole units or conditions, so that windows from a held- out unit never enter training and our mechanisms see no fault labels. Baselines train on the same healthy data, and condition labels are granted to per-condition variants. Every quantitative prediction below was logged before its run, and failures are reported alongside confirmations.1 Synthetic.Where ground truth is known, the diagnostic must predict feasibility in advance. We drive a second-order resonator through four regimes that control how fault and condition act on the dynamics. InR1they touch disjoint parts: condition drives excitation color and gain, while the"
+    },
+    {
+      "section": "95",
+      "heading": "PDF p. 4: Abstract (e1382c9601d0c93f:p4:95:c8dbfb13af1e)",
+      "pdf_page": 4,
+      "printed_page": "not detected; PDF p. 4",
+      "summary": "fault drives damping.R2is bearing-like partial entangle- ment, where speed scales both the resonance and an impact rate. InR3the fault shifts the same frequency that speed scales,withintheconditionspread.R4isaghost-speedfault moving exactly along the healthy condition curve, the infea-"
+    },
+    {
+      "section": "96",
+      "heading": "PDF p. 4: Abstract (e1382c9601d0c93f:p4:96:cfd763a6021b)",
+      "pdf_page": 4,
+      "printed_page": "not detected; PDF p. 4",
+      "summary": "sible regime we return to with Prop. 2. Table 1 compares"
+    },
+    {
+      "section": "97",
+      "heading": "PDF p. 4: Abstract (e1382c9601d0c93f:p4:97:27204b741629)",
+      "pdf_page": 4,
+      "printed_page": "not detected; PDF p. 4",
+      "summary": "three estimators on the same chart:raw(standardized coef- ficients),thequotient(whitened,orbitspanprojectedout,so itseesnoconditionattesttime),andtheconditionalresidual (whitened, centered on the measured condition’s centroid). Paderborn.Paderborn (Lessmeier et al. 2016) pins the transverse-and-detectable cell with real damage, real unit- to-unit variability, and a genuine condition shift, while the conditionisleftunobservedattesttime.Thebenchmarkhas 32 bearings×4 operating conditions (1500/900rpm, two torques, two radial forces)×20 records at 64kHz; we use the hard, real-damage subset: 6 healthy, 5 outer-race, and 6 inner-race units with accelerated-lifetime damage. Windows"
+    },
+    {
+      "section": "98",
+      "heading": "PDF p. 4: Abstract (e1382c9601d0c93f:p4:98:41078ae33787)",
+      "pdf_page": 4,
+      "printed_page": "not detected; PDF p. 4",
+      "summary": "are0.256s (untuned;0.064–1.024s gives0.941–0.975, ap-"
+    },
+    {
+      "section": "99",
+      "heading": "PDF p. 4: Abstract (e1382c9601d0c93f:p4:99:a0067a1c61b4)",
+      "pdf_page": 4,
+      "printed_page": "not detected; PDF p. 4",
+      "summary": "1Predictions are recorded in the experiment-script headers, and a ledger links each prediction to its outcome, failures included; scripts, ledger, and code are released at the code link. Apart from two experiments added during review, the predictions and their recorded outcomes match the submitted code supplement."
+    },
+    {
+      "section": "100",
+      "heading": "PDF p. 4: Abstract (e1382c9601d0c93f:p4:100:97b3cc9fb43f)",
+      "pdf_page": 4,
+      "printed_page": "not detected; PDF p. 4",
+      "summary": "Regime raw quotient conditionalρ"
+    },
+    {
+      "section": "101",
+      "heading": "PDF p. 4: Abstract (e1382c9601d0c93f:p4:101:bb4fc22b2daf)",
+      "pdf_page": 4,
+      "printed_page": "not detected; PDF p. 4",
+      "summary": "R1 orthogonal0.006 0.840 0.945 0.77"
+    },
+    {
+      "section": "102",
+      "heading": "PDF p. 4: Abstract (e1382c9601d0c93f:p4:102:a0046321f6c8)",
+      "pdf_page": 4,
+      "printed_page": "not detected; PDF p. 4",
+      "summary": "R2 bearing-like0.864 0.910 0.974 0.84"
+    },
+    {
+      "section": "103",
+      "heading": "PDF p. 4: Abstract (e1382c9601d0c93f:p4:103:22ef53d8d487)",
+      "pdf_page": 4,
+      "printed_page": "not detected; PDF p. 4",
+      "summary": "R3 range-overlap0.547 0.971 1.000 0.78"
+    },
+    {
+      "section": "104",
+      "heading": "PDF p. 4: Abstract (e1382c9601d0c93f:p4:104:b85c400dcbee)",
+      "pdf_page": 4,
+      "printed_page": "not detected; PDF p. 4",
+      "summary": "R4 on-orbit ghost0.024 0.0030.838 0.99"
+    },
+    {
+      "section": "105",
+      "heading": "PDF p. 4: Abstract (e1382c9601d0c93f:p4:105:c2c39676f747)",
+      "pdf_page": 4,
+      "printed_page": "not detected; PDF p. 4",
+      "summary": "Table 1: Synthetic feasibility experiment (AR chart; fault-"
+    },
+    {
+      "section": "106",
+      "heading": "PDF p. 4: Abstract (e1382c9601d0c93f:p4:106:646ff81602a5)",
+      "pdf_page": 4,
+      "printed_page": "not detected; PDF p. 4",
+      "summary": "clusteringNMIonheld-outwindows;ρ=worst-classinside-"
+    },
+    {
+      "section": "107",
+      "heading": "PDF p. 4: Abstract (e1382c9601d0c93f:p4:107:bbc5c07b86a0)",
+      "pdf_page": 4,
+      "printed_page": "not detected; PDF p. 4",
+      "summary": "fraction).Thequotientrestoresclusteringwhereverdisplace- ment is transverse, and range overlap alone does not prevent recovery(R3);theon-orbitR4defeatseverycondition-blind"
+    },
+    {
+      "section": "108",
+      "heading": "PDF p. 4: Abstract (e1382c9601d0c93f:p4:108:d585f31321cf)",
+      "pdf_page": 4,
+      "printed_page": "not detected; PDF p. 4",
+      "summary": "estimator, the diagnostic flags it in advance (ρ= 0.99), and"
+    },
+    {
+      "section": "109",
+      "heading": "PDF p. 4: Abstract (e1382c9601d0c93f:p4:109:d4f187b1afa2)",
+      "pdf_page": 4,
+      "printed_page": "not detected; PDF p. 4",
+      "summary": "measuringcrestores fault clustering (Prop. 2). pendix,WindowLength),80per(unit,condition)cell.Wefit the geometry on healthy units only and evaluate leave-one- healthy-unit-out (LOO; 6 rotations,1,600training windows each). Baselines train on the same healthy data, with condition labelsgrantedtoper-conditionvariants.Thestrongestclassi- calfamilyinourcomparisonisW1amplitude:meanabsolute deviation of 64 amplitude quantiles from the per-condition healthy mean; its 16kHz-decimated variant emerged from ourownsweeponthesefoldsandisincludedasthestronger baseline.Fivefurtherclassicaldetectors(appendix,FullDe- tection Baseline Table) and anaive model space(our chart with Euclidean distance to the global healthy mean, no met- ric and no orbit) complete the classical side. Six one-class deep detectors run as official implementations via DeepOD at default settings (Ruff et al. 2018; Bergman and Hoshen 2020; Qiu et al. 2021; Shenkar and Wolf 2022; Xu et al. 2023b,a), and our own oracle-tuned re-implementations (†, configuration selected bytestAUROC) plus USAD (Audib- ert et al. 2020) bracket them (0.878† vs.0.695official Deep SVDD), so the comparison favors neither side. Chronos-T5 (Ansarietal.2024),a2024foundationmodel,runszero-shot; the comparison with it pits domain feature engineering plus simple geometry against generic pretrained embeddings. A plain autoencoder reaches0.964and its domain-adversarial, condition-invariant version0.962, ties with the dynamics"
+    },
+    {
+      "section": "110",
+      "heading": "PDF p. 4: Abstract (e1382c9601d0c93f:p4:110:d9e5976fd43a)",
+      "pdf_page": 4,
+      "printed_page": "not detected; PDF p. 4",
+      "summary": "chart,whileasweptfoundation-modelfamilystaysfarlower on this decimated input (appendix,Foundation Models)."
+    },
+    {
+      "section": "111",
+      "heading": "PDF p. 4: Abstract (e1382c9601d0c93f:p4:111:70ac36dba63b)",
+      "pdf_page": 4,
+      "printed_page": "not detected; PDF p. 4",
+      "summary": "The dynamics chart reaches0.969±0.031(Table 2), a"
+    },
+    {
+      "section": "112",
+      "heading": "PDF p. 4: Abstract (e1382c9601d0c93f:p4:112:c4ccc9cec8ef)",
+      "pdf_page": 4,
+      "printed_page": "not detected; PDF p. 4",
+      "summary": "statistical tie with the strongest classical baseline we could construct: the 16kHz amplitude-quantile detector scores"
+    },
+    {
+      "section": "113",
+      "heading": "PDF p. 4: Abstract (e1382c9601d0c93f:p4:113:5716b458b4db)",
+      "pdf_page": 4,
+      "printed_page": "not detected; PDF p. 4",
+      "summary": "0.971±0.009, with ours ahead in only 4 of 6 paired ro-"
+    },
+    {
+      "section": "114",
+      "heading": "PDF p. 4: Abstract (e1382c9601d0c93f:p4:114:0061422e36d7)",
+      "pdf_page": 4,
+      "printed_page": "not detected; PDF p. 4",
+      "summary": "tations (mean−0.002). The errors are complementary: the quantiledetectorissteadieronthetwoheavy-tailedunitsthe calibration audit flags, and ours is better elsewhere. The same-geometry comparison isolates the mechanism. Because the geometry does not depend on the chart’s co- ordinates, the same pipeline can be run on a signal chart at identicalgeometry;themodel-spacechartbeatsitby+0.070 inallsixrotations,andtheenvelopehalfaddsasmallbutuni-"
+    },
+    {
+      "section": "115",
+      "heading": "PDF p. 4: Abstract (e1382c9601d0c93f:p4:115:25f978522769)",
+      "pdf_page": 4,
+      "printed_page": "not detected; PDF p. 4",
+      "summary": "form+0.014(Table3,bottom).Thissame-geometrymargin,"
+    },
+    {
+      "section": "116",
+      "heading": "PDF p. 4: Abstract (e1382c9601d0c93f:p4:116:17241066a5f7)",
+      "pdf_page": 4,
+      "printed_page": "not detected; PDF p. 4",
+      "summary": "not an absolute score, is the model-space claim. The pipeline runs on any chart, so the baseline’s own"
+    },
+    {
+      "section": "117",
+      "heading": "PDF p. 5: Abstract (e1382c9601d0c93f:p5:117:28b884e19ab9)",
+      "pdf_page": 5,
+      "printed_page": "not detected; PDF p. 5",
+      "summary": "Method (healthy-only training) LOO AUROC"
+    },
+    {
+      "section": "118",
+      "heading": "PDF p. 5: Abstract (e1382c9601d0c93f:p5:118:350c36c515d3)",
+      "pdf_page": 5,
+      "printed_page": "not detected; PDF p. 5",
+      "summary": "Ours: augmented chart+metric+orbit0.992±0.007"
+    },
+    {
+      "section": "119",
+      "heading": "PDF p. 5: Abstract (e1382c9601d0c93f:p5:119:8930681ed353)",
+      "pdf_page": 5,
+      "printed_page": "not detected; PDF p. 5",
+      "summary": "W1 amplitude, per-cond, 16kHz0.971±0.009"
+    },
+    {
+      "section": "120",
+      "heading": "PDF p. 5: Abstract (e1382c9601d0c93f:p5:120:0c998bb11569)",
+      "pdf_page": 5,
+      "printed_page": "not detected; PDF p. 5",
+      "summary": "Ours: dynamics chart+metric+orbit0.969±0.031"
+    },
+    {
+      "section": "121",
+      "heading": "PDF p. 5: Abstract (e1382c9601d0c93f:p5:121:695940ff8504)",
+      "pdf_page": 5,
+      "printed_page": "not detected; PDF p. 5",
+      "summary": "W1 amplitude, per-cond, 64kHz0.957±0.032"
+    },
+    {
+      "section": "122",
+      "heading": "PDF p. 5: Abstract (e1382c9601d0c93f:p5:122:5f76687e7e9b)",
+      "pdf_page": 5,
+      "printed_page": "not detected; PDF p. 5",
+      "summary": "Chronos-T5+kNN, per-cond (2024)0.940±0.044"
+    },
+    {
+      "section": "123",
+      "heading": "PDF p. 5: Abstract (e1382c9601d0c93f:p5:123:2217bf0a6d55)",
+      "pdf_page": 5,
+      "printed_page": "not detected; PDF p. 5",
+      "summary": "Naive model space0.934±0.018"
+    },
+    {
+      "section": "124",
+      "heading": "PDF p. 5: Abstract (e1382c9601d0c93f:p5:124:1fbed3cb95c4)",
+      "pdf_page": 5,
+      "printed_page": "not detected; PDF p. 5",
+      "summary": "SLAD (ICML’23, official)0.903±0.122"
+    },
+    {
+      "section": "125",
+      "heading": "PDF p. 5: Abstract (e1382c9601d0c93f:p5:125:2f193995d327)",
+      "pdf_page": 5,
+      "printed_page": "not detected; PDF p. 5",
+      "summary": "Deep SVDD, per-cond† 0.901±0.089"
+    },
+    {
+      "section": "126",
+      "heading": "PDF p. 5: Abstract (e1382c9601d0c93f:p5:126:8794a36430c1)",
+      "pdf_page": 5,
+      "printed_page": "not detected; PDF p. 5",
+      "summary": "Table 2: Open-world detection of real damage, leave-one-"
+    },
+    {
+      "section": "127",
+      "heading": "PDF p. 5: Abstract (e1382c9601d0c93f:p5:127:760847f069c6)",
+      "pdf_page": 5,
+      "printed_page": "not detected; PDF p. 5",
+      "summary": "healthy-unit-out(mean±sdover6rotations);representative"
+    },
+    {
+      "section": "128",
+      "heading": "PDF p. 5: Abstract (e1382c9601d0c93f:p5:128:c749c0ac93b6)",
+      "pdf_page": 5,
+      "printed_page": "not detected; PDF p. 5",
+      "summary": "subset, full table in the appendix. The augmented chart adds the quantile features of the strongest classical baseline (cho- sen on these folds, so exploratory; see text) and wins all six pairedrotations(+0.021mean);thedynamics-onlychartties thatbaseline(aheadin4of6,meandifference−0.002)with complementary errors (see text). The model-space claim is thesame-geometrymarginofTable3,notanabsolutescore."
+    },
+    {
+      "section": "129",
+      "heading": "PDF p. 5: Abstract (e1382c9601d0c93f:p5:129:bf24801449da)",
+      "pdf_page": 5,
+      "printed_page": "not detected; PDF p. 5",
+      "summary": "“Official” = author-maintained package at default settings;†"
+    },
+    {
+      "section": "130",
+      "heading": "PDF p. 5: Abstract (e1382c9601d0c93f:p5:130:fd2f7a1b2402)",
+      "pdf_page": 5,
+      "printed_page": "not detected; PDF p. 5",
+      "summary": "=ourre-implementation,augmentedandgrid-tuned,selected"
+    },
+    {
+      "section": "131",
+      "heading": "PDF p. 5: Abstract (e1382c9601d0c93f:p5:131:cea689f22021)",
+      "pdf_page": 5,
+      "printed_page": "not detected; PDF p. 5",
+      "summary": "by test AUROC (an oracle bound favoring the baseline). features can serve as added coordinates. Concatenating the"
+    },
+    {
+      "section": "132",
+      "heading": "PDF p. 5: Abstract (e1382c9601d0c93f:p5:132:d933f568a0eb)",
+      "pdf_page": 5,
+      "printed_page": "not detected; PDF p. 5",
+      "summary": "64 quantiles onto the chart (d=109) yields0.992±0.007,"
+    },
+    {
+      "section": "133",
+      "heading": "PDF p. 5: Abstract (e1382c9601d0c93f:p5:133:c4d84bebb024)",
+      "pdf_page": 5,
+      "printed_page": "not detected; PDF p. 5",
+      "summary": "ahead of the quantile baseline in six of six paired rotations (+0.021)andofeitherparentinatleastfive;becausethesix folds share training units, this is consistency, not indepen- dentsignificance.Theblockandits16kHzdecimationwere chosen after the baseline tied our chart on these same folds, so we treat0.992as exploratory; the dynamics chart was fixed before any Paderborn run, and the 64kHz block gives"
+    },
+    {
+      "section": "134",
+      "heading": "PDF p. 5: 0.991. An exactly affine-equivariant variant (Tyler scatter) (e1382c9601d0c93f:p5:134:de443c62980a)",
+      "pdf_page": 5,
+      "printed_page": "not detected; PDF p. 5",
+      "summary": "0.991. An exactly affine-equivariant variant (Tyler scatter) costs0.006, because the heavy tails it targets arise from the held-out unit’s own offset (appendix,Feature Provenance). A design-space audit on the same chart evaluates the"
+    },
+    {
+      "section": "135",
+      "heading": "PDF p. 5: 0.991. An exactly affine-equivariant variant (Tyler scatter) (e1382c9601d0c93f:p5:135:785e3eef9efe)",
+      "pdf_page": 5,
+      "printed_page": "not detected; PDF p. 5",
+      "summary": "classical alternatives (Table 3, middle). A nearest-centroid"
+    },
+    {
+      "section": "136",
+      "heading": "PDF p. 5: 0.991. An exactly affine-equivariant variant (Tyler scatter) (e1382c9601d0c93f:p5:136:985fff2ce8f5)",
+      "pdf_page": 5,
+      "printed_page": "not detected; PDF p. 5",
+      "summary": "statistic with per-condition metrics attains the best AUROC"
+    },
+    {
+      "section": "137",
+      "heading": "PDF p. 5: 0.991. An exactly affine-equivariant variant (Tyler scatter) (e1382c9601d0c93f:p5:137:3b002b27d61f)",
+      "pdf_page": 5,
+      "printed_page": "not detected; PDF p. 5",
+      "summary": "(0.997±0.003, without test-time condition labels) but a"
+    },
+    {
+      "section": "138",
+      "heading": "PDF p. 5: 0.991. An exactly affine-equivariant variant (Tyler scatter) (e1382c9601d0c93f:p5:138:3cda6a6d1e59)",
+      "pdf_page": 5,
+      "printed_page": "not detected; PDF p. 5",
+      "summary": "worse nested operating point (0.011/0.908), so the pre- registeredoperating-pointrulekeepsthepooledversion.The contribution here is the analysis that chooses among these variants, more than the detector it selects. No learned baseline surpasses the chart. The 2024 foun- dation model (Chronos with per-condition kNN) reaches 0.940, barely above the naive model-space distance (0.934), which uses no metric and no orbit; the best official deep de- tector (SLAD) reaches0.903and oracle-tuned, augmented, condition-aware Deep SVDD0.901, both below it, a pattern consistent with the evaluated deep one-class detectors being dominated by the unit shift our whitening absorbs. Feeding our band-limited envelope to the CNN or to Chronos low-"
+    },
+    {
+      "section": "139",
+      "heading": "PDF p. 5: 0.991. An exactly affine-equivariant variant (Tyler scatter) (e1382c9601d0c93f:p5:139:e19f27be2c62)",
+      "pdf_page": 5,
+      "printed_page": "not detected; PDF p. 5",
+      "summary": "ers their scores (0.787vs.0.878;0.69vs.0.94), so domain"
+    },
+    {
+      "section": "140",
+      "heading": "PDF p. 5: 0.991. An exactly affine-equivariant variant (Tyler scatter) (e1382c9601d0c93f:p5:140:93f67c58481b)",
+      "pdf_page": 5,
+      "printed_page": "not detected; PDF p. 5",
+      "summary": "knowledge useful to a closed-form chart does not automati- cally help a learned model. Performance scales with healthy units, not labels. From"
+    },
+    {
+      "section": "141",
+      "heading": "PDF p. 5: 0.991. An exactly affine-equivariant variant (Tyler scatter) (e1382c9601d0c93f:p5:141:8bd452e43154)",
+      "pdf_page": 5,
+      "printed_page": "not detected; PDF p. 5",
+      "summary": "k= 2to5the augmented chart climbs0.961→0.977→"
+    },
+    {
+      "section": "142",
+      "heading": "PDF p. 5: 0.991. An exactly affine-equivariant variant (Tyler scatter) (e1382c9601d0c93f:p5:142:4eb1f5f1624a)",
+      "pdf_page": 5,
+      "printed_page": "not detected; PDF p. 5",
+      "summary": "0.987→0.992(dynamics-only0.844→0.969), and the"
+    },
+    {
+      "section": "143",
+      "heading": "PDF p. 5: 0.991. An exactly affine-equivariant variant (Tyler scatter) (e1382c9601d0c93f:p5:143:b32b25111503)",
+      "pdf_page": 5,
+      "printed_page": "not detected; PDF p. 5",
+      "summary": "Variant (LOO) AUROC paired augmented chart0.992—"
+    },
+    {
+      "section": "144",
+      "heading": "PDF p. 5: 0.991. An exactly affine-equivariant variant (Tyler scatter) (e1382c9601d0c93f:p5:144:bc37ca6200a6)",
+      "pdf_page": 5,
+      "printed_page": "not detected; PDF p. 5",
+      "summary": "dynamics chart only0.969 +0.023, 5/6"
+    },
+    {
+      "section": "145",
+      "heading": "PDF p. 5: 0.991. An exactly affine-equivariant variant (Tyler scatter) (e1382c9601d0c93f:p5:145:1e060ef11a4d)",
+      "pdf_page": 5,
+      "printed_page": "not detected; PDF p. 5",
+      "summary": "amplitude block only0.967 +0.025, 6/6"
+    },
+    {
+      "section": "146",
+      "heading": "PDF p. 5: 0.991. An exactly affine-equivariant variant (Tyler scatter) (e1382c9601d0c93f:p5:146:ae137b026ddc)",
+      "pdf_page": 5,
+      "printed_page": "not detected; PDF p. 5",
+      "summary": "Tyler scatter, augmented0.986 +0.006, 6/6"
+    },
+    {
+      "section": "147",
+      "heading": "PDF p. 5: 0.991. An exactly affine-equivariant variant (Tyler scatter) (e1382c9601d0c93f:p5:147:081a29ff1f27)",
+      "pdf_page": 5,
+      "printed_page": "not detected; PDF p. 5",
+      "summary": "classical corners, same chart (full set in appendix) per-cond metric+nn0.997— global Mahalanobis0.982 dynamics chart,W(cond), orbit-local0.969—"
+    },
+    {
+      "section": "148",
+      "heading": "PDF p. 5: 0.991. An exactly affine-equivariant variant (Tyler scatter) (e1382c9601d0c93f:p5:148:210b33b58e5c)",
+      "pdf_page": 5,
+      "printed_page": "not detected; PDF p. 5",
+      "summary": "signal chart, same geometry0.899 +0.070, 6/6"
+    },
+    {
+      "section": "149",
+      "heading": "PDF p. 5: 0.991. An exactly affine-equivariant variant (Tyler scatter) (e1382c9601d0c93f:p5:149:a780bb1eadba)",
+      "pdf_page": 5,
+      "printed_page": "not detected; PDF p. 5",
+      "summary": "carrier chart only0.955 +0.014, 6/6"
+    },
+    {
+      "section": "150",
+      "heading": "PDF p. 5: 0.991. An exactly affine-equivariant variant (Tyler scatter) (e1382c9601d0c93f:p5:150:88c567512b41)",
+      "pdf_page": 5,
+      "printed_page": "not detected; PDF p. 5",
+      "summary": "no whitening0.936 W(cond×unit)0.929"
+    },
+    {
+      "section": "151",
+      "heading": "PDF p. 5: 0.991. An exactly affine-equivariant variant (Tyler scatter) (e1382c9601d0c93f:p5:151:b1d52d13e66a)",
+      "pdf_page": 5,
+      "printed_page": "not detected; PDF p. 5",
+      "summary": "Table3:Componentattributionandsame-chartdesign-space"
+    },
+    {
+      "section": "152",
+      "heading": "PDF p. 5: 0.991. An exactly affine-equivariant variant (Tyler scatter) (e1382c9601d0c93f:p5:152:073e7ee219be)",
+      "pdf_page": 5,
+      "printed_page": "not detected; PDF p. 5",
+      "summary": "audit (paired = margin of the block’s first row, with win"
+    },
+    {
+      "section": "153",
+      "heading": "PDF p. 5: 0.991. An exactly affine-equivariant variant (Tyler scatter) (e1382c9601d0c93f:p5:153:42a0e797183d)",
+      "pdf_page": 5,
+      "printed_page": "not detected; PDF p. 5",
+      "summary": "count). Top: the augmented chart needs both parents; Tyler costs0.006.Middle:classicalalternativesonthesamechart; theper-condition-metricvarianthasthebestAUROC(0.997) but, under the pre-registered operating-point rule that de- cides adoption, a worse deployable operating point than the"
+    },
+    {
+      "section": "154",
+      "heading": "PDF p. 5: 0.991. An exactly affine-equivariant variant (Tyler scatter) (e1382c9601d0c93f:p5:154:eaa71c850ef0)",
+      "pdf_page": 5,
+      "printed_page": "not detected; PDF p. 5",
+      "summary": "augmented chart (FPR/TPR0.011/0.908vs.0.000/0.921)."
+    },
+    {
+      "section": "155",
+      "heading": "PDF p. 5: 0.991. An exactly affine-equivariant variant (Tyler scatter) (e1382c9601d0c93f:p5:155:67481ef3659e)",
+      "pdf_page": 5,
+      "printed_page": "not detected; PDF p. 5",
+      "summary": "Bottom:withinthedynamicschart,thesame-geometrymar- gin over the signal chart (+0.070, 6/6) is the model-space claim; the chart is the largest factor and the whitening scope behaves as Remark 1 predicts. spread across rotations shrinks as well. At equal accuracy the closed-form pipeline is cheaper, on one CPU under the identical protocol: fitting the ge- ometry takes0.034s per rotation (0.010s dynamics-only) and extracting the chart3.5ms per window (about5.6s for1,600training windows), against54.5s of training for SLAD,40.1s for Deep SVDD, and117.8ms per window for Chronos, with∼1.3×10 4 state floats against46M pa- rameters; end to end, the gap to the deep detectors is about anorderofmagnitude.With100trainingwindowsitalready reaches0.983(0.949dynamics-only),aboveeverybaseline’s full-data score, though it shares this sample efficiency with the moment-statistic family. The pipeline has no seeds (Re- mark 3), whereas the deep alternatives swung by0.103. Un- deradditivenoisetherankinginverts,withamplitudenowthe most robust family and the dynamics chart degrading fastest (appendix,Noise Stress Test). The case for the method thus rests on the combination of accuracy, typing, diagnostics, calibration, and cost. CWRU.The CWRU rig has one machine, so it isolates thecondition-orbithalfofthemechanism(fourmotorloads; 12kHz drive-end data; healthy training time-disjoint from evaluation). Detection saturates: AUROC1.000for all three EDM fault locations, condition NMI0.005. The three-class"
+    },
+    {
+      "section": "156",
+      "heading": "PDF p. 5: 0.991. An exactly affine-equivariant variant (Tyler scatter) (e1382c9601d0c93f:p5:156:c6d99d911cb1)",
+      "pdf_page": 5,
+      "printed_page": "not detected; PDF p. 5",
+      "summary": "typing on this rig is reported with the on-orbit cell below. Motor.A public three-phase induction-motor benchmark (Chen et al. 2026b) closes two gaps the bearing rigs leave: every prior fault is a rolling-element defect, and the quo- tient is never tested against a held-out operating condition. It records vibration and stator currents of a healthy machine"
+    },
+    {
+      "section": "157",
+      "heading": "PDF p. 6: 0.991. An exactly affine-equivariant variant (Tyler scatter) (e1382c9601d0c93f:p6:157:908169230a46)",
+      "pdf_page": 6,
+      "printed_page": "not detected; PDF p. 6",
+      "summary": "andinducedelectricalandmechanicalfaultsonafilled2×3 load-speedgrid.Weholdoutonecondition,fitthechartand quotient on healthy windows from the other five, and run everyone of the23fault classes recorded on the full grid (one specimen each); the class list is the benchmark’s own. The model-space vibration chart detects the held-out- condition fault with mean AUROC at least0.996(1.00on 22of23). Amplitude, lacking an invariance mechanism, is fragile:0.88mean,0.51on condition-sensitive faults. A foundation-model embedding is fragile too (0.75). But the methods thatdoremove the condition match the chart: a deepautoencoderat0.995andadomain-adversarialnetwork at0.999. The chart is therefore not uniquely accurate here. Its advantage is a0.010s closed-form fit against seconds of per-fold training, on the same condition-only label budget. This is the feasible side of the orbit boundary: the held-out (load, speed) lies in the span of the seen grid, and the fault’s transverse departure (Prop. 1) exceeds the residual elevation the quotient leaves on held-out healthy windows (median residuals: training5, held-out healthy26, faults116). The AUROC is thus a within-condition ranking, and a global threshold would not survive the shift. Paderborn shows both sides with a unit and a condition held out together (24 pairs, neither seen in fitting). On the three 1500rpm conditions, neartheseenorbit,thedynamicschartkeeps0.97(0.98with only the unit held out); at 900rpm, nearly as far from the"
+    },
+    {
+      "section": "158",
+      "heading": "PDF p. 6: 0.991. An exactly affine-equivariant variant (Tyler scatter) (e1382c9601d0c93f:p6:158:c92dd30e0dcf)",
+      "pdf_page": 6,
+      "printed_page": "not detected; PDF p. 6",
+      "summary": "orbit as the faults, it falls to0.66(0.97), the confounding Prop. 2 predicts. Amplitude quantiles in the same geome- try give1.00and0.84(appendix,Joint Unit-by-Condition Hold-Out). These are rankings, not calibrated thresholds. The On-Orbit Cell: Impossibility and Physics-Anchored Typing Ontheothersideoftheboundarythedisplacementlandson the healthy family itself, where detection becomes provably impossible unless the condition is measured. Proposition 2(Impossibility and rescue; formal version Prop. A.4).Under the detection target above, let the fault law equal a healthy law at some admissible condition (for"
+    },
+    {
+      "section": "159",
+      "heading": "PDF p. 6: 0.991. An exactly affine-equivariant variant (Tyler scatter) (e1382c9601d0c93f:p6:159:957f6735dad7)",
+      "pdf_page": 6,
+      "printed_page": "not detected; PDF p. 6",
+      "summary": "a mean shift this forcesλ⊥(df ) = 0). Ifcis unobserved,"
+    },
+    {
+      "section": "160",
+      "heading": "PDF p. 6: 0.991. An exactly affine-equivariant variant (Tyler scatter) (e1382c9601d0c93f:p6:160:33818e554e33)",
+      "pdf_page": 6,
+      "printed_page": "not detected; PDF p. 6",
+      "summary": "every test of level at mostαover the whole healthy family"
+    },
+    {
+      "section": "161",
+      "heading": "PDF p. 6: 0.991. An exactly affine-equivariant variant (Tyler scatter) (e1382c9601d0c93f:p6:161:921b83419f28)",
+      "pdf_page": 6,
+      "printed_page": "not detected; PDF p. 6",
+      "summary": "has power at mostα. Ifcis measured, the fault is detectable"
+    },
+    {
+      "section": "162",
+      "heading": "PDF p. 6: 0.991. An exactly affine-equivariant variant (Tyler scatter) (e1382c9601d0c93f:p6:162:0fd2f21fd7f6)",
+      "pdf_page": 6,
+      "printed_page": "not detected; PDF p. 6",
+      "summary": "wheneverd f ̸= 0, with AUROChd(∥W df ∥2)."
+    },
+    {
+      "section": "163",
+      "heading": "PDF p. 6: 0.991. An exactly affine-equivariant variant (Tyler scatter) (e1382c9601d0c93f:p6:163:3d0a43b84b59)",
+      "pdf_page": 6,
+      "printed_page": "not detected; PDF p. 6",
+      "summary": "The boundary is continuous: a fault law within total vari-"
+    },
+    {
+      "section": "164",
+      "heading": "PDF p. 6: 0.991. An exactly affine-equivariant variant (Tyler scatter) (e1382c9601d0c93f:p6:164:5451734a8e13)",
+      "pdf_page": 6,
+      "printed_page": "not detected; PDF p. 6",
+      "summary": "ationεof the healthy family’s hull has power at mostα+ε"
+    },
+    {
+      "section": "165",
+      "heading": "PDF p. 6: 0.991. An exactly affine-equivariant variant (Tyler scatter) (e1382c9601d0c93f:p6:165:9fd65e52b392)",
+      "pdf_page": 6,
+      "printed_page": "not detected; PDF p. 6",
+      "summary": "(Remark A.2). The constructed on-orbit ghost R4 (Table 1,"
+    },
+    {
+      "section": "166",
+      "heading": "PDF p. 6: 0.991. An exactly affine-equivariant variant (Tyler scatter) (e1382c9601d0c93f:p6:166:34b73e7f5e14)",
+      "pdf_page": 6,
+      "printed_page": "not detected; PDF p. 6",
+      "summary": "ρ= 0.99) realizes this boundary. A fixed unit is different:"
+    },
+    {
+      "section": "167",
+      "heading": "PDF p. 6: 0.991. An exactly affine-equivariant variant (Tyler scatter) (e1382c9601d0c93f:p6:167:0b4faa834a32)",
+      "pdf_page": 6,
+      "printed_page": "not detected; PDF p. 6",
+      "summary": "withafull-rankΣ U everydisplacementisexplainedbysome"
+    },
+    {
+      "section": "168",
+      "heading": "PDF p. 6: 0.991. An exactly affine-equivariant variant (Tyler scatter) (e1382c9601d0c93f:p6:168:11da5b255e25)",
+      "pdf_page": 6,
+      "printed_page": "not detected; PDF p. 6",
+      "summary": "healthy unit, so it needs its own reference (see XJTU-SY). The typing sub-task meets a parallel collapse. How much direction-onlyclassinformationsurvivesdependsonthean- gles between theW df of different classes: when those di- rections collapse, the displacement carries no class signal beyonditsmagnitude,whichseverityvariationrendersunre- liable,andoursdoesnottypefromit.Typingisrecoveredon the feasible side by an order-domain mechanism whose null statistics, a sideband-pair bound and a"
+    },
+    {
+      "section": "169",
+      "heading": "PDF p. 6: 0.991. An exactly affine-equivariant variant (Tyler scatter) (e1382c9601d0c93f:p6:169:4ba002bdd74e)",
+      "pdf_page": 6,
+      "printed_page": "not detected; PDF p. 6",
+      "summary": "√"
+    },
+    {
+      "section": "170",
+      "heading": "PDF p. 6: 0.991. An exactly affine-equivariant variant (Tyler scatter) (e1382c9601d0c93f:p6:170:6bf27bcfbb6f)",
+      "pdf_page": 6,
+      "printed_page": "not detected; PDF p. 6",
+      "summary": "Maveraging gain, are stated in Prop. A.5 and realized in Alg. 2. Algorithm 2Anchor-set typing at a measured speed Require:records of a flagged unit; measured rpm; bearing geometry (here 6203: BPFO3.052, BPFI4.947orders) 1:bandpass resonance band; Hilbert envelope; decimate 2:perrecord,computetheenvelopespectrumontheorder"
+    },
+    {
+      "section": "171",
+      "heading": "PDF p. 6: 0.991. An exactly affine-equivariant variant (Tyler scatter) (e1382c9601d0c93f:p6:171:cf30c3a27008)",
+      "pdf_page": 6,
+      "printed_page": "not detected; PDF p. 6",
+      "summary": "axiso=f /f r,f r the measured shaft rate; average over"
+    },
+    {
+      "section": "172",
+      "heading": "PDF p. 6: 0.991. An exactly affine-equivariant variant (Tyler scatter) (e1382c9601d0c93f:p6:172:097b6196ecdf)",
+      "pdf_page": 6,
+      "printed_page": "not detected; PDF p. 6",
+      "summary": "records 3:E O ← P k pb(kBPFO);E I ← P k pb(kBPFI) +"
+    },
+    {
+      "section": "173",
+      "heading": "PDF p. 6: 0.991. An exactly affine-equivariant variant (Tyler scatter) (e1382c9601d0c93f:p6:173:13ec7cb77624)",
+      "pdf_page": 6,
+      "printed_page": "not detected; PDF p. 6",
+      "summary": "min{pb(kBPFI+1),pb(kBPFI−1)}"
+    },
+    {
+      "section": "174",
+      "heading": "PDF p. 6: 0.991. An exactly affine-equivariant variant (Tyler scatter) (e1382c9601d0c93f:p6:174:d621075d58f4)",
+      "pdf_page": 6,
+      "printed_page": "not detected; PDF p. 6",
+      "summary": "4:type←arg max(E O, EI ); margin←log 10 EI /EO Algorithm 2 acts in the cell where the class directions collapse. The measured condition comes first: dividing fre- quency by the shaft rate puts the envelope spectrum on an orderaxis, where the ball-pass frequencies become speed- invariant constants, so one anchor set serves every speed. Bearing physics supplies the rest: which orders to read, and how to read them robustly. At each anchor we score the en- velope line as its peak minus the local median background (pbin Alg. 2), integratepbover harmonics of the outer- and inner-race orders, type by the larger total, and report the log-energy gap as a margin. Two design choices protect that margin. An inner-race fault rides the rotating load zone and modulatesatshaftrate,soitstrueenergyappearsinsymmet- ricsidebands one order to either side; scoring the pair by its minimum(Prop. A.5) admits genuine two-sided modulation but blocks one-sided leakage. And because the line persists across records while the background fluctuates, averaging the spectra ofMrecords shrinks the background’s random excessas"
+    },
+    {
+      "section": "175",
+      "heading": "PDF p. 6: 0.991. An exactly affine-equivariant variant (Tyler scatter) (e1382c9601d0c93f:p6:175:4ba002bdd74e)",
+      "pdf_page": 6,
+      "printed_page": "not detected; PDF p. 6",
+      "summary": "√"
+    },
+    {
+      "section": "176",
+      "heading": "PDF p. 6: 0.991. An exactly affine-equivariant variant (Tyler scatter) (e1382c9601d0c93f:p6:176:cf9793e3ca3e)",
+      "pdf_page": 6,
+      "printed_page": "not detected; PDF p. 6",
+      "summary": "M(Prop.A.5),whichliftsborderlineunitsabove the noise. The margin then serves as an abstention score. Clustering does not recover the fault type: damaged win- dows clustered by residual direction give NMI≈0.01for every representation, as the class-direction diagnostic pre-"
+    },
+    {
+      "section": "177",
+      "heading": "PDF p. 6: 0.991. An exactly affine-equivariant variant (Tyler scatter) (e1382c9601d0c93f:p6:177:6de2ccf773df)",
+      "pdf_page": 6,
+      "printed_page": "not detected; PDF p. 6",
+      "summary": "dicted (cos(OR,IR) = 0.97between the class means of the"
+    },
+    {
+      "section": "178",
+      "heading": "PDF p. 6: 0.991. An exactly affine-equivariant variant (Tyler scatter) (e1382c9601d0c93f:p6:178:75251b1c488d)",
+      "pdf_page": 6,
+      "printed_page": "not detected; PDF p. 6",
+      "summary": "whitened residuals, pooled over conditions and units). Ev- eryrepresentationreflectsimpactsexcitingresonancesrather than which ring produces them. This direction collapse dic- tates what extra information is required. With Algorithm 2, using bearing geometry and measured speed but no fault labels, physics-anchored typing reaches 10/11 bearings on"
+    },
+    {
+      "section": "179",
+      "heading": "PDF p. 6: 0.991. An exactly affine-equivariant variant (Tyler scatter) (e1382c9601d0c93f:p6:179:abe0d9a433cc)",
+      "pdf_page": 6,
+      "printed_page": "not detected; PDF p. 6",
+      "summary": "full records (outer race 5/5, inner race 5/6; 8/11 on short"
+    },
+    {
+      "section": "180",
+      "heading": "PDF p. 6: 0.991. An exactly affine-equivariant variant (Tyler scatter) (e1382c9601d0c93f:p6:180:190f005cb518)",
+      "pdf_page": 6,
+      "printed_page": "not detected; PDF p. 6",
+      "summary": "windows). Over a 22-bearing single-mode (OR/IR) pool the least-confident case is the single error (KI16), so abstaining on it would give100%selective accuracy at95.5%cover- age, a post-hoc observation rather than a pre-set threshold. An un-anchored cage fault, out-of-taxonomy faults, and the documented-weak CWRU ball records all carry lower mar- gins than the single-mode faults (appendix,Selective Typing andAbstention).Neitherchoiceisredundant:one-sidedside- band scoring drops short-window typing to 7/11, and coher- entaveragingliftstwocoin-flipunits(the"
+    },
+    {
+      "section": "181",
+      "heading": "PDF p. 6: 0.991. An exactly affine-equivariant variant (Tyler scatter) (e1382c9601d0c93f:p6:181:4ba002bdd74e)",
+      "pdf_page": 6,
+      "printed_page": "not detected; PDF p. 6",
+      "summary": "√"
+    },
+    {
+      "section": "182",
+      "heading": "PDF p. 6: 0.991. An exactly affine-equivariant variant (Tyler scatter) (e1382c9601d0c93f:p6:182:4ebb0d382e47)",
+      "pdf_page": 6,
+      "printed_page": "not detected; PDF p. 6",
+      "summary": "MofProp.A.5). On CWRU, anchoring ball faults at2×BSF harmonics withpairedcage-frequencysidebandsextendstypingtothree"
+    },
+    {
+      "section": "183",
+      "heading": "PDF p. 6: 0.991. An exactly affine-equivariant variant (Tyler scatter) (e1382c9601d0c93f:p6:183:bf0bdc280f71)",
+      "pdf_page": 6,
+      "printed_page": "not detected; PDF p. 6",
+      "summary": "classes: inner race 12/12, outer race 8/12, ball 4/12, the last"
+    },
+    {
+      "section": "184",
+      "heading": "PDF p. 6: 0.991. An exactly affine-equivariant variant (Tyler scatter) (e1382c9601d0c93f:p6:184:10db9fc57c9b)",
+      "pdf_page": 6,
+      "printed_page": "not detected; PDF p. 6",
+      "summary": "at chance. All outer-race misses and the only ball successes"
+    },
+    {
+      "section": "185",
+      "heading": "PDF p. 7: 0.991. An exactly affine-equivariant variant (Tyler scatter) (e1382c9601d0c93f:p7:185:f22716527b7d)",
+      "pdf_page": 7,
+      "printed_page": "not detected; PDF p. 7",
+      "summary": "fall on the 0.014in records, documented as lacking classical signaturesandcontaminatedbylooseness-inducedshaft-rate modulation (Smith and Randall 2015). The Calibration Boundary: Units Are the Currency What healthy data can and cannot supply splits cleanly, and the split prices deployment. Remark 4(What healthy data identifies; formal version Prop. A.7).Healthy multi-unit data identifies the condition orbit, the nuisance metric, the statistic, and its null law, but neveranewunit’srealizedoffset.Theensembledetectability of a given displacement is therefore learnable from healthy data, while a particular new unit’s false-positive rate is not. Proposition 3(Units are the currency; formal version Prop. A.8).Calibrating the population-averaged new-unit"
+    },
+    {
+      "section": "186",
+      "heading": "PDF p. 7: 0.991. An exactly affine-equivariant variant (Tyler scatter) (e1382c9601d0c93f:p7:186:7b5768223cf7)",
+      "pdf_page": 7,
+      "printed_page": "not detected; PDF p. 7",
+      "summary": "false-positive rate to a targetαfromkhealthy units in-"
+    },
+    {
+      "section": "187",
+      "heading": "PDF p. 7: 0.991. An exactly affine-equivariant variant (Tyler scatter) (e1382c9601d0c93f:p7:187:49592643079b)",
+      "pdf_page": 7,
+      "printed_page": "not detected; PDF p. 7",
+      "summary": "curs worst-case errorΩ("
+    },
+    {
+      "section": "188",
+      "heading": "PDF p. 7: 0.991. An exactly affine-equivariant variant (Tyler scatter) (e1382c9601d0c93f:p7:188:148de9c5a7a4)",
+      "pdf_page": 7,
+      "printed_page": "not detected; PDF p. 7",
+      "summary": "p"
+    },
+    {
+      "section": "189",
+      "heading": "PDF p. 7: 0.991. An exactly affine-equivariant variant (Tyler scatter) (e1382c9601d0c93f:p7:189:8a30c02be05a)",
+      "pdf_page": 7,
+      "printed_page": "not detected; PDF p. 7",
+      "summary": "α/k)over unit-effect laws (for"
+    },
+    {
+      "section": "190",
+      "heading": "PDF p. 7: 0.991. An exactly affine-equivariant variant (Tyler scatter) (e1382c9601d0c93f:p7:190:fff5f8f483fd)",
+      "pdf_page": 7,
+      "printed_page": "not detected; PDF p. 7",
+      "summary": "any number of windows per unit, even infinite), while in the infinite-windowidealtheper-unitempiricalmixturequantile attainsO( p"
+    },
+    {
+      "section": "191",
+      "heading": "PDF p. 7: 0.991. An exactly affine-equivariant variant (Tyler scatter) (e1382c9601d0c93f:p7:191:30ecb0ade86b)",
+      "pdf_page": 7,
+      "printed_page": "not detected; PDF p. 7",
+      "summary": "log(1/δ)/k), the same rate inkat fixedα."
+    },
+    {
+      "section": "192",
+      "heading": "PDF p. 7: 0.991. An exactly affine-equivariant variant (Tyler scatter) (e1382c9601d0c93f:p7:192:9502292d4285)",
+      "pdf_page": 7,
+      "printed_page": "not detected; PDF p. 7",
+      "summary": "More windows sharpen estimation but cannot remove the unit-level floor; only more units bring it down. The bound concerns calibration accuracy, not false-positive control (a"
+    },
+    {
+      "section": "193",
+      "heading": "PDF p. 7: 0.991. An exactly affine-equivariant variant (Tyler scatter) (e1382c9601d0c93f:p7:193:6190b10be554)",
+      "pdf_page": 7,
+      "printed_page": "not detected; PDF p. 7",
+      "summary": "rule that never alarms is off by exactlyα), and its upper half"
+    },
+    {
+      "section": "194",
+      "heading": "PDF p. 7: 0.991. An exactly affine-equivariant variant (Tyler scatter) (e1382c9601d0c93f:p7:194:4654e073a992)",
+      "pdf_page": 7,
+      "printed_page": "not detected; PDF p. 7",
+      "summary": "covers an idealized rule, not the deployed one. Atk= 5and"
+    },
+    {
+      "section": "195",
+      "heading": "PDF p. 7: 0.991. An exactly affine-equivariant variant (Tyler scatter) (e1382c9601d0c93f:p7:195:91cb897bf33c)",
+      "pdf_page": 7,
+      "printed_page": "not detected; PDF p. 7",
+      "summary": "α= 0.05the rate"
+    },
+    {
+      "section": "196",
+      "heading": "PDF p. 7: 0.991. An exactly affine-equivariant variant (Tyler scatter) (e1382c9601d0c93f:p7:196:148de9c5a7a4)",
+      "pdf_page": 7,
+      "printed_page": "not detected; PDF p. 7",
+      "summary": "p"
+    },
+    {
+      "section": "197",
+      "heading": "PDF p. 7: 0.991. An exactly affine-equivariant variant (Tyler scatter) (e1382c9601d0c93f:p7:197:de3317ff509f)",
+      "pdf_page": 7,
+      "printed_page": "not detected; PDF p. 7",
+      "summary": "α/kevaluates to0.1; the proposition"
+    },
+    {
+      "section": "198",
+      "heading": "PDF p. 7: 0.991. An exactly affine-equivariant variant (Tyler scatter) (e1382c9601d0c93f:p7:198:588c1b55fe75)",
+      "pdf_page": 7,
+      "printed_page": "not detected; PDF p. 7",
+      "summary": "fixes this rate, not the magnitude (its universal constant is small), and a Monte Carlo audit (appendix,Calibration Au- dit)matchesbothparts:error∝k −1/2 (fittedslope−0.425), flat in window count (max/min1.15from25to1,600). TheGaussianidealizationisoptimistic,andtheappendix’s Calibration Auditreports by how much. Held-out units are heavier-tailed than Gaussian: the residual norm-square has"
+    },
+    {
+      "section": "199",
+      "heading": "PDF p. 7: 0.991. An exactly affine-equivariant variant (Tyler scatter) (e1382c9601d0c93f:p7:199:933164a80540)",
+      "pdf_page": 7,
+      "printed_page": "not detected; PDF p. 7",
+      "summary": "var/mean3.8, againstχ 2’s2.0. So Prop. 1’s AUROC law"
+    },
+    {
+      "section": "200",
+      "heading": "PDF p. 7: 0.991. An exactly affine-equivariant variant (Tyler scatter) (e1382c9601d0c93f:p7:200:5d064ad07ca2)",
+      "pdf_page": 7,
+      "printed_page": "not detected; PDF p. 7",
+      "summary": "is optimistic by+0.027on average, and the nominal-5%"
+    },
+    {
+      "section": "201",
+      "heading": "PDF p. 7: 0.991. An exactly affine-equivariant variant (Tyler scatter) (e1382c9601d0c93f:p7:201:4b134f92b3f2)",
+      "pdf_page": 7,
+      "printed_page": "not detected; PDF p. 7",
+      "summary": "χ2 threshold realizes FPR0.541. A scaled-Fnull fittedin-"
+    },
+    {
+      "section": "202",
+      "heading": "PDF p. 7: 0.991. An exactly affine-equivariant variant (Tyler scatter) (e1382c9601d0c93f:p7:202:e4c3b6066ff7)",
+      "pdf_page": 7,
+      "printed_page": "not detected; PDF p. 7",
+      "summary": "sampledoes no better (≈0.53), because each training unit’s offset is absorbed by a geometry fit on it. The heavy tail liesbetweenunits, and calibrating on pooled windows treats themasexchangeablewithanewunitandunder-covers:FPR 0.65at nominal5%. Hierarchical conformal prediction prescribes the remedy, treating the unit rather than the window as the exchangeable object (Dunn, Wasserman, and Ramdas 2023); Prop. 3 sup- plies the converse, a lower bound no calibration procedure escapes. The deployable threshold is therefore a unit-level cross-conformal quantile, with the geometry refit for each left-outunit.Holdingoutwholeunitsremovesthatoptimism:"
+    },
+    {
+      "section": "203",
+      "heading": "PDF p. 7: 0.991. An exactly affine-equivariant variant (Tyler scatter) (e1382c9601d0c93f:p7:203:2894999335fb)",
+      "pdf_page": 7,
+      "printed_page": "not detected; PDF p. 7",
+      "summary": "atα= 0.05, FPR0.000at TPR0.921on the augmented"
+    },
+    {
+      "section": "204",
+      "heading": "PDF p. 7: 0.991. An exactly affine-equivariant variant (Tyler scatter) (e1382c9601d0c93f:p7:204:4e68d40227f0)",
+      "pdf_page": 7,
+      "printed_page": "not detected; PDF p. 7",
+      "summary": "chart,against0.000/0.584forthedynamicschart(appendix,"
+    },
+    {
+      "section": "205",
+      "heading": "PDF p. 7: 0.991. An exactly affine-equivariant variant (Tyler scatter) (e1382c9601d0c93f:p7:205:9d012e72c118)",
+      "pdf_page": 7,
+      "printed_page": "not detected; PDF p. 7",
+      "summary": "Conformal Calibration and theα-Sweep). The threshold is"
+    },
+    {
+      "section": "206",
+      "heading": "PDF p. 7: 0.991. An exactly affine-equivariant variant (Tyler scatter) (e1382c9601d0c93f:p7:206:6e8fd7e420af)",
+      "pdf_page": 7,
+      "printed_page": "not detected; PDF p. 7",
+      "summary": "empirical, not guaranteed: it is conservative under bearing- wiseheld-outevaluation,itcarriesnofinite-samplecoverage guarantee,andnothingbeyondProp.3’sfloorisprovedabout it. XJTU-SY.Fifteenbearingsruntofailure(threeconditions ×five bearings) (Wang et al. 2020) probe incipient damage. Eachrunsatasinglecondition,sonoorbitistraced,andthe dataset isolates the per-unit target and Prop. 3’s calibration boundary. The population-level protocol fails first: with 3–4 training units per condition, nested thresholds inflate about tenfold on held-out offsets, while whitening compresses the amplitude direction early degradation moves along, so the orbit-centered alarm rarely fires (Props. A.7, 3). The fix is each unit’s own run-in history. Self-centering in whitened coordinates, with a pre-registered robust self-threshold (median+ 6MAD, three consecutive ex- ceedances), alarms 14 of 15 bearings, none inside the assumed-healthyrun-in(onsetisunannotated,soleadismea- sured to end of life), median lead70.8%of life. The field’s kurtosis rule reaches39.0%, with the chart ahead 11/15. Self-calibrated amplitude quantiles under the same rule are astatisticaltie(chartahead6/15,complementaryonsets),so self-calibration does most of the detection work here. The onemissisacagefailurethedynamics-onlyvariantcatches; across a threshold/run-in sensitivity grid (appendix,XJTU- SY Sensitivity Audit) alarms stay at 14–15 of 15. Anchor-set"
+    },
+    {
+      "section": "207",
+      "heading": "PDF p. 7: 0.991. An exactly affine-equivariant variant (Tyler scatter) (e1382c9601d0c93f:p7:207:20f540c876b2)",
+      "pdf_page": 7,
+      "printed_page": "not detected; PDF p. 7",
+      "summary": "typing is 11/11 on single-mode bearings (8 outer, 3 inner)"
+    },
+    {
+      "section": "208",
+      "heading": "PDF p. 7: 0.991. An exactly affine-equivariant variant (Tyler scatter) (e1382c9601d0c93f:p7:208:a6544e434a64)",
+      "pdf_page": 7,
+      "printed_page": "not detected; PDF p. 7",
+      "summary": "for every late-life window. Cage faults have no anchor: one abstains at near-zero margin, one is mislabeled; we report margins, not out-of-anchor rejection. Limitations The motor result is within-condition detection of induced faults at a held-out condition: one specimen per fault cannot showgeneralizationtounseenspecimens,andcross-machine evidence spans bearing and motor rigs. Run-to-failure bear- ings each run at one condition, so XJTU-SY tests the metric and per-unit boundary, not the quotient. The model assumes additiveconditionanduniteffects(per-conditionmetricsab- sorb their interaction only at seen conditions) and within-"
+    },
+    {
+      "section": "209",
+      "heading": "PDF p. 7: 0.991. An exactly affine-equivariant variant (Tyler scatter) (e1382c9601d0c93f:p7:209:a20c384424f7)",
+      "pdf_page": 7,
+      "printed_page": "not detected; PDF p. 7",
+      "summary": "window stationarity. Theχ 2 law needs empirical-quantile"
+    },
+    {
+      "section": "210",
+      "heading": "PDF p. 7: 0.991. An exactly affine-equivariant variant (Tyler scatter) (e1382c9601d0c93f:p7:210:0aa601935d8d)",
+      "pdf_page": 7,
+      "printed_page": "not detected; PDF p. 7",
+      "summary": "correction, andΣ U estimation from few units has no sharp"
+    },
+    {
+      "section": "211",
+      "heading": "PDF p. 7: 0.991. An exactly affine-equivariant variant (Tyler scatter) (e1382c9601d0c93f:p7:211:8e3bbf324c4e)",
+      "pdf_page": 7,
+      "printed_page": "not detected; PDF p. 7",
+      "summary": "constant(Props.A.7,3).Typingneedsbearinggeometryand a measured speed; tachometer-free estimation is untested. Conclusion Thispaperaskedwhenmodelspacecanstripnuisancewith- outtasklabels.Theanswercomesdowntothreemeasurable quantities:transversedisplacement,angularclassseparation, and condition observability. Across four benchmarks, the phasediagramtheydrawmatchestheoutcomes:closed-form residuals suffice where the theory predicts feasibility, mea- sured conditions and physics anchors recover the predicted sub-tasks,andnomethodsurvivestheinfeasibleregime.We expect this diagnose-mechanize-audit procedure to apply in othersettingswherenuisanceratherthanlabelssetsthelimit, such as multi-site or multi-subject sensing. Acknowledgments This work was supported by the National Natural Science Foundation of China (Grant Nos. 62272462 and 62606525)"
+    },
+    {
+      "section": "212",
+      "heading": "PDF p. 8: 0.991. An exactly affine-equivariant variant (Tyler scatter) (e1382c9601d0c93f:p8:212:f9bdcbf8c731)",
+      "pdf_page": 8,
+      "printed_page": "not detected; PDF p. 8",
+      "summary": "and the Natural Science Foundation of Jiangsu Province for Distinguished Young Scholars (Grant No. BK20230045)."
+    }
+  ]
+}

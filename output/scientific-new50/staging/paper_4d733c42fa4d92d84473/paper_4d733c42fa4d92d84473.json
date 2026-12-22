@@ -1,0 +1,706 @@
+{
+  "scope": "general",
+  "manufacturer": "Not applicable: scientific research, not manufacturer documentation",
+  "publisher": "Not established",
+  "source_host": "doi.org (resolver; original download host not established)",
+  "document_number": "sha256:7e3fd7047b15299772ada706f38f77ce8b45717822489b155cd55d992fc8348a",
+  "revision": "Not stated: source identified by DOI or SHA-256",
+  "url": "https://manualmechanic.invalid/local-source/7e3fd7047b15299772ada706f38f77ce8b45717822489b155cd55d992fc8348a",
+  "source_sha256": "7e3fd7047b15299772ada706f38f77ce8b45717822489b155cd55d992fc8348a",
+  "rights_status": "local_research_unverified",
+  "applicability": [],
+  "locations": {
+    "1 PDF p. 1: Abstract (7e3fd7047b152997:p1:1:ea3fcf059c57)": {
+      "section": "1",
+      "pdf_page": 1,
+      "printed_page": "not detected; PDF p. 1"
+    },
+    "2 PDF p. 1: 1. Introduction (7e3fd7047b152997:p1:2:a9a8b5e7d47d)": {
+      "section": "2",
+      "pdf_page": 1,
+      "printed_page": "not detected; PDF p. 1"
+    },
+    "3 PDF p. 1: 1. Introduction (7e3fd7047b152997:p1:3:0262641d0e24)": {
+      "section": "3",
+      "pdf_page": 1,
+      "printed_page": "not detected; PDF p. 1"
+    },
+    "4 PDF p. 1: 1. Introduction (7e3fd7047b152997:p1:4:6b7a99ea3453)": {
+      "section": "4",
+      "pdf_page": 1,
+      "printed_page": "not detected; PDF p. 1"
+    },
+    "5 PDF p. 1: 1. Introduction (7e3fd7047b152997:p1:5:eab470f5e6e3)": {
+      "section": "5",
+      "pdf_page": 1,
+      "printed_page": "not detected; PDF p. 1"
+    },
+    "6 PDF p. 1: 1. Introduction (7e3fd7047b152997:p1:6:9cc8a5fcd27c)": {
+      "section": "6",
+      "pdf_page": 1,
+      "printed_page": "not detected; PDF p. 1"
+    },
+    "7 PDF p. 1: 1. Introduction (7e3fd7047b152997:p1:7:1bb9b60f2b71)": {
+      "section": "7",
+      "pdf_page": 1,
+      "printed_page": "not detected; PDF p. 1"
+    },
+    "8 PDF p. 2: 1. Introduction (7e3fd7047b152997:p2:8:3090b21632e5)": {
+      "section": "8",
+      "pdf_page": 2,
+      "printed_page": "not detected; PDF p. 2"
+    },
+    "9 PDF p. 2: 1. Introduction (7e3fd7047b152997:p2:9:c4356a1f1727)": {
+      "section": "9",
+      "pdf_page": 2,
+      "printed_page": "not detected; PDF p. 2"
+    },
+    "10 PDF p. 2: 1. Introduction (7e3fd7047b152997:p2:10:e7e698563358)": {
+      "section": "10",
+      "pdf_page": 2,
+      "printed_page": "not detected; PDF p. 2"
+    },
+    "11 PDF p. 2: 1. Introduction (7e3fd7047b152997:p2:11:a9200e2423fd)": {
+      "section": "11",
+      "pdf_page": 2,
+      "printed_page": "not detected; PDF p. 2"
+    },
+    "12 PDF p. 2: 1. Introduction (7e3fd7047b152997:p2:12:fbd195ba8467)": {
+      "section": "12",
+      "pdf_page": 2,
+      "printed_page": "not detected; PDF p. 2"
+    },
+    "13 PDF p. 2: 1. Introduction (7e3fd7047b152997:p2:13:009ecaaf4185)": {
+      "section": "13",
+      "pdf_page": 2,
+      "printed_page": "not detected; PDF p. 2"
+    },
+    "14 PDF p. 2: 1. Introduction (7e3fd7047b152997:p2:14:a630a604c614)": {
+      "section": "14",
+      "pdf_page": 2,
+      "printed_page": "not detected; PDF p. 2"
+    },
+    "15 PDF p. 2: 1. Introduction (7e3fd7047b152997:p2:15:4b9f8c7db21b)": {
+      "section": "15",
+      "pdf_page": 2,
+      "printed_page": "not detected; PDF p. 2"
+    },
+    "16 PDF p. 2: 2. Related Work (7e3fd7047b152997:p2:16:af39e47cb1cb)": {
+      "section": "16",
+      "pdf_page": 2,
+      "printed_page": "not detected; PDF p. 2"
+    },
+    "17 PDF p. 2: 2.1. Coding agents and reinforcement learning (7e3fd7047b152997:p2:17:af373f5b33b2)": {
+      "section": "17",
+      "pdf_page": 2,
+      "printed_page": "not detected; PDF p. 2"
+    },
+    "18 PDF p. 2: 2.2. Hint-based reinforcement learning (7e3fd7047b152997:p2:18:1e59f67f6928)": {
+      "section": "18",
+      "pdf_page": 2,
+      "printed_page": "not detected; PDF p. 2"
+    },
+    "19 PDF p. 3: 2.2. Hint-based reinforcement learning (7e3fd7047b152997:p3:19:acfd016e618b)": {
+      "section": "19",
+      "pdf_page": 3,
+      "printed_page": "not detected; PDF p. 3"
+    },
+    "20 PDF p. 3: 2.2. Hint-based reinforcement learning (7e3fd7047b152997:p3:20:7e6009c89921)": {
+      "section": "20",
+      "pdf_page": 3,
+      "printed_page": "not detected; PDF p. 3"
+    },
+    "21 PDF p. 3: 2.3. Textual guidance and distillation (7e3fd7047b152997:p3:21:698dc03ab8d2)": {
+      "section": "21",
+      "pdf_page": 3,
+      "printed_page": "not detected; PDF p. 3"
+    },
+    "22 PDF p. 3: 3. State-Guided Trajectory (7e3fd7047b152997:p3:22:ea428cf97514)": {
+      "section": "22",
+      "pdf_page": 3,
+      "printed_page": "not detected; PDF p. 3"
+    },
+    "23 PDF p. 3: 3.1. Reward interface and structured state (7e3fd7047b152997:p3:23:760ee68e2436)": {
+      "section": "23",
+      "pdf_page": 3,
+      "printed_page": "not detected; PDF p. 3"
+    },
+    "24 PDF p. 3: 3.1. Reward interface and structured state (7e3fd7047b152997:p3:24:2c7327ee2c6e)": {
+      "section": "24",
+      "pdf_page": 3,
+      "printed_page": "not detected; PDF p. 3"
+    },
+    "25 PDF p. 3: 3.1. Reward interface and structured state (7e3fd7047b152997:p3:25:f7b1076d9dc4)": {
+      "section": "25",
+      "pdf_page": 3,
+      "printed_page": "not detected; PDF p. 3"
+    },
+    "26 PDF p. 3: 3.1. Reward interface and structured state (7e3fd7047b152997:p3:26:8f1a963d5c16)": {
+      "section": "26",
+      "pdf_page": 3,
+      "printed_page": "not detected; PDF p. 3"
+    },
+    "27 PDF p. 3: 3.1. Reward interface and structured state (7e3fd7047b152997:p3:27:8a180d03fa14)": {
+      "section": "27",
+      "pdf_page": 3,
+      "printed_page": "not detected; PDF p. 3"
+    },
+    "28 PDF p. 3: 3.1. Reward interface and structured state (7e3fd7047b152997:p3:28:507c3c47ca04)": {
+      "section": "28",
+      "pdf_page": 3,
+      "printed_page": "not detected; PDF p. 3"
+    },
+    "29 PDF p. 3: 3.1. Reward interface and structured state (7e3fd7047b152997:p3:29:8ccc1a9f33c5)": {
+      "section": "29",
+      "pdf_page": 3,
+      "printed_page": "not detected; PDF p. 3"
+    },
+    "30 PDF p. 3: 3.1. Reward interface and structured state (7e3fd7047b152997:p3:30:7795f7c9792c)": {
+      "section": "30",
+      "pdf_page": 3,
+      "printed_page": "not detected; PDF p. 3"
+    },
+    "31 PDF p. 3: 3.1. Reward interface and structured state (7e3fd7047b152997:p3:31:b7179bf7f6d3)": {
+      "section": "31",
+      "pdf_page": 3,
+      "printed_page": "not detected; PDF p. 3"
+    },
+    "32 PDF p. 3: 3.1. Reward interface and structured state (7e3fd7047b152997:p3:32:086d091f20fc)": {
+      "section": "32",
+      "pdf_page": 3,
+      "printed_page": "not detected; PDF p. 3"
+    },
+    "33 PDF p. 3: 3.1. Reward interface and structured state (7e3fd7047b152997:p3:33:6f4912172d3a)": {
+      "section": "33",
+      "pdf_page": 3,
+      "printed_page": "not detected; PDF p. 3"
+    },
+    "34 PDF p. 3: 3.1. Reward interface and structured state (7e3fd7047b152997:p3:34:deeaa19d783f)": {
+      "section": "34",
+      "pdf_page": 3,
+      "printed_page": "not detected; PDF p. 3"
+    },
+    "35 PDF p. 3: 3.1. Reward interface and structured state (7e3fd7047b152997:p3:35:6fba4edbb092)": {
+      "section": "35",
+      "pdf_page": 3,
+      "printed_page": "not detected; PDF p. 3"
+    },
+    "36 PDF p. 3: 3.1. Reward interface and structured state (7e3fd7047b152997:p3:36:bd82509a6356)": {
+      "section": "36",
+      "pdf_page": 3,
+      "printed_page": "not detected; PDF p. 3"
+    },
+    "37 PDF p. 3: 3.2. STIRs: sparse-success correction (7e3fd7047b152997:p3:37:08fc4968dd88)": {
+      "section": "37",
+      "pdf_page": 3,
+      "printed_page": "not detected; PDF p. 3"
+    },
+    "38 PDF p. 3: 3.2. STIRs: sparse-success correction (7e3fd7047b152997:p3:38:54516edce69a)": {
+      "section": "38",
+      "pdf_page": 3,
+      "printed_page": "not detected; PDF p. 3"
+    },
+    "39 PDF p. 3: 3.2. STIRs: sparse-success correction (7e3fd7047b152997:p3:39:05970bd3aa69)": {
+      "section": "39",
+      "pdf_page": 3,
+      "printed_page": "not detected; PDF p. 3"
+    },
+    "40 PDF p. 3: 3.2. STIRs: sparse-success correction (7e3fd7047b152997:p3:40:333e0a1e2781)": {
+      "section": "40",
+      "pdf_page": 3,
+      "printed_page": "not detected; PDF p. 3"
+    },
+    "41 PDF p. 3: 3.2. STIRs: sparse-success correction (7e3fd7047b152997:p3:41:e95141861fed)": {
+      "section": "41",
+      "pdf_page": 3,
+      "printed_page": "not detected; PDF p. 3"
+    },
+    "42 PDF p. 3: 3.2. STIRs: sparse-success correction (7e3fd7047b152997:p3:42:fe878a77febf)": {
+      "section": "42",
+      "pdf_page": 3,
+      "printed_page": "not detected; PDF p. 3"
+    },
+    "43 PDF p. 4: 3.2. STIRs: sparse-success correction (7e3fd7047b152997:p4:43:23f94313d37f)": {
+      "section": "43",
+      "pdf_page": 4,
+      "printed_page": "not detected; PDF p. 4"
+    },
+    "44 PDF p. 4: 3.2. STIRs: sparse-success correction (7e3fd7047b152997:p4:44:3c14e44c70e1)": {
+      "section": "44",
+      "pdf_page": 4,
+      "printed_page": "not detected; PDF p. 4"
+    },
+    "45 PDF p. 4: 3.2. STIRs: sparse-success correction (7e3fd7047b152997:p4:45:f10a2d64efe6)": {
+      "section": "45",
+      "pdf_page": 4,
+      "printed_page": "not detected; PDF p. 4"
+    },
+    "46 PDF p. 4: 3.2. STIRs: sparse-success correction (7e3fd7047b152997:p4:46:bcf771543f9e)": {
+      "section": "46",
+      "pdf_page": 4,
+      "printed_page": "not detected; PDF p. 4"
+    },
+    "47 PDF p. 4: 3.2. STIRs: sparse-success correction (7e3fd7047b152997:p4:47:bcc29ccc9f3c)": {
+      "section": "47",
+      "pdf_page": 4,
+      "printed_page": "not detected; PDF p. 4"
+    },
+    "48 PDF p. 4: 3.2. STIRs: sparse-success correction (7e3fd7047b152997:p4:48:71eb2e1c262f)": {
+      "section": "48",
+      "pdf_page": 4,
+      "printed_page": "not detected; PDF p. 4"
+    },
+    "49 PDF p. 4: 3.2. STIRs: sparse-success correction (7e3fd7047b152997:p4:49:8a17ec274f2f)": {
+      "section": "49",
+      "pdf_page": 4,
+      "printed_page": "not detected; PDF p. 4"
+    },
+    "50 PDF p. 4: 3.2. STIRs: sparse-success correction (7e3fd7047b152997:p4:50:5b2b6009da8d)": {
+      "section": "50",
+      "pdf_page": 4,
+      "printed_page": "not detected; PDF p. 4"
+    },
+    "51 PDF p. 4: 3.2. STIRs: sparse-success correction (7e3fd7047b152997:p4:51:034b3c1996eb)": {
+      "section": "51",
+      "pdf_page": 4,
+      "printed_page": "not detected; PDF p. 4"
+    },
+    "52 PDF p. 4: 3.2. STIRs: sparse-success correction (7e3fd7047b152997:p4:52:db937e3a548d)": {
+      "section": "52",
+      "pdf_page": 4,
+      "printed_page": "not detected; PDF p. 4"
+    },
+    "53 PDF p. 4: 3.2. STIRs: sparse-success correction (7e3fd7047b152997:p4:53:7c8040f5ab15)": {
+      "section": "53",
+      "pdf_page": 4,
+      "printed_page": "not detected; PDF p. 4"
+    },
+    "54 PDF p. 4: 3.3. STIR: adding all-zero conditional groups (7e3fd7047b152997:p4:54:f3ed12badca1)": {
+      "section": "54",
+      "pdf_page": 4,
+      "printed_page": "not detected; PDF p. 4"
+    },
+    "55 PDF p. 4: 3.3. STIR: adding all-zero conditional groups (7e3fd7047b152997:p4:55:02257189e700)": {
+      "section": "55",
+      "pdf_page": 4,
+      "printed_page": "not detected; PDF p. 4"
+    },
+    "56 PDF p. 4: 3.3. STIR: adding all-zero conditional groups (7e3fd7047b152997:p4:56:a541ef445e0d)": {
+      "section": "56",
+      "pdf_page": 4,
+      "printed_page": "not detected; PDF p. 4"
+    },
+    "57 PDF p. 4: 3.3. STIR: adding all-zero conditional groups (7e3fd7047b152997:p4:57:ba3a3ffae6ad)": {
+      "section": "57",
+      "pdf_page": 4,
+      "printed_page": "not detected; PDF p. 4"
+    },
+    "58 PDF p. 4: 3.3. STIR: adding all-zero conditional groups (7e3fd7047b152997:p4:58:8001e6b1cedf)": {
+      "section": "58",
+      "pdf_page": 4,
+      "printed_page": "not detected; PDF p. 4"
+    },
+    "59 PDF p. 4: 3.3. STIR: adding all-zero conditional groups (7e3fd7047b152997:p4:59:f19bb83fa831)": {
+      "section": "59",
+      "pdf_page": 4,
+      "printed_page": "not detected; PDF p. 4"
+    },
+    "60 PDF p. 4: 3.3. STIR: adding all-zero conditional groups (7e3fd7047b152997:p4:60:46757e70f463)": {
+      "section": "60",
+      "pdf_page": 4,
+      "printed_page": "not detected; PDF p. 4"
+    },
+    "61 PDF p. 4: 3.3. STIR: adding all-zero conditional groups (7e3fd7047b152997:p4:61:06b3a79f4081)": {
+      "section": "61",
+      "pdf_page": 4,
+      "printed_page": "not detected; PDF p. 4"
+    },
+    "62 PDF p. 4: 3.3. STIR: adding all-zero conditional groups (7e3fd7047b152997:p4:62:97f841add836)": {
+      "section": "62",
+      "pdf_page": 4,
+      "printed_page": "not detected; PDF p. 4"
+    },
+    "63 PDF p. 4: 3.3. STIR: adding all-zero conditional groups (7e3fd7047b152997:p4:63:538db75a7432)": {
+      "section": "63",
+      "pdf_page": 4,
+      "printed_page": "not detected; PDF p. 4"
+    },
+    "64 PDF p. 4: 3.3. STIR: adding all-zero conditional groups (7e3fd7047b152997:p4:64:baaa889e753f)": {
+      "section": "64",
+      "pdf_page": 4,
+      "printed_page": "not detected; PDF p. 4"
+    },
+    "65 PDF p. 4: 3.3. STIR: adding all-zero conditional groups (7e3fd7047b152997:p4:65:565f682b8fe4)": {
+      "section": "65",
+      "pdf_page": 4,
+      "printed_page": "not detected; PDF p. 4"
+    },
+    "66 PDF p. 4: 3.4. An operational contract for state-guided learning (7e3fd7047b152997:p4:66:8029c2a9bb9e)": {
+      "section": "66",
+      "pdf_page": 4,
+      "printed_page": "not detected; PDF p. 4"
+    },
+    "67 PDF p. 5: 3.4. An operational contract for state-guided learning (7e3fd7047b152997:p5:67:3fd606f06c62)": {
+      "section": "67",
+      "pdf_page": 5,
+      "printed_page": "not detected; PDF p. 5"
+    },
+    "68 PDF p. 5: 4. Experimental Design (7e3fd7047b152997:p5:68:76fa0d9e7876)": {
+      "section": "68",
+      "pdf_page": 5,
+      "printed_page": "not detected; PDF p. 5"
+    },
+    "69 PDF p. 5: 4. Experimental Design (7e3fd7047b152997:p5:69:468907b59692)": {
+      "section": "69",
+      "pdf_page": 5,
+      "printed_page": "not detected; PDF p. 5"
+    },
+    "70 PDF p. 5: 4. Experimental Design (7e3fd7047b152997:p5:70:e97fc0f09897)": {
+      "section": "70",
+      "pdf_page": 5,
+      "printed_page": "not detected; PDF p. 5"
+    },
+    "71 PDF p. 5: 4. Experimental Design (7e3fd7047b152997:p5:71:fbea7bb63857)": {
+      "section": "71",
+      "pdf_page": 5,
+      "printed_page": "not detected; PDF p. 5"
+    },
+    "72 PDF p. 5: 4. Experimental Design (7e3fd7047b152997:p5:72:b5a687b657cd)": {
+      "section": "72",
+      "pdf_page": 5,
+      "printed_page": "not detected; PDF p. 5"
+    },
+    "73 PDF p. 5: 640. Appendix F.5 specifies the recorded recipe and audits (7e3fd7047b152997:p5:73:2004d5975d3d)": {
+      "section": "73",
+      "pdf_page": 5,
+      "printed_page": "not detected; PDF p. 5"
+    },
+    "74 PDF p. 5: 5. Results by Research Question (7e3fd7047b152997:p5:74:5d87d9e5af89)": {
+      "section": "74",
+      "pdf_page": 5,
+      "printed_page": "not detected; PDF p. 5"
+    },
+    "75 PDF p. 5: 5.1. RQ1: Performance and execution efficiency (7e3fd7047b152997:p5:75:2dd10da0bd6f)": {
+      "section": "75",
+      "pdf_page": 5,
+      "printed_page": "not detected; PDF p. 5"
+    },
+    "76 PDF p. 5: 5.1. RQ1: Performance and execution efficiency (7e3fd7047b152997:p5:76:e3a5c206570b)": {
+      "section": "76",
+      "pdf_page": 5,
+      "printed_page": "not detected; PDF p. 5"
+    },
+    "77 PDF p. 5: 5.1. RQ1: Performance and execution efficiency (7e3fd7047b152997:p5:77:959427eaba61)": {
+      "section": "77",
+      "pdf_page": 5,
+      "printed_page": "not detected; PDF p. 5"
+    },
+    "78 PDF p. 5: 5.1. RQ1: Performance and execution efficiency (7e3fd7047b152997:p5:78:99cb576d7284)": {
+      "section": "78",
+      "pdf_page": 5,
+      "printed_page": "not detected; PDF p. 5"
+    },
+    "79 PDF p. 5: 5.1. RQ1: Performance and execution efficiency (7e3fd7047b152997:p5:79:267e367702b9)": {
+      "section": "79",
+      "pdf_page": 5,
+      "printed_page": "not detected; PDF p. 5"
+    },
+    "80 PDF p. 5: 5.1. RQ1: Performance and execution efficiency (7e3fd7047b152997:p5:80:80978df55dda)": {
+      "section": "80",
+      "pdf_page": 5,
+      "printed_page": "not detected; PDF p. 5"
+    },
+    "81 PDF p. 5: 5.1. RQ1: Performance and execution efficiency (7e3fd7047b152997:p5:81:66a66ebd85f5)": {
+      "section": "81",
+      "pdf_page": 5,
+      "printed_page": "not detected; PDF p. 5"
+    },
+    "82 PDF p. 5: 5.1. RQ1: Performance and execution efficiency (7e3fd7047b152997:p5:82:f297c9b88cd3)": {
+      "section": "82",
+      "pdf_page": 5,
+      "printed_page": "not detected; PDF p. 5"
+    },
+    "83 PDF p. 5: 5.1. RQ1: Performance and execution efficiency (7e3fd7047b152997:p5:83:87c5bc26167b)": {
+      "section": "83",
+      "pdf_page": 5,
+      "printed_page": "not detected; PDF p. 5"
+    },
+    "84 PDF p. 5: 5.1. RQ1: Performance and execution efficiency (7e3fd7047b152997:p5:84:391c75a268c0)": {
+      "section": "84",
+      "pdf_page": 5,
+      "printed_page": "not detected; PDF p. 5"
+    },
+    "85 PDF p. 5: 5.1. RQ1: Performance and execution efficiency (7e3fd7047b152997:p5:85:cb6f51f81299)": {
+      "section": "85",
+      "pdf_page": 5,
+      "printed_page": "not detected; PDF p. 5"
+    },
+    "86 PDF p. 6: 5.1. RQ1: Performance and execution efficiency (7e3fd7047b152997:p6:86:529809c5039f)": {
+      "section": "86",
+      "pdf_page": 6,
+      "printed_page": "not detected; PDF p. 6"
+    },
+    "87 PDF p. 6: 5.1. RQ1: Performance and execution efficiency (7e3fd7047b152997:p6:87:b22d56ba6a3f)": {
+      "section": "87",
+      "pdf_page": 6,
+      "printed_page": "not detected; PDF p. 6"
+    },
+    "88 PDF p. 6: 5.1. RQ1: Performance and execution efficiency (7e3fd7047b152997:p6:88:529809c5039f)": {
+      "section": "88",
+      "pdf_page": 6,
+      "printed_page": "not detected; PDF p. 6"
+    },
+    "89 PDF p. 6: 5.1. RQ1: Performance and execution efficiency (7e3fd7047b152997:p6:89:a30e1ecf8b15)": {
+      "section": "89",
+      "pdf_page": 6,
+      "printed_page": "not detected; PDF p. 6"
+    },
+    "90 PDF p. 6: 5.1. RQ1: Performance and execution efficiency (7e3fd7047b152997:p6:90:8550cd3ae038)": {
+      "section": "90",
+      "pdf_page": 6,
+      "printed_page": "not detected; PDF p. 6"
+    },
+    "91 PDF p. 6: 5.1. RQ1: Performance and execution efficiency (7e3fd7047b152997:p6:91:c2591309c054)": {
+      "section": "91",
+      "pdf_page": 6,
+      "printed_page": "not detected; PDF p. 6"
+    },
+    "92 PDF p. 6: 5.1. RQ1: Performance and execution efficiency (7e3fd7047b152997:p6:92:345940f99812)": {
+      "section": "92",
+      "pdf_page": 6,
+      "printed_page": "not detected; PDF p. 6"
+    },
+    "93 PDF p. 6: 5.1. RQ1: Performance and execution efficiency (7e3fd7047b152997:p6:93:864c643786df)": {
+      "section": "93",
+      "pdf_page": 6,
+      "printed_page": "not detected; PDF p. 6"
+    },
+    "94 PDF p. 6: 5.1. RQ1: Performance and execution efficiency (7e3fd7047b152997:p6:94:b6babf83ab42)": {
+      "section": "94",
+      "pdf_page": 6,
+      "printed_page": "not detected; PDF p. 6"
+    },
+    "95 PDF p. 6: 5.1. RQ1: Performance and execution efficiency (7e3fd7047b152997:p6:95:7f95b62005c3)": {
+      "section": "95",
+      "pdf_page": 6,
+      "printed_page": "not detected; PDF p. 6"
+    },
+    "96 PDF p. 6: 5.1. RQ1: Performance and execution efficiency (7e3fd7047b152997:p6:96:e679e66c1c88)": {
+      "section": "96",
+      "pdf_page": 6,
+      "printed_page": "not detected; PDF p. 6"
+    },
+    "97 PDF p. 6: 5.1. RQ1: Performance and execution efficiency (7e3fd7047b152997:p6:97:1ee9f4a8638d)": {
+      "section": "97",
+      "pdf_page": 6,
+      "printed_page": "not detected; PDF p. 6"
+    },
+    "98 PDF p. 7: 5.1. RQ1: Performance and execution efficiency (7e3fd7047b152997:p7:98:370c606d8148)": {
+      "section": "98",
+      "pdf_page": 7,
+      "printed_page": "not detected; PDF p. 7"
+    },
+    "99 PDF p. 7: 5.2. RQ2: State and information for successful repair (7e3fd7047b152997:p7:99:eb87b7b6243c)": {
+      "section": "99",
+      "pdf_page": 7,
+      "printed_page": "not detected; PDF p. 7"
+    },
+    "100 PDF p. 7: 5.2. RQ2: State and information for successful repair (7e3fd7047b152997:p7:100:26dbba3cfc68)": {
+      "section": "100",
+      "pdf_page": 7,
+      "printed_page": "not detected; PDF p. 7"
+    },
+    "101 PDF p. 7: 5.2. RQ2: State and information for successful repair (7e3fd7047b152997:p7:101:34403471a012)": {
+      "section": "101",
+      "pdf_page": 7,
+      "printed_page": "not detected; PDF p. 7"
+    },
+    "102 PDF p. 7: 5.2. RQ2: State and information for successful repair (7e3fd7047b152997:p7:102:124b029bee93)": {
+      "section": "102",
+      "pdf_page": 7,
+      "printed_page": "not detected; PDF p. 7"
+    },
+    "103 PDF p. 7: 5.2. RQ2: State and information for successful repair (7e3fd7047b152997:p7:103:bab01fe20bae)": {
+      "section": "103",
+      "pdf_page": 7,
+      "printed_page": "not detected; PDF p. 7"
+    },
+    "104 PDF p. 7: 5.3. RQ3: From guidance to independent learning (7e3fd7047b152997:p7:104:5444ee891662)": {
+      "section": "104",
+      "pdf_page": 7,
+      "printed_page": "not detected; PDF p. 7"
+    },
+    "105 PDF p. 7: 5.3. RQ3: From guidance to independent learning (7e3fd7047b152997:p7:105:cc21cc74a9c5)": {
+      "section": "105",
+      "pdf_page": 7,
+      "printed_page": "not detected; PDF p. 7"
+    },
+    "106 PDF p. 7: 5.3. RQ3: From guidance to independent learning (7e3fd7047b152997:p7:106:d822a80408d0)": {
+      "section": "106",
+      "pdf_page": 7,
+      "printed_page": "not detected; PDF p. 7"
+    },
+    "107 PDF p. 7: 5.3. RQ3: From guidance to independent learning (7e3fd7047b152997:p7:107:22c711d39685)": {
+      "section": "107",
+      "pdf_page": 7,
+      "printed_page": "not detected; PDF p. 7"
+    },
+    "108 PDF p. 7: 5.3. RQ3: From guidance to independent learning (7e3fd7047b152997:p7:108:7f0b457cc2d6)": {
+      "section": "108",
+      "pdf_page": 7,
+      "printed_page": "not detected; PDF p. 7"
+    },
+    "109 PDF p. 7: 5.3. RQ3: From guidance to independent learning (7e3fd7047b152997:p7:109:592a2d6d826f)": {
+      "section": "109",
+      "pdf_page": 7,
+      "printed_page": "not detected; PDF p. 7"
+    },
+    "110 PDF p. 7: 5.3. RQ3: From guidance to independent learning (7e3fd7047b152997:p7:110:71763f24f88f)": {
+      "section": "110",
+      "pdf_page": 7,
+      "printed_page": "not detected; PDF p. 7"
+    },
+    "111 PDF p. 7: 5.3. RQ3: From guidance to independent learning (7e3fd7047b152997:p7:111:74a970fad920)": {
+      "section": "111",
+      "pdf_page": 7,
+      "printed_page": "not detected; PDF p. 7"
+    },
+    "112 PDF p. 7: 5.3. RQ3: From guidance to independent learning (7e3fd7047b152997:p7:112:9c53544bf3a9)": {
+      "section": "112",
+      "pdf_page": 7,
+      "printed_page": "not detected; PDF p. 7"
+    },
+    "113 PDF p. 7: 5.4. RQ4: Controlled seeds and resource allocation (7e3fd7047b152997:p7:113:ede85af7f127)": {
+      "section": "113",
+      "pdf_page": 7,
+      "printed_page": "not detected; PDF p. 7"
+    },
+    "114 PDF p. 7: 5.4. RQ4: Controlled seeds and resource allocation (7e3fd7047b152997:p7:114:1a25353a9e5f)": {
+      "section": "114",
+      "pdf_page": 7,
+      "printed_page": "not detected; PDF p. 7"
+    },
+    "115 PDF p. 7: 5.4. RQ4: Controlled seeds and resource allocation (7e3fd7047b152997:p7:115:83c4eea39afc)": {
+      "section": "115",
+      "pdf_page": 7,
+      "printed_page": "not detected; PDF p. 7"
+    },
+    "116 PDF p. 7: 5.4. RQ4: Controlled seeds and resource allocation (7e3fd7047b152997:p7:116:1e8d6ddc18e0)": {
+      "section": "116",
+      "pdf_page": 7,
+      "printed_page": "not detected; PDF p. 7"
+    },
+    "117 PDF p. 7: 5.4. RQ4: Controlled seeds and resource allocation (7e3fd7047b152997:p7:117:fd353fa281db)": {
+      "section": "117",
+      "pdf_page": 7,
+      "printed_page": "not detected; PDF p. 7"
+    },
+    "118 PDF p. 7: 5.4. RQ4: Controlled seeds and resource allocation (7e3fd7047b152997:p7:118:5248252efd31)": {
+      "section": "118",
+      "pdf_page": 7,
+      "printed_page": "not detected; PDF p. 7"
+    },
+    "119 PDF p. 8: 5.4. RQ4: Controlled seeds and resource allocation (7e3fd7047b152997:p8:119:3707ecf1b306)": {
+      "section": "119",
+      "pdf_page": 8,
+      "printed_page": "not detected; PDF p. 8"
+    },
+    "120 PDF p. 8: 5.4. RQ4: Controlled seeds and resource allocation (7e3fd7047b152997:p8:120:58987f3cbc81)": {
+      "section": "120",
+      "pdf_page": 8,
+      "printed_page": "not detected; PDF p. 8"
+    },
+    "121 PDF p. 8: 5.4. RQ4: Controlled seeds and resource allocation (7e3fd7047b152997:p8:121:cdb116e2acf5)": {
+      "section": "121",
+      "pdf_page": 8,
+      "printed_page": "not detected; PDF p. 8"
+    },
+    "122 PDF p. 8: 5.4. RQ4: Controlled seeds and resource allocation (7e3fd7047b152997:p8:122:7f3fc969fdd7)": {
+      "section": "122",
+      "pdf_page": 8,
+      "printed_page": "not detected; PDF p. 8"
+    },
+    "123 PDF p. 8: 5.4. RQ4: Controlled seeds and resource allocation (7e3fd7047b152997:p8:123:eef9ead82909)": {
+      "section": "123",
+      "pdf_page": 8,
+      "printed_page": "not detected; PDF p. 8"
+    },
+    "124 PDF p. 8: 5.4. RQ4: Controlled seeds and resource allocation (7e3fd7047b152997:p8:124:e2bfe36900d8)": {
+      "section": "124",
+      "pdf_page": 8,
+      "printed_page": "not detected; PDF p. 8"
+    },
+    "125 PDF p. 8: 5.4. RQ4: Controlled seeds and resource allocation (7e3fd7047b152997:p8:125:0a23b24452bb)": {
+      "section": "125",
+      "pdf_page": 8,
+      "printed_page": "not detected; PDF p. 8"
+    },
+    "126 PDF p. 8: 5.4. RQ4: Controlled seeds and resource allocation (7e3fd7047b152997:p8:126:0193ff4bc8fc)": {
+      "section": "126",
+      "pdf_page": 8,
+      "printed_page": "not detected; PDF p. 8"
+    },
+    "127 PDF p. 8: 5.4. RQ4: Controlled seeds and resource allocation (7e3fd7047b152997:p8:127:654e08bab525)": {
+      "section": "127",
+      "pdf_page": 8,
+      "printed_page": "not detected; PDF p. 8"
+    },
+    "128 PDF p. 8: 5.4. RQ4: Controlled seeds and resource allocation (7e3fd7047b152997:p8:128:dacbdca847c7)": {
+      "section": "128",
+      "pdf_page": 8,
+      "printed_page": "not detected; PDF p. 8"
+    },
+    "129 PDF p. 8: 5.4. RQ4: Controlled seeds and resource allocation (7e3fd7047b152997:p8:129:128aa5e92dcf)": {
+      "section": "129",
+      "pdf_page": 8,
+      "printed_page": "not detected; PDF p. 8"
+    },
+    "130 PDF p. 8: 5.4. RQ4: Controlled seeds and resource allocation (7e3fd7047b152997:p8:130:45352f1a6471)": {
+      "section": "130",
+      "pdf_page": 8,
+      "printed_page": "not detected; PDF p. 8"
+    },
+    "131 PDF p. 8: 5.4. RQ4: Controlled seeds and resource allocation (7e3fd7047b152997:p8:131:2dd45d19e8fe)": {
+      "section": "131",
+      "pdf_page": 8,
+      "printed_page": "not detected; PDF p. 8"
+    },
+    "132 PDF p. 8: 6. Conclusion and Future Work (7e3fd7047b152997:p8:132:10226e9cfc8b)": {
+      "section": "132",
+      "pdf_page": 8,
+      "printed_page": "not detected; PDF p. 8"
+    },
+    "133 PDF p. 9: 6. Conclusion and Future Work (7e3fd7047b152997:p9:133:9e9dbd5ece9e)": {
+      "section": "133",
+      "pdf_page": 9,
+      "printed_page": "not detected; PDF p. 9"
+    }
+  },
+  "bibliography": {
+    "doi": "",
+    "source_id": "sha256:7e3fd7047b15299772ada706f38f77ce8b45717822489b155cd55d992fc8348a",
+    "title": "STIR: State-Guided Trajectory Intervention and Repair for Agentic Reinforcement Learning",
+    "authors": [
+      "Anxin Tian",
+      "Xing Li",
+      "Yiming Li",
+      "Jiannan Wu",
+      "Ruiyuan Gao",
+      "Lewei Yao",
+      "Lanqing Hong",
+      "Weizhe Lin",
+      "Mingxuan Yuan",
+      "Yaoyuan Wang"
+    ],
+    "year": 2026,
+    "publisher": "Not established",
+    "venue": "arXiv",
+    "license": "Not evaluated: local research policy",
+    "registry_endpoint": "",
+    "verified_at": "2026-12-22T07:49:09.783265+00:00",
+    "acceptance_policy": "local_research",
+    "verification_scope": "Audit core metadata matched to local PDF; license and registry not evaluated"
+  },
+  "modification_notice": "Front matter, reference section and trailing matter, repeated margins and extraction noise removed; whitespace/Unicode normalized; page-bounded chunks. Not technical approval.",
+  "content_type": "local_research_source_text"
+}

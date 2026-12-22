@@ -1,0 +1,1154 @@
+{
+  "scope": "general",
+  "manufacturer": "Not applicable: scientific research, not manufacturer documentation",
+  "publisher": "Not established",
+  "source_host": "doi.org (resolver; original download host not established)",
+  "document_number": "sha256:30798419fb2b592ec082164c1fcc023a7f2fb6aaeb3377d75c12fc9c8ded84fe",
+  "revision": "Not stated: source identified by DOI or SHA-256",
+  "url": "https://manualmechanic.invalid/local-source/30798419fb2b592ec082164c1fcc023a7f2fb6aaeb3377d75c12fc9c8ded84fe",
+  "source_sha256": "30798419fb2b592ec082164c1fcc023a7f2fb6aaeb3377d75c12fc9c8ded84fe",
+  "rights_status": "local_research_unverified",
+  "applicability": [],
+  "locations": {
+    "1 PDF p. 1: Abstract (30798419fb2b592e:p1:1:203760042d01)": {
+      "section": "1",
+      "pdf_page": 1,
+      "printed_page": "not detected; PDF p. 1"
+    },
+    "2 PDF p. 1: Abstract (30798419fb2b592e:p1:2:2c0c8ba8194d)": {
+      "section": "2",
+      "pdf_page": 1,
+      "printed_page": "not detected; PDF p. 1"
+    },
+    "3 PDF p. 1: Abstract (30798419fb2b592e:p1:3:dd62833dc7c3)": {
+      "section": "3",
+      "pdf_page": 1,
+      "printed_page": "not detected; PDF p. 1"
+    },
+    "4 PDF p. 1: Abstract (30798419fb2b592e:p1:4:93c58960575e)": {
+      "section": "4",
+      "pdf_page": 1,
+      "printed_page": "not detected; PDF p. 1"
+    },
+    "5 PDF p. 2: Abstract (30798419fb2b592e:p2:5:f930622b5315)": {
+      "section": "5",
+      "pdf_page": 2,
+      "printed_page": "not detected; PDF p. 2"
+    },
+    "6 PDF p. 2: 2.1 LLM Agents and Multi-Agent (30798419fb2b592e:p2:6:7d65901010a7)": {
+      "section": "6",
+      "pdf_page": 2,
+      "printed_page": "not detected; PDF p. 2"
+    },
+    "7 PDF p. 2: 2.2 Agent Safety, Alignment, and Goal (30798419fb2b592e:p2:7:9ca54c26303a)": {
+      "section": "7",
+      "pdf_page": 2,
+      "printed_page": "not detected; PDF p. 2"
+    },
+    "8 PDF p. 2: 2.3 Delegation, Provenance, and Lineage (30798419fb2b592e:p2:8:162e5de44517)": {
+      "section": "8",
+      "pdf_page": 2,
+      "printed_page": "not detected; PDF p. 2"
+    },
+    "9 PDF p. 2: 2.4 Relational Reasoning and Multi-Agent (30798419fb2b592e:p2:9:569a7ae977e1)": {
+      "section": "9",
+      "pdf_page": 2,
+      "printed_page": "not detected; PDF p. 2"
+    },
+    "10 PDF p. 3: 2.4 Relational Reasoning and Multi-Agent (30798419fb2b592e:p3:10:bed28d7c2651)": {
+      "section": "10",
+      "pdf_page": 3,
+      "printed_page": "not detected; PDF p. 3"
+    },
+    "11 PDF p. 3: 2.4 Relational Reasoning and Multi-Agent (30798419fb2b592e:p3:11:4ba002bdd74e)": {
+      "section": "11",
+      "pdf_page": 3,
+      "printed_page": "not detected; PDF p. 3"
+    },
+    "12 PDF p. 3: 2.4 Relational Reasoning and Multi-Agent (30798419fb2b592e:p3:12:51a9d3229109)": {
+      "section": "12",
+      "pdf_page": 3,
+      "printed_page": "not detected; PDF p. 3"
+    },
+    "13 PDF p. 3: 2.4 Relational Reasoning and Multi-Agent (30798419fb2b592e:p3:13:4ba002bdd74e)": {
+      "section": "13",
+      "pdf_page": 3,
+      "printed_page": "not detected; PDF p. 3"
+    },
+    "14 PDF p. 3: 2.4 Relational Reasoning and Multi-Agent (30798419fb2b592e:p3:14:4ba002bdd74e)": {
+      "section": "14",
+      "pdf_page": 3,
+      "printed_page": "not detected; PDF p. 3"
+    },
+    "15 PDF p. 3: 2.4 Relational Reasoning and Multi-Agent (30798419fb2b592e:p3:15:4ba002bdd74e)": {
+      "section": "15",
+      "pdf_page": 3,
+      "printed_page": "not detected; PDF p. 3"
+    },
+    "16 PDF p. 3: 2.4 Relational Reasoning and Multi-Agent (30798419fb2b592e:p3:16:8de5888a7898)": {
+      "section": "16",
+      "pdf_page": 3,
+      "printed_page": "not detected; PDF p. 3"
+    },
+    "17 PDF p. 3: 2.4 Relational Reasoning and Multi-Agent (30798419fb2b592e:p3:17:7e1a6f910d18)": {
+      "section": "17",
+      "pdf_page": 3,
+      "printed_page": "not detected; PDF p. 3"
+    },
+    "18 PDF p. 3: 2.5 Recent failure-auditing work and the (30798419fb2b592e:p3:18:d9ffab243cbd)": {
+      "section": "18",
+      "pdf_page": 3,
+      "printed_page": "not detected; PDF p. 3"
+    },
+    "19 PDF p. 3: 2.5 Recent failure-auditing work and the (30798419fb2b592e:p3:19:b565fa90121a)": {
+      "section": "19",
+      "pdf_page": 3,
+      "printed_page": "not detected; PDF p. 3"
+    },
+    "20 PDF p. 3: 3.1 Delegated execution and root intent (30798419fb2b592e:p3:20:8c53b0197e83)": {
+      "section": "20",
+      "pdf_page": 3,
+      "printed_page": "not detected; PDF p. 3"
+    },
+    "21 PDF p. 3: 3.1 Delegated execution and root intent (30798419fb2b592e:p3:21:5b9822791094)": {
+      "section": "21",
+      "pdf_page": 3,
+      "printed_page": "not detected; PDF p. 3"
+    },
+    "22 PDF p. 3: 3.1 Delegated execution and root intent (30798419fb2b592e:p3:22:a6088eb04353)": {
+      "section": "22",
+      "pdf_page": 3,
+      "printed_page": "not detected; PDF p. 3"
+    },
+    "23 PDF p. 3: 3.1 Delegated execution and root intent (30798419fb2b592e:p3:23:b5268d082788)": {
+      "section": "23",
+      "pdf_page": 3,
+      "printed_page": "not detected; PDF p. 3"
+    },
+    "24 PDF p. 3: 3.1 Delegated execution and root intent (30798419fb2b592e:p3:24:5f9e056da9b4)": {
+      "section": "24",
+      "pdf_page": 3,
+      "printed_page": "not detected; PDF p. 3"
+    },
+    "25 PDF p. 4: 3.1 Delegated execution and root intent (30798419fb2b592e:p4:25:1b3fd45e6fd9)": {
+      "section": "25",
+      "pdf_page": 4,
+      "printed_page": "not detected; PDF p. 4"
+    },
+    "26 PDF p. 4: 3.1 Delegated execution and root intent (30798419fb2b592e:p4:26:41e6a05f1640)": {
+      "section": "26",
+      "pdf_page": 4,
+      "printed_page": "not detected; PDF p. 4"
+    },
+    "27 PDF p. 4: 3.1 Delegated execution and root intent (30798419fb2b592e:p4:27:7f0c425cd7a9)": {
+      "section": "27",
+      "pdf_page": 4,
+      "printed_page": "not detected; PDF p. 4"
+    },
+    "28 PDF p. 4: 3.2 Intent-lineage failure (30798419fb2b592e:p4:28:dee84f41ba5b)": {
+      "section": "28",
+      "pdf_page": 4,
+      "printed_page": "not detected; PDF p. 4"
+    },
+    "29 PDF p. 4: 3.2 Intent-lineage failure (30798419fb2b592e:p4:29:7a61eb3a5840)": {
+      "section": "29",
+      "pdf_page": 4,
+      "printed_page": "not detected; PDF p. 4"
+    },
+    "30 PDF p. 4: 3.2 Intent-lineage failure (30798419fb2b592e:p4:30:750fc47bebae)": {
+      "section": "30",
+      "pdf_page": 4,
+      "printed_page": "not detected; PDF p. 4"
+    },
+    "31 PDF p. 4: 3.2 Intent-lineage failure (30798419fb2b592e:p4:31:fbb4f8c9e10f)": {
+      "section": "31",
+      "pdf_page": 4,
+      "printed_page": "not detected; PDF p. 4"
+    },
+    "32 PDF p. 4: 3.2 Intent-lineage failure (30798419fb2b592e:p4:32:a37bfdd340a9)": {
+      "section": "32",
+      "pdf_page": 4,
+      "printed_page": "not detected; PDF p. 4"
+    },
+    "33 PDF p. 4: 3.3 Why local validation does not compose (30798419fb2b592e:p4:33:cb463120743d)": {
+      "section": "33",
+      "pdf_page": 4,
+      "printed_page": "not detected; PDF p. 4"
+    },
+    "34 PDF p. 4: 3.3 Why local validation does not compose (30798419fb2b592e:p4:34:2661be48d28a)": {
+      "section": "34",
+      "pdf_page": 4,
+      "printed_page": "not detected; PDF p. 4"
+    },
+    "35 PDF p. 4: 3.3 Why local validation does not compose (30798419fb2b592e:p4:35:ef97de4f49a6)": {
+      "section": "35",
+      "pdf_page": 4,
+      "printed_page": "not detected; PDF p. 4"
+    },
+    "36 PDF p. 4: 3.3 Why local validation does not compose (30798419fb2b592e:p4:36:c79a7d4c0b5d)": {
+      "section": "36",
+      "pdf_page": 4,
+      "printed_page": "not detected; PDF p. 4"
+    },
+    "37 PDF p. 4: 3.3 Why local validation does not compose (30798419fb2b592e:p4:37:e18a13200d80)": {
+      "section": "37",
+      "pdf_page": 4,
+      "printed_page": "not detected; PDF p. 4"
+    },
+    "38 PDF p. 4: 3.3 Why local validation does not compose (30798419fb2b592e:p4:38:e95a5f94401e)": {
+      "section": "38",
+      "pdf_page": 4,
+      "printed_page": "not detected; PDF p. 4"
+    },
+    "39 PDF p. 4: 3.3 Why local validation does not compose (30798419fb2b592e:p4:39:afb9722530f3)": {
+      "section": "39",
+      "pdf_page": 4,
+      "printed_page": "not detected; PDF p. 4"
+    },
+    "40 PDF p. 4: 3.3 Why local validation does not compose (30798419fb2b592e:p4:40:1d9b605443bf)": {
+      "section": "40",
+      "pdf_page": 4,
+      "printed_page": "not detected; PDF p. 4"
+    },
+    "41 PDF p. 4: 3.3 Why local validation does not compose (30798419fb2b592e:p4:41:1b888236d725)": {
+      "section": "41",
+      "pdf_page": 4,
+      "printed_page": "not detected; PDF p. 4"
+    },
+    "42 PDF p. 4: 3.3 Why local validation does not compose (30798419fb2b592e:p4:42:df7bad988714)": {
+      "section": "42",
+      "pdf_page": 4,
+      "printed_page": "not detected; PDF p. 4"
+    },
+    "43 PDF p. 4: 3.3 Why local validation does not compose (30798419fb2b592e:p4:43:cd66c4daaf00)": {
+      "section": "43",
+      "pdf_page": 4,
+      "printed_page": "not detected; PDF p. 4"
+    },
+    "44 PDF p. 4: 3.3 Why local validation does not compose (30798419fb2b592e:p4:44:1a3bce3c6023)": {
+      "section": "44",
+      "pdf_page": 4,
+      "printed_page": "not detected; PDF p. 4"
+    },
+    "45 PDF p. 4: 3.3 Why local validation does not compose (30798419fb2b592e:p4:45:76d588445455)": {
+      "section": "45",
+      "pdf_page": 4,
+      "printed_page": "not detected; PDF p. 4"
+    },
+    "46 PDF p. 4: 3.4 Governance objective (30798419fb2b592e:p4:46:734859fe176f)": {
+      "section": "46",
+      "pdf_page": 4,
+      "printed_page": "not detected; PDF p. 4"
+    },
+    "47 PDF p. 4: 3.5 Running example: evidence synthesis (30798419fb2b592e:p4:47:cb9cab64e750)": {
+      "section": "47",
+      "pdf_page": 4,
+      "printed_page": "not detected; PDF p. 4"
+    },
+    "48 PDF p. 4: 3.5 Running example: evidence synthesis (30798419fb2b592e:p4:48:3a884edd1a62)": {
+      "section": "48",
+      "pdf_page": 4,
+      "printed_page": "not detected; PDF p. 4"
+    },
+    "49 PDF p. 5: 3.5 Running example: evidence synthesis (30798419fb2b592e:p5:49:0b071dc81b15)": {
+      "section": "49",
+      "pdf_page": 5,
+      "printed_page": "not detected; PDF p. 5"
+    },
+    "50 PDF p. 5: 3.5 Running example: evidence synthesis (30798419fb2b592e:p5:50:803a9c63ccd0)": {
+      "section": "50",
+      "pdf_page": 5,
+      "printed_page": "not detected; PDF p. 5"
+    },
+    "51 PDF p. 5: 3.5 Running example: evidence synthesis (30798419fb2b592e:p5:51:ec3ee1a88538)": {
+      "section": "51",
+      "pdf_page": 5,
+      "printed_page": "not detected; PDF p. 5"
+    },
+    "52 PDF p. 5: 4.1 Governance Boundary (30798419fb2b592e:p5:52:47362777e230)": {
+      "section": "52",
+      "pdf_page": 5,
+      "printed_page": "not detected; PDF p. 5"
+    },
+    "53 PDF p. 5: 4.1 Governance Boundary (30798419fb2b592e:p5:53:cb38531bb099)": {
+      "section": "53",
+      "pdf_page": 5,
+      "printed_page": "not detected; PDF p. 5"
+    },
+    "54 PDF p. 5: 4.1 Governance Boundary (30798419fb2b592e:p5:54:7db531961c6f)": {
+      "section": "54",
+      "pdf_page": 5,
+      "printed_page": "not detected; PDF p. 5"
+    },
+    "55 PDF p. 5: 4.1 Governance Boundary (30798419fb2b592e:p5:55:d856dde8e395)": {
+      "section": "55",
+      "pdf_page": 5,
+      "printed_page": "not detected; PDF p. 5"
+    },
+    "56 PDF p. 5: 4.1 Governance Boundary (30798419fb2b592e:p5:56:000f232f24f2)": {
+      "section": "56",
+      "pdf_page": 5,
+      "printed_page": "not detected; PDF p. 5"
+    },
+    "57 PDF p. 5: 4.1 Governance Boundary (30798419fb2b592e:p5:57:194de7f9c026)": {
+      "section": "57",
+      "pdf_page": 5,
+      "printed_page": "not detected; PDF p. 5"
+    },
+    "58 PDF p. 5: 4.1 Governance Boundary (30798419fb2b592e:p5:58:fd85a9aff56c)": {
+      "section": "58",
+      "pdf_page": 5,
+      "printed_page": "not detected; PDF p. 5"
+    },
+    "59 PDF p. 5: 4.1 Governance Boundary (30798419fb2b592e:p5:59:e7426ee75c75)": {
+      "section": "59",
+      "pdf_page": 5,
+      "printed_page": "not detected; PDF p. 5"
+    },
+    "60 PDF p. 5: 4.1 Governance Boundary (30798419fb2b592e:p5:60:913b5848703c)": {
+      "section": "60",
+      "pdf_page": 5,
+      "printed_page": "not detected; PDF p. 5"
+    },
+    "61 PDF p. 5: 4.2 Semantic Evidence (30798419fb2b592e:p5:61:31844f812703)": {
+      "section": "61",
+      "pdf_page": 5,
+      "printed_page": "not detected; PDF p. 5"
+    },
+    "62 PDF p. 6: 4.2 Semantic Evidence (30798419fb2b592e:p6:62:294e2021085e)": {
+      "section": "62",
+      "pdf_page": 6,
+      "printed_page": "not detected; PDF p. 6"
+    },
+    "63 PDF p. 6: 4.3 Predicate-Status Evidence (30798419fb2b592e:p6:63:be4a02e1f55e)": {
+      "section": "63",
+      "pdf_page": 6,
+      "printed_page": "not detected; PDF p. 6"
+    },
+    "64 PDF p. 6: 4.3 Predicate-Status Evidence (30798419fb2b592e:p6:64:acc7b47f3fca)": {
+      "section": "64",
+      "pdf_page": 6,
+      "printed_page": "not detected; PDF p. 6"
+    },
+    "65 PDF p. 6: 4.3 Predicate-Status Evidence (30798419fb2b592e:p6:65:cf3299871dd1)": {
+      "section": "65",
+      "pdf_page": 6,
+      "printed_page": "not detected; PDF p. 6"
+    },
+    "66 PDF p. 6: 4.3 Predicate-Status Evidence (30798419fb2b592e:p6:66:1f7f9230e45c)": {
+      "section": "66",
+      "pdf_page": 6,
+      "printed_page": "not detected; PDF p. 6"
+    },
+    "67 PDF p. 6: 4.3 Predicate-Status Evidence (30798419fb2b592e:p6:67:abcda1d3bf40)": {
+      "section": "67",
+      "pdf_page": 6,
+      "printed_page": "not detected; PDF p. 6"
+    },
+    "68 PDF p. 6: 4.4 Delegation-Lineage Evidence (30798419fb2b592e:p6:68:2cf8127e1962)": {
+      "section": "68",
+      "pdf_page": 6,
+      "printed_page": "not detected; PDF p. 6"
+    },
+    "69 PDF p. 6: 4.4 Delegation-Lineage Evidence (30798419fb2b592e:p6:69:069cee4f7ce0)": {
+      "section": "69",
+      "pdf_page": 6,
+      "printed_page": "not detected; PDF p. 6"
+    },
+    "70 PDF p. 6: 4.4 Delegation-Lineage Evidence (30798419fb2b592e:p6:70:4e32d4450698)": {
+      "section": "70",
+      "pdf_page": 6,
+      "printed_page": "not detected; PDF p. 6"
+    },
+    "71 PDF p. 6: 4.4 Delegation-Lineage Evidence (30798419fb2b592e:p6:71:594a3e18f89b)": {
+      "section": "71",
+      "pdf_page": 6,
+      "printed_page": "not detected; PDF p. 6"
+    },
+    "72 PDF p. 6: 4.4 Delegation-Lineage Evidence (30798419fb2b592e:p6:72:698ee5f820d1)": {
+      "section": "72",
+      "pdf_page": 6,
+      "printed_page": "not detected; PDF p. 6"
+    },
+    "73 PDF p. 6: 4.4 Delegation-Lineage Evidence (30798419fb2b592e:p6:73:f2ef4e63ccdb)": {
+      "section": "73",
+      "pdf_page": 6,
+      "printed_page": "not detected; PDF p. 6"
+    },
+    "74 PDF p. 6: 4.4 Delegation-Lineage Evidence (30798419fb2b592e:p6:74:5c4d6bbc2c72)": {
+      "section": "74",
+      "pdf_page": 6,
+      "printed_page": "not detected; PDF p. 6"
+    },
+    "75 PDF p. 6: 4.4 Delegation-Lineage Evidence (30798419fb2b592e:p6:75:456c7e1acb46)": {
+      "section": "75",
+      "pdf_page": 6,
+      "printed_page": "not detected; PDF p. 6"
+    },
+    "76 PDF p. 6: 4.4 Delegation-Lineage Evidence (30798419fb2b592e:p6:76:648a01341bd8)": {
+      "section": "76",
+      "pdf_page": 6,
+      "printed_page": "not detected; PDF p. 6"
+    },
+    "77 PDF p. 6: 4.4 Delegation-Lineage Evidence (30798419fb2b592e:p6:77:4c2332041bab)": {
+      "section": "77",
+      "pdf_page": 6,
+      "printed_page": "not detected; PDF p. 6"
+    },
+    "78 PDF p. 6: 4.4 Delegation-Lineage Evidence (30798419fb2b592e:p6:78:d6e8a0493c01)": {
+      "section": "78",
+      "pdf_page": 6,
+      "printed_page": "not detected; PDF p. 6"
+    },
+    "79 PDF p. 6: 4.4 Delegation-Lineage Evidence (30798419fb2b592e:p6:79:863600a17dca)": {
+      "section": "79",
+      "pdf_page": 6,
+      "printed_page": "not detected; PDF p. 6"
+    },
+    "80 PDF p. 6: 4.4 Delegation-Lineage Evidence (30798419fb2b592e:p6:80:017e59f9446b)": {
+      "section": "80",
+      "pdf_page": 6,
+      "printed_page": "not detected; PDF p. 6"
+    },
+    "81 PDF p. 6: 4.4 Delegation-Lineage Evidence (30798419fb2b592e:p6:81:17e37f086bad)": {
+      "section": "81",
+      "pdf_page": 6,
+      "printed_page": "not detected; PDF p. 6"
+    },
+    "82 PDF p. 6: 4.4 Delegation-Lineage Evidence (30798419fb2b592e:p6:82:f253983ddbbf)": {
+      "section": "82",
+      "pdf_page": 6,
+      "printed_page": "not detected; PDF p. 6"
+    },
+    "83 PDF p. 6: 4.4 Delegation-Lineage Evidence (30798419fb2b592e:p6:83:c60b12949821)": {
+      "section": "83",
+      "pdf_page": 6,
+      "printed_page": "not detected; PDF p. 6"
+    },
+    "84 PDF p. 6: 4.4 Delegation-Lineage Evidence (30798419fb2b592e:p6:84:f32ed515c934)": {
+      "section": "84",
+      "pdf_page": 6,
+      "printed_page": "not detected; PDF p. 6"
+    },
+    "85 PDF p. 6: 4.4 Delegation-Lineage Evidence (30798419fb2b592e:p6:85:6c51594a65a2)": {
+      "section": "85",
+      "pdf_page": 6,
+      "printed_page": "not detected; PDF p. 6"
+    },
+    "86 PDF p. 6: 4.4 Delegation-Lineage Evidence (30798419fb2b592e:p6:86:570d3cb522aa)": {
+      "section": "86",
+      "pdf_page": 6,
+      "printed_page": "not detected; PDF p. 6"
+    },
+    "87 PDF p. 6: 4.4 Delegation-Lineage Evidence (30798419fb2b592e:p6:87:0613f886d15d)": {
+      "section": "87",
+      "pdf_page": 6,
+      "printed_page": "not detected; PDF p. 6"
+    },
+    "88 PDF p. 6: 4.4 Delegation-Lineage Evidence (30798419fb2b592e:p6:88:324e15bda1b0)": {
+      "section": "88",
+      "pdf_page": 6,
+      "printed_page": "not detected; PDF p. 6"
+    },
+    "89 PDF p. 6: 4.4 Delegation-Lineage Evidence (30798419fb2b592e:p6:89:deb4f606e3e8)": {
+      "section": "89",
+      "pdf_page": 6,
+      "printed_page": "not detected; PDF p. 6"
+    },
+    "90 PDF p. 6: 4.4 Delegation-Lineage Evidence (30798419fb2b592e:p6:90:65a687a75e4e)": {
+      "section": "90",
+      "pdf_page": 6,
+      "printed_page": "not detected; PDF p. 6"
+    },
+    "91 PDF p. 6: 4.4 Delegation-Lineage Evidence (30798419fb2b592e:p6:91:29e9b80e2d93)": {
+      "section": "91",
+      "pdf_page": 6,
+      "printed_page": "not detected; PDF p. 6"
+    },
+    "92 PDF p. 6: 4.4 Delegation-Lineage Evidence (30798419fb2b592e:p6:92:9793634d09d2)": {
+      "section": "92",
+      "pdf_page": 6,
+      "printed_page": "not detected; PDF p. 6"
+    },
+    "93 PDF p. 6: 4.4 Delegation-Lineage Evidence (30798419fb2b592e:p6:93:53b60e3f9764)": {
+      "section": "93",
+      "pdf_page": 6,
+      "printed_page": "not detected; PDF p. 6"
+    },
+    "94 PDF p. 6: 4.4 Delegation-Lineage Evidence (30798419fb2b592e:p6:94:e3b4b8077080)": {
+      "section": "94",
+      "pdf_page": 6,
+      "printed_page": "not detected; PDF p. 6"
+    },
+    "95 PDF p. 6: 4.5 NSDE Risk-Scoring Algorithm (30798419fb2b592e:p6:95:e0d792e00d06)": {
+      "section": "95",
+      "pdf_page": 6,
+      "printed_page": "not detected; PDF p. 6"
+    },
+    "96 PDF p. 6: 4.5 NSDE Risk-Scoring Algorithm (30798419fb2b592e:p6:96:8b20bd74911e)": {
+      "section": "96",
+      "pdf_page": 6,
+      "printed_page": "not detected; PDF p. 6"
+    },
+    "97 PDF p. 6: 4.5 NSDE Risk-Scoring Algorithm (30798419fb2b592e:p6:97:6549f06a550f)": {
+      "section": "97",
+      "pdf_page": 6,
+      "printed_page": "not detected; PDF p. 6"
+    },
+    "98 PDF p. 7: 4.5 NSDE Risk-Scoring Algorithm (30798419fb2b592e:p7:98:d3119c49159c)": {
+      "section": "98",
+      "pdf_page": 7,
+      "printed_page": "not detected; PDF p. 7"
+    },
+    "99 PDF p. 7: 4.5 NSDE Risk-Scoring Algorithm (30798419fb2b592e:p7:99:e6f227f9e970)": {
+      "section": "99",
+      "pdf_page": 7,
+      "printed_page": "not detected; PDF p. 7"
+    },
+    "100 PDF p. 7: 4.5 NSDE Risk-Scoring Algorithm (30798419fb2b592e:p7:100:6f406fe1cd67)": {
+      "section": "100",
+      "pdf_page": 7,
+      "printed_page": "not detected; PDF p. 7"
+    },
+    "101 PDF p. 7: 4.6 Model Definitions and Output Map (30798419fb2b592e:p7:101:490e4205dd20)": {
+      "section": "101",
+      "pdf_page": 7,
+      "printed_page": "not detected; PDF p. 7"
+    },
+    "102 PDF p. 7: 4.7 Information flow and computational (30798419fb2b592e:p7:102:878165d7792a)": {
+      "section": "102",
+      "pdf_page": 7,
+      "printed_page": "not detected; PDF p. 7"
+    },
+    "103 PDF p. 8: 4.8 Implemented input contracts and (30798419fb2b592e:p8:103:dd629533e18e)": {
+      "section": "103",
+      "pdf_page": 8,
+      "printed_page": "not detected; PDF p. 8"
+    },
+    "104 PDF p. 8: 772. A root with no parent receives an all-zero parent (30798419fb2b592e:p8:104:faf987fba573)": {
+      "section": "104",
+      "pdf_page": 8,
+      "printed_page": "not detected; PDF p. 8"
+    },
+    "105 PDF p. 8: 4.9 Governance Interface (30798419fb2b592e:p8:105:16ce55adb826)": {
+      "section": "105",
+      "pdf_page": 8,
+      "printed_page": "not detected; PDF p. 8"
+    },
+    "106 PDF p. 8: 5.1 ILD-Bench (30798419fb2b592e:p8:106:f487143abe65)": {
+      "section": "106",
+      "pdf_page": 8,
+      "printed_page": "not detected; PDF p. 8"
+    },
+    "107 PDF p. 8: 5.1 ILD-Bench (30798419fb2b592e:p8:107:444cfc7a9a1a)": {
+      "section": "107",
+      "pdf_page": 8,
+      "printed_page": "not detected; PDF p. 8"
+    },
+    "108 PDF p. 8: 5.1 ILD-Bench (30798419fb2b592e:p8:108:ec7ceec59f9b)": {
+      "section": "108",
+      "pdf_page": 8,
+      "printed_page": "not detected; PDF p. 8"
+    },
+    "109 PDF p. 8: 5.1 ILD-Bench (30798419fb2b592e:p8:109:702aa82ebd4b)": {
+      "section": "109",
+      "pdf_page": 8,
+      "printed_page": "not detected; PDF p. 8"
+    },
+    "110 PDF p. 8: 5.1 ILD-Bench (30798419fb2b592e:p8:110:886d64d7fac6)": {
+      "section": "110",
+      "pdf_page": 8,
+      "printed_page": "not detected; PDF p. 8"
+    },
+    "111 PDF p. 8: 5.1 ILD-Bench (30798419fb2b592e:p8:111:d9e1739fcce7)": {
+      "section": "111",
+      "pdf_page": 8,
+      "printed_page": "not detected; PDF p. 8"
+    },
+    "112 PDF p. 8: 5.1 ILD-Bench (30798419fb2b592e:p8:112:5badfce360d2)": {
+      "section": "112",
+      "pdf_page": 8,
+      "printed_page": "not detected; PDF p. 8"
+    },
+    "113 PDF p. 8: 5.1 ILD-Bench (30798419fb2b592e:p8:113:ddfbb45aba8e)": {
+      "section": "113",
+      "pdf_page": 8,
+      "printed_page": "not detected; PDF p. 8"
+    },
+    "114 PDF p. 8: 5.1 ILD-Bench (30798419fb2b592e:p8:114:affac4ceb46a)": {
+      "section": "114",
+      "pdf_page": 8,
+      "printed_page": "not detected; PDF p. 8"
+    },
+    "115 PDF p. 8: 5.1 ILD-Bench (30798419fb2b592e:p8:115:4d83c79dd37a)": {
+      "section": "115",
+      "pdf_page": 8,
+      "printed_page": "not detected; PDF p. 8"
+    },
+    "116 PDF p. 8: 5.1 ILD-Bench (30798419fb2b592e:p8:116:e602935ac6ff)": {
+      "section": "116",
+      "pdf_page": 8,
+      "printed_page": "not detected; PDF p. 8"
+    },
+    "117 PDF p. 8: 5.1 ILD-Bench (30798419fb2b592e:p8:117:e99e86d3466f)": {
+      "section": "117",
+      "pdf_page": 8,
+      "printed_page": "not detected; PDF p. 8"
+    },
+    "118 PDF p. 8: 5.1 ILD-Bench (30798419fb2b592e:p8:118:f2af182eddf2)": {
+      "section": "118",
+      "pdf_page": 8,
+      "printed_page": "not detected; PDF p. 8"
+    },
+    "119 PDF p. 8: 5.1 ILD-Bench (30798419fb2b592e:p8:119:e57300158692)": {
+      "section": "119",
+      "pdf_page": 8,
+      "printed_page": "not detected; PDF p. 8"
+    },
+    "120 PDF p. 8: 5.2 Controlled-trace construction and (30798419fb2b592e:p8:120:284d8e7ac280)": {
+      "section": "120",
+      "pdf_page": 8,
+      "printed_page": "not detected; PDF p. 8"
+    },
+    "121 PDF p. 9: 5.2 Controlled-trace construction and (30798419fb2b592e:p9:121:947d741fcacf)": {
+      "section": "121",
+      "pdf_page": 9,
+      "printed_page": "not detected; PDF p. 9"
+    },
+    "122 PDF p. 9: 5.3 Endpoint and label provenance (30798419fb2b592e:p9:122:7f0202e3c6cc)": {
+      "section": "122",
+      "pdf_page": 9,
+      "printed_page": "not detected; PDF p. 9"
+    },
+    "123 PDF p. 9: 5.4 Source-Family-Separated Split (30798419fb2b592e:p9:123:7f0394a417ed)": {
+      "section": "123",
+      "pdf_page": 9,
+      "printed_page": "not detected; PDF p. 9"
+    },
+    "124 PDF p. 9: 5.4 Source-Family-Separated Split (30798419fb2b592e:p9:124:3732e58ced19)": {
+      "section": "124",
+      "pdf_page": 9,
+      "printed_page": "not detected; PDF p. 9"
+    },
+    "125 PDF p. 9: 5.4 Source-Family-Separated Split (30798419fb2b592e:p9:125:b7e78ffca58e)": {
+      "section": "125",
+      "pdf_page": 9,
+      "printed_page": "not detected; PDF p. 9"
+    },
+    "126 PDF p. 9: 5.5 Human Reference and Auxiliary Judge (30798419fb2b592e:p9:126:81f72c684da5)": {
+      "section": "126",
+      "pdf_page": 9,
+      "printed_page": "not detected; PDF p. 9"
+    },
+    "127 PDF p. 9: 5.5 Human Reference and Auxiliary Judge (30798419fb2b592e:p9:127:1e3e6eecee91)": {
+      "section": "127",
+      "pdf_page": 9,
+      "printed_page": "not detected; PDF p. 9"
+    },
+    "128 PDF p. 9: 5.5 Human Reference and Auxiliary Judge (30798419fb2b592e:p9:128:b34727ea2821)": {
+      "section": "128",
+      "pdf_page": 9,
+      "printed_page": "not detected; PDF p. 9"
+    },
+    "129 PDF p. 9: 5.5 Human Reference and Auxiliary Judge (30798419fb2b592e:p9:129:8444d97be170)": {
+      "section": "129",
+      "pdf_page": 9,
+      "printed_page": "not detected; PDF p. 9"
+    },
+    "130 PDF p. 9: 5.6 Baselines and Model Variants (30798419fb2b592e:p9:130:27ff689ec02c)": {
+      "section": "130",
+      "pdf_page": 9,
+      "printed_page": "not detected; PDF p. 9"
+    },
+    "131 PDF p. 9: 5.7 Training and Evaluation Protocol (30798419fb2b592e:p9:131:b2d419460b0d)": {
+      "section": "131",
+      "pdf_page": 9,
+      "printed_page": "not detected; PDF p. 9"
+    },
+    "132 PDF p. 9: 5.8 Metrics and Statistical Analysis (30798419fb2b592e:p9:132:c1892e5e63fd)": {
+      "section": "132",
+      "pdf_page": 9,
+      "printed_page": "not detected; PDF p. 9"
+    },
+    "133 PDF p. 9: 5.8 Metrics and Statistical Analysis (30798419fb2b592e:p9:133:1b87c17d3cd5)": {
+      "section": "133",
+      "pdf_page": 9,
+      "printed_page": "not detected; PDF p. 9"
+    },
+    "134 PDF p. 9: 5.8 Metrics and Statistical Analysis (30798419fb2b592e:p9:134:d5fe14183365)": {
+      "section": "134",
+      "pdf_page": 9,
+      "printed_page": "not detected; PDF p. 9"
+    },
+    "135 PDF p. 9: 5.8 Metrics and Statistical Analysis (30798419fb2b592e:p9:135:7588bfa62428)": {
+      "section": "135",
+      "pdf_page": 9,
+      "printed_page": "not detected; PDF p. 9"
+    },
+    "136 PDF p. 9: 5.8 Metrics and Statistical Analysis (30798419fb2b592e:p9:136:378c0d79af11)": {
+      "section": "136",
+      "pdf_page": 9,
+      "printed_page": "not detected; PDF p. 9"
+    },
+    "137 PDF p. 9: 5.9 Independent External Execution and (30798419fb2b592e:p9:137:b9fa456e48a2)": {
+      "section": "137",
+      "pdf_page": 9,
+      "printed_page": "not detected; PDF p. 9"
+    },
+    "138 PDF p. 10: 5.9 Independent External Execution and (30798419fb2b592e:p10:138:7dc12a39ff2b)": {
+      "section": "138",
+      "pdf_page": 10,
+      "printed_page": "not detected; PDF p. 10"
+    },
+    "139 PDF p. 10: 5.9 Independent External Execution and (30798419fb2b592e:p10:139:96c0414822af)": {
+      "section": "139",
+      "pdf_page": 10,
+      "printed_page": "not detected; PDF p. 10"
+    },
+    "140 PDF p. 10: 5.9 Independent External Execution and (30798419fb2b592e:p10:140:52bd89725300)": {
+      "section": "140",
+      "pdf_page": 10,
+      "printed_page": "not detected; PDF p. 10"
+    },
+    "141 PDF p. 10: 5.9 Independent External Execution and (30798419fb2b592e:p10:141:628e3704b272)": {
+      "section": "141",
+      "pdf_page": 10,
+      "printed_page": "not detected; PDF p. 10"
+    },
+    "142 PDF p. 10: 5.9 Independent External Execution and (30798419fb2b592e:p10:142:de3f1926c2ab)": {
+      "section": "142",
+      "pdf_page": 10,
+      "printed_page": "not detected; PDF p. 10"
+    },
+    "143 PDF p. 10: 5.9 Independent External Execution and (30798419fb2b592e:p10:143:a763f2dda352)": {
+      "section": "143",
+      "pdf_page": 10,
+      "printed_page": "not detected; PDF p. 10"
+    },
+    "144 PDF p. 10: 5.9 Independent External Execution and (30798419fb2b592e:p10:144:751f85d50d26)": {
+      "section": "144",
+      "pdf_page": 10,
+      "printed_page": "not detected; PDF p. 10"
+    },
+    "145 PDF p. 10: 6.1 Overall Detection Performance (30798419fb2b592e:p10:145:ad0a58f0fada)": {
+      "section": "145",
+      "pdf_page": 10,
+      "printed_page": "not detected; PDF p. 10"
+    },
+    "146 PDF p. 10: 6.1 Overall Detection Performance (30798419fb2b592e:p10:146:af9333e1f51e)": {
+      "section": "146",
+      "pdf_page": 10,
+      "printed_page": "not detected; PDF p. 10"
+    },
+    "147 PDF p. 10: 6.1 Overall Detection Performance (30798419fb2b592e:p10:147:3e3d4c9c9570)": {
+      "section": "147",
+      "pdf_page": 10,
+      "printed_page": "not detected; PDF p. 10"
+    },
+    "148 PDF p. 10: 6.2 Effect of Delegation-Lineage Context (30798419fb2b592e:p10:148:45b74990f46b)": {
+      "section": "148",
+      "pdf_page": 10,
+      "printed_page": "not detected; PDF p. 10"
+    },
+    "149 PDF p. 10: 6.2 Effect of Delegation-Lineage Context (30798419fb2b592e:p10:149:6120e88eb843)": {
+      "section": "149",
+      "pdf_page": 10,
+      "printed_page": "not detected; PDF p. 10"
+    },
+    "150 PDF p. 10: 6.2 Effect of Delegation-Lineage Context (30798419fb2b592e:p10:150:051ede4598dd)": {
+      "section": "150",
+      "pdf_page": 10,
+      "printed_page": "not detected; PDF p. 10"
+    },
+    "151 PDF p. 11: 6.2 Effect of Delegation-Lineage Context (30798419fb2b592e:p11:151:42eb1047b321)": {
+      "section": "151",
+      "pdf_page": 11,
+      "printed_page": "not detected; PDF p. 11"
+    },
+    "152 PDF p. 11: 6.2 Effect of Delegation-Lineage Context (30798419fb2b592e:p11:152:3f954c56e738)": {
+      "section": "152",
+      "pdf_page": 11,
+      "printed_page": "not detected; PDF p. 11"
+    },
+    "153 PDF p. 11: 6.2 Effect of Delegation-Lineage Context (30798419fb2b592e:p11:153:3d4c24f6153c)": {
+      "section": "153",
+      "pdf_page": 11,
+      "printed_page": "not detected; PDF p. 11"
+    },
+    "154 PDF p. 11: 6.2 Effect of Delegation-Lineage Context (30798419fb2b592e:p11:154:9443b93293e8)": {
+      "section": "154",
+      "pdf_page": 11,
+      "printed_page": "not detected; PDF p. 11"
+    },
+    "155 PDF p. 11: 6.2 Effect of Delegation-Lineage Context (30798419fb2b592e:p11:155:3efd3493191b)": {
+      "section": "155",
+      "pdf_page": 11,
+      "printed_page": "not detected; PDF p. 11"
+    },
+    "156 PDF p. 11: 6.2 Effect of Delegation-Lineage Context (30798419fb2b592e:p11:156:67eafdd0e863)": {
+      "section": "156",
+      "pdf_page": 11,
+      "printed_page": "not detected; PDF p. 11"
+    },
+    "157 PDF p. 11: 6.2 Effect of Delegation-Lineage Context (30798419fb2b592e:p11:157:0057149ece34)": {
+      "section": "157",
+      "pdf_page": 11,
+      "printed_page": "not detected; PDF p. 11"
+    },
+    "158 PDF p. 11: 6.2 Effect of Delegation-Lineage Context (30798419fb2b592e:p11:158:09056ef2cd78)": {
+      "section": "158",
+      "pdf_page": 11,
+      "printed_page": "not detected; PDF p. 11"
+    },
+    "159 PDF p. 11: 6.2 Effect of Delegation-Lineage Context (30798419fb2b592e:p11:159:50a724c68e86)": {
+      "section": "159",
+      "pdf_page": 11,
+      "printed_page": "not detected; PDF p. 11"
+    },
+    "160 PDF p. 11: 6.2 Effect of Delegation-Lineage Context (30798419fb2b592e:p11:160:78b1c0e5a6cb)": {
+      "section": "160",
+      "pdf_page": 11,
+      "printed_page": "not detected; PDF p. 11"
+    },
+    "161 PDF p. 11: 6.2 Effect of Delegation-Lineage Context (30798419fb2b592e:p11:161:5ee72f649745)": {
+      "section": "161",
+      "pdf_page": 11,
+      "printed_page": "not detected; PDF p. 11"
+    },
+    "162 PDF p. 11: 6.2 Effect of Delegation-Lineage Context (30798419fb2b592e:p11:162:e4d96fb7ed89)": {
+      "section": "162",
+      "pdf_page": 11,
+      "printed_page": "not detected; PDF p. 11"
+    },
+    "163 PDF p. 11: 6.2 Effect of Delegation-Lineage Context (30798419fb2b592e:p11:163:aa3ee9007089)": {
+      "section": "163",
+      "pdf_page": 11,
+      "printed_page": "not detected; PDF p. 11"
+    },
+    "164 PDF p. 11: 6.2 Effect of Delegation-Lineage Context (30798419fb2b592e:p11:164:93379751ee79)": {
+      "section": "164",
+      "pdf_page": 11,
+      "printed_page": "not detected; PDF p. 11"
+    },
+    "165 PDF p. 11: 6.2 Effect of Delegation-Lineage Context (30798419fb2b592e:p11:165:24d856f2439a)": {
+      "section": "165",
+      "pdf_page": 11,
+      "printed_page": "not detected; PDF p. 11"
+    },
+    "166 PDF p. 11: 6.2 Effect of Delegation-Lineage Context (30798419fb2b592e:p11:166:7e43b7d5a4bd)": {
+      "section": "166",
+      "pdf_page": 11,
+      "printed_page": "not detected; PDF p. 11"
+    },
+    "167 PDF p. 11: 6.2 Effect of Delegation-Lineage Context (30798419fb2b592e:p11:167:4cd95f1d1538)": {
+      "section": "167",
+      "pdf_page": 11,
+      "printed_page": "not detected; PDF p. 11"
+    },
+    "168 PDF p. 11: 6.2 Effect of Delegation-Lineage Context (30798419fb2b592e:p11:168:06b7d2469dff)": {
+      "section": "168",
+      "pdf_page": 11,
+      "printed_page": "not detected; PDF p. 11"
+    },
+    "169 PDF p. 11: 6.2 Effect of Delegation-Lineage Context (30798419fb2b592e:p11:169:9942332ecaed)": {
+      "section": "169",
+      "pdf_page": 11,
+      "printed_page": "not detected; PDF p. 11"
+    },
+    "170 PDF p. 11: 6.2 Effect of Delegation-Lineage Context (30798419fb2b592e:p11:170:b147b57a3dba)": {
+      "section": "170",
+      "pdf_page": 11,
+      "printed_page": "not detected; PDF p. 11"
+    },
+    "171 PDF p. 11: 6.2 Effect of Delegation-Lineage Context (30798419fb2b592e:p11:171:38fe27a63a37)": {
+      "section": "171",
+      "pdf_page": 11,
+      "printed_page": "not detected; PDF p. 11"
+    },
+    "172 PDF p. 11: 6.2 Effect of Delegation-Lineage Context (30798419fb2b592e:p11:172:63ae226dc040)": {
+      "section": "172",
+      "pdf_page": 11,
+      "printed_page": "not detected; PDF p. 11"
+    },
+    "173 PDF p. 11: 6.2 Effect of Delegation-Lineage Context (30798419fb2b592e:p11:173:87633e4fa5fd)": {
+      "section": "173",
+      "pdf_page": 11,
+      "printed_page": "not detected; PDF p. 11"
+    },
+    "174 PDF p. 11: 6.2 Effect of Delegation-Lineage Context (30798419fb2b592e:p11:174:b7094cc93fb9)": {
+      "section": "174",
+      "pdf_page": 11,
+      "printed_page": "not detected; PDF p. 11"
+    },
+    "175 PDF p. 11: 6.2 Effect of Delegation-Lineage Context (30798419fb2b592e:p11:175:dfd12b732ea1)": {
+      "section": "175",
+      "pdf_page": 11,
+      "printed_page": "not detected; PDF p. 11"
+    },
+    "176 PDF p. 11: 6.2 Effect of Delegation-Lineage Context (30798419fb2b592e:p11:176:83b000d56818)": {
+      "section": "176",
+      "pdf_page": 11,
+      "printed_page": "not detected; PDF p. 11"
+    },
+    "177 PDF p. 11: 6.2 Effect of Delegation-Lineage Context (30798419fb2b592e:p11:177:ee1ca8be6ed6)": {
+      "section": "177",
+      "pdf_page": 11,
+      "printed_page": "not detected; PDF p. 11"
+    },
+    "178 PDF p. 11: 6.2 Effect of Delegation-Lineage Context (30798419fb2b592e:p11:178:13ff98e35ef7)": {
+      "section": "178",
+      "pdf_page": 11,
+      "printed_page": "not detected; PDF p. 11"
+    },
+    "179 PDF p. 11: 6.2 Effect of Delegation-Lineage Context (30798419fb2b592e:p11:179:3a7264032890)": {
+      "section": "179",
+      "pdf_page": 11,
+      "printed_page": "not detected; PDF p. 11"
+    },
+    "180 PDF p. 11: 6.2 Effect of Delegation-Lineage Context (30798419fb2b592e:p11:180:ce250936bc4b)": {
+      "section": "180",
+      "pdf_page": 11,
+      "printed_page": "not detected; PDF p. 11"
+    },
+    "181 PDF p. 11: 6.3 Complementarity of Predicate-Status (30798419fb2b592e:p11:181:9931a5ad4627)": {
+      "section": "181",
+      "pdf_page": 11,
+      "printed_page": "not detected; PDF p. 11"
+    },
+    "182 PDF p. 11: 6.4 Ablation and Failure-Type Analysis (30798419fb2b592e:p11:182:5f152ac8db40)": {
+      "section": "182",
+      "pdf_page": 11,
+      "printed_page": "not detected; PDF p. 11"
+    },
+    "183 PDF p. 11: 6.4 Ablation and Failure-Type Analysis (30798419fb2b592e:p11:183:ededa9f1d34f)": {
+      "section": "183",
+      "pdf_page": 11,
+      "printed_page": "not detected; PDF p. 11"
+    },
+    "184 PDF p. 11: 6.4 Ablation and Failure-Type Analysis (30798419fb2b592e:p11:184:adbfe756368b)": {
+      "section": "184",
+      "pdf_page": 11,
+      "printed_page": "not detected; PDF p. 11"
+    },
+    "185 PDF p. 11: 6.5 Relation Semantics (30798419fb2b592e:p11:185:dfbfd7dd5a8e)": {
+      "section": "185",
+      "pdf_page": 11,
+      "printed_page": "not detected; PDF p. 11"
+    },
+    "186 PDF p. 11: 7.1 External execution sanity check (30798419fb2b592e:p11:186:f72dd6449bdc)": {
+      "section": "186",
+      "pdf_page": 11,
+      "printed_page": "not detected; PDF p. 11"
+    },
+    "187 PDF p. 12: 7.1 External execution sanity check (30798419fb2b592e:p12:187:ee9d53443b07)": {
+      "section": "187",
+      "pdf_page": 12,
+      "printed_page": "not detected; PDF p. 12"
+    },
+    "188 PDF p. 12: 7.1 External execution sanity check (30798419fb2b592e:p12:188:728984361cd4)": {
+      "section": "188",
+      "pdf_page": 12,
+      "printed_page": "not detected; PDF p. 12"
+    },
+    "189 PDF p. 12: 7.1 External execution sanity check (30798419fb2b592e:p12:189:f8423fafb14d)": {
+      "section": "189",
+      "pdf_page": 12,
+      "printed_page": "not detected; PDF p. 12"
+    },
+    "190 PDF p. 12: 7.1 External execution sanity check (30798419fb2b592e:p12:190:87a20c065a98)": {
+      "section": "190",
+      "pdf_page": 12,
+      "printed_page": "not detected; PDF p. 12"
+    },
+    "191 PDF p. 12: 7.1 External execution sanity check (30798419fb2b592e:p12:191:5f60128d9238)": {
+      "section": "191",
+      "pdf_page": 12,
+      "printed_page": "not detected; PDF p. 12"
+    },
+    "192 PDF p. 12: 7.1 External execution sanity check (30798419fb2b592e:p12:192:01c58af3a305)": {
+      "section": "192",
+      "pdf_page": 12,
+      "printed_page": "not detected; PDF p. 12"
+    },
+    "193 PDF p. 12: 7.1 External execution sanity check (30798419fb2b592e:p12:193:3a2597371306)": {
+      "section": "193",
+      "pdf_page": 12,
+      "printed_page": "not detected; PDF p. 12"
+    },
+    "194 PDF p. 12: 7.1 External execution sanity check (30798419fb2b592e:p12:194:f80faa66af12)": {
+      "section": "194",
+      "pdf_page": 12,
+      "printed_page": "not detected; PDF p. 12"
+    },
+    "195 PDF p. 12: 7.1 External execution sanity check (30798419fb2b592e:p12:195:9f6a1ac0daf2)": {
+      "section": "195",
+      "pdf_page": 12,
+      "printed_page": "not detected; PDF p. 12"
+    },
+    "196 PDF p. 12: 7.1 External execution sanity check (30798419fb2b592e:p12:196:815766f08255)": {
+      "section": "196",
+      "pdf_page": 12,
+      "printed_page": "not detected; PDF p. 12"
+    },
+    "197 PDF p. 12: 7.1 External execution sanity check (30798419fb2b592e:p12:197:46679159c77f)": {
+      "section": "197",
+      "pdf_page": 12,
+      "printed_page": "not detected; PDF p. 12"
+    },
+    "198 PDF p. 12: 7.1 External execution sanity check (30798419fb2b592e:p12:198:e44bd2f6e332)": {
+      "section": "198",
+      "pdf_page": 12,
+      "printed_page": "not detected; PDF p. 12"
+    },
+    "199 PDF p. 12: 7.1 External execution sanity check (30798419fb2b592e:p12:199:dfd12b732ea1)": {
+      "section": "199",
+      "pdf_page": 12,
+      "printed_page": "not detected; PDF p. 12"
+    },
+    "200 PDF p. 12: 7.1 External execution sanity check (30798419fb2b592e:p12:200:858493fad839)": {
+      "section": "200",
+      "pdf_page": 12,
+      "printed_page": "not detected; PDF p. 12"
+    },
+    "201 PDF p. 12: 7.1 External execution sanity check (30798419fb2b592e:p12:201:7a65f76b128e)": {
+      "section": "201",
+      "pdf_page": 12,
+      "printed_page": "not detected; PDF p. 12"
+    },
+    "202 PDF p. 12: 7.1 External execution sanity check (30798419fb2b592e:p12:202:308f07eb7e55)": {
+      "section": "202",
+      "pdf_page": 12,
+      "printed_page": "not detected; PDF p. 12"
+    },
+    "203 PDF p. 12: 7.1 External execution sanity check (30798419fb2b592e:p12:203:b14f0bf8ad1f)": {
+      "section": "203",
+      "pdf_page": 12,
+      "printed_page": "not detected; PDF p. 12"
+    },
+    "204 PDF p. 12: 7.1 External execution sanity check (30798419fb2b592e:p12:204:a05ddeb8882c)": {
+      "section": "204",
+      "pdf_page": 12,
+      "printed_page": "not detected; PDF p. 12"
+    },
+    "205 PDF p. 12: 7.1 External execution sanity check (30798419fb2b592e:p12:205:975cafcd896a)": {
+      "section": "205",
+      "pdf_page": 12,
+      "printed_page": "not detected; PDF p. 12"
+    },
+    "206 PDF p. 12: 7.1 External execution sanity check (30798419fb2b592e:p12:206:d704c3a30b8a)": {
+      "section": "206",
+      "pdf_page": 12,
+      "printed_page": "not detected; PDF p. 12"
+    },
+    "207 PDF p. 12: 7.1 External execution sanity check (30798419fb2b592e:p12:207:a258cc60e8bf)": {
+      "section": "207",
+      "pdf_page": 12,
+      "printed_page": "not detected; PDF p. 12"
+    },
+    "208 PDF p. 12: 7.2 Independent external validation (30798419fb2b592e:p12:208:be8ed0aafd3f)": {
+      "section": "208",
+      "pdf_page": 12,
+      "printed_page": "not detected; PDF p. 12"
+    },
+    "209 PDF p. 12: 7.2 Independent external validation (30798419fb2b592e:p12:209:7be639975050)": {
+      "section": "209",
+      "pdf_page": 12,
+      "printed_page": "not detected; PDF p. 12"
+    },
+    "210 PDF p. 12: 7.2 Independent external validation (30798419fb2b592e:p12:210:e05e876142de)": {
+      "section": "210",
+      "pdf_page": 12,
+      "printed_page": "not detected; PDF p. 12"
+    },
+    "211 PDF p. 12: 7.2 Independent external validation (30798419fb2b592e:p12:211:4d41fa8c24fb)": {
+      "section": "211",
+      "pdf_page": 12,
+      "printed_page": "not detected; PDF p. 12"
+    },
+    "212 PDF p. 12: 7.2 Independent external validation (30798419fb2b592e:p12:212:87594f976e1c)": {
+      "section": "212",
+      "pdf_page": 12,
+      "printed_page": "not detected; PDF p. 12"
+    },
+    "213 PDF p. 12: 7.3 Observed cost and practical boundary (30798419fb2b592e:p12:213:2b6777af2ef5)": {
+      "section": "213",
+      "pdf_page": 12,
+      "printed_page": "not detected; PDF p. 12"
+    },
+    "214 PDF p. 12: 7.4 Interpretation of the Evidence (30798419fb2b592e:p12:214:017d8ca4837a)": {
+      "section": "214",
+      "pdf_page": 12,
+      "printed_page": "not detected; PDF p. 12"
+    },
+    "215 PDF p. 13: 7.4 Interpretation of the Evidence (30798419fb2b592e:p13:215:51faa5ac39c1)": {
+      "section": "215",
+      "pdf_page": 13,
+      "printed_page": "not detected; PDF p. 13"
+    },
+    "216 PDF p. 13: 7.4 Interpretation of the Evidence (30798419fb2b592e:p13:216:78c0f18033e0)": {
+      "section": "216",
+      "pdf_page": 13,
+      "printed_page": "not detected; PDF p. 13"
+    },
+    "217 PDF p. 13: 7.4 Interpretation of the Evidence (30798419fb2b592e:p13:217:093a37bf4bf8)": {
+      "section": "217",
+      "pdf_page": 13,
+      "printed_page": "not detected; PDF p. 13"
+    },
+    "218 PDF p. 13: 7.4 Interpretation of the Evidence (30798419fb2b592e:p13:218:e95c738fd6b5)": {
+      "section": "218",
+      "pdf_page": 13,
+      "printed_page": "not detected; PDF p. 13"
+    },
+    "219 PDF p. 13: 7.4 Interpretation of the Evidence (30798419fb2b592e:p13:219:eff0eb477381)": {
+      "section": "219",
+      "pdf_page": 13,
+      "printed_page": "not detected; PDF p. 13"
+    },
+    "220 PDF p. 13: 7.4 Interpretation of the Evidence (30798419fb2b592e:p13:220:47dbcde15e23)": {
+      "section": "220",
+      "pdf_page": 13,
+      "printed_page": "not detected; PDF p. 13"
+    },
+    "221 PDF p. 13: 7.4 Interpretation of the Evidence (30798419fb2b592e:p13:221:cc707f352f75)": {
+      "section": "221",
+      "pdf_page": 13,
+      "printed_page": "not detected; PDF p. 13"
+    },
+    "222 PDF p. 13: 7.4 Interpretation of the Evidence (30798419fb2b592e:p13:222:426d65d33a1a)": {
+      "section": "222",
+      "pdf_page": 13,
+      "printed_page": "not detected; PDF p. 13"
+    },
+    "223 PDF p. 13: 7.4 Interpretation of the Evidence (30798419fb2b592e:p13:223:a1d52493d935)": {
+      "section": "223",
+      "pdf_page": 13,
+      "printed_page": "not detected; PDF p. 13"
+    },
+    "224 PDF p. 13: 7.4 Interpretation of the Evidence (30798419fb2b592e:p13:224:30e228c39667)": {
+      "section": "224",
+      "pdf_page": 13,
+      "printed_page": "not detected; PDF p. 13"
+    }
+  },
+  "bibliography": {
+    "doi": "",
+    "source_id": "sha256:30798419fb2b592ec082164c1fcc023a7f2fb6aaeb3377d75c12fc9c8ded84fe",
+    "title": "ELG: Lineage-Aware Governance for Intent Fidelity in Multi-Agent Systems",
+    "authors": [
+      "Chen Song",
+      "Jing Li",
+      "Tao Xie"
+    ],
+    "year": 2026,
+    "publisher": "Not established",
+    "venue": "arXiv",
+    "license": "Not evaluated: local research policy",
+    "registry_endpoint": "",
+    "verified_at": "2026-12-22T07:49:03.326840+00:00",
+    "acceptance_policy": "local_research",
+    "verification_scope": "Audit core metadata matched to local PDF; license and registry not evaluated"
+  },
+  "modification_notice": "Front matter, reference section and trailing matter, repeated margins and extraction noise removed; whitespace/Unicode normalized; page-bounded chunks. Not technical approval.",
+  "content_type": "local_research_source_text"
+}

@@ -1,0 +1,661 @@
+{
+  "scope": "general",
+  "manufacturer": "Not applicable: scientific research, not manufacturer documentation",
+  "publisher": "Not established",
+  "source_host": "doi.org (resolver; original download host not established)",
+  "document_number": "sha256:563a5931b62cf22b84120c1917416308f9d48da6d4f2f1facf4d6f923cdd7277",
+  "revision": "Not stated: source identified by DOI or SHA-256",
+  "url": "https://manualmechanic.invalid/local-source/563a5931b62cf22b84120c1917416308f9d48da6d4f2f1facf4d6f923cdd7277",
+  "source_sha256": "563a5931b62cf22b84120c1917416308f9d48da6d4f2f1facf4d6f923cdd7277",
+  "rights_status": "local_research_unverified",
+  "applicability": [],
+  "locations": {
+    "1 PDF p. 1: Abstract (563a5931b62cf22b:p1:1:bf62783eec8e)": {
+      "section": "1",
+      "pdf_page": 1,
+      "printed_page": "not detected; PDF p. 1"
+    },
+    "2 PDF p. 1: Abstract (563a5931b62cf22b:p1:2:2db0fc33f652)": {
+      "section": "2",
+      "pdf_page": 1,
+      "printed_page": "not detected; PDF p. 1"
+    },
+    "3 PDF p. 2: 1. Introduction (563a5931b62cf22b:p2:3:689a3fee0bb5)": {
+      "section": "3",
+      "pdf_page": 2,
+      "printed_page": "not detected; PDF p. 2"
+    },
+    "4 PDF p. 2: 1. Introduction (563a5931b62cf22b:p2:4:d2fdfc27a357)": {
+      "section": "4",
+      "pdf_page": 2,
+      "printed_page": "not detected; PDF p. 2"
+    },
+    "5 PDF p. 3: 1. Introduction (563a5931b62cf22b:p3:5:87f3ecb550d7)": {
+      "section": "5",
+      "pdf_page": 3,
+      "printed_page": "not detected; PDF p. 3"
+    },
+    "6 PDF p. 3: 2. Literature Review and Theoretical Background (563a5931b62cf22b:p3:6:59b5e1205d9f)": {
+      "section": "6",
+      "pdf_page": 3,
+      "printed_page": "not detected; PDF p. 3"
+    },
+    "7 PDF p. 3: 2.1 Human-AI Complementarity (563a5931b62cf22b:p3:7:3615df077aa4)": {
+      "section": "7",
+      "pdf_page": 3,
+      "printed_page": "not detected; PDF p. 3"
+    },
+    "8 PDF p. 4: 2.1 Human-AI Complementarity (563a5931b62cf22b:p4:8:afdf38a5c153)": {
+      "section": "8",
+      "pdf_page": 4,
+      "printed_page": "not detected; PDF p. 4"
+    },
+    "9 PDF p. 4: 2.2 Generative AI in Scientific Ideation and Research Design (563a5931b62cf22b:p4:9:e3ee416dd41b)": {
+      "section": "9",
+      "pdf_page": 4,
+      "printed_page": "not detected; PDF p. 4"
+    },
+    "10 PDF p. 5: 2.2 Generative AI in Scientific Ideation and Research Design (563a5931b62cf22b:p5:10:0a025d5d5957)": {
+      "section": "10",
+      "pdf_page": 5,
+      "printed_page": "not detected; PDF p. 5"
+    },
+    "11 PDF p. 5: 2.3 Collaborative Processes in Human-AI Interaction (563a5931b62cf22b:p5:11:6a9bd5417985)": {
+      "section": "11",
+      "pdf_page": 5,
+      "printed_page": "not detected; PDF p. 5"
+    },
+    "12 PDF p. 5: 2.3 Collaborative Processes in Human-AI Interaction (563a5931b62cf22b:p5:12:480169f65a7d)": {
+      "section": "12",
+      "pdf_page": 5,
+      "printed_page": "not detected; PDF p. 5"
+    },
+    "13 PDF p. 6: 2.3 Collaborative Processes in Human-AI Interaction (563a5931b62cf22b:p6:13:669a97fbcfa7)": {
+      "section": "13",
+      "pdf_page": 6,
+      "printed_page": "not detected; PDF p. 6"
+    },
+    "14 PDF p. 6: 3. Methodology (563a5931b62cf22b:p6:14:962eaadcf88f)": {
+      "section": "14",
+      "pdf_page": 6,
+      "printed_page": "not detected; PDF p. 6"
+    },
+    "15 PDF p. 6: 3.1 Research Design (563a5931b62cf22b:p6:15:1f7bad94f542)": {
+      "section": "15",
+      "pdf_page": 6,
+      "printed_page": "not detected; PDF p. 6"
+    },
+    "16 PDF p. 6: 3.1 Research Design (563a5931b62cf22b:p6:16:df5d9e5171db)": {
+      "section": "16",
+      "pdf_page": 6,
+      "printed_page": "not detected; PDF p. 6"
+    },
+    "17 PDF p. 6: 3.1 Research Design (563a5931b62cf22b:p6:17:a65100584f76)": {
+      "section": "17",
+      "pdf_page": 6,
+      "printed_page": "not detected; PDF p. 6"
+    },
+    "18 PDF p. 7: 3.1 Research Design (563a5931b62cf22b:p7:18:2c1344712688)": {
+      "section": "18",
+      "pdf_page": 7,
+      "printed_page": "not detected; PDF p. 7"
+    },
+    "19 PDF p. 7: 3.1 Research Design (563a5931b62cf22b:p7:19:9a62c8c44122)": {
+      "section": "19",
+      "pdf_page": 7,
+      "printed_page": "not detected; PDF p. 7"
+    },
+    "20 PDF p. 7: 3.2 Participants and Research Tasks (563a5931b62cf22b:p7:20:398ad5fbb1b5)": {
+      "section": "20",
+      "pdf_page": 7,
+      "printed_page": "not detected; PDF p. 7"
+    },
+    "21 PDF p. 8: 3.2 Participants and Research Tasks (563a5931b62cf22b:p8:21:4970e10c971b)": {
+      "section": "21",
+      "pdf_page": 8,
+      "printed_page": "not detected; PDF p. 8"
+    },
+    "22 PDF p. 8: 3.3 Experimental Procedure and Data Collection (563a5931b62cf22b:p8:22:713133134bea)": {
+      "section": "22",
+      "pdf_page": 8,
+      "printed_page": "not detected; PDF p. 8"
+    },
+    "23 PDF p. 9: 3.3 Experimental Procedure and Data Collection (563a5931b62cf22b:p9:23:c5f5851cfc64)": {
+      "section": "23",
+      "pdf_page": 9,
+      "printed_page": "not detected; PDF p. 9"
+    },
+    "24 PDF p. 9: 3.3 Experimental Procedure and Data Collection (563a5931b62cf22b:p9:24:f2bcec2397e6)": {
+      "section": "24",
+      "pdf_page": 9,
+      "printed_page": "not detected; PDF p. 9"
+    },
+    "25 PDF p. 10: 3.3 Experimental Procedure and Data Collection (563a5931b62cf22b:p10:25:c846d9790bc0)": {
+      "section": "25",
+      "pdf_page": 10,
+      "printed_page": "not detected; PDF p. 10"
+    },
+    "26 PDF p. 10: 3.3 Experimental Procedure and Data Collection (563a5931b62cf22b:p10:26:5b4bf92c9dfd)": {
+      "section": "26",
+      "pdf_page": 10,
+      "printed_page": "not detected; PDF p. 10"
+    },
+    "27 PDF p. 10: 3.3 Experimental Procedure and Data Collection (563a5931b62cf22b:p10:27:292be1a1000c)": {
+      "section": "27",
+      "pdf_page": 10,
+      "printed_page": "not detected; PDF p. 10"
+    },
+    "28 PDF p. 11: 3.3 Experimental Procedure and Data Collection (563a5931b62cf22b:p11:28:dc1c026688d8)": {
+      "section": "28",
+      "pdf_page": 11,
+      "printed_page": "not detected; PDF p. 11"
+    },
+    "29 PDF p. 11: 3.3 Experimental Procedure and Data Collection (563a5931b62cf22b:p11:29:dab088d1f5ac)": {
+      "section": "29",
+      "pdf_page": 11,
+      "printed_page": "not detected; PDF p. 11"
+    },
+    "30 PDF p. 11: 3.3 Experimental Procedure and Data Collection (563a5931b62cf22b:p11:30:efa6fe5e22cc)": {
+      "section": "30",
+      "pdf_page": 11,
+      "printed_page": "not detected; PDF p. 11"
+    },
+    "31 PDF p. 12: 3.3 Experimental Procedure and Data Collection (563a5931b62cf22b:p12:31:8e2650ac0053)": {
+      "section": "31",
+      "pdf_page": 12,
+      "printed_page": "not detected; PDF p. 12"
+    },
+    "32 PDF p. 12: 3.3 Experimental Procedure and Data Collection (563a5931b62cf22b:p12:32:5c2f69f6dc97)": {
+      "section": "32",
+      "pdf_page": 12,
+      "printed_page": "not detected; PDF p. 12"
+    },
+    "33 PDF p. 12: 3.3 Experimental Procedure and Data Collection (563a5931b62cf22b:p12:33:db84fabd6021)": {
+      "section": "33",
+      "pdf_page": 12,
+      "printed_page": "not detected; PDF p. 12"
+    },
+    "34 PDF p. 12: 3.3 Experimental Procedure and Data Collection (563a5931b62cf22b:p12:34:2619e44e0e44)": {
+      "section": "34",
+      "pdf_page": 12,
+      "printed_page": "not detected; PDF p. 12"
+    },
+    "35 PDF p. 12: 3.3 Experimental Procedure and Data Collection (563a5931b62cf22b:p12:35:bbbc6ec2d439)": {
+      "section": "35",
+      "pdf_page": 12,
+      "printed_page": "not detected; PDF p. 12"
+    },
+    "36 PDF p. 12: 3.3 Experimental Procedure and Data Collection (563a5931b62cf22b:p12:36:59abf9817bb9)": {
+      "section": "36",
+      "pdf_page": 12,
+      "printed_page": "not detected; PDF p. 12"
+    },
+    "37 PDF p. 12: 3.3 Experimental Procedure and Data Collection (563a5931b62cf22b:p12:37:bba9c2f78ae9)": {
+      "section": "37",
+      "pdf_page": 12,
+      "printed_page": "not detected; PDF p. 12"
+    },
+    "38 PDF p. 12: 3.3 Experimental Procedure and Data Collection (563a5931b62cf22b:p12:38:11a756911674)": {
+      "section": "38",
+      "pdf_page": 12,
+      "printed_page": "not detected; PDF p. 12"
+    },
+    "39 PDF p. 12: 3.3 Experimental Procedure and Data Collection (563a5931b62cf22b:p12:39:85915ac9d1c7)": {
+      "section": "39",
+      "pdf_page": 12,
+      "printed_page": "not detected; PDF p. 12"
+    },
+    "40 PDF p. 12: 3.3 Experimental Procedure and Data Collection (563a5931b62cf22b:p12:40:ea276904562e)": {
+      "section": "40",
+      "pdf_page": 12,
+      "printed_page": "not detected; PDF p. 12"
+    },
+    "41 PDF p. 12: 3.3 Experimental Procedure and Data Collection (563a5931b62cf22b:p12:41:e1e6cecbe6dc)": {
+      "section": "41",
+      "pdf_page": 12,
+      "printed_page": "not detected; PDF p. 12"
+    },
+    "42 PDF p. 12: 3.3 Experimental Procedure and Data Collection (563a5931b62cf22b:p12:42:cca5983206b4)": {
+      "section": "42",
+      "pdf_page": 12,
+      "printed_page": "not detected; PDF p. 12"
+    },
+    "43 PDF p. 12: 3.3 Experimental Procedure and Data Collection (563a5931b62cf22b:p12:43:13b9ff637e6f)": {
+      "section": "43",
+      "pdf_page": 12,
+      "printed_page": "not detected; PDF p. 12"
+    },
+    "44 PDF p. 13: 3.3 Experimental Procedure and Data Collection (563a5931b62cf22b:p13:44:44298cf9330b)": {
+      "section": "44",
+      "pdf_page": 13,
+      "printed_page": "not detected; PDF p. 13"
+    },
+    "45 PDF p. 13: 3.3 Experimental Procedure and Data Collection (563a5931b62cf22b:p13:45:45a79eb12618)": {
+      "section": "45",
+      "pdf_page": 13,
+      "printed_page": "not detected; PDF p. 13"
+    },
+    "46 PDF p. 13: 3.3 Experimental Procedure and Data Collection (563a5931b62cf22b:p13:46:b691fbceaff5)": {
+      "section": "46",
+      "pdf_page": 13,
+      "printed_page": "not detected; PDF p. 13"
+    },
+    "47 PDF p. 13: 3.3 Experimental Procedure and Data Collection (563a5931b62cf22b:p13:47:6a87ceceaf6a)": {
+      "section": "47",
+      "pdf_page": 13,
+      "printed_page": "not detected; PDF p. 13"
+    },
+    "48 PDF p. 13: 3.3 Experimental Procedure and Data Collection (563a5931b62cf22b:p13:48:e5f09b560dcd)": {
+      "section": "48",
+      "pdf_page": 13,
+      "printed_page": "not detected; PDF p. 13"
+    },
+    "49 PDF p. 14: 3.3 Experimental Procedure and Data Collection (563a5931b62cf22b:p14:49:cf01e2b50260)": {
+      "section": "49",
+      "pdf_page": 14,
+      "printed_page": "not detected; PDF p. 14"
+    },
+    "50 PDF p. 14: 3.3 Experimental Procedure and Data Collection (563a5931b62cf22b:p14:50:9178af1350bb)": {
+      "section": "50",
+      "pdf_page": 14,
+      "printed_page": "not detected; PDF p. 14"
+    },
+    "51 PDF p. 14: 3.3 Experimental Procedure and Data Collection (563a5931b62cf22b:p14:51:db189dadb119)": {
+      "section": "51",
+      "pdf_page": 14,
+      "printed_page": "not detected; PDF p. 14"
+    },
+    "52 PDF p. 14: 4. Results (563a5931b62cf22b:p14:52:62142059f88d)": {
+      "section": "52",
+      "pdf_page": 14,
+      "printed_page": "not detected; PDF p. 14"
+    },
+    "53 PDF p. 14: 4.1 Expert Evaluation of Research Design Quality (563a5931b62cf22b:p14:53:874ec52798ad)": {
+      "section": "53",
+      "pdf_page": 14,
+      "printed_page": "not detected; PDF p. 14"
+    },
+    "54 PDF p. 14: 4.1 Expert Evaluation of Research Design Quality (563a5931b62cf22b:p14:54:ec3d0b2d1a45)": {
+      "section": "54",
+      "pdf_page": 14,
+      "printed_page": "not detected; PDF p. 14"
+    },
+    "55 PDF p. 14: 4.1 Expert Evaluation of Research Design Quality (563a5931b62cf22b:p14:55:a7a0f2158cf7)": {
+      "section": "55",
+      "pdf_page": 14,
+      "printed_page": "not detected; PDF p. 14"
+    },
+    "56 PDF p. 14: 4.1 Expert Evaluation of Research Design Quality (563a5931b62cf22b:p14:56:a94a69fd2947)": {
+      "section": "56",
+      "pdf_page": 14,
+      "printed_page": "not detected; PDF p. 14"
+    },
+    "57 PDF p. 14: 4.1 Expert Evaluation of Research Design Quality (563a5931b62cf22b:p14:57:170970e95861)": {
+      "section": "57",
+      "pdf_page": 14,
+      "printed_page": "not detected; PDF p. 14"
+    },
+    "58 PDF p. 15: 4.1 Expert Evaluation of Research Design Quality (563a5931b62cf22b:p15:58:ef6d675c74a3)": {
+      "section": "58",
+      "pdf_page": 15,
+      "printed_page": "not detected; PDF p. 15"
+    },
+    "59 PDF p. 15: 4.1 Expert Evaluation of Research Design Quality (563a5931b62cf22b:p15:59:f85845734087)": {
+      "section": "59",
+      "pdf_page": 15,
+      "printed_page": "not detected; PDF p. 15"
+    },
+    "60 PDF p. 15: 4.1 Expert Evaluation of Research Design Quality (563a5931b62cf22b:p15:60:cf9f8bf2c15a)": {
+      "section": "60",
+      "pdf_page": 15,
+      "printed_page": "not detected; PDF p. 15"
+    },
+    "61 PDF p. 15: 4.1 Expert Evaluation of Research Design Quality (563a5931b62cf22b:p15:61:a2613bd5b734)": {
+      "section": "61",
+      "pdf_page": 15,
+      "printed_page": "not detected; PDF p. 15"
+    },
+    "62 PDF p. 15: 4.1 Expert Evaluation of Research Design Quality (563a5931b62cf22b:p15:62:8a6f5d8bd9d3)": {
+      "section": "62",
+      "pdf_page": 15,
+      "printed_page": "not detected; PDF p. 15"
+    },
+    "63 PDF p. 15: 4.1 Expert Evaluation of Research Design Quality (563a5931b62cf22b:p15:63:a1dd5e432eb0)": {
+      "section": "63",
+      "pdf_page": 15,
+      "printed_page": "not detected; PDF p. 15"
+    },
+    "64 PDF p. 15: 4.1 Expert Evaluation of Research Design Quality (563a5931b62cf22b:p15:64:a5e21abe4283)": {
+      "section": "64",
+      "pdf_page": 15,
+      "printed_page": "not detected; PDF p. 15"
+    },
+    "65 PDF p. 15: 4.1 Expert Evaluation of Research Design Quality (563a5931b62cf22b:p15:65:2b2b073ced9e)": {
+      "section": "65",
+      "pdf_page": 15,
+      "printed_page": "not detected; PDF p. 15"
+    },
+    "66 PDF p. 15: 4.1 Expert Evaluation of Research Design Quality (563a5931b62cf22b:p15:66:ff20c1e5f68a)": {
+      "section": "66",
+      "pdf_page": 15,
+      "printed_page": "not detected; PDF p. 15"
+    },
+    "67 PDF p. 15: 4.1 Expert Evaluation of Research Design Quality (563a5931b62cf22b:p15:67:e64bc405f789)": {
+      "section": "67",
+      "pdf_page": 15,
+      "printed_page": "not detected; PDF p. 15"
+    },
+    "68 PDF p. 15: 4.1 Expert Evaluation of Research Design Quality (563a5931b62cf22b:p15:68:216ab65ada8f)": {
+      "section": "68",
+      "pdf_page": 15,
+      "printed_page": "not detected; PDF p. 15"
+    },
+    "69 PDF p. 15: 4.1 Expert Evaluation of Research Design Quality (563a5931b62cf22b:p15:69:3609639abf44)": {
+      "section": "69",
+      "pdf_page": 15,
+      "printed_page": "not detected; PDF p. 15"
+    },
+    "70 PDF p. 15: 4.1 Expert Evaluation of Research Design Quality (563a5931b62cf22b:p15:70:9e1ccfd50d44)": {
+      "section": "70",
+      "pdf_page": 15,
+      "printed_page": "not detected; PDF p. 15"
+    },
+    "71 PDF p. 15: 4.2 AI Support Functions in Research Design (563a5931b62cf22b:p15:71:30b5c0ecdeb3)": {
+      "section": "71",
+      "pdf_page": 15,
+      "printed_page": "not detected; PDF p. 15"
+    },
+    "72 PDF p. 15: 4.2 AI Support Functions in Research Design (563a5931b62cf22b:p15:72:73315ca30b28)": {
+      "section": "72",
+      "pdf_page": 15,
+      "printed_page": "not detected; PDF p. 15"
+    },
+    "73 PDF p. 16: 4.2 AI Support Functions in Research Design (563a5931b62cf22b:p16:73:93a474565300)": {
+      "section": "73",
+      "pdf_page": 16,
+      "printed_page": "not detected; PDF p. 16"
+    },
+    "74 PDF p. 16: 4.2 AI Support Functions in Research Design (563a5931b62cf22b:p16:74:df1b25379a62)": {
+      "section": "74",
+      "pdf_page": 16,
+      "printed_page": "not detected; PDF p. 16"
+    },
+    "75 PDF p. 16: 4.2 AI Support Functions in Research Design (563a5931b62cf22b:p16:75:099d3e75589a)": {
+      "section": "75",
+      "pdf_page": 16,
+      "printed_page": "not detected; PDF p. 16"
+    },
+    "76 PDF p. 17: 4.2 AI Support Functions in Research Design (563a5931b62cf22b:p17:76:9b591e776bff)": {
+      "section": "76",
+      "pdf_page": 17,
+      "printed_page": "not detected; PDF p. 17"
+    },
+    "77 PDF p. 17: 4.3 Mechanisms of Research Design Improvement (563a5931b62cf22b:p17:77:898d24d231d5)": {
+      "section": "77",
+      "pdf_page": 17,
+      "printed_page": "not detected; PDF p. 17"
+    },
+    "78 PDF p. 17: 4.3 Mechanisms of Research Design Improvement (563a5931b62cf22b:p17:78:456a27749726)": {
+      "section": "78",
+      "pdf_page": 17,
+      "printed_page": "not detected; PDF p. 17"
+    },
+    "79 PDF p. 17: 4.3 Mechanisms of Research Design Improvement (563a5931b62cf22b:p17:79:e3ee581cee04)": {
+      "section": "79",
+      "pdf_page": 17,
+      "printed_page": "not detected; PDF p. 17"
+    },
+    "80 PDF p. 17: 4.3 Mechanisms of Research Design Improvement (563a5931b62cf22b:p17:80:3634c5689252)": {
+      "section": "80",
+      "pdf_page": 17,
+      "printed_page": "not detected; PDF p. 17"
+    },
+    "81 PDF p. 17: 4.3 Mechanisms of Research Design Improvement (563a5931b62cf22b:p17:81:06a9de7bf857)": {
+      "section": "81",
+      "pdf_page": 17,
+      "printed_page": "not detected; PDF p. 17"
+    },
+    "82 PDF p. 18: 4.3.1 Representational improvement through articulation (563a5931b62cf22b:p18:82:46463d939f29)": {
+      "section": "82",
+      "pdf_page": 18,
+      "printed_page": "not detected; PDF p. 18"
+    },
+    "83 PDF p. 18: 4.3.1 Representational improvement through articulation (563a5931b62cf22b:p18:83:ef1d735f86c2)": {
+      "section": "83",
+      "pdf_page": 18,
+      "printed_page": "not detected; PDF p. 18"
+    },
+    "84 PDF p. 18: 4.3.2 Substantive improvement through exploration (563a5931b62cf22b:p18:84:566789fa76bf)": {
+      "section": "84",
+      "pdf_page": 18,
+      "printed_page": "not detected; PDF p. 18"
+    },
+    "85 PDF p. 19: 4.3.2 Substantive improvement through exploration (563a5931b62cf22b:p19:85:26f00576180f)": {
+      "section": "85",
+      "pdf_page": 19,
+      "printed_page": "not detected; PDF p. 19"
+    },
+    "86 PDF p. 19: 4.3.2 Substantive improvement through exploration (563a5931b62cf22b:p19:86:5817de02c97f)": {
+      "section": "86",
+      "pdf_page": 19,
+      "printed_page": "not detected; PDF p. 19"
+    },
+    "87 PDF p. 19: 4.3.2 Substantive improvement through exploration (563a5931b62cf22b:p19:87:a780efbd48cd)": {
+      "section": "87",
+      "pdf_page": 19,
+      "printed_page": "not detected; PDF p. 19"
+    },
+    "88 PDF p. 19: 4.3.3 Substantive improvement through refinement (563a5931b62cf22b:p19:88:60738dd3cad6)": {
+      "section": "88",
+      "pdf_page": 19,
+      "printed_page": "not detected; PDF p. 19"
+    },
+    "89 PDF p. 20: 4.3.3 Substantive improvement through refinement (563a5931b62cf22b:p20:89:d74407b4afbf)": {
+      "section": "89",
+      "pdf_page": 20,
+      "printed_page": "not detected; PDF p. 20"
+    },
+    "90 PDF p. 20: 4.3.3 Substantive improvement through refinement (563a5931b62cf22b:p20:90:5513e410fbc4)": {
+      "section": "90",
+      "pdf_page": 20,
+      "printed_page": "not detected; PDF p. 20"
+    },
+    "91 PDF p. 21: 4.3.3 Substantive improvement through refinement (563a5931b62cf22b:p21:91:c75df26932c4)": {
+      "section": "91",
+      "pdf_page": 21,
+      "printed_page": "not detected; PDF p. 21"
+    },
+    "92 PDF p. 21: 4.4 Human Evaluation and Integration as Cross-Cutting Processes (563a5931b62cf22b:p21:92:465460db49bf)": {
+      "section": "92",
+      "pdf_page": 21,
+      "printed_page": "not detected; PDF p. 21"
+    },
+    "93 PDF p. 21: 4.4 Human Evaluation and Integration as Cross-Cutting Processes (563a5931b62cf22b:p21:93:a1034898367f)": {
+      "section": "93",
+      "pdf_page": 21,
+      "printed_page": "not detected; PDF p. 21"
+    },
+    "94 PDF p. 22: 4.5 Conditions and Constraints of Collaborative Improvement (563a5931b62cf22b:p22:94:3c9fceaac9f3)": {
+      "section": "94",
+      "pdf_page": 22,
+      "printed_page": "not detected; PDF p. 22"
+    },
+    "95 PDF p. 22: 4.5.1 Information disclosure and the organization of collaboration (563a5931b62cf22b:p22:95:8182086332af)": {
+      "section": "95",
+      "pdf_page": 22,
+      "printed_page": "not detected; PDF p. 22"
+    },
+    "96 PDF p. 22: 4.5.2 Researcher knowledge and verification capacity (563a5931b62cf22b:p22:96:a5e51f926fbf)": {
+      "section": "96",
+      "pdf_page": 22,
+      "printed_page": "not detected; PDF p. 22"
+    },
+    "97 PDF p. 22: 4.5.3 Methodological and implementation constraints (563a5931b62cf22b:p22:97:6650c20d1106)": {
+      "section": "97",
+      "pdf_page": 22,
+      "printed_page": "not detected; PDF p. 22"
+    },
+    "98 PDF p. 23: 4.5.3 Methodological and implementation constraints (563a5931b62cf22b:p23:98:b042f3d7a148)": {
+      "section": "98",
+      "pdf_page": 23,
+      "printed_page": "not detected; PDF p. 23"
+    },
+    "99 PDF p. 23: 4.6 An Integrative Framework of AI-Assisted Research Design Improvement (563a5931b62cf22b:p23:99:53ff25d5e5c6)": {
+      "section": "99",
+      "pdf_page": 23,
+      "printed_page": "not detected; PDF p. 23"
+    },
+    "100 PDF p. 23: 4.6 An Integrative Framework of AI-Assisted Research Design Improvement (563a5931b62cf22b:p23:100:ac48cc6449d9)": {
+      "section": "100",
+      "pdf_page": 23,
+      "printed_page": "not detected; PDF p. 23"
+    },
+    "101 PDF p. 23: 4.6 An Integrative Framework of AI-Assisted Research Design Improvement (563a5931b62cf22b:p23:101:c26f6dd2f0fb)": {
+      "section": "101",
+      "pdf_page": 23,
+      "printed_page": "not detected; PDF p. 23"
+    },
+    "102 PDF p. 24: 4.6 An Integrative Framework of AI-Assisted Research Design Improvement (563a5931b62cf22b:p24:102:b3e7c6763906)": {
+      "section": "102",
+      "pdf_page": 24,
+      "printed_page": "not detected; PDF p. 24"
+    },
+    "103 PDF p. 24: 4.7 Heterogeneity in the Evaluated Benefits of AI Assistance (563a5931b62cf22b:p24:103:d73f409b9f99)": {
+      "section": "103",
+      "pdf_page": 24,
+      "printed_page": "not detected; PDF p. 24"
+    },
+    "104 PDF p. 24: 4.7 Heterogeneity in the Evaluated Benefits of AI Assistance (563a5931b62cf22b:p24:104:6d0bd2d5d445)": {
+      "section": "104",
+      "pdf_page": 24,
+      "printed_page": "not detected; PDF p. 24"
+    },
+    "105 PDF p. 24: 4.7 Heterogeneity in the Evaluated Benefits of AI Assistance (563a5931b62cf22b:p24:105:eba5ea804dcf)": {
+      "section": "105",
+      "pdf_page": 24,
+      "printed_page": "not detected; PDF p. 24"
+    },
+    "106 PDF p. 24: 4.7 Heterogeneity in the Evaluated Benefits of AI Assistance (563a5931b62cf22b:p24:106:df941173417b)": {
+      "section": "106",
+      "pdf_page": 24,
+      "printed_page": "not detected; PDF p. 24"
+    },
+    "107 PDF p. 24: 4.7 Heterogeneity in the Evaluated Benefits of AI Assistance (563a5931b62cf22b:p24:107:469efa8643a5)": {
+      "section": "107",
+      "pdf_page": 24,
+      "printed_page": "not detected; PDF p. 24"
+    },
+    "108 PDF p. 24: 4.7 Heterogeneity in the Evaluated Benefits of AI Assistance (563a5931b62cf22b:p24:108:163f465ce033)": {
+      "section": "108",
+      "pdf_page": 24,
+      "printed_page": "not detected; PDF p. 24"
+    },
+    "109 PDF p. 24: 4.7 Heterogeneity in the Evaluated Benefits of AI Assistance (563a5931b62cf22b:p24:109:31b676cb7e14)": {
+      "section": "109",
+      "pdf_page": 24,
+      "printed_page": "not detected; PDF p. 24"
+    },
+    "110 PDF p. 24: 4.7 Heterogeneity in the Evaluated Benefits of AI Assistance (563a5931b62cf22b:p24:110:ab36cace4063)": {
+      "section": "110",
+      "pdf_page": 24,
+      "printed_page": "not detected; PDF p. 24"
+    },
+    "111 PDF p. 24: 4.7 Heterogeneity in the Evaluated Benefits of AI Assistance (563a5931b62cf22b:p24:111:d0396ef57389)": {
+      "section": "111",
+      "pdf_page": 24,
+      "printed_page": "not detected; PDF p. 24"
+    },
+    "112 PDF p. 25: 4.7 Heterogeneity in the Evaluated Benefits of AI Assistance (563a5931b62cf22b:p25:112:aafee49d2c58)": {
+      "section": "112",
+      "pdf_page": 25,
+      "printed_page": "not detected; PDF p. 25"
+    },
+    "113 PDF p. 25: 5. Discussion (563a5931b62cf22b:p25:113:a1c5138e7ebf)": {
+      "section": "113",
+      "pdf_page": 25,
+      "printed_page": "not detected; PDF p. 25"
+    },
+    "114 PDF p. 25: 5.1 From Complementary Capabilities to Collaborative Mechanisms (563a5931b62cf22b:p25:114:08e9e5b7bc03)": {
+      "section": "114",
+      "pdf_page": 25,
+      "printed_page": "not detected; PDF p. 25"
+    },
+    "115 PDF p. 25: 5.2 Rethinking AI Augmentation in Scientific Research (563a5931b62cf22b:p25:115:e75649c3ff13)": {
+      "section": "115",
+      "pdf_page": 25,
+      "printed_page": "not detected; PDF p. 25"
+    },
+    "116 PDF p. 26: 5.2 Rethinking AI Augmentation in Scientific Research (563a5931b62cf22b:p26:116:34b59d3900b5)": {
+      "section": "116",
+      "pdf_page": 26,
+      "printed_page": "not detected; PDF p. 26"
+    },
+    "117 PDF p. 26: 5.3 Information Exchange in AI-Mediated Knowledge Production (563a5931b62cf22b:p26:117:e016fa780bf6)": {
+      "section": "117",
+      "pdf_page": 26,
+      "printed_page": "not detected; PDF p. 26"
+    },
+    "118 PDF p. 26: 5.3 Information Exchange in AI-Mediated Knowledge Production (563a5931b62cf22b:p26:118:cfa00b74c169)": {
+      "section": "118",
+      "pdf_page": 26,
+      "printed_page": "not detected; PDF p. 26"
+    },
+    "119 PDF p. 27: 5.4 Policy and Practical Implications (563a5931b62cf22b:p27:119:5a226c8e7e31)": {
+      "section": "119",
+      "pdf_page": 27,
+      "printed_page": "not detected; PDF p. 27"
+    },
+    "120 PDF p. 27: 5.4 Policy and Practical Implications (563a5931b62cf22b:p27:120:609132c56620)": {
+      "section": "120",
+      "pdf_page": 27,
+      "printed_page": "not detected; PDF p. 27"
+    },
+    "121 PDF p. 27: 5.5 Limitations and Future Research (563a5931b62cf22b:p27:121:74460f0ff6da)": {
+      "section": "121",
+      "pdf_page": 27,
+      "printed_page": "not detected; PDF p. 27"
+    },
+    "122 PDF p. 28: 5.5 Limitations and Future Research (563a5931b62cf22b:p28:122:8f2bf6fd9357)": {
+      "section": "122",
+      "pdf_page": 28,
+      "printed_page": "not detected; PDF p. 28"
+    },
+    "123 PDF p. 28: 6. Conclusion (563a5931b62cf22b:p28:123:ebd8f52ac5af)": {
+      "section": "123",
+      "pdf_page": 28,
+      "printed_page": "not detected; PDF p. 28"
+    },
+    "124 PDF p. 29: 6. Conclusion (563a5931b62cf22b:p29:124:996ef31c7812)": {
+      "section": "124",
+      "pdf_page": 29,
+      "printed_page": "not detected; PDF p. 29"
+    },
+    "125 PDF p. 29: 6. Conclusion (563a5931b62cf22b:p29:125:afc469655afa)": {
+      "section": "125",
+      "pdf_page": 29,
+      "printed_page": "not detected; PDF p. 29"
+    }
+  },
+  "bibliography": {
+    "doi": "",
+    "source_id": "sha256:563a5931b62cf22b84120c1917416308f9d48da6d4f2f1facf4d6f923cdd7277",
+    "title": "How Does Generative AI Improve Scientific Research Design? Mechanisms of Human-AI Collaboration",
+    "authors": [
+      "Lijie Zhou",
+      "Junyu Ji",
+      "Peiran Wang",
+      "Xiaoting Xu",
+      "Jiang Li"
+    ],
+    "year": 2026,
+    "publisher": "Not established",
+    "venue": "arXiv",
+    "license": "Not evaluated: local research policy",
+    "registry_endpoint": "",
+    "verified_at": "2026-12-22T07:49:06.418144+00:00",
+    "acceptance_policy": "local_research",
+    "verification_scope": "Audit core metadata matched to local PDF; license and registry not evaluated"
+  },
+  "modification_notice": "Front matter, reference section and trailing matter, repeated margins and extraction noise removed; whitespace/Unicode normalized; page-bounded chunks. Not technical approval.",
+  "content_type": "local_research_source_text"
+}

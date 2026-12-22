@@ -1,0 +1,824 @@
+{
+  "scope": "general",
+  "manufacturer": "Not applicable: scientific research, not manufacturer documentation",
+  "publisher": "Not established",
+  "source_host": "doi.org (resolver; original download host not established)",
+  "document_number": "sha256:4c0859d8b280edd88d0cef0372a3eb130efe2d84ab9bf03eeb308a16d5638ef1",
+  "revision": "Not stated: source identified by DOI or SHA-256",
+  "url": "https://manualmechanic.invalid/local-source/4c0859d8b280edd88d0cef0372a3eb130efe2d84ab9bf03eeb308a16d5638ef1",
+  "source_sha256": "4c0859d8b280edd88d0cef0372a3eb130efe2d84ab9bf03eeb308a16d5638ef1",
+  "rights_status": "local_research_unverified",
+  "applicability": [],
+  "locations": {
+    "1 PDF p. 1: Abstract (4c0859d8b280edd8:p1:1:a2ba4b241ac7)": {
+      "section": "1",
+      "pdf_page": 1,
+      "printed_page": "not detected; PDF p. 1"
+    },
+    "2 PDF p. 1: Abstract (4c0859d8b280edd8:p1:2:2c8ae007e9de)": {
+      "section": "2",
+      "pdf_page": 1,
+      "printed_page": "not detected; PDF p. 1"
+    },
+    "3 PDF p. 1: Abstract (4c0859d8b280edd8:p1:3:993daae7b6d7)": {
+      "section": "3",
+      "pdf_page": 1,
+      "printed_page": "not detected; PDF p. 1"
+    },
+    "4 PDF p. 1: Abstract (4c0859d8b280edd8:p1:4:8ed92c838f3f)": {
+      "section": "4",
+      "pdf_page": 1,
+      "printed_page": "not detected; PDF p. 1"
+    },
+    "5 PDF p. 1: Abstract (4c0859d8b280edd8:p1:5:b759c7b5aecb)": {
+      "section": "5",
+      "pdf_page": 1,
+      "printed_page": "not detected; PDF p. 1"
+    },
+    "6 PDF p. 1: Abstract (4c0859d8b280edd8:p1:6:d28a7521096f)": {
+      "section": "6",
+      "pdf_page": 1,
+      "printed_page": "not detected; PDF p. 1"
+    },
+    "7 PDF p. 1: Abstract (4c0859d8b280edd8:p1:7:dff99bfa389d)": {
+      "section": "7",
+      "pdf_page": 1,
+      "printed_page": "not detected; PDF p. 1"
+    },
+    "8 PDF p. 1: Abstract (4c0859d8b280edd8:p1:8:819d805edfae)": {
+      "section": "8",
+      "pdf_page": 1,
+      "printed_page": "not detected; PDF p. 1"
+    },
+    "9 PDF p. 1: Abstract (4c0859d8b280edd8:p1:9:5e19c53da9f4)": {
+      "section": "9",
+      "pdf_page": 1,
+      "printed_page": "not detected; PDF p. 1"
+    },
+    "10 PDF p. 1: Abstract (4c0859d8b280edd8:p1:10:95de0fec5c2b)": {
+      "section": "10",
+      "pdf_page": 1,
+      "printed_page": "not detected; PDF p. 1"
+    },
+    "11 PDF p. 1: Abstract (4c0859d8b280edd8:p1:11:ae92b4ec5fdd)": {
+      "section": "11",
+      "pdf_page": 1,
+      "printed_page": "not detected; PDF p. 1"
+    },
+    "12 PDF p. 1: Abstract (4c0859d8b280edd8:p1:12:b384e5f8cba3)": {
+      "section": "12",
+      "pdf_page": 1,
+      "printed_page": "not detected; PDF p. 1"
+    },
+    "13 PDF p. 1: Abstract (4c0859d8b280edd8:p1:13:d570e7fa7972)": {
+      "section": "13",
+      "pdf_page": 1,
+      "printed_page": "not detected; PDF p. 1"
+    },
+    "14 PDF p. 1: Abstract (4c0859d8b280edd8:p1:14:7bcc2da54bc5)": {
+      "section": "14",
+      "pdf_page": 1,
+      "printed_page": "not detected; PDF p. 1"
+    },
+    "15 PDF p. 2: Abstract (4c0859d8b280edd8:p2:15:33221ce1dfe3)": {
+      "section": "15",
+      "pdf_page": 2,
+      "printed_page": "not detected; PDF p. 2"
+    },
+    "16 PDF p. 2: Abstract (4c0859d8b280edd8:p2:16:0bab023f2301)": {
+      "section": "16",
+      "pdf_page": 2,
+      "printed_page": "not detected; PDF p. 2"
+    },
+    "17 PDF p. 2: Abstract (4c0859d8b280edd8:p2:17:2a915276fc65)": {
+      "section": "17",
+      "pdf_page": 2,
+      "printed_page": "not detected; PDF p. 2"
+    },
+    "18 PDF p. 2: Abstract (4c0859d8b280edd8:p2:18:a86457720a28)": {
+      "section": "18",
+      "pdf_page": 2,
+      "printed_page": "not detected; PDF p. 2"
+    },
+    "19 PDF p. 2: Abstract (4c0859d8b280edd8:p2:19:c57b0e359f17)": {
+      "section": "19",
+      "pdf_page": 2,
+      "printed_page": "not detected; PDF p. 2"
+    },
+    "20 PDF p. 2: Abstract (4c0859d8b280edd8:p2:20:70716028631e)": {
+      "section": "20",
+      "pdf_page": 2,
+      "printed_page": "not detected; PDF p. 2"
+    },
+    "21 PDF p. 2: Abstract (4c0859d8b280edd8:p2:21:15c405587e73)": {
+      "section": "21",
+      "pdf_page": 2,
+      "printed_page": "not detected; PDF p. 2"
+    },
+    "22 PDF p. 3: Abstract (4c0859d8b280edd8:p3:22:a3156e6b41de)": {
+      "section": "22",
+      "pdf_page": 3,
+      "printed_page": "not detected; PDF p. 3"
+    },
+    "23 PDF p. 3: Abstract (4c0859d8b280edd8:p3:23:a6f9aeeb9ab6)": {
+      "section": "23",
+      "pdf_page": 3,
+      "printed_page": "not detected; PDF p. 3"
+    },
+    "24 PDF p. 3: Abstract (4c0859d8b280edd8:p3:24:8d8c8cce15d0)": {
+      "section": "24",
+      "pdf_page": 3,
+      "printed_page": "not detected; PDF p. 3"
+    },
+    "25 PDF p. 3: Abstract (4c0859d8b280edd8:p3:25:6da62f58d0fb)": {
+      "section": "25",
+      "pdf_page": 3,
+      "printed_page": "not detected; PDF p. 3"
+    },
+    "26 PDF p. 3: Abstract (4c0859d8b280edd8:p3:26:9db9c68233b3)": {
+      "section": "26",
+      "pdf_page": 3,
+      "printed_page": "not detected; PDF p. 3"
+    },
+    "27 PDF p. 3: Abstract (4c0859d8b280edd8:p3:27:b635cae76368)": {
+      "section": "27",
+      "pdf_page": 3,
+      "printed_page": "not detected; PDF p. 3"
+    },
+    "28 PDF p. 3: Abstract (4c0859d8b280edd8:p3:28:e6793bb17da5)": {
+      "section": "28",
+      "pdf_page": 3,
+      "printed_page": "not detected; PDF p. 3"
+    },
+    "29 PDF p. 4: Abstract (4c0859d8b280edd8:p4:29:429c1745a44c)": {
+      "section": "29",
+      "pdf_page": 4,
+      "printed_page": "not detected; PDF p. 4"
+    },
+    "30 PDF p. 4: Abstract (4c0859d8b280edd8:p4:30:f6a673fd37c1)": {
+      "section": "30",
+      "pdf_page": 4,
+      "printed_page": "not detected; PDF p. 4"
+    },
+    "31 PDF p. 4: Abstract (4c0859d8b280edd8:p4:31:b1dfc40978e7)": {
+      "section": "31",
+      "pdf_page": 4,
+      "printed_page": "not detected; PDF p. 4"
+    },
+    "32 PDF p. 4: Abstract (4c0859d8b280edd8:p4:32:c30acba3f70f)": {
+      "section": "32",
+      "pdf_page": 4,
+      "printed_page": "not detected; PDF p. 4"
+    },
+    "33 PDF p. 4: 3.1 Module Ablation of Single-Agent Search (4c0859d8b280edd8:p4:33:2c5b23234e49)": {
+      "section": "33",
+      "pdf_page": 4,
+      "printed_page": "not detected; PDF p. 4"
+    },
+    "34 PDF p. 4: 3.1 Module Ablation of Single-Agent Search (4c0859d8b280edd8:p4:34:79d2fd91e6c8)": {
+      "section": "34",
+      "pdf_page": 4,
+      "printed_page": "not detected; PDF p. 4"
+    },
+    "35 PDF p. 4: 3.1 Module Ablation of Single-Agent Search (4c0859d8b280edd8:p4:35:83d8787de024)": {
+      "section": "35",
+      "pdf_page": 4,
+      "printed_page": "not detected; PDF p. 4"
+    },
+    "36 PDF p. 4: 3.1 Module Ablation of Single-Agent Search (4c0859d8b280edd8:p4:36:741e7c1ec13d)": {
+      "section": "36",
+      "pdf_page": 4,
+      "printed_page": "not detected; PDF p. 4"
+    },
+    "37 PDF p. 4: 3.1 Module Ablation of Single-Agent Search (4c0859d8b280edd8:p4:37:0b57694e371f)": {
+      "section": "37",
+      "pdf_page": 4,
+      "printed_page": "not detected; PDF p. 4"
+    },
+    "38 PDF p. 4: 3.2 Multi-Agent Orchestration (4c0859d8b280edd8:p4:38:234e107372d7)": {
+      "section": "38",
+      "pdf_page": 4,
+      "printed_page": "not detected; PDF p. 4"
+    },
+    "39 PDF p. 5: 3.2 Multi-Agent Orchestration (4c0859d8b280edd8:p5:39:5050149e0934)": {
+      "section": "39",
+      "pdf_page": 5,
+      "printed_page": "not detected; PDF p. 5"
+    },
+    "40 PDF p. 5: 3.2 Multi-Agent Orchestration (4c0859d8b280edd8:p5:40:63f49734d783)": {
+      "section": "40",
+      "pdf_page": 5,
+      "printed_page": "not detected; PDF p. 5"
+    },
+    "41 PDF p. 5: 3.2 Multi-Agent Orchestration (4c0859d8b280edd8:p5:41:857e041e00f1)": {
+      "section": "41",
+      "pdf_page": 5,
+      "printed_page": "not detected; PDF p. 5"
+    },
+    "42 PDF p. 5: 3.2 Multi-Agent Orchestration (4c0859d8b280edd8:p5:42:57070cb0263b)": {
+      "section": "42",
+      "pdf_page": 5,
+      "printed_page": "not detected; PDF p. 5"
+    },
+    "43 PDF p. 5: 3.2 Multi-Agent Orchestration (4c0859d8b280edd8:p5:43:3398ee6023e4)": {
+      "section": "43",
+      "pdf_page": 5,
+      "printed_page": "not detected; PDF p. 5"
+    },
+    "44 PDF p. 5: 3.2 Multi-Agent Orchestration (4c0859d8b280edd8:p5:44:2c42b8852e52)": {
+      "section": "44",
+      "pdf_page": 5,
+      "printed_page": "not detected; PDF p. 5"
+    },
+    "45 PDF p. 5: 3.2 Multi-Agent Orchestration (4c0859d8b280edd8:p5:45:8c183a514070)": {
+      "section": "45",
+      "pdf_page": 5,
+      "printed_page": "not detected; PDF p. 5"
+    },
+    "46 PDF p. 5: 3.2 Multi-Agent Orchestration (4c0859d8b280edd8:p5:46:fa8cb8e7c993)": {
+      "section": "46",
+      "pdf_page": 5,
+      "printed_page": "not detected; PDF p. 5"
+    },
+    "47 PDF p. 5: 3.2 Multi-Agent Orchestration (4c0859d8b280edd8:p5:47:6b42cba50842)": {
+      "section": "47",
+      "pdf_page": 5,
+      "printed_page": "not detected; PDF p. 5"
+    },
+    "48 PDF p. 5: 3.2 Multi-Agent Orchestration (4c0859d8b280edd8:p5:48:7a61c1f192ba)": {
+      "section": "48",
+      "pdf_page": 5,
+      "printed_page": "not detected; PDF p. 5"
+    },
+    "49 PDF p. 5: 3.2 Multi-Agent Orchestration (4c0859d8b280edd8:p5:49:343a909e2324)": {
+      "section": "49",
+      "pdf_page": 5,
+      "printed_page": "not detected; PDF p. 5"
+    },
+    "50 PDF p. 5: 3.2 Multi-Agent Orchestration (4c0859d8b280edd8:p5:50:cf736d683f8c)": {
+      "section": "50",
+      "pdf_page": 5,
+      "printed_page": "not detected; PDF p. 5"
+    },
+    "51 PDF p. 5: 3.2 Multi-Agent Orchestration (4c0859d8b280edd8:p5:51:741141282ef4)": {
+      "section": "51",
+      "pdf_page": 5,
+      "printed_page": "not detected; PDF p. 5"
+    },
+    "52 PDF p. 5: 3.2 Multi-Agent Orchestration (4c0859d8b280edd8:p5:52:cbaaeab7b1a8)": {
+      "section": "52",
+      "pdf_page": 5,
+      "printed_page": "not detected; PDF p. 5"
+    },
+    "53 PDF p. 6: 3.2 Multi-Agent Orchestration (4c0859d8b280edd8:p6:53:ebe1ce8fd4ee)": {
+      "section": "53",
+      "pdf_page": 6,
+      "printed_page": "not detected; PDF p. 6"
+    },
+    "54 PDF p. 6: 3.2 Multi-Agent Orchestration (4c0859d8b280edd8:p6:54:cb01b8780739)": {
+      "section": "54",
+      "pdf_page": 6,
+      "printed_page": "not detected; PDF p. 6"
+    },
+    "55 PDF p. 6: 3.2 Multi-Agent Orchestration (4c0859d8b280edd8:p6:55:c98664f856e6)": {
+      "section": "55",
+      "pdf_page": 6,
+      "printed_page": "not detected; PDF p. 6"
+    },
+    "56 PDF p. 6: 4.1 Directive Divergence (4c0859d8b280edd8:p6:56:36778ea4b65f)": {
+      "section": "56",
+      "pdf_page": 6,
+      "printed_page": "not detected; PDF p. 6"
+    },
+    "57 PDF p. 6: 4.2 Selective Convergence (4c0859d8b280edd8:p6:57:02153b449ba7)": {
+      "section": "57",
+      "pdf_page": 6,
+      "printed_page": "not detected; PDF p. 6"
+    },
+    "58 PDF p. 6: 4.2 Selective Convergence (4c0859d8b280edd8:p6:58:dd5f522bb2e8)": {
+      "section": "58",
+      "pdf_page": 6,
+      "printed_page": "not detected; PDF p. 6"
+    },
+    "59 PDF p. 6: 4.2 Selective Convergence (4c0859d8b280edd8:p6:59:d2f8b74c74fe)": {
+      "section": "59",
+      "pdf_page": 6,
+      "printed_page": "not detected; PDF p. 6"
+    },
+    "60 PDF p. 6: 4.2 Selective Convergence (4c0859d8b280edd8:p6:60:1f1812bdb01d)": {
+      "section": "60",
+      "pdf_page": 6,
+      "printed_page": "not detected; PDF p. 6"
+    },
+    "61 PDF p. 7: 4.2 Selective Convergence (4c0859d8b280edd8:p7:61:8cb439fe4243)": {
+      "section": "61",
+      "pdf_page": 7,
+      "printed_page": "not detected; PDF p. 7"
+    },
+    "62 PDF p. 7: 4.2 Selective Convergence (4c0859d8b280edd8:p7:62:4962c7c46e8e)": {
+      "section": "62",
+      "pdf_page": 7,
+      "printed_page": "not detected; PDF p. 7"
+    },
+    "63 PDF p. 7: 4.2 Selective Convergence (4c0859d8b280edd8:p7:63:75b41fe9c6d9)": {
+      "section": "63",
+      "pdf_page": 7,
+      "printed_page": "not detected; PDF p. 7"
+    },
+    "64 PDF p. 7: 5.1 Experimental Setup (4c0859d8b280edd8:p7:64:ddbf329b00ed)": {
+      "section": "64",
+      "pdf_page": 7,
+      "printed_page": "not detected; PDF p. 7"
+    },
+    "65 PDF p. 7: 5.1 Experimental Setup (4c0859d8b280edd8:p7:65:e68489d220db)": {
+      "section": "65",
+      "pdf_page": 7,
+      "printed_page": "not detected; PDF p. 7"
+    },
+    "66 PDF p. 7: 5.1 Experimental Setup (4c0859d8b280edd8:p7:66:134998c4f11c)": {
+      "section": "66",
+      "pdf_page": 7,
+      "printed_page": "not detected; PDF p. 7"
+    },
+    "67 PDF p. 7: 5.2 Main Results (4c0859d8b280edd8:p7:67:578ddfaf2df2)": {
+      "section": "67",
+      "pdf_page": 7,
+      "printed_page": "not detected; PDF p. 7"
+    },
+    "68 PDF p. 7: 5.2 Main Results (4c0859d8b280edd8:p7:68:43c58c8d738d)": {
+      "section": "68",
+      "pdf_page": 7,
+      "printed_page": "not detected; PDF p. 7"
+    },
+    "69 PDF p. 7: 5.2 Main Results (4c0859d8b280edd8:p7:69:4d9975afb18f)": {
+      "section": "69",
+      "pdf_page": 7,
+      "printed_page": "not detected; PDF p. 7"
+    },
+    "70 PDF p. 7: 5.2 Main Results (4c0859d8b280edd8:p7:70:ee1c1a583fe0)": {
+      "section": "70",
+      "pdf_page": 7,
+      "printed_page": "not detected; PDF p. 7"
+    },
+    "71 PDF p. 7: 5.2 Main Results (4c0859d8b280edd8:p7:71:28bdc9cd1686)": {
+      "section": "71",
+      "pdf_page": 7,
+      "printed_page": "not detected; PDF p. 7"
+    },
+    "72 PDF p. 8: 5.2 Main Results (4c0859d8b280edd8:p8:72:ee52ea488f2f)": {
+      "section": "72",
+      "pdf_page": 8,
+      "printed_page": "not detected; PDF p. 8"
+    },
+    "73 PDF p. 8: 5.2 Main Results (4c0859d8b280edd8:p8:73:735fe753fc2f)": {
+      "section": "73",
+      "pdf_page": 8,
+      "printed_page": "not detected; PDF p. 8"
+    },
+    "74 PDF p. 8: 5.2 Main Results (4c0859d8b280edd8:p8:74:906d3f8bc8c7)": {
+      "section": "74",
+      "pdf_page": 8,
+      "printed_page": "not detected; PDF p. 8"
+    },
+    "75 PDF p. 8: 5.2 Main Results (4c0859d8b280edd8:p8:75:b0a42eafaefa)": {
+      "section": "75",
+      "pdf_page": 8,
+      "printed_page": "not detected; PDF p. 8"
+    },
+    "76 PDF p. 8: 5.2 Main Results (4c0859d8b280edd8:p8:76:c6aedb4b636b)": {
+      "section": "76",
+      "pdf_page": 8,
+      "printed_page": "not detected; PDF p. 8"
+    },
+    "77 PDF p. 8: 5.2 Main Results (4c0859d8b280edd8:p8:77:d23ecc524368)": {
+      "section": "77",
+      "pdf_page": 8,
+      "printed_page": "not detected; PDF p. 8"
+    },
+    "78 PDF p. 8: 5.2 Main Results (4c0859d8b280edd8:p8:78:fe59cbd4068a)": {
+      "section": "78",
+      "pdf_page": 8,
+      "printed_page": "not detected; PDF p. 8"
+    },
+    "79 PDF p. 8: 5.2 Main Results (4c0859d8b280edd8:p8:79:3230315402d3)": {
+      "section": "79",
+      "pdf_page": 8,
+      "printed_page": "not detected; PDF p. 8"
+    },
+    "80 PDF p. 8: 5.2 Main Results (4c0859d8b280edd8:p8:80:06a2f1223dcc)": {
+      "section": "80",
+      "pdf_page": 8,
+      "printed_page": "not detected; PDF p. 8"
+    },
+    "81 PDF p. 8: 5.2 Main Results (4c0859d8b280edd8:p8:81:ad84f3c01a5b)": {
+      "section": "81",
+      "pdf_page": 8,
+      "printed_page": "not detected; PDF p. 8"
+    },
+    "82 PDF p. 8: 5.2 Main Results (4c0859d8b280edd8:p8:82:7dd4849483fa)": {
+      "section": "82",
+      "pdf_page": 8,
+      "printed_page": "not detected; PDF p. 8"
+    },
+    "83 PDF p. 8: 5.2 Main Results (4c0859d8b280edd8:p8:83:587cbe44694a)": {
+      "section": "83",
+      "pdf_page": 8,
+      "printed_page": "not detected; PDF p. 8"
+    },
+    "84 PDF p. 8: 5.2 Main Results (4c0859d8b280edd8:p8:84:6cdad7e710ac)": {
+      "section": "84",
+      "pdf_page": 8,
+      "printed_page": "not detected; PDF p. 8"
+    },
+    "85 PDF p. 8: 5.2 Main Results (4c0859d8b280edd8:p8:85:cc49f7186d65)": {
+      "section": "85",
+      "pdf_page": 8,
+      "printed_page": "not detected; PDF p. 8"
+    },
+    "86 PDF p. 8: 5.2 Main Results (4c0859d8b280edd8:p8:86:d144518de438)": {
+      "section": "86",
+      "pdf_page": 8,
+      "printed_page": "not detected; PDF p. 8"
+    },
+    "87 PDF p. 8: 5.2 Main Results (4c0859d8b280edd8:p8:87:c0e10378a957)": {
+      "section": "87",
+      "pdf_page": 8,
+      "printed_page": "not detected; PDF p. 8"
+    },
+    "88 PDF p. 8: 5.2 Main Results (4c0859d8b280edd8:p8:88:8d5e223cdebc)": {
+      "section": "88",
+      "pdf_page": 8,
+      "printed_page": "not detected; PDF p. 8"
+    },
+    "89 PDF p. 8: 5.2 Main Results (4c0859d8b280edd8:p8:89:a629551d84b6)": {
+      "section": "89",
+      "pdf_page": 8,
+      "printed_page": "not detected; PDF p. 8"
+    },
+    "90 PDF p. 8: 5.2 Main Results (4c0859d8b280edd8:p8:90:b8bb48ab746b)": {
+      "section": "90",
+      "pdf_page": 8,
+      "printed_page": "not detected; PDF p. 8"
+    },
+    "91 PDF p. 8: 5.2 Main Results (4c0859d8b280edd8:p8:91:1c92fa69f941)": {
+      "section": "91",
+      "pdf_page": 8,
+      "printed_page": "not detected; PDF p. 8"
+    },
+    "92 PDF p. 8: 5.2 Main Results (4c0859d8b280edd8:p8:92:9bb5d010a79e)": {
+      "section": "92",
+      "pdf_page": 8,
+      "printed_page": "not detected; PDF p. 8"
+    },
+    "93 PDF p. 8: 5.2 Main Results (4c0859d8b280edd8:p8:93:6f0ed47ec0e2)": {
+      "section": "93",
+      "pdf_page": 8,
+      "printed_page": "not detected; PDF p. 8"
+    },
+    "94 PDF p. 8: 5.2 Main Results (4c0859d8b280edd8:p8:94:473675ed16d0)": {
+      "section": "94",
+      "pdf_page": 8,
+      "printed_page": "not detected; PDF p. 8"
+    },
+    "95 PDF p. 8: 5.2 Main Results (4c0859d8b280edd8:p8:95:b1e70133a51f)": {
+      "section": "95",
+      "pdf_page": 8,
+      "printed_page": "not detected; PDF p. 8"
+    },
+    "96 PDF p. 8: 5.2 Main Results (4c0859d8b280edd8:p8:96:234519451823)": {
+      "section": "96",
+      "pdf_page": 8,
+      "printed_page": "not detected; PDF p. 8"
+    },
+    "97 PDF p. 8: 5.2 Main Results (4c0859d8b280edd8:p8:97:98dfbbf496cc)": {
+      "section": "97",
+      "pdf_page": 8,
+      "printed_page": "not detected; PDF p. 8"
+    },
+    "98 PDF p. 8: 5.2 Main Results (4c0859d8b280edd8:p8:98:f748f2b8ec81)": {
+      "section": "98",
+      "pdf_page": 8,
+      "printed_page": "not detected; PDF p. 8"
+    },
+    "99 PDF p. 8: 5.2 Main Results (4c0859d8b280edd8:p8:99:4111ab9eed28)": {
+      "section": "99",
+      "pdf_page": 8,
+      "printed_page": "not detected; PDF p. 8"
+    },
+    "100 PDF p. 8: 5.2 Main Results (4c0859d8b280edd8:p8:100:f4a866231458)": {
+      "section": "100",
+      "pdf_page": 8,
+      "printed_page": "not detected; PDF p. 8"
+    },
+    "101 PDF p. 8: 5.2 Main Results (4c0859d8b280edd8:p8:101:5e5b5fa0d4ef)": {
+      "section": "101",
+      "pdf_page": 8,
+      "printed_page": "not detected; PDF p. 8"
+    },
+    "102 PDF p. 8: 5.2 Main Results (4c0859d8b280edd8:p8:102:99da2bdf0227)": {
+      "section": "102",
+      "pdf_page": 8,
+      "printed_page": "not detected; PDF p. 8"
+    },
+    "103 PDF p. 8: 5.2 Main Results (4c0859d8b280edd8:p8:103:5d0d9f2f70c5)": {
+      "section": "103",
+      "pdf_page": 8,
+      "printed_page": "not detected; PDF p. 8"
+    },
+    "104 PDF p. 8: 5.3 Effects of Directive Divergence (4c0859d8b280edd8:p8:104:2be4e7789fa3)": {
+      "section": "104",
+      "pdf_page": 8,
+      "printed_page": "not detected; PDF p. 8"
+    },
+    "105 PDF p. 9: 5.3 Effects of Directive Divergence (4c0859d8b280edd8:p9:105:5ab41389e822)": {
+      "section": "105",
+      "pdf_page": 9,
+      "printed_page": "not detected; PDF p. 9"
+    },
+    "106 PDF p. 9: 5.3 Effects of Directive Divergence (4c0859d8b280edd8:p9:106:927154c15760)": {
+      "section": "106",
+      "pdf_page": 9,
+      "printed_page": "not detected; PDF p. 9"
+    },
+    "107 PDF p. 9: 5.3 Effects of Directive Divergence (4c0859d8b280edd8:p9:107:ff254206b0f3)": {
+      "section": "107",
+      "pdf_page": 9,
+      "printed_page": "not detected; PDF p. 9"
+    },
+    "108 PDF p. 9: 5.4 Effects of Selective Convergence (4c0859d8b280edd8:p9:108:9393ec5106f0)": {
+      "section": "108",
+      "pdf_page": 9,
+      "printed_page": "not detected; PDF p. 9"
+    },
+    "109 PDF p. 9: 5.4 Effects of Selective Convergence (4c0859d8b280edd8:p9:109:80c1615bd284)": {
+      "section": "109",
+      "pdf_page": 9,
+      "printed_page": "not detected; PDF p. 9"
+    },
+    "110 PDF p. 9: 5.4 Effects of Selective Convergence (4c0859d8b280edd8:p9:110:bf26039a6c87)": {
+      "section": "110",
+      "pdf_page": 9,
+      "printed_page": "not detected; PDF p. 9"
+    },
+    "111 PDF p. 9: 5.4 Effects of Selective Convergence (4c0859d8b280edd8:p9:111:066d9e62562a)": {
+      "section": "111",
+      "pdf_page": 9,
+      "printed_page": "not detected; PDF p. 9"
+    },
+    "112 PDF p. 9: 5.4 Effects of Selective Convergence (4c0859d8b280edd8:p9:112:28c3e76915a9)": {
+      "section": "112",
+      "pdf_page": 9,
+      "printed_page": "not detected; PDF p. 9"
+    },
+    "113 PDF p. 9: 5.4 Effects of Selective Convergence (4c0859d8b280edd8:p9:113:58c367bd8904)": {
+      "section": "113",
+      "pdf_page": 9,
+      "printed_page": "not detected; PDF p. 9"
+    },
+    "114 PDF p. 9: 5.4 Effects of Selective Convergence (4c0859d8b280edd8:p9:114:4f37575d7b2f)": {
+      "section": "114",
+      "pdf_page": 9,
+      "printed_page": "not detected; PDF p. 9"
+    },
+    "115 PDF p. 9: 5.4 Effects of Selective Convergence (4c0859d8b280edd8:p9:115:80e6e578f521)": {
+      "section": "115",
+      "pdf_page": 9,
+      "printed_page": "not detected; PDF p. 9"
+    },
+    "116 PDF p. 9: 5.4 Effects of Selective Convergence (4c0859d8b280edd8:p9:116:8af4dbe50c3e)": {
+      "section": "116",
+      "pdf_page": 9,
+      "printed_page": "not detected; PDF p. 9"
+    },
+    "117 PDF p. 9: 5.4 Effects of Selective Convergence (4c0859d8b280edd8:p9:117:bcf0bc282e73)": {
+      "section": "117",
+      "pdf_page": 9,
+      "printed_page": "not detected; PDF p. 9"
+    },
+    "118 PDF p. 9: 5.4 Effects of Selective Convergence (4c0859d8b280edd8:p9:118:beedde4457ce)": {
+      "section": "118",
+      "pdf_page": 9,
+      "printed_page": "not detected; PDF p. 9"
+    },
+    "119 PDF p. 9: 5.4 Effects of Selective Convergence (4c0859d8b280edd8:p9:119:a28fbff819d8)": {
+      "section": "119",
+      "pdf_page": 9,
+      "printed_page": "not detected; PDF p. 9"
+    },
+    "120 PDF p. 9: 5.4 Effects of Selective Convergence (4c0859d8b280edd8:p9:120:fd6d701258b4)": {
+      "section": "120",
+      "pdf_page": 9,
+      "printed_page": "not detected; PDF p. 9"
+    },
+    "121 PDF p. 9: 5.4 Effects of Selective Convergence (4c0859d8b280edd8:p9:121:3ced578347de)": {
+      "section": "121",
+      "pdf_page": 9,
+      "printed_page": "not detected; PDF p. 9"
+    },
+    "122 PDF p. 9: 5.4 Effects of Selective Convergence (4c0859d8b280edd8:p9:122:7b28ce5d20f0)": {
+      "section": "122",
+      "pdf_page": 9,
+      "printed_page": "not detected; PDF p. 9"
+    },
+    "123 PDF p. 9: 5.4 Effects of Selective Convergence (4c0859d8b280edd8:p9:123:b94a57fe6f47)": {
+      "section": "123",
+      "pdf_page": 9,
+      "printed_page": "not detected; PDF p. 9"
+    },
+    "124 PDF p. 9: 5.4 Effects of Selective Convergence (4c0859d8b280edd8:p9:124:f4226deb3519)": {
+      "section": "124",
+      "pdf_page": 9,
+      "printed_page": "not detected; PDF p. 9"
+    },
+    "125 PDF p. 9: 5.4 Effects of Selective Convergence (4c0859d8b280edd8:p9:125:eeda2db09303)": {
+      "section": "125",
+      "pdf_page": 9,
+      "printed_page": "not detected; PDF p. 9"
+    },
+    "126 PDF p. 9: 5.4 Effects of Selective Convergence (4c0859d8b280edd8:p9:126:84158fe85ba7)": {
+      "section": "126",
+      "pdf_page": 9,
+      "printed_page": "not detected; PDF p. 9"
+    },
+    "127 PDF p. 9: 5.4 Effects of Selective Convergence (4c0859d8b280edd8:p9:127:23c66a91d45c)": {
+      "section": "127",
+      "pdf_page": 9,
+      "printed_page": "not detected; PDF p. 9"
+    },
+    "128 PDF p. 10: 5.4 Effects of Selective Convergence (4c0859d8b280edd8:p10:128:f063eddeeb58)": {
+      "section": "128",
+      "pdf_page": 10,
+      "printed_page": "not detected; PDF p. 10"
+    },
+    "129 PDF p. 10: 5.4 Effects of Selective Convergence (4c0859d8b280edd8:p10:129:f23628357f23)": {
+      "section": "129",
+      "pdf_page": 10,
+      "printed_page": "not detected; PDF p. 10"
+    },
+    "130 PDF p. 10: 5.5 Scaling Search Width and Depth (4c0859d8b280edd8:p10:130:f667c2f41f1e)": {
+      "section": "130",
+      "pdf_page": 10,
+      "printed_page": "not detected; PDF p. 10"
+    },
+    "131 PDF p. 10: 5.5 Scaling Search Width and Depth (4c0859d8b280edd8:p10:131:90d45f5b6be0)": {
+      "section": "131",
+      "pdf_page": 10,
+      "printed_page": "not detected; PDF p. 10"
+    },
+    "132 PDF p. 10: 5.5 Scaling Search Width and Depth (4c0859d8b280edd8:p10:132:272724e06bd0)": {
+      "section": "132",
+      "pdf_page": 10,
+      "printed_page": "not detected; PDF p. 10"
+    },
+    "133 PDF p. 10: 5.5 Scaling Search Width and Depth (4c0859d8b280edd8:p10:133:eac8e4cb6443)": {
+      "section": "133",
+      "pdf_page": 10,
+      "printed_page": "not detected; PDF p. 10"
+    },
+    "134 PDF p. 10: 5.5 Scaling Search Width and Depth (4c0859d8b280edd8:p10:134:dd97bee0a03c)": {
+      "section": "134",
+      "pdf_page": 10,
+      "printed_page": "not detected; PDF p. 10"
+    },
+    "135 PDF p. 10: 5.5 Scaling Search Width and Depth (4c0859d8b280edd8:p10:135:ea07712079a6)": {
+      "section": "135",
+      "pdf_page": 10,
+      "printed_page": "not detected; PDF p. 10"
+    },
+    "136 PDF p. 10: 5.5 Scaling Search Width and Depth (4c0859d8b280edd8:p10:136:b36cb391cde3)": {
+      "section": "136",
+      "pdf_page": 10,
+      "printed_page": "not detected; PDF p. 10"
+    },
+    "137 PDF p. 10: 5.5 Scaling Search Width and Depth (4c0859d8b280edd8:p10:137:43541b28f4eb)": {
+      "section": "137",
+      "pdf_page": 10,
+      "printed_page": "not detected; PDF p. 10"
+    },
+    "138 PDF p. 10: 5.5 Scaling Search Width and Depth (4c0859d8b280edd8:p10:138:90d45f5b6be0)": {
+      "section": "138",
+      "pdf_page": 10,
+      "printed_page": "not detected; PDF p. 10"
+    },
+    "139 PDF p. 10: 5.5 Scaling Search Width and Depth (4c0859d8b280edd8:p10:139:272724e06bd0)": {
+      "section": "139",
+      "pdf_page": 10,
+      "printed_page": "not detected; PDF p. 10"
+    },
+    "140 PDF p. 10: 5.5 Scaling Search Width and Depth (4c0859d8b280edd8:p10:140:db67b99e305b)": {
+      "section": "140",
+      "pdf_page": 10,
+      "printed_page": "not detected; PDF p. 10"
+    },
+    "141 PDF p. 10: 5.5 Scaling Search Width and Depth (4c0859d8b280edd8:p10:141:4ddefbf64452)": {
+      "section": "141",
+      "pdf_page": 10,
+      "printed_page": "not detected; PDF p. 10"
+    },
+    "142 PDF p. 10: 5.5 Scaling Search Width and Depth (4c0859d8b280edd8:p10:142:f50407a77915)": {
+      "section": "142",
+      "pdf_page": 10,
+      "printed_page": "not detected; PDF p. 10"
+    },
+    "143 PDF p. 10: 5.5 Scaling Search Width and Depth (4c0859d8b280edd8:p10:143:1d41d990dd8f)": {
+      "section": "143",
+      "pdf_page": 10,
+      "printed_page": "not detected; PDF p. 10"
+    },
+    "144 PDF p. 10: 5.5 Scaling Search Width and Depth (4c0859d8b280edd8:p10:144:3674aa499537)": {
+      "section": "144",
+      "pdf_page": 10,
+      "printed_page": "not detected; PDF p. 10"
+    },
+    "145 PDF p. 10: 5.5 Scaling Search Width and Depth (4c0859d8b280edd8:p10:145:49bf8d359fa1)": {
+      "section": "145",
+      "pdf_page": 10,
+      "printed_page": "not detected; PDF p. 10"
+    },
+    "146 PDF p. 10: 5.5 Scaling Search Width and Depth (4c0859d8b280edd8:p10:146:5c0254825601)": {
+      "section": "146",
+      "pdf_page": 10,
+      "printed_page": "not detected; PDF p. 10"
+    },
+    "147 PDF p. 10: 5.5 Scaling Search Width and Depth (4c0859d8b280edd8:p10:147:c3bf7bf60f69)": {
+      "section": "147",
+      "pdf_page": 10,
+      "printed_page": "not detected; PDF p. 10"
+    },
+    "148 PDF p. 10: 5.5 Scaling Search Width and Depth (4c0859d8b280edd8:p10:148:69ed3ea1cc2d)": {
+      "section": "148",
+      "pdf_page": 10,
+      "printed_page": "not detected; PDF p. 10"
+    },
+    "149 PDF p. 10: 5.5 Scaling Search Width and Depth (4c0859d8b280edd8:p10:149:d5e8baddb2d9)": {
+      "section": "149",
+      "pdf_page": 10,
+      "printed_page": "not detected; PDF p. 10"
+    },
+    "150 PDF p. 10: 5.5 Scaling Search Width and Depth (4c0859d8b280edd8:p10:150:3b03d6318e57)": {
+      "section": "150",
+      "pdf_page": 10,
+      "printed_page": "not detected; PDF p. 10"
+    },
+    "151 PDF p. 10: 5.5 Scaling Search Width and Depth (4c0859d8b280edd8:p10:151:3685dc8989ba)": {
+      "section": "151",
+      "pdf_page": 10,
+      "printed_page": "not detected; PDF p. 10"
+    },
+    "152 PDF p. 10: 5.5 Scaling Search Width and Depth (4c0859d8b280edd8:p10:152:103a0e746a63)": {
+      "section": "152",
+      "pdf_page": 10,
+      "printed_page": "not detected; PDF p. 10"
+    },
+    "153 PDF p. 10: 5.5 Scaling Search Width and Depth (4c0859d8b280edd8:p10:153:62252b15a66e)": {
+      "section": "153",
+      "pdf_page": 10,
+      "printed_page": "not detected; PDF p. 10"
+    },
+    "154 PDF p. 10: 5.5 Scaling Search Width and Depth (4c0859d8b280edd8:p10:154:fc30c9666381)": {
+      "section": "154",
+      "pdf_page": 10,
+      "printed_page": "not detected; PDF p. 10"
+    },
+    "155 PDF p. 10: 5.5 Scaling Search Width and Depth (4c0859d8b280edd8:p10:155:95c0ece8788e)": {
+      "section": "155",
+      "pdf_page": 10,
+      "printed_page": "not detected; PDF p. 10"
+    }
+  },
+  "bibliography": {
+    "doi": "",
+    "source_id": "sha256:4c0859d8b280edd88d0cef0372a3eb130efe2d84ab9bf03eeb308a16d5638ef1",
+    "title": "Polyphonic Agents: Scaling Multi-Agent Automated Discovery with Directive Divergence and Selective Convergence",
+    "authors": [
+      "Yihong Tang",
+      "Guilong Li",
+      "Chunwei Yang",
+      "Fengjie Liang",
+      "Junlin He",
+      "Ao Qu",
+      "Weipeng Deng",
+      "Dingyi Zhuang",
+      "Zihan Wang",
+      "Chuanyang Jin",
+      "Haolun Wu",
+      "Tong Nie",
+      "Sicong Jiang",
+      "Yu Tang",
+      "Bang Liu",
+      "Lijun Sun",
+      "Issam H. Laradji",
+      "Spandana Gella"
+    ],
+    "year": 2026,
+    "publisher": "Not established",
+    "venue": "arXiv",
+    "license": "Not evaluated: local research policy",
+    "registry_endpoint": "",
+    "verified_at": "2026-12-22T07:49:01.113213+00:00",
+    "acceptance_policy": "local_research",
+    "verification_scope": "Audit core metadata matched to local PDF; license and registry not evaluated"
+  },
+  "modification_notice": "Front matter, reference section and trailing matter, repeated margins and extraction noise removed; whitespace/Unicode normalized; page-bounded chunks. Not technical approval.",
+  "content_type": "local_research_source_text"
+}

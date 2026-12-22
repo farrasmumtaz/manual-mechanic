@@ -1,0 +1,82 @@
+{
+  "baseline": "815ddfc",
+  "scope": "ISOLATED_NEW50_FUNCTIONAL_SCALABILITY_PILOT_ONLY",
+  "selection": "Purposive title-screened industrial maintenance/fault diagnosis plus supporting AI/RAG/governance; not random representative sample. Original dataset category labels not trusted as relevance proof.",
+  "selected_papers": 50,
+  "accepted_papers": 43,
+  "held_papers": 7,
+  "hold_reasons": {
+    "CORE_PUBLICATION_YEAR_NOT_CONFIRMED": 5,
+    "CORE_AUTHORS_NOT_CONFIRMED_IN_PDF": 2
+  },
+  "accepted_pdf_pages": 908,
+  "extracted_chunks": 10407,
+  "indexed_scientific_chunks": 3210,
+  "quarantined_chunks": 7197,
+  "within_pilot_duplicate_chunks": 0,
+  "cross_corpus_matching_chunk_hashes": 0,
+  "indexed_text_utf8_bytes": 1641306,
+  "manual_chunks": 49,
+  "isolated_total_indexed": 3259,
+  "all_accepted_without_doi": true,
+  "old_corpus_reprocessed": false,
+  "old_corpus_reindexed_or_combined": false,
+  "pipeline_source_changes": false,
+  "unit_tests_repeated": false,
+  "historical_baseline_unit_tests": 55,
+  "backend_build_repeated": false,
+  "verification": [
+    "50 CSV/JSONL records agree across supplied fields",
+    "50 selected PDF hashes verified before and after processing",
+    "All10407 chunk citation spans revalidated",
+    "Actual C3 research retrieval and technical/unsupported abstention PASS",
+    "Actual C3 rebuild idempotent; manual/staging hashes unchanged",
+    "Two actual retrieved scientific evidence quotes validated; cross-case references rejected"
+  ],
+  "provider_calls": 0,
+  "production_ingestion": false,
+  "new_metadata_rows": 5000,
+  "metadata_overlap_papers": 1,
+  "new50_overlap_papers": 0,
+  "coverage": [
+    {
+      "domain": "core_hydraulics",
+      "selected": 1,
+      "accepted": 0,
+      "held": 1,
+      "extracted_chunks": 0,
+      "indexed_chunks": 0,
+      "quarantined_chunks": 0
+    },
+    {
+      "domain": "supporting_ai_rag_governance_procurement",
+      "selected": 26,
+      "accepted": 25,
+      "held": 1,
+      "extracted_chunks": 5177,
+      "indexed_chunks": 1652,
+      "quarantined_chunks": 3525
+    },
+    {
+      "domain": "supporting_maintenance_methods",
+      "selected": 23,
+      "accepted": 18,
+      "held": 5,
+      "extracted_chunks": 5230,
+      "indexed_chunks": 1558,
+      "quarantined_chunks": 3672
+    }
+  ],
+  "quarantine_reasons_overlapping": {
+    "TABLE_FIGURE_EQUATION_PAGE_NOT_VISUALLY_VERIFIED": 789,
+    "MATHEMATICAL_LAYOUT_NOT_VERIFIED": 3922,
+    "LOW_QUALITY_OR_FRAGMENTARY_TEXT": 5869,
+    "NUMERIC_ROW_LAYOUT_NOT_VERIFIED": 1710
+  },
+  "limitations": [
+    "7 core metadata holds:4 PDF fronts contain no four-digit year;1 shows2022 versus supplied2026.2 author display-name mismatches (initials and corrupted accent encoding). No gate relaxed.",
+    "Pypdf emitted malformed-object/hex/font warnings; provenance is validated against extracted page text, not certified visual reconstruction.7197 chunks await layout/quality review.",
+    "The4950 unselected PDFs were not extracted or rehashed. Global overlap uses supplied metadata hashes/DOIs/titles; selected50 verified against bytes.",
+    "No throughput/peak-memory measurement or5000-document capacity claim; no old science combined-index claim."
+  ]
+}

@@ -1,0 +1,1969 @@
+{
+  "slug": "paper_1c96486299e62dea3e16",
+  "title": "ASPECT: Agent-Specific Parameter-Efficient Core Tuning for Multi-Agent LLM Workflows",
+  "scope": "general",
+  "manufacturer": "Not applicable: scientific research, not manufacturer documentation",
+  "publisher": "Not established",
+  "source_host": "doi.org (resolver; original download host not established)",
+  "document_number": "sha256:f435839c0b83f31c912cf737914885d8375335e54375da44172fb194e0972d1c",
+  "revision": "Not stated: source identified by DOI or SHA-256",
+  "url": "https://manualmechanic.invalid/local-source/f435839c0b83f31c912cf737914885d8375335e54375da44172fb194e0972d1c",
+  "source_sha256": "f435839c0b83f31c912cf737914885d8375335e54375da44172fb194e0972d1c",
+  "rights_status": "local_research_unverified",
+  "applicability": [],
+  "bibliography": {
+    "doi": "",
+    "source_id": "sha256:f435839c0b83f31c912cf737914885d8375335e54375da44172fb194e0972d1c",
+    "title": "ASPECT: Agent-Specific Parameter-Efficient Core Tuning for Multi-Agent LLM Workflows",
+    "authors": [
+      "Yuanjun Li",
+      "Dapeng Li",
+      "Lingming Zeng",
+      "Shengtao Zhang",
+      "Rong Shen",
+      "Mingchao Zhang",
+      "Lin Cheng",
+      "Yiqun Chen",
+      "Xin Xin",
+      "Bin Zhang",
+      "Zhiwei Xu"
+    ],
+    "year": 2026,
+    "publisher": "Not established",
+    "venue": "arXiv",
+    "license": "Not evaluated: local research policy",
+    "registry_endpoint": "",
+    "verified_at": "2026-12-22T07:48:56.260850+00:00",
+    "acceptance_policy": "local_research",
+    "verification_scope": "Audit core metadata matched to local PDF; license and registry not evaluated"
+  },
+  "content_type": "local_research_source_text",
+  "modification_notice": "Front matter, reference section and trailing matter, repeated margins and extraction noise removed; whitespace/Unicode normalized; page-bounded chunks. Not technical approval.",
+  "sections": [
+    {
+      "section": "1",
+      "heading": "PDF p. 1: Abstract (f435839c0b83f31c:p1:1:48397bf70b44)",
+      "pdf_page": 1,
+      "printed_page": "not detected; PDF p. 1",
+      "summary": "ABSTRACT Large language model multi-agent workflows increasingly use reinforcement learning to optimize specialized agents toward a shared system-level objective. This raises a fundamental question of what should be shared across agents and what should remain agent-specific. Existing parameter-sharing strategies either force multiple agents to update the same adaptation parameters or separate their adaptations entirely, creating a tension between parameter reuse and individual adaptation. To this end, we proposeAgent-SpecificParameter-EfficientCore Tuning (ASPECT), which separates shared task-aligned adaptation structure from agent-specific parameter updates. ASPECT constructs a shared adaptation space from task calibration data and assigns each agent a compact private core within this space. This design allows agents to reuse common task structure while retain- ing distinct parameter adaptations and workflow-level coordination. Extensive ex- periments on Math and Code tasks demonstrate that ASPECT achieves a stronger performance–parameter efficiency trade-off than representative parameter-sharing baselines, with over90% fewertrainable parameters. Our code is available at https://github.com/MaoMaoLYJ/ASPECT. 1 INTRODUCTION Large language models (LLMs) are increasingly organized into multi-agent systems, where different agents take on distinct roles within a shared workflow (Tran et al., 2025; Chen et al., 2024b; Qian"
+    },
+    {
+      "section": "2",
+      "heading": "PDF p. 1: Abstract (f435839c0b83f31c:p1:2:01171bfdae1d)",
+      "pdf_page": 1,
+      "printed_page": "not detected; PDF p. 1",
+      "summary": "et al., 2024). Their effectiveness often comes from task decomposition and role specialization, rather than simply increasing the number of agents (Hong et al., 2024; Chan et al., 2024; Smit et al., 2024). In most existing systems, such specialization is induced through prompts and interaction protocols while the underlying model parameters remain fixed (Du et al., 2024; Chen et al., 2024a). Recent work has begun to optimize multi-agent workflows end to end through reinforcement learning (RL) with system-level rewards (Zhang et al., 2026; Zhao et al., 2026; Chen et al., 2026c). Once agents can adapt through training, a new question arises:what should be shared across agents, and what should remain agent-specific? Despite the shared objective, agents in the same workflow receive different local contexts and serve different functions (Chen et al., 2026a). As a result, the same system-level reward can induce dif- ferent learning signals for different agents. When multiple agents update the same parameters, these signals can conflict or become unbalanced (Yu et al., 2020; Chen et al., 2018). A direct solution is to maintain a separately trainable LLM for each agent, which eliminates shared parameter updates but incurs substantial training and storage costs. Parameter-efficient fine-tuning offers a cheaper alterna- tive by freezing the backbone and introducing lightweight Low-Rank Adaptation (LoRA) modules"
+    },
+    {
+      "section": "3",
+      "heading": "PDF p. 1: Abstract (f435839c0b83f31c:p1:3:33e15b03c86c)",
+      "pdf_page": 1,
+      "printed_page": "not detected; PDF p. 1",
+      "summary": "for policy optimization (Hu et al., 2022; Liao et al., 2025). One common strategy isworkflow-level sharing, where all agents update a single adaptation module. Such global sharing maximizes pa- rameter reuse, but couples updates from agents with different roles and contexts. A more flexible ∗Work done during internship at Li Auto Inc. †Corresponding author. arXiv:2612.30585v1 [cs.MA] 18 Dec 2026"
+    },
+    {
+      "section": "4",
+      "heading": "PDF p. 2: Abstract (f435839c0b83f31c:p2:4:16791d4ef9c0)",
+      "pdf_page": 2,
+      "printed_page": "not detected; PDF p. 2",
+      "summary": "alternative isrole-level sharing, which assigns a separate adaptation module to each role. While this separates updates across roles, different instances of the same role still share adaptation param- eters. Recent work has linked these two forms of sharing torole captureandsame-role gradient amplification, respectively (Zeng et al., 2026). At the finest granularity,agent-level separation assigns an independent adaptation module to each agent. Each agent requires a complete set of low-rank factors, while common task-specific structure remains unshared. These designs expose a tension: stronger sharing improves parameter reuse but restricts independent adaptation, whereas full separation provides greater freedom at the cost of sharing less adaptation structure. What is missing is a way to reuse common task structure without forcing different agents to share the same adaptation parameters. Although agents may need different updates, their shared task distribu- tion and system-level objective suggest that these updates may exhibit common task-specific struc- ture. Prior work suggests that language-model adaptation often concentrates in a low-dimensional space (Aghajanyan et al., 2021). This makes it possible to share a compact set of task-relevant up- date directions while allowing each agent to adapt differently within them. The remaining challenge is to identify a low-rank space aligned with the target task. Task gradients provide a practical way"
+    },
+    {
+      "section": "5",
+      "heading": "PDF p. 2: Abstract (f435839c0b83f31c:p2:5:a79024456b29)",
+      "pdf_page": 2,
+      "printed_page": "not detected; PDF p. 2",
+      "summary": "to construct suchtask-aligned spaces(Wang et al., 2025; 2024). Recent studies further show that the resulting bases can remain fixed while only a compact set of parameters is optimized (Ponkshe et al., 2024). Together, these findings suggest that agents can share a task-aligned adaptation space while learning distinct parameter updates within it. 123 BAOne shared LoRA Workers 1, 2Synthesizer 3123 BwAwBsAs One LoRAper role Workflow-Level SharingRole-Level Sharing Agent-Level SeparationASPECT1B1A1 2B2A2 3B3A3One LoRAper agent 1R12R23R3 B A FrozenLoRA BasisPrivate CoreOne private core per agent Multi-AgentLLM WorkflowQuestion 12 3 Worker 1 Synthesizer Worker 2 FrozenLoRA Basis"
+    },
+    {
+      "section": "6",
+      "heading": "PDF p. 2: Abstract (f435839c0b83f31c:p2:6:67117d4505af)",
+      "pdf_page": 2,
+      "printed_page": "not detected; PDF p. 2",
+      "summary": "Figure 1: Comparison of workflow-level shar-"
+    },
+    {
+      "section": "7",
+      "heading": "PDF p. 2: Abstract (f435839c0b83f31c:p2:7:1bba1c46ba31)",
+      "pdf_page": 2,
+      "printed_page": "not detected; PDF p. 2",
+      "summary": "ing, role-level sharing, agent-level separation, and ASPECT in a multi-agent LLM workflow. To realize this idea, we proposeAgent-Specific Parameter-EfficientCoreTuning (ASPECT). ASPECT first estimates a task-specific up- date from a small calibration set. It then ap- plies truncated singular value decomposition (SVD) (Golub & Reinsch, 1971) to extract low- rank bases that define a shared, task-aligned adaptation space. The LLM backbone and the shared bases remain frozen during rein- forcement learning. Each agent optimizes only a compact private core, which specifies its own parameter update within the task-aligned space. We therefore interpret each core as an agent-specific coordinate matrixover the shared bases. This design reuses common task-"
+    },
+    {
+      "section": "8",
+      "heading": "PDF p. 2: Abstract (f435839c0b83f31c:p2:8:8fbc40fda684)",
+      "pdf_page": 2,
+      "printed_page": "not detected; PDF p. 2",
+      "summary": "level structure without forcing different agents to update the same parameters. Figure 1 contrasts"
+    },
+    {
+      "section": "9",
+      "heading": "PDF p. 2: Abstract (f435839c0b83f31c:p2:9:630a60774b84)",
+      "pdf_page": 2,
+      "printed_page": "not detected; PDF p. 2",
+      "summary": "ASPECT with workflow-level sharing, role-level sharing, and agent-level separation. Meanwhile, agents continue to coordinate through workflow interactions and shared outcome rewards. Our con- tributions are as follows: • We proposeASPECT, which separates a shared task-aligned adaptation space from agent- specific parameter updates. • By optimizing only compact agent-specific core matrices while keeping the LLM back- bone and shared bases frozen, ASPECT achieves agent-specific adaptation with over90% fewertrainable parameters than representative parameter-sharing baselines. • Extensive experiments across Math and Code tasks, multiple model scales, and diverse workflows demonstrate a stronger overall performance–parameter efficiency trade-off than representative alternatives. 2 RELATEDWORK RL-Trained Multi-Agent LLM Workflows.Recent frameworks have made multi-agent LLM workflows trainable through RL. MARTI integrates multi-agent interaction with distributed pol- icy optimization (Zhang et al., 2026), while UnityMAS-O supports configurable workflows and parameter-sharing strategies (Chen et al., 2026c). Joint training introduces challenges in both sta- bility and efficiency. Dr. MAS improves optimization stability through agent-specific advantage normalization (Feng et al., 2026). To reduce computational demands, MARFT employs LoRA- based policy adaptation (Liao et al., 2025). However, how these adapters are shared across agents"
+    },
+    {
+      "section": "10",
+      "heading": "PDF p. 3: Abstract (f435839c0b83f31c:p3:10:172a22dd074a)",
+      "pdf_page": 3,
+      "printed_page": "not detected; PDF p. 3",
+      "summary": "also matters, as different sharing strategies can introduce distinct optimization difficulties (Zeng et al., 2026). ASPECT addresses this issue by sharing frozen task-aligned adaptation structure while keeping each agent’s trainable core private. Parameter Sharing in Multi-Agent Systems.Parameter sharing improves learning and parameter efficiency in multi-agent reinforcement learning (MARL), but complete sharing can limit special- ization across roles or observations (Terry et al., 2020). Selective Parameter Sharing relaxes this constraint by grouping agents and sharing parameters only within groups (Christianos et al., 2021). At a finer granularity, SNP-PS constructs partially overlapping agent networks through structured pruning (Kim & Sung, 2023). GradPS adapts the sharing structure by identifying and separating neurons affected by conflicting gradients (Qin et al., 2025). HyperMARL instead generates agent- conditioned policy parameters through a shared hypernetwork (Tessera et al., 2025). LoRASA adds agent-specific low-rank adapters to a shared policy backbone, allowing agents to specialize while retaining shared parameters (Zhang et al., 2025). Developed primarily for conventional MARL policies, these mechanisms are nontrivial to transfer to LLMs given their scale and architecture. Low-Rank and Task-Aligned Adaptation.LoRA freezes pretrained weights and represents task updates with two trainable low-rank factors (Hu et al., 2022). To further reduce trainable parameters,"
+    },
+    {
+      "section": "11",
+      "heading": "PDF p. 3: Abstract (f435839c0b83f31c:p3:11:37f2f52fb4d1)",
+      "pdf_page": 3,
+      "printed_page": "not detected; PDF p. 3",
+      "summary": "VeRA shares frozen random projections and learns compact scaling parameters (Kopiczko et al., 2024). LoRA-XS instead derives frozen bases from pretrained weights and optimizes a small core matrix (Bałazy et al., 2025). Such parameter savings, however, do not ensure task alignment. LoRA- SB addresses this limitation by constructing the adaptation space from an approximate task-specific update (Ponkshe et al., 2024). Whereas these methods focus on single-model adaptation, ASPECT shares task-aligned structure across agents while preserving their distinct parameter updates. 3 PRELIMINARIES"
+    },
+    {
+      "section": "12",
+      "heading": "PDF p. 3: 3.1 LLM-BASEDMULTI-AGENTWORKFLOWFORMULATION (f435839c0b83f31c:p3:12:ad89903eca0f)",
+      "pdf_page": 3,
+      "printed_page": "not detected; PDF p. 3",
+      "summary": "3.1 LLM-BASEDMULTI-AGENTWORKFLOWFORMULATION Eval-Opt Question Generator Evaluator Final Answer Critique &Revise Voting Question Generator 1 Generator 2 Generator 3 Aggregator Final Answer Independent CandidatesOrch-Workers Question Orchestrator Worker 1 Worker 2 Worker 3 Synthesizer Final Answer Hierarchical Coordination"
+    },
+    {
+      "section": "13",
+      "heading": "PDF p. 3: 3.1 LLM-BASEDMULTI-AGENTWORKFLOWFORMULATION (f435839c0b83f31c:p3:13:573954cb072c)",
+      "pdf_page": 3,
+      "printed_page": "not detected; PDF p. 3",
+      "summary": "Figure 2: Three representative multi-agent"
+    },
+    {
+      "section": "14",
+      "heading": "PDF p. 3: 3.1 LLM-BASEDMULTI-AGENTWORKFLOWFORMULATION (f435839c0b83f31c:p3:14:2bda40a3b8d0)",
+      "pdf_page": 3,
+      "printed_page": "not detected; PDF p. 3",
+      "summary": "LLM workflows used in this study. Given a task distributionD, a task instance is de-"
+    },
+    {
+      "section": "15",
+      "heading": "PDF p. 3: 3.1 LLM-BASEDMULTI-AGENTWORKFLOWFORMULATION (f435839c0b83f31c:p3:15:4aace1479340)",
+      "pdf_page": 3,
+      "printed_page": "not detected; PDF p. 3",
+      "summary": "noted byx∼ D. The agent set is defined asA="
+    },
+    {
+      "section": "16",
+      "heading": "PDF p. 3: 3.1 LLM-BASEDMULTI-AGENTWORKFLOWFORMULATION (f435839c0b83f31c:p3:16:bf0efc45e76c)",
+      "pdf_page": 3,
+      "printed_page": "not detected; PDF p. 3",
+      "summary": "{1, . . . , N}, and the role set asC={1, . . . , C}. A"
+    },
+    {
+      "section": "17",
+      "heading": "PDF p. 3: 3.1 LLM-BASEDMULTI-AGENTWORKFLOWFORMULATION (f435839c0b83f31c:p3:17:82d5911f2c44)",
+      "pdf_page": 3,
+      "printed_page": "not detected; PDF p. 3",
+      "summary": "role mappingρ:A → Cassigns each agentito"
+    },
+    {
+      "section": "18",
+      "heading": "PDF p. 3: 3.1 LLM-BASEDMULTI-AGENTWORKFLOWFORMULATION (f435839c0b83f31c:p3:18:b79303b07a1d)",
+      "pdf_page": 3,
+      "printed_page": "not detected; PDF p. 3",
+      "summary": "a roleρ(i). Multiple agent instances may share the"
+    },
+    {
+      "section": "19",
+      "heading": "PDF p. 3: 3.1 LLM-BASEDMULTI-AGENTWORKFLOWFORMULATION (f435839c0b83f31c:p3:19:6320eeb1600c)",
+      "pdf_page": 3,
+      "printed_page": "not detected; PDF p. 3",
+      "summary": "same role. A workflow is represented by a directed"
+    },
+    {
+      "section": "20",
+      "heading": "PDF p. 3: 3.1 LLM-BASEDMULTI-AGENTWORKFLOWFORMULATION (f435839c0b83f31c:p3:20:7d6110c87c8f)",
+      "pdf_page": 3,
+      "printed_page": "not detected; PDF p. 3",
+      "summary": "graphW= (A,E), whereEspecifies the permitted"
+    },
+    {
+      "section": "21",
+      "heading": "PDF p. 3: 3.1 LLM-BASEDMULTI-AGENTWORKFLOWFORMULATION (f435839c0b83f31c:p3:21:618d7457319e)",
+      "pdf_page": 3,
+      "printed_page": "not detected; PDF p. 3",
+      "summary": "information flow and execution dependencies among agents. The graph can represent sequential execu- tion, parallel branches, and iterative feedback. In this work, we focus on parameter-sharing work- flows in which all agents are instantiated from the same pretrained LLM backbone and differ in their trainable adaptation parameters. The shared backbone parameters are denoted byW 0 and re- main frozen during training. The trainable adaptation parameters are organized into a set of blocks"
+    },
+    {
+      "section": "22",
+      "heading": "PDF p. 3: 3.1 LLM-BASEDMULTI-AGENTWORKFLOWFORMULATION (f435839c0b83f31c:p3:22:ea0fe7366330)",
+      "pdf_page": 3,
+      "printed_page": "not detected; PDF p. 3",
+      "summary": "Θ ={θ m}M"
+    },
+    {
+      "section": "23",
+      "heading": "PDF p. 3: 3.1 LLM-BASEDMULTI-AGENTWORKFLOWFORMULATION (f435839c0b83f31c:p3:23:c5dc37e3a492)",
+      "pdf_page": 3,
+      "printed_page": "not detected; PDF p. 3",
+      "summary": "m=1. A parameter mappingφ:A → {1, . . . , M}associates each agentiwith the policy"
+    },
+    {
+      "section": "24",
+      "heading": "PDF p. 3: 3.1 LLM-BASEDMULTI-AGENTWORKFLOWFORMULATION (f435839c0b83f31c:p3:24:eb493c27cf29)",
+      "pdf_page": 3,
+      "printed_page": "not detected; PDF p. 3",
+      "summary": "πθφ(i). Different choices ofφcorrespond to different parameter-sharing strategies across agents."
+    },
+    {
+      "section": "25",
+      "heading": "PDF p. 3: 3.1 LLM-BASEDMULTI-AGENTWORKFLOWFORMULATION (f435839c0b83f31c:p3:25:8240a0800ff0)",
+      "pdf_page": 3,
+      "printed_page": "not detected; PDF p. 3",
+      "summary": "The dependence on the shared backboneW 0 is omitted from the policy notation for clarity. Executing the workflow on taskxproduces a structured joint trajectory"
+    },
+    {
+      "section": "26",
+      "heading": "PDF p. 3: 3.1 LLM-BASEDMULTI-AGENTWORKFLOWFORMULATION (f435839c0b83f31c:p3:26:d8f27c4dc826)",
+      "pdf_page": 3,
+      "printed_page": "not detected; PDF p. 3",
+      "summary": "τ="
+    },
+    {
+      "section": "27",
+      "heading": "PDF p. 3: 3.1 LLM-BASEDMULTI-AGENTWORKFLOWFORMULATION (f435839c0b83f31c:p3:27:fcfc4b8aa206)",
+      "pdf_page": 3,
+      "printed_page": "not detected; PDF p. 3",
+      "summary": "(︁"
+    },
+    {
+      "section": "28",
+      "heading": "PDF p. 3: 3.1 LLM-BASEDMULTI-AGENTWORKFLOWFORMULATION (f435839c0b83f31c:p3:28:a3c2876a1df9)",
+      "pdf_page": 3,
+      "printed_page": "not detected; PDF p. 3",
+      "summary": "x,{i t, ht, yt}T"
+    },
+    {
+      "section": "29",
+      "heading": "PDF p. 3: 3.1 LLM-BASEDMULTI-AGENTWORKFLOWFORMULATION (f435839c0b83f31c:p3:29:35d8a879e1c1)",
+      "pdf_page": 3,
+      "printed_page": "not detected; PDF p. 3",
+      "summary": "t=1"
+    },
+    {
+      "section": "30",
+      "heading": "PDF p. 3: 3.1 LLM-BASEDMULTI-AGENTWORKFLOWFORMULATION (f435839c0b83f31c:p3:30:ea20cf0f8866)",
+      "pdf_page": 3,
+      "printed_page": "not detected; PDF p. 3",
+      "summary": ")︁ ,(1) wheretindexes an LLM invocation,i t denotes the invoked agent,h t is its local context, andy t"
+    },
+    {
+      "section": "31",
+      "heading": "PDF p. 3: 3.1 LLM-BASEDMULTI-AGENTWORKFLOWFORMULATION (f435839c0b83f31c:p3:31:f25ce9727e0c)",
+      "pdf_page": 3,
+      "printed_page": "not detected; PDF p. 3",
+      "summary": "is its generated response. A workflow-level outcome rewardR(τ)is computed from the final an-"
+    },
+    {
+      "section": "32",
+      "heading": "PDF p. 3: 3.1 LLM-BASEDMULTI-AGENTWORKFLOWFORMULATION (f435839c0b83f31c:p3:32:0c617eca8769)",
+      "pdf_page": 3,
+      "printed_page": "not detected; PDF p. 3",
+      "summary": "swer. This reward provides the learning signal for the trainable agent responses along the trajectory."
+    },
+    {
+      "section": "33",
+      "heading": "PDF p. 3: 3.1 LLM-BASEDMULTI-AGENTWORKFLOWFORMULATION (f435839c0b83f31c:p3:33:806ce956abbf)",
+      "pdf_page": 3,
+      "printed_page": "not detected; PDF p. 3",
+      "summary": "As illustrated in Figure 2, we consider three representative workflows following prior work (Zeng"
+    },
+    {
+      "section": "34",
+      "heading": "PDF p. 3: 3.1 LLM-BASEDMULTI-AGENTWORKFLOWFORMULATION (f435839c0b83f31c:p3:34:b3103f6490e1)",
+      "pdf_page": 3,
+      "printed_page": "not detected; PDF p. 3",
+      "summary": "et al., 2026).(i) Eval-Optfollows an iterative refinement process, where a generator produces an answer and an evaluator provides feedback for subsequent revision.(ii) Votingcaptures parallel exploration by allowing three same-role generators to independently produce candidate solutions, which are then reviewed by an aggregator to determine the final answer.(iii) Orch-Workersrepre- sents hierarchical coordination, where an orchestrator assigns subtasks to three same-role workers"
+    },
+    {
+      "section": "35",
+      "heading": "PDF p. 4: 3.1 LLM-BASEDMULTI-AGENTWORKFLOWFORMULATION (f435839c0b83f31c:p4:35:7887a9856991)",
+      "pdf_page": 4,
+      "printed_page": "not detected; PDF p. 4",
+      "summary": "and a synthesizer integrates their responses into the final answer. Together, these workflows cover representative coordination patterns commonly used in existing multi-agent systems."
+    },
+    {
+      "section": "36",
+      "heading": "PDF p. 4: 3.2 GROUPRELATIVEPOLICYOPTIMIZATION (f435839c0b83f31c:p4:36:f61474b8daee)",
+      "pdf_page": 4,
+      "printed_page": "not detected; PDF p. 4",
+      "summary": "3.2 GROUPRELATIVEPOLICYOPTIMIZATION In this paper, the multi-agent workflow is optimized using Group Relative Policy Optimization (GRPO) (Shao et al., 2024). For each taskx, the old policies sample a group ofGcomplete workflow"
+    },
+    {
+      "section": "37",
+      "heading": "PDF p. 4: 3.2 GROUPRELATIVEPOLICYOPTIMIZATION (f435839c0b83f31c:p4:37:59dc58a7b8d4)",
+      "pdf_page": 4,
+      "printed_page": "not detected; PDF p. 4",
+      "summary": "trajectories{τ g}G"
+    },
+    {
+      "section": "38",
+      "heading": "PDF p. 4: 3.2 GROUPRELATIVEPOLICYOPTIMIZATION (f435839c0b83f31c:p4:38:f8f22ce32543)",
+      "pdf_page": 4,
+      "printed_page": "not detected; PDF p. 4",
+      "summary": "g=1. Each trajectoryτ g receives a workflow-level outcome rewardR g =R(τ g)."
+    },
+    {
+      "section": "39",
+      "heading": "PDF p. 4: 3.2 GROUPRELATIVEPOLICYOPTIMIZATION (f435839c0b83f31c:p4:39:a9c97ea00fa7)",
+      "pdf_page": 4,
+      "printed_page": "not detected; PDF p. 4",
+      "summary": "Then the corresponding group-normalized advantage is"
+    },
+    {
+      "section": "40",
+      "heading": "PDF p. 4: 3.2 GROUPRELATIVEPOLICYOPTIMIZATION (f435839c0b83f31c:p4:40:bfee454e5ecb)",
+      "pdf_page": 4,
+      "printed_page": "not detected; PDF p. 4",
+      "summary": "ˆ︁Ag = Rg −μ R"
+    },
+    {
+      "section": "41",
+      "heading": "PDF p. 4: 3.2 GROUPRELATIVEPOLICYOPTIMIZATION (f435839c0b83f31c:p4:41:c162deec7637)",
+      "pdf_page": 4,
+      "printed_page": "not detected; PDF p. 4",
+      "summary": "σR +δ ,(2)"
+    },
+    {
+      "section": "42",
+      "heading": "PDF p. 4: 3.2 GROUPRELATIVEPOLICYOPTIMIZATION (f435839c0b83f31c:p4:42:d397b03124dc)",
+      "pdf_page": 4,
+      "printed_page": "not detected; PDF p. 4",
+      "summary": "whereμ R andσ R denote the mean and standard deviation of the rewards within the group, respec-"
+    },
+    {
+      "section": "43",
+      "heading": "PDF p. 4: 3.2 GROUPRELATIVEPOLICYOPTIMIZATION (f435839c0b83f31c:p4:43:62a6aad94796)",
+      "pdf_page": 4,
+      "printed_page": "not detected; PDF p. 4",
+      "summary": "tively. The constantδ >0ensures numerical stability. All trainable responses in the same trajectory"
+    },
+    {
+      "section": "44",
+      "heading": "PDF p. 4: 3.2 GROUPRELATIVEPOLICYOPTIMIZATION (f435839c0b83f31c:p4:44:e7d0509c35e1)",
+      "pdf_page": 4,
+      "printed_page": "not detected; PDF p. 4",
+      "summary": "share the corresponding advantage ˆ︁Ag. For a tokenagenerated by agentiunder contexth, the probability ratio between the current and old policies is"
+    },
+    {
+      "section": "45",
+      "heading": "PDF p. 4: 3.2 GROUPRELATIVEPOLICYOPTIMIZATION (f435839c0b83f31c:p4:45:9e555394e134)",
+      "pdf_page": 4,
+      "printed_page": "not detected; PDF p. 4",
+      "summary": "ωΘ(a|h, i) = πθφ(i) (a|h)"
+    },
+    {
+      "section": "46",
+      "heading": "PDF p. 4: 3.2 GROUPRELATIVEPOLICYOPTIMIZATION (f435839c0b83f31c:p4:46:a93face7690c)",
+      "pdf_page": 4,
+      "printed_page": "not detected; PDF p. 4",
+      "summary": "πθold"
+    },
+    {
+      "section": "47",
+      "heading": "PDF p. 4: 3.2 GROUPRELATIVEPOLICYOPTIMIZATION (f435839c0b83f31c:p4:47:69c90294d507)",
+      "pdf_page": 4,
+      "printed_page": "not detected; PDF p. 4",
+      "summary": "φ(i)"
+    },
+    {
+      "section": "48",
+      "heading": "PDF p. 4: 3.2 GROUPRELATIVEPOLICYOPTIMIZATION (f435839c0b83f31c:p4:48:635c8270ad5c)",
+      "pdf_page": 4,
+      "printed_page": "not detected; PDF p. 4",
+      "summary": "(a|h) .(3) The ratio measures the change in token probability under the updated adaptation parameters. The GRPO objective is"
+    },
+    {
+      "section": "49",
+      "heading": "PDF p. 4: 3.2 GROUPRELATIVEPOLICYOPTIMIZATION (f435839c0b83f31c:p4:49:bfb70029aaca)",
+      "pdf_page": 4,
+      "printed_page": "not detected; PDF p. 4",
+      "summary": "J(Θ) =E old"
+    },
+    {
+      "section": "50",
+      "heading": "PDF p. 4: 3.2 GROUPRELATIVEPOLICYOPTIMIZATION (f435839c0b83f31c:p4:50:305afdc6cdbf)",
+      "pdf_page": 4,
+      "printed_page": "not detected; PDF p. 4",
+      "summary": "[︂ min (︂"
+    },
+    {
+      "section": "51",
+      "heading": "PDF p. 4: 3.2 GROUPRELATIVEPOLICYOPTIMIZATION (f435839c0b83f31c:p4:51:193f351ee5bb)",
+      "pdf_page": 4,
+      "printed_page": "not detected; PDF p. 4",
+      "summary": "ωΘ ˆ︁A,clip(ω Θ,1−ε low,1 +ε high) ˆ︁A"
+    },
+    {
+      "section": "52",
+      "heading": "PDF p. 4: 3.2 GROUPRELATIVEPOLICYOPTIMIZATION (f435839c0b83f31c:p4:52:26a0a9babb55)",
+      "pdf_page": 4,
+      "printed_page": "not detected; PDF p. 4",
+      "summary": ")︂]︂ .(4) The expectationE old is taken over task samples and workflow trajectory groups generated by the old policies. The variable ˆ︁Adenotes the trajectory-level advantage associated with the current token."
+    },
+    {
+      "section": "53",
+      "heading": "PDF p. 4: 3.2 GROUPRELATIVEPOLICYOPTIMIZATION (f435839c0b83f31c:p4:53:7be08c0e663c)",
+      "pdf_page": 4,
+      "printed_page": "not detected; PDF p. 4",
+      "summary": "Clipping withε low andε high constrains excessively large policy updates. To isolate the effect of"
+    },
+    {
+      "section": "54",
+      "heading": "PDF p. 4: 3.2 GROUPRELATIVEPOLICYOPTIMIZATION (f435839c0b83f31c:p4:54:89c28fa6a7c5)",
+      "pdf_page": 4,
+      "printed_page": "not detected; PDF p. 4",
+      "summary": "parameter-sharing strategies and avoid introducing an additional regularization term, the reference- policy KL penalty is omitted in this study."
+    },
+    {
+      "section": "55",
+      "heading": "PDF p. 4: 3.3 PARAMETER-EFFICIENTFINE-TUNING (f435839c0b83f31c:p4:55:eefe10d768a0)",
+      "pdf_page": 4,
+      "printed_page": "not detected; PDF p. 4",
+      "summary": "3.3 PARAMETER-EFFICIENTFINE-TUNING Parameter-efficient fine-tuning (PEFT) adapts pretrained models by optimizing a small subset of parameters. For a linear layerlwith frozen weightsW (l)"
+    },
+    {
+      "section": "56",
+      "heading": "PDF p. 4: 3.3 PARAMETER-EFFICIENTFINE-TUNING (f435839c0b83f31c:p4:56:672cbcf41e6e)",
+      "pdf_page": 4,
+      "printed_page": "not detected; PDF p. 4",
+      "summary": "0 ∈R dout×din, whered in andd out are its"
+    },
+    {
+      "section": "57",
+      "heading": "PDF p. 4: 3.3 PARAMETER-EFFICIENTFINE-TUNING (f435839c0b83f31c:p4:57:74379478a6b3)",
+      "pdf_page": 4,
+      "printed_page": "not detected; PDF p. 4",
+      "summary": "input and output dimensions, LoRA (Hu et al., 2022) parameterizes the adapted weight as"
+    },
+    {
+      "section": "58",
+      "heading": "PDF p. 4: 3.3 PARAMETER-EFFICIENTFINE-TUNING (f435839c0b83f31c:p4:58:299221465db1)",
+      "pdf_page": 4,
+      "printed_page": "not detected; PDF p. 4",
+      "summary": "W(l) =W (l)"
+    },
+    {
+      "section": "59",
+      "heading": "PDF p. 4: 3.3 PARAMETER-EFFICIENTFINE-TUNING (f435839c0b83f31c:p4:59:356f640d9878)",
+      "pdf_page": 4,
+      "printed_page": "not detected; PDF p. 4",
+      "summary": "0 +γBA,(5)"
+    },
+    {
+      "section": "60",
+      "heading": "PDF p. 4: 3.3 PARAMETER-EFFICIENTFINE-TUNING (f435839c0b83f31c:p4:60:e22b54db592a)",
+      "pdf_page": 4,
+      "printed_page": "not detected; PDF p. 4",
+      "summary": "whereA∈R r×din andB∈R dout×r are trainable factors,ris the adaptation rank, andγis a scaling"
+    },
+    {
+      "section": "61",
+      "heading": "PDF p. 4: 3.3 PARAMETER-EFFICIENTFINE-TUNING (f435839c0b83f31c:p4:61:48631af2a0bf)",
+      "pdf_page": 4,
+      "printed_page": "not detected; PDF p. 4",
+      "summary": "coefficient. The per-layer trainable parameter count isr(d in +d out). LoRA-XS (Bałazy et al., 2025) further reduces this cost using the rank-rtruncated singular value decomposition (SVD) (Golub & Reinsch, 1971) of the pretrained weights: W(l)"
+    },
+    {
+      "section": "62",
+      "heading": "PDF p. 4: 3.3 PARAMETER-EFFICIENTFINE-TUNING (f435839c0b83f31c:p4:62:a4d243c09902)",
+      "pdf_page": 4,
+      "printed_page": "not detected; PDF p. 4",
+      "summary": "0 ≈U rΣrV⊤"
+    },
+    {
+      "section": "63",
+      "heading": "PDF p. 4: 3.3 PARAMETER-EFFICIENTFINE-TUNING (f435839c0b83f31c:p4:63:006fdf873e85)",
+      "pdf_page": 4,
+      "printed_page": "not detected; PDF p. 4",
+      "summary": "r .(6)"
+    },
+    {
+      "section": "64",
+      "heading": "PDF p. 4: 3.3 PARAMETER-EFFICIENTFINE-TUNING (f435839c0b83f31c:p4:64:d6feeee19332)",
+      "pdf_page": 4,
+      "printed_page": "not detected; PDF p. 4",
+      "summary": "The matricesU r andV r contain the leading left and right singular vectors, andΣ r contains their"
+    },
+    {
+      "section": "65",
+      "heading": "PDF p. 4: 3.3 PARAMETER-EFFICIENTFINE-TUNING (f435839c0b83f31c:p4:65:2ebe654a23b8)",
+      "pdf_page": 4,
+      "printed_page": "not detected; PDF p. 4",
+      "summary": "singular values, yielding a best rank-rapproximation in the Frobenius norm (Eckart & Young, 1936)."
+    },
+    {
+      "section": "66",
+      "heading": "PDF p. 4: 3.3 PARAMETER-EFFICIENTFINE-TUNING (f435839c0b83f31c:p4:66:b8021278dea7)",
+      "pdf_page": 4,
+      "printed_page": "not detected; PDF p. 4",
+      "summary": "LoRA-XS freezesB=U rΣr andA=V ⊤"
+    },
+    {
+      "section": "67",
+      "heading": "PDF p. 4: 3.3 PARAMETER-EFFICIENTFINE-TUNING (f435839c0b83f31c:p4:67:fe4e563c7069)",
+      "pdf_page": 4,
+      "printed_page": "not detected; PDF p. 4",
+      "summary": "r and uses"
+    },
+    {
+      "section": "68",
+      "heading": "PDF p. 4: 3.3 PARAMETER-EFFICIENTFINE-TUNING (f435839c0b83f31c:p4:68:299221465db1)",
+      "pdf_page": 4,
+      "printed_page": "not detected; PDF p. 4",
+      "summary": "W(l) =W (l)"
+    },
+    {
+      "section": "69",
+      "heading": "PDF p. 4: 3.3 PARAMETER-EFFICIENTFINE-TUNING (f435839c0b83f31c:p4:69:bdbe40e48491)",
+      "pdf_page": 4,
+      "printed_page": "not detected; PDF p. 4",
+      "summary": "0 +γBRA.(7)"
+    },
+    {
+      "section": "70",
+      "heading": "PDF p. 4: 3.3 PARAMETER-EFFICIENTFINE-TUNING (f435839c0b83f31c:p4:70:7c6d5cc83969)",
+      "pdf_page": 4,
+      "printed_page": "not detected; PDF p. 4",
+      "summary": "OnlyR∈R r×r is trainable, requiringr 2 parameters per layer and restricting updates to the space"
+    },
+    {
+      "section": "71",
+      "heading": "PDF p. 4: 3.3 PARAMETER-EFFICIENTFINE-TUNING (f435839c0b83f31c:p4:71:1272478316e0)",
+      "pdf_page": 4,
+      "printed_page": "not detected; PDF p. 4",
+      "summary": "defined by the frozen factors. However, the pretrained weight directions may not align with downstream task updates. LoRA- SB (Ponkshe et al., 2024) instead estimates an initial full fine-tuning update from a small training subset and applies truncated SVD to construct task-aligned bases and initialize the core. Building on this construction, ASPECT shares the task-aligned adaptation space across agents while retaining agent-specific parameter updates."
+    },
+    {
+      "section": "72",
+      "heading": "PDF p. 5: 3.3 PARAMETER-EFFICIENTFINE-TUNING (f435839c0b83f31c:p5:72:8843642830cd)",
+      "pdf_page": 5,
+      "printed_page": "not detected; PDF p. 5",
+      "summary": "(a) Task-Aligned Subspace Calibration(b) Agent-Specific Core TuningCalibrationDataEstimated InitialUpdate"
+    },
+    {
+      "section": "73",
+      "heading": "PDF p. 5: 3.3 PARAMETER-EFFICIENTFINE-TUNING (f435839c0b83f31c:p5:73:1d5f9f861409)",
+      "pdf_page": 5,
+      "printed_page": "not detected; PDF p. 5",
+      "summary": "ΔWcalRank-r SVDB"
+    },
+    {
+      "section": "74",
+      "heading": "PDF p. 5: 3.3 PARAMETER-EFFICIENTFINE-TUNING (f435839c0b83f31c:p5:74:e59d3558ab30)",
+      "pdf_page": 5,
+      "printed_page": "not detected; PDF p. 5",
+      "summary": "R0A FrozenLoRABase Initial Core FrozenLoRABase"
+    },
+    {
+      "section": "75",
+      "heading": "PDF p. 5: 3.3 PARAMETER-EFFICIENTFINE-TUNING (f435839c0b83f31c:p5:75:9f454636bd75)",
+      "pdf_page": 5,
+      "printed_page": "not detected; PDF p. 5",
+      "summary": "InitializePrivate CoresRi(0)=R0Task-Aligned Subspace"
+    },
+    {
+      "section": "76",
+      "heading": "PDF p. 5: 3.3 PARAMETER-EFFICIENTFINE-TUNING (f435839c0b83f31c:p5:76:b937e7db33d5)",
+      "pdf_page": 5,
+      "printed_page": "not detected; PDF p. 5",
+      "summary": "Frozen LLM Backbone W0"
+    },
+    {
+      "section": "77",
+      "heading": "PDF p. 5: 3.3 PARAMETER-EFFICIENTFINE-TUNING (f435839c0b83f31c:p5:77:27e49f1f4807)",
+      "pdf_page": 5,
+      "printed_page": "not detected; PDF p. 5",
+      "summary": "R1R2R3Wi= W0+ γBRiA"
+    },
+    {
+      "section": "78",
+      "heading": "PDF p. 5: 3.3 PARAMETER-EFFICIENTFINE-TUNING (f435839c0b83f31c:p5:78:d9f4257a6b2d)",
+      "pdf_page": 5,
+      "printed_page": "not detected; PDF p. 5",
+      "summary": "Question OrchestratorB R1A Worker 1B R2A Worker 2B R3A Worker 3B R4A SynthesizerB R5A"
+    },
+    {
+      "section": "79",
+      "heading": "PDF p. 5: 3.3 PARAMETER-EFFICIENTFINE-TUNING (f435839c0b83f31c:p5:79:b572b71b8fdb)",
+      "pdf_page": 5,
+      "printed_page": "not detected; PDF p. 5",
+      "summary": "Final AnswerGRPO UpdateRi← Ri+ ηR∇RiJGRPOGroup-RelativeAdvantage ÂOutcome Reward"
+    },
+    {
+      "section": "80",
+      "heading": "PDF p. 5: 3.3 PARAMETER-EFFICIENTFINE-TUNING (f435839c0b83f31c:p5:80:9ca8bdcf1b07)",
+      "pdf_page": 5,
+      "printed_page": "not detected; PDF p. 5",
+      "summary": "Workflow MessagesGradients FrozenTrainable"
+    },
+    {
+      "section": "81",
+      "heading": "PDF p. 5: 3.3 PARAMETER-EFFICIENTFINE-TUNING (f435839c0b83f31c:p5:81:e2d7433abb9c)",
+      "pdf_page": 5,
+      "printed_page": "not detected; PDF p. 5",
+      "summary": "Figure 3: Overview of ASPECT.(a)Task-aligned subspace calibration constructs shared bases and"
+    },
+    {
+      "section": "82",
+      "heading": "PDF p. 5: 3.3 PARAMETER-EFFICIENTFINE-TUNING (f435839c0b83f31c:p5:82:06230ef256c4)",
+      "pdf_page": 5,
+      "printed_page": "not detected; PDF p. 5",
+      "summary": "initializes private cores.(b)Agents in an Orch-Workers workflow collaborate through messages and optimize their private cores using shared rewards. 4 METHOD This section describes the design of ASPECT and its components. ASPECT separates shared task-"
+    },
+    {
+      "section": "83",
+      "heading": "PDF p. 5: 3.3 PARAMETER-EFFICIENTFINE-TUNING (f435839c0b83f31c:p5:83:464e7f8cad71)",
+      "pdf_page": 5,
+      "printed_page": "not detected; PDF p. 5",
+      "summary": "aligned adaptation structure from agent-specific parameter updates. As illustrated in Figure 3, it"
+    },
+    {
+      "section": "84",
+      "heading": "PDF p. 5: 3.3 PARAMETER-EFFICIENTFINE-TUNING (f435839c0b83f31c:p5:84:af0a64954f47)",
+      "pdf_page": 5,
+      "printed_page": "not detected; PDF p. 5",
+      "summary": "estimates an initial task-specific update from calibration data and applies truncated SVD to obtain low-rank bases. These bases define a shared adaptation space and remain frozen across agents. Each agent optimizes a private core matrix that specifies its parameter update within this space. During RL, only the agent-specific cores are updated, while the LLM backbone and shared bases remain fixed. Implementation details are provided in Appendix A."
+    },
+    {
+      "section": "85",
+      "heading": "PDF p. 5: 4.1 TASK-ALIGNEDSUBSPACECALIBRATION (f435839c0b83f31c:p5:85:3b827b9f7e6c)",
+      "pdf_page": 5,
+      "printed_page": "not detected; PDF p. 5",
+      "summary": "4.1 TASK-ALIGNEDSUBSPACECALIBRATION First, ASPECT constructs a shared task-aligned adaptation space that captures update directions relevant to the common task objective. To this end, a small calibration subsetD cal ⊂ Dtrain is sampled from the training data, where each example contains a questionxand its reference answer y. The calibration data are then used to estimate a task-specific update that is shared as the reference structure for all agents. The answer-level cross-entropy loss is defined as:"
+    },
+    {
+      "section": "86",
+      "heading": "PDF p. 5: 4.1 TASK-ALIGNEDSUBSPACECALIBRATION (f435839c0b83f31c:p5:86:13479427f607)",
+      "pdf_page": 5,
+      "printed_page": "not detected; PDF p. 5",
+      "summary": "Lcal(x, y;W0) =− 1"
+    },
+    {
+      "section": "87",
+      "heading": "PDF p. 5: 4.1 TASK-ALIGNEDSUBSPACECALIBRATION (f435839c0b83f31c:p5:87:13680b8885cc)",
+      "pdf_page": 5,
+      "printed_page": "not detected; PDF p. 5",
+      "summary": "|Ty|"
+    },
+    {
+      "section": "88",
+      "heading": "PDF p. 5: 4.1 TASK-ALIGNEDSUBSPACECALIBRATION (f435839c0b83f31c:p5:88:e95141861fed)",
+      "pdf_page": 5,
+      "printed_page": "not detected; PDF p. 5",
+      "summary": "∑︂"
+    },
+    {
+      "section": "89",
+      "heading": "PDF p. 5: 4.1 TASK-ALIGNEDSUBSPACECALIBRATION (f435839c0b83f31c:p5:89:53e05c1fb86d)",
+      "pdf_page": 5,
+      "printed_page": "not detected; PDF p. 5",
+      "summary": "k∈Ty"
+    },
+    {
+      "section": "90",
+      "heading": "PDF p. 5: 4.1 TASK-ALIGNEDSUBSPACECALIBRATION (f435839c0b83f31c:p5:90:dd2a4e60cf30)",
+      "pdf_page": 5,
+      "printed_page": "not detected; PDF p. 5",
+      "summary": "logp W0 (yk |x, y<k),(8) whereT y indexes the answer tokens included in the loss. For clarity, the following derivation con- siders an arbitrary adapted linear layer and omits the layer indexl. Its pretrained weight matrix is"
+    },
+    {
+      "section": "91",
+      "heading": "PDF p. 5: 4.1 TASK-ALIGNEDSUBSPACECALIBRATION (f435839c0b83f31c:p5:91:486d2ed3ba35)",
+      "pdf_page": 5,
+      "printed_page": "not detected; PDF p. 5",
+      "summary": "denoted byW 0 ∈R dout×din. Calibration gradients are accumulated without modifying the pre-"
+    },
+    {
+      "section": "92",
+      "heading": "PDF p. 5: 4.1 TASK-ALIGNEDSUBSPACECALIBRATION (f435839c0b83f31c:p5:92:1435b7a85d18)",
+      "pdf_page": 5,
+      "printed_page": "not detected; PDF p. 5",
+      "summary": "trained backbone, and an approximation to the initial AdamW update (Loshchilov & Hutter, 2017) is constructed as:"
+    },
+    {
+      "section": "93",
+      "heading": "PDF p. 5: 4.1 TASK-ALIGNEDSUBSPACECALIBRATION (f435839c0b83f31c:p5:93:95efd38d206c)",
+      "pdf_page": 5,
+      "printed_page": "not detected; PDF p. 5",
+      "summary": "ˆ︁Gcal ="
+    },
+    {
+      "section": "94",
+      "heading": "PDF p. 5: 4.1 TASK-ALIGNEDSUBSPACECALIBRATION (f435839c0b83f31c:p5:94:e95141861fed)",
+      "pdf_page": 5,
+      "printed_page": "not detected; PDF p. 5",
+      "summary": "∑︂"
+    },
+    {
+      "section": "95",
+      "heading": "PDF p. 5: 4.1 TASK-ALIGNEDSUBSPACECALIBRATION (f435839c0b83f31c:p5:95:f8d97e3825d4)",
+      "pdf_page": 5,
+      "printed_page": "not detected; PDF p. 5",
+      "summary": "(x,y)∈Dcal"
+    },
+    {
+      "section": "96",
+      "heading": "PDF p. 5: 4.1 TASK-ALIGNEDSUBSPACECALIBRATION (f435839c0b83f31c:p5:96:5a9baf94ba9e)",
+      "pdf_page": 5,
+      "printed_page": "not detected; PDF p. 5",
+      "summary": "∇W0 Lcal(x, y), ˆ︁∆Wcal =−ηsign"
+    },
+    {
+      "section": "97",
+      "heading": "PDF p. 5: 4.1 TASK-ALIGNEDSUBSPACECALIBRATION (f435839c0b83f31c:p5:97:de54a06599fa)",
+      "pdf_page": 5,
+      "printed_page": "not detected; PDF p. 5",
+      "summary": "(︂ ˆ︁Gcal )︂ ,(9)"
+    },
+    {
+      "section": "98",
+      "heading": "PDF p. 5: 4.1 TASK-ALIGNEDSUBSPACECALIBRATION (f435839c0b83f31c:p5:98:0679b827ff4d)",
+      "pdf_page": 5,
+      "printed_page": "not detected; PDF p. 5",
+      "summary": "whereηcontrols the calibration step size andsign(·)is applied element-wise. The step sizeη"
+    },
+    {
+      "section": "99",
+      "heading": "PDF p. 5: 4.1 TASK-ALIGNEDSUBSPACECALIBRATION (f435839c0b83f31c:p5:99:6d4aeccb9a08)",
+      "pdf_page": 5,
+      "printed_page": "not detected; PDF p. 5",
+      "summary": "determines the overall magnitude of the estimated update, whilesign(·)retains only the direction of each gradient entry to form a scale-normalized update proxy. This update serves only as a task- specific calibration signal and does not modify the pretrained weights. To extract a compact set of directions that captures the estimated task-specific update, a low-rank decomposition is performed. A rank-rtruncated SVD is then applied to the estimated update:"
+    },
+    {
+      "section": "100",
+      "heading": "PDF p. 5: 4.1 TASK-ALIGNEDSUBSPACECALIBRATION (f435839c0b83f31c:p5:100:c1e1983f7578)",
+      "pdf_page": 5,
+      "printed_page": "not detected; PDF p. 5",
+      "summary": "ˆ︁∆Wcal ≈U rΣrV⊤"
+    },
+    {
+      "section": "101",
+      "heading": "PDF p. 5: 4.1 TASK-ALIGNEDSUBSPACECALIBRATION (f435839c0b83f31c:p5:101:fe041c4385ea)",
+      "pdf_page": 5,
+      "printed_page": "not detected; PDF p. 5",
+      "summary": "r .(10) Based on this decomposition, the shared bases and initial core are defined as:"
+    },
+    {
+      "section": "102",
+      "heading": "PDF p. 5: 4.1 TASK-ALIGNEDSUBSPACECALIBRATION (f435839c0b83f31c:p5:102:aaa5610dbb89)",
+      "pdf_page": 5,
+      "printed_page": "not detected; PDF p. 5",
+      "summary": "B=U r,A=V ⊤"
+    },
+    {
+      "section": "103",
+      "heading": "PDF p. 5: 4.1 TASK-ALIGNEDSUBSPACECALIBRATION (f435839c0b83f31c:p5:103:fba671733a13)",
+      "pdf_page": 5,
+      "printed_page": "not detected; PDF p. 5",
+      "summary": "r ,R 0 =Σ r.(11)"
+    },
+    {
+      "section": "104",
+      "heading": "PDF p. 6: 4.1 TASK-ALIGNEDSUBSPACECALIBRATION (f435839c0b83f31c:p6:104:0566e2e90a11)",
+      "pdf_page": 6,
+      "printed_page": "not detected; PDF p. 6",
+      "summary": "Specifically,BandAserve as the shared bases that define the task-aligned adaptation space, while R0 serves as the initial core and provides a common coordinate initialization for all agents. Con- sequently,BR 0Areconstructs the rank-rapproximation of the estimated task-specific update. The calibration procedure is applied independently to each adapted layer in the shared LLM backbone, yielding layer-specific shared bases and core initialization. Calibration is performed only once be- fore RL, after which the bases are shared across agents and remain fixed throughout training."
+    },
+    {
+      "section": "105",
+      "heading": "PDF p. 6: 4.2 AGENT-SPECIFICCORETUNING (f435839c0b83f31c:p6:105:dc999b50486d)",
+      "pdf_page": 6,
+      "printed_page": "not detected; PDF p. 6",
+      "summary": "4.2 AGENT-SPECIFICCORETUNING With the shared task-aligned bases fixed after calibration, ASPECT introduces agent-specific adap-"
+    },
+    {
+      "section": "106",
+      "heading": "PDF p. 6: 4.2 AGENT-SPECIFICCORETUNING (f435839c0b83f31c:p6:106:78d03aa235fe)",
+      "pdf_page": 6,
+      "printed_page": "not detected; PDF p. 6",
+      "summary": "tation through private core matrices. For each agenti∈ A, a private coreR i ∈R r×r is assigned to"
+    },
+    {
+      "section": "107",
+      "heading": "PDF p. 6: 4.2 AGENT-SPECIFICCORETUNING (f435839c0b83f31c:p6:107:f6025d968d78)",
+      "pdf_page": 6,
+      "printed_page": "not detected; PDF p. 6",
+      "summary": "every adapted layer. All private cores share the same initialization,R (0)"
+    },
+    {
+      "section": "108",
+      "heading": "PDF p. 6: 4.2 AGENT-SPECIFICCORETUNING (f435839c0b83f31c:p6:108:0825fb59806a)",
+      "pdf_page": 6,
+      "printed_page": "not detected; PDF p. 6",
+      "summary": "i =R 0 =Σ r, but remain"
+    },
+    {
+      "section": "109",
+      "heading": "PDF p. 6: 4.2 AGENT-SPECIFICCORETUNING (f435839c0b83f31c:p6:109:7a682bb09e77)",
+      "pdf_page": 6,
+      "printed_page": "not detected; PDF p. 6",
+      "summary": "independent trainable parameters. The effective weight for agentiat an adapted layer is"
+    },
+    {
+      "section": "110",
+      "heading": "PDF p. 6: 4.2 AGENT-SPECIFICCORETUNING (f435839c0b83f31c:p6:110:505ed00ee797)",
+      "pdf_page": 6,
+      "printed_page": "not detected; PDF p. 6",
+      "summary": "Wi =W 0 +γBR iA.(12)"
+    },
+    {
+      "section": "111",
+      "heading": "PDF p. 6: 4.2 AGENT-SPECIFICCORETUNING (f435839c0b83f31c:p6:111:bc83363ab929)",
+      "pdf_page": 6,
+      "printed_page": "not detected; PDF p. 6",
+      "summary": "The scaling coefficient is set toγ= 1, ensuring that the initial adaptation reproduces the rank-r"
+    },
+    {
+      "section": "112",
+      "heading": "PDF p. 6: 4.2 AGENT-SPECIFICCORETUNING (f435839c0b83f31c:p6:112:c7eee93bd9d1)",
+      "pdf_page": 6,
+      "printed_page": "not detected; PDF p. 6",
+      "summary": "approximation of the estimated task-specific update. The backbone and shared bases remain frozen throughout RL. Private cores remain separate even for same-role agents, such as thegeneratorsin"
+    },
+    {
+      "section": "113",
+      "heading": "PDF p. 6: 4.2 AGENT-SPECIFICCORETUNING (f435839c0b83f31c:p6:113:9c9fd020b8a4)",
+      "pdf_page": 6,
+      "printed_page": "not detected; PDF p. 6",
+      "summary": "Votingand theworkersinOrch-Workers. Accordingly, the parameter mappingφassigns each agent"
+    },
+    {
+      "section": "114",
+      "heading": "PDF p. 6: 4.2 AGENT-SPECIFICCORETUNING (f435839c0b83f31c:p6:114:fd6ac71e2bff)",
+      "pdf_page": 6,
+      "printed_page": "not detected; PDF p. 6",
+      "summary": "to its own adaptation parameters, withφ(i) =iandθ i containing the private cores of agenti."
+    },
+    {
+      "section": "115",
+      "heading": "PDF p. 6: 4.2 AGENT-SPECIFICCORETUNING (f435839c0b83f31c:p6:115:a3eed2ad96ce)",
+      "pdf_page": 6,
+      "printed_page": "not detected; PDF p. 6",
+      "summary": "During RL, the private cores are optimized using the GRPO objective in Eq. (4). For a fixed sampled"
+    },
+    {
+      "section": "116",
+      "heading": "PDF p. 6: 4.2 AGENT-SPECIFICCORETUNING (f435839c0b83f31c:p6:116:d82af561dd86)",
+      "pdf_page": 6,
+      "printed_page": "not detected; PDF p. 6",
+      "summary": "trajectoryτ,J i denotes the objective terms contributed by responses from agenti. With sampled"
+    },
+    {
+      "section": "117",
+      "heading": "PDF p. 6: 4.2 AGENT-SPECIFICCORETUNING (f435839c0b83f31c:p6:117:caf17f8459c7)",
+      "pdf_page": 6,
+      "printed_page": "not detected; PDF p. 6",
+      "summary": "contexts and advantages fixed, the gradients with respect to the private cores satisfy"
+    },
+    {
+      "section": "118",
+      "heading": "PDF p. 6: 4.2 AGENT-SPECIFICCORETUNING (f435839c0b83f31c:p6:118:c56843228cc1)",
+      "pdf_page": 6,
+      "printed_page": "not detected; PDF p. 6",
+      "summary": "∇Ri Ji =γB ⊤ (∇Wi Ji)A ⊤, ∂Ji"
+    },
+    {
+      "section": "119",
+      "heading": "PDF p. 6: 4.2 AGENT-SPECIFICCORETUNING (f435839c0b83f31c:p6:119:53542674c41e)",
+      "pdf_page": 6,
+      "printed_page": "not detected; PDF p. 6",
+      "summary": "∂Rj"
+    },
+    {
+      "section": "120",
+      "heading": "PDF p. 6: 4.2 AGENT-SPECIFICCORETUNING (f435839c0b83f31c:p6:120:2d79b32f9214)",
+      "pdf_page": 6,
+      "printed_page": "not detected; PDF p. 6",
+      "summary": "= 0, j̸=i.(13)"
+    },
+    {
+      "section": "121",
+      "heading": "PDF p. 6: 4.2 AGENT-SPECIFICCORETUNING (f435839c0b83f31c:p6:121:43f7bbcbd225)",
+      "pdf_page": 6,
+      "printed_page": "not detected; PDF p. 6",
+      "summary": "Each agent therefore updates only its own private cores, so gradients from different agents are not accumulated into the same trainable parameters. This property also holds for sequential workflows because gradients are not propagated through sampled messages between agents. Agents neverthe- less continue to coordinate through workflow interactions and shared outcome rewards. Schematically, GRPO updates each private core by gradient ascent:"
+    },
+    {
+      "section": "122",
+      "heading": "PDF p. 6: 4.2 AGENT-SPECIFICCORETUNING (f435839c0b83f31c:p6:122:fe58f07bf646)",
+      "pdf_page": 6,
+      "printed_page": "not detected; PDF p. 6",
+      "summary": "Ri ←R i +η R∇Ri Ji,(14)"
+    },
+    {
+      "section": "123",
+      "heading": "PDF p. 6: 4.2 AGENT-SPECIFICCORETUNING (f435839c0b83f31c:p6:123:292f812f4615)",
+      "pdf_page": 6,
+      "printed_page": "not detected; PDF p. 6",
+      "summary": "whereη R denotes the learning rate for private core optimization. Each core acts as an agent-specific"
+    },
+    {
+      "section": "124",
+      "heading": "PDF p. 6: 4.2 AGENT-SPECIFICCORETUNING (f435839c0b83f31c:p6:124:ff7bcee7938f)",
+      "pdf_page": 6,
+      "printed_page": "not detected; PDF p. 6",
+      "summary": "coordinate matrix, enabling distinct parameter updates within the shared task-aligned space. This compact parameterization substantially reduces the cost of agent-specific adaptation, which is ana- lyzed in the following subsection. The formal properties are established in Appendix E."
+    },
+    {
+      "section": "125",
+      "heading": "PDF p. 6: 4.3 PARAMETEREFFICIENCY (f435839c0b83f31c:p6:125:6799e73c2e0e)",
+      "pdf_page": 6,
+      "printed_page": "not detected; PDF p. 6",
+      "summary": "4.3 PARAMETEREFFICIENCY This section analyzes the trainable parameter cost under parameter-sharing strategies and quantifies the parameter efficiency of ASPECT. For an adapted linear layer with rankr, different parameter- sharing strategies incur different trainable parameter costs.Workflow-level sharingrequires a single LoRA adapter, withr(d in +d out)trainable parameters.Role-level sharingmaintains one adapter per role, multiplying the parameter count by the number of roles.Agent-level separationassigns a complete adapter to each agent. In contrast, ASPECT assigns each agent a privater×rcore matrix while sharing the frozen task-aligned bases. The per-layer parameter countsPare"
+    },
+    {
+      "section": "126",
+      "heading": "PDF p. 6: 4.3 PARAMETEREFFICIENCY (f435839c0b83f31c:p6:126:ba15c6f3fc01)",
+      "pdf_page": 6,
+      "printed_page": "not detected; PDF p. 6",
+      "summary": "Pworkflow =r(d in+dout), Prole =|C|r(d in+dout), Pagent =|A|r(d in+dout), PASPECT =|A|r 2."
+    },
+    {
+      "section": "127",
+      "heading": "PDF p. 6: 4.3 PARAMETEREFFICIENCY (f435839c0b83f31c:p6:127:864a6b565cff)",
+      "pdf_page": 6,
+      "printed_page": "not detected; PDF p. 6",
+      "summary": "(15) The quantities|A|and|C|denote the numbers of agents and roles, respectively. Full-model parame- ter counts are obtained by summing the corresponding costs over all adapted layers. This comparison highlights that ASPECT retains agent-specific adaptation while reducing its per-agent trainable cost fromr(d in +d out)for a complete LoRA adapter to onlyr 2 per adapted layer."
+    },
+    {
+      "section": "128",
+      "heading": "PDF p. 7: 4.3 PARAMETEREFFICIENCY (f435839c0b83f31c:p7:128:24a3e3463eaf)",
+      "pdf_page": 7,
+      "printed_page": "not detected; PDF p. 7",
+      "summary": "Table 1: Validation accuracy (%) across tasks, models, and workflows; methods report peak accuracy"
+    },
+    {
+      "section": "129",
+      "heading": "PDF p. 7: 4.3 PARAMETEREFFICIENCY (f435839c0b83f31c:p7:129:5e7889b1fb4d)",
+      "pdf_page": 7,
+      "printed_page": "not detected; PDF p. 7",
+      "summary": "among checkpoints evaluated within the 200 training steps. Base is evaluated without training. Bold marks the best result per row. Average gives the per-method mean value across configurations. Task Model Workflow Base WS RS AS ASPECT (ours) Math Qwen3-0.6B"
+    },
+    {
+      "section": "130",
+      "heading": "PDF p. 7: 4.3 PARAMETEREFFICIENCY (f435839c0b83f31c:p7:130:3414aeb20a17)",
+      "pdf_page": 7,
+      "printed_page": "not detected; PDF p. 7",
+      "summary": "Eval-Opt 10.69 21.2538.6737.25 29.04"
+    },
+    {
+      "section": "131",
+      "heading": "PDF p. 7: 4.3 PARAMETEREFFICIENCY (f435839c0b83f31c:p7:131:025727f353dc)",
+      "pdf_page": 7,
+      "printed_page": "not detected; PDF p. 7",
+      "summary": "V oting 11.19 24.08 26.20 25.5727.05"
+    },
+    {
+      "section": "132",
+      "heading": "PDF p. 7: 4.3 PARAMETEREFFICIENCY (f435839c0b83f31c:p7:132:6a388f4637be)",
+      "pdf_page": 7,
+      "printed_page": "not detected; PDF p. 7",
+      "summary": "Orch-Workers 12.68 32.86 29.82 30.1033.14"
+    },
+    {
+      "section": "133",
+      "heading": "PDF p. 7: 4.3 PARAMETEREFFICIENCY (f435839c0b83f31c:p7:133:5aa4f82464de)",
+      "pdf_page": 7,
+      "printed_page": "not detected; PDF p. 7",
+      "summary": "Qwen3-1.7B"
+    },
+    {
+      "section": "134",
+      "heading": "PDF p. 7: 4.3 PARAMETEREFFICIENCY (f435839c0b83f31c:p7:134:483f71a93d2a)",
+      "pdf_page": 7,
+      "printed_page": "not detected; PDF p. 7",
+      "summary": "Eval-Opt 26.70 42.42 53.8256.94 56.94"
+    },
+    {
+      "section": "135",
+      "heading": "PDF p. 7: 4.3 PARAMETEREFFICIENCY (f435839c0b83f31c:p7:135:67e1b2f7f1d9)",
+      "pdf_page": 7,
+      "printed_page": "not detected; PDF p. 7",
+      "summary": "V oting 30.67 43.13 49.01 43.4852.27"
+    },
+    {
+      "section": "136",
+      "heading": "PDF p. 7: 4.3 PARAMETEREFFICIENCY (f435839c0b83f31c:p7:136:5ac7fa4b4c87)",
+      "pdf_page": 7,
+      "printed_page": "not detected; PDF p. 7",
+      "summary": "Orch-Workers 32.15 41.01 51.63 49.7262.46"
+    },
+    {
+      "section": "137",
+      "heading": "PDF p. 7: 4.3 PARAMETEREFFICIENCY (f435839c0b83f31c:p7:137:59f4cff154ee)",
+      "pdf_page": 7,
+      "printed_page": "not detected; PDF p. 7",
+      "summary": "Qwen3-4B"
+    },
+    {
+      "section": "138",
+      "heading": "PDF p. 7: 4.3 PARAMETEREFFICIENCY (f435839c0b83f31c:p7:138:97b6e7d4fff5)",
+      "pdf_page": 7,
+      "printed_page": "not detected; PDF p. 7",
+      "summary": "Eval-Opt 48.37 65.37 73.7376.1369.69"
+    },
+    {
+      "section": "139",
+      "heading": "PDF p. 7: 4.3 PARAMETEREFFICIENCY (f435839c0b83f31c:p7:139:064f29b4df9e)",
+      "pdf_page": 7,
+      "printed_page": "not detected; PDF p. 7",
+      "summary": "V oting 52.76 56.16 65.3768.5658.71"
+    },
+    {
+      "section": "140",
+      "heading": "PDF p. 7: 4.3 PARAMETEREFFICIENCY (f435839c0b83f31c:p7:140:48b61f923275)",
+      "pdf_page": 7,
+      "printed_page": "not detected; PDF p. 7",
+      "summary": "Orch-Workers 54.18 70.75 71.46 70.3374.22"
+    },
+    {
+      "section": "141",
+      "heading": "PDF p. 7: 4.3 PARAMETEREFFICIENCY (f435839c0b83f31c:p7:141:fce1d7fba0ce)",
+      "pdf_page": 7,
+      "printed_page": "not detected; PDF p. 7",
+      "summary": "Code Qwen3-0.6B"
+    },
+    {
+      "section": "142",
+      "heading": "PDF p. 7: 4.3 PARAMETEREFFICIENCY (f435839c0b83f31c:p7:142:205529795ce0)",
+      "pdf_page": 7,
+      "printed_page": "not detected; PDF p. 7",
+      "summary": "Eval-Opt 7.90 11.70 17.2018.1015.30"
+    },
+    {
+      "section": "143",
+      "heading": "PDF p. 7: 4.3 PARAMETEREFFICIENCY (f435839c0b83f31c:p7:143:da76f71ccc77)",
+      "pdf_page": 7,
+      "printed_page": "not detected; PDF p. 7",
+      "summary": "V oting 7.3012.5012.4012.5012.00"
+    },
+    {
+      "section": "144",
+      "heading": "PDF p. 7: 4.3 PARAMETEREFFICIENCY (f435839c0b83f31c:p7:144:51fdcfdc769b)",
+      "pdf_page": 7,
+      "printed_page": "not detected; PDF p. 7",
+      "summary": "Orch-Workers 7.30 13.0015.0012.10 13.70"
+    },
+    {
+      "section": "145",
+      "heading": "PDF p. 7: 4.3 PARAMETEREFFICIENCY (f435839c0b83f31c:p7:145:5aa4f82464de)",
+      "pdf_page": 7,
+      "printed_page": "not detected; PDF p. 7",
+      "summary": "Qwen3-1.7B"
+    },
+    {
+      "section": "146",
+      "heading": "PDF p. 7: 4.3 PARAMETEREFFICIENCY (f435839c0b83f31c:p7:146:059d46a0e398)",
+      "pdf_page": 7,
+      "printed_page": "not detected; PDF p. 7",
+      "summary": "Eval-Opt 16.30 19.60 25.80 24.1029.40"
+    },
+    {
+      "section": "147",
+      "heading": "PDF p. 7: 4.3 PARAMETEREFFICIENCY (f435839c0b83f31c:p7:147:203c56c7bd45)",
+      "pdf_page": 7,
+      "printed_page": "not detected; PDF p. 7",
+      "summary": "V oting 17.40 20.90 20.40 20.4022.00"
+    },
+    {
+      "section": "148",
+      "heading": "PDF p. 7: 4.3 PARAMETEREFFICIENCY (f435839c0b83f31c:p7:148:559a0bff62a4)",
+      "pdf_page": 7,
+      "printed_page": "not detected; PDF p. 7",
+      "summary": "Orch-Workers 15.80 19.50 19.00 18.6027.10"
+    },
+    {
+      "section": "149",
+      "heading": "PDF p. 7: 4.3 PARAMETEREFFICIENCY (f435839c0b83f31c:p7:149:59f4cff154ee)",
+      "pdf_page": 7,
+      "printed_page": "not detected; PDF p. 7",
+      "summary": "Qwen3-4B"
+    },
+    {
+      "section": "150",
+      "heading": "PDF p. 7: 4.3 PARAMETEREFFICIENCY (f435839c0b83f31c:p7:150:1f030960b584)",
+      "pdf_page": 7,
+      "printed_page": "not detected; PDF p. 7",
+      "summary": "Eval-Opt 26.70 32.20 39.70 38.8045.00"
+    },
+    {
+      "section": "151",
+      "heading": "PDF p. 7: 4.3 PARAMETEREFFICIENCY (f435839c0b83f31c:p7:151:a63a9270d5c6)",
+      "pdf_page": 7,
+      "printed_page": "not detected; PDF p. 7",
+      "summary": "V oting 27.70 32.70 36.50 31.9041.70"
+    },
+    {
+      "section": "152",
+      "heading": "PDF p. 7: 4.3 PARAMETEREFFICIENCY (f435839c0b83f31c:p7:152:cdbb9409b8a8)",
+      "pdf_page": 7,
+      "printed_page": "not detected; PDF p. 7",
+      "summary": "Orch-Workers 28.30 33.70 38.00 40.1046.60"
+    },
+    {
+      "section": "153",
+      "heading": "PDF p. 7: 4.3 PARAMETEREFFICIENCY (f435839c0b83f31c:p7:153:3aea1efb3bb7)",
+      "pdf_page": 7,
+      "printed_page": "not detected; PDF p. 7",
+      "summary": "Average 24.12 32.94 37.98 37.48 39.80"
+    },
+    {
+      "section": "154",
+      "heading": "PDF p. 7: 4.3 PARAMETEREFFICIENCY (f435839c0b83f31c:p7:154:3cadd31cf7a3)",
+      "pdf_page": 7,
+      "printed_page": "not detected; PDF p. 7",
+      "summary": "Table 2: Trainable parameters in millions (M) for"
+    },
+    {
+      "section": "155",
+      "heading": "PDF p. 7: 4.3 PARAMETEREFFICIENCY (f435839c0b83f31c:p7:155:347f27d4b5f6)",
+      "pdf_page": 7,
+      "printed_page": "not detected; PDF p. 7",
+      "summary": "each model scale, workflow, and method. All"
+    },
+    {
+      "section": "156",
+      "heading": "PDF p. 7: 4.3 PARAMETEREFFICIENCY (f435839c0b83f31c:p7:156:b2f7d26898ee)",
+      "pdf_page": 7,
+      "printed_page": "not detected; PDF p. 7",
+      "summary": "methods use rankr= 64. Frozen backbone"
+    },
+    {
+      "section": "157",
+      "heading": "PDF p. 7: 4.3 PARAMETEREFFICIENCY (f435839c0b83f31c:p7:157:dcca4999ae78)",
+      "pdf_page": 7,
+      "printed_page": "not detected; PDF p. 7",
+      "summary": "weights are excluded. Model Workflow WS RS AS ASPECT Qwen3-0.6B"
+    },
+    {
+      "section": "158",
+      "heading": "PDF p. 7: 4.3 PARAMETEREFFICIENCY (f435839c0b83f31c:p7:158:d5bd3d808d58)",
+      "pdf_page": 7,
+      "printed_page": "not detected; PDF p. 7",
+      "summary": "Eval-Opt 40.37 80.74 80.741.61"
+    },
+    {
+      "section": "159",
+      "heading": "PDF p. 7: 4.3 PARAMETEREFFICIENCY (f435839c0b83f31c:p7:159:9bd5c75ff46d)",
+      "pdf_page": 7,
+      "printed_page": "not detected; PDF p. 7",
+      "summary": "V oting 40.37 80.74 161.483.21"
+    },
+    {
+      "section": "160",
+      "heading": "PDF p. 7: 4.3 PARAMETEREFFICIENCY (f435839c0b83f31c:p7:160:3220eba606b0)",
+      "pdf_page": 7,
+      "printed_page": "not detected; PDF p. 7",
+      "summary": "Orch-Workers 40.37 121.11 201.854.01"
+    },
+    {
+      "section": "161",
+      "heading": "PDF p. 7: 4.3 PARAMETEREFFICIENCY (f435839c0b83f31c:p7:161:5aa4f82464de)",
+      "pdf_page": 7,
+      "printed_page": "not detected; PDF p. 7",
+      "summary": "Qwen3-1.7B"
+    },
+    {
+      "section": "162",
+      "heading": "PDF p. 7: 4.3 PARAMETEREFFICIENCY (f435839c0b83f31c:p7:162:5508e41da01c)",
+      "pdf_page": 7,
+      "printed_page": "not detected; PDF p. 7",
+      "summary": "Eval-Opt 69.73 139.46 139.461.61"
+    },
+    {
+      "section": "163",
+      "heading": "PDF p. 7: 4.3 PARAMETEREFFICIENCY (f435839c0b83f31c:p7:163:6c571605fbb0)",
+      "pdf_page": 7,
+      "printed_page": "not detected; PDF p. 7",
+      "summary": "V oting 69.73 139.46 278.923.21"
+    },
+    {
+      "section": "164",
+      "heading": "PDF p. 7: 4.3 PARAMETEREFFICIENCY (f435839c0b83f31c:p7:164:6a7e3af91484)",
+      "pdf_page": 7,
+      "printed_page": "not detected; PDF p. 7",
+      "summary": "Orch-Workers 69.73 209.19 348.654.01"
+    },
+    {
+      "section": "165",
+      "heading": "PDF p. 7: 4.3 PARAMETEREFFICIENCY (f435839c0b83f31c:p7:165:59f4cff154ee)",
+      "pdf_page": 7,
+      "printed_page": "not detected; PDF p. 7",
+      "summary": "Qwen3-4B"
+    },
+    {
+      "section": "166",
+      "heading": "PDF p. 7: 4.3 PARAMETEREFFICIENCY (f435839c0b83f31c:p7:166:2e2ebafec432)",
+      "pdf_page": 7,
+      "printed_page": "not detected; PDF p. 7",
+      "summary": "Eval-Opt 132.12 264.24 264.242.06"
+    },
+    {
+      "section": "167",
+      "heading": "PDF p. 7: 4.3 PARAMETEREFFICIENCY (f435839c0b83f31c:p7:167:38a83e9526d0)",
+      "pdf_page": 7,
+      "printed_page": "not detected; PDF p. 7",
+      "summary": "V oting 132.12 264.24 528.484.13"
+    },
+    {
+      "section": "168",
+      "heading": "PDF p. 7: 4.3 PARAMETEREFFICIENCY (f435839c0b83f31c:p7:168:f52a9713aca3)",
+      "pdf_page": 7,
+      "printed_page": "not detected; PDF p. 7",
+      "summary": "Orch-Workers 132.12 396.36 660.605.16"
+    },
+    {
+      "section": "169",
+      "heading": "PDF p. 7: 4.3 PARAMETEREFFICIENCY (f435839c0b83f31c:p7:169:32456b63d3a3)",
+      "pdf_page": 7,
+      "printed_page": "not detected; PDF p. 7",
+      "summary": "2 5 10 50 100 500"
+    },
+    {
+      "section": "170",
+      "heading": "PDF p. 7: 4.3 PARAMETEREFFICIENCY (f435839c0b83f31c:p7:170:a0b6bc1a5f8a)",
+      "pdf_page": 7,
+      "printed_page": "not detected; PDF p. 7",
+      "summary": "Trainable parameters (M, log scale) 20 30 40 50 60 70 80Peak validation accuracy (%) (a) Math"
+    },
+    {
+      "section": "171",
+      "heading": "PDF p. 7: 4.3 PARAMETEREFFICIENCY (f435839c0b83f31c:p7:171:32456b63d3a3)",
+      "pdf_page": 7,
+      "printed_page": "not detected; PDF p. 7",
+      "summary": "2 5 10 50 100 500"
+    },
+    {
+      "section": "172",
+      "heading": "PDF p. 7: 4.3 PARAMETEREFFICIENCY (f435839c0b83f31c:p7:172:d6fe7256510a)",
+      "pdf_page": 7,
+      "printed_page": "not detected; PDF p. 7",
+      "summary": "Trainable parameters (M, log scale) 10 20 30 40 50 (b) Code Algorithm Workflow Model size (Qwen3) WS AS RS ASPECT Eval-Opt V oting Orch-Workers 0.6B 1.7B 4B"
+    },
+    {
+      "section": "173",
+      "heading": "PDF p. 7: 4.3 PARAMETEREFFICIENCY (f435839c0b83f31c:p7:173:29a19c254e02)",
+      "pdf_page": 7,
+      "printed_page": "not detected; PDF p. 7",
+      "summary": "Figure 4: ASPECT versus baselines: peak valida-"
+    },
+    {
+      "section": "174",
+      "heading": "PDF p. 7: 4.3 PARAMETEREFFICIENCY (f435839c0b83f31c:p7:174:463b2482f7f3)",
+      "pdf_page": 7,
+      "printed_page": "not detected; PDF p. 7",
+      "summary": "tion accuracy against trainable parameters across model scales and workflows on Math (left) and Code (right). 5 EXPERIMENTS"
+    },
+    {
+      "section": "175",
+      "heading": "PDF p. 7: 5.1 EXPERIMENTALSETUP (f435839c0b83f31c:p7:175:c6355184fb80)",
+      "pdf_page": 7,
+      "printed_page": "not detected; PDF p. 7",
+      "summary": "5.1 EXPERIMENTALSETUP Tasks and Datasets.We evaluate mathematical reasoning (Math) on DAPO-Math (Yu et al., 2025)"
+    },
+    {
+      "section": "176",
+      "heading": "PDF p. 7: 5.1 EXPERIMENTALSETUP (f435839c0b83f31c:p7:176:7f806d05a5b5)",
+      "pdf_page": 7,
+      "printed_page": "not detected; PDF p. 7",
+      "summary": "with 12,704 training and 1,412 validation problems, and code generation (Code) on DeepCoder (Luo"
+    },
+    {
+      "section": "177",
+      "heading": "PDF p. 7: 5.1 EXPERIMENTALSETUP (f435839c0b83f31c:p7:177:cbbeb806673e)",
+      "pdf_page": 7,
+      "printed_page": "not detected; PDF p. 7",
+      "summary": "et al., 2025) with 13,995 training and 1,000 validation problems. These tasks provide comple-"
+    },
+    {
+      "section": "178",
+      "heading": "PDF p. 7: 5.1 EXPERIMENTALSETUP (f435839c0b83f31c:p7:178:dc33da03d0e2)",
+      "pdf_page": 7,
+      "printed_page": "not detected; PDF p. 7",
+      "summary": "mentary settings for evaluating multi-agent reasoning and collaboration. All methods use identical dataset splits to ensure a consistent comparison. Models and Workflows.We useQwen3-0.6B,Qwen3-1.7B, andQwen3-4B(Yang et al., 2025) to examine performance across model scales. Each model is evaluated with the Eval-Opt, V oting, and Orch-Workers workflows defined in Section 3.1. All agents within a workflow use the same pretrained backbone, which remains frozen across all methods."
+    },
+    {
+      "section": "179",
+      "heading": "PDF p. 8: 5.1 EXPERIMENTALSETUP (f435839c0b83f31c:p8:179:a3445fe638d6)",
+      "pdf_page": 8,
+      "printed_page": "not detected; PDF p. 8",
+      "summary": "Baselines.We compare ASPECT with three baselines:Workflow-Level Sharing (WS),Role-Level Sharing (RS), andAgent-Level Separation (AS). WS trains one LoRA adapter shared by all agents, whereas RS trains a separate adapter for each role. Under RS, multiple instances of the same role still share their adapter. AS assigns an independent LoRA adapter to each agent instance, including those with the same role. In contrast, ASPECT shares frozen task-aligned LoRA bases while training a compact private core for each agent instance. Evaluation Metrics.We reporttraining success rateandvalidation accuracy. Training success rate is the fraction of sampled workflow trajectories whose final outputs are correct in each training batch. Checkpoints are saved every 10 steps and evaluated on the complete validation set, with one workflow execution per problem. Validation accuracy measures the fraction of correct final outputs: Math answers are checked against reference answers using the task verifier, while Code solutions must pass all retained hidden tests. Each experiment runs for 200 training steps. In the training success rate plots, faint lines show raw values, while solid lines show a 10-step average. Detailed training configurations are provided in Appendix C."
+    },
+    {
+      "section": "180",
+      "heading": "PDF p. 8: 5.2 MAINRESULTS (f435839c0b83f31c:p8:180:09a15af6ccff)",
+      "pdf_page": 8,
+      "printed_page": "not detected; PDF p. 8",
+      "summary": "5.2 MAINRESULTS"
+    },
+    {
+      "section": "181",
+      "heading": "PDF p. 8: 5.2 MAINRESULTS (f435839c0b83f31c:p8:181:e3d377e79882)",
+      "pdf_page": 8,
+      "printed_page": "not detected; PDF p. 8",
+      "summary": "Table 1 reports peak validation accuracy within the 200 training steps across 72 experimental con-"
+    },
+    {
+      "section": "182",
+      "heading": "PDF p. 8: 5.2 MAINRESULTS (f435839c0b83f31c:p8:182:fa1d63d26c25)",
+      "pdf_page": 8,
+      "printed_page": "not detected; PDF p. 8",
+      "summary": "figurations covering two tasks, three model scales, three workflows, and four methods. ASPECT achieves the best performance in most task–model–workflow combinations and the highest average performance across all combinations. Its advantages extend across both tasks and multiple model scales and workflows, rather than being confined to a single setting. The overall results support sharing task-aligned adaptation structure while retaining private agent-specific updates. Complete learning curves and additional experimental analyses are provided in Appendix B."
+    },
+    {
+      "section": "183",
+      "heading": "PDF p. 8: 5.3 PARAMETEREFFICIENCY (f435839c0b83f31c:p8:183:3f96ff8eb6c4)",
+      "pdf_page": 8,
+      "printed_page": "not detected; PDF p. 8",
+      "summary": "5.3 PARAMETEREFFICIENCY"
+    },
+    {
+      "section": "184",
+      "heading": "PDF p. 8: 5.3 PARAMETEREFFICIENCY (f435839c0b83f31c:p8:184:e1f89b0ea69f)",
+      "pdf_page": 8,
+      "printed_page": "not detected; PDF p. 8",
+      "summary": "Table 2 reports the trainable parameter counts of WS, RS, AS, and ASPECT across model scales and"
+    },
+    {
+      "section": "185",
+      "heading": "PDF p. 8: 5.3 PARAMETEREFFICIENCY (f435839c0b83f31c:p8:185:7e7abfcfa160)",
+      "pdf_page": 8,
+      "printed_page": "not detected; PDF p. 8",
+      "summary": "workflows. ASPECT consistently uses substantially fewer trainable parameters than all three base- lines, retaining independent adaptation through compact private cores rather than complete LoRA"
+    },
+    {
+      "section": "186",
+      "heading": "PDF p. 8: 5.3 PARAMETEREFFICIENCY (f435839c0b83f31c:p8:186:b2122a46e857)",
+      "pdf_page": 8,
+      "printed_page": "not detected; PDF p. 8",
+      "summary": "adapters. As shown in Figure 4, it achieves higher average peak validation accuracy despite this"
+    },
+    {
+      "section": "187",
+      "heading": "PDF p. 8: 5.3 PARAMETEREFFICIENCY (f435839c0b83f31c:p8:187:f9ed9309f9ed)",
+      "pdf_page": 8,
+      "printed_page": "not detected; PDF p. 8",
+      "summary": "smaller parameter budget, demonstrating a favorable performance–parameter efficiency trade-off."
+    },
+    {
+      "section": "188",
+      "heading": "PDF p. 8: 5.4 ABLATIONSTUDY (f435839c0b83f31c:p8:188:f5eca0b9dbc5)",
+      "pdf_page": 8,
+      "printed_page": "not detected; PDF p. 8",
+      "summary": "5.4 ABLATIONSTUDY We evaluate the effect of task-aligned subspace calibration (TSC) on Qwen3-1.7B Math across all three workflows. The variantASPECT (w/o TSC)constructsfrozen LoRA bases from pretrained backbone weights and randomly initializes its private cores. In contrast, ASPECT derives both the bases and core initialization from an estimated task-specific update. ASPECT (w/o TSC) retains the same core-only trainable structure."
+    },
+    {
+      "section": "189",
+      "heading": "PDF p. 8: 5.4 ABLATIONSTUDY (f435839c0b83f31c:p8:189:a8d8b05c8786)",
+      "pdf_page": 8,
+      "printed_page": "not detected; PDF p. 8",
+      "summary": "As shown in Figure 5, ASPECT (w/o TSC) achieves competitive performance with substantially"
+    },
+    {
+      "section": "190",
+      "heading": "PDF p. 8: 5.4 ABLATIONSTUDY (f435839c0b83f31c:p8:190:8ba07a23490d)",
+      "pdf_page": 8,
+      "printed_page": "not detected; PDF p. 8",
+      "summary": "fewer trainable parameters than the three baselines, supporting the effectiveness of agent-specific core tuning. The complete ASPECT shows larger early-stage gains in training success rate than ASPECT (w/o TSC). These improvements demonstrate the effectiveness of task-aligned subspace calibration, particularly in accelerating early learning."
+    },
+    {
+      "section": "191",
+      "heading": "PDF p. 8: 5.4 ABLATIONSTUDY (f435839c0b83f31c:p8:191:67cf18ee29e5)",
+      "pdf_page": 8,
+      "printed_page": "not detected; PDF p. 8",
+      "summary": "0 50 100 150 200"
+    },
+    {
+      "section": "192",
+      "heading": "PDF p. 8: 5.4 ABLATIONSTUDY (f435839c0b83f31c:p8:192:70258b9f6a48)",
+      "pdf_page": 8,
+      "printed_page": "not detected; PDF p. 8",
+      "summary": "Training step 0.2 0.3 0.4 0.5 0.6 0.7 Training success rate Eval-Opt"
+    },
+    {
+      "section": "193",
+      "heading": "PDF p. 8: 5.4 ABLATIONSTUDY (f435839c0b83f31c:p8:193:67cf18ee29e5)",
+      "pdf_page": 8,
+      "printed_page": "not detected; PDF p. 8",
+      "summary": "0 50 100 150 200"
+    },
+    {
+      "section": "194",
+      "heading": "PDF p. 8: 5.4 ABLATIONSTUDY (f435839c0b83f31c:p8:194:569d2b1260a0)",
+      "pdf_page": 8,
+      "printed_page": "not detected; PDF p. 8",
+      "summary": "Training step 0.2 0.3 0.4 0.5 0.6 0.7 Voting"
+    },
+    {
+      "section": "195",
+      "heading": "PDF p. 8: 5.4 ABLATIONSTUDY (f435839c0b83f31c:p8:195:67cf18ee29e5)",
+      "pdf_page": 8,
+      "printed_page": "not detected; PDF p. 8",
+      "summary": "0 50 100 150 200"
+    },
+    {
+      "section": "196",
+      "heading": "PDF p. 8: 5.4 ABLATIONSTUDY (f435839c0b83f31c:p8:196:d189b1d53a29)",
+      "pdf_page": 8,
+      "printed_page": "not detected; PDF p. 8",
+      "summary": "Training step 0.2 0.3 0.4 0.5 0.6 0.7 Orch-Workers WS RS AS ASPECT(w/o TSC) ASPECT"
+    },
+    {
+      "section": "197",
+      "heading": "PDF p. 8: 5.4 ABLATIONSTUDY (f435839c0b83f31c:p8:197:05380877c75d)",
+      "pdf_page": 8,
+      "printed_page": "not detected; PDF p. 8",
+      "summary": "Figure 5: Task-aligned subspace calibration ablation on Qwen3-1.7B Math across three workflows."
+    },
+    {
+      "section": "198",
+      "heading": "PDF p. 9: 5.5 TRAININGDYNAMICS ANDSTABILITY (f435839c0b83f31c:p9:198:3af476d86bfc)",
+      "pdf_page": 9,
+      "printed_page": "not detected; PDF p. 9",
+      "summary": "5.5 TRAININGDYNAMICS ANDSTABILITY"
+    },
+    {
+      "section": "199",
+      "heading": "PDF p. 9: 5.5 TRAININGDYNAMICS ANDSTABILITY (f435839c0b83f31c:p9:199:6f3a70e7889f)",
+      "pdf_page": 9,
+      "printed_page": "not detected; PDF p. 9",
+      "summary": "Figure 6 compares training dynamics on Qwen3-4B Math under Orch-Workers. Token-levelχ 2 is"
+    },
+    {
+      "section": "200",
+      "heading": "PDF p. 9: 5.5 TRAININGDYNAMICS ANDSTABILITY (f435839c0b83f31c:p9:200:13972783608a)",
+      "pdf_page": 9,
+      "printed_page": "not detected; PDF p. 9",
+      "summary": "computed by averaging the squared ratios of training-side recomputed token probabilities to rollout- recorded probabilities over valid response tokens and subtracting one, measuring training–rollout policy mismatch. Training perplexity (PPL) is computed by exponentiating each response’s mean negative token log-probability under the training policy and averaging across responses. RS ex- hibits progressively increasing policy mismatch and perplexity, accompanied by declining training success rate in later stages, while WS shows more moderate but persistent increases in both diag- nostics. Their worker-level metrics closely track or exceed the global values. AS maintains low and stable diagnostics, consistent with its isolation of trainable parameters across agent instances. After an initial transient, ASPECT achieves similarly stable diagnostics and a higher late-stage training success rate while using less than 1% of AS’s trainable parameters. These results highlight the benefits of agent-specific core tuning for both training stability and parameter efficiency."
+    },
+    {
+      "section": "201",
+      "heading": "PDF p. 9: 5.5 TRAININGDYNAMICS ANDSTABILITY (f435839c0b83f31c:p9:201:67cf18ee29e5)",
+      "pdf_page": 9,
+      "printed_page": "not detected; PDF p. 9",
+      "summary": "0 50 100 150 200"
+    },
+    {
+      "section": "202",
+      "heading": "PDF p. 9: 5.5 TRAININGDYNAMICS ANDSTABILITY (f435839c0b83f31c:p9:202:a1a4600aeb3c)",
+      "pdf_page": 9,
+      "printed_page": "not detected; PDF p. 9",
+      "summary": "Training step 0.3 0.4 0.5 0.6 0.7 0.8 0.9 (a) Training success rate"
+    },
+    {
+      "section": "203",
+      "heading": "PDF p. 9: 5.5 TRAININGDYNAMICS ANDSTABILITY (f435839c0b83f31c:p9:203:67cf18ee29e5)",
+      "pdf_page": 9,
+      "printed_page": "not detected; PDF p. 9",
+      "summary": "0 50 100 150 200"
+    },
+    {
+      "section": "204",
+      "heading": "PDF p. 9: 5.5 TRAININGDYNAMICS ANDSTABILITY (f435839c0b83f31c:p9:204:dda053b4c28c)",
+      "pdf_page": 9,
+      "printed_page": "not detected; PDF p. 9",
+      "summary": "Training step 0.0 0.2 0.4 0.6"
+    },
+    {
+      "section": "205",
+      "heading": "PDF p. 9: 5.5 TRAININGDYNAMICS ANDSTABILITY (f435839c0b83f31c:p9:205:cebba543d488)",
+      "pdf_page": 9,
+      "printed_page": "not detected; PDF p. 9",
+      "summary": "(b) Token χ2"
+    },
+    {
+      "section": "206",
+      "heading": "PDF p. 9: 5.5 TRAININGDYNAMICS ANDSTABILITY (f435839c0b83f31c:p9:206:67cf18ee29e5)",
+      "pdf_page": 9,
+      "printed_page": "not detected; PDF p. 9",
+      "summary": "0 50 100 150 200"
+    },
+    {
+      "section": "207",
+      "heading": "PDF p. 9: 5.5 TRAININGDYNAMICS ANDSTABILITY (f435839c0b83f31c:p9:207:70c91d4fca49)",
+      "pdf_page": 9,
+      "printed_page": "not detected; PDF p. 9",
+      "summary": "Training step 1 2 3 4 5 (c) Training PPL WS RS AS ASPECT Global Workers"
+    },
+    {
+      "section": "208",
+      "heading": "PDF p. 9: 5.5 TRAININGDYNAMICS ANDSTABILITY (f435839c0b83f31c:p9:208:bd8ce9a5afa9)",
+      "pdf_page": 9,
+      "printed_page": "not detected; PDF p. 9",
+      "summary": "Figure 6: Training stability of all methods on Qwen3-4B Math under Orch-Workers.(a)Training"
+    },
+    {
+      "section": "209",
+      "heading": "PDF p. 9: 5.5 TRAININGDYNAMICS ANDSTABILITY (f435839c0b83f31c:p9:209:fba5d758991e)",
+      "pdf_page": 9,
+      "printed_page": "not detected; PDF p. 9",
+      "summary": "success rate.(b)Training-rollout policy mismatch measured by token-levelχ 2.(c)Perplexity on"
+    },
+    {
+      "section": "210",
+      "heading": "PDF p. 9: 5.5 TRAININGDYNAMICS ANDSTABILITY (f435839c0b83f31c:p9:210:8ae339400478)",
+      "pdf_page": 9,
+      "printed_page": "not detected; PDF p. 9",
+      "summary": "sampled trajectories. Solid and dashed diagnostic curves indicate global and worker-level metrics."
+    },
+    {
+      "section": "211",
+      "heading": "PDF p. 9: 5.6 ANALYSIS OFCORESHARING (f435839c0b83f31c:p9:211:6eae8d466a8f)",
+      "pdf_page": 9,
+      "printed_page": "not detected; PDF p. 9",
+      "summary": "5.6 ANALYSIS OFCORESHARING To test whether private cores matter when all agents adapt within the same task-aligned subspace, we compare WS-core (one core per workflow), RS-core (one core per role), and ASPECT (one core per agent) on Qwen3-1.7B Math under Orch-Workers. All three use the same frozen bases,"
+    },
+    {
+      "section": "212",
+      "heading": "PDF p. 9: 5.6 ANALYSIS OFCORESHARING (f435839c0b83f31c:p9:212:6714906c61ba)",
+      "pdf_page": 9,
+      "printed_page": "not detected; PDF p. 9",
+      "summary": "initial core values, and hyperparameters. In Figure 7(a), WS-core is generally less competitive in"
+    },
+    {
+      "section": "213",
+      "heading": "PDF p. 9: 5.6 ANALYSIS OFCORESHARING (f435839c0b83f31c:p9:213:9d50494ef46f)",
+      "pdf_page": 9,
+      "printed_page": "not detected; PDF p. 9",
+      "summary": "training success, while RS-core and ASPECT show broadly comparable performance. However,"
+    },
+    {
+      "section": "214",
+      "heading": "PDF p. 9: 5.6 ANALYSIS OFCORESHARING (f435839c0b83f31c:p9:214:914792cddfee)",
+      "pdf_page": 9,
+      "printed_page": "not detected; PDF p. 9",
+      "summary": "Figure 7(b) shows that RS-core’s token-levelχ 2 rises sharply and at an increasing rate late in train-"
+    },
+    {
+      "section": "215",
+      "heading": "PDF p. 9: 5.6 ANALYSIS OFCORESHARING (f435839c0b83f31c:p9:215:0bf8566d902c)",
+      "pdf_page": 9,
+      "printed_page": "not detected; PDF p. 9",
+      "summary": "ing. In contrast, ASPECT achieves competitive training success while maintaining more stable agreement between the training and rollout policies."
+    },
+    {
+      "section": "216",
+      "heading": "PDF p. 9: 5.6 ANALYSIS OFCORESHARING (f435839c0b83f31c:p9:216:67cf18ee29e5)",
+      "pdf_page": 9,
+      "printed_page": "not detected; PDF p. 9",
+      "summary": "0 50 100 150 200"
+    },
+    {
+      "section": "217",
+      "heading": "PDF p. 9: 5.6 ANALYSIS OFCORESHARING (f435839c0b83f31c:p9:217:3fc76d527d60)",
+      "pdf_page": 9,
+      "printed_page": "not detected; PDF p. 9",
+      "summary": "Training step 0.3 0.4 0.5 0.6 0.7 0.8 (a) Training success rate"
+    },
+    {
+      "section": "218",
+      "heading": "PDF p. 9: 5.6 ANALYSIS OFCORESHARING (f435839c0b83f31c:p9:218:67cf18ee29e5)",
+      "pdf_page": 9,
+      "printed_page": "not detected; PDF p. 9",
+      "summary": "0 50 100 150 200"
+    },
+    {
+      "section": "219",
+      "heading": "PDF p. 9: 5.6 ANALYSIS OFCORESHARING (f435839c0b83f31c:p9:219:c3aeb0dd23e0)",
+      "pdf_page": 9,
+      "printed_page": "not detected; PDF p. 9",
+      "summary": "Training step 0.00 0.02 0.04 0.06 0.08"
+    },
+    {
+      "section": "220",
+      "heading": "PDF p. 9: 5.6 ANALYSIS OFCORESHARING (f435839c0b83f31c:p9:220:cebba543d488)",
+      "pdf_page": 9,
+      "printed_page": "not detected; PDF p. 9",
+      "summary": "(b) Token χ2"
+    },
+    {
+      "section": "221",
+      "heading": "PDF p. 9: 5.6 ANALYSIS OFCORESHARING (f435839c0b83f31c:p9:221:2daae725d717)",
+      "pdf_page": 9,
+      "printed_page": "not detected; PDF p. 9",
+      "summary": "WS-core RS-core ASPECT Global Workers"
+    },
+    {
+      "section": "222",
+      "heading": "PDF p. 9: 5.6 ANALYSIS OFCORESHARING (f435839c0b83f31c:p9:222:e33d4797c8ab)",
+      "pdf_page": 9,
+      "printed_page": "not detected; PDF p. 9",
+      "summary": "Figure 7: Core sharing on Qwen3-1.7B Math under Orch-Workers.(a)Training success rate.(b)"
+    },
+    {
+      "section": "223",
+      "heading": "PDF p. 9: 5.6 ANALYSIS OFCORESHARING (f435839c0b83f31c:p9:223:8087e930875f)",
+      "pdf_page": 9,
+      "printed_page": "not detected; PDF p. 9",
+      "summary": "Training–rollout policy mismatch measured by token-levelχ 2. Solid and dashed diagnostic curves"
+    },
+    {
+      "section": "224",
+      "heading": "PDF p. 9: 5.6 ANALYSIS OFCORESHARING (f435839c0b83f31c:p9:224:2268849a3f02)",
+      "pdf_page": 9,
+      "printed_page": "not detected; PDF p. 9",
+      "summary": "indicate global and worker-level metrics."
+    },
+    {
+      "section": "225",
+      "heading": "PDF p. 10: 5.7 ANALYSIS OFCOREINITIALIZATION (f435839c0b83f31c:p10:225:3a70e791d3a7)",
+      "pdf_page": 10,
+      "printed_page": "not detected; PDF p. 10",
+      "summary": "5.7 ANALYSIS OFCOREINITIALIZATION"
+    },
+    {
+      "section": "226",
+      "heading": "PDF p. 10: 5.7 ANALYSIS OFCOREINITIALIZATION (f435839c0b83f31c:p10:226:67cf18ee29e5)",
+      "pdf_page": 10,
+      "printed_page": "not detected; PDF p. 10",
+      "summary": "0 50 100 150 200"
+    },
+    {
+      "section": "227",
+      "heading": "PDF p. 10: 5.7 ANALYSIS OFCOREINITIALIZATION (f435839c0b83f31c:p10:227:adce0064072d)",
+      "pdf_page": 10,
+      "printed_page": "not detected; PDF p. 10",
+      "summary": "Training step 0.0 0.2 0.4 0.6 0.8Training success rate ASPECT ASPECT (w/o TSC)"
+    },
+    {
+      "section": "228",
+      "heading": "PDF p. 10: 5.7 ANALYSIS OFCOREINITIALIZATION (f435839c0b83f31c:p10:228:a84fbe696c4b)",
+      "pdf_page": 10,
+      "printed_page": "not detected; PDF p. 10",
+      "summary": "ASPECT(R0 = 0)"
+    },
+    {
+      "section": "229",
+      "heading": "PDF p. 10: 5.7 ANALYSIS OFCOREINITIALIZATION (f435839c0b83f31c:p10:229:65f029ac7ba6)",
+      "pdf_page": 10,
+      "printed_page": "not detected; PDF p. 10",
+      "summary": "ASPECT (w/o TSC, R0 = 0)"
+    },
+    {
+      "section": "230",
+      "heading": "PDF p. 10: 5.7 ANALYSIS OFCOREINITIALIZATION (f435839c0b83f31c:p10:230:0f6055d67860)",
+      "pdf_page": 10,
+      "printed_page": "not detected; PDF p. 10",
+      "summary": "Figure 8: Training success rate under different"
+    },
+    {
+      "section": "231",
+      "heading": "PDF p. 10: 5.7 ANALYSIS OFCOREINITIALIZATION (f435839c0b83f31c:p10:231:e9b0a4a46afe)",
+      "pdf_page": 10,
+      "printed_page": "not detected; PDF p. 10",
+      "summary": "LoRA basis and core initializations on Qwen3- 1.7B Math under Orch-Workers. The w/o TSC variants use LoRA bases derived from pretrained"
+    },
+    {
+      "section": "232",
+      "heading": "PDF p. 10: 5.7 ANALYSIS OFCOREINITIALIZATION (f435839c0b83f31c:p10:232:8c202820f39a)",
+      "pdf_page": 10,
+      "printed_page": "not detected; PDF p. 10",
+      "summary": "weights, andR 0 = 0denotes zero initialization of"
+    },
+    {
+      "section": "233",
+      "heading": "PDF p. 10: 5.7 ANALYSIS OFCOREINITIALIZATION (f435839c0b83f31c:p10:233:7a3d33c17ef9)",
+      "pdf_page": 10,
+      "printed_page": "not detected; PDF p. 10",
+      "summary": "the core matrices. To distinguish the contributions of task-aligned subspace calibration (TSC) and nonzero core initialization, we compare four variants on Qwen3-1.7B Math under Orch-Workers, train- ing only the private cores with rank 64 and a"
+    },
+    {
+      "section": "234",
+      "heading": "PDF p. 10: 5.7 ANALYSIS OFCOREINITIALIZATION (f435839c0b83f31c:p10:234:39f96af53b20)",
+      "pdf_page": 10,
+      "printed_page": "not detected; PDF p. 10",
+      "summary": "learning rate of2×10 −4. Figure 8 shows the"
+    },
+    {
+      "section": "235",
+      "heading": "PDF p. 10: 5.7 ANALYSIS OFCOREINITIALIZATION (f435839c0b83f31c:p10:235:a1adda9acf05)",
+      "pdf_page": 10,
+      "printed_page": "not detected; PDF p. 10",
+      "summary": "training success curves. At their respective best checkpoints, the nonzero-initialized variants achieve higher validation accuracy than their zero-initialized counterparts, both with TSC (62.46% vs. 59.49%) and without TSC (55.31% vs. 44.19%). Likewise, task-aligned bases out- perform bases derived from pretrained weights under both initialization settings. These results highlight the importance of both core initializa- tion and TSC to ASPECT’s performance."
+    },
+    {
+      "section": "236",
+      "heading": "PDF p. 10: 5.8 AGENT-SPECIFICCOREEVOLUTION (f435839c0b83f31c:p10:236:27a4ae6ac22f)",
+      "pdf_page": 10,
+      "printed_page": "not detected; PDF p. 10",
+      "summary": "5.8 AGENT-SPECIFICCOREEVOLUTION"
+    },
+    {
+      "section": "237",
+      "heading": "PDF p. 10: 5.8 AGENT-SPECIFICCOREEVOLUTION (f435839c0b83f31c:p10:237:d27f4e84abd8)",
+      "pdf_page": 10,
+      "printed_page": "not detected; PDF p. 10",
+      "summary": "Figure 9 examines three same-role workers at a fixed query-projection layer of Qwen3-1.7B on"
+    },
+    {
+      "section": "238",
+      "heading": "PDF p. 10: 5.8 AGENT-SPECIFICCOREEVOLUTION (f435839c0b83f31c:p10:238:4b2c16e13cee)",
+      "pdf_page": 10,
+      "printed_page": "not detected; PDF p. 10",
+      "summary": "Math under Orch-Workers. Despite identical initialization and shared frozen bases, the workers develop distinct core matrices after 200 training steps. Meanwhile, the mean leading singular value increases from 0.0127 to 0.1013, while the mean energy share of the leading component rises from 28.0% to 46.2%. This spectral concentration is qualitatively consistent with rank-1 dominance in RL-induced LLM weight updates (Cai et al., 2026) and policy learning along a few major parameter directions (Tang et al., 2024). Together, these visualizations show that workers learn different core matrices within the shared subspace while their core spectra develop stronger dominant components."
+    },
+    {
+      "section": "239",
+      "heading": "PDF p. 10: 5.8 AGENT-SPECIFICCOREEVOLUTION (f435839c0b83f31c:p10:239:f6db1ed6b7ef)",
+      "pdf_page": 10,
+      "printed_page": "not detected; PDF p. 10",
+      "summary": "1 16 32 48 64"
+    },
+    {
+      "section": "240",
+      "heading": "PDF p. 10: 5.8 AGENT-SPECIFICCOREEVOLUTION (f435839c0b83f31c:p10:240:2e20246abff5)",
+      "pdf_page": 10,
+      "printed_page": "not detected; PDF p. 10",
+      "summary": "R column 1 16 32 48 64 R row Shared initial R | step 0"
+    },
+    {
+      "section": "241",
+      "heading": "PDF p. 10: 5.8 AGENT-SPECIFICCOREEVOLUTION (f435839c0b83f31c:p10:241:f6db1ed6b7ef)",
+      "pdf_page": 10,
+      "printed_page": "not detected; PDF p. 10",
+      "summary": "1 16 32 48 64"
+    },
+    {
+      "section": "242",
+      "heading": "PDF p. 10: 5.8 AGENT-SPECIFICCOREEVOLUTION (f435839c0b83f31c:p10:242:fbe106d6ad0d)",
+      "pdf_page": 10,
+      "printed_page": "not detected; PDF p. 10",
+      "summary": "R column 1 16 32 48 64 Worker 1 | step 200"
+    },
+    {
+      "section": "243",
+      "heading": "PDF p. 10: 5.8 AGENT-SPECIFICCOREEVOLUTION (f435839c0b83f31c:p10:243:f6db1ed6b7ef)",
+      "pdf_page": 10,
+      "printed_page": "not detected; PDF p. 10",
+      "summary": "1 16 32 48 64"
+    },
+    {
+      "section": "244",
+      "heading": "PDF p. 10: 5.8 AGENT-SPECIFICCOREEVOLUTION (f435839c0b83f31c:p10:244:b51193adfd94)",
+      "pdf_page": 10,
+      "printed_page": "not detected; PDF p. 10",
+      "summary": "R column 1 16 32 48 64 Worker 2 | step 200"
+    },
+    {
+      "section": "245",
+      "heading": "PDF p. 10: 5.8 AGENT-SPECIFICCOREEVOLUTION (f435839c0b83f31c:p10:245:f6db1ed6b7ef)",
+      "pdf_page": 10,
+      "printed_page": "not detected; PDF p. 10",
+      "summary": "1 16 32 48 64"
+    },
+    {
+      "section": "246",
+      "heading": "PDF p. 10: 5.8 AGENT-SPECIFICCOREEVOLUTION (f435839c0b83f31c:p10:246:b5d6cf42ffea)",
+      "pdf_page": 10,
+      "printed_page": "not detected; PDF p. 10",
+      "summary": "R column 1 16 32 48 64 Worker 3 | step 200 -0.016 0.000 0.016"
+    },
+    {
+      "section": "247",
+      "heading": "PDF p. 10: 5.8 AGENT-SPECIFICCOREEVOLUTION (f435839c0b83f31c:p10:247:f6db1ed6b7ef)",
+      "pdf_page": 10,
+      "printed_page": "not detected; PDF p. 10",
+      "summary": "1 16 32 48 64"
+    },
+    {
+      "section": "248",
+      "heading": "PDF p. 10: 5.8 AGENT-SPECIFICCOREEVOLUTION (f435839c0b83f31c:p10:248:91b546db6ba5)",
+      "pdf_page": 10,
+      "printed_page": "not detected; PDF p. 10",
+      "summary": "Singular direction 0.00 0.04 0.08 0.12Mean singular value"
+    },
+    {
+      "section": "249",
+      "heading": "PDF p. 10: 5.8 AGENT-SPECIFICCOREEVOLUTION (f435839c0b83f31c:p10:249:38a63be0821f)",
+      "pdf_page": 10,
+      "printed_page": "not detected; PDF p. 10",
+      "summary": "σmax = 0.0127"
+    },
+    {
+      "section": "250",
+      "heading": "PDF p. 10: 5.8 AGENT-SPECIFICCOREEVOLUTION (f435839c0b83f31c:p10:250:cbd46514b776)",
+      "pdf_page": 10,
+      "printed_page": "not detected; PDF p. 10",
+      "summary": "Step 0"
+    },
+    {
+      "section": "251",
+      "heading": "PDF p. 10: 5.8 AGENT-SPECIFICCOREEVOLUTION (f435839c0b83f31c:p10:251:f6db1ed6b7ef)",
+      "pdf_page": 10,
+      "printed_page": "not detected; PDF p. 10",
+      "summary": "1 16 32 48 64"
+    },
+    {
+      "section": "252",
+      "heading": "PDF p. 10: 5.8 AGENT-SPECIFICCOREEVOLUTION (f435839c0b83f31c:p10:252:05b692790096)",
+      "pdf_page": 10,
+      "printed_page": "not detected; PDF p. 10",
+      "summary": "Singular direction"
+    },
+    {
+      "section": "253",
+      "heading": "PDF p. 10: 5.8 AGENT-SPECIFICCOREEVOLUTION (f435839c0b83f31c:p10:253:625c1d3a8075)",
+      "pdf_page": 10,
+      "printed_page": "not detected; PDF p. 10",
+      "summary": "σmax = 0.0440"
+    },
+    {
+      "section": "254",
+      "heading": "PDF p. 10: 5.8 AGENT-SPECIFICCOREEVOLUTION (f435839c0b83f31c:p10:254:9b802c522437)",
+      "pdf_page": 10,
+      "printed_page": "not detected; PDF p. 10",
+      "summary": "Step 50"
+    },
+    {
+      "section": "255",
+      "heading": "PDF p. 10: 5.8 AGENT-SPECIFICCOREEVOLUTION (f435839c0b83f31c:p10:255:f6db1ed6b7ef)",
+      "pdf_page": 10,
+      "printed_page": "not detected; PDF p. 10",
+      "summary": "1 16 32 48 64"
+    },
+    {
+      "section": "256",
+      "heading": "PDF p. 10: 5.8 AGENT-SPECIFICCOREEVOLUTION (f435839c0b83f31c:p10:256:05b692790096)",
+      "pdf_page": 10,
+      "printed_page": "not detected; PDF p. 10",
+      "summary": "Singular direction"
+    },
+    {
+      "section": "257",
+      "heading": "PDF p. 10: 5.8 AGENT-SPECIFICCOREEVOLUTION (f435839c0b83f31c:p10:257:f62b8cfdd43d)",
+      "pdf_page": 10,
+      "printed_page": "not detected; PDF p. 10",
+      "summary": "σmax = 0.0718"
+    },
+    {
+      "section": "258",
+      "heading": "PDF p. 10: 5.8 AGENT-SPECIFICCOREEVOLUTION (f435839c0b83f31c:p10:258:5d8a5333d210)",
+      "pdf_page": 10,
+      "printed_page": "not detected; PDF p. 10",
+      "summary": "Step 100"
+    },
+    {
+      "section": "259",
+      "heading": "PDF p. 10: 5.8 AGENT-SPECIFICCOREEVOLUTION (f435839c0b83f31c:p10:259:f6db1ed6b7ef)",
+      "pdf_page": 10,
+      "printed_page": "not detected; PDF p. 10",
+      "summary": "1 16 32 48 64"
+    },
+    {
+      "section": "260",
+      "heading": "PDF p. 10: 5.8 AGENT-SPECIFICCOREEVOLUTION (f435839c0b83f31c:p10:260:05b692790096)",
+      "pdf_page": 10,
+      "printed_page": "not detected; PDF p. 10",
+      "summary": "Singular direction"
+    },
+    {
+      "section": "261",
+      "heading": "PDF p. 10: 5.8 AGENT-SPECIFICCOREEVOLUTION (f435839c0b83f31c:p10:261:35dade1e67d1)",
+      "pdf_page": 10,
+      "printed_page": "not detected; PDF p. 10",
+      "summary": "σmax = 0.0920"
+    },
+    {
+      "section": "262",
+      "heading": "PDF p. 10: 5.8 AGENT-SPECIFICCOREEVOLUTION (f435839c0b83f31c:p10:262:ad7a7b97c0b9)",
+      "pdf_page": 10,
+      "printed_page": "not detected; PDF p. 10",
+      "summary": "Step 150"
+    },
+    {
+      "section": "263",
+      "heading": "PDF p. 10: 5.8 AGENT-SPECIFICCOREEVOLUTION (f435839c0b83f31c:p10:263:f6db1ed6b7ef)",
+      "pdf_page": 10,
+      "printed_page": "not detected; PDF p. 10",
+      "summary": "1 16 32 48 64"
+    },
+    {
+      "section": "264",
+      "heading": "PDF p. 10: 5.8 AGENT-SPECIFICCOREEVOLUTION (f435839c0b83f31c:p10:264:05b692790096)",
+      "pdf_page": 10,
+      "printed_page": "not detected; PDF p. 10",
+      "summary": "Singular direction"
+    },
+    {
+      "section": "265",
+      "heading": "PDF p. 10: 5.8 AGENT-SPECIFICCOREEVOLUTION (f435839c0b83f31c:p10:265:360ff31c2cda)",
+      "pdf_page": 10,
+      "printed_page": "not detected; PDF p. 10",
+      "summary": "σmax = 0.1013"
+    },
+    {
+      "section": "266",
+      "heading": "PDF p. 10: 5.8 AGENT-SPECIFICCOREEVOLUTION (f435839c0b83f31c:p10:266:49155b42131c)",
+      "pdf_page": 10,
+      "printed_page": "not detected; PDF p. 10",
+      "summary": "Step 200 (a) (b)"
+    },
+    {
+      "section": "267",
+      "heading": "PDF p. 10: 5.8 AGENT-SPECIFICCOREEVOLUTION (f435839c0b83f31c:p10:267:b664e7fbc701)",
+      "pdf_page": 10,
+      "printed_page": "not detected; PDF p. 10",
+      "summary": "Figure 9: Agent-specific core evolution in Qwen3-1.7B on Math under Orch-Workers, using cores"
+    },
+    {
+      "section": "268",
+      "heading": "PDF p. 10: 5.8 AGENT-SPECIFICCOREEVOLUTION (f435839c0b83f31c:p10:268:97675f7cac2b)",
+      "pdf_page": 10,
+      "printed_page": "not detected; PDF p. 10",
+      "summary": "from the same layer.(a)The shared initialization and three worker cores at step 200, with a common color scale.(b)Evolution of the singular values ofR i averaged across workers at five checkpoints."
+    },
+    {
+      "section": "269",
+      "heading": "PDF p. 10: 5.9 PRACTICALRESOURCEEFFICIENCY (f435839c0b83f31c:p10:269:ab7b1d581e68)",
+      "pdf_page": 10,
+      "printed_page": "not detected; PDF p. 10",
+      "summary": "5.9 PRACTICALRESOURCEEFFICIENCY"
+    },
+    {
+      "section": "270",
+      "heading": "PDF p. 10: 5.9 PRACTICALRESOURCEEFFICIENCY (f435839c0b83f31c:p10:270:f7960893711c)",
+      "pdf_page": 10,
+      "printed_page": "not detected; PDF p. 10",
+      "summary": "Table 3: Resource usage with 16 agents."
+    },
+    {
+      "section": "271",
+      "heading": "PDF p. 10: 5.9 PRACTICALRESOURCEEFFICIENCY (f435839c0b83f31c:p10:271:dd8c773fdf92)",
+      "pdf_page": 10,
+      "printed_page": "not detected; PDF p. 10",
+      "summary": "Metric AS ASPECT Private trainable params 7.88 GiB63 MiB GPU Adam states 15.75 GiB126 MiB Resident training tensors 39.10 GiB15.66 GiB Mean weight sync time 163.23 s121.66 s To test whether parameter savings reduce GPU memory use in practice, we compare AS and ASPECT on the AgentsNet maximal match- ing task (Gr ̈otschla et al., 2025), using Qwen3- 4B with rank 64 on a single NVIDIA A100 (80 GiB). With 16 agents, both methods train suc-"
+    },
+    {
+      "section": "272",
+      "heading": "PDF p. 10: 5.9 PRACTICALRESOURCEEFFICIENCY (f435839c0b83f31c:p10:272:26c2c17ec53e)",
+      "pdf_page": 10,
+      "printed_page": "not detected; PDF p. 10",
+      "summary": "cessfully. As shown in Table 3, ASPECT sub-"
+    },
+    {
+      "section": "273",
+      "heading": "PDF p. 10: 5.9 PRACTICALRESOURCEEFFICIENCY (f435839c0b83f31c:p10:273:a5f71845a4b6)",
+      "pdf_page": 10,
+      "printed_page": "not detected; PDF p. 10",
+      "summary": "stantially reduces GPU memory use for private"
+    },
+    {
+      "section": "274",
+      "heading": "PDF p. 11: 5.9 PRACTICALRESOURCEEFFICIENCY (f435839c0b83f31c:p11:274:988fac36e530)",
+      "pdf_page": 11,
+      "printed_page": "not detected; PDF p. 11",
+      "summary": "trainable parameters and GPU Adam states, and uses 59.9% less memory for resident training ten- sors and reduces mean weight synchronization time by 25.5%. With 32 agents, AS runs out of GPU memory during its weight synchronization, whereas ASPECT completes training successfully. At the sampled device-memory peak, ASPECT’s estimated GPU memory footprint is only 38.56 GiB. 6 CONCLUSION We presented ASPECT for parameter-efficient reinforcement learning in multi-agent LLM work- flows. It shares frozen task-aligned low-rank bases while training compact private cores, preserving agent-specific updates and workflow collaboration. Experiments on Math and Code across model scales and workflows demonstrate a favorable performance–parameter efficiency trade-off, with over 90% fewer trainable parameters than the three baselines: workflow-level sharing, role-level sharing and agent-level separation. Ablations support the benefits of both agent-specific core tuning and task-aligned subspace calibration. Training diagnostics indicate more stable learning dynamics, while core visualizations show distinct agent-specific adaptations with stronger dominant spectral components. Future work will explore adaptive subspace calibration and extend ASPECT to larger, dynamically structured multi-agent workflows. AI USESTATEMENT We used generative AI tools to polish the language and improve the readability of the manuscript."
+    },
+    {
+      "section": "275",
+      "heading": "PDF p. 11: 5.9 PRACTICALRESOURCEEFFICIENCY (f435839c0b83f31c:p11:275:39dee10f1b0f)",
+      "pdf_page": 11,
+      "printed_page": "not detected; PDF p. 11",
+      "summary": "The authors reviewed all AI-assisted revisions and take full responsibility for the final content. REPRODUCIBILITYSTATEMENT The method is described in Section 4, with the training procedure and GRPO implementation de- tailed in Appendix A. Section 5.1 specifies the datasets, pretrained models, workflows, and evalua- tion protocol. Hyperparameters and initialization settings are provided in Appendix C, while soft- ware dependencies and computational resources are documented in Appendix D. The assumptions and proofs underlying the theoretical properties are presented in Appendix E. The supplementary material includes source code, workflow prompts, and instructions for data preparation, calibration, training, and evaluation."
+    }
+  ]
+}

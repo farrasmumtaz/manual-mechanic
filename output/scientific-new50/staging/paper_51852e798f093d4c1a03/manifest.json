@@ -1,0 +1,1856 @@
+{
+  "slug": "paper_51852e798f093d4c1a03",
+  "title": "Learning Coordination from Drift in LLM-Based Multi-Agent Systems",
+  "scope": "general",
+  "manufacturer": "Not applicable: scientific research, not manufacturer documentation",
+  "publisher": "Not established",
+  "source_host": "doi.org (resolver; original download host not established)",
+  "document_number": "sha256:918e3d789431b0078a5c53084f5e291815b7754679628bb2af61d15138d52706",
+  "revision": "Not stated: source identified by DOI or SHA-256",
+  "url": "https://manualmechanic.invalid/local-source/918e3d789431b0078a5c53084f5e291815b7754679628bb2af61d15138d52706",
+  "source_sha256": "918e3d789431b0078a5c53084f5e291815b7754679628bb2af61d15138d52706",
+  "rights_status": "local_research_unverified",
+  "applicability": [],
+  "bibliography": {
+    "doi": "",
+    "source_id": "sha256:918e3d789431b0078a5c53084f5e291815b7754679628bb2af61d15138d52706",
+    "title": "Learning Coordination from Drift in LLM-Based Multi-Agent Systems",
+    "authors": [
+      "Sangeun Park",
+      "Guhyeon Kang",
+      "Minhae Kwon"
+    ],
+    "year": 2026,
+    "publisher": "Not established",
+    "venue": "arXiv",
+    "license": "Not evaluated: local research policy",
+    "registry_endpoint": "",
+    "verified_at": "2026-12-22T07:49:04.146942+00:00",
+    "acceptance_policy": "local_research",
+    "verification_scope": "Audit core metadata matched to local PDF; license and registry not evaluated"
+  },
+  "content_type": "local_research_source_text",
+  "modification_notice": "Front matter, reference section and trailing matter, repeated margins and extraction noise removed; whitespace/Unicode normalized; page-bounded chunks. Not technical approval.",
+  "sections": [
+    {
+      "section": "1",
+      "heading": "PDF p. 1: Abstract (918e3d789431b007:p1:1:c72d066d1aba)",
+      "pdf_page": 1,
+      "printed_page": "not detected; PDF p. 1",
+      "summary": "Abstract Large language model (LLM)-based multi-agent systems have shown strong collaborative capabilities through communica- tion, planning, and role specialization. However, improving individual decisions does not necessarily ensure stable team behavior over long-horizon interactions. Under partial ob- servability, locally plausible decisions can become mutually incompatible over time, resulting in conflicting sub-goals, re- dundant work, and progress-free execution loops. We refer to these recurring failures ascoordination drift. We propose DriCo, which uses coordination drift to learn and revise a shared team-level context. DriCo trains a coordinator to prefer contexts that induce compatible and non-redundant sub-goals. During execution, it selectively updates the con- text and affected agents’ sub-goals when drift emerges. The resulting context guides LLM-based planners and Q-guided actors for hierarchical agent-level execution. We further in- troduceLLM-Overcookedwith diverse layouts and recipes for evaluating long-horizon coordination. Experiments show that DriCo improves performance while reducing unresolved conflicts, redundant sub-goals, and execution loops. These results demonstrate the benefit of learning and revising shared coordination context from observable coordination failures. Project Page— https://9hyeon1225.github.io/DriCo Appendices— https://arxiv.org/pdf/2612.20517 1 Introduction Recent advances in LLMs have enabled multi-agent systems"
+    },
+    {
+      "section": "2",
+      "heading": "PDF p. 1: Abstract (918e3d789431b007:p1:2:b808a745dfb5)",
+      "pdf_page": 1,
+      "printed_page": "not detected; PDF p. 1",
+      "summary": "inwhichmultipleagentscollaboratethroughnaturallanguage to solve complex tasks [1;30;46]. Natural language provides a flexible interface for exchanging observations, communi-"
+    },
+    {
+      "section": "3",
+      "heading": "PDF p. 1: Abstract (918e3d789431b007:p1:3:694086cbf4cf)",
+      "pdf_page": 1,
+      "printed_page": "not detected; PDF p. 1",
+      "summary": "cating intentions, and coordinating decisions [17;12;33;28]."
+    },
+    {
+      "section": "4",
+      "heading": "PDF p. 1: Abstract (918e3d789431b007:p1:4:ff36f39a696d)",
+      "pdf_page": 1,
+      "printed_page": "not detected; PDF p. 1",
+      "summary": "However, improving the reasoning or planning quality of individual agents does not necessarily guarantee that their de- cisions remain mutually compatible throughout long-horizon interactions. This limitation becomes pronounced under partial observ- ability, where each agent observes only part of the evolving ∗These authors contributed equally. †Corresponding author. Copyright©2027, Association for the Advancement of Artificial Intelligence (www.aaai.org). All rights reserved."
+    },
+    {
+      "section": "5",
+      "heading": "PDF p. 1: Abstract (918e3d789431b007:p1:5:55d1752c8f43)",
+      "pdf_page": 1,
+      "printed_page": "not detected; PDF p. 1",
+      "summary": "Figure 1: Illustration of coordination drift: (a) Conflict, (b)"
+    },
+    {
+      "section": "6",
+      "heading": "PDF p. 1: Abstract (918e3d789431b007:p1:6:b7b80da171ae)",
+      "pdf_page": 1,
+      "printed_page": "not detected; PDF p. 1",
+      "summary": "Redundancy, (c) Loop, and (d) DriCo (Proposed). task state. Coordination unfolds through interdependent plan- ning and execution steps, such that an earlier decision can af-"
+    },
+    {
+      "section": "7",
+      "heading": "PDF p. 1: Abstract (918e3d789431b007:p1:7:ed541b60e761)",
+      "pdf_page": 1,
+      "printed_page": "not detected; PDF p. 1",
+      "summary": "fectthefeasibilityofsubsequentdecisions[ 35;39;34;37;44]."
+    },
+    {
+      "section": "8",
+      "heading": "PDF p. 1: Abstract (918e3d789431b007:p1:8:fc03b32f68fc)",
+      "pdf_page": 1,
+      "printed_page": "not detected; PDF p. 1",
+      "summary": "As task progress and agent states change, locally reasonable plansmaybecomeoutdatedorinconsistentwiththeintentions of other agents. These inconsistencies can propagate over time, causing agents to pursue incompatible sub-goals, per- form redundant work, or repeatedly execute recovery actions without making progress [3; 20; 22]. Thus, successful collab- oration at an individual planning step does not necessarily translate into stable coordination over the entire task. We refer to this gradual loss of team-level consistency as coordination drift. Coordination drift arises when decisions thatareplausibleunderindividualagents’partialobservations become inconsistent with the current team state or with one another [18; 27; 36]. In this work, we characterize coordi- nation drift through three recurring manifestations: conflict between agent sub-goals, unnecessary redundancy in task allocation, and progress-free execution loops. These mani- festations provide observable signals for identifying when team-level alignment has degraded [32; 13]. AsillustratedinFigure1,coordinationfailurescanemerge at different stages of interaction. Conflicting or redundant arXiv:2612.20517v2 [cs.MA] 15 Dec 2026"
+    },
+    {
+      "section": "9",
+      "heading": "PDF p. 2: Abstract (918e3d789431b007:p2:9:fa9aa644b1f2)",
+      "pdf_page": 2,
+      "printed_page": "not detected; PDF p. 2",
+      "summary": "sub-goals often emerge during planning, whereas execu- tion failures may cause agents to repeatedly revisit inef- fective behaviors. Existing LLM-based multi-agent systems improve collaboration through repeated communication, pre- defined workflows, agent routing, and structured orchestra-"
+    },
+    {
+      "section": "10",
+      "heading": "PDF p. 2: Abstract (918e3d789431b007:p2:10:67111532aa86)",
+      "pdf_page": 2,
+      "printed_page": "not detected; PDF p. 2",
+      "summary": "tion [4; 5; 7; 21; 44]. Although these approaches improve"
+    },
+    {
+      "section": "11",
+      "heading": "PDF p. 2: Abstract (918e3d789431b007:p2:11:d60ceb579497)",
+      "pdf_page": 2,
+      "printed_page": "not detected; PDF p. 2",
+      "summary": "informationexchangeandorganizeagentinteractions,observ- able coordination failures are generally treated as outcomes to be corrected rather than as supervision for learning which shared team context should guide future decisions. More- over, individual agents cannot reliably reconstruct team-level intent and progress from local observations alone. This moti- vates a mechanism that aggregates distributed information, constructs shared context, and updates that context as coor- dination conditions evolve [31]. This observation raises the following question: How can observable coordination failures be leveraged to improve long-horizon multi-agent coordination? We proposeDriCo, a drift-aware coordination framework that uses general coordination drift signals for shared-context learning and execution-time intervention. During training, DriCo compares candidate contexts based on the conflict and unnecessary redundancy of their induced joint sub-goals and trains a Coordinator to prefer lower-drift contexts. During execution,itselectivelyinterveneswhendriftemerges.There- sultingsharedcontextguidesLLM-basedPlannersingenerat- ingagent-specificsub-goalsandQ-guidedActorsinexecuting them,connectingteam-levelcoordinationwithvalue-awarehi- erarchicalexecution.WefurtherintroduceLLM-Overcooked, an LLM-oriented extension of Overcooked-AI [2] with di- verse layouts, structured recipes, disjoint training and eval- uation recipe sets, and reference trajectories for learning"
+    },
+    {
+      "section": "12",
+      "heading": "PDF p. 2: Abstract (918e3d789431b007:p2:12:ffa38f0658b5)",
+      "pdf_page": 2,
+      "printed_page": "not detected; PDF p. 2",
+      "summary": "coordinationpolicies.ComparedwithpriorOvercooked-style benchmarks[35],LLM-Overcookedsupportssystematiceval- uation of in-layout coordination generalization to held-out recipe compositions. Experiments show that DriCo improves performance while reducing unresolved conflicts, redundant sub-goals, and execution loops. In summary, our contributions are as follows: (1) We char- acterizelong-horizoncoordinationdriftthroughthreegeneral failure conditions—conflict, unnecessary redundancy, and progress-free loops—providing an operational representation of team-level failures under partial observability. (2) We pro- pose DriCo, which learns shared contexts from drift-derived preferences and selectively revises the context and affected agents’sub-goals.Context-awarePlannerandQ-guidedActor further connect team-level coordination with reliable hier- archical execution. (3) We introduce LLM-Overcooked for evaluating coordination across diverse layouts with disjoint training and evaluation recipe sets. 2 Related Work Recent LLM-based multi-agent systems support collabo- rative problem solving through natural-language interac- tion [1;9;46]. Prior work can be grouped by its primary opti- mization target. Communication- and orchestration-centric approaches structure agent interactions through debate, cen- tralized coordination, and predefined workflows [17; 33; 39]. They primarily improve information routing, communica- tion efficiency, or workflow organization, with coordination"
+    },
+    {
+      "section": "13",
+      "heading": "PDF p. 2: Abstract (918e3d789431b007:p2:13:762c7bcfe030)",
+      "pdf_page": 2,
+      "printed_page": "not detected; PDF p. 2",
+      "summary": "emergingfromtheresultinginteractionstructure[ 44;4;5;7]."
+    },
+    {
+      "section": "14",
+      "heading": "PDF p. 2: Abstract (918e3d789431b007:p2:14:2b46686f2b36)",
+      "pdf_page": 2,
+      "printed_page": "not detected; PDF p. 2",
+      "summary": "Planning-centric approaches employ strategic deliberation, task decomposition, and revision [35; 34]. These methods improve plan quality and feasibility, while persistent compat- ibility among successive agent sub-goals remains an indirect outcome [37; 42]. Learning-based approaches optimize task"
+    },
+    {
+      "section": "15",
+      "heading": "PDF p. 2: Abstract (918e3d789431b007:p2:15:524cd99ae070)",
+      "pdf_page": 2,
+      "printed_page": "not detected; PDF p. 2",
+      "summary": "return, value estimates, or preference signals [30;14;11;10]."
+    },
+    {
+      "section": "16",
+      "heading": "PDF p. 2: Abstract (918e3d789431b007:p2:16:cc40477ca0c8)",
+      "pdf_page": 2,
+      "printed_page": "not detected; PDF p. 2",
+      "summary": "Although such objectives can induce cooperation, they may not distinguish whether poor long-horizon performance re- sults from conflicting sub-goals, unnecessary redundancy, or progress-free loops. DriCo instead learns shared context from drift-derived preferences, directly optimizing which team-level context should guide subsequent agent decisions. Further discussion is provided in Appendix A. 3 Problem Formulation"
+    },
+    {
+      "section": "17",
+      "heading": "PDF p. 2: 3.1 Cooperative Sequential Decision-Making (918e3d789431b007:p2:17:acc960ea0d05)",
+      "pdf_page": 2,
+      "printed_page": "not detected; PDF p. 2",
+      "summary": "3.1 Cooperative Sequential Decision-Making We consider a cooperative multi-agent setting with N environment-interacting agents that share a common task objective. Environment actions are selected by agent-level policies under partial observability, while an additional non-acting Coordinator aggregates agent-level infor- mation and broadcasts shared context. We formalize this sequential decision-making problem as a decentralized partially observable Markov decision process, defined as"
+    },
+    {
+      "section": "18",
+      "heading": "PDF p. 2: 3.1 Cooperative Sequential Decision-Making (918e3d789431b007:p2:18:81c2f0dda457)",
+      "pdf_page": 2,
+      "printed_page": "not detected; PDF p. 2",
+      "summary": "M=⟨I,S,{O i}i∈I,{A i}i∈I,T,{Ω i}i∈I,R, γ⟩, where"
+    },
+    {
+      "section": "19",
+      "heading": "PDF p. 2: 3.1 Cooperative Sequential Decision-Making (918e3d789431b007:p2:19:45b45a1a5fd5)",
+      "pdf_page": 2,
+      "printed_page": "not detected; PDF p. 2",
+      "summary": "I={1, . . . , N}denotes the set of agents, st ∈ Sde-"
+    },
+    {
+      "section": "20",
+      "heading": "PDF p. 2: 3.1 Cooperative Sequential Decision-Making (918e3d789431b007:p2:20:5d8d30782335)",
+      "pdf_page": 2,
+      "printed_page": "not detected; PDF p. 2",
+      "summary": "notes the global state at timestep t, ot,i ∈ Oi denotes"
+    },
+    {
+      "section": "21",
+      "heading": "PDF p. 2: 3.1 Cooperative Sequential Decision-Making (918e3d789431b007:p2:21:492151104e5d)",
+      "pdf_page": 2,
+      "printed_page": "not detected; PDF p. 2",
+      "summary": "the observation of agenti, and at,i ∈ Ai denotes its ac-"
+    },
+    {
+      "section": "22",
+      "heading": "PDF p. 2: 3.1 Cooperative Sequential Decision-Making (918e3d789431b007:p2:22:3669cbaac916)",
+      "pdf_page": 2,
+      "printed_page": "not detected; PDF p. 2",
+      "summary": "tion. Each agent has its own action spaceAi, which is not necessarily shared across agents. The joint observation"
+    },
+    {
+      "section": "23",
+      "heading": "PDF p. 2: 3.1 Cooperative Sequential Decision-Making (918e3d789431b007:p2:23:4742aaedf5aa)",
+      "pdf_page": 2,
+      "printed_page": "not detected; PDF p. 2",
+      "summary": "and joint action are denoted byot = (o t,1, . . . , ot,N ) and"
+    },
+    {
+      "section": "24",
+      "heading": "PDF p. 2: 3.1 Cooperative Sequential Decision-Making (918e3d789431b007:p2:24:fd26de189824)",
+      "pdf_page": 2,
+      "printed_page": "not detected; PDF p. 2",
+      "summary": "at = (at,1, . . . , at,N ),respectively,withthejointactionspace"
+    },
+    {
+      "section": "25",
+      "heading": "PDF p. 2: 3.1 Cooperative Sequential Decision-Making (918e3d789431b007:p2:25:9079b6ef7d95)",
+      "pdf_page": 2,
+      "printed_page": "not detected; PDF p. 2",
+      "summary": "definedas A=A 1 × · · · × AN.Thestatetransitionfunction"
+    },
+    {
+      "section": "26",
+      "heading": "PDF p. 2: 3.1 Cooperative Sequential Decision-Making (918e3d789431b007:p2:26:34959234b102)",
+      "pdf_page": 2,
+      "printed_page": "not detected; PDF p. 2",
+      "summary": "is given byT:S × A →∆(S), the observation function for"
+    },
+    {
+      "section": "27",
+      "heading": "PDF p. 2: 3.1 Cooperative Sequential Decision-Making (918e3d789431b007:p2:27:4753c476ff59)",
+      "pdf_page": 2,
+      "printed_page": "not detected; PDF p. 2",
+      "summary": "agent i is given byΩi :S →∆(Oi), R:S × A × S →R"
+    },
+    {
+      "section": "28",
+      "heading": "PDF p. 2: 3.1 Cooperative Sequential Decision-Making (918e3d789431b007:p2:28:ed49243f6aba)",
+      "pdf_page": 2,
+      "printed_page": "not detected; PDF p. 2",
+      "summary": "denotes the reward, andγ∈[0,1) is the discount factor."
+    },
+    {
+      "section": "29",
+      "heading": "PDF p. 2: 3.1 Cooperative Sequential Decision-Making (918e3d789431b007:p2:29:f959a0cc7fae)",
+      "pdf_page": 2,
+      "printed_page": "not detected; PDF p. 2",
+      "summary": "Notation details are provided in Appendix J."
+    },
+    {
+      "section": "30",
+      "heading": "PDF p. 2: 3.2 Model Structures (918e3d789431b007:p2:30:2210b60fbc80)",
+      "pdf_page": 2,
+      "printed_page": "not detected; PDF p. 2",
+      "summary": "3.2 Model Structures We consider shared context as the interface between team-level coordination and agent-level decision-making. Coordinator constructs this context from distributed agent information, while hierarchicalPlanner and Actor modules translate it into agent-specific sub-goals and envi- ronment actions. Team-LevelCoordination.Weintroduce Coordinator"
+    },
+    {
+      "section": "31",
+      "heading": "PDF p. 2: 3.2 Model Structures (918e3d789431b007:p2:31:9ebb77c43525)",
+      "pdf_page": 2,
+      "printed_page": "not detected; PDF p. 2",
+      "summary": "πθcrd that supports team-level coordination without directly"
+    },
+    {
+      "section": "32",
+      "heading": "PDF p. 2: 3.2 Model Structures (918e3d789431b007:p2:32:c701d8e93f9f)",
+      "pdf_page": 2,
+      "printed_page": "not detected; PDF p. 2",
+      "summary": "executingactionsintheenvironment.Ateachplanningstep l, agents send their local observations and sub-goals to a com- munication bufferC, from whichCoordinator constructs a shared contextcl summarizing the team state and role- specific responsibilities. The shared contextcl and the fixed"
+    },
+    {
+      "section": "33",
+      "heading": "PDF p. 2: 3.2 Model Structures (918e3d789431b007:p2:33:2a242203041e)",
+      "pdf_page": 2,
+      "printed_page": "not detected; PDF p. 2",
+      "summary": "agent roleρi are then provided to agenti’s Planner. We"
+    },
+    {
+      "section": "34",
+      "heading": "PDF p. 2: 3.2 Model Structures (918e3d789431b007:p2:34:60bc3db54923)",
+      "pdf_page": 2,
+      "printed_page": "not detected; PDF p. 2",
+      "summary": "model coordination as a sequential decision-making process over planning steps."
+    },
+    {
+      "section": "35",
+      "heading": "PDF p. 3: 3.2 Model Structures (918e3d789431b007:p3:35:5b12ec486f8c)",
+      "pdf_page": 3,
+      "printed_page": "not detected; PDF p. 3",
+      "summary": "Figure 2: Overview of DriCo.(a) DriCo Framework: Coordination Drift-Based Multi-Agent Cooperation.Coordinator"
+    },
+    {
+      "section": "36",
+      "heading": "PDF p. 3: 3.2 Model Structures (918e3d789431b007:p3:36:198875b1bdfc)",
+      "pdf_page": 3,
+      "printed_page": "not detected; PDF p. 3",
+      "summary": "constructs a shared context, evaluates coordination drift, and selectively revises the context and affected agents’ sub-goals.(b) Drift-Derived Policy Optimization.Candidate contexts are ranked by the planning drift of their induced joint sub-goals.(c) Value-Aware Hierarchical Execution.Plannergenerates coordinated sub-goals andActorexecutes low-level actions. Hierarchical Decision-Making.Each agent follows a hier-"
+    },
+    {
+      "section": "37",
+      "heading": "PDF p. 3: 3.2 Model Structures (918e3d789431b007:p3:37:33e261dc4a1f)",
+      "pdf_page": 3,
+      "printed_page": "not detected; PDF p. 3",
+      "summary": "archical policy consisting of a high-levelPlannerπ ψi and"
+    },
+    {
+      "section": "38",
+      "heading": "PDF p. 3: 3.2 Model Structures (918e3d789431b007:p3:38:0418e9b85651)",
+      "pdf_page": 3,
+      "printed_page": "not detected; PDF p. 3",
+      "summary": "a low-levelActorπ θi. At planning stepl, Planner gen-"
+    },
+    {
+      "section": "39",
+      "heading": "PDF p. 3: 3.2 Model Structures (918e3d789431b007:p3:39:7ec34629cc63)",
+      "pdf_page": 3,
+      "printed_page": "not detected; PDF p. 3",
+      "summary": "erates an agent-specific sub-goalgl,i ∼π ψi (· |ρi, oτl,i,c l)."
+    },
+    {
+      "section": "40",
+      "heading": "PDF p. 3: 3.2 Model Structures (918e3d789431b007:p3:40:2c82d96b749d)",
+      "pdf_page": 3,
+      "printed_page": "not detected; PDF p. 3",
+      "summary": "During the execution segment following planning stepl,"
+    },
+    {
+      "section": "41",
+      "heading": "PDF p. 3: 3.2 Model Structures (918e3d789431b007:p3:41:dd1f4167bde5)",
+      "pdf_page": 3,
+      "printed_page": "not detected; PDF p. 3",
+      "summary": "Actor executes actions at,i ∼π θi (· |ot,i, gl,i). Actor"
+    },
+    {
+      "section": "42",
+      "heading": "PDF p. 3: 3.2 Model Structures (918e3d789431b007:p3:42:cafbf57b25ab)",
+      "pdf_page": 3,
+      "printed_page": "not detected; PDF p. 3",
+      "summary": "is trained with an agent-specific rewardragent t,i to optimize"
+    },
+    {
+      "section": "43",
+      "heading": "PDF p. 3: 3.2 Model Structures (918e3d789431b007:p3:43:23133dbe2905)",
+      "pdf_page": 3,
+      "printed_page": "not detected; PDF p. 3",
+      "summary": "sub-goal executionmaxθi J act"
+    },
+    {
+      "section": "44",
+      "heading": "PDF p. 3: 3.2 Model Structures (918e3d789431b007:p3:44:3e7ed6920d8b)",
+      "pdf_page": 3,
+      "printed_page": "not detected; PDF p. 3",
+      "summary": "i =E"
+    },
+    {
+      "section": "45",
+      "heading": "PDF p. 3: 3.2 Model Structures (918e3d789431b007:p3:45:0eee68c7bde9)",
+      "pdf_page": 3,
+      "printed_page": "not detected; PDF p. 3",
+      "summary": "[︁∑︁"
+    },
+    {
+      "section": "46",
+      "heading": "PDF p. 3: 3.2 Model Structures (918e3d789431b007:p3:46:42aac15c7d86)",
+      "pdf_page": 3,
+      "printed_page": "not detected; PDF p. 3",
+      "summary": "t γtragent"
+    },
+    {
+      "section": "47",
+      "heading": "PDF p. 3: 3.2 Model Structures (918e3d789431b007:p3:47:9d9abc015142)",
+      "pdf_page": 3,
+      "printed_page": "not detected; PDF p. 3",
+      "summary": "t,i ]︁ ."
+    },
+    {
+      "section": "48",
+      "heading": "PDF p. 3: 3.3 Coordination Drift as an Operational Signal (918e3d789431b007:p3:48:89de1a5aa94f)",
+      "pdf_page": 3,
+      "printed_page": "not detected; PDF p. 3",
+      "summary": "3.3 Coordination Drift as an Operational Signal We introduce coordination drift as an operational signal for detecting team-level failures and comparing the shared contextsthatinduceagentsub-goals.Suchfailurescommonly appear as conflict, redundancy, and loops. Definition 1(Coordination Drift).Coordination drift repre- sents observable deviations from mutually compatible sub- goals and progress-making execution during a sequential"
+    },
+    {
+      "section": "49",
+      "heading": "PDF p. 3: 3.3 Coordination Drift as an Operational Signal (918e3d789431b007:p3:49:d47fc9d3a32c)",
+      "pdf_page": 3,
+      "printed_page": "not detected; PDF p. 3",
+      "summary": "interaction. Letπθcrd denote Coordinator policy, and let"
+    },
+    {
+      "section": "50",
+      "heading": "PDF p. 3: 3.3 Coordination Drift as an Operational Signal (918e3d789431b007:p3:50:2bf1ad55bead)",
+      "pdf_page": 3,
+      "printed_page": "not detected; PDF p. 3",
+      "summary": "{πψi }N"
+    },
+    {
+      "section": "51",
+      "heading": "PDF p. 3: 3.3 Coordination Drift as an Operational Signal (918e3d789431b007:p3:51:104593ef3d62)",
+      "pdf_page": 3,
+      "printed_page": "not detected; PDF p. 3",
+      "summary": "i=1and {πθi }N"
+    },
+    {
+      "section": "52",
+      "heading": "PDF p. 3: 3.3 Coordination Drift as an Operational Signal (918e3d789431b007:p3:52:61aa70f0987f)",
+      "pdf_page": 3,
+      "printed_page": "not detected; PDF p. 3",
+      "summary": "i=1denotetheagent-level Plannerand"
+    },
+    {
+      "section": "53",
+      "heading": "PDF p. 3: 3.3 Coordination Drift as an Operational Signal (918e3d789431b007:p3:53:9b83a2467122)",
+      "pdf_page": 3,
+      "printed_page": "not detected; PDF p. 3",
+      "summary": "Actorpolicies,respectively.Atplanningstep l,let τl denote"
+    },
+    {
+      "section": "54",
+      "heading": "PDF p. 3: 3.3 Coordination Drift as an Operational Signal (918e3d789431b007:p3:54:46bd0ff0dda0)",
+      "pdf_page": 3,
+      "printed_page": "not detected; PDF p. 3",
+      "summary": "the environment timestep at which thel-th planning decision is made. Coordination drift is computed from the candidate"
+    },
+    {
+      "section": "55",
+      "heading": "PDF p. 3: 3.3 Coordination Drift as an Operational Signal (918e3d789431b007:p3:55:7f40734eb1fe)",
+      "pdf_page": 3,
+      "printed_page": "not detected; PDF p. 3",
+      "summary": "sub-goals gl = (gl,1, . . . , gl,N ), the shared contextcl, and"
+    },
+    {
+      "section": "56",
+      "heading": "PDF p. 3: 3.3 Coordination Drift as an Operational Signal (918e3d789431b007:p3:56:cbff4e551a57)",
+      "pdf_page": 3,
+      "printed_page": "not detected; PDF p. 3",
+      "summary": "the previously executed action history up toτl."
+    },
+    {
+      "section": "57",
+      "heading": "PDF p. 3: 3.3 Coordination Drift as an Operational Signal (918e3d789431b007:p3:57:3ac4b192e199)",
+      "pdf_page": 3,
+      "printed_page": "not detected; PDF p. 3",
+      "summary": "We define the coordination drift vector as dl ="
+    },
+    {
+      "section": "58",
+      "heading": "PDF p. 3: 3.3 Coordination Drift as an Operational Signal (918e3d789431b007:p3:58:1b512e6d4bd5)",
+      "pdf_page": 3,
+      "printed_page": "not detected; PDF p. 3",
+      "summary": "(dconf l , dred l , dloop l )with its components given as follows. dconf"
+    },
+    {
+      "section": "59",
+      "heading": "PDF p. 3: 3.3 Coordination Drift as an Operational Signal (918e3d789431b007:p3:59:9ba8f4439069)",
+      "pdf_page": 3,
+      "printed_page": "not detected; PDF p. 3",
+      "summary": "l ="
+    },
+    {
+      "section": "60",
+      "heading": "PDF p. 3: 3.3 Coordination Drift as an Operational Signal (918e3d789431b007:p3:60:e95141861fed)",
+      "pdf_page": 3,
+      "printed_page": "not detected; PDF p. 3",
+      "summary": "∑︂"
+    },
+    {
+      "section": "61",
+      "heading": "PDF p. 3: 3.3 Coordination Drift as an Operational Signal (918e3d789431b007:p3:61:7fa22445303a)",
+      "pdf_page": 3,
+      "printed_page": "not detected; PDF p. 3",
+      "summary": "i<j"
+    },
+    {
+      "section": "62",
+      "heading": "PDF p. 3: 3.3 Coordination Drift as an Operational Signal (918e3d789431b007:p3:62:41221659c698)",
+      "pdf_page": 3,
+      "printed_page": "not detected; PDF p. 3",
+      "summary": "φg(gl,i, gl,j,c l),"
+    },
+    {
+      "section": "63",
+      "heading": "PDF p. 3: 3.3 Coordination Drift as an Operational Signal (918e3d789431b007:p3:63:d2d3bd768a6d)",
+      "pdf_page": 3,
+      "printed_page": "not detected; PDF p. 3",
+      "summary": "dred"
+    },
+    {
+      "section": "64",
+      "heading": "PDF p. 3: 3.3 Coordination Drift as an Operational Signal (918e3d789431b007:p3:64:9ba8f4439069)",
+      "pdf_page": 3,
+      "printed_page": "not detected; PDF p. 3",
+      "summary": "l ="
+    },
+    {
+      "section": "65",
+      "heading": "PDF p. 3: 3.3 Coordination Drift as an Operational Signal (918e3d789431b007:p3:65:e95141861fed)",
+      "pdf_page": 3,
+      "printed_page": "not detected; PDF p. 3",
+      "summary": "∑︂"
+    },
+    {
+      "section": "66",
+      "heading": "PDF p. 3: 3.3 Coordination Drift as an Operational Signal (918e3d789431b007:p3:66:7fa22445303a)",
+      "pdf_page": 3,
+      "printed_page": "not detected; PDF p. 3",
+      "summary": "i<j"
+    },
+    {
+      "section": "67",
+      "heading": "PDF p. 3: 3.3 Coordination Drift as an Operational Signal (918e3d789431b007:p3:67:ae9c3b461ebf)",
+      "pdf_page": 3,
+      "printed_page": "not detected; PDF p. 3",
+      "summary": "1[κ(gl,i) =κ(g l,j)]φ r(gl,i, gl,j,c l),"
+    },
+    {
+      "section": "68",
+      "heading": "PDF p. 3: 3.3 Coordination Drift as an Operational Signal (918e3d789431b007:p3:68:e5fd0565f90a)",
+      "pdf_page": 3,
+      "printed_page": "not detected; PDF p. 3",
+      "summary": "dloop"
+    },
+    {
+      "section": "69",
+      "heading": "PDF p. 3: 3.3 Coordination Drift as an Operational Signal (918e3d789431b007:p3:69:9ba8f4439069)",
+      "pdf_page": 3,
+      "printed_page": "not detected; PDF p. 3",
+      "summary": "l ="
+    },
+    {
+      "section": "70",
+      "heading": "PDF p. 3: 3.3 Coordination Drift as an Operational Signal (918e3d789431b007:p3:70:48124ec6edb6)",
+      "pdf_page": 3,
+      "printed_page": "not detected; PDF p. 3",
+      "summary": "N∑︂"
+    },
+    {
+      "section": "71",
+      "heading": "PDF p. 3: 3.3 Coordination Drift as an Operational Signal (918e3d789431b007:p3:71:3762bf925b6f)",
+      "pdf_page": 3,
+      "printed_page": "not detected; PDF p. 3",
+      "summary": "i=1"
+    },
+    {
+      "section": "72",
+      "heading": "PDF p. 3: 3.3 Coordination Drift as an Operational Signal (918e3d789431b007:p3:72:d83c29ca2d60)",
+      "pdf_page": 3,
+      "printed_page": "not detected; PDF p. 3",
+      "summary": "1[Loop(aτl−k:τl−1,i)]."
+    },
+    {
+      "section": "73",
+      "heading": "PDF p. 3: 3.3 Coordination Drift as an Operational Signal (918e3d789431b007:p3:73:fe49fa94c71b)",
+      "pdf_page": 3,
+      "printed_page": "not detected; PDF p. 3",
+      "summary": "The scalar trigger drift used to invoke intervention is Dtrig"
+    },
+    {
+      "section": "74",
+      "heading": "PDF p. 3: 3.3 Coordination Drift as an Operational Signal (918e3d789431b007:p3:74:32eaeb17483b)",
+      "pdf_page": 3,
+      "printed_page": "not detected; PDF p. 3",
+      "summary": "l =λ cdconf"
+    },
+    {
+      "section": "75",
+      "heading": "PDF p. 3: 3.3 Coordination Drift as an Operational Signal (918e3d789431b007:p3:75:dfa8c5fe42c6)",
+      "pdf_page": 3,
+      "printed_page": "not detected; PDF p. 3",
+      "summary": "l +λ rdred"
+    },
+    {
+      "section": "76",
+      "heading": "PDF p. 3: 3.3 Coordination Drift as an Operational Signal (918e3d789431b007:p3:76:b71d3d58777b)",
+      "pdf_page": 3,
+      "printed_page": "not detected; PDF p. 3",
+      "summary": "l +λ ldloop"
+    },
+    {
+      "section": "77",
+      "heading": "PDF p. 3: 3.3 Coordination Drift as an Operational Signal (918e3d789431b007:p3:77:847eb886620e)",
+      "pdf_page": 3,
+      "printed_page": "not detected; PDF p. 3",
+      "summary": "l , whereλc, λr, λl ≥0 ."
+    },
+    {
+      "section": "78",
+      "heading": "PDF p. 3: 3.3 Coordination Drift as an Operational Signal (918e3d789431b007:p3:78:360faa1ac2ce)",
+      "pdf_page": 3,
+      "printed_page": "not detected; PDF p. 3",
+      "summary": "For within-step revision, we define the planning drift as Dplan"
+    },
+    {
+      "section": "79",
+      "heading": "PDF p. 3: 3.3 Coordination Drift as an Operational Signal (918e3d789431b007:p3:79:32eaeb17483b)",
+      "pdf_page": 3,
+      "printed_page": "not detected; PDF p. 3",
+      "summary": "l =λ cdconf"
+    },
+    {
+      "section": "80",
+      "heading": "PDF p. 3: 3.3 Coordination Drift as an Operational Signal (918e3d789431b007:p3:80:dfa8c5fe42c6)",
+      "pdf_page": 3,
+      "printed_page": "not detected; PDF p. 3",
+      "summary": "l +λ rdred"
+    },
+    {
+      "section": "81",
+      "heading": "PDF p. 3: 3.3 Coordination Drift as an Operational Signal (918e3d789431b007:p3:81:b2f081536d0d)",
+      "pdf_page": 3,
+      "printed_page": "not detected; PDF p. 3",
+      "summary": "l . Here, dconf l , dred l , and dloop l measure incompatible sub- goals, unnecessary duplicate work, and progress-free execu-"
+    },
+    {
+      "section": "82",
+      "heading": "PDF p. 3: 3.3 Coordination Drift as an Operational Signal (918e3d789431b007:p3:82:241efc313825)",
+      "pdf_page": 3,
+      "printed_page": "not detected; PDF p. 3",
+      "summary": "tionloops,respectively.Thefunction φg detectsincompatible"
+    },
+    {
+      "section": "83",
+      "heading": "PDF p. 3: 3.3 Coordination Drift as an Operational Signal (918e3d789431b007:p3:83:f4c159a9cfe9)",
+      "pdf_page": 3,
+      "printed_page": "not detected; PDF p. 3",
+      "summary": "sub-goal pairs, whileκ(·) maps sub-goals to canonical task"
+    },
+    {
+      "section": "84",
+      "heading": "PDF p. 3: 3.3 Coordination Drift as an Operational Signal (918e3d789431b007:p3:84:285c241789bc)",
+      "pdf_page": 3,
+      "printed_page": "not detected; PDF p. 3",
+      "summary": "intentsand φr excludesduplicatesrequiredforjointexecution"
+    },
+    {
+      "section": "85",
+      "heading": "PDF p. 3: 3.3 Coordination Drift as an Operational Signal (918e3d789431b007:p3:85:a130dc5ad0a4)",
+      "pdf_page": 3,
+      "printed_page": "not detected; PDF p. 3",
+      "summary": "ordistincttaskinstances. Dtrig l triggersintervention,whereas Dplan l evaluates within-step revisions. These drift functions can be instantiated from domain-relevant constraints and progress signals. Further details are provided in Appendix B. 4 DriCo: Learning Drift-Aware Coordination DriCo uses coordination drift in two complementary ways: as preference supervision for learning shared contexts and as a trigger for selective intervention during execution. As illus-"
+    },
+    {
+      "section": "86",
+      "heading": "PDF p. 3: 3.3 Coordination Drift as an Operational Signal (918e3d789431b007:p3:86:c4d488fbd4e6)",
+      "pdf_page": 3,
+      "printed_page": "not detected; PDF p. 3",
+      "summary": "trated in Figure 2(a), agents send local information to a com-"
+    },
+    {
+      "section": "87",
+      "heading": "PDF p. 3: 3.3 Coordination Drift as an Operational Signal (918e3d789431b007:p3:87:1fe3f8291548)",
+      "pdf_page": 3,
+      "printed_page": "not detected; PDF p. 3",
+      "summary": "munication buffer, from whichCoordinator constructs a shared context containing team progress and agent-specific responsibilities. Conditioned on the shared context, role, and localobservation,each Plannergeneratesanagent-specific"
+    },
+    {
+      "section": "88",
+      "heading": "PDF p. 4: 3.3 Coordination Drift as an Operational Signal (918e3d789431b007:p4:88:f237b3ba034c)",
+      "pdf_page": 4,
+      "printed_page": "not detected; PDF p. 4",
+      "summary": "Algorithm 1:DriCo: Drift-Aware Intervention"
+    },
+    {
+      "section": "89",
+      "heading": "PDF p. 4: 3.3 Coordination Drift as an Operational Signal (918e3d789431b007:p4:89:a0fb1608c7ab)",
+      "pdf_page": 4,
+      "printed_page": "not detected; PDF p. 4",
+      "summary": "1:Require:C, π θcrd ,{π ψi }N"
+    },
+    {
+      "section": "90",
+      "heading": "PDF p. 4: 3.3 Coordination Drift as an Operational Signal (918e3d789431b007:p4:90:0d7bd6948e3a)",
+      "pdf_page": 4,
+      "printed_page": "not detected; PDF p. 4",
+      "summary": "i=1,{ρ i}N"
+    },
+    {
+      "section": "91",
+      "heading": "PDF p. 4: 3.3 Coordination Drift as an Operational Signal (918e3d789431b007:p4:91:8ebfc26103d1)",
+      "pdf_page": 4,
+      "printed_page": "not detected; PDF p. 4",
+      "summary": "i=1, Tplan, δ, δplan, K"
+    },
+    {
+      "section": "92",
+      "heading": "PDF p. 4: 3.3 Coordination Drift as an Operational Signal (918e3d789431b007:p4:92:a9dad7586c0d)",
+      "pdf_page": 4,
+      "printed_page": "not detected; PDF p. 4",
+      "summary": "2:forτ l ∈T plan do"
+    },
+    {
+      "section": "93",
+      "heading": "PDF p. 4: 3.3 Coordination Drift as an Operational Signal (918e3d789431b007:p4:93:8630888924c9)",
+      "pdf_page": 4,
+      "printed_page": "not detected; PDF p. 4",
+      "summary": "3:Collect{o τl,i}N"
+    },
+    {
+      "section": "94",
+      "heading": "PDF p. 4: 3.3 Coordination Drift as an Operational Signal (918e3d789431b007:p4:94:0fceef61dfe2)",
+      "pdf_page": 4,
+      "printed_page": "not detected; PDF p. 4",
+      "summary": "i=1 and updateC"
+    },
+    {
+      "section": "95",
+      "heading": "PDF p. 4: 3.3 Coordination Drift as an Operational Signal (918e3d789431b007:p4:95:98c9bf8a0066)",
+      "pdf_page": 4,
+      "printed_page": "not detected; PDF p. 4",
+      "summary": "4:Formx l ←({o τl,i}N"
+    },
+    {
+      "section": "96",
+      "heading": "PDF p. 4: 3.3 Coordination Drift as an Operational Signal (918e3d789431b007:p4:96:9a3153f8fc47)",
+      "pdf_page": 4,
+      "printed_page": "not detected; PDF p. 4",
+      "summary": "i=1,{g l−1,i}N"
+    },
+    {
+      "section": "97",
+      "heading": "PDF p. 4: 3.3 Coordination Drift as an Operational Signal (918e3d789431b007:p4:97:1a7e73dc353f)",
+      "pdf_page": 4,
+      "printed_page": "not detected; PDF p. 4",
+      "summary": "i=1)"
+    },
+    {
+      "section": "98",
+      "heading": "PDF p. 4: 3.3 Coordination Drift as an Operational Signal (918e3d789431b007:p4:98:a75d44851563)",
+      "pdf_page": 4,
+      "printed_page": "not detected; PDF p. 4",
+      "summary": "5: Sample cl ∼π θcrd (· |x l) and gl,i ∼π ψi (· |"
+    },
+    {
+      "section": "99",
+      "heading": "PDF p. 4: 3.3 Coordination Drift as an Operational Signal (918e3d789431b007:p4:99:af1eeef13505)",
+      "pdf_page": 4,
+      "printed_page": "not detected; PDF p. 4",
+      "summary": "oτl,i,c l, ρi)for alli"
+    },
+    {
+      "section": "100",
+      "heading": "PDF p. 4: 3.3 Coordination Drift as an Operational Signal (918e3d789431b007:p4:100:14e2cf0673c4)",
+      "pdf_page": 4,
+      "printed_page": "not detected; PDF p. 4",
+      "summary": "6:Compute(D trig l , Dplan l ,M l,I aff l ); setj←0 7:ifD trig"
+    },
+    {
+      "section": "101",
+      "heading": "PDF p. 4: 3.3 Coordination Drift as an Operational Signal (918e3d789431b007:p4:101:b52b98839b1e)",
+      "pdf_page": 4,
+      "printed_page": "not detected; PDF p. 4",
+      "summary": "l > δthen"
+    },
+    {
+      "section": "102",
+      "heading": "PDF p. 4: 3.3 Coordination Drift as an Operational Signal (918e3d789431b007:p4:102:4b37714c9849)",
+      "pdf_page": 4,
+      "printed_page": "not detected; PDF p. 4",
+      "summary": "8:whilej < K∧ (︂"
+    },
+    {
+      "section": "103",
+      "heading": "PDF p. 4: 3.3 Coordination Drift as an Operational Signal (918e3d789431b007:p4:103:4d1a087b7726)",
+      "pdf_page": 4,
+      "printed_page": "not detected; PDF p. 4",
+      "summary": "j= 0∨D plan"
+    },
+    {
+      "section": "104",
+      "heading": "PDF p. 4: 3.3 Coordination Drift as an Operational Signal (918e3d789431b007:p4:104:ad011a4dbe4b)",
+      "pdf_page": 4,
+      "printed_page": "not detected; PDF p. 4",
+      "summary": "l > δplan"
+    },
+    {
+      "section": "105",
+      "heading": "PDF p. 4: 3.3 Coordination Drift as an Operational Signal (918e3d789431b007:p4:105:a01e5ad594d0)",
+      "pdf_page": 4,
+      "printed_page": "not detected; PDF p. 4",
+      "summary": ")︂ do"
+    },
+    {
+      "section": "106",
+      "heading": "PDF p. 4: 3.3 Coordination Drift as an Operational Signal (918e3d789431b007:p4:106:7d015e27de69)",
+      "pdf_page": 4,
+      "printed_page": "not detected; PDF p. 4",
+      "summary": "9:Regeneratec l and{g l,i}i∈Iaff"
+    },
+    {
+      "section": "107",
+      "heading": "PDF p. 4: 3.3 Coordination Drift as an Operational Signal (918e3d789431b007:p4:107:5848264756c4)",
+      "pdf_page": 4,
+      "printed_page": "not detected; PDF p. 4",
+      "summary": "l 10:Recompute(D plan l ,M l,I aff l ) 11:j←j+ 1 12:end while 13:end if"
+    },
+    {
+      "section": "108",
+      "heading": "PDF p. 4: 3.3 Coordination Drift as an Operational Signal (918e3d789431b007:p4:108:a214c693b0c2)",
+      "pdf_page": 4,
+      "printed_page": "not detected; PDF p. 4",
+      "summary": "14:Execute the resulting sub-goals{g l,i}N"
+    },
+    {
+      "section": "109",
+      "heading": "PDF p. 4: 3.3 Coordination Drift as an Operational Signal (918e3d789431b007:p4:109:3762bf925b6f)",
+      "pdf_page": 4,
+      "printed_page": "not detected; PDF p. 4",
+      "summary": "i=1"
+    },
+    {
+      "section": "110",
+      "heading": "PDF p. 4: 3.3 Coordination Drift as an Operational Signal (918e3d789431b007:p4:110:9dfceb898f68)",
+      "pdf_page": 4,
+      "printed_page": "not detected; PDF p. 4",
+      "summary": "15:end for sub-goal, whichActorexecutes through low-level actions. Uponsub-goaltermination,DriCoupdatesthesharedcontext using the latest agent information and proceeds to the next planning step."
+    },
+    {
+      "section": "111",
+      "heading": "PDF p. 4: 4.1 Drift-Aware Shared-Context Learning and (918e3d789431b007:p4:111:3754f4f4bdd9)",
+      "pdf_page": 4,
+      "printed_page": "not detected; PDF p. 4",
+      "summary": "4.1 Drift-Aware Shared-Context Learning and Intervention Shared Context Construction.At planning step l, each agent sends its local information, including the current local observation and the previous sub-goal, to the communication"
+    },
+    {
+      "section": "112",
+      "heading": "PDF p. 4: 4.1 Drift-Aware Shared-Context Learning and (918e3d789431b007:p4:112:b79235406ddf)",
+      "pdf_page": 4,
+      "printed_page": "not detected; PDF p. 4",
+      "summary": "buffer C. Coordinatoraggregates this information,xl ="
+    },
+    {
+      "section": "113",
+      "heading": "PDF p. 4: 4.1 Drift-Aware Shared-Context Learning and (918e3d789431b007:p4:113:dd4200ea41eb)",
+      "pdf_page": 4,
+      "printed_page": "not detected; PDF p. 4",
+      "summary": "({oτl,i}N"
+    },
+    {
+      "section": "114",
+      "heading": "PDF p. 4: 4.1 Drift-Aware Shared-Context Learning and (918e3d789431b007:p4:114:9a3153f8fc47)",
+      "pdf_page": 4,
+      "printed_page": "not detected; PDF p. 4",
+      "summary": "i=1,{g l−1,i}N"
+    },
+    {
+      "section": "115",
+      "heading": "PDF p. 4: 4.1 Drift-Aware Shared-Context Learning and (918e3d789431b007:p4:115:0e73b4070605)",
+      "pdf_page": 4,
+      "printed_page": "not detected; PDF p. 4",
+      "summary": "i=1), and transforms it into a structured"
+    },
+    {
+      "section": "116",
+      "heading": "PDF p. 4: 4.1 Drift-Aware Shared-Context Learning and (918e3d789431b007:p4:116:c4390598016a)",
+      "pdf_page": 4,
+      "printed_page": "not detected; PDF p. 4",
+      "summary": "shared contextcl ∼π θcrd (· |xl). This context summarizes"
+    },
+    {
+      "section": "117",
+      "heading": "PDF p. 4: 4.1 Drift-Aware Shared-Context Learning and (918e3d789431b007:p4:117:799f16baec56)",
+      "pdf_page": 4,
+      "printed_page": "not detected; PDF p. 4",
+      "summary": "team-leveltaskprogress,eachagent’scurrentstate,theteam’s intended direction, and role-specific responsibilities. The shared context is then provided to each agent’sPlanner to guide the generation of candidate sub-goals. Drift-Derived Policy Optimization.We train Coordinator to select shared contexts that induce"
+    },
+    {
+      "section": "118",
+      "heading": "PDF p. 4: 4.1 Drift-Aware Shared-Context Learning and (918e3d789431b007:p4:118:6a5608f0a702)",
+      "pdf_page": 4,
+      "printed_page": "not detected; PDF p. 4",
+      "summary": "compatible and non-redundant joint sub-goals (Figure 2(b))."
+    },
+    {
+      "section": "119",
+      "heading": "PDF p. 4: 4.1 Drift-Aware Shared-Context Learning and (918e3d789431b007:p4:119:1db476609bfc)",
+      "pdf_page": 4,
+      "printed_page": "not detected; PDF p. 4",
+      "summary": "A coordination state does not generally admit a unique ground-truth shared context. Multiple contexts may be plausible, but they can induce joint sub-goals with different levels of compatibility. We therefore learnCoordinator comparatively by preferring contexts that induce lower coordination drift. Given a set of candidate contexts, we"
+    },
+    {
+      "section": "120",
+      "heading": "PDF p. 4: 4.1 Drift-Aware Shared-Context Learning and (918e3d789431b007:p4:120:f9f7ea28dbed)",
+      "pdf_page": 4,
+      "printed_page": "not detected; PDF p. 4",
+      "summary": "define the coordination scores(cl) =−D plan"
+    },
+    {
+      "section": "121",
+      "heading": "PDF p. 4: 4.1 Drift-Aware Shared-Context Learning and (918e3d789431b007:p4:121:c7c707dac89f)",
+      "pdf_page": 4,
+      "printed_page": "not detected; PDF p. 4",
+      "summary": "l (cl), where Dplan l (cl) is defined in Definition 1, evaluated using the sub-goals generated under the candidate contextcl. The loop component remains identical across candidate contexts at the same planning step because it is computed from previously executedactions.Weconstructapairwisepreference (cw l ,c l l) whenever s(cw l )> s(c l l), such that the context inducing lower coordination drift is preferred. We then optimize Coordinatoras follows."
+    },
+    {
+      "section": "122",
+      "heading": "PDF p. 4: 4.1 Drift-Aware Shared-Context Learning and (918e3d789431b007:p4:122:954c34a4edaf)",
+      "pdf_page": 4,
+      "printed_page": "not detected; PDF p. 4",
+      "summary": "Lcrd(θcrd) =−E"
+    },
+    {
+      "section": "123",
+      "heading": "PDF p. 4: 4.1 Drift-Aware Shared-Context Learning and (918e3d789431b007:p4:123:048e8a5fff06)",
+      "pdf_page": 4,
+      "printed_page": "not detected; PDF p. 4",
+      "summary": "[︂"
+    },
+    {
+      "section": "124",
+      "heading": "PDF p. 4: 4.1 Drift-Aware Shared-Context Learning and (918e3d789431b007:p4:124:ed9a0c40c033)",
+      "pdf_page": 4,
+      "printed_page": "not detected; PDF p. 4",
+      "summary": "logσ"
+    },
+    {
+      "section": "125",
+      "heading": "PDF p. 4: 4.1 Drift-Aware Shared-Context Learning and (918e3d789431b007:p4:125:591ee28f84ca)",
+      "pdf_page": 4,
+      "printed_page": "not detected; PDF p. 4",
+      "summary": "(︂"
+    },
+    {
+      "section": "126",
+      "heading": "PDF p. 4: 4.1 Drift-Aware Shared-Context Learning and (918e3d789431b007:p4:126:28192961071c)",
+      "pdf_page": 4,
+      "printed_page": "not detected; PDF p. 4",
+      "summary": "βlog πθcrd (cw"
+    },
+    {
+      "section": "127",
+      "heading": "PDF p. 4: 4.1 Drift-Aware Shared-Context Learning and (918e3d789431b007:p4:127:4d6e7c9d9686)",
+      "pdf_page": 4,
+      "printed_page": "not detected; PDF p. 4",
+      "summary": "l |x l)"
+    },
+    {
+      "section": "128",
+      "heading": "PDF p. 4: 4.1 Drift-Aware Shared-Context Learning and (918e3d789431b007:p4:128:4a701ef9c223)",
+      "pdf_page": 4,
+      "printed_page": "not detected; PDF p. 4",
+      "summary": "πref"
+    },
+    {
+      "section": "129",
+      "heading": "PDF p. 4: 4.1 Drift-Aware Shared-Context Learning and (918e3d789431b007:p4:129:01e5f7740f3f)",
+      "pdf_page": 4,
+      "printed_page": "not detected; PDF p. 4",
+      "summary": "θcrd"
+    },
+    {
+      "section": "130",
+      "heading": "PDF p. 4: 4.1 Drift-Aware Shared-Context Learning and (918e3d789431b007:p4:130:ebf4b55b6df6)",
+      "pdf_page": 4,
+      "printed_page": "not detected; PDF p. 4",
+      "summary": "(cw l |x l)"
+    },
+    {
+      "section": "131",
+      "heading": "PDF p. 4: 4.1 Drift-Aware Shared-Context Learning and (918e3d789431b007:p4:131:2b4d2fa51202)",
+      "pdf_page": 4,
+      "printed_page": "not detected; PDF p. 4",
+      "summary": "−βlog πθcrd (cl"
+    },
+    {
+      "section": "132",
+      "heading": "PDF p. 4: 4.1 Drift-Aware Shared-Context Learning and (918e3d789431b007:p4:132:4d6e7c9d9686)",
+      "pdf_page": 4,
+      "printed_page": "not detected; PDF p. 4",
+      "summary": "l |x l)"
+    },
+    {
+      "section": "133",
+      "heading": "PDF p. 4: 4.1 Drift-Aware Shared-Context Learning and (918e3d789431b007:p4:133:4a701ef9c223)",
+      "pdf_page": 4,
+      "printed_page": "not detected; PDF p. 4",
+      "summary": "πref"
+    },
+    {
+      "section": "134",
+      "heading": "PDF p. 4: 4.1 Drift-Aware Shared-Context Learning and (918e3d789431b007:p4:134:01e5f7740f3f)",
+      "pdf_page": 4,
+      "printed_page": "not detected; PDF p. 4",
+      "summary": "θcrd"
+    },
+    {
+      "section": "135",
+      "heading": "PDF p. 4: 4.1 Drift-Aware Shared-Context Learning and (918e3d789431b007:p4:135:d3dc9ff4b3c4)",
+      "pdf_page": 4,
+      "printed_page": "not detected; PDF p. 4",
+      "summary": "(cl l |x l) )︂]︂ (1)"
+    },
+    {
+      "section": "136",
+      "heading": "PDF p. 4: 4.1 Drift-Aware Shared-Context Learning and (918e3d789431b007:p4:136:20a1636bffcb)",
+      "pdf_page": 4,
+      "printed_page": "not detected; PDF p. 4",
+      "summary": "In (1), πref"
+    },
+    {
+      "section": "137",
+      "heading": "PDF p. 4: 4.1 Drift-Aware Shared-Context Learning and (918e3d789431b007:p4:137:5b8fbe355b8c)",
+      "pdf_page": 4,
+      "printed_page": "not detected; PDF p. 4",
+      "summary": "θcrd denotes the referenceCoordinator policy, β"
+    },
+    {
+      "section": "138",
+      "heading": "PDF p. 4: 4.1 Drift-Aware Shared-Context Learning and (918e3d789431b007:p4:138:660f1da6473c)",
+      "pdf_page": 4,
+      "printed_page": "not detected; PDF p. 4",
+      "summary": "controls the strength of preference optimization, andDcrd is thecoordinatorpreferencedataset.Accordingly,theobjective encourages Coordinatorto generate shared contexts that lead the agents to produce mutually compatible and non- redundant sub-goals. Intervention.During execution, given candidate sub-goals from Planner, Coordinator evaluates the trigger drift Dtrig l defined in Definition 1. IfDtrig"
+    },
+    {
+      "section": "139",
+      "heading": "PDF p. 4: 4.1 Drift-Aware Shared-Context Learning and (918e3d789431b007:p4:139:88dc05b26d76)",
+      "pdf_page": 4,
+      "printed_page": "not detected; PDF p. 4",
+      "summary": "l ≤δ , whereδ denotes"
+    },
+    {
+      "section": "140",
+      "heading": "PDF p. 4: 4.1 Drift-Aware Shared-Context Learning and (918e3d789431b007:p4:140:7b175ebc494c)",
+      "pdf_page": 4,
+      "printed_page": "not detected; PDF p. 4",
+      "summary": "the intervention threshold, the candidates{gl,i}N"
+    },
+    {
+      "section": "141",
+      "heading": "PDF p. 4: 4.1 Drift-Aware Shared-Context Learning and (918e3d789431b007:p4:141:0f39a48eec91)",
+      "pdf_page": 4,
+      "printed_page": "not detected; PDF p. 4",
+      "summary": "i=1 are ac-"
+    },
+    {
+      "section": "142",
+      "heading": "PDF p. 4: 4.1 Drift-Aware Shared-Context Learning and (918e3d789431b007:p4:142:69e51223cd35)",
+      "pdf_page": 4,
+      "printed_page": "not detected; PDF p. 4",
+      "summary": "cepted. Otherwise, Coordinator identifies the affected agents I aff l associated with the active drift components. At each revision iteration,Coordinatorautoregressively re- generatesthesharedcontext cl andasksonlyagentsin I aff l to regenerate their sub-goals. The revision loop repeats this pro- cessuntil Dplan"
+    },
+    {
+      "section": "143",
+      "heading": "PDF p. 4: 4.1 Drift-Aware Shared-Context Learning and (918e3d789431b007:p4:143:3e77bc5fe647)",
+      "pdf_page": 4,
+      "printed_page": "not detected; PDF p. 4",
+      "summary": "l ≤δ planorthemaximumnumberofrevisions"
+    },
+    {
+      "section": "144",
+      "heading": "PDF p. 4: 4.1 Drift-Aware Shared-Context Learning and (918e3d789431b007:p4:144:8938b814c596)",
+      "pdf_page": 4,
+      "printed_page": "not detected; PDF p. 4",
+      "summary": "K is reached. If loop drift is active, it enforces one recovery revision because the loop indicator cannot be re-evaluated as resolved within the current planning step. Additional re- visions are performed only when the regenerated sub-goals still exceed the planning-drift threshold (Algorithm 1)."
+    },
+    {
+      "section": "145",
+      "heading": "PDF p. 4: 4.2 Hierarchical Agent Planning and Execution (918e3d789431b007:p4:145:4f669f59c38e)",
+      "pdf_page": 4,
+      "printed_page": "not detected; PDF p. 4",
+      "summary": "4.2 Hierarchical Agent Planning and Execution"
+    },
+    {
+      "section": "146",
+      "heading": "PDF p. 4: 4.2 Hierarchical Agent Planning and Execution (918e3d789431b007:p4:146:d4eb41dca20a)",
+      "pdf_page": 4,
+      "printed_page": "not detected; PDF p. 4",
+      "summary": "Planner: Context-Aware Planning.Let τl denote the"
+    },
+    {
+      "section": "147",
+      "heading": "PDF p. 4: 4.2 Hierarchical Agent Planning and Execution (918e3d789431b007:p4:147:76bd21749365)",
+      "pdf_page": 4,
+      "printed_page": "not detected; PDF p. 4",
+      "summary": "environment timestep at which thel-th planning decision is"
+    },
+    {
+      "section": "148",
+      "heading": "PDF p. 4: 4.2 Hierarchical Agent Planning and Execution (918e3d789431b007:p4:148:725613749490)",
+      "pdf_page": 4,
+      "printed_page": "not detected; PDF p. 4",
+      "summary": "made. At planning stepl, given the assigned roleρi, shared"
+    },
+    {
+      "section": "149",
+      "heading": "PDF p. 4: 4.2 Hierarchical Agent Planning and Execution (918e3d789431b007:p4:149:0bc289c55f31)",
+      "pdf_page": 4,
+      "printed_page": "not detected; PDF p. 4",
+      "summary": "context cl, and local observationoτl,i, Planner generates"
+    },
+    {
+      "section": "150",
+      "heading": "PDF p. 4: 4.2 Hierarchical Agent Planning and Execution (918e3d789431b007:p4:150:734e1bf32c9c)",
+      "pdf_page": 4,
+      "printed_page": "not detected; PDF p. 4",
+      "summary": "an agent-specific sub-goalgl,i ∼π ψi (· |ρi,c l, oτl,i). As"
+    },
+    {
+      "section": "151",
+      "heading": "PDF p. 4: 4.2 Hierarchical Agent Planning and Execution (918e3d789431b007:p4:151:ccd267499630)",
+      "pdf_page": 4,
+      "printed_page": "not detected; PDF p. 4",
+      "summary": "illustrated in Figure 2(c),Planner leverages cl to produce"
+    },
+    {
+      "section": "152",
+      "heading": "PDF p. 4: 4.2 Hierarchical Agent Planning and Execution (918e3d789431b007:p4:152:57b34ef50d7e)",
+      "pdf_page": 4,
+      "printed_page": "not detected; PDF p. 4",
+      "summary": "sub-goals that are consistent with team-level coordination, while respecting the assigned role and local task constraints. The generated sub-goals are provided toCoordinator, which performs drift-aware validation and may request revi- sion when coordination quality degrades. Planneris trained via supervised fine-tuning on agent- specific sub-goals, providing a stable prior for context-aware planning. Given an offline datasetDplan, where each exam-"
+    },
+    {
+      "section": "153",
+      "heading": "PDF p. 4: 4.2 Hierarchical Agent Planning and Execution (918e3d789431b007:p4:153:2a66c9c4cdcc)",
+      "pdf_page": 4,
+      "printed_page": "not detected; PDF p. 4",
+      "summary": "ple consists of(ρi,c l, oτl,i, gl,i), we optimize the following"
+    },
+    {
+      "section": "154",
+      "heading": "PDF p. 4: 4.2 Hierarchical Agent Planning and Execution (918e3d789431b007:p4:154:8f542956f0ce)",
+      "pdf_page": 4,
+      "printed_page": "not detected; PDF p. 4",
+      "summary": "negative log-likelihood objective."
+    },
+    {
+      "section": "155",
+      "heading": "PDF p. 4: 4.2 Hierarchical Agent Planning and Execution (918e3d789431b007:p4:155:717940f51c04)",
+      "pdf_page": 4,
+      "printed_page": "not detected; PDF p. 4",
+      "summary": "Lplan(ψi) =−E[logπ ψi (gl,i |ρ i,c l, oτl,i)](2)"
+    },
+    {
+      "section": "156",
+      "heading": "PDF p. 4: 4.2 Hierarchical Agent Planning and Execution (918e3d789431b007:p4:156:c0083268252d)",
+      "pdf_page": 4,
+      "printed_page": "not detected; PDF p. 4",
+      "summary": "In (2), this objective trainsPlannerto imitate coordinated reference sub-goals inDplan. Theorem2(Non-IncreaseofSub-GoalPerplexityviaShared Context).Let g⋆ l,−i denote the reference sub-goals of agents other than agenti. Then conditioning on the shared context cl cannot increase the perplexity (PPL) ofg⋆ l,−i, i.e., PPL(g⋆"
+    },
+    {
+      "section": "157",
+      "heading": "PDF p. 4: 4.2 Hierarchical Agent Planning and Execution (918e3d789431b007:p4:157:3418121c4e72)",
+      "pdf_page": 4,
+      "printed_page": "not detected; PDF p. 4",
+      "summary": "l,−i |o τl,i,c l)≤PPL(g ⋆"
+    },
+    {
+      "section": "158",
+      "heading": "PDF p. 4: 4.2 Hierarchical Agent Planning and Execution (918e3d789431b007:p4:158:b1b24966ee88)",
+      "pdf_page": 4,
+      "printed_page": "not detected; PDF p. 4",
+      "summary": "l,−i |o τl,i)."
+    },
+    {
+      "section": "159",
+      "heading": "PDF p. 4: 4.2 Hierarchical Agent Planning and Execution (918e3d789431b007:p4:159:a6ffc98a75a1)",
+      "pdf_page": 4,
+      "printed_page": "not detected; PDF p. 4",
+      "summary": "Herein, the conditional perplexity is defined asPPL(g⋆ l,−i |"
+    },
+    {
+      "section": "160",
+      "heading": "PDF p. 4: 4.2 Hierarchical Agent Planning and Execution (918e3d789431b007:p4:160:8d0c4e8d6586)",
+      "pdf_page": 4,
+      "printed_page": "not detected; PDF p. 4",
+      "summary": "y) = exp"
+    },
+    {
+      "section": "161",
+      "heading": "PDF p. 4: 4.2 Hierarchical Agent Planning and Execution (918e3d789431b007:p4:161:d33670b38934)",
+      "pdf_page": 4,
+      "printed_page": "not detected; PDF p. 4",
+      "summary": "(︂ H(g ⋆ l,−i |y) )︂ ."
+    },
+    {
+      "section": "162",
+      "heading": "PDF p. 5: 4.2 Hierarchical Agent Planning and Execution (918e3d789431b007:p5:162:af946eec2f29)",
+      "pdf_page": 5,
+      "printed_page": "not detected; PDF p. 5",
+      "summary": "Thisresultestablishesanon-increaseinconditionalentropy under the underlying joint distribution when shared context is included as an additional conditioning variable. When cl contains coordination-relevant information, it can reduce uncertainty about teammates’ intended sub-goals and help Plannergenerate more team-compatible sub-goals. Proof.See Appendix B. Actor: Q-Guided Preference Optimization.Given the local observationot,i and the accepted sub-goalgl,i, Actor"
+    },
+    {
+      "section": "163",
+      "heading": "PDF p. 5: 4.2 Hierarchical Agent Planning and Execution (918e3d789431b007:p5:163:3a696ff89161)",
+      "pdf_page": 5,
+      "printed_page": "not detected; PDF p. 5",
+      "summary": "executes actions according toat,i ∼π θi (· |ot,i, gl,i), adapt-"
+    },
+    {
+      "section": "164",
+      "heading": "PDF p. 5: 4.2 Hierarchical Agent Planning and Execution (918e3d789431b007:p5:164:319a9c9786cc)",
+      "pdf_page": 5,
+      "printed_page": "not detected; PDF p. 5",
+      "summary": "ing to fine-grained environmental dynamics (Figure 2(c))."
+    },
+    {
+      "section": "165",
+      "heading": "PDF p. 5: 4.2 Hierarchical Agent Planning and Execution (918e3d789431b007:p5:165:4488906e040d)",
+      "pdf_page": 5,
+      "printed_page": "not detected; PDF p. 5",
+      "summary": "Here, at,i includes an environment action and a<done> signal indicating whether the current sub-goal has been com- pleted or has become infeasible. When the<done>signal is active, or when the maximum horizon is reached, execution of the current sub-goal terminates. To train Actor, we introduce a sub-goal-conditioned"
+    },
+    {
+      "section": "166",
+      "heading": "PDF p. 5: 4.2 Hierarchical Agent Planning and Execution (918e3d789431b007:p5:166:117bee1c156d)",
+      "pdf_page": 5,
+      "printed_page": "not detected; PDF p. 5",
+      "summary": "Q-guided preference optimization objective. Let ζt,i ="
+    },
+    {
+      "section": "167",
+      "heading": "PDF p. 5: 4.2 Hierarchical Agent Planning and Execution (918e3d789431b007:p5:167:608aa0110d62)",
+      "pdf_page": 5,
+      "printed_page": "not detected; PDF p. 5",
+      "summary": "(ot,i, gl,i)denotetheactorinput,andlet Qωi (ζt,i, at,i)denote"
+    },
+    {
+      "section": "168",
+      "heading": "PDF p. 5: 4.2 Hierarchical Agent Planning and Execution (918e3d789431b007:p5:168:91f416a88003)",
+      "pdf_page": 5,
+      "printed_page": "not detected; PDF p. 5",
+      "summary": "the corresponding action-value function, which estimates the long-term return of executing actionat,i under the current observationandassignedsub-goal.Fortraining,multiplecan-"
+    },
+    {
+      "section": "169",
+      "heading": "PDF p. 5: 4.2 Hierarchical Agent Planning and Execution (918e3d789431b007:p5:169:c2772973ea4f)",
+      "pdf_page": 5,
+      "printed_page": "not detected; PDF p. 5",
+      "summary": "didate actions are sampled fromActorfor the sameζt,i and"
+    },
+    {
+      "section": "170",
+      "heading": "PDF p. 5: 4.2 Hierarchical Agent Planning and Execution (918e3d789431b007:p5:170:fdda7196c131)",
+      "pdf_page": 5,
+      "printed_page": "not detected; PDF p. 5",
+      "summary": "scored byQωi. The highest-valued candidate is treated as the"
+    },
+    {
+      "section": "171",
+      "heading": "PDF p. 5: 4.2 Hierarchical Agent Planning and Execution (918e3d789431b007:p5:171:da1cc195ed95)",
+      "pdf_page": 5,
+      "printed_page": "not detected; PDF p. 5",
+      "summary": "preferred actionaw t,i, while a lower-valued candidate is used as the less-preferred actional t,i. These pairs are collected to construct Dpref act . Actoris then optimized on this preference dataset using the following objective."
+    },
+    {
+      "section": "172",
+      "heading": "PDF p. 5: 4.2 Hierarchical Agent Planning and Execution (918e3d789431b007:p5:172:b3cdf85736a8)",
+      "pdf_page": 5,
+      "printed_page": "not detected; PDF p. 5",
+      "summary": "Lact(θi) =−E"
+    },
+    {
+      "section": "173",
+      "heading": "PDF p. 5: 4.2 Hierarchical Agent Planning and Execution (918e3d789431b007:p5:173:048e8a5fff06)",
+      "pdf_page": 5,
+      "printed_page": "not detected; PDF p. 5",
+      "summary": "[︂"
+    },
+    {
+      "section": "174",
+      "heading": "PDF p. 5: 4.2 Hierarchical Agent Planning and Execution (918e3d789431b007:p5:174:ed9a0c40c033)",
+      "pdf_page": 5,
+      "printed_page": "not detected; PDF p. 5",
+      "summary": "logσ"
+    },
+    {
+      "section": "175",
+      "heading": "PDF p. 5: 4.2 Hierarchical Agent Planning and Execution (918e3d789431b007:p5:175:591ee28f84ca)",
+      "pdf_page": 5,
+      "printed_page": "not detected; PDF p. 5",
+      "summary": "(︂"
+    },
+    {
+      "section": "176",
+      "heading": "PDF p. 5: 4.2 Hierarchical Agent Planning and Execution (918e3d789431b007:p5:176:5f6e6bea34f2)",
+      "pdf_page": 5,
+      "printed_page": "not detected; PDF p. 5",
+      "summary": "βlog πθi (aw"
+    },
+    {
+      "section": "177",
+      "heading": "PDF p. 5: 4.2 Hierarchical Agent Planning and Execution (918e3d789431b007:p5:177:87fc38633dd1)",
+      "pdf_page": 5,
+      "printed_page": "not detected; PDF p. 5",
+      "summary": "t,i |ζ t,i)"
+    },
+    {
+      "section": "178",
+      "heading": "PDF p. 5: 4.2 Hierarchical Agent Planning and Execution (918e3d789431b007:p5:178:4a701ef9c223)",
+      "pdf_page": 5,
+      "printed_page": "not detected; PDF p. 5",
+      "summary": "πref"
+    },
+    {
+      "section": "179",
+      "heading": "PDF p. 5: 4.2 Hierarchical Agent Planning and Execution (918e3d789431b007:p5:179:8b8e3d8854ba)",
+      "pdf_page": 5,
+      "printed_page": "not detected; PDF p. 5",
+      "summary": "θi"
+    },
+    {
+      "section": "180",
+      "heading": "PDF p. 5: 4.2 Hierarchical Agent Planning and Execution (918e3d789431b007:p5:180:678e400ce465)",
+      "pdf_page": 5,
+      "printed_page": "not detected; PDF p. 5",
+      "summary": "(aw"
+    },
+    {
+      "section": "181",
+      "heading": "PDF p. 5: 4.2 Hierarchical Agent Planning and Execution (918e3d789431b007:p5:181:87fc38633dd1)",
+      "pdf_page": 5,
+      "printed_page": "not detected; PDF p. 5",
+      "summary": "t,i |ζ t,i)"
+    },
+    {
+      "section": "182",
+      "heading": "PDF p. 5: 4.2 Hierarchical Agent Planning and Execution (918e3d789431b007:p5:182:eddcf300cb8b)",
+      "pdf_page": 5,
+      "printed_page": "not detected; PDF p. 5",
+      "summary": "−βlog πθi (al"
+    },
+    {
+      "section": "183",
+      "heading": "PDF p. 5: 4.2 Hierarchical Agent Planning and Execution (918e3d789431b007:p5:183:87fc38633dd1)",
+      "pdf_page": 5,
+      "printed_page": "not detected; PDF p. 5",
+      "summary": "t,i |ζ t,i)"
+    },
+    {
+      "section": "184",
+      "heading": "PDF p. 5: 4.2 Hierarchical Agent Planning and Execution (918e3d789431b007:p5:184:4a701ef9c223)",
+      "pdf_page": 5,
+      "printed_page": "not detected; PDF p. 5",
+      "summary": "πref"
+    },
+    {
+      "section": "185",
+      "heading": "PDF p. 5: 4.2 Hierarchical Agent Planning and Execution (918e3d789431b007:p5:185:8b8e3d8854ba)",
+      "pdf_page": 5,
+      "printed_page": "not detected; PDF p. 5",
+      "summary": "θi"
+    },
+    {
+      "section": "186",
+      "heading": "PDF p. 5: 4.2 Hierarchical Agent Planning and Execution (918e3d789431b007:p5:186:d2aacff0951b)",
+      "pdf_page": 5,
+      "printed_page": "not detected; PDF p. 5",
+      "summary": "(al"
+    },
+    {
+      "section": "187",
+      "heading": "PDF p. 5: 4.2 Hierarchical Agent Planning and Execution (918e3d789431b007:p5:187:87fc38633dd1)",
+      "pdf_page": 5,
+      "printed_page": "not detected; PDF p. 5",
+      "summary": "t,i |ζ t,i)"
+    },
+    {
+      "section": "188",
+      "heading": "PDF p. 5: 4.2 Hierarchical Agent Planning and Execution (918e3d789431b007:p5:188:02aa7d525387)",
+      "pdf_page": 5,
+      "printed_page": "not detected; PDF p. 5",
+      "summary": ")︂]︂ (3) In(3), thisobjectiveencourages Actorto favoractions with higher sub-goal-conditioned value estimates, thereby improv- ingtheconsistencybetweenhigh-levelplanningandlow-level execution. Details on critic learning, candidate sampling, and agent-specific rewards are provided in Appendix C."
+    },
+    {
+      "section": "189",
+      "heading": "PDF p. 5: 4.3 Communication Cost Analysis (918e3d789431b007:p5:189:cd4688944968)",
+      "pdf_page": 5,
+      "printed_page": "not detected; PDF p. 5",
+      "summary": "4.3 Communication Cost Analysis DriCo replaces dense pairwise discussion with sparse coordinator-mediated updates. LetKdisc, Kup, and Kcoor denote the maximum pairwise, agent-to-coordinator, and coordinator-to-agent message sizes, respectively. Over hori-"
+    },
+    {
+      "section": "190",
+      "heading": "PDF p. 5: 4.3 Communication Cost Analysis (918e3d789431b007:p5:190:7d3b7de84126)",
+      "pdf_page": 5,
+      "printed_page": "not detected; PDF p. 5",
+      "summary": "zon T, dense discussion costs Cdisc =O(T N 2Kdisc),"
+    },
+    {
+      "section": "191",
+      "heading": "PDF p. 5: 4.3 Communication Cost Analysis (918e3d789431b007:p5:191:35e7d33ca679)",
+      "pdf_page": 5,
+      "printed_page": "not detected; PDF p. 5",
+      "summary": "whereas DriCo costsCcoor =O(HN(K up +K coor)) for"
+    },
+    {
+      "section": "192",
+      "heading": "PDF p. 5: 4.3 Communication Cost Analysis (918e3d789431b007:p5:192:f32fe26e09a4)",
+      "pdf_page": 5,
+      "printed_page": "not detected; PDF p. 5",
+      "summary": "H coordinator invocations. This comparison shows that DriCo replaces repeated quadratic pairwise exchange with coordinator-mediated communication that is linear in the number of agent-message transmissions per invocation and occurs only at coordinator invocation steps rather than at every primitive timestep. Therefore, its communication ad- vantage depends on the invocation ratioH/T and the relative message sizes, and becomes larger as coordinator updates become less frequent. The detailed derivation and empirical invocation-frequency analysis are provided in Appendix D."
+    },
+    {
+      "section": "193",
+      "heading": "PDF p. 5: 4.3 Communication Cost Analysis (918e3d789431b007:p5:193:ab0fcf7aaac0)",
+      "pdf_page": 5,
+      "printed_page": "not detected; PDF p. 5",
+      "summary": "Figure 3: Example layouts in LLM-Overcooked."
+    },
+    {
+      "section": "194",
+      "heading": "PDF p. 5: 4.3 Communication Cost Analysis (918e3d789431b007:p5:194:09d001cd1c13)",
+      "pdf_page": 5,
+      "printed_page": "not detected; PDF p. 5",
+      "summary": "5 Experiments We evaluate whether DriCo maintains stable coordination over long horizons in multi-agent interactions. Accordingly, our experiments address three questions: (1) Does DriCo improve long-horizon task performance? (2) Does DriCo re- duce coordination drift? (3) Which components contribute to performance? Additional results are provided in Appendix K."
+    },
+    {
+      "section": "195",
+      "heading": "PDF p. 5: 5.1 Experimental Setups (918e3d789431b007:p5:195:5cc0872428d7)",
+      "pdf_page": 5,
+      "printed_page": "not detected; PDF p. 5",
+      "summary": "5.1 Experimental Setups Benchmark.We evaluate DriCo primarily onLLM- Overcooked, a new LLM-oriented benchmark for long- horizonmulti-agentcoordination.BuiltonOvercooked-AI[ 2], it introduces language-conditioned goals, structured recipes, diverse layouts, and disjoint training and evaluation recipe"
+    },
+    {
+      "section": "196",
+      "heading": "PDF p. 5: 5.1 Experimental Setups (918e3d789431b007:p5:196:8bb170b56836)",
+      "pdf_page": 5,
+      "printed_page": "not detected; PDF p. 5",
+      "summary": "sets (Figure 3). We additionally evaluate DriCo on Ro-"
+    },
+    {
+      "section": "197",
+      "heading": "PDF p. 5: 5.1 Experimental Setups (918e3d789431b007:p5:197:937ca4f74448)",
+      "pdf_page": 5,
+      "printed_page": "not detected; PDF p. 5",
+      "summary": "CoBench [25] to assess generalization beyond our proposed benchmark. Additional benchmark details and comparisons are provided in Appendix E. Dataset and Backbones.We train Coordinator, Planner, and Actor on trajectories generated from a unified simulation pipeline, and release the datasets for fair comparison. Our framework uses the instruction-tuned open-"
+    },
+    {
+      "section": "198",
+      "heading": "PDF p. 5: 5.1 Experimental Setups (918e3d789431b007:p5:198:f0a41ccca32a)",
+      "pdf_page": 5,
+      "printed_page": "not detected; PDF p. 5",
+      "summary": "source models Qwen-2.5 7B [41] and Llama-3.1 8B [26],"
+    },
+    {
+      "section": "199",
+      "heading": "PDF p. 5: 5.1 Experimental Setups (918e3d789431b007:p5:199:1b2fe7898af2)",
+      "pdf_page": 5,
+      "printed_page": "not detected; PDF p. 5",
+      "summary": "trained on an NVIDIA RTX PRO 6000 Blackwell GPU. Details are provided in Appendix F and Appendix G. Metrics.We evaluate performance with success rate (SR) and progress completeness (PC) over three random seeds, measuring episode completion and partial recipe progress, respectively. Details are provided in Appendix H."
+    },
+    {
+      "section": "200",
+      "heading": "PDF p. 5: 5.2 Baselines (918e3d789431b007:p5:200:08627b6423dc)",
+      "pdf_page": 5,
+      "printed_page": "not detected; PDF p. 5",
+      "summary": "5.2 Baselines We compare DriCo with representative baselines. All base- lines are evaluated using the same episode horizons and backbone models. Additional details are provided in Ap- pendix I. • RoCo [25]:A dialogue-based joint-planning baseline in which agents refine plans using centralized environment feedback and plan validation, providing a comparison with repeated replanning. • ProAgent [43]:A teammate-aware planning baseline that infers intentions, maintains memory, and updates beliefs from observed behavior, enabling comparison with team- mate modeling. • Collab-Overcooked [35]:A domain-specific in-context coordination baseline using the original agent prompts, enabling comparison with prompt-based coordination."
+    },
+    {
+      "section": "201",
+      "heading": "PDF p. 6: 5.2 Baselines (918e3d789431b007:p6:201:3e95ba3a24b1)",
+      "pdf_page": 6,
+      "printed_page": "not detected; PDF p. 6",
+      "summary": "Table1:Performanceacrossbenchmarks.ForLLM-Overcooked,eachentryreportsSuccessRate(SR)andProgressCompleteness"
+    },
+    {
+      "section": "202",
+      "heading": "PDF p. 6: 5.2 Baselines (918e3d789431b007:p6:202:363981ff49b0)",
+      "pdf_page": 6,
+      "printed_page": "not detected; PDF p. 6",
+      "summary": "(PC), both in percent, formatted as SR [%] | PC [%]; for RoCoBench, each entry reports only SR [%]. Benchmarks Backbones Methods Success Rate (SR) [%] | Progress Completeness (PC) [%] L1 L2 L3 L4 L5 L6 Avg. LLM-Overcooked Qwen-2.5 7B"
+    },
+    {
+      "section": "203",
+      "heading": "PDF p. 6: 5.2 Baselines (918e3d789431b007:p6:203:e7095e5403b2)",
+      "pdf_page": 6,
+      "printed_page": "not detected; PDF p. 6",
+      "summary": "RoCo [25] 20|43 0|62 0|37 0|31 0|26 0|14 3|36"
+    },
+    {
+      "section": "204",
+      "heading": "PDF p. 6: 5.2 Baselines (918e3d789431b007:p6:204:89eae77af63d)",
+      "pdf_page": 6,
+      "printed_page": "not detected; PDF p. 6",
+      "summary": "ProAgent [43] 17|77 17|45 0|29 0|25 0|17 0|23 6|36"
+    },
+    {
+      "section": "205",
+      "heading": "PDF p. 6: 5.2 Baselines (918e3d789431b007:p6:205:756eb559850b)",
+      "pdf_page": 6,
+      "printed_page": "not detected; PDF p. 6",
+      "summary": "Collab-Overcooked [35] 60|87 0|31 0|19 0|32 0|28 0|18 10|36"
+    },
+    {
+      "section": "206",
+      "heading": "PDF p. 6: 5.2 Baselines (918e3d789431b007:p6:206:6b89646d5f30)",
+      "pdf_page": 6,
+      "printed_page": "not detected; PDF p. 6",
+      "summary": "CoELA [45] 40|95 0|47 0|23 0|28 0|13 0|13 7|37"
+    },
+    {
+      "section": "207",
+      "heading": "PDF p. 6: 5.2 Baselines (918e3d789431b007:p6:207:9cbd27d60323)",
+      "pdf_page": 6,
+      "printed_page": "not detected; PDF p. 6",
+      "summary": "DriCo (Proposed) 80|91 93|95 40|61 46|62 7|36 0|24 44|62"
+    },
+    {
+      "section": "208",
+      "heading": "PDF p. 6: 5.2 Baselines (918e3d789431b007:p6:208:ca73316e3615)",
+      "pdf_page": 6,
+      "printed_page": "not detected; PDF p. 6",
+      "summary": "Llama-3.1 8B"
+    },
+    {
+      "section": "209",
+      "heading": "PDF p. 6: 5.2 Baselines (918e3d789431b007:p6:209:97e0241e1efe)",
+      "pdf_page": 6,
+      "printed_page": "not detected; PDF p. 6",
+      "summary": "RoCo [25] 20|80 0|47 0|50 0|47 0|36 0|24 3|47"
+    },
+    {
+      "section": "210",
+      "heading": "PDF p. 6: 5.2 Baselines (918e3d789431b007:p6:210:31cdb8f4672e)",
+      "pdf_page": 6,
+      "printed_page": "not detected; PDF p. 6",
+      "summary": "ProAgent [43] 17|81 0|51 0|50 0|47 0|23 0|21 3|46"
+    },
+    {
+      "section": "211",
+      "heading": "PDF p. 6: 5.2 Baselines (918e3d789431b007:p6:211:6629f70a90cb)",
+      "pdf_page": 6,
+      "printed_page": "not detected; PDF p. 6",
+      "summary": "Collab-Overcooked [35] 0|91 0|25 0|36 0|34 0|11 0|20 0|36"
+    },
+    {
+      "section": "212",
+      "heading": "PDF p. 6: 5.2 Baselines (918e3d789431b007:p6:212:19bbec7c8f68)",
+      "pdf_page": 6,
+      "printed_page": "not detected; PDF p. 6",
+      "summary": "CoELA [45] 0|75 20|71 0|45 0|36 0|35 0|19 3|47"
+    },
+    {
+      "section": "213",
+      "heading": "PDF p. 6: 5.2 Baselines (918e3d789431b007:p6:213:35e219aeb1c6)",
+      "pdf_page": 6,
+      "printed_page": "not detected; PDF p. 6",
+      "summary": "DriCo (Proposed) 73|8210|43 50|62 70|770|24 0|33 34|54"
+    },
+    {
+      "section": "214",
+      "heading": "PDF p. 6: 5.2 Baselines (918e3d789431b007:p6:214:f8f83161fb4f)",
+      "pdf_page": 6,
+      "printed_page": "not detected; PDF p. 6",
+      "summary": "Benchmarks Backbones Methods Success Rate (SR) [%] Sweep Sort Cabinet Sandwich Rope Pack Avg. RoCoBench Qwen-2.5 7B"
+    },
+    {
+      "section": "215",
+      "heading": "PDF p. 6: 5.2 Baselines (918e3d789431b007:p6:215:e044703e2bf6)",
+      "pdf_page": 6,
+      "printed_page": "not detected; PDF p. 6",
+      "summary": "RoCo [25] 0 0 0 0 0 0 0"
+    },
+    {
+      "section": "216",
+      "heading": "PDF p. 6: 5.2 Baselines (918e3d789431b007:p6:216:a5fc450ef575)",
+      "pdf_page": 6,
+      "printed_page": "not detected; PDF p. 6",
+      "summary": "ProAgent [43] 0 0 0 0 0 0 0"
+    },
+    {
+      "section": "217",
+      "heading": "PDF p. 6: 5.2 Baselines (918e3d789431b007:p6:217:38a1c8a2293f)",
+      "pdf_page": 6,
+      "printed_page": "not detected; PDF p. 6",
+      "summary": "Collab-Overcooked [35] 0 0 17 0 0 0 3"
+    },
+    {
+      "section": "218",
+      "heading": "PDF p. 6: 5.2 Baselines (918e3d789431b007:p6:218:7238120e4f5d)",
+      "pdf_page": 6,
+      "printed_page": "not detected; PDF p. 6",
+      "summary": "CoELA [45] 97 70 33 23 70 0 49"
+    },
+    {
+      "section": "219",
+      "heading": "PDF p. 6: 5.2 Baselines (918e3d789431b007:p6:219:ceebaed89f5a)",
+      "pdf_page": 6,
+      "printed_page": "not detected; PDF p. 6",
+      "summary": "DriCo (Proposed) 97 83 33 70 800 61"
+    },
+    {
+      "section": "220",
+      "heading": "PDF p. 6: 5.2 Baselines (918e3d789431b007:p6:220:ca73316e3615)",
+      "pdf_page": 6,
+      "printed_page": "not detected; PDF p. 6",
+      "summary": "Llama-3.1 8B"
+    },
+    {
+      "section": "221",
+      "heading": "PDF p. 6: 5.2 Baselines (918e3d789431b007:p6:221:e044703e2bf6)",
+      "pdf_page": 6,
+      "printed_page": "not detected; PDF p. 6",
+      "summary": "RoCo [25] 0 0 0 0 0 0 0"
+    },
+    {
+      "section": "222",
+      "heading": "PDF p. 6: 5.2 Baselines (918e3d789431b007:p6:222:a5fc450ef575)",
+      "pdf_page": 6,
+      "printed_page": "not detected; PDF p. 6",
+      "summary": "ProAgent [43] 0 0 0 0 0 0 0"
+    },
+    {
+      "section": "223",
+      "heading": "PDF p. 6: 5.2 Baselines (918e3d789431b007:p6:223:f13155b7fef9)",
+      "pdf_page": 6,
+      "printed_page": "not detected; PDF p. 6",
+      "summary": "Collab-Overcooked [35] 0 0 0 0 0 0 0"
+    },
+    {
+      "section": "224",
+      "heading": "PDF p. 6: 5.2 Baselines (918e3d789431b007:p6:224:a3a8769431b2)",
+      "pdf_page": 6,
+      "printed_page": "not detected; PDF p. 6",
+      "summary": "CoELA [45] 93 57 33 33 53 0 45"
+    },
+    {
+      "section": "225",
+      "heading": "PDF p. 6: 5.2 Baselines (918e3d789431b007:p6:225:f6ffd2eff3ca)",
+      "pdf_page": 6,
+      "printed_page": "not detected; PDF p. 6",
+      "summary": "DriCo (Proposed) 97 63 33 9747 3 57"
+    },
+    {
+      "section": "226",
+      "heading": "PDF p. 6: 5.2 Baselines (918e3d789431b007:p6:226:33d7ad4b25b8)",
+      "pdf_page": 6,
+      "printed_page": "not detected; PDF p. 6",
+      "summary": "Figure 4: Qualitative case study onBaked Eggplant task. Box colors indicate coordination-status categories: gray denotes"
+    },
+    {
+      "section": "227",
+      "heading": "PDF p. 6: 5.2 Baselines (918e3d789431b007:p6:227:d239bfe23e8a)",
+      "pdf_page": 6,
+      "printed_page": "not detected; PDF p. 6",
+      "summary": "valid execution, green denotes conflict, blue denotes redundancy, and red denotes loop behavior. • CoELA [45]:A learned modular embodied agent integrat- ing perception, memory, communication, planning, and execution. We use a fine-tuned model trained on agent- generated trajectories to compare DriCo with learned coop- eration without an explicit team-level drift objective. • DriCo (Proposed):DriCo learns a drift-aware coordinator thatconstructsasharedcontextandreducesconflicts,redun- dant sub-goals, and looping behaviors over long horizons."
+    },
+    {
+      "section": "228",
+      "heading": "PDF p. 6: 5.3 Overall Performance Analysis (918e3d789431b007:p6:228:ba1d3685fc77)",
+      "pdf_page": 6,
+      "printed_page": "not detected; PDF p. 6",
+      "summary": "5.3 Overall Performance Analysis On LLM-Overcooked, DriCo achieves the highest average"
+    },
+    {
+      "section": "229",
+      "heading": "PDF p. 6: 5.3 Overall Performance Analysis (918e3d789431b007:p6:229:b665eb44d86b)",
+      "pdf_page": 6,
+      "printed_page": "not detected; PDF p. 6",
+      "summary": "SR and PC across both backbone models in Table 1, with the"
+    },
+    {
+      "section": "230",
+      "heading": "PDF p. 6: 5.3 Overall Performance Analysis (918e3d789431b007:p6:230:5f4b327d5076)",
+      "pdf_page": 6,
+      "printed_page": "not detected; PDF p. 6",
+      "summary": "largest gains on L1–L4. Although complete success remains limited on L5–L6, DriCo generally preserves more interme- diate recipe progress than the baselines. On RoCoBench [25], DriCo further improves the average SR for the strongest baseline, supporting its applicability beyond our proposed benchmark. Additional results for other layouts and detailed analyses are provided in Appendix K."
+    },
+    {
+      "section": "231",
+      "heading": "PDF p. 6: 5.4 Qualitative Case Studies (918e3d789431b007:p6:231:cf700a13f0e6)",
+      "pdf_page": 6,
+      "printed_page": "not detected; PDF p. 6",
+      "summary": "5.4 Qualitative Case Studies We analyze representative coordination failures and recovery"
+    },
+    {
+      "section": "232",
+      "heading": "PDF p. 6: 5.4 Qualitative Case Studies (918e3d789431b007:p6:232:13ec94ff6888)",
+      "pdf_page": 6,
+      "printed_page": "not detected; PDF p. 6",
+      "summary": "behaviorsinthe Baked Eggplant task.Figure4compares"
+    },
+    {
+      "section": "233",
+      "heading": "PDF p. 6: 5.4 Qualitative Case Studies (918e3d789431b007:p6:233:204eaa9e946f)",
+      "pdf_page": 6,
+      "printed_page": "not detected; PDF p. 6",
+      "summary": "baseline drift patterns with DriCo’s recovery process. DriCo"
+    },
+    {
+      "section": "234",
+      "heading": "PDF p. 7: 5.4 Qualitative Case Studies (918e3d789431b007:p7:234:e84e747f3f63)",
+      "pdf_page": 7,
+      "printed_page": "not detected; PDF p. 7",
+      "summary": "Figure5:Coordinationdriftacrosstasklevels.Solidbarsshow"
+    },
+    {
+      "section": "235",
+      "heading": "PDF p. 7: 5.4 Qualitative Case Studies (918e3d789431b007:p7:235:049ff892faf5)",
+      "pdf_page": 7,
+      "printed_page": "not detected; PDF p. 7",
+      "summary": "detected conflict, redundancy, and loop drift; hatched bars show unresolved drift afterCoordinatorintervention."
+    },
+    {
+      "section": "236",
+      "heading": "PDF p. 7: 5.4 Qualitative Case Studies (918e3d789431b007:p7:236:eaba107b766e)",
+      "pdf_page": 7,
+      "printed_page": "not detected; PDF p. 7",
+      "summary": "Table 2: Ablation results on the Forced Coordination environ-"
+    },
+    {
+      "section": "237",
+      "heading": "PDF p. 7: 5.4 Qualitative Case Studies (918e3d789431b007:p7:237:bf647eb8dee5)",
+      "pdf_page": 7,
+      "printed_page": "not detected; PDF p. 7",
+      "summary": "ment across task difficulty levels. Each entry reports Success Rate (SR) [%] | Progress Completeness (PC) [%]. Variant L1 L2 L3 L4 L5 L6"
+    },
+    {
+      "section": "238",
+      "heading": "PDF p. 7: 5.4 Qualitative Case Studies (918e3d789431b007:p7:238:ff17bfb8aa2a)",
+      "pdf_page": 7,
+      "printed_page": "not detected; PDF p. 7",
+      "summary": "w/o Shared Context 70|75 51|60 45|51 20|42 0|31 0|27"
+    },
+    {
+      "section": "239",
+      "heading": "PDF p. 7: 5.4 Qualitative Case Studies (918e3d789431b007:p7:239:cde68531f95f)",
+      "pdf_page": 7,
+      "printed_page": "not detected; PDF p. 7",
+      "summary": "w/o Intervention 92|96 83|90 60|90 58|72 0|24 0|40"
+    },
+    {
+      "section": "240",
+      "heading": "PDF p. 7: 5.4 Qualitative Case Studies (918e3d789431b007:p7:240:cbbb7c0e9084)",
+      "pdf_page": 7,
+      "printed_page": "not detected; PDF p. 7",
+      "summary": "w/o Optimization 100|100 92|96 60|80 60|65 0|20 0|30"
+    },
+    {
+      "section": "241",
+      "heading": "PDF p. 7: 5.4 Qualitative Case Studies (918e3d789431b007:p7:241:962d696fba36)",
+      "pdf_page": 7,
+      "printed_page": "not detected; PDF p. 7",
+      "summary": "DriCo (Proposed) 100|100 100|100 62|90 82|86 0|320|39"
+    },
+    {
+      "section": "242",
+      "heading": "PDF p. 7: 5.4 Qualitative Case Studies (918e3d789431b007:p7:242:f6545ff595eb)",
+      "pdf_page": 7,
+      "printed_page": "not detected; PDF p. 7",
+      "summary": "detects the loop state and triggersCoordinatorinterven- tion. In contrast, RoCo [25] produces conflicting actions, whileProAgent[ 43]generatesredundantingredient-handling actions. Collab-Overcooked [35] and CoELA [45] fall into repeated wait-and-place behaviors caused by unresolved task dependencies. In DriCo,Coordinator reconstructs the shared context, allowing one agent to retrieve the eggplant from the counter while the other waits for the handoff. This case shows that DriCo provides an explicit recovery mecha- nism that mitigates coordination drift."
+    },
+    {
+      "section": "243",
+      "heading": "PDF p. 7: 5.5 Coordination Drift Analysis (918e3d789431b007:p7:243:7d50d80bba7f)",
+      "pdf_page": 7,
+      "printed_page": "not detected; PDF p. 7",
+      "summary": "5.5 Coordination Drift Analysis To evaluate coordination quality, we measure detected and unresolved coordination drift across task-difficulty levels."
+    },
+    {
+      "section": "244",
+      "heading": "PDF p. 7: 5.5 Coordination Drift Analysis (918e3d789431b007:p7:244:7dca2f5275c6)",
+      "pdf_page": 7,
+      "printed_page": "not detected; PDF p. 7",
+      "summary": "Figure 5 decomposes detected drift into conflictdconf"
+    },
+    {
+      "section": "245",
+      "heading": "PDF p. 7: 5.5 Coordination Drift Analysis (918e3d789431b007:p7:245:a191d3e69f5d)",
+      "pdf_page": 7,
+      "printed_page": "not detected; PDF p. 7",
+      "summary": "l , re- dundancy dred l , and loop behaviordloop l , and reports unre- solved drift afterCoordinator intervention. This analysis serves as a diagnostic of whetherCoordinator corrects the intended failure modes. Detected drift increases with task difficulty, but unresolved drift remains much lower. This suggests that shared context and intervention resolve many long-horizon coordination failures before they propagate."
+    },
+    {
+      "section": "246",
+      "heading": "PDF p. 7: 5.6 Ablation Studies (918e3d789431b007:p7:246:8e007187824f)",
+      "pdf_page": 7,
+      "printed_page": "not detected; PDF p. 7",
+      "summary": "5.6 Ablation Studies Coordinator Components.To assess the contribution of Coordinator’scomponents,weablatesharedcontextcon- struction, intervention, and preference-based model training intheForcedCoordinationenvironment.AsshowninTable2, removing a component degrades performance. The largest dropoccurswithoutsharedcontext,confirmingitsimportance for maintaining team-level alignment. Removing intervention reduces recovery from emerging drift during long-horizon execution, while removing preference-based optimization"
+    },
+    {
+      "section": "247",
+      "heading": "PDF p. 7: 5.6 Ablation Studies (918e3d789431b007:p7:247:fd58df1c37ee)",
+      "pdf_page": 7,
+      "printed_page": "not detected; PDF p. 7",
+      "summary": "Table 3: Effect of Q-guidedActor."
+    },
+    {
+      "section": "248",
+      "heading": "PDF p. 7: 5.6 Ablation Studies (918e3d789431b007:p7:248:b01eeb0078b1)",
+      "pdf_page": 7,
+      "printed_page": "not detected; PDF p. 7",
+      "summary": "Variant L1 L2 L3 L4 L5 L6"
+    },
+    {
+      "section": "249",
+      "heading": "PDF p. 7: 5.6 Ablation Studies (918e3d789431b007:p7:249:f4c0b4a59577)",
+      "pdf_page": 7,
+      "printed_page": "not detected; PDF p. 7",
+      "summary": "w/o Q-guided 100|100 60|73 40|85 40|40 0|28 0|37"
+    },
+    {
+      "section": "250",
+      "heading": "PDF p. 7: 5.6 Ablation Studies (918e3d789431b007:p7:250:580d96435373)",
+      "pdf_page": 7,
+      "printed_page": "not detected; PDF p. 7",
+      "summary": "DriCo (Proposed) 100|100 100|100 62|90 82|86 0|32 0|39"
+    },
+    {
+      "section": "251",
+      "heading": "PDF p. 7: 5.6 Ablation Studies (918e3d789431b007:p7:251:21fa63bb9e3f)",
+      "pdf_page": 7,
+      "printed_page": "not detected; PDF p. 7",
+      "summary": "Figure 6: Effect of drift-aware intervention. Red solid and"
+    },
+    {
+      "section": "252",
+      "heading": "PDF p. 7: 5.6 Ablation Studies (918e3d789431b007:p7:252:f5994e1bc25f)",
+      "pdf_page": 7,
+      "printed_page": "not detected; PDF p. 7",
+      "summary": "green dashed lines denote DriCo with and without interven- tion; red dashed vertical lines mark intervention triggers. degrades performance on harder tasks, where coordinated context selection and drift-aware optimization become more critical. Overall, these results show that the components are complementary and jointly enable robust coordination. Q-Guided Preference Optimization.We further examine"
+    },
+    {
+      "section": "253",
+      "heading": "PDF p. 7: 5.6 Ablation Studies (918e3d789431b007:p7:253:c15413f6fa3a)",
+      "pdf_page": 7,
+      "printed_page": "not detected; PDF p. 7",
+      "summary": "the effect of Q-guided optimization forActor. Table 3"
+    },
+    {
+      "section": "254",
+      "heading": "PDF p. 7: 5.6 Ablation Studies (918e3d789431b007:p7:254:e6349cf28c99)",
+      "pdf_page": 7,
+      "printed_page": "not detected; PDF p. 7",
+      "summary": "showsthatremovingQ-guidedoptimizationdegradesaverage performance, particularly on easy and medium tasks. These results indicate that sub-goal-conditioned value estimates help Actor produce more efficient action sequences for completing the assigned sub-goal."
+    },
+    {
+      "section": "255",
+      "heading": "PDF p. 7: 5.7 Intervention Effect Analysis (918e3d789431b007:p7:255:4872d053a94a)",
+      "pdf_page": 7,
+      "printed_page": "not detected; PDF p. 7",
+      "summary": "5.7 Intervention Effect Analysis We further analyze whether intervention helps recover from"
+    },
+    {
+      "section": "256",
+      "heading": "PDF p. 7: 5.7 Intervention Effect Analysis (918e3d789431b007:p7:256:43daca417179)",
+      "pdf_page": 7,
+      "printed_page": "not detected; PDF p. 7",
+      "summary": "coordination failures. Figure 6 shows progress completeness"
+    },
+    {
+      "section": "257",
+      "heading": "PDF p. 7: 5.7 Intervention Effect Analysis (918e3d789431b007:p7:257:73d35487c69e)",
+      "pdf_page": 7,
+      "printed_page": "not detected; PDF p. 7",
+      "summary": "over the episode horizon, reporting the mean across three randomseeds,withshadingindicatingonestandarddeviation. DriCo improves more steadily after intervention-triggered points, whereas the no-intervention variant plateaus earlier, indicatingthat Coordinatorrestoresprogressbyupdating the shared context in high-drift states. 6 Conclusions We proposeDriCo, a drift-aware coordination framework that learns shared contexts from drift-derived preferences and selectively intervenes when coordination failures emerge. DriCo combines context-aware planning with Q-guided Ac- tor optimization to translate team-level coordination into agent-level actions. We also introduceLLM-Overcookedfor evaluating long-horizon language-based coordination across diverse layouts with disjoint training and evaluation recipe sets. Experiments show that DriCo improves performance while reducing unresolved conflicts, redundant sub-goals, and execution loops. These results demonstrate the value of using coordination drift to learn shared context and guide interventioninlong-horizonLLM-basedmulti-agentsystems."
+    },
+    {
+      "section": "258",
+      "heading": "PDF p. 8: 5.7 Intervention Effect Analysis (918e3d789431b007:p8:258:4eb1fbd95800)",
+      "pdf_page": 8,
+      "printed_page": "not detected; PDF p. 8",
+      "summary": "Acknowledgments ThisworkwaspartlysupportedbytheInstituteofInformation &CommunicationsTechnologyPlanning&Evaluation(IITP) grant (No. RS-2026-25519475) and the National Research Foundation of Korea (NRF) grants (RS-2023-00278812, RS-"
+    },
+    {
+      "section": "259",
+      "heading": "PDF p. 8: 5.7 Intervention Effect Analysis (918e3d789431b007:p8:259:b9d4dbc06709)",
+      "pdf_page": 8,
+      "printed_page": "not detected; PDF p. 8",
+      "summary": "2025-02214082, and RS-2026-25522801), funded by the"
+    },
+    {
+      "section": "260",
+      "heading": "PDF p. 8: 5.7 Intervention Effect Analysis (918e3d789431b007:p8:260:0323c005a69a)",
+      "pdf_page": 8,
+      "printed_page": "not detected; PDF p. 8",
+      "summary": "Korean government (MSIT). The computing resources were partly supported by the Institute of Information & Com- munications Technology Planning & Evaluation (IITP, AI Computing Support Project for R&D) grant funded by the Korean government (MSIT) (RS-2026-25505492)."
+    }
+  ]
+}
