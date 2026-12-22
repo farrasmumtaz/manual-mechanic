@@ -302,6 +302,11 @@ export default function SessionGate({
         <path className="wave-trail" d="M0,0 L114,0 C42,210 140,395 78,590 C28,748 130,882 92,1000 L0,1000 Z" />
         <path className="wave-front" d="M0,0 L84,0 C18,185 122,375 62,565 C12,720 114,865 76,1000 L0,1000 Z" fill="#ffffff" />
       </svg>
+      {/* Mobile-only organic curved bottom wave divider (hidden on desktop) */}
+      <svg className="auth-mobile-wave" viewBox="0 0 430 74" preserveAspectRatio="none">
+        <path d="M0,34 C96,74 176,10 282,36 C348,52 396,30 430,20 L430,74 L0,74 Z" fill="rgba(191,219,254,0.42)" />
+        <path d="M0,44 C98,80 186,20 290,46 C356,62 400,42 430,34 L430,74 L0,74 Z" fill="#ffffff" />
+      </svg>
     </aside>
 
     <section className="auth-panel">
