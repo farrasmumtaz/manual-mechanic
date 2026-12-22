@@ -1,0 +1,28 @@
+{
+  "baseline": "2be390e",
+  "scope": "Standalone offline processing of all 5000 metadata candidates; no full retrieval index",
+  "command": "python backend/scripts/process-scientific-corpus.py --dataset C:/ManualMechanic-Datasets --out C:/ManualMechanic-Datasets/processed/scientific-corpus-v1 --workers 2 --batch-size 25 --reserve-gib 5 --memory-mib 512 --document-seconds 180",
+  "resume": "Repeat the identical command from the same code revision. Terminal completed, held and failed records are not automatically retried. An interrupted in-flight document is recovered or requeued.",
+  "output_root": "C:/ManualMechanic-Datasets/processed/scientific-corpus-v1",
+  "progress": ["status.json", "events.jsonl", "checkpoint.sqlite", "limits.json", "inputs.json"],
+  "worker_logs": "documents/<source_sha256>/<attempt_id>/worker.log",
+  "limits": {
+    "workers": 2,
+    "process_committed_memory_mib": 512,
+    "worker_process_tree_committed_memory_mib": 768,
+    "sqlite_cache_mib": 4,
+    "minimum_free_disk_gib": 5,
+    "additional_dispatch_headroom_mib": 1024,
+    "document_timeout_seconds": 180,
+    "maximum_pdf_mib": 128,
+    "maximum_pdf_pages": 500,
+    "maximum_observed_document_output_mib": 512,
+    "maximum_coordinator_review_json_mib": 16
+  },
+  "checkpoint_semantics": "SQLite WAL/FULL commits every document; atomic summary and append-only events every25 terminal outcomes and on stop. Incomplete attempts retained outside Git; UUID attempt directories prevent overwriting interrupted output. Only one coordinator can own the OS file lock.",
+  "deduplication": "Document SHA256 and title/DOI identity against historical manifests and new accepted documents. Disk-backed chunk content hashes include 6107 historical and3210 pilot chunks. No retrieval index is built.",
+  "usage_policy": "Existing isolated local research policy: metadata/PDF, citations and layout validated; licensing is not certified. No production ingestion, publication, providers or paid APIs.",
+  "relevance": "Pilot-reviewed titles retain their audited classification. Remaining titles receive conservative domain screening because dataset category/query labels are unreliable. Unsupported/uncertain titles are held for review; 5000 candidates does not mean5000 accepted papers.",
+  "statistics": "status.json reports committed document/chunk totals, checkpointed cumulative processing seconds, observed output bytes and disk free space. Unfinished/failed attempt chunk counts can be unknown. No throughput or5000-paper retrieval-capacity claim.",
+  "verification": "15 targeted offline runner tests; no repeated full regression or backend build because existing preprocessing/runtime source is unchanged. Windows job memory enforcement and process termination are exercised with real synthetic subprocesses."
+}
