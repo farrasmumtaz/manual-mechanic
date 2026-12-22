@@ -132,7 +132,7 @@ const GENERAL_MANUALS = new Set([
 export class RagService {
   private readonly logger = new Logger(RagService.name);
   private readonly requestedEngine: RagEngineKind;
-  private readonly engine: RagSearchEngine;
+  private engine: RagSearchEngine;
   private snapshot: CorpusSnapshot = { version: 0, chunks: [], chunkById: new Map() };
   private buildInFlight: Promise<number> | null = null;
   private scientificReport: ScientificPilotReport | null = null;
@@ -197,6 +197,7 @@ export class RagService {
 
   /** Kompatibilitas untuk benchmark/parity script: expose chunk metadata + stats TS (bila TS aktif). */
   get chunks(): Array<Chunk & { tf: Map<string, number>; norm: number }> {
+    if (this.engine instanceof TypeScriptC3RagEngine && this.engine.diskBacked) throw Error('FULL_METADATA_ENUMERATION_EXCEEDS_DISK_INDEX_CONTRACT');
     const tsEngine =
       this.engine instanceof TypeScriptRagEngine || this.engine instanceof TypeScriptOptimizedRagEngine
         ? this.engine
@@ -268,6 +269,29 @@ export class RagService {
     if (this.options?.isolatedIndexDirectory) {
       const root = this.options.isolatedIndexDirectory;
       const manifest = JSON.parse(fs.readFileSync(path.join(root, 'corpus-manifest.json'), 'utf8'));
+      if (manifest.version === 1 && manifest.storage === 'sqlite-c3') {
+        if (manifest.memory_budget_bytes !== 2 * 1024 ** 3
+          || fileHash(path.join(root, 'engine/manifest.json')) !== manifest.engine_manifest_sha256) throw Error('CORPUS_INDEX_INTEGRITY_ERROR');
+        const engine = new TypeScriptC3RagEngine();
+        const chunks: Chunk[] = []; const chunkById = new Map<string, Chunk>();
+        try {
+          engine.loadIndex(path.join(root, 'engine'), manifest.memory_budget_bytes);
+          for (const value of engine.diskProjections()) {
+            const c = value as Chunk;
+            if (!c.id || chunkById.has(c.id)) throw Error('INVALID_DISK_METADATA_ID');
+            chunks.push(c); chunkById.set(c.id, c);
+            if (process.memoryUsage().rss > manifest.memory_budget_bytes) throw Error('CORPUS_MEMORY_BUDGET_EXHAUSTED');
+          }
+          if (chunks.length !== manifest.chunks) throw Error('CORPUS_COUNT_MISMATCH');
+        } catch (error) {
+          engine.closeDiskIndex(); throw error;
+        }
+        if (this.engine instanceof TypeScriptC3RagEngine) this.engine.closeDiskIndex();
+        this.engine = engine;
+        this.snapshot = { version: this.snapshot.version + 1, chunks, chunkById };
+        this.scientificReport = { candidate_chunks: manifest.scientific_chunks, indexed_chunks: manifest.scientific_chunks, duplicates_skipped: 0, quarantined: [] };
+        return chunks.length;
+      }
       if (manifest.version !== 1 || !Number.isSafeInteger(manifest.memory_budget_bytes) || manifest.memory_budget_bytes < 1
         || manifest.memory_budget_bytes > 2 * 1024 ** 3 || fileHash(path.join(root, 'corpus.jsonl')) !== manifest.corpus_sha256
         || fileHash(path.join(root, 'engine/manifest.json')) !== manifest.engine_manifest_sha256) throw new Error('CORPUS_INDEX_INTEGRITY_ERROR');
@@ -282,9 +306,11 @@ export class RagService {
         if (process.memoryUsage().rss > manifest.memory_budget_bytes) throw new Error('CORPUS_MEMORY_BUDGET_EXHAUSTED');
       }
       if (chunks.length !== manifest.chunks) throw new Error('CORPUS_COUNT_MISMATCH');
-      const engine = this.engine as TypeScriptC3RagEngine;
+      const engine = new TypeScriptC3RagEngine();
       engine.loadIndex(path.join(root, 'engine'), manifest.memory_budget_bytes);
       if (engine.getDiagnostics().chunkCount !== chunks.length) throw new Error('ENGINE_CORPUS_COUNT_MISMATCH');
+      if (this.engine instanceof TypeScriptC3RagEngine) this.engine.closeDiskIndex();
+      this.engine = engine;
       this.snapshot = { version: this.snapshot.version + 1, chunks, chunkById };
       this.scientificReport = { candidate_chunks: manifest.scientific_chunks, indexed_chunks: manifest.scientific_chunks,
         duplicates_skipped: manifest.duplicates_skipped, quarantined: [] };
@@ -329,6 +355,10 @@ export class RagService {
     return this.scientificReport && JSON.parse(JSON.stringify(this.scientificReport)) as ScientificPilotReport | null;
   }
 
+  onModuleDestroy(): void {
+    if (this.engine instanceof TypeScriptC3RagEngine) this.engine.closeDiskIndex();
+  }
+
   private collectEligible(snap: CorpusSnapshot, kind?: 'manual' | 'history' | 'scientific', component?: ManualComponent): { eligibleIds: string[]; eligibleSet: Set<string> } {
     const eligibleIds: string[] = [];
     const eligibleSet = new Set<string>();
@@ -347,7 +377,9 @@ export class RagService {
       if (!eligibleSet.has(hit.id)) {
         throw new Error(`Engine returned ineligible chunk ID: ${hit.id}`);
       }
-      const c = snap.chunkById.get(hit.id);
+      const stored = snap.chunkById.get(hit.id);
+      const c = this.engine instanceof TypeScriptC3RagEngine && this.engine.diskBacked
+        ? this.engine.diskMetadata(hit.id) as Chunk | undefined : stored;
       if (!c) {
         throw new Error(`Engine returned unknown chunk ID: ${hit.id}`);
       }

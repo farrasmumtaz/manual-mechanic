@@ -1,20 +1,55 @@
 {
   "baseline": "dfe9424",
-  "status": "PARTIAL",
-  "checkpoint_documents": {"accepted":2408,"held":2529,"failed":12,"skipped_completed":43,"skipped_previous_hold":8},
-  "checkpoint_chunks": {"accepted":190568,"extracted":724681,"quarantined":533290,"duplicates":823},
+  "status": "COMPLETE",
+  "checkpoint_documents": {
+    "accepted": 2408,
+    "held": 2529,
+    "failed": 12,
+    "skipped_completed": 43,
+    "skipped_previous_hold": 8
+  },
+  "checkpoint_chunks": {
+    "accepted": 190568,
+    "extracted": 724681,
+    "quarantined": 533290,
+    "duplicates": 823
+  },
   "integrity_audit": "C:/ManualMechanic-Datasets/processed/scientific-corpus-v1/w10-integrity-audit.json",
-  "integrity_results": {"documents_verified":2408,"artifact_files_verified":12040,"artifact_bytes_hashed":1893906704,"accepted_chunks_reconciled":190568,"unique_scientific_chunk_hashes_with_previous_corpora":199885,"errors":0,"audit_seconds":333.328},
-  "large_scale_indexed_chunks": 0,
-  "generated_index_bytes": 0,
-  "index_peak_memory_bytes": null,
-  "verified_tests": {"unique_targeted_tests":29,"suites":2,"backend_build":"PASS"},
-  "blockers": [
-    "RagSearchEngine provides buildIndex(array) and search only. C3 uses global document frequencies, per-document TF Maps and exact-sized posting arrays. Incremental append and persisted index loading are absent.",
-    "RagService.executeBuild materializes scientific chunks, engine inputs and metadata maps together. ScientificPilotOptions accepts a single source/review pair, while the completed corpus has per-document checkpoint attempts.",
-    "Scientific retrieval eligibility currently supports research versus asset_technical but does not enforce maintenance/procurement/safety/AI role selection. Large-corpus query dominance remains unverified."
+  "integrity_results": {
+    "documents_verified": 2408,
+    "artifact_files_verified": 12040,
+    "artifact_bytes_hashed": 1893906704,
+    "accepted_chunks_reconciled": 190568,
+    "unique_scientific_chunk_hashes_with_previous_corpora": 199885,
+    "errors": 0,
+    "audit_seconds": 333.328
+  },
+  "large_scale_indexed_chunks": 199934,
+  "generated_index_bytes": 1744329572,
+  "index_peak_memory_bytes": 408203264,
+  "verified_tests": {
+    "unique_targeted_tests": 42,
+    "suites": 4,
+    "backend_build": "PASS"
+  },
+  "blockers": [],
+  "remaining_work": "W.10 complete locally; no production deployment or live LLM evaluation. Stop before W.11.",
+  "source_references": [
+    "backend/src/rag/rag-engine.interface.ts",
+    "backend/src/rag/typescript-c3-rag.engine.ts",
+    "backend/src/rag/rag.service.ts",
+    "backend/src/rag/scientific-pilot.ts"
   ],
-  "remaining_work": "Integrate multi-document checkpoint loading, bounded C3 build/persistence and role-based candidate selection, then verify full-corpus authorized-tool retrieval. Current tests cover existing pilot behavior only.",
-  "source_references": ["backend/src/rag/rag-engine.interface.ts","backend/src/rag/typescript-c3-rag.engine.ts","backend/src/rag/rag.service.ts","backend/src/rag/scientific-pilot.ts"],
-  "data_policy": "Scientific manifests require general scope and empty applicability. Existing manufacturer-specific eligibility and authorization tests pass. Corpus and index artifacts stay outside Git."
+  "data_policy": "Scientific manifests require general scope and empty applicability. Existing manufacturer-specific eligibility and authorization tests pass. Corpus and index artifacts stay outside Git.",
+  "historical_w10_audit": {
+    "status": "PARTIAL",
+    "large_scale_indexed_chunks": 0,
+    "blockers": [
+      "RagSearchEngine provides buildIndex(array) and search only. C3 uses global document frequencies, per-document TF Maps and exact-sized posting arrays. Incremental append and persisted index loading are absent.",
+      "RagService.executeBuild materializes scientific chunks, engine inputs and metadata maps together. ScientificPilotOptions accepts a single source/review pair, while the completed corpus has per-document checkpoint attempts.",
+      "Scientific retrieval eligibility currently supports research versus asset_technical but does not enforce maintenance/procurement/safety/AI role selection. Large-corpus query dominance remains unverified."
+    ],
+    "remaining_work": "Integrate multi-document checkpoint loading, bounded C3 build/persistence and role-based candidate selection, then verify full-corpus authorized-tool retrieval. Current tests cover existing pilot behavior only."
+  },
+  "completion_evidence": "PHASE_W102_DISK_INDEX.json"
 }

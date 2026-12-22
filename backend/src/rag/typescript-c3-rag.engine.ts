@@ -3,6 +3,7 @@ import * as path from 'path';
 import { createHash, randomUUID } from 'crypto';
 import { getHeapStatistics } from 'v8';
 import { readJsonLines, fileHash } from './index-files';
+import { C3DiskStore } from './c3-disk-store';
 import { EngineBuildStats, EngineChunkInput, EngineSearchHit, RagSearchEngine } from './rag-engine.interface';
 import { OptimizedIndexDiagnostics } from './typescript-optimized-rag.engine';
 import { tokens } from './typescript-rag.engine';
@@ -44,6 +45,11 @@ class CompactTf {
  * and original corpus tie-breaking order.
  */
 export class TypeScriptC3RagEngine implements RagSearchEngine {
+  private disk: C3DiskStore | undefined;
+  get diskBacked(): boolean { return this.disk !== undefined; }
+  closeDiskIndex(): void { this.disk?.close(); this.disk = undefined; }
+  diskProjections(): Iterable<unknown> { if (!this.disk) throw Error('DISK_INDEX_REQUIRED'); return this.disk.projections(); }
+  diskMetadata(id: string): unknown { return this.disk?.materialize(id); }
   readonly kind = 'typescript-c3' as const;
   private chunks: NumericIndexedChunk[] = [];
   private termToId = new Map<string, number>();
@@ -133,6 +139,7 @@ export class TypeScriptC3RagEngine implements RagSearchEngine {
     }
     if (indexed.length !== ids.length || df.some((n, id) => n !== cursors[id])) throw new Error('C3_SOURCE_CHANGED_BETWEEN_PASSES');
     check();
+    this.disk?.close(); this.disk = undefined;
     this.chunks = indexed; this.termToId = termToId; this.idf = idf;
     this.idToPos = idToPos; this.postings = postings;
     this.totalPostingEntries = entries; this.postingPayloadBytes = entries * 4;
@@ -141,6 +148,7 @@ export class TypeScriptC3RagEngine implements RagSearchEngine {
   }
 
   saveIndex(directory: string): void {
+    if (this.disk) throw new Error('DISK_INDEX_IS_ALREADY_PERSISTED');
     if (fs.existsSync(directory)) throw new Error('INDEX_DESTINATION_EXISTS');
     const temp = directory + '.pending-' + randomUUID();
     fs.mkdirSync(temp, { recursive: true });
@@ -159,6 +167,12 @@ export class TypeScriptC3RagEngine implements RagSearchEngine {
 
   loadIndex(directory: string, budgetBytes = 2 * 1024 ** 3): void {
     const m = JSON.parse(fs.readFileSync(path.join(directory, 'manifest.json'), 'utf8'));
+    if (m.storage === 'sqlite-c3') {
+      const disk = C3DiskStore.open(directory, budgetBytes);
+      this.disk?.close(); this.disk = disk;
+      this.chunks = []; this.termToId.clear(); this.idf = []; this.postings = []; this.idToPos.clear();
+      return;
+    }
     if (m.version !== 1 || m.tokenizer !== createHash('sha256').update(tokens.toString()).digest('hex')) throw new Error('INCOMPATIBLE_C3_INDEX');
     for (const name of ['chunks.jsonl', 'terms.jsonl']) {
       const file = path.join(directory, name);
@@ -195,10 +209,12 @@ export class TypeScriptC3RagEngine implements RagSearchEngine {
     }
     if (fresh.chunks.length !== m.chunks || fresh.idf.length !== m.terms || total !== fresh.totalPostingEntries) throw new Error('INVALID_C3_COUNTS');
     fresh.postingPayloadBytes = fresh.totalPostingEntries * 4;
+    this.disk?.close(); this.disk = undefined;
     Object.assign(this, fresh);
   }
 
   search(query: string, eligibleChunkIds: string[], topK: number): EngineSearchHit[] {
+    if (this.disk) return this.disk.search(query, eligibleChunkIds, topK);
     const eligibleMask = new Uint8Array(this.chunks.length);
     for (const id of eligibleChunkIds) {
       const pos = this.idToPos.get(id);
@@ -266,14 +282,17 @@ export class TypeScriptC3RagEngine implements RagSearchEngine {
   }
 
   getTermId(term: string): number | undefined {
+    if (this.disk) return this.disk.termId(term);
     return this.termToId.get(term);
   }
 
   getPostingList(termId: number): Uint32Array | undefined {
+    if (this.disk) return this.disk.postingList(termId);
     return this.postings[termId];
   }
 
   getDiagnostics(): OptimizedIndexDiagnostics {
+    if (this.disk) return this.disk.diagnostics();
     const vocab = this.termToId.size;
     return {
       chunkCount: this.chunks.length,
@@ -289,6 +308,7 @@ export class TypeScriptC3RagEngine implements RagSearchEngine {
 
   /** Benchmark-only breakdown without instrumenting the primary `search()` hot path. */
   searchWithBreakdown(query: string, eligibleChunkIds: string[], topK: number) {
+    if (this.disk) throw Error('TIMING_BREAKDOWN_UNAVAILABLE_FOR_DISK_STORAGE');
     const tElig0 = performance.now();
     const eligibleMask = new Uint8Array(this.chunks.length);
     for (const id of eligibleChunkIds) {
