@@ -12,6 +12,14 @@ pre = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(pre)
 
 
+def numeric_row(line):
+    # Exclude explicit citation URLs/DOIs and Funding identifiers before counting cell values.
+    numeric_text = re.sub(r'https?://\S+|\bdoi\s*:\s*10\.\d{4,9}/\S+', ' ', line, flags=re.I)
+    if re.match(r'^Funding\s*:', numeric_text, re.I):
+        numeric_text = re.sub(r'\b[A-Z]{2,}\d+(?:[/-]\d+)+\b', ' ', numeric_text)
+    return len(re.findall(r'\b\d+(?:\.\d+)?\b', numeric_text)) >= 4
+
+
 def page_risks(lines):
     text = ' '.join(line['text'] for line in lines)
     reasons = []
@@ -19,7 +27,7 @@ def page_risks(lines):
         reasons.append('TABLE_FIGURE_EQUATION_PAGE_NOT_VISUALLY_VERIFIED')
     if re.search(r'[=∑∫√±≤≥∏∈∂α-ωΑ-Ω{}^]', text):
         reasons.append('MATHEMATICAL_LAYOUT_NOT_VERIFIED')
-    if any(len(re.findall(r'\b\d+(?:\.\d+)?\b', line['text'])) >= 4 for line in lines):
+    if any(numeric_row(line['text']) for line in lines):
         reasons.append('NUMERIC_ROW_LAYOUT_NOT_VERIFIED')
     return reasons
 
@@ -33,7 +41,8 @@ def review(source, corpus, out):
     if not 1 <= len(ledger) <= 5:
         raise ValueError('Review is restricted to the existing five-paper pilot.')
     result = {'schema_version': 1, 'source_ledger_sha256': pre.sha(ledger_file.read_bytes()),
-              'method': 'Conservative page-level text/layout triage, not visual or scientific validity certification',
+              'method': 'Conservative page-level text/layout triage with bibliographic/funding token normalization',
+              'review_code_sha256': pre.sha(Path(__file__).read_bytes()),
               'documents': [], 'candidate_chunks': 0, 'included_chunks': 0, 'quarantined_chunks': 0}
     for item in ledger:
         folder = source / item['slug']

@@ -219,6 +219,47 @@ describe('Scientific C3 isolated pilot integration', () => {
     expect(manuals.every(h => h.kind === 'manual')).toBe(true);
   });
 
+  it('releases only confirmed metadata identifier false positives while preserving layout and provenance gates', async () => {
+    const revisedFile = path.join(ROOT, 'output/scientific-rag-pilot-v2/review.json');
+    const before = read(REVIEW);
+    const after = read(revisedFile);
+    expect(after.source_ledger_sha256).toBe(before.source_ledger_sha256);
+    const revised = loadScientificPilot({ sourceDir: SOURCE, reviewFile: revisedFile });
+    expect(revised.report.candidate_chunks).toBe(301);
+    expect(revised.report.indexed_chunks).toBe(64);
+    expect(revised.report.quarantined).toHaveLength(237);
+    const oldEntries = new Map<string, { decision: string; reasons: string[]; text_sha256: string; pdf_page: number }>(
+      before.documents.flatMap((d: { chunks: { chunk_id: string }[] }) => d.chunks.map(c => [c.chunk_id, c])));
+    const newEntries = new Map<string, { decision: string }>(
+      after.documents.flatMap((d: { chunks: { chunk_id: string }[] }) => d.chunks.map(c => [c.chunk_id, c])));
+    let released = 0;
+    for (const chunk of revised.chunks) {
+      const original = oldEntries.get(chunk.scientific.chunk_id)!;
+      expect(chunk.scientific.text_sha256).toBe(original.text_sha256);
+      expect(chunk.location.pdf_page).toBe(original.pdf_page);
+      if (original.decision === 'quarantine') {
+        expect(original.reasons).toEqual(['NUMERIC_ROW_LAYOUT_NOT_VERIFIED']);
+        released++;
+      }
+    }
+    expect(released).toBe(16);
+    for (const [id, entry] of oldEntries) {
+      if (entry.decision === 'include_narrative') expect(newEntries.get(id)!.decision).toBe('include_narrative');
+      if (entry.reasons.some(r => r.startsWith('MATHEMATICAL_') || r.startsWith('TABLE_FIGURE_'))) {
+        expect(newEntries.get(id)!.decision).toBe('quarantine');
+      }
+    }
+    const service = new RagService(db, { engine: 'typescript-c3', knowledgeDir: isolatedManuals,
+      scientificPilot: { sourceDir: SOURCE, reviewFile: revisedFile } });
+    expect(await service.build()).toBe(113);
+    expect(await service.build()).toBe(113);
+    for (const hit of await service.search('sensor faults hydraulic machinery', 3, 'scientific')) {
+      expect(hit.scientific!.license).toBe('https://creativecommons.org/licenses/by/4.0/');
+      expect(hit.scientific!.text_sha256).toBe(digest(hit.text));
+      expect(hit.citation).toContain(`halaman PDF ${hit.location!.pdf_page}`);
+    }
+  });
+
   it('requires C3 and never loads science by treating its exported Markdown as manufacturer manuals', async () => {
     expect(() => new RagService(db, { engine: 'typescript', scientificPilot: options })).toThrow('TypeScript-C3');
     const dir = path.join(temp, 'misplaced-paper');
