@@ -38,8 +38,8 @@ def review(source, corpus, out):
         raise ValueError('Review output must be isolated from preprocessing sources and knowledge.')
     ledger_file = source / 'ledger.json'
     ledger = json.loads(ledger_file.read_text(encoding='utf8'))
-    if not 1 <= len(ledger) <= 5:
-        raise ValueError('Review is restricted to the existing five-paper pilot.')
+    if not ledger:
+        raise ValueError('Review requires verified staged documents.')
     result = {'schema_version': 1, 'source_ledger_sha256': pre.sha(ledger_file.read_bytes()),
               'method': 'Conservative page-level text/layout triage with bibliographic/funding token normalization',
               'review_code_sha256': pre.sha(Path(__file__).read_bytes()),

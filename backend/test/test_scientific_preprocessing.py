@@ -191,6 +191,77 @@ class PreprocessingTests(unittest.TestCase):
                 network.assert_not_called()
             self.assertEqual(result['quarantined'][0]['reason'], 'DUPLICATE_IDENTITY_CONTENT_CONFLICT')
 
+    def test_all_candidate_batch_deduplicates_and_extracts_only_cached_verified_papers(self):
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            corpus, out = root / 'corpus', root / 'staging'
+            corpus.mkdir()
+            cache = out / 'verification'
+            cache.mkdir(parents=True)
+            proof = record()
+            proof['canonical_response_sha256'] = p.sha(json.dumps(proof['response'], sort_keys=True))
+            p.json_write(cache / (p.sha(DOI) + '.json'), proof)
+            rows = []
+            for name, data, doi, disposition in [
+                ('verified.pdf', b'verified fixture', DOI, 'hold_for_curation'),
+                ('duplicate.pdf', b'verified fixture', DOI, 'hold_for_curation'),
+                ('audit-copy.pdf', b'verified fixture', DOI, 'reject_duplicate_copy'),
+                ('unverified.pdf', b'uncached fixture', '10.3390/uncached', 'hold_for_curation'),
+                ('no-doi.pdf', b'no identity fixture', '', 'hold_for_curation'),
+            ]:
+                (corpus / name).write_bytes(data)
+                rows.append({'path': name, 'sha256': p.sha(data), 'doi_candidate': doi,
+                             'disposition': disposition, 'domain_screen': 'supporting_maintenance_methods'})
+            audit = root / 'audit.csv'
+            with audit.open('w', encoding='utf8', newline='') as f:
+                writer = csv.DictWriter(f, fieldnames=list(rows[0]))
+                writer.writeheader()
+                writer.writerows(rows)
+            reader = type('Reader', (), {'is_encrypted': False, 'pages': [type('Page', (), {'extract_text': lambda self, t=t: t})() for t in fixture_pages()]})()
+            with patch.object(p, 'PdfReader', return_value=reader) as extractor, patch.object(p.urllib.request, 'urlopen') as network:
+                result = p.preprocess(audit, corpus, out, offline=True, all_candidates=True)
+                self.assertEqual(result['candidate_count'], 3)
+                self.assertEqual(len(result['duplicates_excluded']), 2)
+                self.assertEqual(len(result['staged']), 1)
+                self.assertEqual({q['reason'] for q in result['quarantined']}, {'REGISTRY_EVIDENCE_MISSING', 'CANONICAL_DOI_REQUIRED'})
+                replay = p.preprocess(audit, corpus, out, offline=True, all_candidates=True)
+                self.assertEqual(len(replay['skipped']), 1)
+                self.assertEqual(replay['staged'], [])
+                self.assertEqual(extractor.call_count, 1)
+                network.assert_not_called()
+
+    def test_unverified_registry_license_is_rejected_before_pdf_extraction(self):
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            corpus, out = root / 'corpus', root / 'staging'
+            corpus.mkdir()
+            data = b'unsupported license fixture'
+            (corpus / 'paper.pdf').write_bytes(data)
+            cache = out / 'verification'
+            cache.mkdir(parents=True)
+            proof = record()
+            proof['response']['message']['license'] = []
+            proof['canonical_response_sha256'] = p.sha(json.dumps(proof['response'], sort_keys=True))
+            p.json_write(cache / (p.sha(DOI) + '.json'), proof)
+            audit = root / 'audit.csv'
+            with audit.open('w', encoding='utf8', newline='') as f:
+                writer = csv.DictWriter(f, fieldnames=['path', 'sha256', 'doi_candidate', 'domain_screen'])
+                writer.writeheader()
+                writer.writerow({'path': 'paper.pdf', 'sha256': p.sha(data), 'doi_candidate': DOI, 'domain_screen': 'core_hydraulics'})
+            with patch.object(p, 'PdfReader') as extractor:
+                result = p.preprocess(audit, corpus, out, offline=True, all_candidates=True)
+                extractor.assert_not_called()
+            self.assertEqual(result['staged'], [])
+            self.assertEqual(result['quarantined'][0]['reason'], 'VERIFIED_VOR_CC_BY_LICENSE_REQUIRED')
+
+    def test_batch_requires_offline_mode_before_any_request(self):
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            with patch.object(p.urllib.request, 'urlopen') as network:
+                with self.assertRaisesRegex(ValueError, 'offline'):
+                    p.preprocess('unused.csv', root / 'corpus', root / 'out', all_candidates=True)
+                network.assert_not_called()
+
 
 if __name__ == '__main__':
     unittest.main()

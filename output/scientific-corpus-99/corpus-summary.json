@@ -1,0 +1,150 @@
+{
+  "baseline": "7873af2",
+  "status": "ALL_99_PREFLIGHT_COMPLETED_WITH_PARTIAL_VERIFIED_COVERAGE",
+  "unique_candidates": 99,
+  "duplicate_copies_excluded": 2,
+  "verified_preprocessed_papers": 5,
+  "fully_layout_accepted_papers": 0,
+  "papers_rejected_or_held_before_extraction": 94,
+  "paper_rejection_reasons": {
+    "REGISTRY_EVIDENCE_MISSING": 66,
+    "CANONICAL_DOI_REQUIRED": 27,
+    "INVALID_OR_PLACEHOLDER_DOI": 1
+  },
+  "extracted_chunks": 301,
+  "accepted_chunks": 64,
+  "quarantined_extracted_chunks": 237,
+  "unextracted_papers": 94,
+  "unextracted_paper_chunk_count": null,
+  "verified_paper_coverage_percent": 5.05,
+  "online_requests": 0,
+  "production_ingestion": false,
+  "topic_coverage": [
+    {
+      "topic_id": "1",
+      "topic": "Hydraulic fault diagnosis",
+      "candidates": 15,
+      "verified_preprocessed_papers": 2,
+      "papers_held_before_extraction": 13,
+      "extracted_chunks": 148,
+      "accepted_chunks": 37,
+      "quarantined_chunks": 111
+    },
+    {
+      "topic_id": "2",
+      "topic": "Sensors and condition monitoring",
+      "candidates": 10,
+      "verified_preprocessed_papers": 3,
+      "papers_held_before_extraction": 7,
+      "extracted_chunks": 153,
+      "accepted_chunks": 27,
+      "quarantined_chunks": 126
+    },
+    {
+      "topic_id": "3",
+      "topic": "Component degradation and physical failure",
+      "candidates": 10,
+      "verified_preprocessed_papers": 0,
+      "papers_held_before_extraction": 10,
+      "extracted_chunks": 0,
+      "accepted_chunks": 0,
+      "quarantined_chunks": 0
+    },
+    {
+      "topic_id": "4",
+      "topic": "Machine learning predictive maintenance",
+      "candidates": 10,
+      "verified_preprocessed_papers": 0,
+      "papers_held_before_extraction": 10,
+      "extracted_chunks": 0,
+      "accepted_chunks": 0,
+      "quarantined_chunks": 0
+    },
+    {
+      "topic_id": "5",
+      "topic": "Explainable AI",
+      "candidates": 10,
+      "verified_preprocessed_papers": 0,
+      "papers_held_before_extraction": 10,
+      "extracted_chunks": 0,
+      "accepted_chunks": 0,
+      "quarantined_chunks": 0
+    },
+    {
+      "topic_id": "6",
+      "topic": "Multi-agent and agentic AI",
+      "candidates": 10,
+      "verified_preprocessed_papers": 0,
+      "papers_held_before_extraction": 10,
+      "extracted_chunks": 0,
+      "accepted_chunks": 0,
+      "quarantined_chunks": 0
+    },
+    {
+      "topic_id": "7",
+      "topic": "Retrieval-augmented generation",
+      "candidates": 9,
+      "verified_preprocessed_papers": 0,
+      "papers_held_before_extraction": 9,
+      "extracted_chunks": 0,
+      "accepted_chunks": 0,
+      "quarantined_chunks": 0
+    },
+    {
+      "topic_id": "8",
+      "topic": "Case-based reasoning",
+      "candidates": 5,
+      "verified_preprocessed_papers": 0,
+      "papers_held_before_extraction": 5,
+      "extracted_chunks": 0,
+      "accepted_chunks": 0,
+      "quarantined_chunks": 0
+    },
+    {
+      "topic_id": "9",
+      "topic": "Reinforcement learning maintenance and scheduling",
+      "candidates": 10,
+      "verified_preprocessed_papers": 0,
+      "papers_held_before_extraction": 10,
+      "extracted_chunks": 0,
+      "accepted_chunks": 0,
+      "quarantined_chunks": 0
+    },
+    {
+      "topic_id": "10",
+      "topic": "Procurement and supply-chain planning",
+      "candidates": 5,
+      "verified_preprocessed_papers": 0,
+      "papers_held_before_extraction": 5,
+      "extracted_chunks": 0,
+      "accepted_chunks": 0,
+      "quarantined_chunks": 0
+    },
+    {
+      "topic_id": "11",
+      "topic": "Human-AI collaboration and governance",
+      "candidates": 5,
+      "verified_preprocessed_papers": 0,
+      "papers_held_before_extraction": 5,
+      "extracted_chunks": 0,
+      "accepted_chunks": 0,
+      "quarantined_chunks": 0
+    }
+  ],
+  "all_candidate_source_hashes_rechecked": true,
+  "manual_review_requirements": [
+    "66 DOI candidates lack a trusted local registry verification record.",
+    "27 papers have no usable self DOI in the audited manifest; one additional paper has a placeholder DOI.",
+    "29 PDFs have no explicit reuse grant established by the local audit; one declares restrictive CC BY-NC-ND. These audit observations are not registry approval.",
+    "237 extracted chunks require table/formula/figure or numeric-layout review.",
+    "Scientific/technical validity and asset applicability require qualified review before production use."
+  ],
+  "notes": [
+    "Five cached proof records are available. No new registry/publisher requests were dispatched.",
+    "All 99 candidates were classified; full text was extracted only for metadata/license-verified papers.",
+    "Null chunk counts for 94 papers mean unknown/unextracted, not zero-content success.",
+    "All five staged papers have partially quarantined content. Accepted paper count describes verification/preprocessing eligibility.",
+    "Two duplicate copies remain excluded from the 99-unique denominator."
+  ],
+  "targeted_tests_passed": 23
+}

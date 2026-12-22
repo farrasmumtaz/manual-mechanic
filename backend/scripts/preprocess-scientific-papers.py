@@ -85,7 +85,7 @@ def registry_record(doi, cache, offline=False):
     return record
 
 
-def verify_metadata(doi, record, pages):
+def verify_registry_metadata(doi, record):
     m = record['response']['message']
     title = (m.get('title') or [''])[0]
     authors = m.get('author', [])
@@ -99,6 +99,15 @@ def verify_metadata(doi, record, pages):
                 and l.get('URL', '').replace('http://', 'https://').rstrip('/') == LICENSE.rstrip('/')]
     if not licenses:
         raise Quarantine('VERIFIED_VOR_CC_BY_LICENSE_REQUIRED')
+    if canonical_doi(m.get('DOI', '')) != doi:
+        raise Quarantine('REGISTRY_DOI_MISMATCH')
+    return m
+
+
+def verify_metadata(doi, record, pages):
+    m = verify_registry_metadata(doi, record)
+    title, authors = m['title'][0], m['author']
+    date = m['published']['date-parts'][0]
     front = '\n'.join(pages[:2])
     if normalized(title) not in normalized(front):
         raise Quarantine('PDF_TITLE_MISMATCH')
@@ -259,15 +268,30 @@ def within(path, root):
     return path == root or root in path.parents
 
 
-def preprocess(audit_file, corpus, out, dois, offline=False):
+def preprocess(audit_file, corpus, out, dois=None, offline=False, all_candidates=False):
     corpus, out = Path(corpus).resolve(), Path(out).resolve()
     if within(out, corpus) or within(out, (REPO / 'backend' / 'knowledge').resolve()):
         raise ValueError('Output must be isolated from source PDFs and production knowledge.')
-    requested = [canonical_doi(d) for d in dois]
+    if all_candidates and not offline:
+        raise ValueError('All-candidate processing requires offline verification evidence.')
+    requested = [canonical_doi(d) for d in (dois or [])]
     if len(set(requested)) != len(requested):
         raise ValueError('Duplicate requested DOI.')
     with Path(audit_file).open(encoding='utf8', newline='') as f:
         rows = list(csv.DictReader(f))
+    excluded = []
+    if all_candidates:
+        selected = []
+        seen = set()
+        for row in rows:
+            if row.get('disposition') == 'reject_duplicate_copy' or row.get('sha256') in seen:
+                excluded.append({'source_path': row.get('path'), 'sha256': row.get('sha256'), 'reason': 'AUDITED_DUPLICATE_COPY'})
+                continue
+            seen.add(row.get('sha256'))
+            selected.append(row)
+    else:
+        selected = [next((r for r in rows if r.get('doi_candidate', '').lower() == doi
+                         and r.get('disposition') != 'reject_duplicate_copy'), None) for doi in requested]
     out.mkdir(parents=True, exist_ok=True)
     lock = out / '.preprocess.lock'
     with lock.open('x', encoding='utf8') as f:
@@ -277,17 +301,19 @@ def preprocess(audit_file, corpus, out, dois, offline=False):
                               'contract_adapter': sha(Path(__file__).with_name('scientific-rag-export.mjs').read_bytes())},
               'audit_manifest_sha256': sha(Path(audit_file).read_bytes()),
               'created_at': datetime.now(timezone.utc).isoformat(), 'staged': [], 'skipped': [], 'quarantined': [],
+              'candidate_count': len(selected), 'duplicates_excluded': excluded,
               'production_ingestion': False}
     try:
         cache = out / 'verification'
         cache.mkdir(exist_ok=True)
         ledger_file = out / 'ledger.json'
         ledger = json.loads(ledger_file.read_text(encoding='utf8')) if ledger_file.exists() else []
-        for doi in requested:
-            row = next((r for r in rows if r.get('doi_candidate', '').lower() == doi
-                        and r.get('disposition') != 'reject_duplicate_copy'), None)
+        for index, row in enumerate(selected):
+            doi = (row.get('doi_candidate') or '').strip().lower() if row else requested[index]
             try:
-                if not row or row.get('domain_screen') != 'core_hydraulics':
+                allowed_domains = {'core_hydraulics', 'supporting_maintenance_methods',
+                                   'supporting_ai_rag_governance_procurement', 'background_only_cross_domain'} if all_candidates else {'core_hydraulics'}
+                if not row or row.get('domain_screen') not in allowed_domains:
                     raise Quarantine('AUDITED_RELEVANT_CANONICAL_DOCUMENT_REQUIRED')
                 file = (corpus / row['path']).resolve()
                 if not within(file, corpus):
@@ -295,6 +321,9 @@ def preprocess(audit_file, corpus, out, dois, offline=False):
                 digest = sha(file.read_bytes())
                 if digest != row['sha256']:
                     raise Quarantine('AUDIT_HASH_MISMATCH')
+                if not doi:
+                    raise Quarantine('INVALID_OR_PLACEHOLDER_DOI' if 'PLACEHOLDER_DOI' in row.get('reasons', '') else 'CANONICAL_DOI_REQUIRED')
+                doi = canonical_doi(doi)
                 prior = next((r for r in ledger if r['doi'] == doi or r['sha256'] == digest), None)
                 if prior:
                     if prior['doi'] != doi or prior['sha256'] != digest:
@@ -308,6 +337,7 @@ def preprocess(audit_file, corpus, out, dois, offline=False):
                     result['skipped'].append({'doi': doi, 'reason': 'ALREADY_STAGED_IDENTITY_AND_HASH'})
                     continue
                 record = registry_record(doi, cache, offline)
+                verify_registry_metadata(doi, record)
                 reader = PdfReader(file, strict=False)
                 if reader.is_encrypted:
                     raise Quarantine('ENCRYPTED_PDF')
@@ -339,7 +369,8 @@ def preprocess(audit_file, corpus, out, dois, offline=False):
                 result['staged'].append(item)
             except Exception as error:
                 reason = str(error) if isinstance(error, Quarantine) else type(error).__name__
-                result['quarantined'].append({'doi': doi, 'source_path': row.get('path') if row else None, 'reason': reason})
+                result['quarantined'].append({'doi': doi or None, 'source_path': row.get('path') if row else None,
+                                              'source_sha256': row.get('sha256') if row else None, 'reason': reason})
         json_write(out / 'run-summary.json', result)
         if result['quarantined']:
             with (out / 'quarantine.jsonl').open('a', encoding='utf8', newline='\n') as f:
@@ -356,11 +387,15 @@ if __name__ == '__main__':
     parser.add_argument('--audit', required=True)
     parser.add_argument('--corpus', required=True)
     parser.add_argument('--out-dir', required=True)
-    parser.add_argument('--doi', action='append', required=True)
+    selection = parser.add_mutually_exclusive_group(required=True)
+    selection.add_argument('--doi', action='append')
+    selection.add_argument('--all-candidates', action='store_true', help='Scan every unique audited candidate using offline proof.')
     parser.add_argument('--offline', action='store_true')
     args = parser.parse_args()
-    if len(args.doi) > 5:
+    if args.all_candidates and not args.offline:
+        parser.error('--all-candidates requires --offline.')
+    if args.doi and len(args.doi) > 5:
         parser.error('Pilot limit is five papers per invocation.')
-    report = preprocess(args.audit, args.corpus, args.out_dir, args.doi, args.offline)
+    report = preprocess(args.audit, args.corpus, args.out_dir, args.doi, args.offline, args.all_candidates)
     print(json.dumps(report, ensure_ascii=False))
     sys.exit(1 if report['quarantined'] else 0)

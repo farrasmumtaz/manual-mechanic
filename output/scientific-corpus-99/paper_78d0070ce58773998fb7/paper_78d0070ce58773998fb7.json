@@ -1,0 +1,386 @@
+{
+  "scope": "general",
+  "manufacturer": "Not applicable: scientific research, not manufacturer documentation",
+  "publisher": "MDPI AG",
+  "source_host": "doi.org (resolver; original download host not established)",
+  "document_number": "10.3390/s22072479",
+  "revision": "Not stated: publication identified by registered DOI",
+  "url": "https://doi.org/10.3390/s22072479",
+  "source_sha256": "48f76be26365f9551cb79b343671b0ef737f6c6f9d3ff17b0f2381272d67c555",
+  "rights_status": "licensed_full_text",
+  "applicability": [],
+  "locations": {
+    "1 PDF p. 1: Abstract (48f76be26365f955:p1:1:0b38b951207e)": {
+      "section": "1",
+      "pdf_page": 1,
+      "printed_page": "not detected; PDF p. 1"
+    },
+    "2 PDF p. 1: Abstract (48f76be26365f955:p1:2:c91901e272d5)": {
+      "section": "2",
+      "pdf_page": 1,
+      "printed_page": "not detected; PDF p. 1"
+    },
+    "3 PDF p. 1: 1. Introduction (48f76be26365f955:p1:3:f41c89606e47)": {
+      "section": "3",
+      "pdf_page": 1,
+      "printed_page": "not detected; PDF p. 1"
+    },
+    "4 PDF p. 1: 1. Introduction (48f76be26365f955:p1:4:2d12b0fe7674)": {
+      "section": "4",
+      "pdf_page": 1,
+      "printed_page": "not detected; PDF p. 1"
+    },
+    "5 PDF p. 2: 1. Introduction (48f76be26365f955:p2:5:55d786a2ed9d)": {
+      "section": "5",
+      "pdf_page": 2,
+      "printed_page": "2 of 24"
+    },
+    "6 PDF p. 2: 1. Introduction (48f76be26365f955:p2:6:797589b17e54)": {
+      "section": "6",
+      "pdf_page": 2,
+      "printed_page": "2 of 24"
+    },
+    "7 PDF p. 2: 1. Introduction (48f76be26365f955:p2:7:b451176c5709)": {
+      "section": "7",
+      "pdf_page": 2,
+      "printed_page": "2 of 24"
+    },
+    "8 PDF p. 2: 1. Introduction (48f76be26365f955:p2:8:f6b464582428)": {
+      "section": "8",
+      "pdf_page": 2,
+      "printed_page": "2 of 24"
+    },
+    "9 PDF p. 3: 1. Introduction (48f76be26365f955:p3:9:7a2aea514596)": {
+      "section": "9",
+      "pdf_page": 3,
+      "printed_page": "3 of 24"
+    },
+    "10 PDF p. 3: 1. Introduction (48f76be26365f955:p3:10:10805432bc96)": {
+      "section": "10",
+      "pdf_page": 3,
+      "printed_page": "3 of 24"
+    },
+    "11 PDF p. 3: 2. Hydraulic System Cyclical Sensor Data (48f76be26365f955:p3:11:f03d20038df7)": {
+      "section": "11",
+      "pdf_page": 3,
+      "printed_page": "3 of 24"
+    },
+    "12 PDF p. 3: 2. Hydraulic System Cyclical Sensor Data (48f76be26365f955:p3:12:d8df96e4ebb2)": {
+      "section": "12",
+      "pdf_page": 3,
+      "printed_page": "3 of 24"
+    },
+    "13 PDF p. 4: 2. Hydraulic System Cyclical Sensor Data (48f76be26365f955:p4:13:32381474995c)": {
+      "section": "13",
+      "pdf_page": 4,
+      "printed_page": "4 of 24"
+    },
+    "14 PDF p. 4: 2. Hydraulic System Cyclical Sensor Data (48f76be26365f955:p4:14:c3b43c3c7c91)": {
+      "section": "14",
+      "pdf_page": 4,
+      "printed_page": "4 of 24"
+    },
+    "15 PDF p. 5: 2. Hydraulic System Cyclical Sensor Data (48f76be26365f955:p5:15:aad01239eb40)": {
+      "section": "15",
+      "pdf_page": 5,
+      "printed_page": "5 of 24"
+    },
+    "16 PDF p. 5: 3. Study Design (48f76be26365f955:p5:16:eaf918e71d99)": {
+      "section": "16",
+      "pdf_page": 5,
+      "printed_page": "5 of 24"
+    },
+    "17 PDF p. 5: 3.1. Data Pre-Processing (48f76be26365f955:p5:17:f0486298e9ac)": {
+      "section": "17",
+      "pdf_page": 5,
+      "printed_page": "5 of 24"
+    },
+    "18 PDF p. 6: 3.1. Data Pre-Processing (48f76be26365f955:p6:18:5272eedf7227)": {
+      "section": "18",
+      "pdf_page": 6,
+      "printed_page": "6 of 24"
+    },
+    "19 PDF p. 7: 3.2. Feature Extraction (48f76be26365f955:p7:19:a5a56633ea46)": {
+      "section": "19",
+      "pdf_page": 7,
+      "printed_page": "7 of 24"
+    },
+    "20 PDF p. 7: 3.2.1. Signal Shape (48f76be26365f955:p7:20:78a2c60e7f06)": {
+      "section": "20",
+      "pdf_page": 7,
+      "printed_page": "7 of 24"
+    },
+    "21 PDF p. 7: 3.2.2. Distribution Density Characteristics (48f76be26365f955:p7:21:e29bb15b87f4)": {
+      "section": "21",
+      "pdf_page": 7,
+      "printed_page": "7 of 24"
+    },
+    "22 PDF p. 7: 3.3. Feature Selection (48f76be26365f955:p7:22:47300e50865d)": {
+      "section": "22",
+      "pdf_page": 7,
+      "printed_page": "7 of 24"
+    },
+    "23 PDF p. 7: 3.3.1. Spearman’s Rank Correlation Coefficient (48f76be26365f955:p7:23:740e1b86e4c6)": {
+      "section": "23",
+      "pdf_page": 7,
+      "printed_page": "7 of 24"
+    },
+    "24 PDF p. 8: 3.3.1. Spearman’s Rank Correlation Coefficient (48f76be26365f955:p8:24:2d0b7450d92a)": {
+      "section": "24",
+      "pdf_page": 8,
+      "printed_page": "8 of 24"
+    },
+    "25 PDF p. 8: 3.3.1. Spearman’s Rank Correlation Coefficient (48f76be26365f955:p8:25:2bf90850fa8a)": {
+      "section": "25",
+      "pdf_page": 8,
+      "printed_page": "8 of 24"
+    },
+    "26 PDF p. 8: 3.3.2. Pearson Correlation Coefficient (48f76be26365f955:p8:26:278c507fbd70)": {
+      "section": "26",
+      "pdf_page": 8,
+      "printed_page": "8 of 24"
+    },
+    "27 PDF p. 9: 3.3.2. Pearson Correlation Coefficient (48f76be26365f955:p9:27:2b63fdeb988f)": {
+      "section": "27",
+      "pdf_page": 9,
+      "printed_page": "9 of 24"
+    },
+    "28 PDF p. 9: 3.3.2. Pearson Correlation Coefficient (48f76be26365f955:p9:28:a0db6f01ef35)": {
+      "section": "28",
+      "pdf_page": 9,
+      "printed_page": "9 of 24"
+    },
+    "29 PDF p. 9: 3.3.3. Boruta Algorithm (48f76be26365f955:p9:29:8858ec04952b)": {
+      "section": "29",
+      "pdf_page": 9,
+      "printed_page": "9 of 24"
+    },
+    "30 PDF p. 9: 3.4. Model Training (48f76be26365f955:p9:30:4bc2ed904935)": {
+      "section": "30",
+      "pdf_page": 9,
+      "printed_page": "9 of 24"
+    },
+    "31 PDF p. 10: 3.4.1. Linear Discriminant Analysis (48f76be26365f955:p10:31:c67b24b7f4ce)": {
+      "section": "31",
+      "pdf_page": 10,
+      "printed_page": "10 of 24"
+    },
+    "32 PDF p. 10: 3.4.2. Logistic Regression (48f76be26365f955:p10:32:4136f1d465ba)": {
+      "section": "32",
+      "pdf_page": 10,
+      "printed_page": "10 of 24"
+    },
+    "33 PDF p. 11: 3.4.2. Logistic Regression (48f76be26365f955:p11:33:623ea7e99298)": {
+      "section": "33",
+      "pdf_page": 11,
+      "printed_page": "11 of 24"
+    },
+    "34 PDF p. 11: 3.4.3. Support Vector Classifier (48f76be26365f955:p11:34:8b36c31086d0)": {
+      "section": "34",
+      "pdf_page": 11,
+      "printed_page": "11 of 24"
+    },
+    "35 PDF p. 11: 3.4.3. Support Vector Classifier (48f76be26365f955:p11:35:52100bb239a4)": {
+      "section": "35",
+      "pdf_page": 11,
+      "printed_page": "11 of 24"
+    },
+    "36 PDF p. 11: 3.4.4. Decision Tree (48f76be26365f955:p11:36:b89ba4ff2ea1)": {
+      "section": "36",
+      "pdf_page": 11,
+      "printed_page": "11 of 24"
+    },
+    "37 PDF p. 11: 3.4.5. Random Forest (48f76be26365f955:p11:37:48668d47cbd4)": {
+      "section": "37",
+      "pdf_page": 11,
+      "printed_page": "11 of 24"
+    },
+    "38 PDF p. 11: 3.4.6. XGBoost (48f76be26365f955:p11:38:a1fa398646a4)": {
+      "section": "38",
+      "pdf_page": 11,
+      "printed_page": "11 of 24"
+    },
+    "39 PDF p. 12: 3.4.6. XGBoost (48f76be26365f955:p12:39:a4668ca65448)": {
+      "section": "39",
+      "pdf_page": 12,
+      "printed_page": "12 of 24"
+    },
+    "40 PDF p. 12: 3.4.7. LightGBM (48f76be26365f955:p12:40:ebe81cd26af5)": {
+      "section": "40",
+      "pdf_page": 12,
+      "printed_page": "12 of 24"
+    },
+    "41 PDF p. 12: 3.4.8. Multilayer Perceptron (48f76be26365f955:p12:41:37179078c08b)": {
+      "section": "41",
+      "pdf_page": 12,
+      "printed_page": "12 of 24"
+    },
+    "42 PDF p. 12: 3.4.9. Cross Validation (48f76be26365f955:p12:42:218862eebc1c)": {
+      "section": "42",
+      "pdf_page": 12,
+      "printed_page": "12 of 24"
+    },
+    "43 PDF p. 12: 3.5. Classification Evaluation Metrics (48f76be26365f955:p12:43:19d2a3c05966)": {
+      "section": "43",
+      "pdf_page": 12,
+      "printed_page": "12 of 24"
+    },
+    "44 PDF p. 13: 3.5. Classification Evaluation Metrics (48f76be26365f955:p13:44:5f5d6ca791eb)": {
+      "section": "44",
+      "pdf_page": 13,
+      "printed_page": "13 of 24"
+    },
+    "45 PDF p. 13: 4. Results (48f76be26365f955:p13:45:890f000841b2)": {
+      "section": "45",
+      "pdf_page": 13,
+      "printed_page": "13 of 24"
+    },
+    "46 PDF p. 13: 4. Results (48f76be26365f955:p13:46:4b0a2bd706f6)": {
+      "section": "46",
+      "pdf_page": 13,
+      "printed_page": "13 of 24"
+    },
+    "47 PDF p. 14: 4. Results (48f76be26365f955:p14:47:f841cb6645c4)": {
+      "section": "47",
+      "pdf_page": 14,
+      "printed_page": "14 of 24"
+    },
+    "48 PDF p. 14: 4. Results (48f76be26365f955:p14:48:c4af528fac7c)": {
+      "section": "48",
+      "pdf_page": 14,
+      "printed_page": "14 of 24"
+    },
+    "49 PDF p. 14: 4. Results (48f76be26365f955:p14:49:9d3ca59682bf)": {
+      "section": "49",
+      "pdf_page": 14,
+      "printed_page": "14 of 24"
+    },
+    "50 PDF p. 15: 4. Results (48f76be26365f955:p15:50:6d2372cf1e1e)": {
+      "section": "50",
+      "pdf_page": 15,
+      "printed_page": "15 of 24"
+    },
+    "51 PDF p. 15: 4. Results (48f76be26365f955:p15:51:bcac02bc09f4)": {
+      "section": "51",
+      "pdf_page": 15,
+      "printed_page": "15 of 24"
+    },
+    "52 PDF p. 16: 4. Results (48f76be26365f955:p16:52:dd2b60bad644)": {
+      "section": "52",
+      "pdf_page": 16,
+      "printed_page": "16 of 24"
+    },
+    "53 PDF p. 16: 4. Results (48f76be26365f955:p16:53:2a0fae8f903f)": {
+      "section": "53",
+      "pdf_page": 16,
+      "printed_page": "16 of 24"
+    },
+    "54 PDF p. 16: 4. Results (48f76be26365f955:p16:54:5de04595c663)": {
+      "section": "54",
+      "pdf_page": 16,
+      "printed_page": "16 of 24"
+    },
+    "55 PDF p. 17: 4. Results (48f76be26365f955:p17:55:086deb6c818a)": {
+      "section": "55",
+      "pdf_page": 17,
+      "printed_page": "17 of 24"
+    },
+    "56 PDF p. 17: 4. Results (48f76be26365f955:p17:56:acdf51179391)": {
+      "section": "56",
+      "pdf_page": 17,
+      "printed_page": "17 of 24"
+    },
+    "57 PDF p. 18: 4. Results (48f76be26365f955:p18:57:b6a37d8fd811)": {
+      "section": "57",
+      "pdf_page": 18,
+      "printed_page": "18 of 24"
+    },
+    "58 PDF p. 18: 4. Results (48f76be26365f955:p18:58:54a431ebf3ad)": {
+      "section": "58",
+      "pdf_page": 18,
+      "printed_page": "18 of 24"
+    },
+    "59 PDF p. 19: 4. Results (48f76be26365f955:p19:59:10714cd91687)": {
+      "section": "59",
+      "pdf_page": 19,
+      "printed_page": "19 of 24"
+    },
+    "60 PDF p. 19: 4. Results (48f76be26365f955:p19:60:de6db6b3c9ff)": {
+      "section": "60",
+      "pdf_page": 19,
+      "printed_page": "19 of 24"
+    },
+    "61 PDF p. 20: 4. Results (48f76be26365f955:p20:61:d78cba6e99d5)": {
+      "section": "61",
+      "pdf_page": 20,
+      "printed_page": "20 of 24"
+    },
+    "62 PDF p. 20: 0.887. Therefore, random forest and XGBoost using Boruta algorithm for feature selection (48f76be26365f955:p20:62:32412e7737cc)": {
+      "section": "62",
+      "pdf_page": 20,
+      "printed_page": "20 of 24"
+    },
+    "63 PDF p. 20: 0.887. Therefore, random forest and XGBoost using Boruta algorithm for feature selection (48f76be26365f955:p20:63:193065f3f1e1)": {
+      "section": "63",
+      "pdf_page": 20,
+      "printed_page": "20 of 24"
+    },
+    "64 PDF p. 21: 0.887. Therefore, random forest and XGBoost using Boruta algorithm for feature selection (48f76be26365f955:p21:64:d3f1ee77b513)": {
+      "section": "64",
+      "pdf_page": 21,
+      "printed_page": "21 of 24"
+    },
+    "65 PDF p. 21: 0.887. Therefore, random forest and XGBoost using Boruta algorithm for feature selection (48f76be26365f955:p21:65:c5f9304126b7)": {
+      "section": "65",
+      "pdf_page": 21,
+      "printed_page": "21 of 24"
+    },
+    "66 PDF p. 22: 0.887. Therefore, random forest and XGBoost using Boruta algorithm for feature selection (48f76be26365f955:p22:66:ff7854321eeb)": {
+      "section": "66",
+      "pdf_page": 22,
+      "printed_page": "22 of 24"
+    },
+    "67 PDF p. 22: 5. Discussion (48f76be26365f955:p22:67:b0641a9b3ef6)": {
+      "section": "67",
+      "pdf_page": 22,
+      "printed_page": "22 of 24"
+    },
+    "68 PDF p. 22: 5. Discussion (48f76be26365f955:p22:68:cc3bf4896f3e)": {
+      "section": "68",
+      "pdf_page": 22,
+      "printed_page": "22 of 24"
+    },
+    "69 PDF p. 22: 6. Conclusions (48f76be26365f955:p22:69:cda63481c4fb)": {
+      "section": "69",
+      "pdf_page": 22,
+      "printed_page": "22 of 24"
+    },
+    "70 PDF p. 23: 6. Conclusions (48f76be26365f955:p23:70:c7a1767b533c)": {
+      "section": "70",
+      "pdf_page": 23,
+      "printed_page": "23 of 24"
+    },
+    "71 PDF p. 23: 6. Conclusions (48f76be26365f955:p23:71:186f82469d8d)": {
+      "section": "71",
+      "pdf_page": 23,
+      "printed_page": "23 of 24"
+    }
+  },
+  "bibliography": {
+    "doi": "10.3390/s22072479",
+    "title": "Anomaly Detection with Feature Extraction Based on Machine Learning Using Hydraulic System IoT Sensor Data",
+    "authors": [
+      "Doyun Kim",
+      "Tae-Young Heo"
+    ],
+    "year": 2022,
+    "publisher": "MDPI AG",
+    "venue": "Sensors",
+    "license": "https://creativecommons.org/licenses/by/4.0/",
+    "registry_endpoint": "https://api.crossref.org/works/10.3390%2Fs22072479",
+    "verified_at": "2026-12-21T18:36:08.424684+00:00",
+    "verification_scope": "Crossref metadata/VOR license matched to PDF; publisher PDF byte identity not certified"
+  },
+  "modification_notice": "Front matter, reference section and trailing matter, repeated margins and extraction noise removed; whitespace/Unicode normalized; page-bounded chunks. Not technical approval.",
+  "content_type": "cleaned_licensed_source_text_not_generated_summary"
+}

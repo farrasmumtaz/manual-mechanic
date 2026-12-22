@@ -1,0 +1,564 @@
+{
+  "endpoint": "https://api.crossref.org/works/10.3390%2Fs23167152",
+  "retrieved_at": "2026-12-21T18:36:27.569438+00:00",
+  "response_sha256": "d6cb1d7c4ab20b9cd235142d5c4228eafce637c2e9c2383fc6b5957b2aa6b28c",
+  "response": {
+    "status": "ok",
+    "message-type": "work",
+    "message-version": "1.0.0",
+    "message": {
+      "indexed": {
+        "date-parts": [
+          [
+            2026,
+            11,
+            4
+          ]
+        ],
+        "date-time": "2026-11-04T19:54:32Z",
+        "timestamp": 1793822072103,
+        "version": "4.6.1"
+      },
+      "reference-count": 36,
+      "publisher": "MDPI AG",
+      "issue": "16",
+      "license": [
+        {
+          "start": {
+            "date-parts": [
+              [
+                2023,
+                8,
+                13
+              ]
+            ],
+            "date-time": "2023-08-13T00:00:00Z",
+            "timestamp": 1691884800000
+          },
+          "content-version": "vor",
+          "delay-in-days": 0,
+          "URL": "https://creativecommons.org/licenses/by/4.0/"
+        }
+      ],
+      "funder": [
+        {
+          "DOI": "10.13039/501100002383",
+          "name": "King Saud University",
+          "doi-asserted-by": "publisher",
+          "award": [
+            "RSP2023R274"
+          ],
+          "award-info": [
+            {
+              "award-number": [
+                "RSP2023R274"
+              ]
+            }
+          ],
+          "id": [
+            {
+              "id": "10.13039/501100002383",
+              "id-type": "DOI",
+              "asserted-by": "publisher"
+            }
+          ]
+        }
+      ],
+      "content-domain": {
+        "domain": [],
+        "crossmark-restriction": false
+      },
+      "short-container-title": [
+        "Sensors"
+      ],
+      "abstract": "<jats:p>Hydraulic systems are used in all kinds of industries. Mills, manufacturing, robotics, and Ports require the use of Hydraulic Equipment. Many industries prefer to use hydraulic systems due to their numerous advantages over electrical and mechanical systems. Hence, the growth in demand for hydraulic systems has been increasing over time. Due to its vast variety of applications, the faults in hydraulic systems can cause a breakdown. Using Artificial-Intelligence (AI)-based approaches, faults can be classified and predicted to avoid downtime and ensure sustainable operations. This research work proposes a novel approach for the classification of the cooling behavior of a hydraulic test rig. Three fault conditions for the cooling system of the hydraulic test rig were used. The spectrograms were generated using the time series data for three fault conditions. The CNN variant, the Residual Network, was used for the classification of the fault conditions. Various features were extracted from the data including the F-score, precision, accuracy, and recall using a Confusion Matrix. The data contained 43,680 attributes and 2205 instances. After testing, validating, and training, the model accuracy of the ResNet-18 architecture was found to be close to 95%.</jats:p>",
+      "DOI": "10.3390/s23167152",
+      "type": "journal-article",
+      "created": {
+        "date-parts": [
+          [
+            2023,
+            8,
+            14
+          ]
+        ],
+        "date-time": "2023-08-14T11:07:10Z",
+        "timestamp": 1692011230000
+      },
+      "page": "7152",
+      "update-policy": "https://doi.org/10.3390/mdpi_crossmark_policy",
+      "source": "Crossref",
+      "is-referenced-by-count": 10,
+      "title": [
+        "Fault Classification for Cooling System of Hydraulic Machinery Using AI"
+      ],
+      "prefix": "10.3390",
+      "volume": "23",
+      "author": [
+        {
+          "given": "Haseeb Ahmed",
+          "family": "Khan",
+          "sequence": "first",
+          "affiliation": [
+            {
+              "name": "Department of Engineering Sciences, National University of Sciences and Technology, Islamabad 44000, Pakistan"
+            }
+          ],
+          "role": [
+            {
+              "vocabulary": "crossref",
+              "role": "author"
+            }
+          ]
+        },
+        {
+          "given": "Uzair",
+          "family": "Bhatti",
+          "sequence": "additional",
+          "affiliation": [
+            {
+              "name": "Department of Engineering Sciences, National University of Sciences and Technology, Islamabad 44000, Pakistan"
+            }
+          ],
+          "role": [
+            {
+              "vocabulary": "crossref",
+              "role": "author"
+            }
+          ]
+        },
+        {
+          "given": "Khurram",
+          "family": "Kamal",
+          "sequence": "additional",
+          "affiliation": [
+            {
+              "name": "Department of Engineering Sciences, National University of Sciences and Technology, Islamabad 44000, Pakistan"
+            }
+          ],
+          "role": [
+            {
+              "vocabulary": "crossref",
+              "role": "author"
+            }
+          ]
+        },
+        {
+          "ORCID": "https://orcid.org/0000-0001-7343-9098",
+          "authenticated-orcid": false,
+          "given": "Mohammed",
+          "family": "Alkahtani",
+          "sequence": "additional",
+          "affiliation": [
+            {
+              "name": "Department of Industrial Engineering, College of Engineering, King Saud University, P.O. Box 800, Riyadh 11421, Saudi Arabia"
+            }
+          ],
+          "role": [
+            {
+              "vocabulary": "crossref",
+              "role": "author"
+            }
+          ]
+        },
+        {
+          "ORCID": "https://orcid.org/0000-0001-5609-5705",
+          "authenticated-orcid": false,
+          "given": "Mustufa Haider",
+          "family": "Abidi",
+          "sequence": "additional",
+          "affiliation": [
+            {
+              "name": "Department of Industrial Engineering, College of Engineering, King Saud University, P.O. Box 800, Riyadh 11421, Saudi Arabia"
+            }
+          ],
+          "role": [
+            {
+              "vocabulary": "crossref",
+              "role": "author"
+            }
+          ]
+        },
+        {
+          "given": "Senthan",
+          "family": "Mathavan",
+          "sequence": "additional",
+          "affiliation": [
+            {
+              "name": "Department of Civil and Structural Engineering, Nottingham Trent University, Burton Street, Nottingham NG1 4BU, UK"
+            }
+          ],
+          "role": [
+            {
+              "vocabulary": "crossref",
+              "role": "author"
+            }
+          ]
+        }
+      ],
+      "member": "1968",
+      "published-online": {
+        "date-parts": [
+          [
+            2023,
+            8,
+            13
+          ]
+        ]
+      },
+      "reference": [
+        {
+          "key": "ref_1",
+          "unstructured": "(2023, June 18). Hydraulic Equipment Market Size, Trends|Industry Forecast 2026. Available online: https://www.technavio.com/report/hydraulic-equipment-market-industry-analysis."
+        },
+        {
+          "key": "ref_2",
+          "doi-asserted-by": "crossref",
+          "first-page": "693",
+          "DOI": "10.1007/s00170-004-2038-2",
+          "article-title": "State-of-the-art methods and results in tool condition monitoring: A review",
+          "volume": "26",
+          "author": "Rehorn",
+          "year": "2005",
+          "journal-title": "Int. J. Adv. Manuf. Technol."
+        },
+        {
+          "key": "ref_3",
+          "doi-asserted-by": "crossref",
+          "first-page": "106266",
+          "DOI": "10.1016/j.ymssp.2019.106266",
+          "article-title": "Hierarchical fault classification for resource constrained systems",
+          "volume": "134",
+          "author": "Adams",
+          "year": "2019",
+          "journal-title": "Mech. Syst. Signal Process."
+        },
+        {
+          "key": "ref_4",
+          "doi-asserted-by": "crossref",
+          "first-page": "1225",
+          "DOI": "10.1016/j.proeng.2015.08.835",
+          "article-title": "Identification and quantification of hydraulic system faults based on multivariate statistics using spectral vibration features",
+          "volume": "120",
+          "author": "Helwig",
+          "year": "2015",
+          "journal-title": "Procedia Eng."
+        },
+        {
+          "key": "ref_5",
+          "unstructured": "Yuan, Y., Ma, G., Cheng, C., Zhou, B., Zhao, H., Zhang, H.-T., and Ding, H. (2018). Artificial intelligent diagnosis and monitoring in manufacturing. arXiv, arXiv190102057."
+        },
+        {
+          "key": "ref_6",
+          "doi-asserted-by": "crossref",
+          "unstructured": "Helwig, N., Pignanelli, E., and Schütze, A. (2015, January 11–14). Condition monitoring of a complex hydraulic system using multivariate statistics. Proceedings of the 2015 IEEE International Instrumentation and Measurement Technology Conference (I2MTC) Proceedings, Pisa, Italy.",
+          "DOI": "10.1109/I2MTC.2015.7151267"
+        },
+        {
+          "key": "ref_7",
+          "doi-asserted-by": "crossref",
+          "first-page": "5933",
+          "DOI": "10.3390/app10175933",
+          "article-title": "Real-time and robust hydraulic system fault detection via edge computing",
+          "volume": "10",
+          "author": "Fawwaz",
+          "year": "2020",
+          "journal-title": "Appl. Sci."
+        },
+        {
+          "key": "ref_8",
+          "doi-asserted-by": "crossref",
+          "first-page": "6789",
+          "DOI": "10.1109/TNNLS.2021.3083401",
+          "article-title": "Fault diagnosis of hydraulic systems based on deep learning model with multirate data samples",
+          "volume": "33",
+          "author": "Huang",
+          "year": "2021",
+          "journal-title": "IEEE Trans. Neural Netw. Learn. Syst."
+        },
+        {
+          "key": "ref_9",
+          "doi-asserted-by": "crossref",
+          "first-page": "433",
+          "DOI": "10.3390/s21020433",
+          "article-title": "Sensor and component fault detection and diagnosis for hydraulic machinery integrating LSTM autoencoder detector and diagnostic classifiers",
+          "volume": "21",
+          "author": "Mallak",
+          "year": "2021",
+          "journal-title": "Sensors"
+        },
+        {
+          "key": "ref_10",
+          "doi-asserted-by": "crossref",
+          "unstructured": "Silvestrin, L.P., Hoogendoorn, M., and Koole, G. (2019, January 6–9). A Comparative Study of State-of-the-Art Machine Learning Algorithms for Predictive Maintenance. Proceedings of the SSCI, Xiamen, China.",
+          "DOI": "10.1109/SSCI44817.2019.9003044"
+        },
+        {
+          "key": "ref_11",
+          "doi-asserted-by": "crossref",
+          "first-page": "103279",
+          "DOI": "10.1016/j.compind.2020.103279",
+          "article-title": "Data-driven fault detection process using correlation based clustering",
+          "volume": "122",
+          "author": "Yoo",
+          "year": "2020",
+          "journal-title": "Comput. Ind."
+        },
+        {
+          "key": "ref_12",
+          "doi-asserted-by": "crossref",
+          "first-page": "7535",
+          "DOI": "10.1109/TII.2021.3053106",
+          "article-title": "Auxiliary information-guided industrial data augmentation for any-shot fault learning and diagnosis",
+          "volume": "17",
+          "author": "Zhuo",
+          "year": "2021",
+          "journal-title": "IEEE Trans. Ind. Inform."
+        },
+        {
+          "key": "ref_13",
+          "doi-asserted-by": "crossref",
+          "first-page": "3307",
+          "DOI": "10.3390/s20113307",
+          "article-title": "Sensitivity analysis of sensors in a hydraulic condition monitoring system using CNN models",
+          "volume": "20",
+          "author": "Helmi",
+          "year": "2020",
+          "journal-title": "Sensors"
+        },
+        {
+          "key": "ref_14",
+          "doi-asserted-by": "crossref",
+          "first-page": "7099",
+          "DOI": "10.3390/s20247099",
+          "article-title": "Real-time monitoring for hydraulic states based on convolutional bidirectional LSTM with attention mechanism",
+          "volume": "20",
+          "author": "Kim",
+          "year": "2020",
+          "journal-title": "Sensors"
+        },
+        {
+          "key": "ref_15",
+          "doi-asserted-by": "crossref",
+          "unstructured": "Zhu, Y., Xie, M., Zhang, K., and Li, Z. (2023). A Dam Deformation Residual Correction Method for High Arch Dams Using Phase Space Reconstruction and an Optimized Long Short-Term Memory Network. Mathematics, 11.",
+          "DOI": "10.3390/math11092010"
+        },
+        {
+          "key": "ref_16",
+          "doi-asserted-by": "crossref",
+          "first-page": "138211",
+          "DOI": "10.1109/ACCESS.2019.2942962",
+          "article-title": "Self-tune linear adaptive-genetic algorithm for feature selection",
+          "volume": "7",
+          "author": "Ooi",
+          "year": "2019",
+          "journal-title": "IEEE Access"
+        },
+        {
+          "key": "ref_17",
+          "doi-asserted-by": "crossref",
+          "first-page": "123649",
+          "DOI": "10.1109/ACCESS.2020.3005687",
+          "article-title": "Deep Facial Diagnosis: Deep Transfer Learning From Face Recognition to Facial Diagnosis",
+          "volume": "8",
+          "author": "Jin",
+          "year": "2020",
+          "journal-title": "IEEE Access"
+        },
+        {
+          "key": "ref_18",
+          "doi-asserted-by": "crossref",
+          "first-page": "7723",
+          "DOI": "10.1007/s00521-020-05514-1",
+          "article-title": "Spectrum interference-based two-level data augmentation method in deep learning for automatic modulation classification",
+          "volume": "33",
+          "author": "Zheng",
+          "year": "2021",
+          "journal-title": "Neural Comput. Appl."
+        },
+        {
+          "key": "ref_19",
+          "first-page": "3502510",
+          "article-title": "Fault Diagnosis of Bearing in Wind Turbine Gearbox Under Actual Operating Conditions Driven by Limited Data With Noise Labels",
+          "volume": "70",
+          "author": "Huang",
+          "year": "2021",
+          "journal-title": "IEEE Trans. Instrum. Meas."
+        },
+        {
+          "key": "ref_20",
+          "doi-asserted-by": "crossref",
+          "first-page": "5309",
+          "DOI": "10.1109/TII.2019.2961340",
+          "article-title": "Security-Aware Industrial Wireless Sensor Network Deployment Optimization",
+          "volume": "16",
+          "author": "Cao",
+          "year": "2020",
+          "journal-title": "IEEE Trans. Ind. Inform."
+        },
+        {
+          "key": "ref_21",
+          "doi-asserted-by": "crossref",
+          "unstructured": "Chen, H., Xiong, Y., Li, S., Song, Z., Hu, Z., and Liu, F. (2022). Multi-Sensor Data Driven with PARAFAC-IPSO-PNN for Identification of Mechanical Nonstationary Multi-Fault Mode. Machines, 10.",
+          "DOI": "10.3390/machines10020155"
+        },
+        {
+          "key": "ref_22",
+          "doi-asserted-by": "crossref",
+          "unstructured": "Zhu, Y., and Tang, H. (2023). Automatic Damage Detection and Diagnosis for Hydraulic Structures Using Drones and Artificial Intelligence Techniques. Remote Sens., 15.",
+          "DOI": "10.3390/rs15030615"
+        },
+        {
+          "key": "ref_23",
+          "doi-asserted-by": "crossref",
+          "first-page": "20",
+          "DOI": "10.1016/j.procs.2020.07.007",
+          "article-title": "Deep learning-based data augmentation for hydraulic condition monitoring system",
+          "volume": "175",
+          "author": "Kim",
+          "year": "2020",
+          "journal-title": "Procedia Comput. Sci."
+        },
+        {
+          "key": "ref_24",
+          "unstructured": "Kortmann, K.-P., Fehsenfeld, M., and Wielitzka, M. (2021). Autoencoder-based Representation Learning from Heterogeneous Multivariate Time Series Data of Mechatronic Systems. arXiv, arXiv210402784."
+        },
+        {
+          "key": "ref_25",
+          "doi-asserted-by": "crossref",
+          "unstructured": "Cheng, Y., Zhu, H., Wu, J., and Guo, P. (2023, August 08). Health State Estimation of Hydraulic System Based on Generalized Multiclass Support Vector Machine. In Structural Health Monitoring 2019. Available online: https://www.dpi-proceedings.com/index.php/shm2019/article/view/32409.",
+          "DOI": "10.12783/shm2019/32409"
+        },
+        {
+          "key": "ref_26",
+          "doi-asserted-by": "crossref",
+          "first-page": "107225",
+          "DOI": "10.1016/j.measurement.2019.107225",
+          "article-title": "Health prediction of hydraulic cooling circuit using deep neural network with ensemble feature ranking technique",
+          "volume": "151",
+          "author": "Prakash",
+          "year": "2020",
+          "journal-title": "Measurement"
+        },
+        {
+          "key": "ref_27",
+          "unstructured": "(2023, June 18). 10.1: Signal Sampling. Available online: https://eng.libretexts.org/Bookshelves/Electrical_Engineering/Signal_Processing_and_Modeling/Signals_and_Systems_(Baraniuk_et_al.)/10%3A_Sampling_and_Reconstruction/10.01%3A_Signal_Sampling."
+        },
+        {
+          "key": "ref_28",
+          "unstructured": "Nikolai Helwig, E.P. (2018). Condition Monitoring of Hydraulic Systems. UCI Mach. Learn. Repos."
+        },
+        {
+          "key": "ref_29",
+          "unstructured": "Smith, J.O. (2008). Mathematics of the Discrete Fourier Transform (DFT): With Audio Applications, W3K Publishing."
+        },
+        {
+          "key": "ref_30",
+          "unstructured": "(2023, June 18). How Artificial Intelligence Is Transforming the World. Available online: https://www.brookings.edu/research/how-artificial-intelligence-is-transforming-the-world/."
+        },
+        {
+          "key": "ref_31",
+          "unstructured": "Mitchell, T.M. (2007). Machine Learning, McGraw-Hill."
+        },
+        {
+          "key": "ref_32",
+          "unstructured": "Deep Learning, vs. (2023, June 18). Machine Learning: What’s the Difference?. Available online: https://www.zendesk.com/blog/machine-learning-and-deep-learning/."
+        },
+        {
+          "key": "ref_33",
+          "unstructured": "El-Baz, A.S., and Suri, J.S. (2021). Neural Engineering Techniques for Autism Spectrum Disorder, Academic Press."
+        },
+        {
+          "key": "ref_34",
+          "unstructured": "(2023, June 18). Top 10 Deep Learning Algorithms You Should Know in 2023. Available online: https://www.simplilearn.com/tutorials/deep-learning-tutorial/deep-learning-algorithm."
+        },
+        {
+          "key": "ref_35",
+          "unstructured": "(2023, June 18). Building A Convolutional Neural Network—The Click Reader. Available online: https://www.theclickreader.com/building-a-convolutional-neural-network/."
+        },
+        {
+          "key": "ref_36",
+          "unstructured": "Team, G.L. (2023, June 18). Introduction to Resnet or Residual Network. Available online: https://www.mygreatlearning.com/blog/resnet/."
+        }
+      ],
+      "container-title": [
+        "Sensors"
+      ],
+      "original-title": [],
+      "language": "en",
+      "link": [
+        {
+          "URL": "https://www.mdpi.com/1424-8220/23/16/7152/pdf",
+          "content-type": "unspecified",
+          "content-version": "vor",
+          "intended-application": "similarity-checking"
+        }
+      ],
+      "deposited": {
+        "date-parts": [
+          [
+            2025,
+            10,
+            10
+          ]
+        ],
+        "date-time": "2025-10-10T20:32:48Z",
+        "timestamp": 1760128368000
+      },
+      "score": 1,
+      "resource": {
+        "primary": {
+          "URL": "https://www.mdpi.com/1424-8220/23/16/7152"
+        }
+      },
+      "subtitle": [],
+      "short-title": [],
+      "issued": {
+        "date-parts": [
+          [
+            2023,
+            8,
+            13
+          ]
+        ]
+      },
+      "references-count": 36,
+      "journal-issue": {
+        "issue": "16",
+        "published-online": {
+          "date-parts": [
+            [
+              2023,
+              8
+            ]
+          ]
+        }
+      },
+      "alternative-id": [
+        "s23167152"
+      ],
+      "URL": "https://doi.org/10.3390/s23167152",
+      "relation": {},
+      "ISSN": [
+        "1424-8220"
+      ],
+      "issn-type": [
+        {
+          "value": "1424-8220",
+          "type": "electronic"
+        }
+      ],
+      "subject": [],
+      "published": {
+        "date-parts": [
+          [
+            2023,
+            8,
+            13
+          ]
+        ]
+      }
+    }
+  },
+  "canonical_response_sha256": "302c8ff0591a6f24cda616a5e2c45536aa0e9d4c7facd600dc02deeeacab21d2"
+}

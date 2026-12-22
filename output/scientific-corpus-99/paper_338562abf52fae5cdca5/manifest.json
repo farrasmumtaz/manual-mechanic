@@ -1,0 +1,425 @@
+{
+  "slug": "paper_338562abf52fae5cdca5",
+  "title": "Real-Time and Robust Hydraulic System Fault Detection via Edge Computing",
+  "scope": "general",
+  "manufacturer": "Not applicable: scientific research, not manufacturer documentation",
+  "publisher": "MDPI AG",
+  "source_host": "doi.org (resolver; original download host not established)",
+  "document_number": "10.3390/app10175933",
+  "revision": "Not stated: publication identified by registered DOI",
+  "url": "https://doi.org/10.3390/app10175933",
+  "source_sha256": "42cf6bab313d034db4923d42f192642b7cf36626c688d8f72a2faf24a909f677",
+  "rights_status": "licensed_full_text",
+  "applicability": [],
+  "bibliography": {
+    "doi": "10.3390/app10175933",
+    "title": "Real-Time and Robust Hydraulic System Fault Detection via Edge Computing",
+    "authors": [
+      "Dzaky Zakiyal Fawwaz",
+      "Sang-Hwa Chung"
+    ],
+    "year": 2020,
+    "publisher": "MDPI AG",
+    "venue": "Applied Sciences",
+    "license": "https://creativecommons.org/licenses/by/4.0/",
+    "registry_endpoint": "https://api.crossref.org/works/10.3390%2Fapp10175933",
+    "verified_at": "2026-12-21T18:36:11.509995+00:00",
+    "verification_scope": "Crossref metadata/VOR license matched to PDF; publisher PDF byte identity not certified"
+  },
+  "content_type": "cleaned_licensed_source_text_not_generated_summary",
+  "modification_notice": "Front matter, reference section and trailing matter, repeated margins and extraction noise removed; whitespace/Unicode normalized; page-bounded chunks. Not technical approval.",
+  "sections": [
+    {
+      "section": "1",
+      "heading": "PDF p. 1: Abstract (42cf6bab313d034d:p1:1:92264797de9e)",
+      "pdf_page": 1,
+      "printed_page": "not detected; PDF p. 1",
+      "summary": "Abstract: We consider fault detection in a hydraulic system that maintains multivariate time-series sensor data. Such a real-world industrial environment could suffer from noisy data resulting from inaccuracies in hardware sensing or external interference. Thus, we propose a real-time and robust fault detection method for hydraulic systems that leverages cooperation between cloud and edge servers. The cloud server employs a new approach that includes a genetic algorithm (GA)-based feature selection that identifies feature-to-label correlations and feature-to-feature redundancies. A GA can efficiently process large search spaces, such as solving a combinatorial optimization problem to identify the optimal feature subset. By using fewer important features that require transmission and processing, this approach reduces detection time and improves model performance. We propose a long short-term memory autoencoder for a robust fault detection model that leverages temporal information on time-series sensor data and effectively handles noisy data. This detection model is then deployed at edge servers that provide computing resources near the data source to reduce latency. Our experimental results suggest that this method outperforms prior approaches by demonstrating lower detection times, higher accuracy, and increased robustness to noisy data. While we have a 63% reduction of features, our model obtains a high accuracy of approximately 98%"
+    },
+    {
+      "section": "2",
+      "heading": "PDF p. 1: Abstract (42cf6bab313d034d:p1:2:f81a95d8a449)",
+      "pdf_page": 1,
+      "printed_page": "not detected; PDF p. 1",
+      "summary": "and is robust to noisy data with a signal-to-noise ratio near 0 dB. Our method also performs at an average detection time of only 9.42 ms with a reduced average packet size of 179.98 KB from the maximum of 343.78 KB. Keywords: hydraulic system; edge computing; feature selection; fault detection; genetic algorithm; long short-term memory; autoencoder"
+    },
+    {
+      "section": "3",
+      "heading": "PDF p. 1: 1. Introduction (42cf6bab313d034d:p1:3:28ab26f14024)",
+      "pdf_page": 1,
+      "printed_page": "not detected; PDF p. 1",
+      "summary": "1. Introduction Hydraulic systems are utilized in several industrial applications, including manufacturing, automobiles, and heavy machinery [1–5]. Monitoring the condition of hydraulic equipment is essential, as it can maintain high productivity and reduce the costs of system processes [6]. Three challenges to the formulation of fault detection in a hydraulic system exist. First, conducting automated and real-time fault detection without human intervention is difficult because of the time-sensitive requirements to maintain proper system functionality [7]. Second, industrial sensor data are now more abundant in sample quantity and dimension [ 8]. A hydraulic system operates with multivariate time-series data obtained from multiple sensors, so identifying errors is challenging due to complex nonlinear relationships between data. Third, real-world industrial sensors are often located within noisy environments, so the data collected from these tend to be noisy and unreliable. Noise occurs typically because of inaccuracies in sensor configurations or interference from the external environment [ 9]. Because operational decisions are made based on these sensor readings, the data must be more reliable. Therefore, a solution that addresses these challenges of fault detection in hydraulic systems Appl. Sci. 2020, 10, 5933; doi:10.3390/app10175933 www.mdpi.com/journal/applsci"
+    },
+    {
+      "section": "4",
+      "heading": "PDF p. 2: 1. Introduction (42cf6bab313d034d:p2:4:d1d826b5bbf0)",
+      "pdf_page": 2,
+      "printed_page": "2 of 19",
+      "summary": "must include establishing a real-time detection process, learning multivariate time-series sensor data, and handling noisy data. The concept of Industry 4.0 [ 10] is proposed as the current state-of-the-art among IT and manufacturing that offers enhancements in product quality, real-time decision-making, and integrated systems. Advanced technologies, such as the cloud, internet of things, and artificial intelligence, are integrated into modern manufacturing [11,12]. The cloud includes the drawback of high response times due to the long-distance transmission of massive data volumes. However, real-time responses are essential for fault detection systems. Edge computing is designed to overcome this challenge by offering computational resources near the data source resulting in decreased latency and transmission costs [13]. Cooperation between cloud and edge servers must occur for real-time fault detection in hydraulic systems [14]. For example, the cloud server can utilize offline learning, such as selecting the important data to transfer and performing model training, while the real-time intelligent service of fault detection is executed on the edge server. We propose a genetic algorithm (GA)-based feature selection method that considers feature correlations and redundancies. Sensor feature selection is incorporated to improve the fault detection model performance while simultaneously utilizing fewer data by defining which sensor data"
+    },
+    {
+      "section": "5",
+      "heading": "PDF p. 2: 1. Introduction (42cf6bab313d034d:p2:5:517d51962a2b)",
+      "pdf_page": 2,
+      "printed_page": "2 of 19",
+      "summary": "should be sent to reduce packet transmission. A GA offers an efficient solution for search without pre-training with any domain knowledge. For the fault detection model, we employ a stacked long short-term memory autoencoder (LSTM-AE) to extract features from the sequence data automatically, which performs efficiently on latent features from clean or noisy data. Finally, the pre-trained encoder is merged and re-trained with a dense layer and Softmax classifier to perform the fault detection. The main contributions of this study include the following: • We propose cooperation between cloud and edge servers to support a real-time fault detection system. The cloud performs feature selection and offline learning, and the edge computes online detection near the data source, which together reduces latency and transmission costs. • We propose a GA-based feature selection that considers correlation and redundancy to ensure the selection of features that are most important and not redundant for learning. • We propose an LSTM-AE as the fault detection model to learn the temporal relations in the time-series data and extract latent features from noisy data. In the remainder of this paper, we explain the hydraulic system fault analysis in Section 2. Next, we reviewprevious work dedicated to hydraulic system fault detection in Section 3. An elaboration of the proposed architecture and algorithm are presented in Sections 4–7. We demonstrate extensive"
+    },
+    {
+      "section": "6",
+      "heading": "PDF p. 2: 1. Introduction (42cf6bab313d034d:p2:6:a7a523ea0b67)",
+      "pdf_page": 2,
+      "printed_page": "2 of 19",
+      "summary": "experiments to measure the effectiveness of the proposed method in Section 8. Finally , our conclusions and future research directions are discussed."
+    },
+    {
+      "section": "7",
+      "heading": "PDF p. 2: 2. Hydraulic System Fault Analysis (42cf6bab313d034d:p2:7:c84ceec9cc20)",
+      "pdf_page": 2,
+      "printed_page": "2 of 19",
+      "summary": "2. Hydraulic System Fault Analysis We use the hydraulic system condition monitoring dataset available from the UC Irvine Machine Learning Repository [15], which is comprised of the primary and secondary circuits shown in Figure 1. This dataset consists of 17 sensor measurements with the details of these sensor specifications listed in Table 1. The components of the hydraulic sensor include 14 physical sensors, including six pressure sensors (PS1–PS6), four temperature sensors (TS1–TS4), two volume flow sensors (FS1–FS2), a motor power sensor (EPS1), a vibration sensor (VS1), and three virtual sensors of a computed values-efficiency factor sensor (SE), a cooling efficiency sensor (CE), and a cooling power virtual sensor (CP). In addition, the hydraulic circuit maintains other sensors, such as oil parameter monitoring (COPS) and oil particle contamination (CS and MCS). Each sensor conducts measurements during a load cycle of 60 s, with sampling rates or frequencies ranging from 1 Hz to 100 Hz. The dataset consists of 2205 load cycles or samples, with each sample having a component state label corresponding to the fault condition of the components. Table 2 describes the detailed taxonomy of the fault states for the components, which includes four fault component targets of Cooler, indicating a cooling power fault,"
+    },
+    {
+      "section": "8",
+      "heading": "PDF p. 3: 2. Hydraulic System Fault Analysis (42cf6bab313d034d:p3:8:91cd4e200bc3)",
+      "pdf_page": 3,
+      "printed_page": "3 of 19",
+      "summary": "Valve, indicating a switching fault, Pump, indicating an internal pump leakage, and Accumulator, indicating a gas leak. Each type of fault includes several classes that represent various component degradation states. Figure 1. Illustration of the hydraulic system. Table 1. Hydraulic system sensors. Sensor Description Unit Rate (Hz) Packet Size (KB) PS1-6 Pressure bar 100 47.02 EPS1 Motor power W 100 47.02 FS1-2 Volume flow L/min 10 4.84 TS1-4 Temperature °C 1 0.62 VS1 Vibration mm/s 1 0.62 CE (Virtual) Cooling efficiency % 1 0.62 CP (Virtual) Cooling power kW 1 0.62 SE (Virtual) Efficiency factor % 1 0.62 Table 2. Hydraulic fault component targets. Component Fault Condition Control Parameter States Samples Cooler (C1) Cooling power decrease Fan duty cycle of C1 100%: Full efficiency 20%: Reduced efficiency 3%: Close to total failure 732 732 741 Valve (V10) Switching degradation Switchable bypass orifices V9 100%: Optimal behavior 90%: Small lag 80%: Severe lag 73%: Close to total failure 1125 360 360 360 Pump (MP1) Internal leakage Control current of V10 0: No leakage 1: Weak leakage 2: Severe leakage 1221 492 492 Accumulator (A1–4) Gas leakage A1-4 with different pre-charge pressures 130 bar: Optimal pressure 115 bar: Slightly reduced 100 bar: Severely reduced 90 bar: Close to total failure 599 399 399 808"
+    },
+    {
+      "section": "9",
+      "heading": "PDF p. 3: 3. Related Work (42cf6bab313d034d:p3:9:31104a587917)",
+      "pdf_page": 3,
+      "printed_page": "3 of 19",
+      "summary": "3. Related Work Edge computing is a paradigm that brings computation resources to devices on the network that are closer to the data source. Edge computing is utilized for time-sensitive applications, such as"
+    },
+    {
+      "section": "10",
+      "heading": "PDF p. 4: 3. Related Work (42cf6bab313d034d:p4:10:eadb19fdd9db)",
+      "pdf_page": 4,
+      "printed_page": "4 of 19",
+      "summary": "industrial condition monitoring. Park et al. [16] proposed an edge-based fault detection using an LSTM model in an industrial robot manipulator that incorporated vibration, temperature sensors, and the use of one edge device attached to the machine and pressure sensors. Syafrudin et al. [17] proposed edge-based fault detection using density-based spatial clustering and a random forest algorithm for an automobile parts factory that employed an edge model on each workstation of the assembly line. Li et al. [18] proposed edge-based visual defect detection using a convolutional neural network (CNN) model in a tile production factory that deployed multiple cameras to capture visual information of the products [19]. These data were then sent to an edge node to inspect potential defects. Even with these approaches, there remain few studies on fault detection within the context of applications in edge computing. Several works exist that used the same data sets as in this study. Helwig et al. [15,20] convert the time domain data into frequency domain using fast fourier transform, and generate statistical features, such as the slope of the linear fit, median, variance, skewness, the position of the maximum value, and kurtosis [21]. They then calculated features for fault label correlation and selected the n features by ranking or sorting the correlation (CS). Finally, this approach applied linear discriminant analysis [22]"
+    },
+    {
+      "section": "11",
+      "heading": "PDF p. 4: 3. Related Work (42cf6bab313d034d:p4:11:089d8b0204a7)",
+      "pdf_page": 4,
+      "printed_page": "4 of 19",
+      "summary": "for the fault classification. Prakash et al. [ 23] also utilized statistical features of frequency domain data, such as mean, skewness, and kurtosis, and applied XGBoost [24] to define feature importance (XFI) and select half of the highest correlations along with a deep neural network for the classification model. In [25], the authors proposed a dimensional reduction approach with principal component analysis (PCA) [26] to transform the raw features to a fewer number of principal component features, and then classify the faults using XGBoost. Konig et al. [ 27] and Yuan et al. [28] proposed a CNN [29] as the classification model into which they directly fed the raw data because CNNs can extract features. These previous approaches include several drawbacks. First, none considered edge computing for application to hydraulic system fault detection that supports real-time detection and reduces transmission costs. Second, such statistical feature extraction, PCA, and other feature engineering methods are not suitable for real-time detection. These techniques must be applied to each new incoming sample, thereby consuming more time and computation power. Thus, directly using the raw data with less feature engineering is preferred. Third, the proposed feature selection methods, such as CS and XFI, may suffer from utilizing redundant features, as omitting redundant features would improve the model learning. Finally, noisy data in such real-world industrial environments, such as a"
+    },
+    {
+      "section": "12",
+      "heading": "PDF p. 4: 3. Related Work (42cf6bab313d034d:p4:12:d0f7111cc9a5)",
+      "pdf_page": 4,
+      "printed_page": "4 of 19",
+      "summary": "hydraulic system, are inevitable because sensors can receive external noise factors (e.g., distorted sensor sensing) or internal factors (e.g., sensor malfunction), and no previous work addressed this issue. With the aforementioned open issues, we propose cooperation between edge and cloud to ensure real-time detection and low transmission costs. Then, selecting and processing raw data with less extensive processing using the new approach of correlation and redundancy-aware feature selection (CRFS) that supports faster processing and better model learning. We overcome multivariate time-series and noisy data handling issues with an LSTM-AE fault detection model. Finally, the comparison between the prior works and our proposed method presented in Table 3. Table 3. Comparison with related works. Paper Feature Usage Feature Selection Method Fault Detection Model Temporal Learning Dimensional Reduction Denoising Helwig et al. [15] Statistical feature subset CS LDA Prakash et al. [23] Statistical feature subset XFI DNN Lei et al. [25] Transformed features PCA XGBoost Konig et al. [27] Transformed raw features - CNN Proposed Raw feature subset CRFS LSTM-AE"
+    },
+    {
+      "section": "13",
+      "heading": "PDF p. 5: 4. Real-Time Fault Detection in Edge Computing (42cf6bab313d034d:p5:13:13906c9b18f0)",
+      "pdf_page": 5,
+      "printed_page": "5 of 19",
+      "summary": "4. Real-Time Fault Detection in Edge Computing We propose a holistic framework for real-time and robust hydraulic system fault detection, as illustrated in Figure 2. The process for real-time detection is described in Algorithm 1. In lines 1–3, we conduct offline learning at the cloud server using historical data consisting of selecting the feature subsets, training the fault detection model or classifier (CLF), and deploying the model to the edge server. We use our proposed correlation and redundancy-aware feature selection to select on most relevant and less redundant features that described in detail in the Section 6. By performing the feature selection, we determine which features are essential during the fault detection process. These smaller feature subsets are directed to the edge and used for real-time detection. We pre-train an LSTM-AE, then put and tune the encoder part with a classifier layer to obtain a classifier model. These learning models will be further depicted in Section 7. By deploying the classifier model on the edge server with the features selected, the urgency of time-sensitive applications, such as fault detection, is supported. All feature data can still be sent to the cloud for collection as historical data and further analysis. Hence, the cooperation between the cloud and edge servers established in this framework provides efficient real-time fault detection for a hydraulic system. Edge layer Cloud Edge server Cloud layer Encoded features"
+    },
+    {
+      "section": "14",
+      "heading": "PDF p. 5: 4. Real-Time Fault Detection in Edge Computing (42cf6bab313d034d:p5:14:51b03a788e73)",
+      "pdf_page": 5,
+      "printed_page": "5 of 19",
+      "summary": "Classifier Outputdata t-2data t-1 Prediction Fault Normal Fault monitor Correlation-based feature selection using GA xx Windowed data (queue) Historical data Faster processing by using raw data, instead of enginereed data Real-time & robust fault detection Offline learning Real-time detection Process flow: Hydraulic sensor data in time cycle LSTM-AE has abilty to learn temporal relation and handle noisy data data t Smaller features All features Light data transfer and processing by using feature subset LSTM encoder LSTM decoder Figure 2. Architecture of the proposed real-time fault detection with edge computing. Algorithm 1 Real-time time-series fault detection. Input Historical data with all features f Output Predicted output c ⊿ Offline learning at Cloud server 1: Feature selection fs based on Algorithm 2 2: Train LSTM-AE using fs based on Algorithm 3 3: Deploy trained classifier CLF to Edge server ⊿ Real-time detection at Edge server 4: Initialize queue Q ={} with size w 5: for all incoming data x with feature subset fs do 6: Calculate mean and normalize x 7: Push x to Q 8: if number of elements in Q == w then 9: Predict Q using CLF model 10: Pop top element in Q Within a real-world scenario, the sensor data stream arrives sequentially, so these incoming data are queued, and the detection is performed on these queued elements. The window queue functions accommodate the data stream that is then fed into the LSTM model, which learns the temporal"
+    },
+    {
+      "section": "15",
+      "heading": "PDF p. 5: 4. Real-Time Fault Detection in Edge Computing (42cf6bab313d034d:p5:15:2206d671a5bc)",
+      "pdf_page": 5,
+      "printed_page": "5 of 19",
+      "summary": "relationships between these sequence data. The incoming data include the selected features resulting"
+    },
+    {
+      "section": "16",
+      "heading": "PDF p. 6: 4. Real-Time Fault Detection in Edge Computing (42cf6bab313d034d:p6:16:8e51ca6e27bc)",
+      "pdf_page": 6,
+      "printed_page": "6 of 19",
+      "summary": "from the CRFS algorithm. Therefore, our framework is suitable for general industrial systems that conduct simultaneous condition monitoring in time cycles. These processes are shown in lines 4–10."
+    },
+    {
+      "section": "17",
+      "heading": "PDF p. 6: 5. Data Pre-Processing (42cf6bab313d034d:p6:17:6481fd4c195d)",
+      "pdf_page": 6,
+      "printed_page": "6 of 19",
+      "summary": "5. Data Pre-Processing"
+    },
+    {
+      "section": "18",
+      "heading": "PDF p. 6: 5.1. Data Balancing (42cf6bab313d034d:p6:18:c6983b2d8fa6)",
+      "pdf_page": 6,
+      "printed_page": "6 of 19",
+      "summary": "5.1. Data Balancing The dataset used in this study suffers from an imbalanced class distribution over several fault types, including Valve, Pump, and Accumulator components with a ratio of normal and fault class at least 1:2 or more. An imbalanced class dataset can result in our model ignoring the learning of a minority class, thereby resulting in biased model performance [30]. Thus, we perform data balancing using a random over-sampling to duplicate samples randomly from the minority class. As a result of this pre-processing, the number of component samples becomes 741× 3 for the Cooler, 1125× 4 for the Valve, 1221× 3 for the Pump, and 808× 4 for the Accumulator."
+    },
+    {
+      "section": "19",
+      "heading": "PDF p. 6: 5.2. Mean and Normalization (42cf6bab313d034d:p6:19:f9ba5788e27c)",
+      "pdf_page": 6,
+      "printed_page": "6 of 19",
+      "summary": "5.2. Mean and Normalization Additional pre-processing steps are performed after the data are obtained at the edge server. First, the means of the data are calculated to obtain a single value over the different sampling rate data. Second, the incoming data are normalized in the range of 0–1. By normalizing all inputs to a standard scale, the network model can learn the optimal parameters for each input node more rapidly."
+    },
+    {
+      "section": "20",
+      "heading": "PDF p. 6: 5.3. Data Windowing (42cf6bab313d034d:p6:20:e8f1604bf515)",
+      "pdf_page": 6,
+      "printed_page": "6 of 19",
+      "summary": "5.3. Data Windowing Before sending the input into the fault detection model, we perform data windowing to divide and group the multivariate time-series sensor data based on the window length w,X→ X, as expressed in Equation (1). The value of w describes how many time-steps are processed, and the length of data changes from t to n = t− w + 1 sequences, as shown in Equation (2): x1 = [ x1, . . . ,xw] x2 = [ x2, . . . ,xw+1] xn = [ xn, . . . ,xt] (1) X = [ x1, x2, . . . ,xt] X = [x1, x2, . . . ,xn] (2)"
+    },
+    {
+      "section": "21",
+      "heading": "PDF p. 6: 5.4. Adding Noise (42cf6bab313d034d:p6:21:78ad3482221c)",
+      "pdf_page": 6,
+      "printed_page": "6 of 19",
+      "summary": "5.4. Adding Noise We also evaluate the robustness of our proposed method against noise as compared to the prior works described earlier. We add noise at different levels to the raw sensor data, as illustrated with the temperature sensor TS1, presented in Figure 3. Each figure shows the sensor data applied with a different noise degree in the signal-to-noise ratio ( SNR ), as defined in Equation (3), where Pnoise represents the power of the noise, and Psignal represents the power of the signal: SNR dB = 10 log10 ( Psignal Pnoise ) (3)"
+    },
+    {
+      "section": "22",
+      "heading": "PDF p. 7: 5.4. Adding Noise (42cf6bab313d034d:p7:22:a560649d77c9)",
+      "pdf_page": 7,
+      "printed_page": "7 of 19",
+      "summary": "/uni00000016/uni00000018 /uni00000017/uni00000013 /uni00000017/uni00000018 /uni00000018/uni00000013 /uni00000018/uni00000018/uni00000037/uni00000048/uni00000050/uni00000053/uni00000048/uni00000055/uni00000044/uni00000057/uni00000058/uni00000055/uni00000048/uni00000003/uni0000000b/uni00000083/uni00000026/uni0000000c /uni0000002c/uni00000051/uni00000053/uni00000058/uni00000057/uni00000003/uni00000032/uni00000055/uni0000004c/uni0000004a/uni0000004c/uni00000051/uni00000044/uni0000004f/uni0000002c/uni00000051/uni00000053/uni00000058/uni00000057/uni00000003/uni00000036/uni00000031/uni00000035/uni00000003/uni00000015/uni00000013/uni00000003/uni00000047/uni00000025/uni0000002c/uni00000051/uni00000053/uni00000058/uni00000057/uni00000003/uni00000036/uni00000031/uni00000035/uni00000003/uni00000014/uni00000018/uni00000003/uni00000047/uni00000025/uni0000002c/uni00000051/uni00000053/uni00000058/uni00000057/uni00000003/uni00000036/uni00000031/uni00000035/uni00000003/uni00000014/uni00000013/uni00000003/uni00000047/uni00000025/uni0000002c/uni00000051/uni00000053/uni00000058/uni00000057/uni00000003/uni00000036/uni00000031/uni00000035/uni00000003/uni00000018/uni00000003/uni00000047/uni00000025/uni0000002c/uni00000051/uni00000053/uni00000058/uni00000057/uni00000003/uni00000036/uni00000031/uni00000035/uni00000003/uni00000013/uni00000003/uni00000047/uni00000025 /uni00000013/uni00000014/uni00000013/uni00000013/uni00000013/uni00000015/uni00000013/uni00000013/uni00000013"
+    },
+    {
+      "section": "23",
+      "heading": "PDF p. 7: 5.4. Adding Noise (42cf6bab313d034d:p7:23:0167f91ffe7c)",
+      "pdf_page": 7,
+      "printed_page": "7 of 19",
+      "summary": "/uni00000037/uni0000004c/uni00000050/uni00000048/uni00000003/uni0000000b/uni00000056/uni0000000c /uni00000016/uni00000018 /uni00000017/uni00000013 /uni00000017/uni00000018 /uni00000018/uni00000013 /uni00000018/uni00000018/uni00000037/uni00000048/uni00000050/uni00000053/uni00000048/uni00000055/uni00000044/uni00000057/uni00000058/uni00000055/uni00000048/uni00000003/uni0000000b/uni00000083/uni00000026/uni0000000c /uni00000035/uni00000048/uni00000046/uni00000052/uni00000051/uni00000056/uni00000057/uni00000055/uni00000058/uni00000046/uni00000057/uni00000048/uni00000047/uni00000003/uni00000032/uni00000055/uni0000004c/uni0000004a/uni0000004c/uni00000051/uni00000044/uni0000004f /uni00000013/uni00000014/uni00000013/uni00000013/uni00000013/uni00000015/uni00000013/uni00000013/uni00000013 /uni00000037/uni0000004c/uni00000050/uni00000048/uni00000003/uni0000000b/uni00000056/uni0000000c /uni00000035/uni00000048/uni00000046/uni00000052/uni00000051/uni00000056/uni00000057/uni00000055/uni00000058/uni00000046/uni00000057/uni00000048/uni00000047/uni00000003/uni00000036/uni00000031/uni00000035/uni00000003/uni00000015/uni00000013/uni00000003/uni00000047/uni00000025 /uni00000013/uni00000014/uni00000013/uni00000013/uni00000013/uni00000015/uni00000013/uni00000013/uni00000013 /uni00000037/uni0000004c/uni00000050/uni00000048/uni00000003/uni0000000b/uni00000056/uni0000000c"
+    },
+    {
+      "section": "24",
+      "heading": "PDF p. 7: 5.4. Adding Noise (42cf6bab313d034d:p7:24:b10e1017fd90)",
+      "pdf_page": 7,
+      "printed_page": "7 of 19",
+      "summary": "/uni00000035/uni00000048/uni00000046/uni00000052/uni00000051/uni00000056/uni00000057/uni00000055/uni00000058/uni00000046/uni00000057/uni00000048/uni00000047/uni00000003/uni00000036/uni00000031/uni00000035/uni00000003/uni00000014/uni00000018/uni00000003/uni00000047/uni00000025 /uni00000013/uni00000014/uni00000013/uni00000013/uni00000013/uni00000015/uni00000013/uni00000013/uni00000013 /uni00000037/uni0000004c/uni00000050/uni00000048/uni00000003/uni0000000b/uni00000056/uni0000000c /uni00000035/uni00000048/uni00000046/uni00000052/uni00000051/uni00000056/uni00000057/uni00000055/uni00000058/uni00000046/uni00000057/uni00000048/uni00000047/uni00000003/uni00000036/uni00000031/uni00000035/uni00000003/uni00000014/uni00000013/uni00000003/uni00000047/uni00000025 /uni00000013/uni00000014/uni00000013/uni00000013/uni00000013/uni00000015/uni00000013/uni00000013/uni00000013 /uni00000037/uni0000004c/uni00000050/uni00000048/uni00000003/uni0000000b/uni00000056/uni0000000c /uni00000035/uni00000048/uni00000046/uni00000052/uni00000051/uni00000056/uni00000057/uni00000055/uni00000058/uni00000046/uni00000057/uni00000048/uni00000047/uni00000003/uni00000036/uni00000031/uni00000035/uni00000003/uni00000018/uni00000003/uni00000047/uni00000025 /uni00000013/uni00000014/uni00000013/uni00000013/uni00000013/uni00000015/uni00000013/uni00000013/uni00000013 /uni00000037/uni0000004c/uni00000050/uni00000048/uni00000003/uni0000000b/uni00000056/uni0000000c"
+    },
+    {
+      "section": "25",
+      "heading": "PDF p. 7: 5.4. Adding Noise (42cf6bab313d034d:p7:25:4cf092531dda)",
+      "pdf_page": 7,
+      "printed_page": "7 of 19",
+      "summary": "/uni00000035/uni00000048/uni00000046/uni00000052/uni00000051/uni00000056/uni00000057/uni00000055/uni00000058/uni00000046/uni00000057/uni00000048/uni00000047/uni00000003/uni00000036/uni00000031/uni00000035/uni00000003/uni00000013/uni00000003/uni00000047/uni00000025 Figure 3. Plots of noisy data collected at the TS1 sensor with different signal-to-noise ratios."
+    },
+    {
+      "section": "26",
+      "heading": "PDF p. 7: 6. Correlation and Redundancy-Aware Feature Selection Using a Genetic Algorithm (42cf6bab313d034d:p7:26:0c876c557610)",
+      "pdf_page": 7,
+      "printed_page": "7 of 19",
+      "summary": "6. Correlation and Redundancy-Aware Feature Selection Using a Genetic Algorithm A GA is designed to find optimal solutions within a large search space by exploiting the process of natural selection. As a GA can discover more fit solutions after each generation, it can then identify the best solution among these [31]. Thus, a GA does not require domain knowledge to assist in the search process. Three standard operators exist to regulate the population, including a selection, crossover, and mutation operator. The selection operator determines the parents from the population, and the crossover operator defines a recombination method between the parents. Then, the mutation operator defines the genetic diversity among the offspring. The GA iterations are terminated when a pre-defined stopping criterion is met, which typically is a maximum generation number. In terms of the feature selection problem, the GA considers all possible subsets of the given feature set [32]. The individual is represented as an n-bit binary string that reflects a certain feature subset. Each bit represents the elimination or inclusion of the related feature, such that 0 represents elimination, and 1 represents the inclusion of the feature. The CRFS process is presented in Algorithm 2 and follows the goal of selecting features based on their correlation. CRFS adopts the non-dominated sorting genetic algorithm (NSGA) that works"
+    },
+    {
+      "section": "27",
+      "heading": "PDF p. 7: 6. Correlation and Redundancy-Aware Feature Selection Using a Genetic Algorithm (42cf6bab313d034d:p7:27:281839311f95)",
+      "pdf_page": 7,
+      "printed_page": "7 of 19",
+      "summary": "with the multiobjective problem [33]. CRFS minimizes three objectives formulated in Equation (5). First, gcoro (x) attempts to obtain features with a high correlation to the output label, which is important for the learning process. Second, gcor f (x) maintains the selected features that have a low correlation to each other because high feature-to-feature correlations represent redundant features. Avoiding these redundant features results in fewer feature subsets, reduces model overfitting, and enables the model to identify interactions and important interrelated information better [34]. In our case, length n is 17 representing the number of all sensor features, and k is the number of features included in the solution. These objectives ensure that the selected features have a high correlation, low redundancy, and are part of a smaller feature subset. CRFS automatically defines the number of selected features because it is included in the objective. At the end of the iteration, we obtain the non-dominated individuals at the Pareto front, from which we select only one solution by first normalizing the values and then applying the weight (importance) of each objective with respect to the others. In lines 2–3 of Algorithm 2, CRFS calculates the Pearson correlation coefficient [ 35] using Equation (4), which represents the linear relationship between two variables ranging between−1 and 1."
+    },
+    {
+      "section": "28",
+      "heading": "PDF p. 7: 6. Correlation and Redundancy-Aware Feature Selection Using a Genetic Algorithm (42cf6bab313d034d:p7:28:345ee3f59687)",
+      "pdf_page": 7,
+      "printed_page": "7 of 19",
+      "summary": "The values of−1 and 1 represent a perfect relationship, while 0 indicates the absence of a relationship between the variables. We take the absolute value because 1 and−1 have the same meaning, and then we run the NSGA from lines 4 through 13. In line 14, we obtain the non-dominated individuals at the Pareto front and select the fittest one among these by scaling the objectives using Equation (6). Then, this scaled objective is applied to calculate each objective weight formulated with Equation (7), where the weight represents each objective priority. The total of the objective weights is 1, and the weighted and scaled objective score ranges between 0 and 1, as presented in Equation (8). Because this process is a minimization problem, we select the solution with the lowest objective value, as performed in lines 15–17:"
+    },
+    {
+      "section": "29",
+      "heading": "PDF p. 8: 6. Correlation and Redundancy-Aware Feature Selection Using a Genetic Algorithm (42cf6bab313d034d:p8:29:c720f8c59995)",
+      "pdf_page": 8,
+      "printed_page": "8 of 19",
+      "summary": "ρ( f1, f2) = cov( f1, f2) σf1 σf2 = ∑n i ( f1i− f1)( f2i− f2)√ ∑n i ( f1i− f1)2( f2i− f2)2 (4) minimize x gcoro (x), gcor f (x), k subject to gcoro (x) = n− k ∑ i ⏐⏐ρ( fi, o) ⏐⏐ gcor f (x) = Ck 2 ∑ i,j ⏐⏐⏐ρ( fi, fj) ⏐⏐⏐ (5) g′ i = gi− min(g) max (g)− min(g) (6) gw(x) = wcoro g′ coro (x) + wcor f g′ cor f (x) + wnb f k n (7) 0≤ gw(x), g′ coro (x), g′ cor f (x), k n≤ 1 0≤ wcoro + wcor f + wnb f≤ 1 (8) Algorithm 2 Correlation-based Feature Selection using GA. Input Set of all features f , Number of features n, Objective weights wcoro, wcor f , wnb f Output Set of selected features fs 1: for all feature f do 2: Calculate all feature-to-output correlation ρ( fi, o) 3: Calculate correlation between features ρ( fi, fj) 4: Initialize empty population P(i) and archive A(i) at generation i, where initially i = 1 5: Generate random individuals with length k to P(i) 6: Calculate objective values of each individual in P(i) 7: repeat 8: Assign Pareto rank to each individual in P(i) 9: Selecting the highest ranked individuals with ties broken by preferring large crowding distances from population P(i) into archive A(i) 10: Form a mating pool from A(i) using binary tournament selection 11: Generate P(i + 1) using crossover and mutation operator to the mating pool 12: until Maximum generation t reached 13: Get the non-dominated individuals from A(t) 14: Calculate the weighted and scaled objective of each non-dominated individual, gw(x) 15: Get the individual with lowest gw(x)"
+    },
+    {
+      "section": "30",
+      "heading": "PDF p. 8: 6. Correlation and Redundancy-Aware Feature Selection Using a Genetic Algorithm (42cf6bab313d034d:p8:30:04057f9f22a7)",
+      "pdf_page": 8,
+      "printed_page": "8 of 19",
+      "summary": "16: Get the set of selected features fs"
+    },
+    {
+      "section": "31",
+      "heading": "PDF p. 8: 7. Robust Fault Detection Using LSTM-AE (42cf6bab313d034d:p8:31:93da68e807c3)",
+      "pdf_page": 8,
+      "printed_page": "8 of 19",
+      "summary": "7. Robust Fault Detection Using LSTM-AE"
+    },
+    {
+      "section": "32",
+      "heading": "PDF p. 8: 7.1. Learning Temporal Information (42cf6bab313d034d:p8:32:c5980a948787)",
+      "pdf_page": 8,
+      "printed_page": "8 of 19",
+      "summary": "7.1. Learning Temporal Information Deep learning models have continuously advanced over many years. For applications in time-series data research, such approaches as the recurrent neural network (RNN) introduced the"
+    },
+    {
+      "section": "33",
+      "heading": "PDF p. 9: 7.1. Learning Temporal Information (42cf6bab313d034d:p9:33:7cf32d561170)",
+      "pdf_page": 9,
+      "printed_page": "9 of 19",
+      "summary": "idea of a time sequence within a neural network structure design that enables it to handle time-series data analysis [36]. The subsequent development of LSTM cells extended this capability to enable the learning of long-term dependencies through gates that control the learning process [ 37]. With the option to add or delete information from this cell state, LSTM could then solve the vanishing-gradient problem that occurs in the standard RNN [ 38]. The cell computes a hidden state, or output vector ht, of the LSTM cell, and then updates the cell state ct based on the previous cell (ct−1, ht−1) and the input sequence xt at time step t. The three gates of the input gate it, forget gate vt, and output gate ot are the key components for the LSTM in learning long-term relations through the selection of which information should be kept. These LSTM gates are represented in Equation (9) and illustrated in Figure 4. The c0 and h0 coefficients are initialized with the value of 0, and the operator◦ represents an element-wise product. The term ̃ct is the cell input activation vector, and σ and tanh are the sigmoid and hyperbolic tangent functions, respectively. The training objective is to optimize W, R, and the b parameter, where W and R are the input and recurrent cell weights, respectively, while b is the bias vector: vt = σ ( Wf xt + U f ht−1 + b f ) it = σ (Wixt + Uiht−1 + bi) ot = σ (Woxt + Uoht−1 + bo) ̃ct = tanh (Wcxt + Ucht−1 + bc) ct = ft◦ ct−1 + it◦ ̃ct ht = ot◦ tanh (ct) (9)"
+    },
+    {
+      "section": "34",
+      "heading": "PDF p. 9: 7.1. Learning Temporal Information (42cf6bab313d034d:p9:34:fb8fa0f553d2)",
+      "pdf_page": 9,
+      "printed_page": "9 of 19",
+      "summary": "X + X X σ ct-1 ht-1 xt ct ht it otc̃t σ σ vt tan h tan h Figure 4. LSTM illustration."
+    },
+    {
+      "section": "35",
+      "heading": "PDF p. 9: 7.2. Denoising and Latent Feature Extraction (42cf6bab313d034d:p9:35:d3ff5b80c115)",
+      "pdf_page": 9,
+      "printed_page": "9 of 19",
+      "summary": "7.2. Denoising and Latent Feature Extraction The schema of the proposed fault detection method is shown in Figure 5 and is presented as an LSTM-based autoencoder model or LSTM-AE. AEs are used in representation learning with the objective of reconstructing the input data x from an encoded representation. The components of the AE include an encoder eφ and a decoder dθ as expressed in Equation (10). The process of pre-training is described in Algorithm 3 with lines 4–9. The encoder focuses on the task to learn the prominent characteristics and extract the encoded features h [39]. The decoder reconstructs the input from the encoded features x′. Because the encoder returns a vector, we require a repeated vector function to convert the vector into sequence data, so that it can input into the decoder. The encoder and decoder feature a symmetric architecture. The reconstruction error measured with the mean squared error is expressed in Equation (11). The model parameter optimization is based on the error via the backpropagation algorithm. An AE can handle noisy data because it can extract latent features from the data if it is clean or noisy [40]. Our LSTM-based autoencoder basically is a sequence-to-sequence model that reconstruct time-series sequences [ 41]. The LSTM-AE provides the functionality of the"
+    },
+    {
+      "section": "36",
+      "heading": "PDF p. 10: 7.2. Denoising and Latent Feature Extraction (42cf6bab313d034d:p10:36:185d0e4d7274)",
+      "pdf_page": 10,
+      "printed_page": "10 of 19",
+      "summary": "feature extractor during the pre-training phase, which provides the initial weight to the model [42]. Therefore, the classifier has an optimized initial weight for training the model: eφ(x) = h dθ(h) = x′ (10) LAE(θ, φ) = 1 n n ∑ i=1 (xi− dθ(eφ(xi)))2 (11) y1: Fault yN: Label ... y1: Fault yN: Label ... Data windowing y1: Fault yN: Label ... Y Ŷ Actual label Predicted label Dataset x1 X X̂ Input sequence Reconstructed sequenceLoss = |X - X̂| Multivariate features LSTM cell LSTM cell ... LSTM cell LSTM cell LSTM cell LSTM cell ...... Repeated vector Encoder LSTM layer 1 Encoder LSTM layer N Dense Dense ... Dense Dense Time-distributed dense layer Window size (return vector) LSTM cell LSTM cell ... LSTM cell LSTM cell LSTM cell LSTM cell ... ... Decoder LSTM layer 1 Decoder LSTM layer N (return sequence) Encoded feature vectorx2 Label data Sequence data Autoencoder Classifier Dropout layer Loss = J(Y, Ŷ) Feature-to-feature & feature-to-label correlations Feature selectionx ... p 1 p n ... Softmax layer"
+    },
+    {
+      "section": "37",
+      "heading": "PDF p. 10: 1. Pretraining (42cf6bab313d034d:p10:37:ef4accd1d211)",
+      "pdf_page": 10,
+      "printed_page": "10 of 19",
+      "summary": "1. Pretraining (unsupervised learning)"
+    },
+    {
+      "section": "38",
+      "heading": "PDF p. 10: 2. Training and testing (42cf6bab313d034d:p10:38:da6fd29a452f)",
+      "pdf_page": 10,
+      "printed_page": "10 of 19",
+      "summary": "2. Training and testing (supervised learning) Process area: Dense layer Mean Normalization (0-1) Figure 5. Schema of the proposed fault detection method. Algorithm 3 Pre-training-Training of the LSTM-AE. Input Number of epochs, Feature selected dataX Output Trained classifier CLF 1: Calculate mean and normalize X 2: Data windowingX→ X 3: Parameter initialization θ, φ ⊿ Pre-training Autoencoder 4: Build autoencoder model AE 5: for all epochs do 6: Calculate encoder output vector h 7: Calculate reconstructed output x′ 8: Calculate reconstruction cost LAE(θ, φ) 9: Update parameter θ, φ via backpropagation ⊿ Training Classifier 10: Build CLF model from encoder and classifier layer 11: for all epochs do 12: Calculate dense layer output vector z 13: Calculate class probability s(z)i 14: Calculate classification error LCLF(θ, σ) 15: Update parameter θ, W via backpropagation"
+    },
+    {
+      "section": "39",
+      "heading": "PDF p. 10: 7.3. Fault Classification (42cf6bab313d034d:p10:39:f6e5630841b6)",
+      "pdf_page": 10,
+      "printed_page": "10 of 19",
+      "summary": "7.3. Fault Classification After pre-training the LSTM-AE, the encoder is merged and trained with a dropout layer, a fully connected, or dense layer [43], and a softmax classifier layer. The dropout is a regularization method"
+    },
+    {
+      "section": "40",
+      "heading": "PDF p. 11: 7.3. Fault Classification (42cf6bab313d034d:p11:40:aaf1f85ce4b6)",
+      "pdf_page": 11,
+      "printed_page": "11 of 19",
+      "summary": "where random neurons are ignored during training so that the network can obtain better generalization and prevent overfitting [44]. The softmax classifier layer [ 45] assigns the transformed vector into the predicted classes and its distribution. The process of training is described in Algorithm 3 with lines 10–15. This classifier model undergoes supervised training using labeled data, and a categorical cross-entropy loss [46] optimizes the dense weight and encoder parameters via the backpropagation algorithm, as expressed in Equation (14): zt = R(Wiht + bi) R(x) = max(0, x) (12) s(z)i = ezi ∑c j ezj for i = 1, . . . ,c (13) LCLF(θ, σ) =− c ∑ i yi log ( s(z)i ) (14)"
+    },
+    {
+      "section": "41",
+      "heading": "PDF p. 11: 8. Performance Evaluation (42cf6bab313d034d:p11:41:20c1658d2b90)",
+      "pdf_page": 11,
+      "printed_page": "11 of 19",
+      "summary": "8. Performance Evaluation"
+    },
+    {
+      "section": "42",
+      "heading": "PDF p. 11: 8.1. Experimental Setup (42cf6bab313d034d:p11:42:0656bfd0e26f)",
+      "pdf_page": 11,
+      "printed_page": "11 of 19",
+      "summary": "8.1. Experimental Setup We performed experiments using three devices to act as a sensor pool, edge server, and cloud server. The sensor pool sends the data to the target server, and either the edge or cloud server collects the data and performs the fault detection with the trained model. We implemented the CRFS algorithm using JmetalPy [47], and the fault detection model was implemented in Tensorflow [48] with Keras [49] for the high-level API to build the model. The experiments were evaluated through the accuracy (0–1), detection time (ms) that maintains the total of data transmission time and model prediction time, and packet size (KB). Table 4 lists the parameters considered for these experiments. Table 4. Experimental parameters. Parameter Value CRFS Population and Offspring size 100 Mutation Bit-flip (1/ n) [50] Crossover Single-point (0.9) [51] Selection Binary tournament [52] Weights wcoro = 0.4, wcor f = 0.4, wnb f = 0.2 Iterations 25,000 LSTM-AE Test data ratio 0.2 Encoder and Decoder units [64, 32, 16] and [16, 32, 64] Encoded features 8 Dense neurons 8 Dropout 0.3 Window size 3 Learning rate 0.001 Optimizer Adam [53] Batch 30 Epochs 500 Device Sensors pool Ubuntu 16, Intel i3-6x, RAM 4GB Edge server Windows 10, Intel i5-7x, RAM 4GB Cloud server Digitalocean Ubuntu 18, 1TB Transfer"
+    },
+    {
+      "section": "43",
+      "heading": "PDF p. 12: 8.2. Experiment on Feature Selection (42cf6bab313d034d:p12:43:5e66364efa36)",
+      "pdf_page": 12,
+      "printed_page": "12 of 19",
+      "summary": "8.2. Experiment on Feature Selection"
+    },
+    {
+      "section": "44",
+      "heading": "PDF p. 12: 8.2.1. Selected Features for Each Fault Type (42cf6bab313d034d:p12:44:4205ed43333b)",
+      "pdf_page": 12,
+      "printed_page": "12 of 19",
+      "summary": "8.2.1. Selected Features for Each Fault Type We evaluated the feature selection method with the results of the selected features for each fault type presented in Table 5. Figure 6 shows the non-dominated individuals that spread across the Pareto front. Among these, we selected the best according to the lowest weighted and scaled objective value. These features are those that fulfill the CRFS objectives such that they have a high correlation to the label and low redundancy with the other features. From these results, the CRFS reduces the features by 63%, from 17 initially into 5–7 features. The Cooler and Accumulator obtain the smallest number of selected features. Thus, although we did not incorporate domain knowledge of the hydraulic system and its fault correlations, the CRFS finds the sensor features that relate to a fault in certain components. The Valve and Pump components share nearly similar features, which suggests that these have a strong fault correlation. Therefore, these selected features are used for the subsequent experiment. Table 5. Selected features for each fault type. Component Selected Sensor Feature gcoro gcor f k Cooler PS5, PS6, TS1, TS2, TS4 12.127 9.958 5 Valve EPS1, FS1, PS1, PS3, PS4, SE, VS1 15.855 12.516 7 Pump EPS1, FS1, PS1, PS2, PS3, PS4, SE 14.551 13.558 7 Accumulator EPS1, PS1, PS5, PS6, CE, CP 15.723 8.736 6 gcoro 5 10 15 gcorf 0 25 50 75 k 0 5 10 15 (a) Cooler component features. gcoro 16.0 16.5 17.0gcorf 0 25 50 75 k 0 5 10"
+    },
+    {
+      "section": "45",
+      "heading": "PDF p. 12: 8.2.1. Selected Features for Each Fault Type (42cf6bab313d034d:p12:45:ba1462d4ef59)",
+      "pdf_page": 12,
+      "printed_page": "12 of 19",
+      "summary": "15 (b) Valve component features. gcoro 15 16 17gcorf 0 25 50 75 k 0 5 10 15 (c) Pump component features. gcoro 15 16 17gcorf 0 25 50 75 k 0 5 15 (d) Accumulator component features. Figure 6. Pareto front for each fault type feature selection."
+    },
+    {
+      "section": "46",
+      "heading": "PDF p. 13: 8.2.2. Performance of Server Types (42cf6bab313d034d:p13:46:be6288e7f445)",
+      "pdf_page": 13,
+      "printed_page": "13 of 19",
+      "summary": "8.2.2. Performance of Server Types We evaluated the usage of the CRFS in different architectures, with results listed in Table 6 and presented in Figure 7. The detection time by the edge server is below 30 ms, even when dealing with all features, while the detection time by the cloud server exceeds 200 ms. The packet size is calculated from the total of the selected features packet size. The Cooler component maintains the smallest packet size because its selected features are those with a small sampling rate. The difference between the detection times by the cloud is large (i.e., unstable) and of at least 10 ms, while in the edge it is at least 1–2 ms. The cloud has a high detection time because of the long-distance connection with a significant amount of data being sent. These results suggest that edge computing is a suitable architecture to apply to fault detection systems by providing computing resources near the data sources while maintaining low latency. Hence, an edge server is incorporated in the next experiment. Table 6. Performance of server types. Server Component Features Detection Time (ms) Packet Size (KB) Edge Cooler CRFS (5) 7.31 95.9 All (17) 26.74 343.78 Valve CRFS (7) 9.53 194.16 All (17) 27.63 343.78 Pump CRFS (7) 11.85 240.56 All (17) 28.21 343.78 Accumulator CRFS (6) 8.99 189.32 All (17) 27.45 343.78 Cloud Cooler CRFS (5) 152.56 95.9 All (17) 261.52 343.78 Valve CRFS (7) 168.75 194.16 All (17) 288.35 343.78 Pump CRFS (7) 180.14 240.56"
+    },
+    {
+      "section": "47",
+      "heading": "PDF p. 13: 8.2.2. Performance of Server Types (42cf6bab313d034d:p13:47:0a1ad967ad57)",
+      "pdf_page": 13,
+      "printed_page": "13 of 19",
+      "summary": "All (17) 293.11 343.78 Accumulator CRFS (6) 157.13 189.32 All (17) 272.52 343.78 3813182328Time (ms) Detection time on Edge Cooler-CRFSValve-CRFSPump-CRFSAccumulator-CRFSCooler-AllValve-AllPump-AllAccumulator-All (a) Edge server 125175225275325Time (ms) Detection time on Cloud Cooler-CRFSValve-CRFSPump-CRFSAccumulator-CRFSCooler-AllValve-AllPump-AllAccumulator-All (b) Cloud server Figure 7. Detection times by the servers."
+    },
+    {
+      "section": "48",
+      "heading": "PDF p. 13: 8.2.3. Performance of Feature Selection (42cf6bab313d034d:p13:48:49324b450eda)",
+      "pdf_page": 13,
+      "printed_page": "13 of 19",
+      "summary": "8.2.3. Performance of Feature Selection We evaluated the feature selection method on the fault detection model performance, with results listed in Table 7. Although the CRFS maintains fewer selected features, it offers similar accuracy to the model that utilizes all features. The CRFS outperforms the accuracy of CS with its larger number of"
+    },
+    {
+      "section": "49",
+      "heading": "PDF p. 14: 8.2.3. Performance of Feature Selection (42cf6bab313d034d:p14:49:ff629528a3d0)",
+      "pdf_page": 14,
+      "printed_page": "14 of 19",
+      "summary": "features. While CS maintains many features with a high correlation to the label, as seen in Figure 8, it also suffers by selecting redundant features, as also shown in Figure 9, with more green block feature-to-feature correlation indicating a high correlation between them. The CRFS maintains a high feature-to-label correlation, but also includes fewer redundant features. Thus, the CRFS should exhibit better feature learning on the model. In contrast, CS maintains a larger packet size and detection time with its larger number of selected features compared to that of CRFS. Table 7. Performance of feature selection. Component Features Accuracy Detection Time (ms) Packet Size (KB) Cooler All (17) 1 26.74 343.78 CS (9) 1 13.86 102.6 CRFS (5) 1 7.31 95.9 Valve All (17) 0.982 27.63 343.78 CS (9) 0.969 14.37 246.02 CRFS (7) 0.984 9.53 194.16 Pump All (17) 0.991 28.21 343.78 CS (9) 0.986 15.21 246.02 CRFS (7) 1 11.85 240.56 Accumulator All (17) 0.979 27.45 343.78 CS (9) 0.968 14.23 144.78 CRFS (6) 0.989 8.99 189.32 0.00 0.05 0.10 0.15 0.20 0.25 CP EPS1 PS6 PS5 CE TS2 TS4 TS1 TS3 PS1 PS2 VS1 FS2 SE FS1 PS3 PS4 (a) All (17) 0.00 0.05 0.10 0.15 0.20 0.25 CP EPS1 PS6 PS5 CE TS2 TS4 TS1 TS3 (b) CS (9) 0.00 0.05 0.10 0.15 0.20 0.25 CP EPS1 PS6 PS5 CE PS1 (c) CRFS (6) Figure 8. Feature-to-label correlation on Accumulator fault label. Higher value represents more importance. EPS1 FS1 FS2 PS1 PS2 PS3 PS4 PS5 PS6 SE TS1 TS2 TS3 TS4 VS1 CE CP EPS1 FS1 FS2 PS1 PS2 PS3 PS4 PS5 PS6 SE TS1 TS2 TS3"
+    },
+    {
+      "section": "50",
+      "heading": "PDF p. 14: 8.2.3. Performance of Feature Selection (42cf6bab313d034d:p14:50:2d34f233c3bd)",
+      "pdf_page": 14,
+      "printed_page": "14 of 19",
+      "summary": "TS4 VS1 CE CP 0.0 0.2 0.4 0.6 0.8 1.0 (a) All (17) CP EPS1 PS6 PS5 CE TS2 TS4 TS1 TS3 CPEPS1PS6PS5CETS2TS4TS1TS3 0.0 0.2 0.4 0.6 0.8 1.0 (b) CS (9) EPS1 PS1 PS5 PS6 CE CP EPS1PS1PS5PS6CECP 0.0 0.2 0.4 0.6 0.8 1.0 (c) CRFS (6) Figure 9. Feature-to-feature correlation on Accumulator fault label. Lower value represents less redundancy."
+    },
+    {
+      "section": "51",
+      "heading": "PDF p. 15: 8.3. Experiment with Fault Detection Methods (42cf6bab313d034d:p15:51:189868aa6a93)",
+      "pdf_page": 15,
+      "printed_page": "15 of 19",
+      "summary": "8.3. Experiment with Fault Detection Methods We measured the performance of our method and previous approaches spanning various noise levels, with results listed in Table 8 and presented in Figure 10. XFI, CS, and CRFS are based on a one-time analysis during offline learning that defines the selected features. CRFS maintains smaller packet sizes compared to other methods that require all features to be transmitted before they can be processed, so they have a maximum packet size of 343.78 KB. Another advantage of CRFS over XFI and CS is that defining the number of selected features is not required because this is set as an objective. CS+LDA and XFI+DNN have another drawback in that they must generate statistical features on every sample, requiring more time and computational resources. CRFS uses the raw feature subset rather than statistical features, thus CRFS can define the sensor to send only those selected features, while XFI and CS still need to retrieve all of the data to be converted into statistical features before filtering. Due to the model simplicity in CS+LDA as a traditional machine learning approach, this method could maintain the lowest detection time. XFI-XGBoost is also a lightweight model but suffers from the need to transform all features into principal components, which is time-consuming. Table 8. Comparison to previous methods. Component Method Accuracy Detection Time (ms)Original 20 dB 15 dB 10 dB 5 dB 0 dB Cooler"
+    },
+    {
+      "section": "52",
+      "heading": "PDF p. 15: 8.3. Experiment with Fault Detection Methods (42cf6bab313d034d:p15:52:2c365f68329f)",
+      "pdf_page": 15,
+      "printed_page": "15 of 19",
+      "summary": "CS+LDA 1 0.961 0.897 0.784 0.678 0.557 3.75 PCA+XGBoost 0.978 0.953 0.846 0.785 0.634 0.584 12.61 XFI+DNN 0.995 0.962 0.899 0.865 0.723 0.652 13.44 CNN 0.996 0.983 0.968 0.896 0.845 0.715 32.5 CRFS+LSTM-AE 1 0.993 0.984 0.966 0.952 0.937 7.31 Valve CS+LDA 0.941 0.917 0.855 0.714 0.623 0.540 4.64 PCA+XGBoost 0.966 0.930 0.822 0.768 0.659 0.555 11.74 XFI+DNN 0.988 0.962 0.881 0.789 0.735 0.621 12.89 CNN 1 0.975 0.933 0.824 0.765 0.672 30.15 CRFS+LSTM-AE 0.984 0.971 0.955 0.924 0.899 0.831 9.53 Pump CS+LDA 0.955 0.923 0.873 0.746 0.635 0.545 5.13 PCA+XGBoost 0.969 0.948 0.845 0.738 0.648 0.574 12.16 XFI+DNN 0.972 0.945 0.898 0.859 0.745 0.647 14.19 CNN 0.969 0.944 0.921 0.898 0.823 0.701 29.98 CRFS+LSTM-AE 1 0.981 0.951 0.933 0.911 0.885 11.85 Accumulator CS+LDA 0.947 0.887 0.846 0.747 0.634 0.521 3.61 PCA+XGBoost 0.941 0.893 0.867 0.786 0.646 0.539 12.33 XFI+DNN 0.960 0.896 0.839 0.798 0.645 0.597 15.18 CNN 0.982 0.947 0.886 0.849 0.734 0.642 31.21 CRFS+LSTM-AE 0.989 0.943 0.893 0.861 0.847 0.821 8.99 A comparison of the complexity between the deep learning-based fault detection models is listed in Table 9 and suggests that the classifier part of our proposed LSTM-AE model maintains the least number of parameters and smallest model size. Because the LSTM-AE classifier features a lower complexity than the DNN and CNN architectures used in previous works, this approach also supports"
+    },
+    {
+      "section": "53",
+      "heading": "PDF p. 15: 8.3. Experiment with Fault Detection Methods (42cf6bab313d034d:p15:53:f41c44771a17)",
+      "pdf_page": 15,
+      "printed_page": "15 of 19",
+      "summary": "real-time predictions at the edge server. The CRFS+LSTM-AE obtains the second-lowest detection time. As the detection times of every algorithm are below 50 ms, this approach enables edge computing that is capable of real-time detection. In addition, the CRFS+LSTM-AE has the smallest packet size among these experiments. The accuracy of the CRFS+LSTM-AE also outperforms the others, even when processing data with a signal-to-noise ratio of 0 dB and above. The CNN also works well in noisy data, followed by the DNN, while XGBoost and LDA do not perform well."
+    },
+    {
+      "section": "54",
+      "heading": "PDF p. 16: 8.3. Experiment with Fault Detection Methods (42cf6bab313d034d:p16:54:ae32bbb4de54)",
+      "pdf_page": 16,
+      "printed_page": "16 of 19",
+      "summary": "Table 9. Complexity of the deep learning models. Deep Learning Model Total Parameters Model Size (KB) DNN [23] 52,351 227 CNN [27] 16,189,496 63,275 LSTM-AE (CLF) 34,584 169 0.50.60.70.80.91 Original 20 dB 15 dB 10 dB 5 dB 0 dBAccuracy Cooler Faults CS+LDAPCA+XGBoostXFI+DNNCNNCRFS+LSTM-AE (a) Cooler component 0.50.60.70.80.91 Original 20 dB 15 dB 10 dB 5 dB 0 dBAccuracy Valve Faults CS+LDAPCA+XGBoostXFI+DNNCNNCRFS+LSTM-AE (b) Valve component 0.50.60.70.80.91 Original 20 dB 15 dB 10 dB 5 dB 0 dBAccuracy Pump Faults CS+LDAPCA+XGBoostXFI+DNNCNNCRFS+LSTM-AE (c) Pump component 0.50.60.70.80.91 Original 20 dB 15 dB 10 dB 5 dB 0 dBAccuracy Accumulator Fault CS+LDAPCA+XGBoostXFI+DNNCNNCRFS+LSTM-AE (d) Accumulator component Figure 10. Experiments on fault detection with multiple algorithms spanning a range of noise levels."
+    },
+    {
+      "section": "55",
+      "heading": "PDF p. 16: 9. Conclusions (42cf6bab313d034d:p16:55:7d206f3d1070)",
+      "pdf_page": 16,
+      "printed_page": "16 of 19",
+      "summary": "9. Conclusions The challenges in fault detection for hydraulic systems include maintaining real-time fault detection, learning multivariate time-series sensor data, and handling noisy data. To address these issues, we propose a real-time and robust fault detection approach through cooperation between cloud and edge servers. The cloud conducts feature selection and offline learning, while the edge processes online detection near the data source to reduce latency and transmission costs. We outline a new method leveraging GA-based feature selection to identify feature-to-label correlations and feature-to-feature redundancies. By using fewer important features that are transmitted to the edge and processed, detection time is reduced, and model performance is improved. Finally, we describe an LSTM-AE as a robust fault detection model that fully uses temporal information on time-series sensor data that is capable of handling noisy data. The experimental results suggested that our method outperforms previous approaches as we obtain lower detection times, higher accuracies, and more robust performance in the presence of noisy data. With a 63% reduction in features, from 17 to 5–7, our model still attains high accuracy above 98% while being robust to noisy data when the signal-to-noise ratio is approximately 0 dB. Our method also maintains low detection times with an average of 9.42 ms and reduces the packet size to 179.98 KB from a maximum of 343.78 KB."
+    },
+    {
+      "section": "56",
+      "heading": "PDF p. 17: 9. Conclusions (42cf6bab313d034d:p17:56:0cb35f21d6d3)",
+      "pdf_page": 17,
+      "printed_page": "17 of 19",
+      "summary": "For future work, we will first consider other deep learning models, such as CNN combined with LSTM, to offer a better learning model for spatio-temporal data. Then, we will apply this proposed method to other real-world datasets or systems. Finally, we will consider incomplete sensor data issues that could arise from hardware malfunctions or during device replacement. Author Contributions: Conceptualization, D.Z.F.; Methodology, D.Z.F.; Implementation, D.Z.F.; Validation, D.Z.F. and S.-H.C.; Formal analysis, D.Z.F. and S.-H.C.; Investigation, D.Z.F. and S.-H.C.; Resources, D.Z.F. and S.-H.C.; Data curation, D.Z.F.; Writing—original draft preparation, D.Z.F.; Writing—review and editing, D.Z.F. and S.-H.C.; Visualization, D.Z.F.; Supervision, S.-H.C.; Project administration, S.-H.C.; Funding acquisition, S.-H.C. All authors have read and agreed to the published version of the manuscript. Funding: This work was supported by the National Research Foundation of Korea(NRF) grant funded by the Korea government(MSIT) (No. 2018R1D1A1B07049355) and Institute of Information & communications Technology Planning & Evaluation(IITP) grant funded by the Korea government(MSIT) (No. 2020-0-01450, Artificial Intelligence Convergence Research Center [Pusan National University]). Conflicts of Interest: The authors declare no conflict of interest."
+    }
+  ]
+}
