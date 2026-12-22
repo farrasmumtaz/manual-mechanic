@@ -144,14 +144,39 @@ def margin_key(text):
     return re.sub(r'\b\d+\s+of\s+\d+\b', '<page>', text, flags=re.I)
 
 
-def clean_pages(raw_pages):
+def local_metadata(row, raw_pages, digest):
+    """Core bibliographic fields must occur in the PDF, not just its filename."""
+    front = '\n'.join(raw_pages[:2])
+    title = clean_line(row.get('title', ''))
+    authors = [clean_line(a) for a in re.split(r'\s+and\s+|;|,', row.get('authors', '')) if clean_line(a)]
+    year = row.get('year', '')
+    if len(normalized(title)) < 12 or normalized(title) not in normalized(front):
+        raise Quarantine('CORE_TITLE_NOT_CONFIRMED_IN_PDF')
+    if not authors or any(not normalized(a) or normalized(a) not in normalized(front) for a in authors):
+        raise Quarantine('CORE_AUTHORS_NOT_CONFIRMED_IN_PDF')
+    if not re.fullmatch(r'(?:19|20)\d{2}', year) or row.get('year_basis') == 'arxiv_identifier_year_not_publication_year' or not re.search(r'\b' + year + r'\b', front):
+        raise Quarantine('CORE_PUBLICATION_YEAR_NOT_CONFIRMED')
+    try:
+        doi = canonical_doi(row.get('doi_candidate', ''))
+        if doi not in re.sub(r'\s+', '', front).lower():
+            doi = ''
+    except Quarantine:
+        doi = ''
+    return {'doi': doi, 'source_id': 'sha256:' + digest, 'title': title, 'authors': authors, 'year': int(year),
+            'publisher': row.get('publisher_candidate') or 'Not established', 'venue': row.get('venue_candidate') or 'Not established',
+            'license': row.get('license_declared') or 'Not established', 'registry_endpoint': '',
+            'verified_at': datetime.now(timezone.utc).isoformat(), 'acceptance_policy': 'local_research',
+            'verification_scope': 'Audit core metadata matched to local PDF; license and registry not evaluated'}
+
+
+def clean_pages(raw_pages, local_research=False):
     lines = [page_lines(text) for text in raw_pages]
     margins = collections.Counter()
     for page in lines:
         visible = [l for l in page if l['text']]
         margins.update(set(margin_key(l['text']) for l in visible[:3] + visible[-3:]))
     repeated = {key for key, count in margins.items() if count >= max(3, (len(lines) + 1) // 2)}
-    abstract_seen = False
+    abstract_seen = local_research and not any(re.search(r'^Abstract\b', text, re.M | re.I) for text in raw_pages[:2])
     references_seen = False
     output = []
     for number, page in enumerate(lines, 1):
@@ -184,22 +209,28 @@ def clean_pages(raw_pages):
         output.append({'pdf_page': number, 'printed_page': printed or f'not detected; PDF p. {number}',
                        'raw_text_sha256': sha(raw_pages[number - 1]), 'raw_chars': len(raw_pages[number - 1]),
                        'lines': kept, 'removed': removed})
-    if not abstract_seen or not references_seen:
+    if (not abstract_seen or not references_seen) and not local_research:
         raise Quarantine('ABSTRACT_OR_REFERENCE_BOUNDARY_NOT_FOUND')
     if sum(len(l['text']) for p in output for l in p['lines']) < 2000:
         raise Quarantine('INSUFFICIENT_BODY_TEXT')
     for page in output:
-        if page['lines'] and sum(len(l['text']) for l in page['lines']) < 80:
+        if not local_research and page['lines'] and sum(len(l['text']) for l in page['lines']) < 80:
             raise Quarantine('SPARSE_BODY_PAGE_REQUIRES_VISUAL_REVIEW')
     return output
 
 
-def make_chunks(pages, doi, digest, target_chars=1500):
+def make_chunks(pages, doi, digest, target_chars=1500, risk_check=None):
     chunks = []
     heading = 'Abstract'
     for page in pages:
         pending = []
         for line in page['lines']:
+            if risk_check and risk_check([line]):
+                if pending:
+                    chunks.append(chunk_record(pending, page, doi, digest, heading, len(chunks) + 1))
+                    pending = []
+                chunks.append(chunk_record([line], page, doi, digest, heading, len(chunks) + 1))
+                continue
             # Bare numeric table rows and units ("100 Full efficiency", "10 Hz") are not section headings.
             if len(line['text']) < 160 and re.match(r'^(?:\d+\.|\d+(?:\.\d+)+\.?)\s+[A-Z]', line['text']):
                 if pending:
@@ -243,13 +274,15 @@ def validate_citations(chunks, raw_pages):
 
 
 def export_manifest(metadata, digest, chunks):
-    return {'slug': 'paper_' + sha(metadata['doi'])[:20], 'title': metadata['title'], 'scope': 'general',
+    local = metadata.get('acceptance_policy') == 'local_research'
+    identity = metadata['doi'] or metadata['source_id']
+    return {'slug': 'paper_' + sha(identity)[:20], 'title': metadata['title'], 'scope': 'general',
             'manufacturer': 'Not applicable: scientific research, not manufacturer documentation',
             'publisher': metadata['publisher'], 'source_host': 'doi.org (resolver; original download host not established)',
-            'document_number': metadata['doi'], 'revision': 'Not stated: publication identified by registered DOI',
-            'url': 'https://doi.org/' + metadata['doi'], 'source_sha256': digest,
-            'rights_status': 'licensed_full_text', 'applicability': [], 'bibliography': metadata,
-            'content_type': 'cleaned_licensed_source_text_not_generated_summary',
+            'document_number': identity, 'revision': 'Not stated: source identified by DOI or SHA-256',
+            'url': 'https://doi.org/' + metadata['doi'] if metadata['doi'] else 'https://manualmechanic.invalid/local-source/' + digest, 'source_sha256': digest,
+            'rights_status': 'local_research_unverified' if local else 'licensed_full_text', 'applicability': [], 'bibliography': metadata,
+            'content_type': 'local_research_source_text' if local else 'cleaned_licensed_source_text_not_generated_summary',
             'modification_notice': 'Front matter, reference section and trailing matter, repeated margins and extraction noise removed; whitespace/Unicode normalized; page-bounded chunks. Not technical approval.',
             'sections': [{'section': str(i), 'heading': f'PDF p. {c["pdf_page"]}: {c["source_heading"]} ({c["chunk_id"]})',
                           'pdf_page': c['pdf_page'], 'printed_page': c['printed_page'], 'summary': c['text']}
@@ -268,12 +301,14 @@ def within(path, root):
     return path == root or root in path.parents
 
 
-def preprocess(audit_file, corpus, out, dois=None, offline=False, all_candidates=False):
+def preprocess(audit_file, corpus, out, dois=None, offline=False, all_candidates=False, local_research=False):
     corpus, out = Path(corpus).resolve(), Path(out).resolve()
     if within(out, corpus) or within(out, (REPO / 'backend' / 'knowledge').resolve()):
         raise ValueError('Output must be isolated from source PDFs and production knowledge.')
     if all_candidates and not offline:
         raise ValueError('All-candidate processing requires offline verification evidence.')
+    if local_research and not (all_candidates and offline):
+        raise ValueError('Local research requires --all-candidates --offline.')
     requested = [canonical_doi(d) for d in (dois or [])]
     if len(set(requested)) != len(requested):
         raise ValueError('Duplicate requested DOI.')
@@ -302,6 +337,7 @@ def preprocess(audit_file, corpus, out, dois=None, offline=False, all_candidates
               'audit_manifest_sha256': sha(Path(audit_file).read_bytes()),
               'created_at': datetime.now(timezone.utc).isoformat(), 'staged': [], 'skipped': [], 'quarantined': [],
               'candidate_count': len(selected), 'duplicates_excluded': excluded,
+              'acceptance_policy': 'local_research' if local_research else 'verified_license',
               'production_ingestion': False}
     try:
         cache = out / 'verification'
@@ -321,13 +357,16 @@ def preprocess(audit_file, corpus, out, dois=None, offline=False, all_candidates
                 digest = sha(file.read_bytes())
                 if digest != row['sha256']:
                     raise Quarantine('AUDIT_HASH_MISMATCH')
-                if not doi:
+                if not doi and not local_research:
                     raise Quarantine('INVALID_OR_PLACEHOLDER_DOI' if 'PLACEHOLDER_DOI' in row.get('reasons', '') else 'CANONICAL_DOI_REQUIRED')
-                doi = canonical_doi(doi)
-                prior = next((r for r in ledger if r['doi'] == doi or r['sha256'] == digest), None)
+                if not local_research:
+                    doi = canonical_doi(doi)
+                prior = next((r for r in ledger if (doi and r['doi'] == doi) or r['sha256'] == digest), None)
                 if prior:
-                    if prior['doi'] != doi or prior['sha256'] != digest:
+                    if (not local_research and prior['doi'] != doi) or prior['sha256'] != digest:
                         raise Quarantine('DUPLICATE_IDENTITY_CONTENT_CONFLICT')
+                    if local_research and prior.get('acceptance_policy') != 'local_research':
+                        raise Quarantine('OUTPUT_ACCEPTANCE_POLICY_CONFLICT')
                     if not prior.get('artifact_sha256') or any(
                         not (out / prior['slug'] / name).is_file()
                         or sha((out / prior['slug'] / name).read_bytes()) != digest
@@ -336,15 +375,25 @@ def preprocess(audit_file, corpus, out, dois=None, offline=False, all_candidates
                         raise Quarantine('LEDGER_OUTPUT_MISSING_OR_CHANGED')
                     result['skipped'].append({'doi': doi, 'reason': 'ALREADY_STAGED_IDENTITY_AND_HASH'})
                     continue
-                record = registry_record(doi, cache, offline)
-                verify_registry_metadata(doi, record)
+                if not local_research:
+                    record = registry_record(doi, cache, offline)
+                    verify_registry_metadata(doi, record)
                 reader = PdfReader(file, strict=False)
                 if reader.is_encrypted:
                     raise Quarantine('ENCRYPTED_PDF')
                 raw_pages = [page.extract_text() or '' for page in reader.pages]
-                metadata = verify_metadata(doi, record, raw_pages)
-                pages = clean_pages(raw_pages)
-                chunks = make_chunks(pages, doi, digest)
+                metadata = local_metadata(row, raw_pages, digest) if local_research else verify_metadata(doi, record, raw_pages)
+                doi = metadata['doi']
+                pages = clean_pages(raw_pages, local_research)
+                if local_research:
+                    # Reuse the existing layout classifier; isolate risky lines from valid prose.
+                    import importlib.util
+                    spec = importlib.util.spec_from_file_location('layout_triage', Path(__file__).with_name('review-scientific-pilot.py'))
+                    layout = importlib.util.module_from_spec(spec)
+                    spec.loader.exec_module(layout)
+                    chunks = make_chunks(pages, doi, digest, risk_check=layout.page_risks)
+                else:
+                    chunks = make_chunks(pages, doi, digest)
                 validate_citations(chunks, raw_pages)
                 manifest = export_manifest(metadata, digest, chunks)
                 outputs = contract_outputs(manifest)
@@ -361,6 +410,7 @@ def preprocess(audit_file, corpus, out, dois=None, offline=False, all_candidates
                     pending.rename(dest)
                 item = {'doi': doi, 'sha256': digest, 'slug': manifest['slug'], 'source_path': row['path'],
                         'pages': len(raw_pages), 'chunks': len(chunks), 'citation_spans_checked': sum(len(c['source_spans']) for c in chunks),
+                        'acceptance_policy': 'local_research' if local_research else 'verified_license',
                         'artifact_sha256': {p.name: sha(p.read_bytes()) for p in sorted(dest.iterdir())}}
                 ledger.append(item)
                 temp_ledger = out / '.ledger.tmp'
@@ -391,11 +441,12 @@ if __name__ == '__main__':
     selection.add_argument('--doi', action='append')
     selection.add_argument('--all-candidates', action='store_true', help='Scan every unique audited candidate using offline proof.')
     parser.add_argument('--offline', action='store_true')
+    parser.add_argument('--local-research', action='store_true', help='Local core-metadata policy; no license, DOI or registry requirement.')
     args = parser.parse_args()
     if args.all_candidates and not args.offline:
         parser.error('--all-candidates requires --offline.')
     if args.doi and len(args.doi) > 5:
         parser.error('Pilot limit is five papers per invocation.')
-    report = preprocess(args.audit, args.corpus, args.out_dir, args.doi, args.offline, args.all_candidates)
+    report = preprocess(args.audit, args.corpus, args.out_dir, args.doi, args.offline, args.all_candidates, args.local_research)
     print(json.dumps(report, ensure_ascii=False))
     sys.exit(1 if report['quarantined'] else 0)

@@ -1,0 +1,1965 @@
+{
+  "scope": "general",
+  "manufacturer": "Not applicable: scientific research, not manufacturer documentation",
+  "publisher": "MDPI",
+  "source_host": "doi.org (resolver; original download host not established)",
+  "document_number": "10.3390/s23239371",
+  "revision": "Not stated: source identified by DOI or SHA-256",
+  "url": "https://doi.org/10.3390/s23239371",
+  "source_sha256": "ebf3f5344459ffeae13e430694d97a8fe3f56382ee6f9f58ab162da2029ee9f1",
+  "rights_status": "local_research_unverified",
+  "applicability": [],
+  "locations": {
+    "1 PDF p. 1: Abstract (ebf3f5344459ffea:p1:1:3068f7d21459)": {
+      "section": "1",
+      "pdf_page": 1,
+      "printed_page": "not detected; PDF p. 1"
+    },
+    "2 PDF p. 1: Abstract (ebf3f5344459ffea:p1:2:0de95d03ecd0)": {
+      "section": "2",
+      "pdf_page": 1,
+      "printed_page": "not detected; PDF p. 1"
+    },
+    "3 PDF p. 1: 1. Introduction (ebf3f5344459ffea:p1:3:fe24b3d953fe)": {
+      "section": "3",
+      "pdf_page": 1,
+      "printed_page": "not detected; PDF p. 1"
+    },
+    "4 PDF p. 2: 1. Introduction (ebf3f5344459ffea:p2:4:6d88e0312068)": {
+      "section": "4",
+      "pdf_page": 2,
+      "printed_page": "2 of 21"
+    },
+    "5 PDF p. 2: 1. Introduction (ebf3f5344459ffea:p2:5:64cc9bef149e)": {
+      "section": "5",
+      "pdf_page": 2,
+      "printed_page": "2 of 21"
+    },
+    "6 PDF p. 2: 1. Introduction (ebf3f5344459ffea:p2:6:9c47e12bf4ba)": {
+      "section": "6",
+      "pdf_page": 2,
+      "printed_page": "2 of 21"
+    },
+    "7 PDF p. 2: 1. Introduction (ebf3f5344459ffea:p2:7:98d328a114f8)": {
+      "section": "7",
+      "pdf_page": 2,
+      "printed_page": "2 of 21"
+    },
+    "8 PDF p. 3: 1. Introduction (ebf3f5344459ffea:p3:8:6f41938cf3a1)": {
+      "section": "8",
+      "pdf_page": 3,
+      "printed_page": "3 of 21"
+    },
+    "9 PDF p. 3: 1. Introduction (ebf3f5344459ffea:p3:9:b405ee977e3f)": {
+      "section": "9",
+      "pdf_page": 3,
+      "printed_page": "3 of 21"
+    },
+    "10 PDF p. 3: 1. Introduction (ebf3f5344459ffea:p3:10:9ee8288bde95)": {
+      "section": "10",
+      "pdf_page": 3,
+      "printed_page": "3 of 21"
+    },
+    "11 PDF p. 3: 1. Introduction (ebf3f5344459ffea:p3:11:0b2055f5ef42)": {
+      "section": "11",
+      "pdf_page": 3,
+      "printed_page": "3 of 21"
+    },
+    "12 PDF p. 4: 1. Introduction (ebf3f5344459ffea:p4:12:07a9a34b9da2)": {
+      "section": "12",
+      "pdf_page": 4,
+      "printed_page": "4 of 21"
+    },
+    "13 PDF p. 4: 1. The simulation model of the hydraulic multi-way valve is established, and the fault (ebf3f5344459ffea:p4:13:0f2d7671a82f)": {
+      "section": "13",
+      "pdf_page": 4,
+      "printed_page": "4 of 21"
+    },
+    "14 PDF p. 4: 2. Based on the shallow statistical features, the spatial and temporal multi-dimensional (ebf3f5344459ffea:p4:14:cbefd5ec56a2)": {
+      "section": "14",
+      "pdf_page": 4,
+      "printed_page": "4 of 21"
+    },
+    "15 PDF p. 4: 3. A fault diagnosis method for hydraulic multi-way valves based on CNN, SE, and (ebf3f5344459ffea:p4:15:80c9358040df)": {
+      "section": "15",
+      "pdf_page": 4,
+      "printed_page": "4 of 21"
+    },
+    "16 PDF p. 4: 2. Methods (ebf3f5344459ffea:p4:16:120599bacc73)": {
+      "section": "16",
+      "pdf_page": 4,
+      "printed_page": "4 of 21"
+    },
+    "17 PDF p. 4: 2. Methods (ebf3f5344459ffea:p4:17:563d5bbc91d7)": {
+      "section": "17",
+      "pdf_page": 4,
+      "printed_page": "4 of 21"
+    },
+    "18 PDF p. 4: 2. Methods (ebf3f5344459ffea:p4:18:d01b2c70b9cd)": {
+      "section": "18",
+      "pdf_page": 4,
+      "printed_page": "4 of 21"
+    },
+    "19 PDF p. 4: 2. Methods (ebf3f5344459ffea:p4:19:722e26a1bfd3)": {
+      "section": "19",
+      "pdf_page": 4,
+      "printed_page": "4 of 21"
+    },
+    "20 PDF p. 5: 2. Methods (ebf3f5344459ffea:p5:20:0d0197a7df03)": {
+      "section": "20",
+      "pdf_page": 5,
+      "printed_page": "5 of 21"
+    },
+    "21 PDF p. 5: 2. Methods (ebf3f5344459ffea:p5:21:8a98f804c30f)": {
+      "section": "21",
+      "pdf_page": 5,
+      "printed_page": "5 of 21"
+    },
+    "22 PDF p. 5: 2. Methods (ebf3f5344459ffea:p5:22:971a36bd94c9)": {
+      "section": "22",
+      "pdf_page": 5,
+      "printed_page": "5 of 21"
+    },
+    "23 PDF p. 5: 2. Methods (ebf3f5344459ffea:p5:23:8a98f804c30f)": {
+      "section": "23",
+      "pdf_page": 5,
+      "printed_page": "5 of 21"
+    },
+    "24 PDF p. 5: 2.1. Fault Sample Data Enhancement (ebf3f5344459ffea:p5:24:2e8d6a064b3c)": {
+      "section": "24",
+      "pdf_page": 5,
+      "printed_page": "5 of 21"
+    },
+    "25 PDF p. 5: 2.1. Fault Sample Data Enhancement (ebf3f5344459ffea:p5:25:99f591b835e4)": {
+      "section": "25",
+      "pdf_page": 5,
+      "printed_page": "5 of 21"
+    },
+    "26 PDF p. 5: 2.1. Fault Sample Data Enhancement (ebf3f5344459ffea:p5:26:82ca50b97a44)": {
+      "section": "26",
+      "pdf_page": 5,
+      "printed_page": "5 of 21"
+    },
+    "27 PDF p. 5: 2.2. Data Feature Extraction (ebf3f5344459ffea:p5:27:23aacda3dc8b)": {
+      "section": "27",
+      "pdf_page": 5,
+      "printed_page": "5 of 21"
+    },
+    "28 PDF p. 6: 2.2. Data Feature Extraction (ebf3f5344459ffea:p6:28:a3083bd30dd8)": {
+      "section": "28",
+      "pdf_page": 6,
+      "printed_page": "6 of 21"
+    },
+    "29 PDF p. 6: 2.2. Data Feature Extraction (ebf3f5344459ffea:p6:29:9a4a8e4603e9)": {
+      "section": "29",
+      "pdf_page": 6,
+      "printed_page": "6 of 21"
+    },
+    "30 PDF p. 6: 2.2. Data Feature Extraction (ebf3f5344459ffea:p6:30:077ddf65e011)": {
+      "section": "30",
+      "pdf_page": 6,
+      "printed_page": "6 of 21"
+    },
+    "31 PDF p. 6: 2.2. Data Feature Extraction (ebf3f5344459ffea:p6:31:ab1a60ecf77b)": {
+      "section": "31",
+      "pdf_page": 6,
+      "printed_page": "6 of 21"
+    },
+    "32 PDF p. 6: 2.3. Max-Relevance and Min-Redundancy for Feature Selection (ebf3f5344459ffea:p6:32:279d5941ad39)": {
+      "section": "32",
+      "pdf_page": 6,
+      "printed_page": "6 of 21"
+    },
+    "33 PDF p. 6: 2.3. Max-Relevance and Min-Redundancy for Feature Selection (ebf3f5344459ffea:p6:33:9ef9d82c53e1)": {
+      "section": "33",
+      "pdf_page": 6,
+      "printed_page": "6 of 21"
+    },
+    "34 PDF p. 6: 2.3. Max-Relevance and Min-Redundancy for Feature Selection (ebf3f5344459ffea:p6:34:2850dd1f9afe)": {
+      "section": "34",
+      "pdf_page": 6,
+      "printed_page": "6 of 21"
+    },
+    "35 PDF p. 6: 2.3. Max-Relevance and Min-Redundancy for Feature Selection (ebf3f5344459ffea:p6:35:be27c7179a61)": {
+      "section": "35",
+      "pdf_page": 6,
+      "printed_page": "6 of 21"
+    },
+    "36 PDF p. 6: 2.3. Max-Relevance and Min-Redundancy for Feature Selection (ebf3f5344459ffea:p6:36:1c8ee77d4eec)": {
+      "section": "36",
+      "pdf_page": 6,
+      "printed_page": "6 of 21"
+    },
+    "37 PDF p. 6: 2.3. Max-Relevance and Min-Redundancy for Feature Selection (ebf3f5344459ffea:p6:37:e6742e45dbcb)": {
+      "section": "37",
+      "pdf_page": 6,
+      "printed_page": "6 of 21"
+    },
+    "38 PDF p. 6: 2.3. Max-Relevance and Min-Redundancy for Feature Selection (ebf3f5344459ffea:p6:38:d31269395cd5)": {
+      "section": "38",
+      "pdf_page": 6,
+      "printed_page": "6 of 21"
+    },
+    "39 PDF p. 6: 2.3. Max-Relevance and Min-Redundancy for Feature Selection (ebf3f5344459ffea:p6:39:c0465aef3c99)": {
+      "section": "39",
+      "pdf_page": 6,
+      "printed_page": "6 of 21"
+    },
+    "40 PDF p. 6: 2.3. Max-Relevance and Min-Redundancy for Feature Selection (ebf3f5344459ffea:p6:40:8eacf9893982)": {
+      "section": "40",
+      "pdf_page": 6,
+      "printed_page": "6 of 21"
+    },
+    "41 PDF p. 6: 2.3. Max-Relevance and Min-Redundancy for Feature Selection (ebf3f5344459ffea:p6:41:823db9aa2cc4)": {
+      "section": "41",
+      "pdf_page": 6,
+      "printed_page": "6 of 21"
+    },
+    "42 PDF p. 6: 2.3. Max-Relevance and Min-Redundancy for Feature Selection (ebf3f5344459ffea:p6:42:9765e8737158)": {
+      "section": "42",
+      "pdf_page": 6,
+      "printed_page": "6 of 21"
+    },
+    "43 PDF p. 6: 2.3. Max-Relevance and Min-Redundancy for Feature Selection (ebf3f5344459ffea:p6:43:4df7cb08222c)": {
+      "section": "43",
+      "pdf_page": 6,
+      "printed_page": "6 of 21"
+    },
+    "44 PDF p. 6: 2.3. Max-Relevance and Min-Redundancy for Feature Selection (ebf3f5344459ffea:p6:44:2affd007a57d)": {
+      "section": "44",
+      "pdf_page": 6,
+      "printed_page": "6 of 21"
+    },
+    "45 PDF p. 6: 2.3. Max-Relevance and Min-Redundancy for Feature Selection (ebf3f5344459ffea:p6:45:73b791e61187)": {
+      "section": "45",
+      "pdf_page": 6,
+      "printed_page": "6 of 21"
+    },
+    "46 PDF p. 6: 2.3. Max-Relevance and Min-Redundancy for Feature Selection (ebf3f5344459ffea:p6:46:bad72b62bfdf)": {
+      "section": "46",
+      "pdf_page": 6,
+      "printed_page": "6 of 21"
+    },
+    "47 PDF p. 6: 2.3. Max-Relevance and Min-Redundancy for Feature Selection (ebf3f5344459ffea:p6:47:a7a8ad5ef1c4)": {
+      "section": "47",
+      "pdf_page": 6,
+      "printed_page": "6 of 21"
+    },
+    "48 PDF p. 6: 2.3. Max-Relevance and Min-Redundancy for Feature Selection (ebf3f5344459ffea:p6:48:0258f0acde76)": {
+      "section": "48",
+      "pdf_page": 6,
+      "printed_page": "6 of 21"
+    },
+    "49 PDF p. 7: 2.3. Max-Relevance and Min-Redundancy for Feature Selection (ebf3f5344459ffea:p7:49:42e540ae993e)": {
+      "section": "49",
+      "pdf_page": 7,
+      "printed_page": "7 of 21"
+    },
+    "50 PDF p. 7: 2.3. Max-Relevance and Min-Redundancy for Feature Selection (ebf3f5344459ffea:p7:50:7f406df84211)": {
+      "section": "50",
+      "pdf_page": 7,
+      "printed_page": "7 of 21"
+    },
+    "51 PDF p. 7: 2.3. Max-Relevance and Min-Redundancy for Feature Selection (ebf3f5344459ffea:p7:51:56032eeb1117)": {
+      "section": "51",
+      "pdf_page": 7,
+      "printed_page": "7 of 21"
+    },
+    "52 PDF p. 7: 2.3. Max-Relevance and Min-Redundancy for Feature Selection (ebf3f5344459ffea:p7:52:19ff672b55d4)": {
+      "section": "52",
+      "pdf_page": 7,
+      "printed_page": "7 of 21"
+    },
+    "53 PDF p. 7: 2.3. Max-Relevance and Min-Redundancy for Feature Selection (ebf3f5344459ffea:p7:53:7b7727219e96)": {
+      "section": "53",
+      "pdf_page": 7,
+      "printed_page": "7 of 21"
+    },
+    "54 PDF p. 7: 2.3. Max-Relevance and Min-Redundancy for Feature Selection (ebf3f5344459ffea:p7:54:a71915b1189e)": {
+      "section": "54",
+      "pdf_page": 7,
+      "printed_page": "7 of 21"
+    },
+    "55 PDF p. 7: 2.4. CNN Based on Attention Mechanism (ebf3f5344459ffea:p7:55:69565b660f13)": {
+      "section": "55",
+      "pdf_page": 7,
+      "printed_page": "7 of 21"
+    },
+    "56 PDF p. 7: 2.4. CNN Based on Attention Mechanism (ebf3f5344459ffea:p7:56:427045033104)": {
+      "section": "56",
+      "pdf_page": 7,
+      "printed_page": "7 of 21"
+    },
+    "57 PDF p. 7: 2.4. CNN Based on Attention Mechanism (ebf3f5344459ffea:p7:57:316b8be176ff)": {
+      "section": "57",
+      "pdf_page": 7,
+      "printed_page": "7 of 21"
+    },
+    "58 PDF p. 7: 2.4. CNN Based on Attention Mechanism (ebf3f5344459ffea:p7:58:59a2c5779bf9)": {
+      "section": "58",
+      "pdf_page": 7,
+      "printed_page": "7 of 21"
+    },
+    "59 PDF p. 7: 2.4. CNN Based on Attention Mechanism (ebf3f5344459ffea:p7:59:d2a730860961)": {
+      "section": "59",
+      "pdf_page": 7,
+      "printed_page": "7 of 21"
+    },
+    "60 PDF p. 7: 2.4. CNN Based on Attention Mechanism (ebf3f5344459ffea:p7:60:f4b07e57eef4)": {
+      "section": "60",
+      "pdf_page": 7,
+      "printed_page": "7 of 21"
+    },
+    "61 PDF p. 7: 2.4. CNN Based on Attention Mechanism (ebf3f5344459ffea:p7:61:75a422949408)": {
+      "section": "61",
+      "pdf_page": 7,
+      "printed_page": "7 of 21"
+    },
+    "62 PDF p. 7: 2.4. CNN Based on Attention Mechanism (ebf3f5344459ffea:p7:62:d9480d1bf37e)": {
+      "section": "62",
+      "pdf_page": 7,
+      "printed_page": "7 of 21"
+    },
+    "63 PDF p. 7: 2.4. CNN Based on Attention Mechanism (ebf3f5344459ffea:p7:63:9f5765cd5071)": {
+      "section": "63",
+      "pdf_page": 7,
+      "printed_page": "7 of 21"
+    },
+    "64 PDF p. 7: 2.4. CNN Based on Attention Mechanism (ebf3f5344459ffea:p7:64:08df7ff50061)": {
+      "section": "64",
+      "pdf_page": 7,
+      "printed_page": "7 of 21"
+    },
+    "65 PDF p. 7: 2.4. CNN Based on Attention Mechanism (ebf3f5344459ffea:p7:65:76dc07cc109a)": {
+      "section": "65",
+      "pdf_page": 7,
+      "printed_page": "7 of 21"
+    },
+    "66 PDF p. 7: 2.4. CNN Based on Attention Mechanism (ebf3f5344459ffea:p7:66:8387a90e9232)": {
+      "section": "66",
+      "pdf_page": 7,
+      "printed_page": "7 of 21"
+    },
+    "67 PDF p. 7: 2.4. CNN Based on Attention Mechanism (ebf3f5344459ffea:p7:67:4d60762e7814)": {
+      "section": "67",
+      "pdf_page": 7,
+      "printed_page": "7 of 21"
+    },
+    "68 PDF p. 7: 2.4. CNN Based on Attention Mechanism (ebf3f5344459ffea:p7:68:b538edaca0f4)": {
+      "section": "68",
+      "pdf_page": 7,
+      "printed_page": "7 of 21"
+    },
+    "69 PDF p. 7: 2.4. CNN Based on Attention Mechanism (ebf3f5344459ffea:p7:69:7e26d9745edf)": {
+      "section": "69",
+      "pdf_page": 7,
+      "printed_page": "7 of 21"
+    },
+    "70 PDF p. 7: 2.4. CNN Based on Attention Mechanism (ebf3f5344459ffea:p7:70:ada245b3870a)": {
+      "section": "70",
+      "pdf_page": 7,
+      "printed_page": "7 of 21"
+    },
+    "71 PDF p. 7: 2.4. CNN Based on Attention Mechanism (ebf3f5344459ffea:p7:71:b4d43badc36a)": {
+      "section": "71",
+      "pdf_page": 7,
+      "printed_page": "7 of 21"
+    },
+    "72 PDF p. 7: 2.4. CNN Based on Attention Mechanism (ebf3f5344459ffea:p7:72:11f9c2932a0f)": {
+      "section": "72",
+      "pdf_page": 7,
+      "printed_page": "7 of 21"
+    },
+    "73 PDF p. 7: 2.4. CNN Based on Attention Mechanism (ebf3f5344459ffea:p7:73:977861f1cdb2)": {
+      "section": "73",
+      "pdf_page": 7,
+      "printed_page": "7 of 21"
+    },
+    "74 PDF p. 7: 2.4. CNN Based on Attention Mechanism (ebf3f5344459ffea:p7:74:e228a7482213)": {
+      "section": "74",
+      "pdf_page": 7,
+      "printed_page": "7 of 21"
+    },
+    "75 PDF p. 7: 2.4. CNN Based on Attention Mechanism (ebf3f5344459ffea:p7:75:c36936bfcf23)": {
+      "section": "75",
+      "pdf_page": 7,
+      "printed_page": "7 of 21"
+    },
+    "76 PDF p. 7: 2.4. CNN Based on Attention Mechanism (ebf3f5344459ffea:p7:76:a5ce7394b951)": {
+      "section": "76",
+      "pdf_page": 7,
+      "printed_page": "7 of 21"
+    },
+    "77 PDF p. 7: 2.4. CNN Based on Attention Mechanism (ebf3f5344459ffea:p7:77:8deb6b3dfe18)": {
+      "section": "77",
+      "pdf_page": 7,
+      "printed_page": "7 of 21"
+    },
+    "78 PDF p. 7: 2.4. CNN Based on Attention Mechanism (ebf3f5344459ffea:p7:78:ea156102796c)": {
+      "section": "78",
+      "pdf_page": 7,
+      "printed_page": "7 of 21"
+    },
+    "79 PDF p. 7: 2.4. CNN Based on Attention Mechanism (ebf3f5344459ffea:p7:79:b5ce8cc54391)": {
+      "section": "79",
+      "pdf_page": 7,
+      "printed_page": "7 of 21"
+    },
+    "80 PDF p. 7: 2.4. CNN Based on Attention Mechanism (ebf3f5344459ffea:p7:80:a1e914120302)": {
+      "section": "80",
+      "pdf_page": 7,
+      "printed_page": "7 of 21"
+    },
+    "81 PDF p. 7: 2.4. CNN Based on Attention Mechanism (ebf3f5344459ffea:p7:81:bdeaa39f897c)": {
+      "section": "81",
+      "pdf_page": 7,
+      "printed_page": "7 of 21"
+    },
+    "82 PDF p. 7: 2.5. A Brief Introduction to GRU (ebf3f5344459ffea:p7:82:5280818ed6a9)": {
+      "section": "82",
+      "pdf_page": 7,
+      "printed_page": "7 of 21"
+    },
+    "83 PDF p. 7: 2.5. A Brief Introduction to GRU (ebf3f5344459ffea:p7:83:977861f1cdb2)": {
+      "section": "83",
+      "pdf_page": 7,
+      "printed_page": "7 of 21"
+    },
+    "84 PDF p. 8: 2.5. A Brief Introduction to GRU (ebf3f5344459ffea:p8:84:bfe3081abdab)": {
+      "section": "84",
+      "pdf_page": 8,
+      "printed_page": "8 of 21"
+    },
+    "85 PDF p. 8: 2.5. A Brief Introduction to GRU (ebf3f5344459ffea:p8:85:ad2607b12536)": {
+      "section": "85",
+      "pdf_page": 8,
+      "printed_page": "8 of 21"
+    },
+    "86 PDF p. 8: 2.5. A Brief Introduction to GRU (ebf3f5344459ffea:p8:86:76869e866777)": {
+      "section": "86",
+      "pdf_page": 8,
+      "printed_page": "8 of 21"
+    },
+    "87 PDF p. 8: 2.5. A Brief Introduction to GRU (ebf3f5344459ffea:p8:87:be27c7179a61)": {
+      "section": "87",
+      "pdf_page": 8,
+      "printed_page": "8 of 21"
+    },
+    "88 PDF p. 8: 2.5. A Brief Introduction to GRU (ebf3f5344459ffea:p8:88:3762bf925b6f)": {
+      "section": "88",
+      "pdf_page": 8,
+      "printed_page": "8 of 21"
+    },
+    "89 PDF p. 8: 2.5. A Brief Introduction to GRU (ebf3f5344459ffea:p8:89:fcb5f40df9be)": {
+      "section": "89",
+      "pdf_page": 8,
+      "printed_page": "8 of 21"
+    },
+    "90 PDF p. 8: 2.5. A Brief Introduction to GRU (ebf3f5344459ffea:p8:90:be27c7179a61)": {
+      "section": "90",
+      "pdf_page": 8,
+      "printed_page": "8 of 21"
+    },
+    "91 PDF p. 8: 2.5. A Brief Introduction to GRU (ebf3f5344459ffea:p8:91:b2783091a3e9)": {
+      "section": "91",
+      "pdf_page": 8,
+      "printed_page": "8 of 21"
+    },
+    "92 PDF p. 8: 2.5. A Brief Introduction to GRU (ebf3f5344459ffea:p8:92:374a2b2e3a9d)": {
+      "section": "92",
+      "pdf_page": 8,
+      "printed_page": "8 of 21"
+    },
+    "93 PDF p. 8: 2.5. A Brief Introduction to GRU (ebf3f5344459ffea:p8:93:bb8416bd2b58)": {
+      "section": "93",
+      "pdf_page": 8,
+      "printed_page": "8 of 21"
+    },
+    "94 PDF p. 8: 2.5. A Brief Introduction to GRU (ebf3f5344459ffea:p8:94:e7f4e4e7b91a)": {
+      "section": "94",
+      "pdf_page": 8,
+      "printed_page": "8 of 21"
+    },
+    "95 PDF p. 8: 2.5. A Brief Introduction to GRU (ebf3f5344459ffea:p8:95:549026cef245)": {
+      "section": "95",
+      "pdf_page": 8,
+      "printed_page": "8 of 21"
+    },
+    "96 PDF p. 8: 2.5. A Brief Introduction to GRU (ebf3f5344459ffea:p8:96:37d0f4df97aa)": {
+      "section": "96",
+      "pdf_page": 8,
+      "printed_page": "8 of 21"
+    },
+    "97 PDF p. 8: 2.5. A Brief Introduction to GRU (ebf3f5344459ffea:p8:97:026e832cd210)": {
+      "section": "97",
+      "pdf_page": 8,
+      "printed_page": "8 of 21"
+    },
+    "98 PDF p. 8: 2.5. A Brief Introduction to GRU (ebf3f5344459ffea:p8:98:f656a9bcaee2)": {
+      "section": "98",
+      "pdf_page": 8,
+      "printed_page": "8 of 21"
+    },
+    "99 PDF p. 8: 2.5. A Brief Introduction to GRU (ebf3f5344459ffea:p8:99:e33a219f0048)": {
+      "section": "99",
+      "pdf_page": 8,
+      "printed_page": "8 of 21"
+    },
+    "100 PDF p. 8: 2.5. A Brief Introduction to GRU (ebf3f5344459ffea:p8:100:7bce856d9a20)": {
+      "section": "100",
+      "pdf_page": 8,
+      "printed_page": "8 of 21"
+    },
+    "101 PDF p. 8: 2.5. A Brief Introduction to GRU (ebf3f5344459ffea:p8:101:5565ddeed8e9)": {
+      "section": "101",
+      "pdf_page": 8,
+      "printed_page": "8 of 21"
+    },
+    "102 PDF p. 8: 2.5. A Brief Introduction to GRU (ebf3f5344459ffea:p8:102:9c45be56106f)": {
+      "section": "102",
+      "pdf_page": 8,
+      "printed_page": "8 of 21"
+    },
+    "103 PDF p. 8: 2.5. A Brief Introduction to GRU (ebf3f5344459ffea:p8:103:a56e87c869fc)": {
+      "section": "103",
+      "pdf_page": 8,
+      "printed_page": "8 of 21"
+    },
+    "104 PDF p. 8: 2.5. A Brief Introduction to GRU (ebf3f5344459ffea:p8:104:dc77db83de98)": {
+      "section": "104",
+      "pdf_page": 8,
+      "printed_page": "8 of 21"
+    },
+    "105 PDF p. 8: 2.5. A Brief Introduction to GRU (ebf3f5344459ffea:p8:105:9fa18c81db38)": {
+      "section": "105",
+      "pdf_page": 8,
+      "printed_page": "8 of 21"
+    },
+    "106 PDF p. 8: 2.5. A Brief Introduction to GRU (ebf3f5344459ffea:p8:106:239d2301fd5e)": {
+      "section": "106",
+      "pdf_page": 8,
+      "printed_page": "8 of 21"
+    },
+    "107 PDF p. 8: 2.5. A Brief Introduction to GRU (ebf3f5344459ffea:p8:107:625fe8ebfa3a)": {
+      "section": "107",
+      "pdf_page": 8,
+      "printed_page": "8 of 21"
+    },
+    "108 PDF p. 8: 2.5. A Brief Introduction to GRU (ebf3f5344459ffea:p8:108:e06a4c06844e)": {
+      "section": "108",
+      "pdf_page": 8,
+      "printed_page": "8 of 21"
+    },
+    "109 PDF p. 9: 3. Obtained Fault Data (ebf3f5344459ffea:p9:109:804412b22f1b)": {
+      "section": "109",
+      "pdf_page": 9,
+      "printed_page": "9 of 21"
+    },
+    "110 PDF p. 9: 3.1. Case1: Simulation and Experiment of the Hydraulic Multi-Way Valve (ebf3f5344459ffea:p9:110:914216ad021d)": {
+      "section": "110",
+      "pdf_page": 9,
+      "printed_page": "9 of 21"
+    },
+    "111 PDF p. 9: 3.1.1. Simulation Model (ebf3f5344459ffea:p9:111:641b505226e8)": {
+      "section": "111",
+      "pdf_page": 9,
+      "printed_page": "9 of 21"
+    },
+    "112 PDF p. 9: 3.1.1. Simulation Model (ebf3f5344459ffea:p9:112:eac70fd20a91)": {
+      "section": "112",
+      "pdf_page": 9,
+      "printed_page": "9 of 21"
+    },
+    "113 PDF p. 9: 3.1.1. Simulation Model (ebf3f5344459ffea:p9:113:64b96214b4c9)": {
+      "section": "113",
+      "pdf_page": 9,
+      "printed_page": "9 of 21"
+    },
+    "114 PDF p. 9: 3.1.1. Simulation Model (ebf3f5344459ffea:p9:114:26c461901dc8)": {
+      "section": "114",
+      "pdf_page": 9,
+      "printed_page": "9 of 21"
+    },
+    "115 PDF p. 9: 3.1.1. Simulation Model (ebf3f5344459ffea:p9:115:4cec9bc50b64)": {
+      "section": "115",
+      "pdf_page": 9,
+      "printed_page": "9 of 21"
+    },
+    "116 PDF p. 9: 3.1.1. Simulation Model (ebf3f5344459ffea:p9:116:83c59489d034)": {
+      "section": "116",
+      "pdf_page": 9,
+      "printed_page": "9 of 21"
+    },
+    "117 PDF p. 9: 3.1.1. Simulation Model (ebf3f5344459ffea:p9:117:6baa5191776f)": {
+      "section": "117",
+      "pdf_page": 9,
+      "printed_page": "9 of 21"
+    },
+    "118 PDF p. 9: 3.1.1. Simulation Model (ebf3f5344459ffea:p9:118:ac845b1cf0f4)": {
+      "section": "118",
+      "pdf_page": 9,
+      "printed_page": "9 of 21"
+    },
+    "119 PDF p. 9: 3.1.1. Simulation Model (ebf3f5344459ffea:p9:119:f365c1f13968)": {
+      "section": "119",
+      "pdf_page": 9,
+      "printed_page": "9 of 21"
+    },
+    "120 PDF p. 9: 3.1.1. Simulation Model (ebf3f5344459ffea:p9:120:c96d30ffbcce)": {
+      "section": "120",
+      "pdf_page": 9,
+      "printed_page": "9 of 21"
+    },
+    "121 PDF p. 9: 3.1.1. Simulation Model (ebf3f5344459ffea:p9:121:6e7c9fa57629)": {
+      "section": "121",
+      "pdf_page": 9,
+      "printed_page": "9 of 21"
+    },
+    "122 PDF p. 9: 3.1.1. Simulation Model (ebf3f5344459ffea:p9:122:08ecc4485b17)": {
+      "section": "122",
+      "pdf_page": 9,
+      "printed_page": "9 of 21"
+    },
+    "123 PDF p. 9: 3.1.1. Simulation Model (ebf3f5344459ffea:p9:123:f7f9f9a85ff0)": {
+      "section": "123",
+      "pdf_page": 9,
+      "printed_page": "9 of 21"
+    },
+    "124 PDF p. 9: 3.1.1. Simulation Model (ebf3f5344459ffea:p9:124:ff092fad4541)": {
+      "section": "124",
+      "pdf_page": 9,
+      "printed_page": "9 of 21"
+    },
+    "125 PDF p. 9: 3.1.1. Simulation Model (ebf3f5344459ffea:p9:125:9158c49e962d)": {
+      "section": "125",
+      "pdf_page": 9,
+      "printed_page": "9 of 21"
+    },
+    "126 PDF p. 10: 3.1.1. Simulation Model (ebf3f5344459ffea:p10:126:26c461901dc8)": {
+      "section": "126",
+      "pdf_page": 10,
+      "printed_page": "10 of 21"
+    },
+    "127 PDF p. 10: 3.1.1. Simulation Model (ebf3f5344459ffea:p10:127:4cec9bc50b64)": {
+      "section": "127",
+      "pdf_page": 10,
+      "printed_page": "10 of 21"
+    },
+    "128 PDF p. 10: 3.1.1. Simulation Model (ebf3f5344459ffea:p10:128:83c59489d034)": {
+      "section": "128",
+      "pdf_page": 10,
+      "printed_page": "10 of 21"
+    },
+    "129 PDF p. 10: 3.1.1. Simulation Model (ebf3f5344459ffea:p10:129:6baa5191776f)": {
+      "section": "129",
+      "pdf_page": 10,
+      "printed_page": "10 of 21"
+    },
+    "130 PDF p. 10: 3.1.1. Simulation Model (ebf3f5344459ffea:p10:130:ac845b1cf0f4)": {
+      "section": "130",
+      "pdf_page": 10,
+      "printed_page": "10 of 21"
+    },
+    "131 PDF p. 10: 3.1.1. Simulation Model (ebf3f5344459ffea:p10:131:f365c1f13968)": {
+      "section": "131",
+      "pdf_page": 10,
+      "printed_page": "10 of 21"
+    },
+    "132 PDF p. 10: 3.1.1. Simulation Model (ebf3f5344459ffea:p10:132:6baa5191776f)": {
+      "section": "132",
+      "pdf_page": 10,
+      "printed_page": "10 of 21"
+    },
+    "133 PDF p. 10: 3.1.1. Simulation Model (ebf3f5344459ffea:p10:133:ac845b1cf0f4)": {
+      "section": "133",
+      "pdf_page": 10,
+      "printed_page": "10 of 21"
+    },
+    "134 PDF p. 10: 3.1.1. Simulation Model (ebf3f5344459ffea:p10:134:57dedc1189b2)": {
+      "section": "134",
+      "pdf_page": 10,
+      "printed_page": "10 of 21"
+    },
+    "135 PDF p. 10: 3.1.1. Simulation Model (ebf3f5344459ffea:p10:135:24311af99e58)": {
+      "section": "135",
+      "pdf_page": 10,
+      "printed_page": "10 of 21"
+    },
+    "136 PDF p. 10: 3.1.1. Simulation Model (ebf3f5344459ffea:p10:136:41e33a4c3ce0)": {
+      "section": "136",
+      "pdf_page": 10,
+      "printed_page": "10 of 21"
+    },
+    "137 PDF p. 10: 3.1.1. Simulation Model (ebf3f5344459ffea:p10:137:982af8ce5916)": {
+      "section": "137",
+      "pdf_page": 10,
+      "printed_page": "10 of 21"
+    },
+    "138 PDF p. 10: 3.1.1. Simulation Model (ebf3f5344459ffea:p10:138:3f594dce4d05)": {
+      "section": "138",
+      "pdf_page": 10,
+      "printed_page": "10 of 21"
+    },
+    "139 PDF p. 10: 3.1.1. Simulation Model (ebf3f5344459ffea:p10:139:6eac801202c9)": {
+      "section": "139",
+      "pdf_page": 10,
+      "printed_page": "10 of 21"
+    },
+    "140 PDF p. 10: 3.1.1. Simulation Model (ebf3f5344459ffea:p10:140:48dd7506ee9f)": {
+      "section": "140",
+      "pdf_page": 10,
+      "printed_page": "10 of 21"
+    },
+    "141 PDF p. 10: 3.1.1. Simulation Model (ebf3f5344459ffea:p10:141:41bc7b0a9de2)": {
+      "section": "141",
+      "pdf_page": 10,
+      "printed_page": "10 of 21"
+    },
+    "142 PDF p. 10: 3.1.2. Fault Models (ebf3f5344459ffea:p10:142:97e86f3ad2cf)": {
+      "section": "142",
+      "pdf_page": 10,
+      "printed_page": "10 of 21"
+    },
+    "143 PDF p. 10: 3.1.2. Fault Models (ebf3f5344459ffea:p10:143:3f594dce4d05)": {
+      "section": "143",
+      "pdf_page": 10,
+      "printed_page": "10 of 21"
+    },
+    "144 PDF p. 10: 3.1.2. Fault Models (ebf3f5344459ffea:p10:144:5f48452c9de3)": {
+      "section": "144",
+      "pdf_page": 10,
+      "printed_page": "10 of 21"
+    },
+    "145 PDF p. 10: 3.1.2. Fault Models (ebf3f5344459ffea:p10:145:6c430a2de601)": {
+      "section": "145",
+      "pdf_page": 10,
+      "printed_page": "10 of 21"
+    },
+    "146 PDF p. 10: 3.1.2. Fault Models (ebf3f5344459ffea:p10:146:c5a2ce50d072)": {
+      "section": "146",
+      "pdf_page": 10,
+      "printed_page": "10 of 21"
+    },
+    "147 PDF p. 11: 3.1.2. Fault Models (ebf3f5344459ffea:p11:147:ba3a59c6aa5b)": {
+      "section": "147",
+      "pdf_page": 11,
+      "printed_page": "11 of 21"
+    },
+    "148 PDF p. 11: 3.1.2. Fault Models (ebf3f5344459ffea:p11:148:41e33a4c3ce0)": {
+      "section": "148",
+      "pdf_page": 11,
+      "printed_page": "11 of 21"
+    },
+    "149 PDF p. 11: 3.1.2. Fault Models (ebf3f5344459ffea:p11:149:982af8ce5916)": {
+      "section": "149",
+      "pdf_page": 11,
+      "printed_page": "11 of 21"
+    },
+    "150 PDF p. 11: 3.1.2. Fault Models (ebf3f5344459ffea:p11:150:3f594dce4d05)": {
+      "section": "150",
+      "pdf_page": 11,
+      "printed_page": "11 of 21"
+    },
+    "151 PDF p. 11: 3.1.2. Fault Models (ebf3f5344459ffea:p11:151:6eac801202c9)": {
+      "section": "151",
+      "pdf_page": 11,
+      "printed_page": "11 of 21"
+    },
+    "152 PDF p. 11: 3.1.2. Fault Models (ebf3f5344459ffea:p11:152:48dd7506ee9f)": {
+      "section": "152",
+      "pdf_page": 11,
+      "printed_page": "11 of 21"
+    },
+    "153 PDF p. 11: 3.1.2. Fault Models (ebf3f5344459ffea:p11:153:41bc7b0a9de2)": {
+      "section": "153",
+      "pdf_page": 11,
+      "printed_page": "11 of 21"
+    },
+    "154 PDF p. 11: 3.1.2. Fault Models (ebf3f5344459ffea:p11:154:97e86f3ad2cf)": {
+      "section": "154",
+      "pdf_page": 11,
+      "printed_page": "11 of 21"
+    },
+    "155 PDF p. 11: 3.1.2. Fault Models (ebf3f5344459ffea:p11:155:51ccf7401453)": {
+      "section": "155",
+      "pdf_page": 11,
+      "printed_page": "11 of 21"
+    },
+    "156 PDF p. 11: 3.1.2. Fault Models (ebf3f5344459ffea:p11:156:8e2ca9db17ba)": {
+      "section": "156",
+      "pdf_page": 11,
+      "printed_page": "11 of 21"
+    },
+    "157 PDF p. 11: 3.1.2. Fault Models (ebf3f5344459ffea:p11:157:352a4aaee9da)": {
+      "section": "157",
+      "pdf_page": 11,
+      "printed_page": "11 of 21"
+    },
+    "158 PDF p. 11: 3.1.2. Fault Models (ebf3f5344459ffea:p11:158:eb7c96792309)": {
+      "section": "158",
+      "pdf_page": 11,
+      "printed_page": "11 of 21"
+    },
+    "159 PDF p. 11: 3.1.2. Fault Models (ebf3f5344459ffea:p11:159:5cd4a26e4d01)": {
+      "section": "159",
+      "pdf_page": 11,
+      "printed_page": "11 of 21"
+    },
+    "160 PDF p. 11: 3.1.3. Simulated Fault Data (ebf3f5344459ffea:p11:160:c47cf3934fcd)": {
+      "section": "160",
+      "pdf_page": 11,
+      "printed_page": "11 of 21"
+    },
+    "161 PDF p. 11: 3.1.3. Simulated Fault Data (ebf3f5344459ffea:p11:161:26714fcad2cd)": {
+      "section": "161",
+      "pdf_page": 11,
+      "printed_page": "11 of 21"
+    },
+    "162 PDF p. 11: 3.1.3. Simulated Fault Data (ebf3f5344459ffea:p11:162:4f988bd1a706)": {
+      "section": "162",
+      "pdf_page": 11,
+      "printed_page": "11 of 21"
+    },
+    "163 PDF p. 11: 3.1.3. Simulated Fault Data (ebf3f5344459ffea:p11:163:4834facc83f4)": {
+      "section": "163",
+      "pdf_page": 11,
+      "printed_page": "11 of 21"
+    },
+    "164 PDF p. 12: 3.1.3. Simulated Fault Data (ebf3f5344459ffea:p12:164:feb3eba9e572)": {
+      "section": "164",
+      "pdf_page": 12,
+      "printed_page": "12 of 21"
+    },
+    "165 PDF p. 12: 3.1.3. Simulated Fault Data (ebf3f5344459ffea:p12:165:579758e48954)": {
+      "section": "165",
+      "pdf_page": 12,
+      "printed_page": "12 of 21"
+    },
+    "166 PDF p. 12: 3.1.3. Simulated Fault Data (ebf3f5344459ffea:p12:166:eb7c96792309)": {
+      "section": "166",
+      "pdf_page": 12,
+      "printed_page": "12 of 21"
+    },
+    "167 PDF p. 12: 3.1.3. Simulated Fault Data (ebf3f5344459ffea:p12:167:49bcc3d1c773)": {
+      "section": "167",
+      "pdf_page": 12,
+      "printed_page": "12 of 21"
+    },
+    "168 PDF p. 12: 3.1.3. Simulated Fault Data (ebf3f5344459ffea:p12:168:496cf8d1a794)": {
+      "section": "168",
+      "pdf_page": 12,
+      "printed_page": "12 of 21"
+    },
+    "169 PDF p. 12: 3.1.3. Simulated Fault Data (ebf3f5344459ffea:p12:169:2de1676ab598)": {
+      "section": "169",
+      "pdf_page": 12,
+      "printed_page": "12 of 21"
+    },
+    "170 PDF p. 12: 3.1.3. Simulated Fault Data (ebf3f5344459ffea:p12:170:81f5442b4680)": {
+      "section": "170",
+      "pdf_page": 12,
+      "printed_page": "12 of 21"
+    },
+    "171 PDF p. 12: 3.1.3. Simulated Fault Data (ebf3f5344459ffea:p12:171:dafc680683c5)": {
+      "section": "171",
+      "pdf_page": 12,
+      "printed_page": "12 of 21"
+    },
+    "172 PDF p. 12: 3.2. Case2: Experiment of the Hydraulic Directional Valve (ebf3f5344459ffea:p12:172:678665fa38cd)": {
+      "section": "172",
+      "pdf_page": 12,
+      "printed_page": "12 of 21"
+    },
+    "173 PDF p. 12: 3.2.1. Working Principle (ebf3f5344459ffea:p12:173:7b43c6ee1a07)": {
+      "section": "173",
+      "pdf_page": 12,
+      "printed_page": "12 of 21"
+    },
+    "174 PDF p. 12: 3.2.1. Working Principle (ebf3f5344459ffea:p12:174:dafc680683c5)": {
+      "section": "174",
+      "pdf_page": 12,
+      "printed_page": "12 of 21"
+    },
+    "175 PDF p. 12: 3.2. Case2: Experiment of the Hydraulic Directional Valve (ebf3f5344459ffea:p12:175:678665fa38cd)": {
+      "section": "175",
+      "pdf_page": 12,
+      "printed_page": "12 of 21"
+    },
+    "176 PDF p. 12: 3.2.1. Working Principle (ebf3f5344459ffea:p12:176:aac4be7ceab8)": {
+      "section": "176",
+      "pdf_page": 12,
+      "printed_page": "12 of 21"
+    },
+    "177 PDF p. 12: 3.2.1. Working Principle (ebf3f5344459ffea:p12:177:a469fac497fc)": {
+      "section": "177",
+      "pdf_page": 12,
+      "printed_page": "12 of 21"
+    },
+    "178 PDF p. 12: 3.2.1. Working Principle (ebf3f5344459ffea:p12:178:f698bc642fcb)": {
+      "section": "178",
+      "pdf_page": 12,
+      "printed_page": "12 of 21"
+    },
+    "179 PDF p. 12: 3.2.1. Working Principle (ebf3f5344459ffea:p12:179:1e0eaf566c9c)": {
+      "section": "179",
+      "pdf_page": 12,
+      "printed_page": "12 of 21"
+    },
+    "180 PDF p. 12: 3.2.1. Working Principle (ebf3f5344459ffea:p12:180:7a51a1b1b741)": {
+      "section": "180",
+      "pdf_page": 12,
+      "printed_page": "12 of 21"
+    },
+    "181 PDF p. 12: 3.2.1. Working Principle (ebf3f5344459ffea:p12:181:33561be4fc7f)": {
+      "section": "181",
+      "pdf_page": 12,
+      "printed_page": "12 of 21"
+    },
+    "182 PDF p. 12: 3.2.2. Fault Models (ebf3f5344459ffea:p12:182:e032f4c5f704)": {
+      "section": "182",
+      "pdf_page": 12,
+      "printed_page": "12 of 21"
+    },
+    "183 PDF p. 12: 3.2.2. Fault Models (ebf3f5344459ffea:p12:183:a0d01dc2075e)": {
+      "section": "183",
+      "pdf_page": 12,
+      "printed_page": "12 of 21"
+    },
+    "184 PDF p. 12: 3.2.2. Fault Models (ebf3f5344459ffea:p12:184:9e9522dd119b)": {
+      "section": "184",
+      "pdf_page": 12,
+      "printed_page": "12 of 21"
+    },
+    "185 PDF p. 12: 3.2.3. Fault Data (ebf3f5344459ffea:p12:185:081cd5bdd8d3)": {
+      "section": "185",
+      "pdf_page": 12,
+      "printed_page": "12 of 21"
+    },
+    "186 PDF p. 12: 3.2.3. Fault Data (ebf3f5344459ffea:p12:186:33561be4fc7f)": {
+      "section": "186",
+      "pdf_page": 12,
+      "printed_page": "12 of 21"
+    },
+    "187 PDF p. 12: 3.2.2. Fault Models (ebf3f5344459ffea:p12:187:b3ba4e74ea99)": {
+      "section": "187",
+      "pdf_page": 12,
+      "printed_page": "12 of 21"
+    },
+    "188 PDF p. 12: 3.2.2. Fault Models (ebf3f5344459ffea:p12:188:089f3a7ae9b0)": {
+      "section": "188",
+      "pdf_page": 12,
+      "printed_page": "12 of 21"
+    },
+    "189 PDF p. 12: 3.2.2. Fault Models (ebf3f5344459ffea:p12:189:e93723912ea4)": {
+      "section": "189",
+      "pdf_page": 12,
+      "printed_page": "12 of 21"
+    },
+    "190 PDF p. 13: 3.2.2. Fault Models (ebf3f5344459ffea:p13:190:a0d01dc2075e)": {
+      "section": "190",
+      "pdf_page": 13,
+      "printed_page": "13 of 21"
+    },
+    "191 PDF p. 13: 3.2.2. Fault Models (ebf3f5344459ffea:p13:191:9e9522dd119b)": {
+      "section": "191",
+      "pdf_page": 13,
+      "printed_page": "13 of 21"
+    },
+    "192 PDF p. 13: 3.2.3. Fault Data (ebf3f5344459ffea:p13:192:fc2d7f4d7094)": {
+      "section": "192",
+      "pdf_page": 13,
+      "printed_page": "13 of 21"
+    },
+    "193 PDF p. 13: 3.2.3. Fault Data (ebf3f5344459ffea:p13:193:bd4d0d23d422)": {
+      "section": "193",
+      "pdf_page": 13,
+      "printed_page": "13 of 21"
+    },
+    "194 PDF p. 13: 3.2.3. Fault Data (ebf3f5344459ffea:p13:194:a61e1a1048aa)": {
+      "section": "194",
+      "pdf_page": 13,
+      "printed_page": "13 of 21"
+    },
+    "195 PDF p. 13: 3.2.3. Fault Data (ebf3f5344459ffea:p13:195:949f1b90f796)": {
+      "section": "195",
+      "pdf_page": 13,
+      "printed_page": "13 of 21"
+    },
+    "196 PDF p. 13: 3.2.3. Fault Data (ebf3f5344459ffea:p13:196:1e0eaf566c9c)": {
+      "section": "196",
+      "pdf_page": 13,
+      "printed_page": "13 of 21"
+    },
+    "197 PDF p. 13: 3.2.3. Fault Data (ebf3f5344459ffea:p13:197:7a51a1b1b741)": {
+      "section": "197",
+      "pdf_page": 13,
+      "printed_page": "13 of 21"
+    },
+    "198 PDF p. 13: 3.2.3. Fault Data (ebf3f5344459ffea:p13:198:33561be4fc7f)": {
+      "section": "198",
+      "pdf_page": 13,
+      "printed_page": "13 of 21"
+    },
+    "199 PDF p. 13: 3.2.2. Fault Models (ebf3f5344459ffea:p13:199:e032f4c5f704)": {
+      "section": "199",
+      "pdf_page": 13,
+      "printed_page": "13 of 21"
+    },
+    "200 PDF p. 13: 3.2.2. Fault Models (ebf3f5344459ffea:p13:200:a0d01dc2075e)": {
+      "section": "200",
+      "pdf_page": 13,
+      "printed_page": "13 of 21"
+    },
+    "201 PDF p. 13: 3.2.2. Fault Models (ebf3f5344459ffea:p13:201:9e9522dd119b)": {
+      "section": "201",
+      "pdf_page": 13,
+      "printed_page": "13 of 21"
+    },
+    "202 PDF p. 13: 3.2.3. Fault Data (ebf3f5344459ffea:p13:202:081cd5bdd8d3)": {
+      "section": "202",
+      "pdf_page": 13,
+      "printed_page": "13 of 21"
+    },
+    "203 PDF p. 13: 3.2.3. Fault Data (ebf3f5344459ffea:p13:203:cadff86a929f)": {
+      "section": "203",
+      "pdf_page": 13,
+      "printed_page": "13 of 21"
+    },
+    "204 PDF p. 13: 3.2.3. Fault Data (ebf3f5344459ffea:p13:204:73debd7db205)": {
+      "section": "204",
+      "pdf_page": 13,
+      "printed_page": "13 of 21"
+    },
+    "205 PDF p. 13: 3.2.3. Fault Data (ebf3f5344459ffea:p13:205:39ffebc7baf8)": {
+      "section": "205",
+      "pdf_page": 13,
+      "printed_page": "13 of 21"
+    },
+    "206 PDF p. 13: 4. Fault Diagnosis (ebf3f5344459ffea:p13:206:55101950b979)": {
+      "section": "206",
+      "pdf_page": 13,
+      "printed_page": "13 of 21"
+    },
+    "207 PDF p. 13: 4. Fault Diagnosis (ebf3f5344459ffea:p13:207:da512b66152d)": {
+      "section": "207",
+      "pdf_page": 13,
+      "printed_page": "13 of 21"
+    },
+    "208 PDF p. 13: 4.1. Case1: Fault Diagnosis of the Hydraulic Multi-Way Valve (ebf3f5344459ffea:p13:208:896e9e925621)": {
+      "section": "208",
+      "pdf_page": 13,
+      "printed_page": "13 of 21"
+    },
+    "209 PDF p. 13: 4.1.1. Data Processing (ebf3f5344459ffea:p13:209:aba51a317474)": {
+      "section": "209",
+      "pdf_page": 13,
+      "printed_page": "13 of 21"
+    },
+    "210 PDF p. 13: 4.1.2. Feature Prioritization (ebf3f5344459ffea:p13:210:82cbdb40224a)": {
+      "section": "210",
+      "pdf_page": 13,
+      "printed_page": "13 of 21"
+    },
+    "211 PDF p. 13: 4.1.2. Feature Prioritization (ebf3f5344459ffea:p13:211:39ffebc7baf8)": {
+      "section": "211",
+      "pdf_page": 13,
+      "printed_page": "13 of 21"
+    },
+    "212 PDF p. 13: 4. Fault Diagnosis (ebf3f5344459ffea:p13:212:f356c1b54a76)": {
+      "section": "212",
+      "pdf_page": 13,
+      "printed_page": "13 of 21"
+    },
+    "213 PDF p. 13: 4. Fault Diagnosis (ebf3f5344459ffea:p13:213:0aede4937ebd)": {
+      "section": "213",
+      "pdf_page": 13,
+      "printed_page": "13 of 21"
+    },
+    "214 PDF p. 13: 4. Fault Diagnosis (ebf3f5344459ffea:p13:214:877324754559)": {
+      "section": "214",
+      "pdf_page": 13,
+      "printed_page": "13 of 21"
+    },
+    "215 PDF p. 13: 4.1. Case1: Fault Diagnosis of the Hydraulic Multi-Way Valve (ebf3f5344459ffea:p13:215:896e9e925621)": {
+      "section": "215",
+      "pdf_page": 13,
+      "printed_page": "13 of 21"
+    },
+    "216 PDF p. 13: 4.1.1. Data Processing (ebf3f5344459ffea:p13:216:2a3f3d60cef1)": {
+      "section": "216",
+      "pdf_page": 13,
+      "printed_page": "13 of 21"
+    },
+    "217 PDF p. 14: 4.1.1. Data Processing (ebf3f5344459ffea:p14:217:cadff86a929f)": {
+      "section": "217",
+      "pdf_page": 14,
+      "printed_page": "14 of 21"
+    },
+    "218 PDF p. 14: 4.1.1. Data Processing (ebf3f5344459ffea:p14:218:73debd7db205)": {
+      "section": "218",
+      "pdf_page": 14,
+      "printed_page": "14 of 21"
+    },
+    "219 PDF p. 14: 4.1.1. Data Processing (ebf3f5344459ffea:p14:219:39ffebc7baf8)": {
+      "section": "219",
+      "pdf_page": 14,
+      "printed_page": "14 of 21"
+    },
+    "220 PDF p. 14: 4. Fault Diagnosis (ebf3f5344459ffea:p14:220:55101950b979)": {
+      "section": "220",
+      "pdf_page": 14,
+      "printed_page": "14 of 21"
+    },
+    "221 PDF p. 14: 4. Fault Diagnosis (ebf3f5344459ffea:p14:221:da512b66152d)": {
+      "section": "221",
+      "pdf_page": 14,
+      "printed_page": "14 of 21"
+    },
+    "222 PDF p. 14: 4.1. Case1: Fault Diagnosis of the Hydraulic Multi-Way Valve (ebf3f5344459ffea:p14:222:896e9e925621)": {
+      "section": "222",
+      "pdf_page": 14,
+      "printed_page": "14 of 21"
+    },
+    "223 PDF p. 14: 4.1.1. Data Processing (ebf3f5344459ffea:p14:223:aba51a317474)": {
+      "section": "223",
+      "pdf_page": 14,
+      "printed_page": "14 of 21"
+    },
+    "224 PDF p. 14: 4.1.2. Feature Prioritization (ebf3f5344459ffea:p14:224:82cbdb40224a)": {
+      "section": "224",
+      "pdf_page": 14,
+      "printed_page": "14 of 21"
+    },
+    "225 PDF p. 14: 4.1.2. Feature Prioritization (ebf3f5344459ffea:p14:225:da512b66152d)": {
+      "section": "225",
+      "pdf_page": 14,
+      "printed_page": "14 of 21"
+    },
+    "226 PDF p. 14: 4.1.2. Feature Prioritization (ebf3f5344459ffea:p14:226:140ef7f412bf)": {
+      "section": "226",
+      "pdf_page": 14,
+      "printed_page": "14 of 21"
+    },
+    "227 PDF p. 14: 4.1.2. Feature Prioritization (ebf3f5344459ffea:p14:227:97120d6dd526)": {
+      "section": "227",
+      "pdf_page": 14,
+      "printed_page": "14 of 21"
+    },
+    "228 PDF p. 14: 4.1.2. Feature Prioritization (ebf3f5344459ffea:p14:228:3609bee36998)": {
+      "section": "228",
+      "pdf_page": 14,
+      "printed_page": "14 of 21"
+    },
+    "229 PDF p. 14: 4.1.2. Feature Prioritization (ebf3f5344459ffea:p14:229:dbf5f5332c12)": {
+      "section": "229",
+      "pdf_page": 14,
+      "printed_page": "14 of 21"
+    },
+    "230 PDF p. 14: 4.1.2. Feature Prioritization (ebf3f5344459ffea:p14:230:3583567c9cb5)": {
+      "section": "230",
+      "pdf_page": 14,
+      "printed_page": "14 of 21"
+    },
+    "231 PDF p. 14: 4.1.2. Feature Prioritization (ebf3f5344459ffea:p14:231:6cdb867833ec)": {
+      "section": "231",
+      "pdf_page": 14,
+      "printed_page": "14 of 21"
+    },
+    "232 PDF p. 14: 4.1.3. Results of Different Methods (ebf3f5344459ffea:p14:232:dacd0fb6b855)": {
+      "section": "232",
+      "pdf_page": 14,
+      "printed_page": "14 of 21"
+    },
+    "233 PDF p. 14: 4.1.3. Results of Different Methods (ebf3f5344459ffea:p14:233:d73d72a5b42d)": {
+      "section": "233",
+      "pdf_page": 14,
+      "printed_page": "14 of 21"
+    },
+    "234 PDF p. 14: 4.1.3. Results of Different Methods (ebf3f5344459ffea:p14:234:48db32574ac6)": {
+      "section": "234",
+      "pdf_page": 14,
+      "printed_page": "14 of 21"
+    },
+    "235 PDF p. 14: 4.1.3. Results of Different Methods (ebf3f5344459ffea:p14:235:82b8cad0ac4c)": {
+      "section": "235",
+      "pdf_page": 14,
+      "printed_page": "14 of 21"
+    },
+    "236 PDF p. 14: 4.1.3. Results of Different Methods (ebf3f5344459ffea:p14:236:9da3c345503a)": {
+      "section": "236",
+      "pdf_page": 14,
+      "printed_page": "14 of 21"
+    },
+    "237 PDF p. 14: 4.1.3. Results of Different Methods (ebf3f5344459ffea:p14:237:a2bea6366d36)": {
+      "section": "237",
+      "pdf_page": 14,
+      "printed_page": "14 of 21"
+    },
+    "238 PDF p. 14: 4.1.3. Results of Different Methods (ebf3f5344459ffea:p14:238:a54340a386ad)": {
+      "section": "238",
+      "pdf_page": 14,
+      "printed_page": "14 of 21"
+    },
+    "239 PDF p. 14: 4.1.3. Results of Different Methods (ebf3f5344459ffea:p14:239:465ca8f58260)": {
+      "section": "239",
+      "pdf_page": 14,
+      "printed_page": "14 of 21"
+    },
+    "240 PDF p. 14: 4.1.3. Results of Different Methods (ebf3f5344459ffea:p14:240:12d566edc10a)": {
+      "section": "240",
+      "pdf_page": 14,
+      "printed_page": "14 of 21"
+    },
+    "241 PDF p. 14: 4.1.3. Results of Different Methods (ebf3f5344459ffea:p14:241:95bfb7a71952)": {
+      "section": "241",
+      "pdf_page": 14,
+      "printed_page": "14 of 21"
+    },
+    "242 PDF p. 14: 4.1.3. Results of Different Methods (ebf3f5344459ffea:p14:242:480555649b0e)": {
+      "section": "242",
+      "pdf_page": 14,
+      "printed_page": "14 of 21"
+    },
+    "243 PDF p. 14: 4.1.3. Results of Different Methods (ebf3f5344459ffea:p14:243:04826f67699a)": {
+      "section": "243",
+      "pdf_page": 14,
+      "printed_page": "14 of 21"
+    },
+    "244 PDF p. 14: 4.1.3. Results of Different Methods (ebf3f5344459ffea:p14:244:ae0dd9f65812)": {
+      "section": "244",
+      "pdf_page": 14,
+      "printed_page": "14 of 21"
+    },
+    "245 PDF p. 14: 4.1.3. Results of Different Methods (ebf3f5344459ffea:p14:245:6cdb867833ec)": {
+      "section": "245",
+      "pdf_page": 14,
+      "printed_page": "14 of 21"
+    },
+    "246 PDF p. 14: 4.1.3. Results of Different Methods (ebf3f5344459ffea:p14:246:9bb286d9699d)": {
+      "section": "246",
+      "pdf_page": 14,
+      "printed_page": "14 of 21"
+    },
+    "247 PDF p. 14: 4.1.3. Results of Different Methods (ebf3f5344459ffea:p14:247:e3ad2046fcc0)": {
+      "section": "247",
+      "pdf_page": 14,
+      "printed_page": "14 of 21"
+    },
+    "248 PDF p. 14: 4.1.3. Results of Different Methods (ebf3f5344459ffea:p14:248:96125948ef0f)": {
+      "section": "248",
+      "pdf_page": 14,
+      "printed_page": "14 of 21"
+    },
+    "249 PDF p. 15: 4.1.3. Results of Different Methods (ebf3f5344459ffea:p15:249:c6fb002bb57b)": {
+      "section": "249",
+      "pdf_page": 15,
+      "printed_page": "15 of 21"
+    },
+    "250 PDF p. 15: 4.1.3. Results of Different Methods (ebf3f5344459ffea:p15:250:d73d72a5b42d)": {
+      "section": "250",
+      "pdf_page": 15,
+      "printed_page": "15 of 21"
+    },
+    "251 PDF p. 15: 4.1.3. Results of Different Methods (ebf3f5344459ffea:p15:251:48db32574ac6)": {
+      "section": "251",
+      "pdf_page": 15,
+      "printed_page": "15 of 21"
+    },
+    "252 PDF p. 15: 4.1.3. Results of Different Methods (ebf3f5344459ffea:p15:252:40523ce10094)": {
+      "section": "252",
+      "pdf_page": 15,
+      "printed_page": "15 of 21"
+    },
+    "253 PDF p. 15: 4.1.3. Results of Different Methods (ebf3f5344459ffea:p15:253:7404d8b31eb1)": {
+      "section": "253",
+      "pdf_page": 15,
+      "printed_page": "15 of 21"
+    },
+    "254 PDF p. 15: 4.1.3. Results of Different Methods (ebf3f5344459ffea:p15:254:170cf30d59ac)": {
+      "section": "254",
+      "pdf_page": 15,
+      "printed_page": "15 of 21"
+    },
+    "255 PDF p. 15: 4.1.3. Results of Different Methods (ebf3f5344459ffea:p15:255:3fc4b6eee99d)": {
+      "section": "255",
+      "pdf_page": 15,
+      "printed_page": "15 of 21"
+    },
+    "256 PDF p. 15: 4.1.3. Results of Different Methods (ebf3f5344459ffea:p15:256:02aad6e353ef)": {
+      "section": "256",
+      "pdf_page": 15,
+      "printed_page": "15 of 21"
+    },
+    "257 PDF p. 15: 4.1.3. Results of Different Methods (ebf3f5344459ffea:p15:257:b3d17e0c46ec)": {
+      "section": "257",
+      "pdf_page": 15,
+      "printed_page": "15 of 21"
+    },
+    "258 PDF p. 15: 4.1.3. Results of Different Methods (ebf3f5344459ffea:p15:258:59495beb63ee)": {
+      "section": "258",
+      "pdf_page": 15,
+      "printed_page": "15 of 21"
+    },
+    "259 PDF p. 15: 4.1.3. Results of Different Methods (ebf3f5344459ffea:p15:259:05b7ca1b32d9)": {
+      "section": "259",
+      "pdf_page": 15,
+      "printed_page": "15 of 21"
+    },
+    "260 PDF p. 15: 4.1.3. Results of Different Methods (ebf3f5344459ffea:p15:260:04826f67699a)": {
+      "section": "260",
+      "pdf_page": 15,
+      "printed_page": "15 of 21"
+    },
+    "261 PDF p. 15: 4.1.3. Results of Different Methods (ebf3f5344459ffea:p15:261:0fae040c1c9f)": {
+      "section": "261",
+      "pdf_page": 15,
+      "printed_page": "15 of 21"
+    },
+    "262 PDF p. 15: 4.1.3. Results of Different Methods (ebf3f5344459ffea:p15:262:481c48370d17)": {
+      "section": "262",
+      "pdf_page": 15,
+      "printed_page": "15 of 21"
+    },
+    "263 PDF p. 15: 4.1.3. Results of Different Methods (ebf3f5344459ffea:p15:263:92b19a751c83)": {
+      "section": "263",
+      "pdf_page": 15,
+      "printed_page": "15 of 21"
+    },
+    "264 PDF p. 15: 4.1.3. Results of Different Methods (ebf3f5344459ffea:p15:264:fc6927096c1e)": {
+      "section": "264",
+      "pdf_page": 15,
+      "printed_page": "15 of 21"
+    },
+    "265 PDF p. 15: 4.1.3. Results of Different Methods (ebf3f5344459ffea:p15:265:54e9c8852815)": {
+      "section": "265",
+      "pdf_page": 15,
+      "printed_page": "15 of 21"
+    },
+    "266 PDF p. 15: 4.1.3. Results of Different Methods (ebf3f5344459ffea:p15:266:cae11b82a40a)": {
+      "section": "266",
+      "pdf_page": 15,
+      "printed_page": "15 of 21"
+    },
+    "267 PDF p. 15: 4.1.3. Results of Different Methods (ebf3f5344459ffea:p15:267:f0fbe16a1213)": {
+      "section": "267",
+      "pdf_page": 15,
+      "printed_page": "15 of 21"
+    },
+    "268 PDF p. 15: 4.1.3. Results of Different Methods (ebf3f5344459ffea:p15:268:048fe5035c61)": {
+      "section": "268",
+      "pdf_page": 15,
+      "printed_page": "15 of 21"
+    },
+    "269 PDF p. 15: 4.1.3. Results of Different Methods (ebf3f5344459ffea:p15:269:453755a68729)": {
+      "section": "269",
+      "pdf_page": 15,
+      "printed_page": "15 of 21"
+    },
+    "270 PDF p. 15: 4.1.3. Results of Different Methods (ebf3f5344459ffea:p15:270:227c08e17dd2)": {
+      "section": "270",
+      "pdf_page": 15,
+      "printed_page": "15 of 21"
+    },
+    "271 PDF p. 15: 4.1.3. Results of Different Methods (ebf3f5344459ffea:p15:271:4043609b11c4)": {
+      "section": "271",
+      "pdf_page": 15,
+      "printed_page": "15 of 21"
+    },
+    "272 PDF p. 15: 4.1.3. Results of Different Methods (ebf3f5344459ffea:p15:272:d3796c943e72)": {
+      "section": "272",
+      "pdf_page": 15,
+      "printed_page": "15 of 21"
+    },
+    "273 PDF p. 15: 4.1.3. Results of Different Methods (ebf3f5344459ffea:p15:273:6f2ff447ab13)": {
+      "section": "273",
+      "pdf_page": 15,
+      "printed_page": "15 of 21"
+    },
+    "274 PDF p. 15: 4.1.4. Confusion Matrix (ebf3f5344459ffea:p15:274:811db8aa8a7a)": {
+      "section": "274",
+      "pdf_page": 15,
+      "printed_page": "15 of 21"
+    },
+    "275 PDF p. 15: 4.1.4. Confusion Matrix (ebf3f5344459ffea:p15:275:66d7b140d095)": {
+      "section": "275",
+      "pdf_page": 15,
+      "printed_page": "15 of 21"
+    },
+    "276 PDF p. 15: 4.1.4. Confusion Matrix (ebf3f5344459ffea:p15:276:90ddb6186834)": {
+      "section": "276",
+      "pdf_page": 15,
+      "printed_page": "15 of 21"
+    },
+    "277 PDF p. 15: 4.1.4. Confusion Matrix (ebf3f5344459ffea:p15:277:048fe5035c61)": {
+      "section": "277",
+      "pdf_page": 15,
+      "printed_page": "15 of 21"
+    },
+    "278 PDF p. 15: 4.1.4. Confusion Matrix (ebf3f5344459ffea:p15:278:0a3f652215b3)": {
+      "section": "278",
+      "pdf_page": 15,
+      "printed_page": "15 of 21"
+    },
+    "279 PDF p. 15: 4.1.4. Confusion Matrix (ebf3f5344459ffea:p15:279:d87419ae5c2f)": {
+      "section": "279",
+      "pdf_page": 15,
+      "printed_page": "15 of 21"
+    },
+    "280 PDF p. 15: 4.1.4. Confusion Matrix (ebf3f5344459ffea:p15:280:a6848b8f0fce)": {
+      "section": "280",
+      "pdf_page": 15,
+      "printed_page": "15 of 21"
+    },
+    "281 PDF p. 15: 4.1.4. Confusion Matrix (ebf3f5344459ffea:p15:281:cd2362b48e87)": {
+      "section": "281",
+      "pdf_page": 15,
+      "printed_page": "15 of 21"
+    },
+    "282 PDF p. 15: 4.1.4. Confusion Matrix (ebf3f5344459ffea:p15:282:31b253a66600)": {
+      "section": "282",
+      "pdf_page": 15,
+      "printed_page": "15 of 21"
+    },
+    "283 PDF p. 16: 4.1.4. Confusion Matrix (ebf3f5344459ffea:p16:283:d3796c943e72)": {
+      "section": "283",
+      "pdf_page": 16,
+      "printed_page": "16 of 21"
+    },
+    "284 PDF p. 16: 4.1.4. Confusion Matrix (ebf3f5344459ffea:p16:284:6f2ff447ab13)": {
+      "section": "284",
+      "pdf_page": 16,
+      "printed_page": "16 of 21"
+    },
+    "285 PDF p. 16: 4.1.4. Confusion Matrix (ebf3f5344459ffea:p16:285:6d05e76f10d9)": {
+      "section": "285",
+      "pdf_page": 16,
+      "printed_page": "16 of 21"
+    },
+    "286 PDF p. 16: 4.1.4. Confusion Matrix (ebf3f5344459ffea:p16:286:f32a9d1bd7f2)": {
+      "section": "286",
+      "pdf_page": 16,
+      "printed_page": "16 of 21"
+    },
+    "287 PDF p. 16: 4.1.4. Confusion Matrix (ebf3f5344459ffea:p16:287:79369b745e60)": {
+      "section": "287",
+      "pdf_page": 16,
+      "printed_page": "16 of 21"
+    },
+    "288 PDF p. 16: 4.1.4. Confusion Matrix (ebf3f5344459ffea:p16:288:ab08354f3d4b)": {
+      "section": "288",
+      "pdf_page": 16,
+      "printed_page": "16 of 21"
+    },
+    "289 PDF p. 16: 4.1.4. Confusion Matrix (ebf3f5344459ffea:p16:289:ba4ae6598961)": {
+      "section": "289",
+      "pdf_page": 16,
+      "printed_page": "16 of 21"
+    },
+    "290 PDF p. 16: 4.1.4. Confusion Matrix (ebf3f5344459ffea:p16:290:bef4851d547a)": {
+      "section": "290",
+      "pdf_page": 16,
+      "printed_page": "16 of 21"
+    },
+    "291 PDF p. 16: 4.1.4. Confusion Matrix (ebf3f5344459ffea:p16:291:bc24ac19e5c4)": {
+      "section": "291",
+      "pdf_page": 16,
+      "printed_page": "16 of 21"
+    },
+    "292 PDF p. 16: 4.1.4. Confusion Matrix (ebf3f5344459ffea:p16:292:e3fadbf22916)": {
+      "section": "292",
+      "pdf_page": 16,
+      "printed_page": "16 of 21"
+    },
+    "293 PDF p. 16: 4.1.4. Confusion Matrix (ebf3f5344459ffea:p16:293:5277ffe5edd0)": {
+      "section": "293",
+      "pdf_page": 16,
+      "printed_page": "16 of 21"
+    },
+    "294 PDF p. 16: 4.1.4. Confusion Matrix (ebf3f5344459ffea:p16:294:ebad5145f50e)": {
+      "section": "294",
+      "pdf_page": 16,
+      "printed_page": "16 of 21"
+    },
+    "295 PDF p. 16: 4.1.5. Influence of the Anti-Noise Performance (ebf3f5344459ffea:p16:295:8a4888c37223)": {
+      "section": "295",
+      "pdf_page": 16,
+      "printed_page": "16 of 21"
+    },
+    "296 PDF p. 16: 4.1.5. Influence of the Anti-Noise Performance (ebf3f5344459ffea:p16:296:e65b85164b37)": {
+      "section": "296",
+      "pdf_page": 16,
+      "printed_page": "16 of 21"
+    },
+    "297 PDF p. 16: 4.1.5. Influence of the Anti-Noise Performance (ebf3f5344459ffea:p16:297:ca4a8f439e46)": {
+      "section": "297",
+      "pdf_page": 16,
+      "printed_page": "16 of 21"
+    },
+    "298 PDF p. 16: 4.1.5. Influence of the Anti-Noise Performance (ebf3f5344459ffea:p16:298:8f4d35f109c0)": {
+      "section": "298",
+      "pdf_page": 16,
+      "printed_page": "16 of 21"
+    },
+    "299 PDF p. 16: 4.1.5. Influence of the Anti-Noise Performance (ebf3f5344459ffea:p16:299:550ff1d96fc4)": {
+      "section": "299",
+      "pdf_page": 16,
+      "printed_page": "16 of 21"
+    },
+    "300 PDF p. 16: 4.1.5. Influence of the Anti-Noise Performance (ebf3f5344459ffea:p16:300:f6396e58ede3)": {
+      "section": "300",
+      "pdf_page": 16,
+      "printed_page": "16 of 21"
+    },
+    "301 PDF p. 17: 4.1.5. Influence of the Anti-Noise Performance (ebf3f5344459ffea:p17:301:e3fadbf22916)": {
+      "section": "301",
+      "pdf_page": 17,
+      "printed_page": "17 of 21"
+    },
+    "302 PDF p. 17: 4.1.5. Influence of the Anti-Noise Performance (ebf3f5344459ffea:p17:302:5277ffe5edd0)": {
+      "section": "302",
+      "pdf_page": 17,
+      "printed_page": "17 of 21"
+    },
+    "303 PDF p. 17: 4.1.5. Influence of the Anti-Noise Performance (ebf3f5344459ffea:p17:303:ebad5145f50e)": {
+      "section": "303",
+      "pdf_page": 17,
+      "printed_page": "17 of 21"
+    },
+    "304 PDF p. 17: 4.1.5. Influence of the Anti-Noise Performance (ebf3f5344459ffea:p17:304:8a4888c37223)": {
+      "section": "304",
+      "pdf_page": 17,
+      "printed_page": "17 of 21"
+    },
+    "305 PDF p. 17: 4.1.5. Influence of the Anti-Noise Performance (ebf3f5344459ffea:p17:305:e65b85164b37)": {
+      "section": "305",
+      "pdf_page": 17,
+      "printed_page": "17 of 21"
+    },
+    "306 PDF p. 17: 4.1.5. Influence of the Anti-Noise Performance (ebf3f5344459ffea:p17:306:ca4a8f439e46)": {
+      "section": "306",
+      "pdf_page": 17,
+      "printed_page": "17 of 21"
+    },
+    "307 PDF p. 17: 4.1.5. Influence of the Anti-Noise Performance (ebf3f5344459ffea:p17:307:8f4d35f109c0)": {
+      "section": "307",
+      "pdf_page": 17,
+      "printed_page": "17 of 21"
+    },
+    "308 PDF p. 17: 4.1.5. Influence of the Anti-Noise Performance (ebf3f5344459ffea:p17:308:550ff1d96fc4)": {
+      "section": "308",
+      "pdf_page": 17,
+      "printed_page": "17 of 21"
+    },
+    "309 PDF p. 17: 4.1.5. Influence of the Anti-Noise Performance (ebf3f5344459ffea:p17:309:ebad5145f50e)": {
+      "section": "309",
+      "pdf_page": 17,
+      "printed_page": "17 of 21"
+    },
+    "310 PDF p. 17: 4.1.5. Influence of the Anti-Noise Performance (ebf3f5344459ffea:p17:310:3d66a8fac620)": {
+      "section": "310",
+      "pdf_page": 17,
+      "printed_page": "17 of 21"
+    },
+    "311 PDF p. 17: 4.1.5. Influence of the Anti-Noise Performance (ebf3f5344459ffea:p17:311:a4635df21711)": {
+      "section": "311",
+      "pdf_page": 17,
+      "printed_page": "17 of 21"
+    },
+    "312 PDF p. 17: 4.1.5. Influence of the Anti-Noise Performance (ebf3f5344459ffea:p17:312:4ec653fcfb6a)": {
+      "section": "312",
+      "pdf_page": 17,
+      "printed_page": "17 of 21"
+    },
+    "313 PDF p. 17: 4.1.5. Influence of the Anti-Noise Performance (ebf3f5344459ffea:p17:313:b6e41dc1efa9)": {
+      "section": "313",
+      "pdf_page": 17,
+      "printed_page": "17 of 21"
+    },
+    "314 PDF p. 17: 4.1.5. Influence of the Anti-Noise Performance (ebf3f5344459ffea:p17:314:31c67ce6b31f)": {
+      "section": "314",
+      "pdf_page": 17,
+      "printed_page": "17 of 21"
+    },
+    "315 PDF p. 17: 4.1.5. Influence of the Anti-Noise Performance (ebf3f5344459ffea:p17:315:e94faaa3ad42)": {
+      "section": "315",
+      "pdf_page": 17,
+      "printed_page": "17 of 21"
+    },
+    "316 PDF p. 17: 4.1.5. Influence of the Anti-Noise Performance (ebf3f5344459ffea:p17:316:265456a1f1d8)": {
+      "section": "316",
+      "pdf_page": 17,
+      "printed_page": "17 of 21"
+    },
+    "317 PDF p. 17: 4.1.5. Influence of the Anti-Noise Performance (ebf3f5344459ffea:p17:317:d9fb947e87cd)": {
+      "section": "317",
+      "pdf_page": 17,
+      "printed_page": "17 of 21"
+    },
+    "318 PDF p. 17: 4.1.5. Influence of the Anti-Noise Performance (ebf3f5344459ffea:p17:318:5eb7829ed357)": {
+      "section": "318",
+      "pdf_page": 17,
+      "printed_page": "17 of 21"
+    },
+    "319 PDF p. 17: 4.1.5. Influence of the Anti-Noise Performance (ebf3f5344459ffea:p17:319:610cb5a8c1da)": {
+      "section": "319",
+      "pdf_page": 17,
+      "printed_page": "17 of 21"
+    },
+    "320 PDF p. 17: 4.1.5. Influence of the Anti-Noise Performance (ebf3f5344459ffea:p17:320:3a3cf65f1ed8)": {
+      "section": "320",
+      "pdf_page": 17,
+      "printed_page": "17 of 21"
+    },
+    "321 PDF p. 17: 4.1.5. Influence of the Anti-Noise Performance (ebf3f5344459ffea:p17:321:cd028ad73e75)": {
+      "section": "321",
+      "pdf_page": 17,
+      "printed_page": "17 of 21"
+    },
+    "322 PDF p. 17: 4.2. Case2: Hydraulic Directional Valve Fault Diagnosis Experiment (ebf3f5344459ffea:p17:322:f06d9a6aec66)": {
+      "section": "322",
+      "pdf_page": 17,
+      "printed_page": "17 of 21"
+    },
+    "323 PDF p. 17: 4.2.1. Results of Different Methods (ebf3f5344459ffea:p17:323:6aace121f08b)": {
+      "section": "323",
+      "pdf_page": 17,
+      "printed_page": "17 of 21"
+    },
+    "324 PDF p. 17: 4.2.1. Results of Different Methods (ebf3f5344459ffea:p17:324:0c6df4b665a8)": {
+      "section": "324",
+      "pdf_page": 17,
+      "printed_page": "17 of 21"
+    },
+    "325 PDF p. 17: 4.2.1. Results of Different Methods (ebf3f5344459ffea:p17:325:8a81b4d5d013)": {
+      "section": "325",
+      "pdf_page": 17,
+      "printed_page": "17 of 21"
+    },
+    "326 PDF p. 17: 4.2.1. Results of Different Methods (ebf3f5344459ffea:p17:326:cf78c2f915da)": {
+      "section": "326",
+      "pdf_page": 17,
+      "printed_page": "17 of 21"
+    },
+    "327 PDF p. 17: 4.2.1. Results of Different Methods (ebf3f5344459ffea:p17:327:bc327fb28e47)": {
+      "section": "327",
+      "pdf_page": 17,
+      "printed_page": "17 of 21"
+    },
+    "328 PDF p. 17: 4.2.1. Results of Different Methods (ebf3f5344459ffea:p17:328:00ba3a61fd56)": {
+      "section": "328",
+      "pdf_page": 17,
+      "printed_page": "17 of 21"
+    },
+    "329 PDF p. 17: 4.2.1. Results of Different Methods (ebf3f5344459ffea:p17:329:a0103238e540)": {
+      "section": "329",
+      "pdf_page": 17,
+      "printed_page": "17 of 21"
+    },
+    "330 PDF p. 18: 4.2. Case2: Hydraulic Directional Valve Fault Diagnosis Experiment (ebf3f5344459ffea:p18:330:f06d9a6aec66)": {
+      "section": "330",
+      "pdf_page": 18,
+      "printed_page": "18 of 21"
+    },
+    "331 PDF p. 18: 4.2.1. Results of Different Methods (ebf3f5344459ffea:p18:331:153311d4c648)": {
+      "section": "331",
+      "pdf_page": 18,
+      "printed_page": "18 of 21"
+    },
+    "332 PDF p. 18: 4.2.1. Results of Different Methods (ebf3f5344459ffea:p18:332:f2081a407aee)": {
+      "section": "332",
+      "pdf_page": 18,
+      "printed_page": "18 of 21"
+    },
+    "333 PDF p. 18: 4.2.1. Results of Different Methods (ebf3f5344459ffea:p18:333:44151f91fd52)": {
+      "section": "333",
+      "pdf_page": 18,
+      "printed_page": "18 of 21"
+    },
+    "334 PDF p. 18: 4.2.1. Results of Different Methods (ebf3f5344459ffea:p18:334:265456a1f1d8)": {
+      "section": "334",
+      "pdf_page": 18,
+      "printed_page": "18 of 21"
+    },
+    "335 PDF p. 18: 4.2.1. Results of Different Methods (ebf3f5344459ffea:p18:335:d9fb947e87cd)": {
+      "section": "335",
+      "pdf_page": 18,
+      "printed_page": "18 of 21"
+    },
+    "336 PDF p. 18: 4.2.1. Results of Different Methods (ebf3f5344459ffea:p18:336:5eb7829ed357)": {
+      "section": "336",
+      "pdf_page": 18,
+      "printed_page": "18 of 21"
+    },
+    "337 PDF p. 18: 4.2.1. Results of Different Methods (ebf3f5344459ffea:p18:337:610cb5a8c1da)": {
+      "section": "337",
+      "pdf_page": 18,
+      "printed_page": "18 of 21"
+    },
+    "338 PDF p. 18: 4.2.1. Results of Different Methods (ebf3f5344459ffea:p18:338:3a3cf65f1ed8)": {
+      "section": "338",
+      "pdf_page": 18,
+      "printed_page": "18 of 21"
+    },
+    "339 PDF p. 18: 4.2.1. Results of Different Methods (ebf3f5344459ffea:p18:339:cd028ad73e75)": {
+      "section": "339",
+      "pdf_page": 18,
+      "printed_page": "18 of 21"
+    },
+    "340 PDF p. 18: 4.2. Case2: Hydraulic Directional Valve Fault Diagnosis Experiment (ebf3f5344459ffea:p18:340:f06d9a6aec66)": {
+      "section": "340",
+      "pdf_page": 18,
+      "printed_page": "18 of 21"
+    },
+    "341 PDF p. 18: 4.2.1. Results of Different Methods (ebf3f5344459ffea:p18:341:6aace121f08b)": {
+      "section": "341",
+      "pdf_page": 18,
+      "printed_page": "18 of 21"
+    },
+    "342 PDF p. 18: 4.2.1. Results of Different Methods (ebf3f5344459ffea:p18:342:32905b3b1962)": {
+      "section": "342",
+      "pdf_page": 18,
+      "printed_page": "18 of 21"
+    },
+    "343 PDF p. 18: 4.2.1. Results of Different Methods (ebf3f5344459ffea:p18:343:f0d441a103ba)": {
+      "section": "343",
+      "pdf_page": 18,
+      "printed_page": "18 of 21"
+    },
+    "344 PDF p. 18: 4.2.1. Results of Different Methods (ebf3f5344459ffea:p18:344:fbd0a57d1bf0)": {
+      "section": "344",
+      "pdf_page": 18,
+      "printed_page": "18 of 21"
+    },
+    "345 PDF p. 18: 4.2.1. Results of Different Methods (ebf3f5344459ffea:p18:345:96ddcbc3aa78)": {
+      "section": "345",
+      "pdf_page": 18,
+      "printed_page": "18 of 21"
+    },
+    "346 PDF p. 18: 4.2.1. Results of Different Methods (ebf3f5344459ffea:p18:346:88a533377aaa)": {
+      "section": "346",
+      "pdf_page": 18,
+      "printed_page": "18 of 21"
+    },
+    "347 PDF p. 18: 4.2.1. Results of Different Methods (ebf3f5344459ffea:p18:347:2ce06666cac4)": {
+      "section": "347",
+      "pdf_page": 18,
+      "printed_page": "18 of 21"
+    },
+    "348 PDF p. 18: 4.2.1. Results of Different Methods (ebf3f5344459ffea:p18:348:97035e0bf7a2)": {
+      "section": "348",
+      "pdf_page": 18,
+      "printed_page": "18 of 21"
+    },
+    "349 PDF p. 18: 4.2.1. Results of Different Methods (ebf3f5344459ffea:p18:349:14db5d86ea0f)": {
+      "section": "349",
+      "pdf_page": 18,
+      "printed_page": "18 of 21"
+    },
+    "350 PDF p. 18: 4.2.1. Results of Different Methods (ebf3f5344459ffea:p18:350:83f2c47656b4)": {
+      "section": "350",
+      "pdf_page": 18,
+      "printed_page": "18 of 21"
+    },
+    "351 PDF p. 18: 4.2.1. Results of Different Methods (ebf3f5344459ffea:p18:351:3288812673ce)": {
+      "section": "351",
+      "pdf_page": 18,
+      "printed_page": "18 of 21"
+    },
+    "352 PDF p. 18: 4.2.1. Results of Different Methods (ebf3f5344459ffea:p18:352:2af79da03685)": {
+      "section": "352",
+      "pdf_page": 18,
+      "printed_page": "18 of 21"
+    },
+    "353 PDF p. 18: 4.2.1. Results of Different Methods (ebf3f5344459ffea:p18:353:901acd613060)": {
+      "section": "353",
+      "pdf_page": 18,
+      "printed_page": "18 of 21"
+    },
+    "354 PDF p. 18: 4.2.1. Results of Different Methods (ebf3f5344459ffea:p18:354:de6e5a4a6eef)": {
+      "section": "354",
+      "pdf_page": 18,
+      "printed_page": "18 of 21"
+    },
+    "355 PDF p. 18: 4.2.2. Confusion Matrix (ebf3f5344459ffea:p18:355:0b6e2a6c400f)": {
+      "section": "355",
+      "pdf_page": 18,
+      "printed_page": "18 of 21"
+    },
+    "356 PDF p. 18: 4.2.2. Confusion Matrix (ebf3f5344459ffea:p18:356:b312e08d1232)": {
+      "section": "356",
+      "pdf_page": 18,
+      "printed_page": "18 of 21"
+    },
+    "357 PDF p. 18: 4.2.2. Confusion Matrix (ebf3f5344459ffea:p18:357:4ee78580f06d)": {
+      "section": "357",
+      "pdf_page": 18,
+      "printed_page": "18 of 21"
+    },
+    "358 PDF p. 18: 4.2.2. Confusion Matrix (ebf3f5344459ffea:p18:358:aa281517a811)": {
+      "section": "358",
+      "pdf_page": 18,
+      "printed_page": "18 of 21"
+    },
+    "359 PDF p. 18: 4.2.2. Confusion Matrix (ebf3f5344459ffea:p18:359:3c28bb88e859)": {
+      "section": "359",
+      "pdf_page": 18,
+      "printed_page": "18 of 21"
+    },
+    "360 PDF p. 19: 4.2.2. Confusion Matrix (ebf3f5344459ffea:p19:360:fa4ed86abc09)": {
+      "section": "360",
+      "pdf_page": 19,
+      "printed_page": "19 of 21"
+    },
+    "361 PDF p. 19: 4.2.2. Confusion Matrix (ebf3f5344459ffea:p19:361:59ea30454725)": {
+      "section": "361",
+      "pdf_page": 19,
+      "printed_page": "19 of 21"
+    },
+    "362 PDF p. 19: 4.2.2. Confusion Matrix (ebf3f5344459ffea:p19:362:62ae99aa8079)": {
+      "section": "362",
+      "pdf_page": 19,
+      "printed_page": "19 of 21"
+    },
+    "363 PDF p. 19: 4.2.2. Confusion Matrix (ebf3f5344459ffea:p19:363:98976c5a553d)": {
+      "section": "363",
+      "pdf_page": 19,
+      "printed_page": "19 of 21"
+    },
+    "364 PDF p. 19: 4.2.2. Confusion Matrix (ebf3f5344459ffea:p19:364:32905b3b1962)": {
+      "section": "364",
+      "pdf_page": 19,
+      "printed_page": "19 of 21"
+    },
+    "365 PDF p. 19: 4.2.2. Confusion Matrix (ebf3f5344459ffea:p19:365:6b8ee8648457)": {
+      "section": "365",
+      "pdf_page": 19,
+      "printed_page": "19 of 21"
+    },
+    "366 PDF p. 19: 4.2.2. Confusion Matrix (ebf3f5344459ffea:p19:366:622ac03e1708)": {
+      "section": "366",
+      "pdf_page": 19,
+      "printed_page": "19 of 21"
+    },
+    "367 PDF p. 19: 4.2.2. Confusion Matrix (ebf3f5344459ffea:p19:367:4d56dce1a0a6)": {
+      "section": "367",
+      "pdf_page": 19,
+      "printed_page": "19 of 21"
+    },
+    "368 PDF p. 19: 4.2.2. Confusion Matrix (ebf3f5344459ffea:p19:368:85b3d6b24e38)": {
+      "section": "368",
+      "pdf_page": 19,
+      "printed_page": "19 of 21"
+    },
+    "369 PDF p. 19: 4.2.2. Confusion Matrix (ebf3f5344459ffea:p19:369:97035e0bf7a2)": {
+      "section": "369",
+      "pdf_page": 19,
+      "printed_page": "19 of 21"
+    },
+    "370 PDF p. 19: 4.2.2. Confusion Matrix (ebf3f5344459ffea:p19:370:14db5d86ea0f)": {
+      "section": "370",
+      "pdf_page": 19,
+      "printed_page": "19 of 21"
+    },
+    "371 PDF p. 19: 4.2.2. Confusion Matrix (ebf3f5344459ffea:p19:371:83f2c47656b4)": {
+      "section": "371",
+      "pdf_page": 19,
+      "printed_page": "19 of 21"
+    },
+    "372 PDF p. 19: 4.2.2. Confusion Matrix (ebf3f5344459ffea:p19:372:3288812673ce)": {
+      "section": "372",
+      "pdf_page": 19,
+      "printed_page": "19 of 21"
+    },
+    "373 PDF p. 19: 4.2.2. Confusion Matrix (ebf3f5344459ffea:p19:373:2af79da03685)": {
+      "section": "373",
+      "pdf_page": 19,
+      "printed_page": "19 of 21"
+    },
+    "374 PDF p. 19: 4.2.2. Confusion Matrix (ebf3f5344459ffea:p19:374:901acd613060)": {
+      "section": "374",
+      "pdf_page": 19,
+      "printed_page": "19 of 21"
+    },
+    "375 PDF p. 19: 4.2.2. Confusion Matrix (ebf3f5344459ffea:p19:375:de6e5a4a6eef)": {
+      "section": "375",
+      "pdf_page": 19,
+      "printed_page": "19 of 21"
+    },
+    "376 PDF p. 19: 4.2.2. Confusion Matrix (ebf3f5344459ffea:p19:376:3714500f2cfd)": {
+      "section": "376",
+      "pdf_page": 19,
+      "printed_page": "19 of 21"
+    },
+    "377 PDF p. 19: 4.2.2. Confusion Matrix (ebf3f5344459ffea:p19:377:d8e0363f321e)": {
+      "section": "377",
+      "pdf_page": 19,
+      "printed_page": "19 of 21"
+    },
+    "378 PDF p. 19: 4.2.2. Confusion Matrix (ebf3f5344459ffea:p19:378:a6687bf53173)": {
+      "section": "378",
+      "pdf_page": 19,
+      "printed_page": "19 of 21"
+    },
+    "379 PDF p. 19: 4.2.2. Confusion Matrix (ebf3f5344459ffea:p19:379:fdea5acdd270)": {
+      "section": "379",
+      "pdf_page": 19,
+      "printed_page": "19 of 21"
+    },
+    "380 PDF p. 19: 4.2.2. Confusion Matrix (ebf3f5344459ffea:p19:380:bf8ab0af56fb)": {
+      "section": "380",
+      "pdf_page": 19,
+      "printed_page": "19 of 21"
+    },
+    "381 PDF p. 19: 4.2.2. Confusion Matrix (ebf3f5344459ffea:p19:381:6ea38fa98443)": {
+      "section": "381",
+      "pdf_page": 19,
+      "printed_page": "19 of 21"
+    },
+    "382 PDF p. 19: 5. Conclusions (ebf3f5344459ffea:p19:382:80050bf8be57)": {
+      "section": "382",
+      "pdf_page": 19,
+      "printed_page": "19 of 21"
+    },
+    "383 PDF p. 19: 5. Conclusions (ebf3f5344459ffea:p19:383:c81726560ebc)": {
+      "section": "383",
+      "pdf_page": 19,
+      "printed_page": "19 of 21"
+    },
+    "384 PDF p. 19: 5. Conclusions (ebf3f5344459ffea:p19:384:6ea38fa98443)": {
+      "section": "384",
+      "pdf_page": 19,
+      "printed_page": "19 of 21"
+    },
+    "385 PDF p. 20: 5. Conclusions (ebf3f5344459ffea:p20:385:661cfe7102d6)": {
+      "section": "385",
+      "pdf_page": 20,
+      "printed_page": "20 of 21"
+    },
+    "386 PDF p. 20: 5. Conclusions (ebf3f5344459ffea:p20:386:c74b8ec03967)": {
+      "section": "386",
+      "pdf_page": 20,
+      "printed_page": "20 of 21"
+    }
+  },
+  "bibliography": {
+    "doi": "10.3390/s23239371",
+    "source_id": "sha256:ebf3f5344459ffeae13e430694d97a8fe3f56382ee6f9f58ab162da2029ee9f1",
+    "title": "Intelligent Fault Diagnosis of Hydraulic Multi-Way Valve Using the Improved SECNN-GRU Method with mRMR Feature Selection",
+    "authors": [
+      "Hanlin Guan",
+      "Ren Yan",
+      "Hesheng Tang",
+      "Jiawei Xiang"
+    ],
+    "year": 2023,
+    "publisher": "MDPI",
+    "venue": "Sensors",
+    "license": "CC-BY-4.0",
+    "registry_endpoint": "",
+    "verified_at": "2026-12-22T07:18:26.103498+00:00",
+    "acceptance_policy": "local_research",
+    "verification_scope": "Audit core metadata matched to local PDF; license and registry not evaluated"
+  },
+  "modification_notice": "Front matter, reference section and trailing matter, repeated margins and extraction noise removed; whitespace/Unicode normalized; page-bounded chunks. Not technical approval.",
+  "content_type": "local_research_source_text"
+}

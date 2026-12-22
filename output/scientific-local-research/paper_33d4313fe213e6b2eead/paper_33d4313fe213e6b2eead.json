@@ -1,0 +1,2179 @@
+{
+  "scope": "general",
+  "manufacturer": "Not applicable: scientific research, not manufacturer documentation",
+  "publisher": "MDPI",
+  "source_host": "doi.org (resolver; original download host not established)",
+  "document_number": "10.3390/fi18080430",
+  "revision": "Not stated: source identified by DOI or SHA-256",
+  "url": "https://doi.org/10.3390/fi18080430",
+  "source_sha256": "a77ab47e5b97411744180b8e9ecdb41d385853307a16fe366f62acc5a67345c6",
+  "rights_status": "local_research_unverified",
+  "applicability": [],
+  "locations": {
+    "1 PDF p. 1: Abstract (a77ab47e5b974117:p1:1:d314049b88bb)": {
+      "section": "1",
+      "pdf_page": 1,
+      "printed_page": "not detected; PDF p. 1"
+    },
+    "2 PDF p. 1: Abstract (a77ab47e5b974117:p1:2:425dc1c98e57)": {
+      "section": "2",
+      "pdf_page": 1,
+      "printed_page": "not detected; PDF p. 1"
+    },
+    "3 PDF p. 1: 1. Introduction (a77ab47e5b974117:p1:3:9e72485ba96b)": {
+      "section": "3",
+      "pdf_page": 1,
+      "printed_page": "not detected; PDF p. 1"
+    },
+    "4 PDF p. 2: 1. Introduction (a77ab47e5b974117:p2:4:4264d5e0e1a0)": {
+      "section": "4",
+      "pdf_page": 2,
+      "printed_page": "2 of 35"
+    },
+    "5 PDF p. 2: 1. Introduction (a77ab47e5b974117:p2:5:7dc4c2c95f9a)": {
+      "section": "5",
+      "pdf_page": 2,
+      "printed_page": "2 of 35"
+    },
+    "6 PDF p. 2: 1.1. Machine Health and Prescriptive Maintenance (a77ab47e5b974117:p2:6:892f744245e1)": {
+      "section": "6",
+      "pdf_page": 2,
+      "printed_page": "2 of 35"
+    },
+    "7 PDF p. 2: 1.2. Joint Maintenance and Production Scheduling (a77ab47e5b974117:p2:7:7f94ee32b7eb)": {
+      "section": "7",
+      "pdf_page": 2,
+      "printed_page": "2 of 35"
+    },
+    "8 PDF p. 3: 1.2. Joint Maintenance and Production Scheduling (a77ab47e5b974117:p3:8:cb0d75d7316c)": {
+      "section": "8",
+      "pdf_page": 3,
+      "printed_page": "3 of 35"
+    },
+    "9 PDF p. 3: 1.3. Graph-Based and Multi-Agent Scheduling (a77ab47e5b974117:p3:9:70bb6202659f)": {
+      "section": "9",
+      "pdf_page": 3,
+      "printed_page": "3 of 35"
+    },
+    "10 PDF p. 3: 1.4. Safety-Constrained and Communication-Efficient Coordination (a77ab47e5b974117:p3:10:c4e31fe85c13)": {
+      "section": "10",
+      "pdf_page": 3,
+      "printed_page": "3 of 35"
+    },
+    "11 PDF p. 4: 1.5. Research Gap and Contribution of This Study (a77ab47e5b974117:p4:11:87d3a1de5daa)": {
+      "section": "11",
+      "pdf_page": 4,
+      "printed_page": "4 of 35"
+    },
+    "12 PDF p. 4: 1.5. Research Gap and Contribution of This Study (a77ab47e5b974117:p4:12:de27acb27c9e)": {
+      "section": "12",
+      "pdf_page": 4,
+      "printed_page": "4 of 35"
+    },
+    "13 PDF p. 4: 1.5. Research Gap and Contribution of This Study (a77ab47e5b974117:p4:13:296940826462)": {
+      "section": "13",
+      "pdf_page": 4,
+      "printed_page": "4 of 35"
+    },
+    "14 PDF p. 4: 1.5. Research Gap and Contribution of This Study (a77ab47e5b974117:p4:14:0e89ba787cac)": {
+      "section": "14",
+      "pdf_page": 4,
+      "printed_page": "4 of 35"
+    },
+    "15 PDF p. 4: 1.5. Research Gap and Contribution of This Study (a77ab47e5b974117:p4:15:3dbeb3647cf7)": {
+      "section": "15",
+      "pdf_page": 4,
+      "printed_page": "4 of 35"
+    },
+    "16 PDF p. 4: 1.5. Research Gap and Contribution of This Study (a77ab47e5b974117:p4:16:b7742143aeaf)": {
+      "section": "16",
+      "pdf_page": 4,
+      "printed_page": "4 of 35"
+    },
+    "17 PDF p. 4: 1.5. Research Gap and Contribution of This Study (a77ab47e5b974117:p4:17:c13659ca5e0c)": {
+      "section": "17",
+      "pdf_page": 4,
+      "printed_page": "4 of 35"
+    },
+    "18 PDF p. 5: 1.5. Research Gap and Contribution of This Study (a77ab47e5b974117:p5:18:d136de637d30)": {
+      "section": "18",
+      "pdf_page": 5,
+      "printed_page": "5 of 35"
+    },
+    "19 PDF p. 5: 1.5. Research Gap and Contribution of This Study (a77ab47e5b974117:p5:19:b0d190c262f6)": {
+      "section": "19",
+      "pdf_page": 5,
+      "printed_page": "5 of 35"
+    },
+    "20 PDF p. 5: 1.5. Research Gap and Contribution of This Study (a77ab47e5b974117:p5:20:a5dc30151768)": {
+      "section": "20",
+      "pdf_page": 5,
+      "printed_page": "5 of 35"
+    },
+    "21 PDF p. 5: 1.5. Research Gap and Contribution of This Study (a77ab47e5b974117:p5:21:1bceced8ec77)": {
+      "section": "21",
+      "pdf_page": 5,
+      "printed_page": "5 of 35"
+    },
+    "22 PDF p. 6: 1.5. Research Gap and Contribution of This Study (a77ab47e5b974117:p6:22:c4de94ae55b3)": {
+      "section": "22",
+      "pdf_page": 6,
+      "printed_page": "6 of 35"
+    },
+    "23 PDF p. 6: 2. Materials and Methods (a77ab47e5b974117:p6:23:f93715918a63)": {
+      "section": "23",
+      "pdf_page": 6,
+      "printed_page": "6 of 35"
+    },
+    "24 PDF p. 6: 2.1. Study Design and Computational Workflow (a77ab47e5b974117:p6:24:9e08d869ba27)": {
+      "section": "24",
+      "pdf_page": 6,
+      "printed_page": "6 of 35"
+    },
+    "25 PDF p. 6: 2.1. Study Design and Computational Workflow (a77ab47e5b974117:p6:25:e54755a1c425)": {
+      "section": "25",
+      "pdf_page": 6,
+      "printed_page": "6 of 35"
+    },
+    "26 PDF p. 6: 2.1. Study Design and Computational Workflow (a77ab47e5b974117:p6:26:4f29f97b925e)": {
+      "section": "26",
+      "pdf_page": 6,
+      "printed_page": "6 of 35"
+    },
+    "27 PDF p. 6: 2.2. Machine-Condition Data (a77ab47e5b974117:p6:27:1562bcddaeaa)": {
+      "section": "27",
+      "pdf_page": 6,
+      "printed_page": "6 of 35"
+    },
+    "28 PDF p. 6: 2.2.1. Primary CNC Milling Dataset (a77ab47e5b974117:p6:28:9ec3c11c24f5)": {
+      "section": "28",
+      "pdf_page": 6,
+      "printed_page": "6 of 35"
+    },
+    "29 PDF p. 7: 2.2.1. Primary CNC Milling Dataset (a77ab47e5b974117:p7:29:50198d09db91)": {
+      "section": "29",
+      "pdf_page": 7,
+      "printed_page": "7 of 35"
+    },
+    "30 PDF p. 7: 2.2.1. Primary CNC Milling Dataset (a77ab47e5b974117:p7:30:52babd78c371)": {
+      "section": "30",
+      "pdf_page": 7,
+      "printed_page": "7 of 35"
+    },
+    "31 PDF p. 7: 2.2.1. Primary CNC Milling Dataset (a77ab47e5b974117:p7:31:d778682fff63)": {
+      "section": "31",
+      "pdf_page": 7,
+      "printed_page": "7 of 35"
+    },
+    "32 PDF p. 7: 2.2.1. Primary CNC Milling Dataset (a77ab47e5b974117:p7:32:965e018c224f)": {
+      "section": "32",
+      "pdf_page": 7,
+      "printed_page": "7 of 35"
+    },
+    "33 PDF p. 8: 2.2.2. PHM 2010 Cross-Domain Dataset (a77ab47e5b974117:p8:33:cf80ec06c318)": {
+      "section": "33",
+      "pdf_page": 8,
+      "printed_page": "8 of 35"
+    },
+    "34 PDF p. 8: 2.2.2. PHM 2010 Cross-Domain Dataset (a77ab47e5b974117:p8:34:568a8a356a2b)": {
+      "section": "34",
+      "pdf_page": 8,
+      "printed_page": "8 of 35"
+    },
+    "35 PDF p. 8: 2.2.2. PHM 2010 Cross-Domain Dataset (a77ab47e5b974117:p8:35:20fcce9713f8)": {
+      "section": "35",
+      "pdf_page": 8,
+      "printed_page": "8 of 35"
+    },
+    "36 PDF p. 8: 2.2.2. PHM 2010 Cross-Domain Dataset (a77ab47e5b974117:p8:36:d62b8f24fa25)": {
+      "section": "36",
+      "pdf_page": 8,
+      "printed_page": "8 of 35"
+    },
+    "37 PDF p. 8: 2.2.2. PHM 2010 Cross-Domain Dataset (a77ab47e5b974117:p8:37:a656caed87da)": {
+      "section": "37",
+      "pdf_page": 8,
+      "printed_page": "8 of 35"
+    },
+    "38 PDF p. 8: 2.3. Machine-Health Estimation (a77ab47e5b974117:p8:38:c5fd8be3b4e3)": {
+      "section": "38",
+      "pdf_page": 8,
+      "printed_page": "8 of 35"
+    },
+    "39 PDF p. 8: 2.3.1. Temporal Convolutional Backbone (a77ab47e5b974117:p8:39:e4e33878cb65)": {
+      "section": "39",
+      "pdf_page": 8,
+      "printed_page": "8 of 35"
+    },
+    "40 PDF p. 8: 2.3.1. Temporal Convolutional Backbone (a77ab47e5b974117:p8:40:6f5f31b5e79b)": {
+      "section": "40",
+      "pdf_page": 8,
+      "printed_page": "8 of 35"
+    },
+    "41 PDF p. 8: 2.3.1. Temporal Convolutional Backbone (a77ab47e5b974117:p8:41:c142e9c6f4d0)": {
+      "section": "41",
+      "pdf_page": 8,
+      "printed_page": "8 of 35"
+    },
+    "42 PDF p. 8: 2.3.1. Temporal Convolutional Backbone (a77ab47e5b974117:p8:42:bdfe7f71253a)": {
+      "section": "42",
+      "pdf_page": 8,
+      "printed_page": "8 of 35"
+    },
+    "43 PDF p. 8: 2.3.1. Temporal Convolutional Backbone (a77ab47e5b974117:p8:43:b37953dc9574)": {
+      "section": "43",
+      "pdf_page": 8,
+      "printed_page": "8 of 35"
+    },
+    "44 PDF p. 8: 2.3.1. Temporal Convolutional Backbone (a77ab47e5b974117:p8:44:223fab9c810c)": {
+      "section": "44",
+      "pdf_page": 8,
+      "printed_page": "8 of 35"
+    },
+    "45 PDF p. 9: 2.3.1. Temporal Convolutional Backbone (a77ab47e5b974117:p9:45:a04410922eff)": {
+      "section": "45",
+      "pdf_page": 9,
+      "printed_page": "9 of 35"
+    },
+    "46 PDF p. 9: 2.3.1. Temporal Convolutional Backbone (a77ab47e5b974117:p9:46:1711e6cd317b)": {
+      "section": "46",
+      "pdf_page": 9,
+      "printed_page": "9 of 35"
+    },
+    "47 PDF p. 9: 2.3.1. Temporal Convolutional Backbone (a77ab47e5b974117:p9:47:ca36f59f919f)": {
+      "section": "47",
+      "pdf_page": 9,
+      "printed_page": "9 of 35"
+    },
+    "48 PDF p. 9: 2.3.1. Temporal Convolutional Backbone (a77ab47e5b974117:p9:48:be27c7179a61)": {
+      "section": "48",
+      "pdf_page": 9,
+      "printed_page": "9 of 35"
+    },
+    "49 PDF p. 9: 2.3.1. Temporal Convolutional Backbone (a77ab47e5b974117:p9:49:a269f7e0d4a2)": {
+      "section": "49",
+      "pdf_page": 9,
+      "printed_page": "9 of 35"
+    },
+    "50 PDF p. 9: 2.3.1. Temporal Convolutional Backbone (a77ab47e5b974117:p9:50:705c33bef326)": {
+      "section": "50",
+      "pdf_page": 9,
+      "printed_page": "9 of 35"
+    },
+    "51 PDF p. 9: 2.3.2. Pre-Specified Uncertainty Gate and Operational Health Input (a77ab47e5b974117:p9:51:02c8472488c1)": {
+      "section": "51",
+      "pdf_page": 9,
+      "printed_page": "9 of 35"
+    },
+    "52 PDF p. 9: 2.3.2. Pre-Specified Uncertainty Gate and Operational Health Input (a77ab47e5b974117:p9:52:ff2c3d5a3bfd)": {
+      "section": "52",
+      "pdf_page": 9,
+      "printed_page": "9 of 35"
+    },
+    "53 PDF p. 9: 2.3.2. Pre-Specified Uncertainty Gate and Operational Health Input (a77ab47e5b974117:p9:53:6a5988a0af58)": {
+      "section": "53",
+      "pdf_page": 9,
+      "printed_page": "9 of 35"
+    },
+    "54 PDF p. 9: 2.3.2. Pre-Specified Uncertainty Gate and Operational Health Input (a77ab47e5b974117:p9:54:55924fe876c9)": {
+      "section": "54",
+      "pdf_page": 9,
+      "printed_page": "9 of 35"
+    },
+    "55 PDF p. 9: 2.3.2. Pre-Specified Uncertainty Gate and Operational Health Input (a77ab47e5b974117:p9:55:96423e75792c)": {
+      "section": "55",
+      "pdf_page": 9,
+      "printed_page": "9 of 35"
+    },
+    "56 PDF p. 9: 2.3.2. Pre-Specified Uncertainty Gate and Operational Health Input (a77ab47e5b974117:p9:56:34dcbf70a231)": {
+      "section": "56",
+      "pdf_page": 9,
+      "printed_page": "9 of 35"
+    },
+    "57 PDF p. 9: 2.4. Dynamic Manufacturing and IIoT Environment (a77ab47e5b974117:p9:57:10d100381dce)": {
+      "section": "57",
+      "pdf_page": 9,
+      "printed_page": "9 of 35"
+    },
+    "58 PDF p. 9: 2.4.1. Flexible Job-Shop Model (a77ab47e5b974117:p9:58:515aedf42c53)": {
+      "section": "58",
+      "pdf_page": 9,
+      "printed_page": "9 of 35"
+    },
+    "59 PDF p. 9: 2.4.1. Flexible Job-Shop Model (a77ab47e5b974117:p9:59:0d53000792fc)": {
+      "section": "59",
+      "pdf_page": 9,
+      "printed_page": "9 of 35"
+    },
+    "60 PDF p. 9: 2.4.1. Flexible Job-Shop Model (a77ab47e5b974117:p9:60:1e7d1854dced)": {
+      "section": "60",
+      "pdf_page": 9,
+      "printed_page": "9 of 35"
+    },
+    "61 PDF p. 9: 2.4.1. Flexible Job-Shop Model (a77ab47e5b974117:p9:61:9a51ef56e1dc)": {
+      "section": "61",
+      "pdf_page": 9,
+      "printed_page": "9 of 35"
+    },
+    "62 PDF p. 10: 2.4.1. Flexible Job-Shop Model (a77ab47e5b974117:p10:62:a9dcbdc4599a)": {
+      "section": "62",
+      "pdf_page": 10,
+      "printed_page": "10 of 35"
+    },
+    "63 PDF p. 10: 2.4.1. Flexible Job-Shop Model (a77ab47e5b974117:p10:63:dfd32fc275dd)": {
+      "section": "63",
+      "pdf_page": 10,
+      "printed_page": "10 of 35"
+    },
+    "64 PDF p. 10: 2.4.1. Flexible Job-Shop Model (a77ab47e5b974117:p10:64:c3e0f8d381d6)": {
+      "section": "64",
+      "pdf_page": 10,
+      "printed_page": "10 of 35"
+    },
+    "65 PDF p. 10: 2.4.1. Flexible Job-Shop Model (a77ab47e5b974117:p10:65:6cabd4de46c1)": {
+      "section": "65",
+      "pdf_page": 10,
+      "printed_page": "10 of 35"
+    },
+    "66 PDF p. 10: 2.4.1. Flexible Job-Shop Model (a77ab47e5b974117:p10:66:73c461dc86c7)": {
+      "section": "66",
+      "pdf_page": 10,
+      "printed_page": "10 of 35"
+    },
+    "67 PDF p. 10: 2.4.1. Flexible Job-Shop Model (a77ab47e5b974117:p10:67:7563bf07f655)": {
+      "section": "67",
+      "pdf_page": 10,
+      "printed_page": "10 of 35"
+    },
+    "68 PDF p. 10: 2.4.2. Degradation and Maintenance Transitions (a77ab47e5b974117:p10:68:f70204be67fe)": {
+      "section": "68",
+      "pdf_page": 10,
+      "printed_page": "10 of 35"
+    },
+    "69 PDF p. 10: 2.4.3. IIoT Communication Model (a77ab47e5b974117:p10:69:bb4bb3f23137)": {
+      "section": "69",
+      "pdf_page": 10,
+      "printed_page": "10 of 35"
+    },
+    "70 PDF p. 11: 2.4.3. IIoT Communication Model (a77ab47e5b974117:p11:70:b2c7d82c21e2)": {
+      "section": "70",
+      "pdf_page": 11,
+      "printed_page": "11 of 35"
+    },
+    "71 PDF p. 11: 2.4.4. Industrial Grounding and Simulator Validity (a77ab47e5b974117:p11:71:5b558c733c92)": {
+      "section": "71",
+      "pdf_page": 11,
+      "printed_page": "11 of 35"
+    },
+    "72 PDF p. 11: 0.164. Severe degradation increased operational cost from 193.77 to 247.92; missing health (a77ab47e5b974117:p11:72:b0f551785081)": {
+      "section": "72",
+      "pdf_page": 11,
+      "printed_page": "11 of 35"
+    },
+    "73 PDF p. 11: 2.5. MIRA Architecture (a77ab47e5b974117:p11:73:dd4029fea40f)": {
+      "section": "73",
+      "pdf_page": 11,
+      "printed_page": "11 of 35"
+    },
+    "74 PDF p. 11: 2.5. MIRA Architecture (a77ab47e5b974117:p11:74:fe07035514fc)": {
+      "section": "74",
+      "pdf_page": 11,
+      "printed_page": "11 of 35"
+    },
+    "75 PDF p. 11: 2.5. MIRA Architecture (a77ab47e5b974117:p11:75:254665886c23)": {
+      "section": "75",
+      "pdf_page": 11,
+      "printed_page": "11 of 35"
+    },
+    "76 PDF p. 12: 2.5. MIRA Architecture (a77ab47e5b974117:p12:76:832a79fe55d4)": {
+      "section": "76",
+      "pdf_page": 12,
+      "printed_page": "12 of 35"
+    },
+    "77 PDF p. 12: 2.5. MIRA Architecture (a77ab47e5b974117:p12:77:a660603621d0)": {
+      "section": "77",
+      "pdf_page": 12,
+      "printed_page": "12 of 35"
+    },
+    "78 PDF p. 12: 2.5. MIRA Architecture (a77ab47e5b974117:p12:78:1f66dd7d388c)": {
+      "section": "78",
+      "pdf_page": 12,
+      "printed_page": "12 of 35"
+    },
+    "79 PDF p. 12: 2.5. MIRA Architecture (a77ab47e5b974117:p12:79:241bacf33ea5)": {
+      "section": "79",
+      "pdf_page": 12,
+      "printed_page": "12 of 35"
+    },
+    "80 PDF p. 12: 2.5. MIRA Architecture (a77ab47e5b974117:p12:80:66d18ee1e98e)": {
+      "section": "80",
+      "pdf_page": 12,
+      "printed_page": "12 of 35"
+    },
+    "81 PDF p. 12: 2.5. MIRA Architecture (a77ab47e5b974117:p12:81:675e7c5a8164)": {
+      "section": "81",
+      "pdf_page": 12,
+      "printed_page": "12 of 35"
+    },
+    "82 PDF p. 12: 2.5. MIRA Architecture (a77ab47e5b974117:p12:82:088f23ecaf39)": {
+      "section": "82",
+      "pdf_page": 12,
+      "printed_page": "12 of 35"
+    },
+    "83 PDF p. 12: 2.5. MIRA Architecture (a77ab47e5b974117:p12:83:bdcab0ce61b9)": {
+      "section": "83",
+      "pdf_page": 12,
+      "printed_page": "12 of 35"
+    },
+    "84 PDF p. 12: 2.5. MIRA Architecture (a77ab47e5b974117:p12:84:898a00cc8582)": {
+      "section": "84",
+      "pdf_page": 12,
+      "printed_page": "12 of 35"
+    },
+    "85 PDF p. 12: 2.5. MIRA Architecture (a77ab47e5b974117:p12:85:571226c3b048)": {
+      "section": "85",
+      "pdf_page": 12,
+      "printed_page": "12 of 35"
+    },
+    "86 PDF p. 12: 2.5. MIRA Architecture (a77ab47e5b974117:p12:86:29b779d10865)": {
+      "section": "86",
+      "pdf_page": 12,
+      "printed_page": "12 of 35"
+    },
+    "87 PDF p. 12: 2.5. MIRA Architecture (a77ab47e5b974117:p12:87:eaa4f68d889a)": {
+      "section": "87",
+      "pdf_page": 12,
+      "printed_page": "12 of 35"
+    },
+    "88 PDF p. 12: 2.5. MIRA Architecture (a77ab47e5b974117:p12:88:fe188ed60b05)": {
+      "section": "88",
+      "pdf_page": 12,
+      "printed_page": "12 of 35"
+    },
+    "89 PDF p. 12: 2.5. MIRA Architecture (a77ab47e5b974117:p12:89:43981b63d498)": {
+      "section": "89",
+      "pdf_page": 12,
+      "printed_page": "12 of 35"
+    },
+    "90 PDF p. 12: 2.5. MIRA Architecture (a77ab47e5b974117:p12:90:133c990fc7a3)": {
+      "section": "90",
+      "pdf_page": 12,
+      "printed_page": "12 of 35"
+    },
+    "91 PDF p. 12: 2.5. MIRA Architecture (a77ab47e5b974117:p12:91:c6e8caaffb98)": {
+      "section": "91",
+      "pdf_page": 12,
+      "printed_page": "12 of 35"
+    },
+    "92 PDF p. 12: 2.5. MIRA Architecture (a77ab47e5b974117:p12:92:0dd74b7e3549)": {
+      "section": "92",
+      "pdf_page": 12,
+      "printed_page": "12 of 35"
+    },
+    "93 PDF p. 12: 2.5. MIRA Architecture (a77ab47e5b974117:p12:93:9b522aa2c4a5)": {
+      "section": "93",
+      "pdf_page": 12,
+      "printed_page": "12 of 35"
+    },
+    "94 PDF p. 12: 2.5. MIRA Architecture (a77ab47e5b974117:p12:94:96f5091624af)": {
+      "section": "94",
+      "pdf_page": 12,
+      "printed_page": "12 of 35"
+    },
+    "95 PDF p. 12: 2.5. MIRA Architecture (a77ab47e5b974117:p12:95:fac56a30ba3c)": {
+      "section": "95",
+      "pdf_page": 12,
+      "printed_page": "12 of 35"
+    },
+    "96 PDF p. 12: 2.5. MIRA Architecture (a77ab47e5b974117:p12:96:01241ed71f98)": {
+      "section": "96",
+      "pdf_page": 12,
+      "printed_page": "12 of 35"
+    },
+    "97 PDF p. 12: 2.5. MIRA Architecture (a77ab47e5b974117:p12:97:b11525177456)": {
+      "section": "97",
+      "pdf_page": 12,
+      "printed_page": "12 of 35"
+    },
+    "98 PDF p. 12: 2.5. MIRA Architecture (a77ab47e5b974117:p12:98:52289c689d1a)": {
+      "section": "98",
+      "pdf_page": 12,
+      "printed_page": "12 of 35"
+    },
+    "99 PDF p. 12: 2.5. MIRA Architecture (a77ab47e5b974117:p12:99:d940c845b07d)": {
+      "section": "99",
+      "pdf_page": 12,
+      "printed_page": "12 of 35"
+    },
+    "100 PDF p. 12: 2.5. MIRA Architecture (a77ab47e5b974117:p12:100:3a3e3c4b753f)": {
+      "section": "100",
+      "pdf_page": 12,
+      "printed_page": "12 of 35"
+    },
+    "101 PDF p. 12: 2.5. MIRA Architecture (a77ab47e5b974117:p12:101:cd38c73da7ae)": {
+      "section": "101",
+      "pdf_page": 12,
+      "printed_page": "12 of 35"
+    },
+    "102 PDF p. 12: 2.5. MIRA Architecture (a77ab47e5b974117:p12:102:b3842027f974)": {
+      "section": "102",
+      "pdf_page": 12,
+      "printed_page": "12 of 35"
+    },
+    "103 PDF p. 12: 2.5. MIRA Architecture (a77ab47e5b974117:p12:103:ce0a0fa550a6)": {
+      "section": "103",
+      "pdf_page": 12,
+      "printed_page": "12 of 35"
+    },
+    "104 PDF p. 12: 2.5. MIRA Architecture (a77ab47e5b974117:p12:104:ac30e9834aa1)": {
+      "section": "104",
+      "pdf_page": 12,
+      "printed_page": "12 of 35"
+    },
+    "105 PDF p. 12: 2.5. MIRA Architecture (a77ab47e5b974117:p12:105:24a06d06bf2c)": {
+      "section": "105",
+      "pdf_page": 12,
+      "printed_page": "12 of 35"
+    },
+    "106 PDF p. 12: 2.5. MIRA Architecture (a77ab47e5b974117:p12:106:083d2a579381)": {
+      "section": "106",
+      "pdf_page": 12,
+      "printed_page": "12 of 35"
+    },
+    "107 PDF p. 12: 2.5. MIRA Architecture (a77ab47e5b974117:p12:107:c5355677ad81)": {
+      "section": "107",
+      "pdf_page": 12,
+      "printed_page": "12 of 35"
+    },
+    "108 PDF p. 12: 2.5. MIRA Architecture (a77ab47e5b974117:p12:108:2e64cce306a6)": {
+      "section": "108",
+      "pdf_page": 12,
+      "printed_page": "12 of 35"
+    },
+    "109 PDF p. 12: 2.5. MIRA Architecture (a77ab47e5b974117:p12:109:69805e821c64)": {
+      "section": "109",
+      "pdf_page": 12,
+      "printed_page": "12 of 35"
+    },
+    "110 PDF p. 12: 2.5. MIRA Architecture (a77ab47e5b974117:p12:110:0a4bc0dac25a)": {
+      "section": "110",
+      "pdf_page": 12,
+      "printed_page": "12 of 35"
+    },
+    "111 PDF p. 12: 2.5. MIRA Architecture (a77ab47e5b974117:p12:111:a7b2ae40e02f)": {
+      "section": "111",
+      "pdf_page": 12,
+      "printed_page": "12 of 35"
+    },
+    "112 PDF p. 12: 2.5. MIRA Architecture (a77ab47e5b974117:p12:112:9af6482642f7)": {
+      "section": "112",
+      "pdf_page": 12,
+      "printed_page": "12 of 35"
+    },
+    "113 PDF p. 12: 2.5. MIRA Architecture (a77ab47e5b974117:p12:113:6a89504ea8b6)": {
+      "section": "113",
+      "pdf_page": 12,
+      "printed_page": "12 of 35"
+    },
+    "114 PDF p. 12: 2.5. MIRA Architecture (a77ab47e5b974117:p12:114:428772de607c)": {
+      "section": "114",
+      "pdf_page": 12,
+      "printed_page": "12 of 35"
+    },
+    "115 PDF p. 12: 2.5. MIRA Architecture (a77ab47e5b974117:p12:115:d0537c103c5a)": {
+      "section": "115",
+      "pdf_page": 12,
+      "printed_page": "12 of 35"
+    },
+    "116 PDF p. 12: 2.5. MIRA Architecture (a77ab47e5b974117:p12:116:177665d6f8f3)": {
+      "section": "116",
+      "pdf_page": 12,
+      "printed_page": "12 of 35"
+    },
+    "117 PDF p. 12: 2.5. MIRA Architecture (a77ab47e5b974117:p12:117:99529c72b4c7)": {
+      "section": "117",
+      "pdf_page": 12,
+      "printed_page": "12 of 35"
+    },
+    "118 PDF p. 12: 2.5. MIRA Architecture (a77ab47e5b974117:p12:118:932966372fc0)": {
+      "section": "118",
+      "pdf_page": 12,
+      "printed_page": "12 of 35"
+    },
+    "119 PDF p. 12: 2.5. MIRA Architecture (a77ab47e5b974117:p12:119:08f271887ce9)": {
+      "section": "119",
+      "pdf_page": 12,
+      "printed_page": "12 of 35"
+    },
+    "120 PDF p. 12: 2.5. MIRA Architecture (a77ab47e5b974117:p12:120:17c3194b96cc)": {
+      "section": "120",
+      "pdf_page": 12,
+      "printed_page": "12 of 35"
+    },
+    "121 PDF p. 12: 2.5. MIRA Architecture (a77ab47e5b974117:p12:121:932966372fc0)": {
+      "section": "121",
+      "pdf_page": 12,
+      "printed_page": "12 of 35"
+    },
+    "122 PDF p. 12: 2.5. MIRA Architecture (a77ab47e5b974117:p12:122:5c62e091b8c0)": {
+      "section": "122",
+      "pdf_page": 12,
+      "printed_page": "12 of 35"
+    },
+    "123 PDF p. 12: 2.5. MIRA Architecture (a77ab47e5b974117:p12:123:32499096e02b)": {
+      "section": "123",
+      "pdf_page": 12,
+      "printed_page": "12 of 35"
+    },
+    "124 PDF p. 12: 2.5. MIRA Architecture (a77ab47e5b974117:p12:124:932966372fc0)": {
+      "section": "124",
+      "pdf_page": 12,
+      "printed_page": "12 of 35"
+    },
+    "125 PDF p. 12: 2.5. MIRA Architecture (a77ab47e5b974117:p12:125:5f7648d3b76d)": {
+      "section": "125",
+      "pdf_page": 12,
+      "printed_page": "12 of 35"
+    },
+    "126 PDF p. 12: 2.5. MIRA Architecture (a77ab47e5b974117:p12:126:239e41895fc3)": {
+      "section": "126",
+      "pdf_page": 12,
+      "printed_page": "12 of 35"
+    },
+    "127 PDF p. 12: 2.5. MIRA Architecture (a77ab47e5b974117:p12:127:d3b4afa9cd20)": {
+      "section": "127",
+      "pdf_page": 12,
+      "printed_page": "12 of 35"
+    },
+    "128 PDF p. 13: 2.5. MIRA Architecture (a77ab47e5b974117:p13:128:d8b47a8935cf)": {
+      "section": "128",
+      "pdf_page": 13,
+      "printed_page": "13 of 35"
+    },
+    "129 PDF p. 13: 2.5. MIRA Architecture (a77ab47e5b974117:p13:129:8ed6c86d78fc)": {
+      "section": "129",
+      "pdf_page": 13,
+      "printed_page": "13 of 35"
+    },
+    "130 PDF p. 13: 2.5. MIRA Architecture (a77ab47e5b974117:p13:130:3c96e605c0ff)": {
+      "section": "130",
+      "pdf_page": 13,
+      "printed_page": "13 of 35"
+    },
+    "131 PDF p. 13: 2.5.1. Constrained Decentralized Decision Process (a77ab47e5b974117:p13:131:8f1d6fa1b9f8)": {
+      "section": "131",
+      "pdf_page": 13,
+      "printed_page": "13 of 35"
+    },
+    "132 PDF p. 13: 2.5.1. Constrained Decentralized Decision Process (a77ab47e5b974117:p13:132:674b0605710d)": {
+      "section": "132",
+      "pdf_page": 13,
+      "printed_page": "13 of 35"
+    },
+    "133 PDF p. 13: 2.5.1. Constrained Decentralized Decision Process (a77ab47e5b974117:p13:133:6ee7a981230d)": {
+      "section": "133",
+      "pdf_page": 13,
+      "printed_page": "13 of 35"
+    },
+    "134 PDF p. 13: 2.5.1. Constrained Decentralized Decision Process (a77ab47e5b974117:p13:134:c68f7353d552)": {
+      "section": "134",
+      "pdf_page": 13,
+      "printed_page": "13 of 35"
+    },
+    "135 PDF p. 13: 2.5.1. Constrained Decentralized Decision Process (a77ab47e5b974117:p13:135:c37f4f135712)": {
+      "section": "135",
+      "pdf_page": 13,
+      "printed_page": "13 of 35"
+    },
+    "136 PDF p. 14: 2.5.2. Heterogeneous Graph Representation (a77ab47e5b974117:p14:136:fc51ace39cee)": {
+      "section": "136",
+      "pdf_page": 14,
+      "printed_page": "14 of 35"
+    },
+    "137 PDF p. 14: 2.5.2. Heterogeneous Graph Representation (a77ab47e5b974117:p14:137:9092b55db410)": {
+      "section": "137",
+      "pdf_page": 14,
+      "printed_page": "14 of 35"
+    },
+    "138 PDF p. 14: 2.5.2. Heterogeneous Graph Representation (a77ab47e5b974117:p14:138:32c3c13435d1)": {
+      "section": "138",
+      "pdf_page": 14,
+      "printed_page": "14 of 35"
+    },
+    "139 PDF p. 14: 2.5.2. Heterogeneous Graph Representation (a77ab47e5b974117:p14:139:ee79deaa915d)": {
+      "section": "139",
+      "pdf_page": 14,
+      "printed_page": "14 of 35"
+    },
+    "140 PDF p. 14: 2.5.2. Heterogeneous Graph Representation (a77ab47e5b974117:p14:140:afda07e1153f)": {
+      "section": "140",
+      "pdf_page": 14,
+      "printed_page": "14 of 35"
+    },
+    "141 PDF p. 14: 2.5.2. Heterogeneous Graph Representation (a77ab47e5b974117:p14:141:1f0443e7dd1f)": {
+      "section": "141",
+      "pdf_page": 14,
+      "printed_page": "14 of 35"
+    },
+    "142 PDF p. 14: 2.5.2. Heterogeneous Graph Representation (a77ab47e5b974117:p14:142:ce2867869653)": {
+      "section": "142",
+      "pdf_page": 14,
+      "printed_page": "14 of 35"
+    },
+    "143 PDF p. 14: 2.5.2. Heterogeneous Graph Representation (a77ab47e5b974117:p14:143:49a80206ba08)": {
+      "section": "143",
+      "pdf_page": 14,
+      "printed_page": "14 of 35"
+    },
+    "144 PDF p. 14: 2.5.2. Heterogeneous Graph Representation (a77ab47e5b974117:p14:144:45b6a789f412)": {
+      "section": "144",
+      "pdf_page": 14,
+      "printed_page": "14 of 35"
+    },
+    "145 PDF p. 14: 2.5.2. Heterogeneous Graph Representation (a77ab47e5b974117:p14:145:be27c7179a61)": {
+      "section": "145",
+      "pdf_page": 14,
+      "printed_page": "14 of 35"
+    },
+    "146 PDF p. 14: 2.5.2. Heterogeneous Graph Representation (a77ab47e5b974117:p14:146:f2ef4e63ccdb)": {
+      "section": "146",
+      "pdf_page": 14,
+      "printed_page": "14 of 35"
+    },
+    "147 PDF p. 14: 2.5.2. Heterogeneous Graph Representation (a77ab47e5b974117:p14:147:b5f0a02efbc7)": {
+      "section": "147",
+      "pdf_page": 14,
+      "printed_page": "14 of 35"
+    },
+    "148 PDF p. 14: 2.5.2. Heterogeneous Graph Representation (a77ab47e5b974117:p14:148:198446fcc22d)": {
+      "section": "148",
+      "pdf_page": 14,
+      "printed_page": "14 of 35"
+    },
+    "149 PDF p. 14: 2.5.3. Graph-Conditioned Actors and Centralized Critics (a77ab47e5b974117:p14:149:5874137f9c59)": {
+      "section": "149",
+      "pdf_page": 14,
+      "printed_page": "14 of 35"
+    },
+    "150 PDF p. 14: 2.5.3. Graph-Conditioned Actors and Centralized Critics (a77ab47e5b974117:p14:150:0f2e96c8473c)": {
+      "section": "150",
+      "pdf_page": 14,
+      "printed_page": "14 of 35"
+    },
+    "151 PDF p. 14: 2.5.3. Graph-Conditioned Actors and Centralized Critics (a77ab47e5b974117:p14:151:5cda660b2385)": {
+      "section": "151",
+      "pdf_page": 14,
+      "printed_page": "14 of 35"
+    },
+    "152 PDF p. 14: 2.5.3. Graph-Conditioned Actors and Centralized Critics (a77ab47e5b974117:p14:152:801b970a7baf)": {
+      "section": "152",
+      "pdf_page": 14,
+      "printed_page": "14 of 35"
+    },
+    "153 PDF p. 14: 2.5.3. Graph-Conditioned Actors and Centralized Critics (a77ab47e5b974117:p14:153:cb92df0aa46c)": {
+      "section": "153",
+      "pdf_page": 14,
+      "printed_page": "14 of 35"
+    },
+    "154 PDF p. 14: 2.5.3. Graph-Conditioned Actors and Centralized Critics (a77ab47e5b974117:p14:154:4cae864996b1)": {
+      "section": "154",
+      "pdf_page": 14,
+      "printed_page": "14 of 35"
+    },
+    "155 PDF p. 14: 2.5.3. Graph-Conditioned Actors and Centralized Critics (a77ab47e5b974117:p14:155:33cb33c85ff2)": {
+      "section": "155",
+      "pdf_page": 14,
+      "printed_page": "14 of 35"
+    },
+    "156 PDF p. 14: 2.5.4. Operational Reward (a77ab47e5b974117:p14:156:2d836f875790)": {
+      "section": "156",
+      "pdf_page": 14,
+      "printed_page": "14 of 35"
+    },
+    "157 PDF p. 15: 2.5.4. Operational Reward (a77ab47e5b974117:p15:157:e788f27e8786)": {
+      "section": "157",
+      "pdf_page": 15,
+      "printed_page": "15 of 35"
+    },
+    "158 PDF p. 15: 2.5.4. Operational Reward (a77ab47e5b974117:p15:158:c366b0ce9d60)": {
+      "section": "158",
+      "pdf_page": 15,
+      "printed_page": "15 of 35"
+    },
+    "159 PDF p. 15: 2.5.4. Operational Reward (a77ab47e5b974117:p15:159:0c6158fc6420)": {
+      "section": "159",
+      "pdf_page": 15,
+      "printed_page": "15 of 35"
+    },
+    "160 PDF p. 15: 2.5.4. Operational Reward (a77ab47e5b974117:p15:160:a9787a27e12d)": {
+      "section": "160",
+      "pdf_page": 15,
+      "printed_page": "15 of 35"
+    },
+    "161 PDF p. 15: 2.5.4. Operational Reward (a77ab47e5b974117:p15:161:7e4ec18b9298)": {
+      "section": "161",
+      "pdf_page": 15,
+      "printed_page": "15 of 35"
+    },
+    "162 PDF p. 15: 2.5.4. Operational Reward (a77ab47e5b974117:p15:162:96ac898cfef8)": {
+      "section": "162",
+      "pdf_page": 15,
+      "printed_page": "15 of 35"
+    },
+    "163 PDF p. 15: 2.5.4. Operational Reward (a77ab47e5b974117:p15:163:42554da94ca0)": {
+      "section": "163",
+      "pdf_page": 15,
+      "printed_page": "15 of 35"
+    },
+    "164 PDF p. 15: 2.5.4. Operational Reward (a77ab47e5b974117:p15:164:47496ff8e9c4)": {
+      "section": "164",
+      "pdf_page": 15,
+      "printed_page": "15 of 35"
+    },
+    "165 PDF p. 15: 2.5.4. Operational Reward (a77ab47e5b974117:p15:165:5c91c69fcc21)": {
+      "section": "165",
+      "pdf_page": 15,
+      "printed_page": "15 of 35"
+    },
+    "166 PDF p. 15: 2.6. Safety-Constrained Action Repair (a77ab47e5b974117:p15:166:8a598852f135)": {
+      "section": "166",
+      "pdf_page": 15,
+      "printed_page": "15 of 35"
+    },
+    "167 PDF p. 15: 2.6. Safety-Constrained Action Repair (a77ab47e5b974117:p15:167:69873e6a30ba)": {
+      "section": "167",
+      "pdf_page": 15,
+      "printed_page": "15 of 35"
+    },
+    "168 PDF p. 15: 2.6. Safety-Constrained Action Repair (a77ab47e5b974117:p15:168:577c0d320d11)": {
+      "section": "168",
+      "pdf_page": 15,
+      "printed_page": "15 of 35"
+    },
+    "169 PDF p. 15: 2.6. Safety-Constrained Action Repair (a77ab47e5b974117:p15:169:0c8e1d989011)": {
+      "section": "169",
+      "pdf_page": 15,
+      "printed_page": "15 of 35"
+    },
+    "170 PDF p. 15: 2.6. Safety-Constrained Action Repair (a77ab47e5b974117:p15:170:a71c83aaf3d1)": {
+      "section": "170",
+      "pdf_page": 15,
+      "printed_page": "15 of 35"
+    },
+    "171 PDF p. 15: 2.6. Safety-Constrained Action Repair (a77ab47e5b974117:p15:171:ab6b775414b5)": {
+      "section": "171",
+      "pdf_page": 15,
+      "printed_page": "15 of 35"
+    },
+    "172 PDF p. 15: 0.132. The degradation parameters and safety thresholds were fixed before confirmation (a77ab47e5b974117:p15:172:bf753dea38ab)": {
+      "section": "172",
+      "pdf_page": 15,
+      "printed_page": "15 of 35"
+    },
+    "173 PDF p. 16: 0.132. The degradation parameters and safety thresholds were fixed before confirmation (a77ab47e5b974117:p16:173:78d3f3c3d795)": {
+      "section": "173",
+      "pdf_page": 16,
+      "printed_page": "16 of 35"
+    },
+    "174 PDF p. 16: 0.132. The degradation parameters and safety thresholds were fixed before confirmation (a77ab47e5b974117:p16:174:588e82598123)": {
+      "section": "174",
+      "pdf_page": 16,
+      "printed_page": "16 of 35"
+    },
+    "175 PDF p. 16: 0.132. The degradation parameters and safety thresholds were fixed before confirmation (a77ab47e5b974117:p16:175:3768b7fd3316)": {
+      "section": "175",
+      "pdf_page": 16,
+      "printed_page": "16 of 35"
+    },
+    "176 PDF p. 16: 0.132. The degradation parameters and safety thresholds were fixed before confirmation (a77ab47e5b974117:p16:176:78f1ef01dbf9)": {
+      "section": "176",
+      "pdf_page": 16,
+      "printed_page": "16 of 35"
+    },
+    "177 PDF p. 17: 0.132. The degradation parameters and safety thresholds were fixed before confirmation (a77ab47e5b974117:p17:177:d137489b7cfa)": {
+      "section": "177",
+      "pdf_page": 17,
+      "printed_page": "17 of 35"
+    },
+    "178 PDF p. 17: 2.7. Event-Triggered Communication with Critical-Event Bypass (a77ab47e5b974117:p17:178:7d793bee3c38)": {
+      "section": "178",
+      "pdf_page": 17,
+      "printed_page": "17 of 35"
+    },
+    "179 PDF p. 17: 2.7. Event-Triggered Communication with Critical-Event Bypass (a77ab47e5b974117:p17:179:f880f46dc2f4)": {
+      "section": "179",
+      "pdf_page": 17,
+      "printed_page": "17 of 35"
+    },
+    "180 PDF p. 17: 2.7. Event-Triggered Communication with Critical-Event Bypass (a77ab47e5b974117:p17:180:2cf6c74c5773)": {
+      "section": "180",
+      "pdf_page": 17,
+      "printed_page": "17 of 35"
+    },
+    "181 PDF p. 17: 2.7. Event-Triggered Communication with Critical-Event Bypass (a77ab47e5b974117:p17:181:d6a066e65051)": {
+      "section": "181",
+      "pdf_page": 17,
+      "printed_page": "17 of 35"
+    },
+    "182 PDF p. 17: 2.7. Event-Triggered Communication with Critical-Event Bypass (a77ab47e5b974117:p17:182:490f508e8639)": {
+      "section": "182",
+      "pdf_page": 17,
+      "printed_page": "17 of 35"
+    },
+    "183 PDF p. 17: 2.7. Event-Triggered Communication with Critical-Event Bypass (a77ab47e5b974117:p17:183:893c0e75929f)": {
+      "section": "183",
+      "pdf_page": 17,
+      "printed_page": "17 of 35"
+    },
+    "184 PDF p. 17: 2.7. Event-Triggered Communication with Critical-Event Bypass (a77ab47e5b974117:p17:184:520d7799a94e)": {
+      "section": "184",
+      "pdf_page": 17,
+      "printed_page": "17 of 35"
+    },
+    "185 PDF p. 17: 2.8. Training, Baselines, and Confirmation Protocol (a77ab47e5b974117:p17:185:cb9fd26fc2f6)": {
+      "section": "185",
+      "pdf_page": 17,
+      "printed_page": "17 of 35"
+    },
+    "186 PDF p. 17: 2.8. Training, Baselines, and Confirmation Protocol (a77ab47e5b974117:p17:186:02f7977931ce)": {
+      "section": "186",
+      "pdf_page": 17,
+      "printed_page": "17 of 35"
+    },
+    "187 PDF p. 17: 2.8. Training, Baselines, and Confirmation Protocol (a77ab47e5b974117:p17:187:cf343169de5a)": {
+      "section": "187",
+      "pdf_page": 17,
+      "printed_page": "17 of 35"
+    },
+    "188 PDF p. 17: 2.8. Training, Baselines, and Confirmation Protocol (a77ab47e5b974117:p17:188:3e6ad37707cf)": {
+      "section": "188",
+      "pdf_page": 17,
+      "printed_page": "17 of 35"
+    },
+    "189 PDF p. 17: 2.8. Training, Baselines, and Confirmation Protocol (a77ab47e5b974117:p17:189:5c7b10bdbc21)": {
+      "section": "189",
+      "pdf_page": 17,
+      "printed_page": "17 of 35"
+    },
+    "190 PDF p. 17: 2.8. Training, Baselines, and Confirmation Protocol (a77ab47e5b974117:p17:190:bfc7ad836c83)": {
+      "section": "190",
+      "pdf_page": 17,
+      "printed_page": "17 of 35"
+    },
+    "191 PDF p. 17: 2.8. Training, Baselines, and Confirmation Protocol (a77ab47e5b974117:p17:191:fb2b9c712492)": {
+      "section": "191",
+      "pdf_page": 17,
+      "printed_page": "17 of 35"
+    },
+    "192 PDF p. 18: 2.8. Training, Baselines, and Confirmation Protocol (a77ab47e5b974117:p18:192:de8186f8bf56)": {
+      "section": "192",
+      "pdf_page": 18,
+      "printed_page": "18 of 35"
+    },
+    "193 PDF p. 18: 2.8. Training, Baselines, and Confirmation Protocol (a77ab47e5b974117:p18:193:bf42a41177d9)": {
+      "section": "193",
+      "pdf_page": 18,
+      "printed_page": "18 of 35"
+    },
+    "194 PDF p. 18: 2.8. Training, Baselines, and Confirmation Protocol (a77ab47e5b974117:p18:194:abe2a56f45aa)": {
+      "section": "194",
+      "pdf_page": 18,
+      "printed_page": "18 of 35"
+    },
+    "195 PDF p. 18: 2.8. Training, Baselines, and Confirmation Protocol (a77ab47e5b974117:p18:195:811e5e94074f)": {
+      "section": "195",
+      "pdf_page": 18,
+      "printed_page": "18 of 35"
+    },
+    "196 PDF p. 18: 2.8. Training, Baselines, and Confirmation Protocol (a77ab47e5b974117:p18:196:ff952f6d85d4)": {
+      "section": "196",
+      "pdf_page": 18,
+      "printed_page": "18 of 35"
+    },
+    "197 PDF p. 18: 2.8. Training, Baselines, and Confirmation Protocol (a77ab47e5b974117:p18:197:9323d5b94213)": {
+      "section": "197",
+      "pdf_page": 18,
+      "printed_page": "18 of 35"
+    },
+    "198 PDF p. 18: 2.8. Training, Baselines, and Confirmation Protocol (a77ab47e5b974117:p18:198:18f075808f44)": {
+      "section": "198",
+      "pdf_page": 18,
+      "printed_page": "18 of 35"
+    },
+    "199 PDF p. 18: 2.8. Training, Baselines, and Confirmation Protocol (a77ab47e5b974117:p18:199:d78d0d696cb9)": {
+      "section": "199",
+      "pdf_page": 18,
+      "printed_page": "18 of 35"
+    },
+    "200 PDF p. 18: 2.8. Training, Baselines, and Confirmation Protocol (a77ab47e5b974117:p18:200:31b8f397abe6)": {
+      "section": "200",
+      "pdf_page": 18,
+      "printed_page": "18 of 35"
+    },
+    "201 PDF p. 18: 2.8. Training, Baselines, and Confirmation Protocol (a77ab47e5b974117:p18:201:ae2b9968a73d)": {
+      "section": "201",
+      "pdf_page": 18,
+      "printed_page": "18 of 35"
+    },
+    "202 PDF p. 18: 2.8. Training, Baselines, and Confirmation Protocol (a77ab47e5b974117:p18:202:a378e6677521)": {
+      "section": "202",
+      "pdf_page": 18,
+      "printed_page": "18 of 35"
+    },
+    "203 PDF p. 18: 2.8. Training, Baselines, and Confirmation Protocol (a77ab47e5b974117:p18:203:3caa35d16291)": {
+      "section": "203",
+      "pdf_page": 18,
+      "printed_page": "18 of 35"
+    },
+    "204 PDF p. 18: 2.8. Training, Baselines, and Confirmation Protocol (a77ab47e5b974117:p18:204:9b7c96d73b1c)": {
+      "section": "204",
+      "pdf_page": 18,
+      "printed_page": "18 of 35"
+    },
+    "205 PDF p. 18: 2.8. Training, Baselines, and Confirmation Protocol (a77ab47e5b974117:p18:205:95f5f4d07974)": {
+      "section": "205",
+      "pdf_page": 18,
+      "printed_page": "18 of 35"
+    },
+    "206 PDF p. 18: 2.8. Training, Baselines, and Confirmation Protocol (a77ab47e5b974117:p18:206:a9a8dc6ab2d2)": {
+      "section": "206",
+      "pdf_page": 18,
+      "printed_page": "18 of 35"
+    },
+    "207 PDF p. 18: 2.8. Training, Baselines, and Confirmation Protocol (a77ab47e5b974117:p18:207:aff7c8a86b74)": {
+      "section": "207",
+      "pdf_page": 18,
+      "printed_page": "18 of 35"
+    },
+    "208 PDF p. 18: 2.8. Training, Baselines, and Confirmation Protocol (a77ab47e5b974117:p18:208:234a76ebc1d6)": {
+      "section": "208",
+      "pdf_page": 18,
+      "printed_page": "18 of 35"
+    },
+    "209 PDF p. 18: 2.8. Training, Baselines, and Confirmation Protocol (a77ab47e5b974117:p18:209:bcc8962bdbf4)": {
+      "section": "209",
+      "pdf_page": 18,
+      "printed_page": "18 of 35"
+    },
+    "210 PDF p. 19: 2.8. Training, Baselines, and Confirmation Protocol (a77ab47e5b974117:p19:210:c5a9972c0ad9)": {
+      "section": "210",
+      "pdf_page": 19,
+      "printed_page": "19 of 35"
+    },
+    "211 PDF p. 19: 2.8. Training, Baselines, and Confirmation Protocol (a77ab47e5b974117:p19:211:cb7c95975130)": {
+      "section": "211",
+      "pdf_page": 19,
+      "printed_page": "19 of 35"
+    },
+    "212 PDF p. 19: 2.9. Evaluation Measures (a77ab47e5b974117:p19:212:8ce7dfb34d60)": {
+      "section": "212",
+      "pdf_page": 19,
+      "printed_page": "19 of 35"
+    },
+    "213 PDF p. 19: 2.9. Evaluation Measures (a77ab47e5b974117:p19:213:124cc4826ab7)": {
+      "section": "213",
+      "pdf_page": 19,
+      "printed_page": "19 of 35"
+    },
+    "214 PDF p. 19: 2.10. Statistical Analysis (a77ab47e5b974117:p19:214:c5505cc04a53)": {
+      "section": "214",
+      "pdf_page": 19,
+      "printed_page": "19 of 35"
+    },
+    "215 PDF p. 19: 2.10. Statistical Analysis (a77ab47e5b974117:p19:215:4697a684dcc7)": {
+      "section": "215",
+      "pdf_page": 19,
+      "printed_page": "19 of 35"
+    },
+    "216 PDF p. 19: 2.10. Statistical Analysis (a77ab47e5b974117:p19:216:ef90ba268d0b)": {
+      "section": "216",
+      "pdf_page": 19,
+      "printed_page": "19 of 35"
+    },
+    "217 PDF p. 19: 2.10. Statistical Analysis (a77ab47e5b974117:p19:217:806b1fcb097a)": {
+      "section": "217",
+      "pdf_page": 19,
+      "printed_page": "19 of 35"
+    },
+    "218 PDF p. 20: 2.10. Statistical Analysis (a77ab47e5b974117:p20:218:5e5830e65419)": {
+      "section": "218",
+      "pdf_page": 20,
+      "printed_page": "20 of 35"
+    },
+    "219 PDF p. 20: 2.10. Statistical Analysis (a77ab47e5b974117:p20:219:42bf4027c53e)": {
+      "section": "219",
+      "pdf_page": 20,
+      "printed_page": "20 of 35"
+    },
+    "220 PDF p. 20: 2.10. Statistical Analysis (a77ab47e5b974117:p20:220:c40d9e845356)": {
+      "section": "220",
+      "pdf_page": 20,
+      "printed_page": "20 of 35"
+    },
+    "221 PDF p. 20: 3. Results and Analysis (a77ab47e5b974117:p20:221:874e5568977d)": {
+      "section": "221",
+      "pdf_page": 20,
+      "printed_page": "20 of 35"
+    },
+    "222 PDF p. 20: 3. Results and Analysis (a77ab47e5b974117:p20:222:4b221a43d91a)": {
+      "section": "222",
+      "pdf_page": 20,
+      "printed_page": "20 of 35"
+    },
+    "223 PDF p. 20: 3.1. Operational Input–Output Structure (a77ab47e5b974117:p20:223:ace228dbb345)": {
+      "section": "223",
+      "pdf_page": 20,
+      "printed_page": "20 of 35"
+    },
+    "224 PDF p. 20: 3.1. Operational Input–Output Structure (a77ab47e5b974117:p20:224:a715b0126de8)": {
+      "section": "224",
+      "pdf_page": 20,
+      "printed_page": "20 of 35"
+    },
+    "225 PDF p. 20: 3.1. Operational Input–Output Structure (a77ab47e5b974117:p20:225:920091ecb7b3)": {
+      "section": "225",
+      "pdf_page": 20,
+      "printed_page": "20 of 35"
+    },
+    "226 PDF p. 21: 3.1. Operational Input–Output Structure (a77ab47e5b974117:p21:226:4e53b95211fa)": {
+      "section": "226",
+      "pdf_page": 21,
+      "printed_page": "21 of 35"
+    },
+    "227 PDF p. 21: 3.1. Operational Input–Output Structure (a77ab47e5b974117:p21:227:1901ec7a5b39)": {
+      "section": "227",
+      "pdf_page": 21,
+      "printed_page": "21 of 35"
+    },
+    "228 PDF p. 21: 3.2. Machine-Health Estimation on the Primary Test Set (a77ab47e5b974117:p21:228:96ea27933b10)": {
+      "section": "228",
+      "pdf_page": 21,
+      "printed_page": "21 of 35"
+    },
+    "229 PDF p. 21: 3.2. Machine-Health Estimation on the Primary Test Set (a77ab47e5b974117:p21:229:71504e131afa)": {
+      "section": "229",
+      "pdf_page": 21,
+      "printed_page": "21 of 35"
+    },
+    "230 PDF p. 21: 3.2. Machine-Health Estimation on the Primary Test Set (a77ab47e5b974117:p21:230:cd5e0e884633)": {
+      "section": "230",
+      "pdf_page": 21,
+      "printed_page": "21 of 35"
+    },
+    "231 PDF p. 21: 3.2. Machine-Health Estimation on the Primary Test Set (a77ab47e5b974117:p21:231:b8a746acf8f7)": {
+      "section": "231",
+      "pdf_page": 21,
+      "printed_page": "21 of 35"
+    },
+    "232 PDF p. 21: 3.2. Machine-Health Estimation on the Primary Test Set (a77ab47e5b974117:p21:232:b07ca878882a)": {
+      "section": "232",
+      "pdf_page": 21,
+      "printed_page": "21 of 35"
+    },
+    "233 PDF p. 21: 3.2. Machine-Health Estimation on the Primary Test Set (a77ab47e5b974117:p21:233:7b05c4159d09)": {
+      "section": "233",
+      "pdf_page": 21,
+      "printed_page": "21 of 35"
+    },
+    "234 PDF p. 21: 3.2. Machine-Health Estimation on the Primary Test Set (a77ab47e5b974117:p21:234:ee7b9f390459)": {
+      "section": "234",
+      "pdf_page": 21,
+      "printed_page": "21 of 35"
+    },
+    "235 PDF p. 21: 3.2. Machine-Health Estimation on the Primary Test Set (a77ab47e5b974117:p21:235:f32862da8e86)": {
+      "section": "235",
+      "pdf_page": 21,
+      "printed_page": "21 of 35"
+    },
+    "236 PDF p. 21: 3.2. Machine-Health Estimation on the Primary Test Set (a77ab47e5b974117:p21:236:09722ae969d5)": {
+      "section": "236",
+      "pdf_page": 21,
+      "printed_page": "21 of 35"
+    },
+    "237 PDF p. 21: 3.2. Machine-Health Estimation on the Primary Test Set (a77ab47e5b974117:p21:237:2970902b22cd)": {
+      "section": "237",
+      "pdf_page": 21,
+      "printed_page": "21 of 35"
+    },
+    "238 PDF p. 21: 3.2. Machine-Health Estimation on the Primary Test Set (a77ab47e5b974117:p21:238:510238abb653)": {
+      "section": "238",
+      "pdf_page": 21,
+      "printed_page": "21 of 35"
+    },
+    "239 PDF p. 21: 3.2. Machine-Health Estimation on the Primary Test Set (a77ab47e5b974117:p21:239:738e034304d4)": {
+      "section": "239",
+      "pdf_page": 21,
+      "printed_page": "21 of 35"
+    },
+    "240 PDF p. 21: 3.2. Machine-Health Estimation on the Primary Test Set (a77ab47e5b974117:p21:240:4f73f0b2ff2f)": {
+      "section": "240",
+      "pdf_page": 21,
+      "printed_page": "21 of 35"
+    },
+    "241 PDF p. 21: 3.2. Machine-Health Estimation on the Primary Test Set (a77ab47e5b974117:p21:241:7c64a07d9cb4)": {
+      "section": "241",
+      "pdf_page": 21,
+      "printed_page": "21 of 35"
+    },
+    "242 PDF p. 21: 3.2. Machine-Health Estimation on the Primary Test Set (a77ab47e5b974117:p21:242:49c4a4f10a26)": {
+      "section": "242",
+      "pdf_page": 21,
+      "printed_page": "21 of 35"
+    },
+    "243 PDF p. 21: 3.2. Machine-Health Estimation on the Primary Test Set (a77ab47e5b974117:p21:243:3d83f9f27fe8)": {
+      "section": "243",
+      "pdf_page": 21,
+      "printed_page": "21 of 35"
+    },
+    "244 PDF p. 21: 3.2. Machine-Health Estimation on the Primary Test Set (a77ab47e5b974117:p21:244:7268eb1bfb18)": {
+      "section": "244",
+      "pdf_page": 21,
+      "printed_page": "21 of 35"
+    },
+    "245 PDF p. 21: 3.2. Machine-Health Estimation on the Primary Test Set (a77ab47e5b974117:p21:245:aeb4db80627e)": {
+      "section": "245",
+      "pdf_page": 21,
+      "printed_page": "21 of 35"
+    },
+    "246 PDF p. 22: 3.2. Machine-Health Estimation on the Primary Test Set (a77ab47e5b974117:p22:246:e5553da30089)": {
+      "section": "246",
+      "pdf_page": 22,
+      "printed_page": "22 of 35"
+    },
+    "247 PDF p. 22: 3.2. Machine-Health Estimation on the Primary Test Set (a77ab47e5b974117:p22:247:40e77512b119)": {
+      "section": "247",
+      "pdf_page": 22,
+      "printed_page": "22 of 35"
+    },
+    "248 PDF p. 22: 3.2. Machine-Health Estimation on the Primary Test Set (a77ab47e5b974117:p22:248:a8288749ac01)": {
+      "section": "248",
+      "pdf_page": 22,
+      "printed_page": "22 of 35"
+    },
+    "249 PDF p. 22: 3.3. Cross-Domain Health Stress Test (a77ab47e5b974117:p22:249:6fa73c71c462)": {
+      "section": "249",
+      "pdf_page": 22,
+      "printed_page": "22 of 35"
+    },
+    "250 PDF p. 22: 3.3. Cross-Domain Health Stress Test (a77ab47e5b974117:p22:250:cbff94c16d37)": {
+      "section": "250",
+      "pdf_page": 22,
+      "printed_page": "22 of 35"
+    },
+    "251 PDF p. 22: 3.3. Cross-Domain Health Stress Test (a77ab47e5b974117:p22:251:34dd93da01b4)": {
+      "section": "251",
+      "pdf_page": 22,
+      "printed_page": "22 of 35"
+    },
+    "252 PDF p. 22: 3.3. Cross-Domain Health Stress Test (a77ab47e5b974117:p22:252:cdcb33f6f5f2)": {
+      "section": "252",
+      "pdf_page": 22,
+      "printed_page": "22 of 35"
+    },
+    "253 PDF p. 22: 3.3. Cross-Domain Health Stress Test (a77ab47e5b974117:p22:253:f395d4991ee0)": {
+      "section": "253",
+      "pdf_page": 22,
+      "printed_page": "22 of 35"
+    },
+    "254 PDF p. 22: 3.3. Cross-Domain Health Stress Test (a77ab47e5b974117:p22:254:7030e37ca81c)": {
+      "section": "254",
+      "pdf_page": 22,
+      "printed_page": "22 of 35"
+    },
+    "255 PDF p. 22: 3.3. Cross-Domain Health Stress Test (a77ab47e5b974117:p22:255:4e0b25443e7c)": {
+      "section": "255",
+      "pdf_page": 22,
+      "printed_page": "22 of 35"
+    },
+    "256 PDF p. 23: 3.3. Cross-Domain Health Stress Test (a77ab47e5b974117:p23:256:ed11c717568d)": {
+      "section": "256",
+      "pdf_page": 23,
+      "printed_page": "23 of 35"
+    },
+    "257 PDF p. 23: 3.4. Training Behavior of the Selected Policy (a77ab47e5b974117:p23:257:58c304d330c6)": {
+      "section": "257",
+      "pdf_page": 23,
+      "printed_page": "23 of 35"
+    },
+    "258 PDF p. 23: 3.4. Training Behavior of the Selected Policy (a77ab47e5b974117:p23:258:17774d24d817)": {
+      "section": "258",
+      "pdf_page": 23,
+      "printed_page": "23 of 35"
+    },
+    "259 PDF p. 23: 3.4. Training Behavior of the Selected Policy (a77ab47e5b974117:p23:259:739056dbe496)": {
+      "section": "259",
+      "pdf_page": 23,
+      "printed_page": "23 of 35"
+    },
+    "260 PDF p. 23: 3.4. Training Behavior of the Selected Policy (a77ab47e5b974117:p23:260:12ffa0c435ab)": {
+      "section": "260",
+      "pdf_page": 23,
+      "printed_page": "23 of 35"
+    },
+    "261 PDF p. 23: 3.4. Training Behavior of the Selected Policy (a77ab47e5b974117:p23:261:af09d022d562)": {
+      "section": "261",
+      "pdf_page": 23,
+      "printed_page": "23 of 35"
+    },
+    "262 PDF p. 23: 3.4. Training Behavior of the Selected Policy (a77ab47e5b974117:p23:262:11c0be56ad58)": {
+      "section": "262",
+      "pdf_page": 23,
+      "printed_page": "23 of 35"
+    },
+    "263 PDF p. 23: 3.4. Training Behavior of the Selected Policy (a77ab47e5b974117:p23:263:2c83f59356df)": {
+      "section": "263",
+      "pdf_page": 23,
+      "printed_page": "23 of 35"
+    },
+    "264 PDF p. 23: 3.4. Training Behavior of the Selected Policy (a77ab47e5b974117:p23:264:8b901499232a)": {
+      "section": "264",
+      "pdf_page": 23,
+      "printed_page": "23 of 35"
+    },
+    "265 PDF p. 23: 3.4. Training Behavior of the Selected Policy (a77ab47e5b974117:p23:265:fbd6aaa7d53a)": {
+      "section": "265",
+      "pdf_page": 23,
+      "printed_page": "23 of 35"
+    },
+    "266 PDF p. 23: 3.4. Training Behavior of the Selected Policy (a77ab47e5b974117:p23:266:5c8e6a7ffbb0)": {
+      "section": "266",
+      "pdf_page": 23,
+      "printed_page": "23 of 35"
+    },
+    "267 PDF p. 23: 0.245 GPU-hours. MIRA met its validation-based early-stopping condition at update (a77ab47e5b974117:p23:267:d910f38e0f47)": {
+      "section": "267",
+      "pdf_page": 23,
+      "printed_page": "23 of 35"
+    },
+    "268 PDF p. 23: 0.245 GPU-hours. MIRA met its validation-based early-stopping condition at update (a77ab47e5b974117:p23:268:2349723fb926)": {
+      "section": "268",
+      "pdf_page": 23,
+      "printed_page": "23 of 35"
+    },
+    "269 PDF p. 23: 0.288 GPU-hours. Thus, MIRA required 17.64% more wall-clock time despite complet- (a77ab47e5b974117:p23:269:b588c420f258)": {
+      "section": "269",
+      "pdf_page": 23,
+      "printed_page": "23 of 35"
+    },
+    "270 PDF p. 23: 0.288 GPU-hours. Thus, MIRA required 17.64% more wall-clock time despite complet- (a77ab47e5b974117:p23:270:c1ddcc0f5a2b)": {
+      "section": "270",
+      "pdf_page": 23,
+      "printed_page": "23 of 35"
+    },
+    "271 PDF p. 23: 0.288 GPU-hours. Thus, MIRA required 17.64% more wall-clock time despite complet- (a77ab47e5b974117:p23:271:5cbb557e8368)": {
+      "section": "271",
+      "pdf_page": 23,
+      "printed_page": "23 of 35"
+    },
+    "272 PDF p. 24: 0.288 GPU-hours. Thus, MIRA required 17.64% more wall-clock time despite complet- (a77ab47e5b974117:p24:272:bdf593d9328c)": {
+      "section": "272",
+      "pdf_page": 24,
+      "printed_page": "24 of 35"
+    },
+    "273 PDF p. 24: 0.288 GPU-hours. Thus, MIRA required 17.64% more wall-clock time despite complet- (a77ab47e5b974117:p24:273:f22443c58fda)": {
+      "section": "273",
+      "pdf_page": 24,
+      "printed_page": "24 of 35"
+    },
+    "274 PDF p. 24: 0.288 GPU-hours. Thus, MIRA required 17.64% more wall-clock time despite complet- (a77ab47e5b974117:p24:274:173fb3f3d5d4)": {
+      "section": "274",
+      "pdf_page": 24,
+      "printed_page": "24 of 35"
+    },
+    "275 PDF p. 24: 0.288 GPU-hours. Thus, MIRA required 17.64% more wall-clock time despite complet- (a77ab47e5b974117:p24:275:57e83a983a57)": {
+      "section": "275",
+      "pdf_page": 24,
+      "printed_page": "24 of 35"
+    },
+    "276 PDF p. 24: 0.288 GPU-hours. Thus, MIRA required 17.64% more wall-clock time despite complet- (a77ab47e5b974117:p24:276:24b8d2a312df)": {
+      "section": "276",
+      "pdf_page": 24,
+      "printed_page": "24 of 35"
+    },
+    "277 PDF p. 24: 0.288 GPU-hours. Thus, MIRA required 17.64% more wall-clock time despite complet- (a77ab47e5b974117:p24:277:2a0db501df96)": {
+      "section": "277",
+      "pdf_page": 24,
+      "printed_page": "24 of 35"
+    },
+    "278 PDF p. 24: 3.5. Performance Across Learned and Conventional Controllers (a77ab47e5b974117:p24:278:de0d43a3c1b6)": {
+      "section": "278",
+      "pdf_page": 24,
+      "printed_page": "24 of 35"
+    },
+    "279 PDF p. 24: 3.5. Performance Across Learned and Conventional Controllers (a77ab47e5b974117:p24:279:5ba0f423a238)": {
+      "section": "279",
+      "pdf_page": 24,
+      "printed_page": "24 of 35"
+    },
+    "280 PDF p. 24: 3.5. Performance Across Learned and Conventional Controllers (a77ab47e5b974117:p24:280:80817ece9d0f)": {
+      "section": "280",
+      "pdf_page": 24,
+      "printed_page": "24 of 35"
+    },
+    "281 PDF p. 24: 3.5. Performance Across Learned and Conventional Controllers (a77ab47e5b974117:p24:281:3b7ef5fc9145)": {
+      "section": "281",
+      "pdf_page": 24,
+      "printed_page": "24 of 35"
+    },
+    "282 PDF p. 24: 3.5. Performance Across Learned and Conventional Controllers (a77ab47e5b974117:p24:282:6ef4138418cf)": {
+      "section": "282",
+      "pdf_page": 24,
+      "printed_page": "24 of 35"
+    },
+    "283 PDF p. 24: 3.5. Performance Across Learned and Conventional Controllers (a77ab47e5b974117:p24:283:3037f110781c)": {
+      "section": "283",
+      "pdf_page": 24,
+      "printed_page": "24 of 35"
+    },
+    "284 PDF p. 24: 3.5. Performance Across Learned and Conventional Controllers (a77ab47e5b974117:p24:284:439cfeaab3dd)": {
+      "section": "284",
+      "pdf_page": 24,
+      "printed_page": "24 of 35"
+    },
+    "285 PDF p. 24: 3.5. Performance Across Learned and Conventional Controllers (a77ab47e5b974117:p24:285:008963b3b3d3)": {
+      "section": "285",
+      "pdf_page": 24,
+      "printed_page": "24 of 35"
+    },
+    "286 PDF p. 24: 3.5. Performance Across Learned and Conventional Controllers (a77ab47e5b974117:p24:286:e5a15b3c93e3)": {
+      "section": "286",
+      "pdf_page": 24,
+      "printed_page": "24 of 35"
+    },
+    "287 PDF p. 24: 3.5. Performance Across Learned and Conventional Controllers (a77ab47e5b974117:p24:287:caa412c8a78e)": {
+      "section": "287",
+      "pdf_page": 24,
+      "printed_page": "24 of 35"
+    },
+    "288 PDF p. 24: 3.5. Performance Across Learned and Conventional Controllers (a77ab47e5b974117:p24:288:83f01cf75fc4)": {
+      "section": "288",
+      "pdf_page": 24,
+      "printed_page": "24 of 35"
+    },
+    "289 PDF p. 24: 3.5. Performance Across Learned and Conventional Controllers (a77ab47e5b974117:p24:289:14fe2316cc8e)": {
+      "section": "289",
+      "pdf_page": 24,
+      "printed_page": "24 of 35"
+    },
+    "290 PDF p. 24: 3.5. Performance Across Learned and Conventional Controllers (a77ab47e5b974117:p24:290:81c3124231e4)": {
+      "section": "290",
+      "pdf_page": 24,
+      "printed_page": "24 of 35"
+    },
+    "291 PDF p. 24: 3.5. Performance Across Learned and Conventional Controllers (a77ab47e5b974117:p24:291:bce67d882172)": {
+      "section": "291",
+      "pdf_page": 24,
+      "printed_page": "24 of 35"
+    },
+    "292 PDF p. 24: 3.5. Performance Across Learned and Conventional Controllers (a77ab47e5b974117:p24:292:8a8f5447e157)": {
+      "section": "292",
+      "pdf_page": 24,
+      "printed_page": "24 of 35"
+    },
+    "293 PDF p. 24: 3.5. Performance Across Learned and Conventional Controllers (a77ab47e5b974117:p24:293:c32463180c98)": {
+      "section": "293",
+      "pdf_page": 24,
+      "printed_page": "24 of 35"
+    },
+    "294 PDF p. 24: 3.5. Performance Across Learned and Conventional Controllers (a77ab47e5b974117:p24:294:cb0e12bda184)": {
+      "section": "294",
+      "pdf_page": 24,
+      "printed_page": "24 of 35"
+    },
+    "295 PDF p. 24: 3.5. Performance Across Learned and Conventional Controllers (a77ab47e5b974117:p24:295:6147a8342f0a)": {
+      "section": "295",
+      "pdf_page": 24,
+      "printed_page": "24 of 35"
+    },
+    "296 PDF p. 24: 3.5. Performance Across Learned and Conventional Controllers (a77ab47e5b974117:p24:296:a67489110a42)": {
+      "section": "296",
+      "pdf_page": 24,
+      "printed_page": "24 of 35"
+    },
+    "297 PDF p. 24: 3.5. Performance Across Learned and Conventional Controllers (a77ab47e5b974117:p24:297:7bda3366a480)": {
+      "section": "297",
+      "pdf_page": 24,
+      "printed_page": "24 of 35"
+    },
+    "298 PDF p. 25: 3.5. Performance Across Learned and Conventional Controllers (a77ab47e5b974117:p25:298:b02a79898173)": {
+      "section": "298",
+      "pdf_page": 25,
+      "printed_page": "25 of 35"
+    },
+    "299 PDF p. 25: 3.5. Performance Across Learned and Conventional Controllers (a77ab47e5b974117:p25:299:99da64cf9643)": {
+      "section": "299",
+      "pdf_page": 25,
+      "printed_page": "25 of 35"
+    },
+    "300 PDF p. 25: 3.5. Performance Across Learned and Conventional Controllers (a77ab47e5b974117:p25:300:ca0affb1ecf1)": {
+      "section": "300",
+      "pdf_page": 25,
+      "printed_page": "25 of 35"
+    },
+    "301 PDF p. 25: 3.5. Performance Across Learned and Conventional Controllers (a77ab47e5b974117:p25:301:886afb5dda46)": {
+      "section": "301",
+      "pdf_page": 25,
+      "printed_page": "25 of 35"
+    },
+    "302 PDF p. 25: 3.5. Performance Across Learned and Conventional Controllers (a77ab47e5b974117:p25:302:c3fdb860a7b5)": {
+      "section": "302",
+      "pdf_page": 25,
+      "printed_page": "25 of 35"
+    },
+    "303 PDF p. 25: 3.5. Performance Across Learned and Conventional Controllers (a77ab47e5b974117:p25:303:69b5cf59f609)": {
+      "section": "303",
+      "pdf_page": 25,
+      "printed_page": "25 of 35"
+    },
+    "304 PDF p. 25: 3.5. Performance Across Learned and Conventional Controllers (a77ab47e5b974117:p25:304:1e35577d7d3a)": {
+      "section": "304",
+      "pdf_page": 25,
+      "printed_page": "25 of 35"
+    },
+    "305 PDF p. 25: 3.6. Effect of the Execution Shield (a77ab47e5b974117:p25:305:f54731e1a388)": {
+      "section": "305",
+      "pdf_page": 25,
+      "printed_page": "25 of 35"
+    },
+    "306 PDF p. 25: 3.6. Effect of the Execution Shield (a77ab47e5b974117:p25:306:0ba9a4b19110)": {
+      "section": "306",
+      "pdf_page": 25,
+      "printed_page": "25 of 35"
+    },
+    "307 PDF p. 25: 3.6. Effect of the Execution Shield (a77ab47e5b974117:p25:307:566d326f76e3)": {
+      "section": "307",
+      "pdf_page": 25,
+      "printed_page": "25 of 35"
+    },
+    "308 PDF p. 25: 3.6. Effect of the Execution Shield (a77ab47e5b974117:p25:308:b8d3ba446acb)": {
+      "section": "308",
+      "pdf_page": 25,
+      "printed_page": "25 of 35"
+    },
+    "309 PDF p. 25: 3.6. Effect of the Execution Shield (a77ab47e5b974117:p25:309:58725cfa17d6)": {
+      "section": "309",
+      "pdf_page": 25,
+      "printed_page": "25 of 35"
+    },
+    "310 PDF p. 25: 3.6. Effect of the Execution Shield (a77ab47e5b974117:p25:310:d737ade53fe0)": {
+      "section": "310",
+      "pdf_page": 25,
+      "printed_page": "25 of 35"
+    },
+    "311 PDF p. 25: 3.6. Effect of the Execution Shield (a77ab47e5b974117:p25:311:c31fecd7ad78)": {
+      "section": "311",
+      "pdf_page": 25,
+      "printed_page": "25 of 35"
+    },
+    "312 PDF p. 25: 3.6. Effect of the Execution Shield (a77ab47e5b974117:p25:312:b4d042284cbc)": {
+      "section": "312",
+      "pdf_page": 25,
+      "printed_page": "25 of 35"
+    },
+    "313 PDF p. 25: 3.6. Effect of the Execution Shield (a77ab47e5b974117:p25:313:7bfef185a512)": {
+      "section": "313",
+      "pdf_page": 25,
+      "printed_page": "25 of 35"
+    },
+    "314 PDF p. 25: 3.6. Effect of the Execution Shield (a77ab47e5b974117:p25:314:3df65a7a8a8f)": {
+      "section": "314",
+      "pdf_page": 25,
+      "printed_page": "25 of 35"
+    },
+    "315 PDF p. 25: 3.7. Communication Efficiency and Critical-Message Retention (a77ab47e5b974117:p25:315:d56572bd7572)": {
+      "section": "315",
+      "pdf_page": 25,
+      "printed_page": "25 of 35"
+    },
+    "316 PDF p. 25: 3.7. Communication Efficiency and Critical-Message Retention (a77ab47e5b974117:p25:316:65c2a3b94f93)": {
+      "section": "316",
+      "pdf_page": 25,
+      "printed_page": "25 of 35"
+    },
+    "317 PDF p. 25: 3.7. Communication Efficiency and Critical-Message Retention (a77ab47e5b974117:p25:317:c7c075b4566b)": {
+      "section": "317",
+      "pdf_page": 25,
+      "printed_page": "25 of 35"
+    },
+    "318 PDF p. 26: 3.7. Communication Efficiency and Critical-Message Retention (a77ab47e5b974117:p26:318:4364beee450c)": {
+      "section": "318",
+      "pdf_page": 26,
+      "printed_page": "26 of 35"
+    },
+    "319 PDF p. 26: 3.7. Communication Efficiency and Critical-Message Retention (a77ab47e5b974117:p26:319:c8ceb64035be)": {
+      "section": "319",
+      "pdf_page": 26,
+      "printed_page": "26 of 35"
+    },
+    "320 PDF p. 26: 3.7. Communication Efficiency and Critical-Message Retention (a77ab47e5b974117:p26:320:dcbe2abb708f)": {
+      "section": "320",
+      "pdf_page": 26,
+      "printed_page": "26 of 35"
+    },
+    "321 PDF p. 26: 3.7. Communication Efficiency and Critical-Message Retention (a77ab47e5b974117:p26:321:f203553673c7)": {
+      "section": "321",
+      "pdf_page": 26,
+      "printed_page": "26 of 35"
+    },
+    "322 PDF p. 26: 3.7. Communication Efficiency and Critical-Message Retention (a77ab47e5b974117:p26:322:325f97812c15)": {
+      "section": "322",
+      "pdf_page": 26,
+      "printed_page": "26 of 35"
+    },
+    "323 PDF p. 26: 3.7. Communication Efficiency and Critical-Message Retention (a77ab47e5b974117:p26:323:004edb9f7bda)": {
+      "section": "323",
+      "pdf_page": 26,
+      "printed_page": "26 of 35"
+    },
+    "324 PDF p. 26: 3.7. Communication Efficiency and Critical-Message Retention (a77ab47e5b974117:p26:324:325f97812c15)": {
+      "section": "324",
+      "pdf_page": 26,
+      "printed_page": "26 of 35"
+    },
+    "325 PDF p. 26: 3.7. Communication Efficiency and Critical-Message Retention (a77ab47e5b974117:p26:325:a93a76e42199)": {
+      "section": "325",
+      "pdf_page": 26,
+      "printed_page": "26 of 35"
+    },
+    "326 PDF p. 26: 3.7. Communication Efficiency and Critical-Message Retention (a77ab47e5b974117:p26:326:9d78522b732d)": {
+      "section": "326",
+      "pdf_page": 26,
+      "printed_page": "26 of 35"
+    },
+    "327 PDF p. 26: 3.8. Scenario and Robustness Analysis (a77ab47e5b974117:p26:327:aa3b7baefa0d)": {
+      "section": "327",
+      "pdf_page": 26,
+      "printed_page": "26 of 35"
+    },
+    "328 PDF p. 26: 3.8. Scenario and Robustness Analysis (a77ab47e5b974117:p26:328:203f066070ce)": {
+      "section": "328",
+      "pdf_page": 26,
+      "printed_page": "26 of 35"
+    },
+    "329 PDF p. 26: 3.8. Scenario and Robustness Analysis (a77ab47e5b974117:p26:329:15ff03cc77f1)": {
+      "section": "329",
+      "pdf_page": 26,
+      "printed_page": "26 of 35"
+    },
+    "330 PDF p. 26: 3.8. Scenario and Robustness Analysis (a77ab47e5b974117:p26:330:5802fc2fae49)": {
+      "section": "330",
+      "pdf_page": 26,
+      "printed_page": "26 of 35"
+    },
+    "331 PDF p. 26: 3.8. Scenario and Robustness Analysis (a77ab47e5b974117:p26:331:4c9f37783330)": {
+      "section": "331",
+      "pdf_page": 26,
+      "printed_page": "26 of 35"
+    },
+    "332 PDF p. 27: 3.8. Scenario and Robustness Analysis (a77ab47e5b974117:p27:332:2c1d627945a5)": {
+      "section": "332",
+      "pdf_page": 27,
+      "printed_page": "27 of 35"
+    },
+    "333 PDF p. 27: 3.8. Scenario and Robustness Analysis (a77ab47e5b974117:p27:333:1cd360e88b4f)": {
+      "section": "333",
+      "pdf_page": 27,
+      "printed_page": "27 of 35"
+    },
+    "334 PDF p. 27: 3.8. Scenario and Robustness Analysis (a77ab47e5b974117:p27:334:18c96a07b4e0)": {
+      "section": "334",
+      "pdf_page": 27,
+      "printed_page": "27 of 35"
+    },
+    "335 PDF p. 27: 3.8. Scenario and Robustness Analysis (a77ab47e5b974117:p27:335:5626e6c45009)": {
+      "section": "335",
+      "pdf_page": 27,
+      "printed_page": "27 of 35"
+    },
+    "336 PDF p. 27: 3.8. Scenario and Robustness Analysis (a77ab47e5b974117:p27:336:737f7757f613)": {
+      "section": "336",
+      "pdf_page": 27,
+      "printed_page": "27 of 35"
+    },
+    "337 PDF p. 27: 3.8. Scenario and Robustness Analysis (a77ab47e5b974117:p27:337:fef15948688e)": {
+      "section": "337",
+      "pdf_page": 27,
+      "printed_page": "27 of 35"
+    },
+    "338 PDF p. 27: 3.8. Scenario and Robustness Analysis (a77ab47e5b974117:p27:338:3f071509550c)": {
+      "section": "338",
+      "pdf_page": 27,
+      "printed_page": "27 of 35"
+    },
+    "339 PDF p. 27: 3.8. Scenario and Robustness Analysis (a77ab47e5b974117:p27:339:f4e85ec3cbb5)": {
+      "section": "339",
+      "pdf_page": 27,
+      "printed_page": "27 of 35"
+    },
+    "340 PDF p. 27: 3.8. Scenario and Robustness Analysis (a77ab47e5b974117:p27:340:493ae8ab3a12)": {
+      "section": "340",
+      "pdf_page": 27,
+      "printed_page": "27 of 35"
+    },
+    "341 PDF p. 27: 3.8. Scenario and Robustness Analysis (a77ab47e5b974117:p27:341:2de4bcda8d3e)": {
+      "section": "341",
+      "pdf_page": 27,
+      "printed_page": "27 of 35"
+    },
+    "342 PDF p. 27: 3.8. Scenario and Robustness Analysis (a77ab47e5b974117:p27:342:4e3c3c207eff)": {
+      "section": "342",
+      "pdf_page": 27,
+      "printed_page": "27 of 35"
+    },
+    "343 PDF p. 27: 3.8. Scenario and Robustness Analysis (a77ab47e5b974117:p27:343:7ea41823c726)": {
+      "section": "343",
+      "pdf_page": 27,
+      "printed_page": "27 of 35"
+    },
+    "344 PDF p. 27: 3.8. Scenario and Robustness Analysis (a77ab47e5b974117:p27:344:9323cb3e62ea)": {
+      "section": "344",
+      "pdf_page": 27,
+      "printed_page": "27 of 35"
+    },
+    "345 PDF p. 27: 3.8. Scenario and Robustness Analysis (a77ab47e5b974117:p27:345:85a8b54d5d44)": {
+      "section": "345",
+      "pdf_page": 27,
+      "printed_page": "27 of 35"
+    },
+    "346 PDF p. 27: 3.8. Scenario and Robustness Analysis (a77ab47e5b974117:p27:346:5b46b99b6763)": {
+      "section": "346",
+      "pdf_page": 27,
+      "printed_page": "27 of 35"
+    },
+    "347 PDF p. 27: 3.8. Scenario and Robustness Analysis (a77ab47e5b974117:p27:347:45c3a4078d25)": {
+      "section": "347",
+      "pdf_page": 27,
+      "printed_page": "27 of 35"
+    },
+    "348 PDF p. 27: 3.8. Scenario and Robustness Analysis (a77ab47e5b974117:p27:348:aeea5561f2c3)": {
+      "section": "348",
+      "pdf_page": 27,
+      "printed_page": "27 of 35"
+    },
+    "349 PDF p. 27: 3.8. Scenario and Robustness Analysis (a77ab47e5b974117:p27:349:0226bfcc5dcd)": {
+      "section": "349",
+      "pdf_page": 27,
+      "printed_page": "27 of 35"
+    },
+    "350 PDF p. 27: 3.8. Scenario and Robustness Analysis (a77ab47e5b974117:p27:350:935793615fd8)": {
+      "section": "350",
+      "pdf_page": 27,
+      "printed_page": "27 of 35"
+    },
+    "351 PDF p. 27: 3.8. Scenario and Robustness Analysis (a77ab47e5b974117:p27:351:137bf9d0c480)": {
+      "section": "351",
+      "pdf_page": 27,
+      "printed_page": "27 of 35"
+    },
+    "352 PDF p. 27: 3.8. Scenario and Robustness Analysis (a77ab47e5b974117:p27:352:407417e5106c)": {
+      "section": "352",
+      "pdf_page": 27,
+      "printed_page": "27 of 35"
+    },
+    "353 PDF p. 27: 3.8. Scenario and Robustness Analysis (a77ab47e5b974117:p27:353:6135f3c05114)": {
+      "section": "353",
+      "pdf_page": 27,
+      "printed_page": "27 of 35"
+    },
+    "354 PDF p. 27: 3.8. Scenario and Robustness Analysis (a77ab47e5b974117:p27:354:8e0731f64fd8)": {
+      "section": "354",
+      "pdf_page": 27,
+      "printed_page": "27 of 35"
+    },
+    "355 PDF p. 27: 3.8. Scenario and Robustness Analysis (a77ab47e5b974117:p27:355:86ac59980147)": {
+      "section": "355",
+      "pdf_page": 27,
+      "printed_page": "27 of 35"
+    },
+    "356 PDF p. 27: 3.8. Scenario and Robustness Analysis (a77ab47e5b974117:p27:356:a8d8fab6dcb2)": {
+      "section": "356",
+      "pdf_page": 27,
+      "printed_page": "27 of 35"
+    },
+    "357 PDF p. 27: 3.9. Checkpoint and Reward-Component Sensitivity (a77ab47e5b974117:p27:357:9156a2e3960a)": {
+      "section": "357",
+      "pdf_page": 27,
+      "printed_page": "27 of 35"
+    },
+    "358 PDF p. 27: 3.9. Checkpoint and Reward-Component Sensitivity (a77ab47e5b974117:p27:358:547b9f9781ca)": {
+      "section": "358",
+      "pdf_page": 27,
+      "printed_page": "27 of 35"
+    },
+    "359 PDF p. 27: 3.9. Checkpoint and Reward-Component Sensitivity (a77ab47e5b974117:p27:359:b44192d46898)": {
+      "section": "359",
+      "pdf_page": 27,
+      "printed_page": "27 of 35"
+    },
+    "360 PDF p. 27: 3.9. Checkpoint and Reward-Component Sensitivity (a77ab47e5b974117:p27:360:69f94fcade46)": {
+      "section": "360",
+      "pdf_page": 27,
+      "printed_page": "27 of 35"
+    },
+    "361 PDF p. 27: 3.9. Checkpoint and Reward-Component Sensitivity (a77ab47e5b974117:p27:361:0d7dccec2be1)": {
+      "section": "361",
+      "pdf_page": 27,
+      "printed_page": "27 of 35"
+    },
+    "362 PDF p. 28: 3.9. Checkpoint and Reward-Component Sensitivity (a77ab47e5b974117:p28:362:0c421dc8ae9a)": {
+      "section": "362",
+      "pdf_page": 28,
+      "printed_page": "28 of 35"
+    },
+    "363 PDF p. 28: 3.9. Checkpoint and Reward-Component Sensitivity (a77ab47e5b974117:p28:363:b87e13b6a418)": {
+      "section": "363",
+      "pdf_page": 28,
+      "printed_page": "28 of 35"
+    },
+    "364 PDF p. 28: 3.9. Checkpoint and Reward-Component Sensitivity (a77ab47e5b974117:p28:364:1efaa5053c33)": {
+      "section": "364",
+      "pdf_page": 28,
+      "printed_page": "28 of 35"
+    },
+    "365 PDF p. 28: 3.9. Checkpoint and Reward-Component Sensitivity (a77ab47e5b974117:p28:365:f2991f608018)": {
+      "section": "365",
+      "pdf_page": 28,
+      "printed_page": "28 of 35"
+    },
+    "366 PDF p. 28: 3.9. Checkpoint and Reward-Component Sensitivity (a77ab47e5b974117:p28:366:abeb3598c2c0)": {
+      "section": "366",
+      "pdf_page": 28,
+      "printed_page": "28 of 35"
+    },
+    "367 PDF p. 28: 3.9. Checkpoint and Reward-Component Sensitivity (a77ab47e5b974117:p28:367:54e6630ce622)": {
+      "section": "367",
+      "pdf_page": 28,
+      "printed_page": "28 of 35"
+    },
+    "368 PDF p. 28: 3.9. Checkpoint and Reward-Component Sensitivity (a77ab47e5b974117:p28:368:37c6aa599a01)": {
+      "section": "368",
+      "pdf_page": 28,
+      "printed_page": "28 of 35"
+    },
+    "369 PDF p. 28: 3.10. Exploratory Statistical Comparisons (a77ab47e5b974117:p28:369:bd6b3b29bb74)": {
+      "section": "369",
+      "pdf_page": 28,
+      "printed_page": "28 of 35"
+    },
+    "370 PDF p. 28: 3.10. Exploratory Statistical Comparisons (a77ab47e5b974117:p28:370:07a8792d3d88)": {
+      "section": "370",
+      "pdf_page": 28,
+      "printed_page": "28 of 35"
+    },
+    "371 PDF p. 28: 3.10. Exploratory Statistical Comparisons (a77ab47e5b974117:p28:371:6f7cf3ced577)": {
+      "section": "371",
+      "pdf_page": 28,
+      "printed_page": "28 of 35"
+    },
+    "372 PDF p. 28: 3.10. Exploratory Statistical Comparisons (a77ab47e5b974117:p28:372:f399f799247e)": {
+      "section": "372",
+      "pdf_page": 28,
+      "printed_page": "28 of 35"
+    },
+    "373 PDF p. 28: 3.10. Exploratory Statistical Comparisons (a77ab47e5b974117:p28:373:71780fc29423)": {
+      "section": "373",
+      "pdf_page": 28,
+      "printed_page": "28 of 35"
+    },
+    "374 PDF p. 28: 3.10. Exploratory Statistical Comparisons (a77ab47e5b974117:p28:374:7cdcfa891a06)": {
+      "section": "374",
+      "pdf_page": 28,
+      "printed_page": "28 of 35"
+    },
+    "375 PDF p. 28: 3.10. Exploratory Statistical Comparisons (a77ab47e5b974117:p28:375:1dc3178d26b0)": {
+      "section": "375",
+      "pdf_page": 28,
+      "printed_page": "28 of 35"
+    },
+    "376 PDF p. 28: 3.10. Exploratory Statistical Comparisons (a77ab47e5b974117:p28:376:5bb99575672a)": {
+      "section": "376",
+      "pdf_page": 28,
+      "printed_page": "28 of 35"
+    },
+    "377 PDF p. 28: 3.10. Exploratory Statistical Comparisons (a77ab47e5b974117:p28:377:070c3aa4ad42)": {
+      "section": "377",
+      "pdf_page": 28,
+      "printed_page": "28 of 35"
+    },
+    "378 PDF p. 28: 3.10. Exploratory Statistical Comparisons (a77ab47e5b974117:p28:378:fc49c7aec0e6)": {
+      "section": "378",
+      "pdf_page": 28,
+      "printed_page": "28 of 35"
+    },
+    "379 PDF p. 28: 3.10. Exploratory Statistical Comparisons (a77ab47e5b974117:p28:379:514e7c29ab9c)": {
+      "section": "379",
+      "pdf_page": 28,
+      "printed_page": "28 of 35"
+    },
+    "380 PDF p. 28: 3.10. Exploratory Statistical Comparisons (a77ab47e5b974117:p28:380:ba495498352f)": {
+      "section": "380",
+      "pdf_page": 28,
+      "printed_page": "28 of 35"
+    },
+    "381 PDF p. 28: 3.10. Exploratory Statistical Comparisons (a77ab47e5b974117:p28:381:743b2364bcc6)": {
+      "section": "381",
+      "pdf_page": 28,
+      "printed_page": "28 of 35"
+    },
+    "382 PDF p. 28: 3.10. Exploratory Statistical Comparisons (a77ab47e5b974117:p28:382:f23919829829)": {
+      "section": "382",
+      "pdf_page": 28,
+      "printed_page": "28 of 35"
+    },
+    "383 PDF p. 28: 3.10. Exploratory Statistical Comparisons (a77ab47e5b974117:p28:383:c87441f65d82)": {
+      "section": "383",
+      "pdf_page": 28,
+      "printed_page": "28 of 35"
+    },
+    "384 PDF p. 28: 3.11. Independent-Seed Descriptive Analysis (a77ab47e5b974117:p28:384:4d8656e8cad2)": {
+      "section": "384",
+      "pdf_page": 28,
+      "printed_page": "28 of 35"
+    },
+    "385 PDF p. 28: 3.11. Independent-Seed Descriptive Analysis (a77ab47e5b974117:p28:385:5351559bc0e2)": {
+      "section": "385",
+      "pdf_page": 28,
+      "printed_page": "28 of 35"
+    },
+    "386 PDF p. 28: 3.11. Independent-Seed Descriptive Analysis (a77ab47e5b974117:p28:386:ff4b800ddc03)": {
+      "section": "386",
+      "pdf_page": 28,
+      "printed_page": "28 of 35"
+    },
+    "387 PDF p. 28: 3.11. Independent-Seed Descriptive Analysis (a77ab47e5b974117:p28:387:c2bd055a9579)": {
+      "section": "387",
+      "pdf_page": 28,
+      "printed_page": "28 of 35"
+    },
+    "388 PDF p. 28: 3.11. Independent-Seed Descriptive Analysis (a77ab47e5b974117:p28:388:a677ff8790a6)": {
+      "section": "388",
+      "pdf_page": 28,
+      "printed_page": "28 of 35"
+    },
+    "389 PDF p. 29: 3.11. Independent-Seed Descriptive Analysis (a77ab47e5b974117:p29:389:f2a81d9f1dc4)": {
+      "section": "389",
+      "pdf_page": 29,
+      "printed_page": "29 of 35"
+    },
+    "390 PDF p. 29: 3.11. Independent-Seed Descriptive Analysis (a77ab47e5b974117:p29:390:8dea94c0dbf3)": {
+      "section": "390",
+      "pdf_page": 29,
+      "printed_page": "29 of 35"
+    },
+    "391 PDF p. 29: 3.11. Independent-Seed Descriptive Analysis (a77ab47e5b974117:p29:391:f54216cddb8b)": {
+      "section": "391",
+      "pdf_page": 29,
+      "printed_page": "29 of 35"
+    },
+    "392 PDF p. 29: 3.11. Independent-Seed Descriptive Analysis (a77ab47e5b974117:p29:392:372eb645910c)": {
+      "section": "392",
+      "pdf_page": 29,
+      "printed_page": "29 of 35"
+    },
+    "393 PDF p. 29: 3.11. Independent-Seed Descriptive Analysis (a77ab47e5b974117:p29:393:62e6ada12061)": {
+      "section": "393",
+      "pdf_page": 29,
+      "printed_page": "29 of 35"
+    },
+    "394 PDF p. 29: 3.11. Independent-Seed Descriptive Analysis (a77ab47e5b974117:p29:394:b4b000a69c64)": {
+      "section": "394",
+      "pdf_page": 29,
+      "printed_page": "29 of 35"
+    },
+    "395 PDF p. 29: 3.12. Post-Training Safety-Margin Sensitivity (a77ab47e5b974117:p29:395:7d6dda9ebc4a)": {
+      "section": "395",
+      "pdf_page": 29,
+      "printed_page": "29 of 35"
+    },
+    "396 PDF p. 29: 3.12. Post-Training Safety-Margin Sensitivity (a77ab47e5b974117:p29:396:d8830996af76)": {
+      "section": "396",
+      "pdf_page": 29,
+      "printed_page": "29 of 35"
+    },
+    "397 PDF p. 29: 3.12. Post-Training Safety-Margin Sensitivity (a77ab47e5b974117:p29:397:b57a266560a4)": {
+      "section": "397",
+      "pdf_page": 29,
+      "printed_page": "29 of 35"
+    },
+    "398 PDF p. 29: 3.12. Post-Training Safety-Margin Sensitivity (a77ab47e5b974117:p29:398:8d7c25a4d77f)": {
+      "section": "398",
+      "pdf_page": 29,
+      "printed_page": "29 of 35"
+    },
+    "399 PDF p. 29: 3.12. Post-Training Safety-Margin Sensitivity (a77ab47e5b974117:p29:399:57048c478f95)": {
+      "section": "399",
+      "pdf_page": 29,
+      "printed_page": "29 of 35"
+    },
+    "400 PDF p. 29: 3.12. Post-Training Safety-Margin Sensitivity (a77ab47e5b974117:p29:400:2bfab7a38e9c)": {
+      "section": "400",
+      "pdf_page": 29,
+      "printed_page": "29 of 35"
+    },
+    "401 PDF p. 29: 3.12. Post-Training Safety-Margin Sensitivity (a77ab47e5b974117:p29:401:12026eedfdb8)": {
+      "section": "401",
+      "pdf_page": 29,
+      "printed_page": "29 of 35"
+    },
+    "402 PDF p. 29: 3.12. Post-Training Safety-Margin Sensitivity (a77ab47e5b974117:p29:402:f0f579c57170)": {
+      "section": "402",
+      "pdf_page": 29,
+      "printed_page": "29 of 35"
+    },
+    "403 PDF p. 29: 3.12. Post-Training Safety-Margin Sensitivity (a77ab47e5b974117:p29:403:28144e575adf)": {
+      "section": "403",
+      "pdf_page": 29,
+      "printed_page": "29 of 35"
+    },
+    "404 PDF p. 29: 4. Discussion (a77ab47e5b974117:p29:404:54c664ce8062)": {
+      "section": "404",
+      "pdf_page": 29,
+      "printed_page": "29 of 35"
+    },
+    "405 PDF p. 29: 4.1. Comparative and Safety Performance (a77ab47e5b974117:p29:405:c7e66346a08b)": {
+      "section": "405",
+      "pdf_page": 29,
+      "printed_page": "29 of 35"
+    },
+    "406 PDF p. 30: 4.1. Comparative and Safety Performance (a77ab47e5b974117:p30:406:b9c9bc006ed6)": {
+      "section": "406",
+      "pdf_page": 30,
+      "printed_page": "30 of 35"
+    },
+    "407 PDF p. 30: 4.1. Comparative and Safety Performance (a77ab47e5b974117:p30:407:59c24b452fbc)": {
+      "section": "407",
+      "pdf_page": 30,
+      "printed_page": "30 of 35"
+    },
+    "408 PDF p. 30: 4.1. Comparative and Safety Performance (a77ab47e5b974117:p30:408:afe0a751bc01)": {
+      "section": "408",
+      "pdf_page": 30,
+      "printed_page": "30 of 35"
+    },
+    "409 PDF p. 30: 4.2. Robustness and MARL Stability (a77ab47e5b974117:p30:409:50dd07d867df)": {
+      "section": "409",
+      "pdf_page": 30,
+      "printed_page": "30 of 35"
+    },
+    "410 PDF p. 30: 4.2. Robustness and MARL Stability (a77ab47e5b974117:p30:410:78978f49b527)": {
+      "section": "410",
+      "pdf_page": 30,
+      "printed_page": "30 of 35"
+    },
+    "411 PDF p. 31: 4.2. Robustness and MARL Stability (a77ab47e5b974117:p31:411:589c6a567f0f)": {
+      "section": "411",
+      "pdf_page": 31,
+      "printed_page": "31 of 35"
+    },
+    "412 PDF p. 31: 4.3. Health Input, Reward Design, and Communication (a77ab47e5b974117:p31:412:a23b7ea028fb)": {
+      "section": "412",
+      "pdf_page": 31,
+      "printed_page": "31 of 35"
+    },
+    "413 PDF p. 31: 4.3. Health Input, Reward Design, and Communication (a77ab47e5b974117:p31:413:5541c49bf61c)": {
+      "section": "413",
+      "pdf_page": 31,
+      "printed_page": "31 of 35"
+    },
+    "414 PDF p. 31: 4.3. Health Input, Reward Design, and Communication (a77ab47e5b974117:p31:414:8f89792bee5e)": {
+      "section": "414",
+      "pdf_page": 31,
+      "printed_page": "31 of 35"
+    },
+    "415 PDF p. 31: 4.4. Limitations and Future Research (a77ab47e5b974117:p31:415:09a7241fcbd6)": {
+      "section": "415",
+      "pdf_page": 31,
+      "printed_page": "31 of 35"
+    },
+    "416 PDF p. 31: 4.4. Limitations and Future Research (a77ab47e5b974117:p31:416:2776f5763690)": {
+      "section": "416",
+      "pdf_page": 31,
+      "printed_page": "31 of 35"
+    },
+    "417 PDF p. 32: 4.4. Limitations and Future Research (a77ab47e5b974117:p32:417:418c575b9e34)": {
+      "section": "417",
+      "pdf_page": 32,
+      "printed_page": "32 of 35"
+    },
+    "418 PDF p. 32: 4.4. Limitations and Future Research (a77ab47e5b974117:p32:418:4a45e1b3437a)": {
+      "section": "418",
+      "pdf_page": 32,
+      "printed_page": "32 of 35"
+    },
+    "419 PDF p. 32: 5. Conclusions (a77ab47e5b974117:p32:419:d98bc3c66d8f)": {
+      "section": "419",
+      "pdf_page": 32,
+      "printed_page": "32 of 35"
+    },
+    "420 PDF p. 32: 5. Conclusions (a77ab47e5b974117:p32:420:5d1016f8832f)": {
+      "section": "420",
+      "pdf_page": 32,
+      "printed_page": "32 of 35"
+    },
+    "421 PDF p. 32: 5. Conclusions (a77ab47e5b974117:p32:421:ecccb8686d88)": {
+      "section": "421",
+      "pdf_page": 32,
+      "printed_page": "32 of 35"
+    },
+    "422 PDF p. 32: 5. Conclusions (a77ab47e5b974117:p32:422:80d959eb620a)": {
+      "section": "422",
+      "pdf_page": 32,
+      "printed_page": "32 of 35"
+    },
+    "423 PDF p. 32: 5. Conclusions (a77ab47e5b974117:p32:423:d3d4c406c4d1)": {
+      "section": "423",
+      "pdf_page": 32,
+      "printed_page": "32 of 35"
+    },
+    "424 PDF p. 32: 5. Conclusions (a77ab47e5b974117:p32:424:ef3d4f547901)": {
+      "section": "424",
+      "pdf_page": 32,
+      "printed_page": "32 of 35"
+    },
+    "425 PDF p. 32: 5. Conclusions (a77ab47e5b974117:p32:425:005abbe5be42)": {
+      "section": "425",
+      "pdf_page": 32,
+      "printed_page": "32 of 35"
+    },
+    "426 PDF p. 32: 5. Conclusions (a77ab47e5b974117:p32:426:23715a83d93c)": {
+      "section": "426",
+      "pdf_page": 32,
+      "printed_page": "32 of 35"
+    },
+    "427 PDF p. 32: 5. Conclusions (a77ab47e5b974117:p32:427:79aba87b2c1b)": {
+      "section": "427",
+      "pdf_page": 32,
+      "printed_page": "32 of 35"
+    },
+    "428 PDF p. 33: 5. Conclusions (a77ab47e5b974117:p33:428:a138c4c00211)": {
+      "section": "428",
+      "pdf_page": 33,
+      "printed_page": "33 of 35"
+    },
+    "429 PDF p. 33: 5. Conclusions (a77ab47e5b974117:p33:429:51e5e0fb0bcd)": {
+      "section": "429",
+      "pdf_page": 33,
+      "printed_page": "33 of 35"
+    }
+  },
+  "bibliography": {
+    "doi": "10.3390/fi18080430",
+    "source_id": "sha256:a77ab47e5b97411744180b8e9ecdb41d385853307a16fe366f62acc5a67345c6",
+    "title": "MIRA: Safety-Constrained Multi-Agent Reinforcement Learning for Joint Prescriptive Maintenance and Production Rescheduling in Industrial IoT",
+    "authors": [
+      "Md. Ashraful Babu",
+      "Ali AlArjani",
+      "Mohamed Lahby"
+    ],
+    "year": 2026,
+    "publisher": "MDPI",
+    "venue": "Future Internet",
+    "license": "CC-BY-version-unspecified",
+    "registry_endpoint": "",
+    "verified_at": "2026-12-22T07:23:02.524368+00:00",
+    "acceptance_policy": "local_research",
+    "verification_scope": "Audit core metadata matched to local PDF; license and registry not evaluated"
+  },
+  "modification_notice": "Front matter, reference section and trailing matter, repeated margins and extraction noise removed; whitespace/Unicode normalized; page-bounded chunks. Not technical approval.",
+  "content_type": "local_research_source_text"
+}

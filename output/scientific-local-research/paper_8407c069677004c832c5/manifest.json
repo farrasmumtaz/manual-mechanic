@@ -1,0 +1,2178 @@
+{
+  "slug": "paper_8407c069677004c832c5",
+  "title": "SCAE—Stacked Convolutional Autoencoder for Fault Diagnosis of a Hydraulic Piston Pump with Limited Data Samples",
+  "scope": "general",
+  "manufacturer": "Not applicable: scientific research, not manufacturer documentation",
+  "publisher": "MDPI",
+  "source_host": "doi.org (resolver; original download host not established)",
+  "document_number": "10.3390/s24144661",
+  "revision": "Not stated: source identified by DOI or SHA-256",
+  "url": "https://doi.org/10.3390/s24144661",
+  "source_sha256": "e6b1429a7434454c1dfd694af423f4c030a60744ddc6e96ee30aa59b946006ae",
+  "rights_status": "local_research_unverified",
+  "applicability": [],
+  "bibliography": {
+    "doi": "10.3390/s24144661",
+    "source_id": "sha256:e6b1429a7434454c1dfd694af423f4c030a60744ddc6e96ee30aa59b946006ae",
+    "title": "SCAE—Stacked Convolutional Autoencoder for Fault Diagnosis of a Hydraulic Piston Pump with Limited Data Samples",
+    "authors": [
+      "Oybek Eraliev",
+      "Kwang-Hee Lee",
+      "Chul-Hee Lee"
+    ],
+    "year": 2024,
+    "publisher": "MDPI",
+    "venue": "Sensors",
+    "license": "CC-BY-4.0",
+    "registry_endpoint": "",
+    "verified_at": "2026-12-22T07:18:43.139824+00:00",
+    "acceptance_policy": "local_research",
+    "verification_scope": "Audit core metadata matched to local PDF; license and registry not evaluated"
+  },
+  "content_type": "local_research_source_text",
+  "modification_notice": "Front matter, reference section and trailing matter, repeated margins and extraction noise removed; whitespace/Unicode normalized; page-bounded chunks. Not technical approval.",
+  "sections": [
+    {
+      "section": "1",
+      "heading": "PDF p. 1: Abstract (e6b1429a7434454c:p1:1:9bf525adfa77)",
+      "pdf_page": 1,
+      "printed_page": "not detected; PDF p. 1",
+      "summary": "Abstract: Deep learning (DL) models require enormous amounts of data to produce reliable diagnosis results. The superiority of DL models over traditional machine learning (ML) methods in terms of feature extraction, feature dimension reduction, and diagnosis performance has been shown in various studies of fault diagnosis systems. However, data acquisition can sometimes be compromised by sensor issues, resulting in limited data samples. In this study, we propose a novel DL model based on a stacked convolutional autoencoder (SCAE) to address the challenge of limited data. The innovation of the SCAE model lies in its ability to enhance gradient information flow and extract richer hierarchical features, leading to superior diagnostic performance even with limited and noisy data samples. This article describes the development of a fault diagnosis method for a hydraulic piston pump using time–frequency visual pattern recognition. The proposed SCAE model has been evaluated on limited data samples of a hydraulic piston pump. The findings of the experiment demonstrate that the suggested approach can achieve excellent diagnostic performance with over 99.5% accuracy. Additionally, the SCAE model has outperformed traditional DL models such as deep neural networks (DNN), standard stacked sparse autoencoders (SSAE), and convolutional neural networks (CNN) in terms of diagnosis performance. Furthermore, the proposed model demonstrates"
+    },
+    {
+      "section": "2",
+      "heading": "PDF p. 1: Abstract (e6b1429a7434454c:p1:2:325403f608aa)",
+      "pdf_page": 1,
+      "printed_page": "not detected; PDF p. 1",
+      "summary": "robust performance under noisy data conditions, further highlighting its effectiveness and reliability. Keywords: fault diagnosis; hydraulic piston pump; stacked convolutional autoencoder; classification; limited data samples"
+    },
+    {
+      "section": "3",
+      "heading": "PDF p. 1: 1. Introduction (e6b1429a7434454c:p1:3:618df5d3a61d)",
+      "pdf_page": 1,
+      "printed_page": "not detected; PDF p. 1",
+      "summary": "1. Introduction One of the most important parts of a hydraulic system’s power transfer is a hydraulic piston pump. It has been extensively employed in a variety of industries, including aircraft, building equipment, marine apparatuses, and more. The pump’s malfunction might cause downtime or perhaps paralyze the entire production line. From the standpoint of one’s own safety, it could result in terrible catastrophes. As a result, a hydraulic pump’s fault detection is critical to worker safety and safe production, and it has attracted considerable scholarly interest [1–3]. Hiddenness and intricacy are the two most glaring aspects of the flaws found in actual implementation. Therefore, it is important and valuable to carry out effective condition monitoring and fault diagnostics of a hydraulic piston pump in order to preserve the functionality of the overall hydraulic system. Studies on conventional fault diagnostic techniques have focused mostly on mecha- nism and characteristic frequency analysis [4,5]. The results of the diagnostic procedures could be influenced by past knowledge and professional experience. Machine learning (ML) models have caused the researchers working on machinery fault diagnosis tremendous anxiety with the rise of artificial intelligence [6–8]. Traditional ML-based fault diagnosis systems consist of five main processes, including signal acquisition, signal preprocessing,"
+    },
+    {
+      "section": "4",
+      "heading": "PDF p. 1: 1. Introduction (e6b1429a7434454c:p1:4:3dc4167406a9)",
+      "pdf_page": 1,
+      "printed_page": "not detected; PDF p. 1",
+      "summary": "Sensors 2024, 24, 4661. https://doi.org/10.3390/s24144661 https://www.mdpi.com/journal/sensors"
+    },
+    {
+      "section": "5",
+      "heading": "PDF p. 2: 1. Introduction (e6b1429a7434454c:p2:5:5fa68e1318b5)",
+      "pdf_page": 2,
+      "printed_page": "2 of 17",
+      "summary": "feature extraction, feature selection, and fault detection. It has been demonstrated that the vibration method works well for gathering signals from machinery when it is operating at high speeds. However, extraneous signals from unrelated components frequently obscure the vibration signal [9]. Therefore, procedures in signal preprocessing are needed to filter these undesirable signals. In the last several years, the fault diagnosis process has been reduced to three key processes, including signal acquisition, signal preprocessing, and fault detection with the help of deep learning (DL) models [10], because the processes of feature extraction and selection are automated in numerous hidden layers of DL models. DL models, including convolutional neural networks (CNNs), deep neural networks, (DNNs), deep belief networks (DBNs), and stacked sparse autoencoders (SSAEs) [ 11] have been commonly employed in fault diagnosis systems. Although DL has demonstrated that it performs diagnostics better than traditional ML, DL models need big datasets for the learning process to be successful [12]. For instance, Shengnan et al. gave a convolutional neural network (CNN) model a machinery dataset with 6000 samples (4200 training samples and 1800 test samples) to achieve an accurate problem diagnosis result [10]. A deep transfer learning model has been employed with limited data (4000 samples in total) for machinery fault diagnosis by Te Han et al. [13]. An"
+    },
+    {
+      "section": "6",
+      "heading": "PDF p. 2: 1. Introduction (e6b1429a7434454c:p2:6:2a7f5d1fb6ed)",
+      "pdf_page": 2,
+      "printed_page": "2 of 17",
+      "summary": "optimized DBN is proposed for fault diagnosis of gearboxes in reference [14]. The main benefit of DL models versus traditional ML models is that performance improves as the size of the dataset increases. Once traditional ML models achieve a particular level of diagnosis performance, increasing dataset size has little impact on their performance. It is challenging to get enough data samples in industrial settings to train DL models. Sensor issues are one element that may contribute to a lack of data samples. Poor data quality is a result of sensor issues, according to Zhang et al. [15]. Furthermore, there are still certain limitations in the existing studies, despite the fact that DL-based intelligent approaches have produced some promising outcomes in fault diagnosis. For example, most of the DL-based research has focused on the intelligent problem diagnosis of gearboxes, motors, rotor systems, and bearings. Studies on pumps, particularly hydraulic piston pumps, are scarce. In addition, there has been very little research on the limited and noisy data, despite the adoption of several evolutionary intelligent algorithms based on DL models for fault diagnosis. The study presented in this paper suggests a stacked convolutional autoencoder (SCAE) to solve the aforementioned issues. Within the proposed SCAE architecture, the gradient information flow can be maximized, and the deep networks trained effectively by"
+    },
+    {
+      "section": "7",
+      "heading": "PDF p. 2: 1. Introduction (e6b1429a7434454c:p2:7:e8e2e5693b66)",
+      "pdf_page": 2,
+      "printed_page": "2 of 17",
+      "summary": "stacking the feature maps of the various convolutional autoencoders (CAEs). Parallel to this, efforts are made to reduce dimensions not only in the width and height directions but also in the depth-wise direction, in order to address potential issues brought on by the increased number of parameters resulting from stacking several AEs. Using experimental data from a hydraulic piston pump, the effectiveness of the suggested SCAE-based fault diagnosis system has been confirmed. The findings of this experimental research confirm that, compared to current methods, the suggested method can significantly increase the diagnosis performance of hydraulic piston pump systems in terms of accuracy and efficiency. By conducting ablation investigations, the effectiveness of the suggested method has been thoroughly confirmed, demonstrating that superior diagnosis performance of over 99.5% with minimal variations may be produced. Finally, the suggested method exhibits stable and reliable diagnosis performance in the presence of sparse or noisy data—problems that are frequently present in real-world settings. The following is a summary of this paper’s significant contributions: (1) A novel diagnosis technique for hydraulic piston pump systems based on SCAE is suggested. The flow of gradient information within the networks can be enhanced based on stacking various CAEs. As a result, richer hierarchical features can be obtained, and deep neural network designs can be trained quickly."
+    },
+    {
+      "section": "8",
+      "heading": "PDF p. 2: 1. Introduction (e6b1429a7434454c:p2:8:f041f2f66e86)",
+      "pdf_page": 2,
+      "printed_page": "2 of 17",
+      "summary": "(2) In order to investigate the proposed model’s capacity to identify hydraulic piston pump conditions from sparse data, the analysis is fed with a small sample dataset that uses only one data sensor."
+    },
+    {
+      "section": "9",
+      "heading": "PDF p. 3: 1. Introduction (e6b1429a7434454c:p3:9:19a625d9d2a4)",
+      "pdf_page": 3,
+      "printed_page": "3 of 17",
+      "summary": "(3) The number of parameters in the model can be drastically decreased using the dimen- sion reduction module. As a result, SCAE architectures can be used to efficiently build fault diagnosis models. Better generalization performances follow from this. (4) Experimental findings show that the suggested strategy can perform more effectively than several other standard approaches. The effectiveness of the suggested strategy is thoroughly examined utilizing various analyses. The remainder of the paper is structured as follows. The background of the suggested approach is presented in Section 2. The method of the experiment is described in Section 3. The outcome generated by the suggested model is addressed in Section 4. Section 5 concludes by outlining the lesson learned and future work."
+    },
+    {
+      "section": "10",
+      "heading": "PDF p. 3: 2. Materials and Methods (e6b1429a7434454c:p3:10:f93715918a63)",
+      "pdf_page": 3,
+      "printed_page": "3 of 17",
+      "summary": "2. Materials and Methods"
+    },
+    {
+      "section": "11",
+      "heading": "PDF p. 3: 2.1. Convolutional Autoencoder (CAE) (e6b1429a7434454c:p3:11:740a948fdae9)",
+      "pdf_page": 3,
+      "printed_page": "3 of 17",
+      "summary": "2.1. Convolutional Autoencoder (CAE) A convolutional autoencoder (CAE) is a neural network with convolutional layers that can be used as a feature extractor with images as its input and reconstructs the input at the output. The architecture of the CAE is quite similar to that of traditional autoencoders (AE) [ 16]. Convolutional layers often contain far fewer parameters than fully connected layers because of the sparse connection and weight sharing, which lowers the danger of overfitting. Therefore, CAE is selected in the proposed model. The two primary components of a CAE’s architecture are the encoding section, which compresses the input to reflect its features, and the decoding part, which reconstructs the input from the compressed form. Convolution and max pooling layers are part of the encoding process, whereas deconvolution and upscaling layers are part of the decoding process [ 17]. A"
+    },
+    {
+      "section": "12",
+      "heading": "PDF p. 3: 2.1. Convolutional Autoencoder (CAE) (e6b1429a7434454c:p3:12:fb636b4058c6)",
+      "pdf_page": 3,
+      "printed_page": "3 of 17",
+      "summary": "representation of the CAE architecture is shown in Figure 1."
+    },
+    {
+      "section": "13",
+      "heading": "PDF p. 3: 2.1. Convolutional Autoencoder (CAE) (e6b1429a7434454c:p3:13:9bf7b7dd3eb5)",
+      "pdf_page": 3,
+      "printed_page": "3 of 17",
+      "summary": "Sensors 2024, 24, x FOR PEER REVIEW 3 of 18"
+    },
+    {
+      "section": "14",
+      "heading": "PDF p. 3: 2.1. Convolutional Autoencoder (CAE) (e6b1429a7434454c:p3:14:5df8a7ec73e5)",
+      "pdf_page": 3,
+      "printed_page": "3 of 17",
+      "summary": "based on stacking various CAEs. As a result, richer hierarchical features can be ob- tained, and deep neural network designs can be trained quickly. (2) In order to investigate the proposed model’s capacity to identify hydraulic piston pump conditions from sparse data, the analysis is fed with a small sample dataset that uses only one data sensor. (3) The number of parameters in the model can be drastically decreased using the di- mension reduction module. As a result, SCAE architectures can be used to efficiently build fault diagnosis models. Better generalization performances follow from this. (4) Experimental findings show that the suggested strategy can perform more effectively than several other standard approaches. The effectiveness of the suggested strategy is thoroughly examined utilizing various analyses. The remainder of the paper is structured as follows. The background of the suggested approach is presented in Section 2. The method of the experiment is described in Section"
+    },
+    {
+      "section": "15",
+      "heading": "PDF p. 3: 3. The outcome generated by the suggested mo del is addressed in Section 4. Section 5 (e6b1429a7434454c:p3:15:acc1cc8dcbdd)",
+      "pdf_page": 3,
+      "printed_page": "3 of 17",
+      "summary": "3. The outcome generated by the suggested mo del is addressed in Section 4. Section 5 concludes by outlining the lesson learned and future work."
+    },
+    {
+      "section": "16",
+      "heading": "PDF p. 3: 2. Materials and Methods (e6b1429a7434454c:p3:16:f93715918a63)",
+      "pdf_page": 3,
+      "printed_page": "3 of 17",
+      "summary": "2. Materials and Methods"
+    },
+    {
+      "section": "17",
+      "heading": "PDF p. 3: 2.1. Convolutional Autoencoder (CAE) (e6b1429a7434454c:p3:17:caa3d93d0e13)",
+      "pdf_page": 3,
+      "printed_page": "3 of 17",
+      "summary": "2.1. Convolutional Autoencoder (CAE) A convolutional autoencoder (CAE) is a neural network with convolutional layers that can be used as a feature extractor with images as its input and reconstructs the input at the output. The architecture of the CAE is quite similar to that of traditional autoencod- ers (AE) [16]. Convolutional layers often contain far fewer parameters than fully con- nected layers because of the sparse connection and weight sharing, which lowers the dan- ger of overfitting. Therefore, CAE is selected in the proposed model. The two primary components of a CAE’s architecture are the encoding section, which compresses the input to reflect its features, and the decoding part, which reconstructs the input from the com- pressed form. Convolution and max pooling la yers are part of the encoding process, whereas deconvolution and upscaling layers are part of the decoding process [17]. A rep-"
+    },
+    {
+      "section": "18",
+      "heading": "PDF p. 3: 2.1. Convolutional Autoencoder (CAE) (e6b1429a7434454c:p3:18:d8ac47ec45a5)",
+      "pdf_page": 3,
+      "printed_page": "3 of 17",
+      "summary": "resentation of the CAE architecture is shown in Figure 1."
+    },
+    {
+      "section": "19",
+      "heading": "PDF p. 3: 2.1. Convolutional Autoencoder (CAE) (e6b1429a7434454c:p3:19:c64a47344a62)",
+      "pdf_page": 3,
+      "printed_page": "3 of 17",
+      "summary": "Figure 1. Architecture of traditional convolutional autoencoder (CAE)."
+    },
+    {
+      "section": "20",
+      "heading": "PDF p. 3: 2.1. Convolutional Autoencoder (CAE) (e6b1429a7434454c:p3:20:45304c42cdd4)",
+      "pdf_page": 3,
+      "printed_page": "3 of 17",
+      "summary": "By using unsupervised learning, CAE can effectively extract the high-efficiency rep- resentation of input samples. Its encoder and decoder are written as follows: x௛"
+    },
+    {
+      "section": "21",
+      "heading": "PDF p. 3: 2.1. Convolutional Autoencoder (CAE) (e6b1429a7434454c:p3:21:74969fe69098)",
+      "pdf_page": 3,
+      "printed_page": "3 of 17",
+      "summary": "௜ = f௘௡ =S ൫ x∙Wଵ"
+    },
+    {
+      "section": "22",
+      "heading": "PDF p. 3: 2.1. Convolutional Autoencoder (CAE) (e6b1429a7434454c:p3:22:11039deb2083)",
+      "pdf_page": 3,
+      "printed_page": "3 of 17",
+      "summary": "௜ ൅b ଵ൯ (1)"
+    },
+    {
+      "section": "23",
+      "heading": "PDF p. 3: 2.1. Convolutional Autoencoder (CAE) (e6b1429a7434454c:p3:23:a49e3ce566ec)",
+      "pdf_page": 3,
+      "printed_page": "3 of 17",
+      "summary": "ẋ= fௗ௘ =S ൫∑ x௛"
+    },
+    {
+      "section": "24",
+      "heading": "PDF p. 3: 2.1. Convolutional Autoencoder (CAE) (e6b1429a7434454c:p3:24:74fc3fd835ab)",
+      "pdf_page": 3,
+      "printed_page": "3 of 17",
+      "summary": "௜ ∙Wଶ ൅b ଶ ௜ே ௜ୀ଴ ൯ (2)"
+    },
+    {
+      "section": "25",
+      "heading": "PDF p. 3: 2.1. Convolutional Autoencoder (CAE) (e6b1429a7434454c:p3:25:c64a47344a62)",
+      "pdf_page": 3,
+      "printed_page": "3 of 17",
+      "summary": "Figure 1. Architecture of traditional convolutional autoencoder (CAE)."
+    },
+    {
+      "section": "26",
+      "heading": "PDF p. 3: 2.1. Convolutional Autoencoder (CAE) (e6b1429a7434454c:p3:26:ad0e1ea5f879)",
+      "pdf_page": 3,
+      "printed_page": "3 of 17",
+      "summary": "By using unsupervised learning, CAE can effectively extract the high-efficiency repre- sentation of input samples. Its encoder and decoder are written as follows: xi"
+    },
+    {
+      "section": "27",
+      "heading": "PDF p. 3: 2.1. Convolutional Autoencoder (CAE) (e6b1429a7434454c:p3:27:632b2a3f43b1)",
+      "pdf_page": 3,
+      "printed_page": "3 of 17",
+      "summary": "h = fen = S"
+    },
+    {
+      "section": "28",
+      "heading": "PDF p. 3: 2.1. Convolutional Autoencoder (CAE) (e6b1429a7434454c:p3:28:e720447797aa)",
+      "pdf_page": 3,
+      "printed_page": "3 of 17",
+      "summary": "x·Wi 1 + b1 (1) ."
+    },
+    {
+      "section": "29",
+      "heading": "PDF p. 3: 2.1. Convolutional Autoencoder (CAE) (e6b1429a7434454c:p3:29:3f1d1789306c)",
+      "pdf_page": 3,
+      "printed_page": "3 of 17",
+      "summary": "x = fde = S"
+    },
+    {
+      "section": "30",
+      "heading": "PDF p. 3: 2.1. Convolutional Autoencoder (CAE) (e6b1429a7434454c:p3:30:be27c7179a61)",
+      "pdf_page": 3,
+      "printed_page": "3 of 17",
+      "summary": "∑"
+    },
+    {
+      "section": "31",
+      "heading": "PDF p. 3: 2.1. Convolutional Autoencoder (CAE) (e6b1429a7434454c:p3:31:8ce86a6ae65d)",
+      "pdf_page": 3,
+      "printed_page": "3 of 17",
+      "summary": "N"
+    },
+    {
+      "section": "32",
+      "heading": "PDF p. 3: 2.1. Convolutional Autoencoder (CAE) (e6b1429a7434454c:p3:32:e7d83455266d)",
+      "pdf_page": 3,
+      "printed_page": "3 of 17",
+      "summary": "i=0 xi"
+    },
+    {
+      "section": "33",
+      "heading": "PDF p. 3: 2.1. Convolutional Autoencoder (CAE) (e6b1429a7434454c:p3:33:ebf947e74011)",
+      "pdf_page": 3,
+      "printed_page": "3 of 17",
+      "summary": "h·W2 + bi 2 (2) where x, xi h, and . x donate row data, the output of the ith convolution filter in the encoder, and the reconstructed data, respectively; Wi 1 is the weight of the ith convolution filter in the encoder; W2 represents the weight of the convolution filter in the decoder; b1 and bi 2 respectively present the biases of encoder and decoder; N denotes the number of"
+    },
+    {
+      "section": "34",
+      "heading": "PDF p. 4: 2.1. Convolutional Autoencoder (CAE) (e6b1429a7434454c:p4:34:ab6f7b860121)",
+      "pdf_page": 4,
+      "printed_page": "4 of 17",
+      "summary": "convolution filters; and S denotes the nonlinear activation function. The loss function of the autoencoder is expressed as"
+    },
+    {
+      "section": "35",
+      "heading": "PDF p. 4: 2.1. Convolutional Autoencoder (CAE) (e6b1429a7434454c:p4:35:fde267f51ddb)",
+      "pdf_page": 4,
+      "printed_page": "4 of 17",
+      "summary": "Lae ="
+    },
+    {
+      "section": "36",
+      "heading": "PDF p. 4: 2.1. Convolutional Autoencoder (CAE) (e6b1429a7434454c:p4:36:b704817d754a)",
+      "pdf_page": 4,
+      "printed_page": "4 of 17",
+      "summary": "nae"
+    },
+    {
+      "section": "37",
+      "heading": "PDF p. 4: 2.1. Convolutional Autoencoder (CAE) (e6b1429a7434454c:p4:37:be27c7179a61)",
+      "pdf_page": 4,
+      "printed_page": "4 of 17",
+      "summary": "∑"
+    },
+    {
+      "section": "38",
+      "heading": "PDF p. 4: 2.1. Convolutional Autoencoder (CAE) (e6b1429a7434454c:p4:38:3762bf925b6f)",
+      "pdf_page": 4,
+      "printed_page": "4 of 17",
+      "summary": "i=1"
+    },
+    {
+      "section": "39",
+      "heading": "PDF p. 4: 2.1. Convolutional Autoencoder (CAE) (e6b1429a7434454c:p4:39:530bdd358d03)",
+      "pdf_page": 4,
+      "printed_page": "4 of 17",
+      "summary": "x − . x 2 (3) where nae represents the total number of unsupervised training samples, which includes data from the source and target domains."
+    },
+    {
+      "section": "40",
+      "heading": "PDF p. 4: 2.2. Time–Frequency T ransformation (e6b1429a7434454c:p4:40:b07db70740f1)",
+      "pdf_page": 4,
+      "printed_page": "4 of 17",
+      "summary": "2.2. Time–Frequency T ransformation To identify the energy existing in the machinery signal as time and frequency repre- sentations, time–frequency analysis is helpful. Machine fault detection has been carried out using a variety of time–frequency transformations, including the spectral kurtosis diagram (kurtogram) [11], empirical mode decomposition (EMD), short-time Fourier transform (STFT) [18], and wavelet transform (WT) [19]. Among these time–frequency transformation methods, STFT is one of the most-used methods for row vibration signals. The STFT transforms a time–domain signal into a time–frequency-domain signal. The long time– domain signal is divided into several pieces using the same size window function, and the fast Fourier transform coefficients (FFT) in the pieces are determined. The mathematical expression of STFT is as follows:"
+    },
+    {
+      "section": "41",
+      "heading": "PDF p. 4: 2.2. Time–Frequency T ransformation (e6b1429a7434454c:p4:41:c6ff158365bd)",
+      "pdf_page": 4,
+      "printed_page": "4 of 17",
+      "summary": "STFT (τ, w) ="
+    },
+    {
+      "section": "42",
+      "heading": "PDF p. 4: 2.2. Time–Frequency T ransformation (e6b1429a7434454c:p4:42:f25e0ca8759d)",
+      "pdf_page": 4,
+      "printed_page": "4 of 17",
+      "summary": "∞Z −∞"
+    },
+    {
+      "section": "43",
+      "heading": "PDF p. 4: 2.2. Time–Frequency T ransformation (e6b1429a7434454c:p4:43:4289576b9fca)",
+      "pdf_page": 4,
+      "printed_page": "4 of 17",
+      "summary": "s(t)w(t − τ)e−jωtdt (4)"
+    },
+    {
+      "section": "44",
+      "heading": "PDF p. 4: 2.2. Time–Frequency T ransformation (e6b1429a7434454c:p4:44:e387df58efaf)",
+      "pdf_page": 4,
+      "printed_page": "4 of 17",
+      "summary": "where s(t) represents a time domain signal, w(t) represents a window function, t denotes"
+    },
+    {
+      "section": "45",
+      "heading": "PDF p. 4: 2.2. Time–Frequency T ransformation (e6b1429a7434454c:p4:45:22410fd25ac6)",
+      "pdf_page": 4,
+      "printed_page": "4 of 17",
+      "summary": "time, and τ denotes time index. Various windowing functions, including triangular, Ham-"
+    },
+    {
+      "section": "46",
+      "heading": "PDF p. 4: 2.2. Time–Frequency T ransformation (e6b1429a7434454c:p4:46:724d3e9d7060)",
+      "pdf_page": 4,
+      "printed_page": "4 of 17",
+      "summary": "ming, rectangular, Kaiser, Gaussian, Blackman, and Hann functions, are available for STFT. The Hann windowing function is typically a good option and is widely used with random data, due to its moderate effect on the frequency resolution and amplitude accuracy of the resulting frequency spectrum compared to other windowing functions [ 20]. Conse- quently, the Hann windowing function, which can be expressed in Equation (5), is utilized in this investigation."
+    },
+    {
+      "section": "47",
+      "heading": "PDF p. 4: 2.2. Time–Frequency T ransformation (e6b1429a7434454c:p4:47:1dc4c9cb58f5)",
+      "pdf_page": 4,
+      "printed_page": "4 of 17",
+      "summary": "h(t) ="
+    },
+    {
+      "section": "48",
+      "heading": "PDF p. 4: 2.2. Time–Frequency T ransformation (e6b1429a7434454c:p4:48:99490030b73b)",
+      "pdf_page": 4,
+      "printed_page": "4 of 17",
+      "summary": "( 0.5 1 − cos"
+    },
+    {
+      "section": "49",
+      "heading": "PDF p. 4: 2.2. Time–Frequency T ransformation (e6b1429a7434454c:p4:49:afe75320b3e1)",
+      "pdf_page": 4,
+      "printed_page": "4 of 17",
+      "summary": "2πn"
+    },
+    {
+      "section": "50",
+      "heading": "PDF p. 4: 2.2. Time–Frequency T ransformation (e6b1429a7434454c:p4:50:f4cc68bc17de)",
+      "pdf_page": 4,
+      "printed_page": "4 of 17",
+      "summary": "M−1"
+    },
+    {
+      "section": "51",
+      "heading": "PDF p. 4: 2.2. Time–Frequency T ransformation (e6b1429a7434454c:p4:51:a6dc38aeac19)",
+      "pdf_page": 4,
+      "printed_page": "4 of 17",
+      "summary": ", 0 ≤ n ≤ M − 1"
+    },
+    {
+      "section": "52",
+      "heading": "PDF p. 4: 2.2. Time–Frequency T ransformation (e6b1429a7434454c:p4:52:e5d42f80b0ca)",
+      "pdf_page": 4,
+      "printed_page": "4 of 17",
+      "summary": "0, otherwise (5) where n represents time index and M represents the number of samples."
+    },
+    {
+      "section": "53",
+      "heading": "PDF p. 4: 3. SCAE-Based Intelligent Fault Diagnosis (e6b1429a7434454c:p4:53:1a16d2d6b644)",
+      "pdf_page": 4,
+      "printed_page": "4 of 17",
+      "summary": "3. SCAE-Based Intelligent Fault Diagnosis"
+    },
+    {
+      "section": "54",
+      "heading": "PDF p. 4: 3. SCAE-Based Intelligent Fault Diagnosis (e6b1429a7434454c:p4:54:581df452d257)",
+      "pdf_page": 4,
+      "printed_page": "4 of 17",
+      "summary": "The overall flowchart of the fault diagnosis method is described in Figure 2. The"
+    },
+    {
+      "section": "55",
+      "heading": "PDF p. 4: 3. SCAE-Based Intelligent Fault Diagnosis (e6b1429a7434454c:p4:55:29b98905bfac)",
+      "pdf_page": 4,
+      "printed_page": "4 of 17",
+      "summary": "following seven steps make up the implementation of the proposed fault diagnosis method: • Step 1: Collect a time domain vibration signal from both normal (healthy) and multiple fault operation conditions. • Step 2: Transform the time domain signal into a time–frequency domain signal using the STFT method. • Step 3: Convert the spectrograms of the outputs of STFT to grayscale images (28 × 28). • Step 4: Split the dataset into a training set and a testing set. • Step 5: Send the training set and testing set to the proposed SCAE classifier for evaluation of the classifier. • Step 6: Diagnose the performance of the hydraulic piston pump. • Step 7: Apply additive white Gaussian noises to the time domain vibration signal, and repeat Step 2 and Step 3 for evaluating the trained SCAE under noisy data samples."
+    },
+    {
+      "section": "56",
+      "heading": "PDF p. 5: 3. SCAE-Based Intelligent Fault Diagnosis (e6b1429a7434454c:p5:56:75275b7dab02)",
+      "pdf_page": 5,
+      "printed_page": "5 of 17",
+      "summary": "Sensors 2024, 24, x FOR PEER REVIEW 5 of 18"
+    },
+    {
+      "section": "57",
+      "heading": "PDF p. 5: 3. SCAE-Based Intelligent Fault Diagnosis (e6b1429a7434454c:p5:57:ce9cde091ef8)",
+      "pdf_page": 5,
+      "printed_page": "5 of 17",
+      "summary": "• Step 6: Diagnose the performance of the hydraulic piston pump. • Step 7: Apply additive white Gaussian noises to the time domain vibration signal, and repeat Step 2 and Step 3 for evaluating the trained SCAE under noisy data sam- ples."
+    },
+    {
+      "section": "58",
+      "heading": "PDF p. 5: 3. SCAE-Based Intelligent Fault Diagnosis (e6b1429a7434454c:p5:58:be7cfb48212b)",
+      "pdf_page": 5,
+      "printed_page": "5 of 17",
+      "summary": "Figure 2. Overall flowchart of the proposed fault diagnosis system."
+    },
+    {
+      "section": "59",
+      "heading": "PDF p. 5: 3.1. Stacked Convolutional Autoencoder (SCAE) (e6b1429a7434454c:p5:59:43918ac5ad1b)",
+      "pdf_page": 5,
+      "printed_page": "5 of 17",
+      "summary": "3.1. Stacked Convolutional Autoencoder (SCAE) The stacked convolutional autoencoder is developed by stacking three convolutional"
+    },
+    {
+      "section": "60",
+      "heading": "PDF p. 5: 3.1. Stacked Convolutional Autoencoder (SCAE) (e6b1429a7434454c:p5:60:3c5552f0b617)",
+      "pdf_page": 5,
+      "printed_page": "5 of 17",
+      "summary": "autoencoders as illustrated in Figure 3. The first CAE of the SCAE reconstructs the input"
+    },
+    {
+      "section": "61",
+      "heading": "PDF p. 5: 3.1. Stacked Convolutional Autoencoder (SCAE) (e6b1429a7434454c:p5:61:e98829ccfce4)",
+      "pdf_page": 5,
+      "printed_page": "5 of 17",
+      "summary": "image and can help to protect the model from the noisy data that can seriously influence the overall diagnosis performance of the model. Reconstructed data, which is the output of the first CAE, goes as an input to the second CAE. The features are mapped with the help of 128 filters (filter size 3 × 3) in the encoder of the second SCAE and the mapped features are transferred to the bottleneck for compressing the data. It should be noted here that a large number of trainable parameters could make training less effective and raise the risk of overfitting issues in the networks [21,22]. Hence, not only dimension reduction in width and height with the help of a spatial pooling operation, but also depth-wise pool- ing with the help of 64 convolutional filters with a size of 1 × 1, is adopted in the bottleneck. These types of dimension reduction modules ca n greatly reduce the number of trainable parameters. As a result, much deeper neural network designs can be trained quickly and effectively without running into the overfitting problem that the increasing number of parameters may otherwise bring about. Following that, the output of the bottleneck of the second CAE is connected as an input to the la st CAE and a similar process in the second CAE is repeated, but the number of filters is different: 64 filters (3 × 3) for the encoder and 32 filters (1 × 1) for the bottleneck. Finally, the bottleneck of the last CAE is connected to a"
+    },
+    {
+      "section": "62",
+      "heading": "PDF p. 5: 3.1. Stacked Convolutional Autoencoder (SCAE) (e6b1429a7434454c:p5:62:be7cfb48212b)",
+      "pdf_page": 5,
+      "printed_page": "5 of 17",
+      "summary": "Figure 2. Overall flowchart of the proposed fault diagnosis system."
+    },
+    {
+      "section": "63",
+      "heading": "PDF p. 5: 3.1. Stacked Convolutional Autoencoder (SCAE) (e6b1429a7434454c:p5:63:3a5340ccd952)",
+      "pdf_page": 5,
+      "printed_page": "5 of 17",
+      "summary": "Stacked Convolutional Autoencoder (SCAE) The stacked convolutional autoencoder is developed by stacking three convolutional"
+    },
+    {
+      "section": "64",
+      "heading": "PDF p. 5: 3.1. Stacked Convolutional Autoencoder (SCAE) (e6b1429a7434454c:p5:64:3c5552f0b617)",
+      "pdf_page": 5,
+      "printed_page": "5 of 17",
+      "summary": "autoencoders as illustrated in Figure 3. The first CAE of the SCAE reconstructs the input"
+    },
+    {
+      "section": "65",
+      "heading": "PDF p. 5: 3.1. Stacked Convolutional Autoencoder (SCAE) (e6b1429a7434454c:p5:65:b99e943f1d09)",
+      "pdf_page": 5,
+      "printed_page": "5 of 17",
+      "summary": "image and can help to protect the model from the noisy data that can seriously influence the overall diagnosis performance of the model. Reconstructed data, which is the output of the first CAE, goes as an input to the second CAE. The features are mapped with the help of 128 filters (filter size 3 × 3) in the encoder of the second SCAE and the mapped features are transferred to the bottleneck for compressing the data. It should be noted here that a large number of trainable parameters could make training less effective and raise the risk of overfitting issues in the networks [21,22]. Hence, not only dimension reduction in width and height with the help of a spatial pooling operation, but also depth-wise pooling with the help of 64 convolutional filters with a size of 1 × 1, is adopted in the bottleneck. These types of dimension reduction modules can greatly reduce the number of trainable parameters. As a result, much deeper neural network designs can be trained quickly and effectively without running into the overfitting problem that the increasing number of parameters may otherwise bring about. Following that, the output of the bottleneck of the second CAE is connected as an input to the last CAE and a similar process in the second"
+    },
+    {
+      "section": "66",
+      "heading": "PDF p. 6: 3.1. Stacked Convolutional Autoencoder (SCAE) (e6b1429a7434454c:p6:66:7fbaeac1db44)",
+      "pdf_page": 6,
+      "printed_page": "6 of 17",
+      "summary": "CAE is repeated, but the number of filters is different: 64 filters (3 × 3) for the encoder and 32 filters (1 × 1) for the bottleneck. Finally, the bottleneck of the last CAE is connected to a softmax layer. The softmax classifier, which is the last layer of the SCAE network, attempts to classify the features that the CAE processed. The mathematical expression of the softmax is as follows:"
+    },
+    {
+      "section": "67",
+      "heading": "PDF p. 6: 3.1. Stacked Convolutional Autoencoder (SCAE) (e6b1429a7434454c:p6:67:7e7e8d9335ce)",
+      "pdf_page": 6,
+      "printed_page": "6 of 17",
+      "summary": "hθ"
+    },
+    {
+      "section": "68",
+      "heading": "PDF p. 6: 3.1. Stacked Convolutional Autoencoder (SCAE) (e6b1429a7434454c:p6:68:170570136520)",
+      "pdf_page": 6,
+      "printed_page": "6 of 17",
+      "summary": "xi"
+    },
+    {
+      "section": "69",
+      "heading": "PDF p. 6: 3.1. Stacked Convolutional Autoencoder (SCAE) (e6b1429a7434454c:p6:69:380918b946a5)",
+      "pdf_page": 6,
+      "printed_page": "6 of 17",
+      "summary": "="
+    },
+    {
+      "section": "70",
+      "heading": "PDF p. 6: 3.1. Stacked Convolutional Autoencoder (SCAE) (e6b1429a7434454c:p6:70:3a13062636b6)",
+      "pdf_page": 6,
+      "printed_page": "6 of 17",
+      "summary": "  p"
+    },
+    {
+      "section": "71",
+      "heading": "PDF p. 6: 3.1. Stacked Convolutional Autoencoder (SCAE) (e6b1429a7434454c:p6:71:7c14f54d3b5c)",
+      "pdf_page": 6,
+      "printed_page": "6 of 17",
+      "summary": "yi = 1"
+    },
+    {
+      "section": "72",
+      "heading": "PDF p. 6: 3.1. Stacked Convolutional Autoencoder (SCAE) (e6b1429a7434454c:p6:72:44a3c3236b6b)",
+      "pdf_page": 6,
+      "printed_page": "6 of 17",
+      "summary": "xi; θ"
+    },
+    {
+      "section": "73",
+      "heading": "PDF p. 6: 3.1. Stacked Convolutional Autoencoder (SCAE) (e6b1429a7434454c:p6:73:148de9c5a7a4)",
+      "pdf_page": 6,
+      "printed_page": "6 of 17",
+      "summary": "p"
+    },
+    {
+      "section": "74",
+      "heading": "PDF p. 6: 3.1. Stacked Convolutional Autoencoder (SCAE) (e6b1429a7434454c:p6:74:458e0383a7b6)",
+      "pdf_page": 6,
+      "printed_page": "6 of 17",
+      "summary": "yi = 2"
+    },
+    {
+      "section": "75",
+      "heading": "PDF p. 6: 3.1. Stacked Convolutional Autoencoder (SCAE) (e6b1429a7434454c:p6:75:44a3c3236b6b)",
+      "pdf_page": 6,
+      "printed_page": "6 of 17",
+      "summary": "xi; θ"
+    },
+    {
+      "section": "76",
+      "heading": "PDF p. 6: 3.1. Stacked Convolutional Autoencoder (SCAE) (e6b1429a7434454c:p6:76:2610206c0ecf)",
+      "pdf_page": 6,
+      "printed_page": "6 of 17",
+      "summary": "... p"
+    },
+    {
+      "section": "77",
+      "heading": "PDF p. 6: 3.1. Stacked Convolutional Autoencoder (SCAE) (e6b1429a7434454c:p6:77:653fdc0b7982)",
+      "pdf_page": 6,
+      "printed_page": "6 of 17",
+      "summary": "yi = k"
+    },
+    {
+      "section": "78",
+      "heading": "PDF p. 6: 3.1. Stacked Convolutional Autoencoder (SCAE) (e6b1429a7434454c:p6:78:44a3c3236b6b)",
+      "pdf_page": 6,
+      "printed_page": "6 of 17",
+      "summary": "xi; θ"
+    },
+    {
+      "section": "79",
+      "heading": "PDF p. 6: 3.1. Stacked Convolutional Autoencoder (SCAE) (e6b1429a7434454c:p6:79:926b20983cd1)",
+      "pdf_page": 6,
+      "printed_page": "6 of 17",
+      "summary": ""
+    },
+    {
+      "section": "80",
+      "heading": "PDF p. 6: 3.1. Stacked Convolutional Autoencoder (SCAE) (e6b1429a7434454c:p6:80:562bd6b2713c)",
+      "pdf_page": 6,
+      "printed_page": "6 of 17",
+      "summary": " = 1"
+    },
+    {
+      "section": "81",
+      "heading": "PDF p. 6: 3.1. Stacked Convolutional Autoencoder (SCAE) (e6b1429a7434454c:p6:81:4c5814a8e318)",
+      "pdf_page": 6,
+      "printed_page": "6 of 17",
+      "summary": "∑k"
+    },
+    {
+      "section": "82",
+      "heading": "PDF p. 6: 3.1. Stacked Convolutional Autoencoder (SCAE) (e6b1429a7434454c:p6:82:9bb88de4e2d6)",
+      "pdf_page": 6,
+      "printed_page": "6 of 17",
+      "summary": "l=1 eθT"
+    },
+    {
+      "section": "83",
+      "heading": "PDF p. 6: 3.1. Stacked Convolutional Autoencoder (SCAE) (e6b1429a7434454c:p6:83:c4932e1dbaf6)",
+      "pdf_page": 6,
+      "printed_page": "6 of 17",
+      "summary": "j xi  "
+    },
+    {
+      "section": "84",
+      "heading": "PDF p. 6: 3.1. Stacked Convolutional Autoencoder (SCAE) (e6b1429a7434454c:p6:84:379e36edf3af)",
+      "pdf_page": 6,
+      "printed_page": "6 of 17",
+      "summary": "eθT"
+    },
+    {
+      "section": "85",
+      "heading": "PDF p. 6: 3.1. Stacked Convolutional Autoencoder (SCAE) (e6b1429a7434454c:p6:85:8403f554f440)",
+      "pdf_page": 6,
+      "printed_page": "6 of 17",
+      "summary": "1 xi"
+    },
+    {
+      "section": "86",
+      "heading": "PDF p. 6: 3.1. Stacked Convolutional Autoencoder (SCAE) (e6b1429a7434454c:p6:86:379e36edf3af)",
+      "pdf_page": 6,
+      "printed_page": "6 of 17",
+      "summary": "eθT"
+    },
+    {
+      "section": "87",
+      "heading": "PDF p. 6: 3.1. Stacked Convolutional Autoencoder (SCAE) (e6b1429a7434454c:p6:87:27cb919b96c5)",
+      "pdf_page": 6,
+      "printed_page": "6 of 17",
+      "summary": "2 xi ..."
+    },
+    {
+      "section": "88",
+      "heading": "PDF p. 6: 3.1. Stacked Convolutional Autoencoder (SCAE) (e6b1429a7434454c:p6:88:379e36edf3af)",
+      "pdf_page": 6,
+      "printed_page": "6 of 17",
+      "summary": "eθT"
+    },
+    {
+      "section": "89",
+      "heading": "PDF p. 6: 3.1. Stacked Convolutional Autoencoder (SCAE) (e6b1429a7434454c:p6:89:99b09e9c643b)",
+      "pdf_page": 6,
+      "printed_page": "6 of 17",
+      "summary": "k xi   (6)"
+    },
+    {
+      "section": "90",
+      "heading": "PDF p. 6: 3.1. Stacked Convolutional Autoencoder (SCAE) (e6b1429a7434454c:p6:90:63427c7f53c9)",
+      "pdf_page": 6,
+      "printed_page": "6 of 17",
+      "summary": "where k is the number of classes, θ1, θ2, . . ., θk denote the model parameters, and p denotes"
+    },
+    {
+      "section": "91",
+      "heading": "PDF p. 6: 3.1. Stacked Convolutional Autoencoder (SCAE) (e6b1429a7434454c:p6:91:13d146c45581)",
+      "pdf_page": 6,
+      "printed_page": "6 of 17",
+      "summary": "the probability distribution."
+    },
+    {
+      "section": "92",
+      "heading": "PDF p. 6: 3.1. Stacked Convolutional Autoencoder (SCAE) (e6b1429a7434454c:p6:92:a4220fc41957)",
+      "pdf_page": 6,
+      "printed_page": "6 of 17",
+      "summary": "Sensors 2024, 24, x FOR PEER REVIEW 6 of 18"
+    },
+    {
+      "section": "93",
+      "heading": "PDF p. 6: 3.1. Stacked Convolutional Autoencoder (SCAE) (e6b1429a7434454c:p6:93:863f70d149d4)",
+      "pdf_page": 6,
+      "printed_page": "6 of 17",
+      "summary": "softmax layer. The softmax classifier, which is the last layer of the SCAE network, attempts to classify the features that the CAE processe d. The mathematical expression of the soft- max is as follows:"
+    },
+    {
+      "section": "94",
+      "heading": "PDF p. 6: 3.1. Stacked Convolutional Autoencoder (SCAE) (e6b1429a7434454c:p6:94:df9d7b091766)",
+      "pdf_page": 6,
+      "printed_page": "6 of 17",
+      "summary": "hఏ(x௜) ="
+    },
+    {
+      "section": "95",
+      "heading": "PDF p. 6: 3.1. Stacked Convolutional Autoencoder (SCAE) (e6b1429a7434454c:p6:95:df332bcddddf)",
+      "pdf_page": 6,
+      "printed_page": "6 of 17",
+      "summary": "⎣ ⎢ ⎢"
+    },
+    {
+      "section": "96",
+      "heading": "PDF p. 6: 3.1. Stacked Convolutional Autoencoder (SCAE) (e6b1429a7434454c:p6:96:ac105a476a71)",
+      "pdf_page": 6,
+      "printed_page": "6 of 17",
+      "summary": "⎡p(y௜ =1 | x௜;θ )"
+    },
+    {
+      "section": "97",
+      "heading": "PDF p. 6: 3.1. Stacked Convolutional Autoencoder (SCAE) (e6b1429a7434454c:p6:97:3e9d78d44fba)",
+      "pdf_page": 6,
+      "printed_page": "6 of 17",
+      "summary": "p(y௜ =2 | x௜;θ )"
+    },
+    {
+      "section": "98",
+      "heading": "PDF p. 6: 3.1. Stacked Convolutional Autoencoder (SCAE) (e6b1429a7434454c:p6:98:095952a47de7)",
+      "pdf_page": 6,
+      "printed_page": "6 of 17",
+      "summary": "⋮"
+    },
+    {
+      "section": "99",
+      "heading": "PDF p. 6: 3.1. Stacked Convolutional Autoencoder (SCAE) (e6b1429a7434454c:p6:99:7d9a21063c2f)",
+      "pdf_page": 6,
+      "printed_page": "6 of 17",
+      "summary": "p(y௜ =k | x௜;θ )⎦"
+    },
+    {
+      "section": "100",
+      "heading": "PDF p. 6: 3.1. Stacked Convolutional Autoencoder (SCAE) (e6b1429a7434454c:p6:100:6ed7738f784c)",
+      "pdf_page": 6,
+      "printed_page": "6 of 17",
+      "summary": "⎥ ⎥ ⎤"
+    },
+    {
+      "section": "101",
+      "heading": "PDF p. 6: 3.1. Stacked Convolutional Autoencoder (SCAE) (e6b1429a7434454c:p6:101:3bcb9755e55c)",
+      "pdf_page": 6,
+      "printed_page": "6 of 17",
+      "summary": "= 1"
+    },
+    {
+      "section": "102",
+      "heading": "PDF p. 6: 3.1. Stacked Convolutional Autoencoder (SCAE) (e6b1429a7434454c:p6:102:31dd665321e9)",
+      "pdf_page": 6,
+      "printed_page": "6 of 17",
+      "summary": "∑ eఏೕ"
+    },
+    {
+      "section": "103",
+      "heading": "PDF p. 6: 3.1. Stacked Convolutional Autoencoder (SCAE) (e6b1429a7434454c:p6:103:252e54be302a)",
+      "pdf_page": 6,
+      "printed_page": "6 of 17",
+      "summary": "೅௫೔௞ ௟ୀଵ ⎣ ⎢ ⎢⎢ ⎡eఏభ೅௫೔ eఏమ೅௫೔ ⋮ eఏೖ ೅௫೔ ⎦ ⎥ ⎥⎥ ⎤ (6)"
+    },
+    {
+      "section": "104",
+      "heading": "PDF p. 6: 3.1. Stacked Convolutional Autoencoder (SCAE) (e6b1429a7434454c:p6:104:1b5b96f4d260)",
+      "pdf_page": 6,
+      "printed_page": "6 of 17",
+      "summary": "where k is the number of classes, θଵ, θଶ, ..., θ௞ denote the model parameters, and p de-"
+    },
+    {
+      "section": "105",
+      "heading": "PDF p. 6: 3.1. Stacked Convolutional Autoencoder (SCAE) (e6b1429a7434454c:p6:105:aeeb75fcd8ae)",
+      "pdf_page": 6,
+      "printed_page": "6 of 17",
+      "summary": "notes the probability distribution."
+    },
+    {
+      "section": "106",
+      "heading": "PDF p. 6: 3.1. Stacked Convolutional Autoencoder (SCAE) (e6b1429a7434454c:p6:106:05c643e84eae)",
+      "pdf_page": 6,
+      "printed_page": "6 of 17",
+      "summary": "Figure 3. Architecture of the proposed SCAE."
+    },
+    {
+      "section": "107",
+      "heading": "PDF p. 6: 3.1. Stacked Convolutional Autoencoder (SCAE) (e6b1429a7434454c:p6:107:0c6e4d973052)",
+      "pdf_page": 6,
+      "printed_page": "6 of 17",
+      "summary": "The hyperparameters for the proposed SCAE are selected manually and are shown"
+    },
+    {
+      "section": "108",
+      "heading": "PDF p. 6: 3.1. Stacked Convolutional Autoencoder (SCAE) (e6b1429a7434454c:p6:108:6aa2fb123121)",
+      "pdf_page": 6,
+      "printed_page": "6 of 17",
+      "summary": "in Table 1."
+    },
+    {
+      "section": "109",
+      "heading": "PDF p. 6: 3.1. Stacked Convolutional Autoencoder (SCAE) (e6b1429a7434454c:p6:109:fb681ef60d91)",
+      "pdf_page": 6,
+      "printed_page": "6 of 17",
+      "summary": "Table 1. Hyperparameter settings of the proposed SCAE."
+    },
+    {
+      "section": "110",
+      "heading": "PDF p. 6: 3.1. Stacked Convolutional Autoencoder (SCAE) (e6b1429a7434454c:p6:110:65a4f2169d66)",
+      "pdf_page": 6,
+      "printed_page": "6 of 17",
+      "summary": "Layers Number of Kernels (Neurons) Kernel Size Activation Function Conv2D_1 + BatchNor 128 (3 × 3) LeakyReLU Conv2D_2 + BatchNor 64 (3 × 3) LeakyReLU Trans_Conv2D_1 + BatchNor 128 (3 × 3) LeakyReLU Conv2D_3 + BatchNor 128 (3 × 3) LeakyReLU Conv2D_4 + BatchNor 64 (1 × 1) LeakyReLU MaxPooling2D - - - Trans_Conv2D_2 + BatchNor 128 (3 × 3) LeakyReLU Conv2D_5 + BatchNor 64 (3 × 3) LeakyReLU Conv2D_6 + BatchNor 32 (1 × 1) LeakyReLU MaxPooling2D - - - Trans_Conv2D_3 + BatchNor 64 (3 × 3) LeakyReLU The SCAE model proposed in this study introduces several key innovations designed to enhance fault diagnosis performance in hydraulic piston pumps. While the SCAE might appear as a simple stack of three CAEs, it in corporates novel elements that significantly improve its efficacy and robustness, particul arly when dealing with limited and noisy data. For instance, the SCAE architecture is not a mere linear stack of CAEs. Each CAE layer is carefully designed and integrated to optimize gradient flow and feature extrac- tion. By meticulously stacking and connecting the CAEs, it is ensured that the model re- tains maximum information across layers and minimizes the risk of vanishing gradients. This architectural choice is crucial for improving the overall performance and stability of the model during training. In addition, the proposed model features a novel"
+    },
+    {
+      "section": "111",
+      "heading": "PDF p. 6: 3.1. Stacked Convolutional Autoencoder (SCAE) (e6b1429a7434454c:p6:111:05c643e84eae)",
+      "pdf_page": 6,
+      "printed_page": "6 of 17",
+      "summary": "Figure 3. Architecture of the proposed SCAE."
+    },
+    {
+      "section": "112",
+      "heading": "PDF p. 6: 3.1. Stacked Convolutional Autoencoder (SCAE) (e6b1429a7434454c:p6:112:476debb47cd2)",
+      "pdf_page": 6,
+      "printed_page": "6 of 17",
+      "summary": "The hyperparameters for the proposed SCAE are selected manually and are shown in"
+    },
+    {
+      "section": "113",
+      "heading": "PDF p. 6: 3.1. Stacked Convolutional Autoencoder (SCAE) (e6b1429a7434454c:p6:113:4f8161b5cd84)",
+      "pdf_page": 6,
+      "printed_page": "6 of 17",
+      "summary": "Table 1."
+    },
+    {
+      "section": "114",
+      "heading": "PDF p. 6: 3.1. Stacked Convolutional Autoencoder (SCAE) (e6b1429a7434454c:p6:114:fb681ef60d91)",
+      "pdf_page": 6,
+      "printed_page": "6 of 17",
+      "summary": "Table 1. Hyperparameter settings of the proposed SCAE."
+    },
+    {
+      "section": "115",
+      "heading": "PDF p. 6: 3.1. Stacked Convolutional Autoencoder (SCAE) (e6b1429a7434454c:p6:115:7cc020651021)",
+      "pdf_page": 6,
+      "printed_page": "6 of 17",
+      "summary": "Layers Number of Kernels (Neurons) Kernel Size Activation Function Conv2D_1 + BatchNor 128 (3 × 3) LeakyReLU Conv2D_2 + BatchNor 64 (3 × 3) LeakyReLU Trans_Conv2D_1 + BatchNor 128 (3 × 3) LeakyReLU Conv2D_3 + BatchNor 128 (3 × 3) LeakyReLU Conv2D_4 + BatchNor 64 (1 × 1) LeakyReLU MaxPooling2D - - - Trans_Conv2D_2 + BatchNor 128 (3 × 3) LeakyReLU Conv2D_5 + BatchNor 64 (3 × 3) LeakyReLU Conv2D_6 + BatchNor 32 (1 × 1) LeakyReLU MaxPooling2D - - - Trans_Conv2D_3 + BatchNor 64 (3 × 3) LeakyReLU The SCAE model proposed in this study introduces several key innovations designed to enhance fault diagnosis performance in hydraulic piston pumps. While the SCAE might appear as a simple stack of three CAEs, it incorporates novel elements that significantly improve its efficacy and robustness, particularly when dealing with limited and noisy data. For instance, the SCAE architecture is not a mere linear stack of CAEs. Each CAE layer is carefully designed and integrated to optimize gradient flow and feature extraction. By meticulously stacking and connecting the CAEs, it is ensured that the model retains maximum information across layers and minimizes the risk of vanishing gradients. This ar- chitectural choice is crucial for improving the overall performance and stability of the model during training. In addition, the proposed model features a novel dimensionality reduction module that operates on spatial dimensions (width and height) and the depth-wise dimen-"
+    },
+    {
+      "section": "116",
+      "heading": "PDF p. 6: 3.1. Stacked Convolutional Autoencoder (SCAE) (e6b1429a7434454c:p6:116:b8529a87aa2a)",
+      "pdf_page": 6,
+      "printed_page": "6 of 17",
+      "summary": "sion. This approach significantly reduces the number of trainable parameters, addressing overfitting and underfitting issues more effectively than traditional stacking methods. The"
+    },
+    {
+      "section": "117",
+      "heading": "PDF p. 7: 3.1. Stacked Convolutional Autoencoder (SCAE) (e6b1429a7434454c:p7:117:906ea38f31a0)",
+      "pdf_page": 7,
+      "printed_page": "7 of 17",
+      "summary": "dimensionality reduction module also acts as a form of regularization, ensuring that the model generalizes well to unseen data. The SCAE model’s architecture and dimensionality reduction strategies collectively contribute to its enhanced performance in fault diagnosis tasks. These innovations distinguish the proposed approach from traditional CAE stacking methods and highlight the unique contributions of this study."
+    },
+    {
+      "section": "118",
+      "heading": "PDF p. 7: 4. Experimental Data Collection and Preprocessing (e6b1429a7434454c:p7:118:ae93c8e2c6cc)",
+      "pdf_page": 7,
+      "printed_page": "7 of 17",
+      "summary": "4. Experimental Data Collection and Preprocessing"
+    },
+    {
+      "section": "119",
+      "heading": "PDF p. 7: 4.1. Data Description (e6b1429a7434454c:p7:119:16682e7ec10c)",
+      "pdf_page": 7,
+      "printed_page": "7 of 17",
+      "summary": "4.1. Data Description Axial piston pumps of the swash plate type are made up of a number of parts, includ- ing a driveshaft, swash plate, piston shoes, pistons, valve plate, and housing. An axial piston pump needs to include a port for external drainage because appropriate lubrication is crucial and because improper lubrication causes constant leakage. Axial piston pumps have multiple parts in sliding contact because of their design, which makes them vulnerable to leaks and wear. Because of this, wear is a frequent cause of failure and may be seen in the friction pairs—components in sliding contact—between the piston and cylinder wall and the valve plate and cylinder block. According to studies on the subject, wear accounts for 80% of axial piston pump failures [23]. Furthermore, abrasive wear is the most frequent failure mode, and 38% of aviation failures caused by failed piston pumps are due to it. This failure can be attributed to fluid contamination, wear on various pump components, cavitation, and inadequate lubrication. Increased total leakages, a decline in volumetric efficiency, abnormal vibrations, and abnormal noise are some of the repercussions of the failure mode [24]. Therefore, this study focused on the failure modes related to wear. Three common failure modes, including worn port plate, worn pistons, and worn piston shoes"
+    },
+    {
+      "section": "120",
+      "heading": "PDF p. 7: 4.1. Data Description (e6b1429a7434454c:p7:120:83e946ba57c3)",
+      "pdf_page": 7,
+      "printed_page": "7 of 17",
+      "summary": "were chosen, as shown in Figure 4."
+    },
+    {
+      "section": "121",
+      "heading": "PDF p. 7: 4.1. Data Description (e6b1429a7434454c:p7:121:ad0db391909b)",
+      "pdf_page": 7,
+      "printed_page": "7 of 17",
+      "summary": "Sensors 2024, 24, x FOR PEER REVIEW 7 of 18"
+    },
+    {
+      "section": "122",
+      "heading": "PDF p. 7: 4.1. Data Description (e6b1429a7434454c:p7:122:9bcec3a9be5e)",
+      "pdf_page": 7,
+      "printed_page": "7 of 17",
+      "summary": "dimensionality reduction module that operates on spatial dimensions (width and height) and the depth-wise dimension. This approach significantly reduces the number of traina- ble parameters, addressing overfitting and un derfitting issues more effectively than tra- ditional stacking methods. The dimensionality reduction module also acts as a form of regularization, ensuring that the model ge neralizes well to unseen data. The SCAE model’s architecture and dimensionality reduction strategies collectively contribute to its enhanced performance in fault diagnosis tasks. These inno vations distinguish the pro- posed approach from traditional CAE stacking methods and highlight the unique contri- butions of this study."
+    },
+    {
+      "section": "123",
+      "heading": "PDF p. 7: 4. Experimental Data Collection and Preprocessing (e6b1429a7434454c:p7:123:ae93c8e2c6cc)",
+      "pdf_page": 7,
+      "printed_page": "7 of 17",
+      "summary": "4. Experimental Data Collection and Preprocessing"
+    },
+    {
+      "section": "124",
+      "heading": "PDF p. 7: 4.1. Data Description (e6b1429a7434454c:p7:124:74495d1179d6)",
+      "pdf_page": 7,
+      "printed_page": "7 of 17",
+      "summary": "4.1. Data Description Axial piston pumps of the swash plate type are made up of a number of parts, in- cluding a driveshaft, swash plate, piston shoes, pistons, valve plate, and housing. An axial piston pump needs to include a port for external drainage because appropriate lubrication is crucial and because improper lubrication causes constant leakage. Axial piston pumps have multiple parts in sliding contact because of their design, which makes them vulner- able to leaks and wear. Because of this, wear is a frequent cause of failure and may be seen in the friction pairs—components in slid ing contact—between the piston and cylinder wall and the valve plate and cylinder block. According to studies on the subject, wear accounts for 80% of axial piston pump failures [23]. Furthermore, abrasive wear is the most frequent failure mode, and 38% of avia tion failures caused by failed piston pumps are due to it. This failure can be attributed to fluid contamination, wear on various pump components, cavitation, and inadequate lubrication. Increased total leakages, a decline in volumetric efficiency, abnormal vibrations, and abnormal noise are some of the repercus- sions of the failure mode [24]. Therefore, this study focused on the failure modes related to wear. Three common failure modes, including worn port plate, worn pistons, and worn"
+    },
+    {
+      "section": "125",
+      "heading": "PDF p. 7: 4.1. Data Description (e6b1429a7434454c:p7:125:c26d80f71a16)",
+      "pdf_page": 7,
+      "printed_page": "7 of 17",
+      "summary": "piston shoes were chosen, as shown in Figure 4."
+    },
+    {
+      "section": "126",
+      "heading": "PDF p. 7: 4.1. Data Description (e6b1429a7434454c:p7:126:ef1e3252102a)",
+      "pdf_page": 7,
+      "printed_page": "7 of 17",
+      "summary": "Figure 4. Damaged components of the hydraulic piston pump: ( a) normal piston, (b) worn piston,"
+    },
+    {
+      "section": "127",
+      "heading": "PDF p. 7: 4.1. Data Description (e6b1429a7434454c:p7:127:81a4afe9c570)",
+      "pdf_page": 7,
+      "printed_page": "7 of 17",
+      "summary": "(c) worn port plate and (d) worn piston shoes."
+    },
+    {
+      "section": "128",
+      "heading": "PDF p. 7: 4.1. Data Description (e6b1429a7434454c:p7:128:0c361eba4202)",
+      "pdf_page": 7,
+      "printed_page": "7 of 17",
+      "summary": "Figure 4. Damaged components of the hydraulic piston pump: (a) normal piston, (b) worn piston,"
+    },
+    {
+      "section": "129",
+      "heading": "PDF p. 7: 4.1. Data Description (e6b1429a7434454c:p7:129:81a4afe9c570)",
+      "pdf_page": 7,
+      "printed_page": "7 of 17",
+      "summary": "(c) worn port plate and (d) worn piston shoes."
+    },
+    {
+      "section": "130",
+      "heading": "PDF p. 8: 4.1. Data Description (e6b1429a7434454c:p8:130:e804a70f23fd)",
+      "pdf_page": 8,
+      "printed_page": "8 of 17",
+      "summary": "The experiments were conducted in a test setup of the hydraulic axial piston pump."
+    },
+    {
+      "section": "131",
+      "heading": "PDF p. 8: 4.1. Data Description (e6b1429a7434454c:p8:131:3e861479a81b)",
+      "pdf_page": 8,
+      "printed_page": "8 of 17",
+      "summary": "Specifications of the pump are listed in Table 2. Images of the experimental setup (a) and"
+    },
+    {
+      "section": "132",
+      "heading": "PDF p. 8: 4.1. Data Description (e6b1429a7434454c:p8:132:674237bb1737)",
+      "pdf_page": 8,
+      "printed_page": "8 of 17",
+      "summary": "the tested pump (b) are illustrated in Figure 5. A three-axis accelerometer sensor is installed"
+    },
+    {
+      "section": "133",
+      "heading": "PDF p. 8: 4.1. Data Description (e6b1429a7434454c:p8:133:4f3d56e7f373)",
+      "pdf_page": 8,
+      "printed_page": "8 of 17",
+      "summary": "on the case of the pump to measure the vibration signal. The sensor measures three row"
+    },
+    {
+      "section": "134",
+      "heading": "PDF p. 8: 4.1. Data Description (e6b1429a7434454c:p8:134:0ba09c758bc5)",
+      "pdf_page": 8,
+      "printed_page": "8 of 17",
+      "summary": "vibration signals along the X, Y, and Z axes, as indicated in Figure 5b."
+    },
+    {
+      "section": "135",
+      "heading": "PDF p. 8: 4.1. Data Description (e6b1429a7434454c:p8:135:07ff26aeaf19)",
+      "pdf_page": 8,
+      "printed_page": "8 of 17",
+      "summary": "Table 2. Specification of the axial piston pump."
+    },
+    {
+      "section": "136",
+      "heading": "PDF p. 8: 4.1. Data Description (e6b1429a7434454c:p8:136:0e9f99f44b04)",
+      "pdf_page": 8,
+      "printed_page": "8 of 17",
+      "summary": "Name Specification Model PV-0B-80-30 Volume/rev 8.0 (cm3/rev) Pressure adjustment range 30.6 to 214 MPa Permitted peak pressure 25 MPa Rotating speed 500–2000 1/min Mass 7.7 kg"
+    },
+    {
+      "section": "137",
+      "heading": "PDF p. 8: 4.1. Data Description (e6b1429a7434454c:p8:137:24ae29de3801)",
+      "pdf_page": 8,
+      "printed_page": "8 of 17",
+      "summary": "Sensors 2024, 24, x FOR PEER REVIEW 8 of 18"
+    },
+    {
+      "section": "138",
+      "heading": "PDF p. 8: 4.1. Data Description (e6b1429a7434454c:p8:138:e804a70f23fd)",
+      "pdf_page": 8,
+      "printed_page": "8 of 17",
+      "summary": "The experiments were conducted in a test setup of the hydraulic axial piston pump."
+    },
+    {
+      "section": "139",
+      "heading": "PDF p. 8: 4.1. Data Description (e6b1429a7434454c:p8:139:3e861479a81b)",
+      "pdf_page": 8,
+      "printed_page": "8 of 17",
+      "summary": "Specifications of the pump are listed in Table 2. Images of the experimental setup (a) and"
+    },
+    {
+      "section": "140",
+      "heading": "PDF p. 8: 4.1. Data Description (e6b1429a7434454c:p8:140:862c1565917d)",
+      "pdf_page": 8,
+      "printed_page": "8 of 17",
+      "summary": "the tested pump (b) are illustrated in Figure 5. A three-axis accelerometer sensor is in-"
+    },
+    {
+      "section": "141",
+      "heading": "PDF p. 8: 4.1. Data Description (e6b1429a7434454c:p8:141:13a88e06dced)",
+      "pdf_page": 8,
+      "printed_page": "8 of 17",
+      "summary": "stalled on the case of the pump to measure the vibration signal. The sensor measures three"
+    },
+    {
+      "section": "142",
+      "heading": "PDF p. 8: 4.1. Data Description (e6b1429a7434454c:p8:142:67bd62c2b3f4)",
+      "pdf_page": 8,
+      "printed_page": "8 of 17",
+      "summary": "row vibration signals along the X, Y, and Z axes, as indicated in Figure 5b."
+    },
+    {
+      "section": "143",
+      "heading": "PDF p. 8: 4.1. Data Description (e6b1429a7434454c:p8:143:07ff26aeaf19)",
+      "pdf_page": 8,
+      "printed_page": "8 of 17",
+      "summary": "Table 2. Specification of the axial piston pump."
+    },
+    {
+      "section": "144",
+      "heading": "PDF p. 8: 4.1. Data Description (e6b1429a7434454c:p8:144:8b13f408cfc3)",
+      "pdf_page": 8,
+      "printed_page": "8 of 17",
+      "summary": "Name Specification Model PV-0B-80-30 Volume/rev 8.0 (cm 3/rev) Pressure adjustment range 30.6 to 214 MPa Permitted peak pressure 25 MPa Rotating speed 500–2000 1/min Mass 7.7 kg"
+    },
+    {
+      "section": "145",
+      "heading": "PDF p. 8: 4.1. Data Description (e6b1429a7434454c:p8:145:366399190c13)",
+      "pdf_page": 8,
+      "printed_page": "8 of 17",
+      "summary": "Figure 5. (a) Experimental setup. (b) The sensor position on the pump."
+    },
+    {
+      "section": "146",
+      "heading": "PDF p. 8: 4.1. Data Description (e6b1429a7434454c:p8:146:60f7d2fc844d)",
+      "pdf_page": 8,
+      "printed_page": "8 of 17",
+      "summary": "Experiments were conducted in both healthy and faulty conditions to explore the methodology. The defective ones were obtained by putting worn-out and damaged parts into the pump. At a constant pump displacement of 8.0 cm 3/rev, which corresponds to a swash plate angle of 12.8 degree all conditio ns were tested under various delivery pres-"
+    },
+    {
+      "section": "147",
+      "heading": "PDF p. 8: 4.1. Data Description (e6b1429a7434454c:p8:147:ff376b335838)",
+      "pdf_page": 8,
+      "printed_page": "8 of 17",
+      "summary": "sures and angular speed values of the pump, as detailed in Table 3. The measurements of"
+    },
+    {
+      "section": "148",
+      "heading": "PDF p. 8: 4.1. Data Description (e6b1429a7434454c:p8:148:33b8521821df)",
+      "pdf_page": 8,
+      "printed_page": "8 of 17",
+      "summary": "the sensor were recorded on a PC with a DAQ (NI cDAQ-9174) module with a 10 kHz sampling rate and 15-s time duration. The experiments were repeated five times for each operating condition in order to collect different and complex data for analysis of the pro- posed classifier."
+    },
+    {
+      "section": "149",
+      "heading": "PDF p. 8: 4.1. Data Description (e6b1429a7434454c:p8:149:f04f7d35cea6)",
+      "pdf_page": 8,
+      "printed_page": "8 of 17",
+      "summary": "Table 3. Operating conditions for data acquisition in healthy and faulty states of the pump."
+    },
+    {
+      "section": "150",
+      "heading": "PDF p. 8: 4.1. Data Description (e6b1429a7434454c:p8:150:214872573c8b)",
+      "pdf_page": 8,
+      "printed_page": "8 of 17",
+      "summary": "Angular Velocity Swash Angle Pressure (Bar) 100 200 1000 rev/min 12.8 deg   1500 rev/min 12.8 deg   2000 rev/min 12.8 deg  "
+    },
+    {
+      "section": "151",
+      "heading": "PDF p. 8: 4.2. Data Preprocessing (e6b1429a7434454c:p8:151:927f26ef7250)",
+      "pdf_page": 8,
+      "printed_page": "8 of 17",
+      "summary": "4.2. Data Preprocessing It is required to convert the resulting 1D time series into 2D pictures because the CNN requires 2D input data [25]. For the signal preprocessing, the STFT method is conducted"
+    },
+    {
+      "section": "152",
+      "heading": "PDF p. 8: 4.2. Data Preprocessing (e6b1429a7434454c:p8:152:466005eaff49)",
+      "pdf_page": 8,
+      "printed_page": "8 of 17",
+      "summary": "as shown in Figure 6. From the figure, L represents the length of the window, which con-"
+    },
+    {
+      "section": "153",
+      "heading": "PDF p. 8: 4.2. Data Preprocessing (e6b1429a7434454c:p8:153:81a6bd495526)",
+      "pdf_page": 8,
+      "printed_page": "8 of 17",
+      "summary": "tains 1600 data points, and n represents the hop length or sliding length of the window, which contains 1024 data points. For each window, 784 fast Fourier transform (FFT) coef- ficients are calculated. Following that, the output spectrogram of the STFT for each"
+    },
+    {
+      "section": "154",
+      "heading": "PDF p. 8: 4.2. Data Preprocessing (e6b1429a7434454c:p8:154:366399190c13)",
+      "pdf_page": 8,
+      "printed_page": "8 of 17",
+      "summary": "Figure 5. (a) Experimental setup. (b) The sensor position on the pump."
+    },
+    {
+      "section": "155",
+      "heading": "PDF p. 8: 4.2. Data Preprocessing (e6b1429a7434454c:p8:155:e4691e216b44)",
+      "pdf_page": 8,
+      "printed_page": "8 of 17",
+      "summary": "Experiments were conducted in both healthy and faulty conditions to explore the methodology. The defective ones were obtained by putting worn-out and damaged parts into the pump. At a constant pump displacement of 8.0 cm 3/rev, which corresponds to a swash plate angle of 12.8 degree all conditions were tested under various delivery"
+    },
+    {
+      "section": "156",
+      "heading": "PDF p. 8: 4.2. Data Preprocessing (e6b1429a7434454c:p8:156:e38f854ebaea)",
+      "pdf_page": 8,
+      "printed_page": "8 of 17",
+      "summary": "pressures and angular speed values of the pump, as detailed in Table 3. The measurements"
+    },
+    {
+      "section": "157",
+      "heading": "PDF p. 8: 4.2. Data Preprocessing (e6b1429a7434454c:p8:157:7b5a33eb8de8)",
+      "pdf_page": 8,
+      "printed_page": "8 of 17",
+      "summary": "of the sensor were recorded on a PC with a DAQ (NI cDAQ-9174) module with a 10 kHz sampling rate and 15-s time duration. The experiments were repeated five times for each operating condition in order to collect different and complex data for analysis of the proposed classifier."
+    },
+    {
+      "section": "158",
+      "heading": "PDF p. 8: 4.2. Data Preprocessing (e6b1429a7434454c:p8:158:f04f7d35cea6)",
+      "pdf_page": 8,
+      "printed_page": "8 of 17",
+      "summary": "Table 3. Operating conditions for data acquisition in healthy and faulty states of the pump."
+    },
+    {
+      "section": "159",
+      "heading": "PDF p. 8: 4.2. Data Preprocessing (e6b1429a7434454c:p8:159:885eed0d579d)",
+      "pdf_page": 8,
+      "printed_page": "8 of 17",
+      "summary": "Angular Velocity Swash Angle Pressure (Bar) 100 200 1000 rev/min 12.8 deg ✓ ✓ 1500 rev/min 12.8 deg ✓ ✓ 2000 rev/min 12.8 deg ✓ ✓"
+    },
+    {
+      "section": "160",
+      "heading": "PDF p. 8: 4.2. Data Preprocessing (e6b1429a7434454c:p8:160:a8506e5d20db)",
+      "pdf_page": 8,
+      "printed_page": "8 of 17",
+      "summary": "4.2. Data Preprocessing It is required to convert the resulting 1D time series into 2D pictures because the CNN requires 2D input data [25]. For the signal preprocessing, the STFT method is conducted as"
+    },
+    {
+      "section": "161",
+      "heading": "PDF p. 8: 4.2. Data Preprocessing (e6b1429a7434454c:p8:161:09e44f18b4e4)",
+      "pdf_page": 8,
+      "printed_page": "8 of 17",
+      "summary": "shown in Figure 6. From the figure, L represents the length of the window, which contains"
+    },
+    {
+      "section": "162",
+      "heading": "PDF p. 8: 4.2. Data Preprocessing (e6b1429a7434454c:p8:162:a6efe1b6ae69)",
+      "pdf_page": 8,
+      "printed_page": "8 of 17",
+      "summary": "1600 data points, and n represents the hop length or sliding length of the window, which contains 1024 data points. For each window, 784 fast Fourier transform (FFT) coefficients are calculated. Following that, the output spectrogram of the STFT for each window is converted to a 2D 28 × 28 grayscale image and saved. The examples of the generated"
+    },
+    {
+      "section": "163",
+      "heading": "PDF p. 9: 4.2. Data Preprocessing (e6b1429a7434454c:p9:163:8571587f59de)",
+      "pdf_page": 9,
+      "printed_page": "9 of 17",
+      "summary": "images, which correspond to the condition, of angular speed of 1000 rev/min and delivery"
+    },
+    {
+      "section": "164",
+      "heading": "PDF p. 9: 4.2. Data Preprocessing (e6b1429a7434454c:p9:164:7154c51637cf)",
+      "pdf_page": 9,
+      "printed_page": "9 of 17",
+      "summary": "pressure of 100 bar, for all the states of the pump, are shown in Figure 7."
+    },
+    {
+      "section": "165",
+      "heading": "PDF p. 9: 4.2. Data Preprocessing (e6b1429a7434454c:p9:165:e85dfd543325)",
+      "pdf_page": 9,
+      "printed_page": "9 of 17",
+      "summary": "Sensors 2024, 24, x FOR PEER REVIEW 9 of 18"
+    },
+    {
+      "section": "166",
+      "heading": "PDF p. 9: 4.2. Data Preprocessing (e6b1429a7434454c:p9:166:74a2507e2435)",
+      "pdf_page": 9,
+      "printed_page": "9 of 17",
+      "summary": "window is converted to a 2D 28 × 28 grayscale image and saved. The examples of the generated images, which correspond to the condition, of angular speed of 1000 rev/min"
+    },
+    {
+      "section": "167",
+      "heading": "PDF p. 9: 4.2. Data Preprocessing (e6b1429a7434454c:p9:167:03061975a580)",
+      "pdf_page": 9,
+      "printed_page": "9 of 17",
+      "summary": "and delivery pressure of 100 bar, for all the states of the pump, are shown in Figure 7."
+    },
+    {
+      "section": "168",
+      "heading": "PDF p. 9: 4.2. Data Preprocessing (e6b1429a7434454c:p9:168:09651fba4b3a)",
+      "pdf_page": 9,
+      "printed_page": "9 of 17",
+      "summary": "Figure 6. Preprocessing of the time domain signal."
+    },
+    {
+      "section": "169",
+      "heading": "PDF p. 9: 4.2. Data Preprocessing (e6b1429a7434454c:p9:169:36830d67e973)",
+      "pdf_page": 9,
+      "printed_page": "9 of 17",
+      "summary": "Figure 7. Examples of the generated images for all healthy and unhealthy conditions."
+    },
+    {
+      "section": "170",
+      "heading": "PDF p. 9: 4.2. Data Preprocessing (e6b1429a7434454c:p9:170:09651fba4b3a)",
+      "pdf_page": 9,
+      "printed_page": "9 of 17",
+      "summary": "Figure 6. Preprocessing of the time domain signal."
+    },
+    {
+      "section": "171",
+      "heading": "PDF p. 9: 4.2. Data Preprocessing (e6b1429a7434454c:p9:171:e85dfd543325)",
+      "pdf_page": 9,
+      "printed_page": "9 of 17",
+      "summary": "Sensors 2024, 24, x FOR PEER REVIEW 9 of 18"
+    },
+    {
+      "section": "172",
+      "heading": "PDF p. 9: 4.2. Data Preprocessing (e6b1429a7434454c:p9:172:74a2507e2435)",
+      "pdf_page": 9,
+      "printed_page": "9 of 17",
+      "summary": "window is converted to a 2D 28 × 28 grayscale image and saved. The examples of the generated images, which correspond to the condition, of angular speed of 1000 rev/min"
+    },
+    {
+      "section": "173",
+      "heading": "PDF p. 9: 4.2. Data Preprocessing (e6b1429a7434454c:p9:173:03061975a580)",
+      "pdf_page": 9,
+      "printed_page": "9 of 17",
+      "summary": "and delivery pressure of 100 bar, for all the states of the pump, are shown in Figure 7."
+    },
+    {
+      "section": "174",
+      "heading": "PDF p. 9: 4.2. Data Preprocessing (e6b1429a7434454c:p9:174:09651fba4b3a)",
+      "pdf_page": 9,
+      "printed_page": "9 of 17",
+      "summary": "Figure 6. Preprocessing of the time domain signal."
+    },
+    {
+      "section": "175",
+      "heading": "PDF p. 9: 4.2. Data Preprocessing (e6b1429a7434454c:p9:175:36830d67e973)",
+      "pdf_page": 9,
+      "printed_page": "9 of 17",
+      "summary": "Figure 7. Examples of the generated images for all healthy and unhealthy conditions."
+    },
+    {
+      "section": "176",
+      "heading": "PDF p. 9: 4.2. Data Preprocessing (e6b1429a7434454c:p9:176:36830d67e973)",
+      "pdf_page": 9,
+      "printed_page": "9 of 17",
+      "summary": "Figure 7. Examples of the generated images for all healthy and unhealthy conditions."
+    },
+    {
+      "section": "177",
+      "heading": "PDF p. 10: 4.2. Data Preprocessing (e6b1429a7434454c:p10:177:239d073c10c1)",
+      "pdf_page": 10,
+      "printed_page": "10 of 17",
+      "summary": "For the fault diagnosis, each pump condition is assigned a class as shown in Table 4."
+    },
+    {
+      "section": "178",
+      "heading": "PDF p. 10: 4.2. Data Preprocessing (e6b1429a7434454c:p10:178:2be0b8caf470)",
+      "pdf_page": 10,
+      "printed_page": "10 of 17",
+      "summary": "For each class, 100 images and 50 images are selected randomly from the generated dataset for the training dataset and test dataset, respectively."
+    },
+    {
+      "section": "179",
+      "heading": "PDF p. 10: 4.2. Data Preprocessing (e6b1429a7434454c:p10:179:6a3f429a98d7)",
+      "pdf_page": 10,
+      "printed_page": "10 of 17",
+      "summary": "Table 4. Data distribution."
+    },
+    {
+      "section": "180",
+      "heading": "PDF p. 10: 4.2. Data Preprocessing (e6b1429a7434454c:p10:180:43accd8f89c9)",
+      "pdf_page": 10,
+      "printed_page": "10 of 17",
+      "summary": "Pump Conditions Number of Training Data Number of Testing Data Class Normal 100 50 0 Worn port plate 100 50 1 Worn pistons 100 50 2 Worn piston shoes 100 50 3 Total data 400 200"
+    },
+    {
+      "section": "181",
+      "heading": "PDF p. 10: 5. Results and Discussion (e6b1429a7434454c:p10:181:4e9fe138e296)",
+      "pdf_page": 10,
+      "printed_page": "10 of 17",
+      "summary": "5. Results and Discussion In this research, the proposed model was evaluated using a single-sensor system rather than a multi-sensor system. An accurate result might be obtained by the use of a multi- sensor system, but in practical applications, not every sensor will always deliver a good signal for analysis. Therefore, the primary goal was to accurately diagnose faults using small data samples. Furthermore, the effect of the vibration signals that were obtained in three different X, Y, and Z axes on the overall diagnosis performance were investigated."
+    },
+    {
+      "section": "182",
+      "heading": "PDF p. 10: 5.1. T raditional Fault Diagnosis (e6b1429a7434454c:p10:182:a8db0f7e7336)",
+      "pdf_page": 10,
+      "printed_page": "10 of 17",
+      "summary": "5.1. T raditional Fault Diagnosis For the analysis, several ML models were used, such as logistic regression (LR), random forest (RF), decision tree (DT), k-nearest neighbor (KNN), support vector machine"
+    },
+    {
+      "section": "183",
+      "heading": "PDF p. 10: 5.1. T raditional Fault Diagnosis (e6b1429a7434454c:p10:183:5752c5f08419)",
+      "pdf_page": 10,
+      "printed_page": "10 of 17",
+      "summary": "(SVM), and XGBoost. Thirteen statistical features, as shown in Table 5, were extracted"
+    },
+    {
+      "section": "184",
+      "heading": "PDF p. 10: 5.1. T raditional Fault Diagnosis (e6b1429a7434454c:p10:184:61dce553db39)",
+      "pdf_page": 10,
+      "printed_page": "10 of 17",
+      "summary": "from the time domain vibration signal. The result of the analysis is illustrated in Figure 8."
+    },
+    {
+      "section": "185",
+      "heading": "PDF p. 10: 5.1. T raditional Fault Diagnosis (e6b1429a7434454c:p10:185:1b729bd4a129)",
+      "pdf_page": 10,
+      "printed_page": "10 of 17",
+      "summary": "According to Figure 8, there is no significant difference among the models of RF, DT, KNN,"
+    },
+    {
+      "section": "186",
+      "heading": "PDF p. 10: 5.1. T raditional Fault Diagnosis (e6b1429a7434454c:p10:186:3ff6f2740c75)",
+      "pdf_page": 10,
+      "printed_page": "10 of 17",
+      "summary": "and XGBoost in diagnosis performance. These models’ accuracy ranges from around 80% to 92.5%, with the RF model having the best diagnosis performance in the Y axis vibration signal data, while the LR and SVM models show the lowest diagnosis performance, with an accuracy of around 70%."
+    },
+    {
+      "section": "187",
+      "heading": "PDF p. 10: 5.1. T raditional Fault Diagnosis (e6b1429a7434454c:p10:187:dc4d3744c042)",
+      "pdf_page": 10,
+      "printed_page": "10 of 17",
+      "summary": "Table 5. Features from the time domain vibration signal."
+    },
+    {
+      "section": "188",
+      "heading": "PDF p. 10: 5.1. T raditional Fault Diagnosis (e6b1429a7434454c:p10:188:4e997c183d65)",
+      "pdf_page": 10,
+      "printed_page": "10 of 17",
+      "summary": "Parameter Equation Parameter Equation"
+    },
+    {
+      "section": "189",
+      "heading": "PDF p. 10: 5.1. T raditional Fault Diagnosis (e6b1429a7434454c:p10:189:c677d515afac)",
+      "pdf_page": 10,
+      "printed_page": "10 of 17",
+      "summary": "Mean T1 = ∑N"
+    },
+    {
+      "section": "190",
+      "heading": "PDF p. 10: 5.1. T raditional Fault Diagnosis (e6b1429a7434454c:p10:190:c6d9ee6d7c85)",
+      "pdf_page": 10,
+      "printed_page": "10 of 17",
+      "summary": "n=1 s(t)"
+    },
+    {
+      "section": "191",
+      "heading": "PDF p. 10: 5.1. T raditional Fault Diagnosis (e6b1429a7434454c:p10:191:f63487dbe7c6)",
+      "pdf_page": 10,
+      "printed_page": "10 of 17",
+      "summary": "N Crest factor Margin T8 = T5"
+    },
+    {
+      "section": "192",
+      "heading": "PDF p. 10: 5.1. T raditional Fault Diagnosis (e6b1429a7434454c:p10:192:11ee5e9af3ee)",
+      "pdf_page": 10,
+      "printed_page": "10 of 17",
+      "summary": "T4"
+    },
+    {
+      "section": "193",
+      "heading": "PDF p. 10: 5.1. T raditional Fault Diagnosis (e6b1429a7434454c:p10:193:45b9e0e5382a)",
+      "pdf_page": 10,
+      "printed_page": "10 of 17",
+      "summary": "Standard deviation T2 ="
+    },
+    {
+      "section": "194",
+      "heading": "PDF p. 10: 5.1. T raditional Fault Diagnosis (e6b1429a7434454c:p10:194:8e35c2cd3bf6)",
+      "pdf_page": 10,
+      "printed_page": "10 of 17",
+      "summary": "q"
+    },
+    {
+      "section": "195",
+      "heading": "PDF p. 10: 5.1. T raditional Fault Diagnosis (e6b1429a7434454c:p10:195:c8fbe15bc32c)",
+      "pdf_page": 10,
+      "printed_page": "10 of 17",
+      "summary": "∑N"
+    },
+    {
+      "section": "196",
+      "heading": "PDF p. 10: 5.1. T raditional Fault Diagnosis (e6b1429a7434454c:p10:196:9746e500d2b8)",
+      "pdf_page": 10,
+      "printed_page": "10 of 17",
+      "summary": "n=1(s(t)−T1)2"
+    },
+    {
+      "section": "197",
+      "heading": "PDF p. 10: 5.1. T raditional Fault Diagnosis (e6b1429a7434454c:p10:197:ddf65f74307e)",
+      "pdf_page": 10,
+      "printed_page": "10 of 17",
+      "summary": "N−1"
+    },
+    {
+      "section": "198",
+      "heading": "PDF p. 10: 5.1. T raditional Fault Diagnosis (e6b1429a7434454c:p10:198:6abdce57e7d8)",
+      "pdf_page": 10,
+      "printed_page": "10 of 17",
+      "summary": "Margin factor T9 = T5"
+    },
+    {
+      "section": "199",
+      "heading": "PDF p. 10: 5.1. T raditional Fault Diagnosis (e6b1429a7434454c:p10:199:5dd67f7fb9c5)",
+      "pdf_page": 10,
+      "printed_page": "10 of 17",
+      "summary": "T3"
+    },
+    {
+      "section": "200",
+      "heading": "PDF p. 10: 5.1. T raditional Fault Diagnosis (e6b1429a7434454c:p10:200:6aea607c4e96)",
+      "pdf_page": 10,
+      "printed_page": "10 of 17",
+      "summary": "Variance T3 ="
+    },
+    {
+      "section": "201",
+      "heading": "PDF p. 10: 5.1. T raditional Fault Diagnosis (e6b1429a7434454c:p10:201:c8fbe15bc32c)",
+      "pdf_page": 10,
+      "printed_page": "10 of 17",
+      "summary": "∑N"
+    },
+    {
+      "section": "202",
+      "heading": "PDF p. 10: 5.1. T raditional Fault Diagnosis (e6b1429a7434454c:p10:202:a269f7e0d4a2)",
+      "pdf_page": 10,
+      "printed_page": "10 of 17",
+      "summary": "n=1"
+    },
+    {
+      "section": "203",
+      "heading": "PDF p. 10: 5.1. T raditional Fault Diagnosis (e6b1429a7434454c:p10:203:4ba002bdd74e)",
+      "pdf_page": 10,
+      "printed_page": "10 of 17",
+      "summary": "√"
+    },
+    {
+      "section": "204",
+      "heading": "PDF p. 10: 5.1. T raditional Fault Diagnosis (e6b1429a7434454c:p10:204:77697579ec14)",
+      "pdf_page": 10,
+      "printed_page": "10 of 17",
+      "summary": "|s(t)| N 2"
+    },
+    {
+      "section": "205",
+      "heading": "PDF p. 10: 5.1. T raditional Fault Diagnosis (e6b1429a7434454c:p10:205:ec7f4ed4b8e3)",
+      "pdf_page": 10,
+      "printed_page": "10 of 17",
+      "summary": "Shape factor T10 = T4"
+    },
+    {
+      "section": "206",
+      "heading": "PDF p. 10: 5.1. T raditional Fault Diagnosis (e6b1429a7434454c:p10:206:6b86b273ff34)",
+      "pdf_page": 10,
+      "printed_page": "10 of 17",
+      "summary": "1"
+    },
+    {
+      "section": "207",
+      "heading": "PDF p. 10: 5.1. T raditional Fault Diagnosis (e6b1429a7434454c:p10:207:a8a3269d1e92)",
+      "pdf_page": 10,
+      "printed_page": "10 of 17",
+      "summary": "N ∑N"
+    },
+    {
+      "section": "208",
+      "heading": "PDF p. 10: 5.1. T raditional Fault Diagnosis (e6b1429a7434454c:p10:208:57b2c8962168)",
+      "pdf_page": 10,
+      "printed_page": "10 of 17",
+      "summary": "n=1|s(t)|"
+    },
+    {
+      "section": "209",
+      "heading": "PDF p. 10: 5.1. T raditional Fault Diagnosis (e6b1429a7434454c:p10:209:4b58016bc7d1)",
+      "pdf_page": 10,
+      "printed_page": "10 of 17",
+      "summary": "RMS T4 ="
+    },
+    {
+      "section": "210",
+      "heading": "PDF p. 10: 5.1. T raditional Fault Diagnosis (e6b1429a7434454c:p10:210:8e35c2cd3bf6)",
+      "pdf_page": 10,
+      "printed_page": "10 of 17",
+      "summary": "q"
+    },
+    {
+      "section": "211",
+      "heading": "PDF p. 10: 5.1. T raditional Fault Diagnosis (e6b1429a7434454c:p10:211:c8fbe15bc32c)",
+      "pdf_page": 10,
+      "printed_page": "10 of 17",
+      "summary": "∑N"
+    },
+    {
+      "section": "212",
+      "heading": "PDF p. 10: 5.1. T raditional Fault Diagnosis (e6b1429a7434454c:p10:212:0d3346069a6a)",
+      "pdf_page": 10,
+      "printed_page": "10 of 17",
+      "summary": "n=1(s(t))2"
+    },
+    {
+      "section": "213",
+      "heading": "PDF p. 10: 5.1. T raditional Fault Diagnosis (e6b1429a7434454c:p10:213:8ce86a6ae65d)",
+      "pdf_page": 10,
+      "printed_page": "10 of 17",
+      "summary": "N"
+    },
+    {
+      "section": "214",
+      "heading": "PDF p. 10: 5.1. T raditional Fault Diagnosis (e6b1429a7434454c:p10:214:ca3160247ae6)",
+      "pdf_page": 10,
+      "printed_page": "10 of 17",
+      "summary": "Impulse factor T11 = T5"
+    },
+    {
+      "section": "215",
+      "heading": "PDF p. 10: 5.1. T raditional Fault Diagnosis (e6b1429a7434454c:p10:215:6b86b273ff34)",
+      "pdf_page": 10,
+      "printed_page": "10 of 17",
+      "summary": "1"
+    },
+    {
+      "section": "216",
+      "heading": "PDF p. 10: 5.1. T raditional Fault Diagnosis (e6b1429a7434454c:p10:216:a8a3269d1e92)",
+      "pdf_page": 10,
+      "printed_page": "10 of 17",
+      "summary": "N ∑N"
+    },
+    {
+      "section": "217",
+      "heading": "PDF p. 10: 5.1. T raditional Fault Diagnosis (e6b1429a7434454c:p10:217:57b2c8962168)",
+      "pdf_page": 10,
+      "printed_page": "10 of 17",
+      "summary": "n=1|s(t)|"
+    },
+    {
+      "section": "218",
+      "heading": "PDF p. 10: 5.1. T raditional Fault Diagnosis (e6b1429a7434454c:p10:218:71145b9445aa)",
+      "pdf_page": 10,
+      "printed_page": "10 of 17",
+      "summary": "Absolute maximum T5 = max|s(t)| A factor T12 = T5"
+    },
+    {
+      "section": "219",
+      "heading": "PDF p. 10: 5.1. T raditional Fault Diagnosis (e6b1429a7434454c:p10:219:4d1e00870667)",
+      "pdf_page": 10,
+      "printed_page": "10 of 17",
+      "summary": "T2·T3"
+    },
+    {
+      "section": "220",
+      "heading": "PDF p. 10: 5.1. T raditional Fault Diagnosis (e6b1429a7434454c:p10:220:1fba5863e2dd)",
+      "pdf_page": 10,
+      "printed_page": "10 of 17",
+      "summary": "Coefficient of skewness T6 = ∑N"
+    },
+    {
+      "section": "221",
+      "heading": "PDF p. 10: 5.1. T raditional Fault Diagnosis (e6b1429a7434454c:p10:221:42619cdad984)",
+      "pdf_page": 10,
+      "printed_page": "10 of 17",
+      "summary": "n=1(s(t)−T1)3"
+    },
+    {
+      "section": "222",
+      "heading": "PDF p. 10: 5.1. T raditional Fault Diagnosis (e6b1429a7434454c:p10:222:5da5eedd7aeb)",
+      "pdf_page": 10,
+      "printed_page": "10 of 17",
+      "summary": "(N−1)( T2)3 B factor T13 = T7·T8"
+    },
+    {
+      "section": "223",
+      "heading": "PDF p. 10: 5.1. T raditional Fault Diagnosis (e6b1429a7434454c:p10:223:0f617ba98e6a)",
+      "pdf_page": 10,
+      "printed_page": "10 of 17",
+      "summary": "T2"
+    },
+    {
+      "section": "224",
+      "heading": "PDF p. 10: 5.1. T raditional Fault Diagnosis (e6b1429a7434454c:p10:224:e86f1984e946)",
+      "pdf_page": 10,
+      "printed_page": "10 of 17",
+      "summary": "Kurtosis T7 = ∑N"
+    },
+    {
+      "section": "225",
+      "heading": "PDF p. 10: 5.1. T raditional Fault Diagnosis (e6b1429a7434454c:p10:225:7a634e5543e5)",
+      "pdf_page": 10,
+      "printed_page": "10 of 17",
+      "summary": "n=1(s(t)−T1)4"
+    },
+    {
+      "section": "226",
+      "heading": "PDF p. 10: 5.1. T raditional Fault Diagnosis (e6b1429a7434454c:p10:226:8ee4984b167c)",
+      "pdf_page": 10,
+      "printed_page": "10 of 17",
+      "summary": "(N−1)(T2)4"
+    },
+    {
+      "section": "227",
+      "heading": "PDF p. 11: 5.1. T raditional Fault Diagnosis (e6b1429a7434454c:p11:227:d6e24628899c)",
+      "pdf_page": 11,
+      "printed_page": "11 of 17",
+      "summary": "Sensors 2024, 24, x FOR PEER REVIEW 11 of 18"
+    },
+    {
+      "section": "228",
+      "heading": "PDF p. 11: 5.1. T raditional Fault Diagnosis (e6b1429a7434454c:p11:228:ed6c3119ff76)",
+      "pdf_page": 11,
+      "printed_page": "11 of 17",
+      "summary": "Kurtosis T7 =∑ (s(t) −T 1 )ସே"
+    },
+    {
+      "section": "229",
+      "heading": "PDF p. 11: 5.1. T raditional Fault Diagnosis (e6b1429a7434454c:p11:229:b8ca4c668118)",
+      "pdf_page": 11,
+      "printed_page": "11 of 17",
+      "summary": "௡ୀଵ (N − 1)(T2)ସ"
+    },
+    {
+      "section": "230",
+      "heading": "PDF p. 11: 5.1. T raditional Fault Diagnosis (e6b1429a7434454c:p11:230:7adef18dd2dc)",
+      "pdf_page": 11,
+      "printed_page": "11 of 17",
+      "summary": "Figure 8. The diagnosis performance results of traditional ML models."
+    },
+    {
+      "section": "231",
+      "heading": "PDF p. 11: 5.2. DL Based Fault Diagnosis (e6b1429a7434454c:p11:231:91353cdc8df0)",
+      "pdf_page": 11,
+      "printed_page": "11 of 17",
+      "summary": "5.2. DL Based Fault Diagnosis In order to conduct a comparative study of models of DL, some popular models such as DNN, SSAE and CNN are chosen. The proposed SCAE and DL models’ diagnosis per-"
+    },
+    {
+      "section": "232",
+      "heading": "PDF p. 11: 5.2. DL Based Fault Diagnosis (e6b1429a7434454c:p11:232:4c8e06ef9ac7)",
+      "pdf_page": 11,
+      "printed_page": "11 of 17",
+      "summary": "formance is displayed in Figure 9. There is not significantly difference between the diag-"
+    },
+    {
+      "section": "233",
+      "heading": "PDF p. 11: 5.2. DL Based Fault Diagnosis (e6b1429a7434454c:p11:233:3ebdb802b990)",
+      "pdf_page": 11,
+      "printed_page": "11 of 17",
+      "summary": "nosis performance of DNN and CNN, with the accuracy about 99% for X and Y directions data and about 99.5% for Z direction data. The SSAE achieves 98.5% (for X direction data) and 99.5% (Y and Z direction data), while th e proposed SCAE achieves the highest diag-"
+    },
+    {
+      "section": "234",
+      "heading": "PDF p. 11: 5.2. DL Based Fault Diagnosis (e6b1429a7434454c:p11:234:3d437ded6ad8)",
+      "pdf_page": 11,
+      "printed_page": "11 of 17",
+      "summary": "nosis performance of 99.5% to 100%. As can be seen from Figure 9, the data of Z direction"
+    },
+    {
+      "section": "235",
+      "heading": "PDF p. 11: 5.2. DL Based Fault Diagnosis (e6b1429a7434454c:p11:235:93d9bdf9b041)",
+      "pdf_page": 11,
+      "printed_page": "11 of 17",
+      "summary": "has more information for diagnosis of the pump, while the rest of the data has not differ- ence. According to the result, since there is no significant difference between the data of the three axes of the sensor, the rest of the analysis has been performed for the data of the X axis."
+    },
+    {
+      "section": "236",
+      "heading": "PDF p. 11: 5.2. DL Based Fault Diagnosis (e6b1429a7434454c:p11:236:f9fcc548bcf8)",
+      "pdf_page": 11,
+      "printed_page": "11 of 17",
+      "summary": "Figure 9. Diagnosis performance of the DL and proposed SCAE models."
+    },
+    {
+      "section": "237",
+      "heading": "PDF p. 11: 5.2. DL Based Fault Diagnosis (e6b1429a7434454c:p11:237:7adef18dd2dc)",
+      "pdf_page": 11,
+      "printed_page": "11 of 17",
+      "summary": "Figure 8. The diagnosis performance results of traditional ML models."
+    },
+    {
+      "section": "238",
+      "heading": "PDF p. 11: 5.2. DL Based Fault Diagnosis (e6b1429a7434454c:p11:238:0ed0e5438ca0)",
+      "pdf_page": 11,
+      "printed_page": "11 of 17",
+      "summary": "5.2. DL Based Fault Diagnosis In order to conduct a comparative study of models of DL, some popular models such as DNN, SSAE and CNN are chosen. The proposed SCAE and DL models’ diagnosis"
+    },
+    {
+      "section": "239",
+      "heading": "PDF p. 11: 5.2. DL Based Fault Diagnosis (e6b1429a7434454c:p11:239:38e61515a1d7)",
+      "pdf_page": 11,
+      "printed_page": "11 of 17",
+      "summary": "performance is displayed in Figure 9. There is not significantly difference between the"
+    },
+    {
+      "section": "240",
+      "heading": "PDF p. 11: 5.2. DL Based Fault Diagnosis (e6b1429a7434454c:p11:240:6cde66cac3bc)",
+      "pdf_page": 11,
+      "printed_page": "11 of 17",
+      "summary": "diagnosis performance of DNN and CNN, with the accuracy about 99% for X and Y directions data and about 99.5% for Z direction data. The SSAE achieves 98.5% (for X direction data) and 99.5% (Y and Z direction data), while the proposed SCAE achieves the"
+    },
+    {
+      "section": "241",
+      "heading": "PDF p. 11: 5.2. DL Based Fault Diagnosis (e6b1429a7434454c:p11:241:f0530a5acfd6)",
+      "pdf_page": 11,
+      "printed_page": "11 of 17",
+      "summary": "highest diagnosis performance of 99.5% to 100%. As can be seen from Figure 9, the data of"
+    },
+    {
+      "section": "242",
+      "heading": "PDF p. 11: 5.2. DL Based Fault Diagnosis (e6b1429a7434454c:p11:242:094ab811f97f)",
+      "pdf_page": 11,
+      "printed_page": "11 of 17",
+      "summary": "Z direction has more information for diagnosis of the pump, while the rest of the data has not difference. According to the result, since there is no significant difference between the data of the three axes of the sensor, the rest of the analysis has been performed for the data of the X axis."
+    },
+    {
+      "section": "243",
+      "heading": "PDF p. 11: 5.2. DL Based Fault Diagnosis (e6b1429a7434454c:p11:243:d6e24628899c)",
+      "pdf_page": 11,
+      "printed_page": "11 of 17",
+      "summary": "Sensors 2024, 24, x FOR PEER REVIEW 11 of 18"
+    },
+    {
+      "section": "244",
+      "heading": "PDF p. 11: 5.2. DL Based Fault Diagnosis (e6b1429a7434454c:p11:244:ed6c3119ff76)",
+      "pdf_page": 11,
+      "printed_page": "11 of 17",
+      "summary": "Kurtosis T7 =∑ (s(t) −T 1 )ସே"
+    },
+    {
+      "section": "245",
+      "heading": "PDF p. 11: 5.2. DL Based Fault Diagnosis (e6b1429a7434454c:p11:245:b8ca4c668118)",
+      "pdf_page": 11,
+      "printed_page": "11 of 17",
+      "summary": "௡ୀଵ (N − 1)(T2)ସ"
+    },
+    {
+      "section": "246",
+      "heading": "PDF p. 11: 5.2. DL Based Fault Diagnosis (e6b1429a7434454c:p11:246:7adef18dd2dc)",
+      "pdf_page": 11,
+      "printed_page": "11 of 17",
+      "summary": "Figure 8. The diagnosis performance results of traditional ML models."
+    },
+    {
+      "section": "247",
+      "heading": "PDF p. 11: 5.2. DL Based Fault Diagnosis (e6b1429a7434454c:p11:247:91353cdc8df0)",
+      "pdf_page": 11,
+      "printed_page": "11 of 17",
+      "summary": "5.2. DL Based Fault Diagnosis In order to conduct a comparative study of models of DL, some popular models such as DNN, SSAE and CNN are chosen. The proposed SCAE and DL models’ diagnosis per-"
+    },
+    {
+      "section": "248",
+      "heading": "PDF p. 11: 5.2. DL Based Fault Diagnosis (e6b1429a7434454c:p11:248:4c8e06ef9ac7)",
+      "pdf_page": 11,
+      "printed_page": "11 of 17",
+      "summary": "formance is displayed in Figure 9. There is not significantly difference between the diag-"
+    },
+    {
+      "section": "249",
+      "heading": "PDF p. 11: 5.2. DL Based Fault Diagnosis (e6b1429a7434454c:p11:249:3ebdb802b990)",
+      "pdf_page": 11,
+      "printed_page": "11 of 17",
+      "summary": "nosis performance of DNN and CNN, with the accuracy about 99% for X and Y directions data and about 99.5% for Z direction data. The SSAE achieves 98.5% (for X direction data) and 99.5% (Y and Z direction data), while th e proposed SCAE achieves the highest diag-"
+    },
+    {
+      "section": "250",
+      "heading": "PDF p. 11: 5.2. DL Based Fault Diagnosis (e6b1429a7434454c:p11:250:3d437ded6ad8)",
+      "pdf_page": 11,
+      "printed_page": "11 of 17",
+      "summary": "nosis performance of 99.5% to 100%. As can be seen from Figure 9, the data of Z direction"
+    },
+    {
+      "section": "251",
+      "heading": "PDF p. 11: 5.2. DL Based Fault Diagnosis (e6b1429a7434454c:p11:251:93d9bdf9b041)",
+      "pdf_page": 11,
+      "printed_page": "11 of 17",
+      "summary": "has more information for diagnosis of the pump, while the rest of the data has not differ- ence. According to the result, since there is no significant difference between the data of the three axes of the sensor, the rest of the analysis has been performed for the data of the X axis."
+    },
+    {
+      "section": "252",
+      "heading": "PDF p. 11: 5.2. DL Based Fault Diagnosis (e6b1429a7434454c:p11:252:f9fcc548bcf8)",
+      "pdf_page": 11,
+      "printed_page": "11 of 17",
+      "summary": "Figure 9. Diagnosis performance of the DL and proposed SCAE models."
+    },
+    {
+      "section": "253",
+      "heading": "PDF p. 11: 5.2. DL Based Fault Diagnosis (e6b1429a7434454c:p11:253:f9fcc548bcf8)",
+      "pdf_page": 11,
+      "printed_page": "11 of 17",
+      "summary": "Figure 9. Diagnosis performance of the DL and proposed SCAE models."
+    },
+    {
+      "section": "254",
+      "heading": "PDF p. 12: 5.2. DL Based Fault Diagnosis (e6b1429a7434454c:p12:254:eb84b32ab282)",
+      "pdf_page": 12,
+      "printed_page": "12 of 17",
+      "summary": "Dimension reduction is performed in SCAE to reduce the number of parameters required to build effective DL models. The number of trainable parameters for DL-based methods is examined in the research described in this part to confirm the impact of the suggested SCAE-based fault diagnosis approach. The high accuracy of the SCAE model is a result of its superior feature extraction capabilities, effective network architecture, and robust training procedures. These internal mechanisms collectively enable the SCAE model to outperform other DL models in diagnosing faults in hydraulic piston pumps, even under challenging data conditions. The DNN model has four dense layers. The first two layers have 512 neurons, and the rest of the layers have 256 neurons, and ReLU is used as an activation function. The encoder of the SSAE model consists of three danse layers with 512, 256, and 128 neurons, respectively, while the decoder consists of three danse layers with 128, 256, and 256 neurons, respectively. The bottleneck has 64 neurons, and LeakyReLU is used as an activation function. The"
+    },
+    {
+      "section": "255",
+      "heading": "PDF p. 12: 5.2. DL Based Fault Diagnosis (e6b1429a7434454c:p12:255:3b9359e5735d)",
+      "pdf_page": 12,
+      "printed_page": "12 of 17",
+      "summary": "hyperparameters of the CNN are detailed in Table 6."
+    },
+    {
+      "section": "256",
+      "heading": "PDF p. 12: 5.2. DL Based Fault Diagnosis (e6b1429a7434454c:p12:256:778c5f79e793)",
+      "pdf_page": 12,
+      "printed_page": "12 of 17",
+      "summary": "Table 6. Hyperparameter settings of the CNN model."
+    },
+    {
+      "section": "257",
+      "heading": "PDF p. 12: 5.2. DL Based Fault Diagnosis (e6b1429a7434454c:p12:257:e78c095e47e4)",
+      "pdf_page": 12,
+      "printed_page": "12 of 17",
+      "summary": "Layers Number of Kernels (Neurons) Kernel Size Activation Function Conv_1 16 (3, 3) ReLU Conv_2 32 (3, 3) ReLU MaxPooling - - - Conv_3 64 (3, 3) ReLU Conv_4 64 (3, 3) ReLU MaxPooling - - - Dense_1 512 - ReLU Dence_2 512 - ReLU The confusion matrix is used in order to analyze the classification accuracy of the DL- based models for each fault type. The outcomes are contrasted with those for the proposed"
+    },
+    {
+      "section": "258",
+      "heading": "PDF p. 12: 5.2. DL Based Fault Diagnosis (e6b1429a7434454c:p12:258:7de3859f287f)",
+      "pdf_page": 12,
+      "printed_page": "12 of 17",
+      "summary": "SCAE, DNN, SSAE, and CNN. As shown in Figure 10, DNN, CNN, and the proposed"
+    },
+    {
+      "section": "259",
+      "heading": "PDF p. 12: 5.2. DL Based Fault Diagnosis (e6b1429a7434454c:p12:259:47173affc83f)",
+      "pdf_page": 12,
+      "printed_page": "12 of 17",
+      "summary": "SCAE show a classification accuracy of 100% for all fault types, including worn port plate, worn piston, and worn piston shoes, while SSAE shows the worst accuracy. Regarding the healthy condition, DNN and CNN make similar mistakes; meanwhile, the proposed SCAE overcomes the mistakes of the DNN and CNN models. The results prove that the proposed SCAE is superior to the DL-based models and more accurate at classifying all types of pump operating conditions. The t-distributed stochastic neighbor embedding (t-SNE) technique, which combines dimensionality reduction and visualization, is a powerful nonlinear algorithm used to represent high-dimensional datasets in a lower-dimensional space. In this study, t-SNE was employed to visualize the feature distribution of the learning results obtained from the output layer of various deep learning models. By representing the feature distributions as probability distributions, we gained insights into the transformation of features throughout"
+    },
+    {
+      "section": "260",
+      "heading": "PDF p. 12: 5.2. DL Based Fault Diagnosis (e6b1429a7434454c:p12:260:8ab26767b075)",
+      "pdf_page": 12,
+      "printed_page": "12 of 17",
+      "summary": "the network. Figure 11 illustrates the visualizations generated by t-SNE. From the figure,"
+    },
+    {
+      "section": "261",
+      "heading": "PDF p. 12: 5.2. DL Based Fault Diagnosis (e6b1429a7434454c:p12:261:09f4ab8d969a)",
+      "pdf_page": 12,
+      "printed_page": "12 of 17",
+      "summary": "the extracted features become more distinguishable but there are some overlaps in the DNN, SSAE, and CNN models. Meanwhile, the proposed model demonstrates that after passing through the classifier layer, the features corresponding to each health condition formed distinct clusters, separated by a noticeable distance. These findings indicate that the proposed SCAE successfully utilizes time–frequency images of vibration signals to diagnose faults in hydraulic piston pumps. These visualizations serve as evidence of the effectiveness of the proposed SCAE in fault diagnosis. The clear grouping and separation of features at the final classifier layer demonstrate that the model can accurately classify and differentiate between different fault types in hydraulic pumps based on the time–frequency information extracted from vibration signals. Overall, the t-SNE-based visualization of the output layers of each DL model provides valuable insights into the learned representations and"
+    },
+    {
+      "section": "262",
+      "heading": "PDF p. 13: 5.2. DL Based Fault Diagnosis (e6b1429a7434454c:p13:262:52ad859c9b97)",
+      "pdf_page": 13,
+      "printed_page": "13 of 17",
+      "summary": "facilitates the interpretation of the network’s performance in capturing and distinguishing fault patterns in hydraulic pumps."
+    },
+    {
+      "section": "263",
+      "heading": "PDF p. 13: 5.2. DL Based Fault Diagnosis (e6b1429a7434454c:p13:263:30a77f565c63)",
+      "pdf_page": 13,
+      "printed_page": "13 of 17",
+      "summary": "Sensors 2024, 24, x FOR PEER REVIEW 13 of 18"
+    },
+    {
+      "section": "264",
+      "heading": "PDF p. 13: 5.2. DL Based Fault Diagnosis (e6b1429a7434454c:p13:264:6baf458c5622)",
+      "pdf_page": 13,
+      "printed_page": "13 of 17",
+      "summary": "Figure 10. Confusion matrix of the DL-based models."
+    },
+    {
+      "section": "265",
+      "heading": "PDF p. 13: 5.2. DL Based Fault Diagnosis (e6b1429a7434454c:p13:265:fe93a53a0066)",
+      "pdf_page": 13,
+      "printed_page": "13 of 17",
+      "summary": "The t-distributed stochastic neighbor embedding (t-SNE) technique, which combines dimensionality reduction and visualization, is a powerful nonlinear algorithm used to represent high-dimensional datasets in a lower-dimensional space. In this study, t-SNE was employed to visualize the feature distribution of the learning results obtained from the output layer of various deep learning mo dels. By representing the feature distribu- tions as probability distributions, we gained insights into the transformation of features"
+    },
+    {
+      "section": "266",
+      "heading": "PDF p. 13: 5.2. DL Based Fault Diagnosis (e6b1429a7434454c:p13:266:e6a7c294c037)",
+      "pdf_page": 13,
+      "printed_page": "13 of 17",
+      "summary": "throughout the network. Figure 11 illustrates the visualizations generated by t-SNE. From"
+    },
+    {
+      "section": "267",
+      "heading": "PDF p. 13: 5.2. DL Based Fault Diagnosis (e6b1429a7434454c:p13:267:c0853a696e99)",
+      "pdf_page": 13,
+      "printed_page": "13 of 17",
+      "summary": "the figure, the extracted features become mo re distinguishable but there are some over- laps in the DNN, SSAE, and CNN models. Meanwhile, the proposed model demonstrates that after passing through the classifier layer, the features corresponding to each health condition formed distinct clusters, separated by a noticeable distance. These findings in- dicate that the proposed SCAE successfully ut ilizes time–frequency images of vibration signals to diagnose faults in hydraulic pist on pumps. These visualizations serve as evi- dence of the effectiveness of the proposed SC AE in fault diagnosis. The clear grouping and separation of features at the final classi fier layer demonstrate that the model can ac- curately classify and differentiate between different fault types in hydraulic pumps based on the time–frequency informat ion extracted from vibration signals. Overall, the t-SNE- based visualization of the output layers of each DL model provides valuable insights into the learned representations and facilitates the interpretation of the network’s performance in capturing and distinguishing fault patterns in hydraulic pumps."
+    },
+    {
+      "section": "268",
+      "heading": "PDF p. 13: 5.2. DL Based Fault Diagnosis (e6b1429a7434454c:p13:268:6baf458c5622)",
+      "pdf_page": 13,
+      "printed_page": "13 of 17",
+      "summary": "Figure 10. Confusion matrix of the DL-based models."
+    },
+    {
+      "section": "269",
+      "heading": "PDF p. 13: 5.3. Robustness of Diagnosis Performance under Noisy Conditions (e6b1429a7434454c:p13:269:3d8b31415387)",
+      "pdf_page": 13,
+      "printed_page": "13 of 17",
+      "summary": "5.3. Robustness of Diagnosis Performance under Noisy Conditions The ultimate objective of creating fault diagnosis methods is to increase the depend- ability of equipment used in actual industrial settings. Therefore, it is important to take into account potential problems in real-world settings while building fault diagnosis procedures and to create algorithms that are resilient when those problems arise. The quantity of data available can be the first issue in the field. But the proposed SCAE is robust and has accurate results in this area. The second problem that might arise in actual industrial settings is noisy data, which can be brought on by unpredictability in the operating environment and the environment itself. It is impossible to train the diagnosis models to anticipate every possible noise because different noises in the real environment are unavoidably present. As a result, the test data may contain noise that wasn’t present during the training phase, which can significantly reduce the performance of the trained diagnosis models. Hence, it is essential to create diagnosis models that are resilient to different types of noisy data [ 26,27]. Test datasets are supplemented with additive white Gaussian noises of varying signal-to-noise"
+    },
+    {
+      "section": "270",
+      "heading": "PDF p. 14: 5.3. Robustness of Diagnosis Performance under Noisy Conditions (e6b1429a7434454c:p14:270:e6544495de2e)",
+      "pdf_page": 14,
+      "printed_page": "14 of 17",
+      "summary": "ratios (SNRs) in order to verify the resilience of the suggested approaches against noisy data. The SNR is defined as follows in decibels (dB):"
+    },
+    {
+      "section": "271",
+      "heading": "PDF p. 14: 5.3. Robustness of Diagnosis Performance under Noisy Conditions (e6b1429a7434454c:p14:271:55351e8e3c53)",
+      "pdf_page": 14,
+      "printed_page": "14 of 17",
+      "summary": "SNR db = 10log 10"
+    },
+    {
+      "section": "272",
+      "heading": "PDF p. 14: 5.3. Robustness of Diagnosis Performance under Noisy Conditions (e6b1429a7434454c:p14:272:5c86499e8b7e)",
+      "pdf_page": 14,
+      "printed_page": "14 of 17",
+      "summary": "Psignal Pnoise"
+    },
+    {
+      "section": "273",
+      "heading": "PDF p. 14: 5.3. Robustness of Diagnosis Performance under Noisy Conditions (e6b1429a7434454c:p14:273:08d193a6d2c1)",
+      "pdf_page": 14,
+      "printed_page": "14 of 17",
+      "summary": "= Psignal ,db − Pnoise,db (7)"
+    },
+    {
+      "section": "274",
+      "heading": "PDF p. 14: 5.3. Robustness of Diagnosis Performance under Noisy Conditions (e6b1429a7434454c:p14:274:c92f3e5ec18e)",
+      "pdf_page": 14,
+      "printed_page": "14 of 17",
+      "summary": "where Psignal represents the power of the signal and Pnoise represents the power of the additive white Gaussian noise."
+    },
+    {
+      "section": "275",
+      "heading": "PDF p. 14: 5.3. Robustness of Diagnosis Performance under Noisy Conditions (e6b1429a7434454c:p14:275:4ef0f06b0e61)",
+      "pdf_page": 14,
+      "printed_page": "14 of 17",
+      "summary": "Sensors 2024, 24, x FOR PEER REVIEW 14 of 18"
+    },
+    {
+      "section": "276",
+      "heading": "PDF p. 14: 5.3. Robustness of Diagnosis Performance under Noisy Conditions (e6b1429a7434454c:p14:276:8d6f6424b7ba)",
+      "pdf_page": 14,
+      "printed_page": "14 of 17",
+      "summary": "Figure 11. Feature representations of the last layer of DL-based models via t-SNE."
+    },
+    {
+      "section": "277",
+      "heading": "PDF p. 14: 5.3. Robustness of Diagnosis Performance under Noisy Conditions (e6b1429a7434454c:p14:277:40e49a8a98d5)",
+      "pdf_page": 14,
+      "printed_page": "14 of 17",
+      "summary": "5.3. Robustness of Diagnosis Performance under Noisy Conditions The ultimate objective of creating fault diagnosis methods is to increase the depend- ability of equipment used in actual industrial settings. Therefore, it is important to take into account potential problems in real-world settings while building fault diagnosis pro- cedures and to create algorithms that are re silient when those problems arise. The quan- tity of data available can be the first issue in the field. But the proposed SCAE is robust and has accurate results in this area. The second problem that might arise in actual indus- trial settings is noisy data, which can be brou ght on by unpredictability in the operating environment and the environment itself. It is impossible to train the diagnosis models to anticipate every possible noise because differ ent noises in the real environment are una- voidably present. As a result, the test data may contain noise that wasn’t present during the training phase, which can significantly reduce the performance of the trained diagno- sis models. Hence, it is essent ial to create diagnosis models th at are resilient to different types of noisy data [26,27]. Test datasets are supplemented with additive white Gaussian noises of varying signal-to-noise ratios (SNRs) in order to verify the resilience of the sug- gested approaches against noisy data. The SNR is defined as follows in decibels (dB): SNR"
+    },
+    {
+      "section": "278",
+      "heading": "PDF p. 14: 5.3. Robustness of Diagnosis Performance under Noisy Conditions (e6b1429a7434454c:p14:278:db91ab687aac)",
+      "pdf_page": 14,
+      "printed_page": "14 of 17",
+      "summary": "ௗ௕ = 10logଵ଴ ൬P௦௜௚௡௔௟"
+    },
+    {
+      "section": "279",
+      "heading": "PDF p. 14: 5.3. Robustness of Diagnosis Performance under Noisy Conditions (e6b1429a7434454c:p14:279:f9057b68497c)",
+      "pdf_page": 14,
+      "printed_page": "14 of 17",
+      "summary": "P௡௢௜௦௘"
+    },
+    {
+      "section": "280",
+      "heading": "PDF p. 14: 5.3. Robustness of Diagnosis Performance under Noisy Conditions (e6b1429a7434454c:p14:280:ca6ef233be81)",
+      "pdf_page": 14,
+      "printed_page": "14 of 17",
+      "summary": "൰=P ௦௜௚௡௔௟,ௗ௕ −P ௡௢௜௦௘,ௗ௕ (7)"
+    },
+    {
+      "section": "281",
+      "heading": "PDF p. 14: 5.3. Robustness of Diagnosis Performance under Noisy Conditions (e6b1429a7434454c:p14:281:a2aca0c38c53)",
+      "pdf_page": 14,
+      "printed_page": "14 of 17",
+      "summary": "where P௦௜௚௡௔௟ represents the power of the signal and P௡௢௜௦௘ represents the power of the additive white Gaussian noise."
+    },
+    {
+      "section": "282",
+      "heading": "PDF p. 14: 5.3. Robustness of Diagnosis Performance under Noisy Conditions (e6b1429a7434454c:p14:282:843c3d977b9a)",
+      "pdf_page": 14,
+      "printed_page": "14 of 17",
+      "summary": "Figure 12 displays the findings of the diagnostic for the test data with additive noise."
+    },
+    {
+      "section": "283",
+      "heading": "PDF p. 14: 5.3. Robustness of Diagnosis Performance under Noisy Conditions (e6b1429a7434454c:p14:283:cb1ba4ac7455)",
+      "pdf_page": 14,
+      "printed_page": "14 of 17",
+      "summary": "It can be seen that for all approaches, the diagnosis performance decreases with increasing noise ratios because the extra noise changes the test data’s distributions and features. Ad- ditionally, it can be seen that for all SN R values, the suggested SCAE model performs better than the other DL-based models. Additionally, the suggested model exhibits strong diagnosis performance even when some noise is added, in contrast to the other models, which exhibit very rapid performance loss with additive noise."
+    },
+    {
+      "section": "284",
+      "heading": "PDF p. 14: 5.3. Robustness of Diagnosis Performance under Noisy Conditions (e6b1429a7434454c:p14:284:8d6f6424b7ba)",
+      "pdf_page": 14,
+      "printed_page": "14 of 17",
+      "summary": "Figure 11. Feature representations of the last layer of DL-based models via t-SNE."
+    },
+    {
+      "section": "285",
+      "heading": "PDF p. 14: 5.3. Robustness of Diagnosis Performance under Noisy Conditions (e6b1429a7434454c:p14:285:843c3d977b9a)",
+      "pdf_page": 14,
+      "printed_page": "14 of 17",
+      "summary": "Figure 12 displays the findings of the diagnostic for the test data with additive noise."
+    },
+    {
+      "section": "286",
+      "heading": "PDF p. 14: 5.3. Robustness of Diagnosis Performance under Noisy Conditions (e6b1429a7434454c:p14:286:ba0125eb9989)",
+      "pdf_page": 14,
+      "printed_page": "14 of 17",
+      "summary": "It can be seen that for all approaches, the diagnosis performance decreases with increasing noise ratios because the extra noise changes the test data’s distributions and features. Additionally, it can be seen that for all SNR values, the suggested SCAE model performs better than the other DL-based models. Additionally, the suggested model exhibits strong diagnosis performance even when some noise is added, in contrast to the other models, which exhibit very rapid performance loss with additive noise. In conclusion, the proposed model outperforms previous methods in terms of gen- eralization performance against additive noise. These SCAE benefits could be the cause of this. First, the first CAE of the proposed method plays a key role in denoising the data samples and improving overall diagnosis performance under noisy conditions. Second, better connectivity within network designs enables effective training to produce enhanced features for diagnosis. At the same time, the overfitting issue can be avoided by lowering the number of parameters. As a result, generalization performance is enhanced. Based on the results of the aforementioned experiment, it is confirmed that the proposed SCAE model can work effectively in a variety of situations that may arise in actual operating environments, such as when there is a lack of training data or unavoidable noise conditions. On the other hand, the proposed SCAE model offers a significant advantage in terms of"
+    },
+    {
+      "section": "287",
+      "heading": "PDF p. 14: 5.3. Robustness of Diagnosis Performance under Noisy Conditions (e6b1429a7434454c:p14:287:b31e89092397)",
+      "pdf_page": 14,
+      "printed_page": "14 of 17",
+      "summary": "its lightweight architecture. Unlike traditional deep learning models that often require substantial computational resources and extensive memory, the SCAE model is designed to be highly efficient with a reduced number of trainable parameters. This efficiency does"
+    },
+    {
+      "section": "288",
+      "heading": "PDF p. 15: 5.3. Robustness of Diagnosis Performance under Noisy Conditions (e6b1429a7434454c:p15:288:fca8de69ad6d)",
+      "pdf_page": 15,
+      "printed_page": "15 of 17",
+      "summary": "not come at the cost of performance. On the contrary, as shown in Table 7, the SCAE model"
+    },
+    {
+      "section": "289",
+      "heading": "PDF p. 15: 5.3. Robustness of Diagnosis Performance under Noisy Conditions (e6b1429a7434454c:p15:289:600f522f5d66)",
+      "pdf_page": 15,
+      "printed_page": "15 of 17",
+      "summary": "achieves similar or even superior results compared to other models with far fewer parame- ters. The compactness of the SCAE model makes it particularly well-suited for deployment on embedded systems and edge devices, where computational power and memory capacity are typically limited. This capability opens up new possibilities for real-time fault diagnosis in environments that demand low-latency and resource-efficient solutions. By maintaining high diagnostic accuracy while significantly reducing the computational burden, the SCAE model provides a robust and scalable solution for fault diagnosis applications. This balance between performance and efficiency ensures that the SCAE model can be effectively utilized in practical, real-world settings where traditional, heavier models may not be feasible. The practical implications of the lightweight architecture of the SCAE model are profound. For instance, in industrial applications where real-time monitoring and fault diagnosis are critical, deploying the SCAE model on embedded systems can lead to faster response times, lower operational costs, and enhanced reliability. This makes the SCAE model not only a powerful tool for accurate fault detection but also a practical solution that meets the constraints of modern embedded and edge computing environments. The summary of this"
+    },
+    {
+      "section": "290",
+      "heading": "PDF p. 15: 5.3. Robustness of Diagnosis Performance under Noisy Conditions (e6b1429a7434454c:p15:290:88ea7a42243d)",
+      "pdf_page": 15,
+      "printed_page": "15 of 17",
+      "summary": "study is described in Table 7."
+    },
+    {
+      "section": "291",
+      "heading": "PDF p. 15: 5.3. Robustness of Diagnosis Performance under Noisy Conditions (e6b1429a7434454c:p15:291:6aeaf5cbe5d0)",
+      "pdf_page": 15,
+      "printed_page": "15 of 17",
+      "summary": "Sensors 2024, 24, x FOR PEER REVIEW 15 of 18"
+    },
+    {
+      "section": "292",
+      "heading": "PDF p. 15: 5.3. Robustness of Diagnosis Performance under Noisy Conditions (e6b1429a7434454c:p15:292:5f4d2ff5d06c)",
+      "pdf_page": 15,
+      "printed_page": "15 of 17",
+      "summary": "Figure 12. Diagnosis performance of the DL-based models at various additive noise levels."
+    },
+    {
+      "section": "293",
+      "heading": "PDF p. 15: 5.3. Robustness of Diagnosis Performance under Noisy Conditions (e6b1429a7434454c:p15:293:79fb24692f12)",
+      "pdf_page": 15,
+      "printed_page": "15 of 17",
+      "summary": "In conclusion, the proposed model outperforms previous methods in terms of gener- alization performance against additive noise. These SCAE benefits could be the cause of this. First, the first CAE of the proposed method plays a key role in denoising the data samples and improving overall diagnosis performance under noisy conditions. Second, better connectivity within network designs enables effective training to produce enhanced features for diagnosis. At the same time, the overfitting issue can be avoided by lowering the number of parameters. As a result, generalization performance is enhanced. Based on the results of the aforementioned experiment , it is confirmed that the proposed SCAE model can work effectively in a variety of situations that may arise in actual operating environments, such as when there is a lack of training data or unavoidable noise condi- tions. On the other hand, the proposed SCAE model offers a significant advantage in terms of its lightweight architecture. Unlike traditional deep learning models that often require substantial computational resources and extensive memory, the SCAE model is designed to be highly efficient with a reduc ed number of trainable parameters. This effi-"
+    },
+    {
+      "section": "294",
+      "heading": "PDF p. 15: 5.3. Robustness of Diagnosis Performance under Noisy Conditions (e6b1429a7434454c:p15:294:618c752a4cf4)",
+      "pdf_page": 15,
+      "printed_page": "15 of 17",
+      "summary": "ciency does not come at the cost of performance. On the contrary, as shown in Table 7, the"
+    },
+    {
+      "section": "295",
+      "heading": "PDF p. 15: 5.3. Robustness of Diagnosis Performance under Noisy Conditions (e6b1429a7434454c:p15:295:921e1c8d8284)",
+      "pdf_page": 15,
+      "printed_page": "15 of 17",
+      "summary": "SCAE model achieves similar or even superior results compared to other models with far fewer parameters. The compactness of the SCAE model makes it particularly well-suited for deployment on embedded systems and edge devices, where computational power and memory capacity are typically limited. This capability opens up new possibilities for real- time fault diagnosis in environments that demand low-latency and resource-efficient so- lutions. By maintaining high diagnostic accuracy while significantly reducing the compu- tational burden, the SCAE model provides a ro bust and scalable solution for fault diag- nosis applications. This balance between pe rformance and efficiency ensures that the SCAE model can be effectively utilized in practical, real-world settings where traditional, heavier models may not be feasible. The practical implications of the lightweight architec- ture of the SCAE model are profound. For instance, in industrial applications where real- time monitoring and fault diagnosis are critical, deploying the SCAE model on embedded systems can lead to faster response times, lower operational costs, and enhanced reliabil- ity. This makes the SCAE model not only a powerful tool for accurate fault detection but also a practical solution that meets the constraints of modern embedded and edge com-"
+    },
+    {
+      "section": "296",
+      "heading": "PDF p. 15: 5.3. Robustness of Diagnosis Performance under Noisy Conditions (e6b1429a7434454c:p15:296:d0fcb6742c54)",
+      "pdf_page": 15,
+      "printed_page": "15 of 17",
+      "summary": "puting environments. The summary of this study is described in Table 7."
+    },
+    {
+      "section": "297",
+      "heading": "PDF p. 15: 5.3. Robustness of Diagnosis Performance under Noisy Conditions (e6b1429a7434454c:p15:297:5f4d2ff5d06c)",
+      "pdf_page": 15,
+      "printed_page": "15 of 17",
+      "summary": "Figure 12. Diagnosis performance of the DL-based models at various additive noise levels."
+    },
+    {
+      "section": "298",
+      "heading": "PDF p. 15: 5.3. Robustness of Diagnosis Performance under Noisy Conditions (e6b1429a7434454c:p15:298:d82eea689451)",
+      "pdf_page": 15,
+      "printed_page": "15 of 17",
+      "summary": "Table 7. Summary of the study."
+    },
+    {
+      "section": "299",
+      "heading": "PDF p. 15: 5.3. Robustness of Diagnosis Performance under Noisy Conditions (e6b1429a7434454c:p15:299:1b92711276fc)",
+      "pdf_page": 15,
+      "printed_page": "15 of 17",
+      "summary": "Classifiers Number of Trainable Parameters Accuracy on Clean Data (%) Accuracy on Noisy Data 20 db, (%) Logistic Regression - 65 - Random Forest - 92 - Decision Tree - 82.5 - KNN - 88 - SVM - 74 - XGBoost - 90.5 -"
+    },
+    {
+      "section": "300",
+      "heading": "PDF p. 15: 5.3. Robustness of Diagnosis Performance under Noisy Conditions (e6b1429a7434454c:p15:300:0bc20b22214f)",
+      "pdf_page": 15,
+      "printed_page": "15 of 17",
+      "summary": "DNN 862,724 99 85"
+    },
+    {
+      "section": "301",
+      "heading": "PDF p. 15: 5.3. Robustness of Diagnosis Performance under Noisy Conditions (e6b1429a7434454c:p15:301:1c966359954a)",
+      "pdf_page": 15,
+      "printed_page": "15 of 17",
+      "summary": "SSAE 749,380 98.5 82"
+    },
+    {
+      "section": "302",
+      "heading": "PDF p. 15: 5.3. Robustness of Diagnosis Performance under Noisy Conditions (e6b1429a7434454c:p15:302:a3533775940d)",
+      "pdf_page": 15,
+      "printed_page": "15 of 17",
+      "summary": "CNN 1,931,076 99 96"
+    },
+    {
+      "section": "303",
+      "heading": "PDF p. 15: 5.3. Robustness of Diagnosis Performance under Noisy Conditions (e6b1429a7434454c:p15:303:c2453f856c0c)",
+      "pdf_page": 15,
+      "printed_page": "15 of 17",
+      "summary": "Proposed SCAE 391,716 99.5 99"
+    },
+    {
+      "section": "304",
+      "heading": "PDF p. 16: 6. Conclusions (e6b1429a7434454c:p16:304:c14ce6037199)",
+      "pdf_page": 16,
+      "printed_page": "16 of 17",
+      "summary": "6. Conclusions In this study, a novel SCAE model, three stacked convolutional autoencoders, is pro- posed for fault diagnosis of a hydraulic axial piston pump. The goal of the SCAE model is that by increasing the gradient information flow and minimizing the number of param- eters, it aims to enhance training effectiveness and diagnosis performance. Furthermore, a vibration image generation technique without the need for manual feature extraction is adopted, using the STFT method, in this paper, and the model is tested on the limited data samples. To confirm the effectiveness of the proposed SCAE model, experimental studies are performed and compared with several DL-based models and traditional ML models. The result shows that outstanding diagnosis performance (above 99.5% diagnosis accuracy) and effective training are both possible when utilizing the proposed SCAE. The proposed model has better and faster diagnosis performance when compared to both traditional ML- and DL-based models. In addition, even with additive noise conditions, the suggested model demonstrates steady and resilient performance, proving its superiority for real-world issues. Future work is required because there are still a number of limitations to be investi- gated. The efficiency of the suggested model should first be further verified using datasets obtained from various hydraulic piston pumps. Additionally, supervised learning tech-"
+    },
+    {
+      "section": "305",
+      "heading": "PDF p. 16: 6. Conclusions (e6b1429a7434454c:p16:305:615db617a1da)",
+      "pdf_page": 16,
+      "printed_page": "16 of 17",
+      "summary": "niques are used to train the majority of fault diagnosis algorithms, including the suggested SCAE model. Sufficient labeled data are also required for the development of these al- gorithms. It is not always easy to get enough labeled data, though. It is particularly challenging to gather enough fault data and related label information for large-scale, real- world systems. As a result, further study should be done to create approaches for fault identification that make use of unsupervised or transferable learning systems. The pro- posed SCAE model can be used as the main model in this type of research to improve the performance of the diagnosis. However, the hyperparameter optimization technique can be performed to decrease the number of parameters and increase diagnosis performance as much as possible. Author Contributions: O.E.: Conceptualization, Methodology, Investigation, Writing—original draft; K.-H.L.: Validation, Formal analysis, Experimental setup; C.-H.L.: Writing—review & editing, Funding acquisition, Supervision. All authors have read and agreed to the published version of the manuscript. Funding: This research received no external funding. Institutional Review Board Statement: Not applicable. Informed Consent Statement: Informed consent was obtained from all subjects involved in the study. Data Availability Statement: The data presented in this study are available on request from the corresponding author due to (specify the reason for the restriction)."
+    },
+    {
+      "section": "306",
+      "heading": "PDF p. 16: 6. Conclusions (e6b1429a7434454c:p16:306:8625a5bc3055)",
+      "pdf_page": 16,
+      "printed_page": "16 of 17",
+      "summary": "Acknowledgments: This work was supported by the Korea Institute for Advancement of Technol- ogy (KIAT) grant and funded by the Korean Government (MOTIE) (P0012769, Human Resource Development Program for Industrial Innovation). Conflicts of Interest: The authors declare that they have no known financial or interpersonal conflicts that would have appeared to have an impact on the research presented in this study."
+    }
+  ]
+}

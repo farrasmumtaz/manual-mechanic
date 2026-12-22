@@ -1,0 +1,164 @@
+{
+  "status": "LOCAL_BATCH_COMPLETE_WITH_CORE_METADATA_REJECTIONS",
+  "baseline": "5102b75",
+  "acceptance_policy": "local_research",
+  "unique_candidates": 99,
+  "audited_duplicate_copies_excluded": 2,
+  "accepted_papers": 60,
+  "rejected_papers": 39,
+  "paper_rejection_reasons": {
+    "CORE_PUBLICATION_YEAR_NOT_CONFIRMED": 21,
+    "CORE_AUTHORS_NOT_CONFIRMED_IN_PDF": 14,
+    "CORE_TITLE_NOT_CONFIRMED_IN_PDF": 4
+  },
+  "extracted_chunks": 17713,
+  "quality_eligible_chunks": 6345,
+  "accepted_unique_chunks": 6107,
+  "quarantined_chunks": 11368,
+  "duplicate_chunks_skipped": 238,
+  "quarantine_reasons_overlapping": {
+    "LOW_QUALITY_OR_FRAGMENTARY_TEXT": 8178,
+    "MATHEMATICAL_LAYOUT_NOT_VERIFIED": 3662,
+    "TABLE_FIGURE_EQUATION_PAGE_NOT_VISUALLY_VERIFIED": 3112,
+    "NUMERIC_ROW_LAYOUT_NOT_VERIFIED": 2674
+  },
+  "indexed_text_utf8_bytes": 3550209,
+  "original_manual_chunks": 49,
+  "isolated_c3_total_chunks": 6156,
+  "provider_calls": 0,
+  "registry_requests": 0,
+  "license_checks": 0,
+  "production_ingestion": false,
+  "all_99_source_hashes_rechecked": true,
+  "targeted_unique_tests": 55,
+  "verification": "20 Python preprocessing +6 Python layout +29 unique Jest RAG/agent tests; backend build PASS; actual C3 build/rebuild and abstention passed.",
+  "topic_coverage": [
+    {
+      "topic_id": "1",
+      "research_topic": "Hydraulic fault diagnosis",
+      "candidates": 15,
+      "accepted_papers": 15,
+      "rejected_papers": 0,
+      "extracted_chunks": 4919,
+      "accepted_chunks": 1545,
+      "quarantined_chunks": 3222,
+      "duplicate_chunks_skipped": 152
+    },
+    {
+      "topic_id": "2",
+      "research_topic": "Sensors and condition monitoring",
+      "candidates": 10,
+      "accepted_papers": 5,
+      "rejected_papers": 5,
+      "extracted_chunks": 1074,
+      "accepted_chunks": 362,
+      "quarantined_chunks": 696,
+      "duplicate_chunks_skipped": 16
+    },
+    {
+      "topic_id": "3",
+      "research_topic": "Component degradation and physical failure",
+      "candidates": 10,
+      "accepted_papers": 9,
+      "rejected_papers": 1,
+      "extracted_chunks": 3215,
+      "accepted_chunks": 898,
+      "quarantined_chunks": 2281,
+      "duplicate_chunks_skipped": 36
+    },
+    {
+      "topic_id": "4",
+      "research_topic": "Machine learning predictive maintenance",
+      "candidates": 10,
+      "accepted_papers": 4,
+      "rejected_papers": 6,
+      "extracted_chunks": 554,
+      "accepted_chunks": 286,
+      "quarantined_chunks": 262,
+      "duplicate_chunks_skipped": 6
+    },
+    {
+      "topic_id": "5",
+      "research_topic": "Explainable AI",
+      "candidates": 10,
+      "accepted_papers": 5,
+      "rejected_papers": 5,
+      "extracted_chunks": 1384,
+      "accepted_chunks": 646,
+      "quarantined_chunks": 735,
+      "duplicate_chunks_skipped": 3
+    },
+    {
+      "topic_id": "6",
+      "research_topic": "Multi-agent and agentic AI",
+      "candidates": 10,
+      "accepted_papers": 6,
+      "rejected_papers": 4,
+      "extracted_chunks": 1711,
+      "accepted_chunks": 728,
+      "quarantined_chunks": 977,
+      "duplicate_chunks_skipped": 6
+    },
+    {
+      "topic_id": "7",
+      "research_topic": "Retrieval-augmented generation",
+      "candidates": 9,
+      "accepted_papers": 5,
+      "rejected_papers": 4,
+      "extracted_chunks": 929,
+      "accepted_chunks": 406,
+      "quarantined_chunks": 523,
+      "duplicate_chunks_skipped": 0
+    },
+    {
+      "topic_id": "8",
+      "research_topic": "Case-based reasoning",
+      "candidates": 5,
+      "accepted_papers": 2,
+      "rejected_papers": 3,
+      "extracted_chunks": 754,
+      "accepted_chunks": 154,
+      "quarantined_chunks": 594,
+      "duplicate_chunks_skipped": 6
+    },
+    {
+      "topic_id": "9",
+      "research_topic": "Reinforcement learning maintenance and scheduling",
+      "candidates": 10,
+      "accepted_papers": 4,
+      "rejected_papers": 6,
+      "extracted_chunks": 1778,
+      "accepted_chunks": 609,
+      "quarantined_chunks": 1164,
+      "duplicate_chunks_skipped": 5
+    },
+    {
+      "topic_id": "10",
+      "research_topic": "Procurement and supply-chain planning",
+      "candidates": 5,
+      "accepted_papers": 3,
+      "rejected_papers": 2,
+      "extracted_chunks": 1086,
+      "accepted_chunks": 281,
+      "quarantined_chunks": 797,
+      "duplicate_chunks_skipped": 8
+    },
+    {
+      "topic_id": "11",
+      "research_topic": "Human-AI collaboration and governance",
+      "candidates": 5,
+      "accepted_papers": 2,
+      "rejected_papers": 3,
+      "extracted_chunks": 309,
+      "accepted_chunks": 192,
+      "quarantined_chunks": 117,
+      "duplicate_chunks_skipped": 0
+    }
+  ],
+  "remaining_review": [
+    "39 papers need core bibliographic confirmation; no license/DOI/registry acceptance gate.",
+    "11368 content chunks need layout/quality review; valid prose from all60 papers is included.",
+    "Text/provenance heuristics do not certify scientific truth or visual equation/table correctness."
+  ],
+  "execution_note": "One99-candidate extraction batch. Subsequent offline layout/provenance revalidation and actual C3 build/rebuild. Post-batch replay handling and empty-normalized-author guard hardened and tested; accepted documents revalidated by reviewer."
+}

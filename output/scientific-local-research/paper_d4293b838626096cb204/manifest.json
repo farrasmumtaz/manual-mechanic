@@ -1,0 +1,842 @@
+{
+  "slug": "paper_d4293b838626096cb204",
+  "title": "LoRA-Tuned Multimodal RAG System for Technical Manual QA: A Case Study on Hyundai Staria",
+  "scope": "general",
+  "manufacturer": "Not applicable: scientific research, not manufacturer documentation",
+  "publisher": "MDPI",
+  "source_host": "doi.org (resolver; original download host not established)",
+  "document_number": "10.3390/app15158387",
+  "revision": "Not stated: source identified by DOI or SHA-256",
+  "url": "https://doi.org/10.3390/app15158387",
+  "source_sha256": "f46f65c5178475ef92c3cde8dcc5f87d9aceea5cf603b2103e5b8bb15dd1d46b",
+  "rights_status": "local_research_unverified",
+  "applicability": [],
+  "bibliography": {
+    "doi": "10.3390/app15158387",
+    "source_id": "sha256:f46f65c5178475ef92c3cde8dcc5f87d9aceea5cf603b2103e5b8bb15dd1d46b",
+    "title": "LoRA-Tuned Multimodal RAG System for Technical Manual QA: A Case Study on Hyundai Staria",
+    "authors": [
+      "Yerin Nam",
+      "Hansun Choi",
+      "Jonggeun Choi",
+      "Hyukjin Kwon"
+    ],
+    "year": 2025,
+    "publisher": "MDPI",
+    "venue": "Not established",
+    "license": "CC-BY-4.0",
+    "registry_endpoint": "",
+    "verified_at": "2026-12-22T07:22:18.358404+00:00",
+    "acceptance_policy": "local_research",
+    "verification_scope": "Audit core metadata matched to local PDF; license and registry not evaluated"
+  },
+  "content_type": "local_research_source_text",
+  "modification_notice": "Front matter, reference section and trailing matter, repeated margins and extraction noise removed; whitespace/Unicode normalized; page-bounded chunks. Not technical approval.",
+  "sections": [
+    {
+      "section": "1",
+      "heading": "PDF p. 1: Abstract (f46f65c5178475ef:p1:1:56094f1d7cbc)",
+      "pdf_page": 1,
+      "printed_page": "not detected; PDF p. 1",
+      "summary": "Abstract This study develops a domain-adaptive multimodal RAG (Retrieval-Augmented Genera- tion) system to improve the accuracy and efficiency of technical question answering based on large-scale structured manuals. Using Hyundai Staria maintenance documents as a case study, we extracted text and images from PDF manuals and constructed QA, RAG, and Multi-Turn datasets to reflect realistic troubleshooting scenarios. To overcome limi- tations of baseline RAG models, we proposed an enhanced architecture that incorporates sentence-level similarity annotations and parameter-efficient fine-tuning via LoRA (Low- Rank Adaptation) using the bLLossom-8B language model and BAAI-bge-m3 embedding model. Experimental results show that the proposed system achieved improvements of 3.0%p in BERTScore, 3.0%p in cosine similarity, and 18.0%p in ROUGE-L compared to existing RAG systems, with notable gains in image-guided response accuracy. A qualita- tive evaluation by 20 domain experts yielded an average satisfaction score of 4.4 out of 5. This study presents a practical and extensible AI framework for multimodal document understanding, with broad applicability across automotive, industrial, and defense-related technical documentation. Keywords: multimodal RAG; technical documentation; question-answering system; LoRA- based fine-tuning; domain adaptation; AI for structured manuals"
+    },
+    {
+      "section": "2",
+      "heading": "PDF p. 1: 1. Introduction (f46f65c5178475ef:p1:2:6e62ee82e3df)",
+      "pdf_page": 1,
+      "printed_page": "not detected; PDF p. 1",
+      "summary": "1. Introduction"
+    },
+    {
+      "section": "3",
+      "heading": "PDF p. 1: 1.1. Research Background (f46f65c5178475ef:p1:3:3a39653a3ee5)",
+      "pdf_page": 1,
+      "printed_page": "not detected; PDF p. 1",
+      "summary": "1.1. Research Background With the increasing complexity of modern industrial and automotive systems, tech- nical manuals have become more voluminous and structurally intricate. For example, vehicles like Hyundai’s Staria, which incorporate advanced driver assistance systems (ADAS), electronic control units, and complex powertrains, are accompanied by multi- thousand-page manuals combining both textual and visual information [1,2]. Field techni- cians face growing challenges in locating relevant repair procedures or diagnostics from such extensive documentation. Traditional manual navigation methods—such as table-of-contents browsing or keyword-based search—often fall short, especially when users lack familiarity with domain- specific terminology or face multifaceted technical issues [3]. Furthermore, the separation between diagrams and textual explanations in many manuals hinders the synthesis of complete and actionable information. Appl. Sci. 2025, 15, 8387 https://doi.org/10.3390/app15158387"
+    },
+    {
+      "section": "4",
+      "heading": "PDF p. 2: 1.1. Research Background (f46f65c5178475ef:p2:4:470a8a14be40)",
+      "pdf_page": 2,
+      "printed_page": "2 of 16",
+      "summary": "These limitations are not confined to automotive domains. Similar difficulties arise across various technical fields—including aerospace, heavy machinery, anddefense—where structured manuals are essential for operational safety and system maintenance. This high- lights the need for intelligent and scalable question-answering systems that can interpret and contextualize multimodal manual content. Recent advances in Large Language Models (LLMs) and Retrieval-Augmented Gener- ation (RAG) techniques offer promising solutions to these challenges [4,5]. By retrieving semantically relevant information and incorporating it into response generation, RAG- based systems enable more accurate and context-aware support across diverse domains. This study explores such an approach using automotive data, with the methodology being extensible to other sectors, including military and industrial applications."
+    },
+    {
+      "section": "5",
+      "heading": "PDF p. 2: 1.2. Research Aims and Paper Organization (f46f65c5178475ef:p2:5:9dda6fe610a3)",
+      "pdf_page": 2,
+      "printed_page": "2 of 16",
+      "summary": "1.2. Research Aims and Paper Organization This study aims to develop a domain-adaptive multimodal Retrieval-Augmented Generation (RAG) system that enhances the accuracy, accessibility, and context-awareness of question answering over large-scale structured technical manuals. Using Hyundai Staria maintenance manuals as a representative use case, the proposed system integrates both tex- tual and visual data to address common challenges in navigating complex documentation. While the automotive domain serves as the primary focus in this study, the methodology and system architecture are designed to be extensible to other domains, including industrial, aerospace, and military technical documents. The specific research objectives are as follows. First, we develop a methodology to automatically extract and refine structured data from large-scale PDF manuals that combine both text and images. Second, we construct datasets for QA, RAG, and Multi- Turn scenarios, considering both single-turn and Multi-Turn question answering. Third, we design a retrieval model that captures semantic similarity between sentences and propose an improved RAG architecture optimized for domain-specific content. Fourth, we implement parameter-efficient training using the LoRA (Low-Rank Adaptation) fine-tuning technique, applied to the bLLossom-8B language model and the BAAI-bge-m3 embedding model. Fifth, we conduct a comprehensive evaluation using quantitative metrics such"
+    },
+    {
+      "section": "6",
+      "heading": "PDF p. 2: 1.2. Research Aims and Paper Organization (f46f65c5178475ef:p2:6:63420ebecbf1)",
+      "pdf_page": 2,
+      "printed_page": "2 of 16",
+      "summary": "as BERTScore, ROUGE-L, and cosine similarity, as well as qualitative expert assessment. Sixth, we examine the potential applicability and scalability of the system to other technical domains, including but not limited to defense maintenance manuals. The organization of this paper is as follows. Section 2 reviews related work on multimodal RAG systems and domain-specific question answering. Section 3 details the methodology for constructing and preprocessing the maintenance manual dataset. Section 4 presents the architecture of the proposed multimodal RAG system and the LoRA-based fine-tuning strategy. Section 5 discusses the experimental results using the constructed dataset, along with both quantitative and qualitative performance evaluations. Section 6 explores the broader applicability of the system to domains beyond automotive maintenance, including military technical documentation. Finally, Section 7 presents the conclusions and outlines directions for future research."
+    },
+    {
+      "section": "7",
+      "heading": "PDF p. 2: 2. Related Work (f46f65c5178475ef:p2:7:af39e47cb1cb)",
+      "pdf_page": 2,
+      "printed_page": "2 of 16",
+      "summary": "2. Related Work"
+    },
+    {
+      "section": "8",
+      "heading": "PDF p. 2: 2.1. Automotive Manual-Based QA System Research Cases (f46f65c5178475ef:p2:8:9a3c7b01723a)",
+      "pdf_page": 2,
+      "printed_page": "2 of 16",
+      "summary": "2.1. Automotive Manual-Based QA System Research Cases Research on question-answering systems utilizing automotive maintenance manu- als has mainly been conducted from information retrieval or knowledge extraction per- spectives. Kim et al. [ 6] proposed an information retrieval system based on hierarchical document structure targeting BMW maintenance manuals and reported improved search"
+    },
+    {
+      "section": "9",
+      "heading": "PDF p. 3: 2.1. Automotive Manual-Based QA System Research Cases (f46f65c5178475ef:p3:9:cc03a932317f)",
+      "pdf_page": 3,
+      "printed_page": "3 of 16",
+      "summary": "performance. However, it remained limited to keyword matching-based approaches, show- ing limitations in handling complex queries. Toyota’s technical document analysis research [7] contributed to document system- atization by analyzing structural characteristics of maintenance manuals and proposing automatic index generation methods. However, it was a limited approach in terms of query diversity and contextual understanding. As a domestic case, Hyundai Motor Group’s internal research [8] attempted UI/UX improvements to enhance electronic manual system usability, but the technical approach for intelligent response generation was insufficient. Recently, Tesla’s document automatic classification system [9], based on deep learning technology, effectively classified maintenance-related documents using BERT-based models. However, this research also focused on document classification, being distant from question- answering system implementation."
+    },
+    {
+      "section": "10",
+      "heading": "PDF p. 3: 2.2. Theory and Latest Research Trends in Retrieval-Augmented Generation (RAG) (f46f65c5178475ef:p3:10:0ad4d26909ae)",
+      "pdf_page": 3,
+      "printed_page": "3 of 16",
+      "summary": "2.2. Theory and Latest Research Trends in Retrieval-Augmented Generation (RAG) Retrieval-Augmented Generation (RAG), first proposed by Lewis et al. [5], has estab- lished itself as an important approach in knowledge-intensive natural language processing. RAG integrates relevant information retrieved from external knowledge bases into the response generation process to compensate for the limitations of knowledge inherent in large language model parameters. According to Gao et al.’s analysis [ 10], RAG systems have evolved through Naive RAG, Advanced RAG, and Modular RAG. The initial stage, Naive RAG, follows a simple search-generation flow and showed limitations in search quality and generation consistency. Advanced RAG achieved performance improvements through optimization of preprocess- ing and postprocessing, and Modular RAG was designed with a modularized structure to flexibly adapt to various application environments. Early research in multimodal RAG includes Chen et al.’s MuRAG [11], evaluated as the first case utilizing both text and images simultaneously. NVIDIA’s subsequent research [12] presented multimodal integration strategies for practical system implementation. Domain-specific RAG research is also actively progressing. MMed-RAG in the medical field [13] and LegalBench-RAG in the legal field [14] have proven RAG’s applicability and performance excellence in their respective domains. However, RAG application cases in"
+    },
+    {
+      "section": "11",
+      "heading": "PDF p. 3: 2.2. Theory and Latest Research Trends in Retrieval-Augmented Generation (RAG) (f46f65c5178475ef:p3:11:c2b1e2a46954)",
+      "pdf_page": 3,
+      "printed_page": "3 of 16",
+      "summary": "technical manual areas like automotive maintenance are still insufficient."
+    },
+    {
+      "section": "12",
+      "heading": "PDF p. 3: 2.3. Manual and Image-Based Explanation System Prior Research (f46f65c5178475ef:p3:12:1dea84169e72)",
+      "pdf_page": 3,
+      "printed_page": "3 of 16",
+      "summary": "2.3. Manual and Image-Based Explanation System Prior Research Integration of visual and textual information in technical manuals has been researched based on multimedia learning theory. According to Mayer’s cognitive load theory [ 15], when visual elements and textual descriptions are provided complementarily, information understanding and learning effects are enhanced. In industrial settings, Siemens’ digital factory project [ 16] is a representative case, developing work instruction systems using augmented reality (AR) to enhance workers’ visual understanding. Boeing’s aircraft maintenance manual system [17] provided intuitive support for complex maintenance procedures by integrating 3D models with text. Computer-vision-based Visual Question Answering (VQA) [ 18] is also gaining at- tention as research on question answering involving visual information. Particularly, Document VQA [19], which handles document images, has similar forms to technical man- uals, but research considering the complexity and procedural orientation of maintenance knowledge is rare."
+    },
+    {
+      "section": "13",
+      "heading": "PDF p. 4: 2.4. Military Maintenance Manual Curation System Prior Research (f46f65c5178475ef:p4:13:d7379cc3581b)",
+      "pdf_page": 4,
+      "printed_page": "4 of 16",
+      "summary": "2.4. Military Maintenance Manual Curation System Prior Research A representative case of digital transformation for military maintenance manuals is the U.S. Department of Defense’s IETM (Interactive Electronic Technical Manual) system [20]. This system digitized traditional document-based manuals and provided interactive func- tions through user interfaces, significantly improving maintenance accuracy and efficiency. NATO’s STANAG 4677 standard [21] regulates the structure, metadata, and interna- tional compatibility of military electronic manuals, providing a technical foundation for multinational maintenance collaboration. This standard can be used as a reference criterion in designing the data structure of this research. A domestic case is the Defense Science Research Institute’s weapon system mainte- nance support system research [ 22], with the main focus on maintenance history man- agement and parts inventory system construction. Research on intelligent question- answering functions remains in early stages, leaving significant room for contribution from this research. Meanwhile, Lockheed Martin’s F-35 maintenance system [23] provides real-time diag- nosis and step-by-step guidance through augmented reality-based maintenance support tools, reporting achievements of reducing maintenance time by more than 30%. However, this system is specialized for specific aircraft platforms, limiting general application."
+    },
+    {
+      "section": "14",
+      "heading": "PDF p. 4: 3. Data Construction Methodology (f46f65c5178475ef:p4:14:cbcf6a6f1c1b)",
+      "pdf_page": 4,
+      "printed_page": "4 of 16",
+      "summary": "3. Data Construction Methodology"
+    },
+    {
+      "section": "15",
+      "heading": "PDF p. 4: 3.1. Dataset Construction Pipeline (f46f65c5178475ef:p4:15:fcf5a748422e)",
+      "pdf_page": 4,
+      "printed_page": "4 of 16",
+      "summary": "3.1. Dataset Construction Pipeline In this study, we constructed a high-quality question-answering dataset suitable for multimodal RAG system learning by performing systematic data extraction and refinement from Hyundai Staria PDF manuals. The entire data construction process consists of a systematic approach including PDF extraction, text processing, image–text mapping, and"
+    },
+    {
+      "section": "16",
+      "heading": "PDF p. 4: 3.1. Dataset Construction Pipeline (f46f65c5178475ef:p4:16:4644a2f218af)",
+      "pdf_page": 4,
+      "printed_page": "4 of 16",
+      "summary": "QA pair generation, as illustrated in Figure 1."
+    },
+    {
+      "section": "17",
+      "heading": "PDF p. 4: 3.1. Dataset Construction Pipeline (f46f65c5178475ef:p4:17:fe46fcf6f121)",
+      "pdf_page": 4,
+      "printed_page": "4 of 16",
+      "summary": "Figure 1. Dataset construction process."
+    },
+    {
+      "section": "18",
+      "heading": "PDF p. 4: 3.1. Dataset Construction Pipeline (f46f65c5178475ef:p4:18:a7ea4ff598c2)",
+      "pdf_page": 4,
+      "printed_page": "4 of 16",
+      "summary": "In the first stage, we simultaneously extracted text and images from the original PDF document using the PyMuPDF library. The analyzed Staria manual consists of 522 pages total, containing approximately 1.06 MB of text data and 878 images. During extraction, we preserved the original layout information, paragraph structure, and font styles to maintain the document’s hierarchical structure as much as possible. In the second stage, we identified document structure based on extracted text and iden- tified hierarchical patterns in chapter–section–subsection format. Analysis results detected approximately 748 items corresponding to upper-level numbering systems (e.g., “1.”, “2.”), while lower-level structures (e.g., “1.1”, “1.1.1”) existed sporadically in limited sections. Accordingly, additional rule-based parsing and manual organization were performed for accurate hierarchization."
+    },
+    {
+      "section": "19",
+      "heading": "PDF p. 5: 3.1. Dataset Construction Pipeline (f46f65c5178475ef:p5:19:93f26ea3e642)",
+      "pdf_page": 5,
+      "printed_page": "5 of 16",
+      "summary": "In the third stage, we performed image–text mapping work based on manual annota- tion to ensure semantic connectivity between each paragraph and images. Approximately 200 high-quality visual–text pairs were constructed, serving as the foundation for subse- quent QA pair generation. In the fourth stage, we generated various types of question–answer pairs through template-based automation. To reflect users’ actual maintenance query situations, we included not only single-sentence queries but also Multi-Turn query types. In the final stage, we performed response quality evaluation using GPT-4 based large language models. Two researchers collaborated to evaluate each QA pair focusing on technical validity, contextual consistency, and image–text correspondence, with manual supplementation when necessary. This human–machine collaboration-based review con- tributed to ensuring high refinement consistency and efficiency."
+    },
+    {
+      "section": "20",
+      "heading": "PDF p. 5: 3.2. Manual Data Extraction and Refinement Methods from Hyundai Staria PDF Manual (f46f65c5178475ef:p5:20:2ca1c3ec4f5f)",
+      "pdf_page": 5,
+      "printed_page": "5 of 16",
+      "summary": "3.2. Manual Data Extraction and Refinement Methods from Hyundai Staria PDF Manual Considering the structural complexity and domain specificity of the Staria manual, we performed manual-based refinement work for both text and images. Text refinement was performed based on the following four criteria:"
+    },
+    {
+      "section": "21",
+      "heading": "PDF p. 5: 1. Maintenance relevance: Only information directly usable for actual maintenance work (f46f65c5178475ef:p5:21:eaa07819de07)",
+      "pdf_page": 5,
+      "printed_page": "5 of 16",
+      "summary": "1. Maintenance relevance: Only information directly usable for actual maintenance work was selected."
+    },
+    {
+      "section": "22",
+      "heading": "PDF p. 5: 2. Clarity: When technical descriptions were ambiguous or incomplete, meanings were (f46f65c5178475ef:p5:22:963d4010c7ca)",
+      "pdf_page": 5,
+      "printed_page": "5 of 16",
+      "summary": "2. Clarity: When technical descriptions were ambiguous or incomplete, meanings were clarified through researcher review."
+    },
+    {
+      "section": "23",
+      "heading": "PDF p. 5: 3. Completeness: Procedural descriptions were organized to include all steps from start (f46f65c5178475ef:p5:23:e036d420c8e7)",
+      "pdf_page": 5,
+      "printed_page": "5 of 16",
+      "summary": "3. Completeness: Procedural descriptions were organized to include all steps from start to completion."
+    },
+    {
+      "section": "24",
+      "heading": "PDF p. 5: 4. Accuracy: To prevent technical fact errors, we referenced GPT-4 based model responses (f46f65c5178475ef:p5:24:8818569795d1)",
+      "pdf_page": 5,
+      "printed_page": "5 of 16",
+      "summary": "4. Accuracy: To prevent technical fact errors, we referenced GPT-4 based model responses and verified through cross-review among researchers. The refinement process included OCR error correction, technical term unification, and removal of unnecessary legal notices. For example, we unified dual notations of “engine oil change interval” and standardized inconsistent notations between “torque wrench” variations."
+    },
+    {
+      "section": "25",
+      "heading": "PDF p. 5: 3.3. QA, RAG, Multi-Turn Dataset Composition Methods and Characteristics (f46f65c5178475ef:p5:25:dd8a6db6b5b0)",
+      "pdf_page": 5,
+      "printed_page": "5 of 16",
+      "summary": "3.3. QA, RAG, Multi-Turn Dataset Composition Methods and Characteristics In this study, we constructed three types of datasets for the training and evaluation of multimodal technical question-answering systems: document-based retrieval-augmented question answering (RAG QA), Multi-Turn question answering (Multi-Turn QA), and single-turn question answering (Simple QA). Each dataset was designed to evaluate re- sponse structure, document consistency, and dialogue flow maintenance capabilities, reflect- ing realistic technical support scenarios across automotive and other equipment domains. First, the RAG QA dataset consists of 5065 question–answer pairs, each containing three elements: question, context, and answer. The context is a text segment semantically matched to the query using the BAAI-bge-m3 embedding model from the Staria technical manual. This dataset is used for training and evaluating Retrieval-Augmented Generation (RAG) models, enhancing contextual alignment and answer generation quality. Second, the Multi-Turn QA dataset includes 275 conversation scenarios, with each item containing multiple consecutive question–answer pairs (qa list) associated with a single manual segment. The average number of dialogue turns is approximately 3.2, following common inquiry patterns such as symptom description → clarifying question → additional explanation → resolution. This dataset is used to assess systems’ abilities in"
+    },
+    {
+      "section": "26",
+      "heading": "PDF p. 5: 3.3. QA, RAG, Multi-Turn Dataset Composition Methods and Characteristics (f46f65c5178475ef:p5:26:a2e2fbd89d9f)",
+      "pdf_page": 5,
+      "printed_page": "5 of 16",
+      "summary": "context retention, pronoun resolution, and procedural reasoning. Initial responses were generated using GPT-4 and refined manually by researchers for accuracy and fluency."
+    },
+    {
+      "section": "27",
+      "heading": "PDF p. 6: 3.3. QA, RAG, Multi-Turn Dataset Composition Methods and Characteristics (f46f65c5178475ef:p6:27:9dfb3d59493c)",
+      "pdf_page": 6,
+      "printed_page": "6 of 16",
+      "summary": "The QA generation process involved the following steps. First, technical manuals in PDF format were segmented by section. Each section was further divided into smaller segments (seg1, seg2, . . .). Sentences were then classified into types such as problem solving, component description, and configuration guidance using rule-based regular expressions, with GPT-assisted classification applied in ambiguous cases. Prompts were then customized according to each sentence type to generate realistic and diverse queries and responses. The QA types were organized into four categories: factual verification, procedural instruction, troubleshooting, and comparative analysis. All responses were designed to be purely text-based and grounded in the associated manual segment. To ensure response reliability and naturalness, we applied semantic similarity filtering, GPT summarization, and researcher-based validation."
+    },
+    {
+      "section": "28",
+      "heading": "PDF p. 6: 3.4. Data Quality Management Measures (f46f65c5178475ef:p6:28:f8758ec3aca3)",
+      "pdf_page": 6,
+      "printed_page": "6 of 16",
+      "summary": "3.4. Data Quality Management Measures To construct high-quality question-answering datasets, this study introduced a mul- tistage quality review system based on quantitative criteria and procedure-centered ap- proaches. This review procedure includes three stages: manual review, GPT-based auto- matic evaluation, and structural verification, with all QA items included in the final dataset after going through this process. In the first review stage, manual filtering was performed based on consistency with actual maintenance content in documents, accuracy of technical terms, and clarity of expression. Responses containing semantic inconsistency, contextual disconnection, typos, or inappropriate schematic references were excluded, and similar sentences or duplicate responses were merged or deleted. In the second review, we used GPT-4 based models to automatically evaluate sen- tence quality, response logical structure, and explanation naturalness. This model cal- culated grades for each response based on predefined criteria (keywords included in questions, response logical structure, clarity), with responses below certain standards manually rewritten. The third review was a data format consistency review stage, confirming that question, context, answer, or qa list structures were correctly entered according to JSONL structure. Structural problems such as line break errors within sentences, nested keys, and missing"
+    },
+    {
+      "section": "29",
+      "heading": "PDF p. 6: 3.4. Data Quality Management Measures (f46f65c5178475ef:p6:29:8e985045084d)",
+      "pdf_page": 6,
+      "printed_page": "6 of 16",
+      "summary": "fields were detected by automatic scripts and corrected in batches. Additionally, to ensure accuracy of image–text mapping configured for documents containing visual information, two independent reviewers conducted cross-evaluation on 50 randomly extracted pairs. Review results showed a disagreement rate of 3.7%, with final mapping accuracy measured at 96.3%. Disagreement cases were adjusted through third researcher judgment. Through this systematic quality management procedure, the constructed dataset se- cured reliability and consistency sufficient for use not only in RAG learning but also as an evaluation benchmark, and applicability in actual maintenance situations was also reviewed."
+    },
+    {
+      "section": "30",
+      "heading": "PDF p. 6: 3.5. Multistage Quality Control for Multimodal RAG (f46f65c5178475ef:p6:30:d03eb83db741)",
+      "pdf_page": 6,
+      "printed_page": "6 of 16",
+      "summary": "3.5. Multistage Quality Control for Multimodal RAG The proposed RAG system extends the conventional text-only retrieval approach by integrating multimodal information. During dataset construction, each text segment was premapped to its associated images, enabling the retriever to fetch both relevant text and linked visual content in response to user queries. At the generator stage, these multimodal inputs—comprising the user query, retrieved text, and corresponding images—are pro- cessed jointly to produce enriched responses. This multimodal integration allows users to"
+    },
+    {
+      "section": "31",
+      "heading": "PDF p. 7: 3.5. Multistage Quality Control for Multimodal RAG (f46f65c5178475ef:p7:31:870f93814a65)",
+      "pdf_page": 7,
+      "printed_page": "7 of 16",
+      "summary": "follow step-by-step procedures more intuitively, as visual elements such as button layouts, warning indicators, and component diagrams complement textual instructions. More- over, this approach demonstrates strong applicability to procedure-intensive domains such as military technical manuals, where visual aids are critical for understanding complex operational steps."
+    },
+    {
+      "section": "32",
+      "heading": "PDF p. 7: 4. Model Development and Training (f46f65c5178475ef:p7:32:79f0ba41a469)",
+      "pdf_page": 7,
+      "printed_page": "7 of 16",
+      "summary": "4. Model Development and Training"
+    },
+    {
+      "section": "33",
+      "heading": "PDF p. 7: 4.1. Baseline Model Structure and Configuration (f46f65c5178475ef:p7:33:82f974ab1520)",
+      "pdf_page": 7,
+      "printed_page": "7 of 16",
+      "summary": "4.1. Baseline Model Structure and Configuration The multimodal maintenance question-answering system proposed in this study consists of two pathways: Large Language Model Training Pipeline and RAG Training"
+    },
+    {
+      "section": "34",
+      "heading": "PDF p. 7: 4.1. Baseline Model Structure and Configuration (f46f65c5178475ef:p7:34:928561852e08)",
+      "pdf_page": 7,
+      "printed_page": "7 of 16",
+      "summary": "Pipeline, as shown in Figure 2."
+    },
+    {
+      "section": "35",
+      "heading": "PDF p. 7: 4.1. Baseline Model Structure and Configuration (f46f65c5178475ef:p7:35:bb8d9c89fd60)",
+      "pdf_page": 7,
+      "printed_page": "7 of 16",
+      "summary": "Figure 2. Overall system architecture."
+    },
+    {
+      "section": "36",
+      "heading": "PDF p. 7: 4.1. Baseline Model Structure and Configuration (f46f65c5178475ef:p7:36:97241b46dee6)",
+      "pdf_page": 7,
+      "printed_page": "7 of 16",
+      "summary": "First, in the Large Language Model Training Pipeline, we performed domain continual pretraining based on maintenance description text extracted from Hyundai Staria PDF man- uals. Masking ratios were set to 15% for general tokens and 25% for domain-specific terms to strengthen the language model’s understanding of technical terminology. Subsequently, fine-tuning was performed based on a total of 8040 question-answering data consisting of Simple QA, RAG QA, and Multi-Turn QA. At this time, LoRA-based parameter efficiency techniques were applied, training only 0.1% of total parameters. The RAG Training Pipeline consists of retriever and generator modules, with con- trastive learning using sentence similarity data (1200 pairs) to enable semantic-based document search for retriever improvement. Each sentence pair was constructed based on"
+    },
+    {
+      "section": "37",
+      "heading": "PDF p. 7: 4.1. Baseline Model Structure and Configuration (f46f65c5178475ef:p7:37:6ebf54817c71)",
+      "pdf_page": 7,
+      "printed_page": "7 of 16",
+      "summary": "similarity evaluation scores (ICC = 0.87) from five automotive maintenance experts, ad-"
+    },
+    {
+      "section": "38",
+      "heading": "PDF p. 7: 4.1. Baseline Model Structure and Configuration (f46f65c5178475ef:p7:38:2fb865332b48)",
+      "pdf_page": 7,
+      "printed_page": "7 of 16",
+      "summary": "justing embedding intervals between similar sentences based on the BAAI-bge-m3 model. The generator is based on bLLossom-8B and was trained through Instruction Tuning to automatically adjust response sentence styles according to query types (e.g., explanatory, diagnostic, procedural, etc.). Finally, the constructed system operates with a multistage structure consisting of"
+    },
+    {
+      "section": "39",
+      "heading": "PDF p. 7: 4.1. Baseline Model Structure and Configuration (f46f65c5178475ef:p7:39:42965e6a84df)",
+      "pdf_page": 7,
+      "printed_page": "7 of 16",
+      "summary": "retriever-generator-postprocessing modules during query processing, as shown in Figure 3."
+    },
+    {
+      "section": "40",
+      "heading": "PDF p. 8: 4.1. Baseline Model Structure and Configuration (f46f65c5178475ef:p8:40:889a31dded65)",
+      "pdf_page": 8,
+      "printed_page": "8 of 16",
+      "summary": "Figure 3. Query process."
+    },
+    {
+      "section": "41",
+      "heading": "PDF p. 8: 4.1. Baseline Model Structure and Configuration (f46f65c5178475ef:p8:41:d8178b533d00)",
+      "pdf_page": 8,
+      "printed_page": "8 of 16",
+      "summary": "In Stage 1, user queries are vectorized via the BAAI-bge-m3 model, and cosine simi- larity is computed against the entire maintenance document embedding database. Impor- tantly, each retrieved text segment is already linked with its corresponding image from the preannotated dataset, allowing the retriever to fetch multimodal context. In Stage 2, the top 5 text–image pairs with similarity scores above 0.75 are selected as context. In Stage 3, these multimodal contexts (text and image) and the user query are fed to- gether into the bLLossom-8B generator, which uses Instruction Tuned templates to produce “explanatory”, “procedural”, or “comparative” responses depending on the query type. In Stage 4, the postprocessing module enhances the output by inserting additional visual descriptions or annotations where visual references are critical. In Stage 5, the system returns the final response to the user, complete with relevant images, and caches major queries for reuse."
+    },
+    {
+      "section": "42",
+      "heading": "PDF p. 8: 4.2. General RAG Model Application and Limitation Analysis (f46f65c5178475ef:p8:42:9fe063779a2a)",
+      "pdf_page": 8,
+      "printed_page": "8 of 16",
+      "summary": "4.2. General RAG Model Application and Limitation Analysis Basic RAG models combine document-based search and response generation to con- struct question-answering systems, offering the advantage of enabling quick access to structured information in maintenance manuals. However, when applied to military main- tenance environments or similar civilian maintenance manuals, the following three major limitations were identified:"
+    },
+    {
+      "section": "43",
+      "heading": "PDF p. 8: 1. When using simple keyword-based search or non-domain-specific embeddings, the (f46f65c5178475ef:p8:43:840248861f6b)",
+      "pdf_page": 8,
+      "printed_page": "8 of 16",
+      "summary": "1. When using simple keyword-based search or non-domain-specific embeddings, the system only listed manual content at a level that failed to provide sufficient information needed for actual maintenance performance."
+    },
+    {
+      "section": "44",
+      "heading": "PDF p. 8: 2. There was insufficient capability to provide step-by-step guidance needed in complex (f46f65c5178475ef:p8:44:a1d5f7366aa7)",
+      "pdf_page": 8,
+      "printed_page": "8 of 16",
+      "summary": "2. There was insufficient capability to provide step-by-step guidance needed in complex or urgent situations."
+    },
+    {
+      "section": "45",
+      "heading": "PDF p. 8: 3. User-friendliness and visual supplementation functions were insufficient, leading to (f46f65c5178475ef:p8:45:37cd789be364)",
+      "pdf_page": 8,
+      "printed_page": "8 of 16",
+      "summary": "3. User-friendliness and visual supplementation functions were insufficient, leading to reduced information acceptability and work efficiency. These limitations suggest that simple open-domain RAG structures cannot meet the information exploration needs of specialized maintenance documents."
+    },
+    {
+      "section": "46",
+      "heading": "PDF p. 9: 4.3. Improved RAG Model Through Manual Construction of Hyundai Motor Sentence (f46f65c5178475ef:p9:46:7542c21a774f)",
+      "pdf_page": 9,
+      "printed_page": "9 of 16",
+      "summary": "4.3. Improved RAG Model Through Manual Construction of Hyundai Motor Sentence Similarity Learning To overcome the structural limitations of basic RAG models, this study developed an improved RAG model centered on retriever improvement based on domain sentence semantic similarity learning and generator design that adapts to maintenance query types. The proposed system consists of a dual pipeline structure utilizing manually constructed maintenance sentence similarity data and domain-based question-answering data, aiming to simultaneously improve search performance and response relevance. First, for maintenance domain retriever improvement, we manually constructed a total of 1200 pairs of sentence similarity learning data from Hyundai Staria manuals. Each sentence pair was evaluated by five automotive maintenance experts on semantic similarity using a five-point scale, with interrater agreement (ICC) measured at 0.87. Based on this data, contrastive learning was performed using the BAAI-bge-m3 embedding model with MultipleNegativesRankingLoss. During training, all sentence pairs except positive sentence pairs within batches were automatically considered negative samples, allowing the model to learn to minimize distances between similar sentence embeddings and maximize distances between dissimilar sentences. This method secured learning efficiency and practicality by enabling effective embedding fine-tuning through batch-based negative sampling alone without constructing"
+    },
+    {
+      "section": "47",
+      "heading": "PDF p. 9: 4.3. Improved RAG Model Through Manual Construction of Hyundai Motor Sentence (f46f65c5178475ef:p9:47:7072b32f09ba)",
+      "pdf_page": 9,
+      "printed_page": "9 of 16",
+      "summary": "separate explicit negative samples. For generator configuration, we used the bLLossom-8B model as a base, performed domain continual pretraining, then applied Instruction Tuning using Simple QA, RAG QA, and Multi-Turn QA datasets. The model was trained to automatically adjust response styles and structures according to query types (definitional, procedural, comparative, etc.),"
+    },
+    {
+      "section": "48",
+      "heading": "PDF p. 9: 4.3. Improved RAG Model Through Manual Construction of Hyundai Motor Sentence (f46f65c5178475ef:p9:48:6eea098d9d06)",
+      "pdf_page": 9,
+      "printed_page": "9 of 16",
+      "summary": "with LoRA-based parameter-efficient tuning (rank = 64, alpha = 128, dropout = 0.1) training"
+    },
+    {
+      "section": "49",
+      "heading": "PDF p. 9: 4.3. Improved RAG Model Through Manual Construction of Hyundai Motor Sentence (f46f65c5178475ef:p9:49:22c630ff5fce)",
+      "pdf_page": 9,
+      "printed_page": "9 of 16",
+      "summary": "only about 0.1% of total parameters."
+    },
+    {
+      "section": "50",
+      "heading": "PDF p. 9: 4.4. Model Optimization Methods and Hyperparameter Tuning (f46f65c5178475ef:p9:50:2b2144876604)",
+      "pdf_page": 9,
+      "printed_page": "9 of 16",
+      "summary": "4.4. Model Optimization Methods and Hyperparameter Tuning In this study, hyperparameter tuning and training stabilization techniques were sys- tematically applied to improve the performance of retriever and generator models."
+    },
+    {
+      "section": "51",
+      "heading": "PDF p. 9: 4.4. Model Optimization Methods and Hyperparameter Tuning (f46f65c5178475ef:p9:51:fd7792b9b07d)",
+      "pdf_page": 9,
+      "printed_page": "9 of 16",
+      "summary": "In the retriever learning stage, learning rate (1 × 10−5, 2 × 10−5, 5 × 10−5), batch size"
+    },
+    {
+      "section": "52",
+      "heading": "PDF p. 9: 4.4. Model Optimization Methods and Hyperparameter Tuning (f46f65c5178475ef:p9:52:80626b6c82b9)",
+      "pdf_page": 9,
+      "printed_page": "9 of 16",
+      "summary": "(8, 16, 32), and temperature parameter (0.01, 0.05, 0.1) were set as variables, and optimal"
+    },
+    {
+      "section": "53",
+      "heading": "PDF p. 9: 4.4. Model Optimization Methods and Hyperparameter Tuning (f46f65c5178475ef:p9:53:183e79d329aa)",
+      "pdf_page": 9,
+      "printed_page": "9 of 16",
+      "summary": "combinations were determined through grid search. Average search similarity and Top-k accuracy were used as evaluation criteria, with experimental results showing that the"
+    },
+    {
+      "section": "54",
+      "heading": "PDF p. 9: 4.4. Model Optimization Methods and Hyperparameter Tuning (f46f65c5178475ef:p9:54:4ace555fb5ec)",
+      "pdf_page": 9,
+      "printed_page": "9 of 16",
+      "summary": "combination of learning rate 2 × 10−5, batch size 16, and temperature 0.05 had the best"
+    },
+    {
+      "section": "55",
+      "heading": "PDF p. 9: 4.4. Model Optimization Methods and Hyperparameter Tuning (f46f65c5178475ef:p9:55:07ee128b66cd)",
+      "pdf_page": 9,
+      "printed_page": "9 of 16",
+      "summary": "convergence speed and performance. In generator learning, we quantitatively analyzed performance changes across dif- ferent epoch numbers during Instruction Tuning-based fine-tuning. The LoRA-related parameters (rank, alpha, dropout) were empirically optimized through exploratory exper-"
+    },
+    {
+      "section": "56",
+      "heading": "PDF p. 9: 4.4. Model Optimization Methods and Hyperparameter Tuning (f46f65c5178475ef:p9:56:50cafbf34b66)",
+      "pdf_page": 9,
+      "printed_page": "9 of 16",
+      "summary": "iments, and the final configuration (rank = 64, alpha = 128, dropout = 0.1) was adopted"
+    },
+    {
+      "section": "57",
+      "heading": "PDF p. 9: 4.4. Model Optimization Methods and Hyperparameter Tuning (f46f65c5178475ef:p9:57:64b69fe31343)",
+      "pdf_page": 9,
+      "printed_page": "9 of 16",
+      "summary": "for subsequent training. These settings align with prior recommendations for large-scale parameter-efficient fine-tuning [20], where the alpha-to-rank ratio of 2:1 is commonly used to maintain training stability, as further supported by QLoRA guidelines [21]. To prevent overfitting, validation loss was continuously monitored with early stopping conditions, terminating training when the loss failed to improve for three consecutive iterations. As a result, the generator model showed the best performance at three epochs, although training was performed up to five epochs for comparative analysis. Additionally, Mixed Precision Training, effective large-scale batch learning through gradient accumulation, and memory occupancy reduction strategies through Gradient"
+    },
+    {
+      "section": "58",
+      "heading": "PDF p. 10: 4.4. Model Optimization Methods and Hyperparameter Tuning (f46f65c5178475ef:p10:58:50d848f87c97)",
+      "pdf_page": 10,
+      "printed_page": "10 of 16",
+      "summary": "Checkpointing were applied in parallel to ensure stability during long-term training and minimize resource consumption."
+    },
+    {
+      "section": "59",
+      "heading": "PDF p. 10: 5. Experimental Results and Analysis (f46f65c5178475ef:p10:59:45115b3b9886)",
+      "pdf_page": 10,
+      "printed_page": "10 of 16",
+      "summary": "5. Experimental Results and Analysis"
+    },
+    {
+      "section": "60",
+      "heading": "PDF p. 10: 5.1. Selection of Quantitative Evaluation Metrics and Evaluation Methods (f46f65c5178475ef:p10:60:4b9660569e68)",
+      "pdf_page": 10,
+      "printed_page": "10 of 16",
+      "summary": "5.1. Selection of Quantitative Evaluation Metrics and Evaluation Methods In this study, we constructed diverse evaluation metrics including retrieval accuracy, response generation quality, and user satisfaction to comprehensively verify the perfor- mance of the technical manual-based question-answering system. Retrieval performance was measured using semantic similarity metrics such as BERTScore and cosine similarity, as well as structural consistency metrics like ROUGE-L. Additionally, the system was verified through qualitative evaluation including experts familiar with large-scale technical manuals such as those used in automotive or defense settings. Given that procedural accuracy is particularly important in domains where opera- tional steps must be followed precisely, we performed a manual review to qualitatively assess whether response sequences preserved correct procedural order. Through this mul- tidimensional evaluation framework, we assessed not only technical metrics but also the system’s real-world applicability and usability."
+    },
+    {
+      "section": "61",
+      "heading": "PDF p. 10: 5.2. Quantitative Evaluation Results Comparison of Trained Models (f46f65c5178475ef:p10:61:8b48c29ca52a)",
+      "pdf_page": 10,
+      "printed_page": "10 of 16",
+      "summary": "5.2. Quantitative Evaluation Results Comparison of Trained Models This section quantitatively compares the performance between the proposed multi- modal RAG system and existing QA models (Base model). Evaluation used BERT score, cosine similarity, and ROUGE-L, with experiments conducted on the same maintenance query set."
+    },
+    {
+      "section": "62",
+      "heading": "PDF p. 10: 5.2. Quantitative Evaluation Results Comparison of Trained Models (f46f65c5178475ef:p10:62:5da154971451)",
+      "pdf_page": 10,
+      "printed_page": "10 of 16",
+      "summary": "Table 1 shows performance changes during the learning process of basic language"
+    },
+    {
+      "section": "63",
+      "heading": "PDF p. 10: 5.2. Quantitative Evaluation Results Comparison of Trained Models (f46f65c5178475ef:p10:63:0012d96ccda2)",
+      "pdf_page": 10,
+      "printed_page": "10 of 16",
+      "summary": "models without RAG technology applied. The basic model showed steady performance improvement from epochs 1–3 and then converged. Final performance recorded cosine similarity 75.81%, BERT score 75.10%, and ROUGE-L 9.09%."
+    },
+    {
+      "section": "64",
+      "heading": "PDF p. 10: 5.2. Quantitative Evaluation Results Comparison of Trained Models (f46f65c5178475ef:p10:64:62324efebc6c)",
+      "pdf_page": 10,
+      "printed_page": "10 of 16",
+      "summary": "Table 1. Base model performance (without RAG)."
+    },
+    {
+      "section": "65",
+      "heading": "PDF p. 10: 5.2. Quantitative Evaluation Results Comparison of Trained Models (f46f65c5178475ef:p10:65:30d9d6863db0)",
+      "pdf_page": 10,
+      "printed_page": "10 of 16",
+      "summary": "Epoch Cosine Similarity (%) BERT Score (%) ROUGE-L (%)"
+    },
+    {
+      "section": "66",
+      "heading": "PDF p. 10: 5.2. Quantitative Evaluation Results Comparison of Trained Models (f46f65c5178475ef:p10:66:de2a6e9d58ac)",
+      "pdf_page": 10,
+      "printed_page": "10 of 16",
+      "summary": "1 65.23 66.12 5.45"
+    },
+    {
+      "section": "67",
+      "heading": "PDF p. 10: 5.2. Quantitative Evaluation Results Comparison of Trained Models (f46f65c5178475ef:p10:67:051523527941)",
+      "pdf_page": 10,
+      "printed_page": "10 of 16",
+      "summary": "2 71.45 72.33 7.23"
+    },
+    {
+      "section": "68",
+      "heading": "PDF p. 10: 5.2. Quantitative Evaluation Results Comparison of Trained Models (f46f65c5178475ef:p10:68:d91543d15662)",
+      "pdf_page": 10,
+      "printed_page": "10 of 16",
+      "summary": "3 75.81 75.10 9.09"
+    },
+    {
+      "section": "69",
+      "heading": "PDF p. 10: 5.2. Quantitative Evaluation Results Comparison of Trained Models (f46f65c5178475ef:p10:69:4924c50b7586)",
+      "pdf_page": 10,
+      "printed_page": "10 of 16",
+      "summary": "Table 2 shows the learning performance of the proposed system with RAG technology"
+    },
+    {
+      "section": "70",
+      "heading": "PDF p. 10: 5.2. Quantitative Evaluation Results Comparison of Trained Models (f46f65c5178475ef:p10:70:8dfe0b053a2e)",
+      "pdf_page": 10,
+      "printed_page": "10 of 16",
+      "summary": "combined, with significant performance improvements confirmed in all evaluation metrics. The RAG-applied system achieved final performance of 78.11% in both cosine similarity and BERT score, and showed considerable improvement to 27.12% in ROUGE-L compared to the basic model."
+    },
+    {
+      "section": "71",
+      "heading": "PDF p. 10: 5.2. Quantitative Evaluation Results Comparison of Trained Models (f46f65c5178475ef:p10:71:65ba02e928f4)",
+      "pdf_page": 10,
+      "printed_page": "10 of 16",
+      "summary": "Table 2. RAG model performance."
+    },
+    {
+      "section": "72",
+      "heading": "PDF p. 10: 5.2. Quantitative Evaluation Results Comparison of Trained Models (f46f65c5178475ef:p10:72:30d9d6863db0)",
+      "pdf_page": 10,
+      "printed_page": "10 of 16",
+      "summary": "Epoch Cosine Similarity (%) BERT Score (%) ROUGE-L (%)"
+    },
+    {
+      "section": "73",
+      "heading": "PDF p. 10: 5.2. Quantitative Evaluation Results Comparison of Trained Models (f46f65c5178475ef:p10:73:985c7951514d)",
+      "pdf_page": 10,
+      "printed_page": "10 of 16",
+      "summary": "1 55.32 58.21 15.67"
+    },
+    {
+      "section": "74",
+      "heading": "PDF p. 10: 5.2. Quantitative Evaluation Results Comparison of Trained Models (f46f65c5178475ef:p10:74:48d35b671798)",
+      "pdf_page": 10,
+      "printed_page": "10 of 16",
+      "summary": "2 76.45 76.89 25.34"
+    },
+    {
+      "section": "75",
+      "heading": "PDF p. 10: 5.2. Quantitative Evaluation Results Comparison of Trained Models (f46f65c5178475ef:p10:75:e9e152e04ddc)",
+      "pdf_page": 10,
+      "printed_page": "10 of 16",
+      "summary": "3 78.11 78.11 27.12"
+    },
+    {
+      "section": "76",
+      "heading": "PDF p. 10: 5.2. Quantitative Evaluation Results Comparison of Trained Models (f46f65c5178475ef:p10:76:f5904a548b67)",
+      "pdf_page": 10,
+      "printed_page": "10 of 16",
+      "summary": "The introduction of RAG technology shows meaningful performance improvements in all aspects of semantic similarity and lexical accuracy. Cosine similarity improved"
+    },
+    {
+      "section": "77",
+      "heading": "PDF p. 10: 5.2. Quantitative Evaluation Results Comparison of Trained Models (f46f65c5178475ef:p10:77:1267042c7a09)",
+      "pdf_page": 10,
+      "printed_page": "10 of 16",
+      "summary": "from 75.81% to 78.11% (2.30%p improvement) and BERT score improved from 75.10%"
+    },
+    {
+      "section": "78",
+      "heading": "PDF p. 11: 5.2. Quantitative Evaluation Results Comparison of Trained Models (f46f65c5178475ef:p11:78:dd4ce4bbe7e5)",
+      "pdf_page": 11,
+      "printed_page": "11 of 16",
+      "summary": "to 78.11% (3.01%p improvement). Particularly in the ROUGE-L metric, an improvement range of 18.03%p was observed (9.09% → 27.12%), indicating significant improvements in domain technical term accuracy and sentence structure consistency in maintenance manual responses. Procedural accuracy also increased to 89.7%, confirming performance improvements supporting actual maintenance feasibility."
+    },
+    {
+      "section": "79",
+      "heading": "PDF p. 11: 5.3. Qualitative Evaluation (f46f65c5178475ef:p11:79:2be266fe7c6a)",
+      "pdf_page": 11,
+      "printed_page": "11 of 16",
+      "summary": "5.3. Qualitative Evaluation To verify practical applicability in the maintenance domain, we conducted a user satis- faction survey targeting 20 actual military maintenance personnel (12 enlisted personnel, 8 officers). All participants had more than 1 year of practical experience and were selected from personnel with experience using existing PDF manual systems. Users conducted system demonstrations and approximately 30 min of question- answering practice (including Simple QA, RAG QA, Multi-Turn QA experience), then responded to structured surveys consisting of Likert-scale satisfaction questions and op-"
+    },
+    {
+      "section": "80",
+      "heading": "PDF p. 11: 5.3. Qualitative Evaluation (f46f65c5178475ef:p11:80:cdf3b311540f)",
+      "pdf_page": 11,
+      "printed_page": "11 of 16",
+      "summary": "tional written comments. As summarized in Table 3, the overall average satisfaction score"
+    },
+    {
+      "section": "81",
+      "heading": "PDF p. 11: 5.3. Qualitative Evaluation (f46f65c5178475ef:p11:81:84e9df0a5f3d)",
+      "pdf_page": 11,
+      "printed_page": "11 of 16",
+      "summary": "was 4.4, with sub-scores of 4.6 for response speed, 4.5 for information clarity, 4.3 for ease of"
+    },
+    {
+      "section": "82",
+      "heading": "PDF p. 11: 5.3. Qualitative Evaluation (f46f65c5178475ef:p11:82:ef1a69d1d770)",
+      "pdf_page": 11,
+      "printed_page": "11 of 16",
+      "summary": "use, and 4.2 for system reliability."
+    },
+    {
+      "section": "83",
+      "heading": "PDF p. 11: 5.3. Qualitative Evaluation (f46f65c5178475ef:p11:83:e45c118289f0)",
+      "pdf_page": 11,
+      "printed_page": "11 of 16",
+      "summary": "Table 3. User satisfaction evaluation results."
+    },
+    {
+      "section": "84",
+      "heading": "PDF p. 11: 5.3. Qualitative Evaluation (f46f65c5178475ef:p11:84:86562b668b96)",
+      "pdf_page": 11,
+      "printed_page": "11 of 16",
+      "summary": "Evaluation Item Average Score Response Speed 4.6 points Information Clarity 4.5 points Ease of Use 4.3 points System Reliability 4.2 points Overall Average 4.4 points All items showed significant improvements for multimodal responses compared to text responses, with the largest improvement of 0.92 points particularly in the informa- tion clarity item. This result reflects the importance of visual information in complex maintenance procedures."
+    },
+    {
+      "section": "85",
+      "heading": "PDF p. 11: 5.4. Limitations and Future Directions (f46f65c5178475ef:p11:85:2bdda8732848)",
+      "pdf_page": 11,
+      "printed_page": "11 of 16",
+      "summary": "5.4. Limitations and Future Directions While the proposed multimodal RAG system demonstrates promising performance within the automotive maintenance domain, several limitations must be acknowledged to guide future research directions."
+    },
+    {
+      "section": "86",
+      "heading": "PDF p. 11: 5.4.1. Scalability and Automation Challenges (f46f65c5178475ef:p11:86:796d8e753944)",
+      "pdf_page": 11,
+      "printed_page": "11 of 16",
+      "summary": "5.4.1. Scalability and Automation Challenges The current implementation relies on 200 manually curated image–text pairs, which presents a significant scalability bottleneck for broader domain applications. This man- ual annotation process, while ensuring high-quality semantic alignment (96.3% accuracy as verified through cross-reviewer evaluation), becomes prohibitively resource-intensive when scaling to comprehensive technical documentation spanning thousands of pages. Future research should investigate semi-automated or fully automated alignment tech- niques leveraging state-of-the-art multimodal foundation models such as BLIP-2 [22] and ImageBind [23]. Such approaches could potentially reduce human annotation requirements by 80–90% while maintaining acceptable alignment quality through contrastive learning and cross-modal attention mechanisms."
+    },
+    {
+      "section": "87",
+      "heading": "PDF p. 12: 5.4.2. Comparative Evaluation and Benchmarking (f46f65c5178475ef:p12:87:372c142333c1)",
+      "pdf_page": 12,
+      "printed_page": "12 of 16",
+      "summary": "5.4.2. Comparative Evaluation and Benchmarking The absence of standardized evaluation benchmarks for domain-specific multimodal RAG systems presents a fundamental challenge for comparative analysis. Unlike general- purpose question-answering tasks that benefit from established datasets such as SQuAD or Natural Questions, technical manual question answering lacks comprehensive bench- marks that capture the procedural complexity and multimodal nature of maintenance queries. Consequently, direct quantitative comparison with existing frameworks including LangChain, GPT-4 RAG, and MuRAG remains challenging. Future work will prioritize the development of standardized evaluation protocols and benchmark datasets specifically designed for technical documentation question answering, enabling systematic comparison across different architectural approaches."
+    },
+    {
+      "section": "88",
+      "heading": "PDF p. 12: 5.4.3. Model Optimization and Deployment Constraints (f46f65c5178475ef:p12:88:7a1817789cb8)",
+      "pdf_page": 12,
+      "printed_page": "12 of 16",
+      "summary": "5.4.3. Model Optimization and Deployment Constraints While this study outlined potential model compression strategies including quantiza- tion, knowledge distillation, and pruning for resource-constrained deployment scenarios, empirical validation of their impact on system performance remains incomplete. Military and industrial deployment environments often impose strict computational constraints, requiring careful balance between model capability and resource efficiency. Future research should conduct comprehensive ablation studies examining the trade-offs between com- pression ratios and task performance, with particular attention to accuracy preservation under various optimization techniques. Additionally, investigation of edge computing deployment strategies and offline operational capabilities represents a critical research direction for practical field applications."
+    },
+    {
+      "section": "89",
+      "heading": "PDF p. 12: 5.4.4. Cross-Domain Generalization (f46f65c5178475ef:p12:89:065218486c2f)",
+      "pdf_page": 12,
+      "printed_page": "12 of 16",
+      "summary": "5.4.4. Cross-Domain Generalization Although the proposed framework demonstrates effectiveness within the automotive maintenance domain, claims regarding extensibility to defense, aerospace, and industrial maintenance require empirical substantiation. Domain transfer involves challenges includ- ing terminology variation, procedural complexity differences, and regulatory compliance requirements that may significantly impact system performance. Future research should systematically evaluate cross-domain adaptation strategies, including domain-specific fine- tuning protocols, transfer learning methodologies, and multidomain training approaches. Particular attention should be paid to safety-critical domains where response accuracy directly impacts operational safety and mission success. While the proposed framework shows promise for extension to other technical domains such as defense, aerospace, and industrial maintenance, this claim remains speculative without empirical validation. Future work should conduct domain-specific experiments and evaluations to assess adaptation feasibility, considering domain-specific terminologies, structural variations in manuals, and regulatory compliance constraints. Until such validation is performed, the generaliz- ability of the current system should be interpreted as a potential direction rather than a proven outcome."
+    },
+    {
+      "section": "90",
+      "heading": "PDF p. 12: 5.5. Evaluation Methodology (f46f65c5178475ef:p12:90:bf7bfa780739)",
+      "pdf_page": 12,
+      "printed_page": "12 of 16",
+      "summary": "5.5. Evaluation Methodology To rigorously assess the practicality, usability, and domain suitability of the pro- posed multimodal RAG system, a structured three-phase evaluation was conducted with 20 active-duty military maintenance personnel. The participant pool comprised 12 enlisted"
+    },
+    {
+      "section": "91",
+      "heading": "PDF p. 12: 5.5. Evaluation Methodology (f46f65c5178475ef:p12:91:368ca5b5fd7f)",
+      "pdf_page": 12,
+      "printed_page": "12 of 16",
+      "summary": "soldiers (ranks E-3 to E-6) and 8 officers (ranks O-1 to O-4), each with over one year of"
+    },
+    {
+      "section": "92",
+      "heading": "PDF p. 12: 5.5. Evaluation Methodology (f46f65c5178475ef:p12:92:8c09e680cbd5)",
+      "pdf_page": 12,
+      "printed_page": "12 of 16",
+      "summary": "hands-on experience using conventional PDF-based technical manuals in operational main- tenance settings. The evaluation was structured into three distinct phases. In Phase 1, titled “System Orientation” (30 min), participants received standardized demonstrations covering"
+    },
+    {
+      "section": "93",
+      "heading": "PDF p. 13: 5.5. Evaluation Methodology (f46f65c5178475ef:p13:93:03c6d28bf7d4)",
+      "pdf_page": 13,
+      "printed_page": "13 of 16",
+      "summary": "system functionality, including Simple QA, RAG QA, and Multi-Turn QA. They were then given hands-on experience with the system using real-world queries derived from the Hyundai Staria maintenance manual. Phase 2, “Structured Survey Assessment” (45 min), required each participant to solve 10 representative maintenance scenarios using the system"
+    },
+    {
+      "section": "94",
+      "heading": "PDF p. 13: 5.5. Evaluation Methodology (f46f65c5178475ef:p13:94:0c149c885d9a)",
+      "pdf_page": 13,
+      "printed_page": "13 of 16",
+      "summary": "and rate its performance across four core dimensions using a five-point Likert scale (1 ="
+    },
+    {
+      "section": "95",
+      "heading": "PDF p. 13: 5.5. Evaluation Methodology (f46f65c5178475ef:p13:95:4622fb084807)",
+      "pdf_page": 13,
+      "printed_page": "13 of 16",
+      "summary": "strongly disagree, 5 = strongly agree). The evaluated dimensions included response speed"
+    },
+    {
+      "section": "96",
+      "heading": "PDF p. 13: 5.5. Evaluation Methodology (f46f65c5178475ef:p13:96:dbb44d568078)",
+      "pdf_page": 13,
+      "printed_page": "13 of 16",
+      "summary": "(i.e., the timeliness of answer generation), information clarity (i.e., the ease of understand- ing and completeness of system output), system reliability (i.e., confidence in accuracy), and usability (i.e., interface intuitiveness and suitability for field deployment). Phase 3, “Semi-Structured Interviews” (15 min), involved gathering open-ended feedback from participants regarding system strengths, shortcomings, and suggestions for future enhance-"
+    },
+    {
+      "section": "97",
+      "heading": "PDF p. 13: 5.5. Evaluation Methodology (f46f65c5178475ef:p13:97:a566c7e5bdbf)",
+      "pdf_page": 13,
+      "printed_page": "13 of 16",
+      "summary": "ments. The overall satisfaction score averaged 4.4 out of 5 (SD = 0.6). Dimension-specific"
+    },
+    {
+      "section": "98",
+      "heading": "PDF p. 13: 5.5. Evaluation Methodology (f46f65c5178475ef:p13:98:2130dedc7f30)",
+      "pdf_page": 13,
+      "printed_page": "13 of 16",
+      "summary": "scores were 4.6 for response speed, 4.5 for information clarity, 4.3 for usability, and 4.2 for"
+    },
+    {
+      "section": "99",
+      "heading": "PDF p. 13: 5.5. Evaluation Methodology (f46f65c5178475ef:p13:99:3084a9c4bc98)",
+      "pdf_page": 13,
+      "printed_page": "13 of 16",
+      "summary": "system reliability. Enlisted personnel reported slightly higher satisfaction (4.6) than officers (4.2), possibly due to the system’s simplicity and intuitiveness. These results indicate that the proposed system offers significant advantages over traditional PDF-based manuals in terms of information retrieval speed and user comprehension. To validate annotation consistency, interrater reliability was assessed using 50 randomly selected image–text pairs independently reviewed by two expert annotators. Semantic alignment agreement was"
+    },
+    {
+      "section": "100",
+      "heading": "PDF p. 13: 5.5. Evaluation Methodology (f46f65c5178475ef:p13:100:f3b893d7a67f)",
+      "pdf_page": 13,
+      "printed_page": "13 of 16",
+      "summary": "96.3%, with a Cohen’s κ of 0.89, indicating excellent reliability. Qualitative feedback ob-"
+    },
+    {
+      "section": "101",
+      "heading": "PDF p. 13: 5.5. Evaluation Methodology (f46f65c5178475ef:p13:101:fd23ba3d939d)",
+      "pdf_page": 13,
+      "printed_page": "13 of 16",
+      "summary": "tained from interview transcripts revealed recurring themes. Forty percent of participants suggested functional enhancements such as audio output support for low-light conditions and improved glossary definitions for technical terms. Thirty percent expressed concerns about fully relying on AI-generated answers without access to traceable manual references. Twenty percent proposed improvements in image–text linkage and visual annotation ac- curacy. The remaining ten percent highlighted the system’s potential as a training tool for onboarding new maintenance personnel. While the evaluation demonstrated strong user satisfaction and operational promise, it was limited to a relatively small sample size and a single domain (automotive maintenance). Future work should include broader-scale evaluations across multiple equipment types and operational conditions to assess gen- eralizability and robustness. To rigorously assess the practicality, usability, and domain suitability of the proposed multimodal RAG system, a structured three-phase evaluation was conducted with 20 active-duty military maintenance personnel. The participant pool"
+    },
+    {
+      "section": "102",
+      "heading": "PDF p. 13: 5.5. Evaluation Methodology (f46f65c5178475ef:p13:102:72974b763452)",
+      "pdf_page": 13,
+      "printed_page": "13 of 16",
+      "summary": "comprised 12 enlisted soldiers (ranks E-3 to E-6) and 8 officers (ranks O-1 to O-4), each with"
+    },
+    {
+      "section": "103",
+      "heading": "PDF p. 13: 5.5. Evaluation Methodology (f46f65c5178475ef:p13:103:c713f4d534e7)",
+      "pdf_page": 13,
+      "printed_page": "13 of 16",
+      "summary": "over one year of hands-on experience using conventional PDF-based technical manuals in operational maintenance settings."
+    },
+    {
+      "section": "104",
+      "heading": "PDF p. 13: 6. Discussion (f46f65c5178475ef:p13:104:408cb9470d2d)",
+      "pdf_page": 13,
+      "printed_page": "13 of 16",
+      "summary": "6. Discussion"
+    },
+    {
+      "section": "105",
+      "heading": "PDF p. 13: 6.1. Analysis of Model Strengths and Limitations Based on Experimental Results (f46f65c5178475ef:p13:105:aa7f9917d3bf)",
+      "pdf_page": 13,
+      "printed_page": "13 of 16",
+      "summary": "6.1. Analysis of Model Strengths and Limitations Based on Experimental Results The multimodal RAG-based maintenance question-answering system proposed in this study showed superior performance in all quantitative metrics compared to existing keyword search-based approaches. Particularly, achieving an 18.03%p improvement in ROUGE-L performance indicates significant improvements in sentence structure consis- tency and technical term accuracy required in the maintenance domain. Additionally, recording 89.7% procedural accuracy demonstrates achieving response quality that can contribute to actual maintenance feasibility and safety assurance. User evaluation also recorded high satisfaction with an average of 4.4 points, and the multimodal response method combining visual information was effective in simultane- ously improving information clarity, practicality, and performance reliability. Since visual information is often essential in maintenance work characteristics, the multimodal inte-"
+    },
+    {
+      "section": "106",
+      "heading": "PDF p. 14: 6.1. Analysis of Model Strengths and Limitations Based on Experimental Results (f46f65c5178475ef:p14:106:cdb663e44761)",
+      "pdf_page": 14,
+      "printed_page": "14 of 16",
+      "summary": "gration approach of this system can serve as an alternative to compensate for the practical limitations of existing maintenance manual systems. On the other hand, problems were observed where the model had relatively lower re- sponse accuracy for queries involving complex conditions or multiple constraint conditions (e.g., operational situation queries with combined environmental, time, and functional conditions). Additionally, current image–text mapping is manually constructed with only 200 pairs, limiting coverage of various parts and situations, and accurate interpretation of complex electronic circuits or hydraulic system diagrams remains a challenge."
+    },
+    {
+      "section": "107",
+      "heading": "PDF p. 14: 6.2. Considerations for Military Maintenance Manual Application (f46f65c5178475ef:p14:107:f75a02b3591d)",
+      "pdf_page": 14,
+      "printed_page": "14 of 16",
+      "summary": "6.2. Considerations for Military Maintenance Manual Application For application to military maintenance manuals, the following three considerations exist:"
+    },
+    {
+      "section": "108",
+      "heading": "PDF p. 14: 1. Security systems based on user authentication, access control, and audit logs are (f46f65c5178475ef:p14:108:6cbd1a912529)",
+      "pdf_page": 14,
+      "printed_page": "14 of 16",
+      "summary": "1. Security systems based on user authentication, access control, and audit logs are essential for protecting the confidentiality of military equipment information."
+    },
+    {
+      "section": "109",
+      "heading": "PDF p. 14: 2. Maintenance manual data structure and metadata consistency conforming to inter- (f46f65c5178475ef:p14:109:5d64993d161b)",
+      "pdf_page": 14,
+      "printed_page": "14 of 16",
+      "summary": "2. Maintenance manual data structure and metadata consistency conforming to inter- national standards such as NATO STANAG 4677 must be secured, and compatibility design considering interoperability among multinational equipment is necessary."
+    },
+    {
+      "section": "110",
+      "heading": "PDF p. 14: 3. Lightweight models or offline mode support capable of operation in unstable network (f46f65c5178475ef:p14:110:b4c969cef9a5)",
+      "pdf_page": 14,
+      "printed_page": "14 of 16",
+      "summary": "3. Lightweight models or offline mode support capable of operation in unstable network environments are needed considering field deployment possibilities."
+    },
+    {
+      "section": "111",
+      "heading": "PDF p. 14: 6.3. Future Research Directions and Improvement Proposals (f46f65c5178475ef:p14:111:0fd48b1a0ee0)",
+      "pdf_page": 14,
+      "printed_page": "14 of 16",
+      "summary": "6.3. Future Research Directions and Improvement Proposals In subsequent research, introduction of multimodal pretraining models for automatic image–text alignment is necessary. Since the current manual annotation-based alignment method has scalability constraints, accuracy and efficiency can be simultaneously secured through automatic alignment algorithms based on cross-modal contrastive learning. Addi- tionally, condition-based response generator design for complex query response, predictive response modules based on time-series maintenance logs, and field input voice query response modules should also be considered. In terms of model lightweighting, field deployment optimization can be performed through quantization, knowledge distillation, and off-device prefetching techniques, and API design for integration with defense integrated information systems should also be conducted in parallel. Modular framework design to enable rapid expansion to various equipment types and maintenance domains will also be an important future task."
+    },
+    {
+      "section": "112",
+      "heading": "PDF p. 14: 6.4. Research Contributions (f46f65c5178475ef:p14:112:2159604bf051)",
+      "pdf_page": 14,
+      "printed_page": "14 of 16",
+      "summary": "6.4. Research Contributions This study proposed a multimodal RAG question-answering system optimized for the maintenance domain and designed and evaluated the model based on the struc- ture and utilization conditions of actual military maintenance manuals. Specifically, we demonstrated system effectiveness through: first, domain dataset construction based on Hyundai Staria manuals; second, parameter-efficient RAG structure design combining similarity learning-based retrievers and LoRA-based generators; third, procedure-centered question answering."
+    },
+    {
+      "section": "113",
+      "heading": "PDF p. 14: 7. Conclusions (f46f65c5178475ef:p14:113:e5b1f551e9c4)",
+      "pdf_page": 14,
+      "printed_page": "14 of 16",
+      "summary": "7. Conclusions This study proposed a LoRA-tuned multimodal Retrieval-Augmented Generation (RAG) system tailored for structured PDF-based technical manuals, with Hyundai Staria maintenance documentation as a case study. The system was designed to integrate visual and textual inputs through a multimodal retriever-generator pipeline and achieve domain- specific question answering in complex industrial environments. Through the construction of a custom dataset and the design of a visual-textual alignment mechanism, our approach demonstrated effective handling of hierarchical and"
+    },
+    {
+      "section": "114",
+      "heading": "PDF p. 15: 7. Conclusions (f46f65c5178475ef:p15:114:53d50442fa0e)",
+      "pdf_page": 15,
+      "printed_page": "15 of 16",
+      "summary": "image-rich manual content. The LoRA fine-tuning strategy enabled efficient domain adaptation without incurring significant computational overhead, making the system suitable for real-world deployment scenarios with resource constraints. The experimental evaluation—comprising both quantitative retrieval metrics and ex- pert assessments by maintenance personnel—confirmed the performance gains in accuracy, relevance, and user satisfaction. Specifically, expert feedback highlighted the model’s us- ability in practical maintenance workflows, validating the system’s application in industrial and military domains. Furthermore, this work addressed limitations commonly found in existing RAG frame- works, including non-English content handling, image-text fusion clarity, and extensibility of manual annotation. The proposed architecture is not only effective for automotive main- tenance but also shows strong potential for broader application across defense maintenance platforms, such as the IETM systems currently used in NATO and ADD environments. Overall, this research provides a robust, scalable foundation for multimodal QA in specialized domains. Future work will focus on integrating vision-language pretraining, automating annotation processes through weak supervision, and applying the framework to multilingual and low-resource defense datasets. Author Contributions: Conceptualization, H.C.; Methodology, H.C. and Y.N.; Software, H.C. and"
+    },
+    {
+      "section": "115",
+      "heading": "PDF p. 15: 7. Conclusions (f46f65c5178475ef:p15:115:0cd9943588d5)",
+      "pdf_page": 15,
+      "printed_page": "15 of 16",
+      "summary": "Y.N.; Validation, H.C. and Y.N.; Investigation, H.C. and Y.N.; Resources, H.C. and J.C.; Data curation, H.C. and Y.N.; Writing—original draft preparation, H.C.; Writing—review and editing, H.C., Y.N. and J.C.; Visualization, Y.N.; Supervision, J.C. and H.K.; Project administration, J.C.; Funding acquisition, J.C. and H.K. All authors have read and agreed to the published version of the manuscript. Funding: This research was supported by the Challengeable Future Defense Technology Research and Development Program (Ultra-Precision Geomagnetic-Based Position Tracking, 2015-0015), funded by the Defense Acquisition Program Administration (DAPA) and conducted through the Agency for Defense Development (ADD) during the period 2022–2025. Institutional Review Board Statement: Not applicable. Informed Consent Statement: Not applicable. Data Availability Statement: The data presented in this study are available in the article. Further inquiries can be directed to the corresponding author. Conflicts of Interest: The authors declare no conflicts of interest."
+    }
+  ]
+}

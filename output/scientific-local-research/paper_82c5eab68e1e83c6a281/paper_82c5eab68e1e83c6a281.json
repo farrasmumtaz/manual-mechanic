@@ -1,0 +1,1640 @@
+{
+  "scope": "general",
+  "manufacturer": "Not applicable: scientific research, not manufacturer documentation",
+  "publisher": "MDPI",
+  "source_host": "doi.org (resolver; original download host not established)",
+  "document_number": "10.3390/info17121197",
+  "revision": "Not stated: source identified by DOI or SHA-256",
+  "url": "https://doi.org/10.3390/info17121197",
+  "source_sha256": "aea4850e493500e883b8743cfd8951215b80b5abb80a1dad1cf81e7ff89783cb",
+  "rights_status": "local_research_unverified",
+  "applicability": [],
+  "locations": {
+    "1 PDF p. 1: Abstract (aea4850e493500e8:p1:1:98a269272532)": {
+      "section": "1",
+      "pdf_page": 1,
+      "printed_page": "not detected; PDF p. 1"
+    },
+    "2 PDF p. 1: 1. Introduction (aea4850e493500e8:p1:2:80019e066b1f)": {
+      "section": "2",
+      "pdf_page": 1,
+      "printed_page": "not detected; PDF p. 1"
+    },
+    "3 PDF p. 2: 1. Introduction (aea4850e493500e8:p2:3:b0a83f50959a)": {
+      "section": "3",
+      "pdf_page": 2,
+      "printed_page": "2 of 24"
+    },
+    "4 PDF p. 2: 1. Introduction (aea4850e493500e8:p2:4:4263f1ccef6b)": {
+      "section": "4",
+      "pdf_page": 2,
+      "printed_page": "2 of 24"
+    },
+    "5 PDF p. 2: 1. An evaluation design that separates rules from language models: fixed rules overwrite (aea4850e493500e8:p2:5:886de21a81fa)": {
+      "section": "5",
+      "pdf_page": 2,
+      "printed_page": "2 of 24"
+    },
+    "6 PDF p. 2: 2. A frozen benchmark of 360 cases from the Paderborn and XJTU-SY datasets, split by (aea4850e493500e8:p2:6:7425e6a4c83f)": {
+      "section": "6",
+      "pdf_page": 2,
+      "printed_page": "2 of 24"
+    },
+    "7 PDF p. 2: 3. A statement-level check of LLM explanations against the logged tool outputs, compared (aea4850e493500e8:p2:7:d9f5c44180ed)": {
+      "section": "7",
+      "pdf_page": 2,
+      "printed_page": "2 of 24"
+    },
+    "8 PDF p. 2: 4. A critical evaluation against five baselines, a rules-only pipeline, five ablations, and (aea4850e493500e8:p2:8:a82eaeda24c6)": {
+      "section": "8",
+      "pdf_page": 2,
+      "printed_page": "2 of 24"
+    },
+    "9 PDF p. 2: 2. Related Work (aea4850e493500e8:p2:9:591482c4cbb8)": {
+      "section": "9",
+      "pdf_page": 2,
+      "printed_page": "2 of 24"
+    },
+    "10 PDF p. 2: 2.1. Signal-Based and Data-Driven Bearing Fault Diagnosis (aea4850e493500e8:p2:10:b11b20e22b85)": {
+      "section": "10",
+      "pdf_page": 2,
+      "printed_page": "2 of 24"
+    },
+    "11 PDF p. 3: 2.1. Signal-Based and Data-Driven Bearing Fault Diagnosis (aea4850e493500e8:p3:11:79b982be88a7)": {
+      "section": "11",
+      "pdf_page": 3,
+      "printed_page": "3 of 24"
+    },
+    "12 PDF p. 3: 2.2. LLM-Based Fault Diagnosis (aea4850e493500e8:p3:12:c42ed9e79d6d)": {
+      "section": "12",
+      "pdf_page": 3,
+      "printed_page": "3 of 24"
+    },
+    "13 PDF p. 3: 2.3. Tool-Augmented and Multi-Agent LLM Systems in Manufacturing (aea4850e493500e8:p3:13:361e7c58b3ee)": {
+      "section": "13",
+      "pdf_page": 3,
+      "printed_page": "3 of 24"
+    },
+    "14 PDF p. 4: 2.4. Reliability of LLM Reasoning and Human–AI Collaboration (aea4850e493500e8:p4:14:eb2402c949e5)": {
+      "section": "14",
+      "pdf_page": 4,
+      "printed_page": "4 of 24"
+    },
+    "15 PDF p. 4: 2.4. Reliability of LLM Reasoning and Human–AI Collaboration (aea4850e493500e8:p4:15:b3eb3800f9b1)": {
+      "section": "15",
+      "pdf_page": 4,
+      "printed_page": "4 of 24"
+    },
+    "16 PDF p. 4: 2.5. Research Gaps (aea4850e493500e8:p4:16:4abc5998b124)": {
+      "section": "16",
+      "pdf_page": 4,
+      "printed_page": "4 of 24"
+    },
+    "17 PDF p. 4: 2.5. Research Gaps (aea4850e493500e8:p4:17:203883dcb3d1)": {
+      "section": "17",
+      "pdf_page": 4,
+      "printed_page": "4 of 24"
+    },
+    "18 PDF p. 4: 2.5. Research Gaps (aea4850e493500e8:p4:18:19dd04eafa89)": {
+      "section": "18",
+      "pdf_page": 4,
+      "printed_page": "4 of 24"
+    },
+    "19 PDF p. 4: 2.5. Research Gaps (aea4850e493500e8:p4:19:1e417a951568)": {
+      "section": "19",
+      "pdf_page": 4,
+      "printed_page": "4 of 24"
+    },
+    "20 PDF p. 4: 2.5. Research Gaps (aea4850e493500e8:p4:20:73380fb33edb)": {
+      "section": "20",
+      "pdf_page": 4,
+      "printed_page": "4 of 24"
+    },
+    "21 PDF p. 5: 2.5. Research Gaps (aea4850e493500e8:p5:21:d136de637d30)": {
+      "section": "21",
+      "pdf_page": 5,
+      "printed_page": "5 of 24"
+    },
+    "22 PDF p. 5: 2.5. Research Gaps (aea4850e493500e8:p5:22:14c763ec156a)": {
+      "section": "22",
+      "pdf_page": 5,
+      "printed_page": "5 of 24"
+    },
+    "23 PDF p. 5: 2.5. Research Gaps (aea4850e493500e8:p5:23:a5ad504eb639)": {
+      "section": "23",
+      "pdf_page": 5,
+      "printed_page": "5 of 24"
+    },
+    "24 PDF p. 5: 2.5. Research Gaps (aea4850e493500e8:p5:24:972fa93ff72b)": {
+      "section": "24",
+      "pdf_page": 5,
+      "printed_page": "5 of 24"
+    },
+    "25 PDF p. 5: 3. Proposed Framework (aea4850e493500e8:p5:25:b61652236776)": {
+      "section": "25",
+      "pdf_page": 5,
+      "printed_page": "5 of 24"
+    },
+    "26 PDF p. 5: 3. Proposed Framework (aea4850e493500e8:p5:26:50b69c25edf4)": {
+      "section": "26",
+      "pdf_page": 5,
+      "printed_page": "5 of 24"
+    },
+    "27 PDF p. 5: 3. Proposed Framework (aea4850e493500e8:p5:27:a7e49453d91a)": {
+      "section": "27",
+      "pdf_page": 5,
+      "printed_page": "5 of 24"
+    },
+    "28 PDF p. 5: 3. Proposed Framework (aea4850e493500e8:p5:28:9a940ea4e33c)": {
+      "section": "28",
+      "pdf_page": 5,
+      "printed_page": "5 of 24"
+    },
+    "29 PDF p. 5: 3. Proposed Framework (aea4850e493500e8:p5:29:79b64f612f2b)": {
+      "section": "29",
+      "pdf_page": 5,
+      "printed_page": "5 of 24"
+    },
+    "30 PDF p. 5: 3.1. Design Principles (aea4850e493500e8:p5:30:9b86876e345c)": {
+      "section": "30",
+      "pdf_page": 5,
+      "printed_page": "5 of 24"
+    },
+    "31 PDF p. 5: 3.2. Tool Library (aea4850e493500e8:p5:31:b418b9f20f7c)": {
+      "section": "31",
+      "pdf_page": 5,
+      "printed_page": "5 of 24"
+    },
+    "32 PDF p. 6: 3.2. Tool Library (aea4850e493500e8:p6:32:250470a56229)": {
+      "section": "32",
+      "pdf_page": 6,
+      "printed_page": "6 of 24"
+    },
+    "33 PDF p. 6: 3.2. Tool Library (aea4850e493500e8:p6:33:2a6b346de60f)": {
+      "section": "33",
+      "pdf_page": 6,
+      "printed_page": "6 of 24"
+    },
+    "34 PDF p. 6: 3.2. Tool Library (aea4850e493500e8:p6:34:4f7cddd73f43)": {
+      "section": "34",
+      "pdf_page": 6,
+      "printed_page": "6 of 24"
+    },
+    "35 PDF p. 6: 3.2. Tool Library (aea4850e493500e8:p6:35:7d4e23c49c40)": {
+      "section": "35",
+      "pdf_page": 6,
+      "printed_page": "6 of 24"
+    },
+    "36 PDF p. 6: 3.2. Tool Library (aea4850e493500e8:p6:36:ac9c63215e48)": {
+      "section": "36",
+      "pdf_page": 6,
+      "printed_page": "6 of 24"
+    },
+    "37 PDF p. 6: 3.2. Tool Library (aea4850e493500e8:p6:37:142b1282715b)": {
+      "section": "37",
+      "pdf_page": 6,
+      "printed_page": "6 of 24"
+    },
+    "38 PDF p. 6: 3.2. Tool Library (aea4850e493500e8:p6:38:3309840ae326)": {
+      "section": "38",
+      "pdf_page": 6,
+      "printed_page": "6 of 24"
+    },
+    "39 PDF p. 6: 3.2. Tool Library (aea4850e493500e8:p6:39:a43bbcaed3ff)": {
+      "section": "39",
+      "pdf_page": 6,
+      "printed_page": "6 of 24"
+    },
+    "40 PDF p. 6: 3.2. Tool Library (aea4850e493500e8:p6:40:e3b02d585374)": {
+      "section": "40",
+      "pdf_page": 6,
+      "printed_page": "6 of 24"
+    },
+    "41 PDF p. 6: 3.2. Tool Library (aea4850e493500e8:p6:41:b2456d0f9e2e)": {
+      "section": "41",
+      "pdf_page": 6,
+      "printed_page": "6 of 24"
+    },
+    "42 PDF p. 6: 3.2. Tool Library (aea4850e493500e8:p6:42:e120940889ee)": {
+      "section": "42",
+      "pdf_page": 6,
+      "printed_page": "6 of 24"
+    },
+    "43 PDF p. 6: 3.2. Tool Library (aea4850e493500e8:p6:43:6dc8c9bb7145)": {
+      "section": "43",
+      "pdf_page": 6,
+      "printed_page": "6 of 24"
+    },
+    "44 PDF p. 6: 3.2. Tool Library (aea4850e493500e8:p6:44:3df181dcd875)": {
+      "section": "44",
+      "pdf_page": 6,
+      "printed_page": "6 of 24"
+    },
+    "45 PDF p. 6: 3.2. Tool Library (aea4850e493500e8:p6:45:c764a5ff9ff4)": {
+      "section": "45",
+      "pdf_page": 6,
+      "printed_page": "6 of 24"
+    },
+    "46 PDF p. 6: 3.2. Tool Library (aea4850e493500e8:p6:46:209e0d4b3ef6)": {
+      "section": "46",
+      "pdf_page": 6,
+      "printed_page": "6 of 24"
+    },
+    "47 PDF p. 6: 3.2. Tool Library (aea4850e493500e8:p6:47:7a835764b8c0)": {
+      "section": "47",
+      "pdf_page": 6,
+      "printed_page": "6 of 24"
+    },
+    "48 PDF p. 6: 3.2. Tool Library (aea4850e493500e8:p6:48:04c7c8c951e6)": {
+      "section": "48",
+      "pdf_page": 6,
+      "printed_page": "6 of 24"
+    },
+    "49 PDF p. 6: 3.2. Tool Library (aea4850e493500e8:p6:49:b4230523bda5)": {
+      "section": "49",
+      "pdf_page": 6,
+      "printed_page": "6 of 24"
+    },
+    "50 PDF p. 6: 3.2. Tool Library (aea4850e493500e8:p6:50:b4e93c25299f)": {
+      "section": "50",
+      "pdf_page": 6,
+      "printed_page": "6 of 24"
+    },
+    "51 PDF p. 7: 3.2. Tool Library (aea4850e493500e8:p7:51:ed6e3ae5c4c3)": {
+      "section": "51",
+      "pdf_page": 7,
+      "printed_page": "7 of 24"
+    },
+    "52 PDF p. 7: 3.2. Tool Library (aea4850e493500e8:p7:52:5a2f50e356c0)": {
+      "section": "52",
+      "pdf_page": 7,
+      "printed_page": "7 of 24"
+    },
+    "53 PDF p. 7: 3.2. Tool Library (aea4850e493500e8:p7:53:3da65949b814)": {
+      "section": "53",
+      "pdf_page": 7,
+      "printed_page": "7 of 24"
+    },
+    "54 PDF p. 7: 3.2. Tool Library (aea4850e493500e8:p7:54:f5fd797ddc75)": {
+      "section": "54",
+      "pdf_page": 7,
+      "printed_page": "7 of 24"
+    },
+    "55 PDF p. 7: 3.2. Tool Library (aea4850e493500e8:p7:55:4e07408562be)": {
+      "section": "55",
+      "pdf_page": 7,
+      "printed_page": "7 of 24"
+    },
+    "56 PDF p. 7: 3.2. Tool Library (aea4850e493500e8:p7:56:be27c7179a61)": {
+      "section": "56",
+      "pdf_page": 7,
+      "printed_page": "7 of 24"
+    },
+    "57 PDF p. 7: 3.2. Tool Library (aea4850e493500e8:p7:57:d0edb26d40e1)": {
+      "section": "57",
+      "pdf_page": 7,
+      "printed_page": "7 of 24"
+    },
+    "58 PDF p. 7: 3.2. Tool Library (aea4850e493500e8:p7:58:93067b7f6fd4)": {
+      "section": "58",
+      "pdf_page": 7,
+      "printed_page": "7 of 24"
+    },
+    "59 PDF p. 7: 3.2. Tool Library (aea4850e493500e8:p7:59:73e06fb35655)": {
+      "section": "59",
+      "pdf_page": 7,
+      "printed_page": "7 of 24"
+    },
+    "60 PDF p. 7: 3.2. Tool Library (aea4850e493500e8:p7:60:4b2edf64bd89)": {
+      "section": "60",
+      "pdf_page": 7,
+      "printed_page": "7 of 24"
+    },
+    "61 PDF p. 7: 3.2. Tool Library (aea4850e493500e8:p7:61:3f38cbf7e521)": {
+      "section": "61",
+      "pdf_page": 7,
+      "printed_page": "7 of 24"
+    },
+    "62 PDF p. 7: 3.2. Tool Library (aea4850e493500e8:p7:62:82d01ce6baf7)": {
+      "section": "62",
+      "pdf_page": 7,
+      "printed_page": "7 of 24"
+    },
+    "63 PDF p. 7: 3.3. Agents and Interaction Protocol (aea4850e493500e8:p7:63:817557bdc9ff)": {
+      "section": "63",
+      "pdf_page": 7,
+      "printed_page": "7 of 24"
+    },
+    "64 PDF p. 7: 3.3.1. Agent Roles (aea4850e493500e8:p7:64:432b60d6bef2)": {
+      "section": "64",
+      "pdf_page": 7,
+      "printed_page": "7 of 24"
+    },
+    "65 PDF p. 7: 3.3.1. Agent Roles (aea4850e493500e8:p7:65:a164b1db0da6)": {
+      "section": "65",
+      "pdf_page": 7,
+      "printed_page": "7 of 24"
+    },
+    "66 PDF p. 7: 3.3.1. Agent Roles (aea4850e493500e8:p7:66:eb4b8d4c16d7)": {
+      "section": "66",
+      "pdf_page": 7,
+      "printed_page": "7 of 24"
+    },
+    "67 PDF p. 7: 3.3.1. Agent Roles (aea4850e493500e8:p7:67:ae3bd501090c)": {
+      "section": "67",
+      "pdf_page": 7,
+      "printed_page": "7 of 24"
+    },
+    "68 PDF p. 7: 3.3.2. Interaction Protocol (aea4850e493500e8:p7:68:558acd2072fa)": {
+      "section": "68",
+      "pdf_page": 7,
+      "printed_page": "7 of 24"
+    },
+    "69 PDF p. 7: 3.3.2. Interaction Protocol (aea4850e493500e8:p7:69:bf568de6395e)": {
+      "section": "69",
+      "pdf_page": 7,
+      "printed_page": "7 of 24"
+    },
+    "70 PDF p. 7: 3.3.2. Interaction Protocol (aea4850e493500e8:p7:70:e8ae3d3aab09)": {
+      "section": "70",
+      "pdf_page": 7,
+      "printed_page": "7 of 24"
+    },
+    "71 PDF p. 7: 3.3.2. Interaction Protocol (aea4850e493500e8:p7:71:103050bcb2f6)": {
+      "section": "71",
+      "pdf_page": 7,
+      "printed_page": "7 of 24"
+    },
+    "72 PDF p. 7: 3.3.2. Interaction Protocol (aea4850e493500e8:p7:72:b1975ae2c58c)": {
+      "section": "72",
+      "pdf_page": 7,
+      "printed_page": "7 of 24"
+    },
+    "73 PDF p. 7: 3.3.2. Interaction Protocol (aea4850e493500e8:p7:73:459519d78870)": {
+      "section": "73",
+      "pdf_page": 7,
+      "printed_page": "7 of 24"
+    },
+    "74 PDF p. 7: 3.3.2. Interaction Protocol (aea4850e493500e8:p7:74:2c8767a9683f)": {
+      "section": "74",
+      "pdf_page": 7,
+      "printed_page": "7 of 24"
+    },
+    "75 PDF p. 7: 3.3.2. Interaction Protocol (aea4850e493500e8:p7:75:7255bfa6e43b)": {
+      "section": "75",
+      "pdf_page": 7,
+      "printed_page": "7 of 24"
+    },
+    "76 PDF p. 7: 3.3.2. Interaction Protocol (aea4850e493500e8:p7:76:1b4a78a3109a)": {
+      "section": "76",
+      "pdf_page": 7,
+      "printed_page": "7 of 24"
+    },
+    "77 PDF p. 7: 3.3.2. Interaction Protocol (aea4850e493500e8:p7:77:da4f68e33412)": {
+      "section": "77",
+      "pdf_page": 7,
+      "printed_page": "7 of 24"
+    },
+    "78 PDF p. 7: 3.3.2. Interaction Protocol (aea4850e493500e8:p7:78:f2b448d777e9)": {
+      "section": "78",
+      "pdf_page": 7,
+      "printed_page": "7 of 24"
+    },
+    "79 PDF p. 7: 3.3.2. Interaction Protocol (aea4850e493500e8:p7:79:8b31f618c356)": {
+      "section": "79",
+      "pdf_page": 7,
+      "printed_page": "7 of 24"
+    },
+    "80 PDF p. 8: 3.3.2. Interaction Protocol (aea4850e493500e8:p8:80:fc7f90120bef)": {
+      "section": "80",
+      "pdf_page": 8,
+      "printed_page": "8 of 24"
+    },
+    "81 PDF p. 8: 3.4. Escalation Rule (aea4850e493500e8:p8:81:100d7bc9bcb1)": {
+      "section": "81",
+      "pdf_page": 8,
+      "printed_page": "8 of 24"
+    },
+    "82 PDF p. 8: 3.4. Escalation Rule (aea4850e493500e8:p8:82:ef1f980a6778)": {
+      "section": "82",
+      "pdf_page": 8,
+      "printed_page": "8 of 24"
+    },
+    "83 PDF p. 8: 3.4. Escalation Rule (aea4850e493500e8:p8:83:69a4b682113a)": {
+      "section": "83",
+      "pdf_page": 8,
+      "printed_page": "8 of 24"
+    },
+    "84 PDF p. 8: 3.4. Escalation Rule (aea4850e493500e8:p8:84:e9ec45286ecf)": {
+      "section": "84",
+      "pdf_page": 8,
+      "printed_page": "8 of 24"
+    },
+    "85 PDF p. 8: 3.4. Escalation Rule (aea4850e493500e8:p8:85:f191b2b43fb1)": {
+      "section": "85",
+      "pdf_page": 8,
+      "printed_page": "8 of 24"
+    },
+    "86 PDF p. 8: 3.4. Escalation Rule (aea4850e493500e8:p8:86:659bcdddef5f)": {
+      "section": "86",
+      "pdf_page": 8,
+      "printed_page": "8 of 24"
+    },
+    "87 PDF p. 8: 3.4. Escalation Rule (aea4850e493500e8:p8:87:166162c122d5)": {
+      "section": "87",
+      "pdf_page": 8,
+      "printed_page": "8 of 24"
+    },
+    "88 PDF p. 8: 3.4. Escalation Rule (aea4850e493500e8:p8:88:2dff2e5da6f6)": {
+      "section": "88",
+      "pdf_page": 8,
+      "printed_page": "8 of 24"
+    },
+    "89 PDF p. 8: 3.4. Escalation Rule (aea4850e493500e8:p8:89:0761e1e5730b)": {
+      "section": "89",
+      "pdf_page": 8,
+      "printed_page": "8 of 24"
+    },
+    "90 PDF p. 9: 3.5. Report Structure and Traceability (aea4850e493500e8:p9:90:12c5d0119c43)": {
+      "section": "90",
+      "pdf_page": 9,
+      "printed_page": "9 of 24"
+    },
+    "91 PDF p. 9: 4. Materials and Methods (aea4850e493500e8:p9:91:c857b9a83145)": {
+      "section": "91",
+      "pdf_page": 9,
+      "printed_page": "9 of 24"
+    },
+    "92 PDF p. 9: 4.1. Datasets and Case Construction (aea4850e493500e8:p9:92:89702deae375)": {
+      "section": "92",
+      "pdf_page": 9,
+      "printed_page": "9 of 24"
+    },
+    "93 PDF p. 9: 4.1. Datasets and Case Construction (aea4850e493500e8:p9:93:194c43eb374a)": {
+      "section": "93",
+      "pdf_page": 9,
+      "printed_page": "9 of 24"
+    },
+    "94 PDF p. 9: 4.1. Datasets and Case Construction (aea4850e493500e8:p9:94:b1a78b1af682)": {
+      "section": "94",
+      "pdf_page": 9,
+      "printed_page": "9 of 24"
+    },
+    "95 PDF p. 9: 4.1. Datasets and Case Construction (aea4850e493500e8:p9:95:684e01727b10)": {
+      "section": "95",
+      "pdf_page": 9,
+      "printed_page": "9 of 24"
+    },
+    "96 PDF p. 9: 4.1. Datasets and Case Construction (aea4850e493500e8:p9:96:5a6e9738f401)": {
+      "section": "96",
+      "pdf_page": 9,
+      "printed_page": "9 of 24"
+    },
+    "97 PDF p. 9: 4.1. Datasets and Case Construction (aea4850e493500e8:p9:97:ac75db56b854)": {
+      "section": "97",
+      "pdf_page": 9,
+      "printed_page": "9 of 24"
+    },
+    "98 PDF p. 9: 4.1. Datasets and Case Construction (aea4850e493500e8:p9:98:aa4bc22fd347)": {
+      "section": "98",
+      "pdf_page": 9,
+      "printed_page": "9 of 24"
+    },
+    "99 PDF p. 9: 4.1. Datasets and Case Construction (aea4850e493500e8:p9:99:bd0b1652f8c3)": {
+      "section": "99",
+      "pdf_page": 9,
+      "printed_page": "9 of 24"
+    },
+    "100 PDF p. 9: 4.1. Datasets and Case Construction (aea4850e493500e8:p9:100:925fa4db26b3)": {
+      "section": "100",
+      "pdf_page": 9,
+      "printed_page": "9 of 24"
+    },
+    "101 PDF p. 9: 4.2. Data Split and Test Groups (aea4850e493500e8:p9:101:107c3c5426eb)": {
+      "section": "101",
+      "pdf_page": 9,
+      "printed_page": "9 of 24"
+    },
+    "102 PDF p. 9: 4.2. Data Split and Test Groups (aea4850e493500e8:p9:102:baff19c17b5d)": {
+      "section": "102",
+      "pdf_page": 9,
+      "printed_page": "9 of 24"
+    },
+    "103 PDF p. 9: 4.2. Data Split and Test Groups (aea4850e493500e8:p9:103:091045cd92d4)": {
+      "section": "103",
+      "pdf_page": 9,
+      "printed_page": "9 of 24"
+    },
+    "104 PDF p. 9: 4.2. Data Split and Test Groups (aea4850e493500e8:p9:104:e926912fd474)": {
+      "section": "104",
+      "pdf_page": 9,
+      "printed_page": "9 of 24"
+    },
+    "105 PDF p. 9: 4.2. Data Split and Test Groups (aea4850e493500e8:p9:105:d3006dde9bfc)": {
+      "section": "105",
+      "pdf_page": 9,
+      "printed_page": "9 of 24"
+    },
+    "106 PDF p. 10: 4.2. Data Split and Test Groups (aea4850e493500e8:p10:106:6f9e2f33697b)": {
+      "section": "106",
+      "pdf_page": 10,
+      "printed_page": "10 of 24"
+    },
+    "107 PDF p. 10: 4.3. Compared Systems and Ablation Variants (aea4850e493500e8:p10:107:ed71a02b2111)": {
+      "section": "107",
+      "pdf_page": 10,
+      "printed_page": "10 of 24"
+    },
+    "108 PDF p. 10: 4.3. Compared Systems and Ablation Variants (aea4850e493500e8:p10:108:ac7b9ce5bdc5)": {
+      "section": "108",
+      "pdf_page": 10,
+      "printed_page": "10 of 24"
+    },
+    "109 PDF p. 10: 4.3. Compared Systems and Ablation Variants (aea4850e493500e8:p10:109:9f15456f69ca)": {
+      "section": "109",
+      "pdf_page": 10,
+      "printed_page": "10 of 24"
+    },
+    "110 PDF p. 10: 4.3. Compared Systems and Ablation Variants (aea4850e493500e8:p10:110:0c46dfec713e)": {
+      "section": "110",
+      "pdf_page": 10,
+      "printed_page": "10 of 24"
+    },
+    "111 PDF p. 10: 4.3. Compared Systems and Ablation Variants (aea4850e493500e8:p10:111:152a0d68e8ed)": {
+      "section": "111",
+      "pdf_page": 10,
+      "printed_page": "10 of 24"
+    },
+    "112 PDF p. 10: 4.3. Compared Systems and Ablation Variants (aea4850e493500e8:p10:112:11a277064f40)": {
+      "section": "112",
+      "pdf_page": 10,
+      "printed_page": "10 of 24"
+    },
+    "113 PDF p. 10: 4.4. Implementation Details (aea4850e493500e8:p10:113:1269f99cbd01)": {
+      "section": "113",
+      "pdf_page": 10,
+      "printed_page": "10 of 24"
+    },
+    "114 PDF p. 11: 4.4. Implementation Details (aea4850e493500e8:p11:114:b29ea1aacea7)": {
+      "section": "114",
+      "pdf_page": 11,
+      "printed_page": "11 of 24"
+    },
+    "115 PDF p. 11: 4.4. Implementation Details (aea4850e493500e8:p11:115:aa257700038e)": {
+      "section": "115",
+      "pdf_page": 11,
+      "printed_page": "11 of 24"
+    },
+    "116 PDF p. 11: 4.4. Implementation Details (aea4850e493500e8:p11:116:03981edb174c)": {
+      "section": "116",
+      "pdf_page": 11,
+      "printed_page": "11 of 24"
+    },
+    "117 PDF p. 11: 4.4. Implementation Details (aea4850e493500e8:p11:117:d76d4491345b)": {
+      "section": "117",
+      "pdf_page": 11,
+      "printed_page": "11 of 24"
+    },
+    "118 PDF p. 11: 4.4. Implementation Details (aea4850e493500e8:p11:118:ee4012af66c5)": {
+      "section": "118",
+      "pdf_page": 11,
+      "printed_page": "11 of 24"
+    },
+    "119 PDF p. 11: 4.4. Implementation Details (aea4850e493500e8:p11:119:c43b0f231590)": {
+      "section": "119",
+      "pdf_page": 11,
+      "printed_page": "11 of 24"
+    },
+    "120 PDF p. 11: 4.5. Evaluation Metrics and Statistical Tests (aea4850e493500e8:p11:120:e822956e116a)": {
+      "section": "120",
+      "pdf_page": 11,
+      "printed_page": "11 of 24"
+    },
+    "121 PDF p. 11: 4.5. Evaluation Metrics and Statistical Tests (aea4850e493500e8:p11:121:26b9705aae80)": {
+      "section": "121",
+      "pdf_page": 11,
+      "printed_page": "11 of 24"
+    },
+    "122 PDF p. 11: 4.5. Evaluation Metrics and Statistical Tests (aea4850e493500e8:p11:122:75c8ef75039c)": {
+      "section": "122",
+      "pdf_page": 11,
+      "printed_page": "11 of 24"
+    },
+    "123 PDF p. 11: 4.5. Evaluation Metrics and Statistical Tests (aea4850e493500e8:p11:123:b697432a463d)": {
+      "section": "123",
+      "pdf_page": 11,
+      "printed_page": "11 of 24"
+    },
+    "124 PDF p. 11: 4.5. Evaluation Metrics and Statistical Tests (aea4850e493500e8:p11:124:42ed71458850)": {
+      "section": "124",
+      "pdf_page": 11,
+      "printed_page": "11 of 24"
+    },
+    "125 PDF p. 11: 4.5. Evaluation Metrics and Statistical Tests (aea4850e493500e8:p11:125:f52a7b70ec37)": {
+      "section": "125",
+      "pdf_page": 11,
+      "printed_page": "11 of 24"
+    },
+    "126 PDF p. 11: 4.5. Evaluation Metrics and Statistical Tests (aea4850e493500e8:p11:126:26d258f391f1)": {
+      "section": "126",
+      "pdf_page": 11,
+      "printed_page": "11 of 24"
+    },
+    "127 PDF p. 11: 4.5. Evaluation Metrics and Statistical Tests (aea4850e493500e8:p11:127:e2d0d1e93bb0)": {
+      "section": "127",
+      "pdf_page": 11,
+      "printed_page": "11 of 24"
+    },
+    "128 PDF p. 11: 4.5. Evaluation Metrics and Statistical Tests (aea4850e493500e8:p11:128:2d25d265420b)": {
+      "section": "128",
+      "pdf_page": 11,
+      "printed_page": "11 of 24"
+    },
+    "129 PDF p. 11: 4.5. Evaluation Metrics and Statistical Tests (aea4850e493500e8:p11:129:be27c7179a61)": {
+      "section": "129",
+      "pdf_page": 11,
+      "printed_page": "11 of 24"
+    },
+    "130 PDF p. 11: 4.5. Evaluation Metrics and Statistical Tests (aea4850e493500e8:p11:130:3762bf925b6f)": {
+      "section": "130",
+      "pdf_page": 11,
+      "printed_page": "11 of 24"
+    },
+    "131 PDF p. 11: 4.5. Evaluation Metrics and Statistical Tests (aea4850e493500e8:p11:131:c4d1d157fa79)": {
+      "section": "131",
+      "pdf_page": 11,
+      "printed_page": "11 of 24"
+    },
+    "132 PDF p. 11: 4.5. Evaluation Metrics and Statistical Tests (aea4850e493500e8:p11:132:49540e9927f9)": {
+      "section": "132",
+      "pdf_page": 11,
+      "printed_page": "11 of 24"
+    },
+    "133 PDF p. 11: 4.5. Evaluation Metrics and Statistical Tests (aea4850e493500e8:p11:133:6baf944782fa)": {
+      "section": "133",
+      "pdf_page": 11,
+      "printed_page": "11 of 24"
+    },
+    "134 PDF p. 12: 4.5. Evaluation Metrics and Statistical Tests (aea4850e493500e8:p12:134:59fa6022c620)": {
+      "section": "134",
+      "pdf_page": 12,
+      "printed_page": "12 of 24"
+    },
+    "135 PDF p. 12: 4.5. Evaluation Metrics and Statistical Tests (aea4850e493500e8:p12:135:e4d79f849d64)": {
+      "section": "135",
+      "pdf_page": 12,
+      "printed_page": "12 of 24"
+    },
+    "136 PDF p. 12: 4.5. Evaluation Metrics and Statistical Tests (aea4850e493500e8:p12:136:06af35dd18e8)": {
+      "section": "136",
+      "pdf_page": 12,
+      "printed_page": "12 of 24"
+    },
+    "137 PDF p. 12: 4.5. Evaluation Metrics and Statistical Tests (aea4850e493500e8:p12:137:0857b107b394)": {
+      "section": "137",
+      "pdf_page": 12,
+      "printed_page": "12 of 24"
+    },
+    "138 PDF p. 12: 4.5. Evaluation Metrics and Statistical Tests (aea4850e493500e8:p12:138:26cb972273f1)": {
+      "section": "138",
+      "pdf_page": 12,
+      "printed_page": "12 of 24"
+    },
+    "139 PDF p. 12: 4.5. Evaluation Metrics and Statistical Tests (aea4850e493500e8:p12:139:5f1498fb2591)": {
+      "section": "139",
+      "pdf_page": 12,
+      "printed_page": "12 of 24"
+    },
+    "140 PDF p. 12: 4.5. Evaluation Metrics and Statistical Tests (aea4850e493500e8:p12:140:45e0ae90969b)": {
+      "section": "140",
+      "pdf_page": 12,
+      "printed_page": "12 of 24"
+    },
+    "141 PDF p. 12: 4.5. Evaluation Metrics and Statistical Tests (aea4850e493500e8:p12:141:8ec2467a7530)": {
+      "section": "141",
+      "pdf_page": 12,
+      "printed_page": "12 of 24"
+    },
+    "142 PDF p. 12: 4.5. Evaluation Metrics and Statistical Tests (aea4850e493500e8:p12:142:14f646037ffd)": {
+      "section": "142",
+      "pdf_page": 12,
+      "printed_page": "12 of 24"
+    },
+    "143 PDF p. 12: 4.5. Evaluation Metrics and Statistical Tests (aea4850e493500e8:p12:143:d67d1aa935ba)": {
+      "section": "143",
+      "pdf_page": 12,
+      "printed_page": "12 of 24"
+    },
+    "144 PDF p. 12: 4.5. Evaluation Metrics and Statistical Tests (aea4850e493500e8:p12:144:2a3cd4221ab5)": {
+      "section": "144",
+      "pdf_page": 12,
+      "printed_page": "12 of 24"
+    },
+    "145 PDF p. 12: 4.5. Evaluation Metrics and Statistical Tests (aea4850e493500e8:p12:145:6b37722c0d96)": {
+      "section": "145",
+      "pdf_page": 12,
+      "printed_page": "12 of 24"
+    },
+    "146 PDF p. 12: 4.5. Evaluation Metrics and Statistical Tests (aea4850e493500e8:p12:146:21b4e5c0bcc7)": {
+      "section": "146",
+      "pdf_page": 12,
+      "printed_page": "12 of 24"
+    },
+    "147 PDF p. 12: 4.5. Evaluation Metrics and Statistical Tests (aea4850e493500e8:p12:147:0803a894c8e1)": {
+      "section": "147",
+      "pdf_page": 12,
+      "printed_page": "12 of 24"
+    },
+    "148 PDF p. 12: 4.5. Evaluation Metrics and Statistical Tests (aea4850e493500e8:p12:148:c9015bf494a6)": {
+      "section": "148",
+      "pdf_page": 12,
+      "printed_page": "12 of 24"
+    },
+    "149 PDF p. 12: 4.5. Evaluation Metrics and Statistical Tests (aea4850e493500e8:p12:149:f22642822850)": {
+      "section": "149",
+      "pdf_page": 12,
+      "printed_page": "12 of 24"
+    },
+    "150 PDF p. 12: 4.5. Evaluation Metrics and Statistical Tests (aea4850e493500e8:p12:150:bbd605f84ea8)": {
+      "section": "150",
+      "pdf_page": 12,
+      "printed_page": "12 of 24"
+    },
+    "151 PDF p. 12: 4.5. Evaluation Metrics and Statistical Tests (aea4850e493500e8:p12:151:4ab05a6b19b2)": {
+      "section": "151",
+      "pdf_page": 12,
+      "printed_page": "12 of 24"
+    },
+    "152 PDF p. 12: 5. Results (aea4850e493500e8:p12:152:d9ff449547a4)": {
+      "section": "152",
+      "pdf_page": 12,
+      "printed_page": "12 of 24"
+    },
+    "153 PDF p. 12: 5.1. Diagnostic Performance and Decision Cost (aea4850e493500e8:p12:153:9c9cea7768f3)": {
+      "section": "153",
+      "pdf_page": 12,
+      "printed_page": "12 of 24"
+    },
+    "154 PDF p. 12: 5.1. Diagnostic Performance and Decision Cost (aea4850e493500e8:p12:154:cc08561d5e78)": {
+      "section": "154",
+      "pdf_page": 12,
+      "printed_page": "12 of 24"
+    },
+    "155 PDF p. 12: 5.1. Diagnostic Performance and Decision Cost (aea4850e493500e8:p12:155:f6a95c94020e)": {
+      "section": "155",
+      "pdf_page": 12,
+      "printed_page": "12 of 24"
+    },
+    "156 PDF p. 12: 5.1. Diagnostic Performance and Decision Cost (aea4850e493500e8:p12:156:ffc94a320215)": {
+      "section": "156",
+      "pdf_page": 12,
+      "printed_page": "12 of 24"
+    },
+    "157 PDF p. 12: 5.1. Diagnostic Performance and Decision Cost (aea4850e493500e8:p12:157:4146a1020a75)": {
+      "section": "157",
+      "pdf_page": 12,
+      "printed_page": "12 of 24"
+    },
+    "158 PDF p. 12: 5.1. Diagnostic Performance and Decision Cost (aea4850e493500e8:p12:158:95dce491a8a9)": {
+      "section": "158",
+      "pdf_page": 12,
+      "printed_page": "12 of 24"
+    },
+    "159 PDF p. 12: 5.1. Diagnostic Performance and Decision Cost (aea4850e493500e8:p12:159:2b10ef4012e3)": {
+      "section": "159",
+      "pdf_page": 12,
+      "printed_page": "12 of 24"
+    },
+    "160 PDF p. 12: 5.1. Diagnostic Performance and Decision Cost (aea4850e493500e8:p12:160:123c4311eb99)": {
+      "section": "160",
+      "pdf_page": 12,
+      "printed_page": "12 of 24"
+    },
+    "161 PDF p. 12: 5.1. Diagnostic Performance and Decision Cost (aea4850e493500e8:p12:161:bb2dcab27223)": {
+      "section": "161",
+      "pdf_page": 12,
+      "printed_page": "12 of 24"
+    },
+    "162 PDF p. 12: 5.1. Diagnostic Performance and Decision Cost (aea4850e493500e8:p12:162:aa2414ea2f86)": {
+      "section": "162",
+      "pdf_page": 12,
+      "printed_page": "12 of 24"
+    },
+    "163 PDF p. 12: 5.1. Diagnostic Performance and Decision Cost (aea4850e493500e8:p12:163:db3ab6156be8)": {
+      "section": "163",
+      "pdf_page": 12,
+      "printed_page": "12 of 24"
+    },
+    "164 PDF p. 12: 5.1. Diagnostic Performance and Decision Cost (aea4850e493500e8:p12:164:8ea911e00582)": {
+      "section": "164",
+      "pdf_page": 12,
+      "printed_page": "12 of 24"
+    },
+    "165 PDF p. 12: 5.1. Diagnostic Performance and Decision Cost (aea4850e493500e8:p12:165:d9994aa03815)": {
+      "section": "165",
+      "pdf_page": 12,
+      "printed_page": "12 of 24"
+    },
+    "166 PDF p. 13: 5.1. Diagnostic Performance and Decision Cost (aea4850e493500e8:p13:166:76c43b852d2f)": {
+      "section": "166",
+      "pdf_page": 13,
+      "printed_page": "13 of 24"
+    },
+    "167 PDF p. 13: 5.1. Diagnostic Performance and Decision Cost (aea4850e493500e8:p13:167:e3b94bf8cef0)": {
+      "section": "167",
+      "pdf_page": 13,
+      "printed_page": "13 of 24"
+    },
+    "168 PDF p. 13: 5.1. Diagnostic Performance and Decision Cost (aea4850e493500e8:p13:168:f993a9126c17)": {
+      "section": "168",
+      "pdf_page": 13,
+      "printed_page": "13 of 24"
+    },
+    "169 PDF p. 13: 5.1. Diagnostic Performance and Decision Cost (aea4850e493500e8:p13:169:df9748dd98fb)": {
+      "section": "169",
+      "pdf_page": 13,
+      "printed_page": "13 of 24"
+    },
+    "170 PDF p. 13: 5.1. Diagnostic Performance and Decision Cost (aea4850e493500e8:p13:170:a983eb59c6d1)": {
+      "section": "170",
+      "pdf_page": 13,
+      "printed_page": "13 of 24"
+    },
+    "171 PDF p. 13: 5.1. Diagnostic Performance and Decision Cost (aea4850e493500e8:p13:171:dd421f27c1fb)": {
+      "section": "171",
+      "pdf_page": 13,
+      "printed_page": "13 of 24"
+    },
+    "172 PDF p. 13: 5.1. Diagnostic Performance and Decision Cost (aea4850e493500e8:p13:172:7d27fb1836ac)": {
+      "section": "172",
+      "pdf_page": 13,
+      "printed_page": "13 of 24"
+    },
+    "173 PDF p. 13: 5.1. Diagnostic Performance and Decision Cost (aea4850e493500e8:p13:173:668f9cc49531)": {
+      "section": "173",
+      "pdf_page": 13,
+      "printed_page": "13 of 24"
+    },
+    "174 PDF p. 13: 5.1. Diagnostic Performance and Decision Cost (aea4850e493500e8:p13:174:4a2b93e6650d)": {
+      "section": "174",
+      "pdf_page": 13,
+      "printed_page": "13 of 24"
+    },
+    "175 PDF p. 13: 5.1. Diagnostic Performance and Decision Cost (aea4850e493500e8:p13:175:18b549a9b238)": {
+      "section": "175",
+      "pdf_page": 13,
+      "printed_page": "13 of 24"
+    },
+    "176 PDF p. 13: 5.1. Diagnostic Performance and Decision Cost (aea4850e493500e8:p13:176:779b2419e8aa)": {
+      "section": "176",
+      "pdf_page": 13,
+      "printed_page": "13 of 24"
+    },
+    "177 PDF p. 13: 5.1. Diagnostic Performance and Decision Cost (aea4850e493500e8:p13:177:1cfa684887f4)": {
+      "section": "177",
+      "pdf_page": 13,
+      "printed_page": "13 of 24"
+    },
+    "178 PDF p. 13: 5.1. Diagnostic Performance and Decision Cost (aea4850e493500e8:p13:178:c499be53f8db)": {
+      "section": "178",
+      "pdf_page": 13,
+      "printed_page": "13 of 24"
+    },
+    "179 PDF p. 13: 5.1. Diagnostic Performance and Decision Cost (aea4850e493500e8:p13:179:ca8a2b484194)": {
+      "section": "179",
+      "pdf_page": 13,
+      "printed_page": "13 of 24"
+    },
+    "180 PDF p. 13: 5.1. Diagnostic Performance and Decision Cost (aea4850e493500e8:p13:180:6ad4182884b6)": {
+      "section": "180",
+      "pdf_page": 13,
+      "printed_page": "13 of 24"
+    },
+    "181 PDF p. 13: 5.1. Diagnostic Performance and Decision Cost (aea4850e493500e8:p13:181:2bbee8addc77)": {
+      "section": "181",
+      "pdf_page": 13,
+      "printed_page": "13 of 24"
+    },
+    "182 PDF p. 13: 5.1. Diagnostic Performance and Decision Cost (aea4850e493500e8:p13:182:f5cb9a790c8d)": {
+      "section": "182",
+      "pdf_page": 13,
+      "printed_page": "13 of 24"
+    },
+    "183 PDF p. 13: 5.1. Diagnostic Performance and Decision Cost (aea4850e493500e8:p13:183:3ddf47594798)": {
+      "section": "183",
+      "pdf_page": 13,
+      "printed_page": "13 of 24"
+    },
+    "184 PDF p. 13: 5.1. Diagnostic Performance and Decision Cost (aea4850e493500e8:p13:184:29ba99cd971f)": {
+      "section": "184",
+      "pdf_page": 13,
+      "printed_page": "13 of 24"
+    },
+    "185 PDF p. 13: 5.1. Diagnostic Performance and Decision Cost (aea4850e493500e8:p13:185:4bde561b4301)": {
+      "section": "185",
+      "pdf_page": 13,
+      "printed_page": "13 of 24"
+    },
+    "186 PDF p. 13: 5.1. Diagnostic Performance and Decision Cost (aea4850e493500e8:p13:186:f94967fdb386)": {
+      "section": "186",
+      "pdf_page": 13,
+      "printed_page": "13 of 24"
+    },
+    "187 PDF p. 13: 5.1. Diagnostic Performance and Decision Cost (aea4850e493500e8:p13:187:cff3997fb56e)": {
+      "section": "187",
+      "pdf_page": 13,
+      "printed_page": "13 of 24"
+    },
+    "188 PDF p. 14: 5.1. Diagnostic Performance and Decision Cost (aea4850e493500e8:p14:188:3dd8193f2c75)": {
+      "section": "188",
+      "pdf_page": 14,
+      "printed_page": "14 of 24"
+    },
+    "189 PDF p. 14: 5.1. Diagnostic Performance and Decision Cost (aea4850e493500e8:p14:189:0ae14a6a7c47)": {
+      "section": "189",
+      "pdf_page": 14,
+      "printed_page": "14 of 24"
+    },
+    "190 PDF p. 14: 5.1. Diagnostic Performance and Decision Cost (aea4850e493500e8:p14:190:23d76d050281)": {
+      "section": "190",
+      "pdf_page": 14,
+      "printed_page": "14 of 24"
+    },
+    "191 PDF p. 14: 5.1. Diagnostic Performance and Decision Cost (aea4850e493500e8:p14:191:61698e1d5b73)": {
+      "section": "191",
+      "pdf_page": 14,
+      "printed_page": "14 of 24"
+    },
+    "192 PDF p. 14: 5.1. Diagnostic Performance and Decision Cost (aea4850e493500e8:p14:192:911fa667a05b)": {
+      "section": "192",
+      "pdf_page": 14,
+      "printed_page": "14 of 24"
+    },
+    "193 PDF p. 14: 5.1. Diagnostic Performance and Decision Cost (aea4850e493500e8:p14:193:e367fe388c62)": {
+      "section": "193",
+      "pdf_page": 14,
+      "printed_page": "14 of 24"
+    },
+    "194 PDF p. 14: 5.1. Diagnostic Performance and Decision Cost (aea4850e493500e8:p14:194:b1c148e4961f)": {
+      "section": "194",
+      "pdf_page": 14,
+      "printed_page": "14 of 24"
+    },
+    "195 PDF p. 14: 5.1. Diagnostic Performance and Decision Cost (aea4850e493500e8:p14:195:92c0a5340d6c)": {
+      "section": "195",
+      "pdf_page": 14,
+      "printed_page": "14 of 24"
+    },
+    "196 PDF p. 14: 5.1. Diagnostic Performance and Decision Cost (aea4850e493500e8:p14:196:7860f7a5f69d)": {
+      "section": "196",
+      "pdf_page": 14,
+      "printed_page": "14 of 24"
+    },
+    "197 PDF p. 14: 5.1. Diagnostic Performance and Decision Cost (aea4850e493500e8:p14:197:f56ab04500cb)": {
+      "section": "197",
+      "pdf_page": 14,
+      "printed_page": "14 of 24"
+    },
+    "198 PDF p. 14: 5.1. Diagnostic Performance and Decision Cost (aea4850e493500e8:p14:198:0b536d22f1df)": {
+      "section": "198",
+      "pdf_page": 14,
+      "printed_page": "14 of 24"
+    },
+    "199 PDF p. 14: 5.1. Diagnostic Performance and Decision Cost (aea4850e493500e8:p14:199:fc02ce42bbc5)": {
+      "section": "199",
+      "pdf_page": 14,
+      "printed_page": "14 of 24"
+    },
+    "200 PDF p. 14: 5.1. Diagnostic Performance and Decision Cost (aea4850e493500e8:p14:200:b87bbd74931c)": {
+      "section": "200",
+      "pdf_page": 14,
+      "printed_page": "14 of 24"
+    },
+    "201 PDF p. 14: 5.1. Diagnostic Performance and Decision Cost (aea4850e493500e8:p14:201:6ee778455b3d)": {
+      "section": "201",
+      "pdf_page": 14,
+      "printed_page": "14 of 24"
+    },
+    "202 PDF p. 14: 5.1. Diagnostic Performance and Decision Cost (aea4850e493500e8:p14:202:50554acceab0)": {
+      "section": "202",
+      "pdf_page": 14,
+      "printed_page": "14 of 24"
+    },
+    "203 PDF p. 14: 5.1. Diagnostic Performance and Decision Cost (aea4850e493500e8:p14:203:2677b321f7c8)": {
+      "section": "203",
+      "pdf_page": 14,
+      "printed_page": "14 of 24"
+    },
+    "204 PDF p. 14: 5.1. Diagnostic Performance and Decision Cost (aea4850e493500e8:p14:204:8013ee542925)": {
+      "section": "204",
+      "pdf_page": 14,
+      "printed_page": "14 of 24"
+    },
+    "205 PDF p. 14: 5.1. Diagnostic Performance and Decision Cost (aea4850e493500e8:p14:205:e38caa093cc3)": {
+      "section": "205",
+      "pdf_page": 14,
+      "printed_page": "14 of 24"
+    },
+    "206 PDF p. 14: 5.1. Diagnostic Performance and Decision Cost (aea4850e493500e8:p14:206:2f8817b2191f)": {
+      "section": "206",
+      "pdf_page": 14,
+      "printed_page": "14 of 24"
+    },
+    "207 PDF p. 14: 5.1. Diagnostic Performance and Decision Cost (aea4850e493500e8:p14:207:ba203bdf2b12)": {
+      "section": "207",
+      "pdf_page": 14,
+      "printed_page": "14 of 24"
+    },
+    "208 PDF p. 14: 5.1. Diagnostic Performance and Decision Cost (aea4850e493500e8:p14:208:1aa41de96921)": {
+      "section": "208",
+      "pdf_page": 14,
+      "printed_page": "14 of 24"
+    },
+    "209 PDF p. 14: 5.1. Diagnostic Performance and Decision Cost (aea4850e493500e8:p14:209:626a58973934)": {
+      "section": "209",
+      "pdf_page": 14,
+      "printed_page": "14 of 24"
+    },
+    "210 PDF p. 14: 5.1. Diagnostic Performance and Decision Cost (aea4850e493500e8:p14:210:96faaf5a1972)": {
+      "section": "210",
+      "pdf_page": 14,
+      "printed_page": "14 of 24"
+    },
+    "211 PDF p. 14: 5.1. Diagnostic Performance and Decision Cost (aea4850e493500e8:p14:211:4b3ca7396309)": {
+      "section": "211",
+      "pdf_page": 14,
+      "printed_page": "14 of 24"
+    },
+    "212 PDF p. 14: 5.2. Grounding of Values, Decisions and Statements (aea4850e493500e8:p14:212:c7d2130bbe2a)": {
+      "section": "212",
+      "pdf_page": 14,
+      "printed_page": "14 of 24"
+    },
+    "213 PDF p. 14: 5.2. Grounding of Values, Decisions and Statements (aea4850e493500e8:p14:213:3cb8de8ed545)": {
+      "section": "213",
+      "pdf_page": 14,
+      "printed_page": "14 of 24"
+    },
+    "214 PDF p. 14: 5.2. Grounding of Values, Decisions and Statements (aea4850e493500e8:p14:214:64222ef37388)": {
+      "section": "214",
+      "pdf_page": 14,
+      "printed_page": "14 of 24"
+    },
+    "215 PDF p. 14: 5.2. Grounding of Values, Decisions and Statements (aea4850e493500e8:p14:215:812ec6e3e066)": {
+      "section": "215",
+      "pdf_page": 14,
+      "printed_page": "14 of 24"
+    },
+    "216 PDF p. 14: 5.2. Grounding of Values, Decisions and Statements (aea4850e493500e8:p14:216:7d2fe42b5a23)": {
+      "section": "216",
+      "pdf_page": 14,
+      "printed_page": "14 of 24"
+    },
+    "217 PDF p. 14: 5.2. Grounding of Values, Decisions and Statements (aea4850e493500e8:p14:217:0fd33c96779e)": {
+      "section": "217",
+      "pdf_page": 14,
+      "printed_page": "14 of 24"
+    },
+    "218 PDF p. 14: 5.2. Grounding of Values, Decisions and Statements (aea4850e493500e8:p14:218:8ec613564bf7)": {
+      "section": "218",
+      "pdf_page": 14,
+      "printed_page": "14 of 24"
+    },
+    "219 PDF p. 14: 5.2. Grounding of Values, Decisions and Statements (aea4850e493500e8:p14:219:949b69332be1)": {
+      "section": "219",
+      "pdf_page": 14,
+      "printed_page": "14 of 24"
+    },
+    "220 PDF p. 15: 5.2. Grounding of Values, Decisions and Statements (aea4850e493500e8:p15:220:1fe2902669ff)": {
+      "section": "220",
+      "pdf_page": 15,
+      "printed_page": "15 of 24"
+    },
+    "221 PDF p. 15: 5.2. Grounding of Values, Decisions and Statements (aea4850e493500e8:p15:221:2a8cbe7789a7)": {
+      "section": "221",
+      "pdf_page": 15,
+      "printed_page": "15 of 24"
+    },
+    "222 PDF p. 15: 5.2. Grounding of Values, Decisions and Statements (aea4850e493500e8:p15:222:e7351ab898b7)": {
+      "section": "222",
+      "pdf_page": 15,
+      "printed_page": "15 of 24"
+    },
+    "223 PDF p. 15: 5.2. Grounding of Values, Decisions and Statements (aea4850e493500e8:p15:223:0e8763a5db5c)": {
+      "section": "223",
+      "pdf_page": 15,
+      "printed_page": "15 of 24"
+    },
+    "224 PDF p. 15: 5.2. Grounding of Values, Decisions and Statements (aea4850e493500e8:p15:224:b3e4ef33d72e)": {
+      "section": "224",
+      "pdf_page": 15,
+      "printed_page": "15 of 24"
+    },
+    "225 PDF p. 15: 5.2. Grounding of Values, Decisions and Statements (aea4850e493500e8:p15:225:0135c344ded6)": {
+      "section": "225",
+      "pdf_page": 15,
+      "printed_page": "15 of 24"
+    },
+    "226 PDF p. 15: 5.2. Grounding of Values, Decisions and Statements (aea4850e493500e8:p15:226:3998995655aa)": {
+      "section": "226",
+      "pdf_page": 15,
+      "printed_page": "15 of 24"
+    },
+    "227 PDF p. 15: 5.2. Grounding of Values, Decisions and Statements (aea4850e493500e8:p15:227:7d0159fab9f0)": {
+      "section": "227",
+      "pdf_page": 15,
+      "printed_page": "15 of 24"
+    },
+    "228 PDF p. 15: 5.2. Grounding of Values, Decisions and Statements (aea4850e493500e8:p15:228:836d3bacb982)": {
+      "section": "228",
+      "pdf_page": 15,
+      "printed_page": "15 of 24"
+    },
+    "229 PDF p. 15: 5.2. Grounding of Values, Decisions and Statements (aea4850e493500e8:p15:229:de5fd6740119)": {
+      "section": "229",
+      "pdf_page": 15,
+      "printed_page": "15 of 24"
+    },
+    "230 PDF p. 15: 5.2. Grounding of Values, Decisions and Statements (aea4850e493500e8:p15:230:539d0341a1e0)": {
+      "section": "230",
+      "pdf_page": 15,
+      "printed_page": "15 of 24"
+    },
+    "231 PDF p. 15: 5.2. Grounding of Values, Decisions and Statements (aea4850e493500e8:p15:231:198295d6fb34)": {
+      "section": "231",
+      "pdf_page": 15,
+      "printed_page": "15 of 24"
+    },
+    "232 PDF p. 15: 5.2. Grounding of Values, Decisions and Statements (aea4850e493500e8:p15:232:7b4f797716bd)": {
+      "section": "232",
+      "pdf_page": 15,
+      "printed_page": "15 of 24"
+    },
+    "233 PDF p. 15: 5.2. Grounding of Values, Decisions and Statements (aea4850e493500e8:p15:233:95864581c9c1)": {
+      "section": "233",
+      "pdf_page": 15,
+      "printed_page": "15 of 24"
+    },
+    "234 PDF p. 15: 5.2. Grounding of Values, Decisions and Statements (aea4850e493500e8:p15:234:462e24950057)": {
+      "section": "234",
+      "pdf_page": 15,
+      "printed_page": "15 of 24"
+    },
+    "235 PDF p. 15: 5.2. Grounding of Values, Decisions and Statements (aea4850e493500e8:p15:235:7f107a010581)": {
+      "section": "235",
+      "pdf_page": 15,
+      "printed_page": "15 of 24"
+    },
+    "236 PDF p. 15: 5.2. Grounding of Values, Decisions and Statements (aea4850e493500e8:p15:236:f3bc558373dd)": {
+      "section": "236",
+      "pdf_page": 15,
+      "printed_page": "15 of 24"
+    },
+    "237 PDF p. 15: 5.3. Robustness Under Distribution Shift (aea4850e493500e8:p15:237:317fbbe43a40)": {
+      "section": "237",
+      "pdf_page": 15,
+      "printed_page": "15 of 24"
+    },
+    "238 PDF p. 15: 5.3. Robustness Under Distribution Shift (aea4850e493500e8:p15:238:db9a443bf951)": {
+      "section": "238",
+      "pdf_page": 15,
+      "printed_page": "15 of 24"
+    },
+    "239 PDF p. 15: 5.3. Robustness Under Distribution Shift (aea4850e493500e8:p15:239:0657269352a5)": {
+      "section": "239",
+      "pdf_page": 15,
+      "printed_page": "15 of 24"
+    },
+    "240 PDF p. 16: 5.3. Robustness Under Distribution Shift (aea4850e493500e8:p16:240:e0dfefe31d2b)": {
+      "section": "240",
+      "pdf_page": 16,
+      "printed_page": "16 of 24"
+    },
+    "241 PDF p. 16: 5.3. Robustness Under Distribution Shift (aea4850e493500e8:p16:241:8d445fb2c23b)": {
+      "section": "241",
+      "pdf_page": 16,
+      "printed_page": "16 of 24"
+    },
+    "242 PDF p. 16: 5.3. Robustness Under Distribution Shift (aea4850e493500e8:p16:242:3fc0d13d1087)": {
+      "section": "242",
+      "pdf_page": 16,
+      "printed_page": "16 of 24"
+    },
+    "243 PDF p. 16: 5.3. Robustness Under Distribution Shift (aea4850e493500e8:p16:243:29695e42b559)": {
+      "section": "243",
+      "pdf_page": 16,
+      "printed_page": "16 of 24"
+    },
+    "244 PDF p. 16: 5.3. Robustness Under Distribution Shift (aea4850e493500e8:p16:244:270c520c371d)": {
+      "section": "244",
+      "pdf_page": 16,
+      "printed_page": "16 of 24"
+    },
+    "245 PDF p. 16: 5.3. Robustness Under Distribution Shift (aea4850e493500e8:p16:245:ce6e0ee8aa32)": {
+      "section": "245",
+      "pdf_page": 16,
+      "printed_page": "16 of 24"
+    },
+    "246 PDF p. 16: 5.3. Robustness Under Distribution Shift (aea4850e493500e8:p16:246:250298b288cc)": {
+      "section": "246",
+      "pdf_page": 16,
+      "printed_page": "16 of 24"
+    },
+    "247 PDF p. 16: 5.3. Robustness Under Distribution Shift (aea4850e493500e8:p16:247:4a8334c8d981)": {
+      "section": "247",
+      "pdf_page": 16,
+      "printed_page": "16 of 24"
+    },
+    "248 PDF p. 16: 5.3. Robustness Under Distribution Shift (aea4850e493500e8:p16:248:cd9e1c253091)": {
+      "section": "248",
+      "pdf_page": 16,
+      "printed_page": "16 of 24"
+    },
+    "249 PDF p. 16: 5.3. Robustness Under Distribution Shift (aea4850e493500e8:p16:249:669d05ce43cd)": {
+      "section": "249",
+      "pdf_page": 16,
+      "printed_page": "16 of 24"
+    },
+    "250 PDF p. 16: 5.3. Robustness Under Distribution Shift (aea4850e493500e8:p16:250:332503327fff)": {
+      "section": "250",
+      "pdf_page": 16,
+      "printed_page": "16 of 24"
+    },
+    "251 PDF p. 16: 5.3. Robustness Under Distribution Shift (aea4850e493500e8:p16:251:a2cde0d71460)": {
+      "section": "251",
+      "pdf_page": 16,
+      "printed_page": "16 of 24"
+    },
+    "252 PDF p. 16: 5.3. Robustness Under Distribution Shift (aea4850e493500e8:p16:252:e312c775f052)": {
+      "section": "252",
+      "pdf_page": 16,
+      "printed_page": "16 of 24"
+    },
+    "253 PDF p. 17: 5.4. Ablation Study, LLM Backbones and Computational Effort (aea4850e493500e8:p17:253:66429d4fce06)": {
+      "section": "253",
+      "pdf_page": 17,
+      "printed_page": "17 of 24"
+    },
+    "254 PDF p. 17: 5.4. Ablation Study, LLM Backbones and Computational Effort (aea4850e493500e8:p17:254:07bd086cb423)": {
+      "section": "254",
+      "pdf_page": 17,
+      "printed_page": "17 of 24"
+    },
+    "255 PDF p. 17: 5.4. Ablation Study, LLM Backbones and Computational Effort (aea4850e493500e8:p17:255:6807d3f698d8)": {
+      "section": "255",
+      "pdf_page": 17,
+      "printed_page": "17 of 24"
+    },
+    "256 PDF p. 17: 5.4. Ablation Study, LLM Backbones and Computational Effort (aea4850e493500e8:p17:256:d9e1c4b806ec)": {
+      "section": "256",
+      "pdf_page": 17,
+      "printed_page": "17 of 24"
+    },
+    "257 PDF p. 17: 5.4. Ablation Study, LLM Backbones and Computational Effort (aea4850e493500e8:p17:257:d759ac1082b0)": {
+      "section": "257",
+      "pdf_page": 17,
+      "printed_page": "17 of 24"
+    },
+    "258 PDF p. 17: 5.4. Ablation Study, LLM Backbones and Computational Effort (aea4850e493500e8:p17:258:bb77f71b4959)": {
+      "section": "258",
+      "pdf_page": 17,
+      "printed_page": "17 of 24"
+    },
+    "259 PDF p. 17: 5.4. Ablation Study, LLM Backbones and Computational Effort (aea4850e493500e8:p17:259:a9ed9a81be45)": {
+      "section": "259",
+      "pdf_page": 17,
+      "printed_page": "17 of 24"
+    },
+    "260 PDF p. 17: 5.4. Ablation Study, LLM Backbones and Computational Effort (aea4850e493500e8:p17:260:696ef765bb2c)": {
+      "section": "260",
+      "pdf_page": 17,
+      "printed_page": "17 of 24"
+    },
+    "261 PDF p. 17: 5.4. Ablation Study, LLM Backbones and Computational Effort (aea4850e493500e8:p17:261:e470a2def3a8)": {
+      "section": "261",
+      "pdf_page": 17,
+      "printed_page": "17 of 24"
+    },
+    "262 PDF p. 17: 5.4. Ablation Study, LLM Backbones and Computational Effort (aea4850e493500e8:p17:262:575c4146d2d3)": {
+      "section": "262",
+      "pdf_page": 17,
+      "printed_page": "17 of 24"
+    },
+    "263 PDF p. 17: 5.4. Ablation Study, LLM Backbones and Computational Effort (aea4850e493500e8:p17:263:fa2ce14647b6)": {
+      "section": "263",
+      "pdf_page": 17,
+      "printed_page": "17 of 24"
+    },
+    "264 PDF p. 17: 5.4. Ablation Study, LLM Backbones and Computational Effort (aea4850e493500e8:p17:264:071c5378ff98)": {
+      "section": "264",
+      "pdf_page": 17,
+      "printed_page": "17 of 24"
+    },
+    "265 PDF p. 17: 5.4. Ablation Study, LLM Backbones and Computational Effort (aea4850e493500e8:p17:265:7b860b934daf)": {
+      "section": "265",
+      "pdf_page": 17,
+      "printed_page": "17 of 24"
+    },
+    "266 PDF p. 17: 5.4. Ablation Study, LLM Backbones and Computational Effort (aea4850e493500e8:p17:266:c2c8a7403fa3)": {
+      "section": "266",
+      "pdf_page": 17,
+      "printed_page": "17 of 24"
+    },
+    "267 PDF p. 17: 5.4. Ablation Study, LLM Backbones and Computational Effort (aea4850e493500e8:p17:267:cfa5b11f802d)": {
+      "section": "267",
+      "pdf_page": 17,
+      "printed_page": "17 of 24"
+    },
+    "268 PDF p. 17: 5.4. Ablation Study, LLM Backbones and Computational Effort (aea4850e493500e8:p17:268:9bf4e5868eb9)": {
+      "section": "268",
+      "pdf_page": 17,
+      "printed_page": "17 of 24"
+    },
+    "269 PDF p. 17: 5.4. Ablation Study, LLM Backbones and Computational Effort (aea4850e493500e8:p17:269:1bff21c44bb0)": {
+      "section": "269",
+      "pdf_page": 17,
+      "printed_page": "17 of 24"
+    },
+    "270 PDF p. 17: 5.4. Ablation Study, LLM Backbones and Computational Effort (aea4850e493500e8:p17:270:44dd096d7449)": {
+      "section": "270",
+      "pdf_page": 17,
+      "printed_page": "17 of 24"
+    },
+    "271 PDF p. 17: 5.5. Escalation Trade-Off, Case Study and Threshold Sensitivity (aea4850e493500e8:p17:271:0d50b40d40cc)": {
+      "section": "271",
+      "pdf_page": 17,
+      "printed_page": "17 of 24"
+    },
+    "272 PDF p. 17: 5.5. Escalation Trade-Off, Case Study and Threshold Sensitivity (aea4850e493500e8:p17:272:5d0359886291)": {
+      "section": "272",
+      "pdf_page": 17,
+      "printed_page": "17 of 24"
+    },
+    "273 PDF p. 17: 5.5. Escalation Trade-Off, Case Study and Threshold Sensitivity (aea4850e493500e8:p17:273:6c27f617f259)": {
+      "section": "273",
+      "pdf_page": 17,
+      "printed_page": "17 of 24"
+    },
+    "274 PDF p. 18: 5.5. Escalation Trade-Off, Case Study and Threshold Sensitivity (aea4850e493500e8:p18:274:ae726f0997da)": {
+      "section": "274",
+      "pdf_page": 18,
+      "printed_page": "18 of 24"
+    },
+    "275 PDF p. 18: 5.5. Escalation Trade-Off, Case Study and Threshold Sensitivity (aea4850e493500e8:p18:275:f4201186a0fa)": {
+      "section": "275",
+      "pdf_page": 18,
+      "printed_page": "18 of 24"
+    },
+    "276 PDF p. 18: 5.5. Escalation Trade-Off, Case Study and Threshold Sensitivity (aea4850e493500e8:p18:276:f3cc39c541d6)": {
+      "section": "276",
+      "pdf_page": 18,
+      "printed_page": "18 of 24"
+    },
+    "277 PDF p. 18: 5.5. Escalation Trade-Off, Case Study and Threshold Sensitivity (aea4850e493500e8:p18:277:ba6afbf1b5e4)": {
+      "section": "277",
+      "pdf_page": 18,
+      "printed_page": "18 of 24"
+    },
+    "278 PDF p. 18: 5.5. Escalation Trade-Off, Case Study and Threshold Sensitivity (aea4850e493500e8:p18:278:03011a3029bf)": {
+      "section": "278",
+      "pdf_page": 18,
+      "printed_page": "18 of 24"
+    },
+    "279 PDF p. 18: 5.5. Escalation Trade-Off, Case Study and Threshold Sensitivity (aea4850e493500e8:p18:279:9e893377621d)": {
+      "section": "279",
+      "pdf_page": 18,
+      "printed_page": "18 of 24"
+    },
+    "280 PDF p. 18: 5.5. Escalation Trade-Off, Case Study and Threshold Sensitivity (aea4850e493500e8:p18:280:a9c9e0d0c188)": {
+      "section": "280",
+      "pdf_page": 18,
+      "printed_page": "18 of 24"
+    },
+    "281 PDF p. 18: 5.5. Escalation Trade-Off, Case Study and Threshold Sensitivity (aea4850e493500e8:p18:281:129fffbff31c)": {
+      "section": "281",
+      "pdf_page": 18,
+      "printed_page": "18 of 24"
+    },
+    "282 PDF p. 18: 5.5. Escalation Trade-Off, Case Study and Threshold Sensitivity (aea4850e493500e8:p18:282:88e7c403b3ac)": {
+      "section": "282",
+      "pdf_page": 18,
+      "printed_page": "18 of 24"
+    },
+    "283 PDF p. 18: 5.5. Escalation Trade-Off, Case Study and Threshold Sensitivity (aea4850e493500e8:p18:283:3c24d1875cc5)": {
+      "section": "283",
+      "pdf_page": 18,
+      "printed_page": "18 of 24"
+    },
+    "284 PDF p. 18: 5.5. Escalation Trade-Off, Case Study and Threshold Sensitivity (aea4850e493500e8:p18:284:44c78ad4c994)": {
+      "section": "284",
+      "pdf_page": 18,
+      "printed_page": "18 of 24"
+    },
+    "285 PDF p. 18: 5.5. Escalation Trade-Off, Case Study and Threshold Sensitivity (aea4850e493500e8:p18:285:496051a5988b)": {
+      "section": "285",
+      "pdf_page": 18,
+      "printed_page": "18 of 24"
+    },
+    "286 PDF p. 18: 5.5. Escalation Trade-Off, Case Study and Threshold Sensitivity (aea4850e493500e8:p18:286:081d34a2f9ab)": {
+      "section": "286",
+      "pdf_page": 18,
+      "printed_page": "18 of 24"
+    },
+    "287 PDF p. 19: 5.5. Escalation Trade-Off, Case Study and Threshold Sensitivity (aea4850e493500e8:p19:287:aa3e0d8d2cee)": {
+      "section": "287",
+      "pdf_page": 19,
+      "printed_page": "19 of 24"
+    },
+    "288 PDF p. 19: 5.5. Escalation Trade-Off, Case Study and Threshold Sensitivity (aea4850e493500e8:p19:288:02361cfe6b8c)": {
+      "section": "288",
+      "pdf_page": 19,
+      "printed_page": "19 of 24"
+    },
+    "289 PDF p. 19: 5.5. Escalation Trade-Off, Case Study and Threshold Sensitivity (aea4850e493500e8:p19:289:1e1f3443c691)": {
+      "section": "289",
+      "pdf_page": 19,
+      "printed_page": "19 of 24"
+    },
+    "290 PDF p. 19: 5.5. Escalation Trade-Off, Case Study and Threshold Sensitivity (aea4850e493500e8:p19:290:3e05088a21a7)": {
+      "section": "290",
+      "pdf_page": 19,
+      "printed_page": "19 of 24"
+    },
+    "291 PDF p. 19: 5.5. Escalation Trade-Off, Case Study and Threshold Sensitivity (aea4850e493500e8:p19:291:95e9e54704c3)": {
+      "section": "291",
+      "pdf_page": 19,
+      "printed_page": "19 of 24"
+    },
+    "292 PDF p. 19: 5.5. Escalation Trade-Off, Case Study and Threshold Sensitivity (aea4850e493500e8:p19:292:9b54d5a8e08b)": {
+      "section": "292",
+      "pdf_page": 19,
+      "printed_page": "19 of 24"
+    },
+    "293 PDF p. 19: 5.5. Escalation Trade-Off, Case Study and Threshold Sensitivity (aea4850e493500e8:p19:293:add4bc82e4b2)": {
+      "section": "293",
+      "pdf_page": 19,
+      "printed_page": "19 of 24"
+    },
+    "294 PDF p. 19: 5.5. Escalation Trade-Off, Case Study and Threshold Sensitivity (aea4850e493500e8:p19:294:786dff157c96)": {
+      "section": "294",
+      "pdf_page": 19,
+      "printed_page": "19 of 24"
+    },
+    "295 PDF p. 19: 5.5. Escalation Trade-Off, Case Study and Threshold Sensitivity (aea4850e493500e8:p19:295:f29f4b6788c1)": {
+      "section": "295",
+      "pdf_page": 19,
+      "printed_page": "19 of 24"
+    },
+    "296 PDF p. 19: 5.5. Escalation Trade-Off, Case Study and Threshold Sensitivity (aea4850e493500e8:p19:296:d26bd9b605f4)": {
+      "section": "296",
+      "pdf_page": 19,
+      "printed_page": "19 of 24"
+    },
+    "297 PDF p. 19: 5.5. Escalation Trade-Off, Case Study and Threshold Sensitivity (aea4850e493500e8:p19:297:f7d4b7ebc628)": {
+      "section": "297",
+      "pdf_page": 19,
+      "printed_page": "19 of 24"
+    },
+    "298 PDF p. 19: 5.5. Escalation Trade-Off, Case Study and Threshold Sensitivity (aea4850e493500e8:p19:298:0711780ca35e)": {
+      "section": "298",
+      "pdf_page": 19,
+      "printed_page": "19 of 24"
+    },
+    "299 PDF p. 19: 5.5. Escalation Trade-Off, Case Study and Threshold Sensitivity (aea4850e493500e8:p19:299:66295553377b)": {
+      "section": "299",
+      "pdf_page": 19,
+      "printed_page": "19 of 24"
+    },
+    "300 PDF p. 19: 5.5. Escalation Trade-Off, Case Study and Threshold Sensitivity (aea4850e493500e8:p19:300:2da9c77e2a06)": {
+      "section": "300",
+      "pdf_page": 19,
+      "printed_page": "19 of 24"
+    },
+    "301 PDF p. 19: 5.5. Escalation Trade-Off, Case Study and Threshold Sensitivity (aea4850e493500e8:p19:301:112c7227a22d)": {
+      "section": "301",
+      "pdf_page": 19,
+      "printed_page": "19 of 24"
+    },
+    "302 PDF p. 19: 5.5. Escalation Trade-Off, Case Study and Threshold Sensitivity (aea4850e493500e8:p19:302:d210d10b512b)": {
+      "section": "302",
+      "pdf_page": 19,
+      "printed_page": "19 of 24"
+    },
+    "303 PDF p. 19: 5.5. Escalation Trade-Off, Case Study and Threshold Sensitivity (aea4850e493500e8:p19:303:4775131428ec)": {
+      "section": "303",
+      "pdf_page": 19,
+      "printed_page": "19 of 24"
+    },
+    "304 PDF p. 19: 5.5. Escalation Trade-Off, Case Study and Threshold Sensitivity (aea4850e493500e8:p19:304:47e19e1f38d1)": {
+      "section": "304",
+      "pdf_page": 19,
+      "printed_page": "19 of 24"
+    },
+    "305 PDF p. 19: 5.5. Escalation Trade-Off, Case Study and Threshold Sensitivity (aea4850e493500e8:p19:305:853a471ec7d6)": {
+      "section": "305",
+      "pdf_page": 19,
+      "printed_page": "19 of 24"
+    },
+    "306 PDF p. 20: 6. Discussion (aea4850e493500e8:p20:306:9fe01b34a7a2)": {
+      "section": "306",
+      "pdf_page": 20,
+      "printed_page": "20 of 24"
+    },
+    "307 PDF p. 20: 6. Discussion (aea4850e493500e8:p20:307:caf96289cdab)": {
+      "section": "307",
+      "pdf_page": 20,
+      "printed_page": "20 of 24"
+    },
+    "308 PDF p. 20: 6. Discussion (aea4850e493500e8:p20:308:b20e5a0e3d2b)": {
+      "section": "308",
+      "pdf_page": 20,
+      "printed_page": "20 of 24"
+    },
+    "309 PDF p. 20: 6. Discussion (aea4850e493500e8:p20:309:7c0656a304df)": {
+      "section": "309",
+      "pdf_page": 20,
+      "printed_page": "20 of 24"
+    },
+    "310 PDF p. 20: 6. Discussion (aea4850e493500e8:p20:310:c157b036d991)": {
+      "section": "310",
+      "pdf_page": 20,
+      "printed_page": "20 of 24"
+    },
+    "311 PDF p. 20: 6. Discussion (aea4850e493500e8:p20:311:f4d6c1726f83)": {
+      "section": "311",
+      "pdf_page": 20,
+      "printed_page": "20 of 24"
+    },
+    "312 PDF p. 20: 6. Discussion (aea4850e493500e8:p20:312:e8fdfc4469d0)": {
+      "section": "312",
+      "pdf_page": 20,
+      "printed_page": "20 of 24"
+    },
+    "313 PDF p. 20: 6.1. Implications for Human–AI Collaboration in Maintenance (aea4850e493500e8:p20:313:4e279e347650)": {
+      "section": "313",
+      "pdf_page": 20,
+      "printed_page": "20 of 24"
+    },
+    "314 PDF p. 20: 6.2. Limitations and Future Research (aea4850e493500e8:p20:314:7062fdfb108c)": {
+      "section": "314",
+      "pdf_page": 20,
+      "printed_page": "20 of 24"
+    },
+    "315 PDF p. 21: 6.2. Limitations and Future Research (aea4850e493500e8:p21:315:3eacdace0d14)": {
+      "section": "315",
+      "pdf_page": 21,
+      "printed_page": "21 of 24"
+    },
+    "316 PDF p. 21: 7. Conclusions (aea4850e493500e8:p21:316:b4a208328ba8)": {
+      "section": "316",
+      "pdf_page": 21,
+      "printed_page": "21 of 24"
+    },
+    "317 PDF p. 21: 7. Conclusions (aea4850e493500e8:p21:317:39d4fad03bee)": {
+      "section": "317",
+      "pdf_page": 21,
+      "printed_page": "21 of 24"
+    },
+    "318 PDF p. 21: 7. Conclusions (aea4850e493500e8:p21:318:ab0a31b01442)": {
+      "section": "318",
+      "pdf_page": 21,
+      "printed_page": "21 of 24"
+    },
+    "319 PDF p. 21: 7. Conclusions (aea4850e493500e8:p21:319:47aed1ca44b2)": {
+      "section": "319",
+      "pdf_page": 21,
+      "printed_page": "21 of 24"
+    },
+    "320 PDF p. 22: 7. Conclusions (aea4850e493500e8:p22:320:c9e78fa39b3f)": {
+      "section": "320",
+      "pdf_page": 22,
+      "printed_page": "22 of 24"
+    },
+    "321 PDF p. 22: 7. Conclusions (aea4850e493500e8:p22:321:1c67bd036e10)": {
+      "section": "321",
+      "pdf_page": 22,
+      "printed_page": "22 of 24"
+    }
+  },
+  "bibliography": {
+    "doi": "10.3390/info17121197",
+    "source_id": "sha256:aea4850e493500e883b8743cfd8951215b80b5abb80a1dad1cf81e7ff89783cb",
+    "title": "Bearing Fault Diagnosis with Tool-Augmented LLM Agents: A Rule-Verified Multi-Agent System for Collaborative Manufacturing",
+    "authors": [
+      "Md Mohsin Uddin Fahim",
+      "Md Abubakar Siddique",
+      "Sonia M. Pol",
+      "Amit J. Lopes"
+    ],
+    "year": 2026,
+    "publisher": "MDPI",
+    "venue": "Information",
+    "license": "CC-BY-version-unspecified",
+    "registry_endpoint": "",
+    "verified_at": "2026-12-22T07:21:38.981678+00:00",
+    "acceptance_policy": "local_research",
+    "verification_scope": "Audit core metadata matched to local PDF; license and registry not evaluated"
+  },
+  "modification_notice": "Front matter, reference section and trailing matter, repeated margins and extraction noise removed; whitespace/Unicode normalized; page-bounded chunks. Not technical approval.",
+  "content_type": "local_research_source_text"
+}

@@ -1,0 +1,765 @@
+{
+  "scope": "general",
+  "manufacturer": "Not applicable: scientific research, not manufacturer documentation",
+  "publisher": "MDPI",
+  "source_host": "doi.org (resolver; original download host not established)",
+  "document_number": "10.3390/app15094898",
+  "revision": "Not stated: source identified by DOI or SHA-256",
+  "url": "https://doi.org/10.3390/app15094898",
+  "source_sha256": "a912f3250625a6345cca124708b5533033cbc15584cebaad2d1a7c25352af6f5",
+  "rights_status": "local_research_unverified",
+  "applicability": [],
+  "locations": {
+    "1 PDF p. 1: Abstract (a912f3250625a634:p1:1:ed467becfff1)": {
+      "section": "1",
+      "pdf_page": 1,
+      "printed_page": "not detected; PDF p. 1"
+    },
+    "2 PDF p. 1: Abstract (a912f3250625a634:p1:2:0d1718b3cf0c)": {
+      "section": "2",
+      "pdf_page": 1,
+      "printed_page": "not detected; PDF p. 1"
+    },
+    "3 PDF p. 1: 1. Introduction (a912f3250625a634:p1:3:c8750fecabe7)": {
+      "section": "3",
+      "pdf_page": 1,
+      "printed_page": "not detected; PDF p. 1"
+    },
+    "4 PDF p. 2: 1. Introduction (a912f3250625a634:p2:4:694b0607b260)": {
+      "section": "4",
+      "pdf_page": 2,
+      "printed_page": "2 of 25"
+    },
+    "5 PDF p. 2: 1. Introduction (a912f3250625a634:p2:5:83ae3b6045bd)": {
+      "section": "5",
+      "pdf_page": 2,
+      "printed_page": "2 of 25"
+    },
+    "6 PDF p. 2: 1. Introduction (a912f3250625a634:p2:6:fcb182686f16)": {
+      "section": "6",
+      "pdf_page": 2,
+      "printed_page": "2 of 25"
+    },
+    "7 PDF p. 2: 1. Introduction (a912f3250625a634:p2:7:0924ce8d8f69)": {
+      "section": "7",
+      "pdf_page": 2,
+      "printed_page": "2 of 25"
+    },
+    "8 PDF p. 2: 1. Introduction (a912f3250625a634:p2:8:ac2984c5fd9b)": {
+      "section": "8",
+      "pdf_page": 2,
+      "printed_page": "2 of 25"
+    },
+    "9 PDF p. 2: 1. Introduction (a912f3250625a634:p2:9:056c14c55978)": {
+      "section": "9",
+      "pdf_page": 2,
+      "printed_page": "2 of 25"
+    },
+    "10 PDF p. 2: 1. Introduction (a912f3250625a634:p2:10:e96864ee9d71)": {
+      "section": "10",
+      "pdf_page": 2,
+      "printed_page": "2 of 25"
+    },
+    "11 PDF p. 2: 1. Introduction (a912f3250625a634:p2:11:7faa507db620)": {
+      "section": "11",
+      "pdf_page": 2,
+      "printed_page": "2 of 25"
+    },
+    "12 PDF p. 2: 1. Introduction (a912f3250625a634:p2:12:d7f02885e740)": {
+      "section": "12",
+      "pdf_page": 2,
+      "printed_page": "2 of 25"
+    },
+    "13 PDF p. 2: 1. Introduction (a912f3250625a634:p2:13:e96864ee9d71)": {
+      "section": "13",
+      "pdf_page": 2,
+      "printed_page": "2 of 25"
+    },
+    "14 PDF p. 2: 1. Introduction (a912f3250625a634:p2:14:1e0d9da516eb)": {
+      "section": "14",
+      "pdf_page": 2,
+      "printed_page": "2 of 25"
+    },
+    "15 PDF p. 2: 1. Introduction (a912f3250625a634:p2:15:778f9be0a10a)": {
+      "section": "15",
+      "pdf_page": 2,
+      "printed_page": "2 of 25"
+    },
+    "16 PDF p. 3: 1. Introduction (a912f3250625a634:p3:16:b4158ffd6f92)": {
+      "section": "16",
+      "pdf_page": 3,
+      "printed_page": "3 of 25"
+    },
+    "17 PDF p. 3: 1. Introduction (a912f3250625a634:p3:17:2e4c9d4fc59d)": {
+      "section": "17",
+      "pdf_page": 3,
+      "printed_page": "3 of 25"
+    },
+    "18 PDF p. 3: 2. Materials and Methods (a912f3250625a634:p3:18:8b6705e8900e)": {
+      "section": "18",
+      "pdf_page": 3,
+      "printed_page": "3 of 25"
+    },
+    "19 PDF p. 3: 2.1. Research Questions (a912f3250625a634:p3:19:900f94525db9)": {
+      "section": "19",
+      "pdf_page": 3,
+      "printed_page": "3 of 25"
+    },
+    "20 PDF p. 4: 2.1. Research Questions (a912f3250625a634:p4:20:0eb9c4df47b3)": {
+      "section": "20",
+      "pdf_page": 4,
+      "printed_page": "4 of 25"
+    },
+    "21 PDF p. 4: 2.2. Search Strategy (a912f3250625a634:p4:21:0bffd1576a08)": {
+      "section": "21",
+      "pdf_page": 4,
+      "printed_page": "4 of 25"
+    },
+    "22 PDF p. 4: 2.2. Search Strategy (a912f3250625a634:p4:22:4309986a05c1)": {
+      "section": "22",
+      "pdf_page": 4,
+      "printed_page": "4 of 25"
+    },
+    "23 PDF p. 4: 2.2. Search Strategy (a912f3250625a634:p4:23:d8136c9b351b)": {
+      "section": "23",
+      "pdf_page": 4,
+      "printed_page": "4 of 25"
+    },
+    "24 PDF p. 4: 2.2. Search Strategy (a912f3250625a634:p4:24:ee445f37c3d8)": {
+      "section": "24",
+      "pdf_page": 4,
+      "printed_page": "4 of 25"
+    },
+    "25 PDF p. 4: 2.2. Search Strategy (a912f3250625a634:p4:25:b0279e3dce1f)": {
+      "section": "25",
+      "pdf_page": 4,
+      "printed_page": "4 of 25"
+    },
+    "26 PDF p. 4: 2.2. Search Strategy (a912f3250625a634:p4:26:ea2dd23a8bcd)": {
+      "section": "26",
+      "pdf_page": 4,
+      "printed_page": "4 of 25"
+    },
+    "27 PDF p. 4: 2.2. Search Strategy (a912f3250625a634:p4:27:b6f51391b8cb)": {
+      "section": "27",
+      "pdf_page": 4,
+      "printed_page": "4 of 25"
+    },
+    "28 PDF p. 4: 2.2. Search Strategy (a912f3250625a634:p4:28:4309986a05c1)": {
+      "section": "28",
+      "pdf_page": 4,
+      "printed_page": "4 of 25"
+    },
+    "29 PDF p. 4: 2.2. Search Strategy (a912f3250625a634:p4:29:2b9da6549456)": {
+      "section": "29",
+      "pdf_page": 4,
+      "printed_page": "4 of 25"
+    },
+    "30 PDF p. 4: 2.2. Search Strategy (a912f3250625a634:p4:30:fb17ff2d7d83)": {
+      "section": "30",
+      "pdf_page": 4,
+      "printed_page": "4 of 25"
+    },
+    "31 PDF p. 4: 2.2. Search Strategy (a912f3250625a634:p4:31:dd3510902547)": {
+      "section": "31",
+      "pdf_page": 4,
+      "printed_page": "4 of 25"
+    },
+    "32 PDF p. 4: 2.2. Search Strategy (a912f3250625a634:p4:32:a86d13bf1fbc)": {
+      "section": "32",
+      "pdf_page": 4,
+      "printed_page": "4 of 25"
+    },
+    "33 PDF p. 4: 2.2. Search Strategy (a912f3250625a634:p4:33:eb41ec26c2c4)": {
+      "section": "33",
+      "pdf_page": 4,
+      "printed_page": "4 of 25"
+    },
+    "34 PDF p. 4: 2.2. Search Strategy (a912f3250625a634:p4:34:dd3510902547)": {
+      "section": "34",
+      "pdf_page": 4,
+      "printed_page": "4 of 25"
+    },
+    "35 PDF p. 4: 2.2. Search Strategy (a912f3250625a634:p4:35:a86d13bf1fbc)": {
+      "section": "35",
+      "pdf_page": 4,
+      "printed_page": "4 of 25"
+    },
+    "36 PDF p. 4: 2.2. Search Strategy (a912f3250625a634:p4:36:07690b905e32)": {
+      "section": "36",
+      "pdf_page": 4,
+      "printed_page": "4 of 25"
+    },
+    "37 PDF p. 5: 2.3. Data Extraction and Synthesis (a912f3250625a634:p5:37:9f670b9f8682)": {
+      "section": "37",
+      "pdf_page": 5,
+      "printed_page": "5 of 25"
+    },
+    "38 PDF p. 5: 2.3. Data Extraction and Synthesis (a912f3250625a634:p5:38:665b8d460548)": {
+      "section": "38",
+      "pdf_page": 5,
+      "printed_page": "5 of 25"
+    },
+    "39 PDF p. 5: 2.3. Data Extraction and Synthesis (a912f3250625a634:p5:39:1c4b9ff66b30)": {
+      "section": "39",
+      "pdf_page": 5,
+      "printed_page": "5 of 25"
+    },
+    "40 PDF p. 5: 2.3. Data Extraction and Synthesis (a912f3250625a634:p5:40:00f975fe430a)": {
+      "section": "40",
+      "pdf_page": 5,
+      "printed_page": "5 of 25"
+    },
+    "41 PDF p. 5: 2.3. Data Extraction and Synthesis (a912f3250625a634:p5:41:d295f7dd4913)": {
+      "section": "41",
+      "pdf_page": 5,
+      "printed_page": "5 of 25"
+    },
+    "42 PDF p. 5: 3. Results (a912f3250625a634:p5:42:343412d01e84)": {
+      "section": "42",
+      "pdf_page": 5,
+      "printed_page": "5 of 25"
+    },
+    "43 PDF p. 5: 3.1. General Characteristics of Predictive Maintenance Studies (a912f3250625a634:p5:43:031f2ba24ea6)": {
+      "section": "43",
+      "pdf_page": 5,
+      "printed_page": "5 of 25"
+    },
+    "44 PDF p. 5: 3.1. General Characteristics of Predictive Maintenance Studies (a912f3250625a634:p5:44:ee5dd6eeeb57)": {
+      "section": "44",
+      "pdf_page": 5,
+      "printed_page": "5 of 25"
+    },
+    "45 PDF p. 5: 3.1. General Characteristics of Predictive Maintenance Studies (a912f3250625a634:p5:45:38346554f140)": {
+      "section": "45",
+      "pdf_page": 5,
+      "printed_page": "5 of 25"
+    },
+    "46 PDF p. 6: 3.1. General Characteristics of Predictive Maintenance Studies (a912f3250625a634:p6:46:3c0a1a89850f)": {
+      "section": "46",
+      "pdf_page": 6,
+      "printed_page": "6 of 25"
+    },
+    "47 PDF p. 6: 3.1. General Characteristics of Predictive Maintenance Studies (a912f3250625a634:p6:47:a64ecc0395f1)": {
+      "section": "47",
+      "pdf_page": 6,
+      "printed_page": "6 of 25"
+    },
+    "48 PDF p. 6: 3.1. General Characteristics of Predictive Maintenance Studies (a912f3250625a634:p6:48:da341d4ae219)": {
+      "section": "48",
+      "pdf_page": 6,
+      "printed_page": "6 of 25"
+    },
+    "49 PDF p. 6: 3.2. Evolution of Research Activity (a912f3250625a634:p6:49:dc88036e1eff)": {
+      "section": "49",
+      "pdf_page": 6,
+      "printed_page": "6 of 25"
+    },
+    "50 PDF p. 6: 3.2. Evolution of Research Activity (a912f3250625a634:p6:50:65e7c6b47ae8)": {
+      "section": "50",
+      "pdf_page": 6,
+      "printed_page": "6 of 25"
+    },
+    "51 PDF p. 6: 3.2. Evolution of Research Activity (a912f3250625a634:p6:51:fa2e0ed3b0c0)": {
+      "section": "51",
+      "pdf_page": 6,
+      "printed_page": "6 of 25"
+    },
+    "52 PDF p. 6: 3.2. Evolution of Research Activity (a912f3250625a634:p6:52:706c01a14783)": {
+      "section": "52",
+      "pdf_page": 6,
+      "printed_page": "6 of 25"
+    },
+    "53 PDF p. 6: 3.3. Applications Across Industrial Domains (a912f3250625a634:p6:53:092c16785fb6)": {
+      "section": "53",
+      "pdf_page": 6,
+      "printed_page": "6 of 25"
+    },
+    "54 PDF p. 6: 3.3. Applications Across Industrial Domains (a912f3250625a634:p6:54:8a5acf5f0593)": {
+      "section": "54",
+      "pdf_page": 6,
+      "printed_page": "6 of 25"
+    },
+    "55 PDF p. 6: 3.3. Applications Across Industrial Domains (a912f3250625a634:p6:55:10b290800e36)": {
+      "section": "55",
+      "pdf_page": 6,
+      "printed_page": "6 of 25"
+    },
+    "56 PDF p. 6: 3.3. Applications Across Industrial Domains (a912f3250625a634:p6:56:da341d4ae219)": {
+      "section": "56",
+      "pdf_page": 6,
+      "printed_page": "6 of 25"
+    },
+    "57 PDF p. 6: 3.2. Evolution of Research Activity (a912f3250625a634:p6:57:dc88036e1eff)": {
+      "section": "57",
+      "pdf_page": 6,
+      "printed_page": "6 of 25"
+    },
+    "58 PDF p. 6: 3.2. Evolution of Research Activity (a912f3250625a634:p6:58:65e7c6b47ae8)": {
+      "section": "58",
+      "pdf_page": 6,
+      "printed_page": "6 of 25"
+    },
+    "59 PDF p. 6: 3.2. Evolution of Research Activity (a912f3250625a634:p6:59:aac5728934a5)": {
+      "section": "59",
+      "pdf_page": 6,
+      "printed_page": "6 of 25"
+    },
+    "60 PDF p. 6: 3.2. Evolution of Research Activity (a912f3250625a634:p6:60:3c0a1a89850f)": {
+      "section": "60",
+      "pdf_page": 6,
+      "printed_page": "6 of 25"
+    },
+    "61 PDF p. 6: 3.2. Evolution of Research Activity (a912f3250625a634:p6:61:a64ecc0395f1)": {
+      "section": "61",
+      "pdf_page": 6,
+      "printed_page": "6 of 25"
+    },
+    "62 PDF p. 6: 3.2. Evolution of Research Activity (a912f3250625a634:p6:62:da341d4ae219)": {
+      "section": "62",
+      "pdf_page": 6,
+      "printed_page": "6 of 25"
+    },
+    "63 PDF p. 6: 3.2. Evolution of Research Activity (a912f3250625a634:p6:63:dc88036e1eff)": {
+      "section": "63",
+      "pdf_page": 6,
+      "printed_page": "6 of 25"
+    },
+    "64 PDF p. 6: 3.2. Evolution of Research Activity (a912f3250625a634:p6:64:65e7c6b47ae8)": {
+      "section": "64",
+      "pdf_page": 6,
+      "printed_page": "6 of 25"
+    },
+    "65 PDF p. 6: 3.2. Evolution of Research Activity (a912f3250625a634:p6:65:fa2e0ed3b0c0)": {
+      "section": "65",
+      "pdf_page": 6,
+      "printed_page": "6 of 25"
+    },
+    "66 PDF p. 6: 3.2. Evolution of Research Activity (a912f3250625a634:p6:66:706c01a14783)": {
+      "section": "66",
+      "pdf_page": 6,
+      "printed_page": "6 of 25"
+    },
+    "67 PDF p. 6: 3.3. Applications Across Industrial Domains (a912f3250625a634:p6:67:092c16785fb6)": {
+      "section": "67",
+      "pdf_page": 6,
+      "printed_page": "6 of 25"
+    },
+    "68 PDF p. 6: 3.3. Applications Across Industrial Domains (a912f3250625a634:p6:68:8a5acf5f0593)": {
+      "section": "68",
+      "pdf_page": 6,
+      "printed_page": "6 of 25"
+    },
+    "69 PDF p. 6: 3.3. Applications Across Industrial Domains (a912f3250625a634:p6:69:10b290800e36)": {
+      "section": "69",
+      "pdf_page": 6,
+      "printed_page": "6 of 25"
+    },
+    "70 PDF p. 6: 3.3. Applications Across Industrial Domains (a912f3250625a634:p6:70:706c01a14783)": {
+      "section": "70",
+      "pdf_page": 6,
+      "printed_page": "6 of 25"
+    },
+    "71 PDF p. 6: 3.3. Applications Across Industrial Domains (a912f3250625a634:p6:71:c60c257058a8)": {
+      "section": "71",
+      "pdf_page": 6,
+      "printed_page": "6 of 25"
+    },
+    "72 PDF p. 6: 3.3. Applications Across Industrial Domains (a912f3250625a634:p6:72:73df1661a8f9)": {
+      "section": "72",
+      "pdf_page": 6,
+      "printed_page": "6 of 25"
+    },
+    "73 PDF p. 6: 3.3. Applications Across Industrial Domains (a912f3250625a634:p6:73:c42c44612aba)": {
+      "section": "73",
+      "pdf_page": 6,
+      "printed_page": "6 of 25"
+    },
+    "74 PDF p. 6: 3.3. Applications Across Industrial Domains (a912f3250625a634:p6:74:aff8118f340b)": {
+      "section": "74",
+      "pdf_page": 6,
+      "printed_page": "6 of 25"
+    },
+    "75 PDF p. 6: 3.3. Applications Across Industrial Domains (a912f3250625a634:p6:75:7d69f0eea714)": {
+      "section": "75",
+      "pdf_page": 6,
+      "printed_page": "6 of 25"
+    },
+    "76 PDF p. 6: 3.3. Applications Across Industrial Domains (a912f3250625a634:p6:76:fd346c085008)": {
+      "section": "76",
+      "pdf_page": 6,
+      "printed_page": "6 of 25"
+    },
+    "77 PDF p. 6: 3.3.1. Multi-Industry Manufacturing (a912f3250625a634:p6:77:cba8441160e0)": {
+      "section": "77",
+      "pdf_page": 6,
+      "printed_page": "6 of 25"
+    },
+    "78 PDF p. 6: 3.3.1. Multi-Industry Manufacturing (a912f3250625a634:p6:78:841cb4ebdd66)": {
+      "section": "78",
+      "pdf_page": 6,
+      "printed_page": "6 of 25"
+    },
+    "79 PDF p. 6: 3.3.1. Multi-Industry Manufacturing (a912f3250625a634:p6:79:5abe45ab0f16)": {
+      "section": "79",
+      "pdf_page": 6,
+      "printed_page": "6 of 25"
+    },
+    "80 PDF p. 6: 3.3.1. Multi-Industry Manufacturing (a912f3250625a634:p6:80:401671421587)": {
+      "section": "80",
+      "pdf_page": 6,
+      "printed_page": "6 of 25"
+    },
+    "81 PDF p. 6: 3.3.1. Multi-Industry Manufacturing (a912f3250625a634:p6:81:fd346c085008)": {
+      "section": "81",
+      "pdf_page": 6,
+      "printed_page": "6 of 25"
+    },
+    "82 PDF p. 7: 3.3.1. Multi-Industry Manufacturing (a912f3250625a634:p7:82:04ddc2518970)": {
+      "section": "82",
+      "pdf_page": 7,
+      "printed_page": "7 of 25"
+    },
+    "83 PDF p. 7: 3.3.1. Multi-Industry Manufacturing (a912f3250625a634:p7:83:543d23b55b89)": {
+      "section": "83",
+      "pdf_page": 7,
+      "printed_page": "7 of 25"
+    },
+    "84 PDF p. 7: 3.3.1. Multi-Industry Manufacturing (a912f3250625a634:p7:84:b23e46518eee)": {
+      "section": "84",
+      "pdf_page": 7,
+      "printed_page": "7 of 25"
+    },
+    "85 PDF p. 7: 3.3.1. Multi-Industry Manufacturing (a912f3250625a634:p7:85:8ad32c10cb2f)": {
+      "section": "85",
+      "pdf_page": 7,
+      "printed_page": "7 of 25"
+    },
+    "86 PDF p. 7: 3.3.1. Multi-Industry Manufacturing (a912f3250625a634:p7:86:2ab109f1a157)": {
+      "section": "86",
+      "pdf_page": 7,
+      "printed_page": "7 of 25"
+    },
+    "87 PDF p. 8: 3.3.1. Multi-Industry Manufacturing (a912f3250625a634:p8:87:c967082efafe)": {
+      "section": "87",
+      "pdf_page": 8,
+      "printed_page": "8 of 25"
+    },
+    "88 PDF p. 8: 3.3.2. Industrial Equipment (a912f3250625a634:p8:88:15c7f59134d3)": {
+      "section": "88",
+      "pdf_page": 8,
+      "printed_page": "8 of 25"
+    },
+    "89 PDF p. 8: 3.3.2. Industrial Equipment (a912f3250625a634:p8:89:5c0ef084a413)": {
+      "section": "89",
+      "pdf_page": 8,
+      "printed_page": "8 of 25"
+    },
+    "90 PDF p. 8: 3.3.3. Transportation (a912f3250625a634:p8:90:3138aa62e475)": {
+      "section": "90",
+      "pdf_page": 8,
+      "printed_page": "8 of 25"
+    },
+    "91 PDF p. 8: 3.3.4. Power Generation and Distribution (a912f3250625a634:p8:91:d8d559f68bd8)": {
+      "section": "91",
+      "pdf_page": 8,
+      "printed_page": "8 of 25"
+    },
+    "92 PDF p. 8: 3.3.4. Power Generation and Distribution (a912f3250625a634:p8:92:01dd8f7c9718)": {
+      "section": "92",
+      "pdf_page": 8,
+      "printed_page": "8 of 25"
+    },
+    "93 PDF p. 8: 3.3.4. Power Generation and Distribution (a912f3250625a634:p8:93:3a11f2570f56)": {
+      "section": "93",
+      "pdf_page": 8,
+      "printed_page": "8 of 25"
+    },
+    "94 PDF p. 8: 3.3.5. Wind Energy (a912f3250625a634:p8:94:94fd6a87b69e)": {
+      "section": "94",
+      "pdf_page": 8,
+      "printed_page": "8 of 25"
+    },
+    "95 PDF p. 9: 3.3.5. Wind Energy (a912f3250625a634:p9:95:a84298f9ec91)": {
+      "section": "95",
+      "pdf_page": 9,
+      "printed_page": "9 of 25"
+    },
+    "96 PDF p. 9: 3.3.6. Buildings and HVAC Systems (a912f3250625a634:p9:96:48e7b29b0f3a)": {
+      "section": "96",
+      "pdf_page": 9,
+      "printed_page": "9 of 25"
+    },
+    "97 PDF p. 9: 3.3.7. Semiconductor Manufacturing (a912f3250625a634:p9:97:06b786b05450)": {
+      "section": "97",
+      "pdf_page": 9,
+      "printed_page": "9 of 25"
+    },
+    "98 PDF p. 9: 3.4. Machine Learning Architectures (a912f3250625a634:p9:98:2e4357bedf59)": {
+      "section": "98",
+      "pdf_page": 9,
+      "printed_page": "9 of 25"
+    },
+    "99 PDF p. 9: 3.4. Machine Learning Architectures (a912f3250625a634:p9:99:ee87f5770e0b)": {
+      "section": "99",
+      "pdf_page": 9,
+      "printed_page": "9 of 25"
+    },
+    "100 PDF p. 9: 3.4. Machine Learning Architectures (a912f3250625a634:p9:100:f51e8b94e036)": {
+      "section": "100",
+      "pdf_page": 9,
+      "printed_page": "9 of 25"
+    },
+    "101 PDF p. 9: 3.4. Machine Learning Architectures (a912f3250625a634:p9:101:e6261d736eca)": {
+      "section": "101",
+      "pdf_page": 9,
+      "printed_page": "9 of 25"
+    },
+    "102 PDF p. 9: 3.4. Machine Learning Architectures (a912f3250625a634:p9:102:3c3fd93b378b)": {
+      "section": "102",
+      "pdf_page": 9,
+      "printed_page": "9 of 25"
+    },
+    "103 PDF p. 9: 3.4. Machine Learning Architectures (a912f3250625a634:p9:103:adc52b553e0a)": {
+      "section": "103",
+      "pdf_page": 9,
+      "printed_page": "9 of 25"
+    },
+    "104 PDF p. 9: 3.4. Machine Learning Architectures (a912f3250625a634:p9:104:6234c5e7da26)": {
+      "section": "104",
+      "pdf_page": 9,
+      "printed_page": "9 of 25"
+    },
+    "105 PDF p. 9: 3.4. Machine Learning Architectures (a912f3250625a634:p9:105:54903d5a8482)": {
+      "section": "105",
+      "pdf_page": 9,
+      "printed_page": "9 of 25"
+    },
+    "106 PDF p. 9: 3.4. Machine Learning Architectures (a912f3250625a634:p9:106:3c3fd93b378b)": {
+      "section": "106",
+      "pdf_page": 9,
+      "printed_page": "9 of 25"
+    },
+    "107 PDF p. 9: 3.4. Machine Learning Architectures (a912f3250625a634:p9:107:318e1b91e6e8)": {
+      "section": "107",
+      "pdf_page": 9,
+      "printed_page": "9 of 25"
+    },
+    "108 PDF p. 10: 3.4. Machine Learning Architectures (a912f3250625a634:p10:108:a455c231ebcb)": {
+      "section": "108",
+      "pdf_page": 10,
+      "printed_page": "10 of 25"
+    },
+    "109 PDF p. 10: 3.4. Machine Learning Architectures (a912f3250625a634:p10:109:8bf2d62b8612)": {
+      "section": "109",
+      "pdf_page": 10,
+      "printed_page": "10 of 25"
+    },
+    "110 PDF p. 10: 3.4. Machine Learning Architectures (a912f3250625a634:p10:110:e6261d736eca)": {
+      "section": "110",
+      "pdf_page": 10,
+      "printed_page": "10 of 25"
+    },
+    "111 PDF p. 10: 3.4. Machine Learning Architectures (a912f3250625a634:p10:111:3c3fd93b378b)": {
+      "section": "111",
+      "pdf_page": 10,
+      "printed_page": "10 of 25"
+    },
+    "112 PDF p. 10: 3.4. Machine Learning Architectures (a912f3250625a634:p10:112:adc52b553e0a)": {
+      "section": "112",
+      "pdf_page": 10,
+      "printed_page": "10 of 25"
+    },
+    "113 PDF p. 10: 3.4. Machine Learning Architectures (a912f3250625a634:p10:113:6234c5e7da26)": {
+      "section": "113",
+      "pdf_page": 10,
+      "printed_page": "10 of 25"
+    },
+    "114 PDF p. 10: 3.4. Machine Learning Architectures (a912f3250625a634:p10:114:54903d5a8482)": {
+      "section": "114",
+      "pdf_page": 10,
+      "printed_page": "10 of 25"
+    },
+    "115 PDF p. 10: 3.4. Machine Learning Architectures (a912f3250625a634:p10:115:adc52b553e0a)": {
+      "section": "115",
+      "pdf_page": 10,
+      "printed_page": "10 of 25"
+    },
+    "116 PDF p. 10: 3.4. Machine Learning Architectures (a912f3250625a634:p10:116:e78c823da67f)": {
+      "section": "116",
+      "pdf_page": 10,
+      "printed_page": "10 of 25"
+    },
+    "117 PDF p. 10: 3.4. Machine Learning Architectures (a912f3250625a634:p10:117:491ed529fa61)": {
+      "section": "117",
+      "pdf_page": 10,
+      "printed_page": "10 of 25"
+    },
+    "118 PDF p. 10: 3.5. Commonly Used Datasets (a912f3250625a634:p10:118:520235b01b59)": {
+      "section": "118",
+      "pdf_page": 10,
+      "printed_page": "10 of 25"
+    },
+    "119 PDF p. 10: 3.5. Commonly Used Datasets (a912f3250625a634:p10:119:0eb687ee8720)": {
+      "section": "119",
+      "pdf_page": 10,
+      "printed_page": "10 of 25"
+    },
+    "120 PDF p. 10: 3.5. Commonly Used Datasets (a912f3250625a634:p10:120:f3ee92e64dfa)": {
+      "section": "120",
+      "pdf_page": 10,
+      "printed_page": "10 of 25"
+    },
+    "121 PDF p. 11: 3.5. Commonly Used Datasets (a912f3250625a634:p11:121:3b475d70d703)": {
+      "section": "121",
+      "pdf_page": 11,
+      "printed_page": "11 of 25"
+    },
+    "122 PDF p. 11: 3.5. Commonly Used Datasets (a912f3250625a634:p11:122:2c48bd44259e)": {
+      "section": "122",
+      "pdf_page": 11,
+      "printed_page": "11 of 25"
+    },
+    "123 PDF p. 11: 3.5. Commonly Used Datasets (a912f3250625a634:p11:123:25b879ac1f8f)": {
+      "section": "123",
+      "pdf_page": 11,
+      "printed_page": "11 of 25"
+    },
+    "124 PDF p. 11: 4. Discussion (a912f3250625a634:p11:124:57e05fd7eae7)": {
+      "section": "124",
+      "pdf_page": 11,
+      "printed_page": "11 of 25"
+    },
+    "125 PDF p. 12: 4. Discussion (a912f3250625a634:p12:125:ee9448c03c9f)": {
+      "section": "125",
+      "pdf_page": 12,
+      "printed_page": "12 of 25"
+    },
+    "126 PDF p. 12: 4. Discussion (a912f3250625a634:p12:126:89f2631752f6)": {
+      "section": "126",
+      "pdf_page": 12,
+      "printed_page": "12 of 25"
+    },
+    "127 PDF p. 12: 4. Discussion (a912f3250625a634:p12:127:2f8531a277e5)": {
+      "section": "127",
+      "pdf_page": 12,
+      "printed_page": "12 of 25"
+    },
+    "128 PDF p. 13: 4. Discussion (a912f3250625a634:p13:128:9a5eee000307)": {
+      "section": "128",
+      "pdf_page": 13,
+      "printed_page": "13 of 25"
+    },
+    "129 PDF p. 13: 5. Conclusions (a912f3250625a634:p13:129:789e3b687d6f)": {
+      "section": "129",
+      "pdf_page": 13,
+      "printed_page": "13 of 25"
+    },
+    "130 PDF p. 13: 5. Conclusions (a912f3250625a634:p13:130:bcd0338f21f0)": {
+      "section": "130",
+      "pdf_page": 13,
+      "printed_page": "13 of 25"
+    },
+    "131 PDF p. 14: 5. Conclusions (a912f3250625a634:p14:131:acd5cc0da358)": {
+      "section": "131",
+      "pdf_page": 14,
+      "printed_page": "14 of 25"
+    },
+    "132 PDF p. 14: 5. Conclusions (a912f3250625a634:p14:132:1e63cc43e153)": {
+      "section": "132",
+      "pdf_page": 14,
+      "printed_page": "14 of 25"
+    },
+    "133 PDF p. 15: 5. Conclusions (a912f3250625a634:p15:133:ac67b50897f4)": {
+      "section": "133",
+      "pdf_page": 15,
+      "printed_page": "15 of 25"
+    },
+    "134 PDF p. 15: 5. Conclusions (a912f3250625a634:p15:134:f3cc85ebf02e)": {
+      "section": "134",
+      "pdf_page": 15,
+      "printed_page": "15 of 25"
+    },
+    "135 PDF p. 16: 5. Conclusions (a912f3250625a634:p16:135:b318cf2221d2)": {
+      "section": "135",
+      "pdf_page": 16,
+      "printed_page": "16 of 25"
+    },
+    "136 PDF p. 16: 5. Conclusions (a912f3250625a634:p16:136:9b25ee6f4f18)": {
+      "section": "136",
+      "pdf_page": 16,
+      "printed_page": "16 of 25"
+    },
+    "137 PDF p. 17: 5. Conclusions (a912f3250625a634:p17:137:c523cd0f569e)": {
+      "section": "137",
+      "pdf_page": 17,
+      "printed_page": "17 of 25"
+    },
+    "138 PDF p. 17: 5. Conclusions (a912f3250625a634:p17:138:74c0b1f4e826)": {
+      "section": "138",
+      "pdf_page": 17,
+      "printed_page": "17 of 25"
+    },
+    "139 PDF p. 18: 5. Conclusions (a912f3250625a634:p18:139:5a372ba143ab)": {
+      "section": "139",
+      "pdf_page": 18,
+      "printed_page": "18 of 25"
+    },
+    "140 PDF p. 18: 5. Conclusions (a912f3250625a634:p18:140:e4c4e153f3bc)": {
+      "section": "140",
+      "pdf_page": 18,
+      "printed_page": "18 of 25"
+    },
+    "141 PDF p. 19: 5. Conclusions (a912f3250625a634:p19:141:d4647003ee6e)": {
+      "section": "141",
+      "pdf_page": 19,
+      "printed_page": "19 of 25"
+    },
+    "142 PDF p. 19: 5. Conclusions (a912f3250625a634:p19:142:7e2366d17028)": {
+      "section": "142",
+      "pdf_page": 19,
+      "printed_page": "19 of 25"
+    },
+    "143 PDF p. 20: 5. Conclusions (a912f3250625a634:p20:143:9a5a3569072d)": {
+      "section": "143",
+      "pdf_page": 20,
+      "printed_page": "20 of 25"
+    },
+    "144 PDF p. 20: 5. Conclusions (a912f3250625a634:p20:144:da4ebe317b61)": {
+      "section": "144",
+      "pdf_page": 20,
+      "printed_page": "20 of 25"
+    },
+    "145 PDF p. 21: 5. Conclusions (a912f3250625a634:p21:145:72ddc04d4512)": {
+      "section": "145",
+      "pdf_page": 21,
+      "printed_page": "21 of 25"
+    },
+    "146 PDF p. 21: 5. Conclusions (a912f3250625a634:p21:146:718bbb033850)": {
+      "section": "146",
+      "pdf_page": 21,
+      "printed_page": "21 of 25"
+    }
+  },
+  "bibliography": {
+    "doi": "10.3390/app15094898",
+    "source_id": "sha256:a912f3250625a6345cca124708b5533033cbc15584cebaad2d1a7c25352af6f5",
+    "title": "Application-Wise Review of Machine Learning-Based Predictive Maintenance: Trends, Challenges, and Future Directions",
+    "authors": [
+      "Christos Tsallis",
+      "Panagiotis Papageorgas",
+      "Dimitrios Piromalis",
+      "Radu Adrian Munteanu"
+    ],
+    "year": 2025,
+    "publisher": "MDPI",
+    "venue": "Not established",
+    "license": "CC-BY-4.0",
+    "registry_endpoint": "",
+    "verified_at": "2026-12-22T07:20:28.185622+00:00",
+    "acceptance_policy": "local_research",
+    "verification_scope": "Audit core metadata matched to local PDF; license and registry not evaluated"
+  },
+  "modification_notice": "Front matter, reference section and trailing matter, repeated margins and extraction noise removed; whitespace/Unicode normalized; page-bounded chunks. Not technical approval.",
+  "content_type": "local_research_source_text"
+}

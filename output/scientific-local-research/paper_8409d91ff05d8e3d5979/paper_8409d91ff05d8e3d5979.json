@@ -1,0 +1,1365 @@
+{
+  "scope": "general",
+  "manufacturer": "Not applicable: scientific research, not manufacturer documentation",
+  "publisher": "MDPI",
+  "source_host": "doi.org (resolver; original download host not established)",
+  "document_number": "10.3390/su18168397",
+  "revision": "Not stated: source identified by DOI or SHA-256",
+  "url": "https://doi.org/10.3390/su18168397",
+  "source_sha256": "236caeb9cba67b147cbfa4164de2dfe4431103158921c753e229d4a7cc23b305",
+  "rights_status": "local_research_unverified",
+  "applicability": [],
+  "locations": {
+    "1 PDF p. 1: Abstract (236caeb9cba67b14:p1:1:085eece67297)": {
+      "section": "1",
+      "pdf_page": 1,
+      "printed_page": "not detected; PDF p. 1"
+    },
+    "2 PDF p. 1: Abstract (236caeb9cba67b14:p1:2:7baa7312ab19)": {
+      "section": "2",
+      "pdf_page": 1,
+      "printed_page": "not detected; PDF p. 1"
+    },
+    "3 PDF p. 1: Abstract (236caeb9cba67b14:p1:3:f25c32f94542)": {
+      "section": "3",
+      "pdf_page": 1,
+      "printed_page": "not detected; PDF p. 1"
+    },
+    "4 PDF p. 1: Abstract (236caeb9cba67b14:p1:4:fbd33e48abf8)": {
+      "section": "4",
+      "pdf_page": 1,
+      "printed_page": "not detected; PDF p. 1"
+    },
+    "5 PDF p. 2: 1. Introduction (236caeb9cba67b14:p2:5:275971b50ef6)": {
+      "section": "5",
+      "pdf_page": 2,
+      "printed_page": "2 of 28"
+    },
+    "6 PDF p. 2: 1. Introduction (236caeb9cba67b14:p2:6:921b1e9c0bda)": {
+      "section": "6",
+      "pdf_page": 2,
+      "printed_page": "2 of 28"
+    },
+    "7 PDF p. 2: 1. Introduction (236caeb9cba67b14:p2:7:24df0aed5e69)": {
+      "section": "7",
+      "pdf_page": 2,
+      "printed_page": "2 of 28"
+    },
+    "8 PDF p. 3: 1. Introduction (236caeb9cba67b14:p3:8:b3e64c62bfd3)": {
+      "section": "8",
+      "pdf_page": 3,
+      "printed_page": "3 of 28"
+    },
+    "9 PDF p. 3: 2. Literature Review (236caeb9cba67b14:p3:9:41b10d8e814a)": {
+      "section": "9",
+      "pdf_page": 3,
+      "printed_page": "3 of 28"
+    },
+    "10 PDF p. 3: 2.1. RAG Design for Manufacturing (236caeb9cba67b14:p3:10:1025d0ef2ed5)": {
+      "section": "10",
+      "pdf_page": 3,
+      "printed_page": "3 of 28"
+    },
+    "11 PDF p. 3: 2.1. RAG Design for Manufacturing (236caeb9cba67b14:p3:11:3dffce435b58)": {
+      "section": "11",
+      "pdf_page": 3,
+      "printed_page": "3 of 28"
+    },
+    "12 PDF p. 3: 2.2. Sustainable Industrial Decision Support (236caeb9cba67b14:p3:12:dfa04379b6d9)": {
+      "section": "12",
+      "pdf_page": 3,
+      "printed_page": "3 of 28"
+    },
+    "13 PDF p. 4: 2.2. Sustainable Industrial Decision Support (236caeb9cba67b14:p4:13:56bce360f801)": {
+      "section": "13",
+      "pdf_page": 4,
+      "printed_page": "4 of 28"
+    },
+    "14 PDF p. 4: 2.2. Sustainable Industrial Decision Support (236caeb9cba67b14:p4:14:b936c096815c)": {
+      "section": "14",
+      "pdf_page": 4,
+      "printed_page": "4 of 28"
+    },
+    "15 PDF p. 4: 2.3. Evidence Governance and Access Control in LLM Systems (236caeb9cba67b14:p4:15:b1d2d7ce40c4)": {
+      "section": "15",
+      "pdf_page": 4,
+      "printed_page": "4 of 28"
+    },
+    "16 PDF p. 5: 2.3. Evidence Governance and Access Control in LLM Systems (236caeb9cba67b14:p5:16:ebbd26827614)": {
+      "section": "16",
+      "pdf_page": 5,
+      "printed_page": "5 of 28"
+    },
+    "17 PDF p. 5: 2.3. Evidence Governance and Access Control in LLM Systems (236caeb9cba67b14:p5:17:84eb42c7041d)": {
+      "section": "17",
+      "pdf_page": 5,
+      "printed_page": "5 of 28"
+    },
+    "18 PDF p. 5: 2.4. Research Gaps and Contributions (236caeb9cba67b14:p5:18:bbc97b58fbbe)": {
+      "section": "18",
+      "pdf_page": 5,
+      "printed_page": "5 of 28"
+    },
+    "19 PDF p. 5: 2.4. Research Gaps and Contributions (236caeb9cba67b14:p5:19:774d2885d0d4)": {
+      "section": "19",
+      "pdf_page": 5,
+      "printed_page": "5 of 28"
+    },
+    "20 PDF p. 5: 2.4. Research Gaps and Contributions (236caeb9cba67b14:p5:20:27d1298b4199)": {
+      "section": "20",
+      "pdf_page": 5,
+      "printed_page": "5 of 28"
+    },
+    "21 PDF p. 5: 2.4. Research Gaps and Contributions (236caeb9cba67b14:p5:21:76657238d2c1)": {
+      "section": "21",
+      "pdf_page": 5,
+      "printed_page": "5 of 28"
+    },
+    "22 PDF p. 6: 2.4. Research Gaps and Contributions (236caeb9cba67b14:p6:22:8742c65ee67d)": {
+      "section": "22",
+      "pdf_page": 6,
+      "printed_page": "6 of 28"
+    },
+    "23 PDF p. 6: 2.4. Research Gaps and Contributions (236caeb9cba67b14:p6:23:9e44ee3a1382)": {
+      "section": "23",
+      "pdf_page": 6,
+      "printed_page": "6 of 28"
+    },
+    "24 PDF p. 6: 2.4. Research Gaps and Contributions (236caeb9cba67b14:p6:24:b94c1fa29ad1)": {
+      "section": "24",
+      "pdf_page": 6,
+      "printed_page": "6 of 28"
+    },
+    "25 PDF p. 6: 2.4. Research Gaps and Contributions (236caeb9cba67b14:p6:25:285a425c7fd9)": {
+      "section": "25",
+      "pdf_page": 6,
+      "printed_page": "6 of 28"
+    },
+    "26 PDF p. 6: 2.4. Research Gaps and Contributions (236caeb9cba67b14:p6:26:4feee1eb13b4)": {
+      "section": "26",
+      "pdf_page": 6,
+      "printed_page": "6 of 28"
+    },
+    "27 PDF p. 6: 2.4. Research Gaps and Contributions (236caeb9cba67b14:p6:27:e16e3816fbaa)": {
+      "section": "27",
+      "pdf_page": 6,
+      "printed_page": "6 of 28"
+    },
+    "28 PDF p. 7: 2.4. Research Gaps and Contributions (236caeb9cba67b14:p7:28:a2b9c54bd0da)": {
+      "section": "28",
+      "pdf_page": 7,
+      "printed_page": "7 of 28"
+    },
+    "29 PDF p. 7: 2.4. Research Gaps and Contributions (236caeb9cba67b14:p7:29:7755ecfecbc2)": {
+      "section": "29",
+      "pdf_page": 7,
+      "printed_page": "7 of 28"
+    },
+    "30 PDF p. 7: 3. Enhanced RAG–LLM Framework (236caeb9cba67b14:p7:30:b5458e1eedc5)": {
+      "section": "30",
+      "pdf_page": 7,
+      "printed_page": "7 of 28"
+    },
+    "31 PDF p. 7: 3. Enhanced RAG–LLM Framework (236caeb9cba67b14:p7:31:e4b5984cd9ff)": {
+      "section": "31",
+      "pdf_page": 7,
+      "printed_page": "7 of 28"
+    },
+    "32 PDF p. 7: 3. Enhanced RAG–LLM Framework (236caeb9cba67b14:p7:32:726c817f5a84)": {
+      "section": "32",
+      "pdf_page": 7,
+      "printed_page": "7 of 28"
+    },
+    "33 PDF p. 7: 3.1. Industrial Knowledge-Unit Generation Module (236caeb9cba67b14:p7:33:763bce14a20a)": {
+      "section": "33",
+      "pdf_page": 7,
+      "printed_page": "7 of 28"
+    },
+    "34 PDF p. 8: 3.1. Industrial Knowledge-Unit Generation Module (236caeb9cba67b14:p8:34:f9044d3a7b04)": {
+      "section": "34",
+      "pdf_page": 8,
+      "printed_page": "8 of 28"
+    },
+    "35 PDF p. 8: 3.1. Industrial Knowledge-Unit Generation Module (236caeb9cba67b14:p8:35:9ecfb4d6041a)": {
+      "section": "35",
+      "pdf_page": 8,
+      "printed_page": "8 of 28"
+    },
+    "36 PDF p. 8: 3.1. Industrial Knowledge-Unit Generation Module (236caeb9cba67b14:p8:36:02dfe9d1caee)": {
+      "section": "36",
+      "pdf_page": 8,
+      "printed_page": "8 of 28"
+    },
+    "37 PDF p. 8: 3.1. Industrial Knowledge-Unit Generation Module (236caeb9cba67b14:p8:37:6d6b89b9b59d)": {
+      "section": "37",
+      "pdf_page": 8,
+      "printed_page": "8 of 28"
+    },
+    "38 PDF p. 8: 3.1. Industrial Knowledge-Unit Generation Module (236caeb9cba67b14:p8:38:f7554c9157b9)": {
+      "section": "38",
+      "pdf_page": 8,
+      "printed_page": "8 of 28"
+    },
+    "39 PDF p. 9: 3.1. Industrial Knowledge-Unit Generation Module (236caeb9cba67b14:p9:39:a8172edfc4cd)": {
+      "section": "39",
+      "pdf_page": 9,
+      "printed_page": "9 of 28"
+    },
+    "40 PDF p. 9: 3.1. Industrial Knowledge-Unit Generation Module (236caeb9cba67b14:p9:40:d02a198387c1)": {
+      "section": "40",
+      "pdf_page": 9,
+      "printed_page": "9 of 28"
+    },
+    "41 PDF p. 9: 3.1. Industrial Knowledge-Unit Generation Module (236caeb9cba67b14:p9:41:1297348e2a85)": {
+      "section": "41",
+      "pdf_page": 9,
+      "printed_page": "9 of 28"
+    },
+    "42 PDF p. 9: 3.1. Industrial Knowledge-Unit Generation Module (236caeb9cba67b14:p9:42:69aecd668083)": {
+      "section": "42",
+      "pdf_page": 9,
+      "printed_page": "9 of 28"
+    },
+    "43 PDF p. 9: 3.1. Industrial Knowledge-Unit Generation Module (236caeb9cba67b14:p9:43:4357aa2269e5)": {
+      "section": "43",
+      "pdf_page": 9,
+      "printed_page": "9 of 28"
+    },
+    "44 PDF p. 9: 3.1. Industrial Knowledge-Unit Generation Module (236caeb9cba67b14:p9:44:9cc1d617b6eb)": {
+      "section": "44",
+      "pdf_page": 9,
+      "printed_page": "9 of 28"
+    },
+    "45 PDF p. 9: 3.1. Industrial Knowledge-Unit Generation Module (236caeb9cba67b14:p9:45:610396e84153)": {
+      "section": "45",
+      "pdf_page": 9,
+      "printed_page": "9 of 28"
+    },
+    "46 PDF p. 9: 3.1. Industrial Knowledge-Unit Generation Module (236caeb9cba67b14:p9:46:b5b294b96810)": {
+      "section": "46",
+      "pdf_page": 9,
+      "printed_page": "9 of 28"
+    },
+    "47 PDF p. 9: 3.1. Industrial Knowledge-Unit Generation Module (236caeb9cba67b14:p9:47:2f636b03b466)": {
+      "section": "47",
+      "pdf_page": 9,
+      "printed_page": "9 of 28"
+    },
+    "48 PDF p. 9: 3.2. Hybrid-Retrieval-Based Evidence-Packaging Module (236caeb9cba67b14:p9:48:6622f832b898)": {
+      "section": "48",
+      "pdf_page": 9,
+      "printed_page": "9 of 28"
+    },
+    "49 PDF p. 10: 3.2. Hybrid-Retrieval-Based Evidence-Packaging Module (236caeb9cba67b14:p10:49:87729f9f0142)": {
+      "section": "49",
+      "pdf_page": 10,
+      "printed_page": "10 of 28"
+    },
+    "50 PDF p. 10: 3.2. Hybrid-Retrieval-Based Evidence-Packaging Module (236caeb9cba67b14:p10:50:dea10563340c)": {
+      "section": "50",
+      "pdf_page": 10,
+      "printed_page": "10 of 28"
+    },
+    "51 PDF p. 10: 3.2. Hybrid-Retrieval-Based Evidence-Packaging Module (236caeb9cba67b14:p10:51:717308c58c6c)": {
+      "section": "51",
+      "pdf_page": 10,
+      "printed_page": "10 of 28"
+    },
+    "52 PDF p. 10: 3.2. Hybrid-Retrieval-Based Evidence-Packaging Module (236caeb9cba67b14:p10:52:7fb446a3e412)": {
+      "section": "52",
+      "pdf_page": 10,
+      "printed_page": "10 of 28"
+    },
+    "53 PDF p. 10: 3.2. Hybrid-Retrieval-Based Evidence-Packaging Module (236caeb9cba67b14:p10:53:89ab9a130b92)": {
+      "section": "53",
+      "pdf_page": 10,
+      "printed_page": "10 of 28"
+    },
+    "54 PDF p. 10: 3.2. Hybrid-Retrieval-Based Evidence-Packaging Module (236caeb9cba67b14:p10:54:6cc9502f5353)": {
+      "section": "54",
+      "pdf_page": 10,
+      "printed_page": "10 of 28"
+    },
+    "55 PDF p. 10: 3.2. Hybrid-Retrieval-Based Evidence-Packaging Module (236caeb9cba67b14:p10:55:36ac19a5adf6)": {
+      "section": "55",
+      "pdf_page": 10,
+      "printed_page": "10 of 28"
+    },
+    "56 PDF p. 10: 3.2. Hybrid-Retrieval-Based Evidence-Packaging Module (236caeb9cba67b14:p10:56:4e4e03648c36)": {
+      "section": "56",
+      "pdf_page": 10,
+      "printed_page": "10 of 28"
+    },
+    "57 PDF p. 10: 3.2. Hybrid-Retrieval-Based Evidence-Packaging Module (236caeb9cba67b14:p10:57:19e4b5e8bad6)": {
+      "section": "57",
+      "pdf_page": 10,
+      "printed_page": "10 of 28"
+    },
+    "58 PDF p. 10: 3.2. Hybrid-Retrieval-Based Evidence-Packaging Module (236caeb9cba67b14:p10:58:ab07a6a5bb13)": {
+      "section": "58",
+      "pdf_page": 10,
+      "printed_page": "10 of 28"
+    },
+    "59 PDF p. 10: 3.2. Hybrid-Retrieval-Based Evidence-Packaging Module (236caeb9cba67b14:p10:59:fb495cc4f470)": {
+      "section": "59",
+      "pdf_page": 10,
+      "printed_page": "10 of 28"
+    },
+    "60 PDF p. 10: 3.2. Hybrid-Retrieval-Based Evidence-Packaging Module (236caeb9cba67b14:p10:60:1f2b09e4fdcf)": {
+      "section": "60",
+      "pdf_page": 10,
+      "printed_page": "10 of 28"
+    },
+    "61 PDF p. 10: 3.2. Hybrid-Retrieval-Based Evidence-Packaging Module (236caeb9cba67b14:p10:61:b3d7db38e4f2)": {
+      "section": "61",
+      "pdf_page": 10,
+      "printed_page": "10 of 28"
+    },
+    "62 PDF p. 10: 3.2. Hybrid-Retrieval-Based Evidence-Packaging Module (236caeb9cba67b14:p10:62:093c9c4872a6)": {
+      "section": "62",
+      "pdf_page": 10,
+      "printed_page": "10 of 28"
+    },
+    "63 PDF p. 10: 3.2. Hybrid-Retrieval-Based Evidence-Packaging Module (236caeb9cba67b14:p10:63:e531e5a44cc6)": {
+      "section": "63",
+      "pdf_page": 10,
+      "printed_page": "10 of 28"
+    },
+    "64 PDF p. 10: 3.2. Hybrid-Retrieval-Based Evidence-Packaging Module (236caeb9cba67b14:p10:64:a11952cdd263)": {
+      "section": "64",
+      "pdf_page": 10,
+      "printed_page": "10 of 28"
+    },
+    "65 PDF p. 10: 3.2. Hybrid-Retrieval-Based Evidence-Packaging Module (236caeb9cba67b14:p10:65:f8fcfc613be3)": {
+      "section": "65",
+      "pdf_page": 10,
+      "printed_page": "10 of 28"
+    },
+    "66 PDF p. 11: 3.2. Hybrid-Retrieval-Based Evidence-Packaging Module (236caeb9cba67b14:p11:66:4d10c6e31ac9)": {
+      "section": "66",
+      "pdf_page": 11,
+      "printed_page": "11 of 28"
+    },
+    "67 PDF p. 11: 3.2. Hybrid-Retrieval-Based Evidence-Packaging Module (236caeb9cba67b14:p11:67:9b9694417d0e)": {
+      "section": "67",
+      "pdf_page": 11,
+      "printed_page": "11 of 28"
+    },
+    "68 PDF p. 11: 3.2. Hybrid-Retrieval-Based Evidence-Packaging Module (236caeb9cba67b14:p11:68:afef343e49bc)": {
+      "section": "68",
+      "pdf_page": 11,
+      "printed_page": "11 of 28"
+    },
+    "69 PDF p. 11: 3.2. Hybrid-Retrieval-Based Evidence-Packaging Module (236caeb9cba67b14:p11:69:8a40372aedaf)": {
+      "section": "69",
+      "pdf_page": 11,
+      "printed_page": "11 of 28"
+    },
+    "70 PDF p. 11: 3.2. Hybrid-Retrieval-Based Evidence-Packaging Module (236caeb9cba67b14:p11:70:8022e0cb9810)": {
+      "section": "70",
+      "pdf_page": 11,
+      "printed_page": "11 of 28"
+    },
+    "71 PDF p. 11: 3.2. Hybrid-Retrieval-Based Evidence-Packaging Module (236caeb9cba67b14:p11:71:b1fcc8eb2c0b)": {
+      "section": "71",
+      "pdf_page": 11,
+      "printed_page": "11 of 28"
+    },
+    "72 PDF p. 11: 3.2. Hybrid-Retrieval-Based Evidence-Packaging Module (236caeb9cba67b14:p11:72:bde402bd6ce8)": {
+      "section": "72",
+      "pdf_page": 11,
+      "printed_page": "11 of 28"
+    },
+    "73 PDF p. 11: 3.2. Hybrid-Retrieval-Based Evidence-Packaging Module (236caeb9cba67b14:p11:73:7b714e8e3322)": {
+      "section": "73",
+      "pdf_page": 11,
+      "printed_page": "11 of 28"
+    },
+    "74 PDF p. 11: 3.2. Hybrid-Retrieval-Based Evidence-Packaging Module (236caeb9cba67b14:p11:74:470daee596f3)": {
+      "section": "74",
+      "pdf_page": 11,
+      "printed_page": "11 of 28"
+    },
+    "75 PDF p. 11: 3.2. Hybrid-Retrieval-Based Evidence-Packaging Module (236caeb9cba67b14:p11:75:59da3cc6951e)": {
+      "section": "75",
+      "pdf_page": 11,
+      "printed_page": "11 of 28"
+    },
+    "76 PDF p. 11: 3.2. Hybrid-Retrieval-Based Evidence-Packaging Module (236caeb9cba67b14:p11:76:22468cc64789)": {
+      "section": "76",
+      "pdf_page": 11,
+      "printed_page": "11 of 28"
+    },
+    "77 PDF p. 11: 3.2. Hybrid-Retrieval-Based Evidence-Packaging Module (236caeb9cba67b14:p11:77:d8c2e62cc5ef)": {
+      "section": "77",
+      "pdf_page": 11,
+      "printed_page": "11 of 28"
+    },
+    "78 PDF p. 11: 3.3. Decision-Validation and Feedback-Regulation Module (236caeb9cba67b14:p11:78:57ed8c2e3ce7)": {
+      "section": "78",
+      "pdf_page": 11,
+      "printed_page": "11 of 28"
+    },
+    "79 PDF p. 12: 3.3. Decision-Validation and Feedback-Regulation Module (236caeb9cba67b14:p12:79:8fc3e89ee87a)": {
+      "section": "79",
+      "pdf_page": 12,
+      "printed_page": "12 of 28"
+    },
+    "80 PDF p. 12: 3.3. Decision-Validation and Feedback-Regulation Module (236caeb9cba67b14:p12:80:0bbc413ebcc1)": {
+      "section": "80",
+      "pdf_page": 12,
+      "printed_page": "12 of 28"
+    },
+    "81 PDF p. 12: 3.3. Decision-Validation and Feedback-Regulation Module (236caeb9cba67b14:p12:81:d91f560f9b1a)": {
+      "section": "81",
+      "pdf_page": 12,
+      "printed_page": "12 of 28"
+    },
+    "82 PDF p. 12: 3.3. Decision-Validation and Feedback-Regulation Module (236caeb9cba67b14:p12:82:1b725158b6b6)": {
+      "section": "82",
+      "pdf_page": 12,
+      "printed_page": "12 of 28"
+    },
+    "83 PDF p. 12: 3.3. Decision-Validation and Feedback-Regulation Module (236caeb9cba67b14:p12:83:f65ef4aae835)": {
+      "section": "83",
+      "pdf_page": 12,
+      "printed_page": "12 of 28"
+    },
+    "84 PDF p. 12: 3.3. Decision-Validation and Feedback-Regulation Module (236caeb9cba67b14:p12:84:8d2ba5a05690)": {
+      "section": "84",
+      "pdf_page": 12,
+      "printed_page": "12 of 28"
+    },
+    "85 PDF p. 12: 3.3. Decision-Validation and Feedback-Regulation Module (236caeb9cba67b14:p12:85:bf3e79c538e6)": {
+      "section": "85",
+      "pdf_page": 12,
+      "printed_page": "12 of 28"
+    },
+    "86 PDF p. 12: 3.3. Decision-Validation and Feedback-Regulation Module (236caeb9cba67b14:p12:86:08dbdea39947)": {
+      "section": "86",
+      "pdf_page": 12,
+      "printed_page": "12 of 28"
+    },
+    "87 PDF p. 13: 3.3. Decision-Validation and Feedback-Regulation Module (236caeb9cba67b14:p13:87:3c13326b2a3b)": {
+      "section": "87",
+      "pdf_page": 13,
+      "printed_page": "13 of 28"
+    },
+    "88 PDF p. 13: 3.3. Decision-Validation and Feedback-Regulation Module (236caeb9cba67b14:p13:88:0326f5ef3030)": {
+      "section": "88",
+      "pdf_page": 13,
+      "printed_page": "13 of 28"
+    },
+    "89 PDF p. 13: 3.4. Computational Process of the Enhanced RAG–LLM Framework (236caeb9cba67b14:p13:89:1af08ebd19ea)": {
+      "section": "89",
+      "pdf_page": 13,
+      "printed_page": "13 of 28"
+    },
+    "90 PDF p. 13: 3.4. Computational Process of the Enhanced RAG–LLM Framework (236caeb9cba67b14:p13:90:2ac2c4960c1e)": {
+      "section": "90",
+      "pdf_page": 13,
+      "printed_page": "13 of 28"
+    },
+    "91 PDF p. 13: 3.4. Computational Process of the Enhanced RAG–LLM Framework (236caeb9cba67b14:p13:91:e57288c0a2d1)": {
+      "section": "91",
+      "pdf_page": 13,
+      "printed_page": "13 of 28"
+    },
+    "92 PDF p. 14: 3.4. Computational Process of the Enhanced RAG–LLM Framework (236caeb9cba67b14:p14:92:839e1d87a5b1)": {
+      "section": "92",
+      "pdf_page": 14,
+      "printed_page": "14 of 28"
+    },
+    "93 PDF p. 14: 4. Experiments (236caeb9cba67b14:p14:93:cb307b90b516)": {
+      "section": "93",
+      "pdf_page": 14,
+      "printed_page": "14 of 28"
+    },
+    "94 PDF p. 15: 4. Experiments (236caeb9cba67b14:p15:94:9f8b5eaecb39)": {
+      "section": "94",
+      "pdf_page": 15,
+      "printed_page": "15 of 28"
+    },
+    "95 PDF p. 15: 4.1. Experimental Data (236caeb9cba67b14:p15:95:5b7d05951c07)": {
+      "section": "95",
+      "pdf_page": 15,
+      "printed_page": "15 of 28"
+    },
+    "96 PDF p. 15: 4.1. Experimental Data (236caeb9cba67b14:p15:96:fa686b36d6fc)": {
+      "section": "96",
+      "pdf_page": 15,
+      "printed_page": "15 of 28"
+    },
+    "97 PDF p. 15: 4.1. Experimental Data (236caeb9cba67b14:p15:97:42c06e6ca48a)": {
+      "section": "97",
+      "pdf_page": 15,
+      "printed_page": "15 of 28"
+    },
+    "98 PDF p. 15: 4.1. Experimental Data (236caeb9cba67b14:p15:98:91b8bd3d8f7c)": {
+      "section": "98",
+      "pdf_page": 15,
+      "printed_page": "15 of 28"
+    },
+    "99 PDF p. 16: 4.1. Experimental Data (236caeb9cba67b14:p16:99:76f47c86c6f2)": {
+      "section": "99",
+      "pdf_page": 16,
+      "printed_page": "16 of 28"
+    },
+    "100 PDF p. 16: 4.1. Experimental Data (236caeb9cba67b14:p16:100:0b7650e0cf2f)": {
+      "section": "100",
+      "pdf_page": 16,
+      "printed_page": "16 of 28"
+    },
+    "101 PDF p. 16: 4.1. Experimental Data (236caeb9cba67b14:p16:101:104190eaeaa7)": {
+      "section": "101",
+      "pdf_page": 16,
+      "printed_page": "16 of 28"
+    },
+    "102 PDF p. 16: 4.1. Experimental Data (236caeb9cba67b14:p16:102:67b1ce6b9628)": {
+      "section": "102",
+      "pdf_page": 16,
+      "printed_page": "16 of 28"
+    },
+    "103 PDF p. 16: 4.1. Experimental Data (236caeb9cba67b14:p16:103:d213e7ae7c2a)": {
+      "section": "103",
+      "pdf_page": 16,
+      "printed_page": "16 of 28"
+    },
+    "104 PDF p. 16: 4.1. Experimental Data (236caeb9cba67b14:p16:104:f8e5df81e66c)": {
+      "section": "104",
+      "pdf_page": 16,
+      "printed_page": "16 of 28"
+    },
+    "105 PDF p. 16: 4.1. Experimental Data (236caeb9cba67b14:p16:105:2bc601763b70)": {
+      "section": "105",
+      "pdf_page": 16,
+      "printed_page": "16 of 28"
+    },
+    "106 PDF p. 16: 4.1. Experimental Data (236caeb9cba67b14:p16:106:20f3534fb7b8)": {
+      "section": "106",
+      "pdf_page": 16,
+      "printed_page": "16 of 28"
+    },
+    "107 PDF p. 16: 4.1. Experimental Data (236caeb9cba67b14:p16:107:f6d501faaac5)": {
+      "section": "107",
+      "pdf_page": 16,
+      "printed_page": "16 of 28"
+    },
+    "108 PDF p. 16: 4.1. Experimental Data (236caeb9cba67b14:p16:108:615820444fc6)": {
+      "section": "108",
+      "pdf_page": 16,
+      "printed_page": "16 of 28"
+    },
+    "109 PDF p. 16: 4.1. Experimental Data (236caeb9cba67b14:p16:109:aef302d90115)": {
+      "section": "109",
+      "pdf_page": 16,
+      "printed_page": "16 of 28"
+    },
+    "110 PDF p. 16: 4.1. Experimental Data (236caeb9cba67b14:p16:110:6a03c1fe221a)": {
+      "section": "110",
+      "pdf_page": 16,
+      "printed_page": "16 of 28"
+    },
+    "111 PDF p. 16: 4.1. Experimental Data (236caeb9cba67b14:p16:111:77e1b93ad24b)": {
+      "section": "111",
+      "pdf_page": 16,
+      "printed_page": "16 of 28"
+    },
+    "112 PDF p. 16: 4.1. Experimental Data (236caeb9cba67b14:p16:112:3d89cbe523d8)": {
+      "section": "112",
+      "pdf_page": 16,
+      "printed_page": "16 of 28"
+    },
+    "113 PDF p. 16: 4.2. Experimental Description (236caeb9cba67b14:p16:113:4464c62471be)": {
+      "section": "113",
+      "pdf_page": 16,
+      "printed_page": "16 of 28"
+    },
+    "114 PDF p. 16: 4.2. Experimental Description (236caeb9cba67b14:p16:114:b39e8566216f)": {
+      "section": "114",
+      "pdf_page": 16,
+      "printed_page": "16 of 28"
+    },
+    "115 PDF p. 17: 4.2. Experimental Description (236caeb9cba67b14:p17:115:6901937f19ba)": {
+      "section": "115",
+      "pdf_page": 17,
+      "printed_page": "17 of 28"
+    },
+    "116 PDF p. 17: 4.3. Evaluation Metrics (236caeb9cba67b14:p17:116:c63d361e0b4d)": {
+      "section": "116",
+      "pdf_page": 17,
+      "printed_page": "17 of 28"
+    },
+    "117 PDF p. 17: 4.3. Evaluation Metrics (236caeb9cba67b14:p17:117:8ee9c3f79f3e)": {
+      "section": "117",
+      "pdf_page": 17,
+      "printed_page": "17 of 28"
+    },
+    "118 PDF p. 17: 4.3. Evaluation Metrics (236caeb9cba67b14:p17:118:30b849d95c4f)": {
+      "section": "118",
+      "pdf_page": 17,
+      "printed_page": "17 of 28"
+    },
+    "119 PDF p. 17: 4.3. Evaluation Metrics (236caeb9cba67b14:p17:119:f103eebc8367)": {
+      "section": "119",
+      "pdf_page": 17,
+      "printed_page": "17 of 28"
+    },
+    "120 PDF p. 17: 4.3. Evaluation Metrics (236caeb9cba67b14:p17:120:ed63693559e3)": {
+      "section": "120",
+      "pdf_page": 17,
+      "printed_page": "17 of 28"
+    },
+    "121 PDF p. 17: 4.3. Evaluation Metrics (236caeb9cba67b14:p17:121:de7b1c3bed09)": {
+      "section": "121",
+      "pdf_page": 17,
+      "printed_page": "17 of 28"
+    },
+    "122 PDF p. 17: 4.3. Evaluation Metrics (236caeb9cba67b14:p17:122:db025799f292)": {
+      "section": "122",
+      "pdf_page": 17,
+      "printed_page": "17 of 28"
+    },
+    "123 PDF p. 17: 4.3. Evaluation Metrics (236caeb9cba67b14:p17:123:71cfd6e3b03e)": {
+      "section": "123",
+      "pdf_page": 17,
+      "printed_page": "17 of 28"
+    },
+    "124 PDF p. 17: 4.3. Evaluation Metrics (236caeb9cba67b14:p17:124:67290fa72548)": {
+      "section": "124",
+      "pdf_page": 17,
+      "printed_page": "17 of 28"
+    },
+    "125 PDF p. 17: 4.3. Evaluation Metrics (236caeb9cba67b14:p17:125:089937c86219)": {
+      "section": "125",
+      "pdf_page": 17,
+      "printed_page": "17 of 28"
+    },
+    "126 PDF p. 17: 4.3. Evaluation Metrics (236caeb9cba67b14:p17:126:6900cdcf1f5f)": {
+      "section": "126",
+      "pdf_page": 17,
+      "printed_page": "17 of 28"
+    },
+    "127 PDF p. 17: 4.3. Evaluation Metrics (236caeb9cba67b14:p17:127:8383ccc782bf)": {
+      "section": "127",
+      "pdf_page": 17,
+      "printed_page": "17 of 28"
+    },
+    "128 PDF p. 17: 4.3. Evaluation Metrics (236caeb9cba67b14:p17:128:38dd8c5a24c1)": {
+      "section": "128",
+      "pdf_page": 17,
+      "printed_page": "17 of 28"
+    },
+    "129 PDF p. 17: 4.4. Experimental Results and Analysis (236caeb9cba67b14:p17:129:e97540684a1e)": {
+      "section": "129",
+      "pdf_page": 17,
+      "printed_page": "17 of 28"
+    },
+    "130 PDF p. 17: 4.4.1. Comparison Experiments (236caeb9cba67b14:p17:130:626ae67750f8)": {
+      "section": "130",
+      "pdf_page": 17,
+      "printed_page": "17 of 28"
+    },
+    "131 PDF p. 17: 4.4.1. Comparison Experiments (236caeb9cba67b14:p17:131:835d6b55acf1)": {
+      "section": "131",
+      "pdf_page": 17,
+      "printed_page": "17 of 28"
+    },
+    "132 PDF p. 17: 4.4.1. Comparison Experiments (236caeb9cba67b14:p17:132:d1dfe10bcdfc)": {
+      "section": "132",
+      "pdf_page": 17,
+      "printed_page": "17 of 28"
+    },
+    "133 PDF p. 18: 4.4.1. Comparison Experiments (236caeb9cba67b14:p18:133:8c2dc71fa2ee)": {
+      "section": "133",
+      "pdf_page": 18,
+      "printed_page": "18 of 28"
+    },
+    "134 PDF p. 18: 4.4.1. Comparison Experiments (236caeb9cba67b14:p18:134:2de3e12c6c35)": {
+      "section": "134",
+      "pdf_page": 18,
+      "printed_page": "18 of 28"
+    },
+    "135 PDF p. 18: 4.4.1. Comparison Experiments (236caeb9cba67b14:p18:135:24c0c064ed8f)": {
+      "section": "135",
+      "pdf_page": 18,
+      "printed_page": "18 of 28"
+    },
+    "136 PDF p. 18: 4.4.1. Comparison Experiments (236caeb9cba67b14:p18:136:6b6e6b80b1fd)": {
+      "section": "136",
+      "pdf_page": 18,
+      "printed_page": "18 of 28"
+    },
+    "137 PDF p. 18: 4.4.1. Comparison Experiments (236caeb9cba67b14:p18:137:f7de40ba1460)": {
+      "section": "137",
+      "pdf_page": 18,
+      "printed_page": "18 of 28"
+    },
+    "138 PDF p. 18: 4.4.1. Comparison Experiments (236caeb9cba67b14:p18:138:33ff315cc26d)": {
+      "section": "138",
+      "pdf_page": 18,
+      "printed_page": "18 of 28"
+    },
+    "139 PDF p. 19: 4.4.1. Comparison Experiments (236caeb9cba67b14:p19:139:d43de179aa8a)": {
+      "section": "139",
+      "pdf_page": 19,
+      "printed_page": "19 of 28"
+    },
+    "140 PDF p. 19: 4.4.1. Comparison Experiments (236caeb9cba67b14:p19:140:cebe4893c095)": {
+      "section": "140",
+      "pdf_page": 19,
+      "printed_page": "19 of 28"
+    },
+    "141 PDF p. 19: 4.4.1. Comparison Experiments (236caeb9cba67b14:p19:141:3d3df9684433)": {
+      "section": "141",
+      "pdf_page": 19,
+      "printed_page": "19 of 28"
+    },
+    "142 PDF p. 19: 4.4.1. Comparison Experiments (236caeb9cba67b14:p19:142:fd8f336153e0)": {
+      "section": "142",
+      "pdf_page": 19,
+      "printed_page": "19 of 28"
+    },
+    "143 PDF p. 19: 4.4.1. Comparison Experiments (236caeb9cba67b14:p19:143:3a696cf31d62)": {
+      "section": "143",
+      "pdf_page": 19,
+      "printed_page": "19 of 28"
+    },
+    "144 PDF p. 19: 4.4.1. Comparison Experiments (236caeb9cba67b14:p19:144:ebe4b85a3532)": {
+      "section": "144",
+      "pdf_page": 19,
+      "printed_page": "19 of 28"
+    },
+    "145 PDF p. 19: 4.4.1. Comparison Experiments (236caeb9cba67b14:p19:145:67099127e6ad)": {
+      "section": "145",
+      "pdf_page": 19,
+      "printed_page": "19 of 28"
+    },
+    "146 PDF p. 19: 4.4.1. Comparison Experiments (236caeb9cba67b14:p19:146:aa7b06bc427f)": {
+      "section": "146",
+      "pdf_page": 19,
+      "printed_page": "19 of 28"
+    },
+    "147 PDF p. 19: 4.4.1. Comparison Experiments (236caeb9cba67b14:p19:147:e5e9ef588fb0)": {
+      "section": "147",
+      "pdf_page": 19,
+      "printed_page": "19 of 28"
+    },
+    "148 PDF p. 19: 4.4.1. Comparison Experiments (236caeb9cba67b14:p19:148:e156b8417625)": {
+      "section": "148",
+      "pdf_page": 19,
+      "printed_page": "19 of 28"
+    },
+    "149 PDF p. 19: 4.4.1. Comparison Experiments (236caeb9cba67b14:p19:149:6457348976b2)": {
+      "section": "149",
+      "pdf_page": 19,
+      "printed_page": "19 of 28"
+    },
+    "150 PDF p. 19: 4.4.1. Comparison Experiments (236caeb9cba67b14:p19:150:021e9914870d)": {
+      "section": "150",
+      "pdf_page": 19,
+      "printed_page": "19 of 28"
+    },
+    "151 PDF p. 19: 4.4.1. Comparison Experiments (236caeb9cba67b14:p19:151:b262e237f876)": {
+      "section": "151",
+      "pdf_page": 19,
+      "printed_page": "19 of 28"
+    },
+    "152 PDF p. 19: 4.4.1. Comparison Experiments (236caeb9cba67b14:p19:152:620462b8f8c8)": {
+      "section": "152",
+      "pdf_page": 19,
+      "printed_page": "19 of 28"
+    },
+    "153 PDF p. 19: 4.4.1. Comparison Experiments (236caeb9cba67b14:p19:153:56bca9403dac)": {
+      "section": "153",
+      "pdf_page": 19,
+      "printed_page": "19 of 28"
+    },
+    "154 PDF p. 19: 4.4.1. Comparison Experiments (236caeb9cba67b14:p19:154:491775d4f9cf)": {
+      "section": "154",
+      "pdf_page": 19,
+      "printed_page": "19 of 28"
+    },
+    "155 PDF p. 19: 4.4.1. Comparison Experiments (236caeb9cba67b14:p19:155:e168e80996fb)": {
+      "section": "155",
+      "pdf_page": 19,
+      "printed_page": "19 of 28"
+    },
+    "156 PDF p. 20: 4.4.1. Comparison Experiments (236caeb9cba67b14:p20:156:e289e4c916fc)": {
+      "section": "156",
+      "pdf_page": 20,
+      "printed_page": "20 of 28"
+    },
+    "157 PDF p. 20: 4.4.1. Comparison Experiments (236caeb9cba67b14:p20:157:b2306d68b03e)": {
+      "section": "157",
+      "pdf_page": 20,
+      "printed_page": "20 of 28"
+    },
+    "158 PDF p. 20: 4.4.1. Comparison Experiments (236caeb9cba67b14:p20:158:f64792a956ca)": {
+      "section": "158",
+      "pdf_page": 20,
+      "printed_page": "20 of 28"
+    },
+    "159 PDF p. 20: 4.4.1. Comparison Experiments (236caeb9cba67b14:p20:159:93fb17a87677)": {
+      "section": "159",
+      "pdf_page": 20,
+      "printed_page": "20 of 28"
+    },
+    "160 PDF p. 20: 4.4.1. Comparison Experiments (236caeb9cba67b14:p20:160:f542777938f1)": {
+      "section": "160",
+      "pdf_page": 20,
+      "printed_page": "20 of 28"
+    },
+    "161 PDF p. 20: 4.4.1. Comparison Experiments (236caeb9cba67b14:p20:161:8f62239ae37d)": {
+      "section": "161",
+      "pdf_page": 20,
+      "printed_page": "20 of 28"
+    },
+    "162 PDF p. 20: 4.4.1. Comparison Experiments (236caeb9cba67b14:p20:162:ccd2cad98e72)": {
+      "section": "162",
+      "pdf_page": 20,
+      "printed_page": "20 of 28"
+    },
+    "163 PDF p. 20: 4.4.1. Comparison Experiments (236caeb9cba67b14:p20:163:6b720703487e)": {
+      "section": "163",
+      "pdf_page": 20,
+      "printed_page": "20 of 28"
+    },
+    "164 PDF p. 20: 4.4.1. Comparison Experiments (236caeb9cba67b14:p20:164:6969219fcafc)": {
+      "section": "164",
+      "pdf_page": 20,
+      "printed_page": "20 of 28"
+    },
+    "165 PDF p. 20: 4.4.1. Comparison Experiments (236caeb9cba67b14:p20:165:28dfe6473621)": {
+      "section": "165",
+      "pdf_page": 20,
+      "printed_page": "20 of 28"
+    },
+    "166 PDF p. 20: 4.4.1. Comparison Experiments (236caeb9cba67b14:p20:166:362340c143d7)": {
+      "section": "166",
+      "pdf_page": 20,
+      "printed_page": "20 of 28"
+    },
+    "167 PDF p. 20: 4.4.1. Comparison Experiments (236caeb9cba67b14:p20:167:53e632ad3e31)": {
+      "section": "167",
+      "pdf_page": 20,
+      "printed_page": "20 of 28"
+    },
+    "168 PDF p. 20: 4.4.1. Comparison Experiments (236caeb9cba67b14:p20:168:0523c5cd4872)": {
+      "section": "168",
+      "pdf_page": 20,
+      "printed_page": "20 of 28"
+    },
+    "169 PDF p. 20: 4.4.1. Comparison Experiments (236caeb9cba67b14:p20:169:dd495727c96b)": {
+      "section": "169",
+      "pdf_page": 20,
+      "printed_page": "20 of 28"
+    },
+    "170 PDF p. 21: 4.4.1. Comparison Experiments (236caeb9cba67b14:p21:170:a21c3ef7c6ee)": {
+      "section": "170",
+      "pdf_page": 21,
+      "printed_page": "21 of 28"
+    },
+    "171 PDF p. 21: 4.4.1. Comparison Experiments (236caeb9cba67b14:p21:171:8e043ce6cb33)": {
+      "section": "171",
+      "pdf_page": 21,
+      "printed_page": "21 of 28"
+    },
+    "172 PDF p. 21: 4.4.1. Comparison Experiments (236caeb9cba67b14:p21:172:5f3a8aea9425)": {
+      "section": "172",
+      "pdf_page": 21,
+      "printed_page": "21 of 28"
+    },
+    "173 PDF p. 21: 4.4.1. Comparison Experiments (236caeb9cba67b14:p21:173:1318dbb53d6f)": {
+      "section": "173",
+      "pdf_page": 21,
+      "printed_page": "21 of 28"
+    },
+    "174 PDF p. 21: 4.4.1. Comparison Experiments (236caeb9cba67b14:p21:174:b8d6cac62090)": {
+      "section": "174",
+      "pdf_page": 21,
+      "printed_page": "21 of 28"
+    },
+    "175 PDF p. 21: 4.4.1. Comparison Experiments (236caeb9cba67b14:p21:175:3647decdca3d)": {
+      "section": "175",
+      "pdf_page": 21,
+      "printed_page": "21 of 28"
+    },
+    "176 PDF p. 21: 4.4.1. Comparison Experiments (236caeb9cba67b14:p21:176:20454f8a6184)": {
+      "section": "176",
+      "pdf_page": 21,
+      "printed_page": "21 of 28"
+    },
+    "177 PDF p. 21: 4.4.1. Comparison Experiments (236caeb9cba67b14:p21:177:d3ccbe09e78b)": {
+      "section": "177",
+      "pdf_page": 21,
+      "printed_page": "21 of 28"
+    },
+    "178 PDF p. 21: 4.4.1. Comparison Experiments (236caeb9cba67b14:p21:178:f781112a7ed1)": {
+      "section": "178",
+      "pdf_page": 21,
+      "printed_page": "21 of 28"
+    },
+    "179 PDF p. 21: 4.4.1. Comparison Experiments (236caeb9cba67b14:p21:179:438edde57b37)": {
+      "section": "179",
+      "pdf_page": 21,
+      "printed_page": "21 of 28"
+    },
+    "180 PDF p. 21: 4.4.1. Comparison Experiments (236caeb9cba67b14:p21:180:2b9a4d1337f1)": {
+      "section": "180",
+      "pdf_page": 21,
+      "printed_page": "21 of 28"
+    },
+    "181 PDF p. 21: 4.4.1. Comparison Experiments (236caeb9cba67b14:p21:181:a82a9932e988)": {
+      "section": "181",
+      "pdf_page": 21,
+      "printed_page": "21 of 28"
+    },
+    "182 PDF p. 21: 4.4.1. Comparison Experiments (236caeb9cba67b14:p21:182:b0d30c723eaf)": {
+      "section": "182",
+      "pdf_page": 21,
+      "printed_page": "21 of 28"
+    },
+    "183 PDF p. 21: 4.4.1. Comparison Experiments (236caeb9cba67b14:p21:183:f61eb65898c2)": {
+      "section": "183",
+      "pdf_page": 21,
+      "printed_page": "21 of 28"
+    },
+    "184 PDF p. 21: 4.4.1. Comparison Experiments (236caeb9cba67b14:p21:184:ff187573cf56)": {
+      "section": "184",
+      "pdf_page": 21,
+      "printed_page": "21 of 28"
+    },
+    "185 PDF p. 21: 4.4.1. Comparison Experiments (236caeb9cba67b14:p21:185:3bbc4b6f440c)": {
+      "section": "185",
+      "pdf_page": 21,
+      "printed_page": "21 of 28"
+    },
+    "186 PDF p. 21: 4.4.1. Comparison Experiments (236caeb9cba67b14:p21:186:3895b3536ed0)": {
+      "section": "186",
+      "pdf_page": 21,
+      "printed_page": "21 of 28"
+    },
+    "187 PDF p. 21: 4.4.1. Comparison Experiments (236caeb9cba67b14:p21:187:8913f66c13e8)": {
+      "section": "187",
+      "pdf_page": 21,
+      "printed_page": "21 of 28"
+    },
+    "188 PDF p. 21: 4.4.1. Comparison Experiments (236caeb9cba67b14:p21:188:e1c4fd14e403)": {
+      "section": "188",
+      "pdf_page": 21,
+      "printed_page": "21 of 28"
+    },
+    "189 PDF p. 21: 4.4.1. Comparison Experiments (236caeb9cba67b14:p21:189:fcf1059bfa01)": {
+      "section": "189",
+      "pdf_page": 21,
+      "printed_page": "21 of 28"
+    },
+    "190 PDF p. 21: 4.4.1. Comparison Experiments (236caeb9cba67b14:p21:190:c1069b404096)": {
+      "section": "190",
+      "pdf_page": 21,
+      "printed_page": "21 of 28"
+    },
+    "191 PDF p. 21: 4.4.1. Comparison Experiments (236caeb9cba67b14:p21:191:0ed8b3444908)": {
+      "section": "191",
+      "pdf_page": 21,
+      "printed_page": "21 of 28"
+    },
+    "192 PDF p. 21: 4.4.1. Comparison Experiments (236caeb9cba67b14:p21:192:f495bab27952)": {
+      "section": "192",
+      "pdf_page": 21,
+      "printed_page": "21 of 28"
+    },
+    "193 PDF p. 21: 4.4.1. Comparison Experiments (236caeb9cba67b14:p21:193:ec55fc17b254)": {
+      "section": "193",
+      "pdf_page": 21,
+      "printed_page": "21 of 28"
+    },
+    "194 PDF p. 21: 4.4.1. Comparison Experiments (236caeb9cba67b14:p21:194:16cfa2bd5c03)": {
+      "section": "194",
+      "pdf_page": 21,
+      "printed_page": "21 of 28"
+    },
+    "195 PDF p. 21: 4.4.1. Comparison Experiments (236caeb9cba67b14:p21:195:41b59a73e555)": {
+      "section": "195",
+      "pdf_page": 21,
+      "printed_page": "21 of 28"
+    },
+    "196 PDF p. 21: 4.4.1. Comparison Experiments (236caeb9cba67b14:p21:196:e4b5163f86d5)": {
+      "section": "196",
+      "pdf_page": 21,
+      "printed_page": "21 of 28"
+    },
+    "197 PDF p. 21: 4.4.1. Comparison Experiments (236caeb9cba67b14:p21:197:2e3776f3addc)": {
+      "section": "197",
+      "pdf_page": 21,
+      "printed_page": "21 of 28"
+    },
+    "198 PDF p. 21: 4.4.1. Comparison Experiments (236caeb9cba67b14:p21:198:de268a8bc373)": {
+      "section": "198",
+      "pdf_page": 21,
+      "printed_page": "21 of 28"
+    },
+    "199 PDF p. 21: 4.4.1. Comparison Experiments (236caeb9cba67b14:p21:199:635c1cdf9714)": {
+      "section": "199",
+      "pdf_page": 21,
+      "printed_page": "21 of 28"
+    },
+    "200 PDF p. 21: 4.4.1. Comparison Experiments (236caeb9cba67b14:p21:200:3e1fc8d095c8)": {
+      "section": "200",
+      "pdf_page": 21,
+      "printed_page": "21 of 28"
+    },
+    "201 PDF p. 22: 4.4.1. Comparison Experiments (236caeb9cba67b14:p22:201:f3970338dc27)": {
+      "section": "201",
+      "pdf_page": 22,
+      "printed_page": "22 of 28"
+    },
+    "202 PDF p. 22: 4.4.1. Comparison Experiments (236caeb9cba67b14:p22:202:f443cad97d44)": {
+      "section": "202",
+      "pdf_page": 22,
+      "printed_page": "22 of 28"
+    },
+    "203 PDF p. 22: 4.4.1. Comparison Experiments (236caeb9cba67b14:p22:203:a32acd41182f)": {
+      "section": "203",
+      "pdf_page": 22,
+      "printed_page": "22 of 28"
+    },
+    "204 PDF p. 22: 4.4.1. Comparison Experiments (236caeb9cba67b14:p22:204:5dc8641e73f5)": {
+      "section": "204",
+      "pdf_page": 22,
+      "printed_page": "22 of 28"
+    },
+    "205 PDF p. 22: 4.4.2. Ablation Experiments (236caeb9cba67b14:p22:205:9d8d68d75511)": {
+      "section": "205",
+      "pdf_page": 22,
+      "printed_page": "22 of 28"
+    },
+    "206 PDF p. 23: 4.4.2. Ablation Experiments (236caeb9cba67b14:p23:206:2ec801e337d1)": {
+      "section": "206",
+      "pdf_page": 23,
+      "printed_page": "23 of 28"
+    },
+    "207 PDF p. 23: 4.4.2. Ablation Experiments (236caeb9cba67b14:p23:207:7415763309a4)": {
+      "section": "207",
+      "pdf_page": 23,
+      "printed_page": "23 of 28"
+    },
+    "208 PDF p. 23: 4.4.2. Ablation Experiments (236caeb9cba67b14:p23:208:9c5f39c7f326)": {
+      "section": "208",
+      "pdf_page": 23,
+      "printed_page": "23 of 28"
+    },
+    "209 PDF p. 23: 4.4.2. Ablation Experiments (236caeb9cba67b14:p23:209:7728a08e49be)": {
+      "section": "209",
+      "pdf_page": 23,
+      "printed_page": "23 of 28"
+    },
+    "210 PDF p. 23: 4.4.2. Ablation Experiments (236caeb9cba67b14:p23:210:5506ebaa0fc0)": {
+      "section": "210",
+      "pdf_page": 23,
+      "printed_page": "23 of 28"
+    },
+    "211 PDF p. 23: 4.4.2. Ablation Experiments (236caeb9cba67b14:p23:211:fce718328f7e)": {
+      "section": "211",
+      "pdf_page": 23,
+      "printed_page": "23 of 28"
+    },
+    "212 PDF p. 24: 4.4.2. Ablation Experiments (236caeb9cba67b14:p24:212:92c4be0bc541)": {
+      "section": "212",
+      "pdf_page": 24,
+      "printed_page": "24 of 28"
+    },
+    "213 PDF p. 24: 4.4.2. Ablation Experiments (236caeb9cba67b14:p24:213:440741aab629)": {
+      "section": "213",
+      "pdf_page": 24,
+      "printed_page": "24 of 28"
+    },
+    "214 PDF p. 24: 4.4.2. Ablation Experiments (236caeb9cba67b14:p24:214:15b3a95d0571)": {
+      "section": "214",
+      "pdf_page": 24,
+      "printed_page": "24 of 28"
+    },
+    "215 PDF p. 24: 4.4.2. Ablation Experiments (236caeb9cba67b14:p24:215:21835aac4349)": {
+      "section": "215",
+      "pdf_page": 24,
+      "printed_page": "24 of 28"
+    },
+    "216 PDF p. 24: 4.4.2. Ablation Experiments (236caeb9cba67b14:p24:216:2c8582165ad1)": {
+      "section": "216",
+      "pdf_page": 24,
+      "printed_page": "24 of 28"
+    },
+    "217 PDF p. 24: 4.4.2. Ablation Experiments (236caeb9cba67b14:p24:217:dcebc8a6ad8b)": {
+      "section": "217",
+      "pdf_page": 24,
+      "printed_page": "24 of 28"
+    },
+    "218 PDF p. 24: 4.4.2. Ablation Experiments (236caeb9cba67b14:p24:218:73add46cbb97)": {
+      "section": "218",
+      "pdf_page": 24,
+      "printed_page": "24 of 28"
+    },
+    "219 PDF p. 24: 4.4.2. Ablation Experiments (236caeb9cba67b14:p24:219:7b86c2ae6041)": {
+      "section": "219",
+      "pdf_page": 24,
+      "printed_page": "24 of 28"
+    },
+    "220 PDF p. 24: 4.4.2. Ablation Experiments (236caeb9cba67b14:p24:220:730da1d2e68a)": {
+      "section": "220",
+      "pdf_page": 24,
+      "printed_page": "24 of 28"
+    },
+    "221 PDF p. 24: 4.4.2. Ablation Experiments (236caeb9cba67b14:p24:221:75c8fcb2eaa2)": {
+      "section": "221",
+      "pdf_page": 24,
+      "printed_page": "24 of 28"
+    },
+    "222 PDF p. 24: 4.4.2. Ablation Experiments (236caeb9cba67b14:p24:222:dc4cba4fcc9b)": {
+      "section": "222",
+      "pdf_page": 24,
+      "printed_page": "24 of 28"
+    },
+    "223 PDF p. 24: 4.4.2. Ablation Experiments (236caeb9cba67b14:p24:223:583c49d58a71)": {
+      "section": "223",
+      "pdf_page": 24,
+      "printed_page": "24 of 28"
+    },
+    "224 PDF p. 24: 4.4.2. Ablation Experiments (236caeb9cba67b14:p24:224:6e814a451ba0)": {
+      "section": "224",
+      "pdf_page": 24,
+      "printed_page": "24 of 28"
+    },
+    "225 PDF p. 24: 4.4.2. Ablation Experiments (236caeb9cba67b14:p24:225:779961b39fe6)": {
+      "section": "225",
+      "pdf_page": 24,
+      "printed_page": "24 of 28"
+    },
+    "226 PDF p. 24: 4.4.2. Ablation Experiments (236caeb9cba67b14:p24:226:02ef5ed939f5)": {
+      "section": "226",
+      "pdf_page": 24,
+      "printed_page": "24 of 28"
+    },
+    "227 PDF p. 24: 4.4.2. Ablation Experiments (236caeb9cba67b14:p24:227:20a52521fa1c)": {
+      "section": "227",
+      "pdf_page": 24,
+      "printed_page": "24 of 28"
+    },
+    "228 PDF p. 24: 4.4.2. Ablation Experiments (236caeb9cba67b14:p24:228:986c64907727)": {
+      "section": "228",
+      "pdf_page": 24,
+      "printed_page": "24 of 28"
+    },
+    "229 PDF p. 24: 4.4.2. Ablation Experiments (236caeb9cba67b14:p24:229:afc970fa65e9)": {
+      "section": "229",
+      "pdf_page": 24,
+      "printed_page": "24 of 28"
+    },
+    "230 PDF p. 24: 4.4.2. Ablation Experiments (236caeb9cba67b14:p24:230:078865559412)": {
+      "section": "230",
+      "pdf_page": 24,
+      "printed_page": "24 of 28"
+    },
+    "231 PDF p. 24: 4.4.2. Ablation Experiments (236caeb9cba67b14:p24:231:b373f3af5f35)": {
+      "section": "231",
+      "pdf_page": 24,
+      "printed_page": "24 of 28"
+    },
+    "232 PDF p. 24: 4.4.2. Ablation Experiments (236caeb9cba67b14:p24:232:3ee0e0473abd)": {
+      "section": "232",
+      "pdf_page": 24,
+      "printed_page": "24 of 28"
+    },
+    "233 PDF p. 24: 4.4.2. Ablation Experiments (236caeb9cba67b14:p24:233:88c0f929d52e)": {
+      "section": "233",
+      "pdf_page": 24,
+      "printed_page": "24 of 28"
+    },
+    "234 PDF p. 24: 4.4.2. Ablation Experiments (236caeb9cba67b14:p24:234:3816de0d7ee4)": {
+      "section": "234",
+      "pdf_page": 24,
+      "printed_page": "24 of 28"
+    },
+    "235 PDF p. 24: 4.4.2. Ablation Experiments (236caeb9cba67b14:p24:235:1d6a59f83dba)": {
+      "section": "235",
+      "pdf_page": 24,
+      "printed_page": "24 of 28"
+    },
+    "236 PDF p. 24: 4.4.2. Ablation Experiments (236caeb9cba67b14:p24:236:9ee6a7e5fe8c)": {
+      "section": "236",
+      "pdf_page": 24,
+      "printed_page": "24 of 28"
+    },
+    "237 PDF p. 24: 4.4.2. Ablation Experiments (236caeb9cba67b14:p24:237:32eaac558482)": {
+      "section": "237",
+      "pdf_page": 24,
+      "printed_page": "24 of 28"
+    },
+    "238 PDF p. 24: 4.4.2. Ablation Experiments (236caeb9cba67b14:p24:238:d03392083f37)": {
+      "section": "238",
+      "pdf_page": 24,
+      "printed_page": "24 of 28"
+    },
+    "239 PDF p. 24: 4.4.2. Ablation Experiments (236caeb9cba67b14:p24:239:b56447fb2f9d)": {
+      "section": "239",
+      "pdf_page": 24,
+      "printed_page": "24 of 28"
+    },
+    "240 PDF p. 24: 4.4.2. Ablation Experiments (236caeb9cba67b14:p24:240:f23ad8b7e16a)": {
+      "section": "240",
+      "pdf_page": 24,
+      "printed_page": "24 of 28"
+    },
+    "241 PDF p. 24: 4.4.2. Ablation Experiments (236caeb9cba67b14:p24:241:fabf5dc6d5dd)": {
+      "section": "241",
+      "pdf_page": 24,
+      "printed_page": "24 of 28"
+    },
+    "242 PDF p. 24: 4.4.2. Ablation Experiments (236caeb9cba67b14:p24:242:8d13ff1c0676)": {
+      "section": "242",
+      "pdf_page": 24,
+      "printed_page": "24 of 28"
+    },
+    "243 PDF p. 24: 4.4.2. Ablation Experiments (236caeb9cba67b14:p24:243:0020b7a716da)": {
+      "section": "243",
+      "pdf_page": 24,
+      "printed_page": "24 of 28"
+    },
+    "244 PDF p. 24: 4.4.2. Ablation Experiments (236caeb9cba67b14:p24:244:e1c35840d7fe)": {
+      "section": "244",
+      "pdf_page": 24,
+      "printed_page": "24 of 28"
+    },
+    "245 PDF p. 25: 4.4.2. Ablation Experiments (236caeb9cba67b14:p25:245:887a8e67efd5)": {
+      "section": "245",
+      "pdf_page": 25,
+      "printed_page": "25 of 28"
+    },
+    "246 PDF p. 25: 4.4.3. Parameter-Sensitivity Analysis (236caeb9cba67b14:p25:246:96c978c714b8)": {
+      "section": "246",
+      "pdf_page": 25,
+      "printed_page": "25 of 28"
+    },
+    "247 PDF p. 25: 4.4.3. Parameter-Sensitivity Analysis (236caeb9cba67b14:p25:247:0305de49882e)": {
+      "section": "247",
+      "pdf_page": 25,
+      "printed_page": "25 of 28"
+    },
+    "248 PDF p. 25: 4.4.3. Parameter-Sensitivity Analysis (236caeb9cba67b14:p25:248:0087ac5c064b)": {
+      "section": "248",
+      "pdf_page": 25,
+      "printed_page": "25 of 28"
+    },
+    "249 PDF p. 25: 4.4.3. Parameter-Sensitivity Analysis (236caeb9cba67b14:p25:249:bafbed1cb011)": {
+      "section": "249",
+      "pdf_page": 25,
+      "printed_page": "25 of 28"
+    },
+    "250 PDF p. 25: 4.4.3. Parameter-Sensitivity Analysis (236caeb9cba67b14:p25:250:5e49051c6c37)": {
+      "section": "250",
+      "pdf_page": 25,
+      "printed_page": "25 of 28"
+    },
+    "251 PDF p. 25: 4.4.3. Parameter-Sensitivity Analysis (236caeb9cba67b14:p25:251:c3585197dc0b)": {
+      "section": "251",
+      "pdf_page": 25,
+      "printed_page": "25 of 28"
+    },
+    "252 PDF p. 25: 4.4.3. Parameter-Sensitivity Analysis (236caeb9cba67b14:p25:252:f88e92e14f22)": {
+      "section": "252",
+      "pdf_page": 25,
+      "printed_page": "25 of 28"
+    },
+    "253 PDF p. 25: 4.4.3. Parameter-Sensitivity Analysis (236caeb9cba67b14:p25:253:987c5153b1af)": {
+      "section": "253",
+      "pdf_page": 25,
+      "printed_page": "25 of 28"
+    },
+    "254 PDF p. 25: 4.4.3. Parameter-Sensitivity Analysis (236caeb9cba67b14:p25:254:847f37bffe92)": {
+      "section": "254",
+      "pdf_page": 25,
+      "printed_page": "25 of 28"
+    },
+    "255 PDF p. 25: 4.4.3. Parameter-Sensitivity Analysis (236caeb9cba67b14:p25:255:439314fd6348)": {
+      "section": "255",
+      "pdf_page": 25,
+      "printed_page": "25 of 28"
+    },
+    "256 PDF p. 25: 4.4.3. Parameter-Sensitivity Analysis (236caeb9cba67b14:p25:256:e4e7a998866e)": {
+      "section": "256",
+      "pdf_page": 25,
+      "printed_page": "25 of 28"
+    },
+    "257 PDF p. 25: 4.4.3. Parameter-Sensitivity Analysis (236caeb9cba67b14:p25:257:0def964d79bb)": {
+      "section": "257",
+      "pdf_page": 25,
+      "printed_page": "25 of 28"
+    },
+    "258 PDF p. 25: 4.4.3. Parameter-Sensitivity Analysis (236caeb9cba67b14:p25:258:e3ab6899dce9)": {
+      "section": "258",
+      "pdf_page": 25,
+      "printed_page": "25 of 28"
+    },
+    "259 PDF p. 25: 4.4.3. Parameter-Sensitivity Analysis (236caeb9cba67b14:p25:259:6e7b7894794c)": {
+      "section": "259",
+      "pdf_page": 25,
+      "printed_page": "25 of 28"
+    },
+    "260 PDF p. 25: 4.4.3. Parameter-Sensitivity Analysis (236caeb9cba67b14:p25:260:6a384436d554)": {
+      "section": "260",
+      "pdf_page": 25,
+      "printed_page": "25 of 28"
+    },
+    "261 PDF p. 25: 4.4.3. Parameter-Sensitivity Analysis (236caeb9cba67b14:p25:261:4ab3d7789e1b)": {
+      "section": "261",
+      "pdf_page": 25,
+      "printed_page": "25 of 28"
+    },
+    "262 PDF p. 25: 4.4.3. Parameter-Sensitivity Analysis (236caeb9cba67b14:p25:262:6ef60179917a)": {
+      "section": "262",
+      "pdf_page": 25,
+      "printed_page": "25 of 28"
+    },
+    "263 PDF p. 26: 5. Conclusions (236caeb9cba67b14:p26:263:12e5b13cc7bb)": {
+      "section": "263",
+      "pdf_page": 26,
+      "printed_page": "26 of 28"
+    },
+    "264 PDF p. 26: 5. Conclusions (236caeb9cba67b14:p26:264:9ea0e90824a3)": {
+      "section": "264",
+      "pdf_page": 26,
+      "printed_page": "26 of 28"
+    },
+    "265 PDF p. 26: 5. Conclusions (236caeb9cba67b14:p26:265:6ee3cb17fbb4)": {
+      "section": "265",
+      "pdf_page": 26,
+      "printed_page": "26 of 28"
+    },
+    "266 PDF p. 27: 5. Conclusions (236caeb9cba67b14:p27:266:8eb5f3f9bdea)": {
+      "section": "266",
+      "pdf_page": 27,
+      "printed_page": "27 of 28"
+    }
+  },
+  "bibliography": {
+    "doi": "10.3390/su18168397",
+    "source_id": "sha256:236caeb9cba67b147cbfa4164de2dfe4431103158921c753e229d4a7cc23b305",
+    "title": "An Enhanced RAG–LLM Framework for Decision Support in Sustainable Industrial Engineering and Management",
+    "authors": [
+      "Yi Zhang",
+      "Jing Gu",
+      "Yinghui Lang",
+      "Yang Qin"
+    ],
+    "year": 2026,
+    "publisher": "MDPI",
+    "venue": "Sustainability",
+    "license": "CC-BY-version-unspecified",
+    "registry_endpoint": "",
+    "verified_at": "2026-12-22T07:22:10.114867+00:00",
+    "acceptance_policy": "local_research",
+    "verification_scope": "Audit core metadata matched to local PDF; license and registry not evaluated"
+  },
+  "modification_notice": "Front matter, reference section and trailing matter, repeated margins and extraction noise removed; whitespace/Unicode normalized; page-bounded chunks. Not technical approval.",
+  "content_type": "local_research_source_text"
+}

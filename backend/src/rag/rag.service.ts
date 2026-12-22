@@ -322,7 +322,7 @@ export class RagService {
       };
       const citation = c.scientific ? [
         'Scientific paper (general research; not asset applicability)', c.source,
-        `${c.scientific.authors.join('; ')} (${c.scientific.year})`, `DOI https://doi.org/${c.scientific.doi}`,
+        `${c.scientific.authors.join('; ')} (${c.scientific.year})`, c.scientific.doi ? `DOI https://doi.org/${c.scientific.doi}` : `Source ${c.scientific.source_id}`,
         `halaman PDF ${c.location?.pdf_page}`, c.location?.printed_page,
         `license ${c.scientific.license}`, `chunk ${c.scientific.chunk_id}`,
       ].filter(Boolean).join(', ') : [

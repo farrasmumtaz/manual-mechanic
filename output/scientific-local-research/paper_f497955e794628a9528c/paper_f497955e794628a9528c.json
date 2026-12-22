@@ -1,0 +1,1860 @@
+{
+  "scope": "general",
+  "manufacturer": "Not applicable: scientific research, not manufacturer documentation",
+  "publisher": "MDPI",
+  "source_host": "doi.org (resolver; original download host not established)",
+  "document_number": "10.3390/s24020353",
+  "revision": "Not stated: source identified by DOI or SHA-256",
+  "url": "https://doi.org/10.3390/s24020353",
+  "source_sha256": "4e528a4d6574d3171423c39125900a743421796a113fd4d6c54eae9c2f5c144c",
+  "rights_status": "local_research_unverified",
+  "applicability": [],
+  "locations": {
+    "1 PDF p. 1: Abstract (4e528a4d6574d317:p1:1:604946224839)": {
+      "section": "1",
+      "pdf_page": 1,
+      "printed_page": "not detected; PDF p. 1"
+    },
+    "2 PDF p. 1: Abstract (4e528a4d6574d317:p1:2:4261700b82ac)": {
+      "section": "2",
+      "pdf_page": 1,
+      "printed_page": "not detected; PDF p. 1"
+    },
+    "3 PDF p. 1: 1. Introduction (4e528a4d6574d317:p1:3:b3004cb682cc)": {
+      "section": "3",
+      "pdf_page": 1,
+      "printed_page": "not detected; PDF p. 1"
+    },
+    "4 PDF p. 1: 1. Introduction (4e528a4d6574d317:p1:4:960da03656b4)": {
+      "section": "4",
+      "pdf_page": 1,
+      "printed_page": "not detected; PDF p. 1"
+    },
+    "5 PDF p. 1: 1. Introduction (4e528a4d6574d317:p1:5:57218b5303ac)": {
+      "section": "5",
+      "pdf_page": 1,
+      "printed_page": "not detected; PDF p. 1"
+    },
+    "6 PDF p. 2: 1. Introduction (4e528a4d6574d317:p2:6:916ed2d181c5)": {
+      "section": "6",
+      "pdf_page": 2,
+      "printed_page": "2 of 21"
+    },
+    "7 PDF p. 2: 1. Introduction (4e528a4d6574d317:p2:7:eae52b324a7a)": {
+      "section": "7",
+      "pdf_page": 2,
+      "printed_page": "2 of 21"
+    },
+    "8 PDF p. 2: 1. Introduction (4e528a4d6574d317:p2:8:6b264deea0a2)": {
+      "section": "8",
+      "pdf_page": 2,
+      "printed_page": "2 of 21"
+    },
+    "9 PDF p. 2: 1. Introduction (4e528a4d6574d317:p2:9:4da6ea11ae8a)": {
+      "section": "9",
+      "pdf_page": 2,
+      "printed_page": "2 of 21"
+    },
+    "10 PDF p. 2: 1. A new multi-sensor diagnostic model, termed a multi-sensor convolution neural (4e528a4d6574d317:p2:10:39d22c742fc1)": {
+      "section": "10",
+      "pdf_page": 2,
+      "printed_page": "2 of 21"
+    },
+    "11 PDF p. 2: 2. A new MS-CNN-based sensor selection method was proposed to select fault-related (4e528a4d6574d317:p2:11:4abdd94fcc74)": {
+      "section": "11",
+      "pdf_page": 2,
+      "printed_page": "2 of 21"
+    },
+    "12 PDF p. 2: 3. A MS-CNN-based fault diagnostic method was proposed. The proposed method (4e528a4d6574d317:p2:12:e64880c211a1)": {
+      "section": "12",
+      "pdf_page": 2,
+      "printed_page": "2 of 21"
+    },
+    "13 PDF p. 3: 3. A MS-CNN-based fault diagnostic method was proposed. The proposed method (4e528a4d6574d317:p3:13:f174ce8e3001)": {
+      "section": "13",
+      "pdf_page": 3,
+      "printed_page": "3 of 21"
+    },
+    "14 PDF p. 3: 2. Related Studies (4e528a4d6574d317:p3:14:3756eaf8d0fb)": {
+      "section": "14",
+      "pdf_page": 3,
+      "printed_page": "3 of 21"
+    },
+    "15 PDF p. 3: 2.1. CNN Models Used in Diagnosis (4e528a4d6574d317:p3:15:8845d2367d4e)": {
+      "section": "15",
+      "pdf_page": 3,
+      "printed_page": "3 of 21"
+    },
+    "16 PDF p. 3: 2.1. CNN Models Used in Diagnosis (4e528a4d6574d317:p3:16:0c8dbeff305f)": {
+      "section": "16",
+      "pdf_page": 3,
+      "printed_page": "3 of 21"
+    },
+    "17 PDF p. 4: 2.2. Sensor Selection and Feature Selection Methods (4e528a4d6574d317:p4:17:371b4726b4b3)": {
+      "section": "17",
+      "pdf_page": 4,
+      "printed_page": "4 of 21"
+    },
+    "18 PDF p. 4: 2.2. Sensor Selection and Feature Selection Methods (4e528a4d6574d317:p4:18:d3e035a0111c)": {
+      "section": "18",
+      "pdf_page": 4,
+      "printed_page": "4 of 21"
+    },
+    "19 PDF p. 4: 3. Proposed Multi-Sensor-CNN Model (4e528a4d6574d317:p4:19:ca9c286bf7f5)": {
+      "section": "19",
+      "pdf_page": 4,
+      "printed_page": "4 of 21"
+    },
+    "20 PDF p. 4: 3.1. Framework for Proposed MS-CNN Model (4e528a4d6574d317:p4:20:e752619a9384)": {
+      "section": "20",
+      "pdf_page": 4,
+      "printed_page": "4 of 21"
+    },
+    "21 PDF p. 4: 3.1. Framework for Proposed MS-CNN Model (4e528a4d6574d317:p4:21:7a9078adf8eb)": {
+      "section": "21",
+      "pdf_page": 4,
+      "printed_page": "4 of 21"
+    },
+    "22 PDF p. 4: 3.1. Framework for Proposed MS-CNN Model (4e528a4d6574d317:p4:22:3d9e1db85dba)": {
+      "section": "22",
+      "pdf_page": 4,
+      "printed_page": "4 of 21"
+    },
+    "23 PDF p. 4: 3.1.1. Convolutional Feature Learning Structure (4e528a4d6574d317:p4:23:a9d208370071)": {
+      "section": "23",
+      "pdf_page": 4,
+      "printed_page": "4 of 21"
+    },
+    "24 PDF p. 5: 3.1.1. Convolutional Feature Learning Structure (4e528a4d6574d317:p5:24:59c002323e39)": {
+      "section": "24",
+      "pdf_page": 5,
+      "printed_page": "5 of 21"
+    },
+    "25 PDF p. 5: 3.1.1. Convolutional Feature Learning Structure (4e528a4d6574d317:p5:25:379f8090b60c)": {
+      "section": "25",
+      "pdf_page": 5,
+      "printed_page": "5 of 21"
+    },
+    "26 PDF p. 5: 3.1. Framework for Proposed MS-CNN Model (4e528a4d6574d317:p5:26:e752619a9384)": {
+      "section": "26",
+      "pdf_page": 5,
+      "printed_page": "5 of 21"
+    },
+    "27 PDF p. 5: 3.1. Framework for Proposed MS-CNN Model (4e528a4d6574d317:p5:27:7a9078adf8eb)": {
+      "section": "27",
+      "pdf_page": 5,
+      "printed_page": "5 of 21"
+    },
+    "28 PDF p. 5: 3.1. Framework for Proposed MS-CNN Model (4e528a4d6574d317:p5:28:3d9e1db85dba)": {
+      "section": "28",
+      "pdf_page": 5,
+      "printed_page": "5 of 21"
+    },
+    "29 PDF p. 5: 3.1. Framework for Proposed MS-CNN Model (4e528a4d6574d317:p5:29:52c90f081f25)": {
+      "section": "29",
+      "pdf_page": 5,
+      "printed_page": "5 of 21"
+    },
+    "30 PDF p. 5: 3.1. Framework for Proposed MS-CNN Model (4e528a4d6574d317:p5:30:af584a96353c)": {
+      "section": "30",
+      "pdf_page": 5,
+      "printed_page": "5 of 21"
+    },
+    "31 PDF p. 5: 3.1.1. Convolutional Feature Learning Structure (4e528a4d6574d317:p5:31:342d7edfa475)": {
+      "section": "31",
+      "pdf_page": 5,
+      "printed_page": "5 of 21"
+    },
+    "32 PDF p. 5: 3.1.1. Convolutional Feature Learning Structure (4e528a4d6574d317:p5:32:6382d7935e7d)": {
+      "section": "32",
+      "pdf_page": 5,
+      "printed_page": "5 of 21"
+    },
+    "33 PDF p. 5: 3.1.1. Convolutional Feature Learning Structure (4e528a4d6574d317:p5:33:afc0ed1c2e07)": {
+      "section": "33",
+      "pdf_page": 5,
+      "printed_page": "5 of 21"
+    },
+    "34 PDF p. 5: 3.1.1. Convolutional Feature Learning Structure (4e528a4d6574d317:p5:34:c47477257118)": {
+      "section": "34",
+      "pdf_page": 5,
+      "printed_page": "5 of 21"
+    },
+    "35 PDF p. 5: 3.1.1. Convolutional Feature Learning Structure (4e528a4d6574d317:p5:35:e196ecbe4d17)": {
+      "section": "35",
+      "pdf_page": 5,
+      "printed_page": "5 of 21"
+    },
+    "36 PDF p. 5: 3.1.1. Convolutional Feature Learning Structure (4e528a4d6574d317:p5:36:f8a0b4d01f78)": {
+      "section": "36",
+      "pdf_page": 5,
+      "printed_page": "5 of 21"
+    },
+    "37 PDF p. 5: 3.1.1. Convolutional Feature Learning Structure (4e528a4d6574d317:p5:37:a06953e14b44)": {
+      "section": "37",
+      "pdf_page": 5,
+      "printed_page": "5 of 21"
+    },
+    "38 PDF p. 5: 3.1.1. Convolutional Feature Learning Structure (4e528a4d6574d317:p5:38:e1b833efa2bf)": {
+      "section": "38",
+      "pdf_page": 5,
+      "printed_page": "5 of 21"
+    },
+    "39 PDF p. 5: 3.1.1. Convolutional Feature Learning Structure (4e528a4d6574d317:p5:39:0b867b3202be)": {
+      "section": "39",
+      "pdf_page": 5,
+      "printed_page": "5 of 21"
+    },
+    "40 PDF p. 5: 3.1.1. Convolutional Feature Learning Structure (4e528a4d6574d317:p5:40:c71c920deb55)": {
+      "section": "40",
+      "pdf_page": 5,
+      "printed_page": "5 of 21"
+    },
+    "41 PDF p. 5: 3.1.1. Convolutional Feature Learning Structure (4e528a4d6574d317:p5:41:c05ad52e11da)": {
+      "section": "41",
+      "pdf_page": 5,
+      "printed_page": "5 of 21"
+    },
+    "42 PDF p. 5: 3.1.1. Convolutional Feature Learning Structure (4e528a4d6574d317:p5:42:430175c2acff)": {
+      "section": "42",
+      "pdf_page": 5,
+      "printed_page": "5 of 21"
+    },
+    "43 PDF p. 5: 3.1.1. Convolutional Feature Learning Structure (4e528a4d6574d317:p5:43:77cd4979cc7c)": {
+      "section": "43",
+      "pdf_page": 5,
+      "printed_page": "5 of 21"
+    },
+    "44 PDF p. 5: 3.1.1. Convolutional Feature Learning Structure (4e528a4d6574d317:p5:44:58cccc713f67)": {
+      "section": "44",
+      "pdf_page": 5,
+      "printed_page": "5 of 21"
+    },
+    "45 PDF p. 5: 3.1.1. Convolutional Feature Learning Structure (4e528a4d6574d317:p5:45:af584a96353c)": {
+      "section": "45",
+      "pdf_page": 5,
+      "printed_page": "5 of 21"
+    },
+    "46 PDF p. 5: 3.1.1. Convolutional Feature Learning Structure (4e528a4d6574d317:p5:46:89164ce69c97)": {
+      "section": "46",
+      "pdf_page": 5,
+      "printed_page": "5 of 21"
+    },
+    "47 PDF p. 5: 3.1.1. Convolutional Feature Learning Structure (4e528a4d6574d317:p5:47:838f43b31209)": {
+      "section": "47",
+      "pdf_page": 5,
+      "printed_page": "5 of 21"
+    },
+    "48 PDF p. 5: 3.1.1. Convolutional Feature Learning Structure (4e528a4d6574d317:p5:48:20c11f8d6f55)": {
+      "section": "48",
+      "pdf_page": 5,
+      "printed_page": "5 of 21"
+    },
+    "49 PDF p. 5: 3.1.1. Convolutional Feature Learning Structure (4e528a4d6574d317:p5:49:7eb786f7c3af)": {
+      "section": "49",
+      "pdf_page": 5,
+      "printed_page": "5 of 21"
+    },
+    "50 PDF p. 5: 3.1.1. Convolutional Feature Learning Structure (4e528a4d6574d317:p5:50:37cda7491786)": {
+      "section": "50",
+      "pdf_page": 5,
+      "printed_page": "5 of 21"
+    },
+    "51 PDF p. 5: 3.1.1. Convolutional Feature Learning Structure (4e528a4d6574d317:p5:51:4eaddacf840c)": {
+      "section": "51",
+      "pdf_page": 5,
+      "printed_page": "5 of 21"
+    },
+    "52 PDF p. 5: 3.1.1. Convolutional Feature Learning Structure (4e528a4d6574d317:p5:52:f8a0b4d01f78)": {
+      "section": "52",
+      "pdf_page": 5,
+      "printed_page": "5 of 21"
+    },
+    "53 PDF p. 5: 3.1.1. Convolutional Feature Learning Structure (4e528a4d6574d317:p5:53:ff0f44801a0e)": {
+      "section": "53",
+      "pdf_page": 5,
+      "printed_page": "5 of 21"
+    },
+    "54 PDF p. 5: 3.1.1. Convolutional Feature Learning Structure (4e528a4d6574d317:p5:54:4676c69b2772)": {
+      "section": "54",
+      "pdf_page": 5,
+      "printed_page": "5 of 21"
+    },
+    "55 PDF p. 5: 3.1.1. Convolutional Feature Learning Structure (4e528a4d6574d317:p5:55:803b66ecfd63)": {
+      "section": "55",
+      "pdf_page": 5,
+      "printed_page": "5 of 21"
+    },
+    "56 PDF p. 5: 3.1.1. Convolutional Feature Learning Structure (4e528a4d6574d317:p5:56:be27c7179a61)": {
+      "section": "56",
+      "pdf_page": 5,
+      "printed_page": "5 of 21"
+    },
+    "57 PDF p. 5: 3.1.1. Convolutional Feature Learning Structure (4e528a4d6574d317:p5:57:3762bf925b6f)": {
+      "section": "57",
+      "pdf_page": 5,
+      "printed_page": "5 of 21"
+    },
+    "58 PDF p. 5: 3.1.1. Convolutional Feature Learning Structure (4e528a4d6574d317:p5:58:507e75fcd6ac)": {
+      "section": "58",
+      "pdf_page": 5,
+      "printed_page": "5 of 21"
+    },
+    "59 PDF p. 5: 3.1.1. Convolutional Feature Learning Structure (4e528a4d6574d317:p5:59:be27c7179a61)": {
+      "section": "59",
+      "pdf_page": 5,
+      "printed_page": "5 of 21"
+    },
+    "60 PDF p. 5: 3.1.1. Convolutional Feature Learning Structure (4e528a4d6574d317:p5:60:34c14001ab1c)": {
+      "section": "60",
+      "pdf_page": 5,
+      "printed_page": "5 of 21"
+    },
+    "61 PDF p. 5: 3.1.1. Convolutional Feature Learning Structure (4e528a4d6574d317:p5:61:afbdae937b98)": {
+      "section": "61",
+      "pdf_page": 5,
+      "printed_page": "5 of 21"
+    },
+    "62 PDF p. 5: 3.1.1. Convolutional Feature Learning Structure (4e528a4d6574d317:p5:62:93f3b1fc0387)": {
+      "section": "62",
+      "pdf_page": 5,
+      "printed_page": "5 of 21"
+    },
+    "63 PDF p. 5: 3.1.1. Convolutional Feature Learning Structure (4e528a4d6574d317:p5:63:f9a9393b5a04)": {
+      "section": "63",
+      "pdf_page": 5,
+      "printed_page": "5 of 21"
+    },
+    "64 PDF p. 5: 3.1.1. Convolutional Feature Learning Structure (4e528a4d6574d317:p5:64:64036f08b1d5)": {
+      "section": "64",
+      "pdf_page": 5,
+      "printed_page": "5 of 21"
+    },
+    "65 PDF p. 5: 3.1.1. Convolutional Feature Learning Structure (4e528a4d6574d317:p5:65:1d99805c1677)": {
+      "section": "65",
+      "pdf_page": 5,
+      "printed_page": "5 of 21"
+    },
+    "66 PDF p. 5: 3.1.1. Convolutional Feature Learning Structure (4e528a4d6574d317:p5:66:ff0f44801a0e)": {
+      "section": "66",
+      "pdf_page": 5,
+      "printed_page": "5 of 21"
+    },
+    "67 PDF p. 5: 3.1.1. Convolutional Feature Learning Structure (4e528a4d6574d317:p5:67:c3e1053c889e)": {
+      "section": "67",
+      "pdf_page": 5,
+      "printed_page": "5 of 21"
+    },
+    "68 PDF p. 5: 3.1.1. Convolutional Feature Learning Structure (4e528a4d6574d317:p5:68:e181a7868e34)": {
+      "section": "68",
+      "pdf_page": 5,
+      "printed_page": "5 of 21"
+    },
+    "69 PDF p. 5: 3.1.1. Convolutional Feature Learning Structure (4e528a4d6574d317:p5:69:0b4130566e1e)": {
+      "section": "69",
+      "pdf_page": 5,
+      "printed_page": "5 of 21"
+    },
+    "70 PDF p. 5: 3.1.1. Convolutional Feature Learning Structure (4e528a4d6574d317:p5:70:f6c77034a685)": {
+      "section": "70",
+      "pdf_page": 5,
+      "printed_page": "5 of 21"
+    },
+    "71 PDF p. 5: 3.1.1. Convolutional Feature Learning Structure (4e528a4d6574d317:p5:71:b5ab3bc177df)": {
+      "section": "71",
+      "pdf_page": 5,
+      "printed_page": "5 of 21"
+    },
+    "72 PDF p. 6: 3.1.1. Convolutional Feature Learning Structure (4e528a4d6574d317:p6:72:077e57e1193e)": {
+      "section": "72",
+      "pdf_page": 6,
+      "printed_page": "6 of 21"
+    },
+    "73 PDF p. 6: 3.1.1. Convolutional Feature Learning Structure (4e528a4d6574d317:p6:73:f511de919b89)": {
+      "section": "73",
+      "pdf_page": 6,
+      "printed_page": "6 of 21"
+    },
+    "74 PDF p. 6: 3.1.1. Convolutional Feature Learning Structure (4e528a4d6574d317:p6:74:699ac8e3081b)": {
+      "section": "74",
+      "pdf_page": 6,
+      "printed_page": "6 of 21"
+    },
+    "75 PDF p. 6: 3.1.1. Convolutional Feature Learning Structure (4e528a4d6574d317:p6:75:9e51a1bc9a17)": {
+      "section": "75",
+      "pdf_page": 6,
+      "printed_page": "6 of 21"
+    },
+    "76 PDF p. 6: 3.1.1. Convolutional Feature Learning Structure (4e528a4d6574d317:p6:76:515a070e668d)": {
+      "section": "76",
+      "pdf_page": 6,
+      "printed_page": "6 of 21"
+    },
+    "77 PDF p. 6: 3.1.1. Convolutional Feature Learning Structure (4e528a4d6574d317:p6:77:b3f468736ed4)": {
+      "section": "77",
+      "pdf_page": 6,
+      "printed_page": "6 of 21"
+    },
+    "78 PDF p. 6: 3.1.1. Convolutional Feature Learning Structure (4e528a4d6574d317:p6:78:84d4b46ba519)": {
+      "section": "78",
+      "pdf_page": 6,
+      "printed_page": "6 of 21"
+    },
+    "79 PDF p. 6: 3.1.1. Convolutional Feature Learning Structure (4e528a4d6574d317:p6:79:9e51a1bc9a17)": {
+      "section": "79",
+      "pdf_page": 6,
+      "printed_page": "6 of 21"
+    },
+    "80 PDF p. 6: 3.1.1. Convolutional Feature Learning Structure (4e528a4d6574d317:p6:80:32ebb1abcc1c)": {
+      "section": "80",
+      "pdf_page": 6,
+      "printed_page": "6 of 21"
+    },
+    "81 PDF p. 6: 3.1.1. Convolutional Feature Learning Structure (4e528a4d6574d317:p6:81:a6208f4e05d7)": {
+      "section": "81",
+      "pdf_page": 6,
+      "printed_page": "6 of 21"
+    },
+    "82 PDF p. 6: 3.1.1. Convolutional Feature Learning Structure (4e528a4d6574d317:p6:82:3f40d5f3e2d8)": {
+      "section": "82",
+      "pdf_page": 6,
+      "printed_page": "6 of 21"
+    },
+    "83 PDF p. 6: 3.1.1. Convolutional Feature Learning Structure (4e528a4d6574d317:p6:83:a6208f4e05d7)": {
+      "section": "83",
+      "pdf_page": 6,
+      "printed_page": "6 of 21"
+    },
+    "84 PDF p. 6: 3.1.1. Convolutional Feature Learning Structure (4e528a4d6574d317:p6:84:717fb5f501c4)": {
+      "section": "84",
+      "pdf_page": 6,
+      "printed_page": "6 of 21"
+    },
+    "85 PDF p. 6: 3.1.2. Fault Classifier (4e528a4d6574d317:p6:85:25654afcbaea)": {
+      "section": "85",
+      "pdf_page": 6,
+      "printed_page": "6 of 21"
+    },
+    "86 PDF p. 6: 3.1.2. Fault Classifier (4e528a4d6574d317:p6:86:696c64c9774a)": {
+      "section": "86",
+      "pdf_page": 6,
+      "printed_page": "6 of 21"
+    },
+    "87 PDF p. 6: 3.1.2. Fault Classifier (4e528a4d6574d317:p6:87:ae9d62c16717)": {
+      "section": "87",
+      "pdf_page": 6,
+      "printed_page": "6 of 21"
+    },
+    "88 PDF p. 6: 3.1.2. Fault Classifier (4e528a4d6574d317:p6:88:b206c5e43bda)": {
+      "section": "88",
+      "pdf_page": 6,
+      "printed_page": "6 of 21"
+    },
+    "89 PDF p. 6: 3.1.2. Fault Classifier (4e528a4d6574d317:p6:89:6cf0134fea36)": {
+      "section": "89",
+      "pdf_page": 6,
+      "printed_page": "6 of 21"
+    },
+    "90 PDF p. 6: 3.1.2. Fault Classifier (4e528a4d6574d317:p6:90:6925876afa3b)": {
+      "section": "90",
+      "pdf_page": 6,
+      "printed_page": "6 of 21"
+    },
+    "91 PDF p. 6: 3.1.2. Fault Classifier (4e528a4d6574d317:p6:91:da6dc8837dc0)": {
+      "section": "91",
+      "pdf_page": 6,
+      "printed_page": "6 of 21"
+    },
+    "92 PDF p. 6: 3.1.2. Fault Classifier (4e528a4d6574d317:p6:92:a9e45e04a2cd)": {
+      "section": "92",
+      "pdf_page": 6,
+      "printed_page": "6 of 21"
+    },
+    "93 PDF p. 6: 3.1.2. Fault Classifier (4e528a4d6574d317:p6:93:1532002e951b)": {
+      "section": "93",
+      "pdf_page": 6,
+      "printed_page": "6 of 21"
+    },
+    "94 PDF p. 6: 3.1.2. Fault Classifier (4e528a4d6574d317:p6:94:044f345722f9)": {
+      "section": "94",
+      "pdf_page": 6,
+      "printed_page": "6 of 21"
+    },
+    "95 PDF p. 6: 3.1.2. Fault Classifier (4e528a4d6574d317:p6:95:a9e45e04a2cd)": {
+      "section": "95",
+      "pdf_page": 6,
+      "printed_page": "6 of 21"
+    },
+    "96 PDF p. 6: 3.1.2. Fault Classifier (4e528a4d6574d317:p6:96:1532002e951b)": {
+      "section": "96",
+      "pdf_page": 6,
+      "printed_page": "6 of 21"
+    },
+    "97 PDF p. 6: 3.1.2. Fault Classifier (4e528a4d6574d317:p6:97:a04e986d364d)": {
+      "section": "97",
+      "pdf_page": 6,
+      "printed_page": "6 of 21"
+    },
+    "98 PDF p. 6: 3.1.2. Fault Classifier (4e528a4d6574d317:p6:98:c141d6865ab1)": {
+      "section": "98",
+      "pdf_page": 6,
+      "printed_page": "6 of 21"
+    },
+    "99 PDF p. 6: 3.1.2. Fault Classifier (4e528a4d6574d317:p6:99:f8952127bb92)": {
+      "section": "99",
+      "pdf_page": 6,
+      "printed_page": "6 of 21"
+    },
+    "100 PDF p. 6: 3.1.2. Fault Classifier (4e528a4d6574d317:p6:100:be27c7179a61)": {
+      "section": "100",
+      "pdf_page": 6,
+      "printed_page": "6 of 21"
+    },
+    "101 PDF p. 6: 3.1.2. Fault Classifier (4e528a4d6574d317:p6:101:a269f7e0d4a2)": {
+      "section": "101",
+      "pdf_page": 6,
+      "printed_page": "6 of 21"
+    },
+    "102 PDF p. 6: 3.1.2. Fault Classifier (4e528a4d6574d317:p6:102:6b23c0d5f35d)": {
+      "section": "102",
+      "pdf_page": 6,
+      "printed_page": "6 of 21"
+    },
+    "103 PDF p. 6: 3.1.2. Fault Classifier (4e528a4d6574d317:p6:103:be27c7179a61)": {
+      "section": "103",
+      "pdf_page": 6,
+      "printed_page": "6 of 21"
+    },
+    "104 PDF p. 6: 3.1.2. Fault Classifier (4e528a4d6574d317:p6:104:9b19467654ae)": {
+      "section": "104",
+      "pdf_page": 6,
+      "printed_page": "6 of 21"
+    },
+    "105 PDF p. 6: 3.1.2. Fault Classifier (4e528a4d6574d317:p6:105:596530b8676f)": {
+      "section": "105",
+      "pdf_page": 6,
+      "printed_page": "6 of 21"
+    },
+    "106 PDF p. 6: 3.1.2. Fault Classifier (4e528a4d6574d317:p6:106:fa5e1dcc605d)": {
+      "section": "106",
+      "pdf_page": 6,
+      "printed_page": "6 of 21"
+    },
+    "107 PDF p. 6: 3.1.2. Fault Classifier (4e528a4d6574d317:p6:107:f5e60dfb3650)": {
+      "section": "107",
+      "pdf_page": 6,
+      "printed_page": "6 of 21"
+    },
+    "108 PDF p. 7: 3.1.2. Fault Classifier (4e528a4d6574d317:p7:108:1df3908b68f6)": {
+      "section": "108",
+      "pdf_page": 7,
+      "printed_page": "7 of 21"
+    },
+    "109 PDF p. 7: 3.2. T raining of MS-CNN (4e528a4d6574d317:p7:109:57819c143d39)": {
+      "section": "109",
+      "pdf_page": 7,
+      "printed_page": "7 of 21"
+    },
+    "110 PDF p. 7: 3.2. T raining of MS-CNN (4e528a4d6574d317:p7:110:b94789f907dc)": {
+      "section": "110",
+      "pdf_page": 7,
+      "printed_page": "7 of 21"
+    },
+    "111 PDF p. 7: 3.2. T raining of MS-CNN (4e528a4d6574d317:p7:111:aaa9402664f1)": {
+      "section": "111",
+      "pdf_page": 7,
+      "printed_page": "7 of 21"
+    },
+    "112 PDF p. 7: 3.2. T raining of MS-CNN (4e528a4d6574d317:p7:112:3bf20b129b0b)": {
+      "section": "112",
+      "pdf_page": 7,
+      "printed_page": "7 of 21"
+    },
+    "113 PDF p. 7: 3.2. T raining of MS-CNN (4e528a4d6574d317:p7:113:44b3cfc0e0a7)": {
+      "section": "113",
+      "pdf_page": 7,
+      "printed_page": "7 of 21"
+    },
+    "114 PDF p. 7: 3.2. T raining of MS-CNN (4e528a4d6574d317:p7:114:beefdafe7a48)": {
+      "section": "114",
+      "pdf_page": 7,
+      "printed_page": "7 of 21"
+    },
+    "115 PDF p. 7: 3.2. T raining of MS-CNN (4e528a4d6574d317:p7:115:c592b0437729)": {
+      "section": "115",
+      "pdf_page": 7,
+      "printed_page": "7 of 21"
+    },
+    "116 PDF p. 7: 3.2. T raining of MS-CNN (4e528a4d6574d317:p7:116:c5cd21d1020f)": {
+      "section": "116",
+      "pdf_page": 7,
+      "printed_page": "7 of 21"
+    },
+    "117 PDF p. 7: 3.2. T raining of MS-CNN (4e528a4d6574d317:p7:117:10325ccc62ce)": {
+      "section": "117",
+      "pdf_page": 7,
+      "printed_page": "7 of 21"
+    },
+    "118 PDF p. 7: 3.2. T raining of MS-CNN (4e528a4d6574d317:p7:118:aaa9402664f1)": {
+      "section": "118",
+      "pdf_page": 7,
+      "printed_page": "7 of 21"
+    },
+    "119 PDF p. 7: 3.2. T raining of MS-CNN (4e528a4d6574d317:p7:119:3bf20b129b0b)": {
+      "section": "119",
+      "pdf_page": 7,
+      "printed_page": "7 of 21"
+    },
+    "120 PDF p. 7: 3.2. T raining of MS-CNN (4e528a4d6574d317:p7:120:d05debaeaf81)": {
+      "section": "120",
+      "pdf_page": 7,
+      "printed_page": "7 of 21"
+    },
+    "121 PDF p. 7: 3.2. T raining of MS-CNN (4e528a4d6574d317:p7:121:46540fcc1599)": {
+      "section": "121",
+      "pdf_page": 7,
+      "printed_page": "7 of 21"
+    },
+    "122 PDF p. 7: 3.2. T raining of MS-CNN (4e528a4d6574d317:p7:122:aaa9402664f1)": {
+      "section": "122",
+      "pdf_page": 7,
+      "printed_page": "7 of 21"
+    },
+    "123 PDF p. 7: 3.2. T raining of MS-CNN (4e528a4d6574d317:p7:123:f2cda4efbb50)": {
+      "section": "123",
+      "pdf_page": 7,
+      "printed_page": "7 of 21"
+    },
+    "124 PDF p. 7: 3.2. T raining of MS-CNN (4e528a4d6574d317:p7:124:bcc1b6d43aea)": {
+      "section": "124",
+      "pdf_page": 7,
+      "printed_page": "7 of 21"
+    },
+    "125 PDF p. 7: 3.2. T raining of MS-CNN (4e528a4d6574d317:p7:125:15c490b63c4b)": {
+      "section": "125",
+      "pdf_page": 7,
+      "printed_page": "7 of 21"
+    },
+    "126 PDF p. 7: 3.2. T raining of MS-CNN (4e528a4d6574d317:p7:126:f7d197fc9e96)": {
+      "section": "126",
+      "pdf_page": 7,
+      "printed_page": "7 of 21"
+    },
+    "127 PDF p. 7: 3.2. T raining of MS-CNN (4e528a4d6574d317:p7:127:39f835d79d9a)": {
+      "section": "127",
+      "pdf_page": 7,
+      "printed_page": "7 of 21"
+    },
+    "128 PDF p. 7: 3.2. T raining of MS-CNN (4e528a4d6574d317:p7:128:074931369270)": {
+      "section": "128",
+      "pdf_page": 7,
+      "printed_page": "7 of 21"
+    },
+    "129 PDF p. 7: 3.2. T raining of MS-CNN (4e528a4d6574d317:p7:129:cc9ebb9752a0)": {
+      "section": "129",
+      "pdf_page": 7,
+      "printed_page": "7 of 21"
+    },
+    "130 PDF p. 7: 3.2. T raining of MS-CNN (4e528a4d6574d317:p7:130:9aa81bf417f8)": {
+      "section": "130",
+      "pdf_page": 7,
+      "printed_page": "7 of 21"
+    },
+    "131 PDF p. 8: 3.2. T raining of MS-CNN (4e528a4d6574d317:p8:131:15fd3a1600e4)": {
+      "section": "131",
+      "pdf_page": 8,
+      "printed_page": "8 of 21"
+    },
+    "132 PDF p. 8: 3.2. T raining of MS-CNN (4e528a4d6574d317:p8:132:2f2fb69f5744)": {
+      "section": "132",
+      "pdf_page": 8,
+      "printed_page": "8 of 21"
+    },
+    "133 PDF p. 8: 3.2. T raining of MS-CNN (4e528a4d6574d317:p8:133:e5d20dcc0f2b)": {
+      "section": "133",
+      "pdf_page": 8,
+      "printed_page": "8 of 21"
+    },
+    "134 PDF p. 8: 3.2. T raining of MS-CNN (4e528a4d6574d317:p8:134:3bcb9755e55c)": {
+      "section": "134",
+      "pdf_page": 8,
+      "printed_page": "8 of 21"
+    },
+    "135 PDF p. 8: 3.2. T raining of MS-CNN (4e528a4d6574d317:p8:135:af9c794a0d32)": {
+      "section": "135",
+      "pdf_page": 8,
+      "printed_page": "8 of 21"
+    },
+    "136 PDF p. 8: 3.2. T raining of MS-CNN (4e528a4d6574d317:p8:136:089937c86219)": {
+      "section": "136",
+      "pdf_page": 8,
+      "printed_page": "8 of 21"
+    },
+    "137 PDF p. 8: 3.2. T raining of MS-CNN (4e528a4d6574d317:p8:137:06c9a7941148)": {
+      "section": "137",
+      "pdf_page": 8,
+      "printed_page": "8 of 21"
+    },
+    "138 PDF p. 8: 3.2. T raining of MS-CNN (4e528a4d6574d317:p8:138:e2c440e2b89e)": {
+      "section": "138",
+      "pdf_page": 8,
+      "printed_page": "8 of 21"
+    },
+    "139 PDF p. 8: 3.2. T raining of MS-CNN (4e528a4d6574d317:p8:139:9faa3a5adc62)": {
+      "section": "139",
+      "pdf_page": 8,
+      "printed_page": "8 of 21"
+    },
+    "140 PDF p. 8: 3.2. T raining of MS-CNN (4e528a4d6574d317:p8:140:07b1f02a492a)": {
+      "section": "140",
+      "pdf_page": 8,
+      "printed_page": "8 of 21"
+    },
+    "141 PDF p. 8: 3.2. T raining of MS-CNN (4e528a4d6574d317:p8:141:3d9f528fd5fc)": {
+      "section": "141",
+      "pdf_page": 8,
+      "printed_page": "8 of 21"
+    },
+    "142 PDF p. 8: 3.2. T raining of MS-CNN (4e528a4d6574d317:p8:142:d8190d82aba2)": {
+      "section": "142",
+      "pdf_page": 8,
+      "printed_page": "8 of 21"
+    },
+    "143 PDF p. 8: 3.2. T raining of MS-CNN (4e528a4d6574d317:p8:143:089410a0b7df)": {
+      "section": "143",
+      "pdf_page": 8,
+      "printed_page": "8 of 21"
+    },
+    "144 PDF p. 8: 3.2. T raining of MS-CNN (4e528a4d6574d317:p8:144:b594a0db5d6d)": {
+      "section": "144",
+      "pdf_page": 8,
+      "printed_page": "8 of 21"
+    },
+    "145 PDF p. 8: 3.2. T raining of MS-CNN (4e528a4d6574d317:p8:145:be27c7179a61)": {
+      "section": "145",
+      "pdf_page": 8,
+      "printed_page": "8 of 21"
+    },
+    "146 PDF p. 8: 3.2. T raining of MS-CNN (4e528a4d6574d317:p8:146:6073f4556667)": {
+      "section": "146",
+      "pdf_page": 8,
+      "printed_page": "8 of 21"
+    },
+    "147 PDF p. 8: 3.2. T raining of MS-CNN (4e528a4d6574d317:p8:147:c089a0ec65aa)": {
+      "section": "147",
+      "pdf_page": 8,
+      "printed_page": "8 of 21"
+    },
+    "148 PDF p. 8: 3.2. T raining of MS-CNN (4e528a4d6574d317:p8:148:c6bb324c3d3e)": {
+      "section": "148",
+      "pdf_page": 8,
+      "printed_page": "8 of 21"
+    },
+    "149 PDF p. 8: 3.2. T raining of MS-CNN (4e528a4d6574d317:p8:149:a8670eee47c6)": {
+      "section": "149",
+      "pdf_page": 8,
+      "printed_page": "8 of 21"
+    },
+    "150 PDF p. 8: 3.2. T raining of MS-CNN (4e528a4d6574d317:p8:150:f6a72abcba50)": {
+      "section": "150",
+      "pdf_page": 8,
+      "printed_page": "8 of 21"
+    },
+    "151 PDF p. 8: 3.2. T raining of MS-CNN (4e528a4d6574d317:p8:151:8edb607ca5a0)": {
+      "section": "151",
+      "pdf_page": 8,
+      "printed_page": "8 of 21"
+    },
+    "152 PDF p. 8: 3.2. T raining of MS-CNN (4e528a4d6574d317:p8:152:1c20f304b119)": {
+      "section": "152",
+      "pdf_page": 8,
+      "printed_page": "8 of 21"
+    },
+    "153 PDF p. 8: 3.2. T raining of MS-CNN (4e528a4d6574d317:p8:153:211bab2b0dec)": {
+      "section": "153",
+      "pdf_page": 8,
+      "printed_page": "8 of 21"
+    },
+    "154 PDF p. 8: 3.2. T raining of MS-CNN (4e528a4d6574d317:p8:154:b94789f907dc)": {
+      "section": "154",
+      "pdf_page": 8,
+      "printed_page": "8 of 21"
+    },
+    "155 PDF p. 8: 3.2. T raining of MS-CNN (4e528a4d6574d317:p8:155:aaa9402664f1)": {
+      "section": "155",
+      "pdf_page": 8,
+      "printed_page": "8 of 21"
+    },
+    "156 PDF p. 8: 3.2. T raining of MS-CNN (4e528a4d6574d317:p8:156:3bf20b129b0b)": {
+      "section": "156",
+      "pdf_page": 8,
+      "printed_page": "8 of 21"
+    },
+    "157 PDF p. 8: 3.2. T raining of MS-CNN (4e528a4d6574d317:p8:157:44b3cfc0e0a7)": {
+      "section": "157",
+      "pdf_page": 8,
+      "printed_page": "8 of 21"
+    },
+    "158 PDF p. 8: 3.2. T raining of MS-CNN (4e528a4d6574d317:p8:158:beefdafe7a48)": {
+      "section": "158",
+      "pdf_page": 8,
+      "printed_page": "8 of 21"
+    },
+    "159 PDF p. 8: 3.2. T raining of MS-CNN (4e528a4d6574d317:p8:159:a16a86b79bae)": {
+      "section": "159",
+      "pdf_page": 8,
+      "printed_page": "8 of 21"
+    },
+    "160 PDF p. 9: 3.2. T raining of MS-CNN (4e528a4d6574d317:p9:160:df04e0c98a0b)": {
+      "section": "160",
+      "pdf_page": 9,
+      "printed_page": "9 of 21"
+    },
+    "161 PDF p. 9: 3.3. MS-CNN-Based Fault Diagnosis Method (4e528a4d6574d317:p9:161:bfc6f785d1fe)": {
+      "section": "161",
+      "pdf_page": 9,
+      "printed_page": "9 of 21"
+    },
+    "162 PDF p. 9: 3.3. MS-CNN-Based Fault Diagnosis Method (4e528a4d6574d317:p9:162:19a05d21bba0)": {
+      "section": "162",
+      "pdf_page": 9,
+      "printed_page": "9 of 21"
+    },
+    "163 PDF p. 9: 3.3. MS-CNN-Based Fault Diagnosis Method (4e528a4d6574d317:p9:163:78077b93141d)": {
+      "section": "163",
+      "pdf_page": 9,
+      "printed_page": "9 of 21"
+    },
+    "164 PDF p. 9: 3.3. MS-CNN-Based Fault Diagnosis Method (4e528a4d6574d317:p9:164:031a801c500c)": {
+      "section": "164",
+      "pdf_page": 9,
+      "printed_page": "9 of 21"
+    },
+    "165 PDF p. 9: 3.3. MS-CNN-Based Fault Diagnosis Method (4e528a4d6574d317:p9:165:ebe302304d72)": {
+      "section": "165",
+      "pdf_page": 9,
+      "printed_page": "9 of 21"
+    },
+    "166 PDF p. 9: 3.3. MS-CNN-Based Fault Diagnosis Method (4e528a4d6574d317:p9:166:ebe302304d72)": {
+      "section": "166",
+      "pdf_page": 9,
+      "printed_page": "9 of 21"
+    },
+    "167 PDF p. 10: 3.3. MS-CNN-Based Fault Diagnosis Method (4e528a4d6574d317:p10:167:f5eda0027faa)": {
+      "section": "167",
+      "pdf_page": 10,
+      "printed_page": "10 of 21"
+    },
+    "168 PDF p. 10: 3.3. MS-CNN-Based Fault Diagnosis Method (4e528a4d6574d317:p10:168:096e41f2dd0d)": {
+      "section": "168",
+      "pdf_page": 10,
+      "printed_page": "10 of 21"
+    },
+    "169 PDF p. 10: 4. Case Study (4e528a4d6574d317:p10:169:2f5751e2c20a)": {
+      "section": "169",
+      "pdf_page": 10,
+      "printed_page": "10 of 21"
+    },
+    "170 PDF p. 10: 4.1. Case I (4e528a4d6574d317:p10:170:4810dfb0f0eb)": {
+      "section": "170",
+      "pdf_page": 10,
+      "printed_page": "10 of 21"
+    },
+    "171 PDF p. 10: 4.1.1. Test Rig (4e528a4d6574d317:p10:171:b8dbe24ddc8a)": {
+      "section": "171",
+      "pdf_page": 10,
+      "printed_page": "10 of 21"
+    },
+    "172 PDF p. 10: 4.1.1. Test Rig (4e528a4d6574d317:p10:172:b209fe7daa0e)": {
+      "section": "172",
+      "pdf_page": 10,
+      "printed_page": "10 of 21"
+    },
+    "173 PDF p. 10: 4.1.1. Test Rig (4e528a4d6574d317:p10:173:64f939f8ac65)": {
+      "section": "173",
+      "pdf_page": 10,
+      "printed_page": "10 of 21"
+    },
+    "174 PDF p. 10: 4.1.1. Test Rig (4e528a4d6574d317:p10:174:38c54fec2a37)": {
+      "section": "174",
+      "pdf_page": 10,
+      "printed_page": "10 of 21"
+    },
+    "175 PDF p. 10: 4.1.1. Test Rig (4e528a4d6574d317:p10:175:93e137cd656c)": {
+      "section": "175",
+      "pdf_page": 10,
+      "printed_page": "10 of 21"
+    },
+    "176 PDF p. 10: 4.1.1. Test Rig (4e528a4d6574d317:p10:176:e3af24ed6665)": {
+      "section": "176",
+      "pdf_page": 10,
+      "printed_page": "10 of 21"
+    },
+    "177 PDF p. 10: 4.1.1. Test Rig (4e528a4d6574d317:p10:177:27dba123e733)": {
+      "section": "177",
+      "pdf_page": 10,
+      "printed_page": "10 of 21"
+    },
+    "178 PDF p. 11: 4.1.1. Test Rig (4e528a4d6574d317:p11:178:ffa0fa4d05a4)": {
+      "section": "178",
+      "pdf_page": 11,
+      "printed_page": "11 of 21"
+    },
+    "179 PDF p. 11: 4. Case Study (4e528a4d6574d317:p11:179:2f5751e2c20a)": {
+      "section": "179",
+      "pdf_page": 11,
+      "printed_page": "11 of 21"
+    },
+    "180 PDF p. 11: 4.1. Case I (4e528a4d6574d317:p11:180:4810dfb0f0eb)": {
+      "section": "180",
+      "pdf_page": 11,
+      "printed_page": "11 of 21"
+    },
+    "181 PDF p. 11: 4.1.1. Test Rig (4e528a4d6574d317:p11:181:6a34d78cc23f)": {
+      "section": "181",
+      "pdf_page": 11,
+      "printed_page": "11 of 21"
+    },
+    "182 PDF p. 11: 4.1.1. Test Rig (4e528a4d6574d317:p11:182:d4dda234837b)": {
+      "section": "182",
+      "pdf_page": 11,
+      "printed_page": "11 of 21"
+    },
+    "183 PDF p. 11: 4.1.1. Test Rig (4e528a4d6574d317:p11:183:a4633231f3b3)": {
+      "section": "183",
+      "pdf_page": 11,
+      "printed_page": "11 of 21"
+    },
+    "184 PDF p. 11: 4.1.1. Test Rig (4e528a4d6574d317:p11:184:a607c629acb5)": {
+      "section": "184",
+      "pdf_page": 11,
+      "printed_page": "11 of 21"
+    },
+    "185 PDF p. 11: 4.1.1. Test Rig (4e528a4d6574d317:p11:185:310bf86d3803)": {
+      "section": "185",
+      "pdf_page": 11,
+      "printed_page": "11 of 21"
+    },
+    "186 PDF p. 11: 4.1.1. Test Rig (4e528a4d6574d317:p11:186:0e486115d7a0)": {
+      "section": "186",
+      "pdf_page": 11,
+      "printed_page": "11 of 21"
+    },
+    "187 PDF p. 11: 4.1.1. Test Rig (4e528a4d6574d317:p11:187:c041b698e94b)": {
+      "section": "187",
+      "pdf_page": 11,
+      "printed_page": "11 of 21"
+    },
+    "188 PDF p. 11: 4.1.1. Test Rig (4e528a4d6574d317:p11:188:a3ffb84c6d4a)": {
+      "section": "188",
+      "pdf_page": 11,
+      "printed_page": "11 of 21"
+    },
+    "189 PDF p. 11: 4.1.1. Test Rig (4e528a4d6574d317:p11:189:1a8fbd606395)": {
+      "section": "189",
+      "pdf_page": 11,
+      "printed_page": "11 of 21"
+    },
+    "190 PDF p. 11: 4.1.1. Test Rig (4e528a4d6574d317:p11:190:a8fa157a6334)": {
+      "section": "190",
+      "pdf_page": 11,
+      "printed_page": "11 of 21"
+    },
+    "191 PDF p. 11: 4.1.1. Test Rig (4e528a4d6574d317:p11:191:a3ffb84c6d4a)": {
+      "section": "191",
+      "pdf_page": 11,
+      "printed_page": "11 of 21"
+    },
+    "192 PDF p. 11: 4.1.1. Test Rig (4e528a4d6574d317:p11:192:1a8fbd606395)": {
+      "section": "192",
+      "pdf_page": 11,
+      "printed_page": "11 of 21"
+    },
+    "193 PDF p. 11: 4.1.1. Test Rig (4e528a4d6574d317:p11:193:85e89b544bc4)": {
+      "section": "193",
+      "pdf_page": 11,
+      "printed_page": "11 of 21"
+    },
+    "194 PDF p. 11: 4.1.1. Test Rig (4e528a4d6574d317:p11:194:42c6b4cafd37)": {
+      "section": "194",
+      "pdf_page": 11,
+      "printed_page": "11 of 21"
+    },
+    "195 PDF p. 11: 4.1.1. Test Rig (4e528a4d6574d317:p11:195:0e4b779a5eb7)": {
+      "section": "195",
+      "pdf_page": 11,
+      "printed_page": "11 of 21"
+    },
+    "196 PDF p. 11: 4.1.1. Test Rig (4e528a4d6574d317:p11:196:dbf1c21fb19f)": {
+      "section": "196",
+      "pdf_page": 11,
+      "printed_page": "11 of 21"
+    },
+    "197 PDF p. 11: 4.1.1. Test Rig (4e528a4d6574d317:p11:197:77307914d857)": {
+      "section": "197",
+      "pdf_page": 11,
+      "printed_page": "11 of 21"
+    },
+    "198 PDF p. 11: 4.1.1. Test Rig (4e528a4d6574d317:p11:198:f73215b3b697)": {
+      "section": "198",
+      "pdf_page": 11,
+      "printed_page": "11 of 21"
+    },
+    "199 PDF p. 11: 4.1.1. Test Rig (4e528a4d6574d317:p11:199:a3c94349315e)": {
+      "section": "199",
+      "pdf_page": 11,
+      "printed_page": "11 of 21"
+    },
+    "200 PDF p. 11: 4.1.1. Test Rig (4e528a4d6574d317:p11:200:5723fcb46831)": {
+      "section": "200",
+      "pdf_page": 11,
+      "printed_page": "11 of 21"
+    },
+    "201 PDF p. 11: 4.1.1. Test Rig (4e528a4d6574d317:p11:201:ffd8a67c05e0)": {
+      "section": "201",
+      "pdf_page": 11,
+      "printed_page": "11 of 21"
+    },
+    "202 PDF p. 11: 4.1.1. Test Rig (4e528a4d6574d317:p11:202:8c11b8af790b)": {
+      "section": "202",
+      "pdf_page": 11,
+      "printed_page": "11 of 21"
+    },
+    "203 PDF p. 12: 4.1.1. Test Rig (4e528a4d6574d317:p12:203:a519b475c621)": {
+      "section": "203",
+      "pdf_page": 12,
+      "printed_page": "12 of 21"
+    },
+    "204 PDF p. 12: 4.1.1. Test Rig (4e528a4d6574d317:p12:204:9b32ec1103b4)": {
+      "section": "204",
+      "pdf_page": 12,
+      "printed_page": "12 of 21"
+    },
+    "205 PDF p. 12: 4.1.1. Test Rig (4e528a4d6574d317:p12:205:a0f5a1821b18)": {
+      "section": "205",
+      "pdf_page": 12,
+      "printed_page": "12 of 21"
+    },
+    "206 PDF p. 12: 4.1.1. Test Rig (4e528a4d6574d317:p12:206:0a0142acd7f4)": {
+      "section": "206",
+      "pdf_page": 12,
+      "printed_page": "12 of 21"
+    },
+    "207 PDF p. 12: 4.1.1. Test Rig (4e528a4d6574d317:p12:207:42c6b4cafd37)": {
+      "section": "207",
+      "pdf_page": 12,
+      "printed_page": "12 of 21"
+    },
+    "208 PDF p. 12: 4.1.1. Test Rig (4e528a4d6574d317:p12:208:0e4b779a5eb7)": {
+      "section": "208",
+      "pdf_page": 12,
+      "printed_page": "12 of 21"
+    },
+    "209 PDF p. 12: 4.1.1. Test Rig (4e528a4d6574d317:p12:209:2ed77005bb24)": {
+      "section": "209",
+      "pdf_page": 12,
+      "printed_page": "12 of 21"
+    },
+    "210 PDF p. 12: 4.1.1. Test Rig (4e528a4d6574d317:p12:210:ad4cffccb9d4)": {
+      "section": "210",
+      "pdf_page": 12,
+      "printed_page": "12 of 21"
+    },
+    "211 PDF p. 12: 4.1.1. Test Rig (4e528a4d6574d317:p12:211:3e6e51058c9b)": {
+      "section": "211",
+      "pdf_page": 12,
+      "printed_page": "12 of 21"
+    },
+    "212 PDF p. 12: 4.1.1. Test Rig (4e528a4d6574d317:p12:212:705dac8d4438)": {
+      "section": "212",
+      "pdf_page": 12,
+      "printed_page": "12 of 21"
+    },
+    "213 PDF p. 12: 4.1.1. Test Rig (4e528a4d6574d317:p12:213:eb17be436b58)": {
+      "section": "213",
+      "pdf_page": 12,
+      "printed_page": "12 of 21"
+    },
+    "214 PDF p. 12: 4.1.1. Test Rig (4e528a4d6574d317:p12:214:35e44dc96960)": {
+      "section": "214",
+      "pdf_page": 12,
+      "printed_page": "12 of 21"
+    },
+    "215 PDF p. 12: 4.1.1. Test Rig (4e528a4d6574d317:p12:215:eea57cf3d44d)": {
+      "section": "215",
+      "pdf_page": 12,
+      "printed_page": "12 of 21"
+    },
+    "216 PDF p. 12: 4.1.1. Test Rig (4e528a4d6574d317:p12:216:635d1903ee9c)": {
+      "section": "216",
+      "pdf_page": 12,
+      "printed_page": "12 of 21"
+    },
+    "217 PDF p. 12: 4.1.1. Test Rig (4e528a4d6574d317:p12:217:a519b475c621)": {
+      "section": "217",
+      "pdf_page": 12,
+      "printed_page": "12 of 21"
+    },
+    "218 PDF p. 12: 4.1.1. Test Rig (4e528a4d6574d317:p12:218:c67f264689c9)": {
+      "section": "218",
+      "pdf_page": 12,
+      "printed_page": "12 of 21"
+    },
+    "219 PDF p. 12: 4.1.1. Test Rig (4e528a4d6574d317:p12:219:635d1903ee9c)": {
+      "section": "219",
+      "pdf_page": 12,
+      "printed_page": "12 of 21"
+    },
+    "220 PDF p. 12: 4.1.1. Test Rig (4e528a4d6574d317:p12:220:e3ea914be7e9)": {
+      "section": "220",
+      "pdf_page": 12,
+      "printed_page": "12 of 21"
+    },
+    "221 PDF p. 12: 4.1.1. Test Rig (4e528a4d6574d317:p12:221:fe2ed7cd2350)": {
+      "section": "221",
+      "pdf_page": 12,
+      "printed_page": "12 of 21"
+    },
+    "222 PDF p. 12: 4.1.1. Test Rig (4e528a4d6574d317:p12:222:ee1818c3e5b9)": {
+      "section": "222",
+      "pdf_page": 12,
+      "printed_page": "12 of 21"
+    },
+    "223 PDF p. 13: 4.1.1. Test Rig (4e528a4d6574d317:p13:223:45f2a3ad6ad3)": {
+      "section": "223",
+      "pdf_page": 13,
+      "printed_page": "13 of 21"
+    },
+    "224 PDF p. 13: 4.1.1. Test Rig (4e528a4d6574d317:p13:224:7a21de0049fa)": {
+      "section": "224",
+      "pdf_page": 13,
+      "printed_page": "13 of 21"
+    },
+    "225 PDF p. 13: 4.1.1. Test Rig (4e528a4d6574d317:p13:225:4a5376c7014c)": {
+      "section": "225",
+      "pdf_page": 13,
+      "printed_page": "13 of 21"
+    },
+    "226 PDF p. 13: 4.1.1. Test Rig (4e528a4d6574d317:p13:226:9274e00897d2)": {
+      "section": "226",
+      "pdf_page": 13,
+      "printed_page": "13 of 21"
+    },
+    "227 PDF p. 13: 4.1.1. Test Rig (4e528a4d6574d317:p13:227:5885bdd479b6)": {
+      "section": "227",
+      "pdf_page": 13,
+      "printed_page": "13 of 21"
+    },
+    "228 PDF p. 13: 4.1.1. Test Rig (4e528a4d6574d317:p13:228:f8ff9f2b41f9)": {
+      "section": "228",
+      "pdf_page": 13,
+      "printed_page": "13 of 21"
+    },
+    "229 PDF p. 13: 4.1.1. Test Rig (4e528a4d6574d317:p13:229:14e5025fd669)": {
+      "section": "229",
+      "pdf_page": 13,
+      "printed_page": "13 of 21"
+    },
+    "230 PDF p. 13: 4.1.2. Comparison of Results with Other Sensor and Feature Selections Based Methods (4e528a4d6574d317:p13:230:2ecd45105b5a)": {
+      "section": "230",
+      "pdf_page": 13,
+      "printed_page": "13 of 21"
+    },
+    "231 PDF p. 13: 4.1.2. Comparison of Results with Other Sensor and Feature Selections Based Methods (4e528a4d6574d317:p13:231:6e72349b0879)": {
+      "section": "231",
+      "pdf_page": 13,
+      "printed_page": "13 of 21"
+    },
+    "232 PDF p. 13: 4.1.2. Comparison of Results with Other Sensor and Feature Selections Based Methods (4e528a4d6574d317:p13:232:d052e13c9ddd)": {
+      "section": "232",
+      "pdf_page": 13,
+      "printed_page": "13 of 21"
+    },
+    "233 PDF p. 13: 4.1.2. Comparison of Results with Other Sensor and Feature Selections Based Methods (4e528a4d6574d317:p13:233:eec38e97fac6)": {
+      "section": "233",
+      "pdf_page": 13,
+      "printed_page": "13 of 21"
+    },
+    "234 PDF p. 13: 4.1.2. Comparison of Results with Other Sensor and Feature Selections Based Methods (4e528a4d6574d317:p13:234:9f78f8ed9bc7)": {
+      "section": "234",
+      "pdf_page": 13,
+      "printed_page": "13 of 21"
+    },
+    "235 PDF p. 13: 4.1.2. Comparison of Results with Other Sensor and Feature Selections Based Methods (4e528a4d6574d317:p13:235:8f47b4e17c14)": {
+      "section": "235",
+      "pdf_page": 13,
+      "printed_page": "13 of 21"
+    },
+    "236 PDF p. 13: 4.1.2. Comparison of Results with Other Sensor and Feature Selections Based Methods (4e528a4d6574d317:p13:236:4a975be13689)": {
+      "section": "236",
+      "pdf_page": 13,
+      "printed_page": "13 of 21"
+    },
+    "237 PDF p. 13: 4.1.2. Comparison of Results with Other Sensor and Feature Selections Based Methods (4e528a4d6574d317:p13:237:ad93905603c6)": {
+      "section": "237",
+      "pdf_page": 13,
+      "printed_page": "13 of 21"
+    },
+    "238 PDF p. 13: 4.1.2. Comparison of Results with Other Sensor and Feature Selections Based Methods (4e528a4d6574d317:p13:238:5a632dc3f5b1)": {
+      "section": "238",
+      "pdf_page": 13,
+      "printed_page": "13 of 21"
+    },
+    "239 PDF p. 13: 4.1.2. Comparison of Results with Other Sensor and Feature Selections Based Methods (4e528a4d6574d317:p13:239:a86f7d1569ad)": {
+      "section": "239",
+      "pdf_page": 13,
+      "printed_page": "13 of 21"
+    },
+    "240 PDF p. 13: 4.1.2. Comparison of Results with Other Sensor and Feature Selections Based Methods (4e528a4d6574d317:p13:240:e76126db0dee)": {
+      "section": "240",
+      "pdf_page": 13,
+      "printed_page": "13 of 21"
+    },
+    "241 PDF p. 13: 4.1.2. Comparison of Results with Other Sensor and Feature Selections Based Methods (4e528a4d6574d317:p13:241:f2908409d4e8)": {
+      "section": "241",
+      "pdf_page": 13,
+      "printed_page": "13 of 21"
+    },
+    "242 PDF p. 13: 4.1.2. Comparison of Results with Other Sensor and Feature Selections Based Methods (4e528a4d6574d317:p13:242:4e2afcfb850e)": {
+      "section": "242",
+      "pdf_page": 13,
+      "printed_page": "13 of 21"
+    },
+    "243 PDF p. 13: 4.1.2. Comparison of Results with Other Sensor and Feature Selections Based Methods (4e528a4d6574d317:p13:243:4c9d217dcca4)": {
+      "section": "243",
+      "pdf_page": 13,
+      "printed_page": "13 of 21"
+    },
+    "244 PDF p. 13: 4.1.2. Comparison of Results with Other Sensor and Feature Selections Based Methods (4e528a4d6574d317:p13:244:925a1aa1c98b)": {
+      "section": "244",
+      "pdf_page": 13,
+      "printed_page": "13 of 21"
+    },
+    "245 PDF p. 13: 4.1.2. Comparison of Results with Other Sensor and Feature Selections Based Methods (4e528a4d6574d317:p13:245:13fd87c3a5ce)": {
+      "section": "245",
+      "pdf_page": 13,
+      "printed_page": "13 of 21"
+    },
+    "246 PDF p. 13: 4.1.2. Comparison of Results with Other Sensor and Feature Selections Based Methods (4e528a4d6574d317:p13:246:6faf78ee3df5)": {
+      "section": "246",
+      "pdf_page": 13,
+      "printed_page": "13 of 21"
+    },
+    "247 PDF p. 14: 4.1.2. Comparison of Results with Other Sensor and Feature Selections Based Methods (4e528a4d6574d317:p14:247:9302e8fc62c4)": {
+      "section": "247",
+      "pdf_page": 14,
+      "printed_page": "14 of 21"
+    },
+    "248 PDF p. 14: 4.1.2. Comparison of Results with Other Sensor and Feature Selections Based Methods (4e528a4d6574d317:p14:248:f62072db14bd)": {
+      "section": "248",
+      "pdf_page": 14,
+      "printed_page": "14 of 21"
+    },
+    "249 PDF p. 14: 4.1.2. Comparison of Results with Other Sensor and Feature Selections Based Methods (4e528a4d6574d317:p14:249:a20a282fca83)": {
+      "section": "249",
+      "pdf_page": 14,
+      "printed_page": "14 of 21"
+    },
+    "250 PDF p. 14: 4.1.2. Comparison of Results with Other Sensor and Feature Selections Based Methods (4e528a4d6574d317:p14:250:8c0c82d7cc0f)": {
+      "section": "250",
+      "pdf_page": 14,
+      "printed_page": "14 of 21"
+    },
+    "251 PDF p. 14: 4.1.2. Comparison of Results with Other Sensor and Feature Selections Based Methods (4e528a4d6574d317:p14:251:eec38e97fac6)": {
+      "section": "251",
+      "pdf_page": 14,
+      "printed_page": "14 of 21"
+    },
+    "252 PDF p. 14: 4.1.2. Comparison of Results with Other Sensor and Feature Selections Based Methods (4e528a4d6574d317:p14:252:9f78f8ed9bc7)": {
+      "section": "252",
+      "pdf_page": 14,
+      "printed_page": "14 of 21"
+    },
+    "253 PDF p. 14: 4.1.2. Comparison of Results with Other Sensor and Feature Selections Based Methods (4e528a4d6574d317:p14:253:466c42974ef7)": {
+      "section": "253",
+      "pdf_page": 14,
+      "printed_page": "14 of 21"
+    },
+    "254 PDF p. 14: 4.1.2. Comparison of Results with Other Sensor and Feature Selections Based Methods (4e528a4d6574d317:p14:254:54fdb552a997)": {
+      "section": "254",
+      "pdf_page": 14,
+      "printed_page": "14 of 21"
+    },
+    "255 PDF p. 14: 4.1.2. Comparison of Results with Other Sensor and Feature Selections Based Methods (4e528a4d6574d317:p14:255:d3de82c71ef4)": {
+      "section": "255",
+      "pdf_page": 14,
+      "printed_page": "14 of 21"
+    },
+    "256 PDF p. 14: 4.1.2. Comparison of Results with Other Sensor and Feature Selections Based Methods (4e528a4d6574d317:p14:256:5a632dc3f5b1)": {
+      "section": "256",
+      "pdf_page": 14,
+      "printed_page": "14 of 21"
+    },
+    "257 PDF p. 14: 4.1.2. Comparison of Results with Other Sensor and Feature Selections Based Methods (4e528a4d6574d317:p14:257:a86f7d1569ad)": {
+      "section": "257",
+      "pdf_page": 14,
+      "printed_page": "14 of 21"
+    },
+    "258 PDF p. 14: 4.1.2. Comparison of Results with Other Sensor and Feature Selections Based Methods (4e528a4d6574d317:p14:258:e76126db0dee)": {
+      "section": "258",
+      "pdf_page": 14,
+      "printed_page": "14 of 21"
+    },
+    "259 PDF p. 14: 4.1.2. Comparison of Results with Other Sensor and Feature Selections Based Methods (4e528a4d6574d317:p14:259:f2908409d4e8)": {
+      "section": "259",
+      "pdf_page": 14,
+      "printed_page": "14 of 21"
+    },
+    "260 PDF p. 14: 4.1.2. Comparison of Results with Other Sensor and Feature Selections Based Methods (4e528a4d6574d317:p14:260:4e2afcfb850e)": {
+      "section": "260",
+      "pdf_page": 14,
+      "printed_page": "14 of 21"
+    },
+    "261 PDF p. 14: 4.1.2. Comparison of Results with Other Sensor and Feature Selections Based Methods (4e528a4d6574d317:p14:261:4c9d217dcca4)": {
+      "section": "261",
+      "pdf_page": 14,
+      "printed_page": "14 of 21"
+    },
+    "262 PDF p. 14: 4.1.2. Comparison of Results with Other Sensor and Feature Selections Based Methods (4e528a4d6574d317:p14:262:925a1aa1c98b)": {
+      "section": "262",
+      "pdf_page": 14,
+      "printed_page": "14 of 21"
+    },
+    "263 PDF p. 14: 4.1.2. Comparison of Results with Other Sensor and Feature Selections Based Methods (4e528a4d6574d317:p14:263:13fd87c3a5ce)": {
+      "section": "263",
+      "pdf_page": 14,
+      "printed_page": "14 of 21"
+    },
+    "264 PDF p. 14: 4.1.2. Comparison of Results with Other Sensor and Feature Selections Based Methods (4e528a4d6574d317:p14:264:6faf78ee3df5)": {
+      "section": "264",
+      "pdf_page": 14,
+      "printed_page": "14 of 21"
+    },
+    "265 PDF p. 14: 4.1.2. Comparison of Results with Other Sensor and Feature Selections Based Methods (4e528a4d6574d317:p14:265:d264c49fa4c2)": {
+      "section": "265",
+      "pdf_page": 14,
+      "printed_page": "14 of 21"
+    },
+    "266 PDF p. 14: 4.1.2. Comparison of Results with Other Sensor and Feature Selections Based Methods (4e528a4d6574d317:p14:266:a3bca70348e3)": {
+      "section": "266",
+      "pdf_page": 14,
+      "printed_page": "14 of 21"
+    },
+    "267 PDF p. 14: 4.1.2. Comparison of Results with Other Sensor and Feature Selections Based Methods (4e528a4d6574d317:p14:267:fde8ec830e01)": {
+      "section": "267",
+      "pdf_page": 14,
+      "printed_page": "14 of 21"
+    },
+    "268 PDF p. 14: 4.1.2. Comparison of Results with Other Sensor and Feature Selections Based Methods (4e528a4d6574d317:p14:268:4e99841e8781)": {
+      "section": "268",
+      "pdf_page": 14,
+      "printed_page": "14 of 21"
+    },
+    "269 PDF p. 14: 4.1.2. Comparison of Results with Other Sensor and Feature Selections Based Methods (4e528a4d6574d317:p14:269:9e26ae66db88)": {
+      "section": "269",
+      "pdf_page": 14,
+      "printed_page": "14 of 21"
+    },
+    "270 PDF p. 14: 4.1.2. Comparison of Results with Other Sensor and Feature Selections Based Methods (4e528a4d6574d317:p14:270:d264c49fa4c2)": {
+      "section": "270",
+      "pdf_page": 14,
+      "printed_page": "14 of 21"
+    },
+    "271 PDF p. 14: 4.1.2. Comparison of Results with Other Sensor and Feature Selections Based Methods (4e528a4d6574d317:p14:271:a4e296c181a5)": {
+      "section": "271",
+      "pdf_page": 14,
+      "printed_page": "14 of 21"
+    },
+    "272 PDF p. 14: 4.1.2. Comparison of Results with Other Sensor and Feature Selections Based Methods (4e528a4d6574d317:p14:272:0a0e4de10b62)": {
+      "section": "272",
+      "pdf_page": 14,
+      "printed_page": "14 of 21"
+    },
+    "273 PDF p. 14: 4.1.2. Comparison of Results with Other Sensor and Feature Selections Based Methods (4e528a4d6574d317:p14:273:485d2e51d88c)": {
+      "section": "273",
+      "pdf_page": 14,
+      "printed_page": "14 of 21"
+    },
+    "274 PDF p. 14: 4.1.2. Comparison of Results with Other Sensor and Feature Selections Based Methods (4e528a4d6574d317:p14:274:202ea2da8a58)": {
+      "section": "274",
+      "pdf_page": 14,
+      "printed_page": "14 of 21"
+    },
+    "275 PDF p. 14: 4.1.2. Comparison of Results with Other Sensor and Feature Selections Based Methods (4e528a4d6574d317:p14:275:d4a382317724)": {
+      "section": "275",
+      "pdf_page": 14,
+      "printed_page": "14 of 21"
+    },
+    "276 PDF p. 14: 4.1.3. Comparison with Other Multi-Sensor Fusion Methods for the CNN Model (4e528a4d6574d317:p14:276:f85ead1e99c5)": {
+      "section": "276",
+      "pdf_page": 14,
+      "printed_page": "14 of 21"
+    },
+    "277 PDF p. 14: 4.1.3. Comparison with Other Multi-Sensor Fusion Methods for the CNN Model (4e528a4d6574d317:p14:277:a3f7a932cf77)": {
+      "section": "277",
+      "pdf_page": 14,
+      "printed_page": "14 of 21"
+    },
+    "278 PDF p. 14: 4.1.3. Comparison with Other Multi-Sensor Fusion Methods for the CNN Model (4e528a4d6574d317:p14:278:95a36c05c2d3)": {
+      "section": "278",
+      "pdf_page": 14,
+      "printed_page": "14 of 21"
+    },
+    "279 PDF p. 14: 4.1.3. Comparison with Other Multi-Sensor Fusion Methods for the CNN Model (4e528a4d6574d317:p14:279:b49311749058)": {
+      "section": "279",
+      "pdf_page": 14,
+      "printed_page": "14 of 21"
+    },
+    "280 PDF p. 14: 4.1.3. Comparison with Other Multi-Sensor Fusion Methods for the CNN Model (4e528a4d6574d317:p14:280:2e6f89995887)": {
+      "section": "280",
+      "pdf_page": 14,
+      "printed_page": "14 of 21"
+    },
+    "281 PDF p. 14: 4.1.3. Comparison with Other Multi-Sensor Fusion Methods for the CNN Model (4e528a4d6574d317:p14:281:3f962070ffe3)": {
+      "section": "281",
+      "pdf_page": 14,
+      "printed_page": "14 of 21"
+    },
+    "282 PDF p. 14: 4.1.3. Comparison with Other Multi-Sensor Fusion Methods for the CNN Model (4e528a4d6574d317:p14:282:ae7cbfc2a26e)": {
+      "section": "282",
+      "pdf_page": 14,
+      "printed_page": "14 of 21"
+    },
+    "283 PDF p. 14: 4.1.3. Comparison with Other Multi-Sensor Fusion Methods for the CNN Model (4e528a4d6574d317:p14:283:1e7c4782093c)": {
+      "section": "283",
+      "pdf_page": 14,
+      "printed_page": "14 of 21"
+    },
+    "284 PDF p. 14: 4.1.3. Comparison with Other Multi-Sensor Fusion Methods for the CNN Model (4e528a4d6574d317:p14:284:5592144ef79a)": {
+      "section": "284",
+      "pdf_page": 14,
+      "printed_page": "14 of 21"
+    },
+    "285 PDF p. 14: 4.1.3. Comparison with Other Multi-Sensor Fusion Methods for the CNN Model (4e528a4d6574d317:p14:285:5640e59ba2b2)": {
+      "section": "285",
+      "pdf_page": 14,
+      "printed_page": "14 of 21"
+    },
+    "286 PDF p. 15: 4.1.3. Comparison with Other Multi-Sensor Fusion Methods for the CNN Model (4e528a4d6574d317:p15:286:07c2e3e39523)": {
+      "section": "286",
+      "pdf_page": 15,
+      "printed_page": "15 of 21"
+    },
+    "287 PDF p. 15: 4.1.3. Comparison with Other Multi-Sensor Fusion Methods for the CNN Model (4e528a4d6574d317:p15:287:a952f21104d8)": {
+      "section": "287",
+      "pdf_page": 15,
+      "printed_page": "15 of 21"
+    },
+    "288 PDF p. 15: 4.1.3. Comparison with Other Multi-Sensor Fusion Methods for the CNN Model (4e528a4d6574d317:p15:288:7579882e29e3)": {
+      "section": "288",
+      "pdf_page": 15,
+      "printed_page": "15 of 21"
+    },
+    "289 PDF p. 15: 4.1.3. Comparison with Other Multi-Sensor Fusion Methods for the CNN Model (4e528a4d6574d317:p15:289:df28699c2391)": {
+      "section": "289",
+      "pdf_page": 15,
+      "printed_page": "15 of 21"
+    },
+    "290 PDF p. 15: 4.1.3. Comparison with Other Multi-Sensor Fusion Methods for the CNN Model (4e528a4d6574d317:p15:290:c66c62b3349f)": {
+      "section": "290",
+      "pdf_page": 15,
+      "printed_page": "15 of 21"
+    },
+    "291 PDF p. 15: 4.1.3. Comparison with Other Multi-Sensor Fusion Methods for the CNN Model (4e528a4d6574d317:p15:291:3f962070ffe3)": {
+      "section": "291",
+      "pdf_page": 15,
+      "printed_page": "15 of 21"
+    },
+    "292 PDF p. 15: 4.1.3. Comparison with Other Multi-Sensor Fusion Methods for the CNN Model (4e528a4d6574d317:p15:292:ae7cbfc2a26e)": {
+      "section": "292",
+      "pdf_page": 15,
+      "printed_page": "15 of 21"
+    },
+    "293 PDF p. 15: 4.1.3. Comparison with Other Multi-Sensor Fusion Methods for the CNN Model (4e528a4d6574d317:p15:293:1e7c4782093c)": {
+      "section": "293",
+      "pdf_page": 15,
+      "printed_page": "15 of 21"
+    },
+    "294 PDF p. 15: 4.1.3. Comparison with Other Multi-Sensor Fusion Methods for the CNN Model (4e528a4d6574d317:p15:294:c9fbd17cdbc4)": {
+      "section": "294",
+      "pdf_page": 15,
+      "printed_page": "15 of 21"
+    },
+    "295 PDF p. 15: 4.1.3. Comparison with Other Multi-Sensor Fusion Methods for the CNN Model (4e528a4d6574d317:p15:295:6842fe732634)": {
+      "section": "295",
+      "pdf_page": 15,
+      "printed_page": "15 of 21"
+    },
+    "296 PDF p. 15: 4.1.3. Comparison with Other Multi-Sensor Fusion Methods for the CNN Model (4e528a4d6574d317:p15:296:b4a469bc5bdc)": {
+      "section": "296",
+      "pdf_page": 15,
+      "printed_page": "15 of 21"
+    },
+    "297 PDF p. 15: 4.2. Case II (4e528a4d6574d317:p15:297:7d1a8b1fa1d5)": {
+      "section": "297",
+      "pdf_page": 15,
+      "printed_page": "15 of 21"
+    },
+    "298 PDF p. 15: 4.2.1. Experiment Description (4e528a4d6574d317:p15:298:dc60bea7328c)": {
+      "section": "298",
+      "pdf_page": 15,
+      "printed_page": "15 of 21"
+    },
+    "299 PDF p. 15: 4.2.1. Experiment Description (4e528a4d6574d317:p15:299:fca5eabab84b)": {
+      "section": "299",
+      "pdf_page": 15,
+      "printed_page": "15 of 21"
+    },
+    "300 PDF p. 15: 4.2.1. Experiment Description (4e528a4d6574d317:p15:300:808a20ea8372)": {
+      "section": "300",
+      "pdf_page": 15,
+      "printed_page": "15 of 21"
+    },
+    "301 PDF p. 15: 4.2.1. Experiment Description (4e528a4d6574d317:p15:301:ce263ff97146)": {
+      "section": "301",
+      "pdf_page": 15,
+      "printed_page": "15 of 21"
+    },
+    "302 PDF p. 15: 4.2.1. Experiment Description (4e528a4d6574d317:p15:302:38a76f934bdd)": {
+      "section": "302",
+      "pdf_page": 15,
+      "printed_page": "15 of 21"
+    },
+    "303 PDF p. 15: 4.2.1. Experiment Description (4e528a4d6574d317:p15:303:0c33f45546f0)": {
+      "section": "303",
+      "pdf_page": 15,
+      "printed_page": "15 of 21"
+    },
+    "304 PDF p. 15: 4.2.1. Experiment Description (4e528a4d6574d317:p15:304:a35daa88d7d9)": {
+      "section": "304",
+      "pdf_page": 15,
+      "printed_page": "15 of 21"
+    },
+    "305 PDF p. 15: 4.2.1. Experiment Description (4e528a4d6574d317:p15:305:7cd21d24aa93)": {
+      "section": "305",
+      "pdf_page": 15,
+      "printed_page": "15 of 21"
+    },
+    "306 PDF p. 15: 4.2.1. Experiment Description (4e528a4d6574d317:p15:306:c4df02bcc264)": {
+      "section": "306",
+      "pdf_page": 15,
+      "printed_page": "15 of 21"
+    },
+    "307 PDF p. 15: 4.2.1. Experiment Description (4e528a4d6574d317:p15:307:fa84874dca08)": {
+      "section": "307",
+      "pdf_page": 15,
+      "printed_page": "15 of 21"
+    },
+    "308 PDF p. 16: 4.2.1. Experiment Description (4e528a4d6574d317:p16:308:2998b73f6226)": {
+      "section": "308",
+      "pdf_page": 16,
+      "printed_page": "16 of 21"
+    },
+    "309 PDF p. 16: 4.2.1. Experiment Description (4e528a4d6574d317:p16:309:c9fbd17cdbc4)": {
+      "section": "309",
+      "pdf_page": 16,
+      "printed_page": "16 of 21"
+    },
+    "310 PDF p. 16: 4.2.1. Experiment Description (4e528a4d6574d317:p16:310:8e423fcca2ea)": {
+      "section": "310",
+      "pdf_page": 16,
+      "printed_page": "16 of 21"
+    },
+    "311 PDF p. 16: 4.2.1. Experiment Description (4e528a4d6574d317:p16:311:d2c5d29040b6)": {
+      "section": "311",
+      "pdf_page": 16,
+      "printed_page": "16 of 21"
+    },
+    "312 PDF p. 16: 4.2. Case II (4e528a4d6574d317:p16:312:030bc15e49b5)": {
+      "section": "312",
+      "pdf_page": 16,
+      "printed_page": "16 of 21"
+    },
+    "313 PDF p. 16: 4.2.1. Experiment Description (4e528a4d6574d317:p16:313:27f676f64ce0)": {
+      "section": "313",
+      "pdf_page": 16,
+      "printed_page": "16 of 21"
+    },
+    "314 PDF p. 16: 4.2.1. Experiment Description (4e528a4d6574d317:p16:314:d6a0ebca22f3)": {
+      "section": "314",
+      "pdf_page": 16,
+      "printed_page": "16 of 21"
+    },
+    "315 PDF p. 16: 4.2.1. Experiment Description (4e528a4d6574d317:p16:315:808a20ea8372)": {
+      "section": "315",
+      "pdf_page": 16,
+      "printed_page": "16 of 21"
+    },
+    "316 PDF p. 16: 4.2.1. Experiment Description (4e528a4d6574d317:p16:316:464d27f23c62)": {
+      "section": "316",
+      "pdf_page": 16,
+      "printed_page": "16 of 21"
+    },
+    "317 PDF p. 16: 4.2.1. Experiment Description (4e528a4d6574d317:p16:317:38a76f934bdd)": {
+      "section": "317",
+      "pdf_page": 16,
+      "printed_page": "16 of 21"
+    },
+    "318 PDF p. 16: 4.2.1. Experiment Description (4e528a4d6574d317:p16:318:0c33f45546f0)": {
+      "section": "318",
+      "pdf_page": 16,
+      "printed_page": "16 of 21"
+    },
+    "319 PDF p. 16: 4.2.1. Experiment Description (4e528a4d6574d317:p16:319:4fdb80523448)": {
+      "section": "319",
+      "pdf_page": 16,
+      "printed_page": "16 of 21"
+    },
+    "320 PDF p. 16: 4.2.1. Experiment Description (4e528a4d6574d317:p16:320:384ff6ba93d9)": {
+      "section": "320",
+      "pdf_page": 16,
+      "printed_page": "16 of 21"
+    },
+    "321 PDF p. 16: 4.2.1. Experiment Description (4e528a4d6574d317:p16:321:2cd56c4031a5)": {
+      "section": "321",
+      "pdf_page": 16,
+      "printed_page": "16 of 21"
+    },
+    "322 PDF p. 16: 4.2.1. Experiment Description (4e528a4d6574d317:p16:322:8930a0e7ab9b)": {
+      "section": "322",
+      "pdf_page": 16,
+      "printed_page": "16 of 21"
+    },
+    "323 PDF p. 16: 4.2.1. Experiment Description (4e528a4d6574d317:p16:323:1519997ea31c)": {
+      "section": "323",
+      "pdf_page": 16,
+      "printed_page": "16 of 21"
+    },
+    "324 PDF p. 16: 4.2.1. Experiment Description (4e528a4d6574d317:p16:324:b8c88b8cd8a2)": {
+      "section": "324",
+      "pdf_page": 16,
+      "printed_page": "16 of 21"
+    },
+    "325 PDF p. 16: 4.2.1. Experiment Description (4e528a4d6574d317:p16:325:2cd56c4031a5)": {
+      "section": "325",
+      "pdf_page": 16,
+      "printed_page": "16 of 21"
+    },
+    "326 PDF p. 16: 4.2.1. Experiment Description (4e528a4d6574d317:p16:326:e604ba918f77)": {
+      "section": "326",
+      "pdf_page": 16,
+      "printed_page": "16 of 21"
+    },
+    "327 PDF p. 16: 4.2.1. Experiment Description (4e528a4d6574d317:p16:327:04f2381b1c47)": {
+      "section": "327",
+      "pdf_page": 16,
+      "printed_page": "16 of 21"
+    },
+    "328 PDF p. 16: 4.2.1. Experiment Description (4e528a4d6574d317:p16:328:fe4c158ec25d)": {
+      "section": "328",
+      "pdf_page": 16,
+      "printed_page": "16 of 21"
+    },
+    "329 PDF p. 17: 4.2.2. Discussion of Results and Comparison of Performance with Other (4e528a4d6574d317:p17:329:35aeebb2072f)": {
+      "section": "329",
+      "pdf_page": 17,
+      "printed_page": "17 of 21"
+    },
+    "330 PDF p. 17: 4.2.2. Discussion of Results and Comparison of Performance with Other (4e528a4d6574d317:p17:330:3b99bfee0f35)": {
+      "section": "330",
+      "pdf_page": 17,
+      "printed_page": "17 of 21"
+    },
+    "331 PDF p. 17: 4.2.2. Discussion of Results and Comparison of Performance with Other (4e528a4d6574d317:p17:331:2aa87084ef47)": {
+      "section": "331",
+      "pdf_page": 17,
+      "printed_page": "17 of 21"
+    },
+    "332 PDF p. 17: 4.2.2. Discussion of Results and Comparison of Performance with Other (4e528a4d6574d317:p17:332:b70d2ba03d53)": {
+      "section": "332",
+      "pdf_page": 17,
+      "printed_page": "17 of 21"
+    },
+    "333 PDF p. 17: 4.2.2. Discussion of Results and Comparison of Performance with Other (4e528a4d6574d317:p17:333:61ef5e89378c)": {
+      "section": "333",
+      "pdf_page": 17,
+      "printed_page": "17 of 21"
+    },
+    "334 PDF p. 17: 4.2.2. Discussion of Results and Comparison of Performance with Other (4e528a4d6574d317:p17:334:35d99efaaaea)": {
+      "section": "334",
+      "pdf_page": 17,
+      "printed_page": "17 of 21"
+    },
+    "335 PDF p. 17: 4.2.2. Discussion of Results and Comparison of Performance with Other (4e528a4d6574d317:p17:335:5e1d49c639e9)": {
+      "section": "335",
+      "pdf_page": 17,
+      "printed_page": "17 of 21"
+    },
+    "336 PDF p. 17: 4.2.2. Discussion of Results and Comparison of Performance with Other (4e528a4d6574d317:p17:336:a37c9cc34b17)": {
+      "section": "336",
+      "pdf_page": 17,
+      "printed_page": "17 of 21"
+    },
+    "337 PDF p. 17: 4.2.2. Discussion of Results and Comparison of Performance with Other (4e528a4d6574d317:p17:337:c1ae215375dd)": {
+      "section": "337",
+      "pdf_page": 17,
+      "printed_page": "17 of 21"
+    },
+    "338 PDF p. 17: 4.2.2. Discussion of Results and Comparison of Performance with Other (4e528a4d6574d317:p17:338:f42979f20c29)": {
+      "section": "338",
+      "pdf_page": 17,
+      "printed_page": "17 of 21"
+    },
+    "339 PDF p. 17: 4.2.2. Discussion of Results and Comparison of Performance with Other (4e528a4d6574d317:p17:339:ddb24566446d)": {
+      "section": "339",
+      "pdf_page": 17,
+      "printed_page": "17 of 21"
+    },
+    "340 PDF p. 17: 4.2.2. Discussion of Results and Comparison of Performance with Other (4e528a4d6574d317:p17:340:e81c34ed07f5)": {
+      "section": "340",
+      "pdf_page": 17,
+      "printed_page": "17 of 21"
+    },
+    "341 PDF p. 17: 4.2.2. Discussion of Results and Comparison of Performance with Other (4e528a4d6574d317:p17:341:0dfd10f32ef0)": {
+      "section": "341",
+      "pdf_page": 17,
+      "printed_page": "17 of 21"
+    },
+    "342 PDF p. 17: 4.2.2. Discussion of Results and Comparison of Performance with Other (4e528a4d6574d317:p17:342:5a9d670e1cd1)": {
+      "section": "342",
+      "pdf_page": 17,
+      "printed_page": "17 of 21"
+    },
+    "343 PDF p. 18: 4.2.2. Discussion of Results and Comparison of Performance with Other (4e528a4d6574d317:p18:343:667ae691d598)": {
+      "section": "343",
+      "pdf_page": 18,
+      "printed_page": "18 of 21"
+    },
+    "344 PDF p. 18: 4.2.2. Discussion of Results and Comparison of Performance with Other (4e528a4d6574d317:p18:344:1dfcba4b47b5)": {
+      "section": "344",
+      "pdf_page": 18,
+      "printed_page": "18 of 21"
+    },
+    "345 PDF p. 18: 4.2.2. Discussion of Results and Comparison of Performance with Other (4e528a4d6574d317:p18:345:df6eb34ec0b5)": {
+      "section": "345",
+      "pdf_page": 18,
+      "printed_page": "18 of 21"
+    },
+    "346 PDF p. 18: 4.2.2. Discussion of Results and Comparison of Performance with Other (4e528a4d6574d317:p18:346:0c6a22ba83d9)": {
+      "section": "346",
+      "pdf_page": 18,
+      "printed_page": "18 of 21"
+    },
+    "347 PDF p. 18: 4.2.2. Discussion of Results and Comparison of Performance with Other (4e528a4d6574d317:p18:347:a42e0a67f812)": {
+      "section": "347",
+      "pdf_page": 18,
+      "printed_page": "18 of 21"
+    },
+    "348 PDF p. 18: 4.2.2. Discussion of Results and Comparison of Performance with Other (4e528a4d6574d317:p18:348:78e1d62e58db)": {
+      "section": "348",
+      "pdf_page": 18,
+      "printed_page": "18 of 21"
+    },
+    "349 PDF p. 18: 4.2.2. Discussion of Results and Comparison of Performance with Other (4e528a4d6574d317:p18:349:9576052b3c64)": {
+      "section": "349",
+      "pdf_page": 18,
+      "printed_page": "18 of 21"
+    },
+    "350 PDF p. 18: 4.2.2. Discussion of Results and Comparison of Performance with Other (4e528a4d6574d317:p18:350:54bc519fc389)": {
+      "section": "350",
+      "pdf_page": 18,
+      "printed_page": "18 of 21"
+    },
+    "351 PDF p. 18: 4.2.2. Discussion of Results and Comparison of Performance with Other (4e528a4d6574d317:p18:351:4e2fcc1b1558)": {
+      "section": "351",
+      "pdf_page": 18,
+      "printed_page": "18 of 21"
+    },
+    "352 PDF p. 18: 4.2.2. Discussion of Results and Comparison of Performance with Other (4e528a4d6574d317:p18:352:c6f9a8d80c66)": {
+      "section": "352",
+      "pdf_page": 18,
+      "printed_page": "18 of 21"
+    },
+    "353 PDF p. 18: 4.2.2. Discussion of Results and Comparison of Performance with Other (4e528a4d6574d317:p18:353:5ab7d31d3de5)": {
+      "section": "353",
+      "pdf_page": 18,
+      "printed_page": "18 of 21"
+    },
+    "354 PDF p. 18: 4.2.2. Discussion of Results and Comparison of Performance with Other (4e528a4d6574d317:p18:354:fb72520d822e)": {
+      "section": "354",
+      "pdf_page": 18,
+      "printed_page": "18 of 21"
+    },
+    "355 PDF p. 18: 4.2.2. Discussion of Results and Comparison of Performance with Other (4e528a4d6574d317:p18:355:7e1a35b27551)": {
+      "section": "355",
+      "pdf_page": 18,
+      "printed_page": "18 of 21"
+    },
+    "356 PDF p. 18: 5. Conclusions (4e528a4d6574d317:p18:356:4b6601fc79d3)": {
+      "section": "356",
+      "pdf_page": 18,
+      "printed_page": "18 of 21"
+    },
+    "357 PDF p. 18: 5. Conclusions (4e528a4d6574d317:p18:357:f77912f8298d)": {
+      "section": "357",
+      "pdf_page": 18,
+      "printed_page": "18 of 21"
+    },
+    "358 PDF p. 18: 5. Conclusions (4e528a4d6574d317:p18:358:7445eb255e0b)": {
+      "section": "358",
+      "pdf_page": 18,
+      "printed_page": "18 of 21"
+    },
+    "359 PDF p. 18: 5. Conclusions (4e528a4d6574d317:p18:359:ce098638dbe2)": {
+      "section": "359",
+      "pdf_page": 18,
+      "printed_page": "18 of 21"
+    },
+    "360 PDF p. 18: 5. Conclusions (4e528a4d6574d317:p18:360:627d0738cb2f)": {
+      "section": "360",
+      "pdf_page": 18,
+      "printed_page": "18 of 21"
+    },
+    "361 PDF p. 18: 5. Conclusions (4e528a4d6574d317:p18:361:fb72520d822e)": {
+      "section": "361",
+      "pdf_page": 18,
+      "printed_page": "18 of 21"
+    },
+    "362 PDF p. 18: 5. Conclusions (4e528a4d6574d317:p18:362:e7e2163d2e4f)": {
+      "section": "362",
+      "pdf_page": 18,
+      "printed_page": "18 of 21"
+    },
+    "363 PDF p. 19: 5. Conclusions (4e528a4d6574d317:p19:363:d579cc6edd19)": {
+      "section": "363",
+      "pdf_page": 19,
+      "printed_page": "19 of 21"
+    },
+    "364 PDF p. 19: 5. Conclusions (4e528a4d6574d317:p19:364:ed58ffc6ce0e)": {
+      "section": "364",
+      "pdf_page": 19,
+      "printed_page": "19 of 21"
+    },
+    "365 PDF p. 19: 5. Conclusions (4e528a4d6574d317:p19:365:8c6e2ca3e071)": {
+      "section": "365",
+      "pdf_page": 19,
+      "printed_page": "19 of 21"
+    }
+  },
+  "bibliography": {
+    "doi": "10.3390/s24020353",
+    "source_id": "sha256:4e528a4d6574d3171423c39125900a743421796a113fd4d6c54eae9c2f5c144c",
+    "title": "Real-Time Fault Diagnosis for Hydraulic System Based on Multi-Sensor Convolutional Neural Network",
+    "authors": [
+      "Haohan Tao",
+      "Peng Jia",
+      "Xiangyu Wang",
+      "Liquan Wang"
+    ],
+    "year": 2024,
+    "publisher": "MDPI",
+    "venue": "Sensors",
+    "license": "CC-BY-4.0",
+    "registry_endpoint": "",
+    "verified_at": "2026-12-22T07:18:40.544839+00:00",
+    "acceptance_policy": "local_research",
+    "verification_scope": "Audit core metadata matched to local PDF; license and registry not evaluated"
+  },
+  "modification_notice": "Front matter, reference section and trailing matter, repeated margins and extraction noise removed; whitespace/Unicode normalized; page-bounded chunks. Not technical approval.",
+  "content_type": "local_research_source_text"
+}

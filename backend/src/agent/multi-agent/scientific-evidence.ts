@@ -22,11 +22,12 @@ export function collectScientificEvidence(hits: unknown, caseId: string) {
     if (!hit || hit.kind !== 'scientific' || hit.scope !== 'general' || hit.document || !s
       || typeof hit.text !== 'string' || s.text_sha256 !== digest(hit.text)
       || !isHash(s.source_sha256) || !isHash(s.text_sha256)
-      || typeof s.doi !== 'string' || !/^10\.\d{4,9}\/[a-z0-9._;()/:\-]+$/.test(s.doi)
-      || /xxxx|0000\.0000/.test(s.doi) || s.license !== 'https://creativecommons.org/licenses/by/4.0/'
+      || typeof s.doi !== 'string' || (s.doi ? !/^10\.\d{4,9}\/[a-z0-9._;()/:\-]+$/.test(s.doi) || /xxxx|0000\.0000/.test(s.doi)
+        : s.acceptance_policy !== 'local_research' || s.source_id !== `sha256:${s.source_sha256}`)
+      || (s.acceptance_policy !== 'local_research' && s.license !== 'https://creativecommons.org/licenses/by/4.0/')
       || !Number.isInteger(hit.location?.pdf_page) || (hit.location?.pdf_page ?? 0) <= 0
       || !s.chunk_id || s.chunk_id !== hit.locator || typeof hit.citation !== 'string'
-      || !hit.citation.includes(`https://doi.org/${s.doi}`) || !hit.citation.includes(`halaman PDF ${hit.location?.pdf_page}`)
+      || !hit.citation.includes(s.doi ? `https://doi.org/${s.doi}` : `Source ${s.source_id}`) || !hit.citation.includes(`halaman PDF ${hit.location?.pdf_page}`)
       || !Array.isArray(s.source_spans) || !s.source_spans.length
       || !s.source_spans.every(span => span && Number.isInteger(span.start) && Number.isInteger(span.end)
         && span.start >= 0 && span.end > span.start && isHash(span.raw_sha256))) {

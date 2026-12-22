@@ -1,0 +1,2045 @@
+{
+  "slug": "paper_92e601ee76f8a2ec9d39",
+  "title": "Hybrid Explainable AI Framework for Predictive Maintenance of Aeration Systems in Wastewater Treatment Plants",
+  "scope": "general",
+  "manufacturer": "Not applicable: scientific research, not manufacturer documentation",
+  "publisher": "MDPI",
+  "source_host": "doi.org (resolver; original download host not established)",
+  "document_number": "10.3390/w17172636",
+  "revision": "Not stated: source identified by DOI or SHA-256",
+  "url": "https://doi.org/10.3390/w17172636",
+  "source_sha256": "a36d2a94046e43a3772186ad8ec74d5cf5df6f801c8e0eef1dec0cd93bfe7727",
+  "rights_status": "local_research_unverified",
+  "applicability": [],
+  "bibliography": {
+    "doi": "10.3390/w17172636",
+    "source_id": "sha256:a36d2a94046e43a3772186ad8ec74d5cf5df6f801c8e0eef1dec0cd93bfe7727",
+    "title": "Hybrid Explainable AI Framework for Predictive Maintenance of Aeration Systems in Wastewater Treatment Plants",
+    "authors": [
+      "Daniel Voipan",
+      "Andreea Elena Voipan",
+      "Marian Barbu"
+    ],
+    "year": 2025,
+    "publisher": "MDPI",
+    "venue": "Water",
+    "license": "CC-BY-4.0",
+    "registry_endpoint": "",
+    "verified_at": "2026-12-22T07:21:16.541799+00:00",
+    "acceptance_policy": "local_research",
+    "verification_scope": "Audit core metadata matched to local PDF; license and registry not evaluated"
+  },
+  "content_type": "local_research_source_text",
+  "modification_notice": "Front matter, reference section and trailing matter, repeated margins and extraction noise removed; whitespace/Unicode normalized; page-bounded chunks. Not technical approval.",
+  "sections": [
+    {
+      "section": "1",
+      "heading": "PDF p. 1: Abstract (a36d2a94046e43a3:p1:1:373a2afd9d13)",
+      "pdf_page": 1,
+      "printed_page": "not detected; PDF p. 1",
+      "summary": "Abstract Aeration systems are among the most energy-intensive components of wastewater treat- ment plants (WWTPs), consuming up to 75% of total electricity while being prone to performance degradation caused by diffuser fouling and pressure losses. Traditional main- tenance strategies are largely reactive or preventive, leading to inefficient interventions, higher operational costs, and limited fault anticipation. This study addresses the need for an advanced predictive maintenance framework capable of early detection and differenti- ation of multiple aeration system faults. Using the Benchmark Simulation Model No. 2 (BSM2), two representative degradation scenarios—acute airflow pressure loss and chronic diffuser fouling—were simulated to generate a labeled dataset. A hybrid machine learning approach was developed, combining Random Forest-based feature selection with Long Short-Term Memory (LSTM) neural networks for temporal, multi-label fault classification. To enhance interpretability and operator trust, SHapley Additive exPlanations (SHAP) were applied to quantify feature contributions and provide transparent model predictions. The results show that the proposed framework achieves over 94% detection accuracy and provides early warnings compared to static threshold-based methods. The integration of explainable AI ensures actionable insights for maintenance planning. This approach supports more energy-efficient, reliable, and sustainable operation of WWTP aeration"
+    },
+    {
+      "section": "2",
+      "heading": "PDF p. 1: Abstract (a36d2a94046e43a3:p1:2:859af4e84ba4)",
+      "pdf_page": 1,
+      "printed_page": "not detected; PDF p. 1",
+      "summary": "systems and offers a benchmark methodology for future predictive maintenance research. Keywords: predictive maintenance; aeration systems; wastewater treatment; LSTM; explainable AI; SHAP"
+    },
+    {
+      "section": "3",
+      "heading": "PDF p. 1: 1. Introduction (a36d2a94046e43a3:p1:3:80d6a89558e9)",
+      "pdf_page": 1,
+      "printed_page": "not detected; PDF p. 1",
+      "summary": "1. Introduction Wastewater treatment plants (WWTPs) are important infrastructures that protect both ecosystems and public health of citizens through the processes of removing organic pollutants, nutrients and pathogens from municipal and industrial effluents. Biological treatment, especially through the activated sludge process, remains the basis of modern wastewater management [ 1]. In this process, aeration becomes vital by providing the necessary oxygen for microbial degradation of organic matter and allowing the biological removal of nitrogen through nitrification and denitrification. Due to its high energy consumption, aeration reaches approximately 40–75% of the total electricity consumption of WWTPs [2,3], making it a main target for ongoing research in the field of operational optimization for cost reduction [4]. Water 2025, 17, 2636 https://doi.org/10.3390/w17172636"
+    },
+    {
+      "section": "4",
+      "heading": "PDF p. 2: 1. Introduction (a36d2a94046e43a3:p2:4:30d69c05d329)",
+      "pdf_page": 2,
+      "printed_page": "2 of 30",
+      "summary": "Aeration performance can progressively deteriorate due to factors such as mechanical wear, diffuser fouling, or imbalances in airflow distribution. These degradations not only compromise oxygen transfer efficiency (OTE) but also increase energy consumption and destabilize biological treatment processes [5]. In addition to operational costs, inefficient aeration can also lead to environmental consequences such as higher greenhouse gas emissions due to blower energy consumption, and also lower effluent quality (EQ) due to oxygen-limited microbial processes [6–8]. Early detection and mitigation of these defects remain challenging, as degradation signals are often nonlinear and dynamic, and direct monitoring of diffuser performance is not always feasible or financially viable in full- scale plants. Analyzing traditional maintenance strategies in WWTPs reveals that they have been predominantly reactive, involving repairs after the immediate occurrence of failures, rather than preventive, with scheduled checks and interventions at fixed intervals [9]. Although preventive maintenance could reduce downtime in the event of unexpected problems, it can also lead to excessive maintenance, which may encompass premature replacement of components and suboptimal allocation of resources. It has in fact emerged as a promising alternative, using real-time sensor data, process knowledge and machine learning (ML)"
+    },
+    {
+      "section": "5",
+      "heading": "PDF p. 2: 1. Introduction (a36d2a94046e43a3:p2:5:a5520e65debd)",
+      "pdf_page": 2,
+      "printed_page": "2 of 30",
+      "summary": "models to predict failures before critical functional problems occur [10]. However, most predictive maintenance efforts in the water sector have focused on mechanical equipment such as pumps and blowers, with limited attention to aeration diffusers, which are particu- larly susceptible to various degradation modes, becoming energy-intensive in scenarios such as fouling and pressure loss [9,10]. Therefore, several technical challenges limit the implementation of predictive main- tenance for aeration systems. First, treatment plants operate under extremely dynamic influent conditions, introducing a continuous variability that complicates the detection of abnormal conditions [11]. Second, available sensor measurements, such as dissolved oxy- gen (DO) or airflow rates (Qair), provide only indirect indications of the diffuser condition, making early detection of incipient defects difficult [12]. Third, degradation processes can exhibit both acute behaviors such as sudden pressure drops due to valve blockage, and chronic patterns represented by scenarios such as gradual fouling caused by biofilm accu- mulation, ultimately requiring predictive models capable of distinguishing the dynamics of multiple failures, not just a few [13,14]. Ultimately, for operational and regulatory accep- tance in real treatment plants, data-driven solutions must deliver explainable predictions to plant operators, enabling them to understand and trust the automated maintenance recommendations [15]."
+    },
+    {
+      "section": "6",
+      "heading": "PDF p. 2: 1. Introduction (a36d2a94046e43a3:p2:6:1453aad37788)",
+      "pdf_page": 2,
+      "printed_page": "2 of 30",
+      "summary": "The rapid digital transformation of WWTPs, supported by Supervisory Control and Data Acquisition (SCADA) systems, Industrial Internet of Things (IIoT) sensors, and advanced analytics, offers new opportunities for data-driven maintenance [ 16,17]. ML and deep learning (DL) techniques have shown promise in capturing complex process dynamics, detecting anomalies, and forecasting equipment failures [10]. Ensemble methods, such as Random Forests (RF), provide robust classification capabilities and valuable feature importance scores, enabling the selection of informative process variables and reducing data dimensionality. Meanwhile, Long Short-Term Memory (LSTM) neural networks (NNs), a type of recurrent architecture, excel at modeling temporal dependencies in multivariate time-series data, making them well-suited for detecting both abrupt and progressive degradation events [18]. Despite these advances, existing research in the field of predictive maintenance of aera- tion has limitations. Many studies develop separate models for individual failures without providing a unified framework for detecting multiple failures [19]. The interpretability of the models remains insufficiently explored, with most high-performance algorithms operat-"
+    },
+    {
+      "section": "7",
+      "heading": "PDF p. 3: 1. Introduction (a36d2a94046e43a3:p3:7:46a6ebafd66c)",
+      "pdf_page": 3,
+      "printed_page": "3 of 30",
+      "summary": "ing as black boxes, limiting user confidence and ultimately the adoption of these models by regulations in force [20]. Furthermore, few studies validate predictive maintenance models in standardized reference environments, which obstructs reproducibility and comparisons between studies [21]. To address these gaps, this study proposes a hybrid predictive maintenance frame- work specifically designed for aeration systems in WWTPs. Using Benchmark Simulation Model No. 2 (BSM2), two representative degradation scenarios—acute pressure loss and chronic diffuser fouling—are simulated to generate a comprehensive and labeled dataset. The framework combines RF-based feature selection to identify the most relevant process variables involved in the analysis of aeration systems, LSTM NNs for temporal detection of multiple failures, and Explainable Artificial Intelligence (XAI) techniques, particularly SHapley Additive exPlanations (SHAP), to provide transparent and interpretable predic- tions beyond the black box. Extensive experimental evaluations demonstrate that the proposed model achieves high detection accuracy, effectively distinguishes between differ- ent degradation dynamics, and provides interpretable results that can improve operator decision-making. By developing explainable predictive maintenance strategies based on relevant data, this work contributes to more energy-efficient and reliable WWTPs opera-"
+    },
+    {
+      "section": "8",
+      "heading": "PDF p. 3: 1. Introduction (a36d2a94046e43a3:p3:8:6b09a284014a)",
+      "pdf_page": 3,
+      "printed_page": "3 of 30",
+      "summary": "tions, while promoting sustainable infrastructure management and a potential practical guide for implementing these findings."
+    },
+    {
+      "section": "9",
+      "heading": "PDF p. 3: 2. Theoretical Background and Related Work (a36d2a94046e43a3:p3:9:91b5c1aeadd9)",
+      "pdf_page": 3,
+      "printed_page": "3 of 30",
+      "summary": "2. Theoretical Background and Related Work"
+    },
+    {
+      "section": "10",
+      "heading": "PDF p. 3: 2.1. Aeration Systems and Common Faults (a36d2a94046e43a3:p3:10:d26131e208d7)",
+      "pdf_page": 3,
+      "printed_page": "3 of 30",
+      "summary": "2.1. Aeration Systems and Common Faults Failures in aeration systems rarely manifest as abrupt breakdowns. More commonly, they evolve silently over extended periods, gradually eroding system performance. For example, diffuser fouling develops as biofilms, mineral deposits, or suspended solids slowly accumulate on the diffuser membranes [22]. This buildup progressively reduces OTE, forcing blowers to work harder to maintain DO levels, which in turn drives up energy consumption [23]. Similarly, localized pressure drops often start with minor valve blockages or small leaks in the air distribution network [24]. These seemingly insignificant issues can cause uneven airflow distribution across diffusers, leading to pockets of under- aerated zones in the biological reactors [ 25]. Left unaddressed, such imbalances impair nitrification and denitrification processes, ultimately compromising EQ. One of the main challenges is that these degradations are subtle and nonlinear: early signals are often masked by normal fluctuations in influent load, temperature changes, or sensor noise. Operators typically only notice the problem once performance has deterio- rated enough to trigger alarms or affect compliance with environmental regulations. At that stage, interventions are reactive and often involve emergency repairs or premature component replacement—both costly and disruptive [9,10]. Understanding how these faults develop and interact with plant operations is neces-"
+    },
+    {
+      "section": "11",
+      "heading": "PDF p. 3: 2.1. Aeration Systems and Common Faults (a36d2a94046e43a3:p3:11:dd9a4daacbc2)",
+      "pdf_page": 3,
+      "printed_page": "3 of 30",
+      "summary": "sary for designing predictive maintenance strategies capable of detecting incipient degra- dation long before it causes significant operational or environmental impacts. The most frequently observed faults in aeration systems can be grouped into four main categories. Each has distinct root causes and operational consequences, but diffuser fouling"
+    },
+    {
+      "section": "12",
+      "heading": "PDF p. 3: 2.1. Aeration Systems and Common Faults (a36d2a94046e43a3:p3:12:6a0150d6721b)",
+      "pdf_page": 3,
+      "printed_page": "3 of 30",
+      "summary": "and pressure loss stand out as the most prevalent and energy-intensive issues. Table 1"
+    },
+    {
+      "section": "13",
+      "heading": "PDF p. 3: 2.1. Aeration Systems and Common Faults (a36d2a94046e43a3:p3:13:e28f47649cf2)",
+      "pdf_page": 3,
+      "printed_page": "3 of 30",
+      "summary": "summarizes these fault types, linking them to their common causes and the way they affect process efficiency."
+    },
+    {
+      "section": "14",
+      "heading": "PDF p. 4: 2.1. Aeration Systems and Common Faults (a36d2a94046e43a3:p4:14:ea935396891c)",
+      "pdf_page": 4,
+      "printed_page": "4 of 30",
+      "summary": "Table 1. Common aeration system faults, causes, and operational impacts."
+    },
+    {
+      "section": "15",
+      "heading": "PDF p. 4: 2.1. Aeration Systems and Common Faults (a36d2a94046e43a3:p4:15:a69d74f06a23)",
+      "pdf_page": 4,
+      "printed_page": "4 of 30",
+      "summary": "Fault Type Common Causes Operational Impact Pressure loss [13,14,24] Partial valve blockages; pipeline leaks; uneven airflow Reduced airflow delivery; low DO levels; impaired nitrification Diffuser fouling [13,22–24] Biofilm accumulation; mineral scaling; suspended solids deposits Gradual loss of OTE; increased blower energy demand Mechanical water [11,15,25] Aging or physical damage of blowers, valves, and diffusers Airflow imbalances; increased noise; overall aeration inefficiency Sensor/control failures [12,15,17] Malfunctioning DO sensors or actuators Suboptimal aeration control; indirect deterioration of effluent quality Among these categories, diffuser fouling and pressure loss have the greatest impact on energy usage and operational reliability. Research indicates that timely detection and targeted interventions can reduce aeration energy costs by up to 20% and extend diffuser lifespan by several years [ 26,27]. However, identifying these faults in their early stages remains challenging due to the dynamic nature of wastewater processes and the lack of direct monitoring tools for diffuser conditions."
+    },
+    {
+      "section": "16",
+      "heading": "PDF p. 4: 2.2. Predictive Maintenance in Wastewater Treatment (a36d2a94046e43a3:p4:16:767a309d6119)",
+      "pdf_page": 4,
+      "printed_page": "4 of 30",
+      "summary": "2.2. Predictive Maintenance in Wastewater Treatment Maintenance in WWTPs has traditionally been reactive or preventive—operators ei- ther repair equipment after it fails or replace components based on fixed schedules [ 9]. While these strategies can prevent catastrophic breakdowns, they are inherently ineffi- cient: unexpected faults disrupt operations, and scheduled maintenance often results in unnecessary interventions and inflated costs. Predictive maintenance offers a different path. Instead of waiting for failures or replacing parts prematurely, it uses real-time sensor data, process simulations, and ML models to detect early signs of degradation and schedule interventions only when they are"
+    },
+    {
+      "section": "17",
+      "heading": "PDF p. 4: 2.2. Predictive Maintenance in Wastewater Treatment (a36d2a94046e43a3:p4:17:b1a409c51577)",
+      "pdf_page": 4,
+      "printed_page": "4 of 30",
+      "summary": "truly needed. Table 2 compares the key characteristics of these maintenance approaches."
+    },
+    {
+      "section": "18",
+      "heading": "PDF p. 4: 2.2. Predictive Maintenance in Wastewater Treatment (a36d2a94046e43a3:p4:18:9ad07bf4afc5)",
+      "pdf_page": 4,
+      "printed_page": "4 of 30",
+      "summary": "Table 2. Comparison of traditional and predictive maintenance strategies in WWTPs."
+    },
+    {
+      "section": "19",
+      "heading": "PDF p. 4: 2.2. Predictive Maintenance in Wastewater Treatment (a36d2a94046e43a3:p4:19:7669b2b9ba89)",
+      "pdf_page": 4,
+      "printed_page": "4 of 30",
+      "summary": "Strategy Description Advantages Limitations Reactive [9,19] Repairs only after equipment failure Simple implementation; no upfront monitoring costs High unplanned downtime; environmental compliance risks Preventive [9,21] Scheduled inspections and replacements Reduced catastrophic failures; predictable maintenance Over-maintenance; higher operational costs Predictive [10,17,20] Uses sensors and models to forecast degradation Optimized scheduling; early fault detection; energy savings [26] Requires monitoring infrastructure and advanced data-driven models"
+    },
+    {
+      "section": "20",
+      "heading": "PDF p. 5: 2.2. Predictive Maintenance in Wastewater Treatment (a36d2a94046e43a3:p5:20:9ebd954be2bc)",
+      "pdf_page": 5,
+      "printed_page": "5 of 30",
+      "summary": "Shifting from reactive or preventive approaches to predictive maintenance represents more than just a technological upgrade—it changes how operators think about reliability. Predictive strategies continuously adapt to actual equipment conditions rather than relying on static schedules. For aeration systems, this means detecting fouling or pressure losses before they significantly affect OTE, allowing maintenance teams to intervene early, reduce downtime, and avoid unnecessary energy waste [28]. Current Applications in WWTPs and Research Gaps Recent research has shown promising results for predictive maintenance in various components of WWTPs. For example, vibration and electrical current monitoring have been used to detect bearing wear in pumps and motors [29,30], while data-driven diagnostics have identified mechanical imbalances in blowers and compressors [29,31]. Instrumentation and control systems have benefited from predictive sensor calibration and actuator fault detection [32,33]. While efforts to predict aeration system failures are under development, they remain less advanced. Studies have estimated diffuser fouling rates by analyzing DO patterns and Qair distribution [14], laying the foundation for more sophisticated models. However, most current approaches still rely on static thresholds or simple statistical methods that fail to capture the nonlinear and time-dependent degradation observed in real-world operations [12,20]."
+    },
+    {
+      "section": "21",
+      "heading": "PDF p. 5: 2.2. Predictive Maintenance in Wastewater Treatment (a36d2a94046e43a3:p5:21:3c92e8229da2)",
+      "pdf_page": 5,
+      "printed_page": "5 of 30",
+      "summary": "Although these studies mark significant progress toward predictive maintenance in WWTPs, they also highlight the absence of comprehensive and unified solutions for managing concurrent faults and complex temporal dynamics. Section 2.5 details these research gaps and introduces our proposed framework."
+    },
+    {
+      "section": "22",
+      "heading": "PDF p. 5: 2.3. Machine Learning and Deep Learning Applications (a36d2a94046e43a3:p5:22:d73976f5323e)",
+      "pdf_page": 5,
+      "printed_page": "5 of 30",
+      "summary": "2.3. Machine Learning and Deep Learning Applications With the increasing availability of high-frequency sensor data and modern SCADA systems, WWTPs are entering a new era of digital process monitoring. These technologies enable continuous tracking of a wide range of process variables and the detection of subtle patterns that were previously invisible to operators. Traditional fault detection techniques—manual thresholds or basic statistical analyses— struggle to keep pace with the highly nonlinear and dynamic behavior of biological treat- ment processes [ 21]. As a result, many early-warning opportunities are missed, and maintenance remains reactive rather than proactive. ML methods, such as decision trees and ensemble techniques, have begun to fill this gap. They can process multivariate data streams and detect anomalies with much greater sensitivity than conventional approaches. However, most of these models focus on static snapshots of the process. They are less effective when degradation occurs over time, as in the case of gradual fouling of diffusers, or when sudden failures such as pressure drops need to be distinguished from normal fluctuations. DL approaches address this challenge by modeling temporal dynamics directly. Re- current Neural Networks (RNNs), and particularly LSTM architectures, are well suited for learning patterns from time-series data, capturing both short-term events and long-"
+    },
+    {
+      "section": "23",
+      "heading": "PDF p. 5: 2.3. Machine Learning and Deep Learning Applications (a36d2a94046e43a3:p5:23:d4e68f79dde5)",
+      "pdf_page": 5,
+      "printed_page": "5 of 30",
+      "summary": "term degradation trends. When combined with feature selection methods such as RF, these models create a hybrid solution that balances predictive accuracy, robustness, and computational efficiency [34]. This interconnection is especially relevant for predictive maintenance in aeration systems, where datasets are high-dimensional, process dynamics are time-dependent, and reliable early detection of failures can significantly reduce energy costs and improve operational stability."
+    },
+    {
+      "section": "24",
+      "heading": "PDF p. 6: 2.3.1. Random Forest (RF) for Feature Selection (a36d2a94046e43a3:p6:24:14711780b8fc)",
+      "pdf_page": 6,
+      "printed_page": "6 of 30",
+      "summary": "2.3.1. Random Forest (RF) for Feature Selection RF has become a practical choice for handling the complexity of WWTP datasets because instead of relying on a single decision tree, RF builds an ensemble of trees, each trained on a slightly different subset of the data. At every split, it considers only a random selection of features, which reduces overfitting and improves robustness. The final predic- tion is obtained through majority voting across all trees, making RF particularly effective in noisy, high-dimensional environments like aeration systems [35]. What makes RF especially valuable for predictive maintenance is not just its classification power, but its ability to highlight which variables matter most. As the model trains, it quantifies the contribution of each feature by measuring how much it decreases classification uncertainty across the ensemble. This produces a ranked list of feature importance scores that allows engineers and data scientists to focus on the variables that truly influence system’s health [35]. In our approach, we use RF as a preprocessing step to reduce data dimensionality before training the more computationally demanding LSTM network. By filtering out redundant or weakly informative variables, we make temporal modeling more efficient while preserving predictive accuracy [36]."
+    },
+    {
+      "section": "25",
+      "heading": "PDF p. 6: 2.3.1. Random Forest (RF) for Feature Selection (a36d2a94046e43a3:p6:25:f85ceb22c9ef)",
+      "pdf_page": 6,
+      "printed_page": "6 of 30",
+      "summary": "Figure 1 illustrates this dual role of RF:"
+    },
+    {
+      "section": "26",
+      "heading": "PDF p. 6: 2.3.1. Random Forest (RF) for Feature Selection (a36d2a94046e43a3:p6:26:6fa16e0f0685)",
+      "pdf_page": 6,
+      "printed_page": "6 of 30",
+      "summary": "• Figure 1a shows the ensemble working as a classifier, combining multiple decision"
+    },
+    {
+      "section": "27",
+      "heading": "PDF p. 6: 2.3.1. Random Forest (RF) for Feature Selection (a36d2a94046e43a3:p6:27:6eec22202e77)",
+      "pdf_page": 6,
+      "printed_page": "6 of 30",
+      "summary": "trees into a final decision (healthy vs. faulty)."
+    },
+    {
+      "section": "28",
+      "heading": "PDF p. 6: 2.3.1. Random Forest (RF) for Feature Selection (a36d2a94046e43a3:p6:28:0e4132a4a998)",
+      "pdf_page": 6,
+      "printed_page": "6 of 30",
+      "summary": "• Figure 1b depicts how RF evaluates and ranks feature importance, providing the founda-"
+    },
+    {
+      "section": "29",
+      "heading": "PDF p. 6: 2.3.1. Random Forest (RF) for Feature Selection (a36d2a94046e43a3:p6:29:42def591970a)",
+      "pdf_page": 6,
+      "printed_page": "6 of 30",
+      "summary": "tion for selecting the most relevant inputs for our LSTM-based temporal fault detection."
+    },
+    {
+      "section": "30",
+      "heading": "PDF p. 6: 2.3.1. Random Forest (RF) for Feature Selection (a36d2a94046e43a3:p6:30:aec932ec2dd4)",
+      "pdf_page": 6,
+      "printed_page": "6 of 30",
+      "summary": "Figure 1. Conceptual architecture of the RF model used in this study: ( a) ensemble-based classifi-"
+    },
+    {
+      "section": "31",
+      "heading": "PDF p. 6: 2.3.1. Random Forest (RF) for Feature Selection (a36d2a94046e43a3:p6:31:d33d416af01b)",
+      "pdf_page": 6,
+      "printed_page": "6 of 30",
+      "summary": "cation of system states; ( b) feature importance analysis guiding variable selection for subsequent LSTM modeling."
+    },
+    {
+      "section": "32",
+      "heading": "PDF p. 6: 2.3.2. Long Short-Term Memory (LSTM) Networks (a36d2a94046e43a3:p6:32:214aa149a218)",
+      "pdf_page": 6,
+      "printed_page": "6 of 30",
+      "summary": "2.3.2. Long Short-Term Memory (LSTM) Networks While many ML models can detect faults based on static snapshots of process data, aeration system degradations often develop gradually and require temporal context to be recognized early. This is where LSTM networks have become essential in our study. LSTMs are a variant of RNNs designed specifically to handle long sequences of data without losing important information. Traditional RNNs tend to forget earlier signals due to vanishing or exploding gradients during training, which limits their ability to model long-term dependencies. LSTMs solve this by introducing memory cells equipped with"
+    },
+    {
+      "section": "33",
+      "heading": "PDF p. 6: 2.3.2. Long Short-Term Memory (LSTM) Networks (a36d2a94046e43a3:p6:33:8727dc1d8758)",
+      "pdf_page": 6,
+      "printed_page": "6 of 30",
+      "summary": "gating mechanisms that decide (Figure 2):"
+    },
+    {
+      "section": "34",
+      "heading": "PDF p. 6: 2.3.2. Long Short-Term Memory (LSTM) Networks (a36d2a94046e43a3:p6:34:c4d3203918ec)",
+      "pdf_page": 6,
+      "printed_page": "6 of 30",
+      "summary": "• What new information to store (input gate). • What to discard as irrelevant noise (forget gate). • What to reveal as output for the next layer (output gate) [37]."
+    },
+    {
+      "section": "35",
+      "heading": "PDF p. 7: 2.3.2. Long Short-Term Memory (LSTM) Networks (a36d2a94046e43a3:p7:35:eb3718ea4082)",
+      "pdf_page": 7,
+      "printed_page": "7 of 30",
+      "summary": "This architecture allows LSTMs to maintain a running memory of relevant process dy- namics, making them particularly effective for WWTP applications where fouling, pressure loss, and other faults can evolve slowly over hours or even days [38]. In our framework, the LSTM network uses sequences of selected process variables (identified by RF) and processes them through a chain of interconnected memory cells. At each timestep, the network updates its internal state, learning to distinguish between nor- mal fluctuations and patterns that signal emerging faults. The final output layer translates this temporal understanding into probabilities for each fault type, enabling early detection and timely maintenance interventions."
+    },
+    {
+      "section": "36",
+      "heading": "PDF p. 7: 2.3.2. Long Short-Term Memory (LSTM) Networks (a36d2a94046e43a3:p7:36:9906750cde61)",
+      "pdf_page": 7,
+      "printed_page": "7 of 30",
+      "summary": "Figure 2. Structure of the LSTM network used for time-series fault detection: sequential memory"
+    },
+    {
+      "section": "37",
+      "heading": "PDF p. 7: 2.3.2. Long Short-Term Memory (LSTM) Networks (a36d2a94046e43a3:p7:37:c8b0f517ff69)",
+      "pdf_page": 7,
+      "printed_page": "7 of 30",
+      "summary": "cells with gating mechanisms feed into a dense output layer for binary or multi-label classification of pressure loss and diffuser fouling faults."
+    },
+    {
+      "section": "38",
+      "heading": "PDF p. 7: 2.4. Explainable AI in Environmental Engineering (a36d2a94046e43a3:p7:38:6738665a1bc9)",
+      "pdf_page": 7,
+      "printed_page": "7 of 30",
+      "summary": "2.4. Explainable AI in Environmental Engineering As predictive maintenance frameworks in WWTPs grow more sophisticated, a re- curring challenge has emerged: most high-performing models are difficult to interpret. Deep neural networks (DNNs), in particular, often act as black boxes, providing accurate predictions without clear reasoning. In safety-critical operations such as WWTP , this lack of transparency can be a significant barrier. Operators need to understand why a fault is predicted before making costly maintenance decisions [20,39]. XAI offers a way to bridge this gap by tracing the logic behind model decisions and showing how different process variables contribute to a predicted fault."
+    },
+    {
+      "section": "39",
+      "heading": "PDF p. 7: 2.4.1. SHapley Additive exPlanations (SHAP) (a36d2a94046e43a3:p7:39:8032411e332c)",
+      "pdf_page": 7,
+      "printed_page": "7 of 30",
+      "summary": "2.4.1. SHapley Additive exPlanations (SHAP) Among the various XAI approaches, SHAP has become a practical tool for interpreting ML models in environmental engineering [40]. Based on cooperative game theory, SHAP"
+    },
+    {
+      "section": "40",
+      "heading": "PDF p. 8: 2.4.1. SHapley Additive exPlanations (SHAP) (a36d2a94046e43a3:p8:40:9b342aaa61fc)",
+      "pdf_page": 8,
+      "printed_page": "8 of 30",
+      "summary": "calculates how much each input variable pushes a model’s prediction toward a fault or a healthy state. This results in feature-importance values that are not only globally consistent but also specific to each individual prediction [41]."
+    },
+    {
+      "section": "41",
+      "heading": "PDF p. 8: 2.4.1. SHapley Additive exPlanations (SHAP) (a36d2a94046e43a3:p8:41:32c183e6c22d)",
+      "pdf_page": 8,
+      "printed_page": "8 of 30",
+      "summary": "For a given feature i, the SHAP value φi quantifies its contribution to the difference"
+    },
+    {
+      "section": "42",
+      "heading": "PDF p. 8: 2.4.1. SHapley Additive exPlanations (SHAP) (a36d2a94046e43a3:p8:42:85136aeb1cfa)",
+      "pdf_page": 8,
+      "printed_page": "8 of 30",
+      "summary": "between the model’s prediction for a specific instance and the average prediction over the entire dataset (baseline). The SHAP value is defined as [40] (p. 3):"
+    },
+    {
+      "section": "43",
+      "heading": "PDF p. 8: 2.4.1. SHapley Additive exPlanations (SHAP) (a36d2a94046e43a3:p8:43:738cf27880b5)",
+      "pdf_page": 8,
+      "printed_page": "8 of 30",
+      "summary": "φi = ∑S⊆F\\{i}"
+    },
+    {
+      "section": "44",
+      "heading": "PDF p. 8: 2.4.1. SHapley Additive exPlanations (SHAP) (a36d2a94046e43a3:p8:44:08c47f208dc6)",
+      "pdf_page": 8,
+      "printed_page": "8 of 30",
+      "summary": "|S|!(|F| − |S| − 1)!"
+    },
+    {
+      "section": "45",
+      "heading": "PDF p. 8: 2.4.1. SHapley Additive exPlanations (SHAP) (a36d2a94046e43a3:p8:45:cd05717a421a)",
+      "pdf_page": 8,
+      "printed_page": "8 of 30",
+      "summary": "|F|! [ f (S ∪ {i}) − f (S)] (1)"
+    },
+    {
+      "section": "46",
+      "heading": "PDF p. 8: 2.4.1. SHapley Additive exPlanations (SHAP) (a36d2a94046e43a3:p8:46:76f43ba3a382)",
+      "pdf_page": 8,
+      "printed_page": "8 of 30",
+      "summary": "where F is the full set of features, S is a subset of features excluding i, and f (S) is the model’s output using only the features in subset S. This formula fairly distributes the prediction difference among all features by evaluat- ing their contributions across every possible subset of variables. Importantly, SHAP guarantees the following properties:"
+    },
+    {
+      "section": "47",
+      "heading": "PDF p. 8: 1. Additivity: The sum of all SHAP values equals the deviation of the prediction from (a36d2a94046e43a3:p8:47:89d147b03712)",
+      "pdf_page": 8,
+      "printed_page": "8 of 30",
+      "summary": "1. Additivity: The sum of all SHAP values equals the deviation of the prediction from the baseline [40]:"
+    },
+    {
+      "section": "48",
+      "heading": "PDF p. 8: 1. Additivity: The sum of all SHAP values equals the deviation of the prediction from (a36d2a94046e43a3:p8:48:fec145e894dd)",
+      "pdf_page": 8,
+      "printed_page": "8 of 30",
+      "summary": "f (x) − E[ f (X)] = ∑"
+    },
+    {
+      "section": "49",
+      "heading": "PDF p. 8: 1. Additivity: The sum of all SHAP values equals the deviation of the prediction from (a36d2a94046e43a3:p8:49:08f271887ce9)",
+      "pdf_page": 8,
+      "printed_page": "8 of 30",
+      "summary": "M"
+    },
+    {
+      "section": "50",
+      "heading": "PDF p. 8: 1. Additivity: The sum of all SHAP values equals the deviation of the prediction from (a36d2a94046e43a3:p8:50:d8f040ae4056)",
+      "pdf_page": 8,
+      "printed_page": "8 of 30",
+      "summary": "i=1 φi (2)"
+    },
+    {
+      "section": "51",
+      "heading": "PDF p. 8: 2. Consistency: Each feature’s importance is contextualized within all possible feature (a36d2a94046e43a3:p8:51:330d2b749d6b)",
+      "pdf_page": 8,
+      "printed_page": "8 of 30",
+      "summary": "2. Consistency: Each feature’s importance is contextualized within all possible feature interactions, ensuring a consistent and unbiased explanation."
+    },
+    {
+      "section": "52",
+      "heading": "PDF p. 8: 2.4.2. Interpreting SHAP Plots (a36d2a94046e43a3:p8:52:63125066a1ae)",
+      "pdf_page": 8,
+      "printed_page": "8 of 30",
+      "summary": "2.4.2. Interpreting SHAP Plots The SHAP framework produces intuitive visualizations that clarify how input features col-"
+    },
+    {
+      "section": "53",
+      "heading": "PDF p. 8: 2.4.2. Interpreting SHAP Plots (a36d2a94046e43a3:p8:53:bc35bb821995)",
+      "pdf_page": 8,
+      "printed_page": "8 of 30",
+      "summary": "lectively lead to a given model prediction. Figure 3 illustrates a SHAP waterfall plot explaining"
+    },
+    {
+      "section": "54",
+      "heading": "PDF p. 8: 2.4.2. Interpreting SHAP Plots (a36d2a94046e43a3:p8:54:415c53ca3786)",
+      "pdf_page": 8,
+      "printed_page": "8 of 30",
+      "summary": "a single prediction step by step. Starting from the baseline model outputE[f(X)]= 0.43, each"
+    },
+    {
+      "section": "55",
+      "heading": "PDF p. 8: 2.4.2. Interpreting SHAP Plots (a36d2a94046e43a3:p8:55:e9c901f9e29b)",
+      "pdf_page": 8,
+      "printed_page": "8 of 30",
+      "summary": "feature’s contribution is sequentially added (red, increasing fault likelihood) or subtracted (blue,"
+    },
+    {
+      "section": "56",
+      "heading": "PDF p. 8: 2.4.2. Interpreting SHAP Plots (a36d2a94046e43a3:p8:56:85bd81888214)",
+      "pdf_page": 8,
+      "printed_page": "8 of 30",
+      "summary": "decreasing fault likelihood) until the final outputf(x) = 0.76 is reached."
+    },
+    {
+      "section": "57",
+      "heading": "PDF p. 8: 2.4.2. Interpreting SHAP Plots (a36d2a94046e43a3:p8:57:10d07f7012e1)",
+      "pdf_page": 8,
+      "printed_page": "8 of 30",
+      "summary": "Figure 3. SHAP waterfall plot for a WWTP fault prediction. Positive contributions (red) increase the"
+    },
+    {
+      "section": "58",
+      "heading": "PDF p. 8: 2.4.2. Interpreting SHAP Plots (a36d2a94046e43a3:p8:58:4c593f6e5874)",
+      "pdf_page": 8,
+      "printed_page": "8 of 30",
+      "summary": "likelihood of predicting a fault, while negative contributions (blue) shift the output toward a healthy system state. Starting from the baseline value E[f(X)], the contributions are applied sequentially to reach the final model prediction f(x). This representation helps to identify which variables, at specific time steps, most strongly influence the model’s output. For sequential models such as LSTM networks,"
+    },
+    {
+      "section": "59",
+      "heading": "PDF p. 9: 2.4.2. Interpreting SHAP Plots (a36d2a94046e43a3:p9:59:a151607e4952)",
+      "pdf_page": 9,
+      "printed_page": "9 of 30",
+      "summary": "SHAP can also capture temporal dynamics, attributing importance not only to specific variables but also to their historical values [42,43]. This interpretability is particularly valuable in WWTP operations, as it enables opera- tors to trace which variables and historical conditions most strongly drive fault predictions. Such insights support informed maintenance scheduling, process adjustments, and overall system reliability, fostering greater confidence in deploying AI-driven predictive mainte- nance solutions."
+    },
+    {
+      "section": "60",
+      "heading": "PDF p. 9: 2.5. Summary of Research Gaps and Study Contribution (a36d2a94046e43a3:p9:60:4a7bf6cb41bc)",
+      "pdf_page": 9,
+      "printed_page": "9 of 30",
+      "summary": "2.5. Summary of Research Gaps and Study Contribution"
+    },
+    {
+      "section": "61",
+      "heading": "PDF p. 9: 2.5.1. Identified Research Gaps (a36d2a94046e43a3:p9:61:f71bc6226197)",
+      "pdf_page": 9,
+      "printed_page": "9 of 30",
+      "summary": "2.5.1. Identified Research Gaps Although predictive maintenance has advanced significantly in recent years, several critical research gaps remain unaddressed in the context of aeration systems within WWTPs. A primary limitation is the scarcity of real-world datasets containing labeled fault events. Equipment failures are relatively rare and complex, leading many studies to rely on isolated scenarios or synthetic data that may not fully represent operational conditions [44]. Another significant challenge is the inability of many existing approaches to detect multiple faults simultaneously. Separate models are typically developed for each degrada- tion mode, which complicates deployment and limits their effectiveness when different faults overlap or occur concurrently. Furthermore, traditional predictive maintenance models often lack temporal modeling capabilities. By relying primarily on instantaneous sensor measurements or manually engineered features, these models struggle to capture long-term degradation dynamics, particularly in the case of chronic diffuser fouling. Lastly, there is a notable gap in benchmarked, reproducible validation. Few predictive maintenance frameworks have been systematically tested using standardized simulation platforms such as the BSM2, making it difficult to compare results across studies and validate proposed methodologies under controlled, repeatable conditions [45]."
+    },
+    {
+      "section": "62",
+      "heading": "PDF p. 9: 2.5.2. Contributions of This Study (a36d2a94046e43a3:p9:62:6ddbd03438f6)",
+      "pdf_page": 9,
+      "printed_page": "9 of 30",
+      "summary": "2.5.2. Contributions of This Study This study addresses these research gaps by introducing a hybrid, explainable predic- tive maintenance framework for aeration systems, with the following novel contributions:"
+    },
+    {
+      "section": "63",
+      "heading": "PDF p. 9: 1. Comprehensive fault scenarios: Development of a labeled dataset using BSM2, simu- (a36d2a94046e43a3:p9:63:596da0339862)",
+      "pdf_page": 9,
+      "printed_page": "9 of 30",
+      "summary": "1. Comprehensive fault scenarios: Development of a labeled dataset using BSM2, simu- lating both acute pressure loss and chronic diffuser fouling—two of the most prevalent and impactful aeration system faults."
+    },
+    {
+      "section": "64",
+      "heading": "PDF p. 9: 2. Hybrid modeling approach: Integration of RF-based feature selection and LSTM NNs (a36d2a94046e43a3:p9:64:7fedb04156b4)",
+      "pdf_page": 9,
+      "printed_page": "9 of 30",
+      "summary": "2. Hybrid modeling approach: Integration of RF-based feature selection and LSTM NNs to capture both variable importance and temporal degradation patterns."
+    },
+    {
+      "section": "65",
+      "heading": "PDF p. 9: 3. Unified multi-label classification: A single model capable of detecting multiple fault (a36d2a94046e43a3:p9:65:1e4ff6a7f956)",
+      "pdf_page": 9,
+      "printed_page": "9 of 30",
+      "summary": "3. Unified multi-label classification: A single model capable of detecting multiple fault types simultaneously, improving scalability and efficiency compared to independent binary classifiers."
+    },
+    {
+      "section": "66",
+      "heading": "PDF p. 9: 4. XAI integration: Use of SHAP to provide both global and local interpretability, en- (a36d2a94046e43a3:p9:66:120e58558cd1)",
+      "pdf_page": 9,
+      "printed_page": "9 of 30",
+      "summary": "4. XAI integration: Use of SHAP to provide both global and local interpretability, en- abling operators to understand and trust model predictions while supporting action- able maintenance decisions. In summary, this study advances the field by combining data-driven temporal mod- eling, feature selection, and XAI within a unified predictive maintenance framework, enhancing both fault detection accuracy and operational transparency."
+    },
+    {
+      "section": "67",
+      "heading": "PDF p. 9: 3. Materials and Methods (a36d2a94046e43a3:p9:67:fe46959e752a)",
+      "pdf_page": 9,
+      "printed_page": "9 of 30",
+      "summary": "3. Materials and Methods"
+    },
+    {
+      "section": "68",
+      "heading": "PDF p. 9: 3.1. Benchmark Simulation Model No. 2 (BSM2) (a36d2a94046e43a3:p9:68:8b145ffc3da8)",
+      "pdf_page": 9,
+      "printed_page": "9 of 30",
+      "summary": "3.1. Benchmark Simulation Model No. 2 (BSM2) To develop and test our predictive maintenance framework, we used the BSM2 as a controlled environment for generating representative process data. Developed by the"
+    },
+    {
+      "section": "69",
+      "heading": "PDF p. 10: 3.1. Benchmark Simulation Model No. 2 (BSM2) (a36d2a94046e43a3:p10:69:eb3991ccfe2b)",
+      "pdf_page": 10,
+      "printed_page": "10 of 30",
+      "summary": "International Water Association (IWA), BSM2 is widely recognized as the reference platform for evaluating process control, optimization strategies, and fault detection methods in biological WWTPs [46]. BSM2 captures the full complexity of a municipal WWTP operating under biological nutrient removal (BNR) processes. It models interconnected biological reactors, secondary clarifiers, recirculation streams, sensors, and actuators, reflecting the dynamics and vari- ability seen in real plants [47]. Detailed biochemical models describe carbon, nitrogen, and phosphorus removal, while disturbance models inject realistic influent fluctuations. This makes BSM2 particularly suitable for studying long-term operational behavior and testing advanced maintenance strategies under reproducible conditions [48]. Within the network of aerated and anoxic reactors, Reactor 5 was selected as the target tank for simulating aeration system degradation. This choice was made because Reactor 5 plays a critical role in maintaining DO levels for nitrification, directly influencing overall nitrogen removal efficiency [2,7]."
+    },
+    {
+      "section": "70",
+      "heading": "PDF p. 10: 3.2. Degradation Scenarios (a36d2a94046e43a3:p10:70:f7e9e68a2cec)",
+      "pdf_page": 10,
+      "printed_page": "10 of 30",
+      "summary": "3.2. Degradation Scenarios To mimic real operational challenges and capture different degradation dynamics, we"
+    },
+    {
+      "section": "71",
+      "heading": "PDF p. 10: 3.2. Degradation Scenarios (a36d2a94046e43a3:p10:71:afa8586e3c6f)",
+      "pdf_page": 10,
+      "printed_page": "10 of 30",
+      "summary": "introduced two common fault scenarios (Figure 4) by adjusting the local oxygen transfer"
+    },
+    {
+      "section": "72",
+      "heading": "PDF p. 10: 3.2. Degradation Scenarios (a36d2a94046e43a3:p10:72:b9b7f089f298)",
+      "pdf_page": 10,
+      "printed_page": "10 of 30",
+      "summary": "coefficient (KLa) in Reactor 5: • Acute pressure loss, representing sudden restrictions in airflow, • Chronic diffuser fouling, capturing progressive loss of aeration efficiency. From these simulations, we collected high-frequency measurements of KLa, Qair, DO, nitrate/nitrite concentrations (SNO), and other relevant variables. By modeling both types, the dataset ensured a comprehensive evaluation of the predictive maintenance framework under diverse operational conditions."
+    },
+    {
+      "section": "73",
+      "heading": "PDF p. 10: 3.2. Degradation Scenarios (a36d2a94046e43a3:p10:73:b59ace6c7b4c)",
+      "pdf_page": 10,
+      "printed_page": "10 of 30",
+      "summary": "Figure 4. Simulated aeration system degradation scenarios: ( a) Pressure loss fault with sudden"
+    },
+    {
+      "section": "74",
+      "heading": "PDF p. 10: 3.2. Degradation Scenarios (a36d2a94046e43a3:p10:74:db75f9f5b360)",
+      "pdf_page": 10,
+      "printed_page": "10 of 30",
+      "summary": "stepwise decrease in KLa; (b) Diffuser fouling fault with gradual KLa degradation due to biofilm and clogging."
+    },
+    {
+      "section": "75",
+      "heading": "PDF p. 10: 3.2.1. Pressure Loss (a36d2a94046e43a3:p10:75:60a5fb958c2f)",
+      "pdf_page": 10,
+      "printed_page": "10 of 30",
+      "summary": "3.2.1. Pressure Loss Pressure loss faults are typically caused by partial valve blockages, leaks, or uneven airflow distribution. This fault was simulated as a stepwise decrease in KLa, introduced at 30% of the simulation timeline. The scenario was characterized by the following: • A sudden reduction of 30–50% from the nominal KLa value, persisting until the end of the simulation; • An immediate drop in DO concentrations inside the reactor and at the outlet (SOout); • A noticeable decrease in estimated Qair; • Temporary disturbances in nitrification efficiency, increasing SNOout."
+    },
+    {
+      "section": "76",
+      "heading": "PDF p. 11: 3.2.1. Pressure Loss (a36d2a94046e43a3:p11:76:3a4c794b758d)",
+      "pdf_page": 11,
+      "printed_page": "11 of 30",
+      "summary": "This setup models acute degradation, as observed in Figure 4a, where operational"
+    },
+    {
+      "section": "77",
+      "heading": "PDF p. 11: 3.2.1. Pressure Loss (a36d2a94046e43a3:p11:77:730c2ab1b9d1)",
+      "pdf_page": 11,
+      "printed_page": "11 of 30",
+      "summary": "conditions deteriorate rapidly and can compromise treatment performance if not de- tected promptly."
+    },
+    {
+      "section": "78",
+      "heading": "PDF p. 11: 3.2.2. Fouling (a36d2a94046e43a3:p11:78:ebe95421bc63)",
+      "pdf_page": 11,
+      "printed_page": "11 of 30",
+      "summary": "3.2.2. Fouling Diffuser fouling occurs gradually due to biofilm accumulation, mineral scaling, or particulate clogging, reducing oxygen transfer efficiency over time. The fault was simulated as a progressive decrease in KLa, beginning at 10% of the simulation period. Key characteristics included: • A linear or sigmoidal degradation profile with a 5–10% reduction per 24 h, reaching up to a 40% decrease from nominal; • A slow but steady decline in DO concentration; • Increased Qair demand to compensate for oxygen transfer losses; • Altered effluent SNOout levels, reflecting reduced biological treatment performance."
+    },
+    {
+      "section": "79",
+      "heading": "PDF p. 11: 3.2.2. Fouling (a36d2a94046e43a3:p11:79:5afa66692591)",
+      "pdf_page": 11,
+      "printed_page": "11 of 30",
+      "summary": "Figure 4b represents chronic degradation, which is more difficult to detect early with"
+    },
+    {
+      "section": "80",
+      "heading": "PDF p. 11: 3.2.2. Fouling (a36d2a94046e43a3:p11:80:542658f31d43)",
+      "pdf_page": 11,
+      "printed_page": "11 of 30",
+      "summary": "conventional maintenance strategies. The magnitudes and temporal profiles used to manipulate KLa were calibrated to align with full-scale observations. The 30–50% step decrease for acute pressure loss replicates partial valve blockages reported to immediately reduce blower airflow by 25–45% [23]. For"
+    },
+    {
+      "section": "81",
+      "heading": "PDF p. 11: 3.2.2. Fouling (a36d2a94046e43a3:p11:81:83e1543ca09c)",
+      "pdf_page": 11,
+      "printed_page": "11 of 30",
+      "summary": "fouling, a gradual 5–10% daily decline in KLa (cumulative 35–40% loss over 7–10 days)"
+    },
+    {
+      "section": "82",
+      "heading": "PDF p. 11: 3.2.2. Fouling (a36d2a94046e43a3:p11:82:166ed4d63233)",
+      "pdf_page": 11,
+      "printed_page": "11 of 30",
+      "summary": "reflects the biofilm and mineral scaling processes documented in long-term diffuser au- dits [13]. In both cases, the simulated impacts on effluent DO and SNO closely matched field measurements, confirming that the chosen parameterizations realistically reproduce degradation trajectories observed in WWTP operations."
+    },
+    {
+      "section": "83",
+      "heading": "PDF p. 11: 3.3. Soft Sensor and Label Generation (a36d2a94046e43a3:p11:83:925f6d4f2ba6)",
+      "pdf_page": 11,
+      "printed_page": "11 of 30",
+      "summary": "3.3. Soft Sensor and Label Generation The accurate generation of fault labels is also an important step for supervised learning in predictive maintenance applications. Manual labeling is impractical in large-scale WWTPs due to the continuous nature of operations and the difficulty of visually identifying early-stage degradation. To overcome this limitation, we designed a soft sensor as a virtual estimator of Qair, that automatically infers the health state of the aeration system based on measurable process variables. This approach enables scalable and reproducible labeling of simulated data without human intervention. The soft sensor primarily uses the local KLa, a fundamental parameter describing the efficiency of gas transfer between the aeration diffusers and the liquid phase. As diffusers degrade through fouling or when pressure loss occurs, the effective KLa decreases significantly, making it a strong indicator of diffuser health. The normalized OTE is computed as:"
+    },
+    {
+      "section": "84",
+      "heading": "PDF p. 11: 3.3. Soft Sensor and Label Generation (a36d2a94046e43a3:p11:84:f428e0abd0fd)",
+      "pdf_page": 11,
+      "printed_page": "11 of 30",
+      "summary": "KLa,norm (t) = KLa(t) − KLa,min"
+    },
+    {
+      "section": "85",
+      "heading": "PDF p. 11: 3.3. Soft Sensor and Label Generation (a36d2a94046e43a3:p11:85:ed3decff4d2f)",
+      "pdf_page": 11,
+      "printed_page": "11 of 30",
+      "summary": "KLa,nominal − KLa,min"
+    },
+    {
+      "section": "86",
+      "heading": "PDF p. 11: 3.3. Soft Sensor and Label Generation (a36d2a94046e43a3:p11:86:60ebc63b9502)",
+      "pdf_page": 11,
+      "printed_page": "11 of 30",
+      "summary": ", 0 ≤ KLa,norm (t) ≤ 1 (3)"
+    },
+    {
+      "section": "87",
+      "heading": "PDF p. 11: 3.3. Soft Sensor and Label Generation (a36d2a94046e43a3:p11:87:d26c29027771)",
+      "pdf_page": 11,
+      "printed_page": "11 of 30",
+      "summary": "This normalized value is then used to estimate the expected Qair:"
+    },
+    {
+      "section": "88",
+      "heading": "PDF p. 11: 3.3. Soft Sensor and Label Generation (a36d2a94046e43a3:p11:88:06363538a019)",
+      "pdf_page": 11,
+      "printed_page": "11 of 30",
+      "summary": "ˆQair(t) =Qair,nominal ·KLa,norm (t) (4)"
+    },
+    {
+      "section": "89",
+      "heading": "PDF p. 11: 3.3. Soft Sensor and Label Generation (a36d2a94046e43a3:p11:89:c5dac6d161f0)",
+      "pdf_page": 11,
+      "printed_page": "11 of 30",
+      "summary": "To account for operational variability, a baseline Qair is calculated from the first 96 timesteps of each simulation, representing healthy operating conditions:"
+    },
+    {
+      "section": "90",
+      "heading": "PDF p. 11: 3.3. Soft Sensor and Label Generation (a36d2a94046e43a3:p11:90:9f078ed2f297)",
+      "pdf_page": 11,
+      "printed_page": "11 of 30",
+      "summary": "Qair = 1"
+    },
+    {
+      "section": "91",
+      "heading": "PDF p. 11: 3.3. Soft Sensor and Label Generation (a36d2a94046e43a3:p11:91:0b5738a3c452)",
+      "pdf_page": 11,
+      "printed_page": "11 of 30",
+      "summary": "96∑"
+    },
+    {
+      "section": "92",
+      "heading": "PDF p. 11: 3.3. Soft Sensor and Label Generation (a36d2a94046e43a3:p11:92:35d8a879e1c1)",
+      "pdf_page": 11,
+      "printed_page": "11 of 30",
+      "summary": "t=1"
+    },
+    {
+      "section": "93",
+      "heading": "PDF p. 11: 3.3. Soft Sensor and Label Generation (a36d2a94046e43a3:p11:93:8bfd3933778d)",
+      "pdf_page": 11,
+      "printed_page": "11 of 30",
+      "summary": "ˆQair (t) (5)"
+    },
+    {
+      "section": "94",
+      "heading": "PDF p. 12: 3.3. Soft Sensor and Label Generation (a36d2a94046e43a3:p12:94:eec08b92d5d4)",
+      "pdf_page": 12,
+      "printed_page": "12 of 30",
+      "summary": "The health indicator rair(t) is then derived as:"
+    },
+    {
+      "section": "95",
+      "heading": "PDF p. 12: 3.3. Soft Sensor and Label Generation (a36d2a94046e43a3:p12:95:ccbd6c13a323)",
+      "pdf_page": 12,
+      "printed_page": "12 of 30",
+      "summary": "rair (t) ="
+    },
+    {
+      "section": "96",
+      "heading": "PDF p. 12: 3.3. Soft Sensor and Label Generation (a36d2a94046e43a3:p12:96:671fc4f6e5cd)",
+      "pdf_page": 12,
+      "printed_page": "12 of 30",
+      "summary": "ˆQair (t) Qair (6) Binary fault labels are assigned according to scenario-specific thresholds: • Pressure loss fault:"
+    },
+    {
+      "section": "97",
+      "heading": "PDF p. 12: 3.3. Soft Sensor and Label Generation (a36d2a94046e43a3:p12:97:ed53e09811aa)",
+      "pdf_page": 12,
+      "printed_page": "12 of 30",
+      "summary": "label PL (t) ="
+    },
+    {
+      "section": "98",
+      "heading": "PDF p. 12: 3.3. Soft Sensor and Label Generation (a36d2a94046e43a3:p12:98:260ce207c291)",
+      "pdf_page": 12,
+      "printed_page": "12 of 30",
+      "summary": "( 1, i f r air (t) < 0.95 0, otherwise (7) • Fouling fault:"
+    },
+    {
+      "section": "99",
+      "heading": "PDF p. 12: 3.3. Soft Sensor and Label Generation (a36d2a94046e43a3:p12:99:4ad39870c001)",
+      "pdf_page": 12,
+      "printed_page": "12 of 30",
+      "summary": "label F(t) ="
+    },
+    {
+      "section": "100",
+      "heading": "PDF p. 12: 3.3. Soft Sensor and Label Generation (a36d2a94046e43a3:p12:100:1303bb55cb0c)",
+      "pdf_page": 12,
+      "printed_page": "12 of 30",
+      "summary": "( 1, i f r air (t) < 0.91 0, otherwise (8) Earlier conceptual designs explored a weighted combination of KLa and dissolved oxygen"
+    },
+    {
+      "section": "101",
+      "heading": "PDF p. 12: 3.3. Soft Sensor and Label Generation (a36d2a94046e43a3:p12:101:c1e70acfc641)",
+      "pdf_page": 12,
+      "printed_page": "12 of 30",
+      "summary": "SOout with scenario-specific weights (α, β):"
+    },
+    {
+      "section": "102",
+      "heading": "PDF p. 12: 3.3. Soft Sensor and Label Generation (a36d2a94046e43a3:p12:102:5a1459278191)",
+      "pdf_page": 12,
+      "printed_page": "12 of 30",
+      "summary": "ˆQair (t) =α KLa(t)"
+    },
+    {
+      "section": "103",
+      "heading": "PDF p. 12: 3.3. Soft Sensor and Label Generation (a36d2a94046e43a3:p12:103:d17396bf4d23)",
+      "pdf_page": 12,
+      "printed_page": "12 of 30",
+      "summary": "KLa,nom"
+    },
+    {
+      "section": "104",
+      "heading": "PDF p. 12: 3.3. Soft Sensor and Label Generation (a36d2a94046e43a3:p12:104:80be5134c1af)",
+      "pdf_page": 12,
+      "printed_page": "12 of 30",
+      "summary": "+ β SOout (t)"
+    },
+    {
+      "section": "105",
+      "heading": "PDF p. 12: 3.3. Soft Sensor and Label Generation (a36d2a94046e43a3:p12:105:11835f212ce2)",
+      "pdf_page": 12,
+      "printed_page": "12 of 30",
+      "summary": "SOout, nom"
+    },
+    {
+      "section": "106",
+      "heading": "PDF p. 12: 3.3. Soft Sensor and Label Generation (a36d2a94046e43a3:p12:106:8445e2f98c56)",
+      "pdf_page": 12,
+      "printed_page": "12 of 30",
+      "summary": ", α + β = 1 (9)"
+    },
+    {
+      "section": "107",
+      "heading": "PDF p. 12: 3.3. Soft Sensor and Label Generation (a36d2a94046e43a3:p12:107:05699a6933ac)",
+      "pdf_page": 12,
+      "printed_page": "12 of 30",
+      "summary": "However, empirical analyses demonstrated that relying solely on the KLa-based estimation was sufficient for accurate detection of both fault scenarios while simplifying implementation. Consequently, the final labeling approach omits SOout, maintaining high sensitivity and computational efficiency. The thresholds of 0.95 for pressure loss and 0.91 for fouling were selected based on em- pirical observations from preliminary simulations. Pressure loss faults cause more abrupt and immediate drops in airflow delivery; thus, a higher threshold ensures early detection of sudden malfunctions. In contrast, diffuser fouling progresses gradually, allowing for a lower detection threshold to avoid premature fault labeling during minor, short-term fluctuations in aeration efficiency. These values were validated to balance sensitivity and robustness, minimizing false positives while reliably identifying true degradation events. This automated soft sensor labeling method provides thousands of accurately labeled samples without manual intervention, thus forming a solid base for the proposed predictive maintenance framework."
+    },
+    {
+      "section": "108",
+      "heading": "PDF p. 12: 3.4. Data Preparation and Feature Selection (a36d2a94046e43a3:p12:108:5282ed691a4f)",
+      "pdf_page": 12,
+      "printed_page": "12 of 30",
+      "summary": "3.4. Data Preparation and Feature Selection To ensure the robustness and accuracy of the predictive models, several preprocessing steps were applied to the dataset generated by the BSM2 simulations. The raw dataset contained multivariate time-series data with 11 process variables recorded every 15 min, yielding 96 samples per day. Over the full simulation period of 609 days, this resulted in approximately 58,464 measurements per variable. To allow the system to reach steady-state conditions, the first two weeks (1344 samples) were discarded, resulting in a final dataset of approximately 57,120 time points per variable [49]."
+    },
+    {
+      "section": "109",
+      "heading": "PDF p. 12: 3.4.1. Data Filtering and Balancing (a36d2a94046e43a3:p12:109:25bd97b41fda)",
+      "pdf_page": 12,
+      "printed_page": "12 of 30",
+      "summary": "3.4.1. Data Filtering and Balancing Invalid sensor readings, missing values, or inconsistent measurements were removed to guarantee data quality. Given the natural imbalance between healthy and faulty states during operation, a stratified balancing strategy was applied. This ensured that the dataset contained a proportional number of samples from both classes (healthy and faulty), pre- venting classifiers from becoming biased toward the majority (healthy) state."
+    },
+    {
+      "section": "110",
+      "heading": "PDF p. 13: 3.4.2. Sliding Window Segmentation (a36d2a94046e43a3:p13:110:24455e3a801a)",
+      "pdf_page": 13,
+      "printed_page": "13 of 30",
+      "summary": "3.4.2. Sliding Window Segmentation Due to the temporal evolution of diffuser degradation, the dataset was segmented into overlapping sequences to capture time dependencies. Each sample Xt, consisted of consecutive timesteps:"
+    },
+    {
+      "section": "111",
+      "heading": "PDF p. 13: 3.4.2. Sliding Window Segmentation (a36d2a94046e43a3:p13:111:5ebc824b1a30)",
+      "pdf_page": 13,
+      "printed_page": "13 of 30",
+      "summary": "Xt = [xt−19, . . . ,xt], yt = label (t + h) (10)"
+    },
+    {
+      "section": "112",
+      "heading": "PDF p. 13: 3.4.2. Sliding Window Segmentation (a36d2a94046e43a3:p13:112:81b2d4a2d82c)",
+      "pdf_page": 13,
+      "printed_page": "13 of 30",
+      "summary": "where yt represents the predicted fault stateh steps ahead. Two different prediction horizons were tested:"
+    },
+    {
+      "section": "113",
+      "heading": "PDF p. 13: 3.4.2. Sliding Window Segmentation (a36d2a94046e43a3:p13:113:68c3ee7189b1)",
+      "pdf_page": 13,
+      "printed_page": "13 of 30",
+      "summary": "• Short-term horizon: h = 5 timesteps (~75 min), aimed at capturing rapid and acute"
+    },
+    {
+      "section": "114",
+      "heading": "PDF p. 13: 3.4.2. Sliding Window Segmentation (a36d2a94046e43a3:p13:114:903c7f96f034)",
+      "pdf_page": 13,
+      "printed_page": "13 of 30",
+      "summary": "faults such as sudden pressure losses."
+    },
+    {
+      "section": "115",
+      "heading": "PDF p. 13: 3.4.2. Sliding Window Segmentation (a36d2a94046e43a3:p13:115:8d657c993d4f)",
+      "pdf_page": 13,
+      "printed_page": "13 of 30",
+      "summary": "• Long-term horizon: h = 12–16 timesteps (~3–4 h), intended to improve early detection"
+    },
+    {
+      "section": "116",
+      "heading": "PDF p. 13: 3.4.2. Sliding Window Segmentation (a36d2a94046e43a3:p13:116:0d8aa3a12a0d)",
+      "pdf_page": 13,
+      "printed_page": "13 of 30",
+      "summary": "of chronic degradation patterns like diffuser fouling; A 75% overlap between consecutive windows was applied to increase the number of samples and preserve temporal continuity. After evaluating both horizons, the short-term horizon was selected as the primary configuration for the presented results, as it provided a good trade-off between early fault detection and model reliability. Future studies could further optimize longer horizons for chronic fouling scenarios [50]."
+    },
+    {
+      "section": "117",
+      "heading": "PDF p. 13: 3.4.2. Sliding Window Segmentation (a36d2a94046e43a3:p13:117:5de9081c492f)",
+      "pdf_page": 13,
+      "printed_page": "13 of 30",
+      "summary": "We evaluated window lengths of 10 and 20 timesteps and overlaps of 50%, 75%, and"
+    },
+    {
+      "section": "118",
+      "heading": "PDF p. 13: 3.4.2. Sliding Window Segmentation (a36d2a94046e43a3:p13:118:0b907f0dfabc)",
+      "pdf_page": 13,
+      "printed_page": "13 of 30",
+      "summary": "90%. Results showed that 20-step windows with 75% overlap achieved the best trade-off,"
+    },
+    {
+      "section": "119",
+      "heading": "PDF p. 13: 3.4.2. Sliding Window Segmentation (a36d2a94046e43a3:p13:119:95805f732997)",
+      "pdf_page": 13,
+      "printed_page": "13 of 30",
+      "summary": "with overall accuracy 0.94, macro F1 = 0.92, and mean lead-time of ~32 min. Shorter"
+    },
+    {
+      "section": "120",
+      "heading": "PDF p. 13: 3.4.2. Sliding Window Segmentation (a36d2a94046e43a3:p13:120:f6c72d2dc059)",
+      "pdf_page": 13,
+      "printed_page": "13 of 30",
+      "summary": "windows (10 steps) increased false positives, reducing precision by ~3 percentage points"
+    },
+    {
+      "section": "121",
+      "heading": "PDF p. 13: 3.4.2. Sliding Window Segmentation (a36d2a94046e43a3:p13:121:5dfec296ec71)",
+      "pdf_page": 13,
+      "printed_page": "13 of 30",
+      "summary": "(macro F1 = 0.88). Longer horizons (>20 steps) delayed fouling detection and reduced recall"
+    },
+    {
+      "section": "122",
+      "heading": "PDF p. 13: 3.4.2. Sliding Window Segmentation (a36d2a94046e43a3:p13:122:8cce4bc9161c)",
+      "pdf_page": 13,
+      "printed_page": "13 of 30",
+      "summary": "to 0.86. Regarding overlap, 50% overlap decreased recall by ~4 percentage points, while 90% overlap slightly improved accuracy (+0.5%) but increased inference time by 60%. Thus, 20 steps with 75% overlap was retained as the optimal configuration."
+    },
+    {
+      "section": "123",
+      "heading": "PDF p. 13: 3.4.3. Feature Selection Using RF (a36d2a94046e43a3:p13:123:477b9d48d5c3)",
+      "pdf_page": 13,
+      "printed_page": "13 of 30",
+      "summary": "3.4.3. Feature Selection Using RF To reduce dimensionality and improve interpretability, RF classifiers were employed"
+    },
+    {
+      "section": "124",
+      "heading": "PDF p. 13: 3.4.3. Feature Selection Using RF (a36d2a94046e43a3:p13:124:cec755c9b0cd)",
+      "pdf_page": 13,
+      "printed_page": "13 of 30",
+      "summary": "to rank the importance of the 11 available process variables (Table 3). These variables were"
+    },
+    {
+      "section": "125",
+      "heading": "PDF p. 13: 3.4.3. Feature Selection Using RF (a36d2a94046e43a3:p13:125:22097df6f522)",
+      "pdf_page": 13,
+      "printed_page": "13 of 30",
+      "summary": "preselected based on a thorough literature review and domain expertise from wastewater process engineers, ensuring that only parameters with a known influence on aeration system performance and diffuser degradation mechanisms were included."
+    },
+    {
+      "section": "126",
+      "heading": "PDF p. 13: 3.4.3. Feature Selection Using RF (a36d2a94046e43a3:p13:126:08741ee73059)",
+      "pdf_page": 13,
+      "printed_page": "13 of 30",
+      "summary": "Table 3. List of process variables used in the RF analysis."
+    },
+    {
+      "section": "127",
+      "heading": "PDF p. 13: 3.4.3. Feature Selection Using RF (a36d2a94046e43a3:p13:127:36c6fba352e3)",
+      "pdf_page": 13,
+      "printed_page": "13 of 30",
+      "summary": "Abbreviation Full Description Unit TSSin Total Suspended Solids—Influent mg/L TEMPin Influent Temperature ◦C SOout Dissolved Oxygen—Effluent mg/L SOin Dissolved Oxygen—Influent mg/L SNOout Nitrate/Nitrite—Effluent mgN/L SNOin Nitrate/Nitrite—Influent mgN/L SNHin Ammonium—Influent mgN/L QPin Influent Phosphorus Flow Rate m3/d Qair Estimated Airflow Rate m3/h KLa Local Oxygen Transfer Coefficient 1/h COD Chemical Oxygen Demand mg/L Separate RF models were trained for each degradation scenario (pressure loss and fouling), using 70% of the data for training and 30% for validation. The models achieved"
+    },
+    {
+      "section": "128",
+      "heading": "PDF p. 14: 3.4.3. Feature Selection Using RF (a36d2a94046e43a3:p14:128:19b7866aa069)",
+      "pdf_page": 14,
+      "printed_page": "14 of 30",
+      "summary": "high accuracy (>90%), and the feature importance was quantified based on the mean decrease in impurity across all trees. As described in Section 4.1, the most influential variables were: • Pressure loss: Qair, KLa, SNOout, TEMPin, and SOout. • Fouling: Qair,SOout, SNOout, KLa, TEMPin, and SNHin. Variables with an importance score above 0.07 were retained, resulting in a final subset of six features: Qair, KLa, SOout, SNOout, TEMPin, SNHin. This step effectively reduced redundancy while preserving predictive power and enhancing model explainability."
+    },
+    {
+      "section": "129",
+      "heading": "PDF p. 14: 3.4.4. Normalization (a36d2a94046e43a3:p14:129:1a4f45305b7e)",
+      "pdf_page": 14,
+      "printed_page": "14 of 30",
+      "summary": "3.4.4. Normalization To ensure consistent scaling across different sensors and process variables, all selected features were standardized using z-score normalization:"
+    },
+    {
+      "section": "130",
+      "heading": "PDF p. 14: 3.4.4. Normalization (a36d2a94046e43a3:p14:130:c003145efe87)",
+      "pdf_page": 14,
+      "printed_page": "14 of 30",
+      "summary": "x′ = x − μtrain"
+    },
+    {
+      "section": "131",
+      "heading": "PDF p. 14: 3.4.4. Normalization (a36d2a94046e43a3:p14:131:e4462ea2cda0)",
+      "pdf_page": 14,
+      "printed_page": "14 of 30",
+      "summary": "σtrain"
+    },
+    {
+      "section": "132",
+      "heading": "PDF p. 14: 3.4.4. Normalization (a36d2a94046e43a3:p14:132:2471833ad37c)",
+      "pdf_page": 14,
+      "printed_page": "14 of 30",
+      "summary": "(11)"
+    },
+    {
+      "section": "133",
+      "heading": "PDF p. 14: 3.4.4. Normalization (a36d2a94046e43a3:p14:133:1a3fb08cda7f)",
+      "pdf_page": 14,
+      "printed_page": "14 of 30",
+      "summary": "where μtrain and σtrain were computed exclusively from the training dataset to avoid data"
+    },
+    {
+      "section": "134",
+      "heading": "PDF p. 14: 3.4.4. Normalization (a36d2a94046e43a3:p14:134:acb3af57a3bb)",
+      "pdf_page": 14,
+      "printed_page": "14 of 30",
+      "summary": "leakage. This transformation improved numerical stability and convergence during model training [18,51]. The final preprocessed dataset thus consisted of normalized, multivariate time-series segments with corresponding fault labels. These processed sequences were subsequently used as inputs for developing and validating the LSTM-based binary and multi-label classifiers."
+    },
+    {
+      "section": "135",
+      "heading": "PDF p. 14: 3.5. Machine Learning Models (a36d2a94046e43a3:p14:135:ddbee5791baf)",
+      "pdf_page": 14,
+      "printed_page": "14 of 30",
+      "summary": "3.5. Machine Learning Models Two modeling strategies were developed to evaluate predictive fault detection capa- bilities in aeration systems: (1) independent binary classifiers dedicated to each fault type, and (2) a unified multi-label classifier capable of detecting both faults simultaneously. In both strategies, LSTM networks were employed due to their ability to capture temporal dependencies and nonlinear degradation patterns inherent in WWTPs."
+    },
+    {
+      "section": "136",
+      "heading": "PDF p. 14: 3.5.1. Binary Classification Models (a36d2a94046e43a3:p14:136:5d0065287004)",
+      "pdf_page": 14,
+      "printed_page": "14 of 30",
+      "summary": "3.5.1. Binary Classification Models For the first strategy, two LSTM-based models were trained independently to detect each fault type: one for pressure loss and another for fouling. This approach allows each model to specialize in recognizing the unique temporal signatures of its respective fault, potentially improving detection accuracy for individual fault modes. Each binary classifier was designed with the following architecture: • A single LSTM layer with 20 hidden units to capture temporal dependencies. • A fully connected dense layer with ReLU activation and L2 regularization to reduce overfitting and improve generalization. • A SoftMax output layer for binary classification, providing probability of healthy vs. faulty states. Models were trained using the Adam optimizer with a learning rate of 1 × 10−3, a batch size of 128, and a maximum of 200 epochs. Early stopping with a patience of 20 epochs was implemented to prevent overfitting."
+    },
+    {
+      "section": "137",
+      "heading": "PDF p. 14: 3.5.2. Multi-Label Classification Model (a36d2a94046e43a3:p14:137:6d2356809173)",
+      "pdf_page": 14,
+      "printed_page": "14 of 30",
+      "summary": "3.5.2. Multi-Label Classification Model In addition to the independent binary classifiers, a single LSTM-based model was developed to detect both pressure loss and fouling simultaneously. The output layer con- tained two Sigmoid neurons, each representing the probability of a specific fault type. This design enabled the model to predict concurrent faults without requiring separate models."
+    },
+    {
+      "section": "138",
+      "heading": "PDF p. 15: 3.5.2. Multi-Label Classification Model (a36d2a94046e43a3:p15:138:adb01680f8fc)",
+      "pdf_page": 15,
+      "printed_page": "15 of 30",
+      "summary": "Binary cross-entropy loss was used to accommodate independent fault probabilities, and optimal detection thresholds for each fault were determined using precision-recall curves to maximize the macro F1-score. The core architecture mirrored that of the binary models, utilizing a shared LSTM layer to equally learn temporal patterns relevant to both faults."
+    },
+    {
+      "section": "139",
+      "heading": "PDF p. 15: 3.5.3. Hybrid Approach: RF and LSTM (a36d2a94046e43a3:p15:139:5787f3709668)",
+      "pdf_page": 15,
+      "printed_page": "15 of 30",
+      "summary": "3.5.3. Hybrid Approach: RF and LSTM While LSTM networks serve as the primary predictive models, the RF algorithm was integrated into the framework for two purposes:"
+    },
+    {
+      "section": "140",
+      "heading": "PDF p. 15: 1. Feature ranking: Identifying and selecting the most relevant process variables, reduc- (a36d2a94046e43a3:p15:140:e54be0ae3d09)",
+      "pdf_page": 15,
+      "printed_page": "15 of 30",
+      "summary": "1. Feature ranking: Identifying and selecting the most relevant process variables, reduc- ing input dimensionality while preserving predictive information."
+    },
+    {
+      "section": "141",
+      "heading": "PDF p. 15: 2. Baseline classification: Serving as a non-temporal reference model to benchmark (a36d2a94046e43a3:p15:141:9b99727b8b98)",
+      "pdf_page": 15,
+      "printed_page": "15 of 30",
+      "summary": "2. Baseline classification: Serving as a non-temporal reference model to benchmark LSTM performance and assessing the added value of temporal modeling. This hybrid RF + LSTM framework leverages the interpretability of RF and the sequence learning capabilities of LSTMs, ensuring both robust predictions and model explainability ."
+    },
+    {
+      "section": "142",
+      "heading": "PDF p. 15: 3.5.4. Training and Validation (a36d2a94046e43a3:p15:142:8e2f9f561ad1)",
+      "pdf_page": 15,
+      "printed_page": "15 of 30",
+      "summary": "3.5.4. Training and Validation To ensure rigorous model evaluation and generalizability, the following procedure was used: • The dataset was partitioned into 70% training, 15% validation, and 15% test sets. • A 5-fold cross-validation strategy was applied on the training set to tune hyperparam- eters and assess robustness [10]. • Multiple performance metrics were computed, including Accuracy, Precision, Recall, F1-score, Jaccard Index, and Hamming Loss, providing a comprehensive evaluation of fault detection performance [20,52]."
+    },
+    {
+      "section": "143",
+      "heading": "PDF p. 15: 3.5.4. Training and Validation (a36d2a94046e43a3:p15:143:f9d133f28734)",
+      "pdf_page": 15,
+      "printed_page": "15 of 30",
+      "summary": "Table 4 summarizes the key configurations and differences between the devel-"
+    },
+    {
+      "section": "144",
+      "heading": "PDF p. 15: 3.5.4. Training and Validation (a36d2a94046e43a3:p15:144:c07fe731d8bf)",
+      "pdf_page": 15,
+      "printed_page": "15 of 30",
+      "summary": "oped models."
+    },
+    {
+      "section": "145",
+      "heading": "PDF p. 15: 3.5.4. Training and Validation (a36d2a94046e43a3:p15:145:a7e8ddd31987)",
+      "pdf_page": 15,
+      "printed_page": "15 of 30",
+      "summary": "Table 4. Model configurations and training strategies for pressure loss and fouling detection."
+    },
+    {
+      "section": "146",
+      "heading": "PDF p. 15: 3.5.4. Training and Validation (a36d2a94046e43a3:p15:146:c23c13266ee0)",
+      "pdf_page": 15,
+      "printed_page": "15 of 30",
+      "summary": "Model Output Layer Loss Function Time Steps Faults Detected Training Strategy Binary— pressure loss SoftMax 1 (2 neurons) Cross-entropy 20 Pressure loss only Independent training Binary—fouling SoftMax (2 neurons) Cross-entropy 20 Fouling only Independent training Multi-label SoftMax (2 neurons) Binary cross-entropy 20 Pressure loss + fouling Shared architecture, multi-label Random Forest baseline N/A Gini impurity 2 100 trees Pressure loss + fouling Feature selection + classification Notes: 1 refers to a function that transforms raw model outputs into probability distributions over the predicted classes. In binary classification, this is equivalent to applying the function to two output neurons representing the “healthy” and “faulty” states; 2 is a criterion used in decision trees to measure how often a randomly chosen element would be incorrectly classified if it were randomly labeled according to the distribution of labels in a node. Lower Gini values indicate better splits, contributing to more accurate and efficient classification."
+    },
+    {
+      "section": "147",
+      "heading": "PDF p. 15: 3.6. Explainable AI with SHAP (a36d2a94046e43a3:p15:147:60ad39a0f6ab)",
+      "pdf_page": 15,
+      "printed_page": "15 of 30",
+      "summary": "3.6. Explainable AI with SHAP To enhance model transparency and support practical deployment in WWT opera- tions, model interpretability was achieved using the SHAP framework. SHAP assigns contribution scores to each input feature, quantifying its influence on model predictions"
+    },
+    {
+      "section": "148",
+      "heading": "PDF p. 16: 3.6. Explainable AI with SHAP (a36d2a94046e43a3:p16:148:68405cbc1d25)",
+      "pdf_page": 16,
+      "printed_page": "16 of 30",
+      "summary": "based on cooperative game theory. The analysis focused on the trained multi-label LSTM model, with SHAP applied as follows:"
+    },
+    {
+      "section": "149",
+      "heading": "PDF p. 16: 1. Implementation: The DeepExplainer module [ 53] from the SHAP library was em- (a36d2a94046e43a3:p16:149:174847923c3c)",
+      "pdf_page": 16,
+      "printed_page": "16 of 30",
+      "summary": "1. Implementation: The DeepExplainer module [ 53] from the SHAP library was em- ployed to compute feature attributions for the LSTM model. A representative subset of consecutive time steps was sampled for each fault scenario—pressure loss and fouling—to ensure coverage of both acute and chronic degradation dynamics. SHAP values were then calculated for all input features and their temporal lags, allowing the framework to capture both variable importance and temporal influence."
+    },
+    {
+      "section": "150",
+      "heading": "PDF p. 16: 2. Visualization and interpretation: For visualization, summary plots were used to (a36d2a94046e43a3:p16:150:845bf5ac902f)",
+      "pdf_page": 16,
+      "printed_page": "16 of 30",
+      "summary": "2. Visualization and interpretation: For visualization, summary plots were used to provide a global perspective, ranking features based on their average contribution to model outputs across multiple predictions. In addition, waterfall plots offered local interpretability, illustrating how individual feature contributions cumulatively shifted the baseline prediction E[ f (X)] toward the final prediction f (x) for a specific input sequence. This interpretability analysis yielded: • Global insights, highlighting the most influential features for each fault type. • Local reasoning, explaining why particular sequences were classified as faulty. By combining these perspectives, the SHAP framework increased trust and operational usability of the predictive maintenance approach, supporting informed decision-making for aeration system maintenance."
+    },
+    {
+      "section": "151",
+      "heading": "PDF p. 16: 3.7. Experimental Setup and Evaluation Metrics (a36d2a94046e43a3:p16:151:da04eb5c4a30)",
+      "pdf_page": 16,
+      "printed_page": "16 of 30",
+      "summary": "3.7. Experimental Setup and Evaluation Metrics All simulations, data processing, and model training were executed on a high- performance workstation equipped with: • Hardware: Intel i9 CPU, 64 GB RAM, NVIDIA GTX GPU • Software: MATLAB R2024 for process simulation and Python 3.12 with TensorFlow 2.18 for model implementation To comprehensively evaluate predictive fault detection models, multiple performance"
+    },
+    {
+      "section": "152",
+      "heading": "PDF p. 16: 3.7. Experimental Setup and Evaluation Metrics (a36d2a94046e43a3:p16:152:ab0fa72bbb7c)",
+      "pdf_page": 16,
+      "printed_page": "16 of 30",
+      "summary": "metrics were employed (summarized in Table 5). These metrics assess not only overall"
+    },
+    {
+      "section": "153",
+      "heading": "PDF p. 16: 3.7. Experimental Setup and Evaluation Metrics (a36d2a94046e43a3:p16:153:f39195ce43dd)",
+      "pdf_page": 16,
+      "printed_page": "16 of 30",
+      "summary": "accuracy but also model robustness in multi-label classification scenarios and its ability to correctly detect rare fault events."
+    },
+    {
+      "section": "154",
+      "heading": "PDF p. 16: 3.7. Experimental Setup and Evaluation Metrics (a36d2a94046e43a3:p16:154:d34e63ba6969)",
+      "pdf_page": 16,
+      "printed_page": "16 of 30",
+      "summary": "Table 5. Evaluation metrics used for assessing binary and multi-label classification performance."
+    },
+    {
+      "section": "155",
+      "heading": "PDF p. 16: 3.7. Experimental Setup and Evaluation Metrics (a36d2a94046e43a3:p16:155:8416c9001d71)",
+      "pdf_page": 16,
+      "printed_page": "16 of 30",
+      "summary": "Metric Interpretation Formula Accuracy Fraction of correctly predicted labels out of all predictions. TP+TN TP+TM +FP+FN Precision Proportion of positive predictions that are correct. TP TP+FP Recall Ability to detect actual faults (sensitivity). TP TP+FN Macro F1-score Balanced measure of detection performance across multiple labels. 2 × Precision +Recall Precision +Recall (averaged across classes) Jaccard Index Similarity measure between predicted and true labels. TP TP+FP+FN Hamming Loss Fraction of incorrectly predicted labels (false positives/negatives). 1 nL n"
+    },
+    {
+      "section": "156",
+      "heading": "PDF p. 16: 3.7. Experimental Setup and Evaluation Metrics (a36d2a94046e43a3:p16:156:be27c7179a61)",
+      "pdf_page": 16,
+      "printed_page": "16 of 30",
+      "summary": "∑"
+    },
+    {
+      "section": "157",
+      "heading": "PDF p. 16: 3.7. Experimental Setup and Evaluation Metrics (a36d2a94046e43a3:p16:157:3762bf925b6f)",
+      "pdf_page": 16,
+      "printed_page": "16 of 30",
+      "summary": "i=1"
+    },
+    {
+      "section": "158",
+      "heading": "PDF p. 16: 3.7. Experimental Setup and Evaluation Metrics (a36d2a94046e43a3:p16:158:72dfcfb0c470)",
+      "pdf_page": 16,
+      "printed_page": "16 of 30",
+      "summary": "L"
+    },
+    {
+      "section": "159",
+      "heading": "PDF p. 16: 3.7. Experimental Setup and Evaluation Metrics (a36d2a94046e43a3:p16:159:be27c7179a61)",
+      "pdf_page": 16,
+      "printed_page": "16 of 30",
+      "summary": "∑"
+    },
+    {
+      "section": "160",
+      "heading": "PDF p. 16: 3.7. Experimental Setup and Evaluation Metrics (a36d2a94046e43a3:p16:160:b2783091a3e9)",
+      "pdf_page": 16,
+      "printed_page": "16 of 30",
+      "summary": "j=1"
+    },
+    {
+      "section": "161",
+      "heading": "PDF p. 16: 3.7. Experimental Setup and Evaluation Metrics (a36d2a94046e43a3:p16:161:1c9a7a62a7d9)",
+      "pdf_page": 16,
+      "printed_page": "16 of 30",
+      "summary": "yij ̸= ˆyij"
+    },
+    {
+      "section": "162",
+      "heading": "PDF p. 17: 3.7. Experimental Setup and Evaluation Metrics (a36d2a94046e43a3:p17:162:2585f93a06f2)",
+      "pdf_page": 17,
+      "printed_page": "17 of 30",
+      "summary": "Binary and multi-label LSTM models were compared based on these metrics to eval- uate trade-offs between specialized fault detection and unified predictive maintenance approaches. This multi-metric evaluation ensured that model performance was rigorously assessed in terms of accuracy, sensitivity, interpretability, and computational efficiency [52]."
+    },
+    {
+      "section": "163",
+      "heading": "PDF p. 17: 4. Results (a36d2a94046e43a3:p17:163:62142059f88d)",
+      "pdf_page": 17,
+      "printed_page": "17 of 30",
+      "summary": "4. Results"
+    },
+    {
+      "section": "164",
+      "heading": "PDF p. 17: 4.1. Feature Importance Analysis (a36d2a94046e43a3:p17:164:2a295e5e71f6)",
+      "pdf_page": 17,
+      "printed_page": "17 of 30",
+      "summary": "4.1. Feature Importance Analysis As detailed in Section 3.4.3, RF classifiers were used to rank the importance of the"
+    },
+    {
+      "section": "165",
+      "heading": "PDF p. 17: 4.1. Feature Importance Analysis (a36d2a94046e43a3:p17:165:e63c6541f2aa)",
+      "pdf_page": 17,
+      "printed_page": "17 of 30",
+      "summary": "11 process variables (Table 3) for detecting diffuser degradation. Figure 5 summarizes the"
+    },
+    {
+      "section": "166",
+      "heading": "PDF p. 17: 4.1. Feature Importance Analysis (a36d2a94046e43a3:p17:166:e360b4ed5dd5)",
+      "pdf_page": 17,
+      "printed_page": "17 of 30",
+      "summary": "feature importance scores for both degradation scenarios."
+    },
+    {
+      "section": "167",
+      "heading": "PDF p. 17: 4.1. Feature Importance Analysis (a36d2a94046e43a3:p17:167:7ed1ca74990e)",
+      "pdf_page": 17,
+      "printed_page": "17 of 30",
+      "summary": "Figure 5. Feature importance rankings from RF classification for aeration system faults: (a) pressure"
+    },
+    {
+      "section": "168",
+      "heading": "PDF p. 17: 4.1. Feature Importance Analysis (a36d2a94046e43a3:p17:168:dfd27d41b4b3)",
+      "pdf_page": 17,
+      "printed_page": "17 of 30",
+      "summary": "loss scenario; (b) fouling scenario. For pressure loss, the estimated Qair and KLa emerged as the most dominant pre- dictors. This is expected because a sudden drop in pressure directly reduces delivered Qair, which in turn lowers KLa. SNOout and TEMPin also notably contributed, because decreased aeration efficiency impacts SNO rates and TEMPin modulates oxygen solubility and transfer dynamics. For fouling, the top contributors were Qair, SOout, and SNOout. Fouling gradually reduces diffuser permeability, leading to lower oxygen transfer and consequently lower SO in the effluent. The importance of KLa, TEMPin, and SNHin suggests that fouling alters oxygen demand and nitrification efficiency, making SNHin and TEMPin relevant indicators of long-term diffuser health. Overall, these findings confirm that aeration-related variables (Qair and KLa) are primary indicators of both fault types, while SNO concentrations and SNH capture the downstream biological effects of impaired aeration. By selecting these top six features (im- portance score > 0.07)—Qair, KLa, SOout, SNOout, TEMPin, and SNHin—dimensionality was reduced without compromising the model’s ability to capture key physical and bio- chemical degradation mechanisms [35]."
+    },
+    {
+      "section": "169",
+      "heading": "PDF p. 17: 4.2. Binary Classification Results (a36d2a94046e43a3:p17:169:d74c30c8f42e)",
+      "pdf_page": 17,
+      "printed_page": "17 of 30",
+      "summary": "4.2. Binary Classification Results Two independent binary LSTM classifiers were trained on the top six features identi- fied via RF analysis for pressure loss and fouling, and validated on a separate test dataset representing unseen operational conditions. Performance results were:"
+    },
+    {
+      "section": "170",
+      "heading": "PDF p. 17: 4.2. Binary Classification Results (a36d2a94046e43a3:p17:170:6d796799662b)",
+      "pdf_page": 17,
+      "printed_page": "17 of 30",
+      "summary": "• Pressure loss classifier: accuracy = 0.95, precision = 0.93, recall = 0.92, F1-score = 0.93."
+    },
+    {
+      "section": "171",
+      "heading": "PDF p. 17: 4.2. Binary Classification Results (a36d2a94046e43a3:p17:171:2bf470fbdb4a)",
+      "pdf_page": 17,
+      "printed_page": "17 of 30",
+      "summary": "• Fouling classifier: accuracy = 0.94, precision = 0.91, recall = 0.90, F1-score = 0.91."
+    },
+    {
+      "section": "172",
+      "heading": "PDF p. 18: 4.2. Binary Classification Results (a36d2a94046e43a3:p18:172:d465cbe37268)",
+      "pdf_page": 18,
+      "printed_page": "18 of 30",
+      "summary": "These scores confirm reliable detection with a low false-alarm rate. Confusion ma-"
+    },
+    {
+      "section": "173",
+      "heading": "PDF p. 18: 4.2. Binary Classification Results (a36d2a94046e43a3:p18:173:0c991d4bedcf)",
+      "pdf_page": 18,
+      "printed_page": "18 of 30",
+      "summary": "trices (Figure 6) show a well-balanced distribution of true positives and true negatives in"
+    },
+    {
+      "section": "174",
+      "heading": "PDF p. 18: 4.2. Binary Classification Results (a36d2a94046e43a3:p18:174:9be1a3b458a7)",
+      "pdf_page": 18,
+      "printed_page": "18 of 30",
+      "summary": "both scenarios."
+    },
+    {
+      "section": "175",
+      "heading": "PDF p. 18: 4.2. Binary Classification Results (a36d2a94046e43a3:p18:175:6c8f10af28db)",
+      "pdf_page": 18,
+      "printed_page": "18 of 30",
+      "summary": "Figure 6. Confusion matrices for the binary LSTM classifiers: (a) Pressure loss detection; (b) Foul-"
+    },
+    {
+      "section": "176",
+      "heading": "PDF p. 18: 4.2. Binary Classification Results (a36d2a94046e43a3:p18:176:331531cf036a)",
+      "pdf_page": 18,
+      "printed_page": "18 of 30",
+      "summary": "ing detection."
+    },
+    {
+      "section": "177",
+      "heading": "PDF p. 18: 4.2.1. Temporal Detection Capability (a36d2a94046e43a3:p18:177:f8c071e61628)",
+      "pdf_page": 18,
+      "printed_page": "18 of 30",
+      "summary": "4.2.1. Temporal Detection Capability Beyond aggregated metrics, temporal predictions reveal the models’ ability to issue positive fault predictions well before full degradation occurs. In the pressure loss scenario, the classifier’s predicted fault probability exceeded the decision threshold (0.5) 5–6 timesteps (~30–40 min) before the maximum drop in Qair, while maintaining high confidence levels (>90%). In a real plant deployment, such early predictions would trigger an alarm in the SCADA monitoring interface, enabling operators to adjust valve settings or initiate mainte- nance before process stability is compromised [54]. In the fouling scenario, which develops more gradually , the classifier identified abnormal patterns in SOout and SNOout concentrations hours before a conventional threshold-based system would trigger an alert. These early positive predictions allow for preventive diffuser cleaning or replacement, avoiding long-term energy penalties and EQ deterioration."
+    },
+    {
+      "section": "178",
+      "heading": "PDF p. 18: 4.2.2. Robustness and Operational Significance (a36d2a94046e43a3:p18:178:39dddbf9b73c)",
+      "pdf_page": 18,
+      "printed_page": "18 of 30",
+      "summary": "4.2.2. Robustness and Operational Significance The binary LSTM models maintained detection accuracy above 90% across multiple disturbance scenarios—including variations in influent flow, SNH loads, and seasonal temperature swings from BSM2—demonstrating robustness to normal process variability. This resilience, combined with the observed predictive lead times, positions these models as practical tools for WWTP operators: • Acute faults (pressure loss) can be intercepted before triggering sudden aeration system failures. • Chronic faults (fouling) can be detected early enough to optimize cleaning schedules and avoid efficiency losses. Such integration of predictive maintenance could substantially reduce energy waste, extend diffuser lifespan, and improve EQ."
+    },
+    {
+      "section": "179",
+      "heading": "PDF p. 18: 4.3. Multi-Label Classification Performance (a36d2a94046e43a3:p18:179:2dabb979f493)",
+      "pdf_page": 18,
+      "printed_page": "18 of 30",
+      "summary": "4.3. Multi-Label Classification Performance In addition to the independent binary models, a unified multi-label LSTM classifier was developed to detect both pressure loss and fouling faults within a single predictive framework. This design offers a complete monitoring solution, reducing computational overhead and enabling the concurrent identification of degradation events, which can often occur simultaneously in real WWTP operations."
+    },
+    {
+      "section": "180",
+      "heading": "PDF p. 19: 4.3. Multi-Label Classification Performance (a36d2a94046e43a3:p19:180:7b6b155d28c8)",
+      "pdf_page": 19,
+      "printed_page": "19 of 30",
+      "summary": "The multi-label model achieved robust performance on the test dataset, with a macro"
+    },
+    {
+      "section": "181",
+      "heading": "PDF p. 19: 4.3. Multi-Label Classification Performance (a36d2a94046e43a3:p19:181:1301f954ab13)",
+      "pdf_page": 19,
+      "printed_page": "19 of 30",
+      "summary": "F1-score of 0.92, a Jaccard Index of 0.62, and a Hamming loss of 0.046 (Figure 7). These"
+    },
+    {
+      "section": "182",
+      "heading": "PDF p. 19: 4.3. Multi-Label Classification Performance (a36d2a94046e43a3:p19:182:3c8db5972f51)",
+      "pdf_page": 19,
+      "printed_page": "19 of 30",
+      "summary": "results indicate that the classifier effectively balanced the detection of both fault types while minimizing missed detections and false alarms."
+    },
+    {
+      "section": "183",
+      "heading": "PDF p. 19: 4.3. Multi-Label Classification Performance (a36d2a94046e43a3:p19:183:e5174ad16d1c)",
+      "pdf_page": 19,
+      "printed_page": "19 of 30",
+      "summary": "Figure 7. Performance metrics of the multi-label classifier: (a) Macro Jaccard score and (b) Hamming"
+    },
+    {
+      "section": "184",
+      "heading": "PDF p. 19: 4.3. Multi-Label Classification Performance (a36d2a94046e43a3:p19:184:538d6d6a5a77)",
+      "pdf_page": 19,
+      "printed_page": "19 of 30",
+      "summary": "loss, demonstrating the balance between accuracy and classification errors."
+    },
+    {
+      "section": "185",
+      "heading": "PDF p. 19: 4.3. Multi-Label Classification Performance (a36d2a94046e43a3:p19:185:886f508fe8fb)",
+      "pdf_page": 19,
+      "printed_page": "19 of 30",
+      "summary": "The confusion matrices in Figure 8 show strong discriminative capability for both scenarios."
+    },
+    {
+      "section": "186",
+      "heading": "PDF p. 19: 4.3. Multi-Label Classification Performance (a36d2a94046e43a3:p19:186:b2f036ce9591)",
+      "pdf_page": 19,
+      "printed_page": "19 of 30",
+      "summary": "Figure 8. Confusion matrices for the multi-label classifier: ( a) Detection of pressure loss fault;"
+    },
+    {
+      "section": "187",
+      "heading": "PDF p. 19: 4.3. Multi-Label Classification Performance (a36d2a94046e43a3:p19:187:1e77056c7a38)",
+      "pdf_page": 19,
+      "printed_page": "19 of 30",
+      "summary": "(b) Detection of diffuser fouling fault. Unlike binary classifiers that output a single decision boundary, the multi-label ap- proach predicts independent probabilities for each fault type. Decision thresholds were"
+    },
+    {
+      "section": "188",
+      "heading": "PDF p. 19: 4.3. Multi-Label Classification Performance (a36d2a94046e43a3:p19:188:b50c4c4379c5)",
+      "pdf_page": 19,
+      "printed_page": "19 of 30",
+      "summary": "optimized using precision–recall analysis in Figure 9a to maximize the macro F1-score and"
+    },
+    {
+      "section": "189",
+      "heading": "PDF p. 19: 4.3. Multi-Label Classification Performance (a36d2a94046e43a3:p19:189:04d231ddaebb)",
+      "pdf_page": 19,
+      "printed_page": "19 of 30",
+      "summary": "maintain sensitivity to rare or overlapping events. The training process showed stable convergence without overfitting, with MSE for both training and validation sets steadily"
+    },
+    {
+      "section": "190",
+      "heading": "PDF p. 19: 4.3. Multi-Label Classification Performance (a36d2a94046e43a3:p19:190:d15112590dae)",
+      "pdf_page": 19,
+      "printed_page": "19 of 30",
+      "summary": "decreasing and stabilizing at low values, as observed in Figure 9b."
+    },
+    {
+      "section": "191",
+      "heading": "PDF p. 19: 4.3. Multi-Label Classification Performance (a36d2a94046e43a3:p19:191:3b119637f0ab)",
+      "pdf_page": 19,
+      "printed_page": "19 of 30",
+      "summary": "From an operational perspective, the key advantage of the multi-label design lies in its ability to detect overlapping faults, such as partial diffuser fouling combined with localized pressure drops. Temporal analysis confirmed that the classifier could reliably identify such concurrent events. Deploying a single multi-label model, therefore, could simplify SCADA integration, reduce resource usage, and improve the scalability of predictive maintenance solutions for real-time aeration system monitoring."
+    },
+    {
+      "section": "192",
+      "heading": "PDF p. 20: 4.3. Multi-Label Classification Performance (a36d2a94046e43a3:p20:192:5d76ac77af13)",
+      "pdf_page": 20,
+      "printed_page": "20 of 30",
+      "summary": "Figure 9. Performance evaluation of the multi-label LSTM classifier: (a) Precision–recall curves for"
+    },
+    {
+      "section": "193",
+      "heading": "PDF p. 20: 4.3. Multi-Label Classification Performance (a36d2a94046e43a3:p20:193:f28b72b8ae3e)",
+      "pdf_page": 20,
+      "printed_page": "20 of 30",
+      "summary": "pressure loss and fouling detection, with average precision (AP) scores; (b) Training and validation MSE evolution over 30 epochs, showing stable convergence without overfitting."
+    },
+    {
+      "section": "194",
+      "heading": "PDF p. 20: 4.4. Model Explainability and SHAP Analysis (a36d2a94046e43a3:p20:194:d4fa3e65bd70)",
+      "pdf_page": 20,
+      "printed_page": "20 of 30",
+      "summary": "4.4. Model Explainability and SHAP Analysis"
+    },
+    {
+      "section": "195",
+      "heading": "PDF p. 20: 4.4.1. Global Interpretability (a36d2a94046e43a3:p20:195:448177ee5803)",
+      "pdf_page": 20,
+      "printed_page": "20 of 30",
+      "summary": "4.4.1. Global Interpretability"
+    },
+    {
+      "section": "196",
+      "heading": "PDF p. 20: 4.4.1. Global Interpretability (a36d2a94046e43a3:p20:196:0abb3e05026f)",
+      "pdf_page": 20,
+      "printed_page": "20 of 30",
+      "summary": "The SHAP summary plots for the multi-label model in Figure 10a,b showed clear patterns:"
+    },
+    {
+      "section": "197",
+      "heading": "PDF p. 20: 4.4.1. Global Interpretability (a36d2a94046e43a3:p20:197:fb028aa47ff4)",
+      "pdf_page": 20,
+      "printed_page": "20 of 30",
+      "summary": "• Pressure loss: Qair and KLa consistently had the largest positive SHAP values, con- firming that abrupt drops in Qair and Kla are the strongest predictors of acute faults. • Fouling: SOout, SNOout, and Qair contributed most, indicating that gradual declines in SOout and increases in SNO levels are reliable precursors to diffuser clogging."
+    },
+    {
+      "section": "198",
+      "heading": "PDF p. 20: 4.4.1. Global Interpretability (a36d2a94046e43a3:p20:198:ed832249b502)",
+      "pdf_page": 20,
+      "printed_page": "20 of 30",
+      "summary": "Figure 10. Global feature importance for the multi-label LSTM model based on SHAP values:"
+    },
+    {
+      "section": "199",
+      "heading": "PDF p. 20: 4.4.1. Global Interpretability (a36d2a94046e43a3:p20:199:fabafc6f3625)",
+      "pdf_page": 20,
+      "printed_page": "20 of 30",
+      "summary": "(a) Fouling prediction showing the top-ranked variables and time steps contributing to diffuser clogging detection; (b) Pressure loss prediction highlighting key aeration flow and oxygen transfer variables driving fault classification."
+    },
+    {
+      "section": "200",
+      "heading": "PDF p. 21: 4.4.1. Global Interpretability (a36d2a94046e43a3:p21:200:f9167b69ecbe)",
+      "pdf_page": 21,
+      "printed_page": "21 of 30",
+      "summary": "Moderate contributions from TEMPin and SNHin in both scenarios suggest these features capture indirect biological effects of aeration degradation, in line with expected process behavior."
+    },
+    {
+      "section": "201",
+      "heading": "PDF p. 21: 4.4.2. Local Explanations (a36d2a94046e43a3:p21:201:946d1778e261)",
+      "pdf_page": 21,
+      "printed_page": "21 of 30",
+      "summary": "4.4.2. Local Explanations Analysis of individual sequences confirmed that the model bases early fault predic-"
+    },
+    {
+      "section": "202",
+      "heading": "PDF p. 21: 4.4.2. Local Explanations (a36d2a94046e43a3:p21:202:efbbef49043a)",
+      "pdf_page": 21,
+      "printed_page": "21 of 30",
+      "summary": "tions on physically meaningful signals. In a pressure loss case in Figure 11a, a sharp drop"
+    },
+    {
+      "section": "203",
+      "heading": "PDF p. 21: 4.4.2. Local Explanations (a36d2a94046e43a3:p21:203:690e121fc191)",
+      "pdf_page": 21,
+      "printed_page": "21 of 30",
+      "summary": "in Qair combined with a smaller decrease in KLa accounted for over 80% of the fault proba-"
+    },
+    {
+      "section": "204",
+      "heading": "PDF p. 21: 4.4.2. Local Explanations (a36d2a94046e43a3:p21:204:d7db5942e4bd)",
+      "pdf_page": 21,
+      "printed_page": "21 of 30",
+      "summary": "bility (>0.95), several timesteps before SNOout exceeded limits. For fouling, in Figure 11b,"
+    },
+    {
+      "section": "205",
+      "heading": "PDF p. 21: 4.4.2. Local Explanations (a36d2a94046e43a3:p21:205:93d64cda00d2)",
+      "pdf_page": 21,
+      "printed_page": "21 of 30",
+      "summary": "persistent decreases in SOout shifted the prediction from healthy to fouled, reflecting the model’s ability to track slow degradation trends over long time horizons."
+    },
+    {
+      "section": "206",
+      "heading": "PDF p. 21: 4.4.2. Local Explanations (a36d2a94046e43a3:p21:206:6d6a95c4fc90)",
+      "pdf_page": 21,
+      "printed_page": "21 of 30",
+      "summary": "Figure 11. Local SHAP explanations for individual predictions: (a) Pressure loss case showing the"
+    },
+    {
+      "section": "207",
+      "heading": "PDF p. 21: 4.4.2. Local Explanations (a36d2a94046e43a3:p21:207:e97b75ec17c8)",
+      "pdf_page": 21,
+      "printed_page": "21 of 30",
+      "summary": "dominant influence of recent Qair drops and KLa decrease on fault probability; ( b) Fouling case illustrating how sustained SOout declines and SNOout increases shift the prediction from healthy to fouled over time. The prominence of Qair and KLa in pressure loss detection highlights the value of reliable Qair and KLa monitoring for rapid intervention. For fouling, the strong role of SOout and SNOout suggests that EQ sensors can provide an effective, lower-cost early warning of diffuser clogging. These insights bridge data-driven predictions with process understanding, supporting actionable, targeted maintenance in WWTP operations."
+    },
+    {
+      "section": "208",
+      "heading": "PDF p. 21: 4.5. Comparative Analysis (a36d2a94046e43a3:p21:208:4de73a651ecb)",
+      "pdf_page": 21,
+      "printed_page": "21 of 30",
+      "summary": "4.5. Comparative Analysis To provide a comprehensive understanding of model behavior, a comparative anal- ysis was conducted between the independent binary classifiers, the unified multi-label classifier, and a baseline RF model trained directly for fault classification. This evaluation highlights trade-offs in accuracy, interpretability, and operational efficiency, guiding future implementation decisions."
+    },
+    {
+      "section": "209",
+      "heading": "PDF p. 21: 4.5.1. Performance Metrics (a36d2a94046e43a3:p21:209:4438738f28b7)",
+      "pdf_page": 21,
+      "printed_page": "21 of 30",
+      "summary": "4.5.1. Performance Metrics"
+    },
+    {
+      "section": "210",
+      "heading": "PDF p. 21: 4.5.1. Performance Metrics (a36d2a94046e43a3:p21:210:beca5bfebc1b)",
+      "pdf_page": 21,
+      "printed_page": "21 of 30",
+      "summary": "Table 6 summarizes the performance metrics of all models evaluated in this study. The"
+    },
+    {
+      "section": "211",
+      "heading": "PDF p. 21: 4.5.1. Performance Metrics (a36d2a94046e43a3:p21:211:c3747284457c)",
+      "pdf_page": 21,
+      "printed_page": "21 of 30",
+      "summary": "independent binary classifiers demonstrated the highest detection accuracy, particularly in distinguishing individual fault types. Specifically, the pressure loss classifier achieved an F1-score of 0.93 and a Jaccard Index of 0.90, while the fouling classifier reached an F1-score of 0.91 and a Jaccard Index of 0.88."
+    },
+    {
+      "section": "212",
+      "heading": "PDF p. 22: 4.5.1. Performance Metrics (a36d2a94046e43a3:p22:212:a95653d69875)",
+      "pdf_page": 22,
+      "printed_page": "22 of 30",
+      "summary": "Table 6. Performance results for predictive models."
+    },
+    {
+      "section": "213",
+      "heading": "PDF p. 22: 4.5.1. Performance Metrics (a36d2a94046e43a3:p22:213:567bb54b12d2)",
+      "pdf_page": 22,
+      "printed_page": "22 of 30",
+      "summary": "Model Accuracy Precision Recall F1-Score Jaccard Index Hamming Loss"
+    },
+    {
+      "section": "214",
+      "heading": "PDF p. 22: 4.5.1. Performance Metrics (a36d2a94046e43a3:p22:214:cfe78882c108)",
+      "pdf_page": 22,
+      "printed_page": "22 of 30",
+      "summary": "Binary Classifier—Pressure Loss 0.95 0.94 0.92 0.93 0.90 0.05"
+    },
+    {
+      "section": "215",
+      "heading": "PDF p. 22: 4.5.1. Performance Metrics (a36d2a94046e43a3:p22:215:b847a082dca5)",
+      "pdf_page": 22,
+      "printed_page": "22 of 30",
+      "summary": "Binary Classifier—Fouling 0.94 0.92 0.90 0.91 0.88 0.06"
+    },
+    {
+      "section": "216",
+      "heading": "PDF p. 22: 4.5.1. Performance Metrics (a36d2a94046e43a3:p22:216:d95b89087ea0)",
+      "pdf_page": 22,
+      "printed_page": "22 of 30",
+      "summary": "Multi-label Classifier (LSTM) 0.94 0.93 0.91 0.92 0.62 0.04"
+    },
+    {
+      "section": "217",
+      "heading": "PDF p. 22: 4.5.1. Performance Metrics (a36d2a94046e43a3:p22:217:d618f1987953)",
+      "pdf_page": 22,
+      "printed_page": "22 of 30",
+      "summary": "The unified multi-label LSTM model delivered competitive performance with a macro- average F1-score of 0.92, offering the advantage of detecting both fault types simultaneously within a single inference pass. The baseline RF model performed noticeably lower, with an average F1-score of 0.84, highlighting the importance of temporal modeling for capturing degradation dynamics effectively."
+    },
+    {
+      "section": "218",
+      "heading": "PDF p. 22: 4.5.1. Performance Metrics (a36d2a94046e43a3:p22:218:a4af26fbd411)",
+      "pdf_page": 22,
+      "printed_page": "22 of 30",
+      "summary": "All results reported in Table 6 refer to the held-out test set. To ensure reproducibil-"
+    },
+    {
+      "section": "219",
+      "heading": "PDF p. 22: 4.5.1. Performance Metrics (a36d2a94046e43a3:p22:219:573611653dad)",
+      "pdf_page": 22,
+      "printed_page": "22 of 30",
+      "summary": "ity and enable fair comparison across models, extended performance metrics with 95% confidence intervals are provided in Table A2 (Appendix A). In addition, confusion matri- ces (Tables A3–A5) for the test set are included in Appendix A to illustrate classification trade-offs and error distributions."
+    },
+    {
+      "section": "220",
+      "heading": "PDF p. 22: 4.5.2. Temporal Split Validation (a36d2a94046e43a3:p22:220:35e9e992e3e2)",
+      "pdf_page": 22,
+      "printed_page": "22 of 30",
+      "summary": "4.5.2. Temporal Split Validation To mitigate the risk of performance inflation due to random window-level splits, an additional evaluation was conducted using a rolling-origin protocol, where earlier simulation periods were used exclusively for training and later periods for validation and testing. This stricter temporal separation resulted in a more noticeable decrease in"
+    },
+    {
+      "section": "221",
+      "heading": "PDF p. 22: 4.5.2. Temporal Split Validation (a36d2a94046e43a3:p22:221:424a10c89630)",
+      "pdf_page": 22,
+      "printed_page": "22 of 30",
+      "summary": "performance compared to the random split strategy reported in Table 6, reflecting reduced"
+    },
+    {
+      "section": "222",
+      "heading": "PDF p. 22: 4.5.2. Temporal Split Validation (a36d2a94046e43a3:p22:222:492dfba73fba)",
+      "pdf_page": 22,
+      "printed_page": "22 of 30",
+      "summary": "training diversity and temporal concept drift."
+    },
+    {
+      "section": "223",
+      "heading": "PDF p. 22: 4.5.2. Temporal Split Validation (a36d2a94046e43a3:p22:223:3afdfb0da7dd)",
+      "pdf_page": 22,
+      "printed_page": "22 of 30",
+      "summary": "Specifically, the pressure loss classifier achieved an accuracy of 0.85 (F1 = 0.70), affected"
+    },
+    {
+      "section": "224",
+      "heading": "PDF p. 22: 4.5.2. Temporal Split Validation (a36d2a94046e43a3:p22:224:522cf2a9c8d6)",
+      "pdf_page": 22,
+      "printed_page": "22 of 30",
+      "summary": "mainly by reduced precision and a higher false alarm rate. The fouling classifier remained"
+    },
+    {
+      "section": "225",
+      "heading": "PDF p. 22: 4.5.2. Temporal Split Validation (a36d2a94046e43a3:p22:225:0441c9a4dbca)",
+      "pdf_page": 22,
+      "printed_page": "22 of 30",
+      "summary": "more robust, with accuracy of 0.88 (F1 = 0.79), indicating that fouling dynamics are more"
+    },
+    {
+      "section": "226",
+      "heading": "PDF p. 22: 4.5.2. Temporal Split Validation (a36d2a94046e43a3:p22:226:55d3c70f7b0d)",
+      "pdf_page": 22,
+      "printed_page": "22 of 30",
+      "summary": "consistent over time. The multi-label model achieved accuracy of 0.82 (macro-F1 = 0.72),"
+    },
+    {
+      "section": "227",
+      "heading": "PDF p. 22: 4.5.2. Temporal Split Validation (a36d2a94046e43a3:p22:227:a71de1af81a9)",
+      "pdf_page": 22,
+      "printed_page": "22 of 30",
+      "summary": "confirming its ability to capture overlapping fault dynamics but also revealing sensitivity to temporal generalization. Early-warning capability was also reduced, with mean lead time for acute pressure loss dropping from ~32 min (random splits) to 20–25 min, and for gradual fouling from ~3 h to approximately 2 h. Despite this reduction, both scenarios still provide actionable horizons for proactive aeration maintenance and supervisory control. Extended metrics for"
+    },
+    {
+      "section": "228",
+      "heading": "PDF p. 22: 4.5.2. Temporal Split Validation (a36d2a94046e43a3:p22:228:ec9d90e3f0b0)",
+      "pdf_page": 22,
+      "printed_page": "22 of 30",
+      "summary": "this experiment are reported in Table 7."
+    },
+    {
+      "section": "229",
+      "heading": "PDF p. 22: 4.5.2. Temporal Split Validation (a36d2a94046e43a3:p22:229:5ace43acf70c)",
+      "pdf_page": 22,
+      "printed_page": "22 of 30",
+      "summary": "Table 7. Performance results for predictive models (time-ordered validation)."
+    },
+    {
+      "section": "230",
+      "heading": "PDF p. 22: 4.5.2. Temporal Split Validation (a36d2a94046e43a3:p22:230:567bb54b12d2)",
+      "pdf_page": 22,
+      "printed_page": "22 of 30",
+      "summary": "Model Accuracy Precision Recall F1-Score Jaccard Index Hamming Loss"
+    },
+    {
+      "section": "231",
+      "heading": "PDF p. 22: 4.5.2. Temporal Split Validation (a36d2a94046e43a3:p22:231:f2f47a0611e8)",
+      "pdf_page": 22,
+      "printed_page": "22 of 30",
+      "summary": "Binary Classifier—Pressure Loss 0.85 0.72 0.74 0.70 0.55 0.15"
+    },
+    {
+      "section": "232",
+      "heading": "PDF p. 22: 4.5.2. Temporal Split Validation (a36d2a94046e43a3:p22:232:f06d6390f803)",
+      "pdf_page": 22,
+      "printed_page": "22 of 30",
+      "summary": "Binary Classifier—Fouling 0.88 0.80 0.79 0.79 0.65 0.12"
+    },
+    {
+      "section": "233",
+      "heading": "PDF p. 22: 4.5.2. Temporal Split Validation (a36d2a94046e43a3:p22:233:1a264eb8e38e)",
+      "pdf_page": 22,
+      "printed_page": "22 of 30",
+      "summary": "Multi-label Classifier (LSTM) 0.82 0.75 0.70 0.72 0.58 0.14"
+    },
+    {
+      "section": "234",
+      "heading": "PDF p. 22: 4.5.3. Feature Exclusion Analysis (a36d2a94046e43a3:p22:234:4e337f3fb0c2)",
+      "pdf_page": 22,
+      "printed_page": "22 of 30",
+      "summary": "4.5.3. Feature Exclusion Analysis Since fault labels were derived from normalized KLa and its impact on expected Qair, there is a risk that models may overfit to the labeling rule rather than learn generalizable degradation signatures. To address this, we repeated the experiments excluding KLa and all variables functionally dependent on it. Performance decreased moderately but remained"
+    },
+    {
+      "section": "235",
+      "heading": "PDF p. 22: 4.5.3. Feature Exclusion Analysis (a36d2a94046e43a3:p22:235:0c09ee13da37)",
+      "pdf_page": 22,
+      "printed_page": "22 of 30",
+      "summary": "robust: the pressure-loss classifier dropped from an accuracy of 0.95 to 0.90 (F1 = 0.89), and"
+    },
+    {
+      "section": "236",
+      "heading": "PDF p. 22: 4.5.3. Feature Exclusion Analysis (a36d2a94046e43a3:p22:236:3be258931b48)",
+      "pdf_page": 22,
+      "printed_page": "22 of 30",
+      "summary": "the fouling classifier from 0.94 to 0.89 (F1 = 0.88). The multi-label model achieved a macro-"
+    },
+    {
+      "section": "237",
+      "heading": "PDF p. 22: 4.5.3. Feature Exclusion Analysis (a36d2a94046e43a3:p22:237:2da9a1e3a6f2)",
+      "pdf_page": 22,
+      "printed_page": "22 of 30",
+      "summary": "average F1 of 0.87 compared to 0.92 with the full feature set. Importantly, early-warning"
+    },
+    {
+      "section": "238",
+      "heading": "PDF p. 23: 4.5.3. Feature Exclusion Analysis (a36d2a94046e43a3:p23:238:8851a891fbee)",
+      "pdf_page": 23,
+      "printed_page": "23 of 30",
+      "summary": "capability was preserved (lead times of approximately 25 min for acute faults and 2.5 h for fouling), supported mainly by routinely measured variables such as SOout, SNOout,"
+    },
+    {
+      "section": "239",
+      "heading": "PDF p. 23: 4.5.3. Feature Exclusion Analysis (a36d2a94046e43a3:p23:239:af9219bb9b26)",
+      "pdf_page": 23,
+      "printed_page": "23 of 30",
+      "summary": "SNHin, and TEMPin. The results in Table 8 indicate that, while KLa-based features enhance"
+    },
+    {
+      "section": "240",
+      "heading": "PDF p. 23: 4.5.3. Feature Exclusion Analysis (a36d2a94046e43a3:p23:240:a8796d1ba563)",
+      "pdf_page": 23,
+      "printed_page": "23 of 30",
+      "summary": "performance, the framework retains predictive value without them, which is an important consideration since online KLa measurements are rarely available in full-scale WWTPs."
+    },
+    {
+      "section": "241",
+      "heading": "PDF p. 23: 4.5.3. Feature Exclusion Analysis (a36d2a94046e43a3:p23:241:2ad091b38cb6)",
+      "pdf_page": 23,
+      "printed_page": "23 of 30",
+      "summary": "Table 8. Performance results without KLa-derived features (test set results)."
+    },
+    {
+      "section": "242",
+      "heading": "PDF p. 23: 4.5.3. Feature Exclusion Analysis (a36d2a94046e43a3:p23:242:567bb54b12d2)",
+      "pdf_page": 23,
+      "printed_page": "23 of 30",
+      "summary": "Model Accuracy Precision Recall F1-Score Jaccard Index Hamming Loss"
+    },
+    {
+      "section": "243",
+      "heading": "PDF p. 23: 4.5.3. Feature Exclusion Analysis (a36d2a94046e43a3:p23:243:a363bf48a4ca)",
+      "pdf_page": 23,
+      "printed_page": "23 of 30",
+      "summary": "Binary Classifier—Pressure Loss 0.90 0.89 0.88 0.89 0.82 0.09"
+    },
+    {
+      "section": "244",
+      "heading": "PDF p. 23: 4.5.3. Feature Exclusion Analysis (a36d2a94046e43a3:p23:244:2b6c3339b19a)",
+      "pdf_page": 23,
+      "printed_page": "23 of 30",
+      "summary": "Binary Classifier—Fouling 0.89 0.88 0.87 0.88 0.80 0.10"
+    },
+    {
+      "section": "245",
+      "heading": "PDF p. 23: 4.5.3. Feature Exclusion Analysis (a36d2a94046e43a3:p23:245:e282d046ae9d)",
+      "pdf_page": 23,
+      "printed_page": "23 of 30",
+      "summary": "Multi-label Classifier (LSTM) 0.89 0.88 0.86 0.87 0.58 0.08"
+    },
+    {
+      "section": "246",
+      "heading": "PDF p. 23: 4.5.4. Stress Test Under Stormwater and Industrial Shock Loads (a36d2a94046e43a3:p23:246:bb65ff6104d9)",
+      "pdf_page": 23,
+      "printed_page": "23 of 30",
+      "summary": "4.5.4. Stress Test Under Stormwater and Industrial Shock Loads While BSM2 includes realistic diurnal and seasonal disturbances, it does not explic- itly represent extreme stormwater inflows or accidental industrial discharges. To assess robustness, additional simulations were performed by increasing influent flow by 40% for 6 h episodes and superimposing COD and ammonium peaks of +30%. Under these"
+    },
+    {
+      "section": "247",
+      "heading": "PDF p. 23: 4.5.4. Stress Test Under Stormwater and Industrial Shock Loads (a36d2a94046e43a3:p23:247:518e43b8d2c8)",
+      "pdf_page": 23,
+      "printed_page": "23 of 30",
+      "summary": "perturbed conditions, the pressure-loss classifier maintained an accuracy of 0.91 (F1 = 0.90)"
+    },
+    {
+      "section": "248",
+      "heading": "PDF p. 23: 4.5.4. Stress Test Under Stormwater and Industrial Shock Loads (a36d2a94046e43a3:p23:248:122b4c29d7d8)",
+      "pdf_page": 23,
+      "printed_page": "23 of 30",
+      "summary": "and the fouling classifier 0.89 (F1 = 0.88). The multi-label model achieved a macro F1 of"
+    },
+    {
+      "section": "249",
+      "heading": "PDF p. 23: 4.5.4. Stress Test Under Stormwater and Industrial Shock Loads (a36d2a94046e43a3:p23:249:c0d19cb5e246)",
+      "pdf_page": 23,
+      "printed_page": "23 of 30",
+      "summary": "0.87 with a Hamming loss of 0.065. Early-warning behavior was preserved, with lead times"
+    },
+    {
+      "section": "250",
+      "heading": "PDF p. 23: 4.5.4. Stress Test Under Stormwater and Industrial Shock Loads (a36d2a94046e43a3:p23:250:97fff8d62ec4)",
+      "pdf_page": 23,
+      "printed_page": "23 of 30",
+      "summary": "of ~20–30 min for acute faults and ~2–2.5 h for gradual fouling. These results indicate"
+    },
+    {
+      "section": "251",
+      "heading": "PDF p. 23: 4.5.4. Stress Test Under Stormwater and Industrial Shock Loads (a36d2a94046e43a3:p23:251:f9b861ddeac6)",
+      "pdf_page": 23,
+      "printed_page": "23 of 30",
+      "summary": "that the RF–LSTM framework generalizes well beyond default BSM2 variability, providing resilience under shock scenarios that approximate wet-weather and industrial disturbances."
+    },
+    {
+      "section": "252",
+      "heading": "PDF p. 23: 4.5.5. Computational Efficiency and Practical Deployment (a36d2a94046e43a3:p23:252:643980110426)",
+      "pdf_page": 23,
+      "printed_page": "23 of 30",
+      "summary": "4.5.5. Computational Efficiency and Practical Deployment While binary models provided marginally better detection performance, they required maintaining two separate NNs, effectively doubling: • Training time (~2 h each); • Memory footprint during inference; • Integration complexity for real-time deployment. In contrast, the multi-label model reduced computational cost by approximately 40%, making it more suitable for online supervisory control systems, especially in large-scale WWTPs where hardware resources are constrained. The multi-label model offered a unique advantage: the ability to detect concurrent fault events. In operational environments, it is plausible that diffuser fouling develops gradually while intermittent pressure loss events occur simultaneously due to localized valve blockages or leaks. Binary classifiers, operating independently, cannot account for such overlapping degradation dynamics. In practical applications, a hybrid deployment strategy may be optimal: • Multi-label model for real-time monitoring and early-warning dashboards; • Binary classifiers as secondary diagnostics, confirming and isolating specific fault types for maintenance planning. While the reported reduction of approximately 40% in compute time was demon- strated in the benchmark experiments described in Section 3.7, a limitation of this study is that the evaluation has not yet been extended to embedded or edge hardware. Given"
+    },
+    {
+      "section": "253",
+      "heading": "PDF p. 23: 4.5.5. Computational Efficiency and Practical Deployment (a36d2a94046e43a3:p23:253:ed84d7ff581d)",
+      "pdf_page": 23,
+      "printed_page": "23 of 30",
+      "summary": "that real WWTP monitoring infrastructures often operate on resource-constrained devices, future work will focus on testing the framework under such conditions to determine its suitability for near real-time deployment in practice."
+    },
+    {
+      "section": "254",
+      "heading": "PDF p. 24: 5. Discussion (a36d2a94046e43a3:p24:254:a1c5138e7ebf)",
+      "pdf_page": 24,
+      "printed_page": "24 of 30",
+      "summary": "5. Discussion"
+    },
+    {
+      "section": "255",
+      "heading": "PDF p. 24: 5.1. Overall Findings (a36d2a94046e43a3:p24:255:de897787390d)",
+      "pdf_page": 24,
+      "printed_page": "24 of 30",
+      "summary": "5.1. Overall Findings The comparative analysis highlights several important findings. First, temporal mod- eling with LSTM networks significantly outperforms static RF classification for both acute pressure loss and chronic fouling detection. By capturing sequential dependencies and progressive degradation patterns, LSTM-based models achieved higher F1-scores and earlier fault identification than non-temporal classifiers. Importantly, the early-warning capability observed ( ≈30–40 min for acute pressure loss and several hours for fouling) translates into tangible operational benefits. The literature indicates that a 20% decline in"
+    },
+    {
+      "section": "256",
+      "heading": "PDF p. 24: 5.1. Overall Findings (a36d2a94046e43a3:p24:256:a8451a6462e2)",
+      "pdf_page": 24,
+      "printed_page": "24 of 30",
+      "summary": "OTE typically increases blower energy demand by 15–25% [55,56]. For a medium-sized"
+    },
+    {
+      "section": "257",
+      "heading": "PDF p. 24: 5.1. Overall Findings (a36d2a94046e43a3:p24:257:0165e52c104e)",
+      "pdf_page": 24,
+      "printed_page": "24 of 30",
+      "summary": "WWTP (≈20,000 PE, blower load ~100 kW), avoiding just 4 h of operation under such"
+    },
+    {
+      "section": "258",
+      "heading": "PDF p. 24: 5.1. Overall Findings (a36d2a94046e43a3:p24:258:ec12a55897fe)",
+      "pdf_page": 24,
+      "printed_page": "24 of 30",
+      "summary": "conditions could save on the order of 60–100 kWh of electricity, equivalent to 10–15 EUR"
+    },
+    {
+      "section": "259",
+      "heading": "PDF p. 24: 5.1. Overall Findings (a36d2a94046e43a3:p24:259:b763d76f7def)",
+      "pdf_page": 24,
+      "printed_page": "24 of 30",
+      "summary": "at current industrial rates [57]. Likewise, anticipating acute pressure-loss events reduces the risk of several hours of insufficient aeration, mitigating effluent non-compliance and unplanned maintenance. While these estimates are illustrative, they demonstrate how predictive detection can provide not only diagnostic value but also measurable energy and reliability gains in practice. Second, the use of RF for feature selection successfully reduced input dimensionality while maintaining or improving classification accuracy. This hybrid approach enhanced model interpretability and computational efficiency. Third, the multi-label classifier demon- strated a balanced trade-off between detection accuracy, computational efficiency, and the ability to handle overlapping fault conditions, making it a practical option for large-scale deployment. Finally, binary classifiers maintained slightly higher precision for isolated faults, indicating that a hybrid monitoring strategy combining both binary and multi-label models could offer optimal predictive maintenance coverage. Collectively, these results support the integration of predictive XAI into WWTP aeration systems, enabling scalable and reliable intelligent maintenance frameworks."
+    },
+    {
+      "section": "260",
+      "heading": "PDF p. 24: 5.2. Methodological Contributions and Advantages in the Context of Previous Studies (a36d2a94046e43a3:p24:260:0e5f76673c2c)",
+      "pdf_page": 24,
+      "printed_page": "24 of 30",
+      "summary": "5.2. Methodological Contributions and Advantages in the Context of Previous Studies This study introduces several methodological advances that extend beyond existing research in WWTP monitoring. Prior studies have primarily focused on threshold-based detection or static ML models that lack temporal reasoning, leading to delayed fault recognition and higher false alarm rates. By leveraging LSTM networks, the proposed framework captures long-term temporal dependencies and nonlinear process dynamics, improving both accuracy and early warning capability. The hybrid RF–LSTM approach represents another novel contribution. While en- semble models like RF have previously been used for feature selection in environmental applications, this study integrates RF directly into a predictive maintenance pipeline, serv- ing both as a feature selector and a baseline classifier. This dual functionality reduces redundancy, enhances interpretability, and provides a benchmark for temporal models. Furthermore, unlike many existing works that develop separate models for each fault type, this research introduces a unified multi-label classifier capable of detecting multiple degradation modes simultaneously. This approach reduces inference time by approximately 40% compared to independent models and enables concurrent detection of overlapping faults, a scenario often observed in full-scale aeration systems. Combined with SHAP-based"
+    },
+    {
+      "section": "261",
+      "heading": "PDF p. 24: 5.2. Methodological Contributions and Advantages in the Context of Previous Studies (a36d2a94046e43a3:p24:261:275cd1a0e112)",
+      "pdf_page": 24,
+      "printed_page": "24 of 30",
+      "summary": "explainability, the framework advances state-of-the-art predictive maintenance by linking data-driven insights to physically meaningful degradation signatures, thus bridging a common gap in operational interpretability."
+    },
+    {
+      "section": "262",
+      "heading": "PDF p. 25: 5.3. Limitations of the Study (a36d2a94046e43a3:p25:262:594d9a5f8ab8)",
+      "pdf_page": 25,
+      "printed_page": "25 of 30",
+      "summary": "5.3. Limitations of the Study Despite these contributions, certain limitations must be acknowledged. The training and evaluation were performed on synthetic data generated via BSM2, which, although standardized and widely accepted, cannot fully capture all operational disturbances and unmodeled dynamics present in real plants. Consequently, some degradation behaviors or sensor noise characteristics may not have been fully represented. Another limitation concerns the computational complexity of LSTM models, which require substantial training data and careful hyperparameter tuning. While this was feasible in the simulation environment, real-world deployment may require continuous retraining and adaptation to site-specific operating conditions. Additionally, the current framework focused on two common faults—pressure loss and diffuser fouling—while other fault types, such as blower malfunctions or sensor drift, were not included. Finally, uncertainty quantification was not explicitly addressed, which may limit confidence estimation in fault predictions during real-time operations."
+    },
+    {
+      "section": "263",
+      "heading": "PDF p. 25: 6. Conclusions (a36d2a94046e43a3:p25:263:b02cfc221251)",
+      "pdf_page": 25,
+      "printed_page": "25 of 30",
+      "summary": "6. Conclusions This study proposed a hybrid predictive maintenance framework for aeration systems in WWTPs, combining RF-based feature selection, LSTM temporal modeling, and SHAP for interpretability. Using the BSM2, we generated synthetic data representing two prevalent degradation modes—acute pressure loss and chronic diffuser fouling—and demonstrated the ability of the proposed approach to detect and explain faults effectively. The main findings of this research are:"
+    },
+    {
+      "section": "264",
+      "heading": "PDF p. 25: 1. Enhanced fault detection: Temporal modeling with LSTM networks significantly (a36d2a94046e43a3:p25:264:eeadafc0b003)",
+      "pdf_page": 25,
+      "printed_page": "25 of 30",
+      "summary": "1. Enhanced fault detection: Temporal modeling with LSTM networks significantly outperformed static RF classifiers, enabling earlier and more accurate detection of both acute and chronic faults."
+    },
+    {
+      "section": "265",
+      "heading": "PDF p. 25: 2. Efficient feature selection: RF-based dimensionality reduction successfully simplified (a36d2a94046e43a3:p25:265:cd11020d2cba)",
+      "pdf_page": 25,
+      "printed_page": "25 of 30",
+      "summary": "2. Efficient feature selection: RF-based dimensionality reduction successfully simplified the model without sacrificing performance, enhancing interpretability and computa- tional efficiency."
+    },
+    {
+      "section": "266",
+      "heading": "PDF p. 25: 3. Unified multi-label classification: The developed multi-label model efficiently handled (a36d2a94046e43a3:p25:266:7bcecef6aecb)",
+      "pdf_page": 25,
+      "printed_page": "25 of 30",
+      "summary": "3. Unified multi-label classification: The developed multi-label model efficiently handled overlapping faults and reduced inference time compared to independent binary classifiers."
+    },
+    {
+      "section": "267",
+      "heading": "PDF p. 25: 4. XAI integration: SHAP analysis provided actionable insights into fault drivers, (a36d2a94046e43a3:p25:267:3b38a126b11c)",
+      "pdf_page": 25,
+      "printed_page": "25 of 30",
+      "summary": "4. XAI integration: SHAP analysis provided actionable insights into fault drivers, strengthening trust and supporting proactive maintenance strategies. These results demonstrate that predictive, explainable AI can significantly improve op- erational reliability and energy efficiency in aeration systems, paving the way for intelligent maintenance frameworks in modern WWTPs. Future research should aim to validate the proposed framework using data from full- scale WWTPs to ensure robustness under operational conditions. Extending the approach to cover additional fault types and multi-stage degradation processes would enable more comprehensive monitoring. Incorporating adaptive learning methods—such as online or transfer learning—could improve model generalizability across different plants, especially where labeled fault data are limited. Probabilistic DL techniques may further enhance reliability by providing uncertainty quantification for risk-informed maintenance decisions. Furthermore, coupling predictive maintenance with advanced control strategies, including reinforcement learning (RL) or model predictive control (MPC), has the potential to support real-time, automated optimization of aeration systems. By addressing these directions, future predictive maintenance solutions can evolve into fully integrated, intelligent decision-support systems that promote sustainable and energy-efficient wastewater treatment operations."
+    },
+    {
+      "section": "268",
+      "heading": "PDF p. 26: 4. XAI integration: SHAP analysis provided actionable insights into fault drivers, (a36d2a94046e43a3:p26:268:76c5bec6ae71)",
+      "pdf_page": 26,
+      "printed_page": "26 of 30",
+      "summary": "Author Contributions: Conceptualization, D.V . and A.E.V .; methodology, D.V .; software, D.V .; validation, D.V . and A.E.V .; formal analysis, D.V .; investigation, D.V .; resources, D.V . and M.B.; data curation, D.V .; writing—original draft preparation, A.E.V . and D.V .; writing—review and editing, A.E.V . and D.V .; visualization, A.E.V .; supervision, M.B.; project administration, M.B.; funding acquisition, D.V . All authors have read and agreed to the published version of the manuscript. Funding: This research was funded by contract no. 7972/31.03.2025, “Îmbunătăt,irea performant,elor sistemelor de management a apelor urbane uzate printr-o abordare integrată s, i tehnici de machine learning” (Improving the performance of urban wastewater management systems through an inte- grated approach and machine learning techniques), at the “Dunărea de Jos” University of Galat,i. The APC was funded by the same project. Data Availability Statement: The data used in this study were generated using the Benchmark Simulation Model No. 2 (BSM2) framework. The datasets, as well as the developed software programs and code, can be made available upon reasonable request from the corresponding author. Conflicts of Interest: The authors declare no conflicts of interest. Abbreviations The following abbreviations are used in this manuscript: AP Average Precision BNR Biological Nutrient Removal BSM2 Benchmark Simulation Model No. 2 COD Chemical Oxygen Demand DL Deep Learning"
+    },
+    {
+      "section": "269",
+      "heading": "PDF p. 26: 4. XAI integration: SHAP analysis provided actionable insights into fault drivers, (a36d2a94046e43a3:p26:269:4da1ae595edf)",
+      "pdf_page": 26,
+      "printed_page": "26 of 30",
+      "summary": "DNNs Deep Neural Networks DO Dissolved Oxygen EQ Effluent Quality IIoT Industrial Internet of Things IWA International Water Association KLa Oxygen Transfer Coefficient LSTM Long Short-Term Memory ML Machine Learning MPC Model Predictive Control NNs Neural Networks OTE Oxygen Transfer Efficiency Qair Airflow rate QP Influent Phosphorus Flow Rate RF Random Forest RL Reinforcement Learning RNNs Recurrent Neural Networks SCADA Supervisory Control and Data Acquisition SHAP Shapley Additive exPlanations SNH Ammonium Concentration SNO Nitrate/Nitrite Concentrations SOout Effluent Dissolved Oxygen TEMP Temperature TSS Total Suspended Solids WWTPs Wastewater Treatment Plants XAI Explainable Artificial Intelligence"
+    },
+    {
+      "section": "270",
+      "heading": "PDF p. 27: 4. XAI integration: SHAP analysis provided actionable insights into fault drivers, (a36d2a94046e43a3:p27:270:2313d810cbe5)",
+      "pdf_page": 27,
+      "printed_page": "27 of 30",
+      "summary": "Appendix A Table A1. Sensitivity analysis of window size and overlap for LSTM models (test set performance). Window Overlap Accuracy Precision Recall F1 Jaccard Hamming Inference Time (ms)"
+    },
+    {
+      "section": "271",
+      "heading": "PDF p. 27: 4. XAI integration: SHAP analysis provided actionable insights into fault drivers, (a36d2a94046e43a3:p27:271:1bb05d91438a)",
+      "pdf_page": 27,
+      "printed_page": "27 of 30",
+      "summary": "10 50% 0.90 0.89 0.87 0.88 0.58 0.09 140"
+    },
+    {
+      "section": "272",
+      "heading": "PDF p. 27: 4. XAI integration: SHAP analysis provided actionable insights into fault drivers, (a36d2a94046e43a3:p27:272:83821d532c2e)",
+      "pdf_page": 27,
+      "printed_page": "27 of 30",
+      "summary": "10 75% 0.91 0.90 0.88 0.89 0.60 0.08 190"
+    },
+    {
+      "section": "273",
+      "heading": "PDF p. 27: 4. XAI integration: SHAP analysis provided actionable insights into fault drivers, (a36d2a94046e43a3:p27:273:e5a30589ca5d)",
+      "pdf_page": 27,
+      "printed_page": "27 of 30",
+      "summary": "10 90% 0.92 0.91 0.88 0.89 0.61 0.08 260"
+    },
+    {
+      "section": "274",
+      "heading": "PDF p. 27: 4. XAI integration: SHAP analysis provided actionable insights into fault drivers, (a36d2a94046e43a3:p27:274:cf7e8a4feade)",
+      "pdf_page": 27,
+      "printed_page": "27 of 30",
+      "summary": "20 50% 0.92 0.91 0.88 0.89 0.61 0.07 150"
+    },
+    {
+      "section": "275",
+      "heading": "PDF p. 27: 4. XAI integration: SHAP analysis provided actionable insights into fault drivers, (a36d2a94046e43a3:p27:275:b6af27e0c432)",
+      "pdf_page": 27,
+      "printed_page": "27 of 30",
+      "summary": "20 75% 0.94 0.93 0.91 0.92 0.62 0.05 220"
+    },
+    {
+      "section": "276",
+      "heading": "PDF p. 27: 4. XAI integration: SHAP analysis provided actionable insights into fault drivers, (a36d2a94046e43a3:p27:276:63bc29ad8f2b)",
+      "pdf_page": 27,
+      "printed_page": "27 of 30",
+      "summary": "20 90% 0.945 0.93 0.91 0.92 0.63 0.05 350"
+    },
+    {
+      "section": "277",
+      "heading": "PDF p. 27: 4. XAI integration: SHAP analysis provided actionable insights into fault drivers, (a36d2a94046e43a3:p27:277:57edabfff480)",
+      "pdf_page": 27,
+      "printed_page": "27 of 30",
+      "summary": "Table A2. Extended performance metrics with 95% confidence intervals (bootstrap, n =1000) for all"
+    },
+    {
+      "section": "278",
+      "heading": "PDF p. 27: 4. XAI integration: SHAP analysis provided actionable insights into fault drivers, (a36d2a94046e43a3:p27:278:5d0cf48511d6)",
+      "pdf_page": 27,
+      "printed_page": "27 of 30",
+      "summary": "models. Model Accuracy [95% CI] Precision [95% CI] Recall [(95% CI] F1-Score [95% CI] Jaccard Index [95% CI] Hamming [95% CI] Binary Classifier— Pressure Loss 0.95 [0.94–0.96] 0.94 [0.92–0.95] 0.92 [0.91–0.94] 0.93 [0.92–0.94] 0.90 [0.88–0.91] 0.05 [0.04–0.06] Binary Classifier— Fouling 0.94 [0.93–0.95] 0.92 [0.91–0.94] 0.90 [0.89–0.92] 0.91 [0.90–0.92] 0.88 [0.86–0.89] 0.06 [0.05–0.07] Multi-label Classifier (LSTM) 0.94 [0.93–0.95] 0.92 [0.91–0.94] 0.91 [0.90–0.92] 0.92 [0.91–0.93] 0.86 [0.84–0.87] 0.04 [0.03–0.05] Table A3. Confusion matrices for Pressure Loss binary LSTM classifiers (test set). Pressure Loss Predicted Fault Predicted Normal True Fault 456 38 True Normal 32 474"
+    },
+    {
+      "section": "279",
+      "heading": "PDF p. 27: 4. XAI integration: SHAP analysis provided actionable insights into fault drivers, (a36d2a94046e43a3:p27:279:cb6aa89655c1)",
+      "pdf_page": 27,
+      "printed_page": "27 of 30",
+      "summary": "Note: Accuracy = 0.95; Precision = 0.93; Recall = 0.92."
+    },
+    {
+      "section": "280",
+      "heading": "PDF p. 27: 4. XAI integration: SHAP analysis provided actionable insights into fault drivers, (a36d2a94046e43a3:p27:280:5d7ad70c4073)",
+      "pdf_page": 27,
+      "printed_page": "27 of 30",
+      "summary": "Table A4. Confusion matrices for Fouling binary LSTM classifiers (test set). Fouling Predicted Fault Predicted Normal True Fault 432 48 True Normal 35 485"
+    },
+    {
+      "section": "281",
+      "heading": "PDF p. 27: 4. XAI integration: SHAP analysis provided actionable insights into fault drivers, (a36d2a94046e43a3:p27:281:75043b498b47)",
+      "pdf_page": 27,
+      "printed_page": "27 of 30",
+      "summary": "Note: Accuracy = 0.94; Precision = 0.92; Recall = 0.90."
+    },
+    {
+      "section": "282",
+      "heading": "PDF p. 27: 4. XAI integration: SHAP analysis provided actionable insights into fault drivers, (a36d2a94046e43a3:p27:282:50939cf906d4)",
+      "pdf_page": 27,
+      "printed_page": "27 of 30",
+      "summary": "Table A5. Confusion matrices for multi-label LSTM classifiers (test set). True\\Predicted No Fault Pressure Loss Fouling Both"
+    },
+    {
+      "section": "283",
+      "heading": "PDF p. 27: 4. XAI integration: SHAP analysis provided actionable insights into fault drivers, (a36d2a94046e43a3:p27:283:2ff38658b4ad)",
+      "pdf_page": 27,
+      "printed_page": "27 of 30",
+      "summary": "No Fault 450 28 30 12"
+    },
+    {
+      "section": "284",
+      "heading": "PDF p. 27: 4. XAI integration: SHAP analysis provided actionable insights into fault drivers, (a36d2a94046e43a3:p27:284:c98e30222550)",
+      "pdf_page": 27,
+      "printed_page": "27 of 30",
+      "summary": "Pressure Loss 34 210 18 8"
+    },
+    {
+      "section": "285",
+      "heading": "PDF p. 27: 4. XAI integration: SHAP analysis provided actionable insights into fault drivers, (a36d2a94046e43a3:p27:285:800a4a9ae1b9)",
+      "pdf_page": 27,
+      "printed_page": "27 of 30",
+      "summary": "Fouling 40 20 220 12"
+    },
+    {
+      "section": "286",
+      "heading": "PDF p. 27: 4. XAI integration: SHAP analysis provided actionable insights into fault drivers, (a36d2a94046e43a3:p27:286:85b78a95b913)",
+      "pdf_page": 27,
+      "printed_page": "27 of 30",
+      "summary": "Both Faults 10 8 14 90"
+    },
+    {
+      "section": "287",
+      "heading": "PDF p. 27: 4. XAI integration: SHAP analysis provided actionable insights into fault drivers, (a36d2a94046e43a3:p27:287:faacb105c13a)",
+      "pdf_page": 27,
+      "printed_page": "27 of 30",
+      "summary": "Note: Macro-F1 ≈ 0.88; Hamming loss ≈ 0.06."
+    }
+  ]
+}

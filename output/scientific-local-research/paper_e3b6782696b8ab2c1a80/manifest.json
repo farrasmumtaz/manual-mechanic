@@ -1,0 +1,1275 @@
+{
+  "slug": "paper_e3b6782696b8ab2c1a80",
+  "title": "Retrieval-Augmented Inspection Recommendations from Accident Cases and Technical Standards",
+  "scope": "general",
+  "manufacturer": "Not applicable: scientific research, not manufacturer documentation",
+  "publisher": "MDPI",
+  "source_host": "doi.org (resolver; original download host not established)",
+  "document_number": "10.3390/electronics15235526",
+  "revision": "Not stated: source identified by DOI or SHA-256",
+  "url": "https://doi.org/10.3390/electronics15235526",
+  "source_sha256": "dc2192ad7951c91b863781fd0b38fa9ac7cd1ef44f228e32bb3c8b02928229ab",
+  "rights_status": "local_research_unverified",
+  "applicability": [],
+  "bibliography": {
+    "doi": "10.3390/electronics15235526",
+    "source_id": "sha256:dc2192ad7951c91b863781fd0b38fa9ac7cd1ef44f228e32bb3c8b02928229ab",
+    "title": "Retrieval-Augmented Inspection Recommendations from Accident Cases and Technical Standards",
+    "authors": [
+      "Kunyu Song",
+      "Hongbin Huang",
+      "Jin Xu"
+    ],
+    "year": 2026,
+    "publisher": "MDPI",
+    "venue": "Electronics",
+    "license": "CC-BY-version-unspecified",
+    "registry_endpoint": "",
+    "verified_at": "2026-12-22T07:22:26.655708+00:00",
+    "acceptance_policy": "local_research",
+    "verification_scope": "Audit core metadata matched to local PDF; license and registry not evaluated"
+  },
+  "content_type": "local_research_source_text",
+  "modification_notice": "Front matter, reference section and trailing matter, repeated margins and extraction noise removed; whitespace/Unicode normalized; page-bounded chunks. Not technical approval.",
+  "sections": [
+    {
+      "section": "1",
+      "heading": "PDF p. 1: Abstract (dc2192ad7951c91b:p1:1:9f977e6e0417)",
+      "pdf_page": 1,
+      "printed_page": "not detected; PDF p. 1",
+      "summary": "Abstract Case reports suggest which inspections should be performed after a power equipment accident. Technical standards specify inspection procedures and their applicable condi- tions. We compared how both source types are used in a locally deployed language model. The model recommended up to five inspections based on incomplete accident materials and retrieved passages. Development used 29 reports covering 26 accidents; indepen- dent testing used 21 unseen accident groups with date-constrained retrieval. Across all 21 groups, recorded-inspection macro-coverage was 0.1134 for historical-frequency selec- tion, 0.1015 for direct case reuse, 0.1140 for joint generation, and 0.1353 for fixed fusion. Among the 15 groups with eligible history, the corresponding coverages were 0.1588, 0.1421, 0.0955, and 0.1163. The baselines return empty lists for six groups without eligible history. Current-material-only generation reached 0.1290 overall; retrieval provided no confirmed coverage gain on unseen accidents. With eligible history, fixed fusion retained 104 of 151 reference hits from the separate responses, whereas joint generation retained 66 and supplied 17 additional hits. A baseline-first list with generated refill reached 0.1463 coverage, chiefly by filling empty historical lists. These exploratory comparisons identify complementary candidates, short-list selection losses, and a role for generation"
+    },
+    {
+      "section": "2",
+      "heading": "PDF p. 1: Abstract (dc2192ad7951c91b:p1:2:01b894e7b83e)",
+      "pdf_page": 1,
+      "printed_page": "not detected; PDF p. 1",
+      "summary": "as an empty-history fallback. Reference extraction and matching have not undergone independent human verification. Keywords: accident investigation; inspection recommendations; retrieval-augmented generation; technical standards; case retrieval"
+    },
+    {
+      "section": "3",
+      "heading": "PDF p. 1: 1. Introduction (dc2192ad7951c91b:p1:3:585a96a686c9)",
+      "pdf_page": 1,
+      "printed_page": "not detected; PDF p. 1",
+      "summary": "1. Introduction An accident investigation must first determine what to check next. Protection- system operation or visible damage may be the only evidence available at first. On-site observations, measurements, and sample analyses can then change the inspections needed. Investigators must connect these observations to the next measurements while the cause remains unresolved. We describe a recommended inspection by its object– method combination, purpose, and applicable conditions. Each recommendation thus identifies what to inspect at that stage and the uncertainty the inspection is intended to resolve. Technical standards specify inspection procedures for particular equipment, events, and samples. A clause applies only when its preconditions are met, and the initial accident report may not establish whether those preconditions hold. Case reports record the obser- vations, inspections, and findings of previous investigations. The order of inspections in a Electronics 2026, 15, 5526 https://doi.org/10.3390/electronics15235526"
+    },
+    {
+      "section": "4",
+      "heading": "PDF p. 2: 1. Introduction (dc2192ad7951c91b:p2:4:1dea5f8df822)",
+      "pdf_page": 2,
+      "printed_page": "2 of 16",
+      "summary": "report may suggest components or measurement items that the current materials do not yet cover. We used these inspection sequences to help plan inspections, while keeping the relevant findings attributed to the historical accident in which they were recorded. In retrieval-augmented generation (RAG), retrieved text passages are used to construct a response [1]. In inspection planning, case passages and standards passages may propose more check items than a response can hold. Component checks suggested by cases and sample checks specified by standards must compete for a limited number of list slots. When both sources are introduced together, check items already present in single-library responses may be displaced. Items absent from both single-library responses may also appear. We compare coverage and track these changes in the selected checks. We compared four knowledge-input conditions on internal accident reports while keeping the generator, current-material window, and response format unchanged. Recom- mendations included purposes, conditions, and references to retrieved case and standards passages. Development results prompted a post hoc selection comparison on the saved single-library responses. We alternated between their entries, skipping exact duplicates. The saved lists fixed the candidate pool for tracing retained suggestions and identifying sugges- tions supplied by joint generation. We then froze this rule and tested it on unseen accidents,"
+    },
+    {
+      "section": "5",
+      "heading": "PDF p. 2: 1. Introduction (dc2192ad7951c91b:p2:5:4cafa6f50996)",
+      "pdf_page": 2,
+      "printed_page": "2 of 16",
+      "summary": "alongside two non-generative baselines and separately ablated retrieval components. We scored each list against the later inspections documented in its report and tracked source-specific matches through combination. Repeated runs and alternative matching rules were used to check whether the findings persisted. The study distinguishes develop- ment data, three exposed pilot cases, and an independent test cohort. Its contribution is an empirical account of which checks the separate evidence routes supply, how a five-item list retains or loses them, and when generation supplements direct reuse. The independent evaluation applies historical availability constraints and reports results both with and with- out eligible cases. A separate development-stage fact-processing experiment is documented in Supplementary Section S6."
+    },
+    {
+      "section": "6",
+      "heading": "PDF p. 2: 2. Related Work (dc2192ad7951c91b:p2:6:af39e47cb1cb)",
+      "pdf_page": 2,
+      "printed_page": "2 of 16",
+      "summary": "2. Related Work"
+    },
+    {
+      "section": "7",
+      "heading": "PDF p. 2: 2.1. Retrieval and Reuse in Industrial Maintenance (dc2192ad7951c91b:p2:7:63f329fc44be)",
+      "pdf_page": 2,
+      "printed_page": "2 of 16",
+      "summary": "2.1. Retrieval and Reuse in Industrial Maintenance Wulf et al. [2] presented the design and evaluation of retrieval-augmented guidance at a machine manufacturer, and Shi et al. [3] used a knowledge graph to support struc- tured maintenance guidance. The underlying idea of conditioning generation on retrieved passages was developed for knowledge-intensive language tasks by Lewis et al. [1]. Our question is which inspection to undertake as initial and field observations become available. The use of earlier accident reports follows the retrieval-and-reuse part of case-based reasoning. Aamodt and Plaza [4] placed these operations in a cycle that also includes revision and retention. For an inspection recommendation, reuse means drawing an anal- ogy from a case while keeping its observations and outcomes attached to their original accident. A standards clause has a different role: it supplies a requirement or procedure with conditions for its use. Separate case and standards inputs allow us to inspect the directions suggested by each source before combining their responses. Data-driven diagnosis addresses a related but distinct task. Sun et al. [5] benchmarked neural network backbones for heating, ventilation, and air conditioning (HV AC) fault clas- sification and parameter regression. Their comparison concerns prediction from measured system data. Here, the output is a next-inspection list based on an incomplete narrative, re-"
+    },
+    {
+      "section": "8",
+      "heading": "PDF p. 2: 2.1. Retrieval and Reuse in Industrial Maintenance (dc2192ad7951c91b:p2:8:6b1efb668887)",
+      "pdf_page": 2,
+      "printed_page": "2 of 16",
+      "summary": "trieved accident analogues, and conditional standards guidance. Our contribution concerns the evidence routes and selection of those inspections: joint generation combines passages before producing a list, whereas fixed fusion preserves candidates generated separately and makes their retention and loss directly traceable."
+    },
+    {
+      "section": "9",
+      "heading": "PDF p. 3: 2.2. Evidence Ranking and Combination (dc2192ad7951c91b:p3:9:3b4e991f65af)",
+      "pdf_page": 3,
+      "printed_page": "3 of 16",
+      "summary": "2.2. Evidence Ranking and Combination Evidence can be combined when passages are retrieved or when the answer is gener- ated. BM25 uses term matches and collection statistics to rank passages [6]. Reciprocal rank fusion (RRF) takes the positions in ranked lists as its inputs, so combining the lists requires no score calibration [7]. Fusion-in-Decoder works within the generator. It encodes each passage with the question and makes those representations available to the decoder [8]; the method was evaluated on passage aggregation for open-domain question answering. We apply rank fusion during standards retrieval and compare two ways of producing the inspection list afterward. Joint generation receives both libraries in a single call. Fixed fusion draws from the two responses generated with one library each. Those separate responses give us candidate lists against which to trace the joint output: a match can be retained from the lists or appear only with joint generation."
+    },
+    {
+      "section": "10",
+      "heading": "PDF p. 3: 2.3. Source Support and Evaluation (dc2192ad7951c91b:p3:10:bb3d857edeea)",
+      "pdf_page": 3,
+      "printed_page": "3 of 16",
+      "summary": "2.3. Source Support and Evaluation Gao et al. [9] treat citation support as a separate aspect of answer quality. For an inspection recommendation, source support for the procedure and its applicability to the current material must both be considered. Even an accurate procedure description may have a prerequisite that the current accident account leaves unresolved. RAGAS (Retrieval Augmented Generation Assessment) [10] and ARES (Automated RAG Evaluation System) [11] automate the evaluation of retrieval-augmented systems. ARES combines trained judge models with a small human-annotated dataset through prediction-powered inference. FActScore [12] checks individual facts in long-form text against their sources. Our main evaluation matches inspection recommendations to recorded checks by object and method. A separate development-stage fact-processing experiment is documented in Supplementary Section S6."
+    },
+    {
+      "section": "11",
+      "heading": "PDF p. 3: 3. Method (dc2192ad7951c91b:p3:11:d3807eccd681)",
+      "pdf_page": 3,
+      "printed_page": "3 of 16",
+      "summary": "3. Method"
+    },
+    {
+      "section": "12",
+      "heading": "PDF p. 3: 3.1. Task and Evidence Representation (dc2192ad7951c91b:p3:12:e98e9c741168)",
+      "pdf_page": 3,
+      "printed_page": "3 of 16",
+      "summary": "3.1. Task and Evidence Representation"
+    },
+    {
+      "section": "13",
+      "heading": "PDF p. 3: 3.1. Task and Evidence Representation (dc2192ad7951c91b:p3:13:453a318ac2cb)",
+      "pdf_page": 3,
+      "printed_page": "3 of 16",
+      "summary": "For report i, we form a task t = (i, s) at stage s ∈ {initial, field}. The current-material"
+    },
+    {
+      "section": "14",
+      "heading": "PDF p. 3: 3.1. Task and Evidence Representation (dc2192ad7951c91b:p3:14:b36028c9d9e9)",
+      "pdf_page": 3,
+      "printed_page": "3 of 16",
+      "summary": "input Ct was selected from the accident description within the text budget. At the field stage, field observations were added. Up to two provisional cause directions may precede the response’s ordered inspection list"
+    },
+    {
+      "section": "15",
+      "heading": "PDF p. 3: 3.1. Task and Evidence Representation (dc2192ad7951c91b:p3:15:9ead77f859e7)",
+      "pdf_page": 3,
+      "printed_page": "3 of 16",
+      "summary": "Lt = (a1, ... , am), m ≤ k, aj = (uj, pj, κj, Sj), k = 5, (1)"
+    },
+    {
+      "section": "16",
+      "heading": "PDF p. 3: 3.1. Task and Evidence Representation (dc2192ad7951c91b:p3:16:88dcb4244041)",
+      "pdf_page": 3,
+      "printed_page": "3 of 16",
+      "summary": "Here, uj is the object and inspection method, pj the purpose, κj the applicable conditions,"
+    },
+    {
+      "section": "17",
+      "heading": "PDF p. 3: 3.1. Task and Evidence Representation (dc2192ad7951c91b:p3:17:178d2bcf5985)",
+      "pdf_page": 3,
+      "printed_page": "3 of 16",
+      "summary": "and Sj the source identifiers and quotations. Provisional causes provide context for selecting checks. Scoring applies to the inspections. The historical library H groups fragments by report and labels them by accident and field. The standards library R stores clauses with version and applicability metadata. Retrieval returns Ht and Rt with identifiers that allow the passages to be traced to these"
+    },
+    {
+      "section": "18",
+      "heading": "PDF p. 3: 3.1. Task and Evidence Representation (dc2192ad7951c91b:p3:18:6704e63bcac8)",
+      "pdf_page": 3,
+      "printed_page": "3 of 16",
+      "summary": "records. We determine the stage boundaries from the report before retrieval. Figure 1"
+    },
+    {
+      "section": "19",
+      "heading": "PDF p. 3: 3.1. Task and Evidence Representation (dc2192ad7951c91b:p3:19:3b65374c94d3)",
+      "pdf_page": 3,
+      "printed_page": "3 of 16",
+      "summary": "shows how the retrieved passages enter joint generation and how the saved single-library responses enter the subsequent fixed-fusion comparison."
+    },
+    {
+      "section": "20",
+      "heading": "PDF p. 4: 3.1. Task and Evidence Representation (dc2192ad7951c91b:p4:20:7d7895dcfc1c)",
+      "pdf_page": 4,
+      "printed_page": "4 of 16",
+      "summary": "(a) Joint generation: one response (b) Fixed fusion: two responses Current material C Initial or field stage Cases H Event + BM25 Up to two cases Standards R Rank fusion Up to three clauses Joint LLM C + H + R Five-item list Purpose and conditions Citations Exclude the target group Apply date eligibility Same evidence budgets Same current material and single-library evidence CH C + H CR C + R Alternate and deduplicate r1, h1, r2, h2, ... Five-item list Keep conditions and citations Later-recorded inspections Evaluation reference only Coverage, retained and lost reference hits Five-item limit for every method"
+    },
+    {
+      "section": "21",
+      "heading": "PDF p. 4: 3.1. Task and Evidence Representation (dc2192ad7951c91b:p4:21:b9c5ba813481)",
+      "pdf_page": 4,
+      "printed_page": "4 of 16",
+      "summary": "Figure 1. Recommendation routes. Joint generation receives both libraries in one response; fixed"
+    },
+    {
+      "section": "22",
+      "heading": "PDF p. 4: 3.1. Task and Evidence Representation (dc2192ad7951c91b:p4:22:2fc97da80d0f)",
+      "pdf_page": 4,
+      "printed_page": "4 of 16",
+      "summary": "fusion selects from two single-library responses. Later-recorded inspections enter evaluation only. The development fact-processing task is reported separately in Supplementary Section S6. LLM: large language model."
+    },
+    {
+      "section": "23",
+      "heading": "PDF p. 4: 3.2. Case Retrieval and Standards Retrieval (dc2192ad7951c91b:p4:23:3575dc9da241)",
+      "pdf_page": 4,
+      "printed_page": "4 of 16",
+      "summary": "3.2. Case Retrieval and Standards Retrieval Case retrieval first applied the allowed historical identifiers At for each task, excluding the target report and associated material. For chronological evaluation, At additionally enforces the availability rules in Section 4.2. With g(i) denoting the accident group of report i, the eligible case set was"
+    },
+    {
+      "section": "24",
+      "heading": "PDF p. 4: 3.2. Case Retrieval and Standards Retrieval (dc2192ad7951c91b:p4:24:7d158c04fc49)",
+      "pdf_page": 4,
+      "printed_page": "4 of 16",
+      "summary": "Ht = {c ∈ H ∶ ID(c) ∈ At, g(c) ≠ g(i)}. (2)"
+    },
+    {
+      "section": "25",
+      "heading": "PDF p. 4: 3.2. Case Retrieval and Standards Retrieval (dc2192ad7951c91b:p4:25:39a8fd15047a)",
+      "pdf_page": 4,
+      "printed_page": "4 of 16",
+      "summary": "The query qt joined event-bearing current passages after removing numeric strings and station names, appended the selected field observations, and truncated the result to 4000 characters. Fixed patterns identified event features concerning cooling, external faults, energization, venting, and tap operation. Let EF(qt) be the query features in this focus set and E(c) those found in the candidate summary and protection-action text. Cases were sorted by the ascending lexicographic key"
+    },
+    {
+      "section": "26",
+      "heading": "PDF p. 4: 3.2. Case Retrieval and Standards Retrieval (dc2192ad7951c91b:p4:26:7033e946cbfc)",
+      "pdf_page": 4,
+      "printed_page": "4 of 16",
+      "summary": "Kt(c) = (−|EF(qt) ∩ E(c)|, − BM25(qt, dc), ID(c)), (3)"
+    },
+    {
+      "section": "27",
+      "heading": "PDF p. 4: 3.2. Case Retrieval and Standards Retrieval (dc2192ad7951c91b:p4:27:4ddf42b316aa)",
+      "pdf_page": 4,
+      "printed_page": "4 of 16",
+      "summary": "where dc contained the retained summary and protection-action fragments and E(c) was extracted from that text. Shared features thus took priority over BM25 score, with the stable case identifier resolving ties. Cases lacking these shared features followed in the ranking and could still be selected. From the ranked cases, we selected at most two belonging to different accident groups. Within a selected case, BM25 ordered the fragments for a total text allowance of 550 charac- ters. The selection attempted to include one fragment from each of the summary/protection- action, inspection/test-result, and recorded-cause groups. Tokenization retained alphanu-"
+    },
+    {
+      "section": "28",
+      "heading": "PDF p. 4: 3.2. Case Retrieval and Standards Retrieval (dc2192ad7951c91b:p4:28:bad6b7009121)",
+      "pdf_page": 4,
+      "printed_page": "4 of 16",
+      "summary": "meric tokens together with Chinese character unigrams and bigrams; BM25 used k1 = 1.5"
+    },
+    {
+      "section": "29",
+      "heading": "PDF p. 4: 3.2. Case Retrieval and Standards Retrieval (dc2192ad7951c91b:p4:29:91fadd011c8c)",
+      "pdf_page": 4,
+      "printed_page": "4 of 16",
+      "summary": "and b = 0.75."
+    },
+    {
+      "section": "30",
+      "heading": "PDF p. 4: 3.2. Case Retrieval and Standards Retrieval (dc2192ad7951c91b:p4:30:85e9f32479f6)",
+      "pdf_page": 4,
+      "printed_page": "4 of 16",
+      "summary": "Two queries were used for standards retrieval. The shared query was qC = qt; the"
+    },
+    {
+      "section": "31",
+      "heading": "PDF p. 4: 3.2. Case Retrieval and Standards Retrieval (dc2192ad7951c91b:p4:31:d8ddf31654f2)",
+      "pdf_page": 4,
+      "printed_page": "4 of 16",
+      "summary": "event-and-task query qE expanded fixed event terms found in qt with generic terms for faults, checks, tests, causes, and handling. Each query yielded a BM25 ranking Bq of all"
+    },
+    {
+      "section": "32",
+      "heading": "PDF p. 5: 3.2. Case Retrieval and Standards Retrieval (dc2192ad7951c91b:p5:32:8fcb61f94e50)",
+      "pdf_page": 5,
+      "printed_page": "5 of 16",
+      "summary": "standards records using their scenario descriptions and source text. RRF combined the rankings [7]:"
+    },
+    {
+      "section": "33",
+      "heading": "PDF p. 5: 3.2. Case Retrieval and Standards Retrieval (dc2192ad7951c91b:p5:33:230e3bb3bc7e)",
+      "pdf_page": 5,
+      "printed_page": "5 of 16",
+      "summary": "sR(d ∣ t) = ∑"
+    },
+    {
+      "section": "34",
+      "heading": "PDF p. 5: 3.2. Case Retrieval and Standards Retrieval (dc2192ad7951c91b:p5:34:97530349240a)",
+      "pdf_page": 5,
+      "printed_page": "5 of 16",
+      "summary": "q∈{qC,qE}∶d∈Bq"
+    },
+    {
+      "section": "35",
+      "heading": "PDF p. 5: 3.2. Case Retrieval and Standards Retrieval (dc2192ad7951c91b:p5:35:93454a0bf59c)",
+      "pdf_page": 5,
+      "printed_page": "5 of 16",
+      "summary": "1 60 + rankBq(d) . (4) We scanned the fused ranking for up to three clause cards whose combined length fit the 1500-character allowance. A card contained its version, section, applicability, and source text. When a card exceeded the remaining space, the scan skipped it and continued with the next card. Ties in the BM25 and fused rankings were resolved using stable clause identifiers. The development control removed the second standards query together with case-feature priority. The independent evaluation removes each component separately (Section 5.4)."
+    },
+    {
+      "section": "36",
+      "heading": "PDF p. 5: 3.3. Joint Generation with Source Roles (dc2192ad7951c91b:p5:36:3c469af8fa4d)",
+      "pdf_page": 5,
+      "printed_page": "5 of 16",
+      "summary": "3.3. Joint Generation with Source Roles We labeled the prompt’s sources as current accident materials, historical analogues, or standard guidance. The generator was instructed to link each finding to its equipment or component, event, and oil or gas sample. For a clause whose precondition remained unresolved in the available information, the inspection recommendation had to state that condition. The instructions required consulting records when test status was uncertain and specifying a purpose beyond the existing results for any repeated inspection. These rules specified how inspections are recommended under incomplete information."
+    },
+    {
+      "section": "37",
+      "heading": "PDF p. 5: 3.3. Joint Generation with Source Roles (dc2192ad7951c91b:p5:37:02babd48cf36)",
+      "pdf_page": 5,
+      "printed_page": "5 of 16",
+      "summary": "With the common prompt and answer schema included in the generator Fθ, the joint"
+    },
+    {
+      "section": "38",
+      "heading": "PDF p. 5: 3.3. Joint Generation with Source Roles (dc2192ad7951c91b:p5:38:fae3dd366d83)",
+      "pdf_page": 5,
+      "printed_page": "5 of 16",
+      "summary": "and single-library responses are written as LHR"
+    },
+    {
+      "section": "39",
+      "heading": "PDF p. 5: 3.3. Joint Generation with Source Roles (dc2192ad7951c91b:p5:39:f17384f4e7fa)",
+      "pdf_page": 5,
+      "printed_page": "5 of 16",
+      "summary": "t = Fθ(Ct, Ht, Rt),"
+    },
+    {
+      "section": "40",
+      "heading": "PDF p. 5: 3.3. Joint Generation with Source Roles (dc2192ad7951c91b:p5:40:3ebe95bc23ae)",
+      "pdf_page": 5,
+      "printed_page": "5 of 16",
+      "summary": "LH"
+    },
+    {
+      "section": "41",
+      "heading": "PDF p. 5: 3.3. Joint Generation with Source Roles (dc2192ad7951c91b:p5:41:31a3104ead54)",
+      "pdf_page": 5,
+      "printed_page": "5 of 16",
+      "summary": "t = Fθ(Ct, Ht, ∅), LR"
+    },
+    {
+      "section": "42",
+      "heading": "PDF p. 5: 3.3. Joint Generation with Source Roles (dc2192ad7951c91b:p5:42:c7faf01887ef)",
+      "pdf_page": 5,
+      "printed_page": "5 of 16",
+      "summary": "t = Fθ(Ct, ∅, Rt)."
+    },
+    {
+      "section": "43",
+      "heading": "PDF p. 5: 3.3. Joint Generation with Source Roles (dc2192ad7951c91b:p5:43:97ce6126f9ba)",
+      "pdf_page": 5,
+      "printed_page": "5 of 16",
+      "summary": "(5)"
+    },
+    {
+      "section": "44",
+      "heading": "PDF p. 5: 3.3. Joint Generation with Source Roles (dc2192ad7951c91b:p5:44:d10baac09a73)",
+      "pdf_page": 5,
+      "printed_page": "5 of 16",
+      "summary": "The current-material condition is Fθ(Ct, ∅, ∅). Changing the evidence inputs does not"
+    },
+    {
+      "section": "45",
+      "heading": "PDF p. 5: 3.3. Joint Generation with Source Roles (dc2192ad7951c91b:p5:45:3bb45b1189c0)",
+      "pdf_page": 5,
+      "printed_page": "5 of 16",
+      "summary": "eliminate the model’s general knowledge. Even without support from a specific retrieved passage, the model may use that knowledge to recommend a check. Citations were limited to the supplied passages; each check could include up to two short, continuous quotations. The response was allowed to stop before five checks. We used Qwen3-14B-AWQ without task-specific training. Its activation-aware weight quantization (AWQ) reduces deployment resource requirements [13]; the execution settings are specified in Section 4."
+    },
+    {
+      "section": "46",
+      "heading": "PDF p. 5: 3.4. Fixed Fusion of Single-Library Responses (dc2192ad7951c91b:p5:46:b16104b733a0)",
+      "pdf_page": 5,
+      "printed_page": "5 of 16",
+      "summary": "3.4. Fixed Fusion of Single-Library Responses The saved lists LH"
+    },
+    {
+      "section": "47",
+      "heading": "PDF p. 5: 3.4. Fixed Fusion of Single-Library Responses (dc2192ad7951c91b:p5:47:99298ea12d01)",
+      "pdf_page": 5,
+      "printed_page": "5 of 16",
+      "summary": "t = (h1, h2, ...) and LR"
+    },
+    {
+      "section": "48",
+      "heading": "PDF p. 5: 3.4. Fixed Fusion of Single-Library Responses (dc2192ad7951c91b:p5:48:80c3e5707aac)",
+      "pdf_page": 5,
+      "printed_page": "5 of 16",
+      "summary": "t = (r1, r2, ...) were paired by task and repetition."
+    },
+    {
+      "section": "49",
+      "heading": "PDF p. 5: 3.4. Fixed Fusion of Single-Library Responses (dc2192ad7951c91b:p5:49:1694e568200d)",
+      "pdf_page": 5,
+      "printed_page": "5 of 16",
+      "summary": "Standards supplied the first candidate in the main alternating rule:"
+    },
+    {
+      "section": "50",
+      "heading": "PDF p. 5: 3.4. Fixed Fusion of Single-Library Responses (dc2192ad7951c91b:p5:50:a0edde329437)",
+      "pdf_page": 5,
+      "printed_page": "5 of 16",
+      "summary": "Zt = (r1, h1, r2, h2, ...),"
+    },
+    {
+      "section": "51",
+      "heading": "PDF p. 5: 3.4. Fixed Fusion of Single-Library Responses (dc2192ad7951c91b:p5:51:53a36375dcfb)",
+      "pdf_page": 5,
+      "printed_page": "5 of 16",
+      "summary": "LF"
+    },
+    {
+      "section": "52",
+      "heading": "PDF p. 5: 3.4. Fixed Fusion of Single-Library Responses (dc2192ad7951c91b:p5:52:c8528dcb37ff)",
+      "pdf_page": 5,
+      "printed_page": "5 of 16",
+      "summary": "t = Takek(Uniquen(Zt)), k = 5."
+    },
+    {
+      "section": "53",
+      "heading": "PDF p. 5: 3.4. Fixed Fusion of Single-Library Responses (dc2192ad7951c91b:p5:53:f0281825f2fa)",
+      "pdf_page": 5,
+      "printed_page": "5 of 16",
+      "summary": "(6) Before checking for duplicates, n(u) applies Unicode Normalization Form KC (NFKC), lowercases letters, and removes non-alphanumeric characters. Uniquen removes later occurrences of an action with the same normalized text. Selection skips a list once it is exhausted. Takek returns the first k surviving entries, or all surviving entries when fewer remain. The selected entries keep their purposes, conditions, source references, and quotations. We omit the repetition index for readability. We varied the starting source and the order in which entries were selected. Selection either alternated between the two lists or exhausted one before moving to the other. These rules were specified after inspecting development results and before scoring the selection variants. They were subsequently frozen for independent testing. A failed path contributed"
+    },
+    {
+      "section": "54",
+      "heading": "PDF p. 6: 3.4. Fixed Fusion of Single-Library Responses (dc2192ad7951c91b:p6:54:4cf62b87c0ca)",
+      "pdf_page": 6,
+      "printed_page": "6 of 16",
+      "summary": "an empty list, so selection continued from the other path. Every selected entry retained its original wording. Fixed fusion makes no additional generation call during selection. It uses two saved responses per task and repetition; joint generation uses one."
+    },
+    {
+      "section": "55",
+      "heading": "PDF p. 6: 3.5. Non-Generative Baselines and Generated Refill (dc2192ad7951c91b:p6:55:269b866384cb)",
+      "pdf_page": 6,
+      "printed_page": "6 of 16",
+      "summary": "3.5. Non-Generative Baselines and Generated Refill Historical-frequency selection (FREQ) returns up to five normalized inspection con- cepts ranked by their occurrence across eligible historical accident groups. Direct case reuse (DIRECT) takes inspection concepts from the same two retrieved case groups used by case-conditioned generation (CH), preserving the deterministic retrieval and inspection- index order and skipping duplicates. The baselines use the same date cutoff, target-group exclusion, and five-item limit as the generated conditions. They access the complete inspec- tion index of eligible reports, whereas the generator sees the limited passages described above. Thus, these are practical reuse comparators with an explicit difference in evidence representation. Ties in frequency are resolved lexicographically by normalized object and method. DIRECT follows the retrieved case order and, within a case, the earliest numeric source position followed by reference identifier. Normalization applies Unicode NFKC, removes numbered transformer identifiers, maps the recorded transformer synonyms, lowercases letters, and removes non-alphanumeric characters; object–method pairs are then deduplicated. Fewer than five eligible concepts produce a shorter list, and an empty library produces an empty list. These baselines make no generation calls at test time, but their historical inspection index was constructed through the same model-assisted source"
+    },
+    {
+      "section": "56",
+      "heading": "PDF p. 6: 3.5. Non-Generative Baselines and Generated Refill (dc2192ad7951c91b:p6:56:058f88bacc73)",
+      "pdf_page": 6,
+      "printed_page": "6 of 16",
+      "summary": "annotation described in Supplementary Section S5.2."
+    },
+    {
+      "section": "57",
+      "heading": "PDF p. 6: 3.5. Non-Generative Baselines and Generated Refill (dc2192ad7951c91b:p6:57:daff355c1f7b)",
+      "pdf_page": 6,
+      "printed_page": "6 of 16",
+      "summary": "A refill rule combines a baseline list B = (b1, ... , b5) with a generated list L. It orders"
+    },
+    {
+      "section": "58",
+      "heading": "PDF p. 6: 3.5. Non-Generative Baselines and Generated Refill (dc2192ad7951c91b:p6:58:a06590a1eedd)",
+      "pdf_page": 6,
+      "printed_page": "6 of 16",
+      "summary": "candidates as b1, ... , b4, L, b5 and returns the first five distinct normalized action strings. When B is empty, L fills the list. We evaluate DIRECT with CH refill (D+CH), DIRECT with current-material-only refill (D+C), and FREQ with CH refill (F+CH). These lists require one underlying generated response. The current-material control separates the benefit of having a fallback from the contribution of case conditioning. The refill rule was fixed after the pilot and before inspecting the remaining test reports. Further selection variants examined after independent-test results are kept in Supplementary Section S4."
+    },
+    {
+      "section": "59",
+      "heading": "PDF p. 6: 4. Data and Experimental Setup (dc2192ad7951c91b:p6:59:af25fe89935b)",
+      "pdf_page": 6,
+      "printed_page": "6 of 16",
+      "summary": "4. Data and Experimental Setup"
+    },
+    {
+      "section": "60",
+      "heading": "PDF p. 6: 4.1. Reports and Staged Tasks (dc2192ad7951c91b:p6:60:00e8a9b4cdee)",
+      "pdf_page": 6,
+      "printed_page": "6 of 16",
+      "summary": "4.1. Reports and Staged Tasks The development collection consisted of 29 internal reports from 26 accident groups,"
+    },
+    {
+      "section": "61",
+      "heading": "PDF p. 6: 4.1. Reports and Staged Tasks (dc2192ad7951c91b:p6:61:bfe8dbe7bde9)",
+      "pdf_page": 6,
+      "printed_page": "6 of 16",
+      "summary": "organized into 29 report-level case records, with a total of 2505 source passages (Table 1)."
+    },
+    {
+      "section": "62",
+      "heading": "PDF p. 6: 4.1. Reports and Staged Tasks (dc2192ad7951c91b:p6:62:2e5e7870aef4)",
+      "pdf_page": 6,
+      "printed_page": "6 of 16",
+      "summary": "The standards corpus contained 56 records, each with passages, version information, and applicability conditions. We kept the accident documents and compiled libraries internally and generated responses through an internally hosted model service. Some standards records were compiled from public publications. Each development report provided an initial-stage task and a field-stage task. The initial-stage task used the accident description and was scored against later field and in- vestigation examinations. The field-stage task added field observations and used later investigation examinations as its target. The references contained 376 inspections: 77 field checks and 299 investigation checks. Repeated entries with the same inspection object and method represented a single inspection concept."
+    },
+    {
+      "section": "63",
+      "heading": "PDF p. 7: 4.1. Reports and Staged Tasks (dc2192ad7951c91b:p7:63:7c777eeea752)",
+      "pdf_page": 7,
+      "printed_page": "7 of 16",
+      "summary": "Table 1. Development data and evaluation units. Recommendation tasks and repetitions were nested"
+    },
+    {
+      "section": "64",
+      "heading": "PDF p. 7: 4.1. Reports and Staged Tasks (dc2192ad7951c91b:p7:64:1524cc2e6aff)",
+      "pdf_page": 7,
+      "printed_page": "7 of 16",
+      "summary": "within 26 accident groups; the independent cohort is described below. Item Count Accident reports/accident groups 29/26 Case-library source fragments 2505 Standards-library records 56 Recommendation tasks 58 Inspection references 376 Field/subsequent investigation checks 77/299 Repetitions per generation configuration 2 All 29 reports were used during development. Its initial comparison excluded the target accident group but allowed other reports regardless of date. Later-inspection references supplied the scoring targets. Identical recommendations shared an annotation, and method and repetition identifiers were hidden during matching. The independent collection was screened from 36 additional source files. Three cases were randomly selected for a pilot (seed 20261109) and exposed during pipeline checks and refill-rule development. Six files overlapped with the development accidents, and four lacked the material required for staged evaluation. The remaining 23 files yielded 25 episodes: 21 trip or unplanned-outage accidents forming the primary cohort, and four defect episodes belonging to two related incident families for secondary analysis. The primary cohort provided 41 tasks (21 initial, 20 field); the secondary cohort provided five. Neither the pilot cases nor independent episodes entered the historical retrieval library. The development and test cohorts are distinct accident collections, not a random split of the 29 development reports."
+    },
+    {
+      "section": "65",
+      "heading": "PDF p. 7: 4.1. Reports and Staged Tasks (dc2192ad7951c91b:p7:65:a8d99cc5fc50)",
+      "pdf_page": 7,
+      "printed_page": "7 of 16",
+      "summary": "The primary cohort contains 20 main-transformer-related accidents and one station- service-transformer accident. Fifteen groups had eligible history at both available stages; six had none, giving 30 history-available and 11 empty-history tasks. We report these strata alongside the full primary cohort. A field task was omitted when its later reference set was empty. The four defect episodes are reported separately because their event types and linked-group structure differ from the primary task. The reference inventory initially contained 305 inspection concepts across the indepen- dent episodes. A source-table audit, completed before aggregate scores were computed, identified two omitted performed tests in one episode. The corrected inventory contains 307 concepts. Inputs, generated responses, and method rules were unchanged; Supple- mentary Section S3 retains the 305-reference analysis. Reference extraction and matching were assisted by the same artificial intelligence (AI) assistant, without independent hu- man verification. Supplementary Sections S5.2 and S5.3 document the procedure and an anonymized example."
+    },
+    {
+      "section": "66",
+      "heading": "PDF p. 7: 4.2. Temporal Eligibility and the Chronological Rerun (dc2192ad7951c91b:p7:66:aafc9f1aba2c)",
+      "pdf_page": 7,
+      "printed_page": "7 of 16",
+      "summary": "4.2. Temporal Eligibility and the Chronological Rerun A historical report became eligible only when its conservative document-date upper bound preceded the target accident date. A report dated by month was assigned the month’s final day. Missing or conflicting document dates led to exclusion. Separate release or archive dates were unavailable, so these printed dates are availability proxies. Sixteen of the 29 development reports had usable date bounds; 13 were excluded by this rule. Standards were restricted by effective date, using the same target-accident cutoff at both information stages. All independent tasks retrieved from this fixed development library. To distinguish chronology from simply reducing the corpus, the development tasks were rerun under three settings: unrestricted leave-group-out retrieval; retrieval from the"
+    },
+    {
+      "section": "67",
+      "heading": "PDF p. 8: 4.2. Temporal Eligibility and the Chronological Rerun (dc2192ad7951c91b:p8:67:05023ead036a)",
+      "pdf_page": 8,
+      "printed_page": "8 of 16",
+      "summary": "date-known subcorpus without a chronological cutoff; and retrieval from that subcorpus with the cutoff. Standards-date filtering was applied in the chronological condition. All three were generated in the same rerun environment, so their paired differences estimate the effect of these restrictions without comparing separate serving runs. In the unrestricted development retrieval, 31 of 116 selected case slots came from later accidents, affecting 25 of 58 tasks. Sixteen slots in 14 tasks failed the conservative report-date cutoff, and 50 slots in 36 tasks had unknown report dates. These categories overlap and describe different availability uncertainties. The median eligible-report counts were 28,"
+    },
+    {
+      "section": "68",
+      "heading": "PDF p. 8: 4.2. Temporal Eligibility and the Chronological Rerun (dc2192ad7951c91b:p8:68:529993b3132f)",
+      "pdf_page": 8,
+      "printed_page": "8 of 16",
+      "summary": "15, and 7 in the three settings; chronological counts ranged from 0 to 15, leaving 12 tasks"
+    },
+    {
+      "section": "69",
+      "heading": "PDF p. 8: 4.2. Temporal Eligibility and the Chronological Rerun (dc2192ad7951c91b:p8:69:71fdfa401f75)",
+      "pdf_page": 8,
+      "printed_page": "8 of 16",
+      "summary": "without historical cases."
+    },
+    {
+      "section": "70",
+      "heading": "PDF p. 8: 4.3. Conditions and Execution (dc2192ad7951c91b:p8:70:d810fee6f802)",
+      "pdf_page": 8,
+      "printed_page": "8 of 16",
+      "summary": "4.3. Conditions and Execution By varying the use of corpora, we set up four conditions: C used only current materials; CH added historical cases; CR added technical standards; CHR provided both corpora simultaneously for joint generation. H and R denote historical evidence and standards evidence, respectively. The four conditions used the same model, current-material window, instructions, and output limits. Each response could contain at most two provisional cause directions and five inspections. Each inspection had to state its object, method, purpose, conditions, and source quotations. We used an internally hosted qwen3-14b-awq generator with thinking mode disabled and temperature set to 0. The context and output limits were 8192 and 2200 tokens, respec- tively. At the field stage, the current-material budget was 2800 characters, initially allocating 1300 characters to the accident description and 1500 characters to field information. The remaining space was filled with complete source text blocks. Consequently, adding on-site observations could displace the accident-description text available at the initial stage. The retrieval quota was held constant across conditions, so adding a corpus increased the total input length. Fixed fusion was introduced during development and then frozen before the indepen- dent evaluation. The saved CH and CR responses were paired by task and corresponding"
+    },
+    {
+      "section": "71",
+      "heading": "PDF p. 8: 4.3. Conditions and Execution (dc2192ad7951c91b:p8:71:ca5b83f5f597)",
+      "pdf_page": 8,
+      "printed_page": "8 of 16",
+      "summary": "repetition (Figure 1). The primary rule started with CR, alternated entries between the two"
+    },
+    {
+      "section": "72",
+      "heading": "PDF p. 8: 4.3. Conditions and Execution (dc2192ad7951c91b:p8:72:521938c20587)",
+      "pdf_page": 8,
+      "printed_page": "8 of 16",
+      "summary": "lists, and skipped duplicates that are identical after normalization. Selected entries retained their conditions and source quotations. A failed route was treated as an empty list. Because both responses had been saved, selection required no new calls; CHR used one underlying response per instance. We evaluated two bundled ablations of joint generation. The retrieval ablation used single-query BM25 and removed case-event priority and standards-query fusion in the same control. The prompt ablation removed the evidence-use passage, which specified source roles, applicability, object distinctions, event binding, and duplicate merging together. In the development run, 453 of the 464 response slots across the four main conditions succeeded and 11 had technical failures. We retried every failed slot once at the original settings. None succeeded on retry, and those slots received zero coverage in the main scores. The implementation ablations produced 225 successes in 232 slots. Across both sets of runs, there were 678 successful responses from 696 slots. The chronological rerun completed 792 model calls without failures. Independent testing used vLLM 0.11.2, one active request at a time, and the same generator settings. It completed 438 physical calls with no retry or failure. Identical complete inputs within a repetition shared a response; the two repetitions were generated independently. These calls populated 828 logical response slots for the nine"
+    },
+    {
+      "section": "73",
+      "heading": "PDF p. 8: 4.3. Conditions and Execution (dc2192ad7951c91b:p8:73:7eacbd8845f0)",
+      "pdf_page": 8,
+      "printed_page": "8 of 16",
+      "summary": "generated arms. Consequently, the independent common-success subset equals the full set."
+    },
+    {
+      "section": "74",
+      "heading": "PDF p. 9: 4.4. Measures and Analysis (dc2192ad7951c91b:p9:74:7f9549c57108)",
+      "pdf_page": 9,
+      "printed_page": "9 of 16",
+      "summary": "4.4. Measures and Analysis We scored recommendations against the later inspections documented for each task."
+    },
+    {
+      "section": "75",
+      "heading": "PDF p. 9: 4.4. Measures and Analysis (dc2192ad7951c91b:p9:75:d23e2a0e99e9)",
+      "pdf_page": 9,
+      "printed_page": "9 of 16",
+      "summary": "For a task–repetition instance l = (t, r), the reference set is Gt and the distinct references"
+    },
+    {
+      "section": "76",
+      "heading": "PDF p. 9: 4.4. Measures and Analysis (dc2192ad7951c91b:p9:76:04ba21de6543)",
+      "pdf_page": 9,
+      "printed_page": "9 of 16",
+      "summary": "matched by the first k recommendations form Ml(k). Equipment, component, sample, and method had to be compatible for a match, and a reference could receive credit only once. Every scored task had a nonempty reference set. Let N denote the number of accident groups, Jg the report or episode records in group g, and Ij the available stage–repetition instances for record j. We average within each record, then within its accident group, and finally across groups:"
+    },
+    {
+      "section": "77",
+      "heading": "PDF p. 9: 4.4. Measures and Analysis (dc2192ad7951c91b:p9:77:fd09dea985ab)",
+      "pdf_page": 9,
+      "printed_page": "9 of 16",
+      "summary": "Coverage @k = 1"
+    },
+    {
+      "section": "78",
+      "heading": "PDF p. 9: 4.4. Measures and Analysis (dc2192ad7951c91b:p9:78:ca36f59f919f)",
+      "pdf_page": 9,
+      "printed_page": "9 of 16",
+      "summary": "N N"
+    },
+    {
+      "section": "79",
+      "heading": "PDF p. 9: 4.4. Measures and Analysis (dc2192ad7951c91b:p9:79:be27c7179a61)",
+      "pdf_page": 9,
+      "printed_page": "9 of 16",
+      "summary": "∑"
+    },
+    {
+      "section": "80",
+      "heading": "PDF p. 9: 4.4. Measures and Analysis (dc2192ad7951c91b:p9:80:7944c1142d06)",
+      "pdf_page": 9,
+      "printed_page": "9 of 16",
+      "summary": "g=1"
+    },
+    {
+      "section": "81",
+      "heading": "PDF p. 9: 4.4. Measures and Analysis (dc2192ad7951c91b:p9:81:6b86b273ff34)",
+      "pdf_page": 9,
+      "printed_page": "9 of 16",
+      "summary": "1"
+    },
+    {
+      "section": "82",
+      "heading": "PDF p. 9: 4.4. Measures and Analysis (dc2192ad7951c91b:p9:82:152e2433f0a3)",
+      "pdf_page": 9,
+      "printed_page": "9 of 16",
+      "summary": "|Jg| ∑"
+    },
+    {
+      "section": "83",
+      "heading": "PDF p. 9: 4.4. Measures and Analysis (dc2192ad7951c91b:p9:83:0f493792d121)",
+      "pdf_page": 9,
+      "printed_page": "9 of 16",
+      "summary": "j∈Jg"
+    },
+    {
+      "section": "84",
+      "heading": "PDF p. 9: 4.4. Measures and Analysis (dc2192ad7951c91b:p9:84:6b86b273ff34)",
+      "pdf_page": 9,
+      "printed_page": "9 of 16",
+      "summary": "1"
+    },
+    {
+      "section": "85",
+      "heading": "PDF p. 9: 4.4. Measures and Analysis (dc2192ad7951c91b:p9:85:958055a9298f)",
+      "pdf_page": 9,
+      "printed_page": "9 of 16",
+      "summary": "|Ij| ∑"
+    },
+    {
+      "section": "86",
+      "heading": "PDF p. 9: 4.4. Measures and Analysis (dc2192ad7951c91b:p9:86:aad6884a6557)",
+      "pdf_page": 9,
+      "printed_page": "9 of 16",
+      "summary": "l=(t,r)∈Ij"
+    },
+    {
+      "section": "87",
+      "heading": "PDF p. 9: 4.4. Measures and Analysis (dc2192ad7951c91b:p9:87:f83579a956bf)",
+      "pdf_page": 9,
+      "printed_page": "9 of 16",
+      "summary": "|Ml(k)|"
+    },
+    {
+      "section": "88",
+      "heading": "PDF p. 9: 4.4. Measures and Analysis (dc2192ad7951c91b:p9:88:d4159078ceef)",
+      "pdf_page": 9,
+      "printed_page": "9 of 16",
+      "summary": "|Gt| , k = 5. (7)"
+    },
+    {
+      "section": "89",
+      "heading": "PDF p. 9: 4.4. Measures and Analysis (dc2192ad7951c91b:p9:89:ff061411aee1)",
+      "pdf_page": 9,
+      "printed_page": "9 of 16",
+      "summary": "For example, coverage of 0.14 means that the five-item list matches 14% of later-recorded inspection concepts after the averaging above. Larger reference sets and strict object– method matching lower this fraction. Under one-to-one matching, the per-task ceiling is min(5, |Gt|)/|Gt|; the primary score can credit multiple concepts to a compound recommen- dation. For a stage-specific estimate, Ij contains only that stage; a pooled estimate uses the available stages and both repetitions. Records within a group have equal weight, including linked defect episodes. Accident groups therefore have equal weight. Coverage, matched- recommendation fraction, retention, and Jaccard agreement are dimensionless scores in [0, 1]. Differences and confidence-interval endpoints are computed from unrounded esti- mates on the same scale. To calculate the matched-recommendation fraction, we divided the pooled count of recommendations matching at least one reference by the total number of recommendations."
+    },
+    {
+      "section": "90",
+      "heading": "PDF p. 9: 4.4. Measures and Analysis (dc2192ad7951c91b:p9:90:dd110e45da63)",
+      "pdf_page": 9,
+      "printed_page": "9 of 16",
+      "summary": "For complementarity, let Ul = MCH"
+    },
+    {
+      "section": "91",
+      "heading": "PDF p. 9: 4.4. Measures and Analysis (dc2192ad7951c91b:p9:91:079480f3008e)",
+      "pdf_page": 9,
+      "printed_page": "9 of 16",
+      "summary": "l (5) ∪ MCR l (5). For each combination method b (joint generation or fixed fusion), we calculated"
+    },
+    {
+      "section": "92",
+      "heading": "PDF p. 9: 4.4. Measures and Analysis (dc2192ad7951c91b:p9:92:ea89c4352f52)",
+      "pdf_page": 9,
+      "printed_page": "9 of 16",
+      "summary": "Retentionb ="
+    },
+    {
+      "section": "93",
+      "heading": "PDF p. 9: 4.4. Measures and Analysis (dc2192ad7951c91b:p9:93:606acd8647ab)",
+      "pdf_page": 9,
+      "printed_page": "9 of 16",
+      "summary": "∑l |Mb"
+    },
+    {
+      "section": "94",
+      "heading": "PDF p. 9: 4.4. Measures and Analysis (dc2192ad7951c91b:p9:94:46fd40323ba2)",
+      "pdf_page": 9,
+      "printed_page": "9 of 16",
+      "summary": "l (5) ∩ Ul|"
+    },
+    {
+      "section": "95",
+      "heading": "PDF p. 9: 4.4. Measures and Analysis (dc2192ad7951c91b:p9:95:21e743123591)",
+      "pdf_page": 9,
+      "printed_page": "9 of 16",
+      "summary": "∑l |Ul| , Newb = ∑"
+    },
+    {
+      "section": "96",
+      "heading": "PDF p. 9: 4.4. Measures and Analysis (dc2192ad7951c91b:p9:96:b8a77f60937f)",
+      "pdf_page": 9,
+      "printed_page": "9 of 16",
+      "summary": "l |Mb l (5) ∖ Ul|. (8) The unit of these accumulated counts was a reference hit within a task–repetition instance. Several such hits could belong to the same accident. The main score allowed a compound recommendation to match multiple references. A sensitivity check used maximum bipartite matching to allow at most one reference per recommendation. Another check retained only instances in which CH, CR, and CHR all succeeded. Repeat agreement used hit-set Jaccard, the intersection-to-union ratio. We reported all successful pairs and, separately, pairs excluding two empty sets; a pair of empty sets received 1.0000 agreement. Paired coverage differences used 10,000 accident-group boot- strap samples [14]. Development comparisons used seeds 20261015 and 20261017, and the chronological rerun used 20261108; the independent evaluation used 20261109, and later diagnostic analyses used 20261111. Each bootstrap resampled complete accident groups and preserved the nested averaging and paired methods. The 95% intervals were exploratory, with no adjustment for multiple comparisons. Cause directions received no diagnostic-accuracy score. Fact-processing counts use a separate selected reference set from the development reports. Reference-set size, five-item ceilings, and independent matching sensitivity appear in Supplementary Section S3."
+    },
+    {
+      "section": "97",
+      "heading": "PDF p. 9: 5. Results (dc2192ad7951c91b:p9:97:7fd4ae0e569d)",
+      "pdf_page": 9,
+      "printed_page": "9 of 16",
+      "summary": "5. Results The development comparison established the candidate routes and list-selection rules. Its complete coverage, source-retention, and repeat-agreement results are provided in Supplementary Sections S1 and S2. The following evaluation applies chronological retrieval to that collection and then tests the frozen methods on independent accidents."
+    },
+    {
+      "section": "98",
+      "heading": "PDF p. 10: 5.1. Chronological Evaluation on the Development Collection (dc2192ad7951c91b:p10:98:1bdabeedb592)",
+      "pdf_page": 10,
+      "printed_page": "10 of 16",
+      "summary": "5.1. Chronological Evaluation on the Development Collection"
+    },
+    {
+      "section": "99",
+      "heading": "PDF p. 10: 5.1. Chronological Evaluation on the Development Collection (dc2192ad7951c91b:p10:99:dd074d3b1495)",
+      "pdf_page": 10,
+      "printed_page": "10 of 16",
+      "summary": "Table 2 compares the three eligibility settings generated in the same rerun. Ap-"
+    },
+    {
+      "section": "100",
+      "heading": "PDF p. 10: 5.1. Chronological Evaluation on the Development Collection (dc2192ad7951c91b:p10:100:c25c9fcda88f)",
+      "pdf_page": 10,
+      "printed_page": "10 of 16",
+      "summary": "plying the date cutoff reduced CHR coverage from 0.1388 to 0.1171, a difference of"
+    },
+    {
+      "section": "101",
+      "heading": "PDF p. 10: 5.1. Chronological Evaluation on the Development Collection (dc2192ad7951c91b:p10:101:375f849f5708)",
+      "pdf_page": 10,
+      "printed_page": "10 of 16",
+      "summary": "−0.0217 (95% interval [−0.0481, 0.0054]). Relative to the date-known subcorpus, its"
+    },
+    {
+      "section": "102",
+      "heading": "PDF p. 10: 5.1. Chronological Evaluation on the Development Collection (dc2192ad7951c91b:p10:102:7086cb272417)",
+      "pdf_page": 10,
+      "printed_page": "10 of 16",
+      "summary": "change was −0.0396 [−0.0857, −0.0063]. Fixed fusion changed from 0.1447 to 0.1428 under"
+    },
+    {
+      "section": "103",
+      "heading": "PDF p. 10: 5.1. Chronological Evaluation on the Development Collection (dc2192ad7951c91b:p10:103:be4141133d17)",
+      "pdf_page": 10,
+      "printed_page": "10 of 16",
+      "summary": "the unrestricted-to-chronological comparison, a difference of −0.0019 [−0.0313, 0.0298]. Historical-frequency selection and direct reuse remained the strongest pooled means under chronological eligibility, at 0.1725 and 0.1503. These comparisons establish temporal sensi- tivity within the development collection; the earlier serving run is documented separately in Supplementary Table S1."
+    },
+    {
+      "section": "104",
+      "heading": "PDF p. 10: 5.1. Chronological Evaluation on the Development Collection (dc2192ad7951c91b:p10:104:93892f62ad39)",
+      "pdf_page": 10,
+      "printed_page": "10 of 16",
+      "summary": "Table 2. Development chronological rerun: accident-group macro-coverage at five recommendations."
+    },
+    {
+      "section": "105",
+      "heading": "PDF p. 10: 5.1. Chronological Evaluation on the Development Collection (dc2192ad7951c91b:p10:105:ace1f6e54f77)",
+      "pdf_page": 10,
+      "printed_page": "10 of 16",
+      "summary": "All columns use the same 26 groups and rerun environment. The date-known condition removes reports with unknown or conflicting dates but has no target-date cutoff. Method Unrestricted Date-Known Corpus Chronological Current material (C) 0.0747 0.0747 0.0747 Case library (CH) 0.1260 0.1187 0.1225 Standards library (CR) 0.1213 0.1213 0.1178 Joint generation (CHR) 0.1388 0.1567 0.1171 Fixed fusion 0.1447 0.1283 0.1428 Historical frequency 0.2174 0.2186 0.1725 Direct case reuse 0.1972 0.1972 0.1503"
+    },
+    {
+      "section": "106",
+      "heading": "PDF p. 10: 5.2. Independent Evaluation with Historical Availability Constraints (dc2192ad7951c91b:p10:106:5edc518ad257)",
+      "pdf_page": 10,
+      "printed_page": "10 of 16",
+      "summary": "5.2. Independent Evaluation with Historical Availability Constraints"
+    },
+    {
+      "section": "107",
+      "heading": "PDF p. 10: 5.2. Independent Evaluation with Historical Availability Constraints (dc2192ad7951c91b:p10:107:bf7775b8e5bc)",
+      "pdf_page": 10,
+      "printed_page": "10 of 16",
+      "summary": "The independent primary cohort comprised 21 accident groups. Table 3 separates the"
+    },
+    {
+      "section": "108",
+      "heading": "PDF p. 10: 5.2. Independent Evaluation with Historical Availability Constraints (dc2192ad7951c91b:p10:108:d3031497cb90)",
+      "pdf_page": 10,
+      "printed_page": "10 of 16",
+      "summary": "15 groups with historical cases from the six without them. The median eligible library size per primary task was one report (range 0–16); the median standards count was 27 (range"
+    },
+    {
+      "section": "109",
+      "heading": "PDF p. 10: 5.2. Independent Evaluation with Historical Availability Constraints (dc2192ad7951c91b:p10:109:144e5d458b3f)",
+      "pdf_page": 10,
+      "printed_page": "10 of 16",
+      "summary": "8–56). Fixed fusion reached macro-coverage of 0.1353, compared with 0.1140 for CHR, a"
+    },
+    {
+      "section": "110",
+      "heading": "PDF p. 10: 5.2. Independent Evaluation with Historical Availability Constraints (dc2192ad7951c91b:p10:110:e0c6264506aa)",
+      "pdf_page": 10,
+      "printed_page": "10 of 16",
+      "summary": "paired difference of 0.0213 [−0.0012, 0.0449]. Compared with direct reuse, the differences"
+    },
+    {
+      "section": "111",
+      "heading": "PDF p. 10: 5.2. Independent Evaluation with Historical Availability Constraints (dc2192ad7951c91b:p10:111:dedfd3384e86)",
+      "pdf_page": 10,
+      "printed_page": "10 of 16",
+      "summary": "were 0.0338 [−0.0229, 0.0981] for fixed fusion and 0.0125 [−0.0424, 0.0788] for CHR."
+    },
+    {
+      "section": "112",
+      "heading": "PDF p. 10: 5.2. Independent Evaluation with Historical Availability Constraints (dc2192ad7951c91b:p10:112:f76076368d31)",
+      "pdf_page": 10,
+      "printed_page": "10 of 16",
+      "summary": "Table 3. Independent primary cohort: coverage under date-constrained retrieval. History means at"
+    },
+    {
+      "section": "113",
+      "heading": "PDF p. 10: 5.2. Independent Evaluation with Historical Availability Constraints (dc2192ad7951c91b:p10:113:e04ad6a3d849)",
+      "pdf_page": 10,
+      "printed_page": "10 of 16",
+      "summary": "least one eligible historical case, not that the test accident appeared in development. Empty-history baselines return no items. All methods use the same five-item limit. Method All 21 Groups History: 15 No History: 6 Current material (C) 0.1290 0.1299 0.1268 Case library (CH) 0.1247 0.1238 0.1268 Standards library (CR) 0.1186 0.1020 0.1601 Joint generation (CHR) 0.1140 0.0955 0.1601 Fixed fusion 0.1353 0.1163 0.1826 Historical frequency (FREQ) 0.1134 0.1588 0.0000 Direct case reuse (DIRECT) 0.1015 0.1421 0.0000 With available history, FREQ and DIRECT reached 0.1588 and 0.1421, respectively, com- pared with 0.0955 for CHR and 0.1163 for fixed fusion. The CHR–DIRECT difference was"
+    },
+    {
+      "section": "114",
+      "heading": "PDF p. 10: 5.2. Independent Evaluation with Historical Availability Constraints (dc2192ad7951c91b:p10:114:7841c5336ba5)",
+      "pdf_page": 10,
+      "printed_page": "10 of 16",
+      "summary": "−0.0466 [−0.0862, −0.0054]. Current-material generation reached 0.1290 overall, compared"
+    },
+    {
+      "section": "115",
+      "heading": "PDF p. 10: 5.2. Independent Evaluation with Historical Availability Constraints (dc2192ad7951c91b:p10:115:92cb4c32486f)",
+      "pdf_page": 10,
+      "printed_page": "10 of 16",
+      "summary": "with 0.1247 for CH, 0.1186 for CR, and 0.1140 for CHR. The CHR–C difference was −0.0151"
+    },
+    {
+      "section": "116",
+      "heading": "PDF p. 10: 5.2. Independent Evaluation with Historical Availability Constraints (dc2192ad7951c91b:p10:116:589c59f1009a)",
+      "pdf_page": 10,
+      "printed_page": "10 of 16",
+      "summary": "(95% interval [−0.0718, 0.0536]): the retrieval gain observed in development was not con- firmed on unseen accidents. Direct reuse is a substantive comparator, and generation’s contribution must be examined through content, selection, and fallback behavior."
+    },
+    {
+      "section": "117",
+      "heading": "PDF p. 11: 5.2. Independent Evaluation with Historical Availability Constraints (dc2192ad7951c91b:p11:117:31b8bb7932fb)",
+      "pdf_page": 11,
+      "printed_page": "11 of 16",
+      "summary": "Supplementary Table S9 separates the five history-available groups with one eligible case from the ten with 6–16. Both simple baselines had higher mean coverage than CHR and fixed fusion in each subgroup. These small-subgroup results are descriptive. Stage-specific estimates, all predeclared method variants, and the secondary defect cohort are reported in Supplementary Section S3."
+    },
+    {
+      "section": "118",
+      "heading": "PDF p. 11: 5.3. Independent Candidate Complementarity and Retention (dc2192ad7951c91b:p11:118:a1b37a74c41e)",
+      "pdf_page": 11,
+      "printed_page": "11 of 16",
+      "summary": "5.3. Independent Candidate Complementarity and Retention Among the 15 history-available groups, the two single-library routes provided"
+    },
+    {
+      "section": "119",
+      "heading": "PDF p. 11: 5.3. Independent Candidate Complementarity and Retention (dc2192ad7951c91b:p11:119:99a584f77d16)",
+      "pdf_page": 11,
+      "printed_page": "11 of 16",
+      "summary": "151 reference-hit occurrences: 60 unique to CH, 46 unique to CR, and 45 shared. Joint"
+    },
+    {
+      "section": "120",
+      "heading": "PDF p. 11: 5.3. Independent Candidate Complementarity and Retention (dc2192ad7951c91b:p11:120:7ee7a8d9b5f6)",
+      "pdf_page": 11,
+      "printed_page": "11 of 16",
+      "summary": "generation retained 66 and supplied 17 outside that union. Fixed fusion retained 104, or"
+    },
+    {
+      "section": "121",
+      "heading": "PDF p. 11: 5.3. Independent Candidate Complementarity and Retention (dc2192ad7951c91b:p11:121:5f8c60293425)",
+      "pdf_page": 11,
+      "printed_page": "11 of 16",
+      "summary": "0.6887 of the union, compared with 0.4371 for joint generation (Table 4). These are matched-"
+    },
+    {
+      "section": "122",
+      "heading": "PDF p. 11: 5.3. Independent Candidate Complementarity and Retention (dc2192ad7951c91b:p11:122:958670eef8ca)",
+      "pdf_page": 11,
+      "printed_page": "11 of 16",
+      "summary": "reference occurrences across stages and repetitions, not counts of independent accidents. Route-exclusive hits identify differences between generated candidate lists; they do not isolate the causal origin of a recommendation in a retrieved passage."
+    },
+    {
+      "section": "123",
+      "heading": "PDF p. 11: 5.3. Independent Candidate Complementarity and Retention (dc2192ad7951c91b:p11:123:ae582d1ee010)",
+      "pdf_page": 11,
+      "printed_page": "11 of 16",
+      "summary": "Table 4. Independent reference-hit retention. Lost denotes union hits absent from the final list; extra"
+    },
+    {
+      "section": "124",
+      "heading": "PDF p. 11: 5.3. Independent Candidate Complementarity and Retention (dc2192ad7951c91b:p11:124:43ff1ebf4f85)",
+      "pdf_page": 11,
+      "printed_page": "11 of 16",
+      "summary": "denotes hits outside the separate-response union. Cohort Method Union Retained Lost Extra Retention"
+    },
+    {
+      "section": "125",
+      "heading": "PDF p. 11: 5.3. Independent Candidate Complementarity and Retention (dc2192ad7951c91b:p11:125:dab368328ecb)",
+      "pdf_page": 11,
+      "printed_page": "11 of 16",
+      "summary": "All 21 Joint 198 91 107 17 0.4596"
+    },
+    {
+      "section": "126",
+      "heading": "PDF p. 11: 5.3. Independent Candidate Complementarity and Retention (dc2192ad7951c91b:p11:126:fa124fa08077)",
+      "pdf_page": 11,
+      "printed_page": "11 of 16",
+      "summary": "Fixed fusion 198 131 67 0 0.6616"
+    },
+    {
+      "section": "127",
+      "heading": "PDF p. 11: 5.3. Independent Candidate Complementarity and Retention (dc2192ad7951c91b:p11:127:b4ecaf781c27)",
+      "pdf_page": 11,
+      "printed_page": "11 of 16",
+      "summary": "History 15 Joint 151 66 85 17 0.4371"
+    },
+    {
+      "section": "128",
+      "heading": "PDF p. 11: 5.3. Independent Candidate Complementarity and Retention (dc2192ad7951c91b:p11:128:ea7665b5b5c3)",
+      "pdf_page": 11,
+      "printed_page": "11 of 16",
+      "summary": "Fixed fusion 151 104 47 0 0.6887"
+    },
+    {
+      "section": "129",
+      "heading": "PDF p. 11: 5.3. Independent Candidate Complementarity and Retention (dc2192ad7951c91b:p11:129:d7d6f3f8a843)",
+      "pdf_page": 11,
+      "printed_page": "11 of 16",
+      "summary": "The candidate pool also contained checks missed by both simple methods. In the history-available stratum, 81 of its 151 hit occurrences were absent from the union of FREQ and DIRECT hits. Their group-macro reference coverage was 0.0990. This is evidence of complementary candidate content in a pool of up to ten entries; the five-item method scores"
+    },
+    {
+      "section": "130",
+      "heading": "PDF p. 11: 5.3. Independent Candidate Complementarity and Retention (dc2192ad7951c91b:p11:130:b76c78ab63f2)",
+      "pdf_page": 11,
+      "printed_page": "11 of 16",
+      "summary": "remain those in Table 3."
+    },
+    {
+      "section": "131",
+      "heading": "PDF p. 11: 5.3. Independent Candidate Complementarity and Retention (dc2192ad7951c91b:p11:131:8983f4fc66a8)",
+      "pdf_page": 11,
+      "printed_page": "11 of 16",
+      "summary": "A follow-up selection diagnostic used the reference labels to find the best subset of at most five candidates from each saved pool. In the history-available stratum, pool-union coverage was 0.1759 and the best-five bound was 0.1741; the budget alone therefore lost"
+    },
+    {
+      "section": "132",
+      "heading": "PDF p. 11: 0.0019. Fixed fusion achieved 0.1163, leaving 0.0577 between its selected list and that bound. (dc2192ad7951c91b:p11:132:b5f4235f5ba9)",
+      "pdf_page": 11,
+      "printed_page": "11 of 16",
+      "summary": "0.0019. Fixed fusion achieved 0.1163, leaving 0.0577 between its selected list and that bound. This diagnostic locates most of the loss in candidate selection rather than the five-item limit. The label-informed bound is an analysis of the available pool, not a deployable method. Supplementary Section S4 gives the corresponding development and full-cohort results."
+    },
+    {
+      "section": "133",
+      "heading": "PDF p. 11: 5.4. Isolated Retrieval and List-Selection Controls (dc2192ad7951c91b:p11:133:d02d63481503)",
+      "pdf_page": 11,
+      "printed_page": "11 of 16",
+      "summary": "5.4. Isolated Retrieval and List-Selection Controls The independent retrieval controls remove case-event priority and standards RRF separately while holding the remaining retrieval component, source budgets, prompts, and generator fixed. For fixed fusion, the affected single-library response is paired with the unchanged other route; for CHR, the altered evidence enters the joint prompt. Both routes"
+    },
+    {
+      "section": "134",
+      "heading": "PDF p. 11: 5.4. Isolated Retrieval and List-Selection Controls (dc2192ad7951c91b:p11:134:83f55e03ae30)",
+      "pdf_page": 11,
+      "printed_page": "11 of 16",
+      "summary": "are shown in Table 5."
+    },
+    {
+      "section": "135",
+      "heading": "PDF p. 11: 5.4. Isolated Retrieval and List-Selection Controls (dc2192ad7951c91b:p11:135:6fad6f4e8cf7)",
+      "pdf_page": 11,
+      "printed_page": "11 of 16",
+      "summary": "Event-priority removal produced identical rankings and passages in all 46 tasks: 16 had no eligible cases, 25 had no focus feature in the query, and five had a feature with zero overlap across eligible cases. The rule was inactive in this cohort. Removing standards RRF changed evidence in 39 tasks. For CHR, the full-minus-ablated difference was 0.0174"
+    },
+    {
+      "section": "136",
+      "heading": "PDF p. 11: 5.4. Isolated Retrieval and List-Selection Controls (dc2192ad7951c91b:p11:136:de531514185e)",
+      "pdf_page": 11,
+      "printed_page": "11 of 16",
+      "summary": "[−0.0227, 0.0756] overall and −0.0128 [−0.0369, 0.0089] with history."
+    },
+    {
+      "section": "137",
+      "heading": "PDF p. 12: 5.4. Isolated Retrieval and List-Selection Controls (dc2192ad7951c91b:p12:137:bb1381faeab9)",
+      "pdf_page": 12,
+      "printed_page": "12 of 16",
+      "summary": "Table 5. Independent retrieval ablations: accident-group macro-coverage. The main-transformer sub-"
+    },
+    {
+      "section": "138",
+      "heading": "PDF p. 12: 5.4. Isolated Retrieval and List-Selection Controls (dc2192ad7951c91b:p12:138:d5b1b99485f1)",
+      "pdf_page": 12,
+      "printed_page": "12 of 16",
+      "summary": "set contains 20 of the 21 primary groups. Event-priority removal left all selected evidence unchanged."
+    },
+    {
+      "section": "139",
+      "heading": "PDF p. 12: 5.4. Isolated Retrieval and List-Selection Controls (dc2192ad7951c91b:p12:139:107da27e6a62)",
+      "pdf_page": 12,
+      "printed_page": "12 of 16",
+      "summary": "Configuration All 21 History 15 No History 6 Main Transformer 20"
+    },
+    {
+      "section": "140",
+      "heading": "PDF p. 12: 5.4. Isolated Retrieval and List-Selection Controls (dc2192ad7951c91b:p12:140:482d18c9e9fd)",
+      "pdf_page": 12,
+      "printed_page": "12 of 16",
+      "summary": "Fixed fusion, full 0.1353 0.1163 0.1826 0.1170"
+    },
+    {
+      "section": "141",
+      "heading": "PDF p. 12: 5.4. Isolated Retrieval and List-Selection Controls (dc2192ad7951c91b:p12:141:6887482bcc6a)",
+      "pdf_page": 12,
+      "printed_page": "12 of 16",
+      "summary": "Fixed fusion, no event priority 0.1353 0.1163 0.1826 0.1170"
+    },
+    {
+      "section": "142",
+      "heading": "PDF p. 12: 5.4. Isolated Retrieval and List-Selection Controls (dc2192ad7951c91b:p12:142:9dbe9d95b9b4)",
+      "pdf_page": 12,
+      "printed_page": "12 of 16",
+      "summary": "Fixed fusion, no standards RRF 0.1036 0.1089 0.0905 0.1088"
+    },
+    {
+      "section": "143",
+      "heading": "PDF p. 12: 5.4. Isolated Retrieval and List-Selection Controls (dc2192ad7951c91b:p12:143:18ff1713b3b2)",
+      "pdf_page": 12,
+      "printed_page": "12 of 16",
+      "summary": "Joint generation, full 0.1140 0.0955 0.1601 0.0947"
+    },
+    {
+      "section": "144",
+      "heading": "PDF p. 12: 5.4. Isolated Retrieval and List-Selection Controls (dc2192ad7951c91b:p12:144:5c86d5004b4b)",
+      "pdf_page": 12,
+      "printed_page": "12 of 16",
+      "summary": "Joint generation, no event priority 0.1140 0.0955 0.1601 0.0947"
+    },
+    {
+      "section": "145",
+      "heading": "PDF p. 12: 5.4. Isolated Retrieval and List-Selection Controls (dc2192ad7951c91b:p12:145:e904c15f69e1)",
+      "pdf_page": 12,
+      "printed_page": "12 of 16",
+      "summary": "Joint generation, no standards RRF 0.0966 0.1083 0.0673 0.1014"
+    },
+    {
+      "section": "146",
+      "heading": "PDF p. 12: 5.4. Isolated Retrieval and List-Selection Controls (dc2192ad7951c91b:p12:146:e1d6dda125a7)",
+      "pdf_page": 12,
+      "printed_page": "12 of 16",
+      "summary": "Joint generation, bundled BM25 0.0966 0.1083 0.0673 0.1014"
+    },
+    {
+      "section": "147",
+      "heading": "PDF p. 12: 5.4. Isolated Retrieval and List-Selection Controls (dc2192ad7951c91b:p12:147:8bb81dabe638)",
+      "pdf_page": 12,
+      "printed_page": "12 of 16",
+      "summary": "A supplemental fixed-fusion contrast gave a full-minus-no-RRF difference of"
+    },
+    {
+      "section": "148",
+      "heading": "PDF p. 12: 5.4. Isolated Retrieval and List-Selection Controls (dc2192ad7951c91b:p12:148:0278ea605c04)",
+      "pdf_page": 12,
+      "printed_page": "12 of 16",
+      "summary": "0.0316 [0.0004, 0.0842] overall. It fell to 0.0075 [−0.0065, 0.0219] with history and 0.0082"
+    },
+    {
+      "section": "149",
+      "heading": "PDF p. 12: 5.4. Isolated Retrieval and List-Selection Controls (dc2192ad7951c91b:p12:149:71b97ebb9342)",
+      "pdf_page": 12,
+      "printed_page": "12 of 16",
+      "summary": "[−0.0024, 0.0193] in the main-transformer subset. The overall mean was sensitive to a station-service-transformer accident with two reference items. This contrast was computed during follow-up analysis rather than included among the 18 prespecified contrasts. The results support reporting the component’s effects by stratum, with no gain attributed to inactive event-priority rules. Follow-up controls on the saved candidate lists also varied the starting source, al- ternating versus concatenated order, and exact versus guarded semantic deduplication. Standards-first alternation gave 0.1353 overall, compared with 0.1117 for case-first alterna- tion; changing deduplication did not change coverage. With history, case-first concatenation reached 0.1238, above standards-first alternation at 0.1163. The full selection matrix is retained in Supplementary Section S4."
+    },
+    {
+      "section": "150",
+      "heading": "PDF p. 12: 5.5. Baseline Lists with Generated Refill (dc2192ad7951c91b:p12:150:971366ab9b5f)",
+      "pdf_page": 12,
+      "printed_page": "12 of 16",
+      "summary": "5.5. Baseline Lists with Generated Refill"
+    },
+    {
+      "section": "151",
+      "heading": "PDF p. 12: 5.5. Baseline Lists with Generated Refill (dc2192ad7951c91b:p12:151:86ecd85a3c59)",
+      "pdf_page": 12,
+      "printed_page": "12 of 16",
+      "summary": "Table 6 evaluates the refill rule frozen before the independent test. DIRECT+CH"
+    },
+    {
+      "section": "152",
+      "heading": "PDF p. 12: 5.5. Baseline Lists with Generated Refill (dc2192ad7951c91b:p12:152:3bc07c35ad31)",
+      "pdf_page": 12,
+      "printed_page": "12 of 16",
+      "summary": "reached 0.1463 coverage, an increase of 0.0448 [0.0131, 0.0821] over DIRECT. Of that overall"
+    },
+    {
+      "section": "153",
+      "heading": "PDF p. 12: 5.5. Baseline Lists with Generated Refill (dc2192ad7951c91b:p12:153:44fe92c5cc88)",
+      "pdf_page": 12,
+      "printed_page": "12 of 16",
+      "summary": "gain, 80.9% arose in accidents without eligible history. Within the history-available stratum, the difference was 0.0120 [−0.0055, 0.0298]."
+    },
+    {
+      "section": "154",
+      "heading": "PDF p. 12: 5.5. Baseline Lists with Generated Refill (dc2192ad7951c91b:p12:154:01b1ff73e576)",
+      "pdf_page": 12,
+      "printed_page": "12 of 16",
+      "summary": "Table 6. Frozen baseline-first refill rules on the independent primary cohort. The first four baseline"
+    },
+    {
+      "section": "155",
+      "heading": "PDF p. 12: 5.5. Baseline Lists with Generated Refill (dc2192ad7951c91b:p12:155:de98e61ae9b7)",
+      "pdf_page": 12,
+      "printed_page": "12 of 16",
+      "summary": "entries precede the generated list; the fifth baseline entry follows it. Exact normalized duplicates are skipped. Method All 21 History 15 No History 6 Direct case reuse 0.1015 0.1421 0.0000 DIRECT + CH refill 0.1463 0.1541 0.1268 DIRECT + C refill 0.1481 0.1566 0.1268 Historical frequency 0.1134 0.1588 0.0000 FREQ + CH refill 0.1569 0.1689 0.1268 DIRECT+C reached 0.1481, slightly above DIRECT+CH; their paired difference (CH minus C) was −0.0018 [−0.0130, 0.0086]. The practical gain in this comparison is therefore a populated fallback list, with similar performance from current-material-only generation. FREQ+CH reached 0.1569 overall. Context-based reranking of that list was studied only after test results were inspected and is reported as exploratory in Supplementary Section S4, together with non-generative mixed-list controls."
+    },
+    {
+      "section": "156",
+      "heading": "PDF p. 12: 5.6. Independent Repeat Agreement and Inference Cost (dc2192ad7951c91b:p12:156:3bc1a618068d)",
+      "pdf_page": 12,
+      "printed_page": "12 of 16",
+      "summary": "5.6. Independent Repeat Agreement and Inference Cost"
+    },
+    {
+      "section": "157",
+      "heading": "PDF p. 12: 5.6. Independent Repeat Agreement and Inference Cost (dc2192ad7951c91b:p12:157:04acdce94d25)",
+      "pdf_page": 12,
+      "printed_page": "12 of 16",
+      "summary": "Both repetitions succeeded for all 41 primary tasks. Table 7 reports reference-hit"
+    },
+    {
+      "section": "158",
+      "heading": "PDF p. 12: 5.6. Independent Repeat Agreement and Inference Cost (dc2192ad7951c91b:p12:158:30e4d2b6c51b)",
+      "pdf_page": 12,
+      "printed_page": "12 of 16",
+      "summary": "Jaccard agreement and request costs. No explicit random seed was supplied to the server."
+    },
+    {
+      "section": "159",
+      "heading": "PDF p. 13: 5.6. Independent Repeat Agreement and Inference Cost (dc2192ad7951c91b:p13:159:1fae479c2fc5)",
+      "pdf_page": 13,
+      "printed_page": "13 of 16",
+      "summary": "Temperature zero was a generation setting, and repeated requests still produced some different action lists and matched-reference sets. We report the observed differences without assigning them to an untested software or hardware mechanism. One-to-one matching preserved the principal comparisons: fixed fusion reached 0.1306, CHR 0.1128, DIRECT 0.1015, and DIRECT+CH refill 0.1394 (Supplementary Section S3)."
+    },
+    {
+      "section": "160",
+      "heading": "PDF p. 13: 5.6. Independent Repeat Agreement and Inference Cost (dc2192ad7951c91b:p13:160:b843fa5300a5)",
+      "pdf_page": 13,
+      "printed_page": "13 of 16",
+      "summary": "Table 7. Independent repeat agreement and mean Hypertext Transfer Protocol (HTTP) inference"
+    },
+    {
+      "section": "161",
+      "heading": "PDF p. 13: 5.6. Independent Repeat Agreement and Inference Cost (dc2192ad7951c91b:p13:161:3fd09bfbbd07)",
+      "pdf_page": 13,
+      "printed_page": "13 of 16",
+      "summary": "cost. Jaccard uses 41 primary task pairs; its second column excludes pairs with two empty hit sets. Cost means use all 46 tasks and both repetitions. Fixed fusion sums its two underlying calls. Method Jaccard Nonempty Calls Seconds Output Tokens"
+    },
+    {
+      "section": "162",
+      "heading": "PDF p. 13: 5.6. Independent Repeat Agreement and Inference Cost (dc2192ad7951c91b:p13:162:d1bd7e93142b)",
+      "pdf_page": 13,
+      "printed_page": "13 of 16",
+      "summary": "C 0.8659 0.8333 1 15.59 912.0"
+    },
+    {
+      "section": "163",
+      "heading": "PDF p. 13: 5.6. Independent Repeat Agreement and Inference Cost (dc2192ad7951c91b:p13:163:89afc1d12ee4)",
+      "pdf_page": 13,
+      "printed_page": "13 of 16",
+      "summary": "CH 0.8760 0.8548 1 15.69 905.1"
+    },
+    {
+      "section": "164",
+      "heading": "PDF p. 13: 5.6. Independent Repeat Agreement and Inference Cost (dc2192ad7951c91b:p13:164:1859325d70ee)",
+      "pdf_page": 13,
+      "printed_page": "13 of 16",
+      "summary": "CR 0.9268 0.9091 1 16.15 915.0"
+    },
+    {
+      "section": "165",
+      "heading": "PDF p. 13: 5.6. Independent Repeat Agreement and Inference Cost (dc2192ad7951c91b:p13:165:321057e06ddc)",
+      "pdf_page": 13,
+      "printed_page": "13 of 16",
+      "summary": "CHR 0.8598 0.8258 1 16.69 935.0"
+    },
+    {
+      "section": "166",
+      "heading": "PDF p. 13: 5.6. Independent Repeat Agreement and Inference Cost (dc2192ad7951c91b:p13:166:ad3515040dc9)",
+      "pdf_page": 13,
+      "printed_page": "13 of 16",
+      "summary": "Fixed fusion 0.9207 0.9071 2 31.83 1820.0"
+    },
+    {
+      "section": "167",
+      "heading": "PDF p. 13: 5.6. Independent Repeat Agreement and Inference Cost (dc2192ad7951c91b:p13:167:90eab1ef4a7f)",
+      "pdf_page": 13,
+      "printed_page": "13 of 16",
+      "summary": "Fixed fusion required about 1.91 times the Hypertext Transfer Protocol (HTTP) infer- ence time of joint generation (31.83 versus 16.69 s per logical task–repetition). These timings include request handling and generation, but exclude local retrieval and list-processing time. Graphics processing unit memory, utilization, energy, and monetary cost were not mea- sured. Cached calls shared by analyses are counted in each method’s logical cost, so reuse of a saved response does not make its generation free. Full prompt-token counts, reference- size distributions, and common-reference stage comparisons appear in Supplementary Section S3."
+    },
+    {
+      "section": "168",
+      "heading": "PDF p. 13: 6. Discussion (dc2192ad7951c91b:p13:168:408cb9470d2d)",
+      "pdf_page": 13,
+      "printed_page": "13 of 16",
+      "summary": "6. Discussion"
+    },
+    {
+      "section": "169",
+      "heading": "PDF p. 13: 6.1. Evidence Complementarity and Candidate Selection (dc2192ad7951c91b:p13:169:7d13a6fb8312)",
+      "pdf_page": 13,
+      "printed_page": "13 of 16",
+      "summary": "6.1. Evidence Complementarity and Candidate Selection In the development comparison, the inspection lists produced by case-only generation and by joint generation had similar coverage but different content. The two single-corpus responses contributed nearly equal numbers of source-specific matches. Joint generation retained some matches from the individual lists and also provided matches outside the union of their reference matches; fixed fusion retained more matches within the union. Even when aggregate coverage changed little, tracking which matches entered or left the list distinguishes the contributions of different sources. The independent history-available comparison reinforces this content-level distinction. CH and CR supplied 60 and 46 route-exclusive reference-hit occurrences, and fixed fusion retained 104 of their 151 union occurrences. The label-informed best-five diagnostic placed only a small part of the loss at the response budget. Most lost hits were available in a different selection from the same candidates. This identifies list construction as a concrete target for further work. The simple baselines clarify the role of generation. With eligible history, historical frequency and direct reuse exceeded both joint generation and fixed fusion in mean cover- age. Retrieval provided no confirmed coverage gain over current-material generation in the independent cohort; the paired CHR–C interval includes both negative and positive"
+    },
+    {
+      "section": "170",
+      "heading": "PDF p. 13: 6.1. Evidence Complementarity and Candidate Selection (dc2192ad7951c91b:p13:170:815cae43ca62)",
+      "pdf_page": 13,
+      "printed_page": "13 of 16",
+      "summary": "differences. Generated refill helped chiefly by filling an otherwise empty historical list, and current-material-only refill performed similarly. The empirical contribution is the separation of candidate supply, short-list retention, and fallback behavior. Retrieval and selection controls give a similarly specific account. The event-priority rule was inactive in the independent cohort; standards RRF affected the retrieved evidence but its coverage effect varied across strata. Exact deduplication produced no coverage gain."
+    },
+    {
+      "section": "171",
+      "heading": "PDF p. 14: 6.1. Evidence Complementarity and Candidate Selection (dc2192ad7951c91b:p14:171:8843095431db)",
+      "pdf_page": 14,
+      "printed_page": "14 of 16",
+      "summary": "Fixed fusion retained more separate-response matches at about twice the inference cost of joint generation. These observations quantify the trade-off between match retention and inference cost."
+    },
+    {
+      "section": "172",
+      "heading": "PDF p. 14: 6.2. Scope of the Evaluation (dc2192ad7951c91b:p14:172:61edc811bb97)",
+      "pdf_page": 14,
+      "printed_page": "14 of 16",
+      "summary": "6.2. Scope of the Evaluation The reference set contains inspections recorded in the accident reports, but may omit useful inspection items. Some recorded inspection items may also have low priority at the current decision point. The coverage of five recommendations varies with the size of the reference set and with the specificity of the recorded objects and methods. Therefore, prac- tical evaluation must judge the applicability and priority of recommendations in addition to checking agreement with reports. Chronological retrieval uses conservative document-date proxies because separate issue or archive dates were unavailable. Reports with missing or conflicting dates are excluded, and a month-only date becomes eligible after that month ends. This improves temporal separation but reduces the available library. Independence concerns the unseen accident cohort and frozen input-to-list rules. The three exposed pilots are separate from that cohort, and selection analyses designed after inspecting its aggregate results are reported as exploratory. Development references and initial scoring used the same Qwen model as genera- tion, followed by assistant-supported source checks. In independent testing, the same AI assistant supported reference extraction and recommendation matching, with method names and repetition identifiers hidden during matching; the assistant was GPT-6 Astra (OpenAI), and its exact model snapshot identifier was not retained. Reference extraction"
+    },
+    {
+      "section": "173",
+      "heading": "PDF p. 14: 6.2. Scope of the Evaluation (dc2192ad7951c91b:p14:173:00c0fffa7007)",
+      "pdf_page": 14,
+      "printed_page": "14 of 16",
+      "summary": "and matching have not undergone independent human verification. The coverage results are exploratory comparisons based on these annotations. We report no human agreement, safety, or priority score. Source-linked annotations, completeness sensitivity, and one-to-one matching make the scoring process inspectable. Unmatched recommendations may include useful unrecorded checks, unsuitable procedures, or redundant suggestions. Operational use requires a qualified investigator to check prerequisites and priority. The evidence is drawn mainly from transformer-related investigations within one internal reporting setting and one local language model. Two repetitions measure repeat agreement for that configuration. The small cohort and unadjusted exploratory intervals limit the precision of subgroup and component comparisons. The auxiliary fact-processing experiment and its separate reference set are documented in Supplementary Section S6."
+    },
+    {
+      "section": "174",
+      "heading": "PDF p. 14: 7. Conclusions (dc2192ad7951c91b:p14:174:c7b5fa3f5faf)",
+      "pdf_page": 14,
+      "printed_page": "14 of 16",
+      "summary": "7. Conclusions Cases and standards supplied complementary inspection candidates, and the way those candidates were selected determined which checks survived the five-item limit. In the independent history-available cohort, fixed fusion retained 104 of 151 reference hits from the separate responses, compared with 66 for joint generation; joint generation added 17 hits outside that union. These exploratory results trace candidate contributions and selection losses alongside aggregate coverage. With eligible history, both simple baselines had higher mean coverage than joint generation and fixed fusion. The CHR–DIRECT difference was −0.0466 (95% interval [−0.0862, −0.0054]); fixed-fusion comparisons with both baselines included zero. These intervals are exploratory and unadjusted. Retrieval provided no confirmed coverage gain over current-material generation on unseen accidents. Generated refill improved direct reuse mainly when its historical list was empty, with similar performance from current-material- only refill. Event priority was inactive in this cohort. The findings identify complementary"
+    },
+    {
+      "section": "175",
+      "heading": "PDF p. 15: 7. Conclusions (dc2192ad7951c91b:p15:175:64c301353b37)",
+      "pdf_page": 15,
+      "printed_page": "15 of 16",
+      "summary": "candidates and selection losses, while the unverified reference extraction and matching leave independent human validation outstanding. Supplementary Materials: The following supporting information can be downloaded at: https: //www.mdpi.com/article/10.3390/electronics15235526/s1. Section S1: Development comparisons; Section S2: Additional implementation and stage controls; Section S3: Independent-test detail and sensitivity; Section S4: Exploratory candidate-pool and selection analyses; Section S5: Equipment scope, annotation, and a worked example; Section S6: Auxiliary fact processing in the development col- lection. Table S1: Development comparison with a five-recommendation limit; Table S2: Fixed-fusion selection-rule and source-order controls using the same two responses and at most five recommen- dations; Table S3: Development repeat agreement and sensitivity checks; Table S4: Development bundled ablations of joint generation at five recommendations; Table S5: Stage-specific and scope sensitivity of the 13 frozen recommendation configurations (incident-group macro coverage, %); Table S6: All 18 frozen paired comparisons in the primary incident cohort: difference and 95% interval (percentage points); Table S7: Stage-specific numbers of later-recorded reference inspections and the one-to-one five-item ceiling; Table S8: Anonymized primary incident reference-set and eligible-library"
+    },
+    {
+      "section": "176",
+      "heading": "PDF p. 15: 7. Conclusions (dc2192ad7951c91b:p15:176:07c31b7e7454)",
+      "pdf_page": 15,
+      "printed_page": "15 of 16",
+      "summary": "counts under the chronological protocol; Table S9: Descriptive coverage by eligible historical-library size in the independent cohort (incident-group macro-coverage, %); Table S10: One-to-one matching sensitivity for the 13 frozen configurations (incident-group macro coverage, %); Table S11: Reference completeness sensitivity for all 13 frozen configurations (primary incident-group macro coverage, %); Table S12: Independent common-reference stage control: 20 paired primary groups; Table S13: Saved CH/CR candidate-pool content beyond both simple baselines; Table S14: Complete follow-up shortlist comparisons on saved outputs (incident-group macro coverage, %); Table S15: Anonymized fixed-fusion recommendations and strict recorded-inspection matches; Table S16: Processing com- parison for fact verification with fixed dual-library responses and 148 references. Figure S1: Source complementarity and retention at five checks. Author Contributions: Conceptualization and methodology, K.S.; software, investigation and formal analysis, K.S. and H.H.; resources and data curation, K.S. and H.H.; writing—original draft prepara- tion, K.S.; supervision and writing—review and editing, J.X. All authors have read and agreed to the published version of the manuscript. Funding: This research received no external funding. Institutional Review Board Statement: Not applicable. Informed Consent Statement: Not applicable."
+    },
+    {
+      "section": "177",
+      "heading": "PDF p. 15: 7. Conclusions (dc2192ad7951c91b:p15:177:886a6d38b9c0)",
+      "pdf_page": 15,
+      "printed_page": "15 of 16",
+      "summary": "Data Availability Statement: The internal accident investigation reports analyzed in this study are restricted to internal use and are not publicly available. The accompanying reproducibility package provides prompts, processing and evaluation code, anonymized numerical results, and an illustrative scoring example. It excludes internal reports and copyrighted standards text. Acknowledgments: Qwen3-14B-AWQ was deployed locally to generate inspection recommendations, as detailed in the methodology and experimental setup. An AI assistant, GPT-6 Astra (OpenAI), supported source-linked reference annotation, recommendation matching and scoring, analysis, and preparation of the revision. The exact model snapshot identifier was not retained. The annotation process and its limitations are described in Supplementary Section S5.2. Conflicts of Interest: Author Kunyu Song was employed by the company Guangdong Power Grid Co., Ltd. Electric Power Research Institute. The remaining authors declare that the research was conducted in the absence of any commercial or financial relationships that could be construed as a potential conflict of interest."
+    }
+  ]
+}

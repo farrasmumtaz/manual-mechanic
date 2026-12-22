@@ -1,0 +1,2875 @@
+{
+  "scope": "general",
+  "manufacturer": "Not applicable: scientific research, not manufacturer documentation",
+  "publisher": "MDPI",
+  "source_host": "doi.org (resolver; original download host not established)",
+  "document_number": "10.3390/fluids10040099",
+  "revision": "Not stated: source identified by DOI or SHA-256",
+  "url": "https://doi.org/10.3390/fluids10040099",
+  "source_sha256": "802fec03d7dc6cbe2dc9d4fda8352d855dc3a5f4ea0a2d04dee9f63f4146fae0",
+  "rights_status": "local_research_unverified",
+  "applicability": [],
+  "locations": {
+    "1 PDF p. 1: Abstract (802fec03d7dc6cbe:p1:1:8850bd12d6b4)": {
+      "section": "1",
+      "pdf_page": 1,
+      "printed_page": "not detected; PDF p. 1"
+    },
+    "2 PDF p. 1: Abstract (802fec03d7dc6cbe:p1:2:092a8d72466f)": {
+      "section": "2",
+      "pdf_page": 1,
+      "printed_page": "not detected; PDF p. 1"
+    },
+    "3 PDF p. 1: Abstract (802fec03d7dc6cbe:p1:3:029105ee7ed0)": {
+      "section": "3",
+      "pdf_page": 1,
+      "printed_page": "not detected; PDF p. 1"
+    },
+    "4 PDF p. 1: 1. Introduction (802fec03d7dc6cbe:p1:4:df380f662e7d)": {
+      "section": "4",
+      "pdf_page": 1,
+      "printed_page": "not detected; PDF p. 1"
+    },
+    "5 PDF p. 2: 1. Introduction (802fec03d7dc6cbe:p2:5:ae4495c0f46e)": {
+      "section": "5",
+      "pdf_page": 2,
+      "printed_page": "2 of 28"
+    },
+    "6 PDF p. 2: 1. Introduction (802fec03d7dc6cbe:p2:6:40de8c4bbfe6)": {
+      "section": "6",
+      "pdf_page": 2,
+      "printed_page": "2 of 28"
+    },
+    "7 PDF p. 2: 1. Introduction (802fec03d7dc6cbe:p2:7:ed5015d0e3e8)": {
+      "section": "7",
+      "pdf_page": 2,
+      "printed_page": "2 of 28"
+    },
+    "8 PDF p. 2: 1. Introduction (802fec03d7dc6cbe:p2:8:633070acf9b2)": {
+      "section": "8",
+      "pdf_page": 2,
+      "printed_page": "2 of 28"
+    },
+    "9 PDF p. 3: 1. Introduction (802fec03d7dc6cbe:p3:9:963e0686f589)": {
+      "section": "9",
+      "pdf_page": 3,
+      "printed_page": "3 of 28"
+    },
+    "10 PDF p. 3: 1. Introduction (802fec03d7dc6cbe:p3:10:d50a15c00b88)": {
+      "section": "10",
+      "pdf_page": 3,
+      "printed_page": "3 of 28"
+    },
+    "11 PDF p. 3: 1. Introduction (802fec03d7dc6cbe:p3:11:3230da93b86f)": {
+      "section": "11",
+      "pdf_page": 3,
+      "printed_page": "3 of 28"
+    },
+    "12 PDF p. 3: 2. Research Object (802fec03d7dc6cbe:p3:12:5cb70a60b89b)": {
+      "section": "12",
+      "pdf_page": 3,
+      "printed_page": "3 of 28"
+    },
+    "13 PDF p. 3: 2.1. Process Modeling (802fec03d7dc6cbe:p3:13:1db4e8c311ea)": {
+      "section": "13",
+      "pdf_page": 3,
+      "printed_page": "3 of 28"
+    },
+    "14 PDF p. 3: 2.1. Process Modeling (802fec03d7dc6cbe:p3:14:36ccb8b73d8e)": {
+      "section": "14",
+      "pdf_page": 3,
+      "printed_page": "3 of 28"
+    },
+    "15 PDF p. 3: 2.1. Process Modeling (802fec03d7dc6cbe:p3:15:0abac6b2545e)": {
+      "section": "15",
+      "pdf_page": 3,
+      "printed_page": "3 of 28"
+    },
+    "16 PDF p. 3: 2.1. Process Modeling (802fec03d7dc6cbe:p3:16:eb3c04a38931)": {
+      "section": "16",
+      "pdf_page": 3,
+      "printed_page": "3 of 28"
+    },
+    "17 PDF p. 3: 2.1. Process Modeling (802fec03d7dc6cbe:p3:17:5bf1409c894b)": {
+      "section": "17",
+      "pdf_page": 3,
+      "printed_page": "3 of 28"
+    },
+    "18 PDF p. 4: 2.1. Process Modeling (802fec03d7dc6cbe:p4:18:5c6622158ae9)": {
+      "section": "18",
+      "pdf_page": 4,
+      "printed_page": "4 of 28"
+    },
+    "19 PDF p. 4: 2.1. Process Modeling (802fec03d7dc6cbe:p4:19:dec1d52266a4)": {
+      "section": "19",
+      "pdf_page": 4,
+      "printed_page": "4 of 28"
+    },
+    "20 PDF p. 4: 2.1. Process Modeling (802fec03d7dc6cbe:p4:20:52a2f953df30)": {
+      "section": "20",
+      "pdf_page": 4,
+      "printed_page": "4 of 28"
+    },
+    "21 PDF p. 4: 2.1. Process Modeling (802fec03d7dc6cbe:p4:21:b7d6322a5944)": {
+      "section": "21",
+      "pdf_page": 4,
+      "printed_page": "4 of 28"
+    },
+    "22 PDF p. 4: 2.1. Process Modeling (802fec03d7dc6cbe:p4:22:d151e32e94ff)": {
+      "section": "22",
+      "pdf_page": 4,
+      "printed_page": "4 of 28"
+    },
+    "23 PDF p. 4: 2.1. Process Modeling (802fec03d7dc6cbe:p4:23:f202dec417e9)": {
+      "section": "23",
+      "pdf_page": 4,
+      "printed_page": "4 of 28"
+    },
+    "24 PDF p. 4: 2.1. Process Modeling (802fec03d7dc6cbe:p4:24:446f96ca6194)": {
+      "section": "24",
+      "pdf_page": 4,
+      "printed_page": "4 of 28"
+    },
+    "25 PDF p. 4: 2.1. Process Modeling (802fec03d7dc6cbe:p4:25:e40bf1198ef4)": {
+      "section": "25",
+      "pdf_page": 4,
+      "printed_page": "4 of 28"
+    },
+    "26 PDF p. 4: 2.1. Process Modeling (802fec03d7dc6cbe:p4:26:c9cb9ed16bf4)": {
+      "section": "26",
+      "pdf_page": 4,
+      "printed_page": "4 of 28"
+    },
+    "27 PDF p. 4: 2.1. Process Modeling (802fec03d7dc6cbe:p4:27:cbe320e1c548)": {
+      "section": "27",
+      "pdf_page": 4,
+      "printed_page": "4 of 28"
+    },
+    "28 PDF p. 4: 2.1. Process Modeling (802fec03d7dc6cbe:p4:28:716920fb1e84)": {
+      "section": "28",
+      "pdf_page": 4,
+      "printed_page": "4 of 28"
+    },
+    "29 PDF p. 4: 2.1. Process Modeling (802fec03d7dc6cbe:p4:29:46b2d3216266)": {
+      "section": "29",
+      "pdf_page": 4,
+      "printed_page": "4 of 28"
+    },
+    "30 PDF p. 4: 2.1. Process Modeling (802fec03d7dc6cbe:p4:30:52b8ac63e675)": {
+      "section": "30",
+      "pdf_page": 4,
+      "printed_page": "4 of 28"
+    },
+    "31 PDF p. 4: 2.1. Process Modeling (802fec03d7dc6cbe:p4:31:06214604657b)": {
+      "section": "31",
+      "pdf_page": 4,
+      "printed_page": "4 of 28"
+    },
+    "32 PDF p. 4: 2.1. Process Modeling (802fec03d7dc6cbe:p4:32:0c83f6c310bd)": {
+      "section": "32",
+      "pdf_page": 4,
+      "printed_page": "4 of 28"
+    },
+    "33 PDF p. 4: 2.2. Valve Structure (802fec03d7dc6cbe:p4:33:4da53d4d38b3)": {
+      "section": "33",
+      "pdf_page": 4,
+      "printed_page": "4 of 28"
+    },
+    "34 PDF p. 4: 2.2. Valve Structure (802fec03d7dc6cbe:p4:34:e2b6af7abd08)": {
+      "section": "34",
+      "pdf_page": 4,
+      "printed_page": "4 of 28"
+    },
+    "35 PDF p. 4: 2.2. Valve Structure (802fec03d7dc6cbe:p4:35:03cee04bb893)": {
+      "section": "35",
+      "pdf_page": 4,
+      "printed_page": "4 of 28"
+    },
+    "36 PDF p. 4: 2.2. Valve Structure (802fec03d7dc6cbe:p4:36:6d468bcf2ad2)": {
+      "section": "36",
+      "pdf_page": 4,
+      "printed_page": "4 of 28"
+    },
+    "37 PDF p. 4: 2.2. Valve Structure (802fec03d7dc6cbe:p4:37:c0f23cfb5a30)": {
+      "section": "37",
+      "pdf_page": 4,
+      "printed_page": "4 of 28"
+    },
+    "38 PDF p. 4: 2.2. Valve Structure (802fec03d7dc6cbe:p4:38:cbe320e1c548)": {
+      "section": "38",
+      "pdf_page": 4,
+      "printed_page": "4 of 28"
+    },
+    "39 PDF p. 4: 2.2. Valve Structure (802fec03d7dc6cbe:p4:39:716920fb1e84)": {
+      "section": "39",
+      "pdf_page": 4,
+      "printed_page": "4 of 28"
+    },
+    "40 PDF p. 4: 2.2. Valve Structure (802fec03d7dc6cbe:p4:40:093aa7a26a15)": {
+      "section": "40",
+      "pdf_page": 4,
+      "printed_page": "4 of 28"
+    },
+    "41 PDF p. 4: 2.2. Valve Structure (802fec03d7dc6cbe:p4:41:53dc117492bb)": {
+      "section": "41",
+      "pdf_page": 4,
+      "printed_page": "4 of 28"
+    },
+    "42 PDF p. 4: 2.2. Valve Structure (802fec03d7dc6cbe:p4:42:06214604657b)": {
+      "section": "42",
+      "pdf_page": 4,
+      "printed_page": "4 of 28"
+    },
+    "43 PDF p. 4: 2.2. Valve Structure (802fec03d7dc6cbe:p4:43:0c83f6c310bd)": {
+      "section": "43",
+      "pdf_page": 4,
+      "printed_page": "4 of 28"
+    },
+    "44 PDF p. 4: 2.2. Valve Structure (802fec03d7dc6cbe:p4:44:4da53d4d38b3)": {
+      "section": "44",
+      "pdf_page": 4,
+      "printed_page": "4 of 28"
+    },
+    "45 PDF p. 4: 2.2. Valve Structure (802fec03d7dc6cbe:p4:45:e2b6af7abd08)": {
+      "section": "45",
+      "pdf_page": 4,
+      "printed_page": "4 of 28"
+    },
+    "46 PDF p. 4: 2.2. Valve Structure (802fec03d7dc6cbe:p4:46:06ae76924ce7)": {
+      "section": "46",
+      "pdf_page": 4,
+      "printed_page": "4 of 28"
+    },
+    "47 PDF p. 4: 2.2. Valve Structure (802fec03d7dc6cbe:p4:47:5ab3e17b6b96)": {
+      "section": "47",
+      "pdf_page": 4,
+      "printed_page": "4 of 28"
+    },
+    "48 PDF p. 5: 2.2. Valve Structure (802fec03d7dc6cbe:p5:48:251d5fb2ae39)": {
+      "section": "48",
+      "pdf_page": 5,
+      "printed_page": "5 of 28"
+    },
+    "49 PDF p. 5: 2.2. Valve Structure (802fec03d7dc6cbe:p5:49:3aeddbd7ebe5)": {
+      "section": "49",
+      "pdf_page": 5,
+      "printed_page": "5 of 28"
+    },
+    "50 PDF p. 5: 2.2. Valve Structure (802fec03d7dc6cbe:p5:50:ebbe80a94c70)": {
+      "section": "50",
+      "pdf_page": 5,
+      "printed_page": "5 of 28"
+    },
+    "51 PDF p. 5: 2.2. Valve Structure (802fec03d7dc6cbe:p5:51:8b19e7d5c989)": {
+      "section": "51",
+      "pdf_page": 5,
+      "printed_page": "5 of 28"
+    },
+    "52 PDF p. 5: 2.2. Valve Structure (802fec03d7dc6cbe:p5:52:0e82e6d1f781)": {
+      "section": "52",
+      "pdf_page": 5,
+      "printed_page": "5 of 28"
+    },
+    "53 PDF p. 5: 2.3. Failure Description (802fec03d7dc6cbe:p5:53:ce66faf8e521)": {
+      "section": "53",
+      "pdf_page": 5,
+      "printed_page": "5 of 28"
+    },
+    "54 PDF p. 5: 2.3. Failure Description (802fec03d7dc6cbe:p5:54:8a9fe76c456a)": {
+      "section": "54",
+      "pdf_page": 5,
+      "printed_page": "5 of 28"
+    },
+    "55 PDF p. 5: 2.3. Failure Description (802fec03d7dc6cbe:p5:55:3ec47f71f378)": {
+      "section": "55",
+      "pdf_page": 5,
+      "printed_page": "5 of 28"
+    },
+    "56 PDF p. 5: 2.3. Failure Description (802fec03d7dc6cbe:p5:56:1aa968d6718a)": {
+      "section": "56",
+      "pdf_page": 5,
+      "printed_page": "5 of 28"
+    },
+    "57 PDF p. 5: 2.3. Failure Description (802fec03d7dc6cbe:p5:57:03472175d680)": {
+      "section": "57",
+      "pdf_page": 5,
+      "printed_page": "5 of 28"
+    },
+    "58 PDF p. 5: 2.3. Failure Description (802fec03d7dc6cbe:p5:58:0e82e6d1f781)": {
+      "section": "58",
+      "pdf_page": 5,
+      "printed_page": "5 of 28"
+    },
+    "59 PDF p. 5: 2.3. Failure Description (802fec03d7dc6cbe:p5:59:3aeddbd7ebe5)": {
+      "section": "59",
+      "pdf_page": 5,
+      "printed_page": "5 of 28"
+    },
+    "60 PDF p. 5: 2.3. Failure Description (802fec03d7dc6cbe:p5:60:805a1cae6ba3)": {
+      "section": "60",
+      "pdf_page": 5,
+      "printed_page": "5 of 28"
+    },
+    "61 PDF p. 5: 2.3. Failure Description (802fec03d7dc6cbe:p5:61:8b19e7d5c989)": {
+      "section": "61",
+      "pdf_page": 5,
+      "printed_page": "5 of 28"
+    },
+    "62 PDF p. 5: 2.3. Failure Description (802fec03d7dc6cbe:p5:62:71b12ca5d4b2)": {
+      "section": "62",
+      "pdf_page": 5,
+      "printed_page": "5 of 28"
+    },
+    "63 PDF p. 5: 2.3. Failure Description (802fec03d7dc6cbe:p5:63:937389223bf6)": {
+      "section": "63",
+      "pdf_page": 5,
+      "printed_page": "5 of 28"
+    },
+    "64 PDF p. 5: 2.3. Failure Description (802fec03d7dc6cbe:p5:64:b2e3ebe68a85)": {
+      "section": "64",
+      "pdf_page": 5,
+      "printed_page": "5 of 28"
+    },
+    "65 PDF p. 5: 2.3. Failure Description (802fec03d7dc6cbe:p5:65:251d5fb2ae39)": {
+      "section": "65",
+      "pdf_page": 5,
+      "printed_page": "5 of 28"
+    },
+    "66 PDF p. 5: 2.3. Failure Description (802fec03d7dc6cbe:p5:66:3aeddbd7ebe5)": {
+      "section": "66",
+      "pdf_page": 5,
+      "printed_page": "5 of 28"
+    },
+    "67 PDF p. 5: 2.3. Failure Description (802fec03d7dc6cbe:p5:67:ebbe80a94c70)": {
+      "section": "67",
+      "pdf_page": 5,
+      "printed_page": "5 of 28"
+    },
+    "68 PDF p. 5: 2.3. Failure Description (802fec03d7dc6cbe:p5:68:8b19e7d5c989)": {
+      "section": "68",
+      "pdf_page": 5,
+      "printed_page": "5 of 28"
+    },
+    "69 PDF p. 5: 2.3. Failure Description (802fec03d7dc6cbe:p5:69:0e82e6d1f781)": {
+      "section": "69",
+      "pdf_page": 5,
+      "printed_page": "5 of 28"
+    },
+    "70 PDF p. 5: 2.3. Failure Description (802fec03d7dc6cbe:p5:70:ce66faf8e521)": {
+      "section": "70",
+      "pdf_page": 5,
+      "printed_page": "5 of 28"
+    },
+    "71 PDF p. 5: 2.3. Failure Description (802fec03d7dc6cbe:p5:71:8a9fe76c456a)": {
+      "section": "71",
+      "pdf_page": 5,
+      "printed_page": "5 of 28"
+    },
+    "72 PDF p. 5: 2.3. Failure Description (802fec03d7dc6cbe:p5:72:3ec47f71f378)": {
+      "section": "72",
+      "pdf_page": 5,
+      "printed_page": "5 of 28"
+    },
+    "73 PDF p. 5: 2.3. Failure Description (802fec03d7dc6cbe:p5:73:1aa968d6718a)": {
+      "section": "73",
+      "pdf_page": 5,
+      "printed_page": "5 of 28"
+    },
+    "74 PDF p. 5: 2.3. Failure Description (802fec03d7dc6cbe:p5:74:03472175d680)": {
+      "section": "74",
+      "pdf_page": 5,
+      "printed_page": "5 of 28"
+    },
+    "75 PDF p. 5: 2.3. Failure Description (802fec03d7dc6cbe:p5:75:5ae9b59ceb66)": {
+      "section": "75",
+      "pdf_page": 5,
+      "printed_page": "5 of 28"
+    },
+    "76 PDF p. 5: 2.3. Failure Description (802fec03d7dc6cbe:p5:76:1493674aadb0)": {
+      "section": "76",
+      "pdf_page": 5,
+      "printed_page": "5 of 28"
+    },
+    "77 PDF p. 6: 2.3. Failure Description (802fec03d7dc6cbe:p6:77:2f87562ea978)": {
+      "section": "77",
+      "pdf_page": 6,
+      "printed_page": "6 of 28"
+    },
+    "78 PDF p. 6: 2.3. Failure Description (802fec03d7dc6cbe:p6:78:c9fb5407d70f)": {
+      "section": "78",
+      "pdf_page": 6,
+      "printed_page": "6 of 28"
+    },
+    "79 PDF p. 6: 2.3. Failure Description (802fec03d7dc6cbe:p6:79:ce2a036b837d)": {
+      "section": "79",
+      "pdf_page": 6,
+      "printed_page": "6 of 28"
+    },
+    "80 PDF p. 6: 2.3. Failure Description (802fec03d7dc6cbe:p6:80:4df17945f92d)": {
+      "section": "80",
+      "pdf_page": 6,
+      "printed_page": "6 of 28"
+    },
+    "81 PDF p. 6: 2.3. Failure Description (802fec03d7dc6cbe:p6:81:fba4e5afe576)": {
+      "section": "81",
+      "pdf_page": 6,
+      "printed_page": "6 of 28"
+    },
+    "82 PDF p. 6: 2.3. Failure Description (802fec03d7dc6cbe:p6:82:4611d7a9eb72)": {
+      "section": "82",
+      "pdf_page": 6,
+      "printed_page": "6 of 28"
+    },
+    "83 PDF p. 6: 2.3. Failure Description (802fec03d7dc6cbe:p6:83:e2a82563dc43)": {
+      "section": "83",
+      "pdf_page": 6,
+      "printed_page": "6 of 28"
+    },
+    "84 PDF p. 6: 2.3. Failure Description (802fec03d7dc6cbe:p6:84:6dca73b2d37b)": {
+      "section": "84",
+      "pdf_page": 6,
+      "printed_page": "6 of 28"
+    },
+    "85 PDF p. 6: 2.3. Failure Description (802fec03d7dc6cbe:p6:85:214074c129ee)": {
+      "section": "85",
+      "pdf_page": 6,
+      "printed_page": "6 of 28"
+    },
+    "86 PDF p. 6: 2.3. Failure Description (802fec03d7dc6cbe:p6:86:a85743159e9c)": {
+      "section": "86",
+      "pdf_page": 6,
+      "printed_page": "6 of 28"
+    },
+    "87 PDF p. 6: 2.3. Failure Description (802fec03d7dc6cbe:p6:87:c9fb5407d70f)": {
+      "section": "87",
+      "pdf_page": 6,
+      "printed_page": "6 of 28"
+    },
+    "88 PDF p. 6: 2.3. Failure Description (802fec03d7dc6cbe:p6:88:ce2a036b837d)": {
+      "section": "88",
+      "pdf_page": 6,
+      "printed_page": "6 of 28"
+    },
+    "89 PDF p. 6: 2.3. Failure Description (802fec03d7dc6cbe:p6:89:9bba18203fd0)": {
+      "section": "89",
+      "pdf_page": 6,
+      "printed_page": "6 of 28"
+    },
+    "90 PDF p. 6: 2.3. Failure Description (802fec03d7dc6cbe:p6:90:fba4e5afe576)": {
+      "section": "90",
+      "pdf_page": 6,
+      "printed_page": "6 of 28"
+    },
+    "91 PDF p. 6: 2.3. Failure Description (802fec03d7dc6cbe:p6:91:e2a386909d7a)": {
+      "section": "91",
+      "pdf_page": 6,
+      "printed_page": "6 of 28"
+    },
+    "92 PDF p. 6: 2.3. Failure Description (802fec03d7dc6cbe:p6:92:e2a82563dc43)": {
+      "section": "92",
+      "pdf_page": 6,
+      "printed_page": "6 of 28"
+    },
+    "93 PDF p. 6: 2.3. Failure Description (802fec03d7dc6cbe:p6:93:c75e9053b14e)": {
+      "section": "93",
+      "pdf_page": 6,
+      "printed_page": "6 of 28"
+    },
+    "94 PDF p. 6: 2.3. Failure Description (802fec03d7dc6cbe:p6:94:29ca0e25b186)": {
+      "section": "94",
+      "pdf_page": 6,
+      "printed_page": "6 of 28"
+    },
+    "95 PDF p. 6: 3. Numerical Method (802fec03d7dc6cbe:p6:95:721403274e2d)": {
+      "section": "95",
+      "pdf_page": 6,
+      "printed_page": "6 of 28"
+    },
+    "96 PDF p. 6: 3.1. Control Equation (802fec03d7dc6cbe:p6:96:f088c6f54830)": {
+      "section": "96",
+      "pdf_page": 6,
+      "printed_page": "6 of 28"
+    },
+    "97 PDF p. 6: 3.1. Control Equation (802fec03d7dc6cbe:p6:97:edb8d9db0786)": {
+      "section": "97",
+      "pdf_page": 6,
+      "printed_page": "6 of 28"
+    },
+    "98 PDF p. 6: 3.1. Control Equation (802fec03d7dc6cbe:p6:98:992d523333a7)": {
+      "section": "98",
+      "pdf_page": 6,
+      "printed_page": "6 of 28"
+    },
+    "99 PDF p. 6: 3.1. Control Equation (802fec03d7dc6cbe:p6:99:e214824f9e21)": {
+      "section": "99",
+      "pdf_page": 6,
+      "printed_page": "6 of 28"
+    },
+    "100 PDF p. 6: 3.1. Control Equation (802fec03d7dc6cbe:p6:100:29ca0e25b186)": {
+      "section": "100",
+      "pdf_page": 6,
+      "printed_page": "6 of 28"
+    },
+    "101 PDF p. 6: 3. Numerical Method (802fec03d7dc6cbe:p6:101:721403274e2d)": {
+      "section": "101",
+      "pdf_page": 6,
+      "printed_page": "6 of 28"
+    },
+    "102 PDF p. 6: 3.1. Control Equation (802fec03d7dc6cbe:p6:102:24393ec7f459)": {
+      "section": "102",
+      "pdf_page": 6,
+      "printed_page": "6 of 28"
+    },
+    "103 PDF p. 6: 3.1. Control Equation (802fec03d7dc6cbe:p6:103:087b8b9998b9)": {
+      "section": "103",
+      "pdf_page": 6,
+      "printed_page": "6 of 28"
+    },
+    "104 PDF p. 6: 3.1. Control Equation (802fec03d7dc6cbe:p6:104:e5afbc163218)": {
+      "section": "104",
+      "pdf_page": 6,
+      "printed_page": "6 of 28"
+    },
+    "105 PDF p. 6: 3.1. Control Equation (802fec03d7dc6cbe:p6:105:c6bb324c3d3e)": {
+      "section": "105",
+      "pdf_page": 6,
+      "printed_page": "6 of 28"
+    },
+    "106 PDF p. 6: 3.1. Control Equation (802fec03d7dc6cbe:p6:106:1cbbabe2d85e)": {
+      "section": "106",
+      "pdf_page": 6,
+      "printed_page": "6 of 28"
+    },
+    "107 PDF p. 6: 3.1. Control Equation (802fec03d7dc6cbe:p6:107:607d68da13b4)": {
+      "section": "107",
+      "pdf_page": 6,
+      "printed_page": "6 of 28"
+    },
+    "108 PDF p. 6: 3.1. Control Equation (802fec03d7dc6cbe:p6:108:992d523333a7)": {
+      "section": "108",
+      "pdf_page": 6,
+      "printed_page": "6 of 28"
+    },
+    "109 PDF p. 6: 3.1. Control Equation (802fec03d7dc6cbe:p6:109:d406f9e2b635)": {
+      "section": "109",
+      "pdf_page": 6,
+      "printed_page": "6 of 28"
+    },
+    "110 PDF p. 7: 3.1. Control Equation (802fec03d7dc6cbe:p7:110:25aa5d7fc35f)": {
+      "section": "110",
+      "pdf_page": 7,
+      "printed_page": "7 of 28"
+    },
+    "111 PDF p. 7: 3.1. Control Equation (802fec03d7dc6cbe:p7:111:0a6288c77786)": {
+      "section": "111",
+      "pdf_page": 7,
+      "printed_page": "7 of 28"
+    },
+    "112 PDF p. 7: 3.1. Control Equation (802fec03d7dc6cbe:p7:112:d6fd1041df7c)": {
+      "section": "112",
+      "pdf_page": 7,
+      "printed_page": "7 of 28"
+    },
+    "113 PDF p. 7: 3.1. Control Equation (802fec03d7dc6cbe:p7:113:cb460c1221ad)": {
+      "section": "113",
+      "pdf_page": 7,
+      "printed_page": "7 of 28"
+    },
+    "114 PDF p. 7: 3.1. Control Equation (802fec03d7dc6cbe:p7:114:087b8b9998b9)": {
+      "section": "114",
+      "pdf_page": 7,
+      "printed_page": "7 of 28"
+    },
+    "115 PDF p. 7: 3.1. Control Equation (802fec03d7dc6cbe:p7:115:9b3baa07a0a3)": {
+      "section": "115",
+      "pdf_page": 7,
+      "printed_page": "7 of 28"
+    },
+    "116 PDF p. 7: 3.1. Control Equation (802fec03d7dc6cbe:p7:116:c6bb324c3d3e)": {
+      "section": "116",
+      "pdf_page": 7,
+      "printed_page": "7 of 28"
+    },
+    "117 PDF p. 7: 3.1. Control Equation (802fec03d7dc6cbe:p7:117:fe856ffc91a4)": {
+      "section": "117",
+      "pdf_page": 7,
+      "printed_page": "7 of 28"
+    },
+    "118 PDF p. 7: 3.1. Control Equation (802fec03d7dc6cbe:p7:118:c6bb324c3d3e)": {
+      "section": "118",
+      "pdf_page": 7,
+      "printed_page": "7 of 28"
+    },
+    "119 PDF p. 7: 3.1. Control Equation (802fec03d7dc6cbe:p7:119:b7fec88d1e4b)": {
+      "section": "119",
+      "pdf_page": 7,
+      "printed_page": "7 of 28"
+    },
+    "120 PDF p. 7: 3.1. Control Equation (802fec03d7dc6cbe:p7:120:55e57d8179d6)": {
+      "section": "120",
+      "pdf_page": 7,
+      "printed_page": "7 of 28"
+    },
+    "121 PDF p. 7: 3.1. Control Equation (802fec03d7dc6cbe:p7:121:d3629fdf6b44)": {
+      "section": "121",
+      "pdf_page": 7,
+      "printed_page": "7 of 28"
+    },
+    "122 PDF p. 7: 3.1. Control Equation (802fec03d7dc6cbe:p7:122:b602df5d2804)": {
+      "section": "122",
+      "pdf_page": 7,
+      "printed_page": "7 of 28"
+    },
+    "123 PDF p. 7: 3.1. Control Equation (802fec03d7dc6cbe:p7:123:9b3baa07a0a3)": {
+      "section": "123",
+      "pdf_page": 7,
+      "printed_page": "7 of 28"
+    },
+    "124 PDF p. 7: 3.1. Control Equation (802fec03d7dc6cbe:p7:124:f64fc00bee78)": {
+      "section": "124",
+      "pdf_page": 7,
+      "printed_page": "7 of 28"
+    },
+    "125 PDF p. 7: 3.1. Control Equation (802fec03d7dc6cbe:p7:125:96df636baf80)": {
+      "section": "125",
+      "pdf_page": 7,
+      "printed_page": "7 of 28"
+    },
+    "126 PDF p. 7: 3.1. Control Equation (802fec03d7dc6cbe:p7:126:f64fc00bee78)": {
+      "section": "126",
+      "pdf_page": 7,
+      "printed_page": "7 of 28"
+    },
+    "127 PDF p. 7: 3.1. Control Equation (802fec03d7dc6cbe:p7:127:12bd60ff6d9d)": {
+      "section": "127",
+      "pdf_page": 7,
+      "printed_page": "7 of 28"
+    },
+    "128 PDF p. 7: 3.1. Control Equation (802fec03d7dc6cbe:p7:128:0b50906af377)": {
+      "section": "128",
+      "pdf_page": 7,
+      "printed_page": "7 of 28"
+    },
+    "129 PDF p. 7: 3.1. Control Equation (802fec03d7dc6cbe:p7:129:1b16b1df538b)": {
+      "section": "129",
+      "pdf_page": 7,
+      "printed_page": "7 of 28"
+    },
+    "130 PDF p. 7: 3.1. Control Equation (802fec03d7dc6cbe:p7:130:be27c7179a61)": {
+      "section": "130",
+      "pdf_page": 7,
+      "printed_page": "7 of 28"
+    },
+    "131 PDF p. 7: 3.1. Control Equation (802fec03d7dc6cbe:p7:131:791a7b3a1c84)": {
+      "section": "131",
+      "pdf_page": 7,
+      "printed_page": "7 of 28"
+    },
+    "132 PDF p. 7: 3.1. Control Equation (802fec03d7dc6cbe:p7:132:56e360cca7f8)": {
+      "section": "132",
+      "pdf_page": 7,
+      "printed_page": "7 of 28"
+    },
+    "133 PDF p. 7: 3.1. Control Equation (802fec03d7dc6cbe:p7:133:be27c7179a61)": {
+      "section": "133",
+      "pdf_page": 7,
+      "printed_page": "7 of 28"
+    },
+    "134 PDF p. 7: 3.1. Control Equation (802fec03d7dc6cbe:p7:134:02f5e6e36c03)": {
+      "section": "134",
+      "pdf_page": 7,
+      "printed_page": "7 of 28"
+    },
+    "135 PDF p. 7: 3.1. Control Equation (802fec03d7dc6cbe:p7:135:dd24ac7d0923)": {
+      "section": "135",
+      "pdf_page": 7,
+      "printed_page": "7 of 28"
+    },
+    "136 PDF p. 7: 3.1. Control Equation (802fec03d7dc6cbe:p7:136:07896337de66)": {
+      "section": "136",
+      "pdf_page": 7,
+      "printed_page": "7 of 28"
+    },
+    "137 PDF p. 7: 3.1. Control Equation (802fec03d7dc6cbe:p7:137:303422de43af)": {
+      "section": "137",
+      "pdf_page": 7,
+      "printed_page": "7 of 28"
+    },
+    "138 PDF p. 7: 3.1. Control Equation (802fec03d7dc6cbe:p7:138:087b8b9998b9)": {
+      "section": "138",
+      "pdf_page": 7,
+      "printed_page": "7 of 28"
+    },
+    "139 PDF p. 7: 3.1. Control Equation (802fec03d7dc6cbe:p7:139:6694d2472073)": {
+      "section": "139",
+      "pdf_page": 7,
+      "printed_page": "7 of 28"
+    },
+    "140 PDF p. 7: 3.1. Control Equation (802fec03d7dc6cbe:p7:140:7db219ca9ec1)": {
+      "section": "140",
+      "pdf_page": 7,
+      "printed_page": "7 of 28"
+    },
+    "141 PDF p. 7: 3.1. Control Equation (802fec03d7dc6cbe:p7:141:96db744347e7)": {
+      "section": "141",
+      "pdf_page": 7,
+      "printed_page": "7 of 28"
+    },
+    "142 PDF p. 7: 3.1. Control Equation (802fec03d7dc6cbe:p7:142:6b56053c3b83)": {
+      "section": "142",
+      "pdf_page": 7,
+      "printed_page": "7 of 28"
+    },
+    "143 PDF p. 7: 3.1. Control Equation (802fec03d7dc6cbe:p7:143:1772a066689d)": {
+      "section": "143",
+      "pdf_page": 7,
+      "printed_page": "7 of 28"
+    },
+    "144 PDF p. 7: 3.1. Control Equation (802fec03d7dc6cbe:p7:144:7405cb07ec20)": {
+      "section": "144",
+      "pdf_page": 7,
+      "printed_page": "7 of 28"
+    },
+    "145 PDF p. 7: 3.1. Control Equation (802fec03d7dc6cbe:p7:145:6b56053c3b83)": {
+      "section": "145",
+      "pdf_page": 7,
+      "printed_page": "7 of 28"
+    },
+    "146 PDF p. 7: 3.1. Control Equation (802fec03d7dc6cbe:p7:146:bb7208bc9b5d)": {
+      "section": "146",
+      "pdf_page": 7,
+      "printed_page": "7 of 28"
+    },
+    "147 PDF p. 7: 3.1. Control Equation (802fec03d7dc6cbe:p7:147:e7ef8f4f738f)": {
+      "section": "147",
+      "pdf_page": 7,
+      "printed_page": "7 of 28"
+    },
+    "148 PDF p. 7: 3.1. Control Equation (802fec03d7dc6cbe:p7:148:087b8b9998b9)": {
+      "section": "148",
+      "pdf_page": 7,
+      "printed_page": "7 of 28"
+    },
+    "149 PDF p. 7: 3.1. Control Equation (802fec03d7dc6cbe:p7:149:d2a716dda907)": {
+      "section": "149",
+      "pdf_page": 7,
+      "printed_page": "7 of 28"
+    },
+    "150 PDF p. 7: 3.1. Control Equation (802fec03d7dc6cbe:p7:150:7db219ca9ec1)": {
+      "section": "150",
+      "pdf_page": 7,
+      "printed_page": "7 of 28"
+    },
+    "151 PDF p. 7: 3.1. Control Equation (802fec03d7dc6cbe:p7:151:9421dfc18c61)": {
+      "section": "151",
+      "pdf_page": 7,
+      "printed_page": "7 of 28"
+    },
+    "152 PDF p. 7: 3.1. Control Equation (802fec03d7dc6cbe:p7:152:6b56053c3b83)": {
+      "section": "152",
+      "pdf_page": 7,
+      "printed_page": "7 of 28"
+    },
+    "153 PDF p. 7: 3.1. Control Equation (802fec03d7dc6cbe:p7:153:2f60bcc9a6bb)": {
+      "section": "153",
+      "pdf_page": 7,
+      "printed_page": "7 of 28"
+    },
+    "154 PDF p. 7: 3.1. Control Equation (802fec03d7dc6cbe:p7:154:318c5e429570)": {
+      "section": "154",
+      "pdf_page": 7,
+      "printed_page": "7 of 28"
+    },
+    "155 PDF p. 7: 3.1. Control Equation (802fec03d7dc6cbe:p7:155:6b56053c3b83)": {
+      "section": "155",
+      "pdf_page": 7,
+      "printed_page": "7 of 28"
+    },
+    "156 PDF p. 7: 3.1. Control Equation (802fec03d7dc6cbe:p7:156:bb7208bc9b5d)": {
+      "section": "156",
+      "pdf_page": 7,
+      "printed_page": "7 of 28"
+    },
+    "157 PDF p. 7: 3.1. Control Equation (802fec03d7dc6cbe:p7:157:9c20d03a3dfd)": {
+      "section": "157",
+      "pdf_page": 7,
+      "printed_page": "7 of 28"
+    },
+    "158 PDF p. 7: 3.1. Control Equation (802fec03d7dc6cbe:p7:158:0f072b4daf81)": {
+      "section": "158",
+      "pdf_page": 7,
+      "printed_page": "7 of 28"
+    },
+    "159 PDF p. 7: 3.1. Control Equation (802fec03d7dc6cbe:p7:159:b7eafa71ff68)": {
+      "section": "159",
+      "pdf_page": 7,
+      "printed_page": "7 of 28"
+    },
+    "160 PDF p. 7: 3.1. Control Equation (802fec03d7dc6cbe:p7:160:fff394a1e59e)": {
+      "section": "160",
+      "pdf_page": 7,
+      "printed_page": "7 of 28"
+    },
+    "161 PDF p. 7: 3.1. Control Equation (802fec03d7dc6cbe:p7:161:2579e856aa46)": {
+      "section": "161",
+      "pdf_page": 7,
+      "printed_page": "7 of 28"
+    },
+    "162 PDF p. 7: 3.1. Control Equation (802fec03d7dc6cbe:p7:162:3ea328bae09e)": {
+      "section": "162",
+      "pdf_page": 7,
+      "printed_page": "7 of 28"
+    },
+    "163 PDF p. 7: 3.1. Control Equation (802fec03d7dc6cbe:p7:163:de6bf4a7dbe1)": {
+      "section": "163",
+      "pdf_page": 7,
+      "printed_page": "7 of 28"
+    },
+    "164 PDF p. 7: 3.1. Control Equation (802fec03d7dc6cbe:p7:164:661f8e9226d9)": {
+      "section": "164",
+      "pdf_page": 7,
+      "printed_page": "7 of 28"
+    },
+    "165 PDF p. 7: 3.2. Cavitation Model (802fec03d7dc6cbe:p7:165:f34102a351a1)": {
+      "section": "165",
+      "pdf_page": 7,
+      "printed_page": "7 of 28"
+    },
+    "166 PDF p. 7: 3.2. Cavitation Model (802fec03d7dc6cbe:p7:166:86a5e5140ad4)": {
+      "section": "166",
+      "pdf_page": 7,
+      "printed_page": "7 of 28"
+    },
+    "167 PDF p. 7: 3.2. Cavitation Model (802fec03d7dc6cbe:p7:167:601206f45116)": {
+      "section": "167",
+      "pdf_page": 7,
+      "printed_page": "7 of 28"
+    },
+    "168 PDF p. 7: 3.2. Cavitation Model (802fec03d7dc6cbe:p7:168:0c0e60715807)": {
+      "section": "168",
+      "pdf_page": 7,
+      "printed_page": "7 of 28"
+    },
+    "169 PDF p. 7: 3.2. Cavitation Model (802fec03d7dc6cbe:p7:169:c5050b8fa288)": {
+      "section": "169",
+      "pdf_page": 7,
+      "printed_page": "7 of 28"
+    },
+    "170 PDF p. 7: 3.2. Cavitation Model (802fec03d7dc6cbe:p7:170:4fc232724147)": {
+      "section": "170",
+      "pdf_page": 7,
+      "printed_page": "7 of 28"
+    },
+    "171 PDF p. 7: 3.2. Cavitation Model (802fec03d7dc6cbe:p7:171:c5050b8fa288)": {
+      "section": "171",
+      "pdf_page": 7,
+      "printed_page": "7 of 28"
+    },
+    "172 PDF p. 7: 3.2. Cavitation Model (802fec03d7dc6cbe:p7:172:2134a1b408cf)": {
+      "section": "172",
+      "pdf_page": 7,
+      "printed_page": "7 of 28"
+    },
+    "173 PDF p. 7: 3.2. Cavitation Model (802fec03d7dc6cbe:p7:173:fe06259b9980)": {
+      "section": "173",
+      "pdf_page": 7,
+      "printed_page": "7 of 28"
+    },
+    "174 PDF p. 7: 3.2. Cavitation Model (802fec03d7dc6cbe:p7:174:f83a7a34dc27)": {
+      "section": "174",
+      "pdf_page": 7,
+      "printed_page": "7 of 28"
+    },
+    "175 PDF p. 7: 3.2. Cavitation Model (802fec03d7dc6cbe:p7:175:63b4fdb3c2cd)": {
+      "section": "175",
+      "pdf_page": 7,
+      "printed_page": "7 of 28"
+    },
+    "176 PDF p. 7: 3.2. Cavitation Model (802fec03d7dc6cbe:p7:176:d46d7019def2)": {
+      "section": "176",
+      "pdf_page": 7,
+      "printed_page": "7 of 28"
+    },
+    "177 PDF p. 7: 3.2. Cavitation Model (802fec03d7dc6cbe:p7:177:25c29a9509ca)": {
+      "section": "177",
+      "pdf_page": 7,
+      "printed_page": "7 of 28"
+    },
+    "178 PDF p. 7: 3.2. Cavitation Model (802fec03d7dc6cbe:p7:178:de8db1c05209)": {
+      "section": "178",
+      "pdf_page": 7,
+      "printed_page": "7 of 28"
+    },
+    "179 PDF p. 7: 3.2. Cavitation Model (802fec03d7dc6cbe:p7:179:f83a7a34dc27)": {
+      "section": "179",
+      "pdf_page": 7,
+      "printed_page": "7 of 28"
+    },
+    "180 PDF p. 7: 3.2. Cavitation Model (802fec03d7dc6cbe:p7:180:16933f8d6264)": {
+      "section": "180",
+      "pdf_page": 7,
+      "printed_page": "7 of 28"
+    },
+    "181 PDF p. 7: 3.2. Cavitation Model (802fec03d7dc6cbe:p7:181:d46d7019def2)": {
+      "section": "181",
+      "pdf_page": 7,
+      "printed_page": "7 of 28"
+    },
+    "182 PDF p. 7: 3.2. Cavitation Model (802fec03d7dc6cbe:p7:182:a5ad08d6e36c)": {
+      "section": "182",
+      "pdf_page": 7,
+      "printed_page": "7 of 28"
+    },
+    "183 PDF p. 8: 3.2. Cavitation Model (802fec03d7dc6cbe:p8:183:3e83a8e44ab4)": {
+      "section": "183",
+      "pdf_page": 8,
+      "printed_page": "8 of 28"
+    },
+    "184 PDF p. 8: 3.2. Cavitation Model (802fec03d7dc6cbe:p8:184:eb42e8417116)": {
+      "section": "184",
+      "pdf_page": 8,
+      "printed_page": "8 of 28"
+    },
+    "185 PDF p. 8: 3.2. Cavitation Model (802fec03d7dc6cbe:p8:185:db4fb092280b)": {
+      "section": "185",
+      "pdf_page": 8,
+      "printed_page": "8 of 28"
+    },
+    "186 PDF p. 8: 3.2. Cavitation Model (802fec03d7dc6cbe:p8:186:997252d68d78)": {
+      "section": "186",
+      "pdf_page": 8,
+      "printed_page": "8 of 28"
+    },
+    "187 PDF p. 8: 3.2. Cavitation Model (802fec03d7dc6cbe:p8:187:18a5ed3e73a2)": {
+      "section": "187",
+      "pdf_page": 8,
+      "printed_page": "8 of 28"
+    },
+    "188 PDF p. 8: 3.2. Cavitation Model (802fec03d7dc6cbe:p8:188:cd5526459201)": {
+      "section": "188",
+      "pdf_page": 8,
+      "printed_page": "8 of 28"
+    },
+    "189 PDF p. 8: 3.2. Cavitation Model (802fec03d7dc6cbe:p8:189:18a5ed3e73a2)": {
+      "section": "189",
+      "pdf_page": 8,
+      "printed_page": "8 of 28"
+    },
+    "190 PDF p. 8: 3.2. Cavitation Model (802fec03d7dc6cbe:p8:190:7c32f4fb369f)": {
+      "section": "190",
+      "pdf_page": 8,
+      "printed_page": "8 of 28"
+    },
+    "191 PDF p. 8: 3.2. Cavitation Model (802fec03d7dc6cbe:p8:191:a458e7a46240)": {
+      "section": "191",
+      "pdf_page": 8,
+      "printed_page": "8 of 28"
+    },
+    "192 PDF p. 8: 3.2. Cavitation Model (802fec03d7dc6cbe:p8:192:7587dd4a13f9)": {
+      "section": "192",
+      "pdf_page": 8,
+      "printed_page": "8 of 28"
+    },
+    "193 PDF p. 8: 3.2. Cavitation Model (802fec03d7dc6cbe:p8:193:76311273262b)": {
+      "section": "193",
+      "pdf_page": 8,
+      "printed_page": "8 of 28"
+    },
+    "194 PDF p. 8: 3.2. Cavitation Model (802fec03d7dc6cbe:p8:194:b7c513cf5523)": {
+      "section": "194",
+      "pdf_page": 8,
+      "printed_page": "8 of 28"
+    },
+    "195 PDF p. 8: 3.2. Cavitation Model (802fec03d7dc6cbe:p8:195:c4a8d56bff0b)": {
+      "section": "195",
+      "pdf_page": 8,
+      "printed_page": "8 of 28"
+    },
+    "196 PDF p. 8: 3.2. Cavitation Model (802fec03d7dc6cbe:p8:196:b6d2d51f5f15)": {
+      "section": "196",
+      "pdf_page": 8,
+      "printed_page": "8 of 28"
+    },
+    "197 PDF p. 8: 3.3. Particle Motion Model (802fec03d7dc6cbe:p8:197:7f1e80de1fa6)": {
+      "section": "197",
+      "pdf_page": 8,
+      "printed_page": "8 of 28"
+    },
+    "198 PDF p. 8: 3.3. Particle Motion Model (802fec03d7dc6cbe:p8:198:fd371a607ed4)": {
+      "section": "198",
+      "pdf_page": 8,
+      "printed_page": "8 of 28"
+    },
+    "199 PDF p. 8: 3.3. Particle Motion Model (802fec03d7dc6cbe:p8:199:bacffaf1f90e)": {
+      "section": "199",
+      "pdf_page": 8,
+      "printed_page": "8 of 28"
+    },
+    "200 PDF p. 8: 3.3. Particle Motion Model (802fec03d7dc6cbe:p8:200:b7922b7f2f41)": {
+      "section": "200",
+      "pdf_page": 8,
+      "printed_page": "8 of 28"
+    },
+    "201 PDF p. 8: 3.3. Particle Motion Model (802fec03d7dc6cbe:p8:201:e7f2e5b12f30)": {
+      "section": "201",
+      "pdf_page": 8,
+      "printed_page": "8 of 28"
+    },
+    "202 PDF p. 8: 3.3. Particle Motion Model (802fec03d7dc6cbe:p8:202:325113788ecd)": {
+      "section": "202",
+      "pdf_page": 8,
+      "printed_page": "8 of 28"
+    },
+    "203 PDF p. 8: 3.4. Wear Model (802fec03d7dc6cbe:p8:203:e90aaef1f7d3)": {
+      "section": "203",
+      "pdf_page": 8,
+      "printed_page": "8 of 28"
+    },
+    "204 PDF p. 8: 3.4. Wear Model (802fec03d7dc6cbe:p8:204:aae895d95d2a)": {
+      "section": "204",
+      "pdf_page": 8,
+      "printed_page": "8 of 28"
+    },
+    "205 PDF p. 8: 3.4. Wear Model (802fec03d7dc6cbe:p8:205:663f6dccf875)": {
+      "section": "205",
+      "pdf_page": 8,
+      "printed_page": "8 of 28"
+    },
+    "206 PDF p. 8: 3.4. Wear Model (802fec03d7dc6cbe:p8:206:8bd0c04ed6b2)": {
+      "section": "206",
+      "pdf_page": 8,
+      "printed_page": "8 of 28"
+    },
+    "207 PDF p. 8: 3.4. Wear Model (802fec03d7dc6cbe:p8:207:d77468eb3c53)": {
+      "section": "207",
+      "pdf_page": 8,
+      "printed_page": "8 of 28"
+    },
+    "208 PDF p. 8: 3.4. Wear Model (802fec03d7dc6cbe:p8:208:f75ac4266d9a)": {
+      "section": "208",
+      "pdf_page": 8,
+      "printed_page": "8 of 28"
+    },
+    "209 PDF p. 8: 3.4. Wear Model (802fec03d7dc6cbe:p8:209:be27c7179a61)": {
+      "section": "209",
+      "pdf_page": 8,
+      "printed_page": "8 of 28"
+    },
+    "210 PDF p. 8: 3.4. Wear Model (802fec03d7dc6cbe:p8:210:791a7b3a1c84)": {
+      "section": "210",
+      "pdf_page": 8,
+      "printed_page": "8 of 28"
+    },
+    "211 PDF p. 8: 3.4. Wear Model (802fec03d7dc6cbe:p8:211:be6c96b212e2)": {
+      "section": "211",
+      "pdf_page": 8,
+      "printed_page": "8 of 28"
+    },
+    "212 PDF p. 8: 3.4. Wear Model (802fec03d7dc6cbe:p8:212:2bdd1cda769a)": {
+      "section": "212",
+      "pdf_page": 8,
+      "printed_page": "8 of 28"
+    },
+    "213 PDF p. 8: 3.4. Wear Model (802fec03d7dc6cbe:p8:213:83b4c891e007)": {
+      "section": "213",
+      "pdf_page": 8,
+      "printed_page": "8 of 28"
+    },
+    "214 PDF p. 8: 3.4. Wear Model (802fec03d7dc6cbe:p8:214:561dfc1a7352)": {
+      "section": "214",
+      "pdf_page": 8,
+      "printed_page": "8 of 28"
+    },
+    "215 PDF p. 8: 3.4. Wear Model (802fec03d7dc6cbe:p8:215:56571835f0ad)": {
+      "section": "215",
+      "pdf_page": 8,
+      "printed_page": "8 of 28"
+    },
+    "216 PDF p. 8: 3.4. Wear Model (802fec03d7dc6cbe:p8:216:cee8edbca153)": {
+      "section": "216",
+      "pdf_page": 8,
+      "printed_page": "8 of 28"
+    },
+    "217 PDF p. 9: 3.5. Grid Division and Model Validation (802fec03d7dc6cbe:p9:217:266d81e56d3f)": {
+      "section": "217",
+      "pdf_page": 9,
+      "printed_page": "9 of 28"
+    },
+    "218 PDF p. 9: 3.5.1. Meshing and Independence Verification (802fec03d7dc6cbe:p9:218:a624043c66e1)": {
+      "section": "218",
+      "pdf_page": 9,
+      "printed_page": "9 of 28"
+    },
+    "219 PDF p. 9: 3.5.1. Meshing and Independence Verification (802fec03d7dc6cbe:p9:219:8962241df3e8)": {
+      "section": "219",
+      "pdf_page": 9,
+      "printed_page": "9 of 28"
+    },
+    "220 PDF p. 9: 3.5.1. Meshing and Independence Verification (802fec03d7dc6cbe:p9:220:57c7300bb2a8)": {
+      "section": "220",
+      "pdf_page": 9,
+      "printed_page": "9 of 28"
+    },
+    "221 PDF p. 9: 3.5.1. Meshing and Independence Verification (802fec03d7dc6cbe:p9:221:0ca3d684e735)": {
+      "section": "221",
+      "pdf_page": 9,
+      "printed_page": "9 of 28"
+    },
+    "222 PDF p. 9: 3.5. Grid Division and Model Validation (802fec03d7dc6cbe:p9:222:266d81e56d3f)": {
+      "section": "222",
+      "pdf_page": 9,
+      "printed_page": "9 of 28"
+    },
+    "223 PDF p. 9: 3.5.1. Meshing and Independence Verification (802fec03d7dc6cbe:p9:223:1913fd08efe3)": {
+      "section": "223",
+      "pdf_page": 9,
+      "printed_page": "9 of 28"
+    },
+    "224 PDF p. 9: 3.5.1. Meshing and Independence Verification (802fec03d7dc6cbe:p9:224:8962241df3e8)": {
+      "section": "224",
+      "pdf_page": 9,
+      "printed_page": "9 of 28"
+    },
+    "225 PDF p. 9: 3.5.1. Meshing and Independence Verification (802fec03d7dc6cbe:p9:225:251f1d86d4e4)": {
+      "section": "225",
+      "pdf_page": 9,
+      "printed_page": "9 of 28"
+    },
+    "226 PDF p. 9: 3.5.1. Meshing and Independence Verification (802fec03d7dc6cbe:p9:226:b859b629fa03)": {
+      "section": "226",
+      "pdf_page": 9,
+      "printed_page": "9 of 28"
+    },
+    "227 PDF p. 9: 3.5.1. Meshing and Independence Verification (802fec03d7dc6cbe:p9:227:3dfb83c962b5)": {
+      "section": "227",
+      "pdf_page": 9,
+      "printed_page": "9 of 28"
+    },
+    "228 PDF p. 9: 3.5.1. Meshing and Independence Verification (802fec03d7dc6cbe:p9:228:251f1d86d4e4)": {
+      "section": "228",
+      "pdf_page": 9,
+      "printed_page": "9 of 28"
+    },
+    "229 PDF p. 9: 3.5.1. Meshing and Independence Verification (802fec03d7dc6cbe:p9:229:bcf66b22ee1b)": {
+      "section": "229",
+      "pdf_page": 9,
+      "printed_page": "9 of 28"
+    },
+    "230 PDF p. 9: 3.5.1. Meshing and Independence Verification (802fec03d7dc6cbe:p9:230:371d922d088c)": {
+      "section": "230",
+      "pdf_page": 9,
+      "printed_page": "9 of 28"
+    },
+    "231 PDF p. 10: 3.5.1. Meshing and Independence Verification (802fec03d7dc6cbe:p10:231:2a8bb4ba30d8)": {
+      "section": "231",
+      "pdf_page": 10,
+      "printed_page": "10 of 28"
+    },
+    "232 PDF p. 10: 3.5.1. Meshing and Independence Verification (802fec03d7dc6cbe:p10:232:7a6785e080b6)": {
+      "section": "232",
+      "pdf_page": 10,
+      "printed_page": "10 of 28"
+    },
+    "233 PDF p. 10: 3.5.1. Meshing and Independence Verification (802fec03d7dc6cbe:p10:233:991abd333890)": {
+      "section": "233",
+      "pdf_page": 10,
+      "printed_page": "10 of 28"
+    },
+    "234 PDF p. 10: 3.5.2. Model Verification (802fec03d7dc6cbe:p10:234:b286bf3b370e)": {
+      "section": "234",
+      "pdf_page": 10,
+      "printed_page": "10 of 28"
+    },
+    "235 PDF p. 10: 3.5.2. Model Verification (802fec03d7dc6cbe:p10:235:2608f677dfb2)": {
+      "section": "235",
+      "pdf_page": 10,
+      "printed_page": "10 of 28"
+    },
+    "236 PDF p. 10: 3.5.2. Model Verification (802fec03d7dc6cbe:p10:236:b92dfe7bb4f1)": {
+      "section": "236",
+      "pdf_page": 10,
+      "printed_page": "10 of 28"
+    },
+    "237 PDF p. 10: 3.5.2. Model Verification (802fec03d7dc6cbe:p10:237:7a6785e080b6)": {
+      "section": "237",
+      "pdf_page": 10,
+      "printed_page": "10 of 28"
+    },
+    "238 PDF p. 10: 3.5.2. Model Verification (802fec03d7dc6cbe:p10:238:12319d12df2a)": {
+      "section": "238",
+      "pdf_page": 10,
+      "printed_page": "10 of 28"
+    },
+    "239 PDF p. 10: 3.5.2. Model Verification (802fec03d7dc6cbe:p10:239:216155081a98)": {
+      "section": "239",
+      "pdf_page": 10,
+      "printed_page": "10 of 28"
+    },
+    "240 PDF p. 10: 3.5.2. Model Verification (802fec03d7dc6cbe:p10:240:ac3d3263d306)": {
+      "section": "240",
+      "pdf_page": 10,
+      "printed_page": "10 of 28"
+    },
+    "241 PDF p. 10: 3.5.2. Model Verification (802fec03d7dc6cbe:p10:241:fe3e888602bf)": {
+      "section": "241",
+      "pdf_page": 10,
+      "printed_page": "10 of 28"
+    },
+    "242 PDF p. 10: 3.5.2. Model Verification (802fec03d7dc6cbe:p10:242:d9725a2dbe2d)": {
+      "section": "242",
+      "pdf_page": 10,
+      "printed_page": "10 of 28"
+    },
+    "243 PDF p. 11: 3.5.2. Model Verification (802fec03d7dc6cbe:p11:243:ef2261378b65)": {
+      "section": "243",
+      "pdf_page": 11,
+      "printed_page": "11 of 28"
+    },
+    "244 PDF p. 11: 3.5.2. Model Verification (802fec03d7dc6cbe:p11:244:3bc5f80bbb05)": {
+      "section": "244",
+      "pdf_page": 11,
+      "printed_page": "11 of 28"
+    },
+    "245 PDF p. 11: 3.5.2. Model Verification (802fec03d7dc6cbe:p11:245:8cfc07d1def4)": {
+      "section": "245",
+      "pdf_page": 11,
+      "printed_page": "11 of 28"
+    },
+    "246 PDF p. 11: 3.5.2. Model Verification (802fec03d7dc6cbe:p11:246:8d9990a74b26)": {
+      "section": "246",
+      "pdf_page": 11,
+      "printed_page": "11 of 28"
+    },
+    "247 PDF p. 11: 3.5.2. Model Verification (802fec03d7dc6cbe:p11:247:68b07bced5c4)": {
+      "section": "247",
+      "pdf_page": 11,
+      "printed_page": "11 of 28"
+    },
+    "248 PDF p. 11: 3.5.2. Model Verification (802fec03d7dc6cbe:p11:248:682d03002b02)": {
+      "section": "248",
+      "pdf_page": 11,
+      "printed_page": "11 of 28"
+    },
+    "249 PDF p. 11: 3.5.2. Model Verification (802fec03d7dc6cbe:p11:249:78be9b89d95d)": {
+      "section": "249",
+      "pdf_page": 11,
+      "printed_page": "11 of 28"
+    },
+    "250 PDF p. 11: 3.5.2. Model Verification (802fec03d7dc6cbe:p11:250:2a572ebf729c)": {
+      "section": "250",
+      "pdf_page": 11,
+      "printed_page": "11 of 28"
+    },
+    "251 PDF p. 11: 4. Analysis of Calculation Results (802fec03d7dc6cbe:p11:251:9c9df4de9811)": {
+      "section": "251",
+      "pdf_page": 11,
+      "printed_page": "11 of 28"
+    },
+    "252 PDF p. 11: 4. Analysis of Calculation Results (802fec03d7dc6cbe:p11:252:11777f63c389)": {
+      "section": "252",
+      "pdf_page": 11,
+      "printed_page": "11 of 28"
+    },
+    "253 PDF p. 11: 4. Analysis of Calculation Results (802fec03d7dc6cbe:p11:253:36b91c80073e)": {
+      "section": "253",
+      "pdf_page": 11,
+      "printed_page": "11 of 28"
+    },
+    "254 PDF p. 11: 4. Analysis of Calculation Results (802fec03d7dc6cbe:p11:254:51f7206bfeab)": {
+      "section": "254",
+      "pdf_page": 11,
+      "printed_page": "11 of 28"
+    },
+    "255 PDF p. 11: 4. Analysis of Calculation Results (802fec03d7dc6cbe:p11:255:803a3b747332)": {
+      "section": "255",
+      "pdf_page": 11,
+      "printed_page": "11 of 28"
+    },
+    "256 PDF p. 11: 4. Analysis of Calculation Results (802fec03d7dc6cbe:p11:256:8cfc07d1def4)": {
+      "section": "256",
+      "pdf_page": 11,
+      "printed_page": "11 of 28"
+    },
+    "257 PDF p. 11: 4. Analysis of Calculation Results (802fec03d7dc6cbe:p11:257:0572a2ff09c5)": {
+      "section": "257",
+      "pdf_page": 11,
+      "printed_page": "11 of 28"
+    },
+    "258 PDF p. 11: 4. Analysis of Calculation Results (802fec03d7dc6cbe:p11:258:dff5c9bef093)": {
+      "section": "258",
+      "pdf_page": 11,
+      "printed_page": "11 of 28"
+    },
+    "259 PDF p. 11: 4. Analysis of Calculation Results (802fec03d7dc6cbe:p11:259:0e593f7afdee)": {
+      "section": "259",
+      "pdf_page": 11,
+      "printed_page": "11 of 28"
+    },
+    "260 PDF p. 11: 4. Analysis of Calculation Results (802fec03d7dc6cbe:p11:260:c3c90ad8b6b2)": {
+      "section": "260",
+      "pdf_page": 11,
+      "printed_page": "11 of 28"
+    },
+    "261 PDF p. 11: 4. Analysis of Calculation Results (802fec03d7dc6cbe:p11:261:6fd10b79dd64)": {
+      "section": "261",
+      "pdf_page": 11,
+      "printed_page": "11 of 28"
+    },
+    "262 PDF p. 11: 4. Analysis of Calculation Results (802fec03d7dc6cbe:p11:262:24e9a551670b)": {
+      "section": "262",
+      "pdf_page": 11,
+      "printed_page": "11 of 28"
+    },
+    "263 PDF p. 11: 4.1. Flow Analysis Under Different Spool Structures (802fec03d7dc6cbe:p11:263:f6627ef34d6d)": {
+      "section": "263",
+      "pdf_page": 11,
+      "printed_page": "11 of 28"
+    },
+    "264 PDF p. 11: 4.1. Flow Analysis Under Different Spool Structures (802fec03d7dc6cbe:p11:264:4d2612f5657c)": {
+      "section": "264",
+      "pdf_page": 11,
+      "printed_page": "11 of 28"
+    },
+    "265 PDF p. 11: 4.1. Flow Analysis Under Different Spool Structures (802fec03d7dc6cbe:p11:265:03bb04805fd2)": {
+      "section": "265",
+      "pdf_page": 11,
+      "printed_page": "11 of 28"
+    },
+    "266 PDF p. 11: 4.1. Flow Analysis Under Different Spool Structures (802fec03d7dc6cbe:p11:266:c3ecd72960e4)": {
+      "section": "266",
+      "pdf_page": 11,
+      "printed_page": "11 of 28"
+    },
+    "267 PDF p. 11: 4.1. Flow Analysis Under Different Spool Structures (802fec03d7dc6cbe:p11:267:905ec0ebf964)": {
+      "section": "267",
+      "pdf_page": 11,
+      "printed_page": "11 of 28"
+    },
+    "268 PDF p. 12: 4.1. Flow Analysis Under Different Spool Structures (802fec03d7dc6cbe:p12:268:b28f36b18259)": {
+      "section": "268",
+      "pdf_page": 12,
+      "printed_page": "12 of 28"
+    },
+    "269 PDF p. 12: 4.1. Flow Analysis Under Different Spool Structures (802fec03d7dc6cbe:p12:269:d89ccf67aa4c)": {
+      "section": "269",
+      "pdf_page": 12,
+      "printed_page": "12 of 28"
+    },
+    "270 PDF p. 12: 4.1. Flow Analysis Under Different Spool Structures (802fec03d7dc6cbe:p12:270:0c6bd3c5e9d8)": {
+      "section": "270",
+      "pdf_page": 12,
+      "printed_page": "12 of 28"
+    },
+    "271 PDF p. 12: 4.1. Flow Analysis Under Different Spool Structures (802fec03d7dc6cbe:p12:271:c9145180c356)": {
+      "section": "271",
+      "pdf_page": 12,
+      "printed_page": "12 of 28"
+    },
+    "272 PDF p. 12: 4.1. Flow Analysis Under Different Spool Structures (802fec03d7dc6cbe:p12:272:84352b05c083)": {
+      "section": "272",
+      "pdf_page": 12,
+      "printed_page": "12 of 28"
+    },
+    "273 PDF p. 12: 4.1. Flow Analysis Under Different Spool Structures (802fec03d7dc6cbe:p12:273:df84ed85f547)": {
+      "section": "273",
+      "pdf_page": 12,
+      "printed_page": "12 of 28"
+    },
+    "274 PDF p. 12: 4.1. Flow Analysis Under Different Spool Structures (802fec03d7dc6cbe:p12:274:ca771f499274)": {
+      "section": "274",
+      "pdf_page": 12,
+      "printed_page": "12 of 28"
+    },
+    "275 PDF p. 12: 4.1. Flow Analysis Under Different Spool Structures (802fec03d7dc6cbe:p12:275:f22509a60b74)": {
+      "section": "275",
+      "pdf_page": 12,
+      "printed_page": "12 of 28"
+    },
+    "276 PDF p. 12: 4.1. Flow Analysis Under Different Spool Structures (802fec03d7dc6cbe:p12:276:bfc6b139f67e)": {
+      "section": "276",
+      "pdf_page": 12,
+      "printed_page": "12 of 28"
+    },
+    "277 PDF p. 12: 4.1. Flow Analysis Under Different Spool Structures (802fec03d7dc6cbe:p12:277:976026909a1e)": {
+      "section": "277",
+      "pdf_page": 12,
+      "printed_page": "12 of 28"
+    },
+    "278 PDF p. 12: 4.1. Flow Analysis Under Different Spool Structures (802fec03d7dc6cbe:p12:278:b036406d2819)": {
+      "section": "278",
+      "pdf_page": 12,
+      "printed_page": "12 of 28"
+    },
+    "279 PDF p. 12: 4.1. Flow Analysis Under Different Spool Structures (802fec03d7dc6cbe:p12:279:7b0f3113ad31)": {
+      "section": "279",
+      "pdf_page": 12,
+      "printed_page": "12 of 28"
+    },
+    "280 PDF p. 12: 4.1. Flow Analysis Under Different Spool Structures (802fec03d7dc6cbe:p12:280:7011f5e89b0b)": {
+      "section": "280",
+      "pdf_page": 12,
+      "printed_page": "12 of 28"
+    },
+    "281 PDF p. 12: 4.1. Flow Analysis Under Different Spool Structures (802fec03d7dc6cbe:p12:281:227aef16062f)": {
+      "section": "281",
+      "pdf_page": 12,
+      "printed_page": "12 of 28"
+    },
+    "282 PDF p. 12: 4.1. Flow Analysis Under Different Spool Structures (802fec03d7dc6cbe:p12:282:bfc6b139f67e)": {
+      "section": "282",
+      "pdf_page": 12,
+      "printed_page": "12 of 28"
+    },
+    "283 PDF p. 12: 4.1. Flow Analysis Under Different Spool Structures (802fec03d7dc6cbe:p12:283:7890fb924b4c)": {
+      "section": "283",
+      "pdf_page": 12,
+      "printed_page": "12 of 28"
+    },
+    "284 PDF p. 12: 4.1. Flow Analysis Under Different Spool Structures (802fec03d7dc6cbe:p12:284:dde22cb82686)": {
+      "section": "284",
+      "pdf_page": 12,
+      "printed_page": "12 of 28"
+    },
+    "285 PDF p. 12: 4.1. Flow Analysis Under Different Spool Structures (802fec03d7dc6cbe:p12:285:e6de0e954878)": {
+      "section": "285",
+      "pdf_page": 12,
+      "printed_page": "12 of 28"
+    },
+    "286 PDF p. 13: 4.1. Flow Analysis Under Different Spool Structures (802fec03d7dc6cbe:p13:286:674ce382d003)": {
+      "section": "286",
+      "pdf_page": 13,
+      "printed_page": "13 of 28"
+    },
+    "287 PDF p. 13: 4.1. Flow Analysis Under Different Spool Structures (802fec03d7dc6cbe:p13:287:814fb5b14e5d)": {
+      "section": "287",
+      "pdf_page": 13,
+      "printed_page": "13 of 28"
+    },
+    "288 PDF p. 13: 4.1. Flow Analysis Under Different Spool Structures (802fec03d7dc6cbe:p13:288:abf87acc1a18)": {
+      "section": "288",
+      "pdf_page": 13,
+      "printed_page": "13 of 28"
+    },
+    "289 PDF p. 13: 4.1. Flow Analysis Under Different Spool Structures (802fec03d7dc6cbe:p13:289:8cea4b7b4b0b)": {
+      "section": "289",
+      "pdf_page": 13,
+      "printed_page": "13 of 28"
+    },
+    "290 PDF p. 13: 4.1. Flow Analysis Under Different Spool Structures (802fec03d7dc6cbe:p13:290:4992ff652060)": {
+      "section": "290",
+      "pdf_page": 13,
+      "printed_page": "13 of 28"
+    },
+    "291 PDF p. 13: 4.1. Flow Analysis Under Different Spool Structures (802fec03d7dc6cbe:p13:291:f520b84ee103)": {
+      "section": "291",
+      "pdf_page": 13,
+      "printed_page": "13 of 28"
+    },
+    "292 PDF p. 13: 4.1. Flow Analysis Under Different Spool Structures (802fec03d7dc6cbe:p13:292:c8dcc4e1541e)": {
+      "section": "292",
+      "pdf_page": 13,
+      "printed_page": "13 of 28"
+    },
+    "293 PDF p. 13: 4.1. Flow Analysis Under Different Spool Structures (802fec03d7dc6cbe:p13:293:4992ff652060)": {
+      "section": "293",
+      "pdf_page": 13,
+      "printed_page": "13 of 28"
+    },
+    "294 PDF p. 13: 4.1. Flow Analysis Under Different Spool Structures (802fec03d7dc6cbe:p13:294:2529805099e1)": {
+      "section": "294",
+      "pdf_page": 13,
+      "printed_page": "13 of 28"
+    },
+    "295 PDF p. 13: 4.1. Flow Analysis Under Different Spool Structures (802fec03d7dc6cbe:p13:295:463a795af965)": {
+      "section": "295",
+      "pdf_page": 13,
+      "printed_page": "13 of 28"
+    },
+    "296 PDF p. 13: 4.1. Flow Analysis Under Different Spool Structures (802fec03d7dc6cbe:p13:296:87f4f1958a1c)": {
+      "section": "296",
+      "pdf_page": 13,
+      "printed_page": "13 of 28"
+    },
+    "297 PDF p. 13: 4.1. Flow Analysis Under Different Spool Structures (802fec03d7dc6cbe:p13:297:9b6069da4728)": {
+      "section": "297",
+      "pdf_page": 13,
+      "printed_page": "13 of 28"
+    },
+    "298 PDF p. 13: 4.1. Flow Analysis Under Different Spool Structures (802fec03d7dc6cbe:p13:298:bd3a68236324)": {
+      "section": "298",
+      "pdf_page": 13,
+      "printed_page": "13 of 28"
+    },
+    "299 PDF p. 13: 4.1. Flow Analysis Under Different Spool Structures (802fec03d7dc6cbe:p13:299:133f5d002a9c)": {
+      "section": "299",
+      "pdf_page": 13,
+      "printed_page": "13 of 28"
+    },
+    "300 PDF p. 13: 4.1. Flow Analysis Under Different Spool Structures (802fec03d7dc6cbe:p13:300:e483bae5a6c4)": {
+      "section": "300",
+      "pdf_page": 13,
+      "printed_page": "13 of 28"
+    },
+    "301 PDF p. 13: 4.1. Flow Analysis Under Different Spool Structures (802fec03d7dc6cbe:p13:301:0e26de40e776)": {
+      "section": "301",
+      "pdf_page": 13,
+      "printed_page": "13 of 28"
+    },
+    "302 PDF p. 13: 4.1. Flow Analysis Under Different Spool Structures (802fec03d7dc6cbe:p13:302:effa8ce63aa3)": {
+      "section": "302",
+      "pdf_page": 13,
+      "printed_page": "13 of 28"
+    },
+    "303 PDF p. 14: 4.1. Flow Analysis Under Different Spool Structures (802fec03d7dc6cbe:p14:303:73cda2a3bedb)": {
+      "section": "303",
+      "pdf_page": 14,
+      "printed_page": "14 of 28"
+    },
+    "304 PDF p. 14: 4.1. Flow Analysis Under Different Spool Structures (802fec03d7dc6cbe:p14:304:1d4246b194eb)": {
+      "section": "304",
+      "pdf_page": 14,
+      "printed_page": "14 of 28"
+    },
+    "305 PDF p. 14: 4.1. Flow Analysis Under Different Spool Structures (802fec03d7dc6cbe:p14:305:02c879e282bc)": {
+      "section": "305",
+      "pdf_page": 14,
+      "printed_page": "14 of 28"
+    },
+    "306 PDF p. 14: 4.1. Flow Analysis Under Different Spool Structures (802fec03d7dc6cbe:p14:306:63a95b2cbeff)": {
+      "section": "306",
+      "pdf_page": 14,
+      "printed_page": "14 of 28"
+    },
+    "307 PDF p. 14: 4.1. Flow Analysis Under Different Spool Structures (802fec03d7dc6cbe:p14:307:a2c4fda2ba7d)": {
+      "section": "307",
+      "pdf_page": 14,
+      "printed_page": "14 of 28"
+    },
+    "308 PDF p. 14: 4.1. Flow Analysis Under Different Spool Structures (802fec03d7dc6cbe:p14:308:499e4aac6e23)": {
+      "section": "308",
+      "pdf_page": 14,
+      "printed_page": "14 of 28"
+    },
+    "309 PDF p. 14: 4.1. Flow Analysis Under Different Spool Structures (802fec03d7dc6cbe:p14:309:d59c1a14bef0)": {
+      "section": "309",
+      "pdf_page": 14,
+      "printed_page": "14 of 28"
+    },
+    "310 PDF p. 14: 4.1. Flow Analysis Under Different Spool Structures (802fec03d7dc6cbe:p14:310:17641a9c44ad)": {
+      "section": "310",
+      "pdf_page": 14,
+      "printed_page": "14 of 28"
+    },
+    "311 PDF p. 14: 4.1. Flow Analysis Under Different Spool Structures (802fec03d7dc6cbe:p14:311:615f831def3e)": {
+      "section": "311",
+      "pdf_page": 14,
+      "printed_page": "14 of 28"
+    },
+    "312 PDF p. 14: 4.1. Flow Analysis Under Different Spool Structures (802fec03d7dc6cbe:p14:312:499e4aac6e23)": {
+      "section": "312",
+      "pdf_page": 14,
+      "printed_page": "14 of 28"
+    },
+    "313 PDF p. 14: 4.1. Flow Analysis Under Different Spool Structures (802fec03d7dc6cbe:p14:313:717304da3aeb)": {
+      "section": "313",
+      "pdf_page": 14,
+      "printed_page": "14 of 28"
+    },
+    "314 PDF p. 14: 4.1. Flow Analysis Under Different Spool Structures (802fec03d7dc6cbe:p14:314:bbdcc1467d06)": {
+      "section": "314",
+      "pdf_page": 14,
+      "printed_page": "14 of 28"
+    },
+    "315 PDF p. 14: 4.1. Flow Analysis Under Different Spool Structures (802fec03d7dc6cbe:p14:315:e1564437d7cb)": {
+      "section": "315",
+      "pdf_page": 14,
+      "printed_page": "14 of 28"
+    },
+    "316 PDF p. 14: 4.1. Flow Analysis Under Different Spool Structures (802fec03d7dc6cbe:p14:316:6d9e8bfc95b2)": {
+      "section": "316",
+      "pdf_page": 14,
+      "printed_page": "14 of 28"
+    },
+    "317 PDF p. 14: 4.1. Flow Analysis Under Different Spool Structures (802fec03d7dc6cbe:p14:317:963bbc9588cf)": {
+      "section": "317",
+      "pdf_page": 14,
+      "printed_page": "14 of 28"
+    },
+    "318 PDF p. 15: 4.1. Flow Analysis Under Different Spool Structures (802fec03d7dc6cbe:p15:318:c2a86290927c)": {
+      "section": "318",
+      "pdf_page": 15,
+      "printed_page": "15 of 28"
+    },
+    "319 PDF p. 15: 4.1. Flow Analysis Under Different Spool Structures (802fec03d7dc6cbe:p15:319:8ae4a80c4183)": {
+      "section": "319",
+      "pdf_page": 15,
+      "printed_page": "15 of 28"
+    },
+    "320 PDF p. 15: 4.1. Flow Analysis Under Different Spool Structures (802fec03d7dc6cbe:p15:320:4940842b77cd)": {
+      "section": "320",
+      "pdf_page": 15,
+      "printed_page": "15 of 28"
+    },
+    "321 PDF p. 15: 4.1. Flow Analysis Under Different Spool Structures (802fec03d7dc6cbe:p15:321:e24b9430ed04)": {
+      "section": "321",
+      "pdf_page": 15,
+      "printed_page": "15 of 28"
+    },
+    "322 PDF p. 15: 4.1. Flow Analysis Under Different Spool Structures (802fec03d7dc6cbe:p15:322:ae070ba0455f)": {
+      "section": "322",
+      "pdf_page": 15,
+      "printed_page": "15 of 28"
+    },
+    "323 PDF p. 15: 4.1. Flow Analysis Under Different Spool Structures (802fec03d7dc6cbe:p15:323:ab2e85d66124)": {
+      "section": "323",
+      "pdf_page": 15,
+      "printed_page": "15 of 28"
+    },
+    "324 PDF p. 15: 4.1. Flow Analysis Under Different Spool Structures (802fec03d7dc6cbe:p15:324:dbc98f7a79aa)": {
+      "section": "324",
+      "pdf_page": 15,
+      "printed_page": "15 of 28"
+    },
+    "325 PDF p. 15: 4.1. Flow Analysis Under Different Spool Structures (802fec03d7dc6cbe:p15:325:d163d775b6b9)": {
+      "section": "325",
+      "pdf_page": 15,
+      "printed_page": "15 of 28"
+    },
+    "326 PDF p. 15: 4.1. Flow Analysis Under Different Spool Structures (802fec03d7dc6cbe:p15:326:00d1f59ea1ed)": {
+      "section": "326",
+      "pdf_page": 15,
+      "printed_page": "15 of 28"
+    },
+    "327 PDF p. 15: 4.1. Flow Analysis Under Different Spool Structures (802fec03d7dc6cbe:p15:327:b6679b6bdd95)": {
+      "section": "327",
+      "pdf_page": 15,
+      "printed_page": "15 of 28"
+    },
+    "328 PDF p. 15: 4.1. Flow Analysis Under Different Spool Structures (802fec03d7dc6cbe:p15:328:af3dd15dd220)": {
+      "section": "328",
+      "pdf_page": 15,
+      "printed_page": "15 of 28"
+    },
+    "329 PDF p. 15: 4.1. Flow Analysis Under Different Spool Structures (802fec03d7dc6cbe:p15:329:56a3fa1cc09a)": {
+      "section": "329",
+      "pdf_page": 15,
+      "printed_page": "15 of 28"
+    },
+    "330 PDF p. 15: 4.1. Flow Analysis Under Different Spool Structures (802fec03d7dc6cbe:p15:330:50e196a47e86)": {
+      "section": "330",
+      "pdf_page": 15,
+      "printed_page": "15 of 28"
+    },
+    "331 PDF p. 15: 4.1. Flow Analysis Under Different Spool Structures (802fec03d7dc6cbe:p15:331:e2c90beb54ad)": {
+      "section": "331",
+      "pdf_page": 15,
+      "printed_page": "15 of 28"
+    },
+    "332 PDF p. 16: 4.1. Flow Analysis Under Different Spool Structures (802fec03d7dc6cbe:p16:332:ff36365123a0)": {
+      "section": "332",
+      "pdf_page": 16,
+      "printed_page": "16 of 28"
+    },
+    "333 PDF p. 16: 4.1. Flow Analysis Under Different Spool Structures (802fec03d7dc6cbe:p16:333:9b6fb0d7d98a)": {
+      "section": "333",
+      "pdf_page": 16,
+      "printed_page": "16 of 28"
+    },
+    "334 PDF p. 16: 4.1. Flow Analysis Under Different Spool Structures (802fec03d7dc6cbe:p16:334:8c53400515a3)": {
+      "section": "334",
+      "pdf_page": 16,
+      "printed_page": "16 of 28"
+    },
+    "335 PDF p. 16: 4.1. Flow Analysis Under Different Spool Structures (802fec03d7dc6cbe:p16:335:9f30fc390188)": {
+      "section": "335",
+      "pdf_page": 16,
+      "printed_page": "16 of 28"
+    },
+    "336 PDF p. 16: 4.1. Flow Analysis Under Different Spool Structures (802fec03d7dc6cbe:p16:336:1164954f43a2)": {
+      "section": "336",
+      "pdf_page": 16,
+      "printed_page": "16 of 28"
+    },
+    "337 PDF p. 16: 4.1. Flow Analysis Under Different Spool Structures (802fec03d7dc6cbe:p16:337:0e9db9768cf5)": {
+      "section": "337",
+      "pdf_page": 16,
+      "printed_page": "16 of 28"
+    },
+    "338 PDF p. 16: 4.1. Flow Analysis Under Different Spool Structures (802fec03d7dc6cbe:p16:338:88428588c48a)": {
+      "section": "338",
+      "pdf_page": 16,
+      "printed_page": "16 of 28"
+    },
+    "339 PDF p. 16: 4.1. Flow Analysis Under Different Spool Structures (802fec03d7dc6cbe:p16:339:b6679b6bdd95)": {
+      "section": "339",
+      "pdf_page": 16,
+      "printed_page": "16 of 28"
+    },
+    "340 PDF p. 16: 4.1. Flow Analysis Under Different Spool Structures (802fec03d7dc6cbe:p16:340:57fcbc82bb92)": {
+      "section": "340",
+      "pdf_page": 16,
+      "printed_page": "16 of 28"
+    },
+    "341 PDF p. 16: 4.1. Flow Analysis Under Different Spool Structures (802fec03d7dc6cbe:p16:341:1164954f43a2)": {
+      "section": "341",
+      "pdf_page": 16,
+      "printed_page": "16 of 28"
+    },
+    "342 PDF p. 16: 4.1. Flow Analysis Under Different Spool Structures (802fec03d7dc6cbe:p16:342:4887eb5399f1)": {
+      "section": "342",
+      "pdf_page": 16,
+      "printed_page": "16 of 28"
+    },
+    "343 PDF p. 17: 4.1. Flow Analysis Under Different Spool Structures (802fec03d7dc6cbe:p17:343:9b6fb0d7d98a)": {
+      "section": "343",
+      "pdf_page": 17,
+      "printed_page": "17 of 28"
+    },
+    "344 PDF p. 17: 4.1. Flow Analysis Under Different Spool Structures (802fec03d7dc6cbe:p17:344:8c53400515a3)": {
+      "section": "344",
+      "pdf_page": 17,
+      "printed_page": "17 of 28"
+    },
+    "345 PDF p. 17: 4.1. Flow Analysis Under Different Spool Structures (802fec03d7dc6cbe:p17:345:9f30fc390188)": {
+      "section": "345",
+      "pdf_page": 17,
+      "printed_page": "17 of 28"
+    },
+    "346 PDF p. 17: 4.1. Flow Analysis Under Different Spool Structures (802fec03d7dc6cbe:p17:346:1164954f43a2)": {
+      "section": "346",
+      "pdf_page": 17,
+      "printed_page": "17 of 28"
+    },
+    "347 PDF p. 17: 4.1. Flow Analysis Under Different Spool Structures (802fec03d7dc6cbe:p17:347:0e9db9768cf5)": {
+      "section": "347",
+      "pdf_page": 17,
+      "printed_page": "17 of 28"
+    },
+    "348 PDF p. 17: 4.1. Flow Analysis Under Different Spool Structures (802fec03d7dc6cbe:p17:348:049585101e49)": {
+      "section": "348",
+      "pdf_page": 17,
+      "printed_page": "17 of 28"
+    },
+    "349 PDF p. 17: 4.1. Flow Analysis Under Different Spool Structures (802fec03d7dc6cbe:p17:349:bf859ee2f6b8)": {
+      "section": "349",
+      "pdf_page": 17,
+      "printed_page": "17 of 28"
+    },
+    "350 PDF p. 17: 4.1. Flow Analysis Under Different Spool Structures (802fec03d7dc6cbe:p17:350:1941b968c906)": {
+      "section": "350",
+      "pdf_page": 17,
+      "printed_page": "17 of 28"
+    },
+    "351 PDF p. 17: 4.1. Flow Analysis Under Different Spool Structures (802fec03d7dc6cbe:p17:351:24df253210d4)": {
+      "section": "351",
+      "pdf_page": 17,
+      "printed_page": "17 of 28"
+    },
+    "352 PDF p. 17: 4.1. Flow Analysis Under Different Spool Structures (802fec03d7dc6cbe:p17:352:80d5f404e753)": {
+      "section": "352",
+      "pdf_page": 17,
+      "printed_page": "17 of 28"
+    },
+    "353 PDF p. 17: 4.1. Flow Analysis Under Different Spool Structures (802fec03d7dc6cbe:p17:353:b2e9a616ebb1)": {
+      "section": "353",
+      "pdf_page": 17,
+      "printed_page": "17 of 28"
+    },
+    "354 PDF p. 17: 4.1. Flow Analysis Under Different Spool Structures (802fec03d7dc6cbe:p17:354:20b503fb5ce4)": {
+      "section": "354",
+      "pdf_page": 17,
+      "printed_page": "17 of 28"
+    },
+    "355 PDF p. 17: 4.1. Flow Analysis Under Different Spool Structures (802fec03d7dc6cbe:p17:355:242890b0b19f)": {
+      "section": "355",
+      "pdf_page": 17,
+      "printed_page": "17 of 28"
+    },
+    "356 PDF p. 17: 4.1. Flow Analysis Under Different Spool Structures (802fec03d7dc6cbe:p17:356:4743027a532f)": {
+      "section": "356",
+      "pdf_page": 17,
+      "printed_page": "17 of 28"
+    },
+    "357 PDF p. 17: 4.1. Flow Analysis Under Different Spool Structures (802fec03d7dc6cbe:p17:357:a4b80d6394b9)": {
+      "section": "357",
+      "pdf_page": 17,
+      "printed_page": "17 of 28"
+    },
+    "358 PDF p. 17: 4.1. Flow Analysis Under Different Spool Structures (802fec03d7dc6cbe:p17:358:354f9d5bb58f)": {
+      "section": "358",
+      "pdf_page": 17,
+      "printed_page": "17 of 28"
+    },
+    "359 PDF p. 17: 4.1. Flow Analysis Under Different Spool Structures (802fec03d7dc6cbe:p17:359:3d5361ceaf8e)": {
+      "section": "359",
+      "pdf_page": 17,
+      "printed_page": "17 of 28"
+    },
+    "360 PDF p. 18: 4.1. Flow Analysis Under Different Spool Structures (802fec03d7dc6cbe:p18:360:be5a652bfbb5)": {
+      "section": "360",
+      "pdf_page": 18,
+      "printed_page": "18 of 28"
+    },
+    "361 PDF p. 18: 4.1. Flow Analysis Under Different Spool Structures (802fec03d7dc6cbe:p18:361:3cbe4a3d15ac)": {
+      "section": "361",
+      "pdf_page": 18,
+      "printed_page": "18 of 28"
+    },
+    "362 PDF p. 18: 4.1. Flow Analysis Under Different Spool Structures (802fec03d7dc6cbe:p18:362:63390c933c96)": {
+      "section": "362",
+      "pdf_page": 18,
+      "printed_page": "18 of 28"
+    },
+    "363 PDF p. 18: 4.1. Flow Analysis Under Different Spool Structures (802fec03d7dc6cbe:p18:363:0c97a72bdf9a)": {
+      "section": "363",
+      "pdf_page": 18,
+      "printed_page": "18 of 28"
+    },
+    "364 PDF p. 18: 4.1. Flow Analysis Under Different Spool Structures (802fec03d7dc6cbe:p18:364:907bdfb6216f)": {
+      "section": "364",
+      "pdf_page": 18,
+      "printed_page": "18 of 28"
+    },
+    "365 PDF p. 18: 4.1. Flow Analysis Under Different Spool Structures (802fec03d7dc6cbe:p18:365:7bf3d403b285)": {
+      "section": "365",
+      "pdf_page": 18,
+      "printed_page": "18 of 28"
+    },
+    "366 PDF p. 18: 4.1. Flow Analysis Under Different Spool Structures (802fec03d7dc6cbe:p18:366:02430c076e0f)": {
+      "section": "366",
+      "pdf_page": 18,
+      "printed_page": "18 of 28"
+    },
+    "367 PDF p. 18: 4.1. Flow Analysis Under Different Spool Structures (802fec03d7dc6cbe:p18:367:5c075546eaf7)": {
+      "section": "367",
+      "pdf_page": 18,
+      "printed_page": "18 of 28"
+    },
+    "368 PDF p. 18: 4.1. Flow Analysis Under Different Spool Structures (802fec03d7dc6cbe:p18:368:b5b0605f01f4)": {
+      "section": "368",
+      "pdf_page": 18,
+      "printed_page": "18 of 28"
+    },
+    "369 PDF p. 18: 4.1. Flow Analysis Under Different Spool Structures (802fec03d7dc6cbe:p18:369:b41f98d56728)": {
+      "section": "369",
+      "pdf_page": 18,
+      "printed_page": "18 of 28"
+    },
+    "370 PDF p. 18: 4.1. Flow Analysis Under Different Spool Structures (802fec03d7dc6cbe:p18:370:a5c080770641)": {
+      "section": "370",
+      "pdf_page": 18,
+      "printed_page": "18 of 28"
+    },
+    "371 PDF p. 18: 4.1. Flow Analysis Under Different Spool Structures (802fec03d7dc6cbe:p18:371:e0df643c9b31)": {
+      "section": "371",
+      "pdf_page": 18,
+      "printed_page": "18 of 28"
+    },
+    "372 PDF p. 18: 4.1. Flow Analysis Under Different Spool Structures (802fec03d7dc6cbe:p18:372:a5759694bc16)": {
+      "section": "372",
+      "pdf_page": 18,
+      "printed_page": "18 of 28"
+    },
+    "373 PDF p. 19: 4.1. Flow Analysis Under Different Spool Structures (802fec03d7dc6cbe:p19:373:7750410aca79)": {
+      "section": "373",
+      "pdf_page": 19,
+      "printed_page": "19 of 28"
+    },
+    "374 PDF p. 19: 4.1. Flow Analysis Under Different Spool Structures (802fec03d7dc6cbe:p19:374:63390c933c96)": {
+      "section": "374",
+      "pdf_page": 19,
+      "printed_page": "19 of 28"
+    },
+    "375 PDF p. 19: 4.1. Flow Analysis Under Different Spool Structures (802fec03d7dc6cbe:p19:375:0c97a72bdf9a)": {
+      "section": "375",
+      "pdf_page": 19,
+      "printed_page": "19 of 28"
+    },
+    "376 PDF p. 19: 4.1. Flow Analysis Under Different Spool Structures (802fec03d7dc6cbe:p19:376:907bdfb6216f)": {
+      "section": "376",
+      "pdf_page": 19,
+      "printed_page": "19 of 28"
+    },
+    "377 PDF p. 19: 4.1. Flow Analysis Under Different Spool Structures (802fec03d7dc6cbe:p19:377:7bf3d403b285)": {
+      "section": "377",
+      "pdf_page": 19,
+      "printed_page": "19 of 28"
+    },
+    "378 PDF p. 19: 4.1. Flow Analysis Under Different Spool Structures (802fec03d7dc6cbe:p19:378:02430c076e0f)": {
+      "section": "378",
+      "pdf_page": 19,
+      "printed_page": "19 of 28"
+    },
+    "379 PDF p. 19: 4.1. Flow Analysis Under Different Spool Structures (802fec03d7dc6cbe:p19:379:5c075546eaf7)": {
+      "section": "379",
+      "pdf_page": 19,
+      "printed_page": "19 of 28"
+    },
+    "380 PDF p. 19: 4.1. Flow Analysis Under Different Spool Structures (802fec03d7dc6cbe:p19:380:b5b0605f01f4)": {
+      "section": "380",
+      "pdf_page": 19,
+      "printed_page": "19 of 28"
+    },
+    "381 PDF p. 19: 4.1. Flow Analysis Under Different Spool Structures (802fec03d7dc6cbe:p19:381:5c075546eaf7)": {
+      "section": "381",
+      "pdf_page": 19,
+      "printed_page": "19 of 28"
+    },
+    "382 PDF p. 19: 4.1. Flow Analysis Under Different Spool Structures (802fec03d7dc6cbe:p19:382:b5b0605f01f4)": {
+      "section": "382",
+      "pdf_page": 19,
+      "printed_page": "19 of 28"
+    },
+    "383 PDF p. 19: 4.1. Flow Analysis Under Different Spool Structures (802fec03d7dc6cbe:p19:383:92a62bde04e0)": {
+      "section": "383",
+      "pdf_page": 19,
+      "printed_page": "19 of 28"
+    },
+    "384 PDF p. 19: 4.1. Flow Analysis Under Different Spool Structures (802fec03d7dc6cbe:p19:384:2c33d0523375)": {
+      "section": "384",
+      "pdf_page": 19,
+      "printed_page": "19 of 28"
+    },
+    "385 PDF p. 19: 4.1. Flow Analysis Under Different Spool Structures (802fec03d7dc6cbe:p19:385:b0578191bacd)": {
+      "section": "385",
+      "pdf_page": 19,
+      "printed_page": "19 of 28"
+    },
+    "386 PDF p. 19: 4.1. Flow Analysis Under Different Spool Structures (802fec03d7dc6cbe:p19:386:3323f8a2dbc4)": {
+      "section": "386",
+      "pdf_page": 19,
+      "printed_page": "19 of 28"
+    },
+    "387 PDF p. 19: 4.2. Cavitation Analysis Under Different Spool Structures (802fec03d7dc6cbe:p19:387:6c116f18df50)": {
+      "section": "387",
+      "pdf_page": 19,
+      "printed_page": "19 of 28"
+    },
+    "388 PDF p. 19: 4.2. Cavitation Analysis Under Different Spool Structures (802fec03d7dc6cbe:p19:388:132a181879b9)": {
+      "section": "388",
+      "pdf_page": 19,
+      "printed_page": "19 of 28"
+    },
+    "389 PDF p. 19: 4.2. Cavitation Analysis Under Different Spool Structures (802fec03d7dc6cbe:p19:389:69af3b81482b)": {
+      "section": "389",
+      "pdf_page": 19,
+      "printed_page": "19 of 28"
+    },
+    "390 PDF p. 19: 4.2. Cavitation Analysis Under Different Spool Structures (802fec03d7dc6cbe:p19:390:2c33d0523375)": {
+      "section": "390",
+      "pdf_page": 19,
+      "printed_page": "19 of 28"
+    },
+    "391 PDF p. 19: 4.2. Cavitation Analysis Under Different Spool Structures (802fec03d7dc6cbe:p19:391:b5b0605f01f4)": {
+      "section": "391",
+      "pdf_page": 19,
+      "printed_page": "19 of 28"
+    },
+    "392 PDF p. 19: 4.2. Cavitation Analysis Under Different Spool Structures (802fec03d7dc6cbe:p19:392:852b635dfe4c)": {
+      "section": "392",
+      "pdf_page": 19,
+      "printed_page": "19 of 28"
+    },
+    "393 PDF p. 20: 4.2. Cavitation Analysis Under Different Spool Structures (802fec03d7dc6cbe:p20:393:598b280489b4)": {
+      "section": "393",
+      "pdf_page": 20,
+      "printed_page": "20 of 28"
+    },
+    "394 PDF p. 20: 4.2. Cavitation Analysis Under Different Spool Structures (802fec03d7dc6cbe:p20:394:17e0c9505296)": {
+      "section": "394",
+      "pdf_page": 20,
+      "printed_page": "20 of 28"
+    },
+    "395 PDF p. 20: 4.2. Cavitation Analysis Under Different Spool Structures (802fec03d7dc6cbe:p20:395:521ee9e279bf)": {
+      "section": "395",
+      "pdf_page": 20,
+      "printed_page": "20 of 28"
+    },
+    "396 PDF p. 20: 4.2. Cavitation Analysis Under Different Spool Structures (802fec03d7dc6cbe:p20:396:18796ba3446e)": {
+      "section": "396",
+      "pdf_page": 20,
+      "printed_page": "20 of 28"
+    },
+    "397 PDF p. 20: 4.2. Cavitation Analysis Under Different Spool Structures (802fec03d7dc6cbe:p20:397:b520c31aa037)": {
+      "section": "397",
+      "pdf_page": 20,
+      "printed_page": "20 of 28"
+    },
+    "398 PDF p. 20: 4.2. Cavitation Analysis Under Different Spool Structures (802fec03d7dc6cbe:p20:398:f520b84ee103)": {
+      "section": "398",
+      "pdf_page": 20,
+      "printed_page": "20 of 28"
+    },
+    "399 PDF p. 20: 4.2. Cavitation Analysis Under Different Spool Structures (802fec03d7dc6cbe:p20:399:8705234ffa5c)": {
+      "section": "399",
+      "pdf_page": 20,
+      "printed_page": "20 of 28"
+    },
+    "400 PDF p. 20: 4.2. Cavitation Analysis Under Different Spool Structures (802fec03d7dc6cbe:p20:400:10ea736106b9)": {
+      "section": "400",
+      "pdf_page": 20,
+      "printed_page": "20 of 28"
+    },
+    "401 PDF p. 20: 4.2. Cavitation Analysis Under Different Spool Structures (802fec03d7dc6cbe:p20:401:4aa32cc527d6)": {
+      "section": "401",
+      "pdf_page": 20,
+      "printed_page": "20 of 28"
+    },
+    "402 PDF p. 20: 4.2. Cavitation Analysis Under Different Spool Structures (802fec03d7dc6cbe:p20:402:b5d7834a8402)": {
+      "section": "402",
+      "pdf_page": 20,
+      "printed_page": "20 of 28"
+    },
+    "403 PDF p. 20: 4.2. Cavitation Analysis Under Different Spool Structures (802fec03d7dc6cbe:p20:403:2529805099e1)": {
+      "section": "403",
+      "pdf_page": 20,
+      "printed_page": "20 of 28"
+    },
+    "404 PDF p. 20: 4.2. Cavitation Analysis Under Different Spool Structures (802fec03d7dc6cbe:p20:404:4e58ec70c731)": {
+      "section": "404",
+      "pdf_page": 20,
+      "printed_page": "20 of 28"
+    },
+    "405 PDF p. 20: 4.2. Cavitation Analysis Under Different Spool Structures (802fec03d7dc6cbe:p20:405:048d3ceb2425)": {
+      "section": "405",
+      "pdf_page": 20,
+      "printed_page": "20 of 28"
+    },
+    "406 PDF p. 20: 4.2. Cavitation Analysis Under Different Spool Structures (802fec03d7dc6cbe:p20:406:ec0c0adca378)": {
+      "section": "406",
+      "pdf_page": 20,
+      "printed_page": "20 of 28"
+    },
+    "407 PDF p. 21: 4.2. Cavitation Analysis Under Different Spool Structures (802fec03d7dc6cbe:p21:407:71b83de4388e)": {
+      "section": "407",
+      "pdf_page": 21,
+      "printed_page": "21 of 28"
+    },
+    "408 PDF p. 21: 4.2. Cavitation Analysis Under Different Spool Structures (802fec03d7dc6cbe:p21:408:b6a25b5ca645)": {
+      "section": "408",
+      "pdf_page": 21,
+      "printed_page": "21 of 28"
+    },
+    "409 PDF p. 21: 4.2. Cavitation Analysis Under Different Spool Structures (802fec03d7dc6cbe:p21:409:deca410531c4)": {
+      "section": "409",
+      "pdf_page": 21,
+      "printed_page": "21 of 28"
+    },
+    "410 PDF p. 21: 4.2. Cavitation Analysis Under Different Spool Structures (802fec03d7dc6cbe:p21:410:139ab086d3ad)": {
+      "section": "410",
+      "pdf_page": 21,
+      "printed_page": "21 of 28"
+    },
+    "411 PDF p. 21: 4.2. Cavitation Analysis Under Different Spool Structures (802fec03d7dc6cbe:p21:411:a6cb3607ee42)": {
+      "section": "411",
+      "pdf_page": 21,
+      "printed_page": "21 of 28"
+    },
+    "412 PDF p. 21: 4.2. Cavitation Analysis Under Different Spool Structures (802fec03d7dc6cbe:p21:412:1c0c6179af44)": {
+      "section": "412",
+      "pdf_page": 21,
+      "printed_page": "21 of 28"
+    },
+    "413 PDF p. 21: 4.2. Cavitation Analysis Under Different Spool Structures (802fec03d7dc6cbe:p21:413:71d489c2a757)": {
+      "section": "413",
+      "pdf_page": 21,
+      "printed_page": "21 of 28"
+    },
+    "414 PDF p. 21: 4.2. Cavitation Analysis Under Different Spool Structures (802fec03d7dc6cbe:p21:414:efceaee64eff)": {
+      "section": "414",
+      "pdf_page": 21,
+      "printed_page": "21 of 28"
+    },
+    "415 PDF p. 21: 4.2. Cavitation Analysis Under Different Spool Structures (802fec03d7dc6cbe:p21:415:a044190b02c3)": {
+      "section": "415",
+      "pdf_page": 21,
+      "printed_page": "21 of 28"
+    },
+    "416 PDF p. 21: 4.2. Cavitation Analysis Under Different Spool Structures (802fec03d7dc6cbe:p21:416:8d6587a703d8)": {
+      "section": "416",
+      "pdf_page": 21,
+      "printed_page": "21 of 28"
+    },
+    "417 PDF p. 21: 4.2. Cavitation Analysis Under Different Spool Structures (802fec03d7dc6cbe:p21:417:7a56c5c3b6f4)": {
+      "section": "417",
+      "pdf_page": 21,
+      "printed_page": "21 of 28"
+    },
+    "418 PDF p. 21: 4.2. Cavitation Analysis Under Different Spool Structures (802fec03d7dc6cbe:p21:418:73e7ec8f9883)": {
+      "section": "418",
+      "pdf_page": 21,
+      "printed_page": "21 of 28"
+    },
+    "419 PDF p. 21: 4.2. Cavitation Analysis Under Different Spool Structures (802fec03d7dc6cbe:p21:419:8340511d755b)": {
+      "section": "419",
+      "pdf_page": 21,
+      "printed_page": "21 of 28"
+    },
+    "420 PDF p. 21: 4.2. Cavitation Analysis Under Different Spool Structures (802fec03d7dc6cbe:p21:420:deca410531c4)": {
+      "section": "420",
+      "pdf_page": 21,
+      "printed_page": "21 of 28"
+    },
+    "421 PDF p. 21: 4.2. Cavitation Analysis Under Different Spool Structures (802fec03d7dc6cbe:p21:421:181dd2289973)": {
+      "section": "421",
+      "pdf_page": 21,
+      "printed_page": "21 of 28"
+    },
+    "422 PDF p. 21: 4.2. Cavitation Analysis Under Different Spool Structures (802fec03d7dc6cbe:p21:422:139ab086d3ad)": {
+      "section": "422",
+      "pdf_page": 21,
+      "printed_page": "21 of 28"
+    },
+    "423 PDF p. 21: 4.2. Cavitation Analysis Under Different Spool Structures (802fec03d7dc6cbe:p21:423:9be8a072035f)": {
+      "section": "423",
+      "pdf_page": 21,
+      "printed_page": "21 of 28"
+    },
+    "424 PDF p. 21: 4.2. Cavitation Analysis Under Different Spool Structures (802fec03d7dc6cbe:p21:424:9f67aee4acaa)": {
+      "section": "424",
+      "pdf_page": 21,
+      "printed_page": "21 of 28"
+    },
+    "425 PDF p. 21: 4.2. Cavitation Analysis Under Different Spool Structures (802fec03d7dc6cbe:p21:425:b5608067fc02)": {
+      "section": "425",
+      "pdf_page": 21,
+      "printed_page": "21 of 28"
+    },
+    "426 PDF p. 21: 4.2. Cavitation Analysis Under Different Spool Structures (802fec03d7dc6cbe:p21:426:b04e28f7325d)": {
+      "section": "426",
+      "pdf_page": 21,
+      "printed_page": "21 of 28"
+    },
+    "427 PDF p. 21: 4.2. Cavitation Analysis Under Different Spool Structures (802fec03d7dc6cbe:p21:427:532bc8e9260c)": {
+      "section": "427",
+      "pdf_page": 21,
+      "printed_page": "21 of 28"
+    },
+    "428 PDF p. 21: 4.2. Cavitation Analysis Under Different Spool Structures (802fec03d7dc6cbe:p21:428:6ce8246b1bb8)": {
+      "section": "428",
+      "pdf_page": 21,
+      "printed_page": "21 of 28"
+    },
+    "429 PDF p. 21: 4.2. Cavitation Analysis Under Different Spool Structures (802fec03d7dc6cbe:p21:429:954d903b6403)": {
+      "section": "429",
+      "pdf_page": 21,
+      "printed_page": "21 of 28"
+    },
+    "430 PDF p. 21: 4.2. Cavitation Analysis Under Different Spool Structures (802fec03d7dc6cbe:p21:430:2b5882c42263)": {
+      "section": "430",
+      "pdf_page": 21,
+      "printed_page": "21 of 28"
+    },
+    "431 PDF p. 21: 4.2. Cavitation Analysis Under Different Spool Structures (802fec03d7dc6cbe:p21:431:114cab6f9861)": {
+      "section": "431",
+      "pdf_page": 21,
+      "printed_page": "21 of 28"
+    },
+    "432 PDF p. 22: 4.2. Cavitation Analysis Under Different Spool Structures (802fec03d7dc6cbe:p22:432:b6c72cc8a834)": {
+      "section": "432",
+      "pdf_page": 22,
+      "printed_page": "22 of 28"
+    },
+    "433 PDF p. 22: 4.2. Cavitation Analysis Under Different Spool Structures (802fec03d7dc6cbe:p22:433:0b34a3318bc7)": {
+      "section": "433",
+      "pdf_page": 22,
+      "printed_page": "22 of 28"
+    },
+    "434 PDF p. 22: 4.2. Cavitation Analysis Under Different Spool Structures (802fec03d7dc6cbe:p22:434:633f8430f80e)": {
+      "section": "434",
+      "pdf_page": 22,
+      "printed_page": "22 of 28"
+    },
+    "435 PDF p. 22: 4.3. Wear Analysis Under Different Spool Structure Conditions and Process Parameters (802fec03d7dc6cbe:p22:435:245ee8b280aa)": {
+      "section": "435",
+      "pdf_page": 22,
+      "printed_page": "22 of 28"
+    },
+    "436 PDF p. 22: 4.3. Wear Analysis Under Different Spool Structure Conditions and Process Parameters (802fec03d7dc6cbe:p22:436:c475fadc66b9)": {
+      "section": "436",
+      "pdf_page": 22,
+      "printed_page": "22 of 28"
+    },
+    "437 PDF p. 22: 4.3. Wear Analysis Under Different Spool Structure Conditions and Process Parameters (802fec03d7dc6cbe:p22:437:90ff72737241)": {
+      "section": "437",
+      "pdf_page": 22,
+      "printed_page": "22 of 28"
+    },
+    "438 PDF p. 22: 4.3. Wear Analysis Under Different Spool Structure Conditions and Process Parameters (802fec03d7dc6cbe:p22:438:2f91efad6b4e)": {
+      "section": "438",
+      "pdf_page": 22,
+      "printed_page": "22 of 28"
+    },
+    "439 PDF p. 22: 4.3. Wear Analysis Under Different Spool Structure Conditions and Process Parameters (802fec03d7dc6cbe:p22:439:0523b82a0c31)": {
+      "section": "439",
+      "pdf_page": 22,
+      "printed_page": "22 of 28"
+    },
+    "440 PDF p. 22: 4.3. Wear Analysis Under Different Spool Structure Conditions and Process Parameters (802fec03d7dc6cbe:p22:440:aa1154c117c7)": {
+      "section": "440",
+      "pdf_page": 22,
+      "printed_page": "22 of 28"
+    },
+    "441 PDF p. 22: 4.3. Wear Analysis Under Different Spool Structure Conditions and Process Parameters (802fec03d7dc6cbe:p22:441:93e2c4d189de)": {
+      "section": "441",
+      "pdf_page": 22,
+      "printed_page": "22 of 28"
+    },
+    "442 PDF p. 22: 4.3. Wear Analysis Under Different Spool Structure Conditions and Process Parameters (802fec03d7dc6cbe:p22:442:29c3fe9a2d8d)": {
+      "section": "442",
+      "pdf_page": 22,
+      "printed_page": "22 of 28"
+    },
+    "443 PDF p. 22: 4.3. Wear Analysis Under Different Spool Structure Conditions and Process Parameters (802fec03d7dc6cbe:p22:443:c456f6ca8f7b)": {
+      "section": "443",
+      "pdf_page": 22,
+      "printed_page": "22 of 28"
+    },
+    "444 PDF p. 22: 4.3. Wear Analysis Under Different Spool Structure Conditions and Process Parameters (802fec03d7dc6cbe:p22:444:6761add13ce2)": {
+      "section": "444",
+      "pdf_page": 22,
+      "printed_page": "22 of 28"
+    },
+    "445 PDF p. 22: 4.3. Wear Analysis Under Different Spool Structure Conditions and Process Parameters (802fec03d7dc6cbe:p22:445:e50e4bafac78)": {
+      "section": "445",
+      "pdf_page": 22,
+      "printed_page": "22 of 28"
+    },
+    "446 PDF p. 22: 4.3. Wear Analysis Under Different Spool Structure Conditions and Process Parameters (802fec03d7dc6cbe:p22:446:627ea8773f01)": {
+      "section": "446",
+      "pdf_page": 22,
+      "printed_page": "22 of 28"
+    },
+    "447 PDF p. 22: 4.3. Wear Analysis Under Different Spool Structure Conditions and Process Parameters (802fec03d7dc6cbe:p22:447:934fcf4e95d1)": {
+      "section": "447",
+      "pdf_page": 22,
+      "printed_page": "22 of 28"
+    },
+    "448 PDF p. 22: 4.3. Wear Analysis Under Different Spool Structure Conditions and Process Parameters (802fec03d7dc6cbe:p22:448:0b7b317b46f1)": {
+      "section": "448",
+      "pdf_page": 22,
+      "printed_page": "22 of 28"
+    },
+    "449 PDF p. 22: 4.3. Wear Analysis Under Different Spool Structure Conditions and Process Parameters (802fec03d7dc6cbe:p22:449:e8f2fe4f339a)": {
+      "section": "449",
+      "pdf_page": 22,
+      "printed_page": "22 of 28"
+    },
+    "450 PDF p. 22: 4.3. Wear Analysis Under Different Spool Structure Conditions and Process Parameters (802fec03d7dc6cbe:p22:450:c2da5ed677da)": {
+      "section": "450",
+      "pdf_page": 22,
+      "printed_page": "22 of 28"
+    },
+    "451 PDF p. 23: 4.3. Wear Analysis Under Different Spool Structure Conditions and Process Parameters (802fec03d7dc6cbe:p23:451:0390b15c8275)": {
+      "section": "451",
+      "pdf_page": 23,
+      "printed_page": "23 of 28"
+    },
+    "452 PDF p. 23: 4.3. Wear Analysis Under Different Spool Structure Conditions and Process Parameters (802fec03d7dc6cbe:p23:452:f35a49054d3b)": {
+      "section": "452",
+      "pdf_page": 23,
+      "printed_page": "23 of 28"
+    },
+    "453 PDF p. 23: 4.3. Wear Analysis Under Different Spool Structure Conditions and Process Parameters (802fec03d7dc6cbe:p23:453:6c35ae043941)": {
+      "section": "453",
+      "pdf_page": 23,
+      "printed_page": "23 of 28"
+    },
+    "454 PDF p. 23: 4.3. Wear Analysis Under Different Spool Structure Conditions and Process Parameters (802fec03d7dc6cbe:p23:454:add64b7e667c)": {
+      "section": "454",
+      "pdf_page": 23,
+      "printed_page": "23 of 28"
+    },
+    "455 PDF p. 23: 4.3. Wear Analysis Under Different Spool Structure Conditions and Process Parameters (802fec03d7dc6cbe:p23:455:83129de16c9e)": {
+      "section": "455",
+      "pdf_page": 23,
+      "printed_page": "23 of 28"
+    },
+    "456 PDF p. 23: 4.3. Wear Analysis Under Different Spool Structure Conditions and Process Parameters (802fec03d7dc6cbe:p23:456:f4cb608b0504)": {
+      "section": "456",
+      "pdf_page": 23,
+      "printed_page": "23 of 28"
+    },
+    "457 PDF p. 23: 4.3. Wear Analysis Under Different Spool Structure Conditions and Process Parameters (802fec03d7dc6cbe:p23:457:4fed941118ae)": {
+      "section": "457",
+      "pdf_page": 23,
+      "printed_page": "23 of 28"
+    },
+    "458 PDF p. 23: 4.3. Wear Analysis Under Different Spool Structure Conditions and Process Parameters (802fec03d7dc6cbe:p23:458:2926e9c203f1)": {
+      "section": "458",
+      "pdf_page": 23,
+      "printed_page": "23 of 28"
+    },
+    "459 PDF p. 23: 4.3. Wear Analysis Under Different Spool Structure Conditions and Process Parameters (802fec03d7dc6cbe:p23:459:c2b662017693)": {
+      "section": "459",
+      "pdf_page": 23,
+      "printed_page": "23 of 28"
+    },
+    "460 PDF p. 23: 4.3. Wear Analysis Under Different Spool Structure Conditions and Process Parameters (802fec03d7dc6cbe:p23:460:e309de51cb52)": {
+      "section": "460",
+      "pdf_page": 23,
+      "printed_page": "23 of 28"
+    },
+    "461 PDF p. 23: 4.3. Wear Analysis Under Different Spool Structure Conditions and Process Parameters (802fec03d7dc6cbe:p23:461:f35a49054d3b)": {
+      "section": "461",
+      "pdf_page": 23,
+      "printed_page": "23 of 28"
+    },
+    "462 PDF p. 23: 4.3. Wear Analysis Under Different Spool Structure Conditions and Process Parameters (802fec03d7dc6cbe:p23:462:fff7f0212cc3)": {
+      "section": "462",
+      "pdf_page": 23,
+      "printed_page": "23 of 28"
+    },
+    "463 PDF p. 23: 4.3. Wear Analysis Under Different Spool Structure Conditions and Process Parameters (802fec03d7dc6cbe:p23:463:5564a88c4ad6)": {
+      "section": "463",
+      "pdf_page": 23,
+      "printed_page": "23 of 28"
+    },
+    "464 PDF p. 23: 4.3. Wear Analysis Under Different Spool Structure Conditions and Process Parameters (802fec03d7dc6cbe:p23:464:b8520c2e675c)": {
+      "section": "464",
+      "pdf_page": 23,
+      "printed_page": "23 of 28"
+    },
+    "465 PDF p. 23: 4.3. Wear Analysis Under Different Spool Structure Conditions and Process Parameters (802fec03d7dc6cbe:p23:465:3bc61a5bf2df)": {
+      "section": "465",
+      "pdf_page": 23,
+      "printed_page": "23 of 28"
+    },
+    "466 PDF p. 23: 4.3. Wear Analysis Under Different Spool Structure Conditions and Process Parameters (802fec03d7dc6cbe:p23:466:42725aae6500)": {
+      "section": "466",
+      "pdf_page": 23,
+      "printed_page": "23 of 28"
+    },
+    "467 PDF p. 23: 4.3. Wear Analysis Under Different Spool Structure Conditions and Process Parameters (802fec03d7dc6cbe:p23:467:a979e0c2dd7f)": {
+      "section": "467",
+      "pdf_page": 23,
+      "printed_page": "23 of 28"
+    },
+    "468 PDF p. 23: 4.3. Wear Analysis Under Different Spool Structure Conditions and Process Parameters (802fec03d7dc6cbe:p23:468:0390b15c8275)": {
+      "section": "468",
+      "pdf_page": 23,
+      "printed_page": "23 of 28"
+    },
+    "469 PDF p. 23: 4.3. Wear Analysis Under Different Spool Structure Conditions and Process Parameters (802fec03d7dc6cbe:p23:469:f35a49054d3b)": {
+      "section": "469",
+      "pdf_page": 23,
+      "printed_page": "23 of 28"
+    },
+    "470 PDF p. 23: 4.3. Wear Analysis Under Different Spool Structure Conditions and Process Parameters (802fec03d7dc6cbe:p23:470:6c35ae043941)": {
+      "section": "470",
+      "pdf_page": 23,
+      "printed_page": "23 of 28"
+    },
+    "471 PDF p. 23: 4.3. Wear Analysis Under Different Spool Structure Conditions and Process Parameters (802fec03d7dc6cbe:p23:471:add64b7e667c)": {
+      "section": "471",
+      "pdf_page": 23,
+      "printed_page": "23 of 28"
+    },
+    "472 PDF p. 23: 4.3. Wear Analysis Under Different Spool Structure Conditions and Process Parameters (802fec03d7dc6cbe:p23:472:83129de16c9e)": {
+      "section": "472",
+      "pdf_page": 23,
+      "printed_page": "23 of 28"
+    },
+    "473 PDF p. 23: 4.3. Wear Analysis Under Different Spool Structure Conditions and Process Parameters (802fec03d7dc6cbe:p23:473:f4cb608b0504)": {
+      "section": "473",
+      "pdf_page": 23,
+      "printed_page": "23 of 28"
+    },
+    "474 PDF p. 23: 4.3. Wear Analysis Under Different Spool Structure Conditions and Process Parameters (802fec03d7dc6cbe:p23:474:4fed941118ae)": {
+      "section": "474",
+      "pdf_page": 23,
+      "printed_page": "23 of 28"
+    },
+    "475 PDF p. 23: 4.3. Wear Analysis Under Different Spool Structure Conditions and Process Parameters (802fec03d7dc6cbe:p23:475:2926e9c203f1)": {
+      "section": "475",
+      "pdf_page": 23,
+      "printed_page": "23 of 28"
+    },
+    "476 PDF p. 23: 4.3. Wear Analysis Under Different Spool Structure Conditions and Process Parameters (802fec03d7dc6cbe:p23:476:c2b662017693)": {
+      "section": "476",
+      "pdf_page": 23,
+      "printed_page": "23 of 28"
+    },
+    "477 PDF p. 23: 4.3. Wear Analysis Under Different Spool Structure Conditions and Process Parameters (802fec03d7dc6cbe:p23:477:e309de51cb52)": {
+      "section": "477",
+      "pdf_page": 23,
+      "printed_page": "23 of 28"
+    },
+    "478 PDF p. 23: 4.3. Wear Analysis Under Different Spool Structure Conditions and Process Parameters (802fec03d7dc6cbe:p23:478:c2b662017693)": {
+      "section": "478",
+      "pdf_page": 23,
+      "printed_page": "23 of 28"
+    },
+    "479 PDF p. 23: 4.3. Wear Analysis Under Different Spool Structure Conditions and Process Parameters (802fec03d7dc6cbe:p23:479:fda43f4128bc)": {
+      "section": "479",
+      "pdf_page": 23,
+      "printed_page": "23 of 28"
+    },
+    "480 PDF p. 24: 4.3. Wear Analysis Under Different Spool Structure Conditions and Process Parameters (802fec03d7dc6cbe:p24:480:b9984083c0fe)": {
+      "section": "480",
+      "pdf_page": 24,
+      "printed_page": "24 of 28"
+    },
+    "481 PDF p. 24: 4.3. Wear Analysis Under Different Spool Structure Conditions and Process Parameters (802fec03d7dc6cbe:p24:481:24141aff70bd)": {
+      "section": "481",
+      "pdf_page": 24,
+      "printed_page": "24 of 28"
+    },
+    "482 PDF p. 24: 4.3. Wear Analysis Under Different Spool Structure Conditions and Process Parameters (802fec03d7dc6cbe:p24:482:829e18a42e86)": {
+      "section": "482",
+      "pdf_page": 24,
+      "printed_page": "24 of 28"
+    },
+    "483 PDF p. 24: 4.3. Wear Analysis Under Different Spool Structure Conditions and Process Parameters (802fec03d7dc6cbe:p24:483:63d35f6c3aa7)": {
+      "section": "483",
+      "pdf_page": 24,
+      "printed_page": "24 of 28"
+    },
+    "484 PDF p. 24: 4.3. Wear Analysis Under Different Spool Structure Conditions and Process Parameters (802fec03d7dc6cbe:p24:484:fce2f8aaa1ba)": {
+      "section": "484",
+      "pdf_page": 24,
+      "printed_page": "24 of 28"
+    },
+    "485 PDF p. 24: 4.3. Wear Analysis Under Different Spool Structure Conditions and Process Parameters (802fec03d7dc6cbe:p24:485:13a1bc64cad5)": {
+      "section": "485",
+      "pdf_page": 24,
+      "printed_page": "24 of 28"
+    },
+    "486 PDF p. 24: 4.3. Wear Analysis Under Different Spool Structure Conditions and Process Parameters (802fec03d7dc6cbe:p24:486:9bd5f812d682)": {
+      "section": "486",
+      "pdf_page": 24,
+      "printed_page": "24 of 28"
+    },
+    "487 PDF p. 24: 4.3. Wear Analysis Under Different Spool Structure Conditions and Process Parameters (802fec03d7dc6cbe:p24:487:a7fc70197f2c)": {
+      "section": "487",
+      "pdf_page": 24,
+      "printed_page": "24 of 28"
+    },
+    "488 PDF p. 24: 4.3. Wear Analysis Under Different Spool Structure Conditions and Process Parameters (802fec03d7dc6cbe:p24:488:e5c3ff9a5408)": {
+      "section": "488",
+      "pdf_page": 24,
+      "printed_page": "24 of 28"
+    },
+    "489 PDF p. 24: 4.3. Wear Analysis Under Different Spool Structure Conditions and Process Parameters (802fec03d7dc6cbe:p24:489:ffba5ffb631b)": {
+      "section": "489",
+      "pdf_page": 24,
+      "printed_page": "24 of 28"
+    },
+    "490 PDF p. 24: 4.3. Wear Analysis Under Different Spool Structure Conditions and Process Parameters (802fec03d7dc6cbe:p24:490:0a3507a01c4b)": {
+      "section": "490",
+      "pdf_page": 24,
+      "printed_page": "24 of 28"
+    },
+    "491 PDF p. 24: 4.3. Wear Analysis Under Different Spool Structure Conditions and Process Parameters (802fec03d7dc6cbe:p24:491:d89e57bb0f7e)": {
+      "section": "491",
+      "pdf_page": 24,
+      "printed_page": "24 of 28"
+    },
+    "492 PDF p. 24: 4.3. Wear Analysis Under Different Spool Structure Conditions and Process Parameters (802fec03d7dc6cbe:p24:492:386bce89d680)": {
+      "section": "492",
+      "pdf_page": 24,
+      "printed_page": "24 of 28"
+    },
+    "493 PDF p. 24: 4.3. Wear Analysis Under Different Spool Structure Conditions and Process Parameters (802fec03d7dc6cbe:p24:493:f92221f341d5)": {
+      "section": "493",
+      "pdf_page": 24,
+      "printed_page": "24 of 28"
+    },
+    "494 PDF p. 24: 4.3. Wear Analysis Under Different Spool Structure Conditions and Process Parameters (802fec03d7dc6cbe:p24:494:0fe08afa0204)": {
+      "section": "494",
+      "pdf_page": 24,
+      "printed_page": "24 of 28"
+    },
+    "495 PDF p. 24: 4.3. Wear Analysis Under Different Spool Structure Conditions and Process Parameters (802fec03d7dc6cbe:p24:495:ffba5ffb631b)": {
+      "section": "495",
+      "pdf_page": 24,
+      "printed_page": "24 of 28"
+    },
+    "496 PDF p. 24: 4.3. Wear Analysis Under Different Spool Structure Conditions and Process Parameters (802fec03d7dc6cbe:p24:496:929b3ba59495)": {
+      "section": "496",
+      "pdf_page": 24,
+      "printed_page": "24 of 28"
+    },
+    "497 PDF p. 24: 4.3. Wear Analysis Under Different Spool Structure Conditions and Process Parameters (802fec03d7dc6cbe:p24:497:7d5c5bccd903)": {
+      "section": "497",
+      "pdf_page": 24,
+      "printed_page": "24 of 28"
+    },
+    "498 PDF p. 24: 4.3. Wear Analysis Under Different Spool Structure Conditions and Process Parameters (802fec03d7dc6cbe:p24:498:d61a7cc1fb8f)": {
+      "section": "498",
+      "pdf_page": 24,
+      "printed_page": "24 of 28"
+    },
+    "499 PDF p. 24: 4.3. Wear Analysis Under Different Spool Structure Conditions and Process Parameters (802fec03d7dc6cbe:p24:499:c39ba136faf8)": {
+      "section": "499",
+      "pdf_page": 24,
+      "printed_page": "24 of 28"
+    },
+    "500 PDF p. 24: 4.3. Wear Analysis Under Different Spool Structure Conditions and Process Parameters (802fec03d7dc6cbe:p24:500:733fa17d2303)": {
+      "section": "500",
+      "pdf_page": 24,
+      "printed_page": "24 of 28"
+    },
+    "501 PDF p. 24: 4.3. Wear Analysis Under Different Spool Structure Conditions and Process Parameters (802fec03d7dc6cbe:p24:501:d54cccc973e6)": {
+      "section": "501",
+      "pdf_page": 24,
+      "printed_page": "24 of 28"
+    },
+    "502 PDF p. 24: 4.3. Wear Analysis Under Different Spool Structure Conditions and Process Parameters (802fec03d7dc6cbe:p24:502:7c2138918f42)": {
+      "section": "502",
+      "pdf_page": 24,
+      "printed_page": "24 of 28"
+    },
+    "503 PDF p. 24: 4.3. Wear Analysis Under Different Spool Structure Conditions and Process Parameters (802fec03d7dc6cbe:p24:503:04c30480189a)": {
+      "section": "503",
+      "pdf_page": 24,
+      "printed_page": "24 of 28"
+    },
+    "504 PDF p. 24: 4.3. Wear Analysis Under Different Spool Structure Conditions and Process Parameters (802fec03d7dc6cbe:p24:504:d3fe3ba92450)": {
+      "section": "504",
+      "pdf_page": 24,
+      "printed_page": "24 of 28"
+    },
+    "505 PDF p. 24: 4.3. Wear Analysis Under Different Spool Structure Conditions and Process Parameters (802fec03d7dc6cbe:p24:505:99e4922920d2)": {
+      "section": "505",
+      "pdf_page": 24,
+      "printed_page": "24 of 28"
+    },
+    "506 PDF p. 24: 4.3. Wear Analysis Under Different Spool Structure Conditions and Process Parameters (802fec03d7dc6cbe:p24:506:a09ef43b82c0)": {
+      "section": "506",
+      "pdf_page": 24,
+      "printed_page": "24 of 28"
+    },
+    "507 PDF p. 25: 4.3. Wear Analysis Under Different Spool Structure Conditions and Process Parameters (802fec03d7dc6cbe:p25:507:d2e573307e28)": {
+      "section": "507",
+      "pdf_page": 25,
+      "printed_page": "25 of 28"
+    },
+    "508 PDF p. 25: 4.3. Wear Analysis Under Different Spool Structure Conditions and Process Parameters (802fec03d7dc6cbe:p25:508:2186ae0f1d1e)": {
+      "section": "508",
+      "pdf_page": 25,
+      "printed_page": "25 of 28"
+    },
+    "509 PDF p. 25: 4.3. Wear Analysis Under Different Spool Structure Conditions and Process Parameters (802fec03d7dc6cbe:p25:509:b6b71b991481)": {
+      "section": "509",
+      "pdf_page": 25,
+      "printed_page": "25 of 28"
+    },
+    "510 PDF p. 25: 4.3. Wear Analysis Under Different Spool Structure Conditions and Process Parameters (802fec03d7dc6cbe:p25:510:04c30480189a)": {
+      "section": "510",
+      "pdf_page": 25,
+      "printed_page": "25 of 28"
+    },
+    "511 PDF p. 25: 4.3. Wear Analysis Under Different Spool Structure Conditions and Process Parameters (802fec03d7dc6cbe:p25:511:9363350fcca8)": {
+      "section": "511",
+      "pdf_page": 25,
+      "printed_page": "25 of 28"
+    },
+    "512 PDF p. 25: 4.3. Wear Analysis Under Different Spool Structure Conditions and Process Parameters (802fec03d7dc6cbe:p25:512:6ab27d470266)": {
+      "section": "512",
+      "pdf_page": 25,
+      "printed_page": "25 of 28"
+    },
+    "513 PDF p. 25: 4.3. Wear Analysis Under Different Spool Structure Conditions and Process Parameters (802fec03d7dc6cbe:p25:513:fff27ae97c45)": {
+      "section": "513",
+      "pdf_page": 25,
+      "printed_page": "25 of 28"
+    },
+    "514 PDF p. 25: 4.3. Wear Analysis Under Different Spool Structure Conditions and Process Parameters (802fec03d7dc6cbe:p25:514:85b00e127560)": {
+      "section": "514",
+      "pdf_page": 25,
+      "printed_page": "25 of 28"
+    },
+    "515 PDF p. 25: 4.3. Wear Analysis Under Different Spool Structure Conditions and Process Parameters (802fec03d7dc6cbe:p25:515:ed8bbd96513d)": {
+      "section": "515",
+      "pdf_page": 25,
+      "printed_page": "25 of 28"
+    },
+    "516 PDF p. 25: 4.3. Wear Analysis Under Different Spool Structure Conditions and Process Parameters (802fec03d7dc6cbe:p25:516:97bd867375c7)": {
+      "section": "516",
+      "pdf_page": 25,
+      "printed_page": "25 of 28"
+    },
+    "517 PDF p. 25: 4.3. Wear Analysis Under Different Spool Structure Conditions and Process Parameters (802fec03d7dc6cbe:p25:517:dca7892e7dfe)": {
+      "section": "517",
+      "pdf_page": 25,
+      "printed_page": "25 of 28"
+    },
+    "518 PDF p. 25: 4.3. Wear Analysis Under Different Spool Structure Conditions and Process Parameters (802fec03d7dc6cbe:p25:518:6d1063df7b3c)": {
+      "section": "518",
+      "pdf_page": 25,
+      "printed_page": "25 of 28"
+    },
+    "519 PDF p. 25: 4.3. Wear Analysis Under Different Spool Structure Conditions and Process Parameters (802fec03d7dc6cbe:p25:519:5a5e85023a8d)": {
+      "section": "519",
+      "pdf_page": 25,
+      "printed_page": "25 of 28"
+    },
+    "520 PDF p. 25: 4.3. Wear Analysis Under Different Spool Structure Conditions and Process Parameters (802fec03d7dc6cbe:p25:520:2186ae0f1d1e)": {
+      "section": "520",
+      "pdf_page": 25,
+      "printed_page": "25 of 28"
+    },
+    "521 PDF p. 25: 4.3. Wear Analysis Under Different Spool Structure Conditions and Process Parameters (802fec03d7dc6cbe:p25:521:d2e573307e28)": {
+      "section": "521",
+      "pdf_page": 25,
+      "printed_page": "25 of 28"
+    },
+    "522 PDF p. 25: 4.3. Wear Analysis Under Different Spool Structure Conditions and Process Parameters (802fec03d7dc6cbe:p25:522:2186ae0f1d1e)": {
+      "section": "522",
+      "pdf_page": 25,
+      "printed_page": "25 of 28"
+    },
+    "523 PDF p. 25: 4.3. Wear Analysis Under Different Spool Structure Conditions and Process Parameters (802fec03d7dc6cbe:p25:523:b6b71b991481)": {
+      "section": "523",
+      "pdf_page": 25,
+      "printed_page": "25 of 28"
+    },
+    "524 PDF p. 25: 4.3. Wear Analysis Under Different Spool Structure Conditions and Process Parameters (802fec03d7dc6cbe:p25:524:04c30480189a)": {
+      "section": "524",
+      "pdf_page": 25,
+      "printed_page": "25 of 28"
+    },
+    "525 PDF p. 25: 4.3. Wear Analysis Under Different Spool Structure Conditions and Process Parameters (802fec03d7dc6cbe:p25:525:9363350fcca8)": {
+      "section": "525",
+      "pdf_page": 25,
+      "printed_page": "25 of 28"
+    },
+    "526 PDF p. 25: 4.3. Wear Analysis Under Different Spool Structure Conditions and Process Parameters (802fec03d7dc6cbe:p25:526:6ab27d470266)": {
+      "section": "526",
+      "pdf_page": 25,
+      "printed_page": "25 of 28"
+    },
+    "527 PDF p. 25: 4.3. Wear Analysis Under Different Spool Structure Conditions and Process Parameters (802fec03d7dc6cbe:p25:527:fff27ae97c45)": {
+      "section": "527",
+      "pdf_page": 25,
+      "printed_page": "25 of 28"
+    },
+    "528 PDF p. 25: 4.3. Wear Analysis Under Different Spool Structure Conditions and Process Parameters (802fec03d7dc6cbe:p25:528:85b00e127560)": {
+      "section": "528",
+      "pdf_page": 25,
+      "printed_page": "25 of 28"
+    },
+    "529 PDF p. 25: 4.3. Wear Analysis Under Different Spool Structure Conditions and Process Parameters (802fec03d7dc6cbe:p25:529:ed8bbd96513d)": {
+      "section": "529",
+      "pdf_page": 25,
+      "printed_page": "25 of 28"
+    },
+    "530 PDF p. 25: 4.3. Wear Analysis Under Different Spool Structure Conditions and Process Parameters (802fec03d7dc6cbe:p25:530:97bd867375c7)": {
+      "section": "530",
+      "pdf_page": 25,
+      "printed_page": "25 of 28"
+    },
+    "531 PDF p. 25: 4.3. Wear Analysis Under Different Spool Structure Conditions and Process Parameters (802fec03d7dc6cbe:p25:531:dca7892e7dfe)": {
+      "section": "531",
+      "pdf_page": 25,
+      "printed_page": "25 of 28"
+    },
+    "532 PDF p. 25: 4.3. Wear Analysis Under Different Spool Structure Conditions and Process Parameters (802fec03d7dc6cbe:p25:532:6d1063df7b3c)": {
+      "section": "532",
+      "pdf_page": 25,
+      "printed_page": "25 of 28"
+    },
+    "533 PDF p. 25: 4.3. Wear Analysis Under Different Spool Structure Conditions and Process Parameters (802fec03d7dc6cbe:p25:533:5a5e85023a8d)": {
+      "section": "533",
+      "pdf_page": 25,
+      "printed_page": "25 of 28"
+    },
+    "534 PDF p. 25: 4.3. Wear Analysis Under Different Spool Structure Conditions and Process Parameters (802fec03d7dc6cbe:p25:534:5ee5adf81d3a)": {
+      "section": "534",
+      "pdf_page": 25,
+      "printed_page": "25 of 28"
+    },
+    "535 PDF p. 25: 4.3. Wear Analysis Under Different Spool Structure Conditions and Process Parameters (802fec03d7dc6cbe:p25:535:ed8bbd96513d)": {
+      "section": "535",
+      "pdf_page": 25,
+      "printed_page": "25 of 28"
+    },
+    "536 PDF p. 25: 4.3. Wear Analysis Under Different Spool Structure Conditions and Process Parameters (802fec03d7dc6cbe:p25:536:0aa7d593782b)": {
+      "section": "536",
+      "pdf_page": 25,
+      "printed_page": "25 of 28"
+    },
+    "537 PDF p. 25: 4.3. Wear Analysis Under Different Spool Structure Conditions and Process Parameters (802fec03d7dc6cbe:p25:537:f7453aafc376)": {
+      "section": "537",
+      "pdf_page": 25,
+      "printed_page": "25 of 28"
+    },
+    "538 PDF p. 25: 4.3. Wear Analysis Under Different Spool Structure Conditions and Process Parameters (802fec03d7dc6cbe:p25:538:ca9ee2beddba)": {
+      "section": "538",
+      "pdf_page": 25,
+      "printed_page": "25 of 28"
+    },
+    "539 PDF p. 25: 4.3. Wear Analysis Under Different Spool Structure Conditions and Process Parameters (802fec03d7dc6cbe:p25:539:5467bb778d6b)": {
+      "section": "539",
+      "pdf_page": 25,
+      "printed_page": "25 of 28"
+    },
+    "540 PDF p. 25: 4.3. Wear Analysis Under Different Spool Structure Conditions and Process Parameters (802fec03d7dc6cbe:p25:540:f887c41b839b)": {
+      "section": "540",
+      "pdf_page": 25,
+      "printed_page": "25 of 28"
+    },
+    "541 PDF p. 25: 4.3. Wear Analysis Under Different Spool Structure Conditions and Process Parameters (802fec03d7dc6cbe:p25:541:27a33b818c74)": {
+      "section": "541",
+      "pdf_page": 25,
+      "printed_page": "25 of 28"
+    },
+    "542 PDF p. 25: 4.3. Wear Analysis Under Different Spool Structure Conditions and Process Parameters (802fec03d7dc6cbe:p25:542:55f69d99243e)": {
+      "section": "542",
+      "pdf_page": 25,
+      "printed_page": "25 of 28"
+    },
+    "543 PDF p. 25: 4.3. Wear Analysis Under Different Spool Structure Conditions and Process Parameters (802fec03d7dc6cbe:p25:543:525f56090d3d)": {
+      "section": "543",
+      "pdf_page": 25,
+      "printed_page": "25 of 28"
+    },
+    "544 PDF p. 25: 4.3. Wear Analysis Under Different Spool Structure Conditions and Process Parameters (802fec03d7dc6cbe:p25:544:66476a11f35e)": {
+      "section": "544",
+      "pdf_page": 25,
+      "printed_page": "25 of 28"
+    },
+    "545 PDF p. 25: 4.3. Wear Analysis Under Different Spool Structure Conditions and Process Parameters (802fec03d7dc6cbe:p25:545:eac44505c7cd)": {
+      "section": "545",
+      "pdf_page": 25,
+      "printed_page": "25 of 28"
+    },
+    "546 PDF p. 26: 4.3. Wear Analysis Under Different Spool Structure Conditions and Process Parameters (802fec03d7dc6cbe:p26:546:aa9a64172d49)": {
+      "section": "546",
+      "pdf_page": 26,
+      "printed_page": "26 of 28"
+    },
+    "547 PDF p. 26: 4.3. Wear Analysis Under Different Spool Structure Conditions and Process Parameters (802fec03d7dc6cbe:p26:547:db7c661ab1c5)": {
+      "section": "547",
+      "pdf_page": 26,
+      "printed_page": "26 of 28"
+    },
+    "548 PDF p. 26: 4.3. Wear Analysis Under Different Spool Structure Conditions and Process Parameters (802fec03d7dc6cbe:p26:548:5b165b9a609e)": {
+      "section": "548",
+      "pdf_page": 26,
+      "printed_page": "26 of 28"
+    },
+    "549 PDF p. 26: 4.3. Wear Analysis Under Different Spool Structure Conditions and Process Parameters (802fec03d7dc6cbe:p26:549:1fd923a7dc8b)": {
+      "section": "549",
+      "pdf_page": 26,
+      "printed_page": "26 of 28"
+    },
+    "550 PDF p. 26: 4.3. Wear Analysis Under Different Spool Structure Conditions and Process Parameters (802fec03d7dc6cbe:p26:550:fd167646f50a)": {
+      "section": "550",
+      "pdf_page": 26,
+      "printed_page": "26 of 28"
+    },
+    "551 PDF p. 26: 4.3. Wear Analysis Under Different Spool Structure Conditions and Process Parameters (802fec03d7dc6cbe:p26:551:fdd062e3f8e3)": {
+      "section": "551",
+      "pdf_page": 26,
+      "printed_page": "26 of 28"
+    },
+    "552 PDF p. 26: 4.3. Wear Analysis Under Different Spool Structure Conditions and Process Parameters (802fec03d7dc6cbe:p26:552:605742fa6511)": {
+      "section": "552",
+      "pdf_page": 26,
+      "printed_page": "26 of 28"
+    },
+    "553 PDF p. 26: 4.3. Wear Analysis Under Different Spool Structure Conditions and Process Parameters (802fec03d7dc6cbe:p26:553:6c42367fa2c4)": {
+      "section": "553",
+      "pdf_page": 26,
+      "printed_page": "26 of 28"
+    },
+    "554 PDF p. 26: 4.3. Wear Analysis Under Different Spool Structure Conditions and Process Parameters (802fec03d7dc6cbe:p26:554:ac3b2167376e)": {
+      "section": "554",
+      "pdf_page": 26,
+      "printed_page": "26 of 28"
+    },
+    "555 PDF p. 26: 4.3. Wear Analysis Under Different Spool Structure Conditions and Process Parameters (802fec03d7dc6cbe:p26:555:e1bd5b3f8a63)": {
+      "section": "555",
+      "pdf_page": 26,
+      "printed_page": "26 of 28"
+    },
+    "556 PDF p. 26: 4.3. Wear Analysis Under Different Spool Structure Conditions and Process Parameters (802fec03d7dc6cbe:p26:556:b9a8cc6ba7fc)": {
+      "section": "556",
+      "pdf_page": 26,
+      "printed_page": "26 of 28"
+    },
+    "557 PDF p. 26: 4.3. Wear Analysis Under Different Spool Structure Conditions and Process Parameters (802fec03d7dc6cbe:p26:557:c9c5f7308129)": {
+      "section": "557",
+      "pdf_page": 26,
+      "printed_page": "26 of 28"
+    },
+    "558 PDF p. 26: 5. Conclusions (802fec03d7dc6cbe:p26:558:8d546bb2e4b2)": {
+      "section": "558",
+      "pdf_page": 26,
+      "printed_page": "26 of 28"
+    },
+    "559 PDF p. 26: 5. Conclusions (802fec03d7dc6cbe:p26:559:15b7d4b15a87)": {
+      "section": "559",
+      "pdf_page": 26,
+      "printed_page": "26 of 28"
+    },
+    "560 PDF p. 26: 5. Conclusions (802fec03d7dc6cbe:p26:560:3e67e0e04d3f)": {
+      "section": "560",
+      "pdf_page": 26,
+      "printed_page": "26 of 28"
+    },
+    "561 PDF p. 26: 5. Conclusions (802fec03d7dc6cbe:p26:561:0118f00fae84)": {
+      "section": "561",
+      "pdf_page": 26,
+      "printed_page": "26 of 28"
+    },
+    "562 PDF p. 26: 5. Conclusions (802fec03d7dc6cbe:p26:562:62a58583d9f5)": {
+      "section": "562",
+      "pdf_page": 26,
+      "printed_page": "26 of 28"
+    },
+    "563 PDF p. 26: 5. Conclusions (802fec03d7dc6cbe:p26:563:c9c5f7308129)": {
+      "section": "563",
+      "pdf_page": 26,
+      "printed_page": "26 of 28"
+    },
+    "564 PDF p. 26: 5. Conclusions (802fec03d7dc6cbe:p26:564:47c44d3de886)": {
+      "section": "564",
+      "pdf_page": 26,
+      "printed_page": "26 of 28"
+    },
+    "565 PDF p. 26: 5. Conclusions (802fec03d7dc6cbe:p26:565:51432c8e954a)": {
+      "section": "565",
+      "pdf_page": 26,
+      "printed_page": "26 of 28"
+    },
+    "566 PDF p. 26: 5. Conclusions (802fec03d7dc6cbe:p26:566:9f660eb16e4f)": {
+      "section": "566",
+      "pdf_page": 26,
+      "printed_page": "26 of 28"
+    },
+    "567 PDF p. 27: 5. Conclusions (802fec03d7dc6cbe:p27:567:4bdab849736d)": {
+      "section": "567",
+      "pdf_page": 27,
+      "printed_page": "27 of 28"
+    },
+    "568 PDF p. 27: 5. Conclusions (802fec03d7dc6cbe:p27:568:46bfa4f53661)": {
+      "section": "568",
+      "pdf_page": 27,
+      "printed_page": "27 of 28"
+    }
+  },
+  "bibliography": {
+    "doi": "10.3390/fluids10040099",
+    "source_id": "sha256:802fec03d7dc6cbe2dc9d4fda8352d855dc3a5f4ea0a2d04dee9f63f4146fae0",
+    "title": "Numerical Investigations of the Influence of the Spool Structure on the Flow and Damage Characteristics of Control Valves",
+    "authors": [
+      "Haozhe Jin",
+      "Haokun An",
+      "Chao Wang",
+      "Xiaofei Liu"
+    ],
+    "year": 2025,
+    "publisher": "MDPI",
+    "venue": "Not established",
+    "license": "CC-BY-4.0",
+    "registry_endpoint": "",
+    "verified_at": "2026-12-22T07:20:04.097289+00:00",
+    "acceptance_policy": "local_research",
+    "verification_scope": "Audit core metadata matched to local PDF; license and registry not evaluated"
+  },
+  "modification_notice": "Front matter, reference section and trailing matter, repeated margins and extraction noise removed; whitespace/Unicode normalized; page-bounded chunks. Not technical approval.",
+  "content_type": "local_research_source_text"
+}

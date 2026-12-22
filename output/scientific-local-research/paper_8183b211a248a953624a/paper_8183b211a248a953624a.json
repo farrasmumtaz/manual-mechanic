@@ -1,0 +1,3345 @@
+{
+  "scope": "general",
+  "manufacturer": "Not applicable: scientific research, not manufacturer documentation",
+  "publisher": "MDPI",
+  "source_host": "doi.org (resolver; original download host not established)",
+  "document_number": "10.3390/s24082661",
+  "revision": "Not stated: source identified by DOI or SHA-256",
+  "url": "https://doi.org/10.3390/s24082661",
+  "source_sha256": "dfc1400fbc4e0e862b17dc44a510894f886078287d3edcfdfd64636679147a3a",
+  "rights_status": "local_research_unverified",
+  "applicability": [],
+  "locations": {
+    "1 PDF p. 1: Abstract (dfc1400fbc4e0e86:p1:1:1eb9c56755b9)": {
+      "section": "1",
+      "pdf_page": 1,
+      "printed_page": "not detected; PDF p. 1"
+    },
+    "2 PDF p. 1: Abstract (dfc1400fbc4e0e86:p1:2:f17cf3f838fb)": {
+      "section": "2",
+      "pdf_page": 1,
+      "printed_page": "not detected; PDF p. 1"
+    },
+    "3 PDF p. 1: Abstract (dfc1400fbc4e0e86:p1:3:de96e9e98bdb)": {
+      "section": "3",
+      "pdf_page": 1,
+      "printed_page": "not detected; PDF p. 1"
+    },
+    "4 PDF p. 1: 1. Introduction (dfc1400fbc4e0e86:p1:4:cf7ceddfb02b)": {
+      "section": "4",
+      "pdf_page": 1,
+      "printed_page": "not detected; PDF p. 1"
+    },
+    "5 PDF p. 1: 1. Introduction (dfc1400fbc4e0e86:p1:5:087d8d48891b)": {
+      "section": "5",
+      "pdf_page": 1,
+      "printed_page": "not detected; PDF p. 1"
+    },
+    "6 PDF p. 2: 1. Introduction (dfc1400fbc4e0e86:p2:6:ac23dde05419)": {
+      "section": "6",
+      "pdf_page": 2,
+      "printed_page": "2 of 25"
+    },
+    "7 PDF p. 2: 1. Introduction (dfc1400fbc4e0e86:p2:7:60bf722b264c)": {
+      "section": "7",
+      "pdf_page": 2,
+      "printed_page": "2 of 25"
+    },
+    "8 PDF p. 2: 1. Introduction (dfc1400fbc4e0e86:p2:8:af9c3316a0e5)": {
+      "section": "8",
+      "pdf_page": 2,
+      "printed_page": "2 of 25"
+    },
+    "9 PDF p. 2: 1. Introduction (dfc1400fbc4e0e86:p2:9:b71064adf3a0)": {
+      "section": "9",
+      "pdf_page": 2,
+      "printed_page": "2 of 25"
+    },
+    "10 PDF p. 3: 1. The feature-level fusion of multi-sensor information fully utilizes the data from six (dfc1400fbc4e0e86:p3:10:fda672f21f79)": {
+      "section": "10",
+      "pdf_page": 3,
+      "printed_page": "3 of 25"
+    },
+    "11 PDF p. 3: 2. Combining a CNN with BiLSTM, using the sparse connection and weight sharing (dfc1400fbc4e0e86:p3:11:ec4c6e2478ae)": {
+      "section": "11",
+      "pdf_page": 3,
+      "printed_page": "3 of 25"
+    },
+    "12 PDF p. 3: 3. An ITSO algorithm is proposed. Improved Chebyshev chaotic mapping is adopted (dfc1400fbc4e0e86:p3:12:2104c7846571)": {
+      "section": "12",
+      "pdf_page": 3,
+      "printed_page": "3 of 25"
+    },
+    "13 PDF p. 3: 4. The proposed ITSO is utilized to optimize the learning rate, regularization coefficient, (dfc1400fbc4e0e86:p3:13:29d27fcd0cb5)": {
+      "section": "13",
+      "pdf_page": 3,
+      "printed_page": "3 of 25"
+    },
+    "14 PDF p. 3: 2. Fault Diagnosis Model Based on ITSO-CNN-BiLSTM (dfc1400fbc4e0e86:p3:14:c561d33c6b2b)": {
+      "section": "14",
+      "pdf_page": 3,
+      "printed_page": "3 of 25"
+    },
+    "15 PDF p. 3: 2.1. Introduction of Convolutional Neural Network (dfc1400fbc4e0e86:p3:15:b08a13aaf757)": {
+      "section": "15",
+      "pdf_page": 3,
+      "printed_page": "3 of 25"
+    },
+    "16 PDF p. 3: 2.1. Introduction of Convolutional Neural Network (dfc1400fbc4e0e86:p3:16:16ee3b1e39b1)": {
+      "section": "16",
+      "pdf_page": 3,
+      "printed_page": "3 of 25"
+    },
+    "17 PDF p. 3: 2.1. Introduction of Convolutional Neural Network (dfc1400fbc4e0e86:p3:17:1462aa76211c)": {
+      "section": "17",
+      "pdf_page": 3,
+      "printed_page": "3 of 25"
+    },
+    "18 PDF p. 3: 2.1. Introduction of Convolutional Neural Network (dfc1400fbc4e0e86:p3:18:a25fed9cb3c0)": {
+      "section": "18",
+      "pdf_page": 3,
+      "printed_page": "3 of 25"
+    },
+    "19 PDF p. 3: 1. The feature-level fusion of multi-sensor information fully utilizes the data from six (dfc1400fbc4e0e86:p3:19:fda672f21f79)": {
+      "section": "19",
+      "pdf_page": 3,
+      "printed_page": "3 of 25"
+    },
+    "20 PDF p. 3: 2. Combining a CNN with BiLSTM, using the sparse connection and weight sharing (dfc1400fbc4e0e86:p3:20:ec4c6e2478ae)": {
+      "section": "20",
+      "pdf_page": 3,
+      "printed_page": "3 of 25"
+    },
+    "21 PDF p. 3: 3. An ITSO algorithm is proposed. Improved Chebyshev chaotic mapping is adopted (dfc1400fbc4e0e86:p3:21:c1b9505e2147)": {
+      "section": "21",
+      "pdf_page": 3,
+      "printed_page": "3 of 25"
+    },
+    "22 PDF p. 3: 4. The proposed ITSO is utilized to optimize the learning rate, regularization coefficient, (dfc1400fbc4e0e86:p3:22:e17afcccc1df)": {
+      "section": "22",
+      "pdf_page": 3,
+      "printed_page": "3 of 25"
+    },
+    "23 PDF p. 3: 2. Fault Diagnosis Model Based on ITSO-CNN-BiLSTM (dfc1400fbc4e0e86:p3:23:c561d33c6b2b)": {
+      "section": "23",
+      "pdf_page": 3,
+      "printed_page": "3 of 25"
+    },
+    "24 PDF p. 3: 2.1. Introduction of Convolutional Neural Network (dfc1400fbc4e0e86:p3:24:862fb604cdcf)": {
+      "section": "24",
+      "pdf_page": 3,
+      "printed_page": "3 of 25"
+    },
+    "25 PDF p. 3: 2.1. Introduction of Convolutional Neural Network (dfc1400fbc4e0e86:p3:25:23b39e28ba45)": {
+      "section": "25",
+      "pdf_page": 3,
+      "printed_page": "3 of 25"
+    },
+    "26 PDF p. 3: 2.1. Introduction of Convolutional Neural Network (dfc1400fbc4e0e86:p3:26:5b49ff83cbef)": {
+      "section": "26",
+      "pdf_page": 3,
+      "printed_page": "3 of 25"
+    },
+    "27 PDF p. 3: 2.1. Introduction of Convolutional Neural Network (dfc1400fbc4e0e86:p3:27:97b164bb7c29)": {
+      "section": "27",
+      "pdf_page": 3,
+      "printed_page": "3 of 25"
+    },
+    "28 PDF p. 3: 2.1. Introduction of Convolutional Neural Network (dfc1400fbc4e0e86:p3:28:38bae2434074)": {
+      "section": "28",
+      "pdf_page": 3,
+      "printed_page": "3 of 25"
+    },
+    "29 PDF p. 3: 2.1. Introduction of Convolutional Neural Network (dfc1400fbc4e0e86:p3:29:f058933dc3c0)": {
+      "section": "29",
+      "pdf_page": 3,
+      "printed_page": "3 of 25"
+    },
+    "30 PDF p. 3: 2.1. Introduction of Convolutional Neural Network (dfc1400fbc4e0e86:p3:30:f6f3aa86cafd)": {
+      "section": "30",
+      "pdf_page": 3,
+      "printed_page": "3 of 25"
+    },
+    "31 PDF p. 3: 2.1. Introduction of Convolutional Neural Network (dfc1400fbc4e0e86:p3:31:4b909291c99e)": {
+      "section": "31",
+      "pdf_page": 3,
+      "printed_page": "3 of 25"
+    },
+    "32 PDF p. 3: 2.1. Introduction of Convolutional Neural Network (dfc1400fbc4e0e86:p3:32:5b49ff83cbef)": {
+      "section": "32",
+      "pdf_page": 3,
+      "printed_page": "3 of 25"
+    },
+    "33 PDF p. 3: 2.1. Introduction of Convolutional Neural Network (dfc1400fbc4e0e86:p3:33:a95eed59ac68)": {
+      "section": "33",
+      "pdf_page": 3,
+      "printed_page": "3 of 25"
+    },
+    "34 PDF p. 3: 2.1. Introduction of Convolutional Neural Network (dfc1400fbc4e0e86:p3:34:05f33b7a15db)": {
+      "section": "34",
+      "pdf_page": 3,
+      "printed_page": "3 of 25"
+    },
+    "35 PDF p. 3: 2.1. Introduction of Convolutional Neural Network (dfc1400fbc4e0e86:p3:35:1b16b1df538b)": {
+      "section": "35",
+      "pdf_page": 3,
+      "printed_page": "3 of 25"
+    },
+    "36 PDF p. 3: 2.1. Introduction of Convolutional Neural Network (dfc1400fbc4e0e86:p3:36:be27c7179a61)": {
+      "section": "36",
+      "pdf_page": 3,
+      "printed_page": "3 of 25"
+    },
+    "37 PDF p. 3: 2.1. Introduction of Convolutional Neural Network (dfc1400fbc4e0e86:p3:37:3762bf925b6f)": {
+      "section": "37",
+      "pdf_page": 3,
+      "printed_page": "3 of 25"
+    },
+    "38 PDF p. 3: 2.1. Introduction of Convolutional Neural Network (dfc1400fbc4e0e86:p3:38:baa193f4fae1)": {
+      "section": "38",
+      "pdf_page": 3,
+      "printed_page": "3 of 25"
+    },
+    "39 PDF p. 3: 2.1. Introduction of Convolutional Neural Network (dfc1400fbc4e0e86:p3:39:09b5d8aebc89)": {
+      "section": "39",
+      "pdf_page": 3,
+      "printed_page": "3 of 25"
+    },
+    "40 PDF p. 3: 2.1. Introduction of Convolutional Neural Network (dfc1400fbc4e0e86:p3:40:cd9a3745bbca)": {
+      "section": "40",
+      "pdf_page": 3,
+      "printed_page": "3 of 25"
+    },
+    "41 PDF p. 4: 2.1. Introduction of Convolutional Neural Network (dfc1400fbc4e0e86:p4:41:70d3819a0cec)": {
+      "section": "41",
+      "pdf_page": 4,
+      "printed_page": "4 of 25"
+    },
+    "42 PDF p. 4: 2.2. Introduction of BiLSTM Network (dfc1400fbc4e0e86:p4:42:80d523180aa6)": {
+      "section": "42",
+      "pdf_page": 4,
+      "printed_page": "4 of 25"
+    },
+    "43 PDF p. 4: 2.2. Introduction of BiLSTM Network (dfc1400fbc4e0e86:p4:43:aa8a8bbcc373)": {
+      "section": "43",
+      "pdf_page": 4,
+      "printed_page": "4 of 25"
+    },
+    "44 PDF p. 4: 2.2. Introduction of BiLSTM Network (dfc1400fbc4e0e86:p4:44:14f1e3d79904)": {
+      "section": "44",
+      "pdf_page": 4,
+      "printed_page": "4 of 25"
+    },
+    "45 PDF p. 4: 2.2. Introduction of BiLSTM Network (dfc1400fbc4e0e86:p4:45:f5209c12cec3)": {
+      "section": "45",
+      "pdf_page": 4,
+      "printed_page": "4 of 25"
+    },
+    "46 PDF p. 4: 2.2. Introduction of BiLSTM Network (dfc1400fbc4e0e86:p4:46:5b1ca8ea0248)": {
+      "section": "46",
+      "pdf_page": 4,
+      "printed_page": "4 of 25"
+    },
+    "47 PDF p. 4: 2.2. Introduction of BiLSTM Network (dfc1400fbc4e0e86:p4:47:9851c96e531a)": {
+      "section": "47",
+      "pdf_page": 4,
+      "printed_page": "4 of 25"
+    },
+    "48 PDF p. 4: 2.2. Introduction of BiLSTM Network (dfc1400fbc4e0e86:p4:48:0c075cadfdff)": {
+      "section": "48",
+      "pdf_page": 4,
+      "printed_page": "4 of 25"
+    },
+    "49 PDF p. 4: 2.2. Introduction of BiLSTM Network (dfc1400fbc4e0e86:p4:49:38a5ac76ef3b)": {
+      "section": "49",
+      "pdf_page": 4,
+      "printed_page": "4 of 25"
+    },
+    "50 PDF p. 4: 2.2. Introduction of BiLSTM Network (dfc1400fbc4e0e86:p4:50:a798a952044b)": {
+      "section": "50",
+      "pdf_page": 4,
+      "printed_page": "4 of 25"
+    },
+    "51 PDF p. 4: 2.2. Introduction of BiLSTM Network (dfc1400fbc4e0e86:p4:51:9bc8184c7fe9)": {
+      "section": "51",
+      "pdf_page": 4,
+      "printed_page": "4 of 25"
+    },
+    "52 PDF p. 4: 2.2. Introduction of BiLSTM Network (dfc1400fbc4e0e86:p4:52:a82c7aa1b80f)": {
+      "section": "52",
+      "pdf_page": 4,
+      "printed_page": "4 of 25"
+    },
+    "53 PDF p. 4: 2.2. Introduction of BiLSTM Network (dfc1400fbc4e0e86:p4:53:2345a6bf172f)": {
+      "section": "53",
+      "pdf_page": 4,
+      "printed_page": "4 of 25"
+    },
+    "54 PDF p. 4: 2.2. Introduction of BiLSTM Network (dfc1400fbc4e0e86:p4:54:bf29e3b0db28)": {
+      "section": "54",
+      "pdf_page": 4,
+      "printed_page": "4 of 25"
+    },
+    "55 PDF p. 5: 2.2. Introduction of BiLSTM Network (dfc1400fbc4e0e86:p5:55:fd5d178b6b44)": {
+      "section": "55",
+      "pdf_page": 5,
+      "printed_page": "5 of 25"
+    },
+    "56 PDF p. 5: 2.3. Tuna Swarm Optimization Algorithm (dfc1400fbc4e0e86:p5:56:d348577f33e1)": {
+      "section": "56",
+      "pdf_page": 5,
+      "printed_page": "5 of 25"
+    },
+    "57 PDF p. 5: 1. Initialization (dfc1400fbc4e0e86:p5:57:ed73a97b5949)": {
+      "section": "57",
+      "pdf_page": 5,
+      "printed_page": "5 of 25"
+    },
+    "58 PDF p. 5: 1. Initialization (dfc1400fbc4e0e86:p5:58:ca571715cc73)": {
+      "section": "58",
+      "pdf_page": 5,
+      "printed_page": "5 of 25"
+    },
+    "59 PDF p. 5: 1. Initialization (dfc1400fbc4e0e86:p5:59:328e65855cc3)": {
+      "section": "59",
+      "pdf_page": 5,
+      "printed_page": "5 of 25"
+    },
+    "60 PDF p. 5: 2. Spiral foraging (dfc1400fbc4e0e86:p5:60:880ac0faa02f)": {
+      "section": "60",
+      "pdf_page": 5,
+      "printed_page": "5 of 25"
+    },
+    "61 PDF p. 5: 2. Spiral foraging (dfc1400fbc4e0e86:p5:61:10325ccc62ce)": {
+      "section": "61",
+      "pdf_page": 5,
+      "printed_page": "5 of 25"
+    },
+    "62 PDF p. 5: 2. Spiral foraging (dfc1400fbc4e0e86:p5:62:32ebb1abcc1c)": {
+      "section": "62",
+      "pdf_page": 5,
+      "printed_page": "5 of 25"
+    },
+    "63 PDF p. 5: 2. Spiral foraging (dfc1400fbc4e0e86:p5:63:3d719c4714ae)": {
+      "section": "63",
+      "pdf_page": 5,
+      "printed_page": "5 of 25"
+    },
+    "64 PDF p. 5: 2. Spiral foraging (dfc1400fbc4e0e86:p5:64:4de8ceed5ed1)": {
+      "section": "64",
+      "pdf_page": 5,
+      "printed_page": "5 of 25"
+    },
+    "65 PDF p. 5: 2. Spiral foraging (dfc1400fbc4e0e86:p5:65:c7be52a2e83f)": {
+      "section": "65",
+      "pdf_page": 5,
+      "printed_page": "5 of 25"
+    },
+    "66 PDF p. 5: 2. Spiral foraging (dfc1400fbc4e0e86:p5:66:01163f762b27)": {
+      "section": "66",
+      "pdf_page": 5,
+      "printed_page": "5 of 25"
+    },
+    "67 PDF p. 5: 2. Spiral foraging (dfc1400fbc4e0e86:p5:67:baa435c8f8cc)": {
+      "section": "67",
+      "pdf_page": 5,
+      "printed_page": "5 of 25"
+    },
+    "68 PDF p. 5: 2. Spiral foraging (dfc1400fbc4e0e86:p5:68:c18281ef83ea)": {
+      "section": "68",
+      "pdf_page": 5,
+      "printed_page": "5 of 25"
+    },
+    "69 PDF p. 5: 2. Spiral foraging (dfc1400fbc4e0e86:p5:69:3d719c4714ae)": {
+      "section": "69",
+      "pdf_page": 5,
+      "printed_page": "5 of 25"
+    },
+    "70 PDF p. 5: 2. Spiral foraging (dfc1400fbc4e0e86:p5:70:4de8ceed5ed1)": {
+      "section": "70",
+      "pdf_page": 5,
+      "printed_page": "5 of 25"
+    },
+    "71 PDF p. 5: 2. Spiral foraging (dfc1400fbc4e0e86:p5:71:c7be52a2e83f)": {
+      "section": "71",
+      "pdf_page": 5,
+      "printed_page": "5 of 25"
+    },
+    "72 PDF p. 5: 2. Spiral foraging (dfc1400fbc4e0e86:p5:72:01163f762b27)": {
+      "section": "72",
+      "pdf_page": 5,
+      "printed_page": "5 of 25"
+    },
+    "73 PDF p. 5: 2. Spiral foraging (dfc1400fbc4e0e86:p5:73:baa435c8f8cc)": {
+      "section": "73",
+      "pdf_page": 5,
+      "printed_page": "5 of 25"
+    },
+    "74 PDF p. 5: 2. Spiral foraging (dfc1400fbc4e0e86:p5:74:d85c7e25a294)": {
+      "section": "74",
+      "pdf_page": 5,
+      "printed_page": "5 of 25"
+    },
+    "75 PDF p. 5: 2. Spiral foraging (dfc1400fbc4e0e86:p5:75:8ba092015b12)": {
+      "section": "75",
+      "pdf_page": 5,
+      "printed_page": "5 of 25"
+    },
+    "76 PDF p. 5: 2. Spiral foraging (dfc1400fbc4e0e86:p5:76:47943e42f6f2)": {
+      "section": "76",
+      "pdf_page": 5,
+      "printed_page": "5 of 25"
+    },
+    "77 PDF p. 5: 2. Spiral foraging (dfc1400fbc4e0e86:p5:77:1a87a89a6dfc)": {
+      "section": "77",
+      "pdf_page": 5,
+      "printed_page": "5 of 25"
+    },
+    "78 PDF p. 5: 2. Spiral foraging (dfc1400fbc4e0e86:p5:78:a382e7f06717)": {
+      "section": "78",
+      "pdf_page": 5,
+      "printed_page": "5 of 25"
+    },
+    "79 PDF p. 5: 2. Spiral foraging (dfc1400fbc4e0e86:p5:79:2022dabab093)": {
+      "section": "79",
+      "pdf_page": 5,
+      "printed_page": "5 of 25"
+    },
+    "80 PDF p. 5: 2. Spiral foraging (dfc1400fbc4e0e86:p5:80:887a0817ae53)": {
+      "section": "80",
+      "pdf_page": 5,
+      "printed_page": "5 of 25"
+    },
+    "81 PDF p. 5: 2. Spiral foraging (dfc1400fbc4e0e86:p5:81:62021888390e)": {
+      "section": "81",
+      "pdf_page": 5,
+      "printed_page": "5 of 25"
+    },
+    "82 PDF p. 5: 2. Spiral foraging (dfc1400fbc4e0e86:p5:82:788a3164de25)": {
+      "section": "82",
+      "pdf_page": 5,
+      "printed_page": "5 of 25"
+    },
+    "83 PDF p. 5: 2. Spiral foraging (dfc1400fbc4e0e86:p5:83:036fe6c69d6f)": {
+      "section": "83",
+      "pdf_page": 5,
+      "printed_page": "5 of 25"
+    },
+    "84 PDF p. 5: 2. Spiral foraging (dfc1400fbc4e0e86:p5:84:8e8afed9470e)": {
+      "section": "84",
+      "pdf_page": 5,
+      "printed_page": "5 of 25"
+    },
+    "85 PDF p. 5: 2. Spiral foraging (dfc1400fbc4e0e86:p5:85:b614f1ae9d69)": {
+      "section": "85",
+      "pdf_page": 5,
+      "printed_page": "5 of 25"
+    },
+    "86 PDF p. 5: 2. Spiral foraging (dfc1400fbc4e0e86:p5:86:10325ccc62ce)": {
+      "section": "86",
+      "pdf_page": 5,
+      "printed_page": "5 of 25"
+    },
+    "87 PDF p. 5: 2. Spiral foraging (dfc1400fbc4e0e86:p5:87:32ebb1abcc1c)": {
+      "section": "87",
+      "pdf_page": 5,
+      "printed_page": "5 of 25"
+    },
+    "88 PDF p. 5: 2. Spiral foraging (dfc1400fbc4e0e86:p5:88:3d719c4714ae)": {
+      "section": "88",
+      "pdf_page": 5,
+      "printed_page": "5 of 25"
+    },
+    "89 PDF p. 5: 2. Spiral foraging (dfc1400fbc4e0e86:p5:89:4de8ceed5ed1)": {
+      "section": "89",
+      "pdf_page": 5,
+      "printed_page": "5 of 25"
+    },
+    "90 PDF p. 5: 2. Spiral foraging (dfc1400fbc4e0e86:p5:90:ca67efd922db)": {
+      "section": "90",
+      "pdf_page": 5,
+      "printed_page": "5 of 25"
+    },
+    "91 PDF p. 5: 2. Spiral foraging (dfc1400fbc4e0e86:p5:91:0a260ed056a6)": {
+      "section": "91",
+      "pdf_page": 5,
+      "printed_page": "5 of 25"
+    },
+    "92 PDF p. 5: 2. Spiral foraging (dfc1400fbc4e0e86:p5:92:baa435c8f8cc)": {
+      "section": "92",
+      "pdf_page": 5,
+      "printed_page": "5 of 25"
+    },
+    "93 PDF p. 5: 2. Spiral foraging (dfc1400fbc4e0e86:p5:93:c18281ef83ea)": {
+      "section": "93",
+      "pdf_page": 5,
+      "printed_page": "5 of 25"
+    },
+    "94 PDF p. 5: 2. Spiral foraging (dfc1400fbc4e0e86:p5:94:3d719c4714ae)": {
+      "section": "94",
+      "pdf_page": 5,
+      "printed_page": "5 of 25"
+    },
+    "95 PDF p. 5: 2. Spiral foraging (dfc1400fbc4e0e86:p5:95:4de8ceed5ed1)": {
+      "section": "95",
+      "pdf_page": 5,
+      "printed_page": "5 of 25"
+    },
+    "96 PDF p. 5: 2. Spiral foraging (dfc1400fbc4e0e86:p5:96:ca67efd922db)": {
+      "section": "96",
+      "pdf_page": 5,
+      "printed_page": "5 of 25"
+    },
+    "97 PDF p. 5: 2. Spiral foraging (dfc1400fbc4e0e86:p5:97:0a260ed056a6)": {
+      "section": "97",
+      "pdf_page": 5,
+      "printed_page": "5 of 25"
+    },
+    "98 PDF p. 5: 2. Spiral foraging (dfc1400fbc4e0e86:p5:98:baa435c8f8cc)": {
+      "section": "98",
+      "pdf_page": 5,
+      "printed_page": "5 of 25"
+    },
+    "99 PDF p. 5: 2. Spiral foraging (dfc1400fbc4e0e86:p5:99:3e444ea7e315)": {
+      "section": "99",
+      "pdf_page": 5,
+      "printed_page": "5 of 25"
+    },
+    "100 PDF p. 5: 2. Spiral foraging (dfc1400fbc4e0e86:p5:100:29a8c1a4bef0)": {
+      "section": "100",
+      "pdf_page": 5,
+      "printed_page": "5 of 25"
+    },
+    "101 PDF p. 5: 3. Parabolic foraging (dfc1400fbc4e0e86:p5:101:995abe18200e)": {
+      "section": "101",
+      "pdf_page": 5,
+      "printed_page": "5 of 25"
+    },
+    "102 PDF p. 6: 3. Parabolic foraging (dfc1400fbc4e0e86:p6:102:a3aaff41021f)": {
+      "section": "102",
+      "pdf_page": 6,
+      "printed_page": "6 of 25"
+    },
+    "103 PDF p. 6: 3. Parabolic foraging (dfc1400fbc4e0e86:p6:103:10325ccc62ce)": {
+      "section": "103",
+      "pdf_page": 6,
+      "printed_page": "6 of 25"
+    },
+    "104 PDF p. 6: 3. Parabolic foraging (dfc1400fbc4e0e86:p6:104:46b9f8757c57)": {
+      "section": "104",
+      "pdf_page": 6,
+      "printed_page": "6 of 25"
+    },
+    "105 PDF p. 6: 3. Parabolic foraging (dfc1400fbc4e0e86:p6:105:9e51a1bc9a17)": {
+      "section": "105",
+      "pdf_page": 6,
+      "printed_page": "6 of 25"
+    },
+    "106 PDF p. 6: 3. Parabolic foraging (dfc1400fbc4e0e86:p6:106:c7dcfc1e1055)": {
+      "section": "106",
+      "pdf_page": 6,
+      "printed_page": "6 of 25"
+    },
+    "107 PDF p. 6: 2.4. Improved Tuna Swarm Optimization Algorithm (dfc1400fbc4e0e86:p6:107:350c57942aeb)": {
+      "section": "107",
+      "pdf_page": 6,
+      "printed_page": "6 of 25"
+    },
+    "108 PDF p. 6: 1. Improvement of initialization (dfc1400fbc4e0e86:p6:108:0fc5fc7f2aa3)": {
+      "section": "108",
+      "pdf_page": 6,
+      "printed_page": "6 of 25"
+    },
+    "109 PDF p. 6: 1. Improvement of initialization (dfc1400fbc4e0e86:p6:109:8c17fa3d54cd)": {
+      "section": "109",
+      "pdf_page": 6,
+      "printed_page": "6 of 25"
+    },
+    "110 PDF p. 6: 1. Improvement of initialization (dfc1400fbc4e0e86:p6:110:b306d43ad736)": {
+      "section": "110",
+      "pdf_page": 6,
+      "printed_page": "6 of 25"
+    },
+    "111 PDF p. 6: 1. Improvement of initialization (dfc1400fbc4e0e86:p6:111:0eda09fbe469)": {
+      "section": "111",
+      "pdf_page": 6,
+      "printed_page": "6 of 25"
+    },
+    "112 PDF p. 6: 1. Improvement of initialization (dfc1400fbc4e0e86:p6:112:8ee148cee417)": {
+      "section": "112",
+      "pdf_page": 6,
+      "printed_page": "6 of 25"
+    },
+    "113 PDF p. 6: 1. Improvement of initialization (dfc1400fbc4e0e86:p6:113:a11dfab8e8a9)": {
+      "section": "113",
+      "pdf_page": 6,
+      "printed_page": "6 of 25"
+    },
+    "114 PDF p. 6: 2. Improvement of spiral foraging stage (dfc1400fbc4e0e86:p6:114:6f4bcf652889)": {
+      "section": "114",
+      "pdf_page": 6,
+      "printed_page": "6 of 25"
+    },
+    "115 PDF p. 6: 2. Improvement of spiral foraging stage (dfc1400fbc4e0e86:p6:115:dbc74d1f2a0f)": {
+      "section": "115",
+      "pdf_page": 6,
+      "printed_page": "6 of 25"
+    },
+    "116 PDF p. 6: 2. Improvement of spiral foraging stage (dfc1400fbc4e0e86:p6:116:f510fd2783e2)": {
+      "section": "116",
+      "pdf_page": 6,
+      "printed_page": "6 of 25"
+    },
+    "117 PDF p. 6: 2. Improvement of spiral foraging stage (dfc1400fbc4e0e86:p6:117:ab25c56128cb)": {
+      "section": "117",
+      "pdf_page": 6,
+      "printed_page": "6 of 25"
+    },
+    "118 PDF p. 6: 2. Improvement of spiral foraging stage (dfc1400fbc4e0e86:p6:118:910135703d40)": {
+      "section": "118",
+      "pdf_page": 6,
+      "printed_page": "6 of 25"
+    },
+    "119 PDF p. 6: 2. Improvement of spiral foraging stage (dfc1400fbc4e0e86:p6:119:4c1dbe0af4bb)": {
+      "section": "119",
+      "pdf_page": 6,
+      "printed_page": "6 of 25"
+    },
+    "120 PDF p. 6: 2. Improvement of spiral foraging stage (dfc1400fbc4e0e86:p6:120:e43e91a75ff4)": {
+      "section": "120",
+      "pdf_page": 6,
+      "printed_page": "6 of 25"
+    },
+    "121 PDF p. 6: 2. Improvement of spiral foraging stage (dfc1400fbc4e0e86:p6:121:33182f3b0fd9)": {
+      "section": "121",
+      "pdf_page": 6,
+      "printed_page": "6 of 25"
+    },
+    "122 PDF p. 6: 2. Improvement of spiral foraging stage (dfc1400fbc4e0e86:p6:122:910135703d40)": {
+      "section": "122",
+      "pdf_page": 6,
+      "printed_page": "6 of 25"
+    },
+    "123 PDF p. 6: 2. Improvement of spiral foraging stage (dfc1400fbc4e0e86:p6:123:59cdeb6ba9c4)": {
+      "section": "123",
+      "pdf_page": 6,
+      "printed_page": "6 of 25"
+    },
+    "124 PDF p. 6: 2. Improvement of spiral foraging stage (dfc1400fbc4e0e86:p6:124:e43e91a75ff4)": {
+      "section": "124",
+      "pdf_page": 6,
+      "printed_page": "6 of 25"
+    },
+    "125 PDF p. 6: 2. Improvement of spiral foraging stage (dfc1400fbc4e0e86:p6:125:ea79a29c93e3)": {
+      "section": "125",
+      "pdf_page": 6,
+      "printed_page": "6 of 25"
+    },
+    "126 PDF p. 6: 2. Improvement of spiral foraging stage (dfc1400fbc4e0e86:p6:126:dd731f2777aa)": {
+      "section": "126",
+      "pdf_page": 6,
+      "printed_page": "6 of 25"
+    },
+    "127 PDF p. 6: 2. Improvement of spiral foraging stage (dfc1400fbc4e0e86:p6:127:69a6578070f6)": {
+      "section": "127",
+      "pdf_page": 6,
+      "printed_page": "6 of 25"
+    },
+    "128 PDF p. 6: 2. Improvement of spiral foraging stage (dfc1400fbc4e0e86:p6:128:f69c7de34164)": {
+      "section": "128",
+      "pdf_page": 6,
+      "printed_page": "6 of 25"
+    },
+    "129 PDF p. 6: 2. Improvement of spiral foraging stage (dfc1400fbc4e0e86:p6:129:0581c7c444d3)": {
+      "section": "129",
+      "pdf_page": 6,
+      "printed_page": "6 of 25"
+    },
+    "130 PDF p. 6: 2. Improvement of spiral foraging stage (dfc1400fbc4e0e86:p6:130:440ef6a4128a)": {
+      "section": "130",
+      "pdf_page": 6,
+      "printed_page": "6 of 25"
+    },
+    "131 PDF p. 6: 2. Improvement of spiral foraging stage (dfc1400fbc4e0e86:p6:131:4f89aba98555)": {
+      "section": "131",
+      "pdf_page": 6,
+      "printed_page": "6 of 25"
+    },
+    "132 PDF p. 6: 2. Improvement of spiral foraging stage (dfc1400fbc4e0e86:p6:132:1cc974e0e878)": {
+      "section": "132",
+      "pdf_page": 6,
+      "printed_page": "6 of 25"
+    },
+    "133 PDF p. 6: 2. Improvement of spiral foraging stage (dfc1400fbc4e0e86:p6:133:25b61c839641)": {
+      "section": "133",
+      "pdf_page": 6,
+      "printed_page": "6 of 25"
+    },
+    "134 PDF p. 6: 2. Improvement of spiral foraging stage (dfc1400fbc4e0e86:p6:134:4f89aba98555)": {
+      "section": "134",
+      "pdf_page": 6,
+      "printed_page": "6 of 25"
+    },
+    "135 PDF p. 6: 2. Improvement of spiral foraging stage (dfc1400fbc4e0e86:p6:135:04863c11cfe4)": {
+      "section": "135",
+      "pdf_page": 6,
+      "printed_page": "6 of 25"
+    },
+    "136 PDF p. 6: 3. Improvement of parabolic foraging stage (dfc1400fbc4e0e86:p6:136:e0119fd49fdd)": {
+      "section": "136",
+      "pdf_page": 6,
+      "printed_page": "6 of 25"
+    },
+    "137 PDF p. 6: 3. Improvement of parabolic foraging stage (dfc1400fbc4e0e86:p6:137:9dd5e5077057)": {
+      "section": "137",
+      "pdf_page": 6,
+      "printed_page": "6 of 25"
+    },
+    "138 PDF p. 6: 3. Improvement of parabolic foraging stage (dfc1400fbc4e0e86:p6:138:b0e143661b95)": {
+      "section": "138",
+      "pdf_page": 6,
+      "printed_page": "6 of 25"
+    },
+    "139 PDF p. 6: 3. Improvement of parabolic foraging stage (dfc1400fbc4e0e86:p6:139:fe7c9146a980)": {
+      "section": "139",
+      "pdf_page": 6,
+      "printed_page": "6 of 25"
+    },
+    "140 PDF p. 7: 3. Improvement of parabolic foraging stage (dfc1400fbc4e0e86:p7:140:2e9d13a2fd5a)": {
+      "section": "140",
+      "pdf_page": 7,
+      "printed_page": "7 of 25"
+    },
+    "141 PDF p. 7: 3. Improvement of parabolic foraging stage (dfc1400fbc4e0e86:p7:141:a1af16ef0725)": {
+      "section": "141",
+      "pdf_page": 7,
+      "printed_page": "7 of 25"
+    },
+    "142 PDF p. 7: 3. Improvement of parabolic foraging stage (dfc1400fbc4e0e86:p7:142:d9d770a71090)": {
+      "section": "142",
+      "pdf_page": 7,
+      "printed_page": "7 of 25"
+    },
+    "143 PDF p. 7: 3. Improvement of parabolic foraging stage (dfc1400fbc4e0e86:p7:143:5e45d574ef2a)": {
+      "section": "143",
+      "pdf_page": 7,
+      "printed_page": "7 of 25"
+    },
+    "144 PDF p. 7: 3. Improvement of parabolic foraging stage (dfc1400fbc4e0e86:p7:144:0e5f5ebb7aca)": {
+      "section": "144",
+      "pdf_page": 7,
+      "printed_page": "7 of 25"
+    },
+    "145 PDF p. 7: 3. Improvement of parabolic foraging stage (dfc1400fbc4e0e86:p7:145:927a2b72a49b)": {
+      "section": "145",
+      "pdf_page": 7,
+      "printed_page": "7 of 25"
+    },
+    "146 PDF p. 7: 3. Improvement of parabolic foraging stage (dfc1400fbc4e0e86:p7:146:e0119fd49fdd)": {
+      "section": "146",
+      "pdf_page": 7,
+      "printed_page": "7 of 25"
+    },
+    "147 PDF p. 7: 3. Improvement of parabolic foraging stage (dfc1400fbc4e0e86:p7:147:cb0dc5219e5c)": {
+      "section": "147",
+      "pdf_page": 7,
+      "printed_page": "7 of 25"
+    },
+    "148 PDF p. 7: 3. Improvement of parabolic foraging stage (dfc1400fbc4e0e86:p7:148:0139e4763a1c)": {
+      "section": "148",
+      "pdf_page": 7,
+      "printed_page": "7 of 25"
+    },
+    "149 PDF p. 7: 3. Improvement of parabolic foraging stage (dfc1400fbc4e0e86:p7:149:381ce798b053)": {
+      "section": "149",
+      "pdf_page": 7,
+      "printed_page": "7 of 25"
+    },
+    "150 PDF p. 7: 3. Improvement of parabolic foraging stage (dfc1400fbc4e0e86:p7:150:ebf6506d106b)": {
+      "section": "150",
+      "pdf_page": 7,
+      "printed_page": "7 of 25"
+    },
+    "151 PDF p. 7: 3. Improvement of parabolic foraging stage (dfc1400fbc4e0e86:p7:151:56bb97b39c35)": {
+      "section": "151",
+      "pdf_page": 7,
+      "printed_page": "7 of 25"
+    },
+    "152 PDF p. 7: 2.5. Optimization Process of ITSO-CNN-BiLSTM (dfc1400fbc4e0e86:p7:152:21beeba03b24)": {
+      "section": "152",
+      "pdf_page": 7,
+      "printed_page": "7 of 25"
+    },
+    "153 PDF p. 7: 2.5. Optimization Process of ITSO-CNN-BiLSTM (dfc1400fbc4e0e86:p7:153:88da1867f62f)": {
+      "section": "153",
+      "pdf_page": 7,
+      "printed_page": "7 of 25"
+    },
+    "154 PDF p. 7: 2.5. Optimization Process of ITSO-CNN-BiLSTM (dfc1400fbc4e0e86:p7:154:445af3e07445)": {
+      "section": "154",
+      "pdf_page": 7,
+      "printed_page": "7 of 25"
+    },
+    "155 PDF p. 7: 2.5. Optimization Process of ITSO-CNN-BiLSTM (dfc1400fbc4e0e86:p7:155:5e45d574ef2a)": {
+      "section": "155",
+      "pdf_page": 7,
+      "printed_page": "7 of 25"
+    },
+    "156 PDF p. 7: 2.5. Optimization Process of ITSO-CNN-BiLSTM (dfc1400fbc4e0e86:p7:156:0e5f5ebb7aca)": {
+      "section": "156",
+      "pdf_page": 7,
+      "printed_page": "7 of 25"
+    },
+    "157 PDF p. 7: 2.5. Optimization Process of ITSO-CNN-BiLSTM (dfc1400fbc4e0e86:p7:157:927a2b72a49b)": {
+      "section": "157",
+      "pdf_page": 7,
+      "printed_page": "7 of 25"
+    },
+    "158 PDF p. 7: 3. Improvement of parabolic foraging stage (dfc1400fbc4e0e86:p7:158:e0119fd49fdd)": {
+      "section": "158",
+      "pdf_page": 7,
+      "printed_page": "7 of 25"
+    },
+    "159 PDF p. 7: 3. Improvement of parabolic foraging stage (dfc1400fbc4e0e86:p7:159:cb0dc5219e5c)": {
+      "section": "159",
+      "pdf_page": 7,
+      "printed_page": "7 of 25"
+    },
+    "160 PDF p. 7: 3. Improvement of parabolic foraging stage (dfc1400fbc4e0e86:p7:160:0139e4763a1c)": {
+      "section": "160",
+      "pdf_page": 7,
+      "printed_page": "7 of 25"
+    },
+    "161 PDF p. 7: 3. Improvement of parabolic foraging stage (dfc1400fbc4e0e86:p7:161:381ce798b053)": {
+      "section": "161",
+      "pdf_page": 7,
+      "printed_page": "7 of 25"
+    },
+    "162 PDF p. 7: 3. Improvement of parabolic foraging stage (dfc1400fbc4e0e86:p7:162:ebf6506d106b)": {
+      "section": "162",
+      "pdf_page": 7,
+      "printed_page": "7 of 25"
+    },
+    "163 PDF p. 7: 3. Improvement of parabolic foraging stage (dfc1400fbc4e0e86:p7:163:56bb97b39c35)": {
+      "section": "163",
+      "pdf_page": 7,
+      "printed_page": "7 of 25"
+    },
+    "164 PDF p. 7: 2.5. Optimization Process of ITSO-CNN-BiLSTM (dfc1400fbc4e0e86:p7:164:21beeba03b24)": {
+      "section": "164",
+      "pdf_page": 7,
+      "printed_page": "7 of 25"
+    },
+    "165 PDF p. 7: 2.5. Optimization Process of ITSO-CNN-BiLSTM (dfc1400fbc4e0e86:p7:165:c6cd4fe39545)": {
+      "section": "165",
+      "pdf_page": 7,
+      "printed_page": "7 of 25"
+    },
+    "166 PDF p. 7: 2.5. Optimization Process of ITSO-CNN-BiLSTM (dfc1400fbc4e0e86:p7:166:94310e248d1b)": {
+      "section": "166",
+      "pdf_page": 7,
+      "printed_page": "7 of 25"
+    },
+    "167 PDF p. 8: 2.5. Optimization Process of ITSO-CNN-BiLSTM (dfc1400fbc4e0e86:p8:167:e9cb1ec00c83)": {
+      "section": "167",
+      "pdf_page": 8,
+      "printed_page": "8 of 25"
+    },
+    "168 PDF p. 8: 2.5. Optimization Process of ITSO-CNN-BiLSTM (dfc1400fbc4e0e86:p8:168:8385a6e8869f)": {
+      "section": "168",
+      "pdf_page": 8,
+      "printed_page": "8 of 25"
+    },
+    "169 PDF p. 8: 2.5. Optimization Process of ITSO-CNN-BiLSTM (dfc1400fbc4e0e86:p8:169:4f89aba98555)": {
+      "section": "169",
+      "pdf_page": 8,
+      "printed_page": "8 of 25"
+    },
+    "170 PDF p. 8: 2.5. Optimization Process of ITSO-CNN-BiLSTM (dfc1400fbc4e0e86:p8:170:3d0fb4eb151f)": {
+      "section": "170",
+      "pdf_page": 8,
+      "printed_page": "8 of 25"
+    },
+    "171 PDF p. 8: 2.5. Optimization Process of ITSO-CNN-BiLSTM (dfc1400fbc4e0e86:p8:171:8f383923f565)": {
+      "section": "171",
+      "pdf_page": 8,
+      "printed_page": "8 of 25"
+    },
+    "172 PDF p. 8: 2.5. Optimization Process of ITSO-CNN-BiLSTM (dfc1400fbc4e0e86:p8:172:ab18acf04a78)": {
+      "section": "172",
+      "pdf_page": 8,
+      "printed_page": "8 of 25"
+    },
+    "173 PDF p. 8: 2.5. Optimization Process of ITSO-CNN-BiLSTM (dfc1400fbc4e0e86:p8:173:106dc03f3f69)": {
+      "section": "173",
+      "pdf_page": 8,
+      "printed_page": "8 of 25"
+    },
+    "174 PDF p. 8: 2.5. Optimization Process of ITSO-CNN-BiLSTM (dfc1400fbc4e0e86:p8:174:dd74d83585c6)": {
+      "section": "174",
+      "pdf_page": 8,
+      "printed_page": "8 of 25"
+    },
+    "175 PDF p. 8: 2.5. Optimization Process of ITSO-CNN-BiLSTM (dfc1400fbc4e0e86:p8:175:4f0e6861639f)": {
+      "section": "175",
+      "pdf_page": 8,
+      "printed_page": "8 of 25"
+    },
+    "176 PDF p. 8: 2.5. Optimization Process of ITSO-CNN-BiLSTM (dfc1400fbc4e0e86:p8:176:a684ba68bbe8)": {
+      "section": "176",
+      "pdf_page": 8,
+      "printed_page": "8 of 25"
+    },
+    "177 PDF p. 8: 2.5. Optimization Process of ITSO-CNN-BiLSTM (dfc1400fbc4e0e86:p8:177:d05068ae9d26)": {
+      "section": "177",
+      "pdf_page": 8,
+      "printed_page": "8 of 25"
+    },
+    "178 PDF p. 8: 2.5. Optimization Process of ITSO-CNN-BiLSTM (dfc1400fbc4e0e86:p8:178:ea9f4f7782c1)": {
+      "section": "178",
+      "pdf_page": 8,
+      "printed_page": "8 of 25"
+    },
+    "179 PDF p. 8: 2.5. Optimization Process of ITSO-CNN-BiLSTM (dfc1400fbc4e0e86:p8:179:d5a7dc281286)": {
+      "section": "179",
+      "pdf_page": 8,
+      "printed_page": "8 of 25"
+    },
+    "180 PDF p. 8: 2.5. Optimization Process of ITSO-CNN-BiLSTM (dfc1400fbc4e0e86:p8:180:dcf6db11c2e4)": {
+      "section": "180",
+      "pdf_page": 8,
+      "printed_page": "8 of 25"
+    },
+    "181 PDF p. 8: 2.5. Optimization Process of ITSO-CNN-BiLSTM (dfc1400fbc4e0e86:p8:181:230f80719a96)": {
+      "section": "181",
+      "pdf_page": 8,
+      "printed_page": "8 of 25"
+    },
+    "182 PDF p. 8: 2.5. Optimization Process of ITSO-CNN-BiLSTM (dfc1400fbc4e0e86:p8:182:7f9193721706)": {
+      "section": "182",
+      "pdf_page": 8,
+      "printed_page": "8 of 25"
+    },
+    "183 PDF p. 8: 2.5. Optimization Process of ITSO-CNN-BiLSTM (dfc1400fbc4e0e86:p8:183:94e54fe46246)": {
+      "section": "183",
+      "pdf_page": 8,
+      "printed_page": "8 of 25"
+    },
+    "184 PDF p. 8: 2.5. Optimization Process of ITSO-CNN-BiLSTM (dfc1400fbc4e0e86:p8:184:b03ca450b099)": {
+      "section": "184",
+      "pdf_page": 8,
+      "printed_page": "8 of 25"
+    },
+    "185 PDF p. 8: 2.5. Optimization Process of ITSO-CNN-BiLSTM (dfc1400fbc4e0e86:p8:185:9eeea73ceb58)": {
+      "section": "185",
+      "pdf_page": 8,
+      "printed_page": "8 of 25"
+    },
+    "186 PDF p. 8: 3. Experimental Verification (dfc1400fbc4e0e86:p8:186:ce8d509dbc39)": {
+      "section": "186",
+      "pdf_page": 8,
+      "printed_page": "8 of 25"
+    },
+    "187 PDF p. 8: 3. Experimental Verification (dfc1400fbc4e0e86:p8:187:ffc23ec28d3e)": {
+      "section": "187",
+      "pdf_page": 8,
+      "printed_page": "8 of 25"
+    },
+    "188 PDF p. 8: 3. Experimental Verification (dfc1400fbc4e0e86:p8:188:ee7b9cdebbb3)": {
+      "section": "188",
+      "pdf_page": 8,
+      "printed_page": "8 of 25"
+    },
+    "189 PDF p. 8: 3. Experimental Verification (dfc1400fbc4e0e86:p8:189:5df155f9d417)": {
+      "section": "189",
+      "pdf_page": 8,
+      "printed_page": "8 of 25"
+    },
+    "190 PDF p. 8: 3. Experimental Verification (dfc1400fbc4e0e86:p8:190:9eeea73ceb58)": {
+      "section": "190",
+      "pdf_page": 8,
+      "printed_page": "8 of 25"
+    },
+    "191 PDF p. 8: 3. Experimental Verification (dfc1400fbc4e0e86:p8:191:32b3f3323b43)": {
+      "section": "191",
+      "pdf_page": 8,
+      "printed_page": "8 of 25"
+    },
+    "192 PDF p. 8: 3. Experimental Verification (dfc1400fbc4e0e86:p8:192:10e4efa9cdd6)": {
+      "section": "192",
+      "pdf_page": 8,
+      "printed_page": "8 of 25"
+    },
+    "193 PDF p. 8: 3. Experimental Verification (dfc1400fbc4e0e86:p8:193:fbe49f5cfd77)": {
+      "section": "193",
+      "pdf_page": 8,
+      "printed_page": "8 of 25"
+    },
+    "194 PDF p. 8: 3. Experimental Verification (dfc1400fbc4e0e86:p8:194:4f8161b5cd84)": {
+      "section": "194",
+      "pdf_page": 8,
+      "printed_page": "8 of 25"
+    },
+    "195 PDF p. 9: 3. Experimental Verification (dfc1400fbc4e0e86:p9:195:87c28885d046)": {
+      "section": "195",
+      "pdf_page": 9,
+      "printed_page": "9 of 25"
+    },
+    "196 PDF p. 9: 3. Experimental Verification (dfc1400fbc4e0e86:p9:196:fd232ab48524)": {
+      "section": "196",
+      "pdf_page": 9,
+      "printed_page": "9 of 25"
+    },
+    "197 PDF p. 9: 3. Experimental Verification (dfc1400fbc4e0e86:p9:197:117a292af101)": {
+      "section": "197",
+      "pdf_page": 9,
+      "printed_page": "9 of 25"
+    },
+    "198 PDF p. 9: 3. Experimental Verification (dfc1400fbc4e0e86:p9:198:34499a4cc600)": {
+      "section": "198",
+      "pdf_page": 9,
+      "printed_page": "9 of 25"
+    },
+    "199 PDF p. 9: 3. Experimental Verification (dfc1400fbc4e0e86:p9:199:b4ef941f5239)": {
+      "section": "199",
+      "pdf_page": 9,
+      "printed_page": "9 of 25"
+    },
+    "200 PDF p. 9: 3. Experimental Verification (dfc1400fbc4e0e86:p9:200:fd34d6b2bb69)": {
+      "section": "200",
+      "pdf_page": 9,
+      "printed_page": "9 of 25"
+    },
+    "201 PDF p. 9: 3. Experimental Verification (dfc1400fbc4e0e86:p9:201:a0d8e119563a)": {
+      "section": "201",
+      "pdf_page": 9,
+      "printed_page": "9 of 25"
+    },
+    "202 PDF p. 9: 3. Experimental Verification (dfc1400fbc4e0e86:p9:202:b257498f1f67)": {
+      "section": "202",
+      "pdf_page": 9,
+      "printed_page": "9 of 25"
+    },
+    "203 PDF p. 9: 3. Experimental Verification (dfc1400fbc4e0e86:p9:203:fd232ab48524)": {
+      "section": "203",
+      "pdf_page": 9,
+      "printed_page": "9 of 25"
+    },
+    "204 PDF p. 9: 3. Experimental Verification (dfc1400fbc4e0e86:p9:204:87c28885d046)": {
+      "section": "204",
+      "pdf_page": 9,
+      "printed_page": "9 of 25"
+    },
+    "205 PDF p. 9: 3. Experimental Verification (dfc1400fbc4e0e86:p9:205:fd232ab48524)": {
+      "section": "205",
+      "pdf_page": 9,
+      "printed_page": "9 of 25"
+    },
+    "206 PDF p. 9: 3. Experimental Verification (dfc1400fbc4e0e86:p9:206:117a292af101)": {
+      "section": "206",
+      "pdf_page": 9,
+      "printed_page": "9 of 25"
+    },
+    "207 PDF p. 9: 3. Experimental Verification (dfc1400fbc4e0e86:p9:207:34499a4cc600)": {
+      "section": "207",
+      "pdf_page": 9,
+      "printed_page": "9 of 25"
+    },
+    "208 PDF p. 9: 3. Experimental Verification (dfc1400fbc4e0e86:p9:208:b4ef941f5239)": {
+      "section": "208",
+      "pdf_page": 9,
+      "printed_page": "9 of 25"
+    },
+    "209 PDF p. 9: 3. Experimental Verification (dfc1400fbc4e0e86:p9:209:fd34d6b2bb69)": {
+      "section": "209",
+      "pdf_page": 9,
+      "printed_page": "9 of 25"
+    },
+    "210 PDF p. 9: 3. Experimental Verification (dfc1400fbc4e0e86:p9:210:a0d8e119563a)": {
+      "section": "210",
+      "pdf_page": 9,
+      "printed_page": "9 of 25"
+    },
+    "211 PDF p. 9: 3. Experimental Verification (dfc1400fbc4e0e86:p9:211:b257498f1f67)": {
+      "section": "211",
+      "pdf_page": 9,
+      "printed_page": "9 of 25"
+    },
+    "212 PDF p. 9: 3. Experimental Verification (dfc1400fbc4e0e86:p9:212:117a292af101)": {
+      "section": "212",
+      "pdf_page": 9,
+      "printed_page": "9 of 25"
+    },
+    "213 PDF p. 9: 3. Experimental Verification (dfc1400fbc4e0e86:p9:213:34499a4cc600)": {
+      "section": "213",
+      "pdf_page": 9,
+      "printed_page": "9 of 25"
+    },
+    "214 PDF p. 9: 3. Experimental Verification (dfc1400fbc4e0e86:p9:214:8f7683b8f8e8)": {
+      "section": "214",
+      "pdf_page": 9,
+      "printed_page": "9 of 25"
+    },
+    "215 PDF p. 9: 3. Experimental Verification (dfc1400fbc4e0e86:p9:215:fd34d6b2bb69)": {
+      "section": "215",
+      "pdf_page": 9,
+      "printed_page": "9 of 25"
+    },
+    "216 PDF p. 9: 3. Experimental Verification (dfc1400fbc4e0e86:p9:216:2f0f1150e8dc)": {
+      "section": "216",
+      "pdf_page": 9,
+      "printed_page": "9 of 25"
+    },
+    "217 PDF p. 9: 3. Experimental Verification (dfc1400fbc4e0e86:p9:217:4c773f3619af)": {
+      "section": "217",
+      "pdf_page": 9,
+      "printed_page": "9 of 25"
+    },
+    "218 PDF p. 10: 3. Experimental Verification (dfc1400fbc4e0e86:p10:218:650e8f208bd8)": {
+      "section": "218",
+      "pdf_page": 10,
+      "printed_page": "10 of 25"
+    },
+    "219 PDF p. 10: 4. Experimental Results and Analysis (dfc1400fbc4e0e86:p10:219:eed68b7fd983)": {
+      "section": "219",
+      "pdf_page": 10,
+      "printed_page": "10 of 25"
+    },
+    "220 PDF p. 10: 4.1. Experimental Verification and Analysis of Plunger Pump (dfc1400fbc4e0e86:p10:220:4c6dfe69cc1b)": {
+      "section": "220",
+      "pdf_page": 10,
+      "printed_page": "10 of 25"
+    },
+    "221 PDF p. 10: 4.1. Experimental Verification and Analysis of Plunger Pump (dfc1400fbc4e0e86:p10:221:f2b4a4f93134)": {
+      "section": "221",
+      "pdf_page": 10,
+      "printed_page": "10 of 25"
+    },
+    "222 PDF p. 10: 4.1. Experimental Verification and Analysis of Plunger Pump (dfc1400fbc4e0e86:p10:222:f0050c69bbf8)": {
+      "section": "222",
+      "pdf_page": 10,
+      "printed_page": "10 of 25"
+    },
+    "223 PDF p. 10: 4.1. Experimental Verification and Analysis of Plunger Pump (dfc1400fbc4e0e86:p10:223:ddd1898b414b)": {
+      "section": "223",
+      "pdf_page": 10,
+      "printed_page": "10 of 25"
+    },
+    "224 PDF p. 10: 4.1. Experimental Verification and Analysis of Plunger Pump (dfc1400fbc4e0e86:p10:224:ad3fa98f267f)": {
+      "section": "224",
+      "pdf_page": 10,
+      "printed_page": "10 of 25"
+    },
+    "225 PDF p. 10: 4.1. Experimental Verification and Analysis of Plunger Pump (dfc1400fbc4e0e86:p10:225:0603481b5fd2)": {
+      "section": "225",
+      "pdf_page": 10,
+      "printed_page": "10 of 25"
+    },
+    "226 PDF p. 10: 4. Experimental Results and Analysis (dfc1400fbc4e0e86:p10:226:eed68b7fd983)": {
+      "section": "226",
+      "pdf_page": 10,
+      "printed_page": "10 of 25"
+    },
+    "227 PDF p. 10: 4.1. Experimental Verification and Analysis of Plunger Pump (dfc1400fbc4e0e86:p10:227:8f91fd2360e2)": {
+      "section": "227",
+      "pdf_page": 10,
+      "printed_page": "10 of 25"
+    },
+    "228 PDF p. 10: 4.1. Experimental Verification and Analysis of Plunger Pump (dfc1400fbc4e0e86:p10:228:c34345dcba74)": {
+      "section": "228",
+      "pdf_page": 10,
+      "printed_page": "10 of 25"
+    },
+    "229 PDF p. 10: 4.1. Experimental Verification and Analysis of Plunger Pump (dfc1400fbc4e0e86:p10:229:f0050c69bbf8)": {
+      "section": "229",
+      "pdf_page": 10,
+      "printed_page": "10 of 25"
+    },
+    "230 PDF p. 10: 4.1. Experimental Verification and Analysis of Plunger Pump (dfc1400fbc4e0e86:p10:230:ddd1898b414b)": {
+      "section": "230",
+      "pdf_page": 10,
+      "printed_page": "10 of 25"
+    },
+    "231 PDF p. 10: 4.1. Experimental Verification and Analysis of Plunger Pump (dfc1400fbc4e0e86:p10:231:e5e1e5f4ca3f)": {
+      "section": "231",
+      "pdf_page": 10,
+      "printed_page": "10 of 25"
+    },
+    "232 PDF p. 10: 4.1. Experimental Verification and Analysis of Plunger Pump (dfc1400fbc4e0e86:p10:232:1c40a4dcdcff)": {
+      "section": "232",
+      "pdf_page": 10,
+      "printed_page": "10 of 25"
+    },
+    "233 PDF p. 10: 4.1. Experimental Verification and Analysis of Plunger Pump (dfc1400fbc4e0e86:p10:233:19ca1ae5729c)": {
+      "section": "233",
+      "pdf_page": 10,
+      "printed_page": "10 of 25"
+    },
+    "234 PDF p. 10: 4.1. Experimental Verification and Analysis of Plunger Pump (dfc1400fbc4e0e86:p10:234:e5e1e5f4ca3f)": {
+      "section": "234",
+      "pdf_page": 10,
+      "printed_page": "10 of 25"
+    },
+    "235 PDF p. 10: 4.1. Experimental Verification and Analysis of Plunger Pump (dfc1400fbc4e0e86:p10:235:1c40a4dcdcff)": {
+      "section": "235",
+      "pdf_page": 10,
+      "printed_page": "10 of 25"
+    },
+    "236 PDF p. 10: 4.1. Experimental Verification and Analysis of Plunger Pump (dfc1400fbc4e0e86:p10:236:19ca1ae5729c)": {
+      "section": "236",
+      "pdf_page": 10,
+      "printed_page": "10 of 25"
+    },
+    "237 PDF p. 11: 4.1. Experimental Verification and Analysis of Plunger Pump (dfc1400fbc4e0e86:p11:237:f19be34193a8)": {
+      "section": "237",
+      "pdf_page": 11,
+      "printed_page": "11 of 25"
+    },
+    "238 PDF p. 11: 4.1. Experimental Verification and Analysis of Plunger Pump (dfc1400fbc4e0e86:p11:238:3ce61ce76b88)": {
+      "section": "238",
+      "pdf_page": 11,
+      "printed_page": "11 of 25"
+    },
+    "239 PDF p. 11: 1. Network parameters (dfc1400fbc4e0e86:p11:239:60d080c923db)": {
+      "section": "239",
+      "pdf_page": 11,
+      "printed_page": "11 of 25"
+    },
+    "240 PDF p. 11: 2. Fault diagnosis results of plunger pump (dfc1400fbc4e0e86:p11:240:f08dbb620fc8)": {
+      "section": "240",
+      "pdf_page": 11,
+      "printed_page": "11 of 25"
+    },
+    "241 PDF p. 11: 2. Fault diagnosis results of plunger pump (dfc1400fbc4e0e86:p11:241:37d0ab1e08ce)": {
+      "section": "241",
+      "pdf_page": 11,
+      "printed_page": "11 of 25"
+    },
+    "242 PDF p. 11: 2. Fault diagnosis results of plunger pump (dfc1400fbc4e0e86:p11:242:c6b73bbd3c34)": {
+      "section": "242",
+      "pdf_page": 11,
+      "printed_page": "11 of 25"
+    },
+    "243 PDF p. 11: 2. Fault diagnosis results of plunger pump (dfc1400fbc4e0e86:p11:243:e042e78d112e)": {
+      "section": "243",
+      "pdf_page": 11,
+      "printed_page": "11 of 25"
+    },
+    "244 PDF p. 11: 1. Network parameters (dfc1400fbc4e0e86:p11:244:60d080c923db)": {
+      "section": "244",
+      "pdf_page": 11,
+      "printed_page": "11 of 25"
+    },
+    "245 PDF p. 11: 2. Fault diagnosis results of plunger pump (dfc1400fbc4e0e86:p11:245:33a2c60661cd)": {
+      "section": "245",
+      "pdf_page": 11,
+      "printed_page": "11 of 25"
+    },
+    "246 PDF p. 11: 2. Fault diagnosis results of plunger pump (dfc1400fbc4e0e86:p11:246:fa3e94c2d4f0)": {
+      "section": "246",
+      "pdf_page": 11,
+      "printed_page": "11 of 25"
+    },
+    "247 PDF p. 11: 2. Fault diagnosis results of plunger pump (dfc1400fbc4e0e86:p11:247:66245ad7e9ae)": {
+      "section": "247",
+      "pdf_page": 11,
+      "printed_page": "11 of 25"
+    },
+    "248 PDF p. 11: 2. Fault diagnosis results of plunger pump (dfc1400fbc4e0e86:p11:248:f19be34193a8)": {
+      "section": "248",
+      "pdf_page": 11,
+      "printed_page": "11 of 25"
+    },
+    "249 PDF p. 11: 2. Fault diagnosis results of plunger pump (dfc1400fbc4e0e86:p11:249:3f8ba4a3aee3)": {
+      "section": "249",
+      "pdf_page": 11,
+      "printed_page": "11 of 25"
+    },
+    "250 PDF p. 11: 2. Fault diagnosis results of plunger pump (dfc1400fbc4e0e86:p11:250:e986937876db)": {
+      "section": "250",
+      "pdf_page": 11,
+      "printed_page": "11 of 25"
+    },
+    "251 PDF p. 11: 2. Fault diagnosis results of plunger pump (dfc1400fbc4e0e86:p11:251:53141615ecc5)": {
+      "section": "251",
+      "pdf_page": 11,
+      "printed_page": "11 of 25"
+    },
+    "252 PDF p. 11: 2. Fault diagnosis results of plunger pump (dfc1400fbc4e0e86:p11:252:e986937876db)": {
+      "section": "252",
+      "pdf_page": 11,
+      "printed_page": "11 of 25"
+    },
+    "253 PDF p. 11: 2. Fault diagnosis results of plunger pump (dfc1400fbc4e0e86:p11:253:831b39073d3c)": {
+      "section": "253",
+      "pdf_page": 11,
+      "printed_page": "11 of 25"
+    },
+    "254 PDF p. 12: 2. Fault diagnosis results of plunger pump (dfc1400fbc4e0e86:p12:254:f8cfc9e46987)": {
+      "section": "254",
+      "pdf_page": 12,
+      "printed_page": "12 of 25"
+    },
+    "255 PDF p. 12: 2. Fault diagnosis results of plunger pump (dfc1400fbc4e0e86:p12:255:5539ac918140)": {
+      "section": "255",
+      "pdf_page": 12,
+      "printed_page": "12 of 25"
+    },
+    "256 PDF p. 12: 2. Fault diagnosis results of plunger pump (dfc1400fbc4e0e86:p12:256:3583c0c7ce2e)": {
+      "section": "256",
+      "pdf_page": 12,
+      "printed_page": "12 of 25"
+    },
+    "257 PDF p. 12: 2. Fault diagnosis results of plunger pump (dfc1400fbc4e0e86:p12:257:13735236f8a2)": {
+      "section": "257",
+      "pdf_page": 12,
+      "printed_page": "12 of 25"
+    },
+    "258 PDF p. 12: 2. Fault diagnosis results of plunger pump (dfc1400fbc4e0e86:p12:258:cb7d2ae6824a)": {
+      "section": "258",
+      "pdf_page": 12,
+      "printed_page": "12 of 25"
+    },
+    "259 PDF p. 12: 2. Fault diagnosis results of plunger pump (dfc1400fbc4e0e86:p12:259:2e23a560b5da)": {
+      "section": "259",
+      "pdf_page": 12,
+      "printed_page": "12 of 25"
+    },
+    "260 PDF p. 12: 2. Fault diagnosis results of plunger pump (dfc1400fbc4e0e86:p12:260:9c6fba1ce76b)": {
+      "section": "260",
+      "pdf_page": 12,
+      "printed_page": "12 of 25"
+    },
+    "261 PDF p. 12: 2. Fault diagnosis results of plunger pump (dfc1400fbc4e0e86:p12:261:df42572d03e1)": {
+      "section": "261",
+      "pdf_page": 12,
+      "printed_page": "12 of 25"
+    },
+    "262 PDF p. 12: 2. Fault diagnosis results of plunger pump (dfc1400fbc4e0e86:p12:262:536840e5ea9f)": {
+      "section": "262",
+      "pdf_page": 12,
+      "printed_page": "12 of 25"
+    },
+    "263 PDF p. 12: 2. Fault diagnosis results of plunger pump (dfc1400fbc4e0e86:p12:263:ff47318f34fd)": {
+      "section": "263",
+      "pdf_page": 12,
+      "printed_page": "12 of 25"
+    },
+    "264 PDF p. 12: 2. Fault diagnosis results of plunger pump (dfc1400fbc4e0e86:p12:264:f777f0927037)": {
+      "section": "264",
+      "pdf_page": 12,
+      "printed_page": "12 of 25"
+    },
+    "265 PDF p. 12: 2. Fault diagnosis results of plunger pump (dfc1400fbc4e0e86:p12:265:f58182edac1a)": {
+      "section": "265",
+      "pdf_page": 12,
+      "printed_page": "12 of 25"
+    },
+    "266 PDF p. 12: 2. Fault diagnosis results of plunger pump (dfc1400fbc4e0e86:p12:266:4e3b222214ef)": {
+      "section": "266",
+      "pdf_page": 12,
+      "printed_page": "12 of 25"
+    },
+    "267 PDF p. 12: 2. Fault diagnosis results of plunger pump (dfc1400fbc4e0e86:p12:267:80b6f3a2ba34)": {
+      "section": "267",
+      "pdf_page": 12,
+      "printed_page": "12 of 25"
+    },
+    "268 PDF p. 12: 2. Fault diagnosis results of plunger pump (dfc1400fbc4e0e86:p12:268:edc57fd49ecd)": {
+      "section": "268",
+      "pdf_page": 12,
+      "printed_page": "12 of 25"
+    },
+    "269 PDF p. 12: 2. Fault diagnosis results of plunger pump (dfc1400fbc4e0e86:p12:269:9674726eb98c)": {
+      "section": "269",
+      "pdf_page": 12,
+      "printed_page": "12 of 25"
+    },
+    "270 PDF p. 12: 2. Fault diagnosis results of plunger pump (dfc1400fbc4e0e86:p12:270:cb7d2ae6824a)": {
+      "section": "270",
+      "pdf_page": 12,
+      "printed_page": "12 of 25"
+    },
+    "271 PDF p. 12: 2. Fault diagnosis results of plunger pump (dfc1400fbc4e0e86:p12:271:4dc0735f766a)": {
+      "section": "271",
+      "pdf_page": 12,
+      "printed_page": "12 of 25"
+    },
+    "272 PDF p. 12: 2. Fault diagnosis results of plunger pump (dfc1400fbc4e0e86:p12:272:9c6fba1ce76b)": {
+      "section": "272",
+      "pdf_page": 12,
+      "printed_page": "12 of 25"
+    },
+    "273 PDF p. 12: 2. Fault diagnosis results of plunger pump (dfc1400fbc4e0e86:p12:273:05e88c167862)": {
+      "section": "273",
+      "pdf_page": 12,
+      "printed_page": "12 of 25"
+    },
+    "274 PDF p. 12: 2. Fault diagnosis results of plunger pump (dfc1400fbc4e0e86:p12:274:520132d70dc8)": {
+      "section": "274",
+      "pdf_page": 12,
+      "printed_page": "12 of 25"
+    },
+    "275 PDF p. 12: 2. Fault diagnosis results of plunger pump (dfc1400fbc4e0e86:p12:275:4ffc8e076619)": {
+      "section": "275",
+      "pdf_page": 12,
+      "printed_page": "12 of 25"
+    },
+    "276 PDF p. 12: 2. Fault diagnosis results of plunger pump (dfc1400fbc4e0e86:p12:276:9956f5ac9686)": {
+      "section": "276",
+      "pdf_page": 12,
+      "printed_page": "12 of 25"
+    },
+    "277 PDF p. 12: 2. Fault diagnosis results of plunger pump (dfc1400fbc4e0e86:p12:277:b654c4303033)": {
+      "section": "277",
+      "pdf_page": 12,
+      "printed_page": "12 of 25"
+    },
+    "278 PDF p. 12: 2. Fault diagnosis results of plunger pump (dfc1400fbc4e0e86:p12:278:6b90fa3828f8)": {
+      "section": "278",
+      "pdf_page": 12,
+      "printed_page": "12 of 25"
+    },
+    "279 PDF p. 12: 2. Fault diagnosis results of plunger pump (dfc1400fbc4e0e86:p12:279:b2772b69e40f)": {
+      "section": "279",
+      "pdf_page": 12,
+      "printed_page": "12 of 25"
+    },
+    "280 PDF p. 12: 2. Fault diagnosis results of plunger pump (dfc1400fbc4e0e86:p12:280:60d045e3b52f)": {
+      "section": "280",
+      "pdf_page": 12,
+      "printed_page": "12 of 25"
+    },
+    "281 PDF p. 12: 2. Fault diagnosis results of plunger pump (dfc1400fbc4e0e86:p12:281:9956f5ac9686)": {
+      "section": "281",
+      "pdf_page": 12,
+      "printed_page": "12 of 25"
+    },
+    "282 PDF p. 12: 2. Fault diagnosis results of plunger pump (dfc1400fbc4e0e86:p12:282:b654c4303033)": {
+      "section": "282",
+      "pdf_page": 12,
+      "printed_page": "12 of 25"
+    },
+    "283 PDF p. 12: 2. Fault diagnosis results of plunger pump (dfc1400fbc4e0e86:p12:283:6b90fa3828f8)": {
+      "section": "283",
+      "pdf_page": 12,
+      "printed_page": "12 of 25"
+    },
+    "284 PDF p. 12: 2. Fault diagnosis results of plunger pump (dfc1400fbc4e0e86:p12:284:9107c459745d)": {
+      "section": "284",
+      "pdf_page": 12,
+      "printed_page": "12 of 25"
+    },
+    "285 PDF p. 12: 2. Fault diagnosis results of plunger pump (dfc1400fbc4e0e86:p12:285:1c06b7b10146)": {
+      "section": "285",
+      "pdf_page": 12,
+      "printed_page": "12 of 25"
+    },
+    "286 PDF p. 13: 2. Fault diagnosis results of plunger pump (dfc1400fbc4e0e86:p13:286:2437375613a6)": {
+      "section": "286",
+      "pdf_page": 13,
+      "printed_page": "13 of 25"
+    },
+    "287 PDF p. 13: 2. Fault diagnosis results of plunger pump (dfc1400fbc4e0e86:p13:287:559f20af369c)": {
+      "section": "287",
+      "pdf_page": 13,
+      "printed_page": "13 of 25"
+    },
+    "288 PDF p. 13: 2. Fault diagnosis results of plunger pump (dfc1400fbc4e0e86:p13:288:090fa5432749)": {
+      "section": "288",
+      "pdf_page": 13,
+      "printed_page": "13 of 25"
+    },
+    "289 PDF p. 13: 2. Fault diagnosis results of plunger pump (dfc1400fbc4e0e86:p13:289:100021dd6dd3)": {
+      "section": "289",
+      "pdf_page": 13,
+      "printed_page": "13 of 25"
+    },
+    "290 PDF p. 13: 2. Fault diagnosis results of plunger pump (dfc1400fbc4e0e86:p13:290:e58b4e1eb83b)": {
+      "section": "290",
+      "pdf_page": 13,
+      "printed_page": "13 of 25"
+    },
+    "291 PDF p. 13: 2. Fault diagnosis results of plunger pump (dfc1400fbc4e0e86:p13:291:fca0314a8afd)": {
+      "section": "291",
+      "pdf_page": 13,
+      "printed_page": "13 of 25"
+    },
+    "292 PDF p. 13: 2. Fault diagnosis results of plunger pump (dfc1400fbc4e0e86:p13:292:6e30e9fd1a70)": {
+      "section": "292",
+      "pdf_page": 13,
+      "printed_page": "13 of 25"
+    },
+    "293 PDF p. 13: 2. Fault diagnosis results of plunger pump (dfc1400fbc4e0e86:p13:293:746fe3de2b4c)": {
+      "section": "293",
+      "pdf_page": 13,
+      "printed_page": "13 of 25"
+    },
+    "294 PDF p. 13: 2. Fault diagnosis results of plunger pump (dfc1400fbc4e0e86:p13:294:2e7d2c03a950)": {
+      "section": "294",
+      "pdf_page": 13,
+      "printed_page": "13 of 25"
+    },
+    "295 PDF p. 13: 2. Fault diagnosis results of plunger pump (dfc1400fbc4e0e86:p13:295:be27c7179a61)": {
+      "section": "295",
+      "pdf_page": 13,
+      "printed_page": "13 of 25"
+    },
+    "296 PDF p. 13: 2. Fault diagnosis results of plunger pump (dfc1400fbc4e0e86:p13:296:4f34e0c76a87)": {
+      "section": "296",
+      "pdf_page": 13,
+      "printed_page": "13 of 25"
+    },
+    "297 PDF p. 13: 2. Fault diagnosis results of plunger pump (dfc1400fbc4e0e86:p13:297:dbd29f757715)": {
+      "section": "297",
+      "pdf_page": 13,
+      "printed_page": "13 of 25"
+    },
+    "298 PDF p. 13: 2. Fault diagnosis results of plunger pump (dfc1400fbc4e0e86:p13:298:9156fde2fed7)": {
+      "section": "298",
+      "pdf_page": 13,
+      "printed_page": "13 of 25"
+    },
+    "299 PDF p. 13: 2. Fault diagnosis results of plunger pump (dfc1400fbc4e0e86:p13:299:c9a32ecb60cd)": {
+      "section": "299",
+      "pdf_page": 13,
+      "printed_page": "13 of 25"
+    },
+    "300 PDF p. 13: 2. Fault diagnosis results of plunger pump (dfc1400fbc4e0e86:p13:300:be27c7179a61)": {
+      "section": "300",
+      "pdf_page": 13,
+      "printed_page": "13 of 25"
+    },
+    "301 PDF p. 13: 2. Fault diagnosis results of plunger pump (dfc1400fbc4e0e86:p13:301:3762bf925b6f)": {
+      "section": "301",
+      "pdf_page": 13,
+      "printed_page": "13 of 25"
+    },
+    "302 PDF p. 13: 2. Fault diagnosis results of plunger pump (dfc1400fbc4e0e86:p13:302:f32f24484e61)": {
+      "section": "302",
+      "pdf_page": 13,
+      "printed_page": "13 of 25"
+    },
+    "303 PDF p. 13: 2. Fault diagnosis results of plunger pump (dfc1400fbc4e0e86:p13:303:9576ae23db3d)": {
+      "section": "303",
+      "pdf_page": 13,
+      "printed_page": "13 of 25"
+    },
+    "304 PDF p. 13: 2. Fault diagnosis results of plunger pump (dfc1400fbc4e0e86:p13:304:3097e47b3859)": {
+      "section": "304",
+      "pdf_page": 13,
+      "printed_page": "13 of 25"
+    },
+    "305 PDF p. 13: 2. Fault diagnosis results of plunger pump (dfc1400fbc4e0e86:p13:305:a143e9298422)": {
+      "section": "305",
+      "pdf_page": 13,
+      "printed_page": "13 of 25"
+    },
+    "306 PDF p. 13: 2. Fault diagnosis results of plunger pump (dfc1400fbc4e0e86:p13:306:2437375613a6)": {
+      "section": "306",
+      "pdf_page": 13,
+      "printed_page": "13 of 25"
+    },
+    "307 PDF p. 13: 2. Fault diagnosis results of plunger pump (dfc1400fbc4e0e86:p13:307:559f20af369c)": {
+      "section": "307",
+      "pdf_page": 13,
+      "printed_page": "13 of 25"
+    },
+    "308 PDF p. 13: 2. Fault diagnosis results of plunger pump (dfc1400fbc4e0e86:p13:308:090fa5432749)": {
+      "section": "308",
+      "pdf_page": 13,
+      "printed_page": "13 of 25"
+    },
+    "309 PDF p. 13: 2. Fault diagnosis results of plunger pump (dfc1400fbc4e0e86:p13:309:100021dd6dd3)": {
+      "section": "309",
+      "pdf_page": 13,
+      "printed_page": "13 of 25"
+    },
+    "310 PDF p. 13: 2. Fault diagnosis results of plunger pump (dfc1400fbc4e0e86:p13:310:e58b4e1eb83b)": {
+      "section": "310",
+      "pdf_page": 13,
+      "printed_page": "13 of 25"
+    },
+    "311 PDF p. 13: 2. Fault diagnosis results of plunger pump (dfc1400fbc4e0e86:p13:311:fca0314a8afd)": {
+      "section": "311",
+      "pdf_page": 13,
+      "printed_page": "13 of 25"
+    },
+    "312 PDF p. 13: 2. Fault diagnosis results of plunger pump (dfc1400fbc4e0e86:p13:312:d1d75b8a531d)": {
+      "section": "312",
+      "pdf_page": 13,
+      "printed_page": "13 of 25"
+    },
+    "313 PDF p. 13: 2. Fault diagnosis results of plunger pump (dfc1400fbc4e0e86:p13:313:e09ceef16037)": {
+      "section": "313",
+      "pdf_page": 13,
+      "printed_page": "13 of 25"
+    },
+    "314 PDF p. 13: 2. Fault diagnosis results of plunger pump (dfc1400fbc4e0e86:p13:314:273f4f69bca6)": {
+      "section": "314",
+      "pdf_page": 13,
+      "printed_page": "13 of 25"
+    },
+    "315 PDF p. 13: 2. Fault diagnosis results of plunger pump (dfc1400fbc4e0e86:p13:315:c36936bfcf23)": {
+      "section": "315",
+      "pdf_page": 13,
+      "printed_page": "13 of 25"
+    },
+    "316 PDF p. 13: 2. Fault diagnosis results of plunger pump (dfc1400fbc4e0e86:p13:316:1406b0f3b3a2)": {
+      "section": "316",
+      "pdf_page": 13,
+      "printed_page": "13 of 25"
+    },
+    "317 PDF p. 13: 2. Fault diagnosis results of plunger pump (dfc1400fbc4e0e86:p13:317:e93399384692)": {
+      "section": "317",
+      "pdf_page": 13,
+      "printed_page": "13 of 25"
+    },
+    "318 PDF p. 13: 2. Fault diagnosis results of plunger pump (dfc1400fbc4e0e86:p13:318:0cb8d14451c2)": {
+      "section": "318",
+      "pdf_page": 13,
+      "printed_page": "13 of 25"
+    },
+    "319 PDF p. 13: 2. Fault diagnosis results of plunger pump (dfc1400fbc4e0e86:p13:319:fe97bdf70fe2)": {
+      "section": "319",
+      "pdf_page": 13,
+      "printed_page": "13 of 25"
+    },
+    "320 PDF p. 13: 2. Fault diagnosis results of plunger pump (dfc1400fbc4e0e86:p13:320:57abf70078d2)": {
+      "section": "320",
+      "pdf_page": 13,
+      "printed_page": "13 of 25"
+    },
+    "321 PDF p. 13: 2. Fault diagnosis results of plunger pump (dfc1400fbc4e0e86:p13:321:c9e881ea382b)": {
+      "section": "321",
+      "pdf_page": 13,
+      "printed_page": "13 of 25"
+    },
+    "322 PDF p. 13: 2. Fault diagnosis results of plunger pump (dfc1400fbc4e0e86:p13:322:26f647c561c0)": {
+      "section": "322",
+      "pdf_page": 13,
+      "printed_page": "13 of 25"
+    },
+    "323 PDF p. 13: 2. Fault diagnosis results of plunger pump (dfc1400fbc4e0e86:p13:323:8d65eff5c21c)": {
+      "section": "323",
+      "pdf_page": 13,
+      "printed_page": "13 of 25"
+    },
+    "324 PDF p. 13: 2. Fault diagnosis results of plunger pump (dfc1400fbc4e0e86:p13:324:e33c8bab605b)": {
+      "section": "324",
+      "pdf_page": 13,
+      "printed_page": "13 of 25"
+    },
+    "325 PDF p. 13: 2. Fault diagnosis results of plunger pump (dfc1400fbc4e0e86:p13:325:cd91441e617a)": {
+      "section": "325",
+      "pdf_page": 13,
+      "printed_page": "13 of 25"
+    },
+    "326 PDF p. 13: 2. Fault diagnosis results of plunger pump (dfc1400fbc4e0e86:p13:326:9ea82f46efa4)": {
+      "section": "326",
+      "pdf_page": 13,
+      "printed_page": "13 of 25"
+    },
+    "327 PDF p. 13: 2. Fault diagnosis results of plunger pump (dfc1400fbc4e0e86:p13:327:c9e881ea382b)": {
+      "section": "327",
+      "pdf_page": 13,
+      "printed_page": "13 of 25"
+    },
+    "328 PDF p. 13: 2. Fault diagnosis results of plunger pump (dfc1400fbc4e0e86:p13:328:26f647c561c0)": {
+      "section": "328",
+      "pdf_page": 13,
+      "printed_page": "13 of 25"
+    },
+    "329 PDF p. 13: 2. Fault diagnosis results of plunger pump (dfc1400fbc4e0e86:p13:329:8d65eff5c21c)": {
+      "section": "329",
+      "pdf_page": 13,
+      "printed_page": "13 of 25"
+    },
+    "330 PDF p. 13: 2. Fault diagnosis results of plunger pump (dfc1400fbc4e0e86:p13:330:e33c8bab605b)": {
+      "section": "330",
+      "pdf_page": 13,
+      "printed_page": "13 of 25"
+    },
+    "331 PDF p. 13: 2. Fault diagnosis results of plunger pump (dfc1400fbc4e0e86:p13:331:ee47e159430c)": {
+      "section": "331",
+      "pdf_page": 13,
+      "printed_page": "13 of 25"
+    },
+    "332 PDF p. 14: 2. Fault diagnosis results of plunger pump (dfc1400fbc4e0e86:p14:332:a326b1a1d6c0)": {
+      "section": "332",
+      "pdf_page": 14,
+      "printed_page": "14 of 25"
+    },
+    "333 PDF p. 14: 2. Fault diagnosis results of plunger pump (dfc1400fbc4e0e86:p14:333:22b512fa8176)": {
+      "section": "333",
+      "pdf_page": 14,
+      "printed_page": "14 of 25"
+    },
+    "334 PDF p. 14: 2. Fault diagnosis results of plunger pump (dfc1400fbc4e0e86:p14:334:0da0406a6f9f)": {
+      "section": "334",
+      "pdf_page": 14,
+      "printed_page": "14 of 25"
+    },
+    "335 PDF p. 14: 2. Fault diagnosis results of plunger pump (dfc1400fbc4e0e86:p14:335:1c421f7421e3)": {
+      "section": "335",
+      "pdf_page": 14,
+      "printed_page": "14 of 25"
+    },
+    "336 PDF p. 14: 2. Fault diagnosis results of plunger pump (dfc1400fbc4e0e86:p14:336:0c0c8cac4787)": {
+      "section": "336",
+      "pdf_page": 14,
+      "printed_page": "14 of 25"
+    },
+    "337 PDF p. 14: 2. Fault diagnosis results of plunger pump (dfc1400fbc4e0e86:p14:337:b709f93e8a78)": {
+      "section": "337",
+      "pdf_page": 14,
+      "printed_page": "14 of 25"
+    },
+    "338 PDF p. 14: 2. Fault diagnosis results of plunger pump (dfc1400fbc4e0e86:p14:338:ba7967d7587a)": {
+      "section": "338",
+      "pdf_page": 14,
+      "printed_page": "14 of 25"
+    },
+    "339 PDF p. 14: 2. Fault diagnosis results of plunger pump (dfc1400fbc4e0e86:p14:339:6aaa3585c826)": {
+      "section": "339",
+      "pdf_page": 14,
+      "printed_page": "14 of 25"
+    },
+    "340 PDF p. 14: 4.2. Experimental Verification and Analysis of Cooler (dfc1400fbc4e0e86:p14:340:19974e3b4197)": {
+      "section": "340",
+      "pdf_page": 14,
+      "printed_page": "14 of 25"
+    },
+    "341 PDF p. 14: 4.2. Experimental Verification and Analysis of Cooler (dfc1400fbc4e0e86:p14:341:68be93b1d1d4)": {
+      "section": "341",
+      "pdf_page": 14,
+      "printed_page": "14 of 25"
+    },
+    "342 PDF p. 14: 4.2. Experimental Verification and Analysis of Cooler (dfc1400fbc4e0e86:p14:342:e9675d57c024)": {
+      "section": "342",
+      "pdf_page": 14,
+      "printed_page": "14 of 25"
+    },
+    "343 PDF p. 14: 4.2. Experimental Verification and Analysis of Cooler (dfc1400fbc4e0e86:p14:343:2a5ff48fba83)": {
+      "section": "343",
+      "pdf_page": 14,
+      "printed_page": "14 of 25"
+    },
+    "344 PDF p. 14: 4.2. Experimental Verification and Analysis of Cooler (dfc1400fbc4e0e86:p14:344:9c39ea946864)": {
+      "section": "344",
+      "pdf_page": 14,
+      "printed_page": "14 of 25"
+    },
+    "345 PDF p. 14: 4.2. Experimental Verification and Analysis of Cooler (dfc1400fbc4e0e86:p14:345:a326b1a1d6c0)": {
+      "section": "345",
+      "pdf_page": 14,
+      "printed_page": "14 of 25"
+    },
+    "346 PDF p. 14: 4.2. Experimental Verification and Analysis of Cooler (dfc1400fbc4e0e86:p14:346:22b512fa8176)": {
+      "section": "346",
+      "pdf_page": 14,
+      "printed_page": "14 of 25"
+    },
+    "347 PDF p. 14: 4.2. Experimental Verification and Analysis of Cooler (dfc1400fbc4e0e86:p14:347:0da0406a6f9f)": {
+      "section": "347",
+      "pdf_page": 14,
+      "printed_page": "14 of 25"
+    },
+    "348 PDF p. 14: 4.2. Experimental Verification and Analysis of Cooler (dfc1400fbc4e0e86:p14:348:1c421f7421e3)": {
+      "section": "348",
+      "pdf_page": 14,
+      "printed_page": "14 of 25"
+    },
+    "349 PDF p. 14: 4.2. Experimental Verification and Analysis of Cooler (dfc1400fbc4e0e86:p14:349:0c0c8cac4787)": {
+      "section": "349",
+      "pdf_page": 14,
+      "printed_page": "14 of 25"
+    },
+    "350 PDF p. 14: 4.2. Experimental Verification and Analysis of Cooler (dfc1400fbc4e0e86:p14:350:b709f93e8a78)": {
+      "section": "350",
+      "pdf_page": 14,
+      "printed_page": "14 of 25"
+    },
+    "351 PDF p. 14: 4.2. Experimental Verification and Analysis of Cooler (dfc1400fbc4e0e86:p14:351:ba7967d7587a)": {
+      "section": "351",
+      "pdf_page": 14,
+      "printed_page": "14 of 25"
+    },
+    "352 PDF p. 14: 4.2. Experimental Verification and Analysis of Cooler (dfc1400fbc4e0e86:p14:352:6aaa3585c826)": {
+      "section": "352",
+      "pdf_page": 14,
+      "printed_page": "14 of 25"
+    },
+    "353 PDF p. 14: 4.2. Experimental Verification and Analysis of Cooler (dfc1400fbc4e0e86:p14:353:46838e744992)": {
+      "section": "353",
+      "pdf_page": 14,
+      "printed_page": "14 of 25"
+    },
+    "354 PDF p. 14: 4.2. Experimental Verification and Analysis of Cooler (dfc1400fbc4e0e86:p14:354:68be93b1d1d4)": {
+      "section": "354",
+      "pdf_page": 14,
+      "printed_page": "14 of 25"
+    },
+    "355 PDF p. 14: 4.2. Experimental Verification and Analysis of Cooler (dfc1400fbc4e0e86:p14:355:4b2e8cb77dde)": {
+      "section": "355",
+      "pdf_page": 14,
+      "printed_page": "14 of 25"
+    },
+    "356 PDF p. 14: 4.2. Experimental Verification and Analysis of Cooler (dfc1400fbc4e0e86:p14:356:8ab4060bc646)": {
+      "section": "356",
+      "pdf_page": 14,
+      "printed_page": "14 of 25"
+    },
+    "357 PDF p. 14: 4.2. Experimental Verification and Analysis of Cooler (dfc1400fbc4e0e86:p14:357:c7f99ed1d9c1)": {
+      "section": "357",
+      "pdf_page": 14,
+      "printed_page": "14 of 25"
+    },
+    "358 PDF p. 14: 1. Network parameters (dfc1400fbc4e0e86:p14:358:c56429c8f5f4)": {
+      "section": "358",
+      "pdf_page": 14,
+      "printed_page": "14 of 25"
+    },
+    "359 PDF p. 14: 1. Network parameters (dfc1400fbc4e0e86:p14:359:4493b5616d62)": {
+      "section": "359",
+      "pdf_page": 14,
+      "printed_page": "14 of 25"
+    },
+    "360 PDF p. 14: 2. Fault diagnosis results of cooler (dfc1400fbc4e0e86:p14:360:0ed4dbca1067)": {
+      "section": "360",
+      "pdf_page": 14,
+      "printed_page": "14 of 25"
+    },
+    "361 PDF p. 14: 2. Fault diagnosis results of cooler (dfc1400fbc4e0e86:p14:361:970a33acbfb8)": {
+      "section": "361",
+      "pdf_page": 14,
+      "printed_page": "14 of 25"
+    },
+    "362 PDF p. 14: 2. Fault diagnosis results of cooler (dfc1400fbc4e0e86:p14:362:301118e6ba3f)": {
+      "section": "362",
+      "pdf_page": 14,
+      "printed_page": "14 of 25"
+    },
+    "363 PDF p. 14: 2. Fault diagnosis results of cooler (dfc1400fbc4e0e86:p14:363:4b2e8cb77dde)": {
+      "section": "363",
+      "pdf_page": 14,
+      "printed_page": "14 of 25"
+    },
+    "364 PDF p. 14: 2. Fault diagnosis results of cooler (dfc1400fbc4e0e86:p14:364:89317f8708cc)": {
+      "section": "364",
+      "pdf_page": 14,
+      "printed_page": "14 of 25"
+    },
+    "365 PDF p. 14: 2. Fault diagnosis results of cooler (dfc1400fbc4e0e86:p14:365:2138dac26a51)": {
+      "section": "365",
+      "pdf_page": 14,
+      "printed_page": "14 of 25"
+    },
+    "366 PDF p. 14: 1. Network parameters (dfc1400fbc4e0e86:p14:366:6369ea3882bc)": {
+      "section": "366",
+      "pdf_page": 14,
+      "printed_page": "14 of 25"
+    },
+    "367 PDF p. 15: 1. Network parameters (dfc1400fbc4e0e86:p15:367:7e7fe29a6720)": {
+      "section": "367",
+      "pdf_page": 15,
+      "printed_page": "15 of 25"
+    },
+    "368 PDF p. 15: 1. Network parameters (dfc1400fbc4e0e86:p15:368:4493b5616d62)": {
+      "section": "368",
+      "pdf_page": 15,
+      "printed_page": "15 of 25"
+    },
+    "369 PDF p. 15: 2. Fault diagnosis results of cooler (dfc1400fbc4e0e86:p15:369:50e0e99cf92c)": {
+      "section": "369",
+      "pdf_page": 15,
+      "printed_page": "15 of 25"
+    },
+    "370 PDF p. 15: 2. Fault diagnosis results of cooler (dfc1400fbc4e0e86:p15:370:06bf43371867)": {
+      "section": "370",
+      "pdf_page": 15,
+      "printed_page": "15 of 25"
+    },
+    "371 PDF p. 15: 2. Fault diagnosis results of cooler (dfc1400fbc4e0e86:p15:371:301118e6ba3f)": {
+      "section": "371",
+      "pdf_page": 15,
+      "printed_page": "15 of 25"
+    },
+    "372 PDF p. 15: 2. Fault diagnosis results of cooler (dfc1400fbc4e0e86:p15:372:ce341c0faa1e)": {
+      "section": "372",
+      "pdf_page": 15,
+      "printed_page": "15 of 25"
+    },
+    "373 PDF p. 15: 2. Fault diagnosis results of cooler (dfc1400fbc4e0e86:p15:373:89317f8708cc)": {
+      "section": "373",
+      "pdf_page": 15,
+      "printed_page": "15 of 25"
+    },
+    "374 PDF p. 15: 2. Fault diagnosis results of cooler (dfc1400fbc4e0e86:p15:374:74225881e997)": {
+      "section": "374",
+      "pdf_page": 15,
+      "printed_page": "15 of 25"
+    },
+    "375 PDF p. 15: 2. Fault diagnosis results of cooler (dfc1400fbc4e0e86:p15:375:0b3a4ba83cf1)": {
+      "section": "375",
+      "pdf_page": 15,
+      "printed_page": "15 of 25"
+    },
+    "376 PDF p. 15: 2. Fault diagnosis results of cooler (dfc1400fbc4e0e86:p15:376:8b4c2a9d91c2)": {
+      "section": "376",
+      "pdf_page": 15,
+      "printed_page": "15 of 25"
+    },
+    "377 PDF p. 15: 2. Fault diagnosis results of cooler (dfc1400fbc4e0e86:p15:377:57501355ddfa)": {
+      "section": "377",
+      "pdf_page": 15,
+      "printed_page": "15 of 25"
+    },
+    "378 PDF p. 15: 2. Fault diagnosis results of cooler (dfc1400fbc4e0e86:p15:378:e645069281a2)": {
+      "section": "378",
+      "pdf_page": 15,
+      "printed_page": "15 of 25"
+    },
+    "379 PDF p. 15: 2. Fault diagnosis results of cooler (dfc1400fbc4e0e86:p15:379:a3f0fb8caf6a)": {
+      "section": "379",
+      "pdf_page": 15,
+      "printed_page": "15 of 25"
+    },
+    "380 PDF p. 15: 2. Fault diagnosis results of cooler (dfc1400fbc4e0e86:p15:380:0b3a4ba83cf1)": {
+      "section": "380",
+      "pdf_page": 15,
+      "printed_page": "15 of 25"
+    },
+    "381 PDF p. 15: 2. Fault diagnosis results of cooler (dfc1400fbc4e0e86:p15:381:831b39073d3c)": {
+      "section": "381",
+      "pdf_page": 15,
+      "printed_page": "15 of 25"
+    },
+    "382 PDF p. 15: 2. Fault diagnosis results of cooler (dfc1400fbc4e0e86:p15:382:cd198ef6a42e)": {
+      "section": "382",
+      "pdf_page": 15,
+      "printed_page": "15 of 25"
+    },
+    "383 PDF p. 15: 2. Fault diagnosis results of cooler (dfc1400fbc4e0e86:p15:383:33198006698e)": {
+      "section": "383",
+      "pdf_page": 15,
+      "printed_page": "15 of 25"
+    },
+    "384 PDF p. 15: 2. Fault diagnosis results of cooler (dfc1400fbc4e0e86:p15:384:67cd5e698580)": {
+      "section": "384",
+      "pdf_page": 15,
+      "printed_page": "15 of 25"
+    },
+    "385 PDF p. 15: 2. Fault diagnosis results of cooler (dfc1400fbc4e0e86:p15:385:1256b648e16e)": {
+      "section": "385",
+      "pdf_page": 15,
+      "printed_page": "15 of 25"
+    },
+    "386 PDF p. 16: 2. Fault diagnosis results of cooler (dfc1400fbc4e0e86:p16:386:7cf1f33712f3)": {
+      "section": "386",
+      "pdf_page": 16,
+      "printed_page": "16 of 25"
+    },
+    "387 PDF p. 16: 2. Fault diagnosis results of cooler (dfc1400fbc4e0e86:p16:387:06b3691bd2a1)": {
+      "section": "387",
+      "pdf_page": 16,
+      "printed_page": "16 of 25"
+    },
+    "388 PDF p. 16: 2. Fault diagnosis results of cooler (dfc1400fbc4e0e86:p16:388:559f20af369c)": {
+      "section": "388",
+      "pdf_page": 16,
+      "printed_page": "16 of 25"
+    },
+    "389 PDF p. 16: 2. Fault diagnosis results of cooler (dfc1400fbc4e0e86:p16:389:3ad653b77b95)": {
+      "section": "389",
+      "pdf_page": 16,
+      "printed_page": "16 of 25"
+    },
+    "390 PDF p. 16: 2. Fault diagnosis results of cooler (dfc1400fbc4e0e86:p16:390:632a9cfd1c79)": {
+      "section": "390",
+      "pdf_page": 16,
+      "printed_page": "16 of 25"
+    },
+    "391 PDF p. 16: 2. Fault diagnosis results of cooler (dfc1400fbc4e0e86:p16:391:79571510a293)": {
+      "section": "391",
+      "pdf_page": 16,
+      "printed_page": "16 of 25"
+    },
+    "392 PDF p. 16: 2. Fault diagnosis results of cooler (dfc1400fbc4e0e86:p16:392:b8bf88dbb1db)": {
+      "section": "392",
+      "pdf_page": 16,
+      "printed_page": "16 of 25"
+    },
+    "393 PDF p. 16: 2. Fault diagnosis results of cooler (dfc1400fbc4e0e86:p16:393:60f8670abacb)": {
+      "section": "393",
+      "pdf_page": 16,
+      "printed_page": "16 of 25"
+    },
+    "394 PDF p. 16: 2. Fault diagnosis results of cooler (dfc1400fbc4e0e86:p16:394:daf7665370b5)": {
+      "section": "394",
+      "pdf_page": 16,
+      "printed_page": "16 of 25"
+    },
+    "395 PDF p. 16: 2. Fault diagnosis results of cooler (dfc1400fbc4e0e86:p16:395:ae112d99aaef)": {
+      "section": "395",
+      "pdf_page": 16,
+      "printed_page": "16 of 25"
+    },
+    "396 PDF p. 16: 2. Fault diagnosis results of cooler (dfc1400fbc4e0e86:p16:396:fe97bdf70fe2)": {
+      "section": "396",
+      "pdf_page": 16,
+      "printed_page": "16 of 25"
+    },
+    "397 PDF p. 16: 2. Fault diagnosis results of cooler (dfc1400fbc4e0e86:p16:397:8e5db1ec073a)": {
+      "section": "397",
+      "pdf_page": 16,
+      "printed_page": "16 of 25"
+    },
+    "398 PDF p. 16: 2. Fault diagnosis results of cooler (dfc1400fbc4e0e86:p16:398:50bca476ad4a)": {
+      "section": "398",
+      "pdf_page": 16,
+      "printed_page": "16 of 25"
+    },
+    "399 PDF p. 16: 2. Fault diagnosis results of cooler (dfc1400fbc4e0e86:p16:399:6896d141ee5f)": {
+      "section": "399",
+      "pdf_page": 16,
+      "printed_page": "16 of 25"
+    },
+    "400 PDF p. 16: 2. Fault diagnosis results of cooler (dfc1400fbc4e0e86:p16:400:393a3ecf17c6)": {
+      "section": "400",
+      "pdf_page": 16,
+      "printed_page": "16 of 25"
+    },
+    "401 PDF p. 16: 2. Fault diagnosis results of cooler (dfc1400fbc4e0e86:p16:401:9758b61d7c35)": {
+      "section": "401",
+      "pdf_page": 16,
+      "printed_page": "16 of 25"
+    },
+    "402 PDF p. 16: 2. Fault diagnosis results of cooler (dfc1400fbc4e0e86:p16:402:e01675924e9c)": {
+      "section": "402",
+      "pdf_page": 16,
+      "printed_page": "16 of 25"
+    },
+    "403 PDF p. 16: 2. Fault diagnosis results of cooler (dfc1400fbc4e0e86:p16:403:40d3aff09874)": {
+      "section": "403",
+      "pdf_page": 16,
+      "printed_page": "16 of 25"
+    },
+    "404 PDF p. 16: 2. Fault diagnosis results of cooler (dfc1400fbc4e0e86:p16:404:b9b1e2874bc5)": {
+      "section": "404",
+      "pdf_page": 16,
+      "printed_page": "16 of 25"
+    },
+    "405 PDF p. 16: 2. Fault diagnosis results of cooler (dfc1400fbc4e0e86:p16:405:a3f0fb8caf6a)": {
+      "section": "405",
+      "pdf_page": 16,
+      "printed_page": "16 of 25"
+    },
+    "406 PDF p. 16: 2. Fault diagnosis results of cooler (dfc1400fbc4e0e86:p16:406:06b3691bd2a1)": {
+      "section": "406",
+      "pdf_page": 16,
+      "printed_page": "16 of 25"
+    },
+    "407 PDF p. 16: 2. Fault diagnosis results of cooler (dfc1400fbc4e0e86:p16:407:559f20af369c)": {
+      "section": "407",
+      "pdf_page": 16,
+      "printed_page": "16 of 25"
+    },
+    "408 PDF p. 16: 2. Fault diagnosis results of cooler (dfc1400fbc4e0e86:p16:408:3ad653b77b95)": {
+      "section": "408",
+      "pdf_page": 16,
+      "printed_page": "16 of 25"
+    },
+    "409 PDF p. 16: 2. Fault diagnosis results of cooler (dfc1400fbc4e0e86:p16:409:632a9cfd1c79)": {
+      "section": "409",
+      "pdf_page": 16,
+      "printed_page": "16 of 25"
+    },
+    "410 PDF p. 16: 2. Fault diagnosis results of cooler (dfc1400fbc4e0e86:p16:410:79571510a293)": {
+      "section": "410",
+      "pdf_page": 16,
+      "printed_page": "16 of 25"
+    },
+    "411 PDF p. 16: 2. Fault diagnosis results of cooler (dfc1400fbc4e0e86:p16:411:b8bf88dbb1db)": {
+      "section": "411",
+      "pdf_page": 16,
+      "printed_page": "16 of 25"
+    },
+    "412 PDF p. 16: 2. Fault diagnosis results of cooler (dfc1400fbc4e0e86:p16:412:98dbba452da2)": {
+      "section": "412",
+      "pdf_page": 16,
+      "printed_page": "16 of 25"
+    },
+    "413 PDF p. 16: 2. Fault diagnosis results of cooler (dfc1400fbc4e0e86:p16:413:ae112d99aaef)": {
+      "section": "413",
+      "pdf_page": 16,
+      "printed_page": "16 of 25"
+    },
+    "414 PDF p. 16: 2. Fault diagnosis results of cooler (dfc1400fbc4e0e86:p16:414:7cf1f33712f3)": {
+      "section": "414",
+      "pdf_page": 16,
+      "printed_page": "16 of 25"
+    },
+    "415 PDF p. 16: 2. Fault diagnosis results of cooler (dfc1400fbc4e0e86:p16:415:06b3691bd2a1)": {
+      "section": "415",
+      "pdf_page": 16,
+      "printed_page": "16 of 25"
+    },
+    "416 PDF p. 16: 2. Fault diagnosis results of cooler (dfc1400fbc4e0e86:p16:416:559f20af369c)": {
+      "section": "416",
+      "pdf_page": 16,
+      "printed_page": "16 of 25"
+    },
+    "417 PDF p. 16: 2. Fault diagnosis results of cooler (dfc1400fbc4e0e86:p16:417:3ad653b77b95)": {
+      "section": "417",
+      "pdf_page": 16,
+      "printed_page": "16 of 25"
+    },
+    "418 PDF p. 16: 2. Fault diagnosis results of cooler (dfc1400fbc4e0e86:p16:418:632a9cfd1c79)": {
+      "section": "418",
+      "pdf_page": 16,
+      "printed_page": "16 of 25"
+    },
+    "419 PDF p. 16: 2. Fault diagnosis results of cooler (dfc1400fbc4e0e86:p16:419:79571510a293)": {
+      "section": "419",
+      "pdf_page": 16,
+      "printed_page": "16 of 25"
+    },
+    "420 PDF p. 16: 2. Fault diagnosis results of cooler (dfc1400fbc4e0e86:p16:420:b8bf88dbb1db)": {
+      "section": "420",
+      "pdf_page": 16,
+      "printed_page": "16 of 25"
+    },
+    "421 PDF p. 16: 2. Fault diagnosis results of cooler (dfc1400fbc4e0e86:p16:421:60f8670abacb)": {
+      "section": "421",
+      "pdf_page": 16,
+      "printed_page": "16 of 25"
+    },
+    "422 PDF p. 16: 2. Fault diagnosis results of cooler (dfc1400fbc4e0e86:p16:422:daf7665370b5)": {
+      "section": "422",
+      "pdf_page": 16,
+      "printed_page": "16 of 25"
+    },
+    "423 PDF p. 16: 2. Fault diagnosis results of cooler (dfc1400fbc4e0e86:p16:423:ae112d99aaef)": {
+      "section": "423",
+      "pdf_page": 16,
+      "printed_page": "16 of 25"
+    },
+    "424 PDF p. 16: 2. Fault diagnosis results of cooler (dfc1400fbc4e0e86:p16:424:fe97bdf70fe2)": {
+      "section": "424",
+      "pdf_page": 16,
+      "printed_page": "16 of 25"
+    },
+    "425 PDF p. 16: 2. Fault diagnosis results of cooler (dfc1400fbc4e0e86:p16:425:8e5db1ec073a)": {
+      "section": "425",
+      "pdf_page": 16,
+      "printed_page": "16 of 25"
+    },
+    "426 PDF p. 16: 2. Fault diagnosis results of cooler (dfc1400fbc4e0e86:p16:426:50bca476ad4a)": {
+      "section": "426",
+      "pdf_page": 16,
+      "printed_page": "16 of 25"
+    },
+    "427 PDF p. 16: 2. Fault diagnosis results of cooler (dfc1400fbc4e0e86:p16:427:6896d141ee5f)": {
+      "section": "427",
+      "pdf_page": 16,
+      "printed_page": "16 of 25"
+    },
+    "428 PDF p. 16: 2. Fault diagnosis results of cooler (dfc1400fbc4e0e86:p16:428:393a3ecf17c6)": {
+      "section": "428",
+      "pdf_page": 16,
+      "printed_page": "16 of 25"
+    },
+    "429 PDF p. 16: 2. Fault diagnosis results of cooler (dfc1400fbc4e0e86:p16:429:9758b61d7c35)": {
+      "section": "429",
+      "pdf_page": 16,
+      "printed_page": "16 of 25"
+    },
+    "430 PDF p. 16: 2. Fault diagnosis results of cooler (dfc1400fbc4e0e86:p16:430:e01675924e9c)": {
+      "section": "430",
+      "pdf_page": 16,
+      "printed_page": "16 of 25"
+    },
+    "431 PDF p. 16: 2. Fault diagnosis results of cooler (dfc1400fbc4e0e86:p16:431:6f08104e9ad0)": {
+      "section": "431",
+      "pdf_page": 16,
+      "printed_page": "16 of 25"
+    },
+    "432 PDF p. 16: 2. Fault diagnosis results of cooler (dfc1400fbc4e0e86:p16:432:50bca476ad4a)": {
+      "section": "432",
+      "pdf_page": 16,
+      "printed_page": "16 of 25"
+    },
+    "433 PDF p. 16: 2. Fault diagnosis results of cooler (dfc1400fbc4e0e86:p16:433:6896d141ee5f)": {
+      "section": "433",
+      "pdf_page": 16,
+      "printed_page": "16 of 25"
+    },
+    "434 PDF p. 16: 2. Fault diagnosis results of cooler (dfc1400fbc4e0e86:p16:434:ba37ccf0ce13)": {
+      "section": "434",
+      "pdf_page": 16,
+      "printed_page": "16 of 25"
+    },
+    "435 PDF p. 16: 2. Fault diagnosis results of cooler (dfc1400fbc4e0e86:p16:435:1aa0f40fd224)": {
+      "section": "435",
+      "pdf_page": 16,
+      "printed_page": "16 of 25"
+    },
+    "436 PDF p. 17: 2. Fault diagnosis results of cooler (dfc1400fbc4e0e86:p17:436:18af1452ce40)": {
+      "section": "436",
+      "pdf_page": 17,
+      "printed_page": "17 of 25"
+    },
+    "437 PDF p. 17: 2. Fault diagnosis results of cooler (dfc1400fbc4e0e86:p17:437:37b28d28a080)": {
+      "section": "437",
+      "pdf_page": 17,
+      "printed_page": "17 of 25"
+    },
+    "438 PDF p. 17: 2. Fault diagnosis results of cooler (dfc1400fbc4e0e86:p17:438:78936fc5227f)": {
+      "section": "438",
+      "pdf_page": 17,
+      "printed_page": "17 of 25"
+    },
+    "439 PDF p. 17: 2. Fault diagnosis results of cooler (dfc1400fbc4e0e86:p17:439:1c421f7421e3)": {
+      "section": "439",
+      "pdf_page": 17,
+      "printed_page": "17 of 25"
+    },
+    "440 PDF p. 17: 2. Fault diagnosis results of cooler (dfc1400fbc4e0e86:p17:440:d6aeb07acd56)": {
+      "section": "440",
+      "pdf_page": 17,
+      "printed_page": "17 of 25"
+    },
+    "441 PDF p. 17: 2. Fault diagnosis results of cooler (dfc1400fbc4e0e86:p17:441:32d9024a3bf9)": {
+      "section": "441",
+      "pdf_page": 17,
+      "printed_page": "17 of 25"
+    },
+    "442 PDF p. 17: 2. Fault diagnosis results of cooler (dfc1400fbc4e0e86:p17:442:e72a25e0cbe7)": {
+      "section": "442",
+      "pdf_page": 17,
+      "printed_page": "17 of 25"
+    },
+    "443 PDF p. 17: 2. Fault diagnosis results of cooler (dfc1400fbc4e0e86:p17:443:0fbf1e398a48)": {
+      "section": "443",
+      "pdf_page": 17,
+      "printed_page": "17 of 25"
+    },
+    "444 PDF p. 17: 4.3. Experimental Verification and Analysis of Throttle Valve (dfc1400fbc4e0e86:p17:444:3f01581119a9)": {
+      "section": "444",
+      "pdf_page": 17,
+      "printed_page": "17 of 25"
+    },
+    "445 PDF p. 17: 4.3. Experimental Verification and Analysis of Throttle Valve (dfc1400fbc4e0e86:p17:445:52ed5261f428)": {
+      "section": "445",
+      "pdf_page": 17,
+      "printed_page": "17 of 25"
+    },
+    "446 PDF p. 17: 4.3. Experimental Verification and Analysis of Throttle Valve (dfc1400fbc4e0e86:p17:446:9c3a0bff53f5)": {
+      "section": "446",
+      "pdf_page": 17,
+      "printed_page": "17 of 25"
+    },
+    "447 PDF p. 17: 4.3. Experimental Verification and Analysis of Throttle Valve (dfc1400fbc4e0e86:p17:447:e9fc31e09f15)": {
+      "section": "447",
+      "pdf_page": 17,
+      "printed_page": "17 of 25"
+    },
+    "448 PDF p. 17: 4.3. Experimental Verification and Analysis of Throttle Valve (dfc1400fbc4e0e86:p17:448:37b28d28a080)": {
+      "section": "448",
+      "pdf_page": 17,
+      "printed_page": "17 of 25"
+    },
+    "449 PDF p. 17: 4.3. Experimental Verification and Analysis of Throttle Valve (dfc1400fbc4e0e86:p17:449:78936fc5227f)": {
+      "section": "449",
+      "pdf_page": 17,
+      "printed_page": "17 of 25"
+    },
+    "450 PDF p. 17: 4.3. Experimental Verification and Analysis of Throttle Valve (dfc1400fbc4e0e86:p17:450:1c421f7421e3)": {
+      "section": "450",
+      "pdf_page": 17,
+      "printed_page": "17 of 25"
+    },
+    "451 PDF p. 17: 4.3. Experimental Verification and Analysis of Throttle Valve (dfc1400fbc4e0e86:p17:451:d6aeb07acd56)": {
+      "section": "451",
+      "pdf_page": 17,
+      "printed_page": "17 of 25"
+    },
+    "452 PDF p. 17: 4.3. Experimental Verification and Analysis of Throttle Valve (dfc1400fbc4e0e86:p17:452:32d9024a3bf9)": {
+      "section": "452",
+      "pdf_page": 17,
+      "printed_page": "17 of 25"
+    },
+    "453 PDF p. 17: 4.3. Experimental Verification and Analysis of Throttle Valve (dfc1400fbc4e0e86:p17:453:e72a25e0cbe7)": {
+      "section": "453",
+      "pdf_page": 17,
+      "printed_page": "17 of 25"
+    },
+    "454 PDF p. 17: 4.3. Experimental Verification and Analysis of Throttle Valve (dfc1400fbc4e0e86:p17:454:51a005141a04)": {
+      "section": "454",
+      "pdf_page": 17,
+      "printed_page": "17 of 25"
+    },
+    "455 PDF p. 17: 4.3. Experimental Verification and Analysis of Throttle Valve (dfc1400fbc4e0e86:p17:455:4da7e69edb04)": {
+      "section": "455",
+      "pdf_page": 17,
+      "printed_page": "17 of 25"
+    },
+    "456 PDF p. 17: 4.3. Experimental Verification and Analysis of Throttle Valve (dfc1400fbc4e0e86:p17:456:9558fd7eb342)": {
+      "section": "456",
+      "pdf_page": 17,
+      "printed_page": "17 of 25"
+    },
+    "457 PDF p. 17: 4.3. Experimental Verification and Analysis of Throttle Valve (dfc1400fbc4e0e86:p17:457:6ffb622f1542)": {
+      "section": "457",
+      "pdf_page": 17,
+      "printed_page": "17 of 25"
+    },
+    "458 PDF p. 17: 4.3. Experimental Verification and Analysis of Throttle Valve (dfc1400fbc4e0e86:p17:458:bb44b2510339)": {
+      "section": "458",
+      "pdf_page": 17,
+      "printed_page": "17 of 25"
+    },
+    "459 PDF p. 17: 4.3. Experimental Verification and Analysis of Throttle Valve (dfc1400fbc4e0e86:p17:459:0664af787ca0)": {
+      "section": "459",
+      "pdf_page": 17,
+      "printed_page": "17 of 25"
+    },
+    "460 PDF p. 17: 1. Network parameters (dfc1400fbc4e0e86:p17:460:fc06682df517)": {
+      "section": "460",
+      "pdf_page": 17,
+      "printed_page": "17 of 25"
+    },
+    "461 PDF p. 17: 1. Network parameters (dfc1400fbc4e0e86:p17:461:aabeb525c0c2)": {
+      "section": "461",
+      "pdf_page": 17,
+      "printed_page": "17 of 25"
+    },
+    "462 PDF p. 17: 1. Network parameters (dfc1400fbc4e0e86:p17:462:cb2210ce09d3)": {
+      "section": "462",
+      "pdf_page": 17,
+      "printed_page": "17 of 25"
+    },
+    "463 PDF p. 17: 2. Fault diagnosis results of throttle valve (dfc1400fbc4e0e86:p17:463:a5cc4484d102)": {
+      "section": "463",
+      "pdf_page": 17,
+      "printed_page": "17 of 25"
+    },
+    "464 PDF p. 17: 2. Fault diagnosis results of throttle valve (dfc1400fbc4e0e86:p17:464:6ffb622f1542)": {
+      "section": "464",
+      "pdf_page": 17,
+      "printed_page": "17 of 25"
+    },
+    "465 PDF p. 17: 2. Fault diagnosis results of throttle valve (dfc1400fbc4e0e86:p17:465:7d55efaae4b5)": {
+      "section": "465",
+      "pdf_page": 17,
+      "printed_page": "17 of 25"
+    },
+    "466 PDF p. 17: 2. Fault diagnosis results of throttle valve (dfc1400fbc4e0e86:p17:466:0664af787ca0)": {
+      "section": "466",
+      "pdf_page": 17,
+      "printed_page": "17 of 25"
+    },
+    "467 PDF p. 17: 2. Fault diagnosis results of throttle valve (dfc1400fbc4e0e86:p17:467:3c808772289b)": {
+      "section": "467",
+      "pdf_page": 17,
+      "printed_page": "17 of 25"
+    },
+    "468 PDF p. 17: 2. Fault diagnosis results of throttle valve (dfc1400fbc4e0e86:p17:468:3613823d62f1)": {
+      "section": "468",
+      "pdf_page": 17,
+      "printed_page": "17 of 25"
+    },
+    "469 PDF p. 18: 1. Network parameters (dfc1400fbc4e0e86:p18:469:fc06682df517)": {
+      "section": "469",
+      "pdf_page": 18,
+      "printed_page": "18 of 25"
+    },
+    "470 PDF p. 18: 1. Network parameters (dfc1400fbc4e0e86:p18:470:aabeb525c0c2)": {
+      "section": "470",
+      "pdf_page": 18,
+      "printed_page": "18 of 25"
+    },
+    "471 PDF p. 18: 1. Network parameters (dfc1400fbc4e0e86:p18:471:cb2210ce09d3)": {
+      "section": "471",
+      "pdf_page": 18,
+      "printed_page": "18 of 25"
+    },
+    "472 PDF p. 18: 2. Fault diagnosis results of throttle valve (dfc1400fbc4e0e86:p18:472:7c709d924b1b)": {
+      "section": "472",
+      "pdf_page": 18,
+      "printed_page": "18 of 25"
+    },
+    "473 PDF p. 18: 2. Fault diagnosis results of throttle valve (dfc1400fbc4e0e86:p18:473:8f5771a65dfb)": {
+      "section": "473",
+      "pdf_page": 18,
+      "printed_page": "18 of 25"
+    },
+    "474 PDF p. 18: 2. Fault diagnosis results of throttle valve (dfc1400fbc4e0e86:p18:474:eb1160075f88)": {
+      "section": "474",
+      "pdf_page": 18,
+      "printed_page": "18 of 25"
+    },
+    "475 PDF p. 18: 2. Fault diagnosis results of throttle valve (dfc1400fbc4e0e86:p18:475:92070604190f)": {
+      "section": "475",
+      "pdf_page": 18,
+      "printed_page": "18 of 25"
+    },
+    "476 PDF p. 18: 2. Fault diagnosis results of throttle valve (dfc1400fbc4e0e86:p18:476:3c808772289b)": {
+      "section": "476",
+      "pdf_page": 18,
+      "printed_page": "18 of 25"
+    },
+    "477 PDF p. 18: 2. Fault diagnosis results of throttle valve (dfc1400fbc4e0e86:p18:477:50d0d09d9109)": {
+      "section": "477",
+      "pdf_page": 18,
+      "printed_page": "18 of 25"
+    },
+    "478 PDF p. 18: 2. Fault diagnosis results of throttle valve (dfc1400fbc4e0e86:p18:478:87d75c35c609)": {
+      "section": "478",
+      "pdf_page": 18,
+      "printed_page": "18 of 25"
+    },
+    "479 PDF p. 18: 2. Fault diagnosis results of throttle valve (dfc1400fbc4e0e86:p18:479:255392b149f1)": {
+      "section": "479",
+      "pdf_page": 18,
+      "printed_page": "18 of 25"
+    },
+    "480 PDF p. 18: 2. Fault diagnosis results of throttle valve (dfc1400fbc4e0e86:p18:480:0e3d244df98c)": {
+      "section": "480",
+      "pdf_page": 18,
+      "printed_page": "18 of 25"
+    },
+    "481 PDF p. 18: 2. Fault diagnosis results of throttle valve (dfc1400fbc4e0e86:p18:481:dc797a4a0ef5)": {
+      "section": "481",
+      "pdf_page": 18,
+      "printed_page": "18 of 25"
+    },
+    "482 PDF p. 18: 2. Fault diagnosis results of throttle valve (dfc1400fbc4e0e86:p18:482:44f461668985)": {
+      "section": "482",
+      "pdf_page": 18,
+      "printed_page": "18 of 25"
+    },
+    "483 PDF p. 18: 2. Fault diagnosis results of throttle valve (dfc1400fbc4e0e86:p18:483:87d75c35c609)": {
+      "section": "483",
+      "pdf_page": 18,
+      "printed_page": "18 of 25"
+    },
+    "484 PDF p. 18: 2. Fault diagnosis results of throttle valve (dfc1400fbc4e0e86:p18:484:4079a0937b7a)": {
+      "section": "484",
+      "pdf_page": 18,
+      "printed_page": "18 of 25"
+    },
+    "485 PDF p. 18: 2. Fault diagnosis results of throttle valve (dfc1400fbc4e0e86:p18:485:0e3d244df98c)": {
+      "section": "485",
+      "pdf_page": 18,
+      "printed_page": "18 of 25"
+    },
+    "486 PDF p. 18: 2. Fault diagnosis results of throttle valve (dfc1400fbc4e0e86:p18:486:56a002499808)": {
+      "section": "486",
+      "pdf_page": 18,
+      "printed_page": "18 of 25"
+    },
+    "487 PDF p. 18: 2. Fault diagnosis results of throttle valve (dfc1400fbc4e0e86:p18:487:44f461668985)": {
+      "section": "487",
+      "pdf_page": 18,
+      "printed_page": "18 of 25"
+    },
+    "488 PDF p. 19: 2. Fault diagnosis results of throttle valve (dfc1400fbc4e0e86:p19:488:382a1debba0b)": {
+      "section": "488",
+      "pdf_page": 19,
+      "printed_page": "19 of 25"
+    },
+    "489 PDF p. 19: 2. Fault diagnosis results of throttle valve (dfc1400fbc4e0e86:p19:489:533e219c7596)": {
+      "section": "489",
+      "pdf_page": 19,
+      "printed_page": "19 of 25"
+    },
+    "490 PDF p. 19: 2. Fault diagnosis results of throttle valve (dfc1400fbc4e0e86:p19:490:db298f85271f)": {
+      "section": "490",
+      "pdf_page": 19,
+      "printed_page": "19 of 25"
+    },
+    "491 PDF p. 19: 2. Fault diagnosis results of throttle valve (dfc1400fbc4e0e86:p19:491:e97a21a0db56)": {
+      "section": "491",
+      "pdf_page": 19,
+      "printed_page": "19 of 25"
+    },
+    "492 PDF p. 19: 2. Fault diagnosis results of throttle valve (dfc1400fbc4e0e86:p19:492:0fa6f99dc30a)": {
+      "section": "492",
+      "pdf_page": 19,
+      "printed_page": "19 of 25"
+    },
+    "493 PDF p. 19: 2. Fault diagnosis results of throttle valve (dfc1400fbc4e0e86:p19:493:89195dbb0dad)": {
+      "section": "493",
+      "pdf_page": 19,
+      "printed_page": "19 of 25"
+    },
+    "494 PDF p. 19: 2. Fault diagnosis results of throttle valve (dfc1400fbc4e0e86:p19:494:43727c33c726)": {
+      "section": "494",
+      "pdf_page": 19,
+      "printed_page": "19 of 25"
+    },
+    "495 PDF p. 19: 2. Fault diagnosis results of throttle valve (dfc1400fbc4e0e86:p19:495:559f20af369c)": {
+      "section": "495",
+      "pdf_page": 19,
+      "printed_page": "19 of 25"
+    },
+    "496 PDF p. 19: 2. Fault diagnosis results of throttle valve (dfc1400fbc4e0e86:p19:496:c0c83e9cd5ee)": {
+      "section": "496",
+      "pdf_page": 19,
+      "printed_page": "19 of 25"
+    },
+    "497 PDF p. 19: 2. Fault diagnosis results of throttle valve (dfc1400fbc4e0e86:p19:497:d3cfdab0d71c)": {
+      "section": "497",
+      "pdf_page": 19,
+      "printed_page": "19 of 25"
+    },
+    "498 PDF p. 19: 2. Fault diagnosis results of throttle valve (dfc1400fbc4e0e86:p19:498:efd5ef245b8e)": {
+      "section": "498",
+      "pdf_page": 19,
+      "printed_page": "19 of 25"
+    },
+    "499 PDF p. 19: 2. Fault diagnosis results of throttle valve (dfc1400fbc4e0e86:p19:499:d5fb4c97bf90)": {
+      "section": "499",
+      "pdf_page": 19,
+      "printed_page": "19 of 25"
+    },
+    "500 PDF p. 19: 2. Fault diagnosis results of throttle valve (dfc1400fbc4e0e86:p19:500:d461dc5fc810)": {
+      "section": "500",
+      "pdf_page": 19,
+      "printed_page": "19 of 25"
+    },
+    "501 PDF p. 19: 2. Fault diagnosis results of throttle valve (dfc1400fbc4e0e86:p19:501:7cfc33954274)": {
+      "section": "501",
+      "pdf_page": 19,
+      "printed_page": "19 of 25"
+    },
+    "502 PDF p. 19: 2. Fault diagnosis results of throttle valve (dfc1400fbc4e0e86:p19:502:4aa0be7c7d1a)": {
+      "section": "502",
+      "pdf_page": 19,
+      "printed_page": "19 of 25"
+    },
+    "503 PDF p. 19: 2. Fault diagnosis results of throttle valve (dfc1400fbc4e0e86:p19:503:7a8f847b08c4)": {
+      "section": "503",
+      "pdf_page": 19,
+      "printed_page": "19 of 25"
+    },
+    "504 PDF p. 19: 2. Fault diagnosis results of throttle valve (dfc1400fbc4e0e86:p19:504:da804f4e1165)": {
+      "section": "504",
+      "pdf_page": 19,
+      "printed_page": "19 of 25"
+    },
+    "505 PDF p. 19: 2. Fault diagnosis results of throttle valve (dfc1400fbc4e0e86:p19:505:8778f9a7622b)": {
+      "section": "505",
+      "pdf_page": 19,
+      "printed_page": "19 of 25"
+    },
+    "506 PDF p. 19: 2. Fault diagnosis results of throttle valve (dfc1400fbc4e0e86:p19:506:cc7dc111a9c2)": {
+      "section": "506",
+      "pdf_page": 19,
+      "printed_page": "19 of 25"
+    },
+    "507 PDF p. 19: 2. Fault diagnosis results of throttle valve (dfc1400fbc4e0e86:p19:507:20864ec99e3b)": {
+      "section": "507",
+      "pdf_page": 19,
+      "printed_page": "19 of 25"
+    },
+    "508 PDF p. 19: 2. Fault diagnosis results of throttle valve (dfc1400fbc4e0e86:p19:508:d5e593e3e8c0)": {
+      "section": "508",
+      "pdf_page": 19,
+      "printed_page": "19 of 25"
+    },
+    "509 PDF p. 19: 2. Fault diagnosis results of throttle valve (dfc1400fbc4e0e86:p19:509:fd7f1cedb6c5)": {
+      "section": "509",
+      "pdf_page": 19,
+      "printed_page": "19 of 25"
+    },
+    "510 PDF p. 19: 2. Fault diagnosis results of throttle valve (dfc1400fbc4e0e86:p19:510:e97a21a0db56)": {
+      "section": "510",
+      "pdf_page": 19,
+      "printed_page": "19 of 25"
+    },
+    "511 PDF p. 19: 2. Fault diagnosis results of throttle valve (dfc1400fbc4e0e86:p19:511:e96966a0f812)": {
+      "section": "511",
+      "pdf_page": 19,
+      "printed_page": "19 of 25"
+    },
+    "512 PDF p. 19: 2. Fault diagnosis results of throttle valve (dfc1400fbc4e0e86:p19:512:20ed59d9fe8b)": {
+      "section": "512",
+      "pdf_page": 19,
+      "printed_page": "19 of 25"
+    },
+    "513 PDF p. 19: 2. Fault diagnosis results of throttle valve (dfc1400fbc4e0e86:p19:513:43727c33c726)": {
+      "section": "513",
+      "pdf_page": 19,
+      "printed_page": "19 of 25"
+    },
+    "514 PDF p. 19: 2. Fault diagnosis results of throttle valve (dfc1400fbc4e0e86:p19:514:559f20af369c)": {
+      "section": "514",
+      "pdf_page": 19,
+      "printed_page": "19 of 25"
+    },
+    "515 PDF p. 19: 2. Fault diagnosis results of throttle valve (dfc1400fbc4e0e86:p19:515:c0c83e9cd5ee)": {
+      "section": "515",
+      "pdf_page": 19,
+      "printed_page": "19 of 25"
+    },
+    "516 PDF p. 19: 2. Fault diagnosis results of throttle valve (dfc1400fbc4e0e86:p19:516:d3cfdab0d71c)": {
+      "section": "516",
+      "pdf_page": 19,
+      "printed_page": "19 of 25"
+    },
+    "517 PDF p. 19: 2. Fault diagnosis results of throttle valve (dfc1400fbc4e0e86:p19:517:efd5ef245b8e)": {
+      "section": "517",
+      "pdf_page": 19,
+      "printed_page": "19 of 25"
+    },
+    "518 PDF p. 19: 2. Fault diagnosis results of throttle valve (dfc1400fbc4e0e86:p19:518:d5fb4c97bf90)": {
+      "section": "518",
+      "pdf_page": 19,
+      "printed_page": "19 of 25"
+    },
+    "519 PDF p. 19: 2. Fault diagnosis results of throttle valve (dfc1400fbc4e0e86:p19:519:d461dc5fc810)": {
+      "section": "519",
+      "pdf_page": 19,
+      "printed_page": "19 of 25"
+    },
+    "520 PDF p. 19: 2. Fault diagnosis results of throttle valve (dfc1400fbc4e0e86:p19:520:b0d9ef9b3529)": {
+      "section": "520",
+      "pdf_page": 19,
+      "printed_page": "19 of 25"
+    },
+    "521 PDF p. 19: 2. Fault diagnosis results of throttle valve (dfc1400fbc4e0e86:p19:521:22e79f7e8814)": {
+      "section": "521",
+      "pdf_page": 19,
+      "printed_page": "19 of 25"
+    },
+    "522 PDF p. 19: 2. Fault diagnosis results of throttle valve (dfc1400fbc4e0e86:p19:522:bbc4cfa45dc0)": {
+      "section": "522",
+      "pdf_page": 19,
+      "printed_page": "19 of 25"
+    },
+    "523 PDF p. 19: 2. Fault diagnosis results of throttle valve (dfc1400fbc4e0e86:p19:523:480534c13146)": {
+      "section": "523",
+      "pdf_page": 19,
+      "printed_page": "19 of 25"
+    },
+    "524 PDF p. 19: 2. Fault diagnosis results of throttle valve (dfc1400fbc4e0e86:p19:524:8778f9a7622b)": {
+      "section": "524",
+      "pdf_page": 19,
+      "printed_page": "19 of 25"
+    },
+    "525 PDF p. 19: 2. Fault diagnosis results of throttle valve (dfc1400fbc4e0e86:p19:525:204ea94ff160)": {
+      "section": "525",
+      "pdf_page": 19,
+      "printed_page": "19 of 25"
+    },
+    "526 PDF p. 19: 2. Fault diagnosis results of throttle valve (dfc1400fbc4e0e86:p19:526:b6924c64db9f)": {
+      "section": "526",
+      "pdf_page": 19,
+      "printed_page": "19 of 25"
+    },
+    "527 PDF p. 19: 2. Fault diagnosis results of throttle valve (dfc1400fbc4e0e86:p19:527:3794edaa8789)": {
+      "section": "527",
+      "pdf_page": 19,
+      "printed_page": "19 of 25"
+    },
+    "528 PDF p. 20: 2. Fault diagnosis results of throttle valve (dfc1400fbc4e0e86:p20:528:bff3e0f84968)": {
+      "section": "528",
+      "pdf_page": 20,
+      "printed_page": "20 of 25"
+    },
+    "529 PDF p. 20: 2. Fault diagnosis results of throttle valve (dfc1400fbc4e0e86:p20:529:fe97bdf70fe2)": {
+      "section": "529",
+      "pdf_page": 20,
+      "printed_page": "20 of 25"
+    },
+    "530 PDF p. 20: 2. Fault diagnosis results of throttle valve (dfc1400fbc4e0e86:p20:530:9aacc48e4037)": {
+      "section": "530",
+      "pdf_page": 20,
+      "printed_page": "20 of 25"
+    },
+    "531 PDF p. 20: 2. Fault diagnosis results of throttle valve (dfc1400fbc4e0e86:p20:531:a09231f60846)": {
+      "section": "531",
+      "pdf_page": 20,
+      "printed_page": "20 of 25"
+    },
+    "532 PDF p. 20: 2. Fault diagnosis results of throttle valve (dfc1400fbc4e0e86:p20:532:f36b1bb32e58)": {
+      "section": "532",
+      "pdf_page": 20,
+      "printed_page": "20 of 25"
+    },
+    "533 PDF p. 20: 2. Fault diagnosis results of throttle valve (dfc1400fbc4e0e86:p20:533:1c421f7421e3)": {
+      "section": "533",
+      "pdf_page": 20,
+      "printed_page": "20 of 25"
+    },
+    "534 PDF p. 20: 2. Fault diagnosis results of throttle valve (dfc1400fbc4e0e86:p20:534:5a58582c6afd)": {
+      "section": "534",
+      "pdf_page": 20,
+      "printed_page": "20 of 25"
+    },
+    "535 PDF p. 20: 2. Fault diagnosis results of throttle valve (dfc1400fbc4e0e86:p20:535:1ac469f23b42)": {
+      "section": "535",
+      "pdf_page": 20,
+      "printed_page": "20 of 25"
+    },
+    "536 PDF p. 20: 2. Fault diagnosis results of throttle valve (dfc1400fbc4e0e86:p20:536:f4f18868a567)": {
+      "section": "536",
+      "pdf_page": 20,
+      "printed_page": "20 of 25"
+    },
+    "537 PDF p. 20: 2. Fault diagnosis results of throttle valve (dfc1400fbc4e0e86:p20:537:b23d09535bea)": {
+      "section": "537",
+      "pdf_page": 20,
+      "printed_page": "20 of 25"
+    },
+    "538 PDF p. 20: 4.4. Experimental Verification and Analysis of Accumulator (dfc1400fbc4e0e86:p20:538:cc913616eebf)": {
+      "section": "538",
+      "pdf_page": 20,
+      "printed_page": "20 of 25"
+    },
+    "539 PDF p. 20: 4.4. Experimental Verification and Analysis of Accumulator (dfc1400fbc4e0e86:p20:539:7ecfbcd38e30)": {
+      "section": "539",
+      "pdf_page": 20,
+      "printed_page": "20 of 25"
+    },
+    "540 PDF p. 20: 4.4. Experimental Verification and Analysis of Accumulator (dfc1400fbc4e0e86:p20:540:86b89da578ad)": {
+      "section": "540",
+      "pdf_page": 20,
+      "printed_page": "20 of 25"
+    },
+    "541 PDF p. 20: 4.4. Experimental Verification and Analysis of Accumulator (dfc1400fbc4e0e86:p20:541:79dddae9bd25)": {
+      "section": "541",
+      "pdf_page": 20,
+      "printed_page": "20 of 25"
+    },
+    "542 PDF p. 20: 4.4. Experimental Verification and Analysis of Accumulator (dfc1400fbc4e0e86:p20:542:720bbcc2452c)": {
+      "section": "542",
+      "pdf_page": 20,
+      "printed_page": "20 of 25"
+    },
+    "543 PDF p. 20: 4.4. Experimental Verification and Analysis of Accumulator (dfc1400fbc4e0e86:p20:543:5fbfacf96794)": {
+      "section": "543",
+      "pdf_page": 20,
+      "printed_page": "20 of 25"
+    },
+    "544 PDF p. 20: 1. Network parameters (dfc1400fbc4e0e86:p20:544:a0fc03c66eb2)": {
+      "section": "544",
+      "pdf_page": 20,
+      "printed_page": "20 of 25"
+    },
+    "545 PDF p. 20: 1. Network parameters (dfc1400fbc4e0e86:p20:545:8276171964d0)": {
+      "section": "545",
+      "pdf_page": 20,
+      "printed_page": "20 of 25"
+    },
+    "546 PDF p. 20: 1. Network parameters (dfc1400fbc4e0e86:p20:546:518c07474989)": {
+      "section": "546",
+      "pdf_page": 20,
+      "printed_page": "20 of 25"
+    },
+    "547 PDF p. 20: 1. Network parameters (dfc1400fbc4e0e86:p20:547:f36b1bb32e58)": {
+      "section": "547",
+      "pdf_page": 20,
+      "printed_page": "20 of 25"
+    },
+    "548 PDF p. 20: 1. Network parameters (dfc1400fbc4e0e86:p20:548:1c421f7421e3)": {
+      "section": "548",
+      "pdf_page": 20,
+      "printed_page": "20 of 25"
+    },
+    "549 PDF p. 20: 1. Network parameters (dfc1400fbc4e0e86:p20:549:5a58582c6afd)": {
+      "section": "549",
+      "pdf_page": 20,
+      "printed_page": "20 of 25"
+    },
+    "550 PDF p. 20: 1. Network parameters (dfc1400fbc4e0e86:p20:550:1ac469f23b42)": {
+      "section": "550",
+      "pdf_page": 20,
+      "printed_page": "20 of 25"
+    },
+    "551 PDF p. 20: 1. Network parameters (dfc1400fbc4e0e86:p20:551:f4f18868a567)": {
+      "section": "551",
+      "pdf_page": 20,
+      "printed_page": "20 of 25"
+    },
+    "552 PDF p. 20: 4.4. Experimental Verification and Analysis of Accumulator (dfc1400fbc4e0e86:p20:552:bfc0ead931ea)": {
+      "section": "552",
+      "pdf_page": 20,
+      "printed_page": "20 of 25"
+    },
+    "553 PDF p. 20: 4.4. Experimental Verification and Analysis of Accumulator (dfc1400fbc4e0e86:p20:553:fd371322878d)": {
+      "section": "553",
+      "pdf_page": 20,
+      "printed_page": "20 of 25"
+    },
+    "554 PDF p. 20: 4.4. Experimental Verification and Analysis of Accumulator (dfc1400fbc4e0e86:p20:554:bff3e0f84968)": {
+      "section": "554",
+      "pdf_page": 20,
+      "printed_page": "20 of 25"
+    },
+    "555 PDF p. 20: 4.4. Experimental Verification and Analysis of Accumulator (dfc1400fbc4e0e86:p20:555:fe97bdf70fe2)": {
+      "section": "555",
+      "pdf_page": 20,
+      "printed_page": "20 of 25"
+    },
+    "556 PDF p. 20: 4.4. Experimental Verification and Analysis of Accumulator (dfc1400fbc4e0e86:p20:556:9aacc48e4037)": {
+      "section": "556",
+      "pdf_page": 20,
+      "printed_page": "20 of 25"
+    },
+    "557 PDF p. 20: 4.4. Experimental Verification and Analysis of Accumulator (dfc1400fbc4e0e86:p20:557:a09231f60846)": {
+      "section": "557",
+      "pdf_page": 20,
+      "printed_page": "20 of 25"
+    },
+    "558 PDF p. 20: 4.4. Experimental Verification and Analysis of Accumulator (dfc1400fbc4e0e86:p20:558:f36b1bb32e58)": {
+      "section": "558",
+      "pdf_page": 20,
+      "printed_page": "20 of 25"
+    },
+    "559 PDF p. 20: 4.4. Experimental Verification and Analysis of Accumulator (dfc1400fbc4e0e86:p20:559:1c421f7421e3)": {
+      "section": "559",
+      "pdf_page": 20,
+      "printed_page": "20 of 25"
+    },
+    "560 PDF p. 20: 4.4. Experimental Verification and Analysis of Accumulator (dfc1400fbc4e0e86:p20:560:5a58582c6afd)": {
+      "section": "560",
+      "pdf_page": 20,
+      "printed_page": "20 of 25"
+    },
+    "561 PDF p. 20: 4.4. Experimental Verification and Analysis of Accumulator (dfc1400fbc4e0e86:p20:561:1ac469f23b42)": {
+      "section": "561",
+      "pdf_page": 20,
+      "printed_page": "20 of 25"
+    },
+    "562 PDF p. 20: 4.4. Experimental Verification and Analysis of Accumulator (dfc1400fbc4e0e86:p20:562:f4f18868a567)": {
+      "section": "562",
+      "pdf_page": 20,
+      "printed_page": "20 of 25"
+    },
+    "563 PDF p. 20: 4.4. Experimental Verification and Analysis of Accumulator (dfc1400fbc4e0e86:p20:563:b23d09535bea)": {
+      "section": "563",
+      "pdf_page": 20,
+      "printed_page": "20 of 25"
+    },
+    "564 PDF p. 20: 4.4. Experimental Verification and Analysis of Accumulator (dfc1400fbc4e0e86:p20:564:cc913616eebf)": {
+      "section": "564",
+      "pdf_page": 20,
+      "printed_page": "20 of 25"
+    },
+    "565 PDF p. 20: 4.4. Experimental Verification and Analysis of Accumulator (dfc1400fbc4e0e86:p20:565:7ecfbcd38e30)": {
+      "section": "565",
+      "pdf_page": 20,
+      "printed_page": "20 of 25"
+    },
+    "566 PDF p. 20: 4.4. Experimental Verification and Analysis of Accumulator (dfc1400fbc4e0e86:p20:566:86b89da578ad)": {
+      "section": "566",
+      "pdf_page": 20,
+      "printed_page": "20 of 25"
+    },
+    "567 PDF p. 20: 4.4. Experimental Verification and Analysis of Accumulator (dfc1400fbc4e0e86:p20:567:79dddae9bd25)": {
+      "section": "567",
+      "pdf_page": 20,
+      "printed_page": "20 of 25"
+    },
+    "568 PDF p. 20: 4.4. Experimental Verification and Analysis of Accumulator (dfc1400fbc4e0e86:p20:568:720bbcc2452c)": {
+      "section": "568",
+      "pdf_page": 20,
+      "printed_page": "20 of 25"
+    },
+    "569 PDF p. 20: 4.4. Experimental Verification and Analysis of Accumulator (dfc1400fbc4e0e86:p20:569:5fbfacf96794)": {
+      "section": "569",
+      "pdf_page": 20,
+      "printed_page": "20 of 25"
+    },
+    "570 PDF p. 20: 1. Network parameters (dfc1400fbc4e0e86:p20:570:a0fc03c66eb2)": {
+      "section": "570",
+      "pdf_page": 20,
+      "printed_page": "20 of 25"
+    },
+    "571 PDF p. 20: 1. Network parameters (dfc1400fbc4e0e86:p20:571:86b89da578ad)": {
+      "section": "571",
+      "pdf_page": 20,
+      "printed_page": "20 of 25"
+    },
+    "572 PDF p. 20: 1. Network parameters (dfc1400fbc4e0e86:p20:572:79dddae9bd25)": {
+      "section": "572",
+      "pdf_page": 20,
+      "printed_page": "20 of 25"
+    },
+    "573 PDF p. 20: 1. Network parameters (dfc1400fbc4e0e86:p20:573:c449a5415293)": {
+      "section": "573",
+      "pdf_page": 20,
+      "printed_page": "20 of 25"
+    },
+    "574 PDF p. 20: 1. Network parameters (dfc1400fbc4e0e86:p20:574:21404415d641)": {
+      "section": "574",
+      "pdf_page": 20,
+      "printed_page": "20 of 25"
+    },
+    "575 PDF p. 20: 1. Network parameters (dfc1400fbc4e0e86:p20:575:a9eca7beab6d)": {
+      "section": "575",
+      "pdf_page": 20,
+      "printed_page": "20 of 25"
+    },
+    "576 PDF p. 20: 1. Network parameters (dfc1400fbc4e0e86:p20:576:d8e1897cf93b)": {
+      "section": "576",
+      "pdf_page": 20,
+      "printed_page": "20 of 25"
+    },
+    "577 PDF p. 20: 2. Fault diagnosis results of accumulator (dfc1400fbc4e0e86:p20:577:8c8002669c55)": {
+      "section": "577",
+      "pdf_page": 20,
+      "printed_page": "20 of 25"
+    },
+    "578 PDF p. 21: 2. Fault diagnosis results of accumulator (dfc1400fbc4e0e86:p21:578:261bd0d39aa9)": {
+      "section": "578",
+      "pdf_page": 21,
+      "printed_page": "21 of 25"
+    },
+    "579 PDF p. 21: 2. Fault diagnosis results of accumulator (dfc1400fbc4e0e86:p21:579:305f19e3d518)": {
+      "section": "579",
+      "pdf_page": 21,
+      "printed_page": "21 of 25"
+    },
+    "580 PDF p. 21: 2. Fault diagnosis results of accumulator (dfc1400fbc4e0e86:p21:580:acd722837651)": {
+      "section": "580",
+      "pdf_page": 21,
+      "printed_page": "21 of 25"
+    },
+    "581 PDF p. 21: 2. Fault diagnosis results of accumulator (dfc1400fbc4e0e86:p21:581:089a34b7a9e2)": {
+      "section": "581",
+      "pdf_page": 21,
+      "printed_page": "21 of 25"
+    },
+    "582 PDF p. 21: 2. Fault diagnosis results of accumulator (dfc1400fbc4e0e86:p21:582:0751d5565859)": {
+      "section": "582",
+      "pdf_page": 21,
+      "printed_page": "21 of 25"
+    },
+    "583 PDF p. 21: 2. Fault diagnosis results of accumulator (dfc1400fbc4e0e86:p21:583:b5eeac023e05)": {
+      "section": "583",
+      "pdf_page": 21,
+      "printed_page": "21 of 25"
+    },
+    "584 PDF p. 21: 2. Fault diagnosis results of accumulator (dfc1400fbc4e0e86:p21:584:279a9e97b54b)": {
+      "section": "584",
+      "pdf_page": 21,
+      "printed_page": "21 of 25"
+    },
+    "585 PDF p. 21: 2. Fault diagnosis results of accumulator (dfc1400fbc4e0e86:p21:585:f5fd1dd56343)": {
+      "section": "585",
+      "pdf_page": 21,
+      "printed_page": "21 of 25"
+    },
+    "586 PDF p. 21: 2. Fault diagnosis results of accumulator (dfc1400fbc4e0e86:p21:586:f9171763c286)": {
+      "section": "586",
+      "pdf_page": 21,
+      "printed_page": "21 of 25"
+    },
+    "587 PDF p. 21: 2. Fault diagnosis results of accumulator (dfc1400fbc4e0e86:p21:587:acd722837651)": {
+      "section": "587",
+      "pdf_page": 21,
+      "printed_page": "21 of 25"
+    },
+    "588 PDF p. 21: 2. Fault diagnosis results of accumulator (dfc1400fbc4e0e86:p21:588:18f4c5704fbe)": {
+      "section": "588",
+      "pdf_page": 21,
+      "printed_page": "21 of 25"
+    },
+    "589 PDF p. 21: 2. Fault diagnosis results of accumulator (dfc1400fbc4e0e86:p21:589:3605478aeb76)": {
+      "section": "589",
+      "pdf_page": 21,
+      "printed_page": "21 of 25"
+    },
+    "590 PDF p. 21: 2. Fault diagnosis results of accumulator (dfc1400fbc4e0e86:p21:590:1e13228d5192)": {
+      "section": "590",
+      "pdf_page": 21,
+      "printed_page": "21 of 25"
+    },
+    "591 PDF p. 21: 2. Fault diagnosis results of accumulator (dfc1400fbc4e0e86:p21:591:b9773c12a10b)": {
+      "section": "591",
+      "pdf_page": 21,
+      "printed_page": "21 of 25"
+    },
+    "592 PDF p. 21: 2. Fault diagnosis results of accumulator (dfc1400fbc4e0e86:p21:592:1e13228d5192)": {
+      "section": "592",
+      "pdf_page": 21,
+      "printed_page": "21 of 25"
+    },
+    "593 PDF p. 22: 2. Fault diagnosis results of accumulator (dfc1400fbc4e0e86:p22:593:1ca08b2aea3b)": {
+      "section": "593",
+      "pdf_page": 22,
+      "printed_page": "22 of 25"
+    },
+    "594 PDF p. 22: 2. Fault diagnosis results of accumulator (dfc1400fbc4e0e86:p22:594:1f6aad4ddcb1)": {
+      "section": "594",
+      "pdf_page": 22,
+      "printed_page": "22 of 25"
+    },
+    "595 PDF p. 22: 2. Fault diagnosis results of accumulator (dfc1400fbc4e0e86:p22:595:00825bbe79f1)": {
+      "section": "595",
+      "pdf_page": 22,
+      "printed_page": "22 of 25"
+    },
+    "596 PDF p. 22: 2. Fault diagnosis results of accumulator (dfc1400fbc4e0e86:p22:596:881a6d5fb871)": {
+      "section": "596",
+      "pdf_page": 22,
+      "printed_page": "22 of 25"
+    },
+    "597 PDF p. 22: 2. Fault diagnosis results of accumulator (dfc1400fbc4e0e86:p22:597:b5885244be2e)": {
+      "section": "597",
+      "pdf_page": 22,
+      "printed_page": "22 of 25"
+    },
+    "598 PDF p. 22: 2. Fault diagnosis results of accumulator (dfc1400fbc4e0e86:p22:598:30bf017e59d4)": {
+      "section": "598",
+      "pdf_page": 22,
+      "printed_page": "22 of 25"
+    },
+    "599 PDF p. 22: 2. Fault diagnosis results of accumulator (dfc1400fbc4e0e86:p22:599:61e2692a194c)": {
+      "section": "599",
+      "pdf_page": 22,
+      "printed_page": "22 of 25"
+    },
+    "600 PDF p. 22: 2. Fault diagnosis results of accumulator (dfc1400fbc4e0e86:p22:600:f389e0014c58)": {
+      "section": "600",
+      "pdf_page": 22,
+      "printed_page": "22 of 25"
+    },
+    "601 PDF p. 22: 2. Fault diagnosis results of accumulator (dfc1400fbc4e0e86:p22:601:2a73ad5d369c)": {
+      "section": "601",
+      "pdf_page": 22,
+      "printed_page": "22 of 25"
+    },
+    "602 PDF p. 22: 2. Fault diagnosis results of accumulator (dfc1400fbc4e0e86:p22:602:2fe416851133)": {
+      "section": "602",
+      "pdf_page": 22,
+      "printed_page": "22 of 25"
+    },
+    "603 PDF p. 22: 2. Fault diagnosis results of accumulator (dfc1400fbc4e0e86:p22:603:250b27517dc0)": {
+      "section": "603",
+      "pdf_page": 22,
+      "printed_page": "22 of 25"
+    },
+    "604 PDF p. 22: 2. Fault diagnosis results of accumulator (dfc1400fbc4e0e86:p22:604:759a2505c9ab)": {
+      "section": "604",
+      "pdf_page": 22,
+      "printed_page": "22 of 25"
+    },
+    "605 PDF p. 22: 2. Fault diagnosis results of accumulator (dfc1400fbc4e0e86:p22:605:559f20af369c)": {
+      "section": "605",
+      "pdf_page": 22,
+      "printed_page": "22 of 25"
+    },
+    "606 PDF p. 22: 2. Fault diagnosis results of accumulator (dfc1400fbc4e0e86:p22:606:ed4259421d16)": {
+      "section": "606",
+      "pdf_page": 22,
+      "printed_page": "22 of 25"
+    },
+    "607 PDF p. 22: 2. Fault diagnosis results of accumulator (dfc1400fbc4e0e86:p22:607:3886ab51fb6c)": {
+      "section": "607",
+      "pdf_page": 22,
+      "printed_page": "22 of 25"
+    },
+    "608 PDF p. 22: 2. Fault diagnosis results of accumulator (dfc1400fbc4e0e86:p22:608:2c5ed4db3413)": {
+      "section": "608",
+      "pdf_page": 22,
+      "printed_page": "22 of 25"
+    },
+    "609 PDF p. 22: 2. Fault diagnosis results of accumulator (dfc1400fbc4e0e86:p22:609:f7650a8dfab7)": {
+      "section": "609",
+      "pdf_page": 22,
+      "printed_page": "22 of 25"
+    },
+    "610 PDF p. 22: 2. Fault diagnosis results of accumulator (dfc1400fbc4e0e86:p22:610:aab97732e4e9)": {
+      "section": "610",
+      "pdf_page": 22,
+      "printed_page": "22 of 25"
+    },
+    "611 PDF p. 22: 2. Fault diagnosis results of accumulator (dfc1400fbc4e0e86:p22:611:b242c56271b6)": {
+      "section": "611",
+      "pdf_page": 22,
+      "printed_page": "22 of 25"
+    },
+    "612 PDF p. 22: 2. Fault diagnosis results of accumulator (dfc1400fbc4e0e86:p22:612:ef77564ab3c9)": {
+      "section": "612",
+      "pdf_page": 22,
+      "printed_page": "22 of 25"
+    },
+    "613 PDF p. 22: 2. Fault diagnosis results of accumulator (dfc1400fbc4e0e86:p22:613:9aaa047b4d58)": {
+      "section": "613",
+      "pdf_page": 22,
+      "printed_page": "22 of 25"
+    },
+    "614 PDF p. 22: 2. Fault diagnosis results of accumulator (dfc1400fbc4e0e86:p22:614:6734240daa9a)": {
+      "section": "614",
+      "pdf_page": 22,
+      "printed_page": "22 of 25"
+    },
+    "615 PDF p. 22: 2. Fault diagnosis results of accumulator (dfc1400fbc4e0e86:p22:615:23fd6d565381)": {
+      "section": "615",
+      "pdf_page": 22,
+      "printed_page": "22 of 25"
+    },
+    "616 PDF p. 22: 2. Fault diagnosis results of accumulator (dfc1400fbc4e0e86:p22:616:757e4f5ea017)": {
+      "section": "616",
+      "pdf_page": 22,
+      "printed_page": "22 of 25"
+    },
+    "617 PDF p. 22: 2. Fault diagnosis results of accumulator (dfc1400fbc4e0e86:p22:617:759a2505c9ab)": {
+      "section": "617",
+      "pdf_page": 22,
+      "printed_page": "22 of 25"
+    },
+    "618 PDF p. 22: 2. Fault diagnosis results of accumulator (dfc1400fbc4e0e86:p22:618:559f20af369c)": {
+      "section": "618",
+      "pdf_page": 22,
+      "printed_page": "22 of 25"
+    },
+    "619 PDF p. 22: 2. Fault diagnosis results of accumulator (dfc1400fbc4e0e86:p22:619:ed4259421d16)": {
+      "section": "619",
+      "pdf_page": 22,
+      "printed_page": "22 of 25"
+    },
+    "620 PDF p. 22: 2. Fault diagnosis results of accumulator (dfc1400fbc4e0e86:p22:620:3886ab51fb6c)": {
+      "section": "620",
+      "pdf_page": 22,
+      "printed_page": "22 of 25"
+    },
+    "621 PDF p. 22: 2. Fault diagnosis results of accumulator (dfc1400fbc4e0e86:p22:621:2c5ed4db3413)": {
+      "section": "621",
+      "pdf_page": 22,
+      "printed_page": "22 of 25"
+    },
+    "622 PDF p. 22: 2. Fault diagnosis results of accumulator (dfc1400fbc4e0e86:p22:622:f7650a8dfab7)": {
+      "section": "622",
+      "pdf_page": 22,
+      "printed_page": "22 of 25"
+    },
+    "623 PDF p. 22: 2. Fault diagnosis results of accumulator (dfc1400fbc4e0e86:p22:623:986d83e61c9c)": {
+      "section": "623",
+      "pdf_page": 22,
+      "printed_page": "22 of 25"
+    },
+    "624 PDF p. 22: 2. Fault diagnosis results of accumulator (dfc1400fbc4e0e86:p22:624:b242c56271b6)": {
+      "section": "624",
+      "pdf_page": 22,
+      "printed_page": "22 of 25"
+    },
+    "625 PDF p. 23: 2. Fault diagnosis results of accumulator (dfc1400fbc4e0e86:p23:625:2d89d38dc90f)": {
+      "section": "625",
+      "pdf_page": 23,
+      "printed_page": "23 of 25"
+    },
+    "626 PDF p. 23: 2. Fault diagnosis results of accumulator (dfc1400fbc4e0e86:p23:626:fe97bdf70fe2)": {
+      "section": "626",
+      "pdf_page": 23,
+      "printed_page": "23 of 25"
+    },
+    "627 PDF p. 23: 2. Fault diagnosis results of accumulator (dfc1400fbc4e0e86:p23:627:425898f15134)": {
+      "section": "627",
+      "pdf_page": 23,
+      "printed_page": "23 of 25"
+    },
+    "628 PDF p. 23: 2. Fault diagnosis results of accumulator (dfc1400fbc4e0e86:p23:628:90a25061bf27)": {
+      "section": "628",
+      "pdf_page": 23,
+      "printed_page": "23 of 25"
+    },
+    "629 PDF p. 23: 2. Fault diagnosis results of accumulator (dfc1400fbc4e0e86:p23:629:e8a8730ed65f)": {
+      "section": "629",
+      "pdf_page": 23,
+      "printed_page": "23 of 25"
+    },
+    "630 PDF p. 23: 2. Fault diagnosis results of accumulator (dfc1400fbc4e0e86:p23:630:0c92810dccf0)": {
+      "section": "630",
+      "pdf_page": 23,
+      "printed_page": "23 of 25"
+    },
+    "631 PDF p. 23: 2. Fault diagnosis results of accumulator (dfc1400fbc4e0e86:p23:631:bf75ec6b16d7)": {
+      "section": "631",
+      "pdf_page": 23,
+      "printed_page": "23 of 25"
+    },
+    "632 PDF p. 23: 2. Fault diagnosis results of accumulator (dfc1400fbc4e0e86:p23:632:8809aa5e2073)": {
+      "section": "632",
+      "pdf_page": 23,
+      "printed_page": "23 of 25"
+    },
+    "633 PDF p. 23: 2. Fault diagnosis results of accumulator (dfc1400fbc4e0e86:p23:633:402bddfda421)": {
+      "section": "633",
+      "pdf_page": 23,
+      "printed_page": "23 of 25"
+    },
+    "634 PDF p. 23: 2. Fault diagnosis results of accumulator (dfc1400fbc4e0e86:p23:634:0967c957da9e)": {
+      "section": "634",
+      "pdf_page": 23,
+      "printed_page": "23 of 25"
+    },
+    "635 PDF p. 23: 2. Fault diagnosis results of accumulator (dfc1400fbc4e0e86:p23:635:1c421f7421e3)": {
+      "section": "635",
+      "pdf_page": 23,
+      "printed_page": "23 of 25"
+    },
+    "636 PDF p. 23: 2. Fault diagnosis results of accumulator (dfc1400fbc4e0e86:p23:636:ce4c3769833e)": {
+      "section": "636",
+      "pdf_page": 23,
+      "printed_page": "23 of 25"
+    },
+    "637 PDF p. 23: 2. Fault diagnosis results of accumulator (dfc1400fbc4e0e86:p23:637:62b2387cc508)": {
+      "section": "637",
+      "pdf_page": 23,
+      "printed_page": "23 of 25"
+    },
+    "638 PDF p. 23: 2. Fault diagnosis results of accumulator (dfc1400fbc4e0e86:p23:638:12c6c209d9c3)": {
+      "section": "638",
+      "pdf_page": 23,
+      "printed_page": "23 of 25"
+    },
+    "639 PDF p. 23: 2. Fault diagnosis results of accumulator (dfc1400fbc4e0e86:p23:639:a65c513e0db4)": {
+      "section": "639",
+      "pdf_page": 23,
+      "printed_page": "23 of 25"
+    },
+    "640 PDF p. 23: 2. Fault diagnosis results of accumulator (dfc1400fbc4e0e86:p23:640:92c0480c2c8d)": {
+      "section": "640",
+      "pdf_page": 23,
+      "printed_page": "23 of 25"
+    },
+    "641 PDF p. 23: 2. Fault diagnosis results of accumulator (dfc1400fbc4e0e86:p23:641:3a997a702a9d)": {
+      "section": "641",
+      "pdf_page": 23,
+      "printed_page": "23 of 25"
+    },
+    "642 PDF p. 23: 2. Fault diagnosis results of accumulator (dfc1400fbc4e0e86:p23:642:a060260f3e71)": {
+      "section": "642",
+      "pdf_page": 23,
+      "printed_page": "23 of 25"
+    },
+    "643 PDF p. 23: 2. Fault diagnosis results of accumulator (dfc1400fbc4e0e86:p23:643:3a80057bcc39)": {
+      "section": "643",
+      "pdf_page": 23,
+      "printed_page": "23 of 25"
+    },
+    "644 PDF p. 23: 2. Fault diagnosis results of accumulator (dfc1400fbc4e0e86:p23:644:0063a4ad8e6e)": {
+      "section": "644",
+      "pdf_page": 23,
+      "printed_page": "23 of 25"
+    },
+    "645 PDF p. 23: 2. Fault diagnosis results of accumulator (dfc1400fbc4e0e86:p23:645:079185a8c300)": {
+      "section": "645",
+      "pdf_page": 23,
+      "printed_page": "23 of 25"
+    },
+    "646 PDF p. 23: 2. Fault diagnosis results of accumulator (dfc1400fbc4e0e86:p23:646:e8a8730ed65f)": {
+      "section": "646",
+      "pdf_page": 23,
+      "printed_page": "23 of 25"
+    },
+    "647 PDF p. 23: 2. Fault diagnosis results of accumulator (dfc1400fbc4e0e86:p23:647:ec12afe44f96)": {
+      "section": "647",
+      "pdf_page": 23,
+      "printed_page": "23 of 25"
+    },
+    "648 PDF p. 23: 2. Fault diagnosis results of accumulator (dfc1400fbc4e0e86:p23:648:0aa6141de2fd)": {
+      "section": "648",
+      "pdf_page": 23,
+      "printed_page": "23 of 25"
+    },
+    "649 PDF p. 23: 2. Fault diagnosis results of accumulator (dfc1400fbc4e0e86:p23:649:b63f10cc7c89)": {
+      "section": "649",
+      "pdf_page": 23,
+      "printed_page": "23 of 25"
+    },
+    "650 PDF p. 23: 2. Fault diagnosis results of accumulator (dfc1400fbc4e0e86:p23:650:402bddfda421)": {
+      "section": "650",
+      "pdf_page": 23,
+      "printed_page": "23 of 25"
+    },
+    "651 PDF p. 23: 2. Fault diagnosis results of accumulator (dfc1400fbc4e0e86:p23:651:0967c957da9e)": {
+      "section": "651",
+      "pdf_page": 23,
+      "printed_page": "23 of 25"
+    },
+    "652 PDF p. 23: 2. Fault diagnosis results of accumulator (dfc1400fbc4e0e86:p23:652:1c421f7421e3)": {
+      "section": "652",
+      "pdf_page": 23,
+      "printed_page": "23 of 25"
+    },
+    "653 PDF p. 23: 2. Fault diagnosis results of accumulator (dfc1400fbc4e0e86:p23:653:ce4c3769833e)": {
+      "section": "653",
+      "pdf_page": 23,
+      "printed_page": "23 of 25"
+    },
+    "654 PDF p. 23: 2. Fault diagnosis results of accumulator (dfc1400fbc4e0e86:p23:654:62b2387cc508)": {
+      "section": "654",
+      "pdf_page": 23,
+      "printed_page": "23 of 25"
+    },
+    "655 PDF p. 23: 2. Fault diagnosis results of accumulator (dfc1400fbc4e0e86:p23:655:12c6c209d9c3)": {
+      "section": "655",
+      "pdf_page": 23,
+      "printed_page": "23 of 25"
+    },
+    "656 PDF p. 23: 2. Fault diagnosis results of accumulator (dfc1400fbc4e0e86:p23:656:11cf4602900a)": {
+      "section": "656",
+      "pdf_page": 23,
+      "printed_page": "23 of 25"
+    },
+    "657 PDF p. 23: 2. Fault diagnosis results of accumulator (dfc1400fbc4e0e86:p23:657:fe1cbaa9e17b)": {
+      "section": "657",
+      "pdf_page": 23,
+      "printed_page": "23 of 25"
+    },
+    "658 PDF p. 23: 2. Fault diagnosis results of accumulator (dfc1400fbc4e0e86:p23:658:eeae163a2b9a)": {
+      "section": "658",
+      "pdf_page": 23,
+      "printed_page": "23 of 25"
+    },
+    "659 PDF p. 23: 2. Fault diagnosis results of accumulator (dfc1400fbc4e0e86:p23:659:de10b2e4550c)": {
+      "section": "659",
+      "pdf_page": 23,
+      "printed_page": "23 of 25"
+    },
+    "660 PDF p. 23: 2. Fault diagnosis results of accumulator (dfc1400fbc4e0e86:p23:660:7a31e3133056)": {
+      "section": "660",
+      "pdf_page": 23,
+      "printed_page": "23 of 25"
+    },
+    "661 PDF p. 24: 5. Conclusions (dfc1400fbc4e0e86:p24:661:f623a3ceb0da)": {
+      "section": "661",
+      "pdf_page": 24,
+      "printed_page": "24 of 25"
+    },
+    "662 PDF p. 24: 5. Conclusions (dfc1400fbc4e0e86:p24:662:10d0338a7de5)": {
+      "section": "662",
+      "pdf_page": 24,
+      "printed_page": "24 of 25"
+    }
+  },
+  "bibliography": {
+    "doi": "10.3390/s24082661",
+    "source_id": "sha256:dfc1400fbc4e0e862b17dc44a510894f886078287d3edcfdfd64636679147a3a",
+    "title": "Fault Diagnosis of Hydraulic Components Based on Multi-Sensor Information Fusion Using Improved TSO-CNN-BiLSTM",
+    "authors": [
+      "Da Zhang",
+      "Kun Zheng",
+      "Fuqi Liu",
+      "Beili Li"
+    ],
+    "year": 2024,
+    "publisher": "MDPI",
+    "venue": "Sensors",
+    "license": "CC-BY-4.0",
+    "registry_endpoint": "",
+    "verified_at": "2026-12-22T07:18:03.854336+00:00",
+    "acceptance_policy": "local_research",
+    "verification_scope": "Audit core metadata matched to local PDF; license and registry not evaluated"
+  },
+  "modification_notice": "Front matter, reference section and trailing matter, repeated margins and extraction noise removed; whitespace/Unicode normalized; page-bounded chunks. Not technical approval.",
+  "content_type": "local_research_source_text"
+}

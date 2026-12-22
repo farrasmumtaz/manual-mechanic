@@ -1,0 +1,2395 @@
+{
+  "slug": "paper_2d0ff8c499d981ff1063",
+  "title": "Detecting and Grading Valve-Plate Wear in an Axial Piston Pump from Pressure and Vibration Signals: Within-Campaign Separability Versus Leave-One-Condition-Out Generalisation",
+  "scope": "general",
+  "manufacturer": "Not applicable: scientific research, not manufacturer documentation",
+  "publisher": "MDPI",
+  "source_host": "doi.org (resolver; original download host not established)",
+  "document_number": "10.3390/s26216703",
+  "revision": "Not stated: source identified by DOI or SHA-256",
+  "url": "https://doi.org/10.3390/s26216703",
+  "source_sha256": "86ddcc28530c9a2ca1572f6b626e993cfff8459c5c3d55ecc8ffcc4e8c54298f",
+  "rights_status": "local_research_unverified",
+  "applicability": [],
+  "bibliography": {
+    "doi": "10.3390/s26216703",
+    "source_id": "sha256:86ddcc28530c9a2ca1572f6b626e993cfff8459c5c3d55ecc8ffcc4e8c54298f",
+    "title": "Detecting and Grading Valve-Plate Wear in an Axial Piston Pump from Pressure and Vibration Signals: Within-Campaign Separability Versus Leave-One-Condition-Out Generalisation",
+    "authors": [
+      "Fabian H. Diaz Palencia",
+      "Carlos Borrás Pinilla",
+      "Pedro J. Diaz Guerrero"
+    ],
+    "year": 2026,
+    "publisher": "MDPI",
+    "venue": "Sensors",
+    "license": "CC-BY-version-unspecified",
+    "registry_endpoint": "",
+    "verified_at": "2026-12-22T07:17:51.569131+00:00",
+    "acceptance_policy": "local_research",
+    "verification_scope": "Audit core metadata matched to local PDF; license and registry not evaluated"
+  },
+  "content_type": "local_research_source_text",
+  "modification_notice": "Front matter, reference section and trailing matter, repeated margins and extraction noise removed; whitespace/Unicode normalized; page-bounded chunks. Not technical approval.",
+  "sections": [
+    {
+      "section": "1",
+      "heading": "PDF p. 1: Abstract (86ddcc28530c9a2c:p1:1:767198e4b440)",
+      "pdf_page": 1,
+      "printed_page": "not detected; PDF p. 1",
+      "summary": "Abstract Valve-plate wear in axial piston pumps reduces volumetric efficiency, and data-driven classifiers often report near-perfect accuracy in grading it. This paper asks how much of such accuracy reflects the fault rather than the recording. Outlet and precharge pressure, leakage flow and housing vibration at four points were recorded on a test bench for five induced wear states (estimated volumetric efficiency 94.9–69.5%) at an unloaded and a loaded (≈700 psi) operating point, in a single campaign. Statistical features were classified with support vector machines, random forests and shallow neural networks under protocols of increasing difficulty. Record-level cross-validation separates the five states with 94–100% accuracy from pressure or from any single accelerometer. Leave-one- condition-out validation shows that only a coarse decision generalises to a wear state absent from training: significant degradation (efficiency below about 80%, where the pump loses its precharge pressure) is detected by the pressure channels at both operating points and by three accelerometers at the loaded point, whereas the fine grading and a continuous efficiency estimate (mean absolute error 3.6–7.0 points) do not transfer, nor do models between operating points. The results are delimited to one campaign with one mounting per wear state; multi-session validation on naturally worn components is required. Keywords: axial piston pump; valve-plate wear; volumetric efficiency; multi-sensor"
+    },
+    {
+      "section": "2",
+      "heading": "PDF p. 1: Abstract (86ddcc28530c9a2c:p1:2:7ef0548996ad)",
+      "pdf_page": 1,
+      "printed_page": "not detected; PDF p. 1",
+      "summary": "condition monitoring; fault diagnosis; support vector machine; leave-one-condition-out validation; data leakage; generalisation"
+    },
+    {
+      "section": "3",
+      "heading": "PDF p. 1: 1. Introduction (86ddcc28530c9a2c:p1:3:dd47598c98b9)",
+      "pdf_page": 1,
+      "printed_page": "not detected; PDF p. 1",
+      "summary": "1. Introduction Axial piston pumps transmit power in mobile machinery, stationary systems and process industries, and the performance of the whole installation depends on their condition. Companies therefore invest heavily in predictive, preventive and corrective maintenance to extend service life and reduce failures. The nonlinear behaviour of these pumps, coupled across several physical domains, makes the timely detection and identification of incipient faults difficult [1]. Among the components of an axial piston pump, the valve plate (and the bearing plate it runs against) is one of the parts most exposed to wear. As the plate wears, the sealing lands lose material, internal leakage grows and the pump loses volumetric efficiency; the delivered flow and the pressure the pump can sustain both drop, the oil temperature rises and more torque is required to drive the pump [ 2,3]. If the loss of efficiency is not Sensors 2026, 26, 6703 https://doi.org/10.3390/s26216703"
+    },
+    {
+      "section": "4",
+      "heading": "PDF p. 2: 1. Introduction (86ddcc28530c9a2c:p2:4:f42d2ea00034)",
+      "pdf_page": 2,
+      "printed_page": "2 of 24",
+      "summary": "caught early, it eventually compromises the actuators fed by the pump. A condition-based maintenance (CBM) programme for such a pump therefore needs a method that not only flags the fault but also grades how far it has progressed—and, ideally, a clear statement of the operating conditions under which that grading is reliable. Fault detection and diagnosis (FDD) systems follow two broad approaches [4]. Model- based methods build a mathematical model of the machine and compare its predicted and measured behaviour to generate residuals; their effectiveness depends on how well the model reproduces the dynamics of the system [5,6]. Data-based methods, in contrast, learn patterns from signals collected by a monitoring system and flag deviations from the healthy pattern. The data-based approach needs much less analytical knowledge, at the cost of depending on the amount and quality of the operating data. Learning classifiers—neural networks and support vector machines (SVMs)—are the tools most used and recommended for this purpose, in applications ranging from nuclear-plant equipment [7] to photovoltaic installations [8], with SVM standing out for condition monitoring because of its solid mathematical basis, its structural-risk-minimisation principle (which helps when training data are scarce) and the availability of efficient solvers [9,10]. Research on the diagnosis of pump faults and wear can be grouped into four lines, each with its own contribution and its own limitation."
+    },
+    {
+      "section": "5",
+      "heading": "PDF p. 2: 1. Introduction (86ddcc28530c9a2c:p2:5:4b20f325de74)",
+      "pdf_page": 2,
+      "printed_page": "2 of 24",
+      "summary": "Physically based indicators. The first line extracts indicators with a direct physical meaning from pressure, flow, shaft speed or vibration. Early examples are the pulsating- parameter method [ 11], wavelet analysis of the outlet pressure and wavelet-packet residuals [12–14], the energy distribution of the pump vibration [ 15] and intermittent- chaos statistics of the vibration signal [ 16]; the fluctuation of the instantaneous angular speed of the shaft reveals pump faults [17] and has recently been used to follow normal, slight and severe valve-plate wear under non-stationary operating conditions [ 18]; and model-based approaches either predict the loss of volumetric efficiency from friction and wear tests of the piston pair [19] or generate residuals from a model of the pump [5]. These methods are interpretable and need little training data, but each indicator is tied to a particular fault mechanism and machine, and they detect or trend a fault rather than assign it to a severity level learned from data. Hand-crafted features with shallow classifiers. The second line computes statistical, spectral or time–frequency features and feeds them to a classifier or a statistical model. SVMs have been used to diagnose faults in rotating machinery, power transmission systems,"
+    },
+    {
+      "section": "6",
+      "heading": "PDF p. 2: 1. Introduction (86ddcc28530c9a2c:p2:6:e2c812e79eec)",
+      "pdf_page": 2,
+      "printed_page": "2 of 24",
+      "summary": "wind turbines and production systems [ 20–23] and in hydraulic and oil pumps [ 24,25],"
+    },
+    {
+      "section": "7",
+      "heading": "PDF p. 2: 1. Introduction (86ddcc28530c9a2c:p2:7:4eebf4832299)",
+      "pdf_page": 2,
+      "printed_page": "2 of 24",
+      "summary": "and multivariate statistics of spectral vibration features have been used to identify and quantify hydraulic-system faults [26,27]; neural networks [28] and hidden semi-Markov models [29] have also been applied. For pumps specifically, SVMs were used with empirical mode decomposition and particle-swarm optimisation to predict remaining life from the leakage flow caused by valve-plate wear [ 30], with chaos features to separate slipper loss from valve-plate wear [31], and with a directed-acyclic-graph structure for five fault conditions of a hydraulic system [32]; more recently, an improved sparse SVM integrated feature selection into the detection of piston wear from forty vibration features [33]. PCA has been used to compress such feature sets and to detect pump faults [ 2,34]. On the test bench used in the present study, Maradey Lázaro and Borrás Pinilla classified valve- plate wear with wavelet features and artificial neural networks [ 35,36]. Konieczny and co-workers classified the wear state of a positive-displacement pump with a k-nearest- neighbour classifier, using wear produced naturally by many hours of operation with oil of a reduced cleanliness class and checking the classifier on measurements not used for training [37]. This line works with small data sets, and its features can be inspected, but the"
+    },
+    {
+      "section": "8",
+      "heading": "PDF p. 3: 1. Introduction (86ddcc28530c9a2c:p3:8:c3a86ad8cf00)",
+      "pdf_page": 3,
+      "printed_page": "3 of 24",
+      "summary": "features and their selection are tuned to one rig, and the reported accuracies are often obtained on test sets drawn from the same acquisition as the training data. Deep learning. The third line learns the features directly from the signals. Convolu- tional networks applied to time–frequency images of the vibration, pressure and sound of a hydraulic piston pump identified several fault types [38]; tuning their hyperparameters by Bayesian optimisation [39,40] gave more than 98% accuracy on five typical conditions of an axial piston pump [40]. Deep networks have also been applied to the wear state of a positive-displacement pump [41], and a physics-informed network predicts the pump flow ripple as a health indicator [42]. These models remove the manual design of features and reach high accuracy, but they need large labelled data sets, are harder to interpret, and are usually trained and tested on data from the same rig, operating conditions and acquisition sessions [43]. Transfer learning and multi-source frameworks. The fourth line addresses the depen- dence on the operating conditions and on the amount of labelled data. Domain-adversarial transfer learning adapts a pump-fault model to new operating conditions [ 44,45]. Out- side hydraulic pumps, multi-source and cross-sensor frameworks have been designed with the same aims: a three-level fusion strategy for the diagnosis of ship motors [ 46],"
+    },
+    {
+      "section": "9",
+      "heading": "PDF p. 3: 1. Introduction (86ddcc28530c9a2c:p3:9:59ab5e350da1)",
+      "pdf_page": 3,
+      "printed_page": "3 of 24",
+      "summary": "cross-sensor self-contrastive learning for the fault detection of locomotive motors when labels are scarce [ 47], and a dual-correlation graph knowledge-distillation network for data-driven bearing prognostics [48]. These frameworks are the most general, but also the most demanding in data and complexity. Taken together, these studies show that accuracy has increased as features and models have become richer, but three questions have received much less attention. The first is whether a model can grade the severity of a single, well-characterised fault, rather than tell fault types apart. The second is which sensors are actually needed for that fault, which matters because every added sensor raises the cost of a monitoring system. The third is how much of a reported accuracy is retained when the test data differ from the training data. A test on measurements taken after training is reported by Konieczny et al. [37], and gener- alisation across operating conditions is the aim of the transfer-learningstudies [44,45]; a test on a wear state absent from training is, to our knowledge, not reported for the classification of pump wear. A related, more basic problem concerns how accuracy is estimated. When the train- ing and test sets are drawn from the same recordings—or from overlapping segments of them—the reported accuracy can be optimistic, because the classifier can exploit the fin- gerprint of each recording rather than the fault itself; this form of data leakage has been"
+    },
+    {
+      "section": "10",
+      "heading": "PDF p. 3: 1. Introduction (86ddcc28530c9a2c:p3:10:c4483eb865ff)",
+      "pdf_page": 3,
+      "printed_page": "3 of 24",
+      "summary": "documented in bearing-fault benchmarks [49] and across machine-learning-based science [50]. This paper addresses the three questions for valve-plate wear of an axial piston pump. The methods used here—statistical features, principal component analysis (PCA) and a multiclass SVM—are standard, and the focus of the work is on how their results are validated. Using the experimental dataset of Refs. [51,52] (a companion study applied PCA and silhouette analysis to the same fault [53]), we evaluate the same features and classifiers under protocols of increasing difficulty: (i) a record-level, repeated cross-validation within the acquisition campaign, with nested hyperparameter selection, confidence intervals and per-class metrics; (ii) a leave-one-condition-out (LOCO) protocol in which a whole wear state is absent from training, for both a binary decision and a continuous estimate of volumetric efficiency; (iii) a transfer between the two recorded operating points, with and without operating-point normalisation; and (iv) a chronological split within each wear state. The contributions are: (a) a quantitative separation between what these data support as within-campaign separability and what generalises to an unseen wear state; (b) a physical explanation of that separation in terms of the pump’s precharge circuit; and (c) a comparison"
+    },
+    {
+      "section": "11",
+      "heading": "PDF p. 4: 1. Introduction (86ddcc28530c9a2c:p4:11:660ba3af33a1)",
+      "pdf_page": 4,
+      "printed_page": "4 of 24",
+      "summary": "of pressure, flow and vibration at four pickup positions that identifies a minimal sensor set for this fault. The analysis is limited to a single acquisition campaign, induced wear and two operating points, and the conclusions are stated within that scope. The rest of the paper describes the theoretical background (Section 2), the test bench and the data (Section 3), the results (Section 4), their discussion (Section 5) and the conclusions (Section 6)."
+    },
+    {
+      "section": "12",
+      "heading": "PDF p. 4: 2. Theoretical Background (86ddcc28530c9a2c:p4:12:863e5882d8e7)",
+      "pdf_page": 4,
+      "printed_page": "4 of 24",
+      "summary": "2. Theoretical Background"
+    },
+    {
+      "section": "13",
+      "heading": "PDF p. 4: 2.1. Principal Component Analysis (86ddcc28530c9a2c:p4:13:697501594c5d)",
+      "pdf_page": 4,
+      "printed_page": "4 of 24",
+      "summary": "2.1. Principal Component Analysis PCA re-expresses a set of correlated features as an ordered sequence of uncorrelated linear combinations—the principal components—each capturing as much of the remaining variance as possible [54]. Working on the standardised feature matrix (every column at zero mean and unit variance, using the training statistics), the components are the eigenvectors"
+    },
+    {
+      "section": "14",
+      "heading": "PDF p. 4: 2.1. Principal Component Analysis (86ddcc28530c9a2c:p4:14:47fca2e85b08)",
+      "pdf_page": 4,
+      "printed_page": "4 of 24",
+      "summary": "of the feature covariance matrix ordered by decreasing eigenvalue λi. Retaining the first a"
+    },
+    {
+      "section": "15",
+      "heading": "PDF p. 4: 2.1. Principal Component Analysis (86ddcc28530c9a2c:p4:15:5c4620f970b0)",
+      "pdf_page": 4,
+      "printed_page": "4 of 24",
+      "summary": "components, chosen so that"
+    },
+    {
+      "section": "16",
+      "heading": "PDF p. 4: 2.1. Principal Component Analysis (86ddcc28530c9a2c:p4:16:9b81ab269c2e)",
+      "pdf_page": 4,
+      "printed_page": "4 of 24",
+      "summary": "∑a"
+    },
+    {
+      "section": "17",
+      "heading": "PDF p. 4: 2.1. Principal Component Analysis (86ddcc28530c9a2c:p4:17:47bafd21c4ff)",
+      "pdf_page": 4,
+      "printed_page": "4 of 24",
+      "summary": "i=1 λi"
+    },
+    {
+      "section": "18",
+      "heading": "PDF p. 4: 2.1. Principal Component Analysis (86ddcc28530c9a2c:p4:18:d9480d1bf37e)",
+      "pdf_page": 4,
+      "printed_page": "4 of 24",
+      "summary": "∑m"
+    },
+    {
+      "section": "19",
+      "heading": "PDF p. 4: 2.1. Principal Component Analysis (86ddcc28530c9a2c:p4:19:47bafd21c4ff)",
+      "pdf_page": 4,
+      "printed_page": "4 of 24",
+      "summary": "i=1 λi"
+    },
+    {
+      "section": "20",
+      "heading": "PDF p. 4: 2.1. Principal Component Analysis (86ddcc28530c9a2c:p4:20:622cb776f700)",
+      "pdf_page": 4,
+      "printed_page": "4 of 24",
+      "summary": "≥ τ (1)"
+    },
+    {
+      "section": "21",
+      "heading": "PDF p. 4: 2.1. Principal Component Analysis (86ddcc28530c9a2c:p4:21:bbf492b6c296)",
+      "pdf_page": 4,
+      "printed_page": "4 of 24",
+      "summary": "with m the number of features and τ a target fraction of retained variance, projects each"
+    },
+    {
+      "section": "22",
+      "heading": "PDF p. 4: 2.1. Principal Component Analysis (86ddcc28530c9a2c:p4:22:f935927221d2)",
+      "pdf_page": 4,
+      "printed_page": "4 of 24",
+      "summary": "observation onto an a-dimensional subspace. Two uses are made of this projection here: a two-component version for visualising how the wear conditions are arranged in feature"
+    },
+    {
+      "section": "23",
+      "heading": "PDF p. 4: 2.1. Principal Component Analysis (86ddcc28530c9a2c:p4:23:29d6fdf168d2)",
+      "pdf_page": 4,
+      "printed_page": "4 of 24",
+      "summary": "space, and a reduction of the feature vector before the classifier, evaluated forτ between"
+    },
+    {
+      "section": "24",
+      "heading": "PDF p. 4: 2.1. Principal Component Analysis (86ddcc28530c9a2c:p4:24:109ba66e5d41)",
+      "pdf_page": 4,
+      "printed_page": "4 of 24",
+      "summary": "0.5 and 0.99. Since the components are built with no reference to the class labels, PCA may concentrate the discriminative signal or, when that signal lies along low-variance directions, discard it [34,55]. Kernel PCA (KPCA) extends the method to nonlinear structure: the eigen- decomposition is applied to a centred kernel matrix K(xi, xj) instead of the covariance matrix, so that the components are principal directions in the feature space induced by the kernel [55]; it is also unsupervised."
+    },
+    {
+      "section": "25",
+      "heading": "PDF p. 4: 2.2. Support Vector Machines (86ddcc28530c9a2c:p4:25:59def8b0ca24)",
+      "pdf_page": 4,
+      "printed_page": "4 of 24",
+      "summary": "2.2. Support Vector Machines"
+    },
+    {
+      "section": "26",
+      "heading": "PDF p. 4: 2.2. Support Vector Machines (86ddcc28530c9a2c:p4:26:b0ccce24a9a7)",
+      "pdf_page": 4,
+      "printed_page": "4 of 24",
+      "summary": "An SVM [ 56] is a supervised classifier that, for a training set {(xi, yi)} with"
+    },
+    {
+      "section": "27",
+      "heading": "PDF p. 4: 2.2. Support Vector Machines (86ddcc28530c9a2c:p4:27:e410ab4aa76a)",
+      "pdf_page": 4,
+      "printed_page": "4 of 24",
+      "summary": "yi ∈ {−1, +1}, builds the hyperplane (w · x) +b = 0 that maximises the margin between"
+    },
+    {
+      "section": "28",
+      "heading": "PDF p. 4: 2.2. Support Vector Machines (86ddcc28530c9a2c:p4:28:70b975a88ce5)",
+      "pdf_page": 4,
+      "printed_page": "4 of 24",
+      "summary": "the classes (Figure 1). The margin is 1/∥w∥, so the optimal hyperplane solves"
+    },
+    {
+      "section": "29",
+      "heading": "PDF p. 4: 2.2. Support Vector Machines (86ddcc28530c9a2c:p4:29:33902dcb8cd1)",
+      "pdf_page": 4,
+      "printed_page": "4 of 24",
+      "summary": "min 1 2 ∥w∥2 s.t. yi (w · xi) +b"
+    },
+    {
+      "section": "30",
+      "heading": "PDF p. 4: 2.2. Support Vector Machines (86ddcc28530c9a2c:p4:30:1a3480fa23a7)",
+      "pdf_page": 4,
+      "printed_page": "4 of 24",
+      "summary": "≥ 1 ∀i. (2)"
+    },
+    {
+      "section": "31",
+      "heading": "PDF p. 4: 2.2. Support Vector Machines (86ddcc28530c9a2c:p4:31:38ab4c8c851b)",
+      "pdf_page": 4,
+      "printed_page": "4 of 24",
+      "summary": "H0 : (w·x) +b= 0"
+    },
+    {
+      "section": "32",
+      "heading": "PDF p. 4: 2.2. Support Vector Machines (86ddcc28530c9a2c:p4:32:24f82aff5f64)",
+      "pdf_page": 4,
+      "printed_page": "4 of 24",
+      "summary": "H1 : (w·x) +b= +1"
+    },
+    {
+      "section": "33",
+      "heading": "PDF p. 4: 2.2. Support Vector Machines (86ddcc28530c9a2c:p4:33:1b9b521faf30)",
+      "pdf_page": 4,
+      "printed_page": "4 of 24",
+      "summary": "H2 : (w·x) +b=−1"
+    },
+    {
+      "section": "34",
+      "heading": "PDF p. 4: 2.2. Support Vector Machines (86ddcc28530c9a2c:p4:34:6c722f8ddc0d)",
+      "pdf_page": 4,
+      "printed_page": "4 of 24",
+      "summary": "b/∥w∥ w"
+    },
+    {
+      "section": "35",
+      "heading": "PDF p. 4: 2.2. Support Vector Machines (86ddcc28530c9a2c:p4:35:d35313dcdee6)",
+      "pdf_page": 4,
+      "printed_page": "4 of 24",
+      "summary": "d= 1/∥w∥"
+    },
+    {
+      "section": "36",
+      "heading": "PDF p. 4: 2.2. Support Vector Machines (86ddcc28530c9a2c:p4:36:4ec9ca042508)",
+      "pdf_page": 4,
+      "printed_page": "4 of 24",
+      "summary": "support vectors support vectors"
+    },
+    {
+      "section": "37",
+      "heading": "PDF p. 4: 2.2. Support Vector Machines (86ddcc28530c9a2c:p4:37:f3ee15e1b247)",
+      "pdf_page": 4,
+      "printed_page": "4 of 24",
+      "summary": "Figure 1. Optimal hyperplane and margin maximisation for a two-class SVM."
+    },
+    {
+      "section": "38",
+      "heading": "PDF p. 4: 2.2. Support Vector Machines (86ddcc28530c9a2c:p4:38:5facb793fb40)",
+      "pdf_page": 4,
+      "printed_page": "4 of 24",
+      "summary": "Introducing Lagrange multipliers αi ≥ 0 and a penalty C for margin violations leads"
+    },
+    {
+      "section": "39",
+      "heading": "PDF p. 4: 2.2. Support Vector Machines (86ddcc28530c9a2c:p4:39:e3079add9b81)",
+      "pdf_page": 4,
+      "printed_page": "4 of 24",
+      "summary": "to the dual problem, whose solution gives the decision function"
+    },
+    {
+      "section": "40",
+      "heading": "PDF p. 4: 2.2. Support Vector Machines (86ddcc28530c9a2c:p4:40:57377519a96c)",
+      "pdf_page": 4,
+      "printed_page": "4 of 24",
+      "summary": "f (x) =sign"
+    },
+    {
+      "section": "41",
+      "heading": "PDF p. 4: 2.2. Support Vector Machines (86ddcc28530c9a2c:p4:41:b063efe789a3)",
+      "pdf_page": 4,
+      "printed_page": "4 of 24",
+      "summary": "∑i αiyi (xi · x) +b"
+    },
+    {
+      "section": "42",
+      "heading": "PDF p. 4: 2.2. Support Vector Machines (86ddcc28530c9a2c:p4:42:722bda7732f4)",
+      "pdf_page": 4,
+      "printed_page": "4 of 24",
+      "summary": ", (3)"
+    },
+    {
+      "section": "43",
+      "heading": "PDF p. 5: 2.2. Support Vector Machines (86ddcc28530c9a2c:p5:43:badd08438a4a)",
+      "pdf_page": 5,
+      "printed_page": "5 of 24",
+      "summary": "in which only the samples with αi > 0—the support vectors—take part. For non-linearly-"
+    },
+    {
+      "section": "44",
+      "heading": "PDF p. 5: 2.2. Support Vector Machines (86ddcc28530c9a2c:p5:44:851b41686270)",
+      "pdf_page": 5,
+      "printed_page": "5 of 24",
+      "summary": "separable data, the dot product is replaced by a kernelK(xi, xj) = φ(xi)⊤φ(xj) that performs"
+    },
+    {
+      "section": "45",
+      "heading": "PDF p. 5: 2.2. Support Vector Machines (86ddcc28530c9a2c:p5:45:6aab7270a3c1)",
+      "pdf_page": 5,
+      "printed_page": "5 of 24",
+      "summary": "the mapping and the inner product in one step (Figure 2),"
+    },
+    {
+      "section": "46",
+      "heading": "PDF p. 5: 2.2. Support Vector Machines (86ddcc28530c9a2c:p5:46:57377519a96c)",
+      "pdf_page": 5,
+      "printed_page": "5 of 24",
+      "summary": "f (x) =sign"
+    },
+    {
+      "section": "47",
+      "heading": "PDF p. 5: 2.2. Support Vector Machines (86ddcc28530c9a2c:p5:47:f918d382fc55)",
+      "pdf_page": 5,
+      "printed_page": "5 of 24",
+      "summary": "∑i αiyi K(xi, x) +b"
+    },
+    {
+      "section": "48",
+      "heading": "PDF p. 5: 2.2. Support Vector Machines (86ddcc28530c9a2c:p5:48:cd6567112c52)",
+      "pdf_page": 5,
+      "printed_page": "5 of 24",
+      "summary": ". (4) Input spaceX"
+    },
+    {
+      "section": "49",
+      "heading": "PDF p. 5: 2.2. Support Vector Machines (86ddcc28530c9a2c:p5:49:be637d59e8de)",
+      "pdf_page": 5,
+      "printed_page": "5 of 24",
+      "summary": "φ(·)"
+    },
+    {
+      "section": "50",
+      "heading": "PDF p. 5: 2.2. Support Vector Machines (86ddcc28530c9a2c:p5:50:d75b8aa7fb7f)",
+      "pdf_page": 5,
+      "printed_page": "5 of 24",
+      "summary": "Feature spaceH"
+    },
+    {
+      "section": "51",
+      "heading": "PDF p. 5: 2.2. Support Vector Machines (86ddcc28530c9a2c:p5:51:f3bac0f2aa73)",
+      "pdf_page": 5,
+      "printed_page": "5 of 24",
+      "summary": "Figure 2. A kernel maps the data into a space where the classes become linearly separable."
+    },
+    {
+      "section": "52",
+      "heading": "PDF p. 5: 2.2. Support Vector Machines (86ddcc28530c9a2c:p5:52:bb5deca39225)",
+      "pdf_page": 5,
+      "printed_page": "5 of 24",
+      "summary": "The kernels compared here are the linear K = x⊤"
+    },
+    {
+      "section": "53",
+      "heading": "PDF p. 5: 2.2. Support Vector Machines (86ddcc28530c9a2c:p5:53:d13c034753bb)",
+      "pdf_page": 5,
+      "printed_page": "5 of 24",
+      "summary": "i xj and the radial basis function (RBF)"
+    },
+    {
+      "section": "54",
+      "heading": "PDF p. 5: 2.2. Support Vector Machines (86ddcc28530c9a2c:p5:54:174dbd86bcfe)",
+      "pdf_page": 5,
+      "printed_page": "5 of 24",
+      "summary": "K = exp(−γ∥xi − xj∥2), with γ a width parameter."
+    },
+    {
+      "section": "55",
+      "heading": "PDF p. 5: 2.2. Support Vector Machines (86ddcc28530c9a2c:p5:55:71d0e6c62cbb)",
+      "pdf_page": 5,
+      "printed_page": "5 of 24",
+      "summary": "A multiclass SVM combines several binary classifiers. In the one-against-all strategy, a k-class problem is split into k binary problems (each class against the rest) and a new"
+    },
+    {
+      "section": "56",
+      "heading": "PDF p. 5: 2.2. Support Vector Machines (86ddcc28530c9a2c:p5:56:94de4fad292b)",
+      "pdf_page": 5,
+      "printed_page": "5 of 24",
+      "summary": "sample is assigned to the class whose classifier gives the largest margin (Figure 3a). In the"
+    },
+    {
+      "section": "57",
+      "heading": "PDF p. 5: 2.2. Support Vector Machines (86ddcc28530c9a2c:p5:57:b5a04bf4a11f)",
+      "pdf_page": 5,
+      "printed_page": "5 of 24",
+      "summary": "one-against-one strategy, k(k − 1)/2 classifiers are trained on pairs of classes and the class is decided by voting; the directed-acyclic-graph variant organises these classifiers in a"
+    },
+    {
+      "section": "58",
+      "heading": "PDF p. 5: 2.2. Support Vector Machines (86ddcc28530c9a2c:p5:58:69c8d2967c46)",
+      "pdf_page": 5,
+      "printed_page": "5 of 24",
+      "summary": "decision graph to avoid unclassifiable regions [ 57,58] (Figure 3b). The implementation"
+    },
+    {
+      "section": "59",
+      "heading": "PDF p. 5: 2.2. Support Vector Machines (86ddcc28530c9a2c:p5:59:50803236bc90)",
+      "pdf_page": 5,
+      "printed_page": "5 of 24",
+      "summary": "used here is the error-correcting-output-codes multiclass wrapper of MATLAB R2025a with one-against-one coding. SVM 1 SVM 2 SVM 3 SVMk−1 Class 1 Class 2 Class 3 Classk−1 Classk (a) 1|3"
+    },
+    {
+      "section": "60",
+      "heading": "PDF p. 5: 2.2. Support Vector Machines (86ddcc28530c9a2c:p5:60:d5c4480fd031)",
+      "pdf_page": 5,
+      "printed_page": "5 of 24",
+      "summary": "1|2 2|3"
+    },
+    {
+      "section": "61",
+      "heading": "PDF p. 5: 2.2. Support Vector Machines (86ddcc28530c9a2c:p5:61:c72ae12832cd)",
+      "pdf_page": 5,
+      "printed_page": "5 of 24",
+      "summary": "class 1 class 2 class 3 (b)"
+    },
+    {
+      "section": "62",
+      "heading": "PDF p. 5: 2.2. Support Vector Machines (86ddcc28530c9a2c:p5:62:f7ef0f55ba56)",
+      "pdf_page": 5,
+      "printed_page": "5 of 24",
+      "summary": "Figure 3. Multiclass SVM structures: (a) one-against-all cascade; (b) directed-acyclic-graph decision"
+    },
+    {
+      "section": "63",
+      "heading": "PDF p. 5: 2.2. Support Vector Machines (86ddcc28530c9a2c:p5:63:6670bc33be1a)",
+      "pdf_page": 5,
+      "printed_page": "5 of 24",
+      "summary": "structure for three classes."
+    },
+    {
+      "section": "64",
+      "heading": "PDF p. 5: 3. Materials and Methods (86ddcc28530c9a2c:p5:64:fe46959e752a)",
+      "pdf_page": 5,
+      "printed_page": "5 of 24",
+      "summary": "3. Materials and Methods"
+    },
+    {
+      "section": "65",
+      "heading": "PDF p. 5: 3.1. Test Bench and Instrumentation (86ddcc28530c9a2c:p5:65:f3a550308746)",
+      "pdf_page": 5,
+      "printed_page": "5 of 24",
+      "summary": "3.1. Test Bench and Instrumentation The experiments were carried out on a hydraulic test bench built by the Dicbot research group at the Universidad Industrial de Santander for pump-fault characterisation"
+    },
+    {
+      "section": "66",
+      "heading": "PDF p. 6: 3.1. Test Bench and Instrumentation (86ddcc28530c9a2c:p6:66:c3e35fa549ca)",
+      "pdf_page": 6,
+      "printed_page": "6 of 24",
+      "summary": "studies [51]. The bench (Figure 4) drives an Eaton series 54 variable-displacement axial"
+    },
+    {
+      "section": "67",
+      "heading": "PDF p. 6: 3.1. Test Bench and Instrumentation (86ddcc28530c9a2c:p6:67:ae6ec25ca225)",
+      "pdf_page": 6,
+      "printed_page": "6 of 24",
+      "summary": "piston pump with an electric motor at 1200 rpm. A loading manifold with two crossed relief valves imposes the hydraulic load; the relief setting was fixed at a nominal 700 psi for the loaded tests, so that between tests, the only intended variable is the condition of the valve/bearing plate. (a) (b)"
+    },
+    {
+      "section": "68",
+      "heading": "PDF p. 6: 3.1. Test Bench and Instrumentation (86ddcc28530c9a2c:p6:68:ea1c3e7895bc)",
+      "pdf_page": 6,
+      "printed_page": "6 of 24",
+      "summary": "Figure 4. Test bench used for the experiments: (a) real bench; (b) hydraulic schematic."
+    },
+    {
+      "section": "69",
+      "heading": "PDF p. 6: 3.1. Test Bench and Instrumentation (86ddcc28530c9a2c:p6:69:190579334d16)",
+      "pdf_page": 6,
+      "printed_page": "6 of 24",
+      "summary": "The instrumentation is: • outlet (port A) pressure: ECO-1 transmitter (WIKA, Klingenberg, Germany),1–3000 psi,"
+    },
+    {
+      "section": "70",
+      "heading": "PDF p. 6: 3.1. Test Bench and Instrumentation (86ddcc28530c9a2c:p6:70:4d86da5057b5)",
+      "pdf_page": 6,
+      "printed_page": "6 of 24",
+      "summary": "0–10 V output (calibrated on the bench, R2 = 0.9999);"
+    },
+    {
+      "section": "71",
+      "heading": "PDF p. 6: 3.1. Test Bench and Instrumentation (86ddcc28530c9a2c:p6:71:ffe15e1f0a3a)",
+      "pdf_page": 6,
+      "printed_page": "6 of 24",
+      "summary": "• precharge pressure: MSP-300 series transducer (Measurement Specialties, Hampton,"
+    },
+    {
+      "section": "72",
+      "heading": "PDF p. 6: 3.1. Test Bench and Instrumentation (86ddcc28530c9a2c:p6:72:99d881b2b57d)",
+      "pdf_page": 6,
+      "printed_page": "6 of 24",
+      "summary": "VA, USA), 1–2500 psi, 0.5–4.5 V output, with an industrial signal-conditioning board"
+    },
+    {
+      "section": "73",
+      "heading": "PDF p. 6: 3.1. Test Bench and Instrumentation (86ddcc28530c9a2c:p6:73:247b8bfeeb07)",
+      "pdf_page": 6,
+      "printed_page": "6 of 24",
+      "summary": "(R2 = 0.9999);"
+    },
+    {
+      "section": "74",
+      "heading": "PDF p. 6: 3.1. Test Bench and Instrumentation (86ddcc28530c9a2c:p6:74:3342d886ac89)",
+      "pdf_page": 6,
+      "printed_page": "6 of 24",
+      "summary": "• leakage (case-drain) flow: FM-8 turbine flowmeter (Flowmetrics, Chatsworth, CA, USA), 1 2”, 1–10 gpm, pulse output; • housing vibration: 352C33 accelerometer (PCB Piezotronics, Depew, NY , USA) (100 mV/g,"
+    },
+    {
+      "section": "75",
+      "heading": "PDF p. 6: 3.1. Test Bench and Instrumentation (86ddcc28530c9a2c:p6:75:68992c8eb7db)",
+      "pdf_page": 6,
+      "printed_page": "6 of 24",
+      "summary": "0.3–15,000 Hz, resonance>50 kHz), moved between four measurement points (Figure 5):"
+    },
+    {
+      "section": "76",
+      "heading": "PDF p. 6: 3.1. Test Bench and Instrumentation (86ddcc28530c9a2c:p6:76:a1de560c6e81)",
+      "pdf_page": 6,
+      "printed_page": "6 of 24",
+      "summary": "(1) piston barrel, (2)–(3) over the bearing/valve plates, (4) precharge pump."
+    },
+    {
+      "section": "77",
+      "heading": "PDF p. 6: 3.1. Test Bench and Instrumentation (86ddcc28530c9a2c:p6:77:6ddf954f86be)",
+      "pdf_page": 6,
+      "printed_page": "6 of 24",
+      "summary": "Figure 5. Vibration measurement points on the pump housing: (1) piston barrel, (2)–(3) over the"
+    },
+    {
+      "section": "78",
+      "heading": "PDF p. 6: 3.1. Test Bench and Instrumentation (86ddcc28530c9a2c:p6:78:53211f1585ba)",
+      "pdf_page": 6,
+      "printed_page": "6 of 24",
+      "summary": "bearing and valve plates, (4) precharge pump. Signals were acquired with an USB-6215 module (National Instruments, Austin, TX,"
+    },
+    {
+      "section": "79",
+      "heading": "PDF p. 6: 3.1. Test Bench and Instrumentation (86ddcc28530c9a2c:p6:79:8364bdd2dbe8)",
+      "pdf_page": 6,
+      "printed_page": "6 of 24",
+      "summary": "USA) (16-bit, up to 400 kS/s,±10 V) for pressure and flow and an USB-9234 dynamic-signal"
+    },
+    {
+      "section": "80",
+      "heading": "PDF p. 6: 3.1. Test Bench and Instrumentation (86ddcc28530c9a2c:p6:80:9f539f3cf071)",
+      "pdf_page": 6,
+      "printed_page": "6 of 24",
+      "summary": "module (National Instruments) (24-bit, ±5 V , anti-aliasing filters) in an NI USB-9162 carrier"
+    },
+    {
+      "section": "81",
+      "heading": "PDF p. 7: 3.1. Test Bench and Instrumentation (86ddcc28530c9a2c:p7:81:b2772fe84b57)",
+      "pdf_page": 7,
+      "printed_page": "7 of 24",
+      "summary": "for vibration, and recorded with a LabVIEW 2013 application. The sampling rate was 100 kS/s for pressure and flow and 50 kS/s for vibration."
+    },
+    {
+      "section": "82",
+      "heading": "PDF p. 7: 3.2. Wear Conditions (86ddcc28530c9a2c:p7:82:6aad030a092f)",
+      "pdf_page": 7,
+      "printed_page": "7 of 24",
+      "summary": "3.2. Wear Conditions The loss-of-volumetric-efficiency fault was induced by machining the steel valve plate and the bronze bearing plate, using deep lapping with abrasive paper (grits 120 to 600)"
+    },
+    {
+      "section": "83",
+      "heading": "PDF p. 7: 3.2. Wear Conditions (86ddcc28530c9a2c:p7:83:92e2cba01243)",
+      "pdf_page": 7,
+      "printed_page": "7 of 24",
+      "summary": "and turning on a lathe, until a target efficiency was reached [ 51] (Figure 6). Because the"
+    },
+    {
+      "section": "84",
+      "heading": "PDF p. 7: 3.2. Wear Conditions (86ddcc28530c9a2c:p7:84:de21c0544ef0)",
+      "pdf_page": 7,
+      "printed_page": "7 of 24",
+      "summary": "delivered flow of this pump is not measurable on the bench, the volumetric efficiency of each condition was not measured directly: the original study estimated it indirectly from the increase of the case-drain (leakage) flow and reports it as an approximate value, each"
+    },
+    {
+      "section": "85",
+      "heading": "PDF p. 7: 3.2. Wear Conditions (86ddcc28530c9a2c:p7:85:6e850a2fd698)",
+      "pdf_page": 7,
+      "printed_page": "7 of 24",
+      "summary": "condition being targeted at an efficiency band (C1 95–90%, C2 90–85%, C3 85–80%, C4"
+    },
+    {
+      "section": "86",
+      "heading": "PDF p. 7: 3.2. Wear Conditions (86ddcc28530c9a2c:p7:86:b90e376f2941)",
+      "pdf_page": 7,
+      "printed_page": "7 of 24",
+      "summary": "80–75%, C5 75–65%) [51]; no uncertainty was quantified for these estimates. The average"
+    },
+    {
+      "section": "87",
+      "heading": "PDF p. 7: 3.2. Wear Conditions (86ddcc28530c9a2c:p7:87:a01ac7cac94b)",
+      "pdf_page": 7,
+      "printed_page": "7 of 24",
+      "summary": "roughness Ra of both plates was also measured (SJ-210 profilometer (Mitutoyo, Kawasaki, Japan), eight traces per plate) to follow the machining, but it does not increase monotonically"
+    },
+    {
+      "section": "88",
+      "heading": "PDF p. 7: 3.2. Wear Conditions (86ddcc28530c9a2c:p7:88:c2f30d95ff9d)",
+      "pdf_page": 7,
+      "printed_page": "7 of 24",
+      "summary": "with wear—the valve plate of C4, for instance, has the same Ra (0.213 μm) as that of C1,"
+    },
+    {
+      "section": "89",
+      "heading": "PDF p. 7: 3.2. Wear Conditions (86ddcc28530c9a2c:p7:89:1e5779a55955)",
+      "pdf_page": 7,
+      "printed_page": "7 of 24",
+      "summary": "and C4 and C5 share the same bearing-plate Ra (2.031 μm) [51]—which indicates that the"
+    },
+    {
+      "section": "90",
+      "heading": "PDF p. 7: 3.2. Wear Conditions (86ddcc28530c9a2c:p7:90:f6873650d7e0)",
+      "pdf_page": 7,
+      "printed_page": "7 of 24",
+      "summary": "conditions were produced by different combinations of machined and reused plates rather than by the progressive wear of a single pair. For this reason, roughness cannot serve as an independent check of the efficiency labels. Five conditions were retained for the present analysis, from a nearly new plate to severe wear; a sixth condition prepared with scrapped plates was discarded by the original study because its pressures were not stationary during acquisition, and it is not used here."
+    },
+    {
+      "section": "91",
+      "heading": "PDF p. 7: 3.2. Wear Conditions (86ddcc28530c9a2c:p7:91:feb07886dd99)",
+      "pdf_page": 7,
+      "printed_page": "7 of 24",
+      "summary": "Figure 6. Valve and bearing plates of the pump, and the deep lapping and lathe turning used to"
+    },
+    {
+      "section": "92",
+      "heading": "PDF p. 7: 3.2. Wear Conditions (86ddcc28530c9a2c:p7:92:38dd8b0fee06)",
+      "pdf_page": 7,
+      "printed_page": "7 of 24",
+      "summary": "machine them to the target efficiencies; the bottom row shows the resulting wear on a bearing plate."
+    },
+    {
+      "section": "93",
+      "heading": "PDF p. 7: 3.2. Wear Conditions (86ddcc28530c9a2c:p7:93:031f837b1a21)",
+      "pdf_page": 7,
+      "printed_page": "7 of 24",
+      "summary": "Table 1 lists, for each condition, the estimated volumetric efficiency and the campaign-"
+    },
+    {
+      "section": "94",
+      "heading": "PDF p. 7: 3.2. Wear Conditions (86ddcc28530c9a2c:p7:94:bbfaf3bc27a8)",
+      "pdf_page": 7,
+      "printed_page": "7 of 24",
+      "summary": "average outlet pressure PA, precharge pressure Pp and leakage flow Ql at the 700 psi operating point. The three quantities vary monotonically with efficiency; note that PA and Pp barely change across the first three conditions and then drop sharply at condition 4, a behaviour that is central to the results."
+    },
+    {
+      "section": "95",
+      "heading": "PDF p. 8: 3.2. Wear Conditions (86ddcc28530c9a2c:p8:95:b38608a05284)",
+      "pdf_page": 8,
+      "printed_page": "8 of 24",
+      "summary": "Table 1. Wear conditions and their measured hydraulic signature at the 700 psi operating point"
+    },
+    {
+      "section": "96",
+      "heading": "PDF p. 8: 3.2. Wear Conditions (86ddcc28530c9a2c:p8:96:581a32bfeb8a)",
+      "pdf_page": 8,
+      "printed_page": "8 of 24",
+      "summary": "(values after Ref. [51]). Cond. Volumetric Efficiency [%] PA [psi] Pp [psi] Ql [gpm]"
+    },
+    {
+      "section": "97",
+      "heading": "PDF p. 8: 3.2. Wear Conditions (86ddcc28530c9a2c:p8:97:6a590dcd21e2)",
+      "pdf_page": 8,
+      "printed_page": "8 of 24",
+      "summary": "C1 94.9 717 252 3.91"
+    },
+    {
+      "section": "98",
+      "heading": "PDF p. 8: 3.2. Wear Conditions (86ddcc28530c9a2c:p8:98:438102cd1b14)",
+      "pdf_page": 8,
+      "printed_page": "8 of 24",
+      "summary": "C2 90.1 712 249 4.02"
+    },
+    {
+      "section": "99",
+      "heading": "PDF p. 8: 3.2. Wear Conditions (86ddcc28530c9a2c:p8:99:5c6208370346)",
+      "pdf_page": 8,
+      "printed_page": "8 of 24",
+      "summary": "C3 84.6 707 240 4.14"
+    },
+    {
+      "section": "100",
+      "heading": "PDF p. 8: 3.2. Wear Conditions (86ddcc28530c9a2c:p8:100:cce3f8292701)",
+      "pdf_page": 8,
+      "printed_page": "8 of 24",
+      "summary": "C4 74.8 530 131 4.37"
+    },
+    {
+      "section": "101",
+      "heading": "PDF p. 8: 3.2. Wear Conditions (86ddcc28530c9a2c:p8:101:41af6e5c54ea)",
+      "pdf_page": 8,
+      "printed_page": "8 of 24",
+      "summary": "C5 69.5 484 101 4.49"
+    },
+    {
+      "section": "102",
+      "heading": "PDF p. 8: 3.3. Data Acquisition and Windowing (86ddcc28530c9a2c:p8:102:4f89b0b5f4de)",
+      "pdf_page": 8,
+      "printed_page": "8 of 24",
+      "summary": "3.3. Data Acquisition and Windowing For each condition, signals were recorded at two operating points: unloaded (neutral) and loaded (≈700 psi), following the protocol of the original study: the bench was run for"
+    },
+    {
+      "section": "103",
+      "heading": "PDF p. 8: 3.3. Data Acquisition and Windowing (86ddcc28530c9a2c:p8:103:9ee74f6d99e0)",
+      "pdf_page": 8,
+      "printed_page": "8 of 24",
+      "summary": "10–15 min before each acquisition until the oil reached the working range of 110 ± 10 ◦F"
+    },
+    {
+      "section": "104",
+      "heading": "PDF p. 8: 3.3. Data Acquisition and Windowing (86ddcc28530c9a2c:p8:104:45c9ae4d94ed)",
+      "pdf_page": 8,
+      "printed_page": "8 of 24",
+      "summary": "(43 ± 6 ◦C), monitored with the tank indicator, and about 15 records were taken per"
+    },
+    {
+      "section": "105",
+      "heading": "PDF p. 8: 3.3. Data Acquisition and Windowing (86ddcc28530c9a2c:p8:105:c55941051550)",
+      "pdf_page": 8,
+      "printed_page": "8 of 24",
+      "summary": "variable [51]. All the data were acquired in a single measurement campaign (22–25 February 2016, according to the time stamps embedded in the original file names), and each wear condition corresponds to one mounting of the pump."
+    },
+    {
+      "section": "106",
+      "heading": "PDF p. 8: 3.3. Data Acquisition and Windowing (86ddcc28530c9a2c:p8:106:ce9261d168a9)",
+      "pdf_page": 8,
+      "printed_page": "8 of 24",
+      "summary": "The dataset used here contains 15–18 pressure/flow records and 15–19 vibration"
+    },
+    {
+      "section": "107",
+      "heading": "PDF p. 8: 3.3. Data Acquisition and Windowing (86ddcc28530c9a2c:p8:107:0c195129e730)",
+      "pdf_page": 8,
+      "printed_page": "8 of 24",
+      "summary": "records per condition, operating point and pickup. Each record was split into non-overlapping windows: 16,384 samples ( ≈0.16 s) for pressure/flow and 8192 samples ( ≈0.16 s) for vibration, with at most 12 windows per record. One window is one observation. Records with non-finite samples were discarded."
+    },
+    {
+      "section": "108",
+      "heading": "PDF p. 8: 3.4. Feature Extraction (86ddcc28530c9a2c:p8:108:1cc8c7646c4f)",
+      "pdf_page": 8,
+      "printed_page": "8 of 24",
+      "summary": "3.4. Feature Extraction From every window of every signal, 21 features were computed—the same family of statistical descriptors used in the source MSc study [52]: • time domain (11): mean level, standard deviation, RMS, peak, peak-to-peak, skewness, kurtosis, and the crest, shape, impulse and clearance factors; • frequency domain (10, from a Welch periodogram): total power, spectral centroid,"
+    },
+    {
+      "section": "109",
+      "heading": "PDF p. 8: 3.4. Feature Extraction (86ddcc28530c9a2c:p8:109:d95eeffca98d)",
+      "pdf_page": 8,
+      "printed_page": "8 of 24",
+      "summary": "spectral spread, spectral kurtosis, the fractional power in the 0–2, 2–5, 5–10, 10–18 and"
+    },
+    {
+      "section": "110",
+      "heading": "PDF p. 8: 3.4. Feature Extraction (86ddcc28530c9a2c:p8:110:774a166fc7d7)",
+      "pdf_page": 8,
+      "printed_page": "8 of 24",
+      "summary": "18–25 kHz bands, and the dominant frequency. The mean level was taken on the raw window before removing the DC component; all other features were computed on the zero-mean window. Pressure observations thus"
+    },
+    {
+      "section": "111",
+      "heading": "PDF p. 8: 3.4. Feature Extraction (86ddcc28530c9a2c:p8:111:a15a4163d538)",
+      "pdf_page": 8,
+      "printed_page": "8 of 24",
+      "summary": "have 3 × 21 = 63 features (outlet pressure, precharge pressure, leakage flow) and vibration"
+    },
+    {
+      "section": "112",
+      "heading": "PDF p. 8: 3.4. Feature Extraction (86ddcc28530c9a2c:p8:112:6f3b426d2048)",
+      "pdf_page": 8,
+      "printed_page": "8 of 24",
+      "summary": "observations have 21 features per pickup."
+    },
+    {
+      "section": "113",
+      "heading": "PDF p. 8: 3.5. Dimensionality Reduction and Classification (86ddcc28530c9a2c:p8:113:7c8af117615e)",
+      "pdf_page": 8,
+      "printed_page": "8 of 24",
+      "summary": "3.5. Dimensionality Reduction and Classification Features were standardised with the mean and standard deviation of the training set of each fold. Classification used a multiclass SVM with one-against-one error-correcting output codes (MATLAB R2025a, fitcecoc) and two kernels: linear and radial basis func- tion (RBF). A random forest (200 trees) and a shallow neural network (two fully con- nected hidden layers of 20 and 10 units, 500 training iterations) were trained for compar- ison. Because the pressure and the vibration signals were acquired as separate records, an observation-level fusion of the two modalities was not possible; the pressure features (three channels) and the vibration features (per pickup, and the four pickups pooled) were therefore evaluated as separate feature groups. Hyperparameters. The SVM hyperparameters were selected by nested cross-validation [59]: inside each outer training set, a three-fold record-level inner cross-validation chose the box"
+    },
+    {
+      "section": "114",
+      "heading": "PDF p. 8: 3.5. Dimensionality Reduction and Classification (86ddcc28530c9a2c:p8:114:c4fc8b94142d)",
+      "pdf_page": 8,
+      "printed_page": "8 of 24",
+      "summary": "constraint C ∈ {10−2, 10−1, . . ., 103} for the linear kernel, and C ∈ {10−1, . . ., 103} together"
+    },
+    {
+      "section": "115",
+      "heading": "PDF p. 8: 3.5. Dimensionality Reduction and Classification (86ddcc28530c9a2c:p8:115:f5f506439680)",
+      "pdf_page": 8,
+      "printed_page": "8 of 24",
+      "summary": "with the kernel scale s ∈ {0.25, 0.5, 1, 2, 4} ×√m (m features; γ = 1/s2) for the RBF kernel;"
+    },
+    {
+      "section": "116",
+      "heading": "PDF p. 9: 3.5. Dimensionality Reduction and Classification (86ddcc28530c9a2c:p9:116:d21d6632032a)",
+      "pdf_page": 9,
+      "printed_page": "9 of 24",
+      "summary": "the outer test fold was never used for selection. The random forest and the neural network used the fixed settings above. For the LOCO, cross-operating-point, chronological and"
+    },
+    {
+      "section": "117",
+      "heading": "PDF p. 9: 3.5. Dimensionality Reduction and Classification (86ddcc28530c9a2c:p9:117:effcb61e1df6)",
+      "pdf_page": 9,
+      "printed_page": "9 of 24",
+      "summary": "dimensionality-reduction analyses, a linear SVM with C = 1 was used throughout, so that"
+    },
+    {
+      "section": "118",
+      "heading": "PDF p. 9: 3.5. Dimensionality Reduction and Classification (86ddcc28530c9a2c:p9:118:1d73bc7308c4)",
+      "pdf_page": 9,
+      "printed_page": "9 of 24",
+      "summary": "differences between protocols are not confounded with tuning. All random partitions use fixed seeds. Dimensionality reduction. Principal component analysis was used to visualise the arrangement of the wear conditions in feature space (Section 4). Its effect as a reduction step before the classifier was quantified by retaining the components that explain between 50% and 99% of the variance, and compared with a supervised projection, Fisher’s linear discriminant analysis (LDA) onto four dimensions. In addition, PCA and KPCA (Gaussian kernel, width set to the median squared distance between training observations) were compared for a fixed number of retained components (2–20), each followed by a linear and an RBF SVM. All projections were fitted on the training fold only (Section 5). Feature selection. No feature selection was applied in the main analyses: every classifier received the full set of 21 features per signal. To assess whether a smaller set would suffice, two filter rankings were computed inside each training fold—the one-way ANOVA F-score and minimum-redundancy maximum-relevance (mRMR)—and the linear SVM was retrained on the k best-ranked features, for increasing k."
+    },
+    {
+      "section": "119",
+      "heading": "PDF p. 9: 3.6. Validation Protocols (86ddcc28530c9a2c:p9:119:9ccf89258dd9)",
+      "pdf_page": 9,
+      "printed_page": "9 of 24",
+      "summary": "3.6. Validation Protocols Four protocols were used, of increasing difficulty:"
+    },
+    {
+      "section": "120",
+      "heading": "PDF p. 9: 1. Record-level repeated cross-validation. The records of each condition are assigned to (86ddcc28530c9a2c:p9:120:548b4d59f777)",
+      "pdf_page": 9,
+      "printed_page": "9 of 24",
+      "summary": "1. Record-level repeated cross-validation. The records of each condition are assigned to five folds (stratified by condition), so that all the windows of a record fall in the same fold; the procedure is repeated five times with different partitions (25 train/test splits). Accuracy is reported as the mean over the 25 splits with a 95% confidence interval computed with the variance correction of Nadeau and Bengio for overlapping training sets [60]; per-class precision, recall and F1 are computed from the pooled confusion matrix, and classifiers are compared with the corresponding corrected resampled t-test [60,61]. This measures within-campaign separability of the five wear levels."
+    },
+    {
+      "section": "121",
+      "heading": "PDF p. 9: 2. Leave-one-condition-out (LOCO). The model is trained on four wear conditions (86ddcc28530c9a2c:p9:121:ecb30762af98)",
+      "pdf_page": 9,
+      "printed_page": "9 of 24",
+      "summary": "2. Leave-one-condition-out (LOCO). The model is trained on four wear conditions and tested on the fifth, which it has never seen. Because a five-class label cannot be predicted for an unseen class, two LOCO targets are used: the binary decision “significant degradation” (volumetric efficiency below 80%, i.e., conditions C4–C5), and the volumetric efficiency itself, estimated as a continuous variable by support- vector and ridge regression. The sensitivity of the binary result to the position of the threshold is examined by moving it to the other band limits. This measures whether the model has learned a transferable property of the fault."
+    },
+    {
+      "section": "122",
+      "heading": "PDF p. 9: 3. Cross-operating-point. The model is trained on the loaded data and tested on the (86ddcc28530c9a2c:p9:122:9364c1e483b7)",
+      "pdf_page": 9,
+      "printed_page": "9 of 24",
+      "summary": "3. Cross-operating-point. The model is trained on the loaded data and tested on the unloaded data, and vice versa, first with the training-set standardisation and then with the features of each operating point standardised by the statistics of the healthy condition C1 recorded at that operating point; in the second case, the test is made on C2–C5, the C1 records of the test operating point being used only as reference. This measures sensitivity to the pump operating point."
+    },
+    {
+      "section": "123",
+      "heading": "PDF p. 9: 4. Chronological split. Within each condition, the records are ordered by acquisition (86ddcc28530c9a2c:p9:123:18c94b06f90b)",
+      "pdf_page": 9,
+      "printed_page": "9 of 24",
+      "summary": "4. Chronological split. Within each condition, the records are ordered by acquisition time; the first 70% are used for training and the last 30% for test. This is the closest available proxy for a later measurement of the same state, although all records of a condition were taken within minutes of each other."
+    },
+    {
+      "section": "124",
+      "heading": "PDF p. 10: 4. Results (86ddcc28530c9a2c:p10:124:62142059f88d)",
+      "pdf_page": 10,
+      "printed_page": "10 of 24",
+      "summary": "4. Results"
+    },
+    {
+      "section": "125",
+      "heading": "PDF p. 10: 4.1. Physical Signature of the Fault (86ddcc28530c9a2c:p10:125:36c4fc721302)",
+      "pdf_page": 10,
+      "printed_page": "10 of 24",
+      "summary": "4.1. Physical Signature of the Fault The loss of volumetric efficiency leaves an unambiguous signature in the slow variables"
+    },
+    {
+      "section": "126",
+      "heading": "PDF p. 10: 4.1. Physical Signature of the Fault (86ddcc28530c9a2c:p10:126:abe0084fec22)",
+      "pdf_page": 10,
+      "printed_page": "10 of 24",
+      "summary": "(Figure 7). As the efficiency falls from 94.9% to 69.5%, the outlet pressure that the pump"
+    },
+    {
+      "section": "127",
+      "heading": "PDF p. 10: 4.1. Physical Signature of the Fault (86ddcc28530c9a2c:p10:127:cbe62dba608b)",
+      "pdf_page": 10,
+      "printed_page": "10 of 24",
+      "summary": "can sustain against the fixed relief setting drops from 717 to 484 psi, the precharge pressure"
+    },
+    {
+      "section": "128",
+      "heading": "PDF p. 10: 4.1. Physical Signature of the Fault (86ddcc28530c9a2c:p10:128:bccb91033c57)",
+      "pdf_page": 10,
+      "printed_page": "10 of 24",
+      "summary": "from 252 to 101 psi, and the case-drain flow rises from 3.9 to 4.5 gpm. All three trends are"
+    },
+    {
+      "section": "129",
+      "heading": "PDF p. 10: 4.1. Physical Signature of the Fault (86ddcc28530c9a2c:p10:129:3e8688a44196)",
+      "pdf_page": 10,
+      "printed_page": "10 of 24",
+      "summary": "monotonic. The pressures change very little among C1, C2 and C3 (a spread of 10 psi in PA) and then fall abruptly at C4: the precharge pressure, whose nominal set point is 250 psi,"
+    },
+    {
+      "section": "130",
+      "heading": "PDF p. 10: 4.1. Physical Signature of the Fault (86ddcc28530c9a2c:p10:130:d5c6cf4ca5d8)",
+      "pdf_page": 10,
+      "printed_page": "10 of 24",
+      "summary": "is still near set point for C1–C3 (252–240 psi) and collapses for C4–C5 (131–101 psi). This"
+    },
+    {
+      "section": "131",
+      "heading": "PDF p. 10: 4.1. Physical Signature of the Fault (86ddcc28530c9a2c:p10:131:c70590752677)",
+      "pdf_page": 10,
+      "printed_page": "10 of 24",
+      "summary": "threshold behaviour—the pump either holds precharge or it does not—organises every result that follows. Volumetric efficiency [%] 708090100 Outlet pressure PA [psi] 450 500 550 600 650 700 750 (a) Volumetric efficiency [%] 708090100 Precharge pressure Pp [psi] 100 150 200 250 (b) Volumetric efficiency [%] 708090100 Leakage flow [gpm] 3.9 4 4.1 4.2 4.3 4.4 4.5 (c)"
+    },
+    {
+      "section": "132",
+      "heading": "PDF p. 10: 4.1. Physical Signature of the Fault (86ddcc28530c9a2c:p10:132:6552d205204b)",
+      "pdf_page": 10,
+      "printed_page": "10 of 24",
+      "summary": "Figure 7. Hydraulic signature of the fault at the 700 psi operating point: ( a) outlet pressure,"
+    },
+    {
+      "section": "133",
+      "heading": "PDF p. 10: 4.1. Physical Signature of the Fault (86ddcc28530c9a2c:p10:133:d85f9d8d3368)",
+      "pdf_page": 10,
+      "printed_page": "10 of 24",
+      "summary": "(b) precharge pressure and (c) leakage flow versus volumetric efficiency. The pressures are nearly constant for the three mildest wear states and then drop sharply."
+    },
+    {
+      "section": "134",
+      "heading": "PDF p. 10: 4.2. Effect on the Vibration Spectrum (86ddcc28530c9a2c:p10:134:79d1e8b998c4)",
+      "pdf_page": 10,
+      "printed_page": "10 of 24",
+      "summary": "4.2. Effect on the Vibration Spectrum The vibration measured over the bearing plate (pickup 2) at the loaded operating point"
+    },
+    {
+      "section": "135",
+      "heading": "PDF p. 10: 4.2. Effect on the Vibration Spectrum (86ddcc28530c9a2c:p10:135:ae69352fb6c2)",
+      "pdf_page": 10,
+      "printed_page": "10 of 24",
+      "summary": "concentrates its energy in a resonance band around 12–13 kHz (Figure 8), in agreement"
+    },
+    {
+      "section": "136",
+      "heading": "PDF p. 10: 4.2. Effect on the Vibration Spectrum (86ddcc28530c9a2c:p10:136:0023c0e41a4d)",
+      "pdf_page": 10,
+      "printed_page": "10 of 24",
+      "summary": "with the original characterisation of this bench [51]. The two most worn conditions (C4, C5) have the highest resonance peaks and sit clearly above the three mild ones from about 13 to 25 kHz, whereas the spectra of C1–C3 are close to one another; this is the same mild/severe grouping that the hydraulic signature shows. Frequency [kHz]"
+    },
+    {
+      "section": "137",
+      "heading": "PDF p. 10: 4.2. Effect on the Vibration Spectrum (86ddcc28530c9a2c:p10:137:af82cf604390)",
+      "pdf_page": 10,
+      "printed_page": "10 of 24",
+      "summary": "0 5 10 15 20 25"
+    },
+    {
+      "section": "138",
+      "heading": "PDF p. 10: 4.2. Effect on the Vibration Spectrum (86ddcc28530c9a2c:p10:138:b6d2abfa3be9)",
+      "pdf_page": 10,
+      "printed_page": "10 of 24",
+      "summary": "PSD [dB/Hz] −70 −60 −50 −40 −30 −20 −10"
+    },
+    {
+      "section": "139",
+      "heading": "PDF p. 10: 4.2. Effect on the Vibration Spectrum (86ddcc28530c9a2c:p10:139:e122c1f879ee)",
+      "pdf_page": 10,
+      "printed_page": "10 of 24",
+      "summary": "C1 (94.9%) (n=15)"
+    },
+    {
+      "section": "140",
+      "heading": "PDF p. 10: 4.2. Effect on the Vibration Spectrum (86ddcc28530c9a2c:p10:140:bd8179e2308b)",
+      "pdf_page": 10,
+      "printed_page": "10 of 24",
+      "summary": "C2 (90.1%) (n=15)"
+    },
+    {
+      "section": "141",
+      "heading": "PDF p. 10: 4.2. Effect on the Vibration Spectrum (86ddcc28530c9a2c:p10:141:897037a2683c)",
+      "pdf_page": 10,
+      "printed_page": "10 of 24",
+      "summary": "C3 (84.6%) (n=16)"
+    },
+    {
+      "section": "142",
+      "heading": "PDF p. 10: 4.2. Effect on the Vibration Spectrum (86ddcc28530c9a2c:p10:142:70019bbfe475)",
+      "pdf_page": 10,
+      "printed_page": "10 of 24",
+      "summary": "C4 (74.8%) (n=15)"
+    },
+    {
+      "section": "143",
+      "heading": "PDF p. 10: 4.2. Effect on the Vibration Spectrum (86ddcc28530c9a2c:p10:143:53e3fa0331a5)",
+      "pdf_page": 10,
+      "printed_page": "10 of 24",
+      "summary": "C5 (69.5%) (n=15)"
+    },
+    {
+      "section": "144",
+      "heading": "PDF p. 10: 4.2. Effect on the Vibration Spectrum (86ddcc28530c9a2c:p10:144:9f029d4c0fa1)",
+      "pdf_page": 10,
+      "printed_page": "10 of 24",
+      "summary": "Figure 8. Power spectral density of the bearing–plate vibration (pickup 2, 700 psi) for the five wear"
+    },
+    {
+      "section": "145",
+      "heading": "PDF p. 10: 4.2. Effect on the Vibration Spectrum (86ddcc28530c9a2c:p10:145:8b76e2981754)",
+      "pdf_page": 10,
+      "printed_page": "10 of 24",
+      "summary": "conditions, averaged over the n unique records of each condition (Welch estimate, 4096–point Hann window, 50% overlap). Energy in the 12–25 kHz band is higher for the two most worn conditions."
+    },
+    {
+      "section": "146",
+      "heading": "PDF p. 11: 4.3. Feature Space and Discriminant Features (86ddcc28530c9a2c:p11:146:01ce40d0bf54)",
+      "pdf_page": 11,
+      "printed_page": "11 of 24",
+      "summary": "4.3. Feature Space and Discriminant Features Projected onto their first two principal components, the vibration features of the five conditions form two groups separated by a wide gap—the three mild-wear conditions on one side and the two severe ones on the other—rather than five evenly spaced clusters"
+    },
+    {
+      "section": "147",
+      "heading": "PDF p. 11: 4.3. Feature Space and Discriminant Features (86ddcc28530c9a2c:p11:147:9148401ad2e0)",
+      "pdf_page": 11,
+      "printed_page": "11 of 24",
+      "summary": "(Figure 9). Within each group, the conditions overlap: C4 and C5 are almost superimposed,"
+    },
+    {
+      "section": "148",
+      "heading": "PDF p. 11: 4.3. Feature Space and Discriminant Features (86ddcc28530c9a2c:p11:148:5b0cdd419dfa)",
+      "pdf_page": 11,
+      "printed_page": "11 of 24",
+      "summary": "and C2 and C3 share most of their range. The first component alone carries 61% of the variance and essentially encodes the mild/severe split. PC1 (61% of variance)"
+    },
+    {
+      "section": "149",
+      "heading": "PDF p. 11: 4.3. Feature Space and Discriminant Features (86ddcc28530c9a2c:p11:149:22df677c4cfc)",
+      "pdf_page": 11,
+      "printed_page": "11 of 24",
+      "summary": "−5 0 5 10"
+    },
+    {
+      "section": "150",
+      "heading": "PDF p. 11: 4.3. Feature Space and Discriminant Features (86ddcc28530c9a2c:p11:150:2a786fe7f6b5)",
+      "pdf_page": 11,
+      "printed_page": "11 of 24",
+      "summary": "PC2 (18%) −6 −4 −2 0 2 4 6 8 10 12 14 C1 (94.9%) C2 (90.1%) C3 (84.6%) C4 (74.8%) C5 (69.5%)"
+    },
+    {
+      "section": "151",
+      "heading": "PDF p. 11: 4.3. Feature Space and Discriminant Features (86ddcc28530c9a2c:p11:151:3b777b39270a)",
+      "pdf_page": 11,
+      "printed_page": "11 of 24",
+      "summary": "Figure 9. First two principal components of the bearing–plate vibration features (pickup 2, 700 psi)."
+    },
+    {
+      "section": "152",
+      "heading": "PDF p. 11: 4.3. Feature Space and Discriminant Features (86ddcc28530c9a2c:p11:152:ed9f5c11c490)",
+      "pdf_page": 11,
+      "printed_page": "11 of 24",
+      "summary": "The five wear conditions form two groups separated by a gap—three mild-wear states and two severe ones—rather than five evenly spaced clusters. The most discriminant single features (one–way ANOVA F–score over the five condi-"
+    },
+    {
+      "section": "153",
+      "heading": "PDF p. 11: 4.3. Feature Space and Discriminant Features (86ddcc28530c9a2c:p11:153:3469cb5e47dd)",
+      "pdf_page": 11,
+      "printed_page": "11 of 24",
+      "summary": "tions, Figure 10) are the overall vibration level (standard deviation and RMS), the spectral"
+    },
+    {
+      "section": "154",
+      "heading": "PDF p. 11: 4.3. Feature Space and Discriminant Features (86ddcc28530c9a2c:p11:154:783ed37facc7)",
+      "pdf_page": 11,
+      "printed_page": "11 of 24",
+      "summary": "centroid, the total power and the spectral spread, followed by the fractional band powers."
+    },
+    {
+      "section": "155",
+      "heading": "PDF p. 11: 4.3. Feature Space and Discriminant Features (86ddcc28530c9a2c:p11:155:5f38beb3f03e)",
+      "pdf_page": 11,
+      "printed_page": "11 of 24",
+      "summary": "This is consistent with Figure 8: what changes with wear is how much vibration energy"
+    },
+    {
+      "section": "156",
+      "heading": "PDF p. 11: 4.3. Feature Space and Discriminant Features (86ddcc28530c9a2c:p11:156:cd20661cce5e)",
+      "pdf_page": 11,
+      "printed_page": "11 of 24",
+      "summary": "there is and where in frequency it sits. ANOVA F-score (5 wear conditions)"
+    },
+    {
+      "section": "157",
+      "heading": "PDF p. 11: 4.3. Feature Space and Discriminant Features (86ddcc28530c9a2c:p11:157:13a02d25926d)",
+      "pdf_page": 11,
+      "printed_page": "11 of 24",
+      "summary": "0 2000 4000 6000 8000 10,000 12,000 14,000"
+    },
+    {
+      "section": "158",
+      "heading": "PDF p. 11: 4.3. Feature Space and Discriminant Features (86ddcc28530c9a2c:p11:158:c1b28be3c71f)",
+      "pdf_page": 11,
+      "printed_page": "11 of 24",
+      "summary": "p2p fdom b2-5k b5-10k b0-2k b10-18k fkurt fspread logPtot fcentroid rms std"
+    },
+    {
+      "section": "159",
+      "heading": "PDF p. 11: 4.3. Feature Space and Discriminant Features (86ddcc28530c9a2c:p11:159:4c19369cc239)",
+      "pdf_page": 11,
+      "printed_page": "11 of 24",
+      "summary": "Figure 10. Discriminant power (one-way ANOVAF-score over the five wear conditions) of the twelve"
+    },
+    {
+      "section": "160",
+      "heading": "PDF p. 11: 4.3. Feature Space and Discriminant Features (86ddcc28530c9a2c:p11:160:e0a2e0d2ef8c)",
+      "pdf_page": 11,
+      "printed_page": "11 of 24",
+      "summary": "most informative bearing-plate vibration features."
+    },
+    {
+      "section": "161",
+      "heading": "PDF p. 12: 4.4. Within-Campaign Severity Classification (86ddcc28530c9a2c:p12:161:08fc816d2be0)",
+      "pdf_page": 12,
+      "printed_page": "12 of 24",
+      "summary": "4.4. Within-Campaign Severity Classification Under record-level repeated cross-validation, with hyperparameters selected in a nested loop, the five wear levels are separated with 94–100% mean accuracy by every"
+    },
+    {
+      "section": "162",
+      "heading": "PDF p. 12: 4.4. Within-Campaign Severity Classification (86ddcc28530c9a2c:p12:162:75f1a05e3b7b)",
+      "pdf_page": 12,
+      "printed_page": "12 of 24",
+      "summary": "classifier and feature group (Table 2). The pressure channels reach 99.6% (95% CI 98.4–100)"
+    },
+    {
+      "section": "163",
+      "heading": "PDF p. 12: 4.4. Within-Campaign Severity Classification (86ddcc28530c9a2c:p12:163:fc8334eeb1b3)",
+      "pdf_page": 12,
+      "printed_page": "12 of 24",
+      "summary": "at 700 psi and 100% in neutral with the linear SVM. Each single accelerometer reaches"
+    },
+    {
+      "section": "164",
+      "heading": "PDF p. 12: 4.4. Within-Campaign Severity Classification (86ddcc28530c9a2c:p12:164:47f064f2c561)",
+      "pdf_page": 12,
+      "printed_page": "12 of 24",
+      "summary": "98.4–99.8% at 700 psi, and pickup 2 reaches 95.4% in neutral. The differences between the"
+    },
+    {
+      "section": "165",
+      "heading": "PDF p. 12: 4.4. Within-Campaign Severity Classification (86ddcc28530c9a2c:p12:165:ef2d43650379)",
+      "pdf_page": 12,
+      "printed_page": "12 of 24",
+      "summary": "four classifiers are not significant for any single-sensor group (corrected resampled t-test, p > 0.09), except that for pickup 4 the linear SVM is significantly better than the random"
+    },
+    {
+      "section": "166",
+      "heading": "PDF p. 12: 4.4. Within-Campaign Severity Classification (86ddcc28530c9a2c:p12:166:cd8029435c0a)",
+      "pdf_page": 12,
+      "printed_page": "12 of 24",
+      "summary": "forest and the neural network (p = 0.014 and p = 0.004). Pooling the four accelerometers"
+    },
+    {
+      "section": "167",
+      "heading": "PDF p. 12: 4.4. Within-Campaign Severity Classification (86ddcc28530c9a2c:p12:167:7a481a498e77)",
+      "pdf_page": 12,
+      "printed_page": "12 of 24",
+      "summary": "into a single feature set lowers the linear-SVM accuracy to 94.1% (CI 92.5–95.8), significantly"
+    },
+    {
+      "section": "168",
+      "heading": "PDF p. 12: 4.4. Within-Campaign Severity Classification (86ddcc28530c9a2c:p12:168:dee665b7fbee)",
+      "pdf_page": 12,
+      "printed_page": "12 of 24",
+      "summary": "below the RBF SVM, the random forest and the neural network ( p ≤ 0.004): the pooled"
+    },
+    {
+      "section": "169",
+      "heading": "PDF p. 12: 4.4. Within-Campaign Severity Classification (86ddcc28530c9a2c:p12:169:dbc4e5d362bb)",
+      "pdf_page": 12,
+      "printed_page": "12 of 24",
+      "summary": "set mixes four differently located sensors whose feature distributions overlap, and only"
+    },
+    {
+      "section": "170",
+      "heading": "PDF p. 12: 4.4. Within-Campaign Severity Classification (86ddcc28530c9a2c:p12:170:e931bbef76b3)",
+      "pdf_page": 12,
+      "printed_page": "12 of 24",
+      "summary": "the nonlinear models separate them. The per-class metrics (Table 3) locate the residual"
+    },
+    {
+      "section": "171",
+      "heading": "PDF p. 12: 4.4. Within-Campaign Severity Classification (86ddcc28530c9a2c:p12:171:50ebbb50dd57)",
+      "pdf_page": 12,
+      "printed_page": "12 of 24",
+      "summary": "errors: at 700 psi they are almost entirely confined to C1/C2 and to C4/C5, the two pairs"
+    },
+    {
+      "section": "172",
+      "heading": "PDF p. 12: 4.4. Within-Campaign Severity Classification (86ddcc28530c9a2c:p12:172:90dee3de5f75)",
+      "pdf_page": 12,
+      "printed_page": "12 of 24",
+      "summary": "that are closest in their hydraulic signature (Table 1); in neutral, they mainly concern the"
+    },
+    {
+      "section": "173",
+      "heading": "PDF p. 12: 4.4. Within-Campaign Severity Classification (86ddcc28530c9a2c:p12:173:4493c76da06d)",
+      "pdf_page": 12,
+      "printed_page": "12 of 24",
+      "summary": "three mild states. The same pattern is visible in the pooled confusion matrix of Figure 11."
+    },
+    {
+      "section": "174",
+      "heading": "PDF p. 12: 4.4. Within-Campaign Severity Classification (86ddcc28530c9a2c:p12:174:d1686db37379)",
+      "pdf_page": 12,
+      "printed_page": "12 of 24",
+      "summary": "Table 2. Five-class classification accuracy [%] under record-level cross-validation (5 folds × 5 repeti-"
+    },
+    {
+      "section": "175",
+      "heading": "PDF p. 12: 4.4. Within-Campaign Severity Classification (86ddcc28530c9a2c:p12:175:bc9c4c8be4a7)",
+      "pdf_page": 12,
+      "printed_page": "12 of 24",
+      "summary": "tions; mean, with the 95% confidence interval of the linear SVM in brackets). SVM hyperparameters selected by nested cross-validation. Op. Point Feature Group SVM Linear 95% CI SVM RBF Random Forest Neural Net"
+    },
+    {
+      "section": "176",
+      "heading": "PDF p. 12: 4.4. Within-Campaign Severity Classification (86ddcc28530c9a2c:p12:176:2e3b1ef67b24)",
+      "pdf_page": 12,
+      "printed_page": "12 of 24",
+      "summary": "700 psi Pressure (3 channels) 99.6 [98.4, 100] 99.2 100 98.6"
+    },
+    {
+      "section": "177",
+      "heading": "PDF p. 12: 4.4. Within-Campaign Severity Classification (86ddcc28530c9a2c:p12:177:a0f53f486331)",
+      "pdf_page": 12,
+      "printed_page": "12 of 24",
+      "summary": "Neutral Pressure (3 channels) 100 [100, 100] 99.5 100 99.8"
+    },
+    {
+      "section": "178",
+      "heading": "PDF p. 12: 4.4. Within-Campaign Severity Classification (86ddcc28530c9a2c:p12:178:3652e265bdde)",
+      "pdf_page": 12,
+      "printed_page": "12 of 24",
+      "summary": "700 psi Vibration, pickup 1 98.4 [96.5, 100] 96.9 97.1 96.5"
+    },
+    {
+      "section": "179",
+      "heading": "PDF p. 12: 4.4. Within-Campaign Severity Classification (86ddcc28530c9a2c:p12:179:095f30cd6692)",
+      "pdf_page": 12,
+      "printed_page": "12 of 24",
+      "summary": "700 psi Vibration, pickup 2 98.4 [95.9, 100] 98.0 99.7 97.6"
+    },
+    {
+      "section": "180",
+      "heading": "PDF p. 12: 4.4. Within-Campaign Severity Classification (86ddcc28530c9a2c:p12:180:b13147dbb98d)",
+      "pdf_page": 12,
+      "printed_page": "12 of 24",
+      "summary": "700 psi Vibration, pickup 3 99.8 [99.5, 100] 98.7 99.3 99.7"
+    },
+    {
+      "section": "181",
+      "heading": "PDF p. 12: 4.4. Within-Campaign Severity Classification (86ddcc28530c9a2c:p12:181:c65d4517a706)",
+      "pdf_page": 12,
+      "printed_page": "12 of 24",
+      "summary": "700 psi Vibration, pickup 4 98.5 [97.3, 99.7] 97.4 95.8 95.6"
+    },
+    {
+      "section": "182",
+      "heading": "PDF p. 12: 4.4. Within-Campaign Severity Classification (86ddcc28530c9a2c:p12:182:845b5a5b4cb5)",
+      "pdf_page": 12,
+      "printed_page": "12 of 24",
+      "summary": "700 psi Vibration, 4 pickups pooled 94.1 [92.5, 95.8] 97.4 98.1 96.9"
+    },
+    {
+      "section": "183",
+      "heading": "PDF p. 12: 4.4. Within-Campaign Severity Classification (86ddcc28530c9a2c:p12:183:7ffd1835645f)",
+      "pdf_page": 12,
+      "printed_page": "12 of 24",
+      "summary": "Neutral Vibration, pickup 2 95.4 [92.4, 98.4] 94.7 94.5 95.1"
+    },
+    {
+      "section": "184",
+      "heading": "PDF p. 12: 4.4. Within-Campaign Severity Classification (86ddcc28530c9a2c:p12:184:233510720f6f)",
+      "pdf_page": 12,
+      "printed_page": "12 of 24",
+      "summary": "Table 3. Per-class recall and F1 [%] of the linear SVM (pooled over the 25 cross-validation test folds)."
+    },
+    {
+      "section": "185",
+      "heading": "PDF p. 12: 4.4. Within-Campaign Severity Classification (86ddcc28530c9a2c:p12:185:b810470a8d47)",
+      "pdf_page": 12,
+      "printed_page": "12 of 24",
+      "summary": "Feature Group C1 C2 C3 C4 C5 Recall"
+    },
+    {
+      "section": "186",
+      "heading": "PDF p. 12: 4.4. Within-Campaign Severity Classification (86ddcc28530c9a2c:p12:186:eedfd9e814f1)",
+      "pdf_page": 12,
+      "printed_page": "12 of 24",
+      "summary": "Pressure, 700 psi 100 100 100 99.1 99.0"
+    },
+    {
+      "section": "187",
+      "heading": "PDF p. 12: 4.4. Within-Campaign Severity Classification (86ddcc28530c9a2c:p12:187:fe726238c002)",
+      "pdf_page": 12,
+      "printed_page": "12 of 24",
+      "summary": "Pickup 2, 700 psi 99.1 98.8 100 94.4 99.8"
+    },
+    {
+      "section": "188",
+      "heading": "PDF p. 12: 4.4. Within-Campaign Severity Classification (86ddcc28530c9a2c:p12:188:d2360d2aaab6)",
+      "pdf_page": 12,
+      "printed_page": "12 of 24",
+      "summary": "Pickup 2, neutral 92.1 95.7 90.6 98.9 100"
+    },
+    {
+      "section": "189",
+      "heading": "PDF p. 12: 4.4. Within-Campaign Severity Classification (86ddcc28530c9a2c:p12:189:deae2d4d7585)",
+      "pdf_page": 12,
+      "printed_page": "12 of 24",
+      "summary": "F1"
+    },
+    {
+      "section": "190",
+      "heading": "PDF p. 12: 4.4. Within-Campaign Severity Classification (86ddcc28530c9a2c:p12:190:eedfd9e814f1)",
+      "pdf_page": 12,
+      "printed_page": "12 of 24",
+      "summary": "Pressure, 700 psi 100 100 100 99.1 99.0"
+    },
+    {
+      "section": "191",
+      "heading": "PDF p. 12: 4.4. Within-Campaign Severity Classification (86ddcc28530c9a2c:p12:191:0fbf2631c2a3)",
+      "pdf_page": 12,
+      "printed_page": "12 of 24",
+      "summary": "Pickup 2, 700 psi 98.9 98.8 100 97.0 97.2"
+    },
+    {
+      "section": "192",
+      "heading": "PDF p. 12: 4.4. Within-Campaign Severity Classification (86ddcc28530c9a2c:p12:192:e6053b3046bf)",
+      "pdf_page": 12,
+      "printed_page": "12 of 24",
+      "summary": "Pickup 2, neutral 92.0 95.5 90.6 99.4 99.7"
+    },
+    {
+      "section": "193",
+      "heading": "PDF p. 12: 4.4. Within-Campaign Severity Classification (86ddcc28530c9a2c:p12:193:132655b2b04b)",
+      "pdf_page": 12,
+      "printed_page": "12 of 24",
+      "summary": "A chronological split—training on the first 70% of the records of each condition and"
+    },
+    {
+      "section": "194",
+      "heading": "PDF p. 12: 4.4. Within-Campaign Severity Classification (86ddcc28530c9a2c:p12:194:8a1cce4165a1)",
+      "pdf_page": 12,
+      "printed_page": "12 of 24",
+      "summary": "testing on the last 30%—gives 92.4% (pressure, 700 psi), 100% (pressure, neutral), 100%"
+    },
+    {
+      "section": "195",
+      "heading": "PDF p. 12: 4.4. Within-Campaign Severity Classification (86ddcc28530c9a2c:p12:195:d94bd466e774)",
+      "pdf_page": 12,
+      "printed_page": "12 of 24",
+      "summary": "(pickup 2, 700 psi) and 97.7% (pickup 2, neutral). Within the few minutes over which each"
+    },
+    {
+      "section": "196",
+      "heading": "PDF p. 12: 4.4. Within-Campaign Severity Classification (86ddcc28530c9a2c:p12:196:6e6a9ead7823)",
+      "pdf_page": 12,
+      "printed_page": "12 of 24",
+      "summary": "condition was recorded, therefore, the separability does not degrade with time; this test cannot, however, reveal differences that would appear between sessions."
+    },
+    {
+      "section": "197",
+      "heading": "PDF p. 13: 4.4. Within-Campaign Severity Classification (86ddcc28530c9a2c:p13:197:fde1155a6285)",
+      "pdf_page": 13,
+      "printed_page": "13 of 24",
+      "summary": "C1 C2 C3 C4 C5 Predicted Class C1 C2 C3 C4 C5 True Class 11 8 2 2 48 892 889 930 850 868 0.9% 1.2% 5.6% 0.2% 99.1% 98.8% 100.0% 94.4% 99.8%"
+    },
+    {
+      "section": "198",
+      "heading": "PDF p. 13: 4.4. Within-Campaign Severity Classification (86ddcc28530c9a2c:p13:198:e897bfdf6ffb)",
+      "pdf_page": 13,
+      "printed_page": "13 of 24",
+      "summary": "Figure 11. Confusion matrix of the five-class linear SVM on the bearing-plate vibration (pickup 2,"
+    },
+    {
+      "section": "199",
+      "heading": "PDF p. 13: 4.4. Within-Campaign Severity Classification (86ddcc28530c9a2c:p13:199:12f9a7d4dc55)",
+      "pdf_page": 13,
+      "printed_page": "13 of 24",
+      "summary": "700 psi), pooled over the 25 record-level cross-validation test folds; the right-hand column gives the per-class recall."
+    },
+    {
+      "section": "200",
+      "heading": "PDF p. 13: 4.5. Generalisation: Leave-One-Condition-Out (86ddcc28530c9a2c:p13:200:073b7e4c6c7f)",
+      "pdf_page": 13,
+      "printed_page": "13 of 24",
+      "summary": "4.5. Generalisation: Leave-One-Condition-Out The accuracies above are obtained on records held out from a single acquisition of each wear state, so they measure how separable those five recordings are, not whether a model"
+    },
+    {
+      "section": "201",
+      "heading": "PDF p. 13: 4.5. Generalisation: Leave-One-Condition-Out (86ddcc28530c9a2c:p13:201:9ae568444052)",
+      "pdf_page": 13,
+      "printed_page": "13 of 24",
+      "summary": "has learned wear severity. The LOCO analysis tests the latter (Figure 12). For the binary"
+    },
+    {
+      "section": "202",
+      "heading": "PDF p. 13: 4.5. Generalisation: Leave-One-Condition-Out (86ddcc28530c9a2c:p13:202:5699e0049aff)",
+      "pdf_page": 13,
+      "printed_page": "13 of 24",
+      "summary": "decision “significant degradation” (efficiency below 80%), the pressure channels place every unseen condition on the correct side of the threshold at both operating points (99.7%"
+    },
+    {
+      "section": "203",
+      "heading": "PDF p. 13: 4.5. Generalisation: Leave-One-Condition-Out (86ddcc28530c9a2c:p13:203:870ddb5237a4)",
+      "pdf_page": 13,
+      "printed_page": "13 of 24",
+      "summary": "and 100% mean accuracy; the lowest single value is 98.3%, for C3 at 700 psi). At 700 psi,"
+    },
+    {
+      "section": "204",
+      "heading": "PDF p. 13: 4.5. Generalisation: Leave-One-Condition-Out (86ddcc28530c9a2c:p13:204:841eb3763e37)",
+      "pdf_page": 13,
+      "printed_page": "13 of 24",
+      "summary": "the vibration of pickups 1, 2 and 3 does the same with 100% for every held-out condition,"
+    },
+    {
+      "section": "205",
+      "heading": "PDF p. 13: 4.5. Generalisation: Leave-One-Condition-Out (86ddcc28530c9a2c:p13:205:350703a33637)",
+      "pdf_page": 13,
+      "printed_page": "13 of 24",
+      "summary": "whereas pickup 4, on the precharge pump, misclassifies most of C3 (39.2%). In neutral, the vibration does not generalise: every pickup fails on at least one held-out condition (for pickup 2, C4 is recognised as degraded in only 31.8% of the windows), and pooling the four pickups at 700 psi also fails on C3 (53.1%). (a) 700 psi C1 (94.9%) C2 (90.1%) C3 (84.6%) C4 (74.8%) C5 (69.5%) Accuracy on held-out condition [%] 0 20 40 60 80 100 (b) Neutral C1 (94.9%) C2 (90.1%) C3 (84.6%) C4 (74.8%) C5 (69.5%) Accuracy on held-out condition [%] 0 20 40 60 80 100"
+    },
+    {
+      "section": "206",
+      "heading": "PDF p. 13: 4.5. Generalisation: Leave-One-Condition-Out (86ddcc28530c9a2c:p13:206:973ceea1f714)",
+      "pdf_page": 13,
+      "printed_page": "13 of 24",
+      "summary": "Pressure Pickup 1 Pickup 2 Pickup 3 Pickup 4"
+    },
+    {
+      "section": "207",
+      "heading": "PDF p. 13: 4.5. Generalisation: Leave-One-Condition-Out (86ddcc28530c9a2c:p13:207:e2287244d6e6)",
+      "pdf_page": 13,
+      "printed_page": "13 of 24",
+      "summary": "Figure 12. Leave-one-condition-out detection of significant degradation (efficiency < 80%): accuracy"
+    },
+    {
+      "section": "208",
+      "heading": "PDF p. 13: 4.5. Generalisation: Leave-One-Condition-Out (86ddcc28530c9a2c:p13:208:6dc9e12a0f7c)",
+      "pdf_page": 13,
+      "printed_page": "13 of 24",
+      "summary": "on each wear condition when it is excluded from training, for the pressure channels and each"
+    },
+    {
+      "section": "209",
+      "heading": "PDF p. 13: 4.5. Generalisation: Leave-One-Condition-Out (86ddcc28530c9a2c:p13:209:05101d56cbc8)",
+      "pdf_page": 13,
+      "printed_page": "13 of 24",
+      "summary": "accelerometer, at (a) 700 psi and (b) the neutral operating point (linear SVM, C = 1)."
+    },
+    {
+      "section": "210",
+      "heading": "PDF p. 13: 4.5. Generalisation: Leave-One-Condition-Out (86ddcc28530c9a2c:p13:210:e442a3aab651)",
+      "pdf_page": 13,
+      "printed_page": "13 of 24",
+      "summary": "The position of the threshold matters (Table 4). When the “degraded” group is"
+    },
+    {
+      "section": "211",
+      "heading": "PDF p. 13: 4.5. Generalisation: Leave-One-Condition-Out (86ddcc28530c9a2c:p13:211:e1df3e724705)",
+      "pdf_page": 13,
+      "printed_page": "13 of 24",
+      "summary": "redefined at the other band limits—C3–C5 (below 87%), C5 alone (below 72%) or C2–C5"
+    },
+    {
+      "section": "212",
+      "heading": "PDF p. 14: 4.5. Generalisation: Leave-One-Condition-Out (86ddcc28530c9a2c:p14:212:2fd0f7be6d30)",
+      "pdf_page": 14,
+      "printed_page": "14 of 24",
+      "summary": "(below 92%)—the held-out condition adjacent to the new boundary is misclassified almost completely by the pressure channels and by pickup 2: an unseen C3 is recognised as"
+    },
+    {
+      "section": "213",
+      "heading": "PDF p. 14: 4.5. Generalisation: Leave-One-Condition-Out (86ddcc28530c9a2c:p14:213:af7afe7ab94d)",
+      "pdf_page": 14,
+      "printed_page": "14 of 24",
+      "summary": "“below 87%” in 0–1.7% of the windows, and an unseen C4 as “below 72%” in 0%. Only the"
+    },
+    {
+      "section": "214",
+      "heading": "PDF p. 14: 4.5. Generalisation: Leave-One-Condition-Out (86ddcc28530c9a2c:p14:214:6d61a626a5d9)",
+      "pdf_page": 14,
+      "printed_page": "14 of 24",
+      "summary": "boundary between C3 and C4 generalises."
+    },
+    {
+      "section": "215",
+      "heading": "PDF p. 14: 4.5. Generalisation: Leave-One-Condition-Out (86ddcc28530c9a2c:p14:215:b0b5b86fc8da)",
+      "pdf_page": 14,
+      "printed_page": "14 of 24",
+      "summary": "Table 4. LOCO binary accuracy [%] averaged over the five held-out conditions, for different positions"
+    },
+    {
+      "section": "216",
+      "heading": "PDF p. 14: 4.5. Generalisation: Leave-One-Condition-Out (86ddcc28530c9a2c:p14:216:365230aff706)",
+      "pdf_page": 14,
+      "printed_page": "14 of 24",
+      "summary": "of the degradation threshold; in brackets, the worst held-out condition. Linear SVM, 700 psi. “Degraded” Group Pressure Pickup 2 4 Pickups Pooled"
+    },
+    {
+      "section": "217",
+      "heading": "PDF p. 14: 4.5. Generalisation: Leave-One-Condition-Out (86ddcc28530c9a2c:p14:217:332839fee5bd)",
+      "pdf_page": 14,
+      "printed_page": "14 of 24",
+      "summary": "C4–C5 (efficiency < 80%) 99.7 (C3: 98.3) 100 (100) 87.5 (C3: 53.1)"
+    },
+    {
+      "section": "218",
+      "heading": "PDF p. 14: 4.5. Generalisation: Leave-One-Condition-Out (86ddcc28530c9a2c:p14:218:85dd71de6c67)",
+      "pdf_page": 14,
+      "printed_page": "14 of 24",
+      "summary": "C3–C5 (<87%) 80.0 (C3: 1.7) 78.4 (C3: 0) 75.7 (C3: 46.9)"
+    },
+    {
+      "section": "219",
+      "heading": "PDF p. 14: 4.5. Generalisation: Leave-One-Condition-Out (86ddcc28530c9a2c:p14:219:c929c66ce32b)",
+      "pdf_page": 14,
+      "printed_page": "14 of 24",
+      "summary": "C5 (<72%) 75.0 (C4: 0) 75.0 (C4: 0) 75.4 (C4: 10.2)"
+    },
+    {
+      "section": "220",
+      "heading": "PDF p. 14: 4.5. Generalisation: Leave-One-Condition-Out (86ddcc28530c9a2c:p14:220:8ebabb3cdb22)",
+      "pdf_page": 14,
+      "printed_page": "14 of 24",
+      "summary": "C2–C5 (<92%) 52.1 (C2: 0) 65.9 (C2: 1.1) 59.1 (C2: 28.6)"
+    },
+    {
+      "section": "221",
+      "heading": "PDF p. 14: 4.6. Continuous Estimate of the Volumetric Efficiency (86ddcc28530c9a2c:p14:221:a890d50a3514)",
+      "pdf_page": 14,
+      "printed_page": "14 of 24",
+      "summary": "4.6. Continuous Estimate of the Volumetric Efficiency"
+    },
+    {
+      "section": "222",
+      "heading": "PDF p. 14: 4.6. Continuous Estimate of the Volumetric Efficiency (86ddcc28530c9a2c:p14:222:809bdf6d8e11)",
+      "pdf_page": 14,
+      "printed_page": "14 of 24",
+      "summary": "Treating the efficiency as a continuous target gives the same picture (Figure 13)."
+    },
+    {
+      "section": "223",
+      "heading": "PDF p. 14: 4.6. Continuous Estimate of the Volumetric Efficiency (86ddcc28530c9a2c:p14:223:c3cddb9dd1d8)",
+      "pdf_page": 14,
+      "printed_page": "14 of 24",
+      "summary": "Within the campaign, a linear support-vector regressor estimates the efficiency of held-out records with a mean absolute error (MAE) of 0.8 percentage points (pressure, 700 psi;"
+    },
+    {
+      "section": "224",
+      "heading": "PDF p. 14: 4.6. Continuous Estimate of the Volumetric Efficiency (86ddcc28530c9a2c:p14:224:b5b653da026e)",
+      "pdf_page": 14,
+      "printed_page": "14 of 24",
+      "summary": "R2 = 0.95) and 1.3 points (pickup 2, 700 psi; R2 = 0.96). Under LOCO, when the regressor"
+    },
+    {
+      "section": "225",
+      "heading": "PDF p. 14: 4.6. Continuous Estimate of the Volumetric Efficiency (86ddcc28530c9a2c:p14:225:1767e64df9a0)",
+      "pdf_page": 14,
+      "printed_page": "14 of 24",
+      "summary": "must place a condition it has never seen, the MAE rises to 5.4 points for pressure and"
+    },
+    {
+      "section": "226",
+      "heading": "PDF p. 14: 4.6. Continuous Estimate of the Volumetric Efficiency (86ddcc28530c9a2c:p14:226:c5264268ec9d)",
+      "pdf_page": 14,
+      "printed_page": "14 of 24",
+      "summary": "4.9 points for pickup 2 (3.6–7.0 points across the four accelerometers), comparable to the"
+    },
+    {
+      "section": "227",
+      "heading": "PDF p. 14: 4.6. Continuous Estimate of the Volumetric Efficiency (86ddcc28530c9a2c:p14:227:b2ba64c4b310)",
+      "pdf_page": 14,
+      "printed_page": "14 of 24",
+      "summary": "5-point width of the efficiency bands, and the rank correlation between predicted and true efficiency of the five held-out conditions is 0.5–0.8 for all groups except pickup 4 (1.0). The predictions keep the mild group above the severe one, but they do not order C1–C3 (for pickup 2, C3 is predicted at 92.1%, above C2 at 87.9%), and the most worn condition, C5, which requires extrapolation, is overestimated by 6.5 (pickup 2) to 10.1 points (pressure). RBF regression and ridge regression did not improve on the linear SVR (MAE 5.2–10.0 points). Volumetric efficiency of held-out condition [%] 70 80 90 Predicted efficiency [%] 65 70 75 80 85 90 95 Ideal Pressure, 700 psi Pickup 2, 700 psi"
+    },
+    {
+      "section": "228",
+      "heading": "PDF p. 14: 4.6. Continuous Estimate of the Volumetric Efficiency (86ddcc28530c9a2c:p14:228:61bfd343be1a)",
+      "pdf_page": 14,
+      "printed_page": "14 of 24",
+      "summary": "Figure 13. Leave-one-condition-out estimate of the volumetric efficiency (linear SVR): mean± standard"
+    },
+    {
+      "section": "229",
+      "heading": "PDF p. 14: 4.6. Continuous Estimate of the Volumetric Efficiency (86ddcc28530c9a2c:p14:229:93d03e7e742b)",
+      "pdf_page": 14,
+      "printed_page": "14 of 24",
+      "summary": "deviation of the prediction for each held-out condition, against its nominal efficiency. The dotted lines mark the efficiency bands of the original study."
+    },
+    {
+      "section": "230",
+      "heading": "PDF p. 15: 4.7. Sensitivity to the Operating Point (86ddcc28530c9a2c:p15:230:8994cf62f7ff)",
+      "pdf_page": 15,
+      "printed_page": "15 of 24",
+      "summary": "4.7. Sensitivity to the Operating Point"
+    },
+    {
+      "section": "231",
+      "heading": "PDF p. 15: 4.7. Sensitivity to the Operating Point (86ddcc28530c9a2c:p15:231:c425e7114e32)",
+      "pdf_page": 15,
+      "printed_page": "15 of 24",
+      "summary": "A model is strongly tied to the operating point at which it was trained (Table 5). A five-"
+    },
+    {
+      "section": "232",
+      "heading": "PDF p. 15: 4.7. Sensitivity to the Operating Point (86ddcc28530c9a2c:p15:232:662c47f21a36)",
+      "pdf_page": 15,
+      "printed_page": "15 of 24",
+      "summary": "class vibration classifier trained on the loaded data falls to 19.9% on the unloaded data (chance level is 20%), and its binary degradation decision to 59.7%; the reverse direction is worse. The pressure-based models transfer better for the binary decision (76.1% and 94.9%) but not for the five-class one. The neutral and 700 psi records of a given condition were taken minutes apart on the same pump mounting, so these drops are caused by the change of operating point, not by any difference between wear states. Normalising the features of each operating point by the statistics of the healthy condition C1 recorded at that point—a reference that could be collected on a real machine—and evaluating on the remaining conditions C2–C5, raised some binary transfers (pressure and pickup 3, neutral → 700 psi:"
+    },
+    {
+      "section": "233",
+      "heading": "PDF p. 15: 4.7. Sensitivity to the Operating Point (86ddcc28530c9a2c:p15:233:433654e9c7e2)",
+      "pdf_page": 15,
+      "printed_page": "15 of 24",
+      "summary": "100%) but lowered most of the others (for instance pickup 4, neutral → 700 psi: from 81.2%"
+    },
+    {
+      "section": "234",
+      "heading": "PDF p. 15: 4.7. Sensitivity to the Operating Point (86ddcc28530c9a2c:p15:234:52675b5570f9)",
+      "pdf_page": 15,
+      "printed_page": "15 of 24",
+      "summary": "to 49.2%), and it made no five-class transfer reliable (at most 67.9%)."
+    },
+    {
+      "section": "235",
+      "heading": "PDF p. 15: 4.7. Sensitivity to the Operating Point (86ddcc28530c9a2c:p15:235:762114425959)",
+      "pdf_page": 15,
+      "printed_page": "15 of 24",
+      "summary": "Table 5. Cross-operating-point accuracy [%] (linear SVM, C = 1). Left: features standardised with the"
+    },
+    {
+      "section": "236",
+      "heading": "PDF p. 15: 4.7. Sensitivity to the Operating Point (86ddcc28530c9a2c:p15:236:f23441f1baa6)",
+      "pdf_page": 15,
+      "printed_page": "15 of 24",
+      "summary": "training data, test on C1–C5. Right: features of each operating point standardised with its own healthy reference C1, test on C2–C5 (the C1 records of the test operating point are used only as reference). Feature Group Train → Test Training Standardisation Healthy (C1) Reference Binary Five-Class Binary Five-Class"
+    },
+    {
+      "section": "237",
+      "heading": "PDF p. 15: 4.7. Sensitivity to the Operating Point (86ddcc28530c9a2c:p15:237:cc21e87142ca)",
+      "pdf_page": 15,
+      "printed_page": "15 of 24",
+      "summary": "Pressure 700 → neutral 76.1 19.9 74.4 21.8"
+    },
+    {
+      "section": "238",
+      "heading": "PDF p. 15: 4.7. Sensitivity to the Operating Point (86ddcc28530c9a2c:p15:238:ee9819d12054)",
+      "pdf_page": 15,
+      "printed_page": "15 of 24",
+      "summary": "Pressure neutral → 700 94.9 42.5 100 13.5"
+    },
+    {
+      "section": "239",
+      "heading": "PDF p. 15: 4.7. Sensitivity to the Operating Point (86ddcc28530c9a2c:p15:239:85c1f1b6fd6e)",
+      "pdf_page": 15,
+      "printed_page": "15 of 24",
+      "summary": "Pickup 2 700 → neutral 59.7 19.9 48.8 1.2"
+    },
+    {
+      "section": "240",
+      "heading": "PDF p. 15: 4.7. Sensitivity to the Operating Point (86ddcc28530c9a2c:p15:240:b213017ec1e8)",
+      "pdf_page": 15,
+      "printed_page": "15 of 24",
+      "summary": "Pickup 2 neutral → 700 30.3 6.8 28.3 15.7"
+    },
+    {
+      "section": "241",
+      "heading": "PDF p. 15: 4.7. Sensitivity to the Operating Point (86ddcc28530c9a2c:p15:241:b450deb5f5ac)",
+      "pdf_page": 15,
+      "printed_page": "15 of 24",
+      "summary": "Pickup 3 700 → neutral 75.8 32.7 55.2 24.4"
+    },
+    {
+      "section": "242",
+      "heading": "PDF p. 15: 4.7. Sensitivity to the Operating Point (86ddcc28530c9a2c:p15:242:a4ef2dbe72f4)",
+      "pdf_page": 15,
+      "printed_page": "15 of 24",
+      "summary": "Pickup 3 neutral → 700 92.7 58.4 100 67.9"
+    },
+    {
+      "section": "243",
+      "heading": "PDF p. 15: 5. Discussion (86ddcc28530c9a2c:p15:243:a1c5138e7ebf)",
+      "pdf_page": 15,
+      "printed_page": "15 of 24",
+      "summary": "5. Discussion"
+    },
+    {
+      "section": "244",
+      "heading": "PDF p. 15: 5.1. A Physical Threshold Explains the Structure of the Results (86ddcc28530c9a2c:p15:244:147dd28788d2)",
+      "pdf_page": 15,
+      "printed_page": "15 of 24",
+      "summary": "5.1. A Physical Threshold Explains the Structure of the Results The two-group structure seen in Figures 7–9 and the LOCO result have a common physical cause. The precharge circuit of this pump needs about 250 psi for the control valve to overcome the servo-piston force and tilt the swashplate to full stroke [51]. For conditions C1–C3, the plates still seal well enough to hold precharge near the set point, the swashplate reaches near-full stroke, and the pump sustains ≈710 psi at the outlet; the three states differ only in fine detail. Between C3 and C4, the leakage crosses the point where precharge can no longer be held: precharge falls to 130 psi and below, the swashplate under-strokes, and the outlet pressure and the vibration signature change abruptly. The classifier therefore has a large, stable, physically grounded boundary to learn (mild vs. significant degradation) and only a subtle one within the mild group. This is exactly what the LOCO analysis reports: the boundary between C3 and C4 generalises to an unseen condition, while boundaries"
+    },
+    {
+      "section": "245",
+      "heading": "PDF p. 15: 5.1. A Physical Threshold Explains the Structure of the Results (86ddcc28530c9a2c:p15:245:762344c0281e)",
+      "pdf_page": 15,
+      "printed_page": "15 of 24",
+      "summary": "placed anywhere else do not (Table 4), and a continuous regressor keeps the two groups"
+    },
+    {
+      "section": "246",
+      "heading": "PDF p. 15: 5.1. A Physical Threshold Explains the Structure of the Results (86ddcc28530c9a2c:p15:246:7f511c34f57d)",
+      "pdf_page": 15,
+      "printed_page": "15 of 24",
+      "summary": "apart but cannot order the states within them (Figure 13)."
+    },
+    {
+      "section": "247",
+      "heading": "PDF p. 15: 5.1. A Physical Threshold Explains the Structure of the Results (86ddcc28530c9a2c:p15:247:f46593966e56)",
+      "pdf_page": 15,
+      "printed_page": "15 of 24",
+      "summary": "This also bears on the uncertainty of the efficiency labels. The efficiencies of Table 1 are"
+    },
+    {
+      "section": "248",
+      "heading": "PDF p. 15: 5.1. A Physical Threshold Explains the Structure of the Results (86ddcc28530c9a2c:p15:248:bd6e8597798b)",
+      "pdf_page": 15,
+      "printed_page": "15 of 24",
+      "summary": "approximate, indirect estimates with no quantified uncertainty [51], so the five numerical values—and any error expressed in efficiency points, such as the MAE of Section 4—should be read as approximate. The binary result, however, does not depend on those values: the two groups it separates are defined by whether the pump holds its precharge pressure,"
+    },
+    {
+      "section": "249",
+      "heading": "PDF p. 15: 5.1. A Physical Threshold Explains the Structure of the Results (86ddcc28530c9a2c:p15:249:b17951fcd2a6)",
+      "pdf_page": 15,
+      "printed_page": "15 of 24",
+      "summary": "which is measured directly (240–252 psi versus 101–131 psi). An error of several points"
+    },
+    {
+      "section": "250",
+      "heading": "PDF p. 15: 5.1. A Physical Threshold Explains the Structure of the Results (86ddcc28530c9a2c:p15:250:eb48a4b5b187)",
+      "pdf_page": 15,
+      "printed_page": "15 of 24",
+      "summary": "in the estimated efficiencies would move the nominal 80% threshold but not the physical boundary between C3 and C4; it would change the name of the threshold, not which conditions fall on each side of it. What the uncertainty does limit is the interpretation of"
+    },
+    {
+      "section": "251",
+      "heading": "PDF p. 16: 5.1. A Physical Threshold Explains the Structure of the Results (86ddcc28530c9a2c:p16:251:07dc65a47e1d)",
+      "pdf_page": 16,
+      "printed_page": "16 of 24",
+      "summary": "the five-level scale as equally spaced steps of efficiency, which the data do not support in any case."
+    },
+    {
+      "section": "252",
+      "heading": "PDF p. 16: 5.2. What the Data Support, and What They Do Not (86ddcc28530c9a2c:p16:252:8e90a74ef220)",
+      "pdf_page": 16,
+      "printed_page": "16 of 24",
+      "summary": "5.2. What the Data Support, and What They Do Not Within the acquisition campaign, the five wear levels are almost perfectly separable"
+    },
+    {
+      "section": "253",
+      "heading": "PDF p. 16: 5.2. What the Data Support, and What They Do Not (86ddcc28530c9a2c:p16:253:596328e6570d)",
+      "pdf_page": 16,
+      "printed_page": "16 of 24",
+      "summary": "from the pressure signals or from any single accelerometer (Table 2). Taken alone, that"
+    },
+    {
+      "section": "254",
+      "heading": "PDF p. 16: 5.2. What the Data Support, and What They Do Not (86ddcc28530c9a2c:p16:254:8ac58ad7bcb0)",
+      "pdf_page": 16,
+      "printed_page": "16 of 24",
+      "summary": "number is weak evidence for a diagnostic capability. Each wear condition was recorded once, on one mounting of the pump, with one combination of machined or reused plates, within a few minutes; the records of a condition therefore share not only its wear state but also that mounting, the exact seating of the plates, the placement of the accelerometer and the conditions of that session. A classifier can exploit any such stable difference, wear- related or not, and a record-level cross-validation cannot tell them apart—neither can the chronological split, which spans only minutes. The five-class accuracy is thus a measure of within-campaign separability, and it should not be read as the accuracy that would be obtained on a new mounting, a new session or another pump of the same type. The LOCO analysis provides stronger evidence for part of the result. The transition to significant loss of volumetric efficiency is detected on a wear state absent from training, from the pressure channels at both operating points and from the vibration of three of the four pickups at 700 psi—so these models have learned a property shared by the degraded conditions, not only the fingerprint of individual recordings. Even this result is bounded by the same campaign: the held-out condition was recorded with the same instruments, the same oil and the same bench as the training conditions, and whether the boundary holds on another mounting or another pump remains to be demonstrated. The fine five-"
+    },
+    {
+      "section": "255",
+      "heading": "PDF p. 16: 5.2. What the Data Support, and What They Do Not (86ddcc28530c9a2c:p16:255:8361b94afbed)",
+      "pdf_page": 16,
+      "printed_page": "16 of 24",
+      "summary": "level grading is supported only within the campaign; neither the classifier nor the regressor resolves the mild-wear states of an unseen condition."
+    },
+    {
+      "section": "256",
+      "heading": "PDF p. 16: 5.3. Multi-Sensor Reading (86ddcc28530c9a2c:p16:256:423da3d2311a)",
+      "pdf_page": 16,
+      "printed_page": "16 of 24",
+      "summary": "5.3. Multi-Sensor Reading For this fault, the pressure channels are the most robust source: they carry the full within-campaign signature, and they are the only feature group whose degradation deci- sion generalises to an unseen condition at both operating points. This is expected, since"
+    },
+    {
+      "section": "257",
+      "heading": "PDF p. 16: 5.3. Multi-Sensor Reading (86ddcc28530c9a2c:p16:257:9faac02d8bf5)",
+      "pdf_page": 16,
+      "printed_page": "16 of 24",
+      "summary": "the pressure signature (Figure 7) is a direct hydraulic consequence of the leakage rather"
+    },
+    {
+      "section": "258",
+      "heading": "PDF p. 16: 5.3. Multi-Sensor Reading (86ddcc28530c9a2c:p16:258:26080df2721d)",
+      "pdf_page": 16,
+      "printed_page": "16 of 24",
+      "summary": "than a learned statistical pattern. Among the accelerometers, the three positions on the piston barrel and over the bearing and valve plates (pickups 1–3) perform alike—within the campaign and under LOCO at 700 psi—whereas pickup 4, on the precharge pump, generalises worse. At the unloaded operating point no accelerometer generalises reliably: each of them fails on at least one held-out condition. Stacking the four pickups into one feature set does not help: it lowers the within-campaign accuracy of the linear model and"
+    },
+    {
+      "section": "259",
+      "heading": "PDF p. 16: 5.3. Multi-Sensor Reading (86ddcc28530c9a2c:p16:259:fdbadb54c7b0)",
+      "pdf_page": 16,
+      "printed_page": "16 of 24",
+      "summary": "its LOCO accuracy (87.5% on average, 53.1% for C3, against 100% for pickups 1–3 alone),"
+    },
+    {
+      "section": "260",
+      "heading": "PDF p. 16: 5.3. Multi-Sensor Reading (86ddcc28530c9a2c:p16:260:2cb010df22c5)",
+      "pdf_page": 16,
+      "printed_page": "16 of 24",
+      "summary": "because it mixes sensors whose features respond differently to wear. The other positions remain useful for other faults (bearing defects, cavitation, precharge-pump faults), which is where multi-sensor fusion pays off [ 27,37]. Within the scope of this dataset, the most economical instrumentation for detecting significant valve-plate wear on this pump is an outlet- and a precharge-pressure transducer, with one accelerometer on the pump body near the plates as a complementary check at loaded conditions; whether this holds on other mountings and pumps must be verified."
+    },
+    {
+      "section": "261",
+      "heading": "PDF p. 16: 5.4. Role of PCA, Kernel PCA and Feature Selection (86ddcc28530c9a2c:p16:261:a14588156272)",
+      "pdf_page": 16,
+      "printed_page": "16 of 24",
+      "summary": "5.4. Role of PCA, Kernel PCA and Feature Selection In this study, PCA serves mainly as an analysis tool: projecting the features on the first"
+    },
+    {
+      "section": "262",
+      "heading": "PDF p. 16: 5.4. Role of PCA, Kernel PCA and Feature Selection (86ddcc28530c9a2c:p16:262:a96637f2b3ee)",
+      "pdf_page": 16,
+      "printed_page": "16 of 24",
+      "summary": "two components shows that the five conditions form two groups (Figure 9), with the first"
+    },
+    {
+      "section": "263",
+      "heading": "PDF p. 16: 5.4. Role of PCA, Kernel PCA and Feature Selection (86ddcc28530c9a2c:p16:263:09aa77aea608)",
+      "pdf_page": 16,
+      "printed_page": "16 of 24",
+      "summary": "component alone (61% of the variance) encoding the mild/severe split—the same structure that the LOCO analysis later reveals. As a reduction step before the classifier, its effect"
+    },
+    {
+      "section": "264",
+      "heading": "PDF p. 17: 5.4. Role of PCA, Kernel PCA and Feature Selection (86ddcc28530c9a2c:p17:264:938e8454c59c)",
+      "pdf_page": 17,
+      "printed_page": "17 of 24",
+      "summary": "depends on how much variance is retained (Figure 14). For pickup 2 at 700 psi, keeping"
+    },
+    {
+      "section": "265",
+      "heading": "PDF p. 17: 5.4. Role of PCA, Kernel PCA and Feature Selection (86ddcc28530c9a2c:p17:265:7f06c5fe47f1)",
+      "pdf_page": 17,
+      "printed_page": "17 of 24",
+      "summary": "95% of the variance (six components) lowers the five-class accuracy from 98.9% to 91.7%, and 99% of the variance is needed to recover 98.5%; for the four pooled pickups, the loss"
+    },
+    {
+      "section": "266",
+      "heading": "PDF p. 17: 5.4. Role of PCA, Kernel PCA and Feature Selection (86ddcc28530c9a2c:p17:266:ea78299acee8)",
+      "pdf_page": 17,
+      "printed_page": "17 of 24",
+      "summary": "is severe (93.0% to 55.8% at 95%); for the pressure channels, it is small (99.6% to 99.2%)."
+    },
+    {
+      "section": "267",
+      "heading": "PDF p. 17: 5.4. Role of PCA, Kernel PCA and Feature Selection (86ddcc28530c9a2c:p17:267:90a867bfba87)",
+      "pdf_page": 17,
+      "printed_page": "17 of 24",
+      "summary": "The reason is that PCA orders directions by variance without regard to the labels [34]: the directions that separate the mild-wear states carry little variance and are discarded first. A supervised projection that uses the labels, Fisher’s LDA onto four dimensions, keeps the accuracy of the full feature set for pickup 2 (98.4%) and pressure (99.6%). For the coarse decision with pickup 2 at 700 psi, the reduction is harmless: the LOCO detection of significant degradation stays at 100% for every PCA level tested, because that decision lies along the first, high-variance component. This does not hold for every feature group: with the pressure channels reduced to four components, the LOCO accuracy falls from 99.7% to 86.7% (65.2% for the held-out C4). PCA is therefore useful here to visualise and explain the structure of the data, but not to improve the fine grading or the generalisation, for which the standardised features are used directly."
+    },
+    {
+      "section": "268",
+      "heading": "PDF p. 17: 5.4. Role of PCA, Kernel PCA and Feature Selection (86ddcc28530c9a2c:p17:268:fcd936693d07)",
+      "pdf_page": 17,
+      "printed_page": "17 of 24",
+      "summary": "Variance retained by PCA [%] (100 = no reduction; star = LDA)"
+    },
+    {
+      "section": "269",
+      "heading": "PDF p. 17: 5.4. Role of PCA, Kernel PCA and Feature Selection (86ddcc28530c9a2c:p17:269:7a591457fa3a)",
+      "pdf_page": 17,
+      "printed_page": "17 of 24",
+      "summary": "50 60 70 80 90 100"
+    },
+    {
+      "section": "270",
+      "heading": "PDF p. 17: 5.4. Role of PCA, Kernel PCA and Feature Selection (86ddcc28530c9a2c:p17:270:ff7243f85e0e)",
+      "pdf_page": 17,
+      "printed_page": "17 of 24",
+      "summary": "Five-class accuracy [%] 0 20 40 60 80 100 Pickup 2, 700 psi 4 pickups, 700 psi Pressure, 700 psi"
+    },
+    {
+      "section": "271",
+      "heading": "PDF p. 17: 5.4. Role of PCA, Kernel PCA and Feature Selection (86ddcc28530c9a2c:p17:271:5702a9e732d8)",
+      "pdf_page": 17,
+      "printed_page": "17 of 24",
+      "summary": "Figure 14. Five-class accuracy of the linear SVM ( C = 1, record-level cross-validation) after PCA"
+    },
+    {
+      "section": "272",
+      "heading": "PDF p. 17: 5.4. Role of PCA, Kernel PCA and Feature Selection (86ddcc28530c9a2c:p17:272:0c7c90af3909)",
+      "pdf_page": 17,
+      "printed_page": "17 of 24",
+      "summary": "reduction, as a function of the variance retained (100% = no reduction); the stars give the accuracy"
+    },
+    {
+      "section": "273",
+      "heading": "PDF p. 17: 5.4. Role of PCA, Kernel PCA and Feature Selection (86ddcc28530c9a2c:p17:273:eeb43f240942)",
+      "pdf_page": 17,
+      "printed_page": "17 of 24",
+      "summary": "after a supervised LDA projection onto four dimensions."
+    },
+    {
+      "section": "274",
+      "heading": "PDF p. 17: 5.4. Role of PCA, Kernel PCA and Feature Selection (86ddcc28530c9a2c:p17:274:bdf05dd944e5)",
+      "pdf_page": 17,
+      "printed_page": "17 of 24",
+      "summary": "Table 6 compares PCA and kernel PCA for the same number of retained components,"
+    },
+    {
+      "section": "275",
+      "heading": "PDF p. 17: 5.4. Role of PCA, Kernel PCA and Feature Selection (86ddcc28530c9a2c:p17:275:5c5229d3c18e)",
+      "pdf_page": 17,
+      "printed_page": "17 of 24",
+      "summary": "each followed by a linear and an RBF SVM. Kernel PCA does not improve on linear PCA: for a given number of components, it reaches similar or lower accuracy in almost every case, and neither projection exceeds the accuracy of the full feature set. The nonlinear structure that matters for this problem is better handled by the classifier than by the projection: with few components, the RBF SVM recovers much of what the linear SVM loses—for the four pooled pickups, four principal components give 49.0% with the linear kernel and 89.9% with the RBF kernel—while with the full feature set, the gap between the two kernels is much smaller (94.1% and 97.4% for the pooled pickups, and no significant difference for"
+    },
+    {
+      "section": "276",
+      "heading": "PDF p. 17: 5.4. Role of PCA, Kernel PCA and Feature Selection (86ddcc28530c9a2c:p17:276:8428b54e7171)",
+      "pdf_page": 17,
+      "printed_page": "17 of 24",
+      "summary": "any single sensor; Table 2). Under LOCO, kernel PCA with four components also degrades"
+    },
+    {
+      "section": "277",
+      "heading": "PDF p. 17: 5.4. Role of PCA, Kernel PCA and Feature Selection (86ddcc28530c9a2c:p17:277:e76f4257b16a)",
+      "pdf_page": 17,
+      "printed_page": "17 of 24",
+      "summary": "the detection of significant degradation from the pressure channels (72.8% on average,"
+    },
+    {
+      "section": "278",
+      "heading": "PDF p. 17: 5.4. Role of PCA, Kernel PCA and Feature Selection (86ddcc28530c9a2c:p17:278:e79a876de863)",
+      "pdf_page": 17,
+      "printed_page": "17 of 24",
+      "summary": "16.7% for the held-out C3), whereas with pickup 2 at 700 psi it remains high (98.7%)."
+    },
+    {
+      "section": "279",
+      "heading": "PDF p. 18: 5.4. Role of PCA, Kernel PCA and Feature Selection (86ddcc28530c9a2c:p18:279:e53feb309a24)",
+      "pdf_page": 18,
+      "printed_page": "18 of 24",
+      "summary": "Table 6. Five-class accuracy [%] for a fixed number of components retained by PCA and by kernel"
+    },
+    {
+      "section": "280",
+      "heading": "PDF p. 18: 5.4. Role of PCA, Kernel PCA and Feature Selection (86ddcc28530c9a2c:p18:280:b7106d7095c5)",
+      "pdf_page": 18,
+      "printed_page": "18 of 24",
+      "summary": "PCA (Gaussian kernel), followed by a linear or an RBF SVM (C = 1; record-level cross-validation,"
+    },
+    {
+      "section": "281",
+      "heading": "PDF p. 18: 5.4. Role of PCA, Kernel PCA and Feature Selection (86ddcc28530c9a2c:p18:281:58f6875dac5e)",
+      "pdf_page": 18,
+      "printed_page": "18 of 24",
+      "summary": "5 folds × 5 repetitions). “All” = no reduction."
+    },
+    {
+      "section": "282",
+      "heading": "PDF p. 18: 5.4. Role of PCA, Kernel PCA and Feature Selection (86ddcc28530c9a2c:p18:282:e61572dcef1e)",
+      "pdf_page": 18,
+      "printed_page": "18 of 24",
+      "summary": "Feature Group Components PCA + Linear PCA + RBF KPCA + Linear KPCA + RBF Pressure, 700 psi"
+    },
+    {
+      "section": "283",
+      "heading": "PDF p. 18: 5.4. Role of PCA, Kernel PCA and Feature Selection (86ddcc28530c9a2c:p18:283:18d66e57ef36)",
+      "pdf_page": 18,
+      "printed_page": "18 of 24",
+      "summary": "2 89.4 89.9 90.1 92.3"
+    },
+    {
+      "section": "284",
+      "heading": "PDF p. 18: 5.4. Role of PCA, Kernel PCA and Feature Selection (86ddcc28530c9a2c:p18:284:f076999de2f7)",
+      "pdf_page": 18,
+      "printed_page": "18 of 24",
+      "summary": "4 98.0 97.1 95.7 96.5"
+    },
+    {
+      "section": "285",
+      "heading": "PDF p. 18: 5.4. Role of PCA, Kernel PCA and Feature Selection (86ddcc28530c9a2c:p18:285:14b72ea0b248)",
+      "pdf_page": 18,
+      "printed_page": "18 of 24",
+      "summary": "8 98.8 97.9 97.4 96.8"
+    },
+    {
+      "section": "286",
+      "heading": "PDF p. 18: 5.4. Role of PCA, Kernel PCA and Feature Selection (86ddcc28530c9a2c:p18:286:8a98fe3e5302)",
+      "pdf_page": 18,
+      "printed_page": "18 of 24",
+      "summary": "20 99.5 98.5 97.5 98.0"
+    },
+    {
+      "section": "287",
+      "heading": "PDF p. 18: 5.4. Role of PCA, Kernel PCA and Feature Selection (86ddcc28530c9a2c:p18:287:5f7a8226b884)",
+      "pdf_page": 18,
+      "printed_page": "18 of 24",
+      "summary": "All (63) 99.6 98.5 – – Pickup 2, 700 psi"
+    },
+    {
+      "section": "288",
+      "heading": "PDF p. 18: 5.4. Role of PCA, Kernel PCA and Feature Selection (86ddcc28530c9a2c:p18:288:db424b76bd96)",
+      "pdf_page": 18,
+      "printed_page": "18 of 24",
+      "summary": "2 79.3 75.6 62.4 69.5"
+    },
+    {
+      "section": "289",
+      "heading": "PDF p. 18: 5.4. Role of PCA, Kernel PCA and Feature Selection (86ddcc28530c9a2c:p18:289:308fa6217447)",
+      "pdf_page": 18,
+      "printed_page": "18 of 24",
+      "summary": "4 91.0 91.3 86.1 86.6"
+    },
+    {
+      "section": "290",
+      "heading": "PDF p. 18: 5.4. Role of PCA, Kernel PCA and Feature Selection (86ddcc28530c9a2c:p18:290:e66234553ae7)",
+      "pdf_page": 18,
+      "printed_page": "18 of 24",
+      "summary": "8 98.5 97.4 95.1 95.0"
+    },
+    {
+      "section": "291",
+      "heading": "PDF p. 18: 5.4. Role of PCA, Kernel PCA and Feature Selection (86ddcc28530c9a2c:p18:291:d784cf8f4d92)",
+      "pdf_page": 18,
+      "printed_page": "18 of 24",
+      "summary": "20 98.9 97.4 97.4 97.6"
+    },
+    {
+      "section": "292",
+      "heading": "PDF p. 18: 5.4. Role of PCA, Kernel PCA and Feature Selection (86ddcc28530c9a2c:p18:292:f71858291f89)",
+      "pdf_page": 18,
+      "printed_page": "18 of 24",
+      "summary": "All (21) 98.9 97.4 – – Pickup 2, neutral"
+    },
+    {
+      "section": "293",
+      "heading": "PDF p. 18: 5.4. Role of PCA, Kernel PCA and Feature Selection (86ddcc28530c9a2c:p18:293:df647184ceb1)",
+      "pdf_page": 18,
+      "printed_page": "18 of 24",
+      "summary": "4 88.2 87.2 83.0 84.0"
+    },
+    {
+      "section": "294",
+      "heading": "PDF p. 18: 5.4. Role of PCA, Kernel PCA and Feature Selection (86ddcc28530c9a2c:p18:294:b80e67776099)",
+      "pdf_page": 18,
+      "printed_page": "18 of 24",
+      "summary": "8 93.7 91.6 88.8 89.1"
+    },
+    {
+      "section": "295",
+      "heading": "PDF p. 18: 5.4. Role of PCA, Kernel PCA and Feature Selection (86ddcc28530c9a2c:p18:295:9b23cd22c47e)",
+      "pdf_page": 18,
+      "printed_page": "18 of 24",
+      "summary": "All (21) 95.4 92.6 – – 4 pickups pooled, 700 psi"
+    },
+    {
+      "section": "296",
+      "heading": "PDF p. 18: 5.4. Role of PCA, Kernel PCA and Feature Selection (86ddcc28530c9a2c:p18:296:ed493d1253a1)",
+      "pdf_page": 18,
+      "printed_page": "18 of 24",
+      "summary": "4 49.0 89.9 39.5 87.0"
+    },
+    {
+      "section": "297",
+      "heading": "PDF p. 18: 5.4. Role of PCA, Kernel PCA and Feature Selection (86ddcc28530c9a2c:p18:297:9974edb58150)",
+      "pdf_page": 18,
+      "printed_page": "18 of 24",
+      "summary": "8 69.6 91.3 61.2 90.2"
+    },
+    {
+      "section": "298",
+      "heading": "PDF p. 18: 5.4. Role of PCA, Kernel PCA and Feature Selection (86ddcc28530c9a2c:p18:298:fb2c7047d753)",
+      "pdf_page": 18,
+      "printed_page": "18 of 24",
+      "summary": "20 93.0 96.3 78.4 95.4"
+    },
+    {
+      "section": "299",
+      "heading": "PDF p. 18: 5.4. Role of PCA, Kernel PCA and Feature Selection (86ddcc28530c9a2c:p18:299:0cf18acd404c)",
+      "pdf_page": 18,
+      "printed_page": "18 of 24",
+      "summary": "All (21) 93.0 96.2 – –"
+    },
+    {
+      "section": "300",
+      "heading": "PDF p. 18: 5.4. Role of PCA, Kernel PCA and Feature Selection (86ddcc28530c9a2c:p18:300:d2802e9b8ee6)",
+      "pdf_page": 18,
+      "printed_page": "18 of 24",
+      "summary": "The main analyses use the full feature set; Table 7 shows how the accuracy changes"
+    },
+    {
+      "section": "301",
+      "heading": "PDF p. 18: 5.4. Role of PCA, Kernel PCA and Feature Selection (86ddcc28530c9a2c:p18:301:8c10d8d15521)",
+      "pdf_page": 18,
+      "printed_page": "18 of 24",
+      "summary": "when only part of it is kept. When the features are ranked inside each training fold by their ANOVA F-score or by mRMR, the eight to twelve best-ranked features already give practically the accuracy of the full set for pressure and for a single accelerometer, while the pooled pickups need almost all of them. The features ranked highest by the F-score agree"
+    },
+    {
+      "section": "302",
+      "heading": "PDF p. 18: 5.4. Role of PCA, Kernel PCA and Feature Selection (86ddcc28530c9a2c:p18:302:1835b4b038f1)",
+      "pdf_page": 18,
+      "printed_page": "18 of 24",
+      "summary": "with Figure 10: the level of the outlet and precharge pressures and the spectral shape of"
+    },
+    {
+      "section": "303",
+      "heading": "PDF p. 18: 5.4. Role of PCA, Kernel PCA and Feature Selection (86ddcc28530c9a2c:p18:303:e476ffea0de4)",
+      "pdf_page": 18,
+      "printed_page": "18 of 24",
+      "summary": "the leakage flow for the pressure group, and the vibration level and spectral centroid for the accelerometers. Feature selection thus reduces the cost of the model without changing its accuracy; it does not change the conclusions. Notably, the three best-ranked pressure features alone detect significant degradation on every held-out condition (100% under LOCO), consistent with the physical explanation of Section 5.1."
+    },
+    {
+      "section": "304",
+      "heading": "PDF p. 18: 5.4. Role of PCA, Kernel PCA and Feature Selection (86ddcc28530c9a2c:p18:304:9229bdd481ba)",
+      "pdf_page": 18,
+      "printed_page": "18 of 24",
+      "summary": "Table 7. Five-class accuracy [%] of the linear SVM ( C = 1) trained on the k best-ranked features,"
+    },
+    {
+      "section": "305",
+      "heading": "PDF p. 18: 5.4. Role of PCA, Kernel PCA and Feature Selection (86ddcc28530c9a2c:p18:305:e86de0975a45)",
+      "pdf_page": 18,
+      "printed_page": "18 of 24",
+      "summary": "with the ranking computed inside each training fold by the ANOVA F-score (F) or by mRMR (M); record-level cross-validation, 5 folds × 5 repetitions. k"
+    },
+    {
+      "section": "306",
+      "heading": "PDF p. 18: 5.4. Role of PCA, Kernel PCA and Feature Selection (86ddcc28530c9a2c:p18:306:2ea58880a668)",
+      "pdf_page": 18,
+      "printed_page": "18 of 24",
+      "summary": "Pressure, 700 psi Pickup 2, 700 psi Pickup 2, Neutral 4 Pickups, 700 psi"
+    },
+    {
+      "section": "307",
+      "heading": "PDF p. 18: 5.4. Role of PCA, Kernel PCA and Feature Selection (86ddcc28530c9a2c:p18:307:a9d80e432780)",
+      "pdf_page": 18,
+      "printed_page": "18 of 24",
+      "summary": "F M F M F M F M"
+    },
+    {
+      "section": "308",
+      "heading": "PDF p. 18: 5.4. Role of PCA, Kernel PCA and Feature Selection (86ddcc28530c9a2c:p18:308:d6b5a430f95a)",
+      "pdf_page": 18,
+      "printed_page": "18 of 24",
+      "summary": "3 95.3 93.6 86.6 92.4 84.8 84.2 52.5 43.6"
+    },
+    {
+      "section": "309",
+      "heading": "PDF p. 18: 5.4. Role of PCA, Kernel PCA and Feature Selection (86ddcc28530c9a2c:p18:309:7878b9f44c36)",
+      "pdf_page": 18,
+      "printed_page": "18 of 24",
+      "summary": "6 97.4 98.4 93.5 94.8 92.2 93.2 64.0 56.5"
+    },
+    {
+      "section": "310",
+      "heading": "PDF p. 18: 5.4. Role of PCA, Kernel PCA and Feature Selection (86ddcc28530c9a2c:p18:310:83f716ddf30b)",
+      "pdf_page": 18,
+      "printed_page": "18 of 24",
+      "summary": "8 99.2 99.6 97.5 98.1 94.3 94.2 81.3 69.0"
+    },
+    {
+      "section": "311",
+      "heading": "PDF p. 18: 5.4. Role of PCA, Kernel PCA and Feature Selection (86ddcc28530c9a2c:p18:311:bcbfd4853a5b)",
+      "pdf_page": 18,
+      "printed_page": "18 of 24",
+      "summary": "12 100 99.3 98.9 99.0 96.0 94.5 85.3 84.2"
+    },
+    {
+      "section": "312",
+      "heading": "PDF p. 18: 5.4. Role of PCA, Kernel PCA and Feature Selection (86ddcc28530c9a2c:p18:312:fbd9e7dde3b2)",
+      "pdf_page": 18,
+      "printed_page": "18 of 24",
+      "summary": "All 99.6 99.6 98.9 98.9 95.4 95.4 93.0 93.0"
+    },
+    {
+      "section": "313",
+      "heading": "PDF p. 18: 5.5. Operating-Point Dependence and How It Could Be Addressed (86ddcc28530c9a2c:p18:313:153bc796fbef)",
+      "pdf_page": 18,
+      "printed_page": "18 of 24",
+      "summary": "5.5. Operating-Point Dependence and How It Could Be Addressed"
+    },
+    {
+      "section": "314",
+      "heading": "PDF p. 18: 5.5. Operating-Point Dependence and How It Could Be Addressed (86ddcc28530c9a2c:p18:314:a92e078cfb80)",
+      "pdf_page": 18,
+      "printed_page": "18 of 24",
+      "summary": "The strong dependence on the operating point (Table 5) is expected physically: at"
+    },
+    {
+      "section": "315",
+      "heading": "PDF p. 18: 5.5. Operating-Point Dependence and How It Could Be Addressed (86ddcc28530c9a2c:p18:315:9a44d2853077)",
+      "pdf_page": 18,
+      "printed_page": "18 of 24",
+      "summary": "the unloaded point, the pump delivers flow against almost no resistance, the precharge circuit is not stressed, and the leakage that defines the fault has little effect on the pressures and the vibration—the neutral-point vibration models do not even generalise across wear"
+    },
+    {
+      "section": "316",
+      "heading": "PDF p. 19: 5.5. Operating-Point Dependence and How It Could Be Addressed (86ddcc28530c9a2c:p19:316:bbacafa650cc)",
+      "pdf_page": 19,
+      "printed_page": "19 of 24",
+      "summary": "conditions at that point. A model trained at one point has thus learned a different mapping from the one needed at the other. Three strategies could reduce this dependence in future work. The first is to include the operating point in the training data, by recording a dense sweep of load pressures (and, ideally, speeds) for every wear state, so that the classifier learns wear-related changes conditional on the operating point. The second is to use features normalised by the operating condition—for instance, deviations from a healthy baseline recorded at the same operating point, or physically normalised quantities such as the ratio of precharge to outlet pressure; the simple healthy-reference normalisation tested here helped only in some transfers, which suggests that a baseline must be learned as a function of the operating point rather than stored at two points. The third is transfer learning and domain adaptation, in which a model trained on labelled data at one condition is adapted, with little or no labelled data, to another [ 44,45], or multimode monitoring schemes that first identify the operating mode [55]. Evaluating these strategies requires more operating points than the two available here."
+    },
+    {
+      "section": "317",
+      "heading": "PDF p. 19: 5.6. Induced Versus Natural Wear (86ddcc28530c9a2c:p19:317:86894f9f2489)",
+      "pdf_page": 19,
+      "printed_page": "19 of 24",
+      "summary": "5.6. Induced Versus Natural Wear The wear states were produced by lapping and turning the plates and, as the roughness data show, by combining machined and reused plates [51]. This allows controlled, well- separated states, but it differs from natural wear in several ways: natural wear is progressive and non-uniform, concentrated where the sealing lands are most loaded; it is accompanied by the wear of other parts (slippers, swashplate, bearings); and it evolves together with the oil condition and the operating history. A model trained on machined states may therefore rely on features—for example, a particular pattern of leakage between the kidney ports or a particular seating of a reused plate—that natural wear does not reproduce, and it has not been tested on naturally worn components. The coarse boundary found here is defined by a hydraulic consequence (the loss of precharge pressure) that any sufficiently advanced valve-plate wear should produce, which gives some reason to expect it to transfer better than the fine grading; this expectation, however, remains to be verified. Studies in which the wear develops naturally during long operation, as in Ref. [37], are the necessary next step."
+    },
+    {
+      "section": "318",
+      "heading": "PDF p. 19: 5.7. Potential Confounding Factors (86ddcc28530c9a2c:p19:318:bb884eb50ada)",
+      "pdf_page": 19,
+      "printed_page": "19 of 24",
+      "summary": "5.7. Potential Confounding Factors Because each wear condition coincides with one mounting and one short record- ing session, any factor that varied between sessions could contribute to the separability, and several can be assessed from the acquisition records. Oil temperature was held within"
+    },
+    {
+      "section": "319",
+      "heading": "PDF p. 19: 5.7. Potential Confounding Factors (86ddcc28530c9a2c:p19:319:4e7c3ac0ca0a)",
+      "pdf_page": 19,
+      "printed_page": "19 of 24",
+      "summary": "110 ± 10 ◦F after a 10–15 min warm-up [51]; a spread of 20 ◦F changes the oil viscosity and"
+    },
+    {
+      "section": "320",
+      "heading": "PDF p. 19: 5.7. Potential Confounding Factors (86ddcc28530c9a2c:p19:320:a9cbda8b898f)",
+      "pdf_page": 19,
+      "printed_page": "19 of 24",
+      "summary": "hence the leakage, so part of the difference between neighbouring mild states could be thermal, and the temperature of each record was not stored. Acquisition order does not follow the wear order: according to the time stamps of the original files, C1 was recorded on 22 February, C2, C5 and C4 (in that order) on 23 February, and C3 on 25 February; a slow drift of the bench over the campaign would therefore not reproduce the ordering of the wear states. Mounting and plate seating changed with every condition, and some plates were reused across conditions; this confound cannot be separated from the wear state with the available data and is the main reason why the within-campaign accuracy cannot be read as cross-session performance. Accelerometer placement was repeated at each of the four points for each condition, so small differences in the mounting of the sensor would affect the vibration features but not the pressure features; the fact that the pressure channels generalise at least as well as the vibration under LOCO suggests that sensor placement is not the main source of separability. Fluid condition (contamination, ageing) was not"
+    },
+    {
+      "section": "321",
+      "heading": "PDF p. 20: 5.7. Potential Confounding Factors (86ddcc28530c9a2c:p20:321:4e0b24e3ab28)",
+      "pdf_page": 20,
+      "printed_page": "20 of 24",
+      "summary": "monitored; since the campaign lasted four days, large changes are unlikely, but they cannot be excluded."
+    },
+    {
+      "section": "322",
+      "heading": "PDF p. 20: 5.8. Comparison with the Literature (86ddcc28530c9a2c:p20:322:718ea4e7632d)",
+      "pdf_page": 20,
+      "printed_page": "20 of 24",
+      "summary": "5.8. Comparison with the Literature"
+    },
+    {
+      "section": "323",
+      "heading": "PDF p. 20: 5.8. Comparison with the Literature (86ddcc28530c9a2c:p20:323:9ba0c1b163a7)",
+      "pdf_page": 20,
+      "printed_page": "20 of 24",
+      "summary": "Table 8 places the results next to those of the two most closely related wear-"
+    },
+    {
+      "section": "324",
+      "heading": "PDF p. 20: 5.8. Comparison with the Literature (86ddcc28530c9a2c:p20:324:c5596cb3fcbc)",
+      "pdf_page": 20,
+      "printed_page": "20 of 24",
+      "summary": "classification studies for which both the validation protocol and the numerical results are reported in full [ 35,37]. Direct comparison is limited because the pumps, the faults, the number of classes and—most importantly—the validation protocols differ. The closest reference is the work of Maradey Lázaro and Borrás Pinilla [35], carried out on the same test bench and the same set of wear conditions—including the sixth, 64.9% condition that is excluded here—with wavelet-packet features of the vibration signals and several neural-"
+    },
+    {
+      "section": "325",
+      "heading": "PDF p. 20: 5.8. Comparison with the Literature (86ddcc28530c9a2c:p20:325:4e23f02fca76)",
+      "pdf_page": 20,
+      "printed_page": "20 of 24",
+      "summary": "network classifiers; on a stratified 70/30 split they report test accuracies of 83.3–95.8%,"
+    },
+    {
+      "section": "326",
+      "heading": "PDF p. 20: 5.8. Comparison with the Literature (86ddcc28530c9a2c:p20:326:99f8c753bcd3)",
+      "pdf_page": 20,
+      "printed_page": "20 of 24",
+      "summary": "of the same order as the within-campaign accuracies of Table 2. The difference lies in"
+    },
+    {
+      "section": "327",
+      "heading": "PDF p. 20: 5.8. Comparison with the Literature (86ddcc28530c9a2c:p20:327:6b7b76bb3ace)",
+      "pdf_page": 20,
+      "printed_page": "20 of 24",
+      "summary": "what is additionally reported. Konieczny et al. [37] worked with naturally developed wear and verified their classifier on new measurement data, with a drop from 94.5% (cross- validation) to 90%; the present study cannot offer a comparable test on new data, but it quantifies generalisation to a wear state absent from training, which is not reported by"
+    },
+    {
+      "section": "328",
+      "heading": "PDF p. 20: 5.8. Comparison with the Literature (86ddcc28530c9a2c:p20:328:51bb793537ea)",
+      "pdf_page": 20,
+      "printed_page": "20 of 24",
+      "summary": "the studies compared in Table 8; generalisation across operating conditions has been ad-"
+    },
+    {
+      "section": "329",
+      "heading": "PDF p. 20: 5.8. Comparison with the Literature (86ddcc28530c9a2c:p20:329:d1e55374fb95)",
+      "pdf_page": 20,
+      "printed_page": "20 of 24",
+      "summary": "dressed with transfer learning by Dong et al. [44]. What the present study adds is therefore not a higher accuracy, but a separation between what generalises and what reflects only within-campaign separability."
+    },
+    {
+      "section": "330",
+      "heading": "PDF p. 20: 5.8. Comparison with the Literature (86ddcc28530c9a2c:p20:330:46c9aad64e8c)",
+      "pdf_page": 20,
+      "printed_page": "20 of 24",
+      "summary": "Table 8. Comparison with related wear-classification studies of piston pumps. “Validation” states"
+    },
+    {
+      "section": "331",
+      "heading": "PDF p. 20: 5.8. Comparison with the Literature (86ddcc28530c9a2c:p20:331:eb4fd7675726)",
+      "pdf_page": 20,
+      "printed_page": "20 of 24",
+      "summary": "how each reported accuracy was obtained. Study Pump/Fault Signals, Method Validation Reported Accuracy Maradey Lázaro and Borrás Pinilla [35] Axial piston pump, same bench and wear conditions as this work; induced valve-plate wear, 6 states Vibration; wavelet-packet features; Adaline, nonlinear and MLP networks Stratified 70/ 30 train/test split 83.3–95.8% (test) Konieczny et al. [37] Multi-piston pump; natural wear, 3 states Vibration; k-NN Cross-validation; verification on new measurements 94.5% (CV); 90% (new data) This work Axial piston pump; induced valve-plate wear, 5 states Pressure, vibration; SVM Record-level CV 94.1–100% LOCO, binary (<80%) 99.7–100% (pressure); 100% (pickups 1–3, 700 psi) LOCO, continuous efficiency MAE 3.6–7.0 points Cross-operating- point 30–95% (binary)"
+    },
+    {
+      "section": "332",
+      "heading": "PDF p. 20: 5.9. Limitations (86ddcc28530c9a2c:p20:332:4bc854065378)",
+      "pdf_page": 20,
+      "printed_page": "20 of 24",
+      "summary": "5.9. Limitations The main limitations of the study are the following. (i) Single campaign, one mounting per condition. All the data come from one acquisition campaign, and each wear condition corresponds to one mounting of the pump, with its own combination of plates; the models may therefore capture the configuration, sensor response and conditions of each session"
+    },
+    {
+      "section": "333",
+      "heading": "PDF p. 21: 5.9. Limitations (86ddcc28530c9a2c:p21:333:fea8f08c30ba)",
+      "pdf_page": 21,
+      "printed_page": "21 of 24",
+      "summary": "together with the wear. A between-session validation—disassembly, remounting and re- recording of the same wear state, ideally on another day and another pump—is necessary before any of the within-campaign accuracies can be read as diagnostic performance, and it is the most important direction for future work. (ii) Two operating points. Models do not transfer between the loaded and unloaded points, and two points are not enough to characterise or correct this dependence. (iii) Indirect, approximate labels. The volumetric efficiency was estimated from the leakage flow and has no quantified uncertainty; the class boundaries between neighbouring mild states are correspondingly uncertain, although the C3/C4 boundary is fixed by the directly measured precharge pressure. (iv) Induced wear. Machined and reused plates may not reproduce natural wear, and no naturally worn component was tested. (v) Unrecorded covariates. The oil temperature of each record, the oil condition and the exact sensor mounting were not stored. (vi) Finally, a single fault mode is considered, the processing is offline, and the pressure and vibration signals were recorded separately, which prevented an observation-level fusion of the two modalities."
+    },
+    {
+      "section": "334",
+      "heading": "PDF p. 21: 6. Conclusions (86ddcc28530c9a2c:p21:334:b0842b02f97c)",
+      "pdf_page": 21,
+      "printed_page": "21 of 24",
+      "summary": "6. Conclusions Pressure, flow and vibration signals recorded on a test bench in a single acquisition campaign were used to study how far valve-plate wear—and the associated loss of vol- umetric efficiency—can be detected and graded in an Eaton series 54 axial piston pump with standard statistical features and classifiers. All the conclusions below refer to this dataset: five induced wear states, each recorded on one mounting of the pump, at two operating points. • The loss of volumetric efficiency has a clear hydraulic signature: as efficiency falls from 94.9% to 69.5%, outlet and precharge pressure drop and leakage flow rises, with a sharp step once the precharge pressure can no longer be held. • Within the acquisition campaign, the five wear states are separable with 94–100% accuracy (record-level cross-validation) from the pressure channels or from any single accelerometer. Because each state was recorded once, on one mounting, this is a mea- sure of within-campaign separability, not of diagnostic accuracy on new mountings, sessions or pumps. • Under leave-one-condition-out validation, only the coarse decision generalises: the transition to significant degradation (efficiency below about 80%, where the pump loses its precharge pressure) is detected on an unseen wear state by the pressure channels at both operating points and by the vibration of three of the four pickups at the loaded point. Neither the fine ordering of the mild-wear states nor a continu-"
+    },
+    {
+      "section": "335",
+      "heading": "PDF p. 21: 6. Conclusions (86ddcc28530c9a2c:p21:335:0b43e78e4498)",
+      "pdf_page": 21,
+      "printed_page": "21 of 24",
+      "summary": "ous estimate of the efficiency (mean absolute error 3.6–7.0 points) generalises to an unseen state. • Models are tied to the operating point at which they were trained, and a simple healthy-reference normalisation does not remove this dependence. • PCA is useful to visualise and explain the two-group structure of the data, but reduc- ing the features before the classifier degrades the fine grading unless almost all the variance is retained. Within this scope, the results indicate that the loss of precharge pressure associated with significant valve-plate wear can be recognised from pressure transducers, or from an accelerometer on the pump body at a loaded operating point, on a wear state not seen in training. Whether this holds on other mountings, other acquisition sessions, other operating points, naturally worn components and other pumps of the same type has not been demonstrated; a multi-session, multi-operating-point experiment on naturally worn components is the necessary next step before any use for condition-based maintenance."
+    },
+    {
+      "section": "336",
+      "heading": "PDF p. 22: 6. Conclusions (86ddcc28530c9a2c:p22:336:0bc305b95d79)",
+      "pdf_page": 22,
+      "printed_page": "22 of 24",
+      "summary": "Author Contributions: Conceptualisation, F.H.D.P . and C.B.P .; methodology, F.H.D.P .; software, F.H.D.P .; validation, F.H.D.P ., C.B.P . and P .J.D.G.; formal analysis, F.H.D.P .; investigation, F.H.D.P .; re- sources, C.B.P .; data curation, F.H.D.P .; writing—original draft preparation, F.H.D.P .;writing—review and editing, C.B.P . and P .J.D.G.; visualisation, F.H.D.P .; supervision, C.B.P . and P .J.D.G.; project administration, C.B.P .; funding acquisition, C.B.P . All authors have read and agreed to the published version of the manuscript. Funding: This research was funded by the Vicerrectoría de Investigación y Extensión (VIE) of the Universidad Industrial de Santander (UIS), Colombia, under the UIS–VIE 1366 Research Funding Project. The APC was funded by the UIS–VIE 1366 Research Funding Project. Institutional Review Board Statement: Not applicable. Informed Consent Statement: Not applicable. Data Availability Statement: The experimental dataset was acquired on the UIS Dicbot hydraulic test bench and is described in Ref. [51]. The processed feature files and the analysis scripts that support the findings of this study may be made available by the corresponding author upon reasonable request, subject to the authors’ assessment of each request. Acknowledgments: The authors thank the Dicbot research group and the School of Mechanical Engineering of the Universidad Industrial de Santander for the use of the fluid-power laboratory"
+    },
+    {
+      "section": "337",
+      "heading": "PDF p. 22: 6. Conclusions (86ddcc28530c9a2c:p22:337:3f4eca5d23e8)",
+      "pdf_page": 22,
+      "printed_page": "22 of 24",
+      "summary": "and the test bench, and S. A. Castillo Gómez and J. R. Serrano Arias for acquiring the signals used in this study. During the preparation of this manuscript, the authors used a generative AI assistant (Claude Opus 4.5, Anthropic) to help re-analyse the experimental data, generate the figures and tables, and draft and edit the text and the LATEX source. All analyses were verified by the authors against the raw signals, and the authors reviewed all output and take full responsibility for the content of this publication. Conflicts of Interest: The authors declare no conflicts of interest."
+    }
+  ]
+}

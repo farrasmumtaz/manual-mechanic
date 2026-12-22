@@ -1,0 +1,1022 @@
+[
+  {
+    "doi": "10.3390/s20226576",
+    "sha256": "12f7f8618e2bb106e420a73154a3b7a573b8c76040d9d5700a787b39ec6cf3ab",
+    "slug": "paper_0717d2ad3fa66ebb163a",
+    "source_path": "1/An Integrated Deep Learning Method towards Fault Diagnosis of Hydraulic Axial Piston Pump.pdf",
+    "pages": 20,
+    "chunks": 286,
+    "citation_spans_checked": 1226,
+    "acceptance_policy": "local_research",
+    "artifact_sha256": {
+      "chunks.jsonl": "e1e9e30b26e464d261e11ec5361fdc9d52d6433edf3c280bd87855cf06888db6",
+      "manifest.json": "d26bcf0b6c3e27b2ed71571dee7fe1cfe6607cbb660e3e2cdd404d2a757d2772",
+      "pages.jsonl": "df35f624127d4cc4d064d6a44e4beeb92964e60c05486f3a25765bcca6960bfd",
+      "paper_0717d2ad3fa66ebb163a.json": "5985a5bb4355b797d53a253ffe3ee62cb14f4634be3de267e026c209d488dc28",
+      "paper_0717d2ad3fa66ebb163a.md": "8b908fd70dadc06fe3661742e2e8522fac11d6ab8de915c0b7fbf6662e28a9d3"
+    }
+  },
+  {
+    "doi": "10.3390/s22072479",
+    "sha256": "48f76be26365f9551cb79b343671b0ef737f6c6f9d3ff17b0f2381272d67c555",
+    "slug": "paper_78d0070ce58773998fb7",
+    "source_path": "1/Anomaly Detection with Feature Extraction Based on Machine Learning Using Hydraulic System IoT Sensor Data.pdf",
+    "pages": 24,
+    "chunks": 378,
+    "citation_spans_checked": 1139,
+    "acceptance_policy": "local_research",
+    "artifact_sha256": {
+      "chunks.jsonl": "e9f5c94d5a1ce98045c5d6f461ed3812b1eed4f58e55cfc5bcfb5f6ce1f3b943",
+      "manifest.json": "c7828a7933df3cf63000e02e08c0a374e7ececb31cd134efac7173701be3f0b2",
+      "pages.jsonl": "3e9a2b9fc17da64494d52037909cb972e1059e01bb5f675e7bae6264df27bf78",
+      "paper_78d0070ce58773998fb7.json": "644235a44bfe3de940525dcb70b0b2656c97209586f2ba0f1a2ef675969f8b84",
+      "paper_78d0070ce58773998fb7.md": "b64b61255ab93c6067ed919b365659ecb8efdef0f12be5f809754eb5f2696543"
+    }
+  },
+  {
+    "doi": "10.3390/s26237715",
+    "sha256": "23936b109a8f6e88f772b11c04550c73989373b02e6bd4b21020f9cd1880e514",
+    "slug": "paper_b591e0ac399f022e39d1",
+    "source_path": "1/Composite Fault Diagnosis of Hydraulic Systems Based on Multi-Task Learning.pdf",
+    "pages": 26,
+    "chunks": 322,
+    "citation_spans_checked": 1015,
+    "acceptance_policy": "local_research",
+    "artifact_sha256": {
+      "chunks.jsonl": "ea01a63f76f5771ea40f79202cd6c42f927b8b73011d7e778404c5047079b1d8",
+      "manifest.json": "df1bcb97895d51b279bdcd767ada09c6064476b667c05a040a651d4036609c00",
+      "pages.jsonl": "aad3e96e957bd84e768745dbceccbe95d03f8b880db531c3b8ef84bae2884b35",
+      "paper_b591e0ac399f022e39d1.json": "d26c6c6de2874ccf5ad7e3a65196721e56b3796c6d75f85c63cdcc580825c626",
+      "paper_b591e0ac399f022e39d1.md": "51860449d0c7c772b893d387f2d7b67582ff06398b641ed32330752fbc728b89"
+    }
+  },
+  {
+    "doi": "10.3390/act14020070",
+    "sha256": "4db243e4e052a73d5d4d947cd09ee1ee3e92d91fc87cf9a0ac77d3533146f33f",
+    "slug": "paper_0cadc2dfc570efe316b0",
+    "source_path": "1/Deep Neural Network for Valve Fault Diagnosis Integrating Multivariate Time-Series Sensor Data.pdf",
+    "pages": 17,
+    "chunks": 241,
+    "citation_spans_checked": 819,
+    "acceptance_policy": "local_research",
+    "artifact_sha256": {
+      "chunks.jsonl": "62d69a5a73ef7d7a6f9d31b21c939e166d1918c226afad5509f05c3ce10c82dd",
+      "manifest.json": "4992bb644d0b16b996ebad880fe1221443604d978a4fe44f2326a1f3965388b6",
+      "pages.jsonl": "8d5bd7136e8bd84b618068acfdd8d18cf896551acc4710140d01abc223050474",
+      "paper_0cadc2dfc570efe316b0.json": "c25b55dd16df41a44dfc90b8c3121689d502bc8f4e1aa038906f46c9b60bca8d",
+      "paper_0cadc2dfc570efe316b0.md": "2e4765497b609d49552f9144e77662e8fff4df6682a194a9e4324e4f69b2208c"
+    }
+  },
+  {
+    "doi": "10.3390/s26216703",
+    "sha256": "86ddcc28530c9a2ca1572f6b626e993cfff8459c5c3d55ecc8ffcc4e8c54298f",
+    "slug": "paper_2d0ff8c499d981ff1063",
+    "source_path": "1/Detecting and Grading Valve-Plate Wear in an Axial Piston Pump from Pressure and Vibration Signals Within-Campaign Separability Versus Leave-One-Condition-Out Generalisation.pdf",
+    "pages": 24,
+    "chunks": 337,
+    "citation_spans_checked": 1017,
+    "acceptance_policy": "local_research",
+    "artifact_sha256": {
+      "chunks.jsonl": "70f467b71c3eb4cc3e8adae70bfc4cb8fe5eab50742d318724fe377caedd7d6e",
+      "manifest.json": "7cbb08d8b183b9dd9dc839b3182798e0614d48f255c4dda05c36c983ae295156",
+      "pages.jsonl": "b1507d8ffeaaacf4c922b29e65425da466b41d86aa7a3d17b321f06936b4cc2c",
+      "paper_2d0ff8c499d981ff1063.json": "43132c84e2e84d87f0548f941747edd50a6166a68bc254ccba37a8da7b13c0fd",
+      "paper_2d0ff8c499d981ff1063.md": "fe18d26286735e7cbdb339c5d2910ca655915c6f35aa12bf08c0006298103564"
+    }
+  },
+  {
+    "doi": "10.3390/act11070182",
+    "sha256": "35883d843bc43e021ebe7c1da96aa47b0176241c80612df35577f54bb18c3bcd",
+    "slug": "paper_27a346561757942d2e44",
+    "source_path": "1/Fault Diagnosis for Aircraft Hydraulic Systems via One-Dimensional Multichannel Convolution Neural Network.pdf",
+    "pages": 12,
+    "chunks": 251,
+    "citation_spans_checked": 762,
+    "acceptance_policy": "local_research",
+    "artifact_sha256": {
+      "chunks.jsonl": "dde5bceb84c9d238be64048df0ea247909a7567f6e40b0f076a1d6019414662b",
+      "manifest.json": "b3889d11007bb9c9dc00672f44a15bbb34e03f067854fc8304107f9af5fa13c2",
+      "pages.jsonl": "afad65e44bdf1ee0d4e503a51163a398e4b6796018258eaa796ee4a06c22c4f7",
+      "paper_27a346561757942d2e44.json": "d91103df980553074cc12876abcb70de12349d0f2b66a6393e57225300a2d61b",
+      "paper_27a346561757942d2e44.md": "7673f877cb723876fa605743a19324c0f2ea9dfeb1b2fa11617372f59f135cb1"
+    }
+  },
+  {
+    "doi": "10.3390/s24082661",
+    "sha256": "dfc1400fbc4e0e862b17dc44a510894f886078287d3edcfdfd64636679147a3a",
+    "slug": "paper_8183b211a248a953624a",
+    "source_path": "1/Fault Diagnosis of Hydraulic Components Based on Multi-Sensor Information Fusion Using Improved TSO-CNN-BiLSTM.pdf",
+    "pages": 25,
+    "chunks": 662,
+    "citation_spans_checked": 1595,
+    "acceptance_policy": "local_research",
+    "artifact_sha256": {
+      "chunks.jsonl": "7aed2623d6cc9cbb5d868e8a4d94fdbeffcabdf353a56f5fa765b50a7e1078af",
+      "manifest.json": "671b1f642b98dfd3eca9694c77c14145f427ff67629644f374e669e946e16c23",
+      "pages.jsonl": "85ded4afa696a3202d325e8be009c11878312ffae2489a48c3d893bf28a62166",
+      "paper_8183b211a248a953624a.json": "36ea533936cd37b55a0f55b8e9f50f85cf0418932356ecf6bb6e6a497966f4ee",
+      "paper_8183b211a248a953624a.md": "e422c1563fc4b36167590321204a6ef7905d4ebac02e199f096f5cc41a197a7e"
+    }
+  },
+  {
+    "doi": "10.3390/s20247152",
+    "sha256": "770d8ee80a492a822563878acaa14bd5a2b16279bcced2062f70261cdd357af2",
+    "slug": "paper_564036ab8c7716bd5c5e",
+    "source_path": "1/Intelligent Diagnosis towards Hydraulic Axial Piston Pump Using a Novel Integrated CNN Model.pdf",
+    "pages": 18,
+    "chunks": 231,
+    "citation_spans_checked": 902,
+    "acceptance_policy": "local_research",
+    "artifact_sha256": {
+      "chunks.jsonl": "eaa74589c85da8a1a8b9870c2f85bc24d20f7b31f2bef8de8b57c2dab9959e0c",
+      "manifest.json": "9b9e1045fa2b0fd2411125206cfaef6b577422d4f2c49faee3769ef9f46ceaa0",
+      "pages.jsonl": "fa40decbe46a9e2bf2c3ceb81d2c07e2bae40eaa7c5d885bff1f4d377424ba20",
+      "paper_564036ab8c7716bd5c5e.json": "dad95910d66eaaecc1b42e6ab3bccdedb2bd1d20e8e589af7d103dbc111faefa",
+      "paper_564036ab8c7716bd5c5e.md": "1f58d9bd9ec011ef8fa759f6d0065cee8514aaa9ac774526cde44cf26ef7ee31"
+    }
+  },
+  {
+    "doi": "10.3390/jmse11081609",
+    "sha256": "2f88ab89d0eec11ab2e535e49b3dd7235f76bde540e4e2e363e37539a0db9ea2",
+    "slug": "paper_df5b38db7ca48cb0548d",
+    "source_path": "1/Intelligent Fault Diagnosis Methods for Hydraulic Piston Pumps A Review.pdf",
+    "pages": 26,
+    "chunks": 164,
+    "citation_spans_checked": 1308,
+    "acceptance_policy": "local_research",
+    "artifact_sha256": {
+      "chunks.jsonl": "72fdc21ec092763cf6bdbb607b355d5cc4d12e6f3d4c3d05a5b13a564f8a8e7a",
+      "manifest.json": "a0aa17daf91afca664982e691e08da89046534e54cdb441a4314b4c4e426d8e6",
+      "pages.jsonl": "e9afa7e0c36abb625bc236643cb93e9daa4a4c881998d2ea5bfb862578ae43ad",
+      "paper_df5b38db7ca48cb0548d.json": "602b40e9f0f79e18af577252320ce10b1fdb26c5c2016cb9a9b090de618a732c",
+      "paper_df5b38db7ca48cb0548d.md": "4718f0b7be75a9b3944d824d4426d488102e7cc9a021c9d02f4b6d803cff5309"
+    }
+  },
+  {
+    "doi": "10.3390/s23239371",
+    "sha256": "ebf3f5344459ffeae13e430694d97a8fe3f56382ee6f9f58ab162da2029ee9f1",
+    "slug": "paper_eb40ab5275126d216c24",
+    "source_path": "1/Intelligent Fault Diagnosis of Hydraulic Multi-Way Valve Using the Improved SECNN-GRU Method with mRMR Feature Selection.pdf",
+    "pages": 21,
+    "chunks": 386,
+    "citation_spans_checked": 1272,
+    "acceptance_policy": "local_research",
+    "artifact_sha256": {
+      "chunks.jsonl": "e1086a5a35427d4fd9d4ff2540fed30bd77b9b3936993ca54a64cf91ec7f8e7d",
+      "manifest.json": "f4314833e75eb75dc422c1b35133e82aa608eb7508c89abc6ee58881bfb8571a",
+      "pages.jsonl": "9dbd62fac694547ad499fc7545df2ce134fa087f7688b440e77fc21346fa5d3d",
+      "paper_eb40ab5275126d216c24.json": "12c6826f5360907825ecd519db00aa92482f396bd977d87c319bc98c41dab801",
+      "paper_eb40ab5275126d216c24.md": "66957499419dbe1e4532f898a93beb8cb9b764a0fe24d67b15bd8c8c3fddd63d"
+    }
+  },
+  {
+    "doi": "10.3390/s21020549",
+    "sha256": "27dd0bbae4823622c189391e537e2c313479f70e30133b0f6d10ebd6645cb372",
+    "slug": "paper_75739828f4ad514b799e",
+    "source_path": "1/Intelligent Fault Diagnosis of Hydraulic Piston Pump Based on Wavelet Analysis and Improved AlexNet.pdf",
+    "pages": 18,
+    "chunks": 323,
+    "citation_spans_checked": 1221,
+    "acceptance_policy": "local_research",
+    "artifact_sha256": {
+      "chunks.jsonl": "bfad50cb27216636c7d2d7cb0a841b23d9ca1e1ce7c0edbb3ae114fea7d6e09d",
+      "manifest.json": "67ab95ac93e9f4cf6a2ec17cd69dc1aac38bdb46c3473fc565c0fd17d85cd18b",
+      "pages.jsonl": "62230f6f1679946efbfbfb392433a418f429cdd67767158af99f8f8047464837",
+      "paper_75739828f4ad514b799e.json": "25fad4ae747890ee4f4a1bd6bf9341173e4f22a7f7ba20738fb51fa04a7427d3",
+      "paper_75739828f4ad514b799e.md": "b21d42ede4866525b28a34eb5d0bc665e78dee179669bc77cf17865e6bb0cf32"
+    }
+  },
+  {
+    "doi": "10.3390/s24227267",
+    "sha256": "78ca293f813c1b067a326a39c7e4741f1ab8e608d4ab1ceeb480b6cfe9d22c34",
+    "slug": "paper_983fed2079617ae76891",
+    "source_path": "1/Intelligent Fault Diagnosis of Hydraulic System Based on Multiscale One-Dimensional Convolutional Neural Networks with Multiattention Mechanism.pdf",
+    "pages": 19,
+    "chunks": 421,
+    "citation_spans_checked": 1248,
+    "acceptance_policy": "local_research",
+    "artifact_sha256": {
+      "chunks.jsonl": "5da16c060b1c50e694b1440cc77085125b1d31a5d69b14750cf32ff0255d472f",
+      "manifest.json": "0818b86bd41d464128189a8dc2565683c2db0519ae86a49c7ef72b693aaa5d87",
+      "pages.jsonl": "54626476680e7481b1872b4e1e3af4807b6d9d920ccbcfd71d25cfaad68b8198",
+      "paper_983fed2079617ae76891.json": "18a926896485f85ecd82386ff3a85eb478259ca15120aa2f69bab7b852bb1f63",
+      "paper_983fed2079617ae76891.md": "87aab814eef11508faa852cae815f92a8d2ae6d4b69a84f7363d9310f62e5dc3"
+    }
+  },
+  {
+    "doi": "10.3390/s24020353",
+    "sha256": "4e528a4d6574d3171423c39125900a743421796a113fd4d6c54eae9c2f5c144c",
+    "slug": "paper_f497955e794628a9528c",
+    "source_path": "1/Real-Time Fault Diagnosis for Hydraulic System Based on Multi-Sensor Convolutional Neural Network.pdf",
+    "pages": 21,
+    "chunks": 365,
+    "citation_spans_checked": 1179,
+    "acceptance_policy": "local_research",
+    "artifact_sha256": {
+      "chunks.jsonl": "26b07ec5297045e1f7a24a49d74e140cdb499051f1cea810a11932530b38c6f8",
+      "manifest.json": "18539c7c24a20c059a669ae3dbbe91a38e173640f7246bf8fe410c29d8e829e8",
+      "pages.jsonl": "9cdec694e9248f995577a48b42589e14205c494a52b44cf01a9e2cc237fc5bd1",
+      "paper_f497955e794628a9528c.json": "616c2c1de15f2d3a02eeaaf8f08f6607cce219d85367523a0defc969fa827fd6",
+      "paper_f497955e794628a9528c.md": "2aee00787091729a31d566341dc0bd07eb251c8da8b853e4ca1a51d4997fc634"
+    }
+  },
+  {
+    "doi": "10.3390/s24144661",
+    "sha256": "e6b1429a7434454c1dfd694af423f4c030a60744ddc6e96ee30aa59b946006ae",
+    "slug": "paper_8407c069677004c832c5",
+    "source_path": "1/SCAE—Stacked Convolutional Autoencoder for Fault Diagnosis of a Hydraulic Piston Pump with Limited Data Samples.pdf",
+    "pages": 17,
+    "chunks": 306,
+    "citation_spans_checked": 936,
+    "acceptance_policy": "local_research",
+    "artifact_sha256": {
+      "chunks.jsonl": "051e356b2887654686b264314a6902e94e3a1f64b1b112fe11eb2d14e47a7b35",
+      "manifest.json": "a949d4e70999dc2dd84fa268638ec42f402886aa4d402bb9bcc8807c7a590809",
+      "pages.jsonl": "27ea42cf9933470c423d64405af6fa10ccdf21a99763fd3c4c6934cce4b08fe7",
+      "paper_8407c069677004c832c5.json": "560034e667baf8179d8fa3e602c4224c864e8ab6c6e332c2b126283fbeda8944",
+      "paper_8407c069677004c832c5.md": "91feaf9272846f4b620bcdd53ed83dd5a1b76cb29ba31ec408a286f82e33f913"
+    }
+  },
+  {
+    "doi": "10.3390/s21020433",
+    "sha256": "bd8ec29b45622d9ea76ac8f17ea673f3292079943ba514be968609b02938fcde",
+    "slug": "paper_0926ea3d4aa5b0bd6751",
+    "source_path": "1/Sensor and Component Fault Detection and Diagnosis for Hydraulic Machinery Integrating LSTM Autoencoder Detector and Diagnostic Classifiers.pdf",
+    "pages": 22,
+    "chunks": 246,
+    "citation_spans_checked": 1153,
+    "acceptance_policy": "local_research",
+    "artifact_sha256": {
+      "chunks.jsonl": "c038fd77a1eb672b2150a29201de4dcab27cff5b23c1b83b2fa4ed3b517185e9",
+      "manifest.json": "1cb0f08325fdfaf7fff19fd4a5b48b23c71bc329b43d93abf418c2d0c0c349b2",
+      "pages.jsonl": "d19f8f81f335c58441d2ff87cd7b1bd45a6d8162a629df7d7b2278eefa2d85d9",
+      "paper_0926ea3d4aa5b0bd6751.json": "16a288b8c23e7a5933e95cd50969081956a03fbba72a52268c3b0c923db2896c",
+      "paper_0926ea3d4aa5b0bd6751.md": "ca7b7c2725bd2c08bf83b5ada20d585aeff29930f7efa1fac7c85387fd69b854"
+    }
+  },
+  {
+    "doi": "10.3390/systems11090445",
+    "sha256": "da34a387eaaeb42e0dae844f5bee95e530ea3fca1964639a90a1acf0d82b48d4",
+    "slug": "paper_2d988d7be144aec3c54b",
+    "source_path": "10/Joint Optimization of Preventive Maintenance and Spare Parts Ordering Considering Imperfect Detection.pdf",
+    "pages": 18,
+    "chunks": 659,
+    "citation_spans_checked": 1511,
+    "acceptance_policy": "local_research",
+    "artifact_sha256": {
+      "chunks.jsonl": "27d00dd25a4d3206f3091149133f5b47e781e3a9a193183c13e303ff556ce212",
+      "manifest.json": "c6be77a6561a857b483885e1f6097bd518144b997156c983abfec57340be8d7d",
+      "pages.jsonl": "3683b63ebaf550d5c846706551278a8a78986aafa56d33be487bfd5e9143ffe5",
+      "paper_2d988d7be144aec3c54b.json": "661f0a416ca2a587ece450bd68b6c6c8104b8938f97a1d9941982291e6170dc7",
+      "paper_2d988d7be144aec3c54b.md": "33d23a7b8dc846ca639b1a0543e11251040b521a7febebced48204c07e57dd0e"
+    }
+  },
+  {
+    "doi": "10.3390/s25030837",
+    "sha256": "919ce73a595ebce3f22214d6ce271e337f9c57e9dc4457b4dd84f2afa3ce6370",
+    "slug": "paper_2122b95c075f0bc0d287",
+    "source_path": "10/Maintenance Decision-Making Using Intelligent Prognostics Within a Single Spare Parts Support System.pdf",
+    "pages": 14,
+    "chunks": 223,
+    "citation_spans_checked": 766,
+    "acceptance_policy": "local_research",
+    "artifact_sha256": {
+      "chunks.jsonl": "584286f036d20923e31063ac7ae51576549ec06f29c3f29097ca02a0b183b1fe",
+      "manifest.json": "cbc2cf3194f946be176b2ffe1430cffe5df71b1225cd582e35e71635fbc14452",
+      "pages.jsonl": "387029edf416e4a456ce9f070ad94b5f8d271bb7a05a860cfe2794b3a204fd55",
+      "paper_2122b95c075f0bc0d287.json": "490fe02ad73d68912d345ee35843a19d0e30d1b22ea9e01ba3b0a9bfe1230b73",
+      "paper_2122b95c075f0bc0d287.md": "e1c6818712cfba2759dd2b18e5025573ae12d1fa242301765f2bc8aeb238f113"
+    }
+  },
+  {
+    "doi": "10.3390/fi18030146",
+    "sha256": "dc43a63b83676a869b199021d701181bcb36cbe79fcb871847a63758b46d1e0b",
+    "slug": "paper_6ff6d4ffdcc86468cad0",
+    "source_path": "10/Model Procurement for Industrial Cyber-Physical Systems Using Cryptographic Performance Attestation.pdf",
+    "pages": 31,
+    "chunks": 204,
+    "citation_spans_checked": 1266,
+    "acceptance_policy": "local_research",
+    "artifact_sha256": {
+      "chunks.jsonl": "6beed5754dc25d81f0ffb875a2f170db481a29d58479f0c6b69214c0848144a2",
+      "manifest.json": "5525e8f4636f4e6b479f736298e90a4a3ca7399b0682ec9b3f87790f7f45526a",
+      "pages.jsonl": "1371e7e8630067be3d2082240572a8b3bfbfa04094777c2ae4e631f6b935bf16",
+      "paper_6ff6d4ffdcc86468cad0.json": "5427e7ff03bcf779b6d83ceba3ae9429e70adf36a785d7e33f91116706482ad3",
+      "paper_6ff6d4ffdcc86468cad0.md": "17d5bc4208428a52905520fed9d47b7e6296f579905e962fc4de5547291e76a4"
+    }
+  },
+  {
+    "doi": "10.3390/pr13123877",
+    "sha256": "26a40d566374e22b1f78122e3bc8c84415bc62782372a20c831cf11d66c5682c",
+    "slug": "paper_78c9e71cf38e960f7ba7",
+    "source_path": "11/A Human–AI Collaborative Framework for Additive Manufacturing Modeling and Decision-Making.pdf",
+    "pages": 30,
+    "chunks": 176,
+    "citation_spans_checked": 1171,
+    "acceptance_policy": "local_research",
+    "artifact_sha256": {
+      "chunks.jsonl": "120d8ae5de917fb271d90f7787bb5e967782bc851e3b44f04b732db61ade79aa",
+      "manifest.json": "c8743c852b8283e55ab9818e0fee222a5602290b6c592dba2c4a826e395da5d0",
+      "pages.jsonl": "5c14a6ee9ebad09d7b6f51b0dd389551309f210c56c94f85cfe932682208ce72",
+      "paper_78c9e71cf38e960f7ba7.json": "fb385dbe1cb64bb2ea95c45d7b0799058b3fdcab52d234aa9eb634ad3c8dfbd3",
+      "paper_78c9e71cf38e960f7ba7.md": "2eeb1190f01ed30063c10c86e0f8fe9bbee9041aed365d42993193ee42b1fb4b"
+    }
+  },
+  {
+    "doi": "10.3390/electronics14173384",
+    "sha256": "84f052e1966b048e2341bc201d77d941109820b1e7ac512cb748f9237fd634d3",
+    "slug": "paper_5df9545b91bbe0f5aec7",
+    "source_path": "11/Human-in-the-Loop XAI for Predictive Maintenance A Systematic Review of Interactive Systems and Their Effectiveness in Maintenance Decision-Making.pdf",
+    "pages": 29,
+    "chunks": 133,
+    "citation_spans_checked": 1182,
+    "acceptance_policy": "local_research",
+    "artifact_sha256": {
+      "chunks.jsonl": "6ccfdf057ff3271427bb333adffeae1d7363979c5ede74a6c58c8e6e0bb5d759",
+      "manifest.json": "a4cd3e79afb77af39ff4e717bd23379caa7d742166088ab29380a22778d8503a",
+      "pages.jsonl": "ee5b1018161d122b87a871afd9cc934a2c0e36687ed4cfdcfae42a94fe6d74b1",
+      "paper_5df9545b91bbe0f5aec7.json": "a31f93f2887b246315fc6a50b0e96c7ab0ba76d0d07d7c61aa4182cc1c52f003",
+      "paper_5df9545b91bbe0f5aec7.md": "9aa8de855389130310ce6767637aa4dc6cfa52268689613230751d4752ad51ec"
+    }
+  },
+  {
+    "doi": "10.3390/ecsa-7-08223",
+    "sha256": "141e68a0506c23d5f9c4078a3cd0836d91e44e172052ba8ea96d9ae3b29c761c",
+    "slug": "paper_83b2fdcdb073265eaa6c",
+    "source_path": "2/A Sensor Data-Based Approach for the Definition of Condition Taxonomies for a Hydraulic Pump †.pdf",
+    "pages": 7,
+    "chunks": 43,
+    "citation_spans_checked": 190,
+    "acceptance_policy": "local_research",
+    "artifact_sha256": {
+      "chunks.jsonl": "eed15c885973bcb6663d0325932043308a1efb151ccd3e6f31d2a87de2664fd4",
+      "manifest.json": "9780dedbe869b78676301d4d3087582cedce1dab67cd49ca56de530468471368",
+      "pages.jsonl": "d3c81802dd8073807df15088a3d9c63ae8f2d1ce02dcb9e5d975232d07dc5883",
+      "paper_83b2fdcdb073265eaa6c.json": "b3b5caaa6f941486e174c57ac29bd9993bdaacad079eade7b080b4b1ace765b8",
+      "paper_83b2fdcdb073265eaa6c.md": "bf5cf91c1ce4c4f7341407c8f4f083c3111bf9319503e95845251ee188710b19"
+    }
+  },
+  {
+    "doi": "10.3390/en15176217",
+    "sha256": "8e30002be94483506ef4921a7a4c410468e8601d85850ad45dfac6f35c92897d",
+    "slug": "paper_a7240a2493b00f7f6725",
+    "source_path": "2/Data-Driven Condition Monitoring of a Hydraulic Press Using Supervised Learning and Neural Networks.pdf",
+    "pages": 19,
+    "chunks": 236,
+    "citation_spans_checked": 1241,
+    "acceptance_policy": "local_research",
+    "artifact_sha256": {
+      "chunks.jsonl": "ba0608ad659f38a7299ec07fae4c751f75eb39575573d61965c98b55342500c8",
+      "manifest.json": "8e268a7724860cd4a4829c61ae182185fea724742e9247087dabf3fa39892673",
+      "pages.jsonl": "0f0f7aac8ea760a706a25ee749b006e0d5c73946b124bd17042befd3b1b04c9c",
+      "paper_a7240a2493b00f7f6725.json": "f6629749f03ef32b4d233139ee5a4e7a0b2a95096671d68b0cfd8631a39429e0",
+      "paper_a7240a2493b00f7f6725.md": "02e97e95203f8bdf68cf7aba94d3d66ae8e4a24a1a49afa572aba68765abf46a"
+    }
+  },
+  {
+    "doi": "10.3390/lubricants10110278",
+    "sha256": "67059069b2ffb9569c16c16013df84ae05a604428d3e115d22ed56204fb02f10",
+    "slug": "paper_c0c849c071354005e70d",
+    "source_path": "2/Monitoring the Conditions of Hydraulic Oil with Integrated Oil Sensors in Construction Equipment.pdf",
+    "pages": 20,
+    "chunks": 329,
+    "citation_spans_checked": 865,
+    "acceptance_policy": "local_research",
+    "artifact_sha256": {
+      "chunks.jsonl": "5c9e526243f8a1988bb1ca9e23ccc033873861d3be13249db14f3b77092aceb7",
+      "manifest.json": "fefebfdfa61770eb0fe85ce97337e1a6c70ba371eb4d5d1506585f30184a25a0",
+      "pages.jsonl": "1dc497118acd1d5f777c8ffd22023ebe055277097a9413dad26ac203ae17bf96",
+      "paper_c0c849c071354005e70d.json": "e75609c528f160ea32b5ddd927fbaffb6da5161f1f71488fe0c5db772030fc3e",
+      "paper_c0c849c071354005e70d.md": "f75cfd64db18ac464430472afd80ffe9dac493776cf926795a6b5b0a23e59aea"
+    }
+  },
+  {
+    "doi": "10.3390/s25206294",
+    "sha256": "4ae427257ef1617280d629f00d86a808efe047d4227f0928f407e5126f19225d",
+    "slug": "paper_5773b423c1107f8f8bcb",
+    "source_path": "2/Multi-Sensor Data Fusion and Vibro-Acoustic Feature Engineering for Health Monitoring and Remaining Useful Life Prediction of Hydraulic Valves.pdf",
+    "pages": 25,
+    "chunks": 315,
+    "citation_spans_checked": 918,
+    "acceptance_policy": "local_research",
+    "artifact_sha256": {
+      "chunks.jsonl": "5d609ab323918805209fa0b2196e4405d191215ef46b5318bedab6e146535d39",
+      "manifest.json": "8952a87e6090ac357e81214be927b54b36584ceca32a9d62cdc78dc0ab30a53c",
+      "pages.jsonl": "9227c398a649f9c2860309090d90bc18dbe47a656cbbfc2f1106258d94005f2a",
+      "paper_5773b423c1107f8f8bcb.json": "8e5395174cf870b1744bb24ad3231267a075f1bd0b4ea7b559acb293d63139a5",
+      "paper_5773b423c1107f8f8bcb.md": "c7d16435b610d0c6ca600b9bf1ba4b15784b7c33280df514df4089d7171ea683"
+    }
+  },
+  {
+    "doi": "10.3390/s20247099",
+    "sha256": "10b57d42ad93bd860f45ea2a0073c68cd88ea4ae89b01b99c2444a38a30bd5f1",
+    "slug": "paper_b5453ca3239e37c40b32",
+    "source_path": "2/Real-Time Monitoring for Hydraulic States Based on Convolutional Bidirectional LSTM with Attention Mechanism.pdf",
+    "pages": 17,
+    "chunks": 151,
+    "citation_spans_checked": 407,
+    "acceptance_policy": "local_research",
+    "artifact_sha256": {
+      "chunks.jsonl": "6600c066bdfd2bdc16e7a9540d993862752732c95946cd222ede1ddba3d36ecf",
+      "manifest.json": "868ae69b2fd9f44721d92433d479f6d2d4021521b9a413a63022e30ad3e24e10",
+      "pages.jsonl": "335adf0ee39977e49121583164a2bdfb7e004c3fb8d0b07986b87acf3e4ac86f",
+      "paper_b5453ca3239e37c40b32.json": "3c59eace17a5b50fee1e9589198fe1f15a4cacd50daba97dcd4968c2804c8023",
+      "paper_b5453ca3239e37c40b32.md": "655a27b17776561a549b9efca2da8581d7198c01ef151d2b7f61258b048e0ef0"
+    }
+  },
+  {
+    "doi": "10.3390/app14198880",
+    "sha256": "bab1e0fc481994259c5306541f14fd0f169fdcb6db36d10b827158afff203603",
+    "slug": "paper_10426b005728fd39d366",
+    "source_path": "3/Characterization of Hydraulic Spool Clamping Triggered by Solid Particles Based on Mechanical Model and Experiment Research.pdf",
+    "pages": 20,
+    "chunks": 686,
+    "citation_spans_checked": 1555,
+    "acceptance_policy": "local_research",
+    "artifact_sha256": {
+      "chunks.jsonl": "63e2017b57ba1c254a18898bfcb654ff52c0b435fb1e66a4c654faa79c624dac",
+      "manifest.json": "ddaee1491e42754dfa8f4e53455ff044e13e40a3470c3793bb580465435ceb2f",
+      "pages.jsonl": "b80e3c0182e270c5ed510b3c8e3a00bf1be51942ef37171a011cd2592b3252df",
+      "paper_10426b005728fd39d366.json": "c72c3b34d17a03faae53fe08a200d6b57249b6a8f0bf51b6894fd59ae30185e1",
+      "paper_10426b005728fd39d366.md": "6be657d3424d52e5f368810fdfbf84a2a51e7e006a2a263fff1fc827de2c2b39"
+    }
+  },
+  {
+    "doi": "10.3390/fluids9010014",
+    "sha256": "c002bb8174f7675db2cce818ccf86aea5ed9117de5fd6c7b94e66cd4d942d9d0",
+    "slug": "paper_2d1a448ac58f5f1fce63",
+    "source_path": "3/Degradation Identification of an EHA Piston Pump by Analysis of Load-Holding States.pdf",
+    "pages": 18,
+    "chunks": 116,
+    "citation_spans_checked": 559,
+    "acceptance_policy": "local_research",
+    "artifact_sha256": {
+      "chunks.jsonl": "937d40f7d423be27471173bf92f945d4359c074dfb41b6bc4c6346c01cb88066",
+      "manifest.json": "64b69ee8ea57c9f135b73939921d0b8a245d993bef1548b8dfc4f599a5aa2b6f",
+      "pages.jsonl": "2eb2edc8a3a6b4cd5ceb533eb372f4131c64787389288e3c54f4a309d4bf0821",
+      "paper_2d1a448ac58f5f1fce63.json": "08aeedd5d815a488bbe9a38b1a764433b25b8eef09f6af376ec6fcd57542d74e",
+      "paper_2d1a448ac58f5f1fce63.md": "bb3152e1fb2a7587f1e38e614d0c43c132e82ecc98eab073f912e36eb679fdd7"
+    }
+  },
+  {
+    "doi": "10.3390/lubricants13110477",
+    "sha256": "00f1b4df7e91c24f2ab4b774e70924622443a326d2a7124620f66dd95f96452b",
+    "slug": "paper_af5d0252f8f1ec9ce0a3",
+    "source_path": "3/Degradation Processes of Transmission–Hydraulic Fluid During an Operational Trial.pdf",
+    "pages": 25,
+    "chunks": 302,
+    "citation_spans_checked": 1205,
+    "acceptance_policy": "local_research",
+    "artifact_sha256": {
+      "chunks.jsonl": "c6a82bc7cd2f6d30710c90744e94905807f10e01b151f1e8512a34d502d863b5",
+      "manifest.json": "549ced4c90aa3072832c5119844cf88f39cfb5501fed8468dc56374673c0335a",
+      "pages.jsonl": "aa69b39c291b6a075269b7fd0a91e763915c87feaa5698e98f2834c4088f11c1",
+      "paper_af5d0252f8f1ec9ce0a3.json": "866572659d68127aa1912b5f9534b7709d1bf8c88fb5511b31a237bc193781b7",
+      "paper_af5d0252f8f1ec9ce0a3.md": "7abaeac39db820178c778296d9adb55d907c5a9aea51a8edf700d46faaa2c1aa"
+    }
+  },
+  {
+    "doi": "10.3390/app152211924",
+    "sha256": "ff1884a04b4db9a3f0bbbe1f9f92975e446e1d1fc0c1a211a266e858c66bf84a",
+    "slug": "paper_4638902d0eeb49a5abfe",
+    "source_path": "3/Evaluation of Heat Transfer Parameters of the Car Engine Cooler with the External Heat Exchange Surface Clogged by Silt Soil.pdf",
+    "pages": 18,
+    "chunks": 184,
+    "citation_spans_checked": 541,
+    "acceptance_policy": "local_research",
+    "artifact_sha256": {
+      "chunks.jsonl": "4f3bd73ae8a15bb56ac9bba6da2b86860814b408569b19c81cb994c95c3b7240",
+      "manifest.json": "2cc9ad9cd005884a9a6edb78c97e7959611cbf55d64168972824e932c9735b6b",
+      "pages.jsonl": "7775199e247bd4402a7588539b9b0fea30653e16a1869b53b091d0d4bf6e1c15",
+      "paper_4638902d0eeb49a5abfe.json": "49c1f602c4d78ebcc46aabd1a83b8e43c0cc81355f527c39519a3e56be30b27e",
+      "paper_4638902d0eeb49a5abfe.md": "c1a7e2c05b3a5369efe9d5d4942b1aa7e71ed66d97161a0eeaa9ac221f16663a"
+    }
+  },
+  {
+    "doi": "10.3390/lubricants14110423",
+    "sha256": "b82996136bfd4059ae2dcb10fffade2c70be2e72b60ba54dde7b6e551df8193c",
+    "slug": "paper_0d7b806a503c39304b96",
+    "source_path": "3/Fault Identification Method for Seal Wear State in Hydraulic Cylinder Based on Multi-Sensor Multi-Level Information Fusion.pdf",
+    "pages": 30,
+    "chunks": 509,
+    "citation_spans_checked": 1150,
+    "acceptance_policy": "local_research",
+    "artifact_sha256": {
+      "chunks.jsonl": "8f7dbe2a7fee4af4dcc0a794c355fd8684fd614e67d0a62d61198abe387a2856",
+      "manifest.json": "f8cd8f8a4ddf6440b0e0c342d0e05983ebd8b10830a553a1616e059acfe7b231",
+      "pages.jsonl": "ed4c5335c09bd7c5d228d226ac7898c58813a22c52056e8a5cd56c4b73db82ec",
+      "paper_0d7b806a503c39304b96.json": "e7cd292d9abb8e483e6606dac10a9cb7b3b3a2e61212715976d898b127b8fa87",
+      "paper_0d7b806a503c39304b96.md": "458bae9f68f3392323c7c9efd6e6b405a2ace9f84f1ae76c3f8fbe5de3cdcd3f"
+    }
+  },
+  {
+    "doi": "10.3390/fluids10040099",
+    "sha256": "802fec03d7dc6cbe2dc9d4fda8352d855dc3a5f4ea0a2d04dee9f63f4146fae0",
+    "slug": "paper_c55f7158b68ed63549db",
+    "source_path": "3/Numerical Investigations of the Influence of the Spool Structure on the Flow and Damage Characteristics of Control Valves.pdf",
+    "pages": 28,
+    "chunks": 568,
+    "citation_spans_checked": 1591,
+    "acceptance_policy": "local_research",
+    "artifact_sha256": {
+      "chunks.jsonl": "4084a0901ec166b6919e48a8ebfc8a4da5e2571f8f71cc24f32eb2f5c07ec8c9",
+      "manifest.json": "ee1ba1650e5c72d07b479477d7dde491acd6f65098af14089b1caec29d2576c8",
+      "pages.jsonl": "b2751ef2da9198f667a27d091230077d766102a6c717808b12b95f5bb7c2f8a4",
+      "paper_c55f7158b68ed63549db.json": "ab2296915684ae44764d0c0f808cacdc2e8214a6869540115823b57b2dce788d",
+      "paper_c55f7158b68ed63549db.md": "f763c71520490d26ced0f6d8818a6b673bd5767fe0f9ebd5febc1bd5da21ef0c"
+    }
+  },
+  {
+    "doi": "10.3390/wind2040041",
+    "sha256": "0b0efddc92f8014a647c83bb701155a81ebec577a489a067feedf0982ece17ed",
+    "slug": "paper_4f2ec8b33b3c54442355",
+    "source_path": "3/Pre-Charge Pressure Estimation of a Hydraulic Accumulator Using Surface Temperature Measurements.pdf",
+    "pages": 17,
+    "chunks": 319,
+    "citation_spans_checked": 929,
+    "acceptance_policy": "local_research",
+    "artifact_sha256": {
+      "chunks.jsonl": "c6868d4bd08f03869708488883f981f41b2c7eaf4c7bd2ec188c84515058719c",
+      "manifest.json": "5b964a7bc9898c9bce785304d33ce9766db4ff874e3e658009bdc376d44287bc",
+      "pages.jsonl": "07d3fe4cdccb448bcdb199513e5e8a38001acb8b0379bf58c39f3c071bd6c080",
+      "paper_4f2ec8b33b3c54442355.json": "3e8911b851f8c473f9f2c9ce034404f74c33c51e6f3f019adc6ddcb840f1c1cf",
+      "paper_4f2ec8b33b3c54442355.md": "a3333ca667037620b3b02cbae1ce32b91a35e89b2ebd3c18497ee782b0f31727"
+    }
+  },
+  {
+    "doi": "10.3390/s25216769",
+    "sha256": "41c2ae2de0b3d97223ab5c8642c9fed2514e931af95207b0ea5c5522fd974956",
+    "slug": "paper_1ac143bcfaea463aaa4f",
+    "source_path": "3/Research on Cavitation Fault Diagnosis of Axial Piston Pumps Based on Rough Set Attribute Weighted Convolutional Neural Networks.pdf",
+    "pages": 19,
+    "chunks": 287,
+    "citation_spans_checked": 904,
+    "acceptance_policy": "local_research",
+    "artifact_sha256": {
+      "chunks.jsonl": "794c230db6ac6ed36d10181516547e857598df3bda24f8b37428eceff47c5f3e",
+      "manifest.json": "7b02d246931974f168cd3ec48d17f22e7d78f01c70092ddfa35ead1c3cd8ccf0",
+      "pages.jsonl": "b35df25d7bb021b3cf6016336c45089d9db80e09bdddc3bfdbee959f4f089117",
+      "paper_1ac143bcfaea463aaa4f.json": "99a9d77d6da16ee122a430debd0f161a91f02a32349873c5c3338bb74547d2b4",
+      "paper_1ac143bcfaea463aaa4f.md": "09e0516fec69244e947edeef9256d69408811a3d0e1ca3de0a2ed3804288a517"
+    }
+  },
+  {
+    "doi": "10.3390/en10030331",
+    "sha256": "9bcc6f5a5fbb30cc9a0d44c7267895edb30d19fdadeef4c7ca5b77b9d0077f22",
+    "slug": "paper_8f3cbc09f93a07943905",
+    "source_path": "3/Signal-Based Gas Leakage Detection for Fluid Power Accumulators in Wind Turbines.pdf",
+    "pages": 18,
+    "chunks": 244,
+    "citation_spans_checked": 887,
+    "acceptance_policy": "local_research",
+    "artifact_sha256": {
+      "chunks.jsonl": "dd5d91fb294117586e376c624842687fdceec03cd1cce25f00a86bfc4255cff1",
+      "manifest.json": "6d4c6984ddaa9a3ab20ffef19c6235b48b45112717160f7c7e7eaf7bd56e2984",
+      "pages.jsonl": "e8490da215fcb41111d937d00135a4770995fb2a648f0615494cb3ebc86a0c73",
+      "paper_8f3cbc09f93a07943905.json": "829799e5bf866910e61740b5ec4bfdf2765e02d55773486959445086327e09a5",
+      "paper_8f3cbc09f93a07943905.md": "3fa05d6015a982bf8b0306f7b00f946a4da91f87fa03e0190ec7301787e56e60"
+    }
+  },
+  {
+    "doi": "10.3390/engproc2026168019",
+    "sha256": "6969b57062b2f2c5d1ef641a565ce29d9bc892f73ef8a7370f8a3d154e8105ad",
+    "slug": "paper_3e8df2a19185dd09148d",
+    "source_path": "4/A Review of ML Approaches for Predictive and Prescriptive Maintenance in Vehicle Systems †.pdf",
+    "pages": 11,
+    "chunks": 63,
+    "citation_spans_checked": 425,
+    "acceptance_policy": "local_research",
+    "artifact_sha256": {
+      "chunks.jsonl": "89d05ca899511a0bfaddc08b603c1a3a95b3a2c1047f34446dc8f46ad79f2c91",
+      "manifest.json": "f6ee0373c869cef506fc4be1289efe9bef451fe12e9382b371f1b1292d3437d8",
+      "pages.jsonl": "f3e7f0c4d64c42c6d8cc5505737e09fa47097e33e571b10d252d4f4a2a92e052",
+      "paper_3e8df2a19185dd09148d.json": "46d4a50365b4e307a0f2d0e63183be1862b532957fbe4fa17fb04eb660b0682c",
+      "paper_3e8df2a19185dd09148d.md": "8d163dae9eecc157276288a549c5a10555b949a726f72a949f291b0401cf45ed"
+    }
+  },
+  {
+    "doi": "10.3390/app15094898",
+    "sha256": "a912f3250625a6345cca124708b5533033cbc15584cebaad2d1a7c25352af6f5",
+    "slug": "paper_7c4852f489da939b7a21",
+    "source_path": "4/Application-Wise Review of Machine Learning-Based Predictive Maintenance Trends, Challenges, and Future Directions.pdf",
+    "pages": 25,
+    "chunks": 146,
+    "citation_spans_checked": 1710,
+    "acceptance_policy": "local_research",
+    "artifact_sha256": {
+      "chunks.jsonl": "203502fb002f1dd1527b4f7be31f5ac100b0fa6469b0f934b41391bd68b44559",
+      "manifest.json": "a676e809fa80f21ae7e5f72b85c86d42235cb0600d0d774df51939e330d4b30d",
+      "pages.jsonl": "be061f7ab3958a1bfe4d3f9615d931e6a59f7527e474d5d61172f3ec12d99c82",
+      "paper_7c4852f489da939b7a21.json": "bf5cc06e574cd9e1862026a4955d0560bee89eaa575b501fa4f498ef7d6cbcf0",
+      "paper_7c4852f489da939b7a21.md": "5a0d7841b207a6603c9312c88016e29abb59191fdf3e72108468e4a81af3a265"
+    }
+  },
+  {
+    "doi": "10.3390/s25133923",
+    "sha256": "df43c915db2f3e585b2d99cd2d8d617c6f2038a8446c33e18b9a8452023d430c",
+    "slug": "paper_c6f350a700a9330a7064",
+    "source_path": "4/Machine Learning-Based Predictive Maintenance at Smart Ports Using IoT Sensor Data.pdf",
+    "pages": 21,
+    "chunks": 163,
+    "citation_spans_checked": 930,
+    "acceptance_policy": "local_research",
+    "artifact_sha256": {
+      "chunks.jsonl": "55bbd2d251359e6ada4ba58c481d8ceee8ce65771881f09f1a3eb3ee5838a846",
+      "manifest.json": "28ea716cb4f7b9f8f154d7ae6f648d6b89c4a6f2d5b531f6d8a91799b8f4ea3f",
+      "pages.jsonl": "ef1d64c9b0c5a2bb6e7e1ecb21c3b3bfa7339d29b6c18f744c082ad24649260e",
+      "paper_c6f350a700a9330a7064.json": "a73ec5ea7860d8df76cdbdf7831551c53f28b458a9159bca0d60624d07be1473",
+      "paper_c6f350a700a9330a7064.md": "085850f78dc4492fafbb1401c3f4d94daf568cdb0f79265b378bc25d86b7ccd6"
+    }
+  },
+  {
+    "doi": "10.3390/app15168841",
+    "sha256": "1eb77e12d6ebc8e0f03f5c902bbf1cdb8720193279047ccaaee18e04aace5368",
+    "slug": "paper_43e8548323ced50c201e",
+    "source_path": "4/Random Forest-Based Machine Failure Prediction A Performance Comparison.pdf",
+    "pages": 22,
+    "chunks": 182,
+    "citation_spans_checked": 841,
+    "acceptance_policy": "local_research",
+    "artifact_sha256": {
+      "chunks.jsonl": "8a0dca2647669edc8863ff959d5d19c7527aaeda47e04f5ec272df260fe33ae5",
+      "manifest.json": "27e9a3411a2b1db49c29631606ebcee8e45c9ea0eef0546a7f1cc36bc9f4a8bd",
+      "pages.jsonl": "38a41c21f66d5a1f109410d8e9b4e2be150ff0ca52e3060a42a1cca95f01952d",
+      "paper_43e8548323ced50c201e.json": "121687b2ec0b582d1e0d3e6ea3d22d4ea5fe481672d66bb13d4c4b5505842372",
+      "paper_43e8548323ced50c201e.md": "43ff4dbb099f6d6ab5d6338cba8f779270de55b84dcb52cf589aef0cad945122"
+    }
+  },
+  {
+    "doi": "10.3390/app13042038",
+    "sha256": "0070038ed5b79a06fac80ecf18748c9506dc694398ef5bc2143e85b673e4e4ea",
+    "slug": "paper_a11b965f5e2168e5554f",
+    "source_path": "5/Explainable AI for Machine Fault Diagnosis Understanding Features Contribution in Machine Learning Models for Industrial Condition Monitoring.pdf",
+    "pages": 22,
+    "chunks": 405,
+    "citation_spans_checked": 1069,
+    "acceptance_policy": "local_research",
+    "artifact_sha256": {
+      "chunks.jsonl": "8c61d0ecbc37cb0e7b049e2d9550ba0fda83d281e338f72f3454ef147907964a",
+      "manifest.json": "12b7794c7556447aa7a7be8e63b60873b583f9578813821df50cb53737dbcf8c",
+      "pages.jsonl": "7b1ccfa6cd9c846db09759f54212230cb4e992a8c76a1c8a47d0993e15e9d23e",
+      "paper_a11b965f5e2168e5554f.json": "09c8b9ce692d51ea5aaf9fca6a2ad3d75195d9865522c58f33d5225bc723d9c0",
+      "paper_a11b965f5e2168e5554f.md": "9354f8ae8c52da79f69e3d7edfc04d5c30fa1a7e010cbc8bd0d650efade08cf1"
+    }
+  },
+  {
+    "doi": "10.3390/s26030911",
+    "sha256": "dbcb26046f185df303b94c5d4b2dceed4a4b445f3d5c206dcb038cd79a3b3e49",
+    "slug": "paper_cc44173907320ba84edc",
+    "source_path": "5/Explainable AI-Driven Quality and Condition Monitoring in Smart Manufacturing.pdf",
+    "pages": 36,
+    "chunks": 345,
+    "citation_spans_checked": 1488,
+    "acceptance_policy": "local_research",
+    "artifact_sha256": {
+      "chunks.jsonl": "0ac9356a49a6aef96230b93ab7c7c1c9d0e9b56947d64fd99c0b33d449a8cfeb",
+      "manifest.json": "0b1a3d0478b6764350bbb1c44ccd40ae24e9200079d8557abbd125bf18a4885b",
+      "pages.jsonl": "321049da948318ae2900b30f3146da6106d524f6253baf273f335b8c80f30ffe",
+      "paper_cc44173907320ba84edc.json": "0eaa9bcfba9faf2db2ac122b156dc0cb384628b1854ebcc5ebf0fb380743fce8",
+      "paper_cc44173907320ba84edc.md": "0b7098f8bfdde0f2857f50f0f5c97f1b8735064b75e4de748ccd8647ac51a621"
+    }
+  },
+  {
+    "doi": "10.3390/s26175379",
+    "sha256": "11c2eea780ca61ed2e9a5143fd712276f5308c842ddb056e1cdfa84e3a03dbe6",
+    "slug": "paper_a26658617a4e6a39dfd9",
+    "source_path": "5/Explainable Artificial Intelligence in Rotating Machinery Fault Diagnosis A Comprehensive Review and Emerging Trends.pdf",
+    "pages": 42,
+    "chunks": 174,
+    "citation_spans_checked": 1765,
+    "acceptance_policy": "local_research",
+    "artifact_sha256": {
+      "chunks.jsonl": "4dff5c77db3d9ad505b95c53095a3b146c4751d4c5d65740770eec9ad150ff2d",
+      "manifest.json": "266be33cb1175aa17b55dacc25db23a802f1f40573be6eb50d50ce108b9216a3",
+      "pages.jsonl": "4279fcba5a9a0f3c2fa7d35cf0b0c28663f9b36a0c2ad0bb98cda64de805a5ad",
+      "paper_a26658617a4e6a39dfd9.json": "6ab4c8941a1e88447ae4c0dc80bf80fa496ed8388e0ed52d83182591d63e1869",
+      "paper_a26658617a4e6a39dfd9.md": "d256057a737024d58204377df5af626e3792cea498aa07b42f0670b748c49f4a"
+    }
+  },
+  {
+    "doi": "10.3390/machines14121509",
+    "sha256": "83346c8bbdb2a267690b1e282c207eab5db98005355db088e51eb997261d1d97",
+    "slug": "paper_2913d5c67ad5a8cd27d8",
+    "source_path": "5/Explainable Multimodal Data Fusion for Fault Diagnosis in Rotating Machinery Using Sensor and Vision Data—A Systematic Literature Review.pdf",
+    "pages": 38,
+    "chunks": 173,
+    "citation_spans_checked": 1996,
+    "acceptance_policy": "local_research",
+    "artifact_sha256": {
+      "chunks.jsonl": "06cd9341a640b04ecd1679c0278890c92356d4f79881d01021d02310a41b469e",
+      "manifest.json": "cb3845ca3f826bd1c7609f9b757277c12755df7e899276843ead30e576813282",
+      "pages.jsonl": "564e7f0d4d2bc18b4106189c68da3d0b54a995d4881633cbf269cb5e55b43f91",
+      "paper_2913d5c67ad5a8cd27d8.json": "00bca9b0d6a55c6b938b75b0df195a752bc7ef6ba0e79871ba8488638aa77d7d",
+      "paper_2913d5c67ad5a8cd27d8.md": "3f0e39af85fa3c0a5a4f4053d94d6a6325a2bcd2649963242bb27180ff29fe2f"
+    }
+  },
+  {
+    "doi": "10.3390/w17172636",
+    "sha256": "a36d2a94046e43a3772186ad8ec74d5cf5df6f801c8e0eef1dec0cd93bfe7727",
+    "slug": "paper_92e601ee76f8a2ec9d39",
+    "source_path": "5/Hybrid Explainable AI Framework for Predictive Maintenance of Aeration Systems in Wastewater Treatment Plants.pdf",
+    "pages": 30,
+    "chunks": 287,
+    "citation_spans_checked": 1205,
+    "acceptance_policy": "local_research",
+    "artifact_sha256": {
+      "chunks.jsonl": "56ba1a374dc4a3f76201362ccbafa154eeb1bb832e110593cf2f273eec6b3ff2",
+      "manifest.json": "bfbfae18e6525720eba81700b16fa571157f8bebead81acc5c83727cdc6358c8",
+      "pages.jsonl": "8b38351f2f3f216f7f2fed8e5d66efd4038095575401e5c3cfcd2a8053a2cb02",
+      "paper_92e601ee76f8a2ec9d39.json": "a4468ebb713fa47f027c62518c88cb144e54730156d0d349826ac7dd817528e2",
+      "paper_92e601ee76f8a2ec9d39.md": "5edce504d5799d748633fec88e89cee4d8209eb6a887413a35aa5d1c393d99e0"
+    }
+  },
+  {
+    "doi": "10.3390/app152111414",
+    "sha256": "e65ebdf770f9d152cda2b6c889f8bc0f13add0af3d2832bd092e164656b2a57f",
+    "slug": "paper_9236211eab178c11c285",
+    "source_path": "6/Agentic AI in Smart Manufacturing Enabling Human-Centric Predictive Maintenance Ecosystems.pdf",
+    "pages": 31,
+    "chunks": 159,
+    "citation_spans_checked": 1170,
+    "acceptance_policy": "local_research",
+    "artifact_sha256": {
+      "chunks.jsonl": "cd3e2b79079fbeab1c29d532570810a1ab044022e5b8c4ca8458bb81373fa754",
+      "manifest.json": "6f186659c3aed7ca62459ba6f4070c79aaade213dfe7383fb745c4edd7d0d251",
+      "pages.jsonl": "3f9b379622af2bdec3932cd5f3b9fe0edf82e61df6ede2449cc10063f6f27206",
+      "paper_9236211eab178c11c285.json": "9cf90a68ecc089fe2b2c4059cd50ca48a0d84a0a367216183da3c1ae0fac3349",
+      "paper_9236211eab178c11c285.md": "b02ab1cf0bc2621be9c06636a7a958c09dc123d5c1feec8bc1bd4cfd23ae8df8"
+    }
+  },
+  {
+    "doi": "10.3390/app16115428",
+    "sha256": "859c76b27d50f081db864636ebd34282690f574b0e6b338c38babe1a337743d9",
+    "slug": "paper_65cf6a0099ce8fb0c754",
+    "source_path": "6/AI Agents in Industry 4.0 AAS–OPC UA–LLM Architecture as the Foundation of Intelligent Manufacturing Systems in the Context of Industrial Enterprise Implementation.pdf",
+    "pages": 32,
+    "chunks": 229,
+    "citation_spans_checked": 1255,
+    "acceptance_policy": "local_research",
+    "artifact_sha256": {
+      "chunks.jsonl": "be7755bc898425784e682cf5d617cd303a714f4deb64b659b4a077f7110cf551",
+      "manifest.json": "91fbd57ab7095c7078c86bfdafc3b574b9e8a4a18988ded699475471d3ebc8c4",
+      "pages.jsonl": "f9d01936e75033c46e5b3cd24e7cd7e267ff69875bf7e630026f7b855cfa68c6",
+      "paper_65cf6a0099ce8fb0c754.json": "adf4f93b03f5a87143effd37ccff544191c0552010893a6eac22c7d00b2d6cb5",
+      "paper_65cf6a0099ce8fb0c754.md": "3d0a660578686e8ab93afdb5536332758a577ac72f9c990275535668688c6c97"
+    }
+  },
+  {
+    "doi": "10.3390/en15197317",
+    "sha256": "387d560bd1a3f0f1e2b1df7c84ece6b6fa4b293a69bd5bf37895aa981c557f0d",
+    "slug": "paper_54cf5e557e4320324624",
+    "source_path": "6/Applying Intelligent Multi-Agents to Reduce False Alarms in Wind Turbine Monitoring Systems.pdf",
+    "pages": 28,
+    "chunks": 383,
+    "citation_spans_checked": 1418,
+    "acceptance_policy": "local_research",
+    "artifact_sha256": {
+      "chunks.jsonl": "55b6aa03ebef2c76bd95851b350ebf58bc2186551643ef4ad44d522174d7d405",
+      "manifest.json": "5208a4991c1b29fb886e21a2e0c124fae2c07354a901d3ea2d5fbb39910d571d",
+      "pages.jsonl": "c3b19421fd989850756c1a1c27a6822375ec37cb7ae9c593fea856952237e5cc",
+      "paper_54cf5e557e4320324624.json": "0b0b8591abefe22f63f457f47505838181221beabd761894f20ff676bc7337d9",
+      "paper_54cf5e557e4320324624.md": "d46e1126496c27d651d938beb2c118b0d20323ddcbe29bccd583e87bd8088720"
+    }
+  },
+  {
+    "doi": "10.3390/computers14080329",
+    "sha256": "48ca2713e22c5fe72bca3b9d85d971ab3d0ea91f6e46926084ba7fc285c0fac0",
+    "slug": "paper_0f84e1224b373c47d69e",
+    "source_path": "6/Artificial Intelligence Agent-Enabled Predictive Maintenance Conceptual Proposal and Basic Framework.pdf",
+    "pages": 15,
+    "chunks": 60,
+    "citation_spans_checked": 550,
+    "acceptance_policy": "local_research",
+    "artifact_sha256": {
+      "chunks.jsonl": "ad73140171bb9b4a8a1b9f729d2bbe6fbfeaefc9c301b60b912f8d3a9bdc1a46",
+      "manifest.json": "9dabb8d9827baffa4cd0a5ede8ea94aaf380ec8928c0957d73bca6b16a322561",
+      "pages.jsonl": "b180eb54a6bec3c5cba95fc213f286e1c42f809bebe065307a37f9f56b500650",
+      "paper_0f84e1224b373c47d69e.json": "5928f25123b0631d650f5e78e4608f3e22f5ebb901f7798afb2bbfcb1869c87d",
+      "paper_0f84e1224b373c47d69e.md": "05242279af9fa9583b350c6c4a5b476cb21bd895566c25182cd26f02d5cbaa1d"
+    }
+  },
+  {
+    "doi": "10.3390/info17121197",
+    "sha256": "aea4850e493500e883b8743cfd8951215b80b5abb80a1dad1cf81e7ff89783cb",
+    "slug": "paper_82c5eab68e1e83c6a281",
+    "source_path": "6/Bearing Fault Diagnosis with Tool-Augmented LLM Agent A Rule-Verified Multi-Agent System for Collaborative Manufacturing.pdf",
+    "pages": 24,
+    "chunks": 321,
+    "citation_spans_checked": 954,
+    "acceptance_policy": "local_research",
+    "artifact_sha256": {
+      "chunks.jsonl": "35d07c8c887f1f0eb07a8ca78b6de9511773a94d76b4e6cc92e3f29063f05b58",
+      "manifest.json": "f08c2f24dccbc0698f7e7672b7a1011413f3692d8fbafe036a9c39c0dd96d3df",
+      "pages.jsonl": "eac62a09bd8c27ca6cccae15f5c4dee6c344439a85e6c0ee63449020a7ea4902",
+      "paper_82c5eab68e1e83c6a281.json": "a623e09e8e91a824b4827a56ace9b92885899d4844942f41b7eb53f1c9595b39",
+      "paper_82c5eab68e1e83c6a281.md": "6fed7ac1d9e5c67f82d66bd4de4b5697b6d19d1fb92277ee2cfa0c73f0cc6c2c"
+    }
+  },
+  {
+    "doi": "10.3390/make8120414",
+    "sha256": "e01e1e061184fc9999113a825e61ecc02d6b1081e573774820afcafb09710174",
+    "slug": "paper_6238d4a5c4209a2c9103",
+    "source_path": "6/LLM-Based Agentic AI in Manufacturing A Scoping Review of Applications, System Designs and Evaluation Practices.pdf",
+    "pages": 47,
+    "chunks": 559,
+    "citation_spans_checked": 2035,
+    "acceptance_policy": "local_research",
+    "artifact_sha256": {
+      "chunks.jsonl": "61f0ea481b3ad7e931a9ce65d670e7f0633ddeababd5e25c26cdb2512042d22b",
+      "manifest.json": "fed7722cacd2623931e580630abe0f113c129fac053f5e4c7146b996f169c823",
+      "pages.jsonl": "596b0e1e43dfad03a460ab12d43363514efcba286fec42c240c95b164d1cdeda",
+      "paper_6238d4a5c4209a2c9103.json": "e5864fc9507dce8cefcef5acb4a6186bc50ac9cd1a12884f06d2177e1ba9fdeb",
+      "paper_6238d4a5c4209a2c9103.md": "8fea3981d38b2ec1f176a3e8396dad621ad6728be66b2e474fd89770eeafa604"
+    }
+  },
+  {
+    "doi": "10.3390/app16189247",
+    "sha256": "6f2a280e4f1145d7ce8deba87dd9dd1e23d06a8000b21eb283db76e139df077a",
+    "slug": "paper_024a8eaa02563ab357f5",
+    "source_path": "7/A Digital-Twin-Based and RAG-Based LLM Agent Framework for Intelligent Bearing Diagnosis and Maintenance.pdf",
+    "pages": 20,
+    "chunks": 197,
+    "citation_spans_checked": 937,
+    "acceptance_policy": "local_research",
+    "artifact_sha256": {
+      "chunks.jsonl": "21622c535e7502b5128ec659541eef6ba149ca29cfce4d505a4e327f5e3389f8",
+      "manifest.json": "a72682ac0fb1f3fadac69d51ff3b9e75f6f99301622aaebd010d824a063848fc",
+      "pages.jsonl": "6824bfe0b9e892c31d42683d50dcbb8e0858457c0cfc12c28d0e4d6d44ed8d9b",
+      "paper_024a8eaa02563ab357f5.json": "9e8ed4d8696ef683ea677bbe3efa90a30427782a76669ebaf560f4bfe759eede",
+      "paper_024a8eaa02563ab357f5.md": "504a4f7e734452a7fb2e82128a26b56e9ef94ee7424509bee7ad570ada7a3a99"
+    }
+  },
+  {
+    "doi": "10.3390/su18168397",
+    "sha256": "236caeb9cba67b147cbfa4164de2dfe4431103158921c753e229d4a7cc23b305",
+    "slug": "paper_8409d91ff05d8e3d5979",
+    "source_path": "7/An Enhanced RAG–LLM Framework for Decision Support in Sustainable Industrial Engineering and Management.pdf",
+    "pages": 28,
+    "chunks": 266,
+    "citation_spans_checked": 1355,
+    "acceptance_policy": "local_research",
+    "artifact_sha256": {
+      "chunks.jsonl": "80277a42a4c8fd331eac3de4d76810bf914b1b9d9c82d1098c38bf0f4da201cb",
+      "manifest.json": "462b423e060916e5107ecb3efcb004b1a4355e7a02b0876622831073fb0dfcb2",
+      "pages.jsonl": "58bef7a8ded573fbe04b392c2a2e21c6c1cfbf986c6c2d9e2556c2929c74cdea",
+      "paper_8409d91ff05d8e3d5979.json": "c1146e962b27129e5be4f863868199ffe6028be4a3fc50d6f224a06dc821f40c",
+      "paper_8409d91ff05d8e3d5979.md": "927460619fe0cd33e43dbebc13860a81212b8bf2002bd795c2046afb6d6c4252"
+    }
+  },
+  {
+    "doi": "10.3390/electronics14163284",
+    "sha256": "132322d23e3ccb6b72bb2d84f620cd733575c659fd84c2545eff8a8acc43a56a",
+    "slug": "paper_14b991096a51363e274b",
+    "source_path": "7/IHGR-RAG An Enhanced Retrieval-Augmented Generation Framework for Accurate and Interpretable Power Equipment Condition Assessment.pdf",
+    "pages": 23,
+    "chunks": 174,
+    "citation_spans_checked": 782,
+    "acceptance_policy": "local_research",
+    "artifact_sha256": {
+      "chunks.jsonl": "bf5865a9da1bca48d2d3e95028c38cd4beca268905213c207884424f5ae30720",
+      "manifest.json": "df4a7f10628dbd873254b8df9a854133587b376e9272f6d28c364c25de658d92",
+      "pages.jsonl": "2dfabe5480ef7490c371c46f8a605b8ff2000e5d10b4b928cf0c60064dafc6c9",
+      "paper_14b991096a51363e274b.json": "07e8cba27d9919956d57015173aa186dd752cdc4f528faa58b1d671accf0bc24",
+      "paper_14b991096a51363e274b.md": "4d8cf6ed5176a20ec5c0658499a6585ac90b688bdac834fac5a28923e95ca6e5"
+    }
+  },
+  {
+    "doi": "10.3390/app15158387",
+    "sha256": "f46f65c5178475ef92c3cde8dcc5f87d9aceea5cf603b2103e5b8bb15dd1d46b",
+    "slug": "paper_d4293b838626096cb204",
+    "source_path": "7/LoRA-Tuned Multimodal RAG System for Technical Manual QA A Case Study on Hyundai Staria.pdf",
+    "pages": 16,
+    "chunks": 115,
+    "citation_spans_checked": 621,
+    "acceptance_policy": "local_research",
+    "artifact_sha256": {
+      "chunks.jsonl": "b0065ff6c293ba6cb7c71b1718c9bd46e8dbcf478020d5f31d2c99a6e348099e",
+      "manifest.json": "f776fb253e01c458695b4c048958b5995c6891b8eab76d5046227404ad44a03e",
+      "pages.jsonl": "3ad75ac6d9f5c1bab604265c0db1ebab8bef1ba3623a1aa90cbf6565df4f13ec",
+      "paper_d4293b838626096cb204.json": "90856fa412b15372f0af1d64de22d5dcacbef1731c43a4299f3d884d18743170",
+      "paper_d4293b838626096cb204.md": "f978a9149fac8675feffaef2ae3118a167567f4f8ca596c5c27ea3987865a16a"
+    }
+  },
+  {
+    "doi": "10.3390/electronics15235526",
+    "sha256": "dc2192ad7951c91b863781fd0b38fa9ac7cd1ef44f228e32bb3c8b02928229ab",
+    "slug": "paper_e3b6782696b8ab2c1a80",
+    "source_path": "7/Retrieval-Augmented Inspection Recommendations from Accident Reports and Technical Standards.pdf",
+    "pages": 16,
+    "chunks": 177,
+    "citation_spans_checked": 723,
+    "acceptance_policy": "local_research",
+    "artifact_sha256": {
+      "chunks.jsonl": "ce6463e459ed5ce798a93a821d1492143d0c89b4e9186a4dde496772aa01a7f3",
+      "manifest.json": "a7fe0dc8c1aec7e00857efd985944c5ed2a3c251fc316d26f8c33a03dd4d8b93",
+      "pages.jsonl": "7360615fa2295572f4a3dd21a6cd8337502472a8efaefcf162f0abf69a37a637",
+      "paper_e3b6782696b8ab2c1a80.json": "27fe51b462f6e0ce77176c04c3fb88e84f8fcf6a4f2ed5697af202e7ecb05081",
+      "paper_e3b6782696b8ab2c1a80.md": "b525de3df7b109780327b029182c1859a789fdbb4ecb7f5964ca31ff81961fc0"
+    }
+  },
+  {
+    "doi": "10.3390/math13172735",
+    "sha256": "91cb9beb362824f85b7940f37c88ecf208c74940bd5826e1b6175cf8e49ced12",
+    "slug": "paper_92c3a1e5e9d0831d443f",
+    "source_path": "8/A Generative AI-Enhanced Case-Based Reasoning Method for Risk Assessment Ontology Modeling and Similarity Calculation Framework.pdf",
+    "pages": 27,
+    "chunks": 329,
+    "citation_spans_checked": 1125,
+    "acceptance_policy": "local_research",
+    "artifact_sha256": {
+      "chunks.jsonl": "9739fecb82cc6a80858b8007f395d21e213a1a2980369a5a2ceeb2a4888ee7c3",
+      "manifest.json": "caf47532810fe3b93e0babab6c42538b3d22f98d4d79983992fe2e522739212c",
+      "pages.jsonl": "7daea9cff75f41d40aa5de94ad1c895568e2a6514c297b403bcc310503fd3587",
+      "paper_92c3a1e5e9d0831d443f.json": "37ea01d58b0fb3a659daa90f329eff1e0ff5daa2d9a2183f23601c188f4e65f4",
+      "paper_92c3a1e5e9d0831d443f.md": "10fc01847f16bf680616c460ea2828a284a6eaef3555973be31aebd142b81fcd"
+    }
+  },
+  {
+    "doi": "10.3390/app12115696",
+    "sha256": "2ddbcc33fddfb8a3911d517cc68c01757cc9e76e01fe296e39f70e8982c38ead",
+    "slug": "paper_d1377a76ca64da47c035",
+    "source_path": "8/Case-Based Reasoning System for Aeroengine Fault Diagnosis Enhanced with Attitudinal Choquet Integral.pdf",
+    "pages": 16,
+    "chunks": 425,
+    "citation_spans_checked": 1110,
+    "acceptance_policy": "local_research",
+    "artifact_sha256": {
+      "chunks.jsonl": "9c09e9383f4f2fd7afd4669e2a26d79891b9f3fa917147682dbf0d31046bfd0b",
+      "manifest.json": "97d1bf60ba01b78e26b183520bb7952421aeb3b8bb535ce3bfa4bb4918d15f94",
+      "pages.jsonl": "824826ae05c1dcd517bc06a9948449a68ddf6ccde2409b5f2a55719883821ddd",
+      "paper_d1377a76ca64da47c035.json": "0cd7a2a32d7af6fe6be2bb8ce0843efee3e1c0fcab3d5ac554f5431ad747bef6",
+      "paper_d1377a76ca64da47c035.md": "c59b470c74d64647584fd07338d7737ebe3d7e43fc74aa5793f3bf5461bbedef"
+    }
+  },
+  {
+    "doi": "10.3390/pr14040662",
+    "sha256": "b08ce8fc2a3e77c612785b1234a9a4d1b98bc1c8b1e57fc9f3891deae9793540",
+    "slug": "paper_ae65c629ae5d5985b233",
+    "source_path": "9/A Knowledge-Guided Deep Reinforcement Learning Approach for Energy-Aware Distributed Flexible Job Shop Scheduling with Job Priority.pdf",
+    "pages": 32,
+    "chunks": 533,
+    "citation_spans_checked": 1439,
+    "acceptance_policy": "local_research",
+    "artifact_sha256": {
+      "chunks.jsonl": "4e2d7210d3e8a97fde5bc2ab882ea4189b32e3515a670e9cda5f56c23d4ee055",
+      "manifest.json": "ee1e86e2f98532e94bde0813f628fe9caff600e94f8523163caa63c0b0d2c3a4",
+      "pages.jsonl": "46242b011dcc3c3b00ba6115724ff99c7a5e89412191d60ed63b972d6beec0ac",
+      "paper_ae65c629ae5d5985b233.json": "98c0be87e3474ec1cca572b8efe6715e2dc7302ac9cdd562f3ebf593343ee0fb",
+      "paper_ae65c629ae5d5985b233.md": "2f68fd14657e9c2a2a9fed658fb607230842c68365313e5654459ed1882ba842"
+    }
+  },
+  {
+    "doi": "10.3390/su17115096",
+    "sha256": "0b4599f296d8d9929f0e38aa26e9e319b61b6bee808b8965bf35e96615a651bb",
+    "slug": "paper_3d9ced1f5ac2b959bebb",
+    "source_path": "9/Adaptive Predictive Maintenance and Energy Optimization in Metro Systems Using Deep Reinforcement Learning.pdf",
+    "pages": 20,
+    "chunks": 133,
+    "citation_spans_checked": 693,
+    "acceptance_policy": "local_research",
+    "artifact_sha256": {
+      "chunks.jsonl": "890995b175578bb31f1f09f93965eab98b618ac439a3767a743aaf1de8abb4f2",
+      "manifest.json": "a7f0d95557ea0399789a64dbcff6fd589fdfbddf470db8179d51d30b5f415faa",
+      "pages.jsonl": "cf0164ed9870bcfaa6358dd62a6611248d11370a366e705ad3bcb204ffe61a45",
+      "paper_3d9ced1f5ac2b959bebb.json": "68c1a14804465d86d77011c950fc2fdedb0eb263b7eeec8f8dc024641a58ed86",
+      "paper_3d9ced1f5ac2b959bebb.md": "7509b76ac6708c2d5c479c31b25989e17e2e7e60fd99a557f54391379c0efc51"
+    }
+  },
+  {
+    "doi": "10.3390/fi18080430",
+    "sha256": "a77ab47e5b97411744180b8e9ecdb41d385853307a16fe366f62acc5a67345c6",
+    "slug": "paper_33d4313fe213e6b2eead",
+    "source_path": "9/MIRA Safety-Constrained Multi-Agent Reinforcement Learning for Joint Prescriptive Maintenance and Production Rescheduling in Industrial IoT.pdf",
+    "pages": 35,
+    "chunks": 429,
+    "citation_spans_checked": 1826,
+    "acceptance_policy": "local_research",
+    "artifact_sha256": {
+      "chunks.jsonl": "bcb217fbfeb988a242469f732ba350dc7ed862aeb0bf70358e1ac21167c4cbc1",
+      "manifest.json": "2df7a82ab936e707c825100f09b72fca6341b2b7af80eb1d53dd7eacc28ba67b",
+      "pages.jsonl": "722cc039420e113f17948d0d78bf29450a29f37174398e7d50d6b32e3fe6dce0",
+      "paper_33d4313fe213e6b2eead.json": "de881e779110867d6491d7e7803264b02ed7d14afb87297993e3ab8135136f5f",
+      "paper_33d4313fe213e6b2eead.md": "56ec650e91892ed14823c6be3936c7ac6b6e9ebc8fc20619d0adbb66eaf41175"
+    }
+  },
+  {
+    "doi": "10.3390/technologies14010044",
+    "sha256": "fdfbba6658fc204297f9752ad7a7f0ea17697c9ef756a84ddc8e5b40541506aa",
+    "slug": "paper_2e1ef0da3413745ff65e",
+    "source_path": "9/Safety-Aware Multi-Agent Deep Reinforcement Learning for Adaptive Fault-Tolerant Control in Sensor-Lean Industrial Systems Validation in Beverage CIP.pdf",
+    "pages": 50,
+    "chunks": 683,
+    "citation_spans_checked": 2041,
+    "acceptance_policy": "local_research",
+    "artifact_sha256": {
+      "chunks.jsonl": "ef7cdf784357240fac2209e53c28d9894b33d7d6223f571f4150d5fe9edeb8e9",
+      "manifest.json": "e92081f194c0cb2f1affa946d129d6ec809a93191ef5fa1423285eecbdfecfb2",
+      "pages.jsonl": "6dc7ad29c460b24d005823953600ee7fee6d5f692da1e144d063dcc3098f3da1",
+      "paper_2e1ef0da3413745ff65e.json": "7690ac1d8c0e77933afc1ff90fd826970ba868627d30eb0ae2d1047b7be0374c",
+      "paper_2e1ef0da3413745ff65e.md": "d23b5990c20ba03bd48c6de34caaa02696f90de3a768c2878793dcaabef99110"
+    }
+  }
+]

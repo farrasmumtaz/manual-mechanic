@@ -1,0 +1,919 @@
+{
+  "scope": "general",
+  "manufacturer": "Not applicable: scientific research, not manufacturer documentation",
+  "publisher": "MDPI",
+  "source_host": "doi.org (resolver; original download host not established)",
+  "document_number": "10.3390/electronics15235526",
+  "revision": "Not stated: source identified by DOI or SHA-256",
+  "url": "https://doi.org/10.3390/electronics15235526",
+  "source_sha256": "dc2192ad7951c91b863781fd0b38fa9ac7cd1ef44f228e32bb3c8b02928229ab",
+  "rights_status": "local_research_unverified",
+  "applicability": [],
+  "locations": {
+    "1 PDF p. 1: Abstract (dc2192ad7951c91b:p1:1:9f977e6e0417)": {
+      "section": "1",
+      "pdf_page": 1,
+      "printed_page": "not detected; PDF p. 1"
+    },
+    "2 PDF p. 1: Abstract (dc2192ad7951c91b:p1:2:01b894e7b83e)": {
+      "section": "2",
+      "pdf_page": 1,
+      "printed_page": "not detected; PDF p. 1"
+    },
+    "3 PDF p. 1: 1. Introduction (dc2192ad7951c91b:p1:3:585a96a686c9)": {
+      "section": "3",
+      "pdf_page": 1,
+      "printed_page": "not detected; PDF p. 1"
+    },
+    "4 PDF p. 2: 1. Introduction (dc2192ad7951c91b:p2:4:1dea5f8df822)": {
+      "section": "4",
+      "pdf_page": 2,
+      "printed_page": "2 of 16"
+    },
+    "5 PDF p. 2: 1. Introduction (dc2192ad7951c91b:p2:5:4cafa6f50996)": {
+      "section": "5",
+      "pdf_page": 2,
+      "printed_page": "2 of 16"
+    },
+    "6 PDF p. 2: 2. Related Work (dc2192ad7951c91b:p2:6:af39e47cb1cb)": {
+      "section": "6",
+      "pdf_page": 2,
+      "printed_page": "2 of 16"
+    },
+    "7 PDF p. 2: 2.1. Retrieval and Reuse in Industrial Maintenance (dc2192ad7951c91b:p2:7:63f329fc44be)": {
+      "section": "7",
+      "pdf_page": 2,
+      "printed_page": "2 of 16"
+    },
+    "8 PDF p. 2: 2.1. Retrieval and Reuse in Industrial Maintenance (dc2192ad7951c91b:p2:8:6b1efb668887)": {
+      "section": "8",
+      "pdf_page": 2,
+      "printed_page": "2 of 16"
+    },
+    "9 PDF p. 3: 2.2. Evidence Ranking and Combination (dc2192ad7951c91b:p3:9:3b4e991f65af)": {
+      "section": "9",
+      "pdf_page": 3,
+      "printed_page": "3 of 16"
+    },
+    "10 PDF p. 3: 2.3. Source Support and Evaluation (dc2192ad7951c91b:p3:10:bb3d857edeea)": {
+      "section": "10",
+      "pdf_page": 3,
+      "printed_page": "3 of 16"
+    },
+    "11 PDF p. 3: 3. Method (dc2192ad7951c91b:p3:11:d3807eccd681)": {
+      "section": "11",
+      "pdf_page": 3,
+      "printed_page": "3 of 16"
+    },
+    "12 PDF p. 3: 3.1. Task and Evidence Representation (dc2192ad7951c91b:p3:12:e98e9c741168)": {
+      "section": "12",
+      "pdf_page": 3,
+      "printed_page": "3 of 16"
+    },
+    "13 PDF p. 3: 3.1. Task and Evidence Representation (dc2192ad7951c91b:p3:13:453a318ac2cb)": {
+      "section": "13",
+      "pdf_page": 3,
+      "printed_page": "3 of 16"
+    },
+    "14 PDF p. 3: 3.1. Task and Evidence Representation (dc2192ad7951c91b:p3:14:b36028c9d9e9)": {
+      "section": "14",
+      "pdf_page": 3,
+      "printed_page": "3 of 16"
+    },
+    "15 PDF p. 3: 3.1. Task and Evidence Representation (dc2192ad7951c91b:p3:15:9ead77f859e7)": {
+      "section": "15",
+      "pdf_page": 3,
+      "printed_page": "3 of 16"
+    },
+    "16 PDF p. 3: 3.1. Task and Evidence Representation (dc2192ad7951c91b:p3:16:88dcb4244041)": {
+      "section": "16",
+      "pdf_page": 3,
+      "printed_page": "3 of 16"
+    },
+    "17 PDF p. 3: 3.1. Task and Evidence Representation (dc2192ad7951c91b:p3:17:178d2bcf5985)": {
+      "section": "17",
+      "pdf_page": 3,
+      "printed_page": "3 of 16"
+    },
+    "18 PDF p. 3: 3.1. Task and Evidence Representation (dc2192ad7951c91b:p3:18:6704e63bcac8)": {
+      "section": "18",
+      "pdf_page": 3,
+      "printed_page": "3 of 16"
+    },
+    "19 PDF p. 3: 3.1. Task and Evidence Representation (dc2192ad7951c91b:p3:19:3b65374c94d3)": {
+      "section": "19",
+      "pdf_page": 3,
+      "printed_page": "3 of 16"
+    },
+    "20 PDF p. 4: 3.1. Task and Evidence Representation (dc2192ad7951c91b:p4:20:7d7895dcfc1c)": {
+      "section": "20",
+      "pdf_page": 4,
+      "printed_page": "4 of 16"
+    },
+    "21 PDF p. 4: 3.1. Task and Evidence Representation (dc2192ad7951c91b:p4:21:b9c5ba813481)": {
+      "section": "21",
+      "pdf_page": 4,
+      "printed_page": "4 of 16"
+    },
+    "22 PDF p. 4: 3.1. Task and Evidence Representation (dc2192ad7951c91b:p4:22:2fc97da80d0f)": {
+      "section": "22",
+      "pdf_page": 4,
+      "printed_page": "4 of 16"
+    },
+    "23 PDF p. 4: 3.2. Case Retrieval and Standards Retrieval (dc2192ad7951c91b:p4:23:3575dc9da241)": {
+      "section": "23",
+      "pdf_page": 4,
+      "printed_page": "4 of 16"
+    },
+    "24 PDF p. 4: 3.2. Case Retrieval and Standards Retrieval (dc2192ad7951c91b:p4:24:7d158c04fc49)": {
+      "section": "24",
+      "pdf_page": 4,
+      "printed_page": "4 of 16"
+    },
+    "25 PDF p. 4: 3.2. Case Retrieval and Standards Retrieval (dc2192ad7951c91b:p4:25:39a8fd15047a)": {
+      "section": "25",
+      "pdf_page": 4,
+      "printed_page": "4 of 16"
+    },
+    "26 PDF p. 4: 3.2. Case Retrieval and Standards Retrieval (dc2192ad7951c91b:p4:26:7033e946cbfc)": {
+      "section": "26",
+      "pdf_page": 4,
+      "printed_page": "4 of 16"
+    },
+    "27 PDF p. 4: 3.2. Case Retrieval and Standards Retrieval (dc2192ad7951c91b:p4:27:4ddf42b316aa)": {
+      "section": "27",
+      "pdf_page": 4,
+      "printed_page": "4 of 16"
+    },
+    "28 PDF p. 4: 3.2. Case Retrieval and Standards Retrieval (dc2192ad7951c91b:p4:28:bad6b7009121)": {
+      "section": "28",
+      "pdf_page": 4,
+      "printed_page": "4 of 16"
+    },
+    "29 PDF p. 4: 3.2. Case Retrieval and Standards Retrieval (dc2192ad7951c91b:p4:29:91fadd011c8c)": {
+      "section": "29",
+      "pdf_page": 4,
+      "printed_page": "4 of 16"
+    },
+    "30 PDF p. 4: 3.2. Case Retrieval and Standards Retrieval (dc2192ad7951c91b:p4:30:85e9f32479f6)": {
+      "section": "30",
+      "pdf_page": 4,
+      "printed_page": "4 of 16"
+    },
+    "31 PDF p. 4: 3.2. Case Retrieval and Standards Retrieval (dc2192ad7951c91b:p4:31:d8ddf31654f2)": {
+      "section": "31",
+      "pdf_page": 4,
+      "printed_page": "4 of 16"
+    },
+    "32 PDF p. 5: 3.2. Case Retrieval and Standards Retrieval (dc2192ad7951c91b:p5:32:8fcb61f94e50)": {
+      "section": "32",
+      "pdf_page": 5,
+      "printed_page": "5 of 16"
+    },
+    "33 PDF p. 5: 3.2. Case Retrieval and Standards Retrieval (dc2192ad7951c91b:p5:33:230e3bb3bc7e)": {
+      "section": "33",
+      "pdf_page": 5,
+      "printed_page": "5 of 16"
+    },
+    "34 PDF p. 5: 3.2. Case Retrieval and Standards Retrieval (dc2192ad7951c91b:p5:34:97530349240a)": {
+      "section": "34",
+      "pdf_page": 5,
+      "printed_page": "5 of 16"
+    },
+    "35 PDF p. 5: 3.2. Case Retrieval and Standards Retrieval (dc2192ad7951c91b:p5:35:93454a0bf59c)": {
+      "section": "35",
+      "pdf_page": 5,
+      "printed_page": "5 of 16"
+    },
+    "36 PDF p. 5: 3.3. Joint Generation with Source Roles (dc2192ad7951c91b:p5:36:3c469af8fa4d)": {
+      "section": "36",
+      "pdf_page": 5,
+      "printed_page": "5 of 16"
+    },
+    "37 PDF p. 5: 3.3. Joint Generation with Source Roles (dc2192ad7951c91b:p5:37:02babd48cf36)": {
+      "section": "37",
+      "pdf_page": 5,
+      "printed_page": "5 of 16"
+    },
+    "38 PDF p. 5: 3.3. Joint Generation with Source Roles (dc2192ad7951c91b:p5:38:fae3dd366d83)": {
+      "section": "38",
+      "pdf_page": 5,
+      "printed_page": "5 of 16"
+    },
+    "39 PDF p. 5: 3.3. Joint Generation with Source Roles (dc2192ad7951c91b:p5:39:f17384f4e7fa)": {
+      "section": "39",
+      "pdf_page": 5,
+      "printed_page": "5 of 16"
+    },
+    "40 PDF p. 5: 3.3. Joint Generation with Source Roles (dc2192ad7951c91b:p5:40:3ebe95bc23ae)": {
+      "section": "40",
+      "pdf_page": 5,
+      "printed_page": "5 of 16"
+    },
+    "41 PDF p. 5: 3.3. Joint Generation with Source Roles (dc2192ad7951c91b:p5:41:31a3104ead54)": {
+      "section": "41",
+      "pdf_page": 5,
+      "printed_page": "5 of 16"
+    },
+    "42 PDF p. 5: 3.3. Joint Generation with Source Roles (dc2192ad7951c91b:p5:42:c7faf01887ef)": {
+      "section": "42",
+      "pdf_page": 5,
+      "printed_page": "5 of 16"
+    },
+    "43 PDF p. 5: 3.3. Joint Generation with Source Roles (dc2192ad7951c91b:p5:43:97ce6126f9ba)": {
+      "section": "43",
+      "pdf_page": 5,
+      "printed_page": "5 of 16"
+    },
+    "44 PDF p. 5: 3.3. Joint Generation with Source Roles (dc2192ad7951c91b:p5:44:d10baac09a73)": {
+      "section": "44",
+      "pdf_page": 5,
+      "printed_page": "5 of 16"
+    },
+    "45 PDF p. 5: 3.3. Joint Generation with Source Roles (dc2192ad7951c91b:p5:45:3bb45b1189c0)": {
+      "section": "45",
+      "pdf_page": 5,
+      "printed_page": "5 of 16"
+    },
+    "46 PDF p. 5: 3.4. Fixed Fusion of Single-Library Responses (dc2192ad7951c91b:p5:46:b16104b733a0)": {
+      "section": "46",
+      "pdf_page": 5,
+      "printed_page": "5 of 16"
+    },
+    "47 PDF p. 5: 3.4. Fixed Fusion of Single-Library Responses (dc2192ad7951c91b:p5:47:99298ea12d01)": {
+      "section": "47",
+      "pdf_page": 5,
+      "printed_page": "5 of 16"
+    },
+    "48 PDF p. 5: 3.4. Fixed Fusion of Single-Library Responses (dc2192ad7951c91b:p5:48:80c3e5707aac)": {
+      "section": "48",
+      "pdf_page": 5,
+      "printed_page": "5 of 16"
+    },
+    "49 PDF p. 5: 3.4. Fixed Fusion of Single-Library Responses (dc2192ad7951c91b:p5:49:1694e568200d)": {
+      "section": "49",
+      "pdf_page": 5,
+      "printed_page": "5 of 16"
+    },
+    "50 PDF p. 5: 3.4. Fixed Fusion of Single-Library Responses (dc2192ad7951c91b:p5:50:a0edde329437)": {
+      "section": "50",
+      "pdf_page": 5,
+      "printed_page": "5 of 16"
+    },
+    "51 PDF p. 5: 3.4. Fixed Fusion of Single-Library Responses (dc2192ad7951c91b:p5:51:53a36375dcfb)": {
+      "section": "51",
+      "pdf_page": 5,
+      "printed_page": "5 of 16"
+    },
+    "52 PDF p. 5: 3.4. Fixed Fusion of Single-Library Responses (dc2192ad7951c91b:p5:52:c8528dcb37ff)": {
+      "section": "52",
+      "pdf_page": 5,
+      "printed_page": "5 of 16"
+    },
+    "53 PDF p. 5: 3.4. Fixed Fusion of Single-Library Responses (dc2192ad7951c91b:p5:53:f0281825f2fa)": {
+      "section": "53",
+      "pdf_page": 5,
+      "printed_page": "5 of 16"
+    },
+    "54 PDF p. 6: 3.4. Fixed Fusion of Single-Library Responses (dc2192ad7951c91b:p6:54:4cf62b87c0ca)": {
+      "section": "54",
+      "pdf_page": 6,
+      "printed_page": "6 of 16"
+    },
+    "55 PDF p. 6: 3.5. Non-Generative Baselines and Generated Refill (dc2192ad7951c91b:p6:55:269b866384cb)": {
+      "section": "55",
+      "pdf_page": 6,
+      "printed_page": "6 of 16"
+    },
+    "56 PDF p. 6: 3.5. Non-Generative Baselines and Generated Refill (dc2192ad7951c91b:p6:56:058f88bacc73)": {
+      "section": "56",
+      "pdf_page": 6,
+      "printed_page": "6 of 16"
+    },
+    "57 PDF p. 6: 3.5. Non-Generative Baselines and Generated Refill (dc2192ad7951c91b:p6:57:daff355c1f7b)": {
+      "section": "57",
+      "pdf_page": 6,
+      "printed_page": "6 of 16"
+    },
+    "58 PDF p. 6: 3.5. Non-Generative Baselines and Generated Refill (dc2192ad7951c91b:p6:58:a06590a1eedd)": {
+      "section": "58",
+      "pdf_page": 6,
+      "printed_page": "6 of 16"
+    },
+    "59 PDF p. 6: 4. Data and Experimental Setup (dc2192ad7951c91b:p6:59:af25fe89935b)": {
+      "section": "59",
+      "pdf_page": 6,
+      "printed_page": "6 of 16"
+    },
+    "60 PDF p. 6: 4.1. Reports and Staged Tasks (dc2192ad7951c91b:p6:60:00e8a9b4cdee)": {
+      "section": "60",
+      "pdf_page": 6,
+      "printed_page": "6 of 16"
+    },
+    "61 PDF p. 6: 4.1. Reports and Staged Tasks (dc2192ad7951c91b:p6:61:bfe8dbe7bde9)": {
+      "section": "61",
+      "pdf_page": 6,
+      "printed_page": "6 of 16"
+    },
+    "62 PDF p. 6: 4.1. Reports and Staged Tasks (dc2192ad7951c91b:p6:62:2e5e7870aef4)": {
+      "section": "62",
+      "pdf_page": 6,
+      "printed_page": "6 of 16"
+    },
+    "63 PDF p. 7: 4.1. Reports and Staged Tasks (dc2192ad7951c91b:p7:63:7c777eeea752)": {
+      "section": "63",
+      "pdf_page": 7,
+      "printed_page": "7 of 16"
+    },
+    "64 PDF p. 7: 4.1. Reports and Staged Tasks (dc2192ad7951c91b:p7:64:1524cc2e6aff)": {
+      "section": "64",
+      "pdf_page": 7,
+      "printed_page": "7 of 16"
+    },
+    "65 PDF p. 7: 4.1. Reports and Staged Tasks (dc2192ad7951c91b:p7:65:a8d99cc5fc50)": {
+      "section": "65",
+      "pdf_page": 7,
+      "printed_page": "7 of 16"
+    },
+    "66 PDF p. 7: 4.2. Temporal Eligibility and the Chronological Rerun (dc2192ad7951c91b:p7:66:aafc9f1aba2c)": {
+      "section": "66",
+      "pdf_page": 7,
+      "printed_page": "7 of 16"
+    },
+    "67 PDF p. 8: 4.2. Temporal Eligibility and the Chronological Rerun (dc2192ad7951c91b:p8:67:05023ead036a)": {
+      "section": "67",
+      "pdf_page": 8,
+      "printed_page": "8 of 16"
+    },
+    "68 PDF p. 8: 4.2. Temporal Eligibility and the Chronological Rerun (dc2192ad7951c91b:p8:68:529993b3132f)": {
+      "section": "68",
+      "pdf_page": 8,
+      "printed_page": "8 of 16"
+    },
+    "69 PDF p. 8: 4.2. Temporal Eligibility and the Chronological Rerun (dc2192ad7951c91b:p8:69:71fdfa401f75)": {
+      "section": "69",
+      "pdf_page": 8,
+      "printed_page": "8 of 16"
+    },
+    "70 PDF p. 8: 4.3. Conditions and Execution (dc2192ad7951c91b:p8:70:d810fee6f802)": {
+      "section": "70",
+      "pdf_page": 8,
+      "printed_page": "8 of 16"
+    },
+    "71 PDF p. 8: 4.3. Conditions and Execution (dc2192ad7951c91b:p8:71:ca5b83f5f597)": {
+      "section": "71",
+      "pdf_page": 8,
+      "printed_page": "8 of 16"
+    },
+    "72 PDF p. 8: 4.3. Conditions and Execution (dc2192ad7951c91b:p8:72:521938c20587)": {
+      "section": "72",
+      "pdf_page": 8,
+      "printed_page": "8 of 16"
+    },
+    "73 PDF p. 8: 4.3. Conditions and Execution (dc2192ad7951c91b:p8:73:7eacbd8845f0)": {
+      "section": "73",
+      "pdf_page": 8,
+      "printed_page": "8 of 16"
+    },
+    "74 PDF p. 9: 4.4. Measures and Analysis (dc2192ad7951c91b:p9:74:7f9549c57108)": {
+      "section": "74",
+      "pdf_page": 9,
+      "printed_page": "9 of 16"
+    },
+    "75 PDF p. 9: 4.4. Measures and Analysis (dc2192ad7951c91b:p9:75:d23e2a0e99e9)": {
+      "section": "75",
+      "pdf_page": 9,
+      "printed_page": "9 of 16"
+    },
+    "76 PDF p. 9: 4.4. Measures and Analysis (dc2192ad7951c91b:p9:76:04ba21de6543)": {
+      "section": "76",
+      "pdf_page": 9,
+      "printed_page": "9 of 16"
+    },
+    "77 PDF p. 9: 4.4. Measures and Analysis (dc2192ad7951c91b:p9:77:fd09dea985ab)": {
+      "section": "77",
+      "pdf_page": 9,
+      "printed_page": "9 of 16"
+    },
+    "78 PDF p. 9: 4.4. Measures and Analysis (dc2192ad7951c91b:p9:78:ca36f59f919f)": {
+      "section": "78",
+      "pdf_page": 9,
+      "printed_page": "9 of 16"
+    },
+    "79 PDF p. 9: 4.4. Measures and Analysis (dc2192ad7951c91b:p9:79:be27c7179a61)": {
+      "section": "79",
+      "pdf_page": 9,
+      "printed_page": "9 of 16"
+    },
+    "80 PDF p. 9: 4.4. Measures and Analysis (dc2192ad7951c91b:p9:80:7944c1142d06)": {
+      "section": "80",
+      "pdf_page": 9,
+      "printed_page": "9 of 16"
+    },
+    "81 PDF p. 9: 4.4. Measures and Analysis (dc2192ad7951c91b:p9:81:6b86b273ff34)": {
+      "section": "81",
+      "pdf_page": 9,
+      "printed_page": "9 of 16"
+    },
+    "82 PDF p. 9: 4.4. Measures and Analysis (dc2192ad7951c91b:p9:82:152e2433f0a3)": {
+      "section": "82",
+      "pdf_page": 9,
+      "printed_page": "9 of 16"
+    },
+    "83 PDF p. 9: 4.4. Measures and Analysis (dc2192ad7951c91b:p9:83:0f493792d121)": {
+      "section": "83",
+      "pdf_page": 9,
+      "printed_page": "9 of 16"
+    },
+    "84 PDF p. 9: 4.4. Measures and Analysis (dc2192ad7951c91b:p9:84:6b86b273ff34)": {
+      "section": "84",
+      "pdf_page": 9,
+      "printed_page": "9 of 16"
+    },
+    "85 PDF p. 9: 4.4. Measures and Analysis (dc2192ad7951c91b:p9:85:958055a9298f)": {
+      "section": "85",
+      "pdf_page": 9,
+      "printed_page": "9 of 16"
+    },
+    "86 PDF p. 9: 4.4. Measures and Analysis (dc2192ad7951c91b:p9:86:aad6884a6557)": {
+      "section": "86",
+      "pdf_page": 9,
+      "printed_page": "9 of 16"
+    },
+    "87 PDF p. 9: 4.4. Measures and Analysis (dc2192ad7951c91b:p9:87:f83579a956bf)": {
+      "section": "87",
+      "pdf_page": 9,
+      "printed_page": "9 of 16"
+    },
+    "88 PDF p. 9: 4.4. Measures and Analysis (dc2192ad7951c91b:p9:88:d4159078ceef)": {
+      "section": "88",
+      "pdf_page": 9,
+      "printed_page": "9 of 16"
+    },
+    "89 PDF p. 9: 4.4. Measures and Analysis (dc2192ad7951c91b:p9:89:ff061411aee1)": {
+      "section": "89",
+      "pdf_page": 9,
+      "printed_page": "9 of 16"
+    },
+    "90 PDF p. 9: 4.4. Measures and Analysis (dc2192ad7951c91b:p9:90:dd110e45da63)": {
+      "section": "90",
+      "pdf_page": 9,
+      "printed_page": "9 of 16"
+    },
+    "91 PDF p. 9: 4.4. Measures and Analysis (dc2192ad7951c91b:p9:91:079480f3008e)": {
+      "section": "91",
+      "pdf_page": 9,
+      "printed_page": "9 of 16"
+    },
+    "92 PDF p. 9: 4.4. Measures and Analysis (dc2192ad7951c91b:p9:92:ea89c4352f52)": {
+      "section": "92",
+      "pdf_page": 9,
+      "printed_page": "9 of 16"
+    },
+    "93 PDF p. 9: 4.4. Measures and Analysis (dc2192ad7951c91b:p9:93:606acd8647ab)": {
+      "section": "93",
+      "pdf_page": 9,
+      "printed_page": "9 of 16"
+    },
+    "94 PDF p. 9: 4.4. Measures and Analysis (dc2192ad7951c91b:p9:94:46fd40323ba2)": {
+      "section": "94",
+      "pdf_page": 9,
+      "printed_page": "9 of 16"
+    },
+    "95 PDF p. 9: 4.4. Measures and Analysis (dc2192ad7951c91b:p9:95:21e743123591)": {
+      "section": "95",
+      "pdf_page": 9,
+      "printed_page": "9 of 16"
+    },
+    "96 PDF p. 9: 4.4. Measures and Analysis (dc2192ad7951c91b:p9:96:b8a77f60937f)": {
+      "section": "96",
+      "pdf_page": 9,
+      "printed_page": "9 of 16"
+    },
+    "97 PDF p. 9: 5. Results (dc2192ad7951c91b:p9:97:7fd4ae0e569d)": {
+      "section": "97",
+      "pdf_page": 9,
+      "printed_page": "9 of 16"
+    },
+    "98 PDF p. 10: 5.1. Chronological Evaluation on the Development Collection (dc2192ad7951c91b:p10:98:1bdabeedb592)": {
+      "section": "98",
+      "pdf_page": 10,
+      "printed_page": "10 of 16"
+    },
+    "99 PDF p. 10: 5.1. Chronological Evaluation on the Development Collection (dc2192ad7951c91b:p10:99:dd074d3b1495)": {
+      "section": "99",
+      "pdf_page": 10,
+      "printed_page": "10 of 16"
+    },
+    "100 PDF p. 10: 5.1. Chronological Evaluation on the Development Collection (dc2192ad7951c91b:p10:100:c25c9fcda88f)": {
+      "section": "100",
+      "pdf_page": 10,
+      "printed_page": "10 of 16"
+    },
+    "101 PDF p. 10: 5.1. Chronological Evaluation on the Development Collection (dc2192ad7951c91b:p10:101:375f849f5708)": {
+      "section": "101",
+      "pdf_page": 10,
+      "printed_page": "10 of 16"
+    },
+    "102 PDF p. 10: 5.1. Chronological Evaluation on the Development Collection (dc2192ad7951c91b:p10:102:7086cb272417)": {
+      "section": "102",
+      "pdf_page": 10,
+      "printed_page": "10 of 16"
+    },
+    "103 PDF p. 10: 5.1. Chronological Evaluation on the Development Collection (dc2192ad7951c91b:p10:103:be4141133d17)": {
+      "section": "103",
+      "pdf_page": 10,
+      "printed_page": "10 of 16"
+    },
+    "104 PDF p. 10: 5.1. Chronological Evaluation on the Development Collection (dc2192ad7951c91b:p10:104:93892f62ad39)": {
+      "section": "104",
+      "pdf_page": 10,
+      "printed_page": "10 of 16"
+    },
+    "105 PDF p. 10: 5.1. Chronological Evaluation on the Development Collection (dc2192ad7951c91b:p10:105:ace1f6e54f77)": {
+      "section": "105",
+      "pdf_page": 10,
+      "printed_page": "10 of 16"
+    },
+    "106 PDF p. 10: 5.2. Independent Evaluation with Historical Availability Constraints (dc2192ad7951c91b:p10:106:5edc518ad257)": {
+      "section": "106",
+      "pdf_page": 10,
+      "printed_page": "10 of 16"
+    },
+    "107 PDF p. 10: 5.2. Independent Evaluation with Historical Availability Constraints (dc2192ad7951c91b:p10:107:bf7775b8e5bc)": {
+      "section": "107",
+      "pdf_page": 10,
+      "printed_page": "10 of 16"
+    },
+    "108 PDF p. 10: 5.2. Independent Evaluation with Historical Availability Constraints (dc2192ad7951c91b:p10:108:d3031497cb90)": {
+      "section": "108",
+      "pdf_page": 10,
+      "printed_page": "10 of 16"
+    },
+    "109 PDF p. 10: 5.2. Independent Evaluation with Historical Availability Constraints (dc2192ad7951c91b:p10:109:144e5d458b3f)": {
+      "section": "109",
+      "pdf_page": 10,
+      "printed_page": "10 of 16"
+    },
+    "110 PDF p. 10: 5.2. Independent Evaluation with Historical Availability Constraints (dc2192ad7951c91b:p10:110:e0c6264506aa)": {
+      "section": "110",
+      "pdf_page": 10,
+      "printed_page": "10 of 16"
+    },
+    "111 PDF p. 10: 5.2. Independent Evaluation with Historical Availability Constraints (dc2192ad7951c91b:p10:111:dedfd3384e86)": {
+      "section": "111",
+      "pdf_page": 10,
+      "printed_page": "10 of 16"
+    },
+    "112 PDF p. 10: 5.2. Independent Evaluation with Historical Availability Constraints (dc2192ad7951c91b:p10:112:f76076368d31)": {
+      "section": "112",
+      "pdf_page": 10,
+      "printed_page": "10 of 16"
+    },
+    "113 PDF p. 10: 5.2. Independent Evaluation with Historical Availability Constraints (dc2192ad7951c91b:p10:113:e04ad6a3d849)": {
+      "section": "113",
+      "pdf_page": 10,
+      "printed_page": "10 of 16"
+    },
+    "114 PDF p. 10: 5.2. Independent Evaluation with Historical Availability Constraints (dc2192ad7951c91b:p10:114:7841c5336ba5)": {
+      "section": "114",
+      "pdf_page": 10,
+      "printed_page": "10 of 16"
+    },
+    "115 PDF p. 10: 5.2. Independent Evaluation with Historical Availability Constraints (dc2192ad7951c91b:p10:115:92cb4c32486f)": {
+      "section": "115",
+      "pdf_page": 10,
+      "printed_page": "10 of 16"
+    },
+    "116 PDF p. 10: 5.2. Independent Evaluation with Historical Availability Constraints (dc2192ad7951c91b:p10:116:589c59f1009a)": {
+      "section": "116",
+      "pdf_page": 10,
+      "printed_page": "10 of 16"
+    },
+    "117 PDF p. 11: 5.2. Independent Evaluation with Historical Availability Constraints (dc2192ad7951c91b:p11:117:31b8bb7932fb)": {
+      "section": "117",
+      "pdf_page": 11,
+      "printed_page": "11 of 16"
+    },
+    "118 PDF p. 11: 5.3. Independent Candidate Complementarity and Retention (dc2192ad7951c91b:p11:118:a1b37a74c41e)": {
+      "section": "118",
+      "pdf_page": 11,
+      "printed_page": "11 of 16"
+    },
+    "119 PDF p. 11: 5.3. Independent Candidate Complementarity and Retention (dc2192ad7951c91b:p11:119:99a584f77d16)": {
+      "section": "119",
+      "pdf_page": 11,
+      "printed_page": "11 of 16"
+    },
+    "120 PDF p. 11: 5.3. Independent Candidate Complementarity and Retention (dc2192ad7951c91b:p11:120:7ee7a8d9b5f6)": {
+      "section": "120",
+      "pdf_page": 11,
+      "printed_page": "11 of 16"
+    },
+    "121 PDF p. 11: 5.3. Independent Candidate Complementarity and Retention (dc2192ad7951c91b:p11:121:5f8c60293425)": {
+      "section": "121",
+      "pdf_page": 11,
+      "printed_page": "11 of 16"
+    },
+    "122 PDF p. 11: 5.3. Independent Candidate Complementarity and Retention (dc2192ad7951c91b:p11:122:958670eef8ca)": {
+      "section": "122",
+      "pdf_page": 11,
+      "printed_page": "11 of 16"
+    },
+    "123 PDF p. 11: 5.3. Independent Candidate Complementarity and Retention (dc2192ad7951c91b:p11:123:ae582d1ee010)": {
+      "section": "123",
+      "pdf_page": 11,
+      "printed_page": "11 of 16"
+    },
+    "124 PDF p. 11: 5.3. Independent Candidate Complementarity and Retention (dc2192ad7951c91b:p11:124:43ff1ebf4f85)": {
+      "section": "124",
+      "pdf_page": 11,
+      "printed_page": "11 of 16"
+    },
+    "125 PDF p. 11: 5.3. Independent Candidate Complementarity and Retention (dc2192ad7951c91b:p11:125:dab368328ecb)": {
+      "section": "125",
+      "pdf_page": 11,
+      "printed_page": "11 of 16"
+    },
+    "126 PDF p. 11: 5.3. Independent Candidate Complementarity and Retention (dc2192ad7951c91b:p11:126:fa124fa08077)": {
+      "section": "126",
+      "pdf_page": 11,
+      "printed_page": "11 of 16"
+    },
+    "127 PDF p. 11: 5.3. Independent Candidate Complementarity and Retention (dc2192ad7951c91b:p11:127:b4ecaf781c27)": {
+      "section": "127",
+      "pdf_page": 11,
+      "printed_page": "11 of 16"
+    },
+    "128 PDF p. 11: 5.3. Independent Candidate Complementarity and Retention (dc2192ad7951c91b:p11:128:ea7665b5b5c3)": {
+      "section": "128",
+      "pdf_page": 11,
+      "printed_page": "11 of 16"
+    },
+    "129 PDF p. 11: 5.3. Independent Candidate Complementarity and Retention (dc2192ad7951c91b:p11:129:d7d6f3f8a843)": {
+      "section": "129",
+      "pdf_page": 11,
+      "printed_page": "11 of 16"
+    },
+    "130 PDF p. 11: 5.3. Independent Candidate Complementarity and Retention (dc2192ad7951c91b:p11:130:b76c78ab63f2)": {
+      "section": "130",
+      "pdf_page": 11,
+      "printed_page": "11 of 16"
+    },
+    "131 PDF p. 11: 5.3. Independent Candidate Complementarity and Retention (dc2192ad7951c91b:p11:131:8983f4fc66a8)": {
+      "section": "131",
+      "pdf_page": 11,
+      "printed_page": "11 of 16"
+    },
+    "132 PDF p. 11: 0.0019. Fixed fusion achieved 0.1163, leaving 0.0577 between its selected list and that bound. (dc2192ad7951c91b:p11:132:b5f4235f5ba9)": {
+      "section": "132",
+      "pdf_page": 11,
+      "printed_page": "11 of 16"
+    },
+    "133 PDF p. 11: 5.4. Isolated Retrieval and List-Selection Controls (dc2192ad7951c91b:p11:133:d02d63481503)": {
+      "section": "133",
+      "pdf_page": 11,
+      "printed_page": "11 of 16"
+    },
+    "134 PDF p. 11: 5.4. Isolated Retrieval and List-Selection Controls (dc2192ad7951c91b:p11:134:83f55e03ae30)": {
+      "section": "134",
+      "pdf_page": 11,
+      "printed_page": "11 of 16"
+    },
+    "135 PDF p. 11: 5.4. Isolated Retrieval and List-Selection Controls (dc2192ad7951c91b:p11:135:6fad6f4e8cf7)": {
+      "section": "135",
+      "pdf_page": 11,
+      "printed_page": "11 of 16"
+    },
+    "136 PDF p. 11: 5.4. Isolated Retrieval and List-Selection Controls (dc2192ad7951c91b:p11:136:de531514185e)": {
+      "section": "136",
+      "pdf_page": 11,
+      "printed_page": "11 of 16"
+    },
+    "137 PDF p. 12: 5.4. Isolated Retrieval and List-Selection Controls (dc2192ad7951c91b:p12:137:bb1381faeab9)": {
+      "section": "137",
+      "pdf_page": 12,
+      "printed_page": "12 of 16"
+    },
+    "138 PDF p. 12: 5.4. Isolated Retrieval and List-Selection Controls (dc2192ad7951c91b:p12:138:d5b1b99485f1)": {
+      "section": "138",
+      "pdf_page": 12,
+      "printed_page": "12 of 16"
+    },
+    "139 PDF p. 12: 5.4. Isolated Retrieval and List-Selection Controls (dc2192ad7951c91b:p12:139:107da27e6a62)": {
+      "section": "139",
+      "pdf_page": 12,
+      "printed_page": "12 of 16"
+    },
+    "140 PDF p. 12: 5.4. Isolated Retrieval and List-Selection Controls (dc2192ad7951c91b:p12:140:482d18c9e9fd)": {
+      "section": "140",
+      "pdf_page": 12,
+      "printed_page": "12 of 16"
+    },
+    "141 PDF p. 12: 5.4. Isolated Retrieval and List-Selection Controls (dc2192ad7951c91b:p12:141:6887482bcc6a)": {
+      "section": "141",
+      "pdf_page": 12,
+      "printed_page": "12 of 16"
+    },
+    "142 PDF p. 12: 5.4. Isolated Retrieval and List-Selection Controls (dc2192ad7951c91b:p12:142:9dbe9d95b9b4)": {
+      "section": "142",
+      "pdf_page": 12,
+      "printed_page": "12 of 16"
+    },
+    "143 PDF p. 12: 5.4. Isolated Retrieval and List-Selection Controls (dc2192ad7951c91b:p12:143:18ff1713b3b2)": {
+      "section": "143",
+      "pdf_page": 12,
+      "printed_page": "12 of 16"
+    },
+    "144 PDF p. 12: 5.4. Isolated Retrieval and List-Selection Controls (dc2192ad7951c91b:p12:144:5c86d5004b4b)": {
+      "section": "144",
+      "pdf_page": 12,
+      "printed_page": "12 of 16"
+    },
+    "145 PDF p. 12: 5.4. Isolated Retrieval and List-Selection Controls (dc2192ad7951c91b:p12:145:e904c15f69e1)": {
+      "section": "145",
+      "pdf_page": 12,
+      "printed_page": "12 of 16"
+    },
+    "146 PDF p. 12: 5.4. Isolated Retrieval and List-Selection Controls (dc2192ad7951c91b:p12:146:e1d6dda125a7)": {
+      "section": "146",
+      "pdf_page": 12,
+      "printed_page": "12 of 16"
+    },
+    "147 PDF p. 12: 5.4. Isolated Retrieval and List-Selection Controls (dc2192ad7951c91b:p12:147:8bb81dabe638)": {
+      "section": "147",
+      "pdf_page": 12,
+      "printed_page": "12 of 16"
+    },
+    "148 PDF p. 12: 5.4. Isolated Retrieval and List-Selection Controls (dc2192ad7951c91b:p12:148:0278ea605c04)": {
+      "section": "148",
+      "pdf_page": 12,
+      "printed_page": "12 of 16"
+    },
+    "149 PDF p. 12: 5.4. Isolated Retrieval and List-Selection Controls (dc2192ad7951c91b:p12:149:71b97ebb9342)": {
+      "section": "149",
+      "pdf_page": 12,
+      "printed_page": "12 of 16"
+    },
+    "150 PDF p. 12: 5.5. Baseline Lists with Generated Refill (dc2192ad7951c91b:p12:150:971366ab9b5f)": {
+      "section": "150",
+      "pdf_page": 12,
+      "printed_page": "12 of 16"
+    },
+    "151 PDF p. 12: 5.5. Baseline Lists with Generated Refill (dc2192ad7951c91b:p12:151:86ecd85a3c59)": {
+      "section": "151",
+      "pdf_page": 12,
+      "printed_page": "12 of 16"
+    },
+    "152 PDF p. 12: 5.5. Baseline Lists with Generated Refill (dc2192ad7951c91b:p12:152:3bc07c35ad31)": {
+      "section": "152",
+      "pdf_page": 12,
+      "printed_page": "12 of 16"
+    },
+    "153 PDF p. 12: 5.5. Baseline Lists with Generated Refill (dc2192ad7951c91b:p12:153:44fe92c5cc88)": {
+      "section": "153",
+      "pdf_page": 12,
+      "printed_page": "12 of 16"
+    },
+    "154 PDF p. 12: 5.5. Baseline Lists with Generated Refill (dc2192ad7951c91b:p12:154:01b1ff73e576)": {
+      "section": "154",
+      "pdf_page": 12,
+      "printed_page": "12 of 16"
+    },
+    "155 PDF p. 12: 5.5. Baseline Lists with Generated Refill (dc2192ad7951c91b:p12:155:de98e61ae9b7)": {
+      "section": "155",
+      "pdf_page": 12,
+      "printed_page": "12 of 16"
+    },
+    "156 PDF p. 12: 5.6. Independent Repeat Agreement and Inference Cost (dc2192ad7951c91b:p12:156:3bc1a618068d)": {
+      "section": "156",
+      "pdf_page": 12,
+      "printed_page": "12 of 16"
+    },
+    "157 PDF p. 12: 5.6. Independent Repeat Agreement and Inference Cost (dc2192ad7951c91b:p12:157:04acdce94d25)": {
+      "section": "157",
+      "pdf_page": 12,
+      "printed_page": "12 of 16"
+    },
+    "158 PDF p. 12: 5.6. Independent Repeat Agreement and Inference Cost (dc2192ad7951c91b:p12:158:30e4d2b6c51b)": {
+      "section": "158",
+      "pdf_page": 12,
+      "printed_page": "12 of 16"
+    },
+    "159 PDF p. 13: 5.6. Independent Repeat Agreement and Inference Cost (dc2192ad7951c91b:p13:159:1fae479c2fc5)": {
+      "section": "159",
+      "pdf_page": 13,
+      "printed_page": "13 of 16"
+    },
+    "160 PDF p. 13: 5.6. Independent Repeat Agreement and Inference Cost (dc2192ad7951c91b:p13:160:b843fa5300a5)": {
+      "section": "160",
+      "pdf_page": 13,
+      "printed_page": "13 of 16"
+    },
+    "161 PDF p. 13: 5.6. Independent Repeat Agreement and Inference Cost (dc2192ad7951c91b:p13:161:3fd09bfbbd07)": {
+      "section": "161",
+      "pdf_page": 13,
+      "printed_page": "13 of 16"
+    },
+    "162 PDF p. 13: 5.6. Independent Repeat Agreement and Inference Cost (dc2192ad7951c91b:p13:162:d1bd7e93142b)": {
+      "section": "162",
+      "pdf_page": 13,
+      "printed_page": "13 of 16"
+    },
+    "163 PDF p. 13: 5.6. Independent Repeat Agreement and Inference Cost (dc2192ad7951c91b:p13:163:89afc1d12ee4)": {
+      "section": "163",
+      "pdf_page": 13,
+      "printed_page": "13 of 16"
+    },
+    "164 PDF p. 13: 5.6. Independent Repeat Agreement and Inference Cost (dc2192ad7951c91b:p13:164:1859325d70ee)": {
+      "section": "164",
+      "pdf_page": 13,
+      "printed_page": "13 of 16"
+    },
+    "165 PDF p. 13: 5.6. Independent Repeat Agreement and Inference Cost (dc2192ad7951c91b:p13:165:321057e06ddc)": {
+      "section": "165",
+      "pdf_page": 13,
+      "printed_page": "13 of 16"
+    },
+    "166 PDF p. 13: 5.6. Independent Repeat Agreement and Inference Cost (dc2192ad7951c91b:p13:166:ad3515040dc9)": {
+      "section": "166",
+      "pdf_page": 13,
+      "printed_page": "13 of 16"
+    },
+    "167 PDF p. 13: 5.6. Independent Repeat Agreement and Inference Cost (dc2192ad7951c91b:p13:167:90eab1ef4a7f)": {
+      "section": "167",
+      "pdf_page": 13,
+      "printed_page": "13 of 16"
+    },
+    "168 PDF p. 13: 6. Discussion (dc2192ad7951c91b:p13:168:408cb9470d2d)": {
+      "section": "168",
+      "pdf_page": 13,
+      "printed_page": "13 of 16"
+    },
+    "169 PDF p. 13: 6.1. Evidence Complementarity and Candidate Selection (dc2192ad7951c91b:p13:169:7d13a6fb8312)": {
+      "section": "169",
+      "pdf_page": 13,
+      "printed_page": "13 of 16"
+    },
+    "170 PDF p. 13: 6.1. Evidence Complementarity and Candidate Selection (dc2192ad7951c91b:p13:170:815cae43ca62)": {
+      "section": "170",
+      "pdf_page": 13,
+      "printed_page": "13 of 16"
+    },
+    "171 PDF p. 14: 6.1. Evidence Complementarity and Candidate Selection (dc2192ad7951c91b:p14:171:8843095431db)": {
+      "section": "171",
+      "pdf_page": 14,
+      "printed_page": "14 of 16"
+    },
+    "172 PDF p. 14: 6.2. Scope of the Evaluation (dc2192ad7951c91b:p14:172:61edc811bb97)": {
+      "section": "172",
+      "pdf_page": 14,
+      "printed_page": "14 of 16"
+    },
+    "173 PDF p. 14: 6.2. Scope of the Evaluation (dc2192ad7951c91b:p14:173:00c0fffa7007)": {
+      "section": "173",
+      "pdf_page": 14,
+      "printed_page": "14 of 16"
+    },
+    "174 PDF p. 14: 7. Conclusions (dc2192ad7951c91b:p14:174:c7b5fa3f5faf)": {
+      "section": "174",
+      "pdf_page": 14,
+      "printed_page": "14 of 16"
+    },
+    "175 PDF p. 15: 7. Conclusions (dc2192ad7951c91b:p15:175:64c301353b37)": {
+      "section": "175",
+      "pdf_page": 15,
+      "printed_page": "15 of 16"
+    },
+    "176 PDF p. 15: 7. Conclusions (dc2192ad7951c91b:p15:176:07c31b7e7454)": {
+      "section": "176",
+      "pdf_page": 15,
+      "printed_page": "15 of 16"
+    },
+    "177 PDF p. 15: 7. Conclusions (dc2192ad7951c91b:p15:177:886a6d38b9c0)": {
+      "section": "177",
+      "pdf_page": 15,
+      "printed_page": "15 of 16"
+    }
+  },
+  "bibliography": {
+    "doi": "10.3390/electronics15235526",
+    "source_id": "sha256:dc2192ad7951c91b863781fd0b38fa9ac7cd1ef44f228e32bb3c8b02928229ab",
+    "title": "Retrieval-Augmented Inspection Recommendations from Accident Cases and Technical Standards",
+    "authors": [
+      "Kunyu Song",
+      "Hongbin Huang",
+      "Jin Xu"
+    ],
+    "year": 2026,
+    "publisher": "MDPI",
+    "venue": "Electronics",
+    "license": "CC-BY-version-unspecified",
+    "registry_endpoint": "",
+    "verified_at": "2026-12-22T07:22:26.655708+00:00",
+    "acceptance_policy": "local_research",
+    "verification_scope": "Audit core metadata matched to local PDF; license and registry not evaluated"
+  },
+  "modification_notice": "Front matter, reference section and trailing matter, repeated margins and extraction noise removed; whitespace/Unicode normalized; page-bounded chunks. Not technical approval.",
+  "content_type": "local_research_source_text"
+}

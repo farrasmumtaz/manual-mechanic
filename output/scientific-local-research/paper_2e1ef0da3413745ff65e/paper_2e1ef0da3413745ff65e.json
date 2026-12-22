@@ -1,0 +1,3454 @@
+{
+  "scope": "general",
+  "manufacturer": "Not applicable: scientific research, not manufacturer documentation",
+  "publisher": "MDPI",
+  "source_host": "doi.org (resolver; original download host not established)",
+  "document_number": "10.3390/technologies14010044",
+  "revision": "Not stated: source identified by DOI or SHA-256",
+  "url": "https://doi.org/10.3390/technologies14010044",
+  "source_sha256": "fdfbba6658fc204297f9752ad7a7f0ea17697c9ef756a84ddc8e5b40541506aa",
+  "rights_status": "local_research_unverified",
+  "applicability": [],
+  "locations": {
+    "1 PDF p. 1: Abstract (fdfbba6658fc2042:p1:1:be74d58e1e79)": {
+      "section": "1",
+      "pdf_page": 1,
+      "printed_page": "not detected; PDF p. 1"
+    },
+    "2 PDF p. 1: Abstract (fdfbba6658fc2042:p1:2:3d4117092490)": {
+      "section": "2",
+      "pdf_page": 1,
+      "printed_page": "not detected; PDF p. 1"
+    },
+    "3 PDF p. 1: Abstract (fdfbba6658fc2042:p1:3:02a8ee2d55e1)": {
+      "section": "3",
+      "pdf_page": 1,
+      "printed_page": "not detected; PDF p. 1"
+    },
+    "4 PDF p. 1: Abstract (fdfbba6658fc2042:p1:4:97401c0ae3ee)": {
+      "section": "4",
+      "pdf_page": 1,
+      "printed_page": "not detected; PDF p. 1"
+    },
+    "5 PDF p. 1: Abstract (fdfbba6658fc2042:p1:5:825d313f23b9)": {
+      "section": "5",
+      "pdf_page": 1,
+      "printed_page": "not detected; PDF p. 1"
+    },
+    "6 PDF p. 1: Abstract (fdfbba6658fc2042:p1:6:d2317e056ac6)": {
+      "section": "6",
+      "pdf_page": 1,
+      "printed_page": "not detected; PDF p. 1"
+    },
+    "7 PDF p. 2: Abstract (fdfbba6658fc2042:p2:7:067bda85c7c4)": {
+      "section": "7",
+      "pdf_page": 2,
+      "printed_page": "2 of 50"
+    },
+    "8 PDF p. 2: 1. Introduction (fdfbba6658fc2042:p2:8:68f9750eff49)": {
+      "section": "8",
+      "pdf_page": 2,
+      "printed_page": "2 of 50"
+    },
+    "9 PDF p. 2: 1. Introduction (fdfbba6658fc2042:p2:9:12bc65ba8271)": {
+      "section": "9",
+      "pdf_page": 2,
+      "printed_page": "2 of 50"
+    },
+    "10 PDF p. 2: 1. Introduction (fdfbba6658fc2042:p2:10:f0a36e922fc1)": {
+      "section": "10",
+      "pdf_page": 2,
+      "printed_page": "2 of 50"
+    },
+    "11 PDF p. 3: 1. Introduction (fdfbba6658fc2042:p3:11:f8283b192372)": {
+      "section": "11",
+      "pdf_page": 3,
+      "printed_page": "3 of 50"
+    },
+    "12 PDF p. 3: 1. Introduction (fdfbba6658fc2042:p3:12:bb472bd284b2)": {
+      "section": "12",
+      "pdf_page": 3,
+      "printed_page": "3 of 50"
+    },
+    "13 PDF p. 3: 1. Introduction (fdfbba6658fc2042:p3:13:79274bab0841)": {
+      "section": "13",
+      "pdf_page": 3,
+      "printed_page": "3 of 50"
+    },
+    "14 PDF p. 3: 1. Introduction (fdfbba6658fc2042:p3:14:5e89e19e8f98)": {
+      "section": "14",
+      "pdf_page": 3,
+      "printed_page": "3 of 50"
+    },
+    "15 PDF p. 4: 1. Introduction (fdfbba6658fc2042:p4:15:848ab7217c94)": {
+      "section": "15",
+      "pdf_page": 4,
+      "printed_page": "4 of 50"
+    },
+    "16 PDF p. 4: 1. Introduction (fdfbba6658fc2042:p4:16:8ba38857d8b9)": {
+      "section": "16",
+      "pdf_page": 4,
+      "printed_page": "4 of 50"
+    },
+    "17 PDF p. 4: 1. Introduction (fdfbba6658fc2042:p4:17:e0ad7b9305e4)": {
+      "section": "17",
+      "pdf_page": 4,
+      "printed_page": "4 of 50"
+    },
+    "18 PDF p. 4: 1. Introduction (fdfbba6658fc2042:p4:18:ae37e9ae24fe)": {
+      "section": "18",
+      "pdf_page": 4,
+      "printed_page": "4 of 50"
+    },
+    "19 PDF p. 4: 1. Introduction (fdfbba6658fc2042:p4:19:ed43435d3fb2)": {
+      "section": "19",
+      "pdf_page": 4,
+      "printed_page": "4 of 50"
+    },
+    "20 PDF p. 4: 1. Introduction (fdfbba6658fc2042:p4:20:a0d9142f7411)": {
+      "section": "20",
+      "pdf_page": 4,
+      "printed_page": "4 of 50"
+    },
+    "21 PDF p. 4: 1. Introduction (fdfbba6658fc2042:p4:21:e097691df677)": {
+      "section": "21",
+      "pdf_page": 4,
+      "printed_page": "4 of 50"
+    },
+    "22 PDF p. 4: 1. Introduction (fdfbba6658fc2042:p4:22:6a7ede8322d2)": {
+      "section": "22",
+      "pdf_page": 4,
+      "printed_page": "4 of 50"
+    },
+    "23 PDF p. 4: 1. Introduction (fdfbba6658fc2042:p4:23:fb3bc1dfa38e)": {
+      "section": "23",
+      "pdf_page": 4,
+      "printed_page": "4 of 50"
+    },
+    "24 PDF p. 4: 1. Introduction (fdfbba6658fc2042:p4:24:79a28f90b571)": {
+      "section": "24",
+      "pdf_page": 4,
+      "printed_page": "4 of 50"
+    },
+    "25 PDF p. 4: 1. Safety-aware multi-agent deep reinforcement learning for fault-tolerant control: In- (fdfbba6658fc2042:p4:25:f8eda41f5295)": {
+      "section": "25",
+      "pdf_page": 4,
+      "printed_page": "4 of 50"
+    },
+    "26 PDF p. 5: 1. Safety-aware multi-agent deep reinforcement learning for fault-tolerant control: In- (fdfbba6658fc2042:p5:26:a9cb30778935)": {
+      "section": "26",
+      "pdf_page": 5,
+      "printed_page": "5 of 50"
+    },
+    "27 PDF p. 5: 1. Safety-aware multi-agent deep reinforcement learning for fault-tolerant control: In- (fdfbba6658fc2042:p5:27:2545dfde464e)": {
+      "section": "27",
+      "pdf_page": 5,
+      "printed_page": "5 of 50"
+    },
+    "28 PDF p. 5: 1. Safety-aware multi-agent deep reinforcement learning for fault-tolerant control: In- (fdfbba6658fc2042:p5:28:b1d75355db2b)": {
+      "section": "28",
+      "pdf_page": 5,
+      "printed_page": "5 of 50"
+    },
+    "29 PDF p. 5: 2. Sensor-lean operation via offline sensor fusion and learning:A modular, component- (fdfbba6658fc2042:p5:29:df8a22530830)": {
+      "section": "29",
+      "pdf_page": 5,
+      "printed_page": "5 of 50"
+    },
+    "30 PDF p. 5: 2. Sensor-lean operation via offline sensor fusion and learning:A modular, component- (fdfbba6658fc2042:p5:30:1d37f0de0fd4)": {
+      "section": "30",
+      "pdf_page": 5,
+      "printed_page": "5 of 50"
+    },
+    "31 PDF p. 5: 2. Sensor-lean operation via offline sensor fusion and learning:A modular, component- (fdfbba6658fc2042:p5:31:05a606628e1e)": {
+      "section": "31",
+      "pdf_page": 5,
+      "printed_page": "5 of 50"
+    },
+    "32 PDF p. 5: 3. Curriculum-driven sim-to-real transfer protocol: Comprehensive curriculum learn- (fdfbba6658fc2042:p5:32:db76d08187ba)": {
+      "section": "32",
+      "pdf_page": 5,
+      "printed_page": "5 of 50"
+    },
+    "33 PDF p. 5: 4. Industrial deployment validation and architectural transferability: Sustained pro- (fdfbba6658fc2042:p5:33:00b5e9406bc8)": {
+      "section": "33",
+      "pdf_page": 5,
+      "printed_page": "5 of 50"
+    },
+    "34 PDF p. 5: 4. Industrial deployment validation and architectural transferability: Sustained pro- (fdfbba6658fc2042:p5:34:18983e55908f)": {
+      "section": "34",
+      "pdf_page": 5,
+      "printed_page": "5 of 50"
+    },
+    "35 PDF p. 5: 4. Industrial deployment validation and architectural transferability: Sustained pro- (fdfbba6658fc2042:p5:35:92ce88853e28)": {
+      "section": "35",
+      "pdf_page": 5,
+      "printed_page": "5 of 50"
+    },
+    "36 PDF p. 5: 4. Industrial deployment validation and architectural transferability: Sustained pro- (fdfbba6658fc2042:p5:36:e439b5d91cbe)": {
+      "section": "36",
+      "pdf_page": 5,
+      "printed_page": "5 of 50"
+    },
+    "37 PDF p. 5: 4. Industrial deployment validation and architectural transferability: Sustained pro- (fdfbba6658fc2042:p5:37:844c0c7b57c2)": {
+      "section": "37",
+      "pdf_page": 5,
+      "printed_page": "5 of 50"
+    },
+    "38 PDF p. 5: 4. Industrial deployment validation and architectural transferability: Sustained pro- (fdfbba6658fc2042:p5:38:84530a7c3eb8)": {
+      "section": "38",
+      "pdf_page": 5,
+      "printed_page": "5 of 50"
+    },
+    "39 PDF p. 6: 4. Industrial deployment validation and architectural transferability: Sustained pro- (fdfbba6658fc2042:p6:39:caf7d57f4de3)": {
+      "section": "39",
+      "pdf_page": 6,
+      "printed_page": "6 of 50"
+    },
+    "40 PDF p. 6: 2. Related Work (fdfbba6658fc2042:p6:40:af39e47cb1cb)": {
+      "section": "40",
+      "pdf_page": 6,
+      "printed_page": "6 of 50"
+    },
+    "41 PDF p. 6: 2.1. AI for Fault Diagnosis and Fault-Tolerant Control (fdfbba6658fc2042:p6:41:6d847c5bacc5)": {
+      "section": "41",
+      "pdf_page": 6,
+      "printed_page": "6 of 50"
+    },
+    "42 PDF p. 6: 2.1. AI for Fault Diagnosis and Fault-Tolerant Control (fdfbba6658fc2042:p6:42:ffca6f92b15c)": {
+      "section": "42",
+      "pdf_page": 6,
+      "printed_page": "6 of 50"
+    },
+    "43 PDF p. 7: 2.1. AI for Fault Diagnosis and Fault-Tolerant Control (fdfbba6658fc2042:p7:43:88660f3b3d1d)": {
+      "section": "43",
+      "pdf_page": 7,
+      "printed_page": "7 of 50"
+    },
+    "44 PDF p. 7: 2.1. AI for Fault Diagnosis and Fault-Tolerant Control (fdfbba6658fc2042:p7:44:ed45a8445a33)": {
+      "section": "44",
+      "pdf_page": 7,
+      "printed_page": "7 of 50"
+    },
+    "45 PDF p. 7: 2.2. Reinforcement Learning for Industrial Process Control (fdfbba6658fc2042:p7:45:3b74fe625804)": {
+      "section": "45",
+      "pdf_page": 7,
+      "printed_page": "7 of 50"
+    },
+    "46 PDF p. 7: 2.2. Reinforcement Learning for Industrial Process Control (fdfbba6658fc2042:p7:46:1e66d138c204)": {
+      "section": "46",
+      "pdf_page": 7,
+      "printed_page": "7 of 50"
+    },
+    "47 PDF p. 8: 2.2. Reinforcement Learning for Industrial Process Control (fdfbba6658fc2042:p8:47:665dd5718bae)": {
+      "section": "47",
+      "pdf_page": 8,
+      "printed_page": "8 of 50"
+    },
+    "48 PDF p. 8: 2.3. Safe Reinforcement Learning (fdfbba6658fc2042:p8:48:36cafc650fd9)": {
+      "section": "48",
+      "pdf_page": 8,
+      "printed_page": "8 of 50"
+    },
+    "49 PDF p. 8: 2.3. Safe Reinforcement Learning (fdfbba6658fc2042:p8:49:18c7654310c8)": {
+      "section": "49",
+      "pdf_page": 8,
+      "printed_page": "8 of 50"
+    },
+    "50 PDF p. 8: 2.3. Safe Reinforcement Learning (fdfbba6658fc2042:p8:50:e3446d36a6ff)": {
+      "section": "50",
+      "pdf_page": 8,
+      "printed_page": "8 of 50"
+    },
+    "51 PDF p. 8: 2.3. Safe Reinforcement Learning (fdfbba6658fc2042:p8:51:f3d83d61144d)": {
+      "section": "51",
+      "pdf_page": 8,
+      "printed_page": "8 of 50"
+    },
+    "52 PDF p. 8: 2.4. Curriculum Learning and Sim-to-Real Transfer (fdfbba6658fc2042:p8:52:116472324b72)": {
+      "section": "52",
+      "pdf_page": 8,
+      "printed_page": "8 of 50"
+    },
+    "53 PDF p. 9: 2.4. Curriculum Learning and Sim-to-Real Transfer (fdfbba6658fc2042:p9:53:745c867aede7)": {
+      "section": "53",
+      "pdf_page": 9,
+      "printed_page": "9 of 50"
+    },
+    "54 PDF p. 9: 2.5. Sensor Reduction and State Estimation (fdfbba6658fc2042:p9:54:43c778a622e8)": {
+      "section": "54",
+      "pdf_page": 9,
+      "printed_page": "9 of 50"
+    },
+    "55 PDF p. 9: 2.6. Industrial Deployment Challenges (fdfbba6658fc2042:p9:55:628b00dac4a6)": {
+      "section": "55",
+      "pdf_page": 9,
+      "printed_page": "9 of 50"
+    },
+    "56 PDF p. 9: 2.7. Safe Multi-Agent Reinforcement Learning and Control Barrier Functions (fdfbba6658fc2042:p9:56:041db82a7699)": {
+      "section": "56",
+      "pdf_page": 9,
+      "printed_page": "9 of 50"
+    },
+    "57 PDF p. 9: 2.7. Safe Multi-Agent Reinforcement Learning and Control Barrier Functions (fdfbba6658fc2042:p9:57:5361e1073508)": {
+      "section": "57",
+      "pdf_page": 9,
+      "printed_page": "9 of 50"
+    },
+    "58 PDF p. 10: 2.7. Safe Multi-Agent Reinforcement Learning and Control Barrier Functions (fdfbba6658fc2042:p10:58:afb192251864)": {
+      "section": "58",
+      "pdf_page": 10,
+      "printed_page": "10 of 50"
+    },
+    "59 PDF p. 10: 2.7. Safe Multi-Agent Reinforcement Learning and Control Barrier Functions (fdfbba6658fc2042:p10:59:c961ff66ee97)": {
+      "section": "59",
+      "pdf_page": 10,
+      "printed_page": "10 of 50"
+    },
+    "60 PDF p. 10: 2.7. Safe Multi-Agent Reinforcement Learning and Control Barrier Functions (fdfbba6658fc2042:p10:60:794ac3fbfbf0)": {
+      "section": "60",
+      "pdf_page": 10,
+      "printed_page": "10 of 50"
+    },
+    "61 PDF p. 10: 2.7. Safe Multi-Agent Reinforcement Learning and Control Barrier Functions (fdfbba6658fc2042:p10:61:d0a221637210)": {
+      "section": "61",
+      "pdf_page": 10,
+      "printed_page": "10 of 50"
+    },
+    "62 PDF p. 10: 2.7. Safe Multi-Agent Reinforcement Learning and Control Barrier Functions (fdfbba6658fc2042:p10:62:37c229f313d1)": {
+      "section": "62",
+      "pdf_page": 10,
+      "printed_page": "10 of 50"
+    },
+    "63 PDF p. 10: 2.7. Safe Multi-Agent Reinforcement Learning and Control Barrier Functions (fdfbba6658fc2042:p10:63:884cf474b936)": {
+      "section": "63",
+      "pdf_page": 10,
+      "printed_page": "10 of 50"
+    },
+    "64 PDF p. 10: 2.7. Safe Multi-Agent Reinforcement Learning and Control Barrier Functions (fdfbba6658fc2042:p10:64:7a2dd34572c5)": {
+      "section": "64",
+      "pdf_page": 10,
+      "printed_page": "10 of 50"
+    },
+    "65 PDF p. 11: 2.7. Safe Multi-Agent Reinforcement Learning and Control Barrier Functions (fdfbba6658fc2042:p11:65:8e237f4f905b)": {
+      "section": "65",
+      "pdf_page": 11,
+      "printed_page": "11 of 50"
+    },
+    "66 PDF p. 11: 2.7. Safe Multi-Agent Reinforcement Learning and Control Barrier Functions (fdfbba6658fc2042:p11:66:33268f36d576)": {
+      "section": "66",
+      "pdf_page": 11,
+      "printed_page": "11 of 50"
+    },
+    "67 PDF p. 11: 2.7. Safe Multi-Agent Reinforcement Learning and Control Barrier Functions (fdfbba6658fc2042:p11:67:c57f775048e8)": {
+      "section": "67",
+      "pdf_page": 11,
+      "printed_page": "11 of 50"
+    },
+    "68 PDF p. 11: 2.7. Safe Multi-Agent Reinforcement Learning and Control Barrier Functions (fdfbba6658fc2042:p11:68:72683b81a8ae)": {
+      "section": "68",
+      "pdf_page": 11,
+      "printed_page": "11 of 50"
+    },
+    "69 PDF p. 11: 2.7. Safe Multi-Agent Reinforcement Learning and Control Barrier Functions (fdfbba6658fc2042:p11:69:25edd259bdd5)": {
+      "section": "69",
+      "pdf_page": 11,
+      "printed_page": "11 of 50"
+    },
+    "70 PDF p. 11: 2.7. Safe Multi-Agent Reinforcement Learning and Control Barrier Functions (fdfbba6658fc2042:p11:70:8c4a75cdb66b)": {
+      "section": "70",
+      "pdf_page": 11,
+      "printed_page": "11 of 50"
+    },
+    "71 PDF p. 11: 2.8. Clean-in-Place System Optimization (fdfbba6658fc2042:p11:71:bf4d7c830372)": {
+      "section": "71",
+      "pdf_page": 11,
+      "printed_page": "11 of 50"
+    },
+    "72 PDF p. 11: 2.8. Clean-in-Place System Optimization (fdfbba6658fc2042:p11:72:10716720cf57)": {
+      "section": "72",
+      "pdf_page": 11,
+      "printed_page": "11 of 50"
+    },
+    "73 PDF p. 11: 2.8. Clean-in-Place System Optimization (fdfbba6658fc2042:p11:73:5e561286bccb)": {
+      "section": "73",
+      "pdf_page": 11,
+      "printed_page": "11 of 50"
+    },
+    "74 PDF p. 11: 2.9. Research Gaps and Positioning (fdfbba6658fc2042:p11:74:6d3cd427da30)": {
+      "section": "74",
+      "pdf_page": 11,
+      "printed_page": "11 of 50"
+    },
+    "75 PDF p. 11: 2.9. Research Gaps and Positioning (fdfbba6658fc2042:p11:75:5ddd1232a9dd)": {
+      "section": "75",
+      "pdf_page": 11,
+      "printed_page": "11 of 50"
+    },
+    "76 PDF p. 11: 2.9. Research Gaps and Positioning (fdfbba6658fc2042:p11:76:c3109b2d255e)": {
+      "section": "76",
+      "pdf_page": 11,
+      "printed_page": "11 of 50"
+    },
+    "77 PDF p. 12: 2.9. Research Gaps and Positioning (fdfbba6658fc2042:p12:77:f812ce696ef1)": {
+      "section": "77",
+      "pdf_page": 12,
+      "printed_page": "12 of 50"
+    },
+    "78 PDF p. 12: 2.9. Research Gaps and Positioning (fdfbba6658fc2042:p12:78:72290338dfc6)": {
+      "section": "78",
+      "pdf_page": 12,
+      "printed_page": "12 of 50"
+    },
+    "79 PDF p. 12: 3. System Architecture (fdfbba6658fc2042:p12:79:54f8ed6ab843)": {
+      "section": "79",
+      "pdf_page": 12,
+      "printed_page": "12 of 50"
+    },
+    "80 PDF p. 12: 3.1. Architectural Overview (fdfbba6658fc2042:p12:80:dcbf5d8682e8)": {
+      "section": "80",
+      "pdf_page": 12,
+      "printed_page": "12 of 50"
+    },
+    "81 PDF p. 12: 3.1. Architectural Overview (fdfbba6658fc2042:p12:81:3c8affba8aaa)": {
+      "section": "81",
+      "pdf_page": 12,
+      "printed_page": "12 of 50"
+    },
+    "82 PDF p. 12: 3.1. Architectural Overview (fdfbba6658fc2042:p12:82:8e08e44c51c4)": {
+      "section": "82",
+      "pdf_page": 12,
+      "printed_page": "12 of 50"
+    },
+    "83 PDF p. 13: 3.1. Architectural Overview (fdfbba6658fc2042:p13:83:17de785bd7d1)": {
+      "section": "83",
+      "pdf_page": 13,
+      "printed_page": "13 of 50"
+    },
+    "84 PDF p. 13: 3.1. Architectural Overview (fdfbba6658fc2042:p13:84:27321979ff43)": {
+      "section": "84",
+      "pdf_page": 13,
+      "printed_page": "13 of 50"
+    },
+    "85 PDF p. 13: 3.1. Architectural Overview (fdfbba6658fc2042:p13:85:b743e20372e1)": {
+      "section": "85",
+      "pdf_page": 13,
+      "printed_page": "13 of 50"
+    },
+    "86 PDF p. 14: 3.1. Architectural Overview (fdfbba6658fc2042:p14:86:a4dd66a1161e)": {
+      "section": "86",
+      "pdf_page": 14,
+      "printed_page": "14 of 50"
+    },
+    "87 PDF p. 14: 3.1. Architectural Overview (fdfbba6658fc2042:p14:87:9474fd52bfdf)": {
+      "section": "87",
+      "pdf_page": 14,
+      "printed_page": "14 of 50"
+    },
+    "88 PDF p. 14: 3.2. Architecture Data Flows (fdfbba6658fc2042:p14:88:b1824654a81c)": {
+      "section": "88",
+      "pdf_page": 14,
+      "printed_page": "14 of 50"
+    },
+    "89 PDF p. 14: 3.2. Architecture Data Flows (fdfbba6658fc2042:p14:89:6970ee544650)": {
+      "section": "89",
+      "pdf_page": 14,
+      "printed_page": "14 of 50"
+    },
+    "90 PDF p. 14: 3.2. Architecture Data Flows (fdfbba6658fc2042:p14:90:625a634781f9)": {
+      "section": "90",
+      "pdf_page": 14,
+      "printed_page": "14 of 50"
+    },
+    "91 PDF p. 14: 3.2. Architecture Data Flows (fdfbba6658fc2042:p14:91:2efe9145d086)": {
+      "section": "91",
+      "pdf_page": 14,
+      "printed_page": "14 of 50"
+    },
+    "92 PDF p. 14: 3.3. Safety Integration Framework (fdfbba6658fc2042:p14:92:705f3eca79a9)": {
+      "section": "92",
+      "pdf_page": 14,
+      "printed_page": "14 of 50"
+    },
+    "93 PDF p. 14: 1. Constrained action projection: Proposed actions are projected onto feasible sets (fdfbba6658fc2042:p14:93:8b2e6911eedc)": {
+      "section": "93",
+      "pdf_page": 14,
+      "printed_page": "14 of 50"
+    },
+    "94 PDF p. 14: 1. Constrained action projection: Proposed actions are projected onto feasible sets (fdfbba6658fc2042:p14:94:fc2340c9d003)": {
+      "section": "94",
+      "pdf_page": 14,
+      "printed_page": "14 of 50"
+    },
+    "95 PDF p. 14: 1. Constrained action projection: Proposed actions are projected onto feasible sets (fdfbba6658fc2042:p14:95:88ed689985d5)": {
+      "section": "95",
+      "pdf_page": 14,
+      "printed_page": "14 of 50"
+    },
+    "96 PDF p. 14: 2. Prioritized safety-focused replay: Experienced buffer sampling overweights safety- (fdfbba6658fc2042:p14:96:7de38d57e719)": {
+      "section": "96",
+      "pdf_page": 14,
+      "printed_page": "14 of 50"
+    },
+    "97 PDF p. 15: 2. Prioritized safety-focused replay: Experienced buffer sampling overweights safety- (fdfbba6658fc2042:p15:97:4e034739dd6c)": {
+      "section": "97",
+      "pdf_page": 15,
+      "printed_page": "15 of 50"
+    },
+    "98 PDF p. 15: 3. Conservative training margins: Training constraints are tightened 20% relative (fdfbba6658fc2042:p15:98:29822db04242)": {
+      "section": "98",
+      "pdf_page": 15,
+      "printed_page": "15 of 50"
+    },
+    "99 PDF p. 15: 4. Curriculum-embedded verification: Progression to subsequent curriculum stages (fdfbba6658fc2042:p15:99:b10e8ef54140)": {
+      "section": "99",
+      "pdf_page": 15,
+      "printed_page": "15 of 50"
+    },
+    "100 PDF p. 15: 3.4. Multi-Agent Coordination (fdfbba6658fc2042:p15:100:f1f90915fcf5)": {
+      "section": "100",
+      "pdf_page": 15,
+      "printed_page": "15 of 50"
+    },
+    "101 PDF p. 15: 3.4. Multi-Agent Coordination (fdfbba6658fc2042:p15:101:93389c444566)": {
+      "section": "101",
+      "pdf_page": 15,
+      "printed_page": "15 of 50"
+    },
+    "102 PDF p. 15: 3.4. Multi-Agent Coordination (fdfbba6658fc2042:p15:102:86b3a081873c)": {
+      "section": "102",
+      "pdf_page": 15,
+      "printed_page": "15 of 50"
+    },
+    "103 PDF p. 15: 3.5. Curriculum Learning Protocol (fdfbba6658fc2042:p15:103:b638726805f7)": {
+      "section": "103",
+      "pdf_page": 15,
+      "printed_page": "15 of 50"
+    },
+    "104 PDF p. 15: 3.5. Curriculum Learning Protocol (fdfbba6658fc2042:p15:104:d65a02b91590)": {
+      "section": "104",
+      "pdf_page": 15,
+      "printed_page": "15 of 50"
+    },
+    "105 PDF p. 15: 3.5. Curriculum Learning Protocol (fdfbba6658fc2042:p15:105:0dc38b4c8321)": {
+      "section": "105",
+      "pdf_page": 15,
+      "printed_page": "15 of 50"
+    },
+    "106 PDF p. 15: 3.5. Curriculum Learning Protocol (fdfbba6658fc2042:p15:106:225b1c3f2cc9)": {
+      "section": "106",
+      "pdf_page": 15,
+      "printed_page": "15 of 50"
+    },
+    "107 PDF p. 15: 3.5. Curriculum Learning Protocol (fdfbba6658fc2042:p15:107:b8db81dd7d93)": {
+      "section": "107",
+      "pdf_page": 15,
+      "printed_page": "15 of 50"
+    },
+    "108 PDF p. 15: 3.5. Curriculum Learning Protocol (fdfbba6658fc2042:p15:108:a69dad199368)": {
+      "section": "108",
+      "pdf_page": 15,
+      "printed_page": "15 of 50"
+    },
+    "109 PDF p. 15: 3.5. Curriculum Learning Protocol (fdfbba6658fc2042:p15:109:888a721bbdda)": {
+      "section": "109",
+      "pdf_page": 15,
+      "printed_page": "15 of 50"
+    },
+    "110 PDF p. 15: 3.5. Curriculum Learning Protocol (fdfbba6658fc2042:p15:110:ebf658bd2a79)": {
+      "section": "110",
+      "pdf_page": 15,
+      "printed_page": "15 of 50"
+    },
+    "111 PDF p. 16: 3.6. Offline Validation and Auditing (fdfbba6658fc2042:p16:111:1a695ac2323e)": {
+      "section": "111",
+      "pdf_page": 16,
+      "printed_page": "16 of 50"
+    },
+    "112 PDF p. 16: 3.6. Offline Validation and Auditing (fdfbba6658fc2042:p16:112:32d4c39107e2)": {
+      "section": "112",
+      "pdf_page": 16,
+      "printed_page": "16 of 50"
+    },
+    "113 PDF p. 16: 3.6. Offline Validation and Auditing (fdfbba6658fc2042:p16:113:84369321cf93)": {
+      "section": "113",
+      "pdf_page": 16,
+      "printed_page": "16 of 50"
+    },
+    "114 PDF p. 16: 3.6. Offline Validation and Auditing (fdfbba6658fc2042:p16:114:224d2a1995e6)": {
+      "section": "114",
+      "pdf_page": 16,
+      "printed_page": "16 of 50"
+    },
+    "115 PDF p. 16: 3.6. Offline Validation and Auditing (fdfbba6658fc2042:p16:115:58a260c6880f)": {
+      "section": "115",
+      "pdf_page": 16,
+      "printed_page": "16 of 50"
+    },
+    "116 PDF p. 16: 3.6. Offline Validation and Auditing (fdfbba6658fc2042:p16:116:775e3c5f8324)": {
+      "section": "116",
+      "pdf_page": 16,
+      "printed_page": "16 of 50"
+    },
+    "117 PDF p. 16: 3.6. Offline Validation and Auditing (fdfbba6658fc2042:p16:117:25cc456c00c1)": {
+      "section": "117",
+      "pdf_page": 16,
+      "printed_page": "16 of 50"
+    },
+    "118 PDF p. 16: 3.6. Offline Validation and Auditing (fdfbba6658fc2042:p16:118:284df8e42a9d)": {
+      "section": "118",
+      "pdf_page": 16,
+      "printed_page": "16 of 50"
+    },
+    "119 PDF p. 16: 3.7. Architectural Transferability (fdfbba6658fc2042:p16:119:f981b172a309)": {
+      "section": "119",
+      "pdf_page": 16,
+      "printed_page": "16 of 50"
+    },
+    "120 PDF p. 16: 4. Problem Formulation and Mathematical Framework (fdfbba6658fc2042:p16:120:93cfdfdff29b)": {
+      "section": "120",
+      "pdf_page": 16,
+      "printed_page": "16 of 50"
+    },
+    "121 PDF p. 17: 4.1. Constrained Markov Decision Process Formulation (fdfbba6658fc2042:p17:121:27c63d477d3d)": {
+      "section": "121",
+      "pdf_page": 17,
+      "printed_page": "17 of 50"
+    },
+    "122 PDF p. 17: 4.1. Constrained Markov Decision Process Formulation (fdfbba6658fc2042:p17:122:14af447138cc)": {
+      "section": "122",
+      "pdf_page": 17,
+      "printed_page": "17 of 50"
+    },
+    "123 PDF p. 17: 4.1. Constrained Markov Decision Process Formulation (fdfbba6658fc2042:p17:123:70f43f995ab2)": {
+      "section": "123",
+      "pdf_page": 17,
+      "printed_page": "17 of 50"
+    },
+    "124 PDF p. 17: 4.1. Constrained Markov Decision Process Formulation (fdfbba6658fc2042:p17:124:e4082c65d840)": {
+      "section": "124",
+      "pdf_page": 17,
+      "printed_page": "17 of 50"
+    },
+    "125 PDF p. 17: 4.1. Constrained Markov Decision Process Formulation (fdfbba6658fc2042:p17:125:5c541c12b3f5)": {
+      "section": "125",
+      "pdf_page": 17,
+      "printed_page": "17 of 50"
+    },
+    "126 PDF p. 17: 4.1. Constrained Markov Decision Process Formulation (fdfbba6658fc2042:p17:126:07d831108354)": {
+      "section": "126",
+      "pdf_page": 17,
+      "printed_page": "17 of 50"
+    },
+    "127 PDF p. 17: 4.1. Constrained Markov Decision Process Formulation (fdfbba6658fc2042:p17:127:4e529c6fef1d)": {
+      "section": "127",
+      "pdf_page": 17,
+      "printed_page": "17 of 50"
+    },
+    "128 PDF p. 17: 4.1. Constrained Markov Decision Process Formulation (fdfbba6658fc2042:p17:128:f2a1903e87f0)": {
+      "section": "128",
+      "pdf_page": 17,
+      "printed_page": "17 of 50"
+    },
+    "129 PDF p. 17: 4.1. Constrained Markov Decision Process Formulation (fdfbba6658fc2042:p17:129:6b4b8c755d57)": {
+      "section": "129",
+      "pdf_page": 17,
+      "printed_page": "17 of 50"
+    },
+    "130 PDF p. 17: 4.1. Constrained Markov Decision Process Formulation (fdfbba6658fc2042:p17:130:be43ac99ad14)": {
+      "section": "130",
+      "pdf_page": 17,
+      "printed_page": "17 of 50"
+    },
+    "131 PDF p. 17: 4.1. Constrained Markov Decision Process Formulation (fdfbba6658fc2042:p17:131:2c73ca142517)": {
+      "section": "131",
+      "pdf_page": 17,
+      "printed_page": "17 of 50"
+    },
+    "132 PDF p. 17: 4.1. Constrained Markov Decision Process Formulation (fdfbba6658fc2042:p17:132:fff723215399)": {
+      "section": "132",
+      "pdf_page": 17,
+      "printed_page": "17 of 50"
+    },
+    "133 PDF p. 17: 4.1. Constrained Markov Decision Process Formulation (fdfbba6658fc2042:p17:133:fe858aa0ec99)": {
+      "section": "133",
+      "pdf_page": 17,
+      "printed_page": "17 of 50"
+    },
+    "134 PDF p. 17: 4.1. Constrained Markov Decision Process Formulation (fdfbba6658fc2042:p17:134:be27c7179a61)": {
+      "section": "134",
+      "pdf_page": 17,
+      "printed_page": "17 of 50"
+    },
+    "135 PDF p. 17: 4.1. Constrained Markov Decision Process Formulation (fdfbba6658fc2042:p17:135:0eb4f782edc9)": {
+      "section": "135",
+      "pdf_page": 17,
+      "printed_page": "17 of 50"
+    },
+    "136 PDF p. 17: 4.1. Constrained Markov Decision Process Formulation (fdfbba6658fc2042:p17:136:5f680bdf9bcb)": {
+      "section": "136",
+      "pdf_page": 17,
+      "printed_page": "17 of 50"
+    },
+    "137 PDF p. 17: 4.1. Constrained Markov Decision Process Formulation (fdfbba6658fc2042:p17:137:7e1a33996408)": {
+      "section": "137",
+      "pdf_page": 17,
+      "printed_page": "17 of 50"
+    },
+    "138 PDF p. 17: 4.1. Constrained Markov Decision Process Formulation (fdfbba6658fc2042:p17:138:50c815344334)": {
+      "section": "138",
+      "pdf_page": 17,
+      "printed_page": "17 of 50"
+    },
+    "139 PDF p. 17: 4.1. Constrained Markov Decision Process Formulation (fdfbba6658fc2042:p17:139:9d3f9fbf5629)": {
+      "section": "139",
+      "pdf_page": 17,
+      "printed_page": "17 of 50"
+    },
+    "140 PDF p. 17: 4.1. Constrained Markov Decision Process Formulation (fdfbba6658fc2042:p17:140:e8c6411df56d)": {
+      "section": "140",
+      "pdf_page": 17,
+      "printed_page": "17 of 50"
+    },
+    "141 PDF p. 17: 4.1. Constrained Markov Decision Process Formulation (fdfbba6658fc2042:p17:141:991e6b8a2495)": {
+      "section": "141",
+      "pdf_page": 17,
+      "printed_page": "17 of 50"
+    },
+    "142 PDF p. 17: 4.1. Constrained Markov Decision Process Formulation (fdfbba6658fc2042:p17:142:283903e27bfb)": {
+      "section": "142",
+      "pdf_page": 17,
+      "printed_page": "17 of 50"
+    },
+    "143 PDF p. 17: 4.1. Constrained Markov Decision Process Formulation (fdfbba6658fc2042:p17:143:de7ced944cfb)": {
+      "section": "143",
+      "pdf_page": 17,
+      "printed_page": "17 of 50"
+    },
+    "144 PDF p. 17: 4.2. State and Action Space Definitions (fdfbba6658fc2042:p17:144:54b0edfc1b8f)": {
+      "section": "144",
+      "pdf_page": 17,
+      "printed_page": "17 of 50"
+    },
+    "145 PDF p. 17: 4.2.1. State Space (fdfbba6658fc2042:p17:145:8925e363b30b)": {
+      "section": "145",
+      "pdf_page": 17,
+      "printed_page": "17 of 50"
+    },
+    "146 PDF p. 17: 4.2.1. State Space (fdfbba6658fc2042:p17:146:4aa8e8f23d60)": {
+      "section": "146",
+      "pdf_page": 17,
+      "printed_page": "17 of 50"
+    },
+    "147 PDF p. 17: 4.2.1. State Space (fdfbba6658fc2042:p17:147:4314cccd91c7)": {
+      "section": "147",
+      "pdf_page": 17,
+      "printed_page": "17 of 50"
+    },
+    "148 PDF p. 17: 4.2.1. State Space (fdfbba6658fc2042:p17:148:e1585a8d2203)": {
+      "section": "148",
+      "pdf_page": 17,
+      "printed_page": "17 of 50"
+    },
+    "149 PDF p. 17: 4.2.1. State Space (fdfbba6658fc2042:p17:149:984e41e7881b)": {
+      "section": "149",
+      "pdf_page": 17,
+      "printed_page": "17 of 50"
+    },
+    "150 PDF p. 17: 4.2.1. State Space (fdfbba6658fc2042:p17:150:a094ec0bc017)": {
+      "section": "150",
+      "pdf_page": 17,
+      "printed_page": "17 of 50"
+    },
+    "151 PDF p. 17: 4.2.1. State Space (fdfbba6658fc2042:p17:151:076ec0336326)": {
+      "section": "151",
+      "pdf_page": 17,
+      "printed_page": "17 of 50"
+    },
+    "152 PDF p. 17: 4.2.1. State Space (fdfbba6658fc2042:p17:152:7e4a507942e2)": {
+      "section": "152",
+      "pdf_page": 17,
+      "printed_page": "17 of 50"
+    },
+    "153 PDF p. 17: 4.2.1. State Space (fdfbba6658fc2042:p17:153:57b88d87c73b)": {
+      "section": "153",
+      "pdf_page": 17,
+      "printed_page": "17 of 50"
+    },
+    "154 PDF p. 17: 4.2.1. State Space (fdfbba6658fc2042:p17:154:1a6745c95576)": {
+      "section": "154",
+      "pdf_page": 17,
+      "printed_page": "17 of 50"
+    },
+    "155 PDF p. 17: 4.2.1. State Space (fdfbba6658fc2042:p17:155:9b163561de6a)": {
+      "section": "155",
+      "pdf_page": 17,
+      "printed_page": "17 of 50"
+    },
+    "156 PDF p. 17: 4.2.1. State Space (fdfbba6658fc2042:p17:156:46213b71069d)": {
+      "section": "156",
+      "pdf_page": 17,
+      "printed_page": "17 of 50"
+    },
+    "157 PDF p. 17: 4.2.2. Action Space (fdfbba6658fc2042:p17:157:65a91f118eed)": {
+      "section": "157",
+      "pdf_page": 17,
+      "printed_page": "17 of 50"
+    },
+    "158 PDF p. 17: 4.2.2. Action Space (fdfbba6658fc2042:p17:158:86c11af78bbd)": {
+      "section": "158",
+      "pdf_page": 17,
+      "printed_page": "17 of 50"
+    },
+    "159 PDF p. 17: 4.2.2. Action Space (fdfbba6658fc2042:p17:159:e29b9e74d20e)": {
+      "section": "159",
+      "pdf_page": 17,
+      "printed_page": "17 of 50"
+    },
+    "160 PDF p. 17: 4.2.2. Action Space (fdfbba6658fc2042:p17:160:555ea585f3d8)": {
+      "section": "160",
+      "pdf_page": 17,
+      "printed_page": "17 of 50"
+    },
+    "161 PDF p. 17: 4.2.2. Action Space (fdfbba6658fc2042:p17:161:6d1f741164f7)": {
+      "section": "161",
+      "pdf_page": 17,
+      "printed_page": "17 of 50"
+    },
+    "162 PDF p. 17: 4.2.2. Action Space (fdfbba6658fc2042:p17:162:f210fec80e75)": {
+      "section": "162",
+      "pdf_page": 17,
+      "printed_page": "17 of 50"
+    },
+    "163 PDF p. 17: 4.2.2. Action Space (fdfbba6658fc2042:p17:163:4e5c175dee5e)": {
+      "section": "163",
+      "pdf_page": 17,
+      "printed_page": "17 of 50"
+    },
+    "164 PDF p. 17: 4.2.2. Action Space (fdfbba6658fc2042:p17:164:c07933540440)": {
+      "section": "164",
+      "pdf_page": 17,
+      "printed_page": "17 of 50"
+    },
+    "165 PDF p. 17: 4.2.2. Action Space (fdfbba6658fc2042:p17:165:79ec13802385)": {
+      "section": "165",
+      "pdf_page": 17,
+      "printed_page": "17 of 50"
+    },
+    "166 PDF p. 17: 4.2.2. Action Space (fdfbba6658fc2042:p17:166:6d0be45ff354)": {
+      "section": "166",
+      "pdf_page": 17,
+      "printed_page": "17 of 50"
+    },
+    "167 PDF p. 18: 4.3. Multi-Objective Reward Function (fdfbba6658fc2042:p18:167:f5a3c8a474a7)": {
+      "section": "167",
+      "pdf_page": 18,
+      "printed_page": "18 of 50"
+    },
+    "168 PDF p. 18: 4.3. Multi-Objective Reward Function (fdfbba6658fc2042:p18:168:2b6100a5ae8a)": {
+      "section": "168",
+      "pdf_page": 18,
+      "printed_page": "18 of 50"
+    },
+    "169 PDF p. 18: 4.3. Multi-Objective Reward Function (fdfbba6658fc2042:p18:169:4b227777d4dd)": {
+      "section": "169",
+      "pdf_page": 18,
+      "printed_page": "18 of 50"
+    },
+    "170 PDF p. 18: 4.3. Multi-Objective Reward Function (fdfbba6658fc2042:p18:170:be27c7179a61)": {
+      "section": "170",
+      "pdf_page": 18,
+      "printed_page": "18 of 50"
+    },
+    "171 PDF p. 18: 4.3. Multi-Objective Reward Function (fdfbba6658fc2042:p18:171:3762bf925b6f)": {
+      "section": "171",
+      "pdf_page": 18,
+      "printed_page": "18 of 50"
+    },
+    "172 PDF p. 18: 4.3. Multi-Objective Reward Function (fdfbba6658fc2042:p18:172:40a0423beaa2)": {
+      "section": "172",
+      "pdf_page": 18,
+      "printed_page": "18 of 50"
+    },
+    "173 PDF p. 18: 4.3. Multi-Objective Reward Function (fdfbba6658fc2042:p18:173:d81b1dad894b)": {
+      "section": "173",
+      "pdf_page": 18,
+      "printed_page": "18 of 50"
+    },
+    "174 PDF p. 18: 4.3. Multi-Objective Reward Function (fdfbba6658fc2042:p18:174:de731c150c4b)": {
+      "section": "174",
+      "pdf_page": 18,
+      "printed_page": "18 of 50"
+    },
+    "175 PDF p. 18: 4.3. Multi-Objective Reward Function (fdfbba6658fc2042:p18:175:3e965ea2e425)": {
+      "section": "175",
+      "pdf_page": 18,
+      "printed_page": "18 of 50"
+    },
+    "176 PDF p. 18: 1. Operational Consistency Reward (R1): (fdfbba6658fc2042:p18:176:0d43cf5a6849)": {
+      "section": "176",
+      "pdf_page": 18,
+      "printed_page": "18 of 50"
+    },
+    "177 PDF p. 18: 1. Operational Consistency Reward (R1): (fdfbba6658fc2042:p18:177:b93222046781)": {
+      "section": "177",
+      "pdf_page": 18,
+      "printed_page": "18 of 50"
+    },
+    "178 PDF p. 18: 1. Operational Consistency Reward (R1): (fdfbba6658fc2042:p18:178:e5b564a7a405)": {
+      "section": "178",
+      "pdf_page": 18,
+      "printed_page": "18 of 50"
+    },
+    "179 PDF p. 18: 1. Operational Consistency Reward (R1): (fdfbba6658fc2042:p18:179:be27c7179a61)": {
+      "section": "179",
+      "pdf_page": 18,
+      "printed_page": "18 of 50"
+    },
+    "180 PDF p. 18: 1. Operational Consistency Reward (R1): (fdfbba6658fc2042:p18:180:9b19467654ae)": {
+      "section": "180",
+      "pdf_page": 18,
+      "printed_page": "18 of 50"
+    },
+    "181 PDF p. 18: 1. Operational Consistency Reward (R1): (fdfbba6658fc2042:p18:181:d1bfbaec67b7)": {
+      "section": "181",
+      "pdf_page": 18,
+      "printed_page": "18 of 50"
+    },
+    "182 PDF p. 18: 2. Constraint Satisfaction Reward (R2): (fdfbba6658fc2042:p18:182:e00d1f084768)": {
+      "section": "182",
+      "pdf_page": 18,
+      "printed_page": "18 of 50"
+    },
+    "183 PDF p. 18: 2. Constraint Satisfaction Reward (R2): (fdfbba6658fc2042:p18:183:09433343cd30)": {
+      "section": "183",
+      "pdf_page": 18,
+      "printed_page": "18 of 50"
+    },
+    "184 PDF p. 18: 2. Constraint Satisfaction Reward (R2): (fdfbba6658fc2042:p18:184:00a3b3aced14)": {
+      "section": "184",
+      "pdf_page": 18,
+      "printed_page": "18 of 50"
+    },
+    "185 PDF p. 18: 2. Constraint Satisfaction Reward (R2): (fdfbba6658fc2042:p18:185:6ab20da8c2a7)": {
+      "section": "185",
+      "pdf_page": 18,
+      "printed_page": "18 of 50"
+    },
+    "186 PDF p. 18: 2. Constraint Satisfaction Reward (R2): (fdfbba6658fc2042:p18:186:6b28faf2267b)": {
+      "section": "186",
+      "pdf_page": 18,
+      "printed_page": "18 of 50"
+    },
+    "187 PDF p. 18: 2. Constraint Satisfaction Reward (R2): (fdfbba6658fc2042:p18:187:96c3133c9925)": {
+      "section": "187",
+      "pdf_page": 18,
+      "printed_page": "18 of 50"
+    },
+    "188 PDF p. 18: 2. Constraint Satisfaction Reward (R2): (fdfbba6658fc2042:p18:188:03da73325b25)": {
+      "section": "188",
+      "pdf_page": 18,
+      "printed_page": "18 of 50"
+    },
+    "189 PDF p. 18: 2. Constraint Satisfaction Reward (R2): (fdfbba6658fc2042:p18:189:4f9db899697c)": {
+      "section": "189",
+      "pdf_page": 18,
+      "printed_page": "18 of 50"
+    },
+    "190 PDF p. 18: 3. Control Smoothness Reward (R3): (fdfbba6658fc2042:p18:190:e2217f01b025)": {
+      "section": "190",
+      "pdf_page": 18,
+      "printed_page": "18 of 50"
+    },
+    "191 PDF p. 18: 3. Control Smoothness Reward (R3): (fdfbba6658fc2042:p18:191:bae2df17b7aa)": {
+      "section": "191",
+      "pdf_page": 18,
+      "printed_page": "18 of 50"
+    },
+    "192 PDF p. 18: 3. Control Smoothness Reward (R3): (fdfbba6658fc2042:p18:192:8ce86a6ae65d)": {
+      "section": "192",
+      "pdf_page": 18,
+      "printed_page": "18 of 50"
+    },
+    "193 PDF p. 18: 3. Control Smoothness Reward (R3): (fdfbba6658fc2042:p18:193:be27c7179a61)": {
+      "section": "193",
+      "pdf_page": 18,
+      "printed_page": "18 of 50"
+    },
+    "194 PDF p. 18: 3. Control Smoothness Reward (R3): (fdfbba6658fc2042:p18:194:3762bf925b6f)": {
+      "section": "194",
+      "pdf_page": 18,
+      "printed_page": "18 of 50"
+    },
+    "195 PDF p. 18: 3. Control Smoothness Reward (R3): (fdfbba6658fc2042:p18:195:2ad9733eb2e8)": {
+      "section": "195",
+      "pdf_page": 18,
+      "printed_page": "18 of 50"
+    },
+    "196 PDF p. 18: 3. Control Smoothness Reward (R3): (fdfbba6658fc2042:p18:196:ba2065b7484a)": {
+      "section": "196",
+      "pdf_page": 18,
+      "printed_page": "18 of 50"
+    },
+    "197 PDF p. 18: 4. Resource Efficiency Reward (R4): (fdfbba6658fc2042:p18:197:cba6ed2b9c52)": {
+      "section": "197",
+      "pdf_page": 18,
+      "printed_page": "18 of 50"
+    },
+    "198 PDF p. 18: 4. Resource Efficiency Reward (R4): (fdfbba6658fc2042:p18:198:bafa03f9c0d1)": {
+      "section": "198",
+      "pdf_page": 18,
+      "printed_page": "18 of 50"
+    },
+    "199 PDF p. 18: 4. Resource Efficiency Reward (R4): (fdfbba6658fc2042:p18:199:8ce86a6ae65d)": {
+      "section": "199",
+      "pdf_page": 18,
+      "printed_page": "18 of 50"
+    },
+    "200 PDF p. 18: 4. Resource Efficiency Reward (R4): (fdfbba6658fc2042:p18:200:be27c7179a61)": {
+      "section": "200",
+      "pdf_page": 18,
+      "printed_page": "18 of 50"
+    },
+    "201 PDF p. 18: 4. Resource Efficiency Reward (R4): (fdfbba6658fc2042:p18:201:3762bf925b6f)": {
+      "section": "201",
+      "pdf_page": 18,
+      "printed_page": "18 of 50"
+    },
+    "202 PDF p. 18: 4. Resource Efficiency Reward (R4): (fdfbba6658fc2042:p18:202:51082cf5f2c4)": {
+      "section": "202",
+      "pdf_page": 18,
+      "printed_page": "18 of 50"
+    },
+    "203 PDF p. 18: 4. Resource Efficiency Reward (R4): (fdfbba6658fc2042:p18:203:2de6a756100b)": {
+      "section": "203",
+      "pdf_page": 18,
+      "printed_page": "18 of 50"
+    },
+    "204 PDF p. 18: 4. Resource Efficiency Reward (R4): (fdfbba6658fc2042:p18:204:ba4d92ea73f9)": {
+      "section": "204",
+      "pdf_page": 18,
+      "printed_page": "18 of 50"
+    },
+    "205 PDF p. 18: 4. Resource Efficiency Reward (R4): (fdfbba6658fc2042:p18:205:08524684b88a)": {
+      "section": "205",
+      "pdf_page": 18,
+      "printed_page": "18 of 50"
+    },
+    "206 PDF p. 18: 4. Resource Efficiency Reward (R4): (fdfbba6658fc2042:p18:206:ee6589b69484)": {
+      "section": "206",
+      "pdf_page": 18,
+      "printed_page": "18 of 50"
+    },
+    "207 PDF p. 18: 4. Resource Efficiency Reward (R4): (fdfbba6658fc2042:p18:207:1505d8bdd2cd)": {
+      "section": "207",
+      "pdf_page": 18,
+      "printed_page": "18 of 50"
+    },
+    "208 PDF p. 18: 4. Resource Efficiency Reward (R4): (fdfbba6658fc2042:p18:208:f94f6468e557)": {
+      "section": "208",
+      "pdf_page": 18,
+      "printed_page": "18 of 50"
+    },
+    "209 PDF p. 18: 4. Resource Efficiency Reward (R4): (fdfbba6658fc2042:p18:209:c809a2d9fb52)": {
+      "section": "209",
+      "pdf_page": 18,
+      "printed_page": "18 of 50"
+    },
+    "210 PDF p. 18: 4. Resource Efficiency Reward (R4): (fdfbba6658fc2042:p18:210:de0d267a5f29)": {
+      "section": "210",
+      "pdf_page": 18,
+      "printed_page": "18 of 50"
+    },
+    "211 PDF p. 18: 4. Resource Efficiency Reward (R4): (fdfbba6658fc2042:p18:211:4ef8442a7df3)": {
+      "section": "211",
+      "pdf_page": 18,
+      "printed_page": "18 of 50"
+    },
+    "212 PDF p. 18: 4.4. Safety Constraint Formulation (fdfbba6658fc2042:p18:212:3d24fbbe1278)": {
+      "section": "212",
+      "pdf_page": 18,
+      "printed_page": "18 of 50"
+    },
+    "213 PDF p. 18: 1. Flow Rate Constraints: (fdfbba6658fc2042:p18:213:1818a68e10e7)": {
+      "section": "213",
+      "pdf_page": 18,
+      "printed_page": "18 of 50"
+    },
+    "214 PDF p. 18: 1. Flow Rate Constraints: (fdfbba6658fc2042:p18:214:39d82881678e)": {
+      "section": "214",
+      "pdf_page": 18,
+      "printed_page": "18 of 50"
+    },
+    "215 PDF p. 19: 1. Flow Rate Constraints: (fdfbba6658fc2042:p19:215:3e25871da265)": {
+      "section": "215",
+      "pdf_page": 19,
+      "printed_page": "19 of 50"
+    },
+    "216 PDF p. 19: 1. Flow Rate Constraints: (fdfbba6658fc2042:p19:216:30ad4cfd55b9)": {
+      "section": "216",
+      "pdf_page": 19,
+      "printed_page": "19 of 50"
+    },
+    "217 PDF p. 19: 2. Volume Constraints: (fdfbba6658fc2042:p19:217:811d17855663)": {
+      "section": "217",
+      "pdf_page": 19,
+      "printed_page": "19 of 50"
+    },
+    "218 PDF p. 19: 2. Volume Constraints: (fdfbba6658fc2042:p19:218:bf38a88cc35d)": {
+      "section": "218",
+      "pdf_page": 19,
+      "printed_page": "19 of 50"
+    },
+    "219 PDF p. 19: 2. Volume Constraints: (fdfbba6658fc2042:p19:219:13659aebd269)": {
+      "section": "219",
+      "pdf_page": 19,
+      "printed_page": "19 of 50"
+    },
+    "220 PDF p. 19: 2. Volume Constraints: (fdfbba6658fc2042:p19:220:08be3c169801)": {
+      "section": "220",
+      "pdf_page": 19,
+      "printed_page": "19 of 50"
+    },
+    "221 PDF p. 19: 2. Volume Constraints: (fdfbba6658fc2042:p19:221:f745925a3fe7)": {
+      "section": "221",
+      "pdf_page": 19,
+      "printed_page": "19 of 50"
+    },
+    "222 PDF p. 19: 2. Volume Constraints: (fdfbba6658fc2042:p19:222:29fb7062e90e)": {
+      "section": "222",
+      "pdf_page": 19,
+      "printed_page": "19 of 50"
+    },
+    "223 PDF p. 19: 2. Volume Constraints: (fdfbba6658fc2042:p19:223:193fa4fdc813)": {
+      "section": "223",
+      "pdf_page": 19,
+      "printed_page": "19 of 50"
+    },
+    "224 PDF p. 19: 4.5. Curriculum Learning Formalization (fdfbba6658fc2042:p19:224:05e72f3024c8)": {
+      "section": "224",
+      "pdf_page": 19,
+      "printed_page": "19 of 50"
+    },
+    "225 PDF p. 19: 4.5. Curriculum Learning Formalization (fdfbba6658fc2042:p19:225:7400716f8b9f)": {
+      "section": "225",
+      "pdf_page": 19,
+      "printed_page": "19 of 50"
+    },
+    "226 PDF p. 19: 4.5. Curriculum Learning Formalization (fdfbba6658fc2042:p19:226:ee6589b69484)": {
+      "section": "226",
+      "pdf_page": 19,
+      "printed_page": "19 of 50"
+    },
+    "227 PDF p. 19: 4.5. Curriculum Learning Formalization (fdfbba6658fc2042:p19:227:f20a9edab3de)": {
+      "section": "227",
+      "pdf_page": 19,
+      "printed_page": "19 of 50"
+    },
+    "228 PDF p. 19: 4.5. Curriculum Learning Formalization (fdfbba6658fc2042:p19:228:f27f573d8edf)": {
+      "section": "228",
+      "pdf_page": 19,
+      "printed_page": "19 of 50"
+    },
+    "229 PDF p. 19: 4.5. Curriculum Learning Formalization (fdfbba6658fc2042:p19:229:dfe1c53c9f93)": {
+      "section": "229",
+      "pdf_page": 19,
+      "printed_page": "19 of 50"
+    },
+    "230 PDF p. 19: 4.5. Curriculum Learning Formalization (fdfbba6658fc2042:p19:230:1fb4d66c4f60)": {
+      "section": "230",
+      "pdf_page": 19,
+      "printed_page": "19 of 50"
+    },
+    "231 PDF p. 19: 4.5. Curriculum Learning Formalization (fdfbba6658fc2042:p19:231:4f6d004231f8)": {
+      "section": "231",
+      "pdf_page": 19,
+      "printed_page": "19 of 50"
+    },
+    "232 PDF p. 19: 4.5. Curriculum Learning Formalization (fdfbba6658fc2042:p19:232:57b75767b8bd)": {
+      "section": "232",
+      "pdf_page": 19,
+      "printed_page": "19 of 50"
+    },
+    "233 PDF p. 19: 4.5. Curriculum Learning Formalization (fdfbba6658fc2042:p19:233:148d5556b5be)": {
+      "section": "233",
+      "pdf_page": 19,
+      "printed_page": "19 of 50"
+    },
+    "234 PDF p. 19: 4.5. Curriculum Learning Formalization (fdfbba6658fc2042:p19:234:be27c7179a61)": {
+      "section": "234",
+      "pdf_page": 19,
+      "printed_page": "19 of 50"
+    },
+    "235 PDF p. 19: 4.5. Curriculum Learning Formalization (fdfbba6658fc2042:p19:235:85d4a35736b4)": {
+      "section": "235",
+      "pdf_page": 19,
+      "printed_page": "19 of 50"
+    },
+    "236 PDF p. 19: 4.5. Curriculum Learning Formalization (fdfbba6658fc2042:p19:236:7566ad8da86a)": {
+      "section": "236",
+      "pdf_page": 19,
+      "printed_page": "19 of 50"
+    },
+    "237 PDF p. 19: 4.5. Curriculum Learning Formalization (fdfbba6658fc2042:p19:237:be27c7179a61)": {
+      "section": "237",
+      "pdf_page": 19,
+      "printed_page": "19 of 50"
+    },
+    "238 PDF p. 19: 4.5. Curriculum Learning Formalization (fdfbba6658fc2042:p19:238:0eb4f782edc9)": {
+      "section": "238",
+      "pdf_page": 19,
+      "printed_page": "19 of 50"
+    },
+    "239 PDF p. 19: 4.5. Curriculum Learning Formalization (fdfbba6658fc2042:p19:239:3cdddf84100a)": {
+      "section": "239",
+      "pdf_page": 19,
+      "printed_page": "19 of 50"
+    },
+    "240 PDF p. 19: 4.5. Curriculum Learning Formalization (fdfbba6658fc2042:p19:240:5775206f1176)": {
+      "section": "240",
+      "pdf_page": 19,
+      "printed_page": "19 of 50"
+    },
+    "241 PDF p. 19: 4.6. Multi-Agent Coordination Objective (fdfbba6658fc2042:p19:241:7bce2a8fd54a)": {
+      "section": "241",
+      "pdf_page": 19,
+      "printed_page": "19 of 50"
+    },
+    "242 PDF p. 19: 4.6. Multi-Agent Coordination Objective (fdfbba6658fc2042:p19:242:8e849a4e694f)": {
+      "section": "242",
+      "pdf_page": 19,
+      "printed_page": "19 of 50"
+    },
+    "243 PDF p. 19: 4.6. Multi-Agent Coordination Objective (fdfbba6658fc2042:p19:243:fe858aa0ec99)": {
+      "section": "243",
+      "pdf_page": 19,
+      "printed_page": "19 of 50"
+    },
+    "244 PDF p. 19: 4.6. Multi-Agent Coordination Objective (fdfbba6658fc2042:p19:244:be27c7179a61)": {
+      "section": "244",
+      "pdf_page": 19,
+      "printed_page": "19 of 50"
+    },
+    "245 PDF p. 19: 4.6. Multi-Agent Coordination Objective (fdfbba6658fc2042:p19:245:0eb4f782edc9)": {
+      "section": "245",
+      "pdf_page": 19,
+      "printed_page": "19 of 50"
+    },
+    "246 PDF p. 19: 4.6. Multi-Agent Coordination Objective (fdfbba6658fc2042:p19:246:f50b7c516415)": {
+      "section": "246",
+      "pdf_page": 19,
+      "printed_page": "19 of 50"
+    },
+    "247 PDF p. 19: 4.6. Multi-Agent Coordination Objective (fdfbba6658fc2042:p19:247:aada8b6343be)": {
+      "section": "247",
+      "pdf_page": 19,
+      "printed_page": "19 of 50"
+    },
+    "248 PDF p. 19: 4.6. Multi-Agent Coordination Objective (fdfbba6658fc2042:p19:248:1849e53166ef)": {
+      "section": "248",
+      "pdf_page": 19,
+      "printed_page": "19 of 50"
+    },
+    "249 PDF p. 19: 4.6. Multi-Agent Coordination Objective (fdfbba6658fc2042:p19:249:99c2ffddc6a5)": {
+      "section": "249",
+      "pdf_page": 19,
+      "printed_page": "19 of 50"
+    },
+    "250 PDF p. 19: 4.6. Multi-Agent Coordination Objective (fdfbba6658fc2042:p19:250:a4c2f19b81d7)": {
+      "section": "250",
+      "pdf_page": 19,
+      "printed_page": "19 of 50"
+    },
+    "251 PDF p. 19: 4.7. Implicit Barrier Learning Under Partial Observability (fdfbba6658fc2042:p19:251:b377ce684c9f)": {
+      "section": "251",
+      "pdf_page": 19,
+      "printed_page": "19 of 50"
+    },
+    "252 PDF p. 19: 4.7.1. The Partial Observability Challenge (fdfbba6658fc2042:p19:252:6b44705e988f)": {
+      "section": "252",
+      "pdf_page": 19,
+      "printed_page": "19 of 50"
+    },
+    "253 PDF p. 19: 4.7.1. The Partial Observability Challenge (fdfbba6658fc2042:p19:253:8091988a2480)": {
+      "section": "253",
+      "pdf_page": 19,
+      "printed_page": "19 of 50"
+    },
+    "254 PDF p. 19: 4.7.1. The Partial Observability Challenge (fdfbba6658fc2042:p19:254:51e35ae1ce3f)": {
+      "section": "254",
+      "pdf_page": 19,
+      "printed_page": "19 of 50"
+    },
+    "255 PDF p. 20: 4.7.1. The Partial Observability Challenge (fdfbba6658fc2042:p20:255:6775f27267e6)": {
+      "section": "255",
+      "pdf_page": 20,
+      "printed_page": "20 of 50"
+    },
+    "256 PDF p. 20: 4.7.2. Implicit Constraint Encoding (fdfbba6658fc2042:p20:256:c0faf676e66c)": {
+      "section": "256",
+      "pdf_page": 20,
+      "printed_page": "20 of 50"
+    },
+    "257 PDF p. 20: 4.7.2. Implicit Constraint Encoding (fdfbba6658fc2042:p20:257:8d7e6910a826)": {
+      "section": "257",
+      "pdf_page": 20,
+      "printed_page": "20 of 50"
+    },
+    "258 PDF p. 20: 4.7.2. Implicit Constraint Encoding (fdfbba6658fc2042:p20:258:e8d1c405cde2)": {
+      "section": "258",
+      "pdf_page": 20,
+      "printed_page": "20 of 50"
+    },
+    "259 PDF p. 20: 4.7.2. Implicit Constraint Encoding (fdfbba6658fc2042:p20:259:6cff37165ac2)": {
+      "section": "259",
+      "pdf_page": 20,
+      "printed_page": "20 of 50"
+    },
+    "260 PDF p. 20: 1. Domain Randomization as Implicit Barrier: (fdfbba6658fc2042:p20:260:890e0ff28be3)": {
+      "section": "260",
+      "pdf_page": 20,
+      "printed_page": "20 of 50"
+    },
+    "261 PDF p. 20: 1. Domain Randomization as Implicit Barrier: (fdfbba6658fc2042:p20:261:f0d89edd29d5)": {
+      "section": "261",
+      "pdf_page": 20,
+      "printed_page": "20 of 50"
+    },
+    "262 PDF p. 20: 1. Domain Randomization as Implicit Barrier: (fdfbba6658fc2042:p20:262:e4f83049934a)": {
+      "section": "262",
+      "pdf_page": 20,
+      "printed_page": "20 of 50"
+    },
+    "263 PDF p. 20: 1. Domain Randomization as Implicit Barrier: (fdfbba6658fc2042:p20:263:87c8a462cb19)": {
+      "section": "263",
+      "pdf_page": 20,
+      "printed_page": "20 of 50"
+    },
+    "264 PDF p. 20: 1. Domain Randomization as Implicit Barrier: (fdfbba6658fc2042:p20:264:8f314703e713)": {
+      "section": "264",
+      "pdf_page": 20,
+      "printed_page": "20 of 50"
+    },
+    "265 PDF p. 20: 1. Domain Randomization as Implicit Barrier: (fdfbba6658fc2042:p20:265:ec3d516b3d18)": {
+      "section": "265",
+      "pdf_page": 20,
+      "printed_page": "20 of 50"
+    },
+    "266 PDF p. 20: 1. Domain Randomization as Implicit Barrier: (fdfbba6658fc2042:p20:266:6fe0be8be342)": {
+      "section": "266",
+      "pdf_page": 20,
+      "printed_page": "20 of 50"
+    },
+    "267 PDF p. 20: 1. Domain Randomization as Implicit Barrier: (fdfbba6658fc2042:p20:267:aaef9e56f002)": {
+      "section": "267",
+      "pdf_page": 20,
+      "printed_page": "20 of 50"
+    },
+    "268 PDF p. 20: 2. Safety-Focused Prioritization: (fdfbba6658fc2042:p20:268:88e93c1b7085)": {
+      "section": "268",
+      "pdf_page": 20,
+      "printed_page": "20 of 50"
+    },
+    "269 PDF p. 20: 3. Conservative Training Margins: (fdfbba6658fc2042:p20:269:cf467c19efc1)": {
+      "section": "269",
+      "pdf_page": 20,
+      "printed_page": "20 of 50"
+    },
+    "270 PDF p. 20: 4.7.3. Formal Safety Under Learned Barriers (fdfbba6658fc2042:p20:270:35a3e68332d5)": {
+      "section": "270",
+      "pdf_page": 20,
+      "printed_page": "20 of 50"
+    },
+    "271 PDF p. 20: 4.7.3. Formal Safety Under Learned Barriers (fdfbba6658fc2042:p20:271:7beba721a443)": {
+      "section": "271",
+      "pdf_page": 20,
+      "printed_page": "20 of 50"
+    },
+    "272 PDF p. 20: 4.7.3. Formal Safety Under Learned Barriers (fdfbba6658fc2042:p20:272:97da4fc3858a)": {
+      "section": "272",
+      "pdf_page": 20,
+      "printed_page": "20 of 50"
+    },
+    "273 PDF p. 20: 4.7.3. Formal Safety Under Learned Barriers (fdfbba6658fc2042:p20:273:126a5b41cd7b)": {
+      "section": "273",
+      "pdf_page": 20,
+      "printed_page": "20 of 50"
+    },
+    "274 PDF p. 20: 4.7.3. Formal Safety Under Learned Barriers (fdfbba6658fc2042:p20:274:6b302fea27a3)": {
+      "section": "274",
+      "pdf_page": 20,
+      "printed_page": "20 of 50"
+    },
+    "275 PDF p. 20: 4.7.3. Formal Safety Under Learned Barriers (fdfbba6658fc2042:p20:275:7e79b41101f9)": {
+      "section": "275",
+      "pdf_page": 20,
+      "printed_page": "20 of 50"
+    },
+    "276 PDF p. 20: 4.7.3. Formal Safety Under Learned Barriers (fdfbba6658fc2042:p20:276:0552592cdc76)": {
+      "section": "276",
+      "pdf_page": 20,
+      "printed_page": "20 of 50"
+    },
+    "277 PDF p. 20: 4.7.3. Formal Safety Under Learned Barriers (fdfbba6658fc2042:p20:277:d013df964d6e)": {
+      "section": "277",
+      "pdf_page": 20,
+      "printed_page": "20 of 50"
+    },
+    "278 PDF p. 20: 4.7.3. Formal Safety Under Learned Barriers (fdfbba6658fc2042:p20:278:14ca989b54ef)": {
+      "section": "278",
+      "pdf_page": 20,
+      "printed_page": "20 of 50"
+    },
+    "279 PDF p. 21: 4.8. Prioritized Experience Replay (fdfbba6658fc2042:p21:279:226a5b1d3df0)": {
+      "section": "279",
+      "pdf_page": 21,
+      "printed_page": "21 of 50"
+    },
+    "280 PDF p. 21: 4.8. Prioritized Experience Replay (fdfbba6658fc2042:p21:280:b9709443cac5)": {
+      "section": "280",
+      "pdf_page": 21,
+      "printed_page": "21 of 50"
+    },
+    "281 PDF p. 21: 4.8. Prioritized Experience Replay (fdfbba6658fc2042:p21:281:de7d1b721a1e)": {
+      "section": "281",
+      "pdf_page": 21,
+      "printed_page": "21 of 50"
+    },
+    "282 PDF p. 21: 4.8. Prioritized Experience Replay (fdfbba6658fc2042:p21:282:4e936dcce7da)": {
+      "section": "282",
+      "pdf_page": 21,
+      "printed_page": "21 of 50"
+    },
+    "283 PDF p. 21: 4.8. Prioritized Experience Replay (fdfbba6658fc2042:p21:283:e16c454ef6b5)": {
+      "section": "283",
+      "pdf_page": 21,
+      "printed_page": "21 of 50"
+    },
+    "284 PDF p. 21: 4.8. Prioritized Experience Replay (fdfbba6658fc2042:p21:284:eadf46b55626)": {
+      "section": "284",
+      "pdf_page": 21,
+      "printed_page": "21 of 50"
+    },
+    "285 PDF p. 21: 4.8. Prioritized Experience Replay (fdfbba6658fc2042:p21:285:4fb2dce65074)": {
+      "section": "285",
+      "pdf_page": 21,
+      "printed_page": "21 of 50"
+    },
+    "286 PDF p. 21: 4.8. Prioritized Experience Replay (fdfbba6658fc2042:p21:286:1587d1bb0667)": {
+      "section": "286",
+      "pdf_page": 21,
+      "printed_page": "21 of 50"
+    },
+    "287 PDF p. 21: 5. CIP Systems as Validation Testbed (fdfbba6658fc2042:p21:287:b2e019f9ca18)": {
+      "section": "287",
+      "pdf_page": 21,
+      "printed_page": "21 of 50"
+    },
+    "288 PDF p. 21: 5.1. Industrial Context and Problem Description (fdfbba6658fc2042:p21:288:23104930ef0d)": {
+      "section": "288",
+      "pdf_page": 21,
+      "printed_page": "21 of 50"
+    },
+    "289 PDF p. 21: 5.1. Industrial Context and Problem Description (fdfbba6658fc2042:p21:289:ff77644ce90c)": {
+      "section": "289",
+      "pdf_page": 21,
+      "printed_page": "21 of 50"
+    },
+    "290 PDF p. 21: 5.1. Industrial Context and Problem Description (fdfbba6658fc2042:p21:290:4870f236d33a)": {
+      "section": "290",
+      "pdf_page": 21,
+      "printed_page": "21 of 50"
+    },
+    "291 PDF p. 21: 5.1. Industrial Context and Problem Description (fdfbba6658fc2042:p21:291:e99dd81b4ca0)": {
+      "section": "291",
+      "pdf_page": 21,
+      "printed_page": "21 of 50"
+    },
+    "292 PDF p. 21: 5.1. Industrial Context and Problem Description (fdfbba6658fc2042:p21:292:11809031f5fa)": {
+      "section": "292",
+      "pdf_page": 21,
+      "printed_page": "21 of 50"
+    },
+    "293 PDF p. 21: 5.1. Industrial Context and Problem Description (fdfbba6658fc2042:p21:293:ced12e39ce5d)": {
+      "section": "293",
+      "pdf_page": 21,
+      "printed_page": "21 of 50"
+    },
+    "294 PDF p. 21: 5.1. Industrial Context and Problem Description (fdfbba6658fc2042:p21:294:473bb94126be)": {
+      "section": "294",
+      "pdf_page": 21,
+      "printed_page": "21 of 50"
+    },
+    "295 PDF p. 21: 5.1. Industrial Context and Problem Description (fdfbba6658fc2042:p21:295:0eabe4f27408)": {
+      "section": "295",
+      "pdf_page": 21,
+      "printed_page": "21 of 50"
+    },
+    "296 PDF p. 22: 5.2. Safety-Critical Control Requirements (fdfbba6658fc2042:p22:296:b38dcf52f6c0)": {
+      "section": "296",
+      "pdf_page": 22,
+      "printed_page": "22 of 50"
+    },
+    "297 PDF p. 22: 5.2. Safety-Critical Control Requirements (fdfbba6658fc2042:p22:297:263ff580b68c)": {
+      "section": "297",
+      "pdf_page": 22,
+      "printed_page": "22 of 50"
+    },
+    "298 PDF p. 22: 5.2. Safety-Critical Control Requirements (fdfbba6658fc2042:p22:298:779aa6e554ca)": {
+      "section": "298",
+      "pdf_page": 22,
+      "printed_page": "22 of 50"
+    },
+    "299 PDF p. 22: 5.2. Safety-Critical Control Requirements (fdfbba6658fc2042:p22:299:96bc114e9376)": {
+      "section": "299",
+      "pdf_page": 22,
+      "printed_page": "22 of 50"
+    },
+    "300 PDF p. 22: 5.2. Safety-Critical Control Requirements (fdfbba6658fc2042:p22:300:cb7ff47ea81f)": {
+      "section": "300",
+      "pdf_page": 22,
+      "printed_page": "22 of 50"
+    },
+    "301 PDF p. 22: 5.2. Safety-Critical Control Requirements (fdfbba6658fc2042:p22:301:2e8fe7fd6c7a)": {
+      "section": "301",
+      "pdf_page": 22,
+      "printed_page": "22 of 50"
+    },
+    "302 PDF p. 22: 5.2. Safety-Critical Control Requirements (fdfbba6658fc2042:p22:302:67c8f61661ae)": {
+      "section": "302",
+      "pdf_page": 22,
+      "printed_page": "22 of 50"
+    },
+    "303 PDF p. 22: 5.2. Safety-Critical Control Requirements (fdfbba6658fc2042:p22:303:0428d1f1ce32)": {
+      "section": "303",
+      "pdf_page": 22,
+      "printed_page": "22 of 50"
+    },
+    "304 PDF p. 22: 5.3. Sensor-Lean Operational Imperatives (fdfbba6658fc2042:p22:304:e1a46b6f85e1)": {
+      "section": "304",
+      "pdf_page": 22,
+      "printed_page": "22 of 50"
+    },
+    "305 PDF p. 22: 1. Hygienic design constraints: Sensor penetrations create contamination pathways (fdfbba6658fc2042:p22:305:623368b6b5ce)": {
+      "section": "305",
+      "pdf_page": 22,
+      "printed_page": "22 of 50"
+    },
+    "306 PDF p. 22: 2. Calibration complexity: CIP cycles sequentially circulate water, caustics, acid, and (fdfbba6658fc2042:p22:306:cab6d71f5356)": {
+      "section": "306",
+      "pdf_page": 22,
+      "printed_page": "22 of 50"
+    },
+    "307 PDF p. 22: 2. Calibration complexity: CIP cycles sequentially circulate water, caustics, acid, and (fdfbba6658fc2042:p22:307:d7e75b9461f2)": {
+      "section": "307",
+      "pdf_page": 22,
+      "printed_page": "22 of 50"
+    },
+    "308 PDF p. 22: 2. Calibration complexity: CIP cycles sequentially circulate water, caustics, acid, and (fdfbba6658fc2042:p22:308:e0d4826b448c)": {
+      "section": "308",
+      "pdf_page": 22,
+      "printed_page": "22 of 50"
+    },
+    "309 PDF p. 22: 2. Calibration complexity: CIP cycles sequentially circulate water, caustics, acid, and (fdfbba6658fc2042:p22:309:5b65e9b38990)": {
+      "section": "309",
+      "pdf_page": 22,
+      "printed_page": "22 of 50"
+    },
+    "310 PDF p. 22: 3. Accelerated degradation: Concentrated acids/caustics cycle continuously, causing (fdfbba6658fc2042:p22:310:f07573d23c40)": {
+      "section": "310",
+      "pdf_page": 22,
+      "printed_page": "22 of 50"
+    },
+    "311 PDF p. 22: 3. Accelerated degradation: Concentrated acids/caustics cycle continuously, causing (fdfbba6658fc2042:p22:311:d0da39270e5e)": {
+      "section": "311",
+      "pdf_page": 22,
+      "printed_page": "22 of 50"
+    },
+    "312 PDF p. 22: 3. Accelerated degradation: Concentrated acids/caustics cycle continuously, causing (fdfbba6658fc2042:p22:312:b9d84e8d6721)": {
+      "section": "312",
+      "pdf_page": 22,
+      "printed_page": "22 of 50"
+    },
+    "313 PDF p. 22: 4. Economic impact: Quantified costs per circuit include capital expenditure (fdfbba6658fc2042:p22:313:da6af7146352)": {
+      "section": "313",
+      "pdf_page": 22,
+      "printed_page": "22 of 50"
+    },
+    "314 PDF p. 22: 4. Economic impact: Quantified costs per circuit include capital expenditure (fdfbba6658fc2042:p22:314:b8263c3604bc)": {
+      "section": "314",
+      "pdf_page": 22,
+      "printed_page": "22 of 50"
+    },
+    "315 PDF p. 22: 4. Economic impact: Quantified costs per circuit include capital expenditure (fdfbba6658fc2042:p22:315:a11fdf3ed305)": {
+      "section": "315",
+      "pdf_page": 22,
+      "printed_page": "22 of 50"
+    },
+    "316 PDF p. 22: 4. Economic impact: Quantified costs per circuit include capital expenditure (fdfbba6658fc2042:p22:316:9fb421bbc3aa)": {
+      "section": "316",
+      "pdf_page": 22,
+      "printed_page": "22 of 50"
+    },
+    "317 PDF p. 22: 4. Economic impact: Quantified costs per circuit include capital expenditure (fdfbba6658fc2042:p22:317:c36965bae5ba)": {
+      "section": "317",
+      "pdf_page": 22,
+      "printed_page": "22 of 50"
+    },
+    "318 PDF p. 22: 5.4. Hydraulic Architecture Diversity (fdfbba6658fc2042:p22:318:33b83ca7c9fe)": {
+      "section": "318",
+      "pdf_page": 22,
+      "printed_page": "22 of 50"
+    },
+    "319 PDF p. 22: 5.4. Hydraulic Architecture Diversity (fdfbba6658fc2042:p22:319:b5bbeee77353)": {
+      "section": "319",
+      "pdf_page": 22,
+      "printed_page": "22 of 50"
+    },
+    "320 PDF p. 23: 5.4. Hydraulic Architecture Diversity (fdfbba6658fc2042:p23:320:28c780facdd2)": {
+      "section": "320",
+      "pdf_page": 23,
+      "printed_page": "23 of 50"
+    },
+    "321 PDF p. 23: 5.4. Hydraulic Architecture Diversity (fdfbba6658fc2042:p23:321:a19f1e2ade52)": {
+      "section": "321",
+      "pdf_page": 23,
+      "printed_page": "23 of 50"
+    },
+    "322 PDF p. 23: 5.4. Hydraulic Architecture Diversity (fdfbba6658fc2042:p23:322:d51ffbc4e2b4)": {
+      "section": "322",
+      "pdf_page": 23,
+      "printed_page": "23 of 50"
+    },
+    "323 PDF p. 23: 5.4. Hydraulic Architecture Diversity (fdfbba6658fc2042:p23:323:ac0c38df89c9)": {
+      "section": "323",
+      "pdf_page": 23,
+      "printed_page": "23 of 50"
+    },
+    "324 PDF p. 23: 5.4. Hydraulic Architecture Diversity (fdfbba6658fc2042:p23:324:a49236761a85)": {
+      "section": "324",
+      "pdf_page": 23,
+      "printed_page": "23 of 50"
+    },
+    "325 PDF p. 23: 5.4. Hydraulic Architecture Diversity (fdfbba6658fc2042:p23:325:8a7979be9a26)": {
+      "section": "325",
+      "pdf_page": 23,
+      "printed_page": "23 of 50"
+    },
+    "326 PDF p. 23: 5.4. Hydraulic Architecture Diversity (fdfbba6658fc2042:p23:326:ecdfe5bfced1)": {
+      "section": "326",
+      "pdf_page": 23,
+      "printed_page": "23 of 50"
+    },
+    "327 PDF p. 23: 5.4. Hydraulic Architecture Diversity (fdfbba6658fc2042:p23:327:cd493c0a59d7)": {
+      "section": "327",
+      "pdf_page": 23,
+      "printed_page": "23 of 50"
+    },
+    "328 PDF p. 23: 5.4. Hydraulic Architecture Diversity (fdfbba6658fc2042:p23:328:6c99e4b93eac)": {
+      "section": "328",
+      "pdf_page": 23,
+      "printed_page": "23 of 50"
+    },
+    "329 PDF p. 23: 5.4. Hydraulic Architecture Diversity (fdfbba6658fc2042:p23:329:fc28a56e955e)": {
+      "section": "329",
+      "pdf_page": 23,
+      "printed_page": "23 of 50"
+    },
+    "330 PDF p. 23: 5.4. Hydraulic Architecture Diversity (fdfbba6658fc2042:p23:330:a79537b1ab5d)": {
+      "section": "330",
+      "pdf_page": 23,
+      "printed_page": "23 of 50"
+    },
+    "331 PDF p. 23: 5.4. Hydraulic Architecture Diversity (fdfbba6658fc2042:p23:331:87a131592daa)": {
+      "section": "331",
+      "pdf_page": 23,
+      "printed_page": "23 of 50"
+    },
+    "332 PDF p. 23: 5.4. Hydraulic Architecture Diversity (fdfbba6658fc2042:p23:332:619c7ed8d7b5)": {
+      "section": "332",
+      "pdf_page": 23,
+      "printed_page": "23 of 50"
+    },
+    "333 PDF p. 23: 5.4. Hydraulic Architecture Diversity (fdfbba6658fc2042:p23:333:02e6b2c3e672)": {
+      "section": "333",
+      "pdf_page": 23,
+      "printed_page": "23 of 50"
+    },
+    "334 PDF p. 23: 5.4. Hydraulic Architecture Diversity (fdfbba6658fc2042:p23:334:7158ea0625c1)": {
+      "section": "334",
+      "pdf_page": 23,
+      "printed_page": "23 of 50"
+    },
+    "335 PDF p. 23: 5.4. Hydraulic Architecture Diversity (fdfbba6658fc2042:p23:335:fd1fc9c71bc9)": {
+      "section": "335",
+      "pdf_page": 23,
+      "printed_page": "23 of 50"
+    },
+    "336 PDF p. 23: 5.4. Hydraulic Architecture Diversity (fdfbba6658fc2042:p23:336:a44049f6225c)": {
+      "section": "336",
+      "pdf_page": 23,
+      "printed_page": "23 of 50"
+    },
+    "337 PDF p. 23: 5.4. Hydraulic Architecture Diversity (fdfbba6658fc2042:p23:337:5870bf4972fc)": {
+      "section": "337",
+      "pdf_page": 23,
+      "printed_page": "23 of 50"
+    },
+    "338 PDF p. 23: 5.4.1. Transient vs. Progressive Parameter Variations (fdfbba6658fc2042:p23:338:64670c10e0c1)": {
+      "section": "338",
+      "pdf_page": 23,
+      "printed_page": "23 of 50"
+    },
+    "339 PDF p. 23: 5.4.1. Transient vs. Progressive Parameter Variations (fdfbba6658fc2042:p23:339:3c1738f97662)": {
+      "section": "339",
+      "pdf_page": 23,
+      "printed_page": "23 of 50"
+    },
+    "340 PDF p. 23: 5.4.1. Transient vs. Progressive Parameter Variations (fdfbba6658fc2042:p23:340:bd6d68a0b6c6)": {
+      "section": "340",
+      "pdf_page": 23,
+      "printed_page": "23 of 50"
+    },
+    "341 PDF p. 23: 5.4.1. Transient vs. Progressive Parameter Variations (fdfbba6658fc2042:p23:341:0a6cc90d9aba)": {
+      "section": "341",
+      "pdf_page": 23,
+      "printed_page": "23 of 50"
+    },
+    "342 PDF p. 23: 5.4.1. Transient vs. Progressive Parameter Variations (fdfbba6658fc2042:p23:342:d610dd6ef44c)": {
+      "section": "342",
+      "pdf_page": 23,
+      "printed_page": "23 of 50"
+    },
+    "343 PDF p. 23: 5.4.1. Transient vs. Progressive Parameter Variations (fdfbba6658fc2042:p23:343:732bad76974c)": {
+      "section": "343",
+      "pdf_page": 23,
+      "printed_page": "23 of 50"
+    },
+    "344 PDF p. 23: 5.4.1. Transient vs. Progressive Parameter Variations (fdfbba6658fc2042:p23:344:20c7f781e70c)": {
+      "section": "344",
+      "pdf_page": 23,
+      "printed_page": "23 of 50"
+    },
+    "345 PDF p. 23: 5.4.1. Transient vs. Progressive Parameter Variations (fdfbba6658fc2042:p23:345:fefa7f69535c)": {
+      "section": "345",
+      "pdf_page": 23,
+      "printed_page": "23 of 50"
+    },
+    "346 PDF p. 23: 5.4.1. Transient vs. Progressive Parameter Variations (fdfbba6658fc2042:p23:346:c3354f37fc2b)": {
+      "section": "346",
+      "pdf_page": 23,
+      "printed_page": "23 of 50"
+    },
+    "347 PDF p. 23: 5.4.1. Transient vs. Progressive Parameter Variations (fdfbba6658fc2042:p23:347:0462ce28ad92)": {
+      "section": "347",
+      "pdf_page": 23,
+      "printed_page": "23 of 50"
+    },
+    "348 PDF p. 23: 5.4.1. Transient vs. Progressive Parameter Variations (fdfbba6658fc2042:p23:348:26c78be151f0)": {
+      "section": "348",
+      "pdf_page": 23,
+      "printed_page": "23 of 50"
+    },
+    "349 PDF p. 24: 5.4.1. Transient vs. Progressive Parameter Variations (fdfbba6658fc2042:p24:349:9d5583419b0c)": {
+      "section": "349",
+      "pdf_page": 24,
+      "printed_page": "24 of 50"
+    },
+    "350 PDF p. 24: 5.4.1. Transient vs. Progressive Parameter Variations (fdfbba6658fc2042:p24:350:2258033b8c35)": {
+      "section": "350",
+      "pdf_page": 24,
+      "printed_page": "24 of 50"
+    },
+    "351 PDF p. 24: 5.4.1. Transient vs. Progressive Parameter Variations (fdfbba6658fc2042:p24:351:fad9aa745215)": {
+      "section": "351",
+      "pdf_page": 24,
+      "printed_page": "24 of 50"
+    },
+    "352 PDF p. 24: 5.4.1. Transient vs. Progressive Parameter Variations (fdfbba6658fc2042:p24:352:25fea37ec078)": {
+      "section": "352",
+      "pdf_page": 24,
+      "printed_page": "24 of 50"
+    },
+    "353 PDF p. 24: 5.4.1. Transient vs. Progressive Parameter Variations (fdfbba6658fc2042:p24:353:a07d1e9bf09d)": {
+      "section": "353",
+      "pdf_page": 24,
+      "printed_page": "24 of 50"
+    },
+    "354 PDF p. 24: 5.4.1. Transient vs. Progressive Parameter Variations (fdfbba6658fc2042:p24:354:a7d9fc069bad)": {
+      "section": "354",
+      "pdf_page": 24,
+      "printed_page": "24 of 50"
+    },
+    "355 PDF p. 24: 5.4.1. Transient vs. Progressive Parameter Variations (fdfbba6658fc2042:p24:355:436a25b5c0ea)": {
+      "section": "355",
+      "pdf_page": 24,
+      "printed_page": "24 of 50"
+    },
+    "356 PDF p. 24: 1. Transient disturbances: These fall within trained parameter distribution and are man- (fdfbba6658fc2042:p24:356:c6d622f7f6c5)": {
+      "section": "356",
+      "pdf_page": 24,
+      "printed_page": "24 of 50"
+    },
+    "357 PDF p. 24: 1. Transient disturbances: These fall within trained parameter distribution and are man- (fdfbba6658fc2042:p24:357:c8d84aa0158e)": {
+      "section": "357",
+      "pdf_page": 24,
+      "printed_page": "24 of 50"
+    },
+    "358 PDF p. 24: 2. Progressive degradation:This remains within the training envelope for12–24+ months (fdfbba6658fc2042:p24:358:e7a98faf75c7)": {
+      "section": "358",
+      "pdf_page": 24,
+      "printed_page": "24 of 50"
+    },
+    "359 PDF p. 24: 2. Progressive degradation:This remains within the training envelope for12–24+ months (fdfbba6658fc2042:p24:359:7ebacadd4c15)": {
+      "section": "359",
+      "pdf_page": 24,
+      "printed_page": "24 of 50"
+    },
+    "360 PDF p. 24: 2. Progressive degradation:This remains within the training envelope for12–24+ months (fdfbba6658fc2042:p24:360:3770cdeee1ae)": {
+      "section": "360",
+      "pdf_page": 24,
+      "printed_page": "24 of 50"
+    },
+    "361 PDF p. 24: 2. Progressive degradation:This remains within the training envelope for12–24+ months (fdfbba6658fc2042:p24:361:4b0f592ecc14)": {
+      "section": "361",
+      "pdf_page": 24,
+      "printed_page": "24 of 50"
+    },
+    "362 PDF p. 24: 2. Progressive degradation:This remains within the training envelope for12–24+ months (fdfbba6658fc2042:p24:362:e1ceaa169a1f)": {
+      "section": "362",
+      "pdf_page": 24,
+      "printed_page": "24 of 50"
+    },
+    "363 PDF p. 24: 2. Progressive degradation:This remains within the training envelope for12–24+ months (fdfbba6658fc2042:p24:363:439de54c665d)": {
+      "section": "363",
+      "pdf_page": 24,
+      "printed_page": "24 of 50"
+    },
+    "364 PDF p. 24: 5.4.2. EKF Initialization for CIP Validation (fdfbba6658fc2042:p24:364:c139ffa06df9)": {
+      "section": "364",
+      "pdf_page": 24,
+      "printed_page": "24 of 50"
+    },
+    "365 PDF p. 24: 5.4.2. EKF Initialization for CIP Validation (fdfbba6658fc2042:p24:365:0ec4634fdac8)": {
+      "section": "365",
+      "pdf_page": 24,
+      "printed_page": "24 of 50"
+    },
+    "366 PDF p. 24: 5.4.2. EKF Initialization for CIP Validation (fdfbba6658fc2042:p24:366:d8ca8ca4d011)": {
+      "section": "366",
+      "pdf_page": 24,
+      "printed_page": "24 of 50"
+    },
+    "367 PDF p. 24: 5.4.2. EKF Initialization for CIP Validation (fdfbba6658fc2042:p24:367:0e45d5d05674)": {
+      "section": "367",
+      "pdf_page": 24,
+      "printed_page": "24 of 50"
+    },
+    "368 PDF p. 24: 5.4.2. EKF Initialization for CIP Validation (fdfbba6658fc2042:p24:368:7cc3f9cba5d5)": {
+      "section": "368",
+      "pdf_page": 24,
+      "printed_page": "24 of 50"
+    },
+    "369 PDF p. 24: 5.4.2. EKF Initialization for CIP Validation (fdfbba6658fc2042:p24:369:d7eeb39740b7)": {
+      "section": "369",
+      "pdf_page": 24,
+      "printed_page": "24 of 50"
+    },
+    "370 PDF p. 24: 5.4.2. EKF Initialization for CIP Validation (fdfbba6658fc2042:p24:370:d7854a9b7896)": {
+      "section": "370",
+      "pdf_page": 24,
+      "printed_page": "24 of 50"
+    },
+    "371 PDF p. 24: 5.5. Implicit Learning Under Partial Observability and Regime-Dependent Dynamics (fdfbba6658fc2042:p24:371:e8d945b808b2)": {
+      "section": "371",
+      "pdf_page": 24,
+      "printed_page": "24 of 50"
+    },
+    "372 PDF p. 25: 5.5.1. Regime-Dependent Hydraulic Dynamics (fdfbba6658fc2042:p25:372:e72ee205b8c7)": {
+      "section": "372",
+      "pdf_page": 25,
+      "printed_page": "25 of 50"
+    },
+    "373 PDF p. 25: 5.5.1. Regime-Dependent Hydraulic Dynamics (fdfbba6658fc2042:p25:373:e2dfe9c64e22)": {
+      "section": "373",
+      "pdf_page": 25,
+      "printed_page": "25 of 50"
+    },
+    "374 PDF p. 25: 5.5.1. Regime-Dependent Hydraulic Dynamics (fdfbba6658fc2042:p25:374:1876f2f61f0a)": {
+      "section": "374",
+      "pdf_page": 25,
+      "printed_page": "25 of 50"
+    },
+    "375 PDF p. 25: 5.5.1. Regime-Dependent Hydraulic Dynamics (fdfbba6658fc2042:p25:375:e1a0fdd4670c)": {
+      "section": "375",
+      "pdf_page": 25,
+      "printed_page": "25 of 50"
+    },
+    "376 PDF p. 25: 5.5.1. Regime-Dependent Hydraulic Dynamics (fdfbba6658fc2042:p25:376:5a303dd4f897)": {
+      "section": "376",
+      "pdf_page": 25,
+      "printed_page": "25 of 50"
+    },
+    "377 PDF p. 25: 5.5.1. Regime-Dependent Hydraulic Dynamics (fdfbba6658fc2042:p25:377:265dad34f451)": {
+      "section": "377",
+      "pdf_page": 25,
+      "printed_page": "25 of 50"
+    },
+    "378 PDF p. 25: 5.5.1. Regime-Dependent Hydraulic Dynamics (fdfbba6658fc2042:p25:378:9c3e4c107954)": {
+      "section": "378",
+      "pdf_page": 25,
+      "printed_page": "25 of 50"
+    },
+    "379 PDF p. 25: 5.5.1. Regime-Dependent Hydraulic Dynamics (fdfbba6658fc2042:p25:379:b1f48414e90b)": {
+      "section": "379",
+      "pdf_page": 25,
+      "printed_page": "25 of 50"
+    },
+    "380 PDF p. 25: 5.5.1. Regime-Dependent Hydraulic Dynamics (fdfbba6658fc2042:p25:380:c6be77918900)": {
+      "section": "380",
+      "pdf_page": 25,
+      "printed_page": "25 of 50"
+    },
+    "381 PDF p. 25: 5.5.1. Regime-Dependent Hydraulic Dynamics (fdfbba6658fc2042:p25:381:66a3b0d39488)": {
+      "section": "381",
+      "pdf_page": 25,
+      "printed_page": "25 of 50"
+    },
+    "382 PDF p. 25: 5.5.1. Regime-Dependent Hydraulic Dynamics (fdfbba6658fc2042:p25:382:c569119a46a0)": {
+      "section": "382",
+      "pdf_page": 25,
+      "printed_page": "25 of 50"
+    },
+    "383 PDF p. 25: 5.5.1. Regime-Dependent Hydraulic Dynamics (fdfbba6658fc2042:p25:383:f33a9da65867)": {
+      "section": "383",
+      "pdf_page": 25,
+      "printed_page": "25 of 50"
+    },
+    "384 PDF p. 25: 5.5.1. Regime-Dependent Hydraulic Dynamics (fdfbba6658fc2042:p25:384:3b1c9ab63c53)": {
+      "section": "384",
+      "pdf_page": 25,
+      "printed_page": "25 of 50"
+    },
+    "385 PDF p. 25: 5.5.1. Regime-Dependent Hydraulic Dynamics (fdfbba6658fc2042:p25:385:519f7b0036c8)": {
+      "section": "385",
+      "pdf_page": 25,
+      "printed_page": "25 of 50"
+    },
+    "386 PDF p. 25: 5.5.1. Regime-Dependent Hydraulic Dynamics (fdfbba6658fc2042:p25:386:e04c184ef051)": {
+      "section": "386",
+      "pdf_page": 25,
+      "printed_page": "25 of 50"
+    },
+    "387 PDF p. 25: 5.5.1. Regime-Dependent Hydraulic Dynamics (fdfbba6658fc2042:p25:387:97e069587e9f)": {
+      "section": "387",
+      "pdf_page": 25,
+      "printed_page": "25 of 50"
+    },
+    "388 PDF p. 25: 5.5.2. Implications for Control Design (fdfbba6658fc2042:p25:388:26b5ab9a5118)": {
+      "section": "388",
+      "pdf_page": 25,
+      "printed_page": "25 of 50"
+    },
+    "389 PDF p. 25: 5.5.2. Implications for Control Design (fdfbba6658fc2042:p25:389:c5a2d4f64f86)": {
+      "section": "389",
+      "pdf_page": 25,
+      "printed_page": "25 of 50"
+    },
+    "390 PDF p. 25: 5.5.2. Implications for Control Design (fdfbba6658fc2042:p25:390:c72369680f29)": {
+      "section": "390",
+      "pdf_page": 25,
+      "printed_page": "25 of 50"
+    },
+    "391 PDF p. 25: 5.5.2. Implications for Control Design (fdfbba6658fc2042:p25:391:419e954077ed)": {
+      "section": "391",
+      "pdf_page": 25,
+      "printed_page": "25 of 50"
+    },
+    "392 PDF p. 25: 5.5.2. Implications for Control Design (fdfbba6658fc2042:p25:392:de40b41af478)": {
+      "section": "392",
+      "pdf_page": 25,
+      "printed_page": "25 of 50"
+    },
+    "393 PDF p. 25: 5.5.2. Implications for Control Design (fdfbba6658fc2042:p25:393:916c48717c02)": {
+      "section": "393",
+      "pdf_page": 25,
+      "printed_page": "25 of 50"
+    },
+    "394 PDF p. 25: 5.5.2. Implications for Control Design (fdfbba6658fc2042:p25:394:8cd50df7eb0f)": {
+      "section": "394",
+      "pdf_page": 25,
+      "printed_page": "25 of 50"
+    },
+    "395 PDF p. 25: 3. Multiple regime switching:Attempting to classify current regime and switch between (fdfbba6658fc2042:p25:395:b7bd0944383b)": {
+      "section": "395",
+      "pdf_page": 25,
+      "printed_page": "25 of 50"
+    },
+    "396 PDF p. 25: 5.5.3. Learned Implicit Safety via Domain Randomization (fdfbba6658fc2042:p25:396:093f425c1ba4)": {
+      "section": "396",
+      "pdf_page": 25,
+      "printed_page": "25 of 50"
+    },
+    "397 PDF p. 25: 5.5.3. Learned Implicit Safety via Domain Randomization (fdfbba6658fc2042:p25:397:290fef04f5de)": {
+      "section": "397",
+      "pdf_page": 25,
+      "printed_page": "25 of 50"
+    },
+    "398 PDF p. 25: 5.5.3. Learned Implicit Safety via Domain Randomization (fdfbba6658fc2042:p25:398:5bf842d689f2)": {
+      "section": "398",
+      "pdf_page": 25,
+      "printed_page": "25 of 50"
+    },
+    "399 PDF p. 25: 5.5.3. Learned Implicit Safety via Domain Randomization (fdfbba6658fc2042:p25:399:0c18dbf9f832)": {
+      "section": "399",
+      "pdf_page": 25,
+      "printed_page": "25 of 50"
+    },
+    "400 PDF p. 26: 5.5.3. Learned Implicit Safety via Domain Randomization (fdfbba6658fc2042:p26:400:2f6f46ada22e)": {
+      "section": "400",
+      "pdf_page": 26,
+      "printed_page": "26 of 50"
+    },
+    "401 PDF p. 26: 5.5.3. Learned Implicit Safety via Domain Randomization (fdfbba6658fc2042:p26:401:16e43d9be012)": {
+      "section": "401",
+      "pdf_page": 26,
+      "printed_page": "26 of 50"
+    },
+    "402 PDF p. 26: 5.5.3. Learned Implicit Safety via Domain Randomization (fdfbba6658fc2042:p26:402:4585a177084d)": {
+      "section": "402",
+      "pdf_page": 26,
+      "printed_page": "26 of 50"
+    },
+    "403 PDF p. 26: 5.5.3. Learned Implicit Safety via Domain Randomization (fdfbba6658fc2042:p26:403:ca978112ca1b)": {
+      "section": "403",
+      "pdf_page": 26,
+      "printed_page": "26 of 50"
+    },
+    "404 PDF p. 26: 5.5.3. Learned Implicit Safety via Domain Randomization (fdfbba6658fc2042:p26:404:4b9a7b1deada)": {
+      "section": "404",
+      "pdf_page": 26,
+      "printed_page": "26 of 50"
+    },
+    "405 PDF p. 26: 5.5.3. Learned Implicit Safety via Domain Randomization (fdfbba6658fc2042:p26:405:3d3ac42fe777)": {
+      "section": "405",
+      "pdf_page": 26,
+      "printed_page": "26 of 50"
+    },
+    "406 PDF p. 26: 5.6. CIP as Representative Industrial Testbed (fdfbba6658fc2042:p26:406:7b8a3a20c8e1)": {
+      "section": "406",
+      "pdf_page": 26,
+      "printed_page": "26 of 50"
+    },
+    "407 PDF p. 26: 5.6. CIP as Representative Industrial Testbed (fdfbba6658fc2042:p26:407:d501d5cd0b07)": {
+      "section": "407",
+      "pdf_page": 26,
+      "printed_page": "26 of 50"
+    },
+    "408 PDF p. 26: 5.6. CIP as Representative Industrial Testbed (fdfbba6658fc2042:p26:408:07c65c407d2b)": {
+      "section": "408",
+      "pdf_page": 26,
+      "printed_page": "26 of 50"
+    },
+    "409 PDF p. 26: 5.6. CIP as Representative Industrial Testbed (fdfbba6658fc2042:p26:409:f3e05a394ac8)": {
+      "section": "409",
+      "pdf_page": 26,
+      "printed_page": "26 of 50"
+    },
+    "410 PDF p. 26: 5.6. CIP as Representative Industrial Testbed (fdfbba6658fc2042:p26:410:9b24bd2cec26)": {
+      "section": "410",
+      "pdf_page": 26,
+      "printed_page": "26 of 50"
+    },
+    "411 PDF p. 26: 5.6. CIP as Representative Industrial Testbed (fdfbba6658fc2042:p26:411:cd9189945e2b)": {
+      "section": "411",
+      "pdf_page": 26,
+      "printed_page": "26 of 50"
+    },
+    "412 PDF p. 27: 6. Experimental Setup and Validation Protocol (fdfbba6658fc2042:p27:412:70ec4ce396c9)": {
+      "section": "412",
+      "pdf_page": 27,
+      "printed_page": "27 of 50"
+    },
+    "413 PDF p. 27: 6.1. Industrial Facility and Equipment (fdfbba6658fc2042:p27:413:1b2bf59b0b60)": {
+      "section": "413",
+      "pdf_page": 27,
+      "printed_page": "27 of 50"
+    },
+    "414 PDF p. 27: 6.1. Industrial Facility and Equipment (fdfbba6658fc2042:p27:414:52eeef6c5812)": {
+      "section": "414",
+      "pdf_page": 27,
+      "printed_page": "27 of 50"
+    },
+    "415 PDF p. 27: 6.1. Industrial Facility and Equipment (fdfbba6658fc2042:p27:415:8f4730a26868)": {
+      "section": "415",
+      "pdf_page": 27,
+      "printed_page": "27 of 50"
+    },
+    "416 PDF p. 27: 6.1. Industrial Facility and Equipment (fdfbba6658fc2042:p27:416:e900f58ab433)": {
+      "section": "416",
+      "pdf_page": 27,
+      "printed_page": "27 of 50"
+    },
+    "417 PDF p. 27: 6.1. Industrial Facility and Equipment (fdfbba6658fc2042:p27:417:0c64274f2614)": {
+      "section": "417",
+      "pdf_page": 27,
+      "printed_page": "27 of 50"
+    },
+    "418 PDF p. 27: 6.1. Industrial Facility and Equipment (fdfbba6658fc2042:p27:418:19863651abce)": {
+      "section": "418",
+      "pdf_page": 27,
+      "printed_page": "27 of 50"
+    },
+    "419 PDF p. 27: 6.1. Industrial Facility and Equipment (fdfbba6658fc2042:p27:419:58e14ad6b460)": {
+      "section": "419",
+      "pdf_page": 27,
+      "printed_page": "27 of 50"
+    },
+    "420 PDF p. 27: 6.1. Industrial Facility and Equipment (fdfbba6658fc2042:p27:420:b83645639526)": {
+      "section": "420",
+      "pdf_page": 27,
+      "printed_page": "27 of 50"
+    },
+    "421 PDF p. 27: 6.1. Industrial Facility and Equipment (fdfbba6658fc2042:p27:421:fe644bc5dac1)": {
+      "section": "421",
+      "pdf_page": 27,
+      "printed_page": "27 of 50"
+    },
+    "422 PDF p. 27: 6.1. Industrial Facility and Equipment (fdfbba6658fc2042:p27:422:d9d17d1f653d)": {
+      "section": "422",
+      "pdf_page": 27,
+      "printed_page": "27 of 50"
+    },
+    "423 PDF p. 27: 6.1. Industrial Facility and Equipment (fdfbba6658fc2042:p27:423:3017c101ee27)": {
+      "section": "423",
+      "pdf_page": 27,
+      "printed_page": "27 of 50"
+    },
+    "424 PDF p. 27: 6.1. Industrial Facility and Equipment (fdfbba6658fc2042:p27:424:034ac300f48f)": {
+      "section": "424",
+      "pdf_page": 27,
+      "printed_page": "27 of 50"
+    },
+    "425 PDF p. 27: 6.2. Multi-Circuit Test Configurations (fdfbba6658fc2042:p27:425:a6fbcbd88cbe)": {
+      "section": "425",
+      "pdf_page": 27,
+      "printed_page": "27 of 50"
+    },
+    "426 PDF p. 27: 6.2. Multi-Circuit Test Configurations (fdfbba6658fc2042:p27:426:52bea9bc7b4e)": {
+      "section": "426",
+      "pdf_page": 27,
+      "printed_page": "27 of 50"
+    },
+    "427 PDF p. 27: 6.2. Multi-Circuit Test Configurations (fdfbba6658fc2042:p27:427:c514afc693c3)": {
+      "section": "427",
+      "pdf_page": 27,
+      "printed_page": "27 of 50"
+    },
+    "428 PDF p. 27: 6.2. Multi-Circuit Test Configurations (fdfbba6658fc2042:p27:428:9ebaf0851c68)": {
+      "section": "428",
+      "pdf_page": 27,
+      "printed_page": "27 of 50"
+    },
+    "429 PDF p. 27: 6.2. Multi-Circuit Test Configurations (fdfbba6658fc2042:p27:429:1d60c7d0d576)": {
+      "section": "429",
+      "pdf_page": 27,
+      "printed_page": "27 of 50"
+    },
+    "430 PDF p. 27: 6.2. Multi-Circuit Test Configurations (fdfbba6658fc2042:p27:430:0a3bd0b332a2)": {
+      "section": "430",
+      "pdf_page": 27,
+      "printed_page": "27 of 50"
+    },
+    "431 PDF p. 27: 6.2. Multi-Circuit Test Configurations (fdfbba6658fc2042:p27:431:96fddde4ea0d)": {
+      "section": "431",
+      "pdf_page": 27,
+      "printed_page": "27 of 50"
+    },
+    "432 PDF p. 27: 6.3. Implementation Protocol (fdfbba6658fc2042:p27:432:d4b6fc2b727c)": {
+      "section": "432",
+      "pdf_page": 27,
+      "printed_page": "27 of 50"
+    },
+    "433 PDF p. 28: 6.3. Implementation Protocol (fdfbba6658fc2042:p28:433:7751497abf92)": {
+      "section": "433",
+      "pdf_page": 28,
+      "printed_page": "28 of 50"
+    },
+    "434 PDF p. 28: 6.4. Validation Test Protocol (fdfbba6658fc2042:p28:434:fb43b38746a3)": {
+      "section": "434",
+      "pdf_page": 28,
+      "printed_page": "28 of 50"
+    },
+    "435 PDF p. 28: 6.4. Validation Test Protocol (fdfbba6658fc2042:p28:435:0b371fa7c6c8)": {
+      "section": "435",
+      "pdf_page": 28,
+      "printed_page": "28 of 50"
+    },
+    "436 PDF p. 28: 6.4. Validation Test Protocol (fdfbba6658fc2042:p28:436:65d78c99deb2)": {
+      "section": "436",
+      "pdf_page": 28,
+      "printed_page": "28 of 50"
+    },
+    "437 PDF p. 28: 6.4. Validation Test Protocol (fdfbba6658fc2042:p28:437:7539cd938a2b)": {
+      "section": "437",
+      "pdf_page": 28,
+      "printed_page": "28 of 50"
+    },
+    "438 PDF p. 28: 6.4. Validation Test Protocol (fdfbba6658fc2042:p28:438:6a47f0bea370)": {
+      "section": "438",
+      "pdf_page": 28,
+      "printed_page": "28 of 50"
+    },
+    "439 PDF p. 28: 6.4. Validation Test Protocol (fdfbba6658fc2042:p28:439:889f68c4a620)": {
+      "section": "439",
+      "pdf_page": 28,
+      "printed_page": "28 of 50"
+    },
+    "440 PDF p. 28: 6.5. Performance Metrics (fdfbba6658fc2042:p28:440:077f5e96a126)": {
+      "section": "440",
+      "pdf_page": 28,
+      "printed_page": "28 of 50"
+    },
+    "441 PDF p. 28: 6.5. Performance Metrics (fdfbba6658fc2042:p28:441:615d83da5e38)": {
+      "section": "441",
+      "pdf_page": 28,
+      "printed_page": "28 of 50"
+    },
+    "442 PDF p. 28: 6.5. Performance Metrics (fdfbba6658fc2042:p28:442:93c7559df06c)": {
+      "section": "442",
+      "pdf_page": 28,
+      "printed_page": "28 of 50"
+    },
+    "443 PDF p. 28: 6.5. Performance Metrics (fdfbba6658fc2042:p28:443:8ea744546930)": {
+      "section": "443",
+      "pdf_page": 28,
+      "printed_page": "28 of 50"
+    },
+    "444 PDF p. 28: 6.5. Performance Metrics (fdfbba6658fc2042:p28:444:a74ed3b65cb7)": {
+      "section": "444",
+      "pdf_page": 28,
+      "printed_page": "28 of 50"
+    },
+    "445 PDF p. 29: 6.5. Performance Metrics (fdfbba6658fc2042:p29:445:2b2004aa8124)": {
+      "section": "445",
+      "pdf_page": 29,
+      "printed_page": "29 of 50"
+    },
+    "446 PDF p. 29: 6.5. Performance Metrics (fdfbba6658fc2042:p29:446:936c0ad4d900)": {
+      "section": "446",
+      "pdf_page": 29,
+      "printed_page": "29 of 50"
+    },
+    "447 PDF p. 29: 6.5. Performance Metrics (fdfbba6658fc2042:p29:447:b14eedb21aad)": {
+      "section": "447",
+      "pdf_page": 29,
+      "printed_page": "29 of 50"
+    },
+    "448 PDF p. 29: 6.5. Performance Metrics (fdfbba6658fc2042:p29:448:757d4c4a0b7f)": {
+      "section": "448",
+      "pdf_page": 29,
+      "printed_page": "29 of 50"
+    },
+    "449 PDF p. 29: 6.5. Performance Metrics (fdfbba6658fc2042:p29:449:506da9891017)": {
+      "section": "449",
+      "pdf_page": 29,
+      "printed_page": "29 of 50"
+    },
+    "450 PDF p. 29: 6.6. Safety and Regulatory Compliance (fdfbba6658fc2042:p29:450:e72a407eb145)": {
+      "section": "450",
+      "pdf_page": 29,
+      "printed_page": "29 of 50"
+    },
+    "451 PDF p. 29: 6.7. Sample Selection and Reproducibility (fdfbba6658fc2042:p29:451:e35d3923f91c)": {
+      "section": "451",
+      "pdf_page": 29,
+      "printed_page": "29 of 50"
+    },
+    "452 PDF p. 29: 6.7. Sample Selection and Reproducibility (fdfbba6658fc2042:p29:452:c7abb305604c)": {
+      "section": "452",
+      "pdf_page": 29,
+      "printed_page": "29 of 50"
+    },
+    "453 PDF p. 29: 6.7. Sample Selection and Reproducibility (fdfbba6658fc2042:p29:453:bef98299a3b8)": {
+      "section": "453",
+      "pdf_page": 29,
+      "printed_page": "29 of 50"
+    },
+    "454 PDF p. 29: 6.7. Sample Selection and Reproducibility (fdfbba6658fc2042:p29:454:0b34dd559154)": {
+      "section": "454",
+      "pdf_page": 29,
+      "printed_page": "29 of 50"
+    },
+    "455 PDF p. 29: 6.7. Sample Selection and Reproducibility (fdfbba6658fc2042:p29:455:c0d57d651eae)": {
+      "section": "455",
+      "pdf_page": 29,
+      "printed_page": "29 of 50"
+    },
+    "456 PDF p. 30: 6.7. Sample Selection and Reproducibility (fdfbba6658fc2042:p30:456:cf8ceb0bee0e)": {
+      "section": "456",
+      "pdf_page": 30,
+      "printed_page": "30 of 50"
+    },
+    "457 PDF p. 30: 6.7. Sample Selection and Reproducibility (fdfbba6658fc2042:p30:457:35e5715be95b)": {
+      "section": "457",
+      "pdf_page": 30,
+      "printed_page": "30 of 50"
+    },
+    "458 PDF p. 30: 6.7. Sample Selection and Reproducibility (fdfbba6658fc2042:p30:458:16e052729d1a)": {
+      "section": "458",
+      "pdf_page": 30,
+      "printed_page": "30 of 50"
+    },
+    "459 PDF p. 30: 7. Results (fdfbba6658fc2042:p30:459:eaa7ca656a11)": {
+      "section": "459",
+      "pdf_page": 30,
+      "printed_page": "30 of 50"
+    },
+    "460 PDF p. 30: 7. Results (fdfbba6658fc2042:p30:460:3a02b6c7fda6)": {
+      "section": "460",
+      "pdf_page": 30,
+      "printed_page": "30 of 50"
+    },
+    "461 PDF p. 30: 7. Results (fdfbba6658fc2042:p30:461:5ba27423e271)": {
+      "section": "461",
+      "pdf_page": 30,
+      "printed_page": "30 of 50"
+    },
+    "462 PDF p. 30: 7. Results (fdfbba6658fc2042:p30:462:254a03280f5c)": {
+      "section": "462",
+      "pdf_page": 30,
+      "printed_page": "30 of 50"
+    },
+    "463 PDF p. 30: 7. Results (fdfbba6658fc2042:p30:463:dcad3c7fcc3e)": {
+      "section": "463",
+      "pdf_page": 30,
+      "printed_page": "30 of 50"
+    },
+    "464 PDF p. 30: 7.1. Overall Performance Summary (fdfbba6658fc2042:p30:464:4f1a49e1efb4)": {
+      "section": "464",
+      "pdf_page": 30,
+      "printed_page": "30 of 50"
+    },
+    "465 PDF p. 30: 7.1. Overall Performance Summary (fdfbba6658fc2042:p30:465:3d8515c8e375)": {
+      "section": "465",
+      "pdf_page": 30,
+      "printed_page": "30 of 50"
+    },
+    "466 PDF p. 30: 7.1. Overall Performance Summary (fdfbba6658fc2042:p30:466:a7ae48d8f1cc)": {
+      "section": "466",
+      "pdf_page": 30,
+      "printed_page": "30 of 50"
+    },
+    "467 PDF p. 30: 7.1. Overall Performance Summary (fdfbba6658fc2042:p30:467:9ae662d73bfb)": {
+      "section": "467",
+      "pdf_page": 30,
+      "printed_page": "30 of 50"
+    },
+    "468 PDF p. 30: 7.1. Overall Performance Summary (fdfbba6658fc2042:p30:468:4f353653624d)": {
+      "section": "468",
+      "pdf_page": 30,
+      "printed_page": "30 of 50"
+    },
+    "469 PDF p. 30: 7.1. Overall Performance Summary (fdfbba6658fc2042:p30:469:01a0cf833f94)": {
+      "section": "469",
+      "pdf_page": 30,
+      "printed_page": "30 of 50"
+    },
+    "470 PDF p. 30: 7.1. Overall Performance Summary (fdfbba6658fc2042:p30:470:a6a43cb3b58d)": {
+      "section": "470",
+      "pdf_page": 30,
+      "printed_page": "30 of 50"
+    },
+    "471 PDF p. 30: 7.1. Overall Performance Summary (fdfbba6658fc2042:p30:471:d3d9851c9c26)": {
+      "section": "471",
+      "pdf_page": 30,
+      "printed_page": "30 of 50"
+    },
+    "472 PDF p. 31: 7.1. Overall Performance Summary (fdfbba6658fc2042:p31:472:4e8f8a1ab186)": {
+      "section": "472",
+      "pdf_page": 31,
+      "printed_page": "31 of 50"
+    },
+    "473 PDF p. 31: 7.2. Control Precision with Statistical Validation (fdfbba6658fc2042:p31:473:0ff254e005b7)": {
+      "section": "473",
+      "pdf_page": 31,
+      "printed_page": "31 of 50"
+    },
+    "474 PDF p. 31: 7.2. Control Precision with Statistical Validation (fdfbba6658fc2042:p31:474:5a513e7ac8f0)": {
+      "section": "474",
+      "pdf_page": 31,
+      "printed_page": "31 of 50"
+    },
+    "475 PDF p. 31: 7.2. Control Precision with Statistical Validation (fdfbba6658fc2042:p31:475:bf8e2e3e280e)": {
+      "section": "475",
+      "pdf_page": 31,
+      "printed_page": "31 of 50"
+    },
+    "476 PDF p. 31: 7.2. Control Precision with Statistical Validation (fdfbba6658fc2042:p31:476:e99f994c6c69)": {
+      "section": "476",
+      "pdf_page": 31,
+      "printed_page": "31 of 50"
+    },
+    "477 PDF p. 31: 7.2. Control Precision with Statistical Validation (fdfbba6658fc2042:p31:477:68c4a4ee6c47)": {
+      "section": "477",
+      "pdf_page": 31,
+      "printed_page": "31 of 50"
+    },
+    "478 PDF p. 31: 7.2. Control Precision with Statistical Validation (fdfbba6658fc2042:p31:478:ee585c600baf)": {
+      "section": "478",
+      "pdf_page": 31,
+      "printed_page": "31 of 50"
+    },
+    "479 PDF p. 31: 7.2. Control Precision with Statistical Validation (fdfbba6658fc2042:p31:479:a352db03760d)": {
+      "section": "479",
+      "pdf_page": 31,
+      "printed_page": "31 of 50"
+    },
+    "480 PDF p. 31: 7.2. Control Precision with Statistical Validation (fdfbba6658fc2042:p31:480:713da96cf75e)": {
+      "section": "480",
+      "pdf_page": 31,
+      "printed_page": "31 of 50"
+    },
+    "481 PDF p. 31: 7.2. Control Precision with Statistical Validation (fdfbba6658fc2042:p31:481:3aa4b5d050ce)": {
+      "section": "481",
+      "pdf_page": 31,
+      "printed_page": "31 of 50"
+    },
+    "482 PDF p. 31: 7.2. Control Precision with Statistical Validation (fdfbba6658fc2042:p31:482:3b6f507b9595)": {
+      "section": "482",
+      "pdf_page": 31,
+      "printed_page": "31 of 50"
+    },
+    "483 PDF p. 31: 7.2. Control Precision with Statistical Validation (fdfbba6658fc2042:p31:483:77e5ae62afea)": {
+      "section": "483",
+      "pdf_page": 31,
+      "printed_page": "31 of 50"
+    },
+    "484 PDF p. 31: 7.2. Control Precision with Statistical Validation (fdfbba6658fc2042:p31:484:32e9ab10cc16)": {
+      "section": "484",
+      "pdf_page": 31,
+      "printed_page": "31 of 50"
+    },
+    "485 PDF p. 31: 7.2. Control Precision with Statistical Validation (fdfbba6658fc2042:p31:485:56698afef588)": {
+      "section": "485",
+      "pdf_page": 31,
+      "printed_page": "31 of 50"
+    },
+    "486 PDF p. 31: 7.2. Control Precision with Statistical Validation (fdfbba6658fc2042:p31:486:293120dc04e6)": {
+      "section": "486",
+      "pdf_page": 31,
+      "printed_page": "31 of 50"
+    },
+    "487 PDF p. 31: 7.2. Control Precision with Statistical Validation (fdfbba6658fc2042:p31:487:c19246918907)": {
+      "section": "487",
+      "pdf_page": 31,
+      "printed_page": "31 of 50"
+    },
+    "488 PDF p. 31: 7.3. Detailed Performance Metrics by Circuit (fdfbba6658fc2042:p31:488:5e4efe95a221)": {
+      "section": "488",
+      "pdf_page": 31,
+      "printed_page": "31 of 50"
+    },
+    "489 PDF p. 31: 7.3. Detailed Performance Metrics by Circuit (fdfbba6658fc2042:p31:489:6420403f996e)": {
+      "section": "489",
+      "pdf_page": 31,
+      "printed_page": "31 of 50"
+    },
+    "490 PDF p. 31: 7.3. Detailed Performance Metrics by Circuit (fdfbba6658fc2042:p31:490:cd676e6eeb06)": {
+      "section": "490",
+      "pdf_page": 31,
+      "printed_page": "31 of 50"
+    },
+    "491 PDF p. 31: 7.3. Detailed Performance Metrics by Circuit (fdfbba6658fc2042:p31:491:7bd53069991f)": {
+      "section": "491",
+      "pdf_page": 31,
+      "printed_page": "31 of 50"
+    },
+    "492 PDF p. 31: 7.3. Detailed Performance Metrics by Circuit (fdfbba6658fc2042:p31:492:8eb74ea3e1fb)": {
+      "section": "492",
+      "pdf_page": 31,
+      "printed_page": "31 of 50"
+    },
+    "493 PDF p. 31: 7.3. Detailed Performance Metrics by Circuit (fdfbba6658fc2042:p31:493:fcd51747e44e)": {
+      "section": "493",
+      "pdf_page": 31,
+      "printed_page": "31 of 50"
+    },
+    "494 PDF p. 31: 7.3. Detailed Performance Metrics by Circuit (fdfbba6658fc2042:p31:494:903fce995380)": {
+      "section": "494",
+      "pdf_page": 31,
+      "printed_page": "31 of 50"
+    },
+    "495 PDF p. 31: 7.3. Detailed Performance Metrics by Circuit (fdfbba6658fc2042:p31:495:2a583f77ca07)": {
+      "section": "495",
+      "pdf_page": 31,
+      "printed_page": "31 of 50"
+    },
+    "496 PDF p. 31: 7.3. Detailed Performance Metrics by Circuit (fdfbba6658fc2042:p31:496:d423dd5a7222)": {
+      "section": "496",
+      "pdf_page": 31,
+      "printed_page": "31 of 50"
+    },
+    "497 PDF p. 31: 7.3. Detailed Performance Metrics by Circuit (fdfbba6658fc2042:p31:497:97a58e55ab79)": {
+      "section": "497",
+      "pdf_page": 31,
+      "printed_page": "31 of 50"
+    },
+    "498 PDF p. 31: 7.3. Detailed Performance Metrics by Circuit (fdfbba6658fc2042:p31:498:71e29d2715ee)": {
+      "section": "498",
+      "pdf_page": 31,
+      "printed_page": "31 of 50"
+    },
+    "499 PDF p. 31: 7.3. Detailed Performance Metrics by Circuit (fdfbba6658fc2042:p31:499:b34ad9d6103a)": {
+      "section": "499",
+      "pdf_page": 31,
+      "printed_page": "31 of 50"
+    },
+    "500 PDF p. 31: 7.3. Detailed Performance Metrics by Circuit (fdfbba6658fc2042:p31:500:293ca89e760b)": {
+      "section": "500",
+      "pdf_page": 31,
+      "printed_page": "31 of 50"
+    },
+    "501 PDF p. 31: 7.3. Detailed Performance Metrics by Circuit (fdfbba6658fc2042:p31:501:1643ff91f255)": {
+      "section": "501",
+      "pdf_page": 31,
+      "printed_page": "31 of 50"
+    },
+    "502 PDF p. 31: 7.3. Detailed Performance Metrics by Circuit (fdfbba6658fc2042:p31:502:b25d349e1f87)": {
+      "section": "502",
+      "pdf_page": 31,
+      "printed_page": "31 of 50"
+    },
+    "503 PDF p. 31: 7.3. Detailed Performance Metrics by Circuit (fdfbba6658fc2042:p31:503:570d10b8d3f4)": {
+      "section": "503",
+      "pdf_page": 31,
+      "printed_page": "31 of 50"
+    },
+    "504 PDF p. 32: 7.3. Detailed Performance Metrics by Circuit (fdfbba6658fc2042:p32:504:38c702f1868e)": {
+      "section": "504",
+      "pdf_page": 32,
+      "printed_page": "32 of 50"
+    },
+    "505 PDF p. 32: 7.3. Detailed Performance Metrics by Circuit (fdfbba6658fc2042:p32:505:aef193dcbc01)": {
+      "section": "505",
+      "pdf_page": 32,
+      "printed_page": "32 of 50"
+    },
+    "506 PDF p. 32: 7.3. Detailed Performance Metrics by Circuit (fdfbba6658fc2042:p32:506:d9fae9336994)": {
+      "section": "506",
+      "pdf_page": 32,
+      "printed_page": "32 of 50"
+    },
+    "507 PDF p. 32: 7.3. Detailed Performance Metrics by Circuit (fdfbba6658fc2042:p32:507:678fc943e11f)": {
+      "section": "507",
+      "pdf_page": 32,
+      "printed_page": "32 of 50"
+    },
+    "508 PDF p. 32: 7.3. Detailed Performance Metrics by Circuit (fdfbba6658fc2042:p32:508:66ca75abbaab)": {
+      "section": "508",
+      "pdf_page": 32,
+      "printed_page": "32 of 50"
+    },
+    "509 PDF p. 32: 7.3. Detailed Performance Metrics by Circuit (fdfbba6658fc2042:p32:509:b25d349e1f87)": {
+      "section": "509",
+      "pdf_page": 32,
+      "printed_page": "32 of 50"
+    },
+    "510 PDF p. 32: 7.3. Detailed Performance Metrics by Circuit (fdfbba6658fc2042:p32:510:eb5cdd7f2642)": {
+      "section": "510",
+      "pdf_page": 32,
+      "printed_page": "32 of 50"
+    },
+    "511 PDF p. 32: 7.4. Complexity–Performance Relationship (fdfbba6658fc2042:p32:511:6d3fbb668860)": {
+      "section": "511",
+      "pdf_page": 32,
+      "printed_page": "32 of 50"
+    },
+    "512 PDF p. 32: 7.4. Complexity–Performance Relationship (fdfbba6658fc2042:p32:512:96e93e82ea85)": {
+      "section": "512",
+      "pdf_page": 32,
+      "printed_page": "32 of 50"
+    },
+    "513 PDF p. 32: 7.4. Complexity–Performance Relationship (fdfbba6658fc2042:p32:513:b1b2111f0443)": {
+      "section": "513",
+      "pdf_page": 32,
+      "printed_page": "32 of 50"
+    },
+    "514 PDF p. 32: 7.4. Complexity–Performance Relationship (fdfbba6658fc2042:p32:514:4ea59a074afc)": {
+      "section": "514",
+      "pdf_page": 32,
+      "printed_page": "32 of 50"
+    },
+    "515 PDF p. 32: 7.4. Complexity–Performance Relationship (fdfbba6658fc2042:p32:515:d45f8cb6fa51)": {
+      "section": "515",
+      "pdf_page": 32,
+      "printed_page": "32 of 50"
+    },
+    "516 PDF p. 32: 7.4. Complexity–Performance Relationship (fdfbba6658fc2042:p32:516:d5af7311a18d)": {
+      "section": "516",
+      "pdf_page": 32,
+      "printed_page": "32 of 50"
+    },
+    "517 PDF p. 32: 7.4. Complexity–Performance Relationship (fdfbba6658fc2042:p32:517:3cef9dffb1df)": {
+      "section": "517",
+      "pdf_page": 32,
+      "printed_page": "32 of 50"
+    },
+    "518 PDF p. 32: 7.4. Complexity–Performance Relationship (fdfbba6658fc2042:p32:518:c20e667a1d24)": {
+      "section": "518",
+      "pdf_page": 32,
+      "printed_page": "32 of 50"
+    },
+    "519 PDF p. 32: 7.4. Complexity–Performance Relationship (fdfbba6658fc2042:p32:519:4c0505a58b82)": {
+      "section": "519",
+      "pdf_page": 32,
+      "printed_page": "32 of 50"
+    },
+    "520 PDF p. 32: 7.4. Complexity–Performance Relationship (fdfbba6658fc2042:p32:520:3865a4b2bade)": {
+      "section": "520",
+      "pdf_page": 32,
+      "printed_page": "32 of 50"
+    },
+    "521 PDF p. 32: 7.4. Complexity–Performance Relationship (fdfbba6658fc2042:p32:521:14c246932bd0)": {
+      "section": "521",
+      "pdf_page": 32,
+      "printed_page": "32 of 50"
+    },
+    "522 PDF p. 32: 7.4. Complexity–Performance Relationship (fdfbba6658fc2042:p32:522:a4bef3d463f6)": {
+      "section": "522",
+      "pdf_page": 32,
+      "printed_page": "32 of 50"
+    },
+    "523 PDF p. 33: 7.5. EKF Post-Control Validation (fdfbba6658fc2042:p33:523:d4bd498a566c)": {
+      "section": "523",
+      "pdf_page": 33,
+      "printed_page": "33 of 50"
+    },
+    "524 PDF p. 33: 7.5. EKF Post-Control Validation (fdfbba6658fc2042:p33:524:4181dd12e042)": {
+      "section": "524",
+      "pdf_page": 33,
+      "printed_page": "33 of 50"
+    },
+    "525 PDF p. 33: 7.5. EKF Post-Control Validation (fdfbba6658fc2042:p33:525:5aa4f17980bc)": {
+      "section": "525",
+      "pdf_page": 33,
+      "printed_page": "33 of 50"
+    },
+    "526 PDF p. 33: 7.5. EKF Post-Control Validation (fdfbba6658fc2042:p33:526:1796bcc64217)": {
+      "section": "526",
+      "pdf_page": 33,
+      "printed_page": "33 of 50"
+    },
+    "527 PDF p. 33: 7.5. EKF Post-Control Validation (fdfbba6658fc2042:p33:527:5312a1e28695)": {
+      "section": "527",
+      "pdf_page": 33,
+      "printed_page": "33 of 50"
+    },
+    "528 PDF p. 33: 7.5. EKF Post-Control Validation (fdfbba6658fc2042:p33:528:50202c6e9239)": {
+      "section": "528",
+      "pdf_page": 33,
+      "printed_page": "33 of 50"
+    },
+    "529 PDF p. 33: 7.5. EKF Post-Control Validation (fdfbba6658fc2042:p33:529:6a399f7b17bb)": {
+      "section": "529",
+      "pdf_page": 33,
+      "printed_page": "33 of 50"
+    },
+    "530 PDF p. 33: 7.5. EKF Post-Control Validation (fdfbba6658fc2042:p33:530:1850ddff77ac)": {
+      "section": "530",
+      "pdf_page": 33,
+      "printed_page": "33 of 50"
+    },
+    "531 PDF p. 33: 7.6. Industrial Deployment Implementation (fdfbba6658fc2042:p33:531:badd0d35712b)": {
+      "section": "531",
+      "pdf_page": 33,
+      "printed_page": "33 of 50"
+    },
+    "532 PDF p. 33: 7.6. Industrial Deployment Implementation (fdfbba6658fc2042:p33:532:5cdc1e2fd3b6)": {
+      "section": "532",
+      "pdf_page": 33,
+      "printed_page": "33 of 50"
+    },
+    "533 PDF p. 33: 7.6. Industrial Deployment Implementation (fdfbba6658fc2042:p33:533:66b75d49f178)": {
+      "section": "533",
+      "pdf_page": 33,
+      "printed_page": "33 of 50"
+    },
+    "534 PDF p. 33: 7.6. Industrial Deployment Implementation (fdfbba6658fc2042:p33:534:16aaedd7b8ca)": {
+      "section": "534",
+      "pdf_page": 33,
+      "printed_page": "33 of 50"
+    },
+    "535 PDF p. 33: 7.6. Industrial Deployment Implementation (fdfbba6658fc2042:p33:535:705c91ad3b28)": {
+      "section": "535",
+      "pdf_page": 33,
+      "printed_page": "33 of 50"
+    },
+    "536 PDF p. 33: 7.6. Industrial Deployment Implementation (fdfbba6658fc2042:p33:536:76373ef43743)": {
+      "section": "536",
+      "pdf_page": 33,
+      "printed_page": "33 of 50"
+    },
+    "537 PDF p. 33: 7.6. Industrial Deployment Implementation (fdfbba6658fc2042:p33:537:50e4600d821d)": {
+      "section": "537",
+      "pdf_page": 33,
+      "printed_page": "33 of 50"
+    },
+    "538 PDF p. 34: 7.7. Dynamic Stress-Test Response (fdfbba6658fc2042:p34:538:446f7c2a2ed3)": {
+      "section": "538",
+      "pdf_page": 34,
+      "printed_page": "34 of 50"
+    },
+    "539 PDF p. 34: 7.7. Dynamic Stress-Test Response (fdfbba6658fc2042:p34:539:fea8b9e935e0)": {
+      "section": "539",
+      "pdf_page": 34,
+      "printed_page": "34 of 50"
+    },
+    "540 PDF p. 34: 7.7. Dynamic Stress-Test Response (fdfbba6658fc2042:p34:540:fc66b5196c31)": {
+      "section": "540",
+      "pdf_page": 34,
+      "printed_page": "34 of 50"
+    },
+    "541 PDF p. 34: 7.7. Dynamic Stress-Test Response (fdfbba6658fc2042:p34:541:e883226a1004)": {
+      "section": "541",
+      "pdf_page": 34,
+      "printed_page": "34 of 50"
+    },
+    "542 PDF p. 34: 7.7. Dynamic Stress-Test Response (fdfbba6658fc2042:p34:542:e41923016326)": {
+      "section": "542",
+      "pdf_page": 34,
+      "printed_page": "34 of 50"
+    },
+    "543 PDF p. 34: 7.7. Dynamic Stress-Test Response (fdfbba6658fc2042:p34:543:ea9b80c54147)": {
+      "section": "543",
+      "pdf_page": 34,
+      "printed_page": "34 of 50"
+    },
+    "544 PDF p. 34: 7.7. Dynamic Stress-Test Response (fdfbba6658fc2042:p34:544:c9f87a9f306f)": {
+      "section": "544",
+      "pdf_page": 34,
+      "printed_page": "34 of 50"
+    },
+    "545 PDF p. 34: 7.7. Dynamic Stress-Test Response (fdfbba6658fc2042:p34:545:387f27bf7cfe)": {
+      "section": "545",
+      "pdf_page": 34,
+      "printed_page": "34 of 50"
+    },
+    "546 PDF p. 35: 7.7. Dynamic Stress-Test Response (fdfbba6658fc2042:p35:546:a10add813262)": {
+      "section": "546",
+      "pdf_page": 35,
+      "printed_page": "35 of 50"
+    },
+    "547 PDF p. 35: 7.7. Dynamic Stress-Test Response (fdfbba6658fc2042:p35:547:d076a595fac3)": {
+      "section": "547",
+      "pdf_page": 35,
+      "printed_page": "35 of 50"
+    },
+    "548 PDF p. 35: 7.7. Dynamic Stress-Test Response (fdfbba6658fc2042:p35:548:a756fb14a09c)": {
+      "section": "548",
+      "pdf_page": 35,
+      "printed_page": "35 of 50"
+    },
+    "549 PDF p. 35: 7.7. Dynamic Stress-Test Response (fdfbba6658fc2042:p35:549:138257e30501)": {
+      "section": "549",
+      "pdf_page": 35,
+      "printed_page": "35 of 50"
+    },
+    "550 PDF p. 35: 7.7. Dynamic Stress-Test Response (fdfbba6658fc2042:p35:550:7ec4b565b606)": {
+      "section": "550",
+      "pdf_page": 35,
+      "printed_page": "35 of 50"
+    },
+    "551 PDF p. 35: 7.7. Dynamic Stress-Test Response (fdfbba6658fc2042:p35:551:68fafa09a4dd)": {
+      "section": "551",
+      "pdf_page": 35,
+      "printed_page": "35 of 50"
+    },
+    "552 PDF p. 35: 7.7. Dynamic Stress-Test Response (fdfbba6658fc2042:p35:552:f0787c228afd)": {
+      "section": "552",
+      "pdf_page": 35,
+      "printed_page": "35 of 50"
+    },
+    "553 PDF p. 35: 7.7. Dynamic Stress-Test Response (fdfbba6658fc2042:p35:553:6ed73c11e3de)": {
+      "section": "553",
+      "pdf_page": 35,
+      "printed_page": "35 of 50"
+    },
+    "554 PDF p. 35: 7.7. Dynamic Stress-Test Response (fdfbba6658fc2042:p35:554:bc2f656bee4b)": {
+      "section": "554",
+      "pdf_page": 35,
+      "printed_page": "35 of 50"
+    },
+    "555 PDF p. 36: 7.7. Dynamic Stress-Test Response (fdfbba6658fc2042:p36:555:24a2d2fbfb91)": {
+      "section": "555",
+      "pdf_page": 36,
+      "printed_page": "36 of 50"
+    },
+    "556 PDF p. 36: 7.7. Dynamic Stress-Test Response (fdfbba6658fc2042:p36:556:a99c44f3eef5)": {
+      "section": "556",
+      "pdf_page": 36,
+      "printed_page": "36 of 50"
+    },
+    "557 PDF p. 36: 7.8. Agent Coordination Analysis (fdfbba6658fc2042:p36:557:e58a90ee26f2)": {
+      "section": "557",
+      "pdf_page": 36,
+      "printed_page": "36 of 50"
+    },
+    "558 PDF p. 36: 7.8. Agent Coordination Analysis (fdfbba6658fc2042:p36:558:b727149e5d71)": {
+      "section": "558",
+      "pdf_page": 36,
+      "printed_page": "36 of 50"
+    },
+    "559 PDF p. 36: 7.8. Agent Coordination Analysis (fdfbba6658fc2042:p36:559:51a696ab8e66)": {
+      "section": "559",
+      "pdf_page": 36,
+      "printed_page": "36 of 50"
+    },
+    "560 PDF p. 36: 7.8. Agent Coordination Analysis (fdfbba6658fc2042:p36:560:fa675134bc31)": {
+      "section": "560",
+      "pdf_page": 36,
+      "printed_page": "36 of 50"
+    },
+    "561 PDF p. 36: 7.8. Agent Coordination Analysis (fdfbba6658fc2042:p36:561:c9c3e33c1148)": {
+      "section": "561",
+      "pdf_page": 36,
+      "printed_page": "36 of 50"
+    },
+    "562 PDF p. 37: 7.8. Agent Coordination Analysis (fdfbba6658fc2042:p37:562:050eebf82952)": {
+      "section": "562",
+      "pdf_page": 37,
+      "printed_page": "37 of 50"
+    },
+    "563 PDF p. 37: 7.9. Safety Enforcement Validation (fdfbba6658fc2042:p37:563:40d5d48af995)": {
+      "section": "563",
+      "pdf_page": 37,
+      "printed_page": "37 of 50"
+    },
+    "564 PDF p. 37: 7.9. Safety Enforcement Validation (fdfbba6658fc2042:p37:564:7cb939f103da)": {
+      "section": "564",
+      "pdf_page": 37,
+      "printed_page": "37 of 50"
+    },
+    "565 PDF p. 37: 7.9. Safety Enforcement Validation (fdfbba6658fc2042:p37:565:63fb441b266a)": {
+      "section": "565",
+      "pdf_page": 37,
+      "printed_page": "37 of 50"
+    },
+    "566 PDF p. 37: 7.9. Safety Enforcement Validation (fdfbba6658fc2042:p37:566:f329a1579bfc)": {
+      "section": "566",
+      "pdf_page": 37,
+      "printed_page": "37 of 50"
+    },
+    "567 PDF p. 37: 7.9. Safety Enforcement Validation (fdfbba6658fc2042:p37:567:988fd5ff4508)": {
+      "section": "567",
+      "pdf_page": 37,
+      "printed_page": "37 of 50"
+    },
+    "568 PDF p. 37: 7.9. Safety Enforcement Validation (fdfbba6658fc2042:p37:568:6a7c4e16beb9)": {
+      "section": "568",
+      "pdf_page": 37,
+      "printed_page": "37 of 50"
+    },
+    "569 PDF p. 37: 7.9. Safety Enforcement Validation (fdfbba6658fc2042:p37:569:d9e545f1d516)": {
+      "section": "569",
+      "pdf_page": 37,
+      "printed_page": "37 of 50"
+    },
+    "570 PDF p. 37: 7.9. Safety Enforcement Validation (fdfbba6658fc2042:p37:570:ce45d67c02c0)": {
+      "section": "570",
+      "pdf_page": 37,
+      "printed_page": "37 of 50"
+    },
+    "571 PDF p. 37: 7.9. Safety Enforcement Validation (fdfbba6658fc2042:p37:571:f6f8b94e79ba)": {
+      "section": "571",
+      "pdf_page": 37,
+      "printed_page": "37 of 50"
+    },
+    "572 PDF p. 37: 7.9. Safety Enforcement Validation (fdfbba6658fc2042:p37:572:76833bbc51f3)": {
+      "section": "572",
+      "pdf_page": 37,
+      "printed_page": "37 of 50"
+    },
+    "573 PDF p. 37: 7.9. Safety Enforcement Validation (fdfbba6658fc2042:p37:573:948f9ec94f65)": {
+      "section": "573",
+      "pdf_page": 37,
+      "printed_page": "37 of 50"
+    },
+    "574 PDF p. 37: 7.9. Safety Enforcement Validation (fdfbba6658fc2042:p37:574:593a9240b0e0)": {
+      "section": "574",
+      "pdf_page": 37,
+      "printed_page": "37 of 50"
+    },
+    "575 PDF p. 37: 7.9. Safety Enforcement Validation (fdfbba6658fc2042:p37:575:9fb35c3a8ea1)": {
+      "section": "575",
+      "pdf_page": 37,
+      "printed_page": "37 of 50"
+    },
+    "576 PDF p. 37: 7.10. Positioning Against Conventional Control Approaches (fdfbba6658fc2042:p37:576:a775944b933d)": {
+      "section": "576",
+      "pdf_page": 37,
+      "printed_page": "37 of 50"
+    },
+    "577 PDF p. 37: 1. Sensor-lean operation: Conventional feedback control fundamentally requires real- (fdfbba6658fc2042:p37:577:2611de368797)": {
+      "section": "577",
+      "pdf_page": 37,
+      "printed_page": "37 of 50"
+    },
+    "578 PDF p. 37: 1. Sensor-lean operation: Conventional feedback control fundamentally requires real- (fdfbba6658fc2042:p37:578:c690eee61f50)": {
+      "section": "578",
+      "pdf_page": 37,
+      "printed_page": "37 of 50"
+    },
+    "579 PDF p. 37: 1. Sensor-lean operation: Conventional feedback control fundamentally requires real- (fdfbba6658fc2042:p37:579:c8c007cf3899)": {
+      "section": "579",
+      "pdf_page": 37,
+      "printed_page": "37 of 50"
+    },
+    "580 PDF p. 37: 2. Cross-configuration transferability: Conventional controllers require circuit- (fdfbba6658fc2042:p37:580:88b88b5645c9)": {
+      "section": "580",
+      "pdf_page": 37,
+      "printed_page": "37 of 50"
+    },
+    "581 PDF p. 37: 2. Cross-configuration transferability: Conventional controllers require circuit- (fdfbba6658fc2042:p37:581:b0c53925b24e)": {
+      "section": "581",
+      "pdf_page": 37,
+      "printed_page": "37 of 50"
+    },
+    "582 PDF p. 37: 2. Cross-configuration transferability: Conventional controllers require circuit- (fdfbba6658fc2042:p37:582:40c46b8034cd)": {
+      "section": "582",
+      "pdf_page": 37,
+      "printed_page": "37 of 50"
+    },
+    "583 PDF p. 37: 3. Performance context: Achieved control precision (CV: 2.9–5.3%) substan- (fdfbba6658fc2042:p37:583:647ed52d98e0)": {
+      "section": "583",
+      "pdf_page": 37,
+      "printed_page": "37 of 50"
+    },
+    "584 PDF p. 37: 3. Performance context: Achieved control precision (CV: 2.9–5.3%) substan- (fdfbba6658fc2042:p37:584:c76902354b6c)": {
+      "section": "584",
+      "pdf_page": 37,
+      "printed_page": "37 of 50"
+    },
+    "585 PDF p. 37: 3. Performance context: Achieved control precision (CV: 2.9–5.3%) substan- (fdfbba6658fc2042:p37:585:c6c763abddda)": {
+      "section": "585",
+      "pdf_page": 37,
+      "printed_page": "37 of 50"
+    },
+    "586 PDF p. 37: 4. Model-free adaptive control: CIP hydraulic dynamics exhibit strong nonlinearities (fdfbba6658fc2042:p37:586:210c4c666bb3)": {
+      "section": "586",
+      "pdf_page": 37,
+      "printed_page": "37 of 50"
+    },
+    "587 PDF p. 38: 4. Model-free adaptive control: CIP hydraulic dynamics exhibit strong nonlinearities (fdfbba6658fc2042:p38:587:2260b0908c8d)": {
+      "section": "587",
+      "pdf_page": 38,
+      "printed_page": "38 of 50"
+    },
+    "588 PDF p. 38: 4. Model-free adaptive control: CIP hydraulic dynamics exhibit strong nonlinearities (fdfbba6658fc2042:p38:588:04ba4cbd41f9)": {
+      "section": "588",
+      "pdf_page": 38,
+      "printed_page": "38 of 50"
+    },
+    "589 PDF p. 38: 4. Model-free adaptive control: CIP hydraulic dynamics exhibit strong nonlinearities (fdfbba6658fc2042:p38:589:9d9f9aeabe50)": {
+      "section": "589",
+      "pdf_page": 38,
+      "printed_page": "38 of 50"
+    },
+    "590 PDF p. 38: 4. Model-free adaptive control: CIP hydraulic dynamics exhibit strong nonlinearities (fdfbba6658fc2042:p38:590:645eed67370b)": {
+      "section": "590",
+      "pdf_page": 38,
+      "printed_page": "38 of 50"
+    },
+    "591 PDF p. 38: 4. Model-free adaptive control: CIP hydraulic dynamics exhibit strong nonlinearities (fdfbba6658fc2042:p38:591:4971e8d9eb69)": {
+      "section": "591",
+      "pdf_page": 38,
+      "printed_page": "38 of 50"
+    },
+    "592 PDF p. 38: 4. Model-free adaptive control: CIP hydraulic dynamics exhibit strong nonlinearities (fdfbba6658fc2042:p38:592:22cdcd8c59fe)": {
+      "section": "592",
+      "pdf_page": 38,
+      "printed_page": "38 of 50"
+    },
+    "593 PDF p. 38: 8. Discussion (fdfbba6658fc2042:p38:593:b20545f047dd)": {
+      "section": "593",
+      "pdf_page": 38,
+      "printed_page": "38 of 50"
+    },
+    "594 PDF p. 38: 8.1. Performance Validation Against Industrial Standards (fdfbba6658fc2042:p38:594:ecbbebad1ba4)": {
+      "section": "594",
+      "pdf_page": 38,
+      "printed_page": "38 of 50"
+    },
+    "595 PDF p. 39: 8.1. Performance Validation Against Industrial Standards (fdfbba6658fc2042:p39:595:165bc1007a23)": {
+      "section": "595",
+      "pdf_page": 39,
+      "printed_page": "39 of 50"
+    },
+    "596 PDF p. 39: 8.2. Sensor-Lean Operation Viability (fdfbba6658fc2042:p39:596:6c31b3549eef)": {
+      "section": "596",
+      "pdf_page": 39,
+      "printed_page": "39 of 50"
+    },
+    "597 PDF p. 39: 8.3. Complexity–Performance Scalability (fdfbba6658fc2042:p39:597:183ae50f0b92)": {
+      "section": "597",
+      "pdf_page": 39,
+      "printed_page": "39 of 50"
+    },
+    "598 PDF p. 39: 8.3. Complexity–Performance Scalability (fdfbba6658fc2042:p39:598:5fcd00ad3e7c)": {
+      "section": "598",
+      "pdf_page": 39,
+      "printed_page": "39 of 50"
+    },
+    "599 PDF p. 39: 8.3. Complexity–Performance Scalability (fdfbba6658fc2042:p39:599:db074a9844a6)": {
+      "section": "599",
+      "pdf_page": 39,
+      "printed_page": "39 of 50"
+    },
+    "600 PDF p. 39: 8.3. Complexity–Performance Scalability (fdfbba6658fc2042:p39:600:a2b0d7786313)": {
+      "section": "600",
+      "pdf_page": 39,
+      "printed_page": "39 of 50"
+    },
+    "601 PDF p. 39: 8.3. Complexity–Performance Scalability (fdfbba6658fc2042:p39:601:653767bc64a2)": {
+      "section": "601",
+      "pdf_page": 39,
+      "printed_page": "39 of 50"
+    },
+    "602 PDF p. 39: 8.4. Plant-Wide Generalization (fdfbba6658fc2042:p39:602:20186affecfd)": {
+      "section": "602",
+      "pdf_page": 39,
+      "printed_page": "39 of 50"
+    },
+    "603 PDF p. 39: 8.5. Learned Multi-Agent Coordination (fdfbba6658fc2042:p39:603:f18fd84856a0)": {
+      "section": "603",
+      "pdf_page": 39,
+      "printed_page": "39 of 50"
+    },
+    "604 PDF p. 39: 8.5. Learned Multi-Agent Coordination (fdfbba6658fc2042:p39:604:5e7d39e11764)": {
+      "section": "604",
+      "pdf_page": 39,
+      "printed_page": "39 of 50"
+    },
+    "605 PDF p. 39: 8.5. Learned Multi-Agent Coordination (fdfbba6658fc2042:p39:605:9e3430ab4920)": {
+      "section": "605",
+      "pdf_page": 39,
+      "printed_page": "39 of 50"
+    },
+    "606 PDF p. 39: 8.6. Reproducibility and Policy Determinism (fdfbba6658fc2042:p39:606:7d812be3f383)": {
+      "section": "606",
+      "pdf_page": 39,
+      "printed_page": "39 of 50"
+    },
+    "607 PDF p. 39: 8.6. Reproducibility and Policy Determinism (fdfbba6658fc2042:p39:607:6b80a4c86110)": {
+      "section": "607",
+      "pdf_page": 39,
+      "printed_page": "39 of 50"
+    },
+    "608 PDF p. 39: 8.6. Reproducibility and Policy Determinism (fdfbba6658fc2042:p39:608:3af6156d6f1a)": {
+      "section": "608",
+      "pdf_page": 39,
+      "printed_page": "39 of 50"
+    },
+    "609 PDF p. 39: 8.6. Reproducibility and Policy Determinism (fdfbba6658fc2042:p39:609:44d0e7234098)": {
+      "section": "609",
+      "pdf_page": 39,
+      "printed_page": "39 of 50"
+    },
+    "610 PDF p. 39: 8.6. Reproducibility and Policy Determinism (fdfbba6658fc2042:p39:610:edf79482582a)": {
+      "section": "610",
+      "pdf_page": 39,
+      "printed_page": "39 of 50"
+    },
+    "611 PDF p. 39: 8.6. Reproducibility and Policy Determinism (fdfbba6658fc2042:p39:611:85f8e3466d0d)": {
+      "section": "611",
+      "pdf_page": 39,
+      "printed_page": "39 of 50"
+    },
+    "612 PDF p. 39: 8.6. Reproducibility and Policy Determinism (fdfbba6658fc2042:p39:612:ed664ccbaa90)": {
+      "section": "612",
+      "pdf_page": 39,
+      "printed_page": "39 of 50"
+    },
+    "613 PDF p. 39: 1. Predictable performance: Operators reliably predict control behavior under specified (fdfbba6658fc2042:p39:613:05f9b9f98992)": {
+      "section": "613",
+      "pdf_page": 39,
+      "printed_page": "39 of 50"
+    },
+    "614 PDF p. 40: 2. Regulatory compliance: Consistent execution supports FDA 21 CFR Part 11 require- (fdfbba6658fc2042:p40:614:a47d42c1190b)": {
+      "section": "614",
+      "pdf_page": 40,
+      "printed_page": "40 of 50"
+    },
+    "615 PDF p. 40: 3. Commissioning efficiency: Single validation campaign per configuration suffices to (fdfbba6658fc2042:p40:615:3608075e3712)": {
+      "section": "615",
+      "pdf_page": 40,
+      "printed_page": "40 of 50"
+    },
+    "616 PDF p. 40: 4. Fault detection sensitivity: Deviations from established baselines reliably indi- (fdfbba6658fc2042:p40:616:fb5cbb197bb8)": {
+      "section": "616",
+      "pdf_page": 40,
+      "printed_page": "40 of 50"
+    },
+    "617 PDF p. 40: 8.7. Positioning Against Conventional Control (fdfbba6658fc2042:p40:617:eddaeb65fa4b)": {
+      "section": "617",
+      "pdf_page": 40,
+      "printed_page": "40 of 50"
+    },
+    "618 PDF p. 40: 1. Sensor-lean operation: Conventional feedback control fundamentally requires real- (fdfbba6658fc2042:p40:618:f867bd6b3787)": {
+      "section": "618",
+      "pdf_page": 40,
+      "printed_page": "40 of 50"
+    },
+    "619 PDF p. 40: 1. Sensor-lean operation: Conventional feedback control fundamentally requires real- (fdfbba6658fc2042:p40:619:52577b12f2e9)": {
+      "section": "619",
+      "pdf_page": 40,
+      "printed_page": "40 of 50"
+    },
+    "620 PDF p. 40: 1. Sensor-lean operation: Conventional feedback control fundamentally requires real- (fdfbba6658fc2042:p40:620:760daeb689f8)": {
+      "section": "620",
+      "pdf_page": 40,
+      "printed_page": "40 of 50"
+    },
+    "621 PDF p. 40: 1. Sensor-lean operation: Conventional feedback control fundamentally requires real- (fdfbba6658fc2042:p40:621:37034a13cf4c)": {
+      "section": "621",
+      "pdf_page": 40,
+      "printed_page": "40 of 50"
+    },
+    "622 PDF p. 40: 1. Sensor-lean operation: Conventional feedback control fundamentally requires real- (fdfbba6658fc2042:p40:622:c8c007cf3899)": {
+      "section": "622",
+      "pdf_page": 40,
+      "printed_page": "40 of 50"
+    },
+    "623 PDF p. 40: 2. Cross-configuration transferability: Conventional controllers require circuit- (fdfbba6658fc2042:p40:623:4b0a29e99e1a)": {
+      "section": "623",
+      "pdf_page": 40,
+      "printed_page": "40 of 50"
+    },
+    "624 PDF p. 40: 2. Cross-configuration transferability: Conventional controllers require circuit- (fdfbba6658fc2042:p40:624:abbd76de46e7)": {
+      "section": "624",
+      "pdf_page": 40,
+      "printed_page": "40 of 50"
+    },
+    "625 PDF p. 40: 2. Cross-configuration transferability: Conventional controllers require circuit- (fdfbba6658fc2042:p40:625:667487560734)": {
+      "section": "625",
+      "pdf_page": 40,
+      "printed_page": "40 of 50"
+    },
+    "626 PDF p. 40: 3. Nonlinear dynamics and coupling: The bilinear cross-coupling terms in hydraulic (fdfbba6658fc2042:p40:626:04594e962483)": {
+      "section": "626",
+      "pdf_page": 40,
+      "printed_page": "40 of 50"
+    },
+    "627 PDF p. 40: 4. Safety under uncertainty: Conventional control achieves safety through conserva- (fdfbba6658fc2042:p40:627:0245e69dd214)": {
+      "section": "627",
+      "pdf_page": 40,
+      "printed_page": "40 of 50"
+    },
+    "628 PDF p. 40: 5. Performance context: The achieved control precision (CV: 2.9–5.3%) substantially ex- (fdfbba6658fc2042:p40:628:aabab361bfb9)": {
+      "section": "628",
+      "pdf_page": 40,
+      "printed_page": "40 of 50"
+    },
+    "629 PDF p. 41: 5. Performance context: The achieved control precision (CV: 2.9–5.3%) substantially ex- (fdfbba6658fc2042:p41:629:1f3ab9cb3cb8)": {
+      "section": "629",
+      "pdf_page": 41,
+      "printed_page": "41 of 50"
+    },
+    "630 PDF p. 41: 5. Performance context: The achieved control precision (CV: 2.9–5.3%) substantially ex- (fdfbba6658fc2042:p41:630:f0b43f6af169)": {
+      "section": "630",
+      "pdf_page": 41,
+      "printed_page": "41 of 50"
+    },
+    "631 PDF p. 41: 8.8. Production Deployment Status (fdfbba6658fc2042:p41:631:d4f46cb3eccf)": {
+      "section": "631",
+      "pdf_page": 41,
+      "printed_page": "41 of 50"
+    },
+    "632 PDF p. 41: 8.8. Production Deployment Status (fdfbba6658fc2042:p41:632:38897a5e5f47)": {
+      "section": "632",
+      "pdf_page": 41,
+      "printed_page": "41 of 50"
+    },
+    "633 PDF p. 41: 8.8. Production Deployment Status (fdfbba6658fc2042:p41:633:893e3afb9e45)": {
+      "section": "633",
+      "pdf_page": 41,
+      "printed_page": "41 of 50"
+    },
+    "634 PDF p. 41: 8.8. Production Deployment Status (fdfbba6658fc2042:p41:634:57bd585a3741)": {
+      "section": "634",
+      "pdf_page": 41,
+      "printed_page": "41 of 50"
+    },
+    "635 PDF p. 41: 8.8. Production Deployment Status (fdfbba6658fc2042:p41:635:af6c4826c670)": {
+      "section": "635",
+      "pdf_page": 41,
+      "printed_page": "41 of 50"
+    },
+    "636 PDF p. 41: 8.8. Production Deployment Status (fdfbba6658fc2042:p41:636:cec98a5d4840)": {
+      "section": "636",
+      "pdf_page": 41,
+      "printed_page": "41 of 50"
+    },
+    "637 PDF p. 41: 8.8. Production Deployment Status (fdfbba6658fc2042:p41:637:db81f7443928)": {
+      "section": "637",
+      "pdf_page": 41,
+      "printed_page": "41 of 50"
+    },
+    "638 PDF p. 41: 8.9. Transferability to Other Industrial Domains (fdfbba6658fc2042:p41:638:b8cc896e7471)": {
+      "section": "638",
+      "pdf_page": 41,
+      "printed_page": "41 of 50"
+    },
+    "639 PDF p. 42: 8.9. Transferability to Other Industrial Domains (fdfbba6658fc2042:p42:639:aee6b088afdc)": {
+      "section": "639",
+      "pdf_page": 42,
+      "printed_page": "42 of 50"
+    },
+    "640 PDF p. 42: 9. Conclusions (fdfbba6658fc2042:p42:640:d635d43d5bda)": {
+      "section": "640",
+      "pdf_page": 42,
+      "printed_page": "42 of 50"
+    },
+    "641 PDF p. 42: 9.1. Validated Achievements and Industrial Readiness (fdfbba6658fc2042:p42:641:46579b690cff)": {
+      "section": "641",
+      "pdf_page": 42,
+      "printed_page": "42 of 50"
+    },
+    "642 PDF p. 42: 9.1. Validated Achievements and Industrial Readiness (fdfbba6658fc2042:p42:642:8156a98604a3)": {
+      "section": "642",
+      "pdf_page": 42,
+      "printed_page": "42 of 50"
+    },
+    "643 PDF p. 42: 9.1. Validated Achievements and Industrial Readiness (fdfbba6658fc2042:p42:643:666995db242e)": {
+      "section": "643",
+      "pdf_page": 42,
+      "printed_page": "42 of 50"
+    },
+    "644 PDF p. 42: 9.1. Validated Achievements and Industrial Readiness (fdfbba6658fc2042:p42:644:acfff6a13842)": {
+      "section": "644",
+      "pdf_page": 42,
+      "printed_page": "42 of 50"
+    },
+    "645 PDF p. 42: 9.1. Validated Achievements and Industrial Readiness (fdfbba6658fc2042:p42:645:5f2ead5d6fae)": {
+      "section": "645",
+      "pdf_page": 42,
+      "printed_page": "42 of 50"
+    },
+    "646 PDF p. 42: 9.1. Validated Achievements and Industrial Readiness (fdfbba6658fc2042:p42:646:d1587797d1ef)": {
+      "section": "646",
+      "pdf_page": 42,
+      "printed_page": "42 of 50"
+    },
+    "647 PDF p. 42: 9.1. Validated Achievements and Industrial Readiness (fdfbba6658fc2042:p42:647:62b920810aab)": {
+      "section": "647",
+      "pdf_page": 42,
+      "printed_page": "42 of 50"
+    },
+    "648 PDF p. 42: 9.1. Validated Achievements and Industrial Readiness (fdfbba6658fc2042:p42:648:91b7da8460e2)": {
+      "section": "648",
+      "pdf_page": 42,
+      "printed_page": "42 of 50"
+    },
+    "649 PDF p. 42: 9.1. Validated Achievements and Industrial Readiness (fdfbba6658fc2042:p42:649:4b10a226ddcf)": {
+      "section": "649",
+      "pdf_page": 42,
+      "printed_page": "42 of 50"
+    },
+    "650 PDF p. 42: 9.1. Validated Achievements and Industrial Readiness (fdfbba6658fc2042:p42:650:3a7d3f5e6d0d)": {
+      "section": "650",
+      "pdf_page": 42,
+      "printed_page": "42 of 50"
+    },
+    "651 PDF p. 43: 9.1. Validated Achievements and Industrial Readiness (fdfbba6658fc2042:p43:651:2a0912ddb90a)": {
+      "section": "651",
+      "pdf_page": 43,
+      "printed_page": "43 of 50"
+    },
+    "652 PDF p. 43: 9.2. Industrial Impact (fdfbba6658fc2042:p43:652:c95b22cc4251)": {
+      "section": "652",
+      "pdf_page": 43,
+      "printed_page": "43 of 50"
+    },
+    "653 PDF p. 43: 9.2. Industrial Impact (fdfbba6658fc2042:p43:653:b072ad9a2ba4)": {
+      "section": "653",
+      "pdf_page": 43,
+      "printed_page": "43 of 50"
+    },
+    "654 PDF p. 43: 9.2. Industrial Impact (fdfbba6658fc2042:p43:654:b8821e9c1559)": {
+      "section": "654",
+      "pdf_page": 43,
+      "printed_page": "43 of 50"
+    },
+    "655 PDF p. 43: 9.3. Architectural Advantages (fdfbba6658fc2042:p43:655:bba7baa4709b)": {
+      "section": "655",
+      "pdf_page": 43,
+      "printed_page": "43 of 50"
+    },
+    "656 PDF p. 43: 9.3. Architectural Advantages (fdfbba6658fc2042:p43:656:162637b2e05f)": {
+      "section": "656",
+      "pdf_page": 43,
+      "printed_page": "43 of 50"
+    },
+    "657 PDF p. 43: 9.4. Limitations and Future Research Directions (fdfbba6658fc2042:p43:657:4403410af970)": {
+      "section": "657",
+      "pdf_page": 43,
+      "printed_page": "43 of 50"
+    },
+    "658 PDF p. 43: 9.4.1. Domain Transferability and Generalization (fdfbba6658fc2042:p43:658:28cf78f5f999)": {
+      "section": "658",
+      "pdf_page": 43,
+      "printed_page": "43 of 50"
+    },
+    "659 PDF p. 44: 9.4.1. Domain Transferability and Generalization (fdfbba6658fc2042:p44:659:c42f495ab9db)": {
+      "section": "659",
+      "pdf_page": 44,
+      "printed_page": "44 of 50"
+    },
+    "660 PDF p. 44: 9.4.2. Multi-Agent Scalability (fdfbba6658fc2042:p44:660:0108b376e35a)": {
+      "section": "660",
+      "pdf_page": 44,
+      "printed_page": "44 of 50"
+    },
+    "661 PDF p. 44: 9.4.2. Multi-Agent Scalability (fdfbba6658fc2042:p44:661:0a1eaaee6960)": {
+      "section": "661",
+      "pdf_page": 44,
+      "printed_page": "44 of 50"
+    },
+    "662 PDF p. 44: 9.4.2. Multi-Agent Scalability (fdfbba6658fc2042:p44:662:fa04cc30a3a7)": {
+      "section": "662",
+      "pdf_page": 44,
+      "printed_page": "44 of 50"
+    },
+    "663 PDF p. 44: 9.4.3. Long-Term Adaptation and Monitoring (fdfbba6658fc2042:p44:663:d683484433de)": {
+      "section": "663",
+      "pdf_page": 44,
+      "printed_page": "44 of 50"
+    },
+    "664 PDF p. 44: 9.4.3. Long-Term Adaptation and Monitoring (fdfbba6658fc2042:p44:664:0f248d593120)": {
+      "section": "664",
+      "pdf_page": 44,
+      "printed_page": "44 of 50"
+    },
+    "665 PDF p. 44: 9.4.3. Long-Term Adaptation and Monitoring (fdfbba6658fc2042:p44:665:ff3e64089a4d)": {
+      "section": "665",
+      "pdf_page": 44,
+      "printed_page": "44 of 50"
+    },
+    "666 PDF p. 44: 9.4.3. Long-Term Adaptation and Monitoring (fdfbba6658fc2042:p44:666:7c5f4c4a959f)": {
+      "section": "666",
+      "pdf_page": 44,
+      "printed_page": "44 of 50"
+    },
+    "667 PDF p. 44: 9.4.3. Long-Term Adaptation and Monitoring (fdfbba6658fc2042:p44:667:ed9d0fb002ef)": {
+      "section": "667",
+      "pdf_page": 44,
+      "printed_page": "44 of 50"
+    },
+    "668 PDF p. 44: 9.4.3. Long-Term Adaptation and Monitoring (fdfbba6658fc2042:p44:668:ae3c56b4a1c5)": {
+      "section": "668",
+      "pdf_page": 44,
+      "printed_page": "44 of 50"
+    },
+    "669 PDF p. 44: 9.4.3. Long-Term Adaptation and Monitoring (fdfbba6658fc2042:p44:669:19d4c245b895)": {
+      "section": "669",
+      "pdf_page": 44,
+      "printed_page": "44 of 50"
+    },
+    "670 PDF p. 44: 9.4.3. Long-Term Adaptation and Monitoring (fdfbba6658fc2042:p44:670:676eb78a9f8c)": {
+      "section": "670",
+      "pdf_page": 44,
+      "printed_page": "44 of 50"
+    },
+    "671 PDF p. 45: 9.4.3. Long-Term Adaptation and Monitoring (fdfbba6658fc2042:p45:671:df968f8fcaf2)": {
+      "section": "671",
+      "pdf_page": 45,
+      "printed_page": "45 of 50"
+    },
+    "672 PDF p. 45: 9.4.4. Explainability and Operator Trust (fdfbba6658fc2042:p45:672:2a2e1621f34e)": {
+      "section": "672",
+      "pdf_page": 45,
+      "printed_page": "45 of 50"
+    },
+    "673 PDF p. 45: 9.4.5. Formal Safety Verification (fdfbba6658fc2042:p45:673:ac47e910d1a3)": {
+      "section": "673",
+      "pdf_page": 45,
+      "printed_page": "45 of 50"
+    },
+    "674 PDF p. 46: 9.4.5. Formal Safety Verification (fdfbba6658fc2042:p46:674:1c1832bb96b2)": {
+      "section": "674",
+      "pdf_page": 46,
+      "printed_page": "46 of 50"
+    },
+    "675 PDF p. 46: 9.4.6. Economic and Lifecycle Analysis (fdfbba6658fc2042:p46:675:a241c258d8bd)": {
+      "section": "675",
+      "pdf_page": 46,
+      "printed_page": "46 of 50"
+    },
+    "676 PDF p. 46: 9.4.6. Economic and Lifecycle Analysis (fdfbba6658fc2042:p46:676:159692cf1f39)": {
+      "section": "676",
+      "pdf_page": 46,
+      "printed_page": "46 of 50"
+    },
+    "677 PDF p. 46: 9.4.6. Economic and Lifecycle Analysis (fdfbba6658fc2042:p46:677:f370fb400b81)": {
+      "section": "677",
+      "pdf_page": 46,
+      "printed_page": "46 of 50"
+    },
+    "678 PDF p. 46: 9.4.7. Simulation Fidelity Enhancement (fdfbba6658fc2042:p46:678:5ac9bdc522dd)": {
+      "section": "678",
+      "pdf_page": 46,
+      "printed_page": "46 of 50"
+    },
+    "679 PDF p. 46: 9.5. Broader Implications (fdfbba6658fc2042:p46:679:a154948b5f47)": {
+      "section": "679",
+      "pdf_page": 46,
+      "printed_page": "46 of 50"
+    },
+    "680 PDF p. 47: 9.5. Broader Implications (fdfbba6658fc2042:p47:680:64a76f0638d0)": {
+      "section": "680",
+      "pdf_page": 47,
+      "printed_page": "47 of 50"
+    },
+    "681 PDF p. 47: 9.6. Final Remarks (fdfbba6658fc2042:p47:681:85e4454b587f)": {
+      "section": "681",
+      "pdf_page": 47,
+      "printed_page": "47 of 50"
+    },
+    "682 PDF p. 47: 9.6. Final Remarks (fdfbba6658fc2042:p47:682:233dceef26e1)": {
+      "section": "682",
+      "pdf_page": 47,
+      "printed_page": "47 of 50"
+    },
+    "683 PDF p. 48: 9.6. Final Remarks (fdfbba6658fc2042:p48:683:60b854818464)": {
+      "section": "683",
+      "pdf_page": 48,
+      "printed_page": "48 of 50"
+    }
+  },
+  "bibliography": {
+    "doi": "10.3390/technologies14010044",
+    "source_id": "sha256:fdfbba6658fc204297f9752ad7a7f0ea17697c9ef756a84ddc8e5b40541506aa",
+    "title": "Safety-Aware Multi-Agent Deep Reinforcement Learning for Adaptive Fault-Tolerant Control in Sensor-Lean Industrial Systems: Validation in Beverage CIP",
+    "authors": [
+      "Apolinar González-Potes",
+      "Ramón A. Félix-Cuadras",
+      "Luis J. Mena",
+      "Vanessa G. Félix",
+      "Rafael Martínez-Peláez",
+      "Rodolfo Ostos",
+      "Pablo Velarde-Alvarado",
+      "Alberto Ochoa-Brust"
+    ],
+    "year": 2026,
+    "publisher": "MDPI",
+    "venue": "Not established",
+    "license": "CC-BY-version-unspecified",
+    "registry_endpoint": "",
+    "verified_at": "2026-12-22T07:23:08.660035+00:00",
+    "acceptance_policy": "local_research",
+    "verification_scope": "Audit core metadata matched to local PDF; license and registry not evaluated"
+  },
+  "modification_notice": "Front matter, reference section and trailing matter, repeated margins and extraction noise removed; whitespace/Unicode normalized; page-bounded chunks. Not technical approval.",
+  "content_type": "local_research_source_text"
+}

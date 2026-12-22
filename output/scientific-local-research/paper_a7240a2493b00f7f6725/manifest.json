@@ -1,0 +1,1687 @@
+{
+  "slug": "paper_a7240a2493b00f7f6725",
+  "title": "Data-Driven Condition Monitoring of a Hydraulic Press Using Supervised Learning and Neural Networks",
+  "scope": "general",
+  "manufacturer": "Not applicable: scientific research, not manufacturer documentation",
+  "publisher": "MDPI",
+  "source_host": "doi.org (resolver; original download host not established)",
+  "document_number": "10.3390/en15176217",
+  "revision": "Not stated: source identified by DOI or SHA-256",
+  "url": "https://doi.org/10.3390/en15176217",
+  "source_sha256": "8e30002be94483506ef4921a7a4c410468e8601d85850ad45dfac6f35c92897d",
+  "rights_status": "local_research_unverified",
+  "applicability": [],
+  "bibliography": {
+    "doi": "10.3390/en15176217",
+    "source_id": "sha256:8e30002be94483506ef4921a7a4c410468e8601d85850ad45dfac6f35c92897d",
+    "title": "Data-Driven Condition Monitoring of a Hydraulic Press Using Supervised Learning and Neural Networks",
+    "authors": [
+      "Faried Makansi",
+      "Katharina Schmitz"
+    ],
+    "year": 2022,
+    "publisher": "MDPI",
+    "venue": "Energies",
+    "license": "CC-BY-4.0",
+    "registry_endpoint": "",
+    "verified_at": "2026-12-22T07:19:17.776023+00:00",
+    "acceptance_policy": "local_research",
+    "verification_scope": "Audit core metadata matched to local PDF; license and registry not evaluated"
+  },
+  "content_type": "local_research_source_text",
+  "modification_notice": "Front matter, reference section and trailing matter, repeated margins and extraction noise removed; whitespace/Unicode normalized; page-bounded chunks. Not technical approval.",
+  "sections": [
+    {
+      "section": "1",
+      "heading": "PDF p. 1: Abstract (8e30002be9448350:p1:1:52654fbc6381)",
+      "pdf_page": 1,
+      "printed_page": "not detected; PDF p. 1",
+      "summary": "Abstract: The automated evaluation of machine conditions is key for efficient maintenance planning. Data-driven methods have proven to enable the automated mapping of complex patterns in sensor data to the health state of a system. However, generalizable approaches for the development of such solutions in the framework of industrial applications are not established yet. In this contribution, a procedure is presented for the development of data-driven condition monitoring solutions for industrial hydraulics using supervised learning and neural networks. The proposed method involves feature extraction as well as feature selection and is applied on simulated data of a hydraulic press. Different steps of the development process are investigated regarding the design options and their efficacy in fault classification tasks. High classification accuracies could be achieved with the presented approach, whereas different faults are shown to require different configurations of the classification models. Keywords: condition monitoring; fault detection and diagnosis; industrial hydraulics; hydraulic press; supervised learning; neural networks; feature extraction; feature selection"
+    },
+    {
+      "section": "2",
+      "heading": "PDF p. 1: 1. Introduction (8e30002be9448350:p1:2:01e25a55b54b)",
+      "pdf_page": 1,
+      "printed_page": "not detected; PDF p. 1",
+      "summary": "1. Introduction Over the lifetime of an industrial machine, wear and tear of various components of the system is inevitable. Especially in applications that involve the transmission of high power under rough conditions, as typically present in hydraulics, the health state of machine elements will degrade over time. In order to maintain high machine availability and process quality, maintenance actions are required. However, the task of planning maintenance actions can be challenging for machine operators when a balance must be met between premature downtimes due to maintenance work and downtimes due to decreased process quality or machine damage. To plan maintenance periods efficiently and detect looming failures at an early stage, methods of condition monitoring can be applied. The objective of condition monitoring is to obtain an estimate of the current machine health status through the automated evaluation of operation data gathered from a machine [1]. In the field of hydraulics, different approaches for condition monitoring have been investigated. Solutions studied and suggested in the literature range from rule-based sys- tems to model-based approaches, to purely data-driven approaches [2,3]. Most recently, the increasing integration of measurement technology and information technology in industrial products [4] turned the focus to another group of methods, the data-driven approaches. These methods, often summarized by the term machine learning, aim to algorithmically"
+    },
+    {
+      "section": "3",
+      "heading": "PDF p. 1: 1. Introduction (8e30002be9448350:p1:3:6daf5ac111f7)",
+      "pdf_page": 1,
+      "printed_page": "not detected; PDF p. 1",
+      "summary": "extract a model from data, which maps patterns in recorded data to corresponding machine health statuses. In the case of methods of supervised learning, the health state of a machine can be determined based on the algorithmic processing of observed sets of sensor and control signals [5]. Moreover, given the labeling of the data, the cause of deviating machine behavior can even be traced down to faults in the components of the system. However, challenges in the application of data-driven approaches for condition mon- itoring still exist. One major issue is the lack of methods for the general and generic Energies 2022, 15, 6217. https://doi.org/10.3390/en15176217 https://www.mdpi.com/journal/energies"
+    },
+    {
+      "section": "4",
+      "heading": "PDF p. 2: 1. Introduction (8e30002be9448350:p2:4:a4cc7392cf71)",
+      "pdf_page": 2,
+      "printed_page": "2 of 19",
+      "summary": "development of data-driven solutions. Another challenge is the requirement of com- prehensive data. To obtain robust models, the training data used should cover a broad range of possible operating scenarios and machine configurations. Additionally, machine learning-based approaches are regarded as black-box models, which hardly provide human inspectors an insight into the process of decision making learned by such models [6]. In this contribution, a method for developing data-driven condition monitoring solu- tions for industrial hydraulics is presented. For this, a feature-based approach of supervised learning is applied, which allows the generic extraction of features from multivariate, cyclic and non-stationary time series data. Moreover, the presented procedure includes a feature selection step, which helps in identifying relevant data characteristics and gives an insight into the effect of faults on observable measures of the system. For the setup and training of classification models, a flexible approach is suggested, which allows the modular setup of classification models for individual machine and component faults. Investigations are carried out on a simulation model of a hydraulic press test bench, such that the issue of data availability is not a limiting factor in this study."
+    },
+    {
+      "section": "5",
+      "heading": "PDF p. 2: 2. Related Work and State of the Art (8e30002be9448350:p2:5:8d63d6f0dd76)",
+      "pdf_page": 2,
+      "printed_page": "2 of 19",
+      "summary": "2. Related Work and State of the Art In this section, an overview of previous work on condition monitoring in hydraulic applications is given. Subsequently, the general concept of neural networks is described with respect to relevant design aspects for the setup and use in a fault classification solution."
+    },
+    {
+      "section": "6",
+      "heading": "PDF p. 2: 2.1. Condition Monitoring in Hydraulics (8e30002be9448350:p2:6:ab0307e1dae4)",
+      "pdf_page": 2,
+      "printed_page": "2 of 19",
+      "summary": "2.1. Condition Monitoring in Hydraulics In general, applying machine learning for the condition monitoring of hydraulic applications has proven to yield satisfactory results [2,7,8]. Most publications in this field focus on the use of data-driven techniques for monitoring single hydraulic components such as pumps and valves [9–12]. The algorithms mainly used in these studies are based on variations of neural networks, which are used to process raw time series for the inference of the health states of the components. In [ 13], features are extracted from the raw time series in order to detect anomalies in the operation of a speed-variable pump by the use of methods of unsupervised learning. A similar feature-based approach is pursued in [ 14] in the framework of a systematic investigation of techniques of supervised learning for monitoring an axial piston pump. As typically only a few sensors are applied at the component level, data are scarce in these use cases, such that mostly only one single sensor recording can be considered. On the contrary, applying condition monitoring on a system level enables to include further sensor data available in the system. Hence, a component fault cannot only be inferred directly from data acquired on that component, but can also be inferred from indirect effects on other components and the overall system behavior. This concept is successfully applied in [ 15,16] for hydraulic system test benches by also"
+    },
+    {
+      "section": "7",
+      "heading": "PDF p. 2: 2.1. Condition Monitoring in Hydraulics (8e30002be9448350:p2:7:ff95fd8f1c80)",
+      "pdf_page": 2,
+      "printed_page": "2 of 19",
+      "summary": "using a feature-based approach. The features mostly used are measures from descriptive statistics, such as the mean, median and variance of a signal, while, for rotating machinery, features from the frequency domain are often considered [15]. Alternatively, features can be manually defined, as in [17]. In [18], the authors have investigated refinement strategies of generic feature generation, where including process knowledge into the feature generation was shown to improve the detection of faults. Furthermore, in [ 14] and [ 16], a feature reduction is performed by applying filter methods and analytical methods of principal component analysis, respectively. While a significant reduction in features can be achieved with a principal component analysis or a linear discriminant analysis, the resulting feature sets are not interpretable by a human inspector after the transformation [19]."
+    },
+    {
+      "section": "8",
+      "heading": "PDF p. 2: 2.2. Design Considerations for Neural Networks (8e30002be9448350:p2:8:7cd889527da2)",
+      "pdf_page": 2,
+      "printed_page": "2 of 19",
+      "summary": "2.2. Design Considerations for Neural Networks In contrast to conventional approaches, data-driven methods depend less on domain- specific knowledge but extract the knowledge implicitly or explicitly from data. In the field of machine learning, this process of knowledge extraction is referred to as model training, where the model is a mathematical structure that is fit to reproduce a desired"
+    },
+    {
+      "section": "9",
+      "heading": "PDF p. 3: 2.2. Design Considerations for Neural Networks (8e30002be9448350:p3:9:a6fd33516f52)",
+      "pdf_page": 3,
+      "printed_page": "3 of 19",
+      "summary": "input–output behavior. The type of model mainly considered in this study is feedforward"
+    },
+    {
+      "section": "10",
+      "heading": "PDF p. 3: 2.2. Design Considerations for Neural Networks (8e30002be9448350:p3:10:3292a0fa7dc4)",
+      "pdf_page": 3,
+      "printed_page": "3 of 19",
+      "summary": "neural networks in the form of multilayer perceptrons, as shown in Figure 1."
+    },
+    {
+      "section": "11",
+      "heading": "PDF p. 3: 2.2. Design Considerations for Neural Networks (8e30002be9448350:p3:11:161207eecda3)",
+      "pdf_page": 3,
+      "printed_page": "3 of 19",
+      "summary": "Energies 2022, 15, x FOR PEER REVIEW 3 of 19"
+    },
+    {
+      "section": "12",
+      "heading": "PDF p. 3: 2.2. Design Considerations for Neural Networks (8e30002be9448350:p3:12:62a344fc3932)",
+      "pdf_page": 3,
+      "printed_page": "3 of 19",
+      "summary": "2.2. Design Considerations for Neural Networks In contrast to conventional approaches, data‐driven methods depend less on domain‐ specific knowledge but extract the knowledge implicitly or explicitly from data. In the field of machine learning, this process of knowledge extraction is referred to as model training, where the model is a mathematical structure that is fit to reproduce a desired input–output behavior. The type of model mainly considered in this study is feedforward"
+    },
+    {
+      "section": "13",
+      "heading": "PDF p. 3: 2.2. Design Considerations for Neural Networks (8e30002be9448350:p3:13:3292a0fa7dc4)",
+      "pdf_page": 3,
+      "printed_page": "3 of 19",
+      "summary": "neural networks in the form of multilayer perceptrons, as shown in Figure 1."
+    },
+    {
+      "section": "14",
+      "heading": "PDF p. 3: 2.2. Design Considerations for Neural Networks (8e30002be9448350:p3:14:2d9614f09733)",
+      "pdf_page": 3,
+      "printed_page": "3 of 19",
+      "summary": "Figure 1. Feedforward neural network with sic nodes in the input layer, three hidden layers and"
+    },
+    {
+      "section": "15",
+      "heading": "PDF p. 3: 2.2. Design Considerations for Neural Networks (8e30002be9448350:p3:15:475fc92dd813)",
+      "pdf_page": 3,
+      "printed_page": "3 of 19",
+      "summary": "one node in the output layer. Feedforward neural networks consist of neural units sequentially stacked in layers, where the outputs of a preceding layer form the inputs for the subsequent layer. In regular fully connected neural networks, the outputs of all units of a preceding layer are con‐ nected to each neural unit of the next layer, where each connection is attributed a weight parameter. Within the units, the respective input values are multiplied with the corre‐ sponding weight parameter, summed up and passed through an activation function. The main purpose of the activation function is applying a transformation to the data between the layers and using nonlinear activation functions to enable nonlinear mappings between input samples and the output of the network [20]. Accordingly, typically used activation functions are the sigmoid activation function, tanh activation function or a rectified linear activation function (ReLU). The layers located between the input layer and the output layer of the network are referred to as hidden layers. Theoretically, using one hidden layer with a nonlinear acti‐ vation and an arbitrary high number of nodes in the hidden layer allows us to approxi‐ mate any given input–output relationship [21]. Accordingly, combining multiple layers linearly, as done in a multilayer perceptron, preserves this characteristic of a universal approximator. Moreover, combining multiple layers adds to the representational capacity"
+    },
+    {
+      "section": "16",
+      "heading": "PDF p. 3: 2.2. Design Considerations for Neural Networks (8e30002be9448350:p3:16:c015501fc61e)",
+      "pdf_page": 3,
+      "printed_page": "3 of 19",
+      "summary": "of a neural network, which, in turn, can allow us to use less nodes in the network in total compared to the network with a single hidden layer [20]. In order to obtain a desired input–output mapping from a neural network, the weight parameters of the model are adjusted algorithmically during the model training. For this, each training sample is first passed to the input of the model in a forward pass, where the model outputs a value. After this, the deviation between the model output from the for‐ ward pass and the desired output is computed according to a predefined loss function. Subsequently, in the reverse pass, the gradient of the loss function is computed with re‐ spect to the model weights, so that it can be inferred which model weights to adjust in"
+    },
+    {
+      "section": "17",
+      "heading": "PDF p. 3: 2.2. Design Considerations for Neural Networks (8e30002be9448350:p3:17:d62b68fdc792)",
+      "pdf_page": 3,
+      "printed_page": "3 of 19",
+      "summary": "Figure 1. Feedforward neural network with sic nodes in the input layer, three hidden layers and one"
+    },
+    {
+      "section": "18",
+      "heading": "PDF p. 3: 2.2. Design Considerations for Neural Networks (8e30002be9448350:p3:18:5fa84041f35e)",
+      "pdf_page": 3,
+      "printed_page": "3 of 19",
+      "summary": "node in the output layer. Feedforward neural networks consist of neural units sequentially stacked in layers, where the outputs of a preceding layer form the inputs for the subsequent layer. In regular fully connected neural networks, the outputs of all units of a preceding layer are connected to each neural unit of the next layer, where each connection is attributed a weight parameter. Within the units, the respective input values are multiplied with the corresponding weight parameter, summed up and passed through an activation function. The main purpose of the activation function is applying a transformation to the data between the layers and using nonlinear activation functions to enable nonlinear mappings between input samples and the output of the network [20]. Accordingly, typically used activation functions are the sigmoid activation function, tanh activation function or a rectified linear activation function (ReLU). The layers located between the input layer and the output layer of the network are referred to as hidden layers. Theoretically, using one hidden layer with a nonlinear activation and an arbitrary high number of nodes in the hidden layer allows to approximate any given input–output relationship [21]. Accordingly, combining multiple layers linearly, as done in a multilayer perceptron, preserves this characteristic of a universal approximator. Moreover, combining multiple layers adds to the representational capacity of a neural"
+    },
+    {
+      "section": "19",
+      "heading": "PDF p. 3: 2.2. Design Considerations for Neural Networks (8e30002be9448350:p3:19:ca2c94796682)",
+      "pdf_page": 3,
+      "printed_page": "3 of 19",
+      "summary": "network, which, in turn, can allow to use less nodes in the network in total compared to the network with a single hidden layer [20]. In order to obtain a desired input–output mapping from a neural network, the weight parameters of the model are adjusted algorithmically during the model training. For this, each training sample is first passed to the input of the model in a forward pass, where the model outputs a value. After this, the deviation between the model output from the forward pass and the desired output is computed according to a predefined loss function. Subsequently, in the reverse pass, the gradient of the loss function is computed with respect to the model weights, so that it can be inferred which model weights to adjust in order to minimize the loss. While the reverse pass is performed by generic gradient-descent-based algorithms, the selection of the loss function is linked to the format of the model output of the model, i.e., whether continuous values or discrete class labels are predicted [ 22]. In contrast to the weight parameters of the model, the structural parameters (number of layers, number of nodes and activation functions) and fitting parameters (loss function and optimization algorithm) remain fixed during training. Therefore, these parameters are referred to as the hyperparameters of a model. Applying neural networks hence requires"
+    },
+    {
+      "section": "20",
+      "heading": "PDF p. 4: 2.2. Design Considerations for Neural Networks (8e30002be9448350:p4:20:1466914f6f50)",
+      "pdf_page": 4,
+      "printed_page": "4 of 19",
+      "summary": "to define these hyperparameters for the specific problem at hand. As no general rule exists for setting the hyperparameters of neural networks, especially for the structural hyperparameters, they are often determined based on experience or by implementing and comparing several setups. The latter approach is also referred to as grid search. Furthermore, methods of supervised learning are based on fitting models to training data, for which the expected output of the model is known. In the case of condition monitoring, this can be any indicator of the machine health status, which, in turn, can be represented by a single value or be composed of multiple values. The former, the single-value case, is referred to as single-target prediction, while the latter case is referred to as multi-target prediction. Furthermore, in the case of classification, where the task is to predict discrete classes for a set of inputs, a distinction can be made based on the number of possible classes that each target can represent. In the most basic case, targets are binary values, but cases of multiple classes are possible as well."
+    },
+    {
+      "section": "21",
+      "heading": "PDF p. 4: 2.3. Feature Representation of Time Series Data (8e30002be9448350:p4:21:c694078c01e4)",
+      "pdf_page": 4,
+      "printed_page": "4 of 19",
+      "summary": "2.3. Feature Representation of Time Series Data As the number of input nodes of a neural network is fixed, the dimensionality of the input data must be uniform among all data instances, too. However, time series data, as typically acquired from sensors in industrial machines, can have varying lengths, depending on variations in the process or the sampling rates of different sensors. Moreover, the longer the time series, the more input nodes are required, and the number of parameters of the neural network unfavorably increases. Therefore, describing a time series by a fixed number of representative characteristics is one common means to obtain the compatibility of time series and a fixed number of model inputs [22]. These characteristics are referred to as features and can be either defined manually [ 19], by the use of generic descriptive measures [23], or derived by transformation of the data learned by another machine learning model [24]."
+    },
+    {
+      "section": "22",
+      "heading": "PDF p. 4: 3. Materials and Methods (8e30002be9448350:p4:22:b841e862a369)",
+      "pdf_page": 4,
+      "printed_page": "4 of 19",
+      "summary": "3. Materials and Methods In this section, the considered hydraulic system is described and the developed approach for generating fault classification models is presented. This includes the steps of data generation, feature extraction and selection, as well as the process of model setup, training and evaluation."
+    },
+    {
+      "section": "23",
+      "heading": "PDF p. 4: 3.1. Hydraulic Press (8e30002be9448350:p4:23:8b22c76edc19)",
+      "pdf_page": 4,
+      "printed_page": "4 of 19",
+      "summary": "3.1. Hydraulic Press Representative of an industrial hydraulic system, a hydraulic press is considered in"
+    },
+    {
+      "section": "24",
+      "heading": "PDF p. 4: 3.1. Hydraulic Press (8e30002be9448350:p4:24:604b41270dcf)",
+      "pdf_page": 4,
+      "printed_page": "4 of 19",
+      "summary": "this study. Figure 2 shows the physical machine, along with the corresponding hydraulic"
+    },
+    {
+      "section": "25",
+      "heading": "PDF p. 4: 3.1. Hydraulic Press (8e30002be9448350:p4:25:96fe879427d3)",
+      "pdf_page": 4,
+      "printed_page": "4 of 19",
+      "summary": "circuit diagram. The system mainly comprises a position-controlled cylinder drive. The hydraulic power is supplied by a pump and conducted to the double-acting hydraulic cylinder (CY) through a proportional 4/3-way directional control valve (PV). Two switching valves (SV1 and SV2) allow to set the system to idle circulation and to lock the ram in position, respectively. The pump provides a constant volumetric flow of approximately 19 L/min at a maximal system pressure of 200 bar. The hydraulic cylinder has a nominal piston diameter of 80 mm and is coupled to a guided ram, which finally acts against a load force. The load force represents the reaction force of a workpiece and is provided by a secondary circuit in the physical test bench. During operation of the press, pressures are measured at the main cylinder and the power supply. Additionally, the position of the cylinder is recorded, as well as the volumetric flow entering the 4/3-way directional control valve and the control signals fed to the valves."
+    },
+    {
+      "section": "26",
+      "heading": "PDF p. 5: 3.1. Hydraulic Press (8e30002be9448350:p5:26:c18417aae75e)",
+      "pdf_page": 5,
+      "printed_page": "5 of 19",
+      "summary": "Energies 2022, 15, x FOR PEER REVIEW 5 of 19"
+    },
+    {
+      "section": "27",
+      "heading": "PDF p. 5: 3.1. Hydraulic Press (8e30002be9448350:p5:27:75d0940e3b10)",
+      "pdf_page": 5,
+      "printed_page": "5 of 19",
+      "summary": "measured at the main cylinder and the power supply. Additionally, the position of the cylinder is recorded, as well as the volumetric flow entering the 4/3‐way directional con‐ trol valve and the control signals fed to the valves."
+    },
+    {
+      "section": "28",
+      "heading": "PDF p. 5: 3.1. Hydraulic Press (8e30002be9448350:p5:28:706351fce1a0)",
+      "pdf_page": 5,
+      "printed_page": "5 of 19",
+      "summary": "Figure 2. Hydraulic press test bench and its hydraulic circuit diagram."
+    },
+    {
+      "section": "29",
+      "heading": "PDF p. 5: 3.1. Hydraulic Press (8e30002be9448350:p5:29:e4325202d600)",
+      "pdf_page": 5,
+      "printed_page": "5 of 19",
+      "summary": "The function of the system is to perform working cycles, in which the ram is moved to a defined position against the load force. At the beginning of the working cycle, the system is in idle mode, where the switching valve SV1 activates idle circulation of the pump and the switching valve SV2 locks the ram in the top position. Then, starting from the top position, SV1 and SV2 are switched and the main cylinder extends towards the workpiece in rapid traverse. During this phase, neither an external load nor a limitation of the velocity is active. As the ram approaches the workpiece and reaches a defined dis‐ tance from it, the velocity is restricted through limiting the control signal of the valve PV and the volumetric flow to the cylinder, respectively. As the ram is in contact with the workpiece, an external load acts against the cylinder and increases linearly over the stroke of the cylinder. In this load phase, the system is given a fixed time to reach the set value, which depends on the desired target position of the ram. After this time, the controller initiates the backstroke in open‐loop control and the cycle ends with another idle phase."
+    },
+    {
+      "section": "30",
+      "heading": "PDF p. 5: 3.1. Hydraulic Press (8e30002be9448350:p5:30:b02fcd9637b7)",
+      "pdf_page": 5,
+      "printed_page": "5 of 19",
+      "summary": "Figure 3 shows the progression of cylinder position, velocity and load force over one"
+    },
+    {
+      "section": "31",
+      "heading": "PDF p. 5: 3.1. Hydraulic Press (8e30002be9448350:p5:31:a961fe3ee600)",
+      "pdf_page": 5,
+      "printed_page": "5 of 19",
+      "summary": "working cycle of the press. For the generation of the large amounts of data required in this study, a correspond‐ ing simulation model of the system is set up as a lumped parameter model using the sim‐ ulation software SimulationX (software version 4.2) [25]. Hydraulic components in the simulation model are parametrized according to nominal data sheet specifications. The pump is modeled with a pressure‐dependent volumetric loss, while no information on hydro‐mechanical parameters could be derived from the pump data sheet. Furthermore, the dynamic characteristics of the pump and the driving electric motor are neglected. A linear opening characteristic is defined for the proportional valve, while the relationship between the spool position and control signal is modeled by a second‐order differential equation. Pressure losses in the piping are neglected. However, the capacitance of con‐ ductors is considered where hoses or long pipes are installed in the real system. This is especially the case for the hosing and piping from the hydraulic power supply to other parts of the system."
+    },
+    {
+      "section": "32",
+      "heading": "PDF p. 5: 3.1. Hydraulic Press (8e30002be9448350:p5:32:706351fce1a0)",
+      "pdf_page": 5,
+      "printed_page": "5 of 19",
+      "summary": "Figure 2. Hydraulic press test bench and its hydraulic circuit diagram."
+    },
+    {
+      "section": "33",
+      "heading": "PDF p. 5: 3.1. Hydraulic Press (8e30002be9448350:p5:33:eeb7ed67ea11)",
+      "pdf_page": 5,
+      "printed_page": "5 of 19",
+      "summary": "The function of the system is to perform working cycles, in which the ram is moved to a defined position against the load force. At the beginning of the working cycle, the system is in idle mode, where the switching valve SV1 activates idle circulation of the pump and the switching valve SV2 locks the ram in the top position. Then, starting from the top position, SV1 and SV2 are switched and the main cylinder extends towards the workpiece in rapid traverse. During this phase, neither an external load nor a limitation of the velocity is active. As the ram approaches the workpiece and reaches a defined distance from it, the velocity is restricted through limiting the control signal of the valve PV and the volumetric flow to the cylinder, respectively. As the ram is in contact with the workpiece, an external load acts against the cylinder and increases linearly over the stroke of the cylinder. In this load phase, the system is given a fixed time to reach the set value, which depends on the desired target position of the ram. After this time, the controller initiates"
+    },
+    {
+      "section": "34",
+      "heading": "PDF p. 5: 3.1. Hydraulic Press (8e30002be9448350:p5:34:44cb9cdd6265)",
+      "pdf_page": 5,
+      "printed_page": "5 of 19",
+      "summary": "the backstroke in open-loop control and the cycle ends with another idle phase. Figure 3"
+    },
+    {
+      "section": "35",
+      "heading": "PDF p. 5: 3.1. Hydraulic Press (8e30002be9448350:p5:35:7267e237c272)",
+      "pdf_page": 5,
+      "printed_page": "5 of 19",
+      "summary": "shows the progression of cylinder position, velocity and load force over one working cycle of the press."
+    },
+    {
+      "section": "36",
+      "heading": "PDF p. 5: 3.1. Hydraulic Press (8e30002be9448350:p5:36:b1f6f3d13ce5)",
+      "pdf_page": 5,
+      "printed_page": "5 of 19",
+      "summary": "Energies 2022, 15, x FOR PEER REVIEW 6 of 19"
+    },
+    {
+      "section": "37",
+      "heading": "PDF p. 5: 3.1. Hydraulic Press (8e30002be9448350:p5:37:c4f62e1310f5)",
+      "pdf_page": 5,
+      "printed_page": "5 of 19",
+      "summary": "Figure 3. Simulated working cycle of the hydraulic press in regular operation."
+    },
+    {
+      "section": "38",
+      "heading": "PDF p. 5: 3.1. Hydraulic Press (8e30002be9448350:p5:38:55b20b136649)",
+      "pdf_page": 5,
+      "printed_page": "5 of 19",
+      "summary": "To enable the effective training of a fault classification model from data, the training data ideally comprise all possible cases of operating scenarios and fault conditions. Hence, besides the regular operation of the press, operation under fault conditions must be emu‐ lated in the simulation model as well. Here, faults are emulated by introducing fault mod‐ els into the lumped parameter simulation, which then are adjusted in intensity by varying"
+    },
+    {
+      "section": "39",
+      "heading": "PDF p. 5: 3.1. Hydraulic Press (8e30002be9448350:p5:39:395b3a9e3b97)",
+      "pdf_page": 5,
+      "printed_page": "5 of 19",
+      "summary": "the parameters of the fault models. The considered component faults are listed in Table 1."
+    },
+    {
+      "section": "40",
+      "heading": "PDF p. 5: 3.1. Hydraulic Press (8e30002be9448350:p5:40:c25d82cc0d1d)",
+      "pdf_page": 5,
+      "printed_page": "5 of 19",
+      "summary": "Leakages at the cylinder are modeled as pressure‐ and velocity‐dependent flow through circular gaps, while the leakage at a connector of the hydraulic power supply is modeled by a pressure‐dependent leakage factor. Increased friction at the main cylinder is modeled as an increased friction level, which is adjusted by setting the static friction force, whereas the dynamic friction force is lower than the static friction force by a constant factor. A worn valve spool is modeled by the valve spool overlap, while a sensor offset fault is introduced by adding an offset to the true sensor value. More detailed descriptions of the fault models used are given in [26]."
+    },
+    {
+      "section": "41",
+      "heading": "PDF p. 5: 3.1. Hydraulic Press (8e30002be9448350:p5:41:2b55cec3eaf2)",
+      "pdf_page": 5,
+      "printed_page": "5 of 19",
+      "summary": "Table 1. Faults of the hydraulic system considered in this study, along with the corresponding"
+    },
+    {
+      "section": "42",
+      "heading": "PDF p. 5: 3.1. Hydraulic Press (8e30002be9448350:p5:42:83e6a68c9e03)",
+      "pdf_page": 5,
+      "printed_page": "5 of 19",
+      "summary": "model parameters of the simulation model and their ranges of variation. Fault Symbol Model Parameter Parameter Range Fault Threshold"
+    },
+    {
+      "section": "43",
+      "heading": "PDF p. 5: 3.1. Hydraulic Press (8e30002be9448350:p5:43:8ea029e174e7)",
+      "pdf_page": 5,
+      "printed_page": "5 of 19",
+      "summary": "Cylinder, Internal Leakage ஼௒,௅௜ Gap height piston sealing 1–100 μm >25 μm"
+    },
+    {
+      "section": "44",
+      "heading": "PDF p. 5: 3.1. Hydraulic Press (8e30002be9448350:p5:44:3fc02c18df06)",
+      "pdf_page": 5,
+      "printed_page": "5 of 19",
+      "summary": "Cylinder, External Leakage ஼௒,௅௘ Gap height rod sealing 0.5–75 μm >20 μm"
+    },
+    {
+      "section": "45",
+      "heading": "PDF p. 5: 3.1. Hydraulic Press (8e30002be9448350:p5:45:1d0c840ab23c)",
+      "pdf_page": 5,
+      "printed_page": "5 of 19",
+      "summary": "Cylinder, Increased Friction ஼௒,ி௥ Static friction force 500–5000 N >1500 N Cylinder, Position Sensor Offset ஼௒,௢௙௙ Offset value 0–410 mm >1 mm Proportional Valve, Worn Control Edges ଴,௉௏ Valve spool overlap − (2–10)% <−4% Hydraulic Power Supply, External Leakage ௉ௌ,௅௘ Leakage factor 0–0.1 L/(min∙bar) >0.0005 L/(min∙bar)"
+    },
+    {
+      "section": "46",
+      "heading": "PDF p. 5: 3.2. Data Generation and Labeling (8e30002be9448350:p5:46:d9837c5b51bc)",
+      "pdf_page": 5,
+      "printed_page": "5 of 19",
+      "summary": "3.2. Data Generation and Labeling A dataset is generated from the simulation model by means of a variational study, where model parameters are varied. For this, a sampling scheme must be defined for the variable parameters of the simulation model. Here, the basis of the sampling scheme is a Latin Hypercube design. It is generated by creating ten random sampling schemes and choosing the design that best fulfills the maximin criterion. Accordingly, the scheme with the largest minimal distance between samples in the parameter space is selected. The eight‐dimensional parameter space is formed by the six fault‐indicating parameters and two process parameters, namely the target position of the press and the load force. Both process parameters are varied in three different levels of 290 mm, 310 mm and 340 mm"
+    },
+    {
+      "section": "47",
+      "heading": "PDF p. 5: 3.2. Data Generation and Labeling (8e30002be9448350:p5:47:c4f62e1310f5)",
+      "pdf_page": 5,
+      "printed_page": "5 of 19",
+      "summary": "Figure 3. Simulated working cycle of the hydraulic press in regular operation."
+    },
+    {
+      "section": "48",
+      "heading": "PDF p. 6: 3.2. Data Generation and Labeling (8e30002be9448350:p6:48:4b08c791f118)",
+      "pdf_page": 6,
+      "printed_page": "6 of 19",
+      "summary": "For the generation of the large amounts of data required in this study, a corresponding simulation model of the system is set up as a lumped parameter model using the simulation software SimulationX (software version 4.2) [25]. Hydraulic components in the simulation model are parametrized according to nominal data sheet specifications. The pump is modeled with a pressure-dependent volumetric loss, while no information on hydro- mechanical parameters could be derived from the pump data sheet. Furthermore, the dynamic characteristics of the pump and the driving electric motor are neglected. A linear opening characteristic is defined for the proportional valve, while the relationship between the spool position and control signal is modeled by a second-order differential equation. Pressure losses in the piping are neglected. However, the capacitance of conductors is considered where hoses or long pipes are installed in the real system. This is especially the case for the hosing and piping from the hydraulic power supply to other parts of the system. To enable the effective training of a fault classification model from data, the training data ideally comprise all possible cases of operating scenarios and fault conditions. Hence, besides the regular operation of the press, operation under fault conditions must be em- ulated in the simulation model as well. Here, faults are emulated by introducing fault"
+    },
+    {
+      "section": "49",
+      "heading": "PDF p. 6: 3.2. Data Generation and Labeling (8e30002be9448350:p6:49:562a567a1abe)",
+      "pdf_page": 6,
+      "printed_page": "6 of 19",
+      "summary": "models into the lumped parameter simulation, which then are adjusted in intensity by varying the parameters of the fault models. The considered component faults are listed in"
+    },
+    {
+      "section": "50",
+      "heading": "PDF p. 6: 3.2. Data Generation and Labeling (8e30002be9448350:p6:50:3968824c94b5)",
+      "pdf_page": 6,
+      "printed_page": "6 of 19",
+      "summary": "Table 1. Leakages at the cylinder are modeled as pressure- and velocity-dependent flow"
+    },
+    {
+      "section": "51",
+      "heading": "PDF p. 6: 3.2. Data Generation and Labeling (8e30002be9448350:p6:51:914fa7d4fbef)",
+      "pdf_page": 6,
+      "printed_page": "6 of 19",
+      "summary": "through circular gaps, while the leakage at a connector of the hydraulic power supply is modeled by a pressure-dependent leakage factor. Increased friction at the main cylinder is modeled as an increased friction level, which is adjusted by setting the static friction force, whereas the dynamic friction force is lower than the static friction force by a constant factor. A worn valve spool is modeled by the valve spool overlap, while a sensor offset fault is introduced by adding an offset to the true sensor value. More detailed descriptions of the fault models used are given in [26]."
+    },
+    {
+      "section": "52",
+      "heading": "PDF p. 6: 3.2. Data Generation and Labeling (8e30002be9448350:p6:52:d8d85e676651)",
+      "pdf_page": 6,
+      "printed_page": "6 of 19",
+      "summary": "Table 1. Faults of the hydraulic system considered in this study, along with the corresponding model"
+    },
+    {
+      "section": "53",
+      "heading": "PDF p. 6: 3.2. Data Generation and Labeling (8e30002be9448350:p6:53:1b3b912fdba5)",
+      "pdf_page": 6,
+      "printed_page": "6 of 19",
+      "summary": "parameters of the simulation model and their ranges of variation. Fault Symbol Model Parameter Parameter Range Fault Threshold"
+    },
+    {
+      "section": "54",
+      "heading": "PDF p. 6: 3.2. Data Generation and Labeling (8e30002be9448350:p6:54:06bf48ad4bb8)",
+      "pdf_page": 6,
+      "printed_page": "6 of 19",
+      "summary": "Cylinder, Internal Leakage QCY,Li Gap height piston sealing 1–100 μm >25 μm"
+    },
+    {
+      "section": "55",
+      "heading": "PDF p. 6: 3.2. Data Generation and Labeling (8e30002be9448350:p6:55:dd2f28ee9416)",
+      "pdf_page": 6,
+      "printed_page": "6 of 19",
+      "summary": "Cylinder, External Leakage QCY,Le Gap height rod sealing 0.5–75 μm >20 μm"
+    },
+    {
+      "section": "56",
+      "heading": "PDF p. 6: 3.2. Data Generation and Labeling (8e30002be9448350:p6:56:b0c0b121acb1)",
+      "pdf_page": 6,
+      "printed_page": "6 of 19",
+      "summary": "Cylinder, Increased Friction FCY,Fr Static friction force 500–5000 N >1500 N Cylinder, Position Sensor Offset xCY,o f f Offset value 0–410 mm >1 mm Proportional Valve, Worn Control Edges y0, PV Valve spool overlap −(2–10)% < −4% Hydraulic Power Supply, External Leakage QPS,Le Leakage factor 0–0.1 L/(min ·bar) >0.0005 L/(min ·bar)"
+    },
+    {
+      "section": "57",
+      "heading": "PDF p. 6: 3.2. Data Generation and Labeling (8e30002be9448350:p6:57:788478d4185c)",
+      "pdf_page": 6,
+      "printed_page": "6 of 19",
+      "summary": "3.2. Data Generation and Labeling A dataset is generated from the simulation model by means of a variational study, where model parameters are varied. For this, a sampling scheme must be defined for the variable parameters of the simulation model. Here, the basis of the sampling scheme is a Latin Hypercube design. It is generated by creating ten random sampling schemes and choosing the design that best fulfills the maximin criterion. Accordingly, the scheme with the largest minimal distance between samples in the parameter space is selected. The eight-dimensional parameter space is formed by the six fault-indicating parameters and two process parameters, namely the target position of the press and the load force. Both process parameters are varied in three different levels of 290 mm, 310 mm and 340 mm and 40 kN/mm, 60 kN/mm and 80 kN/mm, respectively. Hence, in the obtained dataset, different fault intensities, fault combinations and operating conditions are represented. The temperature, however, is kept constant at 40 ◦C in all simulation runs. While a Latin Hypercube design generally aims at sampling uniformly from the parameter space, different regions in the design space can be of different relevance for a fault classification. On the one hand, some fault cases and fault combinations can be of"
+    },
+    {
+      "section": "58",
+      "heading": "PDF p. 7: 3.2. Data Generation and Labeling (8e30002be9448350:p7:58:1dde7f77c93e)",
+      "pdf_page": 7,
+      "printed_page": "7 of 19",
+      "summary": "low practical relevance, such as the simultaneous occurrence of a high fault intensity for all considered faults. On the other hand, the severity of some of the considered faults is non-linearly related to the fault-indicating parameter. In this case, placing the samples uniformly over the range of the fault-indicating parameters, a non-uniform representation of fault severities would be obtained in the dataset. This can be illustrated by the example of the internal leakage at the main cylinder of the press, which is modeled as flow through"
+    },
+    {
+      "section": "59",
+      "heading": "PDF p. 7: 3.2. Data Generation and Labeling (8e30002be9448350:p7:59:065f4a236d2e)",
+      "pdf_page": 7,
+      "printed_page": "7 of 19",
+      "summary": "a circular gap and adjusted by setting the height of the gap. As Figure 4 shows, the leakage"
+    },
+    {
+      "section": "60",
+      "heading": "PDF p. 7: 3.2. Data Generation and Labeling (8e30002be9448350:p7:60:25b9bd29dd4f)",
+      "pdf_page": 7,
+      "printed_page": "7 of 19",
+      "summary": "flow non-linearly increases with increasing gap height. As a result, the range of the gap height settings, which are considered to not represent a fault, is smaller than the range of settings that represents a fault. Consequently, in this case, uniform sampling leads to a higher representation of settings that represent a fault. Accordingly, an adjustment of the distribution of sampled points is required, to obtain a balanced representation of different fault states. For the given reasons, the density of samples is manually reduced in practically less relevant regions of the parameter space, while, in regions of low fault settings, the density of samples is increased by removing or adding random samples in these regions. Finally, by following the described sampling scheme, a variational study is performed with the simulation model and a dataset of 200,000 data instances is generated."
+    },
+    {
+      "section": "61",
+      "heading": "PDF p. 7: 3.2. Data Generation and Labeling (8e30002be9448350:p7:61:15420bdba9bf)",
+      "pdf_page": 7,
+      "printed_page": "7 of 19",
+      "summary": "Energies 2022, 15, x FOR PEER REVIEW 7 of 19"
+    },
+    {
+      "section": "62",
+      "heading": "PDF p. 7: 3.2. Data Generation and Labeling (8e30002be9448350:p7:62:8fcd5a7ee9ad)",
+      "pdf_page": 7,
+      "printed_page": "7 of 19",
+      "summary": "and 40 kN/mm, 60 kN/mm and 80 kN/mm, respectively. Hence, in the obtained dataset, different fault intensities, fault combinations and operating conditions are represented. The temperature, however, is kept constant at 40 °C in all simulation runs. While a Latin Hypercube design generally aims at sampling uniformly from the pa‐ rameter space, different regions in the design space can be of different relevance for a fault classification. On the one hand, some fault cases and fault combinations can be of low practical relevance, such as the simultaneous occurrence of a high fault intensity for all considered faults. On the other hand, the severity of some of the considered faults is non‐ linearly related to the fault‐indicating parameter. In this case, placing the samples uni‐ formly over the range of the fault‐indicating parameters, a non‐uniform representation of fault severities would be obtained in the dataset. This can be illustrated by the example of the internal leakage at the main cylinder of the press, which is modeled as flow through a"
+    },
+    {
+      "section": "63",
+      "heading": "PDF p. 7: 3.2. Data Generation and Labeling (8e30002be9448350:p7:63:84a6eb1a785b)",
+      "pdf_page": 7,
+      "printed_page": "7 of 19",
+      "summary": "circular gap and adjusted by setting the height of the gap. As Figure 4 shows, the leakage"
+    },
+    {
+      "section": "64",
+      "heading": "PDF p. 7: 3.2. Data Generation and Labeling (8e30002be9448350:p7:64:53b1c792b749)",
+      "pdf_page": 7,
+      "printed_page": "7 of 19",
+      "summary": "flow non‐linearly increases with increasing gap height. As a result, the range of the gap height settings, which are considered to not represent a fault, is smaller than the range of settings that represents a fault. Consequently, in this case, uniform sampling leads to a higher representation of settings that represent a fault. Accordingly, an adjustment of the distribution of sampled points is required, to obtain a balanced representation of different fault states. For the given reasons, the density of samples is manually reduced in practi‐ cally less relevant regions of the parameter space, while, in regions of low fault settings, the density of samples is increased by removing or adding random samples in these re‐ gions. Finally, by following the described sampling scheme, a variational study is per‐ formed with the simulation model and a dataset of 200,000 data instances is generated."
+    },
+    {
+      "section": "65",
+      "heading": "PDF p. 7: 3.2. Data Generation and Labeling (8e30002be9448350:p7:65:d92a3ac2c870)",
+      "pdf_page": 7,
+      "printed_page": "7 of 19",
+      "summary": "Figure 4. Example of non‐uniform class distribution over the range of fault‐indicating parameters."
+    },
+    {
+      "section": "66",
+      "heading": "PDF p. 7: 3.2. Data Generation and Labeling (8e30002be9448350:p7:66:b964c2ef1d84)",
+      "pdf_page": 7,
+      "printed_page": "7 of 19",
+      "summary": "For the application of methods of supervised learning, the generated data instances must be provided along with their class labels, which, in the framework of condition mon‐ itoring, indicate the fault state of the considered system. Here, the labels are defined for the single‐target classification of binary classes. In the process of simulative data genera‐ tion, continuous model parameters are used to indicate and adjust the fault intensities. Now, these fault‐indicating parameters are transformed into categorical class labels by binning parameter ranges to classes of “fault” and “no fault”. The threshold values, which define whether a certain degradation level is considered a fault or not, depend on the specific application and the tolerances allowed therein. In this study, the threshold values"
+    },
+    {
+      "section": "67",
+      "heading": "PDF p. 7: 3.2. Data Generation and Labeling (8e30002be9448350:p7:67:061866f88219)",
+      "pdf_page": 7,
+      "printed_page": "7 of 19",
+      "summary": "listed in Table 1 are used. For the three different leakage faults, thresholds are set under"
+    },
+    {
+      "section": "68",
+      "heading": "PDF p. 7: 3.2. Data Generation and Labeling (8e30002be9448350:p7:68:5ccf76d9dc39)",
+      "pdf_page": 7,
+      "printed_page": "7 of 19",
+      "summary": "consideration of the leakage flows resulting at the respective fault intensities. The defined thresholds of the gap heights, which mark the beginning of a fault for the internal and external leakage at the cylinder, produce volumetric leakage flows of 0.36 L/min and 0.1 L/min, respectively, at 40 °C and a differential pressure of 150 bar. The threshold value for the leakage factor, which marks the beginning of a fault of external leakage at the 0 5 10 15 20 25"
+    },
+    {
+      "section": "69",
+      "heading": "PDF p. 7: 3.2. Data Generation and Labeling (8e30002be9448350:p7:69:2d854fed5db7)",
+      "pdf_page": 7,
+      "printed_page": "7 of 19",
+      "summary": "0 2 04 06 08 0 1 0 0"
+    },
+    {
+      "section": "70",
+      "heading": "PDF p. 7: 3.2. Data Generation and Labeling (8e30002be9448350:p7:70:ea5d7fb6dbfe)",
+      "pdf_page": 7,
+      "printed_page": "7 of 19",
+      "summary": "Internal Leakage in l/min"
+    },
+    {
+      "section": "71",
+      "heading": "PDF p. 7: 3.2. Data Generation and Labeling (8e30002be9448350:p7:71:44ee315f542e)",
+      "pdf_page": 7,
+      "printed_page": "7 of 19",
+      "summary": "Gap height in μm"
+    },
+    {
+      "section": "72",
+      "heading": "PDF p. 7: 3.2. Data Generation and Labeling (8e30002be9448350:p7:72:f5d56fe2976a)",
+      "pdf_page": 7,
+      "printed_page": "7 of 19",
+      "summary": "no fault fault"
+    },
+    {
+      "section": "73",
+      "heading": "PDF p. 7: 3.2. Data Generation and Labeling (8e30002be9448350:p7:73:8ad58b274acd)",
+      "pdf_page": 7,
+      "printed_page": "7 of 19",
+      "summary": "Figure 4. Example of non-uniform class distribution over the range of fault-indicating parameters."
+    },
+    {
+      "section": "74",
+      "heading": "PDF p. 7: 3.2. Data Generation and Labeling (8e30002be9448350:p7:74:d84b1a39c788)",
+      "pdf_page": 7,
+      "printed_page": "7 of 19",
+      "summary": "For the application of methods of supervised learning, the generated data instances must be provided along with their class labels, which, in the framework of condition moni- toring, indicate the fault state of the considered system. Here, the labels are defined for the single-target classification of binary classes. In the process of simulative data generation, continuous model parameters are used to indicate and adjust the fault intensities. Now, these fault-indicating parameters are transformed into categorical class labels by binning parameter ranges to classes of “fault” and “no fault”. The threshold values, which define whether a certain degradation level is considered a fault or not, depend on the specific application and the tolerances allowed therein. In this study, the threshold values listed in"
+    },
+    {
+      "section": "75",
+      "heading": "PDF p. 7: 3.2. Data Generation and Labeling (8e30002be9448350:p7:75:5abfe322ff22)",
+      "pdf_page": 7,
+      "printed_page": "7 of 19",
+      "summary": "Table 1 are used. For the three different leakage faults, thresholds are set under considera-"
+    },
+    {
+      "section": "76",
+      "heading": "PDF p. 7: 3.2. Data Generation and Labeling (8e30002be9448350:p7:76:5f73dacb35e8)",
+      "pdf_page": 7,
+      "printed_page": "7 of 19",
+      "summary": "tion of the leakage flows resulting at the respective fault intensities. The defined thresholds of the gap heights, which mark the beginning of a fault for the internal and external leakage at the cylinder, produce volumetric leakage flows of 0.36 L/min and 0.1 L/min, respectively, at 40 ◦C and a differential pressure of 150 bar. The threshold value for the leakage factor, which marks the beginning of a fault of external leakage at the hydraulic power supply, is equivalent to a leakage flow of 0.1 L/min at 40 ◦C and the maximal pressure of 200 bar. For the other three faults, the thresholds are determined heuristically. Another issue that arises during the variational study is the setting of the initial conditions for the simulation runs. Because model parameters are constantly varied between simulation runs, a single initial system condition, which is valid for all runs, cannot be determined. In order to circumvent this issue, the simulated press cycle is considered to represent one cycle within a series of multiple press cycles. As a result, the initial state of the system is determined by the state at the end of the previous cycle. To"
+    },
+    {
+      "section": "77",
+      "heading": "PDF p. 8: 3.2. Data Generation and Labeling (8e30002be9448350:p8:77:a93db54c6c13)",
+      "pdf_page": 8,
+      "printed_page": "8 of 19",
+      "summary": "achieve this, every simulation run is started with the final second of the control sequence of the working cycle, instead of only simulating the actual working cycle. Afterwards, the first second of the simulated cycle is removed after the data are generated. Consequently, setting the initial conditions of the simulation is no longer critical while performing the variational"
+    },
+    {
+      "section": "78",
+      "heading": "PDF p. 8: 3.2. Data Generation and Labeling (8e30002be9448350:p8:78:aec5ab30bfca)",
+      "pdf_page": 8,
+      "printed_page": "8 of 19",
+      "summary": "study. The described approach and its effects are shown in Figure 5 by the example of the"
+    },
+    {
+      "section": "79",
+      "heading": "PDF p. 8: 3.2. Data Generation and Labeling (8e30002be9448350:p8:79:063bcaec2f0f)",
+      "pdf_page": 8,
+      "printed_page": "8 of 19",
+      "summary": "pressure at the rod side of the hydraulic cylinder. When only simulating the actual working cycle, the progression of the rod-side pressure depends on the selection of the initial value,"
+    },
+    {
+      "section": "80",
+      "heading": "PDF p. 8: 3.2. Data Generation and Labeling (8e30002be9448350:p8:80:a5403b22608b)",
+      "pdf_page": 8,
+      "printed_page": "8 of 19",
+      "summary": "as Figure 5a shows. In contrast, Figure 5b shows that starting the simulation run with"
+    },
+    {
+      "section": "81",
+      "heading": "PDF p. 8: 3.2. Data Generation and Labeling (8e30002be9448350:p8:81:c4dd4ff5b51a)",
+      "pdf_page": 8,
+      "printed_page": "8 of 19",
+      "summary": "the ending sequence of a cycle allows to obtain results independent of the selected initial condition, when the first simulated second is removed afterwards."
+    },
+    {
+      "section": "82",
+      "heading": "PDF p. 8: 3.2. Data Generation and Labeling (8e30002be9448350:p8:82:6b255443f5ba)",
+      "pdf_page": 8,
+      "printed_page": "8 of 19",
+      "summary": "Energies 2022, 15, x FOR PEER REVIEW 8 of 19"
+    },
+    {
+      "section": "83",
+      "heading": "PDF p. 8: 3.2. Data Generation and Labeling (8e30002be9448350:p8:83:6963e6fb6ad6)",
+      "pdf_page": 8,
+      "printed_page": "8 of 19",
+      "summary": "hydraulic power supply, is equivalent to a leakage flow of 0.1 L/min at 40 °C and the maximal pressure of 200 bar. For the other three faults, the thresholds are determined heuristically. Another issue that arises during the variational study is the setting of the initial con‐ ditions for the simulation runs. Because model parameters are constantly varied between simulation runs, a single initial system condition, which is valid for all runs, cannot be determined. In order to circumvent this issue, the simulated press cycle is considered to represent one cycle within a series of multiple press cycles. As a result, the initial state of the system is determined by the state at the end of the previous cycle. To achieve this, every simulation run is started with the final second of the control sequence of the work‐ ing cycle, instead of only simulating the actual working cycle. Afterwards, the first second of the simulated cycle is removed after the data are generated. Consequently, setting the initial conditions of the simulation is no longer critical while performing the variational"
+    },
+    {
+      "section": "84",
+      "heading": "PDF p. 8: 3.2. Data Generation and Labeling (8e30002be9448350:p8:84:aec5ab30bfca)",
+      "pdf_page": 8,
+      "printed_page": "8 of 19",
+      "summary": "study. The described approach and its effects are shown in Figure 5 by the example of the"
+    },
+    {
+      "section": "85",
+      "heading": "PDF p. 8: 3.2. Data Generation and Labeling (8e30002be9448350:p8:85:8778501f5872)",
+      "pdf_page": 8,
+      "printed_page": "8 of 19",
+      "summary": "pressure at the rod side of the hydraulic cylinder. When only simulating the actual work‐ ing cycle, the progression of the rod‐side pressure depends on the selection of the initial"
+    },
+    {
+      "section": "86",
+      "heading": "PDF p. 8: 3.2. Data Generation and Labeling (8e30002be9448350:p8:86:1baff5b68409)",
+      "pdf_page": 8,
+      "printed_page": "8 of 19",
+      "summary": "value, as Figure 5a shows. In contrast, Figure 5b shows that starting the simulation run"
+    },
+    {
+      "section": "87",
+      "heading": "PDF p. 8: 3.2. Data Generation and Labeling (8e30002be9448350:p8:87:3ef9866b7812)",
+      "pdf_page": 8,
+      "printed_page": "8 of 19",
+      "summary": "with the ending sequence of a cycle allows us to obtain results independent of the selected initial condition, when the first simulated second is removed afterwards. (a) (b)"
+    },
+    {
+      "section": "88",
+      "heading": "PDF p. 8: 3.2. Data Generation and Labeling (8e30002be9448350:p8:88:0525061993e1)",
+      "pdf_page": 8,
+      "printed_page": "8 of 19",
+      "summary": "Figure 5. Cylinder position, cylinder pressures and valve control signals simulated under fixed ini‐"
+    },
+    {
+      "section": "89",
+      "heading": "PDF p. 8: 3.2. Data Generation and Labeling (8e30002be9448350:p8:89:307d57a76ea7)",
+      "pdf_page": 8,
+      "printed_page": "8 of 19",
+      "summary": "tial conditions while (a) starting the simulation with the actual control sequence of the press cycle and (b) starting the simulation with the ending sequence of a press cycle prior to the actual control sequence."
+    },
+    {
+      "section": "90",
+      "heading": "PDF p. 8: 3.3. Feature Extraction and Selection (8e30002be9448350:p8:90:1c3efaa919ca)",
+      "pdf_page": 8,
+      "printed_page": "8 of 19",
+      "summary": "3.3. Feature Extraction and Selection Before using the generated data for training a fault classification model, the raw time series are transformed into a fixed number of features. For this, the python‐based open‐ source package tsfresh is used, which provides the calculation of a large variety of features for time series [23]. As the features must be calculated for each of the eight subsignals of"
+    },
+    {
+      "section": "91",
+      "heading": "PDF p. 8: 3.3. Feature Extraction and Selection (8e30002be9448350:p8:91:d77477e1fab3)",
+      "pdf_page": 8,
+      "printed_page": "8 of 19",
+      "summary": "Figure 5. Cylinder position, cylinder pressures and valve control signals simulated under fixed"
+    },
+    {
+      "section": "92",
+      "heading": "PDF p. 8: 3.3. Feature Extraction and Selection (8e30002be9448350:p8:92:d6694e2aa1b6)",
+      "pdf_page": 8,
+      "printed_page": "8 of 19",
+      "summary": "initial conditions while ( a) starting the simulation with the actual control sequence of the press cycle and (b) starting the simulation with the ending sequence of a press cycle prior to the actual control sequence."
+    },
+    {
+      "section": "93",
+      "heading": "PDF p. 8: 3.3. Feature Extraction and Selection (8e30002be9448350:p8:93:3ddf966688de)",
+      "pdf_page": 8,
+      "printed_page": "8 of 19",
+      "summary": "3.3. Feature Extraction and Selection Before using the generated data for training a fault classification model, the raw time series are transformed into a fixed number of features. For this, the python-based open- source package tsfresh is used, which provides the calculation of a large variety of features for time series [ 23]. As the features must be calculated for each of the eight subsignals of the 200,000 multivariate time series, the following base set of 16 features with low computational costs is extracted: • minimum; • maximum; • mean; • median; • standard deviation; • variance; • skewness; • kurtosis; • first location of minimum;"
+    },
+    {
+      "section": "94",
+      "heading": "PDF p. 9: 3.3. Feature Extraction and Selection (8e30002be9448350:p9:94:62451140831d)",
+      "pdf_page": 9,
+      "printed_page": "9 of 19",
+      "summary": "• first location of maximum; • last location of minimum; • last location of maximum; • sum of values; • absolute energy (sum over squared values); • absolute sum of changes (sum over absolute values of consecutive changes); • mean absolute change (mean over absolute values of consecutive changes). Extracting this base set of features for a time series yields a feature vector of 128 features for one data instance. Generally, the resulting feature vectors only comprise subsignals recorded during data generation. However, derivations and transformations of the raw data often can reveal additional information about the characteristics of a signal. Moreover, the extracted features only represent characteristics over complete working cycles and thus only carry information on the aggregated effect of a fault on the observed data. In contrast, a conventional, visual inspection of sensor data by a human expert would typically involve a detailed inspection of anomalies in specific segments of the working cycle, such as checking for leakages in idle mode or the maximal cylinder velocity in rapid traverse. Such short-term effects can even be attenuated, when computing features over complete working cycles. Consequently, in this study, the state-of-the-art feature extraction is extended by incorporating further information into the feature extraction, which is typically available or can be acquired easily."
+    },
+    {
+      "section": "95",
+      "heading": "PDF p. 9: 3.3. Feature Extraction and Selection (8e30002be9448350:p9:95:56fb3a33d470)",
+      "pdf_page": 9,
+      "printed_page": "9 of 19",
+      "summary": "The first step of the extension consists in adding information about the progression of the recorded subsignals over time. This information is obtained by computing the first time derivatives of the subsignals and adding them to the time series as further subsignals. As a result, the number of subsignals is doubled and the number of extracted features per time series increases accordingly. The second step of the extension focusses on accentuating the characteristics of the subsignals in specific segments of the working cycle. For this, each time series is divided into segments of constant operation phases. These are the idle phases at the beginning and end of the cycle, rapid traverse, load phase and the backstroke. The transitions between operation phases are inferred from control signals given by the machine control. Subsequently, the same set of features that is extracted for the complete time series"
+    },
+    {
+      "section": "96",
+      "heading": "PDF p. 9: 3.3. Feature Extraction and Selection (8e30002be9448350:p9:96:168ae0007f2d)",
+      "pdf_page": 9,
+      "printed_page": "9 of 19",
+      "summary": "is again extracted for each subsignal in each of the defined segments, as Figure 6 illustrates"
+    },
+    {
+      "section": "97",
+      "heading": "PDF p. 9: 3.3. Feature Extraction and Selection (8e30002be9448350:p9:97:236de6d8a533)",
+      "pdf_page": 9,
+      "printed_page": "9 of 19",
+      "summary": "for the features “maximum” and “minimum”. In the framework of this contribution, the originally generated feature set is referred to as global features, while the newly added features are referred to as segment features. The lengthl of the feature vector that represents a single data instance is again increased and now given by Equation (1), where nsubsignals , n f eatures and nsegments denote the number of subsignals, features and segments, respectively. Altogether, extracting features from the full time series and its five segments results in a set of 1536 features."
+    },
+    {
+      "section": "98",
+      "heading": "PDF p. 9: 3.3. Feature Extraction and Selection (8e30002be9448350:p9:98:6dcbab2ff57a)",
+      "pdf_page": 9,
+      "printed_page": "9 of 19",
+      "summary": "l = nsubsignals · nfeatures · (1 + nsegments) (1)"
+    },
+    {
+      "section": "99",
+      "heading": "PDF p. 9: 3.3. Feature Extraction and Selection (8e30002be9448350:p9:99:ae6393c06718)",
+      "pdf_page": 9,
+      "printed_page": "9 of 19",
+      "summary": "As a result of the extended feature extraction, the number of features is increased, with the aim to also increase the amount of extracted information. However, not all the additionally generated characteristics can be assumed to be useful for fault classification. Concurrently, a concise set of features without irrelevant and redundant information is preferable for the efficient and robust training of most machine learning models and algorithms [19]. Moreover, a small set of only relevant features enables a human inspection and comprehension of the information fed to a classification model and consequently leads to higher transparency of the inference process. Therefore, feature selection follows, to reduce the set of features to those useful for the respective fault classification. This is achieved by using a wrapper method with decision tree classifiers. This means that a classification model is trained with the primary purpose of accessing the features implicitly selected within the model."
+    },
+    {
+      "section": "100",
+      "heading": "PDF p. 10: 3.3. Feature Extraction and Selection (8e30002be9448350:p10:100:51051b4639b5)",
+      "pdf_page": 10,
+      "printed_page": "10 of 19",
+      "summary": "Energies 2022, 15, x FOR PEER REVIEW 10 of 19"
+    },
+    {
+      "section": "101",
+      "heading": "PDF p. 10: 3.3. Feature Extraction and Selection (8e30002be9448350:p10:101:6e288d049efb)",
+      "pdf_page": 10,
+      "printed_page": "10 of 19",
+      "summary": "Concurrently, a concise set of features without irrelevant and redundant information is preferable for the efficient and robust training of most machine learning models and al‐ gorithms [19]. Moreover, a small set of only relevant features enables a human inspection and comprehension of the information fed to a classification model and consequently leads to higher transparency of the inference process. Therefore, feature selection follows, to reduce the set of features to those useful for the respective fault classification. This is achieved by using a wrapper method with decision tree classifiers. This means that a clas‐ sification model is trained with the primary purpose of accessing the features implicitly selected within the model."
+    },
+    {
+      "section": "102",
+      "heading": "PDF p. 10: 3.3. Feature Extraction and Selection (8e30002be9448350:p10:102:44b06cd00474)",
+      "pdf_page": 10,
+      "printed_page": "10 of 19",
+      "summary": "Figure 6. Concept of adding segment features to the base set of global features shown for two sub‐"
+    },
+    {
+      "section": "103",
+      "heading": "PDF p. 10: 3.3. Feature Extraction and Selection (8e30002be9448350:p10:103:bf102f0d882d)",
+      "pdf_page": 10,
+      "printed_page": "10 of 19",
+      "summary": "signals and the features “maximum” and “minimum”. A decision tree classifier is a machine learning model that aims at hierarchically di‐ viding a given dataset into groups of homogenous classes [27], which, in this case, are the classes “fault” and “no fault”. The decision rules derived during training are based on defining threshold values for certain features, which then allow us to classify a data in‐ stance. After training, the features and the corresponding threshold values of the different decision nodes can be inspected. Subsequently, it can be comprehended which features"
+    },
+    {
+      "section": "104",
+      "heading": "PDF p. 10: 3.3. Feature Extraction and Selection (8e30002be9448350:p10:104:820a8db031fb)",
+      "pdf_page": 10,
+      "printed_page": "10 of 19",
+      "summary": "enable the effective separation of the data instances. Figure 7 shows the first two levels of"
+    },
+    {
+      "section": "105",
+      "heading": "PDF p. 10: 3.3. Feature Extraction and Selection (8e30002be9448350:p10:105:35172a5a412e)",
+      "pdf_page": 10,
+      "printed_page": "10 of 19",
+      "summary": "a decision tree for the classification of internal cylinder leakage. Moreover, decision trees, and their underlying algorithm, show low sensitivity of classification performance to the size of the feature sets that they are trained with [19], which makes them well suited for the task of processing the initially large feature set. To mitigate the tendency of decision trees to overfit, the maximum number of levels of the trees is limited. A maximum of five levels is heuristically found to provide a low variance of classification accuracy with no indication of overfitting."
+    },
+    {
+      "section": "106",
+      "heading": "PDF p. 10: 3.3. Feature Extraction and Selection (8e30002be9448350:p10:106:bad727d196cc)",
+      "pdf_page": 10,
+      "printed_page": "10 of 19",
+      "summary": "Figure 6. Concept of adding segment features to the base set of global features shown for two"
+    },
+    {
+      "section": "107",
+      "heading": "PDF p. 10: 3.3. Feature Extraction and Selection (8e30002be9448350:p10:107:8085ea43f6c0)",
+      "pdf_page": 10,
+      "printed_page": "10 of 19",
+      "summary": "subsignals and the features “maximum” and “minimum”. A decision tree classifier is a machine learning model that aims at hierarchically dividing a given dataset into groups of homogenous classes [27], which, in this case, are the classes “fault” and “no fault”. The decision rules derived during training are based on defining threshold values for certain features, which then allow to classify a data instance. After training, the features and the corresponding threshold values of the different decision nodes can be inspected. Subsequently, it can be comprehended which features enable the"
+    },
+    {
+      "section": "108",
+      "heading": "PDF p. 10: 3.3. Feature Extraction and Selection (8e30002be9448350:p10:108:1087be621b98)",
+      "pdf_page": 10,
+      "printed_page": "10 of 19",
+      "summary": "effective separation of the data instances. Figure 7 shows the first two levels of a decision"
+    },
+    {
+      "section": "109",
+      "heading": "PDF p. 10: 3.3. Feature Extraction and Selection (8e30002be9448350:p10:109:2bc6144b2cf1)",
+      "pdf_page": 10,
+      "printed_page": "10 of 19",
+      "summary": "tree for the classification of internal cylinder leakage. Moreover, decision trees, and their underlying algorithm, show low sensitivity of classification performance to the size of the feature sets that they are trained with [19], which makes them well suited for the task of processing the initially large feature set. To mitigate the tendency of decision trees to overfit, the maximum number of levels of the trees is limited. A maximum of five levels is heuristically found to provide a low variance of classification accuracy with no indication of overfitting."
+    },
+    {
+      "section": "110",
+      "heading": "PDF p. 10: 3.3. Feature Extraction and Selection (8e30002be9448350:p10:110:8e42f4cd525f)",
+      "pdf_page": 10,
+      "printed_page": "10 of 19",
+      "summary": "Energies 2022, 15, x FOR PEER REVIEW 11 of 19"
+    },
+    {
+      "section": "111",
+      "heading": "PDF p. 10: 3.3. Feature Extraction and Selection (8e30002be9448350:p10:111:3d8302272ee6)",
+      "pdf_page": 10,
+      "printed_page": "10 of 19",
+      "summary": "Figure 7. First two levels of a decision tree for the classification of internal leakage at the cylinder."
+    },
+    {
+      "section": "112",
+      "heading": "PDF p. 10: 3.3. Feature Extraction and Selection (8e30002be9448350:p10:112:471987ee569c)",
+      "pdf_page": 10,
+      "printed_page": "10 of 19",
+      "summary": "Threshold values relate to features scaled by means of standardization. As each of the considered component faults of the hydraulic press has a different impact on the machine behavior, the feature selection procedure is repeated for each of the considered faults. Furthermore, the resulting sets of selected features can depend on the specific set of training data used during selection. Random elements included in the CART algorithm, which is here used for training the decision trees, further add to the stochastic variation of the training results. Therefore, the feature selection is performed in the form of a 5‐fold cross‐validation. For this, the training and testing of each decision tree is repeated five times, using different excerpts of the data for training and testing in each repetition. Finally, the union set of features selected in all repetitions is formed and used"
+    },
+    {
+      "section": "113",
+      "heading": "PDF p. 10: 3.3. Feature Extraction and Selection (8e30002be9448350:p10:113:da9719440016)",
+      "pdf_page": 10,
+      "printed_page": "10 of 19",
+      "summary": "for the training the final classification models. Figure 8 shows the procedure of feature"
+    },
+    {
+      "section": "114",
+      "heading": "PDF p. 10: 3.3. Feature Extraction and Selection (8e30002be9448350:p10:114:3bf67f351b9f)",
+      "pdf_page": 10,
+      "printed_page": "10 of 19",
+      "summary": "extraction and cross‐validated feature selection. The data scaling is not illustrated therein, but standardization is performed within the cross‐validation for each training and testing split individually."
+    },
+    {
+      "section": "115",
+      "heading": "PDF p. 10: 3.3. Feature Extraction and Selection (8e30002be9448350:p10:115:79350fb9f0cc)",
+      "pdf_page": 10,
+      "printed_page": "10 of 19",
+      "summary": "Figure 8. Process of feature extraction and cross‐validated feature selection."
+    },
+    {
+      "section": "116",
+      "heading": "PDF p. 10: 3.4. Model Setup, Training and Evaluation (8e30002be9448350:p10:116:bf5ec832c9a3)",
+      "pdf_page": 10,
+      "printed_page": "10 of 19",
+      "summary": "3.4. Model Setup, Training and Evaluation Apart from the decision tree classifiers used during feature selection, the final fault classification is realized using feedforward neural networks. The problem of classifying the machine state is set up as a composition of single‐target classifications with binary targets. This means that a model for binary classification is set up and trained for each of the considered component faults individually. This allows us to build smaller models, which potentially can be trained more efficiently and transparently. Moreover, modular fault classification models can be generated independently and on demand, while multi‐ target classification would require the a priori definition of all possible fault cases that can be expected in a system. Furthermore, using a separate classifier for each fault allows us to obtain a diagnosis without the issue of an exponential increase in the number of class labels with an increasing number of faults, as would be the case in multi‐target, multi‐ Data (raw) Train-Test- Splitting Data (raw) Training Data (raw) Test Data (features) Training Data (features) Test Feature Extraction Cross Validation Splitting Data (features) Training Splits Cross Validated Feature Selection Union Sets of Selected Features"
+    },
+    {
+      "section": "117",
+      "heading": "PDF p. 10: 3.4. Model Setup, Training and Evaluation (8e30002be9448350:p10:117:3d8302272ee6)",
+      "pdf_page": 10,
+      "printed_page": "10 of 19",
+      "summary": "Figure 7. First two levels of a decision tree for the classification of internal leakage at the cylinder."
+    },
+    {
+      "section": "118",
+      "heading": "PDF p. 10: 3.4. Model Setup, Training and Evaluation (8e30002be9448350:p10:118:1ab030c28459)",
+      "pdf_page": 10,
+      "printed_page": "10 of 19",
+      "summary": "Threshold values relate to features scaled by means of standardization. As each of the considered component faults of the hydraulic press has a different impact on the machine behavior, the feature selection procedure is repeated for each of the considered faults. Furthermore, the resulting sets of selected features can depend on the specific set of training data used during selection. Random elements included in the"
+    },
+    {
+      "section": "119",
+      "heading": "PDF p. 11: 3.4. Model Setup, Training and Evaluation (8e30002be9448350:p11:119:5888b3d0e9e5)",
+      "pdf_page": 11,
+      "printed_page": "11 of 19",
+      "summary": "CART algorithm, which is here used for training the decision trees, further add to the stochastic variation of the training results. Therefore, the feature selection is performed in the form of a 5-fold cross-validation. For this, the training and testing of each decision tree is repeated five times, using different excerpts of the data for training and testing in each repetition. Finally, the union set of features selected in all repetitions is formed and used"
+    },
+    {
+      "section": "120",
+      "heading": "PDF p. 11: 3.4. Model Setup, Training and Evaluation (8e30002be9448350:p11:120:da9719440016)",
+      "pdf_page": 11,
+      "printed_page": "11 of 19",
+      "summary": "for the training the final classification models. Figure 8 shows the procedure of feature"
+    },
+    {
+      "section": "121",
+      "heading": "PDF p. 11: 3.4. Model Setup, Training and Evaluation (8e30002be9448350:p11:121:c436190c86f7)",
+      "pdf_page": 11,
+      "printed_page": "11 of 19",
+      "summary": "extraction and cross-validated feature selection. The data scaling is not illustrated therein, but standardization is performed within the cross-validation for each training and testing split individually."
+    },
+    {
+      "section": "122",
+      "heading": "PDF p. 11: 3.4. Model Setup, Training and Evaluation (8e30002be9448350:p11:122:8e42f4cd525f)",
+      "pdf_page": 11,
+      "printed_page": "11 of 19",
+      "summary": "Energies 2022, 15, x FOR PEER REVIEW 11 of 19"
+    },
+    {
+      "section": "123",
+      "heading": "PDF p. 11: 3.4. Model Setup, Training and Evaluation (8e30002be9448350:p11:123:3d8302272ee6)",
+      "pdf_page": 11,
+      "printed_page": "11 of 19",
+      "summary": "Figure 7. First two levels of a decision tree for the classification of internal leakage at the cylinder."
+    },
+    {
+      "section": "124",
+      "heading": "PDF p. 11: 3.4. Model Setup, Training and Evaluation (8e30002be9448350:p11:124:471987ee569c)",
+      "pdf_page": 11,
+      "printed_page": "11 of 19",
+      "summary": "Threshold values relate to features scaled by means of standardization. As each of the considered component faults of the hydraulic press has a different impact on the machine behavior, the feature selection procedure is repeated for each of the considered faults. Furthermore, the resulting sets of selected features can depend on the specific set of training data used during selection. Random elements included in the CART algorithm, which is here used for training the decision trees, further add to the stochastic variation of the training results. Therefore, the feature selection is performed in the form of a 5‐fold cross‐validation. For this, the training and testing of each decision tree is repeated five times, using different excerpts of the data for training and testing in each repetition. Finally, the union set of features selected in all repetitions is formed and used"
+    },
+    {
+      "section": "125",
+      "heading": "PDF p. 11: 3.4. Model Setup, Training and Evaluation (8e30002be9448350:p11:125:da9719440016)",
+      "pdf_page": 11,
+      "printed_page": "11 of 19",
+      "summary": "for the training the final classification models. Figure 8 shows the procedure of feature"
+    },
+    {
+      "section": "126",
+      "heading": "PDF p. 11: 3.4. Model Setup, Training and Evaluation (8e30002be9448350:p11:126:3bf67f351b9f)",
+      "pdf_page": 11,
+      "printed_page": "11 of 19",
+      "summary": "extraction and cross‐validated feature selection. The data scaling is not illustrated therein, but standardization is performed within the cross‐validation for each training and testing split individually."
+    },
+    {
+      "section": "127",
+      "heading": "PDF p. 11: 3.4. Model Setup, Training and Evaluation (8e30002be9448350:p11:127:79350fb9f0cc)",
+      "pdf_page": 11,
+      "printed_page": "11 of 19",
+      "summary": "Figure 8. Process of feature extraction and cross‐validated feature selection."
+    },
+    {
+      "section": "128",
+      "heading": "PDF p. 11: 3.4. Model Setup, Training and Evaluation (8e30002be9448350:p11:128:bf5ec832c9a3)",
+      "pdf_page": 11,
+      "printed_page": "11 of 19",
+      "summary": "3.4. Model Setup, Training and Evaluation Apart from the decision tree classifiers used during feature selection, the final fault classification is realized using feedforward neural networks. The problem of classifying the machine state is set up as a composition of single‐target classifications with binary targets. This means that a model for binary classification is set up and trained for each of the considered component faults individually. This allows us to build smaller models, which potentially can be trained more efficiently and transparently. Moreover, modular fault classification models can be generated independently and on demand, while multi‐ target classification would require the a priori definition of all possible fault cases that can be expected in a system. Furthermore, using a separate classifier for each fault allows us to obtain a diagnosis without the issue of an exponential increase in the number of class labels with an increasing number of faults, as would be the case in multi‐target, multi‐ Data (raw) Train-Test- Splitting Data (raw) Training Data (raw) Test Data (features) Training Data (features) Test Feature Extraction Cross Validation Splitting Data (features) Training Splits Cross Validated Feature Selection Union Sets of Selected Features"
+    },
+    {
+      "section": "129",
+      "heading": "PDF p. 11: 3.4. Model Setup, Training and Evaluation (8e30002be9448350:p11:129:28d2706c73d7)",
+      "pdf_page": 11,
+      "printed_page": "11 of 19",
+      "summary": "Figure 8. Process of feature extraction and cross-validated feature selection."
+    },
+    {
+      "section": "130",
+      "heading": "PDF p. 11: 3.4. Model Setup, T raining and Evaluation (8e30002be9448350:p11:130:195e3b436530)",
+      "pdf_page": 11,
+      "printed_page": "11 of 19",
+      "summary": "3.4. Model Setup, T raining and Evaluation Apart from the decision tree classifiers used during feature selection, the final fault classification is realized using feedforward neural networks. The problem of classifying the machine state is set up as a composition of single-target classifications with binary targets. This means that a model for binary classification is set up and trained for each of the considered component faults individually. This allows us to build smaller models, which potentially can be trained more efficiently and transparently. Moreover, modular fault classification models can be generated independently and on demand, while multi-target classification would require the a priori definition of all possible fault cases that can be expected in a system. Furthermore, using a separate classifier for each fault allows to obtain a diagnosis without the issue of an exponential increase in the number of class labels with an increasing number of faults, as would be the case in multi-target, multi-class classification. However, one disadvantage of the considered setup is that interdependencies between fault occurrences cannot be considered by the models. The hyperparameters of the feedforward neural networks comprise the structural hyperparameters of the network, such as the number of hidden layers, number of nodes per layer and activation function of each layer, as well as fitting hyperparameters such as the"
+    },
+    {
+      "section": "131",
+      "heading": "PDF p. 11: 3.4. Model Setup, T raining and Evaluation (8e30002be9448350:p11:131:199c670c9b21)",
+      "pdf_page": 11,
+      "printed_page": "11 of 19",
+      "summary": "loss function and the learning rate. As with the definition of the labels described previously in this section, the definition of the fitting hyperparameters depends on the definition of the problem at hand. Given that a binary classification is the targeted task, options for selecting the loss function are narrowed down to loss metrics, which are suitable for evaluating the outputs of the model against binary labels. Here, the binary cross-entropy is used as a loss metric. Furthermore, the selection of a learning rate can be simplified to only defining a starting learning rate when a state-of-the-art optimization algorithm with an adaptive learning rate is used. The Adam algorithm is used in this study, with a default setting of the starting leaning rate of 0.001. Similarly, the numbers of nodes on the input layers and output layers of the neural networks are predetermined by the number of features fed to the models and the number of labels to predict, respectively. While the input layer is set to have a ReLU activation function, a sigmoid activation function is used in all hidden layers and the output layer. Further structural hyperparameters of the neural networks, which are the number of hidden layers and the number of nodes therein, are determined by means of a grid search. Different model structures are set up and trained so that the best model structure of the considered configurations can be identified for each fault case. The scheme of the grid search and the"
+    },
+    {
+      "section": "132",
+      "heading": "PDF p. 12: 3.4. Model Setup, T raining and Evaluation (8e30002be9448350:p12:132:5255cc48e0a9)",
+      "pdf_page": 12,
+      "printed_page": "12 of 19",
+      "summary": "concept of varying the model structure are shown in Figure 9. The scheme shows that three"
+    },
+    {
+      "section": "133",
+      "heading": "PDF p. 12: 3.4. Model Setup, T raining and Evaluation (8e30002be9448350:p12:133:4bb6703d1b0e)",
+      "pdf_page": 12,
+      "printed_page": "12 of 19",
+      "summary": "different numbers of hidden layers and four different settings of the maximal number of nodes are varied. For a given number of hidden layers, the first hidden layer is constructed with the maximal number of nodes defined. Then, in each subsequent layer, the number of nodes is halved."
+    },
+    {
+      "section": "134",
+      "heading": "PDF p. 12: 3.4. Model Setup, T raining and Evaluation (8e30002be9448350:p12:134:d43c0bf1000a)",
+      "pdf_page": 12,
+      "printed_page": "12 of 19",
+      "summary": "Energies 2022, 15, x FOR PEER REVIEW 12 of 19"
+    },
+    {
+      "section": "135",
+      "heading": "PDF p. 12: 3.4. Model Setup, T raining and Evaluation (8e30002be9448350:p12:135:078bc0ea88a5)",
+      "pdf_page": 12,
+      "printed_page": "12 of 19",
+      "summary": "class classification. However, one disadvantage of the considered setup is that interde‐ pendencies between fault occurrences cannot be considered by the models. The hyperparameters of the feedforward neural networks comprise the structural hyperparameters of the network, such as the number of hidden layers, number of nodes per layer and activation function of each layer, as well as fitting hyperparameters such as the loss function and the learning rate. As with the definition of the labels described pre‐ viously in this section, the definition of the fitting hyperparameters depends on the defi‐ nition of the problem at hand. Given that a binary classification is the targeted task, op‐ tions for selecting the loss function are narrowed down to loss metrics, which are suitable for evaluating the outputs of the model against binary labels. Here, the binary cross‐en‐ tropy is used as a loss metric. Furthermore, the selection of a learning rate can be simpli‐ fied to only defining a starting learning rate when a state‐of‐the‐art optimization algo‐ rithm with an adaptive learning rate is used. The Adam algorithm is used in this study, with a default setting of the starting leaning rate of 0.001. Similarly, the numbers of nodes on the input layers and output layers of the neural networks are predetermined by the number of features fed to the models and the number of labels to predict, respectively. While the input layer is set to have a ReLU activation"
+    },
+    {
+      "section": "136",
+      "heading": "PDF p. 12: 3.4. Model Setup, T raining and Evaluation (8e30002be9448350:p12:136:2965fb2758db)",
+      "pdf_page": 12,
+      "printed_page": "12 of 19",
+      "summary": "function, a sigmoid activation function is used in all hidden layers and the output layer. Further structural hyperparameters of the neural networks, which are the number of hid‐ den layers and the number of nodes therein, are determined by means of a grid search. Different model structures are set up and trained so that the best model structure of the considered configurations can be identified for each fault case. The scheme of the grid"
+    },
+    {
+      "section": "137",
+      "heading": "PDF p. 12: 3.4. Model Setup, T raining and Evaluation (8e30002be9448350:p12:137:b56cdeee486d)",
+      "pdf_page": 12,
+      "printed_page": "12 of 19",
+      "summary": "search and the concept of varying the model structure are shown in Figure 9. The scheme"
+    },
+    {
+      "section": "138",
+      "heading": "PDF p. 12: 3.4. Model Setup, T raining and Evaluation (8e30002be9448350:p12:138:917d4e2ce0f6)",
+      "pdf_page": 12,
+      "printed_page": "12 of 19",
+      "summary": "shows that three different numbers of hidden layers and four different settings of the max‐ imal number of nodes are varied. For a given number of hidden layers, the first hidden layer is constructed with the maximal number of nodes defined. Then, in each subsequent layer, the number of nodes is halved."
+    },
+    {
+      "section": "139",
+      "heading": "PDF p. 12: 3.4. Model Setup, T raining and Evaluation (8e30002be9448350:p12:139:d803cc7b9aca)",
+      "pdf_page": 12,
+      "printed_page": "12 of 19",
+      "summary": "Figure 9. Applied scheme of grid search and corresponding model hyperparameters."
+    },
+    {
+      "section": "140",
+      "heading": "PDF p. 12: 3.4. Model Setup, T raining and Evaluation (8e30002be9448350:p12:140:8f224d053948)",
+      "pdf_page": 12,
+      "printed_page": "12 of 19",
+      "summary": "As with the feature selection step, each model configuration considered in the grid search is trained and tested with different excerpts of the data within a 5‐fold cross‐vali‐ dation. A further test set, which is held out from the whole process of feature selection and model tuning, is finally used to evaluate the performance of the models selected in the grid search. The test set comprises around 40,000 working cycles, which is 20% of the available data. This form of validation procedure is referred to as the three‐way holdout method and is required to obtain an unbiased, final estimate of the model performance, as the test data used in the cross‐validation loop were already involved during feature selection and grid search [28]. The classification performance of the models is evaluated using the balanced accuracy. The balanced accuracy is defined as the mean value of the"
+    },
+    {
+      "section": "141",
+      "heading": "PDF p. 12: 3.4. Model Setup, T raining and Evaluation (8e30002be9448350:p12:141:d803cc7b9aca)",
+      "pdf_page": 12,
+      "printed_page": "12 of 19",
+      "summary": "Figure 9. Applied scheme of grid search and corresponding model hyperparameters."
+    },
+    {
+      "section": "142",
+      "heading": "PDF p. 12: 3.4. Model Setup, T raining and Evaluation (8e30002be9448350:p12:142:b18e2f4fe1ef)",
+      "pdf_page": 12,
+      "printed_page": "12 of 19",
+      "summary": "As with the feature selection step, each model configuration considered in the grid search is trained and tested with different excerpts of the data within a 5-fold cross- validation. A further test set, which is held out from the whole process of feature selection and model tuning, is finally used to evaluate the performance of the models selected in the grid search. The test set comprises around 40,000 working cycles, which is 20% of the available data. This form of validation procedure is referred to as the three-way holdout method and is required to obtain an unbiased, final estimate of the model performance, as the test data used in the cross-validation loop were already involved during feature selection and grid search [28]. The classification performance of the models is evaluated using the balanced accuracy. The balanced accuracy is defined as the mean value of the true-positive rate and the true-negative rate and thus gives a balanced estimate indepen- dent of the class distribution of the data [29]. The applied procedure of the cross-validated"
+    },
+    {
+      "section": "143",
+      "heading": "PDF p. 12: 3.4. Model Setup, T raining and Evaluation (8e30002be9448350:p12:143:6366ee105ae7)",
+      "pdf_page": 12,
+      "printed_page": "12 of 19",
+      "summary": "grid search is illustrated in Figure 10."
+    },
+    {
+      "section": "144",
+      "heading": "PDF p. 12: 3.4. Model Setup, T raining and Evaluation (8e30002be9448350:p12:144:5835df615ccd)",
+      "pdf_page": 12,
+      "printed_page": "12 of 19",
+      "summary": "Energies 2022, 15, x FOR PEER REVIEW 13 of 19"
+    },
+    {
+      "section": "145",
+      "heading": "PDF p. 12: 3.4. Model Setup, T raining and Evaluation (8e30002be9448350:p12:145:8f20b184a74d)",
+      "pdf_page": 12,
+      "printed_page": "12 of 19",
+      "summary": "true‐positive rate and the true‐negative rate and thus gives a balanced estimate independ‐ ent of the class distribution of the data [29]. The applied procedure of the cross‐validated"
+    },
+    {
+      "section": "146",
+      "heading": "PDF p. 12: 3.4. Model Setup, T raining and Evaluation (8e30002be9448350:p12:146:6366ee105ae7)",
+      "pdf_page": 12,
+      "printed_page": "12 of 19",
+      "summary": "grid search is illustrated in Figure 10."
+    },
+    {
+      "section": "147",
+      "heading": "PDF p. 12: 3.4. Model Setup, T raining and Evaluation (8e30002be9448350:p12:147:153c07e7cbae)",
+      "pdf_page": 12,
+      "printed_page": "12 of 19",
+      "summary": "Figure 10. Procedure of cross‐validated grid search and final evaluation of models following the"
+    },
+    {
+      "section": "148",
+      "heading": "PDF p. 12: 3.4. Model Setup, T raining and Evaluation (8e30002be9448350:p12:148:972eec04789f)",
+      "pdf_page": 12,
+      "printed_page": "12 of 19",
+      "summary": "three‐way hold‐out method."
+    },
+    {
+      "section": "149",
+      "heading": "PDF p. 12: 4. Results (8e30002be9448350:p12:149:62142059f88d)",
+      "pdf_page": 12,
+      "printed_page": "12 of 19",
+      "summary": "4. Results"
+    },
+    {
+      "section": "150",
+      "heading": "PDF p. 12: 4.1. Results of the Grid Search (8e30002be9448350:p12:150:b477c8b5eb3c)",
+      "pdf_page": 12,
+      "printed_page": "12 of 19",
+      "summary": "4.1. Results of the Grid Search The mean classification accuracies of the best models identified in the grid search are"
+    },
+    {
+      "section": "151",
+      "heading": "PDF p. 12: 4.1. Results of the Grid Search (8e30002be9448350:p12:151:6b5c90f982fd)",
+      "pdf_page": 12,
+      "printed_page": "12 of 19",
+      "summary": "shown in Table 2 for the different faults, for different feature sets, as well as with and"
+    },
+    {
+      "section": "152",
+      "heading": "PDF p. 12: 4.1. Results of the Grid Search (8e30002be9448350:p12:152:10cf302dd2bb)",
+      "pdf_page": 12,
+      "printed_page": "12 of 19",
+      "summary": "without feature selection. Table 3 lists the corresponding structures of these models. For"
+    },
+    {
+      "section": "153",
+      "heading": "PDF p. 12: 4.1. Results of the Grid Search (8e30002be9448350:p12:153:79864acffa33)",
+      "pdf_page": 12,
+      "printed_page": "12 of 19",
+      "summary": "the faults of internal cylinder leakage ஼௒,௅௜, the position sensor offset ஼௒,௢௙௙ and the ex‐ ternal leakage at the hydraulic power supply ௉ௌ,௅௘, high classification accuracies around 99% are already obtained with the base set of global features. This range of accuracies is obtained for these faults with all tested structural configurations of the neural networks, with no clear dependence on model size and a maximal deviation between the best‐ and worst‐performing models of less than 1% across all feature sets. Therefore, the smallest possible model structure (one hidden layer with eight nodes) is also considered the best‐ performing model for these faults. A marginal increase in the model performance can be observed for these three faults when extending the feature sets and applying feature se‐ lection. For the fault of worn control edges on the proportional valve ଴,௉௏, a similar trend is observed when increasing the feature set, while the feature selection does not always lead to improved maximal performance. Regarding the model size, however, the feature selection leads to the same effect as stated above for other faults, where the difference in performance between model sizes becomes marginal and the smallest models can be re‐ garded as the best‐performing models for a specific configuration. Using an increased set of features clearly improves the performance of the classifiers for the faults of increased"
+    },
+    {
+      "section": "154",
+      "heading": "PDF p. 12: 4.1. Results of the Grid Search (8e30002be9448350:p12:154:ac7c780dee4a)",
+      "pdf_page": 12,
+      "printed_page": "12 of 19",
+      "summary": "friction at the cylinder ஼௒,ி௥ and an external leakage at the cylinder ஼௒,௅௘. The predic‐ tion of increased friction appears to benefit from added derivative and segment features likewise. In contrast, for the external leakage, the information added by segment features appears to mainly induce the improvement, especially when no feature selection is ap‐ plied. Moreover, for both latter faults, the best‐performing models have larger network structures when feature selection is considered. While the achieved maximal accuracies can be considered high performance scores for the increased friction and the external cyl‐ inder leakage, the models cannot fully resolve the targeted input–output relationship with the given data and considered model structures. Data (features) Training Data (features) Test Cross Validation Splitting Data (features) Training Splits Cross Validated Grid Search Data (features) Training Data (features) Test Pick Selected Features Union Sets of Selected Features Best Hyper- parameters Final Evaluation of Best Models"
+    },
+    {
+      "section": "155",
+      "heading": "PDF p. 12: 4.1. Results of the Grid Search (8e30002be9448350:p12:155:858d08116bf9)",
+      "pdf_page": 12,
+      "printed_page": "12 of 19",
+      "summary": "Figure 10. Procedure of cross-validated grid search and final evaluation of models following the"
+    },
+    {
+      "section": "156",
+      "heading": "PDF p. 12: 4.1. Results of the Grid Search (8e30002be9448350:p12:156:6d52d9304182)",
+      "pdf_page": 12,
+      "printed_page": "12 of 19",
+      "summary": "three-way hold-out method."
+    },
+    {
+      "section": "157",
+      "heading": "PDF p. 13: 4. Results (8e30002be9448350:p13:157:62142059f88d)",
+      "pdf_page": 13,
+      "printed_page": "13 of 19",
+      "summary": "4. Results"
+    },
+    {
+      "section": "158",
+      "heading": "PDF p. 13: 4.1. Results of the Grid Search (8e30002be9448350:p13:158:72486a6e599c)",
+      "pdf_page": 13,
+      "printed_page": "13 of 19",
+      "summary": "4.1. Results of the Grid Search The mean classification accuracies of the best models identified in the grid search"
+    },
+    {
+      "section": "159",
+      "heading": "PDF p. 13: 4.1. Results of the Grid Search (8e30002be9448350:p13:159:d0db0a2ea5b8)",
+      "pdf_page": 13,
+      "printed_page": "13 of 19",
+      "summary": "are shown in Table 2 for the different faults, for different feature sets, as well as with and"
+    },
+    {
+      "section": "160",
+      "heading": "PDF p. 13: 4.1. Results of the Grid Search (8e30002be9448350:p13:160:10cf302dd2bb)",
+      "pdf_page": 13,
+      "printed_page": "13 of 19",
+      "summary": "without feature selection. Table 3 lists the corresponding structures of these models. For"
+    },
+    {
+      "section": "161",
+      "heading": "PDF p. 13: 4.1. Results of the Grid Search (8e30002be9448350:p13:161:51d40a85437a)",
+      "pdf_page": 13,
+      "printed_page": "13 of 19",
+      "summary": "the faults of internal cylinder leakage QCY,Li, the position sensor offset xCY, o f f and the external leakage at the hydraulic power supplyQPS,Le, high classification accuracies around 99% are already obtained with the base set of global features. This range of accuracies is obtained for these faults with all tested structural configurations of the neural networks, with no clear dependence on model size and a maximal deviation between the best- and worst-performing models of less than 1% across all feature sets. Therefore, the smallest possible model structure (one hidden layer with eight nodes) is also considered the best- performing model for these faults. A marginal increase in the model performance can be observed for these three faults when extending the feature sets and applying feature selection. For the fault of worn control edges on the proportional valvey0,PV, a similar trend is observed when increasing the feature set, while the feature selection does not always lead to improved maximal performance. Regarding the model size, however, the feature selection leads to the same effect as stated above for other faults, where the difference in performance between model sizes becomes marginal and the smallest models can be regarded as the best-performing models for a specific configuration. Using an increased set of features clearly improves the performance of the classifiers for the faults of increased"
+    },
+    {
+      "section": "162",
+      "heading": "PDF p. 13: 4.1. Results of the Grid Search (8e30002be9448350:p13:162:aafc277963e1)",
+      "pdf_page": 13,
+      "printed_page": "13 of 19",
+      "summary": "friction at the cylinder FCY,Fr and an external leakage at the cylinder QCY,Le. The prediction of increased friction appears to benefit from added derivative and segment features likewise. In contrast, for the external leakage, the information added by segment features appears to mainly induce the improvement, especially when no feature selection is applied. Moreover, for both latter faults, the best-performing models have larger network structures when feature selection is considered. While the achieved maximal accuracies can be considered high performance scores for the increased friction and the external cylinder leakage, the models cannot fully resolve the targeted input–output relationship with the given data and considered model structures."
+    },
+    {
+      "section": "163",
+      "heading": "PDF p. 13: 4.1. Results of the Grid Search (8e30002be9448350:p13:163:3767db2de920)",
+      "pdf_page": 13,
+      "printed_page": "13 of 19",
+      "summary": "Table 2. Mean classification accuracies obtained with the best model during the grid search with and"
+    },
+    {
+      "section": "164",
+      "heading": "PDF p. 13: 4.1. Results of the Grid Search (8e30002be9448350:p13:164:6af4a2f0518d)",
+      "pdf_page": 13,
+      "printed_page": "13 of 19",
+      "summary": "without feature selection, for different feature sets and for different faults. Best results for each fault are highlighted in bold. Increased Cylinder Friction FCY,Fr Internal Cylinder Leakage QCY,Li External Cylinder Leakage QCY,Le Feature Set Without Selection With Selection Without Selection With Selection Without Selection With Selection"
+    },
+    {
+      "section": "165",
+      "heading": "PDF p. 13: 4.1. Results of the Grid Search (8e30002be9448350:p13:165:9fea7889d395)",
+      "pdf_page": 13,
+      "printed_page": "13 of 19",
+      "summary": "Global 93.60% 93.57% 98.65% 99.29% 78.72% 78.81%"
+    },
+    {
+      "section": "166",
+      "heading": "PDF p. 13: 4.1. Results of the Grid Search (8e30002be9448350:p13:166:aa7f6efa657e)",
+      "pdf_page": 13,
+      "printed_page": "13 of 19",
+      "summary": "Global + derivative 95.51% 94.97% 98.44% 99.13% 78.68% 82.32%"
+    },
+    {
+      "section": "167",
+      "heading": "PDF p. 13: 4.1. Results of the Grid Search (8e30002be9448350:p13:167:1cc6f69973db)",
+      "pdf_page": 13,
+      "printed_page": "13 of 19",
+      "summary": "Global + segment 96.87% 95.91% 99.26% 99.45% 88.69% 86.52%"
+    },
+    {
+      "section": "168",
+      "heading": "PDF p. 13: 4.1. Results of the Grid Search (8e30002be9448350:p13:168:6fb770f60cab)",
+      "pdf_page": 13,
+      "printed_page": "13 of 19",
+      "summary": "Global + segment + deriv. 96.81% 97.09% 99.21% 99.51% 88.38% 89.69%"
+    },
+    {
+      "section": "169",
+      "heading": "PDF p. 13: 4.1. Results of the Grid Search (8e30002be9448350:p13:169:7dc4ab371b28)",
+      "pdf_page": 13,
+      "printed_page": "13 of 19",
+      "summary": "Position Sensor Offset xCY,off Worn Control Edges Prop. Valve y0,PV External Leakage at Hydr. Power Supply QPS,Le Feature Set Without Selection With Selection Without Selection With Selection Without Selection With Selection"
+    },
+    {
+      "section": "170",
+      "heading": "PDF p. 13: 4.1. Results of the Grid Search (8e30002be9448350:p13:170:039f1166fde7)",
+      "pdf_page": 13,
+      "printed_page": "13 of 19",
+      "summary": "Global 98.51% 99.68% 96.62% 96.42% 99.69% 99.78%"
+    },
+    {
+      "section": "171",
+      "heading": "PDF p. 13: 4.1. Results of the Grid Search (8e30002be9448350:p13:171:ef351ba3164f)",
+      "pdf_page": 13,
+      "printed_page": "13 of 19",
+      "summary": "Global + derivative 98.06% 99.64% 96.69% 96.44% 99.71% 99.82%"
+    },
+    {
+      "section": "172",
+      "heading": "PDF p. 13: 4.1. Results of the Grid Search (8e30002be9448350:p13:172:8e2f2a25add7)",
+      "pdf_page": 13,
+      "printed_page": "13 of 19",
+      "summary": "Global + segment 99.28% 99.83% 98.57% 98.93% 99.70% 99.83%"
+    },
+    {
+      "section": "173",
+      "heading": "PDF p. 13: 4.1. Results of the Grid Search (8e30002be9448350:p13:173:c43ff77d21b4)",
+      "pdf_page": 13,
+      "printed_page": "13 of 19",
+      "summary": "Global + segment + deriv. 99.10% 99.67% 98.38% 98.94% 99.70% 99.85%"
+    },
+    {
+      "section": "174",
+      "heading": "PDF p. 14: 4.1. Results of the Grid Search (8e30002be9448350:p14:174:2a2e87c0ce33)",
+      "pdf_page": 14,
+      "printed_page": "14 of 19",
+      "summary": "Table 3. Structure of the hidden layers of the best models obtained from the grid search with and"
+    },
+    {
+      "section": "175",
+      "heading": "PDF p. 14: 4.1. Results of the Grid Search (8e30002be9448350:p14:175:328cd2d0b549)",
+      "pdf_page": 14,
+      "printed_page": "14 of 19",
+      "summary": "without feature selection, for different feature sets and for different faults. Increased Cylinder Friction FCY,Fr Internal Cylinder Leakage QCY,Li External Cylinder Leakage QCY,Le Feature Set Without Selection With Selection Without Selection With Selection Without Selection With Selection"
+    },
+    {
+      "section": "176",
+      "heading": "PDF p. 14: 4.1. Results of the Grid Search (8e30002be9448350:p14:176:499018a77c7d)",
+      "pdf_page": 14,
+      "printed_page": "14 of 19",
+      "summary": "Global (256) (512, 256) (8) (8) (256) (256, 128)"
+    },
+    {
+      "section": "177",
+      "heading": "PDF p. 14: 4.1. Results of the Grid Search (8e30002be9448350:p14:177:420ed0f45fd1)",
+      "pdf_page": 14,
+      "printed_page": "14 of 19",
+      "summary": "Global + derivative (64) (256) (8) (8) (64, 32, 16) (512, 256)"
+    },
+    {
+      "section": "178",
+      "heading": "PDF p. 14: 4.1. Results of the Grid Search (8e30002be9448350:p14:178:2e831de1b710)",
+      "pdf_page": 14,
+      "printed_page": "14 of 19",
+      "summary": "Global + segment (64, 32) (512, 256) (8) (8) (64, 32) (512, 256)"
+    },
+    {
+      "section": "179",
+      "heading": "PDF p. 14: 4.1. Results of the Grid Search (8e30002be9448350:p14:179:3231ad862281)",
+      "pdf_page": 14,
+      "printed_page": "14 of 19",
+      "summary": "Global + segment + deriv. (256, 128) (256, 128) (8) (8) (64, 32, 16) (512, 256, 128)"
+    },
+    {
+      "section": "180",
+      "heading": "PDF p. 14: 4.1. Results of the Grid Search (8e30002be9448350:p14:180:7dc4ab371b28)",
+      "pdf_page": 14,
+      "printed_page": "14 of 19",
+      "summary": "Position Sensor Offset xCY,off Worn Control Edges Prop. Valve y0,PV External Leakage at Hydr. Power Supply QPS,Le Feature Set Without Selection With Selection Without Selection With Selection Without Selection With Selection"
+    },
+    {
+      "section": "181",
+      "heading": "PDF p. 14: 4.1. Results of the Grid Search (8e30002be9448350:p14:181:27385f8ccba2)",
+      "pdf_page": 14,
+      "printed_page": "14 of 19",
+      "summary": "Global (8) (8) (512, 256, 128) (512, 256) (8) (8)"
+    },
+    {
+      "section": "182",
+      "heading": "PDF p. 14: 4.1. Results of the Grid Search (8e30002be9448350:p14:182:528eccfdacc4)",
+      "pdf_page": 14,
+      "printed_page": "14 of 19",
+      "summary": "Global + derivative (8) (8) (256) (256) (8) (8)"
+    },
+    {
+      "section": "183",
+      "heading": "PDF p. 14: 4.1. Results of the Grid Search (8e30002be9448350:p14:183:da62c0bbddb0)",
+      "pdf_page": 14,
+      "printed_page": "14 of 19",
+      "summary": "Global + segment (8) (8) (64, 32, 16) (8) (8) (8)"
+    },
+    {
+      "section": "184",
+      "heading": "PDF p. 14: 4.1. Results of the Grid Search (8e30002be9448350:p14:184:91afbcf89ffb)",
+      "pdf_page": 14,
+      "printed_page": "14 of 19",
+      "summary": "Global + segment + deriv. (8) (8) (8) (8) (8) (8)"
+    },
+    {
+      "section": "185",
+      "heading": "PDF p. 14: 4.1. Results of the Grid Search (8e30002be9448350:p14:185:857a9bfe53be)",
+      "pdf_page": 14,
+      "printed_page": "14 of 19",
+      "summary": "A final evaluation of the classification performance of the identified model structures is performed on a held-out test set, which was not involved during the cross-validated feature selection and grid search. This is carried out to validate that the trained models are not overfitted to the training data and that the features selected during feature selection are also important for classifying new, unseen data instances. For this, all the data, which were partitioned into five subsets during cross-validation, are jointly used to train the models that were identified as the best model structures during the grid search. The results are"
+    },
+    {
+      "section": "186",
+      "heading": "PDF p. 14: 4.1. Results of the Grid Search (8e30002be9448350:p14:186:d6053b87cdf9)",
+      "pdf_page": 14,
+      "printed_page": "14 of 19",
+      "summary": "given in Table 4 and show that, generally, the same scores are achieved as given in Table 2"
+    },
+    {
+      "section": "187",
+      "heading": "PDF p. 14: 4.1. Results of the Grid Search (8e30002be9448350:p14:187:d4dd68ff72c7)",
+      "pdf_page": 14,
+      "printed_page": "14 of 19",
+      "summary": "and estimated during the cross-validated grid search. Moreover, the scores obtained on the test set are mostly slightly higher, which can be attributed to the larger set of training data used in this final evaluation."
+    },
+    {
+      "section": "188",
+      "heading": "PDF p. 14: 4.1. Results of the Grid Search (8e30002be9448350:p14:188:01d27fab2143)",
+      "pdf_page": 14,
+      "printed_page": "14 of 19",
+      "summary": "Table 4. Classification accuracies obtained with the best model structure on the held-out test set with"
+    },
+    {
+      "section": "189",
+      "heading": "PDF p. 14: 4.1. Results of the Grid Search (8e30002be9448350:p14:189:28d0250ca365)",
+      "pdf_page": 14,
+      "printed_page": "14 of 19",
+      "summary": "and without feature selection, for different feature sets and for different faults. Best results for each fault are highlighted in bold. Increased Cylinder Friction FCY,Fr Internal Cylinder Leakage QCY,Li External Cylinder Leakage QCY,Le Feature Set Without Selection With Selection Without Selection With Selection Without Selection With Selection"
+    },
+    {
+      "section": "190",
+      "heading": "PDF p. 14: 4.1. Results of the Grid Search (8e30002be9448350:p14:190:18b41587ab56)",
+      "pdf_page": 14,
+      "printed_page": "14 of 19",
+      "summary": "Global 94.51% 93.37% 99.08% 99.17% 81.30% 72.94%"
+    },
+    {
+      "section": "191",
+      "heading": "PDF p. 14: 4.1. Results of the Grid Search (8e30002be9448350:p14:191:91eeac25deb8)",
+      "pdf_page": 14,
+      "printed_page": "14 of 19",
+      "summary": "Global + derivative 96.38% 94.73% 98.94% 99.07% 77.73% 74.04%"
+    },
+    {
+      "section": "192",
+      "heading": "PDF p. 14: 4.1. Results of the Grid Search (8e30002be9448350:p14:192:b8bc2d69248f)",
+      "pdf_page": 14,
+      "printed_page": "14 of 19",
+      "summary": "Global + segment 97.62% 96.59% 99.46% 99.47% 91.89% 87.11%"
+    },
+    {
+      "section": "193",
+      "heading": "PDF p. 14: 4.1. Results of the Grid Search (8e30002be9448350:p14:193:10b97cfa6e6f)",
+      "pdf_page": 14,
+      "printed_page": "14 of 19",
+      "summary": "Global + segment + deriv. 97.72% 97.64% 99.43% 99.47% 90.63% 90.17%"
+    },
+    {
+      "section": "194",
+      "heading": "PDF p. 14: 4.1. Results of the Grid Search (8e30002be9448350:p14:194:7dc4ab371b28)",
+      "pdf_page": 14,
+      "printed_page": "14 of 19",
+      "summary": "Position Sensor Offset xCY,off Worn Control Edges Prop. Valve y0,PV External Leakage at Hydr. Power Supply QPS,Le Feature Set Without Selection With Selection Without Selection With Selection Without Selection With Selection"
+    },
+    {
+      "section": "195",
+      "heading": "PDF p. 14: 4.1. Results of the Grid Search (8e30002be9448350:p14:195:941531376cfa)",
+      "pdf_page": 14,
+      "printed_page": "14 of 19",
+      "summary": "Global 97.86% 98.98% 97.12% 97.13% 99.61% 99.66%"
+    },
+    {
+      "section": "196",
+      "heading": "PDF p. 14: 4.1. Results of the Grid Search (8e30002be9448350:p14:196:13689ef954af)",
+      "pdf_page": 14,
+      "printed_page": "14 of 19",
+      "summary": "Global + derivative 98.53% 98.80% 98.00% 97.01% 99.68% 99.69%"
+    },
+    {
+      "section": "197",
+      "heading": "PDF p. 14: 4.1. Results of the Grid Search (8e30002be9448350:p14:197:ae0cf14d03be)",
+      "pdf_page": 14,
+      "printed_page": "14 of 19",
+      "summary": "Global + segment 99.49% 98.82% 99.13% 98.55% 99.75% 99.86%"
+    },
+    {
+      "section": "198",
+      "heading": "PDF p. 14: 4.1. Results of the Grid Search (8e30002be9448350:p14:198:6be281afcc53)",
+      "pdf_page": 14,
+      "printed_page": "14 of 19",
+      "summary": "Global + segment + deriv. 98.53% 98.74% 98.25% 98.79% 99.59% 99.76%"
+    },
+    {
+      "section": "199",
+      "heading": "PDF p. 15: 4.2. Results of the Feature Selection (8e30002be9448350:p15:199:ab9d8a5fec23)",
+      "pdf_page": 15,
+      "printed_page": "15 of 19",
+      "summary": "4.2. Results of the Feature Selection Apart from the effects discussed in the previous subsection, further effects of the"
+    },
+    {
+      "section": "200",
+      "heading": "PDF p. 15: 4.2. Results of the Feature Selection (8e30002be9448350:p15:200:31ce2b7afc5f)",
+      "pdf_page": 15,
+      "printed_page": "15 of 19",
+      "summary": "feature selection are described in the following. Table 5 shows the number of features"
+    },
+    {
+      "section": "201",
+      "heading": "PDF p. 15: 4.2. Results of the Feature Selection (8e30002be9448350:p15:201:8d1bdc89f4e4)",
+      "pdf_page": 15,
+      "printed_page": "15 of 19",
+      "summary": "selected from the different feature sets for the different faults. Compared to the case of no feature selection, the number of features is significantly reduced after selection in all the listed cases. Moreover, considering the number of selected features across feature sets, for most faults, the number of selected features steadily increases when increasing the feature set before selection. The main increase in the number of selected features compared to the base set of global features is obtained by adding segment features, which is in alignment with the increase in performance induced by the segment features observed in the previous subsection. The exception is the fault of increased friction FCY,Fr, where a higher number of features is selected that represent trend information of the time series."
+    },
+    {
+      "section": "202",
+      "heading": "PDF p. 15: 4.2. Results of the Feature Selection (8e30002be9448350:p15:202:feee8ed1bbb9)",
+      "pdf_page": 15,
+      "printed_page": "15 of 19",
+      "summary": "Table 5. Number of features before and after feature selection for the different feature sets and"
+    },
+    {
+      "section": "203",
+      "heading": "PDF p. 15: 4.2. Results of the Feature Selection (8e30002be9448350:p15:203:b59ba3ceb3ed)",
+      "pdf_page": 15,
+      "printed_page": "15 of 19",
+      "summary": "different faults. Number of Selected Features Feature Set All Faults Before Selection FCY,Fr QCY,Li QCY,Le xCY,off y0,PV QPS,Le"
+    },
+    {
+      "section": "204",
+      "heading": "PDF p. 15: 4.2. Results of the Feature Selection (8e30002be9448350:p15:204:a808f78694f9)",
+      "pdf_page": 15,
+      "printed_page": "15 of 19",
+      "summary": "Global 128 40 29 36 14 21 28"
+    },
+    {
+      "section": "205",
+      "heading": "PDF p. 15: 4.2. Results of the Feature Selection (8e30002be9448350:p15:205:423e8fdcf755)",
+      "pdf_page": 15,
+      "printed_page": "15 of 19",
+      "summary": "Global + derivative 256 38 36 39 14 26 39"
+    },
+    {
+      "section": "206",
+      "heading": "PDF p. 15: 4.2. Results of the Feature Selection (8e30002be9448350:p15:206:902331677fd3)",
+      "pdf_page": 15,
+      "printed_page": "15 of 19",
+      "summary": "Global + segment 738 25 57 46 20 46 42"
+    },
+    {
+      "section": "207",
+      "heading": "PDF p. 15: 4.2. Results of the Feature Selection (8e30002be9448350:p15:207:41fe15995df6)",
+      "pdf_page": 15,
+      "printed_page": "15 of 19",
+      "summary": "Global + segment + deriv. 1536 39 59 52 22 51 42"
+    },
+    {
+      "section": "208",
+      "heading": "PDF p. 15: 4.2. Results of the Feature Selection (8e30002be9448350:p15:208:0c706cd1ee47)",
+      "pdf_page": 15,
+      "printed_page": "15 of 19",
+      "summary": "A benefit of a reduced set of features is that it enables to inspect features manually. This allows us to gain an insight into the process of fault inference and into the general system behavior under faults. Moreover, using decision trees for feature selection, the selected features are provided with relative importance, which indicates which fraction of the data instances could be separated into classes of “fault” and “no fault” by using this feature. Accordingly, a ranking of the features is obtained, in addition to the reduction. However, as the feature selection is performed in a cross-validation loop and union sets of selected features are formed afterwards, the ranking information is not maintained after this step. Therefore, the ranking information is acquired from a single run of the"
+    },
+    {
+      "section": "209",
+      "heading": "PDF p. 15: 4.2. Results of the Feature Selection (8e30002be9448350:p15:209:c88b3bc0a9f5)",
+      "pdf_page": 15,
+      "printed_page": "15 of 19",
+      "summary": "cross-validation loop. In Table 6, the three most important features selected for each of the"
+    },
+    {
+      "section": "210",
+      "heading": "PDF p. 15: 4.2. Results of the Feature Selection (8e30002be9448350:p15:210:a430c2a074df)",
+      "pdf_page": 15,
+      "printed_page": "15 of 19",
+      "summary": "considered faults are listed. The subsignals can be found in the hydraulic circuit diagram"
+    },
+    {
+      "section": "211",
+      "heading": "PDF p. 15: 4.2. Results of the Feature Selection (8e30002be9448350:p15:211:047e4f17fd95)",
+      "pdf_page": 15,
+      "printed_page": "15 of 19",
+      "summary": "in Figure 2."
+    },
+    {
+      "section": "212",
+      "heading": "PDF p. 15: 4.2. Results of the Feature Selection (8e30002be9448350:p15:212:0e8055393320)",
+      "pdf_page": 15,
+      "printed_page": "15 of 19",
+      "summary": "Table 6. Three most important features identified through feature selection for each fault."
+    },
+    {
+      "section": "213",
+      "heading": "PDF p. 15: 4.2. Results of the Feature Selection (8e30002be9448350:p15:213:d30ff960a2f3)",
+      "pdf_page": 15,
+      "printed_page": "15 of 19",
+      "summary": "Fault Subsignal Features FFr pPiston median—segment IV pRod minimum of derivative—segment IV pRod standard deviation of derivative—segment III QCY,Li pPiston minimum—segment I QPV maximum of derivative—segment I QPV absolute sum of changes—segment V QCY,Le pPiston minimum—segment III pRod maximum—segment III pPiston standard deviation—segment II xCY,o f f xCY minimum—segment I xCY median—segment I xCY minimum"
+    },
+    {
+      "section": "214",
+      "heading": "PDF p. 16: 4.2. Results of the Feature Selection (8e30002be9448350:p16:214:d9bbd79b9fae)",
+      "pdf_page": 16,
+      "printed_page": "16 of 19",
+      "summary": "Table 6. Cont."
+    },
+    {
+      "section": "215",
+      "heading": "PDF p. 16: 4.2. Results of the Feature Selection (8e30002be9448350:p16:215:e11802fc8e67)",
+      "pdf_page": 16,
+      "printed_page": "16 of 19",
+      "summary": "Fault Subsignal Features y0,PV QPV maximum—segment III QPV maximum of derivative—segment III QPV median QPS,Le QPV minimum—segment I pPS absolute sum of changes—segment I QPV mean absolute change—segment V To check the plausibility of the selected features, an exemplary visual inspection of"
+    },
+    {
+      "section": "216",
+      "heading": "PDF p. 16: 4.2. Results of the Feature Selection (8e30002be9448350:p16:216:37c6064a2847)",
+      "pdf_page": 16,
+      "printed_page": "16 of 19",
+      "summary": "the respective subsignals is performed. Figure 11 shows the progression of the pressures"
+    },
+    {
+      "section": "217",
+      "heading": "PDF p. 16: 4.2. Results of the Feature Selection (8e30002be9448350:p16:217:1646ea6c1d35)",
+      "pdf_page": 16,
+      "printed_page": "16 of 19",
+      "summary": "recorded at the hydraulic cylinder in regular operation, as well as under the influence of an internal cylinder leakage QCY,Li. For the detection of this fault, the minimum of the pressure on the piston side of the cylinder in the idle phase at the beginning of the press cycle (segment I) is selected as the most important feature. This is in accordance with the"
+    },
+    {
+      "section": "218",
+      "heading": "PDF p. 16: 4.2. Results of the Feature Selection (8e30002be9448350:p16:218:388306d1aa48)",
+      "pdf_page": 16,
+      "printed_page": "16 of 19",
+      "summary": "observed subsignals shown in Figure 11. An internal leakage clearly alters the pressure"
+    },
+    {
+      "section": "219",
+      "heading": "PDF p. 16: 4.2. Results of the Feature Selection (8e30002be9448350:p16:219:d283c843a414)",
+      "pdf_page": 16,
+      "printed_page": "16 of 19",
+      "summary": "progression in the idle phases at the beginning and end of the press cycle. Moreover, an internal leakage leads to an increased pressure level at the piston side and thus to an altered minimum value of this pressure. This increase is induced by the pressure equalization between the two cylinder chambers, which is enabled by the existence of a leakage gap. An example for the effect of an external cylinder leakage QCY,Le on both cylinder pressures is"
+    },
+    {
+      "section": "220",
+      "heading": "PDF p. 16: 4.2. Results of the Feature Selection (8e30002be9448350:p16:220:2446d056531f)",
+      "pdf_page": 16,
+      "printed_page": "16 of 19",
+      "summary": "shown in Figure 12. For this fault, the minimum value of the pressure on the piston side"
+    },
+    {
+      "section": "221",
+      "heading": "PDF p. 16: 4.2. Results of the Feature Selection (8e30002be9448350:p16:221:3f2f157c8cca)",
+      "pdf_page": 16,
+      "printed_page": "16 of 19",
+      "summary": "during the load phase (segment III) is selected as the most important feature. Again, the selection of this feature appears plausible, as this characteristic of the rod-side pressure is uniquely impacted by the occurrence of the external leakage. Additionally, the drop in the rod-side pressure in segments I and V is strongly affected by the external leakage. However, the fact that this symptom is also observed with an internal cylinder leakage explains why this feature was not selected as important indicator of an external cylinder leakage."
+    },
+    {
+      "section": "222",
+      "heading": "PDF p. 16: 4.2. Results of the Feature Selection (8e30002be9448350:p16:222:a208a06900a1)",
+      "pdf_page": 16,
+      "printed_page": "16 of 19",
+      "summary": "Energies 2022, 15, x FOR PEER REVIEW 17 of 19"
+    },
+    {
+      "section": "223",
+      "heading": "PDF p. 16: 4.2. Results of the Feature Selection (8e30002be9448350:p16:223:6850ae8cc891)",
+      "pdf_page": 16,
+      "printed_page": "16 of 19",
+      "summary": "Figure 11. Simulated effect of an internal cylinder leakage on the cylinder pressures."
+    },
+    {
+      "section": "224",
+      "heading": "PDF p. 16: 4.2. Results of the Feature Selection (8e30002be9448350:p16:224:6b6a5d5d921c)",
+      "pdf_page": 16,
+      "printed_page": "16 of 19",
+      "summary": "Figure 12. Simulated effect of an external cylinder leakage on the cylinder pressures."
+    },
+    {
+      "section": "225",
+      "heading": "PDF p. 16: 5. Discussion (8e30002be9448350:p16:225:0db27280fe63)",
+      "pdf_page": 16,
+      "printed_page": "16 of 19",
+      "summary": "5. Discussion Overall, the results show that the generic development procedure applied in this study allows us to effectively develop fault classification models for the condition moni‐ toring of a hydraulic press. In general, the results show that different faults in the system require different model structures and information for their effective classification. Espe‐ cially for the faults of the internal leakage at the cylinder, the offset at the position sensor and the external leakage at the hydraulic power supply could be inferred with a base set of generic features and small neural network structures. This indicates that the occurrence of these faults uniquely impacts a small set of features, independently of other faults and operating conditions. For the other faults, the presented approach of extended feature ex‐ traction was shown to clearly impact the performance of the respective classification mod‐ els. The difference in required features and obtained model sizes indicates the sensibility of the applied approach in performing single‐target classifications for each fault individ‐ ually, instead of defining a multi‐target task to predict all faults concurrently. In contrast to extending the feature set, the feature selection does not clearly affect the maximal model performance, regardless of the feature set and fault considered. The feature selection, however, impacts the sizes of the model structures of the best‐perform‐"
+    },
+    {
+      "section": "226",
+      "heading": "PDF p. 16: 5. Discussion (8e30002be9448350:p16:226:8fb19de2225d)",
+      "pdf_page": 16,
+      "printed_page": "16 of 19",
+      "summary": "ing models. Except for the fault cases, where the smallest considered model structure was sufficient, the best‐performing models had larger network structures when feature"
+    },
+    {
+      "section": "227",
+      "heading": "PDF p. 16: 5. Discussion (8e30002be9448350:p16:227:6850ae8cc891)",
+      "pdf_page": 16,
+      "printed_page": "16 of 19",
+      "summary": "Figure 11. Simulated effect of an internal cylinder leakage on the cylinder pressures."
+    },
+    {
+      "section": "228",
+      "heading": "PDF p. 17: 5. Discussion (8e30002be9448350:p17:228:a208a06900a1)",
+      "pdf_page": 17,
+      "printed_page": "17 of 19",
+      "summary": "Energies 2022, 15, x FOR PEER REVIEW 17 of 19"
+    },
+    {
+      "section": "229",
+      "heading": "PDF p. 17: 5. Discussion (8e30002be9448350:p17:229:6850ae8cc891)",
+      "pdf_page": 17,
+      "printed_page": "17 of 19",
+      "summary": "Figure 11. Simulated effect of an internal cylinder leakage on the cylinder pressures."
+    },
+    {
+      "section": "230",
+      "heading": "PDF p. 17: 5. Discussion (8e30002be9448350:p17:230:6b6a5d5d921c)",
+      "pdf_page": 17,
+      "printed_page": "17 of 19",
+      "summary": "Figure 12. Simulated effect of an external cylinder leakage on the cylinder pressures."
+    },
+    {
+      "section": "231",
+      "heading": "PDF p. 17: 5. Discussion (8e30002be9448350:p17:231:0db27280fe63)",
+      "pdf_page": 17,
+      "printed_page": "17 of 19",
+      "summary": "5. Discussion Overall, the results show that the generic development procedure applied in this study allows us to effectively develop fault classification models for the condition moni‐ toring of a hydraulic press. In general, the results show that different faults in the system require different model structures and information for their effective classification. Espe‐ cially for the faults of the internal leakage at the cylinder, the offset at the position sensor and the external leakage at the hydraulic power supply could be inferred with a base set of generic features and small neural network structures. This indicates that the occurrence of these faults uniquely impacts a small set of features, independently of other faults and operating conditions. For the other faults, the presented approach of extended feature ex‐ traction was shown to clearly impact the performance of the respective classification mod‐ els. The difference in required features and obtained model sizes indicates the sensibility of the applied approach in performing single‐target classifications for each fault individ‐ ually, instead of defining a multi‐target task to predict all faults concurrently. In contrast to extending the feature set, the feature selection does not clearly affect the maximal model performance, regardless of the feature set and fault considered. The feature selection, however, impacts the sizes of the model structures of the best‐perform‐"
+    },
+    {
+      "section": "232",
+      "heading": "PDF p. 17: 5. Discussion (8e30002be9448350:p17:232:8fb19de2225d)",
+      "pdf_page": 17,
+      "printed_page": "17 of 19",
+      "summary": "ing models. Except for the fault cases, where the smallest considered model structure was sufficient, the best‐performing models had larger network structures when feature"
+    },
+    {
+      "section": "233",
+      "heading": "PDF p. 17: 5. Discussion (8e30002be9448350:p17:233:6b6a5d5d921c)",
+      "pdf_page": 17,
+      "printed_page": "17 of 19",
+      "summary": "Figure 12. Simulated effect of an external cylinder leakage on the cylinder pressures."
+    },
+    {
+      "section": "234",
+      "heading": "PDF p. 17: 5. Discussion (8e30002be9448350:p17:234:1dad99cbd53b)",
+      "pdf_page": 17,
+      "printed_page": "17 of 19",
+      "summary": "5. Discussion Overall, the results show that the generic development procedure applied in this study allows to effectively develop fault classification models for the condition monitoring of a hydraulic press. In general, the results show that different faults in the system require different model structures and information for their effective classification. Especially for the faults of the internal leakage at the cylinder, the offset at the position sensor and the external leakage at the hydraulic power supply could be inferred with a base set of generic features and small neural network structures. This indicates that the occurrence of these faults uniquely impacts a small set of features, independently of other faults and operating conditions. For the other faults, the presented approach of extended feature extraction was shown to clearly impact the performance of the respective classification models. The difference in required features and obtained model sizes indicates the sensibility of the applied approach in performing single-target classifications for each fault individually, instead of defining a multi-target task to predict all faults concurrently. In contrast to extending the feature set, the feature selection does not clearly affect the maximal model performance, regardless of the feature set and fault considered. The feature selection, however, impacts the sizes of the model structures of the best-performing models."
+    },
+    {
+      "section": "235",
+      "heading": "PDF p. 17: 5. Discussion (8e30002be9448350:p17:235:dafddcbeb258)",
+      "pdf_page": 17,
+      "printed_page": "17 of 19",
+      "summary": "Except for the fault cases, where the smallest considered model structure was sufficient, the best-performing models had larger network structures when feature selection was applied. The results indicate that the feature selection yields larger models, when the relationship between features and the existence of a fault cannot be fully resolved. This is particularly indicated by the results for the fault of worn control edges of the proportional valve, shown in Tables 2 and 3. As the feature set is increased and the classification accuracy approaches a level of 99%, the difference in performance between different model structures diminishes and smaller models achieve the same performance as larger model structures. Another aspect to consider is that, in the grid search, only the structure of hidden layers was varied, while the number of input layers depended on the size of the feature vector fed to the model. Consequently, a larger set of features at the input also adds a larger number of model parameters to start with. Finally, the feature selection provides an insight into the development workflow and increases the transparency of the data-driven development. This is especially the case when human-interpretable features are extracted from the raw time series data. For the examples of an internal and external cylinder leakage, it was shown that the feature selection provided plausible information on symptoms uniquely caused by certain faults."
+    },
+    {
+      "section": "236",
+      "heading": "PDF p. 18: 5. Discussion (8e30002be9448350:p18:236:eb7022843e11)",
+      "pdf_page": 18,
+      "printed_page": "18 of 19",
+      "summary": "Author Contributions: Conceptualization, F.M. and K.S.; methodology, F.M.; software, F.M.; val- idation, F.M.; investigation, F.M.; data curation, F.M.; writing—original draft preparation, F.M.; writing—review and editing, K.S. and F.M.; supervision, K.S.; project administration, F.M. and K.S.; funding acquisition, K.S. All authors have read and agreed to the published version of the manuscript. Funding: The authors thank the Research Association for Fluid Power of the German Engineering Federation VDMA for its financial support. Special gratitude is expressed to the participating companies and their representatives in the accompanying industrial committee for their advisory and technical support. Institutional Review Board Statement: Not applicable. Informed Consent Statement: Not applicable. Data Availability Statement: The datasets generated during and/or analyzed during the current study are available from the corresponding author on reasonable request. Conflicts of Interest: The authors declare no conflict of interest."
+    }
+  ]
+}

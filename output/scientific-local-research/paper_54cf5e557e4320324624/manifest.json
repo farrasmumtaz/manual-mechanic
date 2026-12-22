@@ -1,0 +1,2717 @@
+{
+  "slug": "paper_54cf5e557e4320324624",
+  "title": "Applying Intelligent Multi-Agents to Reduce False Alarms in Wind Turbine Monitoring Systems",
+  "scope": "general",
+  "manufacturer": "Not applicable: scientific research, not manufacturer documentation",
+  "publisher": "MDPI",
+  "source_host": "doi.org (resolver; original download host not established)",
+  "document_number": "10.3390/en15197317",
+  "revision": "Not stated: source identified by DOI or SHA-256",
+  "url": "https://doi.org/10.3390/en15197317",
+  "source_sha256": "387d560bd1a3f0f1e2b1df7c84ece6b6fa4b293a69bd5bf37895aa981c557f0d",
+  "rights_status": "local_research_unverified",
+  "applicability": [],
+  "bibliography": {
+    "doi": "10.3390/en15197317",
+    "source_id": "sha256:387d560bd1a3f0f1e2b1df7c84ece6b6fa4b293a69bd5bf37895aa981c557f0d",
+    "title": "Applying Intelligent Multi-Agents to Reduce False Alarms in Wind Turbine Monitoring Systems",
+    "authors": [
+      "Weldon Carlos Elias Teixeira",
+      "Miguel Ángel Sanz-Bobi",
+      "Roberto Célio Limão de Oliveira"
+    ],
+    "year": 2022,
+    "publisher": "MDPI",
+    "venue": "Energies",
+    "license": "CC-BY-4.0",
+    "registry_endpoint": "",
+    "verified_at": "2026-12-22T07:21:32.060384+00:00",
+    "acceptance_policy": "local_research",
+    "verification_scope": "Audit core metadata matched to local PDF; license and registry not evaluated"
+  },
+  "content_type": "local_research_source_text",
+  "modification_notice": "Front matter, reference section and trailing matter, repeated margins and extraction noise removed; whitespace/Unicode normalized; page-bounded chunks. Not technical approval.",
+  "sections": [
+    {
+      "section": "1",
+      "heading": "PDF p. 1: Abstract (387d560bd1a3f0f1:p1:1:da475ef781e7)",
+      "pdf_page": 1,
+      "printed_page": "not detected; PDF p. 1",
+      "summary": "Abstract: This study proposes a method for improving the capability of a data-driven multi-agent system (MAS) to perform condition monitoring and fault detection in industrial processes. To mitigate the false fault-detection alarms, a co-operation strategy among software agents is proposed because it performs better than the individual agents. Few steps transform this method into a valuable procedure for improving diagnostic certainty. First, a failure mode and effects analysis are performed to select physical monitoring signals of the industrial process that allow agents to collaborate via shared signals. Next, several artificial neural network (ANN) models are generated based on the normal behavior operation conditions of various industrial subsystems equipped with monitoring sensors. Thereafter, the agents use the ANN-based expected behavior models to prevent false alarms by continuously monitoring the measurement samples of physical signals that deviate from normal behavior. Finally, this method is applied to a wind turbine. The system and tests use actual data from a wind farm in Spain. The results show that the collaboration among agents facilitates the effective detection of faults and can significantly reduce false alarms, indicating a notable advancement in the industrial maintenance and monitoring strategy. Keywords: multi-agent systems (MAS); artificial neural networks (ANN); false alarm problem; condition monitoring; wind turbines"
+    },
+    {
+      "section": "2",
+      "heading": "PDF p. 1: 1. Introduction (387d560bd1a3f0f1:p1:2:45ed8076e19e)",
+      "pdf_page": 1,
+      "printed_page": "not detected; PDF p. 1",
+      "summary": "1. Introduction Industrial systems can be vulnerable in various aspects, such as components with manufacturing problems, operation under overload, a harsh operating environment, and inappropriate maintenance and human interventions. Some of these vulnerabilities can trigger unscheduled halts for simple maintenance or failures that can damage other systems in the same industrial plant (catastrophic failures), expose people to danger, generate significant economic losses, or even harm the surrounding environment [ 1–3]. In many industrial systems, wind turbines are especially vulnerable because they are electrical power generation units in an open environment. At the top of a tower is a large, enclosed compartment known as the nacelle that shelters essential subsystems and devices, e.g., an electric generator, a mechanical gearbox for rotational speed multiplication, and a hydraulic system [4]. As it is an electromechanical device, it is subject to the vulnerabilities of the electrical power system and the typical wear and tear of mechanical systems. All subsystems of a wind turbine must function properly for long periods to maintain the safety and quality of the supplied electrical energy. To achieve these conditions, maintenance based on continuous monitoring of operating conditions is essential. Generally, wind turbines and many other industrial systems have several sensors that are already installed at the factory and are part of the supervisory control and data acquisi-"
+    },
+    {
+      "section": "3",
+      "heading": "PDF p. 1: 1. Introduction (387d560bd1a3f0f1:p1:3:23fb44bdf03f)",
+      "pdf_page": 1,
+      "printed_page": "not detected; PDF p. 1",
+      "summary": "tion (SCADA) system. The measurement data of this system are used in the control system Energies 2022, 15, 7317. https://doi.org/10.3390/en15197317 https://www.mdpi.com/journal/energies"
+    },
+    {
+      "section": "4",
+      "heading": "PDF p. 2: 1. Introduction (387d560bd1a3f0f1:p2:4:b23f22f4eeea)",
+      "pdf_page": 2,
+      "printed_page": "2 of 28",
+      "summary": "of the wind turbine to maximize the generation of electric energy and ensure safe operation under normal and abnormal operating conditions, e.g., high wind speed or short circuits. However, an intelligent system and additional sensors can expand the usage of these data to monitor working and health conditions, and detect numerous fault modes [2,5,6], thus contributing to condition-based maintenance (CBM), increasing the life of the industrial plant, and avoiding catastrophic failures. Many of these strategies and devices are not new and have been developed over the past decades and contributed significantly to increasing the security around the operation, improving the capability of monitoring, and improving the traditional methods of maintenance in critical systems [4,7–9]. Among the devices used in the industry for these purposes, soft sensors allow the monitoring of diverse, highly influential physical factors, such as temperature, pressure, force, speed, and vibrations [10]. Some of these physical quantities should remain constant, while others should demonstrate dynamic values and maintain values within a secure margin. When the numeric values of these variables change unexpectedly, it may be indicative of the fact that the system has an incipient defect, a failure in an advanced or catastrophic stage [11,12]. Direct human observation of these variables without appropriate instruments and"
+    },
+    {
+      "section": "5",
+      "heading": "PDF p. 2: 1. Introduction (387d560bd1a3f0f1:p2:5:b263df228abf)",
+      "pdf_page": 2,
+      "printed_page": "2 of 28",
+      "summary": "devices does not permit the exploration of a significant part of the information contained within these fault detection signals. Therefore, many faults can develop rapidly, or even exceedingly slowly, such that the operators and human supervisors cannot extract useful information that necessitates intervention in the systems at an appropriate time to perform preventive or corrective maintenance, thereby decreasing the probability of avoiding catas- trophic failures. It was possible to reduce these limitations significantly by incorporating digital computers that allow the processing of these signals through algorithms applying sophisticated mathematical techniques with appropriate precision and speed [12]. Data-driven monitoring methods are easier to implement [ 13–15] but, without the knowledge of the relationships among the diverse subsystems of an industrial plant and the monitored variables, the selection and appropriate use of variables that may reveal some defect or anomaly behavior becomes more difficult. Many studies have considered individualized and isolated approaches to various equipment and industrial subsystems, particularly those that require more time for maintenance, have higher replacement costs, or are difficult to maintain [10,16–18]. Therefore, it is possible to lose relevant information from other subsystems and equipment while determining the conditions of operation and health of different components from the same industrial plant."
+    },
+    {
+      "section": "6",
+      "heading": "PDF p. 2: 1. Introduction (387d560bd1a3f0f1:p2:6:78c21fb205e3)",
+      "pdf_page": 2,
+      "printed_page": "2 of 28",
+      "summary": "Principal component analysis (PCA) is a statistical method also based on data. It can detect faults that directly affect the output (monitored physical variable) and generate an alarm; it is ignored when the failures do not interfere with an output variable [13]. Because this method does not distinguish among the process variables related to the monitored output, it generates many false alarms [13]. A more robust technique is the partial least squares (PLS) technique that extracts information related to the output by monitoring another variable, that is, the input. This method still has limitations in failure detection, and it generates a significant residual space. Although the literature presents various solutions for monitoring and fault detection in industrial plants, there are still numerous open questions that motivate this study, for example, the lack of a systematic methodology to create monitoring and fault detection systems applicable to different types of industrial plants. Likewise, it is necessary to develop new methods to aggregate real measurement signals from different subsystems of the same industrial plant and even combine well-established algorithms to produce new methods and indicators to reduce false alarms."
+    },
+    {
+      "section": "7",
+      "heading": "PDF p. 2: 2. Related Work, Objectives, and Contributions (387d560bd1a3f0f1:p2:7:74601ff50616)",
+      "pdf_page": 2,
+      "printed_page": "2 of 28",
+      "summary": "2. Related Work, Objectives, and Contributions So far, it is possible to see that data-based monitoring and fault detection methods have great potential to be used in conjunction with multi-agent systems (MAS). A statis- tical method of monitoring based on data was demonstrated in [19], which showed that"
+    },
+    {
+      "section": "8",
+      "heading": "PDF p. 3: 2. Related Work, Objectives, and Contributions (387d560bd1a3f0f1:p3:8:010847467b08)",
+      "pdf_page": 3,
+      "printed_page": "3 of 28",
+      "summary": "an MAS was also suitable for managing and controlling various aspects of microgrids, including market operation, fault location, microgrid protection, and service restoration. Eddy et al. [20] proposed an MAS method for managing distributed generation with price- driven generation in an electric microgrid, including wind turbines. The first example above, in [19], uses computer agents developed on the Java Agents Development Platform (JADE) [21], while the second example in [ 20] demonstrates the possibility of using the agent development platforms JADE, ZEUS, and VOLTTRON. These data-driven techniques, in which monitoring models involve several input variables related to an output variable, are challenging to obtain using conventional linear regression techniques. Because of the complexity of many industrial systems, highly nonlinear relationships can exist. To address the difficulties to create monitoring models for systems with multiple nonlinear physical variables, it is possible to develop data-driven models based on normal behavior, which can be achieved through various mathematical and computational techniques, for example, through ANNs [22,23], signal trend analysis in industrial plants [16], and multivariate statistical techniques [24]. Among these diverse techniques, the nonlinear auto-regressive exogenous artificial neural network (NARX ANN) was used in [22], where the output of the anterior instant"
+    },
+    {
+      "section": "9",
+      "heading": "PDF p. 3: 2. Related Work, Objectives, and Contributions (387d560bd1a3f0f1:p3:9:044c075b22f7)",
+      "pdf_page": 3,
+      "printed_page": "3 of 28",
+      "summary": "(t− 1) of ANN was utilized for incipient fault detection on the bearings of the gearbox of a wind turbine. Therefore, they used the output of the ANN to calculate the Mahalanobis distance, which effectively determines the presence of anomalies. In [23], an ANN model can detect a set of physical variable values of a wind turbine that are out of normal operation. Next, these points are used to generate self-organizing maps (clusters), whose patterns are modeled through a discrete-time Markov chain for mid-term analysis of the operation. The method presented in [16] is based on a memory matrix with normal behavior data. Each column of the matrix represents the state of the monitored variables of the industrial process or device at the same instant. However, to generate a matrix with only new states, the Euclidean distance between all the vectors of states that already constitute a part of the matrix and a new candidate state is calculated, and the distance should be larger than a defined threshold. With a low interpolation capability in the addition of new states, this methodology does not outperform the neural network method. In [24], a method for the prognosis of a wind turbine gearbox is presented; however, in this case, it directly uses the Mahalanobis distance to determine multivariate outliers in the low-frequency SCADA data without the need to label the data manually."
+    },
+    {
+      "section": "10",
+      "heading": "PDF p. 3: 2.1. Objectives (387d560bd1a3f0f1:p3:10:160b2d416d71)",
+      "pdf_page": 3,
+      "printed_page": "3 of 28",
+      "summary": "2.1. Objectives This study proposes a method for monitoring the operational conditions and detecting faults in industrial plants through models based on normal behavior using ANNs, while utilizing the interaction of models through intelligent agents to increase the monitoring performance. Therefore, it differs from the methods based on normal behavior presented in [16,22–24], where directly measured data are used in the ANNs and establish dynamic fault detection ranges according to the operating conditions of each subsystem of the industrial plant. Because it is a data-driven method, the SCADA measurements of a real wind turbine are utilized to develop the models, agents, and tests. The models are strate- gically generated based on the results of failure mode and effects analysis (FMEA) [ 25]. For a more comprehensive approach, applying the FMEA facilitates selecting variables and establishing pertinent relations among diverse equipment and subsystems from the same industrial plant for the construction of valid models rather than using an approach"
+    },
+    {
+      "section": "11",
+      "heading": "PDF p. 3: 2.1. Objectives (387d560bd1a3f0f1:p3:11:f49014f8b091)",
+      "pdf_page": 3,
+      "printed_page": "3 of 28",
+      "summary": "on specific equipment of an industrial plant, as presented in [ 16,22,24,26–28]. Thus, the"
+    },
+    {
+      "section": "12",
+      "heading": "PDF p. 3: 2.1. Objectives (387d560bd1a3f0f1:p3:12:3a83b48fc955)",
+      "pdf_page": 3,
+      "printed_page": "3 of 28",
+      "summary": "proposed method leverages information from multiple subsystems to improve the diagnos- tic capability and uses FMEA to help design this integration. This analysis suggests that these measurements should be monitored to prevent or alert for the presence of possible failures. In the proposed method, the agents co-operate more explicitly, in contrast to those proposed in [19,20]. This study also aims to create a general or global indicator of the"
+    },
+    {
+      "section": "13",
+      "heading": "PDF p. 4: 2.1. Objectives (387d560bd1a3f0f1:p4:13:4cf8a39b4803)",
+      "pdf_page": 4,
+      "printed_page": "4 of 28",
+      "summary": "operating conditions and health of industrial plants but without isolating the subsystems that cause sudden changes in operating conditions, as is carried out in [6]."
+    },
+    {
+      "section": "14",
+      "heading": "PDF p. 4: 2.2. Contributions (387d560bd1a3f0f1:p4:14:9b08d9c3db23)",
+      "pdf_page": 4,
+      "printed_page": "4 of 28",
+      "summary": "2.2. Contributions A set of agents is designed and implemented to perform this function; their interaction and co-operation contribute to reducing false alarms. Thus, it is a more comprehensive approach than the existing models that use simple monitoring of an output variable or monitoring an output variable through an input variable. The major contributions of the proposed method are as follows:"
+    },
+    {
+      "section": "15",
+      "heading": "PDF p. 4: 1. Establishment of a methodology that can be used to develop a system for monitoring (387d560bd1a3f0f1:p4:15:343c73461b35)",
+      "pdf_page": 4,
+      "printed_page": "4 of 28",
+      "summary": "1. Establishment of a methodology that can be used to develop a system for monitoring industrial systems;"
+    },
+    {
+      "section": "16",
+      "heading": "PDF p. 4: 2. Utilization of information from various subsystems of an industrial plant to improve (387d560bd1a3f0f1:p4:16:34898c2f5e49)",
+      "pdf_page": 4,
+      "printed_page": "4 of 28",
+      "summary": "2. Utilization of information from various subsystems of an industrial plant to improve the ability to monitor and detect faults;"
+    },
+    {
+      "section": "17",
+      "heading": "PDF p. 4: 3. Improvement of the certainty of diagnosis of working conditions of industrial systems (387d560bd1a3f0f1:p4:17:0ac332a5499c)",
+      "pdf_page": 4,
+      "printed_page": "4 of 28",
+      "summary": "3. Improvement of the certainty of diagnosis of working conditions of industrial systems through reduction in false alarms by combining MASs and behavioral models of normal behavior generated using ANNs;"
+    },
+    {
+      "section": "18",
+      "heading": "PDF p. 4: 4. Establishment of a single indicator for the operating conditions of all the subsystems (387d560bd1a3f0f1:p4:18:8d58602bbe28)",
+      "pdf_page": 4,
+      "printed_page": "4 of 28",
+      "summary": "4. Establishment of a single indicator for the operating conditions of all the subsystems of a plant. This novel monitoring system based on plant operating conditions, with reduced false alarms, based on neural models as multi-agents, presents considerable potential for assistance in the diagnosis and maintenance activities of industrial systems. The remainder of this paper is organized as follows. Section 3 presents the proposed method for condition monitoring of industrial processes. Section 4 describes the application of the technique for a wind turbine, and Section 5 presents the results and related discussion. Finally, the conclusions are presented in Section 6."
+    },
+    {
+      "section": "19",
+      "heading": "PDF p. 4: 3. Method for Condition Monitoring of Industrial Processes (387d560bd1a3f0f1:p4:19:19c887cfb3cd)",
+      "pdf_page": 4,
+      "printed_page": "4 of 28",
+      "summary": "3. Method for Condition Monitoring of Industrial Processes This section summarizes the crucial steps of the proposed method for the development of a platform for monitoring the operating conditions of industrial processes, as shown in"
+    },
+    {
+      "section": "20",
+      "heading": "PDF p. 4: 3. Method for Condition Monitoring of Industrial Processes (387d560bd1a3f0f1:p4:20:c1f4ad59adc4)",
+      "pdf_page": 4,
+      "printed_page": "4 of 28",
+      "summary": "Figure 1."
+    },
+    {
+      "section": "21",
+      "heading": "PDF p. 4: 3. Method for Condition Monitoring of Industrial Processes (387d560bd1a3f0f1:p4:21:42c00df525d5)",
+      "pdf_page": 4,
+      "printed_page": "4 of 28",
+      "summary": "Energies 2022, 15, 7317 4 of 30"
+    },
+    {
+      "section": "22",
+      "heading": "PDF p. 4: 3. Method for Condition Monitoring of Industrial Processes (387d560bd1a3f0f1:p4:22:85b94cbb12b9)",
+      "pdf_page": 4,
+      "printed_page": "4 of 28",
+      "summary": "the proposed method leverages information from multiple subsystems to improve the di- agnostic capability and uses FMEA to help design this integration. This analysis suggests that these measurements should be monitored to prevent or alert for the presence of pos- sible failures. In the proposed method, the agents co -operate more explicitly, in contrast to those proposed in [19,20]. This study also aims to create a general or global indicator of the operating conditions and health of industrial plants but without isolating the subsys- tems that cause sudden changes in operating conditions, as is carried out in [6]."
+    },
+    {
+      "section": "23",
+      "heading": "PDF p. 4: 2.2. Contributions (387d560bd1a3f0f1:p4:23:5dee7ee4302e)",
+      "pdf_page": 4,
+      "printed_page": "4 of 28",
+      "summary": "2.2. Contributions A set of agents is designed and implemented to perform this function; their interac- tion and co-operation contribute to reducing false alarms. Thus, it is a more comprehen- sive approach than the existing models that use simple monitoring of an output variable or monitoring an output variable through an input variable. The major contributions of the proposed method are as follows:"
+    },
+    {
+      "section": "24",
+      "heading": "PDF p. 4: 1. Establishment of a methodology that can be used to develop a system for monitoring (387d560bd1a3f0f1:p4:24:343c73461b35)",
+      "pdf_page": 4,
+      "printed_page": "4 of 28",
+      "summary": "1. Establishment of a methodology that can be used to develop a system for monitoring industrial systems;"
+    },
+    {
+      "section": "25",
+      "heading": "PDF p. 4: 2. Utilization of information from various subsystems of an industrial plant to improve (387d560bd1a3f0f1:p4:25:34898c2f5e49)",
+      "pdf_page": 4,
+      "printed_page": "4 of 28",
+      "summary": "2. Utilization of information from various subsystems of an industrial plant to improve the ability to monitor and detect faults;"
+    },
+    {
+      "section": "26",
+      "heading": "PDF p. 4: 3. Improvement of the certainty of diagnosis of working conditions of industrial sys- (387d560bd1a3f0f1:p4:26:9642069814a7)",
+      "pdf_page": 4,
+      "printed_page": "4 of 28",
+      "summary": "3. Improvement of the certainty of diagnosis of working conditions of industrial sys- tems through reduction in false alarms by combining MASs and behavioral models of normal behavior generated using ANNs;"
+    },
+    {
+      "section": "27",
+      "heading": "PDF p. 4: 4. Establishment of a single indicator for the operating conditions of all the subsystems (387d560bd1a3f0f1:p4:27:de1575d16e27)",
+      "pdf_page": 4,
+      "printed_page": "4 of 28",
+      "summary": "4. Establishment of a single indicator for the operating conditions of all the subsystems of a plant. This novel monitoring system based on plant operating conditions, with reduced false alarms, based on neural models as multi-agents, presents considerable potential for assistance in the diagnosis and maintenance activities of industrial sys- tems. The remainder of this paper is organized as follows. Section 3 presents the proposed method for condition monitoring of industrial processes. Section 4 describes the applica- tion of the technique for a wind turbine, and Section 5 presents the results and related discussion. Finally, the conclusions are presented in Section 6."
+    },
+    {
+      "section": "28",
+      "heading": "PDF p. 4: 3. Method for Condition Monitoring of Industrial Processes (387d560bd1a3f0f1:p4:28:0793c728dae9)",
+      "pdf_page": 4,
+      "printed_page": "4 of 28",
+      "summary": "3. Method for Condition Monitoring of Industrial Processes This section summarizes the crucial steps of the proposed method for the develop- ment of a platform for monitoring the operating conditions of industrial processes, as"
+    },
+    {
+      "section": "29",
+      "heading": "PDF p. 4: 3. Method for Condition Monitoring of Industrial Processes (387d560bd1a3f0f1:p4:29:17699804d573)",
+      "pdf_page": 4,
+      "printed_page": "4 of 28",
+      "summary": "shown in Figure 1."
+    },
+    {
+      "section": "30",
+      "heading": "PDF p. 4: 3. Method for Condition Monitoring of Industrial Processes (387d560bd1a3f0f1:p4:30:eb38dde3239c)",
+      "pdf_page": 4,
+      "printed_page": "4 of 28",
+      "summary": "Figure 1. Steps to develop the operating condition monitoring platform."
+    },
+    {
+      "section": "31",
+      "heading": "PDF p. 4: 3. Method for Condition Monitoring of Industrial Processes (387d560bd1a3f0f1:p4:31:eb38dde3239c)",
+      "pdf_page": 4,
+      "printed_page": "4 of 28",
+      "summary": "Figure 1. Steps to develop the operating condition monitoring platform."
+    },
+    {
+      "section": "32",
+      "heading": "PDF p. 4: 3. Method for Condition Monitoring of Industrial Processes (387d560bd1a3f0f1:p4:32:401461ff967b)",
+      "pdf_page": 4,
+      "printed_page": "4 of 28",
+      "summary": "Figure 1 presents the different steps of the novel method proposed for the monitoring and"
+    },
+    {
+      "section": "33",
+      "heading": "PDF p. 4: 3. Method for Condition Monitoring of Industrial Processes (387d560bd1a3f0f1:p4:33:0ff76d337c0e)",
+      "pdf_page": 4,
+      "printed_page": "4 of 28",
+      "summary": "early detection of anomalies in the operating conditions of equipment in industrial processes: • Industrial processes: depending on the industrial plant, it is necessary to use sensors to monitor the mechanical and electric variables. If feasible, sensors may be installed during the manufacture of equipment, or a set of appropriate sensors may be installed with conditioning and acquisition signal interfaces in various systems and devices in the industrial plant to be monitored."
+    },
+    {
+      "section": "34",
+      "heading": "PDF p. 5: 3. Method for Condition Monitoring of Industrial Processes (387d560bd1a3f0f1:p5:34:19a8cc28db3e)",
+      "pdf_page": 5,
+      "printed_page": "5 of 28",
+      "summary": "• Database: it is necessary to store data conveniently for a sufficiently long time for developing and testing data-driven monitoring models. • FMEA: FMEA is employed to select the most appropriate signals for industrial pro- cesses to develop mathematical or computer models for monitoring and fault detection. • ANN models: ANN models are developed for anomaly detection using signals deter- mined via FMEA. • Agents: it is necessary to design intelligent agents that can temporarily store and execute the ANN models developed in the previous step. To avoid developing intelli- gent computational agents with good characteristics from scratch, it is possible to use flexible platforms for creating intelligent agents, such as JADE. • Monitoring System: to develop and test the monitoring system, the agents must load the monitoring and fault-detection models stored in the database. The system must also attempt to use the old data stored in the database and new data sent by the industrial plant on the models and store the results. The system should also generate a list of anomalous behaviors of the monitored signals and trigger alarms."
+    },
+    {
+      "section": "35",
+      "heading": "PDF p. 5: 3. Method for Condition Monitoring of Industrial Processes (387d560bd1a3f0f1:p5:35:d8847b46f6d9)",
+      "pdf_page": 5,
+      "printed_page": "5 of 28",
+      "summary": "As shown in the diagram in Figure 1, connections among the blocks refer to the"
+    },
+    {
+      "section": "36",
+      "heading": "PDF p. 5: 3. Method for Condition Monitoring of Industrial Processes (387d560bd1a3f0f1:p5:36:159f7e1a814f)",
+      "pdf_page": 5,
+      "printed_page": "5 of 28",
+      "summary": "updates based on the test results. According to each block output, it may be necessary to perform the FMEA again and update the ANNs and agents. If the FMEA is satisfactory, it may be necessary to update only the generated ANN models and intelligent agents. In the development phase of the monitoring system, it is possible to use offline data already stored in the database and update the models. If there are sufficient conditions for compatibility, it is possible to apply all the steps used to develop this condition monitoring platform to other similar plants. This method of monitoring the operating conditions was applied to a wind turbine, as presented in Section 3."
+    },
+    {
+      "section": "37",
+      "heading": "PDF p. 5: 3. Method for Condition Monitoring of Industrial Processes (387d560bd1a3f0f1:p5:37:f661032a0518)",
+      "pdf_page": 5,
+      "printed_page": "5 of 28",
+      "summary": "The following subsections describe each step of the method described in Figure 1."
+    },
+    {
+      "section": "38",
+      "heading": "PDF p. 5: 3.1. Preprocessing of Digital Data (387d560bd1a3f0f1:p5:38:be499d34a4fb)",
+      "pdf_page": 5,
+      "printed_page": "5 of 28",
+      "summary": "3.1. Preprocessing of Digital Data The data measured in industrial plants are often not suitable for the development of good computational and mathematical models for monitoring systems, fault detection, and diagnosis; therefore, it is essential to preprocess these signals correctly [ 29]. Thus, preprocessing is one of the most important and time-consuming steps in the development of computational intelligence models [30]. Even after the computational models are created, the automatic analysis of the input data of these models that occur in a continuous flow is also very important to provide adequate outputs [30]. Thus, in the data preparation step, it may be necessary to perform several steps, such as data cleaning, data transformation, data integration, data normalization, missing data imputation, noise identification, and data reduction [31]. Several conditions can produce errors in the measurements of the sensors, analog-to- digital conversion, local storage, or the transmission of digital data if the storage is remote. These conditions can be related to severe environments where electromagnetic interferences, mechanical vibrations, excess humidity, and dust may occur in various devices, such as sensors, transducers, signal conditioners, data storage elements, and apparatus transmitting analog and digital signals [32]. There can be various anomalies, even in digital data. Among the most common prob-"
+    },
+    {
+      "section": "39",
+      "heading": "PDF p. 5: 3.1. Preprocessing of Digital Data (387d560bd1a3f0f1:p5:39:a8345d8c98eb)",
+      "pdf_page": 5,
+      "printed_page": "5 of 28",
+      "summary": "lems that can occur are errors in the scale due to signal conditioning, outliers, samples not acquired at a single point or in sequence throughout the time series, and synchroniza- tion error of the various time series of the different signals measured and stored in the databases [29]. To deal with anomalies in digital data, numerous algorithms have been developed, for example, to identify outliers. One can calculate the local outlier factor (LOF), and thus determine whether measurements have values that are too far from the neighborhood [32]. Similarly, statistical methods based on the moving average can also be used to identify outliers. Fortunately, many of these algorithms can be found in ready- made functions in popular computer programs, such as MATLAB, WEKA, Python, and"
+    },
+    {
+      "section": "40",
+      "heading": "PDF p. 6: 3.1. Preprocessing of Digital Data (387d560bd1a3f0f1:p6:40:644aa3ae16a1)",
+      "pdf_page": 6,
+      "printed_page": "6 of 28",
+      "summary": "Scikit-Learn. MATLAB, for example, features the functions isoutlier() and isnan(); the first function is able to evaluate a set of samples and determine which are outliers, according to the configuration parameters, and the second whether a digital datum is or is not a number. However, in the implementation phase of the monitoring system, it is necessary to develop specific preprocessing functions in the supervisory software itself in its respective programing language, or it must support the use of libraries created in programs to develop computer models."
+    },
+    {
+      "section": "41",
+      "heading": "PDF p. 6: 3.2. FMEA Applied for Variable Selection in Industrial Processes (387d560bd1a3f0f1:p6:41:44e195856432)",
+      "pdf_page": 6,
+      "printed_page": "6 of 28",
+      "summary": "3.2. FMEA Applied for Variable Selection in Industrial Processes FMEA is a well-known procedure used to evaluate the risks, impacts, and costs of failures in industrial systems, their diverse subsystems, and equipment [25]. In this study, the FMEA technique is used to establish a monitoring and maintenance strategy for industrial systems to maintain appropriate working to the extent possible. It attempts to establish a hierarchy of the influence of failures and consequences on the various subsystems, components, or parts, so it also supplies the effective variables to be analyzed. An increase in ambient temperature, for example, can affect all the subsystems in a plant, but the temperature increase of only one device rarely affects the entire industrial plant. Thus, monitoring through sensors at the component or part level becomes increasingly important for identifying and isolating the failure, that is, locating the device in which a particular fault has occurred [25]."
+    },
+    {
+      "section": "42",
+      "heading": "PDF p. 6: 3.3. ANNs for Condition Monitoring Models (387d560bd1a3f0f1:p6:42:46bc4783d350)",
+      "pdf_page": 6,
+      "printed_page": "6 of 28",
+      "summary": "3.3. ANNs for Condition Monitoring Models This step aims to generate optimized neural network models using the signals selected in the FMEA. Industrial processes present numerous physical states or dynamic variables that can be monitored using sensors. However, it can also have a few internal states that cannot be observed directly; other states require costly sensors; therefore, their use in many industrial plants with commercial objectives is not economically viable. Some of these physical states can reconstruct mathematical states through ANN models, thus establishing an approach for verifying whether the behavior of the monitored state is following the variables of the input model [13]. It is necessary to perform numerous tests using various parameters to obtain an optimal ANN model, such as: • Division of the data from training into three groups (training, validation, and testing); • Determination of the training algorithm; • Selection of criteria for termination of training phase; • Definition of the inputs of the models; • Specification of the number of layers of ANN; • Specification of the number of neurons in the layers of ANN. The division of data into three different subsets aims to create models that perform well on the data on which they have not been trained (generalization). The first subset serves the ANN training; the second should be reserved for performing convergence validation"
+    },
+    {
+      "section": "43",
+      "heading": "PDF p. 6: 3.3. ANNs for Condition Monitoring Models (387d560bd1a3f0f1:p6:43:5aae11a8713b)",
+      "pdf_page": 6,
+      "printed_page": "6 of 28",
+      "summary": "and applying the training stopping criterion to avoid underfitting and overfitting the reconstructed state functions; and the third subset is used for testing [ 33]. Thus, a more significant part of the signal sample is used to train the ANNs; smaller and equal portions of the samples are reserved for validation and testing. The Levenberg–Marquardt algorithm can train the ANNs because it has an appropriate training speed, faster convergence, and excellent performance in classification models, numeric regression, prediction, and pattern recognition [34,35]."
+    },
+    {
+      "section": "44",
+      "heading": "PDF p. 6: 3.3. ANNs for Condition Monitoring Models (387d560bd1a3f0f1:p6:44:cf32ee4f82d0)",
+      "pdf_page": 6,
+      "printed_page": "6 of 28",
+      "summary": "Figure 2 shows the simplified generic topology of a multilayered neural network that"
+    },
+    {
+      "section": "45",
+      "heading": "PDF p. 6: 3.3. ANNs for Condition Monitoring Models (387d560bd1a3f0f1:p6:45:462368dfe54f)",
+      "pdf_page": 6,
+      "printed_page": "6 of 28",
+      "summary": "varies the number of inputs, hidden layers, and neurons in each layer [33]."
+    },
+    {
+      "section": "46",
+      "heading": "PDF p. 7: 3.3. ANNs for Condition Monitoring Models (387d560bd1a3f0f1:p7:46:6236c1533e68)",
+      "pdf_page": 7,
+      "printed_page": "7 of 28",
+      "summary": "significant part of the signal sample is used to train the ANNs; smaller and equal portions of the samples are reserved for validation and testing. The Levenberg–Marquardt algorithm can train the ANNs because it has an appro- priate training speed, faster convergence, and excellent performance in classification mod- els, numeric regression, prediction, and pattern recognition [34,35]."
+    },
+    {
+      "section": "47",
+      "heading": "PDF p. 7: 3.3. ANNs for Condition Monitoring Models (387d560bd1a3f0f1:p7:47:cf32ee4f82d0)",
+      "pdf_page": 7,
+      "printed_page": "7 of 28",
+      "summary": "Figure 2 shows the simplified generic topology of a multilayered neural network that"
+    },
+    {
+      "section": "48",
+      "heading": "PDF p. 7: 3.3. ANNs for Condition Monitoring Models (387d560bd1a3f0f1:p7:48:462368dfe54f)",
+      "pdf_page": 7,
+      "printed_page": "7 of 28",
+      "summary": "varies the number of inputs, hidden layers, and neurons in each layer [33]."
+    },
+    {
+      "section": "49",
+      "heading": "PDF p. 7: 3.3. ANNs for Condition Monitoring Models (387d560bd1a3f0f1:p7:49:3e70e70be09e)",
+      "pdf_page": 7,
+      "printed_page": "7 of 28",
+      "summary": "Figure 2. Topology of a neural network with n inputs, m hidden layers, and individual output."
+    },
+    {
+      "section": "50",
+      "heading": "PDF p. 7: 3.3. ANNs for Condition Monitoring Models (387d560bd1a3f0f1:p7:50:36ae07f1f05d)",
+      "pdf_page": 7,
+      "printed_page": "7 of 28",
+      "summary": "Because each topology has a different performance, it is necessary to verify the per- formance of a group consistent with topologies to obtain an optimized model. The topol- ogies can be chosen randomly, heuristically, or several parameters can be progressively varied to assess the performance of several different topologies. In the method used in this study, the topology of the ANN models is varied as a function of the number of layers and the number of neurons. Then, the mean square error (MSE) is computed with the testing dataset for each topology and applied to assess its performance (see Appendix A). Due to the random initialization of the synaptic weights, it is necessary to repeat the training of each topology for various initializations because it can converge to significantly better or worse values after the training phase."
+    },
+    {
+      "section": "51",
+      "heading": "PDF p. 7: 3.3. ANNs for Condition Monitoring Models (387d560bd1a3f0f1:p7:51:bd5803b21d02)",
+      "pdf_page": 7,
+      "printed_page": "7 of 28",
+      "summary": "According to Figure 2, it is convenient to automatically distribute the number of neu-"
+    },
+    {
+      "section": "52",
+      "heading": "PDF p. 7: 3.3. ANNs for Condition Monitoring Models (387d560bd1a3f0f1:p7:52:4b860e1f0a6a)",
+      "pdf_page": 7,
+      "printed_page": "7 of 28",
+      "summary": "rons of the layers to test the different topologies. For networks with only one hidden layer, all the neurons are in this layer but , for networks with two hidden layers, it is necessary to divide the number of neurons between the two layers. In this manner, to obtain an integer number increment of the number of neurons, the following equation can be used: ⌈n 2⌉ : ⌈n − 1 2 ⌉ (1) The function ⌈ ⌉ represents the rounding of the entire number above (ceil(.)), and n represents the total number of hidden neurons in the network distributed among the hid- den layers. The colon sign separates the number of neurons in each hidden layer. Similar to ANNs with two hidden layers, dividing the hidden neurons into three lay- ers is also necessary. Thus, to obtain an integer unit increment of the number of neurons for each layer, the following equation can be used:"
+    },
+    {
+      "section": "53",
+      "heading": "PDF p. 7: 3.3. ANNs for Condition Monitoring Models (387d560bd1a3f0f1:p7:53:3e70e70be09e)",
+      "pdf_page": 7,
+      "printed_page": "7 of 28",
+      "summary": "Figure 2. Topology of a neural network with n inputs, m hidden layers, and individual output."
+    },
+    {
+      "section": "54",
+      "heading": "PDF p. 7: 3.3. ANNs for Condition Monitoring Models (387d560bd1a3f0f1:p7:54:f87d9d777c36)",
+      "pdf_page": 7,
+      "printed_page": "7 of 28",
+      "summary": "Because each topology has a different performance, it is necessary to verify the perfor- mance of a group consistent with topologies to obtain an optimized model. The topologies can be chosen randomly, heuristically, or several parameters can be progressively varied to assess the performance of several different topologies. In the method used in this study, the topology of the ANN models is varied as a function of the number of layers and the number of neurons. Then, the mean square error (MSE) is computed with the testing dataset for each topology and applied to assess its performance (see Appendix A). Due to the random initialization of the synaptic weights, it is necessary to repeat the training of each topology for various initializations because it can converge to significantly better or worse values after the training phase."
+    },
+    {
+      "section": "55",
+      "heading": "PDF p. 7: 3.3. ANNs for Condition Monitoring Models (387d560bd1a3f0f1:p7:55:0708060b5f13)",
+      "pdf_page": 7,
+      "printed_page": "7 of 28",
+      "summary": "According to Figure 2, it is convenient to automatically distribute the number of"
+    },
+    {
+      "section": "56",
+      "heading": "PDF p. 7: 3.3. ANNs for Condition Monitoring Models (387d560bd1a3f0f1:p7:56:522ba76d9ee3)",
+      "pdf_page": 7,
+      "printed_page": "7 of 28",
+      "summary": "neurons of the layers to test the different topologies. For networks with only one hidden layer, all the neurons are in this layer but, for networks with two hidden layers, it is necessary to divide the number of neurons between the two layers. In this manner, to obtain an integer number increment of the number of neurons, the following equation can be used: ⌈ n 2 ⌉ : ⌈ n− 1 2 ⌉ (1) The function⌈⌉ represents the rounding of the entire number above (ceil(.)), and n represents the total number of hidden neurons in the network distributed among the hidden layers. The colon sign separates the number of neurons in each hidden layer. Similar to ANNs with two hidden layers, dividing the hidden neurons into three layers is also necessary. Thus, to obtain an integer unit increment of the number of neurons for each layer, the following equation can be used: ⌈ n− 1 3 ⌉ : ⌈ n 3 ⌉ : ⌈ n− 2 3 ⌉ (2) One of the problems to be aware of when training ANNs is overfitting due to the following reasons [36,37]: • Difficulty in obtaining the ideal neural network topology; • Existence of samples in the input variables with entirely different values from the contiguous samples or from the entire time series (outliers); • Complex training algorithms hindering convergence [36];"
+    },
+    {
+      "section": "57",
+      "heading": "PDF p. 8: 3.3. ANNs for Condition Monitoring Models (387d560bd1a3f0f1:p8:57:5ee8dda88e29)",
+      "pdf_page": 8,
+      "printed_page": "8 of 28",
+      "summary": "• Training the ANNs with an exceedingly large or small amount of data."
+    },
+    {
+      "section": "58",
+      "heading": "PDF p. 8: 3.4. False Alarm Detection Strategy (387d560bd1a3f0f1:p8:58:de6992115f20)",
+      "pdf_page": 8,
+      "printed_page": "8 of 28",
+      "summary": "3.4. False Alarm Detection Strategy The purpose of this subsection is to demonstrate the use of optimized models to detect false alarms. It is possible to detect false alarms using the estimated values of the expected behavior of the different parts of an industrial system. First, it is necessary to obtain the expected values of some measurements of a plant signal. The nth estimated value of the signal time series can be obtained using the following equation:"
+    },
+    {
+      "section": "59",
+      "heading": "PDF p. 8: 3.4. False Alarm Detection Strategy (387d560bd1a3f0f1:p8:59:6ceb17435259)",
+      "pdf_page": 8,
+      "printed_page": "8 of 28",
+      "summary": "ˆS(n) = MS(S1(n), S2(n), . . . ,Sk(n)) (3)"
+    },
+    {
+      "section": "60",
+      "heading": "PDF p. 8: 3.4. False Alarm Detection Strategy (387d560bd1a3f0f1:p8:60:66b013cdbb42)",
+      "pdf_page": 8,
+      "printed_page": "8 of 28",
+      "summary": "where ˆS(n) is the estimated value for the signalS(n) signal, for the samplen of the temporal series, and MS represents the ANN model of the agent S that monitors the physical signal of the industrial plant and is named with the same letter. The model MS has k signal inputs S1, S2, . . . , Sk and may represent signals of an industrial process, such as pressure, temperature, and wind speed. Although the signal S is generally different from its model input signals, it can also be of the same type as well. The signal estimated using the input signals and the input signals themselves are chosen after the FMEA analysis. After obtaining the signal estimated for the nth sample, it is necessary to calculate the estimation"
+    },
+    {
+      "section": "61",
+      "heading": "PDF p. 8: 3.4. False Alarm Detection Strategy (387d560bd1a3f0f1:p8:61:825916e4b627)",
+      "pdf_page": 8,
+      "printed_page": "8 of 28",
+      "summary": "error ε(n) of the signal that is given by Equation (4):"
+    },
+    {
+      "section": "62",
+      "heading": "PDF p. 8: 3.4. False Alarm Detection Strategy (387d560bd1a3f0f1:p8:62:2e9b60dcd962)",
+      "pdf_page": 8,
+      "printed_page": "8 of 28",
+      "summary": "ε(n) = S(n)− ˆS(n). (4)"
+    },
+    {
+      "section": "63",
+      "heading": "PDF p. 8: 3.4. False Alarm Detection Strategy (387d560bd1a3f0f1:p8:63:127da98573c5)",
+      "pdf_page": 8,
+      "printed_page": "8 of 28",
+      "summary": "This error is used to estimate a maximum value for the error that determines whether an estimated behavior of a variable is outside the range of values expected for normal behavior for the normal operating condition of a subsystem of an industrial plant. Thus, the error calculation is also performed using all the samples used in the training period of each ANN model separately. The maximum error value or threshold covers 95.44%"
+    },
+    {
+      "section": "64",
+      "heading": "PDF p. 8: 3.4. False Alarm Detection Strategy (387d560bd1a3f0f1:p8:64:736b7cb4dc9d)",
+      "pdf_page": 8,
+      "printed_page": "8 of 28",
+      "summary": "(approximately two standard deviations, 2σ) of all the calculated errors in a Gaussian"
+    },
+    {
+      "section": "65",
+      "heading": "PDF p. 8: 3.4. False Alarm Detection Strategy (387d560bd1a3f0f1:p8:65:5b043ab8a613)",
+      "pdf_page": 8,
+      "printed_page": "8 of 28",
+      "summary": "distribution and is used for the new samples that are different from the training data; this method is similar to that proposed in [ 38]. Because these thresholds of each monitored signal are calculated directly from the data of normal operation of the diverse subsystems of an industrial plant, an expert does not have to determine these values initially. Using normal values or values within the normal behavior range of various signals from an industrial plant to train models is an essential characteristic of this study [ 23,24]. For systems where it is necessary to use stricter constraints on normal behavior, even smaller error margins can be used. If the absolute value of the error is greater than the threshold calculated for each ANN model with normal behavior, an alarm should be computed according to Equation (4)."
+    },
+    {
+      "section": "66",
+      "heading": "PDF p. 8: 3.4. False Alarm Detection Strategy (387d560bd1a3f0f1:p8:66:b074cbceb980)",
+      "pdf_page": 8,
+      "printed_page": "8 of 28",
+      "summary": "Figure 3 shows a region shaded in green. The dashed line (upper error limit) and dotted"
+    },
+    {
+      "section": "67",
+      "heading": "PDF p. 8: 3.4. False Alarm Detection Strategy (387d560bd1a3f0f1:p8:67:7dc63f88d056)",
+      "pdf_page": 8,
+      "printed_page": "8 of 28",
+      "summary": "line (lower error limit) limit the green area. The upper Smax (n) and lower Smin (n) limits of the measured signal S for the n samples are given by the following inequations, respectively, such that it is not considered as an alarm."
+    },
+    {
+      "section": "68",
+      "heading": "PDF p. 8: 3.4. False Alarm Detection Strategy (387d560bd1a3f0f1:p8:68:fbecd4ac7659)",
+      "pdf_page": 8,
+      "printed_page": "8 of 28",
+      "summary": "Smax (n)≤ ˆS(n) + εmaxS , (5)"
+    },
+    {
+      "section": "69",
+      "heading": "PDF p. 8: 3.4. False Alarm Detection Strategy (387d560bd1a3f0f1:p8:69:1a3e13655966)",
+      "pdf_page": 8,
+      "printed_page": "8 of 28",
+      "summary": "Smin (n)≥ ˆS(n)− εmaxS , (6)"
+    },
+    {
+      "section": "70",
+      "heading": "PDF p. 8: 3.4. False Alarm Detection Strategy (387d560bd1a3f0f1:p8:70:e55e771ae7bb)",
+      "pdf_page": 8,
+      "printed_page": "8 of 28",
+      "summary": "where εmaxS is the value that covers 95.44% of all the calculated errors in the training step"
+    },
+    {
+      "section": "71",
+      "heading": "PDF p. 8: 3.4. False Alarm Detection Strategy (387d560bd1a3f0f1:p8:71:2a6f7ec23c5d)",
+      "pdf_page": 8,
+      "printed_page": "8 of 28",
+      "summary": "for the normal behavior of signal S of an industrial plant."
+    },
+    {
+      "section": "72",
+      "heading": "PDF p. 9: 3.4. False Alarm Detection Strategy (387d560bd1a3f0f1:p9:72:e55e771ae7bb)",
+      "pdf_page": 9,
+      "printed_page": "9 of 28",
+      "summary": "where εmaxS is the value that covers 95.44% of all the calculated errors in the training step"
+    },
+    {
+      "section": "73",
+      "heading": "PDF p. 9: 3.4. False Alarm Detection Strategy (387d560bd1a3f0f1:p9:73:2a6f7ec23c5d)",
+      "pdf_page": 9,
+      "printed_page": "9 of 28",
+      "summary": "for the normal behavior of signal S of an industrial plant."
+    },
+    {
+      "section": "74",
+      "heading": "PDF p. 9: 3.4. False Alarm Detection Strategy (387d560bd1a3f0f1:p9:74:9be446485ee5)",
+      "pdf_page": 9,
+      "printed_page": "9 of 28",
+      "summary": "Figure 3. Error thresholds and alarm conditions."
+    },
+    {
+      "section": "75",
+      "heading": "PDF p. 9: 3.4. False Alarm Detection Strategy (387d560bd1a3f0f1:p9:75:ef2f38f3e767)",
+      "pdf_page": 9,
+      "printed_page": "9 of 28",
+      "summary": "For industrial plants and their subsystems where the operating conditions allow, it is also important to generate different alarms of medium duration, such as generating alarms when an uninterrupted sequence of alarms occurs. This situation implies that in- cipient or persistent catastrophic failures may occur."
+    },
+    {
+      "section": "76",
+      "heading": "PDF p. 9: 3.5. MAS for False Alarm Detection (387d560bd1a3f0f1:p9:76:4f167935725e)",
+      "pdf_page": 9,
+      "printed_page": "9 of 28",
+      "summary": "3.5. MAS for False Alarm Detection The purpose of this subsection is to demonstrate the strategy used to detect false alarms using MASs. The agents should form groups, known as fundamental elements, that can play a co-operative role, thereby performing better on many computational tasks than a single agent [20,39]. Many industrial systems have a distributed nature with a large amount of equip- ment, and an MAS is an appropriate tool to generate a platform for monitoring and per- forming fault detection. Using a multi-agent platform affords more flexibility for various purposes: the expansion of new intelligent models, distributed processing for over one computational unit, and robustness of agents in case of faults that ensure continual oper- ation of agents not affected by the faults inside a fundamental unit [40,41]. In this study, the agents evaluate the operating conditions of a subsystem or equip- ment of an industrial plant and perform the function of rejecting false alarms of other subsystems by sharing signals in the other monitoring models. The previous subsection showed that the alarms arise when an error in the estimation of the measured signal is greater than a threshold; thus, in this study, the errors are calcu- lated relative to the values e xpected by the ANN models. Frequently, these errors, the difference between the estimated signal of the ANN model of normal behavior and the"
+    },
+    {
+      "section": "77",
+      "heading": "PDF p. 9: 3.5. MAS for False Alarm Detection (387d560bd1a3f0f1:p9:77:0a2d5adc6dba)",
+      "pdf_page": 9,
+      "printed_page": "9 of 28",
+      "summary": "measured value of the signal, can be outside the expected confidence range, implying a deviation from the expected normal behavior. The confidence ranges are based on the error of the model observed during its training plus/minus twice the standard deviation of the mean error found. However, these alarms do not always mean that the signal is outside the expected range. Because the models also receive at their input measured sig- nals that are also subject to incorrect measurements (defective sensors) or values affected"
+    },
+    {
+      "section": "78",
+      "heading": "PDF p. 9: 3.5. MAS for False Alarm Detection (387d560bd1a3f0f1:p9:78:9be446485ee5)",
+      "pdf_page": 9,
+      "printed_page": "9 of 28",
+      "summary": "Figure 3. Error thresholds and alarm conditions."
+    },
+    {
+      "section": "79",
+      "heading": "PDF p. 9: 3.5. MAS for False Alarm Detection (387d560bd1a3f0f1:p9:79:162ca77f7554)",
+      "pdf_page": 9,
+      "printed_page": "9 of 28",
+      "summary": "For industrial plants and their subsystems where the operating conditions allow, it is also important to generate different alarms of medium duration, such as generating alarms when an uninterrupted sequence of alarms occurs. This situation implies that incipient or persistent catastrophic failures may occur."
+    },
+    {
+      "section": "80",
+      "heading": "PDF p. 9: 3.5. MAS for False Alarm Detection (387d560bd1a3f0f1:p9:80:754100c1c8d9)",
+      "pdf_page": 9,
+      "printed_page": "9 of 28",
+      "summary": "3.5. MAS for False Alarm Detection The purpose of this subsection is to demonstrate the strategy used to detect false alarms using MASs. The agents should form groups, known as fundamental elements, that can play a co-operative role, thereby performing better on many computational tasks than a single agent [20,39]. Many industrial systems have a distributed nature with a large amount of equipment, and an MAS is an appropriate tool to generate a platform for monitoring and performing fault detection. Using a multi-agent platform affords more flexibility for various purposes: the expansion of new intelligent models, distributed processing for over one computational unit, and robustness of agents in case of faults that ensure continual operation of agents not affected by the faults inside a fundamental unit [40,41]. In this study, the agents evaluate the operating conditions of a subsystem or equipment of an industrial plant and perform the function of rejecting false alarms of other subsystems by sharing signals in the other monitoring models. The previous subsection showed that the alarms arise when an error in the estimation of the measured signal is greater than a threshold; thus, in this study, the errors are calculated relative to the values expected by the ANN models. Frequently, these errors, the difference between the estimated signal of the ANN model of normal behavior and the measured value of the signal, can be outside the expected confidence range, implying a"
+    },
+    {
+      "section": "81",
+      "heading": "PDF p. 9: 3.5. MAS for False Alarm Detection (387d560bd1a3f0f1:p9:81:8d758364118a)",
+      "pdf_page": 9,
+      "printed_page": "9 of 28",
+      "summary": "deviation from the expected normal behavior. The confidence ranges are based on the error of the model observed during its training plus/minus twice the standard deviation of the mean error found. However, these alarms do not always mean that the signal is outside the expected range. Because the models also receive at their input measured signals that are also subject to incorrect measurements (defective sensors) or values affected by noise that can cause errors in the estimations, these cases are known as false alarms. To deal with these cases, the development of a method for detecting false alarms is also very important. Therefore, a novel method based on agents is proposed to reduce the possibility of"
+    },
+    {
+      "section": "82",
+      "heading": "PDF p. 9: 3.5. MAS for False Alarm Detection (387d560bd1a3f0f1:p9:82:35e369a528d1)",
+      "pdf_page": 9,
+      "printed_page": "9 of 28",
+      "summary": "false alarms. As shown in Figure 4, the agents interact with each other, where the models"
+    },
+    {
+      "section": "83",
+      "heading": "PDF p. 10: 3.5. MAS for False Alarm Detection (387d560bd1a3f0f1:p10:83:665b1a46ea03)",
+      "pdf_page": 10,
+      "printed_page": "10 of 28",
+      "summary": "and interconnections of B, F, and G enable the agents to analyze the estimation error of normal behavior [41,42]."
+    },
+    {
+      "section": "84",
+      "heading": "PDF p. 10: 3.5. MAS for False Alarm Detection (387d560bd1a3f0f1:p10:84:cbd95bd160d7)",
+      "pdf_page": 10,
+      "printed_page": "10 of 28",
+      "summary": "Energies 2022, 15, 7317 10 of 30"
+    },
+    {
+      "section": "85",
+      "heading": "PDF p. 10: 3.5. MAS for False Alarm Detection (387d560bd1a3f0f1:p10:85:566327ed67df)",
+      "pdf_page": 10,
+      "printed_page": "10 of 28",
+      "summary": "by noise that can cause errors in the estimations, these cases are known as false alarms. To deal with these cases, the development of a method for detecting false alarms is also very important. Therefore, a novel method based on agents is proposed to reduce the possibility of"
+    },
+    {
+      "section": "86",
+      "heading": "PDF p. 10: 3.5. MAS for False Alarm Detection (387d560bd1a3f0f1:p10:86:35e369a528d1)",
+      "pdf_page": 10,
+      "printed_page": "10 of 28",
+      "summary": "false alarms. As shown in Figure 4, the agents interact with each other, where the models"
+    },
+    {
+      "section": "87",
+      "heading": "PDF p. 10: 3.5. MAS for False Alarm Detection (387d560bd1a3f0f1:p10:87:665b1a46ea03)",
+      "pdf_page": 10,
+      "printed_page": "10 of 28",
+      "summary": "and interconnections of B, F, and G enable the agents to analyze the estimation error of normal behavior [41,42]."
+    },
+    {
+      "section": "88",
+      "heading": "PDF p. 10: 3.5. MAS for False Alarm Detection (387d560bd1a3f0f1:p10:88:3c4895bc4c9a)",
+      "pdf_page": 10,
+      "printed_page": "10 of 28",
+      "summary": "Figure 4. Interconnections of models for false alarm detection."
+    },
+    {
+      "section": "89",
+      "heading": "PDF p. 10: 3.5. MAS for False Alarm Detection (387d560bd1a3f0f1:p10:89:21ae91a28823)",
+      "pdf_page": 10,
+      "printed_page": "10 of 28",
+      "summary": "Figure 4 shows the agent with model MG that performs alarm rejection based on the"
+    },
+    {
+      "section": "90",
+      "heading": "PDF p. 10: 3.5. MAS for False Alarm Detection (387d560bd1a3f0f1:p10:90:dbcc9f36a006)",
+      "pdf_page": 10,
+      "printed_page": "10 of 28",
+      "summary": "analysis of the outputs of the predecessor agents with models M B or MF. The analysis is based on the sensitivity of the model MG to variations in the input signals. The following calculations should be performed to evaluate the sensitivity of the model MG for the out- puts of the models MB and MF:"
+    },
+    {
+      "section": "91",
+      "heading": "PDF p. 10: 3.5. MAS for False Alarm Detection (387d560bd1a3f0f1:p10:91:937545d672e4)",
+      "pdf_page": 10,
+      "printed_page": "10 of 28",
+      "summary": "ε1 = G − MG(B, F, K), (7)"
+    },
+    {
+      "section": "92",
+      "heading": "PDF p. 10: 3.5. MAS for False Alarm Detection (387d560bd1a3f0f1:p10:92:18be4b7072a8)",
+      "pdf_page": 10,
+      "printed_page": "10 of 28",
+      "summary": "ε2 = G − MG(B̂, F, K), (8)"
+    },
+    {
+      "section": "93",
+      "heading": "PDF p. 10: 3.5. MAS for False Alarm Detection (387d560bd1a3f0f1:p10:93:4a60ebb35e2e)",
+      "pdf_page": 10,
+      "printed_page": "10 of 28",
+      "summary": "ε3 = G − MG(B, F̂, K), (9)"
+    },
+    {
+      "section": "94",
+      "heading": "PDF p. 10: 3.5. MAS for False Alarm Detection (387d560bd1a3f0f1:p10:94:02342c37e299)",
+      "pdf_page": 10,
+      "printed_page": "10 of 28",
+      "summary": "ε4 = G − MG(B̂, F̂, K). (10)"
+    },
+    {
+      "section": "95",
+      "heading": "PDF p. 10: 3.5. MAS for False Alarm Detection (387d560bd1a3f0f1:p10:95:792b1e012d30)",
+      "pdf_page": 10,
+      "printed_page": "10 of 28",
+      "summary": "MG is an ANN model trained for the normal behavior of a signal named G of an in- dustrial plant. The signals B, F, and K are inputs of the MG model and are physical signals of the same industrial plant, monitored equipment, or environment, for example, envi- ronmental temperature. Environmental variables rarely require agents to monitor their state unless the industrial plant can influence these physical quantities be cause of an op- erating regime or any other condition. However, their values can be applied to the inputs of the ANN models. For detecting false alarms , three conditions that define the magnitude of change in its estimates based on the changes in the inputs are:"
+    },
+    {
+      "section": "96",
+      "heading": "PDF p. 10: 3.5. MAS for False Alarm Detection (387d560bd1a3f0f1:p10:96:3c4895bc4c9a)",
+      "pdf_page": 10,
+      "printed_page": "10 of 28",
+      "summary": "Figure 4. Interconnections of models for false alarm detection."
+    },
+    {
+      "section": "97",
+      "heading": "PDF p. 10: 3.5. MAS for False Alarm Detection (387d560bd1a3f0f1:p10:97:21ae91a28823)",
+      "pdf_page": 10,
+      "printed_page": "10 of 28",
+      "summary": "Figure 4 shows the agent with model MG that performs alarm rejection based on the"
+    },
+    {
+      "section": "98",
+      "heading": "PDF p. 10: 3.5. MAS for False Alarm Detection (387d560bd1a3f0f1:p10:98:580738b60a78)",
+      "pdf_page": 10,
+      "printed_page": "10 of 28",
+      "summary": "analysis of the outputs of the predecessor agents with models MB or MF. The analysis is based on the sensitivity of the model MG to variations in the input signals. The following calculations should be performed to evaluate the sensitivity of the model MG for the outputs of the models MB and MF:"
+    },
+    {
+      "section": "99",
+      "heading": "PDF p. 10: 3.5. MAS for False Alarm Detection (387d560bd1a3f0f1:p10:99:c8e8e2b13943)",
+      "pdf_page": 10,
+      "printed_page": "10 of 28",
+      "summary": "ε1 = G− MG(B, F, K), (7)"
+    },
+    {
+      "section": "100",
+      "heading": "PDF p. 10: 3.5. MAS for False Alarm Detection (387d560bd1a3f0f1:p10:100:710a00332177)",
+      "pdf_page": 10,
+      "printed_page": "10 of 28",
+      "summary": "ε2 = G− MG"
+    },
+    {
+      "section": "101",
+      "heading": "PDF p. 10: 3.5. MAS for False Alarm Detection (387d560bd1a3f0f1:p10:101:467c890cc817)",
+      "pdf_page": 10,
+      "printed_page": "10 of 28",
+      "summary": "( ˆB, F, K ) , (8)"
+    },
+    {
+      "section": "102",
+      "heading": "PDF p. 10: 3.5. MAS for False Alarm Detection (387d560bd1a3f0f1:p10:102:f956615e0549)",
+      "pdf_page": 10,
+      "printed_page": "10 of 28",
+      "summary": "ε3 = G− MG"
+    },
+    {
+      "section": "103",
+      "heading": "PDF p. 10: 3.5. MAS for False Alarm Detection (387d560bd1a3f0f1:p10:103:05661219f05d)",
+      "pdf_page": 10,
+      "printed_page": "10 of 28",
+      "summary": "( B, ˆF, K ) , (9)"
+    },
+    {
+      "section": "104",
+      "heading": "PDF p. 10: 3.5. MAS for False Alarm Detection (387d560bd1a3f0f1:p10:104:d4206b900f7b)",
+      "pdf_page": 10,
+      "printed_page": "10 of 28",
+      "summary": "ε4 = G− MG"
+    },
+    {
+      "section": "105",
+      "heading": "PDF p. 10: 3.5. MAS for False Alarm Detection (387d560bd1a3f0f1:p10:105:400896e2fe64)",
+      "pdf_page": 10,
+      "printed_page": "10 of 28",
+      "summary": "( ˆB, ˆF, K ) . (10) MG is an ANN model trained for the normal behavior of a signal named G of an industrial plant. The signals B, F, and K are inputs of the MG model and are physical signals of the same industrial plant, monitored equipment, or environment, for example, environmental temperature. Environmental variables rarely require agents to monitor their state unless the industrial plant can influence these physical quantities because of an operating regime or any other condition. However, their values can be applied to the inputs of the ANN models. For detecting false alarms, three conditions that define the magnitude of change in its estimates based on the changes in the inputs are:"
+    },
+    {
+      "section": "106",
+      "heading": "PDF p. 10: 3.5. MAS for False Alarm Detection (387d560bd1a3f0f1:p10:106:1c31ac254113)",
+      "pdf_page": 10,
+      "printed_page": "10 of 28",
+      "summary": "• Either MB or MF in Figure 4 must present an estimation error that exceeds the error"
+    },
+    {
+      "section": "107",
+      "heading": "PDF p. 10: 3.5. MAS for False Alarm Detection (387d560bd1a3f0f1:p10:107:c1a896eedfd7)",
+      "pdf_page": 10,
+      "printed_page": "10 of 28",
+      "summary": "threshold (the analysis is conducted independently and sequentially); thus, the a priori presumed alarm should be analyzed by the model MG; • The MG model must present a small error when it receives all the measured sig- nals as its inputs, thereby indicating that it can process the agent outputs ˆB and ˆF simultaneously; • The estimated values for the normal behavior of the models MB and MF are supplied as the input to the model MG. Accordingly, four errors are calculated using the"
+    },
+    {
+      "section": "108",
+      "heading": "PDF p. 11: 3.5. MAS for False Alarm Detection (387d560bd1a3f0f1:p11:108:e98222d4ac0a)",
+      "pdf_page": 11,
+      "printed_page": "11 of 28",
+      "summary": "estimated values of models MB and MF, as shown in Equations (7)–(10). Each error"
+    },
+    {
+      "section": "109",
+      "heading": "PDF p. 11: 3.5. MAS for False Alarm Detection (387d560bd1a3f0f1:p11:109:2dcb8e8fe0df)",
+      "pdf_page": 11,
+      "printed_page": "11 of 28",
+      "summary": "is calculated independently and sequentially. If the ε2 is larger than the established"
+    },
+    {
+      "section": "110",
+      "heading": "PDF p. 11: 3.5. MAS for False Alarm Detection (387d560bd1a3f0f1:p11:110:2d23d4c49566)",
+      "pdf_page": 11,
+      "printed_page": "11 of 28",
+      "summary": "limit of MG, this implies that the estimation provided by the predecessor MB model"
+    },
+    {
+      "section": "111",
+      "heading": "PDF p. 11: 3.5. MAS for False Alarm Detection (387d560bd1a3f0f1:p11:111:1886db33eaf8)",
+      "pdf_page": 11,
+      "printed_page": "11 of 28",
+      "summary": "is incorrect. Thus, it is interpreted as a false alarm of MB. If the ε3 is larger than the"
+    },
+    {
+      "section": "112",
+      "heading": "PDF p. 11: 3.5. MAS for False Alarm Detection (387d560bd1a3f0f1:p11:112:431a43646b45)",
+      "pdf_page": 11,
+      "printed_page": "11 of 28",
+      "summary": "established limit of MG, this implies that the estimation provided by the predecessor MF model is incorrect. Thus, it is interpreted as a false alarm of MF."
+    },
+    {
+      "section": "113",
+      "heading": "PDF p. 11: 3.5. MAS for False Alarm Detection (387d560bd1a3f0f1:p11:113:e5a43358618f)",
+      "pdf_page": 11,
+      "printed_page": "11 of 28",
+      "summary": "The analysis of ε1 and ε2 verifies whether model MB generates a false alarm. The"
+    },
+    {
+      "section": "114",
+      "heading": "PDF p. 11: 3.5. MAS for False Alarm Detection (387d560bd1a3f0f1:p11:114:2b61c863744f)",
+      "pdf_page": 11,
+      "printed_page": "11 of 28",
+      "summary": "analysis of ε4 does not contribute to the analysis of the origin of the error because it"
+    },
+    {
+      "section": "115",
+      "heading": "PDF p. 11: 3.5. MAS for False Alarm Detection (387d560bd1a3f0f1:p11:115:cdff8dc4080f)",
+      "pdf_page": 11,
+      "printed_page": "11 of 28",
+      "summary": "considers the estimations of the B and F signals as inputs; thus, the cause of the error is unclear because it may have been caused by the estimated value of B or F."
+    },
+    {
+      "section": "116",
+      "heading": "PDF p. 11: 3.5. MAS for False Alarm Detection (387d560bd1a3f0f1:p11:116:ed063be4c74c)",
+      "pdf_page": 11,
+      "printed_page": "11 of 28",
+      "summary": "The analysis of the errors ε1 and ε3 allows us to verify if the MF model generates a"
+    },
+    {
+      "section": "117",
+      "heading": "PDF p. 11: 3.5. MAS for False Alarm Detection (387d560bd1a3f0f1:p11:117:e5b53b2a4f0a)",
+      "pdf_page": 11,
+      "printed_page": "11 of 28",
+      "summary": "false alarm, and the three conditions announced above are mathematically detailed below: • For condition i: ⏐⏐ ˆF ⏐⏐ > EmaxF : an a priori presumed alarm occurred in the MF model;"
+    },
+    {
+      "section": "118",
+      "heading": "PDF p. 11: 3.5. MAS for False Alarm Detection (387d560bd1a3f0f1:p11:118:9d7abb44cf48)",
+      "pdf_page": 11,
+      "printed_page": "11 of 28",
+      "summary": "• For condition ii: |ε1| < 0.2·εmaxG (20% of the maximum error limit of the G signal"
+    },
+    {
+      "section": "119",
+      "heading": "PDF p. 11: 3.5. MAS for False Alarm Detection (387d560bd1a3f0f1:p11:119:16810a3b7035)",
+      "pdf_page": 11,
+      "printed_page": "11 of 28",
+      "summary": "estimate is empirically assumed to be a small error);"
+    },
+    {
+      "section": "120",
+      "heading": "PDF p. 11: 3.5. MAS for False Alarm Detection (387d560bd1a3f0f1:p11:120:b92f9ca2cf7d)",
+      "pdf_page": 11,
+      "printed_page": "11 of 28",
+      "summary": "• For condition iii: |ε3| > εmaxG ."
+    },
+    {
+      "section": "121",
+      "heading": "PDF p. 11: 3.5. MAS for False Alarm Detection (387d560bd1a3f0f1:p11:121:40b7fd9134cc)",
+      "pdf_page": 11,
+      "printed_page": "11 of 28",
+      "summary": "ˆF is the estimated value of signal F; εmaxF and εmaxG are the maximum limits of the"
+    },
+    {
+      "section": "122",
+      "heading": "PDF p. 11: 3.5. MAS for False Alarm Detection (387d560bd1a3f0f1:p11:122:a0120a5f8201)",
+      "pdf_page": 11,
+      "printed_page": "11 of 28",
+      "summary": "defined errors for the signals F and G, respectively. Similar conditions should be considered when analyzing the estimation of signal B. It is considered a false alarm when at least one of the agents in a group of agents classifies it as a false alarm. This final analysis, which considers the responses of all the agents, is performed using a synchronizing agent."
+    },
+    {
+      "section": "123",
+      "heading": "PDF p. 11: 3.6. JADE Agent Architecture (387d560bd1a3f0f1:p11:123:2722d66dc68f)",
+      "pdf_page": 11,
+      "printed_page": "11 of 28",
+      "summary": "3.6. JADE Agent Architecture The previous subsection showed how agents process signals from an industrial plant through ANN models trained for normal behavior. The interaction of the agents through the neural network models is aimed at reducing false alarms. This subsection describes how the features of the agents can be used to generate monitoring agents, explains the various interfaces with the program operator and the methods employed to ensure co-operation among the agents, and the messages exchanged among the multiple agents. An important aspect that must be considered is the use of a standard communica- tion language among agents. A well-known communication standard among intelligent agents is the Foundation for Physically Intelligent Agents—Agent Communication Lan- guage (FIPA-ACL) [22]. It contributes to the development of flexible systems that can communicate, even with different systems and platforms. Among the agent development platforms presented in [19] (JADE, ZEUS, and VOLTTRON), the JADE platform has been chosen because it is the only platform that is simultaneously compatible with the FIPA-ACL standard, based on JAVA, which is a free and open-source software platform and still has active support. An agent must act or react whenever necessary to send or receive data, apply the intelligent models to a new sample of the signals, graphically present the processing results to the operator, and store the results. All the agents must have logic and programing"
+    },
+    {
+      "section": "124",
+      "heading": "PDF p. 11: 3.6. JADE Agent Architecture (387d560bd1a3f0f1:p11:124:6a74f27902af)",
+      "pdf_page": 11,
+      "printed_page": "11 of 28",
+      "summary": "structures called behaviors to perform these tasks in a co-ordinated manner when data and new samples of plant signals become available. These structures can be obtained by programing and using the JADE platform to generate computational agents [21]. One of the most critical behaviors, known as cyclic behavior (CyclicBehaviour, a JADE class in Java), is used in all the agents, such that it is possible to monitor new messages from the other agents. The synchronization agent is based on clock behavior (TickerBahaviour, a JADE class in Java) to verify the availability of new samples of measurement and send them to the intelligent agents. A library provided by JADE also has a basic structure that allows communication among agents on the same computer or other computers over the Internet. However,"
+    },
+    {
+      "section": "125",
+      "heading": "PDF p. 12: 3.6. JADE Agent Architecture (387d560bd1a3f0f1:p12:125:d64a74e8173b)",
+      "pdf_page": 12,
+      "printed_page": "12 of 28",
+      "summary": "the programmer must design the block code to interpret the messages, load the ANN models onto the agents, and define the appropriate time to transmit the messages under the necessary conditions. Agents must be able to load the normal behavior models of ANNs from the database and run them. The JADE platform allows the development of graphical interfaces as a traditional supervisory program for each agent, such that the maintenance team operators can easily interact with the monitoring system."
+    },
+    {
+      "section": "126",
+      "heading": "PDF p. 12: 3.7. Programs for Implementation of the Suggested Strategy (387d560bd1a3f0f1:p12:126:639c1e4e5a46)",
+      "pdf_page": 12,
+      "printed_page": "12 of 28",
+      "summary": "3.7. Programs for Implementation of the Suggested Strategy"
+    },
+    {
+      "section": "127",
+      "heading": "PDF p. 12: 3.7. Programs for Implementation of the Suggested Strategy (387d560bd1a3f0f1:p12:127:1780e408b892)",
+      "pdf_page": 12,
+      "printed_page": "12 of 28",
+      "summary": "Figure 5 shows the programs used to implement the proposed strategy and how they"
+    },
+    {
+      "section": "128",
+      "heading": "PDF p. 12: 3.7. Programs for Implementation of the Suggested Strategy (387d560bd1a3f0f1:p12:128:26218c3f4f61)",
+      "pdf_page": 12,
+      "printed_page": "12 of 28",
+      "summary": "relate to each other. Data without digital treatment are stored in an Oracle database MySQL Workbench 8.0 CE. These data are preprocessed for the development of ANN models using MATLAB R2019a. MATLAB uses the train function to train neural networks in a file with a (.m) extension. The train function receives in its inputs the input and output data of the neural network and configurations that determine the topology of the neural network, and algorithms used for training, and returns the trained RNA model and other information according to the training criteria provided in the input. Through SQL commands provided in string form to the fastinsert function, the trained model is stored in the database and each RNA model is stored in a different table."
+    },
+    {
+      "section": "129",
+      "heading": "PDF p. 12: 3.7. Programs for Implementation of the Suggested Strategy (387d560bd1a3f0f1:p12:129:db54a7a57810)",
+      "pdf_page": 12,
+      "printed_page": "12 of 28",
+      "summary": "Energies 2022, 15, 7317 13 of 30"
+    },
+    {
+      "section": "130",
+      "heading": "PDF p. 12: 3.7. Programs for Implementation of the Suggested Strategy (387d560bd1a3f0f1:p12:130:949ba100d021)",
+      "pdf_page": 12,
+      "printed_page": "12 of 28",
+      "summary": "Figure 5. Programs used in each step of the proposed strategy."
+    },
+    {
+      "section": "131",
+      "heading": "PDF p. 12: 3.8. General Indicator for Monitoring the Operating Conditions of Industrial Processes (387d560bd1a3f0f1:p12:131:9a9bf3ba409a)",
+      "pdf_page": 12,
+      "printed_page": "12 of 28",
+      "summary": "3.8. General Indicator for Monitoring the Operating Conditions of Industrial Processes This section presents a general indicator of the health and operational conditions of industrial systems. First, the moving count of the alarms of agents is calculated for a win- dow of time empirically defined by 100 samples according to Equation (11)."
+    },
+    {
+      "section": "132",
+      "heading": "PDF p. 12: 3.8. General Indicator for Monitoring the Operating Conditions of Industrial Processes (387d560bd1a3f0f1:p12:132:deacd4e043a1)",
+      "pdf_page": 12,
+      "printed_page": "12 of 28",
+      "summary": "MSA(n) = ∑ [εA1(n − k) + ⋯ + εAn(n − k)]"
+    },
+    {
+      "section": "133",
+      "heading": "PDF p. 12: 3.8. General Indicator for Monitoring the Operating Conditions of Industrial Processes (387d560bd1a3f0f1:p12:133:2d745563025e)",
+      "pdf_page": 12,
+      "printed_page": "12 of 28",
+      "summary": "k−100"
+    },
+    {
+      "section": "134",
+      "heading": "PDF p. 12: 3.8. General Indicator for Monitoring the Operating Conditions of Industrial Processes (387d560bd1a3f0f1:p12:134:9b19467654ae)",
+      "pdf_page": 12,
+      "printed_page": "12 of 28",
+      "summary": "k=1"
+    },
+    {
+      "section": "135",
+      "heading": "PDF p. 12: 3.8. General Indicator for Monitoring the Operating Conditions of Industrial Processes (387d560bd1a3f0f1:p12:135:28c06d28a868)",
+      "pdf_page": 12,
+      "printed_page": "12 of 28",
+      "summary": "(11) MSA(n) represents the alarm count for all the agents from the agent A1 to An for the"
+    },
+    {
+      "section": "136",
+      "heading": "PDF p. 12: 3.8. General Indicator for Monitoring the Operating Conditions of Industrial Processes (387d560bd1a3f0f1:p12:136:973e0e5b7b2a)",
+      "pdf_page": 12,
+      "printed_page": "12 of 28",
+      "summary": "sample n in the range of 100 consecutive samples, where n ≥ 100. Each term of the ex-"
+    },
+    {
+      "section": "137",
+      "heading": "PDF p. 12: 3.8. General Indicator for Monitoring the Operating Conditions of Industrial Processes (387d560bd1a3f0f1:p12:137:f04f5df7954d)",
+      "pdf_page": 12,
+      "printed_page": "12 of 28",
+      "summary": "pression εA1(n − k) + ⋯ + εAn(n − k) represents the binary alarm output provided by"
+    },
+    {
+      "section": "138",
+      "heading": "PDF p. 12: 3.8. General Indicator for Monitoring the Operating Conditions of Industrial Processes (387d560bd1a3f0f1:p12:138:429889fa9a31)",
+      "pdf_page": 12,
+      "printed_page": "12 of 28",
+      "summary": "each agent. Subsequently, it is applied to the MSA moving average of 1000 consecutive samples, according to Equation (12). These formulas should be used whenever a new sam- ple of the measurement sample is uploaded to the database."
+    },
+    {
+      "section": "139",
+      "heading": "PDF p. 12: 3.8. General Indicator for Monitoring the Operating Conditions of Industrial Processes (387d560bd1a3f0f1:p12:139:cb3ce32c4855)",
+      "pdf_page": 12,
+      "printed_page": "12 of 28",
+      "summary": "GHCI(n) = MSA(n) + MSA(n − 1) + ⋯ + MSA(n − N)"
+    },
+    {
+      "section": "140",
+      "heading": "PDF p. 12: 3.8. General Indicator for Monitoring the Operating Conditions of Industrial Processes (387d560bd1a3f0f1:p12:140:5f391c0c6558)",
+      "pdf_page": 12,
+      "printed_page": "12 of 28",
+      "summary": "N , (12) where GHCI(n) represents the general health and condition indicator of an industrial"
+    },
+    {
+      "section": "141",
+      "heading": "PDF p. 12: 3.8. General Indicator for Monitoring the Operating Conditions of Industrial Processes (387d560bd1a3f0f1:p12:141:37cac657ad53)",
+      "pdf_page": 12,
+      "printed_page": "12 of 28",
+      "summary": "plant for the nth sample, where n ≥ N and N is the number of samples f rom the time"
+    },
+    {
+      "section": "142",
+      "heading": "PDF p. 12: 3.8. General Indicator for Monitoring the Operating Conditions of Industrial Processes (387d560bd1a3f0f1:p12:142:ec1b68e3560a)",
+      "pdf_page": 12,
+      "printed_page": "12 of 28",
+      "summary": "window used to calculate the moving average."
+    },
+    {
+      "section": "143",
+      "heading": "PDF p. 12: 3.8. General Indicator for Monitoring the Operating Conditions of Industrial Processes (387d560bd1a3f0f1:p12:143:949ba100d021)",
+      "pdf_page": 12,
+      "printed_page": "12 of 28",
+      "summary": "Figure 5. Programs used in each step of the proposed strategy."
+    },
+    {
+      "section": "144",
+      "heading": "PDF p. 12: 3.8. General Indicator for Monitoring the Operating Conditions of Industrial Processes (387d560bd1a3f0f1:p12:144:f14853a5a941)",
+      "pdf_page": 12,
+      "printed_page": "12 of 28",
+      "summary": "As shown in Figure 5, the monitoring system was implemented in JAVA using the"
+    },
+    {
+      "section": "145",
+      "heading": "PDF p. 12: 3.8. General Indicator for Monitoring the Operating Conditions of Industrial Processes (387d560bd1a3f0f1:p12:145:68fdc97dd4b7)",
+      "pdf_page": 12,
+      "printed_page": "12 of 28",
+      "summary": "NetBeans 12.6 program with the JADE library. When the intelligent agents are initialized, they load the RNA models from the database through SQL commands."
+    },
+    {
+      "section": "146",
+      "heading": "PDF p. 13: 3.8. General Indicator for Monitoring the Operating Conditions of Industrial Processes (387d560bd1a3f0f1:p13:146:c45b7d58617e)",
+      "pdf_page": 13,
+      "printed_page": "13 of 28",
+      "summary": "3.8. General Indicator for Monitoring the Operating Conditions of Industrial Processes This section presents a general indicator of the health and operational conditions of industrial systems. First, the moving count of the alarms of agents is calculated for a window of time empirically defined by 100 samples according to Equation (11)."
+    },
+    {
+      "section": "147",
+      "heading": "PDF p. 13: 3.8. General Indicator for Monitoring the Operating Conditions of Industrial Processes (387d560bd1a3f0f1:p13:147:7dfaafeaddcb)",
+      "pdf_page": 13,
+      "printed_page": "13 of 28",
+      "summary": "MSA (n) ="
+    },
+    {
+      "section": "148",
+      "heading": "PDF p. 13: 3.8. General Indicator for Monitoring the Operating Conditions of Industrial Processes (387d560bd1a3f0f1:p13:148:2d745563025e)",
+      "pdf_page": 13,
+      "printed_page": "13 of 28",
+      "summary": "k−100"
+    },
+    {
+      "section": "149",
+      "heading": "PDF p. 13: 3.8. General Indicator for Monitoring the Operating Conditions of Industrial Processes (387d560bd1a3f0f1:p13:149:be27c7179a61)",
+      "pdf_page": 13,
+      "printed_page": "13 of 28",
+      "summary": "∑"
+    },
+    {
+      "section": "150",
+      "heading": "PDF p. 13: 3.8. General Indicator for Monitoring the Operating Conditions of Industrial Processes (387d560bd1a3f0f1:p13:150:9b19467654ae)",
+      "pdf_page": 13,
+      "printed_page": "13 of 28",
+      "summary": "k=1"
+    },
+    {
+      "section": "151",
+      "heading": "PDF p. 13: 3.8. General Indicator for Monitoring the Operating Conditions of Industrial Processes (387d560bd1a3f0f1:p13:151:245843abef9e)",
+      "pdf_page": 13,
+      "printed_page": "13 of 28",
+      "summary": "["
+    },
+    {
+      "section": "152",
+      "heading": "PDF p. 13: 3.8. General Indicator for Monitoring the Operating Conditions of Industrial Processes (387d560bd1a3f0f1:p13:152:4f6148f902b9)",
+      "pdf_page": 13,
+      "printed_page": "13 of 28",
+      "summary": "ε A1 (n− k) + . . .+ ε An (n− k)"
+    },
+    {
+      "section": "153",
+      "heading": "PDF p. 13: 3.8. General Indicator for Monitoring the Operating Conditions of Industrial Processes (387d560bd1a3f0f1:p13:153:af2dbe277e1e)",
+      "pdf_page": 13,
+      "printed_page": "13 of 28",
+      "summary": "] (11) MSA(n) represents the alarm count for all the agents from the agent A1 to An for"
+    },
+    {
+      "section": "154",
+      "heading": "PDF p. 13: 3.8. General Indicator for Monitoring the Operating Conditions of Industrial Processes (387d560bd1a3f0f1:p13:154:a034dd459e9e)",
+      "pdf_page": 13,
+      "printed_page": "13 of 28",
+      "summary": "the sample n in the range of 100 consecutive samples, where n≥ 100. Each term of the"
+    },
+    {
+      "section": "155",
+      "heading": "PDF p. 13: 3.8. General Indicator for Monitoring the Operating Conditions of Industrial Processes (387d560bd1a3f0f1:p13:155:43b8cb8c1728)",
+      "pdf_page": 13,
+      "printed_page": "13 of 28",
+      "summary": "expression ε A1 (n− k) + . . .+ ε An (n− k) represents the binary alarm output provided by"
+    },
+    {
+      "section": "156",
+      "heading": "PDF p. 13: 3.8. General Indicator for Monitoring the Operating Conditions of Industrial Processes (387d560bd1a3f0f1:p13:156:e0b9e5921db3)",
+      "pdf_page": 13,
+      "printed_page": "13 of 28",
+      "summary": "each agent. Subsequently, it is applied to the MSA moving average of 1000 consecutive samples, according to Equation (12). These formulas should be used whenever a new sample of the measurement sample is uploaded to the database."
+    },
+    {
+      "section": "157",
+      "heading": "PDF p. 13: 3.8. General Indicator for Monitoring the Operating Conditions of Industrial Processes (387d560bd1a3f0f1:p13:157:f02b90ab9c8b)",
+      "pdf_page": 13,
+      "printed_page": "13 of 28",
+      "summary": "GHCI (n) = MSA (n) + MSA (n− 1) + . . .+ MSA (n− N)"
+    },
+    {
+      "section": "158",
+      "heading": "PDF p. 13: 3.8. General Indicator for Monitoring the Operating Conditions of Industrial Processes (387d560bd1a3f0f1:p13:158:18667f15af26)",
+      "pdf_page": 13,
+      "printed_page": "13 of 28",
+      "summary": "N , (12) where GHCI (n) represents the general health and condition indicator of an industrial plant"
+    },
+    {
+      "section": "159",
+      "heading": "PDF p. 13: 3.8. General Indicator for Monitoring the Operating Conditions of Industrial Processes (387d560bd1a3f0f1:p13:159:883320f04aca)",
+      "pdf_page": 13,
+      "printed_page": "13 of 28",
+      "summary": "for the nth sample, where n≥ N and N is the number of samples from the time window"
+    },
+    {
+      "section": "160",
+      "heading": "PDF p. 13: 3.8. General Indicator for Monitoring the Operating Conditions of Industrial Processes (387d560bd1a3f0f1:p13:160:40dab879d737)",
+      "pdf_page": 13,
+      "printed_page": "13 of 28",
+      "summary": "used to calculate the moving average. A systematic evaluation of an industrial plant can be performed by setting a threshold of the moving average value for generating alarms, indicating that a certain number of subsystems are persistently malfunctioning on average. This indicator was developed to simultaneously aggregate the operating conditions of all the subsystems to provide an overview of the industrial plant conditions when several subsystems operate in abnormal situations."
+    },
+    {
+      "section": "161",
+      "heading": "PDF p. 13: 4. Wind T urbine FMEA and Experimental Setup (387d560bd1a3f0f1:p13:161:3feba51d72aa)",
+      "pdf_page": 13,
+      "printed_page": "13 of 28",
+      "summary": "4. Wind T urbine FMEA and Experimental Setup The method presented in the previous section is applied to a wind turbine to generate"
+    },
+    {
+      "section": "162",
+      "heading": "PDF p. 13: 4. Wind T urbine FMEA and Experimental Setup (387d560bd1a3f0f1:p13:162:dc40f0fd7295)",
+      "pdf_page": 13,
+      "printed_page": "13 of 28",
+      "summary": "a platform for monitoring its operating conditions and health. Thus, as shown in Figure 1,"
+    },
+    {
+      "section": "163",
+      "heading": "PDF p. 13: 4. Wind T urbine FMEA and Experimental Setup (387d560bd1a3f0f1:p13:163:c6188bea1548)",
+      "pdf_page": 13,
+      "printed_page": "13 of 28",
+      "summary": "the industrial process represented corresponds to a wind turbine. For the database, a free version of Oracle MySQL Workbench 8.0 CE was used to store the digital data of the wind turbine sensor measurements and the parameters of the ANN models. All information stored in the database is accessed by the intelligent agents through the structured query language (SQL). The ANNs were written in MATLAB programing language only for training the ANNs to obtain the models of normal behavior. Thus, for convenience, the instructions for saving and updating the models in the database were also developed in MATLAB. In the database are stored all the indispensable parameters to execute the ANNs models, such as input signal normalization constants, number of layers, all synaptic weights, and activation function of each neuron. In this way, the ANNs can be created and trained in any programing environment, requiring only that the parameters of the ANNs are stored in the database in the correct format. The agents were developed in the Java programing language using JADE software agent development platform libraries. Each agent is equipped with its ANN capable of loading and using the same parameters of the ANN stored in the database to process the measurements of the plant signals [21]. In addition, the role of these agents is to monitor the variables of the SCADA system and the temperatures of the various devices of the wind turbine for checking if they are operating within normal values."
+    },
+    {
+      "section": "164",
+      "heading": "PDF p. 13: 4. Wind T urbine FMEA and Experimental Setup (387d560bd1a3f0f1:p13:164:8e92bc7014eb)",
+      "pdf_page": 13,
+      "printed_page": "13 of 28",
+      "summary": "Equipment temperatures, due to operating conditions, are also influenced by the internal temperature of the nacelle, which, in turn, is influenced by the variations in the external temperature due to the cycle of day and night. Besides the day-to-day variation, there are significant temperature variations throughout the year in many regions of the world because of climatic conditions and seasons [28]. However, thermal insulation gen- erates a microclimate inside the nacelle because of the heat generated by the equipment."
+    },
+    {
+      "section": "165",
+      "heading": "PDF p. 14: 4. Wind T urbine FMEA and Experimental Setup (387d560bd1a3f0f1:p14:165:324e9489edbb)",
+      "pdf_page": 14,
+      "printed_page": "14 of 28",
+      "summary": "These circumstances can significantly influence the operating conditions and trigger failure modes in components such as the speed gearbox [25]. For these reasons, monitoring the internal temperature of the nacelle and its various parts is particularly important to identify anomalies in the operation of the subsystems and equipment inside the nacelle. The FMEA was applied to define which are the output variables and which are the input variables for each ANN model. However, before carrying out the supervised training of ANNs, it is necessary to preprocess the data to suppress faulty data that can generate nonoptimized models. The next step was to develop the intelligent agent system. After these processes, the complete fault detection and monitoring system of the wind turbine"
+    },
+    {
+      "section": "166",
+      "heading": "PDF p. 14: 4. Wind T urbine FMEA and Experimental Setup (387d560bd1a3f0f1:p14:166:cbfb3ea4d81a)",
+      "pdf_page": 14,
+      "printed_page": "14 of 28",
+      "summary": "was obtained, and its performance could be evaluated. Table 1 shows a few characteristics"
+    },
+    {
+      "section": "167",
+      "heading": "PDF p. 14: 4. Wind T urbine FMEA and Experimental Setup (387d560bd1a3f0f1:p14:167:cf5c444b344e)",
+      "pdf_page": 14,
+      "printed_page": "14 of 28",
+      "summary": "of the wind turbine studied here."
+    },
+    {
+      "section": "168",
+      "heading": "PDF p. 14: 4. Wind T urbine FMEA and Experimental Setup (387d560bd1a3f0f1:p14:168:21e07d04e6c6)",
+      "pdf_page": 14,
+      "printed_page": "14 of 28",
+      "summary": "Table 1. Wind turbine parameters."
+    },
+    {
+      "section": "169",
+      "heading": "PDF p. 14: 4. Wind T urbine FMEA and Experimental Setup (387d560bd1a3f0f1:p14:169:f09131d06d55)",
+      "pdf_page": 14,
+      "printed_page": "14 of 28",
+      "summary": "Parameter Description Wind Turbine Model Horizontal-Axis Wind Turbines (HAWT) Rated Power 2 MW Rated Wind Speed 10 m/s Gearbox configuration Planetary The following subsection presents further details of the method for signal conditioning applied to wind turbines."
+    },
+    {
+      "section": "170",
+      "heading": "PDF p. 14: 4.1. General Indicator for Monitoring the Operating Conditions of Industrial Processes (387d560bd1a3f0f1:p14:170:d0a2000a5142)",
+      "pdf_page": 14,
+      "printed_page": "14 of 28",
+      "summary": "4.1. General Indicator for Monitoring the Operating Conditions of Industrial Processes Obtaining the models through supervised training requires high-quality data, so preprocessing the digitized data to suppress defective data is very important. So, after the data cleansing step, the database used in this study contains over four years of measurement data corresponding to 17 different variables of a wind turbine. These variables are physical temperature signals, hydraulic pressure, wind speed, blade angle, and electric power produced by the wind turbine. The data correspond to 262,871 samples for each different variable and the time"
+    },
+    {
+      "section": "171",
+      "heading": "PDF p. 14: 4.1. General Indicator for Monitoring the Operating Conditions of Industrial Processes (387d560bd1a3f0f1:p14:171:06800769aaf4)",
+      "pdf_page": 14,
+      "printed_page": "14 of 28",
+      "summary": "interval from 10:50:00 on 30 June 2009 to 22:30:00 on 7 September 2014, with an interval of"
+    },
+    {
+      "section": "172",
+      "heading": "PDF p. 14: 4.1. General Indicator for Monitoring the Operating Conditions of Industrial Processes (387d560bd1a3f0f1:p14:172:cd06480b7141)",
+      "pdf_page": 14,
+      "printed_page": "14 of 28",
+      "summary": "10 min between the samples. Appendix B shows the main statistical values of the wind turbine signals data at Table A1. Some essential aspects that have also been observed in many other industrial systems are considered to evaluate the performance of the proposed monitoring method. The first aspect considered is the need to test the performance of the method by continuously increasing the database size. The second aspect is to verify the performance of the parts of the turbine over the years; thus, throughout the first year of operation, it is expected that all the subsystems will function appropriately; over the second year, deviations from normal behavior, particularly incipient failures, are likely to appear in some subsystems of the wind turbine, and, over the third year, it is expected that more subsystems may show even more significant deviations, indicating the appearance of simple or even catastrophic failures. The third aspect is to suppress the influences of annual periodicity of the meteorological conditions, such as wind speed and temperature that affects all the subsystems of the wind turbine inside the nacelle, and, consequently, the data acquired for training the ANNs. The dataset was used in three different ways in terms of the period and number of samples to consider all these aspects: • P1: approximately one year, with 52,595 samples; • P2: approximately two years, with 2× 52,958 samples; • P3: around three years, with 3× 52,958 samples."
+    },
+    {
+      "section": "173",
+      "heading": "PDF p. 14: 4.1. General Indicator for Monitoring the Operating Conditions of Industrial Processes (387d560bd1a3f0f1:p14:173:6cfe99dab0d7)",
+      "pdf_page": 14,
+      "printed_page": "14 of 28",
+      "summary": "The dataset portions P1, P2, and P3 were used to train three different models for each agent and the models were stored in three different databases on the same database server."
+    },
+    {
+      "section": "174",
+      "heading": "PDF p. 15: 4.1. General Indicator for Monitoring the Operating Conditions of Industrial Processes (387d560bd1a3f0f1:p15:174:148a499acf59)",
+      "pdf_page": 15,
+      "printed_page": "15 of 28",
+      "summary": "The most common problems found in the database of the present study were outliers and data suppression with NaN (not a number). It is necessary to discard signals with large ranges based on NaN."
+    },
+    {
+      "section": "175",
+      "heading": "PDF p. 15: 4.2. FMEA for Selecting the Input Variables of the ANN Models (387d560bd1a3f0f1:p15:175:07aff9c138de)",
+      "pdf_page": 15,
+      "printed_page": "15 of 28",
+      "summary": "4.2. FMEA for Selecting the Input Variables of the ANN Models An FMEA analysis was conducted to avoid the variables that can be physically in- fluenced due to their proximity, to generate models that share signals, and for agents to interact and co-operate to reduce false alarms [25,27]."
+    },
+    {
+      "section": "176",
+      "heading": "PDF p. 15: 4.2. FMEA for Selecting the Input Variables of the ANN Models (387d560bd1a3f0f1:p15:176:70e73dc4ff8e)",
+      "pdf_page": 15,
+      "printed_page": "15 of 28",
+      "summary": "Figure 6 shows a simplified illustration of the hierarchical analysis of the wind turbine"
+    },
+    {
+      "section": "177",
+      "heading": "PDF p. 15: 4.2. FMEA for Selecting the Input Variables of the ANN Models (387d560bd1a3f0f1:p15:177:13dfeb8101a9)",
+      "pdf_page": 15,
+      "printed_page": "15 of 28",
+      "summary": "systems and components. The four levels shown are:"
+    },
+    {
+      "section": "178",
+      "heading": "PDF p. 15: 4.2. FMEA for Selecting the Input Variables of the ANN Models (387d560bd1a3f0f1:p15:178:60dc2113f3a4)",
+      "pdf_page": 15,
+      "printed_page": "15 of 28",
+      "summary": "Energies 2022, 15, 7317 16 of 30"
+    },
+    {
+      "section": "179",
+      "heading": "PDF p. 15: 4.2. FMEA for Selecting the Input Variables of the ANN Models (387d560bd1a3f0f1:p15:179:b516004b6484)",
+      "pdf_page": 15,
+      "printed_page": "15 of 28",
+      "summary": "II—Systems; III—Subsystems; IV—Components of the subsystems. The two main systems are the wind turbine blade (BA) and the nacelle (N A). Both are represented by triangles, in the internal parts of the vertices. Some parts of these sys- tems are interrelated, as shown by the letters (a) and (b), represented by the mechanical axis that interconnects the turbine blades with the gearbox, gene rator axis, or hydraulic system."
+    },
+    {
+      "section": "180",
+      "heading": "PDF p. 15: 4.2. FMEA for Selecting the Input Variables of the ANN Models (387d560bd1a3f0f1:p15:180:5767c5ffd8be)",
+      "pdf_page": 15,
+      "printed_page": "15 of 28",
+      "summary": "Figure 6. Hierarchical analyses of failures in a wind turbine."
+    },
+    {
+      "section": "181",
+      "heading": "PDF p. 15: 4.2. FMEA for Selecting the Input Variables of the ANN Models (387d560bd1a3f0f1:p15:181:4afcc6e1675f)",
+      "pdf_page": 15,
+      "printed_page": "15 of 28",
+      "summary": "Figure 6 shows three subsystems of the nacelle:"
+    },
+    {
+      "section": "182",
+      "heading": "PDF p. 15: 4.2. FMEA for Selecting the Input Variables of the ANN Models (387d560bd1a3f0f1:p15:182:79392e378ee9)",
+      "pdf_page": 15,
+      "printed_page": "15 of 28",
+      "summary": "• (1) Gearbox; • (2) Electric generator; • (3) Hydraulic system. The mechanical interconnections and physical interactions among the subsystems of the nacelle are represented by the following alphabet letters: • (a) represents the mechanical connection or the interaction of the wind turbine blades with the gearbox inside the nacelle. • (b) represents the influence of the BA system on subsystem (2), which possibly results from the rotation of the wind turbine blades being transferred to the electric genera- tor, subsystem (2), through the gearbox. • (c) represents the mechanical connection or interaction among subsystems (1) and (2). • (d) represents the joint interaction among the three subsystems (1), (2), and (3); thus, the performance of the hydraulic system in the turbine blades can affect the rotation speed of the generator. • (e) represents only the interaction between subsystems (2) and (3); therefore, this is outside subsystem triangle (1). Here, it can indicate a strong reciprocal thermal"
+    },
+    {
+      "section": "183",
+      "heading": "PDF p. 15: 4.2. FMEA for Selecting the Input Variables of the ANN Models (387d560bd1a3f0f1:p15:183:5767c5ffd8be)",
+      "pdf_page": 15,
+      "printed_page": "15 of 28",
+      "summary": "Figure 6. Hierarchical analyses of failures in a wind turbine."
+    },
+    {
+      "section": "184",
+      "heading": "PDF p. 15: 4.2. FMEA for Selecting the Input Variables of the ANN Models (387d560bd1a3f0f1:p15:184:82f1ad225ab0)",
+      "pdf_page": 15,
+      "printed_page": "15 of 28",
+      "summary": "I—Industrial Process; II—Systems; III—Subsystems; IV—Components of the subsystems. The two main systems are the wind turbine blade (BA) and the nacelle (NA). Both are represented by triangles, in the internal parts of the vertices. Some parts of these systems are interrelated, as shown by the letters (a) and (b), represented by the mechanical axis that interconnects the turbine blades with the gearbox, generator axis, or hydraulic system."
+    },
+    {
+      "section": "185",
+      "heading": "PDF p. 15: 4.2. FMEA for Selecting the Input Variables of the ANN Models (387d560bd1a3f0f1:p15:185:4afcc6e1675f)",
+      "pdf_page": 15,
+      "printed_page": "15 of 28",
+      "summary": "Figure 6 shows three subsystems of the nacelle:"
+    },
+    {
+      "section": "186",
+      "heading": "PDF p. 15: 4.2. FMEA for Selecting the Input Variables of the ANN Models (387d560bd1a3f0f1:p15:186:89d1c75017c9)",
+      "pdf_page": 15,
+      "printed_page": "15 of 28",
+      "summary": "• (1) Gearbox; • (2) Electric generator; • (3) Hydraulic system. The mechanical interconnections and physical interactions among the subsystems of the nacelle are represented by the following alphabet letters: • (a) represents the mechanical connection or the interaction of the wind turbine blades with the gearbox inside the nacelle. • (b) represents the influence of the BA system on subsystem (2), which possibly results from the rotation of the wind turbine blades being transferred to the electric generator, subsystem (2), through the gearbox. • (c) represents the mechanical connection or interaction among subsystems (1) and (2)."
+    },
+    {
+      "section": "187",
+      "heading": "PDF p. 16: 4.2. FMEA for Selecting the Input Variables of the ANN Models (387d560bd1a3f0f1:p16:187:19348137d6d2)",
+      "pdf_page": 16,
+      "printed_page": "16 of 28",
+      "summary": "• (d) represents the joint interaction among the three subsystems (1), (2), and (3); thus, the performance of the hydraulic system in the turbine blades can affect the rotation speed of the generator. • (e) represents only the interaction between subsystems (2) and (3); therefore, this is outside subsystem triangle (1). Here, it can indicate a strong reciprocal thermal interaction between subsystems (2) and (3) if the hydraulic power unit is close to the electric generator (depending on the turbine design). • (f) represents the components and devices related only to the subsystem (3). This list is not exhaustive, and other combinations are not shown in this planar figure, such as devices and variables unique to subsystems (1) and (2) that have not been represented."
+    },
+    {
+      "section": "188",
+      "heading": "PDF p. 16: 4.2. FMEA for Selecting the Input Variables of the ANN Models (387d560bd1a3f0f1:p16:188:b4f7cf5f945b)",
+      "pdf_page": 16,
+      "printed_page": "16 of 28",
+      "summary": "Table 2 lists the various failure modes of the wind turbine systems, subsystems, and"
+    },
+    {
+      "section": "189",
+      "heading": "PDF p. 16: 4.2. FMEA for Selecting the Input Variables of the ANN Models (387d560bd1a3f0f1:p16:189:b78ae3c66b13)",
+      "pdf_page": 16,
+      "printed_page": "16 of 28",
+      "summary": "components."
+    },
+    {
+      "section": "190",
+      "heading": "PDF p. 16: 4.2. FMEA for Selecting the Input Variables of the ANN Models (387d560bd1a3f0f1:p16:190:f4bf7481699e)",
+      "pdf_page": 16,
+      "printed_page": "16 of 28",
+      "summary": "Table 2. Systems, subsystems, components, and failure modes of wind turbines."
+    },
+    {
+      "section": "191",
+      "heading": "PDF p. 16: 4.2. FMEA for Selecting the Input Variables of the ANN Models (387d560bd1a3f0f1:p16:191:188c52a2455d)",
+      "pdf_page": 16,
+      "printed_page": "16 of 28",
+      "summary": "System Subsystem Component Failure mode Blade Assembly Blades • Wind turbine blades • blades overspeed Turbine Nacelle Gearbox • Lubricant • High-speed bearing • overheating • Main shaft • main shaft overspeed Generator • Bearing on the axis coupling side of the generator • Bearing on the opposite side to generator axis coupling • abnormal noise • overheating • Slip rings • partial discharges • overheating • Generated power • active, reactive, or apparent power generated with high or low values Hydraulic system • Mechanical actuators • overheating • low or high pressure These analyses were performed based on the available variables in the database and the importance of each subsystem in monitoring the wind turbine’s health and its operating conditions [25,43]."
+    },
+    {
+      "section": "192",
+      "heading": "PDF p. 16: 4.2. FMEA for Selecting the Input Variables of the ANN Models (387d560bd1a3f0f1:p16:192:70ba058ab1d5)",
+      "pdf_page": 16,
+      "printed_page": "16 of 28",
+      "summary": "The columns in Table 3 show the measured signals from the wind turbine, the letters"
+    },
+    {
+      "section": "193",
+      "heading": "PDF p. 16: 4.2. FMEA for Selecting the Input Variables of the ANN Models (387d560bd1a3f0f1:p16:193:af23a8d82f9a)",
+      "pdf_page": 16,
+      "printed_page": "16 of 28",
+      "summary": "used to identify them, and their physical units. The first nine signals have agents to monitor the temporal variation in the signal; the acronyms are shown in the description column. Thus, the name of each agent coincides with the respective name of the signal that each agent monitors. According to the method described in Section 3.3 for generic industrial processes, several ANN configurations were tested to select the parameters and topologies for the normal behavior models of nine wind turbine physical variables. For each ANN model, the neural network regression is computed for the training, validation, and testing dataset. Good models are those with a high correlation coefficient close to the unitary value at the testing dataset."
+    },
+    {
+      "section": "194",
+      "heading": "PDF p. 17: 4.2. FMEA for Selecting the Input Variables of the ANN Models (387d560bd1a3f0f1:p17:194:2c3a946873cb)",
+      "pdf_page": 17,
+      "printed_page": "17 of 28",
+      "summary": "Table 3. Measured signals, agents, description, and unit."
+    },
+    {
+      "section": "195",
+      "heading": "PDF p. 17: 4.2. FMEA for Selecting the Input Variables of the ANN Models (387d560bd1a3f0f1:p17:195:ce5c6e3728ac)",
+      "pdf_page": 17,
+      "printed_page": "17 of 28",
+      "summary": "Signal Agent Description Unit A Agent A Gearbox Oil Temperature (GOT) ◦C B Agent B Drive-End Bearing Temperature (GDEBT) ◦C C Agent C Non-Drive-End Bearing Temperature (GNDEBT) ◦C D Agent D Hydraulic Group Temperature (HGT) ◦C E Agent E Hydraulic Group Pressure (HGP) psi F Agent F Blade Angles (BAs) ◦ G Agent G Total Power (TP) VA H Agent H Generator Slip Ring Temperature (GSRT) ◦C I Agent I Gearbox High Bearing Temperature (GHBT) ◦C J - Temperature inside the Nacelle ◦C K - Wind Speed m/s L - Generated Voltage Effective Value Vrms M - Reactive Power VAr N - Stator Active Power W O - Temperature outside the Nacelle ◦C P - Wind Turbine State (ON, OFF) - Q - Principal Axis Speed rpm"
+    },
+    {
+      "section": "196",
+      "heading": "PDF p. 17: 4.2. FMEA for Selecting the Input Variables of the ANN Models (387d560bd1a3f0f1:p17:196:c154019d71cc)",
+      "pdf_page": 17,
+      "printed_page": "17 of 28",
+      "summary": "Figure 7 shows the graphs obtained based on the medium quadratic errors for the"
+    },
+    {
+      "section": "197",
+      "heading": "PDF p. 17: 4.2. FMEA for Selecting the Input Variables of the ANN Models (387d560bd1a3f0f1:p17:197:4fa45257fc37)",
+      "pdf_page": 17,
+      "printed_page": "17 of 28",
+      "summary": "networks with one, two, and three layers as functions of the number of neurons used to reconstruct a signal using three input signals from the same database of a wind turbine. The three input signals from the neural network are as follows: (i) the temperature of the bearing at the opposite end of the axis coupling of the electric generator, (ii) the sliding ring temperature at the generator, and (iii) the temperature inside the nacelle that is used to reconstruct the signal temperature of the gearbox oil. The topology of two layers with 80 neurons is as efficient as the topology with the same number of neurons in the three-layer topology. Thus, it is more appropriate to use a simpler topology with similar efficiency."
+    },
+    {
+      "section": "198",
+      "heading": "PDF p. 17: 4.2. FMEA for Selecting the Input Variables of the ANN Models (387d560bd1a3f0f1:p17:198:a1415ba6ef5e)",
+      "pdf_page": 17,
+      "printed_page": "17 of 28",
+      "summary": "Energies 2022, 15, 7317 18 of 30"
+    },
+    {
+      "section": "199",
+      "heading": "PDF p. 17: 4.2. FMEA for Selecting the Input Variables of the ANN Models (387d560bd1a3f0f1:p17:199:13b76fb9caf4)",
+      "pdf_page": 17,
+      "printed_page": "17 of 28",
+      "summary": "N - Stator Active Power W O - Temperature outside the Nacelle °C P - Wind Turbine State (ON, OFF) - Q - Principal Axis Speed rpm According to the method described in Section 3.3 for generic industrial processes, several ANN configurations were tested to select the parameters and topologies for the normal behavior models of nine wind turbine physical variables. For each ANN model , the neural network regression is computed for the training, validation, and testing dataset. Good models are those with a high correlation coefficient close to the unitary value at the testing dataset."
+    },
+    {
+      "section": "200",
+      "heading": "PDF p. 17: 4.2. FMEA for Selecting the Input Variables of the ANN Models (387d560bd1a3f0f1:p17:200:f004699734f0)",
+      "pdf_page": 17,
+      "printed_page": "17 of 28",
+      "summary": "Figure 7 shows the graphs obtained based on the medium q uadratic errors for the"
+    },
+    {
+      "section": "201",
+      "heading": "PDF p. 17: 4.2. FMEA for Selecting the Input Variables of the ANN Models (387d560bd1a3f0f1:p17:201:439713dad0f6)",
+      "pdf_page": 17,
+      "printed_page": "17 of 28",
+      "summary": "networks with one, two, and three layers as functions of the number of neurons used to reconstruct a signal using three input signals from the same database of a wind turbine. The three input signals from the neural network are as follows: (i) the temperature of the bearing at the opposite end of the axis coupling of the electric generator, (ii) the sliding ring temperature at the generator, and (iii) the temperature inside the nacelle that is used to reconstruct the signal temperature of the gearbox oil. The topology of two layers with 80 neurons is as efficient as the topology with the same number of neurons in the three - layer topology. Thus, it is more appropriate to use a simpler topology with similar effi- ciency. The same procedure described in this subsection must be performed to develop other optimized models with other inputs or outputs. The optimized models obtained are used in the next step in which the strategies for false alarm detection are established."
+    },
+    {
+      "section": "202",
+      "heading": "PDF p. 17: 4.2. FMEA for Selecting the Input Variables of the ANN Models (387d560bd1a3f0f1:p17:202:a7b3cf133207)",
+      "pdf_page": 17,
+      "printed_page": "17 of 28",
+      "summary": "Figure 7. Mean squared error for ANNs with one, two, and three layers with different numbers of"
+    },
+    {
+      "section": "203",
+      "heading": "PDF p. 17: 4.2. FMEA for Selecting the Input Variables of the ANN Models (387d560bd1a3f0f1:p17:203:0d55a04067dc)",
+      "pdf_page": 17,
+      "printed_page": "17 of 28",
+      "summary": "neurons."
+    },
+    {
+      "section": "204",
+      "heading": "PDF p. 17: 4.2. FMEA for Selecting the Input Variables of the ANN Models (387d560bd1a3f0f1:p17:204:d76ed688c8d6)",
+      "pdf_page": 17,
+      "printed_page": "17 of 28",
+      "summary": "Table 4 presents all the agents developed for this case study, the estimated signal"
+    },
+    {
+      "section": "205",
+      "heading": "PDF p. 17: 4.2. FMEA for Selecting the Input Variables of the ANN Models (387d560bd1a3f0f1:p17:205:590a0a71ca6e)",
+      "pdf_page": 17,
+      "printed_page": "17 of 28",
+      "summary": "variable, and their respective ANN models and topologies. The input variables presented"
+    },
+    {
+      "section": "206",
+      "heading": "PDF p. 17: 4.2. FMEA for Selecting the Input Variables of the ANN Models (387d560bd1a3f0f1:p17:206:c526cb17822c)",
+      "pdf_page": 17,
+      "printed_page": "17 of 28",
+      "summary": "Figure 7. Mean squared error for ANNs with one, two, and three layers with different numbers"
+    },
+    {
+      "section": "207",
+      "heading": "PDF p. 17: 4.2. FMEA for Selecting the Input Variables of the ANN Models (387d560bd1a3f0f1:p17:207:1fb6d780914a)",
+      "pdf_page": 17,
+      "printed_page": "17 of 28",
+      "summary": "of neurons."
+    },
+    {
+      "section": "208",
+      "heading": "PDF p. 18: 4.2. FMEA for Selecting the Input Variables of the ANN Models (387d560bd1a3f0f1:p18:208:8e0ab32053c8)",
+      "pdf_page": 18,
+      "printed_page": "18 of 28",
+      "summary": "The same procedure described in this subsection must be performed to develop other optimized models with other inputs or outputs. The optimized models obtained are used in the next step in which the strategies for false alarm detection are established."
+    },
+    {
+      "section": "209",
+      "heading": "PDF p. 18: 4.2. FMEA for Selecting the Input Variables of the ANN Models (387d560bd1a3f0f1:p18:209:d76ed688c8d6)",
+      "pdf_page": 18,
+      "printed_page": "18 of 28",
+      "summary": "Table 4 presents all the agents developed for this case study, the estimated signal"
+    },
+    {
+      "section": "210",
+      "heading": "PDF p. 18: 4.2. FMEA for Selecting the Input Variables of the ANN Models (387d560bd1a3f0f1:p18:210:d7c413c79f97)",
+      "pdf_page": 18,
+      "printed_page": "18 of 28",
+      "summary": "variable, and their respective ANN models and topologies. The input variables presented for each model represent the input layer of the corresponding ANN; thus, the topologies shown in the table correspond only to the hidden layers, with the output layer having only one output signal. Each agent has its model that is expressed according to Equation (3). A"
+    },
+    {
+      "section": "211",
+      "heading": "PDF p. 18: 4.2. FMEA for Selecting the Input Variables of the ANN Models (387d560bd1a3f0f1:p18:211:18512d9cc0a5)",
+      "pdf_page": 18,
+      "printed_page": "18 of 28",
+      "summary": "description of each input of the agent signal is presented in Table 3."
+    },
+    {
+      "section": "212",
+      "heading": "PDF p. 18: 4.2. FMEA for Selecting the Input Variables of the ANN Models (387d560bd1a3f0f1:p18:212:6f198ea81343)",
+      "pdf_page": 18,
+      "printed_page": "18 of 28",
+      "summary": "Table 4. Agents, estimated signals, and ANN models."
+    },
+    {
+      "section": "213",
+      "heading": "PDF p. 18: 4.2. FMEA for Selecting the Input Variables of the ANN Models (387d560bd1a3f0f1:p18:213:709c7b338a20)",
+      "pdf_page": 18,
+      "printed_page": "18 of 28",
+      "summary": "Agent Estimated Signal Model ANN Topology Agent A ˆA MA(C, H, J) 40:40 Agent B ˆB MB(H, D, J) 33:34:33 Agent C ˆC MC(I, H, J) 33:33:33 Agent D ˆD MD(A, B, F) 36:36 Agent E ˆE ME(B, A, J, F) 16:16:16 Agent F ˆF MF(H, B, E, K) 51:50 Agent G ˆG MG(B, F, K) 51:50 Agent H ˆH MH(A, I, C) 24:24:23 Agent I ˆI MI(H, D, G) 32:32:31"
+    },
+    {
+      "section": "214",
+      "heading": "PDF p. 18: 4.3. Strategy for Error and Alarm Generation, and MAS for Wind Turbines FMEA (387d560bd1a3f0f1:p18:214:dbbf16f4256b)",
+      "pdf_page": 18,
+      "printed_page": "18 of 28",
+      "summary": "4.3. Strategy for Error and Alarm Generation, and MAS for Wind Turbines FMEA The method presented in Section 3.4 was applied to verify the performance of the turbine as it ages."
+    },
+    {
+      "section": "215",
+      "heading": "PDF p. 18: 4.3. Strategy for Error and Alarm Generation, and MAS for Wind Turbines FMEA (387d560bd1a3f0f1:p18:215:8f165a943f90)",
+      "pdf_page": 18,
+      "printed_page": "18 of 28",
+      "summary": "As an illustrative example, Figure 8 shows two samples (1802 and 1803) that satisfy"
+    },
+    {
+      "section": "216",
+      "heading": "PDF p. 18: 4.3. Strategy for Error and Alarm Generation, and MAS for Wind Turbines FMEA (387d560bd1a3f0f1:p18:216:50bf2bd16c4d)",
+      "pdf_page": 18,
+      "printed_page": "18 of 28",
+      "summary": "the conditions for the rejection of the error prediction of the agent with the normal behavior model F (in charge of monitoring the F signal). The most prominent error occurs when the estimated value of ˆF is used as input of the model MG ( B, ˆF, K ) ."
+    },
+    {
+      "section": "217",
+      "heading": "PDF p. 18: 4.3. Strategy for Error and Alarm Generation, and MAS for Wind Turbines FMEA (387d560bd1a3f0f1:p18:217:df08a34b4ea2)",
+      "pdf_page": 18,
+      "printed_page": "18 of 28",
+      "summary": "Energies 2022, 15, 7317 20 of 30"
+    },
+    {
+      "section": "218",
+      "heading": "PDF p. 18: 4.3. Strategy for Error and Alarm Generation, and MAS for Wind Turbines FMEA (387d560bd1a3f0f1:p18:218:b9742e98dcb9)",
+      "pdf_page": 18,
+      "printed_page": "18 of 28",
+      "summary": "Figure 8. False alarm rejection thresholds."
+    },
+    {
+      "section": "219",
+      "heading": "PDF p. 18: 4.3. Strategy for Error and Alarm Generation, and MAS for Wind Turbines FMEA (387d560bd1a3f0f1:p18:219:0df7d9d80250)",
+      "pdf_page": 18,
+      "printed_page": "18 of 28",
+      "summary": "Table 5. Agent activation thresholds for one, two, and three years."
+    },
+    {
+      "section": "220",
+      "heading": "PDF p. 18: 4.3. Strategy for Error and Alarm Generation, and MAS for Wind Turbines FMEA (387d560bd1a3f0f1:p18:220:eb090863cb80)",
+      "pdf_page": 18,
+      "printed_page": "18 of 28",
+      "summary": "Model Threshold for: Error 1 Year 2 Years 3 Years"
+    },
+    {
+      "section": "221",
+      "heading": "PDF p. 18: 4.3. Strategy for Error and Alarm Generation, and MAS for Wind Turbines FMEA (387d560bd1a3f0f1:p18:221:135baab67646)",
+      "pdf_page": 18,
+      "printed_page": "18 of 28",
+      "summary": "Model A 3.864 4.511 9.864 εmaxA"
+    },
+    {
+      "section": "222",
+      "heading": "PDF p. 18: 4.3. Strategy for Error and Alarm Generation, and MAS for Wind Turbines FMEA (387d560bd1a3f0f1:p18:222:67c4b65749cc)",
+      "pdf_page": 18,
+      "printed_page": "18 of 28",
+      "summary": "Model B 5.565 7.318 7.782 εmaxB"
+    },
+    {
+      "section": "223",
+      "heading": "PDF p. 18: 4.3. Strategy for Error and Alarm Generation, and MAS for Wind Turbines FMEA (387d560bd1a3f0f1:p18:223:c4d73417b792)",
+      "pdf_page": 18,
+      "printed_page": "18 of 28",
+      "summary": "Model C 6.392 7.537 7.633 εmaxC"
+    },
+    {
+      "section": "224",
+      "heading": "PDF p. 18: 4.3. Strategy for Error and Alarm Generation, and MAS for Wind Turbines FMEA (387d560bd1a3f0f1:p18:224:9b5535b06b44)",
+      "pdf_page": 18,
+      "printed_page": "18 of 28",
+      "summary": "Model D 6.164 8.975 8.394 εmaxD"
+    },
+    {
+      "section": "225",
+      "heading": "PDF p. 18: 4.3. Strategy for Error and Alarm Generation, and MAS for Wind Turbines FMEA (387d560bd1a3f0f1:p18:225:8abe698654ce)",
+      "pdf_page": 18,
+      "printed_page": "18 of 28",
+      "summary": "Model E 10.891 11.339 11.735 εmaxE"
+    },
+    {
+      "section": "226",
+      "heading": "PDF p. 18: 4.3. Strategy for Error and Alarm Generation, and MAS for Wind Turbines FMEA (387d560bd1a3f0f1:p18:226:4f03b32b5f9a)",
+      "pdf_page": 18,
+      "printed_page": "18 of 28",
+      "summary": "Model F 17.752 16.997 16.577 εmaxF"
+    },
+    {
+      "section": "227",
+      "heading": "PDF p. 18: 4.3. Strategy for Error and Alarm Generation, and MAS for Wind Turbines FMEA (387d560bd1a3f0f1:p18:227:4bdb31ef4e44)",
+      "pdf_page": 18,
+      "printed_page": "18 of 28",
+      "summary": "Model G 176.638 180.435 193.269 εmaxG"
+    },
+    {
+      "section": "228",
+      "heading": "PDF p. 18: 4.3. Strategy for Error and Alarm Generation, and MAS for Wind Turbines FMEA (387d560bd1a3f0f1:p18:228:18d3921aae2a)",
+      "pdf_page": 18,
+      "printed_page": "18 of 28",
+      "summary": "Model H 8.702 10.294 10.232 εmaxH"
+    },
+    {
+      "section": "229",
+      "heading": "PDF p. 18: 4.3. Strategy for Error and Alarm Generation, and MAS for Wind Turbines FMEA (387d560bd1a3f0f1:p18:229:954ea5f73d2a)",
+      "pdf_page": 18,
+      "printed_page": "18 of 28",
+      "summary": "Model I 5.890 6.772 6.998 εmaxI"
+    },
+    {
+      "section": "230",
+      "heading": "PDF p. 18: 4.3. Strategy for Error and Alarm Generation, and MAS for Wind Turbines FMEA (387d560bd1a3f0f1:p18:230:c2a9ef96d38d)",
+      "pdf_page": 18,
+      "printed_page": "18 of 28",
+      "summary": "Here, we apply the method presented in Section 3.5., establishing the interaction among the intelligent agents to generate an MAS to monitor the wind turbine. Thus, Table 6 shows all the MAS committees."
+    },
+    {
+      "section": "231",
+      "heading": "PDF p. 18: 4.3. Strategy for Error and Alarm Generation, and MAS for Wind Turbines FMEA (387d560bd1a3f0f1:p18:231:b5a55458b151)",
+      "pdf_page": 18,
+      "printed_page": "18 of 28",
+      "summary": "Table 6. Agents, estimated signals, and ANN models."
+    },
+    {
+      "section": "232",
+      "heading": "PDF p. 18: 4.3. Strategy for Error and Alarm Generation, and MAS for Wind Turbines FMEA (387d560bd1a3f0f1:p18:232:d4a9c9883d4b)",
+      "pdf_page": 18,
+      "printed_page": "18 of 28",
+      "summary": "Agent ANN Model Committee Agent A MA(C, H, J) MD, ME, MH Agent B MB(H, D, J) MB, ME, MF, MG"
+    },
+    {
+      "section": "233",
+      "heading": "PDF p. 18: 4.3. Strategy for Error and Alarm Generation, and MAS for Wind Turbines FMEA (387d560bd1a3f0f1:p18:233:b9742e98dcb9)",
+      "pdf_page": 18,
+      "printed_page": "18 of 28",
+      "summary": "Figure 8. False alarm rejection thresholds."
+    },
+    {
+      "section": "234",
+      "heading": "PDF p. 19: 4.3. Strategy for Error and Alarm Generation, and MAS for Wind Turbines FMEA (387d560bd1a3f0f1:p19:234:2028c2e2feea)",
+      "pdf_page": 19,
+      "printed_page": "19 of 28",
+      "summary": "When the estimated ˆF value is used as an input to model MG, it causes a significant"
+    },
+    {
+      "section": "235",
+      "heading": "PDF p. 19: 4.3. Strategy for Error and Alarm Generation, and MAS for Wind Turbines FMEA (387d560bd1a3f0f1:p19:235:b3e41007313c)",
+      "pdf_page": 19,
+      "printed_page": "19 of 28",
+      "summary": "estimation error of model MG (ε3); therefore, the estimated value of ˆF is not accurate, and"
+    },
+    {
+      "section": "236",
+      "heading": "PDF p. 19: 4.3. Strategy for Error and Alarm Generation, and MAS for Wind Turbines FMEA (387d560bd1a3f0f1:p19:236:b814ec4d6a37)",
+      "pdf_page": 19,
+      "printed_page": "19 of 28",
+      "summary": "it is a false alarm of the MF model. The same logic can be applied to the MB model; in other words, the MG model can be used to assess whether the MB model generates a high estimation error of the normal"
+    },
+    {
+      "section": "237",
+      "heading": "PDF p. 19: 4.3. Strategy for Error and Alarm Generation, and MAS for Wind Turbines FMEA (387d560bd1a3f0f1:p19:237:279626e8a9d0)",
+      "pdf_page": 19,
+      "printed_page": "19 of 28",
+      "summary": "behavior of signal B, in this case ε2."
+    },
+    {
+      "section": "238",
+      "heading": "PDF p. 19: 4.3. Strategy for Error and Alarm Generation, and MAS for Wind Turbines FMEA (387d560bd1a3f0f1:p19:238:94502ed5e144)",
+      "pdf_page": 19,
+      "printed_page": "19 of 28",
+      "summary": "This method calculates the error threshold for each ANN model for three different"
+    },
+    {
+      "section": "239",
+      "heading": "PDF p. 19: 4.3. Strategy for Error and Alarm Generation, and MAS for Wind Turbines FMEA (387d560bd1a3f0f1:p19:239:1b14db509af1)",
+      "pdf_page": 19,
+      "printed_page": "19 of 28",
+      "summary": "training intervals (one year, two years, and three years). Table 5 lists the calculated error"
+    },
+    {
+      "section": "240",
+      "heading": "PDF p. 19: 4.3. Strategy for Error and Alarm Generation, and MAS for Wind Turbines FMEA (387d560bd1a3f0f1:p19:240:e79bebb4c3ef)",
+      "pdf_page": 19,
+      "printed_page": "19 of 28",
+      "summary": "thresholds corresponding to the normal operating conditions of the various wind turbine subsystems. The error column presents the maximum error acronym for each model."
+    },
+    {
+      "section": "241",
+      "heading": "PDF p. 19: 4.3. Strategy for Error and Alarm Generation, and MAS for Wind Turbines FMEA (387d560bd1a3f0f1:p19:241:0df7d9d80250)",
+      "pdf_page": 19,
+      "printed_page": "19 of 28",
+      "summary": "Table 5. Agent activation thresholds for one, two, and three years."
+    },
+    {
+      "section": "242",
+      "heading": "PDF p. 19: 4.3. Strategy for Error and Alarm Generation, and MAS for Wind Turbines FMEA (387d560bd1a3f0f1:p19:242:eb090863cb80)",
+      "pdf_page": 19,
+      "printed_page": "19 of 28",
+      "summary": "Model Threshold for: Error 1 Year 2 Years 3 Years"
+    },
+    {
+      "section": "243",
+      "heading": "PDF p. 19: 4.3. Strategy for Error and Alarm Generation, and MAS for Wind Turbines FMEA (387d560bd1a3f0f1:p19:243:135baab67646)",
+      "pdf_page": 19,
+      "printed_page": "19 of 28",
+      "summary": "Model A 3.864 4.511 9.864 εmaxA"
+    },
+    {
+      "section": "244",
+      "heading": "PDF p. 19: 4.3. Strategy for Error and Alarm Generation, and MAS for Wind Turbines FMEA (387d560bd1a3f0f1:p19:244:67c4b65749cc)",
+      "pdf_page": 19,
+      "printed_page": "19 of 28",
+      "summary": "Model B 5.565 7.318 7.782 εmaxB"
+    },
+    {
+      "section": "245",
+      "heading": "PDF p. 19: 4.3. Strategy for Error and Alarm Generation, and MAS for Wind Turbines FMEA (387d560bd1a3f0f1:p19:245:c4d73417b792)",
+      "pdf_page": 19,
+      "printed_page": "19 of 28",
+      "summary": "Model C 6.392 7.537 7.633 εmaxC"
+    },
+    {
+      "section": "246",
+      "heading": "PDF p. 19: 4.3. Strategy for Error and Alarm Generation, and MAS for Wind Turbines FMEA (387d560bd1a3f0f1:p19:246:9b5535b06b44)",
+      "pdf_page": 19,
+      "printed_page": "19 of 28",
+      "summary": "Model D 6.164 8.975 8.394 εmaxD"
+    },
+    {
+      "section": "247",
+      "heading": "PDF p. 19: 4.3. Strategy for Error and Alarm Generation, and MAS for Wind Turbines FMEA (387d560bd1a3f0f1:p19:247:8abe698654ce)",
+      "pdf_page": 19,
+      "printed_page": "19 of 28",
+      "summary": "Model E 10.891 11.339 11.735 εmaxE"
+    },
+    {
+      "section": "248",
+      "heading": "PDF p. 19: 4.3. Strategy for Error and Alarm Generation, and MAS for Wind Turbines FMEA (387d560bd1a3f0f1:p19:248:4f03b32b5f9a)",
+      "pdf_page": 19,
+      "printed_page": "19 of 28",
+      "summary": "Model F 17.752 16.997 16.577 εmaxF"
+    },
+    {
+      "section": "249",
+      "heading": "PDF p. 19: 4.3. Strategy for Error and Alarm Generation, and MAS for Wind Turbines FMEA (387d560bd1a3f0f1:p19:249:4bdb31ef4e44)",
+      "pdf_page": 19,
+      "printed_page": "19 of 28",
+      "summary": "Model G 176.638 180.435 193.269 εmaxG"
+    },
+    {
+      "section": "250",
+      "heading": "PDF p. 19: 4.3. Strategy for Error and Alarm Generation, and MAS for Wind Turbines FMEA (387d560bd1a3f0f1:p19:250:18d3921aae2a)",
+      "pdf_page": 19,
+      "printed_page": "19 of 28",
+      "summary": "Model H 8.702 10.294 10.232 εmaxH"
+    },
+    {
+      "section": "251",
+      "heading": "PDF p. 19: 4.3. Strategy for Error and Alarm Generation, and MAS for Wind Turbines FMEA (387d560bd1a3f0f1:p19:251:954ea5f73d2a)",
+      "pdf_page": 19,
+      "printed_page": "19 of 28",
+      "summary": "Model I 5.890 6.772 6.998 εmaxI"
+    },
+    {
+      "section": "252",
+      "heading": "PDF p. 19: 4.3. Strategy for Error and Alarm Generation, and MAS for Wind Turbines FMEA (387d560bd1a3f0f1:p19:252:2b1eb310518e)",
+      "pdf_page": 19,
+      "printed_page": "19 of 28",
+      "summary": "Here, we apply the method presented in Section 3.5., establishing the interaction"
+    },
+    {
+      "section": "253",
+      "heading": "PDF p. 19: 4.3. Strategy for Error and Alarm Generation, and MAS for Wind Turbines FMEA (387d560bd1a3f0f1:p19:253:9ff10babfe8c)",
+      "pdf_page": 19,
+      "printed_page": "19 of 28",
+      "summary": "among the intelligent agents to generate an MAS to monitor the wind turbine. Thus, Table 6"
+    },
+    {
+      "section": "254",
+      "heading": "PDF p. 19: 4.3. Strategy for Error and Alarm Generation, and MAS for Wind Turbines FMEA (387d560bd1a3f0f1:p19:254:dfc2ce53573a)",
+      "pdf_page": 19,
+      "printed_page": "19 of 28",
+      "summary": "shows all the MAS committees."
+    },
+    {
+      "section": "255",
+      "heading": "PDF p. 19: 4.3. Strategy for Error and Alarm Generation, and MAS for Wind Turbines FMEA (387d560bd1a3f0f1:p19:255:b5a55458b151)",
+      "pdf_page": 19,
+      "printed_page": "19 of 28",
+      "summary": "Table 6. Agents, estimated signals, and ANN models."
+    },
+    {
+      "section": "256",
+      "heading": "PDF p. 19: 4.3. Strategy for Error and Alarm Generation, and MAS for Wind Turbines FMEA (387d560bd1a3f0f1:p19:256:85ca9f86a8b7)",
+      "pdf_page": 19,
+      "printed_page": "19 of 28",
+      "summary": "Agent ANN Model Committee Agent A MA(C, H, J) MD, ME, MH Agent B MB(H, D, J) MB, ME, MF, MG Agent C MC(I, H, J) MA, MH Agent D MD(A, B, F) MB, MF Agent E ME(B, A, J, F) MF Agent F MF(H, B, E, K) MD, ME, MG Agent G MG(B, F, K) MC, MD Agent H MH(A, I, C) MA, MB, MC, MF, MI Agent I MI(H, D, G) MC, MH In the analysis of the agent committee, a given wind turbine signal measurement is considered a false alarm when at least one of the agents classifies it as a false alarm. This final analysis is performed by the synchronizing agent because it receives the output of all the agents."
+    },
+    {
+      "section": "257",
+      "heading": "PDF p. 19: 4.4. JADE agent Architecture for Wind Turbines (387d560bd1a3f0f1:p19:257:5f16860b498c)",
+      "pdf_page": 19,
+      "printed_page": "19 of 28",
+      "summary": "4.4. JADE agent Architecture for Wind Turbines The definition of the architecture within JADE applies the basic principles presented"
+    },
+    {
+      "section": "258",
+      "heading": "PDF p. 19: 4.4. JADE agent Architecture for Wind Turbines (387d560bd1a3f0f1:p19:258:ce4911d619aa)",
+      "pdf_page": 19,
+      "printed_page": "19 of 28",
+      "summary": "in Section 3.6. According to Table 4, nine agents were designed with a similar graphical"
+    },
+    {
+      "section": "259",
+      "heading": "PDF p. 19: 4.4. JADE agent Architecture for Wind Turbines (387d560bd1a3f0f1:p19:259:2a0ab3a5b1f3)",
+      "pdf_page": 19,
+      "printed_page": "19 of 28",
+      "summary": "interface as show in Figure 9."
+    },
+    {
+      "section": "260",
+      "heading": "PDF p. 20: 4.4. JADE agent Architecture for Wind Turbines (387d560bd1a3f0f1:p20:260:985bdaa96176)",
+      "pdf_page": 20,
+      "printed_page": "20 of 28",
+      "summary": "Agent C MC(I, H, J) MA, MH Agent D MD(A, B, F) MB, MF Agent E ME(B, A, J, F) MF Agent F MF(H, B, E, K) MD, ME, MG Agent G MG(B, F, K) MC, MD Agent H MH(A, I, C) MA, MB, MC, MF, MI Agent I MI(H, D, G) MC, MH In the analysis of the agent committee, a given wind turbine signal measurement is considered a false alarm when at least one of the agents classifies it as a false alarm. This final analysis is performed by the synchronizing agent because it receives the output of all the agents."
+    },
+    {
+      "section": "261",
+      "heading": "PDF p. 20: 4.4. JADE agent Architecture for Wind Turbines (387d560bd1a3f0f1:p20:261:5f16860b498c)",
+      "pdf_page": 20,
+      "printed_page": "20 of 28",
+      "summary": "4.4. JADE agent Architecture for Wind Turbines The definition of the architecture within JADE applies the basic principles presented"
+    },
+    {
+      "section": "262",
+      "heading": "PDF p. 20: 4.4. JADE agent Architecture for Wind Turbines (387d560bd1a3f0f1:p20:262:ce4911d619aa)",
+      "pdf_page": 20,
+      "printed_page": "20 of 28",
+      "summary": "in Section 3.6. According to Table 4, nine agents were designed with a similar graphical"
+    },
+    {
+      "section": "263",
+      "heading": "PDF p. 20: 4.4. JADE agent Architecture for Wind Turbines (387d560bd1a3f0f1:p20:263:2a0ab3a5b1f3)",
+      "pdf_page": 20,
+      "printed_page": "20 of 28",
+      "summary": "interface as show in Figure 9."
+    },
+    {
+      "section": "264",
+      "heading": "PDF p. 20: 4.4. JADE agent Architecture for Wind Turbines (387d560bd1a3f0f1:p20:264:91b6b7f7c02d)",
+      "pdf_page": 20,
+      "printed_page": "20 of 28",
+      "summary": "Figure 9. Monitoring graphical interface of Agent G."
+    },
+    {
+      "section": "265",
+      "heading": "PDF p. 20: 4.4. JADE agent Architecture for Wind Turbines (387d560bd1a3f0f1:p20:265:af66ae65be0e)",
+      "pdf_page": 20,
+      "printed_page": "20 of 28",
+      "summary": "Thus, it is possible to visualize the measured variables, estimate the variable value obtained by the ANN model for each sample, and determine the estimation error, as"
+    },
+    {
+      "section": "266",
+      "heading": "PDF p. 20: 4.4. JADE agent Architecture for Wind Turbines (387d560bd1a3f0f1:p20:266:1ea0a273c405)",
+      "pdf_page": 20,
+      "printed_page": "20 of 28",
+      "summary": "shown in Figure 9."
+    },
+    {
+      "section": "267",
+      "heading": "PDF p. 20: 4.4. JADE agent Architecture for Wind Turbines (387d560bd1a3f0f1:p20:267:f667a42f0f32)",
+      "pdf_page": 20,
+      "printed_page": "20 of 28",
+      "summary": "Figure 10 shows the graphical interface of the synchronizer or m onitoring agent."
+    },
+    {
+      "section": "268",
+      "heading": "PDF p. 20: 4.4. JADE agent Architecture for Wind Turbines (387d560bd1a3f0f1:p20:268:8f320bd545ba)",
+      "pdf_page": 20,
+      "printed_page": "20 of 28",
+      "summary": "Through this agent graphical interface, the operator can visualize the result of the appli- cation of ANN models of each agent through nine traffic lights, one for each agent. Table 5 shows the meaning of each acronym related to each agent; each model has an activation threshold equal to a maximum limit. For errors greater than the threshold, the red traffic light shows high errors compared to the value expected by intelligent agents. However, for values up to 20% of this limit, the green tra ffic light represents a tiny error. If a"
+    },
+    {
+      "section": "269",
+      "heading": "PDF p. 20: 4.4. JADE agent Architecture for Wind Turbines (387d560bd1a3f0f1:p20:269:91b6b7f7c02d)",
+      "pdf_page": 20,
+      "printed_page": "20 of 28",
+      "summary": "Figure 9. Monitoring graphical interface of Agent G."
+    },
+    {
+      "section": "270",
+      "heading": "PDF p. 20: 4.4. JADE agent Architecture for Wind Turbines (387d560bd1a3f0f1:p20:270:7e87f6c6dd07)",
+      "pdf_page": 20,
+      "printed_page": "20 of 28",
+      "summary": "Thus, it is possible to visualize the measured variables, estimate the variable value obtained by the ANN model for each sample, and determine the estimation error, as shown"
+    },
+    {
+      "section": "271",
+      "heading": "PDF p. 20: 4.4. JADE agent Architecture for Wind Turbines (387d560bd1a3f0f1:p20:271:efb6ad47969d)",
+      "pdf_page": 20,
+      "printed_page": "20 of 28",
+      "summary": "in Figure 9."
+    },
+    {
+      "section": "272",
+      "heading": "PDF p. 20: 4.4. JADE agent Architecture for Wind Turbines (387d560bd1a3f0f1:p20:272:26dc169146e4)",
+      "pdf_page": 20,
+      "printed_page": "20 of 28",
+      "summary": "Figure 10 shows the graphical interface of the synchronizer or monitoring agent."
+    },
+    {
+      "section": "273",
+      "heading": "PDF p. 20: 4.4. JADE agent Architecture for Wind Turbines (387d560bd1a3f0f1:p20:273:1879d970a78f)",
+      "pdf_page": 20,
+      "printed_page": "20 of 28",
+      "summary": "Through this agent graphical interface, the operator can visualize the result of the applica-"
+    },
+    {
+      "section": "274",
+      "heading": "PDF p. 20: 4.4. JADE agent Architecture for Wind Turbines (387d560bd1a3f0f1:p20:274:b2155a20220e)",
+      "pdf_page": 20,
+      "printed_page": "20 of 28",
+      "summary": "tion of ANN models of each agent through nine traffic lights, one for each agent. Table 5"
+    },
+    {
+      "section": "275",
+      "heading": "PDF p. 20: 4.4. JADE agent Architecture for Wind Turbines (387d560bd1a3f0f1:p20:275:1835926f5a39)",
+      "pdf_page": 20,
+      "printed_page": "20 of 28",
+      "summary": "shows the meaning of each acronym related to each agent; each model has an activation threshold equal to a maximum limit. For errors greater than the threshold, the red traffic light shows high errors compared to the value expected by intelligent agents. However, for values up to 20% of this limit, the green traffic light represents a tiny error. If a committee agent is in a green state, it can judge the output of another agent (whether it is a false alarm). For errors between 20% and 100%, the yellow light represents a moderate error. For false alarm detection, the first agent detects that the signal it monitors has a"
+    },
+    {
+      "section": "276",
+      "heading": "PDF p. 20: 4.4. JADE agent Architecture for Wind Turbines (387d560bd1a3f0f1:p20:276:914f5869bab9)",
+      "pdf_page": 20,
+      "printed_page": "20 of 28",
+      "summary": "discrepancy above the expected threshold, as shown in Figure 10; in this case, the drive-end"
+    },
+    {
+      "section": "277",
+      "heading": "PDF p. 20: 4.4. JADE agent Architecture for Wind Turbines (387d560bd1a3f0f1:p20:277:95fc99660cd6)",
+      "pdf_page": 20,
+      "printed_page": "20 of 28",
+      "summary": "bearing temperature (GDEBT) is red-flagged. The agent that is part of the committee that"
+    },
+    {
+      "section": "278",
+      "heading": "PDF p. 20: 4.4. JADE agent Architecture for Wind Turbines (387d560bd1a3f0f1:p20:278:3d05dd964be7)",
+      "pdf_page": 20,
+      "printed_page": "20 of 28",
+      "summary": "can check if it is a false alarm signaled by agent B (shown in Table 3) is the MG that should"
+    },
+    {
+      "section": "279",
+      "heading": "PDF p. 20: 4.4. JADE agent Architecture for Wind Turbines (387d560bd1a3f0f1:p20:279:3cc8576445e8)",
+      "pdf_page": 20,
+      "printed_page": "20 of 28",
+      "summary": "have a low output error; therefore, it should correspond to green light."
+    },
+    {
+      "section": "280",
+      "heading": "PDF p. 20: 4.4. JADE agent Architecture for Wind Turbines (387d560bd1a3f0f1:p20:280:b5040483a1e3)",
+      "pdf_page": 20,
+      "printed_page": "20 of 28",
+      "summary": "As an example of false alarm detection, Figure 11 shows the values of the signals"
+    },
+    {
+      "section": "281",
+      "heading": "PDF p. 20: 4.4. JADE agent Architecture for Wind Turbines (387d560bd1a3f0f1:p20:281:3a7443a149ad)",
+      "pdf_page": 20,
+      "printed_page": "20 of 28",
+      "summary": "analyzed by agents B and G that satisfy all the conditions presented in Section 3.5."
+    },
+    {
+      "section": "282",
+      "heading": "PDF p. 20: 4.4. JADE agent Architecture for Wind Turbines (387d560bd1a3f0f1:p20:282:84f79197934c)",
+      "pdf_page": 20,
+      "printed_page": "20 of 28",
+      "summary": "As shown in Figure 4, agent G can check whether agent B has triggered a false alarm."
+    },
+    {
+      "section": "283",
+      "heading": "PDF p. 20: 4.4. JADE agent Architecture for Wind Turbines (387d560bd1a3f0f1:p20:283:dbad1d08fb1a)",
+      "pdf_page": 20,
+      "printed_page": "20 of 28",
+      "summary": "Thus, Figure 11 shows all the conditions under which agent G detected four false alarms at"
+    },
+    {
+      "section": "284",
+      "heading": "PDF p. 20: 4.4. JADE agent Architecture for Wind Turbines (387d560bd1a3f0f1:p20:284:148e0ba90810)",
+      "pdf_page": 20,
+      "printed_page": "20 of 28",
+      "summary": "specific intervals from 04:00 to 04:30, and agent G did not show any significant difference"
+    },
+    {
+      "section": "285",
+      "heading": "PDF p. 20: 4.4. JADE agent Architecture for Wind Turbines (387d560bd1a3f0f1:p20:285:670dfb2e1d07)",
+      "pdf_page": 20,
+      "printed_page": "20 of 28",
+      "summary": "with respect to the real and estimated power level that remains high with the combination of the signals B, F, and estimated F ( ˆF) used as input of agent G. However, after the four alarms were detected, agent G lost the ability to evaluate the signal, as it itself presented"
+    },
+    {
+      "section": "286",
+      "heading": "PDF p. 20: 4.4. JADE agent Architecture for Wind Turbines (387d560bd1a3f0f1:p20:286:0e9c3380ca7f)",
+      "pdf_page": 20,
+      "printed_page": "20 of 28",
+      "summary": "a model estimation error above the threshold value, ε1. In the same graph of Figure 11,"
+    },
+    {
+      "section": "287",
+      "heading": "PDF p. 20: 4.4. JADE agent Architecture for Wind Turbines (387d560bd1a3f0f1:p20:287:e5d8886c9260)",
+      "pdf_page": 20,
+      "printed_page": "20 of 28",
+      "summary": "referring to the variable GDEBT, all the visible points before and after the dotted rectangle are examples of true errors, according to the criteria and limits set for the agent B, where"
+    },
+    {
+      "section": "288",
+      "heading": "PDF p. 20: 4.4. JADE agent Architecture for Wind Turbines (387d560bd1a3f0f1:p20:288:63d60c8469ad)",
+      "pdf_page": 20,
+      "printed_page": "20 of 28",
+      "summary": "the temperature estimation error ε (B− ˆB) tends to increase, since, with the reduction"
+    },
+    {
+      "section": "289",
+      "heading": "PDF p. 21: 4.4. JADE agent Architecture for Wind Turbines (387d560bd1a3f0f1:p21:289:7fd017ac3286)",
+      "pdf_page": 21,
+      "printed_page": "21 of 28",
+      "summary": "in the generation power, it is expected that the temperature of several subsystems and components will decrease."
+    },
+    {
+      "section": "290",
+      "heading": "PDF p. 21: 4.4. JADE agent Architecture for Wind Turbines (387d560bd1a3f0f1:p21:290:b064c598cdf5)",
+      "pdf_page": 21,
+      "printed_page": "21 of 28",
+      "summary": "Energies 2022, 15, 7317 22 of 30"
+    },
+    {
+      "section": "291",
+      "heading": "PDF p. 21: 4.4. JADE agent Architecture for Wind Turbines (387d560bd1a3f0f1:p21:291:2984bcfda293)",
+      "pdf_page": 21,
+      "printed_page": "21 of 28",
+      "summary": "committee agent is in a green state, it can judge the output of another agent (whether it is a false alarm). For errors between 20% and 100%, the yellow light represents a moderate error. For false alarm detection, the first agent detects that the signal it monitors has a dis-"
+    },
+    {
+      "section": "292",
+      "heading": "PDF p. 21: 4.4. JADE agent Architecture for Wind Turbines (387d560bd1a3f0f1:p21:292:99c978fe12a6)",
+      "pdf_page": 21,
+      "printed_page": "21 of 28",
+      "summary": "crepancy above the expected threshold, as shown in Figure 10; in this case, the drive-end"
+    },
+    {
+      "section": "293",
+      "heading": "PDF p. 21: 4.4. JADE agent Architecture for Wind Turbines (387d560bd1a3f0f1:p21:293:95fc99660cd6)",
+      "pdf_page": 21,
+      "printed_page": "21 of 28",
+      "summary": "bearing temperature (GDEBT) is red-flagged. The agent that is part of the committee that"
+    },
+    {
+      "section": "294",
+      "heading": "PDF p. 21: 4.4. JADE agent Architecture for Wind Turbines (387d560bd1a3f0f1:p21:294:3d05dd964be7)",
+      "pdf_page": 21,
+      "printed_page": "21 of 28",
+      "summary": "can check if it is a false alarm signaled by agent B (shown in Table 3) is the MG that should"
+    },
+    {
+      "section": "295",
+      "heading": "PDF p. 21: 4.4. JADE agent Architecture for Wind Turbines (387d560bd1a3f0f1:p21:295:3cc8576445e8)",
+      "pdf_page": 21,
+      "printed_page": "21 of 28",
+      "summary": "have a low output error; therefore, it should correspond to green light."
+    },
+    {
+      "section": "296",
+      "heading": "PDF p. 21: 4.4. JADE agent Architecture for Wind Turbines (387d560bd1a3f0f1:p21:296:d7d8ef9f5889)",
+      "pdf_page": 21,
+      "printed_page": "21 of 28",
+      "summary": "Figure 10. Monitoring and synchronizing agent."
+    },
+    {
+      "section": "297",
+      "heading": "PDF p. 21: 4.4. JADE agent Architecture for Wind Turbines (387d560bd1a3f0f1:p21:297:b5040483a1e3)",
+      "pdf_page": 21,
+      "printed_page": "21 of 28",
+      "summary": "As an example of false alarm detection, Figure 11 shows the values of the signals"
+    },
+    {
+      "section": "298",
+      "heading": "PDF p. 21: 4.4. JADE agent Architecture for Wind Turbines (387d560bd1a3f0f1:p21:298:3a7443a149ad)",
+      "pdf_page": 21,
+      "printed_page": "21 of 28",
+      "summary": "analyzed by agents B and G that satisfy all the conditions presented in Section 3.5."
+    },
+    {
+      "section": "299",
+      "heading": "PDF p. 21: 4.4. JADE agent Architecture for Wind Turbines (387d560bd1a3f0f1:p21:299:d7d8ef9f5889)",
+      "pdf_page": 21,
+      "printed_page": "21 of 28",
+      "summary": "Figure 10. Monitoring and synchronizing agent."
+    },
+    {
+      "section": "300",
+      "heading": "PDF p. 21: 4.4. JADE agent Architecture for Wind Turbines (387d560bd1a3f0f1:p21:300:b837f9fbb3c9)",
+      "pdf_page": 21,
+      "printed_page": "21 of 28",
+      "summary": "Energies 2022, 15, 7317 23 of 30"
+    },
+    {
+      "section": "301",
+      "heading": "PDF p. 21: 4.4. JADE agent Architecture for Wind Turbines (387d560bd1a3f0f1:p21:301:6c81d4f73a8a)",
+      "pdf_page": 21,
+      "printed_page": "21 of 28",
+      "summary": "Figure 11. False alarm detection."
+    },
+    {
+      "section": "302",
+      "heading": "PDF p. 21: 4.4. JADE agent Architecture for Wind Turbines (387d560bd1a3f0f1:p21:302:84f79197934c)",
+      "pdf_page": 21,
+      "printed_page": "21 of 28",
+      "summary": "As shown in Figure 4, agent G can check whether agent B has triggered a false alarm."
+    },
+    {
+      "section": "303",
+      "heading": "PDF p. 21: 4.4. JADE agent Architecture for Wind Turbines (387d560bd1a3f0f1:p21:303:0086a3f3acde)",
+      "pdf_page": 21,
+      "printed_page": "21 of 28",
+      "summary": "Thus, Figure 11 shows all the conditions under which agent G detected four false alarms"
+    },
+    {
+      "section": "304",
+      "heading": "PDF p. 21: 4.4. JADE agent Architecture for Wind Turbines (387d560bd1a3f0f1:p21:304:4da7e8ac3926)",
+      "pdf_page": 21,
+      "printed_page": "21 of 28",
+      "summary": "at specific intervals from 04:00 to 04:30, and agent G did not show any significant differ-"
+    },
+    {
+      "section": "305",
+      "heading": "PDF p. 21: 4.4. JADE agent Architecture for Wind Turbines (387d560bd1a3f0f1:p21:305:338a54371b36)",
+      "pdf_page": 21,
+      "printed_page": "21 of 28",
+      "summary": "ence with respect to the real and estimated power level that remains high with the com- bination of the signals B, F, and estimated F (F̂) used as input of agent G. However, after the four alarms were detected, agent G lost the ability to evaluate the signal, as it itself"
+    },
+    {
+      "section": "306",
+      "heading": "PDF p. 21: 4.4. JADE agent Architecture for Wind Turbines (387d560bd1a3f0f1:p21:306:ebe841278c6f)",
+      "pdf_page": 21,
+      "printed_page": "21 of 28",
+      "summary": "presented a model estimation error above the threshold value, ε1. In the same graph of"
+    },
+    {
+      "section": "307",
+      "heading": "PDF p. 21: 4.4. JADE agent Architecture for Wind Turbines (387d560bd1a3f0f1:p21:307:76ea09c2634e)",
+      "pdf_page": 21,
+      "printed_page": "21 of 28",
+      "summary": "Figure 11, referring to the variable GDEBT, all the visible points before and after the dotted"
+    },
+    {
+      "section": "308",
+      "heading": "PDF p. 21: 4.4. JADE agent Architecture for Wind Turbines (387d560bd1a3f0f1:p21:308:6789dcc49528)",
+      "pdf_page": 21,
+      "printed_page": "21 of 28",
+      "summary": "rectangle are examples of true errors, according to the criteria and limits set for the agent"
+    },
+    {
+      "section": "309",
+      "heading": "PDF p. 21: 4.4. JADE agent Architecture for Wind Turbines (387d560bd1a3f0f1:p21:309:a45c1372ab93)",
+      "pdf_page": 21,
+      "printed_page": "21 of 28",
+      "summary": "B, where the temperature estimation error ε (B − B̂) tends to increase, since, with the re-"
+    },
+    {
+      "section": "310",
+      "heading": "PDF p. 21: 4.4. JADE agent Architecture for Wind Turbines (387d560bd1a3f0f1:p21:310:a8fe1a626490)",
+      "pdf_page": 21,
+      "printed_page": "21 of 28",
+      "summary": "duction in the generation power, it is expected that the temperature of several subsystems and components will decrease. The alarm count related to an agent is stored in a table in the synchronizing agent that acts as an event log."
+    },
+    {
+      "section": "311",
+      "heading": "PDF p. 21: 5. Results and Discussion (387d560bd1a3f0f1:p21:311:e0999bcb74d7)",
+      "pdf_page": 21,
+      "printed_page": "21 of 28",
+      "summary": "5. Results and Discussion In the data cleaning step of the preprocessing, temperature data from the wind tur- bine transformers were discarded, because large portions were incomplete, including en- ergy measurements among others. The neural network input data were also normalized by training function. Thereafter, the method for monitoring and reducing false alarms in industrial systems was applied to a wind turbine. Thus, the MAS processed the wind tur- bine data for normal behavior models generated for three different time intervals, always starting from the beginning of the time series: • Data for first-year training;"
+    },
+    {
+      "section": "312",
+      "heading": "PDF p. 21: 5. Results and Discussion (387d560bd1a3f0f1:p21:312:6c81d4f73a8a)",
+      "pdf_page": 21,
+      "printed_page": "21 of 28",
+      "summary": "Figure 11. False alarm detection."
+    },
+    {
+      "section": "313",
+      "heading": "PDF p. 22: 5. Results and Discussion (387d560bd1a3f0f1:p22:313:6bdb71705d84)",
+      "pdf_page": 22,
+      "printed_page": "22 of 28",
+      "summary": "The alarm count related to an agent is stored in a table in the synchronizing agent that acts as an event log."
+    },
+    {
+      "section": "314",
+      "heading": "PDF p. 22: 5. Results and Discussion (387d560bd1a3f0f1:p22:314:ef2fc4711993)",
+      "pdf_page": 22,
+      "printed_page": "22 of 28",
+      "summary": "5. Results and Discussion In the data cleaning step of the preprocessing, temperature data from the wind turbine transformers were discarded, because large portions were incomplete, including energy measurements among others. The neural network input data were also normalized by training function. Thereafter, the method for monitoring and reducing false alarms in industrial systems was applied to a wind turbine. Thus, the MAS processed the wind turbine data for normal behavior models generated for three different time intervals, always starting from the beginning of the time series: • Data for first-year training; • Data for first- and second-year training; • Data for first-, second-, and third-year training. The agents analyze the measured signals from the wind turbine to detect false alarms at the same measurement frequency as the SCADA system (10 min), thus providing the operating conditions for a short period through the traffic lights. One of the important results is that it was not possible to verify the performance of the parts of the turbine over the years due to aging, because the available data are from the early years of the wind turbine, and it is a relatively short period compared to the turbine lifetime."
+    },
+    {
+      "section": "315",
+      "heading": "PDF p. 22: 5. Results and Discussion (387d560bd1a3f0f1:p22:315:64db6c6aa4ad)",
+      "pdf_page": 22,
+      "printed_page": "22 of 28",
+      "summary": "Figure 12 shows the number of alarms accumulated during the entire time series of"
+    },
+    {
+      "section": "316",
+      "heading": "PDF p. 22: 5. Results and Discussion (387d560bd1a3f0f1:p22:316:0fdfc4ae7bca)",
+      "pdf_page": 22,
+      "printed_page": "22 of 28",
+      "summary": "all the signals monitored by the agents equipped with the ANN models with one-year training. Even though, in the variable selection phase through the FMEA, we try to reduce the influence of nearby physically monitored variables, in these waveforms, we can see that, in some moments, some curves grow simultaneously, which demonstrates the influence of operating conditions and environmental conditions on many monitored variables."
+    },
+    {
+      "section": "317",
+      "heading": "PDF p. 22: 5. Results and Discussion (387d560bd1a3f0f1:p22:317:bd10f8f4451e)",
+      "pdf_page": 22,
+      "printed_page": "22 of 28",
+      "summary": "Energies 2022, 15, 7317 24 of 30"
+    },
+    {
+      "section": "318",
+      "heading": "PDF p. 22: 5. Results and Discussion (387d560bd1a3f0f1:p22:318:4869ec925ada)",
+      "pdf_page": 22,
+      "printed_page": "22 of 28",
+      "summary": "• Data for first- and second-year training; • Data for first-, second-, and third-year training. The agents analyze the measured signals from the wind turbine to detect false alarms at the same measurement frequency as the SCADA system (10 min), thus providing the operating conditions for a short period through the traffic lights. One of the important results is that it was not possible to verify the performance of the parts of the turbine over the years due to aging, because the available data are from the early years of the wind turbine, and it is a relatively short period compared to the turbine lifetime."
+    },
+    {
+      "section": "319",
+      "heading": "PDF p. 22: 5. Results and Discussion (387d560bd1a3f0f1:p22:319:64db6c6aa4ad)",
+      "pdf_page": 22,
+      "printed_page": "22 of 28",
+      "summary": "Figure 12 shows the number of alarms accumulated during the entire time series of"
+    },
+    {
+      "section": "320",
+      "heading": "PDF p. 22: 5. Results and Discussion (387d560bd1a3f0f1:p22:320:7f20a1e5ac8b)",
+      "pdf_page": 22,
+      "printed_page": "22 of 28",
+      "summary": "all the signals monitored by the agents equipped with the ANN models with one -year training. Even though, in the variable selection phase through the FMEA, we try to reduce the influence of nearby physically monitored variables, in these waveforms, we can see that, in some moments, some curves grow simultaneously, which demonstrates the influ- ence of operating conditions and environmental conditions on many monitored variables. Among the four variables related to the electric generator of the wind turbine, three variables, nominally, B, C (bearing temperatures), and H (collector ring temperature), show high growth in error counts, and G (total power) shows one of the lowe st growths of all the signals. In the hydraulic system, it is essential to observe that the evolution of the number of accumulated alarms for temperature D (temperature of the hydraulic subsystem) is more pronounced than that for pressure E (pressure of the hydraulic subsystem), which has the smallest growth. This is because of the stable characteristics of the hydraulic pressure in almost any operating condition. In the gearbox, variable A (oil temperature) shows a similar evolution to variables C (generator temperature variable) and D (hydraulic system temperature variable). Thus, the temperature-related variables accumulated the most alarms in all systems and were the most deviated relative to the normal operating behavior."
+    },
+    {
+      "section": "321",
+      "heading": "PDF p. 22: 5. Results and Discussion (387d560bd1a3f0f1:p22:321:edb42d48981a)",
+      "pdf_page": 22,
+      "printed_page": "22 of 28",
+      "summary": "The agent group can evaluate th e sensitivity of the models and the quality of the model inputs. Thus, it is possible to assess the impact of the variable change using the"
+    },
+    {
+      "section": "322",
+      "heading": "PDF p. 22: 5. Results and Discussion (387d560bd1a3f0f1:p22:322:85dbfdcac7e3)",
+      "pdf_page": 22,
+      "printed_page": "22 of 28",
+      "summary": "estimation results of each model related to an agent group. Table 7 shows the error reduc-"
+    },
+    {
+      "section": "323",
+      "heading": "PDF p. 22: 5. Results and Discussion (387d560bd1a3f0f1:p22:323:db94f0a11ee5)",
+      "pdf_page": 22,
+      "printed_page": "22 of 28",
+      "summary": "tion when agent committees are applied to analyze wind plant signals with models trained over one year, two years, and three years, with data other than the ANN training data."
+    },
+    {
+      "section": "324",
+      "heading": "PDF p. 22: 5. Results and Discussion (387d560bd1a3f0f1:p22:324:b4be2626a0f4)",
+      "pdf_page": 22,
+      "printed_page": "22 of 28",
+      "summary": "Figure 12. One-year accumulated alarms for each agent."
+    },
+    {
+      "section": "325",
+      "heading": "PDF p. 22: 5. Results and Discussion (387d560bd1a3f0f1:p22:325:b4be2626a0f4)",
+      "pdf_page": 22,
+      "printed_page": "22 of 28",
+      "summary": "Figure 12. One-year accumulated alarms for each agent."
+    },
+    {
+      "section": "326",
+      "heading": "PDF p. 22: 5. Results and Discussion (387d560bd1a3f0f1:p22:326:7076e52581ac)",
+      "pdf_page": 22,
+      "printed_page": "22 of 28",
+      "summary": "Among the four variables related to the electric generator of the wind turbine, three variables, nominally, B, C (bearing temperatures), and H (collector ring temperature), show high growth in error counts, and G (total power) shows one of the lowest growths of all the signals. In the hydraulic system, it is essential to observe that the evolution of the number of accumulated alarms for temperature D (temperature of the hydraulic subsystem) is more pronounced than that for pressure E (pressure of the hydraulic subsystem), which has the"
+    },
+    {
+      "section": "327",
+      "heading": "PDF p. 23: 5. Results and Discussion (387d560bd1a3f0f1:p23:327:a3cfa6151d06)",
+      "pdf_page": 23,
+      "printed_page": "23 of 28",
+      "summary": "smallest growth. This is because of the stable characteristics of the hydraulic pressure in almost any operating condition. In the gearbox, variable A (oil temperature) shows a similar evolution to variables C (generator temperature variable) and D (hydraulic system temperature variable). Thus, the temperature-related variables accumulated the most alarms in all systems and were the most deviated relative to the normal operating behavior. The agent group can evaluate the sensitivity of the models and the quality of the model inputs. Thus, it is possible to assess the impact of the variable change using the estimation"
+    },
+    {
+      "section": "328",
+      "heading": "PDF p. 23: 5. Results and Discussion (387d560bd1a3f0f1:p23:328:ceffd84445a3)",
+      "pdf_page": 23,
+      "printed_page": "23 of 28",
+      "summary": "results of each model related to an agent group. Table 7 shows the error reduction when"
+    },
+    {
+      "section": "329",
+      "heading": "PDF p. 23: 5. Results and Discussion (387d560bd1a3f0f1:p23:329:9d7f981ca586)",
+      "pdf_page": 23,
+      "printed_page": "23 of 28",
+      "summary": "agent committees are applied to analyze wind plant signals with models trained over one year, two years, and three years, with data other than the ANN training data."
+    },
+    {
+      "section": "330",
+      "heading": "PDF p. 23: 5. Results and Discussion (387d560bd1a3f0f1:p23:330:711561fca3d6)",
+      "pdf_page": 23,
+      "printed_page": "23 of 28",
+      "summary": "Table 7. Agents, estimated signals, and ANN models."
+    },
+    {
+      "section": "331",
+      "heading": "PDF p. 23: 5. Results and Discussion (387d560bd1a3f0f1:p23:331:3937d9e7dd2b)",
+      "pdf_page": 23,
+      "printed_page": "23 of 28",
+      "summary": "Variable Alarm Reduction 1 Year 2 Years 3 Years Variable A 5.818% 11.651% 17.704 % Variable B 17.749% 18.565% 15.186% Variable C 3.716% 6.845% 4.892% Variable D 7.034% 3.039% 5.098% Variable E 5.331% 5.061% 14.316% Variable F 20.562% 17.449% 9.958% Variable G 0.358% 0.147% 0.066% Variable H 37.737% 26.588% 22.505% Variable I 20.446% 16.373% 26.247% The various agent groups achieved a significant reduction in the number of alarms for some components for which it was challenging to obtain more accurate models, such as the coupling axis end bearing temperature (variable B), blade angle (variable F), generator slip ring temperature (variable H), and high-speed side bearing temperature of the gearbox (variable I)."
+    },
+    {
+      "section": "332",
+      "heading": "PDF p. 23: 5. Results and Discussion (387d560bd1a3f0f1:p23:332:ee5fdcdff2cb)",
+      "pdf_page": 23,
+      "printed_page": "23 of 28",
+      "summary": "Figure 13 shows the total number and alarms for each variable monitored by the wind"
+    },
+    {
+      "section": "333",
+      "heading": "PDF p. 23: 5. Results and Discussion (387d560bd1a3f0f1:p23:333:ae9ad7a42790)",
+      "pdf_page": 23,
+      "printed_page": "23 of 28",
+      "summary": "turbine agents. The alarms provide information on the medium-time operating conditions generated when an uninterrupted sequence of five alarms occurs (50 min). This strategy contributes to a significant reduction in alarms and serves to assess the operating conditions of the wind turbine more carefully."
+    },
+    {
+      "section": "334",
+      "heading": "PDF p. 23: 5. Results and Discussion (387d560bd1a3f0f1:p23:334:e504f1e37117)",
+      "pdf_page": 23,
+      "printed_page": "23 of 28",
+      "summary": "Figure 14 shows a particular time interval of the curves obtained for the wind turbine"
+    },
+    {
+      "section": "335",
+      "heading": "PDF p. 23: 5. Results and Discussion (387d560bd1a3f0f1:p23:335:7628c0cb31da)",
+      "pdf_page": 23,
+      "printed_page": "23 of 28",
+      "summary": "from the General Health Conditions Indicator (GHCI) for all the agents equipped with normal behavior ANN models with one, two, and three years of training, as shown in Section 3.7. Although the training data have been partitioned to reduce the influence of the annual periodicity of the meteorological conditions, such as wind speed and temperature, the three waveforms show the annual periodicity of the aggregated alarms triggered by all agents. Using this curve, it is possible to establish a threshold for determining when preventive maintenance should be performed, as shown in the long term, when various subsystems operate outside the expected values. Because the error count is performed in the interval of 100 consecutive samples, this indicator shows, in simplified form, that, for every 100 units on the vertical axis, there is an equivalent subsystem with many persistent alarms. Thus, as can be seen in the graph, three peaks have at least three systems with many deviations (above 300 units) from normal operating conditions, but they can only be detected by the agents equipped with the ANNs trained with only the first year of time series data. This result is expected because the longer the training time, the higher the probability of operating under conditions different from the initial conditions. This shows the importance of updating the models periodically to reduce false alarms as the industrial system ages and"
+    },
+    {
+      "section": "336",
+      "heading": "PDF p. 23: 5. Results and Discussion (387d560bd1a3f0f1:p23:336:debe3ea6d455)",
+      "pdf_page": 23,
+      "printed_page": "23 of 28",
+      "summary": "settles into new normal operating conditions. Networks trained with three-year data have"
+    },
+    {
+      "section": "337",
+      "heading": "PDF p. 24: 5. Results and Discussion (387d560bd1a3f0f1:p24:337:750faaddfd41)",
+      "pdf_page": 24,
+      "printed_page": "24 of 28",
+      "summary": "already incorporated in their model larger ranges of variable values that are considered normal; however, this behavior, when compared with data from the first year, shows a reasonable deviation in the turbine behavior. Thus, the update of the models should be performed carefully, such that the ANNs are not trained with data from periods when the turbine is at the end of its useful life because it may lead to the consideration of typical signals from deteriorated subsystems and with severe anomalies as normal behavior [10]."
+    },
+    {
+      "section": "338",
+      "heading": "PDF p. 24: 5. Results and Discussion (387d560bd1a3f0f1:p24:338:c3677c539511)",
+      "pdf_page": 24,
+      "printed_page": "24 of 28",
+      "summary": "Energies 2022, 15, 7317 25 of 30"
+    },
+    {
+      "section": "339",
+      "heading": "PDF p. 24: 5. Results and Discussion (387d560bd1a3f0f1:p24:339:711561fca3d6)",
+      "pdf_page": 24,
+      "printed_page": "24 of 28",
+      "summary": "Table 7. Agents, estimated signals, and ANN models."
+    },
+    {
+      "section": "340",
+      "heading": "PDF p. 24: 5. Results and Discussion (387d560bd1a3f0f1:p24:340:245717563394)",
+      "pdf_page": 24,
+      "printed_page": "24 of 28",
+      "summary": "Variable Alarm Reduction 1 Year 2 Years 3 Years Variable A 5.818% 11.651% 17.704 % Variable B 17.749% 18.565% 15.186% Variable C 3.716% 6.845% 4.892% Variable D 7.034% 3.039% 5.098% Variable E 5.331% 5.061% 14.316% Variable F 20.562% 17.449% 9.958% Variable G 0.358% 0.147% 0.066% Variable H 37.737% 26.588% 22.505% Variable I 20.446% 16.373% 26.247% The various agent groups achieved a significant reduction in the number of alarms for some components for which it was challenging to obtain more accurate models, such as the coupling axis end bearing temperature (variable B), blade angle (variable F), gener- ator slip ring temperature (variable H), and high -speed side bearing temperature of the gearbox (variable I)."
+    },
+    {
+      "section": "341",
+      "heading": "PDF p. 24: 5. Results and Discussion (387d560bd1a3f0f1:p24:341:22353a08dc9b)",
+      "pdf_page": 24,
+      "printed_page": "24 of 28",
+      "summary": "Figure 13 shows the total number and alarms for each variable monitored by the"
+    },
+    {
+      "section": "342",
+      "heading": "PDF p. 24: 5. Results and Discussion (387d560bd1a3f0f1:p24:342:6684f291659b)",
+      "pdf_page": 24,
+      "printed_page": "24 of 28",
+      "summary": "wind turbine agents. The alarms provide information on the medium-time operating con- ditions generated when an uninterrupted sequence of five alarms occurs (50 min). This strategy contributes to a significant reduction in alarms and serves to assess the operating conditions of the wind turbine more carefully."
+    },
+    {
+      "section": "343",
+      "heading": "PDF p. 24: 5. Results and Discussion (387d560bd1a3f0f1:p24:343:761e8e67b5e9)",
+      "pdf_page": 24,
+      "printed_page": "24 of 28",
+      "summary": "Figure 13. Count of alarms for each variable."
+    },
+    {
+      "section": "344",
+      "heading": "PDF p. 24: 5. Results and Discussion (387d560bd1a3f0f1:p24:344:761e8e67b5e9)",
+      "pdf_page": 24,
+      "printed_page": "24 of 28",
+      "summary": "Figure 13. Count of alarms for each variable."
+    },
+    {
+      "section": "345",
+      "heading": "PDF p. 24: 5. Results and Discussion (387d560bd1a3f0f1:p24:345:a6916f16a063)",
+      "pdf_page": 24,
+      "printed_page": "24 of 28",
+      "summary": "A rapid increase in the alarm count within a short period may mean that there are damaged sensors, communication problems between the sensors and the data acquisition system, or failure in operating conditions of the monitored devices. Similarly, the occur- rence of high alarm rates in many of the subsystems that constitute the wind turbine is a significant sign that the wind turbine is at the end of its useful life [44]. The detection of false alarms can isolate the root cause of the disturbance variables or reveal which variables or models are reliable and consistent. The estimation models reveal the variables that cause higher cumulative alarms. Thus, they can indicate models that generate reliable estimates and their impacts on other models. In [38], a statistical method was used to reduce the number of false alarms by adjusting the tolerance range of normal behavior. In contrast, this study used a method with neural network models with intelligent agents that collaborate with each other; this extends the reduction in false alarms beyond the capacity of each ANN model. Thus, the measurements are processed in their best fits of the normal behavior threshold. Thus, this study provides a procedure that can be followed to establish consistent models through hierarchical analysis with FMEA in a wind turbine, and these steps can be extended to several industrial systems. It objectively demonstrates the interaction"
+    },
+    {
+      "section": "346",
+      "heading": "PDF p. 24: 5. Results and Discussion (387d560bd1a3f0f1:p24:346:4274e4440347)",
+      "pdf_page": 24,
+      "printed_page": "24 of 28",
+      "summary": "of intelligent agents via ANNs. Finally, it aggregates the health of all subsystems of an"
+    },
+    {
+      "section": "347",
+      "heading": "PDF p. 25: 5. Results and Discussion (387d560bd1a3f0f1:p25:347:6f860967ddb9)",
+      "pdf_page": 25,
+      "printed_page": "25 of 28",
+      "summary": "industrial process in a single indicator. These are significant advances as compared with the reference study [45]; although the prior study presents several intelligent agents for failure detection, it does not present an objective method of aggregating information between agents to increase monitoring efficiency, reduce false alarms, or provide a general indicator of wind turbine health. As the intelligent agents have the characteristic of distributed artificial intelligence, they can be reused in other wind turbines of the same farm with similar characteristics, mainly in the initial stages of operation, and, later, they can receive new models of ANNs trained with the accumulated data of the own plant and neighboring plants, since, with the proximity, they may be subject to the similar electrical and climatic operating conditions."
+    },
+    {
+      "section": "348",
+      "heading": "PDF p. 25: 5. Results and Discussion (387d560bd1a3f0f1:p25:348:0450ba08559e)",
+      "pdf_page": 25,
+      "printed_page": "25 of 28",
+      "summary": "Energies 2022, 15, 7317 26 of 30"
+    },
+    {
+      "section": "349",
+      "heading": "PDF p. 25: 5. Results and Discussion (387d560bd1a3f0f1:p25:349:e504f1e37117)",
+      "pdf_page": 25,
+      "printed_page": "25 of 28",
+      "summary": "Figure 14 shows a particular time interval of the curves obtained for the wind turbine"
+    },
+    {
+      "section": "350",
+      "heading": "PDF p. 25: 5. Results and Discussion (387d560bd1a3f0f1:p25:350:3e8188f7daf6)",
+      "pdf_page": 25,
+      "printed_page": "25 of 28",
+      "summary": "from the General Health Conditions Indicator (GHCI) for all the agents equipped with normal behavior ANN models with one, two, and three years of training, as shown in Section 3.7. Although the training data have been partitioned to reduce the influen ce of the annual periodicity of the meteorological conditions, such as wind speed and temper- ature, the three waveforms show the annual periodicity of the aggregated alarms trig- gered by all agents. Using this curve, it is possible to establish a threshold for determining when preven- tive maintenance should be performed, as shown in the long term, when various subsys- tems operate outside the expected values. Because the error count is performed in the interval of 100 consecutive samples, this indicator shows, i n simplified form, that , for every 100 units on the vertical axis, there is an equivalent subsystem with many persistent alarms. Thus, as can be seen in the graph, three peaks have at least three systems with many deviations (above 300 units) from normal o perating conditions, but they can only be detected by the agents equipped with the ANNs trained with only the first year of time series data. This result is expected because the longer the training time, the higher the probability of operating under conditions different from the initial conditions. This shows the importance of updating the models periodically to reduce false alarms as the industrial"
+    },
+    {
+      "section": "351",
+      "heading": "PDF p. 25: 5. Results and Discussion (387d560bd1a3f0f1:p25:351:103ca3bb6656)",
+      "pdf_page": 25,
+      "printed_page": "25 of 28",
+      "summary": "system ages and settles into new normal operating conditions. Networks trained with three-year data have already incorporated in their model larger ranges of variable values that are considered normal; however, this behavior, when compared with data from the first year, shows a reasonable deviation in the turbine behavior. Thus, the update of the models should be performed carefully, such that the ANNs are not trained with data from periods when the turbine is at the end of its useful life because it may lead to the consid- eration of typical signals from deteriorated subsystems and with severe anomalies as nor- mal behavior [10]."
+    },
+    {
+      "section": "352",
+      "heading": "PDF p. 25: 5. Results and Discussion (387d560bd1a3f0f1:p25:352:4486bd0c3f00)",
+      "pdf_page": 25,
+      "printed_page": "25 of 28",
+      "summary": "Figure 14. General Health and Conditions Indicator aggregating alarms of all agents."
+    },
+    {
+      "section": "353",
+      "heading": "PDF p. 25: 5. Results and Discussion (387d560bd1a3f0f1:p25:353:4486bd0c3f00)",
+      "pdf_page": 25,
+      "printed_page": "25 of 28",
+      "summary": "Figure 14. General Health and Conditions Indicator aggregating alarms of all agents."
+    },
+    {
+      "section": "354",
+      "heading": "PDF p. 25: 5. Results and Discussion (387d560bd1a3f0f1:p25:354:66d0593aa2d3)",
+      "pdf_page": 25,
+      "printed_page": "25 of 28",
+      "summary": "According to Rubert et al. [3], maintenance costs are high, and false alarms can generate unnecessary costs, as they can lead to the unnecessary activation of maintenance teams to perform checks at the installation site of the wind turbine, resulting in significant expenses. Thus, the reduction in false alarms contributes to cost reduction and improves the economic viability of the project."
+    },
+    {
+      "section": "355",
+      "heading": "PDF p. 25: 6. Conclusions (387d560bd1a3f0f1:p25:355:608e2d2c5be1)",
+      "pdf_page": 25,
+      "printed_page": "25 of 28",
+      "summary": "6. Conclusions This paper presents a method to improve the safety of diagnosing the health and operating conditions of a wind turbine by using an MAS trained with data of short, medium, and long term (one year, two years, and three years, respectively). Thus, it aggregates several models for normal behavior estimation through a computing platform of specialized agents that facilitates updating and adapting the models for new turbines. In addition, they can also be extended to other industrial systems. The agents form various co-operating groups as committees that assess the processing outputs of other agents and reject erroneous estimates of the monitored wind turbine signals. Therefore, these groups of intelligent agents facilitate false alarm reduction. Con- sequently, they have an enormous potential to limit the requirement of maintenance and improvement in the degree of accuracy in applying maintenance techniques based on operating conditions, thereby reducing costs in the medium and long term."
+    },
+    {
+      "section": "356",
+      "heading": "PDF p. 26: 6. Conclusions (387d560bd1a3f0f1:p26:356:6041efa33ac7)",
+      "pdf_page": 26,
+      "printed_page": "26 of 28",
+      "summary": "By employing the proposed methodology, it was possible to reduce the total number of false alarms by more than 20% in the most critical subsystems, for example, the axis coupling end generator bearing temperature, blade angle, generator slip ring temperature, and high-speed side bearing temperature of the gearbox, over the three years of analysis. Consequently, it reduces the frequency of maintenance requests that are more likely to"
+    },
+    {
+      "section": "357",
+      "heading": "PDF p. 26: 6. Conclusions (387d560bd1a3f0f1:p26:357:bf2bd9340d02)",
+      "pdf_page": 26,
+      "printed_page": "26 of 28",
+      "summary": "be triggered according to the long-term indicators shown in Figure 14. Although, annual"
+    },
+    {
+      "section": "358",
+      "heading": "PDF p. 26: 6. Conclusions (387d560bd1a3f0f1:p26:358:5ed780b2234b)",
+      "pdf_page": 26,
+      "printed_page": "26 of 28",
+      "summary": "periodicity of the meteorological conditions with the more severe environmental conditions in some months leads the turbine to operating more often outside the normal behavior and the GHCI threshold must be a little higher. The developed platform based on distributed artificial intelligence and communication reduces the need for a large communication bandwidth and expensive computers because most of the processing is local. The distributed platform also increases the robustness of the system because, even when a few agents collapse, others remain in operation. Thus, it is possible to enhance the existing wind turbine monitoring systems with new indicators of health and operating conditions by deploying a distributed integrated system composed of intelligent agents. A limitation of the present study is that the data measurement time does not cover advanced stages of wind turbine aging, wherein significant amounts of anomalies, catas- trophic failures, and maintenance that would affect the measurement are expected, allowing for a better evaluation of the developed models. Future research may include the development of models with other computational intelligence techniques integrated with ANN models and establishing normalized param- eters that allow the transfer of learning or direct application to several different types of wind turbines without the need to remodel and retrain. Author Contributions: Methodology, W.C.E.T., M.Á.S.-B. and R.C.L.d.O.; software development"
+    },
+    {
+      "section": "359",
+      "heading": "PDF p. 26: 6. Conclusions (387d560bd1a3f0f1:p26:359:df56396aae8e)",
+      "pdf_page": 26,
+      "printed_page": "26 of 28",
+      "summary": "and simulation, W.C.E.T.; data supply, M.Á.S.-B.; writing—original draft, W.C.E.T.; draft—review, W.C.E.T., M.Á.S.-B. and R.C.L.d.O. All authors have read and agreed to the published version of the manuscript. Funding: The International Cooperation Program financed by CAPES, a Brazilian Federal Agency, supported this work developed at the University Pontificia Comillas ICAI-ICADE, Madrid, Spain, Process number–88881.135532/2016-01. Institutional Review Board Statement: Not applicable. Informed Consent Statement: Not applicable. Conflicts of Interest: The authors declare no conflict of interest. Appendix A The MSE is computed with the error obtained with the testing dataset with the follow- ing MATLAB code:"
+    },
+    {
+      "section": "360",
+      "heading": "PDF p. 26: 6. Conclusions (387d560bd1a3f0f1:p26:360:f1d5d4b2bd38)",
+      "pdf_page": 26,
+      "printed_page": "26 of 28",
+      "summary": "k = find(tr.testMask{1,1} == 1);"
+    },
+    {
+      "section": "361",
+      "heading": "PDF p. 26: 6. Conclusions (387d560bd1a3f0f1:p26:361:8032ec9065f3)",
+      "pdf_page": 26,
+      "printed_page": "26 of 28",
+      "summary": "inputs_Testing = X(:,k);"
+    },
+    {
+      "section": "362",
+      "heading": "PDF p. 26: 6. Conclusions (387d560bd1a3f0f1:p26:362:b5cc89aeca82)",
+      "pdf_page": 26,
+      "printed_page": "26 of 28",
+      "summary": "targets_Testing = T(k);"
+    },
+    {
+      "section": "363",
+      "heading": "PDF p. 26: 6. Conclusions (387d560bd1a3f0f1:p26:363:d56f6f84a9ee)",
+      "pdf_page": 26,
+      "printed_page": "26 of 28",
+      "summary": "outputs = netbb(inputs_Testing);"
+    },
+    {
+      "section": "364",
+      "heading": "PDF p. 26: 6. Conclusions (387d560bd1a3f0f1:p26:364:b10150ac9b69)",
+      "pdf_page": 26,
+      "printed_page": "26 of 28",
+      "summary": "perf = mse(netbb,targets_Testing,outputs);"
+    },
+    {
+      "section": "365",
+      "heading": "PDF p. 26: 6. Conclusions (387d560bd1a3f0f1:p26:365:8d9576de7adb)",
+      "pdf_page": 26,
+      "printed_page": "26 of 28",
+      "summary": "Appendix B Main statistical values of the wind turbine signal data:"
+    },
+    {
+      "section": "366",
+      "heading": "PDF p. 27: 6. Conclusions (387d560bd1a3f0f1:p27:366:a5d9f84805fb)",
+      "pdf_page": 27,
+      "printed_page": "27 of 28",
+      "summary": "Table A1. Measured signals’ maximum, minimum, standard deviation, and mean values. Signal Maximum Minimum STD Deviation Mean Values"
+    },
+    {
+      "section": "367",
+      "heading": "PDF p. 27: 6. Conclusions (387d560bd1a3f0f1:p27:367:69825d372d06)",
+      "pdf_page": 27,
+      "printed_page": "27 of 28",
+      "summary": "A 78.93 6.38 6.31 63.16"
+    },
+    {
+      "section": "368",
+      "heading": "PDF p. 27: 6. Conclusions (387d560bd1a3f0f1:p27:368:030b436462ae)",
+      "pdf_page": 27,
+      "printed_page": "27 of 28",
+      "summary": "B 86.89 1.81 7.93 42.02"
+    },
+    {
+      "section": "369",
+      "heading": "PDF p. 27: 6. Conclusions (387d560bd1a3f0f1:p27:369:9a4cbfc89540)",
+      "pdf_page": 27,
+      "printed_page": "27 of 28",
+      "summary": "C 94.82 2.36 9.95 53.28"
+    },
+    {
+      "section": "370",
+      "heading": "PDF p. 27: 6. Conclusions (387d560bd1a3f0f1:p27:370:5ac9443a9598)",
+      "pdf_page": 27,
+      "printed_page": "27 of 28",
+      "summary": "D 65.46 3.61 7.44 35.08"
+    },
+    {
+      "section": "371",
+      "heading": "PDF p. 27: 6. Conclusions (387d560bd1a3f0f1:p27:371:15220f35e3a7)",
+      "pdf_page": 27,
+      "printed_page": "27 of 28",
+      "summary": "E 202.35 −1.60 13.32 188.76"
+    },
+    {
+      "section": "372",
+      "heading": "PDF p. 27: 6. Conclusions (387d560bd1a3f0f1:p27:372:0cea512883d0)",
+      "pdf_page": 27,
+      "printed_page": "27 of 28",
+      "summary": "F 91.10 −4.80 16.34 8.91"
+    },
+    {
+      "section": "373",
+      "heading": "PDF p. 27: 6. Conclusions (387d560bd1a3f0f1:p27:373:1b8ed9b7ed0e)",
+      "pdf_page": 27,
+      "printed_page": "27 of 28",
+      "summary": "G 2081.32 −82.12 715.61 616.68"
+    },
+    {
+      "section": "374",
+      "heading": "PDF p. 27: 6. Conclusions (387d560bd1a3f0f1:p27:374:5634dfb03b6f)",
+      "pdf_page": 27,
+      "printed_page": "27 of 28",
+      "summary": "H 54.48 0.92 8.71 26.87"
+    },
+    {
+      "section": "375",
+      "heading": "PDF p. 27: 6. Conclusions (387d560bd1a3f0f1:p27:375:70c0fd6fe3fc)",
+      "pdf_page": 27,
+      "printed_page": "27 of 28",
+      "summary": "I 80.09 8.22 7.33 65.25"
+    },
+    {
+      "section": "376",
+      "heading": "PDF p. 27: 6. Conclusions (387d560bd1a3f0f1:p27:376:037bf8cce561)",
+      "pdf_page": 27,
+      "printed_page": "27 of 28",
+      "summary": "J 42.59 −4.49 8.33 19.88"
+    },
+    {
+      "section": "377",
+      "heading": "PDF p. 27: 6. Conclusions (387d560bd1a3f0f1:p27:377:e0392fa3f75f)",
+      "pdf_page": 27,
+      "printed_page": "27 of 28",
+      "summary": "K 32.40 0.00 4.23 6.71"
+    },
+    {
+      "section": "378",
+      "heading": "PDF p. 27: 6. Conclusions (387d560bd1a3f0f1:p27:378:46534f2c3f11)",
+      "pdf_page": 27,
+      "printed_page": "27 of 28",
+      "summary": "L 729.74 0.00 10.52 685.53"
+    },
+    {
+      "section": "379",
+      "heading": "PDF p. 27: 6. Conclusions (387d560bd1a3f0f1:p27:379:d1d7455f1189)",
+      "pdf_page": 27,
+      "printed_page": "27 of 28",
+      "summary": "M 671.68 −664.12 112.69 −53.17"
+    },
+    {
+      "section": "380",
+      "heading": "PDF p. 27: 6. Conclusions (387d560bd1a3f0f1:p27:380:8ca0d3d0f56a)",
+      "pdf_page": 27,
+      "printed_page": "27 of 28",
+      "summary": "N 2011.91 −93.57 640.88 617.16"
+    },
+    {
+      "section": "381",
+      "heading": "PDF p. 27: 6. Conclusions (387d560bd1a3f0f1:p27:381:115871ff492b)",
+      "pdf_page": 27,
+      "printed_page": "27 of 28",
+      "summary": "O 33.85 −20.80 8.88 8.30"
+    },
+    {
+      "section": "382",
+      "heading": "PDF p. 27: 6. Conclusions (387d560bd1a3f0f1:p27:382:8fdd4de69753)",
+      "pdf_page": 27,
+      "printed_page": "27 of 28",
+      "summary": "P 100.00 0.00 42.79 75.87"
+    },
+    {
+      "section": "383",
+      "heading": "PDF p. 27: 6. Conclusions (387d560bd1a3f0f1:p27:383:ea35dfde6337)",
+      "pdf_page": 27,
+      "printed_page": "27 of 28",
+      "summary": "Q 18.10 0.00 4.78 11.72"
+    }
+  ]
+}

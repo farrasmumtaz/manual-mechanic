@@ -61,6 +61,105 @@ describe('Scientific C3 isolated pilot integration', () => {
     return { sourceDir: dir, reviewFile: review };
   }
 
+  function localPilot(name: string) {
+    const pilot = copyPilot(name);
+    const ledgerFile = path.join(pilot.sourceDir, 'ledger.json');
+    const ledger = read(ledgerFile);
+    const review = read(pilot.reviewFile);
+    for (const [index, doc] of ledger.entries()) {
+      const dir = path.join(pilot.sourceDir, doc.slug);
+      const manifestFile = path.join(dir, 'manifest.json');
+      const manifest = read(manifestFile);
+      const approval = review.documents[index];
+      doc.acceptance_policy = approval.acceptance_policy = manifest.bibliography.acceptance_policy = 'local_research';
+      manifest.bibliography.source_id = `sha256:${doc.sha256}`;
+      manifest.bibliography.license = 'Not established';
+      manifest.rights_status = 'local_research_unverified';
+      if (index === 0) {
+        doc.doi = approval.doi = manifest.bibliography.doi = '';
+        const chunksFile = path.join(dir, 'chunks.jsonl');
+        const chunks = fs.readFileSync(chunksFile, 'utf8').trim().split('\n').map(line => ({ ...JSON.parse(line), doi: '' }));
+        fs.writeFileSync(chunksFile, chunks.map(c => JSON.stringify(c)).join('\n') + '\n');
+      }
+      write(manifestFile, manifest);
+      for (const name of Object.keys(doc.artifact_sha256)) doc.artifact_sha256[name] = digest(fs.readFileSync(path.join(dir, name)));
+    }
+    write(ledgerFile, ledger);
+    review.source_ledger_sha256 = digest(fs.readFileSync(ledgerFile));
+    write(pilot.reviewFile, review);
+    fs.rmSync(path.join(pilot.sourceDir, 'verification'), { recursive: true });
+    return { ...pilot, localResearch: true };
+  }
+
+  it('indexes local core-verified sources without DOI, registry or license while preserving scientific validation', async () => {
+    const pilot = localPilot('local-policy');
+    const loaded = loadScientificPilot(pilot);
+    expect(loaded.report.indexed_chunks).toBe(48);
+    expect(loaded.chunks.some(c => c.scientific.doi === '')).toBe(true);
+    expect(loadScientificPilot({ ...pilot, localResearch: false }).chunks).toHaveLength(0);
+    const local = new RagService(db, { engine: 'typescript-c3', knowledgeDir: isolatedManuals, scientificPilot: pilot });
+    await local.build();
+    const hits = await local.search('sensor faults hydraulic machinery', 48, 'scientific');
+    const noDoi = hits.find(h => h.scientific?.doi === '')!;
+    expect(noDoi.citation).toContain(`Source ${noDoi.scientific!.source_id}`);
+    const { collectScientificEvidence, validateScientificClaims } = await import('../src/agent/multi-agent/scientific-evidence');
+    const evidence = collectScientificEvidence([noDoi], 'local-case');
+    expect(evidence.errors).toEqual([]);
+    const claims = JSON.stringify({ claims: [{ evidence_ref: evidence.evidence[0].reference, doi: '',
+      pdf_page: noDoi.location!.pdf_page, quote: noDoi.text.slice(0, 100), conclusion_type: 'research_background' }] });
+    expect(validateScientificClaims(claims, { caseId: 'local-case', evidence: evidence.evidence }).errors).toEqual([]);
+    expect(validateScientificClaims(claims, { caseId: 'other-case', evidence: evidence.evidence }).claims).toEqual([]);
+    const technical = await local.retrieveEvidence('hydraulic sensor', { purpose: 'asset_technical', component });
+    expect(technical.abstained).toBe(true);
+  });
+
+  it('rejects missing core metadata and changed provenance under local research policy', () => {
+    const pilot = localPilot('local-invalid');
+    const ledgerFile = path.join(pilot.sourceDir, 'ledger.json');
+    const ledger = read(ledgerFile);
+    const file = path.join(pilot.sourceDir, ledger[0].slug, 'manifest.json');
+    const manifest = read(file);
+    manifest.bibliography.authors = [];
+    write(file, manifest);
+    ledger[0].artifact_sha256['manifest.json'] = digest(fs.readFileSync(file));
+    write(ledgerFile, ledger);
+    const review = read(pilot.reviewFile);
+    review.source_ledger_sha256 = digest(fs.readFileSync(ledgerFile));
+    write(pilot.reviewFile, review);
+    const loaded = loadScientificPilot(pilot);
+    expect(loaded.report.quarantined.some(q => q.reason === 'CORE_SCIENTIFIC_METADATA_REQUIRED')).toBe(true);
+    expect(loaded.chunks.some(c => c.scientific.source_sha256 === ledger[0].sha256)).toBe(false);
+    fs.appendFileSync(path.join(pilot.sourceDir, ledger[1].slug, 'chunks.jsonl'), '\n');
+    expect(loadScientificPilot(pilot).report.quarantined.some(q => q.reason === 'ARTIFACT_INTEGRITY_MISMATCH')).toBe(true);
+  });
+
+  it('deduplicates local prose by content hash while retaining the original citation', () => {
+    const pilot = localPilot('local-content-dedup');
+    const ledgerFile = path.join(pilot.sourceDir, 'ledger.json');
+    const ledger = read(ledgerFile);
+    const review = read(pilot.reviewFile);
+    const doc = ledger[0];
+    const approval = review.documents[0];
+    const selected = approval.chunks.find((c: { decision: string }) => c.decision === 'include_narrative');
+    const file = path.join(pilot.sourceDir, doc.slug, 'chunks.jsonl');
+    const chunks = fs.readFileSync(file, 'utf8').trim().split('\n').map(line => JSON.parse(line));
+    const original = chunks.find(c => c.chunk_id === selected.chunk_id);
+    const id = `${original.chunk_id}:duplicate`;
+    chunks.push({ ...original, chunk_id: id });
+    approval.chunks.push({ ...selected, chunk_id: id });
+    doc.chunks++;
+    fs.writeFileSync(file, chunks.map(c => JSON.stringify(c)).join('\n') + '\n');
+    doc.artifact_sha256['chunks.jsonl'] = digest(fs.readFileSync(file));
+    write(ledgerFile, ledger);
+    review.source_ledger_sha256 = digest(fs.readFileSync(ledgerFile));
+    write(pilot.reviewFile, review);
+    const loaded = loadScientificPilot(pilot);
+    expect(loaded.report.indexed_chunks).toBe(48);
+    expect(loaded.report.duplicates_skipped).toBe(1);
+    expect(loaded.chunks.some(c => c.scientific.chunk_id === original.chunk_id)).toBe(true);
+    expect(loaded.chunks.some(c => c.scientific.chunk_id === id)).toBe(false);
+  });
+
   it('accounts for all 301 candidates; indexes only 48 narrative chunks with the actual C3 engine', () => {
     expect(rag.getEngineInfo().activeEngine).toBe('typescript-c3');
     const report = rag.getScientificPilotReport()!;

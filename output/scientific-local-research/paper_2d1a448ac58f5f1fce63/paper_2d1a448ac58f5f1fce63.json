@@ -1,0 +1,614 @@
+{
+  "scope": "general",
+  "manufacturer": "Not applicable: scientific research, not manufacturer documentation",
+  "publisher": "MDPI",
+  "source_host": "doi.org (resolver; original download host not established)",
+  "document_number": "10.3390/fluids9010014",
+  "revision": "Not stated: source identified by DOI or SHA-256",
+  "url": "https://doi.org/10.3390/fluids9010014",
+  "source_sha256": "c002bb8174f7675db2cce818ccf86aea5ed9117de5fd6c7b94e66cd4d942d9d0",
+  "rights_status": "local_research_unverified",
+  "applicability": [],
+  "locations": {
+    "1 PDF p. 1: Abstract (c002bb8174f7675d:p1:1:7296e8d0fa13)": {
+      "section": "1",
+      "pdf_page": 1,
+      "printed_page": "not detected; PDF p. 1"
+    },
+    "2 PDF p. 1: 1. Introduction (c002bb8174f7675d:p1:2:dcd54cf71c1a)": {
+      "section": "2",
+      "pdf_page": 1,
+      "printed_page": "not detected; PDF p. 1"
+    },
+    "3 PDF p. 1: 1. Introduction (c002bb8174f7675d:p1:3:dfbaa6a934d3)": {
+      "section": "3",
+      "pdf_page": 1,
+      "printed_page": "not detected; PDF p. 1"
+    },
+    "4 PDF p. 1: 1. Introduction (c002bb8174f7675d:p1:4:2fce9a2b2278)": {
+      "section": "4",
+      "pdf_page": 1,
+      "printed_page": "not detected; PDF p. 1"
+    },
+    "5 PDF p. 2: 1. Introduction (c002bb8174f7675d:p2:5:718cee5c0d52)": {
+      "section": "5",
+      "pdf_page": 2,
+      "printed_page": "2 of 18"
+    },
+    "6 PDF p. 2: 1. Introduction (c002bb8174f7675d:p2:6:a1232685a845)": {
+      "section": "6",
+      "pdf_page": 2,
+      "printed_page": "2 of 18"
+    },
+    "7 PDF p. 2: 1. Introduction (c002bb8174f7675d:p2:7:c4f50a477cb1)": {
+      "section": "7",
+      "pdf_page": 2,
+      "printed_page": "2 of 18"
+    },
+    "8 PDF p. 2: 1. Introduction (c002bb8174f7675d:p2:8:583803d12fc9)": {
+      "section": "8",
+      "pdf_page": 2,
+      "printed_page": "2 of 18"
+    },
+    "9 PDF p. 2: 1. Introduction (c002bb8174f7675d:p2:9:9ef3766a764b)": {
+      "section": "9",
+      "pdf_page": 2,
+      "printed_page": "2 of 18"
+    },
+    "10 PDF p. 3: 1. Introduction (c002bb8174f7675d:p3:10:b668468cff5a)": {
+      "section": "10",
+      "pdf_page": 3,
+      "printed_page": "3 of 18"
+    },
+    "11 PDF p. 3: 1. Introduction (c002bb8174f7675d:p3:11:31cb8d38c042)": {
+      "section": "11",
+      "pdf_page": 3,
+      "printed_page": "3 of 18"
+    },
+    "12 PDF p. 3: 2. Related Work and State of the Art (c002bb8174f7675d:p3:12:175ca329c92a)": {
+      "section": "12",
+      "pdf_page": 3,
+      "printed_page": "3 of 18"
+    },
+    "13 PDF p. 3: 2.1. Pump Design (c002bb8174f7675d:p3:13:3d58dc175e17)": {
+      "section": "13",
+      "pdf_page": 3,
+      "printed_page": "3 of 18"
+    },
+    "14 PDF p. 3: 2.1. Pump Design (c002bb8174f7675d:p3:14:3ae100d73679)": {
+      "section": "14",
+      "pdf_page": 3,
+      "printed_page": "3 of 18"
+    },
+    "15 PDF p. 3: 2.1. Pump Design (c002bb8174f7675d:p3:15:a1edf3619f2b)": {
+      "section": "15",
+      "pdf_page": 3,
+      "printed_page": "3 of 18"
+    },
+    "16 PDF p. 4: 2.1. Pump Design (c002bb8174f7675d:p4:16:b087dbfec17d)": {
+      "section": "16",
+      "pdf_page": 4,
+      "printed_page": "4 of 18"
+    },
+    "17 PDF p. 4: 2.1. Pump Design (c002bb8174f7675d:p4:17:d7612e3ac0c3)": {
+      "section": "17",
+      "pdf_page": 4,
+      "printed_page": "4 of 18"
+    },
+    "18 PDF p. 4: 2.1. Pump Design (c002bb8174f7675d:p4:18:b45f34c8ed84)": {
+      "section": "18",
+      "pdf_page": 4,
+      "printed_page": "4 of 18"
+    },
+    "19 PDF p. 4: 2.2. Operation Condition (c002bb8174f7675d:p4:19:8469aa46ce42)": {
+      "section": "19",
+      "pdf_page": 4,
+      "printed_page": "4 of 18"
+    },
+    "20 PDF p. 5: 2.2. Operation Condition (c002bb8174f7675d:p5:20:09ae156c50e4)": {
+      "section": "20",
+      "pdf_page": 5,
+      "printed_page": "5 of 18"
+    },
+    "21 PDF p. 5: 2.3. Wear (c002bb8174f7675d:p5:21:447348594ab8)": {
+      "section": "21",
+      "pdf_page": 5,
+      "printed_page": "5 of 18"
+    },
+    "22 PDF p. 5: 2.3.1. Friction (c002bb8174f7675d:p5:22:2970812293ab)": {
+      "section": "22",
+      "pdf_page": 5,
+      "printed_page": "5 of 18"
+    },
+    "23 PDF p. 5: 2.3.1. Friction (c002bb8174f7675d:p5:23:164aa642ab24)": {
+      "section": "23",
+      "pdf_page": 5,
+      "printed_page": "5 of 18"
+    },
+    "24 PDF p. 5: 2.3.1. Friction (c002bb8174f7675d:p5:24:5664087d8beb)": {
+      "section": "24",
+      "pdf_page": 5,
+      "printed_page": "5 of 18"
+    },
+    "25 PDF p. 5: 2.3.1. Friction (c002bb8174f7675d:p5:25:5ebc1be02eeb)": {
+      "section": "25",
+      "pdf_page": 5,
+      "printed_page": "5 of 18"
+    },
+    "26 PDF p. 5: 2.3.1. Friction (c002bb8174f7675d:p5:26:980b30a95172)": {
+      "section": "26",
+      "pdf_page": 5,
+      "printed_page": "5 of 18"
+    },
+    "27 PDF p. 5: 2.3.1. Friction (c002bb8174f7675d:p5:27:fbd39a37f020)": {
+      "section": "27",
+      "pdf_page": 5,
+      "printed_page": "5 of 18"
+    },
+    "28 PDF p. 5: 2.3.1. Friction (c002bb8174f7675d:p5:28:e6ad2363ee3d)": {
+      "section": "28",
+      "pdf_page": 5,
+      "printed_page": "5 of 18"
+    },
+    "29 PDF p. 6: 2.3.1. Friction (c002bb8174f7675d:p6:29:d0d79bc0ba33)": {
+      "section": "29",
+      "pdf_page": 6,
+      "printed_page": "6 of 18"
+    },
+    "30 PDF p. 6: 2.3.2. Overheating (c002bb8174f7675d:p6:30:39a26870be5c)": {
+      "section": "30",
+      "pdf_page": 6,
+      "printed_page": "6 of 18"
+    },
+    "31 PDF p. 6: 2.3.3. Oil Contamination (c002bb8174f7675d:p6:31:aaad50b335fd)": {
+      "section": "31",
+      "pdf_page": 6,
+      "printed_page": "6 of 18"
+    },
+    "32 PDF p. 6: 2.3.4. Cavitation (c002bb8174f7675d:p6:32:aaef5c663b5b)": {
+      "section": "32",
+      "pdf_page": 6,
+      "printed_page": "6 of 18"
+    },
+    "33 PDF p. 7: 2.3.4. Cavitation (c002bb8174f7675d:p7:33:72aec3138f6f)": {
+      "section": "33",
+      "pdf_page": 7,
+      "printed_page": "7 of 18"
+    },
+    "34 PDF p. 7: 2.3.4. Cavitation (c002bb8174f7675d:p7:34:88116abe821f)": {
+      "section": "34",
+      "pdf_page": 7,
+      "printed_page": "7 of 18"
+    },
+    "35 PDF p. 7: 3. Materials and Methods (c002bb8174f7675d:p7:35:c0d3c9266125)": {
+      "section": "35",
+      "pdf_page": 7,
+      "printed_page": "7 of 18"
+    },
+    "36 PDF p. 7: 3.1. Test Bench (c002bb8174f7675d:p7:36:139a9849827a)": {
+      "section": "36",
+      "pdf_page": 7,
+      "printed_page": "7 of 18"
+    },
+    "37 PDF p. 7: 3.1. Test Bench (c002bb8174f7675d:p7:37:58e8df1f2d88)": {
+      "section": "37",
+      "pdf_page": 7,
+      "printed_page": "7 of 18"
+    },
+    "38 PDF p. 7: 3.1. Test Bench (c002bb8174f7675d:p7:38:85211ca0e36d)": {
+      "section": "38",
+      "pdf_page": 7,
+      "printed_page": "7 of 18"
+    },
+    "39 PDF p. 7: 3.1. Test Bench (c002bb8174f7675d:p7:39:6f4f103523b5)": {
+      "section": "39",
+      "pdf_page": 7,
+      "printed_page": "7 of 18"
+    },
+    "40 PDF p. 7: 3.1. Test Bench (c002bb8174f7675d:p7:40:471b61c0936f)": {
+      "section": "40",
+      "pdf_page": 7,
+      "printed_page": "7 of 18"
+    },
+    "41 PDF p. 8: 3.1. Test Bench (c002bb8174f7675d:p8:41:bc8c41739354)": {
+      "section": "41",
+      "pdf_page": 8,
+      "printed_page": "8 of 18"
+    },
+    "42 PDF p. 8: 3.2. Test Cycles (c002bb8174f7675d:p8:42:67a40854b2bc)": {
+      "section": "42",
+      "pdf_page": 8,
+      "printed_page": "8 of 18"
+    },
+    "43 PDF p. 8: 3.2. Test Cycles (c002bb8174f7675d:p8:43:ff3e93ef4efb)": {
+      "section": "43",
+      "pdf_page": 8,
+      "printed_page": "8 of 18"
+    },
+    "44 PDF p. 8: 3.2. Test Cycles (c002bb8174f7675d:p8:44:ba947c43baf4)": {
+      "section": "44",
+      "pdf_page": 8,
+      "printed_page": "8 of 18"
+    },
+    "45 PDF p. 8: 3.2. Test Cycles (c002bb8174f7675d:p8:45:c0f5090b0436)": {
+      "section": "45",
+      "pdf_page": 8,
+      "printed_page": "8 of 18"
+    },
+    "46 PDF p. 9: 3.2. Test Cycles (c002bb8174f7675d:p9:46:05bb55fc10c1)": {
+      "section": "46",
+      "pdf_page": 9,
+      "printed_page": "9 of 18"
+    },
+    "47 PDF p. 9: 3.2. Test Cycles (c002bb8174f7675d:p9:47:b5382dd9801f)": {
+      "section": "47",
+      "pdf_page": 9,
+      "printed_page": "9 of 18"
+    },
+    "48 PDF p. 9: 4. Results (c002bb8174f7675d:p9:48:62142059f88d)": {
+      "section": "48",
+      "pdf_page": 9,
+      "printed_page": "9 of 18"
+    },
+    "49 PDF p. 9: 4.1. Load-Holding States Analysis (c002bb8174f7675d:p9:49:7e933da8d457)": {
+      "section": "49",
+      "pdf_page": 9,
+      "printed_page": "9 of 18"
+    },
+    "50 PDF p. 9: 4.1. Load-Holding States Analysis (c002bb8174f7675d:p9:50:829ffaa2f42a)": {
+      "section": "50",
+      "pdf_page": 9,
+      "printed_page": "9 of 18"
+    },
+    "51 PDF p. 9: 4.1. Load-Holding States Analysis (c002bb8174f7675d:p9:51:0864431c2165)": {
+      "section": "51",
+      "pdf_page": 9,
+      "printed_page": "9 of 18"
+    },
+    "52 PDF p. 9: 4.1. Load-Holding States Analysis (c002bb8174f7675d:p9:52:24a5f09738f2)": {
+      "section": "52",
+      "pdf_page": 9,
+      "printed_page": "9 of 18"
+    },
+    "53 PDF p. 9: 4.1. Load-Holding States Analysis (c002bb8174f7675d:p9:53:f4fe75645d0c)": {
+      "section": "53",
+      "pdf_page": 9,
+      "printed_page": "9 of 18"
+    },
+    "54 PDF p. 10: 4.1. Load-Holding States Analysis (c002bb8174f7675d:p10:54:41ccee1548d6)": {
+      "section": "54",
+      "pdf_page": 10,
+      "printed_page": "10 of 18"
+    },
+    "55 PDF p. 10: 4.1. Load-Holding States Analysis (c002bb8174f7675d:p10:55:65b6e91c4c50)": {
+      "section": "55",
+      "pdf_page": 10,
+      "printed_page": "10 of 18"
+    },
+    "56 PDF p. 10: 4.1. Load-Holding States Analysis (c002bb8174f7675d:p10:56:c9721902d1a1)": {
+      "section": "56",
+      "pdf_page": 10,
+      "printed_page": "10 of 18"
+    },
+    "57 PDF p. 10: 4.1. Load-Holding States Analysis (c002bb8174f7675d:p10:57:9320b8440fc0)": {
+      "section": "57",
+      "pdf_page": 10,
+      "printed_page": "10 of 18"
+    },
+    "58 PDF p. 10: 4.1. Load-Holding States Analysis (c002bb8174f7675d:p10:58:15d7fff78a9c)": {
+      "section": "58",
+      "pdf_page": 10,
+      "printed_page": "10 of 18"
+    },
+    "59 PDF p. 10: 4.1. Load-Holding States Analysis (c002bb8174f7675d:p10:59:f8cd90a83cf2)": {
+      "section": "59",
+      "pdf_page": 10,
+      "printed_page": "10 of 18"
+    },
+    "60 PDF p. 10: 4.1. Load-Holding States Analysis (c002bb8174f7675d:p10:60:84746815e0fc)": {
+      "section": "60",
+      "pdf_page": 10,
+      "printed_page": "10 of 18"
+    },
+    "61 PDF p. 10: 4.1. Load-Holding States Analysis (c002bb8174f7675d:p10:61:c7c7cac4db41)": {
+      "section": "61",
+      "pdf_page": 10,
+      "printed_page": "10 of 18"
+    },
+    "62 PDF p. 10: 4.1. Load-Holding States Analysis (c002bb8174f7675d:p10:62:c74bf07b9341)": {
+      "section": "62",
+      "pdf_page": 10,
+      "printed_page": "10 of 18"
+    },
+    "63 PDF p. 10: 4.1. Load-Holding States Analysis (c002bb8174f7675d:p10:63:78daf0c22be8)": {
+      "section": "63",
+      "pdf_page": 10,
+      "printed_page": "10 of 18"
+    },
+    "64 PDF p. 10: 4.1. Load-Holding States Analysis (c002bb8174f7675d:p10:64:d08174720d27)": {
+      "section": "64",
+      "pdf_page": 10,
+      "printed_page": "10 of 18"
+    },
+    "65 PDF p. 10: 4.1. Load-Holding States Analysis (c002bb8174f7675d:p10:65:d2bca9186054)": {
+      "section": "65",
+      "pdf_page": 10,
+      "printed_page": "10 of 18"
+    },
+    "66 PDF p. 10: 4.1. Load-Holding States Analysis (c002bb8174f7675d:p10:66:35b8429d3071)": {
+      "section": "66",
+      "pdf_page": 10,
+      "printed_page": "10 of 18"
+    },
+    "67 PDF p. 10: 4.1. Load-Holding States Analysis (c002bb8174f7675d:p10:67:d54425bf736f)": {
+      "section": "67",
+      "pdf_page": 10,
+      "printed_page": "10 of 18"
+    },
+    "68 PDF p. 10: 4.1. Load-Holding States Analysis (c002bb8174f7675d:p10:68:5b44ab714317)": {
+      "section": "68",
+      "pdf_page": 10,
+      "printed_page": "10 of 18"
+    },
+    "69 PDF p. 10: 4.1. Load-Holding States Analysis (c002bb8174f7675d:p10:69:c01218c5ae77)": {
+      "section": "69",
+      "pdf_page": 10,
+      "printed_page": "10 of 18"
+    },
+    "70 PDF p. 10: 4.1. Load-Holding States Analysis (c002bb8174f7675d:p10:70:8a9e184f2ea8)": {
+      "section": "70",
+      "pdf_page": 10,
+      "printed_page": "10 of 18"
+    },
+    "71 PDF p. 10: 4.1. Load-Holding States Analysis (c002bb8174f7675d:p10:71:37cdfab6e27c)": {
+      "section": "71",
+      "pdf_page": 10,
+      "printed_page": "10 of 18"
+    },
+    "72 PDF p. 11: 4.1. Load-Holding States Analysis (c002bb8174f7675d:p11:72:bf5bdd49a180)": {
+      "section": "72",
+      "pdf_page": 11,
+      "printed_page": "11 of 18"
+    },
+    "73 PDF p. 11: 4.1. Load-Holding States Analysis (c002bb8174f7675d:p11:73:beaec002865b)": {
+      "section": "73",
+      "pdf_page": 11,
+      "printed_page": "11 of 18"
+    },
+    "74 PDF p. 11: 4.1. Load-Holding States Analysis (c002bb8174f7675d:p11:74:be3d3392eb69)": {
+      "section": "74",
+      "pdf_page": 11,
+      "printed_page": "11 of 18"
+    },
+    "75 PDF p. 11: 4.1. Load-Holding States Analysis (c002bb8174f7675d:p11:75:146ae829d66d)": {
+      "section": "75",
+      "pdf_page": 11,
+      "printed_page": "11 of 18"
+    },
+    "76 PDF p. 11: 4.1. Load-Holding States Analysis (c002bb8174f7675d:p11:76:5fa8d641e056)": {
+      "section": "76",
+      "pdf_page": 11,
+      "printed_page": "11 of 18"
+    },
+    "77 PDF p. 11: 4.1. Load-Holding States Analysis (c002bb8174f7675d:p11:77:af0e5f485373)": {
+      "section": "77",
+      "pdf_page": 11,
+      "printed_page": "11 of 18"
+    },
+    "78 PDF p. 11: 4.1. Load-Holding States Analysis (c002bb8174f7675d:p11:78:50036f9788f0)": {
+      "section": "78",
+      "pdf_page": 11,
+      "printed_page": "11 of 18"
+    },
+    "79 PDF p. 11: 4.1. Load-Holding States Analysis (c002bb8174f7675d:p11:79:1cfac99849c7)": {
+      "section": "79",
+      "pdf_page": 11,
+      "printed_page": "11 of 18"
+    },
+    "80 PDF p. 11: 4.1. Load-Holding States Analysis (c002bb8174f7675d:p11:80:ba8f8802fc7a)": {
+      "section": "80",
+      "pdf_page": 11,
+      "printed_page": "11 of 18"
+    },
+    "81 PDF p. 11: 4.1. Load-Holding States Analysis (c002bb8174f7675d:p11:81:0d690b0c4d79)": {
+      "section": "81",
+      "pdf_page": 11,
+      "printed_page": "11 of 18"
+    },
+    "82 PDF p. 11: 4.1. Load-Holding States Analysis (c002bb8174f7675d:p11:82:f1d44936c746)": {
+      "section": "82",
+      "pdf_page": 11,
+      "printed_page": "11 of 18"
+    },
+    "83 PDF p. 12: 1. An increase in gap height between the cylinder block and valve plate; (c002bb8174f7675d:p12:83:46629808205f)": {
+      "section": "83",
+      "pdf_page": 12,
+      "printed_page": "12 of 18"
+    },
+    "84 PDF p. 12: 2. A shift in the changeover point; (c002bb8174f7675d:p12:84:3a7f32e1402b)": {
+      "section": "84",
+      "pdf_page": 12,
+      "printed_page": "12 of 18"
+    },
+    "85 PDF p. 12: 3. Blockage or leakage of one or more pistons. (c002bb8174f7675d:p12:85:36fb345efa20)": {
+      "section": "85",
+      "pdf_page": 12,
+      "printed_page": "12 of 18"
+    },
+    "86 PDF p. 12: 3. Blockage or leakage of one or more pistons. (c002bb8174f7675d:p12:86:8015df9009f5)": {
+      "section": "86",
+      "pdf_page": 12,
+      "printed_page": "12 of 18"
+    },
+    "87 PDF p. 12: 3. Blockage or leakage of one or more pistons. (c002bb8174f7675d:p12:87:4d202278f93c)": {
+      "section": "87",
+      "pdf_page": 12,
+      "printed_page": "12 of 18"
+    },
+    "88 PDF p. 12: 3. Blockage or leakage of one or more pistons. (c002bb8174f7675d:p12:88:86dcca201972)": {
+      "section": "88",
+      "pdf_page": 12,
+      "printed_page": "12 of 18"
+    },
+    "89 PDF p. 12: 3. Blockage or leakage of one or more pistons. (c002bb8174f7675d:p12:89:f4e3f9283704)": {
+      "section": "89",
+      "pdf_page": 12,
+      "printed_page": "12 of 18"
+    },
+    "90 PDF p. 13: 3. Blockage or leakage of one or more pistons. (c002bb8174f7675d:p13:90:5140c3761d6f)": {
+      "section": "90",
+      "pdf_page": 13,
+      "printed_page": "13 of 18"
+    },
+    "91 PDF p. 13: 4.2. Pressure Ripple Investigation (c002bb8174f7675d:p13:91:94e197f9f2a0)": {
+      "section": "91",
+      "pdf_page": 13,
+      "printed_page": "13 of 18"
+    },
+    "92 PDF p. 13: 4.2. Pressure Ripple Investigation (c002bb8174f7675d:p13:92:3d19e723298d)": {
+      "section": "92",
+      "pdf_page": 13,
+      "printed_page": "13 of 18"
+    },
+    "93 PDF p. 13: 4.2. Pressure Ripple Investigation (c002bb8174f7675d:p13:93:5bbf161e1719)": {
+      "section": "93",
+      "pdf_page": 13,
+      "printed_page": "13 of 18"
+    },
+    "94 PDF p. 13: 4.2. Pressure Ripple Investigation (c002bb8174f7675d:p13:94:5ddbe29ecd6d)": {
+      "section": "94",
+      "pdf_page": 13,
+      "printed_page": "13 of 18"
+    },
+    "95 PDF p. 13: 4.2. Pressure Ripple Investigation (c002bb8174f7675d:p13:95:e72284428254)": {
+      "section": "95",
+      "pdf_page": 13,
+      "printed_page": "13 of 18"
+    },
+    "96 PDF p. 13: 4.2. Pressure Ripple Investigation (c002bb8174f7675d:p13:96:b03cc473c2e5)": {
+      "section": "96",
+      "pdf_page": 13,
+      "printed_page": "13 of 18"
+    },
+    "97 PDF p. 13: 4.2. Pressure Ripple Investigation (c002bb8174f7675d:p13:97:d72507268067)": {
+      "section": "97",
+      "pdf_page": 13,
+      "printed_page": "13 of 18"
+    },
+    "98 PDF p. 14: 4.2. Pressure Ripple Investigation (c002bb8174f7675d:p14:98:5b6f86fbeb9b)": {
+      "section": "98",
+      "pdf_page": 14,
+      "printed_page": "14 of 18"
+    },
+    "99 PDF p. 14: 4.2. Pressure Ripple Investigation (c002bb8174f7675d:p14:99:0a99cd4bd9f4)": {
+      "section": "99",
+      "pdf_page": 14,
+      "printed_page": "14 of 18"
+    },
+    "100 PDF p. 14: 4.2. Pressure Ripple Investigation (c002bb8174f7675d:p14:100:4987ae689fdc)": {
+      "section": "100",
+      "pdf_page": 14,
+      "printed_page": "14 of 18"
+    },
+    "101 PDF p. 14: 4.2. Pressure Ripple Investigation (c002bb8174f7675d:p14:101:72c8d038c181)": {
+      "section": "101",
+      "pdf_page": 14,
+      "printed_page": "14 of 18"
+    },
+    "102 PDF p. 14: 4.2. Pressure Ripple Investigation (c002bb8174f7675d:p14:102:cb4913469f5f)": {
+      "section": "102",
+      "pdf_page": 14,
+      "printed_page": "14 of 18"
+    },
+    "103 PDF p. 14: 4.2. Pressure Ripple Investigation (c002bb8174f7675d:p14:103:d99cf6bdacb0)": {
+      "section": "103",
+      "pdf_page": 14,
+      "printed_page": "14 of 18"
+    },
+    "104 PDF p. 14: 4.3. Progressive Deterioration (c002bb8174f7675d:p14:104:81664d1a63b5)": {
+      "section": "104",
+      "pdf_page": 14,
+      "printed_page": "14 of 18"
+    },
+    "105 PDF p. 14: 4.3. Progressive Deterioration (c002bb8174f7675d:p14:105:01616c8c2db3)": {
+      "section": "105",
+      "pdf_page": 14,
+      "printed_page": "14 of 18"
+    },
+    "106 PDF p. 14: 4.3. Progressive Deterioration (c002bb8174f7675d:p14:106:8a998ee37269)": {
+      "section": "106",
+      "pdf_page": 14,
+      "printed_page": "14 of 18"
+    },
+    "107 PDF p. 15: 4.3. Progressive Deterioration (c002bb8174f7675d:p15:107:7b65afe12233)": {
+      "section": "107",
+      "pdf_page": 15,
+      "printed_page": "15 of 18"
+    },
+    "108 PDF p. 15: 4.3. Progressive Deterioration (c002bb8174f7675d:p15:108:8ff22f10ede8)": {
+      "section": "108",
+      "pdf_page": 15,
+      "printed_page": "15 of 18"
+    },
+    "109 PDF p. 15: 5. Discussion (c002bb8174f7675d:p15:109:57ef84cb2415)": {
+      "section": "109",
+      "pdf_page": 15,
+      "printed_page": "15 of 18"
+    },
+    "110 PDF p. 15: 5. Discussion (c002bb8174f7675d:p15:110:a52362c605da)": {
+      "section": "110",
+      "pdf_page": 15,
+      "printed_page": "15 of 18"
+    },
+    "111 PDF p. 15: 5. Discussion (c002bb8174f7675d:p15:111:32d0b267ac71)": {
+      "section": "111",
+      "pdf_page": 15,
+      "printed_page": "15 of 18"
+    },
+    "112 PDF p. 15: 5. Discussion (c002bb8174f7675d:p15:112:4d9bfb7f0553)": {
+      "section": "112",
+      "pdf_page": 15,
+      "printed_page": "15 of 18"
+    },
+    "113 PDF p. 16: 5. Discussion (c002bb8174f7675d:p16:113:5258b2e8eb67)": {
+      "section": "113",
+      "pdf_page": 16,
+      "printed_page": "16 of 18"
+    },
+    "114 PDF p. 16: 5. Discussion (c002bb8174f7675d:p16:114:a381069adbf1)": {
+      "section": "114",
+      "pdf_page": 16,
+      "printed_page": "16 of 18"
+    },
+    "115 PDF p. 16: 5. Discussion (c002bb8174f7675d:p16:115:0d1b37117bda)": {
+      "section": "115",
+      "pdf_page": 16,
+      "printed_page": "16 of 18"
+    },
+    "116 PDF p. 16: 5. Discussion (c002bb8174f7675d:p16:116:ebcb97a565b3)": {
+      "section": "116",
+      "pdf_page": 16,
+      "printed_page": "16 of 18"
+    }
+  },
+  "bibliography": {
+    "doi": "10.3390/fluids9010014",
+    "source_id": "sha256:c002bb8174f7675db2cce818ccf86aea5ed9117de5fd6c7b94e66cd4d942d9d0",
+    "title": "Degradation Identification of an EHA Piston Pump by Analysis of Load-Holding States",
+    "authors": [
+      "Yannick Duensing",
+      "Amos Merkel",
+      "Katharina Schmitz"
+    ],
+    "year": 2024,
+    "publisher": "MDPI",
+    "venue": "Not established",
+    "license": "CC-BY-4.0",
+    "registry_endpoint": "",
+    "verified_at": "2026-12-22T07:19:47.960566+00:00",
+    "acceptance_policy": "local_research",
+    "verification_scope": "Audit core metadata matched to local PDF; license and registry not evaluated"
+  },
+  "modification_notice": "Front matter, reference section and trailing matter, repeated margins and extraction noise removed; whitespace/Unicode normalized; page-bounded chunks. Not technical approval.",
+  "content_type": "local_research_source_text"
+}

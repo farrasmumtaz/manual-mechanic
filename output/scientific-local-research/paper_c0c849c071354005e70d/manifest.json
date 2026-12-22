@@ -1,0 +1,2338 @@
+{
+  "slug": "paper_c0c849c071354005e70d",
+  "title": "Monitoring the Conditions of Hydraulic Oil with Integrated Oil Sensors in Construction Equipment",
+  "scope": "general",
+  "manufacturer": "Not applicable: scientific research, not manufacturer documentation",
+  "publisher": "MDPI",
+  "source_host": "doi.org (resolver; original download host not established)",
+  "document_number": "10.3390/lubricants10110278",
+  "revision": "Not stated: source identified by DOI or SHA-256",
+  "url": "https://doi.org/10.3390/lubricants10110278",
+  "source_sha256": "67059069b2ffb9569c16c16013df84ae05a604428d3e115d22ed56204fb02f10",
+  "rights_status": "local_research_unverified",
+  "applicability": [],
+  "bibliography": {
+    "doi": "10.3390/lubricants10110278",
+    "source_id": "sha256:67059069b2ffb9569c16c16013df84ae05a604428d3e115d22ed56204fb02f10",
+    "title": "Monitoring the Conditions of Hydraulic Oil with Integrated Oil Sensors in Construction Equipment",
+    "authors": [
+      "Sung-Ho Hong",
+      "Hong-Gyu Jeon"
+    ],
+    "year": 2022,
+    "publisher": "MDPI",
+    "venue": "Lubricants",
+    "license": "CC-BY-4.0",
+    "registry_endpoint": "",
+    "verified_at": "2026-12-22T07:19:23.664039+00:00",
+    "acceptance_policy": "local_research",
+    "verification_scope": "Audit core metadata matched to local PDF; license and registry not evaluated"
+  },
+  "content_type": "local_research_source_text",
+  "modification_notice": "Front matter, reference section and trailing matter, repeated margins and extraction noise removed; whitespace/Unicode normalized; page-bounded chunks. Not technical approval.",
+  "sections": [
+    {
+      "section": "1",
+      "heading": "PDF p. 1: Abstract (67059069b2ffb956:p1:1:dae967f3dade)",
+      "pdf_page": 1,
+      "printed_page": "not detected; PDF p. 1",
+      "summary": "Abstract: Maintenance and reliability are crucial aspects for operating construction equipment in harsh environmental conditions. One of the methods used to improve the maintenance and reliability of construction equipment is oil diagnosis. In this study, monitoring of conditions was performed through the use of an integrated oil sensor for hydraulic oil in construction equipment. Hydraulic oil in construction equipment is polluted by various materials such as moisture and dust. Therefore, the present work investigated the change in the state of hydraulic oil caused by the presence of major pollutants in construction equipment. The degree of contamination of the hydraulic oil was evaluated using an integrated oil sensor that could measure absolute viscosity, density, temperature and dielectric constant. It is difficult to determine the influence of each pollutant source on hydraulic oil. Therefore, a simple experimental device and diagnostic program were constructed to effectively measure variations in the properties of hydraulic oil caused by each contaminant source. In particular, the focus was on the dielectric constant and examination of its usefulness. In addition to testing various contaminant conditions in the laboratory, varnish-contaminated lubricants used in actual construction equipment were verified. The results showed little change in the dielectric constant when introducing dust and improper lubricants. However, the dielectric constant was affected by the"
+    },
+    {
+      "section": "2",
+      "heading": "PDF p. 1: Abstract (67059069b2ffb956:p1:2:f3d710641119)",
+      "pdf_page": 1,
+      "printed_page": "not detected; PDF p. 1",
+      "summary": "incorporation of water and the generation of varnish, which led to evident variations. In particular, a direct correlation was found between varnish contamination and the dielectric constant measured by the oil sensor, and the cause was explained based on the results of elemental component analysis. Therefore, measuring absolute viscosity, density, and temperature when monitoring the condition of hydraulic oil in construction equipment can provide useful information regarding lubricant and machine condition; however, the dielectric constant is most useful in detecting moisture incorporation and varnish contamination caused by oil deterioration. Keywords: condition monitoring; construction equipment; dielectric constant; hydraulic oil; integrated oil sensor"
+    },
+    {
+      "section": "3",
+      "heading": "PDF p. 1: 1. Introduction (67059069b2ffb956:p1:3:3a618868d701)",
+      "pdf_page": 1,
+      "printed_page": "not detected; PDF p. 1",
+      "summary": "1. Introduction Construction machinery is extensively used both in civil engineering works and in construction sites, such as house construction and factory construction. Construction equipment used in the construction industry makes an important contribution to both productivity and efficiency [ 1]. Previous studies on construction equipment have been conducted in various ways, so there has been no systematic classification. Regarding future research directions, it is predicted that a machine maintenance strategy that can replace parts in real time using a more complex predictive model than before will be developed. Moreover, research on automated construction equipment is expected to proceed due to the advantages of unmanned machines. It is also predicted that nanotechnology and con- vergence technologies will contribute to the development of construction machinery [2–4]. Most construction equipment requires more energy to operate than industrial equipment, Lubricants 2022, 10, 278. https://doi.org/10.3390/lubricants10110278 https://www.mdpi.com/journal/lubricants"
+    },
+    {
+      "section": "4",
+      "heading": "PDF p. 2: 1. Introduction (67059069b2ffb956:p2:4:a2946bd4dd7c)",
+      "pdf_page": 2,
+      "printed_page": "2 of 20",
+      "summary": "so many researchers and manufacturers have to think hard about how hydraulic oil can contribute to energy efficiency and how to properly manage the oil. The amount of hy- draulic oil used exceeds the amounts of engine oil and gear oil. Hydraulic oil has critical functions such as power transmission, maintaining pressure, transferring heat, preventing wear and corrosion, etc. Therefore, it is very important to monitor the maintenance and condition of hydraulic oil. The related research field is machine condition monitoring. Machine condition monitoring is a field that contributes to improving machine reliabil- ity by diagnosing machine faults or failures based on data and information measured using various sensors and measuring devices. Machine condition monitoring prevents machine failures and enhances the level of maintenance of the mechanical system. In diagnosing the machine condition, compliance monitoring, which diagnoses the machine condition based on reference values of physical quantities such as pressure or temperature, and structure integrity monitoring, which involves diagnosing the machine condition by measuring the stress and strain of the structure using a strain gauge, have been widely used in the past. At present, in addition to these methods, machine state diagnosis using vibration and noise, using thermography, using non-destructive techniques such as ultrasound, and"
+    },
+    {
+      "section": "5",
+      "heading": "PDF p. 2: 1. Introduction (67059069b2ffb956:p2:5:e0ec58bb2b48)",
+      "pdf_page": 2,
+      "printed_page": "2 of 20",
+      "summary": "using lubricant and wear particle analysis are all widely used, as shown in Figure 1 [5,6]."
+    },
+    {
+      "section": "6",
+      "heading": "PDF p. 2: 1. Introduction (67059069b2ffb956:p2:6:8c76af2b7c9d)",
+      "pdf_page": 2,
+      "printed_page": "2 of 20",
+      "summary": "Lubricants 2022 , 10 , x FOR PEER REVIEW 3 of 22"
+    },
+    {
+      "section": "7",
+      "heading": "PDF p. 2: 1. Introduction (67059069b2ffb956:p2:7:472e718222ad)",
+      "pdf_page": 2,
+      "printed_page": "2 of 20",
+      "summary": "Figure 1. Types of machine condition monitoring."
+    },
+    {
+      "section": "8",
+      "heading": "PDF p. 2: 1. Introduction (67059069b2ffb956:p2:8:adc823dd73d0)",
+      "pdf_page": 2,
+      "printed_page": "2 of 20",
+      "summary": "Figure 2. Methods of lubricant analysis."
+    },
+    {
+      "section": "9",
+      "heading": "PDF p. 2: 1. Introduction (67059069b2ffb956:p2:9:91ed6c537581)",
+      "pdf_page": 2,
+      "printed_page": "2 of 20",
+      "summary": "In terms of condition monitoring technologies, Figu re 3 shows the market shares in 2021 for vibration monitoring, thermography, oil ana lysis, corrosion monitoring, ultra- sound emission monitoring, and others. Vibration mo nitoring still holds the largest mar- ket share with roughly 32%. Compared with the past, the market shares of oil analysis, thermography, and ultrasound fields are growing in the field of machine condition mon- itoring [9]. In the near future, it is expected tha t the market share of oil analysis will ex- pand further due to the continued development of oil sensors and diagnostic algorithms."
+    },
+    {
+      "section": "10",
+      "heading": "PDF p. 2: 1. Introduction (67059069b2ffb956:p2:10:860ace6a8161)",
+      "pdf_page": 2,
+      "printed_page": "2 of 20",
+      "summary": "Figure 3. Machine condition monitoring market share in 2021 [9]."
+    },
+    {
+      "section": "11",
+      "heading": "PDF p. 2: 1. Introduction (67059069b2ffb956:p2:11:472e718222ad)",
+      "pdf_page": 2,
+      "printed_page": "2 of 20",
+      "summary": "Figure 1. Types of machine condition monitoring."
+    },
+    {
+      "section": "12",
+      "heading": "PDF p. 2: 1. Introduction (67059069b2ffb956:p2:12:4891ecf90c29)",
+      "pdf_page": 2,
+      "printed_page": "2 of 20",
+      "summary": "Diagnosis of the machine condition through lubricant analysis has been tested in various fields. It is applied not only for monitoring the condition of important machine parts, such as engines and gearboxes in automobiles, high speed-trains, and military machines such as tanks and armored vehicles, but also in construction equipment, marine engines, and chemical or power plants. It is also widely applied in wind turbines and aircrafts [7]."
+    },
+    {
+      "section": "13",
+      "heading": "PDF p. 2: 1. Introduction (67059069b2ffb956:p2:13:0d9ee5e81a6d)",
+      "pdf_page": 2,
+      "printed_page": "2 of 20",
+      "summary": "The methods used to analyze lubricant in a mechanical system are shown in Figure 2."
+    },
+    {
+      "section": "14",
+      "heading": "PDF p. 2: 1. Introduction (67059069b2ffb956:p2:14:056b88063491)",
+      "pdf_page": 2,
+      "printed_page": "2 of 20",
+      "summary": "These can be broadly divided into three methods: analyzing lubricant through oil sampling is called the off-line method, analyzing directly where the main flow occurs is called the in- line method, and the third method, the on-line method, utilizes a detour (by-pass) without affecting the main flow or operation and performance in a representative spot. The biggest disadvantage of analyzing lubricant via the off-line method is that real-time analysis is not possible. To compensate for this, an on-line method based on a lubricant sensor is typically applied. Compared to the off-line method, the on-line method can reduce human error such as contamination in the oil sampling process, and can also prevent major failure by enabling the early detection of wear particles through wear particle sensors. Moreover, there are low maintenance costs and there is no need for professional skills to analyze or control for measurement. Due to these advantages, the on-line method using a lubricant sensor is preferred over the off-line method [8]."
+    },
+    {
+      "section": "15",
+      "heading": "PDF p. 3: 1. Introduction (67059069b2ffb956:p3:15:8c76af2b7c9d)",
+      "pdf_page": 3,
+      "printed_page": "3 of 20",
+      "summary": "Lubricants 2022 , 10 , x FOR PEER REVIEW 3 of 22"
+    },
+    {
+      "section": "16",
+      "heading": "PDF p. 3: 1. Introduction (67059069b2ffb956:p3:16:472e718222ad)",
+      "pdf_page": 3,
+      "printed_page": "3 of 20",
+      "summary": "Figure 1. Types of machine condition monitoring."
+    },
+    {
+      "section": "17",
+      "heading": "PDF p. 3: 1. Introduction (67059069b2ffb956:p3:17:adc823dd73d0)",
+      "pdf_page": 3,
+      "printed_page": "3 of 20",
+      "summary": "Figure 2. Methods of lubricant analysis."
+    },
+    {
+      "section": "18",
+      "heading": "PDF p. 3: 1. Introduction (67059069b2ffb956:p3:18:91ed6c537581)",
+      "pdf_page": 3,
+      "printed_page": "3 of 20",
+      "summary": "In terms of condition monitoring technologies, Figu re 3 shows the market shares in 2021 for vibration monitoring, thermography, oil ana lysis, corrosion monitoring, ultra- sound emission monitoring, and others. Vibration mo nitoring still holds the largest mar- ket share with roughly 32%. Compared with the past, the market shares of oil analysis, thermography, and ultrasound fields are growing in the field of machine condition mon- itoring [9]. In the near future, it is expected tha t the market share of oil analysis will ex- pand further due to the continued development of oil sensors and diagnostic algorithms."
+    },
+    {
+      "section": "19",
+      "heading": "PDF p. 3: 1. Introduction (67059069b2ffb956:p3:19:860ace6a8161)",
+      "pdf_page": 3,
+      "printed_page": "3 of 20",
+      "summary": "Figure 3. Machine condition monitoring market share in 2021 [9]."
+    },
+    {
+      "section": "20",
+      "heading": "PDF p. 3: 1. Introduction (67059069b2ffb956:p3:20:adc823dd73d0)",
+      "pdf_page": 3,
+      "printed_page": "3 of 20",
+      "summary": "Figure 2. Methods of lubricant analysis."
+    },
+    {
+      "section": "21",
+      "heading": "PDF p. 3: 1. Introduction (67059069b2ffb956:p3:21:239d76eeabd5)",
+      "pdf_page": 3,
+      "printed_page": "3 of 20",
+      "summary": "In terms of condition monitoring technologies, Figure 3 shows the market shares in"
+    },
+    {
+      "section": "22",
+      "heading": "PDF p. 3: 1. Introduction (67059069b2ffb956:p3:22:73c5645406d0)",
+      "pdf_page": 3,
+      "printed_page": "3 of 20",
+      "summary": "2021 for vibration monitoring, thermography, oil analysis, corrosion monitoring, ultrasound emission monitoring, and others. Vibration monitoring still holds the largest market share with roughly 32%. Compared with the past, the market shares of oil analysis, thermography, and ultrasound fields are growing in the field of machine condition monitoring [ 9]. In the near future, it is expected that the market share of oil analysis will expand further due to the continued development of oil sensors and diagnostic algorithms."
+    },
+    {
+      "section": "23",
+      "heading": "PDF p. 3: 1. Introduction (67059069b2ffb956:p3:23:8c76af2b7c9d)",
+      "pdf_page": 3,
+      "printed_page": "3 of 20",
+      "summary": "Lubricants 2022 , 10 , x FOR PEER REVIEW 3 of 22"
+    },
+    {
+      "section": "24",
+      "heading": "PDF p. 3: 1. Introduction (67059069b2ffb956:p3:24:472e718222ad)",
+      "pdf_page": 3,
+      "printed_page": "3 of 20",
+      "summary": "Figure 1. Types of machine condition monitoring."
+    },
+    {
+      "section": "25",
+      "heading": "PDF p. 3: 1. Introduction (67059069b2ffb956:p3:25:adc823dd73d0)",
+      "pdf_page": 3,
+      "printed_page": "3 of 20",
+      "summary": "Figure 2. Methods of lubricant analysis."
+    },
+    {
+      "section": "26",
+      "heading": "PDF p. 3: 1. Introduction (67059069b2ffb956:p3:26:91ed6c537581)",
+      "pdf_page": 3,
+      "printed_page": "3 of 20",
+      "summary": "In terms of condition monitoring technologies, Figu re 3 shows the market shares in 2021 for vibration monitoring, thermography, oil ana lysis, corrosion monitoring, ultra- sound emission monitoring, and others. Vibration mo nitoring still holds the largest mar- ket share with roughly 32%. Compared with the past, the market shares of oil analysis, thermography, and ultrasound fields are growing in the field of machine condition mon- itoring [9]. In the near future, it is expected tha t the market share of oil analysis will ex- pand further due to the continued development of oil sensors and diagnostic algorithms."
+    },
+    {
+      "section": "27",
+      "heading": "PDF p. 3: 1. Introduction (67059069b2ffb956:p3:27:860ace6a8161)",
+      "pdf_page": 3,
+      "printed_page": "3 of 20",
+      "summary": "Figure 3. Machine condition monitoring market share in 2021 [9]."
+    },
+    {
+      "section": "28",
+      "heading": "PDF p. 3: 1. Introduction (67059069b2ffb956:p3:28:860ace6a8161)",
+      "pdf_page": 3,
+      "printed_page": "3 of 20",
+      "summary": "Figure 3. Machine condition monitoring market share in 2021 [9]."
+    },
+    {
+      "section": "29",
+      "heading": "PDF p. 3: 1. Introduction (67059069b2ffb956:p3:29:e9476674eb98)",
+      "pdf_page": 3,
+      "printed_page": "3 of 20",
+      "summary": "Lubricant sensors are used to measure various properties of lubricant, such as viscosity, density, water content, etc. A sensor is used to measure viscosity, which is the most basic property of lubricant. The main methods used by a lubricant sensor to measure"
+    },
+    {
+      "section": "30",
+      "heading": "PDF p. 3: 1. Introduction (67059069b2ffb956:p3:30:368a142d5480)",
+      "pdf_page": 3,
+      "printed_page": "3 of 20",
+      "summary": "viscosity are displacement [10], acoustic wave [11,12] and vibration [13–15] methods. The"
+    },
+    {
+      "section": "31",
+      "heading": "PDF p. 3: 1. Introduction (67059069b2ffb956:p3:31:b5af17cb5e0d)",
+      "pdf_page": 3,
+      "printed_page": "3 of 20",
+      "summary": "displacement method measures viscosity by measuring the time it takes for a ferromagnetic piston to move in a small channel with electromagnetic coils installed above and below it. The acoustic wave method measures viscosity through a resonance frequency shift with a piezoelectric material and a quartz membrane. The vibration method measures viscosity by checking the variation in the frequency or amplitude of resonance depending on viscosity [16]. In addition to the viscosity sensor, a wear particle sensor is typically used. Wear particle sensors mainly utilize a method using capacitance and inductance [17–24],"
+    },
+    {
+      "section": "32",
+      "heading": "PDF p. 3: 1. Introduction (67059069b2ffb956:p3:32:118c3a36fe1f)",
+      "pdf_page": 3,
+      "printed_page": "3 of 20",
+      "summary": "an acoustic method using an ultrasonic transducer [25,26], a method using optics [27–29],"
+    },
+    {
+      "section": "33",
+      "heading": "PDF p. 3: 1. Introduction (67059069b2ffb956:p3:33:e2cf3d2f7c1d)",
+      "pdf_page": 3,
+      "printed_page": "3 of 20",
+      "summary": "or a method using a permanent magnet and an inductance together [16]. Sensors for measuring moisture content [ 30], sensors for measuring acid number (AN) and base number (BN) [ 31,32], aeration sensors [ 33], and contamination sensors have been developed and used in industrial fields. Moreover, studies have examined the dielectric constant and electrical conductivity methods used to determine the properties of lubricants [34–38]. By measuring the dielectric constant or electrical conductivity, variations in other properties can also be estimated; that is, the tendencies of change are similar between the dielectric constant and AN, and therefore any change in AN can be inferred by measuring"
+    },
+    {
+      "section": "34",
+      "heading": "PDF p. 3: 1. Introduction (67059069b2ffb956:p3:34:451116013002)",
+      "pdf_page": 3,
+      "printed_page": "3 of 20",
+      "summary": "the dielectric constant, as shown in Figure 4."
+    },
+    {
+      "section": "35",
+      "heading": "PDF p. 4: 1. Introduction (67059069b2ffb956:p4:35:eccc14ba4074)",
+      "pdf_page": 4,
+      "printed_page": "4 of 20",
+      "summary": "Lubricants 2022 , 10 , x FOR PEER REVIEW 4 of 22"
+    },
+    {
+      "section": "36",
+      "heading": "PDF p. 4: 1. Introduction (67059069b2ffb956:p4:36:001b3a7388db)",
+      "pdf_page": 4,
+      "printed_page": "4 of 20",
+      "summary": "Lubricant sensors are used to measure various proper ties of lubricant, such as vis- cosity, density, water content, etc. A sensor is used to measure viscosity, which is the most basic property of lubricant. The main methods used by a lubricant sensor to measure vis-"
+    },
+    {
+      "section": "37",
+      "heading": "PDF p. 4: 1. Introduction (67059069b2ffb956:p4:37:88f3ac1c73e8)",
+      "pdf_page": 4,
+      "printed_page": "4 of 20",
+      "summary": "cosity are displacement [10], acoustic wave [11,12] and vibration [13–15] methods. The"
+    },
+    {
+      "section": "38",
+      "heading": "PDF p. 4: 1. Introduction (67059069b2ffb956:p4:38:6e7f2be64277)",
+      "pdf_page": 4,
+      "printed_page": "4 of 20",
+      "summary": "displacement method measures viscosity by measuring the time it takes for a ferromag- netic piston to move in a small channel with electro magnetic coils installed above and below it. The acoustic wave method measures viscosity through a resonance frequency shift with a piezoelectric material and a quartz me mbrane. The vibration method measures viscosity by checking the variation in the fr equency or amplitude of resonance depending on viscosity [16]. In addition to the vis cosity sensor, a wear particle sensor is typically used. Wear particle sensors mainly utiliz e a method using capacitance and in-"
+    },
+    {
+      "section": "39",
+      "heading": "PDF p. 4: 1. Introduction (67059069b2ffb956:p4:39:ea20c730852d)",
+      "pdf_page": 4,
+      "printed_page": "4 of 20",
+      "summary": "ductance [17–24], an acoustic method using an ultra sonic transducer [25,26], a method"
+    },
+    {
+      "section": "40",
+      "heading": "PDF p. 4: 1. Introduction (67059069b2ffb956:p4:40:195de0be963e)",
+      "pdf_page": 4,
+      "printed_page": "4 of 20",
+      "summary": "using optics [27–29], or a method using a permanent magnet and an inductance together [16]. Sensors for measuring moisture content [30], sensor s for measuring acid number (AN) and base number (BN) [31,32], aeration sensors [33], and contamination sensors have been developed and used in industrial fields. Moreo ver, studies have examined the die- lectric constant and electrical conductivity methods used to determine the properties of lubricants [34–38]. By measuring the dielectric constant or electrical conductivity, variations in other properties can also be estimated; that is, the tendencies of change are similar between the dielectric constant and AN, and therefore any change in AN can be inferred by measuring"
+    },
+    {
+      "section": "41",
+      "heading": "PDF p. 4: 1. Introduction (67059069b2ffb956:p4:41:451116013002)",
+      "pdf_page": 4,
+      "printed_page": "4 of 20",
+      "summary": "the dielectric constant, as shown in Figure 4."
+    },
+    {
+      "section": "42",
+      "heading": "PDF p. 4: 1. Introduction (67059069b2ffb956:p4:42:a22ab19a1b2d)",
+      "pdf_page": 4,
+      "printed_page": "4 of 20",
+      "summary": "Figure 4. Interrelation of dielectric constant and AN over time [35]."
+    },
+    {
+      "section": "43",
+      "heading": "PDF p. 4: 1. Introduction (67059069b2ffb956:p4:43:c74e509c6023)",
+      "pdf_page": 4,
+      "printed_page": "4 of 20",
+      "summary": "The contamination and deterioration of lubricants h ave complex causes, rather than being caused by one type of pollutant. Therefore, to diagnose the condition of a lubricant or machine, it is necessary to evaluate various physi cal properties. As a result, it is desir- able to use an integrated sensor that can simultaneously measure several properties. With the development of MEMS or sensor manufacturing tech nologies, the reliability and cost of integrated sensors have improved compared to past t echnologies [5]. The complex structure of construction equipment leads to various fault sources, and to predict fault occurrence, condition monitoring s ystems need to have various sensors installed to accurately diagnose the health of cons truction machinery [39]. It is common for hydraulic or mechanical transmission failures t o be caused by oil contamination, and oil contamination is responsible for 70% of failures in hydraulic systems [40]. Past systems mainly monitored the pressure, viscosity and tempera ture of hydraulic oil, but various other properties of lubricants are now monitored through oil sensors to diagnose the con-"
+    },
+    {
+      "section": "44",
+      "heading": "PDF p. 4: 1. Introduction (67059069b2ffb956:p4:44:a22ab19a1b2d)",
+      "pdf_page": 4,
+      "printed_page": "4 of 20",
+      "summary": "Figure 4. Interrelation of dielectric constant and AN over time [35]."
+    },
+    {
+      "section": "45",
+      "heading": "PDF p. 4: 1. Introduction (67059069b2ffb956:p4:45:c13f58ac574c)",
+      "pdf_page": 4,
+      "printed_page": "4 of 20",
+      "summary": "The contamination and deterioration of lubricants have complex causes, rather than being caused by one type of pollutant. Therefore, to diagnose the condition of a lubricant or machine, it is necessary to evaluate various physical properties. As a result, it is desirable to use an integrated sensor that can simultaneously measure several properties. With the development of MEMS or sensor manufacturing technologies, the reliability and cost of integrated sensors have improved compared to past technologies [5]. The complex structure of construction equipment leads to various fault sources, and to predict fault occurrence, condition monitoring systems need to have various sensors installed to accurately diagnose the health of construction machinery [39]. It is common for hydraulic or mechanical transmission failures to be caused by oil contamination, and oil contamination is responsible for 70% of failures in hydraulic systems [40]. Past systems mainly monitored the pressure, viscosity and temperature of hydraulic oil, but various other properties of lubricants are now monitored through oil sensors to diagnose the condition. In Hitachi systems, not only is a pollution level sensor installed but also an integrated oil sensor (TE FPS 2000) to diagnose the condition of hydraulic oil [41,42]. Moreover, machine learning and artificial intelligence approaches have also been used for condition monitoring with oil analysis [43]."
+    },
+    {
+      "section": "46",
+      "heading": "PDF p. 4: 1. Introduction (67059069b2ffb956:p4:46:559a958c0181)",
+      "pdf_page": 4,
+      "printed_page": "4 of 20",
+      "summary": "As mentioned above, oil diagnosis plays a very important role in achieving good main- tenance of construction equipment. To diagnose the condition of hydraulic oil using an oil sensor, some basic knowledge is needed to determine the main property or reference value for the diagnostic standard. Although the results of a field test provide useful information, it is difficult to create a guideline for diagnosing the condition of hydraulic oil because of the results of various contamination sources. In other words, it is difficult to determine the standard value or guideline for condition diagnosis when measuring hydraulic oil that has been affected by various pollutants. It is more efficient to classify the pollutant sources in a laboratory setting through a simple experimental device. This paper presents guidelines for diagnosing the condition of hydraulic oil using an existing integrated oil sensor. Using a simple experimental device with a monitoring program, variations in properties according to temperature were investigated for several contamination conditions of hydraulic oil. In particular, for construction equipment, the results effectively show a direct relationship between varnish contamination and the dielectric constant of hydraulic oil when using an oil sensor that can measure the dielectric constant via a simple experimental device."
+    },
+    {
+      "section": "47",
+      "heading": "PDF p. 4: 2. Integrated Oil Sensor and Experimental Device (67059069b2ffb956:p4:47:db39cacb9416)",
+      "pdf_page": 4,
+      "printed_page": "4 of 20",
+      "summary": "2. Integrated Oil Sensor and Experimental Device In this study, an integrated oil sensor (TE FPS 2000) was used for diagnosing the con-"
+    },
+    {
+      "section": "48",
+      "heading": "PDF p. 4: 2. Integrated Oil Sensor and Experimental Device (67059069b2ffb956:p4:48:74beb19f0272)",
+      "pdf_page": 4,
+      "printed_page": "4 of 20",
+      "summary": "dition of hydraulic oil in construction equipment, as shown in Figure 5. The measurement"
+    },
+    {
+      "section": "49",
+      "heading": "PDF p. 4: 2. Integrated Oil Sensor and Experimental Device (67059069b2ffb956:p4:49:da5e6e1d38c3)",
+      "pdf_page": 4,
+      "printed_page": "4 of 20",
+      "summary": "parameters, measurement range, and accuracy of this sensor are listed in Table 1. This"
+    },
+    {
+      "section": "50",
+      "heading": "PDF p. 4: 2. Integrated Oil Sensor and Experimental Device (67059069b2ffb956:p4:50:42b383f4f326)",
+      "pdf_page": 4,
+      "printed_page": "4 of 20",
+      "summary": "sensor is based on a tuning fork flexural resonator. The resonator is made of quartz, a piezoelectric material that is capable of deformation upon the application of a voltage and reciprocal electrical polarization under mechanical stress. The two tines of the fork"
+    },
+    {
+      "section": "51",
+      "heading": "PDF p. 5: 2. Integrated Oil Sensor and Experimental Device (67059069b2ffb956:p5:51:9f21245eff28)",
+      "pdf_page": 5,
+      "printed_page": "5 of 20",
+      "summary": "oscillate and generate a response indicative of the physicochemical and electrical properties of the lubricant in which the sensor is immersed. The application of a sinusoidal excitation voltage to the tuning fork’s thin electrodes causes mechanical stress and periodic elastic deformation. This vibration produces a corresponding current through the electrodes. The impedance of the system can be measured based on the ratio of the excitation voltage to the induced current. This process is dependent on the excitation frequency, the elastic properties of the piezoelectric material, and the properties of the fluid [44]. Moreover, this sensor can be used under pressure conditions of up to 25 bar. It is impossible to conduct measurements where there is no flow of fluid. Therefore, it is difficult to diagnose oil condition when the machine is stopped or stagnant."
+    },
+    {
+      "section": "52",
+      "heading": "PDF p. 5: 2. Integrated Oil Sensor and Experimental Device (67059069b2ffb956:p5:52:9b2bb3e437ba)",
+      "pdf_page": 5,
+      "printed_page": "5 of 20",
+      "summary": "Lubricants 2022 , 10 , x FOR PEER REVIEW 5 of 22"
+    },
+    {
+      "section": "53",
+      "heading": "PDF p. 5: 2. Integrated Oil Sensor and Experimental Device (67059069b2ffb956:p5:53:971be30143e3)",
+      "pdf_page": 5,
+      "printed_page": "5 of 20",
+      "summary": "dition. In Hitachi systems, not only is a pollution level sensor installed but also an inte- grated oil sensor (TE FPS 2000) to diagnose the con dition of hydraulic oil [41,42]. Moreo- ver, machine learning and artificial intelligence ap proaches have also been used for con- dition monitoring with oil analysis [43]. As mentioned above, oil diagnosis plays a very import ant role in achieving good maintenance of construction equipment. To diagnose the condition of hydraulic oil using an oil sensor, some basic knowledge is needed to de termine the main property or refer- ence value for the diagnostic standard. Although the results of a field test provide useful information, it is difficult to create a guideline for diagnosing the condition of hydraulic oil because of the results of various contamination sources. In other words, it is difficult to determine the standard value or guideline for con dition diagnosis when measuring hydraulic oil that has been affected by various poll utants. It is more efficient to classify the pollutant sources in a laboratory setting throu gh a simple experimental device. This paper presents guidelines for diagnosing the condit ion of hydraulic oil using an existing integrated oil sensor. Using a simple experimental device with a monitoring program, variations in properties according to temperature we re investigated for several contami- nation conditions of hydraulic oil. In particular, for construction equipment, the results"
+    },
+    {
+      "section": "54",
+      "heading": "PDF p. 5: 2. Integrated Oil Sensor and Experimental Device (67059069b2ffb956:p5:54:691d0eb98ca8)",
+      "pdf_page": 5,
+      "printed_page": "5 of 20",
+      "summary": "effectively show a direct relationship between varn ish contamination and the dielectric constant of hydraulic oil when using an oil sensor that can measure the dielectric constant via a simple experimental device."
+    },
+    {
+      "section": "55",
+      "heading": "PDF p. 5: 2. Integrated Oil Sensor and Experimental Device (67059069b2ffb956:p5:55:8a880415bbf5)",
+      "pdf_page": 5,
+      "printed_page": "5 of 20",
+      "summary": "2. Integrated Oil Sensor and Experimental Device In this study, an integrated oil sensor (TE FPS 200 0) was used for diagnosing the"
+    },
+    {
+      "section": "56",
+      "heading": "PDF p. 5: 2. Integrated Oil Sensor and Experimental Device (67059069b2ffb956:p5:56:966aa6023fa7)",
+      "pdf_page": 5,
+      "printed_page": "5 of 20",
+      "summary": "condition of hydraulic oil in construction equipment, as shown in Figure 5. The measure-"
+    },
+    {
+      "section": "57",
+      "heading": "PDF p. 5: 2. Integrated Oil Sensor and Experimental Device (67059069b2ffb956:p5:57:f6f1e084ec1d)",
+      "pdf_page": 5,
+      "printed_page": "5 of 20",
+      "summary": "ment parameters, measurement range, and accuracy of this sensor are listed in Table 1."
+    },
+    {
+      "section": "58",
+      "heading": "PDF p. 5: 2. Integrated Oil Sensor and Experimental Device (67059069b2ffb956:p5:58:8947784d949f)",
+      "pdf_page": 5,
+      "printed_page": "5 of 20",
+      "summary": "This sensor is based on a tuning fork flexural reso nator. The resonator is made of quartz, a piezoelectric material that is capable of deforma tion upon the application of a voltage and reciprocal electrical polarization under mechan ical stress. The two tines of the fork oscillate and generate a response indicative of the physicochemical and electrical proper- ties of the lubricant in which the sensor is immersed. The application of a sinusoidal exci- tation voltage to the tuning fork’s thin electrodes causes mechanical stress and periodic elastic deformation. This vibration produces a corr esponding current through the elec- trodes. The impedance of the system can be measured based on the ratio of the excitation voltage to the induced current. This process is dependent on the excitation frequency, the elastic properties of the piezoelectric material, and the properties of the fluid [44]. Moreo- ver, this sensor can be used under pressure conditio ns of up to 25 bar. It is impossible to conduct measurements where there is no flow of fluid. Therefore, it is difficult to diagnose oil condition when the machine is stopped or stagna nt. For the lubricating oil, VG46 oil was used, which i s used as a hydraulic oil for con- struction equipment; its properties are listed in T able 2."
+    },
+    {
+      "section": "59",
+      "heading": "PDF p. 5: 2. Integrated Oil Sensor and Experimental Device (67059069b2ffb956:p5:59:af471b1f571c)",
+      "pdf_page": 5,
+      "printed_page": "5 of 20",
+      "summary": "Figure 5. Overview of quartz tuning fork sensor (TE FPS 2000)."
+    },
+    {
+      "section": "60",
+      "heading": "PDF p. 5: 2. Integrated Oil Sensor and Experimental Device (67059069b2ffb956:p5:60:af471b1f571c)",
+      "pdf_page": 5,
+      "printed_page": "5 of 20",
+      "summary": "Figure 5. Overview of quartz tuning fork sensor (TE FPS 2000)."
+    },
+    {
+      "section": "61",
+      "heading": "PDF p. 5: 2. Integrated Oil Sensor and Experimental Device (67059069b2ffb956:p5:61:608a453e1f01)",
+      "pdf_page": 5,
+      "printed_page": "5 of 20",
+      "summary": "Table 1. Specifications of TE FPS 2000."
+    },
+    {
+      "section": "62",
+      "heading": "PDF p. 5: 2. Integrated Oil Sensor and Experimental Device (67059069b2ffb956:p5:62:64b95bc07ba2)",
+      "pdf_page": 5,
+      "printed_page": "5 of 20",
+      "summary": "Measurement Properties Measurement Range Accuracy"
+    },
+    {
+      "section": "63",
+      "heading": "PDF p. 5: 2. Integrated Oil Sensor and Experimental Device (67059069b2ffb956:p5:63:6fddc432810d)",
+      "pdf_page": 5,
+      "printed_page": "5 of 20",
+      "summary": "Absolute viscosity (cP) 0.5~50 ±2%"
+    },
+    {
+      "section": "64",
+      "heading": "PDF p. 5: 2. Integrated Oil Sensor and Experimental Device (67059069b2ffb956:p5:64:82f3da00a300)",
+      "pdf_page": 5,
+      "printed_page": "5 of 20",
+      "summary": "Temperature (◦C) −40~150 ±0.1 ◦C"
+    },
+    {
+      "section": "65",
+      "heading": "PDF p. 5: 2. Integrated Oil Sensor and Experimental Device (67059069b2ffb956:p5:65:b9d3a5c4bffd)",
+      "pdf_page": 5,
+      "printed_page": "5 of 20",
+      "summary": "Density (g/cm3) 0.65~1.5 ±1%"
+    },
+    {
+      "section": "66",
+      "heading": "PDF p. 5: 2. Integrated Oil Sensor and Experimental Device (67059069b2ffb956:p5:66:318ddc0b36ea)",
+      "pdf_page": 5,
+      "printed_page": "5 of 20",
+      "summary": "Dielectric constant 1.0~6.0 ±1%"
+    },
+    {
+      "section": "67",
+      "heading": "PDF p. 5: 2. Integrated Oil Sensor and Experimental Device (67059069b2ffb956:p5:67:5843446d0910)",
+      "pdf_page": 5,
+      "printed_page": "5 of 20",
+      "summary": "For the lubricating oil, VG46 oil was used, which is used as a hydraulic oil for con-"
+    },
+    {
+      "section": "68",
+      "heading": "PDF p. 5: 2. Integrated Oil Sensor and Experimental Device (67059069b2ffb956:p5:68:70e625cca53b)",
+      "pdf_page": 5,
+      "printed_page": "5 of 20",
+      "summary": "struction equipment; its properties are listed in Table 2."
+    },
+    {
+      "section": "69",
+      "heading": "PDF p. 5: 2. Integrated Oil Sensor and Experimental Device (67059069b2ffb956:p5:69:c97e6f440f8a)",
+      "pdf_page": 5,
+      "printed_page": "5 of 20",
+      "summary": "Table 2. Properties of hydraulic oil before testing."
+    },
+    {
+      "section": "70",
+      "heading": "PDF p. 5: 2. Integrated Oil Sensor and Experimental Device (67059069b2ffb956:p5:70:0f31b24b34e1)",
+      "pdf_page": 5,
+      "printed_page": "5 of 20",
+      "summary": "Density Kinematic Viscosity (cSt) Viscosity Index Flash Point (◦C) Pour Point (◦C) (g/L @15 ◦C) @ 40 ◦C @ 100 ◦C"
+    },
+    {
+      "section": "71",
+      "heading": "PDF p. 5: 2. Integrated Oil Sensor and Experimental Device (67059069b2ffb956:p5:71:826ca3884413)",
+      "pdf_page": 5,
+      "printed_page": "5 of 20",
+      "summary": "845.7 46.37 7.97 144 253 −45"
+    },
+    {
+      "section": "72",
+      "heading": "PDF p. 5: 2. Integrated Oil Sensor and Experimental Device (67059069b2ffb956:p5:72:64e422a00311)",
+      "pdf_page": 5,
+      "printed_page": "5 of 20",
+      "summary": "The present work developed a condition monitoring program that can diagnose the"
+    },
+    {
+      "section": "73",
+      "heading": "PDF p. 5: 2. Integrated Oil Sensor and Experimental Device (67059069b2ffb956:p5:73:0fbaf49bdf22)",
+      "pdf_page": 5,
+      "printed_page": "5 of 20",
+      "summary": "condition of hydraulic oil, as shown in Figure 6. The program was developed using JAVA; it"
+    },
+    {
+      "section": "74",
+      "heading": "PDF p. 5: 2. Integrated Oil Sensor and Experimental Device (67059069b2ffb956:p5:74:23250b3d2ae2)",
+      "pdf_page": 5,
+      "printed_page": "5 of 20",
+      "summary": "can be executed once the reference values for properties such as temperature and dielectric"
+    },
+    {
+      "section": "75",
+      "heading": "PDF p. 5: 2. Integrated Oil Sensor and Experimental Device (67059069b2ffb956:p5:75:911750a9981b)",
+      "pdf_page": 5,
+      "printed_page": "5 of 20",
+      "summary": "constant are set, and a communication port can be installed as shown in Figure 6a. The"
+    },
+    {
+      "section": "76",
+      "heading": "PDF p. 5: 2. Integrated Oil Sensor and Experimental Device (67059069b2ffb956:p5:76:c25bf1d42c93)",
+      "pdf_page": 5,
+      "printed_page": "5 of 20",
+      "summary": "reference values for the properties were determined based on the research experience of the manufacturer. The sampling frequency used for digital processing of the measured data was 0.033 Hz. When the program was executed, it showed variation in the measured"
+    },
+    {
+      "section": "77",
+      "heading": "PDF p. 5: 2. Integrated Oil Sensor and Experimental Device (67059069b2ffb956:p5:77:4aebf7da49bf)",
+      "pdf_page": 5,
+      "printed_page": "5 of 20",
+      "summary": "properties as both a graph and a digital value (Figure 6b). Moreover, depending on the"
+    },
+    {
+      "section": "78",
+      "heading": "PDF p. 5: 2. Integrated Oil Sensor and Experimental Device (67059069b2ffb956:p5:78:cb61019706d5)",
+      "pdf_page": 5,
+      "printed_page": "5 of 20",
+      "summary": "set reference values, the current state of the lubricant was displayed as one of three stages: normal, caution, and danger. The oil condition was not only displayed as a traffic light but also through an alert with a warning sound at a caution or danger level. Data that exceeded the set reference value were automatically stored in a separate space for parts, which facilitates analysis."
+    },
+    {
+      "section": "79",
+      "heading": "PDF p. 6: 2. Integrated Oil Sensor and Experimental Device (67059069b2ffb956:p6:79:4d48656f8400)",
+      "pdf_page": 6,
+      "printed_page": "6 of 20",
+      "summary": "Lubricants 2022 , 10 , x FOR PEER REVIEW 7 of 22"
+    },
+    {
+      "section": "80",
+      "heading": "PDF p. 6: 2. Integrated Oil Sensor and Experimental Device (67059069b2ffb956:p6:80:8e5e42365a19)",
+      "pdf_page": 6,
+      "printed_page": "6 of 20",
+      "summary": "(a) (b)"
+    },
+    {
+      "section": "81",
+      "heading": "PDF p. 6: 2. Integrated Oil Sensor and Experimental Device (67059069b2ffb956:p6:81:e0ab94d70849)",
+      "pdf_page": 6,
+      "printed_page": "6 of 20",
+      "summary": "Figure 6. Monitoring program for integrated oil sensor: (a) setting screen; ( b) monitoring screen."
+    },
+    {
+      "section": "82",
+      "heading": "PDF p. 6: 2. Integrated Oil Sensor and Experimental Device (67059069b2ffb956:p6:82:47d581718a63)",
+      "pdf_page": 6,
+      "printed_page": "6 of 20",
+      "summary": "Figure 7. Power and signal circuits."
+    },
+    {
+      "section": "83",
+      "heading": "PDF p. 6: 2. Integrated Oil Sensor and Experimental Device (67059069b2ffb956:p6:83:7b6703d39263)",
+      "pdf_page": 6,
+      "printed_page": "6 of 20",
+      "summary": "Figure 6. Monitoring program for integrated oil sensor: (a) setting screen; (b) monitoring screen."
+    },
+    {
+      "section": "84",
+      "heading": "PDF p. 6: 2. Integrated Oil Sensor and Experimental Device (67059069b2ffb956:p6:84:ac46c8de4a00)",
+      "pdf_page": 6,
+      "printed_page": "6 of 20",
+      "summary": "Figure 7 shows the flow of the signal and power supply in the monitoring system. The"
+    },
+    {
+      "section": "85",
+      "heading": "PDF p. 6: 2. Integrated Oil Sensor and Experimental Device (67059069b2ffb956:p6:85:3d3a9a164793)",
+      "pdf_page": 6,
+      "printed_page": "6 of 20",
+      "summary": "integrated oil sensor communicates with CAN; therefore, Arduino and CAN shield were used for signal processing."
+    },
+    {
+      "section": "86",
+      "heading": "PDF p. 6: 2. Integrated Oil Sensor and Experimental Device (67059069b2ffb956:p6:86:4d48656f8400)",
+      "pdf_page": 6,
+      "printed_page": "6 of 20",
+      "summary": "Lubricants 2022 , 10 , x FOR PEER REVIEW 7 of 22"
+    },
+    {
+      "section": "87",
+      "heading": "PDF p. 6: 2. Integrated Oil Sensor and Experimental Device (67059069b2ffb956:p6:87:8e5e42365a19)",
+      "pdf_page": 6,
+      "printed_page": "6 of 20",
+      "summary": "(a) (b)"
+    },
+    {
+      "section": "88",
+      "heading": "PDF p. 6: 2. Integrated Oil Sensor and Experimental Device (67059069b2ffb956:p6:88:e0ab94d70849)",
+      "pdf_page": 6,
+      "printed_page": "6 of 20",
+      "summary": "Figure 6. Monitoring program for integrated oil sensor: (a) setting screen; ( b) monitoring screen."
+    },
+    {
+      "section": "89",
+      "heading": "PDF p. 6: 2. Integrated Oil Sensor and Experimental Device (67059069b2ffb956:p6:89:47d581718a63)",
+      "pdf_page": 6,
+      "printed_page": "6 of 20",
+      "summary": "Figure 7. Power and signal circuits."
+    },
+    {
+      "section": "90",
+      "heading": "PDF p. 6: 2. Integrated Oil Sensor and Experimental Device (67059069b2ffb956:p6:90:47d581718a63)",
+      "pdf_page": 6,
+      "printed_page": "6 of 20",
+      "summary": "Figure 7. Power and signal circuits."
+    },
+    {
+      "section": "91",
+      "heading": "PDF p. 6: 2. Integrated Oil Sensor and Experimental Device (67059069b2ffb956:p6:91:9aa37223e780)",
+      "pdf_page": 6,
+      "printed_page": "6 of 20",
+      "summary": "Figure 8 shows the experimental setup. The amount of lubricant used in the experi-"
+    },
+    {
+      "section": "92",
+      "heading": "PDF p. 6: 2. Integrated Oil Sensor and Experimental Device (67059069b2ffb956:p6:92:fd83bdeac938)",
+      "pdf_page": 6,
+      "printed_page": "6 of 20",
+      "summary": "ment was 400 mL, which is approximately half the volume of one beaker. The temperature of the lubricant was controlled by a heater and temperature probe. The temperature of the heater could be adjusted in 1 ◦C increments. A cross-shaped magnetic bar was rotated at 250 rpm to stir of the lubricant. At a rotation of 250 rpm or more, a large vortex is generated near the center of the beaker, which interferes with the measurements obtained by the sensor."
+    },
+    {
+      "section": "93",
+      "heading": "PDF p. 7: 2. Integrated Oil Sensor and Experimental Device (67059069b2ffb956:p7:93:512fc6c439e7)",
+      "pdf_page": 7,
+      "printed_page": "7 of 20",
+      "summary": "Lubricants 2022 , 10 , x FOR PEER REVIEW 8 of 22"
+    },
+    {
+      "section": "94",
+      "heading": "PDF p. 7: 2. Integrated Oil Sensor and Experimental Device (67059069b2ffb956:p7:94:a08fb3c67619)",
+      "pdf_page": 7,
+      "printed_page": "7 of 20",
+      "summary": "Figure 8. Experimental device."
+    },
+    {
+      "section": "95",
+      "heading": "PDF p. 7: 2. Integrated Oil Sensor and Experimental Device (67059069b2ffb956:p7:95:4dec982d3878)",
+      "pdf_page": 7,
+      "printed_page": "7 of 20",
+      "summary": "Contamination of hydraulic oil can result from various sources. In addition to mixing with the wrong lubricant, there can also be infiltr ation of moisture and dust, along with the generation of wear particles. In fact, the possibility of moisture and dust infiltration is higher than that of other machines. Sludge may be g enerated due to processes such as oxidation, and often leads to varnish contamination . The experiments in the study were conducted under the conditions of mixing with the w rong lubricant, infiltration of dust and moisture, and varnish contamination. Wear partic les could also occur, but the gener- ation of ferrous particles was excluded. This was b ecause a magnetic bar was used to stir the lubricant when introducing foreign materials, and therefore, artificial ferrous particles were collected at the magnetic bar rather than bein g dispersed in the lubricant. Distilled water was used for moisture and VG 64 hydraulic oil with high viscosity was used as the wrong lubricant. The artificial dust used in the ex periment was ISO 12103-1 Arizona Test"
+    },
+    {
+      "section": "96",
+      "heading": "PDF p. 7: 2. Integrated Oil Sensor and Experimental Device (67059069b2ffb956:p7:96:58863195e2f1)",
+      "pdf_page": 7,
+      "printed_page": "7 of 20",
+      "summary": "Dust from PTI, which consists of the components pre sented in Table 3. As can be seen in"
+    },
+    {
+      "section": "97",
+      "heading": "PDF p. 7: 2. Integrated Oil Sensor and Experimental Device (67059069b2ffb956:p7:97:e62f02cdbe52)",
+      "pdf_page": 7,
+      "printed_page": "7 of 20",
+      "summary": "Table 3, the dust is comprised of SiO 2 and Al 2O3, which are the main components of soil"
+    },
+    {
+      "section": "98",
+      "heading": "PDF p. 7: 2. Integrated Oil Sensor and Experimental Device (67059069b2ffb956:p7:98:d400e09c459d)",
+      "pdf_page": 7,
+      "printed_page": "7 of 20",
+      "summary": "dust."
+    },
+    {
+      "section": "99",
+      "heading": "PDF p. 7: 2. Integrated Oil Sensor and Experimental Device (67059069b2ffb956:p7:99:9ca38bd37e83)",
+      "pdf_page": 7,
+      "printed_page": "7 of 20",
+      "summary": "Table 3. Components of artificial dust."
+    },
+    {
+      "section": "100",
+      "heading": "PDF p. 7: 2. Integrated Oil Sensor and Experimental Device (67059069b2ffb956:p7:100:fe3cfad9ea0e)",
+      "pdf_page": 7,
+      "printed_page": "7 of 20",
+      "summary": "Ingredients % of Weight Ingredients % of Weight"
+    },
+    {
+      "section": "101",
+      "heading": "PDF p. 7: 2. Integrated Oil Sensor and Experimental Device (67059069b2ffb956:p7:101:45c64e5fa027)",
+      "pdf_page": 7,
+      "printed_page": "7 of 20",
+      "summary": "SiO 2 69.0~77.0 CaO 2.5~5.5"
+    },
+    {
+      "section": "102",
+      "heading": "PDF p. 7: 2. Integrated Oil Sensor and Experimental Device (67059069b2ffb956:p7:102:b17a62634a95)",
+      "pdf_page": 7,
+      "printed_page": "7 of 20",
+      "summary": "Al 2O3 8.0~14.0 MgO 1.0~2.0"
+    },
+    {
+      "section": "103",
+      "heading": "PDF p. 7: 2. Integrated Oil Sensor and Experimental Device (67059069b2ffb956:p7:103:3183a8e9103a)",
+      "pdf_page": 7,
+      "printed_page": "7 of 20",
+      "summary": "Fe 2O3 4.0~7.0 TiO 2 0~1.0"
+    },
+    {
+      "section": "104",
+      "heading": "PDF p. 7: 2. Integrated Oil Sensor and Experimental Device (67059069b2ffb956:p7:104:3ed2ef770ca4)",
+      "pdf_page": 7,
+      "printed_page": "7 of 20",
+      "summary": "Na 2O 1.0~4.0 K 2O 2.0~5.0"
+    },
+    {
+      "section": "105",
+      "heading": "PDF p. 7: 3. Results (67059069b2ffb956:p7:105:da8f6bd470b7)",
+      "pdf_page": 7,
+      "printed_page": "7 of 20",
+      "summary": "3. Results First, an experiment testing uncontaminated oil was conducted in order to investi- gate the different properties depending on temperat ure before conducting experiments on the effect of contamination. Measurement was conducted by starting from 20 °C, grad- ually increasing the temperature to 85 °C, and then lowering the temperature to 20 °C again. This process took approximately 3 h. The tes ts on contamination conditions were carried out in the same way, and compared with the test results for uncontaminated oil."
+    },
+    {
+      "section": "106",
+      "heading": "PDF p. 7: 3. Results (67059069b2ffb956:p7:106:a08fb3c67619)",
+      "pdf_page": 7,
+      "printed_page": "7 of 20",
+      "summary": "Figure 8. Experimental device."
+    },
+    {
+      "section": "107",
+      "heading": "PDF p. 7: 3. Results (67059069b2ffb956:p7:107:f0aaeca9cf09)",
+      "pdf_page": 7,
+      "printed_page": "7 of 20",
+      "summary": "Contamination of hydraulic oil can result from various sources. In addition to mixing with the wrong lubricant, there can also be infiltration of moisture and dust, along with the generation of wear particles. In fact, the possibility of moisture and dust infiltration is higher than that of other machines. Sludge may be generated due to processes such as oxidation, and often leads to varnish contamination. The experiments in the study were conducted under the conditions of mixing with the wrong lubricant, infiltration of dust and moisture, and varnish contamination. Wear particles could also occur, but the generation of ferrous particles was excluded. This was because a magnetic bar was used to stir the lubricant when introducing foreign materials, and therefore, artificial ferrous particles were collected at the magnetic bar rather than being dispersed in the lubricant. Distilled water was used for moisture and VG 64 hydraulic oil with high viscosity was used as the wrong lubricant. The artificial dust used in the experiment was ISO 12103-1 Arizona Test Dust"
+    },
+    {
+      "section": "108",
+      "heading": "PDF p. 7: 3. Results (67059069b2ffb956:p7:108:758874f8957d)",
+      "pdf_page": 7,
+      "printed_page": "7 of 20",
+      "summary": "from PTI, which consists of the components presented in Table 3. As can be seen in Table 3,"
+    },
+    {
+      "section": "109",
+      "heading": "PDF p. 7: 3. Results (67059069b2ffb956:p7:109:05db7774dbc1)",
+      "pdf_page": 7,
+      "printed_page": "7 of 20",
+      "summary": "the dust is comprised of SiO2 and Al2O3, which are the main components of soil dust."
+    },
+    {
+      "section": "110",
+      "heading": "PDF p. 7: 3. Results (67059069b2ffb956:p7:110:9ca38bd37e83)",
+      "pdf_page": 7,
+      "printed_page": "7 of 20",
+      "summary": "Table 3. Components of artificial dust."
+    },
+    {
+      "section": "111",
+      "heading": "PDF p. 7: 3. Results (67059069b2ffb956:p7:111:fe3cfad9ea0e)",
+      "pdf_page": 7,
+      "printed_page": "7 of 20",
+      "summary": "Ingredients % of Weight Ingredients % of Weight"
+    },
+    {
+      "section": "112",
+      "heading": "PDF p. 7: 3. Results (67059069b2ffb956:p7:112:252949402ad0)",
+      "pdf_page": 7,
+      "printed_page": "7 of 20",
+      "summary": "SiO2 69.0~77.0 CaO 2.5~5.5"
+    },
+    {
+      "section": "113",
+      "heading": "PDF p. 7: 3. Results (67059069b2ffb956:p7:113:1c2488fdf75e)",
+      "pdf_page": 7,
+      "printed_page": "7 of 20",
+      "summary": "Al2O3 8.0~14.0 MgO 1.0~2.0"
+    },
+    {
+      "section": "114",
+      "heading": "PDF p. 7: 3. Results (67059069b2ffb956:p7:114:e3af74cb52f0)",
+      "pdf_page": 7,
+      "printed_page": "7 of 20",
+      "summary": "Fe2O3 4.0~7.0 TiO 2 0~1.0"
+    },
+    {
+      "section": "115",
+      "heading": "PDF p. 7: 3. Results (67059069b2ffb956:p7:115:93b03cf3e7e5)",
+      "pdf_page": 7,
+      "printed_page": "7 of 20",
+      "summary": "Na2O 1.0~4.0 K 2O 2.0~5.0"
+    },
+    {
+      "section": "116",
+      "heading": "PDF p. 7: 3. Results (67059069b2ffb956:p7:116:960d3c96351a)",
+      "pdf_page": 7,
+      "printed_page": "7 of 20",
+      "summary": "3. Results First, an experiment testing uncontaminated oil was conducted in order to investigate the different properties depending on temperature before conducting experiments on the effect of contamination. Measurement was conducted by starting from 20 ◦C, gradually increasing the temperature to 85 ◦C, and then lowering the temperature to 20 ◦C again. This process took approximately 3 h. The tests on contamination conditions were carried out in the same way, and compared with the test results for uncontaminated oil."
+    },
+    {
+      "section": "117",
+      "heading": "PDF p. 8: 3.1. Test on Uncontaminated Oil (67059069b2ffb956:p8:117:45cfe0fd3eda)",
+      "pdf_page": 8,
+      "printed_page": "8 of 20",
+      "summary": "3.1. Test on Uncontaminated Oil"
+    },
+    {
+      "section": "118",
+      "heading": "PDF p. 8: 3.1. Test on Uncontaminated Oil (67059069b2ffb956:p8:118:6993468a9182)",
+      "pdf_page": 8,
+      "printed_page": "8 of 20",
+      "summary": "Figure 9a shows the results for absolute viscosity given varying temperature. The"
+    },
+    {
+      "section": "119",
+      "heading": "PDF p. 8: 3.1. Test on Uncontaminated Oil (67059069b2ffb956:p8:119:ec6bda8616d3)",
+      "pdf_page": 8,
+      "printed_page": "8 of 20",
+      "summary": "number of data obtained in the experiment was 2699. Each square block dot is an experi- mental datum obtained from the sensor, while the red solid line is the curve fitting. The root mean square of the curve fitting was 0.985. The relationship between temperature and absolute viscosity obtained via regression could be expressed as shown in Equation (1). In the formula, AV and T are absolute viscosity and temperature in degrees Celsius, re- spectively. Typically, viscosity allows for a range of−20% to 30% relative to the value of uncontaminated oil. Therefore, using curve fitting, the upper and lower limits are indicated by brown dotted lines and green lines with triangles for the allowable range."
+    },
+    {
+      "section": "120",
+      "heading": "PDF p. 8: 3.1. Test on Uncontaminated Oil (67059069b2ffb956:p8:120:dade9f773089)",
+      "pdf_page": 8,
+      "printed_page": "8 of 20",
+      "summary": "Lubricants 2022 , 10 , x FOR PEER REVIEW 9 of 22"
+    },
+    {
+      "section": "121",
+      "heading": "PDF p. 8: 3.1. Test on Uncontaminated Oil (67059069b2ffb956:p8:121:45cfe0fd3eda)",
+      "pdf_page": 8,
+      "printed_page": "8 of 20",
+      "summary": "3.1. Test on Uncontaminated Oil"
+    },
+    {
+      "section": "122",
+      "heading": "PDF p. 8: 3.1. Test on Uncontaminated Oil (67059069b2ffb956:p8:122:856d39c674b1)",
+      "pdf_page": 8,
+      "printed_page": "8 of 20",
+      "summary": "Figure 9a shows the results for absolute viscosity g iven varying temperature. The"
+    },
+    {
+      "section": "123",
+      "heading": "PDF p. 8: 3.1. Test on Uncontaminated Oil (67059069b2ffb956:p8:123:5abc1a138844)",
+      "pdf_page": 8,
+      "printed_page": "8 of 20",
+      "summary": "number of data obtained in the experiment was 2699. Each square block dot is an experi- mental datum obtained from the sensor, while the re d solid line is the curve fitting. The root mean square of the curve fitting was 0.985. Th e relationship between temperature and absolute viscosity obtained via regression could be expressed as shown in Equation (1). In the formula, AV and T are absolute viscosity and temperature in degrees C elsius, respectively. Typically, viscosity allows for a range of −20% to 30% relative to the value of uncontaminated oil. Therefore, using curve fitting, the upper and lower limits are indi- cated by brown dotted lines and green lines with tr iangles for the allowable range."
+    },
+    {
+      "section": "124",
+      "heading": "PDF p. 8: 3.1. Test on Uncontaminated Oil (67059069b2ffb956:p8:124:a6383365a02a)",
+      "pdf_page": 8,
+      "printed_page": "8 of 20",
+      "summary": "Figure 9b shows the dielectric constant given varying temperature, and the number"
+    },
+    {
+      "section": "125",
+      "heading": "PDF p. 8: 3.1. Test on Uncontaminated Oil (67059069b2ffb956:p8:125:fda010b8060f)",
+      "pdf_page": 8,
+      "printed_page": "8 of 20",
+      "summary": "of data obtained was 1946. The red solid line was o btained through linear regression. Equation (2) (red solid line) shows the relationshi p between the dielectric constant and temperature. In the formula, DC is the dielectric constant and T is the temperature in de- grees Celsius. The root mean square associated with error is 0.00538. The dielectric con- stant data had an almost constant width, and the width of the variation was expressed as equations using the regression method. Moreover, the width of the variation indicates the range allowable due to measurement error. The lower and upper limits were drawn using"
+    },
+    {
+      "section": "126",
+      "heading": "PDF p. 8: 3.1. Test on Uncontaminated Oil (67059069b2ffb956:p8:126:3b8b233caedd)",
+      "pdf_page": 8,
+      "printed_page": "8 of 20",
+      "summary": "Linear fitting-2 (Equation (3)) and Linear fitting-3 (Equation (4)) in Figure 9b."
+    },
+    {
+      "section": "127",
+      "heading": "PDF p. 8: 3.1. Test on Uncontaminated Oil (67059069b2ffb956:p8:127:639caba521de)",
+      "pdf_page": 8,
+      "printed_page": "8 of 20",
+      "summary": "AV = 9.58 + 416.11 × e(−T/15.84) (1 )"
+    },
+    {
+      "section": "128",
+      "heading": "PDF p. 8: 3.1. Test on Uncontaminated Oil (67059069b2ffb956:p8:128:57c380616ee8)",
+      "pdf_page": 8,
+      "printed_page": "8 of 20",
+      "summary": "DC = −0.0022 × T + 2.34 (2)"
+    },
+    {
+      "section": "129",
+      "heading": "PDF p. 8: 3.1. Test on Uncontaminated Oil (67059069b2ffb956:p8:129:27f69b64d25e)",
+      "pdf_page": 8,
+      "printed_page": "8 of 20",
+      "summary": "DC = −0.0022 × T + 2.32 (3)"
+    },
+    {
+      "section": "130",
+      "heading": "PDF p. 8: 3.1. Test on Uncontaminated Oil (67059069b2ffb956:p8:130:12f4e68e640d)",
+      "pdf_page": 8,
+      "printed_page": "8 of 20",
+      "summary": "DC = −0.0022 × T + 2.35 (4)"
+    },
+    {
+      "section": "131",
+      "heading": "PDF p. 8: 3.1. Test on Uncontaminated Oil (67059069b2ffb956:p8:131:19b77de63f69)",
+      "pdf_page": 8,
+      "printed_page": "8 of 20",
+      "summary": "Figure 9c shows density given varying temperature. The densities obtained from the"
+    },
+    {
+      "section": "132",
+      "heading": "PDF p. 8: 3.1. Test on Uncontaminated Oil (67059069b2ffb956:p8:132:a33a30bd7ee2)",
+      "pdf_page": 8,
+      "printed_page": "8 of 20",
+      "summary": "sensor had a large dispersion, so there was no need for regression analysis. Moreover, the measured density values were not used when testing changes in the properties of the lub- ricant in response to the incorporation of foreign materials. (a)"
+    },
+    {
+      "section": "133",
+      "heading": "PDF p. 8: 3.1. Test on Uncontaminated Oil (67059069b2ffb956:p8:133:9b439fd0ba4d)",
+      "pdf_page": 8,
+      "printed_page": "8 of 20",
+      "summary": "Lubricants 2022 , 10 , x FOR PEER REVIEW 10 of 22"
+    },
+    {
+      "section": "134",
+      "heading": "PDF p. 8: 3.1. Test on Uncontaminated Oil (67059069b2ffb956:p8:134:e9c8affb8dff)",
+      "pdf_page": 8,
+      "printed_page": "8 of 20",
+      "summary": "(b) (c)"
+    },
+    {
+      "section": "135",
+      "heading": "PDF p. 8: 3.1. Test on Uncontaminated Oil (67059069b2ffb956:p8:135:c305a1ccbcb6)",
+      "pdf_page": 8,
+      "printed_page": "8 of 20",
+      "summary": "Figure 9. Variation in properties of uncontaminated oil with changes in temperature: ( a) absolute"
+    },
+    {
+      "section": "136",
+      "heading": "PDF p. 8: 3.1. Test on Uncontaminated Oil (67059069b2ffb956:p8:136:4fde14d9157f)",
+      "pdf_page": 8,
+      "printed_page": "8 of 20",
+      "summary": "viscosity; ( b) dielectric constant; ( c) density."
+    },
+    {
+      "section": "137",
+      "heading": "PDF p. 8: 3.1. Test on Uncontaminated Oil (67059069b2ffb956:p8:137:9393551c961c)",
+      "pdf_page": 8,
+      "printed_page": "8 of 20",
+      "summary": "Figure 10 shows the relationship between density an d temperature using data ob-"
+    },
+    {
+      "section": "138",
+      "heading": "PDF p. 8: 3.1. Test on Uncontaminated Oil (67059069b2ffb956:p8:138:59ef64ffbb70)",
+      "pdf_page": 8,
+      "printed_page": "8 of 20",
+      "summary": "tained from a lubricant manufacturer. The red solid line was obtained through linear re-"
+    },
+    {
+      "section": "139",
+      "heading": "PDF p. 8: 3.1. Test on Uncontaminated Oil (67059069b2ffb956:p8:139:aa43b03dd720)",
+      "pdf_page": 8,
+      "printed_page": "8 of 20",
+      "summary": "gression. Equation (5) shows the relationship between density and temperature; ρ is den-"
+    },
+    {
+      "section": "140",
+      "heading": "PDF p. 8: 3.1. Test on Uncontaminated Oil (67059069b2ffb956:p8:140:cb9a89f1e343)",
+      "pdf_page": 8,
+      "printed_page": "8 of 20",
+      "summary": "sity and T is temperature in degrees Celsius."
+    },
+    {
+      "section": "141",
+      "heading": "PDF p. 8: 3.1. Test on Uncontaminated Oil (67059069b2ffb956:p8:141:99bd5839f482)",
+      "pdf_page": 8,
+      "printed_page": "8 of 20",
+      "summary": "Figure 10. Variation in density of uncontaminated oil with changes in temperature (obtained from"
+    },
+    {
+      "section": "142",
+      "heading": "PDF p. 8: 3.1. Test on Uncontaminated Oil (67059069b2ffb956:p8:142:0072952ed71b)",
+      "pdf_page": 8,
+      "printed_page": "8 of 20",
+      "summary": "oil manufacturer)."
+    },
+    {
+      "section": "143",
+      "heading": "PDF p. 8: 3.1. Test on Uncontaminated Oil (67059069b2ffb956:p8:143:50155bb35b83)",
+      "pdf_page": 8,
+      "printed_page": "8 of 20",
+      "summary": "ρ = −6.03 × 10 −4 × T + 0.85 (5)"
+    },
+    {
+      "section": "144",
+      "heading": "PDF p. 8: 3.1. Test on Uncontaminated Oil (67059069b2ffb956:p8:144:41e73c3f3f24)",
+      "pdf_page": 8,
+      "printed_page": "8 of 20",
+      "summary": "Figure 9. Variation in properties of uncontaminated oil with changes in temperature: (a) absolute"
+    },
+    {
+      "section": "145",
+      "heading": "PDF p. 8: 3.1. Test on Uncontaminated Oil (67059069b2ffb956:p8:145:4666a6d1cb47)",
+      "pdf_page": 8,
+      "printed_page": "8 of 20",
+      "summary": "viscosity; (b) dielectric constant; (c) density."
+    },
+    {
+      "section": "146",
+      "heading": "PDF p. 9: 3.1. Test on Uncontaminated Oil (67059069b2ffb956:p9:146:a6383365a02a)",
+      "pdf_page": 9,
+      "printed_page": "9 of 20",
+      "summary": "Figure 9b shows the dielectric constant given varying temperature, and the number"
+    },
+    {
+      "section": "147",
+      "heading": "PDF p. 9: 3.1. Test on Uncontaminated Oil (67059069b2ffb956:p9:147:c6e97012bb26)",
+      "pdf_page": 9,
+      "printed_page": "9 of 20",
+      "summary": "of data obtained was 1946. The red solid line was obtained through linear regression. Equation (2) (red solid line) shows the relationship between the dielectric constant and temperature. In the formula, DC is the dielectric constant and T is the temperature in degrees Celsius. The root mean square associated with error is 0.00538. The dielectric constant data had an almost constant width, and the width of the variation was expressed as equations using the regression method. Moreover, the width of the variation indicates the range allowable due to measurement error. The lower and upper limits were drawn"
+    },
+    {
+      "section": "148",
+      "heading": "PDF p. 9: 3.1. Test on Uncontaminated Oil (67059069b2ffb956:p9:148:3be838c28f9f)",
+      "pdf_page": 9,
+      "printed_page": "9 of 20",
+      "summary": "using Linear fitting-2 (Equation (3)) and Linear fitting-3 (Equation (4)) in Figure 9b."
+    },
+    {
+      "section": "149",
+      "heading": "PDF p. 9: 3.1. Test on Uncontaminated Oil (67059069b2ffb956:p9:149:956895a49298)",
+      "pdf_page": 9,
+      "printed_page": "9 of 20",
+      "summary": "AV = 9.58 + 416.11 × e(−T/15.84) (1)"
+    },
+    {
+      "section": "150",
+      "heading": "PDF p. 9: 3.1. Test on Uncontaminated Oil (67059069b2ffb956:p9:150:57c380616ee8)",
+      "pdf_page": 9,
+      "printed_page": "9 of 20",
+      "summary": "DC = −0.0022 × T + 2.34 (2)"
+    },
+    {
+      "section": "151",
+      "heading": "PDF p. 9: 3.1. Test on Uncontaminated Oil (67059069b2ffb956:p9:151:27f69b64d25e)",
+      "pdf_page": 9,
+      "printed_page": "9 of 20",
+      "summary": "DC = −0.0022 × T + 2.32 (3)"
+    },
+    {
+      "section": "152",
+      "heading": "PDF p. 9: 3.1. Test on Uncontaminated Oil (67059069b2ffb956:p9:152:12f4e68e640d)",
+      "pdf_page": 9,
+      "printed_page": "9 of 20",
+      "summary": "DC = −0.0022 × T + 2.35 (4)"
+    },
+    {
+      "section": "153",
+      "heading": "PDF p. 9: 3.1. Test on Uncontaminated Oil (67059069b2ffb956:p9:153:19b77de63f69)",
+      "pdf_page": 9,
+      "printed_page": "9 of 20",
+      "summary": "Figure 9c shows density given varying temperature. The densities obtained from the"
+    },
+    {
+      "section": "154",
+      "heading": "PDF p. 9: 3.1. Test on Uncontaminated Oil (67059069b2ffb956:p9:154:6888fb60cb37)",
+      "pdf_page": 9,
+      "printed_page": "9 of 20",
+      "summary": "sensor had a large dispersion, so there was no need for regression analysis. Moreover, the measured density values were not used when testing changes in the properties of the lubricant in response to the incorporation of foreign materials."
+    },
+    {
+      "section": "155",
+      "heading": "PDF p. 9: 3.1. Test on Uncontaminated Oil (67059069b2ffb956:p9:155:5183a7e7f2c2)",
+      "pdf_page": 9,
+      "printed_page": "9 of 20",
+      "summary": "Figure 10 shows the relationship between density and temperature using data obtained"
+    },
+    {
+      "section": "156",
+      "heading": "PDF p. 9: 3.1. Test on Uncontaminated Oil (67059069b2ffb956:p9:156:b76c46569839)",
+      "pdf_page": 9,
+      "printed_page": "9 of 20",
+      "summary": "from a lubricant manufacturer. The red solid line was obtained through linear regression."
+    },
+    {
+      "section": "157",
+      "heading": "PDF p. 9: 3.1. Test on Uncontaminated Oil (67059069b2ffb956:p9:157:2da12e0d4560)",
+      "pdf_page": 9,
+      "printed_page": "9 of 20",
+      "summary": "Equation (5) shows the relationship between density and temperature; ρ is density and T is"
+    },
+    {
+      "section": "158",
+      "heading": "PDF p. 9: 3.1. Test on Uncontaminated Oil (67059069b2ffb956:p9:158:df814d421e54)",
+      "pdf_page": 9,
+      "printed_page": "9 of 20",
+      "summary": "temperature in degrees Celsius."
+    },
+    {
+      "section": "159",
+      "heading": "PDF p. 9: 3.1. Test on Uncontaminated Oil (67059069b2ffb956:p9:159:fb3313f9f8b6)",
+      "pdf_page": 9,
+      "printed_page": "9 of 20",
+      "summary": "ρ = −6.03 × 10−4 × T + 0.85 (5)"
+    },
+    {
+      "section": "160",
+      "heading": "PDF p. 9: 3.1. Test on Uncontaminated Oil (67059069b2ffb956:p9:160:9b439fd0ba4d)",
+      "pdf_page": 9,
+      "printed_page": "9 of 20",
+      "summary": "Lubricants 2022 , 10 , x FOR PEER REVIEW 10 of 22"
+    },
+    {
+      "section": "161",
+      "heading": "PDF p. 9: 3.1. Test on Uncontaminated Oil (67059069b2ffb956:p9:161:e9c8affb8dff)",
+      "pdf_page": 9,
+      "printed_page": "9 of 20",
+      "summary": "(b) (c)"
+    },
+    {
+      "section": "162",
+      "heading": "PDF p. 9: 3.1. Test on Uncontaminated Oil (67059069b2ffb956:p9:162:c305a1ccbcb6)",
+      "pdf_page": 9,
+      "printed_page": "9 of 20",
+      "summary": "Figure 9. Variation in properties of uncontaminated oil with changes in temperature: ( a) absolute"
+    },
+    {
+      "section": "163",
+      "heading": "PDF p. 9: 3.1. Test on Uncontaminated Oil (67059069b2ffb956:p9:163:4fde14d9157f)",
+      "pdf_page": 9,
+      "printed_page": "9 of 20",
+      "summary": "viscosity; ( b) dielectric constant; ( c) density."
+    },
+    {
+      "section": "164",
+      "heading": "PDF p. 9: 3.1. Test on Uncontaminated Oil (67059069b2ffb956:p9:164:9393551c961c)",
+      "pdf_page": 9,
+      "printed_page": "9 of 20",
+      "summary": "Figure 10 shows the relationship between density an d temperature using data ob-"
+    },
+    {
+      "section": "165",
+      "heading": "PDF p. 9: 3.1. Test on Uncontaminated Oil (67059069b2ffb956:p9:165:59ef64ffbb70)",
+      "pdf_page": 9,
+      "printed_page": "9 of 20",
+      "summary": "tained from a lubricant manufacturer. The red solid line was obtained through linear re-"
+    },
+    {
+      "section": "166",
+      "heading": "PDF p. 9: 3.1. Test on Uncontaminated Oil (67059069b2ffb956:p9:166:aa43b03dd720)",
+      "pdf_page": 9,
+      "printed_page": "9 of 20",
+      "summary": "gression. Equation (5) shows the relationship between density and temperature; ρ is den-"
+    },
+    {
+      "section": "167",
+      "heading": "PDF p. 9: 3.1. Test on Uncontaminated Oil (67059069b2ffb956:p9:167:cb9a89f1e343)",
+      "pdf_page": 9,
+      "printed_page": "9 of 20",
+      "summary": "sity and T is temperature in degrees Celsius."
+    },
+    {
+      "section": "168",
+      "heading": "PDF p. 9: 3.1. Test on Uncontaminated Oil (67059069b2ffb956:p9:168:99bd5839f482)",
+      "pdf_page": 9,
+      "printed_page": "9 of 20",
+      "summary": "Figure 10. Variation in density of uncontaminated oil with changes in temperature (obtained from"
+    },
+    {
+      "section": "169",
+      "heading": "PDF p. 9: 3.1. Test on Uncontaminated Oil (67059069b2ffb956:p9:169:0072952ed71b)",
+      "pdf_page": 9,
+      "printed_page": "9 of 20",
+      "summary": "oil manufacturer)."
+    },
+    {
+      "section": "170",
+      "heading": "PDF p. 9: 3.1. Test on Uncontaminated Oil (67059069b2ffb956:p9:170:50155bb35b83)",
+      "pdf_page": 9,
+      "printed_page": "9 of 20",
+      "summary": "ρ = −6.03 × 10 −4 × T + 0.85 (5)"
+    },
+    {
+      "section": "171",
+      "heading": "PDF p. 9: 3.1. Test on Uncontaminated Oil (67059069b2ffb956:p9:171:6ee346fc1005)",
+      "pdf_page": 9,
+      "printed_page": "9 of 20",
+      "summary": "Figure 10. Variation in density of uncontaminated oil with changes in temperature (obtained from oil"
+    },
+    {
+      "section": "172",
+      "heading": "PDF p. 9: 3.1. Test on Uncontaminated Oil (67059069b2ffb956:p9:172:e95427541f2e)",
+      "pdf_page": 9,
+      "printed_page": "9 of 20",
+      "summary": "manufacturer)."
+    },
+    {
+      "section": "173",
+      "heading": "PDF p. 9: 3.2. Influence of Incorporation of Dust and Improper Lubricant (67059069b2ffb956:p9:173:4bbdb42caeb8)",
+      "pdf_page": 9,
+      "printed_page": "9 of 20",
+      "summary": "3.2. Influence of Incorporation of Dust and Improper Lubricant"
+    },
+    {
+      "section": "174",
+      "heading": "PDF p. 9: 3.2. Influence of Incorporation of Dust and Improper Lubricant (67059069b2ffb956:p9:174:53d0ffba1e1f)",
+      "pdf_page": 9,
+      "printed_page": "9 of 20",
+      "summary": "Figure 11 presents the absolute viscosity and dielectric constant given varying temper-"
+    },
+    {
+      "section": "175",
+      "heading": "PDF p. 9: 3.2. Influence of Incorporation of Dust and Improper Lubricant (67059069b2ffb956:p9:175:2b899c1ae179)",
+      "pdf_page": 9,
+      "printed_page": "9 of 20",
+      "summary": "ature when artificial dust was introduced into uncontaminated oil at quantities ranging"
+    },
+    {
+      "section": "176",
+      "heading": "PDF p. 9: 3.2. Influence of Incorporation of Dust and Improper Lubricant (67059069b2ffb956:p9:176:cd938ceb65e0)",
+      "pdf_page": 9,
+      "printed_page": "9 of 20",
+      "summary": "from 60 mg to 400 mg. Figure 12 shows the absolute viscosity and dielectric constant"
+    },
+    {
+      "section": "177",
+      "heading": "PDF p. 9: 3.2. Influence of Incorporation of Dust and Improper Lubricant (67059069b2ffb956:p9:177:b0f5492daffc)",
+      "pdf_page": 9,
+      "printed_page": "9 of 20",
+      "summary": "given varying temperature when improper oil was introduced into uncontaminated oil at"
+    },
+    {
+      "section": "178",
+      "heading": "PDF p. 9: 3.2. Influence of Incorporation of Dust and Improper Lubricant (67059069b2ffb956:p9:178:16a385fb921b)",
+      "pdf_page": 9,
+      "printed_page": "9 of 20",
+      "summary": "quantities ranging from 0.4 mL (1000 ppm) to 4.0 mL (10,000 ppm). VG 64 hydraulic oil was"
+    },
+    {
+      "section": "179",
+      "heading": "PDF p. 9: 3.2. Influence of Incorporation of Dust and Improper Lubricant (67059069b2ffb956:p9:179:4fea6892e4de)",
+      "pdf_page": 9,
+      "printed_page": "9 of 20",
+      "summary": "used as the improper oil. In Figures 11 and 12, it can be seen that the amounts of artificial dust and improper oil used in the experiment did not significantly affect the variation in the properties of the lubricant as a whole. Of course, it is believed that the incorporation of very large amounts would alter the variations in the properties of lubricating oil. Moreover, tests were not carried out under mechanical operating conditions after introducing dust or improper oil, and sufficient time was not given for the oxidation and deterioration of"
+    },
+    {
+      "section": "180",
+      "heading": "PDF p. 10: 3.2. Influence of Incorporation of Dust and Improper Lubricant (67059069b2ffb956:p10:180:0b37a699aaa8)",
+      "pdf_page": 10,
+      "printed_page": "10 of 20",
+      "summary": "lubricant. To compensate for this, field experiments on actual construction machines were"
+    },
+    {
+      "section": "181",
+      "heading": "PDF p. 10: 3.2. Influence of Incorporation of Dust and Improper Lubricant (67059069b2ffb956:p10:181:ec9a5e43d386)",
+      "pdf_page": 10,
+      "printed_page": "10 of 20",
+      "summary": "conducted, as shown in Figure 13, and additional research results will be presented in"
+    },
+    {
+      "section": "182",
+      "heading": "PDF p. 10: 3.2. Influence of Incorporation of Dust and Improper Lubricant (67059069b2ffb956:p10:182:8dbdc3a7cb89)",
+      "pdf_page": 10,
+      "printed_page": "10 of 20",
+      "summary": "another paper."
+    },
+    {
+      "section": "183",
+      "heading": "PDF p. 10: 3.2. Influence of Incorporation of Dust and Improper Lubricant (67059069b2ffb956:p10:183:fec5bab6501d)",
+      "pdf_page": 10,
+      "printed_page": "10 of 20",
+      "summary": "Lubricants 2022 , 10 , x FOR PEER REVIEW 11 of 22"
+    },
+    {
+      "section": "184",
+      "heading": "PDF p. 10: 3.2. Influence of Incorporation of Dust and Imprope r Lubricant (67059069b2ffb956:p10:184:8edc9d1746b7)",
+      "pdf_page": 10,
+      "printed_page": "10 of 20",
+      "summary": "3.2. Influence of Incorporation of Dust and Imprope r Lubricant"
+    },
+    {
+      "section": "185",
+      "heading": "PDF p. 10: 3.2. Influence of Incorporation of Dust and Imprope r Lubricant (67059069b2ffb956:p10:185:d5d67a1c7fb5)",
+      "pdf_page": 10,
+      "printed_page": "10 of 20",
+      "summary": "Figure 11 presents the absolute viscosity and dielec tric constant given varying tem-"
+    },
+    {
+      "section": "186",
+      "heading": "PDF p. 10: 3.2. Influence of Incorporation of Dust and Imprope r Lubricant (67059069b2ffb956:p10:186:39b716b98664)",
+      "pdf_page": 10,
+      "printed_page": "10 of 20",
+      "summary": "perature when artificial dust was introduced into u ncontaminated oil at quantities rang-"
+    },
+    {
+      "section": "187",
+      "heading": "PDF p. 10: 3.2. Influence of Incorporation of Dust and Imprope r Lubricant (67059069b2ffb956:p10:187:ed5a5b91b25f)",
+      "pdf_page": 10,
+      "printed_page": "10 of 20",
+      "summary": "ing from 60 mg to 400 mg. Figure 12 shows the absol ute viscosity and dielectric constant"
+    },
+    {
+      "section": "188",
+      "heading": "PDF p. 10: 3.2. Influence of Incorporation of Dust and Imprope r Lubricant (67059069b2ffb956:p10:188:b0f5492daffc)",
+      "pdf_page": 10,
+      "printed_page": "10 of 20",
+      "summary": "given varying temperature when improper oil was introduced into uncontaminated oil at"
+    },
+    {
+      "section": "189",
+      "heading": "PDF p. 10: 3.2. Influence of Incorporation of Dust and Imprope r Lubricant (67059069b2ffb956:p10:189:e289cf89892c)",
+      "pdf_page": 10,
+      "printed_page": "10 of 20",
+      "summary": "quantities ranging from 0.4 mL (1000 ppm) to 4.0 mL (10,000 ppm). VG 64 hydraulic oil"
+    },
+    {
+      "section": "190",
+      "heading": "PDF p. 10: 3.2. Influence of Incorporation of Dust and Imprope r Lubricant (67059069b2ffb956:p10:190:a70868fe500d)",
+      "pdf_page": 10,
+      "printed_page": "10 of 20",
+      "summary": "was used as the improper oil. In Figures 11 and 12, it can be seen that the amounts of artificial dust and improper oil used in the experiment did not significantly affect the var- iation in the properties of the lubricant as a whole. Of course, it is believed that the incor- poration of very large amounts would alter the variat ions in the properties of lubricating oil. Moreover, tests were not carried out under mecha nical operating conditions after in- troducing dust or improper oil, and sufficient time was not given for the oxidation and deterioration of lubricant. To compensate for this, field experiments on actual construction"
+    },
+    {
+      "section": "191",
+      "heading": "PDF p. 10: 3.2. Influence of Incorporation of Dust and Imprope r Lubricant (67059069b2ffb956:p10:191:9434f099d0e3)",
+      "pdf_page": 10,
+      "printed_page": "10 of 20",
+      "summary": "machines were conducted, as shown in Figure 13, and additional research results will be"
+    },
+    {
+      "section": "192",
+      "heading": "PDF p. 10: 3.2. Influence of Incorporation of Dust and Imprope r Lubricant (67059069b2ffb956:p10:192:ce460ea61808)",
+      "pdf_page": 10,
+      "printed_page": "10 of 20",
+      "summary": "presented in another paper. (a) (b)"
+    },
+    {
+      "section": "193",
+      "heading": "PDF p. 10: 3.2. Influence of Incorporation of Dust and Imprope r Lubricant (67059069b2ffb956:p10:193:a426ef05dcd9)",
+      "pdf_page": 10,
+      "printed_page": "10 of 20",
+      "summary": "Figure 11. Variation in properties after dust introduction with changes in temperature: (a) absolute"
+    },
+    {
+      "section": "194",
+      "heading": "PDF p. 10: 3.2. Influence of Incorporation of Dust and Imprope r Lubricant (67059069b2ffb956:p10:194:a561263bfd13)",
+      "pdf_page": 10,
+      "printed_page": "10 of 20",
+      "summary": "viscosity; ( b) dielectric constant."
+    },
+    {
+      "section": "195",
+      "heading": "PDF p. 10: 3.2. Influence of Incorporation of Dust and Imprope r Lubricant (67059069b2ffb956:p10:195:a426ef05dcd9)",
+      "pdf_page": 10,
+      "printed_page": "10 of 20",
+      "summary": "Figure 11. Variation in properties after dust introduction with changes in temperature: (a) absolute"
+    },
+    {
+      "section": "196",
+      "heading": "PDF p. 10: 3.2. Influence of Incorporation of Dust and Imprope r Lubricant (67059069b2ffb956:p10:196:6b105524345e)",
+      "pdf_page": 10,
+      "printed_page": "10 of 20",
+      "summary": "viscosity; (b) dielectric constant."
+    },
+    {
+      "section": "197",
+      "heading": "PDF p. 10: 3.2. Influence of Incorporation of Dust and Imprope r Lubricant (67059069b2ffb956:p10:197:0a668e33633f)",
+      "pdf_page": 10,
+      "printed_page": "10 of 20",
+      "summary": "Lubricants 2022 , 10 , x FOR PEER REVIEW 12 of 22"
+    },
+    {
+      "section": "198",
+      "heading": "PDF p. 10: 3.2. Influence of Incorporation of Dust and Imprope r Lubricant (67059069b2ffb956:p10:198:8e5e42365a19)",
+      "pdf_page": 10,
+      "printed_page": "10 of 20",
+      "summary": "(a) (b)"
+    },
+    {
+      "section": "199",
+      "heading": "PDF p. 10: 3.2. Influence of Incorporation of Dust and Imprope r Lubricant (67059069b2ffb956:p10:199:055330f85ed8)",
+      "pdf_page": 10,
+      "printed_page": "10 of 20",
+      "summary": "Figure 12. Variation in properties after improper lubricant in troduction with changes in tempera-"
+    },
+    {
+      "section": "200",
+      "heading": "PDF p. 10: 3.2. Influence of Incorporation of Dust and Imprope r Lubricant (67059069b2ffb956:p10:200:f654a3560fa0)",
+      "pdf_page": 10,
+      "printed_page": "10 of 20",
+      "summary": "ture: (a) absolute viscosity; ( b) dielectric constant"
+    },
+    {
+      "section": "201",
+      "heading": "PDF p. 10: 3.2. Influence of Incorporation of Dust and Imprope r Lubricant (67059069b2ffb956:p10:201:d48b09886b7c)",
+      "pdf_page": 10,
+      "printed_page": "10 of 20",
+      "summary": "Figure 12. Cont."
+    },
+    {
+      "section": "202",
+      "heading": "PDF p. 11: 3.2. Influence of Incorporation of Dust and Imprope r Lubricant (67059069b2ffb956:p11:202:0a668e33633f)",
+      "pdf_page": 11,
+      "printed_page": "11 of 20",
+      "summary": "Lubricants 2022 , 10 , x FOR PEER REVIEW 12 of 22"
+    },
+    {
+      "section": "203",
+      "heading": "PDF p. 11: 3.2. Influence of Incorporation of Dust and Imprope r Lubricant (67059069b2ffb956:p11:203:8e5e42365a19)",
+      "pdf_page": 11,
+      "printed_page": "11 of 20",
+      "summary": "(a) (b)"
+    },
+    {
+      "section": "204",
+      "heading": "PDF p. 11: 3.2. Influence of Incorporation of Dust and Imprope r Lubricant (67059069b2ffb956:p11:204:055330f85ed8)",
+      "pdf_page": 11,
+      "printed_page": "11 of 20",
+      "summary": "Figure 12. Variation in properties after improper lubricant in troduction with changes in tempera-"
+    },
+    {
+      "section": "205",
+      "heading": "PDF p. 11: 3.2. Influence of Incorporation of Dust and Imprope r Lubricant (67059069b2ffb956:p11:205:f654a3560fa0)",
+      "pdf_page": 11,
+      "printed_page": "11 of 20",
+      "summary": "ture: (a) absolute viscosity; ( b) dielectric constant"
+    },
+    {
+      "section": "206",
+      "heading": "PDF p. 11: 3.2. Influence of Incorporation of Dust and Imprope r Lubricant (67059069b2ffb956:p11:206:e91f70be7f83)",
+      "pdf_page": 11,
+      "printed_page": "11 of 20",
+      "summary": "Figure 12. Variation in properties after improper lubricant introduction with changes in temperature:"
+    },
+    {
+      "section": "207",
+      "heading": "PDF p. 11: 3.2. Influence of Incorporation of Dust and Imprope r Lubricant (67059069b2ffb956:p11:207:5028318cc38c)",
+      "pdf_page": 11,
+      "printed_page": "11 of 20",
+      "summary": "(a) absolute viscosity; (b) dielectric constant."
+    },
+    {
+      "section": "208",
+      "heading": "PDF p. 11: 3.2. Influence of Incorporation of Dust and Imprope r Lubricant (67059069b2ffb956:p11:208:8b1f79b2f2d2)",
+      "pdf_page": 11,
+      "printed_page": "11 of 20",
+      "summary": "Figure 13. Data acquisition using the integrated oil sensor in field tests."
+    },
+    {
+      "section": "209",
+      "heading": "PDF p. 11: 3.3. Influence of Incorporation of Moisture (67059069b2ffb956:p11:209:432bf2839cba)",
+      "pdf_page": 11,
+      "printed_page": "11 of 20",
+      "summary": "3.3. Influence of Incorporation of Moisture The influence of the incorporation of moisture was investigated via categorizing levels of introduced moisture into two groups: 3000 ppm or less, or more than 3000 ppm."
+    },
+    {
+      "section": "210",
+      "heading": "PDF p. 11: 3.3. Influence of Incorporation of Moisture (67059069b2ffb956:p11:210:0ab13b63b5e9)",
+      "pdf_page": 11,
+      "printed_page": "11 of 20",
+      "summary": "Figure 14 shows the variation in absolute viscosity and dielectric constant given varying"
+    },
+    {
+      "section": "211",
+      "heading": "PDF p. 11: 3.3. Influence of Incorporation of Moisture (67059069b2ffb956:p11:211:cc177755f789)",
+      "pdf_page": 11,
+      "printed_page": "11 of 20",
+      "summary": "temperature and amount of moisture when mixing with water at levels of 3000 ppm or less. As the amount of introduced moisture increased, absolute viscosity decreased slightly, but the variation was not large. Meanwhile, dielectric constant increased with increased"
+    },
+    {
+      "section": "212",
+      "heading": "PDF p. 11: 3.3. Influence of Incorporation of Moisture (67059069b2ffb956:p11:212:576258976034)",
+      "pdf_page": 11,
+      "printed_page": "11 of 20",
+      "summary": "moisture amounts, and the variation was relatively large. Figure 15 shows the variation in"
+    },
+    {
+      "section": "213",
+      "heading": "PDF p. 11: 3.3. Influence of Incorporation of Moisture (67059069b2ffb956:p11:213:82570bea2651)",
+      "pdf_page": 11,
+      "printed_page": "11 of 20",
+      "summary": "absolute viscosity and dielectric constant given varying temperature when mixing with"
+    },
+    {
+      "section": "214",
+      "heading": "PDF p. 11: 3.3. Influence of Incorporation of Moisture (67059069b2ffb956:p11:214:b292285247a5)",
+      "pdf_page": 11,
+      "printed_page": "11 of 20",
+      "summary": "water at levels of 3000 ppm or more. The results in Figure 15 indicate the same tendency as"
+    },
+    {
+      "section": "215",
+      "heading": "PDF p. 12: 3.3. Influence of Incorporation of Moisture (67059069b2ffb956:p12:215:9d4103e22660)",
+      "pdf_page": 12,
+      "printed_page": "12 of 20",
+      "summary": "shown in Figure 14, but the variation in the dielectric constant was much larger because"
+    },
+    {
+      "section": "216",
+      "heading": "PDF p. 12: 3.3. Influence of Incorporation of Moisture (67059069b2ffb956:p12:216:eb2d976211ae)",
+      "pdf_page": 12,
+      "printed_page": "12 of 20",
+      "summary": "there was a larger amount of introduced moisture. It can be seen that the incorporation of moisture reacted sensitively to changes in the dielectric constant, unlike the previous results for the introduction of dust and improper lubricant. To analyze the results, it is necessary to understand the dielectric constant. The basic concepts and properties of the dielectric constant are as follows."
+    },
+    {
+      "section": "217",
+      "heading": "PDF p. 12: 3.3. Influence of Incorporation of Moisture (67059069b2ffb956:p12:217:95b17b2aa7dd)",
+      "pdf_page": 12,
+      "printed_page": "12 of 20",
+      "summary": "Lubricants 2022 , 10 , x FOR PEER REVIEW 14 of 22"
+    },
+    {
+      "section": "218",
+      "heading": "PDF p. 12: 3.3. Influence of Incorporation of Moisture (67059069b2ffb956:p12:218:8e5e42365a19)",
+      "pdf_page": 12,
+      "printed_page": "12 of 20",
+      "summary": "(a) (b)"
+    },
+    {
+      "section": "219",
+      "heading": "PDF p. 12: 3.3. Influence of Incorporation of Moisture (67059069b2ffb956:p12:219:c17fefc886de)",
+      "pdf_page": 12,
+      "printed_page": "12 of 20",
+      "summary": "Figure 14. Variation in properties when introducing 3000 ppm o r less of moisture with changes in"
+    },
+    {
+      "section": "220",
+      "heading": "PDF p. 12: 3.3. Influence of Incorporation of Moisture (67059069b2ffb956:p12:220:72a091f4ebac)",
+      "pdf_page": 12,
+      "printed_page": "12 of 20",
+      "summary": "temperature: (a) absolute viscosity; ( b) dielectric constant."
+    },
+    {
+      "section": "221",
+      "heading": "PDF p. 12: 3.3. Influence of Incorporation of Moisture (67059069b2ffb956:p12:221:3df91f35047d)",
+      "pdf_page": 12,
+      "printed_page": "12 of 20",
+      "summary": "Figure 14. Variation in properties when introducing 3000 ppm or less of moisture with changes in"
+    },
+    {
+      "section": "222",
+      "heading": "PDF p. 12: 3.3. Influence of Incorporation of Moisture (67059069b2ffb956:p12:222:bffee55cc655)",
+      "pdf_page": 12,
+      "printed_page": "12 of 20",
+      "summary": "temperature: (a) absolute viscosity; (b) dielectric constant."
+    },
+    {
+      "section": "223",
+      "heading": "PDF p. 12: 3.3. Influence of Incorporation of Moisture (67059069b2ffb956:p12:223:e948371cfe12)",
+      "pdf_page": 12,
+      "printed_page": "12 of 20",
+      "summary": "Lubricants 2022 , 10 , x FOR PEER REVIEW 15 of 22"
+    },
+    {
+      "section": "224",
+      "heading": "PDF p. 12: 3.3. Influence of Incorporation of Moisture (67059069b2ffb956:p12:224:8e5e42365a19)",
+      "pdf_page": 12,
+      "printed_page": "12 of 20",
+      "summary": "(a) (b)"
+    },
+    {
+      "section": "225",
+      "heading": "PDF p. 12: 3.3. Influence of Incorporation of Moisture (67059069b2ffb956:p12:225:9b09c094dbe1)",
+      "pdf_page": 12,
+      "printed_page": "12 of 20",
+      "summary": "Figure 15. Variation in properties when introducing more than 3000 ppm of moisture with changes"
+    },
+    {
+      "section": "226",
+      "heading": "PDF p. 12: 3.3. Influence of Incorporation of Moisture (67059069b2ffb956:p12:226:b9bf7aacaadb)",
+      "pdf_page": 12,
+      "printed_page": "12 of 20",
+      "summary": "in temperature: (a) absolute viscosity; ( b) dielectric constant. The dielectric constant (DC) is a term for relative permittivity; it provides information on variations in the physical properties of a lubric ant. It also provides information on chemical changes in lubricants, such as oxidation or depletion of additives. The dielectric constant is expressed as a ratio of permittivity or a ratio of capacitance, as can be seen in Equation (6). Permittivity refers to the degree that a material transmits an electric field, while capacitance means the ability of a capacitor or ability to store an electric charge. That"
+    },
+    {
+      "section": "227",
+      "heading": "PDF p. 12: 3.3. Influence of Incorporation of Moisture (67059069b2ffb956:p12:227:e50e191a15a3)",
+      "pdf_page": 12,
+      "printed_page": "12 of 20",
+      "summary": "is, the dielectric constant represents the ratio of the capacitance (C’) or permittivity (εm) of"
+    },
+    {
+      "section": "228",
+      "heading": "PDF p. 12: 3.3. Influence of Incorporation of Moisture (67059069b2ffb956:p12:228:19763ebf35da)",
+      "pdf_page": 12,
+      "printed_page": "12 of 20",
+      "summary": "a material to capacitance (C o) or permittivity (ε0) in a vacuum."
+    },
+    {
+      "section": "229",
+      "heading": "PDF p. 12: 3.3. Influence of Incorporation of Moisture (67059069b2ffb956:p12:229:47ba4dfeffcf)",
+      "pdf_page": 12,
+      "printed_page": "12 of 20",
+      "summary": "DC = ε m/ε 0 = C’/C 0 (6)"
+    },
+    {
+      "section": "230",
+      "heading": "PDF p. 12: 3.3. Influence of Incorporation of Moisture (67059069b2ffb956:p12:230:e962c227d36f)",
+      "pdf_page": 12,
+      "printed_page": "12 of 20",
+      "summary": "μ1 =αE (7)"
+    },
+    {
+      "section": "231",
+      "heading": "PDF p. 12: 3.3. Influence of Incorporation of Moisture (67059069b2ffb956:p12:231:396caa811c70)",
+      "pdf_page": 12,
+      "printed_page": "12 of 20",
+      "summary": "(ε−1)/(ε + 2) = (α + μ 12/(3kT 1))(Lρ/(3MW) (8)"
+    },
+    {
+      "section": "232",
+      "heading": "PDF p. 12: 3.3. Influence of Incorporation of Moisture (67059069b2ffb956:p12:232:fc02d54de038)",
+      "pdf_page": 12,
+      "printed_page": "12 of 20",
+      "summary": "The dielectric constant is largely expressed as the sum of two types of polarizability"
+    },
+    {
+      "section": "233",
+      "heading": "PDF p. 12: 3.3. Influence of Incorporation of Moisture (67059069b2ffb956:p12:233:91defc0ae0ca)",
+      "pdf_page": 12,
+      "printed_page": "12 of 20",
+      "summary": "(α) and the dipole moment (μ 1). Polarization is the interaction of electrons in a molecule"
+    },
+    {
+      "section": "234",
+      "heading": "PDF p. 12: 3.3. Influence of Incorporation of Moisture (67059069b2ffb956:p12:234:988f8a91e873)",
+      "pdf_page": 12,
+      "printed_page": "12 of 20",
+      "summary": "with an electric field, while the dipole moment is evaluated by measuring the center of gravity of the positive and negative charges in the mo lecule. If the two centers do not coincide, then the molecule is electrically asymmet ric, in which case it has a net polarity and therefore a permanent dipole. Equation (7) show s the relationship between dipole"
+    },
+    {
+      "section": "235",
+      "heading": "PDF p. 12: 3.3. Influence of Incorporation of Moisture (67059069b2ffb956:p12:235:73f25c40057f)",
+      "pdf_page": 12,
+      "printed_page": "12 of 20",
+      "summary": "moment (α), electric field (E), and polarization (μ1). Equation (8) shows the Debye formula"
+    },
+    {
+      "section": "236",
+      "heading": "PDF p. 12: 3.3. Influence of Incorporation of Moisture (67059069b2ffb956:p12:236:dc9142da3927)",
+      "pdf_page": 12,
+      "printed_page": "12 of 20",
+      "summary": "for permittivity, where ε is the permittivity of oil , k is the Boltzmann constant, T 1 is tem-"
+    },
+    {
+      "section": "237",
+      "heading": "PDF p. 12: 3.3. Influence of Incorporation of Moisture (67059069b2ffb956:p12:237:af2246df65e6)",
+      "pdf_page": 12,
+      "printed_page": "12 of 20",
+      "summary": "Figure 15. Cont."
+    },
+    {
+      "section": "238",
+      "heading": "PDF p. 13: 3.3. Influence of Incorporation of Moisture (67059069b2ffb956:p13:238:e948371cfe12)",
+      "pdf_page": 13,
+      "printed_page": "13 of 20",
+      "summary": "Lubricants 2022 , 10 , x FOR PEER REVIEW 15 of 22"
+    },
+    {
+      "section": "239",
+      "heading": "PDF p. 13: 3.3. Influence of Incorporation of Moisture (67059069b2ffb956:p13:239:8e5e42365a19)",
+      "pdf_page": 13,
+      "printed_page": "13 of 20",
+      "summary": "(a) (b)"
+    },
+    {
+      "section": "240",
+      "heading": "PDF p. 13: 3.3. Influence of Incorporation of Moisture (67059069b2ffb956:p13:240:9b09c094dbe1)",
+      "pdf_page": 13,
+      "printed_page": "13 of 20",
+      "summary": "Figure 15. Variation in properties when introducing more than 3000 ppm of moisture with changes"
+    },
+    {
+      "section": "241",
+      "heading": "PDF p. 13: 3.3. Influence of Incorporation of Moisture (67059069b2ffb956:p13:241:b9bf7aacaadb)",
+      "pdf_page": 13,
+      "printed_page": "13 of 20",
+      "summary": "in temperature: (a) absolute viscosity; ( b) dielectric constant. The dielectric constant (DC) is a term for relative permittivity; it provides information on variations in the physical properties of a lubric ant. It also provides information on chemical changes in lubricants, such as oxidation or depletion of additives. The dielectric constant is expressed as a ratio of permittivity or a ratio of capacitance, as can be seen in Equation (6). Permittivity refers to the degree that a material transmits an electric field, while capacitance means the ability of a capacitor or ability to store an electric charge. That"
+    },
+    {
+      "section": "242",
+      "heading": "PDF p. 13: 3.3. Influence of Incorporation of Moisture (67059069b2ffb956:p13:242:e50e191a15a3)",
+      "pdf_page": 13,
+      "printed_page": "13 of 20",
+      "summary": "is, the dielectric constant represents the ratio of the capacitance (C’) or permittivity (εm) of"
+    },
+    {
+      "section": "243",
+      "heading": "PDF p. 13: 3.3. Influence of Incorporation of Moisture (67059069b2ffb956:p13:243:19763ebf35da)",
+      "pdf_page": 13,
+      "printed_page": "13 of 20",
+      "summary": "a material to capacitance (C o) or permittivity (ε0) in a vacuum."
+    },
+    {
+      "section": "244",
+      "heading": "PDF p. 13: 3.3. Influence of Incorporation of Moisture (67059069b2ffb956:p13:244:47ba4dfeffcf)",
+      "pdf_page": 13,
+      "printed_page": "13 of 20",
+      "summary": "DC = ε m/ε 0 = C’/C 0 (6)"
+    },
+    {
+      "section": "245",
+      "heading": "PDF p. 13: 3.3. Influence of Incorporation of Moisture (67059069b2ffb956:p13:245:e962c227d36f)",
+      "pdf_page": 13,
+      "printed_page": "13 of 20",
+      "summary": "μ1 =αE (7)"
+    },
+    {
+      "section": "246",
+      "heading": "PDF p. 13: 3.3. Influence of Incorporation of Moisture (67059069b2ffb956:p13:246:396caa811c70)",
+      "pdf_page": 13,
+      "printed_page": "13 of 20",
+      "summary": "(ε−1)/(ε + 2) = (α + μ 12/(3kT 1))(Lρ/(3MW) (8)"
+    },
+    {
+      "section": "247",
+      "heading": "PDF p. 13: 3.3. Influence of Incorporation of Moisture (67059069b2ffb956:p13:247:fc02d54de038)",
+      "pdf_page": 13,
+      "printed_page": "13 of 20",
+      "summary": "The dielectric constant is largely expressed as the sum of two types of polarizability"
+    },
+    {
+      "section": "248",
+      "heading": "PDF p. 13: 3.3. Influence of Incorporation of Moisture (67059069b2ffb956:p13:248:91defc0ae0ca)",
+      "pdf_page": 13,
+      "printed_page": "13 of 20",
+      "summary": "(α) and the dipole moment (μ 1). Polarization is the interaction of electrons in a molecule"
+    },
+    {
+      "section": "249",
+      "heading": "PDF p. 13: 3.3. Influence of Incorporation of Moisture (67059069b2ffb956:p13:249:988f8a91e873)",
+      "pdf_page": 13,
+      "printed_page": "13 of 20",
+      "summary": "with an electric field, while the dipole moment is evaluated by measuring the center of gravity of the positive and negative charges in the mo lecule. If the two centers do not coincide, then the molecule is electrically asymmet ric, in which case it has a net polarity and therefore a permanent dipole. Equation (7) show s the relationship between dipole"
+    },
+    {
+      "section": "250",
+      "heading": "PDF p. 13: 3.3. Influence of Incorporation of Moisture (67059069b2ffb956:p13:250:73f25c40057f)",
+      "pdf_page": 13,
+      "printed_page": "13 of 20",
+      "summary": "moment (α), electric field (E), and polarization (μ1). Equation (8) shows the Debye formula"
+    },
+    {
+      "section": "251",
+      "heading": "PDF p. 13: 3.3. Influence of Incorporation of Moisture (67059069b2ffb956:p13:251:dc9142da3927)",
+      "pdf_page": 13,
+      "printed_page": "13 of 20",
+      "summary": "for permittivity, where ε is the permittivity of oil , k is the Boltzmann constant, T 1 is tem-"
+    },
+    {
+      "section": "252",
+      "heading": "PDF p. 13: 3.3. Influence of Incorporation of Moisture (67059069b2ffb956:p13:252:9b09c094dbe1)",
+      "pdf_page": 13,
+      "printed_page": "13 of 20",
+      "summary": "Figure 15. Variation in properties when introducing more than 3000 ppm of moisture with changes"
+    },
+    {
+      "section": "253",
+      "heading": "PDF p. 13: 3.3. Influence of Incorporation of Moisture (67059069b2ffb956:p13:253:7adb509f8c10)",
+      "pdf_page": 13,
+      "printed_page": "13 of 20",
+      "summary": "in temperature: (a) absolute viscosity; (b) dielectric constant. The dielectric constant (DC) is a term for relative permittivity; it provides information on variations in the physical properties of a lubricant. It also provides information on chemical changes in lubricants, such as oxidation or depletion of additives. The dielectric constant is expressed as a ratio of permittivity or a ratio of capacitance, as can be seen in Equation (6). Permittivity refers to the degree that a material transmits an electric field, while capacitance means the ability of a capacitor or ability to store an electric charge. That"
+    },
+    {
+      "section": "254",
+      "heading": "PDF p. 13: 3.3. Influence of Incorporation of Moisture (67059069b2ffb956:p13:254:e50e191a15a3)",
+      "pdf_page": 13,
+      "printed_page": "13 of 20",
+      "summary": "is, the dielectric constant represents the ratio of the capacitance (C’) or permittivity (εm) of"
+    },
+    {
+      "section": "255",
+      "heading": "PDF p. 13: 3.3. Influence of Incorporation of Moisture (67059069b2ffb956:p13:255:74c68c2ae7c3)",
+      "pdf_page": 13,
+      "printed_page": "13 of 20",
+      "summary": "a material to capacitance (Co) or permittivity (ε0) in a vacuum."
+    },
+    {
+      "section": "256",
+      "heading": "PDF p. 13: 3.3. Influence of Incorporation of Moisture (67059069b2ffb956:p13:256:2c05d91281c8)",
+      "pdf_page": 13,
+      "printed_page": "13 of 20",
+      "summary": "DC =εm/ε0 = C’/C0 (6)"
+    },
+    {
+      "section": "257",
+      "heading": "PDF p. 13: 3.3. Influence of Incorporation of Moisture (67059069b2ffb956:p13:257:e962c227d36f)",
+      "pdf_page": 13,
+      "printed_page": "13 of 20",
+      "summary": "μ1 =αE (7)"
+    },
+    {
+      "section": "258",
+      "heading": "PDF p. 13: 3.3. Influence of Incorporation of Moisture (67059069b2ffb956:p13:258:61904b3b4efc)",
+      "pdf_page": 13,
+      "printed_page": "13 of 20",
+      "summary": "(ε−1)/(ε + 2) = (α +μ12/(3kT1))(Lρ/(3MW) (8)"
+    },
+    {
+      "section": "259",
+      "heading": "PDF p. 13: 3.3. Influence of Incorporation of Moisture (67059069b2ffb956:p13:259:10b5df054dd3)",
+      "pdf_page": 13,
+      "printed_page": "13 of 20",
+      "summary": "The dielectric constant is largely expressed as the sum of two types of polarizability (α)"
+    },
+    {
+      "section": "260",
+      "heading": "PDF p. 13: 3.3. Influence of Incorporation of Moisture (67059069b2ffb956:p13:260:fe228c67beb4)",
+      "pdf_page": 13,
+      "printed_page": "13 of 20",
+      "summary": "and the dipole moment (μ1). Polarization is the interaction of electrons in a molecule with"
+    },
+    {
+      "section": "261",
+      "heading": "PDF p. 13: 3.3. Influence of Incorporation of Moisture (67059069b2ffb956:p13:261:db49912195c9)",
+      "pdf_page": 13,
+      "printed_page": "13 of 20",
+      "summary": "an electric field, while the dipole moment is evaluated by measuring the center of gravity of the positive and negative charges in the molecule. If the two centers do not coincide, then the molecule is electrically asymmetric, in which case it has a net polarity and therefore a"
+    },
+    {
+      "section": "262",
+      "heading": "PDF p. 13: 3.3. Influence of Incorporation of Moisture (67059069b2ffb956:p13:262:ea96f1207c9e)",
+      "pdf_page": 13,
+      "printed_page": "13 of 20",
+      "summary": "permanent dipole. Equation (7) shows the relationship between dipole moment (α), electric"
+    },
+    {
+      "section": "263",
+      "heading": "PDF p. 13: 3.3. Influence of Incorporation of Moisture (67059069b2ffb956:p13:263:74c51476b868)",
+      "pdf_page": 13,
+      "printed_page": "13 of 20",
+      "summary": "field (E), and polarization (μ1). Equation (8) shows the Debye formula for permittivity,"
+    },
+    {
+      "section": "264",
+      "heading": "PDF p. 13: 3.3. Influence of Incorporation of Moisture (67059069b2ffb956:p13:264:2c50a809b1ab)",
+      "pdf_page": 13,
+      "printed_page": "13 of 20",
+      "summary": "whereε is the permittivity of oil, k is the Boltzmann constant, T1 is temperature in Kelvin,"
+    },
+    {
+      "section": "265",
+      "heading": "PDF p. 13: 3.3. Influence of Incorporation of Moisture (67059069b2ffb956:p13:265:0f6200d7b07a)",
+      "pdf_page": 13,
+      "printed_page": "13 of 20",
+      "summary": "L is the Avogadro number, ρ is the density of oil, and MW is the molecular weight of"
+    },
+    {
+      "section": "266",
+      "heading": "PDF p. 13: 3.3. Influence of Incorporation of Moisture (67059069b2ffb956:p13:266:d0f406e8a396)",
+      "pdf_page": 13,
+      "printed_page": "13 of 20",
+      "summary": "oil. The (Lρ/3MW) term represents the volume of a single molecule, and kT1 means the"
+    },
+    {
+      "section": "267",
+      "heading": "PDF p. 13: 3.3. Influence of Incorporation of Moisture (67059069b2ffb956:p13:267:3352f03cac3f)",
+      "pdf_page": 13,
+      "printed_page": "13 of 20",
+      "summary": "amount of thermal energy available [45–47]. These formulas for permittivity help materially understand the experimental dielectric constant results. Lubricant typically has a dielectric constant ranging from 2.1 to 2.4. This depends on the viscosity of the oil, the oil density, the relative paraffinic, naphthenic, and aromatic contents, the temperature, the frequency of the electric field, and the additive content of the oil. Higher additive levels tend to increase the dielectric constant of uncontaminated oil because additives themselves have higher dielectric constants than base oil, and there is no dipole moment contribution in the base oil [48]. Looking at the results of the dielectric constant in Figures 14 and 15, the influence of moisture incorporation is obvious. The incorporation of moisture was relatively sensitive to variations in dielectric constant. This is because water has a relatively large and temperature-dependent dielectric constant due to its permanent electric dipole and the resultant effects of hydrogen bonding. Therefore, it is useful to utilize a lubricant sensor that can measure dielectric constant to determine the degree of moisture contamination in hydraulic oil."
+    },
+    {
+      "section": "268",
+      "heading": "PDF p. 14: 3.3. Influence of Incorporation of Moisture (67059069b2ffb956:p14:268:fb86744088d5)",
+      "pdf_page": 14,
+      "printed_page": "14 of 20",
+      "summary": "Each mechanical system has a different moisture tolerance for its lubricants. In general, the allowable moisture capacity of hydraulic oil for construction machinery is 2000 ppm."
+    },
+    {
+      "section": "269",
+      "heading": "PDF p. 14: 3.3. Influence of Incorporation of Moisture (67059069b2ffb956:p14:269:20a95560c9e4)",
+      "pdf_page": 14,
+      "printed_page": "14 of 20",
+      "summary": "Therefore, Figure 16 shows the allowable range of the dielectric constant when 2000 ppm of"
+    },
+    {
+      "section": "270",
+      "heading": "PDF p. 14: 3.3. Influence of Incorporation of Moisture (67059069b2ffb956:p14:270:d5c894ebb59f)",
+      "pdf_page": 14,
+      "printed_page": "14 of 20",
+      "summary": "moisture was introduced. The red solid line is the result of linear regression. Equation (9) shows the relationship between dielectric constant and temperature when adding 2000 ppm of moisture. Since the dielectric constant data had an almost constant width, the lower and upper limits were drawn with Linear fitting-2 (Equation (10)) and Linear fitting-3"
+    },
+    {
+      "section": "271",
+      "heading": "PDF p. 14: 3.3. Influence of Incorporation of Moisture (67059069b2ffb956:p14:271:84ecacfaf8b0)",
+      "pdf_page": 14,
+      "printed_page": "14 of 20",
+      "summary": "(Equation (11)), exhibited in Figure 16. In Equations (9)–(11), temperature (T) is given in"
+    },
+    {
+      "section": "272",
+      "heading": "PDF p. 14: 3.3. Influence of Incorporation of Moisture (67059069b2ffb956:p14:272:cab60918d26d)",
+      "pdf_page": 14,
+      "printed_page": "14 of 20",
+      "summary": "degrees Celsius."
+    },
+    {
+      "section": "273",
+      "heading": "PDF p. 14: 3.3. Influence of Incorporation of Moisture (67059069b2ffb956:p14:273:e33594ad9254)",
+      "pdf_page": 14,
+      "printed_page": "14 of 20",
+      "summary": "DC = −0.0018 × T + 2.33 (9)"
+    },
+    {
+      "section": "274",
+      "heading": "PDF p. 14: 3.3. Influence of Incorporation of Moisture (67059069b2ffb956:p14:274:8a6d8d0acf67)",
+      "pdf_page": 14,
+      "printed_page": "14 of 20",
+      "summary": "DC = −0.0018 × T + 2.32 (10)"
+    },
+    {
+      "section": "275",
+      "heading": "PDF p. 14: 3.3. Influence of Incorporation of Moisture (67059069b2ffb956:p14:275:b4b917b501e7)",
+      "pdf_page": 14,
+      "printed_page": "14 of 20",
+      "summary": "DC = −0.0018 × T + 2.34 (11)"
+    },
+    {
+      "section": "276",
+      "heading": "PDF p. 14: 3.3. Influence of Incorporation of Moisture (67059069b2ffb956:p14:276:4d0a51974c7f)",
+      "pdf_page": 14,
+      "printed_page": "14 of 20",
+      "summary": "Lubricants 2022 , 10 , x FOR PEER REVIEW 16 of 22"
+    },
+    {
+      "section": "277",
+      "heading": "PDF p. 14: 3.3. Influence of Incorporation of Moisture (67059069b2ffb956:p14:277:eae44f577254)",
+      "pdf_page": 14,
+      "printed_page": "14 of 20",
+      "summary": "perature in Kelvin, L is the Avogadro number, ρ is t he density of oil, and MW is the mo-"
+    },
+    {
+      "section": "278",
+      "heading": "PDF p. 14: 3.3. Influence of Incorporation of Moisture (67059069b2ffb956:p14:278:19ad8c1d99a8)",
+      "pdf_page": 14,
+      "printed_page": "14 of 20",
+      "summary": "lecular weight of oil. The (Lρ/3MW) term represents the volume of a single molecule, and"
+    },
+    {
+      "section": "279",
+      "heading": "PDF p. 14: 3.3. Influence of Incorporation of Moisture (67059069b2ffb956:p14:279:99b8271169b2)",
+      "pdf_page": 14,
+      "printed_page": "14 of 20",
+      "summary": "kT 1 means the amount of thermal energy available [45–47 ]. These formulas for permittiv- ity help materially understand the experimental die lectric constant results. Lubricant typically has a dielectric constant ranging from 2.1 to 2.4. This depends on the viscosity of the oil, the oil density, the relat ive paraffinic, naphthenic, and aromatic contents, the temperature, the frequency of the elec tric field, and the additive content of the oil. Higher additive levels tend to increase the dielectric constant of uncontaminated oil because additives themselves have higher dielectri c constants than base oil, and there is no dipole moment contribution in the base oil [4 8]. Looking at the results of the dielec- tric constant in Figures 14 and 15, the influence of moisture incorporation is obvious. The incorporation of moisture was relatively sensitive to variations in dielectric constant. This is because water has a relatively large and temperature-dependent dielectric constant due to its permanent electric dipole and the resultant effects of hydrogen bonding. Therefore, it is useful to utilize a lubricant sensor that can measure dielectric constant to determine the degree of moisture contamination in hydraulic o il. Each mechanical system has a different moisture tol erance for its lubricants. In gen- eral, the allowable moisture capacity of hydraulic oil for construction machinery is 2000"
+    },
+    {
+      "section": "280",
+      "heading": "PDF p. 14: 3.3. Influence of Incorporation of Moisture (67059069b2ffb956:p14:280:9ae085c130e8)",
+      "pdf_page": 14,
+      "printed_page": "14 of 20",
+      "summary": "ppm. Therefore, Figure 16 shows the allowable range of the dielectric constant when 2000"
+    },
+    {
+      "section": "281",
+      "heading": "PDF p. 14: 3.3. Influence of Incorporation of Moisture (67059069b2ffb956:p14:281:fd65c1ad20da)",
+      "pdf_page": 14,
+      "printed_page": "14 of 20",
+      "summary": "ppm of moisture was introduced. The red solid line is the result of linear regression. Equa- tion (9) shows the relationship between dielectric constant and temperature when adding 2000 ppm of moisture. Since the dielectric constant data had an almost constant width, the lower and upper limits were drawn with Linear fitti ng-2 (Equation (10)) and Linear fit-"
+    },
+    {
+      "section": "282",
+      "heading": "PDF p. 14: 3.3. Influence of Incorporation of Moisture (67059069b2ffb956:p14:282:593a68425cd3)",
+      "pdf_page": 14,
+      "printed_page": "14 of 20",
+      "summary": "ting-3 (Equation (11)), exhibited in Figure 16. In Equations (9)–(11), temperature (T) is"
+    },
+    {
+      "section": "283",
+      "heading": "PDF p. 14: 3.3. Influence of Incorporation of Moisture (67059069b2ffb956:p14:283:33606a6ce5f2)",
+      "pdf_page": 14,
+      "printed_page": "14 of 20",
+      "summary": "given in degrees Celsius."
+    },
+    {
+      "section": "284",
+      "heading": "PDF p. 14: 3.3. Influence of Incorporation of Moisture (67059069b2ffb956:p14:284:92acbc54a40e)",
+      "pdf_page": 14,
+      "printed_page": "14 of 20",
+      "summary": "DC = −0.0018 × T + 2.33 (9 )"
+    },
+    {
+      "section": "285",
+      "heading": "PDF p. 14: 3.3. Influence of Incorporation of Moisture (67059069b2ffb956:p14:285:848c1e65c13e)",
+      "pdf_page": 14,
+      "printed_page": "14 of 20",
+      "summary": "DC = −0.0018 × T + 2.32 (10 )"
+    },
+    {
+      "section": "286",
+      "heading": "PDF p. 14: 3.3. Influence of Incorporation of Moisture (67059069b2ffb956:p14:286:8552b52ab1fe)",
+      "pdf_page": 14,
+      "printed_page": "14 of 20",
+      "summary": "DC = −0.0018 × T + 2.34 (11 )"
+    },
+    {
+      "section": "287",
+      "heading": "PDF p. 14: 3.3. Influence of Incorporation of Moisture (67059069b2ffb956:p14:287:60e5566387d5)",
+      "pdf_page": 14,
+      "printed_page": "14 of 20",
+      "summary": "Figure 16. Variation in dielectric constant with changes in temperature at 2000 ppm introduced"
+    },
+    {
+      "section": "288",
+      "heading": "PDF p. 14: 3.3. Influence of Incorporation of Moisture (67059069b2ffb956:p14:288:abd040ce1802)",
+      "pdf_page": 14,
+      "printed_page": "14 of 20",
+      "summary": "moisture ."
+    },
+    {
+      "section": "289",
+      "heading": "PDF p. 14: 3.3. Influence of Incorporation of Moisture (67059069b2ffb956:p14:289:60e5566387d5)",
+      "pdf_page": 14,
+      "printed_page": "14 of 20",
+      "summary": "Figure 16. Variation in dielectric constant with changes in temperature at 2000 ppm introduced"
+    },
+    {
+      "section": "290",
+      "heading": "PDF p. 14: 3.3. Influence of Incorporation of Moisture (67059069b2ffb956:p14:290:52ce4b8fbb02)",
+      "pdf_page": 14,
+      "printed_page": "14 of 20",
+      "summary": "moisture."
+    },
+    {
+      "section": "291",
+      "heading": "PDF p. 14: 3.4. Influence of Varnish (67059069b2ffb956:p14:291:398282c8b9de)",
+      "pdf_page": 14,
+      "printed_page": "14 of 20",
+      "summary": "3.4. Influence of Varnish Various lubricant deterioration issues can affect lubrication systems. One of the serious problems in such systems is the presence of sludge and varnish. These products enter the lubricant in a dissolved form and accumulate until the lubricant reaches its capacity, which is referred to as the saturating point, where any excess is forced to convert into insoluble degradation products. Over time, some deposits can thermally cure to a tough enamel-like coating. Deposits that form on sensitive machines interfere with the flow of lubricant and the mechanical movements. The deposits can also contribute to wear and corrosion or impair heat transfer by clinging to surfaces [49]. Construction equipment also faces issues with varnish. An experiment was conducted on hydraulic oil used in construction equipment for 4156 h. At this time, the degree of contamination with varnish was identified using MPC (Membrane Patch Colorimetry). MPC testing was performed using RM200 of FLUITEC."
+    },
+    {
+      "section": "292",
+      "heading": "PDF p. 14: 3.4. Influence of Varnish (67059069b2ffb956:p14:292:37bd6e88dd68)",
+      "pdf_page": 14,
+      "printed_page": "14 of 20",
+      "summary": "Figure 17 shows the sludge filtered onto the membrane patch by the MPC test. The"
+    },
+    {
+      "section": "293",
+      "heading": "PDF p. 14: 3.4. Influence of Varnish (67059069b2ffb956:p14:293:e406d73bb9e1)",
+      "pdf_page": 14,
+      "printed_page": "14 of 20",
+      "summary": "MPC result was 95.1. Unfortunately, there is no MPC test criterion for hydraulic oil in construction equipment. Therefore, the MPC criterion provided by NORIA (company) for turbine oil was used as a baseline. When the result of the MPC test is less than 15, NORIA considers it to be normal; when it is 30 or more, it is considered abnormal; and when it exceeds 40, the varnish contamination is judged to be serious [49]."
+    },
+    {
+      "section": "294",
+      "heading": "PDF p. 15: 3.4. Influence of Varnish (67059069b2ffb956:p15:294:d9dd2b6d8355)",
+      "pdf_page": 15,
+      "printed_page": "15 of 20",
+      "summary": "Figure 17. MPC test of used oil (4156 h)."
+    },
+    {
+      "section": "295",
+      "heading": "PDF p. 15: 3.4. Influence of Varnish (67059069b2ffb956:p15:295:8a6e1bbb1266)",
+      "pdf_page": 15,
+      "printed_page": "15 of 20",
+      "summary": "Table 4 shows the results of off-line analysis comparing unused oil to the oil used"
+    },
+    {
+      "section": "296",
+      "heading": "PDF p. 15: 3.4. Influence of Varnish (67059069b2ffb956:p15:296:d40b75b59720)",
+      "pdf_page": 15,
+      "printed_page": "15 of 20",
+      "summary": "in the experiment. Elemental analysis was performed using ICP (Inductively Coupled Plasma). The kinematic viscosity of the used oil was lower than that of unused oil. This was because of the decrease in viscosity that occurred due to shear during operation. The increase in aluminum and silicon in used oil was attributed to the incorporation of soil dust. The reason for this is that the main components of soil are aluminum and silicon. The decrease in phosphorus and zinc in used oil occurred because anti-wear additives disappeared due to abrasion resistance and friction reduction action; the increase in iron, copper, and antimony was considered to be a phenomenon caused by wear."
+    },
+    {
+      "section": "297",
+      "heading": "PDF p. 15: 3.4. Influence of Varnish (67059069b2ffb956:p15:297:7cdb94ab9f61)",
+      "pdf_page": 15,
+      "printed_page": "15 of 20",
+      "summary": "Table 4. Results of off-line oil analysis."
+    },
+    {
+      "section": "298",
+      "heading": "PDF p. 15: 3.4. Influence of Varnish (67059069b2ffb956:p15:298:26c5aa4aca43)",
+      "pdf_page": 15,
+      "printed_page": "15 of 20",
+      "summary": "Measurement Items Unused Oil Used Oil (4156 h) Viscosity @ 40 °C (cSt) 48.28 46.36 Viscosity @ 100 °C (cSt) 8.23 7.90 Viscosity Index 145.0 141.0 Magnesium, Mg (ppm) 0.9 0.3 Calcium, Ca (ppm) 74.5 67.6 Phosphorus, P (ppm) 463.2 400.0 Zinc, Zn (ppm) 725.8 566.3 Silicon, Si (ppm) 0.0 1.5 Boron, B (ppm) 0.0 0.1 Sodium, Na (ppm) 0.1 2.2 Potassium, K (ppm) 0.0 0.3 Iron, Fe (ppm) 0.1 32.2 Lead, Pb (ppm) 0.1 0.3 Copper, Cu (ppm) 0.0 3.8 Tin, Sn (ppm) 0.0 1.0 Aluminum, Al (ppm) 0.0 0.6 Molybdenum, Mo (ppm) 0.2 0.4 Titanium, Ti (ppm) 0.0 0.2 Antimony, Sb (ppm) 1.3 2.0 Manganese, Mn (ppm) 0.0 0.8"
+    },
+    {
+      "section": "299",
+      "heading": "PDF p. 15: 3.4. Influence of Varnish (67059069b2ffb956:p15:299:0bc550864a44)",
+      "pdf_page": 15,
+      "printed_page": "15 of 20",
+      "summary": "Figure 18 shows the variation in absolute viscosity with changes in temperature for"
+    },
+    {
+      "section": "300",
+      "heading": "PDF p. 15: 3.4. Influence of Varnish (67059069b2ffb956:p15:300:16407751aa17)",
+      "pdf_page": 15,
+      "printed_page": "15 of 20",
+      "summary": "unused and used oil. The block square dots indicate the results for unused oil, and the red circle dots indicate those for used oil. The area between the upper guideline and the lower"
+    },
+    {
+      "section": "301",
+      "heading": "PDF p. 15: 3.4. Influence of Varnish (67059069b2ffb956:p15:301:2fd2a48bc122)",
+      "pdf_page": 15,
+      "printed_page": "15 of 20",
+      "summary": "guideline indicates the allowable range of absolute viscosity, as shown in Figure 9a. The"
+    },
+    {
+      "section": "302",
+      "heading": "PDF p. 15: 3.4. Influence of Varnish (67059069b2ffb956:p15:302:a774e5fcc263)",
+      "pdf_page": 15,
+      "printed_page": "15 of 20",
+      "summary": "viscosity of the used oil was lower than that of unused oil. This is a phenomenon caused by shear, as mentioned earlier in the results of the off-line oil analysis. However, the viscosities of the used oil were within the allowable range. In this way, it is possible to diagnose the condition of the lubricant and the machine through real-time viscosity monitoring after setting the allowable range of viscosity."
+    },
+    {
+      "section": "303",
+      "heading": "PDF p. 16: 3.4. Influence of Varnish (67059069b2ffb956:p16:303:71f217174dc8)",
+      "pdf_page": 16,
+      "printed_page": "16 of 20",
+      "summary": "Lubricants 2022 , 10 , x FOR PEER REVIEW 19 of 22"
+    },
+    {
+      "section": "304",
+      "heading": "PDF p. 16: 3.4. Influence of Varnish (67059069b2ffb956:p16:304:7d496c4f5be3)",
+      "pdf_page": 16,
+      "printed_page": "16 of 20",
+      "summary": "In this study, various experiments were conducted on various sources of contamina- tion of hydraulic oil for construction equipment. I n actual hydraulic oil in the field, vari- ous types of pollution, such as oxidation and infiltration of dust or moisture, may proceed simultaneously. In other words, it is difficult to analyze the conditions of hydraulic oil solely by monitoring the properties obtained by an integrated oil sensor without research results on the variation in properties caused by each pollutant. It is also difficult to analyze data obtained in the field because such data contai n noise. Furthermore, precise analysis in the laboratory, such as elemental analysis, is n eeded to understand the causes. There- fore, this study provides basic data necessary for d iagnosing the condition of hydraulic oil in construction equipment. In particular, it suggests the possibility of using the dielec- tric constant, which is sensitive to contamination w ith moisture and varnish. In addition, these results are expected to serve as a basis for a nalyzing the results of field tests and to be useful for establishing oil diagnostic standards . Each manufacturer of construction equipment has its own management standards for hydraulic oil. When important proper- ties and values corresponding to these management standards are found using integrated oil sensors, oil condition diagnosis using the sensors is possible. In that respect, this study"
+    },
+    {
+      "section": "305",
+      "heading": "PDF p. 16: 3.4. Influence of Varnish (67059069b2ffb956:p16:305:5652c2dfad3f)",
+      "pdf_page": 16,
+      "printed_page": "16 of 20",
+      "summary": "shows that it is possible to diagnose varnish and moisture contamination by obtaining the dielectric constant through an integrated oil sensor."
+    },
+    {
+      "section": "306",
+      "heading": "PDF p. 16: 3.4. Influence of Varnish (67059069b2ffb956:p16:306:3d55c1f8bdd4)",
+      "pdf_page": 16,
+      "printed_page": "16 of 20",
+      "summary": "Figure 18. Variation in absolute viscosity with changes in temperature for unused and used oil."
+    },
+    {
+      "section": "307",
+      "heading": "PDF p. 16: 3.4. Influence of Varnish (67059069b2ffb956:p16:307:57778e34ab42)",
+      "pdf_page": 16,
+      "printed_page": "16 of 20",
+      "summary": "Figure 19. Variation in dielectric constant with changes in temperature for unused and used oil."
+    },
+    {
+      "section": "308",
+      "heading": "PDF p. 16: 3.4. Influence of Varnish (67059069b2ffb956:p16:308:3d55c1f8bdd4)",
+      "pdf_page": 16,
+      "printed_page": "16 of 20",
+      "summary": "Figure 18. Variation in absolute viscosity with changes in temperature for unused and used oil."
+    },
+    {
+      "section": "309",
+      "heading": "PDF p. 16: 3.4. Influence of Varnish (67059069b2ffb956:p16:309:235b7240d257)",
+      "pdf_page": 16,
+      "printed_page": "16 of 20",
+      "summary": "Figure 19 represents the variation in dielectric constant with changes in temperature"
+    },
+    {
+      "section": "310",
+      "heading": "PDF p. 16: 3.4. Influence of Varnish (67059069b2ffb956:p16:310:d4383ae777f5)",
+      "pdf_page": 16,
+      "printed_page": "16 of 20",
+      "summary": "for unused and used oil. The block square dots indicate the results for unused oil and the red circle dots indicate those for used oil. The blue triangle dots are the results when 2000 ppm of moisture was mixed with the unused oil, and the data are the same as shown"
+    },
+    {
+      "section": "311",
+      "heading": "PDF p. 16: 3.4. Influence of Varnish (67059069b2ffb956:p16:311:363d9dadd3ad)",
+      "pdf_page": 16,
+      "printed_page": "16 of 20",
+      "summary": "in Figure 14a. The range of measured values is indicated by the upper and lower limit lines."
+    },
+    {
+      "section": "312",
+      "heading": "PDF p. 16: 3.4. Influence of Varnish (67059069b2ffb956:p16:312:0aac5644ba4b)",
+      "pdf_page": 16,
+      "printed_page": "16 of 20",
+      "summary": "The dielectric constant exhibited by the used oil with its varnish contamination was larger than that of the unused oil contaminated with 2000 ppm of moisture. As oxidation proceeds, AN also increases, and residues such as sludge form, causing varnish contamination. This phenomenon can also be understood via the Debye formula (Equation (8)). An explanation of the reason for this is as follows. When lubricant is contaminated with varnish, the dielectric constant increases substantially, because of increases in molecular weight and AN due to oxidation and deterioration [ 49]. Furthermore, metal elements such as iron and copper were increased in used oil according to the off-line oil analysis. Metals have an infinite dielectric constant because they are conductors. As a result, the increased metal elements in used oil contribute to increases in the dielectric constant [ 48]. This result indicates that, when the allowable levels of varnish contamination are determined, the varnish contamination of hydraulic oil can be diagnosed by measuring the dielectric constant. The variation in dielectric constant caused by varnish contamination is clearly visible and can be identified."
+    },
+    {
+      "section": "313",
+      "heading": "PDF p. 16: 3.4. Influence of Varnish (67059069b2ffb956:p16:313:71f217174dc8)",
+      "pdf_page": 16,
+      "printed_page": "16 of 20",
+      "summary": "Lubricants 2022 , 10 , x FOR PEER REVIEW 19 of 22"
+    },
+    {
+      "section": "314",
+      "heading": "PDF p. 16: 3.4. Influence of Varnish (67059069b2ffb956:p16:314:7d496c4f5be3)",
+      "pdf_page": 16,
+      "printed_page": "16 of 20",
+      "summary": "In this study, various experiments were conducted on various sources of contamina- tion of hydraulic oil for construction equipment. I n actual hydraulic oil in the field, vari- ous types of pollution, such as oxidation and infiltration of dust or moisture, may proceed simultaneously. In other words, it is difficult to analyze the conditions of hydraulic oil solely by monitoring the properties obtained by an integrated oil sensor without research results on the variation in properties caused by each pollutant. It is also difficult to analyze data obtained in the field because such data contai n noise. Furthermore, precise analysis in the laboratory, such as elemental analysis, is n eeded to understand the causes. There- fore, this study provides basic data necessary for d iagnosing the condition of hydraulic oil in construction equipment. In particular, it suggests the possibility of using the dielec- tric constant, which is sensitive to contamination w ith moisture and varnish. In addition, these results are expected to serve as a basis for a nalyzing the results of field tests and to be useful for establishing oil diagnostic standards . Each manufacturer of construction equipment has its own management standards for hydraulic oil. When important proper- ties and values corresponding to these management standards are found using integrated oil sensors, oil condition diagnosis using the sensors is possible. In that respect, this study"
+    },
+    {
+      "section": "315",
+      "heading": "PDF p. 16: 3.4. Influence of Varnish (67059069b2ffb956:p16:315:5652c2dfad3f)",
+      "pdf_page": 16,
+      "printed_page": "16 of 20",
+      "summary": "shows that it is possible to diagnose varnish and moisture contamination by obtaining the dielectric constant through an integrated oil sensor."
+    },
+    {
+      "section": "316",
+      "heading": "PDF p. 16: 3.4. Influence of Varnish (67059069b2ffb956:p16:316:3d55c1f8bdd4)",
+      "pdf_page": 16,
+      "printed_page": "16 of 20",
+      "summary": "Figure 18. Variation in absolute viscosity with changes in temperature for unused and used oil."
+    },
+    {
+      "section": "317",
+      "heading": "PDF p. 16: 3.4. Influence of Varnish (67059069b2ffb956:p16:317:57778e34ab42)",
+      "pdf_page": 16,
+      "printed_page": "16 of 20",
+      "summary": "Figure 19. Variation in dielectric constant with changes in temperature for unused and used oil."
+    },
+    {
+      "section": "318",
+      "heading": "PDF p. 16: 3.4. Influence of Varnish (67059069b2ffb956:p16:318:57778e34ab42)",
+      "pdf_page": 16,
+      "printed_page": "16 of 20",
+      "summary": "Figure 19. Variation in dielectric constant with changes in temperature for unused and used oil."
+    },
+    {
+      "section": "319",
+      "heading": "PDF p. 16: 3.4. Influence of Varnish (67059069b2ffb956:p16:319:c3d8b9a6b30c)",
+      "pdf_page": 16,
+      "printed_page": "16 of 20",
+      "summary": "In this study, various experiments were conducted on various sources of contamination of hydraulic oil for construction equipment. In actual hydraulic oil in the field, various types of pollution, such as oxidation and infiltration of dust or moisture, may proceed simultaneously. In other words, it is difficult to analyze the conditions of hydraulic oil"
+    },
+    {
+      "section": "320",
+      "heading": "PDF p. 17: 3.4. Influence of Varnish (67059069b2ffb956:p17:320:187377b0d25c)",
+      "pdf_page": 17,
+      "printed_page": "17 of 20",
+      "summary": "solely by monitoring the properties obtained by an integrated oil sensor without research results on the variation in properties caused by each pollutant. It is also difficult to analyze data obtained in the field because such data contain noise. Furthermore, precise analysis in the laboratory, such as elemental analysis, is needed to understand the causes. Therefore, this study provides basic data necessary for diagnosing the condition of hydraulic oil in construction equipment. In particular, it suggests the possibility of using the dielectric constant, which is sensitive to contamination with moisture and varnish. In addition, these results are expected to serve as a basis for analyzing the results of field tests and to be useful for establishing oil diagnostic standards. Each manufacturer of construction equipment has its own management standards for hydraulic oil. When important properties and values corresponding to these management standards are found using integrated oil sensors, oil condition diagnosis using the sensors is possible. In that respect, this study shows that it is possible to diagnose varnish and moisture contamination by obtaining the dielectric constant through an integrated oil sensor."
+    },
+    {
+      "section": "321",
+      "heading": "PDF p. 17: 4. Conclusions (67059069b2ffb956:p17:321:b12a14d4200b)",
+      "pdf_page": 17,
+      "printed_page": "17 of 20",
+      "summary": "4. Conclusions In this study, experiments were conducted related to diagnosing the condition of hydraulic oil for construction equipment. These results provide guidelines for condition monitoring via integrated oil sensors, and are useful for assessing the practicality of condi- tion diagnosis using oil analysis. The integrated oil sensor that was used could measure the absolute viscosity, density, temperature, and dielectric constant of hydraulic oil. The experimental results obtained in field tests are useful, but it is difficult to estimate variations in the properties of hydraulic oil caused by the influence of each pollutant. By contrast, in this study, the influence of each pollutant could be efficiently estimated, and the degree of variation in the main properties could be easily grasped. It was also possible to find the main variations in properties related to major contaminants in construction equipment. To achieve this, a simple experimental device was constructed, and a condition monitoring pro- gram was used to investigate the influence of foreign materials and varnish contamination. There was little variation in the properties of the lubricant when introducing small amounts of dust or improper oil. On the other hand, a distinct variation in properties appeared when a small amount of moisture was introduced. Absolute viscosity was minimally reduced due to the incorporation of moisture, but dielectric constant was reflected relatively sensitively."
+    },
+    {
+      "section": "322",
+      "heading": "PDF p. 17: 4. Conclusions (67059069b2ffb956:p17:322:9396b80f9ec7)",
+      "pdf_page": 17,
+      "printed_page": "17 of 20",
+      "summary": "Moreover, when varnish contamination occurred, the dielectric constant showed distinct variation compared to that of uncontaminated oil. This was because the incorporation of moisture substantially affected the dipole moment, and the generation of varnish also affected the dipole moment due to oxidation. Through these experimental results, it can be seen that measuring the dielectric constant was an effective means for diagnosing the condition of hydraulic oil. By comparison, because the incorporation of a small amount of dust and improper oil did not have a large effect on the variation in dielectric constant, condition diagnosis through the electric constant was not useful in such cases. Following this experiment, additional confirmation work through field tests is required. Moreover, in order to analyze the results of chemical reactions induced by the foreign materials, tests of longer time period must be performed after the incorporation of foreign materials. Author Contributions: Conceptualization, S.-H.H. and H.-G.J.; literature review and formal analysis, S.-H.H.; writing—original draft preparation, methodology. All authors have read and agreed to the published version of the manuscript. Data Availability Statement: Not applicable. Acknowledgments: This work was supported by the Dongguk University Research Fund of 2021. Conflicts of Interest: The authors declare no conflict of interest."
+    },
+    {
+      "section": "323",
+      "heading": "PDF p. 18: 4. Conclusions (67059069b2ffb956:p18:323:453f9e60eac4)",
+      "pdf_page": 18,
+      "printed_page": "18 of 20",
+      "summary": "Nomenclature AV Absolute viscosity (cP) Co Capacitance in a vacuum C’ Capacitance of a material (lubricant) DC Dielectric constant of fluid E Electric field L Avogadro Number (6.02 × 1023 molecules of oil /mole) MW Molecular weight (g/mole) T Temperature in degrees Celsius (◦C) T1 Temperature Kelvin k Boltzmann constant (1.31 × 10−23 joules/degree Kelvin)"
+    },
+    {
+      "section": "324",
+      "heading": "PDF p. 18: 4. Conclusions (67059069b2ffb956:p18:324:230c996ef1cf)",
+      "pdf_page": 18,
+      "printed_page": "18 of 20",
+      "summary": "α Polarizability"
+    },
+    {
+      "section": "325",
+      "heading": "PDF p. 18: 4. Conclusions (67059069b2ffb956:p18:325:5e5e86a3c472)",
+      "pdf_page": 18,
+      "printed_page": "18 of 20",
+      "summary": "ε Permittivity"
+    },
+    {
+      "section": "326",
+      "heading": "PDF p. 18: 4. Conclusions (67059069b2ffb956:p18:326:d8506f197f37)",
+      "pdf_page": 18,
+      "printed_page": "18 of 20",
+      "summary": "εo Permittivity in a vacuum"
+    },
+    {
+      "section": "327",
+      "heading": "PDF p. 18: 4. Conclusions (67059069b2ffb956:p18:327:0d9b768d0438)",
+      "pdf_page": 18,
+      "printed_page": "18 of 20",
+      "summary": "εm Permittivity of a material(lubricant)"
+    },
+    {
+      "section": "328",
+      "heading": "PDF p. 18: 4. Conclusions (67059069b2ffb956:p18:328:a3cfcdaf6d27)",
+      "pdf_page": 18,
+      "printed_page": "18 of 20",
+      "summary": "μ1 Dipole moment"
+    },
+    {
+      "section": "329",
+      "heading": "PDF p. 18: 4. Conclusions (67059069b2ffb956:p18:329:a0e2ed4e6c59)",
+      "pdf_page": 18,
+      "printed_page": "18 of 20",
+      "summary": "ρ Density of fluid (g/m 3)"
+    }
+  ]
+}

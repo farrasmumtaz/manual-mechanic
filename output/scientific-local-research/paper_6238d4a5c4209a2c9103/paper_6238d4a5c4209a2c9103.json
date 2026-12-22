@@ -1,0 +1,2828 @@
+{
+  "scope": "general",
+  "manufacturer": "Not applicable: scientific research, not manufacturer documentation",
+  "publisher": "MDPI",
+  "source_host": "doi.org (resolver; original download host not established)",
+  "document_number": "10.3390/make8120414",
+  "revision": "Not stated: source identified by DOI or SHA-256",
+  "url": "https://doi.org/10.3390/make8120414",
+  "source_sha256": "e01e1e061184fc9999113a825e61ecc02d6b1081e573774820afcafb09710174",
+  "rights_status": "local_research_unverified",
+  "applicability": [],
+  "locations": {
+    "1 PDF p. 1: Abstract (e01e1e061184fc99:p1:1:9af62cf51584)": {
+      "section": "1",
+      "pdf_page": 1,
+      "printed_page": "not detected; PDF p. 1"
+    },
+    "2 PDF p. 1: Abstract (e01e1e061184fc99:p1:2:f4173924fade)": {
+      "section": "2",
+      "pdf_page": 1,
+      "printed_page": "not detected; PDF p. 1"
+    },
+    "3 PDF p. 1: Abstract (e01e1e061184fc99:p1:3:4fbb934d9f86)": {
+      "section": "3",
+      "pdf_page": 1,
+      "printed_page": "not detected; PDF p. 1"
+    },
+    "4 PDF p. 1: 1. Introduction (e01e1e061184fc99:p1:4:170c7bb26d7c)": {
+      "section": "4",
+      "pdf_page": 1,
+      "printed_page": "not detected; PDF p. 1"
+    },
+    "5 PDF p. 2: 1. Introduction (e01e1e061184fc99:p2:5:64b3d1782866)": {
+      "section": "5",
+      "pdf_page": 2,
+      "printed_page": "2 of 47"
+    },
+    "6 PDF p. 2: 1. Introduction (e01e1e061184fc99:p2:6:8e20e6e4d662)": {
+      "section": "6",
+      "pdf_page": 2,
+      "printed_page": "2 of 47"
+    },
+    "7 PDF p. 2: 1. Introduction (e01e1e061184fc99:p2:7:0ca4a6b3bd78)": {
+      "section": "7",
+      "pdf_page": 2,
+      "printed_page": "2 of 47"
+    },
+    "8 PDF p. 2: 1. Introduction (e01e1e061184fc99:p2:8:26810031e1e0)": {
+      "section": "8",
+      "pdf_page": 2,
+      "printed_page": "2 of 47"
+    },
+    "9 PDF p. 2: 1. Introduction (e01e1e061184fc99:p2:9:17d6ceb3527b)": {
+      "section": "9",
+      "pdf_page": 2,
+      "printed_page": "2 of 47"
+    },
+    "10 PDF p. 2: 1. Introduction (e01e1e061184fc99:p2:10:6814a624dacf)": {
+      "section": "10",
+      "pdf_page": 2,
+      "printed_page": "2 of 47"
+    },
+    "11 PDF p. 3: 1. Introduction (e01e1e061184fc99:p3:11:4079454194db)": {
+      "section": "11",
+      "pdf_page": 3,
+      "printed_page": "3 of 47"
+    },
+    "12 PDF p. 3: 1. Introduction (e01e1e061184fc99:p3:12:9573550383c2)": {
+      "section": "12",
+      "pdf_page": 3,
+      "printed_page": "3 of 47"
+    },
+    "13 PDF p. 3: 1. Introduction (e01e1e061184fc99:p3:13:7b443cbbcc30)": {
+      "section": "13",
+      "pdf_page": 3,
+      "printed_page": "3 of 47"
+    },
+    "14 PDF p. 3: 2. Related Surveys (e01e1e061184fc99:p3:14:d918e6799f4e)": {
+      "section": "14",
+      "pdf_page": 3,
+      "printed_page": "3 of 47"
+    },
+    "15 PDF p. 3: 2. Related Surveys (e01e1e061184fc99:p3:15:fedf0e250b44)": {
+      "section": "15",
+      "pdf_page": 3,
+      "printed_page": "3 of 47"
+    },
+    "16 PDF p. 3: 2. Related Surveys (e01e1e061184fc99:p3:16:a64e00c1fe63)": {
+      "section": "16",
+      "pdf_page": 3,
+      "printed_page": "3 of 47"
+    },
+    "17 PDF p. 3: 2. Related Surveys (e01e1e061184fc99:p3:17:f0698ca2a12a)": {
+      "section": "17",
+      "pdf_page": 3,
+      "printed_page": "3 of 47"
+    },
+    "18 PDF p. 3: 2. Related Surveys (e01e1e061184fc99:p3:18:b395130e9506)": {
+      "section": "18",
+      "pdf_page": 3,
+      "printed_page": "3 of 47"
+    },
+    "19 PDF p. 3: 2. Related Surveys (e01e1e061184fc99:p3:19:941f240f4c46)": {
+      "section": "19",
+      "pdf_page": 3,
+      "printed_page": "3 of 47"
+    },
+    "20 PDF p. 4: 2. Related Surveys (e01e1e061184fc99:p4:20:36a6b06c38f2)": {
+      "section": "20",
+      "pdf_page": 4,
+      "printed_page": "4 of 47"
+    },
+    "21 PDF p. 4: 2. Related Surveys (e01e1e061184fc99:p4:21:105f7d9a176a)": {
+      "section": "21",
+      "pdf_page": 4,
+      "printed_page": "4 of 47"
+    },
+    "22 PDF p. 4: 2. Related Surveys (e01e1e061184fc99:p4:22:c728d9612ff8)": {
+      "section": "22",
+      "pdf_page": 4,
+      "printed_page": "4 of 47"
+    },
+    "23 PDF p. 4: 2. Related Surveys (e01e1e061184fc99:p4:23:c2ac4940ad54)": {
+      "section": "23",
+      "pdf_page": 4,
+      "printed_page": "4 of 47"
+    },
+    "24 PDF p. 4: 2. Related Surveys (e01e1e061184fc99:p4:24:157e924735e4)": {
+      "section": "24",
+      "pdf_page": 4,
+      "printed_page": "4 of 47"
+    },
+    "25 PDF p. 4: 2. Related Surveys (e01e1e061184fc99:p4:25:8689af5ecc86)": {
+      "section": "25",
+      "pdf_page": 4,
+      "printed_page": "4 of 47"
+    },
+    "26 PDF p. 4: 2. Related Surveys (e01e1e061184fc99:p4:26:9ccf3662a6ea)": {
+      "section": "26",
+      "pdf_page": 4,
+      "printed_page": "4 of 47"
+    },
+    "27 PDF p. 4: 3. Review Methodology (e01e1e061184fc99:p4:27:590acb64d1fc)": {
+      "section": "27",
+      "pdf_page": 4,
+      "printed_page": "4 of 47"
+    },
+    "28 PDF p. 4: 3. Review Methodology (e01e1e061184fc99:p4:28:441e0ce680e4)": {
+      "section": "28",
+      "pdf_page": 4,
+      "printed_page": "4 of 47"
+    },
+    "29 PDF p. 4: 3. Review Methodology (e01e1e061184fc99:p4:29:b20e844ac808)": {
+      "section": "29",
+      "pdf_page": 4,
+      "printed_page": "4 of 47"
+    },
+    "30 PDF p. 4: 3. Review Methodology (e01e1e061184fc99:p4:30:823d21848690)": {
+      "section": "30",
+      "pdf_page": 4,
+      "printed_page": "4 of 47"
+    },
+    "31 PDF p. 4: 3. Review Methodology (e01e1e061184fc99:p4:31:e7016db1a1f4)": {
+      "section": "31",
+      "pdf_page": 4,
+      "printed_page": "4 of 47"
+    },
+    "32 PDF p. 5: 3. Review Methodology (e01e1e061184fc99:p5:32:220d34a23347)": {
+      "section": "32",
+      "pdf_page": 5,
+      "printed_page": "5 of 47"
+    },
+    "33 PDF p. 5: 3. Review Methodology (e01e1e061184fc99:p5:33:82661b18819c)": {
+      "section": "33",
+      "pdf_page": 5,
+      "printed_page": "5 of 47"
+    },
+    "34 PDF p. 5: 3. Review Methodology (e01e1e061184fc99:p5:34:5507247734a0)": {
+      "section": "34",
+      "pdf_page": 5,
+      "printed_page": "5 of 47"
+    },
+    "35 PDF p. 5: 3. Review Methodology (e01e1e061184fc99:p5:35:efce24f74936)": {
+      "section": "35",
+      "pdf_page": 5,
+      "printed_page": "5 of 47"
+    },
+    "36 PDF p. 5: 3. Review Methodology (e01e1e061184fc99:p5:36:8aff0877e6be)": {
+      "section": "36",
+      "pdf_page": 5,
+      "printed_page": "5 of 47"
+    },
+    "37 PDF p. 5: 3. Review Methodology (e01e1e061184fc99:p5:37:fce01ed9e5bc)": {
+      "section": "37",
+      "pdf_page": 5,
+      "printed_page": "5 of 47"
+    },
+    "38 PDF p. 5: 3. Review Methodology (e01e1e061184fc99:p5:38:9cb370ecd444)": {
+      "section": "38",
+      "pdf_page": 5,
+      "printed_page": "5 of 47"
+    },
+    "39 PDF p. 6: 3. Review Methodology (e01e1e061184fc99:p6:39:9ababb9d5573)": {
+      "section": "39",
+      "pdf_page": 6,
+      "printed_page": "6 of 47"
+    },
+    "40 PDF p. 6: 3. Review Methodology (e01e1e061184fc99:p6:40:024b57d4d683)": {
+      "section": "40",
+      "pdf_page": 6,
+      "printed_page": "6 of 47"
+    },
+    "41 PDF p. 6: 3. Review Methodology (e01e1e061184fc99:p6:41:e34d56d00bd0)": {
+      "section": "41",
+      "pdf_page": 6,
+      "printed_page": "6 of 47"
+    },
+    "42 PDF p. 6: 3. Review Methodology (e01e1e061184fc99:p6:42:ba09d34196df)": {
+      "section": "42",
+      "pdf_page": 6,
+      "printed_page": "6 of 47"
+    },
+    "43 PDF p. 6: 3. Review Methodology (e01e1e061184fc99:p6:43:c1311594b76b)": {
+      "section": "43",
+      "pdf_page": 6,
+      "printed_page": "6 of 47"
+    },
+    "44 PDF p. 6: 3. Review Methodology (e01e1e061184fc99:p6:44:774616683a77)": {
+      "section": "44",
+      "pdf_page": 6,
+      "printed_page": "6 of 47"
+    },
+    "45 PDF p. 6: 3. Review Methodology (e01e1e061184fc99:p6:45:d24c8565d4c0)": {
+      "section": "45",
+      "pdf_page": 6,
+      "printed_page": "6 of 47"
+    },
+    "46 PDF p. 6: 3. Review Methodology (e01e1e061184fc99:p6:46:9f927af5c7f2)": {
+      "section": "46",
+      "pdf_page": 6,
+      "printed_page": "6 of 47"
+    },
+    "47 PDF p. 6: 3. Review Methodology (e01e1e061184fc99:p6:47:23eb22376e40)": {
+      "section": "47",
+      "pdf_page": 6,
+      "printed_page": "6 of 47"
+    },
+    "48 PDF p. 6: 3. Review Methodology (e01e1e061184fc99:p6:48:2c911a05c5a9)": {
+      "section": "48",
+      "pdf_page": 6,
+      "printed_page": "6 of 47"
+    },
+    "49 PDF p. 6: 3. Review Methodology (e01e1e061184fc99:p6:49:31e9aac82ecf)": {
+      "section": "49",
+      "pdf_page": 6,
+      "printed_page": "6 of 47"
+    },
+    "50 PDF p. 6: 3. Review Methodology (e01e1e061184fc99:p6:50:2060f34dd2fc)": {
+      "section": "50",
+      "pdf_page": 6,
+      "printed_page": "6 of 47"
+    },
+    "51 PDF p. 6: 3. Review Methodology (e01e1e061184fc99:p6:51:abcefcdc39b1)": {
+      "section": "51",
+      "pdf_page": 6,
+      "printed_page": "6 of 47"
+    },
+    "52 PDF p. 6: 3. Review Methodology (e01e1e061184fc99:p6:52:455cb59dbc67)": {
+      "section": "52",
+      "pdf_page": 6,
+      "printed_page": "6 of 47"
+    },
+    "53 PDF p. 6: 3. Review Methodology (e01e1e061184fc99:p6:53:59c9db1bf636)": {
+      "section": "53",
+      "pdf_page": 6,
+      "printed_page": "6 of 47"
+    },
+    "54 PDF p. 6: 3. Review Methodology (e01e1e061184fc99:p6:54:b8b447e9c80d)": {
+      "section": "54",
+      "pdf_page": 6,
+      "printed_page": "6 of 47"
+    },
+    "55 PDF p. 6: 3. Review Methodology (e01e1e061184fc99:p6:55:8e8aa79be948)": {
+      "section": "55",
+      "pdf_page": 6,
+      "printed_page": "6 of 47"
+    },
+    "56 PDF p. 6: 3. Review Methodology (e01e1e061184fc99:p6:56:3d5adafc262e)": {
+      "section": "56",
+      "pdf_page": 6,
+      "printed_page": "6 of 47"
+    },
+    "57 PDF p. 6: 3. Review Methodology (e01e1e061184fc99:p6:57:20f98b3c3fad)": {
+      "section": "57",
+      "pdf_page": 6,
+      "printed_page": "6 of 47"
+    },
+    "58 PDF p. 6: 3. Review Methodology (e01e1e061184fc99:p6:58:5fa4cc851d10)": {
+      "section": "58",
+      "pdf_page": 6,
+      "printed_page": "6 of 47"
+    },
+    "59 PDF p. 6: 3. Review Methodology (e01e1e061184fc99:p6:59:31dbcafbbfc8)": {
+      "section": "59",
+      "pdf_page": 6,
+      "printed_page": "6 of 47"
+    },
+    "60 PDF p. 6: 3. Review Methodology (e01e1e061184fc99:p6:60:d273f76fc5ac)": {
+      "section": "60",
+      "pdf_page": 6,
+      "printed_page": "6 of 47"
+    },
+    "61 PDF p. 6: 3. Review Methodology (e01e1e061184fc99:p6:61:eac404fe6495)": {
+      "section": "61",
+      "pdf_page": 6,
+      "printed_page": "6 of 47"
+    },
+    "62 PDF p. 6: 3. Review Methodology (e01e1e061184fc99:p6:62:d963d60703fe)": {
+      "section": "62",
+      "pdf_page": 6,
+      "printed_page": "6 of 47"
+    },
+    "63 PDF p. 6: 3. Review Methodology (e01e1e061184fc99:p6:63:79bf8cb07e64)": {
+      "section": "63",
+      "pdf_page": 6,
+      "printed_page": "6 of 47"
+    },
+    "64 PDF p. 6: 4. Manufacturing Applications (RQ1) (e01e1e061184fc99:p6:64:9b9309882ad8)": {
+      "section": "64",
+      "pdf_page": 6,
+      "printed_page": "6 of 47"
+    },
+    "65 PDF p. 6: 4.1. Taxonomy (e01e1e061184fc99:p6:65:af25e6aaa363)": {
+      "section": "65",
+      "pdf_page": 6,
+      "printed_page": "6 of 47"
+    },
+    "66 PDF p. 6: 4.1. Taxonomy (e01e1e061184fc99:p6:66:3729fdee4638)": {
+      "section": "66",
+      "pdf_page": 6,
+      "printed_page": "6 of 47"
+    },
+    "67 PDF p. 6: 4.1. Taxonomy (e01e1e061184fc99:p6:67:81d1c1b1c9e7)": {
+      "section": "67",
+      "pdf_page": 6,
+      "printed_page": "6 of 47"
+    },
+    "68 PDF p. 7: 4.1. Taxonomy (e01e1e061184fc99:p7:68:d772c7c88832)": {
+      "section": "68",
+      "pdf_page": 7,
+      "printed_page": "7 of 47"
+    },
+    "69 PDF p. 7: 4.1. Taxonomy (e01e1e061184fc99:p7:69:13a4e13bb320)": {
+      "section": "69",
+      "pdf_page": 7,
+      "printed_page": "7 of 47"
+    },
+    "70 PDF p. 7: 4.1. Taxonomy (e01e1e061184fc99:p7:70:fc515c2390f2)": {
+      "section": "70",
+      "pdf_page": 7,
+      "printed_page": "7 of 47"
+    },
+    "71 PDF p. 7: 4.1. Taxonomy (e01e1e061184fc99:p7:71:614c3dba7b25)": {
+      "section": "71",
+      "pdf_page": 7,
+      "printed_page": "7 of 47"
+    },
+    "72 PDF p. 7: 4.1. Taxonomy (e01e1e061184fc99:p7:72:68d03a48b13e)": {
+      "section": "72",
+      "pdf_page": 7,
+      "printed_page": "7 of 47"
+    },
+    "73 PDF p. 7: 4.1. Taxonomy (e01e1e061184fc99:p7:73:234e6f630fb4)": {
+      "section": "73",
+      "pdf_page": 7,
+      "printed_page": "7 of 47"
+    },
+    "74 PDF p. 7: 4.1. Taxonomy (e01e1e061184fc99:p7:74:eee5c8c158cc)": {
+      "section": "74",
+      "pdf_page": 7,
+      "printed_page": "7 of 47"
+    },
+    "75 PDF p. 7: 4.1. Taxonomy (e01e1e061184fc99:p7:75:9cf81e5895a4)": {
+      "section": "75",
+      "pdf_page": 7,
+      "printed_page": "7 of 47"
+    },
+    "76 PDF p. 7: 4.1. Taxonomy (e01e1e061184fc99:p7:76:0ced2bd60122)": {
+      "section": "76",
+      "pdf_page": 7,
+      "printed_page": "7 of 47"
+    },
+    "77 PDF p. 7: 4.1. Taxonomy (e01e1e061184fc99:p7:77:ac84c1fcf67d)": {
+      "section": "77",
+      "pdf_page": 7,
+      "printed_page": "7 of 47"
+    },
+    "78 PDF p. 7: 4.1. Taxonomy (e01e1e061184fc99:p7:78:81493702176d)": {
+      "section": "78",
+      "pdf_page": 7,
+      "printed_page": "7 of 47"
+    },
+    "79 PDF p. 7: 4.1. Taxonomy (e01e1e061184fc99:p7:79:f7d8f64c4ef7)": {
+      "section": "79",
+      "pdf_page": 7,
+      "printed_page": "7 of 47"
+    },
+    "80 PDF p. 7: 4.1. Taxonomy (e01e1e061184fc99:p7:80:6a78ef607aaf)": {
+      "section": "80",
+      "pdf_page": 7,
+      "printed_page": "7 of 47"
+    },
+    "81 PDF p. 7: 4.1. Taxonomy (e01e1e061184fc99:p7:81:6ff4fc670ab1)": {
+      "section": "81",
+      "pdf_page": 7,
+      "printed_page": "7 of 47"
+    },
+    "82 PDF p. 7: 4.1. Taxonomy (e01e1e061184fc99:p7:82:fd01cdfa0fca)": {
+      "section": "82",
+      "pdf_page": 7,
+      "printed_page": "7 of 47"
+    },
+    "83 PDF p. 7: 4.1. Taxonomy (e01e1e061184fc99:p7:83:9eb23d25088b)": {
+      "section": "83",
+      "pdf_page": 7,
+      "printed_page": "7 of 47"
+    },
+    "84 PDF p. 7: 4.1. Taxonomy (e01e1e061184fc99:p7:84:dd6c2c3df5c4)": {
+      "section": "84",
+      "pdf_page": 7,
+      "printed_page": "7 of 47"
+    },
+    "85 PDF p. 7: 4.1. Taxonomy (e01e1e061184fc99:p7:85:bfdc3ba4ebf4)": {
+      "section": "85",
+      "pdf_page": 7,
+      "printed_page": "7 of 47"
+    },
+    "86 PDF p. 7: 4.1. Taxonomy (e01e1e061184fc99:p7:86:de1f7cfd893d)": {
+      "section": "86",
+      "pdf_page": 7,
+      "printed_page": "7 of 47"
+    },
+    "87 PDF p. 7: 4.1. Taxonomy (e01e1e061184fc99:p7:87:3f0f6feaa2ab)": {
+      "section": "87",
+      "pdf_page": 7,
+      "printed_page": "7 of 47"
+    },
+    "88 PDF p. 7: 4.1. Taxonomy (e01e1e061184fc99:p7:88:cd99209a2929)": {
+      "section": "88",
+      "pdf_page": 7,
+      "printed_page": "7 of 47"
+    },
+    "89 PDF p. 7: 4.1. Taxonomy (e01e1e061184fc99:p7:89:86a015d60fa6)": {
+      "section": "89",
+      "pdf_page": 7,
+      "printed_page": "7 of 47"
+    },
+    "90 PDF p. 7: 4.1. Taxonomy (e01e1e061184fc99:p7:90:77f9bca64956)": {
+      "section": "90",
+      "pdf_page": 7,
+      "printed_page": "7 of 47"
+    },
+    "91 PDF p. 7: 4.1. Taxonomy (e01e1e061184fc99:p7:91:dc38e537a351)": {
+      "section": "91",
+      "pdf_page": 7,
+      "printed_page": "7 of 47"
+    },
+    "92 PDF p. 7: 4.1. Taxonomy (e01e1e061184fc99:p7:92:b2b5ea11d19f)": {
+      "section": "92",
+      "pdf_page": 7,
+      "printed_page": "7 of 47"
+    },
+    "93 PDF p. 7: 4.1. Taxonomy (e01e1e061184fc99:p7:93:ccbfd04101ae)": {
+      "section": "93",
+      "pdf_page": 7,
+      "printed_page": "7 of 47"
+    },
+    "94 PDF p. 7: 4.1. Taxonomy (e01e1e061184fc99:p7:94:d892bba4a35d)": {
+      "section": "94",
+      "pdf_page": 7,
+      "printed_page": "7 of 47"
+    },
+    "95 PDF p. 7: 4.1. Taxonomy (e01e1e061184fc99:p7:95:21a6a0eb6a5c)": {
+      "section": "95",
+      "pdf_page": 7,
+      "printed_page": "7 of 47"
+    },
+    "96 PDF p. 7: 4.1. Taxonomy (e01e1e061184fc99:p7:96:561e56ef4d8f)": {
+      "section": "96",
+      "pdf_page": 7,
+      "printed_page": "7 of 47"
+    },
+    "97 PDF p. 7: 4.1. Taxonomy (e01e1e061184fc99:p7:97:090cf03a05c8)": {
+      "section": "97",
+      "pdf_page": 7,
+      "printed_page": "7 of 47"
+    },
+    "98 PDF p. 7: 4.1. Taxonomy (e01e1e061184fc99:p7:98:b3f05e783167)": {
+      "section": "98",
+      "pdf_page": 7,
+      "printed_page": "7 of 47"
+    },
+    "99 PDF p. 7: 4.1. Taxonomy (e01e1e061184fc99:p7:99:d37ca3e75eb3)": {
+      "section": "99",
+      "pdf_page": 7,
+      "printed_page": "7 of 47"
+    },
+    "100 PDF p. 7: 4.1. Taxonomy (e01e1e061184fc99:p7:100:f0e5b55549ea)": {
+      "section": "100",
+      "pdf_page": 7,
+      "printed_page": "7 of 47"
+    },
+    "101 PDF p. 7: 4.1. Taxonomy (e01e1e061184fc99:p7:101:5b9d3a2d0fe7)": {
+      "section": "101",
+      "pdf_page": 7,
+      "printed_page": "7 of 47"
+    },
+    "102 PDF p. 7: 4.1. Taxonomy (e01e1e061184fc99:p7:102:f6d17a37fc00)": {
+      "section": "102",
+      "pdf_page": 7,
+      "printed_page": "7 of 47"
+    },
+    "103 PDF p. 7: 4.1. Taxonomy (e01e1e061184fc99:p7:103:535a06aff416)": {
+      "section": "103",
+      "pdf_page": 7,
+      "printed_page": "7 of 47"
+    },
+    "104 PDF p. 7: 4.1. Taxonomy (e01e1e061184fc99:p7:104:862198071f44)": {
+      "section": "104",
+      "pdf_page": 7,
+      "printed_page": "7 of 47"
+    },
+    "105 PDF p. 7: 4.1. Taxonomy (e01e1e061184fc99:p7:105:ad64d78e7584)": {
+      "section": "105",
+      "pdf_page": 7,
+      "printed_page": "7 of 47"
+    },
+    "106 PDF p. 7: 4.1. Taxonomy (e01e1e061184fc99:p7:106:778227d3eda3)": {
+      "section": "106",
+      "pdf_page": 7,
+      "printed_page": "7 of 47"
+    },
+    "107 PDF p. 7: 4.1. Taxonomy (e01e1e061184fc99:p7:107:2ceae5108ea2)": {
+      "section": "107",
+      "pdf_page": 7,
+      "printed_page": "7 of 47"
+    },
+    "108 PDF p. 7: 4.1. Taxonomy (e01e1e061184fc99:p7:108:d5d7afbf3c83)": {
+      "section": "108",
+      "pdf_page": 7,
+      "printed_page": "7 of 47"
+    },
+    "109 PDF p. 7: 4.1. Taxonomy (e01e1e061184fc99:p7:109:1d19999cacae)": {
+      "section": "109",
+      "pdf_page": 7,
+      "printed_page": "7 of 47"
+    },
+    "110 PDF p. 7: 4.1. Taxonomy (e01e1e061184fc99:p7:110:88a0d9f3f894)": {
+      "section": "110",
+      "pdf_page": 7,
+      "printed_page": "7 of 47"
+    },
+    "111 PDF p. 7: 4.1. Taxonomy (e01e1e061184fc99:p7:111:b4c0f27c973f)": {
+      "section": "111",
+      "pdf_page": 7,
+      "printed_page": "7 of 47"
+    },
+    "112 PDF p. 7: 4.1. Taxonomy (e01e1e061184fc99:p7:112:cc91cb66d979)": {
+      "section": "112",
+      "pdf_page": 7,
+      "printed_page": "7 of 47"
+    },
+    "113 PDF p. 7: 4.1. Taxonomy (e01e1e061184fc99:p7:113:386c74794a7c)": {
+      "section": "113",
+      "pdf_page": 7,
+      "printed_page": "7 of 47"
+    },
+    "114 PDF p. 7: 4.1. Taxonomy (e01e1e061184fc99:p7:114:b012c223f938)": {
+      "section": "114",
+      "pdf_page": 7,
+      "printed_page": "7 of 47"
+    },
+    "115 PDF p. 7: 4.1. Taxonomy (e01e1e061184fc99:p7:115:4dec0d9208dd)": {
+      "section": "115",
+      "pdf_page": 7,
+      "printed_page": "7 of 47"
+    },
+    "116 PDF p. 8: 4.1. Taxonomy (e01e1e061184fc99:p8:116:5453d45c8aeb)": {
+      "section": "116",
+      "pdf_page": 8,
+      "printed_page": "8 of 47"
+    },
+    "117 PDF p. 8: 4.1. Taxonomy (e01e1e061184fc99:p8:117:2b9256af7f5b)": {
+      "section": "117",
+      "pdf_page": 8,
+      "printed_page": "8 of 47"
+    },
+    "118 PDF p. 8: 4.1. Taxonomy (e01e1e061184fc99:p8:118:8e72bf496456)": {
+      "section": "118",
+      "pdf_page": 8,
+      "printed_page": "8 of 47"
+    },
+    "119 PDF p. 8: 4.1. Taxonomy (e01e1e061184fc99:p8:119:51f63a5359ed)": {
+      "section": "119",
+      "pdf_page": 8,
+      "printed_page": "8 of 47"
+    },
+    "120 PDF p. 8: 4.1. Taxonomy (e01e1e061184fc99:p8:120:2f8b85a9b640)": {
+      "section": "120",
+      "pdf_page": 8,
+      "printed_page": "8 of 47"
+    },
+    "121 PDF p. 8: 4.2. Distribution and Findings (e01e1e061184fc99:p8:121:fa36c8129b26)": {
+      "section": "121",
+      "pdf_page": 8,
+      "printed_page": "8 of 47"
+    },
+    "122 PDF p. 8: 4.2. Distribution and Findings (e01e1e061184fc99:p8:122:f51b9cb6d56c)": {
+      "section": "122",
+      "pdf_page": 8,
+      "printed_page": "8 of 47"
+    },
+    "123 PDF p. 8: 4.2. Distribution and Findings (e01e1e061184fc99:p8:123:8087a3e4c658)": {
+      "section": "123",
+      "pdf_page": 8,
+      "printed_page": "8 of 47"
+    },
+    "124 PDF p. 8: 4.2. Distribution and Findings (e01e1e061184fc99:p8:124:04ad263fd4a6)": {
+      "section": "124",
+      "pdf_page": 8,
+      "printed_page": "8 of 47"
+    },
+    "125 PDF p. 8: 4.2. Distribution and Findings (e01e1e061184fc99:p8:125:e67a70446472)": {
+      "section": "125",
+      "pdf_page": 8,
+      "printed_page": "8 of 47"
+    },
+    "126 PDF p. 8: 4.2. Distribution and Findings (e01e1e061184fc99:p8:126:59e064f15a56)": {
+      "section": "126",
+      "pdf_page": 8,
+      "printed_page": "8 of 47"
+    },
+    "127 PDF p. 8: 4.2. Distribution and Findings (e01e1e061184fc99:p8:127:1abc8de3ad09)": {
+      "section": "127",
+      "pdf_page": 8,
+      "printed_page": "8 of 47"
+    },
+    "128 PDF p. 8: 4.2. Distribution and Findings (e01e1e061184fc99:p8:128:02ac4898a330)": {
+      "section": "128",
+      "pdf_page": 8,
+      "printed_page": "8 of 47"
+    },
+    "129 PDF p. 8: 4.2. Distribution and Findings (e01e1e061184fc99:p8:129:74779cdc9f91)": {
+      "section": "129",
+      "pdf_page": 8,
+      "printed_page": "8 of 47"
+    },
+    "130 PDF p. 9: 4.2. Distribution and Findings (e01e1e061184fc99:p9:130:4c98bbfbb579)": {
+      "section": "130",
+      "pdf_page": 9,
+      "printed_page": "9 of 47"
+    },
+    "131 PDF p. 9: 4.2. Distribution and Findings (e01e1e061184fc99:p9:131:ca2ef31d1426)": {
+      "section": "131",
+      "pdf_page": 9,
+      "printed_page": "9 of 47"
+    },
+    "132 PDF p. 9: 4.2. Distribution and Findings (e01e1e061184fc99:p9:132:c36f7f58adb2)": {
+      "section": "132",
+      "pdf_page": 9,
+      "printed_page": "9 of 47"
+    },
+    "133 PDF p. 9: 4.2. Distribution and Findings (e01e1e061184fc99:p9:133:4a33854fb11b)": {
+      "section": "133",
+      "pdf_page": 9,
+      "printed_page": "9 of 47"
+    },
+    "134 PDF p. 9: 4.2. Distribution and Findings (e01e1e061184fc99:p9:134:be49faee3408)": {
+      "section": "134",
+      "pdf_page": 9,
+      "printed_page": "9 of 47"
+    },
+    "135 PDF p. 9: 4.2. Distribution and Findings (e01e1e061184fc99:p9:135:861eb97087e8)": {
+      "section": "135",
+      "pdf_page": 9,
+      "printed_page": "9 of 47"
+    },
+    "136 PDF p. 9: 4.2. Distribution and Findings (e01e1e061184fc99:p9:136:77da60301a54)": {
+      "section": "136",
+      "pdf_page": 9,
+      "printed_page": "9 of 47"
+    },
+    "137 PDF p. 9: 4.2. Distribution and Findings (e01e1e061184fc99:p9:137:9ceaca79780b)": {
+      "section": "137",
+      "pdf_page": 9,
+      "printed_page": "9 of 47"
+    },
+    "138 PDF p. 9: 4.2. Distribution and Findings (e01e1e061184fc99:p9:138:f9a59ac54911)": {
+      "section": "138",
+      "pdf_page": 9,
+      "printed_page": "9 of 47"
+    },
+    "139 PDF p. 9: 4.2. Distribution and Findings (e01e1e061184fc99:p9:139:531adb3c80c0)": {
+      "section": "139",
+      "pdf_page": 9,
+      "printed_page": "9 of 47"
+    },
+    "140 PDF p. 9: 4.2. Distribution and Findings (e01e1e061184fc99:p9:140:07c3fa727365)": {
+      "section": "140",
+      "pdf_page": 9,
+      "printed_page": "9 of 47"
+    },
+    "141 PDF p. 9: 4.2. Distribution and Findings (e01e1e061184fc99:p9:141:8063df772b5f)": {
+      "section": "141",
+      "pdf_page": 9,
+      "printed_page": "9 of 47"
+    },
+    "142 PDF p. 9: 4.2. Distribution and Findings (e01e1e061184fc99:p9:142:a548f8226cbd)": {
+      "section": "142",
+      "pdf_page": 9,
+      "printed_page": "9 of 47"
+    },
+    "143 PDF p. 9: 4.2. Distribution and Findings (e01e1e061184fc99:p9:143:0251706c84b3)": {
+      "section": "143",
+      "pdf_page": 9,
+      "printed_page": "9 of 47"
+    },
+    "144 PDF p. 9: 4.2. Distribution and Findings (e01e1e061184fc99:p9:144:550890afebf5)": {
+      "section": "144",
+      "pdf_page": 9,
+      "printed_page": "9 of 47"
+    },
+    "145 PDF p. 9: 4.2. Distribution and Findings (e01e1e061184fc99:p9:145:5f441741d822)": {
+      "section": "145",
+      "pdf_page": 9,
+      "printed_page": "9 of 47"
+    },
+    "146 PDF p. 9: 4.2. Distribution and Findings (e01e1e061184fc99:p9:146:fd3b833732a8)": {
+      "section": "146",
+      "pdf_page": 9,
+      "printed_page": "9 of 47"
+    },
+    "147 PDF p. 9: 4.2. Distribution and Findings (e01e1e061184fc99:p9:147:228673326d2e)": {
+      "section": "147",
+      "pdf_page": 9,
+      "printed_page": "9 of 47"
+    },
+    "148 PDF p. 9: 4.2. Distribution and Findings (e01e1e061184fc99:p9:148:37d7e82b804d)": {
+      "section": "148",
+      "pdf_page": 9,
+      "printed_page": "9 of 47"
+    },
+    "149 PDF p. 9: 4.2. Distribution and Findings (e01e1e061184fc99:p9:149:3efcbf4f270d)": {
+      "section": "149",
+      "pdf_page": 9,
+      "printed_page": "9 of 47"
+    },
+    "150 PDF p. 10: 5. Agentic Design (RQ2) (e01e1e061184fc99:p10:150:4f94c22c455d)": {
+      "section": "150",
+      "pdf_page": 10,
+      "printed_page": "10 of 47"
+    },
+    "151 PDF p. 10: 5.1. Taxonomy (e01e1e061184fc99:p10:151:98bd331fe3de)": {
+      "section": "151",
+      "pdf_page": 10,
+      "printed_page": "10 of 47"
+    },
+    "152 PDF p. 10: 5.1. Taxonomy (e01e1e061184fc99:p10:152:d2bc330274f1)": {
+      "section": "152",
+      "pdf_page": 10,
+      "printed_page": "10 of 47"
+    },
+    "153 PDF p. 10: 5.1. Taxonomy (e01e1e061184fc99:p10:153:b50b8dca744e)": {
+      "section": "153",
+      "pdf_page": 10,
+      "printed_page": "10 of 47"
+    },
+    "154 PDF p. 10: 5.1. Taxonomy (e01e1e061184fc99:p10:154:3529c65d18cb)": {
+      "section": "154",
+      "pdf_page": 10,
+      "printed_page": "10 of 47"
+    },
+    "155 PDF p. 10: 5.1. Taxonomy (e01e1e061184fc99:p10:155:09182d4b446f)": {
+      "section": "155",
+      "pdf_page": 10,
+      "printed_page": "10 of 47"
+    },
+    "156 PDF p. 10: 5.1. Taxonomy (e01e1e061184fc99:p10:156:c8c06e73e2e9)": {
+      "section": "156",
+      "pdf_page": 10,
+      "printed_page": "10 of 47"
+    },
+    "157 PDF p. 10: 5.1. Taxonomy (e01e1e061184fc99:p10:157:29d7cab779ab)": {
+      "section": "157",
+      "pdf_page": 10,
+      "printed_page": "10 of 47"
+    },
+    "158 PDF p. 10: 5.1. Taxonomy (e01e1e061184fc99:p10:158:036acdfaf8f6)": {
+      "section": "158",
+      "pdf_page": 10,
+      "printed_page": "10 of 47"
+    },
+    "159 PDF p. 10: 5.1. Taxonomy (e01e1e061184fc99:p10:159:e7945d75a6ef)": {
+      "section": "159",
+      "pdf_page": 10,
+      "printed_page": "10 of 47"
+    },
+    "160 PDF p. 10: 5.1. Taxonomy (e01e1e061184fc99:p10:160:fe078c0c3633)": {
+      "section": "160",
+      "pdf_page": 10,
+      "printed_page": "10 of 47"
+    },
+    "161 PDF p. 11: 5.1. Taxonomy (e01e1e061184fc99:p11:161:7c3c6acf9bf2)": {
+      "section": "161",
+      "pdf_page": 11,
+      "printed_page": "11 of 47"
+    },
+    "162 PDF p. 11: 5.1. Taxonomy (e01e1e061184fc99:p11:162:971a0aeff7f4)": {
+      "section": "162",
+      "pdf_page": 11,
+      "printed_page": "11 of 47"
+    },
+    "163 PDF p. 11: 5.1. Taxonomy (e01e1e061184fc99:p11:163:23f850039534)": {
+      "section": "163",
+      "pdf_page": 11,
+      "printed_page": "11 of 47"
+    },
+    "164 PDF p. 11: 5.1. Taxonomy (e01e1e061184fc99:p11:164:4d417a609297)": {
+      "section": "164",
+      "pdf_page": 11,
+      "printed_page": "11 of 47"
+    },
+    "165 PDF p. 11: 5.1. Taxonomy (e01e1e061184fc99:p11:165:4c4c255176c1)": {
+      "section": "165",
+      "pdf_page": 11,
+      "printed_page": "11 of 47"
+    },
+    "166 PDF p. 11: 5.1. Taxonomy (e01e1e061184fc99:p11:166:4bb581dfd20f)": {
+      "section": "166",
+      "pdf_page": 11,
+      "printed_page": "11 of 47"
+    },
+    "167 PDF p. 11: 5.1. Taxonomy (e01e1e061184fc99:p11:167:3985ff2e28df)": {
+      "section": "167",
+      "pdf_page": 11,
+      "printed_page": "11 of 47"
+    },
+    "168 PDF p. 11: 5.1. Taxonomy (e01e1e061184fc99:p11:168:4b02b68a8cf8)": {
+      "section": "168",
+      "pdf_page": 11,
+      "printed_page": "11 of 47"
+    },
+    "169 PDF p. 11: 5.1. Taxonomy (e01e1e061184fc99:p11:169:67eed1c0292a)": {
+      "section": "169",
+      "pdf_page": 11,
+      "printed_page": "11 of 47"
+    },
+    "170 PDF p. 11: 5.1. Taxonomy (e01e1e061184fc99:p11:170:1b22796b4bbc)": {
+      "section": "170",
+      "pdf_page": 11,
+      "printed_page": "11 of 47"
+    },
+    "171 PDF p. 11: 5.1. Taxonomy (e01e1e061184fc99:p11:171:8d0a8138b125)": {
+      "section": "171",
+      "pdf_page": 11,
+      "printed_page": "11 of 47"
+    },
+    "172 PDF p. 11: 5.1. Taxonomy (e01e1e061184fc99:p11:172:57da0c4f9203)": {
+      "section": "172",
+      "pdf_page": 11,
+      "printed_page": "11 of 47"
+    },
+    "173 PDF p. 11: 5.1. Taxonomy (e01e1e061184fc99:p11:173:397c7b0320be)": {
+      "section": "173",
+      "pdf_page": 11,
+      "printed_page": "11 of 47"
+    },
+    "174 PDF p. 11: 5.1. Taxonomy (e01e1e061184fc99:p11:174:98fd3eee9fd2)": {
+      "section": "174",
+      "pdf_page": 11,
+      "printed_page": "11 of 47"
+    },
+    "175 PDF p. 11: 5.1. Taxonomy (e01e1e061184fc99:p11:175:56480b5a0891)": {
+      "section": "175",
+      "pdf_page": 11,
+      "printed_page": "11 of 47"
+    },
+    "176 PDF p. 11: 5.1. Taxonomy (e01e1e061184fc99:p11:176:4ec9659ba3b7)": {
+      "section": "176",
+      "pdf_page": 11,
+      "printed_page": "11 of 47"
+    },
+    "177 PDF p. 11: 5.1. Taxonomy (e01e1e061184fc99:p11:177:dd2873adc966)": {
+      "section": "177",
+      "pdf_page": 11,
+      "printed_page": "11 of 47"
+    },
+    "178 PDF p. 11: 5.1. Taxonomy (e01e1e061184fc99:p11:178:f26bc485dceb)": {
+      "section": "178",
+      "pdf_page": 11,
+      "printed_page": "11 of 47"
+    },
+    "179 PDF p. 11: 5.1. Taxonomy (e01e1e061184fc99:p11:179:0e3295fd11a8)": {
+      "section": "179",
+      "pdf_page": 11,
+      "printed_page": "11 of 47"
+    },
+    "180 PDF p. 11: 5.1. Taxonomy (e01e1e061184fc99:p11:180:07b4ca9d290a)": {
+      "section": "180",
+      "pdf_page": 11,
+      "printed_page": "11 of 47"
+    },
+    "181 PDF p. 11: 5.1. Taxonomy (e01e1e061184fc99:p11:181:1edd1dd740ea)": {
+      "section": "181",
+      "pdf_page": 11,
+      "printed_page": "11 of 47"
+    },
+    "182 PDF p. 11: 5.1. Taxonomy (e01e1e061184fc99:p11:182:cd4fe6edaca4)": {
+      "section": "182",
+      "pdf_page": 11,
+      "printed_page": "11 of 47"
+    },
+    "183 PDF p. 11: 5.1. Taxonomy (e01e1e061184fc99:p11:183:d1dc638637c1)": {
+      "section": "183",
+      "pdf_page": 11,
+      "printed_page": "11 of 47"
+    },
+    "184 PDF p. 11: 5.1. Taxonomy (e01e1e061184fc99:p11:184:96d4869ef6ee)": {
+      "section": "184",
+      "pdf_page": 11,
+      "printed_page": "11 of 47"
+    },
+    "185 PDF p. 11: 5.1. Taxonomy (e01e1e061184fc99:p11:185:68b9e7894ab7)": {
+      "section": "185",
+      "pdf_page": 11,
+      "printed_page": "11 of 47"
+    },
+    "186 PDF p. 11: 5.1. Taxonomy (e01e1e061184fc99:p11:186:25357c6738cd)": {
+      "section": "186",
+      "pdf_page": 11,
+      "printed_page": "11 of 47"
+    },
+    "187 PDF p. 11: 5.1. Taxonomy (e01e1e061184fc99:p11:187:8e7151d9e927)": {
+      "section": "187",
+      "pdf_page": 11,
+      "printed_page": "11 of 47"
+    },
+    "188 PDF p. 11: 5.1. Taxonomy (e01e1e061184fc99:p11:188:6e07e3db3fed)": {
+      "section": "188",
+      "pdf_page": 11,
+      "printed_page": "11 of 47"
+    },
+    "189 PDF p. 11: 5.1. Taxonomy (e01e1e061184fc99:p11:189:85ed7e640da6)": {
+      "section": "189",
+      "pdf_page": 11,
+      "printed_page": "11 of 47"
+    },
+    "190 PDF p. 11: 5.1. Taxonomy (e01e1e061184fc99:p11:190:022d55cf5029)": {
+      "section": "190",
+      "pdf_page": 11,
+      "printed_page": "11 of 47"
+    },
+    "191 PDF p. 11: 5.1. Taxonomy (e01e1e061184fc99:p11:191:d164f276fad2)": {
+      "section": "191",
+      "pdf_page": 11,
+      "printed_page": "11 of 47"
+    },
+    "192 PDF p. 11: 5.1. Taxonomy (e01e1e061184fc99:p11:192:65ebda6497db)": {
+      "section": "192",
+      "pdf_page": 11,
+      "printed_page": "11 of 47"
+    },
+    "193 PDF p. 11: 5.1. Taxonomy (e01e1e061184fc99:p11:193:910300de556b)": {
+      "section": "193",
+      "pdf_page": 11,
+      "printed_page": "11 of 47"
+    },
+    "194 PDF p. 11: 5.1. Taxonomy (e01e1e061184fc99:p11:194:75bf04a7c879)": {
+      "section": "194",
+      "pdf_page": 11,
+      "printed_page": "11 of 47"
+    },
+    "195 PDF p. 11: 5.1. Taxonomy (e01e1e061184fc99:p11:195:944b99371ced)": {
+      "section": "195",
+      "pdf_page": 11,
+      "printed_page": "11 of 47"
+    },
+    "196 PDF p. 11: 5.1. Taxonomy (e01e1e061184fc99:p11:196:3769555c8b8a)": {
+      "section": "196",
+      "pdf_page": 11,
+      "printed_page": "11 of 47"
+    },
+    "197 PDF p. 11: 5.1. Taxonomy (e01e1e061184fc99:p11:197:241b22509e7f)": {
+      "section": "197",
+      "pdf_page": 11,
+      "printed_page": "11 of 47"
+    },
+    "198 PDF p. 11: 5.1. Taxonomy (e01e1e061184fc99:p11:198:1795421a008a)": {
+      "section": "198",
+      "pdf_page": 11,
+      "printed_page": "11 of 47"
+    },
+    "199 PDF p. 11: 5.1. Taxonomy (e01e1e061184fc99:p11:199:2093dcbd50fe)": {
+      "section": "199",
+      "pdf_page": 11,
+      "printed_page": "11 of 47"
+    },
+    "200 PDF p. 11: 5.1. Taxonomy (e01e1e061184fc99:p11:200:124e3accf20c)": {
+      "section": "200",
+      "pdf_page": 11,
+      "printed_page": "11 of 47"
+    },
+    "201 PDF p. 11: 5.1. Taxonomy (e01e1e061184fc99:p11:201:30906762ad15)": {
+      "section": "201",
+      "pdf_page": 11,
+      "printed_page": "11 of 47"
+    },
+    "202 PDF p. 11: 5.1. Taxonomy (e01e1e061184fc99:p11:202:fbc6a69af1af)": {
+      "section": "202",
+      "pdf_page": 11,
+      "printed_page": "11 of 47"
+    },
+    "203 PDF p. 11: 5.1. Taxonomy (e01e1e061184fc99:p11:203:4ae81a0b9b86)": {
+      "section": "203",
+      "pdf_page": 11,
+      "printed_page": "11 of 47"
+    },
+    "204 PDF p. 11: 5.1. Taxonomy (e01e1e061184fc99:p11:204:7a0bdac8c314)": {
+      "section": "204",
+      "pdf_page": 11,
+      "printed_page": "11 of 47"
+    },
+    "205 PDF p. 11: 5.1. Taxonomy (e01e1e061184fc99:p11:205:8a256343cae2)": {
+      "section": "205",
+      "pdf_page": 11,
+      "printed_page": "11 of 47"
+    },
+    "206 PDF p. 11: 5.1. Taxonomy (e01e1e061184fc99:p11:206:b027aaa93080)": {
+      "section": "206",
+      "pdf_page": 11,
+      "printed_page": "11 of 47"
+    },
+    "207 PDF p. 11: 5.1. Taxonomy (e01e1e061184fc99:p11:207:bc7480f89640)": {
+      "section": "207",
+      "pdf_page": 11,
+      "printed_page": "11 of 47"
+    },
+    "208 PDF p. 11: 5.1. Taxonomy (e01e1e061184fc99:p11:208:aec53ed2c893)": {
+      "section": "208",
+      "pdf_page": 11,
+      "printed_page": "11 of 47"
+    },
+    "209 PDF p. 11: 5.1. Taxonomy (e01e1e061184fc99:p11:209:c930184f099d)": {
+      "section": "209",
+      "pdf_page": 11,
+      "printed_page": "11 of 47"
+    },
+    "210 PDF p. 11: 5.1. Taxonomy (e01e1e061184fc99:p11:210:ddfb7e6a0aab)": {
+      "section": "210",
+      "pdf_page": 11,
+      "printed_page": "11 of 47"
+    },
+    "211 PDF p. 11: 5.1. Taxonomy (e01e1e061184fc99:p11:211:14e02d390b4e)": {
+      "section": "211",
+      "pdf_page": 11,
+      "printed_page": "11 of 47"
+    },
+    "212 PDF p. 11: 5.1. Taxonomy (e01e1e061184fc99:p11:212:1800543f352d)": {
+      "section": "212",
+      "pdf_page": 11,
+      "printed_page": "11 of 47"
+    },
+    "213 PDF p. 11: 5.1. Taxonomy (e01e1e061184fc99:p11:213:4d9b8650097f)": {
+      "section": "213",
+      "pdf_page": 11,
+      "printed_page": "11 of 47"
+    },
+    "214 PDF p. 11: 5.1. Taxonomy (e01e1e061184fc99:p11:214:d4b643571f16)": {
+      "section": "214",
+      "pdf_page": 11,
+      "printed_page": "11 of 47"
+    },
+    "215 PDF p. 12: 5.2. Distribution and Findings (e01e1e061184fc99:p12:215:0256389260f0)": {
+      "section": "215",
+      "pdf_page": 12,
+      "printed_page": "12 of 47"
+    },
+    "216 PDF p. 12: 5.2. Distribution and Findings (e01e1e061184fc99:p12:216:0978c6d26650)": {
+      "section": "216",
+      "pdf_page": 12,
+      "printed_page": "12 of 47"
+    },
+    "217 PDF p. 12: 5.2. Distribution and Findings (e01e1e061184fc99:p12:217:acab18bcba7b)": {
+      "section": "217",
+      "pdf_page": 12,
+      "printed_page": "12 of 47"
+    },
+    "218 PDF p. 12: 5.2. Distribution and Findings (e01e1e061184fc99:p12:218:b58121b2689e)": {
+      "section": "218",
+      "pdf_page": 12,
+      "printed_page": "12 of 47"
+    },
+    "219 PDF p. 12: 5.2. Distribution and Findings (e01e1e061184fc99:p12:219:2344e666fd05)": {
+      "section": "219",
+      "pdf_page": 12,
+      "printed_page": "12 of 47"
+    },
+    "220 PDF p. 12: 5.2. Distribution and Findings (e01e1e061184fc99:p12:220:2791180e52ac)": {
+      "section": "220",
+      "pdf_page": 12,
+      "printed_page": "12 of 47"
+    },
+    "221 PDF p. 12: 5.2. Distribution and Findings (e01e1e061184fc99:p12:221:4365f978a6a5)": {
+      "section": "221",
+      "pdf_page": 12,
+      "printed_page": "12 of 47"
+    },
+    "222 PDF p. 12: 5.2. Distribution and Findings (e01e1e061184fc99:p12:222:bafe61a5eb38)": {
+      "section": "222",
+      "pdf_page": 12,
+      "printed_page": "12 of 47"
+    },
+    "223 PDF p. 12: 5.2. Distribution and Findings (e01e1e061184fc99:p12:223:4dab0aeb999f)": {
+      "section": "223",
+      "pdf_page": 12,
+      "printed_page": "12 of 47"
+    },
+    "224 PDF p. 12: 5.2. Distribution and Findings (e01e1e061184fc99:p12:224:707eb3a5599e)": {
+      "section": "224",
+      "pdf_page": 12,
+      "printed_page": "12 of 47"
+    },
+    "225 PDF p. 12: 5.2. Distribution and Findings (e01e1e061184fc99:p12:225:86561d09a657)": {
+      "section": "225",
+      "pdf_page": 12,
+      "printed_page": "12 of 47"
+    },
+    "226 PDF p. 12: 5.2. Distribution and Findings (e01e1e061184fc99:p12:226:913c3b287b16)": {
+      "section": "226",
+      "pdf_page": 12,
+      "printed_page": "12 of 47"
+    },
+    "227 PDF p. 12: 5.2. Distribution and Findings (e01e1e061184fc99:p12:227:194c621a4f5f)": {
+      "section": "227",
+      "pdf_page": 12,
+      "printed_page": "12 of 47"
+    },
+    "228 PDF p. 12: 5.2. Distribution and Findings (e01e1e061184fc99:p12:228:7207f6622d19)": {
+      "section": "228",
+      "pdf_page": 12,
+      "printed_page": "12 of 47"
+    },
+    "229 PDF p. 12: 5.2. Distribution and Findings (e01e1e061184fc99:p12:229:b8576729ff3e)": {
+      "section": "229",
+      "pdf_page": 12,
+      "printed_page": "12 of 47"
+    },
+    "230 PDF p. 12: 5.2. Distribution and Findings (e01e1e061184fc99:p12:230:f0c9c913ec60)": {
+      "section": "230",
+      "pdf_page": 12,
+      "printed_page": "12 of 47"
+    },
+    "231 PDF p. 12: 5.2. Distribution and Findings (e01e1e061184fc99:p12:231:2ca81e7a5cbd)": {
+      "section": "231",
+      "pdf_page": 12,
+      "printed_page": "12 of 47"
+    },
+    "232 PDF p. 12: 5.2. Distribution and Findings (e01e1e061184fc99:p12:232:ef273fe94263)": {
+      "section": "232",
+      "pdf_page": 12,
+      "printed_page": "12 of 47"
+    },
+    "233 PDF p. 12: 5.2. Distribution and Findings (e01e1e061184fc99:p12:233:6eea942c571e)": {
+      "section": "233",
+      "pdf_page": 12,
+      "printed_page": "12 of 47"
+    },
+    "234 PDF p. 12: 5.2. Distribution and Findings (e01e1e061184fc99:p12:234:e21692d903c5)": {
+      "section": "234",
+      "pdf_page": 12,
+      "printed_page": "12 of 47"
+    },
+    "235 PDF p. 12: 5.2. Distribution and Findings (e01e1e061184fc99:p12:235:e857ea259865)": {
+      "section": "235",
+      "pdf_page": 12,
+      "printed_page": "12 of 47"
+    },
+    "236 PDF p. 12: 5.2. Distribution and Findings (e01e1e061184fc99:p12:236:6536349d6893)": {
+      "section": "236",
+      "pdf_page": 12,
+      "printed_page": "12 of 47"
+    },
+    "237 PDF p. 12: 5.2. Distribution and Findings (e01e1e061184fc99:p12:237:e5e2554d5a7f)": {
+      "section": "237",
+      "pdf_page": 12,
+      "printed_page": "12 of 47"
+    },
+    "238 PDF p. 12: 5.2. Distribution and Findings (e01e1e061184fc99:p12:238:43c3499998dd)": {
+      "section": "238",
+      "pdf_page": 12,
+      "printed_page": "12 of 47"
+    },
+    "239 PDF p. 12: 5.2. Distribution and Findings (e01e1e061184fc99:p12:239:8ee565caf78e)": {
+      "section": "239",
+      "pdf_page": 12,
+      "printed_page": "12 of 47"
+    },
+    "240 PDF p. 13: 5.2. Distribution and Findings (e01e1e061184fc99:p13:240:b0cca1b3e3e0)": {
+      "section": "240",
+      "pdf_page": 13,
+      "printed_page": "13 of 47"
+    },
+    "241 PDF p. 13: 5.2. Distribution and Findings (e01e1e061184fc99:p13:241:8ea259cd68f3)": {
+      "section": "241",
+      "pdf_page": 13,
+      "printed_page": "13 of 47"
+    },
+    "242 PDF p. 13: 5.2. Distribution and Findings (e01e1e061184fc99:p13:242:c1fcb7930876)": {
+      "section": "242",
+      "pdf_page": 13,
+      "printed_page": "13 of 47"
+    },
+    "243 PDF p. 13: 5.2. Distribution and Findings (e01e1e061184fc99:p13:243:89dcb6262ce0)": {
+      "section": "243",
+      "pdf_page": 13,
+      "printed_page": "13 of 47"
+    },
+    "244 PDF p. 13: 5.2. Distribution and Findings (e01e1e061184fc99:p13:244:68c7dbb5d25b)": {
+      "section": "244",
+      "pdf_page": 13,
+      "printed_page": "13 of 47"
+    },
+    "245 PDF p. 13: 5.2. Distribution and Findings (e01e1e061184fc99:p13:245:09719995aedd)": {
+      "section": "245",
+      "pdf_page": 13,
+      "printed_page": "13 of 47"
+    },
+    "246 PDF p. 13: 5.2. Distribution and Findings (e01e1e061184fc99:p13:246:0bab9f7f3b43)": {
+      "section": "246",
+      "pdf_page": 13,
+      "printed_page": "13 of 47"
+    },
+    "247 PDF p. 13: 5.3. Simulation and Operational Digital Twins (e01e1e061184fc99:p13:247:9c271858cdd2)": {
+      "section": "247",
+      "pdf_page": 13,
+      "printed_page": "13 of 47"
+    },
+    "248 PDF p. 14: 5.3. Simulation and Operational Digital Twins (e01e1e061184fc99:p14:248:e64a4af3596b)": {
+      "section": "248",
+      "pdf_page": 14,
+      "printed_page": "14 of 47"
+    },
+    "249 PDF p. 14: 6. Evaluation Practices (RQ3) (e01e1e061184fc99:p14:249:9e382b5b41dd)": {
+      "section": "249",
+      "pdf_page": 14,
+      "printed_page": "14 of 47"
+    },
+    "250 PDF p. 14: 6.1. Taxonomy (e01e1e061184fc99:p14:250:e8dfb335faa8)": {
+      "section": "250",
+      "pdf_page": 14,
+      "printed_page": "14 of 47"
+    },
+    "251 PDF p. 14: 6.1. Taxonomy (e01e1e061184fc99:p14:251:d07b75f4b37c)": {
+      "section": "251",
+      "pdf_page": 14,
+      "printed_page": "14 of 47"
+    },
+    "252 PDF p. 14: 6.1. Taxonomy (e01e1e061184fc99:p14:252:a25d727a64e8)": {
+      "section": "252",
+      "pdf_page": 14,
+      "printed_page": "14 of 47"
+    },
+    "253 PDF p. 14: 6.1. Taxonomy (e01e1e061184fc99:p14:253:6ab876fa4b1f)": {
+      "section": "253",
+      "pdf_page": 14,
+      "printed_page": "14 of 47"
+    },
+    "254 PDF p. 14: 6.1. Taxonomy (e01e1e061184fc99:p14:254:f374bbce1b9d)": {
+      "section": "254",
+      "pdf_page": 14,
+      "printed_page": "14 of 47"
+    },
+    "255 PDF p. 14: 6.1. Taxonomy (e01e1e061184fc99:p14:255:bf3644b34601)": {
+      "section": "255",
+      "pdf_page": 14,
+      "printed_page": "14 of 47"
+    },
+    "256 PDF p. 14: 6.1. Taxonomy (e01e1e061184fc99:p14:256:d5eb82167810)": {
+      "section": "256",
+      "pdf_page": 14,
+      "printed_page": "14 of 47"
+    },
+    "257 PDF p. 14: 6.1. Taxonomy (e01e1e061184fc99:p14:257:eccf1e994b53)": {
+      "section": "257",
+      "pdf_page": 14,
+      "printed_page": "14 of 47"
+    },
+    "258 PDF p. 15: 6.1. Taxonomy (e01e1e061184fc99:p15:258:6e973ba4c59d)": {
+      "section": "258",
+      "pdf_page": 15,
+      "printed_page": "15 of 47"
+    },
+    "259 PDF p. 15: 6.1. Taxonomy (e01e1e061184fc99:p15:259:f101ff81c0d2)": {
+      "section": "259",
+      "pdf_page": 15,
+      "printed_page": "15 of 47"
+    },
+    "260 PDF p. 15: 6.1. Taxonomy (e01e1e061184fc99:p15:260:1aa0abfdedb3)": {
+      "section": "260",
+      "pdf_page": 15,
+      "printed_page": "15 of 47"
+    },
+    "261 PDF p. 15: 6.1. Taxonomy (e01e1e061184fc99:p15:261:6faa066eb05a)": {
+      "section": "261",
+      "pdf_page": 15,
+      "printed_page": "15 of 47"
+    },
+    "262 PDF p. 15: 6.1. Taxonomy (e01e1e061184fc99:p15:262:dc299e8fcfa9)": {
+      "section": "262",
+      "pdf_page": 15,
+      "printed_page": "15 of 47"
+    },
+    "263 PDF p. 15: 6.1. Taxonomy (e01e1e061184fc99:p15:263:b9bfb9dac913)": {
+      "section": "263",
+      "pdf_page": 15,
+      "printed_page": "15 of 47"
+    },
+    "264 PDF p. 15: 6.1. Taxonomy (e01e1e061184fc99:p15:264:761b23d102ca)": {
+      "section": "264",
+      "pdf_page": 15,
+      "printed_page": "15 of 47"
+    },
+    "265 PDF p. 15: 6.1. Taxonomy (e01e1e061184fc99:p15:265:06f09be5c07a)": {
+      "section": "265",
+      "pdf_page": 15,
+      "printed_page": "15 of 47"
+    },
+    "266 PDF p. 15: 6.1. Taxonomy (e01e1e061184fc99:p15:266:0d68f7670457)": {
+      "section": "266",
+      "pdf_page": 15,
+      "printed_page": "15 of 47"
+    },
+    "267 PDF p. 15: 6.1. Taxonomy (e01e1e061184fc99:p15:267:db389bc8f590)": {
+      "section": "267",
+      "pdf_page": 15,
+      "printed_page": "15 of 47"
+    },
+    "268 PDF p. 15: 6.1. Taxonomy (e01e1e061184fc99:p15:268:6f7bfdbaf840)": {
+      "section": "268",
+      "pdf_page": 15,
+      "printed_page": "15 of 47"
+    },
+    "269 PDF p. 15: 6.1. Taxonomy (e01e1e061184fc99:p15:269:15ca8e735786)": {
+      "section": "269",
+      "pdf_page": 15,
+      "printed_page": "15 of 47"
+    },
+    "270 PDF p. 15: 6.1. Taxonomy (e01e1e061184fc99:p15:270:b9bc742bfc7c)": {
+      "section": "270",
+      "pdf_page": 15,
+      "printed_page": "15 of 47"
+    },
+    "271 PDF p. 15: 6.1. Taxonomy (e01e1e061184fc99:p15:271:5a43c7f7b69c)": {
+      "section": "271",
+      "pdf_page": 15,
+      "printed_page": "15 of 47"
+    },
+    "272 PDF p. 15: 6.1. Taxonomy (e01e1e061184fc99:p15:272:1911d8e9cbf1)": {
+      "section": "272",
+      "pdf_page": 15,
+      "printed_page": "15 of 47"
+    },
+    "273 PDF p. 15: 6.1. Taxonomy (e01e1e061184fc99:p15:273:4fbf55bc378f)": {
+      "section": "273",
+      "pdf_page": 15,
+      "printed_page": "15 of 47"
+    },
+    "274 PDF p. 15: 6.1. Taxonomy (e01e1e061184fc99:p15:274:3a6cf8bb85ac)": {
+      "section": "274",
+      "pdf_page": 15,
+      "printed_page": "15 of 47"
+    },
+    "275 PDF p. 15: 6.1. Taxonomy (e01e1e061184fc99:p15:275:777f5ca7b0c7)": {
+      "section": "275",
+      "pdf_page": 15,
+      "printed_page": "15 of 47"
+    },
+    "276 PDF p. 15: 6.1. Taxonomy (e01e1e061184fc99:p15:276:8676df6111b9)": {
+      "section": "276",
+      "pdf_page": 15,
+      "printed_page": "15 of 47"
+    },
+    "277 PDF p. 15: 6.1. Taxonomy (e01e1e061184fc99:p15:277:77fb28d7d23c)": {
+      "section": "277",
+      "pdf_page": 15,
+      "printed_page": "15 of 47"
+    },
+    "278 PDF p. 15: 6.1. Taxonomy (e01e1e061184fc99:p15:278:bc5a6fa2461c)": {
+      "section": "278",
+      "pdf_page": 15,
+      "printed_page": "15 of 47"
+    },
+    "279 PDF p. 15: 6.1. Taxonomy (e01e1e061184fc99:p15:279:1b5c596fe298)": {
+      "section": "279",
+      "pdf_page": 15,
+      "printed_page": "15 of 47"
+    },
+    "280 PDF p. 15: 6.1. Taxonomy (e01e1e061184fc99:p15:280:9934a5ff6b78)": {
+      "section": "280",
+      "pdf_page": 15,
+      "printed_page": "15 of 47"
+    },
+    "281 PDF p. 15: 6.1. Taxonomy (e01e1e061184fc99:p15:281:74b76e1f1f59)": {
+      "section": "281",
+      "pdf_page": 15,
+      "printed_page": "15 of 47"
+    },
+    "282 PDF p. 15: 6.1. Taxonomy (e01e1e061184fc99:p15:282:fece4441908f)": {
+      "section": "282",
+      "pdf_page": 15,
+      "printed_page": "15 of 47"
+    },
+    "283 PDF p. 15: 6.1. Taxonomy (e01e1e061184fc99:p15:283:0918fff21f70)": {
+      "section": "283",
+      "pdf_page": 15,
+      "printed_page": "15 of 47"
+    },
+    "284 PDF p. 15: 6.1. Taxonomy (e01e1e061184fc99:p15:284:cc1ac6b5706d)": {
+      "section": "284",
+      "pdf_page": 15,
+      "printed_page": "15 of 47"
+    },
+    "285 PDF p. 15: 6.1. Taxonomy (e01e1e061184fc99:p15:285:acc67dfa29bb)": {
+      "section": "285",
+      "pdf_page": 15,
+      "printed_page": "15 of 47"
+    },
+    "286 PDF p. 15: 6.1. Taxonomy (e01e1e061184fc99:p15:286:63e21e883bf5)": {
+      "section": "286",
+      "pdf_page": 15,
+      "printed_page": "15 of 47"
+    },
+    "287 PDF p. 15: 6.1. Taxonomy (e01e1e061184fc99:p15:287:403724334842)": {
+      "section": "287",
+      "pdf_page": 15,
+      "printed_page": "15 of 47"
+    },
+    "288 PDF p. 15: 6.1. Taxonomy (e01e1e061184fc99:p15:288:99a1a91098be)": {
+      "section": "288",
+      "pdf_page": 15,
+      "printed_page": "15 of 47"
+    },
+    "289 PDF p. 15: 6.1. Taxonomy (e01e1e061184fc99:p15:289:20ca1df667e4)": {
+      "section": "289",
+      "pdf_page": 15,
+      "printed_page": "15 of 47"
+    },
+    "290 PDF p. 15: 6.1. Taxonomy (e01e1e061184fc99:p15:290:e2dc07c3ecc8)": {
+      "section": "290",
+      "pdf_page": 15,
+      "printed_page": "15 of 47"
+    },
+    "291 PDF p. 15: 6.1. Taxonomy (e01e1e061184fc99:p15:291:3319926e756c)": {
+      "section": "291",
+      "pdf_page": 15,
+      "printed_page": "15 of 47"
+    },
+    "292 PDF p. 15: 6.1. Taxonomy (e01e1e061184fc99:p15:292:34ea832d3529)": {
+      "section": "292",
+      "pdf_page": 15,
+      "printed_page": "15 of 47"
+    },
+    "293 PDF p. 15: 6.2. Distribution and Findings (e01e1e061184fc99:p15:293:2dbfd36e99bc)": {
+      "section": "293",
+      "pdf_page": 15,
+      "printed_page": "15 of 47"
+    },
+    "294 PDF p. 15: 6.2. Distribution and Findings (e01e1e061184fc99:p15:294:48402465ade8)": {
+      "section": "294",
+      "pdf_page": 15,
+      "printed_page": "15 of 47"
+    },
+    "295 PDF p. 15: 6.2. Distribution and Findings (e01e1e061184fc99:p15:295:73e442ba592c)": {
+      "section": "295",
+      "pdf_page": 15,
+      "printed_page": "15 of 47"
+    },
+    "296 PDF p. 16: 6.2. Distribution and Findings (e01e1e061184fc99:p16:296:2227646eb310)": {
+      "section": "296",
+      "pdf_page": 16,
+      "printed_page": "16 of 47"
+    },
+    "297 PDF p. 16: 6.2. Distribution and Findings (e01e1e061184fc99:p16:297:a4de1af2898f)": {
+      "section": "297",
+      "pdf_page": 16,
+      "printed_page": "16 of 47"
+    },
+    "298 PDF p. 16: 6.2. Distribution and Findings (e01e1e061184fc99:p16:298:076f05973731)": {
+      "section": "298",
+      "pdf_page": 16,
+      "printed_page": "16 of 47"
+    },
+    "299 PDF p. 16: 6.2. Distribution and Findings (e01e1e061184fc99:p16:299:189588e84451)": {
+      "section": "299",
+      "pdf_page": 16,
+      "printed_page": "16 of 47"
+    },
+    "300 PDF p. 16: 6.2. Distribution and Findings (e01e1e061184fc99:p16:300:a6486430f50a)": {
+      "section": "300",
+      "pdf_page": 16,
+      "printed_page": "16 of 47"
+    },
+    "301 PDF p. 16: 6.2. Distribution and Findings (e01e1e061184fc99:p16:301:510f6bf00084)": {
+      "section": "301",
+      "pdf_page": 16,
+      "printed_page": "16 of 47"
+    },
+    "302 PDF p. 16: 6.2. Distribution and Findings (e01e1e061184fc99:p16:302:3e098e9d213c)": {
+      "section": "302",
+      "pdf_page": 16,
+      "printed_page": "16 of 47"
+    },
+    "303 PDF p. 16: 6.2. Distribution and Findings (e01e1e061184fc99:p16:303:ddb9502a6831)": {
+      "section": "303",
+      "pdf_page": 16,
+      "printed_page": "16 of 47"
+    },
+    "304 PDF p. 16: 6.2. Distribution and Findings (e01e1e061184fc99:p16:304:1601f988cdd5)": {
+      "section": "304",
+      "pdf_page": 16,
+      "printed_page": "16 of 47"
+    },
+    "305 PDF p. 16: 6.2. Distribution and Findings (e01e1e061184fc99:p16:305:e4eca40defc0)": {
+      "section": "305",
+      "pdf_page": 16,
+      "printed_page": "16 of 47"
+    },
+    "306 PDF p. 16: 6.2. Distribution and Findings (e01e1e061184fc99:p16:306:58563c322b78)": {
+      "section": "306",
+      "pdf_page": 16,
+      "printed_page": "16 of 47"
+    },
+    "307 PDF p. 16: 6.2. Distribution and Findings (e01e1e061184fc99:p16:307:c2044dc0f41c)": {
+      "section": "307",
+      "pdf_page": 16,
+      "printed_page": "16 of 47"
+    },
+    "308 PDF p. 16: 6.2. Distribution and Findings (e01e1e061184fc99:p16:308:768357483e15)": {
+      "section": "308",
+      "pdf_page": 16,
+      "printed_page": "16 of 47"
+    },
+    "309 PDF p. 16: 6.2. Distribution and Findings (e01e1e061184fc99:p16:309:0bfa9d617a9e)": {
+      "section": "309",
+      "pdf_page": 16,
+      "printed_page": "16 of 47"
+    },
+    "310 PDF p. 16: 6.2. Distribution and Findings (e01e1e061184fc99:p16:310:caedd2fc2b5d)": {
+      "section": "310",
+      "pdf_page": 16,
+      "printed_page": "16 of 47"
+    },
+    "311 PDF p. 16: 6.2. Distribution and Findings (e01e1e061184fc99:p16:311:a0258cdbb40b)": {
+      "section": "311",
+      "pdf_page": 16,
+      "printed_page": "16 of 47"
+    },
+    "312 PDF p. 16: 6.2. Distribution and Findings (e01e1e061184fc99:p16:312:aeb40da15f97)": {
+      "section": "312",
+      "pdf_page": 16,
+      "printed_page": "16 of 47"
+    },
+    "313 PDF p. 16: 6.2. Distribution and Findings (e01e1e061184fc99:p16:313:4b9529c0d7dc)": {
+      "section": "313",
+      "pdf_page": 16,
+      "printed_page": "16 of 47"
+    },
+    "314 PDF p. 16: 6.2. Distribution and Findings (e01e1e061184fc99:p16:314:458f3d3a6412)": {
+      "section": "314",
+      "pdf_page": 16,
+      "printed_page": "16 of 47"
+    },
+    "315 PDF p. 16: 6.2. Distribution and Findings (e01e1e061184fc99:p16:315:68d3fc74834c)": {
+      "section": "315",
+      "pdf_page": 16,
+      "printed_page": "16 of 47"
+    },
+    "316 PDF p. 16: 6.2. Distribution and Findings (e01e1e061184fc99:p16:316:d589293bb3f5)": {
+      "section": "316",
+      "pdf_page": 16,
+      "printed_page": "16 of 47"
+    },
+    "317 PDF p. 16: 6.2. Distribution and Findings (e01e1e061184fc99:p16:317:0fd0893df54a)": {
+      "section": "317",
+      "pdf_page": 16,
+      "printed_page": "16 of 47"
+    },
+    "318 PDF p. 16: 6.2. Distribution and Findings (e01e1e061184fc99:p16:318:b23721e3224f)": {
+      "section": "318",
+      "pdf_page": 16,
+      "printed_page": "16 of 47"
+    },
+    "319 PDF p. 16: 6.2. Distribution and Findings (e01e1e061184fc99:p16:319:22589a273ec2)": {
+      "section": "319",
+      "pdf_page": 16,
+      "printed_page": "16 of 47"
+    },
+    "320 PDF p. 16: 6.2. Distribution and Findings (e01e1e061184fc99:p16:320:e46381b714f9)": {
+      "section": "320",
+      "pdf_page": 16,
+      "printed_page": "16 of 47"
+    },
+    "321 PDF p. 16: 6.2. Distribution and Findings (e01e1e061184fc99:p16:321:d0b1534da890)": {
+      "section": "321",
+      "pdf_page": 16,
+      "printed_page": "16 of 47"
+    },
+    "322 PDF p. 16: 6.2. Distribution and Findings (e01e1e061184fc99:p16:322:d31bb1bb0129)": {
+      "section": "322",
+      "pdf_page": 16,
+      "printed_page": "16 of 47"
+    },
+    "323 PDF p. 16: 6.2. Distribution and Findings (e01e1e061184fc99:p16:323:787b0345b395)": {
+      "section": "323",
+      "pdf_page": 16,
+      "printed_page": "16 of 47"
+    },
+    "324 PDF p. 16: 6.2. Distribution and Findings (e01e1e061184fc99:p16:324:9bb5281db2b6)": {
+      "section": "324",
+      "pdf_page": 16,
+      "printed_page": "16 of 47"
+    },
+    "325 PDF p. 17: 6.2. Distribution and Findings (e01e1e061184fc99:p17:325:0734467ddd44)": {
+      "section": "325",
+      "pdf_page": 17,
+      "printed_page": "17 of 47"
+    },
+    "326 PDF p. 17: 6.2. Distribution and Findings (e01e1e061184fc99:p17:326:3bc98a68b42c)": {
+      "section": "326",
+      "pdf_page": 17,
+      "printed_page": "17 of 47"
+    },
+    "327 PDF p. 17: 6.2. Distribution and Findings (e01e1e061184fc99:p17:327:b0a26d47fd7e)": {
+      "section": "327",
+      "pdf_page": 17,
+      "printed_page": "17 of 47"
+    },
+    "328 PDF p. 17: 6.2. Distribution and Findings (e01e1e061184fc99:p17:328:a8668755e954)": {
+      "section": "328",
+      "pdf_page": 17,
+      "printed_page": "17 of 47"
+    },
+    "329 PDF p. 17: 6.2. Distribution and Findings (e01e1e061184fc99:p17:329:430498583491)": {
+      "section": "329",
+      "pdf_page": 17,
+      "printed_page": "17 of 47"
+    },
+    "330 PDF p. 17: 6.2. Distribution and Findings (e01e1e061184fc99:p17:330:6a194317a16e)": {
+      "section": "330",
+      "pdf_page": 17,
+      "printed_page": "17 of 47"
+    },
+    "331 PDF p. 17: 6.2. Distribution and Findings (e01e1e061184fc99:p17:331:b13c6c1ebe9a)": {
+      "section": "331",
+      "pdf_page": 17,
+      "printed_page": "17 of 47"
+    },
+    "332 PDF p. 17: 6.2. Distribution and Findings (e01e1e061184fc99:p17:332:9abdf6fe6ff0)": {
+      "section": "332",
+      "pdf_page": 17,
+      "printed_page": "17 of 47"
+    },
+    "333 PDF p. 17: 6.2. Distribution and Findings (e01e1e061184fc99:p17:333:d3981cc917d7)": {
+      "section": "333",
+      "pdf_page": 17,
+      "printed_page": "17 of 47"
+    },
+    "334 PDF p. 17: 6.2. Distribution and Findings (e01e1e061184fc99:p17:334:cafae284fc7c)": {
+      "section": "334",
+      "pdf_page": 17,
+      "printed_page": "17 of 47"
+    },
+    "335 PDF p. 17: 6.2. Distribution and Findings (e01e1e061184fc99:p17:335:59e6758a23b9)": {
+      "section": "335",
+      "pdf_page": 17,
+      "printed_page": "17 of 47"
+    },
+    "336 PDF p. 18: 6.2. Distribution and Findings (e01e1e061184fc99:p18:336:c09aef31382c)": {
+      "section": "336",
+      "pdf_page": 18,
+      "printed_page": "18 of 47"
+    },
+    "337 PDF p. 18: 6.2. Distribution and Findings (e01e1e061184fc99:p18:337:c34b58897468)": {
+      "section": "337",
+      "pdf_page": 18,
+      "printed_page": "18 of 47"
+    },
+    "338 PDF p. 18: 6.2. Distribution and Findings (e01e1e061184fc99:p18:338:1e7a135132fc)": {
+      "section": "338",
+      "pdf_page": 18,
+      "printed_page": "18 of 47"
+    },
+    "339 PDF p. 18: 6.2. Distribution and Findings (e01e1e061184fc99:p18:339:731302e519c4)": {
+      "section": "339",
+      "pdf_page": 18,
+      "printed_page": "18 of 47"
+    },
+    "340 PDF p. 18: 6.2. Distribution and Findings (e01e1e061184fc99:p18:340:e5eca543b853)": {
+      "section": "340",
+      "pdf_page": 18,
+      "printed_page": "18 of 47"
+    },
+    "341 PDF p. 18: 6.3. Sensitivity to Study Inclusion (e01e1e061184fc99:p18:341:d620c53d15cd)": {
+      "section": "341",
+      "pdf_page": 18,
+      "printed_page": "18 of 47"
+    },
+    "342 PDF p. 18: 6.3. Sensitivity to Study Inclusion (e01e1e061184fc99:p18:342:f3da8090c401)": {
+      "section": "342",
+      "pdf_page": 18,
+      "printed_page": "18 of 47"
+    },
+    "343 PDF p. 18: 6.3. Sensitivity to Study Inclusion (e01e1e061184fc99:p18:343:802e7d7c4f77)": {
+      "section": "343",
+      "pdf_page": 18,
+      "printed_page": "18 of 47"
+    },
+    "344 PDF p. 18: 7. Discussion: Evidence Gaps (RQ4) and Limitations (e01e1e061184fc99:p18:344:e7740fcdd72a)": {
+      "section": "344",
+      "pdf_page": 18,
+      "printed_page": "18 of 47"
+    },
+    "345 PDF p. 18: 7. Discussion: Evidence Gaps (RQ4) and Limitations (e01e1e061184fc99:p18:345:8d8205b0df83)": {
+      "section": "345",
+      "pdf_page": 18,
+      "printed_page": "18 of 47"
+    },
+    "346 PDF p. 18: 7. Discussion: Evidence Gaps (RQ4) and Limitations (e01e1e061184fc99:p18:346:4168859aefd8)": {
+      "section": "346",
+      "pdf_page": 18,
+      "printed_page": "18 of 47"
+    },
+    "347 PDF p. 18: 7.1. Evaluation Coverage Against Evidence Requirements (e01e1e061184fc99:p18:347:9654bda15e91)": {
+      "section": "347",
+      "pdf_page": 18,
+      "printed_page": "18 of 47"
+    },
+    "348 PDF p. 18: 7.1. Evaluation Coverage Against Evidence Requirements (e01e1e061184fc99:p18:348:83385ba0c047)": {
+      "section": "348",
+      "pdf_page": 18,
+      "printed_page": "18 of 47"
+    },
+    "349 PDF p. 18: 7.1. Evaluation Coverage Against Evidence Requirements (e01e1e061184fc99:p18:349:e7e42a09122a)": {
+      "section": "349",
+      "pdf_page": 18,
+      "printed_page": "18 of 47"
+    },
+    "350 PDF p. 18: 7.1. Evaluation Coverage Against Evidence Requirements (e01e1e061184fc99:p18:350:34aceee9d3c6)": {
+      "section": "350",
+      "pdf_page": 18,
+      "printed_page": "18 of 47"
+    },
+    "351 PDF p. 19: 7.1. Evaluation Coverage Against Evidence Requirements (e01e1e061184fc99:p19:351:ec6638a2843a)": {
+      "section": "351",
+      "pdf_page": 19,
+      "printed_page": "19 of 47"
+    },
+    "352 PDF p. 19: 7.1. Evaluation Coverage Against Evidence Requirements (e01e1e061184fc99:p19:352:9c6b7633bc14)": {
+      "section": "352",
+      "pdf_page": 19,
+      "printed_page": "19 of 47"
+    },
+    "353 PDF p. 19: 7.1. Evaluation Coverage Against Evidence Requirements (e01e1e061184fc99:p19:353:432f0a61e302)": {
+      "section": "353",
+      "pdf_page": 19,
+      "printed_page": "19 of 47"
+    },
+    "354 PDF p. 19: 7.1. Evaluation Coverage Against Evidence Requirements (e01e1e061184fc99:p19:354:839b620d3e95)": {
+      "section": "354",
+      "pdf_page": 19,
+      "printed_page": "19 of 47"
+    },
+    "355 PDF p. 19: 7.1. Evaluation Coverage Against Evidence Requirements (e01e1e061184fc99:p19:355:7b642f25b333)": {
+      "section": "355",
+      "pdf_page": 19,
+      "printed_page": "19 of 47"
+    },
+    "356 PDF p. 19: 7.1. Evaluation Coverage Against Evidence Requirements (e01e1e061184fc99:p19:356:861c4540225a)": {
+      "section": "356",
+      "pdf_page": 19,
+      "printed_page": "19 of 47"
+    },
+    "357 PDF p. 19: 7.1. Evaluation Coverage Against Evidence Requirements (e01e1e061184fc99:p19:357:b544577d0448)": {
+      "section": "357",
+      "pdf_page": 19,
+      "printed_page": "19 of 47"
+    },
+    "358 PDF p. 19: 7.1. Evaluation Coverage Against Evidence Requirements (e01e1e061184fc99:p19:358:4524509d014d)": {
+      "section": "358",
+      "pdf_page": 19,
+      "printed_page": "19 of 47"
+    },
+    "359 PDF p. 19: 7.1. Evaluation Coverage Against Evidence Requirements (e01e1e061184fc99:p19:359:359c9fe1c30c)": {
+      "section": "359",
+      "pdf_page": 19,
+      "printed_page": "19 of 47"
+    },
+    "360 PDF p. 19: 7.1. Evaluation Coverage Against Evidence Requirements (e01e1e061184fc99:p19:360:5a2554a34468)": {
+      "section": "360",
+      "pdf_page": 19,
+      "printed_page": "19 of 47"
+    },
+    "361 PDF p. 19: 7.1. Evaluation Coverage Against Evidence Requirements (e01e1e061184fc99:p19:361:e9de78ff7093)": {
+      "section": "361",
+      "pdf_page": 19,
+      "printed_page": "19 of 47"
+    },
+    "362 PDF p. 19: 7.1. Evaluation Coverage Against Evidence Requirements (e01e1e061184fc99:p19:362:a70e1a4703b9)": {
+      "section": "362",
+      "pdf_page": 19,
+      "printed_page": "19 of 47"
+    },
+    "363 PDF p. 20: 7.1. Evaluation Coverage Against Evidence Requirements (e01e1e061184fc99:p20:363:f5fd8dfcfa6e)": {
+      "section": "363",
+      "pdf_page": 20,
+      "printed_page": "20 of 47"
+    },
+    "364 PDF p. 20: 7.1. Evaluation Coverage Against Evidence Requirements (e01e1e061184fc99:p20:364:4c55caa4f3f4)": {
+      "section": "364",
+      "pdf_page": 20,
+      "printed_page": "20 of 47"
+    },
+    "365 PDF p. 20: 7.1. Evaluation Coverage Against Evidence Requirements (e01e1e061184fc99:p20:365:72f116a53ce6)": {
+      "section": "365",
+      "pdf_page": 20,
+      "printed_page": "20 of 47"
+    },
+    "366 PDF p. 20: 7.1. Evaluation Coverage Against Evidence Requirements (e01e1e061184fc99:p20:366:6a2781a3a556)": {
+      "section": "366",
+      "pdf_page": 20,
+      "printed_page": "20 of 47"
+    },
+    "367 PDF p. 20: 7.1. Evaluation Coverage Against Evidence Requirements (e01e1e061184fc99:p20:367:bb9ff18267ac)": {
+      "section": "367",
+      "pdf_page": 20,
+      "printed_page": "20 of 47"
+    },
+    "368 PDF p. 20: 7.1. Evaluation Coverage Against Evidence Requirements (e01e1e061184fc99:p20:368:dd51e9dcba91)": {
+      "section": "368",
+      "pdf_page": 20,
+      "printed_page": "20 of 47"
+    },
+    "369 PDF p. 21: 7.1. Evaluation Coverage Against Evidence Requirements (e01e1e061184fc99:p21:369:cf06911d4828)": {
+      "section": "369",
+      "pdf_page": 21,
+      "printed_page": "21 of 47"
+    },
+    "370 PDF p. 21: 7.1. Evaluation Coverage Against Evidence Requirements (e01e1e061184fc99:p21:370:bf68ab4eadae)": {
+      "section": "370",
+      "pdf_page": 21,
+      "printed_page": "21 of 47"
+    },
+    "371 PDF p. 21: 7.2. Research Priorities (e01e1e061184fc99:p21:371:1d50f992e92d)": {
+      "section": "371",
+      "pdf_page": 21,
+      "printed_page": "21 of 47"
+    },
+    "372 PDF p. 21: 7.2. Research Priorities (e01e1e061184fc99:p21:372:f0d127984d20)": {
+      "section": "372",
+      "pdf_page": 21,
+      "printed_page": "21 of 47"
+    },
+    "373 PDF p. 21: 7.2. Research Priorities (e01e1e061184fc99:p21:373:3fe30c5c4915)": {
+      "section": "373",
+      "pdf_page": 21,
+      "printed_page": "21 of 47"
+    },
+    "374 PDF p. 21: 7.2. Research Priorities (e01e1e061184fc99:p21:374:ff6fd28a6357)": {
+      "section": "374",
+      "pdf_page": 21,
+      "printed_page": "21 of 47"
+    },
+    "375 PDF p. 21: 7.2. Research Priorities (e01e1e061184fc99:p21:375:4bdbf24ba2e2)": {
+      "section": "375",
+      "pdf_page": 21,
+      "printed_page": "21 of 47"
+    },
+    "376 PDF p. 21: 7.2. Research Priorities (e01e1e061184fc99:p21:376:65746ed4d34e)": {
+      "section": "376",
+      "pdf_page": 21,
+      "printed_page": "21 of 47"
+    },
+    "377 PDF p. 22: 7.2. Research Priorities (e01e1e061184fc99:p22:377:d59de22a43e7)": {
+      "section": "377",
+      "pdf_page": 22,
+      "printed_page": "22 of 47"
+    },
+    "378 PDF p. 22: 7.2. Research Priorities (e01e1e061184fc99:p22:378:37f74c456791)": {
+      "section": "378",
+      "pdf_page": 22,
+      "printed_page": "22 of 47"
+    },
+    "379 PDF p. 22: 7.2. Research Priorities (e01e1e061184fc99:p22:379:217724698cad)": {
+      "section": "379",
+      "pdf_page": 22,
+      "printed_page": "22 of 47"
+    },
+    "380 PDF p. 22: 7.2. Research Priorities (e01e1e061184fc99:p22:380:fae8830a3aa4)": {
+      "section": "380",
+      "pdf_page": 22,
+      "printed_page": "22 of 47"
+    },
+    "381 PDF p. 22: 7.2. Research Priorities (e01e1e061184fc99:p22:381:02539bc9fea9)": {
+      "section": "381",
+      "pdf_page": 22,
+      "printed_page": "22 of 47"
+    },
+    "382 PDF p. 22: 7.2. Research Priorities (e01e1e061184fc99:p22:382:9cd20016e829)": {
+      "section": "382",
+      "pdf_page": 22,
+      "printed_page": "22 of 47"
+    },
+    "383 PDF p. 22: 7.2. Research Priorities (e01e1e061184fc99:p22:383:ebabf39e05b0)": {
+      "section": "383",
+      "pdf_page": 22,
+      "printed_page": "22 of 47"
+    },
+    "384 PDF p. 23: 7.2. Research Priorities (e01e1e061184fc99:p23:384:ac29166b426f)": {
+      "section": "384",
+      "pdf_page": 23,
+      "printed_page": "23 of 47"
+    },
+    "385 PDF p. 23: 7.3. Limitations (e01e1e061184fc99:p23:385:ca4592f1cf18)": {
+      "section": "385",
+      "pdf_page": 23,
+      "printed_page": "23 of 47"
+    },
+    "386 PDF p. 23: 7.3. Limitations (e01e1e061184fc99:p23:386:870705d0c572)": {
+      "section": "386",
+      "pdf_page": 23,
+      "printed_page": "23 of 47"
+    },
+    "387 PDF p. 23: 7.3. Limitations (e01e1e061184fc99:p23:387:51f3c5bc206e)": {
+      "section": "387",
+      "pdf_page": 23,
+      "printed_page": "23 of 47"
+    },
+    "388 PDF p. 23: 7.3. Limitations (e01e1e061184fc99:p23:388:5ac23c691d15)": {
+      "section": "388",
+      "pdf_page": 23,
+      "printed_page": "23 of 47"
+    },
+    "389 PDF p. 23: 7.3. Limitations (e01e1e061184fc99:p23:389:e82f0edeff7b)": {
+      "section": "389",
+      "pdf_page": 23,
+      "printed_page": "23 of 47"
+    },
+    "390 PDF p. 24: 8. Conclusions (e01e1e061184fc99:p24:390:6de5c1749273)": {
+      "section": "390",
+      "pdf_page": 24,
+      "printed_page": "24 of 47"
+    },
+    "391 PDF p. 24: 8. Conclusions (e01e1e061184fc99:p24:391:ff9391132c0a)": {
+      "section": "391",
+      "pdf_page": 24,
+      "printed_page": "24 of 47"
+    },
+    "392 PDF p. 24: 8. Conclusions (e01e1e061184fc99:p24:392:2d43f6cd1967)": {
+      "section": "392",
+      "pdf_page": 24,
+      "printed_page": "24 of 47"
+    },
+    "393 PDF p. 25: 8. Conclusions (e01e1e061184fc99:p25:393:de081f30cbec)": {
+      "section": "393",
+      "pdf_page": 25,
+      "printed_page": "25 of 47"
+    },
+    "394 PDF p. 25: 8. Conclusions (e01e1e061184fc99:p25:394:ce3af01e456a)": {
+      "section": "394",
+      "pdf_page": 25,
+      "printed_page": "25 of 47"
+    },
+    "395 PDF p. 25: 8. Conclusions (e01e1e061184fc99:p25:395:3d58a718f0ab)": {
+      "section": "395",
+      "pdf_page": 25,
+      "printed_page": "25 of 47"
+    },
+    "396 PDF p. 25: 8. Conclusions (e01e1e061184fc99:p25:396:4aa1d646bd48)": {
+      "section": "396",
+      "pdf_page": 25,
+      "printed_page": "25 of 47"
+    },
+    "397 PDF p. 26: 8. Conclusions (e01e1e061184fc99:p26:397:7e874b0003f3)": {
+      "section": "397",
+      "pdf_page": 26,
+      "printed_page": "26 of 47"
+    },
+    "398 PDF p. 26: 8. Conclusions (e01e1e061184fc99:p26:398:e805d3faa7e3)": {
+      "section": "398",
+      "pdf_page": 26,
+      "printed_page": "26 of 47"
+    },
+    "399 PDF p. 26: 8. Conclusions (e01e1e061184fc99:p26:399:8954b06b1a2b)": {
+      "section": "399",
+      "pdf_page": 26,
+      "printed_page": "26 of 47"
+    },
+    "400 PDF p. 26: 8. Conclusions (e01e1e061184fc99:p26:400:946ad716dea5)": {
+      "section": "400",
+      "pdf_page": 26,
+      "printed_page": "26 of 47"
+    },
+    "401 PDF p. 27: 8. Conclusions (e01e1e061184fc99:p27:401:7060868b118e)": {
+      "section": "401",
+      "pdf_page": 27,
+      "printed_page": "27 of 47"
+    },
+    "402 PDF p. 27: 8. Conclusions (e01e1e061184fc99:p27:402:15f9bb3b6915)": {
+      "section": "402",
+      "pdf_page": 27,
+      "printed_page": "27 of 47"
+    },
+    "403 PDF p. 27: 8. Conclusions (e01e1e061184fc99:p27:403:f11ecb6a6f54)": {
+      "section": "403",
+      "pdf_page": 27,
+      "printed_page": "27 of 47"
+    },
+    "404 PDF p. 27: 8. Conclusions (e01e1e061184fc99:p27:404:c32935e611fc)": {
+      "section": "404",
+      "pdf_page": 27,
+      "printed_page": "27 of 47"
+    },
+    "405 PDF p. 27: 8. Conclusions (e01e1e061184fc99:p27:405:c217514fac44)": {
+      "section": "405",
+      "pdf_page": 27,
+      "printed_page": "27 of 47"
+    },
+    "406 PDF p. 27: 8. Conclusions (e01e1e061184fc99:p27:406:1ce03d9d1c92)": {
+      "section": "406",
+      "pdf_page": 27,
+      "printed_page": "27 of 47"
+    },
+    "407 PDF p. 27: 8. Conclusions (e01e1e061184fc99:p27:407:7b9228d0c6f4)": {
+      "section": "407",
+      "pdf_page": 27,
+      "printed_page": "27 of 47"
+    },
+    "408 PDF p. 27: 8. Conclusions (e01e1e061184fc99:p27:408:144a359a393e)": {
+      "section": "408",
+      "pdf_page": 27,
+      "printed_page": "27 of 47"
+    },
+    "409 PDF p. 27: 8. Conclusions (e01e1e061184fc99:p27:409:063ed3a17ffe)": {
+      "section": "409",
+      "pdf_page": 27,
+      "printed_page": "27 of 47"
+    },
+    "410 PDF p. 27: 8. Conclusions (e01e1e061184fc99:p27:410:fa16c9d2eede)": {
+      "section": "410",
+      "pdf_page": 27,
+      "printed_page": "27 of 47"
+    },
+    "411 PDF p. 27: 8. Conclusions (e01e1e061184fc99:p27:411:6a9ce56915a7)": {
+      "section": "411",
+      "pdf_page": 27,
+      "printed_page": "27 of 47"
+    },
+    "412 PDF p. 27: 8. Conclusions (e01e1e061184fc99:p27:412:44fe724c1516)": {
+      "section": "412",
+      "pdf_page": 27,
+      "printed_page": "27 of 47"
+    },
+    "413 PDF p. 27: 8. Conclusions (e01e1e061184fc99:p27:413:d02cd1c8ff8c)": {
+      "section": "413",
+      "pdf_page": 27,
+      "printed_page": "27 of 47"
+    },
+    "414 PDF p. 27: 8. Conclusions (e01e1e061184fc99:p27:414:547fbe5881ed)": {
+      "section": "414",
+      "pdf_page": 27,
+      "printed_page": "27 of 47"
+    },
+    "415 PDF p. 27: 8. Conclusions (e01e1e061184fc99:p27:415:eb666717cae4)": {
+      "section": "415",
+      "pdf_page": 27,
+      "printed_page": "27 of 47"
+    },
+    "416 PDF p. 27: 8. Conclusions (e01e1e061184fc99:p27:416:a5e167d85ba7)": {
+      "section": "416",
+      "pdf_page": 27,
+      "printed_page": "27 of 47"
+    },
+    "417 PDF p. 27: 8. Conclusions (e01e1e061184fc99:p27:417:309f98567ccc)": {
+      "section": "417",
+      "pdf_page": 27,
+      "printed_page": "27 of 47"
+    },
+    "418 PDF p. 27: 8. Conclusions (e01e1e061184fc99:p27:418:b5760de971d4)": {
+      "section": "418",
+      "pdf_page": 27,
+      "printed_page": "27 of 47"
+    },
+    "419 PDF p. 27: 8. Conclusions (e01e1e061184fc99:p27:419:92208690d311)": {
+      "section": "419",
+      "pdf_page": 27,
+      "printed_page": "27 of 47"
+    },
+    "420 PDF p. 27: 8. Conclusions (e01e1e061184fc99:p27:420:aed61ea35177)": {
+      "section": "420",
+      "pdf_page": 27,
+      "printed_page": "27 of 47"
+    },
+    "421 PDF p. 27: 8. Conclusions (e01e1e061184fc99:p27:421:a3ae74f4df6d)": {
+      "section": "421",
+      "pdf_page": 27,
+      "printed_page": "27 of 47"
+    },
+    "422 PDF p. 27: 8. Conclusions (e01e1e061184fc99:p27:422:92d5a675fa81)": {
+      "section": "422",
+      "pdf_page": 27,
+      "printed_page": "27 of 47"
+    },
+    "423 PDF p. 27: 8. Conclusions (e01e1e061184fc99:p27:423:eb0423f66481)": {
+      "section": "423",
+      "pdf_page": 27,
+      "printed_page": "27 of 47"
+    },
+    "424 PDF p. 27: 8. Conclusions (e01e1e061184fc99:p27:424:dfea3d4417c7)": {
+      "section": "424",
+      "pdf_page": 27,
+      "printed_page": "27 of 47"
+    },
+    "425 PDF p. 27: 8. Conclusions (e01e1e061184fc99:p27:425:eda94f207d7f)": {
+      "section": "425",
+      "pdf_page": 27,
+      "printed_page": "27 of 47"
+    },
+    "426 PDF p. 27: 8. Conclusions (e01e1e061184fc99:p27:426:a544703ecf5e)": {
+      "section": "426",
+      "pdf_page": 27,
+      "printed_page": "27 of 47"
+    },
+    "427 PDF p. 27: 8. Conclusions (e01e1e061184fc99:p27:427:99a46267da33)": {
+      "section": "427",
+      "pdf_page": 27,
+      "printed_page": "27 of 47"
+    },
+    "428 PDF p. 27: 8. Conclusions (e01e1e061184fc99:p27:428:736393578d34)": {
+      "section": "428",
+      "pdf_page": 27,
+      "printed_page": "27 of 47"
+    },
+    "429 PDF p. 27: 8. Conclusions (e01e1e061184fc99:p27:429:e997c4580a81)": {
+      "section": "429",
+      "pdf_page": 27,
+      "printed_page": "27 of 47"
+    },
+    "430 PDF p. 27: 8. Conclusions (e01e1e061184fc99:p27:430:a6b99dced397)": {
+      "section": "430",
+      "pdf_page": 27,
+      "printed_page": "27 of 47"
+    },
+    "431 PDF p. 27: 8. Conclusions (e01e1e061184fc99:p27:431:881fbd69847e)": {
+      "section": "431",
+      "pdf_page": 27,
+      "printed_page": "27 of 47"
+    },
+    "432 PDF p. 27: 8. Conclusions (e01e1e061184fc99:p27:432:2f9183a08778)": {
+      "section": "432",
+      "pdf_page": 27,
+      "printed_page": "27 of 47"
+    },
+    "433 PDF p. 27: 8. Conclusions (e01e1e061184fc99:p27:433:7565b3d78cc2)": {
+      "section": "433",
+      "pdf_page": 27,
+      "printed_page": "27 of 47"
+    },
+    "434 PDF p. 27: 8. Conclusions (e01e1e061184fc99:p27:434:eb62b0c055e5)": {
+      "section": "434",
+      "pdf_page": 27,
+      "printed_page": "27 of 47"
+    },
+    "435 PDF p. 27: 8. Conclusions (e01e1e061184fc99:p27:435:163091152aeb)": {
+      "section": "435",
+      "pdf_page": 27,
+      "printed_page": "27 of 47"
+    },
+    "436 PDF p. 27: 8. Conclusions (e01e1e061184fc99:p27:436:d3e669edeb25)": {
+      "section": "436",
+      "pdf_page": 27,
+      "printed_page": "27 of 47"
+    },
+    "437 PDF p. 28: 8. Conclusions (e01e1e061184fc99:p28:437:061739ea971c)": {
+      "section": "437",
+      "pdf_page": 28,
+      "printed_page": "28 of 47"
+    },
+    "438 PDF p. 28: 8. Conclusions (e01e1e061184fc99:p28:438:8bc5573b88ab)": {
+      "section": "438",
+      "pdf_page": 28,
+      "printed_page": "28 of 47"
+    },
+    "439 PDF p. 28: 8. Conclusions (e01e1e061184fc99:p28:439:11d0c5784876)": {
+      "section": "439",
+      "pdf_page": 28,
+      "printed_page": "28 of 47"
+    },
+    "440 PDF p. 28: 8. Conclusions (e01e1e061184fc99:p28:440:acdf1f031c2b)": {
+      "section": "440",
+      "pdf_page": 28,
+      "printed_page": "28 of 47"
+    },
+    "441 PDF p. 28: 8. Conclusions (e01e1e061184fc99:p28:441:2ee3b2811462)": {
+      "section": "441",
+      "pdf_page": 28,
+      "printed_page": "28 of 47"
+    },
+    "442 PDF p. 28: 8. Conclusions (e01e1e061184fc99:p28:442:3bc1b18ccb80)": {
+      "section": "442",
+      "pdf_page": 28,
+      "printed_page": "28 of 47"
+    },
+    "443 PDF p. 28: 8. Conclusions (e01e1e061184fc99:p28:443:541f18c46c08)": {
+      "section": "443",
+      "pdf_page": 28,
+      "printed_page": "28 of 47"
+    },
+    "444 PDF p. 28: 8. Conclusions (e01e1e061184fc99:p28:444:26338f5cb852)": {
+      "section": "444",
+      "pdf_page": 28,
+      "printed_page": "28 of 47"
+    },
+    "445 PDF p. 28: 8. Conclusions (e01e1e061184fc99:p28:445:08c4ac230a77)": {
+      "section": "445",
+      "pdf_page": 28,
+      "printed_page": "28 of 47"
+    },
+    "446 PDF p. 28: 8. Conclusions (e01e1e061184fc99:p28:446:cae412cd5e44)": {
+      "section": "446",
+      "pdf_page": 28,
+      "printed_page": "28 of 47"
+    },
+    "447 PDF p. 28: 8. Conclusions (e01e1e061184fc99:p28:447:745fa0cf6dc9)": {
+      "section": "447",
+      "pdf_page": 28,
+      "printed_page": "28 of 47"
+    },
+    "448 PDF p. 28: 8. Conclusions (e01e1e061184fc99:p28:448:8dbedbb4cabb)": {
+      "section": "448",
+      "pdf_page": 28,
+      "printed_page": "28 of 47"
+    },
+    "449 PDF p. 28: 8. Conclusions (e01e1e061184fc99:p28:449:33d49a458ea0)": {
+      "section": "449",
+      "pdf_page": 28,
+      "printed_page": "28 of 47"
+    },
+    "450 PDF p. 28: 8. Conclusions (e01e1e061184fc99:p28:450:d6ce80761103)": {
+      "section": "450",
+      "pdf_page": 28,
+      "printed_page": "28 of 47"
+    },
+    "451 PDF p. 28: 8. Conclusions (e01e1e061184fc99:p28:451:9447feb8364d)": {
+      "section": "451",
+      "pdf_page": 28,
+      "printed_page": "28 of 47"
+    },
+    "452 PDF p. 28: 8. Conclusions (e01e1e061184fc99:p28:452:c50b6be18c42)": {
+      "section": "452",
+      "pdf_page": 28,
+      "printed_page": "28 of 47"
+    },
+    "453 PDF p. 28: 8. Conclusions (e01e1e061184fc99:p28:453:1ca1796d0ece)": {
+      "section": "453",
+      "pdf_page": 28,
+      "printed_page": "28 of 47"
+    },
+    "454 PDF p. 28: 8. Conclusions (e01e1e061184fc99:p28:454:3a0d73edaf07)": {
+      "section": "454",
+      "pdf_page": 28,
+      "printed_page": "28 of 47"
+    },
+    "455 PDF p. 28: 8. Conclusions (e01e1e061184fc99:p28:455:e3b974ff1cdb)": {
+      "section": "455",
+      "pdf_page": 28,
+      "printed_page": "28 of 47"
+    },
+    "456 PDF p. 28: 8. Conclusions (e01e1e061184fc99:p28:456:6b281b6bd979)": {
+      "section": "456",
+      "pdf_page": 28,
+      "printed_page": "28 of 47"
+    },
+    "457 PDF p. 28: 8. Conclusions (e01e1e061184fc99:p28:457:523236e3cdd7)": {
+      "section": "457",
+      "pdf_page": 28,
+      "printed_page": "28 of 47"
+    },
+    "458 PDF p. 28: 8. Conclusions (e01e1e061184fc99:p28:458:f11444115112)": {
+      "section": "458",
+      "pdf_page": 28,
+      "printed_page": "28 of 47"
+    },
+    "459 PDF p. 28: 8. Conclusions (e01e1e061184fc99:p28:459:909e19f42443)": {
+      "section": "459",
+      "pdf_page": 28,
+      "printed_page": "28 of 47"
+    },
+    "460 PDF p. 28: 8. Conclusions (e01e1e061184fc99:p28:460:c2aee3854fd9)": {
+      "section": "460",
+      "pdf_page": 28,
+      "printed_page": "28 of 47"
+    },
+    "461 PDF p. 28: 8. Conclusions (e01e1e061184fc99:p28:461:1579e0f01b88)": {
+      "section": "461",
+      "pdf_page": 28,
+      "printed_page": "28 of 47"
+    },
+    "462 PDF p. 28: 8. Conclusions (e01e1e061184fc99:p28:462:0d40623dd851)": {
+      "section": "462",
+      "pdf_page": 28,
+      "printed_page": "28 of 47"
+    },
+    "463 PDF p. 28: 8. Conclusions (e01e1e061184fc99:p28:463:d07f3c366693)": {
+      "section": "463",
+      "pdf_page": 28,
+      "printed_page": "28 of 47"
+    },
+    "464 PDF p. 28: 8. Conclusions (e01e1e061184fc99:p28:464:8b773e471388)": {
+      "section": "464",
+      "pdf_page": 28,
+      "printed_page": "28 of 47"
+    },
+    "465 PDF p. 28: 8. Conclusions (e01e1e061184fc99:p28:465:1fc9acac94b0)": {
+      "section": "465",
+      "pdf_page": 28,
+      "printed_page": "28 of 47"
+    },
+    "466 PDF p. 28: 8. Conclusions (e01e1e061184fc99:p28:466:a600d3332e4b)": {
+      "section": "466",
+      "pdf_page": 28,
+      "printed_page": "28 of 47"
+    },
+    "467 PDF p. 29: 8. Conclusions (e01e1e061184fc99:p29:467:b6ab0c115de8)": {
+      "section": "467",
+      "pdf_page": 29,
+      "printed_page": "29 of 47"
+    },
+    "468 PDF p. 29: 8. Conclusions (e01e1e061184fc99:p29:468:fcf8ed5f7bea)": {
+      "section": "468",
+      "pdf_page": 29,
+      "printed_page": "29 of 47"
+    },
+    "469 PDF p. 29: 8. Conclusions (e01e1e061184fc99:p29:469:737b19ed9298)": {
+      "section": "469",
+      "pdf_page": 29,
+      "printed_page": "29 of 47"
+    },
+    "470 PDF p. 29: 8. Conclusions (e01e1e061184fc99:p29:470:cb0a3abe77e1)": {
+      "section": "470",
+      "pdf_page": 29,
+      "printed_page": "29 of 47"
+    },
+    "471 PDF p. 29: 8. Conclusions (e01e1e061184fc99:p29:471:1eec94cef58c)": {
+      "section": "471",
+      "pdf_page": 29,
+      "printed_page": "29 of 47"
+    },
+    "472 PDF p. 29: 8. Conclusions (e01e1e061184fc99:p29:472:448da1d76568)": {
+      "section": "472",
+      "pdf_page": 29,
+      "printed_page": "29 of 47"
+    },
+    "473 PDF p. 29: 8. Conclusions (e01e1e061184fc99:p29:473:21aa335d1aa7)": {
+      "section": "473",
+      "pdf_page": 29,
+      "printed_page": "29 of 47"
+    },
+    "474 PDF p. 29: 8. Conclusions (e01e1e061184fc99:p29:474:589a71440a90)": {
+      "section": "474",
+      "pdf_page": 29,
+      "printed_page": "29 of 47"
+    },
+    "475 PDF p. 29: 8. Conclusions (e01e1e061184fc99:p29:475:562351656ce1)": {
+      "section": "475",
+      "pdf_page": 29,
+      "printed_page": "29 of 47"
+    },
+    "476 PDF p. 29: 8. Conclusions (e01e1e061184fc99:p29:476:5e5a626ce4e5)": {
+      "section": "476",
+      "pdf_page": 29,
+      "printed_page": "29 of 47"
+    },
+    "477 PDF p. 29: 8. Conclusions (e01e1e061184fc99:p29:477:eb6c70c1a6f3)": {
+      "section": "477",
+      "pdf_page": 29,
+      "printed_page": "29 of 47"
+    },
+    "478 PDF p. 29: 8. Conclusions (e01e1e061184fc99:p29:478:fd6c888cbfd6)": {
+      "section": "478",
+      "pdf_page": 29,
+      "printed_page": "29 of 47"
+    },
+    "479 PDF p. 29: 8. Conclusions (e01e1e061184fc99:p29:479:7ea415e6d609)": {
+      "section": "479",
+      "pdf_page": 29,
+      "printed_page": "29 of 47"
+    },
+    "480 PDF p. 29: 8. Conclusions (e01e1e061184fc99:p29:480:ac828a960923)": {
+      "section": "480",
+      "pdf_page": 29,
+      "printed_page": "29 of 47"
+    },
+    "481 PDF p. 29: 8. Conclusions (e01e1e061184fc99:p29:481:900a2965773a)": {
+      "section": "481",
+      "pdf_page": 29,
+      "printed_page": "29 of 47"
+    },
+    "482 PDF p. 29: 8. Conclusions (e01e1e061184fc99:p29:482:c5ec8e03a92b)": {
+      "section": "482",
+      "pdf_page": 29,
+      "printed_page": "29 of 47"
+    },
+    "483 PDF p. 29: 8. Conclusions (e01e1e061184fc99:p29:483:03c344011b4a)": {
+      "section": "483",
+      "pdf_page": 29,
+      "printed_page": "29 of 47"
+    },
+    "484 PDF p. 29: 8. Conclusions (e01e1e061184fc99:p29:484:dc502296160c)": {
+      "section": "484",
+      "pdf_page": 29,
+      "printed_page": "29 of 47"
+    },
+    "485 PDF p. 29: 8. Conclusions (e01e1e061184fc99:p29:485:c99f8b88a62a)": {
+      "section": "485",
+      "pdf_page": 29,
+      "printed_page": "29 of 47"
+    },
+    "486 PDF p. 29: 8. Conclusions (e01e1e061184fc99:p29:486:e0b58b329adc)": {
+      "section": "486",
+      "pdf_page": 29,
+      "printed_page": "29 of 47"
+    },
+    "487 PDF p. 29: 8. Conclusions (e01e1e061184fc99:p29:487:ac197342253a)": {
+      "section": "487",
+      "pdf_page": 29,
+      "printed_page": "29 of 47"
+    },
+    "488 PDF p. 29: 8. Conclusions (e01e1e061184fc99:p29:488:4aed4b2ad978)": {
+      "section": "488",
+      "pdf_page": 29,
+      "printed_page": "29 of 47"
+    },
+    "489 PDF p. 29: 8. Conclusions (e01e1e061184fc99:p29:489:3bc5d9e74fb5)": {
+      "section": "489",
+      "pdf_page": 29,
+      "printed_page": "29 of 47"
+    },
+    "490 PDF p. 29: 8. Conclusions (e01e1e061184fc99:p29:490:8f059d90b88c)": {
+      "section": "490",
+      "pdf_page": 29,
+      "printed_page": "29 of 47"
+    },
+    "491 PDF p. 29: 8. Conclusions (e01e1e061184fc99:p29:491:a33a3042d448)": {
+      "section": "491",
+      "pdf_page": 29,
+      "printed_page": "29 of 47"
+    },
+    "492 PDF p. 29: 8. Conclusions (e01e1e061184fc99:p29:492:7a955be4c8f7)": {
+      "section": "492",
+      "pdf_page": 29,
+      "printed_page": "29 of 47"
+    },
+    "493 PDF p. 29: 8. Conclusions (e01e1e061184fc99:p29:493:1e44dfb5b528)": {
+      "section": "493",
+      "pdf_page": 29,
+      "printed_page": "29 of 47"
+    },
+    "494 PDF p. 29: 8. Conclusions (e01e1e061184fc99:p29:494:2433de509e01)": {
+      "section": "494",
+      "pdf_page": 29,
+      "printed_page": "29 of 47"
+    },
+    "495 PDF p. 29: 8. Conclusions (e01e1e061184fc99:p29:495:d8dc86c4a270)": {
+      "section": "495",
+      "pdf_page": 29,
+      "printed_page": "29 of 47"
+    },
+    "496 PDF p. 29: 8. Conclusions (e01e1e061184fc99:p29:496:7a4e92830b94)": {
+      "section": "496",
+      "pdf_page": 29,
+      "printed_page": "29 of 47"
+    },
+    "497 PDF p. 29: 8. Conclusions (e01e1e061184fc99:p29:497:1f1b1eea8363)": {
+      "section": "497",
+      "pdf_page": 29,
+      "printed_page": "29 of 47"
+    },
+    "498 PDF p. 29: 8. Conclusions (e01e1e061184fc99:p29:498:a1d5ee9b9ee2)": {
+      "section": "498",
+      "pdf_page": 29,
+      "printed_page": "29 of 47"
+    },
+    "499 PDF p. 29: 8. Conclusions (e01e1e061184fc99:p29:499:49cb1336ca6e)": {
+      "section": "499",
+      "pdf_page": 29,
+      "printed_page": "29 of 47"
+    },
+    "500 PDF p. 29: 8. Conclusions (e01e1e061184fc99:p29:500:03b7a42e617f)": {
+      "section": "500",
+      "pdf_page": 29,
+      "printed_page": "29 of 47"
+    },
+    "501 PDF p. 29: 8. Conclusions (e01e1e061184fc99:p29:501:d86ac20f949e)": {
+      "section": "501",
+      "pdf_page": 29,
+      "printed_page": "29 of 47"
+    },
+    "502 PDF p. 29: 8. Conclusions (e01e1e061184fc99:p29:502:78a67068edaf)": {
+      "section": "502",
+      "pdf_page": 29,
+      "printed_page": "29 of 47"
+    },
+    "503 PDF p. 29: 8. Conclusions (e01e1e061184fc99:p29:503:d9623850e3ef)": {
+      "section": "503",
+      "pdf_page": 29,
+      "printed_page": "29 of 47"
+    },
+    "504 PDF p. 29: 8. Conclusions (e01e1e061184fc99:p29:504:9a7c1a5cb66b)": {
+      "section": "504",
+      "pdf_page": 29,
+      "printed_page": "29 of 47"
+    },
+    "505 PDF p. 29: 8. Conclusions (e01e1e061184fc99:p29:505:d2879b26716f)": {
+      "section": "505",
+      "pdf_page": 29,
+      "printed_page": "29 of 47"
+    },
+    "506 PDF p. 29: 8. Conclusions (e01e1e061184fc99:p29:506:7a7ae03f4f44)": {
+      "section": "506",
+      "pdf_page": 29,
+      "printed_page": "29 of 47"
+    },
+    "507 PDF p. 29: 8. Conclusions (e01e1e061184fc99:p29:507:1a67f0658b5a)": {
+      "section": "507",
+      "pdf_page": 29,
+      "printed_page": "29 of 47"
+    },
+    "508 PDF p. 29: 8. Conclusions (e01e1e061184fc99:p29:508:a2564be238bb)": {
+      "section": "508",
+      "pdf_page": 29,
+      "printed_page": "29 of 47"
+    },
+    "509 PDF p. 29: 8. Conclusions (e01e1e061184fc99:p29:509:077ef8d61a4a)": {
+      "section": "509",
+      "pdf_page": 29,
+      "printed_page": "29 of 47"
+    },
+    "510 PDF p. 29: 8. Conclusions (e01e1e061184fc99:p29:510:a584254113dd)": {
+      "section": "510",
+      "pdf_page": 29,
+      "printed_page": "29 of 47"
+    },
+    "511 PDF p. 29: 8. Conclusions (e01e1e061184fc99:p29:511:d0fa8c84efe3)": {
+      "section": "511",
+      "pdf_page": 29,
+      "printed_page": "29 of 47"
+    },
+    "512 PDF p. 29: 8. Conclusions (e01e1e061184fc99:p29:512:9e1c944f5284)": {
+      "section": "512",
+      "pdf_page": 29,
+      "printed_page": "29 of 47"
+    },
+    "513 PDF p. 29: 8. Conclusions (e01e1e061184fc99:p29:513:bc43f6afba94)": {
+      "section": "513",
+      "pdf_page": 29,
+      "printed_page": "29 of 47"
+    },
+    "514 PDF p. 29: 8. Conclusions (e01e1e061184fc99:p29:514:2ee53bd5b8b9)": {
+      "section": "514",
+      "pdf_page": 29,
+      "printed_page": "29 of 47"
+    },
+    "515 PDF p. 29: 8. Conclusions (e01e1e061184fc99:p29:515:0995f7d12e0b)": {
+      "section": "515",
+      "pdf_page": 29,
+      "printed_page": "29 of 47"
+    },
+    "516 PDF p. 29: 8. Conclusions (e01e1e061184fc99:p29:516:f151fad11b64)": {
+      "section": "516",
+      "pdf_page": 29,
+      "printed_page": "29 of 47"
+    },
+    "517 PDF p. 29: 8. Conclusions (e01e1e061184fc99:p29:517:48f82c01b7ce)": {
+      "section": "517",
+      "pdf_page": 29,
+      "printed_page": "29 of 47"
+    },
+    "518 PDF p. 29: 8. Conclusions (e01e1e061184fc99:p29:518:74c6d60bd85f)": {
+      "section": "518",
+      "pdf_page": 29,
+      "printed_page": "29 of 47"
+    },
+    "519 PDF p. 29: 8. Conclusions (e01e1e061184fc99:p29:519:d24b848d9daa)": {
+      "section": "519",
+      "pdf_page": 29,
+      "printed_page": "29 of 47"
+    },
+    "520 PDF p. 29: 8. Conclusions (e01e1e061184fc99:p29:520:ff6401c9647d)": {
+      "section": "520",
+      "pdf_page": 29,
+      "printed_page": "29 of 47"
+    },
+    "521 PDF p. 29: 8. Conclusions (e01e1e061184fc99:p29:521:46ccf7e3f5f3)": {
+      "section": "521",
+      "pdf_page": 29,
+      "printed_page": "29 of 47"
+    },
+    "522 PDF p. 29: 8. Conclusions (e01e1e061184fc99:p29:522:c788681a449c)": {
+      "section": "522",
+      "pdf_page": 29,
+      "printed_page": "29 of 47"
+    },
+    "523 PDF p. 30: 8. Conclusions (e01e1e061184fc99:p30:523:648ee7cf7ac3)": {
+      "section": "523",
+      "pdf_page": 30,
+      "printed_page": "30 of 47"
+    },
+    "524 PDF p. 30: 8. Conclusions (e01e1e061184fc99:p30:524:cfdf765ea471)": {
+      "section": "524",
+      "pdf_page": 30,
+      "printed_page": "30 of 47"
+    },
+    "525 PDF p. 30: 8. Conclusions (e01e1e061184fc99:p30:525:28d13d678bf7)": {
+      "section": "525",
+      "pdf_page": 30,
+      "printed_page": "30 of 47"
+    },
+    "526 PDF p. 30: 8. Conclusions (e01e1e061184fc99:p30:526:64a57f678f2e)": {
+      "section": "526",
+      "pdf_page": 30,
+      "printed_page": "30 of 47"
+    },
+    "527 PDF p. 30: 8. Conclusions (e01e1e061184fc99:p30:527:3cd287e925a9)": {
+      "section": "527",
+      "pdf_page": 30,
+      "printed_page": "30 of 47"
+    },
+    "528 PDF p. 30: 8. Conclusions (e01e1e061184fc99:p30:528:dafcfdf41fb3)": {
+      "section": "528",
+      "pdf_page": 30,
+      "printed_page": "30 of 47"
+    },
+    "529 PDF p. 30: 8. Conclusions (e01e1e061184fc99:p30:529:a899190c0427)": {
+      "section": "529",
+      "pdf_page": 30,
+      "printed_page": "30 of 47"
+    },
+    "530 PDF p. 30: 8. Conclusions (e01e1e061184fc99:p30:530:9b8d0e7bd237)": {
+      "section": "530",
+      "pdf_page": 30,
+      "printed_page": "30 of 47"
+    },
+    "531 PDF p. 30: 8. Conclusions (e01e1e061184fc99:p30:531:3505d9dce9fa)": {
+      "section": "531",
+      "pdf_page": 30,
+      "printed_page": "30 of 47"
+    },
+    "532 PDF p. 30: 8. Conclusions (e01e1e061184fc99:p30:532:2e4cef334591)": {
+      "section": "532",
+      "pdf_page": 30,
+      "printed_page": "30 of 47"
+    },
+    "533 PDF p. 30: 8. Conclusions (e01e1e061184fc99:p30:533:c75cfbaf4ca9)": {
+      "section": "533",
+      "pdf_page": 30,
+      "printed_page": "30 of 47"
+    },
+    "534 PDF p. 30: 8. Conclusions (e01e1e061184fc99:p30:534:e176de52e89e)": {
+      "section": "534",
+      "pdf_page": 30,
+      "printed_page": "30 of 47"
+    },
+    "535 PDF p. 30: 8. Conclusions (e01e1e061184fc99:p30:535:10a582c3e928)": {
+      "section": "535",
+      "pdf_page": 30,
+      "printed_page": "30 of 47"
+    },
+    "536 PDF p. 31: 8. Conclusions (e01e1e061184fc99:p31:536:a9abbd0642bc)": {
+      "section": "536",
+      "pdf_page": 31,
+      "printed_page": "31 of 47"
+    },
+    "537 PDF p. 31: 8. Conclusions (e01e1e061184fc99:p31:537:937a4312d3d9)": {
+      "section": "537",
+      "pdf_page": 31,
+      "printed_page": "31 of 47"
+    },
+    "538 PDF p. 31: 8. Conclusions (e01e1e061184fc99:p31:538:b48eb55bf180)": {
+      "section": "538",
+      "pdf_page": 31,
+      "printed_page": "31 of 47"
+    },
+    "539 PDF p. 32: 8. Conclusions (e01e1e061184fc99:p32:539:0d9058a844ad)": {
+      "section": "539",
+      "pdf_page": 32,
+      "printed_page": "32 of 47"
+    },
+    "540 PDF p. 32: 8. Conclusions (e01e1e061184fc99:p32:540:462358b810ed)": {
+      "section": "540",
+      "pdf_page": 32,
+      "printed_page": "32 of 47"
+    },
+    "541 PDF p. 32: 8. Conclusions (e01e1e061184fc99:p32:541:4a3f9f1cbc0f)": {
+      "section": "541",
+      "pdf_page": 32,
+      "printed_page": "32 of 47"
+    },
+    "542 PDF p. 32: 8. Conclusions (e01e1e061184fc99:p32:542:132686686769)": {
+      "section": "542",
+      "pdf_page": 32,
+      "printed_page": "32 of 47"
+    },
+    "543 PDF p. 32: 8. Conclusions (e01e1e061184fc99:p32:543:05abc51a7e90)": {
+      "section": "543",
+      "pdf_page": 32,
+      "printed_page": "32 of 47"
+    },
+    "544 PDF p. 32: 8. Conclusions (e01e1e061184fc99:p32:544:ee45be91324a)": {
+      "section": "544",
+      "pdf_page": 32,
+      "printed_page": "32 of 47"
+    },
+    "545 PDF p. 32: 8. Conclusions (e01e1e061184fc99:p32:545:743078ce5fa9)": {
+      "section": "545",
+      "pdf_page": 32,
+      "printed_page": "32 of 47"
+    },
+    "546 PDF p. 32: 8. Conclusions (e01e1e061184fc99:p32:546:ef9a22cfb43f)": {
+      "section": "546",
+      "pdf_page": 32,
+      "printed_page": "32 of 47"
+    },
+    "547 PDF p. 32: 8. Conclusions (e01e1e061184fc99:p32:547:a96662b5e53b)": {
+      "section": "547",
+      "pdf_page": 32,
+      "printed_page": "32 of 47"
+    },
+    "548 PDF p. 33: 8. Conclusions (e01e1e061184fc99:p33:548:ff5ba4bfa7d9)": {
+      "section": "548",
+      "pdf_page": 33,
+      "printed_page": "33 of 47"
+    },
+    "549 PDF p. 33: 8. Conclusions (e01e1e061184fc99:p33:549:276c793f9d8e)": {
+      "section": "549",
+      "pdf_page": 33,
+      "printed_page": "33 of 47"
+    },
+    "550 PDF p. 34: 8. Conclusions (e01e1e061184fc99:p34:550:1564c71f0c58)": {
+      "section": "550",
+      "pdf_page": 34,
+      "printed_page": "34 of 47"
+    },
+    "551 PDF p. 34: 8. Conclusions (e01e1e061184fc99:p34:551:b05cb984ae95)": {
+      "section": "551",
+      "pdf_page": 34,
+      "printed_page": "34 of 47"
+    },
+    "552 PDF p. 35: 8. Conclusions (e01e1e061184fc99:p35:552:c9f4caee502f)": {
+      "section": "552",
+      "pdf_page": 35,
+      "printed_page": "35 of 47"
+    },
+    "553 PDF p. 35: 8. Conclusions (e01e1e061184fc99:p35:553:1da30edc110c)": {
+      "section": "553",
+      "pdf_page": 35,
+      "printed_page": "35 of 47"
+    },
+    "554 PDF p. 36: 8. Conclusions (e01e1e061184fc99:p36:554:49dd3e1f9ddc)": {
+      "section": "554",
+      "pdf_page": 36,
+      "printed_page": "36 of 47"
+    },
+    "555 PDF p. 36: 8. Conclusions (e01e1e061184fc99:p36:555:9e1569f9a447)": {
+      "section": "555",
+      "pdf_page": 36,
+      "printed_page": "36 of 47"
+    },
+    "556 PDF p. 37: 8. Conclusions (e01e1e061184fc99:p37:556:17b368cc6fd6)": {
+      "section": "556",
+      "pdf_page": 37,
+      "printed_page": "37 of 47"
+    },
+    "557 PDF p. 37: 2026. Each search used the same three concept blocks covering large language models, (e01e1e061184fc99:p37:557:3cc79b157f03)": {
+      "section": "557",
+      "pdf_page": 37,
+      "printed_page": "37 of 47"
+    },
+    "558 PDF p. 37: 2026. Each search used the same three concept blocks covering large language models, (e01e1e061184fc99:p37:558:3db46ec5478e)": {
+      "section": "558",
+      "pdf_page": 37,
+      "printed_page": "37 of 47"
+    },
+    "559 PDF p. 37: 2026. Each search used the same three concept blocks covering large language models, (e01e1e061184fc99:p37:559:93a8dd0a1585)": {
+      "section": "559",
+      "pdf_page": 37,
+      "printed_page": "37 of 47"
+    }
+  },
+  "bibliography": {
+    "doi": "10.3390/make8120414",
+    "source_id": "sha256:e01e1e061184fc9999113a825e61ecc02d6b1081e573774820afcafb09710174",
+    "title": "LLM-Based Agentic AI in Manufacturing: A Scoping Review of Applications, System Designs and Evaluation Practices",
+    "authors": [
+      "Nastaran Moradzadeh Farid",
+      "Sara Shafiee"
+    ],
+    "year": 2026,
+    "publisher": "MDPI",
+    "venue": "Not established",
+    "license": "CC-BY-version-unspecified",
+    "registry_endpoint": "",
+    "verified_at": "2026-12-22T07:21:56.409791+00:00",
+    "acceptance_policy": "local_research",
+    "verification_scope": "Audit core metadata matched to local PDF; license and registry not evaluated"
+  },
+  "modification_notice": "Front matter, reference section and trailing matter, repeated margins and extraction noise removed; whitespace/Unicode normalized; page-bounded chunks. Not technical approval.",
+  "content_type": "local_research_source_text"
+}

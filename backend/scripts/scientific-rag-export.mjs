@@ -3,7 +3,7 @@ import fs from 'node:fs';
 import { validateManifest, buildOutputs } from './ingest-knowledge-doc.mjs';
 
 const manifest = JSON.parse(fs.readFileSync(0, 'utf8'));
-const errors = validateManifest(manifest);
+const errors = validateManifest(manifest, { localResearch: manifest.bibliography?.acceptance_policy === 'local_research' });
 if (manifest.scope !== 'general' || manifest.applicability?.length !== 0) {
   errors.push('Scientific research must remain general, without asset applicability.');
 }

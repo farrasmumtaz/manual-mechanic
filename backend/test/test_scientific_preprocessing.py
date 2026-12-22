@@ -34,6 +34,61 @@ def record():
 
 
 class PreprocessingTests(unittest.TestCase):
+    def test_local_batch_is_offline_and_replay_safe_with_placeholder_doi(self):
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            corpus, out = root / 'corpus', root / 'out'
+            corpus.mkdir()
+            data = b'local-research-fixture'
+            (corpus / 'paper.pdf').write_bytes(data)
+            row = {'path': 'paper.pdf', 'sha256': p.sha(data), 'title': 'Research title',
+                   'authors': 'Test Author', 'year': '2021', 'doi_candidate': '10.3390/xxxx',
+                   'domain_screen': 'core_hydraulics', 'disposition': 'hold_for_curation'}
+            audit = root / 'audit.csv'
+            with audit.open('w', encoding='utf8', newline='') as f:
+                writer = csv.DictWriter(f, fieldnames=list(row))
+                writer.writeheader()
+                writer.writerow(row)
+            reader = type('Reader', (), {'is_encrypted': False, 'pages': [type('Page', (), {'extract_text': lambda self, t=t: t})() for t in fixture_pages()]})()
+            with patch.object(p, 'PdfReader', return_value=reader) as extractor, patch.object(p.urllib.request, 'urlopen') as network:
+                result = p.preprocess(audit, corpus, out, offline=True, all_candidates=True, local_research=True)
+                self.assertEqual(len(result['staged']), 1)
+                self.assertEqual(result['staged'][0]['doi'], '')
+                replay = p.preprocess(audit, corpus, out, offline=True, all_candidates=True, local_research=True)
+                self.assertEqual(len(replay['skipped']), 1)
+                self.assertEqual(replay['quarantined'], [])
+                self.assertEqual(extractor.call_count, 1)
+                network.assert_not_called()
+
+    def test_local_core_metadata_accepts_missing_doi_registry_and_any_license(self):
+        row = {'title': 'Research title', 'authors': 'Test Author', 'year': '2021', 'license_declared': 'CC-BY-NC-ND'}
+        with patch.object(p.urllib.request, 'urlopen') as network:
+            bib = p.local_metadata(row, fixture_pages(), 'a' * 64)
+            self.assertEqual(bib['doi'], '')
+            self.assertEqual(bib['license'], 'CC-BY-NC-ND')
+            self.assertEqual(bib['source_id'], 'sha256:' + 'a' * 64)
+            network.assert_not_called()
+        for field in ['title', 'authors', 'year']:
+            invalid = {**row, field: ''}
+            with self.subTest(field=field), self.assertRaises(p.Quarantine):
+                p.local_metadata(invalid, fixture_pages(), 'a' * 64)
+        with self.assertRaises(p.Quarantine):
+            p.local_metadata({**row, 'year_basis': 'arxiv_identifier_year_not_publication_year'}, fixture_pages(), 'a' * 64)
+
+    def test_local_chunks_isolate_risky_content_and_keep_exact_source_spans(self):
+        import importlib.util
+        spec = importlib.util.spec_from_file_location('review', SCRIPT.with_name('review-scientific-pilot.py'))
+        review = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(review)
+        raw = ['Valid narrative about sensors and independent maintenance verification.\nP = F / A\nMore valid prose about uncertainty and human authorization.\n']
+        pages = [{'pdf_page': 1, 'printed_page': '1', 'lines': p.page_lines(raw[0])}]
+        chunks = p.make_chunks(pages, '', 'a' * 64, risk_check=review.page_risks)
+        self.assertEqual(len(chunks), 3)
+        self.assertEqual(review.page_risks([{'text': chunks[0]['text']}]), [])
+        self.assertTrue(review.page_risks([{'text': chunks[1]['text']}]))
+        self.assertEqual(review.page_risks([{'text': chunks[2]['text']}]), [])
+        p.validate_citations(chunks, raw)
+
     def test_rejects_placeholder_doi(self):
         with self.assertRaisesRegex(p.Quarantine, 'INVALID_OR_PLACEHOLDER'):
             p.canonical_doi('10.1287/xxxx.0000.0000')

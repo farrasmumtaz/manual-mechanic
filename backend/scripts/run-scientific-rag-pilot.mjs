@@ -40,7 +40,7 @@ try {
   const baseline = new RagService(emptyHistory, { engine: 'typescript-c3', knowledgeDir: copy });
   const manualCount = await baseline.build();
   const rag = new RagService(emptyHistory, { engine: 'typescript-c3', knowledgeDir: copy,
-    scientificPilot: { sourceDir: source, reviewFile: path.resolve(args.review) } });
+    scientificPilot: { sourceDir: source, reviewFile: path.resolve(args.review), localResearch: args['local-research'] === 'true' } });
   const total = await rag.build();
   const report = rag.getScientificPilotReport();
   const research = await rag.retrieveEvidence('sensor faults hydraulic machinery', { purpose: 'research' });

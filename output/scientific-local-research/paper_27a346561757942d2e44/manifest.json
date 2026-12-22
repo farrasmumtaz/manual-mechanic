@@ -1,0 +1,1792 @@
+{
+  "slug": "paper_27a346561757942d2e44",
+  "title": "Fault Diagnosis for Aircraft Hydraulic Systems via One-Dimensional Multichannel Convolution Neural Network",
+  "scope": "general",
+  "manufacturer": "Not applicable: scientific research, not manufacturer documentation",
+  "publisher": "MDPI",
+  "source_host": "doi.org (resolver; original download host not established)",
+  "document_number": "10.3390/act11070182",
+  "revision": "Not stated: source identified by DOI or SHA-256",
+  "url": "https://doi.org/10.3390/act11070182",
+  "source_sha256": "35883d843bc43e021ebe7c1da96aa47b0176241c80612df35577f54bb18c3bcd",
+  "rights_status": "local_research_unverified",
+  "applicability": [],
+  "bibliography": {
+    "doi": "10.3390/act11070182",
+    "source_id": "sha256:35883d843bc43e021ebe7c1da96aa47b0176241c80612df35577f54bb18c3bcd",
+    "title": "Fault Diagnosis for Aircraft Hydraulic Systems via One-Dimensional Multichannel Convolution Neural Network",
+    "authors": [
+      "Kenan Shen",
+      "Dongbiao Zhao"
+    ],
+    "year": 2022,
+    "publisher": "MDPI",
+    "venue": "Actuators",
+    "license": "CC-BY-4.0",
+    "registry_endpoint": "",
+    "verified_at": "2026-12-22T07:17:59.880811+00:00",
+    "acceptance_policy": "local_research",
+    "verification_scope": "Audit core metadata matched to local PDF; license and registry not evaluated"
+  },
+  "content_type": "local_research_source_text",
+  "modification_notice": "Front matter, reference section and trailing matter, repeated margins and extraction noise removed; whitespace/Unicode normalized; page-bounded chunks. Not technical approval.",
+  "sections": [
+    {
+      "section": "1",
+      "heading": "PDF p. 1: Abstract (35883d843bc43e02:p1:1:53de211e515f)",
+      "pdf_page": 1,
+      "printed_page": "not detected; PDF p. 1",
+      "summary": "Abstract: Detecting the faults in hydraulic systems in advance is difficult owing to the complexity associated with such systems. Hence, it is necessary to investigate the different fault modes and analyze the system reliability in order to establish a method for improving the reliability and security of hydraulic systems. To this end, this paper proposes a novel one-dimensional multichannel convolution neural network (1DMCCNN) for diagnosing fault modes. In this work, a landing gear hydraulic system was constructed with a normal model and a fault model; five types of faults were considered. Pressure signals were extracted from this hydraulic system, and the extracted signals were subsequently input into the convolution neural network (CNN) as multichannel data. Thereafter, the data were subjected to a one-dimensional convolution filter. The differences between channels were used to enhance features. The features obtained in this manner were compared for fault diagnoses. Furthermore, this proposed method was verified via simulations; the simulation results indicated that the precision of the 1DMCCNN was considerably higher than that of conventional machine learning algorithms. Keywords: aircraft hydraulic system; convolution neural network; one-dimensional multichannel convolution neural network algorithm; fault diagnosis"
+    },
+    {
+      "section": "2",
+      "heading": "PDF p. 1: 1. Introduction (35883d843bc43e02:p1:2:d31d211686ae)",
+      "pdf_page": 1,
+      "printed_page": "not detected; PDF p. 1",
+      "summary": "1. Introduction The hydraulic system of the landing gear is one of the most important components of the hydraulic systems in aircraft. Notably, the reliability of the hydraulic system has a significant influence over the safety of an aircraft. As reported previously, approximately 30% of all mechanical failures in an aircraft stem from issues in the hydraulic system. Accordingly, maintenance operations related to hydraulic systems account for one-third of the entire mechanical maintenance work [1]. However, identifying the causes of failures in hydraulic systems remains difficult [2]. Unlike other systems, all the components and the oil in hydraulic systems operate within a closed circuit; hence, fault diagnoses for such systems are not intuitive. In an aircraft, hydraulic control systems are often accompanied by backup systems; to guarantee the safety of an aircraft, ensuring the reliability of these systems is essential. In this regard, monitoring the condition of hydraulic systems is significantly important in both academic and industrial fields [3–5]. Evidently, to ensure the safe and reliable operation of aircrafts’ hydraulic system, fault diagnoses of the hydraulic system are crucial [6–8]. Hence, it is desirable to develop fault diagnosis schemes that can identify abnormal conditions in hydraulic systems. Fault diagnoses for aircrafts’ hydraulic systems involve four stepped stages: subjec-"
+    },
+    {
+      "section": "3",
+      "heading": "PDF p. 1: 1. Introduction (35883d843bc43e02:p1:3:987faacb067e)",
+      "pdf_page": 1,
+      "printed_page": "not detected; PDF p. 1",
+      "summary": "tive diagnoses by technicians, measurement-based diagnoses using simple instruments, diagnoses using model analysis, and intelligent fault diagnoses [9–11]. Currently, measure- ments and diagnoses using simple instruments are mainly used for aircrafts’ hydraulic Actuators 2022, 11, 182. https://doi.org/10.3390/act11070182 https://www.mdpi.com/journal/actuators"
+    },
+    {
+      "section": "4",
+      "heading": "PDF p. 2: 1. Introduction (35883d843bc43e02:p2:4:b0995e864b57)",
+      "pdf_page": 2,
+      "printed_page": "2 of 12",
+      "summary": "systems. With regard to intelligent fault diagnoses, the commonly used approaches entail analyzing the pressure signals of aircrafts’ hydraulic systems via wavelet packet decom- position or the information entropy method, followed by extracting important features into neural networks or support vector machines (SVM) models for fault diagnoses and classification [12–14]. Thus far, several studies have been devoted toward fault diagnoses in hydraulic sys- tems. For instance, Dao et al. [15] designed an active fault-tolerant control (FTC) system for an n-degree-of-freedom (n-DOF) hydraulic manipulator with internal leakage faults and mismatched matched lumped disturbances; this active FTC system achieved suitable position tracking performance under conditions involving single faults and multiple si- multaneous faults. Jin et al. [16] reported that the piston seal wear in hydraulic cylinders is a primary factor resulting in internal leakages; they applied a wavelet transform as a feature extractor to transform raw oil pressure data into feature vectors comprising the wavelet packet energy, energy entropy, energy variance, and the root mean square of the wavelet detailed coefficient. They proposed a fault detection and identification scheme that was, based on leakage experiments and simulation data, capable of effectively detecting faults. Maddahi et al. [ 17] introduced a multiscale analysis, which included measures"
+    },
+    {
+      "section": "5",
+      "heading": "PDF p. 2: 1. Introduction (35883d843bc43e02:p2:5:a700ccf9a0ac)",
+      "pdf_page": 2,
+      "printed_page": "2 of 12",
+      "summary": "for the correlation entropy and wavelet detail coefficients, for the detection of internal leakages in electro-hydrostatic actuators. Many types of faults may occur in hydraulic systems; these include actuator faults caused by internal leakages, external leakages, and a reduction in the supply pressure and sensor faults caused by issues in the pressure and position sensors [18,19]. The aforementioned methods achieved suitable results; however, considering faults at the system level, these previous methods may not afford good results owing to the difficulties associated with preprocessing and feature extraction at the system level. Therefore, other scholars and researchers have studied the fault diagnosis of an aircraft’s hydraulic system [20–23]. To address this problem, this paper proposes a novel method for diagnosing faults in aircrafts’ hydraulic systems, based on a one-dimensional multichannel convolution neural network (1DMCCNN). In the proposed method, pressure signals of the hydraulic system are extracted via simple normalization and directly input into the CNN. Notably, this approach does not entail complex data preprocessing and feature extraction to ascertain the end-to-end fault-diagnosis mode. Owing to the structure of the CNN, the pressure signals acquired from multiple sensors located at different positions in the aircraft’s hydraulic system can be directly input into the network as multichannel input signals to achieve"
+    },
+    {
+      "section": "6",
+      "heading": "PDF p. 2: 1. Introduction (35883d843bc43e02:p2:6:b0040be41da1)",
+      "pdf_page": 2,
+      "printed_page": "2 of 12",
+      "summary": "multisensor fusion; furthermore, the differences between the sensor results can be used to enhance features. More importantly, simulation results reveal that the precision of the proposed method is significantly better than that of conventional methods. The remainder of this paper is organized as follows. Section 2 presents the improved 1DMCCNN algorithm for the fault diagnosis of hydraulic systems. Section 3 describes the hydraulic systems built using AMESIM, including the normal and fault modes; the simulation results used to verify the proposed 1DMCCNN method are also presented. Section 4 explains the analyses of the simulation results and also presents a comparison between the 1DMCCNN method and other conventional machine learning algorithms; as discussed in this section, the proposed algorithm shows good performance in terms of the training time, model size, and other aspects. Lastly, the conclusions of this work and the scope of future research are outlined in Section 5."
+    },
+    {
+      "section": "7",
+      "heading": "PDF p. 2: 2. Fault Diagnoses Based on Improved 1DMCCNN Algorithm (35883d843bc43e02:p2:7:723d2da9ea46)",
+      "pdf_page": 2,
+      "printed_page": "2 of 12",
+      "summary": "2. Fault Diagnoses Based on Improved 1DMCCNN Algorithm LeNet5, the first CNN model, was proposed by Le et al. [ 24,25]. This network com- prised classical CNN structures such as the convolution layer, pooling layer, and full connection (FC) layer. Thereafter, Krizevsky et al. introduced Alex Net [26] in 2012; since winning the image classification contest involving ImageNet, a large image database, deep learning models based on the CNN structure have undergone rapid developments [27–29]. CNNs do not require complex and tedious data preprocessing and feature extraction pro-"
+    },
+    {
+      "section": "8",
+      "heading": "PDF p. 3: 2. Fault Diagnoses Based on Improved 1DMCCNN Algorithm (35883d843bc43e02:p3:8:e4ddf13b6d8e)",
+      "pdf_page": 3,
+      "printed_page": "3 of 12",
+      "summary": "cesses; consequently, they are significantly advantageous for high-dimensional data such as images and long time-series signals."
+    },
+    {
+      "section": "9",
+      "heading": "PDF p. 3: 2.1. One-Dimensional Convolution (35883d843bc43e02:p3:9:a2284cee4ecb)",
+      "pdf_page": 3,
+      "printed_page": "3 of 12",
+      "summary": "2.1. One-Dimensional Convolution Unlike ordinary neural networks, CNNs feature a convolution layer structure with weight sharing [24]. Let Hl be the input feature graph of the convolution layer; in this case, the original feature graph is H0, S is the result of the convolution operation, Hl+1 is the output feature graph of the convolution layer, K is the convolution core, i is the index of the feature graph, p is the index on the convolution core, b is the offset, and f(x) is the activation function. Thus, the one-dimensional convolution operation can be expressed as follows:"
+    },
+    {
+      "section": "10",
+      "heading": "PDF p. 3: 2.1. One-Dimensional Convolution (35883d843bc43e02:p3:10:92751552711f)",
+      "pdf_page": 3,
+      "printed_page": "3 of 12",
+      "summary": "S(i) = ∑p Hl(i + p)K(p) (1)"
+    },
+    {
+      "section": "11",
+      "heading": "PDF p. 3: 2.1. One-Dimensional Convolution (35883d843bc43e02:p3:11:ddd32a0bba92)",
+      "pdf_page": 3,
+      "printed_page": "3 of 12",
+      "summary": "Hl+1 = f (S + b) (2)"
+    },
+    {
+      "section": "12",
+      "heading": "PDF p. 3: 2.2. One-Dimensional Pooling (35883d843bc43e02:p3:12:d9e77188e1a3)",
+      "pdf_page": 3,
+      "printed_page": "3 of 12",
+      "summary": "2.2. One-Dimensional Pooling Pooling, also known as downsampling [30], is typically employed after the convolution layer to reduce dimensionality and extract effective features. Pooling operations can be divided into maximum pooling and mean pooling. Let layer l be the pooling layer, k be the size of the pooling window, and p be the index on the pooling window. Thus, the operation formulas for maximum pooling and mean pooling can be expressed as in Equations (3) and (4), respectively:"
+    },
+    {
+      "section": "13",
+      "heading": "PDF p. 3: 2.2. One-Dimensional Pooling (35883d843bc43e02:p3:13:93f42040deb3)",
+      "pdf_page": 3,
+      "printed_page": "3 of 12",
+      "summary": "Hl+1(i) = max"
+    },
+    {
+      "section": "14",
+      "heading": "PDF p. 3: 2.2. One-Dimensional Pooling (35883d843bc43e02:p3:14:e8a891cb4347)",
+      "pdf_page": 3,
+      "printed_page": "3 of 12",
+      "summary": "p∈K"
+    },
+    {
+      "section": "15",
+      "heading": "PDF p. 3: 2.2. One-Dimensional Pooling (35883d843bc43e02:p3:15:579af101c919)",
+      "pdf_page": 3,
+      "printed_page": "3 of 12",
+      "summary": "Hl(i + p) (3)"
+    },
+    {
+      "section": "16",
+      "heading": "PDF p. 3: 2.2. One-Dimensional Pooling (35883d843bc43e02:p3:16:167afc53099b)",
+      "pdf_page": 3,
+      "printed_page": "3 of 12",
+      "summary": "Hl+1(i) = 1"
+    },
+    {
+      "section": "17",
+      "heading": "PDF p. 3: 2.2. One-Dimensional Pooling (35883d843bc43e02:p3:17:410c3def551e)",
+      "pdf_page": 3,
+      "printed_page": "3 of 12",
+      "summary": "k ∑p Hl(i + p) (4)"
+    },
+    {
+      "section": "18",
+      "heading": "PDF p. 3: 2.3. Fault Diagnosis with CNN (35883d843bc43e02:p3:18:5806e24266e6)",
+      "pdf_page": 3,
+      "printed_page": "3 of 12",
+      "summary": "2.3. Fault Diagnosis with CNN CNN-based fault diagnosis is a data-driven, supervised learning classification problem. First, data pertaining to different states of the system are collected through experiments or simulations; these data are then classified and normalized. Subsequently, the data are resampled, that is, multiple subsets with the same length (samples) are intercepted using a sliding window of a long time-series signal; as the subsets can be repeated, resampling can help enhance the data set. These samples are divided into the training and test sets. The training set is used to train the CNN model and help the network learn the fault classification information contained in the data, whereas the test set is used to verify the generalization ability of the trained network. Fault diagnosis results can then be obtained by inputting the signals to be diagnosed into the trained network. The corresponding"
+    },
+    {
+      "section": "19",
+      "heading": "PDF p. 3: 2.3. Fault Diagnosis with CNN (35883d843bc43e02:p3:19:ac6869d32cd2)",
+      "pdf_page": 3,
+      "printed_page": "3 of 12",
+      "summary": "flowchart for a CNN-based fault diagnosis is depicted in Figure 1."
+    },
+    {
+      "section": "20",
+      "heading": "PDF p. 3: 2.3. Fault Diagnosis with CNN (35883d843bc43e02:p3:20:a8cf593da665)",
+      "pdf_page": 3,
+      "printed_page": "3 of 12",
+      "summary": "In this network, one-dimensional convolution is used to process one-dimensional time-series signals, while the multisensor fusion is realized via multichannel convolution."
+    },
+    {
+      "section": "21",
+      "heading": "PDF p. 3: 2.4. Multisensor Fusion (35883d843bc43e02:p3:21:91ca394fb64e)",
+      "pdf_page": 3,
+      "printed_page": "3 of 12",
+      "summary": "2.4. Multisensor Fusion CNNs can directly receive gray images from multiple channels during training. Thus, the pressure signals collected by sensors at different locations can be directly input into the CNN through different channels simultaneously, to achieve multisensor fusion [26]. Let c be the index on the channel scale and Hl(i + p, c) be the feature graph corresponding to c; then, the multichannel, one-dimensional convolution formula can be expressed as follows:"
+    },
+    {
+      "section": "22",
+      "heading": "PDF p. 3: 2.4. Multisensor Fusion (35883d843bc43e02:p3:22:4f884640d0ac)",
+      "pdf_page": 3,
+      "printed_page": "3 of 12",
+      "summary": "S(i) = ∑c ∑p Hl(i + p, c)K(p) (5)"
+    },
+    {
+      "section": "23",
+      "heading": "PDF p. 3: 2.4. Multisensor Fusion (35883d843bc43e02:p3:23:93c7d72497f6)",
+      "pdf_page": 3,
+      "printed_page": "3 of 12",
+      "summary": "Considering the common fault forms in aircrafts’ hydraulic systems, the signals from three sensors—pump outlet pressure sensor, oil filter outlet pressure sensor, and actuator pressure sensor—can be employed as the three-channel input for the CNN (hereinafter, this"
+    },
+    {
+      "section": "24",
+      "heading": "PDF p. 4: 2.4. Multisensor Fusion (35883d843bc43e02:p4:24:da38612ebee9)",
+      "pdf_page": 4,
+      "printed_page": "4 of 12",
+      "summary": "model is denoted as 1DMCCNN-v1). Further analyses reveal that the difference between the pressure values provided by the pump outlet pressure sensor and the oil filter outlet"
+    },
+    {
+      "section": "25",
+      "heading": "PDF p. 4: 2.4. Multisensor Fusion (35883d843bc43e02:p4:25:a70494507768)",
+      "pdf_page": 4,
+      "printed_page": "4 of 12",
+      "summary": "pressure sensor can offer additional information, as shown in Figure 2."
+    },
+    {
+      "section": "26",
+      "heading": "PDF p. 4: 2.4. Multisensor Fusion (35883d843bc43e02:p4:26:0bf57d6100c4)",
+      "pdf_page": 4,
+      "printed_page": "4 of 12",
+      "summary": "Actuators 2022, 11, x FOR PEER REVIEW 4 of 13"
+    },
+    {
+      "section": "27",
+      "heading": "PDF p. 4: 2.4. Multisensor Fusion (35883d843bc43e02:p4:27:24412b89d736)",
+      "pdf_page": 4,
+      "printed_page": "4 of 12",
+      "summary": "Figure 1. Flowchart for CNN-based fault diagnoses."
+    },
+    {
+      "section": "28",
+      "heading": "PDF p. 4: 2.4. Multisensor Fusion (35883d843bc43e02:p4:28:cc0831e5cd29)",
+      "pdf_page": 4,
+      "printed_page": "4 of 12",
+      "summary": "In this network, one-dimensional convol ution is used to process one-dimensional time-series signals, while the multisensor fusion is realized via multichannel convolution."
+    },
+    {
+      "section": "29",
+      "heading": "PDF p. 4: 2.4. Multisensor Fusion (35883d843bc43e02:p4:29:caf037c481ef)",
+      "pdf_page": 4,
+      "printed_page": "4 of 12",
+      "summary": "2.4. Multisensor Fusion CNNs can directly receive gray images from multiple channels during training. Thus, the pressure signals collected by sensors at different locations can be directly input into the CNN through different channels simultaneously, to achieve multisensor fusion [26]. Let c be the index on the channel scale and ሻ be the feature graph corresponding to c; then, the multichannel, one-dimensional convolution formula can be expressed as follows:"
+    },
+    {
+      "section": "30",
+      "heading": "PDF p. 4: 2.4. Multisensor Fusion (35883d843bc43e02:p4:30:c7a5e92a1990)",
+      "pdf_page": 4,
+      "printed_page": "4 of 12",
+      "summary": "ሺiሻ = ෌ሻ௣௖ (5)"
+    },
+    {
+      "section": "31",
+      "heading": "PDF p. 4: 2.4. Multisensor Fusion (35883d843bc43e02:p4:31:f25059dc2664)",
+      "pdf_page": 4,
+      "printed_page": "4 of 12",
+      "summary": "Considering the common fault forms in aircrafts’ hydraulic systems, the signals from three sensors—pump outlet pressure sensor, oil filter outlet pressure sensor, and actuator pressure sensor—can be employed as the th ree-channel input for the CNN (hereinafter, this model is denoted as 1DMCCNN-v1). Furthe r analyses reveal that the difference be- tween the pressure values provided by the pump outlet pressure sensor and the oil filter"
+    },
+    {
+      "section": "32",
+      "heading": "PDF p. 4: 2.4. Multisensor Fusion (35883d843bc43e02:p4:32:e4bd3484c533)",
+      "pdf_page": 4,
+      "printed_page": "4 of 12",
+      "summary": "outlet pressure sensor can offer additional information, as shown in Figure 2."
+    },
+    {
+      "section": "33",
+      "heading": "PDF p. 4: 2.4. Multisensor Fusion (35883d843bc43e02:p4:33:61c8c45ffbc3)",
+      "pdf_page": 4,
+      "printed_page": "4 of 12",
+      "summary": "Collect data in different states Normalization Sliding window resampling data enhancement Train set Test set Initialize network parameters w , b and set the training epochs cnt W ell - trained network R esults of fault diagnosis Begin End Forward pr opagation and computing error Backward p ropagation u pdates w and b epoch < cnt ? N Y"
+    },
+    {
+      "section": "34",
+      "heading": "PDF p. 4: 2.4. Multisensor Fusion (35883d843bc43e02:p4:34:24412b89d736)",
+      "pdf_page": 4,
+      "printed_page": "4 of 12",
+      "summary": "Figure 1. Flowchart for CNN-based fault diagnoses."
+    },
+    {
+      "section": "35",
+      "heading": "PDF p. 4: 2.4. Multisensor Fusion (35883d843bc43e02:p4:35:cf125f278546)",
+      "pdf_page": 4,
+      "printed_page": "4 of 12",
+      "summary": "Actuators 2022, 11, x FOR PEER REVIEW 5 of 13"
+    },
+    {
+      "section": "36",
+      "heading": "PDF p. 4: 2.4. Multisensor Fusion (35883d843bc43e02:p4:36:51453c527dcf)",
+      "pdf_page": 4,
+      "printed_page": "4 of 12",
+      "summary": "Figure 2. 1DMCCNN-v1 and 1DMCCNN-v2."
+    },
+    {
+      "section": "37",
+      "heading": "PDF p. 4: 2.4. Multisensor Fusion (35883d843bc43e02:p4:37:6b4e4b76f41e)",
+      "pdf_page": 4,
+      "printed_page": "4 of 12",
+      "summary": "Similarly, the differences between the pressure values provided by the oil filter outlet pressure sensor and the rodless chamber pressu re sensor of the actu ator barrel can be made, so that the information of five cha nnels can be obtained (hereinafter denoted as 1DMCCNN-v2)."
+    },
+    {
+      "section": "38",
+      "heading": "PDF p. 4: 2.5. Structural Design and Improvement of 1DMCCNN (35883d843bc43e02:p4:38:cf7102b6e87c)",
+      "pdf_page": 4,
+      "printed_page": "4 of 12",
+      "summary": "2.5. Structural Design and Improvement of 1DMCCNN Two pairs of convolution pooling layers were connected with two FC layers and one"
+    },
+    {
+      "section": "39",
+      "heading": "PDF p. 4: 2.5. Structural Design and Improvement of 1DMCCNN (35883d843bc43e02:p4:39:118c315dc995)",
+      "pdf_page": 4,
+      "printed_page": "4 of 12",
+      "summary": "softmax layer, as shown in Figure 3. The convolution layer was responsible for feature"
+    },
+    {
+      "section": "40",
+      "heading": "PDF p. 4: 2.5. Structural Design and Improvement of 1DMCCNN (35883d843bc43e02:p4:40:6ab9de8d95f4)",
+      "pdf_page": 4,
+      "printed_page": "4 of 12",
+      "summary": "extraction, whereas the pooling layer (where maximum pooling was used) was responsi- ble for dimensionality reduction. The softmax layer and the FC layer classified the feature maps extracted via convolution pooling. Typically, the size and step size of the convolu- tion pooling are initially determined based on experience; thereafter, optimal values were determined using the parameters. The input layer was linked to a fully connected layer having 1800 nodes. The output of the fully connected layer was transformed into 6 classes of faults by the reshape function. The fully connected layer was followed by 2 consecutive two-dimensional deconvolutional layers and 2 poolings. The parameters of each layer are"
+    },
+    {
+      "section": "41",
+      "heading": "PDF p. 4: 2.5. Structural Design and Improvement of 1DMCCNN (35883d843bc43e02:p4:41:2653c944040e)",
+      "pdf_page": 4,
+      "printed_page": "4 of 12",
+      "summary": "presented in the Figure 3. For 1DMCCNN-v2, it was necessary to ensure a difference be-"
+    },
+    {
+      "section": "42",
+      "heading": "PDF p. 4: 2.5. Structural Design and Improvement of 1DMCCNN (35883d843bc43e02:p4:42:4619947fb801)",
+      "pdf_page": 4,
+      "printed_page": "4 of 12",
+      "summary": "tween the input features such that the input feature size could be changed to 1 × 600 × 5, while the other parameters remained unchanged."
+    },
+    {
+      "section": "43",
+      "heading": "PDF p. 4: 2.5. Structural Design and Improvement of 1DMCCNN (35883d843bc43e02:p4:43:453b4e3fe5f8)",
+      "pdf_page": 4,
+      "printed_page": "4 of 12",
+      "summary": "Figure 3. Structure of 1DMCCNN."
+    },
+    {
+      "section": "44",
+      "heading": "PDF p. 4: 3. Simulations (35883d843bc43e02:p4:44:f44f5105a435)",
+      "pdf_page": 4,
+      "printed_page": "4 of 12",
+      "summary": "3. Simulations The simulation model for the LG hydraulic system was built using LMS AMESIM, AMESIM is a modular modeling and simulation software. Considering the aircraft’s land- ing gear’s (LG) hydraulic system as the research object, during operation, high-pressure oil from the oil supply system enters the lock cylinder, hydraulic lock, and actuating cyl- inder to facilitate the retraction and loweri ng of the LG. Using AMESIM, a simulation Pressure at pump outlet Pressure at filter outlet Pressure at rodless cavity of actuating cylinder A B C A – B B – C 1 D - MCNN - v 2 input feature map 1 D - MCNN - v 1 input feature map 1 × 600 × 3 Step"
+    },
+    {
+      "section": "45",
+      "heading": "PDF p. 4: 3. Simulations (35883d843bc43e02:p4:45:79452a0d8109)",
+      "pdf_page": 4,
+      "printed_page": "4 of 12",
+      "summary": "1 × 2 1 × 2"
+    },
+    {
+      "section": "46",
+      "heading": "PDF p. 4: 3. Simulations (35883d843bc43e02:p4:46:5d86a5afbe4b)",
+      "pdf_page": 4,
+      "printed_page": "4 of 12",
+      "summary": "Convol- ution Pooling Softmax Input feature Feature map 1 Convolution 1 Pooling 1 Feature map 2 Feature map 3 Pooling 2 Feature map 4 Output FC 2 FC 1 Convol- ution Pooling Step Step Step Length 2 Convolution 2 Length 2 Length 2 Length 5"
+    },
+    {
+      "section": "47",
+      "heading": "PDF p. 4: 3. Simulations (35883d843bc43e02:p4:47:1a06d9d59c39)",
+      "pdf_page": 4,
+      "printed_page": "4 of 12",
+      "summary": "1 × 120 × 64 1 × 60 × 64 1 × 30 × 64 1 × 15 × 64"
+    },
+    {
+      "section": "48",
+      "heading": "PDF p. 4: 3. Simulations (35883d843bc43e02:p4:48:3dd1540ad75a)",
+      "pdf_page": 4,
+      "printed_page": "4 of 12",
+      "summary": "1 × 100 × 64 1 × 20 × 64"
+    },
+    {
+      "section": "49",
+      "heading": "PDF p. 4: 3. Simulations (35883d843bc43e02:p4:49:41b491771d78)",
+      "pdf_page": 4,
+      "printed_page": "4 of 12",
+      "summary": "1 × 256 1 × 128 1 × 6"
+    },
+    {
+      "section": "50",
+      "heading": "PDF p. 4: 3. Simulations (35883d843bc43e02:p4:50:51453c527dcf)",
+      "pdf_page": 4,
+      "printed_page": "4 of 12",
+      "summary": "Figure 2. 1DMCCNN-v1 and 1DMCCNN-v2."
+    },
+    {
+      "section": "51",
+      "heading": "PDF p. 4: 3. Simulations (35883d843bc43e02:p4:51:604c679ba275)",
+      "pdf_page": 4,
+      "printed_page": "4 of 12",
+      "summary": "Similarly, the differences between the pressure values provided by the oil filter outlet pressure sensor and the rodless chamber pressure sensor of the actuator barrel can be"
+    },
+    {
+      "section": "52",
+      "heading": "PDF p. 5: 3. Simulations (35883d843bc43e02:p5:52:e828d4b7e40c)",
+      "pdf_page": 5,
+      "printed_page": "5 of 12",
+      "summary": "made, so that the information of five channels can be obtained (hereinafter denoted as 1DMCCNN-v2)."
+    },
+    {
+      "section": "53",
+      "heading": "PDF p. 5: 2.5. Structural Design and Improvement of 1DMCCNN (35883d843bc43e02:p5:53:cf7102b6e87c)",
+      "pdf_page": 5,
+      "printed_page": "5 of 12",
+      "summary": "2.5. Structural Design and Improvement of 1DMCCNN Two pairs of convolution pooling layers were connected with two FC layers and one"
+    },
+    {
+      "section": "54",
+      "heading": "PDF p. 5: 2.5. Structural Design and Improvement of 1DMCCNN (35883d843bc43e02:p5:54:118c315dc995)",
+      "pdf_page": 5,
+      "printed_page": "5 of 12",
+      "summary": "softmax layer, as shown in Figure 3. The convolution layer was responsible for feature"
+    },
+    {
+      "section": "55",
+      "heading": "PDF p. 5: 2.5. Structural Design and Improvement of 1DMCCNN (35883d843bc43e02:p5:55:f0af036d8ec7)",
+      "pdf_page": 5,
+      "printed_page": "5 of 12",
+      "summary": "extraction, whereas the pooling layer (where maximum pooling was used) was responsible for dimensionality reduction. The softmax layer and the FC layer classified the feature maps extracted via convolution pooling. Typically, the size and step size of the convolution pooling are initially determined based on experience; thereafter, optimal values were determined using the parameters. The input layer was linked to a fully connected layer having 1800 nodes. The output of the fully connected layer was transformed into 6 classes of faults by the reshape function. The fully connected layer was followed by 2 consecutive two-dimensional deconvolutional layers and 2 poolings. The parameters of each layer"
+    },
+    {
+      "section": "56",
+      "heading": "PDF p. 5: 2.5. Structural Design and Improvement of 1DMCCNN (35883d843bc43e02:p5:56:1f8be1e0e74f)",
+      "pdf_page": 5,
+      "printed_page": "5 of 12",
+      "summary": "are presented in the Figure 3. For 1DMCCNN-v2, it was necessary to ensure a difference"
+    },
+    {
+      "section": "57",
+      "heading": "PDF p. 5: 2.5. Structural Design and Improvement of 1DMCCNN (35883d843bc43e02:p5:57:814b6f92fe1d)",
+      "pdf_page": 5,
+      "printed_page": "5 of 12",
+      "summary": "between the input features such that the input feature size could be changed to1× 600× 5, while the other parameters remained unchanged."
+    },
+    {
+      "section": "58",
+      "heading": "PDF p. 5: 2.5. Structural Design and Improvement of 1DMCCNN (35883d843bc43e02:p5:58:cf125f278546)",
+      "pdf_page": 5,
+      "printed_page": "5 of 12",
+      "summary": "Actuators 2022, 11, x FOR PEER REVIEW 5 of 13"
+    },
+    {
+      "section": "59",
+      "heading": "PDF p. 5: 2.5. Structural Design and Improvement of 1DMCCNN (35883d843bc43e02:p5:59:51453c527dcf)",
+      "pdf_page": 5,
+      "printed_page": "5 of 12",
+      "summary": "Figure 2. 1DMCCNN-v1 and 1DMCCNN-v2."
+    },
+    {
+      "section": "60",
+      "heading": "PDF p. 5: 2.5. Structural Design and Improvement of 1DMCCNN (35883d843bc43e02:p5:60:6b4e4b76f41e)",
+      "pdf_page": 5,
+      "printed_page": "5 of 12",
+      "summary": "Similarly, the differences between the pressure values provided by the oil filter outlet pressure sensor and the rodless chamber pressu re sensor of the actu ator barrel can be made, so that the information of five cha nnels can be obtained (hereinafter denoted as 1DMCCNN-v2)."
+    },
+    {
+      "section": "61",
+      "heading": "PDF p. 5: 2.5. Structural Design and Improvement of 1DMCCNN (35883d843bc43e02:p5:61:cf7102b6e87c)",
+      "pdf_page": 5,
+      "printed_page": "5 of 12",
+      "summary": "2.5. Structural Design and Improvement of 1DMCCNN Two pairs of convolution pooling layers were connected with two FC layers and one"
+    },
+    {
+      "section": "62",
+      "heading": "PDF p. 5: 2.5. Structural Design and Improvement of 1DMCCNN (35883d843bc43e02:p5:62:118c315dc995)",
+      "pdf_page": 5,
+      "printed_page": "5 of 12",
+      "summary": "softmax layer, as shown in Figure 3. The convolution layer was responsible for feature"
+    },
+    {
+      "section": "63",
+      "heading": "PDF p. 5: 2.5. Structural Design and Improvement of 1DMCCNN (35883d843bc43e02:p5:63:6ab9de8d95f4)",
+      "pdf_page": 5,
+      "printed_page": "5 of 12",
+      "summary": "extraction, whereas the pooling layer (where maximum pooling was used) was responsi- ble for dimensionality reduction. The softmax layer and the FC layer classified the feature maps extracted via convolution pooling. Typically, the size and step size of the convolu- tion pooling are initially determined based on experience; thereafter, optimal values were determined using the parameters. The input layer was linked to a fully connected layer having 1800 nodes. The output of the fully connected layer was transformed into 6 classes of faults by the reshape function. The fully connected layer was followed by 2 consecutive two-dimensional deconvolutional layers and 2 poolings. The parameters of each layer are"
+    },
+    {
+      "section": "64",
+      "heading": "PDF p. 5: 2.5. Structural Design and Improvement of 1DMCCNN (35883d843bc43e02:p5:64:2653c944040e)",
+      "pdf_page": 5,
+      "printed_page": "5 of 12",
+      "summary": "presented in the Figure 3. For 1DMCCNN-v2, it was necessary to ensure a difference be-"
+    },
+    {
+      "section": "65",
+      "heading": "PDF p. 5: 2.5. Structural Design and Improvement of 1DMCCNN (35883d843bc43e02:p5:65:4619947fb801)",
+      "pdf_page": 5,
+      "printed_page": "5 of 12",
+      "summary": "tween the input features such that the input feature size could be changed to 1 × 600 × 5, while the other parameters remained unchanged."
+    },
+    {
+      "section": "66",
+      "heading": "PDF p. 5: 2.5. Structural Design and Improvement of 1DMCCNN (35883d843bc43e02:p5:66:453b4e3fe5f8)",
+      "pdf_page": 5,
+      "printed_page": "5 of 12",
+      "summary": "Figure 3. Structure of 1DMCCNN."
+    },
+    {
+      "section": "67",
+      "heading": "PDF p. 5: 3. Simulations (35883d843bc43e02:p5:67:f44f5105a435)",
+      "pdf_page": 5,
+      "printed_page": "5 of 12",
+      "summary": "3. Simulations The simulation model for the LG hydraulic system was built using LMS AMESIM, AMESIM is a modular modeling and simulation software. Considering the aircraft’s land- ing gear’s (LG) hydraulic system as the research object, during operation, high-pressure oil from the oil supply system enters the lock cylinder, hydraulic lock, and actuating cyl- inder to facilitate the retraction and loweri ng of the LG. Using AMESIM, a simulation Pressure at pump outlet Pressure at filter outlet Pressure at rodless cavity of actuating cylinder A B C A – B B – C 1 D - MCNN - v 2 input feature map 1 D - MCNN - v 1 input feature map 1 × 600 × 3 Step"
+    },
+    {
+      "section": "68",
+      "heading": "PDF p. 5: 3. Simulations (35883d843bc43e02:p5:68:79452a0d8109)",
+      "pdf_page": 5,
+      "printed_page": "5 of 12",
+      "summary": "1 × 2 1 × 2"
+    },
+    {
+      "section": "69",
+      "heading": "PDF p. 5: 3. Simulations (35883d843bc43e02:p5:69:5d86a5afbe4b)",
+      "pdf_page": 5,
+      "printed_page": "5 of 12",
+      "summary": "Convol- ution Pooling Softmax Input feature Feature map 1 Convolution 1 Pooling 1 Feature map 2 Feature map 3 Pooling 2 Feature map 4 Output FC 2 FC 1 Convol- ution Pooling Step Step Step Length 2 Convolution 2 Length 2 Length 2 Length 5"
+    },
+    {
+      "section": "70",
+      "heading": "PDF p. 5: 3. Simulations (35883d843bc43e02:p5:70:1a06d9d59c39)",
+      "pdf_page": 5,
+      "printed_page": "5 of 12",
+      "summary": "1 × 120 × 64 1 × 60 × 64 1 × 30 × 64 1 × 15 × 64"
+    },
+    {
+      "section": "71",
+      "heading": "PDF p. 5: 3. Simulations (35883d843bc43e02:p5:71:3dd1540ad75a)",
+      "pdf_page": 5,
+      "printed_page": "5 of 12",
+      "summary": "1 × 100 × 64 1 × 20 × 64"
+    },
+    {
+      "section": "72",
+      "heading": "PDF p. 5: 3. Simulations (35883d843bc43e02:p5:72:41b491771d78)",
+      "pdf_page": 5,
+      "printed_page": "5 of 12",
+      "summary": "1 × 256 1 × 128 1 × 6"
+    },
+    {
+      "section": "73",
+      "heading": "PDF p. 5: 3. Simulations (35883d843bc43e02:p5:73:453b4e3fe5f8)",
+      "pdf_page": 5,
+      "printed_page": "5 of 12",
+      "summary": "Figure 3. Structure of 1DMCCNN."
+    },
+    {
+      "section": "74",
+      "heading": "PDF p. 5: 3. Simulations (35883d843bc43e02:p5:74:4591bef0d16d)",
+      "pdf_page": 5,
+      "printed_page": "5 of 12",
+      "summary": "3. Simulations The simulation model for the LG hydraulic system was built using LMS AMESIM, AMESIM is a modular modeling and simulation software. Considering the aircraft’s landing gear’s (LG) hydraulic system as the research object, during operation, high-pressure oil from the oil supply system enters the lock cylinder, hydraulic lock, and actuating cylinder to facilitate the retraction and lowering of the LG. Using AMESIM, a simulation model of the working loop of the LG’s hydraulic cylinder was built, based on the working principle of the hydraulic cylinder and the hydraulic library and design library for hydraulic components,"
+    },
+    {
+      "section": "75",
+      "heading": "PDF p. 5: 3. Simulations (35883d843bc43e02:p5:75:b6d39e09a409)",
+      "pdf_page": 5,
+      "printed_page": "5 of 12",
+      "summary": "as shown in Figure 4. In Figure 4, there are 3 subsystems which are oil supply system, servo-"
+    },
+    {
+      "section": "76",
+      "heading": "PDF p. 5: 3. Simulations (35883d843bc43e02:p5:76:dbf66f744d30)",
+      "pdf_page": 5,
+      "printed_page": "5 of 12",
+      "summary": "actuation system and power transfer unit(PTU). The oil supply system can be seperated to three part, system 1 and system 2 are working system, and system 3 is emergency system, it will not work, untial system 1 and system 2 break down. Servo-actuation system includ the landing gear system, and other hydraulic working systems which are not considered in"
+    },
+    {
+      "section": "77",
+      "heading": "PDF p. 5: 3. Simulations (35883d843bc43e02:p5:77:c0bf723e026f)",
+      "pdf_page": 5,
+      "printed_page": "5 of 12",
+      "summary": "this paper. The four dotted lines(red) in Figure 4 means the servo-actuation system and the"
+    },
+    {
+      "section": "78",
+      "heading": "PDF p. 5: 3. Simulations (35883d843bc43e02:p5:78:17146dac10c3)",
+      "pdf_page": 5,
+      "printed_page": "5 of 12",
+      "summary": "three oil supply systems."
+    },
+    {
+      "section": "79",
+      "heading": "PDF p. 6: 3. Simulations (35883d843bc43e02:p6:79:96ff09fbd9b5)",
+      "pdf_page": 6,
+      "printed_page": "6 of 12",
+      "summary": "Actuators 2022, 11, x FOR PEER REVIEW 6 of 13"
+    },
+    {
+      "section": "80",
+      "heading": "PDF p. 6: 3. Simulations (35883d843bc43e02:p6:80:e4ddf5d2607c)",
+      "pdf_page": 6,
+      "printed_page": "6 of 12",
+      "summary": "model of the working loop of the LG’s hydraulic cylinder was built, based on the working principle of the hydraulic cylinder and the hydraulic library and design library for hy-"
+    },
+    {
+      "section": "81",
+      "heading": "PDF p. 6: 3. Simulations (35883d843bc43e02:p6:81:7474abea38c8)",
+      "pdf_page": 6,
+      "printed_page": "6 of 12",
+      "summary": "draulic components, as shown in Figure 4. In Figure 4, there are 3 subsystems which are"
+    },
+    {
+      "section": "82",
+      "heading": "PDF p. 6: 3. Simulations (35883d843bc43e02:p6:82:731148e416e5)",
+      "pdf_page": 6,
+      "printed_page": "6 of 12",
+      "summary": "oil supply system, servo-actuation system and power transfer unit(PTU). The oil supply system can be seperated to three part, syst em 1 and system 2 are working system, and system 3 is emergency system, it will not work, untial system 1 and system 2 break down. Servo-actuation system includ the landing gear system, and other hydraulic working sys-"
+    },
+    {
+      "section": "83",
+      "heading": "PDF p. 6: 3. Simulations (35883d843bc43e02:p6:83:c884c3f4eca6)",
+      "pdf_page": 6,
+      "printed_page": "6 of 12",
+      "summary": "tems which are not considered in this paper. The four dotted lines(red) in Figure 4 means"
+    },
+    {
+      "section": "84",
+      "heading": "PDF p. 6: 3. Simulations (35883d843bc43e02:p6:84:a248c317c719)",
+      "pdf_page": 6,
+      "printed_page": "6 of 12",
+      "summary": "the servo-actuation system and the three oil supply systems."
+    },
+    {
+      "section": "85",
+      "heading": "PDF p. 6: 3. Simulations (35883d843bc43e02:p6:85:ebccc25f586b)",
+      "pdf_page": 6,
+      "printed_page": "6 of 12",
+      "summary": "Figure 4. Landing gear hydraulic system with three oil supply systems, built using AMESIM."
+    },
+    {
+      "section": "86",
+      "heading": "PDF p. 6: 3.1. Normal Model (35883d843bc43e02:p6:86:35480090d48c)",
+      "pdf_page": 6,
+      "printed_page": "6 of 12",
+      "summary": "3.1. Normal Model In this work, the hydraulic system of the A320 large passenger aircraft was adopted as the simulation object, and LMS AMESIM was employed to build the hydraulic system"
+    },
+    {
+      "section": "87",
+      "heading": "PDF p. 6: 3.1. Normal Model (35883d843bc43e02:p6:87:c158a01be962)",
+      "pdf_page": 6,
+      "printed_page": "6 of 12",
+      "summary": "model, as shown in Figure 2. The hydraulic system of the A320 passenger aircraft is com-"
+    },
+    {
+      "section": "88",
+      "heading": "PDF p. 6: 3.1. Normal Model (35883d843bc43e02:p6:88:c6693d1808b9)",
+      "pdf_page": 6,
+      "printed_page": "6 of 12",
+      "summary": "posed of three relatively independent systems: the green system (system 1), blue system (system 3), and yellow system (system 2). The green system is powered by the left engine drive pump (EDP); the blue system is powered by the electric pump (EMP) under normal conditions and by the ram air turbine (RAT) in the case of emergencies. Furthermore, the yellow system is powered by the right EDP and an electric pump. The main parameters"
+    },
+    {
+      "section": "89",
+      "heading": "PDF p. 6: 3.1. Normal Model (35883d843bc43e02:p6:89:653142040bc2)",
+      "pdf_page": 6,
+      "printed_page": "6 of 12",
+      "summary": "used in the simulation are listed in Table 1. The number column in Table 1 represents the"
+    },
+    {
+      "section": "90",
+      "heading": "PDF p. 6: 3.1. Normal Model (35883d843bc43e02:p6:90:d8b5564fa196)",
+      "pdf_page": 6,
+      "printed_page": "6 of 12",
+      "summary": "hydraulic components in Figure 4. A linear model was selected for the simulations; all"
+    },
+    {
+      "section": "91",
+      "heading": "PDF p. 6: 3.1. Normal Model (35883d843bc43e02:p6:91:a1d70a3d30a1)",
+      "pdf_page": 6,
+      "printed_page": "6 of 12",
+      "summary": "nonlinear problems were neglected. The normal simulation model was built considering stable conditions for the system. Under these normal operating conditions for the system,"
+    },
+    {
+      "section": "92",
+      "heading": "PDF p. 6: 3.1. Normal Model (35883d843bc43e02:p6:92:96a74eec6e60)",
+      "pdf_page": 6,
+      "printed_page": "6 of 12",
+      "summary": "supply system 1 (Figure 2) and actuator 9 (Figure 2) were employed for the normal-mode"
+    },
+    {
+      "section": "93",
+      "heading": "PDF p. 6: 3.1. Normal Model (35883d843bc43e02:p6:93:08a6203b9e50)",
+      "pdf_page": 6,
+      "printed_page": "6 of 12",
+      "summary": "LG’s hydraulic system in the simulations and analyses."
+    },
+    {
+      "section": "94",
+      "heading": "PDF p. 6: 3.1. Normal Model (35883d843bc43e02:p6:94:f61d3263989a)",
+      "pdf_page": 6,
+      "printed_page": "6 of 12",
+      "summary": "Table 1. Simulation parameters for the A320 hydraulic system."
+    },
+    {
+      "section": "95",
+      "heading": "PDF p. 6: 3.1. Normal Model (35883d843bc43e02:p6:95:ebccc25f586b)",
+      "pdf_page": 6,
+      "printed_page": "6 of 12",
+      "summary": "Figure 4. Landing gear hydraulic system with three oil supply systems, built using AMESIM."
+    },
+    {
+      "section": "96",
+      "heading": "PDF p. 6: 3.1. Normal Model (35883d843bc43e02:p6:96:35480090d48c)",
+      "pdf_page": 6,
+      "printed_page": "6 of 12",
+      "summary": "3.1. Normal Model In this work, the hydraulic system of the A320 large passenger aircraft was adopted as the simulation object, and LMS AMESIM was employed to build the hydraulic system"
+    },
+    {
+      "section": "97",
+      "heading": "PDF p. 6: 3.1. Normal Model (35883d843bc43e02:p6:97:a1c473e2ca43)",
+      "pdf_page": 6,
+      "printed_page": "6 of 12",
+      "summary": "model, as shown in Figure 2. The hydraulic system of the A320 passenger aircraft is"
+    },
+    {
+      "section": "98",
+      "heading": "PDF p. 6: 3.1. Normal Model (35883d843bc43e02:p6:98:9bec60e41ff8)",
+      "pdf_page": 6,
+      "printed_page": "6 of 12",
+      "summary": "composed of three relatively independent systems: the green system (system 1), blue system (system 3), and yellow system (system 2). The green system is powered by the left engine drive pump (EDP); the blue system is powered by the electric pump (EMP) under normal conditions and by the ram air turbine (RAT) in the case of emergencies. Furthermore, the yellow system is powered by the right EDP and an electric pump. The"
+    },
+    {
+      "section": "99",
+      "heading": "PDF p. 6: 3.1. Normal Model (35883d843bc43e02:p6:99:2cb72329470b)",
+      "pdf_page": 6,
+      "printed_page": "6 of 12",
+      "summary": "main parameters used in the simulation are listed in Table 1. The number column in Table 1"
+    },
+    {
+      "section": "100",
+      "heading": "PDF p. 6: 3.1. Normal Model (35883d843bc43e02:p6:100:8cf6f8e26f84)",
+      "pdf_page": 6,
+      "printed_page": "6 of 12",
+      "summary": "represents the hydraulic components in Figure 4. A linear model was selected for the"
+    },
+    {
+      "section": "101",
+      "heading": "PDF p. 6: 3.1. Normal Model (35883d843bc43e02:p6:101:049e12518e72)",
+      "pdf_page": 6,
+      "printed_page": "6 of 12",
+      "summary": "simulations; all nonlinear problems were neglected. The normal simulation model was built considering stable conditions for the system. Under these normal operating conditions"
+    },
+    {
+      "section": "102",
+      "heading": "PDF p. 6: 3.1. Normal Model (35883d843bc43e02:p6:102:d857a3f439bb)",
+      "pdf_page": 6,
+      "printed_page": "6 of 12",
+      "summary": "for the system, supply system 1 (Figure 2) and actuator 9 (Figure 2) were employed for the"
+    },
+    {
+      "section": "103",
+      "heading": "PDF p. 6: 3.1. Normal Model (35883d843bc43e02:p6:103:8159f5583737)",
+      "pdf_page": 6,
+      "printed_page": "6 of 12",
+      "summary": "normal-mode LG’s hydraulic system in the simulations and analyses."
+    },
+    {
+      "section": "104",
+      "heading": "PDF p. 6: 3.1. Normal Model (35883d843bc43e02:p6:104:f61d3263989a)",
+      "pdf_page": 6,
+      "printed_page": "6 of 12",
+      "summary": "Table 1. Simulation parameters for the A320 hydraulic system."
+    },
+    {
+      "section": "105",
+      "heading": "PDF p. 6: 3.1. Normal Model (35883d843bc43e02:p6:105:b6575120e15d)",
+      "pdf_page": 6,
+      "printed_page": "6 of 12",
+      "summary": "Number AMESIM Element Key Parameter Value Meaning 1 signal03 Output 5000 Set the shaft speed to 5000 r/min, that is, the zero-flow pressure of the pump is 3000 psi. 3 accumulator_2 Gas precharge pressure (psi) Accumulator volume (L) 1885 2.62 Accumulator reduces pressure pulses, as an emergency pressure source. 4 presscontol01 Relief valve cracking pressure (psi) 3436 Pressure relief valve for system discharge."
+    },
+    {
+      "section": "106",
+      "heading": "PDF p. 7: 3.1. Normal Model (35883d843bc43e02:p7:106:d136de637d30)",
+      "pdf_page": 7,
+      "printed_page": "7 of 12",
+      "summary": "Table 1. Cont."
+    },
+    {
+      "section": "107",
+      "heading": "PDF p. 7: 3.1. Normal Model (35883d843bc43e02:p7:107:1f242d8982b3)",
+      "pdf_page": 7,
+      "printed_page": "7 of 12",
+      "summary": "Number AMESIM Element Key Parameter Value Meaning 5 tank01 Tank pressure (psi) 50 Booster tank, preboost to 50 psi. 7 pump13 Nominal shaft speed (r·min−1) 5000 Left engine drive pump (EDP)."
+    },
+    {
+      "section": "108",
+      "heading": "PDF p. 7: 3.1. Normal Model (35883d843bc43e02:p7:108:ff426ec5f2c3)",
+      "pdf_page": 7,
+      "printed_page": "7 of 12",
+      "summary": "11–14 pump13 Nominal shaft speed (r·min−1) 5000"
+    },
+    {
+      "section": "109",
+      "heading": "PDF p. 7: 3.1. Normal Model (35883d843bc43e02:p7:109:16caf15c65b0)",
+      "pdf_page": 7,
+      "printed_page": "7 of 12",
+      "summary": "4166 Right EDP , yellow system EMP , blue system EMP , RAT. Rated pressure of RAT is 2500 psi. 10 constant_3 Constant value 34.4738 PTU opens when the pressure difference between green and yellow systems is 34.4738 bar."
+    },
+    {
+      "section": "110",
+      "heading": "PDF p. 7: 3.2. Fault Mode (35883d843bc43e02:p7:110:5e4602e66b1b)",
+      "pdf_page": 7,
+      "printed_page": "7 of 12",
+      "summary": "3.2. Fault Mode The fault model was built according to the normal model, while considering five different common fault modes: pump leakage (PL), filter block (FB), actuator inner leakage (AL), servo valve block (SVB), and oil pollution (OP). The corresponding fault-mode"
+    },
+    {
+      "section": "111",
+      "heading": "PDF p. 7: 3.2. Fault Mode (35883d843bc43e02:p7:111:88d0bbf1f0fe)",
+      "pdf_page": 7,
+      "printed_page": "7 of 12",
+      "summary": "parameters are listed in Table 2. The specific parameter settings of the components in"
+    },
+    {
+      "section": "112",
+      "heading": "PDF p. 7: 3.2. Fault Mode (35883d843bc43e02:p7:112:ab26a3df7c62)",
+      "pdf_page": 7,
+      "printed_page": "7 of 12",
+      "summary": "this table were referred from a previous study [31]. Thus, the common faults of hydraulic systems can be simulated by varying the parameters of the components."
+    },
+    {
+      "section": "113",
+      "heading": "PDF p. 7: 3.2. Fault Mode (35883d843bc43e02:p7:113:878ac180972a)",
+      "pdf_page": 7,
+      "printed_page": "7 of 12",
+      "summary": "Table 2. Fault simulation in the A320 hydraulic system."
+    },
+    {
+      "section": "114",
+      "heading": "PDF p. 7: 3.2. Fault Mode (35883d843bc43e02:p7:114:507bee96737f)",
+      "pdf_page": 7,
+      "printed_page": "7 of 12",
+      "summary": "Number Fault Category and Category Number Key Parameter Normal Value Fault Value"
+    },
+    {
+      "section": "115",
+      "heading": "PDF p. 7: 3.2. Fault Mode (35883d843bc43e02:p7:115:42527bb9bf6d)",
+      "pdf_page": 7,
+      "printed_page": "7 of 12",
+      "summary": "6 Pump leakage—1 Equivalent orifice diameter (mm) 0.1–0.3 1–2"
+    },
+    {
+      "section": "116",
+      "heading": "PDF p. 7: 3.2. Fault Mode (35883d843bc43e02:p7:116:9928648e8143)",
+      "pdf_page": 7,
+      "printed_page": "7 of 12",
+      "summary": "2 Filter blockage—2 Equivalent orifice diameter (mm) 5–7 3–4"
+    },
+    {
+      "section": "117",
+      "heading": "PDF p. 7: 3.2. Fault Mode (35883d843bc43e02:p7:117:621f3e5b7b1e)",
+      "pdf_page": 7,
+      "printed_page": "7 of 12",
+      "summary": "9 Actuating Cylinder inner"
+    },
+    {
+      "section": "118",
+      "heading": "PDF p. 7: 3.2. Fault Mode (35883d843bc43e02:p7:118:2c64c04ac55d)",
+      "pdf_page": 7,
+      "printed_page": "7 of 12",
+      "summary": "leakage—3 Leakage coefficient (L·min−1·bar−1) 0–0.01 0.03–0.05"
+    },
+    {
+      "section": "119",
+      "heading": "PDF p. 7: 3.2. Fault Mode (35883d843bc43e02:p7:119:337f082e1e88)",
+      "pdf_page": 7,
+      "printed_page": "7 of 12",
+      "summary": "10 Servo valve blockage—4 Equivalent orifice diameter (mm) 5–7 3–4"
+    },
+    {
+      "section": "120",
+      "heading": "PDF p. 7: 3.2. Fault Mode (35883d843bc43e02:p7:120:fa3cdd82472c)",
+      "pdf_page": 7,
+      "printed_page": "7 of 12",
+      "summary": "8 Oil pollution—5 Air content (%) 0.1–0.3 5–15"
+    },
+    {
+      "section": "121",
+      "heading": "PDF p. 7: 3.2. Fault Mode (35883d843bc43e02:p7:121:2c639ebbc8cc)",
+      "pdf_page": 7,
+      "printed_page": "7 of 12",
+      "summary": "This simulation model was built according to the pump leak model, considering the oil leakage coefficient. To further understand the impact of the support fault mode on system stability, different values were adopted, while keeping the other parameters constant. Notably, pump leakage was selected as the fault mode, the normal value was approximately 0.1 mm, and the failure value was 0.8 mm."
+    },
+    {
+      "section": "122",
+      "heading": "PDF p. 7: 3.3. Simulation Results (35883d843bc43e02:p7:122:db9169f8cb6d)",
+      "pdf_page": 7,
+      "printed_page": "7 of 12",
+      "summary": "3.3. Simulation Results"
+    },
+    {
+      "section": "123",
+      "heading": "PDF p. 7: 3.3. Simulation Results (35883d843bc43e02:p7:123:37a788a3f544)",
+      "pdf_page": 7,
+      "printed_page": "7 of 12",
+      "summary": "Using oil supply system 1 (Figure 4) as the simulation system, a single actuator"
+    },
+    {
+      "section": "124",
+      "heading": "PDF p. 7: 3.3. Simulation Results (35883d843bc43e02:p7:124:79be21267350)",
+      "pdf_page": 7,
+      "printed_page": "7 of 12",
+      "summary": "(element 9 in Figure 4) was simulated and analyzed. The simulation time was 18 s, with"
+    },
+    {
+      "section": "125",
+      "heading": "PDF p. 7: 3.3. Simulation Results (35883d843bc43e02:p7:125:45c72603930d)",
+      "pdf_page": 7,
+      "printed_page": "7 of 12",
+      "summary": "the actuator closed for 0–2 s, opened for 2–8 s, closed for 8–10 s, opened for 10–16 s, and"
+    },
+    {
+      "section": "126",
+      "heading": "PDF p. 7: 3.3. Simulation Results (35883d843bc43e02:p7:126:286c261f9fb4)",
+      "pdf_page": 7,
+      "printed_page": "7 of 12",
+      "summary": "closed for 16–18 s, after which the simulation was halted. Pressure sensors were installed"
+    },
+    {
+      "section": "127",
+      "heading": "PDF p. 7: 3.3. Simulation Results (35883d843bc43e02:p7:127:acbba68312cf)",
+      "pdf_page": 7,
+      "printed_page": "7 of 12",
+      "summary": "at the pump outlet (Figure 5(a)), oil filter outlet (Figure 5(b)), and rodless chamber of the"
+    },
+    {
+      "section": "128",
+      "heading": "PDF p. 7: 3.3. Simulation Results (35883d843bc43e02:p7:128:7b97d9ac69d5)",
+      "pdf_page": 7,
+      "printed_page": "7 of 12",
+      "summary": "actuator (Figure 5(c)). Considering pump leakage as an example, the pressure signal curves"
+    },
+    {
+      "section": "129",
+      "heading": "PDF p. 7: 3.3. Simulation Results (35883d843bc43e02:p7:129:7217905b5515)",
+      "pdf_page": 7,
+      "printed_page": "7 of 12",
+      "summary": "obtained from the three sensors under the fault and normal conditions are depicted in"
+    },
+    {
+      "section": "130",
+      "heading": "PDF p. 7: 3.3. Simulation Results (35883d843bc43e02:p7:130:eb488f83ba20)",
+      "pdf_page": 7,
+      "printed_page": "7 of 12",
+      "summary": "Figure 5."
+    },
+    {
+      "section": "131",
+      "heading": "PDF p. 7: 3.3. Simulation Results (35883d843bc43e02:p7:131:8cb43f50d23a)",
+      "pdf_page": 7,
+      "printed_page": "7 of 12",
+      "summary": "Furthermore, considering oil filter blockage as an example, Figure 6 shows the curve"
+    },
+    {
+      "section": "132",
+      "heading": "PDF p. 7: 3.3. Simulation Results (35883d843bc43e02:p7:132:81d01d7d8732)",
+      "pdf_page": 7,
+      "printed_page": "7 of 12",
+      "summary": "representing the differences in the pressures at the oil filter outlet and pump outlet under normal and fault conditions. More evident differences were noted between the normal signals and the fault signals in the new feature map after making a difference. Hence, adding the original feature map to increase the number of effective features is more conducive to fault diagnoses and classification."
+    },
+    {
+      "section": "133",
+      "heading": "PDF p. 8: 3.3. Simulation Results (35883d843bc43e02:p8:133:bb6e5c3e0c78)",
+      "pdf_page": 8,
+      "printed_page": "8 of 12",
+      "summary": "Actuators 2022, 11, x FOR PEER REVIEW 8 of 13"
+    },
+    {
+      "section": "134",
+      "heading": "PDF p. 8: 3.3. Simulation Results (35883d843bc43e02:p8:134:fdcce8484218)",
+      "pdf_page": 8,
+      "printed_page": "8 of 12",
+      "summary": "Using oil supply system 1 (Figure 4) as the simulation system, a single actuator (ele-"
+    },
+    {
+      "section": "135",
+      "heading": "PDF p. 8: 3.3. Simulation Results (35883d843bc43e02:p8:135:4d1c91fc7798)",
+      "pdf_page": 8,
+      "printed_page": "8 of 12",
+      "summary": "ment 9 in Figure 4) was simulated and analyz ed. The simulation time was 18 s, with the"
+    },
+    {
+      "section": "136",
+      "heading": "PDF p. 8: 3.3. Simulation Results (35883d843bc43e02:p8:136:1c99785237a0)",
+      "pdf_page": 8,
+      "printed_page": "8 of 12",
+      "summary": "actuator closed for 0–2 s, opened for 2–8 s, closed for 8–10 s, opened for 10–16 s, and closed"
+    },
+    {
+      "section": "137",
+      "heading": "PDF p. 8: 3.3. Simulation Results (35883d843bc43e02:p8:137:f33359ab8b9a)",
+      "pdf_page": 8,
+      "printed_page": "8 of 12",
+      "summary": "for 16–18 s, after which the simulation was halt ed. Pressure sensors were installed at the"
+    },
+    {
+      "section": "138",
+      "heading": "PDF p. 8: 3.3. Simulation Results (35883d843bc43e02:p8:138:bda69fddc642)",
+      "pdf_page": 8,
+      "printed_page": "8 of 12",
+      "summary": "pump outlet (Figure 5(a)), oil filter outlet (Figure 5(b)), and rodless chamber of the actua-"
+    },
+    {
+      "section": "139",
+      "heading": "PDF p. 8: 3.3. Simulation Results (35883d843bc43e02:p8:139:5203b3d0881e)",
+      "pdf_page": 8,
+      "printed_page": "8 of 12",
+      "summary": "tor (Figure 5(c)). Considering pump leakage as an example, the pressure signal curves"
+    },
+    {
+      "section": "140",
+      "heading": "PDF p. 8: 3.3. Simulation Results (35883d843bc43e02:p8:140:7217905b5515)",
+      "pdf_page": 8,
+      "printed_page": "8 of 12",
+      "summary": "obtained from the three sensors under the fault and normal conditions are depicted in"
+    },
+    {
+      "section": "141",
+      "heading": "PDF p. 8: 3.3. Simulation Results (35883d843bc43e02:p8:141:eb488f83ba20)",
+      "pdf_page": 8,
+      "printed_page": "8 of 12",
+      "summary": "Figure 5."
+    },
+    {
+      "section": "142",
+      "heading": "PDF p. 8: 3.3. Simulation Results (35883d843bc43e02:p8:142:85c027784f75)",
+      "pdf_page": 8,
+      "printed_page": "8 of 12",
+      "summary": "(a) ( b) ( c)"
+    },
+    {
+      "section": "143",
+      "heading": "PDF p. 8: 3.3. Simulation Results (35883d843bc43e02:p8:143:c6a87533e949)",
+      "pdf_page": 8,
+      "printed_page": "8 of 12",
+      "summary": "Figure 5. Variation in pressure signals under normal and fault conditions."
+    },
+    {
+      "section": "144",
+      "heading": "PDF p. 8: 3.3. Simulation Results (35883d843bc43e02:p8:144:8cb43f50d23a)",
+      "pdf_page": 8,
+      "printed_page": "8 of 12",
+      "summary": "Furthermore, considering oil filter blockage as an example, Figure 6 shows the curve"
+    },
+    {
+      "section": "145",
+      "heading": "PDF p. 8: 3.3. Simulation Results (35883d843bc43e02:p8:145:d959054219d5)",
+      "pdf_page": 8,
+      "printed_page": "8 of 12",
+      "summary": "representing the differences in the pressures at the oil filter outlet and pump outlet under normal and fault conditions."
+    },
+    {
+      "section": "146",
+      "heading": "PDF p. 8: 3.3. Simulation Results (35883d843bc43e02:p8:146:765d341d4795)",
+      "pdf_page": 8,
+      "printed_page": "8 of 12",
+      "summary": "Figure 6. Variation in pressure difference under normal and fault conditions."
+    },
+    {
+      "section": "147",
+      "heading": "PDF p. 8: 3.3. Simulation Results (35883d843bc43e02:p8:147:ba9baaa14d92)",
+      "pdf_page": 8,
+      "printed_page": "8 of 12",
+      "summary": "More evident differences were noted between the normal signals and the fault signals in the new feature map after making a difference. Hence, adding the original feature map to increase the number of effective features is more conducive to fault diagnoses and clas- sification."
+    },
+    {
+      "section": "148",
+      "heading": "PDF p. 8: 4. Analyses and Comparison (35883d843bc43e02:p8:148:ee2385b2c2fa)",
+      "pdf_page": 8,
+      "printed_page": "8 of 12",
+      "summary": "4. Analyses and Comparison"
+    },
+    {
+      "section": "149",
+      "heading": "PDF p. 8: 4.1. Data Collection and Processing (35883d843bc43e02:p8:149:74256abd0da1)",
+      "pdf_page": 8,
+      "printed_page": "8 of 12",
+      "summary": "4.1. Data Collection and Processing For a sampling period of 0.01 s, 1800 data points can be collected within 18 s for a curve; in this manner, three curves can be obtained using three sensors located at different positions. For multiple simulations, normal and fault classes can be used to enhance da- tasets by fine-tuning the parameters of the appropriate-range classes. These data were"
+    },
+    {
+      "section": "150",
+      "heading": "PDF p. 8: 4.1. Data Collection and Processing (35883d843bc43e02:p8:150:c6a87533e949)",
+      "pdf_page": 8,
+      "printed_page": "8 of 12",
+      "summary": "Figure 5. Variation in pressure signals under normal and fault conditions."
+    },
+    {
+      "section": "151",
+      "heading": "PDF p. 8: 4.1. Data Collection and Processing (35883d843bc43e02:p8:151:bb6e5c3e0c78)",
+      "pdf_page": 8,
+      "printed_page": "8 of 12",
+      "summary": "Actuators 2022, 11, x FOR PEER REVIEW 8 of 13"
+    },
+    {
+      "section": "152",
+      "heading": "PDF p. 8: 4.1. Data Collection and Processing (35883d843bc43e02:p8:152:fdcce8484218)",
+      "pdf_page": 8,
+      "printed_page": "8 of 12",
+      "summary": "Using oil supply system 1 (Figure 4) as the simulation system, a single actuator (ele-"
+    },
+    {
+      "section": "153",
+      "heading": "PDF p. 8: 4.1. Data Collection and Processing (35883d843bc43e02:p8:153:4d1c91fc7798)",
+      "pdf_page": 8,
+      "printed_page": "8 of 12",
+      "summary": "ment 9 in Figure 4) was simulated and analyz ed. The simulation time was 18 s, with the"
+    },
+    {
+      "section": "154",
+      "heading": "PDF p. 8: 4.1. Data Collection and Processing (35883d843bc43e02:p8:154:1c99785237a0)",
+      "pdf_page": 8,
+      "printed_page": "8 of 12",
+      "summary": "actuator closed for 0–2 s, opened for 2–8 s, closed for 8–10 s, opened for 10–16 s, and closed"
+    },
+    {
+      "section": "155",
+      "heading": "PDF p. 8: 4.1. Data Collection and Processing (35883d843bc43e02:p8:155:f33359ab8b9a)",
+      "pdf_page": 8,
+      "printed_page": "8 of 12",
+      "summary": "for 16–18 s, after which the simulation was halt ed. Pressure sensors were installed at the"
+    },
+    {
+      "section": "156",
+      "heading": "PDF p. 8: 4.1. Data Collection and Processing (35883d843bc43e02:p8:156:bda69fddc642)",
+      "pdf_page": 8,
+      "printed_page": "8 of 12",
+      "summary": "pump outlet (Figure 5(a)), oil filter outlet (Figure 5(b)), and rodless chamber of the actua-"
+    },
+    {
+      "section": "157",
+      "heading": "PDF p. 8: 4.1. Data Collection and Processing (35883d843bc43e02:p8:157:5203b3d0881e)",
+      "pdf_page": 8,
+      "printed_page": "8 of 12",
+      "summary": "tor (Figure 5(c)). Considering pump leakage as an example, the pressure signal curves"
+    },
+    {
+      "section": "158",
+      "heading": "PDF p. 8: 4.1. Data Collection and Processing (35883d843bc43e02:p8:158:7217905b5515)",
+      "pdf_page": 8,
+      "printed_page": "8 of 12",
+      "summary": "obtained from the three sensors under the fault and normal conditions are depicted in"
+    },
+    {
+      "section": "159",
+      "heading": "PDF p. 8: 4.1. Data Collection and Processing (35883d843bc43e02:p8:159:eb488f83ba20)",
+      "pdf_page": 8,
+      "printed_page": "8 of 12",
+      "summary": "Figure 5."
+    },
+    {
+      "section": "160",
+      "heading": "PDF p. 8: 4.1. Data Collection and Processing (35883d843bc43e02:p8:160:85c027784f75)",
+      "pdf_page": 8,
+      "printed_page": "8 of 12",
+      "summary": "(a) ( b) ( c)"
+    },
+    {
+      "section": "161",
+      "heading": "PDF p. 8: 4.1. Data Collection and Processing (35883d843bc43e02:p8:161:c6a87533e949)",
+      "pdf_page": 8,
+      "printed_page": "8 of 12",
+      "summary": "Figure 5. Variation in pressure signals under normal and fault conditions."
+    },
+    {
+      "section": "162",
+      "heading": "PDF p. 8: 4.1. Data Collection and Processing (35883d843bc43e02:p8:162:8cb43f50d23a)",
+      "pdf_page": 8,
+      "printed_page": "8 of 12",
+      "summary": "Furthermore, considering oil filter blockage as an example, Figure 6 shows the curve"
+    },
+    {
+      "section": "163",
+      "heading": "PDF p. 8: 4.1. Data Collection and Processing (35883d843bc43e02:p8:163:d959054219d5)",
+      "pdf_page": 8,
+      "printed_page": "8 of 12",
+      "summary": "representing the differences in the pressures at the oil filter outlet and pump outlet under normal and fault conditions."
+    },
+    {
+      "section": "164",
+      "heading": "PDF p. 8: 4.1. Data Collection and Processing (35883d843bc43e02:p8:164:765d341d4795)",
+      "pdf_page": 8,
+      "printed_page": "8 of 12",
+      "summary": "Figure 6. Variation in pressure difference under normal and fault conditions."
+    },
+    {
+      "section": "165",
+      "heading": "PDF p. 8: 4.1. Data Collection and Processing (35883d843bc43e02:p8:165:ba9baaa14d92)",
+      "pdf_page": 8,
+      "printed_page": "8 of 12",
+      "summary": "More evident differences were noted between the normal signals and the fault signals in the new feature map after making a difference. Hence, adding the original feature map to increase the number of effective features is more conducive to fault diagnoses and clas- sification."
+    },
+    {
+      "section": "166",
+      "heading": "PDF p. 8: 4. Analyses and Comparison (35883d843bc43e02:p8:166:ee2385b2c2fa)",
+      "pdf_page": 8,
+      "printed_page": "8 of 12",
+      "summary": "4. Analyses and Comparison"
+    },
+    {
+      "section": "167",
+      "heading": "PDF p. 8: 4.1. Data Collection and Processing (35883d843bc43e02:p8:167:74256abd0da1)",
+      "pdf_page": 8,
+      "printed_page": "8 of 12",
+      "summary": "4.1. Data Collection and Processing For a sampling period of 0.01 s, 1800 data points can be collected within 18 s for a curve; in this manner, three curves can be obtained using three sensors located at different positions. For multiple simulations, normal and fault classes can be used to enhance da- tasets by fine-tuning the parameters of the appropriate-range classes. These data were"
+    },
+    {
+      "section": "168",
+      "heading": "PDF p. 8: 4.1. Data Collection and Processing (35883d843bc43e02:p8:168:765d341d4795)",
+      "pdf_page": 8,
+      "printed_page": "8 of 12",
+      "summary": "Figure 6. Variation in pressure difference under normal and fault conditions."
+    },
+    {
+      "section": "169",
+      "heading": "PDF p. 8: 4. Analyses and Comparison (35883d843bc43e02:p8:169:ee2385b2c2fa)",
+      "pdf_page": 8,
+      "printed_page": "8 of 12",
+      "summary": "4. Analyses and Comparison"
+    },
+    {
+      "section": "170",
+      "heading": "PDF p. 8: 4.1. Data Collection and Processing (35883d843bc43e02:p8:170:9ba0a5c471a4)",
+      "pdf_page": 8,
+      "printed_page": "8 of 12",
+      "summary": "4.1. Data Collection and Processing For a sampling period of 0.01 s, 1800 data points can be collected within 18 s for a curve; in this manner, three curves can be obtained using three sensors located at different positions. For multiple simulations, normal and fault classes can be used to enhance datasets by fine-tuning the parameters of the appropriate-range classes. These data were"
+    },
+    {
+      "section": "171",
+      "heading": "PDF p. 8: 4.1. Data Collection and Processing (35883d843bc43e02:p8:171:42c9375d1faa)",
+      "pdf_page": 8,
+      "printed_page": "8 of 12",
+      "summary": "processed according to the flow chart shown in Figure 4. Each sample contained three"
+    },
+    {
+      "section": "172",
+      "heading": "PDF p. 8: 4.1. Data Collection and Processing (35883d843bc43e02:p8:172:b3e82d1325e3)",
+      "pdf_page": 8,
+      "printed_page": "8 of 12",
+      "summary": "curves (i.e., three sensors) with a length of 6 s. To simulate the collected signals under actual situations, original signals were added to the dataset after including a certain amount of uniform-distribution noise and normal-distribution noise. In this study, 80% of all the samples were used as the training set for the CNN, and the remaining 20% were used as the test set to verify the generalization effect of the network."
+    },
+    {
+      "section": "173",
+      "heading": "PDF p. 8: 4.2. Analysis of Fault Diagnosis Results (35883d843bc43e02:p8:173:567f4d2d5df2)",
+      "pdf_page": 8,
+      "printed_page": "8 of 12",
+      "summary": "4.2. Analysis of Fault Diagnosis Results The confusion matrices of 1DMCCNN-v1 and 1DMCCNN-v2 for the test set are shown in Tables 3 and 4, respectively. The lower right corner of the table represents the total accuracy. Owing to the difference between the feature diagrams, under certain fault categories, the precision and recall of the v2 network are markedly higher than those of the v1 network; the overall precision is also improved."
+    },
+    {
+      "section": "174",
+      "heading": "PDF p. 8: 4.2. Analysis of Fault Diagnosis Results (35883d843bc43e02:p8:174:919084c0cd91)",
+      "pdf_page": 8,
+      "printed_page": "8 of 12",
+      "summary": "Table 5 lists the optimal values for the network parameters, where lr is the learning"
+    },
+    {
+      "section": "175",
+      "heading": "PDF p. 8: 4.2. Analysis of Fault Diagnosis Results (35883d843bc43e02:p8:175:d709f16ba730)",
+      "pdf_page": 8,
+      "printed_page": "8 of 12",
+      "summary": "rate, and batch size refers to the number of batch samples. The dropout rate refers to the random resetting of the neuron output to zero with a certain probability during training, which can help reduce overfitting. The optimal parameter was obtained by an actual simulation of the aircraft’s hydraulic system and multiple experiments."
+    },
+    {
+      "section": "176",
+      "heading": "PDF p. 9: 4.2. Analysis of Fault Diagnosis Results (35883d843bc43e02:p9:176:577a56f7dca0)",
+      "pdf_page": 9,
+      "printed_page": "9 of 12",
+      "summary": "Table 3. Confusion matrix for 1DMCCNN-v1."
+    },
+    {
+      "section": "177",
+      "heading": "PDF p. 9: 4.2. Analysis of Fault Diagnosis Results (35883d843bc43e02:p9:177:eea20aba9c85)",
+      "pdf_page": 9,
+      "printed_page": "9 of 12",
+      "summary": "Real Prediction"
+    },
+    {
+      "section": "178",
+      "heading": "PDF p. 9: 4.2. Analysis of Fault Diagnosis Results (35883d843bc43e02:p9:178:112dcfcd48bf)",
+      "pdf_page": 9,
+      "printed_page": "9 of 12",
+      "summary": "0 1 2 3 4 5 Recall /%"
+    },
+    {
+      "section": "179",
+      "heading": "PDF p. 9: 4.2. Analysis of Fault Diagnosis Results (35883d843bc43e02:p9:179:9be2dfda279b)",
+      "pdf_page": 9,
+      "printed_page": "9 of 12",
+      "summary": "0 351 0 0 1 1 1 99.2"
+    },
+    {
+      "section": "180",
+      "heading": "PDF p. 9: 4.2. Analysis of Fault Diagnosis Results (35883d843bc43e02:p9:180:374bce56e9d5)",
+      "pdf_page": 9,
+      "printed_page": "9 of 12",
+      "summary": "1 0 61 0 0 0 0 100"
+    },
+    {
+      "section": "181",
+      "heading": "PDF p. 9: 4.2. Analysis of Fault Diagnosis Results (35883d843bc43e02:p9:181:ea07188b9c86)",
+      "pdf_page": 9,
+      "printed_page": "9 of 12",
+      "summary": "2 1 0 75 1 1 0 96.2"
+    },
+    {
+      "section": "182",
+      "heading": "PDF p. 9: 4.2. Analysis of Fault Diagnosis Results (35883d843bc43e02:p9:182:cc4eed199e33)",
+      "pdf_page": 9,
+      "printed_page": "9 of 12",
+      "summary": "3 1 0 0 59 0 1 96.7"
+    },
+    {
+      "section": "183",
+      "heading": "PDF p. 9: 4.2. Analysis of Fault Diagnosis Results (35883d843bc43e02:p9:183:c05ab9d3059a)",
+      "pdf_page": 9,
+      "printed_page": "9 of 12",
+      "summary": "4 1 0 1 1 54 0 94.7"
+    },
+    {
+      "section": "184",
+      "heading": "PDF p. 9: 4.2. Analysis of Fault Diagnosis Results (35883d843bc43e02:p9:184:f08bf6f3122a)",
+      "pdf_page": 9,
+      "printed_page": "9 of 12",
+      "summary": "5 2 0 0 0 0 77 97.5"
+    },
+    {
+      "section": "185",
+      "heading": "PDF p. 9: 4.2. Analysis of Fault Diagnosis Results (35883d843bc43e02:p9:185:0741de510a1d)",
+      "pdf_page": 9,
+      "printed_page": "9 of 12",
+      "summary": "Precision /% 98.7 100 98.7 95.2 96.4 97.5 98.2"
+    },
+    {
+      "section": "186",
+      "heading": "PDF p. 9: 4.2. Analysis of Fault Diagnosis Results (35883d843bc43e02:p9:186:d60d96b8985e)",
+      "pdf_page": 9,
+      "printed_page": "9 of 12",
+      "summary": "Table 4. Confusion matrix for 1DMCCNN-v2."
+    },
+    {
+      "section": "187",
+      "heading": "PDF p. 9: 4.2. Analysis of Fault Diagnosis Results (35883d843bc43e02:p9:187:eea20aba9c85)",
+      "pdf_page": 9,
+      "printed_page": "9 of 12",
+      "summary": "Real Prediction"
+    },
+    {
+      "section": "188",
+      "heading": "PDF p. 9: 4.2. Analysis of Fault Diagnosis Results (35883d843bc43e02:p9:188:112dcfcd48bf)",
+      "pdf_page": 9,
+      "printed_page": "9 of 12",
+      "summary": "0 1 2 3 4 5 Recall /%"
+    },
+    {
+      "section": "189",
+      "heading": "PDF p. 9: 4.2. Analysis of Fault Diagnosis Results (35883d843bc43e02:p9:189:15e9e22f9c09)",
+      "pdf_page": 9,
+      "printed_page": "9 of 12",
+      "summary": "0 383 0 0 0 1 0 99.7"
+    },
+    {
+      "section": "190",
+      "heading": "PDF p. 9: 4.2. Analysis of Fault Diagnosis Results (35883d843bc43e02:p9:190:374bce56e9d5)",
+      "pdf_page": 9,
+      "printed_page": "9 of 12",
+      "summary": "1 0 61 0 0 0 0 100"
+    },
+    {
+      "section": "191",
+      "heading": "PDF p. 9: 4.2. Analysis of Fault Diagnosis Results (35883d843bc43e02:p9:191:e0266c50c2e6)",
+      "pdf_page": 9,
+      "printed_page": "9 of 12",
+      "summary": "2 0 0 78 0 0 0 100"
+    },
+    {
+      "section": "192",
+      "heading": "PDF p. 9: 4.2. Analysis of Fault Diagnosis Results (35883d843bc43e02:p9:192:24f07dd06077)",
+      "pdf_page": 9,
+      "printed_page": "9 of 12",
+      "summary": "3 0 0 0 61 0 0 100"
+    },
+    {
+      "section": "193",
+      "heading": "PDF p. 9: 4.2. Analysis of Fault Diagnosis Results (35883d843bc43e02:p9:193:43c33198ab35)",
+      "pdf_page": 9,
+      "printed_page": "9 of 12",
+      "summary": "4 2 0 0 0 55 0 96.5"
+    },
+    {
+      "section": "194",
+      "heading": "PDF p. 9: 4.2. Analysis of Fault Diagnosis Results (35883d843bc43e02:p9:194:0d9dfd2f1222)",
+      "pdf_page": 9,
+      "printed_page": "9 of 12",
+      "summary": "5 1 0 0 0 0 78 98.7"
+    },
+    {
+      "section": "195",
+      "heading": "PDF p. 9: 4.2. Analysis of Fault Diagnosis Results (35883d843bc43e02:p9:195:cd98c9df3698)",
+      "pdf_page": 9,
+      "printed_page": "9 of 12",
+      "summary": "Precision /% 99.2 100 100 100 98.2 100 99.4"
+    },
+    {
+      "section": "196",
+      "heading": "PDF p. 9: 4.2. Analysis of Fault Diagnosis Results (35883d843bc43e02:p9:196:3f02c87f2867)",
+      "pdf_page": 9,
+      "printed_page": "9 of 12",
+      "summary": "Table 5. Optimal parameter values for 1DMCCNN."
+    },
+    {
+      "section": "197",
+      "heading": "PDF p. 9: 4.2. Analysis of Fault Diagnosis Results (35883d843bc43e02:p9:197:44795ccdb239)",
+      "pdf_page": 9,
+      "printed_page": "9 of 12",
+      "summary": "Parameter Name Value"
+    },
+    {
+      "section": "198",
+      "heading": "PDF p. 9: 4.2. Analysis of Fault Diagnosis Results (35883d843bc43e02:p9:198:f608eaf2f488)",
+      "pdf_page": 9,
+      "printed_page": "9 of 12",
+      "summary": "Convolution kernel size (1 × 100, 1× 20)"
+    },
+    {
+      "section": "199",
+      "heading": "PDF p. 9: 4.2. Analysis of Fault Diagnosis Results (35883d843bc43e02:p9:199:511c5249a63d)",
+      "pdf_page": 9,
+      "printed_page": "9 of 12",
+      "summary": "Convolution step length (5, 2)"
+    },
+    {
+      "section": "200",
+      "heading": "PDF p. 9: 4.2. Analysis of Fault Diagnosis Results (35883d843bc43e02:p9:200:f3d609c2c43f)",
+      "pdf_page": 9,
+      "printed_page": "9 of 12",
+      "summary": "Pooling filter size (1 × 2, 1× 2)"
+    },
+    {
+      "section": "201",
+      "heading": "PDF p. 9: 4.2. Analysis of Fault Diagnosis Results (35883d843bc43e02:p9:201:f13eabe3d29f)",
+      "pdf_page": 9,
+      "printed_page": "9 of 12",
+      "summary": "Pooling step length (2, 2) Initial learning rate (lr) 0.001"
+    },
+    {
+      "section": "202",
+      "heading": "PDF p. 9: 4.2. Analysis of Fault Diagnosis Results (35883d843bc43e02:p9:202:84c864488dc4)",
+      "pdf_page": 9,
+      "printed_page": "9 of 12",
+      "summary": "lr decaying lr = lr × 0.9/epoch"
+    },
+    {
+      "section": "203",
+      "heading": "PDF p. 9: 4.2. Analysis of Fault Diagnosis Results (35883d843bc43e02:p9:203:beae307ff23a)",
+      "pdf_page": 9,
+      "printed_page": "9 of 12",
+      "summary": "batch size 128 FC layer dropout rate 0.4 Training epochs 20 Optimizer AdamOptimizer To demonstrate the effect of the multichannel convolution in the multisensor fusion, fault diagnoses were conducted using the pump outlet and oil filter outlet sensors, without the actuator rod cavity. The input layer of the CNN was changed to accept one-channel"
+    },
+    {
+      "section": "204",
+      "heading": "PDF p. 9: 4.2. Analysis of Fault Diagnosis Results (35883d843bc43e02:p9:204:f5f881cefbe3)",
+      "pdf_page": 9,
+      "printed_page": "9 of 12",
+      "summary": "data, rather than three-channel data; the other parameters remained unchanged. Figure 7"
+    },
+    {
+      "section": "205",
+      "heading": "PDF p. 9: 4.2. Analysis of Fault Diagnosis Results (35883d843bc43e02:p9:205:f7f5b106f503)",
+      "pdf_page": 9,
+      "printed_page": "9 of 12",
+      "summary": "shows the results of the fault diagnosis and classification using different sensor pressure signals. A, B, and C represent the sensors located at different positions. As is evident from the graph, the precision when using a single sensor is considerably lower than that when using multisensor fusion. Moreover, the errors caused by the sensors located at different positions exhibit a clear tendency. For instance, the precision for leakage in the pump remains at 100% when using the pressure sensor at the pump outlet alone. This is because the pressure signal from the sensor contains sufficient information for diagnosing faults. However, the precision for a servo valve blockage and oil filter blockage are significantly lower; this is because these sensors do not offer sufficient information pertaining to these two faults."
+    },
+    {
+      "section": "206",
+      "heading": "PDF p. 10: 4.2. Analysis of Fault Diagnosis Results (35883d843bc43e02:p10:206:ea493102a00c)",
+      "pdf_page": 10,
+      "printed_page": "10 of 12",
+      "summary": "Actuators 2022, 11, x FOR PEER REVIEW 10 of 13"
+    },
+    {
+      "section": "207",
+      "heading": "PDF p. 10: 4.2. Analysis of Fault Diagnosis Results (35883d843bc43e02:p10:207:cb3df1e18e37)",
+      "pdf_page": 10,
+      "printed_page": "10 of 12",
+      "summary": "FC layer dropout rate 0.4 Training epochs 20 Optimizer AdamOptimizer To demonstrate the effect of the multichannel convolution in the multisensor fusion, fault diagnoses were conducted using the pump outlet and oil filter outlet sensors, without the actuator rod cavity. The input layer of the CNN was changed to accept one-channel data,"
+    },
+    {
+      "section": "208",
+      "heading": "PDF p. 10: 4.2. Analysis of Fault Diagnosis Results (35883d843bc43e02:p10:208:7b48c3c652f7)",
+      "pdf_page": 10,
+      "printed_page": "10 of 12",
+      "summary": "rather than three-channel data; the other parameters remained unchanged. Figure 7 shows the"
+    },
+    {
+      "section": "209",
+      "heading": "PDF p. 10: 4.2. Analysis of Fault Diagnosis Results (35883d843bc43e02:p10:209:203ec6d2b011)",
+      "pdf_page": 10,
+      "printed_page": "10 of 12",
+      "summary": "results of the fault diagnosis and classification using different sensor pressure signals. A, B, and C represent the sensors located at different positions."
+    },
+    {
+      "section": "210",
+      "heading": "PDF p. 10: 4.2. Analysis of Fault Diagnosis Results (35883d843bc43e02:p10:210:89ecdd6f33f6)",
+      "pdf_page": 10,
+      "printed_page": "10 of 12",
+      "summary": "Figure 7. Fault diagnosis results for different channel numbers."
+    },
+    {
+      "section": "211",
+      "heading": "PDF p. 10: 4.2. Analysis of Fault Diagnosis Results (35883d843bc43e02:p10:211:06285896346a)",
+      "pdf_page": 10,
+      "printed_page": "10 of 12",
+      "summary": "As is evident from the graph, the precision when using a single sensor is considerably lower than that when using multisensor fusi on. Moreover, the errors caused by the sen- sors located at different positions exhibit a clear tendency. For instance, the precision for leakage in the pump remains at 100% when using the pressure sensor at the pump outlet alone. This is because the pressure signal from the sensor contains sufficient information for diagnosing faults. However, the precision for a servo valve blockage and oil filter blockage are significantly lower; this is because these sensors do not offer sufficient infor- mation pertaining to these two faults."
+    },
+    {
+      "section": "212",
+      "heading": "PDF p. 10: 4.3. Comparison of Proposed Method and Conventional Machine Learning Algorithms (35883d843bc43e02:p10:212:d1b9be08f123)",
+      "pdf_page": 10,
+      "printed_page": "10 of 12",
+      "summary": "4.3. Comparison of Proposed Method and Conventional Machine Learning Algorithms One-dimensional data of 1 × 1800 can be obtained via transverse stitching of the pres- sure signals from three sensors, which can th en be input into the backpropagation (BP) neural network and converted into a three-channel 2D map of 20 × 30 × 3; this can be input"
+    },
+    {
+      "section": "213",
+      "heading": "PDF p. 10: 4.3. Comparison of Proposed Method and Conventional Machine Learning Algorithms (35883d843bc43e02:p10:213:59286c59feed)",
+      "pdf_page": 10,
+      "printed_page": "10 of 12",
+      "summary": "into the 2DCNN. Figure 8 presents the decline in the loss during the training process for"
+    },
+    {
+      "section": "214",
+      "heading": "PDF p. 10: 4.3. Comparison of Proposed Method and Conventional Machine Learning Algorithms (35883d843bc43e02:p10:214:7eb7868ac0b9)",
+      "pdf_page": 10,
+      "printed_page": "10 of 12",
+      "summary": "1DMCCNN-v1, 2DCNN, and the BP neural network. It is evident from the figure that the results of 2DCNN are slightly worse than those of 1DMCCNN-v1; further, the expression ability of the BP neural network is clearly inadequate. v1 v2 A B C Category number Precision 1.0 0.8 0.6 0.4 0.2 0.0"
+    },
+    {
+      "section": "215",
+      "heading": "PDF p. 10: 4.3. Comparison of Proposed Method and Conventional Machine Learning Algorithms (35883d843bc43e02:p10:215:a870e9b55755)",
+      "pdf_page": 10,
+      "printed_page": "10 of 12",
+      "summary": "0 1 2 3 4 5 All"
+    },
+    {
+      "section": "216",
+      "heading": "PDF p. 10: 4.3. Comparison of Proposed Method and Conventional Machine Learning Algorithms (35883d843bc43e02:p10:216:89ecdd6f33f6)",
+      "pdf_page": 10,
+      "printed_page": "10 of 12",
+      "summary": "Figure 7. Fault diagnosis results for different channel numbers."
+    },
+    {
+      "section": "217",
+      "heading": "PDF p. 10: 4.3. Comparison of Proposed Method and Conventional Machine Learning Algorithms (35883d843bc43e02:p10:217:5e174599863d)",
+      "pdf_page": 10,
+      "printed_page": "10 of 12",
+      "summary": "4.3. Comparison of Proposed Method and Conventional Machine Learning Algorithms One-dimensional data of 1 × 1800 can be obtained via transverse stitching of the pressure signals from three sensors, which can then be input into the backpropagation (BP) neural network and converted into a three-channel 2D map of 20× 30× 3; this can be input"
+    },
+    {
+      "section": "218",
+      "heading": "PDF p. 10: 4.3. Comparison of Proposed Method and Conventional Machine Learning Algorithms (35883d843bc43e02:p10:218:59286c59feed)",
+      "pdf_page": 10,
+      "printed_page": "10 of 12",
+      "summary": "into the 2DCNN. Figure 8 presents the decline in the loss during the training process for"
+    },
+    {
+      "section": "219",
+      "heading": "PDF p. 10: 4.3. Comparison of Proposed Method and Conventional Machine Learning Algorithms (35883d843bc43e02:p10:219:02081edd4849)",
+      "pdf_page": 10,
+      "printed_page": "10 of 12",
+      "summary": "1DMCCNN-v1, 2DCNN, and the BP neural network. It is evident from the figure that the results of 2DCNN are slightly worse than those of 1DMCCNN-v1; further, the expression ability of the BP neural network is clearly inadequate."
+    },
+    {
+      "section": "220",
+      "heading": "PDF p. 10: 4.3. Comparison of Proposed Method and Conventional Machine Learning Algorithms (35883d843bc43e02:p10:220:2a953f5935c4)",
+      "pdf_page": 10,
+      "printed_page": "10 of 12",
+      "summary": "Actuators 2022, 11, x FOR PEER REVIEW 11 of 13"
+    },
+    {
+      "section": "221",
+      "heading": "PDF p. 10: 4.3. Comparison of Proposed Method and Conventional Machine Learning Algorithms (35883d843bc43e02:p10:221:2fddb0ead65d)",
+      "pdf_page": 10,
+      "printed_page": "10 of 12",
+      "summary": "Figure 8. Decline in loss during training for proposed and conventional methods."
+    },
+    {
+      "section": "222",
+      "heading": "PDF p. 10: 4.3. Comparison of Proposed Method and Conventional Machine Learning Algorithms (35883d843bc43e02:p10:222:a942fa37dc8e)",
+      "pdf_page": 10,
+      "printed_page": "10 of 12",
+      "summary": "Table 6 compares the 1DMCCNN-v1, 1DM CCNN-v2 algorithms with several com-"
+    },
+    {
+      "section": "223",
+      "heading": "PDF p. 10: 4.3. Comparison of Proposed Method and Conventional Machine Learning Algorithms (35883d843bc43e02:p10:223:2455ebad0428)",
+      "pdf_page": 10,
+      "printed_page": "10 of 12",
+      "summary": "mon machine learning algorithms. As can be seen, the test set precision of 1DMCCNN-v2 is the highest; its training speed is only seco nd to that of the BP neural network, with regard to algorithms that need to be trained. Furthermore, the model is smaller than most other models, with the exception of the linear SVM."
+    },
+    {
+      "section": "224",
+      "heading": "PDF p. 10: 4.3. Comparison of Proposed Method and Conventional Machine Learning Algorithms (35883d843bc43e02:p10:224:6ec154c597eb)",
+      "pdf_page": 10,
+      "printed_page": "10 of 12",
+      "summary": "Table 6. Comparison of common machine learning algorithms."
+    },
+    {
+      "section": "225",
+      "heading": "PDF p. 10: 4.3. Comparison of Proposed Method and Conventional Machine Learning Algorithms (35883d843bc43e02:p10:225:e74d604dae5b)",
+      "pdf_page": 10,
+      "printed_page": "10 of 12",
+      "summary": "Algorithm Training Precision Test Precision Training Time /s Model Size /MB"
+    },
+    {
+      "section": "226",
+      "heading": "PDF p. 10: 4.3. Comparison of Proposed Method and Conventional Machine Learning Algorithms (35883d843bc43e02:p10:226:82d7ff36192c)",
+      "pdf_page": 10,
+      "printed_page": "10 of 12",
+      "summary": "1DMCCNN-v1 0.990 0.982 16 4.52"
+    },
+    {
+      "section": "227",
+      "heading": "PDF p. 10: 4.3. Comparison of Proposed Method and Conventional Machine Learning Algorithms (35883d843bc43e02:p10:227:5495817a7368)",
+      "pdf_page": 10,
+      "printed_page": "10 of 12",
+      "summary": "1DMCCNN-v2 0.998 0.994 16 4.66"
+    },
+    {
+      "section": "228",
+      "heading": "PDF p. 10: 4.3. Comparison of Proposed Method and Conventional Machine Learning Algorithms (35883d843bc43e02:p10:228:85a676c93f1f)",
+      "pdf_page": 10,
+      "printed_page": "10 of 12",
+      "summary": "2DCNN 0.986 0.957 24 15.5"
+    },
+    {
+      "section": "229",
+      "heading": "PDF p. 10: 4.3. Comparison of Proposed Method and Conventional Machine Learning Algorithms (35883d843bc43e02:p10:229:5caa59b1ba22)",
+      "pdf_page": 10,
+      "printed_page": "10 of 12",
+      "summary": "BP 0.649 0.647 7 6.83"
+    },
+    {
+      "section": "230",
+      "heading": "PDF p. 10: 4.3. Comparison of Proposed Method and Conventional Machine Learning Algorithms (35883d843bc43e02:p10:230:648edb511e40)",
+      "pdf_page": 10,
+      "printed_page": "10 of 12",
+      "summary": "SVM 0.902 0.732 46 0.084"
+    },
+    {
+      "section": "231",
+      "heading": "PDF p. 10: 4.3. Comparison of Proposed Method and Conventional Machine Learning Algorithms (35883d843bc43e02:p10:231:83fb902f655d)",
+      "pdf_page": 10,
+      "printed_page": "10 of 12",
+      "summary": "KNN 1 0.903 needless 82.6"
+    },
+    {
+      "section": "232",
+      "heading": "PDF p. 10: 4.3. Comparison of Proposed Method and Conventional Machine Learning Algorithms (35883d843bc43e02:p10:232:189f90c53945)",
+      "pdf_page": 10,
+      "printed_page": "10 of 12",
+      "summary": "LSTM 0.952 0.943 36 8.46"
+    },
+    {
+      "section": "233",
+      "heading": "PDF p. 10: 5. Conclusions (35883d843bc43e02:p10:233:f3b2c45a384e)",
+      "pdf_page": 10,
+      "printed_page": "10 of 12",
+      "summary": "5. Conclusions In this paper, an improved 1DMCCNN-based design method for hydraulic systems was proposed. A new hydraulic system was built using AMESIM; this model was used to simulate the LG’s hydraulic system of an aircraft under normal and fault conditions; the fault model of the system involved five types of faults. In this work, an improved 1DMCCNN method was employed to diagnose hydraulic system faults. Under this approach, pressure signals were extracted from sensors located at different positions in the aircraft’s hydraulic system; these signals were normalized as multi- channel data and input into the 1DMCCNN via one-dimensional convolution operations. The simulation results proved the effectiveness of the improved 1DMCCNN method. Notably, differences between the sensor signals can strengthen effective features and improve the precision of fault diagnoses. Fu rther, a multichannel convolution structure can help realize multisensor fusion, which, in turn, can effectively improve the precision of fault diagnoses, as compared with that when using a single sensor. Moreover, com- pared with conventional machine learning al gorithms, the proposed algorithm achieved the highest accuracy and exhibited good perf ormance in terms of training time, model size, and other aspects. Although the method in this paper achieved good results, it is worth pointing out that the 1DMCCNN method is a data-driven fault-diagnosis method, which suffers from"
+    },
+    {
+      "section": "234",
+      "heading": "PDF p. 10: 5. Conclusions (35883d843bc43e02:p10:234:90c288711964)",
+      "pdf_page": 10,
+      "printed_page": "10 of 12",
+      "summary": "data imbalance in the process of data acquisition. Moreover, under the actual working training epochs loss"
+    },
+    {
+      "section": "235",
+      "heading": "PDF p. 10: 5. Conclusions (35883d843bc43e02:p10:235:d53abc0525ad)",
+      "pdf_page": 10,
+      "printed_page": "10 of 12",
+      "summary": "0 5 10 15"
+    },
+    {
+      "section": "236",
+      "heading": "PDF p. 10: 5. Conclusions (35883d843bc43e02:p10:236:4e868e75c13f)",
+      "pdf_page": 10,
+      "printed_page": "10 of 12",
+      "summary": "0.00 0.05 0.10 0.15"
+    },
+    {
+      "section": "237",
+      "heading": "PDF p. 10: 0.20 BP train (35883d843bc43e02:p10:237:deb96431802d)",
+      "pdf_page": 10,
+      "printed_page": "10 of 12",
+      "summary": "0.20 BP train BP test 2DCNN test 2DCNN train 1DMCCNN-v1 test 1DMCCNN-v1 train"
+    },
+    {
+      "section": "238",
+      "heading": "PDF p. 10: 0.20 BP train (35883d843bc43e02:p10:238:2fddb0ead65d)",
+      "pdf_page": 10,
+      "printed_page": "10 of 12",
+      "summary": "Figure 8. Decline in loss during training for proposed and conventional methods."
+    },
+    {
+      "section": "239",
+      "heading": "PDF p. 10: 0.20 BP train (35883d843bc43e02:p10:239:a9167a917547)",
+      "pdf_page": 10,
+      "printed_page": "10 of 12",
+      "summary": "Table 6 compares the 1DMCCNN-v1, 1DMCCNN-v2 algorithms with several common"
+    },
+    {
+      "section": "240",
+      "heading": "PDF p. 10: 0.20 BP train (35883d843bc43e02:p10:240:c54ad63c7ae0)",
+      "pdf_page": 10,
+      "printed_page": "10 of 12",
+      "summary": "machine learning algorithms. As can be seen, the test set precision of 1DMCCNN-v2 is the highest; its training speed is only second to that of the BP neural network, with regard to algorithms that need to be trained. Furthermore, the model is smaller than most other models, with the exception of the linear SVM."
+    },
+    {
+      "section": "241",
+      "heading": "PDF p. 10: 0.20 BP train (35883d843bc43e02:p10:241:6ec154c597eb)",
+      "pdf_page": 10,
+      "printed_page": "10 of 12",
+      "summary": "Table 6. Comparison of common machine learning algorithms."
+    },
+    {
+      "section": "242",
+      "heading": "PDF p. 10: 0.20 BP train (35883d843bc43e02:p10:242:e74d604dae5b)",
+      "pdf_page": 10,
+      "printed_page": "10 of 12",
+      "summary": "Algorithm Training Precision Test Precision Training Time /s Model Size /MB"
+    },
+    {
+      "section": "243",
+      "heading": "PDF p. 10: 0.20 BP train (35883d843bc43e02:p10:243:82d7ff36192c)",
+      "pdf_page": 10,
+      "printed_page": "10 of 12",
+      "summary": "1DMCCNN-v1 0.990 0.982 16 4.52"
+    },
+    {
+      "section": "244",
+      "heading": "PDF p. 10: 0.20 BP train (35883d843bc43e02:p10:244:5495817a7368)",
+      "pdf_page": 10,
+      "printed_page": "10 of 12",
+      "summary": "1DMCCNN-v2 0.998 0.994 16 4.66"
+    },
+    {
+      "section": "245",
+      "heading": "PDF p. 10: 0.20 BP train (35883d843bc43e02:p10:245:85a676c93f1f)",
+      "pdf_page": 10,
+      "printed_page": "10 of 12",
+      "summary": "2DCNN 0.986 0.957 24 15.5"
+    },
+    {
+      "section": "246",
+      "heading": "PDF p. 10: 0.20 BP train (35883d843bc43e02:p10:246:5caa59b1ba22)",
+      "pdf_page": 10,
+      "printed_page": "10 of 12",
+      "summary": "BP 0.649 0.647 7 6.83"
+    },
+    {
+      "section": "247",
+      "heading": "PDF p. 10: 0.20 BP train (35883d843bc43e02:p10:247:648edb511e40)",
+      "pdf_page": 10,
+      "printed_page": "10 of 12",
+      "summary": "SVM 0.902 0.732 46 0.084"
+    },
+    {
+      "section": "248",
+      "heading": "PDF p. 10: 0.20 BP train (35883d843bc43e02:p10:248:83fb902f655d)",
+      "pdf_page": 10,
+      "printed_page": "10 of 12",
+      "summary": "KNN 1 0.903 needless 82.6"
+    },
+    {
+      "section": "249",
+      "heading": "PDF p. 10: 0.20 BP train (35883d843bc43e02:p10:249:189f90c53945)",
+      "pdf_page": 10,
+      "printed_page": "10 of 12",
+      "summary": "LSTM 0.952 0.943 36 8.46"
+    },
+    {
+      "section": "250",
+      "heading": "PDF p. 11: 5. Conclusions (35883d843bc43e02:p11:250:67f73fc9381a)",
+      "pdf_page": 11,
+      "printed_page": "11 of 12",
+      "summary": "5. Conclusions In this paper, an improved 1DMCCNN-based design method for hydraulic systems was proposed. A new hydraulic system was built using AMESIM; this model was used to simulate the LG’s hydraulic system of an aircraft under normal and fault conditions; the fault model of the system involved five types of faults. In this work, an improved 1DMCCNN method was employed to diagnose hydraulic system faults. Under this approach, pressure signals were extracted from sensors located at different positions in the aircraft’s hydraulic system; these signals were normalized as mul- tichannel data and input into the 1DMCCNN via one-dimensional convolution operations. The simulation results proved the effectiveness of the improved 1DMCCNN method. Notably, differences between the sensor signals can strengthen effective features and improve the precision of fault diagnoses. Further, a multichannel convolution structure can help realize multisensor fusion, which, in turn, can effectively improve the precision of fault diagnoses, as compared with that when using a single sensor. Moreover, compared with conventional machine learning algorithms, the proposed algorithm achieved the highest accuracy and exhibited good performance in terms of training time, model size, and other aspects. Although the method in this paper achieved good results, it is worth pointing out that the 1DMCCNN method is a data-driven fault-diagnosis method, which suffers from data"
+    },
+    {
+      "section": "251",
+      "heading": "PDF p. 11: 5. Conclusions (35883d843bc43e02:p11:251:837f6a87da8b)",
+      "pdf_page": 11,
+      "printed_page": "11 of 12",
+      "summary": "imbalance in the process of data acquisition. Moreover, under the actual working status of the aircraft’s hydraulic system, the fault data and normal data are seriously imbalanced, and the time under the normal flight status is much greater than that under the fault status. In other words, in most cases, researchers encounter a fault data imbalance, which decreases the accuracy of fault diagnosis. In future work, the authors will pay attention to the data imbalance problem and find a way to provide an effective solution to the data imbalance between the fault data and normal data of the aircraft hydraulic system. Author Contributions: Conceptualization, K.S. and D.Z.; methodology, K.S.; software, K.S.; formal analysis, K.S.; resources, K.S. and D.Z.; writing—original draft preparation, K.S.; writing—review and editing, K.S. and D.Z.; supervision, D.Z.; project administration, D.Z. All authors have read and agreed to the published version of the manuscript. Funding: This research received no external funding. Conflicts of Interest: The authors declare no conflict of interest."
+    }
+  ]
+}
