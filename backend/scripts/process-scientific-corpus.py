@@ -31,6 +31,15 @@ MAX_OUTPUT_BYTES = 512 * 1024 ** 2
 MAX_REVIEW_BYTES = 16 * 1024 ** 2
 PREVIOUS_ROWS = ('output/scientific-local-research/manifest.csv', 'output/scientific-new50/results-manifest.csv')
 PREVIOUS_INDEXES = ('output/scientific-local-research-review/indexed-corpus.json', 'output/scientific-new50/review/indexed-corpus.json')
+CATEGORY_ROLE = {'hydraulic': 'technical_diagnosis', 'maintenance': 'maintenance',
+                 'procurement': 'procurement_economics', 'economics': 'procurement_economics',
+                 'safety': 'safety', 'ai': 'ai_research'}
+ROLE_PATTERNS = {
+    'technical_diagnosis': r'hydraulic|fluid dynamics|fault diagnos|fault detect|condition monitor|rotating machinery|sensor fault|industrial anomaly|output.feedback|control system|system identif|digital twin|\bLQR\b|predictive control',
+    'maintenance': r'maintenance|degradation|remaining useful life|reliability|asset management|prescriptive process|alarm.based|bearing life|equipment health|failure prognos',
+    'procurement_economics': r'procurement|supply.chain|econom|\bmarkets?\b|auction|tariff|trade policy|logistics|inventory|pricing|portfolio|supplier|demand forecast|scheduling|\btrading\b',
+    'safety': r'\bsafety\b|hazard|risk assess|safe control|trustworth|guardrail|governance|human oversight|formal verification|constraint satisf',
+    'ai_research': r'\bAI\b|artificial intelligence|machine.learn|deep.learn|neural|language.model|\bLLMs?\b|\bagents?\b|agentic|multi.agent|robot|reinforcement.learn|retrieval|\bLoRA\b|foundation.model|transformer|multimodal|vision.language|fine.tun|diffusion.model|computer.vision|data.driven'}
 
 
 class ResourceIsolationError(RuntimeError):
@@ -88,17 +97,30 @@ def core_key(text):
     return re.sub(r'[^a-z0-9]', '', text.lower())
 
 
+def eligibility(title, category='', abstract=''):
+    preferred = CATEGORY_ROLE.get(category)
+    roles = [role for role, pattern in ROLE_PATTERNS.items() if re.search(pattern, title, re.I)]
+    basis = 'title_and_category' if roles else 'abstract_and_category'
+    if not roles:
+        roles = [role for role, pattern in ROLE_PATTERNS.items() if re.search(pattern, abstract, re.I)]
+    role = preferred if preferred in roles else next(iter(roles), 'unverified_domain')
+    group = ('supporting_maintenance_methods' if role in ('technical_diagnosis', 'maintenance')
+             else 'supporting_ai_rag_governance_procurement' if role != 'unverified_domain' else role)
+    return {'domain_screen': group, 'evidence_role': role, 'relevance_basis': basis if roles else 'insufficient_local_evidence',
+            'relevance_pending': not roles and preferred is not None}
+
+
 def domain(title):
-    # Dataset query/category labels were demonstrably unrelated to some PDFs.
-    if re.search(r'clinical|medic|cancer|alzheimer|pancrea|therapy|microscopy|dengue|pediatric|echocardi|ultrasound|quantum|cryptograph|cryptanalysis|alpha mining|quantitative finance|trading|economic theory|portfolio', title, re.I):
-        return 'unverified_domain'
-    if re.search(r'hydraulic.{0,40}(?:pump|piston|valve|actuator|fault|rock drill)', title, re.I):
-        return 'core_hydraulics'
-    if re.search(r'maintenance|fault diagnosis|condition monitoring|rotating machinery|rolling bearing|root.cause|sensor fault|industrial anomaly|manufacturing time.series', title, re.I):
-        return 'supporting_maintenance_methods'
-    if re.search(r'multi.agent|retrieval.augmented|agentic|human.ai|explainab|supply.chain|procurement', title, re.I):
-        return 'supporting_ai_rag_governance_procurement'
-    return 'unverified_domain'
+    return eligibility(title)['domain_screen']
+
+
+def front_abstract(pages):
+    text = '\n'.join(pages)
+    start = re.search(r'(?im)^\s*(?:abstract|a b s t r a c t)\b[\s:—-]*', text)
+    if not start:
+        return ''
+    body = text[start.end():start.end() + 12000]
+    return re.split(r'(?im)^\s*(?:(?:1[. ]+)?Introduction\b|Keywords\b|Index terms\b)', body)[0].strip()
 
 
 class WindowsJob:
@@ -162,10 +184,24 @@ def worker(job_file):
 
     pre.PdfReader = review.PdfReader = limited_reader
     try:
+        row = job['row']
+        if row.get('relevance_pending'):
+            reader = limited_reader(Path(job['corpus']) / row['path'], strict=False)
+            abstract = front_abstract([page.extract_text() or '' for page in reader.pages[:2]])
+            row.update(eligibility(row['title'], row.get('category_slug', ''), abstract))
+            row['abstract_sha256'] = hashlib.sha256(abstract.encode('utf8')).hexdigest()
+            row['relevance_pending'] = False
+            del reader, abstract
+        if row.get('domain_screen') == 'unverified_domain':
+            atomic(out / 'worker-result.json', {'status': 'held', 'reason': 'DOMAIN_RELEVANCE_REQUIRES_REVIEW',
+                   'extracted': 0, 'accepted': 0, 'quarantined': 0, 'relevance': relevance_fields(row)})
+            return
+        atomic(out / 'evidence-role.json', {**relevance_fields(row), 'scope': 'general', 'applicability': [],
+               'asset_specific_evidence': False, 'source_sha256': row['sha256']})
         with (out / 'audit.csv').open('w', encoding='utf8', newline='') as f:
-            writer = csv.DictWriter(f, fieldnames=list(job['row']))
+            writer = csv.DictWriter(f, fieldnames=list(row))
             writer.writeheader()
-            writer.writerow(job['row'])
+            writer.writerow(row)
         result = pre.preprocess(out / 'audit.csv', job['corpus'], out / 'staging',
                                 offline=True, all_candidates=True, local_research=True)
         if not result['staged']:
@@ -177,7 +213,12 @@ def worker(job_file):
                          'accepted': reviewed['included_chunks'], 'quarantined': reviewed['quarantined_chunks']}
     except Exception as error:
         completed = {'status': 'failed', 'reason': type(error).__name__, 'extracted': 0, 'accepted': 0, 'quarantined': 0}
+    completed['relevance'] = relevance_fields(job['row'])
     atomic(out / 'worker-result.json', completed)
+
+
+def relevance_fields(row):
+    return {k: row[k] for k in ('domain_screen', 'evidence_role', 'relevance_basis', 'relevance_pending', 'abstract_sha256') if k in row}
 
 
 def connect(out):
@@ -214,7 +255,55 @@ def seed_previous(db):
                 db.execute('INSERT OR IGNORE INTO chunks VALUES(?,?,?)', (chunk['text_sha256'], relative, chunk['chunk_id']))
 
 
-def initialize(db, dataset, out):
+def migrate_relevance(db, out, before, config):
+    immutable_before = {**before, 'pipeline': {k: v for k, v in before['pipeline'].items() if k != SCRIPT.name}}
+    immutable_after = {**config, 'pipeline': {k: v for k, v in config['pipeline'].items() if k != SCRIPT.name}}
+    if immutable_before != immutable_after or db.execute("SELECT 1 FROM meta WHERE key='relevance_version'").fetchone():
+        raise ValueError('Held-only migration permits one coordinator relevance change, not changed inputs or safety helpers')
+    if db.execute("SELECT 1 FROM jobs WHERE status IN ('pending','processing') LIMIT 1").fetchone():
+        raise ValueError('Finish or recover the previous run before relevance migration')
+    original_status = load(out / 'status.json')
+    if original_status['state'] != 'COMPLETED_WITH_REVIEW_REQUIREMENTS':
+        raise ValueError('Completed baseline status required')
+    archive = out / 'history/relevance-v2-before'
+    archive.mkdir(parents=True, exist_ok=True)
+    if not (archive / 'baseline.json').exists():
+        backup = sqlite3.connect(archive / 'checkpoint.sqlite.tmp')
+        try:
+            db.backup(backup)
+        finally:
+            backup.close()
+        (archive / 'checkpoint.sqlite.tmp').replace(archive / 'checkpoint.sqlite')
+        for name in ('status.json', 'events.jsonl', 'inputs.json'):
+            shutil.copyfile(out / name, archive / name)
+        atomic(archive / 'baseline.json', {'config': before, 'status': original_status,
+               'files_sha256': {n: digest(archive / n) for n in ('checkpoint.sqlite', 'status.json', 'events.jsonl', 'inputs.json')}})
+    baseline = load(archive / 'baseline.json')
+    if baseline['config'] != before or any(digest(archive / n) != h for n, h in baseline['files_sha256'].items()):
+        raise ValueError('Archived baseline integrity mismatch')
+    changed = 0
+    with db:
+        for held in db.execute("SELECT * FROM jobs WHERE status='held' AND reason='DOMAIN_RELEVANCE_REQUIRES_REVIEW'").fetchall():
+            if held['extracted'] or held['accepted'] or held['quarantined'] or held['duplicates']:
+                raise ValueError('Relevance hold unexpectedly contains accounted content')
+            supplied = load_value(db.execute('SELECT value FROM supplied WHERE id=?', (held['id'],)).fetchone()['value'])
+            row = load_value(held['row'])
+            row['category_slug'] = supplied.get('category_slug', '')
+            row['primary_category'] = supplied.get('primary_category', '')
+            row.update(eligibility(row['title'], row['category_slug'], supplied.get('abstract', '') or ''))
+            if row['domain_screen'] != 'unverified_domain' or row['relevance_pending']:
+                db.execute("UPDATE jobs SET row=?,status='pending',reason='',attempt=NULL WHERE id=?", (json.dumps(row), held['id']))
+                changed += 1
+        db.execute("INSERT INTO meta VALUES('relevance_version','2')")
+        db.execute("INSERT OR REPLACE INTO meta VALUES('config',?)", (json.dumps(config, sort_keys=True),))
+        db.execute("INSERT INTO meta VALUES('relevance_requeued',?)", (str(changed),))
+    atomic(out / 'inputs.json', config)
+    atomic(out / 'relevance-migration.json', {'version': 2, 'requeued_held_only': changed,
+           'baseline_archive': str(archive), 'previous_status': original_status,
+           'unchanged': 'completed/skipped and non-relevance holds; metadata, citations, layout, rights and safety helpers'})
+
+
+def initialize(db, dataset, out, reprocess_held_relevance=False):
     base = dataset / 'pdf/research_oa_5000'
     config = {'dataset': str(dataset), 'metadata': {n: digest(base / n) for n in ('metadata.csv', 'metadata.jsonl')},
               'previous_manifests': {n: digest(REPO / n) for n in PREVIOUS_ROWS + PREVIOUS_INDEXES},
@@ -222,8 +311,14 @@ def initialize(db, dataset, out):
     existing = db.execute("SELECT value FROM meta WHERE key='config'").fetchone()
     if existing:
         if load_value(existing['value']) != config:
-            raise ValueError('Input metadata or processing code changed; existing checkpoints must not be silently reused')
+            if not reprocess_held_relevance:
+                raise ValueError('Input metadata or processing code changed; existing checkpoints must not be silently reused')
+            migrate_relevance(db, out, load_value(existing['value']), config)
+        elif not (out / 'inputs.json').exists() or load(out / 'inputs.json') != config:
+            atomic(out / 'inputs.json', config)
         return
+    if reprocess_held_relevance:
+        raise ValueError('Held-only processing requires an existing completed checkpoint')
     with db:
         seed_previous(db)
         with (base / 'metadata.jsonl').open(encoding='utf-8-sig') as f:
@@ -250,6 +345,8 @@ def initialize(db, dataset, out):
                        'venue_candidate': supplied['venue'], 'publisher_candidate': '', 'doi_candidate': supplied['doi'],
                        'license_declared': 'Not evaluated: isolated local research usage only',
                        'domain_screen': reviewed.get(supplied['record_id'], domain(supplied['title'])), 'disposition': 'hold_for_curation'}
+                row['category_slug'] = supplied.get('category_slug', '')
+                row.update(eligibility(row['title'], row['category_slug'], supplied.get('abstract', '') or ''))
                 db.execute('INSERT INTO jobs(id,hash,row,status,reason) VALUES(?,?,?,?,?)',
                            (row['id'], row['sha256'], json.dumps(row), 'held' if conflict or not peer else 'pending',
                             'SUPPLIED_METADATA_CONFLICT_OR_MISSING' if conflict or not peer else ''))
@@ -275,13 +372,18 @@ def classify(db, row, corpus):
         if prior['hash'] == row['sha256']:
             return ('skipped_completed' if prior['status'] == 'accepted' else 'skipped_previous_hold'), prior['source']
         return 'skipped_duplicate', 'PRIOR_TITLE_OR_DOI_IDENTITY_REQUIRES_VERSION_REVIEW'
-    if row['domain_screen'] == 'unverified_domain':
+    if row['domain_screen'] == 'unverified_domain' and not row.get('relevance_pending'):
         return 'held', 'DOMAIN_RELEVANCE_REQUIRES_REVIEW'
     return None
 
 
 def finalize(db, job, attempt):
     result = load(attempt / 'worker-result.json')
+    if result.get('relevance'):
+        row = load_value(job['row'])
+        row.update(relevance_fields(result['relevance']))
+        with db:
+            db.execute('UPDATE jobs SET row=? WHERE id=?', (json.dumps(row), job['id']))
     if result['status'] != 'ready':
         with db:
             db.execute('UPDATE jobs SET status=?,reason=? WHERE id=?', (result['status'], result['reason'], job['id']))
@@ -387,6 +489,12 @@ def snapshot(db, out, started, previous_elapsed, state):
             'output_storage_bytes_observed': storage(out), 'free_disk_bytes': shutil.disk_usage(out).free,
             'full_retrieval_index_built': False, 'provider_calls': 0, 'usage': 'isolated local research only; license rights not certified',
             'chunk_statistics_scope': 'committed results; unfinished/failed attempt chunk counts can be unknown'}
+    roles = {}
+    for job in db.execute('SELECT row,status FROM jobs'):
+        role = load_value(job['row']).get('evidence_role', 'legacy_general_research')
+        group = roles.setdefault(role, {})
+        group[job['status']] = group.get(job['status'], 0) + 1
+    data['research_reference_roles'] = roles
     atomic(out / 'status.json', data)
     with (out / 'events.jsonl').open('a', encoding='utf8', newline='\n') as log:
         log.write(json.dumps(data) + '\n')
@@ -423,7 +531,10 @@ def coordinate(args):
     args.out = out
     with single_runner(out):
         db = connect(out)
-        initialize(db, dataset, out)
+        if getattr(args, 'reprocess_held_relevance', False):
+            initialize(db, dataset, out, reprocess_held_relevance=True)
+        else:
+            initialize(db, dataset, out)
         started = time.monotonic()
         old = db.execute("SELECT value FROM meta WHERE key='elapsed'").fetchone()
         previous_elapsed = float(old['value']) if old else 0
@@ -522,6 +633,7 @@ def main():
     parser.add_argument('--reserve-gib', type=float, default=5)
     parser.add_argument('--memory-mib', type=int, default=512)
     parser.add_argument('--document-seconds', type=int, default=180)
+    parser.add_argument('--reprocess-held-relevance', action='store_true', help='Archive completed baseline and requeue only relevance holds once.')
     parser.add_argument('--worker', type=Path, help=argparse.SUPPRESS)
     args = parser.parse_args()
     if args.worker:

@@ -1,7 +1,7 @@
 {
-  "baseline": "2be390e",
-  "scope": "Standalone offline processing of all 5000 metadata candidates; no full retrieval index",
-  "command": "python backend/scripts/process-scientific-corpus.py --dataset C:/ManualMechanic-Datasets --out C:/ManualMechanic-Datasets/processed/scientific-corpus-v1 --workers 2 --batch-size 25 --reserve-gib 5 --memory-mib 512 --document-seconds 180",
+  "baseline": "9a8f2d5",
+  "scope": "Held-only relevance correction; reuse completed outputs and checkpoints; no full retrieval index",
+  "command": "python backend/scripts/process-scientific-corpus.py --dataset C:/ManualMechanic-Datasets --out C:/ManualMechanic-Datasets/processed/scientific-corpus-v1 --workers 2 --batch-size 25 --reserve-gib 5 --memory-mib 512 --document-seconds 180 --reprocess-held-relevance",
   "resume": "Repeat the identical command from the same code revision. Terminal completed, held and failed records are not automatically retried. An interrupted in-flight document is recovered or requeued.",
   "output_root": "C:/ManualMechanic-Datasets/processed/scientific-corpus-v1",
   "progress": ["status.json", "events.jsonl", "checkpoint.sqlite", "limits.json", "inputs.json"],
@@ -22,7 +22,11 @@
   "checkpoint_semantics": "SQLite WAL/FULL commits every document; atomic summary and append-only events every25 terminal outcomes and on stop. Incomplete attempts retained outside Git; UUID attempt directories prevent overwriting interrupted output. Only one coordinator can own the OS file lock.",
   "deduplication": "Document SHA256 and title/DOI identity against historical manifests and new accepted documents. Disk-backed chunk content hashes include 6107 historical and3210 pilot chunks. No retrieval index is built.",
   "usage_policy": "Existing isolated local research policy: metadata/PDF, citations and layout validated; licensing is not certified. No production ingestion, publication, providers or paid APIs.",
-  "relevance": "Pilot-reviewed titles retain their audited classification. Remaining titles receive conservative domain screening because dataset category/query labels are unreliable. Unsupported/uncertain titles are held for review; 5000 candidates does not mean5000 accepted papers.",
+  "relevance": "Six metadata categories help select among technical diagnosis, maintenance, procurement/economics, safety and AI research roles. Title or abstract must corroborate a role; category alone does not admit unrelated PDFs. Existing local metadata has no abstracts, so unresolved held candidates receive bounded front-abstract extraction. All scientific sources remain general research with empty applicability, never asset-specific evidence.",
+  "confirmed_bottleneck": "4821 of4832 holds came from title-only filtering that ignored categories/abstracts and excluded finance/economics. Held counts: hydraulic1873, maintenance464, safety1167, procurement905, economics139, ai273. Source category labels are not sufficient evidence: unrelated quantum/medical papers were present under hydraulic.",
+  "held_only_migration": "Explicit flag permits only coordinator relevance-code change. Metadata, previous manifests and all safety/extraction/rights helper hashes must match. Before any updates, archive SQLite/status/events/inputs and verify archive hashes under history/relevance-v2-before. Requeue only4821 relevance holds once; leave117accepted,51skipped and11metadata holds unchanged. The flag on resume does not requeue new holds again.",
+  "comparison_baseline": {"accepted_papers":117,"held_papers":4832,"skipped_completed":43,"skipped_previous_hold":8,"accepted_chunks":7840,"extracted_chunks":23390,"quarantined_chunks":15542,"duplicates":8,"seconds":190.046,"paid_api_calls":0},
+  "preflight_relevance_roles": {"ai_research":1217,"technical_diagnosis":39,"maintenance":36,"procurement_economics":53,"safety":82,"abstract_fallback":3394},
   "statistics": "status.json reports committed document/chunk totals, checkpointed cumulative processing seconds, observed output bytes and disk free space. Unfinished/failed attempt chunk counts can be unknown. No throughput or5000-paper retrieval-capacity claim.",
-  "verification": "15 targeted offline runner tests; no repeated full regression or backend build because existing preprocessing/runtime source is unchanged. Windows job memory enforcement and process termination are exercised with real synthetic subprocesses."
+  "verification": "19 targeted offline runner tests pass, including abstract/category roles, general-only evidence scope, held-only migration and archive integrity, unchanged completed/metadata-held outcomes, metadata/safety hash-change rejection, bounded memory/concurrency/disk and interruption recovery. No full regression or backend build; production and existing preprocessing/review helpers unchanged."
 }

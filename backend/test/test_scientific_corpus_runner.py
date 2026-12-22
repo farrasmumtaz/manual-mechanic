@@ -21,6 +21,27 @@ spec.loader.exec_module(r)
 
 
 class RunnerTests(unittest.TestCase):
+    def test_reference_roles_do_not_require_hydraulic_mentions(self):
+        samples = [
+            ('Data-driven output feedback LQR', 'maintenance', 'technical_diagnosis'),
+            ('Alarm-based prescriptive process monitoring', 'maintenance', 'maintenance'),
+            ('Tariff Propagation and Strategic Trade Policy', 'economics', 'procurement_economics'),
+            ('Risk assessment and human oversight', 'safety', 'safety'),
+            ('Fair-LoRA: Medical Vision-Language Model Fine-Tuning', 'hydraulic', 'ai_research')]
+        for title, category, role in samples:
+            with self.subTest(title=title):
+                selected = r.eligibility(title, category)
+                self.assertEqual(selected['evidence_role'], role)
+                self.assertNotEqual(selected['domain_screen'], 'unverified_domain')
+
+    def test_category_alone_cannot_admit_unrelated_paper_and_abstract_can_resolve_role(self):
+        selected = r.eligibility('A scaling law for logical gate error in color codes', 'hydraulic')
+        self.assertEqual(selected['domain_screen'], 'unverified_domain')
+        self.assertTrue(selected['relevance_pending'])
+        abstract = r.front_abstract(['Uninformative title\nAbstract: We study machine learning methods.\n1. Introduction\nUnrelated later text'])
+        self.assertNotIn('Unrelated later text', abstract)
+        self.assertEqual(r.eligibility('Uninformative title', 'ai', abstract)['evidence_role'], 'ai_research')
+
     def setUp(self):
         self.temp = tempfile.TemporaryDirectory(dir=Path(os.environ['LOCALAPPDATA']) / 'Temp')
         self.root = Path(self.temp.name)
@@ -118,6 +139,45 @@ class RunnerTests(unittest.TestCase):
             f.write('\n')
         with self.assertRaises(ValueError):
             r.initialize(self.db, dataset, self.root)
+
+    def test_held_only_migration_archives_baseline_and_preserves_other_outcomes(self):
+        before = {'dataset': 'fixture', 'metadata': {'csv': 'same'}, 'previous_manifests': {},
+                  'pipeline': {r.SCRIPT.name: 'old', 'safety-helper': 'unchanged'}}
+        after = {**before, 'pipeline': {**before['pipeline'], r.SCRIPT.name: 'new'}}
+        supplied = {'record_id': 'relevance', 'title': 'Tariff Propagation', 'category_slug': 'economics'}
+        row = {'title': supplied['title'], 'domain_screen': 'unverified_domain'}
+        with self.db:
+            self.db.execute('INSERT INTO supplied VALUES(?,?)', ('relevance', json.dumps(supplied)))
+            for id, status, reason in [('relevance', 'held', 'DOMAIN_RELEVANCE_REQUIRES_REVIEW'),
+                                       ('metadata', 'held', 'CORE_AUTHORS_NOT_CONFIRMED_IN_PDF'),
+                                       ('done', 'accepted', ''), ('skipped', 'skipped_completed', '')]:
+                self.db.execute('INSERT INTO jobs(id,hash,row,status,reason) VALUES(?,?,?,?,?)', (id, 'a' * 64, json.dumps(row), status, reason))
+            self.db.execute('INSERT INTO meta VALUES(?,?)', ('config', json.dumps(before)))
+            self.db.execute("INSERT INTO meta VALUES('elapsed','190.046')")
+            self.db.execute('INSERT INTO chunks VALUES(?,?,?)', ('b' * 64, 'completed', 'old-citation'))
+        baseline_status = {'state': 'COMPLETED_WITH_REVIEW_REQUIREMENTS', 'processing_seconds_cumulative': 190.046}
+        r.atomic(self.root / 'status.json', baseline_status)
+        r.atomic(self.root / 'inputs.json', before)
+        (self.root / 'events.jsonl').write_text(json.dumps(baseline_status) + '\n', encoding='utf8')
+        r.migrate_relevance(self.db, self.root, before, after)
+        outcomes = dict(self.db.execute('SELECT id,status FROM jobs'))
+        self.assertEqual(outcomes, {'relevance': 'pending', 'metadata': 'held', 'done': 'accepted', 'skipped': 'skipped_completed'})
+        archived = self.root / 'history/relevance-v2-before'
+        self.assertEqual(r.load(archived / 'status.json'), baseline_status)
+        with sqlite3.connect(archived / 'checkpoint.sqlite') as old:
+            self.assertEqual(old.execute("SELECT status FROM jobs WHERE id='relevance'").fetchone()[0], 'held')
+        self.assertEqual(self.db.execute('SELECT count(*) FROM chunks').fetchone()[0], 1)
+        self.assertEqual(self.db.execute("SELECT value FROM meta WHERE key='elapsed'").fetchone()[0], '190.046')
+        self.assertEqual(r.load(self.root / 'relevance-migration.json')['requeued_held_only'], 1)
+        with self.assertRaises(ValueError):
+            r.migrate_relevance(self.db, self.root, before, after)
+
+    def test_relevance_migration_cannot_change_metadata_or_safety_helpers(self):
+        before = {'metadata': {'csv': 'same'}, 'pipeline': {r.SCRIPT.name: 'old', 'validator': 'original'}}
+        for after in [{**before, 'metadata': {'csv': 'changed'}},
+                      {**before, 'pipeline': {r.SCRIPT.name: 'new', 'validator': 'changed'}}]:
+            with self.subTest(after=after), self.assertRaises(ValueError):
+                r.migrate_relevance(self.db, self.root, before, after)
 
     @unittest.skipUnless(os.name == 'nt', 'Windows coordinator')
     def test_worker_concurrency_is_bounded_and_document_failure_does_not_stop_batch(self):
@@ -255,7 +315,8 @@ class RunnerTests(unittest.TestCase):
         source.write_bytes(b'synthetic fixture')
         attempt = self.root / 'actual-worker'
         attempt.mkdir()
-        row = {'id': 'fixture', 'path': source.name, 'sha256': r.digest(source), 'title': 'Research title', 'authors': 'Test Author', 'year': '2021', 'doi_candidate': '', 'domain_screen': 'core_hydraulics'}
+        row = {'id': 'fixture', 'path': source.name, 'sha256': r.digest(source), 'title': 'Research title', 'authors': 'Test Author', 'year': '2021', 'doi_candidate': '',
+               'domain_screen': 'unverified_domain', 'category_slug': 'maintenance', 'relevance_pending': True}
         r.atomic(attempt / 'job.json', {'row': row, 'corpus': str(corpus)})
         reader = type('Reader', (), {'is_encrypted': False, 'pages': [type('Page', (), {'extract_text': lambda self, t=t: t})() for t in fixtures.fixture_pages()]})()
         with patch.object(pre, 'PdfReader', return_value=reader), patch.object(r, 'module', side_effect=[pre, review]):
@@ -265,6 +326,13 @@ class RunnerTests(unittest.TestCase):
         self.assertGreater(result['accepted'], 0)
         self.assertEqual(result['extracted'], result['accepted'] + result['quarantined'])
         self.assertTrue(all(c['source_spans_verified'] for c in r.load(attempt / 'review/layout-review.json')['documents'][0]['chunks']))
+        role = r.load(attempt / 'evidence-role.json')
+        self.assertEqual(role['relevance_basis'], 'abstract_and_category')
+        self.assertFalse(role['asset_specific_evidence'])
+        staged = r.load(attempt / 'staging/ledger.json')[0]
+        manifest = r.load(attempt / 'staging' / staged['slug'] / 'manifest.json')
+        self.assertEqual(manifest['scope'], 'general')
+        self.assertEqual(manifest['applicability'], [])
 
 
 if __name__ == '__main__':
