@@ -117,7 +117,8 @@ const ALL_READ_TOOLS: ReadonlySet<string> = new Set([
 
 /**
  * Bounded, accurate capability discovery for the LLM orchestrator.
- * Never advertises unavailable tools, Scientific RAG (not yet integrated), or operational XRL.
+ * Never advertises unavailable tools or operational XRL. Reviewed scientific background,
+ * when configured on an isolated RAG instance, travels through the existing maintenance retrieval tool.
  */
 export function discoverAuthorizedCapabilities(ctx: {
   investigationMode: 'sensor_based' | 'observation_based';

@@ -12,6 +12,7 @@ import { analyzeEvidence, type EvidenceSummary } from '../evidence.analyzer';
 import { retrieveSimilarCases, type CbrCaseRecord, type CbrResult } from '../cbr/cbr.engine';
 import { InternalMessageDispatcher, type CommunicationSummary } from './message-bus';
 import { runSpecialistLlmStep } from './specialist-runner';
+import { collectScientificEvidence, type ScientificContext } from './scientific-evidence';
 import {
   discoverAuthorizedCapabilities,
   parseAndValidateStrategicProposal,
@@ -406,7 +407,9 @@ export class MultiAgentOrchestrator {
     plan = revisePlanOnObservation(plan, { tool: 'search_manual', at: Date.now() });
     recordTask(maintTask, maintRes, plan.revisions.length);
 
-    const citations: string[] = maintRes.structured_result.citations ?? [];
+    const scientificContext: ScientificContext | undefined = maintRes.structured_result.scientific_context;
+    const citations: string[] = [...(maintRes.structured_result.citations ?? []),
+      ...(scientificContext?.evidence.map(e => e.hit.citation) ?? [])];
     const component = maintRes.structured_result.component ?? null;
     const manualHits = maintRes.structured_result.manual_hits ?? [];
     const historyCases = maintRes.structured_result.history_cases ?? [];
@@ -484,7 +487,7 @@ export class MultiAgentOrchestrator {
       const procTask = nextTask(
         'procurement',
         `Evaluate stock, compatibility, supplier options, and readiness for ${candidatePart ?? 'component part'}`,
-        [...diagRes.evidence_refs, ...maintRes.evidence_refs],
+        [...diagRes.evidence_refs, ...maintRes.evidence_refs.filter(ref => !ref.startsWith('EV-SCI-'))],
       );
       procRes = await this.runProcurementAgent(procTask, input, candidatePart, component?.id ?? input.component_id ?? null, enableSpecialistsLlm);
       violations.push(...(procRes.structured_result.violations ?? []));
@@ -542,6 +545,8 @@ export class MultiAgentOrchestrator {
       evidenceSummary,
       procRes?.structured_result.readiness ?? null,
       enableSpecialistsLlm,
+      scientificContext,
+      maintRes.blocking_reasons.filter(reason => reason.startsWith('SCIENTIFIC_') || reason === 'UNSUPPORTED_SCIENTIFIC_CONCLUSION'),
     );
     violations.push(...(verRes.structured_result.violations ?? []));
     recordTask(verTask, verRes, plan.revisions.length);
@@ -721,6 +726,7 @@ export class MultiAgentOrchestrator {
     const query = FAULT_QUERY[faultLabel] ?? input.complaint ?? input.goal;
     const manualRes = await exec.execute('search_manual', {
       query,
+      ...(input.execution_mode === 'llm_centric' ? { scientific_query: `${faultLabel} ${input.goal}`.slice(0, 300) } : {}),
       k: 3,
       pump_id: input.pump_id,
       ...(input.component_id ? { component_id: input.component_id } : {}),
@@ -732,7 +738,11 @@ export class MultiAgentOrchestrator {
     });
     const compRes = await exec.execute('list_asset_components', { pump_id: input.pump_id });
 
-    const manualHits: any[] = manualRes.data?.results ?? [];
+    const manualHits: any[] = (manualRes.data?.results ?? []).filter((hit: { kind?: string; scientific?: unknown }) => hit?.kind !== 'scientific' && !hit?.scientific);
+    const scientific = input.execution_mode === 'llm_centric'
+      ? collectScientificEvidence(manualRes.data?.scientific_results, input.case_id) : { evidence: [], errors: [] };
+    const scientificContext: ScientificContext | undefined = input.execution_mode === 'llm_centric' && manualRes.data?.scientific_results !== undefined
+      ? { caseId: input.case_id, evidence: scientific.evidence } : undefined;
     const historyCases: any[] = histRes.data?.cases ?? [];
     const components: any[] = compRes.data?.components ?? [];
     const component = input.component_id
@@ -749,6 +759,10 @@ export class MultiAgentOrchestrator {
     if (citations.length === 0) {
       blocking.push('NO_APPLICABLE_MANUAL');
     }
+    if (scientific.errors.length) blocking.push('SCIENTIFIC_EVIDENCE_INVALID');
+    if (scientificContext && !manualHits.some(hit => hit.scope === 'specific')) {
+      blocking.push('SCIENTIFIC_RESEARCH_NOT_ASSET_MANUAL');
+    }
 
     const llmOut = await runSpecialistLlmStep(this.gateway, {
       agentId: 'maintenance',
@@ -757,7 +771,9 @@ export class MultiAgentOrchestrator {
       contextSummary: `fault=${faultLabel}, citations=${citations.length}, history=${historyCases.length}, blocking=${blocking.join(',') || 'none'}`,
       roleInstruction:
         'You are the Maintenance Specialist. Assess evidence sufficiency, propose grounded maintenance options, and flag missing technical verification.',
+      scientificContext,
     });
+    if (llmOut.scientificValidationErrors?.length) blocking.push('UNSUPPORTED_SCIENTIFIC_CONCLUSION');
 
     return {
       case_id: input.case_id,
@@ -769,6 +785,9 @@ export class MultiAgentOrchestrator {
       structured_result: {
         citations,
         manual_hits: manualHits,
+        ...(scientificContext ? { scientific_context: scientificContext, scientific_claims: llmOut.scientificClaims ?? [] } : {}),
+        ...(scientific.errors.length || llmOut.scientificValidationErrors?.length
+          ? { scientific_validation_errors: [...scientific.errors, ...(llmOut.scientificValidationErrors ?? [])] } : {}),
         history_cases: historyCases,
         component,
         technical_verification_requested: blocking.includes('COMPONENT_IDENTITY_UNVERIFIED') || !input.has_technical_verification,
@@ -781,6 +800,7 @@ export class MultiAgentOrchestrator {
         ...(citations.length ? ['EV-MANUAL'] : []),
         ...(historyCases.length ? ['EV-HISTORY'] : []),
         ...(component ? ['EV-COMPONENT'] : []),
+        ...scientific.evidence.map(e => e.reference),
       ],
       blocking_reasons: blocking,
       tools_invoked: exec.invoked,
@@ -895,6 +915,8 @@ export class MultiAgentOrchestrator {
     evidenceSummary: EvidenceSummary,
     readiness: Record<string, any> | null,
     enableLlm = false,
+    scientificContext?: ScientificContext,
+    scientificBlocking: string[] = [],
   ): Promise<AgentTaskResult> {
     const t0 = Date.now();
     const startedAt = now();
@@ -919,11 +941,12 @@ export class MultiAgentOrchestrator {
       input.approved_evidence_assessed_at != null &&
       input.approved_evidence_assessed_at !== evidenceSummary.assessed_at;
 
+    blocking.push(...scientificBlocking);
     if (staleApproval) blocking.push('STALE_APPROVAL');
     if (evidenceSummary.has_significant_conflict) blocking.push('EVIDENCE_CONFLICT');
     if (readiness?.status === 'blocked') blocking.push('PROCUREMENT_NOT_READY');
 
-    const status =
+    let status: AgentTaskResult['status'] =
       evidenceSummary.has_significant_conflict || evidenceSummary.needs_clarification
         ? 'needs_clarification'
         : blocking.length > 0
@@ -937,7 +960,12 @@ export class MultiAgentOrchestrator {
       contextSummary: `status=${status}, blocking=${blocking.join(',') || 'none'}, conflict=${evidenceSummary.has_significant_conflict}`,
       roleInstruction:
         'You are the Verification Specialist. Advise on inconsistencies, unsupported conclusions, or unresolved blockers. Deterministic validation remains authoritative.',
+      scientificContext,
     });
+    if (llmOut.scientificValidationErrors?.length) {
+      blocking.push('UNSUPPORTED_SCIENTIFIC_CONCLUSION');
+      if (status !== 'needs_clarification') status = 'blocked';
+    }
 
     return {
       case_id: input.case_id,
@@ -957,12 +985,15 @@ export class MultiAgentOrchestrator {
         has_conflict: evidenceSummary.has_significant_conflict,
         needs_clarification: evidenceSummary.needs_clarification,
         deterministic_authoritative: true,
+        ...(scientificContext ? { scientific_claims: llmOut.scientificClaims ?? [],
+          scientific_validation_errors: llmOut.scientificValidationErrors ?? [] } : {}),
         llm_called: llmOut.usedLlm,
         advisory_summary: llmOut.advisorySummary,
         llm_fallback_reason: llmOut.fallbackReason,
         violations: exec.violations,
       },
-      evidence_refs: ['EV-ASSESSMENT', ...(readiness ? ['EV-READINESS'] : [])],
+      evidence_refs: ['EV-ASSESSMENT', ...(readiness ? ['EV-READINESS'] : []),
+        ...(scientificContext?.evidence.map(e => e.reference) ?? [])],
       blocking_reasons: blocking,
       tools_invoked: exec.invoked,
       provider: llmOut.provider,
