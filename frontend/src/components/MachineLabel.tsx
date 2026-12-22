@@ -1,0 +1,67 @@
+import { Html } from '@react-three/drei';
+import type { Pump, PumpStatus } from '../types';
+import { FAULT } from '../plain';
+import './facility-overview.css';
+import { translate } from '../i18n/translate';
+
+type State = Pump['status']['state'];
+
+export const STATE_LABEL: Record<State, string> = {
+  normal: 'Normal', waspada: 'Waspada', kritis: 'Kritis', sensor: 'Sensor bermasalah',
+  ml_error: 'Belum bisa dinilai', 'tidak ada data': 'Tidak ada data',
+};
+
+const SHORT_STATE: Partial<Record<State, string>> = { sensor: 'Sensor', ml_error: 'Belum dinilai', 'tidak ada data': 'Tanpa data' };
+const SYMBOL: Partial<Record<State, string>> = { normal: '●', waspada: '▲', kritis: '✖' };
+
+/** A calm machine shows a small chip; a hovered or troubled one shows the full card. */
+export function labelMode(state: State, hovered: boolean): 'chip' | 'card' {
+  return hovered || state === 'waspada' || state === 'kritis' ? 'card' : 'chip';
+}
+
+/** One plain line on why the machine has this status. */
+export function labelReason(status: PumpStatus): string {
+  if (status.stale_reason) return `Data sensor: ${status.stale_reason}`;
+  const fault = status.label ? FAULT[status.label] : undefined;
+  return fault?.problem ?? STATE_LABEL[status.state] ?? status.state;
+}
+
+type Props = { pump: Pump; hovered: boolean; active: boolean; dimmed: boolean; onSelect: (id: string) => void };
+
+export function MachineLabelContent({ pump, hovered, active, dimmed, onSelect }: Props) {
+  const { state, stale } = pump.status;
+  const stateName = stale ? 'Data kedaluwarsa' : STATE_LABEL[state] ?? state;
+  const shortState = stale ? 'Data lama' : SHORT_STATE[state] ?? STATE_LABEL[state];
+  const mode = labelMode(state, hovered);
+  const reason = labelReason(pump.status);
+  return (
+    <button
+      type="button"
+      className={`unit-chip${mode === 'card' ? ' unit-card' : ''}`}
+      style={dimmed ? { opacity: 0.4 } : undefined}
+      data-status={state}
+      aria-pressed={active}
+      aria-label={`${pump.id}, ${translate(stateName)}`}
+      onClick={(event) => { event.stopPropagation(); onSelect(pump.id); }}
+    >
+      <span className="unit-card-head">
+        <span className="unit-chip-symbol" aria-hidden="true">{SYMBOL[state] ?? '◆'}</span>
+        <span className="unit-chip-id">{pump.id}{(stale || state !== 'normal') && <span className="unit-chip-status"> {shortState}</span>}</span>
+      </span>
+      {mode === 'card' && (
+        <span className="unit-card-body">
+          <span className="unit-card-reason">{reason}</span>
+        </span>
+      )}
+    </button>
+  );
+}
+
+/** The label anchored beside a machine in the 3D view. */
+export function MachineLabel({ position, compact, ...props }: Props & { position: [number, number, number]; compact: boolean }) {
+  return (
+    <Html position={position} center distanceFactor={compact ? undefined : 0.025} zIndexRange={[props.hovered ? 20 : props.pump.status.state === 'kritis' ? 12 : props.pump.status.state === 'waspada' ? 11 : 5, 0]}>
+      <MachineLabelContent {...props} />
+    </Html>
+  );
+}

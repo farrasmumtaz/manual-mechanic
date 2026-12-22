@@ -38,6 +38,7 @@ describe('v2 Isolated Demo Mode Entry (AC-15)', () => {
 
     const demoBtn = await screen.findByRole('button', { name: /^Coba Demo$/i });
     fireEvent.click(demoBtn);
+    fireEvent.click(await screen.findByRole('button', { name: 'Mulai demo' }));
 
     await waitFor(() => expect(startSpy).toHaveBeenCalledWith('normal_procurement'));
     expect((await screen.findByTestId('workspace')).textContent).toBe('demo-teknisi|DEMO-TEST01|normal_procurement');

@@ -1,40 +1,60 @@
-# DESIGN.md — ManualMechanic "Jalur"
+# DESIGN.md — ManualMechanic "Plant Console"
 
 <!-- impeccable:design-schema 1 -->
 
 ## Thesis
-Every case is a train on a line. The interface borrows the language of a commuter-rail network map: thick route lines, white station rings, one hue per component line. A case, a purchase order, and the navigation itself are all drawn as routes with stations.
+Drawn after the user's industrial dashboard reference (Vektora-style predictive maintenance). A white and blue canvas (the product's original blue), translucent light cards with white tiles inside, the 3D machine as the hero with large readings floating beside it, a floating icon menu, and Poppins throughout. Blue marks the next-step action, the active menu, model output and the first sensor series; sky blue is the second series. Red, amber and green are kept for machine status only. Stale, invalid and missing data are slate with a dashed edge, so they never read as normal.
 
 Mode: **Operate**. Precision and scanability come before expression.
 
-## Tokens (`frontend/src/jalur.css`)
+## Tokens (`frontend/src/industrial.css`)
 | Role | Light | Dark |
 |---|---|---|
-| `--bg` ground | `#e9ece7` cool paper | deep blue-grey |
-| `--surface` | `#fbfbf8` | raised dark |
-| `--text` | `#15191d` | near-white |
-| `--accent` | `#2338b8` ultramarine | lighter ultramarine |
-| ok / warn / bad | green / amber / red sets (`--ok`, `--warn`, `--bad`, plus `-line` variants) | |
+| `--bg` canvas | `#EAF0F9` | `#0F1319` |
+| `--card` (translucent card) | `rgba(248,251,255,.90)` | `rgba(25,30,39,.88)` |
+| `--surface` (tiles inside cards) | `#FFFFFF` | `#212835` |
+| `--glass` (unit card over the scene) | `rgba(248,251,255,.84)` + blur | `rgba(25,30,39,.84)` |
+| `--text` / `--muted` / `--faint` | `#101828` / `#475467` / `#667085` | `#EEF2F8` / `#A5AFBF` / `#8691A3` |
+| `--primary`, `--accent-fill` (buttons, active menu) | `#1D4ED8` | `#2563EB` |
+| `--accent` (logo, flow marker, series A) | `#1D4ED8` | `#5B8DF7` |
+| `--series-b` (second sensor series) | `#2E9BD6` | `#7CD0F2` |
+| `--insight` (model output) | `#2563EB`; `--insight-ink #1D4ED8` for text | `#5B8DF7` |
+| ok / warn / bad / stale | green / amber (awaiting a human decision) / red / slate dashed | |
 
-Component lines (case routes are coloured by fault):
-`--line-pump #1f5fbf` · `--line-valve #8a3fb0` · `--line-cooler #0b8f9c` · `--line-accumulator #c2367a`.
+Destructive buttons (`.btn.danger`) are red `#C2301E`, never blue.
 
-Type: **Overpass** (UI) and **Overpass Mono** (ids, numbers, plates). Both are self-hosted variable woff2 files in `frontend/src/assets/fonts/`.
+Radii: controls and pills 999px, tiles 14–16px, cards 24px. Type: **Poppins** 300/400/500/600/700 from `@fontsource/poppins`, with tabular figures; big readings use weight 300. IBM Plex Mono only for code and hashes.
 
 ## Layout
-- `.shell`: a left **rail** (236px) drawn as a line with stations, plus the main column. Below 900px the rail becomes an off-canvas drawer.
-- `.topbar`: page title, a command-palette trigger (Ctrl/⌘+K), agent settings, theme, and notifications.
-- **Ruang kendali** (`.control-room`): the 3D facility map on the left; on the right a 400px sticky column with **Papan Unit**, **Jalur Kasus**, and **Jalur Pengadaan**. Below 1200px the columns stack.
-
-## Primitives
-- **Route** (`components/Route.tsx`): an `<ol>` of stations with a fill track. Station states are `done`, `now` (pulses), `waiting` (amber), and `blocked` (red). `caseJourney()` maps a case status onto Terdeteksi → Diagnosis → Keputusan → Tindakan → Selesai. `poJourney()` maps a PO onto Draf → Approval → Disetujui → Dikirim → Diterima.
-- **Plate**: a dark mono tablet for ids (Pump-02, C-0001, PO numbers).
-- **Board row**: a status lane colour, plate, name with the suspected fault, and the state badge plus model confidence. Rows are reranked by urgency with a FLIP slide. A row whose state changed holds an amber halo until it is hovered or focused.
+- `.shell`: a 92px column holding a floating pill of 44px round icon buttons (active = blue). On hover or keyboard focus the pill widens to 232px over the page and shows each menu name; nothing below it moves. ≤900px an off-canvas drawer with labels, plus a bottom nav for technicians.
+- `.topbar` 84px, transparent: blue logo tile, page title at 1.75rem, pill search (Ctrl/⌘+K), guide, and round settings, theme and notification buttons.
+- **Ruang kendali** (`.control-room`): one full-width column — the map, the card deck, the machine table, then the running lists.
+  - First, `.cr-hero`, across the page and about one screen tall: the FacilityMap markup is flattened (`display: contents`) into a grid so the scene can carry overlays: two large readings (`HeroReadouts`) at its top corners, the round map controls at the right edge (in a row under the scene below 1281px, with the unit card under them), previous/next machine arrows (`MachineSwitcher`) at the bottom centre, the view turns sideways and up or down by drag or button, clicking a part or sensor shows it alone (button, empty space or the panel's close brings the rest back; hover changes nothing), and the unit card (`UnitInspector`) at the bottom left — the selected unit, or the most urgent one when nothing is selected. The map's own actions, guide and part list sit in a card under the scene.
+  - Next, `ControlDeck` in two columns: **Ringkasan mesin** (kritis / waspada / data bermasalah tiles, share of normal units, a line per sensor for the focus unit's last readings, each on its own scale, with the value shown on hover, touch or arrow keys), **Alur masalah** (the most urgent case on a five-stage flow with a blue marker, who acts next, "Buka C-…"), **Pemantauan** (open cases with chips), **Dugaan model** (the unit ID large, the guess, a dot meter filled to the confidence, and the "bukan persentase kerusakan" sentence).
+  - Last, `ControlSide`: the machine table, then the running cases and purchases.
+  - In the exploded view above 1280px the scene is inset so its labels never sit under the unit card, the readings or the map buttons.
+  - Three rooms stand outside the machine floor (`FacilityZones`): the warehouse along the back edge, the supervisor and owner offices along the left edge, open side towards the machines. They fade out with the rest of the plant in the exploded view and never catch a click. Their names (`Gudang`, `R. Supervisor`, `R. Owner`) move the camera to the room and then show links to its pages, limited to the pages the role may open. In dark mode the rooms are dimmed so the machines stay the brightest thing on the map. Below a 700px canvas the overview frames the machine floor only and the rooms run off the edges.
+  - The map draws a machine with stale data grey, as "Data lama", whatever its last state was (`mapPump`).
+  - Below 1280px the summary and flow cards take the full width; below 900px the unit card leaves the scene and follows it.
+## Primitives (`components/ui.tsx`)
+- `Badge` tones: `ok`, `warn`, `bad`, `info`, `acc` (insight), `run` (in progress, ink outline), `stale` (slate, dashed, hatched).
+- `StateBadge`: stale, sensor fault, ML error and no data all use the `stale` tone, never green.
+- `FreshnessTag`, `freshnessOf()`: fresh / stale / invalid / missing.
+- `ConfidenceMeter`: violet bar, always with the disclaimer.
+- `SourceTag`: model / aturan / teknisi.
+- `HashBadge`: truncated SHA-256 snapshot with a copy button (PO detail).
+- **Route** (`components/Route.tsx`): 3px stepper with a ringed current stop; `caseJourney()` Terdeteksi → Diagnosis → Keputusan → Tindakan → Selesai, `poJourney()` Draf → Approval → Disetujui → Dikirim → Diterima.
+- `.plate`: mono ID tablet. `.tabs`: a pill segmented control. `.supplier-compare`: barang · kirim · tiba · total per supplier, with DEMO tags.
+- `.citation-chip`: manual / verified-case source under an assistant reply.
 
 ## Interaction
-- Ctrl/⌘+K command palette: pages, units, cases, and commands (theme, LLM mode), driven by arrow keys, Enter, and Esc.
-- Board: click selects the unit on the map; double-click or Enter opens the unit detail.
+- Language: Indonesia, English, 中文, 日本語, Español, Français, Deutsch or Italiano, chosen in the settings menu and on the sign-in page. Write UI text in Indonesian in the components and add its translation to every file in `frontend/src/i18n/`; the i18n test fails on a missing entry. Text from the backend stays as written.
+- Ctrl/⌘+K command palette with arrow keys, Enter, Esc.
+- Selection states are ink, not accent; focus rings are terracotta.
 - Motion respects `prefers-reduced-motion`.
 
-## Bans kept
-No gradient text, no one-sided accent bars, no emoji icons (all icons are drawn SVG), no nested cards, no hero-metric template.
+## Rules kept
+- DEMO / simulasi labels on demo sessions, supplier catalogues, and PDFs.
+- Chronological-split accuracy for `valve` and `accumulator` is never shown as validated.
+- The 3D model (`hydraulic-unit.glb`) and its text-list fallback are unchanged.
+- No gradient text, no emoji icons, no nested cards, no hero-metric template, no eyebrow labels above headings.

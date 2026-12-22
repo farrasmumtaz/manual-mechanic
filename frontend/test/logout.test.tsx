@@ -21,7 +21,7 @@ it('opens the dashboard after logout from profile and login as a different accou
   render(<SessionGate>{(current, exit) => <Workspace key={current?.username} user={current} exit={exit} />}</SessionGate>);
   await screen.findByText('account-A:profil');
   fireEvent.click(screen.getByText('Logout'));
-  await screen.findByText('Masuk ke ManualMechanic');
+  await screen.findByText('Selamat datang kembali');
   fireEvent.change(screen.getByLabelText('Nama pengguna'), { target: { value: 'account-B' } });
   fireEvent.change(screen.getByLabelText('Kata sandi'), { target: { value: 'test-password' } });
   fireEvent.click(screen.getByRole('button', { name: 'Masuk' }));
@@ -34,7 +34,7 @@ it('keeps the route when login is rejected', async () => {
   vi.spyOn(api, 'session').mockResolvedValue({ enabled: true, user: null });
   vi.spyOn(api, 'login').mockRejectedValue(new Error('Kata sandi salah'));
   render(<SessionGate>{() => <span>Private</span>}</SessionGate>);
-  await screen.findByText('Masuk ke ManualMechanic');
+  await screen.findByText('Selamat datang kembali');
   fireEvent.change(screen.getByLabelText('Nama pengguna'), { target: { value: 'account-B' } });
   fireEvent.change(screen.getByLabelText('Kata sandi'), { target: { value: 'wrong-password' } });
   fireEvent.click(screen.getByRole('button', { name: 'Masuk' }));
@@ -47,7 +47,7 @@ it('hides authenticated content after logout even if reloading the session fails
   const logout = vi.spyOn(api, 'logout').mockResolvedValue({ ok: true });
   render(<SessionGate>{(_user, exit, busy) => <><span>Private dashboard</span><button disabled={busy} onClick={() => void exit()}>Logout</button></>}</SessionGate>);
   fireEvent.click(await screen.findByText('Logout'));
-  await screen.findByText('Masuk ke ManualMechanic');
+  await screen.findByText('Selamat datang kembali');
   expect(screen.queryByText('Private dashboard')).toBeNull();
   expect(logout).toHaveBeenCalledTimes(1);
 });

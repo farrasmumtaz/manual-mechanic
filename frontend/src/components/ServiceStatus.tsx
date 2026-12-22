@@ -3,6 +3,7 @@ import { api } from '../api';
 import { errorMessage, usePolling } from '../usePolling';
 import { Badge } from './ui';
 import type { LlmConnectionStatus } from '../types';
+import { locale } from '../i18n/translate';
 export default function ServiceStatus() {
   const services = usePolling(api.services, data => !data || !data.ml.ok ? 5000 : 60000, true, ['services']);
   const [probe, setProbe] = useState<LlmConnectionStatus | null>(null);
@@ -17,7 +18,7 @@ export default function ServiceStatus() {
       <Badge tone={services.data?.ml.ok && !services.error ? 'ok' : 'warn'}>ML sensor: {services.error || !services.data ? 'Belum terkonfirmasi' : services.data.ml.ok ? 'Terhubung' : 'Tidak tersedia'}</Badge>
       <Badge tone={llm?.state === 'ready' ? 'ok' : llm?.state === 'error' ? 'bad' : 'info'}>Gemini: {llm?.state === 'ready' ? 'Uji terakhir berhasil' : llm?.state === 'error' ? 'Gagal' : llm?.state === 'unconfigured' ? 'Belum dikonfigurasi' : 'Belum diuji'}</Badge>
     </div><p>{llm?.message ?? 'Memeriksa koneksi backend…'}{llm?.code ? ` (${llm.code})` : ''}</p>
-    {llm?.checkedAt && <p className="sub">Hasil Gemini terakhir: {new Date(llm.checkedAt).toLocaleString('id-ID')}. Status ini bukan jaminan kuota untuk permintaan berikutnya.</p>}
+    {llm?.checkedAt && <p className="sub">Hasil Gemini terakhir: {new Date(llm.checkedAt).toLocaleString(locale())}. Status ini bukan jaminan kuota untuk permintaan berikutnya.</p>}
     {(error || services.error) && <p className="notice bad" role="alert">{error || services.error}</p>}
     <div className="row wrap"><button type="button" className="btn sm" disabled={busy || !services.data || llm?.state === 'unconfigured'} onClick={async () => {
       if (pending.current) return; pending.current = true; setBusy(true); setError('');

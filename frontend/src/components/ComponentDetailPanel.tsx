@@ -6,6 +6,7 @@ import { errorMessage } from '../usePolling';
 import { FAULT, guess, num } from '../plain';
 import { SENSORS_3D } from '../scene/hydraulicConfig';
 import { Badge } from './ui';
+import { locale, translate, translateList } from '../i18n/translate';
 
 /** Same words and symbols as every other condition in the app. */
 export const PART_STATE: Record<ComponentDisplayState, ['ok' | 'warn' | 'bad' | 'info', string, string]> = {
@@ -44,7 +45,7 @@ export default function ComponentDetailPanel({ componentId, onClose, onOpenProcu
     staleTime: 10000,
   }, queryClient);
   const stock = data?.stock_availability;
-  const join = (...parts: (string | null | undefined)[]) => parts.filter(Boolean).join(', ');
+  const join = (...parts: (string | null | undefined)[]) => translateList(parts);
 
   return (
     <section className="component-detail card card-b" aria-label={data ? `Detail ${data.name}` : 'Detail bagian mesin'}>
@@ -107,8 +108,8 @@ export default function ComponentDetailPanel({ componentId, onClose, onOpenProcu
               <div><dt>Posisi</dt><dd>{data.position_code}</dd></div>
               <div><dt>Asal data identitas</dt><dd>{data.identity_source ?? 'Belum dicatat'}</dd></div>
               <div><dt>Kondisi dinilai dari</dt><dd>{SOURCE_LABEL[data.status_source] ?? 'Belum diketahui'}</dd></div>
-              <div><dt>Data sensor</dt><dd>{QUALITY_LABEL[data.data_quality] ?? data.data_quality}{data.data_age_sec != null ? `, ${age(data.data_age_sec)}` : ''}</dd></div>
-              <div><dt>Terakhir diperiksa</dt><dd>{data.last_checked_at ? new Date(data.last_checked_at).toLocaleString('id-ID') : 'Belum pernah'}</dd></div>
+              <div><dt>Data sensor</dt><dd>{QUALITY_LABEL[data.data_quality] ?? data.data_quality}{data.data_age_sec != null ? `, ${translate(age(data.data_age_sec))}` : ''}</dd></div>
+              <div><dt>Terakhir diperiksa</dt><dd>{data.last_checked_at ? new Date(data.last_checked_at).toLocaleString(locale()) : 'Belum pernah'}</dd></div>
               {data.sensor_evidence && Object.entries(data.sensor_evidence.readings).slice(0, 6).map(([k, v]) => {
                 const sensor = SENSORS_3D.find((s) => s.key === k);
                 return <div key={k}><dt>{sensor?.label ?? k}</dt><dd className="num">{num(Number(v), 1)} {sensor?.unit}</dd></div>;

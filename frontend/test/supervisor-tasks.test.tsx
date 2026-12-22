@@ -11,7 +11,7 @@ const current: Case = { id: 'C-1', pump_id: 'Pump-01', status: 'menunggu_persetu
 const order: WorkOrder = { id: 'WO-1', pump_id: 'Pump-02', case_id: 'C-9', title: 'Periksa pompa', description: '', priority: 'tinggi', status: 'terbuka', technician: null, scheduled_at: null, part: '', created_at: 1 };
 const po = (status: string, created_by: string) => ({ id: `PO-${created_by}`, po_number: `PO-${created_by}`, pump_id: 'Pump-03', component_id: 'Pump-03:valve', supplier_name: 'PT Demo', status, version: 1, total_idr: 10, created_by, created_at: '2026-12-16T00:00:00Z', updated_at: '2026-12-16T00:00:00Z', lines: [{ id: 'L1', part_name: 'Seal', part_number: 'S', qty: 1, remaining_qty: 1 }], receipts: [], approvals: [] }) as unknown as PurchaseOrder;
 const pages = (cases: Case[], orders: WorkOrder[], pos: PurchaseOrder[] = []) => {
-  vi.spyOn(api, 'casesPage').mockImplementation(async q => { const items = cases.filter(c => !q.get('status') || q.get('status') === 'group:keputusan' && c.status === 'menunggu_persetujuan' || q.get('status') === c.status); return { items, total: items.length, page: 1, pageSize: 20 }; });
+  vi.spyOn(api, 'casesPage').mockImplementation(async q => { const items = cases.filter(c => !q.get('status') || q.get('status') === 'group:keputusan' && c.status === 'menunggu_persetujuan' || q.get('status') === 'group:eskalasi' && c.status === 'dieskalasi' || q.get('status') === c.status); return { items, total: items.length, page: 1, pageSize: 20 }; });
   vi.spyOn(api, 'workOrdersPage').mockResolvedValue({ items: orders, total: orders.length, page: 1, pageSize: 20, units: [], technicians: [] });
   vi.spyOn(api, 'workOrders').mockResolvedValue(orders);
   vi.spyOn(api, 'cases').mockResolvedValue(cases);
@@ -95,6 +95,32 @@ it('puts a critical machine nobody handles in front of the supervisor, but only 
   const tech = renderHook(() => useTasks('teknisi', false, 'saya', pumps));
   await waitFor(() => expect(tech.result.current.ready).toBe(true));
   expect(tech.result.current.items.some(t => t.target.to === 'machine')).toBe(false);
+});
+it('marks a case whose machine reads normal again and lets the supervisor close it', async () => {
+  const escalated: Case = { ...current, id: 'C-2', pump_id: 'Pump-02', status: 'dieskalasi' };
+  pages([current, escalated], []);
+  const machine = (id: string, state: string, stale = false) => ({ id, name: id, location: 'A', model: 'HPU', criticality: 'tinggi', status: { state, stale }, open_work_orders: 0, open_case: 'C' }) as unknown as Pump;
+  const boss = renderHook(() => useTasks('supervisor', false, 'saya', [machine('Pump-01', 'normal'), machine('Pump-02', 'normal')]));
+  await waitFor(() => expect(boss.result.current.items).toHaveLength(2));
+  const [decision, followUp] = boss.result.current.items;
+  expect(decision).toMatchObject({ badge: ['ok', 'Mesin sudah normal'], closeCase: 'C-1' });
+  expect(followUp).toMatchObject({ badge: ['ok', 'Mesin sudah normal'] });
+  expect(followUp.closeCase).toBeUndefined();
+  boss.unmount(); queryClient.clear();
+
+  const stale = renderHook(() => useTasks('supervisor', false, 'saya', [machine('Pump-01', 'normal', true)]));
+  await waitFor(() => expect(stale.result.current.items.length).toBeGreaterThan(0));
+  expect(stale.result.current.items[0].closeCase).toBeUndefined();
+  stale.unmount(); queryClient.clear();
+
+  const reject = vi.spyOn(api, 'reject').mockResolvedValue(current);
+  const Normal = () => <MyTasks {...props} role="supervisor" tasks={useTasks('supervisor', false, 'saya', [machine('Pump-01', 'normal')])} />;
+  render(<Normal />);
+  fireEvent.click(await screen.findByRole('button', { name: 'Tutup kasus C-1' }));
+  expect(reject).not.toHaveBeenCalled();
+  fireEvent.click(screen.getByRole('button', { name: 'Ya, tutup' }));
+  await waitFor(() => expect(reject).toHaveBeenCalledWith('C-1', expect.stringContaining('normal')));
+  expect(props.flash).toHaveBeenCalledWith('Kasus C-1 ditutup.');
 });
 
 const report = (status: TechnicalVerification['status']) => ({ id: 'V-1', case_id: 'C-9', pump_id: 'Pump-02', component_id: 'Pump-02:cooler', status, severity_override: null, findings: 'Bocor', confirmed_spare_part_id: 'SP-1', confirmed_part_number: 'CL-1', confirmed_part_name: 'Pendingin oli', required_qty: 1, uncertainty_reason: null, verified_by: 'adi', verified_role: 'teknisi', created_at: '2026-12-20T00:00:00Z' }) as TechnicalVerification;

@@ -490,8 +490,6 @@ tr.sel td { background: var(--accent-soft); }
 }
 
 .connection { padding-top: 12px; padding-bottom: 0; }
-.login-page { min-height: 100dvh; display: grid; place-items: center; padding: 20px; }
-.login-form { width: min(100%, 420px); display: grid; gap: 16px; }
 .request-state { margin-bottom: 12px; }
 .request-state .notice:not(.bad) { background: var(--info-bg); border-color: var(--border); color: var(--text); }
 .unit-detail { grid-template-columns: minmax(0, 1fr) 320px; align-items: start; }
@@ -592,15 +590,12 @@ button:focus-visible, a:focus-visible, summary:focus-visible { outline: 2px soli
 .component-section h4 { margin: 0 0 6px; font-size: 13px; }
 .compact-list { margin: 4px 0 0; padding-left: 18px; display: grid; gap: 4px; font-size: 13px; }
 .procurement-page > .card { margin-top: 16px; }
-.demo-entry-box { display: grid; gap: 8px; }
 .sensor-group-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; padding: 6px 0 10px; }
 
 /* Two-column exploded-view callout overlay */
 .exploded-callouts { position: absolute; inset: 0; z-index: 5; pointer-events: none; overflow: hidden; }
 .exploded-callout-lines { position: absolute; inset: 0; width: 100%; height: 100%; color: #94a3b8; }
 [data-theme="dark"] .exploded-callout-lines { color: #64748b; }
-.exploded-callout-lines g { transition: opacity 150ms var(--ease); }
-.exploded-callout-lines g.is-dimmed { opacity: 0.25; }
 
 .callout-item {
   position: absolute;
@@ -625,8 +620,8 @@ button:focus-visible, a:focus-visible, summary:focus-visible { outline: 2px soli
   border-color: #334155;
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.4);
 }
-.callout-item.is-dimmed { opacity: 0.45; }
-.callout-item.is-focused,
+.callout-item:hover,
+.callout-item:focus-visible,
 .callout-item.is-selected {
   z-index: 40;
   opacity: 1;
@@ -683,7 +678,8 @@ button:focus-visible, a:focus-visible, summary:focus-visible { outline: 2px soli
 }
 .callout-marker.is-left .callout-marker-tip { left: calc(100% + 6px); }
 .callout-marker.is-right .callout-marker-tip { right: calc(100% + 6px); }
-.callout-marker.is-focused .callout-marker-tip,
+.callout-marker:hover .callout-marker-tip,
+.callout-marker:focus-visible .callout-marker-tip,
 .callout-marker.is-selected .callout-marker-tip { display: inline-flex; align-items: center; gap: 4px; }
 
 /* Contextual next-step hint & Workflow Guide modal */

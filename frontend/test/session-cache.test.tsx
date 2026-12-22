@@ -21,7 +21,7 @@ it('clears private content and cache when another tab ends the session', async (
     queryClient.setQueryData(['inventory'], ['Private A']);
     session.mockResolvedValue({ enabled: true, user: null });
     act(() => { const other = new Channel('manualmechanic-session'); other.postMessage({ type: 'changed', source: 'another-tab' }); other.close(); });
-    await screen.findByText('Masuk ke ManualMechanic');
+    await screen.findByText('Selamat datang kembali');
     await waitFor(() => expect(queryClient.getQueryData(['inventory'])).toBeUndefined());
     expect(screen.queryByText('Private account A')).toBeNull();
   } finally { vi.unstubAllGlobals(); }

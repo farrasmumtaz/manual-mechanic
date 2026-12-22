@@ -1,6 +1,8 @@
 import { Suspense, lazy, useEffect, useRef, useState, type ReactNode } from 'react';
 import { api, setRole } from './api';
 import CommandPalette, { type PaletteCommand } from './components/CommandPalette';
+import ControlDeck, { HeroReadouts, MachineSwitcher, worstUnit } from './components/ControlDeck';
+import UnitInspector from './components/UnitInspector';
 import ControlSide from './components/ControlSide';
 import ProfileAvatar from './components/ProfileAvatar';
 import NotificationBell from './components/NotificationBell';
@@ -16,6 +18,9 @@ import { UnsavedChangesPrompt } from './useUnsavedChanges';
 import { useTheme } from './useTheme';
 import { useTasks, type TaskTarget, type UiRole } from './tasks';
 import { roleName } from './plain';
+import LanguageSelect from './components/LanguageSelect';
+import { useLanguage } from './i18n/language';
+import { translate } from './i18n/translate';
 
 const Cases = lazy(() => import('./components/Cases'));
 const Chat = lazy(() => import('./components/Chat'));
@@ -58,6 +63,20 @@ const PHONE_TABS: [Tab, string, string][] = [
   ['asisten', 'Tanya', 'M4 5h16v11H9l-5 4V5ZM8 10h8'],
 ];
 
+/** Sidebar icon per page, drawn on a 24px grid. */
+const TAB_ICONS: Record<string, string> = {
+  tugas: 'M9 5h10M9 12h10M9 19h10M4 5l1 1 1.5-2M4 12l1 1 1.5-2M4 19l1 1 1.5-2',
+  ringkasan: 'M4 20V9l5 3V9l5 3V5h6v15H4ZM8 16h.01M12 16h.01M16 16h.01',
+  kasus: 'M12 4 3 20h18L12 4ZM12 10v4M12 17h.01',
+  wo: 'M9 3h6v4H9zM7 5H5v16h14V5h-2M8 12h8M8 16h5',
+  inventaris: 'm4 8 8-4 8 4v8l-8 4-8-4V8Zm0 0 8 4 8-4M12 12v8',
+  pengadaan: 'M3 4h2l2.5 11h11L21 8H6.5M9 20h.01M18 20h.01',
+  asisten: 'M4 5h16v11H9l-5 4V5ZM8 10h8',
+  pengetahuan: 'M5 4h13v16H7a2 2 0 0 1-2-2V4ZM5 18a2 2 0 0 1 2-2h11M9 8h5',
+  tim: 'M9 11a3 3 0 1 0 0-6 3 3 0 0 0 0 6ZM3 20a6 6 0 0 1 12 0M16 5a3 3 0 0 1 0 6M21 20a6 6 0 0 0-4-5.6',
+  performance: 'M4 17a8 8 0 1 1 16 0M12 17l4-5',
+};
+
 const store = {
   get(k: string, d: string) { try { return localStorage.getItem(k) ?? d; } catch { return d; } },
   set(k: string, v: string) { try { localStorage.setItem(k, v); } catch { /* abaikan */ } },
@@ -99,6 +118,7 @@ function Workspace({
 }) {
   const { tab, caseId, pumpId, workId, poId, navigate } = useNavigation();
   const { theme, toggleTheme } = useTheme();
+  const lang = useLanguage();
   const overview = usePolling(api.overview, 15000, true, ['overview'], 10000);
   const ov = overview.data;
   const refresh = overview.refresh;
@@ -189,10 +209,10 @@ function Workspace({
     return () => window.removeEventListener('keydown', onKey);
   }, []);
 
-  const facility = ov && isMap ? <FacilityMap ov={ov} updated={overview.updated} freshness={<RequestState {...overview} retry={refresh} />} demoRole={!user || !!demoSession} selected={selectedMachine ?? (tab === 'tampilan3d' ? pumpId : null)} onSelect={(id) => { if (tab === 'tampilan3d') navigate('ringkasan'); setSelectedMachine(id); }} onOpenCase={openCase} onOpenUnit={(id) => navigate('ringkasan', id, true)} onOpenProcurement={openProcurement} onOpenGuide={() => setGuideOpen(true)} onChanged={refresh} /> : null;
   const visibleTabs = TABS.filter(([k]) => uiRole === 'procurement' ? BUYER_TABS.includes(k) : k !== 'tim' || (canSupervise(role) && !demoSession));
+  const facility = ov && isMap ? <FacilityMap ov={ov} updated={overview.updated} freshness={<RequestState {...overview} retry={refresh} />} demoRole={!user || !!demoSession} selected={selectedMachine ?? (tab === 'tampilan3d' ? pumpId : null)} onSelect={(id) => { if (tab === 'tampilan3d') navigate('ringkasan'); setSelectedMachine(id); }} onOpenCase={openCase} onOpenUnit={(id) => navigate('ringkasan', id, true)} onOpenProcurement={openProcurement} onOpenGuide={() => setGuideOpen(true)} onChanged={refresh} zonePages={visibleTabs.map(([id, label]) => ({ id, label }))} onOpenPage={go} /> : null;
   const pageTitle = tab === 'ringkasan' ? (pumpId ? `Mesin ${pumpId}` : 'Ruang kendali') : tab === 'tampilan3d' ? 'Peta 3D' : tab === 'profil' ? 'Profil' : tab === 'performance' ? 'Performance Lab' : TABS.find(([k]) => k === tab)?.[1] ?? '';
-  useEffect(() => { document.title = [pageTitle, 'ManualMechanic'].filter(Boolean).join(', '); }, [pageTitle]);
+  useEffect(() => { document.title = [translate(pageTitle), 'ManualMechanic'].filter(Boolean).join(', '); }, [pageTitle, lang]);
   const commands: PaletteCommand[] = [
     ...visibleTabs.map(([k, l]) => ({ id: `go:${k}`, group: 'Halaman', label: l, keywords: { kasus: 'kasus', wo: 'work order wo', inventaris: 'inventaris gudang sparepart', pengadaan: 'pengadaan po supplier', ringkasan: 'dashboard peta 3d unit' }[k as string] ?? '', run: () => go(k) })),
     ...(canSupervise(role) && !demoSession ? [{ id: 'go:performance', group: 'Pengembang', label: 'Performance Lab (RAG Benchmark)', keywords: 'performance lab rust benchmark', run: () => go('performance') }] : []),
@@ -203,7 +223,7 @@ function Workspace({
   ];
   const stop = (k: Tab, label: string, badge?: ReactNode) => (
     <button key={k} type="button" className="rail-stop" aria-current={tab !== k ? undefined : k === 'ringkasan' && pumpId ? 'location' : 'page'} onClick={() => go(k)}>
-      <span>{label}</span>{badge}
+      <svg className="rail-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d={TAB_ICONS[k]} /></svg><span>{label}</span>{badge}
     </button>
   );
 
@@ -212,7 +232,7 @@ function Workspace({
       <a className="skip-link" href="#main-content">Lewati ke konten utama</a>
       <nav className="rail" aria-label="Navigasi utama">
         <a className="rail-brand" href="/" aria-label="ManualMechanic, buka Tugas saya" onClick={(event) => { if (event.button === 0 && !event.ctrlKey && !event.metaKey && !event.shiftKey && !event.altKey) { event.preventDefault(); go('tugas'); } }}>
-          <span className="brand-mark"><svg width="14" height="14" viewBox="0 0 32 32" aria-hidden="true"><path d="M7 23V9l9 9 9-9v14" fill="none" strokeWidth="3.4" strokeLinecap="round" strokeLinejoin="round" /></svg></span>
+          <img className="rail-logo" src="/logo-mark.svg" width={36} height={36} alt="" aria-hidden="true" />
           <span>ManualMechanic<small>Perawatan mesin hidrolik</small></span>
         </a>
         <div className="rail-line">
@@ -238,6 +258,7 @@ function Workspace({
           <button type="button" className="icon-btn rail-toggle" aria-label="Buka navigasi" aria-expanded={railOpen} onClick={() => setRailOpen(!railOpen)}>
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" /></svg>
           </button>
+          <img className="topbar-logo" src="/logo-mark.svg" width={44} height={44} alt="" aria-hidden="true" />
           <div className="topbar-title">{pageTitle}</div>
           <button type="button" className="palette-trigger" onClick={() => setPaletteOpen(true)} aria-label="Cari (Ctrl+K)">
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7" /><path d="m20 20-3.5-3.5" /></svg>
@@ -249,6 +270,7 @@ function Workspace({
             <span>Panduan</span>
           </button>
           <details className="controls agent-settings" ref={settings} onToggle={(event) => setSettingsOpen(event.currentTarget.open)}><summary className="icon-btn" aria-label="Pengaturan sistem" title="Pengaturan sistem"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0" /><circle cx="16" cy="6" r="2" /><circle cx="10" cy="12" r="2" /><circle cx="18" cy="18" r="2" /></svg></summary><div className="agent-settings-panel card">
+            <LanguageSelect />
             {!user && !demoSession && <label className="ctl">Peran demo
               <select className="sel" value={role} onChange={(e) => setRoleState(e.target.value as Role)}>
                 <option value="teknisi">Teknisi</option><option value="supervisor">Supervisor</option>
@@ -316,7 +338,7 @@ function Workspace({
         ? <PerformanceLab />
         : <div className="page"><p className="notice warn" role="status">Performance Lab hanya tersedia untuk owner atau supervisor di luar sesi demo.</p></div>)}
       {ov && tab === 'ringkasan' && pumpId && <Dashboard ov={ov} canManage={canSupervise(role)} demo={!!demoSession} selected={pumpId} onSelect={(id) => navigate('ringkasan', id, true)} onOpenCase={openCase} onBack={() => { setSelectedMachine(null); navigate('ringkasan'); }} flash={flash} refresh={refresh} />}
-      {facility && (tab === 'ringkasan' ? <div className="control-room">{facility}<ControlSide ov={ov!} demo={!!demoSession} selected={selectedMachine} onSelect={setSelectedMachine} onOpenUnit={openUnit} onOpenCase={openCase} onOpenCases={() => go('kasus')} onOpenProcurement={(id) => id ? navigate('pengadaan', id) : go('pengadaan')} flash={flash} refresh={refresh} /></div> : facility)}
+      {facility && (tab === 'ringkasan' ? <div className="control-room"><div className="cr-hero">{facility}<HeroReadouts ov={ov!} id={selectedMachine ?? worstUnit(ov!.pumps)?.id ?? null} /><MachineSwitcher pumps={ov!.pumps} id={selectedMachine ?? worstUnit(ov!.pumps)?.id ?? null} onSelect={setSelectedMachine} />{(selectedMachine ?? worstUnit(ov!.pumps)?.id) && <UnitInspector key={selectedMachine ?? 'top'} ov={ov!} id={(selectedMachine ?? worstUnit(ov!.pumps)!.id)} onOpenUnit={openUnit} onOpenCase={openCase} onClose={selectedMachine ? () => setSelectedMachine(null) : undefined} />}</div><ControlDeck ov={ov!} focusId={selectedMachine} onOpenCase={openCase} onOpenCases={() => go('kasus')} onSelect={setSelectedMachine} onOpenBoard={() => document.getElementById('board-title')?.scrollIntoView({ behavior: 'smooth', block: 'start' })} /><ControlSide ov={ov!} demo={!!demoSession} selected={selectedMachine} onSelect={setSelectedMachine} onOpenUnit={openUnit} onOpenCase={openCase} onOpenCases={() => go('kasus')} onOpenProcurement={(id) => id ? navigate('pengadaan', id) : go('pengadaan')} flash={flash} refresh={refresh} /></div> : facility)}
       {ov && tab === 'kasus' && <Cases role={role} onHome={() => go('tugas')} onOpenProcurement={openProcurement} labels={ov.fault_labels} overview={ov} updated={overview.updated} onOpenUnit={(id) => navigate('ringkasan', id, true)} flash={flash} selected={caseId} onSelect={openCase} onClear={() => navigate('kasus')} onChanged={refresh} authenticated={!!user && !demoSession} />}
       {ov && tab === 'wo' && <WorkOrders role={role} flash={flash} onChanged={refresh} onOpenCase={openCase} />}
       {ov && tab === 'inventaris' && <Inventory role={role} />}

@@ -10,6 +10,8 @@ export type TaskTarget = { to: 'case'; id: string } | { to: 'assign'; id: string
 export interface Task {
   key: string; plates: string[]; badge: [Tone, string]; title: string; text: string;
   rows: [string, string][]; action: string; short: string; target: TaskTarget;
+  /** Set when the case's machine reads normal again and the case can still be closed without action. */
+  closeCase?: string;
 }
 
 export const poOpenQty = (po: PurchaseOrder) => (po.lines ?? []).reduce((sum, line) => sum + line.remaining_qty, 0);
@@ -42,11 +44,21 @@ export const jobTitle = (order: Pick<WorkOrder, 'title'>) => { const fault = fau
 export const jobFault = (order: Pick<WorkOrder, 'title'>) => faultOf(order.title) ?? null;
 export const riskBadge = (risk: string | null | undefined): [Tone, string] => risk === 'tinggi' ? ['bad', 'Mendesak'] : risk === 'sedang' ? ['warn', 'Perlu segera'] : ['info', 'Tidak mendesak'];
 
-const caseTask = (c: Case, action: string, short: string): Task => {
+const caseTask = (c: Case, action: string, short: string, pumps: Pump[] = []): Task => {
   const [step, who] = nextStep(c);
-  return {
+  const base: Task = {
     key: `case:${c.id}`, plates: [c.pump_id, c.id].filter((v): v is string => !!v), badge: riskBadge(c.risk), title: problemTitle(c), text: problemText(c),
     rows: [['Langkah berikutnya', step], ['Yang bertindak', who], ['Keyakinan sistem', guessText(c.confidence)]], action, short, target: { to: 'case', id: c.id },
+  };
+  // The case stays open until someone decides on it, even after the machine reads normal again; say so, and offer to close it where the backend allows.
+  const pump = pumps.find(p => p.id === c.pump_id);
+  if (pump?.status.state !== 'normal' || pump.status.stale) return base;
+  const closable = c.status === 'menunggu_persetujuan';
+  return {
+    ...base, badge: ['ok', 'Mesin sudah normal'],
+    text: `${base.text} Data terbaru ${c.pump_id} sudah normal kembali, tetapi kasus ini masih terbuka sampai Anda memutuskannya.`,
+    rows: [['Kondisi sekarang', 'Normal'], ...base.rows.slice(0, 2), ...(closable ? [['Pilihan', 'Tutup kasus jika tidak perlu tindakan'] as [string, string]] : [])],
+    ...(closable ? { closeCase: c.id } : {}),
   };
 };
 
@@ -114,7 +126,7 @@ export function useTasks(role: UiRole, demo: boolean, me: string, pumps: Pump[] 
         rows: [['Langkah berikutnya', 'Periksa mesin ini lewat sistem'], ['Yang bertindak', 'Anda'], ['Keyakinan sistem', guessText(p.status.confidence)]], action: `Buka ${p.id}`, short: 'Buka', target: { to: 'machine', id: p.id },
       };
     }),
-    ...(decisions.data?.items ?? []).map(c => caseTask(c, 'Baca dan tugaskan teknisi', 'Baca')),
+    ...(decisions.data?.items ?? []).map(c => caseTask(c, 'Baca dan tugaskan teknisi', 'Baca', pumps)),
     ...(unassigned.data?.items ?? []).map((w): Task => ({
       key: `wo:${w.id}`, plates: [w.pump_id, w.id], badge: riskBadge(w.priority), title: jobTitle(w), text: 'Pekerjaan sudah dibuat, tetapi belum ada teknisi yang mengerjakannya.',
       rows: [['Langkah berikutnya', 'Pilih teknisi'], ['Yang bertindak', 'Anda'], ...(w.assignment_reason ? [['Keterangan', w.assignment_reason] as [string, string]] : [])], action: 'Tugaskan teknisi', short: 'Tugaskan', target: { to: 'assign', id: w.id },
@@ -125,7 +137,7 @@ export function useTasks(role: UiRole, demo: boolean, me: string, pumps: Pump[] 
     ...needs.map((c): Task => ({ ...caseTask(c, 'Periksa kebutuhan suku cadang', 'Periksa'), target: { to: 'need', pumpId: c.pump_id!, componentId: `${c.pump_id}:${c.fault}` } })),
     ...sensors.map(c => caseTask(c, 'Lihat masalahnya', 'Lihat')),
     ...drafts.map(po => poTask(po, { badge: ['info', 'Belum dikirim'], title: `Lanjutkan pembelian ${part(po)}`, text: 'Pengajuan ini belum dikirim untuk disetujui.', action: 'Lanjutkan pengajuan', short: 'Lanjutkan' }, 'Ajukan untuk disetujui')),
-    ...(escalated.data?.items ?? []).filter(c => !unassigned.data?.items.some(w => w.case_id === c.id)).map(c => caseTask(c, 'Lihat tindak lanjut', 'Lihat')),
+    ...(escalated.data?.items ?? []).filter(c => !unassigned.data?.items.some(w => w.case_id === c.id)).map(c => caseTask(c, 'Lihat tindak lanjut', 'Lihat', pumps)),
   ];
   const beyond = (queues: { data: { total: number; items: unknown[] } | null }[]) => queues.reduce((sum, q) => sum + Math.max(0, (q.data?.total ?? 0) - (q.data?.items.length ?? 0)), 0);
   const moreCases = beyond([decisions, escalated, questions]), moreOrders = beyond([unassigned, mine]);

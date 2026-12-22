@@ -35,6 +35,11 @@ export const SENSOR_GROUP_LABELS: Record<SensorGroup | 'all', string> = {
   all: 'Semua sensor (17)',
 };
 
+/** Starting camera height above the floor, in degrees. */
+export const DEFAULT_TILT = Math.atan2(12, Math.hypot(10, 12)) * 180 / Math.PI;
+/** Lower than this, the machines on the factory floor hide each other. */
+export const MIN_OVERVIEW_TILT = 15;
+
 export const EXPLODED_BOUNDS = {
   centerY: 1.52,
   width: 4.0,

@@ -10,6 +10,7 @@ import {
   SpeedupBarChart,
   TS_COLOR,
 } from './PerformanceCharts';
+import { locale } from '../i18n/translate';
 
 type TimeUnit = 'ms' | 'us';
 type MemUnit = 'MB' | 'GB';
@@ -580,14 +581,14 @@ export default function PerformanceLab() {
                   <td>
                     <span className="pill">{r.scenario === 'actual' ? 'Actual' : 'Synthetic'}</span>
                   </td>
-                  <td className="mono">{r.chunks.toLocaleString('id-ID')}</td>
+                  <td className="mono">{r.chunks.toLocaleString(locale())}</td>
                   <td className="mono">{fmtTime(r.typescript_retest.latency.meanMs)}</td>
                   <td className="mono">{fmtTime(r.rust_group_b.latency.meanMs)}</td>
                   <td className={`mono ${r.delta.latency_speedup_x < 1 ? 'perf-neg' : ''}`}>
                     {r.delta.latency_speedup_x.toFixed(2)}x ({r.delta.latency_reduction_pct}%)
                   </td>
-                  <td className="mono">{r.typescript_retest.qps.toLocaleString('id-ID')}</td>
-                  <td className="mono">{r.rust_group_b.qps.toLocaleString('id-ID')}</td>
+                  <td className="mono">{r.typescript_retest.qps.toLocaleString(locale())}</td>
+                  <td className="mono">{r.rust_group_b.qps.toLocaleString(locale())}</td>
                   <td className="mono">{fmtMem(r.typescript_retest.memory.search_peak_rss_bytes)}</td>
                   <td className="mono">{fmtMem(r.rust_group_b.memory.search_peak_rss_bytes)}</td>
                   <td className={`mono ${memChangePct(r) > 0 ? 'perf-neg' : ''}`}>

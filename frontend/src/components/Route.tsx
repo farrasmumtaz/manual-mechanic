@@ -1,4 +1,5 @@
 import type { CSSProperties } from 'react';
+import { translate } from '../i18n/translate';
 
 export type StationState = 'done' | 'now' | 'waiting' | 'blocked' | 'todo';
 export interface Journey { stations: string[]; index: number; state: Exclude<StationState, 'done' | 'todo'>; note: string; complete: boolean }
@@ -11,7 +12,7 @@ export function Route({ journey, color, label }: { journey: Journey; color?: str
   const reach = complete || index >= last ? 'calc(100% - 16px)' : index <= 0 ? '0px' : `calc(${((index + 0.5) / stations.length) * 100}% - 8px)`;
   const style = { '--reach': reach, ...(color ? { '--route': color } : {}) } as CSSProperties;
   return (
-    <ol className="route" style={style} aria-label={`${label}: ${stations[index]} (${journey.note})`}>
+    <ol className="route" style={style} aria-label={`${translate(label)}: ${translate(stations[index])} (${translate(journey.note)})`}>
       <li className="route-fill" aria-hidden="true" />
       {stations.map((name, i) => {
         const s: StationState = complete || i < index ? 'done' : i === index ? (state === 'now' ? 'now' : state) : 'todo';

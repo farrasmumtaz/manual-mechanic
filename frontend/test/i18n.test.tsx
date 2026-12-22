@@ -1,0 +1,99 @@
+import { act, fireEvent, render, screen, waitFor } from '@testing-library/react';
+import { afterEach, beforeEach, describe, expect, it } from 'vitest';
+import { extract } from '../scripts/i18n/extract.mjs';
+import same from '../scripts/i18n/same.json';
+import LanguageSelect from '../src/components/LanguageSelect';
+import de from '../src/i18n/de.json';
+import en from '../src/i18n/en.json';
+import es from '../src/i18n/es.json';
+import fr from '../src/i18n/fr.json';
+import it_ from '../src/i18n/it.json';
+import ja from '../src/i18n/ja.json';
+import { initLanguage, setLanguage, useLanguage } from '../src/i18n/language';
+import { language, locale, translate } from '../src/i18n/translate';
+import zh from '../src/i18n/zh.json';
+
+beforeEach(() => localStorage.clear());
+afterEach(() => act(() => setLanguage('id')));
+
+describe('dictionaries', () => {
+  it('cover every Indonesian text in src/ (add new text to every file in src/i18n/, or to same.json when it needs no translation)', () => {
+    const { shown, maybe } = extract('src');
+    const known = new Set([...Object.keys(en), ...same]);
+    expect(shown.size).toBeGreaterThan(500);
+    expect([...shown, ...maybe].filter(([text]) => !known.has(text)).map(([text, file]) => `${file}: ${text}`)).toEqual([]);
+  });
+
+  it.each(Object.entries({ en, zh, ja, es, fr, de, it: it_ }))('%s holds the same texts with the same values', (_, words) => {
+    expect(Object.keys(words)).toEqual(Object.keys(en));
+    const slots = (text: string) => (text.match(/\{\d+\}/g) ?? []).sort().join();
+    for (const [from, to] of Object.entries(words)) expect(slots(to), from).toBe(slots(from));
+  });
+});
+
+describe('translate', () => {
+  it('leaves Indonesian as it is', () => expect(translate('Tugas saya')).toBe('Tugas saya'));
+
+  it('fills in values, keeps the spaces around a fragment and follows the case', async () => {
+    await setLanguage('en');
+    expect(translate('5 menit lalu')).toBe('5 minutes ago');
+    expect(translate('1 menit lalu')).toBe('1 minute ago');
+    expect(translate('1 masalah perlu keputusan Anda.')).toBe('1 problem needs a decision from you.');
+    expect(translate(' menunggu Anda')).toBe(' waiting for you');
+    expect(translate('dugaan kuat')).toBe('strong suspicion');
+    expect(translate('data sensor kedaluwarsa (terakhir 3 hari lalu)')).toBe('sensor data out of date (last 3 days ago)');
+  });
+
+  it.each([
+    ['es', 'hace 1 minuto', '1 problema necesita una decisión de usted.', 'hace 11 minutos'],
+    ['fr', 'il y a 1 minute', '1 problème attend une décision de vous.', 'il y a 11 minutes'],
+    ['de', 'vor 1 Minute', '1 Problem braucht eine Entscheidung von Ihnen.', 'vor 11 Minuten'],
+    ['it', '1 minuto fa', '1 problema richiede una decisione da Lei.', '11 minuti fa'],
+    ['ja', '1分前', undefined, '11分前'],
+  ] as const)('uses the singular after 1 in %s', async (code, minute, problem, minutes) => {
+    await setLanguage(code);
+    expect(translate('1 menit lalu')).toBe(minute);
+    expect(translate('11 menit lalu')).toBe(minutes);
+    if (problem) expect(translate('1 masalah perlu keputusan Anda.')).toBe(problem);
+  });
+
+  it('keeps the capital of German nouns', async () => {
+    await setLanguage('de');
+    expect(translate('Pembelian seal kit katup')).toBe('Einkauf Ventildichtsatz');
+    await setLanguage('it');
+    expect(translate('Pembelian seal kit katup')).toBe('Acquisto kit guarnizioni valvola');
+  });
+
+  it('does not half-translate a long sentence from the server', async () => {
+    await setLanguage('en');
+    const text = 'Periksa gejala berikut di unit ini, lalu catat hasilnya dengan lengkap sebelum pekerjaan diteruskan ke teknisi lain.';
+    expect(translate(text)).toBe(text);
+    expect(translate('Pump-03')).toBe('Pump-03');
+  });
+});
+
+describe('language choice', () => {
+  function Page() {
+    useLanguage();
+    return <><LanguageSelect /><h1 title="Mesin">Tugas saya</h1><input placeholder="Cari" /><code>Mesin</code><p>{3} masalah<b translate="no">Mesin</b></p></>;
+  }
+
+  it('switches at once, keeps typed text, is remembered and loads again', async () => {
+    render(<Page />);
+    fireEvent.change(screen.getByPlaceholderText('Cari'), { target: { value: 'Mesin' } });
+    fireEvent.change(screen.getByRole('combobox'), { target: { value: 'zh' } });
+    await waitFor(() => expect(screen.getByRole('heading').textContent).toBe('我的任务'));
+    expect(screen.getByRole('heading').title).toBe('机器');
+    expect((screen.getByPlaceholderText('搜索') as HTMLInputElement).value).toBe('Mesin');
+    expect(screen.getAllByText('Mesin')).toHaveLength(2);
+    expect(screen.getAllByRole('option').map((o) => o.textContent)).toEqual(['Indonesia', 'English', '中文', '日本語', 'Español', 'Français', 'Deutsch', 'Italiano']);
+    expect(document.documentElement.lang).toBe('zh-CN');
+
+    fireEvent.change(screen.getByRole('combobox'), { target: { value: 'en' } });
+    await waitFor(() => expect(screen.getByRole('heading').textContent).toBe('My tasks'));
+    expect(locale()).toBe('en-GB');
+    expect(localStorage.getItem('mm_lang')).toBe('en');
+    await act(async () => { await initLanguage(); });
+    expect(language()).toBe('en');
+  });
+});
