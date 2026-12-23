@@ -1,0 +1,1465 @@
+{
+  "scope": "general",
+  "manufacturer": "Not applicable: scientific research, not manufacturer documentation",
+  "publisher": "Not established",
+  "source_host": "doi.org (resolver; original download host not established)",
+  "document_number": "10.3390/s20226576",
+  "revision": "Not stated: source identified by DOI or SHA-256",
+  "url": "https://doi.org/10.3390/s20226576",
+  "source_sha256": "12f7f8618e2bb106e420a73154a3b7a573b8c76040d9d5700a787b39ec6cf3ab",
+  "rights_status": "local_research_unverified",
+  "applicability": [],
+  "locations": {
+    "1 PDF p. 1: Abstract (12f7f8618e2bb106:p1:1:db4dbd084970)": {
+      "section": "1",
+      "pdf_page": 1,
+      "printed_page": "not detected; PDF p. 1"
+    },
+    "2 PDF p. 1: Abstract (12f7f8618e2bb106:p1:2:946e6a74c3a8)": {
+      "section": "2",
+      "pdf_page": 1,
+      "printed_page": "not detected; PDF p. 1"
+    },
+    "3 PDF p. 1: 1. Introduction (12f7f8618e2bb106:p1:3:96c12780daa7)": {
+      "section": "3",
+      "pdf_page": 1,
+      "printed_page": "not detected; PDF p. 1"
+    },
+    "4 PDF p. 2: 1. Introduction (12f7f8618e2bb106:p2:4:7442be6acc84)": {
+      "section": "4",
+      "pdf_page": 2,
+      "printed_page": "2 of 20"
+    },
+    "5 PDF p. 2: 1. Introduction (12f7f8618e2bb106:p2:5:8757e92c4d88)": {
+      "section": "5",
+      "pdf_page": 2,
+      "printed_page": "2 of 20"
+    },
+    "6 PDF p. 2: 1. Introduction (12f7f8618e2bb106:p2:6:7a5e5fa30e13)": {
+      "section": "6",
+      "pdf_page": 2,
+      "printed_page": "2 of 20"
+    },
+    "7 PDF p. 2: 1. Introduction (12f7f8618e2bb106:p2:7:39a7f287bfa9)": {
+      "section": "7",
+      "pdf_page": 2,
+      "printed_page": "2 of 20"
+    },
+    "8 PDF p. 3: 1. Introduction (12f7f8618e2bb106:p3:8:c2f23b9c811e)": {
+      "section": "8",
+      "pdf_page": 3,
+      "printed_page": "3 of 20"
+    },
+    "9 PDF p. 3: 1. Introduction (12f7f8618e2bb106:p3:9:9fd17b43ea6e)": {
+      "section": "9",
+      "pdf_page": 3,
+      "printed_page": "3 of 20"
+    },
+    "10 PDF p. 3: 2. Basic Algorithm Theory (12f7f8618e2bb106:p3:10:ff7c820f3680)": {
+      "section": "10",
+      "pdf_page": 3,
+      "printed_page": "3 of 20"
+    },
+    "11 PDF p. 3: 2.1. Brief Introduction to Convolutional Neural Network (12f7f8618e2bb106:p3:11:7c6875fef5e6)": {
+      "section": "11",
+      "pdf_page": 3,
+      "printed_page": "3 of 20"
+    },
+    "12 PDF p. 3: 2.1. Brief Introduction to Convolutional Neural Network (12f7f8618e2bb106:p3:12:16a57ac623df)": {
+      "section": "12",
+      "pdf_page": 3,
+      "printed_page": "3 of 20"
+    },
+    "13 PDF p. 3: 2.1. Brief Introduction to Convolutional Neural Network (12f7f8618e2bb106:p3:13:17d6f655c5a2)": {
+      "section": "13",
+      "pdf_page": 3,
+      "printed_page": "3 of 20"
+    },
+    "14 PDF p. 3: 2.1. Brief Introduction to Convolutional Neural Network (12f7f8618e2bb106:p3:14:be27c7179a61)": {
+      "section": "14",
+      "pdf_page": 3,
+      "printed_page": "3 of 20"
+    },
+    "15 PDF p. 3: 2.1. Brief Introduction to Convolutional Neural Network (12f7f8618e2bb106:p3:15:d3bdaac713d0)": {
+      "section": "15",
+      "pdf_page": 3,
+      "printed_page": "3 of 20"
+    },
+    "16 PDF p. 3: 2.1. Brief Introduction to Convolutional Neural Network (12f7f8618e2bb106:p3:16:950fda0e19c0)": {
+      "section": "16",
+      "pdf_page": 3,
+      "printed_page": "3 of 20"
+    },
+    "17 PDF p. 4: 2.1. Brief Introduction to Convolutional Neural Network (12f7f8618e2bb106:p4:17:a69fd3dd4409)": {
+      "section": "17",
+      "pdf_page": 4,
+      "printed_page": "4 of 20"
+    },
+    "18 PDF p. 4: 2.1. Brief Introduction to Convolutional Neural Network (12f7f8618e2bb106:p4:18:06dba30decf8)": {
+      "section": "18",
+      "pdf_page": 4,
+      "printed_page": "4 of 20"
+    },
+    "19 PDF p. 4: 2.1. Brief Introduction to Convolutional Neural Network (12f7f8618e2bb106:p4:19:51be7581c659)": {
+      "section": "19",
+      "pdf_page": 4,
+      "printed_page": "4 of 20"
+    },
+    "20 PDF p. 4: 2.2. Basic Principle of Continuous Wavelet T ransform (12f7f8618e2bb106:p4:20:ab1aa97350bc)": {
+      "section": "20",
+      "pdf_page": 4,
+      "printed_page": "4 of 20"
+    },
+    "21 PDF p. 4: 2.2. Basic Principle of Continuous Wavelet T ransform (12f7f8618e2bb106:p4:21:eeda29148d39)": {
+      "section": "21",
+      "pdf_page": 4,
+      "printed_page": "4 of 20"
+    },
+    "22 PDF p. 4: 2.2. Basic Principle of Continuous Wavelet T ransform (12f7f8618e2bb106:p4:22:dd39469269e1)": {
+      "section": "22",
+      "pdf_page": 4,
+      "printed_page": "4 of 20"
+    },
+    "23 PDF p. 4: 2.2. Basic Principle of Continuous Wavelet T ransform (12f7f8618e2bb106:p4:23:1347ad82a03f)": {
+      "section": "23",
+      "pdf_page": 4,
+      "printed_page": "4 of 20"
+    },
+    "24 PDF p. 4: 2.2. Basic Principle of Continuous Wavelet T ransform (12f7f8618e2bb106:p4:24:866d04994839)": {
+      "section": "24",
+      "pdf_page": 4,
+      "printed_page": "4 of 20"
+    },
+    "25 PDF p. 4: 2.2. Basic Principle of Continuous Wavelet T ransform (12f7f8618e2bb106:p4:25:ae8ed344b749)": {
+      "section": "25",
+      "pdf_page": 4,
+      "printed_page": "4 of 20"
+    },
+    "26 PDF p. 4: 2.2. Basic Principle of Continuous Wavelet T ransform (12f7f8618e2bb106:p4:26:9de0aebc6106)": {
+      "section": "26",
+      "pdf_page": 4,
+      "printed_page": "4 of 20"
+    },
+    "27 PDF p. 4: 2.2. Basic Principle of Continuous Wavelet T ransform (12f7f8618e2bb106:p4:27:818c22ca36fd)": {
+      "section": "27",
+      "pdf_page": 4,
+      "printed_page": "4 of 20"
+    },
+    "28 PDF p. 4: 2.2. Basic Principle of Continuous Wavelet T ransform (12f7f8618e2bb106:p4:28:4501e6db78f1)": {
+      "section": "28",
+      "pdf_page": 4,
+      "printed_page": "4 of 20"
+    },
+    "29 PDF p. 4: 2.2. Basic Principle of Continuous Wavelet T ransform (12f7f8618e2bb106:p4:29:19d6d859064a)": {
+      "section": "29",
+      "pdf_page": 4,
+      "printed_page": "4 of 20"
+    },
+    "30 PDF p. 4: 2.2. Basic Principle of Continuous Wavelet T ransform (12f7f8618e2bb106:p4:30:278ede409a94)": {
+      "section": "30",
+      "pdf_page": 4,
+      "printed_page": "4 of 20"
+    },
+    "31 PDF p. 4: 2.2. Basic Principle of Continuous Wavelet T ransform (12f7f8618e2bb106:p4:31:e02830ed3d8b)": {
+      "section": "31",
+      "pdf_page": 4,
+      "printed_page": "4 of 20"
+    },
+    "32 PDF p. 4: 3. Proposed Intelligent Fault Diagnosis Method (12f7f8618e2bb106:p4:32:a92ed118ed36)": {
+      "section": "32",
+      "pdf_page": 4,
+      "printed_page": "4 of 20"
+    },
+    "33 PDF p. 4: 3.1. Data Description (12f7f8618e2bb106:p4:33:831dd1bf4fb4)": {
+      "section": "33",
+      "pdf_page": 4,
+      "printed_page": "4 of 20"
+    },
+    "34 PDF p. 4: 3.1. Data Description (12f7f8618e2bb106:p4:34:58bce13d5b79)": {
+      "section": "34",
+      "pdf_page": 4,
+      "printed_page": "4 of 20"
+    },
+    "35 PDF p. 4: 3.1. Data Description (12f7f8618e2bb106:p4:35:e27cd060092d)": {
+      "section": "35",
+      "pdf_page": 4,
+      "printed_page": "4 of 20"
+    },
+    "36 PDF p. 5: 3.1. Data Description (12f7f8618e2bb106:p5:36:e3cd35235911)": {
+      "section": "36",
+      "pdf_page": 5,
+      "printed_page": "5 of 20"
+    },
+    "37 PDF p. 5: 3.1. Data Description (12f7f8618e2bb106:p5:37:fa7ac21e4277)": {
+      "section": "37",
+      "pdf_page": 5,
+      "printed_page": "5 of 20"
+    },
+    "38 PDF p. 5: 3.1. Data Description (12f7f8618e2bb106:p5:38:9d69e61cf1d1)": {
+      "section": "38",
+      "pdf_page": 5,
+      "printed_page": "5 of 20"
+    },
+    "39 PDF p. 5: 3.1. Data Description (12f7f8618e2bb106:p5:39:ce84b2036960)": {
+      "section": "39",
+      "pdf_page": 5,
+      "printed_page": "5 of 20"
+    },
+    "40 PDF p. 5: 2.2. Basic Principle of Continuous Wavelet Transform (12f7f8618e2bb106:p5:40:08d6a8238443)": {
+      "section": "40",
+      "pdf_page": 5,
+      "printed_page": "5 of 20"
+    },
+    "41 PDF p. 5: 2.2. Basic Principle of Continuous Wavelet Transform (12f7f8618e2bb106:p5:41:6247d2c3f112)": {
+      "section": "41",
+      "pdf_page": 5,
+      "printed_page": "5 of 20"
+    },
+    "42 PDF p. 5: 2.2. Basic Principle of Continuous Wavelet Transform (12f7f8618e2bb106:p5:42:03389db89d23)": {
+      "section": "42",
+      "pdf_page": 5,
+      "printed_page": "5 of 20"
+    },
+    "43 PDF p. 5: 2.2. Basic Principle of Continuous Wavelet Transform (12f7f8618e2bb106:p5:43:8b135d4c9e5d)": {
+      "section": "43",
+      "pdf_page": 5,
+      "printed_page": "5 of 20"
+    },
+    "44 PDF p. 5: 2.2. Basic Principle of Continuous Wavelet Transform (12f7f8618e2bb106:p5:44:6e5dffdcf9d1)": {
+      "section": "44",
+      "pdf_page": 5,
+      "printed_page": "5 of 20"
+    },
+    "45 PDF p. 5: 2.2. Basic Principle of Continuous Wavelet Transform (12f7f8618e2bb106:p5:45:5f69db4bc3f6)": {
+      "section": "45",
+      "pdf_page": 5,
+      "printed_page": "5 of 20"
+    },
+    "46 PDF p. 5: 2.2. Basic Principle of Continuous Wavelet Transform (12f7f8618e2bb106:p5:46:7754a8ccbe37)": {
+      "section": "46",
+      "pdf_page": 5,
+      "printed_page": "5 of 20"
+    },
+    "47 PDF p. 5: 2.2. Basic Principle of Continuous Wavelet Transform (12f7f8618e2bb106:p5:47:0a1b43541fc4)": {
+      "section": "47",
+      "pdf_page": 5,
+      "printed_page": "5 of 20"
+    },
+    "48 PDF p. 5: 2.2. Basic Principle of Continuous Wavelet Transform (12f7f8618e2bb106:p5:48:efb8c316b46e)": {
+      "section": "48",
+      "pdf_page": 5,
+      "printed_page": "5 of 20"
+    },
+    "49 PDF p. 5: 2.2. Basic Principle of Continuous Wavelet Transform (12f7f8618e2bb106:p5:49:bfc73eddee3a)": {
+      "section": "49",
+      "pdf_page": 5,
+      "printed_page": "5 of 20"
+    },
+    "50 PDF p. 5: 3. Proposed Intelligent Fault Diagnosis Method (12f7f8618e2bb106:p5:50:a92ed118ed36)": {
+      "section": "50",
+      "pdf_page": 5,
+      "printed_page": "5 of 20"
+    },
+    "51 PDF p. 5: 3.1. Data Description (12f7f8618e2bb106:p5:51:b417a85a23a7)": {
+      "section": "51",
+      "pdf_page": 5,
+      "printed_page": "5 of 20"
+    },
+    "52 PDF p. 5: 3.1. Data Description (12f7f8618e2bb106:p5:52:e5ec8388cc98)": {
+      "section": "52",
+      "pdf_page": 5,
+      "printed_page": "5 of 20"
+    },
+    "53 PDF p. 5: 3.1. Data Description (12f7f8618e2bb106:p5:53:be7e4a0b6759)": {
+      "section": "53",
+      "pdf_page": 5,
+      "printed_page": "5 of 20"
+    },
+    "54 PDF p. 5: 3.1. Data Description (12f7f8618e2bb106:p5:54:47fee6fa6f62)": {
+      "section": "54",
+      "pdf_page": 5,
+      "printed_page": "5 of 20"
+    },
+    "55 PDF p. 5: 3.1. Data Description (12f7f8618e2bb106:p5:55:7971d26796a8)": {
+      "section": "55",
+      "pdf_page": 5,
+      "printed_page": "5 of 20"
+    },
+    "56 PDF p. 5: 3.1. Data Description (12f7f8618e2bb106:p5:56:47fee6fa6f62)": {
+      "section": "56",
+      "pdf_page": 5,
+      "printed_page": "5 of 20"
+    },
+    "57 PDF p. 5: 3.1. Data Description (12f7f8618e2bb106:p5:57:8eeb07571293)": {
+      "section": "57",
+      "pdf_page": 5,
+      "printed_page": "5 of 20"
+    },
+    "58 PDF p. 5: 3.1. Data Description (12f7f8618e2bb106:p5:58:1f51e7145000)": {
+      "section": "58",
+      "pdf_page": 5,
+      "printed_page": "5 of 20"
+    },
+    "59 PDF p. 5: 3.1. Data Description (12f7f8618e2bb106:p5:59:b5e21cb4dc25)": {
+      "section": "59",
+      "pdf_page": 5,
+      "printed_page": "5 of 20"
+    },
+    "60 PDF p. 5: 3.1. Data Description (12f7f8618e2bb106:p5:60:d8c48a9e182a)": {
+      "section": "60",
+      "pdf_page": 5,
+      "printed_page": "5 of 20"
+    },
+    "61 PDF p. 5: 3.2. Data Preprocessing (12f7f8618e2bb106:p5:61:ec7fad68bffd)": {
+      "section": "61",
+      "pdf_page": 5,
+      "printed_page": "5 of 20"
+    },
+    "62 PDF p. 5: 3.2. Data Preprocessing (12f7f8618e2bb106:p5:62:975d1994dde0)": {
+      "section": "62",
+      "pdf_page": 5,
+      "printed_page": "5 of 20"
+    },
+    "63 PDF p. 5: 3.2. Data Preprocessing (12f7f8618e2bb106:p5:63:84e71b5de56e)": {
+      "section": "63",
+      "pdf_page": 5,
+      "printed_page": "5 of 20"
+    },
+    "64 PDF p. 5: 3.2. Data Preprocessing (12f7f8618e2bb106:p5:64:f26394119acb)": {
+      "section": "64",
+      "pdf_page": 5,
+      "printed_page": "5 of 20"
+    },
+    "65 PDF p. 6: 3.2. Data Preprocessing (12f7f8618e2bb106:p6:65:c70c93a72d03)": {
+      "section": "65",
+      "pdf_page": 6,
+      "printed_page": "6 of 20"
+    },
+    "66 PDF p. 6: 3.2. Data Preprocessing (12f7f8618e2bb106:p6:66:6085dedd1cc6)": {
+      "section": "66",
+      "pdf_page": 6,
+      "printed_page": "6 of 20"
+    },
+    "67 PDF p. 6: 3.2. Data Preprocessing (12f7f8618e2bb106:p6:67:6e124c11680a)": {
+      "section": "67",
+      "pdf_page": 6,
+      "printed_page": "6 of 20"
+    },
+    "68 PDF p. 6: 3.2. Data Preprocessing (12f7f8618e2bb106:p6:68:bf652aebeae5)": {
+      "section": "68",
+      "pdf_page": 6,
+      "printed_page": "6 of 20"
+    },
+    "69 PDF p. 6: 3.3. Proposed Intelligent Method (12f7f8618e2bb106:p6:69:af95a904a70c)": {
+      "section": "69",
+      "pdf_page": 6,
+      "printed_page": "6 of 20"
+    },
+    "70 PDF p. 6: 3.3. Proposed Intelligent Method (12f7f8618e2bb106:p6:70:980efb72c025)": {
+      "section": "70",
+      "pdf_page": 6,
+      "printed_page": "6 of 20"
+    },
+    "71 PDF p. 6: 3.3. Proposed Intelligent Method (12f7f8618e2bb106:p6:71:34b587bc2f61)": {
+      "section": "71",
+      "pdf_page": 6,
+      "printed_page": "6 of 20"
+    },
+    "72 PDF p. 6: 3.3. Proposed Intelligent Method (12f7f8618e2bb106:p6:72:6e124c11680a)": {
+      "section": "72",
+      "pdf_page": 6,
+      "printed_page": "6 of 20"
+    },
+    "73 PDF p. 6: 3.3. Proposed Intelligent Method (12f7f8618e2bb106:p6:73:858d5790f8e6)": {
+      "section": "73",
+      "pdf_page": 6,
+      "printed_page": "6 of 20"
+    },
+    "74 PDF p. 6: 3.3. Proposed Intelligent Method (12f7f8618e2bb106:p6:74:e1292843cdeb)": {
+      "section": "74",
+      "pdf_page": 6,
+      "printed_page": "6 of 20"
+    },
+    "75 PDF p. 6: 3.3. Proposed Intelligent Method (12f7f8618e2bb106:p6:75:980efb72c025)": {
+      "section": "75",
+      "pdf_page": 6,
+      "printed_page": "6 of 20"
+    },
+    "76 PDF p. 7: 3.3. Proposed Intelligent Method (12f7f8618e2bb106:p7:76:fe5070b47a5a)": {
+      "section": "76",
+      "pdf_page": 7,
+      "printed_page": "7 of 20"
+    },
+    "77 PDF p. 7: 3.3. Proposed Intelligent Method (12f7f8618e2bb106:p7:77:06a7a3c1e16c)": {
+      "section": "77",
+      "pdf_page": 7,
+      "printed_page": "7 of 20"
+    },
+    "78 PDF p. 7: 4. Validation of Proposed CNN Model (12f7f8618e2bb106:p7:78:79109995fab0)": {
+      "section": "78",
+      "pdf_page": 7,
+      "printed_page": "7 of 20"
+    },
+    "79 PDF p. 7: 4.1. Input Data Description (12f7f8618e2bb106:p7:79:4d5335132de4)": {
+      "section": "79",
+      "pdf_page": 7,
+      "printed_page": "7 of 20"
+    },
+    "80 PDF p. 7: 4.1. Input Data Description (12f7f8618e2bb106:p7:80:35783e550f78)": {
+      "section": "80",
+      "pdf_page": 7,
+      "printed_page": "7 of 20"
+    },
+    "81 PDF p. 7: 4.1. Input Data Description (12f7f8618e2bb106:p7:81:18f305045596)": {
+      "section": "81",
+      "pdf_page": 7,
+      "printed_page": "7 of 20"
+    },
+    "82 PDF p. 7: 4.1. Input Data Description (12f7f8618e2bb106:p7:82:06a7a3c1e16c)": {
+      "section": "82",
+      "pdf_page": 7,
+      "printed_page": "7 of 20"
+    },
+    "83 PDF p. 7: 4.1. Input Data Description (12f7f8618e2bb106:p7:83:f8baf73ab04a)": {
+      "section": "83",
+      "pdf_page": 7,
+      "printed_page": "7 of 20"
+    },
+    "84 PDF p. 7: 4. Validation of Proposed CNN Model (12f7f8618e2bb106:p7:84:79109995fab0)": {
+      "section": "84",
+      "pdf_page": 7,
+      "printed_page": "7 of 20"
+    },
+    "85 PDF p. 7: 4.1. Input Data Description (12f7f8618e2bb106:p7:85:d8f4f477bfe5)": {
+      "section": "85",
+      "pdf_page": 7,
+      "printed_page": "7 of 20"
+    },
+    "86 PDF p. 7: 4.1. Input Data Description (12f7f8618e2bb106:p7:86:2dcc75a5ed50)": {
+      "section": "86",
+      "pdf_page": 7,
+      "printed_page": "7 of 20"
+    },
+    "87 PDF p. 7: 4.1. Input Data Description (12f7f8618e2bb106:p7:87:f807a1adaccc)": {
+      "section": "87",
+      "pdf_page": 7,
+      "printed_page": "7 of 20"
+    },
+    "88 PDF p. 8: 4.1. Input Data Description (12f7f8618e2bb106:p8:88:fe5070b47a5a)": {
+      "section": "88",
+      "pdf_page": 8,
+      "printed_page": "8 of 20"
+    },
+    "89 PDF p. 8: 4.1. Input Data Description (12f7f8618e2bb106:p8:89:06a7a3c1e16c)": {
+      "section": "89",
+      "pdf_page": 8,
+      "printed_page": "8 of 20"
+    },
+    "90 PDF p. 8: 4. Validation of Proposed CNN Model (12f7f8618e2bb106:p8:90:79109995fab0)": {
+      "section": "90",
+      "pdf_page": 8,
+      "printed_page": "8 of 20"
+    },
+    "91 PDF p. 8: 4.1. Input Data Description (12f7f8618e2bb106:p8:91:4d5335132de4)": {
+      "section": "91",
+      "pdf_page": 8,
+      "printed_page": "8 of 20"
+    },
+    "92 PDF p. 8: 4.1. Input Data Description (12f7f8618e2bb106:p8:92:35783e550f78)": {
+      "section": "92",
+      "pdf_page": 8,
+      "printed_page": "8 of 20"
+    },
+    "93 PDF p. 8: 4.1. Input Data Description (12f7f8618e2bb106:p8:93:18f305045596)": {
+      "section": "93",
+      "pdf_page": 8,
+      "printed_page": "8 of 20"
+    },
+    "94 PDF p. 8: 4.1. Input Data Description (12f7f8618e2bb106:p8:94:7ccc5b7bad0d)": {
+      "section": "94",
+      "pdf_page": 8,
+      "printed_page": "8 of 20"
+    },
+    "95 PDF p. 8: 4.1. Input Data Description (12f7f8618e2bb106:p8:95:761a9d55ad36)": {
+      "section": "95",
+      "pdf_page": 8,
+      "printed_page": "8 of 20"
+    },
+    "96 PDF p. 8: 4.1. Input Data Description (12f7f8618e2bb106:p8:96:336bac876f82)": {
+      "section": "96",
+      "pdf_page": 8,
+      "printed_page": "8 of 20"
+    },
+    "97 PDF p. 8: 4.1. Input Data Description (12f7f8618e2bb106:p8:97:28b9cf125993)": {
+      "section": "97",
+      "pdf_page": 8,
+      "printed_page": "8 of 20"
+    },
+    "98 PDF p. 8: 4.1. Input Data Description (12f7f8618e2bb106:p8:98:5602f79b6bad)": {
+      "section": "98",
+      "pdf_page": 8,
+      "printed_page": "8 of 20"
+    },
+    "99 PDF p. 8: 4.1. Input Data Description (12f7f8618e2bb106:p8:99:c6a5d7380dc6)": {
+      "section": "99",
+      "pdf_page": 8,
+      "printed_page": "8 of 20"
+    },
+    "100 PDF p. 8: 4.1. Input Data Description (12f7f8618e2bb106:p8:100:190503e52fda)": {
+      "section": "100",
+      "pdf_page": 8,
+      "printed_page": "8 of 20"
+    },
+    "101 PDF p. 8: 4.1. Input Data Description (12f7f8618e2bb106:p8:101:86c224a4137d)": {
+      "section": "101",
+      "pdf_page": 8,
+      "printed_page": "8 of 20"
+    },
+    "102 PDF p. 8: 4.1. Input Data Description (12f7f8618e2bb106:p8:102:336bac876f82)": {
+      "section": "102",
+      "pdf_page": 8,
+      "printed_page": "8 of 20"
+    },
+    "103 PDF p. 8: 4.1. Input Data Description (12f7f8618e2bb106:p8:103:a9ad93677ee3)": {
+      "section": "103",
+      "pdf_page": 8,
+      "printed_page": "8 of 20"
+    },
+    "104 PDF p. 8: 4.1. Input Data Description (12f7f8618e2bb106:p8:104:173e0e13db2d)": {
+      "section": "104",
+      "pdf_page": 8,
+      "printed_page": "8 of 20"
+    },
+    "105 PDF p. 8: 4.1. Input Data Description (12f7f8618e2bb106:p8:105:29637118eb2b)": {
+      "section": "105",
+      "pdf_page": 8,
+      "printed_page": "8 of 20"
+    },
+    "106 PDF p. 9: 4.1. Input Data Description (12f7f8618e2bb106:p9:106:4d39aca88704)": {
+      "section": "106",
+      "pdf_page": 9,
+      "printed_page": "9 of 20"
+    },
+    "107 PDF p. 9: 4.1. Input Data Description (12f7f8618e2bb106:p9:107:d7689dbb9d26)": {
+      "section": "107",
+      "pdf_page": 9,
+      "printed_page": "9 of 20"
+    },
+    "108 PDF p. 9: 4.1. Input Data Description (12f7f8618e2bb106:p9:108:9485bcc68d01)": {
+      "section": "108",
+      "pdf_page": 9,
+      "printed_page": "9 of 20"
+    },
+    "109 PDF p. 9: 4.1. Input Data Description (12f7f8618e2bb106:p9:109:190503e52fda)": {
+      "section": "109",
+      "pdf_page": 9,
+      "printed_page": "9 of 20"
+    },
+    "110 PDF p. 9: 4.1. Input Data Description (12f7f8618e2bb106:p9:110:07a79cd70b08)": {
+      "section": "110",
+      "pdf_page": 9,
+      "printed_page": "9 of 20"
+    },
+    "111 PDF p. 9: 4.2. Parameter Selection for the Proposed Model (12f7f8618e2bb106:p9:111:5c370c58a2c0)": {
+      "section": "111",
+      "pdf_page": 9,
+      "printed_page": "9 of 20"
+    },
+    "112 PDF p. 9: 4.2. Parameter Selection for the Proposed Model (12f7f8618e2bb106:p9:112:6b8996465811)": {
+      "section": "112",
+      "pdf_page": 9,
+      "printed_page": "9 of 20"
+    },
+    "113 PDF p. 9: 4.2. Parameter Selection for the Proposed Model (12f7f8618e2bb106:p9:113:9485bcc68d01)": {
+      "section": "113",
+      "pdf_page": 9,
+      "printed_page": "9 of 20"
+    },
+    "114 PDF p. 9: 4.2. Parameter Selection for the Proposed Model (12f7f8618e2bb106:p9:114:190503e52fda)": {
+      "section": "114",
+      "pdf_page": 9,
+      "printed_page": "9 of 20"
+    },
+    "115 PDF p. 9: 4.2. Parameter Selection for the Proposed Model (12f7f8618e2bb106:p9:115:07a79cd70b08)": {
+      "section": "115",
+      "pdf_page": 9,
+      "printed_page": "9 of 20"
+    },
+    "116 PDF p. 9: 4.2. Parameter Selection for the Proposed Model (12f7f8618e2bb106:p9:116:5c370c58a2c0)": {
+      "section": "116",
+      "pdf_page": 9,
+      "printed_page": "9 of 20"
+    },
+    "117 PDF p. 9: 4.2. Parameter Selection for the Proposed Model (12f7f8618e2bb106:p9:117:869d3ca5e01b)": {
+      "section": "117",
+      "pdf_page": 9,
+      "printed_page": "9 of 20"
+    },
+    "118 PDF p. 9: 4.2. Parameter Selection for the Proposed Model (12f7f8618e2bb106:p9:118:9485bcc68d01)": {
+      "section": "118",
+      "pdf_page": 9,
+      "printed_page": "9 of 20"
+    },
+    "119 PDF p. 9: 4.2. Parameter Selection for the Proposed Model (12f7f8618e2bb106:p9:119:190503e52fda)": {
+      "section": "119",
+      "pdf_page": 9,
+      "printed_page": "9 of 20"
+    },
+    "120 PDF p. 9: 4.2. Parameter Selection for the Proposed Model (12f7f8618e2bb106:p9:120:07a79cd70b08)": {
+      "section": "120",
+      "pdf_page": 9,
+      "printed_page": "9 of 20"
+    },
+    "121 PDF p. 9: 4.2. Parameter Selection for the Proposed Model (12f7f8618e2bb106:p9:121:5c370c58a2c0)": {
+      "section": "121",
+      "pdf_page": 9,
+      "printed_page": "9 of 20"
+    },
+    "122 PDF p. 9: 4.2. Parameter Selection for the Proposed Model (12f7f8618e2bb106:p9:122:b4872ab59314)": {
+      "section": "122",
+      "pdf_page": 9,
+      "printed_page": "9 of 20"
+    },
+    "123 PDF p. 9: 4.2. Parameter Selection for the Proposed Model (12f7f8618e2bb106:p9:123:9485bcc68d01)": {
+      "section": "123",
+      "pdf_page": 9,
+      "printed_page": "9 of 20"
+    },
+    "124 PDF p. 9: 4.2. Parameter Selection for the Proposed Model (12f7f8618e2bb106:p9:124:190503e52fda)": {
+      "section": "124",
+      "pdf_page": 9,
+      "printed_page": "9 of 20"
+    },
+    "125 PDF p. 9: 4.2. Parameter Selection for the Proposed Model (12f7f8618e2bb106:p9:125:07a79cd70b08)": {
+      "section": "125",
+      "pdf_page": 9,
+      "printed_page": "9 of 20"
+    },
+    "126 PDF p. 9: 4.2. Parameter Selection for the Proposed Model (12f7f8618e2bb106:p9:126:5c370c58a2c0)": {
+      "section": "126",
+      "pdf_page": 9,
+      "printed_page": "9 of 20"
+    },
+    "127 PDF p. 9: 4.2. Parameter Selection for the Proposed Model (12f7f8618e2bb106:p9:127:e25d2d20fa59)": {
+      "section": "127",
+      "pdf_page": 9,
+      "printed_page": "9 of 20"
+    },
+    "128 PDF p. 9: 4.2. Parameter Selection for the Proposed Model (12f7f8618e2bb106:p9:128:9485bcc68d01)": {
+      "section": "128",
+      "pdf_page": 9,
+      "printed_page": "9 of 20"
+    },
+    "129 PDF p. 9: 4.2. Parameter Selection for the Proposed Model (12f7f8618e2bb106:p9:129:190503e52fda)": {
+      "section": "129",
+      "pdf_page": 9,
+      "printed_page": "9 of 20"
+    },
+    "130 PDF p. 9: 4.2. Parameter Selection for the Proposed Model (12f7f8618e2bb106:p9:130:07a79cd70b08)": {
+      "section": "130",
+      "pdf_page": 9,
+      "printed_page": "9 of 20"
+    },
+    "131 PDF p. 9: 4.2. Parameter Selection for the Proposed Model (12f7f8618e2bb106:p9:131:5c370c58a2c0)": {
+      "section": "131",
+      "pdf_page": 9,
+      "printed_page": "9 of 20"
+    },
+    "132 PDF p. 9: 4.2. Parameter Selection for the Proposed Model (12f7f8618e2bb106:p9:132:328c3566d1dc)": {
+      "section": "132",
+      "pdf_page": 9,
+      "printed_page": "9 of 20"
+    },
+    "133 PDF p. 9: 4.2. Parameter Selection for the Proposed Model (12f7f8618e2bb106:p9:133:2e34ab802015)": {
+      "section": "133",
+      "pdf_page": 9,
+      "printed_page": "9 of 20"
+    },
+    "134 PDF p. 9: 4.2. Parameter Selection for the Proposed Model (12f7f8618e2bb106:p9:134:8e3f35d8d8d8)": {
+      "section": "134",
+      "pdf_page": 9,
+      "printed_page": "9 of 20"
+    },
+    "135 PDF p. 10: 4.2. Parameter Selection for the Proposed Model (12f7f8618e2bb106:p10:135:9485bcc68d01)": {
+      "section": "135",
+      "pdf_page": 10,
+      "printed_page": "10 of 20"
+    },
+    "136 PDF p. 10: 4.2. Parameter Selection for the Proposed Model (12f7f8618e2bb106:p10:136:045b617cd317)": {
+      "section": "136",
+      "pdf_page": 10,
+      "printed_page": "10 of 20"
+    },
+    "137 PDF p. 10: 4.2. Parameter Selection for the Proposed Model (12f7f8618e2bb106:p10:137:bac1f6e341df)": {
+      "section": "137",
+      "pdf_page": 10,
+      "printed_page": "10 of 20"
+    },
+    "138 PDF p. 10: 4.2. Parameter Selection for the Proposed Model (12f7f8618e2bb106:p10:138:ac9dbab0f06e)": {
+      "section": "138",
+      "pdf_page": 10,
+      "printed_page": "10 of 20"
+    },
+    "139 PDF p. 10: 4.2. Parameter Selection for the Proposed Model (12f7f8618e2bb106:p10:139:4c80d4a85bc2)": {
+      "section": "139",
+      "pdf_page": 10,
+      "printed_page": "10 of 20"
+    },
+    "140 PDF p. 10: 4.2. Parameter Selection for the Proposed Model (12f7f8618e2bb106:p10:140:426cf8e31448)": {
+      "section": "140",
+      "pdf_page": 10,
+      "printed_page": "10 of 20"
+    },
+    "141 PDF p. 10: 4.2. Parameter Selection for the Proposed Model (12f7f8618e2bb106:p10:141:f10683868c6d)": {
+      "section": "141",
+      "pdf_page": 10,
+      "printed_page": "10 of 20"
+    },
+    "142 PDF p. 10: 4.2. Parameter Selection for the Proposed Model (12f7f8618e2bb106:p10:142:4c80d4a85bc2)": {
+      "section": "142",
+      "pdf_page": 10,
+      "printed_page": "10 of 20"
+    },
+    "143 PDF p. 10: 4.2. Parameter Selection for the Proposed Model (12f7f8618e2bb106:p10:143:f2529eb2923c)": {
+      "section": "143",
+      "pdf_page": 10,
+      "printed_page": "10 of 20"
+    },
+    "144 PDF p. 10: 4.2. Parameter Selection for the Proposed Model (12f7f8618e2bb106:p10:144:2eb6b204336c)": {
+      "section": "144",
+      "pdf_page": 10,
+      "printed_page": "10 of 20"
+    },
+    "145 PDF p. 10: 4.2. Parameter Selection for the Proposed Model (12f7f8618e2bb106:p10:145:86636b4cca54)": {
+      "section": "145",
+      "pdf_page": 10,
+      "printed_page": "10 of 20"
+    },
+    "146 PDF p. 10: 4.2. Parameter Selection for the Proposed Model (12f7f8618e2bb106:p10:146:54a9ab172ee0)": {
+      "section": "146",
+      "pdf_page": 10,
+      "printed_page": "10 of 20"
+    },
+    "147 PDF p. 10: 4.2. Parameter Selection for the Proposed Model (12f7f8618e2bb106:p10:147:c8982a933e58)": {
+      "section": "147",
+      "pdf_page": 10,
+      "printed_page": "10 of 20"
+    },
+    "148 PDF p. 10: 4.2. Parameter Selection for the Proposed Model (12f7f8618e2bb106:p10:148:54fa3350f646)": {
+      "section": "148",
+      "pdf_page": 10,
+      "printed_page": "10 of 20"
+    },
+    "149 PDF p. 10: 4.2. Parameter Selection for the Proposed Model (12f7f8618e2bb106:p10:149:2eb6b204336c)": {
+      "section": "149",
+      "pdf_page": 10,
+      "printed_page": "10 of 20"
+    },
+    "150 PDF p. 10: 4.2. Parameter Selection for the Proposed Model (12f7f8618e2bb106:p10:150:ab1dfec56f0f)": {
+      "section": "150",
+      "pdf_page": 10,
+      "printed_page": "10 of 20"
+    },
+    "151 PDF p. 10: 4.2. Parameter Selection for the Proposed Model (12f7f8618e2bb106:p10:151:440cfe7a6787)": {
+      "section": "151",
+      "pdf_page": 10,
+      "printed_page": "10 of 20"
+    },
+    "152 PDF p. 10: 4.2. Parameter Selection for the Proposed Model (12f7f8618e2bb106:p10:152:f216a179a952)": {
+      "section": "152",
+      "pdf_page": 10,
+      "printed_page": "10 of 20"
+    },
+    "153 PDF p. 11: 4.2. Parameter Selection for the Proposed Model (12f7f8618e2bb106:p11:153:ce4c494e77dd)": {
+      "section": "153",
+      "pdf_page": 11,
+      "printed_page": "11 of 20"
+    },
+    "154 PDF p. 11: 4.2. Parameter Selection for the Proposed Model (12f7f8618e2bb106:p11:154:b49a8a95754a)": {
+      "section": "154",
+      "pdf_page": 11,
+      "printed_page": "11 of 20"
+    },
+    "155 PDF p. 11: 4.2. Parameter Selection for the Proposed Model (12f7f8618e2bb106:p11:155:febf7c990029)": {
+      "section": "155",
+      "pdf_page": 11,
+      "printed_page": "11 of 20"
+    },
+    "156 PDF p. 11: 4.2. Parameter Selection for the Proposed Model (12f7f8618e2bb106:p11:156:c263bd3705a4)": {
+      "section": "156",
+      "pdf_page": 11,
+      "printed_page": "11 of 20"
+    },
+    "157 PDF p. 11: 4.2. Parameter Selection for the Proposed Model (12f7f8618e2bb106:p11:157:020c513471ff)": {
+      "section": "157",
+      "pdf_page": 11,
+      "printed_page": "11 of 20"
+    },
+    "158 PDF p. 11: 4.2. Parameter Selection for the Proposed Model (12f7f8618e2bb106:p11:158:33af6afc467e)": {
+      "section": "158",
+      "pdf_page": 11,
+      "printed_page": "11 of 20"
+    },
+    "159 PDF p. 11: 4.2. Parameter Selection for the Proposed Model (12f7f8618e2bb106:p11:159:39aaedfe0630)": {
+      "section": "159",
+      "pdf_page": 11,
+      "printed_page": "11 of 20"
+    },
+    "160 PDF p. 11: 4.2. Parameter Selection for the Proposed Model (12f7f8618e2bb106:p11:160:d47f376e76b1)": {
+      "section": "160",
+      "pdf_page": 11,
+      "printed_page": "11 of 20"
+    },
+    "161 PDF p. 11: 4.2. Parameter Selection for the Proposed Model (12f7f8618e2bb106:p11:161:04f445bc8b3b)": {
+      "section": "161",
+      "pdf_page": 11,
+      "printed_page": "11 of 20"
+    },
+    "162 PDF p. 11: 4.2. Parameter Selection for the Proposed Model (12f7f8618e2bb106:p11:162:9eaadd610bd3)": {
+      "section": "162",
+      "pdf_page": 11,
+      "printed_page": "11 of 20"
+    },
+    "163 PDF p. 11: 4.2. Parameter Selection for the Proposed Model (12f7f8618e2bb106:p11:163:835bdf5e545e)": {
+      "section": "163",
+      "pdf_page": 11,
+      "printed_page": "11 of 20"
+    },
+    "164 PDF p. 11: 4.2. Parameter Selection for the Proposed Model (12f7f8618e2bb106:p11:164:04f445bc8b3b)": {
+      "section": "164",
+      "pdf_page": 11,
+      "printed_page": "11 of 20"
+    },
+    "165 PDF p. 11: 4.2. Parameter Selection for the Proposed Model (12f7f8618e2bb106:p11:165:d8d3bf882a24)": {
+      "section": "165",
+      "pdf_page": 11,
+      "printed_page": "11 of 20"
+    },
+    "166 PDF p. 11: 4.2. Parameter Selection for the Proposed Model (12f7f8618e2bb106:p11:166:ac991dd3c2d9)": {
+      "section": "166",
+      "pdf_page": 11,
+      "printed_page": "11 of 20"
+    },
+    "167 PDF p. 11: 4.2. Parameter Selection for the Proposed Model (12f7f8618e2bb106:p11:167:febf7c990029)": {
+      "section": "167",
+      "pdf_page": 11,
+      "printed_page": "11 of 20"
+    },
+    "168 PDF p. 11: 4.2. Parameter Selection for the Proposed Model (12f7f8618e2bb106:p11:168:c263bd3705a4)": {
+      "section": "168",
+      "pdf_page": 11,
+      "printed_page": "11 of 20"
+    },
+    "169 PDF p. 11: 4.2. Parameter Selection for the Proposed Model (12f7f8618e2bb106:p11:169:020c513471ff)": {
+      "section": "169",
+      "pdf_page": 11,
+      "printed_page": "11 of 20"
+    },
+    "170 PDF p. 11: 4.2. Parameter Selection for the Proposed Model (12f7f8618e2bb106:p11:170:33af6afc467e)": {
+      "section": "170",
+      "pdf_page": 11,
+      "printed_page": "11 of 20"
+    },
+    "171 PDF p. 11: 4.2. Parameter Selection for the Proposed Model (12f7f8618e2bb106:p11:171:b49a8a95754a)": {
+      "section": "171",
+      "pdf_page": 11,
+      "printed_page": "11 of 20"
+    },
+    "172 PDF p. 11: 4.2. Parameter Selection for the Proposed Model (12f7f8618e2bb106:p11:172:febf7c990029)": {
+      "section": "172",
+      "pdf_page": 11,
+      "printed_page": "11 of 20"
+    },
+    "173 PDF p. 11: 4.2. Parameter Selection for the Proposed Model (12f7f8618e2bb106:p11:173:c263bd3705a4)": {
+      "section": "173",
+      "pdf_page": 11,
+      "printed_page": "11 of 20"
+    },
+    "174 PDF p. 11: 4.2. Parameter Selection for the Proposed Model (12f7f8618e2bb106:p11:174:020c513471ff)": {
+      "section": "174",
+      "pdf_page": 11,
+      "printed_page": "11 of 20"
+    },
+    "175 PDF p. 11: 4.2. Parameter Selection for the Proposed Model (12f7f8618e2bb106:p11:175:33af6afc467e)": {
+      "section": "175",
+      "pdf_page": 11,
+      "printed_page": "11 of 20"
+    },
+    "176 PDF p. 11: 4.2. Parameter Selection for the Proposed Model (12f7f8618e2bb106:p11:176:39aaedfe0630)": {
+      "section": "176",
+      "pdf_page": 11,
+      "printed_page": "11 of 20"
+    },
+    "177 PDF p. 11: 4.2. Parameter Selection for the Proposed Model (12f7f8618e2bb106:p11:177:d47f376e76b1)": {
+      "section": "177",
+      "pdf_page": 11,
+      "printed_page": "11 of 20"
+    },
+    "178 PDF p. 11: 4.2. Parameter Selection for the Proposed Model (12f7f8618e2bb106:p11:178:04f445bc8b3b)": {
+      "section": "178",
+      "pdf_page": 11,
+      "printed_page": "11 of 20"
+    },
+    "179 PDF p. 11: 4.2. Parameter Selection for the Proposed Model (12f7f8618e2bb106:p11:179:9eaadd610bd3)": {
+      "section": "179",
+      "pdf_page": 11,
+      "printed_page": "11 of 20"
+    },
+    "180 PDF p. 11: 4.2. Parameter Selection for the Proposed Model (12f7f8618e2bb106:p11:180:835bdf5e545e)": {
+      "section": "180",
+      "pdf_page": 11,
+      "printed_page": "11 of 20"
+    },
+    "181 PDF p. 11: 4.2. Parameter Selection for the Proposed Model (12f7f8618e2bb106:p11:181:04f445bc8b3b)": {
+      "section": "181",
+      "pdf_page": 11,
+      "printed_page": "11 of 20"
+    },
+    "182 PDF p. 11: 4.2. Parameter Selection for the Proposed Model (12f7f8618e2bb106:p11:182:d8d3bf882a24)": {
+      "section": "182",
+      "pdf_page": 11,
+      "printed_page": "11 of 20"
+    },
+    "183 PDF p. 11: 4.2. Parameter Selection for the Proposed Model (12f7f8618e2bb106:p11:183:ac991dd3c2d9)": {
+      "section": "183",
+      "pdf_page": 11,
+      "printed_page": "11 of 20"
+    },
+    "184 PDF p. 11: 4.2. Parameter Selection for the Proposed Model (12f7f8618e2bb106:p11:184:39aaedfe0630)": {
+      "section": "184",
+      "pdf_page": 11,
+      "printed_page": "11 of 20"
+    },
+    "185 PDF p. 12: 4.3. Performance Validation of the Proposed Model (12f7f8618e2bb106:p12:185:63807747d1b4)": {
+      "section": "185",
+      "pdf_page": 12,
+      "printed_page": "12 of 20"
+    },
+    "186 PDF p. 12: 4.3. Performance Validation of the Proposed Model (12f7f8618e2bb106:p12:186:5cc803b99739)": {
+      "section": "186",
+      "pdf_page": 12,
+      "printed_page": "12 of 20"
+    },
+    "187 PDF p. 12: 4.3. Performance Validation of the Proposed Model (12f7f8618e2bb106:p12:187:c020c337ec9d)": {
+      "section": "187",
+      "pdf_page": 12,
+      "printed_page": "12 of 20"
+    },
+    "188 PDF p. 12: 4.3. Performance Validation of the Proposed Model (12f7f8618e2bb106:p12:188:bfa740593451)": {
+      "section": "188",
+      "pdf_page": 12,
+      "printed_page": "12 of 20"
+    },
+    "189 PDF p. 12: 4.3. Performance Validation of the Proposed Model (12f7f8618e2bb106:p12:189:63807747d1b4)": {
+      "section": "189",
+      "pdf_page": 12,
+      "printed_page": "12 of 20"
+    },
+    "190 PDF p. 12: 4.3. Performance Validation of the Proposed Model (12f7f8618e2bb106:p12:190:5cc803b99739)": {
+      "section": "190",
+      "pdf_page": 12,
+      "printed_page": "12 of 20"
+    },
+    "191 PDF p. 12: 4.3. Performance Validation of the Proposed Model (12f7f8618e2bb106:p12:191:c020c337ec9d)": {
+      "section": "191",
+      "pdf_page": 12,
+      "printed_page": "12 of 20"
+    },
+    "192 PDF p. 12: 4.3. Performance Validation of the Proposed Model (12f7f8618e2bb106:p12:192:52396f3be3e6)": {
+      "section": "192",
+      "pdf_page": 12,
+      "printed_page": "12 of 20"
+    },
+    "193 PDF p. 12: 4.3. Performance Validation of the Proposed Model (12f7f8618e2bb106:p12:193:bb0c5572011f)": {
+      "section": "193",
+      "pdf_page": 12,
+      "printed_page": "12 of 20"
+    },
+    "194 PDF p. 12: 4.3. Performance Validation of the Proposed Model (12f7f8618e2bb106:p12:194:f59531da70f9)": {
+      "section": "194",
+      "pdf_page": 12,
+      "printed_page": "12 of 20"
+    },
+    "195 PDF p. 12: 4.3. Performance Validation of the Proposed Model (12f7f8618e2bb106:p12:195:bd580625b158)": {
+      "section": "195",
+      "pdf_page": 12,
+      "printed_page": "12 of 20"
+    },
+    "196 PDF p. 12: 4.3. Performance Validation of the Proposed Model (12f7f8618e2bb106:p12:196:1c07e9def0c1)": {
+      "section": "196",
+      "pdf_page": 12,
+      "printed_page": "12 of 20"
+    },
+    "197 PDF p. 12: 4.3. Performance Validation of the Proposed Model (12f7f8618e2bb106:p12:197:399058df2249)": {
+      "section": "197",
+      "pdf_page": 12,
+      "printed_page": "12 of 20"
+    },
+    "198 PDF p. 12: 4.3. Performance Validation of the Proposed Model (12f7f8618e2bb106:p12:198:cd4199db4469)": {
+      "section": "198",
+      "pdf_page": 12,
+      "printed_page": "12 of 20"
+    },
+    "199 PDF p. 12: 4.3. Performance Validation of the Proposed Model (12f7f8618e2bb106:p12:199:52396f3be3e6)": {
+      "section": "199",
+      "pdf_page": 12,
+      "printed_page": "12 of 20"
+    },
+    "200 PDF p. 12: 4.3. Performance Validation of the Proposed Model (12f7f8618e2bb106:p12:200:5362f3382551)": {
+      "section": "200",
+      "pdf_page": 12,
+      "printed_page": "12 of 20"
+    },
+    "201 PDF p. 12: 4.3. Performance Validation of the Proposed Model (12f7f8618e2bb106:p12:201:b3aea8015558)": {
+      "section": "201",
+      "pdf_page": 12,
+      "printed_page": "12 of 20"
+    },
+    "202 PDF p. 12: 4.3. Performance Validation of the Proposed Model (12f7f8618e2bb106:p12:202:28b64b9c808c)": {
+      "section": "202",
+      "pdf_page": 12,
+      "printed_page": "12 of 20"
+    },
+    "203 PDF p. 13: 4.3. Performance Validation of the Proposed Model (12f7f8618e2bb106:p13:203:bfa740593451)": {
+      "section": "203",
+      "pdf_page": 13,
+      "printed_page": "13 of 20"
+    },
+    "204 PDF p. 13: 4.3. Performance Validation of the Proposed Model (12f7f8618e2bb106:p13:204:63807747d1b4)": {
+      "section": "204",
+      "pdf_page": 13,
+      "printed_page": "13 of 20"
+    },
+    "205 PDF p. 13: 4.3. Performance Validation of the Proposed Model (12f7f8618e2bb106:p13:205:5cc803b99739)": {
+      "section": "205",
+      "pdf_page": 13,
+      "printed_page": "13 of 20"
+    },
+    "206 PDF p. 13: 4.3. Performance Validation of the Proposed Model (12f7f8618e2bb106:p13:206:c020c337ec9d)": {
+      "section": "206",
+      "pdf_page": 13,
+      "printed_page": "13 of 20"
+    },
+    "207 PDF p. 13: 4.3. Performance Validation of the Proposed Model (12f7f8618e2bb106:p13:207:52396f3be3e6)": {
+      "section": "207",
+      "pdf_page": 13,
+      "printed_page": "13 of 20"
+    },
+    "208 PDF p. 13: 4.3. Performance Validation of the Proposed Model (12f7f8618e2bb106:p13:208:bb0c5572011f)": {
+      "section": "208",
+      "pdf_page": 13,
+      "printed_page": "13 of 20"
+    },
+    "209 PDF p. 13: 4.3. Performance Validation of the Proposed Model (12f7f8618e2bb106:p13:209:f59531da70f9)": {
+      "section": "209",
+      "pdf_page": 13,
+      "printed_page": "13 of 20"
+    },
+    "210 PDF p. 13: 4.3. Performance Validation of the Proposed Model (12f7f8618e2bb106:p13:210:bd580625b158)": {
+      "section": "210",
+      "pdf_page": 13,
+      "printed_page": "13 of 20"
+    },
+    "211 PDF p. 13: 4.3. Performance Validation of the Proposed Model (12f7f8618e2bb106:p13:211:1c07e9def0c1)": {
+      "section": "211",
+      "pdf_page": 13,
+      "printed_page": "13 of 20"
+    },
+    "212 PDF p. 13: 4.3. Performance Validation of the Proposed Model (12f7f8618e2bb106:p13:212:399058df2249)": {
+      "section": "212",
+      "pdf_page": 13,
+      "printed_page": "13 of 20"
+    },
+    "213 PDF p. 13: 4.3. Performance Validation of the Proposed Model (12f7f8618e2bb106:p13:213:cd4199db4469)": {
+      "section": "213",
+      "pdf_page": 13,
+      "printed_page": "13 of 20"
+    },
+    "214 PDF p. 13: 4.3. Performance Validation of the Proposed Model (12f7f8618e2bb106:p13:214:1c07e9def0c1)": {
+      "section": "214",
+      "pdf_page": 13,
+      "printed_page": "13 of 20"
+    },
+    "215 PDF p. 13: 4.3. Performance Validation of the Proposed Model (12f7f8618e2bb106:p13:215:37fd6562e644)": {
+      "section": "215",
+      "pdf_page": 13,
+      "printed_page": "13 of 20"
+    },
+    "216 PDF p. 13: 4.3. Performance Validation of the Proposed Model (12f7f8618e2bb106:p13:216:4c799984ccf9)": {
+      "section": "216",
+      "pdf_page": 13,
+      "printed_page": "13 of 20"
+    },
+    "217 PDF p. 13: 4.3. Performance Validation of the Proposed Model (12f7f8618e2bb106:p13:217:e975e10421ee)": {
+      "section": "217",
+      "pdf_page": 13,
+      "printed_page": "13 of 20"
+    },
+    "218 PDF p. 13: 4.3. Performance Validation of the Proposed Model (12f7f8618e2bb106:p13:218:beea0c5dc7a5)": {
+      "section": "218",
+      "pdf_page": 13,
+      "printed_page": "13 of 20"
+    },
+    "219 PDF p. 14: 4.3. Performance Validation of the Proposed Model (12f7f8618e2bb106:p14:219:724fa5dc74b5)": {
+      "section": "219",
+      "pdf_page": 14,
+      "printed_page": "14 of 20"
+    },
+    "220 PDF p. 14: 4.3. Performance Validation of the Proposed Model (12f7f8618e2bb106:p14:220:b3aaf845e813)": {
+      "section": "220",
+      "pdf_page": 14,
+      "printed_page": "14 of 20"
+    },
+    "221 PDF p. 14: 4.3. Performance Validation of the Proposed Model (12f7f8618e2bb106:p14:221:c2d00705c68f)": {
+      "section": "221",
+      "pdf_page": 14,
+      "printed_page": "14 of 20"
+    },
+    "222 PDF p. 14: 4.3. Performance Validation of the Proposed Model (12f7f8618e2bb106:p14:222:78365bddc08b)": {
+      "section": "222",
+      "pdf_page": 14,
+      "printed_page": "14 of 20"
+    },
+    "223 PDF p. 14: 4.3. Performance Validation of the Proposed Model (12f7f8618e2bb106:p14:223:8a7b8c4b59b5)": {
+      "section": "223",
+      "pdf_page": 14,
+      "printed_page": "14 of 20"
+    },
+    "224 PDF p. 14: 4.3. Performance Validation of the Proposed Model (12f7f8618e2bb106:p14:224:e6c8358809d8)": {
+      "section": "224",
+      "pdf_page": 14,
+      "printed_page": "14 of 20"
+    },
+    "225 PDF p. 14: 4.3. Performance Validation of the Proposed Model (12f7f8618e2bb106:p14:225:691feec7d111)": {
+      "section": "225",
+      "pdf_page": 14,
+      "printed_page": "14 of 20"
+    },
+    "226 PDF p. 14: 4.3. Performance Validation of the Proposed Model (12f7f8618e2bb106:p14:226:fb590a32a652)": {
+      "section": "226",
+      "pdf_page": 14,
+      "printed_page": "14 of 20"
+    },
+    "227 PDF p. 14: 4.3. Performance Validation of the Proposed Model (12f7f8618e2bb106:p14:227:e21a94ec0a13)": {
+      "section": "227",
+      "pdf_page": 14,
+      "printed_page": "14 of 20"
+    },
+    "228 PDF p. 14: 4.3. Performance Validation of the Proposed Model (12f7f8618e2bb106:p14:228:796d56b6fa16)": {
+      "section": "228",
+      "pdf_page": 14,
+      "printed_page": "14 of 20"
+    },
+    "229 PDF p. 14: 4.3. Performance Validation of the Proposed Model (12f7f8618e2bb106:p14:229:4c7bef3b4237)": {
+      "section": "229",
+      "pdf_page": 14,
+      "printed_page": "14 of 20"
+    },
+    "230 PDF p. 14: 4.3. Performance Validation of the Proposed Model (12f7f8618e2bb106:p14:230:533e306769cf)": {
+      "section": "230",
+      "pdf_page": 14,
+      "printed_page": "14 of 20"
+    },
+    "231 PDF p. 14: 4.3. Performance Validation of the Proposed Model (12f7f8618e2bb106:p14:231:e84c81ebfc35)": {
+      "section": "231",
+      "pdf_page": 14,
+      "printed_page": "14 of 20"
+    },
+    "232 PDF p. 14: 4.3. Performance Validation of the Proposed Model (12f7f8618e2bb106:p14:232:297056172381)": {
+      "section": "232",
+      "pdf_page": 14,
+      "printed_page": "14 of 20"
+    },
+    "233 PDF p. 14: 4.3. Performance Validation of the Proposed Model (12f7f8618e2bb106:p14:233:35e10bc08938)": {
+      "section": "233",
+      "pdf_page": 14,
+      "printed_page": "14 of 20"
+    },
+    "234 PDF p. 15: 4.3. Performance Validation of the Proposed Model (12f7f8618e2bb106:p15:234:2113766dbc3e)": {
+      "section": "234",
+      "pdf_page": 15,
+      "printed_page": "15 of 20"
+    },
+    "235 PDF p. 15: 4.3. Performance Validation of the Proposed Model (12f7f8618e2bb106:p15:235:a4ec3344aa6d)": {
+      "section": "235",
+      "pdf_page": 15,
+      "printed_page": "15 of 20"
+    },
+    "236 PDF p. 15: 4.3. Performance Validation of the Proposed Model (12f7f8618e2bb106:p15:236:55c540249877)": {
+      "section": "236",
+      "pdf_page": 15,
+      "printed_page": "15 of 20"
+    },
+    "237 PDF p. 15: 4.4. Contrastive Analysis (12f7f8618e2bb106:p15:237:d61414d19bba)": {
+      "section": "237",
+      "pdf_page": 15,
+      "printed_page": "15 of 20"
+    },
+    "238 PDF p. 15: 4.4. Contrastive Analysis (12f7f8618e2bb106:p15:238:e66e54bcf5a1)": {
+      "section": "238",
+      "pdf_page": 15,
+      "printed_page": "15 of 20"
+    },
+    "239 PDF p. 15: 4.4. Contrastive Analysis (12f7f8618e2bb106:p15:239:8e81d60488b0)": {
+      "section": "239",
+      "pdf_page": 15,
+      "printed_page": "15 of 20"
+    },
+    "240 PDF p. 15: 4.4. Contrastive Analysis (12f7f8618e2bb106:p15:240:cf82b76bce7a)": {
+      "section": "240",
+      "pdf_page": 15,
+      "printed_page": "15 of 20"
+    },
+    "241 PDF p. 15: 4.4. Contrastive Analysis (12f7f8618e2bb106:p15:241:eb6ffd1d3280)": {
+      "section": "241",
+      "pdf_page": 15,
+      "printed_page": "15 of 20"
+    },
+    "242 PDF p. 15: 4.4. Contrastive Analysis (12f7f8618e2bb106:p15:242:e84c81ebfc35)": {
+      "section": "242",
+      "pdf_page": 15,
+      "printed_page": "15 of 20"
+    },
+    "243 PDF p. 15: 4.4. Contrastive Analysis (12f7f8618e2bb106:p15:243:56e961953eaf)": {
+      "section": "243",
+      "pdf_page": 15,
+      "printed_page": "15 of 20"
+    },
+    "244 PDF p. 15: 4.4. Contrastive Analysis (12f7f8618e2bb106:p15:244:ff07370b4c77)": {
+      "section": "244",
+      "pdf_page": 15,
+      "printed_page": "15 of 20"
+    },
+    "245 PDF p. 15: 4.4. Contrastive Analysis (12f7f8618e2bb106:p15:245:fe0078f1a87b)": {
+      "section": "245",
+      "pdf_page": 15,
+      "printed_page": "15 of 20"
+    },
+    "246 PDF p. 15: 4.4. Contrastive Analysis (12f7f8618e2bb106:p15:246:a01b8e7e8381)": {
+      "section": "246",
+      "pdf_page": 15,
+      "printed_page": "15 of 20"
+    },
+    "247 PDF p. 15: 4.4. Contrastive Analysis (12f7f8618e2bb106:p15:247:c5cbaaa98aa8)": {
+      "section": "247",
+      "pdf_page": 15,
+      "printed_page": "15 of 20"
+    },
+    "248 PDF p. 15: 4.4. Contrastive Analysis (12f7f8618e2bb106:p15:248:ff07370b4c77)": {
+      "section": "248",
+      "pdf_page": 15,
+      "printed_page": "15 of 20"
+    },
+    "249 PDF p. 15: 4.4. Contrastive Analysis (12f7f8618e2bb106:p15:249:64abf3bfc656)": {
+      "section": "249",
+      "pdf_page": 15,
+      "printed_page": "15 of 20"
+    },
+    "250 PDF p. 15: 4.4. Contrastive Analysis (12f7f8618e2bb106:p15:250:16a8f85a8764)": {
+      "section": "250",
+      "pdf_page": 15,
+      "printed_page": "15 of 20"
+    },
+    "251 PDF p. 15: 4.4. Contrastive Analysis (12f7f8618e2bb106:p15:251:2e6a3c726c5e)": {
+      "section": "251",
+      "pdf_page": 15,
+      "printed_page": "15 of 20"
+    },
+    "252 PDF p. 15: 4.4. Contrastive Analysis (12f7f8618e2bb106:p15:252:38a0a991be25)": {
+      "section": "252",
+      "pdf_page": 15,
+      "printed_page": "15 of 20"
+    },
+    "253 PDF p. 16: 4.4. Contrastive Analysis (12f7f8618e2bb106:p16:253:87f65745c270)": {
+      "section": "253",
+      "pdf_page": 16,
+      "printed_page": "16 of 20"
+    },
+    "254 PDF p. 16: 4.4. Contrastive Analysis (12f7f8618e2bb106:p16:254:2ac539a36dbe)": {
+      "section": "254",
+      "pdf_page": 16,
+      "printed_page": "16 of 20"
+    },
+    "255 PDF p. 16: 4.4. Contrastive Analysis (12f7f8618e2bb106:p16:255:8e81d60488b0)": {
+      "section": "255",
+      "pdf_page": 16,
+      "printed_page": "16 of 20"
+    },
+    "256 PDF p. 16: 4.4. Contrastive Analysis (12f7f8618e2bb106:p16:256:7af7976fb7cf)": {
+      "section": "256",
+      "pdf_page": 16,
+      "printed_page": "16 of 20"
+    },
+    "257 PDF p. 16: 4.4. Contrastive Analysis (12f7f8618e2bb106:p16:257:eada4a0cfc3b)": {
+      "section": "257",
+      "pdf_page": 16,
+      "printed_page": "16 of 20"
+    },
+    "258 PDF p. 16: 4.4. Contrastive Analysis (12f7f8618e2bb106:p16:258:3916aa1d5d6b)": {
+      "section": "258",
+      "pdf_page": 16,
+      "printed_page": "16 of 20"
+    },
+    "259 PDF p. 16: 4.4. Contrastive Analysis (12f7f8618e2bb106:p16:259:f35a96976675)": {
+      "section": "259",
+      "pdf_page": 16,
+      "printed_page": "16 of 20"
+    },
+    "260 PDF p. 16: 4.4. Contrastive Analysis (12f7f8618e2bb106:p16:260:21d2a60cef1a)": {
+      "section": "260",
+      "pdf_page": 16,
+      "printed_page": "16 of 20"
+    },
+    "261 PDF p. 16: 4.4. Contrastive Analysis (12f7f8618e2bb106:p16:261:cdb8c74726f4)": {
+      "section": "261",
+      "pdf_page": 16,
+      "printed_page": "16 of 20"
+    },
+    "262 PDF p. 16: 4.4. Contrastive Analysis (12f7f8618e2bb106:p16:262:26cd771b1fe5)": {
+      "section": "262",
+      "pdf_page": 16,
+      "printed_page": "16 of 20"
+    },
+    "263 PDF p. 16: 4.4. Contrastive Analysis (12f7f8618e2bb106:p16:263:af79f2d80fa0)": {
+      "section": "263",
+      "pdf_page": 16,
+      "printed_page": "16 of 20"
+    },
+    "264 PDF p. 16: 4.4. Contrastive Analysis (12f7f8618e2bb106:p16:264:1cb7262601b4)": {
+      "section": "264",
+      "pdf_page": 16,
+      "printed_page": "16 of 20"
+    },
+    "265 PDF p. 16: 4.4. Contrastive Analysis (12f7f8618e2bb106:p16:265:76093aab0829)": {
+      "section": "265",
+      "pdf_page": 16,
+      "printed_page": "16 of 20"
+    },
+    "266 PDF p. 16: 4.4. Contrastive Analysis (12f7f8618e2bb106:p16:266:eada4a0cfc3b)": {
+      "section": "266",
+      "pdf_page": 16,
+      "printed_page": "16 of 20"
+    },
+    "267 PDF p. 16: 4.4. Contrastive Analysis (12f7f8618e2bb106:p16:267:3916aa1d5d6b)": {
+      "section": "267",
+      "pdf_page": 16,
+      "printed_page": "16 of 20"
+    },
+    "268 PDF p. 16: 4.4. Contrastive Analysis (12f7f8618e2bb106:p16:268:f35a96976675)": {
+      "section": "268",
+      "pdf_page": 16,
+      "printed_page": "16 of 20"
+    },
+    "269 PDF p. 16: 4.4. Contrastive Analysis (12f7f8618e2bb106:p16:269:9bd67dcee5d0)": {
+      "section": "269",
+      "pdf_page": 16,
+      "printed_page": "16 of 20"
+    },
+    "270 PDF p. 16: 4.4. Contrastive Analysis (12f7f8618e2bb106:p16:270:e23c05ae0588)": {
+      "section": "270",
+      "pdf_page": 16,
+      "printed_page": "16 of 20"
+    },
+    "271 PDF p. 16: 4.4. Contrastive Analysis (12f7f8618e2bb106:p16:271:f2fd9607734e)": {
+      "section": "271",
+      "pdf_page": 16,
+      "printed_page": "16 of 20"
+    },
+    "272 PDF p. 16: 4.4. Contrastive Analysis (12f7f8618e2bb106:p16:272:e6b13b6a0885)": {
+      "section": "272",
+      "pdf_page": 16,
+      "printed_page": "16 of 20"
+    },
+    "273 PDF p. 17: 4.4. Contrastive Analysis (12f7f8618e2bb106:p17:273:371161d8379e)": {
+      "section": "273",
+      "pdf_page": 17,
+      "printed_page": "17 of 20"
+    },
+    "274 PDF p. 17: 4.4. Contrastive Analysis (12f7f8618e2bb106:p17:274:243c7b9949ea)": {
+      "section": "274",
+      "pdf_page": 17,
+      "printed_page": "17 of 20"
+    },
+    "275 PDF p. 17: 5. Conclusions (12f7f8618e2bb106:p17:275:6f57a80e40ee)": {
+      "section": "275",
+      "pdf_page": 17,
+      "printed_page": "17 of 20"
+    },
+    "276 PDF p. 17: 5. Conclusions (12f7f8618e2bb106:p17:276:0b1ecea4d7d8)": {
+      "section": "276",
+      "pdf_page": 17,
+      "printed_page": "17 of 20"
+    },
+    "277 PDF p. 17: 5. Conclusions (12f7f8618e2bb106:p17:277:7815d742c999)": {
+      "section": "277",
+      "pdf_page": 17,
+      "printed_page": "17 of 20"
+    },
+    "278 PDF p. 17: 5. Conclusions (12f7f8618e2bb106:p17:278:d7cc664c72dd)": {
+      "section": "278",
+      "pdf_page": 17,
+      "printed_page": "17 of 20"
+    },
+    "279 PDF p. 17: 5. Conclusions (12f7f8618e2bb106:p17:279:0148a5d5fa3a)": {
+      "section": "279",
+      "pdf_page": 17,
+      "printed_page": "17 of 20"
+    },
+    "280 PDF p. 17: 5. Conclusions (12f7f8618e2bb106:p17:280:3d1f2cff3354)": {
+      "section": "280",
+      "pdf_page": 17,
+      "printed_page": "17 of 20"
+    },
+    "281 PDF p. 17: 5. Conclusions (12f7f8618e2bb106:p17:281:41f6e18ef2c0)": {
+      "section": "281",
+      "pdf_page": 17,
+      "printed_page": "17 of 20"
+    },
+    "282 PDF p. 17: 5. Conclusions (12f7f8618e2bb106:p17:282:9a472bd9eefc)": {
+      "section": "282",
+      "pdf_page": 17,
+      "printed_page": "17 of 20"
+    },
+    "283 PDF p. 17: 5. Conclusions (12f7f8618e2bb106:p17:283:243c7b9949ea)": {
+      "section": "283",
+      "pdf_page": 17,
+      "printed_page": "17 of 20"
+    },
+    "284 PDF p. 17: 5. Conclusions (12f7f8618e2bb106:p17:284:dbfa76a8d111)": {
+      "section": "284",
+      "pdf_page": 17,
+      "printed_page": "17 of 20"
+    },
+    "285 PDF p. 17: 5. Conclusions (12f7f8618e2bb106:p17:285:86323006f4d1)": {
+      "section": "285",
+      "pdf_page": 17,
+      "printed_page": "17 of 20"
+    },
+    "286 PDF p. 18: 5. Conclusions (12f7f8618e2bb106:p18:286:d8e5bb09954a)": {
+      "section": "286",
+      "pdf_page": 18,
+      "printed_page": "18 of 20"
+    }
+  },
+  "bibliography": {
+    "doi": "10.3390/s20226576",
+    "source_id": "sha256:12f7f8618e2bb106e420a73154a3b7a573b8c76040d9d5700a787b39ec6cf3ab",
+    "title": "An Integrated Deep Learning Method towards Fault Diagnosis of Hydraulic Axial Piston Pump",
+    "authors": [
+      "Shengnan Tang",
+      "Shouqi Yuan",
+      "Yong Zhu",
+      "Guangpeng Li"
+    ],
+    "year": 2020,
+    "publisher": "Not established",
+    "venue": "Sensors",
+    "license": "CC-BY-4.0",
+    "registry_endpoint": "",
+    "verified_at": "2026-12-22T07:17:37.594800+00:00",
+    "acceptance_policy": "local_research",
+    "verification_scope": "Audit core metadata matched to local PDF; license and registry not evaluated"
+  },
+  "modification_notice": "Front matter, reference section and trailing matter, repeated margins and extraction noise removed; whitespace/Unicode normalized; page-bounded chunks. Not technical approval.",
+  "content_type": "local_research_source_text"
+}

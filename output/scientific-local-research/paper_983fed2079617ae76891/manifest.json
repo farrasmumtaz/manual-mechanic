@@ -1,0 +1,2985 @@
+{
+  "slug": "paper_983fed2079617ae76891",
+  "title": "Intelligent Fault Diagnosis of Hydraulic System Based on Multiscale One-Dimensional Convolutional Neural Networks with Multiattention Mechanism",
+  "scope": "general",
+  "manufacturer": "Not applicable: scientific research, not manufacturer documentation",
+  "publisher": "MDPI",
+  "source_host": "doi.org (resolver; original download host not established)",
+  "document_number": "10.3390/s24227267",
+  "revision": "Not stated: source identified by DOI or SHA-256",
+  "url": "https://doi.org/10.3390/s24227267",
+  "source_sha256": "78ca293f813c1b067a326a39c7e4741f1ab8e608d4ab1ceeb480b6cfe9d22c34",
+  "rights_status": "local_research_unverified",
+  "applicability": [],
+  "bibliography": {
+    "doi": "10.3390/s24227267",
+    "source_id": "sha256:78ca293f813c1b067a326a39c7e4741f1ab8e608d4ab1ceeb480b6cfe9d22c34",
+    "title": "Intelligent Fault Diagnosis of Hydraulic System Based on Multiscale One-Dimensional Convolutional Neural Networks with Multiattention Mechanism",
+    "authors": [
+      "Jiacheng Sun",
+      "Hua Ding",
+      "Ning Li",
+      "Xiaochun Sun",
+      "Xiaoxin Dong"
+    ],
+    "year": 2024,
+    "publisher": "MDPI",
+    "venue": "Sensors",
+    "license": "CC-BY-4.0",
+    "registry_endpoint": "",
+    "verified_at": "2026-12-22T07:18:37.560367+00:00",
+    "acceptance_policy": "local_research",
+    "verification_scope": "Audit core metadata matched to local PDF; license and registry not evaluated"
+  },
+  "content_type": "local_research_source_text",
+  "modification_notice": "Front matter, reference section and trailing matter, repeated margins and extraction noise removed; whitespace/Unicode normalized; page-bounded chunks. Not technical approval.",
+  "sections": [
+    {
+      "section": "1",
+      "heading": "PDF p. 1: Abstract (78ca293f813c1b06:p1:1:94cc16918d6d)",
+      "pdf_page": 1,
+      "printed_page": "not detected; PDF p. 1",
+      "summary": "Abstract: Hydraulic systems are critical components of mechanical equipment, and effective fault diagnosis is essential for minimizing maintenance costs and enhancing system reliability. In practical applications, data from hydraulic systems are collected with varying sampling frequencies, coupled with complex interdependencies within the data, which poses challenges for existing fault diagnosis algorithms. To solve the above problems, this paper proposes an intelligent fault diagnosis of a hydraulic system based on a multiscale one-dimensional convolution neural network with a multiat- tention mechanism (MA-MS1DCNN). The proposed method first extracts features from multirate data samples using a parallel 1DCNN with different receptive fields. Next, a Hybrid Attention Module (HAM) is proposed, consisting of two submodules: the Correlation Attention Module (CAM) and the Importance Attention Module (IAM), which aim to meticulously and comprehensively model the complex relationships between channel features. Subsequently, to effectively utilize the feature information of different frequencies, the HAM is integrated into the 1DCNN to form the MA-MS1DCNN. Finally, the proposed method is evaluated and experimentally compared using the UCI hydraulic system dataset. The results demonstrate that, compared to existing methods such as Shapelet, MCIFM, and CNNs, the proposed method shows superior diagnostic performance."
+    },
+    {
+      "section": "2",
+      "heading": "PDF p. 1: Abstract (78ca293f813c1b06:p1:2:8cef98a11b63)",
+      "pdf_page": 1,
+      "printed_page": "not detected; PDF p. 1",
+      "summary": "Keywords: channel attention mechanism; convolutional neural network; fault diagnosis; hydraulic system; multirate data samples"
+    },
+    {
+      "section": "3",
+      "heading": "PDF p. 1: 1. Introduction (78ca293f813c1b06:p1:3:750a5bdc7d66)",
+      "pdf_page": 1,
+      "printed_page": "not detected; PDF p. 1",
+      "summary": "1. Introduction The hydraulic system is an efficient transmission device based on fluid mechanics, ca- pable of precise control and powerful output. It has found widespread application in fields such as energy, transportation, and advanced manufacturing. However, hydraulic systems frequently experience failures because of the harsh environments and complex working conditions. If faults in the hydraulic system are not detected and repaired in a timely man- ner, they may further deteriorate, significantly impacting productivity and endangering production safety [1,2]. Thus, the study of fault diagnosis techniques for hydraulic systems is crucial in terms of enhancing the safety and reliability of mechanical equipment. With the rapid development of sensor and data transmission technologies, shallow machine learning-based fault diagnosis methods that utilize large amounts of operational data have received increasing attention. For example, Guo et al. [ 3] proposed a method for identifying the health state of hydraulic systems based on integrated support vector machine. Lei et al. [4] combined principal component analysis (PCA) with extreme gradient boosting (XGBoost) algorithms to enhance the accuracy of fault diagnosis for hydraulic reversing valves. Joo et al. [ 5] used the Shapelet transform algorithm to achieve fault Sensors 2024, 24, 7267. https://doi.org/10.3390/s24227267 https://www.mdpi.com/journal/sensors"
+    },
+    {
+      "section": "4",
+      "heading": "PDF p. 2: 1. Introduction (78ca293f813c1b06:p2:4:9c95a6eb6edc)",
+      "pdf_page": 2,
+      "printed_page": "2 of 19",
+      "summary": "classification for temporal samples of hydraulic systems. Helwig et al. [6] employed linear discriminant analysis (LDA) to project time-domain and frequency-domain features into a lower-dimensional discriminant space for the predictive maintenance of hydraulic systems. Although fault diagnosis methods based on shallow machine learning have achieved signif- icant results, they are unable to extract features on their own and require manually designed feature extraction algorithms [7]. In addition, shallow machine learning algorithms have limited expressive power to effectively handle complex operating conditions. As an important branch of machine learning, deep learning methods have been widely used for various tasks, including image recognition [8], object detection [9], and machine translation [10]. The core of deep learning is feature learning. With the powerful modeling ability of deep networks, deep learning can automatically learn complex fault features from data, thus overcoming the shortcomings of shallow machine learning. In recent years, deep learning has gained more and more attention in the field of fault diagnosis [11–13]. For example, Wang et al. [14] combined the sliding window spectrum feature with a deep confidence network to realize the fault diagnosis of a hydraulic system. Tang et al. [ 15] utilized continuous wavelet transform to convert a one-dimensional (1D) pressure signal"
+    },
+    {
+      "section": "5",
+      "heading": "PDF p. 2: 1. Introduction (78ca293f813c1b06:p2:5:a77432984aae)",
+      "pdf_page": 2,
+      "printed_page": "2 of 19",
+      "summary": "into a two-dimensional image, which was then input to a 2DCNN for the fault diagnosis of a hydraulic pump. Ji et al. [ 16] used the Dempster–Shafer theory to integrate the results of the LSTM, CNN, and RF algorithms to improve the diagnostic accuracy of an electromagnetic directional valve. Mallak et al. [17] proposed a structure that combines the LSTM autoencoder and deep learning to realize a fault monitoring and diagnostic method for a hydraulic system in stages. Deep learning algorithms based on a single signal have realized considerable progress in the field of fault diagnosis; however, they are limited to processing the data of a single sensor, which may result in extracted features that lack diversity or comprehensiveness. Compared to single-sensor data, multisource data can provide more comprehensive information. Fault diagnosis methods based on multisource data will be the trend of the future. Shao et al. [ 18] proposed a stackable wavelet autoencoder structure with a Morlet wavelet function, which fuses noisy data with vibration data and improves fault diagnostic accuracy. Jing et al. [19] proposed a data fusion method based on a deep CNN that can fuse information from multiple sensors (vibration, noise, and current) adaptively. Wang et al. [20] proposed a method to convert vibration signals from multiple sensors into color images, and Huang et al. [21] designed a multirate data fusion CNN to address the"
+    },
+    {
+      "section": "6",
+      "heading": "PDF p. 2: 1. Introduction (78ca293f813c1b06:p2:6:703c2f280b29)",
+      "pdf_page": 2,
+      "printed_page": "2 of 19",
+      "summary": "problem where sensors have different sampling rates, and this method achieved fusion of multisource data at the feature level. Wang et al. [22] proposed a heterogeneous ensemble deep neural network (HEDNN) method based on a bagging strategy, which can synthesize the deep features of multisource data to improve the diagnostic accuracy. Buabeng et al. [23] fused flow, pressure, and power data using a systematic combination of hybrid clustering (CLUST) and an optimized multilayer perceptron neural network with unsupervised and supervised learning based on the grey wolf algorithm (GWO-MLP). The attention mechanism can dynamically adjust focus on different data sources, enhancing the model’s ability to effectively utilize multisource information. Previous studies have designed various attention mechanisms [ 24–27] and successfully applied them in the fault diagnosis field. For example, Si et al. [ 28] introduces the self-attention mechanism into LSTM to achieve high diagnostic accuracy even under variable load and strong noise conditions. Yang et al. [ 29] presents an attention-parallel multisource data fusion residual network to solve the problems of high similarity of the fault features of different power components cascaded in H-bridge inverters. Song et al. [ 30] embedded a Convolutional Block Attention Module into a convolutional layer to enhance feature mapping, and good diagnostic results were obtained on limited datasets. Miao et al. [31]"
+    },
+    {
+      "section": "7",
+      "heading": "PDF p. 2: 1. Introduction (78ca293f813c1b06:p2:7:14134173fae1)",
+      "pdf_page": 2,
+      "printed_page": "2 of 19",
+      "summary": "proposed an interactive channel attention mechanism to help the fault diagnosis model capture important information from both global and local channels. Fan et al. [32] proposed a multiattention feature fusion network to further enhance the optimization of features by the attention mechanism. Attention mechanisms can enhance the representation of feature"
+    },
+    {
+      "section": "8",
+      "heading": "PDF p. 3: 1. Introduction (78ca293f813c1b06:p3:8:02cce94a4e11)",
+      "pdf_page": 3,
+      "printed_page": "3 of 19",
+      "summary": "information. However, the aforementioned studies merely address the implementation of a single attention mechanism and fail to examine the interactions among various types and scales of attention. Multiattention mechanisms can facilitate the creation of a more refined feature map, which warrants further investigation. To solve these problems, this study proposes a multiscale 1DCNN with multiattention mechanism for hydraulic system fault diagnosis. The proposed method uses multiple convolutional layers of different scales to extract fault features in sensors with different sampling frequencies. Then, the HAM is employed to enhance the expression of related features. The primary contributions of this study are summarized as follows. (1) The proposed MA-MS1DCNN can extract deep features from time-series data of varying lengths, enabling end-to-end fault diagnosis. To the best of our knowledge, this is the first application of a multiattention-based multiscale 1DCNN in the fault diagnosis of hydraulic systems. (2) Two channel attention submodules that focus on different channel information, i.e., the IAM and CAM, are proposed. Further, the HAM is proposed by combining the submodules efficiently using residual connection. The HAM allows the adaptive optimization of features from both importance and relevance perspectives. (3) Based on a multiscale 1DCNN, this paper designs ablation and arrangement experi-"
+    },
+    {
+      "section": "9",
+      "heading": "PDF p. 3: 1. Introduction (78ca293f813c1b06:p3:9:0534de8f6322)",
+      "pdf_page": 3,
+      "printed_page": "3 of 19",
+      "summary": "ments for attention mechanisms, demonstrating that the interaction between different attention mechanisms can effectively improve the accuracy of fault diagnosis. Further- more, compared to current mainstream methods for hydraulic system fault diagnosis, the proposed approach exhibits stronger diagnostic performance."
+    },
+    {
+      "section": "10",
+      "heading": "PDF p. 3: 2. Theoretical Background (78ca293f813c1b06:p3:10:a5b5f2f0c3cf)",
+      "pdf_page": 3,
+      "printed_page": "3 of 19",
+      "summary": "2. Theoretical Background 2.1. 1DCNN A 1DCNN is a deep learning model that specializes in processing one-dimensional data (e.g., time-series and text). Similar to traditional convolutional neural networks (CNNs), 1DCNNs extract features through convolutional layers. The operation process of the convolutional layer can be expressed as follows: xl"
+    },
+    {
+      "section": "11",
+      "heading": "PDF p. 3: 2. Theoretical Background (78ca293f813c1b06:p3:11:da0df78aeb8b)",
+      "pdf_page": 3,
+      "printed_page": "3 of 19",
+      "summary": "j = f (∑"
+    },
+    {
+      "section": "12",
+      "heading": "PDF p. 3: 2. Theoretical Background (78ca293f813c1b06:p3:12:a4e77779567c)",
+      "pdf_page": 3,
+      "printed_page": "3 of 19",
+      "summary": "i xl−1"
+    },
+    {
+      "section": "13",
+      "heading": "PDF p. 3: 2. Theoretical Background (78ca293f813c1b06:p3:13:3234b9b3b441)",
+      "pdf_page": 3,
+      "printed_page": "3 of 19",
+      "summary": "i × ωl"
+    },
+    {
+      "section": "14",
+      "heading": "PDF p. 3: 2. Theoretical Background (78ca293f813c1b06:p3:14:a8b3c8535072)",
+      "pdf_page": 3,
+      "printed_page": "3 of 19",
+      "summary": "ij + bl j) (1) where xl j is the j-th output feature of the l-th layer, and xl−1 i is the i-th input feature of the"
+    },
+    {
+      "section": "15",
+      "heading": "PDF p. 3: 2. Theoretical Background (78ca293f813c1b06:p3:15:02b03d8d46c0)",
+      "pdf_page": 3,
+      "printed_page": "3 of 19",
+      "summary": "(l − 1)-th layer. f is the activation function, ωl"
+    },
+    {
+      "section": "16",
+      "heading": "PDF p. 3: 2. Theoretical Background (78ca293f813c1b06:p3:16:f4bc82bd3bb2)",
+      "pdf_page": 3,
+      "printed_page": "3 of 19",
+      "summary": "ij denotes the convolution kernel filter that connects the i-th input features and the j-th output feature map, and bl j is the j-th bias of the l-th layer."
+    },
+    {
+      "section": "17",
+      "heading": "PDF p. 3: 2.2. Residual Connection (78ca293f813c1b06:p3:17:5fce41d30ad1)",
+      "pdf_page": 3,
+      "printed_page": "3 of 19",
+      "summary": "2.2. Residual Connection To address the problem of network degradation due to increasing network depth, He et al. [33] proposed a residual network. A residual network introduces shortcut connec- tions by adding the input directly to the output of each residual block, thereby facilitating cross-layer information propagation. The architectures of the residual block are shown in"
+    },
+    {
+      "section": "18",
+      "heading": "PDF p. 3: 2.2. Residual Connection (78ca293f813c1b06:p3:18:c1f4ad59adc4)",
+      "pdf_page": 3,
+      "printed_page": "3 of 19",
+      "summary": "Figure 1."
+    },
+    {
+      "section": "19",
+      "heading": "PDF p. 3: 2.2. Residual Connection (78ca293f813c1b06:p3:19:9f327f4de319)",
+      "pdf_page": 3,
+      "printed_page": "3 of 19",
+      "summary": "When the input x has the same dimension as output y, the output of the residual block is given as follows:"
+    },
+    {
+      "section": "20",
+      "heading": "PDF p. 3: 2.2. Residual Connection (78ca293f813c1b06:p3:20:b91ad8bce82c)",
+      "pdf_page": 3,
+      "printed_page": "3 of 19",
+      "summary": "y = f (w, x) +x (2)"
+    },
+    {
+      "section": "21",
+      "heading": "PDF p. 3: 2.2. Residual Connection (78ca293f813c1b06:p3:21:505c5e9d73df)",
+      "pdf_page": 3,
+      "printed_page": "3 of 19",
+      "summary": "where f (w, x) represents the residual mapping to be fitted by the residual block. When the inputs x and y have different dimensions, a linear mapping must be added to the residual block to match the dimensions. The residual block output is expressed as follows:"
+    },
+    {
+      "section": "22",
+      "heading": "PDF p. 3: 2.2. Residual Connection (78ca293f813c1b06:p3:22:97e0652af155)",
+      "pdf_page": 3,
+      "printed_page": "3 of 19",
+      "summary": "y = f (w, x) +wx (3)"
+    },
+    {
+      "section": "23",
+      "heading": "PDF p. 4: 2.2. Residual Connection (78ca293f813c1b06:p4:23:a7530d5a389a)",
+      "pdf_page": 4,
+      "printed_page": "4 of 19",
+      "summary": "where f (w, x) represents the residual mapping to be fitted by the residual block, and w represents the linear mapping. Shortcut connections provide an additional path for information transfer by adding the input signal to the output signal that has undergone multilayer transformation, thereby effectively mitigating the issue of information fading in deep networks."
+    },
+    {
+      "section": "24",
+      "heading": "PDF p. 4: 2.2. Residual Connection (78ca293f813c1b06:p4:24:e94ad1f0e050)",
+      "pdf_page": 4,
+      "printed_page": "4 of 19",
+      "summary": "Sensors 2024, 24, x FOR PEER REVIEW 4 of 20"
+    },
+    {
+      "section": "25",
+      "heading": "PDF p. 4: 2.2. Residual Connection (78ca293f813c1b06:p4:25:fcf70bf15370)",
+      "pdf_page": 4,
+      "printed_page": "4 of 19",
+      "summary": "the residual block to match the dimensions. The residual block output is expressed as fol- lows:"
+    },
+    {
+      "section": "26",
+      "heading": "PDF p. 4: 2.2. Residual Connection (78ca293f813c1b06:p4:26:594ef1b37342)",
+      "pdf_page": 4,
+      "printed_page": "4 of 19",
+      "summary": "( , )y f w x wx=+"
+    },
+    {
+      "section": "27",
+      "heading": "PDF p. 4: 2.2. Residual Connection (78ca293f813c1b06:p4:27:7c088b292989)",
+      "pdf_page": 4,
+      "printed_page": "4 of 19",
+      "summary": "(3) where ( , )f w x represents the residual mapping to be fitted by the residual block, and w represents the linear mapping. Shortcut connections provide an additional path for information transfer by adding the input signal to the output signal that has undergone multilayer transformation, thereby effectively mitigating the issue of information fading in deep networks."
+    },
+    {
+      "section": "28",
+      "heading": "PDF p. 4: 2.2. Residual Connection (78ca293f813c1b06:p4:28:bdd8a9bab505)",
+      "pdf_page": 4,
+      "printed_page": "4 of 19",
+      "summary": "Figure 1. Architecture of (a) residual block without linear mapping and (b) residual block with lin-"
+    },
+    {
+      "section": "29",
+      "heading": "PDF p. 4: 2.2. Residual Connection (78ca293f813c1b06:p4:29:ea91b939388c)",
+      "pdf_page": 4,
+      "printed_page": "4 of 19",
+      "summary": "ear mapping."
+    },
+    {
+      "section": "30",
+      "heading": "PDF p. 4: 2.3. Squeeze-And-Excitation Networks (78ca293f813c1b06:p4:30:8b6227bde5d8)",
+      "pdf_page": 4,
+      "printed_page": "4 of 19",
+      "summary": "2.3. Squeeze-And-Excitation Networks Squeeze-and-Excitation Networks (SENet) are one of the most classical attention mechanisms and consists of two parts, Squeeze and Excitation. The Squeeze part com- presses the features using a global average pool (GAP) to obtain statistical features , S , for each channel. The Excitation part excites the statistical features through a fully con- nected network to produce a set of weight coefficients, E . The structure is shown in Fig- ure 2. The formulas of the above processes are as follows: 11 1( ) ( , ) HW sq ij"
+    },
+    {
+      "section": "31",
+      "heading": "PDF p. 4: 2.3. Squeeze-And-Excitation Networks (78ca293f813c1b06:p4:31:6998ffd9f938)",
+      "pdf_page": 4,
+      "printed_page": "4 of 19",
+      "summary": "S F X x i j HW =="
+    },
+    {
+      "section": "32",
+      "heading": "PDF p. 4: 2.3. Squeeze-And-Excitation Networks (78ca293f813c1b06:p4:32:b69e6eb493e3)",
+      "pdf_page": 4,
+      "printed_page": "4 of 19",
+      "summary": "==  "
+    },
+    {
+      "section": "33",
+      "heading": "PDF p. 4: 2.3. Squeeze-And-Excitation Networks (78ca293f813c1b06:p4:33:cbe3b52ccdb4)",
+      "pdf_page": 4,
+      "printed_page": "4 of 19",
+      "summary": "(4)"
+    },
+    {
+      "section": "34",
+      "heading": "PDF p. 4: 2.3. Squeeze-And-Excitation Networks (78ca293f813c1b06:p4:34:4de84db4baed)",
+      "pdf_page": 4,
+      "printed_page": "4 of 19",
+      "summary": "21( ) ( ( ( )))exE F S W W S=="
+    },
+    {
+      "section": "35",
+      "heading": "PDF p. 4: 2.3. Squeeze-And-Excitation Networks (78ca293f813c1b06:p4:35:97ce6126f9ba)",
+      "pdf_page": 4,
+      "printed_page": "4 of 19",
+      "summary": "(5)"
+    },
+    {
+      "section": "36",
+      "heading": "PDF p. 4: 2.3. Squeeze-And-Excitation Networks (78ca293f813c1b06:p4:36:5d568056bf38)",
+      "pdf_page": 4,
+      "printed_page": "4 of 19",
+      "summary": "'X X E="
+    },
+    {
+      "section": "37",
+      "heading": "PDF p. 4: 2.3. Squeeze-And-Excitation Networks (78ca293f813c1b06:p4:37:8d8feaf7780d)",
+      "pdf_page": 4,
+      "printed_page": "4 of 19",
+      "summary": "(6)"
+    },
+    {
+      "section": "38",
+      "heading": "PDF p. 4: 2.3. Squeeze-And-Excitation Networks (78ca293f813c1b06:p4:38:dfa0cb8c3672)",
+      "pdf_page": 4,
+      "printed_page": "4 of 19",
+      "summary": "Figure 2. Structure of Squeeze-and-Excitation Networks."
+    },
+    {
+      "section": "39",
+      "heading": "PDF p. 4: 2.4. Efficient Channel Attention Network (78ca293f813c1b06:p4:39:4bb37f63c8bd)",
+      "pdf_page": 4,
+      "printed_page": "4 of 19",
+      "summary": "2.4. Efficient Channel Attention Network An Efficient Channel Attention Network (ECA-Net) uses convolution to mine the"
+    },
+    {
+      "section": "40",
+      "heading": "PDF p. 4: 2.4. Efficient Channel Attention Network (78ca293f813c1b06:p4:40:e35b85630aa7)",
+      "pdf_page": 4,
+      "printed_page": "4 of 19",
+      "summary": "correlation between channels, and its structure is shown in Figure 3. The straight lines in"
+    },
+    {
+      "section": "41",
+      "heading": "PDF p. 4: 2.4. Efficient Channel Attention Network (78ca293f813c1b06:p4:41:efff9edad28b)",
+      "pdf_page": 4,
+      "printed_page": "4 of 19",
+      "summary": "Figure 1. Architecture of (a) residual block without linear mapping and ( b) residual block with"
+    },
+    {
+      "section": "42",
+      "heading": "PDF p. 4: 2.4. Efficient Channel Attention Network (78ca293f813c1b06:p4:42:7e4f152b1f0d)",
+      "pdf_page": 4,
+      "printed_page": "4 of 19",
+      "summary": "linear mapping."
+    },
+    {
+      "section": "43",
+      "heading": "PDF p. 4: 2.3. Squeeze-and-Excitation Networks (78ca293f813c1b06:p4:43:0068b8513300)",
+      "pdf_page": 4,
+      "printed_page": "4 of 19",
+      "summary": "2.3. Squeeze-and-Excitation Networks Squeeze-and-Excitation Networks (SENet) are one of the most classical attention mech- anisms and consists of two parts, Squeeze and Excitation. The Squeeze part compresses the features using a global average pool (GAP) to obtain statistical features, S, for each channel. The Excitation part excites the statistical features through a fully connected network to"
+    },
+    {
+      "section": "44",
+      "heading": "PDF p. 4: 2.3. Squeeze-and-Excitation Networks (78ca293f813c1b06:p4:44:627bcba2ad3b)",
+      "pdf_page": 4,
+      "printed_page": "4 of 19",
+      "summary": "produce a set of weight coefficients, E. The structure is shown in Figure 2. The formulas of"
+    },
+    {
+      "section": "45",
+      "heading": "PDF p. 4: 2.3. Squeeze-and-Excitation Networks (78ca293f813c1b06:p4:45:3556d07b5f6c)",
+      "pdf_page": 4,
+      "printed_page": "4 of 19",
+      "summary": "the above processes are as follows:"
+    },
+    {
+      "section": "46",
+      "heading": "PDF p. 4: 2.3. Squeeze-and-Excitation Networks (78ca293f813c1b06:p4:46:95340dfc6648)",
+      "pdf_page": 4,
+      "printed_page": "4 of 19",
+      "summary": "S = Fsq(X) = 1"
+    },
+    {
+      "section": "47",
+      "heading": "PDF p. 4: 2.3. Squeeze-and-Excitation Networks (78ca293f813c1b06:p4:47:34a4bb05d0cf)",
+      "pdf_page": 4,
+      "printed_page": "4 of 19",
+      "summary": "H × W H"
+    },
+    {
+      "section": "48",
+      "heading": "PDF p. 4: 2.3. Squeeze-and-Excitation Networks (78ca293f813c1b06:p4:48:be27c7179a61)",
+      "pdf_page": 4,
+      "printed_page": "4 of 19",
+      "summary": "∑"
+    },
+    {
+      "section": "49",
+      "heading": "PDF p. 4: 2.3. Squeeze-and-Excitation Networks (78ca293f813c1b06:p4:49:3762bf925b6f)",
+      "pdf_page": 4,
+      "printed_page": "4 of 19",
+      "summary": "i=1"
+    },
+    {
+      "section": "50",
+      "heading": "PDF p. 4: 2.3. Squeeze-and-Excitation Networks (78ca293f813c1b06:p4:50:fcb5f40df9be)",
+      "pdf_page": 4,
+      "printed_page": "4 of 19",
+      "summary": "W"
+    },
+    {
+      "section": "51",
+      "heading": "PDF p. 4: 2.3. Squeeze-and-Excitation Networks (78ca293f813c1b06:p4:51:be27c7179a61)",
+      "pdf_page": 4,
+      "printed_page": "4 of 19",
+      "summary": "∑"
+    },
+    {
+      "section": "52",
+      "heading": "PDF p. 4: 2.3. Squeeze-and-Excitation Networks (78ca293f813c1b06:p4:52:b2783091a3e9)",
+      "pdf_page": 4,
+      "printed_page": "4 of 19",
+      "summary": "j=1"
+    },
+    {
+      "section": "53",
+      "heading": "PDF p. 4: 2.3. Squeeze-and-Excitation Networks (78ca293f813c1b06:p4:53:e04c6aad08ac)",
+      "pdf_page": 4,
+      "printed_page": "4 of 19",
+      "summary": "x(i, j) (4)"
+    },
+    {
+      "section": "54",
+      "heading": "PDF p. 4: 2.3. Squeeze-and-Excitation Networks (78ca293f813c1b06:p4:54:fe615e5789bc)",
+      "pdf_page": 4,
+      "printed_page": "4 of 19",
+      "summary": "E = Fex (S) =σ(W2(δ(W1S))) (5)"
+    },
+    {
+      "section": "55",
+      "heading": "PDF p. 4: 2.3. Squeeze-and-Excitation Networks (78ca293f813c1b06:p4:55:fde6e3f4a593)",
+      "pdf_page": 4,
+      "printed_page": "4 of 19",
+      "summary": "X′ = X ⊗ E (6)"
+    },
+    {
+      "section": "56",
+      "heading": "PDF p. 4: 2.3. Squeeze-and-Excitation Networks (78ca293f813c1b06:p4:56:e94ad1f0e050)",
+      "pdf_page": 4,
+      "printed_page": "4 of 19",
+      "summary": "Sensors 2024, 24, x FOR PEER REVIEW 4 of 20"
+    },
+    {
+      "section": "57",
+      "heading": "PDF p. 4: 2.3. Squeeze-and-Excitation Networks (78ca293f813c1b06:p4:57:fcf70bf15370)",
+      "pdf_page": 4,
+      "printed_page": "4 of 19",
+      "summary": "the residual block to match the dimensions. The residual block output is expressed as fol- lows:"
+    },
+    {
+      "section": "58",
+      "heading": "PDF p. 4: 2.3. Squeeze-and-Excitation Networks (78ca293f813c1b06:p4:58:594ef1b37342)",
+      "pdf_page": 4,
+      "printed_page": "4 of 19",
+      "summary": "( , )y f w x wx=+"
+    },
+    {
+      "section": "59",
+      "heading": "PDF p. 4: 2.3. Squeeze-and-Excitation Networks (78ca293f813c1b06:p4:59:7c088b292989)",
+      "pdf_page": 4,
+      "printed_page": "4 of 19",
+      "summary": "(3) where ( , )f w x represents the residual mapping to be fitted by the residual block, and w represents the linear mapping. Shortcut connections provide an additional path for information transfer by adding the input signal to the output signal that has undergone multilayer transformation, thereby effectively mitigating the issue of information fading in deep networks."
+    },
+    {
+      "section": "60",
+      "heading": "PDF p. 4: 2.3. Squeeze-and-Excitation Networks (78ca293f813c1b06:p4:60:bdd8a9bab505)",
+      "pdf_page": 4,
+      "printed_page": "4 of 19",
+      "summary": "Figure 1. Architecture of (a) residual block without linear mapping and (b) residual block with lin-"
+    },
+    {
+      "section": "61",
+      "heading": "PDF p. 4: 2.3. Squeeze-and-Excitation Networks (78ca293f813c1b06:p4:61:ea91b939388c)",
+      "pdf_page": 4,
+      "printed_page": "4 of 19",
+      "summary": "ear mapping."
+    },
+    {
+      "section": "62",
+      "heading": "PDF p. 4: 2.3. Squeeze-And-Excitation Networks (78ca293f813c1b06:p4:62:8b6227bde5d8)",
+      "pdf_page": 4,
+      "printed_page": "4 of 19",
+      "summary": "2.3. Squeeze-And-Excitation Networks Squeeze-and-Excitation Networks (SENet) are one of the most classical attention mechanisms and consists of two parts, Squeeze and Excitation. The Squeeze part com- presses the features using a global average pool (GAP) to obtain statistical features , S , for each channel. The Excitation part excites the statistical features through a fully con- nected network to produce a set of weight coefficients, E . The structure is shown in Fig- ure 2. The formulas of the above processes are as follows: 11 1( ) ( , ) HW sq ij"
+    },
+    {
+      "section": "63",
+      "heading": "PDF p. 4: 2.3. Squeeze-And-Excitation Networks (78ca293f813c1b06:p4:63:6998ffd9f938)",
+      "pdf_page": 4,
+      "printed_page": "4 of 19",
+      "summary": "S F X x i j HW =="
+    },
+    {
+      "section": "64",
+      "heading": "PDF p. 4: 2.3. Squeeze-And-Excitation Networks (78ca293f813c1b06:p4:64:b69e6eb493e3)",
+      "pdf_page": 4,
+      "printed_page": "4 of 19",
+      "summary": "==  "
+    },
+    {
+      "section": "65",
+      "heading": "PDF p. 4: 2.3. Squeeze-And-Excitation Networks (78ca293f813c1b06:p4:65:cbe3b52ccdb4)",
+      "pdf_page": 4,
+      "printed_page": "4 of 19",
+      "summary": "(4)"
+    },
+    {
+      "section": "66",
+      "heading": "PDF p. 4: 2.3. Squeeze-And-Excitation Networks (78ca293f813c1b06:p4:66:4de84db4baed)",
+      "pdf_page": 4,
+      "printed_page": "4 of 19",
+      "summary": "21( ) ( ( ( )))exE F S W W S=="
+    },
+    {
+      "section": "67",
+      "heading": "PDF p. 4: 2.3. Squeeze-And-Excitation Networks (78ca293f813c1b06:p4:67:97ce6126f9ba)",
+      "pdf_page": 4,
+      "printed_page": "4 of 19",
+      "summary": "(5)"
+    },
+    {
+      "section": "68",
+      "heading": "PDF p. 4: 2.3. Squeeze-And-Excitation Networks (78ca293f813c1b06:p4:68:5d568056bf38)",
+      "pdf_page": 4,
+      "printed_page": "4 of 19",
+      "summary": "'X X E="
+    },
+    {
+      "section": "69",
+      "heading": "PDF p. 4: 2.3. Squeeze-And-Excitation Networks (78ca293f813c1b06:p4:69:8d8feaf7780d)",
+      "pdf_page": 4,
+      "printed_page": "4 of 19",
+      "summary": "(6)"
+    },
+    {
+      "section": "70",
+      "heading": "PDF p. 4: 2.3. Squeeze-And-Excitation Networks (78ca293f813c1b06:p4:70:dfa0cb8c3672)",
+      "pdf_page": 4,
+      "printed_page": "4 of 19",
+      "summary": "Figure 2. Structure of Squeeze-and-Excitation Networks."
+    },
+    {
+      "section": "71",
+      "heading": "PDF p. 4: 2.4. Efficient Channel Attention Network (78ca293f813c1b06:p4:71:4bb37f63c8bd)",
+      "pdf_page": 4,
+      "printed_page": "4 of 19",
+      "summary": "2.4. Efficient Channel Attention Network An Efficient Channel Attention Network (ECA-Net) uses convolution to mine the"
+    },
+    {
+      "section": "72",
+      "heading": "PDF p. 4: 2.4. Efficient Channel Attention Network (78ca293f813c1b06:p4:72:e35b85630aa7)",
+      "pdf_page": 4,
+      "printed_page": "4 of 19",
+      "summary": "correlation between channels, and its structure is shown in Figure 3. The straight lines in"
+    },
+    {
+      "section": "73",
+      "heading": "PDF p. 4: 2.4. Efficient Channel Attention Network (78ca293f813c1b06:p4:73:dfa0cb8c3672)",
+      "pdf_page": 4,
+      "printed_page": "4 of 19",
+      "summary": "Figure 2. Structure of Squeeze-and-Excitation Networks."
+    },
+    {
+      "section": "74",
+      "heading": "PDF p. 4: 2.4. Efficient Channel Attention Network (78ca293f813c1b06:p4:74:4bb37f63c8bd)",
+      "pdf_page": 4,
+      "printed_page": "4 of 19",
+      "summary": "2.4. Efficient Channel Attention Network An Efficient Channel Attention Network (ECA-Net) uses convolution to mine the"
+    },
+    {
+      "section": "75",
+      "heading": "PDF p. 4: 2.4. Efficient Channel Attention Network (78ca293f813c1b06:p4:75:e35b85630aa7)",
+      "pdf_page": 4,
+      "printed_page": "4 of 19",
+      "summary": "correlation between channels, and its structure is shown in Figure 3. The straight lines in"
+    },
+    {
+      "section": "76",
+      "heading": "PDF p. 4: 2.4. Efficient Channel Attention Network (78ca293f813c1b06:p4:76:945e72adb88b)",
+      "pdf_page": 4,
+      "printed_page": "4 of 19",
+      "summary": "the figure represent convolution operations, and the different colors represent different parameters of the convolution layer. First, the ECA-Net uses a global average pooling layer to compress the input feature map to obtain a 1D feature map containing global information. Then, convolution is employed to capture local cross-channel correlation after"
+    },
+    {
+      "section": "77",
+      "heading": "PDF p. 5: 2.4. Efficient Channel Attention Network (78ca293f813c1b06:p5:77:244c0aaa3a9d)",
+      "pdf_page": 5,
+      "printed_page": "5 of 19",
+      "summary": "reshaping the 1D feature map. Finally, the Sigmoid function is employed to generate the channel weights. The implementation process of ECANet is expressed as follows:"
+    },
+    {
+      "section": "78",
+      "heading": "PDF p. 5: 2.4. Efficient Channel Attention Network (78ca293f813c1b06:p5:78:8ea110118b4d)",
+      "pdf_page": 5,
+      "printed_page": "5 of 19",
+      "summary": "eX = X ⊗ σ(F1"
+    },
+    {
+      "section": "79",
+      "heading": "PDF p. 5: 2.4. Efficient Channel Attention Network (78ca293f813c1b06:p5:79:dbcab7bbf0dd)",
+      "pdf_page": 5,
+      "printed_page": "5 of 19",
+      "summary": "K(RS(Fgap (X)))) (7)"
+    },
+    {
+      "section": "80",
+      "heading": "PDF p. 5: 2.4. Efficient Channel Attention Network (78ca293f813c1b06:p5:80:cfe67d9cafdb)",
+      "pdf_page": 5,
+      "printed_page": "5 of 19",
+      "summary": "where X is the input feature map, σ is the Sigmoid function, F1"
+    },
+    {
+      "section": "81",
+      "heading": "PDF p. 5: 2.4. Efficient Channel Attention Network (78ca293f813c1b06:p5:81:74edbc8add6f)",
+      "pdf_page": 5,
+      "printed_page": "5 of 19",
+      "summary": "K is the convolution layer with a kernel size of K and kernel number of 1, RS represents the reshaping operation, eX is the output feature map, and Fgap represents the global average pooling operation."
+    },
+    {
+      "section": "82",
+      "heading": "PDF p. 5: 2.4. Efficient Channel Attention Network (78ca293f813c1b06:p5:82:220f6b47a330)",
+      "pdf_page": 5,
+      "printed_page": "5 of 19",
+      "summary": "Sensors 2024, 24, x FOR PEER REVIEW 5 of 20"
+    },
+    {
+      "section": "83",
+      "heading": "PDF p. 5: 2.4. Efficient Channel Attention Network (78ca293f813c1b06:p5:83:5ebefa9caf53)",
+      "pdf_page": 5,
+      "printed_page": "5 of 19",
+      "summary": "the figure represent convolution operations, and the different colors represent different parameters of the convolution layer. First, the ECA -Net uses a global average pooling layer to compress the input feature map to obtain a 1D feature map containing global information. Then, convolution is employed to capture local cross-channel correlation af- ter reshaping the 1D feature map. Finally, the Sigmoid function is employed to generate the channel weights. The implementation process of ECANet is expressed as follows:"
+    },
+    {
+      "section": "84",
+      "heading": "PDF p. 5: 2.4. Efficient Channel Attention Network (78ca293f813c1b06:p5:84:a48b19dd1d3c)",
+      "pdf_page": 5,
+      "printed_page": "5 of 19",
+      "summary": "1( ( ( ( ))))K gapX X F RS F X="
+    },
+    {
+      "section": "85",
+      "heading": "PDF p. 5: 2.4. Efficient Channel Attention Network (78ca293f813c1b06:p5:85:5dd255db1d7c)",
+      "pdf_page": 5,
+      "printed_page": "5 of 19",
+      "summary": "(7) where X is the input feature map,  is the Sigmoid function, 1 KF is the convolution layer with a kernel size of K and kernel number of 1, RS represents the reshaping oper- ation, X is the output feature map, and gapF represents the global average pooling op- eration."
+    },
+    {
+      "section": "86",
+      "heading": "PDF p. 5: 2.4. Efficient Channel Attention Network (78ca293f813c1b06:p5:86:c7aa55c48609)",
+      "pdf_page": 5,
+      "printed_page": "5 of 19",
+      "summary": "Figure 3. Structure of Efficient Channel Attention Network."
+    },
+    {
+      "section": "87",
+      "heading": "PDF p. 5: 2.5. Selective Kernel Networks (78ca293f813c1b06:p5:87:52ca6632cade)",
+      "pdf_page": 5,
+      "printed_page": "5 of 19",
+      "summary": "2.5. Selective Kernel Networks By fusing multiscale features, networks can effectively utilize information from vari- ous scales to create a more comprehensive feature representation. Li et al. [3 4] proposed Selective Kernel Networks (SKNet), which incorporate a dynamic selection mechanism, allowing these networks to automatically choose different convolutional kernels based on the characteristics of input data, achieving more flexible and efficient feature extraction."
+    },
+    {
+      "section": "88",
+      "heading": "PDF p. 5: 2.5. Selective Kernel Networks (78ca293f813c1b06:p5:88:1d61349ac095)",
+      "pdf_page": 5,
+      "printed_page": "5 of 19",
+      "summary": "The structure of SKNet is shown in Figure 4."
+    },
+    {
+      "section": "89",
+      "heading": "PDF p. 5: 2.5. Selective Kernel Networks (78ca293f813c1b06:p5:89:6eb1e76bb01d)",
+      "pdf_page": 5,
+      "printed_page": "5 of 19",
+      "summary": "Figure 4. Structure of Selective Kernel Networks."
+    },
+    {
+      "section": "90",
+      "heading": "PDF p. 5: 2.5. Selective Kernel Networks (78ca293f813c1b06:p5:90:63e1dd5dda61)",
+      "pdf_page": 5,
+      "printed_page": "5 of 19",
+      "summary": "Firstly, two convolution filters with different sizes are used to generate multiscale feature U . 11"
+    },
+    {
+      "section": "91",
+      "heading": "PDF p. 5: 2.5. Selective Kernel Networks (78ca293f813c1b06:p5:91:b5263ff8cc28)",
+      "pdf_page": 5,
+      "printed_page": "5 of 19",
+      "summary": "1 2 3 5[ ; ] [ ( ); ( )]U U U F X F X=="
+    },
+    {
+      "section": "92",
+      "heading": "PDF p. 5: 2.5. Selective Kernel Networks (78ca293f813c1b06:p5:92:c7d173057a0a)",
+      "pdf_page": 5,
+      "printed_page": "5 of 19",
+      "summary": "(8) where 1 3F represent the convolution layer with a kernel size of 3 and kernel number of 1. 1 5F represent the convolution layer with a kernel size of 5 and kernel number of 1. The different scale features , iU , are fused by element-by-element summation to obtain the fused feature U . Subsequently, U is squeezed and excited to generate the compact fea- ture Z."
+    },
+    {
+      "section": "93",
+      "heading": "PDF p. 5: 2.5. Selective Kernel Networks (78ca293f813c1b06:p5:93:c7aa55c48609)",
+      "pdf_page": 5,
+      "printed_page": "5 of 19",
+      "summary": "Figure 3. Structure of Efficient Channel Attention Network."
+    },
+    {
+      "section": "94",
+      "heading": "PDF p. 5: 2.5. Selective Kernel Networks (78ca293f813c1b06:p5:94:9e32598b65f1)",
+      "pdf_page": 5,
+      "printed_page": "5 of 19",
+      "summary": "2.5. Selective Kernel Networks By fusing multiscale features, networks can effectively utilize information from various scales to create a more comprehensive feature representation. Li et al. [ 34] proposed Selective Kernel Networks (SKNet), which incorporate a dynamic selection mechanism, allowing these networks to automatically choose different convolutional kernels based on the characteristics of input data, achieving more flexible and efficient feature extraction."
+    },
+    {
+      "section": "95",
+      "heading": "PDF p. 5: 2.5. Selective Kernel Networks (78ca293f813c1b06:p5:95:1d61349ac095)",
+      "pdf_page": 5,
+      "printed_page": "5 of 19",
+      "summary": "The structure of SKNet is shown in Figure 4."
+    },
+    {
+      "section": "96",
+      "heading": "PDF p. 5: 2.5. Selective Kernel Networks (78ca293f813c1b06:p5:96:220f6b47a330)",
+      "pdf_page": 5,
+      "printed_page": "5 of 19",
+      "summary": "Sensors 2024, 24, x FOR PEER REVIEW 5 of 20"
+    },
+    {
+      "section": "97",
+      "heading": "PDF p. 5: 2.5. Selective Kernel Networks (78ca293f813c1b06:p5:97:5ebefa9caf53)",
+      "pdf_page": 5,
+      "printed_page": "5 of 19",
+      "summary": "the figure represent convolution operations, and the different colors represent different parameters of the convolution layer. First, the ECA -Net uses a global average pooling layer to compress the input feature map to obtain a 1D feature map containing global information. Then, convolution is employed to capture local cross-channel correlation af- ter reshaping the 1D feature map. Finally, the Sigmoid function is employed to generate the channel weights. The implementation process of ECANet is expressed as follows:"
+    },
+    {
+      "section": "98",
+      "heading": "PDF p. 5: 2.5. Selective Kernel Networks (78ca293f813c1b06:p5:98:a48b19dd1d3c)",
+      "pdf_page": 5,
+      "printed_page": "5 of 19",
+      "summary": "1( ( ( ( ))))K gapX X F RS F X="
+    },
+    {
+      "section": "99",
+      "heading": "PDF p. 5: 2.5. Selective Kernel Networks (78ca293f813c1b06:p5:99:5dd255db1d7c)",
+      "pdf_page": 5,
+      "printed_page": "5 of 19",
+      "summary": "(7) where X is the input feature map,  is the Sigmoid function, 1 KF is the convolution layer with a kernel size of K and kernel number of 1, RS represents the reshaping oper- ation, X is the output feature map, and gapF represents the global average pooling op- eration."
+    },
+    {
+      "section": "100",
+      "heading": "PDF p. 5: 2.5. Selective Kernel Networks (78ca293f813c1b06:p5:100:c7aa55c48609)",
+      "pdf_page": 5,
+      "printed_page": "5 of 19",
+      "summary": "Figure 3. Structure of Efficient Channel Attention Network."
+    },
+    {
+      "section": "101",
+      "heading": "PDF p. 5: 2.5. Selective Kernel Networks (78ca293f813c1b06:p5:101:52ca6632cade)",
+      "pdf_page": 5,
+      "printed_page": "5 of 19",
+      "summary": "2.5. Selective Kernel Networks By fusing multiscale features, networks can effectively utilize information from vari- ous scales to create a more comprehensive feature representation. Li et al. [3 4] proposed Selective Kernel Networks (SKNet), which incorporate a dynamic selection mechanism, allowing these networks to automatically choose different convolutional kernels based on the characteristics of input data, achieving more flexible and efficient feature extraction."
+    },
+    {
+      "section": "102",
+      "heading": "PDF p. 5: 2.5. Selective Kernel Networks (78ca293f813c1b06:p5:102:1d61349ac095)",
+      "pdf_page": 5,
+      "printed_page": "5 of 19",
+      "summary": "The structure of SKNet is shown in Figure 4."
+    },
+    {
+      "section": "103",
+      "heading": "PDF p. 5: 2.5. Selective Kernel Networks (78ca293f813c1b06:p5:103:6eb1e76bb01d)",
+      "pdf_page": 5,
+      "printed_page": "5 of 19",
+      "summary": "Figure 4. Structure of Selective Kernel Networks."
+    },
+    {
+      "section": "104",
+      "heading": "PDF p. 5: 2.5. Selective Kernel Networks (78ca293f813c1b06:p5:104:63e1dd5dda61)",
+      "pdf_page": 5,
+      "printed_page": "5 of 19",
+      "summary": "Firstly, two convolution filters with different sizes are used to generate multiscale feature U . 11"
+    },
+    {
+      "section": "105",
+      "heading": "PDF p. 5: 2.5. Selective Kernel Networks (78ca293f813c1b06:p5:105:b5263ff8cc28)",
+      "pdf_page": 5,
+      "printed_page": "5 of 19",
+      "summary": "1 2 3 5[ ; ] [ ( ); ( )]U U U F X F X=="
+    },
+    {
+      "section": "106",
+      "heading": "PDF p. 5: 2.5. Selective Kernel Networks (78ca293f813c1b06:p5:106:c7d173057a0a)",
+      "pdf_page": 5,
+      "printed_page": "5 of 19",
+      "summary": "(8) where 1 3F represent the convolution layer with a kernel size of 3 and kernel number of 1. 1 5F represent the convolution layer with a kernel size of 5 and kernel number of 1. The different scale features , iU , are fused by element-by-element summation to obtain the fused feature U . Subsequently, U is squeezed and excited to generate the compact fea- ture Z."
+    },
+    {
+      "section": "107",
+      "heading": "PDF p. 5: 2.5. Selective Kernel Networks (78ca293f813c1b06:p5:107:6eb1e76bb01d)",
+      "pdf_page": 5,
+      "printed_page": "5 of 19",
+      "summary": "Figure 4. Structure of Selective Kernel Networks."
+    },
+    {
+      "section": "108",
+      "heading": "PDF p. 5: 2.5. Selective Kernel Networks (78ca293f813c1b06:p5:108:2adfe19e6111)",
+      "pdf_page": 5,
+      "printed_page": "5 of 19",
+      "summary": "Firstly, two convolution filters with different sizes are used to generate multiscale feature U."
+    },
+    {
+      "section": "109",
+      "heading": "PDF p. 5: 2.5. Selective Kernel Networks (78ca293f813c1b06:p5:109:7a76f3d33609)",
+      "pdf_page": 5,
+      "printed_page": "5 of 19",
+      "summary": "U = [U1; U2] = [F1"
+    },
+    {
+      "section": "110",
+      "heading": "PDF p. 5: 2.5. Selective Kernel Networks (78ca293f813c1b06:p5:110:7bf4eea05f67)",
+      "pdf_page": 5,
+      "printed_page": "5 of 19",
+      "summary": "3 (X); F1 5 (X)] (8) where F1 3 represent the convolution layer with a kernel size of 3 and kernel number of 1. F1 5 represent the convolution layer with a kernel size of 5 and kernel number of 1. The different scale features, Ui, are fused by element-by-element summation to obtain the fused feature U. Subsequently, U is squeezed and excited to generate the compact feature Z."
+    },
+    {
+      "section": "111",
+      "heading": "PDF p. 5: 2.5. Selective Kernel Networks (78ca293f813c1b06:p5:111:5838547da30f)",
+      "pdf_page": 5,
+      "printed_page": "5 of 19",
+      "summary": "U = U1 ⊕ U2 (9)"
+    },
+    {
+      "section": "112",
+      "heading": "PDF p. 5: 2.5. Selective Kernel Networks (78ca293f813c1b06:p5:112:e5bac4ece4d0)",
+      "pdf_page": 5,
+      "printed_page": "5 of 19",
+      "summary": "Z = Ff c(Fgap (U)) =δ(β(W(S))) (10)"
+    },
+    {
+      "section": "113",
+      "heading": "PDF p. 5: 2.5. Selective Kernel Networks (78ca293f813c1b06:p5:113:3c13209693e6)",
+      "pdf_page": 5,
+      "printed_page": "5 of 19",
+      "summary": "where ⊕ represents element-wise summation, Fgap is the global average pooling operation,"
+    },
+    {
+      "section": "114",
+      "heading": "PDF p. 5: 2.5. Selective Kernel Networks (78ca293f813c1b06:p5:114:1b9bad240423)",
+      "pdf_page": 5,
+      "printed_page": "5 of 19",
+      "summary": "S is the channel-wise statistics, δ is the ReLU function, β represents batch normalization, W"
+    },
+    {
+      "section": "115",
+      "heading": "PDF p. 5: 2.5. Selective Kernel Networks (78ca293f813c1b06:p5:115:228235598347)",
+      "pdf_page": 5,
+      "printed_page": "5 of 19",
+      "summary": "represents the linear map, and Ff c represents the fully connected layer function. Finally, the weights of each feature scale are calculated using the Softmax function, and then, the"
+    },
+    {
+      "section": "116",
+      "heading": "PDF p. 6: 2.5. Selective Kernel Networks (78ca293f813c1b06:p6:116:a2a2a9ed9576)",
+      "pdf_page": 6,
+      "printed_page": "6 of 19",
+      "summary": "weights are weighted and summed with the different scale features, Ui, to achieve the dynamic fusion of features."
+    },
+    {
+      "section": "117",
+      "heading": "PDF p. 6: 2.5. Selective Kernel Networks (78ca293f813c1b06:p6:117:44f03e78e42d)",
+      "pdf_page": 6,
+      "printed_page": "6 of 19",
+      "summary": "a = eAz"
+    },
+    {
+      "section": "118",
+      "heading": "PDF p. 6: 2.5. Selective Kernel Networks (78ca293f813c1b06:p6:118:48e5d0ce418f)",
+      "pdf_page": 6,
+      "printed_page": "6 of 19",
+      "summary": "eAz + eBz , b = eBz"
+    },
+    {
+      "section": "119",
+      "heading": "PDF p. 6: 2.5. Selective Kernel Networks (78ca293f813c1b06:p6:119:7ad259f8d842)",
+      "pdf_page": 6,
+      "printed_page": "6 of 19",
+      "summary": "eAz + eBz (11)"
+    },
+    {
+      "section": "120",
+      "heading": "PDF p. 6: 2.5. Selective Kernel Networks (78ca293f813c1b06:p6:120:7bd2f1147b53)",
+      "pdf_page": 6,
+      "printed_page": "6 of 19",
+      "summary": "U′ = a · U1 + b · U2 (12)"
+    },
+    {
+      "section": "121",
+      "heading": "PDF p. 6: 2.5. Selective Kernel Networks (78ca293f813c1b06:p6:121:2d0357d9b9f1)",
+      "pdf_page": 6,
+      "printed_page": "6 of 19",
+      "summary": "where A and B represents the linear map, U′ is the output feature map, and a and b represent the soft attention vectors for U1 and U2, respectively."
+    },
+    {
+      "section": "122",
+      "heading": "PDF p. 6: 3. Proposed Fault Diagnosis Method (78ca293f813c1b06:p6:122:2869e0918104)",
+      "pdf_page": 6,
+      "printed_page": "6 of 19",
+      "summary": "3. Proposed Fault Diagnosis Method"
+    },
+    {
+      "section": "123",
+      "heading": "PDF p. 6: 3.1. Correlation Attention Module (78ca293f813c1b06:p6:123:4a0f82a167f6)",
+      "pdf_page": 6,
+      "printed_page": "6 of 19",
+      "summary": "3.1. Correlation Attention Module The ECA-Net is limited to the extraction of single-scale correlation and may not improve model performance considerably when handling multisource data with different sampling frequencies. Thus, based on the ECA model, this paper introduces a selective kernel strategy and proposed the Correlation Attention Module (CAM). The CAM can utilize adaptive weights to fuse multiscale correlation to enhance the expression ability of the attention mechanism for complex channel relationships. The CAM primarily comprises three main components, i.e., feature compression, channel correlation construction, and"
+    },
+    {
+      "section": "124",
+      "heading": "PDF p. 6: 3.1. Correlation Attention Module (78ca293f813c1b06:p6:124:8f6dec88fffa)",
+      "pdf_page": 6,
+      "printed_page": "6 of 19",
+      "summary": "feature recalibration. The basic structure of the CAM is shown in Figure 5. The different"
+    },
+    {
+      "section": "125",
+      "heading": "PDF p. 6: 3.1. Correlation Attention Module (78ca293f813c1b06:p6:125:b9868066178f)",
+      "pdf_page": 6,
+      "printed_page": "6 of 19",
+      "summary": "stages of the feature maps in the figure are distinguished using different colors, where the attention feature map uses colors with different brightness to express the significant difference in the weights of the feature maps in the channel dimension."
+    },
+    {
+      "section": "126",
+      "heading": "PDF p. 6: 3.1. Correlation Attention Module (78ca293f813c1b06:p6:126:a7b97bb24744)",
+      "pdf_page": 6,
+      "printed_page": "6 of 19",
+      "summary": "Sensors 2024, 24, x FOR PEER REVIEW 6 of 20"
+    },
+    {
+      "section": "127",
+      "heading": "PDF p. 6: 3.1. Correlation Attention Module (78ca293f813c1b06:p6:127:888b29a53674)",
+      "pdf_page": 6,
+      "printed_page": "6 of 19",
+      "summary": "12U U U="
+    },
+    {
+      "section": "128",
+      "heading": "PDF p. 6: 3.1. Correlation Attention Module (78ca293f813c1b06:p6:128:7a7170fab8cc)",
+      "pdf_page": 6,
+      "printed_page": "6 of 19",
+      "summary": "(9)"
+    },
+    {
+      "section": "129",
+      "heading": "PDF p. 6: 3.1. Correlation Attention Module (78ca293f813c1b06:p6:129:300badb3ad5d)",
+      "pdf_page": 6,
+      "printed_page": "6 of 19",
+      "summary": "( ( )) ( ( ( )))fc gapZ F F U W S =="
+    },
+    {
+      "section": "130",
+      "heading": "PDF p. 6: 3.1. Correlation Attention Module (78ca293f813c1b06:p6:130:9530bef03728)",
+      "pdf_page": 6,
+      "printed_page": "6 of 19",
+      "summary": "(10) where  represents element-wise summation, gapF is the global average pooling oper- ation, S is the channel-wise statistics,  is the ReLU function,  represents batch normalization, W represents the linear map , and fcF represents the fully connected layer function. Finally, the weights of each feature scale are calculated using the Softmax function, and then , the weights are weighted and summed with the different scale fea- tures, iU , to achieve the dynamic fusion of features. , Az Bz Az Bz Az Bz"
+    },
+    {
+      "section": "131",
+      "heading": "PDF p. 6: 3.1. Correlation Attention Module (78ca293f813c1b06:p6:131:0f1667da5f5d)",
+      "pdf_page": 6,
+      "printed_page": "6 of 19",
+      "summary": "eeab e e e e== ++"
+    },
+    {
+      "section": "132",
+      "heading": "PDF p. 6: 3.1. Correlation Attention Module (78ca293f813c1b06:p6:132:1d2b9aa778db)",
+      "pdf_page": 6,
+      "printed_page": "6 of 19",
+      "summary": "(11) '"
+    },
+    {
+      "section": "133",
+      "heading": "PDF p. 6: 3.1. Correlation Attention Module (78ca293f813c1b06:p6:133:f07908b00baf)",
+      "pdf_page": 6,
+      "printed_page": "6 of 19",
+      "summary": "12U a U b U=  + "
+    },
+    {
+      "section": "134",
+      "heading": "PDF p. 6: 3.1. Correlation Attention Module (78ca293f813c1b06:p6:134:2648eacfb09c)",
+      "pdf_page": 6,
+      "printed_page": "6 of 19",
+      "summary": "(12) where A and B represents the linear map, 'U is the output feature map, and a and b represent the soft attention vectors for 1U and 2U , respectively."
+    },
+    {
+      "section": "135",
+      "heading": "PDF p. 6: 3. Proposed Fault Diagnosis Method (78ca293f813c1b06:p6:135:2869e0918104)",
+      "pdf_page": 6,
+      "printed_page": "6 of 19",
+      "summary": "3. Proposed Fault Diagnosis Method"
+    },
+    {
+      "section": "136",
+      "heading": "PDF p. 6: 3.1. Correlation Attention Module (78ca293f813c1b06:p6:136:e370a9caf0fb)",
+      "pdf_page": 6,
+      "printed_page": "6 of 19",
+      "summary": "3.1. Correlation Attention Module The ECA-Net is limited to the extraction of single-scale correlation and may not im- prove model performance considerably when handling multisource data with different sampling frequencies. Thus, based on the ECA model, this paper introduces a selective kernel strategy and propose d the Correlation Attention Module (CAM). The CAM can utilize adaptive weights to fuse multiscale correlation to enhance the expression ability of the attention mechanism for complex channel relationships. The CAM primarily com- prises three main components, i.e., feature compression, channel correlation construction,"
+    },
+    {
+      "section": "137",
+      "heading": "PDF p. 6: 3.1. Correlation Attention Module (78ca293f813c1b06:p6:137:aa2581d6ebdf)",
+      "pdf_page": 6,
+      "printed_page": "6 of 19",
+      "summary": "and feature recalibration. The basic structure of the CAM is shown in Figure 5. The differ-"
+    },
+    {
+      "section": "138",
+      "heading": "PDF p. 6: 3.1. Correlation Attention Module (78ca293f813c1b06:p6:138:c544775f6900)",
+      "pdf_page": 6,
+      "printed_page": "6 of 19",
+      "summary": "ent stages of the feature maps in the figure are distinguished using different colors, where the attention feature map uses colors with di fferent brightness to express the significant difference in the weights of the feature maps in the channel dimension."
+    },
+    {
+      "section": "139",
+      "heading": "PDF p. 6: 3.1. Correlation Attention Module (78ca293f813c1b06:p6:139:a95eceda191c)",
+      "pdf_page": 6,
+      "printed_page": "6 of 19",
+      "summary": "Figure 5. Structure of Correlation Attention Module."
+    },
+    {
+      "section": "140",
+      "heading": "PDF p. 6: 3.1. Correlation Attention Module (78ca293f813c1b06:p6:140:351424659d07)",
+      "pdf_page": 6,
+      "printed_page": "6 of 19",
+      "summary": "Feature compression: Here, assume that the input to the CAM is"
+    },
+    {
+      "section": "141",
+      "heading": "PDF p. 6: 3.1. Correlation Attention Module (78ca293f813c1b06:p6:141:89bb05ccd59a)",
+      "pdf_page": 6,
+      "printed_page": "6 of 19",
+      "summary": "12[ , ,..., ] CX x x x= ,"
+    },
+    {
+      "section": "142",
+      "heading": "PDF p. 6: 3.1. Correlation Attention Module (78ca293f813c1b06:p6:142:485393ece189)",
+      "pdf_page": 6,
+      "printed_page": "6 of 19",
+      "summary": "1W ixR  . A global max pooling layer is used to compress the input X to obtain the global feature 1 12[ , ,..., ] C"
+    },
+    {
+      "section": "143",
+      "heading": "PDF p. 6: 3.1. Correlation Attention Module (78ca293f813c1b06:p6:143:99710e63e5b2)",
+      "pdf_page": 6,
+      "printed_page": "6 of 19",
+      "summary": "M M M MCS S S S R = . The i-th global feature can be expressed as"
+    },
+    {
+      "section": "144",
+      "heading": "PDF p. 6: 3.1. Correlation Attention Module (78ca293f813c1b06:p6:144:664371abb868)",
+      "pdf_page": 6,
+      "printed_page": "6 of 19",
+      "summary": "follows:"
+    },
+    {
+      "section": "145",
+      "heading": "PDF p. 6: 3.1. Correlation Attention Module (78ca293f813c1b06:p6:145:a0686fb912a7)",
+      "pdf_page": 6,
+      "printed_page": "6 of 19",
+      "summary": "11[ ( 1 ), (2),..., ( )],Mi i i i MiS Max x x x W S R ="
+    },
+    {
+      "section": "146",
+      "heading": "PDF p. 6: 3.1. Correlation Attention Module (78ca293f813c1b06:p6:146:4ef8442a7df3)",
+      "pdf_page": 6,
+      "printed_page": "6 of 19",
+      "summary": "(13)"
+    },
+    {
+      "section": "147",
+      "heading": "PDF p. 6: 3.1. Correlation Attention Module (78ca293f813c1b06:p6:147:a95eceda191c)",
+      "pdf_page": 6,
+      "printed_page": "6 of 19",
+      "summary": "Figure 5. Structure of Correlation Attention Module."
+    },
+    {
+      "section": "148",
+      "heading": "PDF p. 6: 3.1. Correlation Attention Module (78ca293f813c1b06:p6:148:be85ed915ef9)",
+      "pdf_page": 6,
+      "printed_page": "6 of 19",
+      "summary": "Feature compression: Here, assume that the input to the CAM is X = [x1, x2, . . ., xC],"
+    },
+    {
+      "section": "149",
+      "heading": "PDF p. 6: 3.1. Correlation Attention Module (78ca293f813c1b06:p6:149:746ae281e247)",
+      "pdf_page": 6,
+      "printed_page": "6 of 19",
+      "summary": "xi ∈ RW×1. A global max pooling layer is used to compress the input X to obtain the"
+    },
+    {
+      "section": "150",
+      "heading": "PDF p. 6: 3.1. Correlation Attention Module (78ca293f813c1b06:p6:150:0472e7f9bb88)",
+      "pdf_page": 6,
+      "printed_page": "6 of 19",
+      "summary": "global feature SM = [SM1, SM2, . . ., SMC] ∈ R1×C. The i-th global feature can be expressed"
+    },
+    {
+      "section": "151",
+      "heading": "PDF p. 6: 3.1. Correlation Attention Module (78ca293f813c1b06:p6:151:6eb5c4111b08)",
+      "pdf_page": 6,
+      "printed_page": "6 of 19",
+      "summary": "as follows:"
+    },
+    {
+      "section": "152",
+      "heading": "PDF p. 6: 3.1. Correlation Attention Module (78ca293f813c1b06:p6:152:e15e0735121f)",
+      "pdf_page": 6,
+      "printed_page": "6 of 19",
+      "summary": "SMi = Max [xi(1), xi(2), . . . ,xi(W)], SMi ∈ R1×1 (13)"
+    },
+    {
+      "section": "153",
+      "heading": "PDF p. 6: 3.1. Correlation Attention Module (78ca293f813c1b06:p6:153:57b2d021e016)",
+      "pdf_page": 6,
+      "printed_page": "6 of 19",
+      "summary": "Then, the feature information SM is reshaped to obtain S′ M, S′"
+    },
+    {
+      "section": "154",
+      "heading": "PDF p. 6: 3.1. Correlation Attention Module (78ca293f813c1b06:p6:154:ccf5afe3416e)",
+      "pdf_page": 6,
+      "printed_page": "6 of 19",
+      "summary": "M ∈ RC×1."
+    },
+    {
+      "section": "155",
+      "heading": "PDF p. 6: 3.1. Correlation Attention Module (78ca293f813c1b06:p6:155:29d2cb4c1118)",
+      "pdf_page": 6,
+      "printed_page": "6 of 19",
+      "summary": "Channel correlation construction: First, H convolution filters with different sizes are used to generate multiscale attention maps, V. In this paper, H is set as 2."
+    },
+    {
+      "section": "156",
+      "heading": "PDF p. 6: 3.1. Correlation Attention Module (78ca293f813c1b06:p6:156:cca6e87ada2d)",
+      "pdf_page": 6,
+      "printed_page": "6 of 19",
+      "summary": "V = [V1; V2] = [F1"
+    },
+    {
+      "section": "157",
+      "heading": "PDF p. 6: 3.1. Correlation Attention Module (78ca293f813c1b06:p6:157:aa600e941855)",
+      "pdf_page": 6,
+      "printed_page": "6 of 19",
+      "summary": "3 (S′ M); F1 5 (S′ M)] (14) where F1 3 represents the convolution layer with a kernel size of 3 and kernel number of 1. F1 5 represents the convolution layer with a kernel size of 5 and kernel number of 1. The different scale attention maps, Vi, are fused by element-by-element summation to obtain"
+    },
+    {
+      "section": "158",
+      "heading": "PDF p. 6: 3.1. Correlation Attention Module (78ca293f813c1b06:p6:158:b90abbf848c1)",
+      "pdf_page": 6,
+      "printed_page": "6 of 19",
+      "summary": "the channel-wise statistics, V, V ∈ RC×1. Then, a global average pooling layer is used to"
+    },
+    {
+      "section": "159",
+      "heading": "PDF p. 6: 3.1. Correlation Attention Module (78ca293f813c1b06:p6:159:6ca887e7f6ba)",
+      "pdf_page": 6,
+      "printed_page": "6 of 19",
+      "summary": "compress the statistics, V, and generate a feature map, SA."
+    },
+    {
+      "section": "160",
+      "heading": "PDF p. 6: 3.1. Correlation Attention Module (78ca293f813c1b06:p6:160:265ecff03061)",
+      "pdf_page": 6,
+      "printed_page": "6 of 19",
+      "summary": "V = V1 ⊕ V2 (15)"
+    },
+    {
+      "section": "161",
+      "heading": "PDF p. 7: 3.1. Correlation Attention Module (78ca293f813c1b06:p7:161:0310b987dc1a)",
+      "pdf_page": 7,
+      "printed_page": "7 of 19",
+      "summary": "SA = Fgap (V) = 1"
+    },
+    {
+      "section": "162",
+      "heading": "PDF p. 7: 3.1. Correlation Attention Module (78ca293f813c1b06:p7:162:84dfac3d726b)",
+      "pdf_page": 7,
+      "printed_page": "7 of 19",
+      "summary": "1 × C ∑"
+    },
+    {
+      "section": "163",
+      "heading": "PDF p. 7: 3.1. Correlation Attention Module (78ca293f813c1b06:p7:163:6b23c0d5f35d)",
+      "pdf_page": 7,
+      "printed_page": "7 of 19",
+      "summary": "C"
+    },
+    {
+      "section": "164",
+      "heading": "PDF p. 7: 3.1. Correlation Attention Module (78ca293f813c1b06:p7:164:43de0f30d7eb)",
+      "pdf_page": 7,
+      "printed_page": "7 of 19",
+      "summary": "j=1 vj (16)"
+    },
+    {
+      "section": "165",
+      "heading": "PDF p. 7: 3.1. Correlation Attention Module (78ca293f813c1b06:p7:165:1d7575a75012)",
+      "pdf_page": 7,
+      "printed_page": "7 of 19",
+      "summary": "H fully connected layers are used to nonlinearly transform the feature SA to obtain final features, S′ Ai, corresponding to H different scales. Lastly, the Softmax function is utilized to determine the weights, w ′′ i , for each scale. The process of calculating the weights can be expressed as follows:"
+    },
+    {
+      "section": "166",
+      "heading": "PDF p. 7: 3.1. Correlation Attention Module (78ca293f813c1b06:p7:166:24f82693295e)",
+      "pdf_page": 7,
+      "printed_page": "7 of 19",
+      "summary": "[SA1′, SA2′] = [Ff c1(SA), Ff c2(SA)]"
+    },
+    {
+      "section": "167",
+      "heading": "PDF p. 7: 3.1. Correlation Attention Module (78ca293f813c1b06:p7:167:68ef8f571d5c)",
+      "pdf_page": 7,
+      "printed_page": "7 of 19",
+      "summary": "= [δ(β(W1(SA))), δ(β(W2(SA)))] (17)"
+    },
+    {
+      "section": "168",
+      "heading": "PDF p. 7: 3.1. Correlation Attention Module (78ca293f813c1b06:p7:168:a339c7cf5e12)",
+      "pdf_page": 7,
+      "printed_page": "7 of 19",
+      "summary": "w ′′"
+    },
+    {
+      "section": "169",
+      "heading": "PDF p. 7: 3.1. Correlation Attention Module (78ca293f813c1b06:p7:169:998eeabc728d)",
+      "pdf_page": 7,
+      "printed_page": "7 of 19",
+      "summary": "i = exp(S′"
+    },
+    {
+      "section": "170",
+      "heading": "PDF p. 7: 3.1. Correlation Attention Module (78ca293f813c1b06:p7:170:fa009adc149d)",
+      "pdf_page": 7,
+      "printed_page": "7 of 19",
+      "summary": "Ai)"
+    },
+    {
+      "section": "171",
+      "heading": "PDF p. 7: 3.1. Correlation Attention Module (78ca293f813c1b06:p7:171:771f14629578)",
+      "pdf_page": 7,
+      "printed_page": "7 of 19",
+      "summary": "∑2"
+    },
+    {
+      "section": "172",
+      "heading": "PDF p. 7: 3.1. Correlation Attention Module (78ca293f813c1b06:p7:172:e9129f2f7c44)",
+      "pdf_page": 7,
+      "printed_page": "7 of 19",
+      "summary": "j=1 exp(S′"
+    },
+    {
+      "section": "173",
+      "heading": "PDF p. 7: 3.1. Correlation Attention Module (78ca293f813c1b06:p7:173:7abc3edf7cb3)",
+      "pdf_page": 7,
+      "printed_page": "7 of 19",
+      "summary": "Aj ) (18)"
+    },
+    {
+      "section": "174",
+      "heading": "PDF p. 7: 3.1. Correlation Attention Module (78ca293f813c1b06:p7:174:03766f2ac2d0)",
+      "pdf_page": 7,
+      "printed_page": "7 of 19",
+      "summary": "where Ff ci represents thei-th fully connected layer function,δ represents the ReLU activation"
+    },
+    {
+      "section": "175",
+      "heading": "PDF p. 7: 3.1. Correlation Attention Module (78ca293f813c1b06:p7:175:1d29bcd3a3dd)",
+      "pdf_page": 7,
+      "printed_page": "7 of 19",
+      "summary": "function, β represents batch normalization, andW1 and W2 represent the linear mapping."
+    },
+    {
+      "section": "176",
+      "heading": "PDF p. 7: 3.1. Correlation Attention Module (78ca293f813c1b06:p7:176:b7938ee75223)",
+      "pdf_page": 7,
+      "printed_page": "7 of 19",
+      "summary": "Feature calibration: The different scale attention maps, Vi, are multiplied by the corresponding weights, w ′′ i , and then summed to obtain the fusion feature map. Then, the reshaping operation, together with the Sigmoid function, is used to obtain the channel correlation weights, ICAM . The input feature map X is multiplied element by element with ICAM to obtain the weighted feature map YCAM . The feature calibration can be expressed as follows:"
+    },
+    {
+      "section": "177",
+      "heading": "PDF p. 7: 3.1. Correlation Attention Module (78ca293f813c1b06:p7:177:e82a36cd845a)",
+      "pdf_page": 7,
+      "printed_page": "7 of 19",
+      "summary": "ICAM = RS(σ(w"
+    },
+    {
+      "section": "178",
+      "heading": "PDF p. 7: 3.1. Correlation Attention Module (78ca293f813c1b06:p7:178:32f3e7e91ee2)",
+      "pdf_page": 7,
+      "printed_page": "7 of 19",
+      "summary": "′′ 1 · V1 + w ′′ 2 · V2)) (19)"
+    },
+    {
+      "section": "179",
+      "heading": "PDF p. 7: 3.1. Correlation Attention Module (78ca293f813c1b06:p7:179:fa8496d720a8)",
+      "pdf_page": 7,
+      "printed_page": "7 of 19",
+      "summary": "YCAM = ICAM ⊗ X (20)"
+    },
+    {
+      "section": "180",
+      "heading": "PDF p. 7: 3.1. Correlation Attention Module (78ca293f813c1b06:p7:180:5b7fbf1d392d)",
+      "pdf_page": 7,
+      "printed_page": "7 of 19",
+      "summary": "where σ represents the Sigmoid activation function, ⊗ represents element-wise product,"
+    },
+    {
+      "section": "181",
+      "heading": "PDF p. 7: 3.1. Correlation Attention Module (78ca293f813c1b06:p7:181:266d2a25fbe4)",
+      "pdf_page": 7,
+      "printed_page": "7 of 19",
+      "summary": "RS represents the reshaping operation, w ′′ 1 and w ′′ 2 represent the soft attention vectors for V1 and V2, respectively."
+    },
+    {
+      "section": "182",
+      "heading": "PDF p. 7: 3.2. Importance Attention Module (78ca293f813c1b06:p7:182:56896f8d3244)",
+      "pdf_page": 7,
+      "printed_page": "7 of 19",
+      "summary": "3.2. Importance Attention Module The CAM uses convolution to extract features to model the correlation between channels. However, limited by the size of the convolution kernel, the CAM can only focus on locally neighboring channels, making it difficult to effectively express global channel information. Therefore, based on the SENet model, an Importance Attention Module (IAM) is constructed to model the global importance of the channels, and the structure of the IAM"
+    },
+    {
+      "section": "183",
+      "heading": "PDF p. 7: 3.2. Importance Attention Module (78ca293f813c1b06:p7:183:746d23f74da1)",
+      "pdf_page": 7,
+      "printed_page": "7 of 19",
+      "summary": "is shown in Figure 6."
+    },
+    {
+      "section": "184",
+      "heading": "PDF p. 7: 3.2. Importance Attention Module (78ca293f813c1b06:p7:184:1f6ec9549cb6)",
+      "pdf_page": 7,
+      "printed_page": "7 of 19",
+      "summary": "Sensors 2024, 24, x FOR PEER REVIEW 8 of 20"
+    },
+    {
+      "section": "185",
+      "heading": "PDF p. 7: 3.2. Importance Attention Module (78ca293f813c1b06:p7:185:2a78b3a51fdf)",
+      "pdf_page": 7,
+      "printed_page": "7 of 19",
+      "summary": "Figure 6. Structure of Importance Attention Module."
+    },
+    {
+      "section": "186",
+      "heading": "PDF p. 7: 3.2. Importance Attention Module (78ca293f813c1b06:p7:186:a89308fd59ff)",
+      "pdf_page": 7,
+      "printed_page": "7 of 19",
+      "summary": "First, to avoid information loss, two layers of point-wise convolutions with the same channel dimension are used to capture the importance of channels. Then, the attention feature map is processed by the Sigmoid function to obtain the weight IAMI . Finally, the output of the IAM, IAMY , is obtained by multiplying IAMI with the input feature map. As- suming that the input feature map of the module is X, the above process can be expressed as follows: 11( ( ( ( ( )))))CC"
+    },
+    {
+      "section": "187",
+      "heading": "PDF p. 7: 3.2. Importance Attention Module (78ca293f813c1b06:p7:187:d81f1deb24d3)",
+      "pdf_page": 7,
+      "printed_page": "7 of 19",
+      "summary": "IAM gmpI F F F X="
+    },
+    {
+      "section": "188",
+      "heading": "PDF p. 7: 3.2. Importance Attention Module (78ca293f813c1b06:p7:188:90e60423672b)",
+      "pdf_page": 7,
+      "printed_page": "7 of 19",
+      "summary": "(21)"
+    },
+    {
+      "section": "189",
+      "heading": "PDF p. 7: 3.2. Importance Attention Module (78ca293f813c1b06:p7:189:ea7b19388380)",
+      "pdf_page": 7,
+      "printed_page": "7 of 19",
+      "summary": "IAM IAMY I X="
+    },
+    {
+      "section": "190",
+      "heading": "PDF p. 7: 3.2. Importance Attention Module (78ca293f813c1b06:p7:190:c2c7803109fb)",
+      "pdf_page": 7,
+      "printed_page": "7 of 19",
+      "summary": "(22) where 1 CF represents the convolution layer with a kernel size of 1 and kernel number of C , gmpF represents the global max pooling operation,  represents the Relu activation function, and  represents the Sigmoid activation function."
+    },
+    {
+      "section": "191",
+      "heading": "PDF p. 7: 3.3. Hybrid Attention Module (78ca293f813c1b06:p7:191:17001c5617a4)",
+      "pdf_page": 7,
+      "printed_page": "7 of 19",
+      "summary": "3.3. Hybrid Attention Module To fully leverage the intricate information across channels, we devised the optimal fusion of the IAM and CAM, resulting in the introduction of the HAM. The HAM is a combination of the IAM and CAM that integrates the channel importance and correlation information, and it can optimize the input features from different perspectives to further enhance the diagnostic ability of the model. Here, the residu al connection concept is in- troduced to establish a shortcut connection between the input features and the recalibra- tion features, which improves the feasibility of channel information extraction while pre-"
+    },
+    {
+      "section": "192",
+      "heading": "PDF p. 7: 3.3. Hybrid Attention Module (78ca293f813c1b06:p7:192:e7940deaa82d)",
+      "pdf_page": 7,
+      "printed_page": "7 of 19",
+      "summary": "serving the original information. The structure of the HAM is shown in Figure 7."
+    },
+    {
+      "section": "193",
+      "heading": "PDF p. 7: 3.3. Hybrid Attention Module (78ca293f813c1b06:p7:193:4ed7ff2ea7e3)",
+      "pdf_page": 7,
+      "printed_page": "7 of 19",
+      "summary": "The output of the HAM can be expressed as follows: I have checked I have checked I have checked I have checked"
+    },
+    {
+      "section": "194",
+      "heading": "PDF p. 7: 3.3. Hybrid Attention Module (78ca293f813c1b06:p7:194:34abad5aa2ee)",
+      "pdf_page": 7,
+      "printed_page": "7 of 19",
+      "summary": "IAM IAMY I X X=  +"
+    },
+    {
+      "section": "195",
+      "heading": "PDF p. 7: 3.3. Hybrid Attention Module (78ca293f813c1b06:p7:195:dfa22d00c5a7)",
+      "pdf_page": 7,
+      "printed_page": "7 of 19",
+      "summary": "(23)"
+    },
+    {
+      "section": "196",
+      "heading": "PDF p. 7: 3.3. Hybrid Attention Module (78ca293f813c1b06:p7:196:a80e51bcacad)",
+      "pdf_page": 7,
+      "printed_page": "7 of 19",
+      "summary": "HAM CAM IAM IAMY I Y Y=  +"
+    },
+    {
+      "section": "197",
+      "heading": "PDF p. 7: 3.3. Hybrid Attention Module (78ca293f813c1b06:p7:197:d56a7b6d5682)",
+      "pdf_page": 7,
+      "printed_page": "7 of 19",
+      "summary": "(24) where X is the input feature map of the HAM, IAMI is the importance attention weight, IAMY is the output feature map of the IAM, CAMI is the correlation attention weight, and HAMY is the output feature map of the HAM."
+    },
+    {
+      "section": "198",
+      "heading": "PDF p. 7: 3.3. Hybrid Attention Module (78ca293f813c1b06:p7:198:2a78b3a51fdf)",
+      "pdf_page": 7,
+      "printed_page": "7 of 19",
+      "summary": "Figure 6. Structure of Importance Attention Module."
+    },
+    {
+      "section": "199",
+      "heading": "PDF p. 7: 3.3. Hybrid Attention Module (78ca293f813c1b06:p7:199:9159afbf9598)",
+      "pdf_page": 7,
+      "printed_page": "7 of 19",
+      "summary": "First, to avoid information loss, two layers of point-wise convolutions with the same channel dimension are used to capture the importance of channels. Then, the attention feature map is processed by the Sigmoid function to obtain the weight IIAM . Finally, the output of the IAM, YIAM , is obtained by multiplying IIAM with the input feature map. Assuming that the input feature map of the module isX, the above process can be expressed as follows:"
+    },
+    {
+      "section": "200",
+      "heading": "PDF p. 7: 3.3. Hybrid Attention Module (78ca293f813c1b06:p7:200:198f8d0edca8)",
+      "pdf_page": 7,
+      "printed_page": "7 of 19",
+      "summary": "IIAM = σ(FC"
+    },
+    {
+      "section": "201",
+      "heading": "PDF p. 7: 3.3. Hybrid Attention Module (78ca293f813c1b06:p7:201:c9da02b0b211)",
+      "pdf_page": 7,
+      "printed_page": "7 of 19",
+      "summary": "1 (δ(FC"
+    },
+    {
+      "section": "202",
+      "heading": "PDF p. 7: 3.3. Hybrid Attention Module (78ca293f813c1b06:p7:202:9690b5f68334)",
+      "pdf_page": 7,
+      "printed_page": "7 of 19",
+      "summary": "1 (Fgmp (X))))) (21)"
+    },
+    {
+      "section": "203",
+      "heading": "PDF p. 7: 3.3. Hybrid Attention Module (78ca293f813c1b06:p7:203:120e56b786ef)",
+      "pdf_page": 7,
+      "printed_page": "7 of 19",
+      "summary": "YIAM = IIAM ⊗ X (22)"
+    },
+    {
+      "section": "204",
+      "heading": "PDF p. 8: 3.3. Hybrid Attention Module (78ca293f813c1b06:p8:204:f1bfe3e5b37a)",
+      "pdf_page": 8,
+      "printed_page": "8 of 19",
+      "summary": "where FC 1 represents the convolution layer with a kernel size of 1 and kernel number of C,"
+    },
+    {
+      "section": "205",
+      "heading": "PDF p. 8: 3.3. Hybrid Attention Module (78ca293f813c1b06:p8:205:23582b3dae77)",
+      "pdf_page": 8,
+      "printed_page": "8 of 19",
+      "summary": "Fgmp represents the global max pooling operation, δ represents the Relu activation function,"
+    },
+    {
+      "section": "206",
+      "heading": "PDF p. 8: 3.3. Hybrid Attention Module (78ca293f813c1b06:p8:206:37dceebae29a)",
+      "pdf_page": 8,
+      "printed_page": "8 of 19",
+      "summary": "and σ represents the Sigmoid activation function."
+    },
+    {
+      "section": "207",
+      "heading": "PDF p. 8: 3.3. Hybrid Attention Module (78ca293f813c1b06:p8:207:b330d9c6a928)",
+      "pdf_page": 8,
+      "printed_page": "8 of 19",
+      "summary": "3.3. Hybrid Attention Module To fully leverage the intricate information across channels, we devised the optimal fusion of the IAM and CAM, resulting in the introduction of the HAM. The HAM is a combination of the IAM and CAM that integrates the channel importance and correlation information, and it can optimize the input features from different perspectives to further enhance the diagnostic ability of the model. Here, the residual connection concept is intro- duced to establish a shortcut connection between the input features and the recalibration features, which improves the feasibility of channel information extraction while preserving"
+    },
+    {
+      "section": "208",
+      "heading": "PDF p. 8: 3.3. Hybrid Attention Module (78ca293f813c1b06:p8:208:214a05d1229a)",
+      "pdf_page": 8,
+      "printed_page": "8 of 19",
+      "summary": "the original information. The structure of the HAM is shown in Figure 7."
+    },
+    {
+      "section": "209",
+      "heading": "PDF p. 8: 3.3. Hybrid Attention Module (78ca293f813c1b06:p8:209:073ac775b785)",
+      "pdf_page": 8,
+      "printed_page": "8 of 19",
+      "summary": "Sensors 2024, 24, x FOR PEER REVIEW 9 of 20"
+    },
+    {
+      "section": "210",
+      "heading": "PDF p. 8: 3.3. Hybrid Attention Module (78ca293f813c1b06:p8:210:782788c4a602)",
+      "pdf_page": 8,
+      "printed_page": "8 of 19",
+      "summary": "Figure 7. Structure of Hybrid Attention Module."
+    },
+    {
+      "section": "211",
+      "heading": "PDF p. 8: 3.4. MA-MS1DCNN (78ca293f813c1b06:p8:211:6d62c92f426f)",
+      "pdf_page": 8,
+      "printed_page": "8 of 19",
+      "summary": "3.4. MA-MS1DCNN The constructed attention module is embedded into a 1DCNN to propose a n MA- MS1DCNN. The 1DCNN was selected because the signals collected by the sensors are time-series data represented as one -dimensional structures, which are suitable for input to a 1DCNN. In addition, a 2DCNN typically needs to convert one -dimensional sensor signals (e.g., via wavelet transform and Fourier transform). However, in this conversion process, the sequence and period information of the original signal may be lost. The 1DCNN also has a smaller number of parameters, which facilitates effective real-time di- agnosis compared to the 2DCNN. For example, the input layer of the 2DCNN in [13] was 224 × 224 × 3. The MA -MS1DCNN comprises a feature extraction layer, a feature fusion"
+    },
+    {
+      "section": "212",
+      "heading": "PDF p. 8: 3.4. MA-MS1DCNN (78ca293f813c1b06:p8:212:ccd8d86f0065)",
+      "pdf_page": 8,
+      "printed_page": "8 of 19",
+      "summary": "layer, and a fault classification layer, and its overall structure is shown in Figure 8."
+    },
+    {
+      "section": "213",
+      "heading": "PDF p. 8: 3.4. MA-MS1DCNN (78ca293f813c1b06:p8:213:8914ddc45b8e)",
+      "pdf_page": 8,
+      "printed_page": "8 of 19",
+      "summary": "Figure 8. Framework of the proposed method."
+    },
+    {
+      "section": "214",
+      "heading": "PDF p. 8: 3.4. MA-MS1DCNN (78ca293f813c1b06:p8:214:d12d63b7cbb9)",
+      "pdf_page": 8,
+      "printed_page": "8 of 19",
+      "summary": "The feature extraction layer comprises multiple feature extractors, which are used to extract deep features from raw data with different sampling rates. Each feature extractor contains two convolution blocks comprising a convolution layer, a normalization layer,"
+    },
+    {
+      "section": "215",
+      "heading": "PDF p. 8: 3.4. MA-MS1DCNN (78ca293f813c1b06:p8:215:782788c4a602)",
+      "pdf_page": 8,
+      "printed_page": "8 of 19",
+      "summary": "Figure 7. Structure of Hybrid Attention Module."
+    },
+    {
+      "section": "216",
+      "heading": "PDF p. 8: 3.4. MA-MS1DCNN (78ca293f813c1b06:p8:216:4ed7ff2ea7e3)",
+      "pdf_page": 8,
+      "printed_page": "8 of 19",
+      "summary": "The output of the HAM can be expressed as follows: I have checked I have checked I have checked I have checked"
+    },
+    {
+      "section": "217",
+      "heading": "PDF p. 8: 3.4. MA-MS1DCNN (78ca293f813c1b06:p8:217:feba72ca51d6)",
+      "pdf_page": 8,
+      "printed_page": "8 of 19",
+      "summary": "YIAM = IIAM ⊗ X + X (23)"
+    },
+    {
+      "section": "218",
+      "heading": "PDF p. 8: 3.4. MA-MS1DCNN (78ca293f813c1b06:p8:218:1134bc7f4750)",
+      "pdf_page": 8,
+      "printed_page": "8 of 19",
+      "summary": "YHAM = ICAM ⊗ YIAM + YIAM (24)"
+    },
+    {
+      "section": "219",
+      "heading": "PDF p. 8: 3.4. MA-MS1DCNN (78ca293f813c1b06:p8:219:c5b6f6044566)",
+      "pdf_page": 8,
+      "printed_page": "8 of 19",
+      "summary": "where X is the input feature map of the HAM, IIAM is the importance attention weight, YIAM is the output feature map of the IAM, ICAM is the correlation attention weight, and YHAM is the output feature map of the HAM."
+    },
+    {
+      "section": "220",
+      "heading": "PDF p. 8: 3.4. MA-MS1DCNN (78ca293f813c1b06:p8:220:ed59bc50791c)",
+      "pdf_page": 8,
+      "printed_page": "8 of 19",
+      "summary": "3.4. MA-MS1DCNN The constructed attention module is embedded into a 1DCNN to propose an MA- MS1DCNN. The 1DCNN was selected because the signals collected by the sensors are time-series data represented as one-dimensional structures, which are suitable for input to a 1DCNN. In addition, a 2DCNN typically needs to convert one-dimensional sensor signals (e.g., via wavelet transform and Fourier transform). However, in this conversion process, the sequence and period information of the original signal may be lost. The 1DCNN also has a smaller number of parameters, which facilitates effective real-time diagnosis compared to"
+    },
+    {
+      "section": "221",
+      "heading": "PDF p. 8: 3.4. MA-MS1DCNN (78ca293f813c1b06:p8:221:011537864e47)",
+      "pdf_page": 8,
+      "printed_page": "8 of 19",
+      "summary": "the 2DCNN. For example, the input layer of the 2DCNN in [13] was 224 × 224 × 3. The"
+    },
+    {
+      "section": "222",
+      "heading": "PDF p. 9: 3.4. MA-MS1DCNN (78ca293f813c1b06:p9:222:1c50687e004e)",
+      "pdf_page": 9,
+      "printed_page": "9 of 19",
+      "summary": "MA-MS1DCNN comprises a feature extraction layer, a feature fusion layer, and a fault"
+    },
+    {
+      "section": "223",
+      "heading": "PDF p. 9: 3.4. MA-MS1DCNN (78ca293f813c1b06:p9:223:d3c257e9a881)",
+      "pdf_page": 9,
+      "printed_page": "9 of 19",
+      "summary": "classification layer, and its overall structure is shown in Figure 8."
+    },
+    {
+      "section": "224",
+      "heading": "PDF p. 9: 3.4. MA-MS1DCNN (78ca293f813c1b06:p9:224:073ac775b785)",
+      "pdf_page": 9,
+      "printed_page": "9 of 19",
+      "summary": "Sensors 2024, 24, x FOR PEER REVIEW 9 of 20"
+    },
+    {
+      "section": "225",
+      "heading": "PDF p. 9: 3.4. MA-MS1DCNN (78ca293f813c1b06:p9:225:782788c4a602)",
+      "pdf_page": 9,
+      "printed_page": "9 of 19",
+      "summary": "Figure 7. Structure of Hybrid Attention Module."
+    },
+    {
+      "section": "226",
+      "heading": "PDF p. 9: 3.4. MA-MS1DCNN (78ca293f813c1b06:p9:226:6d62c92f426f)",
+      "pdf_page": 9,
+      "printed_page": "9 of 19",
+      "summary": "3.4. MA-MS1DCNN The constructed attention module is embedded into a 1DCNN to propose a n MA- MS1DCNN. The 1DCNN was selected because the signals collected by the sensors are time-series data represented as one -dimensional structures, which are suitable for input to a 1DCNN. In addition, a 2DCNN typically needs to convert one -dimensional sensor signals (e.g., via wavelet transform and Fourier transform). However, in this conversion process, the sequence and period information of the original signal may be lost. The 1DCNN also has a smaller number of parameters, which facilitates effective real-time di- agnosis compared to the 2DCNN. For example, the input layer of the 2DCNN in [13] was 224 × 224 × 3. The MA -MS1DCNN comprises a feature extraction layer, a feature fusion"
+    },
+    {
+      "section": "227",
+      "heading": "PDF p. 9: 3.4. MA-MS1DCNN (78ca293f813c1b06:p9:227:ccd8d86f0065)",
+      "pdf_page": 9,
+      "printed_page": "9 of 19",
+      "summary": "layer, and a fault classification layer, and its overall structure is shown in Figure 8."
+    },
+    {
+      "section": "228",
+      "heading": "PDF p. 9: 3.4. MA-MS1DCNN (78ca293f813c1b06:p9:228:8914ddc45b8e)",
+      "pdf_page": 9,
+      "printed_page": "9 of 19",
+      "summary": "Figure 8. Framework of the proposed method."
+    },
+    {
+      "section": "229",
+      "heading": "PDF p. 9: 3.4. MA-MS1DCNN (78ca293f813c1b06:p9:229:d12d63b7cbb9)",
+      "pdf_page": 9,
+      "printed_page": "9 of 19",
+      "summary": "The feature extraction layer comprises multiple feature extractors, which are used to extract deep features from raw data with different sampling rates. Each feature extractor contains two convolution blocks comprising a convolution layer, a normalization layer,"
+    },
+    {
+      "section": "230",
+      "heading": "PDF p. 9: 3.4. MA-MS1DCNN (78ca293f813c1b06:p9:230:8914ddc45b8e)",
+      "pdf_page": 9,
+      "printed_page": "9 of 19",
+      "summary": "Figure 8. Framework of the proposed method."
+    },
+    {
+      "section": "231",
+      "heading": "PDF p. 9: 3.4. MA-MS1DCNN (78ca293f813c1b06:p9:231:7bd061df7e2f)",
+      "pdf_page": 9,
+      "printed_page": "9 of 19",
+      "summary": "The feature extraction layer comprises multiple feature extractors, which are used to extract deep features from raw data with different sampling rates. Each feature extractor contains two convolution blocks comprising a convolution layer, a normalization layer, an activation function layer, and a pooling layer. To suppress high-frequency noise and preserve periodic information, unlike image processing methods that frequently use convo-"
+    },
+    {
+      "section": "232",
+      "heading": "PDF p. 9: 3.4. MA-MS1DCNN (78ca293f813c1b06:p9:232:02c85db30e80)",
+      "pdf_page": 9,
+      "printed_page": "9 of 19",
+      "summary": "lution kernels of size 3 × 3 or 5 × 5, in the first convolutional layer, the MA-MS1DCNN"
+    },
+    {
+      "section": "233",
+      "heading": "PDF p. 9: 3.4. MA-MS1DCNN (78ca293f813c1b06:p9:233:2361d5d842bd)",
+      "pdf_page": 9,
+      "printed_page": "9 of 19",
+      "summary": "uses a large convolution kernel (e.g., a convolution kernel size of 100 for the 100 Hz feature extractor) to extract the features. Then, the ReLU activation function is applied after the con- volutional layer. Through this activation function’s mapping, the MA-MS1DCNN can learn more complex nonlinear features. Finally, the max pooling layer is used to reduce the fea- ture dimension while extracting the most representative features. Here, the input of ther-th"
+    },
+    {
+      "section": "234",
+      "heading": "PDF p. 9: 3.4. MA-MS1DCNN (78ca293f813c1b06:p9:234:4b41e44061e4)",
+      "pdf_page": 9,
+      "printed_page": "9 of 19",
+      "summary": "feature extractor is Xr = [Xr"
+    },
+    {
+      "section": "235",
+      "heading": "PDF p. 9: 3.4. MA-MS1DCNN (78ca293f813c1b06:p9:235:e688a5870b80)",
+      "pdf_page": 9,
+      "printed_page": "9 of 19",
+      "summary": "1, Xr 2, . . ., Xr N], Xr"
+    },
+    {
+      "section": "236",
+      "heading": "PDF p. 9: 3.4. MA-MS1DCNN (78ca293f813c1b06:p9:236:dc9412349838)",
+      "pdf_page": 9,
+      "printed_page": "9 of 19",
+      "summary": "i ∈ RM×1, where N is the number of sensors at"
+    },
+    {
+      "section": "237",
+      "heading": "PDF p. 9: 3.4. MA-MS1DCNN (78ca293f813c1b06:p9:237:303485af4d7a)",
+      "pdf_page": 9,
+      "printed_page": "9 of 19",
+      "summary": "the same sampling rate, and M is the number of samples. After the convolution operation,"
+    },
+    {
+      "section": "238",
+      "heading": "PDF p. 9: 3.4. MA-MS1DCNN (78ca293f813c1b06:p9:238:a0f62b00b815)",
+      "pdf_page": 9,
+      "printed_page": "9 of 19",
+      "summary": "the timing data are converted into a multichannel feature map Z = [Z1, Z1, . . ., Zr, . . ., ZR]."
+    },
+    {
+      "section": "239",
+      "heading": "PDF p. 9: 3.4. MA-MS1DCNN (78ca293f813c1b06:p9:239:41f38dfd99db)",
+      "pdf_page": 9,
+      "printed_page": "9 of 19",
+      "summary": "The r-th multichannel feature map is expressed as Zr = [Zr"
+    },
+    {
+      "section": "240",
+      "heading": "PDF p. 9: 3.4. MA-MS1DCNN (78ca293f813c1b06:p9:240:d7a22af761e0)",
+      "pdf_page": 9,
+      "printed_page": "9 of 19",
+      "summary": "1, Zr 2, . . ., Zr C], Zr"
+    },
+    {
+      "section": "241",
+      "heading": "PDF p. 9: 3.4. MA-MS1DCNN (78ca293f813c1b06:p9:241:f7d3fcd6340d)",
+      "pdf_page": 9,
+      "printed_page": "9 of 19",
+      "summary": "i ∈ RW×1, where"
+    },
+    {
+      "section": "242",
+      "heading": "PDF p. 9: 3.4. MA-MS1DCNN (78ca293f813c1b06:p9:242:e54b07148d09)",
+      "pdf_page": 9,
+      "printed_page": "9 of 19",
+      "summary": "W is the length of the feature map and C is the number of feature map channels. To reduce the redundancy of the features and optimize the extracted features, in the feature fusion layer, the multichannel feature map Z undergoes processing by the HAM, where the channel weights are assigned to recalibrate the multichannel feature"
+    },
+    {
+      "section": "243",
+      "heading": "PDF p. 9: 3.4. MA-MS1DCNN (78ca293f813c1b06:p9:243:e6d0e5edd8ad)",
+      "pdf_page": 9,
+      "printed_page": "9 of 19",
+      "summary": "map Z into feature Y = [Y1, Y2, . . ., Yr, . . ., YR], Yr ∈ RW×C. This process does not change"
+    },
+    {
+      "section": "244",
+      "heading": "PDF p. 9: 3.4. MA-MS1DCNN (78ca293f813c1b06:p9:244:4061eaff5397)",
+      "pdf_page": 9,
+      "printed_page": "9 of 19",
+      "summary": "the size and dimension of the features. Then, feature fusion is performed via flattening and concatenation to output the fused feature map T. Using the attention mechanism to guide multisource data fusion allows the model to utilize important information from multisource data selectively to learn more complex and useful features, which improves the fault diagnosis performance. This process is expressed as follows. Yr"
+    },
+    {
+      "section": "245",
+      "heading": "PDF p. 9: 3.4. MA-MS1DCNN (78ca293f813c1b06:p9:245:22dfd19fa39f)",
+      "pdf_page": 9,
+      "printed_page": "9 of 19",
+      "summary": "f l = Ff latten (Yr) = [yr"
+    },
+    {
+      "section": "246",
+      "heading": "PDF p. 9: 3.4. MA-MS1DCNN (78ca293f813c1b06:p9:246:f7d378b979c8)",
+      "pdf_page": 9,
+      "printed_page": "9 of 19",
+      "summary": "11, yr 12, . . . ,yr 1W, . . . ,yr C1, yr C2, . . . ,yr CW ] (25)"
+    },
+    {
+      "section": "247",
+      "heading": "PDF p. 9: 3.4. MA-MS1DCNN (78ca293f813c1b06:p9:247:6b1594877cbc)",
+      "pdf_page": 9,
+      "printed_page": "9 of 19",
+      "summary": "T = [Y1"
+    },
+    {
+      "section": "248",
+      "heading": "PDF p. 9: 3.4. MA-MS1DCNN (78ca293f813c1b06:p9:248:c700f78221b8)",
+      "pdf_page": 9,
+      "printed_page": "9 of 19",
+      "summary": "f l, Y2 f l, . . . ,Yr f l, . . . ,YR f l] (26) where Ff latten represents the flattening operation, W is the feature length after recalibration, C is the number of feature map channels after recalibration, and Yr f l represents the r-th recalibration feature after the flattening operation."
+    },
+    {
+      "section": "249",
+      "heading": "PDF p. 10: 3.4. MA-MS1DCNN (78ca293f813c1b06:p10:249:8090b1ff2750)",
+      "pdf_page": 10,
+      "printed_page": "10 of 19",
+      "summary": "The fault classification layer uses two fully connected layers to reduce the dimension- ality of the fusion feature T in a layer-by-layer manner, and the ReLU activation function is implemented to enhance the model’s representation ability. In addition, the Softmax function is used to convert the output of the fully connected layer into the probability of each category of fault."
+    },
+    {
+      "section": "250",
+      "heading": "PDF p. 10: 3.4. MA-MS1DCNN (78ca293f813c1b06:p10:250:395c4827a6c6)",
+      "pdf_page": 10,
+      "printed_page": "10 of 19",
+      "summary": "G = Ff c(δ(Ff c(T))) (27)"
+    },
+    {
+      "section": "251",
+      "heading": "PDF p. 10: 3.4. MA-MS1DCNN (78ca293f813c1b06:p10:251:e6cffeb05713)",
+      "pdf_page": 10,
+      "printed_page": "10 of 19",
+      "summary": "Pj = exp(Gj)"
+    },
+    {
+      "section": "252",
+      "heading": "PDF p. 10: 3.4. MA-MS1DCNN (78ca293f813c1b06:p10:252:4cdfb4e89dda)",
+      "pdf_page": 10,
+      "printed_page": "10 of 19",
+      "summary": "∑K"
+    },
+    {
+      "section": "253",
+      "heading": "PDF p. 10: 3.4. MA-MS1DCNN (78ca293f813c1b06:p10:253:cc9cebc44d65)",
+      "pdf_page": 10,
+      "printed_page": "10 of 19",
+      "summary": "k=1 exp(Gk)"
+    },
+    {
+      "section": "254",
+      "heading": "PDF p. 10: 3.4. MA-MS1DCNN (78ca293f813c1b06:p10:254:fba28bd01c7b)",
+      "pdf_page": 10,
+      "printed_page": "10 of 19",
+      "summary": "(28) where Pj is the probability of category j, Ff c is the fully connected layer function, K is the number of fault categories, and G is the Softmax input vector."
+    },
+    {
+      "section": "255",
+      "heading": "PDF p. 10: 4. Experiment and Discussion (78ca293f813c1b06:p10:255:cbf4cdbf2d2e)",
+      "pdf_page": 10,
+      "printed_page": "10 of 19",
+      "summary": "4. Experiment and Discussion"
+    },
+    {
+      "section": "256",
+      "heading": "PDF p. 10: 4.1. Experimental Dataset (78ca293f813c1b06:p10:256:340fa2646386)",
+      "pdf_page": 10,
+      "printed_page": "10 of 19",
+      "summary": "4.1. Experimental Dataset In this study, the hydraulic system dataset from the UCI database was used to verify the performance of the proposed fault diagnosis method. The structure of the hydraulic"
+    },
+    {
+      "section": "257",
+      "heading": "PDF p. 10: 4.1. Experimental Dataset (78ca293f813c1b06:p10:257:419d629fbd8a)",
+      "pdf_page": 10,
+      "printed_page": "10 of 19",
+      "summary": "system is shown in Figure 9, which is briefly described below."
+    },
+    {
+      "section": "258",
+      "heading": "PDF p. 10: 4.1. Experimental Dataset (78ca293f813c1b06:p10:258:4c79160c97b0)",
+      "pdf_page": 10,
+      "printed_page": "10 of 19",
+      "summary": "Sensors 2024, 24, x FOR PEER REVIEW 11 of 20"
+    },
+    {
+      "section": "259",
+      "heading": "PDF p. 10: 4.1. Experimental Dataset (78ca293f813c1b06:p10:259:4d69ed672480)",
+      "pdf_page": 10,
+      "printed_page": "10 of 19",
+      "summary": "Figure 9. Structure of hydraulic system."
+    },
+    {
+      "section": "260",
+      "heading": "PDF p. 10: 4.1. Experimental Dataset (78ca293f813c1b06:p10:260:406383af1e18)",
+      "pdf_page": 10,
+      "printed_page": "10 of 19",
+      "summary": "The load level of the hydraulic system is controlled by a (V11) proportional pressure valve. By adjusting the parameters of the V11, the hydraulic system can simulate either a stable working cycle with a constant load or an unstable working cycle with a un iform load change. Here, the working period was fixed to 60 s, and a total of 2205 samples were collected (1449 samples of a steady-state work cycle and 756 samples of an unstable work cycle). To verify the generalizability of the proposed method, this experiment did not dif- ferentiate the data of different states. The data were collected from seventeen sensors (fourteen real sensors and three virtual sensors), which were categorized into three differ- ent sampling frequencies: seven sensors with a frequency of 100 Hz (including six pres- sure sensors (PS1–PS6) and one power sensor (ESP1)), two pressure sensors at 10 Hz (FS1– FS2), and eight sensors at 1 Hz (including four temperature sensors (TS1–TS4), one vibra- tion (VS) sensor, one cooling power (CP) sensor, one cooling efficiency (CE) sensor, and one system efficiency (SE) sensor). In addition, failure sample data were acquired by sim- ulating the degradation of several important components (i.e., the hydraulic cooler, pumps, valves, and accumulators). The details of the component degradation are shown"
+    },
+    {
+      "section": "261",
+      "heading": "PDF p. 10: 4.1. Experimental Dataset (78ca293f813c1b06:p10:261:10372cedfc49)",
+      "pdf_page": 10,
+      "printed_page": "10 of 19",
+      "summary": "in Table 1. Note that component degradation may occur simultaneously, which increases"
+    },
+    {
+      "section": "262",
+      "heading": "PDF p. 10: 4.1. Experimental Dataset (78ca293f813c1b06:p10:262:f8d7297ceb75)",
+      "pdf_page": 10,
+      "printed_page": "10 of 19",
+      "summary": "the difficulty of the fault diagnosis process."
+    },
+    {
+      "section": "263",
+      "heading": "PDF p. 10: 4.1. Experimental Dataset (78ca293f813c1b06:p10:263:3bc03f5edfcb)",
+      "pdf_page": 10,
+      "printed_page": "10 of 19",
+      "summary": "Table 1. Component failure and failure levels."
+    },
+    {
+      "section": "264",
+      "heading": "PDF p. 10: 4.1. Experimental Dataset (78ca293f813c1b06:p10:264:1bcb2bf1a163)",
+      "pdf_page": 10,
+      "printed_page": "10 of 19",
+      "summary": "Component Fault Condition Sample Number Cooler C1 Cooling power decrease Full efficiency 732 Reduced efficiency 732 Close to total failure 741 Valve V10 Switching degradation Optimal switching behavior 1125 Small lag 360 Severe lag 360 Close to total failure 360"
+    },
+    {
+      "section": "265",
+      "heading": "PDF p. 10: 4.1. Experimental Dataset (78ca293f813c1b06:p10:265:4d69ed672480)",
+      "pdf_page": 10,
+      "printed_page": "10 of 19",
+      "summary": "Figure 9. Structure of hydraulic system."
+    },
+    {
+      "section": "266",
+      "heading": "PDF p. 10: 4.1. Experimental Dataset (78ca293f813c1b06:p10:266:71d0d138f1d6)",
+      "pdf_page": 10,
+      "printed_page": "10 of 19",
+      "summary": "The load level of the hydraulic system is controlled by a (V11) proportional pressure valve. By adjusting the parameters of the V11, the hydraulic system can simulate either a stable working cycle with a constant load or an unstable working cycle with a uniform load change. Here, the working period was fixed to 60 s, and a total of 2205 samples were collected (1449 samples of a steady-state work cycle and 756 samples of an unstable work cycle). To verify the generalizability of the proposed method, this experiment did not differentiate the data of different states. The data were collected from seventeen sensors (fourteen real sensors and three virtual sensors), which were categorized into three different sampling frequencies: seven sensors with a frequency of 100 Hz (including six pressure sensors (PS1–PS6) and one power sensor (ESP1)), two pressure sensors at 10 Hz (FS1–FS2), and eight sensors at 1 Hz (including four temperature sensors (TS1–TS4), one vibration (VS) sensor, one cooling power (CP) sensor, one cooling efficiency (CE) sensor, and one system efficiency (SE) sensor). In addition, failure sample data were acquired by simulating the degradation of several important components (i.e., the hydraulic cooler, pumps, valves,"
+    },
+    {
+      "section": "267",
+      "heading": "PDF p. 11: 4.1. Experimental Dataset (78ca293f813c1b06:p11:267:4d673c908818)",
+      "pdf_page": 11,
+      "printed_page": "11 of 19",
+      "summary": "and accumulators). The details of the component degradation are shown in Table 1. Note"
+    },
+    {
+      "section": "268",
+      "heading": "PDF p. 11: 4.1. Experimental Dataset (78ca293f813c1b06:p11:268:318cc5db30d1)",
+      "pdf_page": 11,
+      "printed_page": "11 of 19",
+      "summary": "that component degradation may occur simultaneously, which increases the difficulty of the fault diagnosis process."
+    },
+    {
+      "section": "269",
+      "heading": "PDF p. 11: 4.1. Experimental Dataset (78ca293f813c1b06:p11:269:3bc03f5edfcb)",
+      "pdf_page": 11,
+      "printed_page": "11 of 19",
+      "summary": "Table 1. Component failure and failure levels."
+    },
+    {
+      "section": "270",
+      "heading": "PDF p. 11: 4.1. Experimental Dataset (78ca293f813c1b06:p11:270:227282807df4)",
+      "pdf_page": 11,
+      "printed_page": "11 of 19",
+      "summary": "Component Fault Condition Sample Number Cooler C1 Cooling power decrease Full efficiency 732 Reduced efficiency 732 Close to total failure 741 Valve V10 Switching degradation Optimal switching behavior 1125 Small lag 360 Severe lag 360 Close to total failure 360 Pump MP1 Internal leakage Severe leakage 1221 Weak leakage 492 No leakage 492 Accumulators A1–A4 Gas leakage Optimal pressure 808 Slightly reduced pressure 399 Severely reduced pressure 399 Close to total failure 599"
+    },
+    {
+      "section": "271",
+      "heading": "PDF p. 11: 4.2. Experimental Details (78ca293f813c1b06:p11:271:945765fdc351)",
+      "pdf_page": 11,
+      "printed_page": "11 of 19",
+      "summary": "4.2. Experimental Details To compare the experimental results, the selection of sensors was consistent with that reported in the literature [20]. Here, three types of sensors with different frequencies were used, including sensors PS1–PS5 (sampling frequency: 100 Hz), FS1 and FS2 (sampling frequency: 10 Hz), and the TS1, VS, CP , and SE sensors (sampling frequency: 1 Hz). The"
+    },
+    {
+      "section": "272",
+      "heading": "PDF p. 11: 4.2. Experimental Details (78ca293f813c1b06:p11:272:3934bc46c128)",
+      "pdf_page": 11,
+      "printed_page": "11 of 19",
+      "summary": "model parameters are shown in Table 2, taking the pump fault diagnosis method as an"
+    },
+    {
+      "section": "273",
+      "heading": "PDF p. 11: 4.2. Experimental Details (78ca293f813c1b06:p11:273:e1132e130b96)",
+      "pdf_page": 11,
+      "printed_page": "11 of 19",
+      "summary": "example. The 2205 samples were randomly disrupted and divided into training and testing sets in a ratio of 8:2. Both training and testing were based on the Pytorch framework in Python 3.9. The hardware environment included a 12th Gen Intel(R) Core(TM) i7- 12650H 2.30 GHz processor (Intel, Santa Clara, CA, USA) and an NVIDIA GeForce RTX 4060 GPU (NVIDIA, Santa Clara, CA, USA). Each sample was processed by taking the standard normalization method of subtracting mean and dividing by standard deviation to accelerate the convergence of the model. The Adam optimizer was used during the training process, and the cross-entropy loss function was selected for backpropagation to update the parameters. Here, the learning rate was updated using the learning rate decay approach, which was scaled down to 10% of the original learning rate every 50 iterations. The selection of each hyperparameter was determined based on repeated experiments and manual optimization to obtain the best results. The hyperparameters of the proposed"
+    },
+    {
+      "section": "274",
+      "heading": "PDF p. 11: 4.2. Experimental Details (78ca293f813c1b06:p11:274:074e49b0bd47)",
+      "pdf_page": 11,
+      "printed_page": "11 of 19",
+      "summary": "network model are shown in Table 3. It should be noted that the proposed method is"
+    },
+    {
+      "section": "275",
+      "heading": "PDF p. 11: 4.2. Experimental Details (78ca293f813c1b06:p11:275:259000e5df91)",
+      "pdf_page": 11,
+      "printed_page": "11 of 19",
+      "summary": "robust against parameter selection, and parameter variations have little effect on the final results. The pump fault diagnosis model is used as an experimental object to conduct"
+    },
+    {
+      "section": "276",
+      "heading": "PDF p. 11: 4.2. Experimental Details (78ca293f813c1b06:p11:276:55ef339765bc)",
+      "pdf_page": 11,
+      "printed_page": "11 of 19",
+      "summary": "hyperparameter sensitivity experiments, and the specific results are shown in Table 4."
+    },
+    {
+      "section": "277",
+      "heading": "PDF p. 12: 4.2. Experimental Details (78ca293f813c1b06:p12:277:2ff34f8a463c)",
+      "pdf_page": 12,
+      "printed_page": "12 of 19",
+      "summary": "Table 2. Parameters in fault diagnosis of the pump."
+    },
+    {
+      "section": "278",
+      "heading": "PDF p. 12: 4.2. Experimental Details (78ca293f813c1b06:p12:278:bacadee8e515)",
+      "pdf_page": 12,
+      "printed_page": "12 of 19",
+      "summary": "Extractor 1 2 3 Input length 6000 600 60 Number of sensors 5 2 8 Output channel (Conv1) 16 8 16 Size (Conv1) 100 30 5 Strides (Conv1) 8 1 1 Output channel (Conv2) 32 16 32 Size (Conv2) 15 7 3 Strides (Conv2) 3 1 1 Output nodes (fc1) 32 Output nodes (fc2) 3"
+    },
+    {
+      "section": "279",
+      "heading": "PDF p. 12: 4.2. Experimental Details (78ca293f813c1b06:p12:279:e3d8e73c1101)",
+      "pdf_page": 12,
+      "printed_page": "12 of 19",
+      "summary": "Table 3. Training parameter settings."
+    },
+    {
+      "section": "280",
+      "heading": "PDF p. 12: 4.2. Experimental Details (78ca293f813c1b06:p12:280:29bca035f881)",
+      "pdf_page": 12,
+      "printed_page": "12 of 19",
+      "summary": "Component Cooler Valve Pump Acc Optimizer Adam Adam Adam Adam"
+    },
+    {
+      "section": "281",
+      "heading": "PDF p. 12: 4.2. Experimental Details (78ca293f813c1b06:p12:281:c839f52a5b00)",
+      "pdf_page": 12,
+      "printed_page": "12 of 19",
+      "summary": "Minibatch 64 64 32 32"
+    },
+    {
+      "section": "282",
+      "heading": "PDF p. 12: 4.2. Experimental Details (78ca293f813c1b06:p12:282:7cfa05459ad2)",
+      "pdf_page": 12,
+      "printed_page": "12 of 19",
+      "summary": "Epochs 125 125 125 200"
+    },
+    {
+      "section": "283",
+      "heading": "PDF p. 12: 4.2. Experimental Details (78ca293f813c1b06:p12:283:d0a760532ff4)",
+      "pdf_page": 12,
+      "printed_page": "12 of 19",
+      "summary": "Learning rate 0.001 0.001 0.0005 0.0005"
+    },
+    {
+      "section": "284",
+      "heading": "PDF p. 12: 4.2. Experimental Details (78ca293f813c1b06:p12:284:e723db36b4de)",
+      "pdf_page": 12,
+      "printed_page": "12 of 19",
+      "summary": "Drop factor 0.1 0.1 0.1 0.1"
+    },
+    {
+      "section": "285",
+      "heading": "PDF p. 12: 4.2. Experimental Details (78ca293f813c1b06:p12:285:48d34294cf66)",
+      "pdf_page": 12,
+      "printed_page": "12 of 19",
+      "summary": "Drop epoch 50 50 50 60"
+    },
+    {
+      "section": "286",
+      "heading": "PDF p. 12: 4.2. Experimental Details (78ca293f813c1b06:p12:286:49594a5a4f34)",
+      "pdf_page": 12,
+      "printed_page": "12 of 19",
+      "summary": "Table 4. Results of parameter sensitivity analysis."
+    },
+    {
+      "section": "287",
+      "heading": "PDF p. 12: 4.2. Experimental Details (78ca293f813c1b06:p12:287:331eb6a3d1f0)",
+      "pdf_page": 12,
+      "printed_page": "12 of 19",
+      "summary": "Batch Size Learning Rate"
+    },
+    {
+      "section": "288",
+      "heading": "PDF p. 12: 4.2. Experimental Details (78ca293f813c1b06:p12:288:e30766fa35c3)",
+      "pdf_page": 12,
+      "printed_page": "12 of 19",
+      "summary": "0.01 0.001 0.0005 0.00001"
+    },
+    {
+      "section": "289",
+      "heading": "PDF p. 12: 4.2. Experimental Details (78ca293f813c1b06:p12:289:a844383d5058)",
+      "pdf_page": 12,
+      "printed_page": "12 of 19",
+      "summary": "16 99.45 99.70 99.73 99.68"
+    },
+    {
+      "section": "290",
+      "heading": "PDF p. 12: 4.2. Experimental Details (78ca293f813c1b06:p12:290:c418ee824a74)",
+      "pdf_page": 12,
+      "printed_page": "12 of 19",
+      "summary": "32 99.53 99.72 99.76 99.71"
+    },
+    {
+      "section": "291",
+      "heading": "PDF p. 12: 4.2. Experimental Details (78ca293f813c1b06:p12:291:406fd6baea0b)",
+      "pdf_page": 12,
+      "printed_page": "12 of 19",
+      "summary": "64 99.57 99.69 99.72 99.65"
+    },
+    {
+      "section": "292",
+      "heading": "PDF p. 12: 4.2. Experimental Details (78ca293f813c1b06:p12:292:09dca6df3d25)",
+      "pdf_page": 12,
+      "printed_page": "12 of 19",
+      "summary": "128 99.49 99.67 99.70 99.63"
+    },
+    {
+      "section": "293",
+      "heading": "PDF p. 12: 4.3. Feature Visualization Analysis (78ca293f813c1b06:p12:293:3ddf8fd1281d)",
+      "pdf_page": 12,
+      "printed_page": "12 of 19",
+      "summary": "4.3. Feature Visualization Analysis To gain an intuitive understanding of the impact of the attention mechanism on the fault diagnosis of hydraulic systems, we selected a hydraulic pump as the analysis subject and employed t-SNE [35] to visualize the feature output at different stages of the model. First, we input the test data to the trained model and extracted feature maps from the various stages of the output. Then, the extracted high-dimensional feature maps were mapped to a 2D plane using t-SNE, where the features were represented as points within a 2D coordinate system. Finally, a scatter plot was generated based on these coordinates. To verify the effectiveness of the HAM, this paper selectively extracts three kinds of features: the features learned by the feature extractor, the features optimized by the HAM, and the"
+    },
+    {
+      "section": "294",
+      "heading": "PDF p. 12: 4.3. Feature Visualization Analysis (78ca293f813c1b06:p12:294:36947054af48)",
+      "pdf_page": 12,
+      "printed_page": "12 of 19",
+      "summary": "features learned by the classification. As shown in Figure 10, after feature extraction, the"
+    },
+    {
+      "section": "295",
+      "heading": "PDF p. 12: 4.3. Feature Visualization Analysis (78ca293f813c1b06:p12:295:634ee4e7c522)",
+      "pdf_page": 12,
+      "printed_page": "12 of 19",
+      "summary": "fault samples with severe leakage were nearly completely separated from the other types of samples, and significant overlap between the samples with weak leakage and no leakage can be observed. After recalibrating the channel weights using the proposed attention mechanism, the number of overlapping samples was reduced significantly, which indicates that introducing the attention mechanism can significantly improve the fault identification"
+    },
+    {
+      "section": "296",
+      "heading": "PDF p. 12: 4.3. Feature Visualization Analysis (78ca293f813c1b06:p12:296:fa3f2df3268b)",
+      "pdf_page": 12,
+      "printed_page": "12 of 19",
+      "summary": "performance. The results of the final classifier are shown in Figure 10c. As can be seen,"
+    },
+    {
+      "section": "297",
+      "heading": "PDF p. 12: 4.3. Feature Visualization Analysis (78ca293f813c1b06:p12:297:dc99c4afd0c5)",
+      "pdf_page": 12,
+      "printed_page": "12 of 19",
+      "summary": "three types of fault samples are completely separated, the clustering boundary is clear, and there is no overlapping phenomenon. These results indicate that the proposed fault diagnosis framework can effectively realize accurate diagnosis of the hydraulic system."
+    },
+    {
+      "section": "298",
+      "heading": "PDF p. 13: 4.3. Feature Visualization Analysis (78ca293f813c1b06:p13:298:a7bc6ac6f8db)",
+      "pdf_page": 13,
+      "printed_page": "13 of 19",
+      "summary": "Sensors 2024, 24, x FOR PEER REVIEW 13 of 20"
+    },
+    {
+      "section": "299",
+      "heading": "PDF p. 13: 4.3. Feature Visualization Analysis (78ca293f813c1b06:p13:299:e3d8e73c1101)",
+      "pdf_page": 13,
+      "printed_page": "13 of 19",
+      "summary": "Table 3. Training parameter settings."
+    },
+    {
+      "section": "300",
+      "heading": "PDF p. 13: 4.3. Feature Visualization Analysis (78ca293f813c1b06:p13:300:29bca035f881)",
+      "pdf_page": 13,
+      "printed_page": "13 of 19",
+      "summary": "Component Cooler Valve Pump Acc Optimizer Adam Adam Adam Adam"
+    },
+    {
+      "section": "301",
+      "heading": "PDF p. 13: 4.3. Feature Visualization Analysis (78ca293f813c1b06:p13:301:c839f52a5b00)",
+      "pdf_page": 13,
+      "printed_page": "13 of 19",
+      "summary": "Minibatch 64 64 32 32"
+    },
+    {
+      "section": "302",
+      "heading": "PDF p. 13: 4.3. Feature Visualization Analysis (78ca293f813c1b06:p13:302:7cfa05459ad2)",
+      "pdf_page": 13,
+      "printed_page": "13 of 19",
+      "summary": "Epochs 125 125 125 200"
+    },
+    {
+      "section": "303",
+      "heading": "PDF p. 13: 4.3. Feature Visualization Analysis (78ca293f813c1b06:p13:303:d0a760532ff4)",
+      "pdf_page": 13,
+      "printed_page": "13 of 19",
+      "summary": "Learning rate 0.001 0.001 0.0005 0.0005"
+    },
+    {
+      "section": "304",
+      "heading": "PDF p. 13: 4.3. Feature Visualization Analysis (78ca293f813c1b06:p13:304:e723db36b4de)",
+      "pdf_page": 13,
+      "printed_page": "13 of 19",
+      "summary": "Drop factor 0.1 0.1 0.1 0.1"
+    },
+    {
+      "section": "305",
+      "heading": "PDF p. 13: 4.3. Feature Visualization Analysis (78ca293f813c1b06:p13:305:48d34294cf66)",
+      "pdf_page": 13,
+      "printed_page": "13 of 19",
+      "summary": "Drop epoch 50 50 50 60"
+    },
+    {
+      "section": "306",
+      "heading": "PDF p. 13: 4.3. Feature Visualization Analysis (78ca293f813c1b06:p13:306:49594a5a4f34)",
+      "pdf_page": 13,
+      "printed_page": "13 of 19",
+      "summary": "Table 4. Results of parameter sensitivity analysis."
+    },
+    {
+      "section": "307",
+      "heading": "PDF p. 13: 4.3. Feature Visualization Analysis (78ca293f813c1b06:p13:307:331eb6a3d1f0)",
+      "pdf_page": 13,
+      "printed_page": "13 of 19",
+      "summary": "Batch Size Learning Rate"
+    },
+    {
+      "section": "308",
+      "heading": "PDF p. 13: 4.3. Feature Visualization Analysis (78ca293f813c1b06:p13:308:e30766fa35c3)",
+      "pdf_page": 13,
+      "printed_page": "13 of 19",
+      "summary": "0.01 0.001 0.0005 0.00001"
+    },
+    {
+      "section": "309",
+      "heading": "PDF p. 13: 4.3. Feature Visualization Analysis (78ca293f813c1b06:p13:309:a844383d5058)",
+      "pdf_page": 13,
+      "printed_page": "13 of 19",
+      "summary": "16 99.45 99.70 99.73 99.68"
+    },
+    {
+      "section": "310",
+      "heading": "PDF p. 13: 4.3. Feature Visualization Analysis (78ca293f813c1b06:p13:310:c418ee824a74)",
+      "pdf_page": 13,
+      "printed_page": "13 of 19",
+      "summary": "32 99.53 99.72 99.76 99.71"
+    },
+    {
+      "section": "311",
+      "heading": "PDF p. 13: 4.3. Feature Visualization Analysis (78ca293f813c1b06:p13:311:406fd6baea0b)",
+      "pdf_page": 13,
+      "printed_page": "13 of 19",
+      "summary": "64 99.57 99.69 99.72 99.65"
+    },
+    {
+      "section": "312",
+      "heading": "PDF p. 13: 4.3. Feature Visualization Analysis (78ca293f813c1b06:p13:312:09dca6df3d25)",
+      "pdf_page": 13,
+      "printed_page": "13 of 19",
+      "summary": "128 99.49 99.67 99.70 99.63"
+    },
+    {
+      "section": "313",
+      "heading": "PDF p. 13: 4.3. Feature Visualization Analysis (78ca293f813c1b06:p13:313:3addf85d2c91)",
+      "pdf_page": 13,
+      "printed_page": "13 of 19",
+      "summary": "4.3. Feature Visualization Analysis To gain an intuitive understanding of the impact of the a ttention mechanism on the fault diagnosis of hydraulic systems, we selected a hydraulic pump as the analysis subject and employed t-SNE [35] to visualize the feature output at di fferent stages of the model. First, we input the test data to the train ed model and extracted feature maps from the various stages of the output. Then, the extr acted high-dimensional feature maps were mapped to a 2D plane using t-SNE, where the features were represented as points within a 2D coordinate system. Finally, a scatter plot was generated based on these coordinates. To verify the effectiveness of the HAM, this paper selectively extracts three kinds of fea- tures: the features learned by the feature ex tractor, the features optimized by the HAM,"
+    },
+    {
+      "section": "314",
+      "heading": "PDF p. 13: 4.3. Feature Visualization Analysis (78ca293f813c1b06:p13:314:7315178df9c3)",
+      "pdf_page": 13,
+      "printed_page": "13 of 19",
+      "summary": "and the features learned by the classification. As shown in Figure 10, after feature extrac-"
+    },
+    {
+      "section": "315",
+      "heading": "PDF p. 13: 4.3. Feature Visualization Analysis (78ca293f813c1b06:p13:315:0a01dd6b19b9)",
+      "pdf_page": 13,
+      "printed_page": "13 of 19",
+      "summary": "tion, the fault samples with severe leakage were nearly completely separated from the other types of samples, and signi ficant overlap between the samples with weak leakage and no leakage can be observed. After recalibrating the channel weights using the pro- posed a ttention mechanism, the number of overlapping samples was reduced signi fi- cantly, which indicates that introducing the a ttention mechanism can signi ficantly im- prove the fault identification performance. The results of the final classifier are shown in"
+    },
+    {
+      "section": "316",
+      "heading": "PDF p. 13: 4.3. Feature Visualization Analysis (78ca293f813c1b06:p13:316:eb41dbc5c3f6)",
+      "pdf_page": 13,
+      "printed_page": "13 of 19",
+      "summary": "Figure 10c. As can be seen, three types of fault samples are completely separated, the clus-"
+    },
+    {
+      "section": "317",
+      "heading": "PDF p. 13: 4.3. Feature Visualization Analysis (78ca293f813c1b06:p13:317:584073e90352)",
+      "pdf_page": 13,
+      "printed_page": "13 of 19",
+      "summary": "tering boundary is clear, and there is no overlapping phenomenon. These results indicate that the proposed fault diagnosis framework can e ffectively realize accurate diagnosis of the hydraulic system."
+    },
+    {
+      "section": "318",
+      "heading": "PDF p. 13: 4.3. Feature Visualization Analysis (78ca293f813c1b06:p13:318:aa5096b7a6c1)",
+      "pdf_page": 13,
+      "printed_page": "13 of 19",
+      "summary": "Figure 10. Visualization of the test samples using t-SNE: (a) features learned by the feature extractor,"
+    },
+    {
+      "section": "319",
+      "heading": "PDF p. 13: 4.3. Feature Visualization Analysis (78ca293f813c1b06:p13:319:ec873bcca82d)",
+      "pdf_page": 13,
+      "printed_page": "13 of 19",
+      "summary": "(b) features optimized by the HAM, and (c) features learned by the classification."
+    },
+    {
+      "section": "320",
+      "heading": "PDF p. 13: 4.4. Attention Mechanism and Multiscale Feature Analysis (78ca293f813c1b06:p13:320:0c8097565d50)",
+      "pdf_page": 13,
+      "printed_page": "13 of 19",
+      "summary": "4.4. Attention Mechanism and Multiscale Feature Analysis To analyze the proposed attention mechanism, the weight vectors output from the"
+    },
+    {
+      "section": "321",
+      "heading": "PDF p. 13: 4.4. Attention Mechanism and Multiscale Feature Analysis (78ca293f813c1b06:p13:321:33adecc293df)",
+      "pdf_page": 13,
+      "printed_page": "13 of 19",
+      "summary": "three attention modules in the feature fusion layer are visualized in Figure 11, where"
+    },
+    {
+      "section": "322",
+      "heading": "PDF p. 13: 4.4. Attention Mechanism and Multiscale Feature Analysis (78ca293f813c1b06:p13:322:8f55cf8a0baf)",
+      "pdf_page": 13,
+      "printed_page": "13 of 19",
+      "summary": "the attention weight maps are arranged horizontally in channel order, and the different weights are displayed in different colors. The visualization of the weights reveals the weight values of channels vary from 0.10 to 0.96. These results indicate that the proposed attention mechanism can achieve feature information selection by suppressing irrelevant features. The observations also demonstrate that, even after sensor data filtering, the attention mechanism suppresses information from more than half of the channels, and the weights of approximately one-quarter of the channels were concentrated around 0.1, thereby exhibiting a significant suppression effect. In addition, due to the parameter- sharing nature of the convolution operation, the information between the neighboring channels may be highly correlated. However, the visualization results show significant weight differences, even among adjacent channels, indicating that the proposed mechanism accurately captures channel information and assigns appropriate weights."
+    },
+    {
+      "section": "323",
+      "heading": "PDF p. 13: 4.4. Attention Mechanism and Multiscale Feature Analysis (78ca293f813c1b06:p13:323:38b3b854371b)",
+      "pdf_page": 13,
+      "printed_page": "13 of 19",
+      "summary": "Sensors 2024, 24, x FOR PEER REVIEW 14 of 20"
+    },
+    {
+      "section": "324",
+      "heading": "PDF p. 13: 4.4. Attention Mechanism and Multiscale Feature Analysis (78ca293f813c1b06:p13:324:aa5096b7a6c1)",
+      "pdf_page": 13,
+      "printed_page": "13 of 19",
+      "summary": "Figure 10. Visualization of the test samples using t-SNE: (a) features learned by the feature extractor,"
+    },
+    {
+      "section": "325",
+      "heading": "PDF p. 13: 4.4. Attention Mechanism and Multiscale Feature Analysis (78ca293f813c1b06:p13:325:ec873bcca82d)",
+      "pdf_page": 13,
+      "printed_page": "13 of 19",
+      "summary": "(b) features optimized by the HAM, and (c) features learned by the classification."
+    },
+    {
+      "section": "326",
+      "heading": "PDF p. 13: 4.4. Attention Mechanism and Multiscale Feature Analysis (78ca293f813c1b06:p13:326:5f08aaa012b0)",
+      "pdf_page": 13,
+      "printed_page": "13 of 19",
+      "summary": "4.4. Attention Mechanism and Multiscale Feature Analysis To analyze the proposed attention mechanism, the weight vectors output from the three attention modules in the feature fusion layer are visualized in Fig ure 11, where the attention weight maps are arranged horizontally in channel order, and the different weights are displayed in different colors. The visualization of the weights reveals the weight values of channels vary from 0.10 to 0.96. These results indicate that the proposed attention mechanism can achieve feature information selection by suppressing irrelevant features. The observations also demonstrate that, even after sensor data filtering, the at- tention mechanism suppresses information from more than half of the channels, and the weights of approximately one -quarter of the channels were concentrated around 0.1, thereby exhibiting a significant suppression effect. In addition, due to the parameter-shar- ing nature of the convolution operation, the information between the neighboring chan- nels may be highly correlated. However, the visualization results show significant weight differences, even among adjacent channels, indicating that the proposed mechanism ac- curately captures channel information and assigns appropriate weights."
+    },
+    {
+      "section": "327",
+      "heading": "PDF p. 13: 4.4. Attention Mechanism and Multiscale Feature Analysis (78ca293f813c1b06:p13:327:438d83a8d5af)",
+      "pdf_page": 13,
+      "printed_page": "13 of 19",
+      "summary": "Figure 11. Weight visualization results of three attention modules."
+    },
+    {
+      "section": "328",
+      "heading": "PDF p. 13: 4.4. Attention Mechanism and Multiscale Feature Analysis (78ca293f813c1b06:p13:328:dde0e2d3ff7f)",
+      "pdf_page": 13,
+      "printed_page": "13 of 19",
+      "summary": "Furthermore, the weights '' iw of different scale features in all CAMs were extracted to analyze the role of the multiscale features in terms of constructing the attention mech- anism. Here, to avoid particularity and contingency, 10 experiments were conducted to"
+    },
+    {
+      "section": "329",
+      "heading": "PDF p. 13: 4.4. Attention Mechanism and Multiscale Feature Analysis (78ca293f813c1b06:p13:329:5c450665a735)",
+      "pdf_page": 13,
+      "printed_page": "13 of 19",
+      "summary": "obtain the average value. The corresponding results are shown in Table 5."
+    },
+    {
+      "section": "330",
+      "heading": "PDF p. 13: 4.4. Attention Mechanism and Multiscale Feature Analysis (78ca293f813c1b06:p13:330:f5f2ee3fdbe2)",
+      "pdf_page": 13,
+      "printed_page": "13 of 19",
+      "summary": "The results demonstrate that the weights of different scale features were roughly dis- tributed in the range of 40 –60%. Despite the differences in the importance of different branches, no extreme suppression or enhancement was observed, as in the case of channel attention weights. These findings demonstrate that the channel correlation requires the multiscale feature fusion process to capture more comprehensive information from the features at different scales."
+    },
+    {
+      "section": "331",
+      "heading": "PDF p. 13: 4.4. Attention Mechanism and Multiscale Feature Analysis (78ca293f813c1b06:p13:331:b06f02b30631)",
+      "pdf_page": 13,
+      "printed_page": "13 of 19",
+      "summary": "Table 5. Weights of different branches."
+    },
+    {
+      "section": "332",
+      "heading": "PDF p. 13: 4.4. Attention Mechanism and Multiscale Feature Analysis (78ca293f813c1b06:p13:332:2a9eca19fe36)",
+      "pdf_page": 13,
+      "printed_page": "13 of 19",
+      "summary": "Weight CAM1 CAM2 CAM3 '' 1w 0.52 0.42 0.61 '' 2w 0.48 0.58 0.39"
+    },
+    {
+      "section": "333",
+      "heading": "PDF p. 13: 4.5. Attention Module Ablation Experiment (78ca293f813c1b06:p13:333:f503b80df80f)",
+      "pdf_page": 13,
+      "printed_page": "13 of 19",
+      "summary": "4.5. Attention Module Ablation Experiment Ablation experiments were performed to further verify the effectiveness and neces- sity of the proposed attention module. The four networks considered in these experiments were structured as follows: (1) 1DCNN without the attention module; (2) 1DCNN with the IAM; (3) 1DCNN with the CAM; (4) MA-MS1DCNN;"
+    },
+    {
+      "section": "334",
+      "heading": "PDF p. 13: 4.5. Attention Module Ablation Experiment (78ca293f813c1b06:p13:334:70e23b06ec40)",
+      "pdf_page": 13,
+      "printed_page": "13 of 19",
+      "summary": "The mean values obtained over 10 ablation experiments are shown in Table 6."
+    },
+    {
+      "section": "335",
+      "heading": "PDF p. 13: 4.5. Attention Module Ablation Experiment (78ca293f813c1b06:p13:335:438d83a8d5af)",
+      "pdf_page": 13,
+      "printed_page": "13 of 19",
+      "summary": "Figure 11. Weight visualization results of three attention modules."
+    },
+    {
+      "section": "336",
+      "heading": "PDF p. 13: 4.5. Attention Module Ablation Experiment (78ca293f813c1b06:p13:336:4f9f59972604)",
+      "pdf_page": 13,
+      "printed_page": "13 of 19",
+      "summary": "Furthermore, the weights w ′′ i of different scale features in all CAMs were extracted to analyze the role of the multiscale features in terms of constructing the attention mechanism. Here, to avoid particularity and contingency, 10 experiments were conducted to obtain the"
+    },
+    {
+      "section": "337",
+      "heading": "PDF p. 13: 4.5. Attention Module Ablation Experiment (78ca293f813c1b06:p13:337:c7a63c64fc40)",
+      "pdf_page": 13,
+      "printed_page": "13 of 19",
+      "summary": "average value. The corresponding results are shown in Table 5."
+    },
+    {
+      "section": "338",
+      "heading": "PDF p. 13: 4.5. Attention Module Ablation Experiment (78ca293f813c1b06:p13:338:b06f02b30631)",
+      "pdf_page": 13,
+      "printed_page": "13 of 19",
+      "summary": "Table 5. Weights of different branches."
+    },
+    {
+      "section": "339",
+      "heading": "PDF p. 13: 4.5. Attention Module Ablation Experiment (78ca293f813c1b06:p13:339:660514637ba5)",
+      "pdf_page": 13,
+      "printed_page": "13 of 19",
+      "summary": "Weight CAM1 CAM2 CAM3 w ′′"
+    },
+    {
+      "section": "340",
+      "heading": "PDF p. 13: 4.5. Attention Module Ablation Experiment (78ca293f813c1b06:p13:340:792972fda4ce)",
+      "pdf_page": 13,
+      "printed_page": "13 of 19",
+      "summary": "1 0.52 0.42 0.61"
+    },
+    {
+      "section": "341",
+      "heading": "PDF p. 13: 4.5. Attention Module Ablation Experiment (78ca293f813c1b06:p13:341:a339c7cf5e12)",
+      "pdf_page": 13,
+      "printed_page": "13 of 19",
+      "summary": "w ′′"
+    },
+    {
+      "section": "342",
+      "heading": "PDF p. 13: 4.5. Attention Module Ablation Experiment (78ca293f813c1b06:p13:342:7ae7a15f6c05)",
+      "pdf_page": 13,
+      "printed_page": "13 of 19",
+      "summary": "2 0.48 0.58 0.39"
+    },
+    {
+      "section": "343",
+      "heading": "PDF p. 13: 4.5. Attention Module Ablation Experiment (78ca293f813c1b06:p13:343:4c09f60be42b)",
+      "pdf_page": 13,
+      "printed_page": "13 of 19",
+      "summary": "The results demonstrate that the weights of different scale features were roughly distributed in the range of 40–60%. Despite the differences in the importance of different branches, no extreme suppression or enhancement was observed, as in the case of channel attention weights. These findings demonstrate that the channel correlation requires the"
+    },
+    {
+      "section": "344",
+      "heading": "PDF p. 14: 4.5. Attention Module Ablation Experiment (78ca293f813c1b06:p14:344:eb5379613ace)",
+      "pdf_page": 14,
+      "printed_page": "14 of 19",
+      "summary": "multiscale feature fusion process to capture more comprehensive information from the features at different scales."
+    },
+    {
+      "section": "345",
+      "heading": "PDF p. 14: 4.5. Attention Module Ablation Experiment (78ca293f813c1b06:p14:345:e630231a1475)",
+      "pdf_page": 14,
+      "printed_page": "14 of 19",
+      "summary": "4.5. Attention Module Ablation Experiment Ablation experiments were performed to further verify the effectiveness and necessity of the proposed attention module. The four networks considered in these experiments were structured as follows: (1) 1DCNN without the attention module; (2) 1DCNN with the IAM; (3) 1DCNN with the CAM; (4) MA-MS1DCNN;"
+    },
+    {
+      "section": "346",
+      "heading": "PDF p. 14: 4.5. Attention Module Ablation Experiment (78ca293f813c1b06:p14:346:70e23b06ec40)",
+      "pdf_page": 14,
+      "printed_page": "14 of 19",
+      "summary": "The mean values obtained over 10 ablation experiments are shown in Table 6."
+    },
+    {
+      "section": "347",
+      "heading": "PDF p. 14: 4.5. Attention Module Ablation Experiment (78ca293f813c1b06:p14:347:3232c61ab6ca)",
+      "pdf_page": 14,
+      "printed_page": "14 of 19",
+      "summary": "Table 6. Results of ablation experiments."
+    },
+    {
+      "section": "348",
+      "heading": "PDF p. 14: 4.5. Attention Module Ablation Experiment (78ca293f813c1b06:p14:348:cd9db2f9d332)",
+      "pdf_page": 14,
+      "printed_page": "14 of 19",
+      "summary": "Method Component Cooler Valve Pump Acc"
+    },
+    {
+      "section": "349",
+      "heading": "PDF p. 14: 4.5. Attention Module Ablation Experiment (78ca293f813c1b06:p14:349:612fd8b54671)",
+      "pdf_page": 14,
+      "printed_page": "14 of 19",
+      "summary": "1DCNN 99.86 100 98.53 97.43"
+    },
+    {
+      "section": "350",
+      "heading": "PDF p. 14: 4.5. Attention Module Ablation Experiment (78ca293f813c1b06:p14:350:02b2dd192b2d)",
+      "pdf_page": 14,
+      "printed_page": "14 of 19",
+      "summary": "1DCNN-IAM 99.97 100 99.15 99.07"
+    },
+    {
+      "section": "351",
+      "heading": "PDF p. 14: 4.5. Attention Module Ablation Experiment (78ca293f813c1b06:p14:351:0f7afa4917ed)",
+      "pdf_page": 14,
+      "printed_page": "14 of 19",
+      "summary": "1DCNN-CAM 99.95 100 99.09 98.95"
+    },
+    {
+      "section": "352",
+      "heading": "PDF p. 14: 4.5. Attention Module Ablation Experiment (78ca293f813c1b06:p14:352:c357da8c937c)",
+      "pdf_page": 14,
+      "printed_page": "14 of 19",
+      "summary": "MA-MS1DCNN 100 100 99.76 99.69"
+    },
+    {
+      "section": "353",
+      "heading": "PDF p. 14: 4.5. Attention Module Ablation Experiment (78ca293f813c1b06:p14:353:48b0f74ab3ee)",
+      "pdf_page": 14,
+      "printed_page": "14 of 19",
+      "summary": "Figure 12 shows that the 1DCNN-IAM and 1DCNN-CAM methods obtained better"
+    },
+    {
+      "section": "354",
+      "heading": "PDF p. 14: 4.5. Attention Module Ablation Experiment (78ca293f813c1b06:p14:354:35088f7ad394)",
+      "pdf_page": 14,
+      "printed_page": "14 of 19",
+      "summary": "fault diagnosis performance compared to the 1DCNN method, which indicates that the IAM and CAM can optimize the features based on the importance and correlation information of the channels, and this improved the accuracy of fault diagnosis. Note that the MA- MS1DCNN, which integrates two attention modules, exhibited optimal performance in all diagnostic tasks. These results suggest that fusing different levels of information in the process of constructing the channel attention can enrich and deepen the feature characterization and further improve the effectiveness of the feature extraction process."
+    },
+    {
+      "section": "355",
+      "heading": "PDF p. 14: 4.5. Attention Module Ablation Experiment (78ca293f813c1b06:p14:355:3fb0c1639c67)",
+      "pdf_page": 14,
+      "printed_page": "14 of 19",
+      "summary": "Sensors 2024, 24, x FOR PEER REVIEW 15 of 20"
+    },
+    {
+      "section": "356",
+      "heading": "PDF p. 14: 4.5. Attention Module Ablation Experiment (78ca293f813c1b06:p14:356:3232c61ab6ca)",
+      "pdf_page": 14,
+      "printed_page": "14 of 19",
+      "summary": "Table 6. Results of ablation experiments."
+    },
+    {
+      "section": "357",
+      "heading": "PDF p. 14: 4.5. Attention Module Ablation Experiment (78ca293f813c1b06:p14:357:cd9db2f9d332)",
+      "pdf_page": 14,
+      "printed_page": "14 of 19",
+      "summary": "Method Component Cooler Valve Pump Acc"
+    },
+    {
+      "section": "358",
+      "heading": "PDF p. 14: 4.5. Attention Module Ablation Experiment (78ca293f813c1b06:p14:358:612fd8b54671)",
+      "pdf_page": 14,
+      "printed_page": "14 of 19",
+      "summary": "1DCNN 99.86 100 98.53 97.43"
+    },
+    {
+      "section": "359",
+      "heading": "PDF p. 14: 4.5. Attention Module Ablation Experiment (78ca293f813c1b06:p14:359:02b2dd192b2d)",
+      "pdf_page": 14,
+      "printed_page": "14 of 19",
+      "summary": "1DCNN-IAM 99.97 100 99.15 99.07"
+    },
+    {
+      "section": "360",
+      "heading": "PDF p. 14: 4.5. Attention Module Ablation Experiment (78ca293f813c1b06:p14:360:0f7afa4917ed)",
+      "pdf_page": 14,
+      "printed_page": "14 of 19",
+      "summary": "1DCNN-CAM 99.95 100 99.09 98.95"
+    },
+    {
+      "section": "361",
+      "heading": "PDF p. 14: 4.5. Attention Module Ablation Experiment (78ca293f813c1b06:p14:361:c357da8c937c)",
+      "pdf_page": 14,
+      "printed_page": "14 of 19",
+      "summary": "MA-MS1DCNN 100 100 99.76 99.69"
+    },
+    {
+      "section": "362",
+      "heading": "PDF p. 14: 4.5. Attention Module Ablation Experiment (78ca293f813c1b06:p14:362:48b0f74ab3ee)",
+      "pdf_page": 14,
+      "printed_page": "14 of 19",
+      "summary": "Figure 12 shows that the 1DCNN-IAM and 1DCNN-CAM methods obtained better"
+    },
+    {
+      "section": "363",
+      "heading": "PDF p. 14: 4.5. Attention Module Ablation Experiment (78ca293f813c1b06:p14:363:88797612750f)",
+      "pdf_page": 14,
+      "printed_page": "14 of 19",
+      "summary": "fault diagnosis performance compared to the 1DCNN method, which indicates that the IAM and CAM can optimize the features based on the importance and correlation infor- mation of the channels, an d this improved the accuracy of fault diagnosis. Note that the MA-MS1DCNN, which integrates two attention modules, exhibited optimal performance in all diagnostic tasks. These results suggest that fusing different levels of information in the process of constructing the channel attention can enrich and deepen the feature char- acterization and further improve the effectiveness of the feature extraction process."
+    },
+    {
+      "section": "364",
+      "heading": "PDF p. 14: 4.5. Attention Module Ablation Experiment (78ca293f813c1b06:p14:364:4099b637b475)",
+      "pdf_page": 14,
+      "printed_page": "14 of 19",
+      "summary": "Figure 12. Accuracy of ablation experiments."
+    },
+    {
+      "section": "365",
+      "heading": "PDF p. 14: 4.6. Arrangement of IAM and CAM (78ca293f813c1b06:p14:365:7010586cd242)",
+      "pdf_page": 14,
+      "printed_page": "14 of 19",
+      "summary": "4.6. Arrangement of IAM and CAM Due to the differences in the functionality of the two submodules, the arrangement may affect the overall performance when they are combined. Thus, three different ar- rangements of the IAM and CAM were compared in this study, i.e., serial IAM -CAM,"
+    },
+    {
+      "section": "366",
+      "heading": "PDF p. 14: 4.6. Arrangement of IAM and CAM (78ca293f813c1b06:p14:366:68befa21e3f2)",
+      "pdf_page": 14,
+      "printed_page": "14 of 19",
+      "summary": "serial CAM-IAM, and parallel use of the IAM and CAM. Table 7 summarizes the fault"
+    },
+    {
+      "section": "367",
+      "heading": "PDF p. 14: 4.6. Arrangement of IAM and CAM (78ca293f813c1b06:p14:367:f58b08e769ba)",
+      "pdf_page": 14,
+      "printed_page": "14 of 19",
+      "summary": "diagnostic accuracy of these distinct arrangements. The results indicate that the accuracy of the serial structure was higher than that of the parallel structure, which may be due to the fact that the direct summing operation in the parallel structure causes the two attention modules to interfere with each other and does not synthesize the multiple units of infor- mation between channels effectively. In addition, the performance of the serial IAM-CAM arrangement was better than that of the serial CAM -IAM arrangement. By analyzing the working principle of the submodules, the following conclusion can be obtained. Through the processing of the IAM, the CAM will focus on constructing correlat ions between im- portant channels, thereby generating a finer attention feature map . Finally, the perfor- mance of all three arrangements was better than using any submodule alone, which"
+    },
+    {
+      "section": "368",
+      "heading": "PDF p. 14: 4.6. Arrangement of IAM and CAM (78ca293f813c1b06:p14:368:4099b637b475)",
+      "pdf_page": 14,
+      "printed_page": "14 of 19",
+      "summary": "Figure 12. Accuracy of ablation experiments."
+    },
+    {
+      "section": "369",
+      "heading": "PDF p. 14: 4.6. Arrangement of IAM and CAM (78ca293f813c1b06:p14:369:abb4457ba48d)",
+      "pdf_page": 14,
+      "printed_page": "14 of 19",
+      "summary": "4.6. Arrangement of IAM and CAM Due to the differences in the functionality of the two submodules, the arrangement may affect the overall performance when they are combined. Thus, three different arrangements of the IAM and CAM were compared in this study, i.e., serial IAM-CAM, serial CAM-IAM,"
+    },
+    {
+      "section": "370",
+      "heading": "PDF p. 15: 4.6. Arrangement of IAM and CAM (78ca293f813c1b06:p15:370:c59ad056e895)",
+      "pdf_page": 15,
+      "printed_page": "15 of 19",
+      "summary": "and parallel use of the IAM and CAM. Table 7 summarizes the fault diagnostic accuracy of"
+    },
+    {
+      "section": "371",
+      "heading": "PDF p. 15: 4.6. Arrangement of IAM and CAM (78ca293f813c1b06:p15:371:71adca44b59c)",
+      "pdf_page": 15,
+      "printed_page": "15 of 19",
+      "summary": "these distinct arrangements. The results indicate that the accuracy of the serial structure was higher than that of the parallel structure, which may be due to the fact that the direct summing operation in the parallel structure causes the two attention modules to interfere with each other and does not synthesize the multiple units of information between channels effectively. In addition, the performance of the serial IAM-CAM arrangement was better than that of the serial CAM-IAM arrangement. By analyzing the working principle of the submodules, the following conclusion can be obtained. Through the processing of the IAM, the CAM will focus on constructing correlations between important channels, thereby generating a finer attention feature map. Finally, the performance of all three arrangements was better than using any submodule alone, which suggests that synthesizing multiple units of information about the channels is important, and a reasonable arrangement will further enhance performance."
+    },
+    {
+      "section": "372",
+      "heading": "PDF p. 15: 4.6. Arrangement of IAM and CAM (78ca293f813c1b06:p15:372:35234c6cd174)",
+      "pdf_page": 15,
+      "printed_page": "15 of 19",
+      "summary": "Table 7. Combining methods of IAM and CAM."
+    },
+    {
+      "section": "373",
+      "heading": "PDF p. 15: 4.6. Arrangement of IAM and CAM (78ca293f813c1b06:p15:373:cd9db2f9d332)",
+      "pdf_page": 15,
+      "printed_page": "15 of 19",
+      "summary": "Method Component Cooler Valve Pump Acc"
+    },
+    {
+      "section": "374",
+      "heading": "PDF p. 15: 4.6. Arrangement of IAM and CAM (78ca293f813c1b06:p15:374:e38dabccb808)",
+      "pdf_page": 15,
+      "printed_page": "15 of 19",
+      "summary": "Parallel IAM and CAM 99.98 100 99.23 99.10"
+    },
+    {
+      "section": "375",
+      "heading": "PDF p. 15: 4.6. Arrangement of IAM and CAM (78ca293f813c1b06:p15:375:5ebc6e030619)",
+      "pdf_page": 15,
+      "printed_page": "15 of 19",
+      "summary": "Serial CAM-IAM 100 100 99.49 99.41"
+    },
+    {
+      "section": "376",
+      "heading": "PDF p. 15: 4.6. Arrangement of IAM and CAM (78ca293f813c1b06:p15:376:1965c92fdbd3)",
+      "pdf_page": 15,
+      "printed_page": "15 of 19",
+      "summary": "Serial IAM-CAM 100 100 99.76 99.69"
+    },
+    {
+      "section": "377",
+      "heading": "PDF p. 15: 4.7. Comparison with Existing Model (78ca293f813c1b06:p15:377:66269f959149)",
+      "pdf_page": 15,
+      "printed_page": "15 of 19",
+      "summary": "4.7. Comparison with Existing Model To verify the superior performance of the proposed method, it was compared with"
+    },
+    {
+      "section": "378",
+      "heading": "PDF p. 15: 4.7. Comparison with Existing Model (78ca293f813c1b06:p15:378:90810e02ed48)",
+      "pdf_page": 15,
+      "printed_page": "15 of 19",
+      "summary": "eight existing methods (the SVM [ 36], Shapelet [ 6], ETSC [ 37], CLUST-GWO-MLP [23],"
+    },
+    {
+      "section": "379",
+      "heading": "PDF p. 15: 4.7. Comparison with Existing Model (78ca293f813c1b06:p15:379:ccaa0e89f2e4)",
+      "pdf_page": 15,
+      "printed_page": "15 of 19",
+      "summary": "LDA [6], MCIFM [38], CNN [21], and HEDNN [22] methods) on the same experimental"
+    },
+    {
+      "section": "380",
+      "heading": "PDF p. 15: 4.7. Comparison with Existing Model (78ca293f813c1b06:p15:380:3a2eac47cc18)",
+      "pdf_page": 15,
+      "printed_page": "15 of 19",
+      "summary": "dataset. The SVM is a classical shallow machine learning algorithm that is frequently used as a classifier. Shapelet transformation converts time-series data to distance data and then performs fault classification. ETSC is an early classification algorithm specialized for time-series data that enables classification decisions before the time-series data are fully observed. CLUST-GWO-MLP uses unsupervised clustering (CLUST) to group features to reduce complexity and supervised learning via optimized multilayer perceptron neural networks (GWO-MLP) to classify faults. LDA reduces the dimensionality of manually selected high-dimensional features to a low-dimensional discriminant space to realize fault classification. Note that the structures of the CNN and MCIFM methods are similar in that they both adopt a parallel network structure. The difference is that the CNN method uses multiple 1DCNNs with different receptive fields in the feature extraction stage. HEDNNs use a bagging strategy to integrate different DNNs for robust diagnostic results. To reduce the influence of randomness, the above methods were evaluated over 10 repeated experiments, and the average accuracy was considered as the final result. The"
+    },
+    {
+      "section": "381",
+      "heading": "PDF p. 15: 4.7. Comparison with Existing Model (78ca293f813c1b06:p15:381:742d226fdf3d)",
+      "pdf_page": 15,
+      "printed_page": "15 of 19",
+      "summary": "corresponding results are shown in Table 8."
+    },
+    {
+      "section": "382",
+      "heading": "PDF p. 15: 4.7. Comparison with Existing Model (78ca293f813c1b06:p15:382:3176caf109c7)",
+      "pdf_page": 15,
+      "printed_page": "15 of 19",
+      "summary": "Figure 13 shows that the SVM and ETSC methods, as shallow learning methods, were"
+    },
+    {
+      "section": "383",
+      "heading": "PDF p. 15: 4.7. Comparison with Existing Model (78ca293f813c1b06:p15:383:93306215f65d)",
+      "pdf_page": 15,
+      "printed_page": "15 of 19",
+      "summary": "limited by the difficulty of extracting features and has relatively poor performance. In addition, the feature extraction and model training of the Shapelet, LDA, and CLUST- GWO-MLP methods cannot be optimized jointly, and their performance is not significantly better than that of the SVM and ETSC methods. The MCIFM, CNN, and HEDNN methods involve the powerful feature extraction ability of deep learning, and the diagnostic accuracy was improved considerably. However, all the methods failed to filter the extracted features effectively, and the redundant information will affect the diagnostic accuracy. The proposed method can effectively screen multichannel information and enhance the expression of useful information. Compared to the existing methods, the proposed method achieved excellent results in diagnosing four hydraulic components, showing strong stability. The accuracy for the cooler, valve, and accumulator, as well as the average accuracy across all four components, surpassed that of the compared methods. These findings indicate that"
+    },
+    {
+      "section": "384",
+      "heading": "PDF p. 16: 4.7. Comparison with Existing Model (78ca293f813c1b06:p16:384:abaf539cd861)",
+      "pdf_page": 16,
+      "printed_page": "16 of 19",
+      "summary": "the proposed method enables high-precision fault diagnosis for various components in hydraulic systems."
+    },
+    {
+      "section": "385",
+      "heading": "PDF p. 16: 4.7. Comparison with Existing Model (78ca293f813c1b06:p16:385:6bf42cabad2f)",
+      "pdf_page": 16,
+      "printed_page": "16 of 19",
+      "summary": "Table 8. Performance comparison with existing methods."
+    },
+    {
+      "section": "386",
+      "heading": "PDF p. 16: 4.7. Comparison with Existing Model (78ca293f813c1b06:p16:386:094685a35b82)",
+      "pdf_page": 16,
+      "printed_page": "16 of 19",
+      "summary": "Method Component Cooler Valve Pump Acc Mean"
+    },
+    {
+      "section": "387",
+      "heading": "PDF p. 16: 4.7. Comparison with Existing Model (78ca293f813c1b06:p16:387:64ba9f0bd86b)",
+      "pdf_page": 16,
+      "printed_page": "16 of 19",
+      "summary": "SVM 99.86 97.93 96.69 94.90 97.35"
+    },
+    {
+      "section": "388",
+      "heading": "PDF p. 16: 4.7. Comparison with Existing Model (78ca293f813c1b06:p16:388:c6d961013585)",
+      "pdf_page": 16,
+      "printed_page": "16 of 19",
+      "summary": "Shapelet 98.05 90.16 93.95 90.06 93.06"
+    },
+    {
+      "section": "389",
+      "heading": "PDF p. 16: 4.7. Comparison with Existing Model (78ca293f813c1b06:p16:389:4130c69fd388)",
+      "pdf_page": 16,
+      "printed_page": "16 of 19",
+      "summary": "ETSC 100 100 96.00 84.40 95.10"
+    },
+    {
+      "section": "390",
+      "heading": "PDF p. 16: 4.7. Comparison with Existing Model (78ca293f813c1b06:p16:390:22a339daa0a7)",
+      "pdf_page": 16,
+      "printed_page": "16 of 19",
+      "summary": "CLUST-"
+    },
+    {
+      "section": "391",
+      "heading": "PDF p. 16: 4.7. Comparison with Existing Model (78ca293f813c1b06:p16:391:43e464b8d180)",
+      "pdf_page": 16,
+      "printed_page": "16 of 19",
+      "summary": "GWO-MLP 99.94 99.99 93.99 89.82 95.94"
+    },
+    {
+      "section": "392",
+      "heading": "PDF p. 16: 4.7. Comparison with Existing Model (78ca293f813c1b06:p16:392:704f202b5161)",
+      "pdf_page": 16,
+      "printed_page": "16 of 19",
+      "summary": "LDA 99.89 99.97 99.41 92.48 97.94"
+    },
+    {
+      "section": "393",
+      "heading": "PDF p. 16: 4.7. Comparison with Existing Model (78ca293f813c1b06:p16:393:360d818ce6f5)",
+      "pdf_page": 16,
+      "printed_page": "16 of 19",
+      "summary": "MCIFM 99.98 99.97 100 97.60 99.39"
+    },
+    {
+      "section": "394",
+      "heading": "PDF p. 16: 4.7. Comparison with Existing Model (78ca293f813c1b06:p16:394:e659de3a0a91)",
+      "pdf_page": 16,
+      "printed_page": "16 of 19",
+      "summary": "CNN 100 100 98.98 99.35 99.58"
+    },
+    {
+      "section": "395",
+      "heading": "PDF p. 16: 4.7. Comparison with Existing Model (78ca293f813c1b06:p16:395:2105e42f2ff0)",
+      "pdf_page": 16,
+      "printed_page": "16 of 19",
+      "summary": "DNN 99.91 100 99.77 98.70 99.59"
+    },
+    {
+      "section": "396",
+      "heading": "PDF p. 16: 4.7. Comparison with Existing Model (78ca293f813c1b06:p16:396:1cf61e755401)",
+      "pdf_page": 16,
+      "printed_page": "16 of 19",
+      "summary": "Proposed method 100 100 99.76 99.69 99.86"
+    },
+    {
+      "section": "397",
+      "heading": "PDF p. 16: 4.7. Comparison with Existing Model (78ca293f813c1b06:p16:397:7d41d1c4c385)",
+      "pdf_page": 16,
+      "printed_page": "16 of 19",
+      "summary": "Sensors 2024, 24, x FOR PEER REVIEW 17 of 20"
+    },
+    {
+      "section": "398",
+      "heading": "PDF p. 16: 4.7. Comparison with Existing Model (78ca293f813c1b06:p16:398:b4b1a492d812)",
+      "pdf_page": 16,
+      "printed_page": "16 of 19",
+      "summary": "GWO-MLP"
+    },
+    {
+      "section": "399",
+      "heading": "PDF p. 16: 4.7. Comparison with Existing Model (78ca293f813c1b06:p16:399:704f202b5161)",
+      "pdf_page": 16,
+      "printed_page": "16 of 19",
+      "summary": "LDA 99.89 99.97 99.41 92.48 97.94"
+    },
+    {
+      "section": "400",
+      "heading": "PDF p. 16: 4.7. Comparison with Existing Model (78ca293f813c1b06:p16:400:360d818ce6f5)",
+      "pdf_page": 16,
+      "printed_page": "16 of 19",
+      "summary": "MCIFM 99.98 99.97 100 97.60 99.39"
+    },
+    {
+      "section": "401",
+      "heading": "PDF p. 16: 4.7. Comparison with Existing Model (78ca293f813c1b06:p16:401:e659de3a0a91)",
+      "pdf_page": 16,
+      "printed_page": "16 of 19",
+      "summary": "CNN 100 100 98.98 99.35 99.58"
+    },
+    {
+      "section": "402",
+      "heading": "PDF p. 16: 4.7. Comparison with Existing Model (78ca293f813c1b06:p16:402:2105e42f2ff0)",
+      "pdf_page": 16,
+      "printed_page": "16 of 19",
+      "summary": "DNN 99.91 100 99.77 98.70 99.59"
+    },
+    {
+      "section": "403",
+      "heading": "PDF p. 16: 4.7. Comparison with Existing Model (78ca293f813c1b06:p16:403:1cf61e755401)",
+      "pdf_page": 16,
+      "printed_page": "16 of 19",
+      "summary": "Proposed method 100 100 99.76 99.69 99.86"
+    },
+    {
+      "section": "404",
+      "heading": "PDF p. 16: 4.7. Comparison with Existing Model (78ca293f813c1b06:p16:404:655ff0018730)",
+      "pdf_page": 16,
+      "printed_page": "16 of 19",
+      "summary": "Figure 13. Classification accuracy of different models."
+    },
+    {
+      "section": "405",
+      "heading": "PDF p. 16: 4.7. Comparison with Existing Model (78ca293f813c1b06:p16:405:c54c4c49c559)",
+      "pdf_page": 16,
+      "printed_page": "16 of 19",
+      "summary": "Figure 14 shows the confusion matrix of the fault diagnosis results for the four hy-"
+    },
+    {
+      "section": "406",
+      "heading": "PDF p. 16: 4.7. Comparison with Existing Model (78ca293f813c1b06:p16:406:ac3acb0ce7c8)",
+      "pdf_page": 16,
+      "printed_page": "16 of 19",
+      "summary": "draulic components. Here, the horizontal axis represents the predicted label of the sample, the vertical axis represents the true label of the sample, and the diagonal of the matrix is the number of samples that were predicted correctly. As can be seen, all samples were classified correctly in the fault diagnosis of the cooler and hydraulic valve components. For the pump and accumulator components, only a few samples were misclassifie d into adjacent classes, which was primarily caused by the lack of obvious fault characteristics of the sensor signals under continuous degradation."
+    },
+    {
+      "section": "407",
+      "heading": "PDF p. 16: 4.7. Comparison with Existing Model (78ca293f813c1b06:p16:407:655ff0018730)",
+      "pdf_page": 16,
+      "printed_page": "16 of 19",
+      "summary": "Figure 13. Classification accuracy of different models."
+    },
+    {
+      "section": "408",
+      "heading": "PDF p. 16: 4.7. Comparison with Existing Model (78ca293f813c1b06:p16:408:c54c4c49c559)",
+      "pdf_page": 16,
+      "printed_page": "16 of 19",
+      "summary": "Figure 14 shows the confusion matrix of the fault diagnosis results for the four hy-"
+    },
+    {
+      "section": "409",
+      "heading": "PDF p. 16: 4.7. Comparison with Existing Model (78ca293f813c1b06:p16:409:09c5691c110d)",
+      "pdf_page": 16,
+      "printed_page": "16 of 19",
+      "summary": "draulic components. Here, the horizontal axis represents the predicted label of the sample, the vertical axis represents the true label of the sample, and the diagonal of the matrix is the number of samples that were predicted correctly. As can be seen, all samples were classified correctly in the fault diagnosis of the cooler and hydraulic valve components. For the pump and accumulator components, only a few samples were misclassified into adjacent classes, which was primarily caused by the lack of obvious fault characteristics of the sensor signals under continuous degradation."
+    },
+    {
+      "section": "410",
+      "heading": "PDF p. 17: 4.7. Comparison with Existing Model (78ca293f813c1b06:p17:410:4077ab55acbe)",
+      "pdf_page": 17,
+      "printed_page": "17 of 19",
+      "summary": "Sensors 2024, 24, x FOR PEER REVIEW 18 of 20"
+    },
+    {
+      "section": "411",
+      "heading": "PDF p. 17: 4.7. Comparison with Existing Model (78ca293f813c1b06:p17:411:0ebec72f3954)",
+      "pdf_page": 17,
+      "printed_page": "17 of 19",
+      "summary": "Figure 14. Confusion matrix of the proposed method: ( a) cooler, (b) valve, (c) pump, and (d) accu-"
+    },
+    {
+      "section": "412",
+      "heading": "PDF p. 17: 4.7. Comparison with Existing Model (78ca293f813c1b06:p17:412:d6c6b0bcdd4e)",
+      "pdf_page": 17,
+      "printed_page": "17 of 19",
+      "summary": "mulator components."
+    },
+    {
+      "section": "413",
+      "heading": "PDF p. 17: 5. Conclusions (78ca293f813c1b06:p17:413:dd910716b1d5)",
+      "pdf_page": 17,
+      "printed_page": "17 of 19",
+      "summary": "5. Conclusions This article proposed the MA-MS1DCNN, which introduces an attention mechanism into the fault diagnosis method for hydraulic systems. MA -MS1DCNN employs a mul- tiscale 1DCNN to extract features from raw data at various sampling rates. Subsequently, it develops a n HAM that consists of two attention submodules designed to simultane- ously capture the importance and relevance information of the channels. This approach enhances the feature selection ability and the fault detection performance of the 1DCNN. The conclusions drawn from this study are as follows: (1) The proposed attention mecha- nism has demonstrated its effectiveness in enabling the model to comprehend the complex relationships among multisource data, thus allowing for the learning of more salient fea- tures. (2) The multiattention mechanism can optimize features from different perspectives, and a judicious combination of these mechanisms maximizes the optimization effect. (3) The efficacy of the proposed method is validated using publicly available hydraul ic sys- tem datasets, with the experimental results indicating that the diagnostic accuracy of this method in four hydraulic components —the cooler, valve, pump, and accumulator—is"
+    },
+    {
+      "section": "414",
+      "heading": "PDF p. 17: 5. Conclusions (78ca293f813c1b06:p17:414:4f4f1e04fc5b)",
+      "pdf_page": 17,
+      "printed_page": "17 of 19",
+      "summary": "maintained at a high level, specifically 100%, 100%, 99.76%, and 99.69%, respectively. In"
+    },
+    {
+      "section": "415",
+      "heading": "PDF p. 17: 5. Conclusions (78ca293f813c1b06:p17:415:0f156daea4f2)",
+      "pdf_page": 17,
+      "printed_page": "17 of 19",
+      "summary": "comparison with eight state -of-the-art fault diagnosis methods, the MA-MS1DCNN showed significant advantages in accuracy and stability. In this study, the attention mechanism was introduced to the fault diagnosis process for hydraulic systems, which further improved the performance of the model. However, there still exist some limitations in the current work , since the CAM and IAM employ a global pooling layer to compress the data in the time dimension when capturing channel significance, which can lead to the loss of some details and local information. In addition, the proposed method does not consider the effect of spatial features on fau lt diagnosis. Thus, based on the current method, designing an appropriate network structure to utilize"
+    },
+    {
+      "section": "416",
+      "heading": "PDF p. 17: 5. Conclusions (78ca293f813c1b06:p17:416:47ea42119888)",
+      "pdf_page": 17,
+      "printed_page": "17 of 19",
+      "summary": "Figure 14. Confusion matrix of the proposed method: (a) cooler, (b) valve, (c) pump, and (d) accumu-"
+    },
+    {
+      "section": "417",
+      "heading": "PDF p. 17: 5. Conclusions (78ca293f813c1b06:p17:417:ca14bb2bf78e)",
+      "pdf_page": 17,
+      "printed_page": "17 of 19",
+      "summary": "lator components."
+    },
+    {
+      "section": "418",
+      "heading": "PDF p. 17: 5. Conclusions (78ca293f813c1b06:p17:418:f2c25b60c191)",
+      "pdf_page": 17,
+      "printed_page": "17 of 19",
+      "summary": "5. Conclusions This article proposed the MA-MS1DCNN, which introduces an attention mechanism into the fault diagnosis method for hydraulic systems. MA-MS1DCNN employs a multi- scale 1DCNN to extract features from raw data at various sampling rates. Subsequently, it develops an HAM that consists of two attention submodules designed to simultaneously capture the importance and relevance information of the channels. This approach enhances the feature selection ability and the fault detection performance of the 1DCNN. The con- clusions drawn from this study are as follows: (1) The proposed attention mechanism has demonstrated its effectiveness in enabling the model to comprehend the complex rela- tionships among multisource data, thus allowing for the learning of more salient features. (2) The multiattention mechanism can optimize features from different perspectives, and a judicious combination of these mechanisms maximizes the optimization effect. (3) The effi- cacy of the proposed method is validated using publicly available hydraulic system datasets, with the experimental results indicating that the diagnostic accuracy of this method in four hydraulic components—the cooler, valve, pump, and accumulator—is maintained"
+    },
+    {
+      "section": "419",
+      "heading": "PDF p. 17: 5. Conclusions (78ca293f813c1b06:p17:419:b24c6bc84020)",
+      "pdf_page": 17,
+      "printed_page": "17 of 19",
+      "summary": "at a high level, specifically 100%, 100%, 99.76%, and 99.69%, respectively. In comparison"
+    },
+    {
+      "section": "420",
+      "heading": "PDF p. 17: 5. Conclusions (78ca293f813c1b06:p17:420:7f64bfd95314)",
+      "pdf_page": 17,
+      "printed_page": "17 of 19",
+      "summary": "with eight state-of-the-art fault diagnosis methods, the MA-MS1DCNN showed significant advantages in accuracy and stability. In this study, the attention mechanism was introduced to the fault diagnosis process for hydraulic systems, which further improved the performance of the model. However, there still exist some limitations in the current work, since the CAM and IAM employ a global pooling layer to compress the data in the time dimension when capturing channel significance, which can lead to the loss of some details and local information. In addition, the proposed method does not consider the effect of spatial features on fault diagnosis. Thus, based on the current method, designing an appropriate network structure to utilize the spatial features effectively to improve the accuracy of fault diagnosis will also be the focus of future work."
+    },
+    {
+      "section": "421",
+      "heading": "PDF p. 18: 5. Conclusions (78ca293f813c1b06:p18:421:6f26bbd8feb5)",
+      "pdf_page": 18,
+      "printed_page": "18 of 19",
+      "summary": "Author Contributions: Conceptualization, J.S. and H.D.; methodology, J.S.; software, N.L.; validation, J.S., X.S. and X.D.; formal analysis, J.S.; investigation, H.D.; resources, H.D.; data curation, J.S.; writing—original draft preparation, J.S.; writing—review and editing, N.L., X.S. and X.D.; visualiza- tion, N.L.; supervision, H.D.; project administration, H.D.; funding acquisition, H.D. All authors have read and agreed to the published version of the manuscript. Funding: This research was funded by the National Natural Science Foundation of China (No. 52174148), in part by the Shanxi Science and Technology Major Special Plan “Unveiling and Leading” Project (No. 202101010101018), in part by the Shanxi Province Science and Technology Cooperation and Exchange Special Project (No. 202104041101003), in part by the Shanxi Science and Technology Innovation Talent Team Project (No. 202204051001017), and in part by the Shanxi Provincial Key Research and Development Project (No. 202202100401013). Institutional Review Board Statement: Not applicable. Informed Consent Statement: Not applicable. Data Availability Statement: The data are publicly available. Conflicts of Interest: The authors declare no conflicts of interest."
+    }
+  ]
+}

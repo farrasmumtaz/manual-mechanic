@@ -1,0 +1,905 @@
+{
+  "scope": "general",
+  "manufacturer": "Not applicable: scientific research, not manufacturer documentation",
+  "publisher": "MDPI",
+  "source_host": "doi.org (resolver; original download host not established)",
+  "document_number": "10.3390/s26175379",
+  "revision": "Not stated: source identified by DOI or SHA-256",
+  "url": "https://doi.org/10.3390/s26175379",
+  "source_sha256": "11c2eea780ca61ed2e9a5143fd712276f5308c842ddb056e1cdfa84e3a03dbe6",
+  "rights_status": "local_research_unverified",
+  "applicability": [],
+  "locations": {
+    "1 PDF p. 1: Abstract (11c2eea780ca61ed:p1:1:689dd7d50870)": {
+      "section": "1",
+      "pdf_page": 1,
+      "printed_page": "not detected; PDF p. 1"
+    },
+    "2 PDF p. 1: Abstract (11c2eea780ca61ed:p1:2:aebbf9346e6c)": {
+      "section": "2",
+      "pdf_page": 1,
+      "printed_page": "not detected; PDF p. 1"
+    },
+    "3 PDF p. 2: Abstract (11c2eea780ca61ed:p2:3:2cfc766d6023)": {
+      "section": "3",
+      "pdf_page": 2,
+      "printed_page": "2 of 42"
+    },
+    "4 PDF p. 2: 1. Introduction (11c2eea780ca61ed:p2:4:a003cac98b4d)": {
+      "section": "4",
+      "pdf_page": 2,
+      "printed_page": "2 of 42"
+    },
+    "5 PDF p. 2: 1. Introduction (11c2eea780ca61ed:p2:5:e9f030e6b61a)": {
+      "section": "5",
+      "pdf_page": 2,
+      "printed_page": "2 of 42"
+    },
+    "6 PDF p. 2: 1. Introduction (11c2eea780ca61ed:p2:6:74d655ce938a)": {
+      "section": "6",
+      "pdf_page": 2,
+      "printed_page": "2 of 42"
+    },
+    "7 PDF p. 3: 1. Introduction (11c2eea780ca61ed:p3:7:6a2d1a837b37)": {
+      "section": "7",
+      "pdf_page": 3,
+      "printed_page": "3 of 42"
+    },
+    "8 PDF p. 3: 1. Introduction (11c2eea780ca61ed:p3:8:d31c2994db59)": {
+      "section": "8",
+      "pdf_page": 3,
+      "printed_page": "3 of 42"
+    },
+    "9 PDF p. 3: 1. Introduction (11c2eea780ca61ed:p3:9:c210ab77f0e0)": {
+      "section": "9",
+      "pdf_page": 3,
+      "printed_page": "3 of 42"
+    },
+    "10 PDF p. 3: 1. Introduction (11c2eea780ca61ed:p3:10:8576d918e785)": {
+      "section": "10",
+      "pdf_page": 3,
+      "printed_page": "3 of 42"
+    },
+    "11 PDF p. 3: 1. Introduction (11c2eea780ca61ed:p3:11:7987e3820c0a)": {
+      "section": "11",
+      "pdf_page": 3,
+      "printed_page": "3 of 42"
+    },
+    "12 PDF p. 4: 2. Literature Search and Review Organization (11c2eea780ca61ed:p4:12:ffdc2c734091)": {
+      "section": "12",
+      "pdf_page": 4,
+      "printed_page": "4 of 42"
+    },
+    "13 PDF p. 4: 2.1. Review Scope (11c2eea780ca61ed:p4:13:b04c8f18880f)": {
+      "section": "13",
+      "pdf_page": 4,
+      "printed_page": "4 of 42"
+    },
+    "14 PDF p. 4: 2.2. Information Sources and Search Strategy (11c2eea780ca61ed:p4:14:b5f6bb0bd7e1)": {
+      "section": "14",
+      "pdf_page": 4,
+      "printed_page": "4 of 42"
+    },
+    "15 PDF p. 4: 2.2. Information Sources and Search Strategy (11c2eea780ca61ed:p4:15:408c23a7b71a)": {
+      "section": "15",
+      "pdf_page": 4,
+      "printed_page": "4 of 42"
+    },
+    "16 PDF p. 4: 2.2. Information Sources and Search Strategy (11c2eea780ca61ed:p4:16:bce3abc2a330)": {
+      "section": "16",
+      "pdf_page": 4,
+      "printed_page": "4 of 42"
+    },
+    "17 PDF p. 5: 2.2. Information Sources and Search Strategy (11c2eea780ca61ed:p5:17:91a36cf62f00)": {
+      "section": "17",
+      "pdf_page": 5,
+      "printed_page": "5 of 42"
+    },
+    "18 PDF p. 5: 2.2. Information Sources and Search Strategy (11c2eea780ca61ed:p5:18:8cd1e193d0c9)": {
+      "section": "18",
+      "pdf_page": 5,
+      "printed_page": "5 of 42"
+    },
+    "19 PDF p. 5: 2.3. Eligibility Criteria (11c2eea780ca61ed:p5:19:1215e23e7fcb)": {
+      "section": "19",
+      "pdf_page": 5,
+      "printed_page": "5 of 42"
+    },
+    "20 PDF p. 5: 2.3. Eligibility Criteria (11c2eea780ca61ed:p5:20:d73c3496e510)": {
+      "section": "20",
+      "pdf_page": 5,
+      "printed_page": "5 of 42"
+    },
+    "21 PDF p. 5: 2.3. Eligibility Criteria (11c2eea780ca61ed:p5:21:6b222aad6e9b)": {
+      "section": "21",
+      "pdf_page": 5,
+      "printed_page": "5 of 42"
+    },
+    "22 PDF p. 5: 2.3. Eligibility Criteria (11c2eea780ca61ed:p5:22:283da3cc21f1)": {
+      "section": "22",
+      "pdf_page": 5,
+      "printed_page": "5 of 42"
+    },
+    "23 PDF p. 5: 2.3. Eligibility Criteria (11c2eea780ca61ed:p5:23:2547c2856060)": {
+      "section": "23",
+      "pdf_page": 5,
+      "printed_page": "5 of 42"
+    },
+    "24 PDF p. 5: 2.4. Literature Organization and Narrative Synthesis (11c2eea780ca61ed:p5:24:f3af593e912a)": {
+      "section": "24",
+      "pdf_page": 5,
+      "printed_page": "5 of 42"
+    },
+    "25 PDF p. 6: 2.4. Literature Organization and Narrative Synthesis (11c2eea780ca61ed:p6:25:7384219fcda0)": {
+      "section": "25",
+      "pdf_page": 6,
+      "printed_page": "6 of 42"
+    },
+    "26 PDF p. 6: 2.4. Literature Organization and Narrative Synthesis (11c2eea780ca61ed:p6:26:ca600154f37a)": {
+      "section": "26",
+      "pdf_page": 6,
+      "printed_page": "6 of 42"
+    },
+    "27 PDF p. 6: 2.4. Literature Organization and Narrative Synthesis (11c2eea780ca61ed:p6:27:56e25a0a8cb9)": {
+      "section": "27",
+      "pdf_page": 6,
+      "printed_page": "6 of 42"
+    },
+    "28 PDF p. 6: 2.4. Literature Organization and Narrative Synthesis (11c2eea780ca61ed:p6:28:dd2a37f0fd9f)": {
+      "section": "28",
+      "pdf_page": 6,
+      "printed_page": "6 of 42"
+    },
+    "29 PDF p. 6: 2.4. Literature Organization and Narrative Synthesis (11c2eea780ca61ed:p6:29:837286317224)": {
+      "section": "29",
+      "pdf_page": 6,
+      "printed_page": "6 of 42"
+    },
+    "30 PDF p. 6: 2.4. Literature Organization and Narrative Synthesis (11c2eea780ca61ed:p6:30:fe0942d799f7)": {
+      "section": "30",
+      "pdf_page": 6,
+      "printed_page": "6 of 42"
+    },
+    "31 PDF p. 6: 3. Overview of Explainable Methods (11c2eea780ca61ed:p6:31:be3fb7c3ca67)": {
+      "section": "31",
+      "pdf_page": 6,
+      "printed_page": "6 of 42"
+    },
+    "32 PDF p. 7: 3.1. Fundamentals and Definition of Explainability in Rotating Machinery Fault Diagnosis (11c2eea780ca61ed:p7:32:942a1e19ccd9)": {
+      "section": "32",
+      "pdf_page": 7,
+      "printed_page": "7 of 42"
+    },
+    "33 PDF p. 7: 3.1. Fundamentals and Definition of Explainability in Rotating Machinery Fault Diagnosis (11c2eea780ca61ed:p7:33:f0f87758bbda)": {
+      "section": "33",
+      "pdf_page": 7,
+      "printed_page": "7 of 42"
+    },
+    "34 PDF p. 7: 3.1. Fundamentals and Definition of Explainability in Rotating Machinery Fault Diagnosis (11c2eea780ca61ed:p7:34:7524998f71a7)": {
+      "section": "34",
+      "pdf_page": 7,
+      "printed_page": "7 of 42"
+    },
+    "35 PDF p. 8: 3.1. Fundamentals and Definition of Explainability in Rotating Machinery Fault Diagnosis (11c2eea780ca61ed:p8:35:270c3877d2f7)": {
+      "section": "35",
+      "pdf_page": 8,
+      "printed_page": "8 of 42"
+    },
+    "36 PDF p. 8: 3.1. Fundamentals and Definition of Explainability in Rotating Machinery Fault Diagnosis (11c2eea780ca61ed:p8:36:353709ac6c8a)": {
+      "section": "36",
+      "pdf_page": 8,
+      "printed_page": "8 of 42"
+    },
+    "37 PDF p. 8: 3.1. Fundamentals and Definition of Explainability in Rotating Machinery Fault Diagnosis (11c2eea780ca61ed:p8:37:25dc9bb442f0)": {
+      "section": "37",
+      "pdf_page": 8,
+      "printed_page": "8 of 42"
+    },
+    "38 PDF p. 8: 3.2. Classification System of Explainable Methods (11c2eea780ca61ed:p8:38:47a196575a06)": {
+      "section": "38",
+      "pdf_page": 8,
+      "printed_page": "8 of 42"
+    },
+    "39 PDF p. 8: 3.2. Classification System of Explainable Methods (11c2eea780ca61ed:p8:39:a57a755981c7)": {
+      "section": "39",
+      "pdf_page": 8,
+      "printed_page": "8 of 42"
+    },
+    "40 PDF p. 9: 3.2. Classification System of Explainable Methods (11c2eea780ca61ed:p9:40:069a146bea58)": {
+      "section": "40",
+      "pdf_page": 9,
+      "printed_page": "9 of 42"
+    },
+    "41 PDF p. 9: 3.2. Classification System of Explainable Methods (11c2eea780ca61ed:p9:41:c748273738a0)": {
+      "section": "41",
+      "pdf_page": 9,
+      "printed_page": "9 of 42"
+    },
+    "42 PDF p. 9: 3.2. Classification System of Explainable Methods (11c2eea780ca61ed:p9:42:b7fd2fff1b90)": {
+      "section": "42",
+      "pdf_page": 9,
+      "printed_page": "9 of 42"
+    },
+    "43 PDF p. 9: 3.2. Classification System of Explainable Methods (11c2eea780ca61ed:p9:43:cfcc4dd5e71a)": {
+      "section": "43",
+      "pdf_page": 9,
+      "printed_page": "9 of 42"
+    },
+    "44 PDF p. 9: 3.2. Classification System of Explainable Methods (11c2eea780ca61ed:p9:44:3a56e8306a3e)": {
+      "section": "44",
+      "pdf_page": 9,
+      "printed_page": "9 of 42"
+    },
+    "45 PDF p. 10: 3.2. Classification System of Explainable Methods (11c2eea780ca61ed:p10:45:1b73febbb3a8)": {
+      "section": "45",
+      "pdf_page": 10,
+      "printed_page": "10 of 42"
+    },
+    "46 PDF p. 10: 3.2. Classification System of Explainable Methods (11c2eea780ca61ed:p10:46:1a7cf9382886)": {
+      "section": "46",
+      "pdf_page": 10,
+      "printed_page": "10 of 42"
+    },
+    "47 PDF p. 10: 3.2. Classification System of Explainable Methods (11c2eea780ca61ed:p10:47:0805d50969ce)": {
+      "section": "47",
+      "pdf_page": 10,
+      "printed_page": "10 of 42"
+    },
+    "48 PDF p. 10: 3.2. Classification System of Explainable Methods (11c2eea780ca61ed:p10:48:dfe3b5b8be6c)": {
+      "section": "48",
+      "pdf_page": 10,
+      "printed_page": "10 of 42"
+    },
+    "49 PDF p. 10: 3.2. Classification System of Explainable Methods (11c2eea780ca61ed:p10:49:bb4ac3dacc52)": {
+      "section": "49",
+      "pdf_page": 10,
+      "printed_page": "10 of 42"
+    },
+    "50 PDF p. 10: 3.2. Classification System of Explainable Methods (11c2eea780ca61ed:p10:50:30e3990a5247)": {
+      "section": "50",
+      "pdf_page": 10,
+      "printed_page": "10 of 42"
+    },
+    "51 PDF p. 10: 3.2. Classification System of Explainable Methods (11c2eea780ca61ed:p10:51:00cb08ad5a67)": {
+      "section": "51",
+      "pdf_page": 10,
+      "printed_page": "10 of 42"
+    },
+    "52 PDF p. 10: 3.2. Classification System of Explainable Methods (11c2eea780ca61ed:p10:52:82ab50012a28)": {
+      "section": "52",
+      "pdf_page": 10,
+      "printed_page": "10 of 42"
+    },
+    "53 PDF p. 10: 3.2. Classification System of Explainable Methods (11c2eea780ca61ed:p10:53:170de4d89811)": {
+      "section": "53",
+      "pdf_page": 10,
+      "printed_page": "10 of 42"
+    },
+    "54 PDF p. 10: 3.3. Scenario Constraints for Industrial Deployment of Explainable Diagnostic Methods (11c2eea780ca61ed:p10:54:f80d8c1009da)": {
+      "section": "54",
+      "pdf_page": 10,
+      "printed_page": "10 of 42"
+    },
+    "55 PDF p. 11: 3.3. Scenario Constraints for Industrial Deployment of Explainable Diagnostic Methods (11c2eea780ca61ed:p11:55:3e7d97871f7e)": {
+      "section": "55",
+      "pdf_page": 11,
+      "printed_page": "11 of 42"
+    },
+    "56 PDF p. 11: 3.3. Scenario Constraints for Industrial Deployment of Explainable Diagnostic Methods (11c2eea780ca61ed:p11:56:5d9a336b53fb)": {
+      "section": "56",
+      "pdf_page": 11,
+      "printed_page": "11 of 42"
+    },
+    "57 PDF p. 11: 4. Applications of Explainable Methods in IFD of Rotating Machinery (11c2eea780ca61ed:p11:57:1941d8a0563a)": {
+      "section": "57",
+      "pdf_page": 11,
+      "printed_page": "11 of 42"
+    },
+    "58 PDF p. 12: 4. Applications of Explainable Methods in IFD of Rotating Machinery (11c2eea780ca61ed:p12:58:6e36c10d772b)": {
+      "section": "58",
+      "pdf_page": 12,
+      "printed_page": "12 of 42"
+    },
+    "59 PDF p. 12: 4. Applications of Explainable Methods in IFD of Rotating Machinery (11c2eea780ca61ed:p12:59:0f36bd9bdc1d)": {
+      "section": "59",
+      "pdf_page": 12,
+      "printed_page": "12 of 42"
+    },
+    "60 PDF p. 12: 4. Applications of Explainable Methods in IFD of Rotating Machinery (11c2eea780ca61ed:p12:60:176def89c680)": {
+      "section": "60",
+      "pdf_page": 12,
+      "printed_page": "12 of 42"
+    },
+    "61 PDF p. 12: 4.1. Ante Hoc Explainable Methods (11c2eea780ca61ed:p12:61:93e127eddb19)": {
+      "section": "61",
+      "pdf_page": 12,
+      "printed_page": "12 of 42"
+    },
+    "62 PDF p. 12: 4.1.1. Explainable Methods Based on Wavelet Transform and Signal Processing (11c2eea780ca61ed:p12:62:3f3dda7b572f)": {
+      "section": "62",
+      "pdf_page": 12,
+      "printed_page": "12 of 42"
+    },
+    "63 PDF p. 13: 4.1.1. Explainable Methods Based on Wavelet Transform and Signal Processing (11c2eea780ca61ed:p13:63:32d8a4e5ae41)": {
+      "section": "63",
+      "pdf_page": 13,
+      "printed_page": "13 of 42"
+    },
+    "64 PDF p. 13: 4.1.1. Explainable Methods Based on Wavelet Transform and Signal Processing (11c2eea780ca61ed:p13:64:d8fd22ef3e4c)": {
+      "section": "64",
+      "pdf_page": 13,
+      "printed_page": "13 of 42"
+    },
+    "65 PDF p. 13: 4.1.1. Explainable Methods Based on Wavelet Transform and Signal Processing (11c2eea780ca61ed:p13:65:c4031f449835)": {
+      "section": "65",
+      "pdf_page": 13,
+      "printed_page": "13 of 42"
+    },
+    "66 PDF p. 14: 4.1.1. Explainable Methods Based on Wavelet Transform and Signal Processing (11c2eea780ca61ed:p14:66:32ac0dcd3cf4)": {
+      "section": "66",
+      "pdf_page": 14,
+      "printed_page": "14 of 42"
+    },
+    "67 PDF p. 14: 4.1.1. Explainable Methods Based on Wavelet Transform and Signal Processing (11c2eea780ca61ed:p14:67:d2e91043b748)": {
+      "section": "67",
+      "pdf_page": 14,
+      "printed_page": "14 of 42"
+    },
+    "68 PDF p. 14: 4.1.1. Explainable Methods Based on Wavelet Transform and Signal Processing (11c2eea780ca61ed:p14:68:fef13ef008a3)": {
+      "section": "68",
+      "pdf_page": 14,
+      "printed_page": "14 of 42"
+    },
+    "69 PDF p. 14: 4.1.1. Explainable Methods Based on Wavelet Transform and Signal Processing (11c2eea780ca61ed:p14:69:305332659cb3)": {
+      "section": "69",
+      "pdf_page": 14,
+      "printed_page": "14 of 42"
+    },
+    "70 PDF p. 14: 4.1.1. Explainable Methods Based on Wavelet Transform and Signal Processing (11c2eea780ca61ed:p14:70:03c024eb65f6)": {
+      "section": "70",
+      "pdf_page": 14,
+      "printed_page": "14 of 42"
+    },
+    "71 PDF p. 15: 4.1.1. Explainable Methods Based on Wavelet Transform and Signal Processing (11c2eea780ca61ed:p15:71:6395deb60266)": {
+      "section": "71",
+      "pdf_page": 15,
+      "printed_page": "15 of 42"
+    },
+    "72 PDF p. 15: 4.1.1. Explainable Methods Based on Wavelet Transform and Signal Processing (11c2eea780ca61ed:p15:72:5580c008fe1c)": {
+      "section": "72",
+      "pdf_page": 15,
+      "printed_page": "15 of 42"
+    },
+    "73 PDF p. 15: 4.1.2. Explainable Methods Based on Physical Models and Mechanism Embedding (11c2eea780ca61ed:p15:73:8abf675ea979)": {
+      "section": "73",
+      "pdf_page": 15,
+      "printed_page": "15 of 42"
+    },
+    "74 PDF p. 15: 4.1.2. Explainable Methods Based on Physical Models and Mechanism Embedding (11c2eea780ca61ed:p15:74:8dcb9597b134)": {
+      "section": "74",
+      "pdf_page": 15,
+      "printed_page": "15 of 42"
+    },
+    "75 PDF p. 16: 4.1.2. Explainable Methods Based on Physical Models and Mechanism Embedding (11c2eea780ca61ed:p16:75:1162863a75b9)": {
+      "section": "75",
+      "pdf_page": 16,
+      "printed_page": "16 of 42"
+    },
+    "76 PDF p. 16: 4.1.2. Explainable Methods Based on Physical Models and Mechanism Embedding (11c2eea780ca61ed:p16:76:301543720b98)": {
+      "section": "76",
+      "pdf_page": 16,
+      "printed_page": "16 of 42"
+    },
+    "77 PDF p. 16: 4.1.2. Explainable Methods Based on Physical Models and Mechanism Embedding (11c2eea780ca61ed:p16:77:b0998bc46e36)": {
+      "section": "77",
+      "pdf_page": 16,
+      "printed_page": "16 of 42"
+    },
+    "78 PDF p. 16: 4.1.2. Explainable Methods Based on Physical Models and Mechanism Embedding (11c2eea780ca61ed:p16:78:56841a402c23)": {
+      "section": "78",
+      "pdf_page": 16,
+      "printed_page": "16 of 42"
+    },
+    "79 PDF p. 16: 4.1.2. Explainable Methods Based on Physical Models and Mechanism Embedding (11c2eea780ca61ed:p16:79:611a454f5aea)": {
+      "section": "79",
+      "pdf_page": 16,
+      "printed_page": "16 of 42"
+    },
+    "80 PDF p. 17: 4.1.2. Explainable Methods Based on Physical Models and Mechanism Embedding (11c2eea780ca61ed:p17:80:67b2a710ca86)": {
+      "section": "80",
+      "pdf_page": 17,
+      "printed_page": "17 of 42"
+    },
+    "81 PDF p. 17: 4.1.2. Explainable Methods Based on Physical Models and Mechanism Embedding (11c2eea780ca61ed:p17:81:8297a7464986)": {
+      "section": "81",
+      "pdf_page": 17,
+      "printed_page": "17 of 42"
+    },
+    "82 PDF p. 17: 4.1.2. Explainable Methods Based on Physical Models and Mechanism Embedding (11c2eea780ca61ed:p17:82:d0f4c39e0ff6)": {
+      "section": "82",
+      "pdf_page": 17,
+      "printed_page": "17 of 42"
+    },
+    "83 PDF p. 17: 4.1.3. Explainable Methods Based on an Attention Mechanism (11c2eea780ca61ed:p17:83:d3c13a2db16f)": {
+      "section": "83",
+      "pdf_page": 17,
+      "printed_page": "17 of 42"
+    },
+    "84 PDF p. 18: 4.1.3. Explainable Methods Based on an Attention Mechanism (11c2eea780ca61ed:p18:84:45af1a01be46)": {
+      "section": "84",
+      "pdf_page": 18,
+      "printed_page": "18 of 42"
+    },
+    "85 PDF p. 18: 4.1.3. Explainable Methods Based on an Attention Mechanism (11c2eea780ca61ed:p18:85:07b829ecd6aa)": {
+      "section": "85",
+      "pdf_page": 18,
+      "printed_page": "18 of 42"
+    },
+    "86 PDF p. 18: 4.1.3. Explainable Methods Based on an Attention Mechanism (11c2eea780ca61ed:p18:86:d2114c39f171)": {
+      "section": "86",
+      "pdf_page": 18,
+      "printed_page": "18 of 42"
+    },
+    "87 PDF p. 18: 4.1.3. Explainable Methods Based on an Attention Mechanism (11c2eea780ca61ed:p18:87:ef770ba974bb)": {
+      "section": "87",
+      "pdf_page": 18,
+      "printed_page": "18 of 42"
+    },
+    "88 PDF p. 18: 4.1.3. Explainable Methods Based on an Attention Mechanism (11c2eea780ca61ed:p18:88:9e1801b19b73)": {
+      "section": "88",
+      "pdf_page": 18,
+      "printed_page": "18 of 42"
+    },
+    "89 PDF p. 19: 4.1.3. Explainable Methods Based on an Attention Mechanism (11c2eea780ca61ed:p19:89:fa21c8f043c7)": {
+      "section": "89",
+      "pdf_page": 19,
+      "printed_page": "19 of 42"
+    },
+    "90 PDF p. 19: 4.1.3. Explainable Methods Based on an Attention Mechanism (11c2eea780ca61ed:p19:90:77bc0518545d)": {
+      "section": "90",
+      "pdf_page": 19,
+      "printed_page": "19 of 42"
+    },
+    "91 PDF p. 19: 4.2. Post Hoc Explainable Methods (11c2eea780ca61ed:p19:91:76d404200ada)": {
+      "section": "91",
+      "pdf_page": 19,
+      "printed_page": "19 of 42"
+    },
+    "92 PDF p. 19: 4.2. Post Hoc Explainable Methods (11c2eea780ca61ed:p19:92:bdb6aa21d10c)": {
+      "section": "92",
+      "pdf_page": 19,
+      "printed_page": "19 of 42"
+    },
+    "93 PDF p. 20: 4.2. Post Hoc Explainable Methods (11c2eea780ca61ed:p20:93:5e948ed1c182)": {
+      "section": "93",
+      "pdf_page": 20,
+      "printed_page": "20 of 42"
+    },
+    "94 PDF p. 20: 4.2.1. Localization and Visualization Explainable Method Based on CAM (11c2eea780ca61ed:p20:94:21f4152faf06)": {
+      "section": "94",
+      "pdf_page": 20,
+      "printed_page": "20 of 42"
+    },
+    "95 PDF p. 20: 4.2.1. Localization and Visualization Explainable Method Based on CAM (11c2eea780ca61ed:p20:95:e50e46424aaa)": {
+      "section": "95",
+      "pdf_page": 20,
+      "printed_page": "20 of 42"
+    },
+    "96 PDF p. 21: 4.2.1. Localization and Visualization Explainable Method Based on CAM (11c2eea780ca61ed:p21:96:228e09236a62)": {
+      "section": "96",
+      "pdf_page": 21,
+      "printed_page": "21 of 42"
+    },
+    "97 PDF p. 21: 4.2.1. Localization and Visualization Explainable Method Based on CAM (11c2eea780ca61ed:p21:97:ef601eabe195)": {
+      "section": "97",
+      "pdf_page": 21,
+      "printed_page": "21 of 42"
+    },
+    "98 PDF p. 21: 4.2.1. Localization and Visualization Explainable Method Based on CAM (11c2eea780ca61ed:p21:98:66665152e104)": {
+      "section": "98",
+      "pdf_page": 21,
+      "printed_page": "21 of 42"
+    },
+    "99 PDF p. 21: 4.2.1. Localization and Visualization Explainable Method Based on CAM (11c2eea780ca61ed:p21:99:0ebeb7ac94cc)": {
+      "section": "99",
+      "pdf_page": 21,
+      "printed_page": "21 of 42"
+    },
+    "100 PDF p. 21: 4.2.1. Localization and Visualization Explainable Method Based on CAM (11c2eea780ca61ed:p21:100:4e4179fb8a64)": {
+      "section": "100",
+      "pdf_page": 21,
+      "printed_page": "21 of 42"
+    },
+    "101 PDF p. 22: 4.2.1. Localization and Visualization Explainable Method Based on CAM (11c2eea780ca61ed:p22:101:15915bdbba80)": {
+      "section": "101",
+      "pdf_page": 22,
+      "printed_page": "22 of 42"
+    },
+    "102 PDF p. 22: 4.2.1. Localization and Visualization Explainable Method Based on CAM (11c2eea780ca61ed:p22:102:f8e5c960b150)": {
+      "section": "102",
+      "pdf_page": 22,
+      "printed_page": "22 of 42"
+    },
+    "103 PDF p. 22: 4.2.2. Explainable Contribution Quantification Method Based on Feature Attribution (11c2eea780ca61ed:p22:103:c26832933bcf)": {
+      "section": "103",
+      "pdf_page": 22,
+      "printed_page": "22 of 42"
+    },
+    "104 PDF p. 22: 4.2.2. Explainable Contribution Quantification Method Based on Feature Attribution (11c2eea780ca61ed:p22:104:4606e7aff405)": {
+      "section": "104",
+      "pdf_page": 22,
+      "printed_page": "22 of 42"
+    },
+    "105 PDF p. 23: 4.2.2. Explainable Contribution Quantification Method Based on Feature Attribution (11c2eea780ca61ed:p23:105:d6257f2c55d2)": {
+      "section": "105",
+      "pdf_page": 23,
+      "printed_page": "23 of 42"
+    },
+    "106 PDF p. 23: 4.2.2. Explainable Contribution Quantification Method Based on Feature Attribution (11c2eea780ca61ed:p23:106:b83a520e94de)": {
+      "section": "106",
+      "pdf_page": 23,
+      "printed_page": "23 of 42"
+    },
+    "107 PDF p. 23: 4.2.2. Explainable Contribution Quantification Method Based on Feature Attribution (11c2eea780ca61ed:p23:107:3a9092d41602)": {
+      "section": "107",
+      "pdf_page": 23,
+      "printed_page": "23 of 42"
+    },
+    "108 PDF p. 23: 4.2.2. Explainable Contribution Quantification Method Based on Feature Attribution (11c2eea780ca61ed:p23:108:1b98f0652a0c)": {
+      "section": "108",
+      "pdf_page": 23,
+      "printed_page": "23 of 42"
+    },
+    "109 PDF p. 23: 4.2.2. Explainable Contribution Quantification Method Based on Feature Attribution (11c2eea780ca61ed:p23:109:f4a006af2083)": {
+      "section": "109",
+      "pdf_page": 23,
+      "printed_page": "23 of 42"
+    },
+    "110 PDF p. 24: 4.2.2. Explainable Contribution Quantification Method Based on Feature Attribution (11c2eea780ca61ed:p24:110:9fea88d192f2)": {
+      "section": "110",
+      "pdf_page": 24,
+      "printed_page": "24 of 42"
+    },
+    "111 PDF p. 24: 4.2.2. Explainable Contribution Quantification Method Based on Feature Attribution (11c2eea780ca61ed:p24:111:266a570158b9)": {
+      "section": "111",
+      "pdf_page": 24,
+      "printed_page": "24 of 42"
+    },
+    "112 PDF p. 24: 4.2.2. Explainable Contribution Quantification Method Based on Feature Attribution (11c2eea780ca61ed:p24:112:f424128cb51f)": {
+      "section": "112",
+      "pdf_page": 24,
+      "printed_page": "24 of 42"
+    },
+    "113 PDF p. 24: 4.2.2. Explainable Contribution Quantification Method Based on Feature Attribution (11c2eea780ca61ed:p24:113:b02a7bf5f172)": {
+      "section": "113",
+      "pdf_page": 24,
+      "printed_page": "24 of 42"
+    },
+    "114 PDF p. 24: 4.2.2. Explainable Contribution Quantification Method Based on Feature Attribution (11c2eea780ca61ed:p24:114:9b29b77622c3)": {
+      "section": "114",
+      "pdf_page": 24,
+      "printed_page": "24 of 42"
+    },
+    "115 PDF p. 24: 4.2.2. Explainable Contribution Quantification Method Based on Feature Attribution (11c2eea780ca61ed:p24:115:290498ee3421)": {
+      "section": "115",
+      "pdf_page": 24,
+      "printed_page": "24 of 42"
+    },
+    "116 PDF p. 25: 4.3. Industrial Implementation-Oriented Explainable Diagnosis Method (11c2eea780ca61ed:p25:116:81845468d592)": {
+      "section": "116",
+      "pdf_page": 25,
+      "printed_page": "25 of 42"
+    },
+    "117 PDF p. 25: 4.3.1. Lightweight Explainable Diagnosis Method Under Edge Computing Power Constraints (11c2eea780ca61ed:p25:117:7dd1519b980d)": {
+      "section": "117",
+      "pdf_page": 25,
+      "printed_page": "25 of 42"
+    },
+    "118 PDF p. 25: 4.3.1. Lightweight Explainable Diagnosis Method Under Edge Computing Power Constraints (11c2eea780ca61ed:p25:118:864031c73cc7)": {
+      "section": "118",
+      "pdf_page": 25,
+      "printed_page": "25 of 42"
+    },
+    "119 PDF p. 25: 4.3.1. Lightweight Explainable Diagnosis Method Under Edge Computing Power Constraints (11c2eea780ca61ed:p25:119:9b6855ba1e9d)": {
+      "section": "119",
+      "pdf_page": 25,
+      "printed_page": "25 of 42"
+    },
+    "120 PDF p. 26: 4.3.1. Lightweight Explainable Diagnosis Method Under Edge Computing Power Constraints (11c2eea780ca61ed:p26:120:e9cf7c505765)": {
+      "section": "120",
+      "pdf_page": 26,
+      "printed_page": "26 of 42"
+    },
+    "121 PDF p. 26: 4.3.1. Lightweight Explainable Diagnosis Method Under Edge Computing Power Constraints (11c2eea780ca61ed:p26:121:3de7ca8d4c54)": {
+      "section": "121",
+      "pdf_page": 26,
+      "printed_page": "26 of 42"
+    },
+    "122 PDF p. 26: 4.3.1. Lightweight Explainable Diagnosis Method Under Edge Computing Power Constraints (11c2eea780ca61ed:p26:122:5400e01bea07)": {
+      "section": "122",
+      "pdf_page": 26,
+      "printed_page": "26 of 42"
+    },
+    "123 PDF p. 26: 4.3.1. Lightweight Explainable Diagnosis Method Under Edge Computing Power Constraints (11c2eea780ca61ed:p26:123:67a40640366c)": {
+      "section": "123",
+      "pdf_page": 26,
+      "printed_page": "26 of 42"
+    },
+    "124 PDF p. 26: 4.3.1. Lightweight Explainable Diagnosis Method Under Edge Computing Power Constraints (11c2eea780ca61ed:p26:124:144ead70a503)": {
+      "section": "124",
+      "pdf_page": 26,
+      "printed_page": "26 of 42"
+    },
+    "125 PDF p. 26: 0.083 M (11c2eea780ca61ed:p26:125:c9ab5fa97809)": {
+      "section": "125",
+      "pdf_page": 26,
+      "printed_page": "26 of 42"
+    },
+    "126 PDF p. 27: 0.083 M (11c2eea780ca61ed:p27:126:3bb6a1e9ace0)": {
+      "section": "126",
+      "pdf_page": 27,
+      "printed_page": "27 of 42"
+    },
+    "127 PDF p. 27: 0.083 M (11c2eea780ca61ed:p27:127:7291851778ff)": {
+      "section": "127",
+      "pdf_page": 27,
+      "printed_page": "27 of 42"
+    },
+    "128 PDF p. 27: 0.083 M (11c2eea780ca61ed:p27:128:29bfbe2acbe7)": {
+      "section": "128",
+      "pdf_page": 27,
+      "printed_page": "27 of 42"
+    },
+    "129 PDF p. 27: 0.083 M (11c2eea780ca61ed:p27:129:0e39fac68f11)": {
+      "section": "129",
+      "pdf_page": 27,
+      "printed_page": "27 of 42"
+    },
+    "130 PDF p. 27: 0.083 M (11c2eea780ca61ed:p27:130:7c2288a79480)": {
+      "section": "130",
+      "pdf_page": 27,
+      "printed_page": "27 of 42"
+    },
+    "131 PDF p. 27: 0.083 M (11c2eea780ca61ed:p27:131:06b8848bed88)": {
+      "section": "131",
+      "pdf_page": 27,
+      "printed_page": "27 of 42"
+    },
+    "132 PDF p. 27: 0.083 M (11c2eea780ca61ed:p27:132:c7ce7993442b)": {
+      "section": "132",
+      "pdf_page": 27,
+      "printed_page": "27 of 42"
+    },
+    "133 PDF p. 27: 4.3.2. Explainable Diagnosis Methods for Strong Interference and Non-Stationary Conditions (11c2eea780ca61ed:p27:133:42444b9fcf20)": {
+      "section": "133",
+      "pdf_page": 27,
+      "printed_page": "27 of 42"
+    },
+    "134 PDF p. 28: 4.3.2. Explainable Diagnosis Methods for Strong Interference and Non-Stationary Conditions (11c2eea780ca61ed:p28:134:dbff157d61e7)": {
+      "section": "134",
+      "pdf_page": 28,
+      "printed_page": "28 of 42"
+    },
+    "135 PDF p. 28: 4.3.2. Explainable Diagnosis Methods for Strong Interference and Non-Stationary Conditions (11c2eea780ca61ed:p28:135:31176e26adfd)": {
+      "section": "135",
+      "pdf_page": 28,
+      "printed_page": "28 of 42"
+    },
+    "136 PDF p. 28: 4.3.2. Explainable Diagnosis Methods for Strong Interference and Non-Stationary Conditions (11c2eea780ca61ed:p28:136:69ece84202df)": {
+      "section": "136",
+      "pdf_page": 28,
+      "printed_page": "28 of 42"
+    },
+    "137 PDF p. 28: 4.3.3. Explainable Diagnosis Methods for Data-Scarce Scenarios (11c2eea780ca61ed:p28:137:df20c8fcf044)": {
+      "section": "137",
+      "pdf_page": 28,
+      "printed_page": "28 of 42"
+    },
+    "138 PDF p. 29: 4.3.3. Explainable Diagnosis Methods for Data-Scarce Scenarios (11c2eea780ca61ed:p29:138:1474946e02c0)": {
+      "section": "138",
+      "pdf_page": 29,
+      "printed_page": "29 of 42"
+    },
+    "139 PDF p. 29: 4.3.3. Explainable Diagnosis Methods for Data-Scarce Scenarios (11c2eea780ca61ed:p29:139:65cc862defa9)": {
+      "section": "139",
+      "pdf_page": 29,
+      "printed_page": "29 of 42"
+    },
+    "140 PDF p. 29: 4.3.3. Explainable Diagnosis Methods for Data-Scarce Scenarios (11c2eea780ca61ed:p29:140:c861ba2f5a67)": {
+      "section": "140",
+      "pdf_page": 29,
+      "printed_page": "29 of 42"
+    },
+    "141 PDF p. 29: 4.3.4. Explainable Methods for Full Lifecycle Health Management (11c2eea780ca61ed:p29:141:f4d6c7d7c866)": {
+      "section": "141",
+      "pdf_page": 29,
+      "printed_page": "29 of 42"
+    },
+    "142 PDF p. 30: 4.3.4. Explainable Methods for Full Lifecycle Health Management (11c2eea780ca61ed:p30:142:3b95bf1ac239)": {
+      "section": "142",
+      "pdf_page": 30,
+      "printed_page": "30 of 42"
+    },
+    "143 PDF p. 30: 4.3.4. Explainable Methods for Full Lifecycle Health Management (11c2eea780ca61ed:p30:143:be78ad1b184b)": {
+      "section": "143",
+      "pdf_page": 30,
+      "printed_page": "30 of 42"
+    },
+    "144 PDF p. 30: 4.3.4. Explainable Methods for Full Lifecycle Health Management (11c2eea780ca61ed:p30:144:fa61d5e4c081)": {
+      "section": "144",
+      "pdf_page": 30,
+      "printed_page": "30 of 42"
+    },
+    "145 PDF p. 31: 4.3.4. Explainable Methods for Full Lifecycle Health Management (11c2eea780ca61ed:p31:145:cff1a04ced2c)": {
+      "section": "145",
+      "pdf_page": 31,
+      "printed_page": "31 of 42"
+    },
+    "146 PDF p. 31: 5. Research Challenges and Future Directions (11c2eea780ca61ed:p31:146:f37afb1c4d16)": {
+      "section": "146",
+      "pdf_page": 31,
+      "printed_page": "31 of 42"
+    },
+    "147 PDF p. 31: 5.1. Core Challenges Facing Current Research (11c2eea780ca61ed:p31:147:64c9266f6371)": {
+      "section": "147",
+      "pdf_page": 31,
+      "printed_page": "31 of 42"
+    },
+    "148 PDF p. 31: 5.1. Core Challenges Facing Current Research (11c2eea780ca61ed:p31:148:2f6c84d1cb4c)": {
+      "section": "148",
+      "pdf_page": 31,
+      "printed_page": "31 of 42"
+    },
+    "149 PDF p. 32: 5.2. Laboratory-to-Industrial Validation Gap (11c2eea780ca61ed:p32:149:124050f10193)": {
+      "section": "149",
+      "pdf_page": 32,
+      "printed_page": "32 of 42"
+    },
+    "150 PDF p. 32: 5.2. Laboratory-to-Industrial Validation Gap (11c2eea780ca61ed:p32:150:92159e84abc6)": {
+      "section": "150",
+      "pdf_page": 32,
+      "printed_page": "32 of 42"
+    },
+    "151 PDF p. 32: 5.2. Laboratory-to-Industrial Validation Gap (11c2eea780ca61ed:p32:151:910d0ed20df2)": {
+      "section": "151",
+      "pdf_page": 32,
+      "printed_page": "32 of 42"
+    },
+    "152 PDF p. 32: 5.3. Integration of XAI Outputs with Industrial Vibration-Diagnosis Standards (11c2eea780ca61ed:p32:152:7541af764e86)": {
+      "section": "152",
+      "pdf_page": 32,
+      "printed_page": "32 of 42"
+    },
+    "153 PDF p. 33: 5.3. Integration of XAI Outputs with Industrial Vibration-Diagnosis Standards (11c2eea780ca61ed:p33:153:a772c8fb6e64)": {
+      "section": "153",
+      "pdf_page": 33,
+      "printed_page": "33 of 42"
+    },
+    "154 PDF p. 33: 5.3. Integration of XAI Outputs with Industrial Vibration-Diagnosis Standards (11c2eea780ca61ed:p33:154:48fe2a59f51d)": {
+      "section": "154",
+      "pdf_page": 33,
+      "printed_page": "33 of 42"
+    },
+    "155 PDF p. 33: 5.3. Integration of XAI Outputs with Industrial Vibration-Diagnosis Standards (11c2eea780ca61ed:p33:155:8c1e5ece2341)": {
+      "section": "155",
+      "pdf_page": 33,
+      "printed_page": "33 of 42"
+    },
+    "156 PDF p. 33: 5.3. Integration of XAI Outputs with Industrial Vibration-Diagnosis Standards (11c2eea780ca61ed:p33:156:c7419461eb77)": {
+      "section": "156",
+      "pdf_page": 33,
+      "printed_page": "33 of 42"
+    },
+    "157 PDF p. 33: 5.3. Integration of XAI Outputs with Industrial Vibration-Diagnosis Standards (11c2eea780ca61ed:p33:157:b6dd3f236c0d)": {
+      "section": "157",
+      "pdf_page": 33,
+      "printed_page": "33 of 42"
+    },
+    "158 PDF p. 33: 5.3. Integration of XAI Outputs with Industrial Vibration-Diagnosis Standards (11c2eea780ca61ed:p33:158:0d3a1d0399f3)": {
+      "section": "158",
+      "pdf_page": 33,
+      "printed_page": "33 of 42"
+    },
+    "159 PDF p. 33: 5.3. Integration of XAI Outputs with Industrial Vibration-Diagnosis Standards (11c2eea780ca61ed:p33:159:de10e4930990)": {
+      "section": "159",
+      "pdf_page": 33,
+      "printed_page": "33 of 42"
+    },
+    "160 PDF p. 33: 5.3. Integration of XAI Outputs with Industrial Vibration-Diagnosis Standards (11c2eea780ca61ed:p33:160:62f8c4dbdd10)": {
+      "section": "160",
+      "pdf_page": 33,
+      "printed_page": "33 of 42"
+    },
+    "161 PDF p. 33: 5.3. Integration of XAI Outputs with Industrial Vibration-Diagnosis Standards (11c2eea780ca61ed:p33:161:391499afc983)": {
+      "section": "161",
+      "pdf_page": 33,
+      "printed_page": "33 of 42"
+    },
+    "162 PDF p. 33: 5.3. Integration of XAI Outputs with Industrial Vibration-Diagnosis Standards (11c2eea780ca61ed:p33:162:5dc9b07f3a82)": {
+      "section": "162",
+      "pdf_page": 33,
+      "printed_page": "33 of 42"
+    },
+    "163 PDF p. 33: 5.3. Integration of XAI Outputs with Industrial Vibration-Diagnosis Standards (11c2eea780ca61ed:p33:163:ff63c37e87b8)": {
+      "section": "163",
+      "pdf_page": 33,
+      "printed_page": "33 of 42"
+    },
+    "164 PDF p. 34: 5.3. Integration of XAI Outputs with Industrial Vibration-Diagnosis Standards (11c2eea780ca61ed:p34:164:d5529e1263d4)": {
+      "section": "164",
+      "pdf_page": 34,
+      "printed_page": "34 of 42"
+    },
+    "165 PDF p. 34: 5.3. Integration of XAI Outputs with Industrial Vibration-Diagnosis Standards (11c2eea780ca61ed:p34:165:6f3cdd3a0630)": {
+      "section": "165",
+      "pdf_page": 34,
+      "printed_page": "34 of 42"
+    },
+    "166 PDF p. 34: 5.4. From Correlational Explanation to Causal Root-Cause Analysis (11c2eea780ca61ed:p34:166:b6993b6cf3df)": {
+      "section": "166",
+      "pdf_page": 34,
+      "printed_page": "34 of 42"
+    },
+    "167 PDF p. 34: 5.4. From Correlational Explanation to Causal Root-Cause Analysis (11c2eea780ca61ed:p34:167:032e052c5bfb)": {
+      "section": "167",
+      "pdf_page": 34,
+      "printed_page": "34 of 42"
+    },
+    "168 PDF p. 35: 5.4. From Correlational Explanation to Causal Root-Cause Analysis (11c2eea780ca61ed:p35:168:9adbaacbeb0b)": {
+      "section": "168",
+      "pdf_page": 35,
+      "printed_page": "35 of 42"
+    },
+    "169 PDF p. 35: 5.5. Key Future Research Directions (11c2eea780ca61ed:p35:169:5eac141e2cf6)": {
+      "section": "169",
+      "pdf_page": 35,
+      "printed_page": "35 of 42"
+    },
+    "170 PDF p. 35: 5.5. Key Future Research Directions (11c2eea780ca61ed:p35:170:5a3fc6895568)": {
+      "section": "170",
+      "pdf_page": 35,
+      "printed_page": "35 of 42"
+    },
+    "171 PDF p. 35: 5.5. Key Future Research Directions (11c2eea780ca61ed:p35:171:87d53076b3bf)": {
+      "section": "171",
+      "pdf_page": 35,
+      "printed_page": "35 of 42"
+    },
+    "172 PDF p. 36: 5.5. Key Future Research Directions (11c2eea780ca61ed:p36:172:d2b9897de12f)": {
+      "section": "172",
+      "pdf_page": 36,
+      "printed_page": "36 of 42"
+    },
+    "173 PDF p. 36: 6. Conclusions (11c2eea780ca61ed:p36:173:9e6b7572bc43)": {
+      "section": "173",
+      "pdf_page": 36,
+      "printed_page": "36 of 42"
+    },
+    "174 PDF p. 36: 6. Conclusions (11c2eea780ca61ed:p36:174:78d6455e6eb2)": {
+      "section": "174",
+      "pdf_page": 36,
+      "printed_page": "36 of 42"
+    }
+  },
+  "bibliography": {
+    "doi": "10.3390/s26175379",
+    "source_id": "sha256:11c2eea780ca61ed2e9a5143fd712276f5308c842ddb056e1cdfa84e3a03dbe6",
+    "title": "Explainable Artificial Intelligence in Rotating Machinery Fault Diagnosis: A Comprehensive Review and Emerging Trends",
+    "authors": [
+      "Shengnan Tang",
+      "Zengyu Ren",
+      "Leiqi Zheng",
+      "Jiaming Wang"
+    ],
+    "year": 2026,
+    "publisher": "MDPI",
+    "venue": "Sensors",
+    "license": "CC-BY-version-unspecified",
+    "registry_endpoint": "",
+    "verified_at": "2026-12-22T07:20:57.759933+00:00",
+    "acceptance_policy": "local_research",
+    "verification_scope": "Audit core metadata matched to local PDF; license and registry not evaluated"
+  },
+  "modification_notice": "Front matter, reference section and trailing matter, repeated margins and extraction noise removed; whitespace/Unicode normalized; page-bounded chunks. Not technical approval.",
+  "content_type": "local_research_source_text"
+}

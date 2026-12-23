@@ -9,6 +9,7 @@ from __future__ import annotations
 
 import json
 import os
+import threading
 import warnings
 from pathlib import Path
 
@@ -20,6 +21,14 @@ from pydantic import BaseModel
 from sklearn.exceptions import InconsistentVersionWarning
 
 from data import COMPONENTS, severity
+from explain import (
+    build_shap_explainers,
+    compute_reference_stats,
+    global_feature_importance,
+    local_shap_attribution,
+    statistical_deviation,
+)
+from xrl import explain_advisory
 
 HERE = Path(__file__).resolve().parent
 ART = Path(os.getenv("ML_ARTIFACTS", HERE / "artifacts"))
@@ -27,6 +36,16 @@ API_KEY = os.getenv("ML_API_KEY", "").strip()
 
 app = FastAPI(title="ManualMechanic ML", version="1.0")
 _m = None
+_ref_stats: dict[str, dict[str, float]] | None = None
+_global_imp: dict[str, object] | None = None
+_explainers: dict[str, object] | None = None
+_cached_model_id: int | None = None
+_cache_lock = threading.Lock()
+_xrl_policy: dict | None = None
+
+
+class XrlAdvisoryReq(BaseModel):
+    state: dict
 
 
 def model():
@@ -75,6 +94,69 @@ def meta():
     m = model()
     mt = json.loads((ART / "metrics.json").read_text(encoding="utf-8")) if (ART / "metrics.json").exists() else {}
     return {"source": m["source"], "trained_at": m["trained_at"], "features": m["features"], "metrics": mt}
+
+
+def _ensure_explain_cache(m):
+    global _ref_stats, _global_imp, _explainers, _cached_model_id
+    mid = id(m)
+    if _cached_model_id != mid:
+        with _cache_lock:
+            if _cached_model_id != mid:
+                _ref_stats = compute_reference_stats(ART / "profiles.json", m["features"])
+                _global_imp = global_feature_importance(m["rfs"], m["features"])
+                _explainers = build_shap_explainers(m["rfs"])
+                _cached_model_id = mid
+    return _ref_stats, _global_imp, _explainers
+
+
+@app.get("/explain/global", dependencies=[Depends(auth)])
+def explain_global():
+    m = model()
+    _, gimp, _ = _ensure_explain_cache(m)
+    return {
+        "source": m["source"],
+        "trained_at": m["trained_at"],
+        "feature_count": len(m["features"]),
+        **gimp,
+    }
+
+
+@app.post("/explain", dependencies=[Depends(auth)])
+def explain(req: Req):
+    pred = predict(req)
+    m = model()
+    ref_st, gimp, explainers = _ensure_explain_cache(m)
+    x_df = pd.DataFrame([[req.features[f] for f in m["features"]]], columns=m["features"])
+    return {
+        **pred,
+        "explanations": {
+            "schema_version": "1.0",
+            "statistical_deviation": statistical_deviation(req.features, m["features"], ref_st),
+            "global_feature_importance": gimp,
+            "local_shap_attribution": local_shap_attribution(
+                explainers,
+                m["rfs"],
+                x_df,
+                m["features"],
+                pred["components"],
+                m["source"],
+                str(m.get("trained_at", "1.0")),
+            ),
+            "isolation_forest_note": {
+                "method": "anomaly_score_context",
+                "availability": "available",
+                "is_probability": False,
+                "note": "Anomaly score Isolation Forest bukan probabilitas gangguan; gunakan statistical_deviation sebagai konteks pendukung.",
+            },
+        },
+    }
+
+
+@app.post("/xrl/advisory", dependencies=[Depends(auth)])
+def xrl_advisory(req: XrlAdvisoryReq):
+    if os.getenv("XRL_ADVISORY_ENABLED", "").lower() != "true":
+        raise HTTPException(404, "XRL advisory endpoint disabled")
+    return explain_advisory(_xrl_policy, req.state)
 
 
 @app.post("/predict", dependencies=[Depends(auth)])

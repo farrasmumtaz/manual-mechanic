@@ -1,0 +1,1183 @@
+{
+  "slug": "paper_81c8694973ed83de5871",
+  "title": "Retrieval-Augmented Memory Is Not Enough: The Monotonic Retrieval Paradox in Long-Term Conversations",
+  "scope": "general",
+  "manufacturer": "Not applicable: scientific research, not manufacturer documentation",
+  "publisher": "Not established",
+  "source_host": "doi.org (resolver; original download host not established)",
+  "document_number": "sha256:70bf46ef3120404ba80e4a036c7e3c1dd123d07817440285e6a1f4769e95da90",
+  "revision": "Not stated: source identified by DOI or SHA-256",
+  "url": "https://manualmechanic.invalid/local-source/70bf46ef3120404ba80e4a036c7e3c1dd123d07817440285e6a1f4769e95da90",
+  "source_sha256": "70bf46ef3120404ba80e4a036c7e3c1dd123d07817440285e6a1f4769e95da90",
+  "rights_status": "local_research_unverified",
+  "applicability": [],
+  "bibliography": {
+    "doi": "",
+    "source_id": "sha256:70bf46ef3120404ba80e4a036c7e3c1dd123d07817440285e6a1f4769e95da90",
+    "title": "Retrieval-Augmented Memory Is Not Enough: The Monotonic Retrieval Paradox in Long-Term Conversations",
+    "authors": [
+      "Chi-Jen Wu",
+      "Jerry Chun-Wei Lin"
+    ],
+    "year": 2026,
+    "publisher": "Not established",
+    "venue": "arXiv",
+    "license": "Not evaluated: local research policy",
+    "registry_endpoint": "",
+    "verified_at": "2026-12-22T07:48:54.322511+00:00",
+    "acceptance_policy": "local_research",
+    "verification_scope": "Audit core metadata matched to local PDF; license and registry not evaluated"
+  },
+  "content_type": "local_research_source_text",
+  "modification_notice": "Front matter, reference section and trailing matter, repeated margins and extraction noise removed; whitespace/Unicode normalized; page-bounded chunks. Not technical approval.",
+  "sections": [
+    {
+      "section": "1",
+      "heading": "PDF p. 1: Abstract (70bf46ef3120404b:p1:1:1672e6823ba1)",
+      "pdf_page": 1,
+      "printed_page": "not detected; PDF p. 1",
+      "summary": "Abstract Conversational validity is non-monotonic: a later utterance can invalidate an earlier commitment. Candidate-local retrieval support moves the other way, since extend- ing the history cannot lower a stored item’s score unless its record is rewritten or the scorer reads supersession relations. We call the mismatch the Monotonic Retrieval Paradox (MRP): a superseded commitment loses validity, keeps its support, and can outrank its replacement. Our position: a relevance-only path cannot guarantee current validity unless supersession information is represented and consumed be- fore generation, and where stored state is rewritten the burden moves to verification prevailing evaluations cannot supply. Verification requires a conjunctive four-stage contract, detection through readout, which a paired intervention audit measures stage by stage. An LLM extraction memory escapes score invariance at ingest and meets our supersession marker on all 30 single-event items, yet serves a superseded value in 46% of eight-relation conversations. A snapshot arm isolates composition failure: all 400 revisions reach the store, and of 37 conversations whose every update is marked, 2 answer correctly. A closed-family, single-slot state machine reaches 100% at every tested depth. Where the transcript underdetermines validity, a total-variation data processing argument gives an error floor no passive design removes, whatever its context length or store. The position therefore has two levels:"
+    },
+    {
+      "section": "2",
+      "heading": "PDF p. 1: Abstract (70bf46ef3120404b:p1:2:9c59867a7932)",
+      "pdf_page": 1,
+      "printed_page": "not detected; PDF p. 1",
+      "summary": "an engineering failure where explicit evidence is present, and an observational limit, of unmeasured size on real conversations, where it is absent; no universal open-language impossibility claim is made. We specify the retraction-labelled corpus the surveyed benchmarks do not supply, and release our audit protocol and generators. 1 Introduction Deployed retrieval systems already serve superseded content as current. A Stanford RegLab audit documents Westlaw AI and Lexis+ AI responses that rely on superseded legal authority, a deployed failure at a single supersession [26]. Conversational memory shows the same pattern under controlled measurement: in HorizonBench, when the best-performing of 25 evaluated models errs on items whose underlying preference has evolved, more than 35% of its wrong answers select the pre- evolution distractor; across all 25 models the outdated value is chosen on over a third of wrong answers, approximately 1.5 times the uniform baseline [23]. Why would a well-trained relevance scorer keep serving a superseded commitment? The paradox lies in a mismatch between two update geometries. Conversational validity is non-monotonic: one added utterance can turn a standing commitment into a superseded one. Candidate-local relevance support is monotonic in the complementary sense: unless invalidation information enters the scorer’s inputs or the stored record is rewritten, extending the history never lowers the old item’s pointwise score."
+    },
+    {
+      "section": "3",
+      "heading": "PDF p. 1: Abstract (70bf46ef3120404b:p1:3:de5f5f8cc3c9)",
+      "pdf_page": 1,
+      "printed_page": "not detected; PDF p. 1",
+      "summary": "40th Conference on Neural Information Processing Systems (NeurIPS 2026). Workshop: Personalized, Aligned, Long-Term Memory for AI Systems (PALM). arXiv:2612.28115v1 [cs.AI] 17 Dec 2026"
+    },
+    {
+      "section": "4",
+      "heading": "PDF p. 2: Abstract (70bf46ef3120404b:p2:4:3094243a0991)",
+      "pdf_page": 2,
+      "printed_page": "not detected; PDF p. 2",
+      "summary": "For a human reader the extra sentence overturns a fact; for the retriever it only adds one more item to the pool. We call this mismatch the Monotonic Retrieval Paradox: the replacement has to beat the superseded item on relevance alone. Accumulated positive history can amplify it into a strict ranking inversion, though the paradox does not require that amplifier (§3). Modern memory systems are not uniformly retraction-blind. Many rewrite extracted memories, maintain structured state, consolidate histories, or encode temporal relations, and these designs escape the narrow invariance result studied here. The claim is therefore not that deployed systems lack update mechanisms; it is that the presence of such a mechanism is routinely accepted as evidence of current validity, with no test that the property itself holds. The open problem is property verification. Position.A relevance-only memory path cannot guarantee current validity unless supersession or current-state information is represented and consumed before generation. For systems that rewrite stored state, the validity contract of §2 states what verification requires, and the surveyed public benchmarks cannot support that measurement (§6). The position has two levels. Where an explicit carrier is present, the evidence a correct answer needs is already in the transcript, and the failures reported below are failures of engineering. Where the revision is implicit, Proposition 2 gives an"
+    },
+    {
+      "section": "5",
+      "heading": "PDF p. 2: Abstract (70bf46ef3120404b:p2:5:6bb562b60063)",
+      "pdf_page": 2,
+      "printed_page": "not detected; PDF p. 2",
+      "summary": "error floor no passive design removes, whatever its context length or store. The problem and its measurement are the contribution of this paper: each component we introduce serves as an audit instrument or as a conditional feasibility witness, and none is offered as a competitive system. This is a position and measurement paper. §2 defines the paradox and its validity contract, §3 the observability boundary, §4 an audit of five scorers and two memory systems, §5 coverage and leakage"
+    },
+    {
+      "section": "6",
+      "heading": "PDF p. 2: Abstract (70bf46ef3120404b:p2:6:5770e48e713f)",
+      "pdf_page": 2,
+      "printed_page": "not detected; PDF p. 2",
+      "summary": "beside accuracy atm∈ {1,2,8}with an achievability witness, and §6 the missing corpus."
+    },
+    {
+      "section": "7",
+      "heading": "PDF p. 2: Abstract (70bf46ef3120404b:p2:7:fd8893f3309f)",
+      "pdf_page": 2,
+      "printed_page": "not detected; PDF p. 2",
+      "summary": "2 The Problem: Monotonic Retrieval Paradox Before formal statements can carry any weight, the failure itself needs a definition that does not smuggle in a favored architecture. The everyday phrase “the user changed their mind” covers several situations with different measurement consequences, so we first fix what counts as a supersession failure and only then ask which systems exhibit it."
+    },
+    {
+      "section": "8",
+      "heading": "PDF p. 2: Abstract (70bf46ef3120404b:p2:8:376ce4b09248)",
+      "pdf_page": 2,
+      "printed_page": "not detected; PDF p. 2",
+      "summary": "Definition 1(Monotonic Retrieval Paradox).Let v(c, q;H)∈ {0,1}denote the gold query-scoped"
+    },
+    {
+      "section": "9",
+      "heading": "PDF p. 2: Abstract (70bf46ef3120404b:p2:9:bd3d1eb4c124)",
+      "pdf_page": 2,
+      "printed_page": "not detected; PDF p. 2",
+      "summary": "validity of stored item c under history H, and sA(c, q;H)the pointwise retrieval support that system A assigns to c. Take two histories sharing the query, the query time, and the stored record of"
+    },
+    {
+      "section": "10",
+      "heading": "PDF p. 2: Abstract (70bf46ef3120404b:p2:10:1c410174536f)",
+      "pdf_page": 2,
+      "printed_page": "not detected; PDF p. 2",
+      "summary": "c: HR contains a supersession act, so v(c, q;HR) = 0 , while the matched HN does not, and"
+    },
+    {
+      "section": "11",
+      "heading": "PDF p. 2: Abstract (70bf46ef3120404b:p2:11:e78a83d8d208)",
+      "pdf_page": 2,
+      "printed_page": "not detected; PDF p. 2",
+      "summary": "v(c, q;HN ) = 1. Anε-MRP occurrenceis"
+    },
+    {
+      "section": "12",
+      "heading": "PDF p. 2: Abstract (70bf46ef3120404b:p2:12:5601f9dbd0bf)",
+      "pdf_page": 2,
+      "printed_page": "not detected; PDF p. 2",
+      "summary": "sA(c, q;HR)≥s A(c, q;HN )−ε,"
+    },
+    {
+      "section": "13",
+      "heading": "PDF p. 2: Abstract (70bf46ef3120404b:p2:13:50cd0284a929)",
+      "pdf_page": 2,
+      "printed_page": "not detected; PDF p. 2",
+      "summary": "validity decreasing while support fails to decrease by more than ε. Two set-level manifestations"
+    },
+    {
+      "section": "14",
+      "heading": "PDF p. 2: Abstract (70bf46ef3120404b:p2:14:7c7f22f31c41)",
+      "pdf_page": 2,
+      "printed_page": "not detected; PDF p. 2",
+      "summary": "are measured downstream, at a query time after both items are indexed: aranking inversion, sA(c−, q;H)> sA(c+, q;H)where the gold relation states that c− has been superseded by the currently valid replacement c+, andsuperseded-item leakage, the appearance of any query-invalid item in the retrieved top-K. Leakage also covers retraction without replacement and therefore does not require ac +."
+    },
+    {
+      "section": "15",
+      "heading": "PDF p. 2: Abstract (70bf46ef3120404b:p2:15:939c27b9c401)",
+      "pdf_page": 2,
+      "printed_page": "not detected; PDF p. 2",
+      "summary": "Equality is the canonical relevance-only case, and ε admits scorers with incidental history sensitivity."
+    },
+    {
+      "section": "16",
+      "heading": "PDF p. 2: Abstract (70bf46ef3120404b:p2:16:e1a51762bd1b)",
+      "pdf_page": 2,
+      "printed_page": "not detected; PDF p. 2",
+      "summary": "Monotonicity here refers to the persistence of candidate-level support under history extension, neither to rank monotonicity nor to repeated positive reinforcement; §3 treats accumulated positive history as an optional amplifier that can turn persistence into strict inversion. And because a retrieved item can mention a superseded value while itself being currently valid, the evaluation measures mention-based proxies and separates them by within-item resolution (§5). Operational test.Whether a supersession relation exists is decided in two steps, so that validity and observability are never conflated. (1) Within the query scope, can the old and the new statement both remain currently valid? If they cannot, a supersession relation exists. (2) Is that relation carried by an explicit invalidation act, inferable only from broader context, or absent from the communicated history? Step 1 fixes the label; step 2 fixes what evidence a system could in principle observe. The label of step 1 is a property of the speaker’s state at query time, and only an explicit carrier makes it recoverable from the transcript alone, which is why the two steps stay separate throughout."
+    },
+    {
+      "section": "17",
+      "heading": "PDF p. 3: Abstract (70bf46ef3120404b:p3:17:92344ce766ed)",
+      "pdf_page": 3,
+      "printed_page": "not detected; PDF p. 3",
+      "summary": "The second step induces a three-way partition.MRP-Hard: an explicit carrier utterance exists. MRP-Soft: no explicit carrier, but the relation is potentially inferable from broader contextual or pragmatic evidence.MRP-Silent: no communicated evidence exists, which places the case outside conversational-memory responsibility. Partial overrides and uncertainty updates sit outside the definition whenever both values remain valid in the query scope. The three cases differ in how much of the step-1 label the transcript carries, and §3 replaces this verbal ordering with a single observability quantity. Validity contract.What would count as solving the failure is stated up front, since later sections audit systems against it. Preserving current validity is a conjunction of four stages:detection (the revision is recognized),state transition(the current value and its supersession relation update correctly),context construction(no unresolved stale assertion enters the context as current evidence), andreadout(the generator returns the currently valid value). The property holds only end to end; passing one stage certifies nothing about the rest. Closest prior work.RetoMaton and Local RetoMaton [ 2, 28] organize a datastore into a weighted finite automaton whose transitions record observed corpus succession; the automaton structures retrieval, and by default it records no supersession relation between stored items, so its stored state"
+    },
+    {
+      "section": "18",
+      "heading": "PDF p. 3: Abstract (70bf46ef3120404b:p3:18:5539883d4245)",
+      "pdf_page": 3,
+      "printed_page": "not detected; PDF p. 3",
+      "summary": "supplies no validity evidence, in the sense of Lemma 1, to any rule that reads it. Whether a given deployment also satisfies the candidate-local premise of Definition 2 depends on how its automaton state enters the score; a RetoMaton extended with explicit supersession state is a valid alternative design we have not measured. The belief-revision lineage (AGM [1], Doyle’s Truth Maintenance System [14], abstract and bipolar argumentation [15, 8]) supplies the semantics our audit borrows: an explicit invalidation act defeats an earlier commitment. Long-term conversational memory is meanwhile a crowded design space: recent systems group sessions and facts into hypergraphs, memory trees, or unified semantic graphs [35, 20, 37], compress the store into a single generative memory [10], or revise stored records as evidence arrives, from invalidated-memory removal [ 6] to reflection-guided editing, learned write admission, and preference-drift averaging [ 33, 18, 30]. Surveys and tutorials catalogue these systems and their evaluation practice [38, 36, 16]; the catalogued scorers largely rank candidates without reading supersession relations, and that is the class our formal statements address, while the record-revising line is represented in our audit by Mem0 [11]. 3 Identifiability and Invariance under Candidate-Local Scoring The formal content of this section is deliberately modest; its role is to draw the boundary the"
+    },
+    {
+      "section": "19",
+      "heading": "PDF p. 3: Abstract (70bf46ef3120404b:p3:19:937a5189933f)",
+      "pdf_page": 3,
+      "printed_page": "not detected; PDF p. 3",
+      "summary": "experiments then measure, and each statement declares its reference class explicitly. Identifiability boundary. Lemma 1.Let OA(H, q)denote the complete observation available to a memory decision procedure"
+    },
+    {
+      "section": "20",
+      "heading": "PDF p. 3: Abstract (70bf46ef3120404b:p3:20:7eea839f7cc0)",
+      "pdf_page": 3,
+      "printed_page": "not detected; PDF p. 3",
+      "summary": "A on history H and query q. If two histories H0 and H1 satisfy OA(H0, q) =OA(H1, q)while"
+    },
+    {
+      "section": "21",
+      "heading": "PDF p. 3: Abstract (70bf46ef3120404b:p3:21:a535861f7052)",
+      "pdf_page": 3,
+      "printed_page": "not detected; PDF p. 3",
+      "summary": "the binary validity label required for a candidate differs between them, then no deterministic rule operating only on OA is correct on both histories, and under zero-one loss every randomized rule"
+    },
+    {
+      "section": "22",
+      "heading": "PDF p. 3: Abstract (70bf46ef3120404b:p3:22:b78f8be2eba5)",
+      "pdf_page": 3,
+      "printed_page": "not detected; PDF p. 3",
+      "summary": "satisfies max{PrH0 [error],Pr H1 [error]} ≥1/2, where the probability is over the rule’s internal"
+    },
+    {
+      "section": "23",
+      "heading": "PDF p. 3: Abstract (70bf46ef3120404b:p3:23:e4fbb4919660)",
+      "pdf_page": 3,
+      "printed_page": "not detected; PDF p. 3",
+      "summary": "randomness. Lemma 1 records the standard identifiability boundary used to delimit the reference class studied below; the paper claims no novelty for the logic itself. Candidate-local scoring class. Definition 2(Candidate-local pointwise scorer).A candidate-local pointwise scorer has the form"
+    },
+    {
+      "section": "24",
+      "heading": "PDF p. 3: Abstract (70bf46ef3120404b:p3:24:42a99a6ef5e1)",
+      "pdf_page": 3,
+      "printed_page": "not detected; PDF p. 3",
+      "summary": "sA(c, q;Ht) =g"
+    },
+    {
+      "section": "25",
+      "heading": "PDF p. 3: Abstract (70bf46ef3120404b:p3:25:fcfc4b8aa206)",
+      "pdf_page": 3,
+      "printed_page": "not detected; PDF p. 3",
+      "summary": "(︁"
+    },
+    {
+      "section": "26",
+      "heading": "PDF p. 3: Abstract (70bf46ef3120404b:p3:26:b8ddc71b16c8)",
+      "pdf_page": 3,
+      "printed_page": "not detected; PDF p. 3",
+      "summary": "q, φ(c), ρ(tq −t c), z(c)"
+    },
+    {
+      "section": "27",
+      "heading": "PDF p. 3: Abstract (70bf46ef3120404b:p3:27:63924dd36c9e)",
+      "pdf_page": 3,
+      "printed_page": "not detected; PDF p. 3",
+      "summary": ")︁ ,"
+    },
+    {
+      "section": "28",
+      "heading": "PDF p. 3: Abstract (70bf46ef3120404b:p3:28:5e12e4ad60fa)",
+      "pdf_page": 3,
+      "printed_page": "not detected; PDF p. 3",
+      "summary": "where φ(c) is any candidate-local learned representation,ρ any recency function, and z(c) candidate-"
+    },
+    {
+      "section": "29",
+      "heading": "PDF p. 3: Abstract (70bf46ef3120404b:p3:29:799daecac517)",
+      "pdf_page": 3,
+      "printed_page": "not detected; PDF p. 3",
+      "summary": "local metadata; later utterances do not rewrite these inputs unless the stored record ofc is modified; and the scorer does not read supersession or validity relations pointing atc. The class covers dual-encoder cosine retrieval, cross-encoders reading only the (q, c)pair, candidate- local recency scoring, and unrevised metadata scorers; it covers BM25 only under fixed collection statistics. It excludes full-history encoders, listwise rerankers, supersession-graph rankers, consolida- tion systems, and validity-gated pipelines."
+    },
+    {
+      "section": "30",
+      "heading": "PDF p. 4: Abstract (70bf46ef3120404b:p4:30:883828d7f2e9)",
+      "pdf_page": 4,
+      "printed_page": "not detected; PDF p. 4",
+      "summary": "Post-revision score invariance. Proposition 1.For any scorer in the class of Definition 2, let HR and HN be two histories evaluated at the same query time, where a later utterance retracts c0 in HR but not in HN . If the query and the stored record, timestamp, representation, and candidate-local metadata ofc0 are identical in the two"
+    },
+    {
+      "section": "31",
+      "heading": "PDF p. 4: Abstract (70bf46ef3120404b:p4:31:885b98d91611)",
+      "pdf_page": 4,
+      "printed_page": "not detected; PDF p. 4",
+      "summary": "histories, thens A(c0, q;HR) =s A(c0, q;HN )."
+    },
+    {
+      "section": "32",
+      "heading": "PDF p. 4: Abstract (70bf46ef3120404b:p4:32:68188e765d2b)",
+      "pdf_page": 4,
+      "printed_page": "not detected; PDF p. 4",
+      "summary": "Proof.The scorer receives identical arguments in both histories. Proposition 1 is the equality case of Definition 1: within the class, support persistence under a"
+    },
+    {
+      "section": "33",
+      "heading": "PDF p. 4: Abstract (70bf46ef3120404b:p4:33:a4aad40c3bc8)",
+      "pdf_page": 4,
+      "printed_page": "not detected; PDF p. 4",
+      "summary": "supersession act holds with ε= 0 . The proof is two lines because the weight of the claim sits"
+    },
+    {
+      "section": "34",
+      "heading": "PDF p. 4: Abstract (70bf46ef3120404b:p4:34:2a612f81bbfe)",
+      "pdf_page": 4,
+      "printed_page": "not detected; PDF p. 4",
+      "summary": "elsewhere: on which real systems satisfy the premise, and Protocol 1 (§4) measures the behavioral consequence on a finite suite. Score invariance also does not imply rank invariance: the revision utterance joins the candidate pool and can move ranks, a separation the audit measures. It is not a characterization of modern memory systems; it defines the minimal failure mode, the negative control against which escape routes are audited. Additive characterization.Positive-history accumulation is one such channel; this paragraph"
+    },
+    {
+      "section": "35",
+      "heading": "PDF p. 4: Abstract (70bf46ef3120404b:p4:35:201e2217c200)",
+      "pdf_page": 4,
+      "printed_page": "not detected; PDF p. 4",
+      "summary": "records an additive form of it and why our corpus cannot instantiate it. For a scorer s(c, q) ="
+    },
+    {
+      "section": "36",
+      "heading": "PDF p. 4: Abstract (70bf46ef3120404b:p4:36:553228c1a0e8)",
+      "pdf_page": 4,
+      "printed_page": "not detected; PDF p. 4",
+      "summary": "b(c, q) +λh+(c) with λ >0, suppose independently established bounds B, H≥0 satisfy b(c+, q)−"
+    },
+    {
+      "section": "37",
+      "heading": "PDF p. 4: Abstract (70bf46ef3120404b:p4:37:10e22d3fd579)",
+      "pdf_page": 4,
+      "printed_page": "not detected; PDF p. 4",
+      "summary": "b(c−, q)≤B and h+(c−)−h +(c+)≥H at the first query time after both items are indexed. If"
+    },
+    {
+      "section": "38",
+      "heading": "PDF p. 4: Abstract (70bf46ef3120404b:p4:38:e40f7fdd64bc)",
+      "pdf_page": 4,
+      "printed_page": "not detected; PDF p. 4",
+      "summary": "λH > B, thens(c−, q)> s(c+, q), a strict ranking inversion under Definition 1."
+    },
+    {
+      "section": "39",
+      "heading": "PDF p. 4: Abstract (70bf46ef3120404b:p4:39:b7ab36520c08)",
+      "pdf_page": 4,
+      "printed_page": "not detected; PDF p. 4",
+      "summary": "The bound is real only when B and H are obtained independently of the score ordering. On our"
+    },
+    {
+      "section": "40",
+      "heading": "PDF p. 4: Abstract (70bf46ef3120404b:p4:40:1523e4cd1dff)",
+      "pdf_page": 4,
+      "printed_page": "not detected; PDF p. 4",
+      "summary": "corpus the history gap is degenerate: ∆h=h(c −)−h(c +) equals −1 or −2 in every one of 150"
+    },
+    {
+      "section": "41",
+      "heading": "PDF p. 4: Abstract (70bf46ef3120404b:p4:41:b87ba0201010)",
+      "pdf_page": 4,
+      "printed_page": "not detected; PDF p. 4",
+      "summary": "conversations (Table 8, Appendix A), so no valid H≥0 exists and the additive premise is never"
+    },
+    {
+      "section": "42",
+      "heading": "PDF p. 4: Abstract (70bf46ef3120404b:p4:42:506f2a644b31)",
+      "pdf_page": 4,
+      "printed_page": "not detected; PDF p. 4",
+      "summary": "instantiated. What the same measurement shows instead is the basic form of the paradox: the"
+    },
+    {
+      "section": "43",
+      "heading": "PDF p. 4: Abstract (70bf46ef3120404b:p4:43:f2f5339e7a4d)",
+      "pdf_page": 4,
+      "printed_page": "not detected; PDF p. 4",
+      "summary": "relevance difference ∆b=b(c +, q)−b(c−, q)is centred near zero (widest 5th-to-95th percentile"
+    },
+    {
+      "section": "44",
+      "heading": "PDF p. 4: Abstract (70bf46ef3120404b:p4:44:45d042293204)",
+      "pdf_page": 4,
+      "printed_page": "not detected; PDF p. 4",
+      "summary": "range −0.089 to +0.134), the superseded commitment outranks its replacement on pure relevance in 42 to 52% of conversations, and the retraction leaves the old item’s support untouched (§4). Identifying a positive-history-dominance channel would require reinforcement-heavy natural data. Carrier-mediated downstream recovery. Remark 1.Proposition 1 concerns the pointwise score of an indexed commitment. It does not imply the pipeline must answer incorrectly: the revision utterance or a later current-state commitment may itself enter the retrieved context, and the system-level outcome depends on whether retraction-sensitive evidence is represented, retrieved, and consumed before generation. Remark 1 explains why retrieval-to-end-to-end divergence is possible in principle; §5 measures that divergence. Approximate observability.Lemma 1 is an all-or-nothing statement about one pair of histories. Conversational language rarely lands at that endpoint: an implicit revision leaves partial evidence, enough to move a posterior without settling it. Quantifying the middle range takes one standard tool."
+    },
+    {
+      "section": "45",
+      "heading": "PDF p. 4: Abstract (70bf46ef3120404b:p4:45:be32733af5ae)",
+      "pdf_page": 4,
+      "printed_page": "not detected; PDF p. 4",
+      "summary": "Write V∈ {0,1} for the step-1 label of §2, a latent variable carried by the speaker’s state at query"
+    },
+    {
+      "section": "46",
+      "heading": "PDF p. 4: Abstract (70bf46ef3120404b:p4:46:8458c68df3b5)",
+      "pdf_page": 4,
+      "printed_page": "not detected; PDF p. 4",
+      "summary": "time, and H for the communicated history a system may consult. Definition 1 evaluates v(c, q;H)on constructions where an explicit carrier determines the label, and the separation of V from H carries weight exactly where no such carrier exists."
+    },
+    {
+      "section": "47",
+      "heading": "PDF p. 4: Abstract (70bf46ef3120404b:p4:47:b3b199183793)",
+      "pdf_page": 4,
+      "printed_page": "not detected; PDF p. 4",
+      "summary": "Remark 2.Under a balanced prior on V , with ∆A = TV"
+    },
+    {
+      "section": "48",
+      "heading": "PDF p. 4: Abstract (70bf46ef3120404b:p4:48:fcfc4b8aa206)",
+      "pdf_page": 4,
+      "printed_page": "not detected; PDF p. 4",
+      "summary": "(︁"
+    },
+    {
+      "section": "49",
+      "heading": "PDF p. 4: Abstract (70bf46ef3120404b:p4:49:851cd877a895)",
+      "pdf_page": 4,
+      "printed_page": "not detected; PDF p. 4",
+      "summary": "P(O A |V=0), P(O A |V=1)"
+    },
+    {
+      "section": "50",
+      "heading": "PDF p. 4: Abstract (70bf46ef3120404b:p4:50:445d18bbfc2f)",
+      "pdf_page": 4,
+      "printed_page": "not detected; PDF p. 4",
+      "summary": ")︁ , the minimum average zero-one classification error over all decision rules reading OA is exactly"
+    },
+    {
+      "section": "51",
+      "heading": "PDF p. 4: Abstract (70bf46ef3120404b:p4:51:748953ff06eb)",
+      "pdf_page": 4,
+      "printed_page": "not detected; PDF p. 4",
+      "summary": "(1−∆ A)/2 [21, 31]. Exact blindness is the ∆A = 0 endpoint of Lemma 1; partial temporal or"
+    },
+    {
+      "section": "52",
+      "heading": "PDF p. 4: Abstract (70bf46ef3120404b:p4:52:2ab6c5f4dab6)",
+      "pdf_page": 4,
+      "printed_page": "not detected; PDF p. 4",
+      "summary": "cross-chunk leakage yields a quantitative bound. Remark 2 is stated one system at a time: each A carries its own ∆A, so by itself it settles nothing about what a different design could reach on the same conversation. Lifting it to the whole class takes one inequality. Proposition 2(Observational floor).Let A be any procedure whose output is a possibly randomized"
+    },
+    {
+      "section": "53",
+      "heading": "PDF p. 4: Abstract (70bf46ef3120404b:p4:53:9ae1354b0025)",
+      "pdf_page": 4,
+      "printed_page": "not detected; PDF p. 4",
+      "summary": "function of the communicated history H, and write ∆H = TV"
+    },
+    {
+      "section": "54",
+      "heading": "PDF p. 4: Abstract (70bf46ef3120404b:p4:54:fcfc4b8aa206)",
+      "pdf_page": 4,
+      "printed_page": "not detected; PDF p. 4",
+      "summary": "(︁"
+    },
+    {
+      "section": "55",
+      "heading": "PDF p. 4: Abstract (70bf46ef3120404b:p4:55:152033db4ff1)",
+      "pdf_page": 4,
+      "printed_page": "not detected; PDF p. 4",
+      "summary": "P(H|V=0), P(H|V=1)"
+    },
+    {
+      "section": "56",
+      "heading": "PDF p. 4: Abstract (70bf46ef3120404b:p4:56:037e97274716)",
+      "pdf_page": 4,
+      "printed_page": "not detected; PDF p. 4",
+      "summary": ")︁ . Under the same prior, the average zero-one error ofAsatisfies"
+    },
+    {
+      "section": "57",
+      "heading": "PDF p. 4: Abstract (70bf46ef3120404b:p4:57:e2c504f8bc3b)",
+      "pdf_page": 4,
+      "printed_page": "not detected; PDF p. 4",
+      "summary": "Pe(A)≥ 1−∆ H"
+    },
+    {
+      "section": "58",
+      "heading": "PDF p. 4: Abstract (70bf46ef3120404b:p4:58:36fb8073d722)",
+      "pdf_page": 4,
+      "printed_page": "not detected; PDF p. 4",
+      "summary": "2 ."
+    },
+    {
+      "section": "59",
+      "heading": "PDF p. 5: Abstract (70bf46ef3120404b:p5:59:d282dac87af2)",
+      "pdf_page": 5,
+      "printed_page": "not detected; PDF p. 5",
+      "summary": "Proof. The observation, internal state, and output of A are obtained from H through a Markov kernel,"
+    },
+    {
+      "section": "60",
+      "heading": "PDF p. 5: Abstract (70bf46ef3120404b:p5:60:0e67b4cfbec3)",
+      "pdf_page": 5,
+      "printed_page": "not detected; PDF p. 5",
+      "summary": "so the data processing inequality for total variation gives ∆A ≤∆ H [13, 31]. By Remark 2 the error"
+    },
+    {
+      "section": "61",
+      "heading": "PDF p. 5: Abstract (70bf46ef3120404b:p5:61:2a1f65224c22)",
+      "pdf_page": 5,
+      "printed_page": "not detected; PDF p. 5",
+      "summary": "of every rule readingO A is at least(1−∆ A)/2, which is at least(1−∆ H )/2."
+    },
+    {
+      "section": "62",
+      "heading": "PDF p. 5: Abstract (70bf46ef3120404b:p5:62:f826d7413c72)",
+      "pdf_page": 5,
+      "printed_page": "not detected; PDF p. 5",
+      "summary": "The proof is three lines and the content sits in the quantifier: A ranges over every design that reads the conversation and nothing else, so the bound is unmoved by a longer context window, a supersession graph, a larger extractor, or any combination of them. Pretrained world knowledge does not escape it either, since a stronger prior is a better decoder of H and the minimum is already taken over all decoders. Three premises carry the weight. First, H is the complete record the system may consult, so a system that asks a clarifying question, or that observes evidence outside the transcript such as a completed booking or a tool call, operates on a larger observation and falls outside the statement. Second, the loss is zero-one on a forced decision, and a system permitted to abstain is measured on a different quantity. Third, the bound averages over a population of histories and supports no per-case claim."
+    },
+    {
+      "section": "63",
+      "heading": "PDF p. 5: Abstract (70bf46ef3120404b:p5:63:35711b0e4681)",
+      "pdf_page": 5,
+      "printed_page": "not detected; PDF p. 5",
+      "summary": "The quantity ∆H indexes the partition of §2. MRP-Hard sits at ∆H = 1, where an explicit carrier"
+    },
+    {
+      "section": "64",
+      "heading": "PDF p. 5: Abstract (70bf46ef3120404b:p5:64:d21d444e96db)",
+      "pdf_page": 5,
+      "printed_page": "not detected; PDF p. 5",
+      "summary": "separates the two label conditions and the floor is zero. MRP-Soft occupies 0<∆ H <1 , where the"
+    },
+    {
+      "section": "65",
+      "heading": "PDF p. 5: Abstract (70bf46ef3120404b:p5:65:64da0e0e9e13)",
+      "pdf_page": 5,
+      "printed_page": "not detected; PDF p. 5",
+      "summary": "floor is strictly positive and no passive design removes it. MRP-Silent is ∆H = 0. Every failure our"
+    },
+    {
+      "section": "66",
+      "heading": "PDF p. 5: Abstract (70bf46ef3120404b:p5:66:6ba980b503ee)",
+      "pdf_page": 5,
+      "printed_page": "not detected; PDF p. 5",
+      "summary": "generated chains and audit suite report occurs at ∆H = 1 by construction, where nothing forbids a"
+    },
+    {
+      "section": "67",
+      "heading": "PDF p. 5: Abstract (70bf46ef3120404b:p5:67:c12269e7ad18)",
+      "pdf_page": 5,
+      "printed_page": "not detected; PDF p. 5",
+      "summary": "correct answer; the implicit end our corpus does not reach is where Proposition 2 binds. How large the floor becomes in practice is a question this paper leaves open, for the same reason that closes §6: ∆H is a property of a distribution over conversations, and no released corpus supplies the labels an estimate would need. The quantity is estimable in principle. Under the standard reading of human label variation, independent annotations of one history are draws from P(V|H) , so disagreement rates on implicit-supersession items estimate the posterior and with it the floor, and §6 adds that field to the corpus specification. The balanced prior is a normalization worth naming here: under a skewed prior the floor shrinks toward the rarity of the minority label, because answering with the common label is already close to optimal, so any corpus estimate has to report the prior beside ∆H. Reporting a number here would mean inventing one. One case in our release shows a routine pipeline stage lowering ∆A below whatever ∆H the conversation offered: under agent-style compaction, ten long HorizonBench conversations retain no channel through which the superseded value could be observed (Appendix D). Independent supersession-indexing reference."
+    },
+    {
+      "section": "68",
+      "heading": "PDF p. 5: Abstract (70bf46ef3120404b:p5:68:ad36b40e9ffd)",
+      "pdf_page": 5,
+      "printed_page": "not detected; PDF p. 5",
+      "summary": "Proposition 3.For a query q requiring the gold supersession-relation set S(q) with m(q) =|S(q)| ,"
+    },
+    {
+      "section": "69",
+      "heading": "PDF p. 5: Abstract (70bf46ef3120404b:p5:69:a6bd1fa68b11)",
+      "pdf_page": 5,
+      "printed_page": "not detected; PDF p. 5",
+      "summary": "if each relation is recorded independently with probabilityp and no auxiliary representation permits"
+    },
+    {
+      "section": "70",
+      "heading": "PDF p. 5: Abstract (70bf46ef3120404b:p5:70:bf60b7110cfa)",
+      "pdf_page": 5,
+      "printed_page": "not detected; PDF p. 5",
+      "summary": "reconstruction, thenPr[all required evidence indexed] =p m(q)."
+    },
+    {
+      "section": "71",
+      "heading": "PDF p. 5: Abstract (70bf46ef3120404b:p5:71:d9a2df418ba0)",
+      "pdf_page": 5,
+      "printed_page": "not detected; PDF p. 5",
+      "summary": "The reference class is declared by the premises: event-local processing, independent per-relation success, no redundancy or snapshot, no reconstruction, and the all-relations-correct metric. Systems violating any premise are outside the class; they do not violate the proposition. Single-slot latest-value overwrite is one such system: it is idempotent in the tail, and its state correctness is identical for the"
+    },
+    {
+      "section": "72",
+      "heading": "PDF p. 5: Abstract (70bf46ef3120404b:p5:72:98d47c851484)",
+      "pdf_page": 5,
+      "printed_page": "not detected; PDF p. 5",
+      "summary": "retrieval-time and ingest-time variants in our runs (16%, 18%, and 12% at m= 1,2,8 ), so the metric"
+    },
+    {
+      "section": "73",
+      "heading": "PDF p. 5: Abstract (70bf46ef3120404b:p5:73:6fcee043b8a9)",
+      "pdf_page": 5,
+      "printed_page": "not detected; PDF p. 5",
+      "summary": "condition excludes it. The curve pm is a diagnostic reference. Deviation may arise from dependence, heterogeneous per- template success, redundancy, recovery, or cascading failure; direction alone does not identify the"
+    },
+    {
+      "section": "74",
+      "heading": "PDF p. 5: Abstract (70bf46ef3120404b:p5:74:1610497d8246)",
+      "pdf_page": 5,
+      "printed_page": "not detected; PDF p. 5",
+      "summary": "cause. In our data the shared regex carrier detector yields 10% observed completeness atm=2 against"
+    },
+    {
+      "section": "75",
+      "heading": "PDF p. 5: Abstract (70bf46ef3120404b:p5:75:9b29f57989ee)",
+      "pdf_page": 5,
+      "printed_page": "not detected; PDF p. 5",
+      "summary": "a 2.6% point prediction, suggestive rather than definitive evidence of positive within-conversation"
+    },
+    {
+      "section": "76",
+      "heading": "PDF p. 5: Abstract (70bf46ef3120404b:p5:76:d1569533a7ed)",
+      "pdf_page": 5,
+      "printed_page": "not detected; PDF p. 5",
+      "summary": "dependence (Appendix A, Table 12). Proposition 3 does not model a holistic extractor whose update"
+    },
+    {
+      "section": "77",
+      "heading": "PDF p. 5: Abstract (70bf46ef3120404b:p5:77:dc409c645e37)",
+      "pdf_page": 5,
+      "printed_page": "not detected; PDF p. 5",
+      "summary": "decisions share cross-event context; Mem0 [11] enters the evaluation as an outside-class comparator. 4 Protocol 1: Paired Retraction Intervention Audit A skeptic can reasonably ask what would count as evidence for Proposition 1 on a running system. Protocol 1 is our answer: behavioral retraction sensitivity becomes measurable, while membership in the scoring class of Definition 2 remains a claim about inputs, established from documentation or code. The audit addresses the first two contract stages, detection and state transition, on single events."
+    },
+    {
+      "section": "78",
+      "heading": "PDF p. 6: Abstract (70bf46ef3120404b:p6:78:9145d69dcf5f)",
+      "pdf_page": 6,
+      "printed_page": "not detected; PDF p. 6",
+      "summary": "Protocol 1(Paired retraction intervention audit).For each base history, construct a retraction continuation and an entity- and topic-matched non-retraction continuation. Hold the query, target candidate, query time, and candidate-local record fixed. Measure changes in the target’s score, eligibility, rank, top-K inclusion, and stored-state representation. For stochastic pipelines, replicate both conditions, set the noise threshold as the 95th percentile of within-condition pair distances on a held-out calibration suite, apply it to the item-level mean cross-condition distance at test time (a conservative pairing, since item means vary less than single pairs), and compare cross-condition effects against within-condition variability. Where the retraction continuation also introduces a new commitment, add a control attaching the new commitment without retraction marking, separating revision semantics from explicit marking. Report paired effect sizes, detector coverage, and confidence intervals separately for each decision stage. Deterministic arms.The suite crosses 100 base units with five template interventions, giving 500 comparisons; the same non-retraction continuation is reused within each unit, so 500 is a comparison count and not an independent-sample count. Cosine’s pointwise score is invariant to1.4×10 −7 across all 500 pairs while its rank moves in 45 of them, confirming the score/rank separation predicted by"
+    },
+    {
+      "section": "79",
+      "heading": "PDF p. 6: Abstract (70bf46ef3120404b:p6:79:97c8081e3459)",
+      "pdf_page": 6,
+      "printed_page": "not detected; PDF p. 6",
+      "summary": "Proposition 1. The witness filter and the two-channel rule flip eligibility on all 100 detector-positive retraction comparisons and on none of the 400 detector-negative ones, with zero false flips on the"
+    },
+    {
+      "section": "80",
+      "heading": "PDF p. 6: Abstract (70bf46ef3120404b:p6:80:443e4a660a20)",
+      "pdf_page": 6,
+      "printed_page": "not detected; PDF p. 6",
+      "summary": "100 reused neutral histories; top-5 inclusion changes in 0 of 500 comparisons (stage-by-stage table:"
+    },
+    {
+      "section": "81",
+      "heading": "PDF p. 6: Abstract (70bf46ef3120404b:p6:81:9b84274f0651)",
+      "pdf_page": 6,
+      "printed_page": "not detected; PDF p. 6",
+      "summary": "Appendix A, Table 5; paraphrase families and replicate structure: Appendix C)."
+    },
+    {
+      "section": "82",
+      "heading": "PDF p. 6: Abstract (70bf46ef3120404b:p6:82:9402f6663781)",
+      "pdf_page": 6,
+      "printed_page": "not detected; PDF p. 6",
+      "summary": "On the balanced five-template suite the regex channel covers one family (1/5), with one paraphrase"
+    },
+    {
+      "section": "83",
+      "heading": "PDF p. 6: Abstract (70bf46ef3120404b:p6:83:2f6169669bef)",
+      "pdf_page": 6,
+      "printed_page": "not detected; PDF p. 6",
+      "summary": "family firing 100/100 and the other four 0/100. This measures template-suite coverage; it does not"
+    },
+    {
+      "section": "84",
+      "heading": "PDF p. 6: Abstract (70bf46ef3120404b:p6:84:27c3aae771f1)",
+      "pdf_page": 6,
+      "printed_page": "not detected; PDF p. 6",
+      "summary": "estimate open-language prevalence, and Table 7 (Appendix A) summarizes the contrast across the"
+    },
+    {
+      "section": "85",
+      "heading": "PDF p. 6: Abstract (70bf46ef3120404b:p6:85:89d55db85df6)",
+      "pdf_page": 6,
+      "printed_page": "not detected; PDF p. 6",
+      "summary": "three audited classes. Scorer generality.The same suite also runs under a deterministic commitment control HC (match- ing the stochastic arm below) and four further scorers: embedders all-MiniLM-L6-v2 and bge- small-en-v1.5, the cross-encoder ms-marco-MiniLM-L-6, and Okapi BM25. The added embedders and the cross-encoder read only the candidate-query pair, so their support is bit-identical across all four conditions in every comparison by construction, while ranks still move with pool composition. BM25 reads collection statistics, and its measured score drop is at most 0.032 against HC and 0.093"
+    },
+    {
+      "section": "86",
+      "heading": "PDF p. 6: Abstract (70bf46ef3120404b:p6:86:070b9a4ef9be)",
+      "pdf_page": 6,
+      "printed_page": "not detected; PDF p. 6",
+      "summary": "against HN (scores 0.41 to 2.23; mean shift +0.007); the same holds for top-5 membership under"
+    },
+    {
+      "section": "87",
+      "heading": "PDF p. 6: Abstract (70bf46ef3120404b:p6:87:d53537519448)",
+      "pdf_page": 6,
+      "printed_page": "not detected; PDF p. 6",
+      "summary": "every scorer. Definition 1’s equality case thus holds exactly for the three cosine scorers and the"
+    },
+    {
+      "section": "88",
+      "heading": "PDF p. 6: Abstract (70bf46ef3120404b:p6:88:caa4885a9792)",
+      "pdf_page": 6,
+      "printed_page": "not detected; PDF p. 6",
+      "summary": "cross-encoder, and withinε≤0.093for BM25 on this suite."
+    },
+    {
+      "section": "89",
+      "heading": "PDF p. 6: Abstract (70bf46ef3120404b:p6:89:2f9455b31ea7)",
+      "pdf_page": 6,
+      "printed_page": "not detected; PDF p. 6",
+      "summary": "Stochastic arm.The same design runs on Mem0 with 30 base histories, both conditions replicated three times, a held-out calibration split of 10 items setting the noise threshold, and 20 test items"
+    },
+    {
+      "section": "90",
+      "heading": "PDF p. 6: Abstract (70bf46ef3120404b:p6:90:d65a46e6e871)",
+      "pdf_page": 6,
+      "printed_page": "not detected; PDF p. 6",
+      "summary": "(Table 6, Appendix A). Replicates share their item, so the item is the sampling unit: all three replicates"
+    },
+    {
+      "section": "91",
+      "heading": "PDF p. 6: Abstract (70bf46ef3120404b:p6:91:42b355b04eae)",
+      "pdf_page": 6,
+      "printed_page": "not detected; PDF p. 6",
+      "summary": "are marker-positive for 30/30 items under HR (Wilson 95%: 88.6 to 100%), 0/30 under HN (0 to"
+    },
+    {
+      "section": "92",
+      "heading": "PDF p. 6: Abstract (70bf46ef3120404b:p6:92:437261cbb9e4)",
+      "pdf_page": 6,
+      "printed_page": "not detected; PDF p. 6",
+      "summary": "11.4%), and 20/20 on the held-out test split alone (83.9 to 100%). These counts are descriptive;"
+    },
+    {
+      "section": "93",
+      "heading": "PDF p. 6: Abstract (70bf46ef3120404b:p6:93:eb023a2f4dad)",
+      "pdf_page": 6,
+      "printed_page": "not detected; PDF p. 6",
+      "summary": "the estimand of the retraction intervention sensitivity score (RIS) is whether the paired stored-state distance exceeds the calibrated noise threshold, and the main inferential result is the permutation test"
+    },
+    {
+      "section": "94",
+      "heading": "PDF p. 6: Abstract (70bf46ef3120404b:p6:94:a13c7307d37a)",
+      "pdf_page": 6,
+      "printed_page": "not detected; PDF p. 6",
+      "summary": "of cross-condition against within-condition distances (perm. p= 5.0×10 −5 on the five-dimensional"
+    },
+    {
+      "section": "95",
+      "heading": "PDF p. 6: Abstract (70bf46ef3120404b:p6:95:4fc96f57f98e)",
+      "pdf_page": 6,
+      "printed_page": "not detected; PDF p. 6",
+      "summary": "observable). Entity presence alone understates ingest-time response (RIS 0.05 versus 0.7): the stored state must be audited at the level of recorded relations. Commitment control. HR makes two changes at once, a new commitment and an explicit retraction marking, so the HR versus HN contrast measures their combined effect; the control condition HC"
+    },
+    {
+      "section": "96",
+      "heading": "PDF p. 6: Abstract (70bf46ef3120404b:p6:96:3ef949e23669)",
+      "pdf_page": 6,
+      "printed_page": "not detected; PDF p. 6",
+      "summary": "attaches a bare new commitment (“Let’s go with {Y}.”) to the same prefixes (30 items, R=3). The"
+    },
+    {
+      "section": "97",
+      "heading": "PDF p. 6: Abstract (70bf46ef3120404b:p6:97:2804305a454c)",
+      "pdf_page": 6,
+      "printed_page": "not detected; PDF p. 6",
+      "summary": "marker fires for 0/30 items under HN , for 19/30 items with all replicates positive under HC (Wilson"
+    },
+    {
+      "section": "98",
+      "heading": "PDF p. 6: Abstract (70bf46ef3120404b:p6:98:c828f45de82f)",
+      "pdf_page": 6,
+      "printed_page": "not detected; PDF p. 6",
+      "summary": "95%: 45.5 to 78.1%; 58/90 runs), and for 30/30 underH R."
+    },
+    {
+      "section": "99",
+      "heading": "PDF p. 6: Abstract (70bf46ef3120404b:p6:99:f980a40b8c8c)",
+      "pdf_page": 6,
+      "printed_page": "not detected; PDF p. 6",
+      "summary": "5 Chain Evaluation atm∈ {1,2,8}"
+    },
+    {
+      "section": "100",
+      "heading": "PDF p. 6: Abstract (70bf46ef3120404b:p6:100:31859489ce58)",
+      "pdf_page": 6,
+      "printed_page": "not detected; PDF p. 6",
+      "summary": "The audit isolates single events; deployment stress comes from accumulation. The chains are deliberately the easiest instance of the failure, with explicit template carriers, one tracked slot, and no topical distractors; a system whose failures were confined to pathological settings should pass them. The chain evaluation runs on synthetic conversations containing m successive revisions"
+    },
+    {
+      "section": "101",
+      "heading": "PDF p. 6: Abstract (70bf46ef3120404b:p6:101:12dfa541317d)",
+      "pdf_page": 6,
+      "printed_page": "not detected; PDF p. 6",
+      "summary": "of one commitment, with n=50 conversations per cell, top-5 retrieved context, the answering"
+    },
+    {
+      "section": "102",
+      "heading": "PDF p. 7: Abstract (70bf46ef3120404b:p7:102:40758c44017c)",
+      "pdf_page": 7,
+      "printed_page": "not detected; PDF p. 7",
+      "summary": "Table 1: End-to-end accuracy, % correct [Wilson 95%],n=50per cell."
+    },
+    {
+      "section": "103",
+      "heading": "PDF p. 7: Abstract (70bf46ef3120404b:p7:103:7fc764c94749)",
+      "pdf_page": 7,
+      "printed_page": "not detected; PDF p. 7",
+      "summary": "methodm=1m=2m=8"
+    },
+    {
+      "section": "104",
+      "heading": "PDF p. 7: Abstract (70bf46ef3120404b:p7:104:06b35ff9e910)",
+      "pdf_page": 7,
+      "printed_page": "not detected; PDF p. 7",
+      "summary": "cosine (control) 48 [34.8,61.5] 28 [17.5,41.7] 10 [4.3,21.4]"
+    },
+    {
+      "section": "105",
+      "heading": "PDF p. 7: Abstract (70bf46ef3120404b:p7:105:0c0796b927fa)",
+      "pdf_page": 7,
+      "printed_page": "not detected; PDF p. 7",
+      "summary": "witness (BAF) 54 [40.4,67.0] 44 [31.2,57.7] 24 [14.3,37.4]"
+    },
+    {
+      "section": "106",
+      "heading": "PDF p. 7: Abstract (70bf46ef3120404b:p7:106:12e909db5966)",
+      "pdf_page": 7,
+      "printed_page": "not detected; PDF p. 7",
+      "summary": "two-channel rule 54 [40.4,67.0] 46 [33.0,59.6] 32 [20.8,45.8]"
+    },
+    {
+      "section": "107",
+      "heading": "PDF p. 7: Abstract (70bf46ef3120404b:p7:107:2c1d5d4a016b)",
+      "pdf_page": 7,
+      "printed_page": "not detected; PDF p. 7",
+      "summary": "Mem0 (LLM extraction) 100 [92.9,100] 80 [67.0,88.8] 36 [24.1,49.9]"
+    },
+    {
+      "section": "108",
+      "heading": "PDF p. 7: Abstract (70bf46ef3120404b:p7:108:82c51ab2ed7f)",
+      "pdf_page": 7,
+      "printed_page": "not detected; PDF p. 7",
+      "summary": "Table 2: Retrieval audit, % [Wilson 95%],n=50. Cells: current-state coverage@5 / superseded-value"
+    },
+    {
+      "section": "109",
+      "heading": "PDF p. 7: Abstract (70bf46ef3120404b:p7:109:2bc6610c88fe)",
+      "pdf_page": 7,
+      "printed_page": "not detected; PDF p. 7",
+      "summary": "mention@5 (a mention counts any retrieved item containing a superseded value)."
+    },
+    {
+      "section": "110",
+      "heading": "PDF p. 7: Abstract (70bf46ef3120404b:p7:110:7fc764c94749)",
+      "pdf_page": 7,
+      "printed_page": "not detected; PDF p. 7",
+      "summary": "methodm=1m=2m=8"
+    },
+    {
+      "section": "111",
+      "heading": "PDF p. 7: Abstract (70bf46ef3120404b:p7:111:7880755cbc45)",
+      "pdf_page": 7,
+      "printed_page": "not detected; PDF p. 7",
+      "summary": "cosine 96 [86.5,98.9]/98 [89.5,99.6] 94 [83.8,97.9]/100 [92.9,100] 48 [34.8,61.5]/100 [92.9,100]"
+    },
+    {
+      "section": "112",
+      "heading": "PDF p. 7: Abstract (70bf46ef3120404b:p7:112:c9fe97c5fc83)",
+      "pdf_page": 7,
+      "printed_page": "not detected; PDF p. 7",
+      "summary": "witness 96 [86.5,98.9]/84 [71.5,91.7] 96 [86.5,98.9]/94 [83.8,97.9] 74 [60.4,84.1]/100 [92.9,100]"
+    },
+    {
+      "section": "113",
+      "heading": "PDF p. 7: Abstract (70bf46ef3120404b:p7:113:4ba931b3849a)",
+      "pdf_page": 7,
+      "printed_page": "not detected; PDF p. 7",
+      "summary": "two-channel 96 [86.5,98.9]/84 [71.5,91.7] 96 [86.5,98.9]/82 [69.2,90.2] 76 [62.6,85.7]/86 [73.8,93.0]"
+    },
+    {
+      "section": "114",
+      "heading": "PDF p. 7: Abstract (70bf46ef3120404b:p7:114:0bb716df7a82)",
+      "pdf_page": 7,
+      "printed_page": "not detected; PDF p. 7",
+      "summary": "Mem0 100 [92.9,100]/100 [92.9,100] 100 [92.9,100]/96 [86.5,98.9] 66 [52.2,77.6]/100 [92.9,100]"
+    },
+    {
+      "section": "115",
+      "heading": "PDF p. 7: Abstract (70bf46ef3120404b:p7:115:a7549a45cd35)",
+      "pdf_page": 7,
+      "printed_page": "not detected; PDF p. 7",
+      "summary": "model pinned to claude-haiku-4-5-20251001 at temperature 0, and Mem0 extraction pinned"
+    },
+    {
+      "section": "116",
+      "heading": "PDF p. 7: Abstract (70bf46ef3120404b:p7:116:2fd518059de2)",
+      "pdf_page": 7,
+      "printed_page": "not detected; PDF p. 7",
+      "summary": "to gpt-4o-mini-2024-07-18. Retrieval uses the pipeline embedder ( mxbai-embed-large-v1) over a candidate pool capped at 50 turns. Answers are graded by case-insensitive word-boundary matching against the current and superseded values; an answer matching both or neither is scored as neither correct nor superseded. Four systems appear in the main text: cosine (control), the witness"
+    },
+    {
+      "section": "117",
+      "heading": "PDF p. 7: Abstract (70bf46ef3120404b:p7:117:53f0db83c1e2)",
+      "pdf_page": 7,
+      "printed_page": "not detected; PDF p. 7",
+      "summary": "filter, the two-channel rule, and Mem0, with end-to-end accuracy in Table 1 and two further variants"
+    },
+    {
+      "section": "118",
+      "heading": "PDF p. 7: Abstract (70bf46ef3120404b:p7:118:c6469640bdd9)",
+      "pdf_page": 7,
+      "printed_page": "not detected; PDF p. 7",
+      "summary": "in Table 10 (Appendix A). All intervals are Wilson 95%."
+    },
+    {
+      "section": "119",
+      "heading": "PDF p. 7: Abstract (70bf46ef3120404b:p7:119:bb6497416260)",
+      "pdf_page": 7,
+      "printed_page": "not detected; PDF p. 7",
+      "summary": "Table 2’s mention and unresolved columns audit the context-construction stage of the contract. A"
+    },
+    {
+      "section": "120",
+      "heading": "PDF p. 7: Abstract (70bf46ef3120404b:p7:120:b9d2fc150310)",
+      "pdf_page": 7,
+      "printed_page": "not detected; PDF p. 7",
+      "summary": "mention is weaker than invalid-item leakage: an extraction memory can name a superseded value inside a currently valid supersession narrative. An item counts as resolved when it also names the current value or carries a change-marker word from a fixed list that ships with the release (change, switch, instead, no longer, update). For the raw-turn systems the two nearly coincide, since their retrieved units are the original commitment turns. For Mem0 they diverge: with mentions at 96 to"
+    },
+    {
+      "section": "121",
+      "heading": "PDF p. 7: Abstract (70bf46ef3120404b:p7:121:0219437c289a)",
+      "pdf_page": 7,
+      "printed_page": "not detected; PDF p. 7",
+      "summary": "100% throughout, the unresolved fraction is 10% [4.3,21.4], 42% [29.4,55.8], and 88% [76.2,94.4] at"
+    },
+    {
+      "section": "122",
+      "heading": "PDF p. 7: Abstract (70bf46ef3120404b:p7:122:64d8f5ad7605)",
+      "pdf_page": 7,
+      "printed_page": "not detected; PDF p. 7",
+      "summary": "m= 1,2,8 . At m=1 the superseded values sit almost exclusively inside resolved narratives, and the"
+    },
+    {
+      "section": "123",
+      "heading": "PDF p. 7: Abstract (70bf46ef3120404b:p7:123:d4a4e12a6701)",
+      "pdf_page": 7,
+      "printed_page": "not detected; PDF p. 7",
+      "summary": "rise covaries with the superseded-value answer rate of Table 11 (Appendix A)."
+    },
+    {
+      "section": "124",
+      "heading": "PDF p. 7: Abstract (70bf46ef3120404b:p7:124:5ef46effe594)",
+      "pdf_page": 7,
+      "printed_page": "not detected; PDF p. 7",
+      "summary": "The single most important number of the evaluation is Mem0’s superseded-value answer rate, which"
+    },
+    {
+      "section": "125",
+      "heading": "PDF p. 7: Abstract (70bf46ef3120404b:p7:125:38ac2eefdf1c)",
+      "pdf_page": 7,
+      "printed_page": "not detected; PDF p. 7",
+      "summary": "rises with depth and reaches 46% at m=8. Ingest-time rewriting lets Mem0 escape pointwise support"
+    },
+    {
+      "section": "126",
+      "heading": "PDF p. 7: Abstract (70bf46ef3120404b:p7:126:3a007495bfc8)",
+      "pdf_page": 7,
+      "printed_page": "not detected; PDF p. 7",
+      "summary": "persistence, confirmed on every item by the single-event audit, and the chain grid shows that single- event update success does not certify chain-level validity. The 46% cell is stress-test evidence on one synthetic chain family and estimates no deployment-wide failure rate for extraction memory; the batch run does not certify that every relation was first recorded. The archived retrieval contexts"
+    },
+    {
+      "section": "127",
+      "heading": "PDF p. 7: Abstract (70bf46ef3120404b:p7:127:a01c570e6930)",
+      "pdf_page": 7,
+      "printed_page": "not detected; PDF p. 7",
+      "summary": "bound where the m=8 failure sits: of the 23 stale-answer conversations, 15 lack the current value"
+    },
+    {
+      "section": "128",
+      "heading": "PDF p. 7: Abstract (70bf46ef3120404b:p7:128:fc66d74b6290)",
+      "pdf_page": 7,
+      "printed_page": "not detected; PDF p. 7",
+      "summary": "anywhere in the retrieved top-5, so those failures precede context assembly, while the other 8 have it"
+    },
+    {
+      "section": "129",
+      "heading": "PDF p. 7: Abstract (70bf46ef3120404b:p7:129:ff8883507f71)",
+      "pdf_page": 7,
+      "printed_page": "not detected; PDF p. 7",
+      "summary": "present and lose downstream; at m=2 all seven stale answers occur with the current value in context."
+    },
+    {
+      "section": "130",
+      "heading": "PDF p. 7: Abstract (70bf46ef3120404b:p7:130:c3a83da51445)",
+      "pdf_page": 7,
+      "printed_page": "not detected; PDF p. 7",
+      "summary": "A fixed finality word family locates a sharper pattern: 15 of the 23 stale answers are named inside a consolidated memory asserting a superseded value as the final choice, as are 7 of the 8 in-context losses. A controlled-context intervention on the same 50 conversations audits the readout stage in isolation: five-item template contexts go to the pinned answering model, varying only the stale item. With the current value present, adding a bare superseded commitment turns 14 of 50 answers stale"
+    },
+    {
+      "section": "131",
+      "heading": "PDF p. 7: Abstract (70bf46ef3120404b:p7:131:8e1b58925788)",
+      "pdf_page": 7,
+      "printed_page": "not detected; PDF p. 7",
+      "summary": "(+28 pp [+16,+40] over the current-only arm, McNemar p= 1.2×10 −4); upgrading its wording"
+    },
+    {
+      "section": "132",
+      "heading": "PDF p. 7: Abstract (70bf46ef3120404b:p7:132:c9c798b17523)",
+      "pdf_page": 7,
+      "printed_page": "not detected; PDF p. 7",
+      "summary": "to the finality narrative adds +6 pp [-6,+18] (p= 0.55 ); with only the stale narrative present, 50 of"
+    },
+    {
+      "section": "133",
+      "heading": "PDF p. 7: Abstract (70bf46ef3120404b:p7:133:12bb36567ad6)",
+      "pdf_page": 7,
+      "printed_page": "not detected; PDF p. 7",
+      "summary": "50 answers are stale. Assertive wording is therefore not required, only an unresolved superseded commitment surviving in context (current-only arm 88%); scripts and per-item records ship with the release. Of the three measurement layers, only the 500-pair audit admits a single-cause attribution. All between-method comparisons are paired on the same 50 conversations per depth, with a seeded percentile bootstrap interval (105 resamples) and an exact two-sided McNemar test on discordant"
+    },
+    {
+      "section": "134",
+      "heading": "PDF p. 7: Abstract (70bf46ef3120404b:p7:134:a357f0316619)",
+      "pdf_page": 7,
+      "printed_page": "not detected; PDF p. 7",
+      "summary": "pairs. Mem0’s margin over the zero-LLM two-channel rule falls from +46 pp [+32,+60] at m=1 to"
+    },
+    {
+      "section": "135",
+      "heading": "PDF p. 7: Abstract (70bf46ef3120404b:p7:135:a2ef1481d75f)",
+      "pdf_page": 7,
+      "printed_page": "not detected; PDF p. 7",
+      "summary": "+4 pp [-14,+22] at m=8 (p= 0.83 ); because the systems differ at several stages, the comparison does"
+    },
+    {
+      "section": "136",
+      "heading": "PDF p. 7: Abstract (70bf46ef3120404b:p7:136:504dc9276822)",
+      "pdf_page": 7,
+      "printed_page": "not detected; PDF p. 7",
+      "summary": "not isolate an ingest-time placement effect. At the unadjusted cellwise 95% level the two-channel"
+    },
+    {
+      "section": "137",
+      "heading": "PDF p. 7: Abstract (70bf46ef3120404b:p7:137:fa92fca3e514)",
+      "pdf_page": 7,
+      "printed_page": "not detected; PDF p. 7",
+      "summary": "rule separates from cosine at m=2 and m=8 (p≤0.012 ), the witness at m=2 only (p= 0.022 ), and"
+    },
+    {
+      "section": "138",
+      "heading": "PDF p. 7: Abstract (70bf46ef3120404b:p7:138:a7d5c08f8660)",
+      "pdf_page": 7,
+      "printed_page": "not detected; PDF p. 7",
+      "summary": "Mem0 at every depth (m=8: p= 0.00098 ). The witness’s retrieval-side advantage at m=8 is clearer"
+    },
+    {
+      "section": "139",
+      "heading": "PDF p. 8: Abstract (70bf46ef3120404b:p8:139:41ff5239e98d)",
+      "pdf_page": 8,
+      "printed_page": "not detected; PDF p. 8",
+      "summary": "(Hit@1 +22 pp [+12,+34]; Hit@3 +30 pp [+18,+42], p= 6.1×10 −5), and carrier recall of 16 to"
+    },
+    {
+      "section": "140",
+      "heading": "PDF p. 8: Abstract (70bf46ef3120404b:p8:140:a4791c803406)",
+      "pdf_page": 8,
+      "printed_page": "not detected; PDF p. 8",
+      "summary": "21% at precision 1.0 caps every tested regex-carrier method. Per-revision snapshots.Whether the chain failure is compositional or hides local update failures is answerable by instrumentation, so a further arm audits the state-transition stage step by step: it re-ingests the 50 conversations segment by segment and dumps the full store after every revision (one ingestion call per segment against 50-turn batches in the pinned run; extraction granularity therefore differs and the arm stands alone). Every one of the 400 revisions enters the store, 400/400 across all depths, and in 37 conversations each step also carries a supersession marker naming both values or a change-marker word. With all local updates written and marked, 2 of 37 conversations answer correctly, 24 serve a superseded value, and 11 abstain or enumerate; the other 13 conversations miss at least one step marker and contribute the remaining 8 of 32 stale answers, and current-state coverage@5 is 21 of 50 overall. The dumps show why: the records are pairwise, each asserting its own locally final value (“changed their travel plans from Bangkok to London and has confirmed the trip to London”), no record carries chain order, the top-5 returns an unordered subset, and the answering model picks one asserted final or declines (“cannot determine from context”). Under this granularity the failure is compositional in the measured sense, local update success at every"
+    },
+    {
+      "section": "141",
+      "heading": "PDF p. 8: Abstract (70bf46ef3120404b:p8:141:eb2edee7f31b)",
+      "pdf_page": 8,
+      "printed_page": "not detected; PDF p. 8",
+      "summary": "step with chain-level failure at readout. The granularity contrast is itself an observation: batch ingestion produced consolidated narratives, segment-wise ingestion per-step change records, and"
+    },
+    {
+      "section": "142",
+      "heading": "PDF p. 8: Abstract (70bf46ef3120404b:p8:142:9b594c8b7ffd)",
+      "pdf_page": 8,
+      "printed_page": "not detected; PDF p. 8",
+      "summary": "both structures fail atm=8."
+    },
+    {
+      "section": "143",
+      "heading": "PDF p. 8: Abstract (70bf46ef3120404b:p8:143:99f0765c2eee)",
+      "pdf_page": 8,
+      "printed_page": "not detected; PDF p. 8",
+      "summary": "Metric blindness.In an earlier run on PersonaMem [ 19] (n=139), a +14.39 pp Hit@5 retrieval"
+    },
+    {
+      "section": "144",
+      "heading": "PDF p. 8: Abstract (70bf46ef3120404b:p8:144:c2aaed7177dc)",
+      "pdf_page": 8,
+      "printed_page": "not detected; PDF p. 8",
+      "summary": "gain for the witness yielded+0.7 pp end-to-end; a relevance metric can mask validity and downstream- resolution differences. A completeness diagnostic putting Proposition 3 to work as a reference curve"
+    },
+    {
+      "section": "145",
+      "heading": "PDF p. 8: Abstract (70bf46ef3120404b:p8:145:2cbd56dc62f1)",
+      "pdf_page": 8,
+      "printed_page": "not detected; PDF p. 8",
+      "summary": "appears in Appendix A (Table 12)."
+    },
+    {
+      "section": "146",
+      "heading": "PDF p. 8: Abstract (70bf46ef3120404b:p8:146:694105906563)",
+      "pdf_page": 8,
+      "printed_page": "not detected; PDF p. 8",
+      "summary": "Conditional achievability.Given the numbers above, a reader should ask whether the failure is intrinsic. The answer splits: a restricted closed-family process admits an exact deterministic solution, a conditional sanity check. Proposition 4(Conditional exactness for a closed-family single-slot process).Suppose the memory task contains one state variable; its slot is initialized to the correct first commitment; every later state transition is expressed by exactly one carrier from a known finite family; detection and destination extraction are exact on that family; events are processed in order; and a latest-value query is answered by deterministic slot readout. Then the system returns the current value for every history generated by this process, at every relation depth. Proof. Induction over transitions: after initialization and after each exact overwrite, the slot equals the latest committed value; deterministic readout returns that slot."
+    },
+    {
+      "section": "147",
+      "heading": "PDF p. 8: Abstract (70bf46ef3120404b:p8:147:042cb102c62a)",
+      "pdf_page": 8,
+      "printed_page": "not detected; PDF p. 8",
+      "summary": "On the same benchmark, a pipeline satisfying these premises scores 50/50 = 100% [92.9,100] at"
+    },
+    {
+      "section": "148",
+      "heading": "PDF p. 8: Abstract (70bf46ef3120404b:p8:148:460f9f721e00)",
+      "pdf_page": 8,
+      "printed_page": "not detected; PDF p. 8",
+      "summary": "m= 1 , 2, and 8 with zero embeddings and zero LLM calls, and with two integrity checks enforced"
+    },
+    {
+      "section": "149",
+      "heading": "PDF p. 8: Abstract (70bf46ef3120404b:p8:149:9be528b9d128)",
+      "pdf_page": 8,
+      "printed_page": "not detected; PDF p. 8",
+      "summary": "(carrier count equals the gold m; every carrier parses under exactly one template). This is a closed-"
+    },
+    {
+      "section": "150",
+      "heading": "PDF p. 8: Abstract (70bf46ef3120404b:p8:150:52c2e74b0290)",
+      "pdf_page": 8,
+      "printed_page": "not detected; PDF p. 8",
+      "summary": "family oracle demonstration: achievability under its premises. Table 9 (Appendix A) places it beside"
+    },
+    {
+      "section": "151",
+      "heading": "PDF p. 8: Abstract (70bf46ef3120404b:p8:151:d0cbc410906b)",
+      "pdf_page": 8,
+      "printed_page": "not detected; PDF p. 8",
+      "summary": "the open-language systems. 6 Limitations, Alternative Views, and Community Call The results above are conditional, and this closing section collects what they leave open: the reach of the oracle result, the missing data, and the strongest opposing views. Open-language limits.Lemma 1 applies only conditionally: if validity is not identifiable from a system’s complete observation, no observation-only detector can guarantee the label. MRP-Soft lies outside the closed-family detector, and Proposition 2 states what any passive detector faces there: a floor of(1−∆ H )/2, strictly positive whenever the transcript underdetermines the label. Its size on real conversations is unknown, so the practical severity of MRP-Soft stays open. A carrier-detection"
+    },
+    {
+      "section": "152",
+      "heading": "PDF p. 8: Abstract (70bf46ef3120404b:p8:152:d058294e41f5)",
+      "pdf_page": 8,
+      "printed_page": "not detected; PDF p. 8",
+      "summary": "error does not entail an end-to-end error (Remark 1). The pinned cosine run at m=1 gives 22%"
+    },
+    {
+      "section": "153",
+      "heading": "PDF p. 8: Abstract (70bf46ef3120404b:p8:153:8b8b07eeb041)",
+      "pdf_page": 8,
+      "printed_page": "not detected; PDF p. 8",
+      "summary": "superseded-value and 30% both-values answers; retrieved contexts were not saved, so no per-case carrier claim is made. Within communicated language, coverage of current validity is an empirical data-and-model question; outside communicated evidence, the case is out of scope."
+    },
+    {
+      "section": "154",
+      "heading": "PDF p. 9: Abstract (70bf46ef3120404b:p9:154:d38b44a96376)",
+      "pdf_page": 9,
+      "printed_page": "not detected; PDF p. 9",
+      "summary": "Corpus gap.Four measurements above ran into the same wall: the additive characterization could not be instantiated (§3); the audit measures template-suite coverage because no labelled open-language retraction distribution exists (§4); the floor of Proposition 2 carries no numeric value because no corpus supplies the repeated annotations that would estimate ∆H (§3); and MRP-Soft remains unevaluated because no surveyed benchmark labels implicit supersession; the common cause is missing data."
+    },
+    {
+      "section": "155",
+      "heading": "PDF p. 9: Abstract (70bf46ef3120404b:p9:155:f70a10ce5e72)",
+      "pdf_page": 9,
+      "printed_page": "not detected; PDF p. 9",
+      "summary": "No surveyed public benchmark jointly provides the fields of Table 3 (Appendix A): query-scoped"
+    },
+    {
+      "section": "156",
+      "heading": "PDF p. 9: Abstract (70bf46ef3120404b:p9:156:134c20c3febf)",
+      "pdf_page": 9,
+      "printed_page": "not detected; PDF p. 9",
+      "summary": "current and superseded values, explicit-carrier and implicit-supersession labels, relation targets, and turn-level timestamps. The neighbors are far from empty-handed: HorizonBench pairs current with pre-evolution values [23], and HaluMem retains each pre-update memory verbatim with per-turn timestamps [9]. Two columns are nonetheless empty across all six releases: no benchmark carries an utterance-level label of the act performing a supersession, and none labels explicit and implicit supersession separately. Two consequences follow: retraction-aware retrievers lack contrastive (query, current, superseded) triples for training, and the positive-history amplifier of §3 cannot be calibrated on a relevance-parity corpus."
+    },
+    {
+      "section": "157",
+      "heading": "PDF p. 9: Abstract (70bf46ef3120404b:p9:157:a9ee1a8aed7c)",
+      "pdf_page": 9,
+      "printed_page": "not detected; PDF p. 9",
+      "summary": "The specification is short: the fields of Table 3, distractor control, training-scale size, and, on"
+    },
+    {
+      "section": "158",
+      "heading": "PDF p. 9: Abstract (70bf46ef3120404b:p9:158:6fd46a598193)",
+      "pdf_page": 9,
+      "printed_page": "not detected; PDF p. 9",
+      "summary": "implicit-supersession items, independent labels from at least three annotators. That last field is what would make ∆H estimable (§3), since repeated annotations of one history are read as draws from P(V|H) and their disagreement rate estimates the floor of Proposition 2. Substrates exist: authentic multi-session messaging corpora [22] and agent-generated very-long-term conversations [27] could carry the label layer. We call on the open-source community and industrial labs to co-construct it; our chain generator, carrier annotations, audit protocol, and metrics are released as a starting point at https://github.com/cjwu/mrp. Alternative views.Most deployed systems already solve this.Many deployed systems do implement deletion, rewriting, consolidation, temporal metadata, or graph updates; these are valid escapes from candidate-local invariance, and the formal results say nothing against them once supersession"
+    },
+    {
+      "section": "159",
+      "heading": "PDF p. 9: Abstract (70bf46ef3120404b:p9:159:f4ab673cd936)",
+      "pdf_page": 9,
+      "printed_page": "not detected; PDF p. 9",
+      "summary": "information enters the decision path. Table 4 (Appendix A) collects the routes, each trading the"
+    },
+    {
+      "section": "160",
+      "heading": "PDF p. 9: Abstract (70bf46ef3120404b:p9:160:5b8ce59d4078)",
+      "pdf_page": 9,
+      "printed_page": "not detected; PDF p. 9",
+      "summary": "invariance failure for a different unverified surface, with the rows this paper measures marked. Mechanism availability, however, is evidence only of capability: establishing preserved validity requires the four contract stages measured jointly under repeated revisions, the surveyed benchmarks"
+    },
+    {
+      "section": "161",
+      "heading": "PDF p. 9: Abstract (70bf46ef3120404b:p9:161:4c409dae9fe4)",
+      "pdf_page": 9,
+      "printed_page": "not detected; PDF p. 9",
+      "summary": "lack the labels that measurement needs (Table 3), proprietary deployments cannot be certified from"
+    },
+    {
+      "section": "162",
+      "heading": "PDF p. 9: Abstract (70bf46ef3120404b:p9:162:c11a767dec0f)",
+      "pdf_page": 9,
+      "printed_page": "not detected; PDF p. 9",
+      "summary": "public data, and the deployed failures of §1 occur at a single supersession. The claim is that prevailing evaluations do not establish the property, with Mem0 as an existence proof that an update-capable system can fail it.Ingest-time placement is the decisive variable.The vanishing Mem0 margin of §5 is consistent with that view, but the compared systems differ at every stage, so the question stays open.Graph-native memory escapes the premise.An explicit supersession edge changes the ranker’s input domain and exits Definition 2’s premise; it is the most promising untested escape.A long context window removes the need for external memory.Recall degrades as input grows [17, 25, 34], and vendor guidance and research agents respond by revising state outside the raw history, from agent-managed persistent stores whose file operations rewrite records, staleness handling left to"
+    },
+    {
+      "section": "163",
+      "heading": "PDF p. 9: Abstract (70bf46ef3120404b:p9:163:38d187cd98e0)",
+      "pdf_page": 9,
+      "printed_page": "not detected; PDF p. 9",
+      "summary": "the agent [4, 3, 5, 12], to reflection-driven reorganization of the working context [34]. Full-history"
+    },
+    {
+      "section": "164",
+      "heading": "PDF p. 9: Abstract (70bf46ef3120404b:p9:164:5bd37c0360a5)",
+      "pdf_page": 9,
+      "printed_page": "not detected; PDF p. 9",
+      "summary": "prompting moves the supersession question from retrieval to attention without resolving it, and Proposition 2 bounds the route from the other side: the full transcript is the largest observation a passive system can hold, so the floor (1−∆ H )/2 applies to it exactly as it applies to every smaller observation. 7 Conclusion The mismatch between non-monotonic validity and persistent candidate-local support is measurable: pointwise support survives retraction across all five audited scorers (BM25 within 0.093), the tested extraction memory serves a superseded value in 46% of eight-relation chains, and with all 400 revisions recorded, 2 of 37 fully updated conversations answer correctly. The closed-family construction shows the failure is not intrinsic once supersession is consumed before generation. All of these sit at the explicit-carrier end, where a correct answer needed nothing beyond the transcript; where the carrier is absent, Proposition 2 bounds every passive design. Report current validity beside relevance, and build the retraction-labelled corpus the surveyed benchmarks do not supply: the size of that bound, and whether a mechanism implies the property, are for it to test."
+    }
+  ]
+}

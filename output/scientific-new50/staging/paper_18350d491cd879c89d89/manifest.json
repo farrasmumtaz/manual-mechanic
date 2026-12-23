@@ -1,0 +1,2213 @@
+{
+  "slug": "paper_18350d491cd879c89d89",
+  "title": "FleetAlign: Aligning Embodied Multi-Agent Systems against Compounding Gray Failure",
+  "scope": "general",
+  "manufacturer": "Not applicable: scientific research, not manufacturer documentation",
+  "publisher": "Not established",
+  "source_host": "doi.org (resolver; original download host not established)",
+  "document_number": "sha256:997ef224efe8a8fc1b443802ab2ba3581f545510e3faf54f1658aa19d7fddf50",
+  "revision": "Not stated: source identified by DOI or SHA-256",
+  "url": "https://manualmechanic.invalid/local-source/997ef224efe8a8fc1b443802ab2ba3581f545510e3faf54f1658aa19d7fddf50",
+  "source_sha256": "997ef224efe8a8fc1b443802ab2ba3581f545510e3faf54f1658aa19d7fddf50",
+  "rights_status": "local_research_unverified",
+  "applicability": [],
+  "bibliography": {
+    "doi": "",
+    "source_id": "sha256:997ef224efe8a8fc1b443802ab2ba3581f545510e3faf54f1658aa19d7fddf50",
+    "title": "FleetAlign: Aligning Embodied Multi-Agent Systems against Compounding Gray Failure",
+    "authors": [
+      "Wonyong Jeong",
+      "Sowon Kim",
+      "Gunhee Kim"
+    ],
+    "year": 2026,
+    "publisher": "Not established",
+    "venue": "arXiv",
+    "license": "Not evaluated: local research policy",
+    "registry_endpoint": "",
+    "verified_at": "2026-12-22T07:49:10.986942+00:00",
+    "acceptance_policy": "local_research",
+    "verification_scope": "Audit core metadata matched to local PDF; license and registry not evaluated"
+  },
+  "content_type": "local_research_source_text",
+  "modification_notice": "Front matter, reference section and trailing matter, repeated margins and extraction noise removed; whitespace/Unicode normalized; page-bounded chunks. Not technical approval.",
+  "sections": [
+    {
+      "section": "1",
+      "heading": "PDF p. 1: Abstract (997ef224efe8a8fc:p1:1:7414cb408890)",
+      "pdf_page": 1,
+      "printed_page": "not detected; PDF p. 1",
+      "summary": "Abstract Multi-Agent Systems (MAS), widely studied with language- model agents, are increasingly extending to embodied agents that collaborate toward a shared goal. In these systems, agents hand off physical work, and each agent builds on the state left by its predecessors. Small errors in the resulting physical states can persist across handovers and compound through subsequent work, jeopardizing the shared goal. We term this error propagation across suc- cessive handoversCompounding Gray Failure (CGF), as errors can remain undetected even when an agent consid- ers its own work complete. Preventing CGF is particularly challenging in real-world online scenarios, where unknown future inputs make downstream feasibility difficult to assess using geometric algorithms or predefined geometric checks alone. Existing approaches use vision-language models and world models to assess completed work, monitor execution, or predict immediate action outcomes; these checks can detect local errors yet overlook how seemingly acceptable outputs compromise downstream work. Moreover, practi- cal deployments may combine agents from different vendors accessible only as black boxes, limiting approaches that re- quire inspecting or modifying the agents’ internal models. We therefore introduceFleetAlign, a method that aligns black-box agents’ decisions with the shared goal by plan- ning across handovers under uncertainty about future in- puts. It estimates whether choices keep the acting role’s"
+    },
+    {
+      "section": "2",
+      "heading": "PDF p. 1: Abstract (997ef224efe8a8fc:p1:2:cc5bb194262e)",
+      "pdf_page": 1,
+      "printed_page": "not detected; PDF p. 1",
+      "summary": "remaining work attainable and, when needed, compares rollouts over sampled future inputs using a world model predicting next states and violation probabilities. We also introduceCGF-Bench, a benchmark for evaluating error propagation across online physical handovers among em- bodied agents, and demonstrate that FleetAlign achieves lower mean CGF and task failure degree than all evaluated baselines at larger handover scales."
+    },
+    {
+      "section": "3",
+      "heading": "PDF p. 1: 1. Introduction (997ef224efe8a8fc:p1:3:12b8401da7da)",
+      "pdf_page": 1,
+      "printed_page": "not detected; PDF p. 1",
+      "summary": "1. Introduction In Multi-Agent Systems (MAS), specialized agents pursue a shared goal through communication and task delegation, a arXiv:2612.23083v1 [cs.MA] 13 Dec 2026"
+    },
+    {
+      "section": "4",
+      "heading": "PDF p. 2: 1. Introduction (997ef224efe8a8fc:p2:4:25eec616629d)",
+      "pdf_page": 2,
+      "printed_page": "not detected; PDF p. 2",
+      "summary": "Table 1.Comparison with prior work.Among the compared methods, only FleetAlign addresses handover errors with unknown future"
+    },
+    {
+      "section": "5",
+      "heading": "PDF p. 2: 1. Introduction (997ef224efe8a8fc:p2:5:7f1f89bd8968)",
+      "pdf_page": 2,
+      "printed_page": "not detected; PDF p. 2",
+      "summary": "inputs and only black-box access to the agents. Rows group recent methods by mechanism. Scenario Coverage Methodological Strategy Mechanism Methods Multi-Agent Handover Gray Error Online Black-Box Assessment Intervention Correction Timing Predictive Verification PA VE [11]✓ ✓ ✓ ✗ ✗ ✓ ✓Before action COHERENT [21]✓ ✓ ✗ ✗ ✗ ✓ ✓Before & after action FOREW ARN [28]✗– – –✗ ✓ ✓Before action Runtime Monitoring Fleet-DAgger [17]✓ ✗ ✗ ✗ ✗ ✓ ✓During & after action Sirius-Fleet [20]✓ ✗ ✗ ✗ ✗ ✓ ✓During action Code-as-Monitor [31]✗– – –✗ ✓ ✓During & after action DoReMi [14], CheckVLA [22]✗– – –✗ ✓ ✓During action Success Detection Closed-Loop Multi-Agent [15]✓ ✓ ✗ ✗ ✗ ✓ ✓After action AHA [9], SuccessVQA [8]✗– – –✓ ✓ ✗– Handover AlignmentFleetAlign (ours)✓ ✓ ✓ ✓ ✓ ✓ ✓Before action form of collaboration widely studied with language-model agents [2, 16]. This paradigm extends to embodied agents that use language, vision-language, or vision-language- action models to plan and act in simulated or physical envi-"
+    },
+    {
+      "section": "6",
+      "heading": "PDF p. 2: 1. Introduction (997ef224efe8a8fc:p2:6:57a3e7f31a6e)",
+      "pdf_page": 2,
+      "printed_page": "not detected; PDF p. 2",
+      "summary": "ronments [3, 5, 7, 24, 29]. In workflows linked by physical"
+    },
+    {
+      "section": "7",
+      "heading": "PDF p. 2: 1. Introduction (997ef224efe8a8fc:p2:7:1d038713c6fd)",
+      "pdf_page": 2,
+      "printed_page": "not detected; PDF p. 2",
+      "summary": "handovers, one agent’s output becomes the starting point for subsequent agents, so its consequences extend beyond"
+    },
+    {
+      "section": "8",
+      "heading": "PDF p. 2: 1. Introduction (997ef224efe8a8fc:p2:8:21608c28b24e)",
+      "pdf_page": 2,
+      "printed_page": "not detected; PDF p. 2",
+      "summary": "the agent that produced it (Figure 1). Small physical errors"
+    },
+    {
+      "section": "9",
+      "heading": "PDF p. 2: 1. Introduction (997ef224efe8a8fc:p2:9:c12774ef2435)",
+      "pdf_page": 2,
+      "printed_page": "not detected; PDF p. 2",
+      "summary": "can remain in an output even when its producer considers the work complete. Once later work depends on an out- put, correcting that output becomes difficult, allowing er- rors to persist and compound across handovers. We term this propagation of errors across handoversCompounding Gray Failure (CGF): an apparently complete output can prevent later agents from completing the shared task. Preventing CGF is particularly challenging in online sce- narios, where agents must act without knowing future in- puts. To assess whether communication and geometric rea- soning suffice to contain CGF, we study a logistics fulfill- ment task simulating a global logistics facility, where pack- ing groups fill totes with arriving items and a stacking agent assembles them into a pallet load. Without intervention, CGF generally increases along packing and stacking han-"
+    },
+    {
+      "section": "10",
+      "heading": "PDF p. 2: 1. Introduction (997ef224efe8a8fc:p2:10:1e9d56e16a31)",
+      "pdf_page": 2,
+      "printed_page": "not detected; PDF p. 2",
+      "summary": "dovers (Figure 2), while task failure degree rises across"
+    },
+    {
+      "section": "11",
+      "heading": "PDF p. 2: 1. Introduction (997ef224efe8a8fc:p2:11:5e8f68f3ba09)",
+      "pdf_page": 2,
+      "printed_page": "not detected; PDF p. 2",
+      "summary": "the evaluated scales (Table 2). Message exchange reduces"
+    },
+    {
+      "section": "12",
+      "heading": "PDF p. 2: 1. Introduction (997ef224efe8a8fc:p2:12:841699870918)",
+      "pdf_page": 2,
+      "printed_page": "not detected; PDF p. 2",
+      "summary": "task failure degree, while geometric placement recommen- dations lower packing CGF; neither prevents CGF from ac- cumulating across handovers. Beyond communication and geometric heuristics, exist- ing approaches use vision-language models and world mod- els to predict immediate action outcomes [28], monitor ex- ecution [1, 14, 20], or assess completed work for recovery"
+    },
+    {
+      "section": "13",
+      "heading": "PDF p. 2: 1. Introduction (997ef224efe8a8fc:p2:13:df4c59e9a4f3)",
+      "pdf_page": 2,
+      "printed_page": "not detected; PDF p. 2",
+      "summary": "[9, 15] (Table 1). These checks can detect local errors with-"
+    },
+    {
+      "section": "14",
+      "heading": "PDF p. 2: 1. Introduction (997ef224efe8a8fc:p2:14:91396f5d332d)",
+      "pdf_page": 2,
+      "printed_page": "not detected; PDF p. 2",
+      "summary": "out establishing whether the resulting state supports sub- sequent agents’ work. This motivates assessing whether a choice preserves subsequent agents’ ability to complete the shared task under uncertainty about future inputs. When agents from different vendors expose only black-box inter- faces, this assessment must also work without accessing or"
+    },
+    {
+      "section": "15",
+      "heading": "PDF p. 2: 1. Introduction (997ef224efe8a8fc:p2:15:6c99ab6d0328)",
+      "pdf_page": 2,
+      "printed_page": "not detected; PDF p. 2",
+      "summary": "1 2 4 6 8"
+    },
+    {
+      "section": "16",
+      "heading": "PDF p. 2: 1. Introduction (997ef224efe8a8fc:p2:16:065b3ae8a72c)",
+      "pdf_page": 2,
+      "printed_page": "not detected; PDF p. 2",
+      "summary": "Packer Handover in a Tote 0.00 0.25 0.50 0.75CGF (a) CGF on Packing"
+    },
+    {
+      "section": "17",
+      "heading": "PDF p. 2: 1. Introduction (997ef224efe8a8fc:p2:17:1ae5a02d338e)",
+      "pdf_page": 2,
+      "printed_page": "not detected; PDF p. 2",
+      "summary": "1 8 16 24 32 40"
+    },
+    {
+      "section": "18",
+      "heading": "PDF p. 2: 1. Introduction (997ef224efe8a8fc:p2:18:151e97a300e8)",
+      "pdf_page": 2,
+      "printed_page": "not detected; PDF p. 2",
+      "summary": "Stacker Handover 0.0 0.2 0.4 0.6CGF (b) CGF on Stacking"
+    },
+    {
+      "section": "19",
+      "heading": "PDF p. 2: 1. Introduction (997ef224efe8a8fc:p2:19:1ae5a02d338e)",
+      "pdf_page": 2,
+      "printed_page": "not detected; PDF p. 2",
+      "summary": "1 8 16 24 32 40"
+    },
+    {
+      "section": "20",
+      "heading": "PDF p. 2: 1. Introduction (997ef224efe8a8fc:p2:20:2219393e78b7)",
+      "pdf_page": 2,
+      "printed_page": "not detected; PDF p. 2",
+      "summary": "Totes Placed 0.0 0.2 0.4 0.6TFD (c) Task Failure Degree VH VH w/o Msg GA FleetAlign"
+    },
+    {
+      "section": "21",
+      "heading": "PDF p. 2: 1. Introduction (997ef224efe8a8fc:p2:21:47c9ee751448)",
+      "pdf_page": 2,
+      "printed_page": "not detected; PDF p. 2",
+      "summary": "Figure 2.CGF Analysis in Logistics Fulfillment.(a–b) Packing"
+    },
+    {
+      "section": "22",
+      "heading": "PDF p. 2: 1. Introduction (997ef224efe8a8fc:p2:22:5ab280affbc0)",
+      "pdf_page": 2,
+      "printed_page": "not detected; PDF p. 2",
+      "summary": "and stacking CGF; (c) cumulative TFD over totes, with FleetAlign. modifying their internal models. To meet these requirements, we proposeFleetAlign, which aligns black-box agents’ decisions with the shared goal by planning across handovers under uncertain future inputs. FleetAlign learns a world model predicting each choice’s next state and violation probability, and a value function estimating whether the acting role’s remaining work stays attainable. When needed, it compares candidates in sampled rollouts, with the world model advancing states and the value function selecting subsequent choices, using summed violation probabilities as scores. Upon identify- ing a better choice, FleetAlign prompts the agent to replan before execution, leaving the decision to its planner. To evaluate CGF and its mitigation, we introduceCGF- Bench, an extensible online embodied multi-agent bench- mark including Logistics Fulfillment and V oxel Assembly. It measures CGF across handovers and task failure degree under an execution setup and intervention protocol shared across methods. FleetAlign achieves lower mean CGF and task failure degree than all evaluated baselines at larger scales (Tables 2–3). Our contributions are as follows: • We identifyCompounding Gray Failure (CGF)and an- alyze its growth across physical handovers. • We proposeFleetAlignto align black-box agents through planning across handovers under unknown future inputs. • We introduceCGF-Benchto measure CGF and task fail-"
+    },
+    {
+      "section": "23",
+      "heading": "PDF p. 2: 1. Introduction (997ef224efe8a8fc:p2:23:7a37b1cbb1df)",
+      "pdf_page": 2,
+      "printed_page": "not detected; PDF p. 2",
+      "summary": "ure degree as collaboration scales."
+    },
+    {
+      "section": "24",
+      "heading": "PDF p. 3: 2. Related Work (997ef224efe8a8fc:p3:24:91003fb910fc)",
+      "pdf_page": 3,
+      "printed_page": "not detected; PDF p. 3",
+      "summary": "2. Related Work Embodied Multi-Agent Systems.Multi-Agent Systems (MAS), widely studied with language-model agents [16], are extending to embodied teams whose capabilities depend on their embodiments [5]. Classical approaches coordinate robot teams through designed architectures and task allo- cation [10, 25], while recent approaches use language and VLA models for collaboration [7, 24, 29]. Error accumu- lation has been studied during policy execution [27], across manufacturing stages [18], and in robotic construction [4]. Related research also examines failures that evade system detectors in distributed systems [19] and failures among language-model agents [2]. We study CGF as the propa- gation of errors across physical handovers, where inherited outputs can compromise completion of the shared task. Predictive Verification.Predictive Verification assesses candidate actions before execution to prevent failures. Ex- isting approaches check physical executability [21], rank plans by predicted outcomes [28], or use world models to plan with predicted teammate actions [30]. Others con- sider later stages through learned residual policies [23] or a follower’s value function [11]. PA VE [11] directly ad- dresses handovers through a follower-shared value function; our setting lacks this interface and knowledge of future in- puts. Our Predictive Verifier adapts FOREW ARN’s ranking [28] with a learned failure predictor per role, recommending"
+    },
+    {
+      "section": "25",
+      "heading": "PDF p. 3: 2. Related Work (997ef224efe8a8fc:p3:25:40fe8f329d2e)",
+      "pdf_page": 3,
+      "printed_page": "not detected; PDF p. 3",
+      "summary": "safer alternatives when the original choice is at risk. Runtime Monitoring.During execution, DoReMi checks skill constraints with a vision-language model [14], while Code-as-Monitor checks constraints with VLM- generated code [31]. Sentinel monitors action consistency and task progress [1], while SAFE uses internal policy features [13]; CheckVLA repairs action chunks when observations deviate from world-model predictions [22]. At the fleet level, Fleet-DAgger and Sirius-Fleet request human intervention based on risk or predicted anomalies [17, 20]. These methods assess execution and task progress rather than handover feasibility under unknown future inputs. Our Runtime Monitor combines DoReMi-inspired checks with Fleet-DAgger-inspired fleet-wide monitoring, assigning recovery to agent planners instead of humans. Success Detection.Success Detection evaluates whether an agent’s completed work meets task requirements. Suc- cessVQA assesses task completion from visual observa- tions [8], while AHA detects and explains manipulation failures [9]. In multi-agent workflows, a closed-loop frame- work checks each completed sub-operation and triggers lo- cal or global recovery upon failure [15]. It checks sub- operation completion, rather than predicting whether han- dovers support subsequent work under unknown future in- puts. Our Success Detector adapts its local verification to each agent’s output."
+    },
+    {
+      "section": "26",
+      "heading": "PDF p. 3: 3. Problem Formulation (997ef224efe8a8fc:p3:26:a844d64bcfaa)",
+      "pdf_page": 3,
+      "printed_page": "not detected; PDF p. 3",
+      "summary": "3. Problem Formulation"
+    },
+    {
+      "section": "27",
+      "heading": "PDF p. 3: 3.1. Embodied Multi-Agent Systems (997ef224efe8a8fc:p3:27:4ac7e3325129)",
+      "pdf_page": 3,
+      "printed_page": "not detected; PDF p. 3",
+      "summary": "3.1. Embodied Multi-Agent Systems"
+    },
+    {
+      "section": "28",
+      "heading": "PDF p. 3: 3.1. Embodied Multi-Agent Systems (997ef224efe8a8fc:p3:28:cf467f1036d3)",
+      "pdf_page": 3,
+      "printed_page": "not detected; PDF p. 3",
+      "summary": "Embodied Agent.An embodied agenta=⟨P a, Xa, Ea⟩"
+    },
+    {
+      "section": "29",
+      "heading": "PDF p. 3: 3.1. Embodied Multi-Agent Systems (997ef224efe8a8fc:p3:29:add92270863e)",
+      "pdf_page": 3,
+      "printed_page": "not detected; PDF p. 3",
+      "summary": "comprises a vision-language plannerP a, an executorX a, and an embodimentE a. The executor implements primitive skills or a vision-language-action (VLA) policy and carries out the planner’s commands throughE a. The planner se- lects commands from the agent’s observationz a, shared goalg, assigned goalg a, received messages, and context memoryM a. The agent judges completion from its own action record and ends its turn, leaving anoutputy a (phys- ical work or a decision leading to it) and amessagem a for subsequent agents. Handovers and Episodes.An Embodied Multi-Agent"
+    },
+    {
+      "section": "30",
+      "heading": "PDF p. 3: 3.1. Embodied Multi-Agent Systems (997ef224efe8a8fc:p3:30:cc5ae09819ea)",
+      "pdf_page": 3,
+      "printed_page": "not detected; PDF p. 3",
+      "summary": "System is represented by a directed graphG= (A, H),"
+    },
+    {
+      "section": "31",
+      "heading": "PDF p. 3: 3.1. Embodied Multi-Agent Systems (997ef224efe8a8fc:p3:31:f5c1f9fe5629)",
+      "pdf_page": 3,
+      "printed_page": "not detected; PDF p. 3",
+      "summary": "with agentsa∈Aas nodes and handoversh∈Has edges."
+    },
+    {
+      "section": "32",
+      "heading": "PDF p. 3: 3.1. Embodied Multi-Agent Systems (997ef224efe8a8fc:p3:32:53c204cf1ee9)",
+      "pdf_page": 3,
+      "printed_page": "not detected; PDF p. 3",
+      "summary": "Each handover passes an output and message(yh, mh)from a producer to a receiver, which uses the inherited output in its own work, with subsequent choices constrained by its physical state. We consider workflows in which physical work is not undone after handover. An episode executes this graph: each turn starts when its required handovers have arrived, and the episode ends when all target outputs are produced or a physical halt prevents further work (Algo- rithm 1). In theonlinesetting, agents knowGbut not the in- put objectso 1, . . . , oT revealed in subsequent turns. Agents must therefore choose outputs that support subsequent work without knowing all the inputs that work involves."
+    },
+    {
+      "section": "33",
+      "heading": "PDF p. 3: 3.2. Compounding Gray Failure (997ef224efe8a8fc:p3:33:80cdca5570e2)",
+      "pdf_page": 3,
+      "printed_page": "not detected; PDF p. 3",
+      "summary": "3.2. Compounding Gray Failure Specification and Viable Choice.Each assigned goalg a has a task-definedspecificationdescribing the requirements for its output. Even an output that satisfies its own specifi- cation can prevent subsequent agents from completing their work, because local requirements need not capture down- stream dependencies. We call a choiceviableif its resulting state allows all remaining work of the acting role to be com- pleted within specification under exact execution. Viability is assessed by the evaluator using the episode’s actual in- puts, including those unavailable to the agent when it acted. Compounding Gray Failure.For each scored handover"
+    },
+    {
+      "section": "34",
+      "heading": "PDF p. 3: 3.2. Compounding Gray Failure (997ef224efe8a8fc:p3:34:85334497c2b4)",
+      "pdf_page": 3,
+      "printed_page": "not detected; PDF p. 3",
+      "summary": "h, a hidden evaluator assignsd h = 1if any choice carried"
+    },
+    {
+      "section": "35",
+      "heading": "PDF p. 3: 3.2. Compounding Gray Failure (997ef224efe8a8fc:p3:35:4e215b8bfbc3)",
+      "pdf_page": 3,
+      "printed_page": "not detected; PDF p. 3",
+      "summary": "by its output is not viable, and0if all are viable. Unknown cases are excluded and counted separately. We call the per- sistence and propagation of these errors across handovers Compounding Gray Failure(CGF). Following gray failure in distributed systems [19],graydenotes errors that can re- main unrecognized at local completion, whilecompounding reflects how a choice that is not viable can leave subsequent agents no viable choice. For each task-defined handover se- quence, leth 1, . . . , hn denote its firstnscored handovers;"
+    },
+    {
+      "section": "36",
+      "heading": "PDF p. 4: 3.2. Compounding Gray Failure (997ef224efe8a8fc:p4:36:ec5afc94adf1)",
+      "pdf_page": 4,
+      "printed_page": "not detected; PDF p. 4",
+      "summary": "Algorithm 1An episode under an approachA"
+    },
+    {
+      "section": "37",
+      "heading": "PDF p. 4: 3.2. Compounding Gray Failure (997ef224efe8a8fc:p4:37:3b743235c045)",
+      "pdf_page": 4,
+      "printed_page": "not detected; PDF p. 4",
+      "summary": "Require:graphG, intervention points{Q a}, approachA"
+    },
+    {
+      "section": "38",
+      "heading": "PDF p. 4: 3.2. Compounding Gray Failure (997ef224efe8a8fc:p4:38:69186ea0c916)",
+      "pdf_page": 4,
+      "printed_page": "not detected; PDF p. 4",
+      "summary": "On reaching an intervention pointq∈ Qa:▷inspect"
+    },
+    {
+      "section": "39",
+      "heading": "PDF p. 4: 3.2. Compounding Gray Failure (997ef224efe8a8fc:p4:39:11dab538c1ef)",
+      "pdf_page": 4,
+      "printed_page": "not detected; PDF p. 4",
+      "summary": "ifA(x q) =INTERVENEand benchmark-permitted,"
+    },
+    {
+      "section": "40",
+      "heading": "PDF p. 4: 3.2. Compounding Gray Failure (997ef224efe8a8fc:p4:40:57739d921d45)",
+      "pdf_page": 4,
+      "printed_page": "not detected; PDF p. 4",
+      "summary": "warnP a, which may revisecor retake its turn;I←I+ 1 1:I←0;F ←the turns the task enables first"
+    },
+    {
+      "section": "41",
+      "heading": "PDF p. 4: 3.2. Compounding Gray Failure (997ef224efe8a8fc:p4:41:2ce81ab5489e)",
+      "pdf_page": 4,
+      "printed_page": "not detected; PDF p. 4",
+      "summary": "2:whileF ̸=∅and the work has not halteddo"
+    },
+    {
+      "section": "42",
+      "heading": "PDF p. 4: 3.2. Compounding Gray Failure (997ef224efe8a8fc:p4:42:ed0cf5164551)",
+      "pdf_page": 4,
+      "printed_page": "not detected; PDF p. 4",
+      "summary": "3:take a turn of agentafromF 4:Y ←the(y h, mh)ofa’s incoming handovers 5:repeat 6:c←P a(za, g, ga, Ma,Y)▷plan 7:X a carriescout throughE a ▷act 8:untilafindsg a complete from its own action record 9:withdraw and settle; outputy a, messagem a; updateM a 10:foreach outgoing handoverhofado 11:readd h; pass(y a, ma)alongh ▷CGF 12:add the turns enabled toF"
+    },
+    {
+      "section": "43",
+      "heading": "PDF p. 4: 3.2. Compounding Gray Failure (997ef224efe8a8fc:p4:43:33e39ea9c127)",
+      "pdf_page": 4,
+      "printed_page": "not detected; PDF p. 4",
+      "summary": "13:On halt, setd h = 1for handovers it prevents."
+    },
+    {
+      "section": "44",
+      "heading": "PDF p. 4: 3.2. Compounding Gray Failure (997ef224efe8a8fc:p4:44:a7a116c4533b)",
+      "pdf_page": 4,
+      "printed_page": "not detected; PDF p. 4",
+      "summary": "14:return{C (l)}, TFD,I"
+    },
+    {
+      "section": "45",
+      "heading": "PDF p. 4: 3.2. Compounding Gray Failure (997ef224efe8a8fc:p4:45:5127fc893024)",
+      "pdf_page": 4,
+      "printed_page": "not detected; PDF p. 4",
+      "summary": "CGF is the running mean of their deviations:"
+    },
+    {
+      "section": "46",
+      "heading": "PDF p. 4: 3.2. Compounding Gray Failure (997ef224efe8a8fc:p4:46:3585124577e2)",
+      "pdf_page": 4,
+      "printed_page": "not detected; PDF p. 4",
+      "summary": "Cn = 1"
+    },
+    {
+      "section": "47",
+      "heading": "PDF p. 4: 3.2. Compounding Gray Failure (997ef224efe8a8fc:p4:47:1b16b1df538b)",
+      "pdf_page": 4,
+      "printed_page": "not detected; PDF p. 4",
+      "summary": "n"
+    },
+    {
+      "section": "48",
+      "heading": "PDF p. 4: 3.2. Compounding Gray Failure (997ef224efe8a8fc:p4:48:b27d8fb8eb5d)",
+      "pdf_page": 4,
+      "printed_page": "not detected; PDF p. 4",
+      "summary": "n∑︂"
+    },
+    {
+      "section": "49",
+      "heading": "PDF p. 4: 3.2. Compounding Gray Failure (997ef224efe8a8fc:p4:49:3762bf925b6f)",
+      "pdf_page": 4,
+      "printed_page": "not detected; PDF p. 4",
+      "summary": "i=1"
+    },
+    {
+      "section": "50",
+      "heading": "PDF p. 4: 3.2. Compounding Gray Failure (997ef224efe8a8fc:p4:50:d8f8eacbfc64)",
+      "pdf_page": 4,
+      "printed_page": "not detected; PDF p. 4",
+      "summary": "dhi .(1)"
+    },
+    {
+      "section": "51",
+      "heading": "PDF p. 4: 3.2. Compounding Gray Failure (997ef224efe8a8fc:p4:51:c98b5c846e21)",
+      "pdf_page": 4,
+      "printed_page": "not detected; PDF p. 4",
+      "summary": "Handovers prevented by a halt received h = 1on the af-"
+    },
+    {
+      "section": "52",
+      "heading": "PDF p. 4: 3.2. Compounding Gray Failure (997ef224efe8a8fc:p4:52:c4a344aa8c64)",
+      "pdf_page": 4,
+      "printed_page": "not detected; PDF p. 4",
+      "summary": "fected sequence. Task Failure Degree.While CGF measures handover er- rors, Task Failure Degree (TFD) measures final output de- viation. Each ofKtarget outputs, calledparts, receives a"
+    },
+    {
+      "section": "53",
+      "heading": "PDF p. 4: 3.2. Compounding Gray Failure (997ef224efe8a8fc:p4:53:633d9658e339)",
+      "pdf_page": 4,
+      "printed_page": "not detected; PDF p. 4",
+      "summary": "deviationD k at episode end. We setD k = 1if a part is"
+    },
+    {
+      "section": "54",
+      "heading": "PDF p. 4: 3.2. Compounding Gray Failure (997ef224efe8a8fc:p4:54:0ef6ce749655)",
+      "pdf_page": 4,
+      "printed_page": "not detected; PDF p. 4",
+      "summary": "missing or unfinished, or contains an input outside its pre- scribed bounds; otherwise,D k is the fraction of the part’s volume outside its designated region in the completed task. TFD averages over allKtarget parts, including those un- produced after a halt:"
+    },
+    {
+      "section": "55",
+      "heading": "PDF p. 4: 3.2. Compounding Gray Failure (997ef224efe8a8fc:p4:55:35e8c622ebad)",
+      "pdf_page": 4,
+      "printed_page": "not detected; PDF p. 4",
+      "summary": "TFD = 1"
+    },
+    {
+      "section": "56",
+      "heading": "PDF p. 4: 3.2. Compounding Gray Failure (997ef224efe8a8fc:p4:56:86be9a55762d)",
+      "pdf_page": 4,
+      "printed_page": "not detected; PDF p. 4",
+      "summary": "K"
+    },
+    {
+      "section": "57",
+      "heading": "PDF p. 4: 3.2. Compounding Gray Failure (997ef224efe8a8fc:p4:57:f498fd15c81e)",
+      "pdf_page": 4,
+      "printed_page": "not detected; PDF p. 4",
+      "summary": "K∑︂"
+    },
+    {
+      "section": "58",
+      "heading": "PDF p. 4: 3.2. Compounding Gray Failure (997ef224efe8a8fc:p4:58:9b19467654ae)",
+      "pdf_page": 4,
+      "printed_page": "not detected; PDF p. 4",
+      "summary": "k=1"
+    },
+    {
+      "section": "59",
+      "heading": "PDF p. 4: 3.2. Compounding Gray Failure (997ef224efe8a8fc:p4:59:83383bd2c4c5)",
+      "pdf_page": 4,
+      "printed_page": "not detected; PDF p. 4",
+      "summary": "Dk.(2)"
+    },
+    {
+      "section": "60",
+      "heading": "PDF p. 4: 3.3. Objective (997ef224efe8a8fc:p4:60:d136b48724e0)",
+      "pdf_page": 4,
+      "printed_page": "not detected; PDF p. 4",
+      "summary": "3.3. Objective"
+    },
+    {
+      "section": "61",
+      "heading": "PDF p. 4: 3.3. Objective (997ef224efe8a8fc:p4:61:07ea1ea0e351)",
+      "pdf_page": 4,
+      "printed_page": "not detected; PDF p. 4",
+      "summary": "An intervention policyAacts at task-defined pointsq∈ Q a"
+    },
+    {
+      "section": "62",
+      "heading": "PDF p. 4: 3.3. Objective (997ef224efe8a8fc:p4:62:55dfe3ba45bc)",
+      "pdf_page": 4,
+      "printed_page": "not detected; PDF p. 4",
+      "summary": "during an agent’s turn. Given shared public informationx q,"
+    },
+    {
+      "section": "63",
+      "heading": "PDF p. 4: 3.3. Objective (997ef224efe8a8fc:p4:63:c16d7e2697d0)",
+      "pdf_page": 4,
+      "printed_page": "not detected; PDF p. 4",
+      "summary": "it choosesu q ∈ {CONTINUE,INTERVENE}, with at most"
+    },
+    {
+      "section": "64",
+      "heading": "PDF p. 4: 3.3. Objective (997ef224efe8a8fc:p4:64:b419b79f8314)",
+      "pdf_page": 4,
+      "printed_page": "not detected; PDF p. 4",
+      "summary": "one warning per point per turn before handover; the plan- ner retains the final choice. ForLtask-defined handover"
+    },
+    {
+      "section": "65",
+      "heading": "PDF p. 4: 3.3. Objective (997ef224efe8a8fc:p4:65:611438932253)",
+      "pdf_page": 4,
+      "printed_page": "not detected; PDF p. 4",
+      "summary": "sequences,C (l) =C (l)"
+    },
+    {
+      "section": "66",
+      "heading": "PDF p. 4: 3.3. Objective (997ef224efe8a8fc:p4:66:5aaef6e46ceb)",
+      "pdf_page": 4,
+      "printed_page": "not detected; PDF p. 4",
+      "summary": "nl is the final CGF of sequencelover nl scored handovers. We jointly minimize expected han- dover errors and final task deviation: min A (︂ EA[C (1)], . . . ,EA[C (L)],E A[TFD] )︂ .(3) Expectations are over episodes underA, with Pareto com- parison. The warning countIis reported separately as a measure of intervention frequency."
+    },
+    {
+      "section": "67",
+      "heading": "PDF p. 4: 4. Proposed Methodology (997ef224efe8a8fc:p4:67:ec019a21ae0c)",
+      "pdf_page": 4,
+      "printed_page": "not detected; PDF p. 4",
+      "summary": "4. Proposed Methodology In this section, we present FleetAlign’s planning formula- tion, then describe its three components."
+    },
+    {
+      "section": "68",
+      "heading": "PDF p. 4: 4.1. Black-Box Planning under an Unknown Future (997ef224efe8a8fc:p4:68:1760b997f7b3)",
+      "pdf_page": 4,
+      "printed_page": "not detected; PDF p. 4",
+      "summary": "4.1. Black-Box Planning under an Unknown Future FleetAlign must assess downstream feasibility before han- dover, without knowing the inputs that later agents will re- ceive. Moreover, agents are accessible only as black boxes, exposing neither their internal models nor a value function for downstream work. FleetAlign separates this assessment into execution er-"
+    },
+    {
+      "section": "69",
+      "heading": "PDF p. 4: 4.1. Black-Box Planning under an Unknown Future (997ef224efe8a8fc:p4:69:e42aa8bf83aa)",
+      "pdf_page": 4,
+      "printed_page": "not detected; PDF p. 4",
+      "summary": "ror and downstream reachability (Figure 3). An Option-"
+    },
+    {
+      "section": "70",
+      "heading": "PDF p. 4: 4.1. Black-Box Planning under an Unknown Future (997ef224efe8a8fc:p4:70:ceaf89c7f7bc)",
+      "pdf_page": 4,
+      "printed_page": "not detected; PDF p. 4",
+      "summary": "Conditioned World Modelωpredicts the next state and"
+    },
+    {
+      "section": "71",
+      "heading": "PDF p. 4: 4.1. Black-Box Planning under an Unknown Future (997ef224efe8a8fc:p4:71:95921e1a28a5)",
+      "pdf_page": 4,
+      "printed_page": "not detected; PDF p. 4",
+      "summary": "specification-violation probability, while a Reachability Q-"
+    },
+    {
+      "section": "72",
+      "heading": "PDF p. 4: 4.1. Black-Box Planning under an Unknown Future (997ef224efe8a8fc:p4:72:033bb961d63f)",
+      "pdf_page": 4,
+      "printed_page": "not detected; PDF p. 4",
+      "summary": "Functionφestimates whether the acting role’s remaining"
+    },
+    {
+      "section": "73",
+      "heading": "PDF p. 4: 4.1. Black-Box Planning under an Unknown Future (997ef224efe8a8fc:p4:73:ee11b8719135)",
+      "pdf_page": 4,
+      "printed_page": "not detected; PDF p. 4",
+      "summary": "work stays attainable. Whenφfinds no choice likely to"
+    },
+    {
+      "section": "74",
+      "heading": "PDF p. 4: 4.1. Black-Box Planning under an Unknown Future (997ef224efe8a8fc:p4:74:7a0450effafe)",
+      "pdf_page": 4,
+      "printed_page": "not detected; PDF p. 4",
+      "summary": "keep all of it attainable, a Monte Carlo Handover Rollout"
+    },
+    {
+      "section": "75",
+      "heading": "PDF p. 4: 4.1. Black-Box Planning under an Unknown Future (997ef224efe8a8fc:p4:75:cffc9ec2672f)",
+      "pdf_page": 4,
+      "printed_page": "not detected; PDF p. 4",
+      "summary": "compares candidates over sampled future inputs, withωad-"
+    },
+    {
+      "section": "76",
+      "heading": "PDF p. 4: 4.1. Black-Box Planning under an Unknown Future (997ef224efe8a8fc:p4:76:efc8543cd3ef)",
+      "pdf_page": 4,
+      "printed_page": "not detected; PDF p. 4",
+      "summary": "vancing states andφselecting subsequent choices. These"
+    },
+    {
+      "section": "77",
+      "heading": "PDF p. 4: 4.1. Black-Box Planning under an Unknown Future (997ef224efe8a8fc:p4:77:e6aae0232533)",
+      "pdf_page": 4,
+      "printed_page": "not detected; PDF p. 4",
+      "summary": "estimates guide replanning before execution, with the act- ing agent retaining the final choice. To instantiate FleetAlign, a task provides the interface"
+    },
+    {
+      "section": "78",
+      "heading": "PDF p. 4: 4.1. Black-Box Planning under an Unknown Future (997ef224efe8a8fc:p4:78:e69e6ac5ef3a)",
+      "pdf_page": 4,
+      "printed_page": "not detected; PDF p. 4",
+      "summary": "T="
+    },
+    {
+      "section": "79",
+      "heading": "PDF p. 4: 4.1. Black-Box Planning under an Unknown Future (997ef224efe8a8fc:p4:79:1dc7e19993f6)",
+      "pdf_page": 4,
+      "printed_page": "not detected; PDF p. 4",
+      "summary": "⟨︁"
+    },
+    {
+      "section": "80",
+      "heading": "PDF p. 4: 4.1. Black-Box Planning under an Unknown Future (997ef224efe8a8fc:p4:80:62381eebd93e)",
+      "pdf_page": 4,
+      "printed_page": "not detected; PDF p. 4",
+      "summary": "G, η,{χ viab"
+    },
+    {
+      "section": "81",
+      "heading": "PDF p. 4: 4.1. Black-Box Planning under an Unknown Future (997ef224efe8a8fc:p4:81:14a2a0053ca1)",
+      "pdf_page": 4,
+      "printed_page": "not detected; PDF p. 4",
+      "summary": "r },{χ spec"
+    },
+    {
+      "section": "82",
+      "heading": "PDF p. 4: 4.1. Black-Box Planning under an Unknown Future (997ef224efe8a8fc:p4:82:5d85a2d1b70f)",
+      "pdf_page": 4,
+      "printed_page": "not detected; PDF p. 4",
+      "summary": "r },{α r}, p(o),⊕"
+    },
+    {
+      "section": "83",
+      "heading": "PDF p. 4: 4.1. Black-Box Planning under an Unknown Future (997ef224efe8a8fc:p4:83:4e074e3f83ac)",
+      "pdf_page": 4,
+      "printed_page": "not detected; PDF p. 4",
+      "summary": "⟩︁ ,(4)"
+    },
+    {
+      "section": "84",
+      "heading": "PDF p. 4: 4.1. Black-Box Planning under an Unknown Future (997ef224efe8a8fc:p4:84:bdc69127038c)",
+      "pdf_page": 4,
+      "printed_page": "not detected; PDF p. 4",
+      "summary": "comprising the handover graphG, the choicesη(s, o)of-"
+    },
+    {
+      "section": "85",
+      "heading": "PDF p. 4: 4.1. Black-Box Planning under an Unknown Future (997ef224efe8a8fc:p4:85:382638808b02)",
+      "pdf_page": 4,
+      "printed_page": "not detected; PDF p. 4",
+      "summary": "fered for statesand inputo, viability testsχ viab"
+    },
+    {
+      "section": "86",
+      "heading": "PDF p. 4: 4.1. Black-Box Planning under an Unknown Future (997ef224efe8a8fc:p4:86:e76d2a086544)",
+      "pdf_page": 4,
+      "printed_page": "not detected; PDF p. 4",
+      "summary": "r underlying"
+    },
+    {
+      "section": "87",
+      "heading": "PDF p. 4: 4.1. Black-Box Planning under an Unknown Future (997ef224efe8a8fc:p4:87:33765cf0892e)",
+      "pdf_page": 4,
+      "printed_page": "not detected; PDF p. 4",
+      "summary": "CGF for each roler, specification testsχ spec"
+    },
+    {
+      "section": "88",
+      "heading": "PDF p. 4: 4.1. Black-Box Planning under an Unknown Future (997ef224efe8a8fc:p4:88:43f7dadebed1)",
+      "pdf_page": 4,
+      "printed_page": "not detected; PDF p. 4",
+      "summary": "r , attainability"
+    },
+    {
+      "section": "89",
+      "heading": "PDF p. 4: 4.1. Black-Box Planning under an Unknown Future (997ef224efe8a8fc:p4:89:d2b844e07a79)",
+      "pdf_page": 4,
+      "printed_page": "not detected; PDF p. 4",
+      "summary": "αr(s, o, e), a sampling distributionp(o)over possible fu-"
+    },
+    {
+      "section": "90",
+      "heading": "PDF p. 4: 4.1. Black-Box Planning under an Unknown Future (997ef224efe8a8fc:p4:90:d145f8df4d6c)",
+      "pdf_page": 4,
+      "printed_page": "not detected; PDF p. 4",
+      "summary": "ture inputs, and the nominal updates⊕e. The tests and attainability supervise fitting alone; deployment estimates the present state from permitted observations and samples future inputs, without evaluator truth or the episode’s actual future inputs."
+    },
+    {
+      "section": "91",
+      "heading": "PDF p. 4: 4.2. Option-Conditioned World Model (997ef224efe8a8fc:p4:91:70b858b2c2e5)",
+      "pdf_page": 4,
+      "printed_page": "not detected; PDF p. 4",
+      "summary": "4.2. Option-Conditioned World Model"
+    },
+    {
+      "section": "92",
+      "heading": "PDF p. 4: 4.2. Option-Conditioned World Model (997ef224efe8a8fc:p4:92:0818f758a7d9)",
+      "pdf_page": 4,
+      "printed_page": "not detected; PDF p. 4",
+      "summary": "The Option-Conditioned World Modelωpredicts the out-"
+    },
+    {
+      "section": "93",
+      "heading": "PDF p. 4: 4.2. Option-Conditioned World Model (997ef224efe8a8fc:p4:93:0924c56feec0)",
+      "pdf_page": 4,
+      "printed_page": "not detected; PDF p. 4",
+      "summary": "come of a candidate choice, execution error included, with- out accessing the executor’s internals. We fit a separate model for each role, conditioned on the chosen option, so that one transition spans the agent’s whole turn. Each model predicts the settled next state and the probability that the resulting output violates its role’s specification, providing a common measure of failure across heterogeneous execu- tors."
+    },
+    {
+      "section": "94",
+      "heading": "PDF p. 4: 4.2. Option-Conditioned World Model (997ef224efe8a8fc:p4:94:9d866ef47ee1)",
+      "pdf_page": 4,
+      "printed_page": "not detected; PDF p. 4",
+      "summary": "For roler, a task-defined encodingψ r(s, o, e)represents"
+    },
+    {
+      "section": "95",
+      "heading": "PDF p. 4: 4.2. Option-Conditioned World Model (997ef224efe8a8fc:p4:95:c0f682f53da2)",
+      "pdf_page": 4,
+      "printed_page": "not detected; PDF p. 4",
+      "summary": "the optioneand its context in stateswith inputo. From this encoding, the model predicts a two-branch mixture over the settled next state, with a main and a split branch, and a violation probability:"
+    },
+    {
+      "section": "96",
+      "heading": "PDF p. 4: 4.2. Option-Conditioned World Model (997ef224efe8a8fc:p4:96:4178d748ff59)",
+      "pdf_page": 4,
+      "printed_page": "not detected; PDF p. 4",
+      "summary": "ωr(ˆs′ |s, o, e) = (1−w)N(ˆs′; ̄s0,Σ 0) +wN(ˆs′; ̄s1,Σ 1),"
+    },
+    {
+      "section": "97",
+      "heading": "PDF p. 4: 4.2. Option-Conditioned World Model (997ef224efe8a8fc:p4:97:466e8af42486)",
+      "pdf_page": 4,
+      "printed_page": "not detected; PDF p. 4",
+      "summary": "vr(s, o, e)≈Pr [︁"
+    },
+    {
+      "section": "98",
+      "heading": "PDF p. 4: 4.2. Option-Conditioned World Model (997ef224efe8a8fc:p4:98:99925ae73114)",
+      "pdf_page": 4,
+      "printed_page": "not detected; PDF p. 4",
+      "summary": "χspec"
+    },
+    {
+      "section": "99",
+      "heading": "PDF p. 4: 4.2. Option-Conditioned World Model (997ef224efe8a8fc:p4:99:ff6818f103a1)",
+      "pdf_page": 4,
+      "printed_page": "not detected; PDF p. 4",
+      "summary": "r (s′) = 0|s, o, e"
+    },
+    {
+      "section": "100",
+      "heading": "PDF p. 4: 4.2. Option-Conditioned World Model (997ef224efe8a8fc:p4:100:a955b493c9bb)",
+      "pdf_page": 4,
+      "printed_page": "not detected; PDF p. 4",
+      "summary": "]︁ ,(5)"
+    },
+    {
+      "section": "101",
+      "heading": "PDF p. 5: 4.2. Option-Conditioned World Model (997ef224efe8a8fc:p5:101:76201fcc607a)",
+      "pdf_page": 5,
+      "printed_page": "not detected; PDF p. 5",
+      "summary": "× N draws e⋆"
+    },
+    {
+      "section": "102",
+      "heading": "PDF p. 5: 4.2. Option-Conditioned World Model (997ef224efe8a8fc:p5:102:cd312f47568a)",
+      "pdf_page": 5,
+      "printed_page": "not detected; PDF p. 5",
+      "summary": "V=0.4"
+    },
+    {
+      "section": "103",
+      "heading": "PDF p. 5: 4.2. Option-Conditioned World Model (997ef224efe8a8fc:p5:103:94e93cd38769)",
+      "pdf_page": 5,
+      "printed_page": "not detected; PDF p. 5",
+      "summary": "v 0.1 Â3 ? v 0.1 Â4 ? v 0.0 Â5 ? v 0.2 ✔ completed e°"
+    },
+    {
+      "section": "104",
+      "heading": "PDF p. 5: 4.2. Option-Conditioned World Model (997ef224efe8a8fc:p5:104:861a607ad7be)",
+      "pdf_page": 5,
+      "printed_page": "not detected; PDF p. 5",
+      "summary": "V=1.3"
+    },
+    {
+      "section": "105",
+      "heading": "PDF p. 5: 4.2. Option-Conditioned World Model (997ef224efe8a8fc:p5:105:173f0431798b)",
+      "pdf_page": 5,
+      "printed_page": "not detected; PDF p. 5",
+      "summary": "v 0.2 Â3 ? v 0.1 Â4 ? v 0.3 Â5 ? v 0.7 ✘ outputs lost × N draws e3"
+    },
+    {
+      "section": "106",
+      "heading": "PDF p. 5: 4.2. Option-Conditioned World Model (997ef224efe8a8fc:p5:106:f559fa805393)",
+      "pdf_page": 5,
+      "printed_page": "not detected; PDF p. 5",
+      "summary": "V=2.0"
+    },
+    {
+      "section": "107",
+      "heading": "PDF p. 5: 4.2. Option-Conditioned World Model (997ef224efe8a8fc:p5:107:1a5b41e68ee8)",
+      "pdf_page": 5,
+      "printed_page": "not detected; PDF p. 5",
+      "summary": "v 0.1 Â3 ? v 0.2 Â4 ? v 0.8 Â5 ? v 0.9 ✘ task fails replans original choice past acting now A1 ✔ A2 4 1 3 FleetAlignstate s, input o, choice e Option-Conditioned World Model s, o,"
+    },
+    {
+      "section": "108",
+      "heading": "PDF p. 5: 4.2. Option-Conditioned World Model (997ef224efe8a8fc:p5:108:afbcbdec05e9)",
+      "pdf_page": 5,
+      "printed_page": "not detected; PDF p. 5",
+      "summary": "e ωr v"
+    },
+    {
+      "section": "109",
+      "heading": "PDF p. 5: 4.2. Option-Conditioned World Model (997ef224efe8a8fc:p5:109:4ba130b01f0f)",
+      "pdf_page": 5,
+      "printed_page": "not detected; PDF p. 5",
+      "summary": "chance the output violates spec. Reachability Q-Function s, o,"
+    },
+    {
+      "section": "110",
+      "heading": "PDF p. 5: 4.2. Option-Conditioned World Model (997ef224efe8a8fc:p5:110:e7f41db1bcf8)",
+      "pdf_page": 5,
+      "printed_page": "not detected; PDF p. 5",
+      "summary": "e φ φr"
+    },
+    {
+      "section": "111",
+      "heading": "PDF p. 5: 4.2. Option-Conditioned World Model (997ef224efe8a8fc:p5:111:94e9f2d150cf)",
+      "pdf_page": 5,
+      "printed_page": "not detected; PDF p. 5",
+      "summary": "chance the remaining work stays attainable ? Sampler õ ~ p(o) the inputs the task can bring"
+    },
+    {
+      "section": "112",
+      "heading": "PDF p. 5: 4.2. Option-Conditioned World Model (997ef224efe8a8fc:p5:112:301ff90d3830)",
+      "pdf_page": 5,
+      "printed_page": "not detected; PDF p. 5",
+      "summary": "V(e) = mean Σ v over N rollouts"
+    },
+    {
+      "section": "113",
+      "heading": "PDF p. 5: 4.2. Option-Conditioned World Model (997ef224efe8a8fc:p5:113:7d41f9a0386e)",
+      "pdf_page": 5,
+      "printed_page": "not detected; PDF p. 5",
+      "summary": "2 imagine ? sampled inputs v: violation chance"
+    },
+    {
+      "section": "114",
+      "heading": "PDF p. 5: 4.2. Option-Conditioned World Model (997ef224efe8a8fc:p5:114:678f24b5e41c)",
+      "pdf_page": 5,
+      "printed_page": "not detected; PDF p. 5",
+      "summary": "φ's pick"
+    },
+    {
+      "section": "115",
+      "heading": "PDF p. 5: 4.2. Option-Conditioned World Model (997ef224efe8a8fc:p5:115:15c57868e6c0)",
+      "pdf_page": 5,
+      "printed_page": "not detected; PDF p. 5",
+      "summary": "choices offered and left"
+    },
+    {
+      "section": "116",
+      "heading": "PDF p. 5: 4.2. Option-Conditioned World Model (997ef224efe8a8fc:p5:116:32774573ef7e)",
+      "pdf_page": 5,
+      "printed_page": "not detected; PDF p. 5",
+      "summary": "Figure 3.FleetAlign’s Monte Carlo Handover Rollout.For the"
+    },
+    {
+      "section": "117",
+      "heading": "PDF p. 5: 4.2. Option-Conditioned World Model (997ef224efe8a8fc:p5:117:3655ca2a59dd)",
+      "pdf_page": 5,
+      "printed_page": "not detected; PDF p. 5",
+      "summary": "acting agentA 2, candidate choices are compared acrossNsam-"
+    },
+    {
+      "section": "118",
+      "heading": "PDF p. 5: 4.2. Option-Conditioned World Model (997ef224efe8a8fc:p5:118:0b8be5adb3c6)",
+      "pdf_page": 5,
+      "printed_page": "not detected; PDF p. 5",
+      "summary": "pled continuations. The Reachability Q-Functionφselects imag-"
+    },
+    {
+      "section": "119",
+      "heading": "PDF p. 5: 4.2. Option-Conditioned World Model (997ef224efe8a8fc:p5:119:e5155532c3cc)",
+      "pdf_page": 5,
+      "printed_page": "not detected; PDF p. 5",
+      "summary": "ined downstream choices, while the Option-Conditioned World"
+    },
+    {
+      "section": "120",
+      "heading": "PDF p. 5: 4.2. Option-Conditioned World Model (997ef224efe8a8fc:p5:120:925e91046203)",
+      "pdf_page": 5,
+      "printed_page": "not detected; PDF p. 5",
+      "summary": "Modelωadvances their states and predicts their violation proba-"
+    },
+    {
+      "section": "121",
+      "heading": "PDF p. 5: 4.2. Option-Conditioned World Model (997ef224efe8a8fc:p5:121:ff161dbc6fd8)",
+      "pdf_page": 5,
+      "printed_page": "not detected; PDF p. 5",
+      "summary": "bilitiesv. The summed scoreVguides a replan recommendation. Values and outcomes are illustrative."
+    },
+    {
+      "section": "122",
+      "heading": "PDF p. 5: 4.2. Option-Conditioned World Model (997ef224efe8a8fc:p5:122:fe2b616ca319)",
+      "pdf_page": 5,
+      "printed_page": "not detected; PDF p. 5",
+      "summary": "wherewis the probability of the split branch and ̄s b,Σ b"
+    },
+    {
+      "section": "123",
+      "heading": "PDF p. 5: 4.2. Option-Conditioned World Model (997ef224efe8a8fc:p5:123:a5df2c1612cb)",
+      "pdf_page": 5,
+      "printed_page": "not detected; PDF p. 5",
+      "summary": "are each branch’s mean and diagonal covariance matrix. We fit on recorded executor outcomes, the evaluator’s true next states ′ serving as the target alone; since each record’s branchbis observed, the split chance and the violation prob- ability are fitted by cross-entropy and each branch’s Gaus- sian by its negative log-likelihood on that branch’s records:"
+    },
+    {
+      "section": "124",
+      "heading": "PDF p. 5: 4.2. Option-Conditioned World Model (997ef224efe8a8fc:p5:124:fa298df4bfcd)",
+      "pdf_page": 5,
+      "printed_page": "not detected; PDF p. 5",
+      "summary": "Lω = 1"
+    },
+    {
+      "section": "125",
+      "heading": "PDF p. 5: 4.2. Option-Conditioned World Model (997ef224efe8a8fc:p5:125:5a3739fc38bf)",
+      "pdf_page": 5,
+      "printed_page": "not detected; PDF p. 5",
+      "summary": "|D|"
+    },
+    {
+      "section": "126",
+      "heading": "PDF p. 5: 4.2. Option-Conditioned World Model (997ef224efe8a8fc:p5:126:e95141861fed)",
+      "pdf_page": 5,
+      "printed_page": "not detected; PDF p. 5",
+      "summary": "∑︂"
+    },
+    {
+      "section": "127",
+      "heading": "PDF p. 5: 4.2. Option-Conditioned World Model (997ef224efe8a8fc:p5:127:b4c9b6575e55)",
+      "pdf_page": 5,
+      "printed_page": "not detected; PDF p. 5",
+      "summary": "(s,o,e,s′)∈D"
+    },
+    {
+      "section": "128",
+      "heading": "PDF p. 5: 4.2. Option-Conditioned World Model (997ef224efe8a8fc:p5:128:2be998bf82b3)",
+      "pdf_page": 5,
+      "printed_page": "not detected; PDF p. 5",
+      "summary": "[︂ BCE(w, b) + BCE (︁"
+    },
+    {
+      "section": "129",
+      "heading": "PDF p. 5: 4.2. Option-Conditioned World Model (997ef224efe8a8fc:p5:129:7ab65d8170ca)",
+      "pdf_page": 5,
+      "printed_page": "not detected; PDF p. 5",
+      "summary": "vr,1−χ spec"
+    },
+    {
+      "section": "130",
+      "heading": "PDF p. 5: 4.2. Option-Conditioned World Model (997ef224efe8a8fc:p5:130:57f66af6101d)",
+      "pdf_page": 5,
+      "printed_page": "not detected; PDF p. 5",
+      "summary": "r (s′) )︁"
+    },
+    {
+      "section": "131",
+      "heading": "PDF p. 5: 4.2. Option-Conditioned World Model (997ef224efe8a8fc:p5:131:be36f849f101)",
+      "pdf_page": 5,
+      "printed_page": "not detected; PDF p. 5",
+      "summary": "−logN(s ′; ̄sb,Σ b)"
+    },
+    {
+      "section": "132",
+      "heading": "PDF p. 5: 4.2. Option-Conditioned World Model (997ef224efe8a8fc:p5:132:522a7d03a5d6)",
+      "pdf_page": 5,
+      "printed_page": "not detected; PDF p. 5",
+      "summary": "]︂ . (6) Here,Dcontains the transitions recorded on data seeds (Ap- pendix B.3)."
+    },
+    {
+      "section": "133",
+      "heading": "PDF p. 5: 4.2. Option-Conditioned World Model (997ef224efe8a8fc:p5:133:beebce322359)",
+      "pdf_page": 5,
+      "printed_page": "not detected; PDF p. 5",
+      "summary": "Within the rollout, imagined states are drawn fromω,"
+    },
+    {
+      "section": "134",
+      "heading": "PDF p. 5: 4.2. Option-Conditioned World Model (997ef224efe8a8fc:p5:134:a6a5ddbad0b0)",
+      "pdf_page": 5,
+      "printed_page": "not detected; PDF p. 5",
+      "summary": "so that execution error carries into later turns; the nominal updates⊕ecan stand in where a task’s execution error is small or corrects itself, which a variant tests. This predicts each output’s own violation, but does not establish whether subsequent agents can complete their work."
+    },
+    {
+      "section": "135",
+      "heading": "PDF p. 5: 4.3. Reachability Q-Function (997ef224efe8a8fc:p5:135:26c4ebdb7634)",
+      "pdf_page": 5,
+      "printed_page": "not detected; PDF p. 5",
+      "summary": "4.3. Reachability Q-Function"
+    },
+    {
+      "section": "136",
+      "heading": "PDF p. 5: 4.3. Reachability Q-Function (997ef224efe8a8fc:p5:136:de51c1403255)",
+      "pdf_page": 5,
+      "printed_page": "not detected; PDF p. 5",
+      "summary": "The Reachability Q-Functionφestimates the chance that"
+    },
+    {
+      "section": "137",
+      "heading": "PDF p. 5: 4.3. Reachability Q-Function (997ef224efe8a8fc:p5:137:97c0e522810b)",
+      "pdf_page": 5,
+      "printed_page": "not detected; PDF p. 5",
+      "summary": "a choice leaves all of the acting role’s remaining work at-"
+    },
+    {
+      "section": "138",
+      "heading": "PDF p. 5: 4.3. Reachability Q-Function (997ef224efe8a8fc:p5:138:663ed26e7e69)",
+      "pdf_page": 5,
+      "printed_page": "not detected; PDF p. 5",
+      "summary": "tainable, beyond the violationωpredicts. We learn it from"
+    },
+    {
+      "section": "139",
+      "heading": "PDF p. 5: 4.3. Reachability Q-Function (997ef224efe8a8fc:p5:139:c066881250dd)",
+      "pdf_page": 5,
+      "printed_page": "not detected; PDF p. 5",
+      "summary": "the task’s attainabilityα r(s, o, e)∈ {0,1}, the viability of"
+    },
+    {
+      "section": "140",
+      "heading": "PDF p. 5: 4.3. Reachability Q-Function (997ef224efe8a8fc:p5:140:d6da5a4359bd)",
+      "pdf_page": 5,
+      "printed_page": "not detected; PDF p. 5",
+      "summary": "Section 3.2 as a label: 1 where, under exact execution, the role’s current and later inputs can all be completed to pass its viability test. It is computed from each training episode’s"
+    },
+    {
+      "section": "141",
+      "heading": "PDF p. 5: 4.3. Reachability Q-Function (997ef224efe8a8fc:p5:141:d8e366a3cf09)",
+      "pdf_page": 5,
+      "printed_page": "not detected; PDF p. 5",
+      "summary": "actual inputs, on recorded states and on statesωpredicts for"
+    },
+    {
+      "section": "142",
+      "heading": "PDF p. 5: 4.3. Reachability Q-Function (997ef224efe8a8fc:p5:142:a32e64898081)",
+      "pdf_page": 5,
+      "printed_page": "not detected; PDF p. 5",
+      "summary": "the same decisions, at points where some offered option can complete the current input. Future inputs are used to assign labels, but are excluded from the predictor’s inputs."
+    },
+    {
+      "section": "143",
+      "heading": "PDF p. 5: 4.3. Reachability Q-Function (997ef224efe8a8fc:p5:143:8560cbcb60d0)",
+      "pdf_page": 5,
+      "printed_page": "not detected; PDF p. 5",
+      "summary": "Conditioned only on the state, input, and option,φeval-"
+    },
+    {
+      "section": "144",
+      "heading": "PDF p. 5: 4.3. Reachability Q-Function (997ef224efe8a8fc:p5:144:ddf3b0065230)",
+      "pdf_page": 5,
+      "printed_page": "not detected; PDF p. 5",
+      "summary": "uates states predicted byωwithin rollouts and outputs one"
+    },
+    {
+      "section": "145",
+      "heading": "PDF p. 5: 4.3. Reachability Q-Function (997ef224efe8a8fc:p5:145:4847c1958bed)",
+      "pdf_page": 5,
+      "printed_page": "not detected; PDF p. 5",
+      "summary": "logitl r(s, o, e)and the chance"
+    },
+    {
+      "section": "146",
+      "heading": "PDF p. 5: 4.3. Reachability Q-Function (997ef224efe8a8fc:p5:146:f98931a012af)",
+      "pdf_page": 5,
+      "printed_page": "not detected; PDF p. 5",
+      "summary": "φr(s, o, e) =σ"
+    },
+    {
+      "section": "147",
+      "heading": "PDF p. 5: 4.3. Reachability Q-Function (997ef224efe8a8fc:p5:147:478ea8233117)",
+      "pdf_page": 5,
+      "printed_page": "not detected; PDF p. 5",
+      "summary": "(︁ lr(s, o, e) )︁ ≈Pr [︁"
+    },
+    {
+      "section": "148",
+      "heading": "PDF p. 5: 4.3. Reachability Q-Function (997ef224efe8a8fc:p5:148:fc7b12f9f354)",
+      "pdf_page": 5,
+      "printed_page": "not detected; PDF p. 5",
+      "summary": "αr(s, o, e) = 1|s, o, e"
+    },
+    {
+      "section": "149",
+      "heading": "PDF p. 5: 4.3. Reachability Q-Function (997ef224efe8a8fc:p5:149:f3ada345bc1b)",
+      "pdf_page": 5,
+      "printed_page": "not detected; PDF p. 5",
+      "summary": "]︁ . (7) For each training pointq, letE q contain the offered options with determinate labels,E +"
+    },
+    {
+      "section": "150",
+      "heading": "PDF p. 5: 4.3. Reachability Q-Function (997ef224efe8a8fc:p5:150:813adf919e04)",
+      "pdf_page": 5,
+      "printed_page": "not detected; PDF p. 5",
+      "summary": "q those withα r = 1; we mini-"
+    },
+    {
+      "section": "151",
+      "heading": "PDF p. 5: 4.3. Reachability Q-Function (997ef224efe8a8fc:p5:151:23d5abd1112d)",
+      "pdf_page": 5,
+      "printed_page": "not detected; PDF p. 5",
+      "summary": "mize"
+    },
+    {
+      "section": "152",
+      "heading": "PDF p. 5: 4.3. Reachability Q-Function (997ef224efe8a8fc:p5:152:e603d1c6a2b5)",
+      "pdf_page": 5,
+      "printed_page": "not detected; PDF p. 5",
+      "summary": "Lφ = 1"
+    },
+    {
+      "section": "153",
+      "heading": "PDF p. 5: 4.3. Reachability Q-Function (997ef224efe8a8fc:p5:153:5a3739fc38bf)",
+      "pdf_page": 5,
+      "printed_page": "not detected; PDF p. 5",
+      "summary": "|D|"
+    },
+    {
+      "section": "154",
+      "heading": "PDF p. 5: 4.3. Reachability Q-Function (997ef224efe8a8fc:p5:154:e95141861fed)",
+      "pdf_page": 5,
+      "printed_page": "not detected; PDF p. 5",
+      "summary": "∑︂"
+    },
+    {
+      "section": "155",
+      "heading": "PDF p. 5: 4.3. Reachability Q-Function (997ef224efe8a8fc:p5:155:91fbff07ddba)",
+      "pdf_page": 5,
+      "printed_page": "not detected; PDF p. 5",
+      "summary": "q∈D"
+    },
+    {
+      "section": "156",
+      "heading": "PDF p. 5: 4.3. Reachability Q-Function (997ef224efe8a8fc:p5:156:ed218546a39f)",
+      "pdf_page": 5,
+      "printed_page": "not detected; PDF p. 5",
+      "summary": "[︂ 1 |Eq|"
+    },
+    {
+      "section": "157",
+      "heading": "PDF p. 5: 4.3. Reachability Q-Function (997ef224efe8a8fc:p5:157:e95141861fed)",
+      "pdf_page": 5,
+      "printed_page": "not detected; PDF p. 5",
+      "summary": "∑︂"
+    },
+    {
+      "section": "158",
+      "heading": "PDF p. 5: 4.3. Reachability Q-Function (997ef224efe8a8fc:p5:158:d787e672538b)",
+      "pdf_page": 5,
+      "printed_page": "not detected; PDF p. 5",
+      "summary": "e∈Eq"
+    },
+    {
+      "section": "159",
+      "heading": "PDF p. 5: 4.3. Reachability Q-Function (997ef224efe8a8fc:p5:159:045c3d78d33d)",
+      "pdf_page": 5,
+      "printed_page": "not detected; PDF p. 5",
+      "summary": "BCE (︁"
+    },
+    {
+      "section": "160",
+      "heading": "PDF p. 5: 4.3. Reachability Q-Function (997ef224efe8a8fc:p5:160:148ccc904d26)",
+      "pdf_page": 5,
+      "printed_page": "not detected; PDF p. 5",
+      "summary": "φqe, αqe"
+    },
+    {
+      "section": "161",
+      "heading": "PDF p. 5: 4.3. Reachability Q-Function (997ef224efe8a8fc:p5:161:d3a9daeff393)",
+      "pdf_page": 5,
+      "printed_page": "not detected; PDF p. 5",
+      "summary": ")︁ −1[E +"
+    },
+    {
+      "section": "162",
+      "heading": "PDF p. 5: 4.3. Reachability Q-Function (997ef224efe8a8fc:p5:162:98b4d73fa3fd)",
+      "pdf_page": 5,
+      "printed_page": "not detected; PDF p. 5",
+      "summary": "q ̸=∅] log"
+    },
+    {
+      "section": "163",
+      "heading": "PDF p. 5: 4.3. Reachability Q-Function (997ef224efe8a8fc:p5:163:6eebfc3d2bf0)",
+      "pdf_page": 5,
+      "printed_page": "not detected; PDF p. 5",
+      "summary": "∑︁"
+    },
+    {
+      "section": "164",
+      "heading": "PDF p. 5: 4.3. Reachability Q-Function (997ef224efe8a8fc:p5:164:722383598b89)",
+      "pdf_page": 5,
+      "printed_page": "not detected; PDF p. 5",
+      "summary": "e∈E +"
+    },
+    {
+      "section": "165",
+      "heading": "PDF p. 5: 4.3. Reachability Q-Function (997ef224efe8a8fc:p5:165:701cd70454f7)",
+      "pdf_page": 5,
+      "printed_page": "not detected; PDF p. 5",
+      "summary": "q elqe"
+    },
+    {
+      "section": "166",
+      "heading": "PDF p. 5: 4.3. Reachability Q-Function (997ef224efe8a8fc:p5:166:6eebfc3d2bf0)",
+      "pdf_page": 5,
+      "printed_page": "not detected; PDF p. 5",
+      "summary": "∑︁"
+    },
+    {
+      "section": "167",
+      "heading": "PDF p. 5: 4.3. Reachability Q-Function (997ef224efe8a8fc:p5:167:6eeb5276bfd7)",
+      "pdf_page": 5,
+      "printed_page": "not detected; PDF p. 5",
+      "summary": "e∈Eq elqe"
+    },
+    {
+      "section": "168",
+      "heading": "PDF p. 5: 4.3. Reachability Q-Function (997ef224efe8a8fc:p5:168:5bf5744ec252)",
+      "pdf_page": 5,
+      "printed_page": "not detected; PDF p. 5",
+      "summary": "]︂ , (8) whereDcontains points with at least one labeled option. The first term fits the attainability chance, and the second increases the softmax mass assigned to attainable options at each point."
+    },
+    {
+      "section": "169",
+      "heading": "PDF p. 5: 4.3. Reachability Q-Function (997ef224efe8a8fc:p5:169:c38443fe7026)",
+      "pdf_page": 5,
+      "printed_page": "not detected; PDF p. 5",
+      "summary": "The same chanceφ r ranks current candidates, selects"
+    },
+    {
+      "section": "170",
+      "heading": "PDF p. 5: 4.3. Reachability Q-Function (997ef224efe8a8fc:p5:170:5a6450ca22a5)",
+      "pdf_page": 5,
+      "printed_page": "not detected; PDF p. 5",
+      "summary": "subsequent choices within imagined continuations, and routes the decision. However, when no option is likely to"
+    },
+    {
+      "section": "171",
+      "heading": "PDF p. 5: 4.3. Reachability Q-Function (997ef224efe8a8fc:p5:171:b89b68f28ef3)",
+      "pdf_page": 5,
+      "printed_page": "not detected; PDF p. 5",
+      "summary": "keep all of the work attainable,φmay poorly distinguish"
+    },
+    {
+      "section": "172",
+      "heading": "PDF p. 5: 4.3. Reachability Q-Function (997ef224efe8a8fc:p5:172:91f95faa2500)",
+      "pdf_page": 5,
+      "printed_page": "not detected; PDF p. 5",
+      "summary": "among them."
+    },
+    {
+      "section": "173",
+      "heading": "PDF p. 5: 4.4. Monte Carlo Handover Rollout (997ef224efe8a8fc:p5:173:2757d7179247)",
+      "pdf_page": 5,
+      "printed_page": "not detected; PDF p. 5",
+      "summary": "4.4. Monte Carlo Handover Rollout"
+    },
+    {
+      "section": "174",
+      "heading": "PDF p. 5: 4.4. Monte Carlo Handover Rollout (997ef224efe8a8fc:p5:174:2ebe2ed436e1)",
+      "pdf_page": 5,
+      "printed_page": "not detected; PDF p. 5",
+      "summary": "Whenφalone cannot separate useful alternatives, the"
+    },
+    {
+      "section": "175",
+      "heading": "PDF p. 5: 4.4. Monte Carlo Handover Rollout (997ef224efe8a8fc:p5:175:958a29ef0341)",
+      "pdf_page": 5,
+      "printed_page": "not detected; PDF p. 5",
+      "summary": "Monte Carlo Handover Rollout compares their predicted vi- olations over possible future work. Withˆsthe estimated present state, it retains the agent’s original choicee ◦ and"
+    },
+    {
+      "section": "176",
+      "heading": "PDF p. 5: 4.4. Monte Carlo Handover Rollout (997ef224efe8a8fc:p5:176:8a64efca2f69)",
+      "pdf_page": 5,
+      "printed_page": "not detected; PDF p. 5",
+      "summary": "thek r options ranked highest byφ r, withk r set per role"
+    },
+    {
+      "section": "177",
+      "heading": "PDF p. 5: 4.4. Monte Carlo Handover Rollout (997ef224efe8a8fc:p5:177:65875c6ca91b)",
+      "pdf_page": 5,
+      "printed_page": "not detected; PDF p. 5",
+      "summary": "and potentially including all offered options:"
+    },
+    {
+      "section": "178",
+      "heading": "PDF p. 5: 4.4. Monte Carlo Handover Rollout (997ef224efe8a8fc:p5:178:af49bfdd4840)",
+      "pdf_page": 5,
+      "printed_page": "not detected; PDF p. 5",
+      "summary": "Kr(ˆs, o) = TopKe∈η(ˆs,o)φr(ˆs, o, e)∪ {e◦}."
+    },
+    {
+      "section": "179",
+      "heading": "PDF p. 5: 4.4. Monte Carlo Handover Rollout (997ef224efe8a8fc:p5:179:42592dd2c78d)",
+      "pdf_page": 5,
+      "printed_page": "not detected; PDF p. 5",
+      "summary": "For each candidate, the rollout samplesNscenarios, se- quences of the role’s remaining inputs ̃o 1, ̃o2, . . .∼p(o), without accessing the episode’s actual future inputs. At each imagined turnj, the task offers its options for"
+    },
+    {
+      "section": "180",
+      "heading": "PDF p. 5: 4.4. Monte Carlo Handover Rollout (997ef224efe8a8fc:p5:180:c545731698e9)",
+      "pdf_page": 5,
+      "printed_page": "not detected; PDF p. 5",
+      "summary": "the sampled input,φ r selects one, and the next imagined"
+    },
+    {
+      "section": "181",
+      "heading": "PDF p. 5: 4.4. Monte Carlo Handover Rollout (997ef224efe8a8fc:p5:181:97c4f1673ba4)",
+      "pdf_page": 5,
+      "printed_page": "not detected; PDF p. 5",
+      "summary": "state is drawn fromω:"
+    },
+    {
+      "section": "182",
+      "heading": "PDF p. 5: 4.4. Monte Carlo Handover Rollout (997ef224efe8a8fc:p5:182:e0c18fe8ca8a)",
+      "pdf_page": 5,
+      "printed_page": "not detected; PDF p. 5",
+      "summary": "ˆsn"
+    },
+    {
+      "section": "183",
+      "heading": "PDF p. 5: 4.4. Monte Carlo Handover Rollout (997ef224efe8a8fc:p5:183:7c29a9531429)",
+      "pdf_page": 5,
+      "printed_page": "not detected; PDF p. 5",
+      "summary": "1 ∼ω r(· |ˆs, o, e),"
+    },
+    {
+      "section": "184",
+      "heading": "PDF p. 5: 4.4. Monte Carlo Handover Rollout (997ef224efe8a8fc:p5:184:69ca8baecb9e)",
+      "pdf_page": 5,
+      "printed_page": "not detected; PDF p. 5",
+      "summary": "̃en"
+    },
+    {
+      "section": "185",
+      "heading": "PDF p. 5: 4.4. Monte Carlo Handover Rollout (997ef224efe8a8fc:p5:185:e901262567b8)",
+      "pdf_page": 5,
+      "printed_page": "not detected; PDF p. 5",
+      "summary": "j = arg max"
+    },
+    {
+      "section": "186",
+      "heading": "PDF p. 5: 4.4. Monte Carlo Handover Rollout (997ef224efe8a8fc:p5:186:7b3433d42161)",
+      "pdf_page": 5,
+      "printed_page": "not detected; PDF p. 5",
+      "summary": "e′∈η(ˆsn"
+    },
+    {
+      "section": "187",
+      "heading": "PDF p. 5: 4.4. Monte Carlo Handover Rollout (997ef224efe8a8fc:p5:187:a38d0d575e0d)",
+      "pdf_page": 5,
+      "printed_page": "not detected; PDF p. 5",
+      "summary": "j , ̃on j )"
+    },
+    {
+      "section": "188",
+      "heading": "PDF p. 5: 4.4. Monte Carlo Handover Rollout (997ef224efe8a8fc:p5:188:8db490f98005)",
+      "pdf_page": 5,
+      "printed_page": "not detected; PDF p. 5",
+      "summary": "φr(ˆsn"
+    },
+    {
+      "section": "189",
+      "heading": "PDF p. 5: 4.4. Monte Carlo Handover Rollout (997ef224efe8a8fc:p5:189:78d51dbf4002)",
+      "pdf_page": 5,
+      "printed_page": "not detected; PDF p. 5",
+      "summary": "j , ̃on j , e′), ˆsn"
+    },
+    {
+      "section": "190",
+      "heading": "PDF p. 5: 4.4. Monte Carlo Handover Rollout (997ef224efe8a8fc:p5:190:0907e7f75049)",
+      "pdf_page": 5,
+      "printed_page": "not detected; PDF p. 5",
+      "summary": "j+1 ∼ω r(· |ˆsn"
+    },
+    {
+      "section": "191",
+      "heading": "PDF p. 5: 4.4. Monte Carlo Handover Rollout (997ef224efe8a8fc:p5:191:83e828571d27)",
+      "pdf_page": 5,
+      "printed_page": "not detected; PDF p. 5",
+      "summary": "j , ̃on j , ̃en j ). Here,ˆsis inferred from available images by an observation model or, without images, reconstructed from the received"
+    },
+    {
+      "section": "192",
+      "heading": "PDF p. 6: 4.4. Monte Carlo Handover Rollout (997ef224efe8a8fc:p6:192:a88f2e7d5c5a)",
+      "pdf_page": 6,
+      "printed_page": "not detected; PDF p. 6",
+      "summary": "Table 2.Main comparison on Logistics Fulfillment.Packing CGF, stacking CGF, and TFD at 2, 6, and 10 levels. Entries show mean±"
+    },
+    {
+      "section": "193",
+      "heading": "PDF p. 6: 4.4. Monte Carlo Handover Rollout (997ef224efe8a8fc:p6:193:b382f04d06a6)",
+      "pdf_page": 6,
+      "printed_page": "not detected; PDF p. 6",
+      "summary": "standard deviation over five test episodes; bold and blue mark the lowest mean and yellow the second lowest, including ties. Number of Handovers Small (71) Medium (215) Large (359) Group Method CGF pack↓CGF stack↓TFD↓CGF pack↓CGF stack↓TFD↓CGF pack↓CGF stack↓TFD↓"
+    },
+    {
+      "section": "194",
+      "heading": "PDF p. 6: 4.4. Monte Carlo Handover Rollout (997ef224efe8a8fc:p6:194:074877f7b265)",
+      "pdf_page": 6,
+      "printed_page": "not detected; PDF p. 6",
+      "summary": "No interventionVanilla Handover 0.897±0.0290.275±0.1220.417±0.1270.911±0.0100.517±0.2320.467±0.1770.912±0.0120.695±0.1580.607±0.165"
+    },
+    {
+      "section": "195",
+      "heading": "PDF p. 6: 4.4. Monte Carlo Handover Rollout (997ef224efe8a8fc:p6:195:0a7e9594c0d6)",
+      "pdf_page": 6,
+      "printed_page": "not detected; PDF p. 6",
+      "summary": "Geometric Algorithm0.887±0.0210.225±0.2000.314±0.1860.873±0.0150.392±0.2210.401±0.1800.862±0.0120.590±0.1650.559±0.178"
+    },
+    {
+      "section": "196",
+      "heading": "PDF p. 6: 4.4. Monte Carlo Handover Rollout (997ef224efe8a8fc:p6:196:0fae05716cbe)",
+      "pdf_page": 6,
+      "printed_page": "not detected; PDF p. 6",
+      "summary": "Intervention"
+    },
+    {
+      "section": "197",
+      "heading": "PDF p. 6: 4.4. Monte Carlo Handover Rollout (997ef224efe8a8fc:p6:197:5d6cc129a25c)",
+      "pdf_page": 6,
+      "printed_page": "not detected; PDF p. 6",
+      "summary": "Success Detector 0.897±0.0290.175±0.1270.354±0.0950.912±0.0060.375±0.1390.346±0.0430.912±0.0100.560±0.1590.440±0.103"
+    },
+    {
+      "section": "198",
+      "heading": "PDF p. 6: 4.4. Monte Carlo Handover Rollout (997ef224efe8a8fc:p6:198:6a89a97a2724)",
+      "pdf_page": 6,
+      "printed_page": "not detected; PDF p. 6",
+      "summary": "Runtime Monitor 0.891±0.0300.175±0.1870.340±0.1370.896±0.0250.425±0.2630.428±0.1560.899±0.0270.640±0.1590.525±0.158"
+    },
+    {
+      "section": "199",
+      "heading": "PDF p. 6: 4.4. Monte Carlo Handover Rollout (997ef224efe8a8fc:p6:199:35ae08e5f679)",
+      "pdf_page": 6,
+      "printed_page": "not detected; PDF p. 6",
+      "summary": "Predictive Verifier 0.912±0.019 0.100±0.1460.155±0.0970.908±0.0140.325±0.2150.312±0.1130.911±0.0110.495±0.2160.471±0.144"
+    },
+    {
+      "section": "200",
+      "heading": "PDF p. 6: 4.4. Monte Carlo Handover Rollout (997ef224efe8a8fc:p6:200:7cdfcbfa5aeb)",
+      "pdf_page": 6,
+      "printed_page": "not detected; PDF p. 6",
+      "summary": "FleetAlign 0.816±0.0350.125±0.1120.210±0.1320.775±0.0470.250±0.2170.166±0.1060.774±0.0340.425±0.2400.295±0.167"
+    },
+    {
+      "section": "201",
+      "heading": "PDF p. 6: 4.4. Monte Carlo Handover Rollout (997ef224efe8a8fc:p6:201:63d9219a6006)",
+      "pdf_page": 6,
+      "printed_page": "not detected; PDF p. 6",
+      "summary": "1 2 3 4 5 6 7 8"
+    },
+    {
+      "section": "202",
+      "heading": "PDF p. 6: 4.4. Monte Carlo Handover Rollout (997ef224efe8a8fc:p6:202:065b3ae8a72c)",
+      "pdf_page": 6,
+      "printed_page": "not detected; PDF p. 6",
+      "summary": "Packer Handover in a Tote 0.00 0.25 0.50 0.75CGF (a) CGF on Packing"
+    },
+    {
+      "section": "203",
+      "heading": "PDF p. 6: 4.4. Monte Carlo Handover Rollout (997ef224efe8a8fc:p6:203:1ae5a02d338e)",
+      "pdf_page": 6,
+      "printed_page": "not detected; PDF p. 6",
+      "summary": "1 8 16 24 32 40"
+    },
+    {
+      "section": "204",
+      "heading": "PDF p. 6: 4.4. Monte Carlo Handover Rollout (997ef224efe8a8fc:p6:204:151e97a300e8)",
+      "pdf_page": 6,
+      "printed_page": "not detected; PDF p. 6",
+      "summary": "Stacker Handover 0.0 0.2 0.4 0.6CGF (b) CGF on Stacking"
+    },
+    {
+      "section": "205",
+      "heading": "PDF p. 6: 4.4. Monte Carlo Handover Rollout (997ef224efe8a8fc:p6:205:1ae5a02d338e)",
+      "pdf_page": 6,
+      "printed_page": "not detected; PDF p. 6",
+      "summary": "1 8 16 24 32 40"
+    },
+    {
+      "section": "206",
+      "heading": "PDF p. 6: 4.4. Monte Carlo Handover Rollout (997ef224efe8a8fc:p6:206:3328cf659082)",
+      "pdf_page": 6,
+      "printed_page": "not detected; PDF p. 6",
+      "summary": "Totes Placed 0.0 0.2 0.4 0.6TFD (c) Task Failure Degree VH GA SD RM PV FleetAlign Detected Warned Accepted 0 100 200 300Count per episode (d) Interventions SD RM PV FleetAlign"
+    },
+    {
+      "section": "207",
+      "heading": "PDF p. 6: 4.4. Monte Carlo Handover Rollout (997ef224efe8a8fc:p6:207:9810f56c58c6)",
+      "pdf_page": 6,
+      "printed_page": "not detected; PDF p. 6",
+      "summary": "Figure 4.Handover errors and interventions in Logistics Fulfillment.(a–b) Running-mean CGF along packing handovers within a tote"
+    },
+    {
+      "section": "208",
+      "heading": "PDF p. 6: 4.4. Monte Carlo Handover Rollout (997ef224efe8a8fc:p6:208:e4b8dd00e37c)",
+      "pdf_page": 6,
+      "printed_page": "not detected; PDF p. 6",
+      "summary": "and stacking handovers across the pallet. (c) Cumulative contributions to final TFD, normalized by the total number of target totes. (d) Requested (Detected), admitted (Warned), and accepted interventions. Curves and bars show means over five test episodes at the largest scale; error bars in (d) show standard deviations."
+    },
+    {
+      "section": "209",
+      "heading": "PDF p. 6: 4.4. Monte Carlo Handover Rollout (997ef224efe8a8fc:p6:209:acff5286840d)",
+      "pdf_page": 6,
+      "printed_page": "not detected; PDF p. 6",
+      "summary": "inputs and the choices executed so far.ω’s violation proba-"
+    },
+    {
+      "section": "210",
+      "heading": "PDF p. 6: 4.4. Monte Carlo Handover Rollout (997ef224efe8a8fc:p6:210:a6064be4edcd)",
+      "pdf_page": 6,
+      "printed_page": "not detected; PDF p. 6",
+      "summary": "bility charges the candidate and each subsequent imagined choice:"
+    },
+    {
+      "section": "211",
+      "heading": "PDF p. 6: 4.4. Monte Carlo Handover Rollout (997ef224efe8a8fc:p6:211:6b2684e16d64)",
+      "pdf_page": 6,
+      "printed_page": "not detected; PDF p. 6",
+      "summary": "V(e) = 1"
+    },
+    {
+      "section": "212",
+      "heading": "PDF p. 6: 4.4. Monte Carlo Handover Rollout (997ef224efe8a8fc:p6:212:8ce86a6ae65d)",
+      "pdf_page": 6,
+      "printed_page": "not detected; PDF p. 6",
+      "summary": "N"
+    },
+    {
+      "section": "213",
+      "heading": "PDF p. 6: 4.4. Monte Carlo Handover Rollout (997ef224efe8a8fc:p6:213:48124ec6edb6)",
+      "pdf_page": 6,
+      "printed_page": "not detected; PDF p. 6",
+      "summary": "N∑︂"
+    },
+    {
+      "section": "214",
+      "heading": "PDF p. 6: 4.4. Monte Carlo Handover Rollout (997ef224efe8a8fc:p6:214:a269f7e0d4a2)",
+      "pdf_page": 6,
+      "printed_page": "not detected; PDF p. 6",
+      "summary": "n=1"
+    },
+    {
+      "section": "215",
+      "heading": "PDF p. 6: 4.4. Monte Carlo Handover Rollout (997ef224efe8a8fc:p6:215:3c7b693b9612)",
+      "pdf_page": 6,
+      "printed_page": "not detected; PDF p. 6",
+      "summary": "[︂ vr(ˆs, o, e) +"
+    },
+    {
+      "section": "216",
+      "heading": "PDF p. 6: 4.4. Monte Carlo Handover Rollout (997ef224efe8a8fc:p6:216:643a0c160cd3)",
+      "pdf_page": 6,
+      "printed_page": "not detected; PDF p. 6",
+      "summary": "Tn∑︂"
+    },
+    {
+      "section": "217",
+      "heading": "PDF p. 6: 4.4. Monte Carlo Handover Rollout (997ef224efe8a8fc:p6:217:b2783091a3e9)",
+      "pdf_page": 6,
+      "printed_page": "not detected; PDF p. 6",
+      "summary": "j=1"
+    },
+    {
+      "section": "218",
+      "heading": "PDF p. 6: 4.4. Monte Carlo Handover Rollout (997ef224efe8a8fc:p6:218:483ec4c65f87)",
+      "pdf_page": 6,
+      "printed_page": "not detected; PDF p. 6",
+      "summary": "vr(ˆsn j , ̃on j , ̃en j ) ]︂ .(9) Rollouts cross successive handovers within the acting role"
+    },
+    {
+      "section": "219",
+      "heading": "PDF p. 6: 4.4. Monte Carlo Handover Rollout (997ef224efe8a8fc:p6:219:68a4be494658)",
+      "pdf_page": 6,
+      "printed_page": "not detected; PDF p. 6",
+      "summary": "forT n ≤R r subsequent turns, stopping at the role bound-"
+    },
+    {
+      "section": "220",
+      "heading": "PDF p. 6: 4.4. Monte Carlo Handover Rollout (997ef224efe8a8fc:p6:220:f244e47f34e6)",
+      "pdf_page": 6,
+      "printed_page": "not detected; PDF p. 6",
+      "summary": "ary or an empty option set; depth zero scores only the can- didate’s own outcome."
+    },
+    {
+      "section": "221",
+      "heading": "PDF p. 6: 4.4. Monte Carlo Handover Rollout (997ef224efe8a8fc:p6:221:c1ec4518e1fb)",
+      "pdf_page": 6,
+      "printed_page": "not detected; PDF p. 6",
+      "summary": "Every role with a value is decided alike:φjudges where"
+    },
+    {
+      "section": "222",
+      "heading": "PDF p. 6: 4.4. Monte Carlo Handover Rollout (997ef224efe8a8fc:p6:222:9acbd963a5f8)",
+      "pdf_page": 6,
+      "printed_page": "not detected; PDF p. 6",
+      "summary": "the highest offeredφ r reaches the role’s thresholdτ r, and"
+    },
+    {
+      "section": "223",
+      "heading": "PDF p. 6: 4.4. Monte Carlo Handover Rollout (997ef224efe8a8fc:p6:223:d1cc6f8fe059)",
+      "pdf_page": 6,
+      "printed_page": "not detected; PDF p. 6",
+      "summary": "the rollout judges otherwise. Task-declared fallback cases,"
+    },
+    {
+      "section": "224",
+      "heading": "PDF p. 6: 4.4. Monte Carlo Handover Rollout (997ef224efe8a8fc:p6:224:d8cc07359f08)",
+      "pdf_page": 6,
+      "printed_page": "not detected; PDF p. 6",
+      "summary": "whereφcannot judge, also invoke the rollout. Withoutφ, all"
+    },
+    {
+      "section": "225",
+      "heading": "PDF p. 6: 4.4. Monte Carlo Handover Rollout (997ef224efe8a8fc:p6:225:310bfb694a67)",
+      "pdf_page": 6,
+      "printed_page": "not detected; PDF p. 6",
+      "summary": "offered options are scored at depth zero. The two branches identify"
+    },
+    {
+      "section": "226",
+      "heading": "PDF p. 6: 4.4. Monte Carlo Handover Rollout (997ef224efe8a8fc:p6:226:8730233f0176)",
+      "pdf_page": 6,
+      "printed_page": "not detected; PDF p. 6",
+      "summary": "eφ = arg max"
+    },
+    {
+      "section": "227",
+      "heading": "PDF p. 6: 4.4. Monte Carlo Handover Rollout (997ef224efe8a8fc:p6:227:dbb2dee54e0d)",
+      "pdf_page": 6,
+      "printed_page": "not detected; PDF p. 6",
+      "summary": "e∈η(ˆs,o)"
+    },
+    {
+      "section": "228",
+      "heading": "PDF p. 6: 4.4. Monte Carlo Handover Rollout (997ef224efe8a8fc:p6:228:b9fdada93891)",
+      "pdf_page": 6,
+      "printed_page": "not detected; PDF p. 6",
+      "summary": "φr(ˆs, o, e),"
+    },
+    {
+      "section": "229",
+      "heading": "PDF p. 6: 4.4. Monte Carlo Handover Rollout (997ef224efe8a8fc:p6:229:b2f88e9ee9ba)",
+      "pdf_page": 6,
+      "printed_page": "not detected; PDF p. 6",
+      "summary": "eV = arg min"
+    },
+    {
+      "section": "230",
+      "heading": "PDF p. 6: 4.4. Monte Carlo Handover Rollout (997ef224efe8a8fc:p6:230:f9bbf93056bc)",
+      "pdf_page": 6,
+      "printed_page": "not detected; PDF p. 6",
+      "summary": "e∈Kr(ˆs,o)"
+    },
+    {
+      "section": "231",
+      "heading": "PDF p. 6: 4.4. Monte Carlo Handover Rollout (997ef224efe8a8fc:p6:231:9b0282760d56)",
+      "pdf_page": 6,
+      "printed_page": "not detected; PDF p. 6",
+      "summary": "V(e),"
+    },
+    {
+      "section": "232",
+      "heading": "PDF p. 6: 4.4. Monte Carlo Handover Rollout (997ef224efe8a8fc:p6:232:53bb00746682)",
+      "pdf_page": 6,
+      "printed_page": "not detected; PDF p. 6",
+      "summary": "∆V=V(e ◦)−V(e V )."
+    },
+    {
+      "section": "233",
+      "heading": "PDF p. 6: 4.4. Monte Carlo Handover Rollout (997ef224efe8a8fc:p6:233:6c2d89f668f6)",
+      "pdf_page": 6,
+      "printed_page": "not detected; PDF p. 6",
+      "summary": "(10)"
+    },
+    {
+      "section": "234",
+      "heading": "PDF p. 6: 4.4. Monte Carlo Handover Rollout (997ef224efe8a8fc:p6:234:9216d781fcad)",
+      "pdf_page": 6,
+      "printed_page": "not detected; PDF p. 6",
+      "summary": "The value branch pickse φ, and the rollout branch pickse V"
+    },
+    {
+      "section": "235",
+      "heading": "PDF p. 6: 4.4. Monte Carlo Handover Rollout (997ef224efe8a8fc:p6:235:0afd146ff632)",
+      "pdf_page": 6,
+      "printed_page": "not detected; PDF p. 6",
+      "summary": "only if∆V≥ε r, the role’s replan marginε r ≥0guarding"
+    },
+    {
+      "section": "236",
+      "heading": "PDF p. 6: 4.4. Monte Carlo Handover Rollout (997ef224efe8a8fc:p6:236:614df4581bb2)",
+      "pdf_page": 6,
+      "printed_page": "not detected; PDF p. 6",
+      "summary": "againstω’s noise and, where no value judges, keeping the"
+    },
+    {
+      "section": "237",
+      "heading": "PDF p. 6: 4.4. Monte Carlo Handover Rollout (997ef224efe8a8fc:p6:237:fbdca67a985e)",
+      "pdf_page": 6,
+      "printed_page": "not detected; PDF p. 6",
+      "summary": "agent’s choice unlessωclearly prefers another. A tie keeps"
+    },
+    {
+      "section": "238",
+      "heading": "PDF p. 6: 4.4. Monte Carlo Handover Rollout (997ef224efe8a8fc:p6:238:73c815a4782e)",
+      "pdf_page": 6,
+      "printed_page": "not detected; PDF p. 6",
+      "summary": "e◦, and a replan is requested only where the pick differs from it."
+    },
+    {
+      "section": "239",
+      "heading": "PDF p. 6: 5. Experiments (997ef224efe8a8fc:p6:239:23253e107928)",
+      "pdf_page": 6,
+      "printed_page": "not detected; PDF p. 6",
+      "summary": "5. Experiments We elaborate on the experimental setup, describe the design of each experiment, and analyze its results."
+    },
+    {
+      "section": "240",
+      "heading": "PDF p. 6: 5.1. Experimental Setup (997ef224efe8a8fc:p6:240:7f90fd84f747)",
+      "pdf_page": 6,
+      "printed_page": "not detected; PDF p. 6",
+      "summary": "5.1. Experimental Setup Benchmark.CGF-Bench evaluates error propagation and task achievement in online Embodied Multi-Agent Sys- tems. Its task set is extensible and currently includes Lo- gistics Fulfillment and V oxel Assembly (Appendix A). Tasks.Logistics Fulfillment, built in RoboTwin 2.0 [6], simulates a global logistics facility. Groups of eight packer agents fill totes in parallel, with agents within each group acting sequentially without knowing future items. A stacker agent arranges the filled totes into four pallet columns, link- ing successive packing decisions to downstream stacking"
+    },
+    {
+      "section": "241",
+      "heading": "PDF p. 6: 5.1. Experimental Setup (997ef224efe8a8fc:p6:241:78a5aee378d0)",
+      "pdf_page": 6,
+      "printed_page": "not detected; PDF p. 6",
+      "summary": "(Figure 1, C). The largest scale assigns 320 packer agents"
+    },
+    {
+      "section": "242",
+      "heading": "PDF p. 6: 5.1. Experimental Setup (997ef224efe8a8fc:p6:242:14ccb92376e6)",
+      "pdf_page": 6,
+      "printed_page": "not detected; PDF p. 6",
+      "summary": "and one stacker agent to a target of 40 totes across ten levels. Voxel Assembly, built in MuJoCo and inspired by NASA’s ARMADAS [12], builds a lattice whose drawing is revised and extended during construction. Two teams of a carrier, a placer, and a fastener alternate on the shared structure, and irreversible fastening can obstruct an insertion a later revi- sion requires. The largest scale has the two teams jointly construct a structure containing 100 target voxels. We re-"
+    },
+    {
+      "section": "243",
+      "heading": "PDF p. 6: 5.1. Experimental Setup (997ef224efe8a8fc:p6:243:daff93174e60)",
+      "pdf_page": 6,
+      "printed_page": "not detected; PDF p. 6",
+      "summary": "port V oxel Assembly’s largest scale in Table 3 and its full"
+    },
+    {
+      "section": "244",
+      "heading": "PDF p. 6: 5.1. Experimental Setup (997ef224efe8a8fc:p6:244:2faceb19a79d)",
+      "pdf_page": 6,
+      "printed_page": "not detected; PDF p. 6",
+      "summary": "results in Appendix C.1."
+    },
+    {
+      "section": "245",
+      "heading": "PDF p. 7: 5.1. Experimental Setup (997ef224efe8a8fc:p7:245:622644651d89)",
+      "pdf_page": 7,
+      "printed_page": "not detected; PDF p. 7",
+      "summary": "Baselines.Both tasks compareVanilla Handover(VH), which executes the task graph without intervention, the Geometric Algorithm(GA), which additionally offers the planner placement recommendations, and intervention"
+    },
+    {
+      "section": "246",
+      "heading": "PDF p. 7: 5.1. Experimental Setup (997ef224efe8a8fc:p7:246:afb37eadfb87)",
+      "pdf_page": 7,
+      "printed_page": "not detected; PDF p. 7",
+      "summary": "mechanisms adapted from Table 1. These baselines adapt"
+    },
+    {
+      "section": "247",
+      "heading": "PDF p. 7: 5.1. Experimental Setup (997ef224efe8a8fc:p7:247:239dc43a7e3b)",
+      "pdf_page": 7,
+      "printed_page": "not detected; PDF p. 7",
+      "summary": "the core mechanisms of prior work to our scenario and in- tervention interface (Appendix B.2). In both tasks, theSuc- cess Detector(SD), following closed-loop verification [15], checks settled outputs and requests a retry upon rejection. In Logistics Fulfillment, GA follows a Deepest-Bottom- Left rule. TheRuntime Monitor(RM) applies DoReMi- style constraint checks during execution [14], extending monitoring across the fleet [17], and requests replanning on an alarm. ThePredictive Verifier(PV) represents pre- execution outcome assessment [28], using a learned classi- fier of planner images and candidate descriptors to rank im- mediate failure probabilities and request replanning when the original choice is at risk. Because the lattice seats each voxel at its commanded cell, errors in V oxel Assembly arise from placement order rather than execution, so we evalu- ate geometric planning and verification methods in place of RM and PV . In V oxel Assembly, GA follows the no-tight- building slice order of ARMADAS assembly planning [26], and theGeometric Verifier(GV) checks the selected site against this order before execution, requesting replanning on a violation. Evaluation Protocol.Within each task, methods share one black-box planner, Qwen3.8-27B in Logistics Fulfill- ment and Qwen3-VL-8B-Instruct in V oxel Assembly, the same executors, and the same inputs, without ground truth or future inputs (Appendix B.1). With settings fixed after"
+    },
+    {
+      "section": "248",
+      "heading": "PDF p. 7: 5.1. Experimental Setup (997ef224efe8a8fc:p7:248:e1ce75a7d9c5)",
+      "pdf_page": 7,
+      "printed_page": "not detected; PDF p. 7",
+      "summary": "validation, methods intervene at most once per intervention point per turn and are compared on five shared test episodes; smaller scales use episode prefixes."
+    },
+    {
+      "section": "249",
+      "heading": "PDF p. 7: 5.2. Main Results (997ef224efe8a8fc:p7:249:77a5d895affb)",
+      "pdf_page": 7,
+      "printed_page": "not detected; PDF p. 7",
+      "summary": "5.2. Main Results Compounding Gray Failure.Packing and stacking com-"
+    },
+    {
+      "section": "250",
+      "heading": "PDF p. 7: 5.2. Main Results (997ef224efe8a8fc:p7:250:608b08c5e883)",
+      "pdf_page": 7,
+      "printed_page": "not detected; PDF p. 7",
+      "summary": "pound error along different chains (Figure 4a,b). Within a"
+    },
+    {
+      "section": "251",
+      "heading": "PDF p. 7: 5.2. Main Results (997ef224efe8a8fc:p7:251:f4f231607124)",
+      "pdf_page": 7,
+      "printed_page": "not detected; PDF p. 7",
+      "summary": "tote, Vanilla Handover’s packing CGF rises from 0.64 at the first handover to 0.91 by the sixth, as later packers in- herit choices that leave no safe arrangement for the remain- ing items; because each tote starts empty, packing CGF"
+    },
+    {
+      "section": "252",
+      "heading": "PDF p. 7: 5.2. Main Results (997ef224efe8a8fc:p7:252:a75282da5656)",
+      "pdf_page": 7,
+      "printed_page": "not detected; PDF p. 7",
+      "summary": "stays nearly constant across fleet scales (Table 2). Stack-"
+    },
+    {
+      "section": "253",
+      "heading": "PDF p. 7: 5.2. Main Results (997ef224efe8a8fc:p7:253:f9c23ba5ddce)",
+      "pdf_page": 7,
+      "printed_page": "not detected; PDF p. 7",
+      "summary": "ing instead carries its dependencies across the whole pallet load, so Vanilla Handover’s stacking CGF rises from 0.275 at the smallest scale to 0.695 at the largest. The interven- tion baselines judge each agent’s own output, observed or predicted, which is why they lower stacking CGF, where a poorly seated tote shows at once, yet leave packing CGF near Vanilla Handover’s, where a placement that strands later items looks sound when it is made. FleetAlign lowers packing CGF below every baseline at every scale and stack-"
+    },
+    {
+      "section": "254",
+      "heading": "PDF p. 7: 5.2. Main Results (997ef224efe8a8fc:p7:254:5bf8964a8312)",
+      "pdf_page": 7,
+      "printed_page": "not detected; PDF p. 7",
+      "summary": "Table 3.Results on Voxel Assembly.CGF of teams A and B"
+    },
+    {
+      "section": "255",
+      "heading": "PDF p. 7: 5.2. Main Results (997ef224efe8a8fc:p7:255:1f74d0c48023)",
+      "pdf_page": 7,
+      "printed_page": "not detected; PDF p. 7",
+      "summary": "and TFD at 100 voxels. Mean±standard deviation over five test"
+    },
+    {
+      "section": "256",
+      "heading": "PDF p. 7: 5.2. Main Results (997ef224efe8a8fc:p7:256:9829346788a0)",
+      "pdf_page": 7,
+      "printed_page": "not detected; PDF p. 7",
+      "summary": "episodes; bold and blue mark the lowest mean, yellow the second. Group Method CGF A ↓CGF B ↓TFD↓"
+    },
+    {
+      "section": "257",
+      "heading": "PDF p. 7: 5.2. Main Results (997ef224efe8a8fc:p7:257:49822adc7d8c)",
+      "pdf_page": 7,
+      "printed_page": "not detected; PDF p. 7",
+      "summary": "No interventionVanilla Handover 0.935±0.0210.960±0.0210.240±0.094"
+    },
+    {
+      "section": "258",
+      "heading": "PDF p. 7: 5.2. Main Results (997ef224efe8a8fc:p7:258:3cfef5b888e2)",
+      "pdf_page": 7,
+      "printed_page": "not detected; PDF p. 7",
+      "summary": "Geometric Algorithm0.724±0.1200.723±0.1150.124±0.037"
+    },
+    {
+      "section": "259",
+      "heading": "PDF p. 7: 5.2. Main Results (997ef224efe8a8fc:p7:259:0fae05716cbe)",
+      "pdf_page": 7,
+      "printed_page": "not detected; PDF p. 7",
+      "summary": "Intervention"
+    },
+    {
+      "section": "260",
+      "heading": "PDF p. 7: 5.2. Main Results (997ef224efe8a8fc:p7:260:7b30f65db8af)",
+      "pdf_page": 7,
+      "printed_page": "not detected; PDF p. 7",
+      "summary": "Success Detector 0.907±0.0320.912±0.0300.162±0.032"
+    },
+    {
+      "section": "261",
+      "heading": "PDF p. 7: 5.2. Main Results (997ef224efe8a8fc:p7:261:880337c749d0)",
+      "pdf_page": 7,
+      "printed_page": "not detected; PDF p. 7",
+      "summary": "Geometric Verifier 0.895±0.0240.901±0.0250.170±0.021"
+    },
+    {
+      "section": "262",
+      "heading": "PDF p. 7: 5.2. Main Results (997ef224efe8a8fc:p7:262:627c9de3d5f9)",
+      "pdf_page": 7,
+      "printed_page": "not detected; PDF p. 7",
+      "summary": "FleetAlign 0.128±0.2560.128±0.2560.008±0.016"
+    },
+    {
+      "section": "263",
+      "heading": "PDF p. 7: 5.2. Main Results (997ef224efe8a8fc:p7:263:75152abaa26a)",
+      "pdf_page": 7,
+      "printed_page": "not detected; PDF p. 7",
+      "summary": "ing CGF at the medium and large scales, reaching 0.774 and 0.425 at the largest against 0.862 for GA and 0.495 for PV; only at the smallest scale is PV’s stacking CGF lower, 0.100 against 0.125. Handover error therefore has to be read along each dependency chain: evaluating an agent’s own output can reveal local errors, whereas looking ahead addresses er- rors revealed only by their effects on later agents’ remain-"
+    },
+    {
+      "section": "264",
+      "heading": "PDF p. 7: 5.2. Main Results (997ef224efe8a8fc:p7:264:666eec64afff)",
+      "pdf_page": 7,
+      "printed_page": "not detected; PDF p. 7",
+      "summary": "ing work. In V oxel Assembly (Table 3), SD and GV , which"
+    },
+    {
+      "section": "265",
+      "heading": "PDF p. 7: 5.2. Main Results (997ef224efe8a8fc:p7:265:d9c43526a784)",
+      "pdf_page": 7,
+      "printed_page": "not detected; PDF p. 7",
+      "summary": "check each placement, leave team A CGF near Vanilla Han- dover’s, 0.907 and 0.895 against 0.935, while FleetAlign lowers it to 0.128 in both teams, against 0.724 and 0.723 for GA. A fastened voxel that closes a later-required gap shows no fault when placed, so the gap again lies in what a choice leaves to later agents. Task Failure Degree.Lower handover error carries through to the final task, and more so as the task grows (Ta- ble 2). At the smallest scale, where a load holds two levels and few outputs depend on earlier ones, PV’s mean TFD is lower than FleetAlign’s, 0.155 against 0.210. FleetAlign’s lead opens as more outputs depend on earlier ones: at the medium scale its TFD is 0.166 against 0.312 for PV , and at the largest 0.295 against 0.607 for Vanilla Handover and 0.440 for the strongest baseline, SD. Checking each output can be competitive while few later agents depend on it, and assessing the work left to them becomes more beneficial as that work grows. The trend holds in V oxel Assembly: Flee- tAlign’s TFD is 0.008 against 0.240 for Vanilla Handover and 0.124 for GA, and it completes four of five drawings, which no baseline does. Number of Interventions.FleetAlign’s gain does not"
+    },
+    {
+      "section": "266",
+      "heading": "PDF p. 7: 5.2. Main Results (997ef224efe8a8fc:p7:266:0d0189002de4)",
+      "pdf_page": 7,
+      "printed_page": "not detected; PDF p. 7",
+      "summary": "come from intervening less (Figure 4d). It issues more"
+    },
+    {
+      "section": "267",
+      "heading": "PDF p. 7: 5.2. Main Results (997ef224efe8a8fc:p7:267:b404d62450ef)",
+      "pdf_page": 7,
+      "printed_page": "not detected; PDF p. 7",
+      "summary": "warnings than RM, 245.2 against 149.4 per episode at the largest scale, while reaching lower TFD, and its interven- tions differ in kind: SD and RM act on work under way or done, whereas FleetAlign asks for a new planning decision before execution. The acting planners change their choice after every FleetAlign warning, so a warning that arrives before the work and carries a predicted alternative is taken up. These counts are not a common cost, since a replan and a physical retry consume different resources. In V oxel As- sembly, FleetAlign issues 88.6 warnings per episode against"
+    },
+    {
+      "section": "268",
+      "heading": "PDF p. 8: 5.2. Main Results (997ef224efe8a8fc:p8:268:13fb6db7fca4)",
+      "pdf_page": 8,
+      "printed_page": "not detected; PDF p. 8",
+      "summary": "Table 4.FleetAlign ablations on Logistics Fulfillment.Variants"
+    },
+    {
+      "section": "269",
+      "heading": "PDF p. 8: 5.2. Main Results (997ef224efe8a8fc:p8:269:11223de5f7fa)",
+      "pdf_page": 8,
+      "printed_page": "not detected; PDF p. 8",
+      "summary": "change packing decisions alone; shading as in Table 2."
+    },
+    {
+      "section": "270",
+      "heading": "PDF p. 8: 5.2. Main Results (997ef224efe8a8fc:p8:270:6c24724b7560)",
+      "pdf_page": 8,
+      "printed_page": "not detected; PDF p. 8",
+      "summary": "Variant CGF pack ↓CGF stack ↓TFD↓"
+    },
+    {
+      "section": "271",
+      "heading": "PDF p. 8: 5.2. Main Results (997ef224efe8a8fc:p8:271:70869f6333ff)",
+      "pdf_page": 8,
+      "printed_page": "not detected; PDF p. 8",
+      "summary": "FleetAlign 0.774±0.034 0.425±0.2400.295±0.167"
+    },
+    {
+      "section": "272",
+      "heading": "PDF p. 8: 5.2. Main Results (997ef224efe8a8fc:p8:272:e991459bc1cc)",
+      "pdf_page": 8,
+      "printed_page": "not detected; PDF p. 8",
+      "summary": "ωone step 0.885±0.0100.500±0.2000.452±0.197"
+    },
+    {
+      "section": "273",
+      "heading": "PDF p. 8: 5.2. Main Results (997ef224efe8a8fc:p8:273:db017f809c0c)",
+      "pdf_page": 8,
+      "printed_page": "not detected; PDF p. 8",
+      "summary": "w/o rollout (φalone) 0.761±0.0360.460±0.2630.392±0.172"
+    },
+    {
+      "section": "274",
+      "heading": "PDF p. 8: 5.2. Main Results (997ef224efe8a8fc:p8:274:ea3d6767b734)",
+      "pdf_page": 8,
+      "printed_page": "not detected; PDF p. 8",
+      "summary": "w/oωin rollout (nominal update)0.752±0.0180.570±0.1650.435±0.168"
+    },
+    {
+      "section": "275",
+      "heading": "PDF p. 8: 5.2. Main Results (997ef224efe8a8fc:p8:275:dbb6ea732053)",
+      "pdf_page": 8,
+      "printed_page": "not detected; PDF p. 8",
+      "summary": "φ Only Ours R Only"
+    },
+    {
+      "section": "276",
+      "heading": "PDF p. 8: 5.2. Main Results (997ef224efe8a8fc:p8:276:f7a24fe4a05e)",
+      "pdf_page": 8,
+      "printed_page": "not detected; PDF p. 8",
+      "summary": "Decision rule 0.0 0.1 0.2 0.3Wrong Choice Rate (a) Rollout Threshold 0 1 2 End Imagined turns ahead 0.0 0.2 0.4 0.6Error Rate (b) Rollout Depth 0.0 0.2 0.4 0.6 Out-of-Spec Rate Wrong choice Out of spec"
+    },
+    {
+      "section": "277",
+      "heading": "PDF p. 8: 5.2. Main Results (997ef224efe8a8fc:p8:277:d63fc1e307cf)",
+      "pdf_page": 8,
+      "printed_page": "not detected; PDF p. 8",
+      "summary": "Figure 5.Rollout threshold and depth.Error rates on valida-"
+    },
+    {
+      "section": "278",
+      "heading": "PDF p. 8: 5.2. Main Results (997ef224efe8a8fc:p8:278:b70c6c3028c1)",
+      "pdf_page": 8,
+      "printed_page": "not detected; PDF p. 8",
+      "summary": "tion decision points. (a)φdeciding every point (φOnly), Flee-"
+    },
+    {
+      "section": "279",
+      "heading": "PDF p. 8: 5.2. Main Results (997ef224efe8a8fc:p8:279:0bfb268c44ad)",
+      "pdf_page": 8,
+      "printed_page": "not detected; PDF p. 8",
+      "summary": "tAlign’s threshold (Ours), and the rollout deciding every point (R Only), each rate on its own axis. (b) Rollout depth on the points the threshold sends to the rollout, with approximate 95% confi- dence intervals assuming independent points. 36.4 for SD and 47.8 for GV; planners take up all 88.6 Flee- tAlign warnings, against 28.0 of GV’s 47.8."
+    },
+    {
+      "section": "280",
+      "heading": "PDF p. 8: 5.3. Ablation Study and Analysis (997ef224efe8a8fc:p8:280:9fc97cf343f1)",
+      "pdf_page": 8,
+      "printed_page": "not detected; PDF p. 8",
+      "summary": "5.3. Ablation Study and Analysis"
+    },
+    {
+      "section": "281",
+      "heading": "PDF p. 8: 5.3. Ablation Study and Analysis (997ef224efe8a8fc:p8:281:84545065eb67)",
+      "pdf_page": 8,
+      "printed_page": "not detected; PDF p. 8",
+      "summary": "One-StepωDecisions.Ranking every offered option by"
+    },
+    {
+      "section": "282",
+      "heading": "PDF p. 8: 5.3. Ablation Study and Analysis (997ef224efe8a8fc:p8:282:52cf70d0fa54)",
+      "pdf_page": 8,
+      "printed_page": "not detected; PDF p. 8",
+      "summary": "ω’s immediate violation probability removes bothφand"
+    },
+    {
+      "section": "283",
+      "heading": "PDF p. 8: 5.3. Ablation Study and Analysis (997ef224efe8a8fc:p8:283:bae1d821e75a)",
+      "pdf_page": 8,
+      "printed_page": "not detected; PDF p. 8",
+      "summary": "multi-step rollouts from packing decisions. Packing CGF rises from 0.774 to 0.885, close to the intervention base- lines, and TFD rises from 0.295 to 0.452. This variant keeps"
+    },
+    {
+      "section": "284",
+      "heading": "PDF p. 8: 5.3. Ablation Study and Analysis (997ef224efe8a8fc:p8:284:0b8eb1bd27ba)",
+      "pdf_page": 8,
+      "printed_page": "not detected; PDF p. 8",
+      "summary": "FleetAlign’s ownω, distinct from the separately fitted PV"
+    },
+    {
+      "section": "285",
+      "heading": "PDF p. 8: 5.3. Ablation Study and Analysis (997ef224efe8a8fc:p8:285:1354032a5949)",
+      "pdf_page": 8,
+      "printed_page": "not detected; PDF p. 8",
+      "summary": "baseline, so it tests howω’s predictions are used rather than"
+    },
+    {
+      "section": "286",
+      "heading": "PDF p. 8: 5.3. Ablation Study and Analysis (997ef224efe8a8fc:p8:286:7ba262ec189c)",
+      "pdf_page": 8,
+      "printed_page": "not detected; PDF p. 8",
+      "summary": "introducing another fitted model. Judged only by its own immediate outcome, a packing choice that leaves later items no room still looks safe; the gap therefore shows that what a choice leaves to subsequent agents, not its immediate cor- rectness alone, drives the reduction in handover error."
+    },
+    {
+      "section": "287",
+      "heading": "PDF p. 8: 5.3. Ablation Study and Analysis (997ef224efe8a8fc:p8:287:5821fd1b68b6)",
+      "pdf_page": 8,
+      "printed_page": "not detected; PDF p. 8",
+      "summary": "φ-Only Decisions.Removing the rollout letsφdecide at"
+    },
+    {
+      "section": "288",
+      "heading": "PDF p. 8: 5.3. Ablation Study and Analysis (997ef224efe8a8fc:p8:288:79164b1ce2ad)",
+      "pdf_page": 8,
+      "printed_page": "not detected; PDF p. 8",
+      "summary": "every packing point, including the fallback points where no offered option completes the input. Packing CGF changes little, 0.761 against 0.774, yet TFD rises from 0.295 to 0.392, and stacking CGF rises from 0.425 to 0.460 although the stacking policy is unchanged. The gap emerges down-"
+    },
+    {
+      "section": "289",
+      "heading": "PDF p. 8: 5.3. Ablation Study and Analysis (997ef224efe8a8fc:p8:289:96f1a45f0a4a)",
+      "pdf_page": 8,
+      "printed_page": "not detected; PDF p. 8",
+      "summary": "stream:φestimates whether the remaining packing work is"
+    },
+    {
+      "section": "290",
+      "heading": "PDF p. 8: 5.3. Ablation Study and Analysis (997ef224efe8a8fc:p8:290:a82ae2b57092)",
+      "pdf_page": 8,
+      "printed_page": "not detected; PDF p. 8",
+      "summary": "attainable, but it does not directly predict execution-induced specification violations inherited by the next role. This"
+    },
+    {
+      "section": "291",
+      "heading": "PDF p. 8: 5.3. Ablation Study and Analysis (997ef224efe8a8fc:p8:291:7919b2165e69)",
+      "pdf_page": 8,
+      "printed_page": "not detected; PDF p. 8",
+      "summary": "agrees with the offline reading in Figure 5a, where letting"
+    },
+    {
+      "section": "292",
+      "heading": "PDF p. 8: 5.3. Ablation Study and Analysis (997ef224efe8a8fc:p8:292:615ddb248c66)",
+      "pdf_page": 8,
+      "printed_page": "not detected; PDF p. 8",
+      "summary": "φdecide every point leaves an out-of-spec rate of 0.497,"
+    },
+    {
+      "section": "293",
+      "heading": "PDF p. 8: 5.3. Ablation Study and Analysis (997ef224efe8a8fc:p8:293:826869ff51a3)",
+      "pdf_page": 8,
+      "printed_page": "not detected; PDF p. 8",
+      "summary": "against 0.295 at FleetAlign’s threshold. TFD remains be-"
+    },
+    {
+      "section": "294",
+      "heading": "PDF p. 8: 5.3. Ablation Study and Analysis (997ef224efe8a8fc:p8:294:b6752ea04f04)",
+      "pdf_page": 8,
+      "printed_page": "not detected; PDF p. 8",
+      "summary": "low that of one-stepωdecisions, 0.452, soφcarries part of"
+    },
+    {
+      "section": "295",
+      "heading": "PDF p. 8: 5.3. Ablation Study and Analysis (997ef224efe8a8fc:p8:295:f6927bafa218)",
+      "pdf_page": 8,
+      "printed_page": "not detected; PDF p. 8",
+      "summary": "the reduction, and the rollout’s predicted violations supply"
+    },
+    {
+      "section": "296",
+      "heading": "PDF p. 8: 5.3. Ablation Study and Analysis (997ef224efe8a8fc:p8:296:0208c61093b6)",
+      "pdf_page": 8,
+      "printed_page": "not detected; PDF p. 8",
+      "summary": "the rest whereφseparates the alternatives little."
+    },
+    {
+      "section": "297",
+      "heading": "PDF p. 8: 5.3. Ablation Study and Analysis (997ef224efe8a8fc:p8:297:f511af2f9246)",
+      "pdf_page": 8,
+      "printed_page": "not detected; PDF p. 8",
+      "summary": "Nominal Update within the Rollout.Advancing the roll- out by each imagined placement’s nominal effect, in place"
+    },
+    {
+      "section": "298",
+      "heading": "PDF p. 8: 5.3. Ablation Study and Analysis (997ef224efe8a8fc:p8:298:ea02b06457de)",
+      "pdf_page": 8,
+      "printed_page": "not detected; PDF p. 8",
+      "summary": "ofω’s next state, keeps the shortlist, input sampling, and"
+    },
+    {
+      "section": "299",
+      "heading": "PDF p. 8: 5.3. Ablation Study and Analysis (997ef224efe8a8fc:p8:299:7415b89ec667)",
+      "pdf_page": 8,
+      "printed_page": "not detected; PDF p. 8",
+      "summary": "φpolicy, and charges violations by the specification test."
+    },
+    {
+      "section": "300",
+      "heading": "PDF p. 8: 5.3. Ablation Study and Analysis (997ef224efe8a8fc:p8:300:dbf3581c4a64)",
+      "pdf_page": 8,
+      "printed_page": "not detected; PDF p. 8",
+      "summary": "Packing CGF stays near the full method’s, 0.752 against 0.774, but stacking CGF rises from 0.425 to 0.570 and TFD"
+    },
+    {
+      "section": "301",
+      "heading": "PDF p. 8: 5.3. Ablation Study and Analysis (997ef224efe8a8fc:p8:301:9b14092fea1b)",
+      "pdf_page": 8,
+      "printed_page": "not detected; PDF p. 8",
+      "summary": "from 0.295 to 0.435, close to the 0.452 of one-stepωdeci-"
+    },
+    {
+      "section": "302",
+      "heading": "PDF p. 8: 5.3. Ablation Study and Analysis (997ef224efe8a8fc:p8:302:ac040f57195f)",
+      "pdf_page": 8,
+      "printed_page": "not detected; PDF p. 8",
+      "summary": "sions. The nominal state places every item exactly as com- manded, so a continuation whose executed outcome drifts from its command, a drift the next role inherits, looks as safe as one that does not. These results support modeling execution outcomes within rollouts to improve downstream stacking and final task achievement, beyond the packing- stage gains retained by nominal updates. Rollout Threshold and Depth.The two components guard against different errors, and the threshold decides"
+    },
+    {
+      "section": "303",
+      "heading": "PDF p. 8: 5.3. Ablation Study and Analysis (997ef224efe8a8fc:p8:303:35f83a21b147)",
+      "pdf_page": 8,
+      "printed_page": "not detected; PDF p. 8",
+      "summary": "which one judges (Figure 5a). A wrong choice is a non-"
+    },
+    {
+      "section": "304",
+      "heading": "PDF p. 8: 5.3. Ablation Study and Analysis (997ef224efe8a8fc:p8:304:6f485398c9b0)",
+      "pdf_page": 8,
+      "printed_page": "not detected; PDF p. 8",
+      "summary": "viable pick where a viable choice remains, and an out-of- spec pick violates the specification where some candidate"
+    },
+    {
+      "section": "305",
+      "heading": "PDF p. 8: 5.3. Ablation Study and Analysis (997ef224efe8a8fc:p8:305:abbc849ed7f7)",
+      "pdf_page": 8,
+      "printed_page": "not detected; PDF p. 8",
+      "summary": "meets it and some does not. Lettingφdecide every point"
+    },
+    {
+      "section": "306",
+      "heading": "PDF p. 8: 5.3. Ablation Study and Analysis (997ef224efe8a8fc:p8:306:e97e5dc60337)",
+      "pdf_page": 8,
+      "printed_page": "not detected; PDF p. 8",
+      "summary": "keeps wrong choices low, 0.108, but leaves out-of-spec"
+    },
+    {
+      "section": "307",
+      "heading": "PDF p. 8: 5.3. Ablation Study and Analysis (997ef224efe8a8fc:p8:307:537c9721e98e)",
+      "pdf_page": 8,
+      "printed_page": "not detected; PDF p. 8",
+      "summary": "picks at 0.497, sinceφthen also judges the fallback points"
+    },
+    {
+      "section": "308",
+      "heading": "PDF p. 8: 5.3. Ablation Study and Analysis (997ef224efe8a8fc:p8:308:58ffe6de3202)",
+      "pdf_page": 8,
+      "printed_page": "not detected; PDF p. 8",
+      "summary": "where no offered option completes the input; letting the roll- out decide every point does the reverse, 0.273 and 0.305. At FleetAlign’s threshold each error stays near the lower of the two, 0.114 and 0.295, and both stay near their lowest across thresholds from 0.5 to 0.95. Rollout depth then sets how much a decision weighs the acting agent’s own output"
+    },
+    {
+      "section": "309",
+      "heading": "PDF p. 8: 5.3. Ablation Study and Analysis (997ef224efe8a8fc:p8:309:9e92197c21d2)",
+      "pdf_page": 8,
+      "printed_page": "not detected; PDF p. 8",
+      "summary": "against the work it leaves (Figure 5b). At depth zero the"
+    },
+    {
+      "section": "310",
+      "heading": "PDF p. 8: 5.3. Ablation Study and Analysis (997ef224efe8a8fc:p8:310:a14389e8e0b4)",
+      "pdf_page": 8,
+      "printed_page": "not detected; PDF p. 8",
+      "summary": "rollout acts as an immediate verifier, with the fewest out- of-spec picks, 0.233, but the most choices that strand later agents, 0.435; looking to the end of the role (End) cuts those to 0.290 at a modest cost in immediate violations, 0.295."
+    },
+    {
+      "section": "311",
+      "heading": "PDF p. 8: 6. Conclusion (997ef224efe8a8fc:p8:311:c40fefc2da86)",
+      "pdf_page": 8,
+      "printed_page": "not detected; PDF p. 8",
+      "summary": "6. Conclusion Embodied agents build on their predecessors’ physical work, so an output complete to its producer can leave later agents no viable completion, an error that compounds across handovers, which we term Compounding Gray Fail- ure (CGF). For black-box agents facing unknown future inputs, FleetAlign predicts each choice’s outcome with an Option-Conditioned World Model, estimates whether the work it leaves stays attainable with a Reachability Q- Function, and compares candidates over sampled rollouts before handover. On CGF-Bench, in Logistics Fulfillment and V oxel Assembly, it achieves lower mean CGF and task failure degree than the compared baselines at larger scales, so a choice must be judged by what it leaves to later agents. Future work will broaden CGF-Bench with more diverse tasks and embodiments."
+    }
+  ]
+}

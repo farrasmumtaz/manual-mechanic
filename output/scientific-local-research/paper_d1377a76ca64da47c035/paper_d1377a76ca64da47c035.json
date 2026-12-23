@@ -1,0 +1,2160 @@
+{
+  "scope": "general",
+  "manufacturer": "Not applicable: scientific research, not manufacturer documentation",
+  "publisher": "MDPI",
+  "source_host": "doi.org (resolver; original download host not established)",
+  "document_number": "10.3390/app12115696",
+  "revision": "Not stated: source identified by DOI or SHA-256",
+  "url": "https://doi.org/10.3390/app12115696",
+  "source_sha256": "2ddbcc33fddfb8a3911d517cc68c01757cc9e76e01fe296e39f70e8982c38ead",
+  "rights_status": "local_research_unverified",
+  "applicability": [],
+  "locations": {
+    "1 PDF p. 1: Abstract (2ddbcc33fddfb8a3:p1:1:80dea2a05e26)": {
+      "section": "1",
+      "pdf_page": 1,
+      "printed_page": "not detected; PDF p. 1"
+    },
+    "2 PDF p. 1: 1. Introduction (2ddbcc33fddfb8a3:p1:2:eb1c94474a9a)": {
+      "section": "2",
+      "pdf_page": 1,
+      "printed_page": "not detected; PDF p. 1"
+    },
+    "3 PDF p. 1: 1. Introduction (2ddbcc33fddfb8a3:p1:3:889a7ce28dd8)": {
+      "section": "3",
+      "pdf_page": 1,
+      "printed_page": "not detected; PDF p. 1"
+    },
+    "4 PDF p. 2: 1. Introduction (2ddbcc33fddfb8a3:p2:4:6e86fad554a5)": {
+      "section": "4",
+      "pdf_page": 2,
+      "printed_page": "2 of 16"
+    },
+    "5 PDF p. 2: 1. Introduction (2ddbcc33fddfb8a3:p2:5:80c579566a66)": {
+      "section": "5",
+      "pdf_page": 2,
+      "printed_page": "2 of 16"
+    },
+    "6 PDF p. 2: 1. Introduction (2ddbcc33fddfb8a3:p2:6:cdef21dc3be0)": {
+      "section": "6",
+      "pdf_page": 2,
+      "printed_page": "2 of 16"
+    },
+    "7 PDF p. 2: 2. Literature Review (2ddbcc33fddfb8a3:p2:7:41b10d8e814a)": {
+      "section": "7",
+      "pdf_page": 2,
+      "printed_page": "2 of 16"
+    },
+    "8 PDF p. 2: 2.1. Fault Diagnosis of Aeroengines (2ddbcc33fddfb8a3:p2:8:68eb22d0125e)": {
+      "section": "8",
+      "pdf_page": 2,
+      "printed_page": "2 of 16"
+    },
+    "9 PDF p. 3: 2.1. Fault Diagnosis of Aeroengines (2ddbcc33fddfb8a3:p3:9:fab0e9e1f1b9)": {
+      "section": "9",
+      "pdf_page": 3,
+      "printed_page": "3 of 16"
+    },
+    "10 PDF p. 3: 2.1. Fault Diagnosis of Aeroengines (2ddbcc33fddfb8a3:p3:10:d7d8d43e73c1)": {
+      "section": "10",
+      "pdf_page": 3,
+      "printed_page": "3 of 16"
+    },
+    "11 PDF p. 3: 2.2. Nonadditive Measure (2ddbcc33fddfb8a3:p3:11:124f3009ef5e)": {
+      "section": "11",
+      "pdf_page": 3,
+      "printed_page": "3 of 16"
+    },
+    "12 PDF p. 3: 2.2. Nonadditive Measure (2ddbcc33fddfb8a3:p3:12:4c508ccd3f62)": {
+      "section": "12",
+      "pdf_page": 3,
+      "printed_page": "3 of 16"
+    },
+    "13 PDF p. 4: 2.2. Nonadditive Measure (2ddbcc33fddfb8a3:p4:13:814ca0dd5d84)": {
+      "section": "13",
+      "pdf_page": 4,
+      "printed_page": "4 of 16"
+    },
+    "14 PDF p. 4: 2.2. Nonadditive Measure (2ddbcc33fddfb8a3:p4:14:fa74e1386aee)": {
+      "section": "14",
+      "pdf_page": 4,
+      "printed_page": "4 of 16"
+    },
+    "15 PDF p. 4: 2.2. Nonadditive Measure (2ddbcc33fddfb8a3:p4:15:55c9f1e8eacb)": {
+      "section": "15",
+      "pdf_page": 4,
+      "printed_page": "4 of 16"
+    },
+    "16 PDF p. 4: 2.2. Nonadditive Measure (2ddbcc33fddfb8a3:p4:16:40bc3b121273)": {
+      "section": "16",
+      "pdf_page": 4,
+      "printed_page": "4 of 16"
+    },
+    "17 PDF p. 4: 2.2. Nonadditive Measure (2ddbcc33fddfb8a3:p4:17:ac9e7df2ee74)": {
+      "section": "17",
+      "pdf_page": 4,
+      "printed_page": "4 of 16"
+    },
+    "18 PDF p. 4: 2.2. Nonadditive Measure (2ddbcc33fddfb8a3:p4:18:41de33100e9c)": {
+      "section": "18",
+      "pdf_page": 4,
+      "printed_page": "4 of 16"
+    },
+    "19 PDF p. 4: 2.2. Nonadditive Measure (2ddbcc33fddfb8a3:p4:19:d6cc49b119fb)": {
+      "section": "19",
+      "pdf_page": 4,
+      "printed_page": "4 of 16"
+    },
+    "20 PDF p. 4: 3. Preliminaries (2ddbcc33fddfb8a3:p4:20:d2997c514368)": {
+      "section": "20",
+      "pdf_page": 4,
+      "printed_page": "4 of 16"
+    },
+    "21 PDF p. 4: 3. Preliminaries (2ddbcc33fddfb8a3:p4:21:6a3642415682)": {
+      "section": "21",
+      "pdf_page": 4,
+      "printed_page": "4 of 16"
+    },
+    "22 PDF p. 4: 3. Preliminaries (2ddbcc33fddfb8a3:p4:22:ea3e3919cc5d)": {
+      "section": "22",
+      "pdf_page": 4,
+      "printed_page": "4 of 16"
+    },
+    "23 PDF p. 4: 3. Preliminaries (2ddbcc33fddfb8a3:p4:23:5e756f8b8558)": {
+      "section": "23",
+      "pdf_page": 4,
+      "printed_page": "4 of 16"
+    },
+    "24 PDF p. 4: 3. Preliminaries (2ddbcc33fddfb8a3:p4:24:f5175faaa0f5)": {
+      "section": "24",
+      "pdf_page": 4,
+      "printed_page": "4 of 16"
+    },
+    "25 PDF p. 4: 3. Preliminaries (2ddbcc33fddfb8a3:p4:25:ef9ac32ffc84)": {
+      "section": "25",
+      "pdf_page": 4,
+      "printed_page": "4 of 16"
+    },
+    "26 PDF p. 4: 3. Preliminaries (2ddbcc33fddfb8a3:p4:26:6aafaaa1ea03)": {
+      "section": "26",
+      "pdf_page": 4,
+      "printed_page": "4 of 16"
+    },
+    "27 PDF p. 4: 3. Preliminaries (2ddbcc33fddfb8a3:p4:27:5dcdb063da0e)": {
+      "section": "27",
+      "pdf_page": 4,
+      "printed_page": "4 of 16"
+    },
+    "28 PDF p. 4: 3. Preliminaries (2ddbcc33fddfb8a3:p4:28:e08fcae06b1e)": {
+      "section": "28",
+      "pdf_page": 4,
+      "printed_page": "4 of 16"
+    },
+    "29 PDF p. 4: 3. Preliminaries (2ddbcc33fddfb8a3:p4:29:baca4279a979)": {
+      "section": "29",
+      "pdf_page": 4,
+      "printed_page": "4 of 16"
+    },
+    "30 PDF p. 4: 3. Preliminaries (2ddbcc33fddfb8a3:p4:30:1b16b1df538b)": {
+      "section": "30",
+      "pdf_page": 4,
+      "printed_page": "4 of 16"
+    },
+    "31 PDF p. 4: 3. Preliminaries (2ddbcc33fddfb8a3:p4:31:be27c7179a61)": {
+      "section": "31",
+      "pdf_page": 4,
+      "printed_page": "4 of 16"
+    },
+    "32 PDF p. 4: 3. Preliminaries (2ddbcc33fddfb8a3:p4:32:3762bf925b6f)": {
+      "section": "32",
+      "pdf_page": 4,
+      "printed_page": "4 of 16"
+    },
+    "33 PDF p. 4: 3. Preliminaries (2ddbcc33fddfb8a3:p4:33:e2ffdb0aa7f6)": {
+      "section": "33",
+      "pdf_page": 4,
+      "printed_page": "4 of 16"
+    },
+    "34 PDF p. 4: 3. Preliminaries (2ddbcc33fddfb8a3:p4:34:33c0011c9940)": {
+      "section": "34",
+      "pdf_page": 4,
+      "printed_page": "4 of 16"
+    },
+    "35 PDF p. 4: 3. Preliminaries (2ddbcc33fddfb8a3:p4:35:ba5ec51d07a4)": {
+      "section": "35",
+      "pdf_page": 4,
+      "printed_page": "4 of 16"
+    },
+    "36 PDF p. 4: 3. Preliminaries (2ddbcc33fddfb8a3:p4:36:5e2187c405b5)": {
+      "section": "36",
+      "pdf_page": 4,
+      "printed_page": "4 of 16"
+    },
+    "37 PDF p. 4: 3. Preliminaries (2ddbcc33fddfb8a3:p4:37:f7fdf0655d92)": {
+      "section": "37",
+      "pdf_page": 4,
+      "printed_page": "4 of 16"
+    },
+    "38 PDF p. 4: 3. Preliminaries (2ddbcc33fddfb8a3:p4:38:021fb596db81)": {
+      "section": "38",
+      "pdf_page": 4,
+      "printed_page": "4 of 16"
+    },
+    "39 PDF p. 4: 3. Preliminaries (2ddbcc33fddfb8a3:p4:39:83664bef5820)": {
+      "section": "39",
+      "pdf_page": 4,
+      "printed_page": "4 of 16"
+    },
+    "40 PDF p. 4: 3. Preliminaries (2ddbcc33fddfb8a3:p4:40:d10b36aa74a5)": {
+      "section": "40",
+      "pdf_page": 4,
+      "printed_page": "4 of 16"
+    },
+    "41 PDF p. 4: 3. Preliminaries (2ddbcc33fddfb8a3:p4:41:b22529e98fd7)": {
+      "section": "41",
+      "pdf_page": 4,
+      "printed_page": "4 of 16"
+    },
+    "42 PDF p. 4: 3. Preliminaries (2ddbcc33fddfb8a3:p4:42:299a8f66e0c6)": {
+      "section": "42",
+      "pdf_page": 4,
+      "printed_page": "4 of 16"
+    },
+    "43 PDF p. 4: 3. Preliminaries (2ddbcc33fddfb8a3:p4:43:4622bc847ab8)": {
+      "section": "43",
+      "pdf_page": 4,
+      "printed_page": "4 of 16"
+    },
+    "44 PDF p. 4: 3. Preliminaries (2ddbcc33fddfb8a3:p4:44:dfdb82a4495d)": {
+      "section": "44",
+      "pdf_page": 4,
+      "printed_page": "4 of 16"
+    },
+    "45 PDF p. 4: 3. Preliminaries (2ddbcc33fddfb8a3:p4:45:b5cba67ac2d0)": {
+      "section": "45",
+      "pdf_page": 4,
+      "printed_page": "4 of 16"
+    },
+    "46 PDF p. 4: 3. Preliminaries (2ddbcc33fddfb8a3:p4:46:05590ffc118e)": {
+      "section": "46",
+      "pdf_page": 4,
+      "printed_page": "4 of 16"
+    },
+    "47 PDF p. 4: 3. Preliminaries (2ddbcc33fddfb8a3:p4:47:9f6691f8529e)": {
+      "section": "47",
+      "pdf_page": 4,
+      "printed_page": "4 of 16"
+    },
+    "48 PDF p. 4: 3. Preliminaries (2ddbcc33fddfb8a3:p4:48:be27c7179a61)": {
+      "section": "48",
+      "pdf_page": 4,
+      "printed_page": "4 of 16"
+    },
+    "49 PDF p. 4: 3. Preliminaries (2ddbcc33fddfb8a3:p4:49:3762bf925b6f)": {
+      "section": "49",
+      "pdf_page": 4,
+      "printed_page": "4 of 16"
+    },
+    "50 PDF p. 4: 3. Preliminaries (2ddbcc33fddfb8a3:p4:50:3e1f0d3c8198)": {
+      "section": "50",
+      "pdf_page": 4,
+      "printed_page": "4 of 16"
+    },
+    "51 PDF p. 4: 3. Preliminaries (2ddbcc33fddfb8a3:p4:51:a03734ebbe49)": {
+      "section": "51",
+      "pdf_page": 4,
+      "printed_page": "4 of 16"
+    },
+    "52 PDF p. 4: 3. Preliminaries (2ddbcc33fddfb8a3:p4:52:184dd395c7e5)": {
+      "section": "52",
+      "pdf_page": 4,
+      "printed_page": "4 of 16"
+    },
+    "53 PDF p. 4: 3. Preliminaries (2ddbcc33fddfb8a3:p4:53:0d3c3c873c84)": {
+      "section": "53",
+      "pdf_page": 4,
+      "printed_page": "4 of 16"
+    },
+    "54 PDF p. 4: 3. Preliminaries (2ddbcc33fddfb8a3:p4:54:af85ea934e06)": {
+      "section": "54",
+      "pdf_page": 4,
+      "printed_page": "4 of 16"
+    },
+    "55 PDF p. 5: 4. Improved Retrieval Method for CBR (2ddbcc33fddfb8a3:p5:55:d3ce1e380040)": {
+      "section": "55",
+      "pdf_page": 5,
+      "printed_page": "5 of 16"
+    },
+    "56 PDF p. 5: 4.1. CBR Framework (2ddbcc33fddfb8a3:p5:56:c53dc95256c9)": {
+      "section": "56",
+      "pdf_page": 5,
+      "printed_page": "5 of 16"
+    },
+    "57 PDF p. 5: 4.1. CBR Framework (2ddbcc33fddfb8a3:p5:57:bb9fe6269bf4)": {
+      "section": "57",
+      "pdf_page": 5,
+      "printed_page": "5 of 16"
+    },
+    "58 PDF p. 5: 4.1. CBR Framework (2ddbcc33fddfb8a3:p5:58:6b6ce4d9d640)": {
+      "section": "58",
+      "pdf_page": 5,
+      "printed_page": "5 of 16"
+    },
+    "59 PDF p. 5: 4.1. CBR Framework (2ddbcc33fddfb8a3:p5:59:9a2f6a806a98)": {
+      "section": "59",
+      "pdf_page": 5,
+      "printed_page": "5 of 16"
+    },
+    "60 PDF p. 5: 4.1. CBR Framework (2ddbcc33fddfb8a3:p5:60:67a1f813eb9e)": {
+      "section": "60",
+      "pdf_page": 5,
+      "printed_page": "5 of 16"
+    },
+    "61 PDF p. 5: 4.1. CBR Framework (2ddbcc33fddfb8a3:p5:61:c6bb324c3d3e)": {
+      "section": "61",
+      "pdf_page": 5,
+      "printed_page": "5 of 16"
+    },
+    "62 PDF p. 5: 4.1. CBR Framework (2ddbcc33fddfb8a3:p5:62:1b247e30acd6)": {
+      "section": "62",
+      "pdf_page": 5,
+      "printed_page": "5 of 16"
+    },
+    "63 PDF p. 5: 4.1. CBR Framework (2ddbcc33fddfb8a3:p5:63:380918b946a5)": {
+      "section": "63",
+      "pdf_page": 5,
+      "printed_page": "5 of 16"
+    },
+    "64 PDF p. 5: 4.1. CBR Framework (2ddbcc33fddfb8a3:p5:64:feda03d36aae)": {
+      "section": "64",
+      "pdf_page": 5,
+      "printed_page": "5 of 16"
+    },
+    "65 PDF p. 5: 4.1. CBR Framework (2ddbcc33fddfb8a3:p5:65:e5895431adee)": {
+      "section": "65",
+      "pdf_page": 5,
+      "printed_page": "5 of 16"
+    },
+    "66 PDF p. 5: 4.1. CBR Framework (2ddbcc33fddfb8a3:p5:66:0c7c5a685022)": {
+      "section": "66",
+      "pdf_page": 5,
+      "printed_page": "5 of 16"
+    },
+    "67 PDF p. 5: 4.1. CBR Framework (2ddbcc33fddfb8a3:p5:67:b4474a77072a)": {
+      "section": "67",
+      "pdf_page": 5,
+      "printed_page": "5 of 16"
+    },
+    "68 PDF p. 5: 4. Improved Retrieval Method for CBR (2ddbcc33fddfb8a3:p5:68:d3ce1e380040)": {
+      "section": "68",
+      "pdf_page": 5,
+      "printed_page": "5 of 16"
+    },
+    "69 PDF p. 5: 4.1. CBR Framework (2ddbcc33fddfb8a3:p5:69:dc4569243356)": {
+      "section": "69",
+      "pdf_page": 5,
+      "printed_page": "5 of 16"
+    },
+    "70 PDF p. 5: 4.1. CBR Framework (2ddbcc33fddfb8a3:p5:70:bb9fe6269bf4)": {
+      "section": "70",
+      "pdf_page": 5,
+      "printed_page": "5 of 16"
+    },
+    "71 PDF p. 5: 4.1. CBR Framework (2ddbcc33fddfb8a3:p5:71:128314d25bfc)": {
+      "section": "71",
+      "pdf_page": 5,
+      "printed_page": "5 of 16"
+    },
+    "72 PDF p. 5: 4.2. Local Similarity Measure (2ddbcc33fddfb8a3:p5:72:91cba35c60e9)": {
+      "section": "72",
+      "pdf_page": 5,
+      "printed_page": "5 of 16"
+    },
+    "73 PDF p. 5: 4.2. Local Similarity Measure (2ddbcc33fddfb8a3:p5:73:128314d25bfc)": {
+      "section": "73",
+      "pdf_page": 5,
+      "printed_page": "5 of 16"
+    },
+    "74 PDF p. 5: 4.2. Local Similarity Measure (2ddbcc33fddfb8a3:p5:74:e94ddc4af05d)": {
+      "section": "74",
+      "pdf_page": 5,
+      "printed_page": "5 of 16"
+    },
+    "75 PDF p. 5: 4.2. Local Similarity Measure (2ddbcc33fddfb8a3:p5:75:ab17cb33d933)": {
+      "section": "75",
+      "pdf_page": 5,
+      "printed_page": "5 of 16"
+    },
+    "76 PDF p. 5: 4.2. Local Similarity Measure (2ddbcc33fddfb8a3:p5:76:021fb596db81)": {
+      "section": "76",
+      "pdf_page": 5,
+      "printed_page": "5 of 16"
+    },
+    "77 PDF p. 5: 4.2. Local Similarity Measure (2ddbcc33fddfb8a3:p5:77:dc1252350a9f)": {
+      "section": "77",
+      "pdf_page": 5,
+      "printed_page": "5 of 16"
+    },
+    "78 PDF p. 5: 4.2. Local Similarity Measure (2ddbcc33fddfb8a3:p5:78:55a709df6a3a)": {
+      "section": "78",
+      "pdf_page": 5,
+      "printed_page": "5 of 16"
+    },
+    "79 PDF p. 5: 4.2. Local Similarity Measure (2ddbcc33fddfb8a3:p5:79:bdea909de523)": {
+      "section": "79",
+      "pdf_page": 5,
+      "printed_page": "5 of 16"
+    },
+    "80 PDF p. 5: 4.2. Local Similarity Measure (2ddbcc33fddfb8a3:p5:80:e0b9f3132492)": {
+      "section": "80",
+      "pdf_page": 5,
+      "printed_page": "5 of 16"
+    },
+    "81 PDF p. 5: 4.2. Local Similarity Measure (2ddbcc33fddfb8a3:p5:81:5e2f2bfffa14)": {
+      "section": "81",
+      "pdf_page": 5,
+      "printed_page": "5 of 16"
+    },
+    "82 PDF p. 5: 4.2. Local Similarity Measure (2ddbcc33fddfb8a3:p5:82:38df8272a8bd)": {
+      "section": "82",
+      "pdf_page": 5,
+      "printed_page": "5 of 16"
+    },
+    "83 PDF p. 5: 4.2. Local Similarity Measure (2ddbcc33fddfb8a3:p5:83:f2328f1d2375)": {
+      "section": "83",
+      "pdf_page": 5,
+      "printed_page": "5 of 16"
+    },
+    "84 PDF p. 6: 4.2. Local Similarity Measure (2ddbcc33fddfb8a3:p6:84:1c2a2dc1b678)": {
+      "section": "84",
+      "pdf_page": 6,
+      "printed_page": "6 of 16"
+    },
+    "85 PDF p. 6: 4.2. Local Similarity Measure (2ddbcc33fddfb8a3:p6:85:2f4693cc475a)": {
+      "section": "85",
+      "pdf_page": 6,
+      "printed_page": "6 of 16"
+    },
+    "86 PDF p. 6: 4.2. Local Similarity Measure (2ddbcc33fddfb8a3:p6:86:2cac5d545f59)": {
+      "section": "86",
+      "pdf_page": 6,
+      "printed_page": "6 of 16"
+    },
+    "87 PDF p. 6: 4.2. Local Similarity Measure (2ddbcc33fddfb8a3:p6:87:ab17cb33d933)": {
+      "section": "87",
+      "pdf_page": 6,
+      "printed_page": "6 of 16"
+    },
+    "88 PDF p. 6: 4.2. Local Similarity Measure (2ddbcc33fddfb8a3:p6:88:08bf7ba2a780)": {
+      "section": "88",
+      "pdf_page": 6,
+      "printed_page": "6 of 16"
+    },
+    "89 PDF p. 6: 4.2. Local Similarity Measure (2ddbcc33fddfb8a3:p6:89:382ae6944ad8)": {
+      "section": "89",
+      "pdf_page": 6,
+      "printed_page": "6 of 16"
+    },
+    "90 PDF p. 6: 4.2. Local Similarity Measure (2ddbcc33fddfb8a3:p6:90:df5d01597d88)": {
+      "section": "90",
+      "pdf_page": 6,
+      "printed_page": "6 of 16"
+    },
+    "91 PDF p. 6: 4.2. Local Similarity Measure (2ddbcc33fddfb8a3:p6:91:a7ce12c6a5af)": {
+      "section": "91",
+      "pdf_page": 6,
+      "printed_page": "6 of 16"
+    },
+    "92 PDF p. 6: 4.2. Local Similarity Measure (2ddbcc33fddfb8a3:p6:92:0612c92c5d2a)": {
+      "section": "92",
+      "pdf_page": 6,
+      "printed_page": "6 of 16"
+    },
+    "93 PDF p. 6: 4.2. Local Similarity Measure (2ddbcc33fddfb8a3:p6:93:2020108b85a5)": {
+      "section": "93",
+      "pdf_page": 6,
+      "printed_page": "6 of 16"
+    },
+    "94 PDF p. 6: 4.2. Local Similarity Measure (2ddbcc33fddfb8a3:p6:94:1f6016a4dce9)": {
+      "section": "94",
+      "pdf_page": 6,
+      "printed_page": "6 of 16"
+    },
+    "95 PDF p. 6: 4.2. Local Similarity Measure (2ddbcc33fddfb8a3:p6:95:ff44cf664eee)": {
+      "section": "95",
+      "pdf_page": 6,
+      "printed_page": "6 of 16"
+    },
+    "96 PDF p. 6: 4.2. Local Similarity Measure (2ddbcc33fddfb8a3:p6:96:6312a3686630)": {
+      "section": "96",
+      "pdf_page": 6,
+      "printed_page": "6 of 16"
+    },
+    "97 PDF p. 6: 4.2. Local Similarity Measure (2ddbcc33fddfb8a3:p6:97:a9be1f44ffa6)": {
+      "section": "97",
+      "pdf_page": 6,
+      "printed_page": "6 of 16"
+    },
+    "98 PDF p. 6: 4.2. Local Similarity Measure (2ddbcc33fddfb8a3:p6:98:053ab34875ea)": {
+      "section": "98",
+      "pdf_page": 6,
+      "printed_page": "6 of 16"
+    },
+    "99 PDF p. 6: 4.2. Local Similarity Measure (2ddbcc33fddfb8a3:p6:99:35173ce57927)": {
+      "section": "99",
+      "pdf_page": 6,
+      "printed_page": "6 of 16"
+    },
+    "100 PDF p. 6: 4.2. Local Similarity Measure (2ddbcc33fddfb8a3:p6:100:e84d3145a035)": {
+      "section": "100",
+      "pdf_page": 6,
+      "printed_page": "6 of 16"
+    },
+    "101 PDF p. 6: 4.2. Local Similarity Measure (2ddbcc33fddfb8a3:p6:101:1f10925cd780)": {
+      "section": "101",
+      "pdf_page": 6,
+      "printed_page": "6 of 16"
+    },
+    "102 PDF p. 6: 4.2. Local Similarity Measure (2ddbcc33fddfb8a3:p6:102:bdeb86c6ab7c)": {
+      "section": "102",
+      "pdf_page": 6,
+      "printed_page": "6 of 16"
+    },
+    "103 PDF p. 6: 4.2. Local Similarity Measure (2ddbcc33fddfb8a3:p6:103:67d156224dd0)": {
+      "section": "103",
+      "pdf_page": 6,
+      "printed_page": "6 of 16"
+    },
+    "104 PDF p. 6: 4.2. Local Similarity Measure (2ddbcc33fddfb8a3:p6:104:231e9bf4d1c0)": {
+      "section": "104",
+      "pdf_page": 6,
+      "printed_page": "6 of 16"
+    },
+    "105 PDF p. 6: 4.2. Local Similarity Measure (2ddbcc33fddfb8a3:p6:105:41d0c45478f8)": {
+      "section": "105",
+      "pdf_page": 6,
+      "printed_page": "6 of 16"
+    },
+    "106 PDF p. 6: 4.2. Local Similarity Measure (2ddbcc33fddfb8a3:p6:106:db75c87e25f0)": {
+      "section": "106",
+      "pdf_page": 6,
+      "printed_page": "6 of 16"
+    },
+    "107 PDF p. 6: 4.2. Local Similarity Measure (2ddbcc33fddfb8a3:p6:107:e526fa4ad219)": {
+      "section": "107",
+      "pdf_page": 6,
+      "printed_page": "6 of 16"
+    },
+    "108 PDF p. 6: 4.2. Local Similarity Measure (2ddbcc33fddfb8a3:p6:108:00a24f0a8ab5)": {
+      "section": "108",
+      "pdf_page": 6,
+      "printed_page": "6 of 16"
+    },
+    "109 PDF p. 6: 4.2. Local Similarity Measure (2ddbcc33fddfb8a3:p6:109:b06072658413)": {
+      "section": "109",
+      "pdf_page": 6,
+      "printed_page": "6 of 16"
+    },
+    "110 PDF p. 6: 4.2. Local Similarity Measure (2ddbcc33fddfb8a3:p6:110:84b1c2e9ece8)": {
+      "section": "110",
+      "pdf_page": 6,
+      "printed_page": "6 of 16"
+    },
+    "111 PDF p. 6: 4.2. Local Similarity Measure (2ddbcc33fddfb8a3:p6:111:b06072658413)": {
+      "section": "111",
+      "pdf_page": 6,
+      "printed_page": "6 of 16"
+    },
+    "112 PDF p. 6: 4.2. Local Similarity Measure (2ddbcc33fddfb8a3:p6:112:d5f5051f8f63)": {
+      "section": "112",
+      "pdf_page": 6,
+      "printed_page": "6 of 16"
+    },
+    "113 PDF p. 6: 4.2. Local Similarity Measure (2ddbcc33fddfb8a3:p6:113:17236768b1d3)": {
+      "section": "113",
+      "pdf_page": 6,
+      "printed_page": "6 of 16"
+    },
+    "114 PDF p. 6: 4.2. Local Similarity Measure (2ddbcc33fddfb8a3:p6:114:061a3d3be02b)": {
+      "section": "114",
+      "pdf_page": 6,
+      "printed_page": "6 of 16"
+    },
+    "115 PDF p. 6: 4.2. Local Similarity Measure (2ddbcc33fddfb8a3:p6:115:fc2f27f24f14)": {
+      "section": "115",
+      "pdf_page": 6,
+      "printed_page": "6 of 16"
+    },
+    "116 PDF p. 6: 4.2. Local Similarity Measure (2ddbcc33fddfb8a3:p6:116:0d8fd83289b0)": {
+      "section": "116",
+      "pdf_page": 6,
+      "printed_page": "6 of 16"
+    },
+    "117 PDF p. 6: 4.2. Local Similarity Measure (2ddbcc33fddfb8a3:p6:117:d03f199b24de)": {
+      "section": "117",
+      "pdf_page": 6,
+      "printed_page": "6 of 16"
+    },
+    "118 PDF p. 6: 4.2. Local Similarity Measure (2ddbcc33fddfb8a3:p6:118:3c31f1aa3211)": {
+      "section": "118",
+      "pdf_page": 6,
+      "printed_page": "6 of 16"
+    },
+    "119 PDF p. 6: 4.2. Local Similarity Measure (2ddbcc33fddfb8a3:p6:119:fa91c2ba2ebb)": {
+      "section": "119",
+      "pdf_page": 6,
+      "printed_page": "6 of 16"
+    },
+    "120 PDF p. 6: 4.2. Local Similarity Measure (2ddbcc33fddfb8a3:p6:120:edb779b5b324)": {
+      "section": "120",
+      "pdf_page": 6,
+      "printed_page": "6 of 16"
+    },
+    "121 PDF p. 6: 4.2. Local Similarity Measure (2ddbcc33fddfb8a3:p6:121:01903f6d26f7)": {
+      "section": "121",
+      "pdf_page": 6,
+      "printed_page": "6 of 16"
+    },
+    "122 PDF p. 6: 4.2. Local Similarity Measure (2ddbcc33fddfb8a3:p6:122:ecc90f1e7aab)": {
+      "section": "122",
+      "pdf_page": 6,
+      "printed_page": "6 of 16"
+    },
+    "123 PDF p. 6: 4.2. Local Similarity Measure (2ddbcc33fddfb8a3:p6:123:621fac631d1a)": {
+      "section": "123",
+      "pdf_page": 6,
+      "printed_page": "6 of 16"
+    },
+    "124 PDF p. 6: 4.3. A 2-Order Additive Measure Method (2ddbcc33fddfb8a3:p6:124:76bddd7b8210)": {
+      "section": "124",
+      "pdf_page": 6,
+      "printed_page": "6 of 16"
+    },
+    "125 PDF p. 6: 4.3. A 2-Order Additive Measure Method (2ddbcc33fddfb8a3:p6:125:372a6470454f)": {
+      "section": "125",
+      "pdf_page": 6,
+      "printed_page": "6 of 16"
+    },
+    "126 PDF p. 6: 4.3. A 2-Order Additive Measure Method (2ddbcc33fddfb8a3:p6:126:9fba1686c71b)": {
+      "section": "126",
+      "pdf_page": 6,
+      "printed_page": "6 of 16"
+    },
+    "127 PDF p. 6: 4.3. A 2-Order Additive Measure Method (2ddbcc33fddfb8a3:p6:127:17236768b1d3)": {
+      "section": "127",
+      "pdf_page": 6,
+      "printed_page": "6 of 16"
+    },
+    "128 PDF p. 7: 4.3. A 2-Order Additive Measure Method (2ddbcc33fddfb8a3:p7:128:d5f5051f8f63)": {
+      "section": "128",
+      "pdf_page": 7,
+      "printed_page": "7 of 16"
+    },
+    "129 PDF p. 7: 4.3. A 2-Order Additive Measure Method (2ddbcc33fddfb8a3:p7:129:17236768b1d3)": {
+      "section": "129",
+      "pdf_page": 7,
+      "printed_page": "7 of 16"
+    },
+    "130 PDF p. 7: 4.3. A 2-Order Additive Measure Method (2ddbcc33fddfb8a3:p7:130:061a3d3be02b)": {
+      "section": "130",
+      "pdf_page": 7,
+      "printed_page": "7 of 16"
+    },
+    "131 PDF p. 7: 4.3. A 2-Order Additive Measure Method (2ddbcc33fddfb8a3:p7:131:fc2f27f24f14)": {
+      "section": "131",
+      "pdf_page": 7,
+      "printed_page": "7 of 16"
+    },
+    "132 PDF p. 7: 4.3. A 2-Order Additive Measure Method (2ddbcc33fddfb8a3:p7:132:0d8fd83289b0)": {
+      "section": "132",
+      "pdf_page": 7,
+      "printed_page": "7 of 16"
+    },
+    "133 PDF p. 7: 4.3. A 2-Order Additive Measure Method (2ddbcc33fddfb8a3:p7:133:d03f199b24de)": {
+      "section": "133",
+      "pdf_page": 7,
+      "printed_page": "7 of 16"
+    },
+    "134 PDF p. 7: 4.3. A 2-Order Additive Measure Method (2ddbcc33fddfb8a3:p7:134:3c31f1aa3211)": {
+      "section": "134",
+      "pdf_page": 7,
+      "printed_page": "7 of 16"
+    },
+    "135 PDF p. 7: 4.3. A 2-Order Additive Measure Method (2ddbcc33fddfb8a3:p7:135:fa91c2ba2ebb)": {
+      "section": "135",
+      "pdf_page": 7,
+      "printed_page": "7 of 16"
+    },
+    "136 PDF p. 7: 4.3. A 2-Order Additive Measure Method (2ddbcc33fddfb8a3:p7:136:edb779b5b324)": {
+      "section": "136",
+      "pdf_page": 7,
+      "printed_page": "7 of 16"
+    },
+    "137 PDF p. 7: 4.3. A 2-Order Additive Measure Method (2ddbcc33fddfb8a3:p7:137:01903f6d26f7)": {
+      "section": "137",
+      "pdf_page": 7,
+      "printed_page": "7 of 16"
+    },
+    "138 PDF p. 7: 4.3. A 2-Order Additive Measure Method (2ddbcc33fddfb8a3:p7:138:ecc90f1e7aab)": {
+      "section": "138",
+      "pdf_page": 7,
+      "printed_page": "7 of 16"
+    },
+    "139 PDF p. 7: 4.3. A 2-Order Additive Measure Method (2ddbcc33fddfb8a3:p7:139:621fac631d1a)": {
+      "section": "139",
+      "pdf_page": 7,
+      "printed_page": "7 of 16"
+    },
+    "140 PDF p. 7: 4.3. A 2-Order Additive Measure Method (2ddbcc33fddfb8a3:p7:140:76bddd7b8210)": {
+      "section": "140",
+      "pdf_page": 7,
+      "printed_page": "7 of 16"
+    },
+    "141 PDF p. 7: 4.3. A 2-Order Additive Measure Method (2ddbcc33fddfb8a3:p7:141:372a6470454f)": {
+      "section": "141",
+      "pdf_page": 7,
+      "printed_page": "7 of 16"
+    },
+    "142 PDF p. 7: 4.3. A 2-Order Additive Measure Method (2ddbcc33fddfb8a3:p7:142:9fba1686c71b)": {
+      "section": "142",
+      "pdf_page": 7,
+      "printed_page": "7 of 16"
+    },
+    "143 PDF p. 7: 4.3. A 2-Order Additive Measure Method (2ddbcc33fddfb8a3:p7:143:061a3d3be02b)": {
+      "section": "143",
+      "pdf_page": 7,
+      "printed_page": "7 of 16"
+    },
+    "144 PDF p. 7: 4.3. A 2-Order Additive Measure Method (2ddbcc33fddfb8a3:p7:144:ba27638550a8)": {
+      "section": "144",
+      "pdf_page": 7,
+      "printed_page": "7 of 16"
+    },
+    "145 PDF p. 7: 4.3. A 2-Order Additive Measure Method (2ddbcc33fddfb8a3:p7:145:a83728ba0311)": {
+      "section": "145",
+      "pdf_page": 7,
+      "printed_page": "7 of 16"
+    },
+    "146 PDF p. 7: 4.3. A 2-Order Additive Measure Method (2ddbcc33fddfb8a3:p7:146:45ef187910c6)": {
+      "section": "146",
+      "pdf_page": 7,
+      "printed_page": "7 of 16"
+    },
+    "147 PDF p. 7: 4.3. A 2-Order Additive Measure Method (2ddbcc33fddfb8a3:p7:147:fd86a3b69f89)": {
+      "section": "147",
+      "pdf_page": 7,
+      "printed_page": "7 of 16"
+    },
+    "148 PDF p. 7: 4.3. A 2-Order Additive Measure Method (2ddbcc33fddfb8a3:p7:148:142fd79cf767)": {
+      "section": "148",
+      "pdf_page": 7,
+      "printed_page": "7 of 16"
+    },
+    "149 PDF p. 7: 4.3. A 2-Order Additive Measure Method (2ddbcc33fddfb8a3:p7:149:c708a6ee3a44)": {
+      "section": "149",
+      "pdf_page": 7,
+      "printed_page": "7 of 16"
+    },
+    "150 PDF p. 7: 4.3. A 2-Order Additive Measure Method (2ddbcc33fddfb8a3:p7:150:96d21a750add)": {
+      "section": "150",
+      "pdf_page": 7,
+      "printed_page": "7 of 16"
+    },
+    "151 PDF p. 7: 4.3. A 2-Order Additive Measure Method (2ddbcc33fddfb8a3:p7:151:ab17cb33d933)": {
+      "section": "151",
+      "pdf_page": 7,
+      "printed_page": "7 of 16"
+    },
+    "152 PDF p. 7: 4.3. A 2-Order Additive Measure Method (2ddbcc33fddfb8a3:p7:152:4f4aa298d533)": {
+      "section": "152",
+      "pdf_page": 7,
+      "printed_page": "7 of 16"
+    },
+    "153 PDF p. 7: 4.3. A 2-Order Additive Measure Method (2ddbcc33fddfb8a3:p7:153:0d31b9fa0b0c)": {
+      "section": "153",
+      "pdf_page": 7,
+      "printed_page": "7 of 16"
+    },
+    "154 PDF p. 7: 4.3. A 2-Order Additive Measure Method (2ddbcc33fddfb8a3:p7:154:915ba0619cf9)": {
+      "section": "154",
+      "pdf_page": 7,
+      "printed_page": "7 of 16"
+    },
+    "155 PDF p. 7: 4.3. A 2-Order Additive Measure Method (2ddbcc33fddfb8a3:p7:155:1e4b8ab4092e)": {
+      "section": "155",
+      "pdf_page": 7,
+      "printed_page": "7 of 16"
+    },
+    "156 PDF p. 7: 4.3. A 2-Order Additive Measure Method (2ddbcc33fddfb8a3:p7:156:7885007c14ad)": {
+      "section": "156",
+      "pdf_page": 7,
+      "printed_page": "7 of 16"
+    },
+    "157 PDF p. 7: 4.3. A 2-Order Additive Measure Method (2ddbcc33fddfb8a3:p7:157:a4472a633c6c)": {
+      "section": "157",
+      "pdf_page": 7,
+      "printed_page": "7 of 16"
+    },
+    "158 PDF p. 7: 4.3. A 2-Order Additive Measure Method (2ddbcc33fddfb8a3:p7:158:b398f89199d4)": {
+      "section": "158",
+      "pdf_page": 7,
+      "printed_page": "7 of 16"
+    },
+    "159 PDF p. 7: 4.3. A 2-Order Additive Measure Method (2ddbcc33fddfb8a3:p7:159:90b141602055)": {
+      "section": "159",
+      "pdf_page": 7,
+      "printed_page": "7 of 16"
+    },
+    "160 PDF p. 7: 4.3. A 2-Order Additive Measure Method (2ddbcc33fddfb8a3:p7:160:a7236dcfe4ef)": {
+      "section": "160",
+      "pdf_page": 7,
+      "printed_page": "7 of 16"
+    },
+    "161 PDF p. 7: 4.3. A 2-Order Additive Measure Method (2ddbcc33fddfb8a3:p7:161:90a9fc0d0c74)": {
+      "section": "161",
+      "pdf_page": 7,
+      "printed_page": "7 of 16"
+    },
+    "162 PDF p. 7: 4.3. A 2-Order Additive Measure Method (2ddbcc33fddfb8a3:p7:162:d33d211da4a9)": {
+      "section": "162",
+      "pdf_page": 7,
+      "printed_page": "7 of 16"
+    },
+    "163 PDF p. 7: 4.3. A 2-Order Additive Measure Method (2ddbcc33fddfb8a3:p7:163:1b16b1df538b)": {
+      "section": "163",
+      "pdf_page": 7,
+      "printed_page": "7 of 16"
+    },
+    "164 PDF p. 7: 4.3. A 2-Order Additive Measure Method (2ddbcc33fddfb8a3:p7:164:be27c7179a61)": {
+      "section": "164",
+      "pdf_page": 7,
+      "printed_page": "7 of 16"
+    },
+    "165 PDF p. 7: 4.3. A 2-Order Additive Measure Method (2ddbcc33fddfb8a3:p7:165:b2783091a3e9)": {
+      "section": "165",
+      "pdf_page": 7,
+      "printed_page": "7 of 16"
+    },
+    "166 PDF p. 7: 4.3. A 2-Order Additive Measure Method (2ddbcc33fddfb8a3:p7:166:e908541b61fc)": {
+      "section": "166",
+      "pdf_page": 7,
+      "printed_page": "7 of 16"
+    },
+    "167 PDF p. 7: 4.3. A 2-Order Additive Measure Method (2ddbcc33fddfb8a3:p7:167:bfd0900994bc)": {
+      "section": "167",
+      "pdf_page": 7,
+      "printed_page": "7 of 16"
+    },
+    "168 PDF p. 7: 4.3. A 2-Order Additive Measure Method (2ddbcc33fddfb8a3:p7:168:bc0a842e5369)": {
+      "section": "168",
+      "pdf_page": 7,
+      "printed_page": "7 of 16"
+    },
+    "169 PDF p. 7: 4.3. A 2-Order Additive Measure Method (2ddbcc33fddfb8a3:p7:169:98cc8d573026)": {
+      "section": "169",
+      "pdf_page": 7,
+      "printed_page": "7 of 16"
+    },
+    "170 PDF p. 7: 4.3. A 2-Order Additive Measure Method (2ddbcc33fddfb8a3:p7:170:55ae657cdd29)": {
+      "section": "170",
+      "pdf_page": 7,
+      "printed_page": "7 of 16"
+    },
+    "171 PDF p. 7: 4.3. A 2-Order Additive Measure Method (2ddbcc33fddfb8a3:p7:171:f560bbf702e1)": {
+      "section": "171",
+      "pdf_page": 7,
+      "printed_page": "7 of 16"
+    },
+    "172 PDF p. 7: 4.3. A 2-Order Additive Measure Method (2ddbcc33fddfb8a3:p7:172:c27ab6563152)": {
+      "section": "172",
+      "pdf_page": 7,
+      "printed_page": "7 of 16"
+    },
+    "173 PDF p. 7: 4.3. A 2-Order Additive Measure Method (2ddbcc33fddfb8a3:p7:173:be97394fd278)": {
+      "section": "173",
+      "pdf_page": 7,
+      "printed_page": "7 of 16"
+    },
+    "174 PDF p. 8: 4.3. A 2-Order Additive Measure Method (2ddbcc33fddfb8a3:p8:174:e640e09c10e1)": {
+      "section": "174",
+      "pdf_page": 8,
+      "printed_page": "8 of 16"
+    },
+    "175 PDF p. 8: 4.3. A 2-Order Additive Measure Method (2ddbcc33fddfb8a3:p8:175:4af2c6e701da)": {
+      "section": "175",
+      "pdf_page": 8,
+      "printed_page": "8 of 16"
+    },
+    "176 PDF p. 8: 4.3. A 2-Order Additive Measure Method (2ddbcc33fddfb8a3:p8:176:925ab745021e)": {
+      "section": "176",
+      "pdf_page": 8,
+      "printed_page": "8 of 16"
+    },
+    "177 PDF p. 8: 4.3. A 2-Order Additive Measure Method (2ddbcc33fddfb8a3:p8:177:84673bfbfeca)": {
+      "section": "177",
+      "pdf_page": 8,
+      "printed_page": "8 of 16"
+    },
+    "178 PDF p. 8: 4.3. A 2-Order Additive Measure Method (2ddbcc33fddfb8a3:p8:178:443a30d2bc22)": {
+      "section": "178",
+      "pdf_page": 8,
+      "printed_page": "8 of 16"
+    },
+    "179 PDF p. 8: 4.3. A 2-Order Additive Measure Method (2ddbcc33fddfb8a3:p8:179:bca9952958de)": {
+      "section": "179",
+      "pdf_page": 8,
+      "printed_page": "8 of 16"
+    },
+    "180 PDF p. 8: 4.3. A 2-Order Additive Measure Method (2ddbcc33fddfb8a3:p8:180:fffdd1924b27)": {
+      "section": "180",
+      "pdf_page": 8,
+      "printed_page": "8 of 16"
+    },
+    "181 PDF p. 8: 4.3. A 2-Order Additive Measure Method (2ddbcc33fddfb8a3:p8:181:bfbbff09d6f6)": {
+      "section": "181",
+      "pdf_page": 8,
+      "printed_page": "8 of 16"
+    },
+    "182 PDF p. 8: 4.3. A 2-Order Additive Measure Method (2ddbcc33fddfb8a3:p8:182:9229da0fc437)": {
+      "section": "182",
+      "pdf_page": 8,
+      "printed_page": "8 of 16"
+    },
+    "183 PDF p. 8: 4.3. A 2-Order Additive Measure Method (2ddbcc33fddfb8a3:p8:183:196dfef3773e)": {
+      "section": "183",
+      "pdf_page": 8,
+      "printed_page": "8 of 16"
+    },
+    "184 PDF p. 8: 4.3. A 2-Order Additive Measure Method (2ddbcc33fddfb8a3:p8:184:eb30db5ebec4)": {
+      "section": "184",
+      "pdf_page": 8,
+      "printed_page": "8 of 16"
+    },
+    "185 PDF p. 8: 4.3. A 2-Order Additive Measure Method (2ddbcc33fddfb8a3:p8:185:4be5d0898e4c)": {
+      "section": "185",
+      "pdf_page": 8,
+      "printed_page": "8 of 16"
+    },
+    "186 PDF p. 8: 4.3. A 2-Order Additive Measure Method (2ddbcc33fddfb8a3:p8:186:b06df67c9a3e)": {
+      "section": "186",
+      "pdf_page": 8,
+      "printed_page": "8 of 16"
+    },
+    "187 PDF p. 8: 4.3. A 2-Order Additive Measure Method (2ddbcc33fddfb8a3:p8:187:2075210a4cce)": {
+      "section": "187",
+      "pdf_page": 8,
+      "printed_page": "8 of 16"
+    },
+    "188 PDF p. 8: 4.3. A 2-Order Additive Measure Method (2ddbcc33fddfb8a3:p8:188:7d5bb7c29af4)": {
+      "section": "188",
+      "pdf_page": 8,
+      "printed_page": "8 of 16"
+    },
+    "189 PDF p. 8: 4.3. A 2-Order Additive Measure Method (2ddbcc33fddfb8a3:p8:189:2cf053d869ee)": {
+      "section": "189",
+      "pdf_page": 8,
+      "printed_page": "8 of 16"
+    },
+    "190 PDF p. 8: 4.3. A 2-Order Additive Measure Method (2ddbcc33fddfb8a3:p8:190:a5f9bcf730e5)": {
+      "section": "190",
+      "pdf_page": 8,
+      "printed_page": "8 of 16"
+    },
+    "191 PDF p. 8: 4.3. A 2-Order Additive Measure Method (2ddbcc33fddfb8a3:p8:191:2f1dfa155660)": {
+      "section": "191",
+      "pdf_page": 8,
+      "printed_page": "8 of 16"
+    },
+    "192 PDF p. 8: 4.3. A 2-Order Additive Measure Method (2ddbcc33fddfb8a3:p8:192:2cf053d869ee)": {
+      "section": "192",
+      "pdf_page": 8,
+      "printed_page": "8 of 16"
+    },
+    "193 PDF p. 8: 4.3. A 2-Order Additive Measure Method (2ddbcc33fddfb8a3:p8:193:c9d869a1fd9c)": {
+      "section": "193",
+      "pdf_page": 8,
+      "printed_page": "8 of 16"
+    },
+    "194 PDF p. 8: 4.3. A 2-Order Additive Measure Method (2ddbcc33fddfb8a3:p8:194:93733bc59e5a)": {
+      "section": "194",
+      "pdf_page": 8,
+      "printed_page": "8 of 16"
+    },
+    "195 PDF p. 8: 4.3. A 2-Order Additive Measure Method (2ddbcc33fddfb8a3:p8:195:1b16b1df538b)": {
+      "section": "195",
+      "pdf_page": 8,
+      "printed_page": "8 of 16"
+    },
+    "196 PDF p. 8: 4.3. A 2-Order Additive Measure Method (2ddbcc33fddfb8a3:p8:196:be27c7179a61)": {
+      "section": "196",
+      "pdf_page": 8,
+      "printed_page": "8 of 16"
+    },
+    "197 PDF p. 8: 4.3. A 2-Order Additive Measure Method (2ddbcc33fddfb8a3:p8:197:b2783091a3e9)": {
+      "section": "197",
+      "pdf_page": 8,
+      "printed_page": "8 of 16"
+    },
+    "198 PDF p. 8: 4.3. A 2-Order Additive Measure Method (2ddbcc33fddfb8a3:p8:198:5b5faa79be4b)": {
+      "section": "198",
+      "pdf_page": 8,
+      "printed_page": "8 of 16"
+    },
+    "199 PDF p. 8: 4.3. A 2-Order Additive Measure Method (2ddbcc33fddfb8a3:p8:199:cd8734e4d42e)": {
+      "section": "199",
+      "pdf_page": 8,
+      "printed_page": "8 of 16"
+    },
+    "200 PDF p. 8: 4.3. A 2-Order Additive Measure Method (2ddbcc33fddfb8a3:p8:200:7313fe00df95)": {
+      "section": "200",
+      "pdf_page": 8,
+      "printed_page": "8 of 16"
+    },
+    "201 PDF p. 8: 4.3. A 2-Order Additive Measure Method (2ddbcc33fddfb8a3:p8:201:055a0e1b3415)": {
+      "section": "201",
+      "pdf_page": 8,
+      "printed_page": "8 of 16"
+    },
+    "202 PDF p. 8: 4.3. A 2-Order Additive Measure Method (2ddbcc33fddfb8a3:p8:202:a6dbcff399f5)": {
+      "section": "202",
+      "pdf_page": 8,
+      "printed_page": "8 of 16"
+    },
+    "203 PDF p. 8: 4.3. A 2-Order Additive Measure Method (2ddbcc33fddfb8a3:p8:203:df72fab0fd0a)": {
+      "section": "203",
+      "pdf_page": 8,
+      "printed_page": "8 of 16"
+    },
+    "204 PDF p. 8: 4.3. A 2-Order Additive Measure Method (2ddbcc33fddfb8a3:p8:204:2cf053d869ee)": {
+      "section": "204",
+      "pdf_page": 8,
+      "printed_page": "8 of 16"
+    },
+    "205 PDF p. 8: 4.3. A 2-Order Additive Measure Method (2ddbcc33fddfb8a3:p8:205:20ccc176f9af)": {
+      "section": "205",
+      "pdf_page": 8,
+      "printed_page": "8 of 16"
+    },
+    "206 PDF p. 8: 4.3. A 2-Order Additive Measure Method (2ddbcc33fddfb8a3:p8:206:2cf053d869ee)": {
+      "section": "206",
+      "pdf_page": 8,
+      "printed_page": "8 of 16"
+    },
+    "207 PDF p. 8: 4.3. A 2-Order Additive Measure Method (2ddbcc33fddfb8a3:p8:207:c9d869a1fd9c)": {
+      "section": "207",
+      "pdf_page": 8,
+      "printed_page": "8 of 16"
+    },
+    "208 PDF p. 8: 4.3. A 2-Order Additive Measure Method (2ddbcc33fddfb8a3:p8:208:5e317e6e8e3f)": {
+      "section": "208",
+      "pdf_page": 8,
+      "printed_page": "8 of 16"
+    },
+    "209 PDF p. 8: 4.3. A 2-Order Additive Measure Method (2ddbcc33fddfb8a3:p8:209:d10b36aa74a5)": {
+      "section": "209",
+      "pdf_page": 8,
+      "printed_page": "8 of 16"
+    },
+    "210 PDF p. 8: 4.3. A 2-Order Additive Measure Method (2ddbcc33fddfb8a3:p8:210:0ba5650a8073)": {
+      "section": "210",
+      "pdf_page": 8,
+      "printed_page": "8 of 16"
+    },
+    "211 PDF p. 8: 4.3. A 2-Order Additive Measure Method (2ddbcc33fddfb8a3:p8:211:8fc85bbcaa4b)": {
+      "section": "211",
+      "pdf_page": 8,
+      "printed_page": "8 of 16"
+    },
+    "212 PDF p. 8: 4.3. A 2-Order Additive Measure Method (2ddbcc33fddfb8a3:p8:212:695cf758b0ee)": {
+      "section": "212",
+      "pdf_page": 8,
+      "printed_page": "8 of 16"
+    },
+    "213 PDF p. 8: 4.3. A 2-Order Additive Measure Method (2ddbcc33fddfb8a3:p8:213:59cba7d0ad0d)": {
+      "section": "213",
+      "pdf_page": 8,
+      "printed_page": "8 of 16"
+    },
+    "214 PDF p. 8: 4.3. A 2-Order Additive Measure Method (2ddbcc33fddfb8a3:p8:214:1cc23ad49712)": {
+      "section": "214",
+      "pdf_page": 8,
+      "printed_page": "8 of 16"
+    },
+    "215 PDF p. 8: 4.3. A 2-Order Additive Measure Method (2ddbcc33fddfb8a3:p8:215:96064b60e4ec)": {
+      "section": "215",
+      "pdf_page": 8,
+      "printed_page": "8 of 16"
+    },
+    "216 PDF p. 8: 4.3. A 2-Order Additive Measure Method (2ddbcc33fddfb8a3:p8:216:6207aa2b6b6d)": {
+      "section": "216",
+      "pdf_page": 8,
+      "printed_page": "8 of 16"
+    },
+    "217 PDF p. 8: 4.3. A 2-Order Additive Measure Method (2ddbcc33fddfb8a3:p8:217:c130fcd7c133)": {
+      "section": "217",
+      "pdf_page": 8,
+      "printed_page": "8 of 16"
+    },
+    "218 PDF p. 8: 4.3. A 2-Order Additive Measure Method (2ddbcc33fddfb8a3:p8:218:a1655dab3293)": {
+      "section": "218",
+      "pdf_page": 8,
+      "printed_page": "8 of 16"
+    },
+    "219 PDF p. 9: 4.3. A 2-Order Additive Measure Method (2ddbcc33fddfb8a3:p9:219:af43ee0c75d5)": {
+      "section": "219",
+      "pdf_page": 9,
+      "printed_page": "9 of 16"
+    },
+    "220 PDF p. 9: 4.3. A 2-Order Additive Measure Method (2ddbcc33fddfb8a3:p9:220:4ddd9193ac0d)": {
+      "section": "220",
+      "pdf_page": 9,
+      "printed_page": "9 of 16"
+    },
+    "221 PDF p. 9: 4.3. A 2-Order Additive Measure Method (2ddbcc33fddfb8a3:p9:221:a5eab360cad7)": {
+      "section": "221",
+      "pdf_page": 9,
+      "printed_page": "9 of 16"
+    },
+    "222 PDF p. 9: 4.3. A 2-Order Additive Measure Method (2ddbcc33fddfb8a3:p9:222:be27c7179a61)": {
+      "section": "222",
+      "pdf_page": 9,
+      "printed_page": "9 of 16"
+    },
+    "223 PDF p. 9: 4.3. A 2-Order Additive Measure Method (2ddbcc33fddfb8a3:p9:223:b2783091a3e9)": {
+      "section": "223",
+      "pdf_page": 9,
+      "printed_page": "9 of 16"
+    },
+    "224 PDF p. 9: 4.3. A 2-Order Additive Measure Method (2ddbcc33fddfb8a3:p9:224:be27c7179a61)": {
+      "section": "224",
+      "pdf_page": 9,
+      "printed_page": "9 of 16"
+    },
+    "225 PDF p. 9: 4.3. A 2-Order Additive Measure Method (2ddbcc33fddfb8a3:p9:225:4a27f0f139ad)": {
+      "section": "225",
+      "pdf_page": 9,
+      "printed_page": "9 of 16"
+    },
+    "226 PDF p. 9: 4.3. A 2-Order Additive Measure Method (2ddbcc33fddfb8a3:p9:226:a4472a633c6c)": {
+      "section": "226",
+      "pdf_page": 9,
+      "printed_page": "9 of 16"
+    },
+    "227 PDF p. 9: 4.3. A 2-Order Additive Measure Method (2ddbcc33fddfb8a3:p9:227:372f31071665)": {
+      "section": "227",
+      "pdf_page": 9,
+      "printed_page": "9 of 16"
+    },
+    "228 PDF p. 9: 4.3. A 2-Order Additive Measure Method (2ddbcc33fddfb8a3:p9:228:12230f89b4e2)": {
+      "section": "228",
+      "pdf_page": 9,
+      "printed_page": "9 of 16"
+    },
+    "229 PDF p. 9: 4.3. A 2-Order Additive Measure Method (2ddbcc33fddfb8a3:p9:229:a4472a633c6c)": {
+      "section": "229",
+      "pdf_page": 9,
+      "printed_page": "9 of 16"
+    },
+    "230 PDF p. 9: 4.3. A 2-Order Additive Measure Method (2ddbcc33fddfb8a3:p9:230:09441b9303a3)": {
+      "section": "230",
+      "pdf_page": 9,
+      "printed_page": "9 of 16"
+    },
+    "231 PDF p. 9: 4.3. A 2-Order Additive Measure Method (2ddbcc33fddfb8a3:p9:231:71f497db4b4f)": {
+      "section": "231",
+      "pdf_page": 9,
+      "printed_page": "9 of 16"
+    },
+    "232 PDF p. 9: 4.3. A 2-Order Additive Measure Method (2ddbcc33fddfb8a3:p9:232:021fb596db81)": {
+      "section": "232",
+      "pdf_page": 9,
+      "printed_page": "9 of 16"
+    },
+    "233 PDF p. 9: 4.3. A 2-Order Additive Measure Method (2ddbcc33fddfb8a3:p9:233:7202ce9d6e5d)": {
+      "section": "233",
+      "pdf_page": 9,
+      "printed_page": "9 of 16"
+    },
+    "234 PDF p. 9: 4.3. A 2-Order Additive Measure Method (2ddbcc33fddfb8a3:p9:234:e8d6e5e897ea)": {
+      "section": "234",
+      "pdf_page": 9,
+      "printed_page": "9 of 16"
+    },
+    "235 PDF p. 9: 4.3. A 2-Order Additive Measure Method (2ddbcc33fddfb8a3:p9:235:81f21676f09a)": {
+      "section": "235",
+      "pdf_page": 9,
+      "printed_page": "9 of 16"
+    },
+    "236 PDF p. 9: 4.3. A 2-Order Additive Measure Method (2ddbcc33fddfb8a3:p9:236:6c2d89f668f6)": {
+      "section": "236",
+      "pdf_page": 9,
+      "printed_page": "9 of 16"
+    },
+    "237 PDF p. 9: 4.3. A 2-Order Additive Measure Method (2ddbcc33fddfb8a3:p9:237:5a0e4de58cdc)": {
+      "section": "237",
+      "pdf_page": 9,
+      "printed_page": "9 of 16"
+    },
+    "238 PDF p. 9: 4.3. A 2-Order Additive Measure Method (2ddbcc33fddfb8a3:p9:238:82637bf3623f)": {
+      "section": "238",
+      "pdf_page": 9,
+      "printed_page": "9 of 16"
+    },
+    "239 PDF p. 9: 4.3. A 2-Order Additive Measure Method (2ddbcc33fddfb8a3:p9:239:ecc0a34a0d3a)": {
+      "section": "239",
+      "pdf_page": 9,
+      "printed_page": "9 of 16"
+    },
+    "240 PDF p. 9: 4.3. A 2-Order Additive Measure Method (2ddbcc33fddfb8a3:p9:240:e588dab8a858)": {
+      "section": "240",
+      "pdf_page": 9,
+      "printed_page": "9 of 16"
+    },
+    "241 PDF p. 9: 4.3. A 2-Order Additive Measure Method (2ddbcc33fddfb8a3:p9:241:1616296e1d97)": {
+      "section": "241",
+      "pdf_page": 9,
+      "printed_page": "9 of 16"
+    },
+    "242 PDF p. 9: 4.3. A 2-Order Additive Measure Method (2ddbcc33fddfb8a3:p9:242:a4472a633c6c)": {
+      "section": "242",
+      "pdf_page": 9,
+      "printed_page": "9 of 16"
+    },
+    "243 PDF p. 9: 4.3. A 2-Order Additive Measure Method (2ddbcc33fddfb8a3:p9:243:90a9fc0d0c74)": {
+      "section": "243",
+      "pdf_page": 9,
+      "printed_page": "9 of 16"
+    },
+    "244 PDF p. 9: 4.3. A 2-Order Additive Measure Method (2ddbcc33fddfb8a3:p9:244:bb52f4ae8a68)": {
+      "section": "244",
+      "pdf_page": 9,
+      "printed_page": "9 of 16"
+    },
+    "245 PDF p. 9: 4.3. A 2-Order Additive Measure Method (2ddbcc33fddfb8a3:p9:245:b734d4da3893)": {
+      "section": "245",
+      "pdf_page": 9,
+      "printed_page": "9 of 16"
+    },
+    "246 PDF p. 9: 4.3. A 2-Order Additive Measure Method (2ddbcc33fddfb8a3:p9:246:279b6807ae5a)": {
+      "section": "246",
+      "pdf_page": 9,
+      "printed_page": "9 of 16"
+    },
+    "247 PDF p. 9: 4.3. A 2-Order Additive Measure Method (2ddbcc33fddfb8a3:p9:247:d73136de2b90)": {
+      "section": "247",
+      "pdf_page": 9,
+      "printed_page": "9 of 16"
+    },
+    "248 PDF p. 9: 4.3. A 2-Order Additive Measure Method (2ddbcc33fddfb8a3:p9:248:dc998cb32ea6)": {
+      "section": "248",
+      "pdf_page": 9,
+      "printed_page": "9 of 16"
+    },
+    "249 PDF p. 9: 4.3. A 2-Order Additive Measure Method (2ddbcc33fddfb8a3:p9:249:f08824d13fee)": {
+      "section": "249",
+      "pdf_page": 9,
+      "printed_page": "9 of 16"
+    },
+    "250 PDF p. 9: 4.4. Global Similarity (2ddbcc33fddfb8a3:p9:250:6dc04cbedc3e)": {
+      "section": "250",
+      "pdf_page": 9,
+      "printed_page": "9 of 16"
+    },
+    "251 PDF p. 9: 4.4. Global Similarity (2ddbcc33fddfb8a3:p9:251:f40c4979b697)": {
+      "section": "251",
+      "pdf_page": 9,
+      "printed_page": "9 of 16"
+    },
+    "252 PDF p. 9: 4.4. Global Similarity (2ddbcc33fddfb8a3:p9:252:6da43b944e49)": {
+      "section": "252",
+      "pdf_page": 9,
+      "printed_page": "9 of 16"
+    },
+    "253 PDF p. 9: 4.4. Global Similarity (2ddbcc33fddfb8a3:p9:253:be27c7179a61)": {
+      "section": "253",
+      "pdf_page": 9,
+      "printed_page": "9 of 16"
+    },
+    "254 PDF p. 9: 4.4. Global Similarity (2ddbcc33fddfb8a3:p9:254:b2783091a3e9)": {
+      "section": "254",
+      "pdf_page": 9,
+      "printed_page": "9 of 16"
+    },
+    "255 PDF p. 9: 4.4. Global Similarity (2ddbcc33fddfb8a3:p9:255:df985d4bec20)": {
+      "section": "255",
+      "pdf_page": 9,
+      "printed_page": "9 of 16"
+    },
+    "256 PDF p. 9: 4.4. Global Similarity (2ddbcc33fddfb8a3:p9:256:96f7876b4c54)": {
+      "section": "256",
+      "pdf_page": 9,
+      "printed_page": "9 of 16"
+    },
+    "257 PDF p. 9: 4.4. Global Similarity (2ddbcc33fddfb8a3:p9:257:3d066cfc314b)": {
+      "section": "257",
+      "pdf_page": 9,
+      "printed_page": "9 of 16"
+    },
+    "258 PDF p. 9: 4.4. Global Similarity (2ddbcc33fddfb8a3:p9:258:148bc67a0bda)": {
+      "section": "258",
+      "pdf_page": 9,
+      "printed_page": "9 of 16"
+    },
+    "259 PDF p. 9: 4.4. Global Similarity (2ddbcc33fddfb8a3:p9:259:e48dc8f567e6)": {
+      "section": "259",
+      "pdf_page": 9,
+      "printed_page": "9 of 16"
+    },
+    "260 PDF p. 9: 4.4. Global Similarity (2ddbcc33fddfb8a3:p9:260:021fb596db81)": {
+      "section": "260",
+      "pdf_page": 9,
+      "printed_page": "9 of 16"
+    },
+    "261 PDF p. 9: 4.4. Global Similarity (2ddbcc33fddfb8a3:p9:261:614812cd13bd)": {
+      "section": "261",
+      "pdf_page": 9,
+      "printed_page": "9 of 16"
+    },
+    "262 PDF p. 9: 4.4. Global Similarity (2ddbcc33fddfb8a3:p9:262:d10b36aa74a5)": {
+      "section": "262",
+      "pdf_page": 9,
+      "printed_page": "9 of 16"
+    },
+    "263 PDF p. 9: 4.4. Global Similarity (2ddbcc33fddfb8a3:p9:263:548acbe9ffb5)": {
+      "section": "263",
+      "pdf_page": 9,
+      "printed_page": "9 of 16"
+    },
+    "264 PDF p. 9: 4.4. Global Similarity (2ddbcc33fddfb8a3:p9:264:cb49a8bb5c7d)": {
+      "section": "264",
+      "pdf_page": 9,
+      "printed_page": "9 of 16"
+    },
+    "265 PDF p. 9: 4.4. Global Similarity (2ddbcc33fddfb8a3:p9:265:1aa7d7d68b67)": {
+      "section": "265",
+      "pdf_page": 9,
+      "printed_page": "9 of 16"
+    },
+    "266 PDF p. 10: 4.4. Global Similarity (2ddbcc33fddfb8a3:p10:266:3eb8f3cf1a87)": {
+      "section": "266",
+      "pdf_page": 10,
+      "printed_page": "10 of 16"
+    },
+    "267 PDF p. 10: 5. Experimental Study and Discussion (2ddbcc33fddfb8a3:p10:267:552c61c354de)": {
+      "section": "267",
+      "pdf_page": 10,
+      "printed_page": "10 of 16"
+    },
+    "268 PDF p. 10: 5. Experimental Study and Discussion (2ddbcc33fddfb8a3:p10:268:4107e9798d82)": {
+      "section": "268",
+      "pdf_page": 10,
+      "printed_page": "10 of 16"
+    },
+    "269 PDF p. 10: 5. Experimental Study and Discussion (2ddbcc33fddfb8a3:p10:269:ef2e0a6a2b57)": {
+      "section": "269",
+      "pdf_page": 10,
+      "printed_page": "10 of 16"
+    },
+    "270 PDF p. 10: 5. Experimental Study and Discussion (2ddbcc33fddfb8a3:p10:270:7a987f887d11)": {
+      "section": "270",
+      "pdf_page": 10,
+      "printed_page": "10 of 16"
+    },
+    "271 PDF p. 10: 5. Experimental Study and Discussion (2ddbcc33fddfb8a3:p10:271:ac94114cd82f)": {
+      "section": "271",
+      "pdf_page": 10,
+      "printed_page": "10 of 16"
+    },
+    "272 PDF p. 10: 5. Experimental Study and Discussion (2ddbcc33fddfb8a3:p10:272:07f78e71d32b)": {
+      "section": "272",
+      "pdf_page": 10,
+      "printed_page": "10 of 16"
+    },
+    "273 PDF p. 10: 5. Experimental Study and Discussion (2ddbcc33fddfb8a3:p10:273:447f87dfe3b7)": {
+      "section": "273",
+      "pdf_page": 10,
+      "printed_page": "10 of 16"
+    },
+    "274 PDF p. 10: 5. Experimental Study and Discussion (2ddbcc33fddfb8a3:p10:274:e2ea76927331)": {
+      "section": "274",
+      "pdf_page": 10,
+      "printed_page": "10 of 16"
+    },
+    "275 PDF p. 10: 5. Experimental Study and Discussion (2ddbcc33fddfb8a3:p10:275:39808de09c2e)": {
+      "section": "275",
+      "pdf_page": 10,
+      "printed_page": "10 of 16"
+    },
+    "276 PDF p. 10: 5.1. Nonadditive Measure Calculation (2ddbcc33fddfb8a3:p10:276:9e5209368fae)": {
+      "section": "276",
+      "pdf_page": 10,
+      "printed_page": "10 of 16"
+    },
+    "277 PDF p. 10: 5.1. Nonadditive Measure Calculation (2ddbcc33fddfb8a3:p10:277:799155de67c1)": {
+      "section": "277",
+      "pdf_page": 10,
+      "printed_page": "10 of 16"
+    },
+    "278 PDF p. 10: 5.1. Nonadditive Measure Calculation (2ddbcc33fddfb8a3:p10:278:dd0cc10d9d7b)": {
+      "section": "278",
+      "pdf_page": 10,
+      "printed_page": "10 of 16"
+    },
+    "279 PDF p. 10: 5.1. Nonadditive Measure Calculation (2ddbcc33fddfb8a3:p10:279:b1e565089247)": {
+      "section": "279",
+      "pdf_page": 10,
+      "printed_page": "10 of 16"
+    },
+    "280 PDF p. 10: 5.1. Nonadditive Measure Calculation (2ddbcc33fddfb8a3:p10:280:bc328b0c166b)": {
+      "section": "280",
+      "pdf_page": 10,
+      "printed_page": "10 of 16"
+    },
+    "281 PDF p. 10: 5.1. Nonadditive Measure Calculation (2ddbcc33fddfb8a3:p10:281:74de9ef76e61)": {
+      "section": "281",
+      "pdf_page": 10,
+      "printed_page": "10 of 16"
+    },
+    "282 PDF p. 10: 5.1. Nonadditive Measure Calculation (2ddbcc33fddfb8a3:p10:282:ca21ea1ea044)": {
+      "section": "282",
+      "pdf_page": 10,
+      "printed_page": "10 of 16"
+    },
+    "283 PDF p. 10: 5.1. Nonadditive Measure Calculation (2ddbcc33fddfb8a3:p10:283:5277ca8bb79b)": {
+      "section": "283",
+      "pdf_page": 10,
+      "printed_page": "10 of 16"
+    },
+    "284 PDF p. 10: 5.1. Nonadditive Measure Calculation (2ddbcc33fddfb8a3:p10:284:7729d830ad7c)": {
+      "section": "284",
+      "pdf_page": 10,
+      "printed_page": "10 of 16"
+    },
+    "285 PDF p. 10: 5.1. Nonadditive Measure Calculation (2ddbcc33fddfb8a3:p10:285:7d823c27cec3)": {
+      "section": "285",
+      "pdf_page": 10,
+      "printed_page": "10 of 16"
+    },
+    "286 PDF p. 11: 5.1. Nonadditive Measure Calculation (2ddbcc33fddfb8a3:p11:286:af8981083ce8)": {
+      "section": "286",
+      "pdf_page": 11,
+      "printed_page": "11 of 16"
+    },
+    "287 PDF p. 11: 5.1. Nonadditive Measure Calculation (2ddbcc33fddfb8a3:p11:287:b06df67c9a3e)": {
+      "section": "287",
+      "pdf_page": 11,
+      "printed_page": "11 of 16"
+    },
+    "288 PDF p. 11: 5.1. Nonadditive Measure Calculation (2ddbcc33fddfb8a3:p11:288:2075210a4cce)": {
+      "section": "288",
+      "pdf_page": 11,
+      "printed_page": "11 of 16"
+    },
+    "289 PDF p. 11: 5.1. Nonadditive Measure Calculation (2ddbcc33fddfb8a3:p11:289:0b315fb9aab0)": {
+      "section": "289",
+      "pdf_page": 11,
+      "printed_page": "11 of 16"
+    },
+    "290 PDF p. 11: 5.1. Nonadditive Measure Calculation (2ddbcc33fddfb8a3:p11:290:3eaf3bc07d2a)": {
+      "section": "290",
+      "pdf_page": 11,
+      "printed_page": "11 of 16"
+    },
+    "291 PDF p. 11: 5.1. Nonadditive Measure Calculation (2ddbcc33fddfb8a3:p11:291:6b56a86791de)": {
+      "section": "291",
+      "pdf_page": 11,
+      "printed_page": "11 of 16"
+    },
+    "292 PDF p. 11: 5.1. Nonadditive Measure Calculation (2ddbcc33fddfb8a3:p11:292:87464fd40145)": {
+      "section": "292",
+      "pdf_page": 11,
+      "printed_page": "11 of 16"
+    },
+    "293 PDF p. 11: 5.1. Nonadditive Measure Calculation (2ddbcc33fddfb8a3:p11:293:0b315fb9aab0)": {
+      "section": "293",
+      "pdf_page": 11,
+      "printed_page": "11 of 16"
+    },
+    "294 PDF p. 11: 5.1. Nonadditive Measure Calculation (2ddbcc33fddfb8a3:p11:294:c2a87eaea4ca)": {
+      "section": "294",
+      "pdf_page": 11,
+      "printed_page": "11 of 16"
+    },
+    "295 PDF p. 11: 5.1. Nonadditive Measure Calculation (2ddbcc33fddfb8a3:p11:295:b86e787bd524)": {
+      "section": "295",
+      "pdf_page": 11,
+      "printed_page": "11 of 16"
+    },
+    "296 PDF p. 11: 5.1. Nonadditive Measure Calculation (2ddbcc33fddfb8a3:p11:296:87464fd40145)": {
+      "section": "296",
+      "pdf_page": 11,
+      "printed_page": "11 of 16"
+    },
+    "297 PDF p. 11: 5.1. Nonadditive Measure Calculation (2ddbcc33fddfb8a3:p11:297:0b315fb9aab0)": {
+      "section": "297",
+      "pdf_page": 11,
+      "printed_page": "11 of 16"
+    },
+    "298 PDF p. 11: 5.1. Nonadditive Measure Calculation (2ddbcc33fddfb8a3:p11:298:1fdf096ec7ba)": {
+      "section": "298",
+      "pdf_page": 11,
+      "printed_page": "11 of 16"
+    },
+    "299 PDF p. 11: 5.1. Nonadditive Measure Calculation (2ddbcc33fddfb8a3:p11:299:b7c513cf5523)": {
+      "section": "299",
+      "pdf_page": 11,
+      "printed_page": "11 of 16"
+    },
+    "300 PDF p. 11: 5.1. Nonadditive Measure Calculation (2ddbcc33fddfb8a3:p11:300:87464fd40145)": {
+      "section": "300",
+      "pdf_page": 11,
+      "printed_page": "11 of 16"
+    },
+    "301 PDF p. 11: 5.1. Nonadditive Measure Calculation (2ddbcc33fddfb8a3:p11:301:0b315fb9aab0)": {
+      "section": "301",
+      "pdf_page": 11,
+      "printed_page": "11 of 16"
+    },
+    "302 PDF p. 11: 5.1. Nonadditive Measure Calculation (2ddbcc33fddfb8a3:p11:302:143a24a56f47)": {
+      "section": "302",
+      "pdf_page": 11,
+      "printed_page": "11 of 16"
+    },
+    "303 PDF p. 11: 5.1. Nonadditive Measure Calculation (2ddbcc33fddfb8a3:p11:303:8626423676bf)": {
+      "section": "303",
+      "pdf_page": 11,
+      "printed_page": "11 of 16"
+    },
+    "304 PDF p. 11: 5.1. Nonadditive Measure Calculation (2ddbcc33fddfb8a3:p11:304:6d76cdadc206)": {
+      "section": "304",
+      "pdf_page": 11,
+      "printed_page": "11 of 16"
+    },
+    "305 PDF p. 11: 5.1. Nonadditive Measure Calculation (2ddbcc33fddfb8a3:p11:305:c2a87eaea4ca)": {
+      "section": "305",
+      "pdf_page": 11,
+      "printed_page": "11 of 16"
+    },
+    "306 PDF p. 11: 5.1. Nonadditive Measure Calculation (2ddbcc33fddfb8a3:p11:306:453295ab7c4b)": {
+      "section": "306",
+      "pdf_page": 11,
+      "printed_page": "11 of 16"
+    },
+    "307 PDF p. 11: 5.1. Nonadditive Measure Calculation (2ddbcc33fddfb8a3:p11:307:87464fd40145)": {
+      "section": "307",
+      "pdf_page": 11,
+      "printed_page": "11 of 16"
+    },
+    "308 PDF p. 11: 5.1. Nonadditive Measure Calculation (2ddbcc33fddfb8a3:p11:308:c8593c95c18d)": {
+      "section": "308",
+      "pdf_page": 11,
+      "printed_page": "11 of 16"
+    },
+    "309 PDF p. 11: 5.1. Nonadditive Measure Calculation (2ddbcc33fddfb8a3:p11:309:c2a87eaea4ca)": {
+      "section": "309",
+      "pdf_page": 11,
+      "printed_page": "11 of 16"
+    },
+    "310 PDF p. 11: 5.1. Nonadditive Measure Calculation (2ddbcc33fddfb8a3:p11:310:4f2ad448b5d4)": {
+      "section": "310",
+      "pdf_page": 11,
+      "printed_page": "11 of 16"
+    },
+    "311 PDF p. 11: 5.1. Nonadditive Measure Calculation (2ddbcc33fddfb8a3:p11:311:87464fd40145)": {
+      "section": "311",
+      "pdf_page": 11,
+      "printed_page": "11 of 16"
+    },
+    "312 PDF p. 11: 5.1. Nonadditive Measure Calculation (2ddbcc33fddfb8a3:p11:312:a32413bb4e39)": {
+      "section": "312",
+      "pdf_page": 11,
+      "printed_page": "11 of 16"
+    },
+    "313 PDF p. 11: 5.1. Nonadditive Measure Calculation (2ddbcc33fddfb8a3:p11:313:c2a87eaea4ca)": {
+      "section": "313",
+      "pdf_page": 11,
+      "printed_page": "11 of 16"
+    },
+    "314 PDF p. 11: 5.1. Nonadditive Measure Calculation (2ddbcc33fddfb8a3:p11:314:6b56a86791de)": {
+      "section": "314",
+      "pdf_page": 11,
+      "printed_page": "11 of 16"
+    },
+    "315 PDF p. 11: 5.1. Nonadditive Measure Calculation (2ddbcc33fddfb8a3:p11:315:87464fd40145)": {
+      "section": "315",
+      "pdf_page": 11,
+      "printed_page": "11 of 16"
+    },
+    "316 PDF p. 11: 5.1. Nonadditive Measure Calculation (2ddbcc33fddfb8a3:p11:316:ef2d127de37b)": {
+      "section": "316",
+      "pdf_page": 11,
+      "printed_page": "11 of 16"
+    },
+    "317 PDF p. 11: 5.1. Nonadditive Measure Calculation (2ddbcc33fddfb8a3:p11:317:be27c7179a61)": {
+      "section": "317",
+      "pdf_page": 11,
+      "printed_page": "11 of 16"
+    },
+    "318 PDF p. 11: 5.1. Nonadditive Measure Calculation (2ddbcc33fddfb8a3:p11:318:b2783091a3e9)": {
+      "section": "318",
+      "pdf_page": 11,
+      "printed_page": "11 of 16"
+    },
+    "319 PDF p. 11: 5.1. Nonadditive Measure Calculation (2ddbcc33fddfb8a3:p11:319:5bb5f5bdb240)": {
+      "section": "319",
+      "pdf_page": 11,
+      "printed_page": "11 of 16"
+    },
+    "320 PDF p. 11: 5.1. Nonadditive Measure Calculation (2ddbcc33fddfb8a3:p11:320:054f8f8c4260)": {
+      "section": "320",
+      "pdf_page": 11,
+      "printed_page": "11 of 16"
+    },
+    "321 PDF p. 11: 5.1. Nonadditive Measure Calculation (2ddbcc33fddfb8a3:p11:321:de94d09a8e2f)": {
+      "section": "321",
+      "pdf_page": 11,
+      "printed_page": "11 of 16"
+    },
+    "322 PDF p. 11: 5.1. Nonadditive Measure Calculation (2ddbcc33fddfb8a3:p11:322:3a1bd069d37f)": {
+      "section": "322",
+      "pdf_page": 11,
+      "printed_page": "11 of 16"
+    },
+    "323 PDF p. 11: 5.1. Nonadditive Measure Calculation (2ddbcc33fddfb8a3:p11:323:31e176fd2e75)": {
+      "section": "323",
+      "pdf_page": 11,
+      "printed_page": "11 of 16"
+    },
+    "324 PDF p. 11: 5.1. Nonadditive Measure Calculation (2ddbcc33fddfb8a3:p11:324:1cff0deadf88)": {
+      "section": "324",
+      "pdf_page": 11,
+      "printed_page": "11 of 16"
+    },
+    "325 PDF p. 11: 5.1. Nonadditive Measure Calculation (2ddbcc33fddfb8a3:p11:325:f092ed28fc28)": {
+      "section": "325",
+      "pdf_page": 11,
+      "printed_page": "11 of 16"
+    },
+    "326 PDF p. 11: 5.1. Nonadditive Measure Calculation (2ddbcc33fddfb8a3:p11:326:43a4fabcf9e3)": {
+      "section": "326",
+      "pdf_page": 11,
+      "printed_page": "11 of 16"
+    },
+    "327 PDF p. 11: 5.1. Nonadditive Measure Calculation (2ddbcc33fddfb8a3:p11:327:c0cc91ffb88f)": {
+      "section": "327",
+      "pdf_page": 11,
+      "printed_page": "11 of 16"
+    },
+    "328 PDF p. 11: 5.1. Nonadditive Measure Calculation (2ddbcc33fddfb8a3:p11:328:bce166a0595c)": {
+      "section": "328",
+      "pdf_page": 11,
+      "printed_page": "11 of 16"
+    },
+    "329 PDF p. 11: 5.1. Nonadditive Measure Calculation (2ddbcc33fddfb8a3:p11:329:663cf9fefe3c)": {
+      "section": "329",
+      "pdf_page": 11,
+      "printed_page": "11 of 16"
+    },
+    "330 PDF p. 11: 5.1. Nonadditive Measure Calculation (2ddbcc33fddfb8a3:p11:330:c456d0f11b4f)": {
+      "section": "330",
+      "pdf_page": 11,
+      "printed_page": "11 of 16"
+    },
+    "331 PDF p. 11: 5.1. Nonadditive Measure Calculation (2ddbcc33fddfb8a3:p11:331:0bb02ad5013d)": {
+      "section": "331",
+      "pdf_page": 11,
+      "printed_page": "11 of 16"
+    },
+    "332 PDF p. 11: 5.1. Nonadditive Measure Calculation (2ddbcc33fddfb8a3:p11:332:671c2ce0c618)": {
+      "section": "332",
+      "pdf_page": 11,
+      "printed_page": "11 of 16"
+    },
+    "333 PDF p. 11: 5.1. Nonadditive Measure Calculation (2ddbcc33fddfb8a3:p11:333:d7069eed0d85)": {
+      "section": "333",
+      "pdf_page": 11,
+      "printed_page": "11 of 16"
+    },
+    "334 PDF p. 11: 5.1. Nonadditive Measure Calculation (2ddbcc33fddfb8a3:p11:334:6f542830cd2d)": {
+      "section": "334",
+      "pdf_page": 11,
+      "printed_page": "11 of 16"
+    },
+    "335 PDF p. 11: 5.1. Nonadditive Measure Calculation (2ddbcc33fddfb8a3:p11:335:fb3093e31b31)": {
+      "section": "335",
+      "pdf_page": 11,
+      "printed_page": "11 of 16"
+    },
+    "336 PDF p. 11: 5.1. Nonadditive Measure Calculation (2ddbcc33fddfb8a3:p11:336:fa8f527d35ad)": {
+      "section": "336",
+      "pdf_page": 11,
+      "printed_page": "11 of 16"
+    },
+    "337 PDF p. 11: 5.1. Nonadditive Measure Calculation (2ddbcc33fddfb8a3:p11:337:22944cc8cb12)": {
+      "section": "337",
+      "pdf_page": 11,
+      "printed_page": "11 of 16"
+    },
+    "338 PDF p. 11: 5.1. Nonadditive Measure Calculation (2ddbcc33fddfb8a3:p11:338:7c52de4f5e64)": {
+      "section": "338",
+      "pdf_page": 11,
+      "printed_page": "11 of 16"
+    },
+    "339 PDF p. 11: 5.1. Nonadditive Measure Calculation (2ddbcc33fddfb8a3:p11:339:3d36b321215e)": {
+      "section": "339",
+      "pdf_page": 11,
+      "printed_page": "11 of 16"
+    },
+    "340 PDF p. 11: 5.1. Nonadditive Measure Calculation (2ddbcc33fddfb8a3:p11:340:51c0bcda17fc)": {
+      "section": "340",
+      "pdf_page": 11,
+      "printed_page": "11 of 16"
+    },
+    "341 PDF p. 11: 5.1. Nonadditive Measure Calculation (2ddbcc33fddfb8a3:p11:341:f1020bd5f2e6)": {
+      "section": "341",
+      "pdf_page": 11,
+      "printed_page": "11 of 16"
+    },
+    "342 PDF p. 11: 5.1. Nonadditive Measure Calculation (2ddbcc33fddfb8a3:p11:342:163290d44cde)": {
+      "section": "342",
+      "pdf_page": 11,
+      "printed_page": "11 of 16"
+    },
+    "343 PDF p. 12: 5.1. Nonadditive Measure Calculation (2ddbcc33fddfb8a3:p12:343:ab90a2717252)": {
+      "section": "343",
+      "pdf_page": 12,
+      "printed_page": "12 of 16"
+    },
+    "344 PDF p. 12: 5.1. Nonadditive Measure Calculation (2ddbcc33fddfb8a3:p12:344:be27c7179a61)": {
+      "section": "344",
+      "pdf_page": 12,
+      "printed_page": "12 of 16"
+    },
+    "345 PDF p. 12: 5.1. Nonadditive Measure Calculation (2ddbcc33fddfb8a3:p12:345:b2783091a3e9)": {
+      "section": "345",
+      "pdf_page": 12,
+      "printed_page": "12 of 16"
+    },
+    "346 PDF p. 12: 5.1. Nonadditive Measure Calculation (2ddbcc33fddfb8a3:p12:346:be27c7179a61)": {
+      "section": "346",
+      "pdf_page": 12,
+      "printed_page": "12 of 16"
+    },
+    "347 PDF p. 12: 5.1. Nonadditive Measure Calculation (2ddbcc33fddfb8a3:p12:347:c309150475d2)": {
+      "section": "347",
+      "pdf_page": 12,
+      "printed_page": "12 of 16"
+    },
+    "348 PDF p. 12: 5.1. Nonadditive Measure Calculation (2ddbcc33fddfb8a3:p12:348:a4472a633c6c)": {
+      "section": "348",
+      "pdf_page": 12,
+      "printed_page": "12 of 16"
+    },
+    "349 PDF p. 12: 5.1. Nonadditive Measure Calculation (2ddbcc33fddfb8a3:p12:349:372f31071665)": {
+      "section": "349",
+      "pdf_page": 12,
+      "printed_page": "12 of 16"
+    },
+    "350 PDF p. 12: 5.1. Nonadditive Measure Calculation (2ddbcc33fddfb8a3:p12:350:12230f89b4e2)": {
+      "section": "350",
+      "pdf_page": 12,
+      "printed_page": "12 of 16"
+    },
+    "351 PDF p. 12: 5.1. Nonadditive Measure Calculation (2ddbcc33fddfb8a3:p12:351:a4472a633c6c)": {
+      "section": "351",
+      "pdf_page": 12,
+      "printed_page": "12 of 16"
+    },
+    "352 PDF p. 12: 5.1. Nonadditive Measure Calculation (2ddbcc33fddfb8a3:p12:352:09441b9303a3)": {
+      "section": "352",
+      "pdf_page": 12,
+      "printed_page": "12 of 16"
+    },
+    "353 PDF p. 12: 5.1. Nonadditive Measure Calculation (2ddbcc33fddfb8a3:p12:353:c0e68a02e94e)": {
+      "section": "353",
+      "pdf_page": 12,
+      "printed_page": "12 of 16"
+    },
+    "354 PDF p. 12: 5.1. Nonadditive Measure Calculation (2ddbcc33fddfb8a3:p12:354:b51d0a15f2d4)": {
+      "section": "354",
+      "pdf_page": 12,
+      "printed_page": "12 of 16"
+    },
+    "355 PDF p. 12: 5.1. Nonadditive Measure Calculation (2ddbcc33fddfb8a3:p12:355:a3a7fab0545a)": {
+      "section": "355",
+      "pdf_page": 12,
+      "printed_page": "12 of 16"
+    },
+    "356 PDF p. 12: 5.1. Nonadditive Measure Calculation (2ddbcc33fddfb8a3:p12:356:e1f005dfb8ce)": {
+      "section": "356",
+      "pdf_page": 12,
+      "printed_page": "12 of 16"
+    },
+    "357 PDF p. 12: 5.1. Nonadditive Measure Calculation (2ddbcc33fddfb8a3:p12:357:d7694145f3fb)": {
+      "section": "357",
+      "pdf_page": 12,
+      "printed_page": "12 of 16"
+    },
+    "358 PDF p. 12: 5.1. Nonadditive Measure Calculation (2ddbcc33fddfb8a3:p12:358:9fddd15dcc45)": {
+      "section": "358",
+      "pdf_page": 12,
+      "printed_page": "12 of 16"
+    },
+    "359 PDF p. 12: 5.1. Nonadditive Measure Calculation (2ddbcc33fddfb8a3:p12:359:0a116821aae0)": {
+      "section": "359",
+      "pdf_page": 12,
+      "printed_page": "12 of 16"
+    },
+    "360 PDF p. 12: 5.1. Nonadditive Measure Calculation (2ddbcc33fddfb8a3:p12:360:9bce0053e60c)": {
+      "section": "360",
+      "pdf_page": 12,
+      "printed_page": "12 of 16"
+    },
+    "361 PDF p. 12: 5.1. Nonadditive Measure Calculation (2ddbcc33fddfb8a3:p12:361:56c585c9d466)": {
+      "section": "361",
+      "pdf_page": 12,
+      "printed_page": "12 of 16"
+    },
+    "362 PDF p. 12: 5.1. Nonadditive Measure Calculation (2ddbcc33fddfb8a3:p12:362:057844bfe2ad)": {
+      "section": "362",
+      "pdf_page": 12,
+      "printed_page": "12 of 16"
+    },
+    "363 PDF p. 12: 5.1. Nonadditive Measure Calculation (2ddbcc33fddfb8a3:p12:363:a8ef5707cebd)": {
+      "section": "363",
+      "pdf_page": 12,
+      "printed_page": "12 of 16"
+    },
+    "364 PDF p. 12: 5.1. Nonadditive Measure Calculation (2ddbcc33fddfb8a3:p12:364:fe7eca341a86)": {
+      "section": "364",
+      "pdf_page": 12,
+      "printed_page": "12 of 16"
+    },
+    "365 PDF p. 12: 5.1. Nonadditive Measure Calculation (2ddbcc33fddfb8a3:p12:365:884af0f21707)": {
+      "section": "365",
+      "pdf_page": 12,
+      "printed_page": "12 of 16"
+    },
+    "366 PDF p. 12: 5.1. Nonadditive Measure Calculation (2ddbcc33fddfb8a3:p12:366:74508fab6e12)": {
+      "section": "366",
+      "pdf_page": 12,
+      "printed_page": "12 of 16"
+    },
+    "367 PDF p. 12: 5.1. Nonadditive Measure Calculation (2ddbcc33fddfb8a3:p12:367:13d80843faad)": {
+      "section": "367",
+      "pdf_page": 12,
+      "printed_page": "12 of 16"
+    },
+    "368 PDF p. 12: 5.1. Nonadditive Measure Calculation (2ddbcc33fddfb8a3:p12:368:e6964878dd51)": {
+      "section": "368",
+      "pdf_page": 12,
+      "printed_page": "12 of 16"
+    },
+    "369 PDF p. 12: 5.1. Nonadditive Measure Calculation (2ddbcc33fddfb8a3:p12:369:7214b49927ae)": {
+      "section": "369",
+      "pdf_page": 12,
+      "printed_page": "12 of 16"
+    },
+    "370 PDF p. 12: 5.1. Nonadditive Measure Calculation (2ddbcc33fddfb8a3:p12:370:f62a28c783b3)": {
+      "section": "370",
+      "pdf_page": 12,
+      "printed_page": "12 of 16"
+    },
+    "371 PDF p. 12: 5.1. Nonadditive Measure Calculation (2ddbcc33fddfb8a3:p12:371:ef7d60a377f0)": {
+      "section": "371",
+      "pdf_page": 12,
+      "printed_page": "12 of 16"
+    },
+    "372 PDF p. 12: 5.1. Nonadditive Measure Calculation (2ddbcc33fddfb8a3:p12:372:3a9281761c2e)": {
+      "section": "372",
+      "pdf_page": 12,
+      "printed_page": "12 of 16"
+    },
+    "373 PDF p. 12: 5.1. Nonadditive Measure Calculation (2ddbcc33fddfb8a3:p12:373:ed540b1eaceb)": {
+      "section": "373",
+      "pdf_page": 12,
+      "printed_page": "12 of 16"
+    },
+    "374 PDF p. 12: 5.1. Nonadditive Measure Calculation (2ddbcc33fddfb8a3:p12:374:154cc6ec0c84)": {
+      "section": "374",
+      "pdf_page": 12,
+      "printed_page": "12 of 16"
+    },
+    "375 PDF p. 12: 5.1. Nonadditive Measure Calculation (2ddbcc33fddfb8a3:p12:375:3de3803c57ff)": {
+      "section": "375",
+      "pdf_page": 12,
+      "printed_page": "12 of 16"
+    },
+    "376 PDF p. 12: 5.1. Nonadditive Measure Calculation (2ddbcc33fddfb8a3:p12:376:984c95ea1027)": {
+      "section": "376",
+      "pdf_page": 12,
+      "printed_page": "12 of 16"
+    },
+    "377 PDF p. 12: 5.1. Nonadditive Measure Calculation (2ddbcc33fddfb8a3:p12:377:e1fb5a39e49e)": {
+      "section": "377",
+      "pdf_page": 12,
+      "printed_page": "12 of 16"
+    },
+    "378 PDF p. 12: 5.1. Nonadditive Measure Calculation (2ddbcc33fddfb8a3:p12:378:b989ecc8fba4)": {
+      "section": "378",
+      "pdf_page": 12,
+      "printed_page": "12 of 16"
+    },
+    "379 PDF p. 12: 5.1. Nonadditive Measure Calculation (2ddbcc33fddfb8a3:p12:379:f67f8a22b99c)": {
+      "section": "379",
+      "pdf_page": 12,
+      "printed_page": "12 of 16"
+    },
+    "380 PDF p. 12: 5.1. Nonadditive Measure Calculation (2ddbcc33fddfb8a3:p12:380:370cc9259109)": {
+      "section": "380",
+      "pdf_page": 12,
+      "printed_page": "12 of 16"
+    },
+    "381 PDF p. 12: 5.1. Nonadditive Measure Calculation (2ddbcc33fddfb8a3:p12:381:bcdff4943754)": {
+      "section": "381",
+      "pdf_page": 12,
+      "printed_page": "12 of 16"
+    },
+    "382 PDF p. 12: 5.1. Nonadditive Measure Calculation (2ddbcc33fddfb8a3:p12:382:e611bbf54389)": {
+      "section": "382",
+      "pdf_page": 12,
+      "printed_page": "12 of 16"
+    },
+    "383 PDF p. 12: 5.1. Nonadditive Measure Calculation (2ddbcc33fddfb8a3:p12:383:07e93f9dce04)": {
+      "section": "383",
+      "pdf_page": 12,
+      "printed_page": "12 of 16"
+    },
+    "384 PDF p. 12: 5.1. Nonadditive Measure Calculation (2ddbcc33fddfb8a3:p12:384:b4f0f86617bc)": {
+      "section": "384",
+      "pdf_page": 12,
+      "printed_page": "12 of 16"
+    },
+    "385 PDF p. 13: 5.2. Similarity Calculation by ACI (2ddbcc33fddfb8a3:p13:385:46d50c508d1c)": {
+      "section": "385",
+      "pdf_page": 13,
+      "printed_page": "13 of 16"
+    },
+    "386 PDF p. 13: 5.2. Similarity Calculation by ACI (2ddbcc33fddfb8a3:p13:386:e2bea910f8fb)": {
+      "section": "386",
+      "pdf_page": 13,
+      "printed_page": "13 of 16"
+    },
+    "387 PDF p. 13: 5.2. Similarity Calculation by ACI (2ddbcc33fddfb8a3:p13:387:cdd4cb5ede68)": {
+      "section": "387",
+      "pdf_page": 13,
+      "printed_page": "13 of 16"
+    },
+    "388 PDF p. 13: 5.2. Similarity Calculation by ACI (2ddbcc33fddfb8a3:p13:388:80913aa3b1f2)": {
+      "section": "388",
+      "pdf_page": 13,
+      "printed_page": "13 of 16"
+    },
+    "389 PDF p. 13: 5.2. Similarity Calculation by ACI (2ddbcc33fddfb8a3:p13:389:35b5efcc1961)": {
+      "section": "389",
+      "pdf_page": 13,
+      "printed_page": "13 of 16"
+    },
+    "390 PDF p. 13: 5.2. Similarity Calculation by ACI (2ddbcc33fddfb8a3:p13:390:ae8859aebb4c)": {
+      "section": "390",
+      "pdf_page": 13,
+      "printed_page": "13 of 16"
+    },
+    "391 PDF p. 13: 5.2. Similarity Calculation by ACI (2ddbcc33fddfb8a3:p13:391:746cb7241486)": {
+      "section": "391",
+      "pdf_page": 13,
+      "printed_page": "13 of 16"
+    },
+    "392 PDF p. 13: 5.2. Similarity Calculation by ACI (2ddbcc33fddfb8a3:p13:392:d0394034dca8)": {
+      "section": "392",
+      "pdf_page": 13,
+      "printed_page": "13 of 16"
+    },
+    "393 PDF p. 13: 5.2. Similarity Calculation by ACI (2ddbcc33fddfb8a3:p13:393:351964ddce7c)": {
+      "section": "393",
+      "pdf_page": 13,
+      "printed_page": "13 of 16"
+    },
+    "394 PDF p. 13: 5.2. Similarity Calculation by ACI (2ddbcc33fddfb8a3:p13:394:fc06a3c1d690)": {
+      "section": "394",
+      "pdf_page": 13,
+      "printed_page": "13 of 16"
+    },
+    "395 PDF p. 13: 5.2. Similarity Calculation by ACI (2ddbcc33fddfb8a3:p13:395:5e01a9286052)": {
+      "section": "395",
+      "pdf_page": 13,
+      "printed_page": "13 of 16"
+    },
+    "396 PDF p. 13: 5.2. Similarity Calculation by ACI (2ddbcc33fddfb8a3:p13:396:9f6691f8529e)": {
+      "section": "396",
+      "pdf_page": 13,
+      "printed_page": "13 of 16"
+    },
+    "397 PDF p. 13: 5.2. Similarity Calculation by ACI (2ddbcc33fddfb8a3:p13:397:be27c7179a61)": {
+      "section": "397",
+      "pdf_page": 13,
+      "printed_page": "13 of 16"
+    },
+    "398 PDF p. 13: 5.2. Similarity Calculation by ACI (2ddbcc33fddfb8a3:p13:398:3762bf925b6f)": {
+      "section": "398",
+      "pdf_page": 13,
+      "printed_page": "13 of 16"
+    },
+    "399 PDF p. 13: 5.2. Similarity Calculation by ACI (2ddbcc33fddfb8a3:p13:399:3e1f0d3c8198)": {
+      "section": "399",
+      "pdf_page": 13,
+      "printed_page": "13 of 16"
+    },
+    "400 PDF p. 13: 5.2. Similarity Calculation by ACI (2ddbcc33fddfb8a3:p13:400:ba5ec51d07a4)": {
+      "section": "400",
+      "pdf_page": 13,
+      "printed_page": "13 of 16"
+    },
+    "401 PDF p. 13: 5.2. Similarity Calculation by ACI (2ddbcc33fddfb8a3:p13:401:53c52c1ac38a)": {
+      "section": "401",
+      "pdf_page": 13,
+      "printed_page": "13 of 16"
+    },
+    "402 PDF p. 13: 5.2. Similarity Calculation by ACI (2ddbcc33fddfb8a3:p13:402:13c1a1166d73)": {
+      "section": "402",
+      "pdf_page": 13,
+      "printed_page": "13 of 16"
+    },
+    "403 PDF p. 13: 5.2. Similarity Calculation by ACI (2ddbcc33fddfb8a3:p13:403:271810c1eba9)": {
+      "section": "403",
+      "pdf_page": 13,
+      "printed_page": "13 of 16"
+    },
+    "404 PDF p. 13: 5.2. Similarity Calculation by ACI (2ddbcc33fddfb8a3:p13:404:2243eb131ab9)": {
+      "section": "404",
+      "pdf_page": 13,
+      "printed_page": "13 of 16"
+    },
+    "405 PDF p. 13: 5.2. Similarity Calculation by ACI (2ddbcc33fddfb8a3:p13:405:10e60a2ade84)": {
+      "section": "405",
+      "pdf_page": 13,
+      "printed_page": "13 of 16"
+    },
+    "406 PDF p. 13: 5.2. Similarity Calculation by ACI (2ddbcc33fddfb8a3:p13:406:4fb5a16bae12)": {
+      "section": "406",
+      "pdf_page": 13,
+      "printed_page": "13 of 16"
+    },
+    "407 PDF p. 13: 5.2. Similarity Calculation by ACI (2ddbcc33fddfb8a3:p13:407:edaeada95081)": {
+      "section": "407",
+      "pdf_page": 13,
+      "printed_page": "13 of 16"
+    },
+    "408 PDF p. 13: 5.2. Similarity Calculation by ACI (2ddbcc33fddfb8a3:p13:408:9d49fdaaa16b)": {
+      "section": "408",
+      "pdf_page": 13,
+      "printed_page": "13 of 16"
+    },
+    "409 PDF p. 13: 5.2. Similarity Calculation by ACI (2ddbcc33fddfb8a3:p13:409:793a33db4f8b)": {
+      "section": "409",
+      "pdf_page": 13,
+      "printed_page": "13 of 16"
+    },
+    "410 PDF p. 13: 5.2. Similarity Calculation by ACI (2ddbcc33fddfb8a3:p13:410:7fdf77f2bcba)": {
+      "section": "410",
+      "pdf_page": 13,
+      "printed_page": "13 of 16"
+    },
+    "411 PDF p. 13: 5.3. Sorting Results and Comparison (2ddbcc33fddfb8a3:p13:411:b884b452b456)": {
+      "section": "411",
+      "pdf_page": 13,
+      "printed_page": "13 of 16"
+    },
+    "412 PDF p. 13: 5.3. Sorting Results and Comparison (2ddbcc33fddfb8a3:p13:412:927e844f474d)": {
+      "section": "412",
+      "pdf_page": 13,
+      "printed_page": "13 of 16"
+    },
+    "413 PDF p. 13: 5.3. Sorting Results and Comparison (2ddbcc33fddfb8a3:p13:413:c3b566fc17b0)": {
+      "section": "413",
+      "pdf_page": 13,
+      "printed_page": "13 of 16"
+    },
+    "414 PDF p. 13: 5.3. Sorting Results and Comparison (2ddbcc33fddfb8a3:p13:414:1f4fcdb37c6b)": {
+      "section": "414",
+      "pdf_page": 13,
+      "printed_page": "13 of 16"
+    },
+    "415 PDF p. 13: 5.3. Sorting Results and Comparison (2ddbcc33fddfb8a3:p13:415:79ec9360769e)": {
+      "section": "415",
+      "pdf_page": 13,
+      "printed_page": "13 of 16"
+    },
+    "416 PDF p. 13: 5.3. Sorting Results and Comparison (2ddbcc33fddfb8a3:p13:416:212b480cfeb7)": {
+      "section": "416",
+      "pdf_page": 13,
+      "printed_page": "13 of 16"
+    },
+    "417 PDF p. 13: 5.3. Sorting Results and Comparison (2ddbcc33fddfb8a3:p13:417:72dd9783bb5b)": {
+      "section": "417",
+      "pdf_page": 13,
+      "printed_page": "13 of 16"
+    },
+    "418 PDF p. 14: 5.3. Sorting Results and Comparison (2ddbcc33fddfb8a3:p14:418:6a6aeec06c00)": {
+      "section": "418",
+      "pdf_page": 14,
+      "printed_page": "14 of 16"
+    },
+    "419 PDF p. 14: 5.3. Sorting Results and Comparison (2ddbcc33fddfb8a3:p14:419:691e20a2ef7f)": {
+      "section": "419",
+      "pdf_page": 14,
+      "printed_page": "14 of 16"
+    },
+    "420 PDF p. 14: 5.3. Sorting Results and Comparison (2ddbcc33fddfb8a3:p14:420:e61f4628ca7e)": {
+      "section": "420",
+      "pdf_page": 14,
+      "printed_page": "14 of 16"
+    },
+    "421 PDF p. 14: 5.3. Sorting Results and Comparison (2ddbcc33fddfb8a3:p14:421:070b7ec071df)": {
+      "section": "421",
+      "pdf_page": 14,
+      "printed_page": "14 of 16"
+    },
+    "422 PDF p. 14: 5.3. Sorting Results and Comparison (2ddbcc33fddfb8a3:p14:422:e4018d129d06)": {
+      "section": "422",
+      "pdf_page": 14,
+      "printed_page": "14 of 16"
+    },
+    "423 PDF p. 14: 6. Conclusions (2ddbcc33fddfb8a3:p14:423:9365458dfc3e)": {
+      "section": "423",
+      "pdf_page": 14,
+      "printed_page": "14 of 16"
+    },
+    "424 PDF p. 14: 6. Conclusions (2ddbcc33fddfb8a3:p14:424:085ae56e8b58)": {
+      "section": "424",
+      "pdf_page": 14,
+      "printed_page": "14 of 16"
+    },
+    "425 PDF p. 15: 6. Conclusions (2ddbcc33fddfb8a3:p15:425:02abe27e5aa7)": {
+      "section": "425",
+      "pdf_page": 15,
+      "printed_page": "15 of 16"
+    }
+  },
+  "bibliography": {
+    "doi": "10.3390/app12115696",
+    "source_id": "sha256:2ddbcc33fddfb8a3911d517cc68c01757cc9e76e01fe296e39f70e8982c38ead",
+    "title": "Case-Based Reasoning System for Aeroengine Fault Diagnosis Enhanced with Attitudinal Choquet Integral",
+    "authors": [
+      "Mengqi Chen",
+      "Jingyang Xia",
+      "Ruoyun Huang",
+      "Weiguo Fang"
+    ],
+    "year": 2022,
+    "publisher": "MDPI",
+    "venue": "Not established",
+    "license": "CC-BY-4.0",
+    "registry_endpoint": "",
+    "verified_at": "2026-12-22T07:22:34.948756+00:00",
+    "acceptance_policy": "local_research",
+    "verification_scope": "Audit core metadata matched to local PDF; license and registry not evaluated"
+  },
+  "modification_notice": "Front matter, reference section and trailing matter, repeated margins and extraction noise removed; whitespace/Unicode normalized; page-bounded chunks. Not technical approval.",
+  "content_type": "local_research_source_text"
+}

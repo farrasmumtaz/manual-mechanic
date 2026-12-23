@@ -1,6 +1,7 @@
-import { Injectable } from '@nestjs/common';
-import { CONFIG } from '../config';
-import { Hit, KnowledgeExploreFilters, RagService } from '../rag/rag.service';
+import { Injectable, Optional } from '@nestjs/common';
+import { Hit, KnowledgeExploreFilters, MIN_EVIDENCE_SCORE, RagService } from '../rag/rag.service';
+import { ScientificMetadata } from '../rag/scientific-pilot';
+import { ModelGatewayService } from '../llm/model-gateway.service';
 
 export interface KnowledgeAskResult {
   context: 'knowledge_exploration';
@@ -20,17 +21,21 @@ export interface KnowledgeAskResult {
     url?: string;
     pdf_page?: number;
     printed_page?: string;
+    scientific?: ScientificMetadata;
   }>;
   hits: Hit[];
 }
 
-const ABSTENTION_THRESHOLD = 0.08;
 const SAFETY_NOTICE =
   'Peringatan keselamatan: pekerjaan pada peralatan bertekanan dan komponen hidrolik hanya boleh dilakukan oleh teknisi berkualifikasi dengan mengacu langsung pada dokumentasi resmi pabrikan. Mode eksplorasi ini tidak mengeluarkan instruksi tindakan otomatis.';
 
 @Injectable()
 export class KnowledgeService {
-  constructor(private readonly rag: RagService) {}
+  private readonly gateway: ModelGatewayService;
+
+  constructor(private readonly rag: RagService, @Optional() gateway?: ModelGatewayService) {
+    this.gateway = gateway ?? new ModelGatewayService();
+  }
 
   getLibrary() {
     return this.rag.listKnowledgeDocuments();
@@ -49,7 +54,7 @@ export class KnowledgeService {
     const explored = await this.rag.exploreKnowledge(cleanQuery, filters);
     const hits = explored.hits;
 
-    if (!cleanQuery || !hits.length || hits[0].score < ABSTENTION_THRESHOLD) {
+    if (!cleanQuery || !hits.length || hits[0].score < MIN_EVIDENCE_SCORE) {
       return {
         context: 'knowledge_exploration',
         read_only: true,
@@ -69,11 +74,12 @@ export class KnowledgeService {
       locator: h.locator,
       citation: h.citation,
       score: h.score,
-      document_number: h.document?.document_number,
+      document_number: h.scientific?.doi ?? h.document?.document_number,
       revision: h.document?.revision,
-      url: h.document?.url,
+      url: h.scientific ? `https://doi.org/${h.scientific.doi}` : h.document?.url,
       pdf_page: h.location?.pdf_page,
       printed_page: h.location?.printed_page,
+      scientific: h.scientific,
     }));
 
     const evidenceBlock = hits
@@ -104,38 +110,28 @@ export class KnowledgeService {
       };
     }
 
-    if (CONFIG.GEMINI_API_KEY) {
+    if (this.gateway.enabled) {
       try {
-        const res = await fetch(
-          `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(CONFIG.GEMINI_MODEL)}:generateContent?key=${encodeURIComponent(CONFIG.GEMINI_API_KEY)}`,
-          {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({
-              contents: [{ role: 'user', parts: [{ text: prompt }] }],
-              generationConfig: { temperature: 0.1, maxOutputTokens: 512 },
-            }),
-            signal: AbortSignal.timeout(12000),
-          },
-        );
-        if (res.ok) {
-          const data = (await res.json()) as {
-            candidates?: { content?: { parts?: { text?: string }[] } }[];
+        const res = await this.gateway.generate({
+          messages: [{ role: 'user', text: prompt }],
+          temperature: 0.1,
+          maxOutputTokens: 512,
+          timeoutMs: 12000,
+          retries: 0,
+        });
+        const text = res.text.trim();
+        if (text) {
+          return {
+            context: 'knowledge_exploration',
+            read_only: true,
+            abstained: false,
+            mode: 'llm_grounded',
+            answer: text,
+            safety_notice: SAFETY_NOTICE,
+            applicability_disclaimer: explored.applicability_disclaimer,
+            citations,
+            hits,
           };
-          const text = data.candidates?.[0]?.content?.parts?.map((p) => p.text ?? '').join('').trim();
-          if (text) {
-            return {
-              context: 'knowledge_exploration',
-              read_only: true,
-              abstained: false,
-              mode: 'llm_grounded',
-              answer: text,
-              safety_notice: SAFETY_NOTICE,
-              applicability_disclaimer: explored.applicability_disclaimer,
-              citations,
-              hits,
-            };
-          }
         }
       } catch {
         // Fallback ke sintesis ekstraktif deterministik bila LLM eksternal tidak tersedia

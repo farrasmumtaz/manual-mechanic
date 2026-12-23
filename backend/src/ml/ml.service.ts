@@ -1,6 +1,12 @@
 import { Injectable } from '@nestjs/common';
 import { CONFIG } from '../config';
 import { COMP_KEYS, Fault } from '../domain';
+import {
+  GlobalFeatureImportanceExplanation,
+  MlExplanationBundle,
+  MlExplainResponse,
+  unavailableExplanationBundle,
+} from './xai.contract';
 
 export interface CompResult {
   level: number; severity: number; confidence: number; probs: Record<string, number>; p_degraded: number;
@@ -57,6 +63,32 @@ export class MlService {
 
   predict(features: Record<string, number>): Promise<MlRaw> {
     return this.request('/predict', { method: 'POST', body: JSON.stringify({ features }) });
+  }
+
+  /** Additive XAI endpoint; gracefully degrades to unavailable without breaking prediction or guardrails. */
+  async explain(features: Record<string, number>): Promise<MlExplanationBundle> {
+    try {
+      const res = await this.request<MlExplainResponse>('/explain', {
+        method: 'POST',
+        body: JSON.stringify({ features }),
+      });
+      return res.explanations;
+    } catch (error: unknown) {
+      return unavailableExplanationBundle(
+        `Layanan XAI ML tidak tersedia (${error instanceof Error ? error.message : String(error)})`,
+      );
+    }
+  }
+
+  async globalImportance(): Promise<GlobalFeatureImportanceExplanation | { availability: 'unavailable'; reason: string }> {
+    try {
+      return await this.request<GlobalFeatureImportanceExplanation>('/explain/global');
+    } catch (error: unknown) {
+      return {
+        availability: 'unavailable',
+        reason: `Global feature importance tidak tersedia (${error instanceof Error ? error.message : String(error)})`,
+      };
+    }
   }
 
   meta(): Promise<MlMetadata> {

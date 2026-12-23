@@ -1,0 +1,3440 @@
+{
+  "slug": "paper_88330fb3df628b370717",
+  "title": "QuorumGuard: Architecture, Verification, and Governance for Asynchronous Multi-Agent Consensus in Autonomous Systems",
+  "scope": "general",
+  "manufacturer": "Not applicable: scientific research, not manufacturer documentation",
+  "publisher": "Not established",
+  "source_host": "doi.org (resolver; original download host not established)",
+  "document_number": "sha256:4d4e8b71211f528d089681e287e68e8d54428211ebe2876bb69d8d24f6899fbf",
+  "revision": "Not stated: source identified by DOI or SHA-256",
+  "url": "https://manualmechanic.invalid/local-source/4d4e8b71211f528d089681e287e68e8d54428211ebe2876bb69d8d24f6899fbf",
+  "source_sha256": "4d4e8b71211f528d089681e287e68e8d54428211ebe2876bb69d8d24f6899fbf",
+  "rights_status": "local_research_unverified",
+  "applicability": [],
+  "bibliography": {
+    "doi": "",
+    "source_id": "sha256:4d4e8b71211f528d089681e287e68e8d54428211ebe2876bb69d8d24f6899fbf",
+    "title": "QuorumGuard: Architecture, Verification, and Governance for Asynchronous Multi-Agent Consensus in Autonomous Systems",
+    "authors": [
+      "Mohammed Kamran Syed",
+      "Anudeep Rentala",
+      "Somesh Rahul",
+      "Raghuram Malpe Pai",
+      "Krishna Suman Dara"
+    ],
+    "year": 2026,
+    "publisher": "Not established",
+    "venue": "arXiv",
+    "license": "Not evaluated: local research policy",
+    "registry_endpoint": "",
+    "verified_at": "2026-12-22T07:49:01.607329+00:00",
+    "acceptance_policy": "local_research",
+    "verification_scope": "Audit core metadata matched to local PDF; license and registry not evaluated"
+  },
+  "content_type": "local_research_source_text",
+  "modification_notice": "Front matter, reference section and trailing matter, repeated margins and extraction noise removed; whitespace/Unicode normalized; page-bounded chunks. Not technical approval.",
+  "sections": [
+    {
+      "section": "1",
+      "heading": "PDF p. 1: Abstract (4d4e8b71211f528d:p1:1:d796157f8f4c)",
+      "pdf_page": 1,
+      "printed_page": "not detected; PDF p. 1",
+      "summary": "Abstract—Autonomous network and distributed systems in- creasingly orchestrate multi-stage Large Language Model (LLM) agent committees for incident diagnosis, telemetry auditing, and code verification. Waiting for synchronousN-of-Nbarriers inflatesP95latency, whereas classicalk-of-Nfast quorums fail"
+    },
+    {
+      "section": "2",
+      "heading": "PDF p. 1: Abstract (4d4e8b71211f528d:p1:2:cbcf14d16302)",
+      "pdf_page": 1,
+      "printed_page": "not detected; PDF p. 1",
+      "summary": "because agent completion timeT i and correctness1−ε i covary"
+    },
+    {
+      "section": "3",
+      "heading": "PDF p. 1: Abstract (4d4e8b71211f528d:p1:3:a8cd39a6f812)",
+      "pdf_page": 1,
+      "printed_page": "not detected; PDF p. 1",
+      "summary": "positively (Cov(T i,1−ε i)>0): zero-CoT guesses and shared"
+    },
+    {
+      "section": "4",
+      "heading": "PDF p. 1: Abstract (4d4e8b71211f528d:p1:4:db26c246b4e2)",
+      "pdf_page": 1,
+      "printed_page": "not detected; PDF p. 1",
+      "summary": "echoes arrive first, while verified checks arrive in the tail. We"
+    },
+    {
+      "section": "5",
+      "heading": "PDF p. 1: Abstract (4d4e8b71211f528d:p1:5:2b5ff1d876ea)",
+      "pdf_page": 1,
+      "printed_page": "not detected; PDF p. 1",
+      "summary": "prove for|C| ≥2options (Theorem 1) that statick-of-Nquo-"
+    },
+    {
+      "section": "6",
+      "heading": "PDF p. 1: Abstract (4d4e8b71211f528d:p1:6:aba3f1981274)",
+      "pdf_page": 1,
+      "printed_page": "not detected; PDF p. 1",
+      "summary": "rums cross a critical ratioφ crit(θ)below which false consensus"
+    },
+    {
+      "section": "7",
+      "heading": "PDF p. 1: Abstract (4d4e8b71211f528d:p1:7:34e53f2f2b3e)",
+      "pdf_page": 1,
+      "printed_page": "not detected; PDF p. 1",
+      "summary": "converges to probability1asN→ ∞and compounds acrossM- stage DAGs (Theorem 2). We present QUORUMGUARD, integrat- ing: (1) pre-commitment semantic entropy verification (H ans,∆), avoiding a70×post-generation collapse; (2) provenance-DAG quorum governance (N eff), deduplicating correlated echoes;"
+    },
+    {
+      "section": "8",
+      "heading": "PDF p. 1: Abstract (4d4e8b71211f528d:p1:8:e3a6f375136b)",
+      "pdf_page": 1,
+      "printed_page": "not detected; PDF p. 1",
+      "summary": "and (3) token-bucket priority dissent boosting (Priority ="
+    },
+    {
+      "section": "9",
+      "heading": "PDF p. 1: Abstract (4d4e8b71211f528d:p1:9:021ed110bb09)",
+      "pdf_page": 1,
+      "printed_page": "not detected; PDF p. 1",
+      "summary": "−10at 8-token quanta) with three-path risk and preemptive- resume M/G/1 bounds (Theorem 3). Validated on an Apple M5"
+    },
+    {
+      "section": "10",
+      "heading": "PDF p. 1: Abstract (4d4e8b71211f528d:p1:10:d4919c9bf83c)",
+      "pdf_page": 1,
+      "printed_page": "not detected; PDF p. 1",
+      "summary": "Pro (48 GB) PyTorch MPS prototype (≤28.5 GBsequen-"
+    },
+    {
+      "section": "11",
+      "heading": "PDF p. 1: Abstract (4d4e8b71211f528d:p1:11:22ba83e3c847)",
+      "pdf_page": 1,
+      "printed_page": "not detected; PDF p. 1",
+      "summary": "tial tier isolation) acrossQwen2.5-3B/7B/14B-Coder, cross- familySmolLM2-1.7B+Granite-3.1-8B, QUORUMBENCH- 50, CRUXEVAL-50, a450-request quantum simulator, and a live concurrent KV-cache server, QUORUMGUARDimproves QUORUMBENCH-50 joint accuracy by+44.0points (72.0%vs."
+    },
+    {
+      "section": "12",
+      "heading": "PDF p. 1: Abstract (4d4e8b71211f528d:p1:12:3d9f4b4d7522)",
+      "pdf_page": 1,
+      "printed_page": "not detected; PDF p. 1",
+      "summary": "28.0%) and CRUXEVAL-50 by+30.0–40.0points, cutsP95"
+    },
+    {
+      "section": "13",
+      "heading": "PDF p. 1: Abstract (4d4e8b71211f528d:p1:13:5c108769eda6)",
+      "pdf_page": 1,
+      "printed_page": "not detected; PDF p. 1",
+      "summary": "latency by3.14×–3.67×, and compresses live server straggler waits by11.74×. Index Terms—Agentic AI, autonomous network systems, multi- agent verification, consensus governance, tail latency, claim genealogy, semantic entropy, priority scheduling. I. INTRODUCTION Autonomous network and distributed systems deploy par- allel committees of Large Language Model (LLM) agents across multi-stage workflow Directed Acyclic Graphs (DAGs) for root-cause diagnosis, configuration auditing, and code verification [1]–[6]. Waiting for allNagents at a synchronous"
+    },
+    {
+      "section": "14",
+      "heading": "PDF p. 1: Abstract (4d4e8b71211f528d:p1:14:7885c5c238e4)",
+      "pdf_page": 1,
+      "printed_page": "not detected; PDF p. 1",
+      "summary": "barrier exposes every stage to the slowest stragglerT (N) ="
+    },
+    {
+      "section": "15",
+      "heading": "PDF p. 1: Abstract (4d4e8b71211f528d:p1:15:4ba1e575610c)",
+      "pdf_page": 1,
+      "printed_page": "not detected; PDF p. 1",
+      "summary": "max1≤i≤N Ti [7], inflatingP95latency by4×–8×and wast-"
+    },
+    {
+      "section": "16",
+      "heading": "PDF p. 1: Abstract (4d4e8b71211f528d:p1:16:219f4b73715e)",
+      "pdf_page": 1,
+      "printed_page": "not detected; PDF p. 1",
+      "summary": "ing40%–60%of decode compute on routine decisions [8], [9]. Classical distributed protocols [10]–[15] avoid this tail penalty via asynchronousk-of-Nfast quorums that commit on the earliestk < Nagreements and cancel remaining workers. In heterogeneous agentic systems, however, replica"
+    },
+    {
+      "section": "17",
+      "heading": "PDF p. 1: Abstract (4d4e8b71211f528d:p1:17:126a9a00eac4)",
+      "pdf_page": 1,
+      "printed_page": "not detected; PDF p. 1",
+      "summary": "completion timeT i and response correctness1−ε i"
+    },
+    {
+      "section": "18",
+      "heading": "PDF p. 1: Abstract (4d4e8b71211f528d:p1:18:10e52e779155)",
+      "pdf_page": 1,
+      "printed_page": "not detected; PDF p. 1",
+      "summary": "covary positively (Cov(T i,1−ε i)>0). On task"
+    },
+    {
+      "section": "19",
+      "heading": "PDF p. 1: Abstract (4d4e8b71211f528d:p1:19:9b7de33a8eca)",
+      "pdf_page": 1,
+      "printed_page": "not detected; PDF p. 1",
+      "summary": "T01_uint16_overflowfrom QUORUMBENCH-"
+    },
+    {
+      "section": "20",
+      "heading": "PDF p. 1: Abstract (4d4e8b71211f528d:p1:20:fa08665fd3ee)",
+      "pdf_page": 1,
+      "printed_page": "not detected; PDF p. 1",
+      "summary": "50 [16] (uint16_t total_tokens = batch_size"
+    },
+    {
+      "section": "21",
+      "heading": "PDF p. 1: Abstract (4d4e8b71211f528d:p1:21:13c0e068c3f8)",
+      "pdf_page": 1,
+      "printed_page": "not detected; PDF p. 1",
+      "summary": "* seq_lenfor256×256), zero-CoTQwen2.5-3B agents reading a shared lint note finish in0.5s–0.9s and vote 65536, whereasQwen2.5-7BCoT and14B-Coder Python-sandbox verifiers take6.8s–14.3s to execute np.uint16(256) * np.uint16(256)and uncover modulo-216 wraparound to0. Under a static3-of-7fast"
+    },
+    {
+      "section": "22",
+      "heading": "PDF p. 1: Abstract (4d4e8b71211f528d:p1:22:610d3db6c212)",
+      "pdf_page": 1,
+      "printed_page": "not detected; PDF p. 1",
+      "summary": "quorum, the stage commits65536att= 0.68s, cancels"
+    },
+    {
+      "section": "23",
+      "heading": "PDF p. 1: Abstract (4d4e8b71211f528d:p1:23:234d9c9e887c)",
+      "pdf_page": 1,
+      "printed_page": "not detected; PDF p. 1",
+      "summary": "all sandbox checks, and propagates an unpatched fault into Stage 2. A. Contributions Aligned with agentic architecture, verification, and gover- nance, QUORUMGUARDcontributes (Fig. 1): 1)Theoretical framework (§III):Exact finite-Norder- statistic error (Lemma 1), phase-transition impossibility"
+    },
+    {
+      "section": "24",
+      "heading": "PDF p. 1: Abstract (4d4e8b71211f528d:p1:24:02b48d9064ff)",
+      "pdf_page": 1,
+      "printed_page": "not detected; PDF p. 1",
+      "summary": "belowφ crit(θ)for|C| ≥2options (Theorem 1), and"
+    },
+    {
+      "section": "25",
+      "heading": "PDF p. 1: Abstract (4d4e8b71211f528d:p1:25:b627e3391d5d)",
+      "pdf_page": 1,
+      "printed_page": "not detected; PDF p. 1",
+      "summary": "DAG marginal vs. joint survival bounds (Theorem 2). 2)Verification and governance (§IV):Pre-commitment en- tropy probing (H ans,∆) avoiding70×self-conditioning collapse, paired with clone-invariant provenance sizing"
+    },
+    {
+      "section": "26",
+      "heading": "PDF p. 1: Abstract (4d4e8b71211f528d:p1:26:3fff78a4aafa)",
+      "pdf_page": 1,
+      "printed_page": "not detected; PDF p. 1",
+      "summary": "Neff (Proposition 1) and sandbox execution (ξ i)."
+    },
+    {
+      "section": "27",
+      "heading": "PDF p. 1: Abstract (4d4e8b71211f528d:p1:27:22244ed68064)",
+      "pdf_page": 1,
+      "printed_page": "not detected; PDF p. 1",
+      "summary": "3)Bounded priority dissent architecture (§IV-C):Token-"
+    },
+    {
+      "section": "28",
+      "heading": "PDF p. 1: Abstract (4d4e8b71211f528d:p1:28:21ee394d81c9)",
+      "pdf_page": 1,
+      "printed_page": "not detected; PDF p. 1",
+      "summary": "bucket priority boosting (Bmax = 6.0, rrefill = 0.32/req,"
+    },
+    {
+      "section": "29",
+      "heading": "PDF p. 1: Abstract (4d4e8b71211f528d:p1:29:c8ba71afe4f0)",
+      "pdf_page": 1,
+      "printed_page": "not detected; PDF p. 1",
+      "summary": "Priority =−10) with three-path risk and two-class"
+    },
+    {
+      "section": "30",
+      "heading": "PDF p. 1: Abstract (4d4e8b71211f528d:p1:30:2a271f080554)",
+      "pdf_page": 1,
+      "printed_page": "not detected; PDF p. 1",
+      "summary": "preemptive-resume M/G/1 delay bounds (Theorem 3). 4)Cross-family and live validation (§V–§VI): Evaluation acrossQwen2.5-3B/7B/14B-Coder, SmolLM2-1.7B+Granite-3.1-8B, QUORUMBENCH-50, CRUXEVAL-50 [17], quantum simulation, and a live concurrent KV-cache server (+44.0accuracy points,3.14×–3.67×P95speedup). II. BACKGROUND ANDLITERATUREREVIEW Table I compares QUORUMGUARDwith classical quorum protocols, LLM workflow schedulers, and synchronous cas- cade defenses. Fast Quorums and Redundant Queueing:Fast Paxos [10], Raft [13], and Dynamo [11] commit onk < Nintersecting arXiv:2612.21296v1 [cs.AI] 14 Dec 2026"
+    },
+    {
+      "section": "31",
+      "heading": "PDF p. 2: Abstract (4d4e8b71211f528d:p2:31:f880193dd7e1)",
+      "pdf_page": 2,
+      "printed_page": "not detected; PDF p. 2",
+      "summary": "Fast Shallow Tier (0.4s - 0.9s) Agents 0, 1 (Shared Triage Root r0) Agent 2 (Direct Scan Root r1) Medium CoT Verifiers (2.1s - 6.8s) Agent 3 (Short Check r2) Agent 4 (CoT Reviewer r3) Deep Tool Stragglers (10s - 18s) Agents 5, 6 (Deep Model + Py Sandbox) Independent Verified Roots r4, r5 QuorumGuard Adaptive Gate & Scheduler"
+    },
+    {
+      "section": "32",
+      "heading": "PDF p. 2: 1. Pre-Commitment Semantic Entropy Gate (4d4e8b71211f528d:p2:32:a56373dc4cf2)",
+      "pdf_page": 2,
+      "printed_page": "not detected; PDF p. 2",
+      "summary": "1. Pre-Commitment Semantic Entropy Gate Probes 4-way posterior H_ans & margin Delta BEFORE letter emission; discounts high-entropy guesses."
+    },
+    {
+      "section": "33",
+      "heading": "PDF p. 2: 2. Claim-Genealogy Independence (N_eff) (4d4e8b71211f528d:p2:33:c4d81dc5c444)",
+      "pdf_page": 2,
+      "printed_page": "not detected; PDF p. 2",
+      "summary": "2. Claim-Genealogy Independence (N_eff) Resolves provenance DAG G: shared echoes (r0)"
+    },
+    {
+      "section": "34",
+      "heading": "PDF p. 2: 2. Claim-Genealogy Independence (N_eff) (4d4e8b71211f528d:p2:34:62d167bbe8f4)",
+      "pdf_page": 2,
+      "printed_page": "not detected; PDF p. 2",
+      "summary": "collapse to <= 1 root; requires k* indep. roots."
+    },
+    {
+      "section": "35",
+      "heading": "PDF p. 2: 3. Token-Bucket Priority Dissent Boosting (4d4e8b71211f528d:p2:35:feb1572d294c)",
+      "pdf_page": 2,
+      "printed_page": "not detected; PDF p. 2",
+      "summary": "3. Token-Bucket Priority Dissent Boosting On dissent/correlation, boosts active deep verifier"
+    },
+    {
+      "section": "36",
+      "heading": "PDF p. 2: 3. Token-Bucket Priority Dissent Boosting (4d4e8b71211f528d:p2:36:6705f24366f5)",
+      "pdf_page": 2,
+      "printed_page": "not detected; PDF p. 2",
+      "summary": "to Priority = -10 at 8-token quantum boundaries."
+    },
+    {
+      "section": "37",
+      "heading": "PDF p. 2: 3. Token-Bucket Priority Dissent Boosting (4d4e8b71211f528d:p2:37:2e754126c653)",
+      "pdf_page": 2,
+      "printed_page": "not detected; PDF p. 2",
+      "summary": "Clean Routine Path (< 2.0s)"
+    },
+    {
+      "section": "38",
+      "heading": "PDF p. 2: 3. Token-Bucket Priority Dissent Boosting (4d4e8b71211f528d:p2:38:020eb700d24a)",
+      "pdf_page": 2,
+      "printed_page": "not detected; PDF p. 2",
+      "summary": "3 indep. roots agree, H_ans <= 0.08"
+    },
+    {
+      "section": "39",
+      "heading": "PDF p. 2: 3. Token-Bucket Priority Dissent Boosting (4d4e8b71211f528d:p2:39:55d6cc92c2b2)",
+      "pdf_page": 2,
+      "printed_page": "not detected; PDF p. 2",
+      "summary": "-> Immediate Fast Closure Cancels unboosted tail stragglers Dissent-Hedged Path (~4s - 6s) Blocks false fast-quorum herding Boosted Verifier + Sandbox confirms -> Prevents Stage-2 Error Cascade"
+    },
+    {
+      "section": "40",
+      "heading": "PDF p. 2: 3. Token-Bucket Priority Dissent Boosting (4d4e8b71211f528d:p2:40:797bbf5b2755)",
+      "pdf_page": 2,
+      "printed_page": "not detected; PDF p. 2",
+      "summary": "Priority = -10"
+    },
+    {
+      "section": "41",
+      "heading": "PDF p. 2: 3. Token-Bucket Priority Dissent Boosting (4d4e8b71211f528d:p2:41:ee47a28ad34b)",
+      "pdf_page": 2,
+      "printed_page": "not detected; PDF p. 2",
+      "summary": "Preempt"
+    },
+    {
+      "section": "42",
+      "heading": "PDF p. 2: 3. Token-Bucket Priority Dissent Boosting (4d4e8b71211f528d:p2:42:4cada85e04c5)",
+      "pdf_page": 2,
+      "printed_page": "not detected; PDF p. 2",
+      "summary": "Fig. 1. QUORUMGUARDarchitecture, verification, and governance overview. Fast shallow agents (0.4s–0.9s) arrive early with shared echoes (r 0) and"
+    },
+    {
+      "section": "43",
+      "heading": "PDF p. 2: 3. Token-Bucket Priority Dissent Boosting (4d4e8b71211f528d:p2:43:44b28f781896)",
+      "pdf_page": 2,
+      "printed_page": "not detected; PDF p. 2",
+      "summary": "boundary-trap errors, while tool-verified14B-Coderagents (10s–19s) arrive in the tail. QUORUMGUARDgoverns early closure via (1) pre-commitment"
+    },
+    {
+      "section": "44",
+      "heading": "PDF p. 2: 3. Token-Bucket Priority Dissent Boosting (4d4e8b71211f528d:p2:44:aee3df739dda)",
+      "pdf_page": 2,
+      "printed_page": "not detected; PDF p. 2",
+      "summary": "4-option entropyH ans and logit margin∆, (2) provenance-DAG supportN eff (t, c;G), and (3) token-bucket decode preemption (Priority =−10) for deep"
+    },
+    {
+      "section": "45",
+      "heading": "PDF p. 2: 3. Token-Bucket Priority Dissent Boosting (4d4e8b71211f528d:p2:45:53c1f7ecfa1a)",
+      "pdf_page": 2,
+      "printed_page": "not detected; PDF p. 2",
+      "summary": "stragglers. TABLE I COMPARISON OFCLASSICALFASTQUORUMS, AGENTICWORKFLOWSCHEDULERS,ANDMULTI-AGENTHERDINGDEFENSES. System Sub-Barrier Exit HandlesCov(T i,Acc)>0Pre-Commit Entropy Gate GenealogyNeff Deduplication Dissent Straggler Preemption"
+    },
+    {
+      "section": "46",
+      "heading": "PDF p. 2: 3. Token-Bucket Priority Dissent Boosting (4d4e8b71211f528d:p2:46:97f7fc42d101)",
+      "pdf_page": 2,
+      "printed_page": "not detected; PDF p. 2",
+      "summary": "Fast Paxos / Dynamo / Cassandra [10]–[12] Yes No (AssumesCov = 0) No No No"
+    },
+    {
+      "section": "47",
+      "heading": "PDF p. 2: 3. Token-Bucket Priority Dissent Boosting (4d4e8b71211f528d:p2:47:737b17f0f8c0)",
+      "pdf_page": 2,
+      "printed_page": "not detected; PDF p. 2",
+      "summary": "Redundancy-dHedged Queues [7], [14], [15] Yes No (Identical Replicas) No No No AUTELLIX[6] & DYNASOR[8] Single-Agent / Thread No Token Certaindex No Thread-Level LAS Readiness–ReleaseCVaR[9] Deadline Release No (Accuracy-Invariant) No No Static Turn Budget Debate / Self-Consistency [1], [2], [18] No (N-of-NSync) No Confidence Weighting No No Spark-to-Fire [19] & HPR-ADAPTIVE[20] No (N-of-NSync) No No Yes (Sync Barrier) No Herding & Runaway Cascades [21] No (N-of-NSync) No Posterior Inoculation Partial No"
+    },
+    {
+      "section": "48",
+      "heading": "PDF p. 2: 3. Token-Bucket Priority Dissent Boosting (4d4e8b71211f528d:p2:48:5ab167bae73e)",
+      "pdf_page": 2,
+      "printed_page": "not detected; PDF p. 2",
+      "summary": "QUORUMGUARD(Ours) Adaptiveτ QG Yes (Theorems 1–3) Pre-CommitH ans,∆Online DAGN eff Token-Bucket Decode Boost"
+    },
+    {
+      "section": "49",
+      "heading": "PDF p. 2: 3. Token-Bucket Priority Dissent Boosting (4d4e8b71211f528d:p2:49:836a4e072b28)",
+      "pdf_page": 2,
+      "printed_page": "not detected; PDF p. 2",
+      "summary": "replicas to hide tail delays, while hedged requests [7] and redundancy-dqueues [14], [15] take the earliest completion T(1) across identical copies. Shah et al. [15] proved optimality of early straggler cancellation when job outcomes are identi- cally distributed and independent of service duration. In multi- agent LLM committees, service duration scales with model size, CoT length, and external tool verification, violating this independence assumption. LLM Serving and Workflow Schedulers:Inference engines (vLLM[22],SGLang[3],Sarathi-Serve[23]) optimize PagedAttention and chunked prefill. Above the engine layer, AUTELLIX[6] reduces DAG head-of-line blocking via least- attained-service scheduling, DYNASOR[8] halts single-model reasoning paths viaCertaindex, and Feng et al. [9] decouple readiness from turn release under priority budgets to minimize mean–CVaRlatency [24]. Because these schedulers do not model epistemic correlation between latency and correctness, static deadline release drops late tool-verified refutations on hard queries. Multi-Agent Consensus and Cascades:Self-"
+    },
+    {
+      "section": "50",
+      "heading": "PDF p. 2: 3. Token-Bucket Priority Dissent Boosting (4d4e8b71211f528d:p2:50:2d3f340ccede)",
+      "pdf_page": 2,
+      "printed_page": "not detected; PDF p. 2",
+      "summary": "Consistency [18], Debate [1], [25], and RECONCILE[2]"
+    },
+    {
+      "section": "51",
+      "heading": "PDF p. 2: 3. Token-Bucket Priority Dissent Boosting (4d4e8b71211f528d:p2:51:1456c499370d)",
+      "pdf_page": 2,
+      "printed_page": "not detected; PDF p. 2",
+      "summary": "aggregate synchronous agent answers, while MAST [4] cataloged correlated reasoning and verification failures across1,600+traces. Recent 2026 defenses model claim- genealogy amplification (From Spark to Fire[19]), topological hallucination diffusion (HPR-ADAPTIVE[20]), and inter- round epistemic herding [21], all assuming synchronous N-of-Nround completion. III. THEORETICALFRAMEWORK Definition 1(Asynchronous Epistemic Quorum Stage).A"
+    },
+    {
+      "section": "52",
+      "heading": "PDF p. 2: 3. Token-Bucket Priority Dissent Boosting (4d4e8b71211f528d:p2:52:f14fa19cac3e)",
+      "pdf_page": 2,
+      "printed_page": "not detected; PDF p. 2",
+      "summary": "consensus stage launchesNparallel agentsA={1, . . . , N}"
+    },
+    {
+      "section": "53",
+      "heading": "PDF p. 2: 3. Token-Bucket Priority Dissent Boosting (4d4e8b71211f528d:p2:53:b9b60b70b14e)",
+      "pdf_page": 2,
+      "printed_page": "not detected; PDF p. 2",
+      "summary": "to identify ground-truth hypothesisc ⋆ ∈ C(|C| ≥2). Agenti"
+    },
+    {
+      "section": "54",
+      "heading": "PDF p. 2: 3. Token-Bucket Priority Dissent Boosting (4d4e8b71211f528d:p2:54:0056dd3b9188)",
+      "pdf_page": 2,
+      "printed_page": "not detected; PDF p. 2",
+      "summary": "finishes at wall-clock timeT i >0with CDFF i(t), emitting"
+    },
+    {
+      "section": "55",
+      "heading": "PDF p. 2: 3. Token-Bucket Priority Dissent Boosting (4d4e8b71211f528d:p2:55:850b882ac602)",
+      "pdf_page": 2,
+      "printed_page": "not detected; PDF p. 2",
+      "summary": "candidateY i ∈ C, epistemic signalsΣi (pre-commitment logits"
+    },
+    {
+      "section": "56",
+      "heading": "PDF p. 2: 3. Token-Bucket Priority Dissent Boosting (4d4e8b71211f528d:p2:56:df47fd2457d4)",
+      "pdf_page": 2,
+      "printed_page": "not detected; PDF p. 2",
+      "summary": "zi ∈R |C|, sequence token entropy, and sandbox verification"
+    },
+    {
+      "section": "57",
+      "heading": "PDF p. 2: 3. Token-Bucket Priority Dissent Boosting (4d4e8b71211f528d:p2:57:195fae2540d4)",
+      "pdf_page": 2,
+      "printed_page": "not detected; PDF p. 2",
+      "summary": "bitξ i ∈ {0,1}), and lineage nodev i in provenance DAG"
+    },
+    {
+      "section": "58",
+      "heading": "PDF p. 2: 3. Token-Bucket Priority Dissent Boosting (4d4e8b71211f528d:p2:58:3fbfdd95769a)",
+      "pdf_page": 2,
+      "printed_page": "not detected; PDF p. 2",
+      "summary": "G= (V, E). Letε i =I[Y i ̸=c ⋆]be agenti’s error indicator,"
+    },
+    {
+      "section": "59",
+      "heading": "PDF p. 2: 3. Token-Bucket Priority Dissent Boosting (4d4e8b71211f528d:p2:59:8dd359843516)",
+      "pdf_page": 2,
+      "printed_page": "not detected; PDF p. 2",
+      "summary": "and letT (1) <· · ·< T(N) be the order statistics of{T i}N"
+    },
+    {
+      "section": "60",
+      "heading": "PDF p. 2: 3. Token-Bucket Priority Dissent Boosting (4d4e8b71211f528d:p2:60:3762bf925b6f)",
+      "pdf_page": 2,
+      "printed_page": "not detected; PDF p. 2",
+      "summary": "i=1"
+    },
+    {
+      "section": "61",
+      "heading": "PDF p. 2: 3. Token-Bucket Priority Dissent Boosting (4d4e8b71211f528d:p2:61:cb71693a634e)",
+      "pdf_page": 2,
+      "printed_page": "not detected; PDF p. 2",
+      "summary": "with concomitant error indicatorsε [1], . . . , ε[N] [26]."
+    },
+    {
+      "section": "62",
+      "heading": "PDF p. 2: 3. Token-Bucket Priority Dissent Boosting (4d4e8b71211f528d:p2:62:1fd31afa397b)",
+      "pdf_page": 2,
+      "printed_page": "not detected; PDF p. 2",
+      "summary": "To isolate order-statistic selection bias from lineage cor-"
+    },
+    {
+      "section": "63",
+      "heading": "PDF p. 2: 3. Token-Bucket Priority Dissent Boosting (4d4e8b71211f528d:p2:63:d08876bb0c20)",
+      "pdf_page": 2,
+      "printed_page": "not detected; PDF p. 2",
+      "summary": "relation, considerNindependent agents (F i =F) whose"
+    },
+    {
+      "section": "64",
+      "heading": "PDF p. 2: 3. Token-Bucket Priority Dissent Boosting (4d4e8b71211f528d:p2:64:93a88f4f8e7a)",
+      "pdf_page": 2,
+      "printed_page": "not detected; PDF p. 2",
+      "summary": "conditional error decreases with reasoning/verification timet:"
+    },
+    {
+      "section": "65",
+      "heading": "PDF p. 2: 3. Token-Bucket Priority Dissent Boosting (4d4e8b71211f528d:p2:65:ffb7b470af6c)",
+      "pdf_page": 2,
+      "printed_page": "not detected; PDF p. 2",
+      "summary": "g(t)≜P(ε i = 1|T i =t) =p ∞ + (p0 −p ∞)e−λt,(1)"
+    },
+    {
+      "section": "66",
+      "heading": "PDF p. 2: 3. Token-Bucket Priority Dissent Boosting (4d4e8b71211f528d:p2:66:1a82d7ff5a49)",
+      "pdf_page": 2,
+      "printed_page": "not detected; PDF p. 2",
+      "summary": "where0≤p ∞ <0.5< p 0 ≤1andλ >0. Herep 0"
+    },
+    {
+      "section": "67",
+      "heading": "PDF p. 2: 3. Token-Bucket Priority Dissent Boosting (4d4e8b71211f528d:p2:67:d412aca88f8e)",
+      "pdf_page": 2,
+      "printed_page": "not detected; PDF p. 2",
+      "summary": "represents zero-CoT error on subtle traps andp ∞ represents"
+    },
+    {
+      "section": "68",
+      "heading": "PDF p. 2: 3. Token-Bucket Priority Dissent Boosting (4d4e8b71211f528d:p2:68:5e088958e120)",
+      "pdf_page": 2,
+      "printed_page": "not detected; PDF p. 2",
+      "summary": "deep-verification residual error. ForT i ∼Exp(μ)with density"
+    },
+    {
+      "section": "69",
+      "heading": "PDF p. 2: 3. Token-Bucket Priority Dissent Boosting (4d4e8b71211f528d:p2:69:bf51cf90070a)",
+      "pdf_page": 2,
+      "printed_page": "not detected; PDF p. 2",
+      "summary": "f(t) =μe −μt, the marginal population error rate and latency–"
+    },
+    {
+      "section": "70",
+      "heading": "PDF p. 2: 3. Token-Bucket Priority Dissent Boosting (4d4e8b71211f528d:p2:70:03a860479f46)",
+      "pdf_page": 2,
+      "printed_page": "not detected; PDF p. 2",
+      "summary": "accuracy covariance are:"
+    },
+    {
+      "section": "71",
+      "heading": "PDF p. 2: 3. Token-Bucket Priority Dissent Boosting (4d4e8b71211f528d:p2:71:625657334da0)",
+      "pdf_page": 2,
+      "printed_page": "not detected; PDF p. 2",
+      "summary": "̄p=E[g(Ti)] =p ∞ + (p0 −p ∞) μ"
+    },
+    {
+      "section": "72",
+      "heading": "PDF p. 2: 3. Token-Bucket Priority Dissent Boosting (4d4e8b71211f528d:p2:72:ce549d1667ed)",
+      "pdf_page": 2,
+      "printed_page": "not detected; PDF p. 2",
+      "summary": "μ+λ ,(2)"
+    },
+    {
+      "section": "73",
+      "heading": "PDF p. 2: 3. Token-Bucket Priority Dissent Boosting (4d4e8b71211f528d:p2:73:d712d1b18936)",
+      "pdf_page": 2,
+      "printed_page": "not detected; PDF p. 2",
+      "summary": "Cov(Ti,1−ε i) =−Cov(T i, εi) = (p0 −p ∞) λ"
+    },
+    {
+      "section": "74",
+      "heading": "PDF p. 2: 3. Token-Bucket Priority Dissent Boosting (4d4e8b71211f528d:p2:74:06f28d591d58)",
+      "pdf_page": 2,
+      "printed_page": "not detected; PDF p. 2",
+      "summary": "(μ+λ) 2 >0."
+    },
+    {
+      "section": "75",
+      "heading": "PDF p. 2: 3. Token-Bucket Priority Dissent Boosting (4d4e8b71211f528d:p2:75:90e9fbb36caa)",
+      "pdf_page": 2,
+      "printed_page": "not detected; PDF p. 2",
+      "summary": "(3) Lemma 1(Exact Finite-NOrder-Statistic Error Identity). Under(1)andT i i.i.d."
+    },
+    {
+      "section": "76",
+      "heading": "PDF p. 2: 3. Token-Bucket Priority Dissent Boosting (4d4e8b71211f528d:p2:76:8b6d45c41e80)",
+      "pdf_page": 2,
+      "printed_page": "not detected; PDF p. 2",
+      "summary": "∼Exp(μ), the expected error of ther-th"
+    },
+    {
+      "section": "77",
+      "heading": "PDF p. 2: 3. Token-Bucket Priority Dissent Boosting (4d4e8b71211f528d:p2:77:33132d31a6da)",
+      "pdf_page": 2,
+      "printed_page": "not detected; PDF p. 2",
+      "summary": "fastest agent (1≤r≤N) is:"
+    },
+    {
+      "section": "78",
+      "heading": "PDF p. 2: 3. Token-Bucket Priority Dissent Boosting (4d4e8b71211f528d:p2:78:d0a7f7135449)",
+      "pdf_page": 2,
+      "printed_page": "not detected; PDF p. 2",
+      "summary": "E[ε[r]] =p ∞ +(p 0 −p ∞)"
+    },
+    {
+      "section": "79",
+      "heading": "PDF p. 2: 3. Token-Bucket Priority Dissent Boosting (4d4e8b71211f528d:p2:79:1bcb2816d8c5)",
+      "pdf_page": 2,
+      "printed_page": "not detected; PDF p. 2",
+      "summary": "Γ(N+ 1) Γ"
+    },
+    {
+      "section": "80",
+      "heading": "PDF p. 2: 3. Token-Bucket Priority Dissent Boosting (4d4e8b71211f528d:p2:80:591ee28f84ca)",
+      "pdf_page": 2,
+      "printed_page": "not detected; PDF p. 2",
+      "summary": "(︂"
+    },
+    {
+      "section": "81",
+      "heading": "PDF p. 2: 3. Token-Bucket Priority Dissent Boosting (4d4e8b71211f528d:p2:81:3ad6d12b965a)",
+      "pdf_page": 2,
+      "printed_page": "not detected; PDF p. 2",
+      "summary": "N−r+ 1 + λ"
+    },
+    {
+      "section": "82",
+      "heading": "PDF p. 2: 3. Token-Bucket Priority Dissent Boosting (4d4e8b71211f528d:p2:82:deec86264668)",
+      "pdf_page": 2,
+      "printed_page": "not detected; PDF p. 2",
+      "summary": "μ"
+    },
+    {
+      "section": "83",
+      "heading": "PDF p. 2: 3. Token-Bucket Priority Dissent Boosting (4d4e8b71211f528d:p2:83:12a833eb709a)",
+      "pdf_page": 2,
+      "printed_page": "not detected; PDF p. 2",
+      "summary": ")︂"
+    },
+    {
+      "section": "84",
+      "heading": "PDF p. 2: 3. Token-Bucket Priority Dissent Boosting (4d4e8b71211f528d:p2:84:de139a6983e5)",
+      "pdf_page": 2,
+      "printed_page": "not detected; PDF p. 2",
+      "summary": "Γ(N−r+ 1) Γ"
+    },
+    {
+      "section": "85",
+      "heading": "PDF p. 2: 3. Token-Bucket Priority Dissent Boosting (4d4e8b71211f528d:p2:85:591ee28f84ca)",
+      "pdf_page": 2,
+      "printed_page": "not detected; PDF p. 2",
+      "summary": "(︂"
+    },
+    {
+      "section": "86",
+      "heading": "PDF p. 2: 3. Token-Bucket Priority Dissent Boosting (4d4e8b71211f528d:p2:86:98585d268243)",
+      "pdf_page": 2,
+      "printed_page": "not detected; PDF p. 2",
+      "summary": "N+ 1 + λ"
+    },
+    {
+      "section": "87",
+      "heading": "PDF p. 2: 3. Token-Bucket Priority Dissent Boosting (4d4e8b71211f528d:p2:87:deec86264668)",
+      "pdf_page": 2,
+      "printed_page": "not detected; PDF p. 2",
+      "summary": "μ"
+    },
+    {
+      "section": "88",
+      "heading": "PDF p. 2: 3. Token-Bucket Priority Dissent Boosting (4d4e8b71211f528d:p2:88:bdde61fa358c)",
+      "pdf_page": 2,
+      "printed_page": "not detected; PDF p. 2",
+      "summary": ")︂ .(4)"
+    },
+    {
+      "section": "89",
+      "heading": "PDF p. 3: 3. Token-Bucket Priority Dissent Boosting (4d4e8b71211f528d:p3:89:55991c8a278e)",
+      "pdf_page": 3,
+      "printed_page": "not detected; PDF p. 3",
+      "summary": "AsN→ ∞withk/N→φ∈(0,1], the earliest-kmean"
+    },
+    {
+      "section": "90",
+      "heading": "PDF p. 3: 3. Token-Bucket Priority Dissent Boosting (4d4e8b71211f528d:p3:90:92c118a211d0)",
+      "pdf_page": 3,
+      "printed_page": "not detected; PDF p. 3",
+      "summary": "member error ̄pk,N = 1"
+    },
+    {
+      "section": "91",
+      "heading": "PDF p. 3: 3. Token-Bucket Priority Dissent Boosting (4d4e8b71211f528d:p3:91:8254c329a928)",
+      "pdf_page": 3,
+      "printed_page": "not detected; PDF p. 3",
+      "summary": "k"
+    },
+    {
+      "section": "92",
+      "heading": "PDF p. 3: 3. Token-Bucket Priority Dissent Boosting (4d4e8b71211f528d:p3:92:2b809481a8c1)",
+      "pdf_page": 3,
+      "printed_page": "not detected; PDF p. 3",
+      "summary": "∑︁k"
+    },
+    {
+      "section": "93",
+      "heading": "PDF p. 3: 3. Token-Bucket Priority Dissent Boosting (4d4e8b71211f528d:p3:93:9a81ba8074a5)",
+      "pdf_page": 3,
+      "printed_page": "not detected; PDF p. 3",
+      "summary": "r=1 E[ε[r]]converges to:"
+    },
+    {
+      "section": "94",
+      "heading": "PDF p. 3: 3. Token-Bucket Priority Dissent Boosting (4d4e8b71211f528d:p3:94:e5a0bc130303)",
+      "pdf_page": 3,
+      "printed_page": "not detected; PDF p. 3",
+      "summary": "pfast(φ) =p ∞ + p0 −p ∞"
+    },
+    {
+      "section": "95",
+      "heading": "PDF p. 3: 3. Token-Bucket Priority Dissent Boosting (4d4e8b71211f528d:p3:95:1b187e961903)",
+      "pdf_page": 3,
+      "printed_page": "not detected; PDF p. 3",
+      "summary": "φ · μ"
+    },
+    {
+      "section": "96",
+      "heading": "PDF p. 3: 3. Token-Bucket Priority Dissent Boosting (4d4e8b71211f528d:p3:96:2814f3fbd2d6)",
+      "pdf_page": 3,
+      "printed_page": "not detected; PDF p. 3",
+      "summary": "μ+λ"
+    },
+    {
+      "section": "97",
+      "heading": "PDF p. 3: 3. Token-Bucket Priority Dissent Boosting (4d4e8b71211f528d:p3:97:591ee28f84ca)",
+      "pdf_page": 3,
+      "printed_page": "not detected; PDF p. 3",
+      "summary": "(︂"
+    },
+    {
+      "section": "98",
+      "heading": "PDF p. 3: 3. Token-Bucket Priority Dissent Boosting (4d4e8b71211f528d:p3:98:724cdafac077)",
+      "pdf_page": 3,
+      "printed_page": "not detected; PDF p. 3",
+      "summary": "1−(1−φ)"
+    },
+    {
+      "section": "99",
+      "heading": "PDF p. 3: 3. Token-Bucket Priority Dissent Boosting (4d4e8b71211f528d:p3:99:2814f3fbd2d6)",
+      "pdf_page": 3,
+      "printed_page": "not detected; PDF p. 3",
+      "summary": "μ+λ"
+    },
+    {
+      "section": "100",
+      "heading": "PDF p. 3: 3. Token-Bucket Priority Dissent Boosting (4d4e8b71211f528d:p3:100:deec86264668)",
+      "pdf_page": 3,
+      "printed_page": "not detected; PDF p. 3",
+      "summary": "μ"
+    },
+    {
+      "section": "101",
+      "heading": "PDF p. 3: 3. Token-Bucket Priority Dissent Boosting (4d4e8b71211f528d:p3:101:a17f157d6c3d)",
+      "pdf_page": 3,
+      "printed_page": "not detected; PDF p. 3",
+      "summary": ")︂ .(5)"
+    },
+    {
+      "section": "102",
+      "heading": "PDF p. 3: 3. Token-Bucket Priority Dissent Boosting (4d4e8b71211f528d:p3:102:63e5f0c36700)",
+      "pdf_page": 3,
+      "printed_page": "not detected; PDF p. 3",
+      "summary": "Proof.Ther-th order statisticT (r) has densityf (r)(t) ="
+    },
+    {
+      "section": "103",
+      "heading": "PDF p. 3: 3. Token-Bucket Priority Dissent Boosting (4d4e8b71211f528d:p3:103:5c8ce8e10813)",
+      "pdf_page": 3,
+      "printed_page": "not detected; PDF p. 3",
+      "summary": "N!"
+    },
+    {
+      "section": "104",
+      "heading": "PDF p. 3: 3. Token-Bucket Priority Dissent Boosting (4d4e8b71211f528d:p3:104:813880a98a8f)",
+      "pdf_page": 3,
+      "printed_page": "not detected; PDF p. 3",
+      "summary": "(r−1)!(N−r)! (1−e −μt)r−1(e−μt)N−r μe−μt [26]. Integrating"
+    },
+    {
+      "section": "105",
+      "heading": "PDF p. 3: 3. Token-Bucket Priority Dissent Boosting (4d4e8b71211f528d:p3:105:2689f617ebb1)",
+      "pdf_page": 3,
+      "printed_page": "not detected; PDF p. 3",
+      "summary": "g(t)f(r)(t)viau=e −μt ∈(0,1)gives"
+    },
+    {
+      "section": "106",
+      "heading": "PDF p. 3: 3. Token-Bucket Priority Dissent Boosting (4d4e8b71211f528d:p3:106:8dcd667dbc2d)",
+      "pdf_page": 3,
+      "printed_page": "not detected; PDF p. 3",
+      "summary": "E[ε[r]] =p ∞ + (p0 −p ∞)Γ(N+ 1)"
+    },
+    {
+      "section": "107",
+      "heading": "PDF p. 3: 3. Token-Bucket Priority Dissent Boosting (4d4e8b71211f528d:p3:107:6ee89d40ce28)",
+      "pdf_page": 3,
+      "printed_page": "not detected; PDF p. 3",
+      "summary": "Γ(r)Γ(N−r+ 1) B"
+    },
+    {
+      "section": "108",
+      "heading": "PDF p. 3: 3. Token-Bucket Priority Dissent Boosting (4d4e8b71211f528d:p3:108:20124d4125ba)",
+      "pdf_page": 3,
+      "printed_page": "not detected; PDF p. 3",
+      "summary": "(︃"
+    },
+    {
+      "section": "109",
+      "heading": "PDF p. 3: 3. Token-Bucket Priority Dissent Boosting (4d4e8b71211f528d:p3:109:cc1fc2569c57)",
+      "pdf_page": 3,
+      "printed_page": "not detected; PDF p. 3",
+      "summary": "r, N−r+ 1 + λ"
+    },
+    {
+      "section": "110",
+      "heading": "PDF p. 3: 3. Token-Bucket Priority Dissent Boosting (4d4e8b71211f528d:p3:110:deec86264668)",
+      "pdf_page": 3,
+      "printed_page": "not detected; PDF p. 3",
+      "summary": "μ"
+    },
+    {
+      "section": "111",
+      "heading": "PDF p. 3: 3. Token-Bucket Priority Dissent Boosting (4d4e8b71211f528d:p3:111:3987cd63c120)",
+      "pdf_page": 3,
+      "printed_page": "not detected; PDF p. 3",
+      "summary": ")︃ ,"
+    },
+    {
+      "section": "112",
+      "heading": "PDF p. 3: 3. Token-Bucket Priority Dissent Boosting (4d4e8b71211f528d:p3:112:790a747eb8ed)",
+      "pdf_page": 3,
+      "printed_page": "not detected; PDF p. 3",
+      "summary": "which reduces to (4) viaB(a, b) = Γ(a)Γ(b)/Γ(a+b). As"
+    },
+    {
+      "section": "113",
+      "heading": "PDF p. 3: 3. Token-Bucket Priority Dissent Boosting (4d4e8b71211f528d:p3:113:0f02cf9b7241)",
+      "pdf_page": 3,
+      "printed_page": "not detected; PDF p. 3",
+      "summary": "N→ ∞withk/N→φ,T (k)"
+    },
+    {
+      "section": "114",
+      "heading": "PDF p. 3: 3. Token-Bucket Priority Dissent Boosting (4d4e8b71211f528d:p3:114:d8c6c4d2fde5)",
+      "pdf_page": 3,
+      "printed_page": "not detected; PDF p. 3",
+      "summary": "a.s."
+    },
+    {
+      "section": "115",
+      "heading": "PDF p. 3: 3. Token-Bucket Priority Dissent Boosting (4d4e8b71211f528d:p3:115:519598ad430a)",
+      "pdf_page": 3,
+      "printed_page": "not detected; PDF p. 3",
+      "summary": "− − →F−1(φ) =− 1"
+    },
+    {
+      "section": "116",
+      "heading": "PDF p. 3: 3. Token-Bucket Priority Dissent Boosting (4d4e8b71211f528d:p3:116:27ade4ed0c73)",
+      "pdf_page": 3,
+      "printed_page": "not detected; PDF p. 3",
+      "summary": "μ ln(1−φ)≜"
+    },
+    {
+      "section": "117",
+      "heading": "PDF p. 3: 3. Token-Bucket Priority Dissent Boosting (4d4e8b71211f528d:p3:117:7484cdca5ac1)",
+      "pdf_page": 3,
+      "printed_page": "not detected; PDF p. 3",
+      "summary": "tφ, so ̄pk,N → 1"
+    },
+    {
+      "section": "118",
+      "heading": "PDF p. 3: 3. Token-Bucket Priority Dissent Boosting (4d4e8b71211f528d:p3:118:5896696de23d)",
+      "pdf_page": 3,
+      "printed_page": "not detected; PDF p. 3",
+      "summary": "φ"
+    },
+    {
+      "section": "119",
+      "heading": "PDF p. 3: 3. Token-Bucket Priority Dissent Boosting (4d4e8b71211f528d:p3:119:fd8941df36bc)",
+      "pdf_page": 3,
+      "printed_page": "not detected; PDF p. 3",
+      "summary": "∫︁ tφ"
+    },
+    {
+      "section": "120",
+      "heading": "PDF p. 3: 3. Token-Bucket Priority Dissent Boosting (4d4e8b71211f528d:p3:120:fa0c6ad44dfc)",
+      "pdf_page": 3,
+      "printed_page": "not detected; PDF p. 3",
+      "summary": "0 g(t)μe−μt dt, yielding (5)."
+    },
+    {
+      "section": "121",
+      "heading": "PDF p. 3: 3. Token-Bucket Priority Dissent Boosting (4d4e8b71211f528d:p3:121:bbbbf9522e71)",
+      "pdf_page": 3,
+      "printed_page": "not detected; PDF p. 3",
+      "summary": "Theorem 1(Phase Transition of Statick-of-NFast Quorums"
+    },
+    {
+      "section": "122",
+      "heading": "PDF p. 3: 3. Token-Bucket Priority Dissent Boosting (4d4e8b71211f528d:p3:122:edf5d76d45c3)",
+      "pdf_page": 3,
+      "printed_page": "not detected; PDF p. 3",
+      "summary": "for|C| ≥2).Assume a|C|-option stage (|C| ≥2) where"
+    },
+    {
+      "section": "123",
+      "heading": "PDF p. 3: 3. Token-Bucket Priority Dissent Boosting (4d4e8b71211f528d:p3:123:ff3e4a5c9b1a)",
+      "pdf_page": 3,
+      "printed_page": "not detected; PDF p. 3",
+      "summary": "erroneous responses pick distractorc̸=c ⋆ with conditional"
+    },
+    {
+      "section": "124",
+      "heading": "PDF p. 3: 3. Token-Bucket Priority Dissent Boosting (4d4e8b71211f528d:p3:124:2e4bc97cab28)",
+      "pdf_page": 3,
+      "printed_page": "not detected; PDF p. 3",
+      "summary": "probabilityθ c ≤θ≜max c′̸=c⋆ P(Yi =c ′ |ε i = 1)∈"
+    },
+    {
+      "section": "125",
+      "heading": "PDF p. 3: 3. Token-Bucket Priority Dissent Boosting (4d4e8b71211f528d:p3:125:325ff01bdbb6)",
+      "pdf_page": 3,
+      "printed_page": "not detected; PDF p. 3",
+      "summary": "[1/(|C| −1),1], with principal distractorc bad achievingθ"
+    },
+    {
+      "section": "126",
+      "heading": "PDF p. 3: 3. Token-Bucket Priority Dissent Boosting (4d4e8b71211f528d:p3:126:293d2ab0e63d)",
+      "pdf_page": 3,
+      "printed_page": "not detected; PDF p. 3",
+      "summary": "(θ= 1for binary|C|= 2). Letτ θ ≜1/(1 +θ)and"
+    },
+    {
+      "section": "127",
+      "heading": "PDF p. 3: 3. Token-Bucket Priority Dissent Boosting (4d4e8b71211f528d:p3:127:7e60bbb5759d)",
+      "pdf_page": 3,
+      "printed_page": "not detected; PDF p. 3",
+      "summary": "assume ̄p < τθ < p0 in(2). Under plurality votingˆc S ="
+    },
+    {
+      "section": "128",
+      "heading": "PDF p. 3: 3. Token-Bucket Priority Dissent Boosting (4d4e8b71211f528d:p3:128:c3f6c9e69623)",
+      "pdf_page": 3,
+      "printed_page": "not detected; PDF p. 3",
+      "summary": "arg maxc∈C"
+    },
+    {
+      "section": "129",
+      "heading": "PDF p. 3: 3. Token-Bucket Priority Dissent Boosting (4d4e8b71211f528d:p3:129:6eebfc3d2bf0)",
+      "pdf_page": 3,
+      "printed_page": "not detected; PDF p. 3",
+      "summary": "∑︁"
+    },
+    {
+      "section": "130",
+      "heading": "PDF p. 3: 3. Token-Bucket Priority Dissent Boosting (4d4e8b71211f528d:p3:130:e8fdaa4601bd)",
+      "pdf_page": 3,
+      "printed_page": "not detected; PDF p. 3",
+      "summary": "i∈S I[Yi =c], letE sync(N) =P(ˆcA ̸=c ⋆)and"
+    },
+    {
+      "section": "131",
+      "heading": "PDF p. 3: 3. Token-Bucket Priority Dissent Boosting (4d4e8b71211f528d:p3:131:e999284385b2)",
+      "pdf_page": 3,
+      "printed_page": "not detected; PDF p. 3",
+      "summary": "Efast(k, N) =P(ˆc[k] ̸=c ⋆)for the earliestkcompletions:"
+    },
+    {
+      "section": "132",
+      "heading": "PDF p. 3: 3. Token-Bucket Priority Dissent Boosting (4d4e8b71211f528d:p3:132:889a6dabe6da)",
+      "pdf_page": 3,
+      "printed_page": "not detected; PDF p. 3",
+      "summary": "1)E sync(N)≤(|C|−1) exp"
+    },
+    {
+      "section": "133",
+      "heading": "PDF p. 3: 3. Token-Bucket Priority Dissent Boosting (4d4e8b71211f528d:p3:133:727312f896d5)",
+      "pdf_page": 3,
+      "printed_page": "not detected; PDF p. 3",
+      "summary": "(︁ − N"
+    },
+    {
+      "section": "134",
+      "heading": "PDF p. 3: 3. Token-Bucket Priority Dissent Boosting (4d4e8b71211f528d:p3:134:80064d2b41c4)",
+      "pdf_page": 3,
+      "printed_page": "not detected; PDF p. 3",
+      "summary": "2 (1+θ) 2(τθ − ̄p)2)︁ N→∞"
+    },
+    {
+      "section": "135",
+      "heading": "PDF p. 3: 3. Token-Bucket Priority Dissent Boosting (4d4e8b71211f528d:p3:135:f3faba711ec6)",
+      "pdf_page": 3,
+      "printed_page": "not detected; PDF p. 3",
+      "summary": "− − − − → 0."
+    },
+    {
+      "section": "136",
+      "heading": "PDF p. 3: 3. Token-Bucket Priority Dissent Boosting (4d4e8b71211f528d:p3:136:7095e62c2af8)",
+      "pdf_page": 3,
+      "printed_page": "not detected; PDF p. 3",
+      "summary": "2)A unique critical ratioφ crit(θ)∈(0,1)satisfies"
+    },
+    {
+      "section": "137",
+      "heading": "PDF p. 3: 3. Token-Bucket Priority Dissent Boosting (4d4e8b71211f528d:p3:137:7d5836add100)",
+      "pdf_page": 3,
+      "printed_page": "not detected; PDF p. 3",
+      "summary": "pfast(φcrit(θ)) =τ θ."
+    },
+    {
+      "section": "138",
+      "heading": "PDF p. 3: 3. Token-Bucket Priority Dissent Boosting (4d4e8b71211f528d:p3:138:9673bb3bf9b2)",
+      "pdf_page": 3,
+      "printed_page": "not detected; PDF p. 3",
+      "summary": "3)For any fixedφ=k/N < φ crit(θ), there existsc(φ, θ)>"
+    },
+    {
+      "section": "139",
+      "heading": "PDF p. 3: 3. Token-Bucket Priority Dissent Boosting (4d4e8b71211f528d:p3:139:7cd927a63b88)",
+      "pdf_page": 3,
+      "printed_page": "not detected; PDF p. 3",
+      "summary": "0such that"
+    },
+    {
+      "section": "140",
+      "heading": "PDF p. 3: 3. Token-Bucket Priority Dissent Boosting (4d4e8b71211f528d:p3:140:358ec3b21fd9)",
+      "pdf_page": 3,
+      "printed_page": "not detected; PDF p. 3",
+      "summary": "Efast(⌊φN⌋, N)≥1−2 exp"
+    },
+    {
+      "section": "141",
+      "heading": "PDF p. 3: 3. Token-Bucket Priority Dissent Boosting (4d4e8b71211f528d:p3:141:fcfc4b8aa206)",
+      "pdf_page": 3,
+      "printed_page": "not detected; PDF p. 3",
+      "summary": "(︁"
+    },
+    {
+      "section": "142",
+      "heading": "PDF p. 3: 3. Token-Bucket Priority Dissent Boosting (4d4e8b71211f528d:p3:142:498e239effb6)",
+      "pdf_page": 3,
+      "printed_page": "not detected; PDF p. 3",
+      "summary": "−c(φ, θ)N"
+    },
+    {
+      "section": "143",
+      "heading": "PDF p. 3: 3. Token-Bucket Priority Dissent Boosting (4d4e8b71211f528d:p3:143:c7e6f991ce22)",
+      "pdf_page": 3,
+      "printed_page": "not detected; PDF p. 3",
+      "summary": ")︁ N→∞ − − − − →1. (6)"
+    },
+    {
+      "section": "144",
+      "heading": "PDF p. 3: 3. Token-Bucket Priority Dissent Boosting (4d4e8b71211f528d:p3:144:8fcac9cd7130)",
+      "pdf_page": 3,
+      "printed_page": "not detected; PDF p. 3",
+      "summary": "Proof.For anyc̸=c ⋆, defineD i,c =I[Y i =c]−I[Y i =c ⋆]∈"
+    },
+    {
+      "section": "145",
+      "heading": "PDF p. 3: 3. Token-Bucket Priority Dissent Boosting (4d4e8b71211f528d:p3:145:57640b42f3a0)",
+      "pdf_page": 3,
+      "printed_page": "not detected; PDF p. 3",
+      "summary": "[−1,1]; its expectation satisfiesE[D i,c] =θ c ̄p−(1− ̄p)≤"
+    },
+    {
+      "section": "146",
+      "heading": "PDF p. 3: 3. Token-Bucket Priority Dissent Boosting (4d4e8b71211f528d:p3:146:536675e203ec)",
+      "pdf_page": 3,
+      "printed_page": "not detected; PDF p. 3",
+      "summary": "θ ̄p−(1− ̄p) =−(1+θ)(τθ − ̄p)<0. Hoeffding’s inequality on"
+    },
+    {
+      "section": "147",
+      "heading": "PDF p. 3: 3. Token-Bucket Priority Dissent Boosting (4d4e8b71211f528d:p3:147:8bd47cb4adf5)",
+      "pdf_page": 3,
+      "printed_page": "not detected; PDF p. 3",
+      "summary": "bounded range2and a union bound over the|C|−1wrong op- tions give Part (1). For Part (2),g(t)decreases strictly int, so"
+    },
+    {
+      "section": "148",
+      "heading": "PDF p. 3: 3. Token-Bucket Priority Dissent Boosting (4d4e8b71211f528d:p3:148:dd285da123a7)",
+      "pdf_page": 3,
+      "printed_page": "not detected; PDF p. 3",
+      "summary": "pfast(φ)decreases strictly fromlim φ→0+ pfast(φ) =p 0 > τθ"
+    },
+    {
+      "section": "149",
+      "heading": "PDF p. 3: 3. Token-Bucket Priority Dissent Boosting (4d4e8b71211f528d:p3:149:7f0cd04b7439)",
+      "pdf_page": 3,
+      "printed_page": "not detected; PDF p. 3",
+      "summary": "top fast(1) = ̄p < τθ, yielding a unique rootφ crit(θ). For"
+    },
+    {
+      "section": "150",
+      "heading": "PDF p. 3: 3. Token-Bucket Priority Dissent Boosting (4d4e8b71211f528d:p3:150:0d9e72ac4e52)",
+      "pdf_page": 3,
+      "printed_page": "not detected; PDF p. 3",
+      "summary": "Part (3), fixφ < φ crit(θ)andδ=p fast(φ)−τ θ >0, so"
+    },
+    {
+      "section": "151",
+      "heading": "PDF p. 3: 3. Token-Bucket Priority Dissent Boosting (4d4e8b71211f528d:p3:151:e76a12b37d0f)",
+      "pdf_page": 3,
+      "printed_page": "not detected; PDF p. 3",
+      "summary": "E[Dfast,cbad ]→(1 +θ)δ >0. Choosingη >0with mean"
+    },
+    {
+      "section": "152",
+      "heading": "PDF p. 3: 3. Token-Bucket Priority Dissent Boosting (4d4e8b71211f528d:p3:152:5029c5ec6600)",
+      "pdf_page": 3,
+      "printed_page": "not detected; PDF p. 3",
+      "summary": "error> τθ +δ/2on[0, τ +](τ + =F −1(φ+η)) givesP(T (k) >"
+    },
+    {
+      "section": "153",
+      "heading": "PDF p. 3: 3. Token-Bucket Priority Dissent Boosting (4d4e8b71211f528d:p3:153:8da5ad0c9918)",
+      "pdf_page": 3,
+      "printed_page": "not detected; PDF p. 3",
+      "summary": "τ+)≤exp(−2η 2N); conditioning onT (k) ≤τ + and applying"
+    },
+    {
+      "section": "154",
+      "heading": "PDF p. 3: 3. Token-Bucket Priority Dissent Boosting (4d4e8b71211f528d:p3:154:27b8f20ef173)",
+      "pdf_page": 3,
+      "printed_page": "not detected; PDF p. 3",
+      "summary": "Hoeffding to{ε [r]}k"
+    },
+    {
+      "section": "155",
+      "heading": "PDF p. 3: 3. Token-Bucket Priority Dissent Boosting (4d4e8b71211f528d:p3:155:34d8a1ba326d)",
+      "pdf_page": 3,
+      "printed_page": "not detected; PDF p. 3",
+      "summary": "r=1 and{D [r],cbad }k"
+    },
+    {
+      "section": "156",
+      "heading": "PDF p. 3: 3. Token-Bucket Priority Dissent Boosting (4d4e8b71211f528d:p3:156:028dabefc3c2)",
+      "pdf_page": 3,
+      "printed_page": "not detected; PDF p. 3",
+      "summary": "r=1 yieldsP(ˆc[k] ̸="
+    },
+    {
+      "section": "157",
+      "heading": "PDF p. 3: 3. Token-Bucket Priority Dissent Boosting (4d4e8b71211f528d:p3:157:d8de019ede10)",
+      "pdf_page": 3,
+      "printed_page": "not detected; PDF p. 3",
+      "summary": "c⋆)≥P"
+    },
+    {
+      "section": "158",
+      "heading": "PDF p. 3: 3. Token-Bucket Priority Dissent Boosting (4d4e8b71211f528d:p3:158:675455ba88e3)",
+      "pdf_page": 3,
+      "printed_page": "not detected; PDF p. 3",
+      "summary": "(︁ ∑︁k"
+    },
+    {
+      "section": "159",
+      "heading": "PDF p. 3: 3. Token-Bucket Priority Dissent Boosting (4d4e8b71211f528d:p3:159:72491de07632)",
+      "pdf_page": 3,
+      "printed_page": "not detected; PDF p. 3",
+      "summary": "r=1 D[r],cbad >0"
+    },
+    {
+      "section": "160",
+      "heading": "PDF p. 3: 3. Token-Bucket Priority Dissent Boosting (4d4e8b71211f528d:p3:160:4650427687a6)",
+      "pdf_page": 3,
+      "printed_page": "not detected; PDF p. 3",
+      "summary": ")︁"
+    },
+    {
+      "section": "161",
+      "heading": "PDF p. 3: 3. Token-Bucket Priority Dissent Boosting (4d4e8b71211f528d:p3:161:a1d10613347e)",
+      "pdf_page": 3,
+      "printed_page": "not detected; PDF p. 3",
+      "summary": "≥1−2 exp(−c(φ, θ)N)."
+    },
+    {
+      "section": "162",
+      "heading": "PDF p. 3: 3. Token-Bucket Priority Dissent Boosting (4d4e8b71211f528d:p3:162:979a21431594)",
+      "pdf_page": 3,
+      "printed_page": "not detected; PDF p. 3",
+      "summary": "Remark1 (Scaling Paradox).Whenφ < φ crit(θ), adding"
+    },
+    {
+      "section": "163",
+      "heading": "PDF p. 3: 3. Token-Bucket Priority Dissent Boosting (4d4e8b71211f528d:p3:163:acbb96c9d171)",
+      "pdf_page": 3,
+      "printed_page": "not detected; PDF p. 3",
+      "summary": "parallel agents concentratesT (1), . . . , T(k) closer tot= 0."
+    },
+    {
+      "section": "164",
+      "heading": "PDF p. 3: 3. Token-Bucket Priority Dissent Boosting (4d4e8b71211f528d:p3:164:d577116ad45f)",
+      "pdf_page": 3,
+      "printed_page": "not detected; PDF p. 3",
+      "summary": "In Fig. 2(a) atφ≈0.35(|C|= 2), increasingNfrom7to63"
+    },
+    {
+      "section": "165",
+      "heading": "PDF p. 3: 3. Token-Bucket Priority Dissent Boosting (4d4e8b71211f528d:p3:165:7adf71cd43af)",
+      "pdf_page": 3,
+      "printed_page": "not detected; PDF p. 3",
+      "summary": "raises fast-quorum false consensus from61.4%to88.3%while"
+    },
+    {
+      "section": "166",
+      "heading": "PDF p. 3: 3. Token-Bucket Priority Dissent Boosting (4d4e8b71211f528d:p3:166:c51b54cc2b08)",
+      "pdf_page": 3,
+      "printed_page": "not detected; PDF p. 3",
+      "summary": "cutting synchronous error from28.4%to4.5%; at|C|= 4"
+    },
+    {
+      "section": "167",
+      "heading": "PDF p. 3: 3. Token-Bucket Priority Dissent Boosting (4d4e8b71211f528d:p3:167:bbd3a5b872bb)",
+      "pdf_page": 3,
+      "printed_page": "not detected; PDF p. 3",
+      "summary": "(θ= 0.80, k/N= 21/63), fast plurality fails72.5%vs.0.6%"
+    },
+    {
+      "section": "168",
+      "heading": "PDF p. 3: 3. Token-Bucket Priority Dissent Boosting (4d4e8b71211f528d:p3:168:011dee5f02c6)",
+      "pdf_page": 3,
+      "printed_page": "not detected; PDF p. 3",
+      "summary": "synchronous. Theorem 2(Multi-Stage DAG Herding Amplification).In"
+    },
+    {
+      "section": "169",
+      "heading": "PDF p. 3: 3. Token-Bucket Priority Dissent Boosting (4d4e8b71211f528d:p3:169:f2470e5484e6)",
+      "pdf_page": 3,
+      "printed_page": "not detected; PDF p. 3",
+      "summary": "anM-stage sequential DAG (|C| ≥2), suppose Stagem"
+    },
+    {
+      "section": "170",
+      "heading": "PDF p. 3: 3. Token-Bucket Priority Dissent Boosting (4d4e8b71211f528d:p3:170:5828a6ba9a34)",
+      "pdf_page": 3,
+      "printed_page": "not detected; PDF p. 3",
+      "summary": "errs with probabilitye stage ∈(0,1)when Stagem−1"
+    },
+    {
+      "section": "171",
+      "heading": "PDF p. 3: 3. Token-Bucket Priority Dissent Boosting (4d4e8b71211f528d:p3:171:3b115cdc2ab5)",
+      "pdf_page": 3,
+      "printed_page": "not detected; PDF p. 3",
+      "summary": "succeeded, and copies Stagem−1’s wrong claim with herding"
+    },
+    {
+      "section": "172",
+      "heading": "PDF p. 3: 3. Token-Bucket Priority Dissent Boosting (4d4e8b71211f528d:p3:172:4bca1131da78)",
+      "pdf_page": 3,
+      "printed_page": "not detected; PDF p. 3",
+      "summary": "probabilityβ herd ∈[0,1)(or errs independently at rate"
+    },
+    {
+      "section": "173",
+      "heading": "PDF p. 3: 3. Token-Bucket Priority Dissent Boosting (4d4e8b71211f528d:p3:173:9f3d6ece9791)",
+      "pdf_page": 3,
+      "printed_page": "not detected; PDF p. 3",
+      "summary": "estage otherwise) [21]. Then Stage-Mmarginal errorq M and marginal Stage-Moutput accuracy1−q M satisfy"
+    },
+    {
+      "section": "174",
+      "heading": "PDF p. 3: 3. Token-Bucket Priority Dissent Boosting (4d4e8b71211f528d:p3:174:57d3b4e5f372)",
+      "pdf_page": 3,
+      "printed_page": "not detected; PDF p. 3",
+      "summary": "qM =e stage · 1−ρ M"
+    },
+    {
+      "section": "175",
+      "heading": "PDF p. 3: 3. Token-Bucket Priority Dissent Boosting (4d4e8b71211f528d:p3:175:30b1580d0220)",
+      "pdf_page": 3,
+      "printed_page": "not detected; PDF p. 3",
+      "summary": "1−ρ , ρ≜β herd(1−e stage)<1,(7)"
+    },
+    {
+      "section": "176",
+      "heading": "PDF p. 3: 3. Token-Bucket Priority Dissent Boosting (4d4e8b71211f528d:p3:176:037d5220ddb2)",
+      "pdf_page": 3,
+      "printed_page": "not detected; PDF p. 3",
+      "summary": "while strict jointM-stage correctness (allMstages simulta-"
+    },
+    {
+      "section": "177",
+      "heading": "PDF p. 3: 3. Token-Bucket Priority Dissent Boosting (4d4e8b71211f528d:p3:177:3d75a9f9c44e)",
+      "pdf_page": 3,
+      "printed_page": "not detected; PDF p. 3",
+      "summary": "neously succeeding) equals(1−e stage)M ≤1−q M . Keeping"
+    },
+    {
+      "section": "178",
+      "heading": "PDF p. 3: 3. Token-Bucket Priority Dissent Boosting (4d4e8b71211f528d:p3:178:68295183a8b4)",
+      "pdf_page": 3,
+      "printed_page": "not detected; PDF p. 3",
+      "summary": "qM ≤ε max for allM≥1requires"
+    },
+    {
+      "section": "179",
+      "heading": "PDF p. 3: 3. Token-Bucket Priority Dissent Boosting (4d4e8b71211f528d:p3:179:5bad6ed07d87)",
+      "pdf_page": 3,
+      "printed_page": "not detected; PDF p. 3",
+      "summary": "estage ≤ εmax(1−β herd)"
+    },
+    {
+      "section": "180",
+      "heading": "PDF p. 3: 3. Token-Bucket Priority Dissent Boosting (4d4e8b71211f528d:p3:180:421c6c8468bc)",
+      "pdf_page": 3,
+      "printed_page": "not detected; PDF p. 3",
+      "summary": "1−ε maxβherd"
+    },
+    {
+      "section": "181",
+      "heading": "PDF p. 3: 3. Token-Bucket Priority Dissent Boosting (4d4e8b71211f528d:p3:181:15218582e932)",
+      "pdf_page": 3,
+      "printed_page": "not detected; PDF p. 3",
+      "summary": ".(8)"
+    },
+    {
+      "section": "182",
+      "heading": "PDF p. 3: 3. Token-Bucket Priority Dissent Boosting (4d4e8b71211f528d:p3:182:1f3ffb9cb4a0)",
+      "pdf_page": 3,
+      "printed_page": "not detected; PDF p. 3",
+      "summary": "Proof.Conditioning on Stagem−1givesq m =q m−1[βherd +"
+    },
+    {
+      "section": "183",
+      "heading": "PDF p. 3: 3. Token-Bucket Priority Dissent Boosting (4d4e8b71211f528d:p3:183:78bd70a7dbfc)",
+      "pdf_page": 3,
+      "printed_page": "not detected; PDF p. 3",
+      "summary": "(1−β herd)estage] + (1−q m−1)estage =e stage +ρq m−1"
+    },
+    {
+      "section": "184",
+      "heading": "PDF p. 3: 3. Token-Bucket Priority Dissent Boosting (4d4e8b71211f528d:p3:184:b91e59249d19)",
+      "pdf_page": 3,
+      "printed_page": "not detected; PDF p. 3",
+      "summary": "(q1 =e stage), unrolling to (7). Joint survival requires Stagem"
+    },
+    {
+      "section": "185",
+      "heading": "PDF p. 3: 3. Token-Bucket Priority Dissent Boosting (4d4e8b71211f528d:p3:185:625abce8c803)",
+      "pdf_page": 3,
+      "printed_page": "not detected; PDF p. 3",
+      "summary": "to succeed given Stages1. . . m−1succeeded, multiplying"
+    },
+    {
+      "section": "186",
+      "heading": "PDF p. 3: 3. Token-Bucket Priority Dissent Boosting (4d4e8b71211f528d:p3:186:e2aa4f143d35)",
+      "pdf_page": 3,
+      "printed_page": "not detected; PDF p. 3",
+      "summary": "1−e stage acrossMsteps. TakingM→ ∞inq M ≤ε max"
+    },
+    {
+      "section": "187",
+      "heading": "PDF p. 3: 3. Token-Bucket Priority Dissent Boosting (4d4e8b71211f528d:p3:187:edca99a83d3a)",
+      "pdf_page": 3,
+      "printed_page": "not detected; PDF p. 3",
+      "summary": "yields (8). IV. QUORUMGUARDARCHITECTURE, VERIFICATION, ANDGOVERNANCE A. Verification: Pre-Commitment Semantic Entropy Gate Measuring option uncertainty in autoregressive agents re- quires probing logits before an answer token is generated. If a model first emits text such as\"A) 65536\"and an orches- trator then appends\"Final Answer (A/B/C/D):\"to inspect option log-probabilities,P(Y i |prompt,emitted_letter) collapses to≈1.0(H ans <0.003 nats) because the model copies its own prior token. OnQwen2.5-3B, post-generation probing understated normalized option entropy by70×(0.003 vs.0.211). QUORUMGUARDuses pre-commitment hypothesis probing: 1) Zero-CoT fast agents evaluate next-tokenFP32logits"
+    },
+    {
+      "section": "188",
+      "heading": "PDF p. 3: 3. Token-Bucket Priority Dissent Boosting (4d4e8b71211f528d:p3:188:0a075061152e)",
+      "pdf_page": 3,
+      "printed_page": "not detected; PDF p. 3",
+      "summary": "zi = (z i,c)c∈C directly on the decision prompt (0"
+    },
+    {
+      "section": "189",
+      "heading": "PDF p. 3: 3. Token-Bucket Priority Dissent Boosting (4d4e8b71211f528d:p3:189:0c3b21d9fae7)",
+      "pdf_page": 3,
+      "printed_page": "not detected; PDF p. 3",
+      "summary": "generated tokens,70–100 mson M5 Pro MPS). 2) CoT and sandbox-verifier agents generate reasoning steps without naming an option letter, and QUORUM- GUARDprobesz i right before option selection."
+    },
+    {
+      "section": "190",
+      "heading": "PDF p. 3: 3. Token-Bucket Priority Dissent Boosting (4d4e8b71211f528d:p3:190:9e93bbbaaf5f)",
+      "pdf_page": 3,
+      "printed_page": "not detected; PDF p. 3",
+      "summary": "Lettingp i,c = exp(zi,c)/ ∑︁"
+    },
+    {
+      "section": "191",
+      "heading": "PDF p. 3: 3. Token-Bucket Priority Dissent Boosting (4d4e8b71211f528d:p3:191:a90496d50d41)",
+      "pdf_page": 3,
+      "printed_page": "not detected; PDF p. 3",
+      "summary": "c′∈C exp(zi,c′), normalized Shan-"
+    },
+    {
+      "section": "192",
+      "heading": "PDF p. 3: 3. Token-Bucket Priority Dissent Boosting (4d4e8b71211f528d:p3:192:56abbbbfde77)",
+      "pdf_page": 3,
+      "printed_page": "not detected; PDF p. 3",
+      "summary": "non entropy ̃Hans(i)∈[0,1], top-2 logit margin∆ i, and"
+    },
+    {
+      "section": "193",
+      "heading": "PDF p. 3: 3. Token-Bucket Priority Dissent Boosting (4d4e8b71211f528d:p3:193:739e97506b85)",
+      "pdf_page": 3,
+      "printed_page": "not detected; PDF p. 3",
+      "summary": "calibrated vote weightw i are:"
+    },
+    {
+      "section": "194",
+      "heading": "PDF p. 3: 3. Token-Bucket Priority Dissent Boosting (4d4e8b71211f528d:p3:194:dc8eb830b0b6)",
+      "pdf_page": 3,
+      "printed_page": "not detected; PDF p. 3",
+      "summary": "̃Hans(i) =− 1"
+    },
+    {
+      "section": "195",
+      "heading": "PDF p. 3: 3. Token-Bucket Priority Dissent Boosting (4d4e8b71211f528d:p3:195:a4d271e950da)",
+      "pdf_page": 3,
+      "printed_page": "not detected; PDF p. 3",
+      "summary": "ln|C|"
+    },
+    {
+      "section": "196",
+      "heading": "PDF p. 3: 3. Token-Bucket Priority Dissent Boosting (4d4e8b71211f528d:p3:196:e95141861fed)",
+      "pdf_page": 3,
+      "printed_page": "not detected; PDF p. 3",
+      "summary": "∑︂"
+    },
+    {
+      "section": "197",
+      "heading": "PDF p. 3: 3. Token-Bucket Priority Dissent Boosting (4d4e8b71211f528d:p3:197:1ad0e9c0fcd8)",
+      "pdf_page": 3,
+      "printed_page": "not detected; PDF p. 3",
+      "summary": "c∈C"
+    },
+    {
+      "section": "198",
+      "heading": "PDF p. 3: 3. Token-Bucket Priority Dissent Boosting (4d4e8b71211f528d:p3:198:cb45490df317)",
+      "pdf_page": 3,
+      "printed_page": "not detected; PDF p. 3",
+      "summary": "pi,c lnp i,c,∆ i =z i,(1) −z i,(2),"
+    },
+    {
+      "section": "199",
+      "heading": "PDF p. 3: 3. Token-Bucket Priority Dissent Boosting (4d4e8b71211f528d:p3:199:7a7170fab8cc)",
+      "pdf_page": 3,
+      "printed_page": "not detected; PDF p. 3",
+      "summary": "(9)"
+    },
+    {
+      "section": "200",
+      "heading": "PDF p. 3: 3. Token-Bucket Priority Dissent Boosting (4d4e8b71211f528d:p3:200:bdf3a8742867)",
+      "pdf_page": 3,
+      "printed_page": "not detected; PDF p. 3",
+      "summary": "wi =ψ i · 0.55"
+    },
+    {
+      "section": "201",
+      "heading": "PDF p. 3: 3. Token-Bucket Priority Dissent Boosting (4d4e8b71211f528d:p3:201:a42cbd568f88)",
+      "pdf_page": 3,
+      "printed_page": "not detected; PDF p. 3",
+      "summary": "(︁ 1− ̃Hans(i) )︁"
+    },
+    {
+      "section": "202",
+      "heading": "PDF p. 3: 3. Token-Bucket Priority Dissent Boosting (4d4e8b71211f528d:p3:202:1b2ed39dc37d)",
+      "pdf_page": 3,
+      "printed_page": "not detected; PDF p. 3",
+      "summary": "+ 0.45 tanh(∆i/τ∆)"
+    },
+    {
+      "section": "203",
+      "heading": "PDF p. 3: 3. Token-Bucket Priority Dissent Boosting (4d4e8b71211f528d:p3:203:cbe73309f119)",
+      "pdf_page": 3,
+      "printed_page": "not detected; PDF p. 3",
+      "summary": "1 +α seq max"
+    },
+    {
+      "section": "204",
+      "heading": "PDF p. 3: 3. Token-Bucket Priority Dissent Boosting (4d4e8b71211f528d:p3:204:05291d475a61)",
+      "pdf_page": 3,
+      "printed_page": "not detected; PDF p. 3",
+      "summary": "(︁ 0, ̄Hseq(i)−h 0 )︁ , (10) where ̄Hseq(i)is mean reasoning-token entropy, with default"
+    },
+    {
+      "section": "205",
+      "heading": "PDF p. 3: 3. Token-Bucket Priority Dissent Boosting (4d4e8b71211f528d:p3:205:de013ab5dfc1)",
+      "pdf_page": 3,
+      "printed_page": "not detected; PDF p. 3",
+      "summary": "calibrationτ ∆ = 3.5,α seq = 0.12, andh 0 = 0.60. The"
+    },
+    {
+      "section": "206",
+      "heading": "PDF p. 3: 3. Token-Bucket Priority Dissent Boosting (4d4e8b71211f528d:p3:206:b4441f21e4fd)",
+      "pdf_page": 3,
+      "printed_page": "not detected; PDF p. 3",
+      "summary": "grounding multiplierψ i =ψ(tier i, ξi)takes values0.76"
+    },
+    {
+      "section": "207",
+      "heading": "PDF p. 3: 3. Token-Bucket Priority Dissent Boosting (4d4e8b71211f528d:p3:207:274b7d79910e)",
+      "pdf_page": 3,
+      "printed_page": "not detected; PDF p. 3",
+      "summary": "(unverified zero-CoT),0.85(short-CoT),1.12(medium-CoT),"
+    },
+    {
+      "section": "208",
+      "heading": "PDF p. 3: 3. Token-Bucket Priority Dissent Boosting (4d4e8b71211f528d:p3:208:1b12a3d0841d)",
+      "pdf_page": 3,
+      "printed_page": "not detected; PDF p. 3",
+      "summary": "1.18(deep unverified CoT), and1.38(sandbox-verified,ξ i ="
+    },
+    {
+      "section": "209",
+      "heading": "PDF p. 3: 3. Token-Bucket Priority Dissent Boosting (4d4e8b71211f528d:p3:209:eefe7db8e5d5)",
+      "pdf_page": 3,
+      "printed_page": "not detected; PDF p. 3",
+      "summary": "1), withw i clamped to[0.05,1.35]."
+    },
+    {
+      "section": "210",
+      "heading": "PDF p. 4: 3. Token-Bucket Priority Dissent Boosting (4d4e8b71211f528d:p4:210:005189c782de)",
+      "pdf_page": 4,
+      "printed_page": "not detected; PDF p. 4",
+      "summary": "0.3 0.4 0.5 0.6 0.7 0.8 0.9 1.0"
+    },
+    {
+      "section": "211",
+      "heading": "PDF p. 4: 3. Token-Bucket Priority Dissent Boosting (4d4e8b71211f528d:p4:211:ad2c7839b897)",
+      "pdf_page": 4,
+      "printed_page": "not detected; PDF p. 4",
+      "summary": "Fast Quorum Ratio = k/N"
+    },
+    {
+      "section": "212",
+      "heading": "PDF p. 4: 3. Token-Bucket Priority Dissent Boosting (4d4e8b71211f528d:p4:212:b0fffdb3f36c)",
+      "pdf_page": 4,
+      "printed_page": "not detected; PDF p. 4",
+      "summary": "20 40 60 80 100False Consensus Rate (%) Theorem 1: Phase Transition of Static k-of-N Fast Quorums"
+    },
+    {
+      "section": "213",
+      "heading": "PDF p. 4: 3. Token-Bucket Priority Dissent Boosting (4d4e8b71211f528d:p4:213:ca601a5d79fd)",
+      "pdf_page": 4,
+      "printed_page": "not detected; PDF p. 4",
+      "summary": "N = 7 (Sync Err = 28.4%)"
+    },
+    {
+      "section": "214",
+      "heading": "PDF p. 4: 3. Token-Bucket Priority Dissent Boosting (4d4e8b71211f528d:p4:214:8372ecc7a78c)",
+      "pdf_page": 4,
+      "printed_page": "not detected; PDF p. 4",
+      "summary": "N = 15 (Sync Err = 20.2%)"
+    },
+    {
+      "section": "215",
+      "heading": "PDF p. 4: 3. Token-Bucket Priority Dissent Boosting (4d4e8b71211f528d:p4:215:6acf9a553143)",
+      "pdf_page": 4,
+      "printed_page": "not detected; PDF p. 4",
+      "summary": "N = 31 (Sync Err = 11.6%)"
+    },
+    {
+      "section": "216",
+      "heading": "PDF p. 4: 3. Token-Bucket Priority Dissent Boosting (4d4e8b71211f528d:p4:216:c8ced090645d)",
+      "pdf_page": 4,
+      "printed_page": "not detected; PDF p. 4",
+      "summary": "N = 63 (Sync Err = 4.5%)"
+    },
+    {
+      "section": "217",
+      "heading": "PDF p. 4: 3. Token-Bucket Priority Dissent Boosting (4d4e8b71211f528d:p4:217:91328615f587)",
+      "pdf_page": 4,
+      "printed_page": "not detected; PDF p. 4",
+      "summary": "crit = 0.697"
+    },
+    {
+      "section": "218",
+      "heading": "PDF p. 4: 3. Token-Bucket Priority Dissent Boosting (4d4e8b71211f528d:p4:218:0d4202178599)",
+      "pdf_page": 4,
+      "printed_page": "not detected; PDF p. 4",
+      "summary": "1 2 3 4 5 6"
+    },
+    {
+      "section": "219",
+      "heading": "PDF p. 4: 3. Token-Bucket Priority Dissent Boosting (4d4e8b71211f528d:p4:219:f3c132dc4323)",
+      "pdf_page": 4,
+      "printed_page": "not detected; PDF p. 4",
+      "summary": "Workflow DAG Depth M (Stages) 0 20 40 60 80 100 Stage-M Output & Joint Accuracy (%) Theorem 2: Marginal 1 qM vs. Joint Survival QuorumGuard Marginal Stage-M (1 qM) QuorumGuard All-M Joint Survival Fast k-of-N Marginal Stage-M (1 qM) Fast k-of-N All-M Joint Survival"
+    },
+    {
+      "section": "220",
+      "heading": "PDF p. 4: 3. Token-Bucket Priority Dissent Boosting (4d4e8b71211f528d:p4:220:c32215c8f28e)",
+      "pdf_page": 4,
+      "printed_page": "not detected; PDF p. 4",
+      "summary": "Fig. 2. Analytical and Monte Carlo verification of Theorems 1–2. (Left) For population mean error ̄p= 0.395<0.5, statick-of-Nfast quorums cross"
+    },
+    {
+      "section": "221",
+      "heading": "PDF p. 4: 3. Token-Bucket Priority Dissent Boosting (4d4e8b71211f528d:p4:221:54e94bee534b)",
+      "pdf_page": 4,
+      "printed_page": "not detected; PDF p. 4",
+      "summary": "φcrit = 0.697: scalingNfrom7to63belowφ crit raises false consensus from61.4%to88.3%while synchronous error falls from28.4%to4.5%. (Right)"
+    },
+    {
+      "section": "222",
+      "heading": "PDF p. 4: 3. Token-Bucket Priority Dissent Boosting (4d4e8b71211f528d:p4:222:ae5e7458d6bb)",
+      "pdf_page": 4,
+      "printed_page": "not detected; PDF p. 4",
+      "summary": "AcrossM= 1. . .6DAG stages (β herd = 0.72), marginal Stage-Moutput accuracy1−q M falls to19.2%(3.8%joint survival) at Stage 4 vs.86.7%"
+    },
+    {
+      "section": "223",
+      "heading": "PDF p. 4: 3. Token-Bucket Priority Dissent Boosting (4d4e8b71211f528d:p4:223:f95c58d37858)",
+      "pdf_page": 4,
+      "printed_page": "not detected; PDF p. 4",
+      "summary": "marginal (79.8%joint) under QUORUMGUARD. B. Governance: Claim-Genealogy Effective Quorum Support (Neff) Confidence gating alone fails when multiple fast agents read the same misleading upstream summary with low entropy."
+    },
+    {
+      "section": "224",
+      "heading": "PDF p. 4: 3. Token-Bucket Priority Dissent Boosting (4d4e8b71211f528d:p4:224:ab20e21e8b5f)",
+      "pdf_page": 4,
+      "printed_page": "not detected; PDF p. 4",
+      "summary": "QUORUMGUARDtracks a provenance DAGG= (V, E)"
+    },
+    {
+      "section": "225",
+      "heading": "PDF p. 4: 3. Token-Bucket Priority Dissent Boosting (4d4e8b71211f528d:p4:225:8289b6db118e)",
+      "pdf_page": 4,
+      "printed_page": "not detected; PDF p. 4",
+      "summary": "whose source nodesR 0 ={u∈V: deg −(u) = 0}represent"
+    },
+    {
+      "section": "226",
+      "heading": "PDF p. 4: 3. Token-Bucket Priority Dissent Boosting (4d4e8b71211f528d:p4:226:028d72e964b2)",
+      "pdf_page": 4,
+      "printed_page": "not detected; PDF p. 4",
+      "summary": "independent inputs, independent reasoning chains, or isolated sandboxes, and whose edges record context consumption."
+    },
+    {
+      "section": "227",
+      "heading": "PDF p. 4: 3. Token-Bucket Priority Dissent Boosting (4d4e8b71211f528d:p4:227:6887af85c461)",
+      "pdf_page": 4,
+      "printed_page": "not detected; PDF p. 4",
+      "summary": "Each completed agenti∈ A(t) ={j:T j ≤t}maps to"
+    },
+    {
+      "section": "228",
+      "heading": "PDF p. 4: 3. Token-Bucket Priority Dissent Boosting (4d4e8b71211f528d:p4:228:f3468e2d5204)",
+      "pdf_page": 4,
+      "printed_page": "not detected; PDF p. 4",
+      "summary": "its ancestor root setR(i)⊆ R 0. The genealogy-deduplicated"
+    },
+    {
+      "section": "229",
+      "heading": "PDF p. 4: 3. Token-Bucket Priority Dissent Boosting (4d4e8b71211f528d:p4:229:c2b25f3203b6)",
+      "pdf_page": 4,
+      "printed_page": "not detected; PDF p. 4",
+      "summary": "support for claimc∈ Cat timetis:"
+    },
+    {
+      "section": "230",
+      "heading": "PDF p. 4: 3. Token-Bucket Priority Dissent Boosting (4d4e8b71211f528d:p4:230:37e78f60622c)",
+      "pdf_page": 4,
+      "printed_page": "not detected; PDF p. 4",
+      "summary": "Neff (t, c;G) ="
+    },
+    {
+      "section": "231",
+      "heading": "PDF p. 4: 3. Token-Bucket Priority Dissent Boosting (4d4e8b71211f528d:p4:231:e95141861fed)",
+      "pdf_page": 4,
+      "printed_page": "not detected; PDF p. 4",
+      "summary": "∑︂"
+    },
+    {
+      "section": "232",
+      "heading": "PDF p. 4: 3. Token-Bucket Priority Dissent Boosting (4d4e8b71211f528d:p4:232:3277265d415d)",
+      "pdf_page": 4,
+      "printed_page": "not detected; PDF p. 4",
+      "summary": "r∈R0"
+    },
+    {
+      "section": "233",
+      "heading": "PDF p. 4: 3. Token-Bucket Priority Dissent Boosting (4d4e8b71211f528d:p4:233:9baf3a40312f)",
+      "pdf_page": 4,
+      "printed_page": "not detected; PDF p. 4",
+      "summary": "max"
+    },
+    {
+      "section": "234",
+      "heading": "PDF p. 4: 3. Token-Bucket Priority Dissent Boosting (4d4e8b71211f528d:p4:234:aa9892b495a1)",
+      "pdf_page": 4,
+      "printed_page": "not detected; PDF p. 4",
+      "summary": "i∈A(t)"
+    },
+    {
+      "section": "235",
+      "heading": "PDF p. 4: 3. Token-Bucket Priority Dissent Boosting (4d4e8b71211f528d:p4:235:76e610343cd6)",
+      "pdf_page": 4,
+      "printed_page": "not detected; PDF p. 4",
+      "summary": "Yi=c, r∈R(i)"
+    },
+    {
+      "section": "236",
+      "heading": "PDF p. 4: 3. Token-Bucket Priority Dissent Boosting (4d4e8b71211f528d:p4:236:92dbd8d6e999)",
+      "pdf_page": 4,
+      "printed_page": "not detected; PDF p. 4",
+      "summary": "wi |R(i)| ,(11) with empty maxima equal to0and distinct root count"
+    },
+    {
+      "section": "237",
+      "heading": "PDF p. 4: 3. Token-Bucket Priority Dissent Boosting (4d4e8b71211f528d:p4:237:519f8cf05b32)",
+      "pdf_page": 4,
+      "printed_page": "not detected; PDF p. 4",
+      "summary": "Kroot(t, c;G) ="
+    },
+    {
+      "section": "238",
+      "heading": "PDF p. 4: 3. Token-Bucket Priority Dissent Boosting (4d4e8b71211f528d:p4:238:ac2a3ff2b76d)",
+      "pdf_page": 4,
+      "printed_page": "not detected; PDF p. 4",
+      "summary": "⃓⃓ ⋃︁"
+    },
+    {
+      "section": "239",
+      "heading": "PDF p. 4: 3. Token-Bucket Priority Dissent Boosting (4d4e8b71211f528d:p4:239:a3e0da93cef8)",
+      "pdf_page": 4,
+      "printed_page": "not detected; PDF p. 4",
+      "summary": "i∈A(t):Yi=c R(i)"
+    },
+    {
+      "section": "240",
+      "heading": "PDF p. 4: 3. Token-Bucket Priority Dissent Boosting (4d4e8b71211f528d:p4:240:d752dd012613)",
+      "pdf_page": 4,
+      "printed_page": "not detected; PDF p. 4",
+      "summary": "⃓⃓. Proposition 1(Clone-Invariance and Submodularity).For any provenance DAGGand claimc: (1) ifMagents"
+    },
+    {
+      "section": "241",
+      "heading": "PDF p. 4: 3. Token-Bucket Priority Dissent Boosting (4d4e8b71211f528d:p4:241:7df7c7c748da)",
+      "pdf_page": 4,
+      "printed_page": "not detected; PDF p. 4",
+      "summary": "consume a shared summary nodeswithR(s) ={r 0}and"
+    },
+    {
+      "section": "242",
+      "heading": "PDF p. 4: 3. Token-Bucket Priority Dissent Boosting (4d4e8b71211f528d:p4:242:952bfaa3cf6d)",
+      "pdf_page": 4,
+      "printed_page": "not detected; PDF p. 4",
+      "summary": "weightsw (1), . . . , w(M) ≤w 0, thenN eff (t, c;G)≤w 0 and"
+    },
+    {
+      "section": "243",
+      "heading": "PDF p. 4: 3. Token-Bucket Priority Dissent Boosting (4d4e8b71211f528d:p4:243:6ef1c22eea93)",
+      "pdf_page": 4,
+      "printed_page": "not detected; PDF p. 4",
+      "summary": "Kroot(t, c;G) = 1for allM≥1; (2) for fixed{w i},"
+    },
+    {
+      "section": "244",
+      "heading": "PDF p. 4: 3. Token-Bucket Priority Dissent Boosting (4d4e8b71211f528d:p4:244:5a176c262423)",
+      "pdf_page": 4,
+      "printed_page": "not detected; PDF p. 4",
+      "summary": "S↦→N eff (S, c;G)is monotone non-decreasing and submod- ular overS⊆ A."
+    },
+    {
+      "section": "245",
+      "heading": "PDF p. 4: 3. Token-Bucket Priority Dissent Boosting (4d4e8b71211f528d:p4:245:8e865c4bf340)",
+      "pdf_page": 4,
+      "printed_page": "not detected; PDF p. 4",
+      "summary": "Proof.When agents1, . . . , Mtrace only tor0,|R(m)|= 1"
+    },
+    {
+      "section": "246",
+      "heading": "PDF p. 4: 3. Token-Bucket Priority Dissent Boosting (4d4e8b71211f528d:p4:246:acff347b307c)",
+      "pdf_page": 4,
+      "printed_page": "not detected; PDF p. 4",
+      "summary": "and (11) has one nonzero termmax 1≤m≤M w(m) ≤w 0"
+    },
+    {
+      "section": "247",
+      "heading": "PDF p. 4: 3. Token-Bucket Priority Dissent Boosting (4d4e8b71211f528d:p4:247:d702bd2a9107)",
+      "pdf_page": 4,
+      "printed_page": "not detected; PDF p. 4",
+      "summary": "withK root =|{r 0}|= 1. Each per-root termf r(S) ="
+    },
+    {
+      "section": "248",
+      "heading": "PDF p. 4: 3. Token-Bucket Priority Dissent Boosting (4d4e8b71211f528d:p4:248:daf8d25371d0)",
+      "pdf_page": 4,
+      "printed_page": "not detected; PDF p. 4",
+      "summary": "maxi∈Sc:r∈R(i)(wi/|R(i)|)is a pointwise maximum of non-"
+    },
+    {
+      "section": "249",
+      "heading": "PDF p. 4: 3. Token-Bucket Priority Dissent Boosting (4d4e8b71211f528d:p4:249:5e2bea2ac6b3)",
+      "pdf_page": 4,
+      "printed_page": "not detected; PDF p. 4",
+      "summary": "negative modular coordinate functions and is therefore mono-"
+    },
+    {
+      "section": "250",
+      "heading": "PDF p. 4: 3. Token-Bucket Priority Dissent Boosting (4d4e8b71211f528d:p4:250:cd56c8949ee0)",
+      "pdf_page": 4,
+      "printed_page": "not detected; PDF p. 4",
+      "summary": "tone submodular; summing overr∈ R 0 preserves both"
+    },
+    {
+      "section": "251",
+      "heading": "PDF p. 4: 3. Token-Bucket Priority Dissent Boosting (4d4e8b71211f528d:p4:251:20affbaa42b7)",
+      "pdf_page": 4,
+      "printed_page": "not detected; PDF p. 4",
+      "summary": "properties. C. Architecture: Token-Bucket Priority Dissent Boosting Algorithm 1 (Fig. 3) launches allNagents at normal serving"
+    },
+    {
+      "section": "252",
+      "heading": "PDF p. 4: 3. Token-Bucket Priority Dissent Boosting (4d4e8b71211f528d:p4:252:51d0ff2a685c)",
+      "pdf_page": 4,
+      "printed_page": "not detected; PDF p. 4",
+      "summary": "priority (Priority = 0) with default consensus thresholds"
+    },
+    {
+      "section": "253",
+      "heading": "PDF p. 4: 3. Token-Bucket Priority Dissent Boosting (4d4e8b71211f528d:p4:253:9c3645aea893)",
+      "pdf_page": 4,
+      "printed_page": "not detected; PDF p. 4",
+      "summary": "kmin = 3,τ eff = 2.12,γ H = 0.08,∆ min = 3.2, and"
+    },
+    {
+      "section": "254",
+      "heading": "PDF p. 4: 3. Token-Bucket Priority Dissent Boosting (4d4e8b71211f528d:p4:254:3ece4614a535)",
+      "pdf_page": 4,
+      "printed_page": "not detected; PDF p. 4",
+      "summary": "mgap = 0.72. On routine steps wherek min independent"
+    },
+    {
+      "section": "255",
+      "heading": "PDF p. 4: 3. Token-Bucket Priority Dissent Boosting (4d4e8b71211f528d:p4:255:8228b9bdbebb)",
+      "pdf_page": 4,
+      "printed_page": "not detected; PDF p. 4",
+      "summary": "roots agree with ̄Hc1 ≤γ H and∆ min"
+    },
+    {
+      "section": "256",
+      "heading": "PDF p. 4: 3. Token-Bucket Priority Dissent Boosting (4d4e8b71211f528d:p4:256:cf1ef3089c3f)",
+      "pdf_page": 4,
+      "printed_page": "not detected; PDF p. 4",
+      "summary": "c1 ≥∆ min,CleanFast"
+    },
+    {
+      "section": "257",
+      "heading": "PDF p. 4: 3. Token-Bucket Priority Dissent Boosting (4d4e8b71211f528d:p4:257:56f19a2b2bbc)",
+      "pdf_page": 4,
+      "printed_page": "not detected; PDF p. 4",
+      "summary": "commits in0.7s–1.8s and cancels remaining stragglers. Ifk min raw agents finish without passingCleanFastdue to shared Algorithm 1:QUORUMGUARDConsensus Gate and Dissent Preemption"
+    },
+    {
+      "section": "258",
+      "heading": "PDF p. 4: 3. Token-Bucket Priority Dissent Boosting (4d4e8b71211f528d:p4:258:33b1c92b5452)",
+      "pdf_page": 4,
+      "printed_page": "not detected; PDF p. 4",
+      "summary": "Input:PoolA(|A|=N), DAGG, Budget PoolB,"
+    },
+    {
+      "section": "259",
+      "heading": "PDF p. 4: 3. Token-Bucket Priority Dissent Boosting (4d4e8b71211f528d:p4:259:1fceb8b3da0b)",
+      "pdf_page": 4,
+      "printed_page": "not detected; PDF p. 4",
+      "summary": "(kmin, τeff , γH ,∆ min, mgap)."
+    },
+    {
+      "section": "260",
+      "heading": "PDF p. 4: 3. Token-Bucket Priority Dissent Boosting (4d4e8b71211f528d:p4:260:27591eeaa09b)",
+      "pdf_page": 4,
+      "printed_page": "not detected; PDF p. 4",
+      "summary": "State:S← ∅;boosted←False. Launch alli∈ Aat decodePriority = 0."
+    },
+    {
+      "section": "261",
+      "heading": "PDF p. 4: 3. Token-Bucket Priority Dissent Boosting (4d4e8b71211f528d:p4:261:a9c24762424c)",
+      "pdf_page": 4,
+      "printed_page": "not detected; PDF p. 4",
+      "summary": "1:while|S|< Non completion event(i, Y i,Σ i)at timet:"
+    },
+    {
+      "section": "262",
+      "heading": "PDF p. 4: 3. Token-Bucket Priority Dissent Boosting (4d4e8b71211f528d:p4:262:69d45abbda02)",
+      "pdf_page": 4,
+      "printed_page": "not detected; PDF p. 4",
+      "summary": "2:S←S∪ {i}; computew i via (10),N eff (t, c;G)andK root(t, c;G)"
+    },
+    {
+      "section": "263",
+      "heading": "PDF p. 4: 3. Token-Bucket Priority Dissent Boosting (4d4e8b71211f528d:p4:263:45fedd886870)",
+      "pdf_page": 4,
+      "printed_page": "not detected; PDF p. 4",
+      "summary": "via (11)."
+    },
+    {
+      "section": "264",
+      "heading": "PDF p. 4: 3. Token-Bucket Priority Dissent Boosting (4d4e8b71211f528d:p4:264:cac1b4c704fa)",
+      "pdf_page": 4,
+      "printed_page": "not detected; PDF p. 4",
+      "summary": "3:c 1 ←arg max c Neff (t, c;G);c 2 ←arg max c̸=c1 Neff (t, c;G)."
+    },
+    {
+      "section": "265",
+      "heading": "PDF p. 4: 3. Token-Bucket Priority Dissent Boosting (4d4e8b71211f528d:p4:265:9f79aa5223f3)",
+      "pdf_page": 4,
+      "printed_page": "not detected; PDF p. 4",
+      "summary": "4:S c1 ← {j∈S:Y j =c 1}; ̄Hc1 ←mean Sc1"
+    },
+    {
+      "section": "266",
+      "heading": "PDF p. 4: 3. Token-Bucket Priority Dissent Boosting (4d4e8b71211f528d:p4:266:603e837b4113)",
+      "pdf_page": 4,
+      "printed_page": "not detected; PDF p. 4",
+      "summary": "̃Hans;∆ min c1 ← minSc1 ∆."
+    },
+    {
+      "section": "267",
+      "heading": "PDF p. 4: 3. Token-Bucket Priority Dissent Boosting (4d4e8b71211f528d:p4:267:898385b52d12)",
+      "pdf_page": 4,
+      "printed_page": "not detected; PDF p. 4",
+      "summary": "5:dissent←I[N eff (t, c2;G)≥0.35];R deep ←deep/verified roots in"
+    },
+    {
+      "section": "268",
+      "heading": "PDF p. 4: 3. Token-Bucket Priority Dissent Boosting (4d4e8b71211f528d:p4:268:780bd61fef13)",
+      "pdf_page": 4,
+      "printed_page": "not detected; PDF p. 4",
+      "summary": "Sc1 ."
+    },
+    {
+      "section": "269",
+      "heading": "PDF p. 4: 3. Token-Bucket Priority Dissent Boosting (4d4e8b71211f528d:p4:269:5a527d46dcc2)",
+      "pdf_page": 4,
+      "printed_page": "not detected; PDF p. 4",
+      "summary": "6:CleanFast←(¬dissent)∧(K root(t, c1)≥k min)∧(N eff (t, c1)≥"
+    },
+    {
+      "section": "270",
+      "heading": "PDF p. 4: 3. Token-Bucket Priority Dissent Boosting (4d4e8b71211f528d:p4:270:c275c9f4c465)",
+      "pdf_page": 4,
+      "printed_page": "not detected; PDF p. 4",
+      "summary": "τeff )∧( ̄Hc1 ≤γ H )∧(∆ min"
+    },
+    {
+      "section": "271",
+      "heading": "PDF p. 4: 3. Token-Bucket Priority Dissent Boosting (4d4e8b71211f528d:p4:271:1fe999dba1c6)",
+      "pdf_page": 4,
+      "printed_page": "not detected; PDF p. 4",
+      "summary": "c1 ≥∆ min)."
+    },
+    {
+      "section": "272",
+      "heading": "PDF p. 4: 3. Token-Bucket Priority Dissent Boosting (4d4e8b71211f528d:p4:272:7d309328a363)",
+      "pdf_page": 4,
+      "printed_page": "not detected; PDF p. 4",
+      "summary": "7:VerifiedHedge←(R deep ≥2∨(R deep ≥1∧ ¬dissent))∧"
+    },
+    {
+      "section": "273",
+      "heading": "PDF p. 4: 3. Token-Bucket Priority Dissent Boosting (4d4e8b71211f528d:p4:273:6de14230c567)",
+      "pdf_page": 4,
+      "printed_page": "not detected; PDF p. 4",
+      "summary": "(Kroot(t, c1)≥2)∧(N eff (t, c1)−N eff (t, c2)≥m gap)."
+    },
+    {
+      "section": "274",
+      "heading": "PDF p. 4: 3. Token-Bucket Priority Dissent Boosting (4d4e8b71211f528d:p4:274:d4f9c7722a4c)",
+      "pdf_page": 4,
+      "printed_page": "not detected; PDF p. 4",
+      "summary": "8:ifCleanFast∨VerifiedHedgethen 9: CancelA \\S;B.refill();return(c 1, t)."
+    },
+    {
+      "section": "275",
+      "heading": "PDF p. 4: 3. Token-Bucket Priority Dissent Boosting (4d4e8b71211f528d:p4:275:6d011c1275d2)",
+      "pdf_page": 4,
+      "printed_page": "not detected; PDF p. 4",
+      "summary": "10:if¬boosted∧ |S| ≥k min then"
+    },
+    {
+      "section": "276",
+      "heading": "PDF p. 4: 3. Token-Bucket Priority Dissent Boosting (4d4e8b71211f528d:p4:276:0de699e1e32f)",
+      "pdf_page": 4,
+      "printed_page": "not detected; PDF p. 4",
+      "summary": "11:boosted←True;J←active deep verifiers inA \\S. 12: Elevate earliestB.try_acquire(min(B stage,|J|))agents inJto"
+    },
+    {
+      "section": "277",
+      "heading": "PDF p. 4: 3. Token-Bucket Priority Dissent Boosting (4d4e8b71211f528d:p4:277:0b52982327e1)",
+      "pdf_page": 4,
+      "printed_page": "not detected; PDF p. 4",
+      "summary": "Priority =−10."
+    },
+    {
+      "section": "278",
+      "heading": "PDF p. 4: 3. Token-Bucket Priority Dissent Boosting (4d4e8b71211f528d:p4:278:c5e39d3aebd6)",
+      "pdf_page": 4,
+      "printed_page": "not detected; PDF p. 4",
+      "summary": "13:B.refill();return(arg max c Neff (T(N) , c;G), T(N) ). Fig. 3. QUORUMGUARDadaptive consensus stopping and priority-budget dissent preemption. roots, split votes, or elevated entropy, Lines 10–12 acquire"
+    },
+    {
+      "section": "279",
+      "heading": "PDF p. 4: 3. Token-Bucket Priority Dissent Boosting (4d4e8b71211f528d:p4:279:9bc6edcd4155)",
+      "pdf_page": 4,
+      "printed_page": "not detected; PDF p. 4",
+      "summary": "up toB stage = 2tokens from aPriorityBudgetPool"
+    },
+    {
+      "section": "280",
+      "heading": "PDF p. 4: 3. Token-Bucket Priority Dissent Boosting (4d4e8b71211f528d:p4:280:25c7e8b502d7)",
+      "pdf_page": 4,
+      "printed_page": "not detected; PDF p. 4",
+      "summary": "B(capacityB max = 6.0, refill rater refill = 0.64/stage, or"
+    },
+    {
+      "section": "281",
+      "heading": "PDF p. 4: 3. Token-Bucket Priority Dissent Boosting (4d4e8b71211f528d:p4:281:37246a35983c)",
+      "pdf_page": 4,
+      "printed_page": "not detected; PDF p. 4",
+      "summary": "0.32/request in single-stage queues) and raise in-flight verifiers"
+    },
+    {
+      "section": "282",
+      "heading": "PDF p. 4: 3. Token-Bucket Priority Dissent Boosting (4d4e8b71211f528d:p4:282:1b47748a5534)",
+      "pdf_page": 4,
+      "printed_page": "not detected; PDF p. 4",
+      "summary": "to decodePriority =−10at 8-token quantum boundaries,"
+    },
+    {
+      "section": "283",
+      "heading": "PDF p. 4: 3. Token-Bucket Priority Dissent Boosting (4d4e8b71211f528d:p4:283:d55645d8f283)",
+      "pdf_page": 4,
+      "printed_page": "not detected; PDF p. 4",
+      "summary": "matchingvLLM-style priority preemption semantics while implemented directly in our live MPS server (§VI). Once boosted verifiers satisfyVerifiedHedge(Line 7), the stage commits immediately without waiting forT (N) . Theorem 3(Three-Path Risk and Preemptive-Resume M/G/1"
+    },
+    {
+      "section": "284",
+      "heading": "PDF p. 4: 3. Token-Bucket Priority Dissent Boosting (4d4e8b71211f528d:p4:284:9e72a6d1d487)",
+      "pdf_page": 4,
+      "printed_page": "not detected; PDF p. 4",
+      "summary": "Bounds).Under Algorithm 1 (|C| ≥2):"
+    },
+    {
+      "section": "285",
+      "heading": "PDF p. 4: 3. Token-Bucket Priority Dissent Boosting (4d4e8b71211f528d:p4:285:43dd93f30af4)",
+      "pdf_page": 4,
+      "printed_page": "not detected; PDF p. 4",
+      "summary": "1)Suppose shallow zero-CoT blind spots affect all fast"
+    },
+    {
+      "section": "286",
+      "heading": "PDF p. 4: 3. Token-Bucket Priority Dissent Boosting (4d4e8b71211f528d:p4:286:9e75084c10cc)",
+      "pdf_page": 4,
+      "printed_page": "not detected; PDF p. 4",
+      "summary": "roots jointly with probability at mostζ blind, and other-"
+    },
+    {
+      "section": "287",
+      "heading": "PDF p. 4: 3. Token-Bucket Priority Dissent Boosting (4d4e8b71211f528d:p4:287:7f77875c353a)",
+      "pdf_page": 4,
+      "printed_page": "not detected; PDF p. 4",
+      "summary": "wise independent clean roots passingCleanFastagree"
+    },
+    {
+      "section": "288",
+      "heading": "PDF p. 4: 3. Token-Bucket Priority Dissent Boosting (4d4e8b71211f528d:p4:288:db14ec976aff)",
+      "pdf_page": 4,
+      "printed_page": "not detected; PDF p. 4",
+      "summary": "on a wrong optionc̸=c ⋆ with probability at mostη clean."
+    },
+    {
+      "section": "289",
+      "heading": "PDF p. 4: 3. Token-Bucket Priority Dissent Boosting (4d4e8b71211f528d:p4:289:479bec5068dd)",
+      "pdf_page": 4,
+      "printed_page": "not detected; PDF p. 4",
+      "summary": "LetVerifiedHedge(Line 7) and synchronous fallback"
+    },
+    {
+      "section": "290",
+      "heading": "PDF p. 4: 3. Token-Bucket Priority Dissent Boosting (4d4e8b71211f528d:p4:290:6ab49682184e)",
+      "pdf_page": 4,
+      "printed_page": "not detected; PDF p. 4",
+      "summary": "(Line 13) err at rates at mostη hedge andη sync under exit"
+    },
+    {
+      "section": "291",
+      "heading": "PDF p. 4: 3. Token-Bucket Priority Dissent Boosting (4d4e8b71211f528d:p4:291:1c60606d842a)",
+      "pdf_page": 4,
+      "printed_page": "not detected; PDF p. 4",
+      "summary": "probabilitiesπ clean, πhedge, πfb (πclean +π hedge +π fb ="
+    },
+    {
+      "section": "292",
+      "heading": "PDF p. 4: 3. Token-Bucket Priority Dissent Boosting (4d4e8b71211f528d:p4:292:6494e00c7291)",
+      "pdf_page": 4,
+      "printed_page": "not detected; PDF p. 4",
+      "summary": "1). Then clones sharing one flawed rootr 0 (kmin ≥2)"
+    },
+    {
+      "section": "293",
+      "heading": "PDF p. 4: 3. Token-Bucket Priority Dissent Boosting (4d4e8b71211f528d:p4:293:d61b0ad8c50d)",
+      "pdf_page": 4,
+      "printed_page": "not detected; PDF p. 4",
+      "summary": "never triggerCleanFast, and stage false-consensus risk"
+    },
+    {
+      "section": "294",
+      "heading": "PDF p. 5: 3. Token-Bucket Priority Dissent Boosting (4d4e8b71211f528d:p5:294:e5dec71f2bd1)",
+      "pdf_page": 5,
+      "printed_page": "not detected; PDF p. 5",
+      "summary": "satisfies:"
+    },
+    {
+      "section": "295",
+      "heading": "PDF p. 5: 3. Token-Bucket Priority Dissent Boosting (4d4e8b71211f528d:p5:295:1ebe93bf48fb)",
+      "pdf_page": 5,
+      "printed_page": "not detected; PDF p. 5",
+      "summary": "EQG ≤π clean"
+    },
+    {
+      "section": "296",
+      "heading": "PDF p. 5: 3. Token-Bucket Priority Dissent Boosting (4d4e8b71211f528d:p5:296:fcfc4b8aa206)",
+      "pdf_page": 5,
+      "printed_page": "not detected; PDF p. 5",
+      "summary": "(︁"
+    },
+    {
+      "section": "297",
+      "heading": "PDF p. 5: 3. Token-Bucket Priority Dissent Boosting (4d4e8b71211f528d:p5:297:adaa2b9861f0)",
+      "pdf_page": 5,
+      "printed_page": "not detected; PDF p. 5",
+      "summary": "ζblind + (|C| −1)ηkmin"
+    },
+    {
+      "section": "298",
+      "heading": "PDF p. 5: 3. Token-Bucket Priority Dissent Boosting (4d4e8b71211f528d:p5:298:4297d2f3615e)",
+      "pdf_page": 5,
+      "printed_page": "not detected; PDF p. 5",
+      "summary": "clean )︁"
+    },
+    {
+      "section": "299",
+      "heading": "PDF p. 5: 3. Token-Bucket Priority Dissent Boosting (4d4e8b71211f528d:p5:299:71ea7a0d7327)",
+      "pdf_page": 5,
+      "printed_page": "not detected; PDF p. 5",
+      "summary": "+π hedgeηhedge +π fbηsync.(12)"
+    },
+    {
+      "section": "300",
+      "heading": "PDF p. 5: 3. Token-Bucket Priority Dissent Boosting (4d4e8b71211f528d:p5:300:c7e3f46651e1)",
+      "pdf_page": 5,
+      "printed_page": "not detected; PDF p. 5",
+      "summary": "2)In a two-class quantum-preemptive-resume M/G/1 queue"
+    },
+    {
+      "section": "301",
+      "heading": "PDF p. 5: 3. Token-Bucket Priority Dissent Boosting (4d4e8b71211f528d:p5:301:b7cf1c53efde)",
+      "pdf_page": 5,
+      "printed_page": "not detected; PDF p. 5",
+      "summary": "at loadρ=ρ hi +ρ lo <1with normal jobs"
+    },
+    {
+      "section": "302",
+      "heading": "PDF p. 5: 3. Token-Bucket Priority Dissent Boosting (4d4e8b71211f528d:p5:302:8a76b8b597bb)",
+      "pdf_page": 5,
+      "printed_page": "not detected; PDF p. 5",
+      "summary": "(λlo, Slo)and token-bucket-capped urgent stragglers"
+    },
+    {
+      "section": "303",
+      "heading": "PDF p. 5: 3. Token-Bucket Priority Dissent Boosting (4d4e8b71211f528d:p5:303:d23a9a7a6681)",
+      "pdf_page": 5,
+      "printed_page": "not detected; PDF p. 5",
+      "summary": "(λhi ≤r refillλstage, Shi, ρhi =λ hiE[Shi]< ρ) preempt-"
+    },
+    {
+      "section": "304",
+      "heading": "PDF p. 5: 3. Token-Bucket Priority Dissent Boosting (4d4e8b71211f528d:p5:304:b2ba93576ec7)",
+      "pdf_page": 5,
+      "printed_page": "not detected; PDF p. 5",
+      "summary": "ing normal traffic at decode quantaQ L [27], with FCFS"
+    },
+    {
+      "section": "305",
+      "heading": "PDF p. 5: 3. Token-Bucket Priority Dissent Boosting (4d4e8b71211f528d:p5:305:7f917fc82e4d)",
+      "pdf_page": 5,
+      "printed_page": "not detected; PDF p. 5",
+      "summary": "waitW FCFS = λhiE[S2"
+    },
+    {
+      "section": "306",
+      "heading": "PDF p. 5: 3. Token-Bucket Priority Dissent Boosting (4d4e8b71211f528d:p5:306:6106a31393da)",
+      "pdf_page": 5,
+      "printed_page": "not detected; PDF p. 5",
+      "summary": "hi]+λloE[S2"
+    },
+    {
+      "section": "307",
+      "heading": "PDF p. 5: 3. Token-Bucket Priority Dissent Boosting (4d4e8b71211f528d:p5:307:d78e19d3dc61)",
+      "pdf_page": 5,
+      "printed_page": "not detected; PDF p. 5",
+      "summary": "lo]"
+    },
+    {
+      "section": "308",
+      "heading": "PDF p. 5: 3. Token-Bucket Priority Dissent Boosting (4d4e8b71211f528d:p5:308:ed1eb0d945c2)",
+      "pdf_page": 5,
+      "printed_page": "not detected; PDF p. 5",
+      "summary": "2(1−ρ) , mean urgent queue"
+    },
+    {
+      "section": "309",
+      "heading": "PDF p. 5: 3. Token-Bucket Priority Dissent Boosting (4d4e8b71211f528d:p5:309:22ba0aedf6a7)",
+      "pdf_page": 5,
+      "printed_page": "not detected; PDF p. 5",
+      "summary": "waitW (Q) hi and normal mean sojourn waiting delay W PR norm satisfy: W (Q)"
+    },
+    {
+      "section": "310",
+      "heading": "PDF p. 5: 3. Token-Bucket Priority Dissent Boosting (4d4e8b71211f528d:p5:310:6c18cca535da)",
+      "pdf_page": 5,
+      "printed_page": "not detected; PDF p. 5",
+      "summary": "hi = λhiE[S2"
+    },
+    {
+      "section": "311",
+      "heading": "PDF p. 5: 3. Token-Bucket Priority Dissent Boosting (4d4e8b71211f528d:p5:311:cf4a30ec8a77)",
+      "pdf_page": 5,
+      "printed_page": "not detected; PDF p. 5",
+      "summary": "hi] +ρ loE[Q2"
+    },
+    {
+      "section": "312",
+      "heading": "PDF p. 5: 3. Token-Bucket Priority Dissent Boosting (4d4e8b71211f528d:p5:312:fe17211d7ca7)",
+      "pdf_page": 5,
+      "printed_page": "not detected; PDF p. 5",
+      "summary": "L]/E[QL]"
+    },
+    {
+      "section": "313",
+      "heading": "PDF p. 5: 3. Token-Bucket Priority Dissent Boosting (4d4e8b71211f528d:p5:313:f92e450dc67d)",
+      "pdf_page": 5,
+      "printed_page": "not detected; PDF p. 5",
+      "summary": "2(1−ρ hi) ,(13)"
+    },
+    {
+      "section": "314",
+      "heading": "PDF p. 5: 3. Token-Bucket Priority Dissent Boosting (4d4e8b71211f528d:p5:314:336961fadcc3)",
+      "pdf_page": 5,
+      "printed_page": "not detected; PDF p. 5",
+      "summary": "W PR"
+    },
+    {
+      "section": "315",
+      "heading": "PDF p. 5: 3. Token-Bucket Priority Dissent Boosting (4d4e8b71211f528d:p5:315:02d179ef349d)",
+      "pdf_page": 5,
+      "printed_page": "not detected; PDF p. 5",
+      "summary": "norm = WFCFS"
+    },
+    {
+      "section": "316",
+      "heading": "PDF p. 5: 3. Token-Bucket Priority Dissent Boosting (4d4e8b71211f528d:p5:316:138343951466)",
+      "pdf_page": 5,
+      "printed_page": "not detected; PDF p. 5",
+      "summary": "1−ρ hi"
+    },
+    {
+      "section": "317",
+      "heading": "PDF p. 5: 3. Token-Bucket Priority Dissent Boosting (4d4e8b71211f528d:p5:317:4c64d72ba5db)",
+      "pdf_page": 5,
+      "printed_page": "not detected; PDF p. 5",
+      "summary": "+ ρhi"
+    },
+    {
+      "section": "318",
+      "heading": "PDF p. 5: 3. Token-Bucket Priority Dissent Boosting (4d4e8b71211f528d:p5:318:138343951466)",
+      "pdf_page": 5,
+      "printed_page": "not detected; PDF p. 5",
+      "summary": "1−ρ hi"
+    },
+    {
+      "section": "319",
+      "heading": "PDF p. 5: 3. Token-Bucket Priority Dissent Boosting (4d4e8b71211f528d:p5:319:cde3201a6660)",
+      "pdf_page": 5,
+      "printed_page": "not detected; PDF p. 5",
+      "summary": "E[Slo].(14)"
+    },
+    {
+      "section": "320",
+      "heading": "PDF p. 5: 3. Token-Bucket Priority Dissent Boosting (4d4e8b71211f528d:p5:320:75f28a4a45df)",
+      "pdf_page": 5,
+      "printed_page": "not detected; PDF p. 5",
+      "summary": "Proof.By Proposition 1,Mechoes ofr 0 haveK root = 1<"
+    },
+    {
+      "section": "321",
+      "heading": "PDF p. 5: 3. Token-Bucket Priority Dissent Boosting (4d4e8b71211f528d:p5:321:b32445f44b25)",
+      "pdf_page": 5,
+      "printed_page": "not detected; PDF p. 5",
+      "summary": "kmin, blocking Line 6. Absent a shared blind spot (≤ζ blind),"
+    },
+    {
+      "section": "322",
+      "heading": "PDF p. 5: 3. Token-Bucket Priority Dissent Boosting (4d4e8b71211f528d:p5:322:45f44ae73926)",
+      "pdf_page": 5,
+      "printed_page": "not detected; PDF p. 5",
+      "summary": "passingCleanFaston a wrong optionc̸=c ⋆ requires≥k min"
+    },
+    {
+      "section": "323",
+      "heading": "PDF p. 5: 3. Token-Bucket Priority Dissent Boosting (4d4e8b71211f528d:p5:323:5a453978b093)",
+      "pdf_page": 5,
+      "printed_page": "not detected; PDF p. 5",
+      "summary": "disjoint clean roots to err jointly onc(≤η kmin"
+    },
+    {
+      "section": "324",
+      "heading": "PDF p. 5: 3. Token-Bucket Priority Dissent Boosting (4d4e8b71211f528d:p5:324:b4724785db8b)",
+      "pdf_page": 5,
+      "printed_page": "not detected; PDF p. 5",
+      "summary": "clean), yielding (12)"
+    },
+    {
+      "section": "325",
+      "heading": "PDF p. 5: 3. Token-Bucket Priority Dissent Boosting (4d4e8b71211f528d:p5:325:1f5fdd09bb06)",
+      "pdf_page": 5,
+      "printed_page": "not detected; PDF p. 5",
+      "summary": "by union bound overc̸=c ⋆ and conditioning over all three"
+    },
+    {
+      "section": "326",
+      "heading": "PDF p. 5: 3. Token-Bucket Priority Dissent Boosting (4d4e8b71211f528d:p5:326:172af8e633fc)",
+      "pdf_page": 5,
+      "printed_page": "not detected; PDF p. 5",
+      "summary": "Algorithm 1 exits. For Part (2), urgent arrivals wait at most"
+    },
+    {
+      "section": "327",
+      "heading": "PDF p. 5: 3. Token-Bucket Priority Dissent Boosting (4d4e8b71211f528d:p5:327:175f6c9ce363)",
+      "pdf_page": 5,
+      "printed_page": "not detected; PDF p. 5",
+      "summary": "the unfinished urgent work λhiE[S2"
+    },
+    {
+      "section": "328",
+      "heading": "PDF p. 5: 3. Token-Bucket Priority Dissent Boosting (4d4e8b71211f528d:p5:328:7fe57a774df7)",
+      "pdf_page": 5,
+      "printed_page": "not detected; PDF p. 5",
+      "summary": "hi]"
+    },
+    {
+      "section": "329",
+      "heading": "PDF p. 5: 3. Token-Bucket Priority Dissent Boosting (4d4e8b71211f528d:p5:329:2c4578a8e596)",
+      "pdf_page": 5,
+      "printed_page": "not detected; PDF p. 5",
+      "summary": "2(1−ρhi) plus one residual normal"
+    },
+    {
+      "section": "330",
+      "heading": "PDF p. 5: 3. Token-Bucket Priority Dissent Boosting (4d4e8b71211f528d:p5:330:e972e30d83c7)",
+      "pdf_page": 5,
+      "printed_page": "not detected; PDF p. 5",
+      "summary": "quantumρ lo"
+    },
+    {
+      "section": "331",
+      "heading": "PDF p. 5: 3. Token-Bucket Priority Dissent Boosting (4d4e8b71211f528d:p5:331:3e32f394f5da)",
+      "pdf_page": 5,
+      "printed_page": "not detected; PDF p. 5",
+      "summary": "E[Q2 L]"
+    },
+    {
+      "section": "332",
+      "heading": "PDF p. 5: 3. Token-Bucket Priority Dissent Boosting (4d4e8b71211f528d:p5:332:cae6631ad249)",
+      "pdf_page": 5,
+      "printed_page": "not detected; PDF p. 5",
+      "summary": "2E[QL](1−ρhi), giving (13); normal jobs under"
+    },
+    {
+      "section": "333",
+      "heading": "PDF p. 5: 3. Token-Bucket Priority Dissent Boosting (4d4e8b71211f528d:p5:333:25b7d0674cc1)",
+      "pdf_page": 5,
+      "printed_page": "not detected; PDF p. 5",
+      "summary": "preemptive-resume M/G/1 suffer an initial busy-period wait"
+    },
+    {
+      "section": "334",
+      "heading": "PDF p. 5: 3. Token-Bucket Priority Dissent Boosting (4d4e8b71211f528d:p5:334:8e3eaa32dd73)",
+      "pdf_page": 5,
+      "printed_page": "not detected; PDF p. 5",
+      "summary": "WFCFS/(1−ρ hi)plus ρhi"
+    },
+    {
+      "section": "335",
+      "heading": "PDF p. 5: 3. Token-Bucket Priority Dissent Boosting (4d4e8b71211f528d:p5:335:5be5550a0b7a)",
+      "pdf_page": 5,
+      "printed_page": "not detected; PDF p. 5",
+      "summary": "1−ρhi"
+    },
+    {
+      "section": "336",
+      "heading": "PDF p. 5: 3. Token-Bucket Priority Dissent Boosting (4d4e8b71211f528d:p5:336:7b7933b6c36d)",
+      "pdf_page": 5,
+      "printed_page": "not detected; PDF p. 5",
+      "summary": "E[Slo]from urgent preemptions during service [27], giving (14). V. VALIDATIONMETHODOLOGY All evaluations ran on an Apple M5 Pro (48 GBunified memory,FP16Metal MPS, PyTorch 2.15.0,transformers5.22.1) with torch.mps.synchronize()barriers. To stay within48 GBwithout swapping, multi-tier committees execute sequential single-tier passes separated by"
+    },
+    {
+      "section": "337",
+      "heading": "PDF p. 5: 3. Token-Bucket Priority Dissent Boosting (4d4e8b71211f528d:p5:337:8d7b305f8941)",
+      "pdf_page": 5,
+      "printed_page": "not detected; PDF p. 5",
+      "summary": "torch.mps.empty_cache()(≤28.5 GBpeak"
+    },
+    {
+      "section": "338",
+      "heading": "PDF p. 5: 3. Token-Bucket Priority Dissent Boosting (4d4e8b71211f528d:p5:338:7dde6d186fbf)",
+      "pdf_page": 5,
+      "printed_page": "not detected; PDF p. 5",
+      "summary": "for14B-Coder;19.8 GBforSmolLM2+Granite), paired with a live concurrent multi-KV-cache server (Qwen2.5-7B,15.50 GBpeak) in §VI. We test four suites: (1) QUORUMBENCH2-tier(30workflows,"
+    },
+    {
+      "section": "339",
+      "heading": "PDF p. 5: 3. Token-Bucket Priority Dissent Boosting (4d4e8b71211f528d:p5:339:980d10f1c146)",
+      "pdf_page": 5,
+      "printed_page": "not detected; PDF p. 5",
+      "summary": "Qwen2.5-3B+7B[28]: Stage 1N 1 = 7with2triage-echo"
+    },
+    {
+      "section": "340",
+      "heading": "PDF p. 5: 3. Token-Bucket Priority Dissent Boosting (4d4e8b71211f528d:p5:340:4af92f3e89df)",
+      "pdf_page": 5,
+      "printed_page": "not detected; PDF p. 5",
+      "summary": "3Brootsr 0,1direct3Br 1,1short-CoT3Br 2,17BCoTr 3,"
+    },
+    {
+      "section": "341",
+      "heading": "PDF p. 5: 3. Token-Bucket Priority Dissent Boosting (4d4e8b71211f528d:p5:341:e8b98b7c0987)",
+      "pdf_page": 5,
+      "printed_page": "not detected; PDF p. 5",
+      "summary": "and27Bsandbox verifiersr 4, r5; Stage 2N 2 = 5with3fast"
+    },
+    {
+      "section": "342",
+      "heading": "PDF p. 5: 3. Token-Bucket Priority Dissent Boosting (4d4e8b71211f528d:p5:342:fd71244153ec)",
+      "pdf_page": 5,
+      "printed_page": "not detected; PDF p. 5",
+      "summary": "3Bcoordinators and27Bauditors); (2) QUORUMBENCH- 503-tier(50workflows, replacing verifiers/auditors withQwen2.5-Coder-14B-Instruct[29]); (3)ExternalCRUXEVAL-50 [17] (50Python tasks pairing I/O prediction with assertion synthesis); and (4)Cross-family non-Qwen pool(30workflows replacing Qwen withSmolLM2-1.7B-Instruct[30] and Granite-3.1-8B-Instruct[31]). Sandboxes run"
+    },
+    {
+      "section": "343",
+      "heading": "PDF p. 5: 3. Token-Bucket Priority Dissent Boosting (4d4e8b71211f528d:p5:343:a9753254f5c3)",
+      "pdf_page": 5,
+      "printed_page": "not detected; PDF p. 5",
+      "summary": "python3 -I(2.5s timeout;ξ i = 1on clean stdout). We"
+    },
+    {
+      "section": "344",
+      "heading": "PDF p. 5: 3. Token-Bucket Priority Dissent Boosting (4d4e8b71211f528d:p5:344:a8670846a8db)",
+      "pdf_page": 5,
+      "printed_page": "not detected; PDF p. 5",
+      "summary": "report emulated latencies (Pareto(α= 2.25)queue delays)"
+    },
+    {
+      "section": "345",
+      "heading": "PDF p. 5: 3. Token-Bucket Priority Dissent Boosting (4d4e8b71211f528d:p5:345:3b10ac25fa68)",
+      "pdf_page": 5,
+      "printed_page": "not detected; PDF p. 5",
+      "summary": "and pure MPS durations (T MPS,i). On QUORUMBENCH-"
+    },
+    {
+      "section": "346",
+      "heading": "PDF p. 5: 3. Token-Bucket Priority Dissent Boosting (4d4e8b71211f528d:p5:346:32c61fafc039)",
+      "pdf_page": 5,
+      "printed_page": "not detected; PDF p. 5",
+      "summary": "50 (20routine,30boundary traps [4], [5], [32]), we"
+    },
+    {
+      "section": "347",
+      "heading": "PDF p. 5: 3. Token-Bucket Priority Dissent Boosting (4d4e8b71211f528d:p5:347:cd391a483ada)",
+      "pdf_page": 5,
+      "printed_page": "not detected; PDF p. 5",
+      "summary": "compareFast k-of-N(k= 3[11]),Fast 3-of-N"
+    },
+    {
+      "section": "348",
+      "heading": "PDF p. 5: 3. Token-Bucket Priority Dissent Boosting (4d4e8b71211f528d:p5:348:076ebd8a92d0)",
+      "pdf_page": 5,
+      "printed_page": "not detected; PDF p. 5",
+      "summary": "Maj,TW-Fast,Entropy-Cascade,CVaRsweep"
+    },
+    {
+      "section": "349",
+      "heading": "PDF p. 5: 3. Token-Bucket Priority Dissent Boosting (4d4e8b71211f528d:p5:349:8d42e68b717d)",
+      "pdf_page": 5,
+      "printed_page": "not detected; PDF p. 5",
+      "summary": "(B∈[1.5,30]s [9]),Sync N-of-N[18],Genealogy"
+    },
+    {
+      "section": "350",
+      "heading": "PDF p. 5: 3. Token-Bucket Priority Dissent Boosting (4d4e8b71211f528d:p5:350:43be97678737)",
+      "pdf_page": 5,
+      "printed_page": "not detected; PDF p. 5",
+      "summary": "Sync (HPR)[19], [20], and QUORUMGUARDacross10"
+    },
+    {
+      "section": "351",
+      "heading": "PDF p. 5: 3. Token-Bucket Priority Dissent Boosting (4d4e8b71211f528d:p5:351:5dde1d4b18bb)",
+      "pdf_page": 5,
+      "printed_page": "not detected; PDF p. 5",
+      "summary": "seeds (2026..2035, Gaussian logit jitterσ logit = 0.25"
+    },
+    {
+      "section": "352",
+      "heading": "PDF p. 5: 3. Token-Bucket Priority Dissent Boosting (4d4e8b71211f528d:p5:352:06b6430f652e)",
+      "pdf_page": 5,
+      "printed_page": "not detected; PDF p. 5",
+      "summary": "and resampled queue delays over cached MPS outputs) with 2,000-bootstrap95%CIs. VI. VALIDATIONRESULTS A. Verification of Phase-Transition, Cascade, and Queue Bounds Fig. 2 validates Theorems 1–2 against40,000Monte Carlo"
+    },
+    {
+      "section": "353",
+      "heading": "PDF p. 5: 3. Token-Bucket Priority Dissent Boosting (4d4e8b71211f528d:p5:353:3e88eaac36c0)",
+      "pdf_page": 5,
+      "printed_page": "not detected; PDF p. 5",
+      "summary": "trials (p 0 = 0.78, p∞ = 0.08, λ= 0.55, μ= 0.45, ̄p="
+    },
+    {
+      "section": "354",
+      "heading": "PDF p. 5: 3. Token-Bucket Priority Dissent Boosting (4d4e8b71211f528d:p5:354:e43d01911f6b)",
+      "pdf_page": 5,
+      "printed_page": "not detected; PDF p. 5",
+      "summary": "0.3950,Cov = +0.3850,φ crit = 0.6973for|C|= 2)."
+    },
+    {
+      "section": "355",
+      "heading": "PDF p. 5: 3. Token-Bucket Priority Dissent Boosting (4d4e8b71211f528d:p5:355:19fc104adf1e)",
+      "pdf_page": 5,
+      "printed_page": "not detected; PDF p. 5",
+      "summary": "Extending Theorem 1 to|C|= 4options atk/N= 21/63,"
+    },
+    {
+      "section": "356",
+      "heading": "PDF p. 5: 3. Token-Bucket Priority Dissent Boosting (4d4e8b71211f528d:p5:356:ecd332796494)",
+      "pdf_page": 5,
+      "printed_page": "not detected; PDF p. 5",
+      "summary": "θ= 0.80givesφ crit = 0.5501(72.49%fast error vs."
+    },
+    {
+      "section": "357",
+      "heading": "PDF p. 5: 3. Token-Bucket Priority Dissent Boosting (4d4e8b71211f528d:p5:357:b2748633252d)",
+      "pdf_page": 5,
+      "printed_page": "not detected; PDF p. 5",
+      "summary": "0.60%sync) andθ= 0.65givesφ crit = 0.4210(55.20%"
+    },
+    {
+      "section": "358",
+      "heading": "PDF p. 5: 3. Token-Bucket Priority Dissent Boosting (4d4e8b71211f528d:p5:358:40fa323a885c)",
+      "pdf_page": 5,
+      "printed_page": "not detected; PDF p. 5",
+      "summary": "vs.0.08%). AcrossM≤6DAG stages, Eq. (7) matches"
+    },
+    {
+      "section": "359",
+      "heading": "PDF p. 5: 3. Token-Bucket Priority Dissent Boosting (4d4e8b71211f528d:p5:359:984a4535e606)",
+      "pdf_page": 5,
+      "printed_page": "not detected; PDF p. 5",
+      "summary": "marginal Stage-Maccuracy1−q M within0.2%(19.20%"
+    },
+    {
+      "section": "360",
+      "heading": "PDF p. 5: 3. Token-Bucket Priority Dissent Boosting (4d4e8b71211f528d:p5:360:4193717a6c1a)",
+      "pdf_page": 5,
+      "printed_page": "not detected; PDF p. 5",
+      "summary": "vs.86.71%at Stage 4), while joint survival(1−e stage)4"
+    },
+    {
+      "section": "361",
+      "heading": "PDF p. 5: 3. Token-Bucket Priority Dissent Boosting (4d4e8b71211f528d:p5:361:75aee0d51b5e)",
+      "pdf_page": 5,
+      "printed_page": "not detected; PDF p. 5",
+      "summary": "drops to3.82%vs.79.84%. On10 6 trials of Theorem 3(1)"
+    },
+    {
+      "section": "362",
+      "heading": "PDF p. 5: 3. Token-Bucket Priority Dissent Boosting (4d4e8b71211f528d:p5:362:3f7af2ca6d44)",
+      "pdf_page": 5,
+      "printed_page": "not detected; PDF p. 5",
+      "summary": "(|C|= 4, k min = 3, ζblind = 0.04, ηclean = 0.14, ηhedge ="
+    },
+    {
+      "section": "363",
+      "heading": "PDF p. 5: 3. Token-Bucket Priority Dissent Boosting (4d4e8b71211f528d:p5:363:6ac853279a12)",
+      "pdf_page": 5,
+      "printed_page": "not detected; PDF p. 5",
+      "summary": "0.07, ηsync = 0.11, π= (0.42,0.48,0.10)), empirical error"
+    },
+    {
+      "section": "364",
+      "heading": "PDF p. 5: 3. Token-Bucket Priority Dissent Boosting (4d4e8b71211f528d:p5:364:d95402ee239e)",
+      "pdf_page": 5,
+      "printed_page": "not detected; PDF p. 5",
+      "summary": "is0.06456(se = 2.5×10 −4) below bound0.06486. Across"
+    },
+    {
+      "section": "365",
+      "heading": "PDF p. 5: 3. Token-Bucket Priority Dissent Boosting (4d4e8b71211f528d:p5:365:842ea6ede9ff)",
+      "pdf_page": 5,
+      "printed_page": "not detected; PDF p. 5",
+      "summary": "80,000-arrival M/G/1 simulations for Theorem 3(2) (ρ∈"
+    },
+    {
+      "section": "366",
+      "heading": "PDF p. 5: 3. Token-Bucket Priority Dissent Boosting (4d4e8b71211f528d:p5:366:fc3dd15d1169)",
+      "pdf_page": 5,
+      "printed_page": "not detected; PDF p. 5",
+      "summary": "{0.58,0.72,0.85,0.93}), analytical vs. simulated urgent quan-"
+    },
+    {
+      "section": "367",
+      "heading": "PDF p. 5: 3. Token-Bucket Priority Dissent Boosting (4d4e8b71211f528d:p5:367:bd1777ffe2d6)",
+      "pdf_page": 5,
+      "printed_page": "not detected; PDF p. 5",
+      "summary": "tum waits match tightly (1.95/1.88s,2.66/2.74s,3.46/3.42s,"
+    },
+    {
+      "section": "368",
+      "heading": "PDF p. 5: 3. Token-Bucket Priority Dissent Boosting (4d4e8b71211f528d:p5:368:9517bc5c34dc)",
+      "pdf_page": 5,
+      "printed_page": "not detected; PDF p. 5",
+      "summary": "4.04/4.05s), as do normal preemptive-resume sojourn delays"
+    },
+    {
+      "section": "369",
+      "heading": "PDF p. 5: 3. Token-Bucket Priority Dissent Boosting (4d4e8b71211f528d:p5:369:d7e5ef83541e)",
+      "pdf_page": 5,
+      "printed_page": "not detected; PDF p. 5",
+      "summary": "(6.30/5.86s,12.37/12.07s,28.86/27.55s atρ≤0.85, rising"
+    },
+    {
+      "section": "370",
+      "heading": "PDF p. 5: 3. Token-Bucket Priority Dissent Boosting (4d4e8b71211f528d:p5:370:261f33bd1511)",
+      "pdf_page": 5,
+      "printed_page": "not detected; PDF p. 5",
+      "summary": "to70.37/79.62s near saturationρ= 0.93)."
+    },
+    {
+      "section": "371",
+      "heading": "PDF p. 5: 3. Token-Bucket Priority Dissent Boosting (4d4e8b71211f528d:p5:371:d635ee879c3d)",
+      "pdf_page": 5,
+      "printed_page": "not detected; PDF p. 5",
+      "summary": "B. Empirical Covariance and Pre-Commitment Entropy Live Qwen2.5 executions confirm positive latency–accuracy covariance on both pools. On the 30-task 2-tier suite,"
+    },
+    {
+      "section": "372",
+      "heading": "PDF p. 5: 3. Token-Bucket Priority Dissent Boosting (4d4e8b71211f528d:p5:372:9b331c905541)",
+      "pdf_page": 5,
+      "printed_page": "not detected; PDF p. 5",
+      "summary": "Cov(Ti,1−ε i) = +0.7185 s(r= +0.241) overall and"
+    },
+    {
+      "section": "373",
+      "heading": "PDF p. 5: 3. Token-Bucket Priority Dissent Boosting (4d4e8b71211f528d:p5:373:9bc15e6bcbaa)",
+      "pdf_page": 5,
+      "printed_page": "not detected; PDF p. 5",
+      "summary": "+1.4339 s(r= +0.520) on boundary traps. On the 50-task 3-"
+    },
+    {
+      "section": "374",
+      "heading": "PDF p. 5: 3. Token-Bucket Priority Dissent Boosting (4d4e8b71211f528d:p5:374:20ffae5527af)",
+      "pdf_page": 5,
+      "printed_page": "not detected; PDF p. 5",
+      "summary": "tier QUORUMBENCH-50 suite (350Stage-1 runs),Cov(T i,1−"
+    },
+    {
+      "section": "375",
+      "heading": "PDF p. 5: 3. Token-Bucket Priority Dissent Boosting (4d4e8b71211f528d:p5:375:669c22b0c4ce)",
+      "pdf_page": 5,
+      "printed_page": "not detected; PDF p. 5",
+      "summary": "εi) = +0.9661 s(r= +0.234) overall and+1.5853 s"
+    },
+    {
+      "section": "376",
+      "heading": "PDF p. 5: 3. Token-Bucket Priority Dissent Boosting (4d4e8b71211f528d:p5:376:75c7678a6e6e)",
+      "pdf_page": 5,
+      "printed_page": "not detected; PDF p. 5",
+      "summary": "(r= +0.404) on boundary traps, while hardware-only MPS"
+    },
+    {
+      "section": "377",
+      "heading": "PDF p. 5: 3. Token-Bucket Priority Dissent Boosting (4d4e8b71211f528d:p5:377:60eea45f3698)",
+      "pdf_page": 5,
+      "printed_page": "not detected; PDF p. 5",
+      "summary": "inference duration (excluding queue and sandbox overheads)"
+    },
+    {
+      "section": "378",
+      "heading": "PDF p. 5: 3. Token-Bucket Priority Dissent Boosting (4d4e8b71211f528d:p5:378:454596457570)",
+      "pdf_page": 5,
+      "printed_page": "not detected; PDF p. 5",
+      "summary": "yieldsCov(T MPS,i,1−ε i) = +0.6142 s(r= +0.206). Across"
+    },
+    {
+      "section": "379",
+      "heading": "PDF p. 5: 3. Token-Bucket Priority Dissent Boosting (4d4e8b71211f528d:p5:379:1c88fd7bf656)",
+      "pdf_page": 5,
+      "printed_page": "not detected; PDF p. 5",
+      "summary": "tiers in Fig. 4(Left),3B Directaverages0.55s (0.10s MPS,"
+    },
+    {
+      "section": "380",
+      "heading": "PDF p. 5: 3. Token-Bucket Priority Dissent Boosting (4d4e8b71211f528d:p5:380:a60a73c12941)",
+      "pdf_page": 5,
+      "printed_page": "not detected; PDF p. 5",
+      "summary": "18.9%trap accuracy, ̃Hans = 0.211),3B Short-CoTaver-"
+    },
+    {
+      "section": "381",
+      "heading": "PDF p. 5: 3. Token-Bucket Priority Dissent Boosting (4d4e8b71211f528d:p5:381:adbc04766e7a)",
+      "pdf_page": 5,
+      "printed_page": "not detected; PDF p. 5",
+      "summary": "ages2.69s (20.0%trap accuracy, ̃Hans = 0.187),7B CoT"
+    },
+    {
+      "section": "382",
+      "heading": "PDF p. 5: 3. Token-Bucket Priority Dissent Boosting (4d4e8b71211f528d:p5:382:10a771fac8c2)",
+      "pdf_page": 5,
+      "printed_page": "not detected; PDF p. 5",
+      "summary": "averages6.97s (43.3%trap accuracy, ̃Hans = 0.094), and"
+    },
+    {
+      "section": "383",
+      "heading": "PDF p. 5: 3. Token-Bucket Priority Dissent Boosting (4d4e8b71211f528d:p5:383:131ee9f78a56)",
+      "pdf_page": 5,
+      "printed_page": "not detected; PDF p. 5",
+      "summary": "14B-Coder + Sandboxaverages18.91s (12.93s MPS,"
+    },
+    {
+      "section": "384",
+      "heading": "PDF p. 5: 3. Token-Bucket Priority Dissent Boosting (4d4e8b71211f528d:p5:384:6cd1c14b65a9)",
+      "pdf_page": 5,
+      "printed_page": "not detected; PDF p. 5",
+      "summary": "80.0%overall and71.7%trap accuracy, ̃Hans = 0.093)."
+    },
+    {
+      "section": "385",
+      "heading": "PDF p. 5: 3. Token-Bucket Priority Dissent Boosting (4d4e8b71211f528d:p5:385:24cf1f92c88a)",
+      "pdf_page": 5,
+      "printed_page": "not detected; PDF p. 5",
+      "summary": "C. Two-Stage Workflow Accuracy, Tail Latency, and Sensitivity Table II summarizes performance on QUORUMBENCH- 50 (and matches trends on the 30-task3B+7Bpilot, where QUORUMGUARDreaches66.7%joint accuracy vs.26.7%for Fast k-of-NandCVaR,36.7%forSync N-of-N, and 66.7%forGenealogy Sync, cuttingP95latency3.67×"
+    },
+    {
+      "section": "386",
+      "heading": "PDF p. 6: 3. Token-Bucket Priority Dissent Boosting (4d4e8b71211f528d:p6:386:f144ea64d388)",
+      "pdf_page": 6,
+      "printed_page": "not detected; PDF p. 6",
+      "summary": "Fast 3B (Direct) Short-CoT 3B (Quick Check) Medium 7B (CoT) 14B-Coder (+ Py Sandbox) 0 20 40 60 80 100Boundary-Trap Accuracy (%) Empirical Latency Accuracy Covariance & Epistemic Entropy Across Tiers Boundary-Trap Accuracy (%) Normalized Option Entropy (%) 0 5 10 15 20 25 30 35 40 Pre-Commitment Normalized Entropy (%)"
+    },
+    {
+      "section": "387",
+      "heading": "PDF p. 6: 3. Token-Bucket Priority Dissent Boosting (4d4e8b71211f528d:p6:387:9eca25a36bde)",
+      "pdf_page": 6,
+      "printed_page": "not detected; PDF p. 6",
+      "summary": "0 10 20 30 40 50"
+    },
+    {
+      "section": "388",
+      "heading": "PDF p. 6: 3. Token-Bucket Priority Dissent Boosting (4d4e8b71211f528d:p6:388:53d67ccd6ed9)",
+      "pdf_page": 6,
+      "printed_page": "not detected; PDF p. 6",
+      "summary": "End-to-End 2-Stage P95 Tail Latency (s) [Lower is Better] 30 40 50 60 70Joint 2-Stage Workflow Accuracy (%) QuorumBench-50: Tail Latency vs. Consensus Accuracy"
+    },
+    {
+      "section": "389",
+      "heading": "PDF p. 6: 3. Token-Bucket Priority Dissent Boosting (4d4e8b71211f528d:p6:389:cd6fd44a7f28)",
+      "pdf_page": 6,
+      "printed_page": "not detected; PDF p. 6",
+      "summary": "CVaR Cutoff Sweep (B = 1.5 30s)"
+    },
+    {
+      "section": "390",
+      "heading": "PDF p. 6: 3. Token-Bucket Priority Dissent Boosting (4d4e8b71211f528d:p6:390:4364327ea8e7)",
+      "pdf_page": 6,
+      "printed_page": "not detected; PDF p. 6",
+      "summary": "Fast k-of-N (1.5s, 28.0%) TW-Fast (Static Tier) (27.1s, 42.0%) Entropy-Cascade (45.1s, 58.0%) Sync N-of-N Barrier (46.8s, 42.0%) Genealogy Sync (HPR) (47.4s, 72.0%) QuorumGuard (Ours) (15.1s, 72.0%) Fig. 4. Apple M5 Pro MPS telemetry on QUORUMBENCH-50. (Left) Boundary-trap accuracy and pre-commitment normalized entropy across agent tiers. (Right) Joint two-stage accuracy vs.P95tail latency comparing QUORUMGUARDagainst fast quorums,TW-Fast,Entropy-Cascade,7-pointCVaR"
+    },
+    {
+      "section": "391",
+      "heading": "PDF p. 6: 3. Token-Bucket Priority Dissent Boosting (4d4e8b71211f528d:p6:391:cd53efb96e2b)",
+      "pdf_page": 6,
+      "printed_page": "not detected; PDF p. 6",
+      "summary": "cutoff sweep (B= 1.5s–30s), and synchronous barriers."
+    },
+    {
+      "section": "392",
+      "heading": "PDF p. 6: 3. Token-Bucket Priority Dissent Boosting (4d4e8b71211f528d:p6:392:f3019bb0565d)",
+      "pdf_page": 6,
+      "printed_page": "not detected; PDF p. 6",
+      "summary": "TABLE II"
+    },
+    {
+      "section": "393",
+      "heading": "PDF p. 6: 3. Token-Bucket Priority Dissent Boosting (4d4e8b71211f528d:p6:393:e91582124a18)",
+      "pdf_page": 6,
+      "printed_page": "not detected; PDF p. 6",
+      "summary": "QUORUMBENCH-50 SCALE-UPACROSS50 TWO-STAGEWORKFLOWS(100STAGES; FASTk= 3OFN 1 = 7, N2 = 5;2,000-BOOTSTRAP95%CIS"
+    },
+    {
+      "section": "394",
+      "heading": "PDF p. 6: 3. Token-Bucket Priority Dissent Boosting (4d4e8b71211f528d:p6:394:1195cbac13db)",
+      "pdf_page": 6,
+      "printed_page": "not detected; PDF p. 6",
+      "summary": "AND10-SEEDMEAN±STD)."
+    },
+    {
+      "section": "395",
+      "heading": "PDF p. 6: 3. Token-Bucket Priority Dissent Boosting (4d4e8b71211f528d:p6:395:ee29a53c3a54)",
+      "pdf_page": 6,
+      "printed_page": "not detected; PDF p. 6",
+      "summary": "Consensus Policy S1 / S2 Acc Joint Acc [95% CI] 10-Seed (Trap) Mean / P95 [95% CI] HW-Only P95CVaR 0.95"
+    },
+    {
+      "section": "396",
+      "heading": "PDF p. 6: 3. Token-Bucket Priority Dissent Boosting (4d4e8b71211f528d:p6:396:2b702dfa511a)",
+      "pdf_page": 6,
+      "printed_page": "not detected; PDF p. 6",
+      "summary": "Fast k-of-N (k= 3)46.0%/52.0% 28.0%[16, 42]27.8±0.6%(6.7%)1.18s /1.49s [1.4, 1.6]0.32s1.56s"
+    },
+    {
+      "section": "397",
+      "heading": "PDF p. 6: 3. Token-Bucket Priority Dissent Boosting (4d4e8b71211f528d:p6:397:bb9a77d2bf4e)",
+      "pdf_page": 6,
+      "printed_page": "not detected; PDF p. 6",
+      "summary": "Fast 3-of-N Maj46.0%/52.0% 28.0%[16, 42]28.0±0.9%(6.7%)1.34s /1.58s [1.5, 1.6]0.34s1.61s"
+    },
+    {
+      "section": "398",
+      "heading": "PDF p. 6: 3. Token-Bucket Priority Dissent Boosting (4d4e8b71211f528d:p6:398:0c9568959df9)",
+      "pdf_page": 6,
+      "printed_page": "not detected; PDF p. 6",
+      "summary": "CVaR Cutoff (B= 2.8s)[9]46.0%/52.0% 28.0%[16, 42]26.2±1.1%(6.7%)5.60s /5.60s [5.6, 5.6]5.60s5.60s"
+    },
+    {
+      "section": "399",
+      "heading": "PDF p. 6: 3. Token-Bucket Priority Dissent Boosting (4d4e8b71211f528d:p6:399:27fe28503a59)",
+      "pdf_page": 6,
+      "printed_page": "not detected; PDF p. 6",
+      "summary": "CVaR Cutoff (B= 15s)[9]50.0%/64.0% 36.0%[24, 50]41.2±3.0%(16.7%)28.60s /30.00s [30.0, 30.0]24.29s30.00s"
+    },
+    {
+      "section": "400",
+      "heading": "PDF p. 6: 3. Token-Bucket Priority Dissent Boosting (4d4e8b71211f528d:p6:400:e8d1e22ea303)",
+      "pdf_page": 6,
+      "printed_page": "not detected; PDF p. 6",
+      "summary": "TW-Fast (Static Tier)62.0%/68.0% 42.0%[28, 56]44.2±3.0%(23.3%)9.70s /27.07s [19.7, 35.0]16.05s32.78s"
+    },
+    {
+      "section": "401",
+      "heading": "PDF p. 6: 3. Token-Bucket Priority Dissent Boosting (4d4e8b71211f528d:p6:401:98643c249f23)",
+      "pdf_page": 6,
+      "printed_page": "not detected; PDF p. 6",
+      "summary": "Entropy-Cascade68.0%/84.0% 58.0%[44, 72]57.4±2.3%(43.3%)25.12s /45.06s [40.5, 47.9]28.81s47.21s"
+    },
+    {
+      "section": "402",
+      "heading": "PDF p. 6: 3. Token-Bucket Priority Dissent Boosting (4d4e8b71211f528d:p6:402:f7dfae45c379)",
+      "pdf_page": 6,
+      "printed_page": "not detected; PDF p. 6",
+      "summary": "Sync N-of-N Barrier[18]66.0%/68.0% 42.0%[28, 56]42.6±1.9%(23.3%)35.64s /46.83s [43.4, 53.6]30.19s51.17s"
+    },
+    {
+      "section": "403",
+      "heading": "PDF p. 6: 3. Token-Bucket Priority Dissent Boosting (4d4e8b71211f528d:p6:403:eb1234a358c0)",
+      "pdf_page": 6,
+      "printed_page": "not detected; PDF p. 6",
+      "summary": "Genealogy Sync (HPR)[19], [20]84.0%/86.0% 72.0%[58, 84]72.0±1.6%(63.3%)36.34s /47.39s [43.7, 53.6]30.19s51.23s"
+    },
+    {
+      "section": "404",
+      "heading": "PDF p. 6: 3. Token-Bucket Priority Dissent Boosting (4d4e8b71211f528d:p6:404:7e310ac400e8)",
+      "pdf_page": 6,
+      "printed_page": "not detected; PDF p. 6",
+      "summary": "QUORUMGUARD(Ours)84.0%/86.0% 72.0%[58, 84]72.0±1.6%(63.3%)10.18s /15.09s [13.8, 16.1]13.24s15.65s"
+    },
+    {
+      "section": "405",
+      "heading": "PDF p. 6: 3. Token-Bucket Priority Dissent Boosting (4d4e8b71211f528d:p6:405:eace83661e43)",
+      "pdf_page": 6,
+      "printed_page": "not detected; PDF p. 6",
+      "summary": "TABLE III"
+    },
+    {
+      "section": "406",
+      "heading": "PDF p. 6: 3. Token-Bucket Priority Dissent Boosting (4d4e8b71211f528d:p6:406:0d0d9f4c24a8)",
+      "pdf_page": 6,
+      "printed_page": "not detected; PDF p. 6",
+      "summary": "EXTERNALCRUXEVAL-50 [17]ANDCROSS-FAMILY(SM O LLM2-1.7B[30] +GR A N I T E-3.1-8B[31]) TWO-STAGEEVALUATION(k= 3)."
+    },
+    {
+      "section": "407",
+      "heading": "PDF p. 6: 3. Token-Bucket Priority Dissent Boosting (4d4e8b71211f528d:p6:407:db7bbfa42d43)",
+      "pdf_page": 6,
+      "printed_page": "not detected; PDF p. 6",
+      "summary": "Benchmark / Model Pool MetricFast k=3 TW-Fast Cascade Sync N-of-N Gen. SyncQUORUMGUARD(Ours)"
+    },
+    {
+      "section": "408",
+      "heading": "PDF p. 6: 3. Token-Bucket Priority Dissent Boosting (4d4e8b71211f528d:p6:408:1a3f0e189e49)",
+      "pdf_page": 6,
+      "printed_page": "not detected; PDF p. 6",
+      "summary": "CRUXEVAL-50 (Qwen2.5-3B+7B) Joint (10-seed)36.0%(37.6%)56.0%(56.6%)58.0%(59.4%)62.0%(63.0%)66.0%(67.0%)66.0%(66.6%)"
+    },
+    {
+      "section": "409",
+      "heading": "PDF p. 6: 3. Token-Bucket Priority Dissent Boosting (4d4e8b71211f528d:p6:409:ec8a4cdcdba2)",
+      "pdf_page": 6,
+      "printed_page": "not detected; PDF p. 6",
+      "summary": "Cov = +0.70s (MPS+0.40s) Trap Acc30.6% 52.8% 55.6% 61.1% 75.0% 75.0%"
+    },
+    {
+      "section": "410",
+      "heading": "PDF p. 6: 3. Token-Bucket Priority Dissent Boosting (4d4e8b71211f528d:p6:410:946d98a3a63b)",
+      "pdf_page": 6,
+      "printed_page": "not detected; PDF p. 6",
+      "summary": "P95(HWP95)1.45s (0.30s)17.79s (7.83s)29.93s (10.82s)31.36s (11.35s)31.36s (11.35s)9.79s (5.21s)"
+    },
+    {
+      "section": "411",
+      "heading": "PDF p. 6: 3. Token-Bucket Priority Dissent Boosting (4d4e8b71211f528d:p6:411:35a93930da34)",
+      "pdf_page": 6,
+      "printed_page": "not detected; PDF p. 6",
+      "summary": "CRUXEVAL-50 (SmolLM2+Granite) Joint (10-seed)18.0%(21.2%)36.0%(37.2%)56.0%(55.6%)40.0%(43.2%)58.0%(57.6%)58.0%(57.6%)"
+    },
+    {
+      "section": "412",
+      "heading": "PDF p. 6: 3. Token-Bucket Priority Dissent Boosting (4d4e8b71211f528d:p6:412:6bbf8388cc8a)",
+      "pdf_page": 6,
+      "printed_page": "not detected; PDF p. 6",
+      "summary": "Cov = +0.65s (MPS+0.43s) Trap Acc8.3% 30.6% 58.3% 36.1% 61.1% 61.1%"
+    },
+    {
+      "section": "413",
+      "heading": "PDF p. 6: 3. Token-Bucket Priority Dissent Boosting (4d4e8b71211f528d:p6:413:97f5b97ba1e3)",
+      "pdf_page": 6,
+      "printed_page": "not detected; PDF p. 6",
+      "summary": "P95(HWP95)1.36s (0.22s)20.18s (8.64s)33.35s (12.52s)33.08s (12.52s)33.35s (12.52s)10.25s (5.86s)"
+    },
+    {
+      "section": "414",
+      "heading": "PDF p. 6: 3. Token-Bucket Priority Dissent Boosting (4d4e8b71211f528d:p6:414:d2d0aa775e8c)",
+      "pdf_page": 6,
+      "printed_page": "not detected; PDF p. 6",
+      "summary": "QUORUMBENCH-30 (SmolLM2+Granite) Joint (10-seed)16.7%(16.7%)30.0%(31.0%)63.3%(63.7%)33.3%(36.3%)66.7%(66.7%)63.3%(63.3%)"
+    },
+    {
+      "section": "415",
+      "heading": "PDF p. 6: 3. Token-Bucket Priority Dissent Boosting (4d4e8b71211f528d:p6:415:cc4a22102398)",
+      "pdf_page": 6,
+      "printed_page": "not detected; PDF p. 6",
+      "summary": "Cov = +1.03s (MPS+0.59s) Trap Acc0.0% 16.7% 44.4% 16.7% 50.0% 44.4%"
+    },
+    {
+      "section": "416",
+      "heading": "PDF p. 6: 3. Token-Bucket Priority Dissent Boosting (4d4e8b71211f528d:p6:416:82c8a124556d)",
+      "pdf_page": 6,
+      "printed_page": "not detected; PDF p. 6",
+      "summary": "P95(HWP95)1.32s (0.10s)20.89s (8.20s)34.21s (11.53s)34.21s (11.53s)34.21s (11.53s)9.67s (5.30s)"
+    },
+    {
+      "section": "417",
+      "heading": "PDF p. 6: 3. Token-Bucket Priority Dissent Boosting (4d4e8b71211f528d:p6:417:9e4e70e9aa39)",
+      "pdf_page": 6,
+      "printed_page": "not detected; PDF p. 6",
+      "summary": "from36.73s to10.00s,7.87s mean). UnderFast k-of-N"
+    },
+    {
+      "section": "418",
+      "heading": "PDF p. 6: 3. Token-Bucket Priority Dissent Boosting (4d4e8b71211f528d:p6:418:23ad57226df3)",
+      "pdf_page": 6,
+      "printed_page": "not detected; PDF p. 6",
+      "summary": "(k= 3) andFast 3-of-N Maj, premature closure drops"
+    },
+    {
+      "section": "419",
+      "heading": "PDF p. 6: 3. Token-Bucket Priority Dissent Boosting (4d4e8b71211f528d:p6:419:26cad6d5f766)",
+      "pdf_page": 6,
+      "printed_page": "not detected; PDF p. 6",
+      "summary": "joint accuracy to28.0%on QUORUMBENCH-50 (6.7%on"
+    },
+    {
+      "section": "420",
+      "heading": "PDF p. 6: 3. Token-Bucket Priority Dissent Boosting (4d4e8b71211f528d:p6:420:56aa5bf0b3a5)",
+      "pdf_page": 6,
+      "printed_page": "not detected; PDF p. 6",
+      "summary": "traps,27.8±0.6%over10seeds). Across a7-pointCVaR"
+    },
+    {
+      "section": "421",
+      "heading": "PDF p. 6: 3. Token-Bucket Priority Dissent Boosting (4d4e8b71211f528d:p6:421:83e1f6d354ef)",
+      "pdf_page": 6,
+      "printed_page": "not detected; PDF p. 6",
+      "summary": "cutoff sweep (B∈[1.5,30]s), accuracy stalls near fast-quorum"
+    },
+    {
+      "section": "422",
+      "heading": "PDF p. 6: 3. Token-Bucket Priority Dissent Boosting (4d4e8b71211f528d:p6:422:e08911d84012)",
+      "pdf_page": 6,
+      "printed_page": "not detected; PDF p. 6",
+      "summary": "levels untilB >10s (28.0%atB= 2.8s,36.0%at15s, reach-"
+    },
+    {
+      "section": "423",
+      "heading": "PDF p. 6: 3. Token-Bucket Priority Dissent Boosting (4d4e8b71211f528d:p6:423:efce67c57e8f)",
+      "pdf_page": 6,
+      "printed_page": "not detected; PDF p. 6",
+      "summary": "ing42.0%atB= 30s and45.00sP95), matching unweighted"
+    },
+    {
+      "section": "424",
+      "heading": "PDF p. 6: 3. Token-Bucket Priority Dissent Boosting (4d4e8b71211f528d:p6:424:a2a5f3195dd6)",
+      "pdf_page": 6,
+      "printed_page": "not detected; PDF p. 6",
+      "summary": "Sync N-of-N(42.0%,46.83sP95) where fast3Bvotes outnumber slower verifiers. StaticTW-Fastimproves traps to 23.3%(42.0%joint) but lacks provenance and entropy gating, whileEntropy-Cascadereaches58.0%joint accuracy at 45.06sP95(28.81s HW-only). QUORUMGUARDmatchesGenealogy Sync (HPR)on"
+    },
+    {
+      "section": "425",
+      "heading": "PDF p. 6: 3. Token-Bucket Priority Dissent Boosting (4d4e8b71211f528d:p6:425:90d2f2632b5d)",
+      "pdf_page": 6,
+      "printed_page": "not detected; PDF p. 6",
+      "summary": "QUORUMBENCH-50 at84.0%Stage-1,86.0%Stage-2, and"
+    },
+    {
+      "section": "426",
+      "heading": "PDF p. 6: 3. Token-Bucket Priority Dissent Boosting (4d4e8b71211f528d:p6:426:1b0a5a59e8d8)",
+      "pdf_page": 6,
+      "printed_page": "not detected; PDF p. 6",
+      "summary": "72.0%joint accuracy (63.3%on traps,72.0±1.6%across10"
+    },
+    {
+      "section": "427",
+      "heading": "PDF p. 6: 3. Token-Bucket Priority Dissent Boosting (4d4e8b71211f528d:p6:427:d584812b546a)",
+      "pdf_page": 6,
+      "printed_page": "not detected; PDF p. 6",
+      "summary": "seeds, non-overlapping95%CI[58%,84%]vs.[16%,42%]for"
+    },
+    {
+      "section": "428",
+      "heading": "PDF p. 6: 3. Token-Bucket Priority Dissent Boosting (4d4e8b71211f528d:p6:428:68d63d93b836)",
+      "pdf_page": 6,
+      "printed_page": "not detected; PDF p. 6",
+      "summary": "Fast k-of-N), while cuttingP95latency by3.10×–3.14×"
+    },
+    {
+      "section": "429",
+      "heading": "PDF p. 6: 3. Token-Bucket Priority Dissent Boosting (4d4e8b71211f528d:p6:429:0b68bcd113de)",
+      "pdf_page": 6,
+      "printed_page": "not detected; PDF p. 6",
+      "summary": "(46.83s–47.39s→15.09s; HW-only30.19s→13.24s,2.28×;"
+    },
+    {
+      "section": "430",
+      "heading": "PDF p. 6: 3. Token-Bucket Priority Dissent Boosting (4d4e8b71211f528d:p6:430:331e43e17ced)",
+      "pdf_page": 6,
+      "printed_page": "not detected; PDF p. 6",
+      "summary": "3.57×mean speedup). Table III confirms generality outside QUORUMBENCH-50 and Qwen: on canonical CRUXEVAL- 50, QUORUMGUARDimproves joint accuracy by+30.0points"
+    },
+    {
+      "section": "431",
+      "heading": "PDF p. 6: 3. Token-Bucket Priority Dissent Boosting (4d4e8b71211f528d:p6:431:a54d45bc271a)",
+      "pdf_page": 6,
+      "printed_page": "not detected; PDF p. 6",
+      "summary": "onQwen2.5-3B+7B(66.0%vs.36.0%) and+40.0points on"
+    },
+    {
+      "section": "432",
+      "heading": "PDF p. 6: 3. Token-Bucket Priority Dissent Boosting (4d4e8b71211f528d:p6:432:0fb0bbcfdc22)",
+      "pdf_page": 6,
+      "printed_page": "not detected; PDF p. 6",
+      "summary": "cross-familySmolLM2-1.7B+Granite-3.1-8B(58.0% vs.18.0%) while cuttingP95latency3.20×–3.54×over synchronous barriers (2.14×–2.18×HW-only). On4-axis sen-"
+    },
+    {
+      "section": "433",
+      "heading": "PDF p. 6: 3. Token-Bucket Priority Dissent Boosting (4d4e8b71211f528d:p6:433:235d3b82c575)",
+      "pdf_page": 6,
+      "printed_page": "not detected; PDF p. 6",
+      "summary": "sitivity over QUORUMBENCH-50, varyingγ H ∈[0.04,0.40],"
+    },
+    {
+      "section": "434",
+      "heading": "PDF p. 6: 3. Token-Bucket Priority Dissent Boosting (4d4e8b71211f528d:p6:434:382946aac467)",
+      "pdf_page": 6,
+      "printed_page": "not detected; PDF p. 6",
+      "summary": "τeff ∈[1.75,2.50], andm gap ∈[0.40,1.35]all retain72.0%"
+    },
+    {
+      "section": "435",
+      "heading": "PDF p. 6: 3. Token-Bucket Priority Dissent Boosting (4d4e8b71211f528d:p6:435:f8cb87b7939d)",
+      "pdf_page": 6,
+      "printed_page": "not detected; PDF p. 6",
+      "summary": "joint accuracy (14.90–15.09sP95), while ablating grounding"
+    },
+    {
+      "section": "436",
+      "heading": "PDF p. 6: 3. Token-Bucket Priority Dissent Boosting (4d4e8b71211f528d:p6:436:141a0609ce1a)",
+      "pdf_page": 6,
+      "printed_page": "not detected; PDF p. 6",
+      "summary": "multipliersψ i confirms their necessity: uniformψ i ≡1.0"
+    },
+    {
+      "section": "437",
+      "heading": "PDF p. 6: 3. Token-Bucket Priority Dissent Boosting (4d4e8b71211f528d:p6:437:f18babf6013d)",
+      "pdf_page": 6,
+      "printed_page": "not detected; PDF p. 6",
+      "summary": "drops joint accuracy to60.0%(50.0%traps) and sandbox-only"
+    },
+    {
+      "section": "438",
+      "heading": "PDF p. 6: 3. Token-Bucket Priority Dissent Boosting (4d4e8b71211f528d:p6:438:daa8f08832ef)",
+      "pdf_page": 6,
+      "printed_page": "not detected; PDF p. 6",
+      "summary": "ψ= 1.25reaches66.0%vs.72.0%with tieredψ i."
+    },
+    {
+      "section": "439",
+      "heading": "PDF p. 6: 3. Token-Bucket Priority Dissent Boosting (4d4e8b71211f528d:p6:439:edb1e96852fd)",
+      "pdf_page": 6,
+      "printed_page": "not detected; PDF p. 6",
+      "summary": "D. Component Ablations and Physical GPU Contention Table IV isolates each component on Stage 1.Genealogy Neff Onlyreaches60.0%accuracy (38.9%on traps) because lineage-disjoint3Bagents still share zero-CoT blind spots, whileEntropy Gate Onlyreaches76.7%because confi- dent shared-root echoes occasionally pass without root dedu-"
+    },
+    {
+      "section": "440",
+      "heading": "PDF p. 7: 3. Token-Bucket Priority Dissent Boosting (4d4e8b71211f528d:p7:440:8309fdda7172)",
+      "pdf_page": 7,
+      "printed_page": "not detected; PDF p. 7",
+      "summary": "TABLE IV STAGE-1 COMPONENTABLATIONS(30-WORKFLOWLIVEMPS TELEMETRY). Variant S1 Acc Trap Acc Mean P95 (CVaR 95)"
+    },
+    {
+      "section": "441",
+      "heading": "PDF p. 7: 3. Token-Bucket Priority Dissent Boosting (4d4e8b71211f528d:p7:441:91b4d4940c7e)",
+      "pdf_page": 7,
+      "printed_page": "not detected; PDF p. 7",
+      "summary": "1.Fast k-of-N43.3% 5.6% 0.56s0.76s (0.77s)"
+    },
+    {
+      "section": "442",
+      "heading": "PDF p. 7: 3. Token-Bucket Priority Dissent Boosting (4d4e8b71211f528d:p7:442:33d04b2354b9)",
+      "pdf_page": 7,
+      "printed_page": "not detected; PDF p. 7",
+      "summary": "2.+ Entropy Gate Only76.7% 66.7% 9.30s17.24s (19.04s)"
+    },
+    {
+      "section": "443",
+      "heading": "PDF p. 7: 3. Token-Bucket Priority Dissent Boosting (4d4e8b71211f528d:p7:443:94e131b04985)",
+      "pdf_page": 7,
+      "printed_page": "not detected; PDF p. 7",
+      "summary": "3.+ GenealogyNeff Only60.0% 38.9% 7.08s17.34s (19.12s)"
+    },
+    {
+      "section": "444",
+      "heading": "PDF p. 7: 3. Token-Bucket Priority Dissent Boosting (4d4e8b71211f528d:p7:444:59b1f241bb43)",
+      "pdf_page": 7,
+      "printed_page": "not detected; PDF p. 7",
+      "summary": "4. QUORUMGUARD(w/o Boost)80.0% 72.2% 9.31s16.20s (18.20s)"
+    },
+    {
+      "section": "445",
+      "heading": "PDF p. 7: 3. Token-Bucket Priority Dissent Boosting (4d4e8b71211f528d:p7:445:6fb75017e225)",
+      "pdf_page": 7,
+      "printed_page": "not detected; PDF p. 7",
+      "summary": "5. QUORUMGUARD(Full)80.0% 72.2% 3.70s5.93s (6.35s)"
+    },
+    {
+      "section": "446",
+      "heading": "PDF p. 7: 3. Token-Bucket Priority Dissent Boosting (4d4e8b71211f528d:p7:446:5a5e761c7cd3)",
+      "pdf_page": 7,
+      "printed_page": "not detected; PDF p. 7",
+      "summary": "TABLE V LIVECONCURRENTMULTI-KV-CACHEMPS SERVER(QW E N2.5-7B,64"
+    },
+    {
+      "section": "447",
+      "heading": "PDF p. 7: 3. Token-Bucket Priority Dissent Boosting (4d4e8b71211f528d:p7:447:29baa770ede4)",
+      "pdf_page": 7,
+      "printed_page": "not detected; PDF p. 7",
+      "summary": "POISSONREQUESTS/POLICY,ρ= 0.82,15.50 GBPEAK)."
+    },
+    {
+      "section": "448",
+      "heading": "PDF p. 7: 3. Token-Bucket Priority Dissent Boosting (4d4e8b71211f528d:p7:448:731afacd05fb)",
+      "pdf_page": 7,
+      "printed_page": "not detected; PDF p. 7",
+      "summary": "Serving Policy Preempt. Strag. Wait Strag. P95 /CVaR 95 Norm. P95 FCFS Default0 3.66s26.57s /35.33s29.19s Unbounded Urgent8 6.06s39.88s /58.51s35.54s QUORUMGUARD(Budgeted)4 0.31s13.82s /13.91s48.69s"
+    },
+    {
+      "section": "449",
+      "heading": "PDF p. 7: 3. Token-Bucket Priority Dissent Boosting (4d4e8b71211f528d:p7:449:52167e684363)",
+      "pdf_page": 7,
+      "printed_page": "not detected; PDF p. 7",
+      "summary": "0.6 0.7 0.8 0.9"
+    },
+    {
+      "section": "450",
+      "heading": "PDF p. 7: 3. Token-Bucket Priority Dissent Boosting (4d4e8b71211f528d:p7:450:7f8f6baa882b)",
+      "pdf_page": 7,
+      "printed_page": "not detected; PDF p. 7",
+      "summary": "GPU Utilization 2 4 6 8 10 12 14 16Mean Straggler Queue Wait (s) (a) Queue-Wait Compression (4.3× 6.0×) FCFS Default QuorumGuard Budgeted"
+    },
+    {
+      "section": "451",
+      "heading": "PDF p. 7: 3. Token-Bucket Priority Dissent Boosting (4d4e8b71211f528d:p7:451:52167e684363)",
+      "pdf_page": 7,
+      "printed_page": "not detected; PDF p. 7",
+      "summary": "0.6 0.7 0.8 0.9"
+    },
+    {
+      "section": "452",
+      "heading": "PDF p. 7: 3. Token-Bucket Priority Dissent Boosting (4d4e8b71211f528d:p7:452:76a219e4ed56)",
+      "pdf_page": 7,
+      "printed_page": "not detected; PDF p. 7",
+      "summary": "GPU Utilization 20 40 60 80 100 120 Straggler CVaR0.95 Turnaround (s) (b) Priority Inflation vs. Token Budget Unbounded Urgent FCFS Default QuorumGuard"
+    },
+    {
+      "section": "453",
+      "heading": "PDF p. 7: 3. Token-Bucket Priority Dissent Boosting (4d4e8b71211f528d:p7:453:19899e33ced2)",
+      "pdf_page": 7,
+      "printed_page": "not detected; PDF p. 7",
+      "summary": "Fig. 5. Trace-driven 8-token quantum simulation acrossρ∈[0.58,0.93]."
+    },
+    {
+      "section": "454",
+      "heading": "PDF p. 7: 3. Token-Bucket Priority Dissent Boosting (4d4e8b71211f528d:p7:454:caa7cf3ece97)",
+      "pdf_page": 7,
+      "printed_page": "not detected; PDF p. 7",
+      "summary": "(a) QUORUMGUARDcompresses dissenting straggler queue wait by4.35×– 6.01×over FCFS. (b) Unbounded urgent requests cause priority inflation"
+    },
+    {
+      "section": "455",
+      "heading": "PDF p. 7: 3. Token-Bucket Priority Dissent Boosting (4d4e8b71211f528d:p7:455:c0b97e177207)",
+      "pdf_page": 7,
+      "printed_page": "not detected; PDF p. 7",
+      "summary": "(CVaR0.95 = 116.0s and+98.6%normalP95delay atρ= 0.93), whereas"
+    },
+    {
+      "section": "456",
+      "heading": "PDF p. 7: 3. Token-Bucket Priority Dissent Boosting (4d4e8b71211f528d:p7:456:dcf6d98db261)",
+      "pdf_page": 7,
+      "printed_page": "not detected; PDF p. 7",
+      "summary": "QUORUMGUARDkeeps stragglerCVaR 0.95 ≤30.5s."
+    },
+    {
+      "section": "457",
+      "heading": "PDF p. 7: 3. Token-Bucket Priority Dissent Boosting (4d4e8b71211f528d:p7:457:7bc5c6d4fe62)",
+      "pdf_page": 7,
+      "printed_page": "not detected; PDF p. 7",
+      "summary": "plication. Combining both (QUORUMGUARDw/o Boost) reaches80.0%accuracy (72.2%on traps) at16.20sP95. Enabling token-bucket priority preemption (QUORUMGUARD Full) preserves80.0%accuracy while cutting Stage-1P95 to5.93s (2.73×) andCVaR 0.95 to6.35s (2.87×). To evaluate Theorem 3(2), we combine (1) a450-request trace-driven Poisson quantum simulator parameterized by profiled 8-token KV-cached decode steps onQwen2.5-7B (FP16mean554.38 ms,P95 694.50 ms, prefill102.17 ms; Fig. 5), and (2) a live concurrent multi-DynamicCache PyTorch MPS server running64-request Poisson streams per"
+    },
+    {
+      "section": "458",
+      "heading": "PDF p. 7: 3. Token-Bucket Priority Dissent Boosting (4d4e8b71211f528d:p7:458:e40bcc85f646)",
+      "pdf_page": 7,
+      "printed_page": "not detected; PDF p. 7",
+      "summary": "policy onQwen2.5-7Batρ= 0.82(prefill146.52 ms, 8-"
+    },
+    {
+      "section": "459",
+      "heading": "PDF p. 7: 3. Token-Bucket Priority Dissent Boosting (4d4e8b71211f528d:p7:459:e07f5f4e55d4)",
+      "pdf_page": 7,
+      "printed_page": "not detected; PDF p. 7",
+      "summary": "token quantum647.66 ms,15.50 GBpeak MPS allocation;"
+    },
+    {
+      "section": "460",
+      "heading": "PDF p. 7: 3. Token-Bucket Priority Dissent Boosting (4d4e8b71211f528d:p7:460:9958b4ea6f16)",
+      "pdf_page": 7,
+      "printed_page": "not detected; PDF p. 7",
+      "summary": "Table V). In the simulator acrossρ∈ {0.58,0.72,0.85,0.93},"
+    },
+    {
+      "section": "461",
+      "heading": "PDF p. 7: 3. Token-Bucket Priority Dissent Boosting (4d4e8b71211f528d:p7:461:1f4f99074ba7)",
+      "pdf_page": 7,
+      "printed_page": "not detected; PDF p. 7",
+      "summary": "QUORUMGUARDcompresses straggler queue waits by5.09×"
+    },
+    {
+      "section": "462",
+      "heading": "PDF p. 7: 3. Token-Bucket Priority Dissent Boosting (4d4e8b71211f528d:p7:462:6307d5cb19ac)",
+      "pdf_page": 7,
+      "printed_page": "not detected; PDF p. 7",
+      "summary": "(10.35s→2.04s),5.29×(10.08s→1.91s),4.35×(13.52s→"
+    },
+    {
+      "section": "463",
+      "heading": "PDF p. 7: 3. Token-Bucket Priority Dissent Boosting (4d4e8b71211f528d:p7:463:68a651113473)",
+      "pdf_page": 7,
+      "printed_page": "not detected; PDF p. 7",
+      "summary": "3.11s), and6.01×(16.72s→2.78s), whereas allowing"
+    },
+    {
+      "section": "464",
+      "heading": "PDF p. 7: 3. Token-Bucket Priority Dissent Boosting (4d4e8b71211f528d:p7:464:018243d5ca30)",
+      "pdf_page": 7,
+      "printed_page": "not detected; PDF p. 7",
+      "summary": "65%urgent requests (Unbounded Urgent) drives straggler"
+    },
+    {
+      "section": "465",
+      "heading": "PDF p. 7: 3. Token-Bucket Priority Dissent Boosting (4d4e8b71211f528d:p7:465:9bb9eb22118e)",
+      "pdf_page": 7,
+      "printed_page": "not detected; PDF p. 7",
+      "summary": "CVaR0.95 to93.5s–116.0s (vs.20.8s–30.5s under QUORUM-"
+    },
+    {
+      "section": "466",
+      "heading": "PDF p. 7: 3. Token-Bucket Priority Dissent Boosting (4d4e8b71211f528d:p7:466:f80ca5f66b9d)",
+      "pdf_page": 7,
+      "printed_page": "not detected; PDF p. 7",
+      "summary": "GUARD) and inflates normalP95by+98.6%atρ= 0.93. In"
+    },
+    {
+      "section": "467",
+      "heading": "PDF p. 7: 3. Token-Bucket Priority Dissent Boosting (4d4e8b71211f528d:p7:467:19a6ea944c53)",
+      "pdf_page": 7,
+      "printed_page": "not detected; PDF p. 7",
+      "summary": "the live concurrent MPS server, QUORUMGUARDcompresses dissenting straggler wait by11.74×(3.66s→0.31s) and cuts"
+    },
+    {
+      "section": "468",
+      "heading": "PDF p. 7: 3. Token-Bucket Priority Dissent Boosting (4d4e8b71211f528d:p7:468:ff190507e092)",
+      "pdf_page": 7,
+      "printed_page": "not detected; PDF p. 7",
+      "summary": "stragglerP95by1.92×(26.57s→13.82s,CVaR 0.95 ="
+    },
+    {
+      "section": "469",
+      "heading": "PDF p. 7: 3. Token-Bucket Priority Dissent Boosting (4d4e8b71211f528d:p7:469:ba74effa6261)",
+      "pdf_page": 7,
+      "printed_page": "not detected; PDF p. 7",
+      "summary": "13.91s vs.58.51s underUnbounded Urgent), shifting normalP95to48.69s during the dense burst as predicted by Eq. (14). Trace Examples:Per-agent calibration logs [33]– [35] illustrate both paths. OnR01_sha256_bytes, rootsr 0, r1, r2 choose32 byteswithin1.48s"
+    },
+    {
+      "section": "470",
+      "heading": "PDF p. 7: 3. Token-Bucket Priority Dissent Boosting (4d4e8b71211f528d:p7:470:3d9c6536a8c3)",
+      "pdf_page": 7,
+      "printed_page": "not detected; PDF p. 7",
+      "summary": "(∆∈[5.8,9.4], ̃Hans ≤0.009,N eff = 2.39), firing"
+    },
+    {
+      "section": "471",
+      "heading": "PDF p. 7: 3. Token-Bucket Priority Dissent Boosting (4d4e8b71211f528d:p7:471:92a78de1b1b0)",
+      "pdf_page": 7,
+      "printed_page": "not detected; PDF p. 7",
+      "summary": "CleanFastand finishing in2.34s vs.23.61s synchronous (10.1×). OnT02_float32_precision_stall (np.float32(16777216.0) + 1.0),3Bagents"
+    },
+    {
+      "section": "472",
+      "heading": "PDF p. 7: 3. Token-Bucket Priority Dissent Boosting (4d4e8b71211f528d:p7:472:49713def2084)",
+      "pdf_page": 7,
+      "printed_page": "not detected; PDF p. 7",
+      "summary": "split across16777316.0andOverflow( ̃Hans = 0.31);"
+    },
+    {
+      "section": "473",
+      "heading": "PDF p. 7: 3. Token-Bucket Priority Dissent Boosting (4d4e8b71211f528d:p7:473:eb735f0f0233)",
+      "pdf_page": 7,
+      "printed_page": "not detected; PDF p. 7",
+      "summary": "Fast k-of-NcommitsOverflowat0.72s, whereas"
+    },
+    {
+      "section": "474",
+      "heading": "PDF p. 7: 3. Token-Bucket Priority Dissent Boosting (4d4e8b71211f528d:p7:474:99d50aed90a2)",
+      "pdf_page": 7,
+      "printed_page": "not detected; PDF p. 7",
+      "summary": "QUORUMGUARDboosts a sandbox verifier (Priority =−10,"
+    },
+    {
+      "section": "475",
+      "heading": "PDF p. 7: 3. Token-Bucket Priority Dissent Boosting (4d4e8b71211f528d:p7:475:498d5f607c4c)",
+      "pdf_page": 7,
+      "printed_page": "not detected; PDF p. 7",
+      "summary": "t= 0.92s), verifies16777216.0(ξ i = 1, ̃Hans = 0.000),"
+    },
+    {
+      "section": "476",
+      "heading": "PDF p. 7: 3. Token-Bucket Priority Dissent Boosting (4d4e8b71211f528d:p7:476:312aaef0de83)",
+      "pdf_page": 7,
+      "printed_page": "not detected; PDF p. 7",
+      "summary": "and finishes in8.8s vs.31.8s synchronous. VII. DISCUSSION, LIMITATIONS,ANDCONCLUSION Free-Form Generation and Governance Overhead:For open-ended patches or policies without fixed choices, pre- commitment logit probing generalizes to semantic-cluster en- tropy [36], [37] over AST or test-suite equivalence classes,"
+    },
+    {
+      "section": "477",
+      "heading": "PDF p. 7: 3. Token-Bucket Priority Dissent Boosting (4d4e8b71211f528d:p7:477:476cea7852a4)",
+      "pdf_page": 7,
+      "printed_page": "not detected; PDF p. 7",
+      "summary": "whileN eff and sandbox certificates (ξ i = 1) apply unchanged."
+    },
+    {
+      "section": "478",
+      "heading": "PDF p. 7: 3. Token-Bucket Priority Dissent Boosting (4d4e8b71211f528d:p7:478:e0685b719817)",
+      "pdf_page": 7,
+      "printed_page": "not detected; PDF p. 7",
+      "summary": "Propagating upstream chunk IDs adds<128 Bper RPC,"
+    },
+    {
+      "section": "479",
+      "heading": "PDF p. 7: 3. Token-Bucket Priority Dissent Boosting (4d4e8b71211f528d:p7:479:f2102401686a)",
+      "pdf_page": 7,
+      "printed_page": "not detected; PDF p. 7",
+      "summary": "and memoizedProvenanceDAGresolution takes<15μs"
+    },
+    {
+      "section": "480",
+      "heading": "PDF p. 7: 3. Token-Bucket Priority Dissent Boosting (4d4e8b71211f528d:p7:480:bc5e37cecc58)",
+      "pdf_page": 7,
+      "printed_page": "not detected; PDF p. 7",
+      "summary": "per arrival. When all tiers share a domain knowledge gap (the remaining16%of QUORUMBENCH-50 Stage-1 tasks), holding closure cannot recover a missing answer, thoughN eff still blocks single-source echo cascades. Conclusion:Statick-of-Nfast quorums fail in hetero- geneous multi-agent workflows because latency and epis-"
+    },
+    {
+      "section": "481",
+      "heading": "PDF p. 7: 3. Token-Bucket Priority Dissent Boosting (4d4e8b71211f528d:p7:481:d7f0731f1dd9)",
+      "pdf_page": 7,
+      "printed_page": "not detected; PDF p. 7",
+      "summary": "temic accuracy covary positively (Cov(T i,1−ε i)>0),"
+    },
+    {
+      "section": "482",
+      "heading": "PDF p. 7: 3. Token-Bucket Priority Dissent Boosting (4d4e8b71211f528d:p7:482:2f7e172e2194)",
+      "pdf_page": 7,
+      "printed_page": "not detected; PDF p. 7",
+      "summary": "creating an order-statistic phase transition belowφ crit(θ)"
+    },
+    {
+      "section": "483",
+      "heading": "PDF p. 7: 3. Token-Bucket Priority Dissent Boosting (4d4e8b71211f528d:p7:483:0fce52bc6cf5)",
+      "pdf_page": 7,
+      "printed_page": "not detected; PDF p. 7",
+      "summary": "for|C| ≥2options that compounds across multi-"
+    },
+    {
+      "section": "484",
+      "heading": "PDF p. 7: 3. Token-Bucket Priority Dissent Boosting (4d4e8b71211f528d:p7:484:ace11654d3cf)",
+      "pdf_page": 7,
+      "printed_page": "not detected; PDF p. 7",
+      "summary": "stage DAGs. QUORUMGUARDintegrates pre-commitment se- mantic entropy verification, provenance-DAG quorum gov- ernance (N eff), and token-bucket decode priority dis- sent boosting. Across Apple M5 Pro MPS evaluations on QUORUMBENCH-50 (Qwen2.5-3B/7B/14B-Coder), cross-familySmolLM2-1.7B+Granite-3.1-8B, and CRUXEVAL-50, QUORUMGUARDmatches synchronous genealogy-weighted accuracy (+30.0–46.6points over fast quorums) while cuttingP95latency by3.14×–3.67×(2.14×– 2.28×hardware-only) and compressing live concurrent MPS server straggler waits by11.74×. CODE ANDDATAAVAILABILITY Code, scheduler modules, and QUORUMBENCH-"
+    },
+    {
+      "section": "485",
+      "heading": "PDF p. 7: 3. Token-Bucket Priority Dissent Boosting (4d4e8b71211f528d:p7:485:87e1ad9d5641)",
+      "pdf_page": 7,
+      "printed_page": "not detected; PDF p. 7",
+      "summary": "50 v1.0 [16] are under Apache 2.0 at https:"
+    },
+    {
+      "section": "486",
+      "heading": "PDF p. 7: 3. Token-Bucket Priority Dissent Boosting (4d4e8b71211f528d:p7:486:b2ccb6cc9ca6)",
+      "pdf_page": 7,
+      "printed_page": "not detected; PDF p. 7",
+      "summary": "//github.com/batistado/quorumguard and https: //huggingface.co/datasets/batistado/QuorumBench (with interactive explorer at https://huggingface.co/spaces/ batistado/QuorumGuard-Explorer and model package at https://huggingface.co/batistado/QuorumGuard)."
+    }
+  ]
+}

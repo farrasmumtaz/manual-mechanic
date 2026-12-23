@@ -1,0 +1,913 @@
+{
+  "slug": "paper_bfce022e7fde0d94ceec",
+  "title": "How Does Generative AI Improve Scientific Research Design? Mechanisms of Human-AI Collaboration",
+  "scope": "general",
+  "manufacturer": "Not applicable: scientific research, not manufacturer documentation",
+  "publisher": "Not established",
+  "source_host": "doi.org (resolver; original download host not established)",
+  "document_number": "sha256:563a5931b62cf22b84120c1917416308f9d48da6d4f2f1facf4d6f923cdd7277",
+  "revision": "Not stated: source identified by DOI or SHA-256",
+  "url": "https://manualmechanic.invalid/local-source/563a5931b62cf22b84120c1917416308f9d48da6d4f2f1facf4d6f923cdd7277",
+  "source_sha256": "563a5931b62cf22b84120c1917416308f9d48da6d4f2f1facf4d6f923cdd7277",
+  "rights_status": "local_research_unverified",
+  "applicability": [],
+  "bibliography": {
+    "doi": "",
+    "source_id": "sha256:563a5931b62cf22b84120c1917416308f9d48da6d4f2f1facf4d6f923cdd7277",
+    "title": "How Does Generative AI Improve Scientific Research Design? Mechanisms of Human-AI Collaboration",
+    "authors": [
+      "Lijie Zhou",
+      "Junyu Ji",
+      "Peiran Wang",
+      "Xiaoting Xu",
+      "Jiang Li"
+    ],
+    "year": 2026,
+    "publisher": "Not established",
+    "venue": "arXiv",
+    "license": "Not evaluated: local research policy",
+    "registry_endpoint": "",
+    "verified_at": "2026-12-22T07:49:06.418144+00:00",
+    "acceptance_policy": "local_research",
+    "verification_scope": "Audit core metadata matched to local PDF; license and registry not evaluated"
+  },
+  "content_type": "local_research_source_text",
+  "modification_notice": "Front matter, reference section and trailing matter, repeated margins and extraction noise removed; whitespace/Unicode normalized; page-bounded chunks. Not technical approval.",
+  "sections": [
+    {
+      "section": "1",
+      "heading": "PDF p. 1: Abstract (563a5931b62cf22b:p1:1:bf62783eec8e)",
+      "pdf_page": 1,
+      "printed_page": "not detected; PDF p. 1",
+      "summary": "Abstract Although generative artificial intelligence (AI) is increasingly used in scientific research, how it improves research design remains insufficiently understood. This mixed -methods study involved 30 researchers and blinded evaluations by 25 domain experts. Evaluations of 29 paired proposals revealed a significant preference for AI-assisted designs. Drawing on research proposals, human-AI interaction records, interviews, and expert comments, we develop an empirically grounded framework distinguishing represen tational improvement through articulation from substantive improvement through exploration and refinement. Exploratory comparisons show that senior researchers and participants who disclosed their existing designs to AI received greater overall preference advantages than their respective comparison groups. The career-stage difference was particularly evident for data sources. The disclosure association with overall preference was sensitive to statistical adjustment and permutation testing. These findings advance a process-oriented account of human-AI complementarity by distinguishing knowledge possession, disclosure, and integration. Research organizations should support differentiated collaboration strategies, strengthen researchers’ evaluation and integration capabilities, and distinguish presentation improvements from substantive contributions. Keywords: generative artificial intelligence; research design; Human -AI collaboration;"
+    },
+    {
+      "section": "2",
+      "heading": "PDF p. 1: Abstract (563a5931b62cf22b:p1:2:2db0fc33f652)",
+      "pdf_page": 1,
+      "printed_page": "not detected; PDF p. 1",
+      "summary": "information behavior; scientific knowledge production Supplementary Materials I–VII are not included in this preprint."
+    },
+    {
+      "section": "3",
+      "heading": "PDF p. 2: 1. Introduction (563a5931b62cf22b:p2:3:689a3fee0bb5)",
+      "pdf_page": 2,
+      "printed_page": "not detected; PDF p. 2",
+      "summary": "1. Introduction Artificial intelligence (AI) has transformed scientific tasks such as data processing, pattern recognition, prediction, and experimentation (Wang et al., 2023). Generative AI, particularly large language models (LLMs), extends this role to literature inter pretation, research gap identification, hypothesis generation, and research planning (Boiko et al., 2023; Krenn et al., 2022; Messeri & Crockett, 2024). Can AI help researchers develop better research designs, rather than merely conduct research more efficiently? Scientific reasoning involves exploring hypotheses and experimental possibilities (Klahr & Dunbar, 1988). Research design connects questions, theory, data, measurement, and methods; its quality depends on originality, coherence, validity, and feasibility ( Creswell & Creswell, 2023). Generative AI may extend researchers’ limited knowledge and cognitive resources by suggesting alternative perspectives and methods (Baek et al., 2025). LLMs can support research planning (J. Huang et al., 2025), generate ideas rated favorably for novelty (Si et al., 2025), and assist scientific investigation (Baek et al., 2025; Gottweis et al., 2026; Lu et al., 2026). Yet ideation advantages may diminish during implementation (Si et al., 2026), and AI may create illusions of understanding (Messeri & Crockett, 2024). Its scientific value therefore also depends on researchers’ evaluation and integration of generated information."
+    },
+    {
+      "section": "4",
+      "heading": "PDF p. 2: 1. Introduction (563a5931b62cf22b:p2:4:d2fdfc27a357)",
+      "pdf_page": 2,
+      "printed_page": "not detected; PDF p. 2",
+      "summary": "Human-AI complementarity combines contextual human judgment with AI capabilities (Jarrahi, 2018; Raisch & Krakowski, 2021), but superior outcomes are not guaranteed (Vaccaro et al., 2024). Benefits vary across creative stages and strategies (Hou et al., 2025; S. Huang et al., 2026; Komura & Yamada, 2026), and individual creativity may increase at the expense of collective diversity (Doshi & Hauser, 2024). Two gaps remain. First, evidence on AI-generated ideas and creative performance tells us little about researcher-led design improvement, which requires reconciling novelty with theoretical coherence, methodological validity, and feasibility. Second, despite research on collaboration strategies (Komura & Yamada, 2026), the mechanisms of design improvement remain unclear. Favorable evaluations may reflect clearer expression, new possibilities, or improvements to existing designs. Understanding t hese"
+    },
+    {
+      "section": "5",
+      "heading": "PDF p. 3: 1. Introduction (563a5931b62cf22b:p3:5:87f3ecb550d7)",
+      "pdf_page": 3,
+      "printed_page": "not detected; PDF p. 3",
+      "summary": "mechanisms requires tracing information exchange, evaluation, and integration. Whether evaluated improvements vary by career stage and design disclosure also remains unclear. Against this background, this study addresses the following research question: Do researchers develop better research designs when collaborating with generative AI than when working independently, and if so, through what mechanisms and under what conditions do these improvements emerge? We studied 30 research-active scholars working on three scientometric topics. Twenty -five experts blindly evaluated 29 paired unaided and AI-assisted proposals. Qualitative analysis of proposals, interactions, interviews, and expert comments informed a fra mework of collaborative improvement. Exploratory subgroup comparisons then examined whether preference advantages varied by career stage and design disclosure. This study distinguishes potential human -AI complementarity from its realization through information behavior. It identifies three collaborative mechanisms and examines how researchers’ existing knowledge and its disclosure relate to evaluated outcomes, positioning information provision, evaluati on, and integration as central to AI -mediated knowledge production."
+    },
+    {
+      "section": "6",
+      "heading": "PDF p. 3: 2. Literature Review and Theoretical Background (563a5931b62cf22b:p3:6:59b5e1205d9f)",
+      "pdf_page": 3,
+      "printed_page": "not detected; PDF p. 3",
+      "summary": "2. Literature Review and Theoretical Background"
+    },
+    {
+      "section": "7",
+      "heading": "PDF p. 3: 2.1 Human-AI Complementarity (563a5931b62cf22b:p3:7:3615df077aa4)",
+      "pdf_page": 3,
+      "printed_page": "not detected; PDF p. 3",
+      "summary": "2.1 Human-AI Complementarity Human-AI complementarity provides a theoretical perspective for understanding the potential benefits of combining human and machine capabilities. Jarrahi (2018) conceptualizes Human- AI symbiosis as the combination of computational processing and human contextual judgment in decision-making under uncertainty. Raisch and Krakowski (2021) extend this perspective by emphasizing the interdependence of automation and augmentation, suggesting that the value of AI depends on how human and machine activities are organized within work processes. An important distinction is between potential and realized complementarity. Vaccaro et al. (2024) distinguish human augmentation, whereby Human -AI combinations outperform humans working independently, from Human-AI synergy, whereby collaboration outperforms"
+    },
+    {
+      "section": "8",
+      "heading": "PDF p. 4: 2.1 Human-AI Complementarity (563a5931b62cf22b:p4:8:afdf38a5c153)",
+      "pdf_page": 4,
+      "printed_page": "not detected; PDF p. 4",
+      "summary": "both humans and AI working independently. Their meta -analysis demonstrates that augmentation does not necessarily entail synergy and that collaborative benefits vary across task types. This distinction is particularly relevant to the present study, which examines whether AI can augment researchers’ existing capabilities rather than whether Human-AI collaboration outperforms AI itself. Complementarity involves trade-offs: individual creativity may rise while collective diversity declines (Doshi & Hauser, 2024), and AI-assisted conceptual design can expand alternatives without eliminating human evaluation (S. Liu et al., 2026). Aggregate performance measures therefore offer an incomplete account. Realizing complementarity requires researchers to assess generated information against domain requirements and integrate it into coherent designs."
+    },
+    {
+      "section": "9",
+      "heading": "PDF p. 4: 2.2 Generative AI in Scientific Ideation and Research Design (563a5931b62cf22b:p4:9:e3ee416dd41b)",
+      "pdf_page": 4,
+      "printed_page": "not detected; PDF p. 4",
+      "summary": "2.2 Generative AI in Scientific Ideation and Research Design Studies of AI-assisted science evaluate three distinct outcomes: ideas, research plans, and implementation. Si et al. (2025) compare expert evaluations of human- and AI-generated ideas, while Kumar et al. (2025) and Ruan et al. (2026) examine LLMs’ capacity to generate novel and diverse possibilities. These studies assess generative capabilities rather than researchers’ integration of suggestions. Research planning introduces additional requirements concerning the relationships among research objectives, methods, and implementation procedures. ResearchAgent (Baek et al., 2025) and Idea2Plan (J. Huang et al., 2025) investigate how LLMs can develop scientific ideas into more structured proposals. More autonomous systems extend this approach by integrating scientific planning with experimentation and evaluation (Ghareeb et al., 2026; Gottweis et al., 2026; Lu et al., 2026). However, their performance remains closely associated with the technological environments, tools, and scientific tasks in which they operate (Arlt et al., 2026; Mandal et al., 2025). Idea quality, proposal quality, and implemented scientific value are not interchangeable (Si et al., 2026). Scientific discovery likewise differs from scientific understanding (Krenn et al.,"
+    },
+    {
+      "section": "10",
+      "heading": "PDF p. 5: 2.2 Generative AI in Scientific Ideation and Research Design (563a5931b62cf22b:p5:10:0a025d5d5957)",
+      "pdf_page": 5,
+      "printed_page": "not detected; PDF p. 5",
+      "summary": "2022). Less attention has been paid to how researchers incorporate AI contributions into their design decisions. This requires examining proposal changes alongside interactions."
+    },
+    {
+      "section": "11",
+      "heading": "PDF p. 5: 2.3 Collaborative Processes in Human-AI Interaction (563a5931b62cf22b:p5:11:6a9bd5417985)",
+      "pdf_page": 5,
+      "printed_page": "not detected; PDF p. 5",
+      "summary": "2.3 Collaborative Processes in Human-AI Interaction A process-oriented understanding of human -AI complementarity requires examining how collaborative activities are organized. March’s (1991) distinction between exploration and exploitation provides a useful theoretical lens. Exploration involves searching f or unfamiliar possibilities and experimenting with alternatives, whereas exploitation emphasizes developing and applying existing knowledge. In human-AI collaboration, this distinction draws attention to whether interactions expand the space of potential solutions or develop possibilities already under consideration. Recent experimental studies have begun to investigate these collaborative activities more directly. Komura and Yamada (2026) compare AI strategies focused on exploring new ideas and deepening existing ideas, demonstrating that different strategies can elicit different levels of human trust and adoption. S. Huang et al. (2026) examine human -AI collaboration across creative stages and identify distinct cognitive mechanisms associated with idea novelty and usefulness. Hou et al. (2025) further demonstrate that the role of generative AI can differ between ideation and implementation, with benefits and constraints varying according to the stage of creative work and human expertise. Unlike experiments assigning AI strategies or assistance at predefined stages, researcher -led"
+    },
+    {
+      "section": "12",
+      "heading": "PDF p. 5: 2.3 Collaborative Processes in Human-AI Interaction (563a5931b62cf22b:p5:12:480169f65a7d)",
+      "pdf_page": 5,
+      "printed_page": "not detected; PDF p. 5",
+      "summary": "collaboration allows researchers to determine what information to disclose, which suggestions to pursue, and when to redirect interaction. From an information science perspective, these decisions concern the organization of information exchange between humans and AI. The information researchers provide establishes a context for AI -generated responses, while those responses may influence researchers’ subsequent information needs, judgments, and decisions. Human-AI collaboration can therefore be understood as a reciprocal process in which information provision, generation, evaluation, and integration continuously shape one another. This process is particularly consequential in scientific research design because AI-generated suggestions must be assessed against theoretical, methodological, and practical requirements. Researchers’ domain expertise enables them to identify inappropriate measures, inaccessible data, or unjustified"
+    },
+    {
+      "section": "13",
+      "heading": "PDF p. 6: 2.3 Collaborative Processes in Human-AI Interaction (563a5931b62cf22b:p6:13:669a97fbcfa7)",
+      "pdf_page": 6,
+      "printed_page": "not detected; PDF p. 6",
+      "summary": "methodological choices. However, evaluating unfamiliar suggestions also introduces cognitive and verification costs. Expanded access to research possibilities does not necessarily translate into broader or more defensible scientific inquiry (Doshi & Hauser, 2024; Hao et al., 2026). Thus, realizing complementarity depends on information exchange and integration, motivating our exploration of career stage and design disclosure as potential conditions associated with evaluated benefits."
+    },
+    {
+      "section": "14",
+      "heading": "PDF p. 6: 3. Methodology (563a5931b62cf22b:p6:14:962eaadcf88f)",
+      "pdf_page": 6,
+      "printed_page": "not detected; PDF p. 6",
+      "summary": "3. Methodology"
+    },
+    {
+      "section": "15",
+      "heading": "PDF p. 6: 3.1 Research Design (563a5931b62cf22b:p6:15:1f7bad94f542)",
+      "pdf_page": 6,
+      "printed_page": "not detected; PDF p. 6",
+      "summary": "3.1 Research Design We used a mixed -methods design to examine evaluated improvements, collaborative mechanisms, and their associated conditions. In a fixed-order within-subjects experiment, participants improved the same source study independently (Human) and with AI (Human + AI), reducing variation in researcher and task characteristics. The unaided condition preceded the AI-assisted condition, ensuring that the baseline proposal was developed without exposure to AI -generated suggestions during the experimental task. Reversing the sequence could introduce carryover effects because research ers might retain ideas or methodological suggestions obtained from AI. However, the fixed sequence also introduces potential order, learning, and additional engagement effects. Consequently, the comparison examines differences between unaided and AI -assisted proposals under the implemented conditions rather than isolating the causal effect of AI assistance."
+    },
+    {
+      "section": "16",
+      "heading": "PDF p. 6: 3.1 Research Design (563a5931b62cf22b:p6:16:df5d9e5171db)",
+      "pdf_page": 6,
+      "printed_page": "not detected; PDF p. 6",
+      "summary": "The study integrates two complementary analytical components , as shown in Figure 1. The"
+    },
+    {
+      "section": "17",
+      "heading": "PDF p. 6: 3.1 Research Design (563a5931b62cf22b:p6:17:a65100584f76)",
+      "pdf_page": 6,
+      "printed_page": "not detected; PDF p. 6",
+      "summary": "quantitative component employs blinded expert evaluations to determine whether AI-assisted research designs receive more favorable assessments than unaided designs. The qualitative component examines research proposals, human-AI interaction records, participant interviews, and expert comments to investigate how improvements emerge during collaboration. Integrating these two forms of evidence provides the empirical foundation for developing a framework of AI -assisted research design improvement. After framework development,"
+    },
+    {
+      "section": "18",
+      "heading": "PDF p. 7: 3.1 Research Design (563a5931b62cf22b:p7:18:2c1344712688)",
+      "pdf_page": 7,
+      "printed_page": "not detected; PDF p. 7",
+      "summary": "exploratory subgroup comparisons link the expert evaluations to participants’ academic career stage and design-disclosure behavior."
+    },
+    {
+      "section": "19",
+      "heading": "PDF p. 7: 3.1 Research Design (563a5931b62cf22b:p7:19:9a62c8c44122)",
+      "pdf_page": 7,
+      "printed_page": "not detected; PDF p. 7",
+      "summary": "Figure 1. Overview of the research design and analytical procedure."
+    },
+    {
+      "section": "20",
+      "heading": "PDF p. 7: 3.2 Participants and Research Tasks (563a5931b62cf22b:p7:20:398ad5fbb1b5)",
+      "pdf_page": 7,
+      "printed_page": "not detected; PDF p. 7",
+      "summary": "3.2 Participants and Research Tasks We recruited 30 research -active scholars through purposive sampling within academic networks in scientometrics, information science, and management science. Among the 29 participants with complete proposal pairs, the academic ranks included doctoral students (11), postdoctoral researchers (1), lecturers/assistant professors (10), associate professors (4), and full professors (3) or researchers of equivalent rank. All participants had published peer - reviewed empirical research and possessed relevant experien ce in research design and quantitative studies of science."
+    },
+    {
+      "section": "21",
+      "heading": "PDF p. 8: 3.2 Participants and Research Tasks (563a5931b62cf22b:p8:21:4970e10c971b)",
+      "pdf_page": 8,
+      "printed_page": "not detected; PDF p. 8",
+      "summary": "Participants improved existing published research designs rather than generating ideas from scratch, allowing comparisons of alternatives addressing the same scientific problem. Three papers published in Scientometrics were selected from Web of Science. The search results were ordered by date, and the papers were selected using randomly generated numbers corresponding to their positions in the results list. The selected papers (Supplementary Material I) covered the following research topics: ⚫ P1: Disruptive technologies using multi-source data (X. Liu et al., 2022). ⚫ P2: Scientific collaboration (Koopmann et al., 2021). ⚫ P3: Multi-authorship (Kuperman & Sokol, 2024). Participants selected one of the three papers based on their research interests and prior experience. Each received the original paper and a summary of its research design and was instructed to identify limitations and propose improvements. The task addres sed five dimensions: research type, research subjects, data sources, research tools or methods, and innovation and contribution."
+    },
+    {
+      "section": "22",
+      "heading": "PDF p. 8: 3.3 Experimental Procedure and Data Collection (563a5931b62cf22b:p8:22:713133134bea)",
+      "pdf_page": 8,
+      "printed_page": "not detected; PDF p. 8",
+      "summary": "3.3 Experimental Procedure and Data Collection All experimental sessions were conducted individually via Tencent Meeting under real -time supervision. Each session consisted of two research design conditions followed by a semi - structured interview. Human condition. Participants independently developed an improved research design for the assigned paper. They were permitted to consult conventional search engines but were prohibited from using LLMs or browser tools with automated writing or summarization functions. Pa rticipants documented their proposed improvements using a standardized template covering the five research design dimensions (Supplementary Material II). The resulting proposal served as the unaided baseline. Human + AI condition. After completing the unaided proposal, participants collaborated with generative AI to develop an improved research design for the same source study. They could select DeepSeek (https://www.deepseek.com), Doubao (https://www.doubao.com/chat/), or Kimi (h ttps://www.kimi.com) according to their preferences and previous experience."
+    },
+    {
+      "section": "23",
+      "heading": "PDF p. 9: 3.3 Experimental Procedure and Data Collection (563a5931b62cf22b:p9:23:c5f5851cfc64)",
+      "pdf_page": 9,
+      "printed_page": "not detected; PDF p. 9",
+      "summary": "Allowing participants to use familiar AI systems was consistent with the study's focus on researcher-led collaboration rather than comparisons of individual models. Participants retained control over the collaborative process, including how they formulated prompts, what information they provided, how they evaluated AI-generated suggestions, and which suggestions they incorporated into their final designs. They could r evise their initial proposal or develop an alternative design. Final proposals were recorded using the same template as in the Human condition, and human-AI interaction records were collected. To accommodate participants' individual research workflows, no rigid time limits were imposed on either condition. Participants could take an optional 15-minute break between the two conditions. Active task completion time across the two conditions ranged from 40 to 120 minutes. Although this flexibility supported a more natural research design process, it also limited control over differences in time investment between conditions. Post-task interviews. Following the experimental tasks, participants completed a semi - structured interview lasting approximately 20 -30 minutes. The interviews captured participants' experiences of human-AI collaboration, their perceptions of AI contributions, their evaluation and verification strategies, and the difficulties encountered when incorporating AI- generated information into their research designs."
+    },
+    {
+      "section": "24",
+      "heading": "PDF p. 9: 3.3 Experimental Procedure and Data Collection (563a5931b62cf22b:p9:24:f2bcec2397e6)",
+      "pdf_page": 9,
+      "printed_page": "not detected; PDF p. 9",
+      "summary": "One participant had discussed the assigned task with AI before the unaided condition and therefore completed only the AI-assisted condition. The remaining 29 participants completed both conditions. In total, we obtained 59 research proposals, comprising 29 unaided proposals and 30 AI-assisted proposals. The quantitative comparison used the 29 complete proposal pairs, while the qualitative analysis drew on the available materials from all 30 participants. Participants were informed of the study objectives, procedures, voluntary nature of participation, and right to withdraw. Electronic informed consent was obtained, and all research proposals, interaction records, and interview transcripts were de -identified. The research procedures adhered to institutional ethical guidelines and the principles of the Declaration of Helsinki (Ethical approval is provided in Supplementary Material VI). Blinded Expert Evaluation. Twenty-five scientometrics experts evaluated the 29 complete Human and Human + AI proposal pairs."
+    },
+    {
+      "section": "25",
+      "heading": "PDF p. 10: 3.3 Experimental Procedure and Data Collection (563a5931b62cf22b:p10:25:c846d9790bc0)",
+      "pdf_page": 10,
+      "printed_page": "not detected; PDF p. 10",
+      "summary": "A dedicated online evaluation platform (https://research-review.cn/?entry=1, the webpage was"
+    },
+    {
+      "section": "26",
+      "heading": "PDF p. 10: 3.3 Experimental Procedure and Data Collection (563a5931b62cf22b:p10:26:5b4bf92c9dfd)",
+      "pdf_page": 10,
+      "printed_page": "not detected; PDF p. 10",
+      "summary": "closed after the completion of the online evaluation) presented the two proposals in each pair alongside the original study. Participant and condition identifiers were removed, and the presentation order of the two proposals was randomized. Each pair was independently evaluated by at least three experts, who submitted their judgments without access to other experts' evaluations. Experts assessed which proposal offered a better improvement over the original research design, both overall and across five dimensions: ⚫ Research type ⚫ Research subjects ⚫ Data sources ⚫ Research tools or methods ⚫ Innovation and contribution For each evaluation item, experts selected the proposal that provided the better improvement or indicated a tie. When neither proposal included an improvement in a particular dimension, experts could leave the corresponding item blank. Experts also provide d written comments explaining their judgments and identifying strengths, limitations, or implementation concerns. These comments supplemented the quantitative evaluations and provided an additional source of qualitative evidence concerning the nature and s cientific value of the proposed improvements (Supplementary Material IV). Quantitative Analysis. The quantitative analysis examined whether AI -assisted research designs received more favorable expert evaluations than unaided designs. For each evaluation item, expert judgments favoring the AI-assisted proposal were coded as 1, those favoring the"
+    },
+    {
+      "section": "27",
+      "heading": "PDF p. 10: 3.3 Experimental Procedure and Data Collection (563a5931b62cf22b:p10:27:292be1a1000c)",
+      "pdf_page": 10,
+      "printed_page": "not detected; PDF p. 10",
+      "summary": "unaided proposal as −1, and ties as 0. Blank evaluations were treated as missing rather than as ties. Valid judgments were first averaged within each proposal pair. The resulting pair -level scores were then averaged across proposal pairs, giving each pair equa l weight regardless of the number of expert judgments it received. A positive mean preference score indicates that experts generally favored AI -assisted proposals, whereas a negative score indicates a preference for unaided proposals. To account for dependencies arising from repeated evaluations of proposal pairs and repeated judgments by individual experts, we used two -way cluster-robust standard errors at the proposal-pair and expert levels. We report mean preference scores with 95% c onfidence"
+    },
+    {
+      "section": "28",
+      "heading": "PDF p. 11: 3.3 Experimental Procedure and Data Collection (563a5931b62cf22b:p11:28:dc1c026688d8)",
+      "pdf_page": 11,
+      "printed_page": "not detected; PDF p. 11",
+      "summary": "intervals and conduct two-sided tests against zero. The p values for the five dimension-specific tests were adjusted using the Holm procedure to account for multiple comparisons. The primary analysis tests preference advantages, not differences between dimensions or causal contributions of AI, order, and additional engagement. Supplementary Material III reports an LLM-based robustness evaluation. Qualitative Analysis and Framework Development. Four complementary sources were integrated to examine how AI contributed to design changes: ⚫ Research proposals, which documented the changes in the proposed research designs. ⚫ Human-AI interaction records, which captured the generation, evaluation, and development of suggestions. ⚫ Participant interviews, which provided insights into researchers' intentions, decisions, and experiences. ⚫ Expert comments, which offered independent assessments of the proposed improvements and their limitations. The analysis proceeded through three stages. Stage 1: Coding and categorization. Two researchers (Zhou and Ji) first manually coded the"
+    },
+    {
+      "section": "29",
+      "heading": "PDF p. 11: 3.3 Experimental Procedure and Data Collection (563a5931b62cf22b:p11:29:dab088d1f5ac)",
+      "pdf_page": 11,
+      "printed_page": "not detected; PDF p. 11",
+      "summary": "process materials of four participants (11, 14, 21, and 33) to create an initial coding manual."
+    },
+    {
+      "section": "30",
+      "heading": "PDF p. 11: 3.3 Experimental Procedure and Data Collection (563a5931b62cf22b:p11:30:efa6fe5e22cc)",
+      "pdf_page": 11,
+      "printed_page": "not detected; PDF p. 11",
+      "summary": "The process materials for each participant included unaided and AI-assisted proposals, human- AI interaction records, post-task interviews, and corresponding expert comments. Research proposals were compared across the five research design dimensions described above to identify and code changes between the unaided and AI -assisted proposals. AI suggestion adoption was examined alongside suggestions in the interaction records and participants’ requests. Each complete participant question and AI response served as a coding unit for identifying questioning strategies and AI contribution functions, respectively, with interaction rounds and surrounding context informing interpretation. Interview materials were divided into meaning-based units: continuous passages addressing the same central idea were retained as one unit, and a new unit began when the discussion shifted to a distinct idea that could be understood separately (DeCuir-Gunby et al., 2011). Each expert’s complete comment on a"
+    },
+    {
+      "section": "31",
+      "heading": "PDF p. 12: 3.3 Experimental Procedure and Data Collection (563a5931b62cf22b:p12:31:8e2650ac0053)",
+      "pdf_page": 12,
+      "printed_page": "not detected; PDF p. 12",
+      "summary": "research design dimension served as a coding unit. Each unit could receive multiple codes within its category, with supporting source excerpts and locations."
+    },
+    {
+      "section": "32",
+      "heading": "PDF p. 12: 3.3 Experimental Procedure and Data Collection (563a5931b62cf22b:p12:32:5c2f69f6dc97)",
+      "pdf_page": 12,
+      "printed_page": "not detected; PDF p. 12",
+      "summary": "A subsequent model-assisted pilot involving five cases (Participants 34, 35, 44, 45, and 49)"
+    },
+    {
+      "section": "33",
+      "heading": "PDF p. 12: 3.3 Experimental Procedure and Data Collection (563a5931b62cf22b:p12:33:db84fabd6021)",
+      "pdf_page": 12,
+      "printed_page": "not detected; PDF p. 12",
+      "summary": "was conducted using the initial coding manual. The researchers revised the manual to clarify code definitions and boundaries and incorporate previously uncovered c ontent. Equivalent initial codes across materials were merged into M codes with shared definitions, applicable to the material types covered by the original codes. The resulting framework comprised six coding categories: proposal modification types, AI suggestion adoption methods, questioning and prompting strategies, AI contribution functions, expert comments, and participant interviews. We used kimi-k3.1pro to assist with material analysis, while deepseekv4.1 -1017 and gpt- 6.1terra provided coding suggestions. The two researchers independently coded all materials using the coding manual, original materials, and model-generated coding suggestions. Cohen’s"
+    },
+    {
+      "section": "34",
+      "heading": "PDF p. 12: 3.3 Experimental Procedure and Data Collection (563a5931b62cf22b:p12:34:2619e44e0e44)",
+      "pdf_page": 12,
+      "printed_page": "not detected; PDF p. 12",
+      "summary": "κ was used to assess agreement between the two sets of coding results across all cases (Cohen,"
+    },
+    {
+      "section": "35",
+      "heading": "PDF p. 12: 3.3 Experimental Procedure and Data Collection (563a5931b62cf22b:p12:35:bbbc6ec2d439)",
+      "pdf_page": 12,
+      "printed_page": "not detected; PDF p. 12",
+      "summary": "1960; Nili et al., 2020). For each code, assignment and non-assignment were recorded as 1 and 0, respectively, on the same eligible coding units for both researchers. For codes applicable to"
+    },
+    {
+      "section": "36",
+      "heading": "PDF p. 12: 3.3 Experimental Procedure and Data Collection (563a5931b62cf22b:p12:36:59abf9817bb9)",
+      "pdf_page": 12,
+      "printed_page": "not detected; PDF p. 12",
+      "summary": "multiple material categories, κ was calculated over the union of their eligible units. Category-"
+    },
+    {
+      "section": "37",
+      "heading": "PDF p. 12: 3.3 Experimental Procedure and Data Collection (563a5931b62cf22b:p12:37:bba9c2f78ae9)",
+      "pdf_page": 12,
+      "printed_page": "not detected; PDF p. 12",
+      "summary": "level means were the arithmetic means of code-level κ values calculated within each material"
+    },
+    {
+      "section": "38",
+      "heading": "PDF p. 12: 3.3 Experimental Procedure and Data Collection (563a5931b62cf22b:p12:38:11a756911674)",
+      "pdf_page": 12,
+      "printed_page": "not detected; PDF p. 12",
+      "summary": "category. The overall mean was calculated across the 82 distinct codes. Category-level mean"
+    },
+    {
+      "section": "39",
+      "heading": "PDF p. 12: 3.3 Experimental Procedure and Data Collection (563a5931b62cf22b:p12:39:85915ac9d1c7)",
+      "pdf_page": 12,
+      "printed_page": "not detected; PDF p. 12",
+      "summary": "Cohen’s κ values ranged from 0.6933 to 0.8926, with an overall mean of 0.8475 (Table 1)."
+    },
+    {
+      "section": "40",
+      "heading": "PDF p. 12: 3.3 Experimental Procedure and Data Collection (563a5931b62cf22b:p12:40:ea276904562e)",
+      "pdf_page": 12,
+      "printed_page": "not detected; PDF p. 12",
+      "summary": "After agreement was calculated, the two researchers discussed the discrepancies and determined the final codes through consensus."
+    },
+    {
+      "section": "41",
+      "heading": "PDF p. 12: 3.3 Experimental Procedure and Data Collection (563a5931b62cf22b:p12:41:e1e6cecbe6dc)",
+      "pdf_page": 12,
+      "printed_page": "not detected; PDF p. 12",
+      "summary": "Table 1. Inter-coder agreement for the revised coding framework"
+    },
+    {
+      "section": "42",
+      "heading": "PDF p. 12: 3.3 Experimental Procedure and Data Collection (563a5931b62cf22b:p12:42:cca5983206b4)",
+      "pdf_page": 12,
+      "printed_page": "not detected; PDF p. 12",
+      "summary": "Coding category Mean κ across codes"
+    },
+    {
+      "section": "43",
+      "heading": "PDF p. 12: 3.3 Experimental Procedure and Data Collection (563a5931b62cf22b:p12:43:13b9ff637e6f)",
+      "pdf_page": 12,
+      "printed_page": "not detected; PDF p. 12",
+      "summary": "C: Proposal modification types 0.7017 A: AI suggestion adoption methods 0.6933 P: Questioning and prompting strategies 0.8926 F: AI contribution functions 0.7894 E: Expert comments 0.8237 U: Interviews 0.8761"
+    },
+    {
+      "section": "44",
+      "heading": "PDF p. 13: 3.3 Experimental Procedure and Data Collection (563a5931b62cf22b:p13:44:44298cf9330b)",
+      "pdf_page": 13,
+      "printed_page": "not detected; PDF p. 13",
+      "summary": "Stage 2: Integration of case-level evidence and triangulation. The coded materials were integrated to identify recurring forms of AI assistance and their relationships with changes in research proposals. Data-source triangulation involved comparing the unaided and AI-assisted proposals with interaction records to examine what changed and, where traceable, how specific suggestions were generated, evaluated, modified, and incorporated. Interviews contextualized researchers’ intentions and decisions, while expert comments provided additional perspectives on the value and limitations of the proposed changes. The analysis considered agreement, complementarity, and differences across sources, distinguishing observable proposal changes from participants’ perceptions and expert evaluations. Stage 3: Framework development. Coding categories, themes, and cases were synthesized into a framework distinguishing observed improvements from the processes through which they emerged. The framework was developed from the qualitative findings rather than imposed as an a priori classification scheme. Existing theories of human -AI complementarity and collaborative search (Jarrahi, 2018; Raisch & Krakowski, 2021; March, 1991) informed the interpretation of the observed processes, while the empirical materials provided the basis for identifying and illustrating the proposed mechanisms. The framework represents an interpretive synthesis of the available qualitative evidence rather"
+    },
+    {
+      "section": "45",
+      "heading": "PDF p. 13: 3.3 Experimental Procedure and Data Collection (563a5931b62cf22b:p13:45:45a79eb12618)",
+      "pdf_page": 13,
+      "printed_page": "not detected; PDF p. 13",
+      "summary": "than a separate episode -level coding exercise. The identified mechanisms are recurring collaborative patterns rather than mutually exclusive participant categor ies or statistically established causal pathways. Their episode -level frequencies and independent contributions are not estimated. Further details of the coding procedure and representative cases are provided in Supplementary Material V. The separate participant-level comparison described below uses design disclosure as an operational grouping variable rather than treating the qualitative mechanisms as mutually exclusive. Following the integration of quantitative and qualitative evidence, we conducted exploratory heterogeneity analyses among the 29 participants with complete proposal pairs. Junior researchers included doctoral students, postdoctoral researchers, lecturers, and assistant"
+    },
+    {
+      "section": "46",
+      "heading": "PDF p. 13: 3.3 Experimental Procedure and Data Collection (563a5931b62cf22b:p13:46:b691fbceaff5)",
+      "pdf_page": 13,
+      "printed_page": "not detected; PDF p. 13",
+      "summary": "professors or equivalent ranks (n = 22); senior researchers included associate and full"
+    },
+    {
+      "section": "47",
+      "heading": "PDF p. 13: 3.3 Experimental Procedure and Data Collection (563a5931b62cf22b:p13:47:6a87ceceaf6a)",
+      "pdf_page": 13,
+      "printed_page": "not detected; PDF p. 13",
+      "summary": "professors or equivalent ranks (n = 7). For the second comparison, participants were assigned"
+    },
+    {
+      "section": "48",
+      "heading": "PDF p. 13: 3.3 Experimental Procedure and Data Collection (563a5931b62cf22b:p13:48:e5f09b560dcd)",
+      "pdf_page": 13,
+      "printed_page": "not detected; PDF p. 13",
+      "summary": "to mutually exclusive groups: refinement (n = 6) if they provided their previously developed"
+    },
+    {
+      "section": "49",
+      "heading": "PDF p. 14: 3.3 Experimental Procedure and Data Collection (563a5931b62cf22b:p14:49:cf01e2b50260)",
+      "pdf_page": 14,
+      "printed_page": "not detected; PDF p. 14",
+      "summary": "research design or substantive components thereof to AI at any point during collaboration, and"
+    },
+    {
+      "section": "50",
+      "heading": "PDF p. 14: 3.3 Experimental Procedure and Data Collection (563a5931b62cf22b:p14:50:9178af1350bb)",
+      "pdf_page": 14,
+      "printed_page": "not detected; PDF p. 14",
+      "summary": "exploration (n = 23) otherwise. Providing the source article, its design summary, or a synthesis"
+    },
+    {
+      "section": "51",
+      "heading": "PDF p. 14: 3.3 Experimental Procedure and Data Collection (563a5931b62cf22b:p14:51:db189dadb119)",
+      "pdf_page": 14,
+      "printed_page": "not detected; PDF p. 14",
+      "summary": "of AI suggestions generated during the ongoing interaction did n ot constitute disclosure. Classification drew on interaction records and unaided proposals, supplemented by interviews when records were unavailable. The disclosure classifications were reassessed by the research team. Articulation was not a grouping variable. Our primary subgroup analysis used weighted linear regression with two-way cluster-robust standard errors at the proposal-pair and expert levels to account for repeated evaluations. Inverse counts of valid judgments within each pair ensured equal participant weights. Finite-sample covariance corrections and t inference with degrees of freedom equal to the smaller cluster count minus one were used. Overall comparisons were tested separately, with Holm correction across the five dimension -specific tests within each grouping. A supplementary joint model included career stage, disclosure, and research topic fixed effects. Participant -level Welch t-tests and permutation tests assessed sensitivity to the inference method (Supplementary Material VII)."
+    },
+    {
+      "section": "52",
+      "heading": "PDF p. 14: 4. Results (563a5931b62cf22b:p14:52:62142059f88d)",
+      "pdf_page": 14,
+      "printed_page": "not detected; PDF p. 14",
+      "summary": "4. Results"
+    },
+    {
+      "section": "53",
+      "heading": "PDF p. 14: 4.1 Expert Evaluation of Research Design Quality (563a5931b62cf22b:p14:53:874ec52798ad)",
+      "pdf_page": 14,
+      "printed_page": "not detected; PDF p. 14",
+      "summary": "4.1 Expert Evaluation of Research Design Quality Twenty-five experts evaluated 29 proposal pairs, each receiving at least three independent"
+    },
+    {
+      "section": "54",
+      "heading": "PDF p. 14: 4.1 Expert Evaluation of Research Design Quality (563a5931b62cf22b:p14:54:ec3d0b2d1a45)",
+      "pdf_page": 14,
+      "printed_page": "not detected; PDF p. 14",
+      "summary": "judgments. As shown in Table 2, across 103 overall judgments, experts expressed a significant"
+    },
+    {
+      "section": "55",
+      "heading": "PDF p. 14: 4.1 Expert Evaluation of Research Design Quality (563a5931b62cf22b:p14:55:a7a0f2158cf7)",
+      "pdf_page": 14,
+      "printed_page": "not detected; PDF p. 14",
+      "summary": "preference for AI-assisted proposals over unaided proposals. The mean preference score was"
+    },
+    {
+      "section": "56",
+      "heading": "PDF p. 14: 4.1 Expert Evaluation of Research Design Quality (563a5931b62cf22b:p14:56:a94a69fd2947)",
+      "pdf_page": 14,
+      "printed_page": "not detected; PDF p. 14",
+      "summary": "0.494 (95% CI [0.258, 0.731], t(24) = 4.31, p<.001), indicating that proposals developed"
+    },
+    {
+      "section": "57",
+      "heading": "PDF p. 14: 4.1 Expert Evaluation of Research Design Quality (563a5931b62cf22b:p14:57:170970e95861)",
+      "pdf_page": 14,
+      "printed_page": "not detected; PDF p. 14",
+      "summary": "through human-AI collaboration were generally judged to offer better improvements to the original research designs. Also, experts favored AI-assisted proposals across all five research design dimensions. Mean preference scores were highest for research type (0.442) and innovation and contribution (0.429), followed by data sources (0.398), research tools or methods (0.383), and research subjects (0.349). All five preference scores remained statistically significant after adjustment for multiple comparisons."
+    },
+    {
+      "section": "58",
+      "heading": "PDF p. 15: 4.1 Expert Evaluation of Research Design Quality (563a5931b62cf22b:p15:58:ef6d675c74a3)",
+      "pdf_page": 15,
+      "printed_page": "not detected; PDF p. 15",
+      "summary": "Table 2. Blinded expert comparison of unaided and AI-assisted research proposals"
+    },
+    {
+      "section": "59",
+      "heading": "PDF p. 15: 4.1 Expert Evaluation of Research Design Quality (563a5931b62cf22b:p15:59:f85845734087)",
+      "pdf_page": 15,
+      "printed_page": "not detected; PDF p. 15",
+      "summary": "Evaluation item Proposal pairs Valid judgments Mean preference score 95% CI t (df) p value"
+    },
+    {
+      "section": "60",
+      "heading": "PDF p. 15: 4.1 Expert Evaluation of Research Design Quality (563a5931b62cf22b:p15:60:cf9f8bf2c15a)",
+      "pdf_page": 15,
+      "printed_page": "not detected; PDF p. 15",
+      "summary": "Overall evaluation 29 103 0.494 [0.258, 0.731] 4.31 (24) < .001"
+    },
+    {
+      "section": "61",
+      "heading": "PDF p. 15: 4.1 Expert Evaluation of Research Design Quality (563a5931b62cf22b:p15:61:a2613bd5b734)",
+      "pdf_page": 15,
+      "printed_page": "not detected; PDF p. 15",
+      "summary": "Research type 23 79 0.442 [0.192, 0.692] 3.66 (22) .0055"
+    },
+    {
+      "section": "62",
+      "heading": "PDF p. 15: 4.1 Expert Evaluation of Research Design Quality (563a5931b62cf22b:p15:62:8a6f5d8bd9d3)",
+      "pdf_page": 15,
+      "printed_page": "not detected; PDF p. 15",
+      "summary": "Research subjects 26 90 0.349 [0.088, 0.609] 2.76 (24) .0108"
+    },
+    {
+      "section": "63",
+      "heading": "PDF p. 15: 4.1 Expert Evaluation of Research Design Quality (563a5931b62cf22b:p15:63:a1dd5e432eb0)",
+      "pdf_page": 15,
+      "printed_page": "not detected; PDF p. 15",
+      "summary": "Data sources 28 98 0.398 [0.154, 0.641] 3.37 (24) .0077"
+    },
+    {
+      "section": "64",
+      "heading": "PDF p. 15: 4.1 Expert Evaluation of Research Design Quality (563a5931b62cf22b:p15:64:a5e21abe4283)",
+      "pdf_page": 15,
+      "printed_page": "not detected; PDF p. 15",
+      "summary": "Research tools or methods"
+    },
+    {
+      "section": "65",
+      "heading": "PDF p. 15: 4.1 Expert Evaluation of Research Design Quality (563a5931b62cf22b:p15:65:2b2b073ced9e)",
+      "pdf_page": 15,
+      "printed_page": "not detected; PDF p. 15",
+      "summary": "29 103 0.383 [0.145, 0.621] 3.32 (24) .0077"
+    },
+    {
+      "section": "66",
+      "heading": "PDF p. 15: 4.1 Expert Evaluation of Research Design Quality (563a5931b62cf22b:p15:66:ff20c1e5f68a)",
+      "pdf_page": 15,
+      "printed_page": "not detected; PDF p. 15",
+      "summary": "Innovation and contribution"
+    },
+    {
+      "section": "67",
+      "heading": "PDF p. 15: 4.1 Expert Evaluation of Research Design Quality (563a5931b62cf22b:p15:67:e64bc405f789)",
+      "pdf_page": 15,
+      "printed_page": "not detected; PDF p. 15",
+      "summary": "28 100 0.429 [0.203, 0.654] 3.93 (24) .0032"
+    },
+    {
+      "section": "68",
+      "heading": "PDF p. 15: 4.1 Expert Evaluation of Research Design Quality (563a5931b62cf22b:p15:68:216ab65ada8f)",
+      "pdf_page": 15,
+      "printed_page": "not detected; PDF p. 15",
+      "summary": "Note. Forty-five dimension-level judgments were left blank because neither proposal included an improvement in the corresponding dimension. Blank judgments were treated as missing, whereas explicit ties were coded as 0. Standard errors were two-way clustered by proposal pair and expert. The p values for the five dimension-specific tests were adjusted using the Holm procedure. Although the preference scores varied descriptively across dimensions, the dimension-specific tests establish preferences relative to zero rather than statistically significant differences between dimensions. Descriptive comparisons across the three research topics also consistently favored AI-assisted"
+    },
+    {
+      "section": "69",
+      "heading": "PDF p. 15: 4.1 Expert Evaluation of Research Design Quality (563a5931b62cf22b:p15:69:3609639abf44)",
+      "pdf_page": 15,
+      "printed_page": "not detected; PDF p. 15",
+      "summary": "proposals, with mean overall preference scores of 0.278, 0.667, and 0.500 for Topics 1, 2, and"
+    },
+    {
+      "section": "70",
+      "heading": "PDF p. 15: 4.1 Expert Evaluation of Research Design Quality (563a5931b62cf22b:p15:70:9e1ccfd50d44)",
+      "pdf_page": 15,
+      "printed_page": "not detected; PDF p. 15",
+      "summary": "3, respectively. Additional topic-level results are presented in Supplementary Material IV. The quantitative results establish a preference advantage, but not whether it reflects representational or substantive changes. We therefore examine the qualitative evidence."
+    },
+    {
+      "section": "71",
+      "heading": "PDF p. 15: 4.2 AI Support Functions in Research Design (563a5931b62cf22b:p15:71:30b5c0ecdeb3)",
+      "pdf_page": 15,
+      "printed_page": "not detected; PDF p. 15",
+      "summary": "4.2 AI Support Functions in Research Design Analysis of human -AI interaction records, research proposals, participant interviews, and expert comments identified six recurring functions through which AI supported research design"
+    },
+    {
+      "section": "72",
+      "heading": "PDF p. 15: 4.2 AI Support Functions in Research Design (563a5931b62cf22b:p15:72:73315ca30b28)",
+      "pdf_page": 15,
+      "printed_page": "not detected; PDF p. 15",
+      "summary": "activities, as shown in Table 3."
+    },
+    {
+      "section": "73",
+      "heading": "PDF p. 16: 4.2 AI Support Functions in Research Design (563a5931b62cf22b:p16:73:93a474565300)",
+      "pdf_page": 16,
+      "printed_page": "not detected; PDF p. 16",
+      "summary": "Table 3. Six AI-support functions in research design and representative codes"
+    },
+    {
+      "section": "74",
+      "heading": "PDF p. 16: 4.2 AI Support Functions in Research Design (563a5931b62cf22b:p16:74:df1b25379a62)",
+      "pdf_page": 16,
+      "printed_page": "not detected; PDF p. 16",
+      "summary": "Support function Representative codes Literature comprehension and identification of limitations M07: Literature synthesis and comprehension support; U7: Comparison of interpretations and identification of omissions; M01: Identification and analysis of limitations in the original study. Expansion of research perspectives and methodological resources F1: Provision of theories and paradigms; M02: Supplementation of research methods and tools; M03: Expansion of research ideas and perspectives; U12: Reactivation of existing knowledge; U15: Knowledge supplementation in unfamiliar fields. Refinement and operationalization of research ideas M06: Supplementation of research data and operationalization information; M04: Refinement of existing ideas; E5: Specific improvement arrangements. Improvement of proposal logic and academic expression M05: Improvement of academic expression; U13: Improvement of proposal structure and logic. Feasibility and robustness review F4: Calibration of feasibility and robustness; E19: Implementation feasibility; E20: Enhanced reliability. Reduction of reading, organization, and expression burdens F7: Format adaptation and conversion; U8: Reduced burden of reading, searching, and expression; U42: Supplementation of search keywords and leads AI supported researchers in understanding the original studies and identifying potential limitations, reducing the effort required to process unfamiliar literature. It also introduced"
+    },
+    {
+      "section": "75",
+      "heading": "PDF p. 16: 4.2 AI Support Functions in Research Design (563a5931b62cf22b:p16:75:099d3e75589a)",
+      "pdf_page": 16,
+      "printed_page": "not detected; PDF p. 16",
+      "summary": "theoretical perspectives, methodological alternatives, data sources, and analytical tools that researchers had not necessarily considered independently. Another recurring function involved developing relatively abstract research intentions into more concrete arrangements, including the specification of variables, measurement indicators, samples, and analytical procedures. AI also assisted with organizing r esearch proposals, clarifying logical relationships, improving academic expression, and adapting content to the required submission format. Beyond generating and organizing information, AI was used to examine potential weaknesses in proposed research arrangements and evaluate their feasibility. These activities sometimes prompted researchers to reconsider or narrow previously generated suggestions. These six functions describe what AI contributed to research design activities. However, they do not independently explain how these contributions became incorporated into research designs. The same function could support different collaborative processes. For example,"
+    },
+    {
+      "section": "76",
+      "heading": "PDF p. 17: 4.2 AI Support Functions in Research Design (563a5931b62cf22b:p17:76:9b591e776bff)",
+      "pdf_page": 17,
+      "printed_page": "not detected; PDF p. 17",
+      "summary": "methodological suggestions could introduce a new research direction or help operationalize an existing human idea. We therefore examined the relationships between initial proposals, interaction processes, and final proposals to identify the mechanisms thro ugh which design changes emerged."
+    },
+    {
+      "section": "77",
+      "heading": "PDF p. 17: 4.3 Mechanisms of Research Design Improvement (563a5931b62cf22b:p17:77:898d24d231d5)",
+      "pdf_page": 17,
+      "printed_page": "not detected; PDF p. 17",
+      "summary": "4.3 Mechanisms of Research Design Improvement The qualitative evidence distinguishes two analytically different forms of improvement: representational improvement, which concerns how research ideas are communicated, and substantive improvement, which concerns changes to the scientific content of research designs. Three recurring collaborative mechanisms were identified: articulation, exploration, and"
+    },
+    {
+      "section": "78",
+      "heading": "PDF p. 17: 4.3 Mechanisms of Research Design Improvement (563a5931b62cf22b:p17:78:456a27749726)",
+      "pdf_page": 17,
+      "printed_page": "not detected; PDF p. 17",
+      "summary": "refinement, as shown in Table 4. These mechanisms describe processes observed within"
+    },
+    {
+      "section": "79",
+      "heading": "PDF p. 17: 4.3 Mechanisms of Research Design Improvement (563a5931b62cf22b:p17:79:e3ee581cee04)",
+      "pdf_page": 17,
+      "printed_page": "not detected; PDF p. 17",
+      "summary": "human-AI interactions rather than mutually exclusive categories of researchers. They may coexist or occur sequentially within the same collaborative session."
+    },
+    {
+      "section": "80",
+      "heading": "PDF p. 17: 4.3 Mechanisms of Research Design Improvement (563a5931b62cf22b:p17:80:3634c5689252)",
+      "pdf_page": 17,
+      "printed_page": "not detected; PDF p. 17",
+      "summary": "Table 4. Illustrative evidence of three research design improvement mechanisms"
+    },
+    {
+      "section": "81",
+      "heading": "PDF p. 17: 4.3 Mechanisms of Research Design Improvement (563a5931b62cf22b:p17:81:06a9de7bf857)",
+      "pdf_page": 17,
+      "printed_page": "not detected; PDF p. 17",
+      "summary": "Mechanism Case Initial research intention or proposal Human-AI interaction Observed change Articulation P35 Methodological arrangements developed during earlier interaction Requested conversion into Word-compatible text and simplification of mathematical notation More accessible representation of existing design content Refinement P14 Control scientists' individual characteristics, consider a gravity model, and conduct robustness checks Submitted the existing proposal for diagnosis and further development Specified individual-level indicators, model variables, interaction terms, and additional robustness methods Exploration P11 Expand disciplinary and journal coverage, examine authorship trends, and assess questionnaire quality Encouraged divergence without imposing existing ideas, followed by feasibility-based narrowing Introduced theoretical hypotheses, multilevel modeling, and linked survey- publication data Note. The cases illustrate particular collaborative episodes rather than mutually exclusive participant classifications. Proposal comparisons and interaction details draw on the archived coding evidence associated with the original research materials. The table distinguishes observed or archived textual changes from participants' perceived improvements. These examples illustrate substantive modifications but do not establish the scientific validity of every proposed arrangement."
+    },
+    {
+      "section": "82",
+      "heading": "PDF p. 18: 4.3.1 Representational improvement through articulation (563a5931b62cf22b:p18:82:46463d939f29)",
+      "pdf_page": 18,
+      "printed_page": "not detected; PDF p. 18",
+      "summary": "4.3.1 Representational improvement through articulation Articulation clarifies and structures existing ideas without necessarily introducing new scientific decisions. Participant 42 described their initial thoughts as scattered and disorganized. By organizing these ideas according to research data, methods, and other design components, AI helped the participant develop a more structured representation of their thinking (42- MU005). Participants 15 and 31 similarly reported that AI improved the logical organization of their proposals and helped establish clearer relationships among research design components. Articulation was also evident in requests concerning the presentation of already developed research arrangements. For example, after discussing methodological options with AI, Participant 35 requested that the selected content be converted into a format suitable for direct insertion into Word, with mathematical expressions replaced by simpler letter symbols. This episode illustrates how AI can translate existing design content into a more accessible and usable representation without necessarily introducing a new scientific decision. Evidence from participant interviews and expert comments further indicates that representational changes can influence perceptions of proposal quality. Participant 18 described the two proposals as broadly similar but considered the collaborative version better"
+    },
+    {
+      "section": "83",
+      "heading": "PDF p. 18: 4.3.1 Representational improvement through articulation (563a5931b62cf22b:p18:83:ef1d735f86c2)",
+      "pdf_page": 18,
+      "printed_page": "not detected; PDF p. 18",
+      "summary": "written (18-MU002). Experts also recognized improvements in academic expression, clarity, and conciseness in other collaborative proposals. However, Participant 18’s proposal also introduced theoretical perspectives and additional methodological arrangements (Supplementary Material V), showing that articulation can accompany substantive changes. The distinction applies to changes or episodes, not necessarily whole proposals. Articulation may contribute to favorable evaluations, but its independent contribution cannot be isolated."
+    },
+    {
+      "section": "84",
+      "heading": "PDF p. 18: 4.3.2 Substantive improvement through exploration (563a5931b62cf22b:p18:84:566789fa76bf)",
+      "pdf_page": 18,
+      "printed_page": "not detected; PDF p. 18",
+      "summary": "4.3.2 Substantive improvement through exploration Exploration expands research possibilities before selectively narrowing them into a design. Participant 11 provides an illustrative example. The unaided proposal focused primarily on extending disciplinary and journal coverage, examining trends in authorship growth, and assessing questionnaire reliability and validity. It did not propose a specific change in research type. During collaboration, the participant intentionally avoided allowing their existing ideas"
+    },
+    {
+      "section": "85",
+      "heading": "PDF p. 19: 4.3.2 Substantive improvement through exploration (563a5931b62cf22b:p19:85:26f00576180f)",
+      "pdf_page": 19,
+      "printed_page": "not detected; PDF p. 19",
+      "summary": "to constrain AI-generated alternatives: “I deliberately did not want my existing ideas to influence its divergence or diversity” (11-MU007). The participant subsequently encouraged AI to move beyond the original paper's approach and generate a more ambitious research design (Q3). AI proposed a broader investigation involving theoretical model development, hypothesis testing, multiple data sources, and expanded cross-disciplinary surveys. The interaction then shifted from generating alternatives to evaluating their feasibility. Participant 11 requested that AI reconsider the preceding discussion and remove arrangements that were unlikely to be implementable, explicitly referring to the scale of the proposed survey (Q6). The archived interaction excerpts show that the proposed survey size was reduced from"
+    },
+    {
+      "section": "86",
+      "heading": "PDF p. 19: 4.3.2 Substantive improvement through exploration (563a5931b62cf22b:p19:86:5817de02c97f)",
+      "pdf_page": 19,
+      "printed_page": "not detected; PDF p. 19",
+      "summary": "more than 10,000 respondents to approximately 1,200-1,600, accompanied by a narrowing of"
+    },
+    {
+      "section": "87",
+      "heading": "PDF p. 19: 4.3.2 Substantive improvement through exploration (563a5931b62cf22b:p19:87:a780efbd48cd)",
+      "pdf_page": 19,
+      "printed_page": "not detected; PDF p. 19",
+      "summary": "disciplinary coverage. The collaborative proposal introduced substantive arrangements not present in the corresponding excerpts of the unaided proposal, including theory -based hypothesis testing, multilevel modeling, and the linkage of questionnaire responses to Scopus identifie rs or ORCID records. The process was not uniformly additive. The archived comparison also indicates that the unaided proposal's requirement to assess questionnaire reliability and validity was not retained in the corresponding section of the collaborative proposal. Thus, exploration involved both the introduction of new research possibilities and the potential loss of previously considered arrangements. Participant 09 also explored alternatives using additional literature before assessing data and measurement risks. These cases illustrate a mechanism characterized by AI-enabled divergence and human-guided convergence. AI expands the available solution space, while researchers determine when to extend exploration, introduce constraints, and narrow the alternatives. The resulting substantive changes emerge through the interaction between generative expansion and human evaluation rather than from idea generation alone."
+    },
+    {
+      "section": "88",
+      "heading": "PDF p. 19: 4.3.3 Substantive improvement through refinement (563a5931b62cf22b:p19:88:60738dd3cad6)",
+      "pdf_page": 19,
+      "printed_page": "not detected; PDF p. 19",
+      "summary": "4.3.3 Substantive improvement through refinement Refinement uses an existing research idea or design as a reference for AI -assisted diagnosis and operationalization. Participant 14 illustrates this process. The unaided proposal identified"
+    },
+    {
+      "section": "89",
+      "heading": "PDF p. 20: 4.3.3 Substantive improvement through refinement (563a5931b62cf22b:p20:89:d74407b4afbf)",
+      "pdf_page": 20,
+      "printed_page": "not detected; PDF p. 20",
+      "summary": "potential omitted-variable problems in a study of proximity and scientific collaboration. The participant argued that researchers' individual characteristics should be controlled because scientists might be more inclined to collaborate with highly cited or productive researchers. The participant also considered the possibility of using a gravity model and identified the need for robustness checks. After an initial round of AI-generated suggestions, Participant 14 provided their own proposal and asked AI to evaluate its strengths and weaknesses and further improve it (Q2). AI responded that it would systematically develop the proposal while retaining the participant's original ideas. The collaborative proposal developed the initial concern about researchers' individual characteristics into specific measurement arrangements, including h -index, total citations, publication and patent counts, and career stage. The proposed gravity model w as elaborated through specifications of collaboration intensity, proximity variables, and interaction terms. Additional methods, including exponential random graph models and temporal exponential random graph models, were proposed for robustness assessment. The archived expert comments reported in the original analysis indicate that Expert 1022 recognized the relevance of individual characteristics for distinguishing the roles of proximity and researchers' attributes in collaboration opportunities. This provides evaluative support for"
+    },
+    {
+      "section": "90",
+      "heading": "PDF p. 20: 4.3.3 Substantive improvement through refinement (563a5931b62cf22b:p20:90:5513e410fbc4)",
+      "pdf_page": 20,
+      "printed_page": "not detected; PDF p. 20",
+      "summary": "at least part of the substantive modification, although it does not validate every additional method or proposed variable. A similar process was observed in Participant 38's interaction, in which the researcher explicitly requested further development of suggestions contained in an uploaded document. Participants 16, 30, and 33 likewise described collaboration as developing ex isting research directions rather than replacing them. As Participant 33 explained: “The direction is still the same, just more detailed and comprehensive” (33-MU009). Refinement thus uses existing designs to identify weaknesses, supplement missing elements, and operationalize research intentions. Refinement and exploration are not necessarily separate throughout an entire interaction. Participant 14 initially requested AI -generated alternatives before providing their own proposal for further development. Such transitions illustrate how"
+    },
+    {
+      "section": "91",
+      "heading": "PDF p. 21: 4.3.3 Substantive improvement through refinement (563a5931b62cf22b:p21:91:c75df26932c4)",
+      "pdf_page": 21,
+      "printed_page": "not detected; PDF p. 21",
+      "summary": "researchers can move between different collaborative mechanisms as their information needs evolve."
+    },
+    {
+      "section": "92",
+      "heading": "PDF p. 21: 4.4 Human Evaluation and Integration as Cross-Cutting Processes (563a5931b62cf22b:p21:92:465460db49bf)",
+      "pdf_page": 21,
+      "printed_page": "not detected; PDF p. 21",
+      "summary": "4.4 Human Evaluation and Integration as Cross-Cutting Processes Across both mechanisms, researchers evaluated, selected, modified, or rejected AI suggestions before incorporating them into designs. Direct adoption occurred when researchers incorporated specific AI -generated arrangements without substantial modification. For example, Participant 02 incorporated a suggestion concerning a technical failure database and the use of positive and negative samples for training and validation. Selective adoption occurred when researchers retained some suggestions while excluding others. Participant 33 retained only two of four proposed innovative contributions. Participant 11 compared alternative descriptions of the research type generated acros s successive interaction rounds before selecting a preferred version. Participant 12 reported retaining suggestions consistent with their understanding of the research while excluding content they did not sufficiently understand. Modified adoption involved adjusting AI-generated suggestions to better fit research objectives or methodological requirements. Participant 21, for example, modified the proposed time window associated with an instrumental-variable arrangement. Participant 16 further specified the proposed investigation of researchers in non-academic institutions through interviews. Rejection and non-retention were also important. Participants sometimes excluded suggestions"
+    },
+    {
+      "section": "93",
+      "heading": "PDF p. 21: 4.4 Human Evaluation and Integration as Cross-Cutting Processes (563a5931b62cf22b:p21:93:a1034898367f)",
+      "pdf_page": 21,
+      "printed_page": "not detected; PDF p. 21",
+      "summary": "because of methodological incompatibility, uncertain factual accuracy, limited data availability, or excessive implementation demands. Conversely, some elements of the unaided proposals were not retained in the collaborative versions. Evaluation and integration are cross -cutting processes, not separate mechanisms parallel to exploration and refinement. These case-based patterns do not estimate adoption prevalence, and incorporation does not establish scientific validity."
+    },
+    {
+      "section": "94",
+      "heading": "PDF p. 22: 4.5 Conditions and Constraints of Collaborative Improvement (563a5931b62cf22b:p22:94:3c9fceaac9f3)",
+      "pdf_page": 22,
+      "printed_page": "not detected; PDF p. 22",
+      "summary": "4.5 Conditions and Constraints of Collaborative Improvement"
+    },
+    {
+      "section": "95",
+      "heading": "PDF p. 22: 4.5.1 Information disclosure and the organization of collaboration (563a5931b62cf22b:p22:95:8182086332af)",
+      "pdf_page": 22,
+      "printed_page": "not detected; PDF p. 22",
+      "summary": "4.5.1 Information disclosure and the organization of collaboration Participant 11 deliberately avoided communicating their existing ideas in order to encourage greater diversity in AI-generated suggestions. Participant 14, by contrast, provided an existing design to establish a concrete basis for further development. These contrasting episodes suggest that the information researchers provide may orient subsequent interaction toward broader exploration or more focused refinement. However, information disclosure was not experimentally manipulated, and the study does not establish that withholding or disclosing an initial proposal independently determines collaborative outcomes. Section 4.7 examines whether this disclosure behavior is associated with differences in expert preference scores at the participant level."
+    },
+    {
+      "section": "96",
+      "heading": "PDF p. 22: 4.5.2 Researcher knowledge and verification capacity (563a5931b62cf22b:p22:96:a5e51f926fbf)",
+      "pdf_page": 22,
+      "printed_page": "not detected; PDF p. 22",
+      "summary": "4.5.2 Researcher knowledge and verification capacity Participant 23 reported difficulty determining whether AI -generated information was fabricated when dealing with insufficiently familiar research, whereas problems were easier to identify within familiar domains (23-MU010). Participant 12 similarly encountered difficulties verifying suggestions related to an unfamiliar national context (12 -MU009). Participant 47 described consulting literature and data sources to assess uncertain suggestions but acknowledged that not all generated information had been independently verified. These cases reveal a tension between knowledge expansion and verification capacity. AI can introduce unfamiliar perspectives and methods, but evaluating these contributions requires additional knowledge, time, and scientific judgment. Greater access to inf ormation does not necessarily translate into an equivalent increase in researchers' capacity to assess its validity."
+    },
+    {
+      "section": "97",
+      "heading": "PDF p. 22: 4.5.3 Methodological and implementation constraints (563a5931b62cf22b:p22:97:6650c20d1106)",
+      "pdf_page": 22,
+      "printed_page": "not detected; PDF p. 22",
+      "summary": "4.5.3 Methodological and implementation constraints Participant 19 questioned the suitability of the disruption index suggested by AI because the research task concerned potentially disruptive technologies for which the required forward citation information was unavailable (19 -MU002). Participants 16 and 21 raised concerns regarding data acquisition, workload, funding, and other resource requirements."
+    },
+    {
+      "section": "98",
+      "heading": "PDF p. 23: 4.5.3 Methodological and implementation constraints (563a5931b62cf22b:p23:98:b042f3d7a148)",
+      "pdf_page": 23,
+      "printed_page": "not detected; PDF p. 23",
+      "summary": "Expert comments exposed additional tensions between perceived assistance and evaluated scientific value. Participant 21 considered the collaborative proposal more rigorous, whereas Expert 1022 questioned the assumptions underlying the proposed exogenous event. Participant 20 appreciated the additional technical options, but Expert 1027 considered some methods redundant or insufficiently justified. Participant 33 regarded the AI-assisted proposal as more detailed and comprehensive. Nevertheless, Expert 1014 judged the two proposals equivalent because of concerns about the feasibility and idealized nature of the collaborative design. Similarly, Expert 1027 acknowledged improvements in comprehensiveness in Participant 09's proposal but questioned whether their expected scientific value justified the additional resource investment. The reverse pattern also occurred. Participant 32 was disappointed that AI did not generate a substantial conceptual breakthrough, whereas experts recognized the value of more specific sampling arrangements. Thus, researchers and experts did not always use the same criteria when assessing improvements. Collectively, these observations indicate that novelty, comprehensiveness, and methodological sophistication should not be treated as sufficient evidence of improved research design. The scientific value of substantive modifications remains conditional on their theoretical justification, methodological validity, and implementation feasibility."
+    },
+    {
+      "section": "99",
+      "heading": "PDF p. 23: 4.6 An Integrative Framework of AI-Assisted Research Design Improvement (563a5931b62cf22b:p23:99:53ff25d5e5c6)",
+      "pdf_page": 23,
+      "printed_page": "not detected; PDF p. 23",
+      "summary": "4.6 An Integrative Framework of AI-Assisted Research Design Improvement"
+    },
+    {
+      "section": "100",
+      "heading": "PDF p. 23: 4.6 An Integrative Framework of AI-Assisted Research Design Improvement (563a5931b62cf22b:p23:100:ac48cc6449d9)",
+      "pdf_page": 23,
+      "printed_page": "not detected; PDF p. 23",
+      "summary": "Figure 2 synthesizes two forms of improvement and three mechanisms: representational"
+    },
+    {
+      "section": "101",
+      "heading": "PDF p. 23: 4.6 An Integrative Framework of AI-Assisted Research Design Improvement (563a5931b62cf22b:p23:101:c26f6dd2f0fb)",
+      "pdf_page": 23,
+      "printed_page": "not detected; PDF p. 23",
+      "summary": "improvement through articulation, and substantive improvement through exploration and refinement. These mechanisms are not mutually exclusive and may coexist or alternate within a collaborative process. Human evaluation, selection, and integration connect AI -generated information to research design decisions, while information disclosure, domain knowle dge, verification capacity, and implementation constraints may shape the realization of collaborative improvements. As an empirically grounded synthesis rather than a causal model, the framework advances a process-oriented understanding of how complementary human and AI capabilities translate into different forms of research design improvement. The subsequent subgroup analyses examine two of these potential conditions, using academic rank as an indicator of career stage and design disclosure as an observable information behavior."
+    },
+    {
+      "section": "102",
+      "heading": "PDF p. 24: 4.6 An Integrative Framework of AI-Assisted Research Design Improvement (563a5931b62cf22b:p24:102:b3e7c6763906)",
+      "pdf_page": 24,
+      "printed_page": "not detected; PDF p. 24",
+      "summary": "Figure 2. An empirically derived framework of AI-assisted research design improvement."
+    },
+    {
+      "section": "103",
+      "heading": "PDF p. 24: 4.7 Heterogeneity in the Evaluated Benefits of AI Assistance (563a5931b62cf22b:p24:103:d73f409b9f99)",
+      "pdf_page": 24,
+      "printed_page": "not detected; PDF p. 24",
+      "summary": "4.7 Heterogeneity in the Evaluated Benefits of AI Assistance We compared 22 junior with seven senior researchers and, separately, 23 exploration with six refinement participants. The latter groups are mutually exclusive based on disclosure of previously developed designs; articulation is not a grouping variable. In the primary analysis, senior researchers exhibited higher overall preference scores than"
+    },
+    {
+      "section": "104",
+      "heading": "PDF p. 24: 4.7 Heterogeneity in the Evaluated Benefits of AI Assistance (563a5931b62cf22b:p24:104:6d0bd2d5d445)",
+      "pdf_page": 24,
+      "printed_page": "not detected; PDF p. 24",
+      "summary": "junior researchers (0.800 vs. 0.397, p = .029), as did refinement participants compared with"
+    },
+    {
+      "section": "105",
+      "heading": "PDF p. 24: 4.7 Heterogeneity in the Evaluated Benefits of AI Assistance (563a5931b62cf22b:p24:105:eba5ea804dcf)",
+      "pdf_page": 24,
+      "printed_page": "not detected; PDF p. 24",
+      "summary": "exploration participants (0.778 vs. 0.420, p = .033). Of the five desig n dimensions, only the"
+    },
+    {
+      "section": "106",
+      "heading": "PDF p. 24: 4.7 Heterogeneity in the Evaluated Benefits of AI Assistance (563a5931b62cf22b:p24:106:df941173417b)",
+      "pdf_page": 24,
+      "printed_page": "not detected; PDF p. 24",
+      "summary": "career-stage difference in data sources remained significant after Holm correction (adjusted p"
+    },
+    {
+      "section": "107",
+      "heading": "PDF p. 24: 4.7 Heterogeneity in the Evaluated Benefits of AI Assistance (563a5931b62cf22b:p24:107:469efa8643a5)",
+      "pdf_page": 24,
+      "printed_page": "not detected; PDF p. 24",
+      "summary": "= .005; Tables A1-A2 in Supplementary Material VII)."
+    },
+    {
+      "section": "108",
+      "heading": "PDF p. 24: 4.7 Heterogeneity in the Evaluated Benefits of AI Assistance (563a5931b62cf22b:p24:108:163f465ce033)",
+      "pdf_page": 24,
+      "printed_page": "not detected; PDF p. 24",
+      "summary": "In the supplementary joint model with research topic fixed effects, the overall career -stage"
+    },
+    {
+      "section": "109",
+      "heading": "PDF p. 24: 4.7 Heterogeneity in the Evaluated Benefits of AI Assistance (563a5931b62cf22b:p24:109:31b676cb7e14)",
+      "pdf_page": 24,
+      "printed_page": "not detected; PDF p. 24",
+      "summary": "association remained significant (β = 0.462, p = .047), whereas the disclosure association was"
+    },
+    {
+      "section": "110",
+      "heading": "PDF p. 24: 4.7 Heterogeneity in the Evaluated Benefits of AI Assistance (563a5931b62cf22b:p24:110:ab36cace4063)",
+      "pdf_page": 24,
+      "printed_page": "not detected; PDF p. 24",
+      "summary": "positive but not significant (β = 0.339, p = .0925). Both indicators were positively associated"
+    },
+    {
+      "section": "111",
+      "heading": "PDF p. 24: 4.7 Heterogeneity in the Evaluated Benefits of AI Assistance (563a5931b62cf22b:p24:111:d0396ef57389)",
+      "pdf_page": 24,
+      "printed_page": "not detected; PDF p. 24",
+      "summary": "with data-source preferences at the unadjusted 5% level (Table A4). Neither overall contrast reached the 5% level in participant-level permutation tests (Table A3)."
+    },
+    {
+      "section": "112",
+      "heading": "PDF p. 25: 4.7 Heterogeneity in the Evaluated Benefits of AI Assistance (563a5931b62cf22b:p25:112:aafee49d2c58)",
+      "pdf_page": 25,
+      "printed_page": "not detected; PDF p. 25",
+      "summary": "These exploratory findings suggest that career stage and design disclosure may be relevant to human-AI complementarity, but do not establish their independent causal contributions or the superiority of refinement."
+    },
+    {
+      "section": "113",
+      "heading": "PDF p. 25: 5. Discussion (563a5931b62cf22b:p25:113:a1c5138e7ebf)",
+      "pdf_page": 25,
+      "printed_page": "not detected; PDF p. 25",
+      "summary": "5. Discussion"
+    },
+    {
+      "section": "114",
+      "heading": "PDF p. 25: 5.1 From Complementary Capabilities to Collaborative Mechanisms (563a5931b62cf22b:p25:114:08e9e5b7bc03)",
+      "pdf_page": 25,
+      "printed_page": "not detected; PDF p. 25",
+      "summary": "5.1 From Complementary Capabilities to Collaborative Mechanisms This study extends human -AI complementarity research by shifting attention from complementary capabilities to the collaborative mechanisms through which these capabilities are realized. Existing research emphasizes the potential benefits of combining human judgment with AI's computational and generative capabilities (Jarrahi, 2018; Raisch & Krakowski, 2021). However, complementary capabilities do not automatically produce superior collaborative outcomes (Vaccaro et al., 2024). By identifying articulation, exploration, and refinement, our framework explains how complementary capabilities may be mobilized in research design rather than assuming that their coexistence guarantees augmentation. The career -stage comparison is consiste nt with capability amplification, particularly for data sources, but academic rank is an imperfect proxy for expertise. The exploratory subgroup evidence suggests that expertise and its mobilization through interaction deserve separate consideration, witho ut establishing their relative importance or causal effects."
+    },
+    {
+      "section": "115",
+      "heading": "PDF p. 25: 5.2 Rethinking AI Augmentation in Scientific Research (563a5931b62cf22b:p25:115:e75649c3ff13)",
+      "pdf_page": 25,
+      "printed_page": "not detected; PDF p. 25",
+      "summary": "5.2 Rethinking AI Augmentation in Scientific Research The distinction between representational and substantive improvement offers a more differentiated understanding of AI augmentation. Existing studies frequently assess AI contributions through aggregate measures of output quality (Doshi & Hauser, 2024; Si e t al., 2025). Our findings suggest that favorable evaluations may reflect different forms of improvement. Representational improvement is not merely cosmetic: clearer articulation can make scientific reasoning more explicit and facilitate knowledge communication and evaluation. Conversely, substantive changes do not necessarily constitute scientifically valuab le improvements. Additional methods or data sources may increase the apparent sophistication of a proposal"
+    },
+    {
+      "section": "116",
+      "heading": "PDF p. 26: 5.2 Rethinking AI Augmentation in Scientific Research (563a5931b62cf22b:p26:116:34b59d3900b5)",
+      "pdf_page": 26,
+      "printed_page": "not detected; PDF p. 26",
+      "summary": "without strengthening its validity or feasibility. This observation resonates with concerns about illusions of scientific understanding (Messeri & Crockett, 2024) and the gap between scientific ideation and execution (Si et al., 2026). AI augmentation should therefore be understood as a multidimensional phenomenon. Evaluating its scientific value requires examining not only whether outputs improve but also what changes and whether those changes withstand scientific scrutiny."
+    },
+    {
+      "section": "117",
+      "heading": "PDF p. 26: 5.3 Information Exchange in AI-Mediated Knowledge Production (563a5931b62cf22b:p26:117:e016fa780bf6)",
+      "pdf_page": 26,
+      "printed_page": "not detected; PDF p. 26",
+      "summary": "5.3 Information Exchange in AI-Mediated Knowledge Production Our findings extend the exploration-exploitation perspective (March, 1991) and complement recent research on human-AI creative strategies and cognitive mechanisms (Hou et al., 2025; S. Huang et al., 2026; Komura & Yamada, 2026). Rather than focusing on predetermined AI strategies or creative stages, this study highlights how researchers themselves organize collaborative search through information exchange. Design disclosure is a potentially important information behavior: providing an existing design may give AI a more specific context for generating suggestions and give researchers a reference for evaluating them. The higher overall preference score in the refinement group motivates further investigation of this possibility, although the association was sensitive to statistical adjustment and alternative tests. Thus, the evidence does not establish an independent benefit of disclosure. Taken together, the findings suggest three analytically distinct aspects of the realization of human-AI complementarity: knowledge possession, knowledge disclosure, and knowledge integration. Possession concerns the expertise researchers bring to a task; disclosure concerns which parts of that knowledge they make available to AI; integration concerns the evaluation, selection, and incorporation of generated information into scientific decisions. The qualitative"
+    },
+    {
+      "section": "118",
+      "heading": "PDF p. 26: 5.3 Information Exchange in AI-Mediated Knowledge Production (563a5931b62cf22b:p26:118:cfa00b74c169)",
+      "pdf_page": 26,
+      "printed_page": "not detected; PDF p. 26",
+      "summary": "evidence illustrates these processes, while the subgroup comparisons provide exploratory evidence concerning career stage and disclosure. This perspective shifts the theoretical focus from complementary capabilities as resources to the information behaviors through which those resources become useful. The three aspects constitute a conceptual proposition, not an empirically established causal chain."
+    },
+    {
+      "section": "119",
+      "heading": "PDF p. 27: 5.4 Policy and Practical Implications (563a5931b62cf22b:p27:119:5a226c8e7e31)",
+      "pdf_page": 27,
+      "printed_page": "not detected; PDF p. 27",
+      "summary": "5.4 Policy and Practical Implications The findings offer several implications for research policy and practice. First, research organizations should move beyond encouraging AI adoption toward supporting differentiated collaboration strategies. Institutional guidance could help researchers orga nize AI assistance around specific research objectives rather than prescribe uniform workflows. For tasks involving an established research direction, guidance could encourage researchers to articulate their own proposals before seeking targeted AI feedback, while retaining opportunities for open-ended exploration when alternative ideas are needed. Second, researcher training should extend beyond prompt engineering to emphasize information verification, methodological judgment, and knowledge integration. AI literacy should be integrated with scientific reasoning and research methodology training. Less experienced researchers may particularly benefit from training in assessing data availability, relevance, and validity, although the present study does not directly test the effectiveness of such training. Third, research evaluation should distinguish representational improvements from substantive scientific contributions. As AI makes persuasive research proposals easier to produce, evaluators should place greater emphasis on theoretical originality, methodo logical justification, and implementation feasibility. This distinction is particularly relevant to grant"
+    },
+    {
+      "section": "120",
+      "heading": "PDF p. 27: 5.4 Policy and Practical Implications (563a5931b62cf22b:p27:120:609132c56620)",
+      "pdf_page": 27,
+      "printed_page": "not detected; PDF p. 27",
+      "summary": "review and doctoral research assessment. Finally, research-support systems could provide differentiated functions for exploratory generation, proposal diagnosis, and evidence verification, while documenting the provenance of suggestions and distinguishing textual revisions from substantive design changes."
+    },
+    {
+      "section": "121",
+      "heading": "PDF p. 27: 5.5 Limitations and Future Research (563a5931b62cf22b:p27:121:74460f0ff6da)",
+      "pdf_page": 27,
+      "printed_page": "not detected; PDF p. 27",
+      "summary": "5.5 Limitations and Future Research Several limitations warrant consideration. First, the fixed-order within-subjects design cannot separate AI assistance from learning, task familiarity, and additional engagement. Future experiments should include a repeated unaided -design control condition . Second, expert evaluations assess written proposals rather than completed research, and stylistic differences may influence judgments. Future studies could standardize proposal presentation, separately evaluate representational and substantive improvements , and examine subsequent research"
+    },
+    {
+      "section": "122",
+      "heading": "PDF p. 28: 5.5 Limitations and Future Research (563a5931b62cf22b:p28:122:8f2bf6fd9357)",
+      "pdf_page": 28,
+      "printed_page": "not detected; PDF p. 28",
+      "summary": "implementation. Third, the proposed framework is an interpretive synthesis rather than a causally validated model. Agreement between coders does not establish that specific changes were caused by AI. Systematic episode -level analysis and experimental manipulation of information disclosure would strengthen mechanism validation. Last but not least, the relatively small sample, three scientometric tasks, and self -selected AI models limit generalizability. Replication across disciplines, career stages, research tasks, and AI systems is needed to establish the broader applicability of the framework. The heterogeneity analyses were exploratory, with only seven senior researchers and six refinement participants. Career stage does not directly measure expertise, design-disclosure classification was partly interview- based when interaction records were unavailable, the results were sensitive to the reassessment of disclosure classifications and choice of statistical test, and self -selected disclosure may reflect unobserved differences in researchers or tasks. Larger samples and randomized disclosure conditions are needed to assess the robustness and causal interpretation of these associations."
+    },
+    {
+      "section": "123",
+      "heading": "PDF p. 28: 6. Conclusion (563a5931b62cf22b:p28:123:ebd8f52ac5af)",
+      "pdf_page": 28,
+      "printed_page": "not detected; PDF p. 28",
+      "summary": "6. Conclusion This study investigates whether human-AI collaboration improves scientific research design and how such improvements emerge. Based on a mixed -methods study combining blinded expert evaluations with qualitative process analysis, we find that AI-assisted research proposals receive significantly more favorable evaluations than unaided proposals. We develop an empirically grounded framework that distinguishes two forms of improvement — representational and substantive—and identifies three collaborative mechanisms: articulation, exploration, and refinement. Exploratory subgroup comparisons suggest greater overall preference advantages for senior researchers and participants who disclosed existing designs, although the latter association was sensitive to statistical adjustment and both overall differences were sensitive to permutation testing. The main contribution is a process -oriented account of human -AI complementarity that distinguishes knowledge possession, disclosure, and integration. Complementary capabilities are potential resources; their scientific value may depend on how researchers communicate existing knowledge and evaluate generated informat ion. The findings support differentiated collaboration strategies and training in scientific judgment, while distinguishing"
+    },
+    {
+      "section": "124",
+      "heading": "PDF p. 29: 6. Conclusion (563a5931b62cf22b:p29:124:996ef31c7812)",
+      "pdf_page": 29,
+      "printed_page": "not detected; PDF p. 29",
+      "summary": "representational improvements from substantive contributions. The exploratory associations warrant further investigation rather than causal interpretation. Ethics approval and consent to participate This study involves human participants performing cognitive research-design tasks and semi- structured academic interviews. The research protocol adhered to institutional ethical guidelines and the ethical principles of the Declaration of Helsinki. All part icipants provided voluntary, informed electronic consent prior to participation, explicitly consenting to the recording of experimental sessions, collection of interaction logs, and publication of anonymized proposal texts and interview excerpts. Author contributions Lijie Zhou: Conceptualization, Data curation, Formal analysis, Investigation, Methodology, Project administration, Validation, Visualization, Writing - original draft, Writing - review & editing. Junyu Ji: Data curation, Formal analysis, Investigation, Methodology, Resources, Validation, Writing - original draft, Writing - review & editing. Peiran Wang: Data curation, Formal analysis, Investigation, Software, Validation, Visualization, Writing - original draft. Xiaoting Xu: Investigation, Methodology, Writing – review & editing Jiang Li: Conceptualization, Methodology, Supervision, Project administration, Writing - review & editing Competing interests The authors declare that they have no competing financial or non-financial interests directly or"
+    },
+    {
+      "section": "125",
+      "heading": "PDF p. 29: 6. Conclusion (563a5931b62cf22b:p29:125:afc469655afa)",
+      "pdf_page": 29,
+      "printed_page": "not detected; PDF p. 29",
+      "summary": "indirectly related to this work."
+    }
+  ]
+}

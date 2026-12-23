@@ -1,0 +1,953 @@
+{
+  "scope": "general",
+  "manufacturer": "Not applicable: scientific research, not manufacturer documentation",
+  "publisher": "MDPI",
+  "source_host": "doi.org (resolver; original download host not established)",
+  "document_number": "10.3390/app152211924",
+  "revision": "Not stated: source identified by DOI or SHA-256",
+  "url": "https://doi.org/10.3390/app152211924",
+  "source_sha256": "ff1884a04b4db9a3f0bbbe1f9f92975e446e1d1fc0c1a211a266e858c66bf84a",
+  "rights_status": "local_research_unverified",
+  "applicability": [],
+  "locations": {
+    "1 PDF p. 1: Abstract (ff1884a04b4db9a3:p1:1:81d41c9dfc28)": {
+      "section": "1",
+      "pdf_page": 1,
+      "printed_page": "not detected; PDF p. 1"
+    },
+    "2 PDF p. 1: Abstract (ff1884a04b4db9a3:p1:2:9548c9d77c38)": {
+      "section": "2",
+      "pdf_page": 1,
+      "printed_page": "not detected; PDF p. 1"
+    },
+    "3 PDF p. 1: Abstract (ff1884a04b4db9a3:p1:3:c92ea980f727)": {
+      "section": "3",
+      "pdf_page": 1,
+      "printed_page": "not detected; PDF p. 1"
+    },
+    "4 PDF p. 1: Abstract (ff1884a04b4db9a3:p1:4:d33d41fa6c05)": {
+      "section": "4",
+      "pdf_page": 1,
+      "printed_page": "not detected; PDF p. 1"
+    },
+    "5 PDF p. 1: Abstract (ff1884a04b4db9a3:p1:5:5c10cbc571d0)": {
+      "section": "5",
+      "pdf_page": 1,
+      "printed_page": "not detected; PDF p. 1"
+    },
+    "6 PDF p. 1: Abstract (ff1884a04b4db9a3:p1:6:f1c3a02a0f1f)": {
+      "section": "6",
+      "pdf_page": 1,
+      "printed_page": "not detected; PDF p. 1"
+    },
+    "7 PDF p. 1: 1. Introduction (ff1884a04b4db9a3:p1:7:0e12494c71e2)": {
+      "section": "7",
+      "pdf_page": 1,
+      "printed_page": "not detected; PDF p. 1"
+    },
+    "8 PDF p. 1: 1. Introduction (ff1884a04b4db9a3:p1:8:6282019f4d6a)": {
+      "section": "8",
+      "pdf_page": 1,
+      "printed_page": "not detected; PDF p. 1"
+    },
+    "9 PDF p. 2: 1. Introduction (ff1884a04b4db9a3:p2:9:67f06699016c)": {
+      "section": "9",
+      "pdf_page": 2,
+      "printed_page": "2 of 18"
+    },
+    "10 PDF p. 2: 1. Introduction (ff1884a04b4db9a3:p2:10:59cbfde8d505)": {
+      "section": "10",
+      "pdf_page": 2,
+      "printed_page": "2 of 18"
+    },
+    "11 PDF p. 2: 1. Introduction (ff1884a04b4db9a3:p2:11:b53730e445fb)": {
+      "section": "11",
+      "pdf_page": 2,
+      "printed_page": "2 of 18"
+    },
+    "12 PDF p. 3: 1. Introduction (ff1884a04b4db9a3:p3:12:9584d3aa05bd)": {
+      "section": "12",
+      "pdf_page": 3,
+      "printed_page": "3 of 18"
+    },
+    "13 PDF p. 3: 1. Introduction (ff1884a04b4db9a3:p3:13:d3e08e1a86e0)": {
+      "section": "13",
+      "pdf_page": 3,
+      "printed_page": "3 of 18"
+    },
+    "14 PDF p. 3: 2. Materials and Methods (ff1884a04b4db9a3:p3:14:f93715918a63)": {
+      "section": "14",
+      "pdf_page": 3,
+      "printed_page": "3 of 18"
+    },
+    "15 PDF p. 3: 2.1. Experimental Setup and Measurement Procedure (ff1884a04b4db9a3:p3:15:c56f04e44b69)": {
+      "section": "15",
+      "pdf_page": 3,
+      "printed_page": "3 of 18"
+    },
+    "16 PDF p. 3: 2.1. Experimental Setup and Measurement Procedure (ff1884a04b4db9a3:p3:16:f45847c1d3e1)": {
+      "section": "16",
+      "pdf_page": 3,
+      "printed_page": "3 of 18"
+    },
+    "17 PDF p. 3: 2.1. Experimental Setup and Measurement Procedure (ff1884a04b4db9a3:p3:17:97cdf025cdcb)": {
+      "section": "17",
+      "pdf_page": 3,
+      "printed_page": "3 of 18"
+    },
+    "18 PDF p. 4: 2.1. Experimental Setup and Measurement Procedure (ff1884a04b4db9a3:p4:18:5e7bb1b7ff61)": {
+      "section": "18",
+      "pdf_page": 4,
+      "printed_page": "4 of 18"
+    },
+    "19 PDF p. 4: 2.1. Experimental Setup and Measurement Procedure (ff1884a04b4db9a3:p4:19:d04cb72ae5f2)": {
+      "section": "19",
+      "pdf_page": 4,
+      "printed_page": "4 of 18"
+    },
+    "20 PDF p. 4: 2.1. Experimental Setup and Measurement Procedure (ff1884a04b4db9a3:p4:20:99494544e5ac)": {
+      "section": "20",
+      "pdf_page": 4,
+      "printed_page": "4 of 18"
+    },
+    "21 PDF p. 4: 2.1. Experimental Setup and Measurement Procedure (ff1884a04b4db9a3:p4:21:8180ad5cef1f)": {
+      "section": "21",
+      "pdf_page": 4,
+      "printed_page": "4 of 18"
+    },
+    "22 PDF p. 4: 2.1. Experimental Setup and Measurement Procedure (ff1884a04b4db9a3:p4:22:0cbf1868f254)": {
+      "section": "22",
+      "pdf_page": 4,
+      "printed_page": "4 of 18"
+    },
+    "23 PDF p. 4: 2.1. Experimental Setup and Measurement Procedure (ff1884a04b4db9a3:p4:23:d624692d1ef6)": {
+      "section": "23",
+      "pdf_page": 4,
+      "printed_page": "4 of 18"
+    },
+    "24 PDF p. 4: 2.1. Experimental Setup and Measurement Procedure (ff1884a04b4db9a3:p4:24:0305e163e13f)": {
+      "section": "24",
+      "pdf_page": 4,
+      "printed_page": "4 of 18"
+    },
+    "25 PDF p. 4: 2.1. Experimental Setup and Measurement Procedure (ff1884a04b4db9a3:p4:25:9acc06dc1db7)": {
+      "section": "25",
+      "pdf_page": 4,
+      "printed_page": "4 of 18"
+    },
+    "26 PDF p. 4: 2.1. Experimental Setup and Measurement Procedure (ff1884a04b4db9a3:p4:26:2ad53eaa68b5)": {
+      "section": "26",
+      "pdf_page": 4,
+      "printed_page": "4 of 18"
+    },
+    "27 PDF p. 4: 2.1. Experimental Setup and Measurement Procedure (ff1884a04b4db9a3:p4:27:0bad0a79834a)": {
+      "section": "27",
+      "pdf_page": 4,
+      "printed_page": "4 of 18"
+    },
+    "28 PDF p. 4: 2.1. Experimental Setup and Measurement Procedure (ff1884a04b4db9a3:p4:28:3ddedee6a079)": {
+      "section": "28",
+      "pdf_page": 4,
+      "printed_page": "4 of 18"
+    },
+    "29 PDF p. 4: 2.1. Experimental Setup and Measurement Procedure (ff1884a04b4db9a3:p4:29:d5ac56982338)": {
+      "section": "29",
+      "pdf_page": 4,
+      "printed_page": "4 of 18"
+    },
+    "30 PDF p. 4: 2.1. Experimental Setup and Measurement Procedure (ff1884a04b4db9a3:p4:30:2892627a55a0)": {
+      "section": "30",
+      "pdf_page": 4,
+      "printed_page": "4 of 18"
+    },
+    "31 PDF p. 4: 2.1. Experimental Setup and Measurement Procedure (ff1884a04b4db9a3:p4:31:c5c65b937c76)": {
+      "section": "31",
+      "pdf_page": 4,
+      "printed_page": "4 of 18"
+    },
+    "32 PDF p. 4: 2.1. Experimental Setup and Measurement Procedure (ff1884a04b4db9a3:p4:32:a22560f71cbf)": {
+      "section": "32",
+      "pdf_page": 4,
+      "printed_page": "4 of 18"
+    },
+    "33 PDF p. 5: 2.1. Experimental Setup and Measurement Procedure (ff1884a04b4db9a3:p5:33:1b29ea55f0f2)": {
+      "section": "33",
+      "pdf_page": 5,
+      "printed_page": "5 of 18"
+    },
+    "34 PDF p. 5: 2.1. Experimental Setup and Measurement Procedure (ff1884a04b4db9a3:p5:34:caa4500f81ed)": {
+      "section": "34",
+      "pdf_page": 5,
+      "printed_page": "5 of 18"
+    },
+    "35 PDF p. 5: 2.1. Experimental Setup and Measurement Procedure (ff1884a04b4db9a3:p5:35:046e96cfe7b1)": {
+      "section": "35",
+      "pdf_page": 5,
+      "printed_page": "5 of 18"
+    },
+    "36 PDF p. 5: 2.1. Experimental Setup and Measurement Procedure (ff1884a04b4db9a3:p5:36:bfc1a7cfa4be)": {
+      "section": "36",
+      "pdf_page": 5,
+      "printed_page": "5 of 18"
+    },
+    "37 PDF p. 5: 2.1. Experimental Setup and Measurement Procedure (ff1884a04b4db9a3:p5:37:90074ec1362b)": {
+      "section": "37",
+      "pdf_page": 5,
+      "printed_page": "5 of 18"
+    },
+    "38 PDF p. 5: 2.1. Experimental Setup and Measurement Procedure (ff1884a04b4db9a3:p5:38:63ef14e6b695)": {
+      "section": "38",
+      "pdf_page": 5,
+      "printed_page": "5 of 18"
+    },
+    "39 PDF p. 5: 2.1. Experimental Setup and Measurement Procedure (ff1884a04b4db9a3:p5:39:1a4496bc7f64)": {
+      "section": "39",
+      "pdf_page": 5,
+      "printed_page": "5 of 18"
+    },
+    "40 PDF p. 5: 2.1. Experimental Setup and Measurement Procedure (ff1884a04b4db9a3:p5:40:aed12a9e1a11)": {
+      "section": "40",
+      "pdf_page": 5,
+      "printed_page": "5 of 18"
+    },
+    "41 PDF p. 5: 2.1. Experimental Setup and Measurement Procedure (ff1884a04b4db9a3:p5:41:6fea55d4a2b8)": {
+      "section": "41",
+      "pdf_page": 5,
+      "printed_page": "5 of 18"
+    },
+    "42 PDF p. 5: 2.1. Experimental Setup and Measurement Procedure (ff1884a04b4db9a3:p5:42:bf061dd1f716)": {
+      "section": "42",
+      "pdf_page": 5,
+      "printed_page": "5 of 18"
+    },
+    "43 PDF p. 5: 2.1. Experimental Setup and Measurement Procedure (ff1884a04b4db9a3:p5:43:36e6eb77f418)": {
+      "section": "43",
+      "pdf_page": 5,
+      "printed_page": "5 of 18"
+    },
+    "44 PDF p. 5: 2.1. Experimental Setup and Measurement Procedure (ff1884a04b4db9a3:p5:44:bb5a0a0e135a)": {
+      "section": "44",
+      "pdf_page": 5,
+      "printed_page": "5 of 18"
+    },
+    "45 PDF p. 5: 2.1. Experimental Setup and Measurement Procedure (ff1884a04b4db9a3:p5:45:9d9a047abef4)": {
+      "section": "45",
+      "pdf_page": 5,
+      "printed_page": "5 of 18"
+    },
+    "46 PDF p. 5: 2.1. Experimental Setup and Measurement Procedure (ff1884a04b4db9a3:p5:46:949c7a2b33a4)": {
+      "section": "46",
+      "pdf_page": 5,
+      "printed_page": "5 of 18"
+    },
+    "47 PDF p. 5: 2.1. Experimental Setup and Measurement Procedure (ff1884a04b4db9a3:p5:47:a5c7c2a6677a)": {
+      "section": "47",
+      "pdf_page": 5,
+      "printed_page": "5 of 18"
+    },
+    "48 PDF p. 5: 2.1. Experimental Setup and Measurement Procedure (ff1884a04b4db9a3:p5:48:0962ec622e91)": {
+      "section": "48",
+      "pdf_page": 5,
+      "printed_page": "5 of 18"
+    },
+    "49 PDF p. 5: 2.1. Experimental Setup and Measurement Procedure (ff1884a04b4db9a3:p5:49:3beaa925d01b)": {
+      "section": "49",
+      "pdf_page": 5,
+      "printed_page": "5 of 18"
+    },
+    "50 PDF p. 5: 2.1. Experimental Setup and Measurement Procedure (ff1884a04b4db9a3:p5:50:c119131354b5)": {
+      "section": "50",
+      "pdf_page": 5,
+      "printed_page": "5 of 18"
+    },
+    "51 PDF p. 5: 2.1. Experimental Setup and Measurement Procedure (ff1884a04b4db9a3:p5:51:5575b74e0660)": {
+      "section": "51",
+      "pdf_page": 5,
+      "printed_page": "5 of 18"
+    },
+    "52 PDF p. 5: 2.1. Experimental Setup and Measurement Procedure (ff1884a04b4db9a3:p5:52:2d8fd0d995d4)": {
+      "section": "52",
+      "pdf_page": 5,
+      "printed_page": "5 of 18"
+    },
+    "53 PDF p. 6: 2.1. Experimental Setup and Measurement Procedure (ff1884a04b4db9a3:p6:53:539aed6526ab)": {
+      "section": "53",
+      "pdf_page": 6,
+      "printed_page": "6 of 18"
+    },
+    "54 PDF p. 6: 2.1. Experimental Setup and Measurement Procedure (ff1884a04b4db9a3:p6:54:1f057b8647fd)": {
+      "section": "54",
+      "pdf_page": 6,
+      "printed_page": "6 of 18"
+    },
+    "55 PDF p. 6: 2.1. Experimental Setup and Measurement Procedure (ff1884a04b4db9a3:p6:55:03ba92c68988)": {
+      "section": "55",
+      "pdf_page": 6,
+      "printed_page": "6 of 18"
+    },
+    "56 PDF p. 6: 2.1. Experimental Setup and Measurement Procedure (ff1884a04b4db9a3:p6:56:4867b1a59ff4)": {
+      "section": "56",
+      "pdf_page": 6,
+      "printed_page": "6 of 18"
+    },
+    "57 PDF p. 6: 2.1. Experimental Setup and Measurement Procedure (ff1884a04b4db9a3:p6:57:e3915061cab7)": {
+      "section": "57",
+      "pdf_page": 6,
+      "printed_page": "6 of 18"
+    },
+    "58 PDF p. 6: 2.1. Experimental Setup and Measurement Procedure (ff1884a04b4db9a3:p6:58:d330c91832ec)": {
+      "section": "58",
+      "pdf_page": 6,
+      "printed_page": "6 of 18"
+    },
+    "59 PDF p. 6: 2.1. Experimental Setup and Measurement Procedure (ff1884a04b4db9a3:p6:59:921d3625d717)": {
+      "section": "59",
+      "pdf_page": 6,
+      "printed_page": "6 of 18"
+    },
+    "60 PDF p. 6: 2.1. Experimental Setup and Measurement Procedure (ff1884a04b4db9a3:p6:60:6fcd3b9cabdd)": {
+      "section": "60",
+      "pdf_page": 6,
+      "printed_page": "6 of 18"
+    },
+    "61 PDF p. 6: 2.1. Experimental Setup and Measurement Procedure (ff1884a04b4db9a3:p6:61:e2c33ff26113)": {
+      "section": "61",
+      "pdf_page": 6,
+      "printed_page": "6 of 18"
+    },
+    "62 PDF p. 6: 2.1. Experimental Setup and Measurement Procedure (ff1884a04b4db9a3:p6:62:a459728d77e7)": {
+      "section": "62",
+      "pdf_page": 6,
+      "printed_page": "6 of 18"
+    },
+    "63 PDF p. 6: 2.1. Experimental Setup and Measurement Procedure (ff1884a04b4db9a3:p6:63:9b99c3f25065)": {
+      "section": "63",
+      "pdf_page": 6,
+      "printed_page": "6 of 18"
+    },
+    "64 PDF p. 6: 2.1. Experimental Setup and Measurement Procedure (ff1884a04b4db9a3:p6:64:69432afe4b4b)": {
+      "section": "64",
+      "pdf_page": 6,
+      "printed_page": "6 of 18"
+    },
+    "65 PDF p. 6: 2.1. Experimental Setup and Measurement Procedure (ff1884a04b4db9a3:p6:65:b21fdc033ae5)": {
+      "section": "65",
+      "pdf_page": 6,
+      "printed_page": "6 of 18"
+    },
+    "66 PDF p. 6: 2.1. Experimental Setup and Measurement Procedure (ff1884a04b4db9a3:p6:66:3eaac1531c17)": {
+      "section": "66",
+      "pdf_page": 6,
+      "printed_page": "6 of 18"
+    },
+    "67 PDF p. 6: 2.1. Experimental Setup and Measurement Procedure (ff1884a04b4db9a3:p6:67:d6655945c9c8)": {
+      "section": "67",
+      "pdf_page": 6,
+      "printed_page": "6 of 18"
+    },
+    "68 PDF p. 6: 2.1. Experimental Setup and Measurement Procedure (ff1884a04b4db9a3:p6:68:d937851703f8)": {
+      "section": "68",
+      "pdf_page": 6,
+      "printed_page": "6 of 18"
+    },
+    "69 PDF p. 6: 2.2. Data Reduction (ff1884a04b4db9a3:p6:69:a3a71bfa7028)": {
+      "section": "69",
+      "pdf_page": 6,
+      "printed_page": "6 of 18"
+    },
+    "70 PDF p. 6: 2.2. Data Reduction (ff1884a04b4db9a3:p6:70:33dc486eb53b)": {
+      "section": "70",
+      "pdf_page": 6,
+      "printed_page": "6 of 18"
+    },
+    "71 PDF p. 6: 2.2. Data Reduction (ff1884a04b4db9a3:p6:71:b5a6362da1cf)": {
+      "section": "71",
+      "pdf_page": 6,
+      "printed_page": "6 of 18"
+    },
+    "72 PDF p. 7: 2.2. Data Reduction (ff1884a04b4db9a3:p7:72:e4f0c3aaa5f3)": {
+      "section": "72",
+      "pdf_page": 7,
+      "printed_page": "7 of 18"
+    },
+    "73 PDF p. 7: 2.2. Data Reduction (ff1884a04b4db9a3:p7:73:5a6c30e49a57)": {
+      "section": "73",
+      "pdf_page": 7,
+      "printed_page": "7 of 18"
+    },
+    "74 PDF p. 7: 2.2. Data Reduction (ff1884a04b4db9a3:p7:74:43b3a1dd8185)": {
+      "section": "74",
+      "pdf_page": 7,
+      "printed_page": "7 of 18"
+    },
+    "75 PDF p. 7: 2.2. Data Reduction (ff1884a04b4db9a3:p7:75:1a753678e2cf)": {
+      "section": "75",
+      "pdf_page": 7,
+      "printed_page": "7 of 18"
+    },
+    "76 PDF p. 7: 2.2. Data Reduction (ff1884a04b4db9a3:p7:76:3460fbc32364)": {
+      "section": "76",
+      "pdf_page": 7,
+      "printed_page": "7 of 18"
+    },
+    "77 PDF p. 7: 2.2. Data Reduction (ff1884a04b4db9a3:p7:77:b6407256fdf1)": {
+      "section": "77",
+      "pdf_page": 7,
+      "printed_page": "7 of 18"
+    },
+    "78 PDF p. 7: 2.2. Data Reduction (ff1884a04b4db9a3:p7:78:be775dca5cc8)": {
+      "section": "78",
+      "pdf_page": 7,
+      "printed_page": "7 of 18"
+    },
+    "79 PDF p. 7: 2.2. Data Reduction (ff1884a04b4db9a3:p7:79:fa5e378302b6)": {
+      "section": "79",
+      "pdf_page": 7,
+      "printed_page": "7 of 18"
+    },
+    "80 PDF p. 7: 2.2. Data Reduction (ff1884a04b4db9a3:p7:80:8e97e7424be0)": {
+      "section": "80",
+      "pdf_page": 7,
+      "printed_page": "7 of 18"
+    },
+    "81 PDF p. 7: 2.2. Data Reduction (ff1884a04b4db9a3:p7:81:e2d0d1e93bb0)": {
+      "section": "81",
+      "pdf_page": 7,
+      "printed_page": "7 of 18"
+    },
+    "82 PDF p. 7: 2.2. Data Reduction (ff1884a04b4db9a3:p7:82:850f9ef8d53c)": {
+      "section": "82",
+      "pdf_page": 7,
+      "printed_page": "7 of 18"
+    },
+    "83 PDF p. 7: 2.2. Data Reduction (ff1884a04b4db9a3:p7:83:5126c302f5f5)": {
+      "section": "83",
+      "pdf_page": 7,
+      "printed_page": "7 of 18"
+    },
+    "84 PDF p. 7: 2.2. Data Reduction (ff1884a04b4db9a3:p7:84:089d53cd1cbe)": {
+      "section": "84",
+      "pdf_page": 7,
+      "printed_page": "7 of 18"
+    },
+    "85 PDF p. 7: 2.2. Data Reduction (ff1884a04b4db9a3:p7:85:1e11deb02bc0)": {
+      "section": "85",
+      "pdf_page": 7,
+      "printed_page": "7 of 18"
+    },
+    "86 PDF p. 7: 2.2. Data Reduction (ff1884a04b4db9a3:p7:86:19abb82fff97)": {
+      "section": "86",
+      "pdf_page": 7,
+      "printed_page": "7 of 18"
+    },
+    "87 PDF p. 7: 2.2. Data Reduction (ff1884a04b4db9a3:p7:87:33c04eebe7d8)": {
+      "section": "87",
+      "pdf_page": 7,
+      "printed_page": "7 of 18"
+    },
+    "88 PDF p. 7: 2.2. Data Reduction (ff1884a04b4db9a3:p7:88:b06e1f52208c)": {
+      "section": "88",
+      "pdf_page": 7,
+      "printed_page": "7 of 18"
+    },
+    "89 PDF p. 7: 3. Results and Discussion (ff1884a04b4db9a3:p7:89:deeb0a101519)": {
+      "section": "89",
+      "pdf_page": 7,
+      "printed_page": "7 of 18"
+    },
+    "90 PDF p. 7: 3.1. Evaluation of the Cooling Process on the Coolant Side When Varying the Fouling of the (ff1884a04b4db9a3:p7:90:7ecb69f104c3)": {
+      "section": "90",
+      "pdf_page": 7,
+      "printed_page": "7 of 18"
+    },
+    "91 PDF p. 7: 3.1. Evaluation of the Cooling Process on the Coolant Side When Varying the Fouling of the (ff1884a04b4db9a3:p7:91:0dc071c0685e)": {
+      "section": "91",
+      "pdf_page": 7,
+      "printed_page": "7 of 18"
+    },
+    "92 PDF p. 7: 3.1. Evaluation of the Cooling Process on the Coolant Side When Varying the Fouling of the (ff1884a04b4db9a3:p7:92:0a7a10b4ab72)": {
+      "section": "92",
+      "pdf_page": 7,
+      "printed_page": "7 of 18"
+    },
+    "93 PDF p. 7: 3.1. Evaluation of the Cooling Process on the Coolant Side When Varying the Fouling of the (ff1884a04b4db9a3:p7:93:000eea76374d)": {
+      "section": "93",
+      "pdf_page": 7,
+      "printed_page": "7 of 18"
+    },
+    "94 PDF p. 7: 3.1. Evaluation of the Cooling Process on the Coolant Side When Varying the Fouling of the (ff1884a04b4db9a3:p7:94:ec75e078fbe9)": {
+      "section": "94",
+      "pdf_page": 7,
+      "printed_page": "7 of 18"
+    },
+    "95 PDF p. 8: 3.1. Evaluation of the Cooling Process on the Coolant Side When Varying the Fouling of the (ff1884a04b4db9a3:p8:95:d61da50da8ba)": {
+      "section": "95",
+      "pdf_page": 8,
+      "printed_page": "8 of 18"
+    },
+    "96 PDF p. 8: 3.1. Evaluation of the Cooling Process on the Coolant Side When Varying the Fouling of the (ff1884a04b4db9a3:p8:96:b683e6ce5312)": {
+      "section": "96",
+      "pdf_page": 8,
+      "printed_page": "8 of 18"
+    },
+    "97 PDF p. 8: 3.1. Evaluation of the Cooling Process on the Coolant Side When Varying the Fouling of the (ff1884a04b4db9a3:p8:97:6a2bac86cd84)": {
+      "section": "97",
+      "pdf_page": 8,
+      "printed_page": "8 of 18"
+    },
+    "98 PDF p. 8: 3.1. Evaluation of the Cooling Process on the Coolant Side When Varying the Fouling of the (ff1884a04b4db9a3:p8:98:6ed51a74471d)": {
+      "section": "98",
+      "pdf_page": 8,
+      "printed_page": "8 of 18"
+    },
+    "99 PDF p. 8: 3.1. Evaluation of the Cooling Process on the Coolant Side When Varying the Fouling of the (ff1884a04b4db9a3:p8:99:af9d1a4b3e82)": {
+      "section": "99",
+      "pdf_page": 8,
+      "printed_page": "8 of 18"
+    },
+    "100 PDF p. 8: 3.1. Evaluation of the Cooling Process on the Coolant Side When Varying the Fouling of the (ff1884a04b4db9a3:p8:100:3e6a3523fb6f)": {
+      "section": "100",
+      "pdf_page": 8,
+      "printed_page": "8 of 18"
+    },
+    "101 PDF p. 8: 3.1. Evaluation of the Cooling Process on the Coolant Side When Varying the Fouling of the (ff1884a04b4db9a3:p8:101:b4bcfdf08fff)": {
+      "section": "101",
+      "pdf_page": 8,
+      "printed_page": "8 of 18"
+    },
+    "102 PDF p. 8: 3.1. Evaluation of the Cooling Process on the Coolant Side When Varying the Fouling of the (ff1884a04b4db9a3:p8:102:1aa0dbedd10a)": {
+      "section": "102",
+      "pdf_page": 8,
+      "printed_page": "8 of 18"
+    },
+    "103 PDF p. 8: 3.1. Evaluation of the Cooling Process on the Coolant Side When Varying the Fouling of the (ff1884a04b4db9a3:p8:103:80214cf62993)": {
+      "section": "103",
+      "pdf_page": 8,
+      "printed_page": "8 of 18"
+    },
+    "104 PDF p. 8: 3.1. Evaluation of the Cooling Process on the Coolant Side When Varying the Fouling of the (ff1884a04b4db9a3:p8:104:234a908d1dec)": {
+      "section": "104",
+      "pdf_page": 8,
+      "printed_page": "8 of 18"
+    },
+    "105 PDF p. 8: 3.1. Evaluation of the Cooling Process on the Coolant Side When Varying the Fouling of the (ff1884a04b4db9a3:p8:105:b51ede0dcc75)": {
+      "section": "105",
+      "pdf_page": 8,
+      "printed_page": "8 of 18"
+    },
+    "106 PDF p. 8: 3.1. Evaluation of the Cooling Process on the Coolant Side When Varying the Fouling of the (ff1884a04b4db9a3:p8:106:6e26489afc21)": {
+      "section": "106",
+      "pdf_page": 8,
+      "printed_page": "8 of 18"
+    },
+    "107 PDF p. 8: 3.1. Evaluation of the Cooling Process on the Coolant Side When Varying the Fouling of the (ff1884a04b4db9a3:p8:107:2ef03ea6827f)": {
+      "section": "107",
+      "pdf_page": 8,
+      "printed_page": "8 of 18"
+    },
+    "108 PDF p. 8: 3.1. Evaluation of the Cooling Process on the Coolant Side When Varying the Fouling of the (ff1884a04b4db9a3:p8:108:95352c6f6bf7)": {
+      "section": "108",
+      "pdf_page": 8,
+      "printed_page": "8 of 18"
+    },
+    "109 PDF p. 8: 3.1. Evaluation of the Cooling Process on the Coolant Side When Varying the Fouling of the (ff1884a04b4db9a3:p8:109:72dcdfd6ac0b)": {
+      "section": "109",
+      "pdf_page": 8,
+      "printed_page": "8 of 18"
+    },
+    "110 PDF p. 9: 3.1. Evaluation of the Cooling Process on the Coolant Side When Varying the Fouling of the (ff1884a04b4db9a3:p9:110:671c284c72ba)": {
+      "section": "110",
+      "pdf_page": 9,
+      "printed_page": "9 of 18"
+    },
+    "111 PDF p. 9: 3.1. Evaluation of the Cooling Process on the Coolant Side When Varying the Fouling of the (ff1884a04b4db9a3:p9:111:09cdddc75b1f)": {
+      "section": "111",
+      "pdf_page": 9,
+      "printed_page": "9 of 18"
+    },
+    "112 PDF p. 9: 3.1. Evaluation of the Cooling Process on the Coolant Side When Varying the Fouling of the (ff1884a04b4db9a3:p9:112:4d02c8e15558)": {
+      "section": "112",
+      "pdf_page": 9,
+      "printed_page": "9 of 18"
+    },
+    "113 PDF p. 9: 3.1. Evaluation of the Cooling Process on the Coolant Side When Varying the Fouling of the (ff1884a04b4db9a3:p9:113:ea7b7751169a)": {
+      "section": "113",
+      "pdf_page": 9,
+      "printed_page": "9 of 18"
+    },
+    "114 PDF p. 9: 3.1. Evaluation of the Cooling Process on the Coolant Side When Varying the Fouling of the (ff1884a04b4db9a3:p9:114:5fe036424541)": {
+      "section": "114",
+      "pdf_page": 9,
+      "printed_page": "9 of 18"
+    },
+    "115 PDF p. 9: 3.1. Evaluation of the Cooling Process on the Coolant Side When Varying the Fouling of the (ff1884a04b4db9a3:p9:115:0def56321b90)": {
+      "section": "115",
+      "pdf_page": 9,
+      "printed_page": "9 of 18"
+    },
+    "116 PDF p. 9: 3.1. Evaluation of the Cooling Process on the Coolant Side When Varying the Fouling of the (ff1884a04b4db9a3:p9:116:70d173ed9a87)": {
+      "section": "116",
+      "pdf_page": 9,
+      "printed_page": "9 of 18"
+    },
+    "117 PDF p. 9: 3.1. Evaluation of the Cooling Process on the Coolant Side When Varying the Fouling of the (ff1884a04b4db9a3:p9:117:ed223b293d81)": {
+      "section": "117",
+      "pdf_page": 9,
+      "printed_page": "9 of 18"
+    },
+    "118 PDF p. 10: 3.1. Evaluation of the Cooling Process on the Coolant Side When Varying the Fouling of the (ff1884a04b4db9a3:p10:118:8cca9bdc8360)": {
+      "section": "118",
+      "pdf_page": 10,
+      "printed_page": "10 of 18"
+    },
+    "119 PDF p. 10: 3.1. Evaluation of the Cooling Process on the Coolant Side When Varying the Fouling of the (ff1884a04b4db9a3:p10:119:c014ee2f7302)": {
+      "section": "119",
+      "pdf_page": 10,
+      "printed_page": "10 of 18"
+    },
+    "120 PDF p. 10: 3.1. Evaluation of the Cooling Process on the Coolant Side When Varying the Fouling of the (ff1884a04b4db9a3:p10:120:7290a346fcc2)": {
+      "section": "120",
+      "pdf_page": 10,
+      "printed_page": "10 of 18"
+    },
+    "121 PDF p. 10: 3.1. Evaluation of the Cooling Process on the Coolant Side When Varying the Fouling of the (ff1884a04b4db9a3:p10:121:4d0bf2a31dd9)": {
+      "section": "121",
+      "pdf_page": 10,
+      "printed_page": "10 of 18"
+    },
+    "122 PDF p. 10: 3.1. Evaluation of the Cooling Process on the Coolant Side When Varying the Fouling of the (ff1884a04b4db9a3:p10:122:601b49888128)": {
+      "section": "122",
+      "pdf_page": 10,
+      "printed_page": "10 of 18"
+    },
+    "123 PDF p. 10: 3.1. Evaluation of the Cooling Process on the Coolant Side When Varying the Fouling of the (ff1884a04b4db9a3:p10:123:a5a080a27aae)": {
+      "section": "123",
+      "pdf_page": 10,
+      "printed_page": "10 of 18"
+    },
+    "124 PDF p. 10: 3.1. Evaluation of the Cooling Process on the Coolant Side When Varying the Fouling of the (ff1884a04b4db9a3:p10:124:e7f8650c7c8e)": {
+      "section": "124",
+      "pdf_page": 10,
+      "printed_page": "10 of 18"
+    },
+    "125 PDF p. 11: 3.2. Subsection Evaluation of the Cooling Process on the Air Side When Varying the Fouling of the (ff1884a04b4db9a3:p11:125:51cb49afe38b)": {
+      "section": "125",
+      "pdf_page": 11,
+      "printed_page": "11 of 18"
+    },
+    "126 PDF p. 11: 3.2. Subsection Evaluation of the Cooling Process on the Air Side When Varying the Fouling of the (ff1884a04b4db9a3:p11:126:153b26f6133b)": {
+      "section": "126",
+      "pdf_page": 11,
+      "printed_page": "11 of 18"
+    },
+    "127 PDF p. 11: 3.2. Subsection Evaluation of the Cooling Process on the Air Side When Varying the Fouling of the (ff1884a04b4db9a3:p11:127:7be16093cdbc)": {
+      "section": "127",
+      "pdf_page": 11,
+      "printed_page": "11 of 18"
+    },
+    "128 PDF p. 11: 3.2. Subsection Evaluation of the Cooling Process on the Air Side When Varying the Fouling of the (ff1884a04b4db9a3:p11:128:b818cdec6d79)": {
+      "section": "128",
+      "pdf_page": 11,
+      "printed_page": "11 of 18"
+    },
+    "129 PDF p. 11: 3.2. Subsection Evaluation of the Cooling Process on the Air Side When Varying the Fouling of the (ff1884a04b4db9a3:p11:129:32774af070d3)": {
+      "section": "129",
+      "pdf_page": 11,
+      "printed_page": "11 of 18"
+    },
+    "130 PDF p. 11: 3.2. Subsection Evaluation of the Cooling Process on the Air Side When Varying the Fouling of the (ff1884a04b4db9a3:p11:130:67c77505b607)": {
+      "section": "130",
+      "pdf_page": 11,
+      "printed_page": "11 of 18"
+    },
+    "131 PDF p. 11: 3.2. Subsection Evaluation of the Cooling Process on the Air Side When Varying the Fouling of the (ff1884a04b4db9a3:p11:131:f950251966f7)": {
+      "section": "131",
+      "pdf_page": 11,
+      "printed_page": "11 of 18"
+    },
+    "132 PDF p. 11: 3.2. Subsection Evaluation of the Cooling Process on the Air Side When Varying the Fouling of the (ff1884a04b4db9a3:p11:132:ef1db61bddfa)": {
+      "section": "132",
+      "pdf_page": 11,
+      "printed_page": "11 of 18"
+    },
+    "133 PDF p. 11: 3.2. Subsection Evaluation of the Cooling Process on the Air Side When Varying the Fouling of the (ff1884a04b4db9a3:p11:133:832c26950c3d)": {
+      "section": "133",
+      "pdf_page": 11,
+      "printed_page": "11 of 18"
+    },
+    "134 PDF p. 11: 125.5 W/(m2·K) to 123.0 W/(m2·K) in the case of a 100% clogged cooler. It can be concluded (ff1884a04b4db9a3:p11:134:85d10ea4884f)": {
+      "section": "134",
+      "pdf_page": 11,
+      "printed_page": "11 of 18"
+    },
+    "135 PDF p. 12: 125.5 W/(m2·K) to 123.0 W/(m2·K) in the case of a 100% clogged cooler. It can be concluded (ff1884a04b4db9a3:p12:135:03663aaa2a8a)": {
+      "section": "135",
+      "pdf_page": 12,
+      "printed_page": "12 of 18"
+    },
+    "136 PDF p. 12: 125.5 W/(m2·K) to 123.0 W/(m2·K) in the case of a 100% clogged cooler. It can be concluded (ff1884a04b4db9a3:p12:136:34f92c9f01b4)": {
+      "section": "136",
+      "pdf_page": 12,
+      "printed_page": "12 of 18"
+    },
+    "137 PDF p. 12: 125.5 W/(m2·K) to 123.0 W/(m2·K) in the case of a 100% clogged cooler. It can be concluded (ff1884a04b4db9a3:p12:137:fabf3ef278e0)": {
+      "section": "137",
+      "pdf_page": 12,
+      "printed_page": "12 of 18"
+    },
+    "138 PDF p. 12: 125.5 W/(m2·K) to 123.0 W/(m2·K) in the case of a 100% clogged cooler. It can be concluded (ff1884a04b4db9a3:p12:138:531ced5c5492)": {
+      "section": "138",
+      "pdf_page": 12,
+      "printed_page": "12 of 18"
+    },
+    "139 PDF p. 12: 125.5 W/(m2·K) to 123.0 W/(m2·K) in the case of a 100% clogged cooler. It can be concluded (ff1884a04b4db9a3:p12:139:16aa19564f73)": {
+      "section": "139",
+      "pdf_page": 12,
+      "printed_page": "12 of 18"
+    },
+    "140 PDF p. 12: 125.5 W/(m2·K) to 123.0 W/(m2·K) in the case of a 100% clogged cooler. It can be concluded (ff1884a04b4db9a3:p12:140:cda8a9a1f18b)": {
+      "section": "140",
+      "pdf_page": 12,
+      "printed_page": "12 of 18"
+    },
+    "141 PDF p. 12: 125.5 W/(m2·K) to 123.0 W/(m2·K) in the case of a 100% clogged cooler. It can be concluded (ff1884a04b4db9a3:p12:141:6a5f5b20b187)": {
+      "section": "141",
+      "pdf_page": 12,
+      "printed_page": "12 of 18"
+    },
+    "142 PDF p. 12: 125.5 W/(m2·K) to 123.0 W/(m2·K) in the case of a 100% clogged cooler. It can be concluded (ff1884a04b4db9a3:p12:142:d2f8e17ef986)": {
+      "section": "142",
+      "pdf_page": 12,
+      "printed_page": "12 of 18"
+    },
+    "143 PDF p. 12: 125.5 W/(m2·K) to 123.0 W/(m2·K) in the case of a 100% clogged cooler. It can be concluded (ff1884a04b4db9a3:p12:143:5908809f3a91)": {
+      "section": "143",
+      "pdf_page": 12,
+      "printed_page": "12 of 18"
+    },
+    "144 PDF p. 13: 125.5 W/(m2·K) to 123.0 W/(m2·K) in the case of a 100% clogged cooler. It can be concluded (ff1884a04b4db9a3:p13:144:71700284b246)": {
+      "section": "144",
+      "pdf_page": 13,
+      "printed_page": "13 of 18"
+    },
+    "145 PDF p. 13: 125.5 W/(m2·K) to 123.0 W/(m2·K) in the case of a 100% clogged cooler. It can be concluded (ff1884a04b4db9a3:p13:145:a7a5eeb414a0)": {
+      "section": "145",
+      "pdf_page": 13,
+      "printed_page": "13 of 18"
+    },
+    "146 PDF p. 13: 125.5 W/(m2·K) to 123.0 W/(m2·K) in the case of a 100% clogged cooler. It can be concluded (ff1884a04b4db9a3:p13:146:61050126161c)": {
+      "section": "146",
+      "pdf_page": 13,
+      "printed_page": "13 of 18"
+    },
+    "147 PDF p. 13: 125.5 W/(m2·K) to 123.0 W/(m2·K) in the case of a 100% clogged cooler. It can be concluded (ff1884a04b4db9a3:p13:147:d6c69a01e47b)": {
+      "section": "147",
+      "pdf_page": 13,
+      "printed_page": "13 of 18"
+    },
+    "148 PDF p. 13: 125.5 W/(m2·K) to 123.0 W/(m2·K) in the case of a 100% clogged cooler. It can be concluded (ff1884a04b4db9a3:p13:148:85085bf33c90)": {
+      "section": "148",
+      "pdf_page": 13,
+      "printed_page": "13 of 18"
+    },
+    "149 PDF p. 13: 125.5 W/(m2·K) to 123.0 W/(m2·K) in the case of a 100% clogged cooler. It can be concluded (ff1884a04b4db9a3:p13:149:e2bed11dab4a)": {
+      "section": "149",
+      "pdf_page": 13,
+      "printed_page": "13 of 18"
+    },
+    "150 PDF p. 13: 125.5 W/(m2·K) to 123.0 W/(m2·K) in the case of a 100% clogged cooler. It can be concluded (ff1884a04b4db9a3:p13:150:5db015019e3a)": {
+      "section": "150",
+      "pdf_page": 13,
+      "printed_page": "13 of 18"
+    },
+    "151 PDF p. 13: 125.5 W/(m2·K) to 123.0 W/(m2·K) in the case of a 100% clogged cooler. It can be concluded (ff1884a04b4db9a3:p13:151:6741db803b84)": {
+      "section": "151",
+      "pdf_page": 13,
+      "printed_page": "13 of 18"
+    },
+    "152 PDF p. 13: 125.5 W/(m2·K) to 123.0 W/(m2·K) in the case of a 100% clogged cooler. It can be concluded (ff1884a04b4db9a3:p13:152:e9041fa35770)": {
+      "section": "152",
+      "pdf_page": 13,
+      "printed_page": "13 of 18"
+    },
+    "153 PDF p. 13: 125.5 W/(m2·K) to 123.0 W/(m2·K) in the case of a 100% clogged cooler. It can be concluded (ff1884a04b4db9a3:p13:153:5e74354990d7)": {
+      "section": "153",
+      "pdf_page": 13,
+      "printed_page": "13 of 18"
+    },
+    "154 PDF p. 13: 125.5 W/(m2·K) to 123.0 W/(m2·K) in the case of a 100% clogged cooler. It can be concluded (ff1884a04b4db9a3:p13:154:98535f5d5a83)": {
+      "section": "154",
+      "pdf_page": 13,
+      "printed_page": "13 of 18"
+    },
+    "155 PDF p. 13: 125.5 W/(m2·K) to 123.0 W/(m2·K) in the case of a 100% clogged cooler. It can be concluded (ff1884a04b4db9a3:p13:155:5bbe0dc507e5)": {
+      "section": "155",
+      "pdf_page": 13,
+      "printed_page": "13 of 18"
+    },
+    "156 PDF p. 13: 125.5 W/(m2·K) to 123.0 W/(m2·K) in the case of a 100% clogged cooler. It can be concluded (ff1884a04b4db9a3:p13:156:f000adb1ad41)": {
+      "section": "156",
+      "pdf_page": 13,
+      "printed_page": "13 of 18"
+    },
+    "157 PDF p. 13: 125.5 W/(m2·K) to 123.0 W/(m2·K) in the case of a 100% clogged cooler. It can be concluded (ff1884a04b4db9a3:p13:157:ecd3e558518c)": {
+      "section": "157",
+      "pdf_page": 13,
+      "printed_page": "13 of 18"
+    },
+    "158 PDF p. 13: 125.5 W/(m2·K) to 123.0 W/(m2·K) in the case of a 100% clogged cooler. It can be concluded (ff1884a04b4db9a3:p13:158:6167c718aec7)": {
+      "section": "158",
+      "pdf_page": 13,
+      "printed_page": "13 of 18"
+    },
+    "159 PDF p. 13: 125.5 W/(m2·K) to 123.0 W/(m2·K) in the case of a 100% clogged cooler. It can be concluded (ff1884a04b4db9a3:p13:159:d48df2140c70)": {
+      "section": "159",
+      "pdf_page": 13,
+      "printed_page": "13 of 18"
+    },
+    "160 PDF p. 13: 125.5 W/(m2·K) to 123.0 W/(m2·K) in the case of a 100% clogged cooler. It can be concluded (ff1884a04b4db9a3:p13:160:1c451b57813a)": {
+      "section": "160",
+      "pdf_page": 13,
+      "printed_page": "13 of 18"
+    },
+    "161 PDF p. 13: 125.5 W/(m2·K) to 123.0 W/(m2·K) in the case of a 100% clogged cooler. It can be concluded (ff1884a04b4db9a3:p13:161:26849561d73c)": {
+      "section": "161",
+      "pdf_page": 13,
+      "printed_page": "13 of 18"
+    },
+    "162 PDF p. 13: 125.5 W/(m2·K) to 123.0 W/(m2·K) in the case of a 100% clogged cooler. It can be concluded (ff1884a04b4db9a3:p13:162:4a5640bebfe7)": {
+      "section": "162",
+      "pdf_page": 13,
+      "printed_page": "13 of 18"
+    },
+    "163 PDF p. 14: 125.5 W/(m2·K) to 123.0 W/(m2·K) in the case of a 100% clogged cooler. It can be concluded (ff1884a04b4db9a3:p14:163:84e6ac9abbe6)": {
+      "section": "163",
+      "pdf_page": 14,
+      "printed_page": "14 of 18"
+    },
+    "164 PDF p. 14: 125.5 W/(m2·K) to 123.0 W/(m2·K) in the case of a 100% clogged cooler. It can be concluded (ff1884a04b4db9a3:p14:164:5c07d5889487)": {
+      "section": "164",
+      "pdf_page": 14,
+      "printed_page": "14 of 18"
+    },
+    "165 PDF p. 14: 125.5 W/(m2·K) to 123.0 W/(m2·K) in the case of a 100% clogged cooler. It can be concluded (ff1884a04b4db9a3:p14:165:cd04faa87bec)": {
+      "section": "165",
+      "pdf_page": 14,
+      "printed_page": "14 of 18"
+    },
+    "166 PDF p. 14: 125.5 W/(m2·K) to 123.0 W/(m2·K) in the case of a 100% clogged cooler. It can be concluded (ff1884a04b4db9a3:p14:166:b5b9f2c507e9)": {
+      "section": "166",
+      "pdf_page": 14,
+      "printed_page": "14 of 18"
+    },
+    "167 PDF p. 14: 125.5 W/(m2·K) to 123.0 W/(m2·K) in the case of a 100% clogged cooler. It can be concluded (ff1884a04b4db9a3:p14:167:f10fcc68d77b)": {
+      "section": "167",
+      "pdf_page": 14,
+      "printed_page": "14 of 18"
+    },
+    "168 PDF p. 14: 125.5 W/(m2·K) to 123.0 W/(m2·K) in the case of a 100% clogged cooler. It can be concluded (ff1884a04b4db9a3:p14:168:7e1e6f2914ee)": {
+      "section": "168",
+      "pdf_page": 14,
+      "printed_page": "14 of 18"
+    },
+    "169 PDF p. 14: 125.5 W/(m2·K) to 123.0 W/(m2·K) in the case of a 100% clogged cooler. It can be concluded (ff1884a04b4db9a3:p14:169:f0e61f39c88e)": {
+      "section": "169",
+      "pdf_page": 14,
+      "printed_page": "14 of 18"
+    },
+    "170 PDF p. 15: 125.5 W/(m2·K) to 123.0 W/(m2·K) in the case of a 100% clogged cooler. It can be concluded (ff1884a04b4db9a3:p15:170:b9f612c568fb)": {
+      "section": "170",
+      "pdf_page": 15,
+      "printed_page": "15 of 18"
+    },
+    "171 PDF p. 15: 125.5 W/(m2·K) to 123.0 W/(m2·K) in the case of a 100% clogged cooler. It can be concluded (ff1884a04b4db9a3:p15:171:8f6bc5ac06b8)": {
+      "section": "171",
+      "pdf_page": 15,
+      "printed_page": "15 of 18"
+    },
+    "172 PDF p. 15: 125.5 W/(m2·K) to 123.0 W/(m2·K) in the case of a 100% clogged cooler. It can be concluded (ff1884a04b4db9a3:p15:172:b95aa3ad895a)": {
+      "section": "172",
+      "pdf_page": 15,
+      "printed_page": "15 of 18"
+    },
+    "173 PDF p. 15: 125.5 W/(m2·K) to 123.0 W/(m2·K) in the case of a 100% clogged cooler. It can be concluded (ff1884a04b4db9a3:p15:173:5521987d214f)": {
+      "section": "173",
+      "pdf_page": 15,
+      "printed_page": "15 of 18"
+    },
+    "174 PDF p. 15: 125.5 W/(m2·K) to 123.0 W/(m2·K) in the case of a 100% clogged cooler. It can be concluded (ff1884a04b4db9a3:p15:174:ee7dd72afa65)": {
+      "section": "174",
+      "pdf_page": 15,
+      "printed_page": "15 of 18"
+    },
+    "175 PDF p. 15: 4. Conclusions (ff1884a04b4db9a3:p15:175:ca5916d77dae)": {
+      "section": "175",
+      "pdf_page": 15,
+      "printed_page": "15 of 18"
+    },
+    "176 PDF p. 15: 4. Conclusions (ff1884a04b4db9a3:p15:176:ad9a0bf6e815)": {
+      "section": "176",
+      "pdf_page": 15,
+      "printed_page": "15 of 18"
+    },
+    "177 PDF p. 15: 4. Conclusions (ff1884a04b4db9a3:p15:177:108494bf2069)": {
+      "section": "177",
+      "pdf_page": 15,
+      "printed_page": "15 of 18"
+    },
+    "178 PDF p. 15: 4. Conclusions (ff1884a04b4db9a3:p15:178:15491c43df50)": {
+      "section": "178",
+      "pdf_page": 15,
+      "printed_page": "15 of 18"
+    },
+    "179 PDF p. 16: 4. Conclusions (ff1884a04b4db9a3:p16:179:4e9c22259099)": {
+      "section": "179",
+      "pdf_page": 16,
+      "printed_page": "16 of 18"
+    },
+    "180 PDF p. 16: 4. Conclusions (ff1884a04b4db9a3:p16:180:e161e40756fe)": {
+      "section": "180",
+      "pdf_page": 16,
+      "printed_page": "16 of 18"
+    },
+    "181 PDF p. 16: 4. Conclusions (ff1884a04b4db9a3:p16:181:0d4a5e466e63)": {
+      "section": "181",
+      "pdf_page": 16,
+      "printed_page": "16 of 18"
+    },
+    "182 PDF p. 16: 4. Conclusions (ff1884a04b4db9a3:p16:182:d911bf5b5a73)": {
+      "section": "182",
+      "pdf_page": 16,
+      "printed_page": "16 of 18"
+    },
+    "183 PDF p. 16: 4. Conclusions (ff1884a04b4db9a3:p16:183:2931239a31a0)": {
+      "section": "183",
+      "pdf_page": 16,
+      "printed_page": "16 of 18"
+    },
+    "184 PDF p. 17: 4. Conclusions (ff1884a04b4db9a3:p17:184:5178506ad6f6)": {
+      "section": "184",
+      "pdf_page": 17,
+      "printed_page": "17 of 18"
+    }
+  },
+  "bibliography": {
+    "doi": "10.3390/app152211924",
+    "source_id": "sha256:ff1884a04b4db9a3f0bbbe1f9f92975e446e1d1fc0c1a211a266e858c66bf84a",
+    "title": "Evaluation of Heat Transfer Parameters of the Car Engine Cooler with the External Heat Exchange Surface Clogged by Silt Soil",
+    "authors": [
+      "Zuzana Brodnianská",
+      "Marek Lipnický"
+    ],
+    "year": 2025,
+    "publisher": "MDPI",
+    "venue": "Not established",
+    "license": "CC-BY-4.0",
+    "registry_endpoint": "",
+    "verified_at": "2026-12-22T07:19:53.330326+00:00",
+    "acceptance_policy": "local_research",
+    "verification_scope": "Audit core metadata matched to local PDF; license and registry not evaluated"
+  },
+  "modification_notice": "Front matter, reference section and trailing matter, repeated margins and extraction noise removed; whitespace/Unicode normalized; page-bounded chunks. Not technical approval.",
+  "content_type": "local_research_source_text"
+}

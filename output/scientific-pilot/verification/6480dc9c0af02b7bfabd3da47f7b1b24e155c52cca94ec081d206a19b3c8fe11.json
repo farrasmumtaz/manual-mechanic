@@ -1,0 +1,588 @@
+{
+  "endpoint": "https://api.crossref.org/works/10.3390%2Fs20113307",
+  "retrieved_at": "2026-12-21T18:36:23.386670+00:00",
+  "response_sha256": "3dd9f1865d5b6d07d9fb3f0ff424360cc36c0da239fdf4e61a653c1b45346768",
+  "response": {
+    "status": "ok",
+    "message-type": "work",
+    "message-version": "1.0.0",
+    "message": {
+      "indexed": {
+        "date-parts": [
+          [
+            2026,
+            9,
+            26
+          ]
+        ],
+        "date-time": "2026-09-26T13:15:20Z",
+        "timestamp": 1790428520052,
+        "version": "4.1.0"
+      },
+      "reference-count": 43,
+      "publisher": "MDPI AG",
+      "issue": "11",
+      "license": [
+        {
+          "start": {
+            "date-parts": [
+              [
+                2020,
+                6,
+                10
+              ]
+            ],
+            "date-time": "2020-06-10T00:00:00Z",
+            "timestamp": 1591747200000
+          },
+          "content-version": "vor",
+          "delay-in-days": 0,
+          "URL": "https://creativecommons.org/licenses/by/4.0/"
+        }
+      ],
+      "content-domain": {
+        "domain": [],
+        "crossmark-restriction": false
+      },
+      "short-container-title": [
+        "Sensors"
+      ],
+      "abstract": "<jats:p>Condition monitoring (CM) is a useful application in industry 4.0, where the machine’s health is controlled by computational intelligence methods. Data-driven models, especially from the field of deep learning, are efficient solutions for the analysis of time series sensor data due to their ability to recognize patterns in high dimensional data and to track the temporal evolution of the signal. Despite the excellent performance of deep learning models in many applications, additional requirements regarding the interpretability of machine learning models are getting relevant. In this work, we present a study on the sensitivity of sensors in a deep learning based CM system providing high-level information about the relevance of the sensors. Several convolutional neural networks (CNN) have been constructed from a multisensory dataset for the prediction of different degradation states in a hydraulic system. An attribution analysis of the input features provided insights about the contribution of each sensor in the prediction of the classifier. Relevant sensors were identified, and CNN models built on the selected sensors resulted equal in prediction quality to the original models. The information about the relevance of sensors is useful for the system’s design to decide timely on the required sensors.</jats:p>",
+      "DOI": "10.3390/s20113307",
+      "type": "journal-article",
+      "created": {
+        "date-parts": [
+          [
+            2020,
+            6,
+            15
+          ]
+        ],
+        "date-time": "2020-06-15T05:56:27Z",
+        "timestamp": 1592200587000
+      },
+      "page": "3307",
+      "update-policy": "https://doi.org/10.3390/mdpi_crossmark_policy",
+      "source": "Crossref",
+      "is-referenced-by-count": 30,
+      "title": [
+        "Sensitivity Analysis of Sensors in a Hydraulic Condition Monitoring System Using CNN Models"
+      ],
+      "prefix": "10.3390",
+      "volume": "20",
+      "author": [
+        {
+          "ORCID": "https://orcid.org/0000-0002-7543-8686",
+          "authenticated-orcid": false,
+          "given": "Caroline",
+          "family": "König",
+          "sequence": "first",
+          "affiliation": [
+            {
+              "name": "Department of Computer Science, Universitat Politècnica de Catalunya, UPC BarcelonaTech, 08034 Barcelona, Spain"
+            },
+            {
+              "name": "ISA DATA S.L, Molins de Rei, 08750 Barcelona, Spain"
+            }
+          ],
+          "role": [
+            {
+              "vocabulary": "crossref",
+              "role": "author"
+            }
+          ]
+        },
+        {
+          "ORCID": "https://orcid.org/0000-0001-5418-7585",
+          "authenticated-orcid": false,
+          "given": "Ahmed Mohamed",
+          "family": "Helmi",
+          "sequence": "additional",
+          "affiliation": [
+            {
+              "name": "Department of Computer and Systems Engineering, Faculty of Engineering, Zagazig University, Zagazig 44519, Egypt"
+            }
+          ],
+          "role": [
+            {
+              "vocabulary": "crossref",
+              "role": "author"
+            }
+          ]
+        }
+      ],
+      "member": "1968",
+      "published-online": {
+        "date-parts": [
+          [
+            2020,
+            6,
+            10
+          ]
+        ]
+      },
+      "reference": [
+        {
+          "key": "ref_1",
+          "doi-asserted-by": "crossref",
+          "unstructured": "Higgs, P.A., Parkin, R., Jackson, M., Al-Habaibeh, A., Zorriassatine, F., and Coy, J. (2004, January 19–22). A Survey on Condition Monitoring Systems in Industry. Proceedings of the ASME 7th Biennial Conference on Engineering Systems Design and Analysis, Manchester, UK.",
+          "DOI": "10.1115/ESDA2004-58216"
+        },
+        {
+          "key": "ref_2",
+          "unstructured": "Ran, Y., Zhou, X., Lin, P., Wen, Y., and Deng, R. (2019). A Survey of Predictive Maintenance: Systems, Purposes and Approaches. arXiv."
+        },
+        {
+          "key": "ref_3",
+          "doi-asserted-by": "crossref",
+          "first-page": "90690",
+          "DOI": "10.1109/ACCESS.2019.2926527",
+          "article-title": "A comprehensive review of condition based prognostic maintenance (CBPM) for induction motor",
+          "volume": "7",
+          "author": "Kumar",
+          "year": "2019",
+          "journal-title": "IEEE Access"
+        },
+        {
+          "key": "ref_4",
+          "doi-asserted-by": "crossref",
+          "unstructured": "Li, Z., Wang, K., and He, Y. (2016). Industry 4.0-potentials for Predictive Maintenance. Advances in Economics, Business and Management Research, Atlantis Press.",
+          "DOI": "10.2991/iwama-16.2016.8"
+        },
+        {
+          "key": "ref_5",
+          "doi-asserted-by": "crossref",
+          "first-page": "213",
+          "DOI": "10.1016/j.ymssp.2018.05.050",
+          "article-title": "Deep learning and its applications to machine health monitoring",
+          "volume": "115",
+          "author": "Zhao",
+          "year": "2019",
+          "journal-title": "Mech. Syst. Signal Process."
+        },
+        {
+          "key": "ref_6",
+          "doi-asserted-by": "crossref",
+          "first-page": "57078",
+          "DOI": "10.1109/ACCESS.2019.2912621",
+          "article-title": "Condition monitoring of wind turbine gearbox bearing based on deep learning model",
+          "volume": "7",
+          "author": "Fu",
+          "year": "2019",
+          "journal-title": "IEEE Access"
+        },
+        {
+          "key": "ref_7",
+          "doi-asserted-by": "crossref",
+          "unstructured": "Zhao, R., Yan, R., Wang, J., and Mao, K. (2017). Learning to monitor machine health with convolutional bi-directional LSTM networks. Sensors, 17.",
+          "DOI": "10.3390/s17020273"
+        },
+        {
+          "key": "ref_8",
+          "doi-asserted-by": "crossref",
+          "first-page": "2278",
+          "DOI": "10.1109/5.726791",
+          "article-title": "Gradient-based learning applied to document recognition",
+          "volume": "86",
+          "author": "LeCun",
+          "year": "1998",
+          "journal-title": "Proc. IEEE"
+        },
+        {
+          "key": "ref_9",
+          "doi-asserted-by": "crossref",
+          "first-page": "1798",
+          "DOI": "10.1109/TPAMI.2013.50",
+          "article-title": "Representation learning: A review and new perspectives",
+          "volume": "35",
+          "author": "Bengio",
+          "year": "2013",
+          "journal-title": "IEEE Trans. Pattern Anal. Mach. Intell."
+        },
+        {
+          "key": "ref_10",
+          "doi-asserted-by": "crossref",
+          "first-page": "662",
+          "DOI": "10.1016/j.ymssp.2019.02.051",
+          "article-title": "Vibration based condition monitoring and fault diagnosis of wind turbine planetary gearbox: A review",
+          "volume": "126",
+          "author": "Wang",
+          "year": "2019",
+          "journal-title": "Mech. Syst. Signal Process."
+        },
+        {
+          "key": "ref_11",
+          "doi-asserted-by": "crossref",
+          "first-page": "869",
+          "DOI": "10.1109/TIM.2013.2245180",
+          "article-title": "Semisupervised distance-preserving self-organizing map for machine-defect detection and classification",
+          "volume": "62",
+          "author": "Li",
+          "year": "2013",
+          "journal-title": "IEEE Trans. Instrum. Meas."
+        },
+        {
+          "key": "ref_12",
+          "doi-asserted-by": "crossref",
+          "first-page": "436",
+          "DOI": "10.1038/nature14539",
+          "article-title": "Deep learning",
+          "volume": "521",
+          "author": "LeCun",
+          "year": "2015",
+          "journal-title": "Nature"
+        },
+        {
+          "key": "ref_13",
+          "first-page": "5067651",
+          "article-title": "Deep learning enabled fault diagnosis using time-frequency image analysis of rolling element bearings",
+          "volume": "2017",
+          "author": "Verstraete",
+          "year": "2017",
+          "journal-title": "Shock Vib."
+        },
+        {
+          "key": "ref_14",
+          "doi-asserted-by": "crossref",
+          "first-page": "1",
+          "DOI": "10.1016/j.measurement.2017.07.017",
+          "article-title": "A convolutional neural network based feature learning and fault diagnosis method for the condition monitoring of gearbox",
+          "volume": "111",
+          "author": "Jing",
+          "year": "2017",
+          "journal-title": "Measurement"
+        },
+        {
+          "key": "ref_15",
+          "doi-asserted-by": "crossref",
+          "unstructured": "Helwig, N., Pignanelli, E., and Schütze, A. (2015, January 11–14). Condition Monitoring of a Complex Hydraulic System Using Multivariate Statistics. Proceedings of the 2015 IEEE International Instrumentation and Measurement Technology Conference (I2MTC), Pisa, Italy.",
+          "DOI": "10.1109/I2MTC.2015.7151267"
+        },
+        {
+          "key": "ref_16",
+          "doi-asserted-by": "crossref",
+          "first-page": "1225",
+          "DOI": "10.1016/j.proeng.2015.08.835",
+          "article-title": "Identification and quantification of hydraulic system faults based on multivariate statistics using spectral vibration features",
+          "volume": "120",
+          "author": "Helwig",
+          "year": "2015",
+          "journal-title": "Procedia Eng."
+        },
+        {
+          "key": "ref_17",
+          "doi-asserted-by": "crossref",
+          "unstructured": "Chawathe, S.S. (2019, January 7–9). Condition Monitoring of Hydraulic Systems by Classifying Sensor Data Streams. Proceedings of the 2019 IEEE 9th Annual Computing and Communication Workshop and Conference (CCWC), Las Vegas, NV, USA.",
+          "DOI": "10.1109/CCWC.2019.8666564"
+        },
+        {
+          "key": "ref_18",
+          "unstructured": "Ancona, M., Ceolini, E., Öztireli, C., Gross, M., Ancona, M., Ceolini, E., Öztireli, C., and Gross, M. (2017). A Unified View of Gradient-based Attribution Methods for Deep Neural Networks. NIPS Workshop on Interpreting, Explaining and Visualizing Deep Learning-Now What? (NIPS 2017), ETH Zurich."
+        },
+        {
+          "key": "ref_19",
+          "doi-asserted-by": "crossref",
+          "first-page": "139",
+          "DOI": "10.1016/j.mfglet.2018.01.005",
+          "article-title": "A fog computing industrial cyber-physical system for embedded low-latency machine learning Industry 4.0 applications",
+          "volume": "15",
+          "author": "Gallagher",
+          "year": "2018",
+          "journal-title": "Manuf. Lett."
+        },
+        {
+          "key": "ref_20",
+          "doi-asserted-by": "crossref",
+          "unstructured": "Adams, S., Meekins, R., Beling, P.A., Farinholt, K., Brown, N., Polter, S., and Dong, Q. (2017, January 2–5). A Comparison of Feature Selection and Feature Extraction Techniques for Condition Monitoring of a Hydraulic Actuator. Proceedings of the Annual Conference of the Prognostics and Health Management Society 2017, St. Petersburg, FL, USA.",
+          "DOI": "10.36001/phmconf.2017.v9i1.2452"
+        },
+        {
+          "key": "ref_21",
+          "doi-asserted-by": "crossref",
+          "first-page": "79",
+          "DOI": "10.1007/s10845-016-1228-8",
+          "article-title": "A review of diagnostic and prognostic capabilities and best practices for manufacturing",
+          "volume": "30",
+          "author": "Vogl",
+          "year": "2019",
+          "journal-title": "J. Intell. Manuf."
+        },
+        {
+          "key": "ref_22",
+          "doi-asserted-by": "crossref",
+          "unstructured": "Helu, M., and Weiss, B. (July, January 27). The Current State of Sensing, Health Management, and Control for Small-to-medium-sized Manufacturers. Proceedings of the ASME 2016 11th International Manufacturing Science and Engineering Conference, Blacksburg, VA, USA.",
+          "DOI": "10.1115/MSEC2016-8783"
+        },
+        {
+          "key": "ref_23",
+          "doi-asserted-by": "crossref",
+          "unstructured": "Zeiler, M.D., and Fergus, R. (2014). Visualizing and Understanding Convolutional Networks. European Conference on Computer Vision, Springer.",
+          "DOI": "10.1007/978-3-319-10590-1_53"
+        },
+        {
+          "key": "ref_24",
+          "first-page": "81",
+          "article-title": "On-line condition monitoring systems for hydraulic machines",
+          "volume": "10",
+          "author": "Lovrec",
+          "year": "2012",
+          "journal-title": "Facta Univ. Ser. Mech. Eng."
+        },
+        {
+          "key": "ref_25",
+          "doi-asserted-by": "crossref",
+          "first-page": "968",
+          "DOI": "10.1016/j.ijrefrig.2011.01.006",
+          "article-title": "Neural model for forecasting temperature in a distribution network of cooling water supplied to systems producing petroleum products",
+          "volume": "34",
+          "author": "Malinowski",
+          "year": "2011",
+          "journal-title": "Int. J. Refrig."
+        },
+        {
+          "key": "ref_26",
+          "doi-asserted-by": "crossref",
+          "first-page": "715",
+          "DOI": "10.1007/s11771-012-1062-x",
+          "article-title": "A reversibly used cooling tower with adaptive neuro-fuzzy inference system",
+          "volume": "19",
+          "author": "Wu",
+          "year": "2012",
+          "journal-title": "J. Cent. South Univ."
+        },
+        {
+          "key": "ref_27",
+          "doi-asserted-by": "crossref",
+          "first-page": "359",
+          "DOI": "10.5194/jsss-7-359-2018",
+          "article-title": "Sensors 4.0–smart sensors and measurement technology enable Industry 4.0",
+          "volume": "7",
+          "author": "Helwig",
+          "year": "2018",
+          "journal-title": "J. Sens. Sens. Syst."
+        },
+        {
+          "key": "ref_28",
+          "doi-asserted-by": "crossref",
+          "first-page": "1449",
+          "DOI": "10.1109/JPROC.2015.2460697",
+          "article-title": "Multimodal data fusion: An overview of methods, challenges, and prospects",
+          "volume": "103",
+          "author": "Lahat",
+          "year": "2015",
+          "journal-title": "Proc. IEEE"
+        },
+        {
+          "key": "ref_29",
+          "doi-asserted-by": "crossref",
+          "first-page": "1",
+          "DOI": "10.1109/LSENS.2018.2878908",
+          "article-title": "Multilevel Sensor Fusion With Deep Learning",
+          "volume": "3",
+          "author": "Vielzeuf",
+          "year": "2018",
+          "journal-title": "IEEE Sens. Lett."
+        },
+        {
+          "key": "ref_30",
+          "doi-asserted-by": "crossref",
+          "first-page": "101",
+          "DOI": "10.1109/TMECH.2017.2728371",
+          "article-title": "Fault diagnosis for rotating machinery using multiple sensors and convolutional neural networks",
+          "volume": "23",
+          "author": "Xia",
+          "year": "2017",
+          "journal-title": "IEEE/ASME Trans. Mechatron."
+        },
+        {
+          "key": "ref_31",
+          "doi-asserted-by": "crossref",
+          "unstructured": "Zheng, H., Fu, J., Mei, T., and Luo, J. (2017, January 22–29). Learning Multi-attention Convolutional Neural Network for Fine-grained Image Recognition. Proceedings of the IEEE International Conference on Computer Vision, Venice, Italy.",
+          "DOI": "10.1109/ICCV.2017.557"
+        },
+        {
+          "key": "ref_32",
+          "doi-asserted-by": "crossref",
+          "first-page": "1",
+          "DOI": "10.1016/j.jprocont.2019.05.002",
+          "article-title": "A deep autoencoder feature learning method for process pattern recognition",
+          "volume": "79",
+          "author": "Yu",
+          "year": "2019",
+          "journal-title": "J. Process Control"
+        },
+        {
+          "key": "ref_33",
+          "doi-asserted-by": "crossref",
+          "first-page": "516",
+          "DOI": "10.1016/j.promfg.2020.02.039",
+          "article-title": "Predictive model for the degradation state of a hydraulic system with dimensionality reduction",
+          "volume": "42",
+          "author": "Quatrini",
+          "year": "2020",
+          "journal-title": "Procedia Manuf."
+        },
+        {
+          "key": "ref_34",
+          "unstructured": "Zabihi, M., Rad, A.B., Kiranyaz, S., Särkkä, S., and Gabbouj, M. (2019). 1d convolutional neural network models for sleep arousal detection. arXiv."
+        },
+        {
+          "key": "ref_35",
+          "doi-asserted-by": "crossref",
+          "unstructured": "Ayachi, R., Afif, M., Said, Y., and Atri, M. (2018). Strided Convolution Instead of Max Pooling for Memory Efficiency of Convolutional Neural Networks. International Conference on the Sciences of Electronics, Technologies of Information and Telecommunications, Springer.",
+          "DOI": "10.1007/978-3-030-21005-2_23"
+        },
+        {
+          "key": "ref_36",
+          "doi-asserted-by": "crossref",
+          "unstructured": "Szegedy, C., Vanhoucke, V., Ioffe, S., Shlens, J., and Wojna, Z. (2016, January 27–30). Rethinking the Inception Architecture for Computer Vision. Proceedings of the IEEE Conference on Computer Vision and Pattern Recognition, Las Vegas, NV, USA.",
+          "DOI": "10.1109/CVPR.2016.308"
+        },
+        {
+          "key": "ref_37",
+          "first-page": "1",
+          "article-title": "Diagnosing and predicting wind turbine faults from SCADA data using support vector machines",
+          "volume": "9",
+          "author": "Leahy",
+          "year": "2018",
+          "journal-title": "Int. J. Progn. Health Manag."
+        },
+        {
+          "key": "ref_38",
+          "first-page": "2",
+          "article-title": "Evaluation measures for models assessment over imbalanced data sets",
+          "volume": "3",
+          "author": "Bekkar",
+          "year": "2013",
+          "journal-title": "J. Inf. Eng. Appl."
+        },
+        {
+          "key": "ref_39",
+          "doi-asserted-by": "crossref",
+          "first-page": "103114",
+          "DOI": "10.1016/j.compind.2019.07.004",
+          "article-title": "Dynamic condition monitoring method based on dimensionality reduction techniques for data-limited industrial environments",
+          "volume": "112",
+          "author": "Ferreiro",
+          "year": "2019",
+          "journal-title": "Comput. Ind."
+        },
+        {
+          "key": "ref_40",
+          "doi-asserted-by": "crossref",
+          "first-page": "427",
+          "DOI": "10.1016/j.ipm.2009.03.002",
+          "article-title": "A systematic analysis of performance measures for classification tasks",
+          "volume": "45",
+          "author": "Sokolova",
+          "year": "2009",
+          "journal-title": "Inf. Process. Manag."
+        },
+        {
+          "key": "ref_41",
+          "doi-asserted-by": "crossref",
+          "first-page": "1",
+          "DOI": "10.1016/j.dsp.2017.10.011",
+          "article-title": "Methods for interpreting and understanding deep neural networks",
+          "volume": "73",
+          "author": "Montavon",
+          "year": "2018",
+          "journal-title": "Digit. Signal Process."
+        },
+        {
+          "key": "ref_42",
+          "first-page": "072027",
+          "article-title": "Wind Turbine Failures-tackling Current Problems in Failure Data Analysis",
+          "volume": "Volume 753",
+          "author": "Reder",
+          "year": "2016",
+          "journal-title": "Journal of Physics: Conference Series"
+        },
+        {
+          "key": "ref_43",
+          "doi-asserted-by": "crossref",
+          "unstructured": "Jaritz, M., De Charette, R., Wirbel, E., Perrotton, X., and Nashashibi, F. (2018, January 5–8). Sparse and Dense Data with Cnns: Depth Completion and Semantic Segmentation. Proceedings of the 2018 International Conference on 3D Vision (3DV), Verona, Italy.",
+          "DOI": "10.1109/3DV.2018.00017"
+        }
+      ],
+      "container-title": [
+        "Sensors"
+      ],
+      "original-title": [],
+      "language": "en",
+      "link": [
+        {
+          "URL": "https://www.mdpi.com/1424-8220/20/11/3307/pdf",
+          "content-type": "unspecified",
+          "content-version": "vor",
+          "intended-application": "similarity-checking"
+        }
+      ],
+      "deposited": {
+        "date-parts": [
+          [
+            2025,
+            10,
+            11
+          ]
+        ],
+        "date-time": "2025-10-11T09:37:31Z",
+        "timestamp": 1760175451000
+      },
+      "score": 1,
+      "resource": {
+        "primary": {
+          "URL": "https://www.mdpi.com/1424-8220/20/11/3307"
+        }
+      },
+      "subtitle": [],
+      "short-title": [],
+      "issued": {
+        "date-parts": [
+          [
+            2020,
+            6,
+            10
+          ]
+        ]
+      },
+      "references-count": 43,
+      "journal-issue": {
+        "issue": "11",
+        "published-online": {
+          "date-parts": [
+            [
+              2020,
+              6
+            ]
+          ]
+        }
+      },
+      "alternative-id": [
+        "s20113307"
+      ],
+      "URL": "https://doi.org/10.3390/s20113307",
+      "relation": {},
+      "ISSN": [
+        "1424-8220"
+      ],
+      "issn-type": [
+        {
+          "value": "1424-8220",
+          "type": "electronic"
+        }
+      ],
+      "subject": [],
+      "published": {
+        "date-parts": [
+          [
+            2020,
+            6,
+            10
+          ]
+        ]
+      }
+    }
+  },
+  "canonical_response_sha256": "ae0fa6bc1489992914e824a93180e3fc307aee5932422d978c26b23d34c89691"
+}

@@ -1,0 +1,455 @@
+{
+  "slug": "paper_0f84e1224b373c47d69e",
+  "title": "Artificial Intelligence Agent-Enabled Predictive Maintenance: Conceptual Proposal and Basic Framework",
+  "scope": "general",
+  "manufacturer": "Not applicable: scientific research, not manufacturer documentation",
+  "publisher": "MDPI",
+  "source_host": "doi.org (resolver; original download host not established)",
+  "document_number": "10.3390/computers14080329",
+  "revision": "Not stated: source identified by DOI or SHA-256",
+  "url": "https://doi.org/10.3390/computers14080329",
+  "source_sha256": "48ca2713e22c5fe72bca3b9d85d971ab3d0ea91f6e46926084ba7fc285c0fac0",
+  "rights_status": "local_research_unverified",
+  "applicability": [],
+  "bibliography": {
+    "doi": "10.3390/computers14080329",
+    "source_id": "sha256:48ca2713e22c5fe72bca3b9d85d971ab3d0ea91f6e46926084ba7fc285c0fac0",
+    "title": "Artificial Intelligence Agent-Enabled Predictive Maintenance: Conceptual Proposal and Basic Framework",
+    "authors": [
+      "Wenyu Jiang",
+      "Fuwen Hu"
+    ],
+    "year": 2025,
+    "publisher": "MDPI",
+    "venue": "Computers",
+    "license": "CC-BY-4.0",
+    "registry_endpoint": "",
+    "verified_at": "2026-12-22T07:21:33.963646+00:00",
+    "acceptance_policy": "local_research",
+    "verification_scope": "Audit core metadata matched to local PDF; license and registry not evaluated"
+  },
+  "content_type": "local_research_source_text",
+  "modification_notice": "Front matter, reference section and trailing matter, repeated margins and extraction noise removed; whitespace/Unicode normalized; page-bounded chunks. Not technical approval.",
+  "sections": [
+    {
+      "section": "1",
+      "heading": "PDF p. 1: Abstract (48ca2713e22c5fe7:p1:1:ec53243abd13)",
+      "pdf_page": 1,
+      "printed_page": "not detected; PDF p. 1",
+      "summary": "Abstract Predictive maintenance (PdM) represents a significant evolution in maintenance strategies. However, challenges such as system integration complexity, data quality, and data avail- ability are intricately intertwined, collectively impacting the successful deployment of PdM systems. Recently, large model-based agents, or agentic artificial intelligence (AI), have evolved from simple task automation to active problem-solving and strategic decision- making. As such, we propose an AI agent-enabled PdM method that leverages an agentic AI development platform to streamline the development of a multimodal data-based fault detection agent, a RAG (retrieval-augmented generation)-based fault classification agent, a large model-based fault diagnosis agent, and a digital twin-based fault handling simulation agent. This approach breaks through the limitations of traditional PdM, which relies heavily on single models. This combination of “AI workflow + large reasoning models + opera- tional knowledge base + digital twin” integrates the concepts of BaaS (backend as a service) and LLMOps (large language model operations), constructing an end-to-end intelligent closed loop from data perception to decision execution. Furthermore, a tentative prototype is demonstrated to show the technology stack and the system integration methods of the agentic AI-based PdM. Keywords: predictive maintenance; agentic artificial intelligence; large language models; large language model operations"
+    },
+    {
+      "section": "2",
+      "heading": "PDF p. 1: 1. Introduction (48ca2713e22c5fe7:p1:2:1565764fbcde)",
+      "pdf_page": 1,
+      "printed_page": "not detected; PDF p. 1",
+      "summary": "1. Introduction Basically, maintenance approaches are categorized into three foundational types: re- active, preventive, and predictive [ 1,2]. Condition-based maintenance (CBM; for more abbreviations in the text, see the list of abbreviations at the end) and reliability-centered maintenance (RCM) represent advanced evolutions of predictive maintenance (PdM), where CBM focuses on real-time health indicators, while RCM prioritizes critical compo- nents via reliability analysis. Reactive maintenance (or run-to-failure) operates passively, addressing issues solely after equipment breakdowns occur, invariably causing unplanned downtime and emergency repairs [3,4]. Conversely, preventive maintenance (PM) adheres strictly to fixed time/usage schedules, performing routine servicing irrespective of actual equipment condition, often resulting in unnecessary upkeep. PdM leverages big data and artificial intelligence (AI)-driven analytics—synthesizing equipment process data, mathe- matical models, and mechanical insights—to forecast failures proactively, enabling precisely timed interventions based on condition monitoring. Briefly, RCM optimizes critical asset management; PdM and CBM use data-driven intelligence to minimize downtime; PM Computers 2025, 14, 329 https://doi.org/10.3390/computers14080329"
+    },
+    {
+      "section": "3",
+      "heading": "PDF p. 2: 1. Introduction (48ca2713e22c5fe7:p2:3:ce7a0ab79d50)",
+      "pdf_page": 2,
+      "printed_page": "2 of 15",
+      "summary": "offers predictability at the risk of over-maintenance; and reactive maintenance remains a costly last-resort strategy [5,6]. In fact, PdM presents considerable challenges that often hinder its successful imple- mentation, with many solutions achieving less accuracy or falling far short of expectations. One primary obstacle is the interdisciplinary complexity and talent gap, and effective PdM necessitates a blend of data science, AI, the Internet of Things (IoT), engineering physics, and specialized domain knowledge. Unfortunately, few organizations possess this cross- functional expertise, leading to misaligned solutions that overlook real-world operational constraints and fail to integrate adequately between data teams and field engineers [7,8]. Moreover, the high initial investment required for sensors, infrastructure upgrades, and specialized software creates financial barriers, particularly when coupled with long pay- back periods and difficulty in quantifying return on investment (ROI) [9,10]. Data quality and accessibility also pose significant challenges, as historical fault data is often scarce or incomplete, while legacy equipment may lack adequate sensor systems. Additionally, issues such as poor sensor calibration and environmental noise can produce “dirty data” that misguides predictive models. The disconnect between historical model training and live operational environments further complicates matters, as these models can quickly"
+    },
+    {
+      "section": "4",
+      "heading": "PDF p. 2: 1. Introduction (48ca2713e22c5fe7:p2:4:af81f07ff683)",
+      "pdf_page": 2,
+      "printed_page": "2 of 15",
+      "summary": "degrade due to factors like equipment aging and material variability [10,11]. Furthermore, insufficient integration of domain knowledge often leads to misunderstandings of equip- ment failure mechanisms, exacerbated by staff turnover and an inadequate encoding of physical laws into models. Operational fragmentation occurs when PdM initiatives are isolated from maintenance workflows, reducing their effectiveness. Ultimately, the success of PdM relies on addressing these multifaceted challenges through continuous investment, fostering cross-departmental collaboration, and focusing on both technical robustness and organizational readiness [12]. The dynamic development of industrial systems in recent years has been increasingly shaped by the transition from Industry 4.0, characterized by digitalization, automation, and connectivity, to the emerging paradigm of Industry 5.0 [13,14]. Recent developments in the Maintenance 5.0 concept have created implementation challenges and possibili- ties. Maintenance 4.0 represents the digital evolution of maintenance within Industry 4.0, leveraging technologies like IoT, AI, and digital twin (DT) to enable predictive and autonomous decision-making. It focuses on real-time data analytics, failure prediction, and seamless integration with cyber–physical production systems to optimize asset per- formance and minimize downtime. Operators primarily supervise automated processes,"
+    },
+    {
+      "section": "5",
+      "heading": "PDF p. 2: 1. Introduction (48ca2713e22c5fe7:p2:5:1dfb1a60171f)",
+      "pdf_page": 2,
+      "printed_page": "2 of 15",
+      "summary": "with limited emphasis on sustainability or human factors. While significantly improv- ing efficiency, this approach remains technology-centric and reactive to predefined risks rather than systemic disruptions [15,16]. Maintenance 5.0 transcends its predecessor by aligning with Industry 5.0 pillars: sustainability, resilience, and human-centricity [17]. It transforms maintenance into a strategic function that balances technical performance with environmental stewardship (e.g., circular economy practices) and operator well-being (e.g., virtual reality (VR)-guided collaboration) [18]. Enabled by human–AI teams and adaptive technologies like cobots, it prioritizes system recoverability from disruptions, ethical gover- nance, and long-term value creation. This paradigm shifts operators from supervisors to co-designers, embedding resilience engineering and triple-bottom-line accountability into maintenance workflows. Moreover, the rapid development of large models (LMs), including large language models (LLMs) and multimodal vision–language models (VLMs), has led to transforma- tive changes across various industries [19]. Unlike traditional machine learning methods, LLMs can effectively integrate multimodal data, including structured sensor data and unstructured maintenance logs, technical manuals, and operational records [ 20]. This"
+    },
+    {
+      "section": "6",
+      "heading": "PDF p. 3: 1. Introduction (48ca2713e22c5fe7:p3:6:4a490dc3a3b7)",
+      "pdf_page": 3,
+      "printed_page": "3 of 15",
+      "summary": "integration capability enables LLMs to identify failure patterns that traditional machine learning methods often overlook. For instance, by correlating compressor vibration data with technician annotations on chemical exposure, LLMs can recognize degradation mech- anisms undetectable by numerical models alone. Moreover, LLMs demonstrate exceptional adaptability to specific operational environments, allowing them to learn from domain- specific historical data. In addition to these inherent advantages, LLMs can also be used as the cognitive core of an agent system, connecting modular components such as memory, planning, a toolkit, and an executable workflow to expand its applicability [21]. However, LLMs are prone to hallucinations, produce seemingly reasonable but incorrect output, and often misunderstand users’ intentions, which is unacceptable in the field of PdM. In terms of technical implementation, retrieval-augmented generation (RAG) significantly enhances LLM performance in industrial settings [22]. By integrating LLMs with domain-specific knowledge bases, RAG enables models to access up-to-date technical documentation, maintenance records, and operational procedures, thereby delivering more accurate and contextually relevant predictions. This approach is particularly suitable for data-sparse industrial applications, where models can semantically enrich input sequence data to enhance collaborative decision-making capabilities with plant operators [23]."
+    },
+    {
+      "section": "7",
+      "heading": "PDF p. 3: 1. Introduction (48ca2713e22c5fe7:p3:7:de1985dfa2fa)",
+      "pdf_page": 3,
+      "printed_page": "3 of 15",
+      "summary": "With the rapid progress of LMs, the development of general-purpose intelligent agents powered by them has become achievable. AI agents, also referred to as agentic AI, constitute autonomous entities endowed with the capabilities to comprehend and respond to human inputs, perceive their environment, formulate decisions, and execute actions within diverse settings—spanning physical, virtual, or mixed-reality domains—to accomplish predefined objectives [24]. They come in various forms, ranging from virtual assistants to sophisticated multi-agent systems that coordinate logistics or financial operations [25]. This evolution signifies a significant shift in how organizations leverage AI to enhance productivity and improve human–machine interactions, marking a pivotal moment in the ongoing digital transformation. Briefly, the core architecture of LM-based agents comprises five synergistic modules: the planning module decomposes tasks and generates strategies; the memory module manages short-term context and long-term knowledge storage; the action module executes embodied operations or tool invocations; the interaction module facilitates collaboration among agents, humans, and environments; and the security module ensures privacy, threat resilience, and ethical compliance. Through integrated data flows and feedback loops, these modules enable autonomous, goal-directed operation across physical,"
+    },
+    {
+      "section": "8",
+      "heading": "PDF p. 3: 1. Introduction (48ca2713e22c5fe7:p3:8:56c086384b0f)",
+      "pdf_page": 3,
+      "printed_page": "3 of 15",
+      "summary": "virtual, or mixed-reality settings while enhancing system reliability and security [26,27]. In particular, no-code/low-code platforms specializing in AI application development (like Coze and Dify) and visual workflow automation platforms with AI capabilities (like n8n) empower non-developers to build, customize, and deploy AI-powered applications. This includes creating chatbots, RAG-powered assistants, and agent-like workflows by leveraging LLMs through intuitive interfaces, pre-built templates, and simplified configu- ration of components like data sources and actions. Inspired by the rapid progress of LMs and the large language model operations (LLMOps), this work aims to propose the method of agentic AI-based PdM. The basic contributions include the following: First, the basic reference architecture of agentic AI-based PdM is proposed. Reference architectures help to capture the essence of existing standards, norms, and conceptual framework models and the vision of future needs and evolution to provide guidance to assist in developing new systems of agentic AI-based PdM. Second, an exploratory implementation roadmap of agentic AI-based PdM is demon- strated. The implementation roadmap innovatively integrates AI agents, diagnosis knowl- edge graphs, large model reasoning, and DTs into a core framework for PdM, breaking through the limitations of traditional PdM’s reliance on single models. For optimizing"
+    },
+    {
+      "section": "9",
+      "heading": "PDF p. 4: 1. Introduction (48ca2713e22c5fe7:p4:9:37de0da2f85e)",
+      "pdf_page": 4,
+      "printed_page": "4 of 15",
+      "summary": "bandwidth, resilience, and responsiveness of the complex PdM system, the edge–fog–cloud architecture is prioritized by tiering resources: edge nodes handle real-time, low-latency tasks; fog nodes process zonal data aggregation and mid-tier analytics; and the cloud manages global-scale computation and storage. This combination of “multi-agent (collabo- ration of data, models, and simulation) + RAG (diagnosis knowledge base) + reasoning engine (LMs) + LLM-powered applications (agentic AI builder)” constructs an end-to-end intelligent closed loop from data perception to decision execution."
+    },
+    {
+      "section": "10",
+      "heading": "PDF p. 4: 2. AI Agent Development (48ca2713e22c5fe7:p4:10:f1b1443f0d10)",
+      "pdf_page": 4,
+      "printed_page": "4 of 15",
+      "summary": "2. AI Agent Development"
+    },
+    {
+      "section": "11",
+      "heading": "PDF p. 4: 2.1. AI Agent Pyramid (48ca2713e22c5fe7:p4:11:e7734aaa6730)",
+      "pdf_page": 4,
+      "printed_page": "4 of 15",
+      "summary": "2.1. AI Agent Pyramid AI agent construction platforms are specialized subsets of LLM application devel- opment frameworks that enable developers to build, deploy, and manage goal-oriented, autonomous AI systems. These platforms abstract low-level complexities (e.g., tool orches- tration, memory management) while providing modular components for agent design. Unlike generic LLM application builders, they emphasize autonomy, multi-step reasoning, and environmental interaction [28]. LLMOps extends MLOps (machine learning opera- tions) principles to specialize in the operational management of LLM-centric systems. It first handles the unique LLM challenges: hallucination mitigation, prompt versioning, RAG pipeline monitoring, and cost-efficient scaling of stateless APIs (application pro- gramming interfaces). Second, it streamlines the lifecycle stages: data curation → prompt engineering/fine-tuning → deployment → evaluation (e.g., benchmark-driven validation) → monitoring (latency, drift, ethics) → continuous iteration [ 29]. MLOps, in contrast, focuses on end-to-end lifecycle management for traditional machine learning models (e.g., random forests and convolutional neural networks), prioritizing reproducibility, A/B testing, and drift detection in statistical patterns."
+    },
+    {
+      "section": "12",
+      "heading": "PDF p. 4: 2.1. AI Agent Pyramid (48ca2713e22c5fe7:p4:12:a7621e64a1c5)",
+      "pdf_page": 4,
+      "printed_page": "4 of 15",
+      "summary": "Figure 1 classifies agent development into three hierarchical tiers based on techni-"
+    },
+    {
+      "section": "13",
+      "heading": "PDF p. 4: 2.1. AI Agent Pyramid (48ca2713e22c5fe7:p4:13:2586865bdade)",
+      "pdf_page": 4,
+      "printed_page": "4 of 15",
+      "summary": "cal complexity. At the foundational level (L1, platform-driven), developers utilize no- code/low-code platforms such as Dify or Coze for rapid deployment, trading minimal coding requirements for constrained customization. Progressing to the intermediate tier (L2, API-driven), practitioners integrate LLM APIs (e.g., OpenAI and Anthropic) directly, achieving moderate control at the cost of limited built-in orchestration capabilities. The apex tier (L3, custom-built) implements full-stack agent frameworks like LangChain or AutoGen, offering maximum flexibility while incurring high DevOps/MLOps overhead. Each ascending tier demands progressively greater technical expertise but enables deeper alignment with complex requirements such as real-time analytics and enterprise-grade security."
+    },
+    {
+      "section": "14",
+      "heading": "PDF p. 4: 2.1. AI Agent Pyramid (48ca2713e22c5fe7:p4:14:125476e9dc88)",
+      "pdf_page": 4,
+      "printed_page": "4 of 15",
+      "summary": "Figure 1. AI agent applications pyramid."
+    },
+    {
+      "section": "15",
+      "heading": "PDF p. 5: 2.2. AI Agent Development Platform (48ca2713e22c5fe7:p5:15:942736aaa151)",
+      "pdf_page": 5,
+      "printed_page": "5 of 15",
+      "summary": "2.2. AI Agent Development Platform The emergence of various AI agent construction frameworks has significantly trans- formed how developers create and deploy intelligent agents [30]. The goal of LLMOps is to ensure the efficient, scalable, and secure use of these powerful AI models for building and running real-world applications. It involves various aspects, including model training, deployment, monitoring, updates, security, and compliance [31]."
+    },
+    {
+      "section": "16",
+      "heading": "PDF p. 5: 2.2. AI Agent Development Platform (48ca2713e22c5fe7:p5:16:d96ba4a0e890)",
+      "pdf_page": 5,
+      "printed_page": "5 of 15",
+      "summary": "As cataloged in Table 1, the AI agent development ecosystem has evolved into three"
+    },
+    {
+      "section": "17",
+      "heading": "PDF p. 5: 2.2. AI Agent Development Platform (48ca2713e22c5fe7:p5:17:990300820989)",
+      "pdf_page": 5,
+      "printed_page": "5 of 15",
+      "summary": "distinct technical tiers: L1 low-code platforms (Dify/Coze) accelerate deployment through visual orchestration but limit deep customization; L2 API-driven tools (OpenAI Assistants + LangSmith) enable lightweight integration with observability for rapid prototyping; and L3 full-code frameworks (LangChain/AutoGen/Haystack) support complex system devel- opment at the cost of MLOps overhead. Innovations like Haystack’s hybrid retrieval refine domain-specific accuracy, while MetaGPT pioneers agent-driven software development. This evolution centers on solving core LLMOps challenges—balancing development speed, reasoning reliability, and enterprise security—transitioning agents from experimental tools to production-grade systems."
+    },
+    {
+      "section": "18",
+      "heading": "PDF p. 5: 2.2. AI Agent Development Platform (48ca2713e22c5fe7:p5:18:cdcb1ca75a65)",
+      "pdf_page": 5,
+      "printed_page": "5 of 15",
+      "summary": "Table 1. AI agent development platforms or toolkits."
+    },
+    {
+      "section": "19",
+      "heading": "PDF p. 5: 2.2. AI Agent Development Platform (48ca2713e22c5fe7:p5:19:dd8c5a91e83d)",
+      "pdf_page": 5,
+      "printed_page": "5 of 15",
+      "summary": "Technical Tier Tools Key Platforms Core Architecture Technical Differentiation L1: Low-Code Platforms • Dify Visual orchestration engine • Built-in LLMOps (monitoring/eval) • Enterprise RBAC/SSO integration Rapid deployment of secure enterprise assistants • Coze Plugin-based interaction design • Multimodal extensions (image/voice) • Cross-platform bot deployment (WeChat/Discord) Consumer-facing social agents • Bubble Web application generator • No-code API connectors • Dynamic data binding Business workflow automation (CRM/ERP integration) L2: API-Driven Layer • OpenAI Assistant API Function calling engine • Code interpreter + file retrieval Lightweight knowledge assistants • Anthropic Claude Kit Constitutional AI constraints • Self-correction mechanisms • Structured output control High-risk compliance agents • LangSmith LLM observability layer • Chain call cost/latency tracing • Prompt version comparison LLM application debugging L3: Full-Code Frameworks • LangChain Modular chaining (LCEL) • 200+ tool integration • Async chain scheduling Complex RAG pipelines • AutoGen Conversational programming • Interruptible agent sessions • Human-in-the-loop tuning Multi-expert collaboration • Haystack Neural search framework • Hybrid retrieval (keyword + vector) • Domain fine-tuning High-precision domain knowledge base • CrewAI Organizational modeling • Task dependency graphs • Resource contention handling Enterprise task decomposition • LangGraph State machine engine • Cyclic workflow"
+    },
+    {
+      "section": "20",
+      "heading": "PDF p. 5: 2.2. AI Agent Development Platform (48ca2713e22c5fe7:p5:20:af59002ea29d)",
+      "pdf_page": 5,
+      "printed_page": "5 of 15",
+      "summary": "checkpoints • Distributed agent coordination Real-time supply chain tracking"
+    },
+    {
+      "section": "21",
+      "heading": "PDF p. 6: 2.2. AI Agent Development Platform (48ca2713e22c5fe7:p6:21:2489819551fa)",
+      "pdf_page": 6,
+      "printed_page": "6 of 15",
+      "summary": "Two critical dimensions can guide the AI agent development tooling choices: team expertise and solution longevity. For teams with limited AI skills, low-code L1 platforms like Dify or Coze are optimal, accelerating deployment through visual interfaces. Teams with moderate expertise branch based on project lifespan: short-term prototypes align with L2 tools (OpenAI Assistants + LangSmith for API-driven agility and observability), whereas long-term solutions warrant L3 frameworks like AutoGen or Haystack for deeper customization. Highly skilled teams default to L3 frameworks such as LangChain or Cre- wAI, accepting higher DevOps overhead for maximum control in complex scenarios. This structured approach balances development speed against technical flexibility—prioritizing rapid iteration for transient needs while steering sustained initiatives toward scalable, enterprise-grade architectures. AI agents interact with external resources (databases and APIs) and other agents via standardized protocols to enable cross-platform collaboration and resolve system integra- tion barriers. Protocol types are defined by interaction targets: context-oriented protocols (e.g., model context protocol, MCP) and inter-agent protocols (e.g., agent-to-agent, A2A). MCP provides a unified abstraction layer for agents to discover and access contextual resources (prompts, tools, and data). MCP decouples agents from underlying imple-"
+    },
+    {
+      "section": "22",
+      "heading": "PDF p. 6: 2.2. AI Agent Development Platform (48ca2713e22c5fe7:p6:22:84c753a5fc3f)",
+      "pdf_page": 6,
+      "printed_page": "6 of 15",
+      "summary": "mentations through semantic specifications, allowing framework-agnostic integration of community-hosted MCP servers. This enables automated workflows like data scraping and cross-system API orchestration without language/framework constraints. A2A governs stateful collaboration between multiple agents for complex tasks. A2A standardizes mes- sage passing (intent/result routing), state synchronization (task progress), and joint output aggregation, supporting conversational coordination and delegated subtask execution."
+    },
+    {
+      "section": "23",
+      "heading": "PDF p. 6: 3. AI Agent Architecture for Predictive Maintenance (48ca2713e22c5fe7:p6:23:b7e0921d4ec4)",
+      "pdf_page": 6,
+      "printed_page": "6 of 15",
+      "summary": "3. AI Agent Architecture for Predictive Maintenance"
+    },
+    {
+      "section": "24",
+      "heading": "PDF p. 6: 3. AI Agent Architecture for Predictive Maintenance (48ca2713e22c5fe7:p6:24:7e11ea26b199)",
+      "pdf_page": 6,
+      "printed_page": "6 of 15",
+      "summary": "Figure 2 illustrates an integrated AI agent architecture for industrial PdM, form-"
+    },
+    {
+      "section": "25",
+      "heading": "PDF p. 6: 3. AI Agent Architecture for Predictive Maintenance (48ca2713e22c5fe7:p6:25:acdc589f23e4)",
+      "pdf_page": 6,
+      "printed_page": "6 of 15",
+      "summary": "ing a closed-loop system from physical assets to proactive actions. The design bridges edge/cloud layers and digital twins to overcome data scarcity and model brittleness while enabling physics-informed AI."
+    },
+    {
+      "section": "26",
+      "heading": "PDF p. 6: 3.1. Data Acquisition and Preprocessing (48ca2713e22c5fe7:p6:26:af0085339d6c)",
+      "pdf_page": 6,
+      "printed_page": "6 of 15",
+      "summary": "3.1. Data Acquisition and Preprocessing Industrial equipment (e.g., turbines and pumps) instrumented with IIoT (industrial Internet of Things) sensors streams raw operational data (vibration, temperature, and pressure) to an edge gateway. This gateway performs latency-sensitive preprocessing: noise filtering, compression, and downsampling [32,33]. Processed data feeds into a unified ingestion pipeline where feature extraction (e.g., fast Fourier transform (FFT) for vibration) and normalization occur. Crucially, this stage outputs structured telemetry synchronized with the digital twin’s virtual sensors, ensuring temporal alignment between the physical and virtual worlds."
+    },
+    {
+      "section": "27",
+      "heading": "PDF p. 6: 3.2. Digital Twin (48ca2713e22c5fe7:p6:27:88b894832b4c)",
+      "pdf_page": 6,
+      "printed_page": "6 of 15",
+      "summary": "3.2. Digital Twin The DT serves as a physics-based virtual replica that synergizes with AI through three critical mechanisms [34,35]: (1) real-time anomaly diagnosis via counterfactual simulations (e.g., modeling “bearing clearance + 0.1 mm” to pinpoint root causes by comparing simu- lated vs. actual sensor outputs), (2) synthetic failure data generation for training AI agents on rare faults (e.g., turbine blade crack propagation) to enable accurate remaining useful life (RUL) forecasting, and (3) closed-loop validation of maintenance actions by simulating operational impacts (downtime, energy costs) against constraints like sustainability targets. This physics–AI fusion resolves PdM’s core challenges: data scarcity, model brittleness, and operational silos [36,37]."
+    },
+    {
+      "section": "28",
+      "heading": "PDF p. 7: 3.2. Digital Twin (48ca2713e22c5fe7:p7:28:7f0cb96958a5)",
+      "pdf_page": 7,
+      "printed_page": "7 of 15",
+      "summary": "Figure 2. AI agent architecture for predictive maintenance."
+    },
+    {
+      "section": "29",
+      "heading": "PDF p. 7: 3.3. AI Agent Core (48ca2713e22c5fe7:p7:29:66f98a908637)",
+      "pdf_page": 7,
+      "printed_page": "7 of 15",
+      "summary": "3.3. AI Agent Core Once preprocessed, the data enters the AI agent core, which is structured into four interconnected modules. The perception module integrates multi-source data (IIoT sensors, digital twin simulations, and external APIs) to construct a unified operational context for"
+    },
+    {
+      "section": "30",
+      "heading": "PDF p. 7: 3.3. AI Agent Core (48ca2713e22c5fe7:p7:30:87f635e0cce3)",
+      "pdf_page": 7,
+      "printed_page": "7 of 15",
+      "summary": "real-time monitoring. Next, as illustrated in Figure 3, the reasoning engine serves as the"
+    },
+    {
+      "section": "31",
+      "heading": "PDF p. 7: 3.3. AI Agent Core (48ca2713e22c5fe7:p7:31:77a0673fe6b5)",
+      "pdf_page": 7,
+      "printed_page": "7 of 15",
+      "summary": "“cognitive hub,” utilizing LLM reasoning techniques, such as DeepSeek models, to analyze data against a knowledge graph containing equipment manuals, failure histories, and physics models. This integration facilitates root cause diagnosis and failure prediction. The action planner translates insights derived from the reasoning engine into executable strategies that prioritize maintenance tasks, trigger alerts, or adjust production sched- ules. Lastly, the learning module acts as the “adaptive brain” of the architecture, refining the agent through reinforcement learning by incorporating feedback from maintenance outcomes, thus updating the knowledge graph and optimizing future decision-making processes [38,39]."
+    },
+    {
+      "section": "32",
+      "heading": "PDF p. 8: 3.3. AI Agent Core (48ca2713e22c5fe7:p8:32:6d7c090e9970)",
+      "pdf_page": 8,
+      "printed_page": "8 of 15",
+      "summary": "Figure 3. Reasoning engine for predictive maintenance."
+    },
+    {
+      "section": "33",
+      "heading": "PDF p. 8: 3.4. Knowledge Integration (48ca2713e22c5fe7:p8:33:f306f767de30)",
+      "pdf_page": 8,
+      "printed_page": "8 of 15",
+      "summary": "3.4. Knowledge Integration The reasoning engine interfaces with two critical knowledge repositories [40,41]. The big data platform stores historical sensor data, maintenance records, and performance logs, enabling comprehensive trend analysis. The knowledge graph, a semantic network, links equipment schematics, failure modes, and repair protocols, facilitating contextual reasoning; for example, if a bearing experiences vibration at 200 Hz combined with high temperature, it may indicate lubrication failure. Finally, the action planner dispatches optimized instructions to various maintenance systems, which may include generating automated work orders in computerized mainte- nance management software (CMMS), providing augmented reality (AR)-guided repair instructions for technicians, and dynamically reallocating resources to minimize down- time. This integrated approach significantly enhances PdM strategies in industrial settings, ultimately driving improved reliability and efficiency across operations."
+    },
+    {
+      "section": "34",
+      "heading": "PDF p. 8: 4. AI Agent Implementation Roadmap for Predictive Maintenance (48ca2713e22c5fe7:p8:34:db1a84f8046d)",
+      "pdf_page": 8,
+      "printed_page": "8 of 15",
+      "summary": "4. AI Agent Implementation Roadmap for Predictive Maintenance"
+    },
+    {
+      "section": "35",
+      "heading": "PDF p. 8: 4.1. Development Roadmap for AI Agent-Driven Predictive Maintenance System (48ca2713e22c5fe7:p8:35:08c07f71e5a5)",
+      "pdf_page": 8,
+      "printed_page": "8 of 15",
+      "summary": "4.1. Development Roadmap for AI Agent-Driven Predictive Maintenance System As mentioned above, teams should honestly assess their coding proficiency, LLM lifecycle experience, and DevOps capacity before choosing frameworks. Considering the explorative and preliminary proposal of the agentic AI-based PdM method, herein the framework selection for the AI agent-enabled PdM system prioritizes Dify, RAGFlow, and DeepSeek due to their complementary strengths addressing industrial maintenance challenges. Dify (https://www.dify-china.com/ (accessed on 1 May 2025)) prioritizes ease of deployment and provides drag-and-drop assembly of chains (retrieval → rea- soning → action) and basic agent-team coordination via pre-built templates. Backend as a service (BaaS) simplifies the development process by providing pre-built backend functionalities, allowing developers to focus on application features and user experience. RAGFlow (https://github.com/infiniflow/ragflow (accessed on 1 May 2025)) integrates retrieval-augmented generation with process control, dynamically fusing fragmented in- dustrial knowledge (equipment manuals and failure histories) while mitigating AI halluci- nations through real-time knowledge base access. DeepSeek (https://www.deepseek.com/ (accessed on 1 May 2025)) provides physics-based reasoning capabilities, essential for equipment failure diagnosis, by combining multimodal sensor data with physical models for accurate root cause analysis."
+    },
+    {
+      "section": "36",
+      "heading": "PDF p. 8: 4.1. Development Roadmap for AI Agent-Driven Predictive Maintenance System (48ca2713e22c5fe7:p8:36:36458478e3f1)",
+      "pdf_page": 8,
+      "printed_page": "8 of 15",
+      "summary": "As illustrated in Figure 4, the proposed predictive maintenance system employs a"
+    },
+    {
+      "section": "37",
+      "heading": "PDF p. 8: 4.1. Development Roadmap for AI Agent-Driven Predictive Maintenance System (48ca2713e22c5fe7:p8:37:34c1870dee40)",
+      "pdf_page": 8,
+      "printed_page": "8 of 15",
+      "summary": "three-tiered edge–fog–cloud architecture to achieve self-evolving capabilities. Three-phase implementation begins at the edge layer, deploying IIoT sensors and PLC gateways for real-time equipment monitoring (vibration, temperature, and current). Raw data undergoes local preprocessing via anomaly filters and feature extraction techniques. This transforms raw signals into validated, transmission-ready insights. Briefly, edge gateways perform real-time preprocessing—noise filtering, compression, and feature extraction—to minimize latency and bandwidth load. Critical alerts (e.g., threshold violations) trigger immediate actions (e.g., emergency shutdowns), while aggregated data streams to the fog layer [42,43]."
+    },
+    {
+      "section": "38",
+      "heading": "PDF p. 9: 4.1. Development Roadmap for AI Agent-Driven Predictive Maintenance System (48ca2713e22c5fe7:p9:38:0f4cc7e9a1b3)",
+      "pdf_page": 9,
+      "printed_page": "9 of 15",
+      "summary": "Figure 4. AI agent-driven predictive maintenance system development roadmap."
+    },
+    {
+      "section": "39",
+      "heading": "PDF p. 9: 4.1. Development Roadmap for AI Agent-Driven Predictive Maintenance System (48ca2713e22c5fe7:p9:39:e773e3080f17)",
+      "pdf_page": 9,
+      "printed_page": "9 of 15",
+      "summary": "The fog tier acts as a local intelligence hub between edge and cloud. Fog nodes execute lightweight AI models for real-time anomaly detection and preliminary diagnos- tics, enabling rapid response without cloud dependency. They also aggregate data from multiple edge devices, reducing redundancy before transmission. Crucially, fog hosts AutoGen multi-agent planners that coordinate local maintenance schedules and resource allocation, ensuring swift decision-making for time-sensitive tasks. Processed edge data feeds into the fog layer powered by Dify, acting as the workflow engine. Here, trained classifiers detect anomalies (e.g., abnormal vibration thresholds) with 95% accuracy. Dify directs workflows via conditional branching: anomalies trigger RAGFlow for contextual diagnosis, while normal data streams to time-series databases. Reinforcement learning continuously calibrates alert thresholds to minimize false positives, avoiding unnecessary cloud processing. RAGFlow is an AI technology architecture that combines RAG with flow control. It retrieves information from external knowledge bases and utilizes natural language generation techniques to provide users with more accurate and enriched re- sponses. Additionally, it introduces a process control mechanism that dynamically adjusts the information retrieval and generation processes based on task requirements, thereby better accomplishing complex tasks. The core advantage of RAGFlow lies in its integration"
+    },
+    {
+      "section": "40",
+      "heading": "PDF p. 9: 4.1. Development Roadmap for AI Agent-Driven Predictive Maintenance System (48ca2713e22c5fe7:p9:40:d648519a1917)",
+      "pdf_page": 9,
+      "printed_page": "9 of 15",
+      "summary": "of retrieval and generation, overcoming the limitations of traditional generative models that rely solely on internal parameters for text generation. It can fetch in real-time the latest and most relevant information from external knowledge bases related to user queries, then generate high-quality answers based on this information. This architecture not only enhances the accuracy and timeliness of PdM but also effectively mitigates the common issue of “hallucination” found in generative models. The cloud layer handles computation-intensive tasks and global optimization. At the cloud layer, RAGFlow retrieves maintenance knowledge using anomaly metadata, cross-referencing manuals and failure histories. DeepSeek synthesizes sensor data, RAG context, and digital twin simulations to diagnose root causes (e.g., “impeller imbalance”) and forecast remaining lifespan. The scheduling and handling planner then coordinates resources and production reality to optimize maintenance schedules, while digital twins"
+    },
+    {
+      "section": "41",
+      "heading": "PDF p. 10: 4.1. Development Roadmap for AI Agent-Driven Predictive Maintenance System (48ca2713e22c5fe7:p10:41:c1dbef7c8400)",
+      "pdf_page": 10,
+      "printed_page": "10 of 15",
+      "summary": "validate actions for downtime/cost impact before execution. Post-action feedback refines the system iteratively. Maintenance outcomes update RAGFlow’s knowledge base and retrain Dify’s models monthly. In the proposed AI agent-enabled predictive maintenance framework, the system is structured around four core agents with clearly defined responsibilities: the diagnostic agent, the scheduling agent, the evaluation or summing-up agent, and the digital twin fault handling simulation agent. The diagnostic agent focuses on fault root cause analy- sis by integrating real-time sensor data, digital twin simulation results, and knowledge retrieved from RAGFlow. It generates structured diagnostic reports, including fault types, locations, probabilities, and RUL predictions, while also classifying anomalies into risk levels (high/medium/low) to trigger appropriate responses. The scheduling agent takes the diagnostic reports as input and optimizes maintenance tasks considering resource constraints (inventory and personnel), production schedules, and multi-objective balancing between efficiency, cost, and sustainability. It generates maintenance work orders with specific content, execution times, and assigned personnel while also dynamically adjusting priorities based on risk levels. The summing-up agent serves as the feedback loop by collect- ing maintenance execution data, comparing diagnostic predictions with actual outcomes,"
+    },
+    {
+      "section": "42",
+      "heading": "PDF p. 10: 4.1. Development Roadmap for AI Agent-Driven Predictive Maintenance System (48ca2713e22c5fe7:p10:42:7b315d35e24f)",
+      "pdf_page": 10,
+      "printed_page": "10 of 15",
+      "summary": "and updating the knowledge base in RAGFlow with successful cases. It also facilitates model retraining by refining DeepSeek’s reasoning models and scheduling decision rules based on technician evaluations and system performance metrics. The digital twin-based agent provides simulation of the maintenance scheme and testing of the maintenance effect so as to reduce the impact on the production schedule and prevent secondary failures or hidden dangers. The collaboration between these agents follows a message-driven workflow where the diagnostic agent sends reports to the scheduling agent, which requests resource constraints from the evaluation agent before making decisions. The evaluation agent then provides feedback to the diagnostic agent after maintenance execution, creating a continuous learning loop. This architecture emphasizes clear separation of concerns, with each agent having specific responsibilities without overlap, while maintaining efficient closed-loop optimization through knowledge engineering and causal reasoning."
+    },
+    {
+      "section": "43",
+      "heading": "PDF p. 10: 4.2. Prototype Demonstration (48ca2713e22c5fe7:p10:43:f9927aa0ca35)",
+      "pdf_page": 10,
+      "printed_page": "10 of 15",
+      "summary": "4.2. Prototype Demonstration In order to make the implementation roadmap of agentic AI-based PdM more intuitive, as a proof of concept, a demo project is demonstrated, which uses the low-code visual orchestration ability of the Dify platform, the RAGFlow knowledge base component, the Deepseek reasoning ability, and the simulated equipment sensor data and enterprise resource data to build an agent AI-based PdM system for wind turbine rolling bearings. Although this project is a simple example, it clearly shows the basic skeleton, technology stack, and procedural integration of building an agentic AI-based PdM."
+    },
+    {
+      "section": "44",
+      "heading": "PDF p. 10: 4.2. Prototype Demonstration (48ca2713e22c5fe7:p10:44:a9fbb1fe23ae)",
+      "pdf_page": 10,
+      "printed_page": "10 of 15",
+      "summary": "Figure 5 shows the basic routine to build an agentic AI-based PdM system from data"
+    },
+    {
+      "section": "45",
+      "heading": "PDF p. 10: 4.2. Prototype Demonstration (48ca2713e22c5fe7:p10:45:1f8f9b2ff66d)",
+      "pdf_page": 10,
+      "printed_page": "10 of 15",
+      "summary": "acquisition to actionable insights, with parallel processing paths for real-time alerting and"
+    },
+    {
+      "section": "46",
+      "heading": "PDF p. 10: 4.2. Prototype Demonstration (48ca2713e22c5fe7:p10:46:9db6cf24aaf3)",
+      "pdf_page": 10,
+      "printed_page": "10 of 15",
+      "summary": "predictive maintenance. Figure 6 is the visual low-code workflow in the Dify platform."
+    },
+    {
+      "section": "47",
+      "heading": "PDF p. 10: 4.2. Prototype Demonstration (48ca2713e22c5fe7:p10:47:d3f1841effdb)",
+      "pdf_page": 10,
+      "printed_page": "10 of 15",
+      "summary": "The prototyping process indicates that Dify reduces LLM app development from weeks to hours by abstracting LLMOps complexities while retaining extensibility via Python 3.9/API hooks. When the developed prototype system is put into practical application, the agen- tic AI-based PdM system begins at the data parsing node, where industrial devices (PLCs/SCADA) transmit sensor data via OPC UA/MQTT protocols. Then, the anomaly detection node will judge if the parsed vibration signals have undergone threshold vali- dation. If exceeded, a bearing diagnosis workflow activates, while normal data streams directly to InfluxDB for storage. The fault diagnosis workflow leverages RAGFlow to"
+    },
+    {
+      "section": "48",
+      "heading": "PDF p. 11: 4.2. Prototype Demonstration (48ca2713e22c5fe7:p11:48:a2d0d1dd04d5)",
+      "pdf_page": 11,
+      "printed_page": "11 of 15",
+      "summary": "retrieve relevant technical documentation from its knowledge base, enabling the DeepSeek model to generate root cause reports and maintenance strategies. The summing-up node serves as the feedback loop by collecting maintenance execution data, comparing diagnostic predictions with actual outcomes, and updating the knowledge base in RAGFlow with successful cases. Crucially, RAGFlow’s knowledge base serves a dual role—supporting both real-time diagnostics and long-term analytics. This creates a symbiotic loop: new maintenance outcomes continuously update the knowledge repository, while historical records refine predictive models."
+    },
+    {
+      "section": "49",
+      "heading": "PDF p. 11: 4.2. Prototype Demonstration (48ca2713e22c5fe7:p11:49:64b1a0b8011e)",
+      "pdf_page": 11,
+      "printed_page": "11 of 15",
+      "summary": "Figure 5. Basic workflow of the AI agent-driven maintenance of wind turbine rolling bearings."
+    },
+    {
+      "section": "50",
+      "heading": "PDF p. 11: 4.2. Prototype Demonstration (48ca2713e22c5fe7:p11:50:a204cac4f3e6)",
+      "pdf_page": 11,
+      "printed_page": "11 of 15",
+      "summary": "Figure 6. Visual Dify nodes of the AI agent-driven maintenance system of wind turbine rolling"
+    },
+    {
+      "section": "51",
+      "heading": "PDF p. 11: 4.2. Prototype Demonstration (48ca2713e22c5fe7:p11:51:cb0be3877d76)",
+      "pdf_page": 11,
+      "printed_page": "11 of 15",
+      "summary": "bearings."
+    },
+    {
+      "section": "52",
+      "heading": "PDF p. 12: 4.3. Discussion (48ca2713e22c5fe7:p12:52:6e19f035931d)",
+      "pdf_page": 12,
+      "printed_page": "12 of 15",
+      "summary": "4.3. Discussion This work introduces transformative innovations in PdM by integrating multi-agent systems, RAG-enhanced knowledge bases, large model reasoning, and digital twins to"
+    },
+    {
+      "section": "53",
+      "heading": "PDF p. 12: 4.3. Discussion (48ca2713e22c5fe7:p12:53:ca42dbeb94b0)",
+      "pdf_page": 12,
+      "printed_page": "12 of 15",
+      "summary": "overcome traditional limitations. As the contrastive analysis shown in Table 2, unlike"
+    },
+    {
+      "section": "54",
+      "heading": "PDF p. 12: 4.3. Discussion (48ca2713e22c5fe7:p12:54:8e4c17ec2860)",
+      "pdf_page": 12,
+      "printed_page": "12 of 15",
+      "summary": "conventional PdM architectures reliant on isolated models and static rules [ 44,45], our framework establishes an end-to-end intelligent closed loop from data perception to decision execution. A key advancement is the tiered AI agent development paradigm (L1/L2/L3), which democratizes PdM system development through low-code platforms while enabling enterprise-grade customization. By leveraging RAG for real-time knowl- edge retrieval and digital twins for risk simulation, we address hallucination issues and enhance decision reliability. Furthermore, LLMOps-driven operational mechanisms ensure continuous model refinement and feedback-driven optimization, making the system adap- tive to evolving industrial environments. This holistic approach significantly advances PdM from reactive, single-model solutions to proactive, knowledge-rich, and resilient industrial intelligence systems."
+    },
+    {
+      "section": "55",
+      "heading": "PDF p. 12: 4.3. Discussion (48ca2713e22c5fe7:p12:55:32675c692ff4)",
+      "pdf_page": 12,
+      "printed_page": "12 of 15",
+      "summary": "Table 2. Comparison between the traditional PdM method and the proposed method."
+    },
+    {
+      "section": "56",
+      "heading": "PDF p. 12: 4.3. Discussion (48ca2713e22c5fe7:p12:56:9c4b9c8fe3cc)",
+      "pdf_page": 12,
+      "printed_page": "12 of 15",
+      "summary": "Dimension Traditional PdM Method Proposed Method Technical Architecture Reliance on single models, static rules Multi-agent collaboration + RAG + large models + digital twin closed-loop Development Paradigm Dependency on specialized development teams Tiered agent platforms (L1/L2/L3) lowering entry barriers Knowledge Utilization Siloed historical data, delayed updates RAG enables real-time retrieval of the latest knowledge bases and dynamic updates Decision Reliability Lack of risk simulation Digital twins pre-test maintenance actions to avoid unexpected and hidden dangers Operational Mechanism Model degradation, no iterative optimization LLMOps-driven continuous learning and feedback loops"
+    },
+    {
+      "section": "57",
+      "heading": "PDF p. 12: 5. Conclusions (48ca2713e22c5fe7:p12:57:b72d4050d26e)",
+      "pdf_page": 12,
+      "printed_page": "12 of 15",
+      "summary": "5. Conclusions This research pioneers an agentic AI framework for predictive maintenance that fundamentally redefines how industrial systems leverage large language models and autonomous agents. By introducing a tri-layered architecture integrating multi-agent collaboration (diagnostic/scheduling/digital twin agents), physics-informed knowledge engineering (RAG-augmented reasoning with DeepSeek), and self-optimizing LLMOps, we establish a new paradigm where (1) modular agent teams overcome single-model myopia through specialized role orchestration, (2) digital twins bridge physical causality and data- driven AI by generating simulated failure scenarios for LLM training, and (3) continuous refinement cycles enable systems to evolve via maintenance feedback—transforming static models into adaptive cognitive partners. This framework demonstrates that agentic AI transcends task automation; it embodies intentionality in industrial cognition, where LLMs become reasoning coordinators synthesizing sensor data, mechanical knowledge, and operational constraints into actionable foresight. Crucially, our tiered development approach (L1–L3) democratizes this intelligence, allowing low-code platforms like Dify to operationalize complex agent workflows while preserving enterprise-grade rigor through protocol-driven interoperability (A2A/MCP)—a critical enabler for scalable industrial AI agents. This work remains a high-level architectural proposal, acting as a conceptual blueprint"
+    },
+    {
+      "section": "58",
+      "heading": "PDF p. 12: 5. Conclusions (48ca2713e22c5fe7:p12:58:175518be2bd5)",
+      "pdf_page": 12,
+      "printed_page": "12 of 15",
+      "summary": "for a next-generation PdM system; more practical hurdles of implementation or evidence"
+    },
+    {
+      "section": "59",
+      "heading": "PDF p. 13: 5. Conclusions (48ca2713e22c5fe7:p13:59:661d56f9f4cb)",
+      "pdf_page": 13,
+      "printed_page": "13 of 15",
+      "summary": "that this intricate system would outperform simpler approaches need a deep dive. Current limitations include dependence on high-quality sensor data and historical fault records, challenges in cross-factory distributed collaboration under privacy constraints, and op- timization hurdles for edge deployment in resource-constrained environments. Future research will address these gaps through synthetic data generation via physics-based models, federated learning architectures for secure multi-factory knowledge sharing, edge- optimized algorithms for low-resource scenarios, and standardized communication proto- cols ensuring robust multi-agent interaction. These advancements will further enhance the framework’s scalability, adaptability, and security for broader industrial adoption. Author Contributions: Conceptualization, F.H.; methodology, W.J. and F.H.; software, W.J.; validation, W.J.; investigation, W.J.; resources, F.H.; data curation, W.J.; writing—original draft preparation, W.J.; writing—review and editing, F.H. and W.J.; visualization, F.H. and W.J.; supervision, F.H.; project administration, F.H.; funding acquisition, F.H. All authors have read and agreed to the published version of the manuscript. Funding: This research received no external funding. Data Availability Statement:All data generated or analyzed during this study are included in this article. Conflicts of Interest: The authors declare no conflicts of interest. Abbreviations"
+    },
+    {
+      "section": "60",
+      "heading": "PDF p. 13: 5. Conclusions (48ca2713e22c5fe7:p13:60:786c19b2055e)",
+      "pdf_page": 13,
+      "printed_page": "13 of 15",
+      "summary": "The following abbreviations are used in this manuscript: A2A Agent-to-Agent AI Artificial Intelligence API Application Programming Interface AR Augmented Reality BaaS Backend as a Service CBM Condition-Based Maintenance DevOps Development and Operations DT Digital Twin FFT Fast Fourier Transform GPT Generative Pre-trained Transformer IIoT Industrial Internet of Things LLM Large Language Model LLMOps Large Language Model Operations MCP Model Context Provider MLOps Machine Learning Operations NLP Natural Language Processing OPC Open Platform Communications PdM Predictive Maintenance PLC Programmable Logic Controller PM Preventive Maintenance RAG Retrieval Augmented Generation RCM Reliability-Centered Maintenance ROI Return on Investment RUL Remaining Useful Life SCADA Supervisory Control And Data Acquisition"
+    }
+  ]
+}

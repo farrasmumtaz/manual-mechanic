@@ -1,0 +1,788 @@
+{
+  "scope": "general",
+  "manufacturer": "Not applicable: scientific research, not manufacturer documentation",
+  "publisher": "Not established",
+  "source_host": "doi.org (resolver; original download host not established)",
+  "document_number": "10.3390/s20247099",
+  "revision": "Not stated: source identified by DOI or SHA-256",
+  "url": "https://doi.org/10.3390/s20247099",
+  "source_sha256": "10b57d42ad93bd860f45ea2a0073c68cd88ea4ae89b01b99c2444a38a30bd5f1",
+  "rights_status": "local_research_unverified",
+  "applicability": [],
+  "locations": {
+    "1 PDF p. 1: Abstract (10b57d42ad93bd86:p1:1:fa1051e6699d)": {
+      "section": "1",
+      "pdf_page": 1,
+      "printed_page": "not detected; PDF p. 1"
+    },
+    "2 PDF p. 1: 1. Introduction (10b57d42ad93bd86:p1:2:0253bb394bfd)": {
+      "section": "2",
+      "pdf_page": 1,
+      "printed_page": "not detected; PDF p. 1"
+    },
+    "3 PDF p. 1: 1. Introduction (10b57d42ad93bd86:p1:3:f43382225693)": {
+      "section": "3",
+      "pdf_page": 1,
+      "printed_page": "not detected; PDF p. 1"
+    },
+    "4 PDF p. 2: 1. Introduction (10b57d42ad93bd86:p2:4:0bd68ec14ebf)": {
+      "section": "4",
+      "pdf_page": 2,
+      "printed_page": "2 of 17"
+    },
+    "5 PDF p. 2: 1. Introduction (10b57d42ad93bd86:p2:5:b9b7d2c4ad2e)": {
+      "section": "5",
+      "pdf_page": 2,
+      "printed_page": "2 of 17"
+    },
+    "6 PDF p. 2: 2. Background (10b57d42ad93bd86:p2:6:78c80b50c04d)": {
+      "section": "6",
+      "pdf_page": 2,
+      "printed_page": "2 of 17"
+    },
+    "7 PDF p. 2: 2.1. Artificial Neural Networks (ANN) (10b57d42ad93bd86:p2:7:e8bc501bc091)": {
+      "section": "7",
+      "pdf_page": 2,
+      "printed_page": "2 of 17"
+    },
+    "8 PDF p. 2: 2.1. Artificial Neural Networks (ANN) (10b57d42ad93bd86:p2:8:2415a251dfd9)": {
+      "section": "8",
+      "pdf_page": 2,
+      "printed_page": "2 of 17"
+    },
+    "9 PDF p. 2: 2.1. Artificial Neural Networks (ANN) (10b57d42ad93bd86:p2:9:1b16b1df538b)": {
+      "section": "9",
+      "pdf_page": 2,
+      "printed_page": "2 of 17"
+    },
+    "10 PDF p. 2: 2.1. Artificial Neural Networks (ANN) (10b57d42ad93bd86:p2:10:be27c7179a61)": {
+      "section": "10",
+      "pdf_page": 2,
+      "printed_page": "2 of 17"
+    },
+    "11 PDF p. 2: 2.1. Artificial Neural Networks (ANN) (10b57d42ad93bd86:p2:11:3762bf925b6f)": {
+      "section": "11",
+      "pdf_page": 2,
+      "printed_page": "2 of 17"
+    },
+    "12 PDF p. 2: 2.1. Artificial Neural Networks (ANN) (10b57d42ad93bd86:p2:12:cd201dafd93e)": {
+      "section": "12",
+      "pdf_page": 2,
+      "printed_page": "2 of 17"
+    },
+    "13 PDF p. 2: 2.1. Artificial Neural Networks (ANN) (10b57d42ad93bd86:p2:13:59261a3e9b69)": {
+      "section": "13",
+      "pdf_page": 2,
+      "printed_page": "2 of 17"
+    },
+    "14 PDF p. 2: 2.1. Artificial Neural Networks (ANN) (10b57d42ad93bd86:p2:14:1b16b1df538b)": {
+      "section": "14",
+      "pdf_page": 2,
+      "printed_page": "2 of 17"
+    },
+    "15 PDF p. 2: 2.1. Artificial Neural Networks (ANN) (10b57d42ad93bd86:p2:15:be27c7179a61)": {
+      "section": "15",
+      "pdf_page": 2,
+      "printed_page": "2 of 17"
+    },
+    "16 PDF p. 2: 2.1. Artificial Neural Networks (ANN) (10b57d42ad93bd86:p2:16:3762bf925b6f)": {
+      "section": "16",
+      "pdf_page": 2,
+      "printed_page": "2 of 17"
+    },
+    "17 PDF p. 2: 2.1. Artificial Neural Networks (ANN) (10b57d42ad93bd86:p2:17:2592eb0fcd43)": {
+      "section": "17",
+      "pdf_page": 2,
+      "printed_page": "2 of 17"
+    },
+    "18 PDF p. 3: 2.1. Artificial Neural Networks (ANN) (10b57d42ad93bd86:p3:18:e6ec008061e3)": {
+      "section": "18",
+      "pdf_page": 3,
+      "printed_page": "3 of 17"
+    },
+    "19 PDF p. 3: 2.1. Artificial Neural Networks (ANN) (10b57d42ad93bd86:p3:19:311d5a386257)": {
+      "section": "19",
+      "pdf_page": 3,
+      "printed_page": "3 of 17"
+    },
+    "20 PDF p. 3: 2.1. Artificial Neural Networks (ANN) (10b57d42ad93bd86:p3:20:be00e60edbb7)": {
+      "section": "20",
+      "pdf_page": 3,
+      "printed_page": "3 of 17"
+    },
+    "21 PDF p. 3: 2.1. Artificial Neural Networks (ANN) (10b57d42ad93bd86:p3:21:effa72032be7)": {
+      "section": "21",
+      "pdf_page": 3,
+      "printed_page": "3 of 17"
+    },
+    "22 PDF p. 3: 2.1. Artificial Neural Networks (ANN) (10b57d42ad93bd86:p3:22:2db1e1125f04)": {
+      "section": "22",
+      "pdf_page": 3,
+      "printed_page": "3 of 17"
+    },
+    "23 PDF p. 3: 2.1. Artificial Neural Networks (ANN) (10b57d42ad93bd86:p3:23:a6ed001a5ccc)": {
+      "section": "23",
+      "pdf_page": 3,
+      "printed_page": "3 of 17"
+    },
+    "24 PDF p. 3: 2.1. Artificial Neural Networks (ANN) (10b57d42ad93bd86:p3:24:a2b14d77e39a)": {
+      "section": "24",
+      "pdf_page": 3,
+      "printed_page": "3 of 17"
+    },
+    "25 PDF p. 3: 2.1. Artificial Neural Networks (ANN) (10b57d42ad93bd86:p3:25:806b320a73a6)": {
+      "section": "25",
+      "pdf_page": 3,
+      "printed_page": "3 of 17"
+    },
+    "26 PDF p. 3: 2.1. Artificial Neural Networks (ANN) (10b57d42ad93bd86:p3:26:5284a63c4032)": {
+      "section": "26",
+      "pdf_page": 3,
+      "printed_page": "3 of 17"
+    },
+    "27 PDF p. 3: 2.1. Artificial Neural Networks (ANN) (10b57d42ad93bd86:p3:27:89ca0fd724f1)": {
+      "section": "27",
+      "pdf_page": 3,
+      "printed_page": "3 of 17"
+    },
+    "28 PDF p. 4: 2.1. Artificial Neural Networks (ANN) (10b57d42ad93bd86:p4:28:7f4eae67bc3f)": {
+      "section": "28",
+      "pdf_page": 4,
+      "printed_page": "4 of 17"
+    },
+    "29 PDF p. 4: 2.2. Convolutional Neural Networks (CNN) (10b57d42ad93bd86:p4:29:bcda087e635b)": {
+      "section": "29",
+      "pdf_page": 4,
+      "printed_page": "4 of 17"
+    },
+    "30 PDF p. 4: 2.2. Convolutional Neural Networks (CNN) (10b57d42ad93bd86:p4:30:b2b896cfd0d7)": {
+      "section": "30",
+      "pdf_page": 4,
+      "printed_page": "4 of 17"
+    },
+    "31 PDF p. 4: 2.3. Long Short-Term Memory (LSTM) (10b57d42ad93bd86:p4:31:32f715c5753c)": {
+      "section": "31",
+      "pdf_page": 4,
+      "printed_page": "4 of 17"
+    },
+    "32 PDF p. 4: 2.3. Long Short-Term Memory (LSTM) (10b57d42ad93bd86:p4:32:67bef1387958)": {
+      "section": "32",
+      "pdf_page": 4,
+      "printed_page": "4 of 17"
+    },
+    "33 PDF p. 5: 2.3. Long Short-Term Memory (LSTM) (10b57d42ad93bd86:p5:33:518c89db4415)": {
+      "section": "33",
+      "pdf_page": 5,
+      "printed_page": "5 of 17"
+    },
+    "34 PDF p. 5: 2.3. Long Short-Term Memory (LSTM) (10b57d42ad93bd86:p5:34:8ec522c476b7)": {
+      "section": "34",
+      "pdf_page": 5,
+      "printed_page": "5 of 17"
+    },
+    "35 PDF p. 5: 2.3. Long Short-Term Memory (LSTM) (10b57d42ad93bd86:p5:35:3b71671fbe90)": {
+      "section": "35",
+      "pdf_page": 5,
+      "printed_page": "5 of 17"
+    },
+    "36 PDF p. 5: 2.3. Long Short-Term Memory (LSTM) (10b57d42ad93bd86:p5:36:fb4909fecb1d)": {
+      "section": "36",
+      "pdf_page": 5,
+      "printed_page": "5 of 17"
+    },
+    "37 PDF p. 5: 2.3. Long Short-Term Memory (LSTM) (10b57d42ad93bd86:p5:37:042c7cc638f1)": {
+      "section": "37",
+      "pdf_page": 5,
+      "printed_page": "5 of 17"
+    },
+    "38 PDF p. 5: 2.3. Long Short-Term Memory (LSTM) (10b57d42ad93bd86:p5:38:34dae4a23459)": {
+      "section": "38",
+      "pdf_page": 5,
+      "printed_page": "5 of 17"
+    },
+    "39 PDF p. 5: 2.3. Long Short-Term Memory (LSTM) (10b57d42ad93bd86:p5:39:a66bb22e22f3)": {
+      "section": "39",
+      "pdf_page": 5,
+      "printed_page": "5 of 17"
+    },
+    "40 PDF p. 5: 2.3. Long Short-Term Memory (LSTM) (10b57d42ad93bd86:p5:40:d54a052c915a)": {
+      "section": "40",
+      "pdf_page": 5,
+      "printed_page": "5 of 17"
+    },
+    "41 PDF p. 5: 2.3. Long Short-Term Memory (LSTM) (10b57d42ad93bd86:p5:41:e81ce680c794)": {
+      "section": "41",
+      "pdf_page": 5,
+      "printed_page": "5 of 17"
+    },
+    "42 PDF p. 5: 2.3. Long Short-Term Memory (LSTM) (10b57d42ad93bd86:p5:42:b0fbf6b5f459)": {
+      "section": "42",
+      "pdf_page": 5,
+      "printed_page": "5 of 17"
+    },
+    "43 PDF p. 5: 2.3. Long Short-Term Memory (LSTM) (10b57d42ad93bd86:p5:43:0f9880dd30fb)": {
+      "section": "43",
+      "pdf_page": 5,
+      "printed_page": "5 of 17"
+    },
+    "44 PDF p. 5: 2.3. Long Short-Term Memory (LSTM) (10b57d42ad93bd86:p5:44:8703e2913ef9)": {
+      "section": "44",
+      "pdf_page": 5,
+      "printed_page": "5 of 17"
+    },
+    "45 PDF p. 5: 2.3. Long Short-Term Memory (LSTM) (10b57d42ad93bd86:p5:45:9d7f3e0a9250)": {
+      "section": "45",
+      "pdf_page": 5,
+      "printed_page": "5 of 17"
+    },
+    "46 PDF p. 5: 2.3. Long Short-Term Memory (LSTM) (10b57d42ad93bd86:p5:46:94d1a0f92e6b)": {
+      "section": "46",
+      "pdf_page": 5,
+      "printed_page": "5 of 17"
+    },
+    "47 PDF p. 5: 2.3. Long Short-Term Memory (LSTM) (10b57d42ad93bd86:p5:47:877e94adcd16)": {
+      "section": "47",
+      "pdf_page": 5,
+      "printed_page": "5 of 17"
+    },
+    "48 PDF p. 5: 2.3. Long Short-Term Memory (LSTM) (10b57d42ad93bd86:p5:48:b7d45c1083a6)": {
+      "section": "48",
+      "pdf_page": 5,
+      "printed_page": "5 of 17"
+    },
+    "49 PDF p. 5: 2.3. Long Short-Term Memory (LSTM) (10b57d42ad93bd86:p5:49:48477ffcc605)": {
+      "section": "49",
+      "pdf_page": 5,
+      "printed_page": "5 of 17"
+    },
+    "50 PDF p. 5: 2.3. Long Short-Term Memory (LSTM) (10b57d42ad93bd86:p5:50:feb5c2d8bd83)": {
+      "section": "50",
+      "pdf_page": 5,
+      "printed_page": "5 of 17"
+    },
+    "51 PDF p. 6: 2.3. Long Short-Term Memory (LSTM) (10b57d42ad93bd86:p6:51:7b8129da0ad5)": {
+      "section": "51",
+      "pdf_page": 6,
+      "printed_page": "6 of 17"
+    },
+    "52 PDF p. 6: 2.3. Long Short-Term Memory (LSTM) (10b57d42ad93bd86:p6:52:bca56cdbe214)": {
+      "section": "52",
+      "pdf_page": 6,
+      "printed_page": "6 of 17"
+    },
+    "53 PDF p. 6: 2.4. Network Model Training (10b57d42ad93bd86:p6:53:028ba4aa43af)": {
+      "section": "53",
+      "pdf_page": 6,
+      "printed_page": "6 of 17"
+    },
+    "54 PDF p. 6: 2.4. Network Model Training (10b57d42ad93bd86:p6:54:b1eeda5e8b58)": {
+      "section": "54",
+      "pdf_page": 6,
+      "printed_page": "6 of 17"
+    },
+    "55 PDF p. 6: 2.4. Network Model Training (10b57d42ad93bd86:p6:55:8ce86a6ae65d)": {
+      "section": "55",
+      "pdf_page": 6,
+      "printed_page": "6 of 17"
+    },
+    "56 PDF p. 6: 2.4. Network Model Training (10b57d42ad93bd86:p6:56:be27c7179a61)": {
+      "section": "56",
+      "pdf_page": 6,
+      "printed_page": "6 of 17"
+    },
+    "57 PDF p. 6: 2.4. Network Model Training (10b57d42ad93bd86:p6:57:a269f7e0d4a2)": {
+      "section": "57",
+      "pdf_page": 6,
+      "printed_page": "6 of 17"
+    },
+    "58 PDF p. 6: 2.4. Network Model Training (10b57d42ad93bd86:p6:58:972773b3c6c7)": {
+      "section": "58",
+      "pdf_page": 6,
+      "printed_page": "6 of 17"
+    },
+    "59 PDF p. 6: 2.4. Network Model Training (10b57d42ad93bd86:p6:59:1243b0d9cc95)": {
+      "section": "59",
+      "pdf_page": 6,
+      "printed_page": "6 of 17"
+    },
+    "60 PDF p. 6: 2.4. Network Model Training (10b57d42ad93bd86:p6:60:7faa8f91622a)": {
+      "section": "60",
+      "pdf_page": 6,
+      "printed_page": "6 of 17"
+    },
+    "61 PDF p. 6: 2.4. Network Model Training (10b57d42ad93bd86:p6:61:ad91c3f48d19)": {
+      "section": "61",
+      "pdf_page": 6,
+      "printed_page": "6 of 17"
+    },
+    "62 PDF p. 6: 2.4. Network Model Training (10b57d42ad93bd86:p6:62:bfb7b3d5abe7)": {
+      "section": "62",
+      "pdf_page": 6,
+      "printed_page": "6 of 17"
+    },
+    "63 PDF p. 7: 2.4. Network Model Training (10b57d42ad93bd86:p7:63:afa62eaef29f)": {
+      "section": "63",
+      "pdf_page": 7,
+      "printed_page": "7 of 17"
+    },
+    "64 PDF p. 7: 2.4. Network Model Training (10b57d42ad93bd86:p7:64:36b5764f2d3a)": {
+      "section": "64",
+      "pdf_page": 7,
+      "printed_page": "7 of 17"
+    },
+    "65 PDF p. 7: 2.5. Data Augmentation (10b57d42ad93bd86:p7:65:8e9bbaad453a)": {
+      "section": "65",
+      "pdf_page": 7,
+      "printed_page": "7 of 17"
+    },
+    "66 PDF p. 7: 2.5. Data Augmentation (10b57d42ad93bd86:p7:66:43f521996738)": {
+      "section": "66",
+      "pdf_page": 7,
+      "printed_page": "7 of 17"
+    },
+    "67 PDF p. 7: 2.5. Data Augmentation (10b57d42ad93bd86:p7:67:5b2a2749f635)": {
+      "section": "67",
+      "pdf_page": 7,
+      "printed_page": "7 of 17"
+    },
+    "68 PDF p. 7: 2.5. Data Augmentation (10b57d42ad93bd86:p7:68:17f1be0d6ee0)": {
+      "section": "68",
+      "pdf_page": 7,
+      "printed_page": "7 of 17"
+    },
+    "69 PDF p. 7: 2.5. Data Augmentation (10b57d42ad93bd86:p7:69:eb2ce4a80bdf)": {
+      "section": "69",
+      "pdf_page": 7,
+      "printed_page": "7 of 17"
+    },
+    "70 PDF p. 7: 2.5. Data Augmentation (10b57d42ad93bd86:p7:70:a8704c06d191)": {
+      "section": "70",
+      "pdf_page": 7,
+      "printed_page": "7 of 17"
+    },
+    "71 PDF p. 8: 2.5. Data Augmentation (10b57d42ad93bd86:p8:71:8abde326ae1e)": {
+      "section": "71",
+      "pdf_page": 8,
+      "printed_page": "8 of 17"
+    },
+    "72 PDF p. 8: 2.5. Data Augmentation (10b57d42ad93bd86:p8:72:1ae59bc77d65)": {
+      "section": "72",
+      "pdf_page": 8,
+      "printed_page": "8 of 17"
+    },
+    "73 PDF p. 8: 3. Data and Deep-Learning Model (10b57d42ad93bd86:p8:73:ae9302b8d439)": {
+      "section": "73",
+      "pdf_page": 8,
+      "printed_page": "8 of 17"
+    },
+    "74 PDF p. 8: 3.1. Data Description (10b57d42ad93bd86:p8:74:6ca9ef7c089b)": {
+      "section": "74",
+      "pdf_page": 8,
+      "printed_page": "8 of 17"
+    },
+    "75 PDF p. 9: 3.1. Data Description (10b57d42ad93bd86:p9:75:7bc3b544bb89)": {
+      "section": "75",
+      "pdf_page": 9,
+      "printed_page": "9 of 17"
+    },
+    "76 PDF p. 9: 3.1. Data Description (10b57d42ad93bd86:p9:76:4f8161b5cd84)": {
+      "section": "76",
+      "pdf_page": 9,
+      "printed_page": "9 of 17"
+    },
+    "77 PDF p. 9: 3.1. Data Description (10b57d42ad93bd86:p9:77:ebfc8433dab7)": {
+      "section": "77",
+      "pdf_page": 9,
+      "printed_page": "9 of 17"
+    },
+    "78 PDF p. 9: 3.1. Data Description (10b57d42ad93bd86:p9:78:940a0d880408)": {
+      "section": "78",
+      "pdf_page": 9,
+      "printed_page": "9 of 17"
+    },
+    "79 PDF p. 9: 3.2. Deep-Learning Neural Network (10b57d42ad93bd86:p9:79:9f4703486006)": {
+      "section": "79",
+      "pdf_page": 9,
+      "printed_page": "9 of 17"
+    },
+    "80 PDF p. 9: 3.2. Deep-Learning Neural Network (10b57d42ad93bd86:p9:80:227bcd472b1b)": {
+      "section": "80",
+      "pdf_page": 9,
+      "printed_page": "9 of 17"
+    },
+    "81 PDF p. 9: 3.2. Deep-Learning Neural Network (10b57d42ad93bd86:p9:81:5db0ac9ff0fc)": {
+      "section": "81",
+      "pdf_page": 9,
+      "printed_page": "9 of 17"
+    },
+    "82 PDF p. 9: 3.2. Deep-Learning Neural Network (10b57d42ad93bd86:p9:82:5aa8d37200e6)": {
+      "section": "82",
+      "pdf_page": 9,
+      "printed_page": "9 of 17"
+    },
+    "83 PDF p. 10: 3.2. Deep-Learning Neural Network (10b57d42ad93bd86:p10:83:43c93b152fa9)": {
+      "section": "83",
+      "pdf_page": 10,
+      "printed_page": "10 of 17"
+    },
+    "84 PDF p. 10: 4. Results and Discussion (10b57d42ad93bd86:p10:84:bc079e34f18b)": {
+      "section": "84",
+      "pdf_page": 10,
+      "printed_page": "10 of 17"
+    },
+    "85 PDF p. 10: 4. Results and Discussion (10b57d42ad93bd86:p10:85:f98a106d597c)": {
+      "section": "85",
+      "pdf_page": 10,
+      "printed_page": "10 of 17"
+    },
+    "86 PDF p. 11: 4. Results and Discussion (10b57d42ad93bd86:p11:86:f0d84ccb2fd5)": {
+      "section": "86",
+      "pdf_page": 11,
+      "printed_page": "11 of 17"
+    },
+    "87 PDF p. 11: 4. Results and Discussion (10b57d42ad93bd86:p11:87:91341abad4e9)": {
+      "section": "87",
+      "pdf_page": 11,
+      "printed_page": "11 of 17"
+    },
+    "88 PDF p. 11: 4. Results and Discussion (10b57d42ad93bd86:p11:88:e3bc63130458)": {
+      "section": "88",
+      "pdf_page": 11,
+      "printed_page": "11 of 17"
+    },
+    "89 PDF p. 11: 4. Results and Discussion (10b57d42ad93bd86:p11:89:94ecbcbd2c13)": {
+      "section": "89",
+      "pdf_page": 11,
+      "printed_page": "11 of 17"
+    },
+    "90 PDF p. 11: 4. Results and Discussion (10b57d42ad93bd86:p11:90:eff517565969)": {
+      "section": "90",
+      "pdf_page": 11,
+      "printed_page": "11 of 17"
+    },
+    "91 PDF p. 11: 4. Results and Discussion (10b57d42ad93bd86:p11:91:d99204c74edf)": {
+      "section": "91",
+      "pdf_page": 11,
+      "printed_page": "11 of 17"
+    },
+    "92 PDF p. 11: 4. Results and Discussion (10b57d42ad93bd86:p11:92:7e85127ca305)": {
+      "section": "92",
+      "pdf_page": 11,
+      "printed_page": "11 of 17"
+    },
+    "93 PDF p. 11: 4. Results and Discussion (10b57d42ad93bd86:p11:93:72f830be68fc)": {
+      "section": "93",
+      "pdf_page": 11,
+      "printed_page": "11 of 17"
+    },
+    "94 PDF p. 11: 4. Results and Discussion (10b57d42ad93bd86:p11:94:f5adda9633be)": {
+      "section": "94",
+      "pdf_page": 11,
+      "printed_page": "11 of 17"
+    },
+    "95 PDF p. 11: 4. Results and Discussion (10b57d42ad93bd86:p11:95:f7b9f982dff3)": {
+      "section": "95",
+      "pdf_page": 11,
+      "printed_page": "11 of 17"
+    },
+    "96 PDF p. 11: 4. Results and Discussion (10b57d42ad93bd86:p11:96:2a2905510d98)": {
+      "section": "96",
+      "pdf_page": 11,
+      "printed_page": "11 of 17"
+    },
+    "97 PDF p. 11: 4. Results and Discussion (10b57d42ad93bd86:p11:97:dde71f67ff1f)": {
+      "section": "97",
+      "pdf_page": 11,
+      "printed_page": "11 of 17"
+    },
+    "98 PDF p. 11: 4. Results and Discussion (10b57d42ad93bd86:p11:98:cecaacab3740)": {
+      "section": "98",
+      "pdf_page": 11,
+      "printed_page": "11 of 17"
+    },
+    "99 PDF p. 11: 4. Results and Discussion (10b57d42ad93bd86:p11:99:d5e8960f4233)": {
+      "section": "99",
+      "pdf_page": 11,
+      "printed_page": "11 of 17"
+    },
+    "100 PDF p. 11: 4. Results and Discussion (10b57d42ad93bd86:p11:100:0a675c7ed7c8)": {
+      "section": "100",
+      "pdf_page": 11,
+      "printed_page": "11 of 17"
+    },
+    "101 PDF p. 11: 4. Results and Discussion (10b57d42ad93bd86:p11:101:f6ef44b108a8)": {
+      "section": "101",
+      "pdf_page": 11,
+      "printed_page": "11 of 17"
+    },
+    "102 PDF p. 11: 4. Results and Discussion (10b57d42ad93bd86:p11:102:3742cab3211d)": {
+      "section": "102",
+      "pdf_page": 11,
+      "printed_page": "11 of 17"
+    },
+    "103 PDF p. 11: 4. Results and Discussion (10b57d42ad93bd86:p11:103:c63906187dc8)": {
+      "section": "103",
+      "pdf_page": 11,
+      "printed_page": "11 of 17"
+    },
+    "104 PDF p. 11: 4. Results and Discussion (10b57d42ad93bd86:p11:104:8db315dc24ff)": {
+      "section": "104",
+      "pdf_page": 11,
+      "printed_page": "11 of 17"
+    },
+    "105 PDF p. 12: 4. Results and Discussion (10b57d42ad93bd86:p12:105:7c9de815ffdf)": {
+      "section": "105",
+      "pdf_page": 12,
+      "printed_page": "12 of 17"
+    },
+    "106 PDF p. 12: 4. Results and Discussion (10b57d42ad93bd86:p12:106:44e920fd16f2)": {
+      "section": "106",
+      "pdf_page": 12,
+      "printed_page": "12 of 17"
+    },
+    "107 PDF p. 12: 4. Results and Discussion (10b57d42ad93bd86:p12:107:a2de9ec07ca5)": {
+      "section": "107",
+      "pdf_page": 12,
+      "printed_page": "12 of 17"
+    },
+    "108 PDF p. 12: 4. Results and Discussion (10b57d42ad93bd86:p12:108:01ad4c1bcd5c)": {
+      "section": "108",
+      "pdf_page": 12,
+      "printed_page": "12 of 17"
+    },
+    "109 PDF p. 12: 4. Results and Discussion (10b57d42ad93bd86:p12:109:7ecfd291ac28)": {
+      "section": "109",
+      "pdf_page": 12,
+      "printed_page": "12 of 17"
+    },
+    "110 PDF p. 12: 4. Results and Discussion (10b57d42ad93bd86:p12:110:3c7819078814)": {
+      "section": "110",
+      "pdf_page": 12,
+      "printed_page": "12 of 17"
+    },
+    "111 PDF p. 12: 4. Results and Discussion (10b57d42ad93bd86:p12:111:8f9b44cd33db)": {
+      "section": "111",
+      "pdf_page": 12,
+      "printed_page": "12 of 17"
+    },
+    "112 PDF p. 12: 4. Results and Discussion (10b57d42ad93bd86:p12:112:68a74daf7025)": {
+      "section": "112",
+      "pdf_page": 12,
+      "printed_page": "12 of 17"
+    },
+    "113 PDF p. 12: 4. Results and Discussion (10b57d42ad93bd86:p12:113:84d26e5f939c)": {
+      "section": "113",
+      "pdf_page": 12,
+      "printed_page": "12 of 17"
+    },
+    "114 PDF p. 12: 4. Results and Discussion (10b57d42ad93bd86:p12:114:aad56dbe445e)": {
+      "section": "114",
+      "pdf_page": 12,
+      "printed_page": "12 of 17"
+    },
+    "115 PDF p. 12: 4. Results and Discussion (10b57d42ad93bd86:p12:115:a7bf7cb57288)": {
+      "section": "115",
+      "pdf_page": 12,
+      "printed_page": "12 of 17"
+    },
+    "116 PDF p. 12: 4. Results and Discussion (10b57d42ad93bd86:p12:116:9dab2733e5be)": {
+      "section": "116",
+      "pdf_page": 12,
+      "printed_page": "12 of 17"
+    },
+    "117 PDF p. 12: 4. Results and Discussion (10b57d42ad93bd86:p12:117:51f517b35b83)": {
+      "section": "117",
+      "pdf_page": 12,
+      "printed_page": "12 of 17"
+    },
+    "118 PDF p. 12: 4. Results and Discussion (10b57d42ad93bd86:p12:118:51bf4a0a1a96)": {
+      "section": "118",
+      "pdf_page": 12,
+      "printed_page": "12 of 17"
+    },
+    "119 PDF p. 12: 4. Results and Discussion (10b57d42ad93bd86:p12:119:4915b6c8990c)": {
+      "section": "119",
+      "pdf_page": 12,
+      "printed_page": "12 of 17"
+    },
+    "120 PDF p. 12: 4. Results and Discussion (10b57d42ad93bd86:p12:120:02b564c925a3)": {
+      "section": "120",
+      "pdf_page": 12,
+      "printed_page": "12 of 17"
+    },
+    "121 PDF p. 12: 4. Results and Discussion (10b57d42ad93bd86:p12:121:0f7c5233de39)": {
+      "section": "121",
+      "pdf_page": 12,
+      "printed_page": "12 of 17"
+    },
+    "122 PDF p. 12: 4. Results and Discussion (10b57d42ad93bd86:p12:122:af2a3e300f71)": {
+      "section": "122",
+      "pdf_page": 12,
+      "printed_page": "12 of 17"
+    },
+    "123 PDF p. 13: 4. Results and Discussion (10b57d42ad93bd86:p13:123:41774c06935d)": {
+      "section": "123",
+      "pdf_page": 13,
+      "printed_page": "13 of 17"
+    },
+    "124 PDF p. 13: 4. Results and Discussion (10b57d42ad93bd86:p13:124:7b561153d7df)": {
+      "section": "124",
+      "pdf_page": 13,
+      "printed_page": "13 of 17"
+    },
+    "125 PDF p. 13: 4. Results and Discussion (10b57d42ad93bd86:p13:125:01ad4c1bcd5c)": {
+      "section": "125",
+      "pdf_page": 13,
+      "printed_page": "13 of 17"
+    },
+    "126 PDF p. 13: 4. Results and Discussion (10b57d42ad93bd86:p13:126:636f4c83210a)": {
+      "section": "126",
+      "pdf_page": 13,
+      "printed_page": "13 of 17"
+    },
+    "127 PDF p. 13: 4. Results and Discussion (10b57d42ad93bd86:p13:127:aa52158cafe8)": {
+      "section": "127",
+      "pdf_page": 13,
+      "printed_page": "13 of 17"
+    },
+    "128 PDF p. 13: 4. Results and Discussion (10b57d42ad93bd86:p13:128:8f9b44cd33db)": {
+      "section": "128",
+      "pdf_page": 13,
+      "printed_page": "13 of 17"
+    },
+    "129 PDF p. 13: 4. Results and Discussion (10b57d42ad93bd86:p13:129:1e55db7f0b65)": {
+      "section": "129",
+      "pdf_page": 13,
+      "printed_page": "13 of 17"
+    },
+    "130 PDF p. 13: 4. Results and Discussion (10b57d42ad93bd86:p13:130:270743f154ee)": {
+      "section": "130",
+      "pdf_page": 13,
+      "printed_page": "13 of 17"
+    },
+    "131 PDF p. 13: 4. Results and Discussion (10b57d42ad93bd86:p13:131:7a31356530a3)": {
+      "section": "131",
+      "pdf_page": 13,
+      "printed_page": "13 of 17"
+    },
+    "132 PDF p. 13: 4. Results and Discussion (10b57d42ad93bd86:p13:132:612f8a30ddde)": {
+      "section": "132",
+      "pdf_page": 13,
+      "printed_page": "13 of 17"
+    },
+    "133 PDF p. 14: 4. Results and Discussion (10b57d42ad93bd86:p14:133:92d1b80e7175)": {
+      "section": "133",
+      "pdf_page": 14,
+      "printed_page": "14 of 17"
+    },
+    "134 PDF p. 14: 4. Results and Discussion (10b57d42ad93bd86:p14:134:f4275e480e48)": {
+      "section": "134",
+      "pdf_page": 14,
+      "printed_page": "14 of 17"
+    },
+    "135 PDF p. 14: 4. Results and Discussion (10b57d42ad93bd86:p14:135:b67b115788ed)": {
+      "section": "135",
+      "pdf_page": 14,
+      "printed_page": "14 of 17"
+    },
+    "136 PDF p. 14: 4. Results and Discussion (10b57d42ad93bd86:p14:136:86b2e5ffa513)": {
+      "section": "136",
+      "pdf_page": 14,
+      "printed_page": "14 of 17"
+    },
+    "137 PDF p. 14: 4. Results and Discussion (10b57d42ad93bd86:p14:137:d08de4d5e504)": {
+      "section": "137",
+      "pdf_page": 14,
+      "printed_page": "14 of 17"
+    },
+    "138 PDF p. 14: 4. Results and Discussion (10b57d42ad93bd86:p14:138:8f9b44cd33db)": {
+      "section": "138",
+      "pdf_page": 14,
+      "printed_page": "14 of 17"
+    },
+    "139 PDF p. 14: 4. Results and Discussion (10b57d42ad93bd86:p14:139:957348552236)": {
+      "section": "139",
+      "pdf_page": 14,
+      "printed_page": "14 of 17"
+    },
+    "140 PDF p. 14: 4. Results and Discussion (10b57d42ad93bd86:p14:140:4dc15fb4bd0b)": {
+      "section": "140",
+      "pdf_page": 14,
+      "printed_page": "14 of 17"
+    },
+    "141 PDF p. 14: 4. Results and Discussion (10b57d42ad93bd86:p14:141:283123556ba3)": {
+      "section": "141",
+      "pdf_page": 14,
+      "printed_page": "14 of 17"
+    },
+    "142 PDF p. 14: 4. Results and Discussion (10b57d42ad93bd86:p14:142:b1ce087700a3)": {
+      "section": "142",
+      "pdf_page": 14,
+      "printed_page": "14 of 17"
+    },
+    "143 PDF p. 14: 4. Results and Discussion (10b57d42ad93bd86:p14:143:9b2fa9c5d89d)": {
+      "section": "143",
+      "pdf_page": 14,
+      "printed_page": "14 of 17"
+    },
+    "144 PDF p. 15: 4. Results and Discussion (10b57d42ad93bd86:p15:144:01ad4c1bcd5c)": {
+      "section": "144",
+      "pdf_page": 15,
+      "printed_page": "15 of 17"
+    },
+    "145 PDF p. 15: 4. Results and Discussion (10b57d42ad93bd86:p15:145:556e9916692b)": {
+      "section": "145",
+      "pdf_page": 15,
+      "printed_page": "15 of 17"
+    },
+    "146 PDF p. 15: 4. Results and Discussion (10b57d42ad93bd86:p15:146:01ad4c1bcd5c)": {
+      "section": "146",
+      "pdf_page": 15,
+      "printed_page": "15 of 17"
+    },
+    "147 PDF p. 15: 4. Results and Discussion (10b57d42ad93bd86:p15:147:407fbf49611e)": {
+      "section": "147",
+      "pdf_page": 15,
+      "printed_page": "15 of 17"
+    },
+    "148 PDF p. 15: 5. Conclusions (10b57d42ad93bd86:p15:148:33cf43f368bb)": {
+      "section": "148",
+      "pdf_page": 15,
+      "printed_page": "15 of 17"
+    },
+    "149 PDF p. 16: 5. Conclusions (10b57d42ad93bd86:p16:149:27e2c9131d08)": {
+      "section": "149",
+      "pdf_page": 16,
+      "printed_page": "16 of 17"
+    },
+    "150 PDF p. 16: 5. Conclusions (10b57d42ad93bd86:p16:150:aab53be31233)": {
+      "section": "150",
+      "pdf_page": 16,
+      "printed_page": "16 of 17"
+    },
+    "151 PDF p. 16: 5. Conclusions (10b57d42ad93bd86:p16:151:d44dd7f92769)": {
+      "section": "151",
+      "pdf_page": 16,
+      "printed_page": "16 of 17"
+    }
+  },
+  "bibliography": {
+    "doi": "10.3390/s20247099",
+    "source_id": "sha256:10b57d42ad93bd860f45ea2a0073c68cd88ea4ae89b01b99c2444a38a30bd5f1",
+    "title": "Real-Time Monitoring for Hydraulic States Based on Convolutional Bidirectional LSTM with Attention Mechanism",
+    "authors": [
+      "Kyutae Kim",
+      "Jongpil Jeong"
+    ],
+    "year": 2020,
+    "publisher": "Not established",
+    "venue": "Sensors",
+    "license": "CC-BY-4.0",
+    "registry_endpoint": "",
+    "verified_at": "2026-12-22T07:19:38.981137+00:00",
+    "acceptance_policy": "local_research",
+    "verification_scope": "Audit core metadata matched to local PDF; license and registry not evaluated"
+  },
+  "modification_notice": "Front matter, reference section and trailing matter, repeated margins and extraction noise removed; whitespace/Unicode normalized; page-bounded chunks. Not technical approval.",
+  "content_type": "local_research_source_text"
+}

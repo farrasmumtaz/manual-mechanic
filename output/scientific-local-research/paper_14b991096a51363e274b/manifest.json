@@ -1,0 +1,1255 @@
+{
+  "slug": "paper_14b991096a51363e274b",
+  "title": "IHGR-RAG: An Enhanced Retrieval-Augmented Generation Framework for Accurate and Interpretable Power Equipment Condition Assessment",
+  "scope": "general",
+  "manufacturer": "Not applicable: scientific research, not manufacturer documentation",
+  "publisher": "MDPI",
+  "source_host": "doi.org (resolver; original download host not established)",
+  "document_number": "10.3390/electronics14163284",
+  "revision": "Not stated: source identified by DOI or SHA-256",
+  "url": "https://doi.org/10.3390/electronics14163284",
+  "source_sha256": "132322d23e3ccb6b72bb2d84f620cd733575c659fd84c2545eff8a8acc43a56a",
+  "rights_status": "local_research_unverified",
+  "applicability": [],
+  "bibliography": {
+    "doi": "10.3390/electronics14163284",
+    "source_id": "sha256:132322d23e3ccb6b72bb2d84f620cd733575c659fd84c2545eff8a8acc43a56a",
+    "title": "IHGR-RAG: An Enhanced Retrieval-Augmented Generation Framework for Accurate and Interpretable Power Equipment Condition Assessment",
+    "authors": [
+      "Zhenhao Ye",
+      "Donglian Qi",
+      "Hanlin Liu",
+      "Siqi Zhang"
+    ],
+    "year": 2025,
+    "publisher": "MDPI",
+    "venue": "Electronics",
+    "license": "CC-BY-4.0",
+    "registry_endpoint": "",
+    "verified_at": "2026-12-22T07:22:15.114585+00:00",
+    "acceptance_policy": "local_research",
+    "verification_scope": "Audit core metadata matched to local PDF; license and registry not evaluated"
+  },
+  "content_type": "local_research_source_text",
+  "modification_notice": "Front matter, reference section and trailing matter, repeated margins and extraction noise removed; whitespace/Unicode normalized; page-bounded chunks. Not technical approval.",
+  "sections": [
+    {
+      "section": "1",
+      "heading": "PDF p. 1: Abstract (132322d23e3ccb6b:p1:1:ba5ecf1b6ce5)",
+      "pdf_page": 1,
+      "printed_page": "not detected; PDF p. 1",
+      "summary": "Abstract Condition assessment of power equipment is crucial for optimizing maintenance strate- gies. However, knowledge-driven approaches rely heavily on manual alignment between equipment failure characteristics and guideline information, while data-driven methods predominantly depend on on-site experiments to detect abnormal conditions. Both face challenges in terms of inefficiency and timeliness limitations. With the growing integration of information systems, a significant portion of condition assessment-related information is represented in textual formats, such as system alerts and experimental records. Al- though Large Language Models (LLMs) and Retrieval-Augmented Generation (RAG) show promise in processing such text-based information, their practical application is constrained by LLMs’ hallucinations and RAG’s coarse-grained retrieval mechanisms, which struggle with semantically similar but contextually distinct guideline items. To address these issues, this paper proposes an enhanced RAG framework that integrates hierarchical and global retrieval mechanisms (IHGR-RAG). The framework comprehensively incorporates three optimization strategies: a query rewriting mechanism based on few-shot learning prompt engineering, an integrated approach combining hierarchical and global retrieval mecha- nisms, and a zero-shot chain-of-thought generation optimization pipeline. Additionally, a Task-Specific Quantitative Evaluation Benchmark is developed to rigorously evaluate"
+    },
+    {
+      "section": "2",
+      "heading": "PDF p. 1: Abstract (132322d23e3ccb6b:p1:2:267a2b889d6e)",
+      "pdf_page": 1,
+      "printed_page": "not detected; PDF p. 1",
+      "summary": "model performance. Experimental results indicate that IHGR-RAG achieves accuracy improvements of 4.14% and 5.12% in the task of matching the solely correct guideline item, compared to conventional RAG and standalone hierarchical methods, respectively. Ablation studies confirm the effectiveness of each module. This work advances dynamic health monitoring for power equipment by balancing interpretability, accuracy, and domain adaptability, providing a cost-effective optimization pathway for scenarios with limited annotated data. Keywords: condition assessment; power equipment; retrieval-augmented generation; large language models"
+    },
+    {
+      "section": "3",
+      "heading": "PDF p. 1: 1. Introduction (132322d23e3ccb6b:p1:3:44a0e9fb81c7)",
+      "pdf_page": 1,
+      "printed_page": "not detected; PDF p. 1",
+      "summary": "1. Introduction Condition assessments are essential for maintaining power system stability by enabling proactive anomaly detection, optimized maintenance, and renovation strategies for power equipment, critically determining operational reliability [1,2]. The conventional condition assessment approach, which relies on outage-based testing and manual records, is limited Electronics 2025, 14, 3284 https://doi.org/10.3390/electronics14163284"
+    },
+    {
+      "section": "4",
+      "heading": "PDF p. 2: 1. Introduction (132322d23e3ccb6b:p2:4:5f578fb0b159)",
+      "pdf_page": 2,
+      "printed_page": "2 of 23",
+      "summary": "in operational efficiency and timeliness. With the wide application of intelligent operation and maintenance technology and power information systems, most of the information related to the condition assessment of power equipment is circulated and presented in the form of text, such as system alarms and work records [3]. By introducing the Health Index (HI) [4] and establishing assessment guidelines, the extracted texts can be automatically matched with the corresponding deduction values in the guidelines. The health score can be adjusted in real time based on accumulated deduction values, allowing a comprehensive, interpretable, and component-level condition assessment. Large language models, with their outstanding knowledge representation and reason- ing capabilities, have demonstrated significant advantages in the extraction of electrical text data [5,6], creating new opportunities to conduct an end-to-end condition assessment of equipment based on knowledge- and data-driven methods. However, owing to the absence of domain-specific knowledge in LLMs’ pretraining corpora, sole reliance on LLMs for precise retrieval of guideline items associated with equipment failure features may induce hallucination phenomena. These typically manifest as the target deviation and non-sensical generation, while also exhibiting unpredictability and black-box characteristics in decision making processes [7,8]. To alleviate the limitations of LLMs, retrieval-augmented generation (RAG) can sig-"
+    },
+    {
+      "section": "5",
+      "heading": "PDF p. 2: 1. Introduction (132322d23e3ccb6b:p2:5:b1518bad2f27)",
+      "pdf_page": 2,
+      "printed_page": "2 of 23",
+      "summary": "nificantly enhance the precision and relevance of model outputs by introducing domain- specific knowledge as external data sources [9,10]. Specifically, RAG can integrate multiple retrieved guideline items related to equipment failure feature descriptions, using the com- bined information as input for LLMs to ensure that the generated content is grounded in the retrieved evidence. However, the conventional RAG method employs a global retrieval mechanism, taking the entire text as input. Due to its relatively coarse retrieval granularity, it has difficulty meeting the demand for high-precision generation of a single guideline item. Using the transformer equipment guideline as an illustrative example,"
+    },
+    {
+      "section": "6",
+      "heading": "PDF p. 2: 1. Introduction (132322d23e3ccb6b:p2:6:6be60f48bf6f)",
+      "pdf_page": 2,
+      "printed_page": "2 of 23",
+      "summary": "each entry within the guideline comprises multiple fields, as depicted in Figure 1. Identi-"
+    },
+    {
+      "section": "7",
+      "heading": "PDF p. 2: 1. Introduction (132322d23e3ccb6b:p2:7:02446c088a8c)",
+      "pdf_page": 2,
+      "printed_page": "2 of 23",
+      "summary": "cal components and their functional elements may contain failure modes and deduction criteria with semantic similarity yet divergent expressions. Similarly, the same deduc- tion criteria may be associated with different components, functional elements, or failure modes in the guideline. Table A1 in Appendix A provides an example of the transformer guideline format. This complexity poses a significant challenge for the conventional RAG method. To address the deficiencies in retrieval accuracy associated with the conventional RAG method and to mitigate the “hallucinations” produced by LLMs, this paper proposes an innovative RAG framework that integrates hierarchical and global retrieval mechanisms (IHGR-RAG). This framework is designed to generate unique guideline items based on the corresponding text. It introduces a hierarchical and global retrieval mechanism, achiev- ing fine-grained retrieval by explicitly adding a hierarchical retrieval stage. Specifically, the framework incorporates a query rewriting mechanism based on prompt engineer- ing with few-shot learning, along with a guideline matching mechanism that integrates reranking and the chain-of-thought (CoT) method. Furthermore, the output results of the model, including deduction values and cri- teria, play a crucial role in the condition assessment. While a series of end-to-end au- tomatic evaluation benchmarks have recently emerged, these benchmarks rely on open-"
+    },
+    {
+      "section": "8",
+      "heading": "PDF p. 2: 1. Introduction (132322d23e3ccb6b:p2:8:c3afe4f3d44a)",
+      "pdf_page": 2,
+      "printed_page": "2 of 23",
+      "summary": "domain information or judgments generated by LLMs [ 11,12]. To fully satisfy the re- quirements for evaluating the uniqueness and accuracy of the output guideline items, this paper proposes an automatic benchmark specifically tailored for the knowledge- and data-driven approach. This benchmark covers all output results from both the re-"
+    },
+    {
+      "section": "9",
+      "heading": "PDF p. 3: 1. Introduction (132322d23e3ccb6b:p3:9:7350c8ae68c9)",
+      "pdf_page": 3,
+      "printed_page": "3 of 23",
+      "summary": "trieval and generation stages, thereby ensuring comprehensive and effective evaluation of the model."
+    },
+    {
+      "section": "10",
+      "heading": "PDF p. 3: 1. Introduction (132322d23e3ccb6b:p3:10:423ea5501271)",
+      "pdf_page": 3,
+      "printed_page": "3 of 23",
+      "summary": "Figure 1. An example of the input text and its most relevant guideline (the ideal output result)."
+    },
+    {
+      "section": "11",
+      "heading": "PDF p. 3: 1. Introduction (132322d23e3ccb6b:p3:11:2584dae0ff57)",
+      "pdf_page": 3,
+      "printed_page": "3 of 23",
+      "summary": "The lines in the figure express that there are many guidelines similar to the target guideline, and each guideline consists of multiple fields. The contributions of this paper can be summarized as follows: • Integrated Hierarchical-Global Retrieval Architecture: We design a hybrid approach to enhance the precision of guideline retrieval. In the two-stage hierarchical retrieval, we rewrite queries using few-shot prompt engineering and facilitate context selection through dynamic indexing. • Zero-Shot Generation Optimization Pipeline: We develop a generation enhancement strategy that combines reranking, chain-of-thought prompting, and the longest com- mon substring method, effectively minimizing the risks of hallucination without additional training. • Task-Specific Quantitative Evaluation Benchmark: We propose an evaluation metric system with mathematical formulations that encompass both the retrieval and genera- tion stages, specifically tailored for the task of power equipment condition assessment."
+    },
+    {
+      "section": "12",
+      "heading": "PDF p. 4: 2. Related Work (132322d23e3ccb6b:p4:12:af39e47cb1cb)",
+      "pdf_page": 4,
+      "printed_page": "4 of 23",
+      "summary": "2. Related Work"
+    },
+    {
+      "section": "13",
+      "heading": "PDF p. 4: 2.1. Condition Assessment of Power Equipment (132322d23e3ccb6b:p4:13:24b192308432)",
+      "pdf_page": 4,
+      "printed_page": "4 of 23",
+      "summary": "2.1. Condition Assessment of Power Equipment A condition assessment is a method that determines the actual operating condition of primary power equipment by analyzing and evaluating various indicators associated with the equipment [13]. Existing knowledge-driven research typically employs the HI as a quantitative assessment benchmark, establishing the theoretical health state of newly"
+    },
+    {
+      "section": "14",
+      "heading": "PDF p. 4: 2.1. Condition Assessment of Power Equipment (132322d23e3ccb6b:p4:14:29f74f651bed)",
+      "pdf_page": 4,
+      "printed_page": "4 of 23",
+      "summary": "commissioned equipment as the initial value (HI score = 100) [14,15]. A dynamic deduction"
+    },
+    {
+      "section": "15",
+      "heading": "PDF p. 4: 2.1. Condition Assessment of Power Equipment (132322d23e3ccb6b:p4:15:0c3d514290f1)",
+      "pdf_page": 4,
+      "printed_page": "4 of 23",
+      "summary": "mechanism is then implemented based on the degree of deterioration of component-level parameters. Ultimately, the equipment condition is classified using thresholds of the health index. Analyzing failure information and assessing conditions through periodic manual scoring depend on the experience of operation and maintenance personnel. However, this method has limitations: manual scoring efficiency decreases exponentially with equipment scale; information coverage is incomplete; and expert cognitive differences make it hard to maintain consistent scoring standards. The data-driven approach achieves the automatic calculation of health indices by constructing a multi-dimensional feature index system and applying algorithms such as the entropy weight–analytic hierarchy process [16], uncertainty reasoning [17], machine learning [18], and deep learning [19]. Although this method enhances assessment efficiency, the feature index system still has the problems of having a few dimensions and strong subjectivity. The model driven by experimental data shows an assessment lag and has difficulty dealing with unstructured information (such as operation mode adjustment, familial defects). In addition, the lack of model interpretability also limits its application in component-level differentiated maintenance. In recent years, knowledge–data fusion methods have successfully achieved collabo- rative optimization of knowledge- and data-driven approaches by leveraging knowledge"
+    },
+    {
+      "section": "16",
+      "heading": "PDF p. 4: 2.1. Condition Assessment of Power Equipment (132322d23e3ccb6b:p4:16:8fb6f05698d8)",
+      "pdf_page": 4,
+      "printed_page": "4 of 23",
+      "summary": "graph methods [20]. Nevertheless, the cost of constructing the graph for equipment in- creases nonlinearly with scale [21], and the high-dimensional semantic similarity of guide- lines results in weak inference of abnormal operating conditions by graph neural networks."
+    },
+    {
+      "section": "17",
+      "heading": "PDF p. 4: 2.2. Optimization Method of RAG (132322d23e3ccb6b:p4:17:67e3dcb1a802)",
+      "pdf_page": 4,
+      "printed_page": "4 of 23",
+      "summary": "2.2. Optimization Method of RAG RAG technology is particularly suitable for scenarios in vertical fields with dense internal knowledge [10,22]. Current optimization methods for RAG typically focus on three aspects: index construction, semantic retrieval, and context generation. Index construction primarily involves optimizing chunking [23], metadata [24], and hi- erarchical indexing [25]. Chunk granularity critically affects retrieval quality, requiring consideration of text length, embedding model properties, and task needs. Generation opti- mization improves the interaction between retrieved content and LLMs. Reranking strate- gies leverage position-sensitive features to enhance the visibility of key information [26], while context compression reduces noise to boost information density. Fine-tuning the generator enhances task-specific performance but demands substantial data and resources. This work incorporates hierarchical indexing [ 27] with the iterative retrieval [ 28] methodology. Query optimization improves semantic matching via query expansion [29] and iterative retrieval, using context accumulation and termination prediction to help mitigate semantic gaps and dynamically adjust retrieval scope. Although progress has been made, challenges remain in balancing retrieval accuracy, resource costs, and efficiency, especially in multidimensional semantic similarity and dynamic knowledge update optimization. Selecting optimal combinations of methods"
+    },
+    {
+      "section": "18",
+      "heading": "PDF p. 4: 2.2. Optimization Method of RAG (132322d23e3ccb6b:p4:18:75a85dcc8839)",
+      "pdf_page": 4,
+      "printed_page": "4 of 23",
+      "summary": "for specific tasks such as evaluating power equipment to maximize model performance warrants further study."
+    },
+    {
+      "section": "19",
+      "heading": "PDF p. 5: 2.3. Evaluation of RAG (132322d23e3ccb6b:p5:19:2333b9aa5423)",
+      "pdf_page": 5,
+      "printed_page": "5 of 23",
+      "summary": "2.3. Evaluation of RAG The evaluation of retrieval-augmented generation (RAG) systems presents unique challenges due to their hybrid architecture, which integrates multiple components, and their intricate interactions. Traditional evaluation benchmarks primarily focus on two core questions: whether the system retrieves the ground truth and whether it generates accurate, reliable output (i.e., the gold answer). For the retrieval stage, metrics such as precision, recall, Mean Reciprocal Rank (MRR), and Normalized Discounted Cumulative Gain (NDCG) are widely adopted to assess relevance and coverage of retrieved results [30]. In the generation stage, classical metrics like BLEU [31], ROUGE [32], and BERTScore [33] evaluate textual overlap and semantic alignment between generated responses and ground- truth references. Recent advancements leverage LLMs as evaluators, automating the assessment of context relevance, answer faithfulness, and factual consistency through prompt-based scoring (e.g., RAGAS [ 34], ARES [ 35]). These methods employ LLMs to quantify metrics such as faithfulness and context relevance. Beyond component-level evaluation, system-wide metrics address practical considerations, including computational efficiency, robustness against noisy or adversarial inputs, and safety [36–38]. Despite these advancements, existing evaluation methodologies exhibit critical gaps. Most benchmarks rely on generalized datasets, which inadequately represent domain-"
+    },
+    {
+      "section": "20",
+      "heading": "PDF p. 5: 2.3. Evaluation of RAG (132322d23e3ccb6b:p5:20:fa210fbd5768)",
+      "pdf_page": 5,
+      "printed_page": "5 of 23",
+      "summary": "specific knowledge structures, temporal dynamics, or task-specific requirements. Fur- thermore, LLM-based evaluators, while efficient, often lack transparency in scoring crite- ria and struggle to capture nuanced human preferences in domain contexts. Therefore, for the specific task of selecting the most appropriate guidelines, it is imperative to de- sign a domain-specific benchmark that accurately reflects the actual performance of the RAG model."
+    },
+    {
+      "section": "21",
+      "heading": "PDF p. 5: 3. Method (132322d23e3ccb6b:p5:21:d3807eccd681)",
+      "pdf_page": 5,
+      "printed_page": "5 of 23",
+      "summary": "3. Method"
+    },
+    {
+      "section": "22",
+      "heading": "PDF p. 5: 3.1. Model Architecture (132322d23e3ccb6b:p5:22:698efedfa6a0)",
+      "pdf_page": 5,
+      "printed_page": "5 of 23",
+      "summary": "3.1. Model Architecture In this section, we introduce an improved retrieval-augmented generation model architecture, IHGR-RAG, which incorporates three key concepts: a query rewriting mecha- nism based on few-shot learning prompt engineering, an integration of hierarchical and global retrieval mechanisms, and a guideline matching mechanism. This architecture is particularly suitable for the end-to-end condition assessment of power equipment based on knowledge- and data-driven methods. In terms of architecture, IHGR-RAG consists of four stages: the hierarchical retrieval stage, the global retrieval stage, the text generation stage, and the text alignment stage,"
+    },
+    {
+      "section": "23",
+      "heading": "PDF p. 5: 3.1. Model Architecture (132322d23e3ccb6b:p5:23:3319a4f246fe)",
+      "pdf_page": 5,
+      "printed_page": "5 of 23",
+      "summary": "as illustrated in Figure 2. The hierarchical retrieval stage comprises multiple modules,"
+    },
+    {
+      "section": "24",
+      "heading": "PDF p. 5: 3.1. Model Architecture (132322d23e3ccb6b:p5:24:161e43a600b1)",
+      "pdf_page": 5,
+      "printed_page": "5 of 23",
+      "summary": "including a large language model (LLM) module for generating “pseudo-labels” and short- text classification labels, a guideline keywords index module, a guideline dynamic index module, and two retriever modules. These modules work collaboratively to establish a hierarchical retrieval strategy that encompasses both pre-retrieval and post-retrieval processes. The global retrieval stage consists of a comprehensive guideline index mod- ule and a retriever module. The text generation stage includes a text reranker module, and an LLM module for generating the most suitable guideline item that integrates the zero-shot chain-of-thought (CoT) approach [ 39]. The text alignment stage primar- ily consists of a text matcher module, which is utilized to achieve precise matching of guideline numbers."
+    },
+    {
+      "section": "25",
+      "heading": "PDF p. 6: 3.1. Model Architecture (132322d23e3ccb6b:p6:25:d0f4900b9fe0)",
+      "pdf_page": 6,
+      "printed_page": "6 of 23",
+      "summary": "Figure 2. Model architecture of IHGR-RAG."
+    },
+    {
+      "section": "26",
+      "heading": "PDF p. 6: 3.2. Query Rewriting Mechanism Based on Few-Shot Learning Prompt Engineering (132322d23e3ccb6b:p6:26:dd6a3aba607f)",
+      "pdf_page": 6,
+      "printed_page": "6 of 23",
+      "summary": "3.2. Query Rewriting Mechanism Based on Few-Shot Learning Prompt Engineering In most cases, the input of equipment failure feature descriptions as a query may be incomplete, particularly lacking information related to guidelines, such as components, functional elements, and failure modes. In general, a transformer guideline typically includes dozens of components and functional elements, with descriptions of their failure modes potentially reaching hundreds of items. Different types of equipment have distinct guidelines. Given the excessive complexity of the content, it is impractical to enumerate all possible fields in the prompt template. To address this issue, we draw on the design concept of the HYDE model [40] and few- shot learning prompt engineering [41] to propose an improved query rewriting mechanism during the initial stage of the hierarchical retrieval stage. The key advantage of this mechanism is that it does not require the allocation of model training resources. Specifically, it designs a prompt template that integrates few- shot learning as the input format for the LLM model, and its formula can be expressed as follows:"
+    },
+    {
+      "section": "27",
+      "heading": "PDF p. 6: 3.2. Query Rewriting Mechanism Based on Few-Shot Learning Prompt Engineering (132322d23e3ccb6b:p6:27:442ffbb6c80c)",
+      "pdf_page": 6,
+      "printed_page": "6 of 23",
+      "summary": "g(q, I NST) =InstructLM (q, I NST) (1)"
+    },
+    {
+      "section": "28",
+      "heading": "PDF p. 6: 3.2. Query Rewriting Mechanism Based on Few-Shot Learning Prompt Engineering (132322d23e3ccb6b:p6:28:67c88a58a5ec)",
+      "pdf_page": 6,
+      "printed_page": "6 of 23",
+      "summary": "where q denotes the input query, I NST denotes the prompt and related instructions for few-shot learning, g denotes the content generated by the LLM, and InstructLM (·) denotes the response process of the LLM. This mechanism enhances text information by constructing a dual-task collaborative template, specifically including two sub-modules based on the LLM: pseudo-label gener- ation and short-text classification label optimization. On one hand, it guides the LLM to generate information about “hypothetical equipment types and components” by designing"
+    },
+    {
+      "section": "29",
+      "heading": "PDF p. 7: 3.2. Query Rewriting Mechanism Based on Few-Shot Learning Prompt Engineering (132322d23e3ccb6b:p7:29:9e04ad299097)",
+      "pdf_page": 7,
+      "printed_page": "7 of 23",
+      "summary": "few-shot prompts, which are defined as “pseudo-labels”. Although the generated infor- mation may not be completely consistent with the ground truth, the semantic similarity can provide important context clues for downstream retrieval tasks. It is worth noting that, unlike the HYDE model which supplements information by generating lengthy “pseudo- documents” [40], the “pseudo-labels” method proposed in this section is more in line with the structured features of power equipment ledger information, and the generated content focuses on the local expansion of device entity relationships, thereby effectively avoiding the problem of information overload. On the other hand, in view of the colloquial features of equipment failure descriptions and the standardized expressions of failure modes, there exist semantic heterogeneity and alignment difficulties between the two. This mechanism proposes a short-text classification label optimization method based on semantic space reconstruction. Firstly, a classifica- tion system is constructed based on expert knowledge, specifically using a hierarchical clustering strategy to summarize the failure mode expressions of various guidelines into 17 standard semantic clusters. A short-text classifier is constructed through an LLM, re- defining the original one-to-one label matching task as the projection process of the input text to the standard semantic space. Although these 17 subspaces cannot achieve precise"
+    },
+    {
+      "section": "30",
+      "heading": "PDF p. 7: 3.2. Query Rewriting Mechanism Based on Few-Shot Learning Prompt Engineering (132322d23e3ccb6b:p7:30:24a08147374f)",
+      "pdf_page": 7,
+      "printed_page": "7 of 23",
+      "summary": "matching, this method enhances the semantic representation of queries more effectively than having LLMs generate fault modes without reference. Finally, the generated “pseudo-labels”, the mapped short-text classification labels and original query are concatenated, enabling the original query to be rewritten as “pseudo keyword text”. Figure A1 in Appendix A provides a complete prompt template for the query rewriting mechanism. The equation is presented as follows:"
+    },
+    {
+      "section": "31",
+      "heading": "PDF p. 7: 3.2. Query Rewriting Mechanism Based on Few-Shot Learning Prompt Engineering (132322d23e3ccb6b:p7:31:58314a63a958)",
+      "pdf_page": 7,
+      "printed_page": "7 of 23",
+      "summary": "q∗ = Concat (g, c, q) (2)"
+    },
+    {
+      "section": "32",
+      "heading": "PDF p. 7: 3.2. Query Rewriting Mechanism Based on Few-Shot Learning Prompt Engineering (132322d23e3ccb6b:p7:32:08dbae6730b8)",
+      "pdf_page": 7,
+      "printed_page": "7 of 23",
+      "summary": "where q∗ denotes the rewritten query, g is the same as mentioned earlier, referring to the “pseudo-labels” generated by the LLM, c denotes the best mapping result of the short-text classifier, andq denotes the original query .Concat(·) refers to the text concatenation process."
+    },
+    {
+      "section": "33",
+      "heading": "PDF p. 7: 3.3. Integration of Hierarchical and Global Retrieval Mechanisms (132322d23e3ccb6b:p7:33:0089d10daff4)",
+      "pdf_page": 7,
+      "printed_page": "7 of 23",
+      "summary": "3.3. Integration of Hierarchical and Global Retrieval Mechanisms The integration of hierarchical and global retrieval mechanisms corresponds to the hierarchical retrieval stage and global retrieval stage of the IHGR-RAG framework, as illus-"
+    },
+    {
+      "section": "34",
+      "heading": "PDF p. 7: 3.3. Integration of Hierarchical and Global Retrieval Mechanisms (132322d23e3ccb6b:p7:34:1d6e5284266b)",
+      "pdf_page": 7,
+      "printed_page": "7 of 23",
+      "summary": "trated in Figure 2."
+    },
+    {
+      "section": "35",
+      "heading": "PDF p. 7: 3.3. Integration of Hierarchical and Global Retrieval Mechanisms (132322d23e3ccb6b:p7:35:7319f6166dbd)",
+      "pdf_page": 7,
+      "printed_page": "7 of 23",
+      "summary": "The hierarchical architecture during the retrieval stage encompasses both the stratifica- tion of retrieval procedures and the hierarchical organization of content features, which can be further categorized into pre-retrieval and post-retrieval processes. In the pre-retrieval process, only the “keyword text” from the guideline items is retrieved. The construction method of the guideline keyword index involves concatenating the ground-truth informa- tion into a comprehensive string formatted as “type-component-functional element-failure mode”, followed by vectorization and storage. The main steps of the hierarchical retrieval stage include the following: (1) The first retriever takes the rewritten query text as input, processes it through vectorization, and con- ducts a dense retrieval method in the guideline keyword index to obtain the keyword chunks related to the query. (2) Based on the top k1 keyword chunks retrieved in the first step, a sparse retrieval method is conducted in the complete guideline document to filter out k∗ 1 guideline items corresponding to these keyword chunks k∗ 1 ⩾ k1 . Subsequently, these k∗ 1 guideline items, which include deduction criteria, are segmented and embedded at the sentence level to construct a dynamic index. Note that the generation of the guideline dynamic index is entirely dependent on the keyword chunks retrieved in the first step, so each query forms a unique dynamic index, which is why it is called “dynamic”. The first"
+    },
+    {
+      "section": "36",
+      "heading": "PDF p. 8: 3.3. Integration of Hierarchical and Global Retrieval Mechanisms (132322d23e3ccb6b:p8:36:5f4cfd330ec1)",
+      "pdf_page": 8,
+      "printed_page": "8 of 23",
+      "summary": "and second steps together constitute the pre-retrieval process. (3) The post-retrieval process is centered around the guideline dynamic index and the input query. The second retriever vectorizes the original query content and conducts a dense retrieval method in the guideline dynamic index to retrieve the top k2 most relevant chunks. The dense retrieval method can be represented by Rel (q, d), and the equation is as follows:"
+    },
+    {
+      "section": "37",
+      "heading": "PDF p. 8: 3.3. Integration of Hierarchical and Global Retrieval Mechanisms (132322d23e3ccb6b:p8:37:505270eb63f9)",
+      "pdf_page": 8,
+      "printed_page": "8 of 23",
+      "summary": "Rel (q, d) = fsim (φ(q), ψ(d)) (3)"
+    },
+    {
+      "section": "38",
+      "heading": "PDF p. 8: 3.3. Integration of Hierarchical and Global Retrieval Mechanisms (132322d23e3ccb6b:p8:38:e6a9d825bd44)",
+      "pdf_page": 8,
+      "printed_page": "8 of 23",
+      "summary": "where q denotes the input query text, and d denotes the input corpus for index construction."
+    },
+    {
+      "section": "39",
+      "heading": "PDF p. 8: 3.3. Integration of Hierarchical and Global Retrieval Mechanisms (132322d23e3ccb6b:p8:39:2074bec67beb)",
+      "pdf_page": 8,
+      "printed_page": "8 of 23",
+      "summary": "φ(·) ∈ Rl and ψ(·) ∈ Rl are functions that map the query and index to l-dimensional"
+    },
+    {
+      "section": "40",
+      "heading": "PDF p. 8: 3.3. Integration of Hierarchical and Global Retrieval Mechanisms (132322d23e3ccb6b:p8:40:0ec4fb5a912e)",
+      "pdf_page": 8,
+      "printed_page": "8 of 23",
+      "summary": "vectors, respectively [42]. These two functions, serving as text embedding models, can be the same. fsim(·) represents the similarity measurement function, which is as follows:"
+    },
+    {
+      "section": "41",
+      "heading": "PDF p. 8: 3.3. Integration of Hierarchical and Global Retrieval Mechanisms (132322d23e3ccb6b:p8:41:333652bcf25d)",
+      "pdf_page": 8,
+      "printed_page": "8 of 23",
+      "summary": "fsim(·) =argmini∥x − xi∥ (4)"
+    },
+    {
+      "section": "42",
+      "heading": "PDF p. 8: 3.3. Integration of Hierarchical and Global Retrieval Mechanisms (132322d23e3ccb6b:p8:42:6e2dc621781c)",
+      "pdf_page": 8,
+      "printed_page": "8 of 23",
+      "summary": "where ∥ · ∥is the Euclidean distance L2 , and x and xi represent the two input text embedding vectors. To alleviate the local convergence problem that may be caused by the pre-retrieval process at the hierarchical retrieval stage, this paper further introduces a global retrieval stage based on the full context information of the query as a supplement. The global retrieval stage adopts a conventional RAG retrieval method, in which the entire query is embedded, the guidelines are segmented by individual items, and a retriever is ultimately leveraged to obtain the top k3 chunks."
+    },
+    {
+      "section": "43",
+      "heading": "PDF p. 8: 3.4. Guideline Matching Mechanism (132322d23e3ccb6b:p8:43:760ae2807422)",
+      "pdf_page": 8,
+      "printed_page": "8 of 23",
+      "summary": "3.4. Guideline Matching Mechanism Note that the chunks obtained through the global retrieval stage have no necessary connection with those obtained through the hierarchical retrieval stage. These two groups may be partially the same, completely the same, or completely different. In addition, the chunks obtained through intensive retrieval have not been sorted on the basis of their similarity. In order to integrate and unify the results of global and hierarchical retrieval, a text reranker module is introduced in the text generation stage to sort all candidate chunks obtained from both global and hierarchical retrieval and to preferentially select chunks with higher similarity, thereby enhancing the accuracy of the LLM in generating unique guidelines. The guideline matching mechanism that combines reranking and CoT corresponds to the text generation stage and text alignment stage of the IHGR-RAG model, as shown in"
+    },
+    {
+      "section": "44",
+      "heading": "PDF p. 8: 3.4. Guideline Matching Mechanism (132322d23e3ccb6b:p8:44:ac1aed397520)",
+      "pdf_page": 8,
+      "printed_page": "8 of 23",
+      "summary": "Figure 2."
+    },
+    {
+      "section": "45",
+      "heading": "PDF p. 8: 3.4. Guideline Matching Mechanism (132322d23e3ccb6b:p8:45:0844ea57de79)",
+      "pdf_page": 8,
+      "printed_page": "8 of 23",
+      "summary": "During the text generation stage, the prompt module integrates the query and the results of the text reranker by constructing a new prompt template c. The processing formula c of the prompt template can be expressed as:"
+    },
+    {
+      "section": "46",
+      "heading": "PDF p. 8: 3.4. Guideline Matching Mechanism (132322d23e3ccb6b:p8:46:b29d31bb5e02)",
+      "pdf_page": 8,
+      "printed_page": "8 of 23",
+      "summary": "c = Concat(q, D, I NST) (5)"
+    },
+    {
+      "section": "47",
+      "heading": "PDF p. 8: 3.4. Guideline Matching Mechanism (132322d23e3ccb6b:p8:47:a9f9d36c37e7)",
+      "pdf_page": 8,
+      "printed_page": "8 of 23",
+      "summary": "where q denotes the input query, D denotes the set of the top k4 chunks that are selected by the reranker, I NST represents the user instruction that incorporates the CoT prompt, and Concat (·) indicates the process of text concatenation. CoT significantly enhances the performance of LLMs in complex reasoning tasks by requiring the model to explicitly generate intermediate reasoning steps before outputting the final answer, thereby breaking down complex problems into a series of sub-problems that are solved step by step [41]. A complete prompt template that integrates CoT typically consists of three parts: instruction, rationale, and exemplars. As candidate chunks occupy"
+    },
+    {
+      "section": "48",
+      "heading": "PDF p. 9: 3.4. Guideline Matching Mechanism (132322d23e3ccb6b:p9:48:8fee851d9365)",
+      "pdf_page": 9,
+      "printed_page": "9 of 23",
+      "summary": "a large number of characters in the prompt template, to ensure the focus of the LLM, we adopt the zero-shot CoT approach without providing specific examples. For the extreme scenario where the input query does not match any of the guideline items, we introduce a dual-constraint mechanism in the CoT instruction, forcing the model to disclose the complete reasoning path and automatically triggering a manual intervention message when the model cannot match a unique guideline, outputting “Please transfer to manual processing”. This achieves an objective determination of “correct non-matching” while ensuring the accuracy of the generated content. The generator module takes the above prompt template as the input of the LLM and constructs the objective function of the generation model as:"
+    },
+    {
+      "section": "49",
+      "heading": "PDF p. 9: 3.4. Guideline Matching Mechanism (132322d23e3ccb6b:p9:49:2fab1f826026)",
+      "pdf_page": 9,
+      "printed_page": "9 of 23",
+      "summary": "p(y | c) = es(c,y)"
+    },
+    {
+      "section": "50",
+      "heading": "PDF p. 9: 3.4. Guideline Matching Mechanism (132322d23e3ccb6b:p9:50:c810abd0bc5d)",
+      "pdf_page": 9,
+      "printed_page": "9 of 23",
+      "summary": "∑y′∈Y es(c,y′) (6)"
+    },
+    {
+      "section": "51",
+      "heading": "PDF p. 9: 3.4. Guideline Matching Mechanism (132322d23e3ccb6b:p9:51:86ce91410dd5)",
+      "pdf_page": 9,
+      "printed_page": "9 of 23",
+      "summary": "where the prompt template c represents all the content input into the LLM, p(y | c) denotes the probability of generating text y given the prompt c, Y represents the set of all possible output texts, y′ indicates the context information before generating text y, and s represents the similarity score between the prompt c and the generated text y. The LLM primarily outputs three components: (1) deduction content, a string that combines guideline keywords and deduction criteria, (2) the corresponding deduction value—these two elements together constitute a complete guideline item—and (3) the reasoning process. Figure A2 in Appendix A provides a complete prompt template for the guideline matching mechanism. In the text alignment module, we have introduced a string detection mechanism. When the output deduction content does not fully match the guideline item, the Longest Common Substring (LCS) [43] method is adopted to match the most relevant deduction content in the candidate chunks, thereby ensuring the consistency of the output content with the guideline item."
+    },
+    {
+      "section": "52",
+      "heading": "PDF p. 9: 4. Experiments (132322d23e3ccb6b:p9:52:fb0d06641402)",
+      "pdf_page": 9,
+      "printed_page": "9 of 23",
+      "summary": "4. Experiments"
+    },
+    {
+      "section": "53",
+      "heading": "PDF p. 9: 4.1. Model Parameter Settings and Dataset (132322d23e3ccb6b:p9:53:a47da4cc3339)",
+      "pdf_page": 9,
+      "printed_page": "9 of 23",
+      "summary": "4.1. Model Parameter Settings and Dataset The IHGR-RAG framework achieves multi-model compatibility through a modular design, and its core architecture supports the flexible combination of mainstream text embedding models and an LLM, where the LLM can be either closed-source or open-source, regardless of whether it has been fine-tuned or not. Considering the security characteristics of data in the power sector, this study built an offline deployment environment using open-source models for performance evaluation. The vector index was built based on the FAISS database [44] to achieve efficient similarity retrieval. The computing environment was deployed on a 4×NVIDIA 3090 (24 GB VRAM) GPU cluster, with the programming environment being Python 3.9, and the complete chain was built by integrating the Pytorch deep learning platform and the LangChain 0.1.9 development framework to ensure the reproducibility of the experiments. To optimize resource utilization, the Qwen2.5-14B-Instruct model was employed as the baseline generative LLM in both stages of the processing pipeline. Greedy decoding was utilized to minimize output uncertainty. Specifically, the baseline embedding model and reranking model were designated as bge-m3 and bce-reranker-base-v1, respectively. In the initial experiments, the top-k retrieval parameters were configured as follows: top k1 was set to seven, while the other parameters, including top k2, top k3, and top k4, were all set to five."
+    },
+    {
+      "section": "54",
+      "heading": "PDF p. 10: 4.1. Model Parameter Settings and Dataset (132322d23e3ccb6b:p10:54:bedfb25bf648)",
+      "pdf_page": 10,
+      "printed_page": "10 of 23",
+      "summary": "The experimental dataset architecture consisted of three core components: (1) a guideline knowledge base serving as the index source; (2) a collection text of equipment failure features as queries; (3) manually annotated gold standard labels for model performance evaluation. Among them, the construction of the knowledge base was based on a coding system to classify the guidelines, where each code number corresponded to a guideline item. The text of equipment failure feature descriptions usually comes from defect reports, maintenance reports, and test reports, as well as system alarm information. The content format is not fixed, but generally includes key information such as the substation name, equipment name and its dispatch number. We initially selected 280 transformer failure feature descriptions from daily reports and alarm records and manually annotated them to construct the Transformer Condition Assessment Dataset (TCAD), which consisted of 280 input queries and their corresponding guideline items, ensuring high annotation accuracy and data diversity. In addition, classification labels were utilized to differentiate positive samples (label 1) that corresponded to specific guideline items from negative samples (label 2) that lacked such a correspondence. Given the limited total sample size, we set the positive-to-negative sample ratio at 70%:30% to ensure an adequate representation of negative instances."
+    },
+    {
+      "section": "55",
+      "heading": "PDF p. 10: 4.1. Model Parameter Settings and Dataset (132322d23e3ccb6b:p10:55:ced632d7f0b0)",
+      "pdf_page": 10,
+      "printed_page": "10 of 23",
+      "summary": "To enhance the statistical significance of the experiment, we selected four types of equipment, including transformers, SF6 circuit breakers, Gas Insulated Switchgear (GIS), and Capacitive Voltage Transformers (CVT), to construct the Power Equipment Condition Assessment Dataset (PECAD). This dataset comprised 1514 input queries and their corre- sponding guideline items, with the sample proportions for each equipment type detailed"
+    },
+    {
+      "section": "56",
+      "heading": "PDF p. 10: 4.1. Model Parameter Settings and Dataset (132322d23e3ccb6b:p10:56:410d22bb715d)",
+      "pdf_page": 10,
+      "printed_page": "10 of 23",
+      "summary": "in Table 1. The dataset was constructed using LLM-based data augmentation, grounded in"
+    },
+    {
+      "section": "57",
+      "heading": "PDF p. 10: 4.1. Model Parameter Settings and Dataset (132322d23e3ccb6b:p10:57:4bde496209aa)",
+      "pdf_page": 10,
+      "printed_page": "10 of 23",
+      "summary": "established guidelines and a small set of real-world daily reports and alarm records, to gen- erate semantically similar input queries. Half of the dataset was randomly selected for manual verification, revealing a 91% consistency rate between the automatically generated query–guideline pairs and the manually annotated references. The dataset encompassed a total of 542 distinct guideline items across all four equipment types. To illustrate the proposed method’s sensitivity to guideline formatting, we modified a subset of SF6 circuit breaker guideline items by removing Functional Elements or Failure Models information, in alignment with the actual operational characteristics of the corresponding guideline items. For example, SF6 circuit breaker—operating mechanism—opening and closing circuit/(The failure mode is absent here)—opening and closing coil burned out. Given the sufficient size of the PECAD, the positive-to-negative sample ratio was set at 80%:20% to ensure balanced representation of both classes. An illustration of model input and output is provided in Appendix A, as shown in Figure A3."
+    },
+    {
+      "section": "58",
+      "heading": "PDF p. 10: 4.1. Model Parameter Settings and Dataset (132322d23e3ccb6b:p10:58:d6a70ff52a1f)",
+      "pdf_page": 10,
+      "printed_page": "10 of 23",
+      "summary": "Table 1. The number of positive samples and guideline items for the four types of power equipment."
+    },
+    {
+      "section": "59",
+      "heading": "PDF p. 10: 4.1. Model Parameter Settings and Dataset (132322d23e3ccb6b:p10:59:58ce7e6b7fe6)",
+      "pdf_page": 10,
+      "printed_page": "10 of 23",
+      "summary": "Equipment Type Positive Samples Size Guideline Items Size Transformer 729 180 SF6 circuit breaker 252 119 Gas Insulated Switchgear (GIS) 168 197 Capacitive Voltage Transformer (CVT) 62 46"
+    },
+    {
+      "section": "60",
+      "heading": "PDF p. 10: 4.2. Evaluation Benchmark (132322d23e3ccb6b:p10:60:5d2d2bcf9c4f)",
+      "pdf_page": 10,
+      "printed_page": "10 of 23",
+      "summary": "4.2. Evaluation Benchmark To accurately assess whether the model could provide the unique correct guideline item associated with the query, we improved the RAG end-to-end evaluation benchmark and proposed an independent evaluation benchmark specifically for the dynamic assess-"
+    },
+    {
+      "section": "61",
+      "heading": "PDF p. 11: 4.2. Evaluation Benchmark (132322d23e3ccb6b:p11:61:ca0661216d01)",
+      "pdf_page": 11,
+      "printed_page": "11 of 23",
+      "summary": "ment of power equipment condition. This benchmark comprehensively evaluates the model’s performance by separately assessing the retrieval stage and the generation stage. It employs an exact match mechanism based on guideline code numbers. A correct match is determined only when the code number, derived from the output deduction content, exactly matches the guideline code number. When evaluating the performance of the model retrieval stage, we selected three variables, Retrieval Precision @k, MRR, and Retrieval NDCG @k, as the main evaluation indicators. Generally, the variablePrecision @k utilized to evaluate the retrieval performance of a model indicates that for each query, there may be multiple positive examples among the top-k retrieval results. For instance, if there are three positive examples among the top-five retrieval results, the variable Precision @5 should be calculated as 0.6. However, we required a single exact retrieval result conforming to the annotation guideline. Therefore, the traditional variable Precision @k was not applicable to the current scenario. In contrast, the variable Retrieval Precision @k we propose was specifically designed to assess whether the retrieval result corresponding to each query contained a unique correct match to the annotation guideline. Its calculation formula is as follows:"
+    },
+    {
+      "section": "62",
+      "heading": "PDF p. 11: 4.2. Evaluation Benchmark (132322d23e3ccb6b:p11:62:4d912b520fcb)",
+      "pdf_page": 11,
+      "printed_page": "11 of 23",
+      "summary": "Retrieval Precision @k = Number o f query @k"
+    },
+    {
+      "section": "63",
+      "heading": "PDF p. 11: 4.2. Evaluation Benchmark (132322d23e3ccb6b:p11:63:8dd92e62bb18)",
+      "pdf_page": 11,
+      "printed_page": "11 of 23",
+      "summary": "|Q1| (7) where |Q1| represents the total number of all queries in the dataset with a classification label of one, the same as the number of positive samples. Number o f query @k indicates the number of queries among the aforementioned queries for which the top-k retrieval results after reranking contain the unique correct guideline, regardless of the specific order of this guideline within the top-k results. The variable MRR was used to measure the ranking of the correct chunk among all retrieval results for a query within the top-k chunks. The formula for its calculation is as follows:"
+    },
+    {
+      "section": "64",
+      "heading": "PDF p. 11: 4.2. Evaluation Benchmark (132322d23e3ccb6b:p11:64:71cfd6e3b03e)",
+      "pdf_page": 11,
+      "printed_page": "11 of 23",
+      "summary": "MRR = 1"
+    },
+    {
+      "section": "65",
+      "heading": "PDF p. 11: 4.2. Evaluation Benchmark (132322d23e3ccb6b:p11:65:06958a122b93)",
+      "pdf_page": 11,
+      "printed_page": "11 of 23",
+      "summary": "|Q| |Q|"
+    },
+    {
+      "section": "66",
+      "heading": "PDF p. 11: 4.2. Evaluation Benchmark (132322d23e3ccb6b:p11:66:be27c7179a61)",
+      "pdf_page": 11,
+      "printed_page": "11 of 23",
+      "summary": "∑"
+    },
+    {
+      "section": "67",
+      "heading": "PDF p. 11: 4.2. Evaluation Benchmark (132322d23e3ccb6b:p11:67:3762bf925b6f)",
+      "pdf_page": 11,
+      "printed_page": "11 of 23",
+      "summary": "i=1"
+    },
+    {
+      "section": "68",
+      "heading": "PDF p. 11: 4.2. Evaluation Benchmark (132322d23e3ccb6b:p11:68:e8a8f835b711)",
+      "pdf_page": 11,
+      "printed_page": "11 of 23",
+      "summary": "1 rank i (8) where |Q| represents the total number of queries, and rank i indicates the rank position of the first correct retrieval result in the i-th query. The variable Retrieval NDCG was used to measure the ranking position of the correct retrieval result among all the retrieval results for each query. Since in the model evaluation task, only matching the unique correct guideline was of practical significance, the setting logic of the relevance score reli was significantly different from the traditional IDCG variable. The formula of the traditional IDCG @k can be expressed as:"
+    },
+    {
+      "section": "69",
+      "heading": "PDF p. 11: 4.2. Evaluation Benchmark (132322d23e3ccb6b:p11:69:fb2a9733c1f0)",
+      "pdf_page": 11,
+      "printed_page": "11 of 23",
+      "summary": "IDCG @k ="
+    },
+    {
+      "section": "70",
+      "heading": "PDF p. 11: 4.2. Evaluation Benchmark (132322d23e3ccb6b:p11:70:5a1b39585257)",
+      "pdf_page": 11,
+      "printed_page": "11 of 23",
+      "summary": "|REL |"
+    },
+    {
+      "section": "71",
+      "heading": "PDF p. 11: 4.2. Evaluation Benchmark (132322d23e3ccb6b:p11:71:be27c7179a61)",
+      "pdf_page": 11,
+      "printed_page": "11 of 23",
+      "summary": "∑"
+    },
+    {
+      "section": "72",
+      "heading": "PDF p. 11: 4.2. Evaluation Benchmark (132322d23e3ccb6b:p11:72:3762bf925b6f)",
+      "pdf_page": 11,
+      "printed_page": "11 of 23",
+      "summary": "i=1"
+    },
+    {
+      "section": "73",
+      "heading": "PDF p. 11: 4.2. Evaluation Benchmark (132322d23e3ccb6b:p11:73:8638a86e14c1)",
+      "pdf_page": 11,
+      "printed_page": "11 of 23",
+      "summary": "reli log2(i + 1) (9) where reli represents the relevance score of the ith retrieval result, usually an integer ranging from zero to nine; |REL | indicates the number of sets formed among the top-k retrieval results when they are sorted in descending order of their true relevance. Specifically, in the"
+    },
+    {
+      "section": "74",
+      "heading": "PDF p. 11: 4.2. Evaluation Benchmark (132322d23e3ccb6b:p11:74:a639b7f38dc0)",
+      "pdf_page": 11,
+      "printed_page": "11 of 23",
+      "summary": "dataset, if the i-th retrieval result of the qth query matches the labeled guideline ( i ∈ k),"
+    },
+    {
+      "section": "75",
+      "heading": "PDF p. 11: 4.2. Evaluation Benchmark (132322d23e3ccb6b:p11:75:29378fd57f0c)",
+      "pdf_page": 11,
+      "printed_page": "11 of 23",
+      "summary": "the relevance score of this retrieval result is set to one; otherwise, the relevance scores of all other retrieval results are set to zero. The formula for IDCG @k in our benchmark can be expressed as:"
+    },
+    {
+      "section": "76",
+      "heading": "PDF p. 11: 4.2. Evaluation Benchmark (132322d23e3ccb6b:p11:76:fb2a9733c1f0)",
+      "pdf_page": 11,
+      "printed_page": "11 of 23",
+      "summary": "IDCG @k ="
+    },
+    {
+      "section": "77",
+      "heading": "PDF p. 11: 4.2. Evaluation Benchmark (132322d23e3ccb6b:p11:77:0ba19e46218f)",
+      "pdf_page": 11,
+      "printed_page": "11 of 23",
+      "summary": "[REL ]"
+    },
+    {
+      "section": "78",
+      "heading": "PDF p. 11: 4.2. Evaluation Benchmark (132322d23e3ccb6b:p11:78:be27c7179a61)",
+      "pdf_page": 11,
+      "printed_page": "11 of 23",
+      "summary": "∑"
+    },
+    {
+      "section": "79",
+      "heading": "PDF p. 11: 4.2. Evaluation Benchmark (132322d23e3ccb6b:p11:79:3762bf925b6f)",
+      "pdf_page": 11,
+      "printed_page": "11 of 23",
+      "summary": "i=1"
+    },
+    {
+      "section": "80",
+      "heading": "PDF p. 11: 4.2. Evaluation Benchmark (132322d23e3ccb6b:p11:80:760ddccd7b01)",
+      "pdf_page": 11,
+      "printed_page": "11 of 23",
+      "summary": "log2(i + 1) = 1 (10)"
+    },
+    {
+      "section": "81",
+      "heading": "PDF p. 12: 4.2. Evaluation Benchmark (132322d23e3ccb6b:p12:81:3e7e9e76ff3f)",
+      "pdf_page": 12,
+      "printed_page": "12 of 23",
+      "summary": "Since IDCG @k = 1, the formulas of DCG@k and NDCG @k can be expressed as:"
+    },
+    {
+      "section": "82",
+      "heading": "PDF p. 12: 4.2. Evaluation Benchmark (132322d23e3ccb6b:p12:82:a9f500e5b72a)",
+      "pdf_page": 12,
+      "printed_page": "12 of 23",
+      "summary": "DCG@k ="
+    },
+    {
+      "section": "83",
+      "heading": "PDF p. 12: 4.2. Evaluation Benchmark (132322d23e3ccb6b:p12:83:8254c329a928)",
+      "pdf_page": 12,
+      "printed_page": "12 of 23",
+      "summary": "k"
+    },
+    {
+      "section": "84",
+      "heading": "PDF p. 12: 4.2. Evaluation Benchmark (132322d23e3ccb6b:p12:84:be27c7179a61)",
+      "pdf_page": 12,
+      "printed_page": "12 of 23",
+      "summary": "∑"
+    },
+    {
+      "section": "85",
+      "heading": "PDF p. 12: 4.2. Evaluation Benchmark (132322d23e3ccb6b:p12:85:3762bf925b6f)",
+      "pdf_page": 12,
+      "printed_page": "12 of 23",
+      "summary": "i=1"
+    },
+    {
+      "section": "86",
+      "heading": "PDF p. 12: 4.2. Evaluation Benchmark (132322d23e3ccb6b:p12:86:680f658231a8)",
+      "pdf_page": 12,
+      "printed_page": "12 of 23",
+      "summary": "1 log2(i + 1) (11)"
+    },
+    {
+      "section": "87",
+      "heading": "PDF p. 12: 4.2. Evaluation Benchmark (132322d23e3ccb6b:p12:87:7b40b8100e7d)",
+      "pdf_page": 12,
+      "printed_page": "12 of 23",
+      "summary": "NDCG @k = DCG@k"
+    },
+    {
+      "section": "88",
+      "heading": "PDF p. 12: 4.2. Evaluation Benchmark (132322d23e3ccb6b:p12:88:9e2ce6256046)",
+      "pdf_page": 12,
+      "printed_page": "12 of 23",
+      "summary": "IDCG @k = DCG@k (12)"
+    },
+    {
+      "section": "89",
+      "heading": "PDF p. 12: 4.2. Evaluation Benchmark (132322d23e3ccb6b:p12:89:aca286bc71bc)",
+      "pdf_page": 12,
+      "printed_page": "12 of 23",
+      "summary": "When the chunk that matches the correct guideline is retrieved but does not appear"
+    },
+    {
+      "section": "90",
+      "heading": "PDF p. 12: 4.2. Evaluation Benchmark (132322d23e3ccb6b:p12:90:37b181cf76ed)",
+      "pdf_page": 12,
+      "printed_page": "12 of 23",
+      "summary": "in the top-k retrieval results (i ̸∈ k), it indicates that the value of variable DCG@k is zero."
+    },
+    {
+      "section": "91",
+      "heading": "PDF p. 12: 4.2. Evaluation Benchmark (132322d23e3ccb6b:p12:91:84ca06b3c8a7)",
+      "pdf_page": 12,
+      "printed_page": "12 of 23",
+      "summary": "The Retrieval NDCG @k represents the average NDCG of all positive samples. The larger its value, the higher the ranking of the unique correct retrieval result for most input positive samples. The formula for Retrieval NDCG @k can be expressed as:"
+    },
+    {
+      "section": "92",
+      "heading": "PDF p. 12: 4.2. Evaluation Benchmark (132322d23e3ccb6b:p12:92:2c2ced65bb53)",
+      "pdf_page": 12,
+      "printed_page": "12 of 23",
+      "summary": "Retrieval NDCG @k = 1"
+    },
+    {
+      "section": "93",
+      "heading": "PDF p. 12: 4.2. Evaluation Benchmark (132322d23e3ccb6b:p12:93:cce121df8fb4)",
+      "pdf_page": 12,
+      "printed_page": "12 of 23",
+      "summary": "|Q1| |Q1|"
+    },
+    {
+      "section": "94",
+      "heading": "PDF p. 12: 4.2. Evaluation Benchmark (132322d23e3ccb6b:p12:94:be27c7179a61)",
+      "pdf_page": 12,
+      "printed_page": "12 of 23",
+      "summary": "∑"
+    },
+    {
+      "section": "95",
+      "heading": "PDF p. 12: 4.2. Evaluation Benchmark (132322d23e3ccb6b:p12:95:02f5e6e36c03)",
+      "pdf_page": 12,
+      "printed_page": "12 of 23",
+      "summary": "q=1"
+    },
+    {
+      "section": "96",
+      "heading": "PDF p. 12: 4.2. Evaluation Benchmark (132322d23e3ccb6b:p12:96:f0c5bf895356)",
+      "pdf_page": 12,
+      "printed_page": "12 of 23",
+      "summary": "NDCG @k (13) where |Q1| indicates the total number of positive samples. On the other hand, in the text generation stage, we propose to adopt Negative Rejection (NR), Generated Content Accuracy (GCA), and Generated Scores’ Accuracy (GSA) as the evaluation metrics, which are denoted by the variables NR, GCA , and GSA, respectively. As mentioned earlier, an LLM may generate the complete content of a guideline or a negative response of “Please transfer to manual processing”. For query samples classified as label 2, since they have been manually labeled as having no correct associated guideline, we expect the LLM to output a negative response. NR was employed to evaluate the LLM’s ability to “correctly reject”, and its formula is as follows:"
+    },
+    {
+      "section": "97",
+      "heading": "PDF p. 12: 4.2. Evaluation Benchmark (132322d23e3ccb6b:p12:97:db59ef74f9fa)",
+      "pdf_page": 12,
+      "printed_page": "12 of 23",
+      "summary": "NR = TNC"
+    },
+    {
+      "section": "98",
+      "heading": "PDF p. 12: 4.2. Evaluation Benchmark (132322d23e3ccb6b:p12:98:b17ff352e539)",
+      "pdf_page": 12,
+      "printed_page": "12 of 23",
+      "summary": "|Q2| (14) where |Q2| denotes the number of queries in the dataset with a classification label of 2, the same as the total number of negative samples. TNC indicates the number of queries for which the LLM generates the “correctly reject” response. For the results of LLM generation, the generated content may not be entirely accurate. GCA was utilized to assess the correctness of exact matches between the output deduction content and the annotated deduction content in the dataset. Its calculation formula is as follows:"
+    },
+    {
+      "section": "99",
+      "heading": "PDF p. 12: 4.2. Evaluation Benchmark (132322d23e3ccb6b:p12:99:1c4be8d4df16)",
+      "pdf_page": 12,
+      "printed_page": "12 of 23",
+      "summary": "GCA = TPC + TNC"
+    },
+    {
+      "section": "100",
+      "heading": "PDF p. 12: 4.2. Evaluation Benchmark (132322d23e3ccb6b:p12:100:ca8540b14f86)",
+      "pdf_page": 12,
+      "printed_page": "12 of 23",
+      "summary": "|Q| (15) where TPC represents the number of queries for which the LLM correctly generates the deduction content. In addition, some operation and maintenance personnel may only focus on the de- duction values in the equipment condition assessment and use them as the basis for determining the current condition level of the equipment, without necessarily paying attention to the specific deduction content. In such cases, even if the deduction content generated by the LLM is incorrect, the deduction values it outputs may still be consistent with the correct deduction values associated with the guideline. Therefore, it is common for GSA to be higher than GCA . The formula for GSA is as follows:"
+    },
+    {
+      "section": "101",
+      "heading": "PDF p. 12: 4.2. Evaluation Benchmark (132322d23e3ccb6b:p12:101:2eefea69c977)",
+      "pdf_page": 12,
+      "printed_page": "12 of 23",
+      "summary": "GSA = TPS + TNS"
+    },
+    {
+      "section": "102",
+      "heading": "PDF p. 12: 4.2. Evaluation Benchmark (132322d23e3ccb6b:p12:102:4ebcce65672d)",
+      "pdf_page": 12,
+      "printed_page": "12 of 23",
+      "summary": "|Q| (16)"
+    },
+    {
+      "section": "103",
+      "heading": "PDF p. 13: 4.2. Evaluation Benchmark (132322d23e3ccb6b:p13:103:4e0964f444f2)",
+      "pdf_page": 13,
+      "printed_page": "13 of 23",
+      "summary": "where TPS represents the number of queries for which the LLM correctly generates the deduction value among positive samples. TNS represents the number of queries for which the LLM correctly generates the zero deduction value among negative samples, which is numerically consistent with TNC."
+    },
+    {
+      "section": "104",
+      "heading": "PDF p. 13: 4.3. Experimental Results (132322d23e3ccb6b:p13:104:2624cb0d091f)",
+      "pdf_page": 13,
+      "printed_page": "13 of 23",
+      "summary": "4.3. Experimental Results We first performed comparative experiments to validate the necessity of the IHGR- RAG model and to assess its potential performance benefits. The experiments specifically evaluated three distinct retrieval strategies: (1) individual global retrieval approach (Global- RAG), which is functionally equivalent to the conventional RAG; (2) individual hierarchical retrieval approach (Hierarchical-RAG); and (3) integrated hierarchical and global retrieval approach (IHGR-RAG). To ensure experimental fairness, the text generation and text alignment stages remained identical across all three strategies. The sole variable was the specific methodology employed in the retrieval stage. Furthermore, the retrieval process for each strategy utilized reranked text chunks as inputs. The results of the retrieval stage experiments on the TCAD dataset are presented in"
+    },
+    {
+      "section": "105",
+      "heading": "PDF p. 13: 4.3. Experimental Results (132322d23e3ccb6b:p13:105:2da8f38d4b15)",
+      "pdf_page": 13,
+      "printed_page": "13 of 23",
+      "summary": "Table 2. The IHGR-RAG model proposed in this paper demonstrated superior performance"
+    },
+    {
+      "section": "106",
+      "heading": "PDF p. 13: 4.3. Experimental Results (132322d23e3ccb6b:p13:106:e760a7c32bd2)",
+      "pdf_page": 13,
+      "printed_page": "13 of 23",
+      "summary": "compared to the individual global and hierarchical retrieval models across key indica- tors of the retrieval stage. A larger pool of candidate chunks increases the likelihood of including the uniquely correct guideline item. Although IHGR-RAG did not achieve the highest performance in terms of Retrieval Precision @1 and Retrieval Precision @3, as well as Retrieval NDCG @1 and Retrieval NDCG @3, we indeed passed five candidate chunks from the retrieval stage to the generation stage. Therefore, our primary focus was on evaluating the performance of these metrics at Retrieval Precision @5. Specifically, the Retrieval Precision @5 for IHGR-RAG was 0.9612, indicating that 96.12% of the positive query samples successfully identified the correct guideline among the top-five candidate guidelines. This represents an increase of 4.74% and 11.64% over the performance of solely retrieval models, respectively. When considering the ranking, for the values of MRR and Retrieval NDCG @5, IHGR-RAG had slightly improved performance over the other two models. The reason why IHGR-RAG outperformed the global approach in terms of Retrieval NDCG @5 is that it incorporates hierarchical results of candidate chunks, thereby avoiding overfitting of the global mechanism and enhancing result diversity. This diversity proves to be highly beneficial for improving the performance of metrics at the generation stage."
+    },
+    {
+      "section": "107",
+      "heading": "PDF p. 13: 4.3. Experimental Results (132322d23e3ccb6b:p13:107:fc8db8889719)",
+      "pdf_page": 13,
+      "printed_page": "13 of 23",
+      "summary": "Table 2. A comparative analysis of the performance of three retrieval strategies during the retrieval"
+    },
+    {
+      "section": "108",
+      "heading": "PDF p. 13: 4.3. Experimental Results (132322d23e3ccb6b:p13:108:b214f8213007)",
+      "pdf_page": 13,
+      "printed_page": "13 of 23",
+      "summary": "stage on the TCAD dataset. Model Retrieval Precision MRR Retrieval NDCG"
+    },
+    {
+      "section": "109",
+      "heading": "PDF p. 13: 4.3. Experimental Results (132322d23e3ccb6b:p13:109:3708401a5b0c)",
+      "pdf_page": 13,
+      "printed_page": "13 of 23",
+      "summary": "@1 @3 @5 @1 @3 @5"
+    },
+    {
+      "section": "110",
+      "heading": "PDF p. 13: 4.3. Experimental Results (132322d23e3ccb6b:p13:110:4ad51c55b72d)",
+      "pdf_page": 13,
+      "printed_page": "13 of 23",
+      "summary": "Global-RAG 0.5431 0.8491 0.9138 0.6946 0.5431 0.7226 0.7501"
+    },
+    {
+      "section": "111",
+      "heading": "PDF p. 13: 4.3. Experimental Results (132322d23e3ccb6b:p13:111:a103b78abb92)",
+      "pdf_page": 13,
+      "printed_page": "13 of 23",
+      "summary": "Hierarchical-RAG 0.4741 0.7931 0.8448 0.6265 0.4741 0.6601 0.6819"
+    },
+    {
+      "section": "112",
+      "heading": "PDF p. 13: 4.3. Experimental Results (132322d23e3ccb6b:p13:112:6de2228ea276)",
+      "pdf_page": 13,
+      "printed_page": "13 of 23",
+      "summary": "IHGR-RAG 0.5302 0.8448 0.9612 0.6953 0.5302 0.7140 0.7619"
+    },
+    {
+      "section": "113",
+      "heading": "PDF p. 13: 4.3. Experimental Results (132322d23e3ccb6b:p13:113:ca86ee961a85)",
+      "pdf_page": 13,
+      "printed_page": "13 of 23",
+      "summary": "At the generation stage, the GCA value of IHGR-RAG was 0.8276, indicating an82.76% probability of accurately matching the sole correct guideline item for all positive and nega-"
+    },
+    {
+      "section": "114",
+      "heading": "PDF p. 13: 4.3. Experimental Results (132322d23e3ccb6b:p13:114:d765daa697dc)",
+      "pdf_page": 13,
+      "printed_page": "13 of 23",
+      "summary": "tive samples, as shown in Table 3. That probability was 4.14% and 5.52% higher than that"
+    },
+    {
+      "section": "115",
+      "heading": "PDF p. 13: 4.3. Experimental Results (132322d23e3ccb6b:p13:115:8b2e2c35cb75)",
+      "pdf_page": 13,
+      "printed_page": "13 of 23",
+      "summary": "of Global-RAG and Hierarchical-RAG, respectively. For GSA, which only considers the score, the value for IHGR-RAG was also 2.76% and 4.14% higher than that for the other two models, respectively. In terms of NR, it can be observed that Hierarchical-RAG signifi- cantly outperformed both Global-RAG and IHGR-RAG. This indicates that the hierarchical"
+    },
+    {
+      "section": "116",
+      "heading": "PDF p. 14: 4.3. Experimental Results (132322d23e3ccb6b:p14:116:a885a2814367)",
+      "pdf_page": 14,
+      "printed_page": "14 of 23",
+      "summary": "retrieval mechanism is more effective at identifying results that are incorrect, without erro- neously matching guidelines or imposing unnecessary deductions on values that should not be deducted. The candidate chunks input to the generation stage are reranked by integrating the results of both hierarchical and global retrieval mechanisms, ensuring that the most relevant candidates are selected. The reranking principle involves comparing each candidate chunk with the input query, which results in a higher overall similarity between the candidate chunks and the query. Although this increases the likelihood of misclassifying negative samples during the generation stage, thereby compromising NR performance, it is important to note that this strategy significantly benefits the ultimate objective of accurately identifying the unique correct guideline item."
+    },
+    {
+      "section": "117",
+      "heading": "PDF p. 14: 4.3. Experimental Results (132322d23e3ccb6b:p14:117:c4c4a40ed65a)",
+      "pdf_page": 14,
+      "printed_page": "14 of 23",
+      "summary": "Table 3. A comparative analysis of the performance of three retrieval strategies during the generation"
+    },
+    {
+      "section": "118",
+      "heading": "PDF p. 14: 4.3. Experimental Results (132322d23e3ccb6b:p14:118:88d69a528073)",
+      "pdf_page": 14,
+      "printed_page": "14 of 23",
+      "summary": "stage on the TCAD dataset. Model NR GCA GSA Global-RAG 0.7586 0.7862 0.8276 Hierarchical-RAG 0.8276 0.7724 0.8138 IHGR-RAG 0.7414 0.8276 0.8552 Second, the comparative experimental results of the three retrieval mechanisms on the PECAD dataset are presented in Tables 4 and 5. The execution times of the global,"
+    },
+    {
+      "section": "119",
+      "heading": "PDF p. 14: 4.3. Experimental Results (132322d23e3ccb6b:p14:119:d165e8ecb090)",
+      "pdf_page": 14,
+      "printed_page": "14 of 23",
+      "summary": "hierarchical, and hybrid retrieval methods were 30,788 s, 29,954 s, and 31,088 s, respectively."
+    },
+    {
+      "section": "120",
+      "heading": "PDF p. 14: 4.3. Experimental Results (132322d23e3ccb6b:p14:120:e01404c15b06)",
+      "pdf_page": 14,
+      "printed_page": "14 of 23",
+      "summary": "Inference latency was averaged at approximately 20 s, with no notable differences among the methods. In general, the global retrieval mechanism achieved superior results in terms of metrics Retrieval Precision @1 and Retrieval Precision @3 but performed suboptimally in the generation stage. Since the retrieval stage metrics do not account for negative samples, although the global retrieval mechanism slightly outperformed the hybrid retrieval mech- anism in Retrieval NDCG @5 for positive samples, it was generally inferior to the hybrid mechanism when negative samples were considered in the generation stage metrics. The hierarchical retrieval mechanism demonstrated the poorest performance at the retrieval stage on this dataset. However, it improved the NR metric by 7.59% and 9.57% compared to the other two mechanisms, respectively. The underlying reason for this phenomenon lies in the similarity between the component information described in the GIS guideline and the types of various power equipment. For instance, GIS components include circuit breakers, disconnectors, grounding disconnectors, current transformers, voltage transformers, and surge arresters. These components were easily matched with the guidelines of other equipment types during the hierarchical retrieval stage. Nevertheless, the hierarchical retrieval mechanism still exhibited strong performance for other equipment guidelines, particularly when functional elements or failure modes were missing in certain"
+    },
+    {
+      "section": "121",
+      "heading": "PDF p. 14: 4.3. Experimental Results (132322d23e3ccb6b:p14:121:52e9f725f94e)",
+      "pdf_page": 14,
+      "printed_page": "14 of 23",
+      "summary": "items of the SF6 circuit breaker guideline."
+    },
+    {
+      "section": "122",
+      "heading": "PDF p. 14: 4.3. Experimental Results (132322d23e3ccb6b:p14:122:78670ee2bc98)",
+      "pdf_page": 14,
+      "printed_page": "14 of 23",
+      "summary": "Table 4. A comparative analysis of the performance of three retrieval strategies during the retrieval"
+    },
+    {
+      "section": "123",
+      "heading": "PDF p. 14: 4.3. Experimental Results (132322d23e3ccb6b:p14:123:8c3d8cdec0e3)",
+      "pdf_page": 14,
+      "printed_page": "14 of 23",
+      "summary": "stage on the PECAD dataset. Model Retrieval Precision MRR Retrieval NDCG"
+    },
+    {
+      "section": "124",
+      "heading": "PDF p. 14: 4.3. Experimental Results (132322d23e3ccb6b:p14:124:3708401a5b0c)",
+      "pdf_page": 14,
+      "printed_page": "14 of 23",
+      "summary": "@1 @3 @5 @1 @3 @5"
+    },
+    {
+      "section": "125",
+      "heading": "PDF p. 14: 4.3. Experimental Results (132322d23e3ccb6b:p14:125:929b91a3ce4c)",
+      "pdf_page": 14,
+      "printed_page": "14 of 23",
+      "summary": "Global-RAG 0.5219 0.7713 0.8126 0.6432 0.5219 0.6688 0.6862"
+    },
+    {
+      "section": "126",
+      "heading": "PDF p. 14: 4.3. Experimental Results (132322d23e3ccb6b:p14:126:6f8a45eebec4)",
+      "pdf_page": 14,
+      "printed_page": "14 of 23",
+      "summary": "Hierarchical-RAG 0.4443 0.6540 0.6846 0.5457 0.4443 0.5683 0.5810"
+    },
+    {
+      "section": "127",
+      "heading": "PDF p. 14: 4.3. Experimental Results (132322d23e3ccb6b:p14:127:5d582e43f10d)",
+      "pdf_page": 14,
+      "printed_page": "14 of 23",
+      "summary": "IHGR-RAG 0.4715 0.7514 0.8406 0.6160 0.4715 0.6357 0.6724"
+    },
+    {
+      "section": "128",
+      "heading": "PDF p. 15: 4.3. Experimental Results (132322d23e3ccb6b:p15:128:fc28db30dc63)",
+      "pdf_page": 15,
+      "printed_page": "15 of 23",
+      "summary": "In the face of complex variations in guidelines, the hybrid retrieval mechanism re- mained the most effective in terms ofRetrieval Precision @5, which contributed to improved performance at the generation stage. The hybrid mechanism improved GCA performance by 6.01% and 7.93% compared to the global and hierarchical mechanisms, respectively, and GSA performance by 4.03% and 7.66%. Regarding NR, the hybrid retrieval mechanism benefited from the hierarchical mechanism’s contribution to the diversity of candidate texts and ultimately outperformed the global retrieval mechanism on the PECAD dataset."
+    },
+    {
+      "section": "129",
+      "heading": "PDF p. 15: 4.3. Experimental Results (132322d23e3ccb6b:p15:129:2abda67ae40e)",
+      "pdf_page": 15,
+      "printed_page": "15 of 23",
+      "summary": "Table 5. A comparative analysis of the performance of three retrieval strategies during the generation"
+    },
+    {
+      "section": "130",
+      "heading": "PDF p. 15: 4.3. Experimental Results (132322d23e3ccb6b:p15:130:aac0a398366c)",
+      "pdf_page": 15,
+      "printed_page": "15 of 23",
+      "summary": "stage on the PECAD dataset. Model NR GCA GSA Global-RAG 0.5380 0.6572 0.7424 Hierarchical-RAG 0.6337 0.6380 0.7061 IHGR-RAG 0.5578 0.7173 0.7827 Third, we examined the impact of the number of candidate chunks on the objective of matching the sole correct guideline. We selected two variables on the TCAD dataset, k2 and k3, with various combinations of values ranging from four to six, and analyzed the performance of the IHGR-RAG model with respect to GSA and GCA . As can be seen from"
+    },
+    {
+      "section": "131",
+      "heading": "PDF p. 15: 4.3. Experimental Results (132322d23e3ccb6b:p15:131:988e025b4523)",
+      "pdf_page": 15,
+      "printed_page": "15 of 23",
+      "summary": "Figure 3, when the values of k2 and k3 were close to four, the performance of GSA and"
+    },
+    {
+      "section": "132",
+      "heading": "PDF p. 15: 4.3. Experimental Results (132322d23e3ccb6b:p15:132:b68f2a871692)",
+      "pdf_page": 15,
+      "printed_page": "15 of 23",
+      "summary": "GCA was superior to that of other value ranges. Compared with k2, when the value of k3 was smaller, the model achieved better performance. This indicates that a larger number of candidate global retrieval chunks may lead to greater confusion for the model. (a) (b)"
+    },
+    {
+      "section": "133",
+      "heading": "PDF p. 15: 4.3. Experimental Results (132322d23e3ccb6b:p15:133:a01f5acce3d1)",
+      "pdf_page": 15,
+      "printed_page": "15 of 23",
+      "summary": "Figure 3. A comparison of the impact of the number of candidate chunks on the matching mission."
+    },
+    {
+      "section": "134",
+      "heading": "PDF p. 15: 4.3. Experimental Results (132322d23e3ccb6b:p15:134:ae15cb91950f)",
+      "pdf_page": 15,
+      "printed_page": "15 of 23",
+      "summary": "(a) GCA values within the IHGR-RAG model. (b) GSA values within the IHGR-RAG model. Fourth, we investigated the impact of various LLMs on the retrieval and generation outcomes of the IHGR-RAG framework on the TCAD dataset. As demonstrated inFigure 4, the IHGR-RAG model that employed Qwen2.5-14B-Instruct as its LLM marginally out- performed its counterparts employing the other two LLMs across the three evaluated retrieval metrics: Retrieval Precision @5, MRR, and Retrieval NDCG @5. The IHGR-RAG model that utilized Qwen2.5-14B-Instruct significantly outperformed the other two sce- narios in terms of both GSA and GCA values, achieving an improvement of at least 25%. In contrast, the model employing Baichuan2-13B-Chat as the LLM demonstrated the best NR performance but exhibited the poorest performance in terms of GCA and GSA. We attribute this discrepancy to the more cautious judgment strategy adopted by this LLM"
+    },
+    {
+      "section": "135",
+      "heading": "PDF p. 15: 4.3. Experimental Results (132322d23e3ccb6b:p15:135:c5c6a280ed16)",
+      "pdf_page": 15,
+      "printed_page": "15 of 23",
+      "summary": "model. In addition, based on the comparative efficiency data presented in Table 6, Qwen2.5-"
+    },
+    {
+      "section": "136",
+      "heading": "PDF p. 15: 4.3. Experimental Results (132322d23e3ccb6b:p15:136:84f6567152bf)",
+      "pdf_page": 15,
+      "printed_page": "15 of 23",
+      "summary": "14B-Instruct was selected primarily due to its optimal balance between inference latency and model capability."
+    },
+    {
+      "section": "137",
+      "heading": "PDF p. 16: 4.3. Experimental Results (132322d23e3ccb6b:p16:137:bb2c57664a3e)",
+      "pdf_page": 16,
+      "printed_page": "16 of 23",
+      "summary": "Table 6. A comparison of the inference latency and memory usage of three LLMs on the IHGR-"
+    },
+    {
+      "section": "138",
+      "heading": "PDF p. 16: 4.3. Experimental Results (132322d23e3ccb6b:p16:138:62d64ba1d85d)",
+      "pdf_page": 16,
+      "printed_page": "16 of 23",
+      "summary": "RAG framework. Type of LLM Inference Latency Memory Usage (Seconds) (MB) Llama3-8B-Chinese-Chat 16.38 30,850 Baichuan2-13B-Chat 172.25 49,441"
+    },
+    {
+      "section": "139",
+      "heading": "PDF p. 16: 4.3. Experimental Results (132322d23e3ccb6b:p16:139:fd4b818ef37c)",
+      "pdf_page": 16,
+      "printed_page": "16 of 23",
+      "summary": "Qwen2.5-14B-Instruct 20.32 45,500"
+    },
+    {
+      "section": "140",
+      "heading": "PDF p. 16: 4.3. Experimental Results (132322d23e3ccb6b:p16:140:5b708414657c)",
+      "pdf_page": 16,
+      "printed_page": "16 of 23",
+      "summary": "Finally, we designed ablation experiments on the TCAD dataset to separately verify whether each of the improvements we proposed had a positive effect on model performance. Each value of the model ran three times and passed the Student’s t-test (p < 0.05). Due to the implementation of greedy decoding in the LLM, the output remained consistent across"
+    },
+    {
+      "section": "141",
+      "heading": "PDF p. 16: 4.3. Experimental Results (132322d23e3ccb6b:p16:141:6b0e0a220522)",
+      "pdf_page": 16,
+      "printed_page": "16 of 23",
+      "summary": "all inference rounds. In Table 7, the IHGR-RAG model slightly outperformed the other"
+    },
+    {
+      "section": "142",
+      "heading": "PDF p. 16: 4.3. Experimental Results (132322d23e3ccb6b:p16:142:1e2089d0fca7)",
+      "pdf_page": 16,
+      "printed_page": "16 of 23",
+      "summary": "models in terms of the two retrieval metrics: Retrieval Precision @5 and Retrieval NDCG @5. Regarding the MRR metric, the performance of our proposed model was also above average. We observed that the reranker method significantly enhanced the model’s performance."
+    },
+    {
+      "section": "143",
+      "heading": "PDF p. 16: 4.3. Experimental Results (132322d23e3ccb6b:p16:143:12f22c04b08f)",
+      "pdf_page": 16,
+      "printed_page": "16 of 23",
+      "summary": "For the more critical GCA and GSA metrics in Table 8, our proposed model outperformed"
+    },
+    {
+      "section": "144",
+      "heading": "PDF p. 16: 4.3. Experimental Results (132322d23e3ccb6b:p16:144:091b664bdcf6)",
+      "pdf_page": 16,
+      "printed_page": "16 of 23",
+      "summary": "those in ablation experiment scenarios, thereby validating the effectiveness of our proposed improvements. Specifically, for the GSA metric, the performance improvement of IHGR- RAG over other models ranged from0.69% to 9.66%. For the GCA metric, the improvement of IHGR-RAG over other models reached from 1.38% to 14.14%."
+    },
+    {
+      "section": "145",
+      "heading": "PDF p. 16: 4.3. Experimental Results (132322d23e3ccb6b:p16:145:49c0d7900213)",
+      "pdf_page": 16,
+      "printed_page": "16 of 23",
+      "summary": "Table 7. The performance comparison of multiple methods at the retrieval stage of the ablation"
+    },
+    {
+      "section": "146",
+      "heading": "PDF p. 16: 4.3. Experimental Results (132322d23e3ccb6b:p16:146:3d53ffa05c8f)",
+      "pdf_page": 16,
+      "printed_page": "16 of 23",
+      "summary": "experiment. Method Retrieval Precision MRR Retrieval NDCG"
+    },
+    {
+      "section": "147",
+      "heading": "PDF p. 16: 4.3. Experimental Results (132322d23e3ccb6b:p16:147:3708401a5b0c)",
+      "pdf_page": 16,
+      "printed_page": "16 of 23",
+      "summary": "@1 @3 @5 @1 @3 @5"
+    },
+    {
+      "section": "148",
+      "heading": "PDF p. 16: 4.3. Experimental Results (132322d23e3ccb6b:p16:148:c318ed0f72ab)",
+      "pdf_page": 16,
+      "printed_page": "16 of 23",
+      "summary": "w/o PL 1 0.5474 0.8276 0.9224 0.6937 0.5474 0.7118 0.7511"
+    },
+    {
+      "section": "149",
+      "heading": "PDF p. 16: 4.3. Experimental Results (132322d23e3ccb6b:p16:149:618b67099e97)",
+      "pdf_page": 16,
+      "printed_page": "16 of 23",
+      "summary": "w/o STC 2 0.5690 0.8491 0.9397 0.7154 0.5690 0.7344 0.7717"
+    },
+    {
+      "section": "150",
+      "heading": "PDF p. 16: 4.3. Experimental Results (132322d23e3ccb6b:p16:150:ef9e1b897857)",
+      "pdf_page": 16,
+      "printed_page": "16 of 23",
+      "summary": "w/o QR 3 0.5647 0.8362 0.9224 0.7024 0.5647 0.7213 0.7577"
+    },
+    {
+      "section": "151",
+      "heading": "PDF p. 16: 4.3. Experimental Results (132322d23e3ccb6b:p16:151:f5a1e01e12d7)",
+      "pdf_page": 16,
+      "printed_page": "16 of 23",
+      "summary": "w/o reranker 4 0.1638 0.4440 0.7414 0.3518 0.1638 0.3259 0.4472"
+    },
+    {
+      "section": "152",
+      "heading": "PDF p. 16: 4.3. Experimental Results (132322d23e3ccb6b:p16:152:a6213035ab5d)",
+      "pdf_page": 16,
+      "printed_page": "16 of 23",
+      "summary": "w/o CoT 5 0.5216 0.8448 0.9569 0.6933 0.5216 0.7137 0.7595"
+    },
+    {
+      "section": "153",
+      "heading": "PDF p. 16: 4.3. Experimental Results (132322d23e3ccb6b:p16:153:6de2228ea276)",
+      "pdf_page": 16,
+      "printed_page": "16 of 23",
+      "summary": "IHGR-RAG 0.5302 0.8448 0.9612 0.6953 0.5302 0.7140 0.7619"
+    },
+    {
+      "section": "154",
+      "heading": "PDF p. 16: 4.3. Experimental Results (132322d23e3ccb6b:p16:154:7e4a9e1bf906)",
+      "pdf_page": 16,
+      "printed_page": "16 of 23",
+      "summary": "1 The template within the query rewriting mechanism lacks the prompt content for generating “pseudo-labels”. 2 The template within the query rewriting mechanism lacks the prompt content for generating short-text classifi- cation labels. 3 The method without any template in the query rewriting mechanism only includes the original query. 4 The method does not utilize a reranker in the IHGR-RAG framework. 5 The template within the guideline matching mechanism lacks prompt content for CoT instruction."
+    },
+    {
+      "section": "155",
+      "heading": "PDF p. 16: 4.3. Experimental Results (132322d23e3ccb6b:p16:155:ad8052581c00)",
+      "pdf_page": 16,
+      "printed_page": "16 of 23",
+      "summary": "Table 8. The performance comparison of multiple methods at the generation stage of the ablation"
+    },
+    {
+      "section": "156",
+      "heading": "PDF p. 16: 4.3. Experimental Results (132322d23e3ccb6b:p16:156:e64bfc3bda20)",
+      "pdf_page": 16,
+      "printed_page": "16 of 23",
+      "summary": "experiment. Method NR GCA GSA"
+    },
+    {
+      "section": "157",
+      "heading": "PDF p. 16: 4.3. Experimental Results (132322d23e3ccb6b:p16:157:7bc587df9e92)",
+      "pdf_page": 16,
+      "printed_page": "16 of 23",
+      "summary": "w/o PL 1 0.6897 0.7828 0.8034"
+    },
+    {
+      "section": "158",
+      "heading": "PDF p. 16: 4.3. Experimental Results (132322d23e3ccb6b:p16:158:914452c1d654)",
+      "pdf_page": 16,
+      "printed_page": "16 of 23",
+      "summary": "w/o STC 2 0.7931 0.8069 0.8483"
+    },
+    {
+      "section": "159",
+      "heading": "PDF p. 16: 4.3. Experimental Results (132322d23e3ccb6b:p16:159:59b30e50a99a)",
+      "pdf_page": 16,
+      "printed_page": "16 of 23",
+      "summary": "w/o QR 3 0.7586 0.8069 0.8414"
+    },
+    {
+      "section": "160",
+      "heading": "PDF p. 16: 4.3. Experimental Results (132322d23e3ccb6b:p16:160:5b2a17344cb1)",
+      "pdf_page": 16,
+      "printed_page": "16 of 23",
+      "summary": "w/o reranker 4 0.6897 0.6862 0.7586"
+    },
+    {
+      "section": "161",
+      "heading": "PDF p. 16: 4.3. Experimental Results (132322d23e3ccb6b:p16:161:e444448b78fd)",
+      "pdf_page": 16,
+      "printed_page": "16 of 23",
+      "summary": "w/o CoT 5 0.7414 0.8138 0.8345"
+    },
+    {
+      "section": "162",
+      "heading": "PDF p. 16: 4.3. Experimental Results (132322d23e3ccb6b:p16:162:3f6b77761ef2)",
+      "pdf_page": 16,
+      "printed_page": "16 of 23",
+      "summary": "IHGR-RAG 0.7414 0.8276 0.8552"
+    },
+    {
+      "section": "163",
+      "heading": "PDF p. 16: 4.3. Experimental Results (132322d23e3ccb6b:p16:163:e4bda67b34b2)",
+      "pdf_page": 16,
+      "printed_page": "16 of 23",
+      "summary": "The meanings of the superscript symbols 1 2 3 4 5 in the table can be found in Table 7."
+    },
+    {
+      "section": "164",
+      "heading": "PDF p. 17: 4.3. Experimental Results (132322d23e3ccb6b:p17:164:5b402483da43)",
+      "pdf_page": 17,
+      "printed_page": "17 of 23",
+      "summary": "Figure 4. A comparison of the impact of various LLMs on the retrieval and generation outcomes of"
+    },
+    {
+      "section": "165",
+      "heading": "PDF p. 17: 4.3. Experimental Results (132322d23e3ccb6b:p17:165:3152d3deea75)",
+      "pdf_page": 17,
+      "printed_page": "17 of 23",
+      "summary": "the IHGR-RAG framework."
+    },
+    {
+      "section": "166",
+      "heading": "PDF p. 17: 5. Conclusions (132322d23e3ccb6b:p17:166:edc316457f06)",
+      "pdf_page": 17,
+      "printed_page": "17 of 23",
+      "summary": "5. Conclusions An end-to-end power equipment condition assessment framework based on knowl- edge and data driven method was proposed in this article. By dynamically correlating operational records and alarm data with corresponding guideline items, the framework enabled adaptive adjustment of the equipment health index. The core innovation lay in the development of an IHGR-RAG model. At the retrieval stage, the hierarchical approach achieved fine-grained precision through a two-stage process: (1) a pre-retrieval stage utiliz- ing few-shot prompt engineering to generate pseudo-labels, and (2) a post-retrieval stage that constructed a dynamic index to address missing critical information related to the input query. The global retrieval approach supplemented this by mitigating overfitting risks inherent in hierarchical approaches. During generation, a reranker consolidated multi- source retrieval results, while a zero-shot CoT prompting strategy combined with an LCS algorithm enhanced guideline matching accuracy without requiring additional training. To validate the model, a Task-Specific Quantitative Evaluation Benchmark was es- tablished with manually annotated datasets. Experimental results demonstrated that the proposed model outperformed conventional RAG and standalone hierarchical retrieval methods, achieving accuracy improvements of 4.14% and 5.12%, respectively. Ablation studies confirmed the efficacy of each modular enhancement."
+    },
+    {
+      "section": "167",
+      "heading": "PDF p. 17: 5. Conclusions (132322d23e3ccb6b:p17:167:8cf78f209f9a)",
+      "pdf_page": 17,
+      "printed_page": "17 of 23",
+      "summary": "This work addresses the critical challenge of limited annotated data in vertical do- mains by providing an optimization strategy without fine-tuning LLMs. Future research could explore (1) leveraging LLMs for accurately automating dataset annotation to con- duct generalization performance evaluation and (2) integrating knowledge-graph applica- tions and drawing on the improvement strategies from related GraphRAG and AI agent models [45,46], while continuously refining our proposed model to enhance its practical effectiveness in vertical domain applications. Author Contributions: Conceptualization, Z.Y. and D.Q.; methodology, Z.Y.; software, Z.Y.; valida- tion, Z.Y. and H.L.; formal analysis, Z.Y. and S.Z.; investigation, Z.Y.; resources, D.Q.; data curation, Z.Y. and H.L.; writing—original draft preparation, Z.Y.; writing—review and editing, Z.Y. and S.Z.; visualization, H.L.; supervision, D.Q.; project administration, Z.Y. and D.Q.; funding acquisition, D.Q. All authors have read and agreed to the published version of the manuscript."
+    },
+    {
+      "section": "168",
+      "heading": "PDF p. 18: 5. Conclusions (132322d23e3ccb6b:p18:168:f2c05a146fac)",
+      "pdf_page": 18,
+      "printed_page": "18 of 23",
+      "summary": "Funding: This work was supported in part by the National Natural Science Foundation of"
+    },
+    {
+      "section": "169",
+      "heading": "PDF p. 18: 5. Conclusions (132322d23e3ccb6b:p18:169:fe9ce2ec12ba)",
+      "pdf_page": 18,
+      "printed_page": "18 of 23",
+      "summary": "China (Grant No. U1909201, 62101490, 6212780029, 52467024, 62476242, and 2022C01056), by the"
+    },
+    {
+      "section": "170",
+      "heading": "PDF p. 18: 5. Conclusions (132322d23e3ccb6b:p18:170:dc9a57b1b251)",
+      "pdf_page": 18,
+      "printed_page": "18 of 23",
+      "summary": "Hainan Provincial Sanya Yazhou Bay Science and Technology Innovation Joint Project (Grant No. ZDYF2025GXJS142), by the National Natural Science Foundation of Zhejiang Province (Grant No. LQ21F030017, and 2024C01033), and by the Hainan Provincial Natural Science Foundation of China (Grant No. 525MS108). Data Availability Statement: The original contributions presented in this study are included in the article. Further inquiries can be directed to the corresponding author. Acknowledgments: The authors thank Hainan Institute of Zhejiang University for their great guidance and help. Conflicts of Interest: The authors declare no conflicts of interest. The funders had no role in the design of the study; in the collection, analyses, or interpretation of data; in the writing of the manuscript; or in the decision to publish the results. Abbreviations The following abbreviations are used in this manuscript: RAG Retrieval-Augmented Generation LLMs Large Language Models LLM Large Language Model HI Health Index CoT Chain-of-Thought MRR Mean Reciprocal Rank DCG Discounted Cumulative Gain IDCG Ideal Discounted Cumulative Gain NDCG Normalize Discounted Cumulative Gain NR Negative Rejection GCA Generated Content Accuracy GSA Generated Scores Accuracy GIS Gas Insulated Switchgear CVT Capacitive Voltage Transformers LCS Longest Common Substring TCAD Transformer Condition Assessment Dataset PECAD Power Equipment Condition Assessment Dataset Appendix A Appendix A.1"
+    },
+    {
+      "section": "171",
+      "heading": "PDF p. 18: 5. Conclusions (132322d23e3ccb6b:p18:171:6d5630afbb7d)",
+      "pdf_page": 18,
+      "printed_page": "18 of 23",
+      "summary": "Table A1. An example of transformer guideline format. Components Functional Elements Failure Modes Deduction Values Deduction Criteria Main body Oil tank Seal failure 12 Slight oil leakage (no more than 12 drops per minute) 24 Dripping oil (12 drops or more per minute, without forming oil flow) 30 Oil spraying or forming oil flow . . . . . . . . . Desiccant breather Pipeline blockage 6 Heater/electronics failure in maintenance-free breather Color changed 6 Atmospheric air entering, >2/3 desiccant changed color . . . . . . . . . . . . . . . . . . . . . Bushings . . . . . . . . . . . . . . . . . . . . . . . . . . ."
+    },
+    {
+      "section": "172",
+      "heading": "PDF p. 19: 5. Conclusions (132322d23e3ccb6b:p19:172:71f1b4dec943)",
+      "pdf_page": 19,
+      "printed_page": "19 of 23",
+      "summary": "Figure A1. The complete prompt template for the query rewriting mechanism. The symbols such as * and ** serve to emphasize and separate content in the prompt."
+    },
+    {
+      "section": "173",
+      "heading": "PDF p. 20: 5. Conclusions (132322d23e3ccb6b:p20:173:5ac2cf373513)",
+      "pdf_page": 20,
+      "printed_page": "20 of 23",
+      "summary": "Figure A2. The complete prompt template for the guideline matching mechanism."
+    },
+    {
+      "section": "174",
+      "heading": "PDF p. 21: 5. Conclusions (132322d23e3ccb6b:p21:174:9b13ebc58dff)",
+      "pdf_page": 21,
+      "printed_page": "21 of 23",
+      "summary": "Figure A3. An illustration of model input and output."
+    }
+  ]
+}

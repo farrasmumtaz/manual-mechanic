@@ -1,0 +1,1323 @@
+{
+  "slug": "paper_4638902d0eeb49a5abfe",
+  "title": "Evaluation of Heat Transfer Parameters of the Car Engine Cooler with the External Heat Exchange Surface Clogged by Silt Soil",
+  "scope": "general",
+  "manufacturer": "Not applicable: scientific research, not manufacturer documentation",
+  "publisher": "MDPI",
+  "source_host": "doi.org (resolver; original download host not established)",
+  "document_number": "10.3390/app152211924",
+  "revision": "Not stated: source identified by DOI or SHA-256",
+  "url": "https://doi.org/10.3390/app152211924",
+  "source_sha256": "ff1884a04b4db9a3f0bbbe1f9f92975e446e1d1fc0c1a211a266e858c66bf84a",
+  "rights_status": "local_research_unverified",
+  "applicability": [],
+  "bibliography": {
+    "doi": "10.3390/app152211924",
+    "source_id": "sha256:ff1884a04b4db9a3f0bbbe1f9f92975e446e1d1fc0c1a211a266e858c66bf84a",
+    "title": "Evaluation of Heat Transfer Parameters of the Car Engine Cooler with the External Heat Exchange Surface Clogged by Silt Soil",
+    "authors": [
+      "Zuzana Brodnianská",
+      "Marek Lipnický"
+    ],
+    "year": 2025,
+    "publisher": "MDPI",
+    "venue": "Not established",
+    "license": "CC-BY-4.0",
+    "registry_endpoint": "",
+    "verified_at": "2026-12-22T07:19:53.330326+00:00",
+    "acceptance_policy": "local_research",
+    "verification_scope": "Audit core metadata matched to local PDF; license and registry not evaluated"
+  },
+  "content_type": "local_research_source_text",
+  "modification_notice": "Front matter, reference section and trailing matter, repeated margins and extraction noise removed; whitespace/Unicode normalized; page-bounded chunks. Not technical approval.",
+  "sections": [
+    {
+      "section": "1",
+      "heading": "PDF p. 1: Abstract (ff1884a04b4db9a3:p1:1:81d41c9dfc28)",
+      "pdf_page": 1,
+      "printed_page": "not detected; PDF p. 1",
+      "summary": "Abstract The paper focuses on the evaluation of heat transfer parameters in the cooling of the engine"
+    },
+    {
+      "section": "2",
+      "heading": "PDF p. 1: Abstract (ff1884a04b4db9a3:p1:2:9548c9d77c38)",
+      "pdf_page": 1,
+      "printed_page": "not detected; PDF p. 1",
+      "summary": "cooler clogged with silty soil at the levels of 25%, 50%, 75%, and 100%, compared to the"
+    },
+    {
+      "section": "3",
+      "heading": "PDF p. 1: Abstract (ff1884a04b4db9a3:p1:3:c92ea980f727)",
+      "pdf_page": 1,
+      "printed_page": "not detected; PDF p. 1",
+      "summary": "unclogged cooler. The influence of the percentage of clogging in the fin-and-tube cooler is evaluated based on the cooler’s inlet and outlet temperatures, the heat transfer rate on both the coolant and air sides, the average heat transfer coefficient and Nusselt number, the overall heat transfer coefficient, and the air-side fouling resistance. As the percentage of cooler clogging by silty soil increased, the values of Rfa and Ts,avg also increased, while the heat transfer from the surface to the ambient environment decreased. The unclogged"
+    },
+    {
+      "section": "4",
+      "heading": "PDF p. 1: Abstract (ff1884a04b4db9a3:p1:4:d33d41fa6c05)",
+      "pdf_page": 1,
+      "printed_page": "not detected; PDF p. 1",
+      "summary": "cooler achieved 1.07, 1.11, 1.15, and 1.16 times higher total heat transfer coefficient values"
+    },
+    {
+      "section": "5",
+      "heading": "PDF p. 1: Abstract (ff1884a04b4db9a3:p1:5:5c10cbc571d0)",
+      "pdf_page": 1,
+      "printed_page": "not detected; PDF p. 1",
+      "summary": "compared to the 25%, 50%, 75%, and 100% clogged coolers. At the time of 90 s, the fully"
+    },
+    {
+      "section": "6",
+      "heading": "PDF p. 1: Abstract (ff1884a04b4db9a3:p1:6:f1c3a02a0f1f)",
+      "pdf_page": 1,
+      "printed_page": "not detected; PDF p. 1",
+      "summary": "clogged cooler achieved a 1.9-times decrease in the heat transfer rate on the coolant side compared to the unclogged cooler. There is an inverse correlation between the Nusselt number and air-side fouling resistance, which means that an increase in the percentage of cooler clogging by silty soil caused a decrease in heat transfer and hence an increase in thermal resistance. Keywords: clogged cooler; heat exchange surface; car engine; silt soil; heat transfer"
+    },
+    {
+      "section": "7",
+      "heading": "PDF p. 1: 1. Introduction (ff1884a04b4db9a3:p1:7:0e12494c71e2)",
+      "pdf_page": 1,
+      "printed_page": "not detected; PDF p. 1",
+      "summary": "1. Introduction Engine coolers represent an important component of the car cooling circuit in order to maintain the correct performance and long-term operation of the engine by efficient heat dissipation. In order to operate efficiently, effectively, and reliably, the engine must be maintained at its optimal temperature operating conditions. The coolant circulates in the car’s cooling circuit, removing heat from the engine and then dissipating it through a set of cooler tubes and fins to the ambient environment [1]. The most commonly used coolants are the ethylene glycol- and propylene glycol-based fluids [2]. Forced air convection, generated by a fan or fan assembly on the cooler, allows more intense and faster heat dissipation from the cooler to the ambient environment. Efficient cooling allows the engine to maintain a stable temperature and performance, improving combustion efficiency and reducing the amount of unburned fuel. Engine coolers are constructed of a set of tubes on which fins are mounted in dense layers. These include arrays of circular, oval, and rectangular tubes with fins and plates with fins, while the fins can be of different shapes [3]. In practice, cars and trucks, construction equipment, forestry, and agricultural equip- ment are exposed to external adverse environmental conditions. Associated with this is the fouling of the external heat exchange surface of the cooler by layers of dust, soil, mud,"
+    },
+    {
+      "section": "8",
+      "heading": "PDF p. 1: 1. Introduction (ff1884a04b4db9a3:p1:8:6282019f4d6a)",
+      "pdf_page": 1,
+      "printed_page": "not detected; PDF p. 1",
+      "summary": "Appl. Sci. 2025, 15, 11924 https://doi.org/10.3390/app152211924"
+    },
+    {
+      "section": "9",
+      "heading": "PDF p. 2: 1. Introduction (ff1884a04b4db9a3:p2:9:67f06699016c)",
+      "pdf_page": 2,
+      "printed_page": "2 of 18",
+      "summary": "and various impurities, depending on the use of cars, machines, and equipment in their operating environment. If the heat exchange surface of the cooler (tubes and fins) is clogged with impurities, there is a significant increase in thermal resistance when transferring heat from the coolant to the ambient environment. This reduces the cooling efficiency, and the heat generated in the combustion space of the engine is not cooled at a sufficient rate, which has a negative effect on the individual engine components. The continuous increase in the performance parameters of car engines imposes higher demands on the efficiency of their cooling system. If the cooler is covered with muddy, silty, or clay soil, the performance of the cooler decreases, which in the long term negatively affects the correct operation of the engine. This is confirmed by the experimental research of the author [ 4], where the inlet and outlet coolant temperature in the cooler increased with the percentage increase in the clogged area of the cooler. By regression analysis, the authors found that every 10% increase in the surface area of the cooler clogged with muddy soil results in a 17 ◦C increase in the coolant outlet temperature. When clay soil was used, the increase was 20 ◦C. The authors [5] investigated the cooling efficiency of an automobile cooler clogged with silt and mud soil. For every 10% increase in the silt-clogged area, there was a 1.7 ◦C"
+    },
+    {
+      "section": "10",
+      "heading": "PDF p. 2: 1. Introduction (ff1884a04b4db9a3:p2:10:59cbfde8d505)",
+      "pdf_page": 2,
+      "printed_page": "2 of 18",
+      "summary": "increase in the coolant outlet temperature. When the area was covered with mud soil, the coolant outlet temperature increased by 2 ◦C. The 80% clogging of the cooler surface caused excessive engine vibration, the idle was not stable, and after a short moment, it stopped operating. When the cooler surface was clogged to 100%, the engine shut down immediately after starting. The results of scientific research on engine cooling systems are mainly focused on the types of coolants used and their composition (ethylene glycol, propylene glycol, nanofluids), the shape and arrangement of cooler tubes, the spacing and thickness of cooler fins, and the shape and number of fan blades. There are also a number of results published in the field of fouling of heat exchanger tubes and the influence of the fouling factor on the heat transfer on the inside or outside of the tubes. Fouling of heat transfer surfaces causes technical and economic problems in industry. A fouling layer on the external surfaces of heat exchangers can be caused, for example, by the crystallization of calcium sulfate [6], condensation of tar [7], ash deposition [8], and flue gases [9], which influence the decrease in heat transfer parameters. Also, sand dust environments cause a decrease in the thermal- hydraulic performance of compact heat exchangers [10]. Thermo-hydraulic performance is more sensitive to particle size than particle concentration. The effect of particle size on the"
+    },
+    {
+      "section": "11",
+      "heading": "PDF p. 2: 1. Introduction (ff1884a04b4db9a3:p2:11:b53730e445fb)",
+      "pdf_page": 2,
+      "printed_page": "2 of 18",
+      "summary": "heat transfer of corrugated fins is relatively larger at lower Reynolds numbers in the range of 1500 to 3000. A further factor is the velocity of the flowing fluid, which affects the rate of fouling of the pipes, with higher velocities resulting in turbulent fluid flow, which has an impact on the flushing of impurities [11]. Impurities accumulate especially in the recirculation region, flow stagnation region, and reattachment and vortex separation regions. Thus, the use of oval tubes in the staggered arrangement reduces the rate of fouling by impurities [12]. The operating conditions of heat exchangers are also an important factor in the assessment of air-side fouling. As the face air velocity increases, the cumulative deposition fraction reduces [13]. By increasing the diameter of the tubes due to fouling from the outside, heat transfer by conduction and convection decreases [14]. In the reference [15], it was found that increasing the fins’ surface always improves the performance of the heat exchanger, even when it is fouled. The decrease in the heat transfer coefficient with time due to fouling showed an exponential trend. The aim of the presented study is to experimentally investigate the heat transfer parameters of the car cooler under varying percentages of clogging of its external heat exchange surface with silty soil. For this purpose, the experimental cooling circuit of the"
+    },
+    {
+      "section": "12",
+      "heading": "PDF p. 3: 1. Introduction (ff1884a04b4db9a3:p3:12:9584d3aa05bd)",
+      "pdf_page": 3,
+      "printed_page": "3 of 18",
+      "summary": "car engine with coolant and air temperature sensors, a coolant flow sensor, an air flow velocity sensor, and a sensor measuring the heat flow from the cooler surface to the ambient environment is used. The surface temperature of the cooler was also captured non-contact by the thermal imaging camera. The values obtained from sensors and thermal imaging are applied to the calculation of average heat transfer parameters on the coolant side and on the air side. This research is motivated by the lack of comprehensive studies on the clogging of external heat exchange surfaces in engine coolers, which poses challenges for maintaining effective cooling in modern high-power engines. Engine cooling systems are often exposed to difficult operating conditions (dust, mud, silt, and clay), and it is necessary to consider the degree of fouling impact on efficiency when designing high-performance engine coolers. Silt soil combined with water often sticks to the external surface of the engine cooler, especially if the vehicle or machine is operating in muddy and wet terrain. Wet, silty soil is very adhesive and sticks to metal materials. While driving, silty soil is thrown towards the engine, where it sticks to the front grille, engine cooler, fan, or other vehicle parts. Simultaneously, heat from the cooler can accelerate the muddy soil drying process, forming a hard layer. Externally clogged coolers are common in vehicles used"
+    },
+    {
+      "section": "13",
+      "heading": "PDF p. 3: 1. Introduction (ff1884a04b4db9a3:p3:13:d3e08e1a86e0)",
+      "pdf_page": 3,
+      "printed_page": "3 of 18",
+      "summary": "for off-road driving or agricultural applications, where the combination of wet soil and contact with the ground occurs. Construction machinery, military, and rescue vehicles are also exposed to muddy and silty soil in their operations. Hence, the aim of this study is to fill the research gap in this area and to evaluate the influence of the clogging of the cooler external heat exchange surface with silty soil on the heat transfer parameters during the cooling process by experimental research."
+    },
+    {
+      "section": "14",
+      "heading": "PDF p. 3: 2. Materials and Methods (ff1884a04b4db9a3:p3:14:f93715918a63)",
+      "pdf_page": 3,
+      "printed_page": "3 of 18",
+      "summary": "2. Materials and Methods"
+    },
+    {
+      "section": "15",
+      "heading": "PDF p. 3: 2.1. Experimental Setup and Measurement Procedure (ff1884a04b4db9a3:p3:15:c56f04e44b69)",
+      "pdf_page": 3,
+      "printed_page": "3 of 18",
+      "summary": "2.1. Experimental Setup and Measurement Procedure The laboratory experimental measurements were carried out using the cooling circuit"
+    },
+    {
+      "section": "16",
+      "heading": "PDF p. 3: 2.1. Experimental Setup and Measurement Procedure (ff1884a04b4db9a3:p3:16:f45847c1d3e1)",
+      "pdf_page": 3,
+      "printed_page": "3 of 18",
+      "summary": "of the car engine with an integrated tube-and-fin cooler (Figure 1). The coolant was heated"
+    },
+    {
+      "section": "17",
+      "heading": "PDF p. 3: 2.1. Experimental Setup and Measurement Procedure (ff1884a04b4db9a3:p3:17:97cdf025cdcb)",
+      "pdf_page": 3,
+      "printed_page": "3 of 18",
+      "summary": "by a 1500 W spiral heating coil (6) to achieve a coolant temperature of 80 ◦C at the coolant inlet, which is the optimum operating temperature for a car engine. The coolant was supplied to the cooling circuit by the expansion tank (7). By starting the electric motor with the frequency converter, the water pump (4) was started. When the temperature was below 80 ◦C, the coolant circulated in the short cooling circuit via the water pump (4), the engine block and cylinder head (3), and the thermostatic valve (5) into the heater (6). For the purposes of ventilation and filling the coil, a reverse pipe leads from the upper section of the heater (6) to the expansion tank (7). The pipe from the heater is connected to the water pump. When the operating temperature exceeded 80 ◦C, the thermostatic valve (5) gradually opened, and hot coolant entered the cooler (1). If the hot coolant cannot flow under pressure through the cooler (1), some of it flows through the reverse pipe into the expansion tank (7). The cooled coolant flowed through the cooler outlet pipe into the water pump (4) and from there into a short cooling circuit until the coolant temperature decreased below 80 ◦C."
+    },
+    {
+      "section": "18",
+      "heading": "PDF p. 4: 2.1. Experimental Setup and Measurement Procedure (ff1884a04b4db9a3:p4:18:5e7bb1b7ff61)",
+      "pdf_page": 4,
+      "printed_page": "4 of 18",
+      "summary": "Figure 1. Laboratory experimental setup of a car engine cooling circuit. 1—engine cooler,"
+    },
+    {
+      "section": "19",
+      "heading": "PDF p. 4: 2.1. Experimental Setup and Measurement Procedure (ff1884a04b4db9a3:p4:19:d04cb72ae5f2)",
+      "pdf_page": 4,
+      "printed_page": "4 of 18",
+      "summary": "2—cooler fan, 3—car engine, 4—water pump, 5—thermostat, 6—heater, 7—expansion tank, 8—data"
+    },
+    {
+      "section": "20",
+      "heading": "PDF p. 4: 2.1. Experimental Setup and Measurement Procedure (ff1884a04b4db9a3:p4:20:99494544e5ac)",
+      "pdf_page": 4,
+      "printed_page": "4 of 18",
+      "summary": "logger, ̇m—coolant mass flow rate sensor, Ti—temperature sensor in the cooler inlet pipe (coolant inlet temperature), To—temperature sensor in the cooler outlet pipe (coolant outlet temperature), Ti,a—temperature sensor located in front of the cooler (inlet air temperature), T o,a—temperature sensor located behind the cooler (outlet air temperature), T h—temperature sensor located in the heater, Tth—temperature sensor located in the thermostat. The temperature of the coolant at the inlet and outlet of the cooler, Ti and To, was recorded during the cooling process using NTC-type thermistors ZA 9040-FS with an"
+    },
+    {
+      "section": "21",
+      "heading": "PDF p. 4: 2.1. Experimental Setup and Measurement Procedure (ff1884a04b4db9a3:p4:21:8180ad5cef1f)",
+      "pdf_page": 4,
+      "printed_page": "4 of 18",
+      "summary": "accuracy of ±0.01 ◦C (Figure 1). The air temperature in front of and behind the cooler"
+    },
+    {
+      "section": "22",
+      "heading": "PDF p. 4: 2.1. Experimental Setup and Measurement Procedure (ff1884a04b4db9a3:p4:22:0cbf1868f254)",
+      "pdf_page": 4,
+      "printed_page": "4 of 18",
+      "summary": "Ti,a and To,a, the temperature in the heater Th, and the temperature in the thermostat Tth were measured using NTC ZA 9040-FS thermistors (Murata Manufacturing, Kyoto, Japan)"
+    },
+    {
+      "section": "23",
+      "heading": "PDF p. 4: 2.1. Experimental Setup and Measurement Procedure (ff1884a04b4db9a3:p4:23:d624692d1ef6)",
+      "pdf_page": 4,
+      "printed_page": "4 of 18",
+      "summary": "with an accuracy of ±0.01 ◦C. The coolant mass flow rate"
+    },
+    {
+      "section": "24",
+      "heading": "PDF p. 4: 2.1. Experimental Setup and Measurement Procedure (ff1884a04b4db9a3:p4:24:0305e163e13f)",
+      "pdf_page": 4,
+      "printed_page": "4 of 18",
+      "summary": ". m was measured using the FVA 915VTH flow meter (Ahlborn Mess-und Regelungstechnik GmbH, Holzkirchen, Germany)"
+    },
+    {
+      "section": "25",
+      "heading": "PDF p. 4: 2.1. Experimental Setup and Measurement Procedure (ff1884a04b4db9a3:p4:25:9acc06dc1db7)",
+      "pdf_page": 4,
+      "printed_page": "4 of 18",
+      "summary": "with an accuracy of ±1%. The surface temperature of the cooler was measured using a"
+    },
+    {
+      "section": "26",
+      "heading": "PDF p. 4: 2.1. Experimental Setup and Measurement Procedure (ff1884a04b4db9a3:p4:26:2ad53eaa68b5)",
+      "pdf_page": 4,
+      "printed_page": "4 of 18",
+      "summary": "NiCr-Ni Thermo ZA 9020-FS thermocouple (Ahlborn Mess-und Regelungstechnik GmbH,"
+    },
+    {
+      "section": "27",
+      "heading": "PDF p. 4: 2.1. Experimental Setup and Measurement Procedure (ff1884a04b4db9a3:p4:27:0bad0a79834a)",
+      "pdf_page": 4,
+      "printed_page": "4 of 18",
+      "summary": "Holzkirchen, Germany) with an accuracy of ±0.05% of the measured value and using a"
+    },
+    {
+      "section": "28",
+      "heading": "PDF p. 4: 2.1. Experimental Setup and Measurement Procedure (ff1884a04b4db9a3:p4:28:3ddedee6a079)",
+      "pdf_page": 4,
+      "printed_page": "4 of 18",
+      "summary": "Flir T865 thermal imaging camera (Flir, W-Technika group s.r.o., Žilina, Slovakia) with an"
+    },
+    {
+      "section": "29",
+      "heading": "PDF p. 4: 2.1. Experimental Setup and Measurement Procedure (ff1884a04b4db9a3:p4:29:d5ac56982338)",
+      "pdf_page": 4,
+      "printed_page": "4 of 18",
+      "summary": "accuracy of ±1 ◦C for temperatures ranging from 0 to 100 ◦C. The sensors were connected"
+    },
+    {
+      "section": "30",
+      "heading": "PDF p. 4: 2.1. Experimental Setup and Measurement Procedure (ff1884a04b4db9a3:p4:30:2892627a55a0)",
+      "pdf_page": 4,
+      "printed_page": "4 of 18",
+      "summary": "to the data logger ALMEMO 2590-4S (8) (Ahlborn Mess-und Regelungstechnik GmbH, Holzkirchen, Germany). The forced air was generated by an axial pressure industrial fan,"
+    },
+    {
+      "section": "31",
+      "heading": "PDF p. 4: 2.1. Experimental Setup and Measurement Procedure (ff1884a04b4db9a3:p4:31:c5c65b937c76)",
+      "pdf_page": 4,
+      "printed_page": "4 of 18",
+      "summary": "Master DF20P (Master, Shanghai, China) (diameter 500 mm, 3 speeds with 98/100/107 W"
+    },
+    {
+      "section": "32",
+      "heading": "PDF p. 4: 2.1. Experimental Setup and Measurement Procedure (ff1884a04b4db9a3:p4:32:a22560f71cbf)",
+      "pdf_page": 4,
+      "printed_page": "4 of 18",
+      "summary": "power consumption, 230 V/50 Hz power supply). To ensure stable output power of the industrial fan, the industrial switching power supply is equipped with a MOSFET power transistor (SMIC, Shanghai, China), which ensures a fast response to load changes. The measurement of the forced air velocity and the air velocity generated by the fan on the cooler was performed during the cooling process in a 3 × 3 grid in front of the cooler by"
+    },
+    {
+      "section": "33",
+      "heading": "PDF p. 5: 2.1. Experimental Setup and Measurement Procedure (ff1884a04b4db9a3:p5:33:1b29ea55f0f2)",
+      "pdf_page": 5,
+      "printed_page": "5 of 18",
+      "summary": "means of a digital vane anemometer FVAD15-H140 (Ahlborn Mess-und Regelungstechnik"
+    },
+    {
+      "section": "34",
+      "heading": "PDF p. 5: 2.1. Experimental Setup and Measurement Procedure (ff1884a04b4db9a3:p5:34:caa4500f81ed)",
+      "pdf_page": 5,
+      "printed_page": "5 of 18",
+      "summary": "GmbH, Holzkirchen, Germany) with an accuracy of ±1% of the measured value and a"
+    },
+    {
+      "section": "35",
+      "heading": "PDF p. 5: 2.1. Experimental Setup and Measurement Procedure (ff1884a04b4db9a3:p5:35:046e96cfe7b1)",
+      "pdf_page": 5,
+      "printed_page": "5 of 18",
+      "summary": "maximum resolution of 0.01 m/s. The cooler was cooled from the outside with air using a system of two fans with a"
+    },
+    {
+      "section": "36",
+      "heading": "PDF p. 5: 2.1. Experimental Setup and Measurement Procedure (ff1884a04b4db9a3:p5:36:bfc1a7cfa4be)",
+      "pdf_page": 5,
+      "printed_page": "5 of 18",
+      "summary": "power of 250 W and 150 W for blades of diameter φ345 mm and φ290 mm, respectively"
+    },
+    {
+      "section": "37",
+      "heading": "PDF p. 5: 2.1. Experimental Setup and Measurement Procedure (ff1884a04b4db9a3:p5:37:90074ec1362b)",
+      "pdf_page": 5,
+      "printed_page": "5 of 18",
+      "summary": "(Figure 2(2)). The two fans were activated at the same time to cool the coolant circulating"
+    },
+    {
+      "section": "38",
+      "heading": "PDF p. 5: 2.1. Experimental Setup and Measurement Procedure (ff1884a04b4db9a3:p5:38:63ef14e6b695)",
+      "pdf_page": 5,
+      "printed_page": "5 of 18",
+      "summary": "through the cooler. The cooler consists of 44 tubes in the inline arrangement (22 tubes"
+    },
+    {
+      "section": "39",
+      "heading": "PDF p. 5: 2.1. Experimental Setup and Measurement Procedure (ff1884a04b4db9a3:p5:39:1a4496bc7f64)",
+      "pdf_page": 5,
+      "printed_page": "5 of 18",
+      "summary": "in each row), with an outer diameter of φ6 mm and a spacing between tubes of 18 mm"
+    },
+    {
+      "section": "40",
+      "heading": "PDF p. 5: 2.1. Experimental Setup and Measurement Procedure (ff1884a04b4db9a3:p5:40:aed12a9e1a11)",
+      "pdf_page": 5,
+      "printed_page": "5 of 18",
+      "summary": "(Figure 2(1a)). The spacing between the first and second rows of tubes is 10 mm. The basic"
+    },
+    {
+      "section": "41",
+      "heading": "PDF p. 5: 2.1. Experimental Setup and Measurement Procedure (ff1884a04b4db9a3:p5:41:6fea55d4a2b8)",
+      "pdf_page": 5,
+      "printed_page": "5 of 18",
+      "summary": "dimensions of the cooler’s heat exchange surface are 630 mm in length, 415 mm in height,"
+    },
+    {
+      "section": "42",
+      "heading": "PDF p. 5: 2.1. Experimental Setup and Measurement Procedure (ff1884a04b4db9a3:p5:42:bf061dd1f716)",
+      "pdf_page": 5,
+      "printed_page": "5 of 18",
+      "summary": "and 24 mm in width (Figure 2(1,1b)). The cooler tubes are fitted with fins of thickness"
+    },
+    {
+      "section": "43",
+      "heading": "PDF p. 5: 2.1. Experimental Setup and Measurement Procedure (ff1884a04b4db9a3:p5:43:36e6eb77f418)",
+      "pdf_page": 5,
+      "printed_page": "5 of 18",
+      "summary": "0.25 mm and spacing between fins of 1 mm. The material of cooler tubes and fins is made of AW-3003 aluminum alloy with a thermal conductivity coefficient of 190 W/(m·K). The coolant flows through the tube-and-fin cooler transversely in two passes so that the cooler is divided into two parts in the horizontal plane. ZA 9040-FS NTC thermistors are installed"
+    },
+    {
+      "section": "44",
+      "heading": "PDF p. 5: 2.1. Experimental Setup and Measurement Procedure (ff1884a04b4db9a3:p5:44:bb5a0a0e135a)",
+      "pdf_page": 5,
+      "printed_page": "5 of 18",
+      "summary": "in the inlet and outlet pipes of the cooler (Figure 2(3))."
+    },
+    {
+      "section": "45",
+      "heading": "PDF p. 5: 2.1. Experimental Setup and Measurement Procedure (ff1884a04b4db9a3:p5:45:9d9a047abef4)",
+      "pdf_page": 5,
+      "printed_page": "5 of 18",
+      "summary": "Figure 2. Experimentally investigated a fin-and-tube cooler with a pair of fans. (1) Basic dimensions"
+    },
+    {
+      "section": "46",
+      "heading": "PDF p. 5: 2.1. Experimental Setup and Measurement Procedure (ff1884a04b4db9a3:p5:46:949c7a2b33a4)",
+      "pdf_page": 5,
+      "printed_page": "5 of 18",
+      "summary": "of the cooler in mm, (1a) outer diameter of the tubes and spacing between the tubes, (1b) width of the cooler and diameter of the inlet and outlet pipes, (2) fan blade diameters, and (3) fitting of the coolant temperature sensors at the inlet and outlet pipes of the cooler. The coolant used in the study was a G12+ water–ethylene glycol mixture prepared in a 50:50 volume ratio, ensuring frost resistance to −35 ◦C. The physical properties of the ethylene glycol used at the temperature of 80 ◦C are as follows: thermal conductivity"
+    },
+    {
+      "section": "47",
+      "heading": "PDF p. 5: 2.1. Experimental Setup and Measurement Procedure (ff1884a04b4db9a3:p5:47:a5c7c2a6677a)",
+      "pdf_page": 5,
+      "printed_page": "5 of 18",
+      "summary": "0.46573 W/(m·K), specific heat 3.4225 × 103 J/(kg·K), density 1.0232 × 103 kg/m3, kine-"
+    },
+    {
+      "section": "48",
+      "heading": "PDF p. 5: 2.1. Experimental Setup and Measurement Procedure (ff1884a04b4db9a3:p5:48:0962ec622e91)",
+      "pdf_page": 5,
+      "printed_page": "5 of 18",
+      "summary": "matic viscosity 8.4281 × 10−7 m2/s, dynamic viscosity 8.6236 × 10−4 kg/(m·s), thermal"
+    },
+    {
+      "section": "49",
+      "heading": "PDF p. 5: 2.1. Experimental Setup and Measurement Procedure (ff1884a04b4db9a3:p5:49:3beaa925d01b)",
+      "pdf_page": 5,
+      "printed_page": "5 of 18",
+      "summary": "expansion coefficient 2.8317 × 10−3 K−1, and thermal diffusivity 1.3299 × 10−7 m2/s. The"
+    },
+    {
+      "section": "50",
+      "heading": "PDF p. 5: 2.1. Experimental Setup and Measurement Procedure (ff1884a04b4db9a3:p5:50:c119131354b5)",
+      "pdf_page": 5,
+      "printed_page": "5 of 18",
+      "summary": "total heat exchange area of the tubes and fins is 8.8 m2. The thermal conductivity of tubes of AlMn1Cu, aluminum alloy AW-3003, is 190 W/(m·K). A layer of silty soil mixed with water, 2 mm thick, was applied to the front external heat"
+    },
+    {
+      "section": "51",
+      "heading": "PDF p. 5: 2.1. Experimental Setup and Measurement Procedure (ff1884a04b4db9a3:p5:51:5575b74e0660)",
+      "pdf_page": 5,
+      "printed_page": "5 of 18",
+      "summary": "exchange surface of the cooler, gradually covering 25%, 50%, 75%, and 100% of the surface"
+    },
+    {
+      "section": "52",
+      "heading": "PDF p. 5: 2.1. Experimental Setup and Measurement Procedure (ff1884a04b4db9a3:p5:52:2d8fd0d995d4)",
+      "pdf_page": 5,
+      "printed_page": "5 of 18",
+      "summary": "(Figure 3). Proportional dimensions were calculated for individual percentage clogging"
+    },
+    {
+      "section": "53",
+      "heading": "PDF p. 6: 2.1. Experimental Setup and Measurement Procedure (ff1884a04b4db9a3:p6:53:539aed6526ab)",
+      "pdf_page": 6,
+      "printed_page": "6 of 18",
+      "summary": "of the cooler based on the width and height dimensions of the clean cooler, 0.635 m and 0.420 m, respectively. The cooler was clogged from the central axis towards the sides."
+    },
+    {
+      "section": "54",
+      "heading": "PDF p. 6: 2.1. Experimental Setup and Measurement Procedure (ff1884a04b4db9a3:p6:54:1f057b8647fd)",
+      "pdf_page": 6,
+      "printed_page": "6 of 18",
+      "summary": "Figure 3. The percentage of the external heat exchange surface of the cooler covered with silty soil."
+    },
+    {
+      "section": "55",
+      "heading": "PDF p. 6: 2.1. Experimental Setup and Measurement Procedure (ff1884a04b4db9a3:p6:55:03ba92c68988)",
+      "pdf_page": 6,
+      "printed_page": "6 of 18",
+      "summary": "(a) 0%, (b) 25%, (c) 50%, (d) 75%, (e) 100%."
+    },
+    {
+      "section": "56",
+      "heading": "PDF p. 6: 2.1. Experimental Setup and Measurement Procedure (ff1884a04b4db9a3:p6:56:4867b1a59ff4)",
+      "pdf_page": 6,
+      "printed_page": "6 of 18",
+      "summary": "The heat transfer rate uncertainty was obtained by the standard uncertainty propaga- tion method [16,17]. The relative uncertainties of the calculated heat transfer parameters"
+    },
+    {
+      "section": "57",
+      "heading": "PDF p. 6: 2.1. Experimental Setup and Measurement Procedure (ff1884a04b4db9a3:p6:57:e3915061cab7)",
+      "pdf_page": 6,
+      "printed_page": "6 of 18",
+      "summary": "are summarized in Table 1."
+    },
+    {
+      "section": "58",
+      "heading": "PDF p. 6: 2.1. Experimental Setup and Measurement Procedure (ff1884a04b4db9a3:p6:58:d330c91832ec)",
+      "pdf_page": 6,
+      "printed_page": "6 of 18",
+      "summary": "Table 1. The accuracy of physical quantity sensors and the relative uncertainties of the heat trans-"
+    },
+    {
+      "section": "59",
+      "heading": "PDF p. 6: 2.1. Experimental Setup and Measurement Procedure (ff1884a04b4db9a3:p6:59:921d3625d717)",
+      "pdf_page": 6,
+      "printed_page": "6 of 18",
+      "summary": "fer parameters. Physical Quantity Sensor Accuracy Temperature (coolant, air) Ti, To, Ti,a, To,a, Tth, Th NTC thermistors"
+    },
+    {
+      "section": "60",
+      "heading": "PDF p. 6: 2.1. Experimental Setup and Measurement Procedure (ff1884a04b4db9a3:p6:60:6fcd3b9cabdd)",
+      "pdf_page": 6,
+      "printed_page": "6 of 18",
+      "summary": "ZA 9040-FS ±0.01 ◦C"
+    },
+    {
+      "section": "61",
+      "heading": "PDF p. 6: 2.1. Experimental Setup and Measurement Procedure (ff1884a04b4db9a3:p6:61:e2c33ff26113)",
+      "pdf_page": 6,
+      "printed_page": "6 of 18",
+      "summary": "Temperature (surface) Ts Thermocouple NiCr-Ni,"
+    },
+    {
+      "section": "62",
+      "heading": "PDF p. 6: 2.1. Experimental Setup and Measurement Procedure (ff1884a04b4db9a3:p6:62:a459728d77e7)",
+      "pdf_page": 6,
+      "printed_page": "6 of 18",
+      "summary": "Thermo ZA 9020-FS ±0.05% of the measured value"
+    },
+    {
+      "section": "63",
+      "heading": "PDF p. 6: 2.1. Experimental Setup and Measurement Procedure (ff1884a04b4db9a3:p6:63:9b99c3f25065)",
+      "pdf_page": 6,
+      "printed_page": "6 of 18",
+      "summary": "Flir T865 ±1 ◦C for temperatures"
+    },
+    {
+      "section": "64",
+      "heading": "PDF p. 6: 2.1. Experimental Setup and Measurement Procedure (ff1884a04b4db9a3:p6:64:69432afe4b4b)",
+      "pdf_page": 6,
+      "printed_page": "6 of 18",
+      "summary": "ranging from 0 to 100 ◦C Mass flow rate ."
+    },
+    {
+      "section": "65",
+      "heading": "PDF p. 6: 2.1. Experimental Setup and Measurement Procedure (ff1884a04b4db9a3:p6:65:b21fdc033ae5)",
+      "pdf_page": 6,
+      "printed_page": "6 of 18",
+      "summary": "m Flow meter FVA 915VTH ±1% of the measured value"
+    },
+    {
+      "section": "66",
+      "heading": "PDF p. 6: 2.1. Experimental Setup and Measurement Procedure (ff1884a04b4db9a3:p6:66:3eaac1531c17)",
+      "pdf_page": 6,
+      "printed_page": "6 of 18",
+      "summary": "Velocity v Digital vane anemometer"
+    },
+    {
+      "section": "67",
+      "heading": "PDF p. 6: 2.1. Experimental Setup and Measurement Procedure (ff1884a04b4db9a3:p6:67:d6655945c9c8)",
+      "pdf_page": 6,
+      "printed_page": "6 of 18",
+      "summary": "FVAD15-H140 ±1% of the measured value"
+    },
+    {
+      "section": "68",
+      "heading": "PDF p. 6: 2.1. Experimental Setup and Measurement Procedure (ff1884a04b4db9a3:p6:68:d937851703f8)",
+      "pdf_page": 6,
+      "printed_page": "6 of 18",
+      "summary": "Heat transfer parameter Relative uncertainty Heat transfer rate on the air side Qa 1.44% for max. coolant flow and max. temperature difference Average heat transfer coefficient on the air side havg 6.5% Average Nusselt number Nuavg 7.2%"
+    },
+    {
+      "section": "69",
+      "heading": "PDF p. 6: 2.2. Data Reduction (ff1884a04b4db9a3:p6:69:a3a71bfa7028)",
+      "pdf_page": 6,
+      "printed_page": "6 of 18",
+      "summary": "2.2. Data Reduction Heat transfer rate on the coolant side [18]:"
+    },
+    {
+      "section": "70",
+      "heading": "PDF p. 6: 2.2. Data Reduction (ff1884a04b4db9a3:p6:70:33dc486eb53b)",
+      "pdf_page": 6,
+      "printed_page": "6 of 18",
+      "summary": "Qc ="
+    },
+    {
+      "section": "71",
+      "heading": "PDF p. 6: 2.2. Data Reduction (ff1884a04b4db9a3:p6:71:b5a6362da1cf)",
+      "pdf_page": 6,
+      "printed_page": "6 of 18",
+      "summary": ". m·cp(Ti − To), (1) where . m—mass flow rate of coolant kg/s; cp—specific heat capacity of coolant at constant pressure, J/(kg·K); Ti—coolant inlet temperature, K; To—coolant outlet temperature, K."
+    },
+    {
+      "section": "72",
+      "heading": "PDF p. 7: 2.2. Data Reduction (ff1884a04b4db9a3:p7:72:e4f0c3aaa5f3)",
+      "pdf_page": 7,
+      "printed_page": "7 of 18",
+      "summary": "Heat transfer rate on the air side [19]:"
+    },
+    {
+      "section": "73",
+      "heading": "PDF p. 7: 2.2. Data Reduction (ff1884a04b4db9a3:p7:73:5a6c30e49a57)",
+      "pdf_page": 7,
+      "printed_page": "7 of 18",
+      "summary": "Qa ="
+    },
+    {
+      "section": "74",
+      "heading": "PDF p. 7: 2.2. Data Reduction (ff1884a04b4db9a3:p7:74:43b3a1dd8185)",
+      "pdf_page": 7,
+      "printed_page": "7 of 18",
+      "summary": ". ma·cp,a(Ti,a − To,a), (2) where . ma—mass flow rate of air; kg/s,cp,a—specific heat capacity of air at constant pressure, J/(kg·K); Ti,a—air inlet temperature, K; To,a—air outlet temperature, K. Average heat transfer coefficient on the air side [19]:"
+    },
+    {
+      "section": "75",
+      "heading": "PDF p. 7: 2.2. Data Reduction (ff1884a04b4db9a3:p7:75:1a753678e2cf)",
+      "pdf_page": 7,
+      "printed_page": "7 of 18",
+      "summary": "havg = Qa"
+    },
+    {
+      "section": "76",
+      "heading": "PDF p. 7: 2.2. Data Reduction (ff1884a04b4db9a3:p7:76:3460fbc32364)",
+      "pdf_page": 7,
+      "printed_page": "7 of 18",
+      "summary": "At Ts,avg − Tb , (3) where At—total heat exchange surface of tubes and fins, m 2; Ts,avg—average surface"
+    },
+    {
+      "section": "77",
+      "heading": "PDF p. 7: 2.2. Data Reduction (ff1884a04b4db9a3:p7:77:b6407256fdf1)",
+      "pdf_page": 7,
+      "printed_page": "7 of 18",
+      "summary": "temperature obtained from thermal images, K; Tb = 0.5(Ti,a + To,a)—bulk temperature, K."
+    },
+    {
+      "section": "78",
+      "heading": "PDF p. 7: 2.2. Data Reduction (ff1884a04b4db9a3:p7:78:be775dca5cc8)",
+      "pdf_page": 7,
+      "printed_page": "7 of 18",
+      "summary": "Average Nusselt number [20]:"
+    },
+    {
+      "section": "79",
+      "heading": "PDF p. 7: 2.2. Data Reduction (ff1884a04b4db9a3:p7:79:fa5e378302b6)",
+      "pdf_page": 7,
+      "printed_page": "7 of 18",
+      "summary": "Nuavg = havg ·D"
+    },
+    {
+      "section": "80",
+      "heading": "PDF p. 7: 2.2. Data Reduction (ff1884a04b4db9a3:p7:80:8e97e7424be0)",
+      "pdf_page": 7,
+      "printed_page": "7 of 18",
+      "summary": "ka , (4) where D—outer diameter of tube (m); ka—thermal conductivity of air, W/(m·K). Overall heat transfer coefficient [20]: 1"
+    },
+    {
+      "section": "81",
+      "heading": "PDF p. 7: 2.2. Data Reduction (ff1884a04b4db9a3:p7:81:e2d0d1e93bb0)",
+      "pdf_page": 7,
+      "printed_page": "7 of 18",
+      "summary": "U = 1"
+    },
+    {
+      "section": "82",
+      "heading": "PDF p. 7: 2.2. Data Reduction (ff1884a04b4db9a3:p7:82:850f9ef8d53c)",
+      "pdf_page": 7,
+      "printed_page": "7 of 18",
+      "summary": "hc"
+    },
+    {
+      "section": "83",
+      "heading": "PDF p. 7: 2.2. Data Reduction (ff1884a04b4db9a3:p7:83:5126c302f5f5)",
+      "pdf_page": 7,
+      "printed_page": "7 of 18",
+      "summary": "+ δ"
+    },
+    {
+      "section": "84",
+      "heading": "PDF p. 7: 2.2. Data Reduction (ff1884a04b4db9a3:p7:84:089d53cd1cbe)",
+      "pdf_page": 7,
+      "printed_page": "7 of 18",
+      "summary": "ks + 1 ha , (5)"
+    },
+    {
+      "section": "85",
+      "heading": "PDF p. 7: 2.2. Data Reduction (ff1884a04b4db9a3:p7:85:1e11deb02bc0)",
+      "pdf_page": 7,
+      "printed_page": "7 of 18",
+      "summary": "where hc—heat transfer coefficient on the coolant side, W/(m2·K); δ—tube wall thickness,"
+    },
+    {
+      "section": "86",
+      "heading": "PDF p. 7: 2.2. Data Reduction (ff1884a04b4db9a3:p7:86:19abb82fff97)",
+      "pdf_page": 7,
+      "printed_page": "7 of 18",
+      "summary": "m; ks—thermal conductivity of tube material, W/(m·K); ha—heat transfer coefficient on the air side, W/(m2·K). Air-side fouling resistance [21]:"
+    },
+    {
+      "section": "87",
+      "heading": "PDF p. 7: 2.2. Data Reduction (ff1884a04b4db9a3:p7:87:33c04eebe7d8)",
+      "pdf_page": 7,
+      "printed_page": "7 of 18",
+      "summary": "R f a = 1"
+    },
+    {
+      "section": "88",
+      "heading": "PDF p. 7: 2.2. Data Reduction (ff1884a04b4db9a3:p7:88:b06e1f52208c)",
+      "pdf_page": 7,
+      "printed_page": "7 of 18",
+      "summary": "Ur − 1 Uc , (6) where Ur—real overall heat transfer coefficient, W/(m2·K); Uc—overall heat transfer coeffi- cient of the clear/unfouling cooler, W/(m2·K)."
+    },
+    {
+      "section": "89",
+      "heading": "PDF p. 7: 3. Results and Discussion (ff1884a04b4db9a3:p7:89:deeb0a101519)",
+      "pdf_page": 7,
+      "printed_page": "7 of 18",
+      "summary": "3. Results and Discussion"
+    },
+    {
+      "section": "90",
+      "heading": "PDF p. 7: 3.1. Evaluation of the Cooling Process on the Coolant Side When Varying the Fouling of the (ff1884a04b4db9a3:p7:90:7ecb69f104c3)",
+      "pdf_page": 7,
+      "printed_page": "7 of 18",
+      "summary": "3.1. Evaluation of the Cooling Process on the Coolant Side When Varying the Fouling of the External Heat Exchange Surface of the Cooler The temperatures of the coolant at the inlet and outlet of the cooler when varying the percentage of fouling of the cooler’s external surface during the cooling process are shown"
+    },
+    {
+      "section": "91",
+      "heading": "PDF p. 7: 3.1. Evaluation of the Cooling Process on the Coolant Side When Varying the Fouling of the (ff1884a04b4db9a3:p7:91:0dc071c0685e)",
+      "pdf_page": 7,
+      "printed_page": "7 of 18",
+      "summary": "in Figure 4. The cooling by two fans always started when the inlet temperature of the cooler"
+    },
+    {
+      "section": "92",
+      "heading": "PDF p. 7: 3.1. Evaluation of the Cooling Process on the Coolant Side When Varying the Fouling of the (ff1884a04b4db9a3:p7:92:0a7a10b4ab72)",
+      "pdf_page": 7,
+      "printed_page": "7 of 18",
+      "summary": "reached approximately 80 ◦C, and the cooling was finished when the outlet temperature of the cooler reached 30 ◦C. As the percentage of cooler clogging increased, the cooling"
+    },
+    {
+      "section": "93",
+      "heading": "PDF p. 7: 3.1. Evaluation of the Cooling Process on the Coolant Side When Varying the Fouling of the (ff1884a04b4db9a3:p7:93:000eea76374d)",
+      "pdf_page": 7,
+      "printed_page": "7 of 18",
+      "summary": "time also increased from 7 min for 0% cooler clogging to 12 min for 100% cooler clogging."
+    },
+    {
+      "section": "94",
+      "heading": "PDF p. 7: 3.1. Evaluation of the Cooling Process on the Coolant Side When Varying the Fouling of the (ff1884a04b4db9a3:p7:94:ec75e078fbe9)",
+      "pdf_page": 7,
+      "printed_page": "7 of 18",
+      "summary": "The larger the external surface area of the cooler covered with silty soil, the lower the heat dissipation from the cooler to the surroundings, and thus the cooling time increases."
+    },
+    {
+      "section": "95",
+      "heading": "PDF p. 8: 3.1. Evaluation of the Cooling Process on the Coolant Side When Varying the Fouling of the (ff1884a04b4db9a3:p8:95:d61da50da8ba)",
+      "pdf_page": 8,
+      "printed_page": "8 of 18",
+      "summary": "Figure 4. Influence of the percentage of clogging of the cooler’s external surface area on the inlet and"
+    },
+    {
+      "section": "96",
+      "heading": "PDF p. 8: 3.1. Evaluation of the Cooling Process on the Coolant Side When Varying the Fouling of the (ff1884a04b4db9a3:p8:96:b683e6ce5312)",
+      "pdf_page": 8,
+      "printed_page": "8 of 18",
+      "summary": "outlet coolant temperatures."
+    },
+    {
+      "section": "97",
+      "heading": "PDF p. 8: 3.1. Evaluation of the Cooling Process on the Coolant Side When Varying the Fouling of the (ff1884a04b4db9a3:p8:97:6a2bac86cd84)",
+      "pdf_page": 8,
+      "printed_page": "8 of 18",
+      "summary": "The values ∆Ti and ∆To presented in Table 2 represent the temperature difference"
+    },
+    {
+      "section": "98",
+      "heading": "PDF p. 8: 3.1. Evaluation of the Cooling Process on the Coolant Side When Varying the Fouling of the (ff1884a04b4db9a3:p8:98:6ed51a74471d)",
+      "pdf_page": 8,
+      "printed_page": "8 of 18",
+      "summary": "between Ti at the start of cooling and at the end of cooling, and To at the start of cooling and at the end of cooling. ∆t represents the time difference between the start and end of"
+    },
+    {
+      "section": "99",
+      "heading": "PDF p. 8: 3.1. Evaluation of the Cooling Process on the Coolant Side When Varying the Fouling of the (ff1884a04b4db9a3:p8:99:af9d1a4b3e82)",
+      "pdf_page": 8,
+      "printed_page": "8 of 18",
+      "summary": "the cooling process. Table 2 indicates a gradual increase in ∆Ti with the percentage of the"
+    },
+    {
+      "section": "100",
+      "heading": "PDF p. 8: 3.1. Evaluation of the Cooling Process on the Coolant Side When Varying the Fouling of the (ff1884a04b4db9a3:p8:100:3e6a3523fb6f)",
+      "pdf_page": 8,
+      "printed_page": "8 of 18",
+      "summary": "external surface area of the cooler covered with silty soil, from 19.50 ◦C for the unclogged cooler to 40.67 ◦C for the 100% clogged cooler. The variations in the outlet temperature ∆To were not so pronounced and, on the contrary, were decreasing in character (from 42.41 ◦C to 41.13 ◦C). When comparing the unclogged and completely clogged coolers, it can be concluded that the temperature change at the cooler inlet increased up to 2.09 times"
+    },
+    {
+      "section": "101",
+      "heading": "PDF p. 8: 3.1. Evaluation of the Cooling Process on the Coolant Side When Varying the Fouling of the (ff1884a04b4db9a3:p8:101:b4bcfdf08fff)",
+      "pdf_page": 8,
+      "printed_page": "8 of 18",
+      "summary": "due to insufficient heat dissipation from the cooler to the ambient environment. Table 2"
+    },
+    {
+      "section": "102",
+      "heading": "PDF p. 8: 3.1. Evaluation of the Cooling Process on the Coolant Side When Varying the Fouling of the (ff1884a04b4db9a3:p8:102:1aa0dbedd10a)",
+      "pdf_page": 8,
+      "printed_page": "8 of 18",
+      "summary": "shows that as the percentage of the external surface area of the cooler increases, the cooling time increases. At the same time, the temperature difference at the inlet to the cooler increases significantly, and the temperature difference at the outlet of the cooler indicates a moderate decrease with increasing clogging. At a higher percentage of clogging, the coolant is overheated before entering the cooler, which is indicated by a higher temperature difference ∆Ti. At the same time, the temperature difference at the cooler outlet decreases, which is related to a decrease in the thermal efficiency of the cooler and confirms the negative effect of cooler clogging on the overall cooling process."
+    },
+    {
+      "section": "103",
+      "heading": "PDF p. 8: 3.1. Evaluation of the Cooling Process on the Coolant Side When Varying the Fouling of the (ff1884a04b4db9a3:p8:103:80214cf62993)",
+      "pdf_page": 8,
+      "printed_page": "8 of 18",
+      "summary": "Table 2. Temperature differences at the inlet and outlet of the cooler between the start and the end of"
+    },
+    {
+      "section": "104",
+      "heading": "PDF p. 8: 3.1. Evaluation of the Cooling Process on the Coolant Side When Varying the Fouling of the (ff1884a04b4db9a3:p8:104:234a908d1dec)",
+      "pdf_page": 8,
+      "printed_page": "8 of 18",
+      "summary": "cooling when the percentage of the external heat exchange surface of the cooler clogged with silty soil is varied. Clogging of the Cooler (%) Cooling Time ∆t (min:s) Temperature Difference at the Cooler Inlet ∆Ti (◦C) Temperature Difference at the Cooler Outlet ∆To (◦C)"
+    },
+    {
+      "section": "105",
+      "heading": "PDF p. 8: 3.1. Evaluation of the Cooling Process on the Coolant Side When Varying the Fouling of the (ff1884a04b4db9a3:p8:105:b51ede0dcc75)",
+      "pdf_page": 8,
+      "printed_page": "8 of 18",
+      "summary": "0 5:00 19.50 42.41"
+    },
+    {
+      "section": "106",
+      "heading": "PDF p. 8: 3.1. Evaluation of the Cooling Process on the Coolant Side When Varying the Fouling of the (ff1884a04b4db9a3:p8:106:6e26489afc21)",
+      "pdf_page": 8,
+      "printed_page": "8 of 18",
+      "summary": "25 7:00 24.79 42.19"
+    },
+    {
+      "section": "107",
+      "heading": "PDF p. 8: 3.1. Evaluation of the Cooling Process on the Coolant Side When Varying the Fouling of the (ff1884a04b4db9a3:p8:107:2ef03ea6827f)",
+      "pdf_page": 8,
+      "printed_page": "8 of 18",
+      "summary": "50 8:30 30.12 41.96"
+    },
+    {
+      "section": "108",
+      "heading": "PDF p. 8: 3.1. Evaluation of the Cooling Process on the Coolant Side When Varying the Fouling of the (ff1884a04b4db9a3:p8:108:95352c6f6bf7)",
+      "pdf_page": 8,
+      "printed_page": "8 of 18",
+      "summary": "75 10:00 34.18 41.63"
+    },
+    {
+      "section": "109",
+      "heading": "PDF p. 8: 3.1. Evaluation of the Cooling Process on the Coolant Side When Varying the Fouling of the (ff1884a04b4db9a3:p8:109:72dcdfd6ac0b)",
+      "pdf_page": 8,
+      "printed_page": "8 of 18",
+      "summary": "100 12:00 40.67 41.13"
+    },
+    {
+      "section": "110",
+      "heading": "PDF p. 9: 3.1. Evaluation of the Cooling Process on the Coolant Side When Varying the Fouling of the (ff1884a04b4db9a3:p9:110:671c284c72ba)",
+      "pdf_page": 9,
+      "printed_page": "9 of 18",
+      "summary": "The influence of silt, mud, and clay soil on the inlet and outlet temperatures of a car engine cooler has been studied and published in the references [4,5]. These types of soil enter the engine compartment of the car and consequently the surface of the engine cooler when driving on unpaved roads, in the rain, or in muddy terrain. In addition, the cooler fan and the vehicle’s motion itself cause small particles of soil to be sucked toward the engine cooler. Silt and clay soils can quickly stick to the surface of the cooler and clog its fins, forming a solid layer when dry that impedes airflow, reducing cooling performance and causing the overheating of the engine. The authors’ findings [4] indicate that the percentage area covered by silt and clay resulted in a proportional increase in the inlet and outlet temperatures of the coolant in"
+    },
+    {
+      "section": "111",
+      "heading": "PDF p. 9: 3.1. Evaluation of the Cooling Process on the Coolant Side When Varying the Fouling of the (ff1884a04b4db9a3:p9:111:09cdddc75b1f)",
+      "pdf_page": 9,
+      "printed_page": "9 of 18",
+      "summary": "the cooler (Figure 5a,b). The mathematical model developed by [ 4] also predicted the"
+    },
+    {
+      "section": "112",
+      "heading": "PDF p. 9: 3.1. Evaluation of the Cooling Process on the Coolant Side When Varying the Fouling of the (ff1884a04b4db9a3:p9:112:4d02c8e15558)",
+      "pdf_page": 9,
+      "printed_page": "9 of 18",
+      "summary": "experimental data very well. The coverage of the external surface of the cooler was realized from 0% to 100% with an increase of 10%. The temperature difference at the cooler outlet for the unclogged and fully clogged coolers reached values of 15 ◦C and 21 ◦C for silt soil and clay soil, respectively. In the presented study, the temperature difference at the cooler"
+    },
+    {
+      "section": "113",
+      "heading": "PDF p. 9: 3.1. Evaluation of the Cooling Process on the Coolant Side When Varying the Fouling of the (ff1884a04b4db9a3:p9:113:ea7b7751169a)",
+      "pdf_page": 9,
+      "printed_page": "9 of 18",
+      "summary": "outlet for silty soil reaches a value of 20.81 ◦C. (Figure 5b). In the literature [5], the external"
+    },
+    {
+      "section": "114",
+      "heading": "PDF p. 9: 3.1. Evaluation of the Cooling Process on the Coolant Side When Varying the Fouling of the (ff1884a04b4db9a3:p9:114:5fe036424541)",
+      "pdf_page": 9,
+      "printed_page": "9 of 18",
+      "summary": "surface of the cooler was covered with muddy soil from 20% to 100% in 10% increments. The temperature difference at the cooler outlet for a 20% clogged cooler and 100% clogged"
+    },
+    {
+      "section": "115",
+      "heading": "PDF p. 9: 3.1. Evaluation of the Cooling Process on the Coolant Side When Varying the Fouling of the (ff1884a04b4db9a3:p9:115:0def56321b90)",
+      "pdf_page": 9,
+      "printed_page": "9 of 18",
+      "summary": "cooler reached values of 20 ◦C and 13 ◦C for silt soil and mud soil, respectively (Figure 5b)."
+    },
+    {
+      "section": "116",
+      "heading": "PDF p. 9: 3.1. Evaluation of the Cooling Process on the Coolant Side When Varying the Fouling of the (ff1884a04b4db9a3:p9:116:70d173ed9a87)",
+      "pdf_page": 9,
+      "printed_page": "9 of 18",
+      "summary": "In the presented study, the coolant temperature at the cooler outlet is 3.56 ◦C higher than the average outlet coolant temperatures of the compared authors. The discrepancies are caused mainly by the type and thickness of fouling, the dimensions of the coolers examined, and the number of tubes and fins in the coolers. (a)"
+    },
+    {
+      "section": "117",
+      "heading": "PDF p. 9: 3.1. Evaluation of the Cooling Process on the Coolant Side When Varying the Fouling of the (ff1884a04b4db9a3:p9:117:ed223b293d81)",
+      "pdf_page": 9,
+      "printed_page": "9 of 18",
+      "summary": "Figure 5. Cont."
+    },
+    {
+      "section": "118",
+      "heading": "PDF p. 10: 3.1. Evaluation of the Cooling Process on the Coolant Side When Varying the Fouling of the (ff1884a04b4db9a3:p10:118:8cca9bdc8360)",
+      "pdf_page": 10,
+      "printed_page": "10 of 18",
+      "summary": "(b)"
+    },
+    {
+      "section": "119",
+      "heading": "PDF p. 10: 3.1. Evaluation of the Cooling Process on the Coolant Side When Varying the Fouling of the (ff1884a04b4db9a3:p10:119:c014ee2f7302)",
+      "pdf_page": 10,
+      "printed_page": "10 of 18",
+      "summary": "Figure 5. Comparison of the present study to the authors’ study of the effect of silt, clay, and mud"
+    },
+    {
+      "section": "120",
+      "heading": "PDF p. 10: 3.1. Evaluation of the Cooling Process on the Coolant Side When Varying the Fouling of the (ff1884a04b4db9a3:p10:120:7290a346fcc2)",
+      "pdf_page": 10,
+      "printed_page": "10 of 18",
+      "summary": "on the inlet and outlet temperatures of the coolant. (a) variation in coolant inlet temperature with percentage clogging of the external cooler area [4,5], (b) variation in coolant outlet temperature with percentage clogging of the external cooler area [4,5]. The influence of the percentage clogging of the cooler’s external heat exchange surface"
+    },
+    {
+      "section": "121",
+      "heading": "PDF p. 10: 3.1. Evaluation of the Cooling Process on the Coolant Side When Varying the Fouling of the (ff1884a04b4db9a3:p10:121:4d0bf2a31dd9)",
+      "pdf_page": 10,
+      "printed_page": "10 of 18",
+      "summary": "is also evident from the heat transfer rate values on the coolant side, Qc (Figure 6). The"
+    },
+    {
+      "section": "122",
+      "heading": "PDF p. 10: 3.1. Evaluation of the Cooling Process on the Coolant Side When Varying the Fouling of the (ff1884a04b4db9a3:p10:122:601b49888128)",
+      "pdf_page": 10,
+      "printed_page": "10 of 18",
+      "summary": "Qc values were calculated according to Equation (1). In all combinations examined, the maximum heat transfer rate was achieved when the coolant was cooled for 1 min and 30 s. Until this time, the Qc values increased, and from 1:30, they decreased gradually until the cooler outlet temperature reached 30 ◦C. The unclogged cooler reached a maximum heat transfer rate of 113.69 kW, while the 100% clogged cooler reached only 59.52 kW at the same time. This means that the Qc value of the fully clogged cooler has decreased by 1.9 times."
+    },
+    {
+      "section": "123",
+      "heading": "PDF p. 10: 3.1. Evaluation of the Cooling Process on the Coolant Side When Varying the Fouling of the (ff1884a04b4db9a3:p10:123:a5a080a27aae)",
+      "pdf_page": 10,
+      "printed_page": "10 of 18",
+      "summary": "Figure 6. Heat transfer rate waveforms on the coolant side during the cooling process when varying"
+    },
+    {
+      "section": "124",
+      "heading": "PDF p. 10: 3.1. Evaluation of the Cooling Process on the Coolant Side When Varying the Fouling of the (ff1884a04b4db9a3:p10:124:e7f8650c7c8e)",
+      "pdf_page": 10,
+      "printed_page": "10 of 18",
+      "summary": "the percentage of clogging of the cooler’s external surface."
+    },
+    {
+      "section": "125",
+      "heading": "PDF p. 11: 3.2. Subsection Evaluation of the Cooling Process on the Air Side When Varying the Fouling of the (ff1884a04b4db9a3:p11:125:51cb49afe38b)",
+      "pdf_page": 11,
+      "printed_page": "11 of 18",
+      "summary": "3.2. Subsection Evaluation of the Cooling Process on the Air Side When Varying the Fouling of the External Heat Exchange Surface of the Cooler The surface temperatures of the cooler’s external heat exchange surface under cooling conditions with a percentage change in fouling were also recorded by a thermal imaging"
+    },
+    {
+      "section": "126",
+      "heading": "PDF p. 11: 3.2. Subsection Evaluation of the Cooling Process on the Air Side When Varying the Fouling of the (ff1884a04b4db9a3:p11:126:153b26f6133b)",
+      "pdf_page": 11,
+      "printed_page": "11 of 18",
+      "summary": "camera (Figure 7). The average surface temperature for all thermal images was evaluated"
+    },
+    {
+      "section": "127",
+      "heading": "PDF p. 11: 3.2. Subsection Evaluation of the Cooling Process on the Air Side When Varying the Fouling of the (ff1884a04b4db9a3:p11:127:7be16093cdbc)",
+      "pdf_page": 11,
+      "printed_page": "11 of 18",
+      "summary": "using Flir Thermal Studio software, version 2.0 (W-Technika group s.r.o., Žilina, Slovakia). From the Ts,avg waveforms, it is evident that the lowest surface temperatures during the cooling process were reached by the 0% clogged cooler. With the gradual percentage clogging of the heat exchange surface with silty soil, there was an increase in the average surface temperature. At the same time, the average surface temperatures decrease with the cooling time. The cooling time gradually increases with the percentage of clogging of the cooler’s external surface."
+    },
+    {
+      "section": "128",
+      "heading": "PDF p. 11: 3.2. Subsection Evaluation of the Cooling Process on the Air Side When Varying the Fouling of the (ff1884a04b4db9a3:p11:128:b818cdec6d79)",
+      "pdf_page": 11,
+      "printed_page": "11 of 18",
+      "summary": "Figure 7. Average surface temperature waveforms on the cooler’s external surface during the cooling"
+    },
+    {
+      "section": "129",
+      "heading": "PDF p. 11: 3.2. Subsection Evaluation of the Cooling Process on the Air Side When Varying the Fouling of the (ff1884a04b4db9a3:p11:129:32774af070d3)",
+      "pdf_page": 11,
+      "printed_page": "11 of 18",
+      "summary": "process when varying the percentage of the cooler’s external surface clogging. The higher surface temperatures subsequently also affected the heat transfer rate on"
+    },
+    {
+      "section": "130",
+      "heading": "PDF p. 11: 3.2. Subsection Evaluation of the Cooling Process on the Air Side When Varying the Fouling of the (ff1884a04b4db9a3:p11:130:67c77505b607)",
+      "pdf_page": 11,
+      "printed_page": "11 of 18",
+      "summary": "the air side, Qa (Figure 8). The Qa values were calculated according to Equation (2). The"
+    },
+    {
+      "section": "131",
+      "heading": "PDF p. 11: 3.2. Subsection Evaluation of the Cooling Process on the Air Side When Varying the Fouling of the (ff1884a04b4db9a3:p11:131:f950251966f7)",
+      "pdf_page": 11,
+      "printed_page": "11 of 18",
+      "summary": "maximum values of Qa were achieved at the start of cooling in the range of 62.83 kW to 60.27 kW for the unclogged to gradually completely clogged cooler. With the increase in cooling time, the heat transfer rate on the air side decreased to values ranging from 24.68 kW to 14.85 kW for the unclogged to gradually completely clogged cooler. It can be concluded that the Qa value of the fully clogged cooler decreased by 1.0 to 1.7 times from the start to the end of cooling compared to the unclogged cooler. The variation in the average heat transfer coefficient,havg, calculated from Equation (3),"
+    },
+    {
+      "section": "132",
+      "heading": "PDF p. 11: 3.2. Subsection Evaluation of the Cooling Process on the Air Side When Varying the Fouling of the (ff1884a04b4db9a3:p11:132:ef1db61bddfa)",
+      "pdf_page": 11,
+      "printed_page": "11 of 18",
+      "summary": "with the cooling time is shown in Figure 9. The unclogged cooler achieved the highest"
+    },
+    {
+      "section": "133",
+      "heading": "PDF p. 11: 3.2. Subsection Evaluation of the Cooling Process on the Air Side When Varying the Fouling of the (ff1884a04b4db9a3:p11:133:832c26950c3d)",
+      "pdf_page": 11,
+      "printed_page": "11 of 18",
+      "summary": "havg values in the range of 135.3 W/(m2·K) to 153.5 W/(m2·K). With gradual percentage clogging of the cooler’s external heat exchange surface, the havg values decreased from"
+    },
+    {
+      "section": "134",
+      "heading": "PDF p. 11: 125.5 W/(m2·K) to 123.0 W/(m2·K) in the case of a 100% clogged cooler. It can be concluded (ff1884a04b4db9a3:p11:134:85d10ea4884f)",
+      "pdf_page": 11,
+      "printed_page": "11 of 18",
+      "summary": "125.5 W/(m2·K) to 123.0 W/(m2·K) in the case of a 100% clogged cooler. It can be concluded that even at the start of the cooling process, the unclogged cooler achieved an average heat transfer coefficient 1.1 times higher than the completely clogged cooler. When the cooler is clear, the average heat transfer coefficient from its surface to the surroundings increases with cooling time because there is nothing to resist heat transfer to the ambient environment. On the contrary, the impurities on the external surface of the cooler gradually"
+    },
+    {
+      "section": "135",
+      "heading": "PDF p. 12: 125.5 W/(m2·K) to 123.0 W/(m2·K) in the case of a 100% clogged cooler. It can be concluded (ff1884a04b4db9a3:p12:135:03663aaa2a8a)",
+      "pdf_page": 12,
+      "printed_page": "12 of 18",
+      "summary": "cause a lower increase in havg with cooling time, as can be seen with 25% and 50% cooler clogging. Moreover, when the cooler is clogged at 75% and 100%, the havg waveform only decreases."
+    },
+    {
+      "section": "136",
+      "heading": "PDF p. 12: 125.5 W/(m2·K) to 123.0 W/(m2·K) in the case of a 100% clogged cooler. It can be concluded (ff1884a04b4db9a3:p12:136:34f92c9f01b4)",
+      "pdf_page": 12,
+      "printed_page": "12 of 18",
+      "summary": "Figure 8. Heat transfer rate waveforms on the air side during the cooling process when varying the"
+    },
+    {
+      "section": "137",
+      "heading": "PDF p. 12: 125.5 W/(m2·K) to 123.0 W/(m2·K) in the case of a 100% clogged cooler. It can be concluded (ff1884a04b4db9a3:p12:137:fabf3ef278e0)",
+      "pdf_page": 12,
+      "printed_page": "12 of 18",
+      "summary": "percentage of clogging of the cooler’s external surface."
+    },
+    {
+      "section": "138",
+      "heading": "PDF p. 12: 125.5 W/(m2·K) to 123.0 W/(m2·K) in the case of a 100% clogged cooler. It can be concluded (ff1884a04b4db9a3:p12:138:531ced5c5492)",
+      "pdf_page": 12,
+      "printed_page": "12 of 18",
+      "summary": "Figure 9. Variation in the average heat transfer coefficient on the air side during the cooling process"
+    },
+    {
+      "section": "139",
+      "heading": "PDF p. 12: 125.5 W/(m2·K) to 123.0 W/(m2·K) in the case of a 100% clogged cooler. It can be concluded (ff1884a04b4db9a3:p12:139:16aa19564f73)",
+      "pdf_page": 12,
+      "printed_page": "12 of 18",
+      "summary": "when varying the percentage of clogging of the cooler’s external surface. Based on the average heat transfer coefficient values, the average Nusselt number"
+    },
+    {
+      "section": "140",
+      "heading": "PDF p. 12: 125.5 W/(m2·K) to 123.0 W/(m2·K) in the case of a 100% clogged cooler. It can be concluded (ff1884a04b4db9a3:p12:140:cda8a9a1f18b)",
+      "pdf_page": 12,
+      "printed_page": "12 of 18",
+      "summary": "values (Figure 10) were calculated according to Equation (4). The increase and decrease"
+    },
+    {
+      "section": "141",
+      "heading": "PDF p. 12: 125.5 W/(m2·K) to 123.0 W/(m2·K) in the case of a 100% clogged cooler. It can be concluded (ff1884a04b4db9a3:p12:141:6a5f5b20b187)",
+      "pdf_page": 12,
+      "printed_page": "12 of 18",
+      "summary": "in Nuavg values are shown in Table 3, and the increase in Nuavg with cooling time was"
+    },
+    {
+      "section": "142",
+      "heading": "PDF p. 12: 125.5 W/(m2·K) to 123.0 W/(m2·K) in the case of a 100% clogged cooler. It can be concluded (ff1884a04b4db9a3:p12:142:d2f8e17ef986)",
+      "pdf_page": 12,
+      "printed_page": "12 of 18",
+      "summary": "achieved only for 0%, 25%, and 50% cooler clogging. On the contrary, 75% and 100% cooler"
+    },
+    {
+      "section": "143",
+      "heading": "PDF p. 12: 125.5 W/(m2·K) to 123.0 W/(m2·K) in the case of a 100% clogged cooler. It can be concluded (ff1884a04b4db9a3:p12:143:5908809f3a91)",
+      "pdf_page": 12,
+      "printed_page": "12 of 18",
+      "summary": "clogging showed a decrease in Nuavg during the cooling process. It indicates that the higher percentage of silt clogging the cooler causes a decrease in heat dissipation from the cooler to the surroundings, even with two cooling fans on the cooler. This can lead to damage to engine components during long-term operation of the vehicle."
+    },
+    {
+      "section": "144",
+      "heading": "PDF p. 13: 125.5 W/(m2·K) to 123.0 W/(m2·K) in the case of a 100% clogged cooler. It can be concluded (ff1884a04b4db9a3:p13:144:71700284b246)",
+      "pdf_page": 13,
+      "printed_page": "13 of 18",
+      "summary": "Figure 10. Variation in the average Nusselt number on the air side during the cooling process when"
+    },
+    {
+      "section": "145",
+      "heading": "PDF p. 13: 125.5 W/(m2·K) to 123.0 W/(m2·K) in the case of a 100% clogged cooler. It can be concluded (ff1884a04b4db9a3:p13:145:a7a5eeb414a0)",
+      "pdf_page": 13,
+      "printed_page": "13 of 18",
+      "summary": "varying the percentage of clogging of the cooler’s external surface."
+    },
+    {
+      "section": "146",
+      "heading": "PDF p. 13: 125.5 W/(m2·K) to 123.0 W/(m2·K) in the case of a 100% clogged cooler. It can be concluded (ff1884a04b4db9a3:p13:146:61050126161c)",
+      "pdf_page": 13,
+      "printed_page": "13 of 18",
+      "summary": "Table 3. Increase and decrease in the average Nusselt number when varying the percentage of"
+    },
+    {
+      "section": "147",
+      "heading": "PDF p. 13: 125.5 W/(m2·K) to 123.0 W/(m2·K) in the case of a 100% clogged cooler. It can be concluded (ff1884a04b4db9a3:p13:147:d6c69a01e47b)",
+      "pdf_page": 13,
+      "printed_page": "13 of 18",
+      "summary": "clogging of the external cooler’s heat exchange surface at the cooling time. Clogged Cooler Nuavg Increase (-) Nuavg Decrease (-)"
+    },
+    {
+      "section": "148",
+      "heading": "PDF p. 13: 125.5 W/(m2·K) to 123.0 W/(m2·K) in the case of a 100% clogged cooler. It can be concluded (ff1884a04b4db9a3:p13:148:85085bf33c90)",
+      "pdf_page": 13,
+      "printed_page": "13 of 18",
+      "summary": "0% 30.86 to 35.02 1.13 times"
+    },
+    {
+      "section": "149",
+      "heading": "PDF p. 13: 125.5 W/(m2·K) to 123.0 W/(m2·K) in the case of a 100% clogged cooler. It can be concluded (ff1884a04b4db9a3:p13:149:e2bed11dab4a)",
+      "pdf_page": 13,
+      "printed_page": "13 of 18",
+      "summary": "25% 30.28 to 31.70 1.05 times"
+    },
+    {
+      "section": "150",
+      "heading": "PDF p. 13: 125.5 W/(m2·K) to 123.0 W/(m2·K) in the case of a 100% clogged cooler. It can be concluded (ff1884a04b4db9a3:p13:150:5db015019e3a)",
+      "pdf_page": 13,
+      "printed_page": "13 of 18",
+      "summary": "50% 29.73 to 30.32 1.02 times"
+    },
+    {
+      "section": "151",
+      "heading": "PDF p. 13: 125.5 W/(m2·K) to 123.0 W/(m2·K) in the case of a 100% clogged cooler. It can be concluded (ff1884a04b4db9a3:p13:151:6741db803b84)",
+      "pdf_page": 13,
+      "printed_page": "13 of 18",
+      "summary": "75% 29.10 to 28.31 0.97 times"
+    },
+    {
+      "section": "152",
+      "heading": "PDF p. 13: 125.5 W/(m2·K) to 123.0 W/(m2·K) in the case of a 100% clogged cooler. It can be concluded (ff1884a04b4db9a3:p13:152:e9041fa35770)",
+      "pdf_page": 13,
+      "printed_page": "13 of 18",
+      "summary": "100% 28.62 to 28.01 0.98 times"
+    },
+    {
+      "section": "153",
+      "heading": "PDF p. 13: 125.5 W/(m2·K) to 123.0 W/(m2·K) in the case of a 100% clogged cooler. It can be concluded (ff1884a04b4db9a3:p13:153:5e74354990d7)",
+      "pdf_page": 13,
+      "printed_page": "13 of 18",
+      "summary": "The overall heat transfer coefficients U calculated according to Equation (5) are shown"
+    },
+    {
+      "section": "154",
+      "heading": "PDF p. 13: 125.5 W/(m2·K) to 123.0 W/(m2·K) in the case of a 100% clogged cooler. It can be concluded (ff1884a04b4db9a3:p13:154:98535f5d5a83)",
+      "pdf_page": 13,
+      "printed_page": "13 of 18",
+      "summary": "in Figure 11. These values combine heat transfer by convection from the coolant to the tube"
+    },
+    {
+      "section": "155",
+      "heading": "PDF p. 13: 125.5 W/(m2·K) to 123.0 W/(m2·K) in the case of a 100% clogged cooler. It can be concluded (ff1884a04b4db9a3:p13:155:5bbe0dc507e5)",
+      "pdf_page": 13,
+      "printed_page": "13 of 18",
+      "summary": "wall, heat transfer by conduction through the tube wall, and heat transfer by convection from the tube surface to the surrounding air. The value waveforms correspond to the havg and Nuavg waveforms. As predicted, the unclogged cooler achieved the highest overall heat transfer coefficient in the range of 134.93 W/(m2·K) to 153.08 W/(m2·K) during the cooling process. When comparing the unclogged cooler and the fully clogged cooler by averaging the overall heat transfer coefficient values, the unclogged cooler achieved a 1.16 times higher U value. When comparing the unclogged cooler and the 25%, 50%, and 75% clogged coolers, the unclogged cooler achieved 1.07, 1.11, and 1.15 times higher U values. The cooling time increases with the percentage increase in clogging of the cooler’s external surface, gradually from 5 to 12 min. The fouling resistance on the air side Rfa values during the cooling process, calculated"
+    },
+    {
+      "section": "156",
+      "heading": "PDF p. 13: 125.5 W/(m2·K) to 123.0 W/(m2·K) in the case of a 100% clogged cooler. It can be concluded (ff1884a04b4db9a3:p13:156:f000adb1ad41)",
+      "pdf_page": 13,
+      "printed_page": "13 of 18",
+      "summary": "from Equation (6), are shown in Figure 12. For the comparison of values in the same cooling"
+    },
+    {
+      "section": "157",
+      "heading": "PDF p. 13: 125.5 W/(m2·K) to 123.0 W/(m2·K) in the case of a 100% clogged cooler. It can be concluded (ff1884a04b4db9a3:p13:157:ecd3e558518c)",
+      "pdf_page": 13,
+      "printed_page": "13 of 18",
+      "summary": "time range, the Rfa values are presented for the first 5 min of cooling. As the percentage of the cooler’s external heat exchange surface fouled by silty soil increased, the Rfa values"
+    },
+    {
+      "section": "158",
+      "heading": "PDF p. 13: 125.5 W/(m2·K) to 123.0 W/(m2·K) in the case of a 100% clogged cooler. It can be concluded (ff1884a04b4db9a3:p13:158:6167c718aec7)",
+      "pdf_page": 13,
+      "printed_page": "13 of 18",
+      "summary": "also increased. The highest Rfa values in the range of 0.58 × 10−3 to 1.52 × 10−3 (m2·K)/W"
+    },
+    {
+      "section": "159",
+      "heading": "PDF p. 13: 125.5 W/(m2·K) to 123.0 W/(m2·K) in the case of a 100% clogged cooler. It can be concluded (ff1884a04b4db9a3:p13:159:d48df2140c70)",
+      "pdf_page": 13,
+      "printed_page": "13 of 18",
+      "summary": "were achieved by the 100% clogged cooler versus the 0% clogged cooler. The cooler clogged"
+    },
+    {
+      "section": "160",
+      "heading": "PDF p. 13: 125.5 W/(m2·K) to 123.0 W/(m2·K) in the case of a 100% clogged cooler. It can be concluded (ff1884a04b4db9a3:p13:160:1c451b57813a)",
+      "pdf_page": 13,
+      "printed_page": "13 of 18",
+      "summary": "at 25%, 50%, and 75%, acquiring values in the range of 0.14 × 10−3 to 0.76 (m 2·K)/W,"
+    },
+    {
+      "section": "161",
+      "heading": "PDF p. 13: 125.5 W/(m2·K) to 123.0 W/(m2·K) in the case of a 100% clogged cooler. It can be concluded (ff1884a04b4db9a3:p13:161:26849561d73c)",
+      "pdf_page": 13,
+      "printed_page": "13 of 18",
+      "summary": "0.28 × 10−3 to 1.14 (m2·K)/W, and 0.42 × 10−3 to 1.50 (m2·K)/W, respectively. Simulta-"
+    },
+    {
+      "section": "162",
+      "heading": "PDF p. 13: 125.5 W/(m2·K) to 123.0 W/(m2·K) in the case of a 100% clogged cooler. It can be concluded (ff1884a04b4db9a3:p13:162:4a5640bebfe7)",
+      "pdf_page": 13,
+      "printed_page": "13 of 18",
+      "summary": "neously, with an increase in cooling time, the Rfa values increased during five minutes of cooling. The higher percentage difference between the clogged and unclogged cooler"
+    },
+    {
+      "section": "163",
+      "heading": "PDF p. 14: 125.5 W/(m2·K) to 123.0 W/(m2·K) in the case of a 100% clogged cooler. It can be concluded (ff1884a04b4db9a3:p14:163:84e6ac9abbe6)",
+      "pdf_page": 14,
+      "printed_page": "14 of 18",
+      "summary": "surface leads to higher fouling resistance on the air side. The calculated Rfa values are in agreement with values commonly achieved in dusty and off-road conditions while driving a car."
+    },
+    {
+      "section": "164",
+      "heading": "PDF p. 14: 125.5 W/(m2·K) to 123.0 W/(m2·K) in the case of a 100% clogged cooler. It can be concluded (ff1884a04b4db9a3:p14:164:5c07d5889487)",
+      "pdf_page": 14,
+      "printed_page": "14 of 18",
+      "summary": "Figure 11. The variation in the overall heat transfer coefficient with the percentage of fouling of the"
+    },
+    {
+      "section": "165",
+      "heading": "PDF p. 14: 125.5 W/(m2·K) to 123.0 W/(m2·K) in the case of a 100% clogged cooler. It can be concluded (ff1884a04b4db9a3:p14:165:cd04faa87bec)",
+      "pdf_page": 14,
+      "printed_page": "14 of 18",
+      "summary": "cooler’s external heat exchange surface."
+    },
+    {
+      "section": "166",
+      "heading": "PDF p. 14: 125.5 W/(m2·K) to 123.0 W/(m2·K) in the case of a 100% clogged cooler. It can be concluded (ff1884a04b4db9a3:p14:166:b5b9f2c507e9)",
+      "pdf_page": 14,
+      "printed_page": "14 of 18",
+      "summary": "Figure 12. Variation in fouling resistance on the air side during five minutes of the cooling process"
+    },
+    {
+      "section": "167",
+      "heading": "PDF p. 14: 125.5 W/(m2·K) to 123.0 W/(m2·K) in the case of a 100% clogged cooler. It can be concluded (ff1884a04b4db9a3:p14:167:f10fcc68d77b)",
+      "pdf_page": 14,
+      "printed_page": "14 of 18",
+      "summary": "when varying the percentage difference between the clogged and unclogged external surface of the cooler."
+    },
+    {
+      "section": "168",
+      "heading": "PDF p. 14: 125.5 W/(m2·K) to 123.0 W/(m2·K) in the case of a 100% clogged cooler. It can be concluded (ff1884a04b4db9a3:p14:168:7e1e6f2914ee)",
+      "pdf_page": 14,
+      "printed_page": "14 of 18",
+      "summary": "Figure 13 shows the influence of air-side fouling resistance on Nusselt numbers when"
+    },
+    {
+      "section": "169",
+      "heading": "PDF p. 14: 125.5 W/(m2·K) to 123.0 W/(m2·K) in the case of a 100% clogged cooler. It can be concluded (ff1884a04b4db9a3:p14:169:f0e61f39c88e)",
+      "pdf_page": 14,
+      "printed_page": "14 of 18",
+      "summary": "varying the percentage difference between the clogged and unclogged external surface area of the cooler. The value of Nu decreases with an increase in Rfa, because the surface covered with a layer of silty soil acts as an insulation layer that reduces air flow and heat dissipation. The unclogged cooler achieved the highest Nu values in the range of 30.86 to 35.02 during the cooling interval of 5 min. The fully clogged cooler reached Nu values"
+    },
+    {
+      "section": "170",
+      "heading": "PDF p. 15: 125.5 W/(m2·K) to 123.0 W/(m2·K) in the case of a 100% clogged cooler. It can be concluded (ff1884a04b4db9a3:p15:170:b9f612c568fb)",
+      "pdf_page": 15,
+      "printed_page": "15 of 18",
+      "summary": "ranging from 28.06 to 28.65 during the cooling interval of 12 min, which corresponds to Rfa"
+    },
+    {
+      "section": "171",
+      "heading": "PDF p. 15: 125.5 W/(m2·K) to 123.0 W/(m2·K) in the case of a 100% clogged cooler. It can be concluded (ff1884a04b4db9a3:p15:171:8f6bc5ac06b8)",
+      "pdf_page": 15,
+      "printed_page": "15 of 18",
+      "summary": "values ranging from 0.578 × 10−3 to 1.52 × 10−3 (m2·K)/W. As the percentage of clogging"
+    },
+    {
+      "section": "172",
+      "heading": "PDF p. 15: 125.5 W/(m2·K) to 123.0 W/(m2·K) in the case of a 100% clogged cooler. It can be concluded (ff1884a04b4db9a3:p15:172:b95aa3ad895a)",
+      "pdf_page": 15,
+      "printed_page": "15 of 18",
+      "summary": "of the cooler’s external heat exchange surface increased, the Rfa values increased and the Nu values decreased."
+    },
+    {
+      "section": "173",
+      "heading": "PDF p. 15: 125.5 W/(m2·K) to 123.0 W/(m2·K) in the case of a 100% clogged cooler. It can be concluded (ff1884a04b4db9a3:p15:173:5521987d214f)",
+      "pdf_page": 15,
+      "printed_page": "15 of 18",
+      "summary": "Figure 13. The influence of fouling resistance on the air side on the Nusselt numbers when varying"
+    },
+    {
+      "section": "174",
+      "heading": "PDF p. 15: 125.5 W/(m2·K) to 123.0 W/(m2·K) in the case of a 100% clogged cooler. It can be concluded (ff1884a04b4db9a3:p15:174:ee7dd72afa65)",
+      "pdf_page": 15,
+      "printed_page": "15 of 18",
+      "summary": "the percentage difference between the clogged and unclogged external surface of the cooler. The reduced cooling efficiency of the engine leads to a risk of engine overheating, which can cause permanent damage, cracking of the cylinder head gasket, deformation of the cylinder head, or engine stalling. When the engine temperature is high, the engine cooler fans are activated more frequently, which increases energy consumption and leads to higher fuel consumption. Similarly, operating the engine at a higher than optimal operating temperature can affect the combustion process, reducing engine power, and the driver feels this as a loss of acceleration."
+    },
+    {
+      "section": "175",
+      "heading": "PDF p. 15: 4. Conclusions (ff1884a04b4db9a3:p15:175:ca5916d77dae)",
+      "pdf_page": 15,
+      "printed_page": "15 of 18",
+      "summary": "4. Conclusions The insufficient heat dissipation from the cooler surface to the surroundings reduces the reliability and service life of the engine and increases operating costs. Especially, vehicles operated in dusty environments require periodic inspection and cleaning of engine coolers. The drying of the muddy and silty soil on the external surface of the engine cooler causes the creation of an insulating layer that inhibits the effective transfer of heat from the surface of the cooler tubes and fins to the surroundings and also inhibits the effective airflow from the fans installed on the engine cooler. The results of the experimental research indicate several partial conclusions: - The difference in the coolant inlet temperatures at the start and the end of cooling,∆Ti, increased up to 2.09 times when comparing the unclogged and fully clogged coolers. The increase in ∆Ti is a response to the reduced heat dissipation from the cooler due to the gradual clogging of its external heat exchange surface with silty soil. - The unclogged cooler reached its maximum heat transfer rate on the coolant side at"
+    },
+    {
+      "section": "176",
+      "heading": "PDF p. 15: 4. Conclusions (ff1884a04b4db9a3:p15:176:ad9a0bf6e815)",
+      "pdf_page": 15,
+      "printed_page": "15 of 18",
+      "summary": "the time of 1:30 (Qc = 113.69 kW). At the same time, the fully clogged cooler achieved"
+    },
+    {
+      "section": "177",
+      "heading": "PDF p. 15: 4. Conclusions (ff1884a04b4db9a3:p15:177:108494bf2069)",
+      "pdf_page": 15,
+      "printed_page": "15 of 18",
+      "summary": "Qc = 59.52 kW, which means a 1.9-times decrease in the Qc value of the fully"
+    },
+    {
+      "section": "178",
+      "heading": "PDF p. 15: 4. Conclusions (ff1884a04b4db9a3:p15:178:15491c43df50)",
+      "pdf_page": 15,
+      "printed_page": "15 of 18",
+      "summary": "clogged cooler."
+    },
+    {
+      "section": "179",
+      "heading": "PDF p. 16: 4. Conclusions (ff1884a04b4db9a3:p16:179:4e9c22259099)",
+      "pdf_page": 16,
+      "printed_page": "16 of 18",
+      "summary": "- The average heat transfer coefficient havg of the unclogged cooler reached, even at the beginning of the cooling process, 1.1 times higher values compared to the 100% clogged cooler. When the cooler is clear of fouling, havg values increase with the cooling time because there is no obstacle to heat dissipation into the surroundings. On the contrary, fouling on the external surface of the cooler causes a slight increase in havg with cooling time, as can be seen with 25% and 50% cooler fouling. Even when the cooler is clogged at 75% and 100%, the havg values only decrease. - The increase in Nuavg values of 1.13, 1.05, and 1.02 times with the cooling time was"
+    },
+    {
+      "section": "180",
+      "heading": "PDF p. 16: 4. Conclusions (ff1884a04b4db9a3:p16:180:e161e40756fe)",
+      "pdf_page": 16,
+      "printed_page": "16 of 18",
+      "summary": "achieved only for 0%, 25%, and 50% cooler clogging. In contrast, 75% and 100% cooler"
+    },
+    {
+      "section": "181",
+      "heading": "PDF p. 16: 4. Conclusions (ff1884a04b4db9a3:p16:181:0d4a5e466e63)",
+      "pdf_page": 16,
+      "printed_page": "16 of 18",
+      "summary": "clogging showed a decrease in Nuavg of 0.97 and 0.98 times during the cooling process. That is, a higher percentage of cooler clogging with silty soil results in a decrease in heat dissipation from the cooler to the surroundings, even in the case of cooling with a fan mounted on the cooler. - The unclogged cooler achieved a 1.16 times higher overall heat transfer coefficient U compared to the 100% clogged cooler. When comparing the unclogged cooler and coolers clogged by 25%, 50%, and 75%, the unclogged cooler achieved U values of 1.07, 1.11, and 1.15 times higher. - The percentage of clogging of the cooler’s external heat exchange surface with silty soil, the Rfa values increased. Simultaneously, with the increase in cooling time, the Rfa values increased during the five minutes of the cooling process. - There is an inverse correlation between the Nusselt number and the air-side fouling resistance, i.e., the increase in the percentage of cooler fouling by silty soil caused a decrease in heat transfer and thus an increase in thermal resistance. Author Contributions: Conceptualization, Z.B.; validation, Z.B.; formal analysis, Z.B. and M.L.; investigation, M.L.; resources, Z.B.; data curation, Z.B.; writing—original draft preparation, Z.B.; writing—review and editing, Z.B. and M.L.; supervision, Z.B.; project administration, M.L. All authors have read and agreed to the published version of the manuscript."
+    },
+    {
+      "section": "182",
+      "heading": "PDF p. 16: 4. Conclusions (ff1884a04b4db9a3:p16:182:d911bf5b5a73)",
+      "pdf_page": 16,
+      "printed_page": "16 of 18",
+      "summary": "Funding: This research was funded by the grant project “Progressive Research into Utility Prop- erties of Materials and Products Based on Wood (LignoPro)”, ITMS 313011T720, supported by the Operational Program Integrated Infrastructure (OPII), funded by the ERDF, and by the EU NextGener- ationEU through the Recovery and Resilience Plan for Slovakia under project No. 09I03-03-V05-00016, IPA 1/2024, Investigation of Innovative Approaches to Cooling the External Heat Exchange Surfaces of Automotive Coolers. Institutional Review Board Statement: Not applicable. Informed Consent Statement: Not applicable. Data Availability Statement: The raw data supporting the conclusions of this article will be made available by the authors on request. Conflicts of Interest: The authors declare no conflicts of interest. Abbreviations The following abbreviations are used in this manuscript: A percentage clogged cooler area (%) At total heat exchange surface of tubes and fins (m2) cp specific heat capacity at constant pressure (J/(kg·K)) D outer diameter of tube (m) ∆ difference in values"
+    },
+    {
+      "section": "183",
+      "heading": "PDF p. 16: 4. Conclusions (ff1884a04b4db9a3:p16:183:2931239a31a0)",
+      "pdf_page": 16,
+      "printed_page": "16 of 18",
+      "summary": "δ tube wall thickness (m)"
+    },
+    {
+      "section": "184",
+      "heading": "PDF p. 17: 4. Conclusions (ff1884a04b4db9a3:p17:184:5178506ad6f6)",
+      "pdf_page": 17,
+      "printed_page": "17 of 18",
+      "summary": "h heat transfer coefficient (W/(m2·K)) k thermal conductivity (W/(m·K)) ̇m mass flow rate (kg/s) NTC Negative Temperature Coefficient Q heat transfer rate (W) Rf fouling resistance ((m2·K)/W) T temperature (K) Tb bulk temperature (K) t time (min:s) U overall heat transfer coefficient (W/(m2·K)) a air Subscripts avg average c coolant h heater i inlet o outlet s surface th thermostat"
+    }
+  ]
+}

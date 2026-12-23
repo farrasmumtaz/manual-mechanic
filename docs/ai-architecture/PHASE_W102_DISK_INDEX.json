@@ -1,0 +1,363 @@
+{
+  "phase": "W.10.2",
+  "baseline": "f1b7997",
+  "status": "COMPLETE",
+  "scope": "Local isolated scientific C3 index; production default unchanged; stop before W.11",
+  "bottleneck": {
+    "evidence": [
+      {
+        "chunks": 10000,
+        "terms": 381248,
+        "heap_used_bytes": 178890360,
+        "external_bytes": 16059615,
+        "array_buffers_bytes": 14264670,
+        "peak_rss_bytes": 373293056
+      },
+      {
+        "chunks": 30000,
+        "terms": 1108702,
+        "heap_used_bytes": 459466000,
+        "external_bytes": 47169071,
+        "array_buffers_bytes": 45374126,
+        "peak_rss_bytes": 723234816
+      }
+    ],
+    "finding": "Global JS term Map, per-term objects and retained vectors grow with vocabulary; raw posting payload alone does not explain measured heap. Attribution combines source inspection and process measurements, not a per-class heap dump."
+  },
+  "alternatives": {
+    "batch_only": "Does not bound global vocabulary or full metadata.",
+    "external_merge": "Feasible but requires extra spill ordering/remapping and a query dictionary.",
+    "selected": "Node 24 built-in SQLite B-tree vocabulary/global DF, disk documents and WITHOUT ROWID compact integer postings; bounded 32 MiB cache and file temp storage. No package added.",
+    "rust": "Inspected existing NAPI Vec<ChunkInput> and HashMap-based core; same resident structures. Not executed or promoted. Improvement is storage/algorithm, not a measured language comparison."
+  },
+  "implementation": [
+    "Streaming metadata export reader; one document TF Map; batched transactional postings and unique scientific content hashes.",
+    "Global DF then exact JS IDF; normalization in original TF insertion order with bounded 8192-entry IDF cache. Query-order accumulation and original corpus tie order preserved.",
+    "Version 2 tokenizer/source/database SHA-256 manifests, SQLite integrity_check, count/norm checks, unique pending directories and rename publication; incomplete artifacts not loaded.",
+    "Readonly reload retains IDs/norms and role projections; full citation metadata hydrated only for returned hits. Failed reload preserves active snapshot.",
+    "Existing role/domain eligibility runs before ranking; scientific evidence remains general research; existing manual priority, case isolation and scoped tools unchanged."
+  ],
+  "budgets": {
+    "process_bytes": 2147483648,
+    "v8_old_space_mib": 1536,
+    "sqlite_cache_mib": 32,
+    "idf_cache_entries": 8192,
+    "disk_reserve_bytes": 5368709120,
+    "initial_available_ram_kib": 10326756,
+    "initial_disk_free_approx_gb": 33,
+    "hard_enforcement": "Windows Job process cap 2048 MiB; tree cap 2304 MiB, kill-on-close. RSS/heap and disk reserve checked during batches. One full attempt after measured sample projection."
+  },
+  "samples": [
+    {
+      "chunks": 10000,
+      "build_ms": 18714.9397,
+      "peak_rss_bytes": 191672320,
+      "reload_ms": 179.5915,
+      "reload_peak_rss_bytes": 126230528
+    },
+    {
+      "chunks": 30000,
+      "build_ms": 126120.0741,
+      "peak_rss_bytes": 304418816,
+      "reload_ms": 513.6539,
+      "reload_peak_rss_bytes": 163352576
+    }
+  ],
+  "full": {
+    "directory": "C:/ManualMechanic-Datasets/processed/scientific-index-w102-full",
+    "chunks": 199934,
+    "scientific_chunks": 199885,
+    "manual_chunks": 49,
+    "scientific_documents": 2511,
+    "paper_reconciliation": "2408 accepted current corpus + 103 previously accepted pilot papers; held/failed candidates excluded unchanged.",
+    "terms": 4928105,
+    "posting_entries": 25183643,
+    "max_posting_length": 143663,
+    "index_database_bytes": 1744318464,
+    "artifact_bytes_before_verification_report": 1744329572,
+    "build_ms": 1465706.5004,
+    "reload_ms": 3231.5825,
+    "build_peak_rss_bytes": 323121152,
+    "reload_and_tool_peak_rss_bytes": 408203264,
+    "profiles": [
+      {
+        "phase": "global_df",
+        "documents": 10000,
+        "rss": 146972672,
+        "heapTotal": 54775808,
+        "heapUsed": 23802384,
+        "external": 2155446,
+        "arrayBuffers": 82342,
+        "ms": 12121.893699999999
+      },
+      {
+        "phase": "global_df",
+        "documents": 20000,
+        "rss": 148762624,
+        "heapTotal": 60669952,
+        "heapUsed": 20381544,
+        "external": 2152867,
+        "arrayBuffers": 82342,
+        "ms": 36908.7718
+      },
+      {
+        "phase": "global_df",
+        "documents": 30000,
+        "rss": 199778304,
+        "heapTotal": 98021376,
+        "heapUsed": 22242136,
+        "external": 2152867,
+        "arrayBuffers": 82342,
+        "ms": 83258.3084
+      },
+      {
+        "phase": "global_df",
+        "documents": 40000,
+        "rss": 202047488,
+        "heapTotal": 105971712,
+        "heapUsed": 65936912,
+        "external": 2152867,
+        "arrayBuffers": 82342,
+        "ms": 127590.2787
+      },
+      {
+        "phase": "global_df",
+        "documents": 50000,
+        "rss": 201273344,
+        "heapTotal": 106442752,
+        "heapUsed": 38517368,
+        "external": 2152867,
+        "arrayBuffers": 82342,
+        "ms": 191150.3771
+      },
+      {
+        "phase": "global_df",
+        "documents": 60000,
+        "rss": 201388032,
+        "heapTotal": 108130304,
+        "heapUsed": 30809040,
+        "external": 2152867,
+        "arrayBuffers": 82342,
+        "ms": 239990.02990000002
+      },
+      {
+        "phase": "global_df",
+        "documents": 70000,
+        "rss": 200904704,
+        "heapTotal": 109449216,
+        "heapUsed": 29969872,
+        "external": 2152867,
+        "arrayBuffers": 82342,
+        "ms": 299871.8735
+      },
+      {
+        "phase": "global_df",
+        "documents": 80000,
+        "rss": 201035776,
+        "heapTotal": 111132672,
+        "heapUsed": 32681536,
+        "external": 2152867,
+        "arrayBuffers": 82342,
+        "ms": 359137.6048
+      },
+      {
+        "phase": "global_df",
+        "documents": 90000,
+        "rss": 269545472,
+        "heapTotal": 178511872,
+        "heapUsed": 43238056,
+        "external": 2152867,
+        "arrayBuffers": 82342,
+        "ms": 432791.1553
+      },
+      {
+        "phase": "global_df",
+        "documents": 100000,
+        "rss": 306139136,
+        "heapTotal": 185819136,
+        "heapUsed": 102349960,
+        "external": 2152867,
+        "arrayBuffers": 82342,
+        "ms": 513714.28369999997
+      },
+      {
+        "phase": "global_df",
+        "documents": 110000,
+        "rss": 304926720,
+        "heapTotal": 198467584,
+        "heapUsed": 77384792,
+        "external": 2152867,
+        "arrayBuffers": 82342,
+        "ms": 582025.372
+      },
+      {
+        "phase": "global_df",
+        "documents": 120000,
+        "rss": 304115712,
+        "heapTotal": 186888192,
+        "heapUsed": 23922200,
+        "external": 2152867,
+        "arrayBuffers": 82342,
+        "ms": 660768.8863
+      },
+      {
+        "phase": "global_df",
+        "documents": 130000,
+        "rss": 303910912,
+        "heapTotal": 188448768,
+        "heapUsed": 30425800,
+        "external": 2152867,
+        "arrayBuffers": 82342,
+        "ms": 740801.3412
+      },
+      {
+        "phase": "global_df",
+        "documents": 140000,
+        "rss": 307634176,
+        "heapTotal": 193949696,
+        "heapUsed": 104556296,
+        "external": 2152867,
+        "arrayBuffers": 82342,
+        "ms": 815858.9624
+      },
+      {
+        "phase": "global_df",
+        "documents": 150000,
+        "rss": 304111616,
+        "heapTotal": 191737856,
+        "heapUsed": 48514928,
+        "external": 2152867,
+        "arrayBuffers": 82342,
+        "ms": 898731.3338
+      },
+      {
+        "phase": "global_df",
+        "documents": 160000,
+        "rss": 307695616,
+        "heapTotal": 205545472,
+        "heapUsed": 128359520,
+        "external": 2152867,
+        "arrayBuffers": 82342,
+        "ms": 987924.0782999999
+      },
+      {
+        "phase": "global_df",
+        "documents": 170000,
+        "rss": 305082368,
+        "heapTotal": 196485120,
+        "heapUsed": 43063536,
+        "external": 2152867,
+        "arrayBuffers": 82342,
+        "ms": 1068797.7833
+      },
+      {
+        "phase": "global_df",
+        "documents": 180000,
+        "rss": 306155520,
+        "heapTotal": 198619136,
+        "heapUsed": 56728888,
+        "external": 2152867,
+        "arrayBuffers": 82342,
+        "ms": 1154968.1475
+      },
+      {
+        "phase": "global_df",
+        "documents": 190000,
+        "rss": 306868224,
+        "heapTotal": 200474624,
+        "heapUsed": 90103168,
+        "external": 2152867,
+        "arrayBuffers": 82342,
+        "ms": 1257702.9852
+      },
+      {
+        "phase": "df_complete",
+        "documents": 199934,
+        "rss": 307171328,
+        "heapTotal": 201809920,
+        "heapUsed": 103924072,
+        "external": 2152867,
+        "arrayBuffers": 82342,
+        "ms": 1341621.3661
+      },
+      {
+        "phase": "idf_complete",
+        "documents": 199934,
+        "rss": 305537024,
+        "heapTotal": 198504448,
+        "heapUsed": 82489264,
+        "external": 2087324,
+        "arrayBuffers": 16799,
+        "ms": 1362128.9413
+      },
+      {
+        "phase": "norm_complete",
+        "documents": 199934,
+        "rss": 312373248,
+        "heapTotal": 205885440,
+        "heapUsed": 46372192,
+        "external": 2087324,
+        "arrayBuffers": 16799,
+        "ms": 1442441.1394
+      }
+    ],
+    "source_sha256": "f077da7e465f61f13631705ac3b74a4b4e6faf48a92cdfc8888054c866722870",
+    "db_sha256": "2b87be6e02ffbf190f0848e35000952220c71f7d2053c1b19f804b8704b0e48a",
+    "integrity": "PASS: source unchanged, all rows normalized, SQLite integrity and persisted SHA/count validation passed."
+  },
+  "verification": {
+    "unique_tests": 42,
+    "suites": 4,
+    "core_latest_tests": 10,
+    "backend_build": "PASS",
+    "medium_exact_score_ranking_comparisons": 10,
+    "medium_global_idf_parity": true,
+    "authorized_agent_tool_retrieval": true,
+    "source_reopen_attempts": 0,
+    "provider_calls": 0,
+    "technical_abstention": true,
+    "unauthorized_tool_rejected": "UNAUTHORIZED_TOOL",
+    "cross_asset_rejected": "CROSS_CASE_VIOLATION",
+    "protected_write_rejected": "WRITE_FORBIDDEN",
+    "role_queries": [
+      {
+        "query": "hydraulic sensor fault maintenance",
+        "hits": 3
+      },
+      {
+        "query": "supplier procurement inventory pricing",
+        "hits": 3
+      },
+      {
+        "query": "AI language model neural learning",
+        "hits": 3
+      }
+    ],
+    "frontend_dependency_diff": "ZERO"
+  },
+  "status_boundaries": {
+    "implemented": true,
+    "offline_correctness_tested": true,
+    "full_local_index_and_authorized_tools_verified": true,
+    "live_llm_verified": false,
+    "deployed": false,
+    "remote_push": false
+  },
+  "limitations": [
+    "Node 24 node:sqlite currently emits experimental warning; opt-in local disk storage only.",
+    "IDs, norms and lightweight role projections remain O(document count); vocabulary/postings/full metadata are disk-backed. Measured fit applies to this corpus, not arbitrary growth.",
+    "Disk I/O trades build time for bounded memory; no comparative throughput benchmark performed. SQLite native cache is included in RSS but not fully represented by Node external counters.",
+    "Full metadata enumeration and benchmark timing-breakdown helper intentionally reject disk mode; ordinary retrieval/tool paths supported.",
+    "Role selection remains existing deterministic query logic; no claim of scientific truth, visual table/equation accuracy or live LLM quality. Upstream accepted-content/usage policy and quality gates retained; held/quarantined source content not reprocessed.",
+    "Historical failed/pilot artifacts preserved. No source PDF access on reload; no production activation."
+  ],
+  "changed_files": [
+    "backend/src/rag/c3-disk-store.ts",
+    "backend/src/rag/typescript-c3-rag.engine.ts",
+    "backend/src/rag/rag.service.ts",
+    "backend/scripts/build-disk-c3.mjs",
+    "backend/test/scalable-c3.spec.ts",
+    "docs/ai-architecture/PHASE_W102_DISK_INDEX.json",
+    "docs/ai-architecture/PHASE_W10_INDEXING_STATUS.json"
+  ]
+}

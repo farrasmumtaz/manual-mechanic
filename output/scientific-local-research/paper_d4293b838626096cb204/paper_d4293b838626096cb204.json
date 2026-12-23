@@ -1,0 +1,610 @@
+{
+  "scope": "general",
+  "manufacturer": "Not applicable: scientific research, not manufacturer documentation",
+  "publisher": "MDPI",
+  "source_host": "doi.org (resolver; original download host not established)",
+  "document_number": "10.3390/app15158387",
+  "revision": "Not stated: source identified by DOI or SHA-256",
+  "url": "https://doi.org/10.3390/app15158387",
+  "source_sha256": "f46f65c5178475ef92c3cde8dcc5f87d9aceea5cf603b2103e5b8bb15dd1d46b",
+  "rights_status": "local_research_unverified",
+  "applicability": [],
+  "locations": {
+    "1 PDF p. 1: Abstract (f46f65c5178475ef:p1:1:56094f1d7cbc)": {
+      "section": "1",
+      "pdf_page": 1,
+      "printed_page": "not detected; PDF p. 1"
+    },
+    "2 PDF p. 1: 1. Introduction (f46f65c5178475ef:p1:2:6e62ee82e3df)": {
+      "section": "2",
+      "pdf_page": 1,
+      "printed_page": "not detected; PDF p. 1"
+    },
+    "3 PDF p. 1: 1.1. Research Background (f46f65c5178475ef:p1:3:3a39653a3ee5)": {
+      "section": "3",
+      "pdf_page": 1,
+      "printed_page": "not detected; PDF p. 1"
+    },
+    "4 PDF p. 2: 1.1. Research Background (f46f65c5178475ef:p2:4:470a8a14be40)": {
+      "section": "4",
+      "pdf_page": 2,
+      "printed_page": "2 of 16"
+    },
+    "5 PDF p. 2: 1.2. Research Aims and Paper Organization (f46f65c5178475ef:p2:5:9dda6fe610a3)": {
+      "section": "5",
+      "pdf_page": 2,
+      "printed_page": "2 of 16"
+    },
+    "6 PDF p. 2: 1.2. Research Aims and Paper Organization (f46f65c5178475ef:p2:6:63420ebecbf1)": {
+      "section": "6",
+      "pdf_page": 2,
+      "printed_page": "2 of 16"
+    },
+    "7 PDF p. 2: 2. Related Work (f46f65c5178475ef:p2:7:af39e47cb1cb)": {
+      "section": "7",
+      "pdf_page": 2,
+      "printed_page": "2 of 16"
+    },
+    "8 PDF p. 2: 2.1. Automotive Manual-Based QA System Research Cases (f46f65c5178475ef:p2:8:9a3c7b01723a)": {
+      "section": "8",
+      "pdf_page": 2,
+      "printed_page": "2 of 16"
+    },
+    "9 PDF p. 3: 2.1. Automotive Manual-Based QA System Research Cases (f46f65c5178475ef:p3:9:cc03a932317f)": {
+      "section": "9",
+      "pdf_page": 3,
+      "printed_page": "3 of 16"
+    },
+    "10 PDF p. 3: 2.2. Theory and Latest Research Trends in Retrieval-Augmented Generation (RAG) (f46f65c5178475ef:p3:10:0ad4d26909ae)": {
+      "section": "10",
+      "pdf_page": 3,
+      "printed_page": "3 of 16"
+    },
+    "11 PDF p. 3: 2.2. Theory and Latest Research Trends in Retrieval-Augmented Generation (RAG) (f46f65c5178475ef:p3:11:c2b1e2a46954)": {
+      "section": "11",
+      "pdf_page": 3,
+      "printed_page": "3 of 16"
+    },
+    "12 PDF p. 3: 2.3. Manual and Image-Based Explanation System Prior Research (f46f65c5178475ef:p3:12:1dea84169e72)": {
+      "section": "12",
+      "pdf_page": 3,
+      "printed_page": "3 of 16"
+    },
+    "13 PDF p. 4: 2.4. Military Maintenance Manual Curation System Prior Research (f46f65c5178475ef:p4:13:d7379cc3581b)": {
+      "section": "13",
+      "pdf_page": 4,
+      "printed_page": "4 of 16"
+    },
+    "14 PDF p. 4: 3. Data Construction Methodology (f46f65c5178475ef:p4:14:cbcf6a6f1c1b)": {
+      "section": "14",
+      "pdf_page": 4,
+      "printed_page": "4 of 16"
+    },
+    "15 PDF p. 4: 3.1. Dataset Construction Pipeline (f46f65c5178475ef:p4:15:fcf5a748422e)": {
+      "section": "15",
+      "pdf_page": 4,
+      "printed_page": "4 of 16"
+    },
+    "16 PDF p. 4: 3.1. Dataset Construction Pipeline (f46f65c5178475ef:p4:16:4644a2f218af)": {
+      "section": "16",
+      "pdf_page": 4,
+      "printed_page": "4 of 16"
+    },
+    "17 PDF p. 4: 3.1. Dataset Construction Pipeline (f46f65c5178475ef:p4:17:fe46fcf6f121)": {
+      "section": "17",
+      "pdf_page": 4,
+      "printed_page": "4 of 16"
+    },
+    "18 PDF p. 4: 3.1. Dataset Construction Pipeline (f46f65c5178475ef:p4:18:a7ea4ff598c2)": {
+      "section": "18",
+      "pdf_page": 4,
+      "printed_page": "4 of 16"
+    },
+    "19 PDF p. 5: 3.1. Dataset Construction Pipeline (f46f65c5178475ef:p5:19:93f26ea3e642)": {
+      "section": "19",
+      "pdf_page": 5,
+      "printed_page": "5 of 16"
+    },
+    "20 PDF p. 5: 3.2. Manual Data Extraction and Refinement Methods from Hyundai Staria PDF Manual (f46f65c5178475ef:p5:20:2ca1c3ec4f5f)": {
+      "section": "20",
+      "pdf_page": 5,
+      "printed_page": "5 of 16"
+    },
+    "21 PDF p. 5: 1. Maintenance relevance: Only information directly usable for actual maintenance work (f46f65c5178475ef:p5:21:eaa07819de07)": {
+      "section": "21",
+      "pdf_page": 5,
+      "printed_page": "5 of 16"
+    },
+    "22 PDF p. 5: 2. Clarity: When technical descriptions were ambiguous or incomplete, meanings were (f46f65c5178475ef:p5:22:963d4010c7ca)": {
+      "section": "22",
+      "pdf_page": 5,
+      "printed_page": "5 of 16"
+    },
+    "23 PDF p. 5: 3. Completeness: Procedural descriptions were organized to include all steps from start (f46f65c5178475ef:p5:23:e036d420c8e7)": {
+      "section": "23",
+      "pdf_page": 5,
+      "printed_page": "5 of 16"
+    },
+    "24 PDF p. 5: 4. Accuracy: To prevent technical fact errors, we referenced GPT-4 based model responses (f46f65c5178475ef:p5:24:8818569795d1)": {
+      "section": "24",
+      "pdf_page": 5,
+      "printed_page": "5 of 16"
+    },
+    "25 PDF p. 5: 3.3. QA, RAG, Multi-Turn Dataset Composition Methods and Characteristics (f46f65c5178475ef:p5:25:dd8a6db6b5b0)": {
+      "section": "25",
+      "pdf_page": 5,
+      "printed_page": "5 of 16"
+    },
+    "26 PDF p. 5: 3.3. QA, RAG, Multi-Turn Dataset Composition Methods and Characteristics (f46f65c5178475ef:p5:26:a2e2fbd89d9f)": {
+      "section": "26",
+      "pdf_page": 5,
+      "printed_page": "5 of 16"
+    },
+    "27 PDF p. 6: 3.3. QA, RAG, Multi-Turn Dataset Composition Methods and Characteristics (f46f65c5178475ef:p6:27:9dfb3d59493c)": {
+      "section": "27",
+      "pdf_page": 6,
+      "printed_page": "6 of 16"
+    },
+    "28 PDF p. 6: 3.4. Data Quality Management Measures (f46f65c5178475ef:p6:28:f8758ec3aca3)": {
+      "section": "28",
+      "pdf_page": 6,
+      "printed_page": "6 of 16"
+    },
+    "29 PDF p. 6: 3.4. Data Quality Management Measures (f46f65c5178475ef:p6:29:8e985045084d)": {
+      "section": "29",
+      "pdf_page": 6,
+      "printed_page": "6 of 16"
+    },
+    "30 PDF p. 6: 3.5. Multistage Quality Control for Multimodal RAG (f46f65c5178475ef:p6:30:d03eb83db741)": {
+      "section": "30",
+      "pdf_page": 6,
+      "printed_page": "6 of 16"
+    },
+    "31 PDF p. 7: 3.5. Multistage Quality Control for Multimodal RAG (f46f65c5178475ef:p7:31:870f93814a65)": {
+      "section": "31",
+      "pdf_page": 7,
+      "printed_page": "7 of 16"
+    },
+    "32 PDF p. 7: 4. Model Development and Training (f46f65c5178475ef:p7:32:79f0ba41a469)": {
+      "section": "32",
+      "pdf_page": 7,
+      "printed_page": "7 of 16"
+    },
+    "33 PDF p. 7: 4.1. Baseline Model Structure and Configuration (f46f65c5178475ef:p7:33:82f974ab1520)": {
+      "section": "33",
+      "pdf_page": 7,
+      "printed_page": "7 of 16"
+    },
+    "34 PDF p. 7: 4.1. Baseline Model Structure and Configuration (f46f65c5178475ef:p7:34:928561852e08)": {
+      "section": "34",
+      "pdf_page": 7,
+      "printed_page": "7 of 16"
+    },
+    "35 PDF p. 7: 4.1. Baseline Model Structure and Configuration (f46f65c5178475ef:p7:35:bb8d9c89fd60)": {
+      "section": "35",
+      "pdf_page": 7,
+      "printed_page": "7 of 16"
+    },
+    "36 PDF p. 7: 4.1. Baseline Model Structure and Configuration (f46f65c5178475ef:p7:36:97241b46dee6)": {
+      "section": "36",
+      "pdf_page": 7,
+      "printed_page": "7 of 16"
+    },
+    "37 PDF p. 7: 4.1. Baseline Model Structure and Configuration (f46f65c5178475ef:p7:37:6ebf54817c71)": {
+      "section": "37",
+      "pdf_page": 7,
+      "printed_page": "7 of 16"
+    },
+    "38 PDF p. 7: 4.1. Baseline Model Structure and Configuration (f46f65c5178475ef:p7:38:2fb865332b48)": {
+      "section": "38",
+      "pdf_page": 7,
+      "printed_page": "7 of 16"
+    },
+    "39 PDF p. 7: 4.1. Baseline Model Structure and Configuration (f46f65c5178475ef:p7:39:42965e6a84df)": {
+      "section": "39",
+      "pdf_page": 7,
+      "printed_page": "7 of 16"
+    },
+    "40 PDF p. 8: 4.1. Baseline Model Structure and Configuration (f46f65c5178475ef:p8:40:889a31dded65)": {
+      "section": "40",
+      "pdf_page": 8,
+      "printed_page": "8 of 16"
+    },
+    "41 PDF p. 8: 4.1. Baseline Model Structure and Configuration (f46f65c5178475ef:p8:41:d8178b533d00)": {
+      "section": "41",
+      "pdf_page": 8,
+      "printed_page": "8 of 16"
+    },
+    "42 PDF p. 8: 4.2. General RAG Model Application and Limitation Analysis (f46f65c5178475ef:p8:42:9fe063779a2a)": {
+      "section": "42",
+      "pdf_page": 8,
+      "printed_page": "8 of 16"
+    },
+    "43 PDF p. 8: 1. When using simple keyword-based search or non-domain-specific embeddings, the (f46f65c5178475ef:p8:43:840248861f6b)": {
+      "section": "43",
+      "pdf_page": 8,
+      "printed_page": "8 of 16"
+    },
+    "44 PDF p. 8: 2. There was insufficient capability to provide step-by-step guidance needed in complex (f46f65c5178475ef:p8:44:a1d5f7366aa7)": {
+      "section": "44",
+      "pdf_page": 8,
+      "printed_page": "8 of 16"
+    },
+    "45 PDF p. 8: 3. User-friendliness and visual supplementation functions were insufficient, leading to (f46f65c5178475ef:p8:45:37cd789be364)": {
+      "section": "45",
+      "pdf_page": 8,
+      "printed_page": "8 of 16"
+    },
+    "46 PDF p. 9: 4.3. Improved RAG Model Through Manual Construction of Hyundai Motor Sentence (f46f65c5178475ef:p9:46:7542c21a774f)": {
+      "section": "46",
+      "pdf_page": 9,
+      "printed_page": "9 of 16"
+    },
+    "47 PDF p. 9: 4.3. Improved RAG Model Through Manual Construction of Hyundai Motor Sentence (f46f65c5178475ef:p9:47:7072b32f09ba)": {
+      "section": "47",
+      "pdf_page": 9,
+      "printed_page": "9 of 16"
+    },
+    "48 PDF p. 9: 4.3. Improved RAG Model Through Manual Construction of Hyundai Motor Sentence (f46f65c5178475ef:p9:48:6eea098d9d06)": {
+      "section": "48",
+      "pdf_page": 9,
+      "printed_page": "9 of 16"
+    },
+    "49 PDF p. 9: 4.3. Improved RAG Model Through Manual Construction of Hyundai Motor Sentence (f46f65c5178475ef:p9:49:22c630ff5fce)": {
+      "section": "49",
+      "pdf_page": 9,
+      "printed_page": "9 of 16"
+    },
+    "50 PDF p. 9: 4.4. Model Optimization Methods and Hyperparameter Tuning (f46f65c5178475ef:p9:50:2b2144876604)": {
+      "section": "50",
+      "pdf_page": 9,
+      "printed_page": "9 of 16"
+    },
+    "51 PDF p. 9: 4.4. Model Optimization Methods and Hyperparameter Tuning (f46f65c5178475ef:p9:51:fd7792b9b07d)": {
+      "section": "51",
+      "pdf_page": 9,
+      "printed_page": "9 of 16"
+    },
+    "52 PDF p. 9: 4.4. Model Optimization Methods and Hyperparameter Tuning (f46f65c5178475ef:p9:52:80626b6c82b9)": {
+      "section": "52",
+      "pdf_page": 9,
+      "printed_page": "9 of 16"
+    },
+    "53 PDF p. 9: 4.4. Model Optimization Methods and Hyperparameter Tuning (f46f65c5178475ef:p9:53:183e79d329aa)": {
+      "section": "53",
+      "pdf_page": 9,
+      "printed_page": "9 of 16"
+    },
+    "54 PDF p. 9: 4.4. Model Optimization Methods and Hyperparameter Tuning (f46f65c5178475ef:p9:54:4ace555fb5ec)": {
+      "section": "54",
+      "pdf_page": 9,
+      "printed_page": "9 of 16"
+    },
+    "55 PDF p. 9: 4.4. Model Optimization Methods and Hyperparameter Tuning (f46f65c5178475ef:p9:55:07ee128b66cd)": {
+      "section": "55",
+      "pdf_page": 9,
+      "printed_page": "9 of 16"
+    },
+    "56 PDF p. 9: 4.4. Model Optimization Methods and Hyperparameter Tuning (f46f65c5178475ef:p9:56:50cafbf34b66)": {
+      "section": "56",
+      "pdf_page": 9,
+      "printed_page": "9 of 16"
+    },
+    "57 PDF p. 9: 4.4. Model Optimization Methods and Hyperparameter Tuning (f46f65c5178475ef:p9:57:64b69fe31343)": {
+      "section": "57",
+      "pdf_page": 9,
+      "printed_page": "9 of 16"
+    },
+    "58 PDF p. 10: 4.4. Model Optimization Methods and Hyperparameter Tuning (f46f65c5178475ef:p10:58:50d848f87c97)": {
+      "section": "58",
+      "pdf_page": 10,
+      "printed_page": "10 of 16"
+    },
+    "59 PDF p. 10: 5. Experimental Results and Analysis (f46f65c5178475ef:p10:59:45115b3b9886)": {
+      "section": "59",
+      "pdf_page": 10,
+      "printed_page": "10 of 16"
+    },
+    "60 PDF p. 10: 5.1. Selection of Quantitative Evaluation Metrics and Evaluation Methods (f46f65c5178475ef:p10:60:4b9660569e68)": {
+      "section": "60",
+      "pdf_page": 10,
+      "printed_page": "10 of 16"
+    },
+    "61 PDF p. 10: 5.2. Quantitative Evaluation Results Comparison of Trained Models (f46f65c5178475ef:p10:61:8b48c29ca52a)": {
+      "section": "61",
+      "pdf_page": 10,
+      "printed_page": "10 of 16"
+    },
+    "62 PDF p. 10: 5.2. Quantitative Evaluation Results Comparison of Trained Models (f46f65c5178475ef:p10:62:5da154971451)": {
+      "section": "62",
+      "pdf_page": 10,
+      "printed_page": "10 of 16"
+    },
+    "63 PDF p. 10: 5.2. Quantitative Evaluation Results Comparison of Trained Models (f46f65c5178475ef:p10:63:0012d96ccda2)": {
+      "section": "63",
+      "pdf_page": 10,
+      "printed_page": "10 of 16"
+    },
+    "64 PDF p. 10: 5.2. Quantitative Evaluation Results Comparison of Trained Models (f46f65c5178475ef:p10:64:62324efebc6c)": {
+      "section": "64",
+      "pdf_page": 10,
+      "printed_page": "10 of 16"
+    },
+    "65 PDF p. 10: 5.2. Quantitative Evaluation Results Comparison of Trained Models (f46f65c5178475ef:p10:65:30d9d6863db0)": {
+      "section": "65",
+      "pdf_page": 10,
+      "printed_page": "10 of 16"
+    },
+    "66 PDF p. 10: 5.2. Quantitative Evaluation Results Comparison of Trained Models (f46f65c5178475ef:p10:66:de2a6e9d58ac)": {
+      "section": "66",
+      "pdf_page": 10,
+      "printed_page": "10 of 16"
+    },
+    "67 PDF p. 10: 5.2. Quantitative Evaluation Results Comparison of Trained Models (f46f65c5178475ef:p10:67:051523527941)": {
+      "section": "67",
+      "pdf_page": 10,
+      "printed_page": "10 of 16"
+    },
+    "68 PDF p. 10: 5.2. Quantitative Evaluation Results Comparison of Trained Models (f46f65c5178475ef:p10:68:d91543d15662)": {
+      "section": "68",
+      "pdf_page": 10,
+      "printed_page": "10 of 16"
+    },
+    "69 PDF p. 10: 5.2. Quantitative Evaluation Results Comparison of Trained Models (f46f65c5178475ef:p10:69:4924c50b7586)": {
+      "section": "69",
+      "pdf_page": 10,
+      "printed_page": "10 of 16"
+    },
+    "70 PDF p. 10: 5.2. Quantitative Evaluation Results Comparison of Trained Models (f46f65c5178475ef:p10:70:8dfe0b053a2e)": {
+      "section": "70",
+      "pdf_page": 10,
+      "printed_page": "10 of 16"
+    },
+    "71 PDF p. 10: 5.2. Quantitative Evaluation Results Comparison of Trained Models (f46f65c5178475ef:p10:71:65ba02e928f4)": {
+      "section": "71",
+      "pdf_page": 10,
+      "printed_page": "10 of 16"
+    },
+    "72 PDF p. 10: 5.2. Quantitative Evaluation Results Comparison of Trained Models (f46f65c5178475ef:p10:72:30d9d6863db0)": {
+      "section": "72",
+      "pdf_page": 10,
+      "printed_page": "10 of 16"
+    },
+    "73 PDF p. 10: 5.2. Quantitative Evaluation Results Comparison of Trained Models (f46f65c5178475ef:p10:73:985c7951514d)": {
+      "section": "73",
+      "pdf_page": 10,
+      "printed_page": "10 of 16"
+    },
+    "74 PDF p. 10: 5.2. Quantitative Evaluation Results Comparison of Trained Models (f46f65c5178475ef:p10:74:48d35b671798)": {
+      "section": "74",
+      "pdf_page": 10,
+      "printed_page": "10 of 16"
+    },
+    "75 PDF p. 10: 5.2. Quantitative Evaluation Results Comparison of Trained Models (f46f65c5178475ef:p10:75:e9e152e04ddc)": {
+      "section": "75",
+      "pdf_page": 10,
+      "printed_page": "10 of 16"
+    },
+    "76 PDF p. 10: 5.2. Quantitative Evaluation Results Comparison of Trained Models (f46f65c5178475ef:p10:76:f5904a548b67)": {
+      "section": "76",
+      "pdf_page": 10,
+      "printed_page": "10 of 16"
+    },
+    "77 PDF p. 10: 5.2. Quantitative Evaluation Results Comparison of Trained Models (f46f65c5178475ef:p10:77:1267042c7a09)": {
+      "section": "77",
+      "pdf_page": 10,
+      "printed_page": "10 of 16"
+    },
+    "78 PDF p. 11: 5.2. Quantitative Evaluation Results Comparison of Trained Models (f46f65c5178475ef:p11:78:dd4ce4bbe7e5)": {
+      "section": "78",
+      "pdf_page": 11,
+      "printed_page": "11 of 16"
+    },
+    "79 PDF p. 11: 5.3. Qualitative Evaluation (f46f65c5178475ef:p11:79:2be266fe7c6a)": {
+      "section": "79",
+      "pdf_page": 11,
+      "printed_page": "11 of 16"
+    },
+    "80 PDF p. 11: 5.3. Qualitative Evaluation (f46f65c5178475ef:p11:80:cdf3b311540f)": {
+      "section": "80",
+      "pdf_page": 11,
+      "printed_page": "11 of 16"
+    },
+    "81 PDF p. 11: 5.3. Qualitative Evaluation (f46f65c5178475ef:p11:81:84e9df0a5f3d)": {
+      "section": "81",
+      "pdf_page": 11,
+      "printed_page": "11 of 16"
+    },
+    "82 PDF p. 11: 5.3. Qualitative Evaluation (f46f65c5178475ef:p11:82:ef1a69d1d770)": {
+      "section": "82",
+      "pdf_page": 11,
+      "printed_page": "11 of 16"
+    },
+    "83 PDF p. 11: 5.3. Qualitative Evaluation (f46f65c5178475ef:p11:83:e45c118289f0)": {
+      "section": "83",
+      "pdf_page": 11,
+      "printed_page": "11 of 16"
+    },
+    "84 PDF p. 11: 5.3. Qualitative Evaluation (f46f65c5178475ef:p11:84:86562b668b96)": {
+      "section": "84",
+      "pdf_page": 11,
+      "printed_page": "11 of 16"
+    },
+    "85 PDF p. 11: 5.4. Limitations and Future Directions (f46f65c5178475ef:p11:85:2bdda8732848)": {
+      "section": "85",
+      "pdf_page": 11,
+      "printed_page": "11 of 16"
+    },
+    "86 PDF p. 11: 5.4.1. Scalability and Automation Challenges (f46f65c5178475ef:p11:86:796d8e753944)": {
+      "section": "86",
+      "pdf_page": 11,
+      "printed_page": "11 of 16"
+    },
+    "87 PDF p. 12: 5.4.2. Comparative Evaluation and Benchmarking (f46f65c5178475ef:p12:87:372c142333c1)": {
+      "section": "87",
+      "pdf_page": 12,
+      "printed_page": "12 of 16"
+    },
+    "88 PDF p. 12: 5.4.3. Model Optimization and Deployment Constraints (f46f65c5178475ef:p12:88:7a1817789cb8)": {
+      "section": "88",
+      "pdf_page": 12,
+      "printed_page": "12 of 16"
+    },
+    "89 PDF p. 12: 5.4.4. Cross-Domain Generalization (f46f65c5178475ef:p12:89:065218486c2f)": {
+      "section": "89",
+      "pdf_page": 12,
+      "printed_page": "12 of 16"
+    },
+    "90 PDF p. 12: 5.5. Evaluation Methodology (f46f65c5178475ef:p12:90:bf7bfa780739)": {
+      "section": "90",
+      "pdf_page": 12,
+      "printed_page": "12 of 16"
+    },
+    "91 PDF p. 12: 5.5. Evaluation Methodology (f46f65c5178475ef:p12:91:368ca5b5fd7f)": {
+      "section": "91",
+      "pdf_page": 12,
+      "printed_page": "12 of 16"
+    },
+    "92 PDF p. 12: 5.5. Evaluation Methodology (f46f65c5178475ef:p12:92:8c09e680cbd5)": {
+      "section": "92",
+      "pdf_page": 12,
+      "printed_page": "12 of 16"
+    },
+    "93 PDF p. 13: 5.5. Evaluation Methodology (f46f65c5178475ef:p13:93:03c6d28bf7d4)": {
+      "section": "93",
+      "pdf_page": 13,
+      "printed_page": "13 of 16"
+    },
+    "94 PDF p. 13: 5.5. Evaluation Methodology (f46f65c5178475ef:p13:94:0c149c885d9a)": {
+      "section": "94",
+      "pdf_page": 13,
+      "printed_page": "13 of 16"
+    },
+    "95 PDF p. 13: 5.5. Evaluation Methodology (f46f65c5178475ef:p13:95:4622fb084807)": {
+      "section": "95",
+      "pdf_page": 13,
+      "printed_page": "13 of 16"
+    },
+    "96 PDF p. 13: 5.5. Evaluation Methodology (f46f65c5178475ef:p13:96:dbb44d568078)": {
+      "section": "96",
+      "pdf_page": 13,
+      "printed_page": "13 of 16"
+    },
+    "97 PDF p. 13: 5.5. Evaluation Methodology (f46f65c5178475ef:p13:97:a566c7e5bdbf)": {
+      "section": "97",
+      "pdf_page": 13,
+      "printed_page": "13 of 16"
+    },
+    "98 PDF p. 13: 5.5. Evaluation Methodology (f46f65c5178475ef:p13:98:2130dedc7f30)": {
+      "section": "98",
+      "pdf_page": 13,
+      "printed_page": "13 of 16"
+    },
+    "99 PDF p. 13: 5.5. Evaluation Methodology (f46f65c5178475ef:p13:99:3084a9c4bc98)": {
+      "section": "99",
+      "pdf_page": 13,
+      "printed_page": "13 of 16"
+    },
+    "100 PDF p. 13: 5.5. Evaluation Methodology (f46f65c5178475ef:p13:100:f3b893d7a67f)": {
+      "section": "100",
+      "pdf_page": 13,
+      "printed_page": "13 of 16"
+    },
+    "101 PDF p. 13: 5.5. Evaluation Methodology (f46f65c5178475ef:p13:101:fd23ba3d939d)": {
+      "section": "101",
+      "pdf_page": 13,
+      "printed_page": "13 of 16"
+    },
+    "102 PDF p. 13: 5.5. Evaluation Methodology (f46f65c5178475ef:p13:102:72974b763452)": {
+      "section": "102",
+      "pdf_page": 13,
+      "printed_page": "13 of 16"
+    },
+    "103 PDF p. 13: 5.5. Evaluation Methodology (f46f65c5178475ef:p13:103:c713f4d534e7)": {
+      "section": "103",
+      "pdf_page": 13,
+      "printed_page": "13 of 16"
+    },
+    "104 PDF p. 13: 6. Discussion (f46f65c5178475ef:p13:104:408cb9470d2d)": {
+      "section": "104",
+      "pdf_page": 13,
+      "printed_page": "13 of 16"
+    },
+    "105 PDF p. 13: 6.1. Analysis of Model Strengths and Limitations Based on Experimental Results (f46f65c5178475ef:p13:105:aa7f9917d3bf)": {
+      "section": "105",
+      "pdf_page": 13,
+      "printed_page": "13 of 16"
+    },
+    "106 PDF p. 14: 6.1. Analysis of Model Strengths and Limitations Based on Experimental Results (f46f65c5178475ef:p14:106:cdb663e44761)": {
+      "section": "106",
+      "pdf_page": 14,
+      "printed_page": "14 of 16"
+    },
+    "107 PDF p. 14: 6.2. Considerations for Military Maintenance Manual Application (f46f65c5178475ef:p14:107:f75a02b3591d)": {
+      "section": "107",
+      "pdf_page": 14,
+      "printed_page": "14 of 16"
+    },
+    "108 PDF p. 14: 1. Security systems based on user authentication, access control, and audit logs are (f46f65c5178475ef:p14:108:6cbd1a912529)": {
+      "section": "108",
+      "pdf_page": 14,
+      "printed_page": "14 of 16"
+    },
+    "109 PDF p. 14: 2. Maintenance manual data structure and metadata consistency conforming to inter- (f46f65c5178475ef:p14:109:5d64993d161b)": {
+      "section": "109",
+      "pdf_page": 14,
+      "printed_page": "14 of 16"
+    },
+    "110 PDF p. 14: 3. Lightweight models or offline mode support capable of operation in unstable network (f46f65c5178475ef:p14:110:b4c969cef9a5)": {
+      "section": "110",
+      "pdf_page": 14,
+      "printed_page": "14 of 16"
+    },
+    "111 PDF p. 14: 6.3. Future Research Directions and Improvement Proposals (f46f65c5178475ef:p14:111:0fd48b1a0ee0)": {
+      "section": "111",
+      "pdf_page": 14,
+      "printed_page": "14 of 16"
+    },
+    "112 PDF p. 14: 6.4. Research Contributions (f46f65c5178475ef:p14:112:2159604bf051)": {
+      "section": "112",
+      "pdf_page": 14,
+      "printed_page": "14 of 16"
+    },
+    "113 PDF p. 14: 7. Conclusions (f46f65c5178475ef:p14:113:e5b1f551e9c4)": {
+      "section": "113",
+      "pdf_page": 14,
+      "printed_page": "14 of 16"
+    },
+    "114 PDF p. 15: 7. Conclusions (f46f65c5178475ef:p15:114:53d50442fa0e)": {
+      "section": "114",
+      "pdf_page": 15,
+      "printed_page": "15 of 16"
+    },
+    "115 PDF p. 15: 7. Conclusions (f46f65c5178475ef:p15:115:0cd9943588d5)": {
+      "section": "115",
+      "pdf_page": 15,
+      "printed_page": "15 of 16"
+    }
+  },
+  "bibliography": {
+    "doi": "10.3390/app15158387",
+    "source_id": "sha256:f46f65c5178475ef92c3cde8dcc5f87d9aceea5cf603b2103e5b8bb15dd1d46b",
+    "title": "LoRA-Tuned Multimodal RAG System for Technical Manual QA: A Case Study on Hyundai Staria",
+    "authors": [
+      "Yerin Nam",
+      "Hansun Choi",
+      "Jonggeun Choi",
+      "Hyukjin Kwon"
+    ],
+    "year": 2025,
+    "publisher": "MDPI",
+    "venue": "Not established",
+    "license": "CC-BY-4.0",
+    "registry_endpoint": "",
+    "verified_at": "2026-12-22T07:22:18.358404+00:00",
+    "acceptance_policy": "local_research",
+    "verification_scope": "Audit core metadata matched to local PDF; license and registry not evaluated"
+  },
+  "modification_notice": "Front matter, reference section and trailing matter, repeated margins and extraction noise removed; whitespace/Unicode normalized; page-bounded chunks. Not technical approval.",
+  "content_type": "local_research_source_text"
+}

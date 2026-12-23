@@ -1,0 +1,82 @@
+[
+  {
+    "doi": "10.3390/s22072479",
+    "sha256": "48f76be26365f9551cb79b343671b0ef737f6c6f9d3ff17b0f2381272d67c555",
+    "slug": "paper_78d0070ce58773998fb7",
+    "source_path": "1/Anomaly Detection with Feature Extraction Based on Machine Learning Using Hydraulic System IoT Sensor Data.pdf",
+    "pages": 24,
+    "chunks": 71,
+    "citation_spans_checked": 1139,
+    "artifact_sha256": {
+      "chunks.jsonl": "04995cb42a8d80cb01e9dbb9fd6ac95105fb26ee1a62b64a02f56e22013d1615",
+      "manifest.json": "629a091ccb08f40a90a2e6c62f7139894f7959edad7cf81804337fc39c530e3d",
+      "pages.jsonl": "3e9a2b9fc17da64494d52037909cb972e1059e01bb5f675e7bae6264df27bf78",
+      "paper_78d0070ce58773998fb7.json": "01c4844267dbc73e9f6366c7e62c657b4a2d7c0338d95f40c171b4eeb48e71f1",
+      "paper_78d0070ce58773998fb7.md": "23fb0964e6899daa4df0905b08d57254466c3c4d8f557789c9be0720a588f4ea"
+    }
+  },
+  {
+    "doi": "10.3390/s21020433",
+    "sha256": "bd8ec29b45622d9ea76ac8f17ea673f3292079943ba514be968609b02938fcde",
+    "slug": "paper_0926ea3d4aa5b0bd6751",
+    "source_path": "1/Sensor and Component Fault Detection and Diagnosis for Hydraulic Machinery Integrating LSTM Autoencoder Detector and Diagnostic Classifiers.pdf",
+    "pages": 22,
+    "chunks": 77,
+    "citation_spans_checked": 1153,
+    "artifact_sha256": {
+      "chunks.jsonl": "b7f24c7edfaa066b37d2a3b3b19ed8b57924c913ca0dbd42db8fa89fe457ec8e",
+      "manifest.json": "62fbfc9b21d91e226dbde70899375b20e9f0dd5eb29d8c37e7e4b7587ccbd79c",
+      "pages.jsonl": "d19f8f81f335c58441d2ff87cd7b1bd45a6d8162a629df7d7b2278eefa2d85d9",
+      "paper_0926ea3d4aa5b0bd6751.json": "6f219ade243c7ee3f915c06e591984767cbd70ad7c55d28be7868a65963d32c3",
+      "paper_0926ea3d4aa5b0bd6751.md": "ff31dc87b7697267c099022ac98126d66f03576feec7ec13399ff97ed3b8e1cf"
+    }
+  },
+  {
+    "doi": "10.3390/s23167152",
+    "sha256": "20229ee8e7cc7a06f089bd85634a68d8a12dec0f5298018af73df100f46639c9",
+    "slug": "paper_e659afc4db7106a2cd06",
+    "source_path": "2/Fault Classification for Cooling System of Hydraulic Machinery Using AI.pdf",
+    "pages": 16,
+    "chunks": 51,
+    "citation_spans_checked": 779,
+    "artifact_sha256": {
+      "chunks.jsonl": "77e8d44009c4cbbf289d23244bac20d439f5af0029a4cf26c7d35b92e4afdca8",
+      "manifest.json": "002b562dd943a1edbdb8cab3228b438eb1df43c1ee6ac5c464bfc3edfe779483",
+      "pages.jsonl": "28e91492e7d6ec17941f9095c981849cc3f9eeca8f6d93a0b9da44c3dbe1f1ae",
+      "paper_e659afc4db7106a2cd06.json": "e230d75bfd215d28f542d54508ab1790c0c550d333a8a1f4609d574e89255caf",
+      "paper_e659afc4db7106a2cd06.md": "048938ba0acc6221e261ce7c7b6512453db9e787546d76b5bae4036531f8844f"
+    }
+  },
+  {
+    "doi": "10.3390/app10175933",
+    "sha256": "42cf6bab313d034db4923d42f192642b7cf36626c688d8f72a2faf24a909f677",
+    "slug": "paper_338562abf52fae5cdca5",
+    "source_path": "2/Real-Time and Robust Hydraulic System Fault Detection via Edge.pdf",
+    "pages": 19,
+    "chunks": 56,
+    "citation_spans_checked": 1025,
+    "artifact_sha256": {
+      "chunks.jsonl": "4d598a9605c27d285faccf8a5df9982f0b21737c48df0da0564931034ec0a603",
+      "manifest.json": "7455eff24a68a6a5d5d6946432522cf0d1d8e39d3920b7775ce4c0111a0d1bba",
+      "pages.jsonl": "2386e1d6edcade8e86bdf094a3daaad412f1aaaac03501ccf0c8a7445fe14eb4",
+      "paper_338562abf52fae5cdca5.json": "5f6ce36956dc43c10174aa88b628d3ff6cd37839e152fbd0bb481b22107369cd",
+      "paper_338562abf52fae5cdca5.md": "6226d56028cd0d76810aafdfc2b408e1665c4e00002f35fa0e09e9ec82fee0d0"
+    }
+  },
+  {
+    "doi": "10.3390/s20113307",
+    "sha256": "e063254c5cdeac31da2f0ea7e23067213d6c7457accfa06d1688a0e8cb50ce4c",
+    "slug": "paper_6480dc9c0af02b7bfabd",
+    "source_path": "2/Sensitivity Analysis of Sensors in a Hydraulic Condition Monitoring System Using CNN Models.pdf",
+    "pages": 19,
+    "chunks": 46,
+    "citation_spans_checked": 669,
+    "artifact_sha256": {
+      "chunks.jsonl": "393573bbe4a0c3f739faf1ecca04d07cc2f93b17fbecbb41ab513a7a32e4d193",
+      "manifest.json": "b2b75d44e2c7024678936bab0f8f403145565637bb28ad4b49a8b571427dd330",
+      "pages.jsonl": "f456db67596b2e40f1fbee234ad9b66e13ee7a5d7bdc4916e08c05ec6c1306bf",
+      "paper_6480dc9c0af02b7bfabd.json": "085f240f511f942f5e28fc43433a35937a16e0cb35c56cfe1518ec6742ef7663",
+      "paper_6480dc9c0af02b7bfabd.md": "b6deab5dc6a6bc3d1fa113a51466432a49c88674ec38c292cf710e347a34e5b6"
+    }
+  }
+]

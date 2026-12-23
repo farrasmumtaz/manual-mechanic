@@ -1,0 +1,2338 @@
+{
+  "slug": "paper_92c3a1e5e9d0831d443f",
+  "title": "A Generative AI-Enhanced Case-Based Reasoning Method for Risk Assessment: Ontology Modeling and Similarity Calculation Framework",
+  "scope": "general",
+  "manufacturer": "Not applicable: scientific research, not manufacturer documentation",
+  "publisher": "MDPI",
+  "source_host": "doi.org (resolver; original download host not established)",
+  "document_number": "10.3390/math13172735",
+  "revision": "Not stated: source identified by DOI or SHA-256",
+  "url": "https://doi.org/10.3390/math13172735",
+  "source_sha256": "91cb9beb362824f85b7940f37c88ecf208c74940bd5826e1b6175cf8e49ced12",
+  "rights_status": "local_research_unverified",
+  "applicability": [],
+  "bibliography": {
+    "doi": "10.3390/math13172735",
+    "source_id": "sha256:91cb9beb362824f85b7940f37c88ecf208c74940bd5826e1b6175cf8e49ced12",
+    "title": "A Generative AI-Enhanced Case-Based Reasoning Method for Risk Assessment: Ontology Modeling and Similarity Calculation Framework",
+    "authors": [
+      "Jiayi Sun",
+      "Liguo Fei"
+    ],
+    "year": 2025,
+    "publisher": "MDPI",
+    "venue": "Not established",
+    "license": "CC-BY-4.0",
+    "registry_endpoint": "",
+    "verified_at": "2026-12-22T07:22:32.410511+00:00",
+    "acceptance_policy": "local_research",
+    "verification_scope": "Audit core metadata matched to local PDF; license and registry not evaluated"
+  },
+  "content_type": "local_research_source_text",
+  "modification_notice": "Front matter, reference section and trailing matter, repeated margins and extraction noise removed; whitespace/Unicode normalized; page-bounded chunks. Not technical approval.",
+  "sections": [
+    {
+      "section": "1",
+      "heading": "PDF p. 1: Abstract (91cb9beb362824f8:p1:1:2bd546da696f)",
+      "pdf_page": 1,
+      "printed_page": "not detected; PDF p. 1",
+      "summary": "Abstract Traditional Case-Based Reasoning (CBR) methods face significant methodological chal- lenges, including limited information resources in case databases, methodologically inad- equate similarity calculation approaches, and a lack of standardized case revision mech- anisms. These limitations lead to suboptimal case matching and insufficient solution adaptation, highlighting critical gaps in the development of CBR methodologies. This paper proposes a novel CBR framework enhanced by generative AI, aiming to improve and innovate existing methods in three key stages of traditional CBR, thereby enhancing the accuracy of retrieval and the scientific nature of corrections. First, we develop an ontology model for comprehensive case representation, systematically capturing scenario characteristics, risk typologies, and strategy frameworks through structured knowledge representation. Second, we introduce an advanced similarity calculation method grounded in triangle theory, incorporating three computational dimensions: attribute similarity mea- surement, requirement similarity assessment, and capability similarity evaluation. This multi-dimensional approach provides more accurate and robust similarity quantification compared to existing methods. Third, we design a generative AI-based case revision mech- anism that systematically adjusts solution strategies based on case differences, considering"
+    },
+    {
+      "section": "2",
+      "heading": "PDF p. 1: Abstract (91cb9beb362824f8:p1:2:4a6e08f78ec3)",
+      "pdf_page": 1,
+      "printed_page": "not detected; PDF p. 1",
+      "summary": "interdependence relationships and mutual influence patterns among risk factors to generate optimized solutions. The methodological framework addresses fundamental limitations in existing CBR approaches through systematic improvements in case representation, similar- ity computation, and solution adaptation processes. Experimental validation using actual case data demonstrates the effectiveness and scientific validity of the proposed methodolog- ical framework, with applications in risk assessment and emergency response scenarios. The results show significant improvements in case-matching accuracy and solution quality compared to traditional CBR approaches. This method provides a robust methodological foundation for CBR-based decision-making systems and offers practical value for risk management applications. Keywords: similarity calculation framework; case-based reasoning; generative artificial intelligence; risk assessment MSC: 68T20; 90B50 Mathematics 2025, 13, 2735 https://doi.org/10.3390/math13172735"
+    },
+    {
+      "section": "3",
+      "heading": "PDF p. 2: 1. Introduction (91cb9beb362824f8:p2:3:d10041320eba)",
+      "pdf_page": 2,
+      "printed_page": "2 of 27",
+      "summary": "1. Introduction Case-based reasoning (CBR) is a problem-solving method that primarily addresses new problems by retrieving, matching, and adapting historical cases, giving it a unique advantage in complex, dynamic, or knowledge-incomplete domains [1]. Unlike traditional rule-based or model-based reasoning methods, CBR emphasizes extracting knowledge from historical cases and using analogical reasoning to address new situations, offering greater adaptability and interpretability [2]. Given its reasoning characteristics, it is clear that the accuracy of the three stages—case retrieval, case matching, and historical case adaptation—directly impacts the effectiveness of solving new problems. With the rapid development of artificial intelligence and big data technologies, combined with its inherent reasoning advantages, CBR demonstrates significant application potential across various fields [3,4]. However, in practical applications, it still encounters numerous challenges, including the efficiency of case representation and retrieval, the dynamic updating of case repositories, the accuracy of similarity measurements, and the feasibility of cross-domain case transferability. Therefore, determining how to further enhance the intelligence level of CBR, efficiently retrieve massive cases, improve cross-domain transfer capabilities, and enhance adaptability in dynamic environments remain key challenges in current research."
+    },
+    {
+      "section": "4",
+      "heading": "PDF p. 2: 1. Introduction (91cb9beb362824f8:p2:4:ef8b1739e7b3)",
+      "pdf_page": 2,
+      "printed_page": "2 of 27",
+      "summary": "Currently, in order to improve the reasoning performance of CBR, scholars in various countries have made relevant improvements to address the limitations of traditional CBR based on the 4R model proposed by Aamodt and Plaza, which includes case retrieval, reuse, revision, and retention [ 1]. In the case representation stage, in order to solve the problems of inconsistent data types and some missing data, scholars in various countries have proposed relevant methods. The case representation method based on knowledge graph can greatly improve the flexibility of case knowledge extraction, management and retrieval [5]. In the field of cascading disaster risk, a cascading disaster risk ontology system constructed by concepts and relationships has been proposed for application [6]. In the case retrieval matching stage, researchers have proposed different levels of similarity calculation between historical and target cases. The introduction of the combined method of Random Forest algorithm and Bayesian optimization can realize the adaptive retrieval of similarity cases [7]. Moreover, the quotient space granularity is introduced into the attribute-based similarity computation, and the case retrieval algorithm based on the theory of granularity synthesis is proposed [ 8]. In the final stage of case reuse revision, a new differential evolutionary algorithm is used to revise and improve the adaptability of historical cases [9]."
+    },
+    {
+      "section": "5",
+      "heading": "PDF p. 2: 1. Introduction (91cb9beb362824f8:p2:5:9b5998f8048c)",
+      "pdf_page": 2,
+      "printed_page": "2 of 27",
+      "summary": "In addition to this, a new approach to case adaptation can be proposed by combining multi-objective genetic algorithms with grey relational analysis called the Grey Relational Analysis-Multi-Objective Genetic Algorithms Approach (GRAMOGA) [10]. Although all of the above studies have optimized and improved the traditional CBR method to a certain extent, there is still room for improvement. For example, in the case representation phase, existing methods (such as knowledge graphs and ontology systems) have improved the flexibility of case representation, but they still face challenges in the integrated representation of multi-source heterogeneous data. Additionally, current case representation methods are mostly based on static data and struggle to adapt to dynamic environments. In the case retrieval and matching phase, existing methods (such as Bayesian optimization random forests and commercial space granularity calculations) may still lack precision in similarity measurement for complex high-dimensional data, especially in non- linear relationship data. In the case reuse and revision phase, methods such as differential evolution algorithms and GRAMOGA have improved case adaptability, but the adjustment process still relies on manual rules or fixed strategies, lacking autonomous optimization capabilities. Finally, in terms of case repository maintenance and updates, there is limited research on maintenance mechanisms such as incremental learning, noise filtering, and"
+    },
+    {
+      "section": "6",
+      "heading": "PDF p. 3: 1. Introduction (91cb9beb362824f8:p3:6:2d4a00d4204b)",
+      "pdf_page": 3,
+      "printed_page": "3 of 27",
+      "summary": "redundant case deletion for case repositories. Future improvements in these areas are expected to further enhance CBR’s reasoning capabilities. Based on related research, the purpose of this paper is to propose a case reasoning framework enhanced by generative AI. Overall, there are three innovative aspects of this framework. The first aspect concerns case representation. According to relevant studies [11], an ontology model is chosen to represent various types of risk, and the model is easy to share and integrate [12]. In addition, in the process of data representation, this paper combines the Dempter–Shafer (D-S) evidence theory with the framing theory to obtain a more accurate description of the case in order to minimize the interference of incomplete information [12]. The second aspect is related to case retrieval. Following [13], this paper proposes to use the DEMATEL method to determine the interdependent influence relationship among risks (or multiple risks). Their interdependence will make the risk response program more scientific and effective. The third aspect is case reuse and correction. In this paper, a case reuse method based on generative AI is proposed to generate practical response strategy plans using historical cases as references. In addition, a case study is conducted at the end to test the feasibility and effectiveness of the proposed method. The stability of urban critical infrastructure is of vital importance to urban develop-"
+    },
+    {
+      "section": "7",
+      "heading": "PDF p. 3: 1. Introduction (91cb9beb362824f8:p3:7:516abdf29e1b)",
+      "pdf_page": 3,
+      "printed_page": "3 of 27",
+      "summary": "ment [12]. With the continuous advancement of Internet technology, human daily life and the normal operation of society are becoming increasingly reliant on a continuous and stable power network [14]. However, in the face of sudden natural disasters, if risk manage- ment is poor or responses are not timely [15,16], it may cause more severe damage to the power network system. Through the improvement of the research method in this study, to a certain extent, it can provide important references for relevant departments to formulate emergency decisions for the power network under the background of typhoon disasters. The rest of the paper is organized as follows. In Section 2, firstly, the CBR methods and generative AI currently used in the field of risk assessment are introduced. Then, the relevant theories and models involved in this paper are explained. In Section 3, firstly, the identification of key power risk factors based on D-S evidence theory is expounded, and then the ontology model is used to represent the risk cases. Secondly, a three-dimensional case retrieval method based on the public safety triangle theory is proposed. Finally, a case correction and reuse method based on generative AI is presented. In order to better illustrate the practicality of the method, Section 4 shows a case study of typhoon Capricorn. Section 5 concludes by summarizing the main contributions of the paper and suggestions for future work."
+    },
+    {
+      "section": "8",
+      "heading": "PDF p. 3: 2. Literature Review and Theoretical Foundation (91cb9beb362824f8:p3:8:16811528987a)",
+      "pdf_page": 3,
+      "printed_page": "3 of 27",
+      "summary": "2. Literature Review and Theoretical Foundation"
+    },
+    {
+      "section": "9",
+      "heading": "PDF p. 3: 2.1. Literature Review (91cb9beb362824f8:p3:9:b5cb18a66a8c)",
+      "pdf_page": 3,
+      "printed_page": "3 of 27",
+      "summary": "2.1. Literature Review"
+    },
+    {
+      "section": "10",
+      "heading": "PDF p. 3: 2.1.1. Risk Assessment Based on CBR (91cb9beb362824f8:p3:10:7c6cae7a7b17)",
+      "pdf_page": 3,
+      "printed_page": "3 of 27",
+      "summary": "2.1.1. Risk Assessment Based on CBR CBR is a method of solving a current problem by examining previous solutions to similar problems [2]. It is also an important problem-solving and learning method in the field of artificial intelligence because of the cognitive assumption that similar problems have similar solutions [ 17]. In addition, CBR is able to mimic the way humans think about problems and continuously accumulate past successes through self-learning, so its coverage gradually expands as the system is used [3,18]. Currently, CBR methods are widely used to support emergency decision-makers in making their decisions [ 3]. In the field of electric power safety, a study combines CBR with ontology to construct an emergency decision-making method for electric power personnel accidents. The method utilizes ontology to enhance the structured representation of case knowledge, which improves the matching efficiency and decision reliability of historical accident cases. Similarly, in renewable energy projects, the fusion of CBR and fuzzy logic is used in a wind farm risk"
+    },
+    {
+      "section": "11",
+      "heading": "PDF p. 4: 2.1.1. Risk Assessment Based on CBR (91cb9beb362824f8:p4:11:e23939bdcf24)",
+      "pdf_page": 4,
+      "printed_page": "4 of 27",
+      "summary": "identification framework, which improves the adaptability of risk prediction by handling uncertain risk factors through fuzzy reasoning [19]. In addition, in the field of hydropower operation and maintenance, the integration of CBR and knowledge graph is applied to assist decision-making for hydropower plant faults. The knowledge graph enhances the semantic association of fault cases, enabling the system to recommend solutions more intelligently [5]. In the field of grid operation accident handling, a CBR-based case analysis system has been developed to optimize the accident handling process and improve the emergency response speed through historical case matching and adaptive learning [20]. Although the CBR method is widely used in the field of electric power network, it is not difficult to find that the existing risk assessment has limitations through the above examples, which are still dominated by the traditional CBR process, whether the construction of the case base is perfect, whether the similarity calculation between the target case and the historical case is reasonable, and whether the case correction link is scientific. In this paper, we improve this research deficiency by proposing a new CBR method, which combines CBR with generative AI, to conduct research on the risk assessment of urban infrastructure-electricity networks and emergency response strategies in the context of typhoon disasters."
+    },
+    {
+      "section": "12",
+      "heading": "PDF p. 4: 2.1.2. Risk Assessment Based on Generative AI (91cb9beb362824f8:p4:12:9ba163741d99)",
+      "pdf_page": 4,
+      "printed_page": "4 of 27",
+      "summary": "2.1.2. Risk Assessment Based on Generative AI Artificial intelligence (AI) is widely recognized as a key driver of technological change in the Fourth Industrial Revolution [ 21]. In recent years, generative AI, as an emerging branch of AI, has received widespread attention due to its great potential for content creation [22]. Unlike traditional AI, generative AI models, such as ChatGPT, are machine learning models that utilize complex algorithms, models, and rules to generate new data that is similar to, but not identical to, the original data by learning a large amount of data [23]. Currently , this technology is widely used and has revolutionized various fields[24–26]. Generative AI has also been applied in the field of risk assessment studied in this paper. In biosafety risk assessment, a study has explored the application of AI in synthetic biology to help risk management professionals systematically assess the potential biosafety impacts of synthetic biotechnology through machine learning and big data analytics, so as to develop more scientific prevention and control strategies [27]. In the field of occupational health and safety, AI-driven risk assessment systems have been developed to monitor the working postures of practitioners in high-risk industries. For example, an intelligent system based on the Rapid Entire Body Assessment standard is able to analyze the working postures of welders in real time, identify potential risks of musculoskeletal injuries, and"
+    },
+    {
+      "section": "13",
+      "heading": "PDF p. 4: 2.1.2. Risk Assessment Based on Generative AI (91cb9beb362824f8:p4:13:31fe89a4d008)",
+      "pdf_page": 4,
+      "printed_page": "4 of 27",
+      "summary": "issue timely warnings to reduce the incidence of occupational injuries [ 28]. In chemical risk assessment, AI technology has been introduced to optimize traditional assessment methods, improve the accuracy of predictions of toxicity and the environmental impacts of chemical substances through data modeling and pattern recognition, and provide support for chemical safety management and policy formulation [ 29]. In addition, a systematic review of three mainstream risk assessment methods integrating AI between 2010 and 2022 has been conducted in the literature, analyzing the advantages of these methods in terms of accuracy, efficiency, and adaptability, while also pointing out their limitations in terms of data dependency, model interpretability, and generalization ability [30]. Based on the above research, it is found that the application of generative AI in risk assessment is mostly limited to the fields of biology, chemistry, medicine, etc., and has not been involved in the field of natural risk disaster. In addition, generative AI is mostly combined with emerging technologies, such as big data, cloud modeling and other methods, and less with traditional CBR methods, so this paper proposes to introduce generative AI"
+    },
+    {
+      "section": "14",
+      "heading": "PDF p. 5: 2.1.2. Risk Assessment Based on Generative AI (91cb9beb362824f8:p5:14:0d79e669266b)",
+      "pdf_page": 5,
+      "printed_page": "5 of 27",
+      "summary": "into the CBR link to solve the natural disaster risk problem, which largely makes up for the shortcomings in this field."
+    },
+    {
+      "section": "15",
+      "heading": "PDF p. 5: 2.2. Theoretical Foundation (91cb9beb362824f8:p5:15:e5e7dc45446e)",
+      "pdf_page": 5,
+      "printed_page": "5 of 27",
+      "summary": "2.2. Theoretical Foundation"
+    },
+    {
+      "section": "16",
+      "heading": "PDF p. 5: 2.2.1. D-S Evidence Theory (91cb9beb362824f8:p5:16:09469a99c10e)",
+      "pdf_page": 5,
+      "printed_page": "5 of 27",
+      "summary": "2.2.1. D-S Evidence Theory There is a large amount of multi-source and incomplete information in the real world, and the diversity of information as well as the lack of information can have an impact on the decision-maker’s decision [31]. To effectively alleviate the impact of uncertain infor- mation on the decision-making process of decision-makers, many scholars have proposed various solutions. The pairwise comparisons methods can quantify the relative importance, preferences, or attribute differences of objects by comparing them in pairs. The core aim is to break down the complex multi-object comparison into a series of simple binary compar- isons. It can be applied to the determination of weights in multi-criteria decision-making, the ranking and optimization of schemes or objects, as well as the quantitative expression of subjective preferences [32]. The proposal of fuzzy sets breaks through the binary logic of “either-or” in traditional sets, allowing elements to belong to a certain set with partial membership degrees (values between 0 and 1), and enabling the quantitative expression of fuzzy concepts [33]. The D-S evidence theory, first proposed by Dempster in 1967 [34], and further developed by Shafer into an imprecise reasoning theory [35], can be used to handle uncertain information without the need to determine the prior probability and conditional probability of the factors influencing decisions in advance [36]. By comparing"
+    },
+    {
+      "section": "17",
+      "heading": "PDF p. 5: 2.2.1. D-S Evidence Theory (91cb9beb362824f8:p5:17:17350eb59acd)",
+      "pdf_page": 5,
+      "printed_page": "5 of 27",
+      "summary": "various methods and in combination with the research questions, we ultimately chose to use D-S evidence theory to handle the problem of information uncertainty. The following are the basic concepts of D-S evidence theory and the associated algorithms."
+    },
+    {
+      "section": "18",
+      "heading": "PDF p. 5: 2.2.1. D-S Evidence Theory (91cb9beb362824f8:p5:18:8940aaf7e81e)",
+      "pdf_page": 5,
+      "printed_page": "5 of 27",
+      "summary": "Definition 1 (Frame of Discernment) . In D-S evidence theory, a discernment frame ( Θ ="
+    },
+    {
+      "section": "19",
+      "heading": "PDF p. 5: 2.2.1. D-S Evidence Theory (91cb9beb362824f8:p5:19:600d604fc8ee)",
+      "pdf_page": 5,
+      "printed_page": "5 of 27",
+      "summary": "{θ1,θ2,· · ·, θN}) is an exhaustive set of all possible values of a variable, and the elements in the"
+    },
+    {
+      "section": "20",
+      "heading": "PDF p. 5: 2.2.1. D-S Evidence Theory (91cb9beb362824f8:p5:20:f82d273fa785)",
+      "pdf_page": 5,
+      "printed_page": "5 of 27",
+      "summary": "discernment frame are mutually exclusive. Let the number of elements in the discernment frame be N, then its power set contains 2N elements, with each element of the set corresponding to a subset of the cases about which the variable takes values. The set of all propositions constituted by the power set is"
+    },
+    {
+      "section": "21",
+      "heading": "PDF p. 5: 2.2.1. D-S Evidence Theory (91cb9beb362824f8:p5:21:11c8e62d084a)",
+      "pdf_page": 5,
+      "printed_page": "5 of 27",
+      "summary": "2θ = {∅, {θ1}, {θ2}, ...,{θN}, {θ1, θ2}, {θ1, θ3}, ...,Θ} (1)"
+    },
+    {
+      "section": "22",
+      "heading": "PDF p. 5: 2.2.1. D-S Evidence Theory (91cb9beb362824f8:p5:22:0901f54e4dca)",
+      "pdf_page": 5,
+      "printed_page": "5 of 27",
+      "summary": "Definition 2 (Basic Probability Assignment (BPA)). For any subset A belonging to 2θ, the"
+    },
+    {
+      "section": "23",
+      "heading": "PDF p. 5: 2.2.1. D-S Evidence Theory (91cb9beb362824f8:p5:23:db658bbf2984)",
+      "pdf_page": 5,
+      "printed_page": "5 of 27",
+      "summary": "function m is a mapping 2θ → [0, 1] and satisfies"
+    },
+    {
+      "section": "24",
+      "heading": "PDF p. 5: 2.2.1. D-S Evidence Theory (91cb9beb362824f8:p5:24:2f3912a1f650)",
+      "pdf_page": 5,
+      "printed_page": "5 of 27",
+      "summary": "m(φ) =0, ∑"
+    },
+    {
+      "section": "25",
+      "heading": "PDF p. 5: 2.2.1. D-S Evidence Theory (91cb9beb362824f8:p5:25:2b09d26d2f7a)",
+      "pdf_page": 5,
+      "printed_page": "5 of 27",
+      "summary": "A⊆2θ"
+    },
+    {
+      "section": "26",
+      "heading": "PDF p. 5: 2.2.1. D-S Evidence Theory (91cb9beb362824f8:p5:26:b6b46a10fa8c)",
+      "pdf_page": 5,
+      "printed_page": "5 of 27",
+      "summary": "m(A) =1 (2)"
+    },
+    {
+      "section": "27",
+      "heading": "PDF p. 5: 2.2.1. D-S Evidence Theory (91cb9beb362824f8:p5:27:19eb68e082e0)",
+      "pdf_page": 5,
+      "printed_page": "5 of 27",
+      "summary": "The function m is said to be the basic probability assignment function BP A on2θ, also known as"
+    },
+    {
+      "section": "28",
+      "heading": "PDF p. 5: 2.2.1. D-S Evidence Theory (91cb9beb362824f8:p5:28:b7d6e44de7ed)",
+      "pdf_page": 5,
+      "printed_page": "5 of 27",
+      "summary": "mass function or evidence, and m(A) is said to be the basic probability assignment of proposition A, which characterizes the degree of support of the evidence for proposition A. If m(A) > 0, then proposition A is said to be a focal element of evidence m, and all the focal elements in evidence m constitute the core of the evidence. Definition 3 (Fusion Rule of Dempster). Suppose m1, m2, . . ., mn are the n evidences on the"
+    },
+    {
+      "section": "29",
+      "heading": "PDF p. 5: 2.2.1. D-S Evidence Theory (91cb9beb362824f8:p5:29:ed62679d20b2)",
+      "pdf_page": 5,
+      "printed_page": "5 of 27",
+      "summary": "discernment frame θ. According to Dempster’s definition, the fusion result of n evidences m = m1"
+    },
+    {
+      "section": "30",
+      "heading": "PDF p. 5: 2.2.1. D-S Evidence Theory (91cb9beb362824f8:p5:30:8a6a7ff7c84e)",
+      "pdf_page": 5,
+      "printed_page": "5 of 27",
+      "summary": "⊕ m2 ⊕ . . . ⊕ mn is denoted as"
+    },
+    {
+      "section": "31",
+      "heading": "PDF p. 6: 2.2.1. D-S Evidence Theory (91cb9beb362824f8:p6:31:fc0debd35ad4)",
+      "pdf_page": 6,
+      "printed_page": "6 of 27",
+      "summary": "  "
+    },
+    {
+      "section": "32",
+      "heading": "PDF p. 6: 2.2.1. D-S Evidence Theory (91cb9beb362824f8:p6:32:69ba70af7a7a)",
+      "pdf_page": 6,
+      "printed_page": "6 of 27",
+      "summary": "m(∅) =0"
+    },
+    {
+      "section": "33",
+      "heading": "PDF p. 6: 2.2.1. D-S Evidence Theory (91cb9beb362824f8:p6:33:412b2aa9f3b2)",
+      "pdf_page": 6,
+      "printed_page": "6 of 27",
+      "summary": "m(A) = (1 − K)−1 ∑"
+    },
+    {
+      "section": "34",
+      "heading": "PDF p. 6: 2.2.1. D-S Evidence Theory (91cb9beb362824f8:p6:34:60fb8cc5ecb3)",
+      "pdf_page": 6,
+      "printed_page": "6 of 27",
+      "summary": "∩Aj=A"
+    },
+    {
+      "section": "35",
+      "heading": "PDF p. 6: 2.2.1. D-S Evidence Theory (91cb9beb362824f8:p6:35:1b16b1df538b)",
+      "pdf_page": 6,
+      "printed_page": "6 of 27",
+      "summary": "n"
+    },
+    {
+      "section": "36",
+      "heading": "PDF p. 6: 2.2.1. D-S Evidence Theory (91cb9beb362824f8:p6:36:085d27956fab)",
+      "pdf_page": 6,
+      "printed_page": "6 of 27",
+      "summary": "∏"
+    },
+    {
+      "section": "37",
+      "heading": "PDF p. 6: 2.2.1. D-S Evidence Theory (91cb9beb362824f8:p6:37:3762bf925b6f)",
+      "pdf_page": 6,
+      "printed_page": "6 of 27",
+      "summary": "i=1"
+    },
+    {
+      "section": "38",
+      "heading": "PDF p. 6: 2.2.1. D-S Evidence Theory (91cb9beb362824f8:p6:38:efef066c4af2)",
+      "pdf_page": 6,
+      "printed_page": "6 of 27",
+      "summary": "mi(Aj) (3) where K can be used to denote the conflict between n pieces of evidence satisfying K < 1 , defined as follows:"
+    },
+    {
+      "section": "39",
+      "heading": "PDF p. 6: 2.2.1. D-S Evidence Theory (91cb9beb362824f8:p6:39:f764fc2597f1)",
+      "pdf_page": 6,
+      "printed_page": "6 of 27",
+      "summary": "K = ∑"
+    },
+    {
+      "section": "40",
+      "heading": "PDF p. 6: 2.2.1. D-S Evidence Theory (91cb9beb362824f8:p6:40:54ff055462d8)",
+      "pdf_page": 6,
+      "printed_page": "6 of 27",
+      "summary": "∩Aj=∅"
+    },
+    {
+      "section": "41",
+      "heading": "PDF p. 6: 2.2.1. D-S Evidence Theory (91cb9beb362824f8:p6:41:1b16b1df538b)",
+      "pdf_page": 6,
+      "printed_page": "6 of 27",
+      "summary": "n"
+    },
+    {
+      "section": "42",
+      "heading": "PDF p. 6: 2.2.1. D-S Evidence Theory (91cb9beb362824f8:p6:42:085d27956fab)",
+      "pdf_page": 6,
+      "printed_page": "6 of 27",
+      "summary": "∏"
+    },
+    {
+      "section": "43",
+      "heading": "PDF p. 6: 2.2.1. D-S Evidence Theory (91cb9beb362824f8:p6:43:3762bf925b6f)",
+      "pdf_page": 6,
+      "printed_page": "6 of 27",
+      "summary": "i=1"
+    },
+    {
+      "section": "44",
+      "heading": "PDF p. 6: 2.2.1. D-S Evidence Theory (91cb9beb362824f8:p6:44:b95e08741de2)",
+      "pdf_page": 6,
+      "printed_page": "6 of 27",
+      "summary": "mi(Aj) (4)"
+    },
+    {
+      "section": "45",
+      "heading": "PDF p. 6: 2.2.2. The Public Safety Triangle Theory (91cb9beb362824f8:p6:45:82109fd7c145)",
+      "pdf_page": 6,
+      "printed_page": "6 of 27",
+      "summary": "2.2.2. The Public Safety Triangle Theory The public safety triangle theory was first proposed in 1986, and is a consensus-based theory in the discipline of public safety. The theory covers the three aspects of accident risk, triggering and prevention [37], corresponding to the three sides of the triangle, contingency, acceptor, and emergency management, which constitute a closed-loop framework of the triangle, and an analytical model linking the three sides of the nodes with the elements of"
+    },
+    {
+      "section": "46",
+      "heading": "PDF p. 6: 2.2.2. The Public Safety Triangle Theory (91cb9beb362824f8:p6:46:a7d04644bead)",
+      "pdf_page": 6,
+      "printed_page": "6 of 27",
+      "summary": "material, energy, and messages as disaster elements [38], as shown in Figure 1, which reveals"
+    },
+    {
+      "section": "47",
+      "heading": "PDF p. 6: 2.2.2. The Public Safety Triangle Theory (91cb9beb362824f8:p6:47:68e16ec68bcf)",
+      "pdf_page": 6,
+      "printed_page": "6 of 27",
+      "summary": "the basic elements of the science of public safety, and provides a holistic consideration of the decision-making of public safety [37]."
+    },
+    {
+      "section": "48",
+      "heading": "PDF p. 6: 2.2.2. The Public Safety Triangle Theory (91cb9beb362824f8:p6:48:acf84bb82af7)",
+      "pdf_page": 6,
+      "printed_page": "6 of 27",
+      "summary": "Figure 1. The model of public safety triangle theory."
+    },
+    {
+      "section": "49",
+      "heading": "PDF p. 6: 2.2.2. The Public Safety Triangle Theory (91cb9beb362824f8:p6:49:bf7ae0e2a00f)",
+      "pdf_page": 6,
+      "printed_page": "6 of 27",
+      "summary": "According to the public safety triangle theory, contingencies are events triggered by the elements of disasters, and when the elements of disasters break through the critical value, the destructive effect will be exerted on the acceptors, resulting in negative effects [ 39]. Contingencies mainly include natural disasters, accidents and disasters, public health and social security, and their impacts are mainly reflected in the damage of urban infrastructure, ecological environment damage, resource shortage, etc., thus posing impacts and threats to economic construction, public interests and normal life. Among them, the actions that lead to the occurrence and generation of contingen- cies are called “disaster elements”, which specifically include material, energy and mes- sages [40]. Acceptor refers to the time of occurrence of contingencies, people, things or systems and other objects subject to the role of contingencies, with ontological damage and functional damage, respectively, manifested in the vulnerability and robustness of accep- tors [41]. Emergency management refers to the process of taking countermeasures [ 38], divided into four main aspects: prevention and preparation, monitoring and early warning,"
+    },
+    {
+      "section": "50",
+      "heading": "PDF p. 7: 2.2.2. The Public Safety Triangle Theory (91cb9beb362824f8:p7:50:746cb26afbc3)",
+      "pdf_page": 7,
+      "printed_page": "7 of 27",
+      "summary": "disposal and rescue, recovery and reconstruction, corresponding to the crisis life cycle theory first proposed by Fink in the book Crisis Management: Planning for the Inevitable in"
+    },
+    {
+      "section": "51",
+      "heading": "PDF p. 7: 1986. The entire emergency management process plays a role in effectively preventing (91cb9beb362824f8:p7:51:d9336195422d)",
+      "pdf_page": 7,
+      "printed_page": "7 of 27",
+      "summary": "1986. The entire emergency management process plays a role in effectively preventing emergencies and their catastrophic consequences from harming the public [41]. To sum up, there is a close relationship within the public safety triangle theory, and the three sides connected at the beginning and end show that the three elements are constrained by each other, and when one of the elements changes, the other two elements will automatically adjust to maintain a constant equilibrium relationship among the three elements, so as to realize the security of the whole system."
+    },
+    {
+      "section": "52",
+      "heading": "PDF p. 7: 3. Methodology (91cb9beb362824f8:p7:52:34e5d855db05)",
+      "pdf_page": 7,
+      "printed_page": "7 of 27",
+      "summary": "3. Methodology Based on traditional CBR, this section applies D-S evidence theory, the public safety triangle theory, and new generative AI technologies to each key link of CBR to enhance the"
+    },
+    {
+      "section": "53",
+      "heading": "PDF p. 7: 3. Methodology (91cb9beb362824f8:p7:53:ee3e656c3fbf)",
+      "pdf_page": 7,
+      "printed_page": "7 of 27",
+      "summary": "accuracy of CBR. The following Figure 2 is the method flowchart of this article."
+    },
+    {
+      "section": "54",
+      "heading": "PDF p. 7: 3. Methodology (91cb9beb362824f8:p7:54:8c452335385d)",
+      "pdf_page": 7,
+      "printed_page": "7 of 27",
+      "summary": "Figure 2. Research framework of network risk response based on generative AI-enhanced CBR."
+    },
+    {
+      "section": "55",
+      "heading": "PDF p. 7: 3.1. Case Representation Supported by D-S Evidence Theory (91cb9beb362824f8:p7:55:998a9e2a10ec)",
+      "pdf_page": 7,
+      "printed_page": "7 of 27",
+      "summary": "3.1. Case Representation Supported by D-S Evidence Theory Before the case representation, identifying key risk factors and determining their direct relationships is essential to ensuring the accuracy, relevance, and effectiveness of subse- quent case representation. This step serves as the foundation of the entire CBR framework. Its core objective is to extract key information from complex risk scenarios, providing clear information for subsequent ontology modeling and case correction, and ultimately enhancing the scientificity and effectiveness of the entire risk response framework. To achieve this, we first collect relevant risk records from official channels. Secondly, the expert group is invited to identify the main risks using evidence-based BWM methods"
+    },
+    {
+      "section": "56",
+      "heading": "PDF p. 8: 3.1. Case Representation Supported by D-S Evidence Theory (91cb9beb362824f8:p8:56:3d943adb9f54)",
+      "pdf_page": 8,
+      "printed_page": "8 of 27",
+      "summary": "based on the data collected. After that, the secondary risks are screened out and then the expert panelists determine the direct impact relationship among the primary risks based on the DEMATEL evidence method. Finally, based on the results of the above analysis, an ontology model is utilized to represent the power network risk case."
+    },
+    {
+      "section": "57",
+      "heading": "PDF p. 8: 3.1.1. Evidence-Based BWM Primary Risk Determination (91cb9beb362824f8:p8:57:e2971725c90a)",
+      "pdf_page": 8,
+      "printed_page": "8 of 27",
+      "summary": "3.1.1. Evidence-Based BWM Primary Risk Determination In this study, several types of power network risks that often occur in the context of typhoon disasters are summarized by reviewing a large amount of literature. Subsequently, the above risks are ranked in order of importance through expert assessment, and finally the major power network risks that have the greatest impact on various sectors are identified, as follows. Step 1: Determine the best and worst risk First, m experts from the field of risk management were invited to rate this question- naire. Each expert’s choice of maximum risk and minimum risk is collected through the"
+    },
+    {
+      "section": "58",
+      "heading": "PDF p. 8: 3.1.1. Evidence-Based BWM Primary Risk Determination (91cb9beb362824f8:p8:58:0a70624114fd)",
+      "pdf_page": 8,
+      "printed_page": "8 of 27",
+      "summary": "evidence BWM expert questionnaire. Let all risks be { r1,r2, r3, r4, r5, . . .}, respectively,"
+    },
+    {
+      "section": "59",
+      "heading": "PDF p. 8: 3.1.1. Evidence-Based BWM Primary Risk Determination (91cb9beb362824f8:p8:59:816ecee30610)",
+      "pdf_page": 8,
+      "printed_page": "8 of 27",
+      "summary": "the experts are scored using the evidential linguistic term set proposed by Fei et al. [ 42]."
+    },
+    {
+      "section": "60",
+      "heading": "PDF p. 8: 3.1.1. Evidence-Based BWM Primary Risk Determination (91cb9beb362824f8:p8:60:f3fb31a1edbd)",
+      "pdf_page": 8,
+      "printed_page": "8 of 27",
+      "summary": "In this scoring approach, the identification framework is first defined as S = {S1, . . ., S5},"
+    },
+    {
+      "section": "61",
+      "heading": "PDF p. 8: 3.1.1. Evidence-Based BWM Primary Risk Determination (91cb9beb362824f8:p8:61:e632b499f639)",
+      "pdf_page": 8,
+      "printed_page": "8 of 27",
+      "summary": "whose specific linguistic terms and meanings are shown in Table 1. The expert indicates the"
+    },
+    {
+      "section": "62",
+      "heading": "PDF p. 8: 3.1.1. Evidence-Based BWM Primary Risk Determination (91cb9beb362824f8:p8:62:9f7ca394eb5f)",
+      "pdf_page": 8,
+      "printed_page": "8 of 27",
+      "summary": "impact importance of each factor by a value between 0 and 1, and assigns corresponding confidence levels to these values, and the sum of all the confidence levels is 1. This scoring approach is different from the traditional 1–5 scoring system, and can deal with the problem of uncertainty and the cognitive ambiguity of the expert’s information more effectively. By comparing two by two, the maximum and minimum risks among all risks are determined, which are denoted as maximum risk Br and minimum risk Wr, respectively."
+    },
+    {
+      "section": "63",
+      "heading": "PDF p. 8: 3.1.1. Evidence-Based BWM Primary Risk Determination (91cb9beb362824f8:p8:63:5ada66827d5c)",
+      "pdf_page": 8,
+      "printed_page": "8 of 27",
+      "summary": "Table 1. Linguistic terms and meanings."
+    },
+    {
+      "section": "64",
+      "heading": "PDF p. 8: 3.1.1. Evidence-Based BWM Primary Risk Determination (91cb9beb362824f8:p8:64:601947a472c5)",
+      "pdf_page": 8,
+      "printed_page": "8 of 27",
+      "summary": "Linguistic Terms Meanings S1 Equal importance S2 Between S1 and S3 S3 The former is more important than the latter S4 Between S3 and S5 S5 The former is decisively more important than the latter Step 2: Compare the highest risk with all the other risks On the basis of the determined maximum risk in Step 1, the experts score the com- parison of the determined maximum risk with the other risks, again ensuring that all the confidence sums are 1. Where Brj denotes the result of the comparison of the maximum risk with the other risks Rj, it is clear that the result of the comparison of the maximum risk"
+    },
+    {
+      "section": "65",
+      "heading": "PDF p. 8: 3.1.1. Evidence-Based BWM Primary Risk Determination (91cb9beb362824f8:p8:65:022bc17b83e0)",
+      "pdf_page": 8,
+      "printed_page": "8 of 27",
+      "summary": "with the maximal risk is Brr(S1) = 1."
+    },
+    {
+      "section": "66",
+      "heading": "PDF p. 8: 3.1.1. Evidence-Based BWM Primary Risk Determination (91cb9beb362824f8:p8:66:29cc1dcb6589)",
+      "pdf_page": 8,
+      "printed_page": "8 of 27",
+      "summary": "Step 3: Compare the worst risk with all the other risks Similar to Step 2, the comparison of other risks to minimal risk is still represented using the evidence linguistic term set, where Wjr represents the result of comparing other factors Rj to minimal risk. Similarly, the result of the comparison of minimum risk to"
+    },
+    {
+      "section": "67",
+      "heading": "PDF p. 8: 3.1.1. Evidence-Based BWM Primary Risk Determination (91cb9beb362824f8:p8:67:cb6818f1eb08)",
+      "pdf_page": 8,
+      "printed_page": "8 of 27",
+      "summary": "minimum risk is Wrr(S1) = 1."
+    },
+    {
+      "section": "68",
+      "heading": "PDF p. 8: 3.1.1. Evidence-Based BWM Primary Risk Determination (91cb9beb362824f8:p8:68:2daf769e00d9)",
+      "pdf_page": 8,
+      "printed_page": "8 of 27",
+      "summary": "Step 4: Integrate factors results Since the results obtained in Steps 1 to 3 are the individual opinions of the experts, the experts’ opinions need to be integrated to obtain the final results regarding the importance"
+    },
+    {
+      "section": "69",
+      "heading": "PDF p. 9: 3.1.1. Evidence-Based BWM Primary Risk Determination (91cb9beb362824f8:p9:69:ec3eb37acc91)",
+      "pdf_page": 9,
+      "printed_page": "9 of 27",
+      "summary": "of each factor. This integration process was realized through code written to ensure accuracy and consistency in data processing. Step 5: Obtain optimal weights by optimization model After integrating all the results, they are transformed into numerical form based on the probabilities and the transformed data are entered into the weight calculation software in order to obtain the weights and consistency coefficients for each risk. Risks with weight values less than 0.05 are eliminated to ensure the simplicity and accuracy of the model."
+    },
+    {
+      "section": "70",
+      "heading": "PDF p. 9: 3.1.2. Evidence-Based DEMATEL Determination of Direct Impact Relationships for (91cb9beb362824f8:p9:70:2499dbc7f683)",
+      "pdf_page": 9,
+      "printed_page": "9 of 27",
+      "summary": "3.1.2. Evidence-Based DEMATEL Determination of Direct Impact Relationships for Key Risks Since there will be relevant influences between each risk and their internal relationships will directly affect the effectiveness of the risk response strategy, this paper needs to consider the direct interactions between risks when developing each risk response strategy. This paper mainly uses the DEMATEL method to determine the interaction between factors. It is a methodology of systems science, mainly employing graph theory and matrix tools. By establishing a correlation matrix among the various elements in the system, the causal relationships among the elements and the position of each element in the system are ultimately determined [43]. The filtered major risks are obtained through the evidence BWM method, and m experts from different fields are invited to provide their opinions to determine the influence relationships of N factors. Each expert is asked to indicate the extent to which he believes the factor fi influences the factor fj (expressed as fi→ fj). The specific steps of DEMATEL based on the evidential linguistic term set are as follows [44]: Step 1: Construct expert judgment matrix Replace the 0–4 graded scoring method with the evidential linguistic term set. Assum- ing that the em expert gives the degree of interaction between all factors, construct it to form"
+    },
+    {
+      "section": "71",
+      "heading": "PDF p. 9: 3.1.2. Evidence-Based DEMATEL Determination of Direct Impact Relationships for (91cb9beb362824f8:p9:71:a49320a6dc9e)",
+      "pdf_page": 9,
+      "printed_page": "9 of 27",
+      "summary": "an N × N non-negative judgment matrix Gm = [gm"
+    },
+    {
+      "section": "72",
+      "heading": "PDF p. 9: 3.1.2. Evidence-Based DEMATEL Determination of Direct Impact Relationships for (91cb9beb362824f8:p9:72:689ae9bba196)",
+      "pdf_page": 9,
+      "printed_page": "9 of 27",
+      "summary": "ij ]N×N, m = 1, 2, 3, . . ., m, where denotes"
+    },
+    {
+      "section": "73",
+      "heading": "PDF p. 9: 3.1.2. Evidence-Based DEMATEL Determination of Direct Impact Relationships for (91cb9beb362824f8:p9:73:0c464027285e)",
+      "pdf_page": 9,
+      "printed_page": "9 of 27",
+      "summary": "the degree to which the expert’s judgment of fi influences fj. Note that the diagonal of each answer matrix is set to “-”, meaning that the factor does not affect the factor itself."
+    },
+    {
+      "section": "74",
+      "heading": "PDF p. 9: 3.1.2. Evidence-Based DEMATEL Determination of Direct Impact Relationships for (91cb9beb362824f8:p9:74:9be56dc55211)",
+      "pdf_page": 9,
+      "printed_page": "9 of 27",
+      "summary": "Gm ="
+    },
+    {
+      "section": "75",
+      "heading": "PDF p. 9: 3.1.2. Evidence-Based DEMATEL Determination of Direct Impact Relationships for (91cb9beb362824f8:p9:75:f42bda56e5d6)",
+      "pdf_page": 9,
+      "printed_page": "9 of 27",
+      "summary": "  − gm 12 · · ·gm 1n gm 21 − · · ·gm 2n ... ... ... ... gm n1 gm n2 · · · −   (5) Step 2: Obtain the initial direct relationship IDR matrix Based on the scoring method of the evidential linguistic term set used by the experts in Step 1, we first integrated the results, and then transformed the integration results into numerical form according to the corresponding probabilities, which in turn gave us the initial direct relationship IDR matrix as G. Step 3: Obtain the normalized IDR matrix The maximum row and column sum of the matrix G is"
+    },
+    {
+      "section": "76",
+      "heading": "PDF p. 9: 3.1.2. Evidence-Based DEMATEL Determination of Direct Impact Relationships for (91cb9beb362824f8:p9:76:c7fe98326df8)",
+      "pdf_page": 9,
+      "printed_page": "9 of 27",
+      "summary": "g′ = max"
+    },
+    {
+      "section": "77",
+      "heading": "PDF p. 9: 3.1.2. Evidence-Based DEMATEL Determination of Direct Impact Relationships for (91cb9beb362824f8:p9:77:b0dbe8eb399b)",
+      "pdf_page": 9,
+      "printed_page": "9 of 27",
+      "summary": "( max"
+    },
+    {
+      "section": "78",
+      "heading": "PDF p. 9: 3.1.2. Evidence-Based DEMATEL Determination of Direct Impact Relationships for (91cb9beb362824f8:p9:78:d736f2afdc52)",
+      "pdf_page": 9,
+      "printed_page": "9 of 27",
+      "summary": "1≤i≤N"
+    },
+    {
+      "section": "79",
+      "heading": "PDF p. 9: 3.1.2. Evidence-Based DEMATEL Determination of Direct Impact Relationships for (91cb9beb362824f8:p9:79:8ce86a6ae65d)",
+      "pdf_page": 9,
+      "printed_page": "9 of 27",
+      "summary": "N"
+    },
+    {
+      "section": "80",
+      "heading": "PDF p. 9: 3.1.2. Evidence-Based DEMATEL Determination of Direct Impact Relationships for (91cb9beb362824f8:p9:80:be27c7179a61)",
+      "pdf_page": 9,
+      "printed_page": "9 of 27",
+      "summary": "∑"
+    },
+    {
+      "section": "81",
+      "heading": "PDF p. 9: 3.1.2. Evidence-Based DEMATEL Determination of Direct Impact Relationships for (91cb9beb362824f8:p9:81:b2783091a3e9)",
+      "pdf_page": 9,
+      "printed_page": "9 of 27",
+      "summary": "j=1"
+    },
+    {
+      "section": "82",
+      "heading": "PDF p. 9: 3.1.2. Evidence-Based DEMATEL Determination of Direct Impact Relationships for (91cb9beb362824f8:p9:82:7020ae888962)",
+      "pdf_page": 9,
+      "printed_page": "9 of 27",
+      "summary": "gij, max"
+    },
+    {
+      "section": "83",
+      "heading": "PDF p. 9: 3.1.2. Evidence-Based DEMATEL Determination of Direct Impact Relationships for (91cb9beb362824f8:p9:83:735497ecddb4)",
+      "pdf_page": 9,
+      "printed_page": "9 of 27",
+      "summary": "1≤j≤N"
+    },
+    {
+      "section": "84",
+      "heading": "PDF p. 9: 3.1.2. Evidence-Based DEMATEL Determination of Direct Impact Relationships for (91cb9beb362824f8:p9:84:8ce86a6ae65d)",
+      "pdf_page": 9,
+      "printed_page": "9 of 27",
+      "summary": "N"
+    },
+    {
+      "section": "85",
+      "heading": "PDF p. 9: 3.1.2. Evidence-Based DEMATEL Determination of Direct Impact Relationships for (91cb9beb362824f8:p9:85:be27c7179a61)",
+      "pdf_page": 9,
+      "printed_page": "9 of 27",
+      "summary": "∑"
+    },
+    {
+      "section": "86",
+      "heading": "PDF p. 9: 3.1.2. Evidence-Based DEMATEL Determination of Direct Impact Relationships for (91cb9beb362824f8:p9:86:3762bf925b6f)",
+      "pdf_page": 9,
+      "printed_page": "9 of 27",
+      "summary": "i=1"
+    },
+    {
+      "section": "87",
+      "heading": "PDF p. 9: 3.1.2. Evidence-Based DEMATEL Determination of Direct Impact Relationships for (91cb9beb362824f8:p9:87:3ddbefb3cdfe)",
+      "pdf_page": 9,
+      "printed_page": "9 of 27",
+      "summary": "gij ) ,"
+    },
+    {
+      "section": "88",
+      "heading": "PDF p. 9: 3.1.2. Evidence-Based DEMATEL Determination of Direct Impact Relationships for (91cb9beb362824f8:p9:88:75cbf9278bbe)",
+      "pdf_page": 9,
+      "printed_page": "9 of 27",
+      "summary": "the normalized IDR matrix D = [dij ]N×N can be calculated by equating."
+    },
+    {
+      "section": "89",
+      "heading": "PDF p. 10: 3.1.2. Evidence-Based DEMATEL Determination of Direct Impact Relationships for (91cb9beb362824f8:p10:89:538112fbe003)",
+      "pdf_page": 10,
+      "printed_page": "10 of 27",
+      "summary": "D = G/g′ = 1/g′"
+    },
+    {
+      "section": "90",
+      "heading": "PDF p. 10: 3.1.2. Evidence-Based DEMATEL Determination of Direct Impact Relationships for (91cb9beb362824f8:p10:90:6a565bb8b3f2)",
+      "pdf_page": 10,
+      "printed_page": "10 of 27",
+      "summary": "  − d12 · · ·d1n d21 − · · ·d2n ... ... ... ... dn1 dn2 · · · −   (6) Step 4: Obtain the total relationship matrix"
+    },
+    {
+      "section": "91",
+      "heading": "PDF p. 10: 3.1.2. Evidence-Based DEMATEL Determination of Direct Impact Relationships for (91cb9beb362824f8:p10:91:98f8a7a30d65)",
+      "pdf_page": 10,
+      "printed_page": "10 of 27",
+      "summary": "A = lim(D + D2 + · · ·+ DN) =D(I − D)−1 (7)"
+    },
+    {
+      "section": "92",
+      "heading": "PDF p. 10: 3.1.2. Evidence-Based DEMATEL Determination of Direct Impact Relationships for (91cb9beb362824f8:p10:92:f0a856ffd092)",
+      "pdf_page": 10,
+      "printed_page": "10 of 27",
+      "summary": "Step 5: Calculate factor attribute parameters and analyze the results"
+    },
+    {
+      "section": "93",
+      "heading": "PDF p. 10: 3.1.2. Evidence-Based DEMATEL Determination of Direct Impact Relationships for (91cb9beb362824f8:p10:93:14b944d0eb69)",
+      "pdf_page": 10,
+      "printed_page": "10 of 27",
+      "summary": "r =[ri]N×1 = ("
+    },
+    {
+      "section": "94",
+      "heading": "PDF p. 10: 3.1.2. Evidence-Based DEMATEL Determination of Direct Impact Relationships for (91cb9beb362824f8:p10:94:8ce86a6ae65d)",
+      "pdf_page": 10,
+      "printed_page": "10 of 27",
+      "summary": "N"
+    },
+    {
+      "section": "95",
+      "heading": "PDF p. 10: 3.1.2. Evidence-Based DEMATEL Determination of Direct Impact Relationships for (91cb9beb362824f8:p10:95:be27c7179a61)",
+      "pdf_page": 10,
+      "printed_page": "10 of 27",
+      "summary": "∑"
+    },
+    {
+      "section": "96",
+      "heading": "PDF p. 10: 3.1.2. Evidence-Based DEMATEL Determination of Direct Impact Relationships for (91cb9beb362824f8:p10:96:5187d6d62d49)",
+      "pdf_page": 10,
+      "printed_page": "10 of 27",
+      "summary": "l=1"
+    },
+    {
+      "section": "97",
+      "heading": "PDF p. 10: 3.1.2. Evidence-Based DEMATEL Determination of Direct Impact Relationships for (91cb9beb362824f8:p10:97:0f060e78db0b)",
+      "pdf_page": 10,
+      "printed_page": "10 of 27",
+      "summary": "aij )N×1 (8)"
+    },
+    {
+      "section": "98",
+      "heading": "PDF p. 10: 3.1.2. Evidence-Based DEMATEL Determination of Direct Impact Relationships for (91cb9beb362824f8:p10:98:384732f02380)",
+      "pdf_page": 10,
+      "printed_page": "10 of 27",
+      "summary": "c =[ci]1×N = ("
+    },
+    {
+      "section": "99",
+      "heading": "PDF p. 10: 3.1.2. Evidence-Based DEMATEL Determination of Direct Impact Relationships for (91cb9beb362824f8:p10:99:8ce86a6ae65d)",
+      "pdf_page": 10,
+      "printed_page": "10 of 27",
+      "summary": "N"
+    },
+    {
+      "section": "100",
+      "heading": "PDF p. 10: 3.1.2. Evidence-Based DEMATEL Determination of Direct Impact Relationships for (91cb9beb362824f8:p10:100:be27c7179a61)",
+      "pdf_page": 10,
+      "printed_page": "10 of 27",
+      "summary": "∑"
+    },
+    {
+      "section": "101",
+      "heading": "PDF p. 10: 3.1.2. Evidence-Based DEMATEL Determination of Direct Impact Relationships for (91cb9beb362824f8:p10:101:5187d6d62d49)",
+      "pdf_page": 10,
+      "printed_page": "10 of 27",
+      "summary": "l=1"
+    },
+    {
+      "section": "102",
+      "heading": "PDF p. 10: 3.1.2. Evidence-Based DEMATEL Determination of Direct Impact Relationships for (91cb9beb362824f8:p10:102:e2dd7f37c08d)",
+      "pdf_page": 10,
+      "printed_page": "10 of 27",
+      "summary": "aij )1×N (9) where ri denotes the total influence exerted by fi on all other factors in the system, which is called the degree of influence of fi, and ci denotes the total influence exerted on fi by all other factors, and is referred to as the degree to whichfi is influenced. The centrality degree ri + ci is defined as significant, which shows that factor fi plays an important role in the complex system; the causality degree ri − ci shows the net effect of factor fi on the complex system. Note that if ri − ci is positive, factor fi is a causal factor; if ri − ci is negative, factor fi is an influencing factor. Step 6: Set up the threshold and obtain the causal-relation map Using the center degree as the horizontal coordinate and the cause degree as the verti- cal coordinate, draw the scatter plot of the cause degree and center degree among the main"
+    },
+    {
+      "section": "103",
+      "heading": "PDF p. 10: 3.1.2. Evidence-Based DEMATEL Determination of Direct Impact Relationships for (91cb9beb362824f8:p10:103:018287871d04)",
+      "pdf_page": 10,
+      "printed_page": "10 of 27",
+      "summary": "risks. The sum of the mean value μ and the standard deviation σ of the total relationship"
+    },
+    {
+      "section": "104",
+      "heading": "PDF p. 10: 3.1.2. Evidence-Based DEMATEL Determination of Direct Impact Relationships for (91cb9beb362824f8:p10:104:0fbb2e541c70)",
+      "pdf_page": 10,
+      "printed_page": "10 of 27",
+      "summary": "matrix of each group is also calculated as the threshold value, and the raw values exceeding the threshold value are considered to demonstrate the existence of influence, which is indicated by arrows on the graph."
+    },
+    {
+      "section": "105",
+      "heading": "PDF p. 10: 3.1.3. Ontology Modeling Primitives (91cb9beb362824f8:p10:105:721960571d09)",
+      "pdf_page": 10,
+      "printed_page": "10 of 27",
+      "summary": "3.1.3. Ontology Modeling Primitives The concept of ontology originally originated in the field of philosophy, where it was defined as “a systematic description of objective things in the world”, i.e., “existentialism”. Later, Gruber defined ontology as “a clear specification of conceptualization” that facilitates the integration and sharing of knowledge [45]. It enables us to construct disaster cases with domain knowledge and to reuse this knowledge as a whole [4]. Typically, ontologies are categorized into four types [46]: top-level ontologies, domain ontologies, task ontologies, and application ontologies. Among them, the top-level ontology mainly studies the rela- tionship between concepts. Domain ontology studies the connection between concepts within a specific domain. Task ontology is used to express the connection between concepts within a specific task. The application ontology is used to describe some specific applica- tions, which can refer to concepts in the domain ontology as well as concepts appearing in the task ontology. Within an ontology, there are five main elements: classes, relations, functions, axioms, and instances. This study uses Protégé software [47], a scenario-based ontology case representation, where all historical cases and target cases are represented as ternary groups (i.e., incident attribute descriptions, risk network descriptions, and response strategy descriptions)."
+    },
+    {
+      "section": "106",
+      "heading": "PDF p. 11: 3.2. Three-Dimensional Case Retrieval Based on the Public Safety Triangle Theory (91cb9beb362824f8:p11:106:d6ae7e6d0313)",
+      "pdf_page": 11,
+      "printed_page": "11 of 27",
+      "summary": "3.2. Three-Dimensional Case Retrieval Based on the Public Safety Triangle Theory Case retrieval is one of the key steps in CBR. It involves searching for historical cases from the case base that are similar to the new case (i.e., the new problem). Once the most similar cases are identified, their solutions can be reused and adapted to the current problem [3]. Among other things, the quality of the case search determines the effectiveness of the system [ 8]. Based on this, this part proposes a three-dimensional case retrieval method based on the public safety triangle theory, which involves three main similarity measures (i.e., accident attribute similarity, carrier requirements similarity, and emergency response capability at the incident site similarity). Firstly, the accident attribute similarity is used to measure the similarity between the two cases themselves, which is calculated through a series of hazard attribute indicators. Secondly, the carrier requirements similarity is used to measure the similarity in terms of the immediate recovery needs of the incident site after the disaster, which is assessed in terms of people, thing and systems. After that, the emergency response capability at the incident site similarity is used to measure the similarity of the local response capacity to the disaster, and this part is based on the crisis life cycle theory. The local similarity is first calculated for each segment, and finally the results"
+    },
+    {
+      "section": "107",
+      "heading": "PDF p. 11: 3.2. Three-Dimensional Case Retrieval Based on the Public Safety Triangle Theory (91cb9beb362824f8:p11:107:b33c9213862a)",
+      "pdf_page": 11,
+      "printed_page": "11 of 27",
+      "summary": "of these three similarity measures are aggregated into a composite similarity between the historical cases and the target cases to determine the final set of similar cases."
+    },
+    {
+      "section": "108",
+      "heading": "PDF p. 11: 3.2.1. Local Similarity Calculation (91cb9beb362824f8:p11:108:77bdc6706c34)",
+      "pdf_page": 11,
+      "printed_page": "11 of 27",
+      "summary": "3.2.1. Local Similarity Calculation In this step, three data types (crisp symbol, crisp number, and interval number) are"
+    },
+    {
+      "section": "109",
+      "heading": "PDF p. 11: 3.2.1. Local Similarity Calculation (91cb9beb362824f8:p11:109:ec120f68aece)",
+      "pdf_page": 11,
+      "printed_page": "11 of 27",
+      "summary": "used to represent the incident attributes. Let δcs, δcn and δin denote the data types as crisp"
+    },
+    {
+      "section": "110",
+      "heading": "PDF p. 11: 3.2.1. Local Similarity Calculation (91cb9beb362824f8:p11:110:9970133a32a4)",
+      "pdf_page": 11,
+      "printed_page": "11 of 27",
+      "summary": "symbol, crisp number, and interval number. The attribute feature set isθ = {θ1, θ2, θ3, . . ., θn},"
+    },
+    {
+      "section": "111",
+      "heading": "PDF p. 11: 3.2.1. Local Similarity Calculation (91cb9beb362824f8:p11:111:a64b2ba13a1b)",
+      "pdf_page": 11,
+      "printed_page": "11 of 27",
+      "summary": "where θj denotes a certain attribute feature. The accident attribute similarity between each"
+    },
+    {
+      "section": "112",
+      "heading": "PDF p. 11: 3.2.1. Local Similarity Calculation (91cb9beb362824f8:p11:112:062f079cc217)",
+      "pdf_page": 11,
+      "printed_page": "11 of 27",
+      "summary": "historical case Ci and the target case ̃C is denoted as simaaj ( ̃C, Ci), the carrier requirements similarity is denoted as simcrj ( ̃C, Ci), and the emergency response capability at the incident site similarity is denoted as simercj ( ̃C, Ci). Calculations were performed using the following Equations (10)–(12) depending on the data type."
+    },
+    {
+      "section": "113",
+      "heading": "PDF p. 11: 3.2.1. Local Similarity Calculation (91cb9beb362824f8:p11:113:822189b336a4)",
+      "pdf_page": 11,
+      "printed_page": "11 of 27",
+      "summary": "(1) If θj ∈ δcs, the local similarity between cases is computed as [48]:"
+    },
+    {
+      "section": "114",
+      "heading": "PDF p. 11: 3.2.1. Local Similarity Calculation (91cb9beb362824f8:p11:114:c8fadcb1a5ab)",
+      "pdf_page": 11,
+      "printed_page": "11 of 27",
+      "summary": "sj"
+    },
+    {
+      "section": "115",
+      "heading": "PDF p. 11: 3.2.1. Local Similarity Calculation (91cb9beb362824f8:p11:115:c3bace40085b)",
+      "pdf_page": 11,
+      "printed_page": "11 of 27",
+      "summary": "i = sim j( eC, Ci) ="
+    },
+    {
+      "section": "116",
+      "heading": "PDF p. 11: 3.2.1. Local Similarity Calculation (91cb9beb362824f8:p11:116:00a3b3aced14)",
+      "pdf_page": 11,
+      "printed_page": "11 of 27",
+      "summary": "  "
+    },
+    {
+      "section": "117",
+      "heading": "PDF p. 11: 3.2.1. Local Similarity Calculation (91cb9beb362824f8:p11:117:e169e1ba4db2)",
+      "pdf_page": 11,
+      "printed_page": "11 of 27",
+      "summary": "0, eθj ̸= θij"
+    },
+    {
+      "section": "118",
+      "heading": "PDF p. 11: 3.2.1. Local Similarity Calculation (91cb9beb362824f8:p11:118:957de29d3994)",
+      "pdf_page": 11,
+      "printed_page": "11 of 27",
+      "summary": "1, eθj = θij"
+    },
+    {
+      "section": "119",
+      "heading": "PDF p. 11: 3.2.1. Local Similarity Calculation (91cb9beb362824f8:p11:119:6c2d89f668f6)",
+      "pdf_page": 11,
+      "printed_page": "11 of 27",
+      "summary": "(10)"
+    },
+    {
+      "section": "120",
+      "heading": "PDF p. 11: 3.2.1. Local Similarity Calculation (91cb9beb362824f8:p11:120:8d26656f0b82)",
+      "pdf_page": 11,
+      "printed_page": "11 of 27",
+      "summary": "where is the value of the attribute eθj, which is the jth in case ̃C, and θij is the value of"
+    },
+    {
+      "section": "121",
+      "heading": "PDF p. 11: 3.2.1. Local Similarity Calculation (91cb9beb362824f8:p11:121:127d6bd7b51f)",
+      "pdf_page": 11,
+      "printed_page": "11 of 27",
+      "summary": "the attribute, which describes the j-th in the i-th case."
+    },
+    {
+      "section": "122",
+      "heading": "PDF p. 11: 3.2.1. Local Similarity Calculation (91cb9beb362824f8:p11:122:fbb1628a6160)",
+      "pdf_page": 11,
+      "printed_page": "11 of 27",
+      "summary": "(2) If θj ∈ δcn, the local similarity between cases is computed as [48]:"
+    },
+    {
+      "section": "123",
+      "heading": "PDF p. 11: 3.2.1. Local Similarity Calculation (91cb9beb362824f8:p11:123:c8fadcb1a5ab)",
+      "pdf_page": 11,
+      "printed_page": "11 of 27",
+      "summary": "sj"
+    },
+    {
+      "section": "124",
+      "heading": "PDF p. 11: 3.2.1. Local Similarity Calculation (91cb9beb362824f8:p11:124:aa75418e969e)",
+      "pdf_page": 11,
+      "printed_page": "11 of 27",
+      "summary": "i = exp( − |eθj − θij |"
+    },
+    {
+      "section": "125",
+      "heading": "PDF p. 11: 3.2.1. Local Similarity Calculation (91cb9beb362824f8:p11:125:c7e45b09149e)",
+      "pdf_page": 11,
+      "printed_page": "11 of 27",
+      "summary": "arg maxi{θij } −arg mini{θij } ) (11)"
+    },
+    {
+      "section": "126",
+      "heading": "PDF p. 11: 3.2.1. Local Similarity Calculation (91cb9beb362824f8:p11:126:e06d824140ec)",
+      "pdf_page": 11,
+      "printed_page": "11 of 27",
+      "summary": "where max and min denote the maximum and minimum operations, respectively."
+    },
+    {
+      "section": "127",
+      "heading": "PDF p. 11: 3.2.1. Local Similarity Calculation (91cb9beb362824f8:p11:127:68d7dcf8b2ba)",
+      "pdf_page": 11,
+      "printed_page": "11 of 27",
+      "summary": "(3) If θj ∈ δin, the local similarity between cases is computed as [48]:"
+    },
+    {
+      "section": "128",
+      "heading": "PDF p. 11: 3.2.1. Local Similarity Calculation (91cb9beb362824f8:p11:128:c8fadcb1a5ab)",
+      "pdf_page": 11,
+      "printed_page": "11 of 27",
+      "summary": "sj"
+    },
+    {
+      "section": "129",
+      "heading": "PDF p. 11: 3.2.1. Local Similarity Calculation (91cb9beb362824f8:p11:129:363b88d086fa)",
+      "pdf_page": 11,
+      "printed_page": "11 of 27",
+      "summary": "i = exp(−"
+    },
+    {
+      "section": "130",
+      "heading": "PDF p. 11: 3.2.1. Local Similarity Calculation (91cb9beb362824f8:p11:130:454349e422f0)",
+      "pdf_page": 11,
+      "printed_page": "11 of 27",
+      "summary": "r"
+    },
+    {
+      "section": "131",
+      "heading": "PDF p. 11: 3.2.1. Local Similarity Calculation (91cb9beb362824f8:p11:131:b15f2d76b0a1)",
+      "pdf_page": 11,
+      "printed_page": "11 of 27",
+      "summary": "eθ+"
+    },
+    {
+      "section": "132",
+      "heading": "PDF p. 11: 3.2.1. Local Similarity Calculation (91cb9beb362824f8:p11:132:04c2c4cdf501)",
+      "pdf_page": 11,
+      "printed_page": "11 of 27",
+      "summary": "j − θ+"
+    },
+    {
+      "section": "133",
+      "heading": "PDF p. 11: 3.2.1. Local Similarity Calculation (91cb9beb362824f8:p11:133:872f589d712a)",
+      "pdf_page": 11,
+      "printed_page": "11 of 27",
+      "summary": "ij 2 +"
+    },
+    {
+      "section": "134",
+      "heading": "PDF p. 11: 3.2.1. Local Similarity Calculation (91cb9beb362824f8:p11:134:5f62609dbfad)",
+      "pdf_page": 11,
+      "printed_page": "11 of 27",
+      "summary": "eθ−"
+    },
+    {
+      "section": "135",
+      "heading": "PDF p. 11: 3.2.1. Local Similarity Calculation (91cb9beb362824f8:p11:135:dca4285c89e7)",
+      "pdf_page": 11,
+      "printed_page": "11 of 27",
+      "summary": "j − θ−"
+    },
+    {
+      "section": "136",
+      "heading": "PDF p. 11: 3.2.1. Local Similarity Calculation (91cb9beb362824f8:p11:136:5b8af73d688e)",
+      "pdf_page": 11,
+      "printed_page": "11 of 27",
+      "summary": "ij 2"
+    },
+    {
+      "section": "137",
+      "heading": "PDF p. 11: 3.2.1. Local Similarity Calculation (91cb9beb362824f8:p11:137:d1d0673f2c89)",
+      "pdf_page": 11,
+      "printed_page": "11 of 27",
+      "summary": "arg maxi{"
+    },
+    {
+      "section": "138",
+      "heading": "PDF p. 11: 3.2.1. Local Similarity Calculation (91cb9beb362824f8:p11:138:454349e422f0)",
+      "pdf_page": 11,
+      "printed_page": "11 of 27",
+      "summary": "r"
+    },
+    {
+      "section": "139",
+      "heading": "PDF p. 11: 3.2.1. Local Similarity Calculation (91cb9beb362824f8:p11:139:b15f2d76b0a1)",
+      "pdf_page": 11,
+      "printed_page": "11 of 27",
+      "summary": "eθ+"
+    },
+    {
+      "section": "140",
+      "heading": "PDF p. 11: 3.2.1. Local Similarity Calculation (91cb9beb362824f8:p11:140:04c2c4cdf501)",
+      "pdf_page": 11,
+      "printed_page": "11 of 27",
+      "summary": "j − θ+"
+    },
+    {
+      "section": "141",
+      "heading": "PDF p. 11: 3.2.1. Local Similarity Calculation (91cb9beb362824f8:p11:141:872f589d712a)",
+      "pdf_page": 11,
+      "printed_page": "11 of 27",
+      "summary": "ij 2 +"
+    },
+    {
+      "section": "142",
+      "heading": "PDF p. 11: 3.2.1. Local Similarity Calculation (91cb9beb362824f8:p11:142:5f62609dbfad)",
+      "pdf_page": 11,
+      "printed_page": "11 of 27",
+      "summary": "eθ−"
+    },
+    {
+      "section": "143",
+      "heading": "PDF p. 11: 3.2.1. Local Similarity Calculation (91cb9beb362824f8:p11:143:dca4285c89e7)",
+      "pdf_page": 11,
+      "printed_page": "11 of 27",
+      "summary": "j − θ−"
+    },
+    {
+      "section": "144",
+      "heading": "PDF p. 11: 3.2.1. Local Similarity Calculation (91cb9beb362824f8:p11:144:5b8af73d688e)",
+      "pdf_page": 11,
+      "printed_page": "11 of 27",
+      "summary": "ij 2"
+    },
+    {
+      "section": "145",
+      "heading": "PDF p. 11: 3.2.1. Local Similarity Calculation (91cb9beb362824f8:p11:145:d10b36aa74a5)",
+      "pdf_page": 11,
+      "printed_page": "11 of 27",
+      "summary": "}"
+    },
+    {
+      "section": "146",
+      "heading": "PDF p. 11: 3.2.1. Local Similarity Calculation (91cb9beb362824f8:p11:146:7361dabf7133)",
+      "pdf_page": 11,
+      "printed_page": "11 of 27",
+      "summary": ") (12)"
+    },
+    {
+      "section": "147",
+      "heading": "PDF p. 11: 3.2.1. Local Similarity Calculation (91cb9beb362824f8:p11:147:7d4fae640723)",
+      "pdf_page": 11,
+      "printed_page": "11 of 27",
+      "summary": "where [eθ−"
+    },
+    {
+      "section": "148",
+      "heading": "PDF p. 11: 3.2.1. Local Similarity Calculation (91cb9beb362824f8:p11:148:69498ec13e93)",
+      "pdf_page": 11,
+      "printed_page": "11 of 27",
+      "summary": "j , eθ+"
+    },
+    {
+      "section": "149",
+      "heading": "PDF p. 11: 3.2.1. Local Similarity Calculation (91cb9beb362824f8:p11:149:f7278e74d95a)",
+      "pdf_page": 11,
+      "printed_page": "11 of 27",
+      "summary": "j ] and [θ−"
+    },
+    {
+      "section": "150",
+      "heading": "PDF p. 11: 3.2.1. Local Similarity Calculation (91cb9beb362824f8:p11:150:9cc02a70db22)",
+      "pdf_page": 11,
+      "printed_page": "11 of 27",
+      "summary": "ij , θ+"
+    },
+    {
+      "section": "151",
+      "heading": "PDF p. 11: 3.2.1. Local Similarity Calculation (91cb9beb362824f8:p11:151:2e419e2bb463)",
+      "pdf_page": 11,
+      "printed_page": "11 of 27",
+      "summary": "ij ] denote the number of intervals, respectively."
+    },
+    {
+      "section": "152",
+      "heading": "PDF p. 12: 3.2.2. Global Similarity Calculation (91cb9beb362824f8:p12:152:f1e2f31e98e4)",
+      "pdf_page": 12,
+      "printed_page": "12 of 27",
+      "summary": "3.2.2. Global Similarity Calculation In this step, firstly, the local similarity within the three similarity measures is averaged"
+    },
+    {
+      "section": "153",
+      "heading": "PDF p. 12: 3.2.2. Global Similarity Calculation (91cb9beb362824f8:p12:153:33614533041f)",
+      "pdf_page": 12,
+      "printed_page": "12 of 27",
+      "summary": "according to the same weights, and the thresholds of the three similarity measures (ε1, ε2,"
+    },
+    {
+      "section": "154",
+      "heading": "PDF p. 12: 3.2.2. Global Similarity Calculation (91cb9beb362824f8:p12:154:1840946e0248)",
+      "pdf_page": 12,
+      "printed_page": "12 of 27",
+      "summary": "ε3) are set by the experts. The cases whose results of the three similarity measures satisfy"
+    },
+    {
+      "section": "155",
+      "heading": "PDF p. 12: 3.2.2. Global Similarity Calculation (91cb9beb362824f8:p12:155:d1abcd6e1cda)",
+      "pdf_page": 12,
+      "printed_page": "12 of 27",
+      "summary": "the thresholds ( simaaj ≥ ε1, simcrj ≥ ε2, simercj ≥ ε3) are classified into the initial set of"
+    },
+    {
+      "section": "156",
+      "heading": "PDF p. 12: 3.2.2. Global Similarity Calculation (91cb9beb362824f8:p12:156:1ef83f28397c)",
+      "pdf_page": 12,
+      "printed_page": "12 of 27",
+      "summary": "cases Γ = {T1, T2, T3, . . ., Tn}. After that, the global similarity is calculated for all cases in"
+    },
+    {
+      "section": "157",
+      "heading": "PDF p. 12: 3.2.2. Global Similarity Calculation (91cb9beb362824f8:p12:157:fa2618c37bc4)",
+      "pdf_page": 12,
+      "printed_page": "12 of 27",
+      "summary": "the initial case set, and the corresponding weights ( φ1, φ2, φ3) are set for each similarity"
+    },
+    {
+      "section": "158",
+      "heading": "PDF p. 12: 3.2.2. Global Similarity Calculation (91cb9beb362824f8:p12:158:d928e4993a04)",
+      "pdf_page": 12,
+      "printed_page": "12 of 27",
+      "summary": "metric to operate according to Equation (13), and the final result of the weighting operation is obtained."
+    },
+    {
+      "section": "159",
+      "heading": "PDF p. 12: 3.2.2. Global Similarity Calculation (91cb9beb362824f8:p12:159:deaaa111c729)",
+      "pdf_page": 12,
+      "printed_page": "12 of 27",
+      "summary": "sim( ̃C, Ci) =φ1 simaaj ( ̃C, Ci) +φ2 simcrj ( ̃C, Ci)+ φ3 simercj ( ̃C, Ci) (i = 1, 2, 3, . . .,n) (13)"
+    },
+    {
+      "section": "160",
+      "heading": "PDF p. 12: 3.3. Case Correction and Reuse Based on Generative AI (91cb9beb362824f8:p12:160:5bee236cb06b)",
+      "pdf_page": 12,
+      "printed_page": "12 of 27",
+      "summary": "3.3. Case Correction and Reuse Based on Generative AI The CBR method is based on the strategy of using the most similar historical cases to solve the target case [13]. However, in general, due to the fact that events may differ from each other to a different extent, the retrieval results of some historical cases cannot be directly applied to solve the current risks [9], and it is necessary to formulate reasonable and scientific modification rules to reprocess the response strategies of historical cases. Based on numerous scholarly studies [13,14,49], this paper introduces generative AI into the case revision process to improve the rationality and applicability of response strategies."
+    },
+    {
+      "section": "161",
+      "heading": "PDF p. 12: 3.3. Case Correction and Reuse Based on Generative AI (91cb9beb362824f8:p12:161:ce670b56d260)",
+      "pdf_page": 12,
+      "printed_page": "12 of 27",
+      "summary": "The specific operation steps are shown in Figure 3."
+    },
+    {
+      "section": "162",
+      "heading": "PDF p. 12: 3.3. Case Correction and Reuse Based on Generative AI (91cb9beb362824f8:p12:162:861a8ca35e32)",
+      "pdf_page": 12,
+      "printed_page": "12 of 27",
+      "summary": "Step 1: Threshold determination."
+    },
+    {
+      "section": "163",
+      "heading": "PDF p. 12: 3.3. Case Correction and Reuse Based on Generative AI (91cb9beb362824f8:p12:163:88d2e748f1b4)",
+      "pdf_page": 12,
+      "printed_page": "12 of 27",
+      "summary": "This step consists of the expert determining two thresholds, α1 and a2, from the"
+    },
+    {
+      "section": "164",
+      "heading": "PDF p. 12: 3.3. Case Correction and Reuse Based on Generative AI (91cb9beb362824f8:p12:164:c966cde32563)",
+      "pdf_page": 12,
+      "printed_page": "12 of 27",
+      "summary": "similarity interval of [0, 1]. where α1 denotes the acceptable bottom line and α2 denotes the"
+    },
+    {
+      "section": "165",
+      "heading": "PDF p. 12: 3.3. Case Correction and Reuse Based on Generative AI (91cb9beb362824f8:p12:165:f2778a226c16)",
+      "pdf_page": 12,
+      "printed_page": "12 of 27",
+      "summary": "similarity merit line. Step 2: Similarity interval classification. After the threshold is determined in the first step, the original [0, 1] similarity interval"
+    },
+    {
+      "section": "166",
+      "heading": "PDF p. 12: 3.3. Case Correction and Reuse Based on Generative AI (91cb9beb362824f8:p12:166:77c473f08363)",
+      "pdf_page": 12,
+      "printed_page": "12 of 27",
+      "summary": "can be divided into three segments as [0, α1), [α1, α2), and [α2, 1], which are named invalid,"
+    },
+    {
+      "section": "167",
+      "heading": "PDF p. 12: 3.3. Case Correction and Reuse Based on Generative AI (91cb9beb362824f8:p12:167:c714ba8faac3)",
+      "pdf_page": 12,
+      "printed_page": "12 of 27",
+      "summary": "acceptable, and optimal intervals, correspondingly. Step 3: All historical cases’ interval distributions. Match the global similarity results calculated for each historical case in Section 3.2.2 of this paper into each interval defined in Step 2 and organize the historical cases within each interval. Step 4: Strategy reuse based on high-similarity historical cases. If the power network risk experienced by the target case can find a response scheme in"
+    },
+    {
+      "section": "168",
+      "heading": "PDF p. 12: 3.3. Case Correction and Reuse Based on Generative AI (91cb9beb362824f8:p12:168:89b9cd92cef9)",
+      "pdf_page": 12,
+      "printed_page": "12 of 27",
+      "summary": "the historical case within the optimal interval (α2, 1], the risk response strategy of the target"
+    },
+    {
+      "section": "169",
+      "heading": "PDF p. 12: 3.3. Case Correction and Reuse Based on Generative AI (91cb9beb362824f8:p12:169:3c85a7dc6bb7)",
+      "pdf_page": 12,
+      "printed_page": "12 of 27",
+      "summary": "case can directly reuse the response strategy in the historical case. If the corresponding response scheme cannot be found, then go to Step 5. Step 5: Strategy correction based on generative AI. If the power network risk experienced by the target case can be found in the response"
+    },
+    {
+      "section": "170",
+      "heading": "PDF p. 12: 3.3. Case Correction and Reuse Based on Generative AI (91cb9beb362824f8:p12:170:d38b3ee09ad9)",
+      "pdf_page": 12,
+      "printed_page": "12 of 27",
+      "summary": "scenarios of the historical cases within the acceptable interval (α1, α2], the current response"
+    },
+    {
+      "section": "171",
+      "heading": "PDF p. 12: 3.3. Case Correction and Reuse Based on Generative AI (91cb9beb362824f8:p12:171:90976629b7d4)",
+      "pdf_page": 12,
+      "printed_page": "12 of 27",
+      "summary": "scenarios of the historical cases need to be optimized and improved with the help of generative AI in order to generate a response strategy that is more applicable to the target case. If the corresponding response scheme cannot be found, then go to Step 6."
+    },
+    {
+      "section": "172",
+      "heading": "PDF p. 13: 3.3. Case Correction and Reuse Based on Generative AI (91cb9beb362824f8:p13:172:aa04223326c5)",
+      "pdf_page": 13,
+      "printed_page": "13 of 27",
+      "summary": "Figure 3. Flowchart of risk response strategy generation for power network based on historical"
+    },
+    {
+      "section": "173",
+      "heading": "PDF p. 13: 3.3. Case Correction and Reuse Based on Generative AI (91cb9beb362824f8:p13:173:58b1bd915705)",
+      "pdf_page": 13,
+      "printed_page": "13 of 27",
+      "summary": "case similarity. Step 6: Strategy revision based on risk experts. If the power network risk experienced by the target case can only be found in the"
+    },
+    {
+      "section": "174",
+      "heading": "PDF p. 13: 3.3. Case Correction and Reuse Based on Generative AI (91cb9beb362824f8:p13:174:a4d36dea5d71)",
+      "pdf_page": 13,
+      "printed_page": "13 of 27",
+      "summary": "historical cases within the invalid interval [0, α1] for the response scenario, the response"
+    },
+    {
+      "section": "175",
+      "heading": "PDF p. 13: 3.3. Case Correction and Reuse Based on Generative AI (91cb9beb362824f8:p13:175:7a7873ceb0d0)",
+      "pdf_page": 13,
+      "printed_page": "13 of 27",
+      "summary": "strategy is not informative due to the minimal similarity between the historical cases falling within the interval and the target case, so the expert power is needed to make the response decision for this part of the risk. Step 7: Strategy upgrade Since direct interactions between risks are discussed in Section 3.1.2, if the direct impact risk and the directly affected risk occur simultaneously in the target case, the decision-maker should decide whether to escalate the existing strategy and increase the treatment of the direct impact risk [ 13], which will also mitigate the occurrence of the directly affected risk to some extent. Step 8: Risk strategy integration."
+    },
+    {
+      "section": "176",
+      "heading": "PDF p. 14: 3.3. Case Correction and Reuse Based on Generative AI (91cb9beb362824f8:p14:176:ccce0933ec85)",
+      "pdf_page": 14,
+      "printed_page": "14 of 27",
+      "summary": "Finally, the risk response strategies obtained in different intervals are integrated to obtain a complete risk response strategy for the target case. The above eight steps can result in modified response strategies that are more adapted to the target case to ensure that all risks involved in the target case are effectively addressed [13]. In addition, the proposed strategy modification process takes into account the direct interdependencies between risks, which can improve the effectiveness of generating risk response strategies. Finally, the target case and its risk response strategies are retained in the case base to enrich the case base and provide more effective strategy references for the next risk."
+    },
+    {
+      "section": "177",
+      "heading": "PDF p. 14: 4. Case Study (91cb9beb362824f8:p14:177:c070b7ce8dbc)",
+      "pdf_page": 14,
+      "printed_page": "14 of 27",
+      "summary": "4. Case Study In this section, a concrete case is presented to illustrate in detail how the proposed new method can be used to cope with the major risks faced by urban infrastructures under natural disasters. We collect typhoon information, including the China Meteorological Data Network (http://data.cma.cn/en (accessed on 19 August 2025)), Typhoon Path Network (http: //typhoon.zjwater.gov.cn (accessed on 19 August 2025)), and other channels for collecting typhoon information from across China between 2017 and 2024, and the typhoon risk database with 42 source cases is constructed. A case base of electric power network risk under disasters is constructed, and the Capricorn typhoon that occurred in September 2024 is selected as the target case of this study. According to the public safety triangle theory"
+    },
+    {
+      "section": "178",
+      "heading": "PDF p. 14: 4. Case Study (91cb9beb362824f8:p14:178:743f9ce43496)",
+      "pdf_page": 14,
+      "printed_page": "14 of 27",
+      "summary": "presented in Table 2, 22 attribute characteristics, numbers, weights and their references"
+    },
+    {
+      "section": "179",
+      "heading": "PDF p. 14: 4. Case Study (91cb9beb362824f8:p14:179:e1e17b201277)",
+      "pdf_page": 14,
+      "printed_page": "14 of 27",
+      "summary": "with regard to the three dimensions are described. The ontology modeling of the partial"
+    },
+    {
+      "section": "180",
+      "heading": "PDF p. 14: 4. Case Study (91cb9beb362824f8:p14:180:e1f721a19450)",
+      "pdf_page": 14,
+      "printed_page": "14 of 27",
+      "summary": "attribute characteristics of the accident part in Figure 4 is carried out using protégé software."
+    },
+    {
+      "section": "181",
+      "heading": "PDF p. 14: 4. Case Study (91cb9beb362824f8:p14:181:175d714a807f)",
+      "pdf_page": 14,
+      "printed_page": "14 of 27",
+      "summary": "Table 3 shows the values of some of the attribute features for some of the source cases and"
+    },
+    {
+      "section": "182",
+      "heading": "PDF p. 14: 4. Case Study (91cb9beb362824f8:p14:182:e0bf3d4870fe)",
+      "pdf_page": 14,
+      "printed_page": "14 of 27",
+      "summary": "the selected target case."
+    },
+    {
+      "section": "183",
+      "heading": "PDF p. 14: 4. Case Study (91cb9beb362824f8:p14:183:50b696ffe51b)",
+      "pdf_page": 14,
+      "printed_page": "14 of 27",
+      "summary": "Table 2. Details of disaster scenario features."
+    },
+    {
+      "section": "184",
+      "heading": "PDF p. 14: 4. Case Study (91cb9beb362824f8:p14:184:7dfacb3997e0)",
+      "pdf_page": 14,
+      "printed_page": "14 of 27",
+      "summary": "Accident attributes characteristics Code Weight References"
+    },
+    {
+      "section": "185",
+      "heading": "PDF p. 14: 4. Case Study (91cb9beb362824f8:p14:185:1d127c8cedb5)",
+      "pdf_page": 14,
+      "printed_page": "14 of 27",
+      "summary": "Typhoon type θ11 0.1 [50]"
+    },
+    {
+      "section": "186",
+      "heading": "PDF p. 14: 4. Case Study (91cb9beb362824f8:p14:186:51c73bcb90f6)",
+      "pdf_page": 14,
+      "printed_page": "14 of 27",
+      "summary": "Minimum pressure θ12 0.2 [51]"
+    },
+    {
+      "section": "187",
+      "heading": "PDF p. 14: 4. Case Study (91cb9beb362824f8:p14:187:4ce9adac9bb9)",
+      "pdf_page": 14,
+      "printed_page": "14 of 27",
+      "summary": "Radius of wind circle 7 θ13 0.2 [52]"
+    },
+    {
+      "section": "188",
+      "heading": "PDF p. 14: 4. Case Study (91cb9beb362824f8:p14:188:d5096feed50d)",
+      "pdf_page": 14,
+      "printed_page": "14 of 27",
+      "summary": "Maximum wind θ14 0.2 [51]"
+    },
+    {
+      "section": "189",
+      "heading": "PDF p. 14: 4. Case Study (91cb9beb362824f8:p14:189:9857437b3e62)",
+      "pdf_page": 14,
+      "printed_page": "14 of 27",
+      "summary": "Maximum wind speed θ15 0.2 [52]"
+    },
+    {
+      "section": "190",
+      "heading": "PDF p. 14: 4. Case Study (91cb9beb362824f8:p14:190:69c810cb1fb2)",
+      "pdf_page": 14,
+      "printed_page": "14 of 27",
+      "summary": "Movement speed θ16 0.1 [12,52]"
+    },
+    {
+      "section": "191",
+      "heading": "PDF p. 14: 4. Case Study (91cb9beb362824f8:p14:191:48400a05980b)",
+      "pdf_page": 14,
+      "printed_page": "14 of 27",
+      "summary": "Acceptor attributes characteristics Code Weight References"
+    },
+    {
+      "section": "192",
+      "heading": "PDF p. 14: 4. Case Study (91cb9beb362824f8:p14:192:3aaafbc1216d)",
+      "pdf_page": 14,
+      "printed_page": "14 of 27",
+      "summary": "Population density of landed cities θ21 0.2 [52–55]"
+    },
+    {
+      "section": "193",
+      "heading": "PDF p. 14: 4. Case Study (91cb9beb362824f8:p14:193:892b60bb0af3)",
+      "pdf_page": 14,
+      "printed_page": "14 of 27",
+      "summary": "Basic medical insurance enrolment θ22 0.1 [53–55]"
+    },
+    {
+      "section": "194",
+      "heading": "PDF p. 14: 4. Case Study (91cb9beb362824f8:p14:194:f878360c715f)",
+      "pdf_page": 14,
+      "printed_page": "14 of 27",
+      "summary": "Number of health technicians per 1000 population θ23 0.1 [53,54]"
+    },
+    {
+      "section": "195",
+      "heading": "PDF p. 14: 4. Case Study (91cb9beb362824f8:p14:195:b35868ddec59)",
+      "pdf_page": 14,
+      "printed_page": "14 of 27",
+      "summary": "Gross regional product θ24 0.1 [53–55]"
+    },
+    {
+      "section": "196",
+      "heading": "PDF p. 14: 4. Case Study (91cb9beb362824f8:p14:196:e7bc98bd5745)",
+      "pdf_page": 14,
+      "printed_page": "14 of 27",
+      "summary": "Investment in urban environmental infrastructure θ25 0.1 [39]"
+    },
+    {
+      "section": "197",
+      "heading": "PDF p. 14: 4. Case Study (91cb9beb362824f8:p14:197:62db9ce71f95)",
+      "pdf_page": 14,
+      "printed_page": "14 of 27",
+      "summary": "Natural disaster economic losses θ26 0.1 [53–55]"
+    },
+    {
+      "section": "198",
+      "heading": "PDF p. 14: 4. Case Study (91cb9beb362824f8:p14:198:1e8db812fcdd)",
+      "pdf_page": 14,
+      "printed_page": "14 of 27",
+      "summary": "Installed generating capacity θ27 0.1 Authors propose"
+    },
+    {
+      "section": "199",
+      "heading": "PDF p. 14: 4. Case Study (91cb9beb362824f8:p14:199:31d3a73423f8)",
+      "pdf_page": 14,
+      "printed_page": "14 of 27",
+      "summary": "Electricity consumption θ28 0.1 [55]"
+    },
+    {
+      "section": "200",
+      "heading": "PDF p. 14: 4. Case Study (91cb9beb362824f8:p14:200:1d6df59ae62c)",
+      "pdf_page": 14,
+      "printed_page": "14 of 27",
+      "summary": "Emergency response capability attributes characteristics Code Weight References"
+    },
+    {
+      "section": "201",
+      "heading": "PDF p. 14: 4. Case Study (91cb9beb362824f8:p14:201:31b811f8285c)",
+      "pdf_page": 14,
+      "printed_page": "14 of 27",
+      "summary": "Number of emergency drills per year θ31 0.1 [53]"
+    },
+    {
+      "section": "202",
+      "heading": "PDF p. 14: 4. Case Study (91cb9beb362824f8:p14:202:8d48d1fb3319)",
+      "pdf_page": 14,
+      "printed_page": "14 of 27",
+      "summary": "Annual emergency management budget θ32 0.2 [39,55]"
+    },
+    {
+      "section": "203",
+      "heading": "PDF p. 14: 4. Case Study (91cb9beb362824f8:p14:203:e1df763b9000)",
+      "pdf_page": 14,
+      "printed_page": "14 of 27",
+      "summary": "Annual monitoring of the use of the early warming platform θ33 0.1 [56]"
+    },
+    {
+      "section": "204",
+      "heading": "PDF p. 14: 4. Case Study (91cb9beb362824f8:p14:204:337ebefcc49e)",
+      "pdf_page": 14,
+      "printed_page": "14 of 27",
+      "summary": "Number of 5G base stations θ34 0.2 [56]"
+    },
+    {
+      "section": "205",
+      "heading": "PDF p. 14: 4. Case Study (91cb9beb362824f8:p14:205:4ad8be854e15)",
+      "pdf_page": 14,
+      "printed_page": "14 of 27",
+      "summary": "Number of environmental meteorological observation stations θ35 0.1 [53]"
+    },
+    {
+      "section": "206",
+      "heading": "PDF p. 14: 4. Case Study (91cb9beb362824f8:p14:206:74ac7cab80bf)",
+      "pdf_page": 14,
+      "printed_page": "14 of 27",
+      "summary": "Annual emergency equipment provision θ36 0.1 [39,57]"
+    },
+    {
+      "section": "207",
+      "heading": "PDF p. 14: 4. Case Study (91cb9beb362824f8:p14:207:61421924842e)",
+      "pdf_page": 14,
+      "printed_page": "14 of 27",
+      "summary": "Number of volunteer teams θ37 0.1 [53,54]"
+    },
+    {
+      "section": "208",
+      "heading": "PDF p. 14: 4. Case Study (91cb9beb362824f8:p14:208:4d31adf64e23)",
+      "pdf_page": 14,
+      "printed_page": "14 of 27",
+      "summary": "Number of psychological counseling sessions per year θ38 0.1 Authors propose"
+    },
+    {
+      "section": "209",
+      "heading": "PDF p. 15: 4. Case Study (91cb9beb362824f8:p15:209:c0c41f615c36)",
+      "pdf_page": 15,
+      "printed_page": "15 of 27",
+      "summary": "Table 3. Characteristic values of some attributes of some historical cases and target cases."
+    },
+    {
+      "section": "210",
+      "heading": "PDF p. 15: 4. Case Study (91cb9beb362824f8:p15:210:6eb1e2dc3946)",
+      "pdf_page": 15,
+      "printed_page": "15 of 27",
+      "summary": "Case θ11 θ12 θ13 θ21 θ22 θ23 θ24 θ31 θ32 θ33 θ34"
+    },
+    {
+      "section": "211",
+      "heading": "PDF p. 15: 4. Case Study (91cb9beb362824f8:p15:211:585650113342)",
+      "pdf_page": 15,
+      "printed_page": "15 of 27",
+      "summary": "C1 TS 985 100–150 506 3833.5 7.79 11.90 66 5782.77 4 15,752"
+    },
+    {
+      "section": "212",
+      "heading": "PDF p. 15: 4. Case Study (91cb9beb362824f8:p15:212:f599ea8a1c31)",
+      "pdf_page": 15,
+      "printed_page": "15 of 27",
+      "summary": "C2 SuperTY 1000 120–150 477 11,040.9 7.68 17.95 16 8058.17 8 2787"
+    },
+    {
+      "section": "213",
+      "heading": "PDF p. 15: 4. Case Study (91cb9beb362824f8:p15:213:2aed564937d4)",
+      "pdf_page": 15,
+      "printed_page": "15 of 27",
+      "summary": "C3 STS 985 160–250 3296 1040.9 7.68 6.11 16 5495.05 8 2824"
+    },
+    {
+      "section": "214",
+      "heading": "PDF p. 15: 4. Case Study (91cb9beb362824f8:p15:214:ed68d24a76b5)",
+      "pdf_page": 15,
+      "printed_page": "15 of 27",
+      "summary": "C4 STS 955 150–350 352 11,040.9 7.68 5.42 16 3484.68 8 2450"
+    },
+    {
+      "section": "215",
+      "heading": "PDF p. 15: 4. Case Study (91cb9beb362824f8:p15:215:e6a79d53b045)",
+      "pdf_page": 15,
+      "printed_page": "15 of 27",
+      "summary": "C5 TS 990 100 2806 11,040.9 7.68 6.2 16 1931.20 8 1359"
+    },
+    {
+      "section": "216",
+      "heading": "PDF p. 15: 4. Case Study (91cb9beb362824f8:p15:216:4bc55a9f388b)",
+      "pdf_page": 15,
+      "printed_page": "15 of 27",
+      "summary": "C6 TS 915 320–450 547 3833.5 7.79 11.54 66 5782.77 4 15,752"
+    },
+    {
+      "section": "217",
+      "heading": "PDF p. 15: 4. Case Study (91cb9beb362824f8:p15:217:88c6815ebe95)",
+      "pdf_page": 15,
+      "printed_page": "15 of 27",
+      "summary": "C7 TS 994 150–280 2352 936.9 8.3 5.90 6 936.03 12 974"
+    },
+    {
+      "section": "218",
+      "heading": "PDF p. 15: 4. Case Study (91cb9beb362824f8:p15:218:c851b05f8d86)",
+      "pdf_page": 15,
+      "printed_page": "15 of 27",
+      "summary": "C8 STS 985 230–450 3631 2004.1 9.88 15.33 32 20,918.11 5 18,715"
+    },
+    {
+      "section": "219",
+      "heading": "PDF p. 15: 4. Case Study (91cb9beb362824f8:p15:219:86f39d04d479)",
+      "pdf_page": 15,
+      "printed_page": "15 of 27",
+      "summary": "C9 TS 990 150–250 365 5621.1 10 16.35 103 2770.99 12 2200"
+    },
+    {
+      "section": "220",
+      "heading": "PDF p. 15: 4. Case Study (91cb9beb362824f8:p15:220:e8b960ca5d34)",
+      "pdf_page": 15,
+      "printed_page": "15 of 27",
+      "summary": "C10 TS 985 100–300 4144 2004.1 9.88 15.33 32 20,918.11 5 18,715"
+    },
+    {
+      "section": "221",
+      "heading": "PDF p. 15: 4. Case Study (91cb9beb362824f8:p15:221:cc0eb9d11ab3)",
+      "pdf_page": 15,
+      "printed_page": "15 of 27",
+      "summary": "̃C STY 950 380 539 3833.5 7.79 11.54 66 5782.77 4 15,752"
+    },
+    {
+      "section": "222",
+      "heading": "PDF p. 15: 4. Case Study (91cb9beb362824f8:p15:222:d9e00c461bc1)",
+      "pdf_page": 15,
+      "printed_page": "15 of 27",
+      "summary": "Figure 4. Accident scene feature ontology model."
+    },
+    {
+      "section": "223",
+      "heading": "PDF p. 15: 4. Case Study (91cb9beb362824f8:p15:223:de0c27d3e188)",
+      "pdf_page": 15,
+      "printed_page": "15 of 27",
+      "summary": "Based on the evidential BWM questionnaire, the results were validated with a con-"
+    },
+    {
+      "section": "224",
+      "heading": "PDF p. 15: 4. Case Study (91cb9beb362824f8:p15:224:5ec45342596a)",
+      "pdf_page": 15,
+      "printed_page": "15 of 27",
+      "summary": "sistency coefficient below 0.5 (as shown in Table 4). Risks with weights below 0.05 were"
+    },
+    {
+      "section": "225",
+      "heading": "PDF p. 15: 4. Case Study (91cb9beb362824f8:p15:225:29f3a7c5336e)",
+      "pdf_page": 15,
+      "printed_page": "15 of 27",
+      "summary": "filtered out to identify the key power network risks for this study, and the risk ontology"
+    },
+    {
+      "section": "226",
+      "heading": "PDF p. 15: 4. Case Study (91cb9beb362824f8:p15:226:f357e527daf9)",
+      "pdf_page": 15,
+      "printed_page": "15 of 27",
+      "summary": "model (shown in Figure 5) was constructed accordingly."
+    },
+    {
+      "section": "227",
+      "heading": "PDF p. 16: 4. Case Study (91cb9beb362824f8:p16:227:e4d9e7c027db)",
+      "pdf_page": 16,
+      "printed_page": "16 of 27",
+      "summary": "Table 4. Evidence-based BWM key risk screening results."
+    },
+    {
+      "section": "228",
+      "heading": "PDF p. 16: 4. Case Study (91cb9beb362824f8:p16:228:5d234b36f4ff)",
+      "pdf_page": 16,
+      "printed_page": "16 of 27",
+      "summary": "Risk References Weight No. Power outage [58,59] 0.3060 R1 Damage to power gird (equipment) [60] 0.1320 R2 Damage to power supply equipment (lines) [61,62] 0.1320 R3"
+    },
+    {
+      "section": "229",
+      "heading": "PDF p. 16: 4. Case Study (91cb9beb362824f8:p16:229:aa207f201402)",
+      "pdf_page": 16,
+      "printed_page": "16 of 27",
+      "summary": "Damage to electrical installations [58,63–65] 0.0990 R4"
+    },
+    {
+      "section": "230",
+      "heading": "PDF p. 16: 4. Case Study (91cb9beb362824f8:p16:230:2781ee60d7ec)",
+      "pdf_page": 16,
+      "printed_page": "16 of 27",
+      "summary": "Damage to distribution network (equipment) [66,67] 0.0990 R5"
+    },
+    {
+      "section": "231",
+      "heading": "PDF p. 16: 4. Case Study (91cb9beb362824f8:p16:231:7b8a4da41a24)",
+      "pdf_page": 16,
+      "printed_page": "16 of 27",
+      "summary": "Damage to transmission lines [61,62,68,69] 0.0990 R6"
+    },
+    {
+      "section": "232",
+      "heading": "PDF p. 16: 4. Case Study (91cb9beb362824f8:p16:232:6f62b08c7037)",
+      "pdf_page": 16,
+      "printed_page": "16 of 27",
+      "summary": "Substation and transformer faults [70] 0.0566 – Collapsed base towers and utility poles [71] 0.0495 – Communication signal base station obstruction [72] 0.0270 –"
+    },
+    {
+      "section": "233",
+      "heading": "PDF p. 16: 4. Case Study (91cb9beb362824f8:p16:233:1b9c604e311c)",
+      "pdf_page": 16,
+      "printed_page": "16 of 27",
+      "summary": "Figure 5. Risk ontology model."
+    },
+    {
+      "section": "234",
+      "heading": "PDF p. 16: 4. Case Study (91cb9beb362824f8:p16:234:92b6d37be6a7)",
+      "pdf_page": 16,
+      "printed_page": "16 of 27",
+      "summary": "Then, based on the results of the evidence DEMATEL questionnaire, as shown in"
+    },
+    {
+      "section": "235",
+      "heading": "PDF p. 16: 4. Case Study (91cb9beb362824f8:p16:235:6f9f258c4281)",
+      "pdf_page": 16,
+      "printed_page": "16 of 27",
+      "summary": "Table 5, the direct interrelationships between each of the main power network risks are"
+    },
+    {
+      "section": "236",
+      "heading": "PDF p. 16: 4. Case Study (91cb9beb362824f8:p16:236:80007a88d16b)",
+      "pdf_page": 16,
+      "printed_page": "16 of 27",
+      "summary": "identified, as shown in Figure 6. From Figure 6, we can clearly observe that R2 (Damage to"
+    },
+    {
+      "section": "237",
+      "heading": "PDF p. 16: 4. Case Study (91cb9beb362824f8:p16:237:7aa789dbc5ff)",
+      "pdf_page": 16,
+      "printed_page": "16 of 27",
+      "summary": "power grid (equipment)), R3 (damage to power supply equipment (lines)), R4 (damage to electrical installations) and R6 (damage to transmission lines) all affect R1 (power outage) to varying degrees. Meanwhile, R4 and R6 also influence R2 and R5. We take one group of mutual influence relationships as an example for a detailed analysis. Since R2 (damage to power grid (equipment)) will have a certain impact on R1 (power outage), it can be understood according to the following three aspects: (1) When both R1 and R2 risks occur simultaneously, by strengthening the control ofR2, the consequences of R1 can also be mitigated to a certain extent. (2) When the risk control strategy of R1 is difficult to effectively improve R1, R2 can be improved, thereby indirectly influencing R1. (3) When R2 has occurred but R1 has not, since there is a certain connection between the two, the response strategy for R2 can be adjusted in advance to prevent the occurrence of R1. We have incorporated this reference into our revised manuscript."
+    },
+    {
+      "section": "238",
+      "heading": "PDF p. 17: 4. Case Study (91cb9beb362824f8:p17:238:ba405f1e9241)",
+      "pdf_page": 17,
+      "printed_page": "17 of 27",
+      "summary": "Table 5. Evidence-based DEMATEL results for key risk interactions."
+    },
+    {
+      "section": "239",
+      "heading": "PDF p. 17: 4. Case Study (91cb9beb362824f8:p17:239:f1d9ff7b81ab)",
+      "pdf_page": 17,
+      "printed_page": "17 of 27",
+      "summary": "Key Risks Risk Weight Ranking Interaction Analysis Causality Analysis R C R + C R − C"
+    },
+    {
+      "section": "240",
+      "heading": "PDF p. 17: 4. Case Study (91cb9beb362824f8:p17:240:330ed6494fef)",
+      "pdf_page": 17,
+      "printed_page": "17 of 27",
+      "summary": "R1 0.3060 1 1.2957 3.5059 4.80 −2.21 Effect −"
+    },
+    {
+      "section": "241",
+      "heading": "PDF p. 17: 4. Case Study (91cb9beb362824f8:p17:241:e8c77a69ec33)",
+      "pdf_page": 17,
+      "printed_page": "17 of 27",
+      "summary": "R2 0.1320 2 2.9162 2.8494 5.77 0.07 Cause +"
+    },
+    {
+      "section": "242",
+      "heading": "PDF p. 17: 4. Case Study (91cb9beb362824f8:p17:242:311db007799c)",
+      "pdf_page": 17,
+      "printed_page": "17 of 27",
+      "summary": "R3 0.1320 2 2.6329 2.3866 5.02 0.25 Cause +"
+    },
+    {
+      "section": "243",
+      "heading": "PDF p. 17: 4. Case Study (91cb9beb362824f8:p17:243:b2bcad6391fb)",
+      "pdf_page": 17,
+      "printed_page": "17 of 27",
+      "summary": "R4 0.0990 4 3.1859 1.9737 5.16 1.21 Cause +"
+    },
+    {
+      "section": "244",
+      "heading": "PDF p. 17: 4. Case Study (91cb9beb362824f8:p17:244:0324b30041a4)",
+      "pdf_page": 17,
+      "printed_page": "17 of 27",
+      "summary": "R5 0.0990 4 2.3009 2.8517 5.15 −0.55 Effect −"
+    },
+    {
+      "section": "245",
+      "heading": "PDF p. 17: 4. Case Study (91cb9beb362824f8:p17:245:c8208d4d1785)",
+      "pdf_page": 17,
+      "printed_page": "17 of 27",
+      "summary": "R6 0.0990 4 3.3786 2.1429 5.52 1.24 Cause +"
+    },
+    {
+      "section": "246",
+      "heading": "PDF p. 17: 4. Case Study (91cb9beb362824f8:p17:246:943c472435ba)",
+      "pdf_page": 17,
+      "printed_page": "17 of 27",
+      "summary": "Figure 6. Direct impact relationships between major risks."
+    },
+    {
+      "section": "247",
+      "heading": "PDF p. 17: 4. Case Study (91cb9beb362824f8:p17:247:3798973282c8)",
+      "pdf_page": 17,
+      "printed_page": "17 of 27",
+      "summary": "According to Equations (10)–(12), the local similarity between the target case and each historical case is calculated separately, and the results are shown in Tables 6–8."
+    },
+    {
+      "section": "248",
+      "heading": "PDF p. 17: 4. Case Study (91cb9beb362824f8:p17:248:e5e8497be7de)",
+      "pdf_page": 17,
+      "printed_page": "17 of 27",
+      "summary": "Table 6. Local similarity of accident attributes between the target case and some of thehistorical cases."
+    },
+    {
+      "section": "249",
+      "heading": "PDF p. 17: 4. Case Study (91cb9beb362824f8:p17:249:649f93a7b59c)",
+      "pdf_page": 17,
+      "printed_page": "17 of 27",
+      "summary": "Case θ11 θ12 θ13 θ14 θ15 θ16 Combined Similarity 1"
+    },
+    {
+      "section": "250",
+      "heading": "PDF p. 17: 4. Case Study (91cb9beb362824f8:p17:250:e3f157defef3)",
+      "pdf_page": 17,
+      "printed_page": "17 of 27",
+      "summary": "C1 0 0.4389 0.4088 0.4584 0.4493 0.6845 0.4195"
+    },
+    {
+      "section": "251",
+      "heading": "PDF p. 17: 4. Case Study (91cb9beb362824f8:p17:251:d34e73612f35)",
+      "pdf_page": 17,
+      "printed_page": "17 of 27",
+      "summary": "C2 1 0.3679 0.4270 0.6703 0.7408 0.7983 0.6210"
+    },
+    {
+      "section": "252",
+      "heading": "PDF p. 17: 4. Case Study (91cb9beb362824f8:p17:252:842a698e2f90)",
+      "pdf_page": 17,
+      "printed_page": "17 of 27",
+      "summary": "C3 0 0.4389 0.5804 0.5273 0.5488 0.4905 0.4681"
+    },
+    {
+      "section": "253",
+      "heading": "PDF p. 17: 4. Case Study (91cb9beb362824f8:p17:253:08bc63604945)",
+      "pdf_page": 17,
+      "printed_page": "17 of 27",
+      "summary": "C4 0 0.6246 0.6223 0.4771 0.4966 0.7947 0.5236"
+    },
+    {
+      "section": "254",
+      "heading": "PDF p. 17: 4. Case Study (91cb9beb362824f8:p17:254:ee7f1c4e1f73)",
+      "pdf_page": 17,
+      "printed_page": "17 of 27",
+      "summary": "C5 0 0.4138 0.3633 0.4584 0.4493 0.6417 0.4011"
+    },
+    {
+      "section": "255",
+      "heading": "PDF p. 17: 4. Case Study (91cb9beb362824f8:p17:255:fa702c8be392)",
+      "pdf_page": 17,
+      "printed_page": "17 of 27",
+      "summary": "C6 0 1.0000 0.7243 0.6188 0.6703 0.7564 0.6783"
+    },
+    {
+      "section": "256",
+      "heading": "PDF p. 17: 4. Case Study (91cb9beb362824f8:p17:256:dcc9cf62b249)",
+      "pdf_page": 17,
+      "printed_page": "17 of 27",
+      "summary": "C7 0 0.3948 0.5925 0.4584 0.4493 0.4144 0.4204"
+    },
+    {
+      "section": "257",
+      "heading": "PDF p. 17: 4. Case Study (91cb9beb362824f8:p17:257:1965c621c685)",
+      "pdf_page": 17,
+      "printed_page": "17 of 27",
+      "summary": "C8 0 0.4389 0.6798 0.5066 0.4966 0.7759 0.5020"
+    },
+    {
+      "section": "258",
+      "heading": "PDF p. 17: 4. Case Study (91cb9beb362824f8:p17:258:1690fa342b00)",
+      "pdf_page": 17,
+      "printed_page": "17 of 27",
+      "summary": "C9 0 0.4138 0.5655 0.5066 0.4966 0.8218 0.4787"
+    },
+    {
+      "section": "259",
+      "heading": "PDF p. 17: 4. Case Study (91cb9beb362824f8:p17:259:dbe6b4c646e8)",
+      "pdf_page": 17,
+      "printed_page": "17 of 27",
+      "summary": "C10 0 0.4389 0.5210 0.4584 0.4493 0.4439 0.4179"
+    },
+    {
+      "section": "260",
+      "heading": "PDF p. 18: 4. Case Study (91cb9beb362824f8:p18:260:62917d73a7a5)",
+      "pdf_page": 18,
+      "printed_page": "18 of 27",
+      "summary": "Table 7. Local similarity of acceptor attributes between some historical examples of the target cases."
+    },
+    {
+      "section": "261",
+      "heading": "PDF p. 18: 4. Case Study (91cb9beb362824f8:p18:261:6444fa847586)",
+      "pdf_page": 18,
+      "printed_page": "18 of 27",
+      "summary": "Case θ21 θ22 θ23 θ24 θ25 θ26 θ27 θ28 Combined Similarity 2"
+    },
+    {
+      "section": "262",
+      "heading": "PDF p. 18: 4. Case Study (91cb9beb362824f8:p18:262:1877a8bf76ff)",
+      "pdf_page": 18,
+      "printed_page": "18 of 27",
+      "summary": "C1 0.9127 0.7508 0.9472 0.7780 0.8617 0.3684 0.7826 0.7224 0.7815"
+    },
+    {
+      "section": "263",
+      "heading": "PDF p. 18: 4. Case Study (91cb9beb362824f8:p18:263:db20384b68d9)",
+      "pdf_page": 18,
+      "printed_page": "18 of 27",
+      "summary": "C2 0.9192 0.3679 0.9362 0.5810 0.7056 0.5692 0.9944 0.3679 0.6942"
+    },
+    {
+      "section": "264",
+      "heading": "PDF p. 18: 4. Case Study (91cb9beb362824f8:p18:264:50ad4cca71d8)",
+      "pdf_page": 18,
+      "printed_page": "18 of 27",
+      "summary": "C3 0.4617 0.3679 0.9362 0.9719 0.7056 0.5692 0.7165 0.3679 0.6530"
+    },
+    {
+      "section": "265",
+      "heading": "PDF p. 18: 4. Case Study (91cb9beb362824f8:p18:265:161fceae7ebf)",
+      "pdf_page": 18,
+      "printed_page": "18 of 27",
+      "summary": "C4 0.9477 0.3679 0.9362 0.9401 0.7056 0.5692 0.9758 0.3679 0.7698"
+    },
+    {
+      "section": "266",
+      "heading": "PDF p. 18: 4. Case Study (91cb9beb362824f8:p18:266:66f57b10752b)",
+      "pdf_page": 18,
+      "printed_page": "18 of 27",
+      "summary": "C5 0.5204 0.3679 0.9362 0.9762 0.7056 0.5692 0.8022 0.3679 0.6742"
+    },
+    {
+      "section": "267",
+      "heading": "PDF p. 18: 4. Case Study (91cb9beb362824f8:p18:267:f25ef6606bc0)",
+      "pdf_page": 18,
+      "printed_page": "18 of 27",
+      "summary": "C6 0.9036 0.7508 0.9472 0.7917 0.8617 0.3684 0.6268 0.7224 0.7668"
+    },
+    {
+      "section": "268",
+      "heading": "PDF p. 18: 4. Case Study (91cb9beb362824f8:p18:268:b35c2e0199a2)",
+      "pdf_page": 18,
+      "printed_page": "18 of 27",
+      "summary": "C7 0.5814 1.0000 1.0000 0.9621 1.0000 1.0000 0.9685 1.0000 0.9056"
+    },
+    {
+      "section": "269",
+      "heading": "PDF p. 18: 4. Case Study (91cb9beb362824f8:p18:269:f102c9f7a48d)",
+      "pdf_page": 18,
+      "printed_page": "18 of 27",
+      "summary": "C8 0.4254 0.8998 0.8453 0.6593 0.8557 0.9987 0.3679 0.8433 0.6980"
+    },
+    {
+      "section": "270",
+      "heading": "PDF p. 18: 4. Case Study (91cb9beb362824f8:p18:270:0225d6e57367)",
+      "pdf_page": 18,
+      "printed_page": "18 of 27",
+      "summary": "C9 0.9447 0.6290 0.8346 0.6277 0.6870 0.9722 0.9850 0.4907 0.7743"
+    },
+    {
+      "section": "271",
+      "heading": "PDF p. 18: 4. Case Study (91cb9beb362824f8:p18:271:1486743902a1)",
+      "pdf_page": 18,
+      "printed_page": "18 of 27",
+      "summary": "C10 0.3753 0.8998 0.8453 0.6593 0.8557 0.9987 0.3679 0.8433 0.6880"
+    },
+    {
+      "section": "272",
+      "heading": "PDF p. 18: 4. Case Study (91cb9beb362824f8:p18:272:5746a756cf8f)",
+      "pdf_page": 18,
+      "printed_page": "18 of 27",
+      "summary": "Table 8. Local similarity of emergency response capability attributes between target cases and selected"
+    },
+    {
+      "section": "273",
+      "heading": "PDF p. 18: 4. Case Study (91cb9beb362824f8:p18:273:91f5d0ca3962)",
+      "pdf_page": 18,
+      "printed_page": "18 of 27",
+      "summary": "historical cases."
+    },
+    {
+      "section": "274",
+      "heading": "PDF p. 18: 4. Case Study (91cb9beb362824f8:p18:274:2ff2ab5dec2c)",
+      "pdf_page": 18,
+      "printed_page": "18 of 27",
+      "summary": "Case θ31 θ32 θ33 θ34 θ35 θ36 θ37 θ38 Combined Similarity 3"
+    },
+    {
+      "section": "275",
+      "heading": "PDF p. 18: 4. Case Study (91cb9beb362824f8:p18:275:46c20df1b4e0)",
+      "pdf_page": 18,
+      "printed_page": "18 of 27",
+      "summary": "C1 0.5553 0.9930 0.3679 0.4317 0.9952 0.7698 0.4124 0.8290 0.6779"
+    },
+    {
+      "section": "276",
+      "heading": "PDF p. 18: 4. Case Study (91cb9beb362824f8:p18:276:2d5c68e13514)",
+      "pdf_page": 18,
+      "printed_page": "18 of 27",
+      "summary": "C2 0.9066 0.9896 0.6065 0.8692 0.8263 0.9433 0.3942 0.4437 0.7838"
+    },
+    {
+      "section": "277",
+      "heading": "PDF p. 18: 4. Case Study (91cb9beb362824f8:p18:277:406fe51e636b)",
+      "pdf_page": 18,
+      "printed_page": "18 of 27",
+      "summary": "C3 0.9066 0.9934 0.6065 0.8675 0.8263 0.7721 0.3942 0.4437 0.7671"
+    },
+    {
+      "section": "278",
+      "heading": "PDF p. 18: 4. Case Study (91cb9beb362824f8:p18:278:a57184e25f84)",
+      "pdf_page": 18,
+      "printed_page": "18 of 27",
+      "summary": "C4 0.9066 0.9965 0.6065 0.8852 0.8263 0.6219 0.3942 0.4437 0.7563"
+    },
+    {
+      "section": "279",
+      "heading": "PDF p. 18: 4. Case Study (91cb9beb362824f8:p18:279:9b4aa5551373)",
+      "pdf_page": 18,
+      "printed_page": "18 of 27",
+      "summary": "C5 0.9066 0.9988 0.6065 0.9388 0.8263 1.0000 0.3942 0.4437 0.8053"
+    },
+    {
+      "section": "280",
+      "heading": "PDF p. 18: 4. Case Study (91cb9beb362824f8:p18:280:d97f8bf2a77e)",
+      "pdf_page": 18,
+      "printed_page": "18 of 27",
+      "summary": "C6 0.5553 0.9930 0.3679 0.4317 0.9952 0.7698 0.4124 0.8290 0.6779"
+    },
+    {
+      "section": "281",
+      "heading": "PDF p. 18: 4. Case Study (91cb9beb362824f8:p18:281:071326bfcc1e)",
+      "pdf_page": 18,
+      "printed_page": "18 of 27",
+      "summary": "C7 1.0000 0.9997 1.0000 0.9586 1.0000 0.9801 1.0000 1.0000 0.9897"
+    },
+    {
+      "section": "282",
+      "heading": "PDF p. 18: 4. Case Study (91cb9beb362824f8:p18:282:19d7611aa4bf)",
+      "pdf_page": 18,
+      "printed_page": "18 of 27",
+      "summary": "C8 0.7750 0.9705 0.4169 0.3679 0.9714 0.3754 0.7242 0.5353 0.6475"
+    },
+    {
+      "section": "283",
+      "heading": "PDF p. 18: 4. Case Study (91cb9beb362824f8:p18:283:2caa78a16e14)",
+      "pdf_page": 18,
+      "printed_page": "18 of 27",
+      "summary": "C9 0.3864 0.9976 1.0000 0.8972 0.6304 0.8721 0.9332 0.6873 0.8299"
+    },
+    {
+      "section": "284",
+      "heading": "PDF p. 18: 4. Case Study (91cb9beb362824f8:p18:284:5bc01d21fd8b)",
+      "pdf_page": 18,
+      "printed_page": "18 of 27",
+      "summary": "C10 0.7750 0.9705 0.4169 0.3679 0.9714 0.3754 0.7242 0.5353 0.6475"
+    },
+    {
+      "section": "285",
+      "heading": "PDF p. 18: 4. Case Study (91cb9beb362824f8:p18:285:c6097dcd106d)",
+      "pdf_page": 18,
+      "printed_page": "18 of 27",
+      "summary": "After that, according to the thresholds set by the experts of each dimension (ε1 = 0.5,"
+    },
+    {
+      "section": "286",
+      "heading": "PDF p. 18: 4. Case Study (91cb9beb362824f8:p18:286:52b65550cef6)",
+      "pdf_page": 18,
+      "printed_page": "18 of 27",
+      "summary": "ε2 = 0.7, ε3 = 0.7), the historical cases with the combined similarity of the three dimensions"
+    },
+    {
+      "section": "287",
+      "heading": "PDF p. 18: 4. Case Study (91cb9beb362824f8:p18:287:5f200a8b4875)",
+      "pdf_page": 18,
+      "printed_page": "18 of 27",
+      "summary": "exceeding the thresholds are filtered out and retained in the initial case base. Thus, an"
+    },
+    {
+      "section": "288",
+      "heading": "PDF p. 18: 4. Case Study (91cb9beb362824f8:p18:288:01c869e4c374)",
+      "pdf_page": 18,
+      "printed_page": "18 of 27",
+      "summary": "initial case base Γ = {T1, T2, T3, . . ., T15}, which contains 15 source cases, is established."
+    },
+    {
+      "section": "289",
+      "heading": "PDF p. 18: 4. Case Study (91cb9beb362824f8:p18:289:badc25918651)",
+      "pdf_page": 18,
+      "printed_page": "18 of 27",
+      "summary": "Finally, according to the weights of each dimension set by the experts (φ1 = 0.6, φ2 = 0.2,"
+    },
+    {
+      "section": "290",
+      "heading": "PDF p. 18: 4. Case Study (91cb9beb362824f8:p18:290:fd5fb440742e)",
+      "pdf_page": 18,
+      "printed_page": "18 of 27",
+      "summary": "φ3 = 0.2), the global similarity of the three dimensions is calculated according to"
+    },
+    {
+      "section": "291",
+      "heading": "PDF p. 18: 4. Case Study (91cb9beb362824f8:p18:291:ca5e88050e37)",
+      "pdf_page": 18,
+      "printed_page": "18 of 27",
+      "summary": "Equation (13) for the cases in the initial case base, and the results are shown in"
+    },
+    {
+      "section": "292",
+      "heading": "PDF p. 18: 4. Case Study (91cb9beb362824f8:p18:292:3eecd35e1297)",
+      "pdf_page": 18,
+      "printed_page": "18 of 27",
+      "summary": "Table 9."
+    },
+    {
+      "section": "293",
+      "heading": "PDF p. 18: 4. Case Study (91cb9beb362824f8:p18:293:ff629d733fc0)",
+      "pdf_page": 18,
+      "printed_page": "18 of 27",
+      "summary": "The global similarity of the above cases is divided into specified intervals according"
+    },
+    {
+      "section": "294",
+      "heading": "PDF p. 18: 4. Case Study (91cb9beb362824f8:p18:294:117ac4257f84)",
+      "pdf_page": 18,
+      "printed_page": "18 of 27",
+      "summary": "to the interval thresholds ( a1 = 0.7, a2 = 0.85) given by the experts to briefly illustrate"
+    },
+    {
+      "section": "295",
+      "heading": "PDF p. 18: 4. Case Study (91cb9beb362824f8:p18:295:6556fed36380)",
+      "pdf_page": 18,
+      "printed_page": "18 of 27",
+      "summary": "the process of case modification and reuse by taking the power network risk of typhoon Capricorn as an example. Through the global similarity interval division, one historical case falls in the optimal"
+    },
+    {
+      "section": "296",
+      "heading": "PDF p. 18: 4. Case Study (91cb9beb362824f8:p18:296:862f05da6dff)",
+      "pdf_page": 18,
+      "printed_page": "18 of 27",
+      "summary": "interval [0.85, 1]; seven historical cases fall in the acceptable interval [0.7, 0.85); and seven"
+    },
+    {
+      "section": "297",
+      "heading": "PDF p. 18: 4. Case Study (91cb9beb362824f8:p18:297:1c3d41ab8139)",
+      "pdf_page": 18,
+      "printed_page": "18 of 27",
+      "summary": "historical cases fall in the invalid interval [0, 0.7). After removing all the historical cases in the invalid interval, the risk strategies in the optimal interval are used directly, and the risk strategies in the acceptable interval are used after training and learning based on generative AI, and then the cause factor strategies are upgraded based on the interactions between the major risks, which in turn results in the final risk coping strategy being created"
+    },
+    {
+      "section": "298",
+      "heading": "PDF p. 18: 4. Case Study (91cb9beb362824f8:p18:298:ad96b506af01)",
+      "pdf_page": 18,
+      "printed_page": "18 of 27",
+      "summary": "to support emergency decision-making. The specific strategies are shown in Table 10. The"
+    },
+    {
+      "section": "299",
+      "heading": "PDF p. 18: 4. Case Study (91cb9beb362824f8:p18:299:8ce49d00babd)",
+      "pdf_page": 18,
+      "printed_page": "18 of 27",
+      "summary": "corresponding response strategy ontology model is shown in Figure 7."
+    },
+    {
+      "section": "300",
+      "heading": "PDF p. 19: 4. Case Study (91cb9beb362824f8:p19:300:87824c406d60)",
+      "pdf_page": 19,
+      "printed_page": "19 of 27",
+      "summary": "Table 9. Global similarity between cases in the initial case base."
+    },
+    {
+      "section": "301",
+      "heading": "PDF p. 19: 4. Case Study (91cb9beb362824f8:p19:301:75ed0239cbe3)",
+      "pdf_page": 19,
+      "printed_page": "19 of 27",
+      "summary": "Case Combined Similarity 1 Combined Similarity 2 Combined Similarity 3 Global Similarity Global Similarity Interval Division"
+    },
+    {
+      "section": "302",
+      "heading": "PDF p. 19: 4. Case Study (91cb9beb362824f8:p19:302:edc0cc6f8010)",
+      "pdf_page": 19,
+      "printed_page": "19 of 27",
+      "summary": "T1 0.5236 0.7698 0.7563 0.6194 Invalid Interval"
+    },
+    {
+      "section": "303",
+      "heading": "PDF p. 19: 4. Case Study (91cb9beb362824f8:p19:303:01980ba173b8)",
+      "pdf_page": 19,
+      "printed_page": "19 of 27",
+      "summary": "T2 0.7469 0.7768 0.7671 0.7569 Acceptable Interval"
+    },
+    {
+      "section": "304",
+      "heading": "PDF p. 19: 4. Case Study (91cb9beb362824f8:p19:304:e05e05d26094)",
+      "pdf_page": 19,
+      "printed_page": "19 of 27",
+      "summary": "T3 0.7957 0.7671 0.8221 0.7953 Acceptable Interval"
+    },
+    {
+      "section": "305",
+      "heading": "PDF p. 19: 4. Case Study (91cb9beb362824f8:p19:305:e9868f4502d6)",
+      "pdf_page": 19,
+      "printed_page": "19 of 27",
+      "summary": "T4 0.6048 0.7804 0.7951 0.6780 Invalid Interval"
+    },
+    {
+      "section": "306",
+      "heading": "PDF p. 19: 4. Case Study (91cb9beb362824f8:p19:306:0f938ead295a)",
+      "pdf_page": 19,
+      "printed_page": "19 of 27",
+      "summary": "T5 0.5016 0.8012 0.8723 0.6357 Invalid Interval"
+    },
+    {
+      "section": "307",
+      "heading": "PDF p. 19: 4. Case Study (91cb9beb362824f8:p19:307:7a2f8a04f829)",
+      "pdf_page": 19,
+      "printed_page": "19 of 27",
+      "summary": "T6 0.6160 0.7804 0.7951 0.6847 Invalid Interval"
+    },
+    {
+      "section": "308",
+      "heading": "PDF p. 19: 4. Case Study (91cb9beb362824f8:p19:308:d50d52d56801)",
+      "pdf_page": 19,
+      "printed_page": "19 of 27",
+      "summary": "T7 0.6459 0.7810 0.7951 0.7028 Acceptable Interval"
+    },
+    {
+      "section": "309",
+      "heading": "PDF p. 19: 4. Case Study (91cb9beb362824f8:p19:309:97c2a3754553)",
+      "pdf_page": 19,
+      "printed_page": "19 of 27",
+      "summary": "T8 0.8631 0.8111 0.8616 0.8524 Optimal Interval"
+    },
+    {
+      "section": "310",
+      "heading": "PDF p. 19: 4. Case Study (91cb9beb362824f8:p19:310:68cbea661aec)",
+      "pdf_page": 19,
+      "printed_page": "19 of 27",
+      "summary": "T9 0.5119 0.7507 0.7933 0.6160 Invalid Interval"
+    },
+    {
+      "section": "311",
+      "heading": "PDF p. 19: 4. Case Study (91cb9beb362824f8:p19:311:00ef06c0ff5a)",
+      "pdf_page": 19,
+      "printed_page": "19 of 27",
+      "summary": "T10 0.6361 0.7804 0.7951 0.6968 Invalid Interval"
+    },
+    {
+      "section": "312",
+      "heading": "PDF p. 19: 4. Case Study (91cb9beb362824f8:p19:312:516bb56aea8d)",
+      "pdf_page": 19,
+      "printed_page": "19 of 27",
+      "summary": "T11 0.8413 0.7089 0.7163 0.7898 Acceptable Interval"
+    },
+    {
+      "section": "313",
+      "heading": "PDF p. 19: 4. Case Study (91cb9beb362824f8:p19:313:88fe6253b842)",
+      "pdf_page": 19,
+      "printed_page": "19 of 27",
+      "summary": "T12 0.6472 0.7560 0.7563 0.6907 Invalid Interval"
+    },
+    {
+      "section": "314",
+      "heading": "PDF p. 19: 4. Case Study (91cb9beb362824f8:p19:314:11a67f4c7106)",
+      "pdf_page": 19,
+      "printed_page": "19 of 27",
+      "summary": "T13 0.7398 0.7601 0.7593 0.7478 Acceptable Interval"
+    },
+    {
+      "section": "315",
+      "heading": "PDF p. 19: 4. Case Study (91cb9beb362824f8:p19:315:00b32161bc4b)",
+      "pdf_page": 19,
+      "printed_page": "19 of 27",
+      "summary": "T14 0.8938 0.7608 0.8053 0.8495 Acceptable Interval"
+    },
+    {
+      "section": "316",
+      "heading": "PDF p. 19: 4. Case Study (91cb9beb362824f8:p19:316:0fc78c9a2af4)",
+      "pdf_page": 19,
+      "printed_page": "19 of 27",
+      "summary": "T15 0.8257 0.8018 0.8738 0.8306 Acceptable Interval"
+    },
+    {
+      "section": "317",
+      "heading": "PDF p. 19: 4. Case Study (91cb9beb362824f8:p19:317:6418be725cac)",
+      "pdf_page": 19,
+      "printed_page": "19 of 27",
+      "summary": "Table 10. Generation and optimization of emergency strategies for target cases."
+    },
+    {
+      "section": "318",
+      "heading": "PDF p. 19: 4. Case Study (91cb9beb362824f8:p19:318:3c7df5155a24)",
+      "pdf_page": 19,
+      "printed_page": "19 of 27",
+      "summary": "Key Risks Historical Case Corresponding Strategy Initial Strategy Upgraded Strategy T8 T2 T3 T7 T11 T13 T14 T15 R1 Utilizing automated systems for real-time monitoring; disaster survey Fully organized repair Strengthening the emergency duty; timely transmission of the progress of power restoration Dynamic monitoring and early warning Build a digital emergency command platform; real-time monitoring of the disaster and repair progress; dynamic sharing of emergency resources information The digital command platform provides real-time disaster monitoring, dynamic alerts, and coordinated response to ensure efficient power restoration."
+    },
+    {
+      "section": "319",
+      "heading": "PDF p. 20: 4. Case Study (91cb9beb362824f8:p20:319:a565b867228a)",
+      "pdf_page": 20,
+      "printed_page": "20 of 27",
+      "summary": "Table 10. Cont."
+    },
+    {
+      "section": "320",
+      "heading": "PDF p. 20: 4. Case Study (91cb9beb362824f8:p20:320:db42531caeeb)",
+      "pdf_page": 20,
+      "printed_page": "20 of 27",
+      "summary": "Key Risks Historical Case Corresponding Strategy Initial Strategy Upgraded Strategy T8 T2 T3 T7 T11 T13 T14 T15 R2 Use of visualization devices, drones and other intelligent means to efficiently carry out the power network facilities disaster damage mapping Full mobilization for repair and restoration Strictly implement typhoon and flood control measures, and report fault abnor- malities in good time Increased frequency of inspections Actively plan, act ahead and fully implement Intelligent monitoring; real-time grasp of changes in the disaster situation and repair priorities Use of visualization devices, drones, and other intelligent methods to efficiently carry out the power network facilities disaster damage mapping Rapid scanning of drone clusters incorporating AI image recognition, real-time assessment of digital twin modeling, and intelligent scheduling of synchronized and linked repair resources. (R2 → R1) R3 Combined with the electronic flood control map, which locked onto the location of the fault, repair personnel immediately went to the scene Enhanced operations and maintenance Carrying out a dragnet inspection of hidden dangers Carrying out special patrols and special protection of power supply lines. Using digital tools to locate faults, mobilize repairs, and strengthen grid inspections for reliable power safety. Digital-enabled fault location, mobile storage for uninterrupted power, and AI-powered grid patrols to preempt risks. (R3 → R1)"
+    },
+    {
+      "section": "321",
+      "heading": "PDF p. 21: 4. Case Study (91cb9beb362824f8:p21:321:a565b867228a)",
+      "pdf_page": 21,
+      "printed_page": "21 of 27",
+      "summary": "Table 10. Cont."
+    },
+    {
+      "section": "322",
+      "heading": "PDF p. 21: 4. Case Study (91cb9beb362824f8:p21:322:2b5535cbada5)",
+      "pdf_page": 21,
+      "printed_page": "21 of 27",
+      "summary": "Key Risks Historical Case Corresponding Strategy Initial Strategy Upgraded Strategy T8 T2 T3 T7 T11 T13 T14 T15 R4 Emergency rescue team transporting various types of equipment and materials to the disaster area to ensure on-site rescue Carrying out special patrols against typhoons Carrying out disaster surveys, drone patrols, disaster information statistics, material allocation, organization of construction forces, etc. Open up a green channel for power repair Emergency teams are swiftly mobilized, performing typhoon- resistant patrols, damage surveys, and priority repairs to secure disaster recovery. AI-optimized disaster defense, response, and recovery through coordinated resource management. (R4 → R1) R5 Timely notification Application of distribution network dispatching automation system for precise localization and automatic isolation of distribution line fault points Special patrol and investigation Priority drainage Timely notification"
+    },
+    {
+      "section": "323",
+      "heading": "PDF p. 22: 4. Case Study (91cb9beb362824f8:p22:323:a565b867228a)",
+      "pdf_page": 22,
+      "printed_page": "22 of 27",
+      "summary": "Table 10. Cont."
+    },
+    {
+      "section": "324",
+      "heading": "PDF p. 22: 4. Case Study (91cb9beb362824f8:p22:324:3fed27343b8d)",
+      "pdf_page": 22,
+      "printed_page": "22 of 27",
+      "summary": "Key Risks Historical Case Corresponding Strategy Initial Strategy Upgraded Strategy T8 T2 T3 T7 T11 T13 T14 T15 R6 reinforcement Utilizing high- definition cameras to scrutinize the operational status of the line Inspection and monitoring Routine inspections and reinforcement, using HD cameras to monitor line conditions (causal factors for strategy escalation) Integrated 3D surveillance and meteorological warnings enable targeted reinforcement of critical sections, complemented by distributed storage for instant backup power."
+    },
+    {
+      "section": "325",
+      "heading": "PDF p. 23: 4. Case Study (91cb9beb362824f8:p23:325:2064983c0fd1)",
+      "pdf_page": 23,
+      "printed_page": "23 of 27",
+      "summary": "Figure 7. Response strategy ontology model."
+    },
+    {
+      "section": "326",
+      "heading": "PDF p. 23: 5. Contributions and Future Directions (91cb9beb362824f8:p23:326:11f234ae2720)",
+      "pdf_page": 23,
+      "printed_page": "23 of 27",
+      "summary": "5. Contributions and Future Directions Solving new events by learning from previous events is an effective and preferred method after all types of emergencies. Therefore, the optimization of CBR methods is an ongoing academic concern. Traditional CBR methods face significant methodological challenges, including limited information resources in case databases, unscientific simi- larity computation methods, and the lack of a unified case correction mechanism. These limitations lead to suboptimal case matching and insufficient solution adaptation, and although the above problems have been optimized by some scholars, there is still room to improve the effectiveness of the method. Based on this, this paper proposes a CBR framework enhanced by generative AI. The methodological framework addresses funda- mental limitations in existing CBR approaches through systematic improvements in case representation, similarity computation, and solution adaptation processes. The specific novelty contributions are the following three. (1) In the case representation session, the proposed ontology model provides a struc- tured basis for case knowledge organization. The ontology explicitly defines the core concepts, attributes, relationships, and constraint rules in each case, providing a rigorous semantic framework for subsequent retrieval and reasoning. In addition, it ensures the structured storage of case data and solves the problem of loose knowledge representation"
+    },
+    {
+      "section": "327",
+      "heading": "PDF p. 23: 5. Contributions and Future Directions (91cb9beb362824f8:p23:327:268803ec3437)",
+      "pdf_page": 23,
+      "printed_page": "23 of 27",
+      "summary": "and semantic ambiguity in traditional approaches. (2) In the case-matching session, the enhanced similarity computation method provides a more accurate case matching capability. The method not only considers the similarity of the surface features of the cases, but also deeply integrates the analysis of the differences between different scenarios and the interdependence between key factors. This comprehen- sive consideration significantly improves the accuracy, relevance, and contextualization of case matching and ensures that the retrieved historical cases are more practical references for solving new problems. (3) In the case revision session, the generative AI enhanced revision mechanism dynamically optimizes the solution. This mechanism leverages the powerful pattern recognition, content generation, and adaptation capabilities of generative models. Based on this, the generative AI model intelligently revises, adjusts, and optimizes the original solution to better fit the needs and constraints of the new problem. This revision process is"
+    },
+    {
+      "section": "328",
+      "heading": "PDF p. 24: 5. Contributions and Future Directions (91cb9beb362824f8:p24:328:ceaf759b208b)",
+      "pdf_page": 24,
+      "printed_page": "24 of 27",
+      "summary": "dynamic and interactive, absorbing feedback and continuously improving the quality and applicability of the solution. There are still some limitations of this study, in terms of the optimization of the CBR process, the comprehensiveness of the similarity calculations between the historical cases and the target case, and the development of coping strategies for the target case in the face of uncertain natural disaster scenarios, which may lead to unprecedented risk patterns, i.e., “inexperience” cases, which are are issues that still need to be further investigated in this paper. In addition, in terms of the application of the methodology, the methodology proposed in this paper needs to be explored in depth in order to extend its application to other domains, such as risk response in water supply networks, transportation networks, and so on. Author Contributions: Methodology, Software, Visualization, Writing—original draft, J.S.; Conceptu- alization, Supervision, Funding acquisition, Writing—review and editing, L.F. All authors have read and agreed to the published version of the manuscript. Funding: This work is partially supported by National Natural Science Foundation of China (Grant No. 72404172), the Humanities and Social Science Fund of the Ministry of Education of China (Grant No. 24YJC630042), the Natural Science Foundation of Shandong Province of China (Grant No. ZR2023QG099), and the National Key Research and Development Program of China (Grant No."
+    },
+    {
+      "section": "329",
+      "heading": "PDF p. 24: 5. Contributions and Future Directions (91cb9beb362824f8:p24:329:f7f3bdafa365)",
+      "pdf_page": 24,
+      "printed_page": "24 of 27",
+      "summary": "2024YFE0106600), the Pei Xin Graduate Research Fund of the School of Political Science and Public Administration, Shandong University(Grant No. SDZG2024010208). Data Availability Statement: The raw data supporting the conclusions of this article will be made available by the authors on request. Acknowledgments: The authors would like to express their sincere gratitude to the journal Math- ematics for its support and consideration, the editorial team for their professional guidance, and anonymous reviewers for insightful comments, all of which were instrumental in refining this work. The authors are also grateful to the publishing house for upholding academic standards. Conflicts of Interest: The authors declare no conflicts of interest."
+    }
+  ]
+}

@@ -5,7 +5,7 @@ import { DbService } from '../db/db.service';
 import { Analysis, MlService } from '../ml/ml.service';
 import { ProcurementService } from '../procurement/procurement.service';
 import { eligibleCompatibility } from '../procurement/component-compatibility';
-import { RagService } from '../rag/rag.service';
+import { RagService, type Hit } from '../rag/rag.service';
 import { SimService } from '../sim/sim.service';
 import { assignmentRequirements, technicianReason, unassignedReason } from './technician-assignment';
 
@@ -18,7 +18,7 @@ export const TOOL_SPECS: [string, string, any][] = [
   ['detect_anomaly', 'Jalankan model deteksi anomali (Isolation Forest) pada data terbaru unit.', obj({ pump_id: S }, ['pump_id'])],
   ['classify_fault', 'Klasifikasi gangguan (normal/pump/valve/cooler/accumulator) dengan probabilitas, dari model Random Forest per komponen.', obj({ pump_id: S }, ['pump_id'])],
   ['list_asset_components', 'Lihat ID instance, posisi, peran, dan identitas part pada satu HPU.', obj({ pump_id: S }, ['pump_id'])],
-  ['search_manual', 'Cari referensi umum; untuk manual spesifik sertakan ID unit dan instance yang berlaku.', obj({ query: S, pump_id: S, component_id: S }, ['query'])],
+  ['search_manual', 'Cari manual yang berlaku; pilot ilmiah terkonfigurasi dapat mengembalikan scientific_results terpisah sebagai latar umum, bukan applicability aset.', obj({ query: S, scientific_query: S, pump_id: S, component_id: S }, ['query'])],
   ['search_history', 'Cari riwayat perbaikan terverifikasi; sertakan ID instance untuk riwayat khusus komponen. query mencari pengalaman serupa dari semua unit.', obj({ pump_id: S, component_id: S, fault: S, query: S }, [])],
   ['check_inventory', 'Cek stok part. Sertakan ID instance untuk mengecek kecocokan part pada unit.', obj({ part_name: S, component_id: S, required_qty: I }, ['part_name'])],
   ['check_procurement_readiness', 'Periksa kesiapan pengadaan read-only (identitas komponen, verifikasi teknis, kompatibilitas part, stok, penawaran supplier, dan konflik bukti).', obj({ pump_id: S, component_id: S, case_id: S, spare_part_id: S, required_qty: I }, ['pump_id'])],
@@ -196,13 +196,20 @@ export class ToolsService {
     });
   }
 
-  async search_manual(a: { query: string; k?: number; pump_id?: string; component_id?: string }) {
+  async search_manual(a: { query: string; scientific_query?: string; k?: number; pump_id?: string; component_id?: string }): Promise<{
+    error?: string; query?: string; component_id?: string | null; results?: Hit[];
+    scientific_results?: Hit[]; scientific_abstained?: boolean;
+  }> {
     if (!a.query?.trim()) return { error: 'query kosong' };
     const component = a.component_id && a.pump_id ? await this.db.client.assetComponent.findFirst({
       where: { id: a.component_id, pump_id: a.pump_id },
     }) : null;
     if (a.component_id && !component) return { error: 'Instance komponen tidak ditemukan pada unit.' };
-    return { query: a.query, component_id: component?.id ?? null, results: await this.rag.search(a.query, a.k ?? 3, 'manual', component ?? undefined) };
+    const results = await this.rag.search(a.query, a.k ?? 3, 'manual', component ?? undefined);
+    const research = this.rag.getScientificPilotReport?.()
+      ? await this.rag.retrieveEvidence((a.scientific_query ?? a.query).slice(0, 300), { purpose: 'research', k: 2 }) : null;
+    return { query: a.query, component_id: component?.id ?? null, results,
+      ...(research ? { scientific_results: research.hits, scientific_abstained: research.abstained } : {}) };
   }
 
   /** cases: riwayat unit/gangguan dari database. similar: pengalaman terverifikasi dari semua unit lewat indeks RAG. */

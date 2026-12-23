@@ -1,0 +1,1441 @@
+{
+  "slug": "paper_036b0030ad24c70f1dc4",
+  "title": "Beyond Codebook Uniformity: Triplet-Level Metrics and Triplet-Driven Semantic IDs for Generative Retrieval",
+  "scope": "general",
+  "manufacturer": "Not applicable: scientific research, not manufacturer documentation",
+  "publisher": "Not established",
+  "source_host": "doi.org (resolver; original download host not established)",
+  "document_number": "sha256:30a7de046ba0f31ab42e3c5afc300d06546f8f4cc9e679c8e38256bb57cc4ab4",
+  "revision": "Not stated: source identified by DOI or SHA-256",
+  "url": "https://manualmechanic.invalid/local-source/30a7de046ba0f31ab42e3c5afc300d06546f8f4cc9e679c8e38256bb57cc4ab4",
+  "source_sha256": "30a7de046ba0f31ab42e3c5afc300d06546f8f4cc9e679c8e38256bb57cc4ab4",
+  "rights_status": "local_research_unverified",
+  "applicability": [],
+  "bibliography": {
+    "doi": "",
+    "source_id": "sha256:30a7de046ba0f31ab42e3c5afc300d06546f8f4cc9e679c8e38256bb57cc4ab4",
+    "title": "Beyond Codebook Uniformity: Triplet-Level Metrics and Triplet-Driven Semantic IDs for Generative Retrieval",
+    "authors": [
+      "Xiang Tan",
+      "Dongliang Liao",
+      "Junwu Du",
+      "Haijun Wu",
+      "Run He",
+      "Shuquan Man",
+      "Ziqian Zeng",
+      "Huiping Zhuang"
+    ],
+    "year": 2026,
+    "publisher": "Not established",
+    "venue": "arXiv",
+    "license": "Not evaluated: local research policy",
+    "registry_endpoint": "",
+    "verified_at": "2026-12-22T07:49:08.963378+00:00",
+    "acceptance_policy": "local_research",
+    "verification_scope": "Audit core metadata matched to local PDF; license and registry not evaluated"
+  },
+  "content_type": "local_research_source_text",
+  "modification_notice": "Front matter, reference section and trailing matter, repeated margins and extraction noise removed; whitespace/Unicode normalized; page-bounded chunks. Not technical approval.",
+  "sections": [
+    {
+      "section": "1",
+      "heading": "PDF p. 1: Abstract (30a7de046ba0f31a:p1:1:d12f2d385eac)",
+      "pdf_page": 1,
+      "printed_page": "not detected; PDF p. 1",
+      "summary": "Abstract Generative retrieval replaces item IDs withSe- mantic IDs(SIDs) decoded autoregressively by a sequence model. Playing the role of to- kenizer, the codebook largely determines the quality of generative retrieval. Existing code- book metrics, however, only characterize the global uniformity of code usage and do not reveal whether an individual SID correctly rep- resents its item or separates it from others. To address this problem, we propose two metrics and a matching training objective. Firstly we build a query-centered triplet dataset(q, a, p, n) from large-scale user behavior. On top of this dataset we defineOverlap, a prefix-based dis- tance between two SIDs, andPairwise Over- lap Ranking (POR), the fraction of triplets where a codebook places the positive closer to the anchor than the hard negative. Both metrics correlate strongly with downstream Hit Rate in GR. We then introduce theDifferentiable Soft Overlap Loss (DSOL)to incorporate these two metrics into training and optimize the codebook directly. On a public e-commerce benchmark (ESCI-us) and a large-scale industrial video search dataset, DSOL improves HR and POR over standard SID baselines. 1 Introduction Generative retrieval (GR) (Wang et al., 2022; Bevilacqua et al., 2022a; Geng et al., 2022) frames retrieval as a sequence-to-sequence problem in which a decoder autoregressively emits the iden- tifier of the target item, and it is becoming a practical alternative to the ANN-based two-tower"
+    },
+    {
+      "section": "2",
+      "heading": "PDF p. 1: Abstract (30a7de046ba0f31a:p1:2:854171c9017a)",
+      "pdf_page": 1,
+      "printed_page": "not detected; PDF p. 1",
+      "summary": "paradigm (Tay et al., 2022; Bevilacqua et al., 2022b). Nowadays, mainstream GR methods re- place arbitrary integer IDs withSemantic IDs (SIDs), tuples of discrete codes produced by a residual-quantization variational autoencoder (RQ- V AE) (Bevilacqua et al., 2022b; Zeghidour et al., 2021), after which a generative decoder uses beam *Corresponding author. #football #Player‘s highlight #football #football #Player‘s highlight #Coach‘s news <217,48,C,D>Overlap:<217, B, C, D>> Query: Collection of football players highlights SID:0.50.25"
+    },
+    {
+      "section": "3",
+      "heading": "PDF p. 1: Abstract (30a7de046ba0f31a:p1:3:7f14bb9acbe4)",
+      "pdf_page": 1,
+      "printed_page": "not detected; PDF p. 1",
+      "summary": "Figure 1: An example of SIDs in video search: clips of"
+    },
+    {
+      "section": "4",
+      "heading": "PDF p. 1: Abstract (30a7de046ba0f31a:p1:4:8c0c1b79dc11)",
+      "pdf_page": 1,
+      "printed_page": "not detected; PDF p. 1",
+      "summary": "two football players (Ronaldo, Messi) share a long SID prefix, while a related but semantically off video about a coach (Guardiola) diverges earlier on its SID. search to produce candidate document IDs for a given query q. Because the codebook acts as a to- kenizer that grounds every step of this decoder, it largely determines the quality of GR (Rajput et al., 2023). A growing body of follow-up work targets the codebook directly: some efforts redesign the quantizer itself (Wang et al., 2024; Si et al., 2024; Wan et al., 2026), while others reshape the prefix structure with contrastive signals (Pang et al., 2025; Liu et al., 2026; Hu et al., 2026). Since there are many methods dedicated to improving codebooks, there should also be assessments for codebooks. This raises a consequent question:how do we mea- sure codebook quality? A widely accepted intuition is that a good code- book should produce SIDs that fully represent the semantics of an item and remain discriminative"
+    },
+    {
+      "section": "5",
+      "heading": "PDF p. 1: Abstract (30a7de046ba0f31a:p1:5:81785b67ba2f)",
+      "pdf_page": 1,
+      "printed_page": "not detected; PDF p. 1",
+      "summary": "against other items (Liu et al., 2026). Figure 1 il-"
+    },
+    {
+      "section": "6",
+      "heading": "PDF p. 1: Abstract (30a7de046ba0f31a:p1:6:f1e1c80f903a)",
+      "pdf_page": 1,
+      "printed_page": "not detected; PDF p. 1",
+      "summary": "lustrates this intuition with a concrete example. In arXiv:2612.30455v1 [cs.AI] 18 Dec 2026"
+    },
+    {
+      "section": "7",
+      "heading": "PDF p. 2: Abstract (30a7de046ba0f31a:p2:7:bab945535352)",
+      "pdf_page": 2,
+      "printed_page": "not detected; PDF p. 2",
+      "summary": "video search, among the videos relevant to a query about football players’ highlights, match clips of Cristiano Ronaldo and Messi should share a long SID prefix, while a topically related but semanti- cally off video about Guardiola, who is a coach rather than a player, should diverge from them on SID. A useful codebook-quality metric should be able to measure exactly this kind of discrimination. However, today’s codebook metrics which are frequently used, such as Independent Coding Rate (ICR) (Chen et al., 2025; Kuai et al., 2024) and Gini coefficient (Fu et al., 2025), lack the ability to capture semantic relevance at all. They only mea- sure how evenly the codewords are used and say nothing about whether an individual SID correctly represents the semantics of its item. As a result, the offline numbers reported for a codebook are largely disconnected from the downstream retrieval quality we actually care about. Building on this observation, we construct a query-centered triplet dataset in which (a, p)are drawn from clicked, high-relevance items under the same query. The hard negative n is drawn from items that appeared under the query but were ig- nored by users and have low query-item relevance, which supplies hard negatives at no extra cost. On top of this triplet structure we introduceOverlap, a prefix-based distance between two SIDs, and Pairwise Overlap Ranking (POR), the fraction of triplets (a, p, n)on which a codebook correctly"
+    },
+    {
+      "section": "8",
+      "heading": "PDF p. 2: Abstract (30a7de046ba0f31a:p2:8:3580b5722e6e)",
+      "pdf_page": 2,
+      "printed_page": "not detected; PDF p. 2",
+      "summary": "places p closer to a than n. POR is per-triplet by design and probes the property that matters most for generative retrieval, namely how representative a SID is relative to other candidate items. In the sec- tion of experiments, we prove that both POR and the average Overlap(a, p)track HR@100 strongly, while ICR and Gini show only weak or no correla- tion with HR. The ranking of codebook methods on POR is also highly correlated with their ranking on HR, so POR can serve as a relative reference signal for retrieval quality and partially obviates expensive end-to-end evaluation. Finally, we turn Overlap and POR into a train- ing signal. Overlap and POR both rely on hard prefix matching and are not differentiable as writ- ten. Building on prior work on differentiable in- dices (Wang et al., 2026; Fu et al., 2026), we introduce theDifferentiable Soft Overlap Loss (DSOL), which relaxes Overlap into a differen- tiable form and uses a margin loss to align training with POR. On a public e-commerce retrieval bench- mark (ESCI-us) and a large-scale industrial video search dataset, DSOL improves both HR and POR over standard codebook-learning baselines. Over- all, we make the following contributions: • We identify that current codebook metrics are global uniformity statistics and do not reflect downstream retrieval quality. • We proposeOverlapandPOR, two triplet- based metrics that probe per-SID representa- tiveness, and show that they correlate strongly"
+    },
+    {
+      "section": "9",
+      "heading": "PDF p. 2: Abstract (30a7de046ba0f31a:p2:9:e35cbd1ddc53)",
+      "pdf_page": 2,
+      "printed_page": "not detected; PDF p. 2",
+      "summary": "with HR@100 across a large tokenizer sweep. • We proposeDSOL, a differentiable relaxation of Overlap with a margin loss aligned to POR, which improves both HR and POR over stan- dard SID baselines on ESCI-us and a large- scale industrial video search dataset. 2 Related Work"
+    },
+    {
+      "section": "10",
+      "heading": "PDF p. 2: 2.1 Generative Recommendation with (30a7de046ba0f31a:p2:10:1bb9943dd867)",
+      "pdf_page": 2,
+      "printed_page": "not detected; PDF p. 2",
+      "summary": "2.1 Generative Recommendation with Semantic Identifiers The seminal work in generative recommendation, TIGER(Rajput et al., 2023), replaces arbitrary IDs withSemantic IDs(SIDs) that encode item seman- tics hierarchically. A seq2seq model is then trained to autoregressively generate the next item’s SID via beam search over the code vocabulary. Subsequent work improves the codebook along different axes. A kind of work refines thequantizer architecture and regularization(Si et al., 2024; Liu et al., 2026; Wan et al., 2026; Chen et al., 2025), by injecting collaborative signals, tree structure, category pri- ors, or reference-vector guidance into the RQ-V AE objective to improve codebook utilization and se- mantic cohesion. Another kind of work bringscon- trastive learning into codebook training(Hu et al., 2026; Pang et al., 2025; Wang et al., 2024), using either Hamming distance (Norouzi et al., 2012) or InfoNCE (Rusak et al., 2025) to align semantic IDs. Both adopt apairwiseformulation that pulls a positive together and pushes other items apart. There are also some methods that attempt to further separate the SID to avoid collisions, using methods such as OPQ (Ge et al., 2013; Zhao et al., 2026) and FSQ (Mentzer et al., 2024; Xia et al., 2026) to open up the codebook space. These works concentrate on the codebook itself reflect a common premise:the quality of the SID codebook largely determines the quality of gen- erative retrieval. When the codebook fails to re-"
+    },
+    {
+      "section": "11",
+      "heading": "PDF p. 2: 2.1 Generative Recommendation with (30a7de046ba0f31a:p2:11:33d9d35de3b4)",
+      "pdf_page": 2,
+      "printed_page": "not detected; PDF p. 2",
+      "summary": "flect semantic structure, or when too many items"
+    },
+    {
+      "section": "12",
+      "heading": "PDF p. 3: 2.1 Generative Recommendation with (30a7de046ba0f31a:p3:12:775b4b461a6c)",
+      "pdf_page": 3,
+      "printed_page": "not detected; PDF p. 3",
+      "summary": "collide on the same identifier, downstream retrieval degrades accordingly."
+    },
+    {
+      "section": "13",
+      "heading": "PDF p. 3: 2.2 Metrics for Codebook Quality (30a7de046ba0f31a:p3:13:cab45f2ffbe4)",
+      "pdf_page": 3,
+      "printed_page": "not detected; PDF p. 3",
+      "summary": "2.2 Metrics for Codebook Quality Measuring codebook quality is an active line of research. A widely used metric (Chen et al., 2025) is theIndependent Coding Rate (ICR), the frac- tion of items that receive a globally unique SID. Fu et al. (2025) propose theGini coefficientof per- codeword assignment frequencies as a finer-grained indicator of usage imbalance, arguing that a code- book can be evenly utilized yet highly skewed. Hu et al. (2026) reportSID entropy. There are also some similar metrics, such as collision rate (Li et al., 2025) and codebook utilization rate. All of these metrics, however, characterize onlyglobal properties of the codebook assignment, i.e. how evenly the codebook is used, or how cleanly clus- ters separate in the embedding space. None of them directly ask whether an individual SIDrepresents its item anddistinguishesit from other semantically similar items, which is the property that ultimately matters for beam-search retrieval. 3 Method As discussed in Section 2, existing codebook met- rics characterize only global properties of the code- book and offer little guidance toward the down- stream retrieval metric. We fill this gap in two steps: we first define a principled way to evaluate codebook quality, and then convert that evaluation signal into a training objective. An overview of the"
+    },
+    {
+      "section": "14",
+      "heading": "PDF p. 3: 2.2 Metrics for Codebook Quality (30a7de046ba0f31a:p3:14:3bb75f327c69)",
+      "pdf_page": 3,
+      "printed_page": "not detected; PDF p. 3",
+      "summary": "full pipeline is shown in Figure 2."
+    },
+    {
+      "section": "15",
+      "heading": "PDF p. 3: 2.2 Metrics for Codebook Quality (30a7de046ba0f31a:p3:15:844f1e029c5b)",
+      "pdf_page": 3,
+      "printed_page": "not detected; PDF p. 3",
+      "summary": "First of all, we construct a query-centered triplet dataset that supplies ground-truth notions of “simi- lar” and “dissimilar” items for any query. On top of these triplets we define two lightweight metrics —Overlap, a prefix-based distance between two SIDs, andPOR, which aggregates Overlap values into a pairwise ranking indicator. Finally, taking direct optimization of Overlap and POR as our de- sign principle, we derive theDifferentiable Soft Overlap Loss (DSOL), a fully differentiable ob- jective whose optimization improves both metrics above and Hit Rate."
+    },
+    {
+      "section": "16",
+      "heading": "PDF p. 3: 3.1 Triplet Dataset Construction (30a7de046ba0f31a:p3:16:57e4fd4faa6f)",
+      "pdf_page": 3,
+      "printed_page": "not detected; PDF p. 3",
+      "summary": "3.1 Triplet Dataset Construction To evaluate whether a SID correctly represents the semantics of its item, we need pairs of items whose relative similarity is known. We obtain such super- vision from the large-scale query log of anindus- trial video searchplatform. For each query q we sample ananchoritem a that is clicked by users under q with high query–item relevance. We then sample apositiveitem p that is also clicked under the same q and is also highly relevant. By con- struction, p is semantically close to a. We sample anegativeitem n that appears under q but is not clicked and has low query–item relevance. Because n shares the same query context as a and p, it is topically related in a broad sense, yet it differs from a in the fine-grained semantics that led the user to ignore it. This yields a triplet dataset"
+    },
+    {
+      "section": "17",
+      "heading": "PDF p. 3: 3.1 Triplet Dataset Construction (30a7de046ba0f31a:p3:17:d007b2ee3d3d)",
+      "pdf_page": 3,
+      "printed_page": "not detected; PDF p. 3",
+      "summary": "D={(q i, ai, pi, ni)}N"
+    },
+    {
+      "section": "18",
+      "heading": "PDF p. 3: 3.1 Triplet Dataset Construction (30a7de046ba0f31a:p3:18:04b47601c6ea)",
+      "pdf_page": 3,
+      "printed_page": "not detected; PDF p. 3",
+      "summary": "i=1,"
+    },
+    {
+      "section": "19",
+      "heading": "PDF p. 3: 3.1 Triplet Dataset Construction (30a7de046ba0f31a:p3:19:2c850281f3b0)",
+      "pdf_page": 3,
+      "printed_page": "not detected; PDF p. 3",
+      "summary": "in which the pair (a, p)should be closer than (a, n) in any reasonable semantic space. For the public ESCI-us benchmark, where user clicks are unavailable, we take the role of “clicks” from the Exact relevance label and the role of “low-relevance negatives” from Irrelevant or Complement items under the same query; this pre- serves the same structure — positives genuinely answer the query, hard negatives are topically rele- vant substitutes that do not."
+    },
+    {
+      "section": "20",
+      "heading": "PDF p. 3: 3.2 Overlap: Measuring SID Similarity (30a7de046ba0f31a:p3:20:f7e93a217a6b)",
+      "pdf_page": 3,
+      "printed_page": "not detected; PDF p. 3",
+      "summary": "3.2 Overlap: Measuring SID Similarity A shared-prefix notion of this form has appeared in prior SID analyses (Singh et al., 2024), but only as an informal signal rather than for eval- uating codebook quality. Inspired by previous work, we proposeOverlapas a new metric."
+    },
+    {
+      "section": "21",
+      "heading": "PDF p. 3: 3.2 Overlap: Measuring SID Similarity (30a7de046ba0f31a:p3:21:56844cd53ca3)",
+      "pdf_page": 3,
+      "printed_page": "not detected; PDF p. 3",
+      "summary": "Given a SID of length L, written as c(x) ="
+    },
+    {
+      "section": "22",
+      "heading": "PDF p. 3: 3.2 Overlap: Measuring SID Similarity (30a7de046ba0f31a:p3:22:fc016fddec7e)",
+      "pdf_page": 3,
+      "printed_page": "not detected; PDF p. 3",
+      "summary": "(c0(x), c1(x), . . . , cL−1(x)), we measure the sim- ilarity between two SIDs by the length of their shared prefix. Since a SID is generated in a coarse- to-fine manner, agreement on early tokens indicates agreement on broad semantic category, while agree- ment on later tokens indicates agreement on finer distinctions. Two items that share no prefix should be considered far apart in the SID space, regardless of how many later tokens happen to match. Formally, we define theprefix lengthof a pair of items A and B as the largest l such that the first l tokens agree:"
+    },
+    {
+      "section": "23",
+      "heading": "PDF p. 3: 3.2 Overlap: Measuring SID Similarity (30a7de046ba0f31a:p3:23:eb4934a78b6a)",
+      "pdf_page": 3,
+      "printed_page": "not detected; PDF p. 3",
+      "summary": "l(A, B) = max"
+    },
+    {
+      "section": "24",
+      "heading": "PDF p. 3: 3.2 Overlap: Measuring SID Similarity (30a7de046ba0f31a:p3:24:7b9e420ab20a)",
+      "pdf_page": 3,
+      "printed_page": "not detected; PDF p. 3",
+      "summary": "{︁"
+    },
+    {
+      "section": "25",
+      "heading": "PDF p. 3: 3.2 Overlap: Measuring SID Similarity (30a7de046ba0f31a:p3:25:3adc94d53f1b)",
+      "pdf_page": 3,
+      "printed_page": "not detected; PDF p. 3",
+      "summary": "l∈ {0,1, . . . , L}"
+    },
+    {
+      "section": "26",
+      "heading": "PDF p. 3: 3.2 Overlap: Measuring SID Similarity (30a7de046ba0f31a:p3:26:b815b9461469)",
+      "pdf_page": 3,
+      "printed_page": "not detected; PDF p. 3",
+      "summary": "⃓⃓"
+    },
+    {
+      "section": "27",
+      "heading": "PDF p. 3: 3.2 Overlap: Measuring SID Similarity (30a7de046ba0f31a:p3:27:df96480ec9f0)",
+      "pdf_page": 3,
+      "printed_page": "not detected; PDF p. 3",
+      "summary": "cd(A) =cd(B),∀0≤d < l"
+    },
+    {
+      "section": "28",
+      "heading": "PDF p. 3: 3.2 Overlap: Measuring SID Similarity (30a7de046ba0f31a:p3:28:f2cd5eafc9a6)",
+      "pdf_page": 3,
+      "printed_page": "not detected; PDF p. 3",
+      "summary": "}︁"
+    },
+    {
+      "section": "29",
+      "heading": "PDF p. 3: 3.2 Overlap: Measuring SID Similarity (30a7de046ba0f31a:p3:29:414ae697ee0b)",
+      "pdf_page": 3,
+      "printed_page": "not detected; PDF p. 3",
+      "summary": ". (1) TheOverlapbetween two SIDs is the prefix length normalized by the SID length:"
+    },
+    {
+      "section": "30",
+      "heading": "PDF p. 3: 3.2 Overlap: Measuring SID Similarity (30a7de046ba0f31a:p3:30:1b7c07ad1e01)",
+      "pdf_page": 3,
+      "printed_page": "not detected; PDF p. 3",
+      "summary": "Overlap(A, B) =l(A, B)"
+    },
+    {
+      "section": "31",
+      "heading": "PDF p. 3: 3.2 Overlap: Measuring SID Similarity (30a7de046ba0f31a:p3:31:d47729d9f5ea)",
+      "pdf_page": 3,
+      "printed_page": "not detected; PDF p. 3",
+      "summary": "L ,(2)"
+    },
+    {
+      "section": "32",
+      "heading": "PDF p. 4: 3.2 Overlap: Measuring SID Similarity (30a7de046ba0f31a:p4:32:95cfc025d637)",
+      "pdf_page": 4,
+      "printed_page": "not detected; PDF p. 4",
+      "summary": "( , )( , ) d d dQuery “Football players’ highlights” A P N C1 C2 C3 C1 C2 C3 C1 C2 C3 EncoderclickedUser behavior clickedhigh-relatedclickedlow-related (a) Triplet DatasetTripletlabel C4 C4 C4 PrefixSuffix AAAA PPPP NNNN codebook (b) Tokenization DecoderLrecon&Lrq (c) Pairwise Overlap Ranking Query (e) GenerationRetrieval (d) Differentiable Soft Overlap Loss > ✓ > ✕ or N A P or embedding ... ... ... ... ... Cd LLM C3 A A C4A C3P C4P NLglobal P C1 A A C2A C1P C2P Lprefix sid code in layer d ... SoftOverlapGradient flow Push awayPull together C1 C2 Cd ... A Overlap : : Softmax ... x x x ... 123 ...K... ...POR sharedsidcode LayerPrefix LayerSuffix -... -Softmax ... 123 ...K eK2...e12e22e32eK1...e11e21e31 eKd...e1de2de3d ... SoftAssignmentprobabilitye11 eK1 eKd e1d"
+    },
+    {
+      "section": "33",
+      "heading": "PDF p. 4: 3.2 Overlap: Measuring SID Similarity (30a7de046ba0f31a:p4:33:00f1f4819d85)",
+      "pdf_page": 4,
+      "printed_page": "not detected; PDF p. 4",
+      "summary": "Figure 2: Overview of our pipeline. From a query-centered triplet dataset, we defineOverlapas the prefix length"
+    },
+    {
+      "section": "34",
+      "heading": "PDF p. 4: 3.2 Overlap: Measuring SID Similarity (30a7de046ba0f31a:p4:34:04ff93a554d6)",
+      "pdf_page": 4,
+      "printed_page": "not detected; PDF p. 4",
+      "summary": "between two SIDs and aggregate it intoPOR, a pairwise ranking indicator over (a, p, n)triplets. TheDifferentiable Soft Overlap Loss (DSOL)relaxes Overlap into a differentiable objective and trains the SID tokenizer toward higher POR, which directly transfers to downstream Hit Rate."
+    },
+    {
+      "section": "35",
+      "heading": "PDF p. 4: 3.2 Overlap: Measuring SID Similarity (30a7de046ba0f31a:p4:35:c8553c5477d7)",
+      "pdf_page": 4,
+      "printed_page": "not detected; PDF p. 4",
+      "summary": "which takes values in{0,1/L,2/L, . . . ,1}."
+    },
+    {
+      "section": "36",
+      "heading": "PDF p. 4: 3.2 Overlap: Measuring SID Similarity (30a7de046ba0f31a:p4:36:2273ffe760dc)",
+      "pdf_page": 4,
+      "printed_page": "not detected; PDF p. 4",
+      "summary": "This design matches the hierarchical nature of residual quantization: a broken prefix implies that two items were routed into different regions at the coarsest stage of quantization, after which any later- stage coincidence is semantically meaningless. It also matches beam search: once a beam commits to the wrong first token, no amount of matching at later steps can recover the correct item."
+    },
+    {
+      "section": "37",
+      "heading": "PDF p. 4: 3.3 POR: Pairwise Overlap Ranking (30a7de046ba0f31a:p4:37:50c9d6655eed)",
+      "pdf_page": 4,
+      "printed_page": "not detected; PDF p. 4",
+      "summary": "3.3 POR: Pairwise Overlap Ranking Given the raw distance between two SIDs, we can now reason about the geometric relationsamong the three members of a triplet. For a single triplet (a, p, n), a good codebook should satisfy Overlap(a, p)>Overlap(a, n): this comparative relation is precisely the way we quantify how much genuine semantic information the reconstructed SIDs carry about their items. We now turn this intuition into a formal indicator."
+    },
+    {
+      "section": "38",
+      "heading": "PDF p. 4: 3.3 POR: Pairwise Overlap Ranking (30a7de046ba0f31a:p4:38:6afbec0304a3)",
+      "pdf_page": 4,
+      "printed_page": "not detected; PDF p. 4",
+      "summary": "Concretely, for a triplet (a, p, n)∈ Dwe define"
+    },
+    {
+      "section": "39",
+      "heading": "PDF p. 4: 3.3 POR: Pairwise Overlap Ranking (30a7de046ba0f31a:p4:39:7c6a75180bad)",
+      "pdf_page": 4,
+      "printed_page": "not detected; PDF p. 4",
+      "summary": "the indicator"
+    },
+    {
+      "section": "40",
+      "heading": "PDF p. 4: 3.3 POR: Pairwise Overlap Ranking (30a7de046ba0f31a:p4:40:138a025b325e)",
+      "pdf_page": 4,
+      "printed_page": "not detected; PDF p. 4",
+      "summary": "I>(a, p, n) ="
+    },
+    {
+      "section": "41",
+      "heading": "PDF p. 4: 3.3 POR: Pairwise Overlap Ranking (30a7de046ba0f31a:p4:41:02781bfc6ae8)",
+      "pdf_page": 4,
+      "printed_page": "not detected; PDF p. 4",
+      "summary": "⎧ ⎪⎨ ⎪⎩ 1,ifOverlap(a, p) >Overlap(a, n), 0,otherwise. (3) ThePairwise Overlap Ranking (POR)of a code- book is the expectation of this indicator over the dataset:"
+    },
+    {
+      "section": "42",
+      "heading": "PDF p. 4: 3.3 POR: Pairwise Overlap Ranking (30a7de046ba0f31a:p4:42:179e8982b919)",
+      "pdf_page": 4,
+      "printed_page": "not detected; PDF p. 4",
+      "summary": "POR(D) = 1"
+    },
+    {
+      "section": "43",
+      "heading": "PDF p. 4: 3.3 POR: Pairwise Overlap Ranking (30a7de046ba0f31a:p4:43:5a3739fc38bf)",
+      "pdf_page": 4,
+      "printed_page": "not detected; PDF p. 4",
+      "summary": "|D|"
+    },
+    {
+      "section": "44",
+      "heading": "PDF p. 4: 3.3 POR: Pairwise Overlap Ranking (30a7de046ba0f31a:p4:44:e95141861fed)",
+      "pdf_page": 4,
+      "printed_page": "not detected; PDF p. 4",
+      "summary": "∑︂"
+    },
+    {
+      "section": "45",
+      "heading": "PDF p. 4: 3.3 POR: Pairwise Overlap Ranking (30a7de046ba0f31a:p4:45:cbf3c79bc36b)",
+      "pdf_page": 4,
+      "printed_page": "not detected; PDF p. 4",
+      "summary": "t∈D"
+    },
+    {
+      "section": "46",
+      "heading": "PDF p. 4: 3.3 POR: Pairwise Overlap Ranking (30a7de046ba0f31a:p4:46:14238d9bc14f)",
+      "pdf_page": 4,
+      "printed_page": "not detected; PDF p. 4",
+      "summary": "I>(t)∈[0,1],(4)"
+    },
+    {
+      "section": "47",
+      "heading": "PDF p. 4: 3.3 POR: Pairwise Overlap Ranking (30a7de046ba0f31a:p4:47:292bad4c3484)",
+      "pdf_page": 4,
+      "printed_page": "not detected; PDF p. 4",
+      "summary": "where t= (a, p, n)denotes a triplet in D. POR"
+    },
+    {
+      "section": "48",
+      "heading": "PDF p. 4: 3.3 POR: Pairwise Overlap Ranking (30a7de046ba0f31a:p4:48:041ce6315f92)",
+      "pdf_page": 4,
+      "printed_page": "not detected; PDF p. 4",
+      "summary": "answers a precise question:on what fraction of triplets does the codebook correctly place the posi- tive closer to the anchor than the negative?Unlike ICR or Gini, which measure only global codebook statistics, POR probes whether an individual SID represents its item and separates it from similar but less relevant competitors. Alongside POR, we also track the Overlap averages E[Overlap(a, p)], which quantify how tightly positive pairs are pulled together. Subsequently we show empirically that both POR and E[Overlap(a, p)]correlate strongly with downstream Hit Rate, confirming that they capture the codebook property most relevant to generative retrieval."
+    },
+    {
+      "section": "49",
+      "heading": "PDF p. 4: 3.4 Preliminaries: Reconstruction Losses in (30a7de046ba0f31a:p4:49:36726b6c804e)",
+      "pdf_page": 4,
+      "printed_page": "not detected; PDF p. 4",
+      "summary": "3.4 Preliminaries: Reconstruction Losses in Generative Retrieval Standard generative retrieval tokenizers (Rajput"
+    },
+    {
+      "section": "50",
+      "heading": "PDF p. 4: 3.4 Preliminaries: Reconstruction Losses in (30a7de046ba0f31a:p4:50:f9b58817874f)",
+      "pdf_page": 4,
+      "printed_page": "not detected; PDF p. 4",
+      "summary": "et al., 2023) encode an item into a latent z="
+    },
+    {
+      "section": "51",
+      "heading": "PDF p. 4: 3.4 Preliminaries: Reconstruction Losses in (30a7de046ba0f31a:p4:51:bf642f6fb553)",
+      "pdf_page": 4,
+      "printed_page": "not detected; PDF p. 4",
+      "summary": "Encoder(x)∈R D and apply an L-layer resid-"
+    },
+    {
+      "section": "52",
+      "heading": "PDF p. 4: 3.4 Preliminaries: Reconstruction Losses in (30a7de046ba0f31a:p4:52:18954693a1bf)",
+      "pdf_page": 4,
+      "printed_page": "not detected; PDF p. 4",
+      "summary": "ual quantizer to produce a discrete code tuple (c0, . . . , cL−1). At layer d, given residualr(d) (with"
+    },
+    {
+      "section": "53",
+      "heading": "PDF p. 4: 3.4 Preliminaries: Reconstruction Losses in (30a7de046ba0f31a:p4:53:59ee547ddd7c)",
+      "pdf_page": 4,
+      "printed_page": "not detected; PDF p. 4",
+      "summary": "r(0) =z ) and codebook {e(d)"
+    },
+    {
+      "section": "54",
+      "heading": "PDF p. 4: 3.4 Preliminaries: Reconstruction Losses in (30a7de046ba0f31a:p4:54:c3941cf394a2)",
+      "pdf_page": 4,
+      "printed_page": "not detected; PDF p. 4",
+      "summary": "1 , . . . ,e(d)"
+    },
+    {
+      "section": "55",
+      "heading": "PDF p. 4: 3.4 Preliminaries: Reconstruction Losses in (30a7de046ba0f31a:p4:55:13ac5fd0c503)",
+      "pdf_page": 4,
+      "printed_page": "not detected; PDF p. 4",
+      "summary": "K } ⊂RD,"
+    },
+    {
+      "section": "56",
+      "heading": "PDF p. 4: 3.4 Preliminaries: Reconstruction Losses in (30a7de046ba0f31a:p4:56:e98a6f4254c0)",
+      "pdf_page": 4,
+      "printed_page": "not detected; PDF p. 4",
+      "summary": "the quantizer picks the nearest codeword and passes"
+    },
+    {
+      "section": "57",
+      "heading": "PDF p. 5: 3.4 Preliminaries: Reconstruction Losses in (30a7de046ba0f31a:p5:57:121aacb5b7c6)",
+      "pdf_page": 5,
+      "printed_page": "not detected; PDF p. 5",
+      "summary": "the remainder to the next layer:"
+    },
+    {
+      "section": "58",
+      "heading": "PDF p. 5: 3.4 Preliminaries: Reconstruction Losses in (30a7de046ba0f31a:p5:58:94c69f5b909d)",
+      "pdf_page": 5,
+      "printed_page": "not detected; PDF p. 5",
+      "summary": "ˆk(d) = arg min"
+    },
+    {
+      "section": "59",
+      "heading": "PDF p. 5: 3.4 Preliminaries: Reconstruction Losses in (30a7de046ba0f31a:p5:59:6f34d28724d9)",
+      "pdf_page": 5,
+      "printed_page": "not detected; PDF p. 5",
+      "summary": "k ∥r(d) −e (d) k ∥2,(5)"
+    },
+    {
+      "section": "60",
+      "heading": "PDF p. 5: 3.4 Preliminaries: Reconstruction Losses in (30a7de046ba0f31a:p5:60:0dda27cbc542)",
+      "pdf_page": 5,
+      "printed_page": "not detected; PDF p. 5",
+      "summary": "r(d+1) =r (d) −e (d)"
+    },
+    {
+      "section": "61",
+      "heading": "PDF p. 5: 3.4 Preliminaries: Reconstruction Losses in (30a7de046ba0f31a:p5:61:a7e51b694a1b)",
+      "pdf_page": 5,
+      "printed_page": "not detected; PDF p. 5",
+      "summary": "ˆk(d).(6)"
+    },
+    {
+      "section": "62",
+      "heading": "PDF p. 5: 3.4 Preliminaries: Reconstruction Losses in (30a7de046ba0f31a:p5:62:26dd5bacf2b5)",
+      "pdf_page": 5,
+      "printed_page": "not detected; PDF p. 5",
+      "summary": "The quantized representation ˆz= ∑︁L−1"
+    },
+    {
+      "section": "63",
+      "heading": "PDF p. 5: 3.4 Preliminaries: Reconstruction Losses in (30a7de046ba0f31a:p5:63:a1f4d9cce9b4)",
+      "pdf_page": 5,
+      "printed_page": "not detected; PDF p. 5",
+      "summary": "d=0 e(d)"
+    },
+    {
+      "section": "64",
+      "heading": "PDF p. 5: 3.4 Preliminaries: Reconstruction Losses in (30a7de046ba0f31a:p5:64:91415e83d64e)",
+      "pdf_page": 5,
+      "printed_page": "not detected; PDF p. 5",
+      "summary": "ˆk(d) ap- proximates z, and a decoder D(·) reconstructs the original input from ˆz. The tokenizer is trained end- to-end with a reconstruction loss"
+    },
+    {
+      "section": "65",
+      "heading": "PDF p. 5: 3.4 Preliminaries: Reconstruction Losses in (30a7de046ba0f31a:p5:65:763a17049319)",
+      "pdf_page": 5,
+      "printed_page": "not detected; PDF p. 5",
+      "summary": "Lrecon =∥x−D( ˆz)∥2"
+    },
+    {
+      "section": "66",
+      "heading": "PDF p. 5: 3.4 Preliminaries: Reconstruction Losses in (30a7de046ba0f31a:p5:66:0752eaa1fe12)",
+      "pdf_page": 5,
+      "printed_page": "not detected; PDF p. 5",
+      "summary": "2,(7) together with a residual-quantization loss"
+    },
+    {
+      "section": "67",
+      "heading": "PDF p. 5: 3.4 Preliminaries: Reconstruction Losses in (30a7de046ba0f31a:p5:67:ecfbc68f8bf8)",
+      "pdf_page": 5,
+      "printed_page": "not detected; PDF p. 5",
+      "summary": "Lrq ="
+    },
+    {
+      "section": "68",
+      "heading": "PDF p. 5: 3.4 Preliminaries: Reconstruction Losses in (30a7de046ba0f31a:p5:68:e2d219abe88b)",
+      "pdf_page": 5,
+      "printed_page": "not detected; PDF p. 5",
+      "summary": "L−1∑︂"
+    },
+    {
+      "section": "69",
+      "heading": "PDF p. 5: 3.4 Preliminaries: Reconstruction Losses in (30a7de046ba0f31a:p5:69:d6fb0d85183a)",
+      "pdf_page": 5,
+      "printed_page": "not detected; PDF p. 5",
+      "summary": "d=0"
+    },
+    {
+      "section": "70",
+      "heading": "PDF p. 5: 3.4 Preliminaries: Reconstruction Losses in (30a7de046ba0f31a:p5:70:d88ad4ceb4cc)",
+      "pdf_page": 5,
+      "printed_page": "not detected; PDF p. 5",
+      "summary": "(︂ ∥sg[r(d)]−e (d) ˆk(d)∥2 2"
+    },
+    {
+      "section": "71",
+      "heading": "PDF p. 5: 3.4 Preliminaries: Reconstruction Losses in (30a7de046ba0f31a:p5:71:adb64d2670dc)",
+      "pdf_page": 5,
+      "printed_page": "not detected; PDF p. 5",
+      "summary": "+η∥r (d) −sg[e (d)"
+    },
+    {
+      "section": "72",
+      "heading": "PDF p. 5: 3.4 Preliminaries: Reconstruction Losses in (30a7de046ba0f31a:p5:72:eb348c54a098)",
+      "pdf_page": 5,
+      "printed_page": "not detected; PDF p. 5",
+      "summary": "ˆk(d)]∥2 2 )︂ ,(8) where sg[·] is the stop-gradient operator. The two terms inside Lrq are the standard codebook loss and commitment loss inherited from the VQ-V AE"
+    },
+    {
+      "section": "73",
+      "heading": "PDF p. 5: 3.4 Preliminaries: Reconstruction Losses in (30a7de046ba0f31a:p5:73:b7e4b39385c4)",
+      "pdf_page": 5,
+      "printed_page": "not detected; PDF p. 5",
+      "summary": "family, balanced byη."
+    },
+    {
+      "section": "74",
+      "heading": "PDF p. 5: 3.5 Differentiable Soft Overlap Loss (30a7de046ba0f31a:p5:74:9eaca5dc6012)",
+      "pdf_page": 5,
+      "printed_page": "not detected; PDF p. 5",
+      "summary": "3.5 Differentiable Soft Overlap Loss Having defined POR and Overlap as evaluation indicators, we consequently try to make them par- ticipate in training and directly optimize these two. The obstacle is that both quantities are discrete: the"
+    },
+    {
+      "section": "75",
+      "heading": "PDF p. 5: 3.5 Differentiable Soft Overlap Loss (30a7de046ba0f31a:p5:75:5e057215ba29)",
+      "pdf_page": 5,
+      "printed_page": "not detected; PDF p. 5",
+      "summary": "prefix-length function in Eq. 1 and the pairwise"
+    },
+    {
+      "section": "76",
+      "heading": "PDF p. 5: 3.5 Differentiable Soft Overlap Loss (30a7de046ba0f31a:p5:76:3b1ec3211058)",
+      "pdf_page": 5,
+      "printed_page": "not detected; PDF p. 5",
+      "summary": "comparison in Eq. 3 are non-differentiable, so nei-"
+    },
+    {
+      "section": "77",
+      "heading": "PDF p. 5: 3.5 Differentiable Soft Overlap Loss (30a7de046ba0f31a:p5:77:80f1915f007a)",
+      "pdf_page": 5,
+      "printed_page": "not detected; PDF p. 5",
+      "summary": "ther can serve as a gradient signal. Inspired by previous works on Gumbel softmax (Jang et al., 2017), we therefore introduce an end-to-end dif- ferentiable continuous relaxation of Overlap, on top of which we build a training objective theDif- ferentiable Soft Overlap Loss (DSOL), casting the Pairwise Overlap Ranking relation itself into a margin-based loss so that the triplet-level ordering drives every gradient step. Soft Assignment.Instead of the hard assignment"
+    },
+    {
+      "section": "78",
+      "heading": "PDF p. 5: 3.5 Differentiable Soft Overlap Loss (30a7de046ba0f31a:p5:78:0f46d5cfe47e)",
+      "pdf_page": 5,
+      "printed_page": "not detected; PDF p. 5",
+      "summary": "in Eq. 5, we define a soft assignment probability"
+    },
+    {
+      "section": "79",
+      "heading": "PDF p. 5: 3.5 Differentiable Soft Overlap Loss (30a7de046ba0f31a:p5:79:8c510275b14d)",
+      "pdf_page": 5,
+      "printed_page": "not detected; PDF p. 5",
+      "summary": "over codebook entries at layerd: p(d)"
+    },
+    {
+      "section": "80",
+      "heading": "PDF p. 5: 3.5 Differentiable Soft Overlap Loss (30a7de046ba0f31a:p5:80:3418b0b11a61)",
+      "pdf_page": 5,
+      "printed_page": "not detected; PDF p. 5",
+      "summary": "k (r) ="
+    },
+    {
+      "section": "81",
+      "heading": "PDF p. 5: 3.5 Differentiable Soft Overlap Loss (30a7de046ba0f31a:p5:81:970c583cd42c)",
+      "pdf_page": 5,
+      "printed_page": "not detected; PDF p. 5",
+      "summary": "exp (︂ −∥r(d) −e (d)"
+    },
+    {
+      "section": "82",
+      "heading": "PDF p. 5: 3.5 Differentiable Soft Overlap Loss (30a7de046ba0f31a:p5:82:37abe458d2ac)",
+      "pdf_page": 5,
+      "printed_page": "not detected; PDF p. 5",
+      "summary": "k ∥2/τ"
+    },
+    {
+      "section": "83",
+      "heading": "PDF p. 5: 3.5 Differentiable Soft Overlap Loss (30a7de046ba0f31a:p5:83:12a833eb709a)",
+      "pdf_page": 5,
+      "printed_page": "not detected; PDF p. 5",
+      "summary": ")︂"
+    },
+    {
+      "section": "84",
+      "heading": "PDF p. 5: 3.5 Differentiable Soft Overlap Loss (30a7de046ba0f31a:p5:84:79aa6a02dc57)",
+      "pdf_page": 5,
+      "printed_page": "not detected; PDF p. 5",
+      "summary": "∑︁K"
+    },
+    {
+      "section": "85",
+      "heading": "PDF p. 5: 3.5 Differentiable Soft Overlap Loss (30a7de046ba0f31a:p5:85:5cd09afafda3)",
+      "pdf_page": 5,
+      "printed_page": "not detected; PDF p. 5",
+      "summary": "j=1 exp"
+    },
+    {
+      "section": "86",
+      "heading": "PDF p. 5: 3.5 Differentiable Soft Overlap Loss (30a7de046ba0f31a:p5:86:31e91722c51e)",
+      "pdf_page": 5,
+      "printed_page": "not detected; PDF p. 5",
+      "summary": "(︂ −∥r(d) −e (d)"
+    },
+    {
+      "section": "87",
+      "heading": "PDF p. 5: 3.5 Differentiable Soft Overlap Loss (30a7de046ba0f31a:p5:87:cd4819a5eaad)",
+      "pdf_page": 5,
+      "printed_page": "not detected; PDF p. 5",
+      "summary": "j ∥2/τ"
+    },
+    {
+      "section": "88",
+      "heading": "PDF p. 5: 3.5 Differentiable Soft Overlap Loss (30a7de046ba0f31a:p5:88:3684adfa4782)",
+      "pdf_page": 5,
+      "printed_page": "not detected; PDF p. 5",
+      "summary": ")︂ ,(9)"
+    },
+    {
+      "section": "89",
+      "heading": "PDF p. 5: 3.5 Differentiable Soft Overlap Loss (30a7de046ba0f31a:p5:89:ec06a2e05a05)",
+      "pdf_page": 5,
+      "printed_page": "not detected; PDF p. 5",
+      "summary": "whereτ >0is a temperature parameter."
+    },
+    {
+      "section": "90",
+      "heading": "PDF p. 5: 3.5 Differentiable Soft Overlap Loss (30a7de046ba0f31a:p5:90:8be93993dc4a)",
+      "pdf_page": 5,
+      "printed_page": "not detected; PDF p. 5",
+      "summary": "Layer-wise Soft Overlap.For two items A and B with residual vectors r(d) A and r(d) B at layer d, theirsoft overlapis defined as the inner product of their soft assignment distributions:"
+    },
+    {
+      "section": "91",
+      "heading": "PDF p. 5: 3.5 Differentiable Soft Overlap Loss (30a7de046ba0f31a:p5:91:d384925e414d)",
+      "pdf_page": 5,
+      "printed_page": "not detected; PDF p. 5",
+      "summary": "Overlapd(A, B) ="
+    },
+    {
+      "section": "92",
+      "heading": "PDF p. 5: 3.5 Differentiable Soft Overlap Loss (30a7de046ba0f31a:p5:92:f498fd15c81e)",
+      "pdf_page": 5,
+      "printed_page": "not detected; PDF p. 5",
+      "summary": "K∑︂"
+    },
+    {
+      "section": "93",
+      "heading": "PDF p. 5: 3.5 Differentiable Soft Overlap Loss (30a7de046ba0f31a:p5:93:9b19467654ae)",
+      "pdf_page": 5,
+      "printed_page": "not detected; PDF p. 5",
+      "summary": "k=1"
+    },
+    {
+      "section": "94",
+      "heading": "PDF p. 5: 3.5 Differentiable Soft Overlap Loss (30a7de046ba0f31a:p5:94:0cd280025648)",
+      "pdf_page": 5,
+      "printed_page": "not detected; PDF p. 5",
+      "summary": "p(d) k (rA)·p (d) k (rB).(10) This quantity lies in (0,1] : it approaches 1 when both items are assigned to the same codebook entry, and approaches 0 when they are assigned to entirely different entries. Crucially, this construction makes the Overlap computation end-to-end differentiable with respect to the codebook. Global Margin Ranking Loss.We define a weighted global overlap that emphasizes suffix lay- ers:"
+    },
+    {
+      "section": "95",
+      "heading": "PDF p. 5: 3.5 Differentiable Soft Overlap Loss (30a7de046ba0f31a:p5:95:61f3400f9e04)",
+      "pdf_page": 5,
+      "printed_page": "not detected; PDF p. 5",
+      "summary": "̃︂Overlap(A, B) ="
+    },
+    {
+      "section": "96",
+      "heading": "PDF p. 5: 3.5 Differentiable Soft Overlap Loss (30a7de046ba0f31a:p5:96:af822ec5b03d)",
+      "pdf_page": 5,
+      "printed_page": "not detected; PDF p. 5",
+      "summary": "∑︁L−1"
+    },
+    {
+      "section": "97",
+      "heading": "PDF p. 5: 3.5 Differentiable Soft Overlap Loss (30a7de046ba0f31a:p5:97:a94cc8912b9e)",
+      "pdf_page": 5,
+      "printed_page": "not detected; PDF p. 5",
+      "summary": "d=0 wd ·Overlap d(A, B)∑︁L−1"
+    },
+    {
+      "section": "98",
+      "heading": "PDF p. 5: 3.5 Differentiable Soft Overlap Loss (30a7de046ba0f31a:p5:98:7c3bd2739391)",
+      "pdf_page": 5,
+      "printed_page": "not detected; PDF p. 5",
+      "summary": "d=0 wd"
+    },
+    {
+      "section": "99",
+      "heading": "PDF p. 5: 3.5 Differentiable Soft Overlap Loss (30a7de046ba0f31a:p5:99:7f7eb77770a3)",
+      "pdf_page": 5,
+      "printed_page": "not detected; PDF p. 5",
+      "summary": ", (11)"
+    },
+    {
+      "section": "100",
+      "heading": "PDF p. 5: 3.5 Differentiable Soft Overlap Loss (30a7de046ba0f31a:p5:100:5efd4065191c)",
+      "pdf_page": 5,
+      "printed_page": "not detected; PDF p. 5",
+      "summary": "with layer weights w0 =w 1 = 0, w2 =w 3 ="
+    },
+    {
+      "section": "101",
+      "heading": "PDF p. 5: 1. The zero weights on prefix layers ensure that (30a7de046ba0f31a:p5:101:99f12a035a66)",
+      "pdf_page": 5,
+      "printed_page": "not detected; PDF p. 5",
+      "summary": "1. The zero weights on prefix layers ensure that this loss does not push negatives away in early layers, allowing negatives to naturally maintain prefix consistency with the anchor. The global margin ranking loss is:"
+    },
+    {
+      "section": "102",
+      "heading": "PDF p. 5: 1. The zero weights on prefix layers ensure that (30a7de046ba0f31a:p5:102:cb565e58f5eb)",
+      "pdf_page": 5,
+      "printed_page": "not detected; PDF p. 5",
+      "summary": "Lglobal =E"
+    },
+    {
+      "section": "103",
+      "heading": "PDF p. 5: 1. The zero weights on prefix layers ensure that (30a7de046ba0f31a:p5:103:48de5d32ac64)",
+      "pdf_page": 5,
+      "printed_page": "not detected; PDF p. 5",
+      "summary": "[︁ max (︁ 0, m+ ̃︂Overlap(a, n) − ̃︂Overlap(a, p) )︁]︁ ,(12) wheremis the margin hyperparameter. Prefix Alignment Loss.We add a complemen- tarypull-onlyprefix loss whose sole job is to pull both (a, p)and (a, n)toward the same coarse buck- ets at the first two prefix layers. Treating each layer overlap as a Bernoulli success probability"
+    },
+    {
+      "section": "104",
+      "heading": "PDF p. 5: 1. The zero weights on prefix layers ensure that (30a7de046ba0f31a:p5:104:38de4d76ed3a)",
+      "pdf_page": 5,
+      "printed_page": "not detected; PDF p. 5",
+      "summary": "and reusing the layer weighting of Eq. 11:"
+    },
+    {
+      "section": "105",
+      "heading": "PDF p. 5: 1. The zero weights on prefix layers ensure that (30a7de046ba0f31a:p5:105:89ba312b90f5)",
+      "pdf_page": 5,
+      "printed_page": "not detected; PDF p. 5",
+      "summary": "Lprefix =− ∑︁"
+    },
+    {
+      "section": "106",
+      "heading": "PDF p. 5: 1. The zero weights on prefix layers ensure that (30a7de046ba0f31a:p5:106:a476c7e3329c)",
+      "pdf_page": 5,
+      "printed_page": "not detected; PDF p. 5",
+      "summary": "d ̃wd E [︁ logOverlap d(a, p) + logOverlapd(a, n) ]︁ ,(13)"
+    },
+    {
+      "section": "107",
+      "heading": "PDF p. 5: 1. The zero weights on prefix layers ensure that (30a7de046ba0f31a:p5:107:c581dc98314d)",
+      "pdf_page": 5,
+      "printed_page": "not detected; PDF p. 5",
+      "summary": "with normalized layer weights ̃wd =w d/ ∑︁"
+    },
+    {
+      "section": "108",
+      "heading": "PDF p. 5: 1. The zero weights on prefix layers ensure that (30a7de046ba0f31a:p5:108:6726a7277f11)",
+      "pdf_page": 5,
+      "printed_page": "not detected; PDF p. 5",
+      "summary": "d′ wd′"
+    },
+    {
+      "section": "109",
+      "heading": "PDF p. 5: 1. The zero weights on prefix layers ensure that (30a7de046ba0f31a:p5:109:7a2187f04ea0)",
+      "pdf_page": 5,
+      "printed_page": "not detected; PDF p. 5",
+      "summary": "and w0 =w 1 = 1, w2 =w 3 = 0. The zero"
+    },
+    {
+      "section": "110",
+      "heading": "PDF p. 5: 1. The zero weights on prefix layers ensure that (30a7de046ba0f31a:p5:110:0e35876a17b4)",
+      "pdf_page": 5,
+      "printed_page": "not detected; PDF p. 5",
+      "summary": "weights restrict Lprefix to prefix layers 0–1. The −log form gives large gradients at small overlaps and saturates as overlap approaches one. With"
+    },
+    {
+      "section": "111",
+      "heading": "PDF p. 5: 1. The zero weights on prefix layers ensure that (30a7de046ba0f31a:p5:111:d96f9e01dd49)",
+      "pdf_page": 5,
+      "printed_page": "not detected; PDF p. 5",
+      "summary": "Lprefix on layers 0–1 and Lglobal on layers 2–3, pre-"
+    },
+    {
+      "section": "112",
+      "heading": "PDF p. 5: 1. The zero weights on prefix layers ensure that (30a7de046ba0f31a:p5:112:fa6711045bfc)",
+      "pdf_page": 5,
+      "printed_page": "not detected; PDF p. 5",
+      "summary": "fix alignment and suffix separation act on disjoint depth ranges."
+    },
+    {
+      "section": "113",
+      "heading": "PDF p. 6: 1. The zero weights on prefix layers ensure that (30a7de046ba0f31a:p6:113:43dbcc1f6ffe)",
+      "pdf_page": 6,
+      "printed_page": "not detected; PDF p. 6",
+      "summary": "Combined SOL Objective.The full Soft Over- lap Loss combines the reconstruction terms with the two complementary triplet terms:"
+    },
+    {
+      "section": "114",
+      "heading": "PDF p. 6: 1. The zero weights on prefix layers ensure that (30a7de046ba0f31a:p6:114:73e61419b80a)",
+      "pdf_page": 6,
+      "printed_page": "not detected; PDF p. 6",
+      "summary": "LSOL =L recon +Lrq +α·L global +β·L prefix,(14)"
+    },
+    {
+      "section": "115",
+      "heading": "PDF p. 6: 1. The zero weights on prefix layers ensure that (30a7de046ba0f31a:p6:115:b503f26cc7b9)",
+      "pdf_page": 6,
+      "printed_page": "not detected; PDF p. 6",
+      "summary": "where Lglobal pushes negatives away at the suffix layers and Lprefix aligns positives at the prefix lay-"
+    },
+    {
+      "section": "116",
+      "heading": "PDF p. 6: 1. The zero weights on prefix layers ensure that (30a7de046ba0f31a:p6:116:2e07e37730ba)",
+      "pdf_page": 6,
+      "printed_page": "not detected; PDF p. 6",
+      "summary": "ers, with α and β scaling their contributions on top"
+    },
+    {
+      "section": "117",
+      "heading": "PDF p. 6: 1. The zero weights on prefix layers ensure that (30a7de046ba0f31a:p6:117:2192867f9b56)",
+      "pdf_page": 6,
+      "printed_page": "not detected; PDF p. 6",
+      "summary": "of the standard reconstruction objective. The down- stream generative retrieval model is then trained in the usual way on the frozen SIDs. 4 Experiments We design our experiments around three questions. (Q1) Does DSOL improve downstream generative retrieval relative to standard SID baselines on both public and industrial datasets? (Q2) Is POR a better metric for codebook quality than the global unifor- mity metrics (ICR, Gini) used today, i.e., does it track HR more reliably? (Q3) Do the individual components of DSOL (the prefix alignment loss and the global margin loss) contribute to its final performance?"
+    },
+    {
+      "section": "118",
+      "heading": "PDF p. 6: 4.1 Experimental Setup (30a7de046ba0f31a:p6:118:a311d57d12f9)",
+      "pdf_page": 6,
+      "printed_page": "not detected; PDF p. 6",
+      "summary": "4.1 Experimental Setup Datasets.We evaluate on two retrieval corpora chosen to cover the public e-commerce and in- dustrial search settings.ESCI-us(Reddy et al., 2022) is the US slice of the Amazon ESCI bench- mark with approximately 482k items in our pro-"
+    },
+    {
+      "section": "119",
+      "heading": "PDF p. 6: 4.1 Experimental Setup (30a7de046ba0f31a:p6:119:813d7c521979)",
+      "pdf_page": 6,
+      "printed_page": "not detected; PDF p. 6",
+      "summary": "cessed corpus (Table 6) and four relevance grades"
+    },
+    {
+      "section": "120",
+      "heading": "PDF p. 6: 4.1 Experimental Setup (30a7de046ba0f31a:p6:120:c2f964da82fa)",
+      "pdf_page": 6,
+      "printed_page": "not detected; PDF p. 6",
+      "summary": "(Exact,Substitute,Complement,Irrelevant). For triplet construction we take Exact items as the anchor/positive pool and Irrelevant/Complement items under the same query as hard negatives.In- dustrialis an industrial-scale search log from a commercial search platform; triplets are built from user clicks and a calibrated relevance score. Both"
+    },
+    {
+      "section": "121",
+      "heading": "PDF p. 6: 4.1 Experimental Setup (30a7de046ba0f31a:p6:121:8dce6d149d22)",
+      "pdf_page": 6,
+      "printed_page": "not detected; PDF p. 6",
+      "summary": "datasets are tokenized with SIDs of length L= 4"
+    },
+    {
+      "section": "122",
+      "heading": "PDF p. 6: 4.1 Experimental Setup (30a7de046ba0f31a:p6:122:c7f50264e32c)",
+      "pdf_page": 6,
+      "printed_page": "not detected; PDF p. 6",
+      "summary": "and codebook sizeK= 256."
+    },
+    {
+      "section": "123",
+      "heading": "PDF p. 6: 4.1 Experimental Setup (30a7de046ba0f31a:p6:123:786faf2e4506)",
+      "pdf_page": 6,
+      "printed_page": "not detected; PDF p. 6",
+      "summary": "Baselines.We compare against a ladder of re- trievers, organized by paradigm: (1)Sparse— BM25 (Robertson and Zaragoza, 2009) over the item text fields; (2)Dense— DPR (Karpukhin et al., 2020) with FAISS search (Johnson et al., 2019); (3)Quantization tokenizers—RQ- V AE(Rajput et al., 2023) (the TIGER tokenizer), K-means(Bradley et al., 2000; Luo et al., 2025) with residual clustering, andRQ-OPQ(Chen et al., 2025); (4)SID improvements—CRQ- V AE(Pang et al., 2025), a cluster-regularized residual quantizer trained with contrastive supervi- sion. For all quantization-based methods we fix the downstream generative model and only replace the SID tokenizer, which isolates the contribution of codebook quality. Generative backbone and training.We use a decoder-only Qwen3-0.6B (Yang et al., 2025) as the GR backbone on Industrial and an MT5- base (Xue et al., 2021) on ESCI-us. Training uses AdamW with learning rate10−4, batch size 32–128 (dataset dependent) and 30 epochs."
+    },
+    {
+      "section": "124",
+      "heading": "PDF p. 6: 4.1 Experimental Setup (30a7de046ba0f31a:p6:124:7334bc078a38)",
+      "pdf_page": 6,
+      "printed_page": "not detected; PDF p. 6",
+      "summary": "Metrics.We report Hit Rate at {10,100}"
+    },
+    {
+      "section": "125",
+      "heading": "PDF p. 6: 4.1 Experimental Setup (30a7de046ba0f31a:p6:125:84046dccd0e0)",
+      "pdf_page": 6,
+      "printed_page": "not detected; PDF p. 6",
+      "summary": "(HR@k) and Mean Reciprocal Rank at {10,100}"
+    },
+    {
+      "section": "126",
+      "heading": "PDF p. 6: 4.1 Experimental Setup (30a7de046ba0f31a:p6:126:cd53dad35746)",
+      "pdf_page": 6,
+      "printed_page": "not detected; PDF p. 6",
+      "summary": "(MRR@k) on the SID generation task, together with the codebook-quality metrics Overlap(a, p) and POR. For the correlation study (Section 4.3) we additionally report ICR and the Gini coefficient to demonstrate the contrast."
+    },
+    {
+      "section": "127",
+      "heading": "PDF p. 6: 4.2 Main Results (30a7de046ba0f31a:p6:127:ccf043bb89eb)",
+      "pdf_page": 6,
+      "printed_page": "not detected; PDF p. 6",
+      "summary": "4.2 Main Results"
+    },
+    {
+      "section": "128",
+      "heading": "PDF p. 6: 4.2 Main Results (30a7de046ba0f31a:p6:128:05f6f5a10034)",
+      "pdf_page": 6,
+      "printed_page": "not detected; PDF p. 6",
+      "summary": "Table 1 reports HR@k, MRR@k, ICR, and POR"
+    },
+    {
+      "section": "129",
+      "heading": "PDF p. 6: 4.2 Main Results (30a7de046ba0f31a:p6:129:051493ea0c64)",
+      "pdf_page": 6,
+      "printed_page": "not detected; PDF p. 6",
+      "summary": "on Industrial and ESCI-us. Three patterns stand out. First, against every generative retrieval baseline as well as BM25 and DPR, DSOL attains the best HR on both datasets: HR@100 of 0.210 on Industrial and 0.495 on ESCI-us, which shows that our code- book optimization is effective. DSOL also leads on MRR@10 and MRR@100 on both datasets. Second, DSOL achieves the highest POR among SID tokenizers (35.31% on Industrial, 33.96% on ESCI-us), confirming that the loss does optimize the pairwise overlap ranking it was designed for. We further quantify the correlation between POR and HR in Section 4.3. The margin between DSOL and CRQ-V AE de- serves a closer look, since both methods apply some form of contrastive supervision to the code- book. CRQ-V AE lacks an explicit suffix-separation mechanism: its ICR is markedly lower ( 61.32 on Industrial), suffix codes are reused more often, dis- tinct items collide on the same SID, and retrieval performance drops accordingly. DSOL avoids this by combining prefix alignment with an explicit suf- fix margin loss, which helps to yield both higher ICR and higher HR."
+    },
+    {
+      "section": "130",
+      "heading": "PDF p. 6: 4.3 Analysis of Codebook Metrics (30a7de046ba0f31a:p6:130:e3d8218e14fd)",
+      "pdf_page": 6,
+      "printed_page": "not detected; PDF p. 6",
+      "summary": "4.3 Analysis of Codebook Metrics To address Q2, we sweep several SID tokeniz- ers (RQ-V AE, K-means, CRQ-V AE, RQ-OPQ and DSOL) on the same corpus with identical down- stream training and record the codebook metrics"
+    },
+    {
+      "section": "131",
+      "heading": "PDF p. 7: 4.3 Analysis of Codebook Metrics (30a7de046ba0f31a:p7:131:b92613d94f9d)",
+      "pdf_page": 7,
+      "printed_page": "not detected; PDF p. 7",
+      "summary": "Table 1: Performance comparison of different retrieval methods on two datasets. HR@ k denotes Hit Rate at k"
+    },
+    {
+      "section": "132",
+      "heading": "PDF p. 7: 4.3 Analysis of Codebook Metrics (30a7de046ba0f31a:p7:132:1ed68625f476)",
+      "pdf_page": 7,
+      "printed_page": "not detected; PDF p. 7",
+      "summary": "and MRR@k denotes Mean Reciprocal Rank at k. ICR and POR are codebook-quality metrics and only apply to SID-based methods. Bold indicates the best result and underline indicates the second-best result. Dashes indicate metrics could not be computed in the current run. The results of the table are obtained from multiple runs. Model Industrial ESCI-us"
+    },
+    {
+      "section": "133",
+      "heading": "PDF p. 7: 4.3 Analysis of Codebook Metrics (30a7de046ba0f31a:p7:133:cacbc0fc7bca)",
+      "pdf_page": 7,
+      "printed_page": "not detected; PDF p. 7",
+      "summary": "HR@10 HR@100 MRR@10 MRR@100 ICR(%) POR(%)HR@10 HR@100 MRR@10 MRR@100 ICR(%) POR(%)"
+    },
+    {
+      "section": "134",
+      "heading": "PDF p. 7: 4.3 Analysis of Codebook Metrics (30a7de046ba0f31a:p7:134:dfa3c42b5968)",
+      "pdf_page": 7,
+      "printed_page": "not detected; PDF p. 7",
+      "summary": "BM25 0.153 0.191 0.085 0.097– – 0.255 0.405 0.148 0.157– –DPR 0.126 0.162 0.069 0.084– – 0.318 0.482 0.158 0.169 – –"
+    },
+    {
+      "section": "135",
+      "heading": "PDF p. 7: 4.3 Analysis of Codebook Metrics (30a7de046ba0f31a:p7:135:3890ef905d61)",
+      "pdf_page": 7,
+      "printed_page": "not detected; PDF p. 7",
+      "summary": "RQ-V AE 0.113 0.149 0.059 0.081 71.32 30.58 0.166 0.237 0.087 0.093 69.68 30.41RQ-kmeans0.128 0.157 0.071 0.084 70.81 32.26 0.231 0.291 0.136 0.140 71.23 31.52K-means 0.146 0.187 0.083 0.09872.7334.87 0.245 0.306 0.142 0.146 74.72 32.43RQ-OPQ 0.145 0.181 0.086 0.101 68.02 33.92 0.183 0.267 0.098 0.10276.3619.82CRQ-V AE0.151 0.196 0.079 0.103 61.32 34.51 0.314 0.451 0.157 0.162 62.83 33.02"
+    },
+    {
+      "section": "136",
+      "heading": "PDF p. 7: 4.3 Analysis of Codebook Metrics (30a7de046ba0f31a:p7:136:ff63a9c62d48)",
+      "pdf_page": 7,
+      "printed_page": "not detected; PDF p. 7",
+      "summary": "DSOL (Ours)0.166 0.210 0.093 0.10866.7035.31 0.337 0.495 0.172 0.17973.3933.96"
+    },
+    {
+      "section": "137",
+      "heading": "PDF p. 7: 4.3 Analysis of Codebook Metrics (30a7de046ba0f31a:p7:137:3549dbc286c7)",
+      "pdf_page": 7,
+      "printed_page": "not detected; PDF p. 7",
+      "summary": "20 22 24 26 28"
+    },
+    {
+      "section": "138",
+      "heading": "PDF p. 7: 4.3 Analysis of Codebook Metrics (30a7de046ba0f31a:p7:138:addc6a9ec394)",
+      "pdf_page": 7,
+      "printed_page": "not detected; PDF p. 7",
+      "summary": "Overlap(pos) (%) 0.15 0.16 0.17 0.18 0.19 0.20HR@100"
+    },
+    {
+      "section": "139",
+      "heading": "PDF p. 7: 4.3 Analysis of Codebook Metrics (30a7de046ba0f31a:p7:139:9a1bf5bc98e7)",
+      "pdf_page": 7,
+      "printed_page": "not detected; PDF p. 7",
+      "summary": "linear fit (slope=0.0050)"
+    },
+    {
+      "section": "140",
+      "heading": "PDF p. 7: 4.3 Analysis of Codebook Metrics (30a7de046ba0f31a:p7:140:ca011d37acc3)",
+      "pdf_page": 7,
+      "printed_page": "not detected; PDF p. 7",
+      "summary": "Low-HR region High-HR region DSOL RQ-VAE RQ-OPQ K-Means CRQ-VAE (a)Overlap(a, p)vs. HR@100"
+    },
+    {
+      "section": "141",
+      "heading": "PDF p. 7: 4.3 Analysis of Codebook Metrics (30a7de046ba0f31a:p7:141:a1adf5ce2a03)",
+      "pdf_page": 7,
+      "printed_page": "not detected; PDF p. 7",
+      "summary": "31 32 33 34 35 36"
+    },
+    {
+      "section": "142",
+      "heading": "PDF p. 7: 4.3 Analysis of Codebook Metrics (30a7de046ba0f31a:p7:142:828a9a077951)",
+      "pdf_page": 7,
+      "printed_page": "not detected; PDF p. 7",
+      "summary": "pos > neg (%) 0.15 0.16 0.17 0.18 0.19 0.20HR@100"
+    },
+    {
+      "section": "143",
+      "heading": "PDF p. 7: 4.3 Analysis of Codebook Metrics (30a7de046ba0f31a:p7:143:e224f7c56f15)",
+      "pdf_page": 7,
+      "printed_page": "not detected; PDF p. 7",
+      "summary": "linear fit (slope=0.0094)"
+    },
+    {
+      "section": "144",
+      "heading": "PDF p. 7: 4.3 Analysis of Codebook Metrics (30a7de046ba0f31a:p7:144:ef51c73fa43f)",
+      "pdf_page": 7,
+      "printed_page": "not detected; PDF p. 7",
+      "summary": "Low-HR region High-HR region DSOL RQ-VAE RQ-OPQ K-Means CRQ-VAE (b) POR vs. HR@100"
+    },
+    {
+      "section": "145",
+      "heading": "PDF p. 7: 4.3 Analysis of Codebook Metrics (30a7de046ba0f31a:p7:145:bd424ae53c04)",
+      "pdf_page": 7,
+      "printed_page": "not detected; PDF p. 7",
+      "summary": "Figure 3: POR-family metrics track HR@100 with a"
+    },
+    {
+      "section": "146",
+      "heading": "PDF p. 7: 4.3 Analysis of Codebook Metrics (30a7de046ba0f31a:p7:146:a4e955bb6809)",
+      "pdf_page": 7,
+      "printed_page": "not detected; PDF p. 7",
+      "summary": "single near-linear trend: r= 0.89 for Overlap(a, p)"
+    },
+    {
+      "section": "147",
+      "heading": "PDF p. 7: 4.3 Analysis of Codebook Metrics (30a7de046ba0f31a:p7:147:5a78b2078199)",
+      "pdf_page": 7,
+      "printed_page": "not detected; PDF p. 7",
+      "summary": "andr= 0.95for POR."
+    },
+    {
+      "section": "148",
+      "heading": "PDF p. 7: 4.3 Analysis of Codebook Metrics (30a7de046ba0f31a:p7:148:773b87f13e91)",
+      "pdf_page": 7,
+      "printed_page": "not detected; PDF p. 7",
+      "summary": "together with HR@100. Figure 3 shows that the"
+    },
+    {
+      "section": "149",
+      "heading": "PDF p. 7: 4.3 Analysis of Codebook Metrics (30a7de046ba0f31a:p7:149:4ebd93522017)",
+      "pdf_page": 7,
+      "printed_page": "not detected; PDF p. 7",
+      "summary": "two POR-family metrics track HR@100 along a single monotone, near-linear trend, with Pearson"
+    },
+    {
+      "section": "150",
+      "heading": "PDF p. 7: 4.3 Analysis of Codebook Metrics (30a7de046ba0f31a:p7:150:60f1437bf04a)",
+      "pdf_page": 7,
+      "printed_page": "not detected; PDF p. 7",
+      "summary": "r= 0.89 for Overlap(a, p)and r= 0.95 for POR."
+    },
+    {
+      "section": "151",
+      "heading": "PDF p. 7: 4.3 Analysis of Codebook Metrics (30a7de046ba0f31a:p7:151:30d39f0f047e)",
+      "pdf_page": 7,
+      "printed_page": "not detected; PDF p. 7",
+      "summary": "In contrast, the global uniformity metrics in Ta- ble 2 are uninformative (|r|<0.35 for both ICR and Gini): they describe how evenly the codebook is used, but not whether a given SID is representa- tive of its item. We will display the sample points of Gini and ICR in the Appendix to show their trends with HR@100."
+    },
+    {
+      "section": "152",
+      "heading": "PDF p. 7: 4.3 Analysis of Codebook Metrics (30a7de046ba0f31a:p7:152:6392935a3c29)",
+      "pdf_page": 7,
+      "printed_page": "not detected; PDF p. 7",
+      "summary": "Table 2: Pearson correlation between codebook metrics"
+    },
+    {
+      "section": "153",
+      "heading": "PDF p. 7: 4.3 Analysis of Codebook Metrics (30a7de046ba0f31a:p7:153:4618bfd6295e)",
+      "pdf_page": 7,
+      "printed_page": "not detected; PDF p. 7",
+      "summary": "and downstream HR@100. POR-family metrics are far better aligned with retrieval quality than global unifor- mity metrics. Metric Pearsonrvs. HR@100 ICR−0.33 Gini0.24 Overlap(a, p)0.89 POR0.95"
+    },
+    {
+      "section": "154",
+      "heading": "PDF p. 7: 4.3 Analysis of Codebook Metrics (30a7de046ba0f31a:p7:154:03f9bcccb261)",
+      "pdf_page": 7,
+      "printed_page": "not detected; PDF p. 7",
+      "summary": "Table 3: Ablation of DSOL components on Industrial."
+    },
+    {
+      "section": "155",
+      "heading": "PDF p. 7: 4.3 Analysis of Codebook Metrics (30a7de046ba0f31a:p7:155:43dccf391768)",
+      "pdf_page": 7,
+      "printed_page": "not detected; PDF p. 7",
+      "summary": "HR@100 is the downstream retrieval metric; POR is the triplet-ordering metric DSOL is designed to optimize. Variant HR@100 POR RQ-V AE (baseline)0.149 30.6% +L global 0.145 30.2% +L prefix 0.193 34.1% DSOL (full) 0.210 35.3%"
+    },
+    {
+      "section": "156",
+      "heading": "PDF p. 7: 4.4 Ablation Study (30a7de046ba0f31a:p7:156:ee26849b5b9c)",
+      "pdf_page": 7,
+      "printed_page": "not detected; PDF p. 7",
+      "summary": "4.4 Ablation Study"
+    },
+    {
+      "section": "157",
+      "heading": "PDF p. 7: 4.4 Ablation Study (30a7de046ba0f31a:p7:157:80aa5aa858e8)",
+      "pdf_page": 7,
+      "printed_page": "not detected; PDF p. 7",
+      "summary": "Table 3 adds DSOL’s two terms one at a time on"
+    },
+    {
+      "section": "158",
+      "heading": "PDF p. 7: 4.4 Ablation Study (30a7de046ba0f31a:p7:158:632554aaf77f)",
+      "pdf_page": 7,
+      "printed_page": "not detected; PDF p. 7",
+      "summary": "top of an RQ-V AE baseline. Starting from baseline, adding Lglobal slightly lowers both HR and POR (0.145, 30.2%): on its own, the suffix-only push pulls codewords apart and gives no compensating prefix alignment. Adding Lprefix, in contrast, raises both metrics (0.193, 34.1%), since constraining the prefix keeps semantically similar items in the same coarse bucket. Full DSOL combines the two and reaches the highest POR and HR@100. The two terms thus play complementary roles, with Lglobal providing the suffix-level separation andLprefix pro- viding the prefix-level alignment."
+    },
+    {
+      "section": "159",
+      "heading": "PDF p. 7: 4.5 Qualitative Case Study (30a7de046ba0f31a:p7:159:42258a8b4299)",
+      "pdf_page": 7,
+      "printed_page": "not detected; PDF p. 7",
+      "summary": "4.5 Qualitative Case Study For one high-volume query from the industrial- search log—“Peppa Pig Complete Collection (Chi-"
+    },
+    {
+      "section": "160",
+      "heading": "PDF p. 8: 4.5 Qualitative Case Study (30a7de046ba0f31a:p8:160:84aa3f81e71d)",
+      "pdf_page": 8,
+      "printed_page": "not detected; PDF p. 8",
+      "summary": "Table 4: SIDs assigned by DSOL and RQ-V AE to dis-"
+    },
+    {
+      "section": "161",
+      "heading": "PDF p. 8: 4.5 Qualitative Case Study (30a7de046ba0f31a:p8:161:76190c4ab542)",
+      "pdf_page": 8,
+      "printed_page": "not detected; PDF p. 8",
+      "summary": "tinct videos retrieved under the same queryPeppa Pig Complete Collection (Chinese version)on Industrial. The red prefix is shared by all seven DSOL SIDs. The blue first-layer code is shared by four RQ-V AE SIDs. Q: Peppa Pig Complete Collection (Chinese version) DSOL (Ours) RQ-V AE <A_77,B_71,C_137,D_208> <A_2,B_68,C_246,D_218> <A_77,B_71,C_191,D_248> <A_2,B_223,C_250,D_117> <A_77,B_71,C_239,D_115> <A_114,B_196,C_23,D_102> <A_77,B_71,C_171,D_84> <A_247,B_21,C_195,D_218> <A_77,B_71,C_239,D_166> <A_151,B_89,C_170,D_218> <A_77,B_71,C_129,D_119> <A_2,B_68,C_50,D_218> <A_77,B_71,C_137,D_8> <A_2,B_63,C_103,D_218> (a) DSOL —A_77 (b) RQ-V AE —A_2"
+    },
+    {
+      "section": "162",
+      "heading": "PDF p. 8: 4.5 Qualitative Case Study (30a7de046ba0f31a:p8:162:727687dde797)",
+      "pdf_page": 8,
+      "printed_page": "not detected; PDF p. 8",
+      "summary": "Figure 4: Word clouds of the dominant first-layer pre-"
+    },
+    {
+      "section": "163",
+      "heading": "PDF p. 8: 4.5 Qualitative Case Study (30a7de046ba0f31a:p8:163:992515d9e566)",
+      "pdf_page": 8,
+      "printed_page": "not detected; PDF p. 8",
+      "summary": "image under the same query. Red words in (b) are annotations for tokens semantically off the query intent. nese version)”—we compare the SIDs that DSOL and RQ-V AE assign to seven returned videos (Ta- ble 4). Under DSOL all SIDs share the prefix A_77, B_71 . In contrast, under RQ-V AE the videos scatter across four first-layer codes, and the four sharing A_2 use three distinct second-layer codes. The same gap shows up at the corpus level"
+    },
+    {
+      "section": "164",
+      "heading": "PDF p. 8: 4.5 Qualitative Case Study (30a7de046ba0f31a:p8:164:a7c262d58c45)",
+      "pdf_page": 8,
+      "printed_page": "not detected; PDF p. 8",
+      "summary": "(Figure 4): DSOL’s A_77 pre-image consists of"
+    },
+    {
+      "section": "165",
+      "heading": "PDF p. 8: 4.5 Qualitative Case Study (30a7de046ba0f31a:p8:165:4e2899292a4b)",
+      "pdf_page": 8,
+      "printed_page": "not detected; PDF p. 8",
+      "summary": "children-animation tokens (Peppa,cartoon,kids), whereas RQ-V AE’sA_2 pre-image mixes the car- toon head with off-topic words highlighted in red (e.g., game- and horror-related), which we man- ually marked after the run as semantically incon- sistent with the query intent. The numerical gap measured by Overlap(a, p)and HR@100 thus has a clean linguistic correlate: DSOL’s prefix codes carry query intent and RQ-V AE’s do not."
+    },
+    {
+      "section": "166",
+      "heading": "PDF p. 8: 4.6 Hyperparameter Sensitivity (30a7de046ba0f31a:p8:166:de0e722e0973)",
+      "pdf_page": 8,
+      "printed_page": "not detected; PDF p. 8",
+      "summary": "4.6 Hyperparameter Sensitivity"
+    },
+    {
+      "section": "167",
+      "heading": "PDF p. 8: 4.6 Hyperparameter Sensitivity (30a7de046ba0f31a:p8:167:6ef8442a04a9)",
+      "pdf_page": 8,
+      "printed_page": "not detected; PDF p. 8",
+      "summary": "We sweep the two SOL coefficients α and β over"
+    },
+    {
+      "section": "168",
+      "heading": "PDF p. 8: 4.6 Hyperparameter Sensitivity (30a7de046ba0f31a:p8:168:a70dde65a6a0)",
+      "pdf_page": 8,
+      "printed_page": "not detected; PDF p. 8",
+      "summary": "a 5×5 grid in {0.5,0.2,0.1,10 −2,10 −3} on In-"
+    },
+    {
+      "section": "169",
+      "heading": "PDF p. 8: 4.6 Hyperparameter Sensitivity (30a7de046ba0f31a:p8:169:3a43a161593e)",
+      "pdf_page": 8,
+      "printed_page": "not detected; PDF p. 8",
+      "summary": "dustrial and report HR@100 in Figure 5. Across"
+    },
+    {
+      "section": "170",
+      "heading": "PDF p. 8: 4.6 Hyperparameter Sensitivity (30a7de046ba0f31a:p8:170:c5cb048ea571)",
+      "pdf_page": 8,
+      "printed_page": "not detected; PDF p. 8",
+      "summary": "the broad central region (any α paired with β∈"
+    },
+    {
+      "section": "171",
+      "heading": "PDF p. 8: 4.6 Hyperparameter Sensitivity (30a7de046ba0f31a:p8:171:889fcf2d21d8)",
+      "pdf_page": 8,
+      "printed_page": "not detected; PDF p. 8",
+      "summary": "{10−2,10 −1}), HR@100 ranges from 0.188 to"
+    },
+    {
+      "section": "172",
+      "heading": "PDF p. 8: 4.6 Hyperparameter Sensitivity (30a7de046ba0f31a:p8:172:78e25ea660db)",
+      "pdf_page": 8,
+      "printed_page": "not detected; PDF p. 8",
+      "summary": "0.210, indicating that DSOL is largely insensi- tive to either coefficient. Performance only drops"
+    },
+    {
+      "section": "173",
+      "heading": "PDF p. 8: 4.6 Hyperparameter Sensitivity (30a7de046ba0f31a:p8:173:14a5cb211407)",
+      "pdf_page": 8,
+      "printed_page": "not detected; PDF p. 8",
+      "summary": "0.5 0.2 0.1 1e-2 1e-3"
+    },
+    {
+      "section": "174",
+      "heading": "PDF p. 8: 4.6 Hyperparameter Sensitivity (30a7de046ba0f31a:p8:174:2245c1c8daf7)",
+      "pdf_page": 8,
+      "printed_page": "not detected; PDF p. 8",
+      "summary": "β"
+    },
+    {
+      "section": "175",
+      "heading": "PDF p. 8: 4.6 Hyperparameter Sensitivity (30a7de046ba0f31a:p8:175:1943bed8e409)",
+      "pdf_page": 8,
+      "printed_page": "not detected; PDF p. 8",
+      "summary": "0.5 0.2 0.1 1e-2"
+    },
+    {
+      "section": "176",
+      "heading": "PDF p. 8: 4.6 Hyperparameter Sensitivity (30a7de046ba0f31a:p8:176:944eaad646fb)",
+      "pdf_page": 8,
+      "printed_page": "not detected; PDF p. 8",
+      "summary": "1e-3 α"
+    },
+    {
+      "section": "177",
+      "heading": "PDF p. 8: 4.6 Hyperparameter Sensitivity (30a7de046ba0f31a:p8:177:e765f2113788)",
+      "pdf_page": 8,
+      "printed_page": "not detected; PDF p. 8",
+      "summary": "14.5 17.8 19.1 20.1 18.3"
+    },
+    {
+      "section": "178",
+      "heading": "PDF p. 8: 4.6 Hyperparameter Sensitivity (30a7de046ba0f31a:p8:178:3038b67de144)",
+      "pdf_page": 8,
+      "printed_page": "not detected; PDF p. 8",
+      "summary": "14.7 17.9 19.4 21.0 18.1"
+    },
+    {
+      "section": "179",
+      "heading": "PDF p. 8: 4.6 Hyperparameter Sensitivity (30a7de046ba0f31a:p8:179:b089c5dcdba9)",
+      "pdf_page": 8,
+      "printed_page": "not detected; PDF p. 8",
+      "summary": "14.5 17.3 18.9 20.7 18.2"
+    },
+    {
+      "section": "180",
+      "heading": "PDF p. 8: 4.6 Hyperparameter Sensitivity (30a7de046ba0f31a:p8:180:f5459162110a)",
+      "pdf_page": 8,
+      "printed_page": "not detected; PDF p. 8",
+      "summary": "14.3 17.2 18.8 20.3 18.1"
+    },
+    {
+      "section": "181",
+      "heading": "PDF p. 8: 4.6 Hyperparameter Sensitivity (30a7de046ba0f31a:p8:181:8a6870a54adb)",
+      "pdf_page": 8,
+      "printed_page": "not detected; PDF p. 8",
+      "summary": "14.2 17.2 18.9 20.3 18.0"
+    },
+    {
+      "section": "182",
+      "heading": "PDF p. 8: 4.6 Hyperparameter Sensitivity (30a7de046ba0f31a:p8:182:57cec363ad4c)",
+      "pdf_page": 8,
+      "printed_page": "not detected; PDF p. 8",
+      "summary": "15 16 17 18 19 20 21"
+    },
+    {
+      "section": "183",
+      "heading": "PDF p. 8: 4.6 Hyperparameter Sensitivity (30a7de046ba0f31a:p8:183:44cf30476ba6)",
+      "pdf_page": 8,
+      "printed_page": "not detected; PDF p. 8",
+      "summary": "Figure 5: Sensitivity analysis of the Lglobal weight α"
+    },
+    {
+      "section": "184",
+      "heading": "PDF p. 8: 4.6 Hyperparameter Sensitivity (30a7de046ba0f31a:p8:184:cae033435d29)",
+      "pdf_page": 8,
+      "printed_page": "not detected; PDF p. 8",
+      "summary": "and the Lprefix weight β. Cell values show HR@100 as"
+    },
+    {
+      "section": "185",
+      "heading": "PDF p. 8: 4.6 Hyperparameter Sensitivity (30a7de046ba0f31a:p8:185:95a53fbb9b41)",
+      "pdf_page": 8,
+      "printed_page": "not detected; PDF p. 8",
+      "summary": "a percentage."
+    },
+    {
+      "section": "186",
+      "heading": "PDF p. 8: 4.6 Hyperparameter Sensitivity (30a7de046ba0f31a:p8:186:a8486f1d4020)",
+      "pdf_page": 8,
+      "printed_page": "not detected; PDF p. 8",
+      "summary": "sharply at β= 0.5 , where HR@100 ranges from"
+    },
+    {
+      "section": "187",
+      "heading": "PDF p. 8: 4.6 Hyperparameter Sensitivity (30a7de046ba0f31a:p8:187:f1f3b2a01b16)",
+      "pdf_page": 8,
+      "printed_page": "not detected; PDF p. 8",
+      "summary": "0.142 to 0.147 because an overweighted prefix loss collapses the codebook into a single coarse bucket."
+    },
+    {
+      "section": "188",
+      "heading": "PDF p. 8: 4.6 Hyperparameter Sensitivity (30a7de046ba0f31a:p8:188:f047c7481b76)",
+      "pdf_page": 8,
+      "printed_page": "not detected; PDF p. 8",
+      "summary": "β= 10 −3 is also slightly worse since the pre-"
+    },
+    {
+      "section": "189",
+      "heading": "PDF p. 8: 4.6 Hyperparameter Sensitivity (30a7de046ba0f31a:p8:189:b6bac493376c)",
+      "pdf_page": 8,
+      "printed_page": "not detected; PDF p. 8",
+      "summary": "fix signal becomes too weak. The plateau around"
+    },
+    {
+      "section": "190",
+      "heading": "PDF p. 8: 4.6 Hyperparameter Sensitivity (30a7de046ba0f31a:p8:190:a9218946a574)",
+      "pdf_page": 8,
+      "printed_page": "not detected; PDF p. 8",
+      "summary": "(α, β) = (0.2,10−2) confirms that DSOL is robust"
+    },
+    {
+      "section": "191",
+      "heading": "PDF p. 8: 4.6 Hyperparameter Sensitivity (30a7de046ba0f31a:p8:191:a3ca340e31f0)",
+      "pdf_page": 8,
+      "printed_page": "not detected; PDF p. 8",
+      "summary": "within a sensible range."
+    },
+    {
+      "section": "192",
+      "heading": "PDF p. 8: 4.7 Cost of POR Evaluation vs. Downstream (30a7de046ba0f31a:p8:192:60004a736b51)",
+      "pdf_page": 8,
+      "printed_page": "not detected; PDF p. 8",
+      "summary": "4.7 Cost of POR Evaluation vs. Downstream SFT POR is designed as a cheap proxy that tells us whether a codebook is worth pushing through SFT."
+    },
+    {
+      "section": "193",
+      "heading": "PDF p. 8: 4.7 Cost of POR Evaluation vs. Downstream (30a7de046ba0f31a:p8:193:dfd7dd6924f7)",
+      "pdf_page": 8,
+      "printed_page": "not detected; PDF p. 8",
+      "summary": "Table 5 compares the cost of computing POR with"
+    },
+    {
+      "section": "194",
+      "heading": "PDF p. 8: 4.7 Cost of POR Evaluation vs. Downstream (30a7de046ba0f31a:p8:194:c29d617a089a)",
+      "pdf_page": 8,
+      "printed_page": "not detected; PDF p. 8",
+      "summary": "that of a full SFT round on Qwen3-0.6B (8×H20 96G). Compared with SFT, POR adds only about"
+    },
+    {
+      "section": "195",
+      "heading": "PDF p. 8: 1.8 GB of disk for the triplet embedding cache and (30a7de046ba0f31a:p8:195:5222d00b28bf)",
+      "pdf_page": 8,
+      "printed_page": "not detected; PDF p. 8",
+      "summary": "1.8 GB of disk for the triplet embedding cache and"
+    },
+    {
+      "section": "196",
+      "heading": "PDF p. 8: 4.8 MB for the docid triplet table. Because POR (30a7de046ba0f31a:p8:196:cdde05cdc0f0)",
+      "pdf_page": 8,
+      "printed_page": "not detected; PDF p. 8",
+      "summary": "4.8 MB for the docid triplet table. Because POR only compares the longest matching prefix among the three triplet members, the computation is ex- tremely lightweight. On the629,736-triplet Indus- trial set it finishes in roughly 10 seconds with no GPU usage, while SFT takes 118 minutes to con- verge. This asymmetry matters when sweeping codebook sizes, layer counts, loss variants, and seeds. Using POR as a pre-filter, where SFT runs only on candidates above a POR threshold, lets compute concentrate on the candidates with the highest expected downstream gain."
+    },
+    {
+      "section": "197",
+      "heading": "PDF p. 8: 4.8 MB for the docid triplet table. Because POR (30a7de046ba0f31a:p8:197:126cc28d75f7)",
+      "pdf_page": 8,
+      "printed_page": "not detected; PDF p. 8",
+      "summary": "Table 5: Resource cost of POR vs. SFT (8×H20 96G)."
+    },
+    {
+      "section": "198",
+      "heading": "PDF p. 8: 4.8 MB for the docid triplet table. Because POR (30a7de046ba0f31a:p8:198:41577cedafb8)",
+      "pdf_page": 8,
+      "printed_page": "not detected; PDF p. 8",
+      "summary": "Stage Extra Disk Wall Time POR1.8GB emb.+ 4.8MB triplets∼10s (CPU) SFT none118min"
+    },
+    {
+      "section": "199",
+      "heading": "PDF p. 9: 4.8 MB for the docid triplet table. Because POR (30a7de046ba0f31a:p9:199:db1997c49814)",
+      "pdf_page": 9,
+      "printed_page": "not detected; PDF p. 9",
+      "summary": "5 Conclusion We argued that codebook quality for generative re- trieval should be measured by a per-triplet ranking indicator rather than a global uniformity statistic. On top of a prefix-based Overlap distance we pro- posed POR, which correlates strongly with down- stream HR (Pearson r≈0.9 ) where ICR and Gini do not. Turning POR into a training objective gave DSOL, a differentiable loss with asymmetric prefix- pull and suffix-push constraints. DSOL improves HR and POR over the strongest SID baseline on two datasets, showing that the metric and the loss optimize the same property. The metric-as-loss recipe of defining what matters per item and then deriving its continuous relaxation should general- ize to other generative-retrieval problems where discrete structure meets ranking objectives. Limitations Firstly, we do not yet report online A/B test results. The online serving pipeline is still under devel- opment and we report only offline metrics in this paper. Additionally, our triplet construction relies on both an interaction signal (e.g., clicks) and a query–item relevance signal. It therefore general- izes naturally to any industrial setting that exposes the two signals together, but it does not directly cover datasets that provide neither. In such cold- supervision scenarios, building reliable triplets is it- self an open problem that we leave to future work. Acknowledgments This research was supported by CCF-Tencent Rhino-Bird Open Research Fund, the Na-"
+    },
+    {
+      "section": "200",
+      "heading": "PDF p. 9: 4.8 MB for the docid triplet table. Because POR (30a7de046ba0f31a:p9:200:61ee70018055)",
+      "pdf_page": 9,
+      "printed_page": "not detected; PDF p. 9",
+      "summary": "tional Natural Science Foundation of China (62306117 and 62406114), the Guangdong S&T Programme (2025B0101120007), the Guang- dong Basic and Applied Basic Research Foun- dation (2026A1515011478, 2026A1515011710 and 2025A1515011413) and GJYC program of Guangzhou (2024D03J0005)."
+    }
+  ]
+}

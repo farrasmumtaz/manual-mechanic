@@ -1,0 +1,943 @@
+{
+  "scope": "general",
+  "manufacturer": "Not applicable: scientific research, not manufacturer documentation",
+  "publisher": "MDPI",
+  "source_host": "doi.org (resolver; original download host not established)",
+  "document_number": "10.3390/app15168841",
+  "revision": "Not stated: source identified by DOI or SHA-256",
+  "url": "https://doi.org/10.3390/app15168841",
+  "source_sha256": "1eb77e12d6ebc8e0f03f5c902bbf1cdb8720193279047ccaaee18e04aace5368",
+  "rights_status": "local_research_unverified",
+  "applicability": [],
+  "locations": {
+    "1 PDF p. 1: Abstract (1eb77e12d6ebc8e0:p1:1:96998c7a055b)": {
+      "section": "1",
+      "pdf_page": 1,
+      "printed_page": "not detected; PDF p. 1"
+    },
+    "2 PDF p. 1: 1. Introduction (1eb77e12d6ebc8e0:p1:2:a1f12970794c)": {
+      "section": "2",
+      "pdf_page": 1,
+      "printed_page": "not detected; PDF p. 1"
+    },
+    "3 PDF p. 2: 1. Introduction (1eb77e12d6ebc8e0:p2:3:e5b72b05b014)": {
+      "section": "3",
+      "pdf_page": 2,
+      "printed_page": "2 of 22"
+    },
+    "4 PDF p. 2: 1. Introduction (1eb77e12d6ebc8e0:p2:4:d81f2d0497ff)": {
+      "section": "4",
+      "pdf_page": 2,
+      "printed_page": "2 of 22"
+    },
+    "5 PDF p. 2: 2. Related Work (1eb77e12d6ebc8e0:p2:5:d6df369bbcd2)": {
+      "section": "5",
+      "pdf_page": 2,
+      "printed_page": "2 of 22"
+    },
+    "6 PDF p. 2: 2.1. Traditional Statistical Methods (1eb77e12d6ebc8e0:p2:6:3bea52378c50)": {
+      "section": "6",
+      "pdf_page": 2,
+      "printed_page": "2 of 22"
+    },
+    "7 PDF p. 3: 2.1. Traditional Statistical Methods (1eb77e12d6ebc8e0:p3:7:0db1b98fe868)": {
+      "section": "7",
+      "pdf_page": 3,
+      "printed_page": "3 of 22"
+    },
+    "8 PDF p. 3: 2.1. Traditional Statistical Methods (1eb77e12d6ebc8e0:p3:8:8848919e9958)": {
+      "section": "8",
+      "pdf_page": 3,
+      "printed_page": "3 of 22"
+    },
+    "9 PDF p. 3: 2.2. Machine Learning Approaches (1eb77e12d6ebc8e0:p3:9:797950e55eb3)": {
+      "section": "9",
+      "pdf_page": 3,
+      "printed_page": "3 of 22"
+    },
+    "10 PDF p. 3: 2.2. Machine Learning Approaches (1eb77e12d6ebc8e0:p3:10:02b951efd053)": {
+      "section": "10",
+      "pdf_page": 3,
+      "printed_page": "3 of 22"
+    },
+    "11 PDF p. 4: 2.2. Machine Learning Approaches (1eb77e12d6ebc8e0:p4:11:a214679f686a)": {
+      "section": "11",
+      "pdf_page": 4,
+      "printed_page": "4 of 22"
+    },
+    "12 PDF p. 4: 2.2. Machine Learning Approaches (1eb77e12d6ebc8e0:p4:12:97fa941dbb1a)": {
+      "section": "12",
+      "pdf_page": 4,
+      "printed_page": "4 of 22"
+    },
+    "13 PDF p. 4: 2.3. Ensemble Methods (1eb77e12d6ebc8e0:p4:13:0117391081b2)": {
+      "section": "13",
+      "pdf_page": 4,
+      "printed_page": "4 of 22"
+    },
+    "14 PDF p. 4: 2.3. Ensemble Methods (1eb77e12d6ebc8e0:p4:14:429ca41a78c6)": {
+      "section": "14",
+      "pdf_page": 4,
+      "printed_page": "4 of 22"
+    },
+    "15 PDF p. 5: 2.4. Deep Learning and Transformer Models (1eb77e12d6ebc8e0:p5:15:1493c7626ad4)": {
+      "section": "15",
+      "pdf_page": 5,
+      "printed_page": "5 of 22"
+    },
+    "16 PDF p. 5: 2.4. Deep Learning and Transformer Models (1eb77e12d6ebc8e0:p5:16:b7aef0e8d98f)": {
+      "section": "16",
+      "pdf_page": 5,
+      "printed_page": "5 of 22"
+    },
+    "17 PDF p. 5: 2.5. Gaps in Existing Research (1eb77e12d6ebc8e0:p5:17:30cce9ccbd1c)": {
+      "section": "17",
+      "pdf_page": 5,
+      "printed_page": "5 of 22"
+    },
+    "18 PDF p. 5: 2.5. Gaps in Existing Research (1eb77e12d6ebc8e0:p5:18:1153b105ab17)": {
+      "section": "18",
+      "pdf_page": 5,
+      "printed_page": "5 of 22"
+    },
+    "19 PDF p. 6: 2.5. Gaps in Existing Research (1eb77e12d6ebc8e0:p6:19:fc741eb72818)": {
+      "section": "19",
+      "pdf_page": 6,
+      "printed_page": "6 of 22"
+    },
+    "20 PDF p. 6: 2.5. Gaps in Existing Research (1eb77e12d6ebc8e0:p6:20:40ad9ea86792)": {
+      "section": "20",
+      "pdf_page": 6,
+      "printed_page": "6 of 22"
+    },
+    "21 PDF p. 6: 2.6. Contributions of This Study (1eb77e12d6ebc8e0:p6:21:04b05db2a258)": {
+      "section": "21",
+      "pdf_page": 6,
+      "printed_page": "6 of 22"
+    },
+    "22 PDF p. 6: 2.6. Contributions of This Study (1eb77e12d6ebc8e0:p6:22:f0c6ac9a51a3)": {
+      "section": "22",
+      "pdf_page": 6,
+      "printed_page": "6 of 22"
+    },
+    "23 PDF p. 7: 2.6. Contributions of This Study (1eb77e12d6ebc8e0:p7:23:a6f476e45746)": {
+      "section": "23",
+      "pdf_page": 7,
+      "printed_page": "7 of 22"
+    },
+    "24 PDF p. 7: 2.6. Contributions of This Study (1eb77e12d6ebc8e0:p7:24:11b5dabb6a4e)": {
+      "section": "24",
+      "pdf_page": 7,
+      "printed_page": "7 of 22"
+    },
+    "25 PDF p. 7: 3. Materials and Methods (1eb77e12d6ebc8e0:p7:25:d3709330e28a)": {
+      "section": "25",
+      "pdf_page": 7,
+      "printed_page": "7 of 22"
+    },
+    "26 PDF p. 7: 3.1. Experimental Setup (1eb77e12d6ebc8e0:p7:26:fb667d9d7f66)": {
+      "section": "26",
+      "pdf_page": 7,
+      "printed_page": "7 of 22"
+    },
+    "27 PDF p. 7: 3.1. Experimental Setup (1eb77e12d6ebc8e0:p7:27:219adf4fb8db)": {
+      "section": "27",
+      "pdf_page": 7,
+      "printed_page": "7 of 22"
+    },
+    "28 PDF p. 7: 3.1. Experimental Setup (1eb77e12d6ebc8e0:p7:28:53b1e0870cd1)": {
+      "section": "28",
+      "pdf_page": 7,
+      "printed_page": "7 of 22"
+    },
+    "29 PDF p. 8: 3.2. Datasets (1eb77e12d6ebc8e0:p8:29:9778c4af621e)": {
+      "section": "29",
+      "pdf_page": 8,
+      "printed_page": "8 of 22"
+    },
+    "30 PDF p. 8: 3.2. Datasets (1eb77e12d6ebc8e0:p8:30:ad8d4030afdf)": {
+      "section": "30",
+      "pdf_page": 8,
+      "printed_page": "8 of 22"
+    },
+    "31 PDF p. 8: 3.2. Datasets (1eb77e12d6ebc8e0:p8:31:0db2ea4ce935)": {
+      "section": "31",
+      "pdf_page": 8,
+      "printed_page": "8 of 22"
+    },
+    "32 PDF p. 8: 3.2. Datasets (1eb77e12d6ebc8e0:p8:32:4a35fa67cbbd)": {
+      "section": "32",
+      "pdf_page": 8,
+      "printed_page": "8 of 22"
+    },
+    "33 PDF p. 8: 3.2. Datasets (1eb77e12d6ebc8e0:p8:33:d854794b844f)": {
+      "section": "33",
+      "pdf_page": 8,
+      "printed_page": "8 of 22"
+    },
+    "34 PDF p. 8: 3.3. Data Preprocessing and Feature Selection (1eb77e12d6ebc8e0:p8:34:aa431e99e248)": {
+      "section": "34",
+      "pdf_page": 8,
+      "printed_page": "8 of 22"
+    },
+    "35 PDF p. 8: 3.3. Data Preprocessing and Feature Selection (1eb77e12d6ebc8e0:p8:35:f1c76131523e)": {
+      "section": "35",
+      "pdf_page": 8,
+      "printed_page": "8 of 22"
+    },
+    "36 PDF p. 8: 3.3. Data Preprocessing and Feature Selection (1eb77e12d6ebc8e0:p8:36:ff59ed1e562b)": {
+      "section": "36",
+      "pdf_page": 8,
+      "printed_page": "8 of 22"
+    },
+    "37 PDF p. 8: 3.3. Data Preprocessing and Feature Selection (1eb77e12d6ebc8e0:p8:37:6b5843d08462)": {
+      "section": "37",
+      "pdf_page": 8,
+      "printed_page": "8 of 22"
+    },
+    "38 PDF p. 8: 3.3. Data Preprocessing and Feature Selection (1eb77e12d6ebc8e0:p8:38:57e72c55cfb5)": {
+      "section": "38",
+      "pdf_page": 8,
+      "printed_page": "8 of 22"
+    },
+    "39 PDF p. 9: 3.3. Data Preprocessing and Feature Selection (1eb77e12d6ebc8e0:p9:39:5d048339e44e)": {
+      "section": "39",
+      "pdf_page": 9,
+      "printed_page": "9 of 22"
+    },
+    "40 PDF p. 9: 3.4. Model Overview and Training (1eb77e12d6ebc8e0:p9:40:6d9b7cc00813)": {
+      "section": "40",
+      "pdf_page": 9,
+      "printed_page": "9 of 22"
+    },
+    "41 PDF p. 9: 3.4.1. Model Architecture (1eb77e12d6ebc8e0:p9:41:df1369b348ce)": {
+      "section": "41",
+      "pdf_page": 9,
+      "printed_page": "9 of 22"
+    },
+    "42 PDF p. 9: 3.4.1. Model Architecture (1eb77e12d6ebc8e0:p9:42:8f3374cc445b)": {
+      "section": "42",
+      "pdf_page": 9,
+      "printed_page": "9 of 22"
+    },
+    "43 PDF p. 9: 3.4.1. Model Architecture (1eb77e12d6ebc8e0:p9:43:4b0500fc25ab)": {
+      "section": "43",
+      "pdf_page": 9,
+      "printed_page": "9 of 22"
+    },
+    "44 PDF p. 9: 3.4.1. Model Architecture (1eb77e12d6ebc8e0:p9:44:be3445c67b35)": {
+      "section": "44",
+      "pdf_page": 9,
+      "printed_page": "9 of 22"
+    },
+    "45 PDF p. 9: 3.4.1. Model Architecture (1eb77e12d6ebc8e0:p9:45:4b2af2259209)": {
+      "section": "45",
+      "pdf_page": 9,
+      "printed_page": "9 of 22"
+    },
+    "46 PDF p. 9: 3.4.2. Data Preprocessing (1eb77e12d6ebc8e0:p9:46:49b47a6495bc)": {
+      "section": "46",
+      "pdf_page": 9,
+      "printed_page": "9 of 22"
+    },
+    "47 PDF p. 10: 3.4.2. Data Preprocessing (1eb77e12d6ebc8e0:p10:47:2c3dac14dac8)": {
+      "section": "47",
+      "pdf_page": 10,
+      "printed_page": "10 of 22"
+    },
+    "48 PDF p. 10: 3.4.3. Model Training (1eb77e12d6ebc8e0:p10:48:52b31e36bf13)": {
+      "section": "48",
+      "pdf_page": 10,
+      "printed_page": "10 of 22"
+    },
+    "49 PDF p. 10: 3.4.3. Model Training (1eb77e12d6ebc8e0:p10:49:9a3ee7d77d6b)": {
+      "section": "49",
+      "pdf_page": 10,
+      "printed_page": "10 of 22"
+    },
+    "50 PDF p. 10: 3.4.3. Model Training (1eb77e12d6ebc8e0:p10:50:73929744c469)": {
+      "section": "50",
+      "pdf_page": 10,
+      "printed_page": "10 of 22"
+    },
+    "51 PDF p. 10: 3.4.3. Model Training (1eb77e12d6ebc8e0:p10:51:d187347d91f0)": {
+      "section": "51",
+      "pdf_page": 10,
+      "printed_page": "10 of 22"
+    },
+    "52 PDF p. 10: 3.4.3. Model Training (1eb77e12d6ebc8e0:p10:52:3e803ce4c9fa)": {
+      "section": "52",
+      "pdf_page": 10,
+      "printed_page": "10 of 22"
+    },
+    "53 PDF p. 10: 3.4.3. Model Training (1eb77e12d6ebc8e0:p10:53:35d8a879e1c1)": {
+      "section": "53",
+      "pdf_page": 10,
+      "printed_page": "10 of 22"
+    },
+    "54 PDF p. 10: 3.4.3. Model Training (1eb77e12d6ebc8e0:p10:54:758e3d81dfb9)": {
+      "section": "54",
+      "pdf_page": 10,
+      "printed_page": "10 of 22"
+    },
+    "55 PDF p. 10: 3.4.3. Model Training (1eb77e12d6ebc8e0:p10:55:f39c96f88e66)": {
+      "section": "55",
+      "pdf_page": 10,
+      "printed_page": "10 of 22"
+    },
+    "56 PDF p. 10: 3.4.3. Model Training (1eb77e12d6ebc8e0:p10:56:5de63d0a956e)": {
+      "section": "56",
+      "pdf_page": 10,
+      "printed_page": "10 of 22"
+    },
+    "57 PDF p. 10: 3.4.3. Model Training (1eb77e12d6ebc8e0:p10:57:c76eee4626b0)": {
+      "section": "57",
+      "pdf_page": 10,
+      "printed_page": "10 of 22"
+    },
+    "58 PDF p. 10: 3.4.3. Model Training (1eb77e12d6ebc8e0:p10:58:929e8b085ac4)": {
+      "section": "58",
+      "pdf_page": 10,
+      "printed_page": "10 of 22"
+    },
+    "59 PDF p. 10: 3.4.3. Model Training (1eb77e12d6ebc8e0:p10:59:0459f97c008f)": {
+      "section": "59",
+      "pdf_page": 10,
+      "printed_page": "10 of 22"
+    },
+    "60 PDF p. 10: 3.4.3. Model Training (1eb77e12d6ebc8e0:p10:60:da9728d1ea54)": {
+      "section": "60",
+      "pdf_page": 10,
+      "printed_page": "10 of 22"
+    },
+    "61 PDF p. 10: 3.4.3. Model Training (1eb77e12d6ebc8e0:p10:61:6b2f7eb598af)": {
+      "section": "61",
+      "pdf_page": 10,
+      "printed_page": "10 of 22"
+    },
+    "62 PDF p. 10: 3.4.3. Model Training (1eb77e12d6ebc8e0:p10:62:763373b8d22e)": {
+      "section": "62",
+      "pdf_page": 10,
+      "printed_page": "10 of 22"
+    },
+    "63 PDF p. 10: 3.4.3. Model Training (1eb77e12d6ebc8e0:p10:63:9b2c8a6e7ec3)": {
+      "section": "63",
+      "pdf_page": 10,
+      "printed_page": "10 of 22"
+    },
+    "64 PDF p. 10: 3.4.3. Model Training (1eb77e12d6ebc8e0:p10:64:ed79c61510b9)": {
+      "section": "64",
+      "pdf_page": 10,
+      "printed_page": "10 of 22"
+    },
+    "65 PDF p. 10: 3.4.3. Model Training (1eb77e12d6ebc8e0:p10:65:2a98a5c677f4)": {
+      "section": "65",
+      "pdf_page": 10,
+      "printed_page": "10 of 22"
+    },
+    "66 PDF p. 11: 3.5. Evaluation Metrics (1eb77e12d6ebc8e0:p11:66:eb4cd2b1615e)": {
+      "section": "66",
+      "pdf_page": 11,
+      "printed_page": "11 of 22"
+    },
+    "67 PDF p. 11: 3.6. Interpretability and Deployment Considerations (1eb77e12d6ebc8e0:p11:67:934faf1e5675)": {
+      "section": "67",
+      "pdf_page": 11,
+      "printed_page": "11 of 22"
+    },
+    "68 PDF p. 11: 3.6.1. Model Interpretation (1eb77e12d6ebc8e0:p11:68:922692a9be3d)": {
+      "section": "68",
+      "pdf_page": 11,
+      "printed_page": "11 of 22"
+    },
+    "69 PDF p. 11: 3.6.1. Model Interpretation (1eb77e12d6ebc8e0:p11:69:bb1d80c45350)": {
+      "section": "69",
+      "pdf_page": 11,
+      "printed_page": "11 of 22"
+    },
+    "70 PDF p. 12: 3.6.1. Model Interpretation (1eb77e12d6ebc8e0:p12:70:de4390609c65)": {
+      "section": "70",
+      "pdf_page": 12,
+      "printed_page": "12 of 22"
+    },
+    "71 PDF p. 12: 3.6.2. Integration with Industrial IoT Systems (1eb77e12d6ebc8e0:p12:71:aeb21db0d67f)": {
+      "section": "71",
+      "pdf_page": 12,
+      "printed_page": "12 of 22"
+    },
+    "72 PDF p. 12: 3.6.2. Integration with Industrial IoT Systems (1eb77e12d6ebc8e0:p12:72:7927d2c16dd3)": {
+      "section": "72",
+      "pdf_page": 12,
+      "printed_page": "12 of 22"
+    },
+    "73 PDF p. 12: 3.6.2. Integration with Industrial IoT Systems (1eb77e12d6ebc8e0:p12:73:922f46d0a7fa)": {
+      "section": "73",
+      "pdf_page": 12,
+      "printed_page": "12 of 22"
+    },
+    "74 PDF p. 12: 3.6.2. Integration with Industrial IoT Systems (1eb77e12d6ebc8e0:p12:74:be27c7179a61)": {
+      "section": "74",
+      "pdf_page": 12,
+      "printed_page": "12 of 22"
+    },
+    "75 PDF p. 12: 3.6.2. Integration with Industrial IoT Systems (1eb77e12d6ebc8e0:p12:75:1f632f390fe0)": {
+      "section": "75",
+      "pdf_page": 12,
+      "printed_page": "12 of 22"
+    },
+    "76 PDF p. 12: 3.6.2. Integration with Industrial IoT Systems (1eb77e12d6ebc8e0:p12:76:1295221c0611)": {
+      "section": "76",
+      "pdf_page": 12,
+      "printed_page": "12 of 22"
+    },
+    "77 PDF p. 12: 3.6.3. Model Deployment Considerations (1eb77e12d6ebc8e0:p12:77:0ce36eb473e7)": {
+      "section": "77",
+      "pdf_page": 12,
+      "printed_page": "12 of 22"
+    },
+    "78 PDF p. 13: 3.6.3. Model Deployment Considerations (1eb77e12d6ebc8e0:p13:78:8926fa11f9aa)": {
+      "section": "78",
+      "pdf_page": 13,
+      "printed_page": "13 of 22"
+    },
+    "79 PDF p. 13: 4. Results (1eb77e12d6ebc8e0:p13:79:62142059f88d)": {
+      "section": "79",
+      "pdf_page": 13,
+      "printed_page": "13 of 22"
+    },
+    "80 PDF p. 13: 4.1. Model Performance Results (1eb77e12d6ebc8e0:p13:80:2981e8bd4ba5)": {
+      "section": "80",
+      "pdf_page": 13,
+      "printed_page": "13 of 22"
+    },
+    "81 PDF p. 13: 4.1. Model Performance Results (1eb77e12d6ebc8e0:p13:81:46cdce361c86)": {
+      "section": "81",
+      "pdf_page": 13,
+      "printed_page": "13 of 22"
+    },
+    "82 PDF p. 13: 4.1. Model Performance Results (1eb77e12d6ebc8e0:p13:82:7a025c70c4fe)": {
+      "section": "82",
+      "pdf_page": 13,
+      "printed_page": "13 of 22"
+    },
+    "83 PDF p. 13: 4.1. Model Performance Results (1eb77e12d6ebc8e0:p13:83:da8d89e8b1a3)": {
+      "section": "83",
+      "pdf_page": 13,
+      "printed_page": "13 of 22"
+    },
+    "84 PDF p. 13: 4.1. Model Performance Results (1eb77e12d6ebc8e0:p13:84:65fca1476547)": {
+      "section": "84",
+      "pdf_page": 13,
+      "printed_page": "13 of 22"
+    },
+    "85 PDF p. 13: 4.1. Model Performance Results (1eb77e12d6ebc8e0:p13:85:229e268c2bda)": {
+      "section": "85",
+      "pdf_page": 13,
+      "printed_page": "13 of 22"
+    },
+    "86 PDF p. 13: 4.1. Model Performance Results (1eb77e12d6ebc8e0:p13:86:d1aaabed9386)": {
+      "section": "86",
+      "pdf_page": 13,
+      "printed_page": "13 of 22"
+    },
+    "87 PDF p. 13: 4.1. Model Performance Results (1eb77e12d6ebc8e0:p13:87:6d93bfc337fa)": {
+      "section": "87",
+      "pdf_page": 13,
+      "printed_page": "13 of 22"
+    },
+    "88 PDF p. 14: 4.1. Model Performance Results (1eb77e12d6ebc8e0:p14:88:6274af2ec0f9)": {
+      "section": "88",
+      "pdf_page": 14,
+      "printed_page": "14 of 22"
+    },
+    "89 PDF p. 14: 4.1. Model Performance Results (1eb77e12d6ebc8e0:p14:89:1df0639cadb3)": {
+      "section": "89",
+      "pdf_page": 14,
+      "printed_page": "14 of 22"
+    },
+    "90 PDF p. 14: 4.1. Model Performance Results (1eb77e12d6ebc8e0:p14:90:7afe26f68f1c)": {
+      "section": "90",
+      "pdf_page": 14,
+      "printed_page": "14 of 22"
+    },
+    "91 PDF p. 14: 4.1. Model Performance Results (1eb77e12d6ebc8e0:p14:91:cc87bb51f1d4)": {
+      "section": "91",
+      "pdf_page": 14,
+      "printed_page": "14 of 22"
+    },
+    "92 PDF p. 14: 4.1. Model Performance Results (1eb77e12d6ebc8e0:p14:92:0aadd2c77730)": {
+      "section": "92",
+      "pdf_page": 14,
+      "printed_page": "14 of 22"
+    },
+    "93 PDF p. 14: 4.1. Model Performance Results (1eb77e12d6ebc8e0:p14:93:43b19690c447)": {
+      "section": "93",
+      "pdf_page": 14,
+      "printed_page": "14 of 22"
+    },
+    "94 PDF p. 14: 4.1. Model Performance Results (1eb77e12d6ebc8e0:p14:94:f4197d7c2ea6)": {
+      "section": "94",
+      "pdf_page": 14,
+      "printed_page": "14 of 22"
+    },
+    "95 PDF p. 14: 4.1. Model Performance Results (1eb77e12d6ebc8e0:p14:95:a91966c01529)": {
+      "section": "95",
+      "pdf_page": 14,
+      "printed_page": "14 of 22"
+    },
+    "96 PDF p. 14: 4.1. Model Performance Results (1eb77e12d6ebc8e0:p14:96:d1209078f31c)": {
+      "section": "96",
+      "pdf_page": 14,
+      "printed_page": "14 of 22"
+    },
+    "97 PDF p. 14: 4.1. Model Performance Results (1eb77e12d6ebc8e0:p14:97:558daccbb322)": {
+      "section": "97",
+      "pdf_page": 14,
+      "printed_page": "14 of 22"
+    },
+    "98 PDF p. 14: 4.1. Model Performance Results (1eb77e12d6ebc8e0:p14:98:5bf3aeff5436)": {
+      "section": "98",
+      "pdf_page": 14,
+      "printed_page": "14 of 22"
+    },
+    "99 PDF p. 14: 4.1. Model Performance Results (1eb77e12d6ebc8e0:p14:99:055df47f1355)": {
+      "section": "99",
+      "pdf_page": 14,
+      "printed_page": "14 of 22"
+    },
+    "100 PDF p. 14: 4.1. Model Performance Results (1eb77e12d6ebc8e0:p14:100:f331e82e57d2)": {
+      "section": "100",
+      "pdf_page": 14,
+      "printed_page": "14 of 22"
+    },
+    "101 PDF p. 14: 4.1. Model Performance Results (1eb77e12d6ebc8e0:p14:101:d4f253ded91d)": {
+      "section": "101",
+      "pdf_page": 14,
+      "printed_page": "14 of 22"
+    },
+    "102 PDF p. 14: 4.1. Model Performance Results (1eb77e12d6ebc8e0:p14:102:0024a43fc786)": {
+      "section": "102",
+      "pdf_page": 14,
+      "printed_page": "14 of 22"
+    },
+    "103 PDF p. 14: 4.1. Model Performance Results (1eb77e12d6ebc8e0:p14:103:b5a843f73dd2)": {
+      "section": "103",
+      "pdf_page": 14,
+      "printed_page": "14 of 22"
+    },
+    "104 PDF p. 14: 4.1. Model Performance Results (1eb77e12d6ebc8e0:p14:104:1df0639cadb3)": {
+      "section": "104",
+      "pdf_page": 14,
+      "printed_page": "14 of 22"
+    },
+    "105 PDF p. 14: 4.1. Model Performance Results (1eb77e12d6ebc8e0:p14:105:18e480845e98)": {
+      "section": "105",
+      "pdf_page": 14,
+      "printed_page": "14 of 22"
+    },
+    "106 PDF p. 14: 4.1. Model Performance Results (1eb77e12d6ebc8e0:p14:106:f4d36bc8c2dc)": {
+      "section": "106",
+      "pdf_page": 14,
+      "printed_page": "14 of 22"
+    },
+    "107 PDF p. 14: 4.1. Model Performance Results (1eb77e12d6ebc8e0:p14:107:6de993668031)": {
+      "section": "107",
+      "pdf_page": 14,
+      "printed_page": "14 of 22"
+    },
+    "108 PDF p. 14: 4.1. Model Performance Results (1eb77e12d6ebc8e0:p14:108:22ab442b7b0e)": {
+      "section": "108",
+      "pdf_page": 14,
+      "printed_page": "14 of 22"
+    },
+    "109 PDF p. 14: 4.1. Model Performance Results (1eb77e12d6ebc8e0:p14:109:2aa3d8a34b98)": {
+      "section": "109",
+      "pdf_page": 14,
+      "printed_page": "14 of 22"
+    },
+    "110 PDF p. 14: 4.1. Model Performance Results (1eb77e12d6ebc8e0:p14:110:1211e7a6436d)": {
+      "section": "110",
+      "pdf_page": 14,
+      "printed_page": "14 of 22"
+    },
+    "111 PDF p. 14: 4.1. Model Performance Results (1eb77e12d6ebc8e0:p14:111:b823ad9b51b6)": {
+      "section": "111",
+      "pdf_page": 14,
+      "printed_page": "14 of 22"
+    },
+    "112 PDF p. 14: 4.1. Model Performance Results (1eb77e12d6ebc8e0:p14:112:2d7c56e94ed5)": {
+      "section": "112",
+      "pdf_page": 14,
+      "printed_page": "14 of 22"
+    },
+    "113 PDF p. 14: 4.1. Model Performance Results (1eb77e12d6ebc8e0:p14:113:b9af134dbe19)": {
+      "section": "113",
+      "pdf_page": 14,
+      "printed_page": "14 of 22"
+    },
+    "114 PDF p. 14: 4.1. Model Performance Results (1eb77e12d6ebc8e0:p14:114:862f00865dd9)": {
+      "section": "114",
+      "pdf_page": 14,
+      "printed_page": "14 of 22"
+    },
+    "115 PDF p. 14: 4.1. Model Performance Results (1eb77e12d6ebc8e0:p14:115:6c48a67f560c)": {
+      "section": "115",
+      "pdf_page": 14,
+      "printed_page": "14 of 22"
+    },
+    "116 PDF p. 14: 4.1. Model Performance Results (1eb77e12d6ebc8e0:p14:116:7b797f4cc3b1)": {
+      "section": "116",
+      "pdf_page": 14,
+      "printed_page": "14 of 22"
+    },
+    "117 PDF p. 14: 4.1. Model Performance Results (1eb77e12d6ebc8e0:p14:117:0024a43fc786)": {
+      "section": "117",
+      "pdf_page": 14,
+      "printed_page": "14 of 22"
+    },
+    "118 PDF p. 14: 4.2. Analysis of Model Performance (1eb77e12d6ebc8e0:p14:118:6f0ba893e86b)": {
+      "section": "118",
+      "pdf_page": 14,
+      "printed_page": "14 of 22"
+    },
+    "119 PDF p. 14: 4.2. Analysis of Model Performance (1eb77e12d6ebc8e0:p14:119:dda00299b342)": {
+      "section": "119",
+      "pdf_page": 14,
+      "printed_page": "14 of 22"
+    },
+    "120 PDF p. 14: 4.2. Analysis of Model Performance (1eb77e12d6ebc8e0:p14:120:9ff6860645d7)": {
+      "section": "120",
+      "pdf_page": 14,
+      "printed_page": "14 of 22"
+    },
+    "121 PDF p. 15: 4.2. Analysis of Model Performance (1eb77e12d6ebc8e0:p15:121:e4251c49f5f6)": {
+      "section": "121",
+      "pdf_page": 15,
+      "printed_page": "15 of 22"
+    },
+    "122 PDF p. 15: 4.2. Analysis of Model Performance (1eb77e12d6ebc8e0:p15:122:9ea228f15fa1)": {
+      "section": "122",
+      "pdf_page": 15,
+      "printed_page": "15 of 22"
+    },
+    "123 PDF p. 15: 4.2. Analysis of Model Performance (1eb77e12d6ebc8e0:p15:123:6b23c0d5f35d)": {
+      "section": "123",
+      "pdf_page": 15,
+      "printed_page": "15 of 22"
+    },
+    "124 PDF p. 15: 4.2. Analysis of Model Performance (1eb77e12d6ebc8e0:p15:124:be27c7179a61)": {
+      "section": "124",
+      "pdf_page": 15,
+      "printed_page": "15 of 22"
+    },
+    "125 PDF p. 15: 4.2. Analysis of Model Performance (1eb77e12d6ebc8e0:p15:125:3762bf925b6f)": {
+      "section": "125",
+      "pdf_page": 15,
+      "printed_page": "15 of 22"
+    },
+    "126 PDF p. 15: 4.2. Analysis of Model Performance (1eb77e12d6ebc8e0:p15:126:846257584734)": {
+      "section": "126",
+      "pdf_page": 15,
+      "printed_page": "15 of 22"
+    },
+    "127 PDF p. 15: 4.2. Analysis of Model Performance (1eb77e12d6ebc8e0:p15:127:935bbe13092b)": {
+      "section": "127",
+      "pdf_page": 15,
+      "printed_page": "15 of 22"
+    },
+    "128 PDF p. 15: 0.959 AUC suggests superior probability calibration for large datasets [31,55]. XGBoost (1eb77e12d6ebc8e0:p15:128:85839054978e)": {
+      "section": "128",
+      "pdf_page": 15,
+      "printed_page": "15 of 22"
+    },
+    "129 PDF p. 15: 0.959 AUC suggests superior probability calibration for large datasets [31,55]. XGBoost (1eb77e12d6ebc8e0:p15:129:90791481dd86)": {
+      "section": "129",
+      "pdf_page": 15,
+      "printed_page": "15 of 22"
+    },
+    "130 PDF p. 16: 0.959 AUC suggests superior probability calibration for large datasets [31,55]. XGBoost (1eb77e12d6ebc8e0:p16:130:203e25b1ca3c)": {
+      "section": "130",
+      "pdf_page": 16,
+      "printed_page": "16 of 22"
+    },
+    "131 PDF p. 16: 0.959 AUC suggests superior probability calibration for large datasets [31,55]. XGBoost (1eb77e12d6ebc8e0:p16:131:3c4f205623f3)": {
+      "section": "131",
+      "pdf_page": 16,
+      "printed_page": "16 of 22"
+    },
+    "132 PDF p. 16: 0.959 AUC suggests superior probability calibration for large datasets [31,55]. XGBoost (1eb77e12d6ebc8e0:p16:132:05f099ba2336)": {
+      "section": "132",
+      "pdf_page": 16,
+      "printed_page": "16 of 22"
+    },
+    "133 PDF p. 16: 0.959 AUC suggests superior probability calibration for large datasets [31,55]. XGBoost (1eb77e12d6ebc8e0:p16:133:c24aafe90994)": {
+      "section": "133",
+      "pdf_page": 16,
+      "printed_page": "16 of 22"
+    },
+    "134 PDF p. 16: 4.3. Cross-Validation Stability and Overfitting Assessment (1eb77e12d6ebc8e0:p16:134:49476399aaff)": {
+      "section": "134",
+      "pdf_page": 16,
+      "printed_page": "16 of 22"
+    },
+    "135 PDF p. 16: 4.3. Cross-Validation Stability and Overfitting Assessment (1eb77e12d6ebc8e0:p16:135:d05455aa7d53)": {
+      "section": "135",
+      "pdf_page": 16,
+      "printed_page": "16 of 22"
+    },
+    "136 PDF p. 16: 4.3. Cross-Validation Stability and Overfitting Assessment (1eb77e12d6ebc8e0:p16:136:ca090c5a2fa3)": {
+      "section": "136",
+      "pdf_page": 16,
+      "printed_page": "16 of 22"
+    },
+    "137 PDF p. 16: 4.3. Cross-Validation Stability and Overfitting Assessment (1eb77e12d6ebc8e0:p16:137:52f1477205b2)": {
+      "section": "137",
+      "pdf_page": 16,
+      "printed_page": "16 of 22"
+    },
+    "138 PDF p. 16: 4.3. Cross-Validation Stability and Overfitting Assessment (1eb77e12d6ebc8e0:p16:138:c48057813347)": {
+      "section": "138",
+      "pdf_page": 16,
+      "printed_page": "16 of 22"
+    },
+    "139 PDF p. 17: 4.3. Cross-Validation Stability and Overfitting Assessment (1eb77e12d6ebc8e0:p17:139:850c2ce1eba8)": {
+      "section": "139",
+      "pdf_page": 17,
+      "printed_page": "17 of 22"
+    },
+    "140 PDF p. 17: 4.3. Cross-Validation Stability and Overfitting Assessment (1eb77e12d6ebc8e0:p17:140:46d9c5258463)": {
+      "section": "140",
+      "pdf_page": 17,
+      "printed_page": "17 of 22"
+    },
+    "141 PDF p. 17: 4.3. Cross-Validation Stability and Overfitting Assessment (1eb77e12d6ebc8e0:p17:141:4fdce7800176)": {
+      "section": "141",
+      "pdf_page": 17,
+      "printed_page": "17 of 22"
+    },
+    "142 PDF p. 17: 4.3. Cross-Validation Stability and Overfitting Assessment (1eb77e12d6ebc8e0:p17:142:5b4dce7a1a2a)": {
+      "section": "142",
+      "pdf_page": 17,
+      "printed_page": "17 of 22"
+    },
+    "143 PDF p. 17: 4.3. Cross-Validation Stability and Overfitting Assessment (1eb77e12d6ebc8e0:p17:143:43c2d9712dfe)": {
+      "section": "143",
+      "pdf_page": 17,
+      "printed_page": "17 of 22"
+    },
+    "144 PDF p. 17: 4.3. Cross-Validation Stability and Overfitting Assessment (1eb77e12d6ebc8e0:p17:144:53fdbc91e32e)": {
+      "section": "144",
+      "pdf_page": 17,
+      "printed_page": "17 of 22"
+    },
+    "145 PDF p. 17: 4.3. Cross-Validation Stability and Overfitting Assessment (1eb77e12d6ebc8e0:p17:145:600e8f3b4702)": {
+      "section": "145",
+      "pdf_page": 17,
+      "printed_page": "17 of 22"
+    },
+    "146 PDF p. 17: 4.3. Cross-Validation Stability and Overfitting Assessment (1eb77e12d6ebc8e0:p17:146:d98b5e4e20af)": {
+      "section": "146",
+      "pdf_page": 17,
+      "printed_page": "17 of 22"
+    },
+    "147 PDF p. 17: 4.3. Cross-Validation Stability and Overfitting Assessment (1eb77e12d6ebc8e0:p17:147:d4d1a62fb4cc)": {
+      "section": "147",
+      "pdf_page": 17,
+      "printed_page": "17 of 22"
+    },
+    "148 PDF p. 17: 4.3. Cross-Validation Stability and Overfitting Assessment (1eb77e12d6ebc8e0:p17:148:636b16f2a034)": {
+      "section": "148",
+      "pdf_page": 17,
+      "printed_page": "17 of 22"
+    },
+    "149 PDF p. 17: 4.3. Cross-Validation Stability and Overfitting Assessment (1eb77e12d6ebc8e0:p17:149:761549a14a10)": {
+      "section": "149",
+      "pdf_page": 17,
+      "printed_page": "17 of 22"
+    },
+    "150 PDF p. 17: 4.3. Cross-Validation Stability and Overfitting Assessment (1eb77e12d6ebc8e0:p17:150:a51e1120ec77)": {
+      "section": "150",
+      "pdf_page": 17,
+      "printed_page": "17 of 22"
+    },
+    "151 PDF p. 17: 4.3. Cross-Validation Stability and Overfitting Assessment (1eb77e12d6ebc8e0:p17:151:677e330fa1a0)": {
+      "section": "151",
+      "pdf_page": 17,
+      "printed_page": "17 of 22"
+    },
+    "152 PDF p. 17: 4.3. Cross-Validation Stability and Overfitting Assessment (1eb77e12d6ebc8e0:p17:152:4a440cc19690)": {
+      "section": "152",
+      "pdf_page": 17,
+      "printed_page": "17 of 22"
+    },
+    "153 PDF p. 17: 4.3. Cross-Validation Stability and Overfitting Assessment (1eb77e12d6ebc8e0:p17:153:5bc338910f5d)": {
+      "section": "153",
+      "pdf_page": 17,
+      "printed_page": "17 of 22"
+    },
+    "154 PDF p. 17: 4.3. Cross-Validation Stability and Overfitting Assessment (1eb77e12d6ebc8e0:p17:154:46d9c5258463)": {
+      "section": "154",
+      "pdf_page": 17,
+      "printed_page": "17 of 22"
+    },
+    "155 PDF p. 17: 4.3. Cross-Validation Stability and Overfitting Assessment (1eb77e12d6ebc8e0:p17:155:4fdce7800176)": {
+      "section": "155",
+      "pdf_page": 17,
+      "printed_page": "17 of 22"
+    },
+    "156 PDF p. 17: 4.3. Cross-Validation Stability and Overfitting Assessment (1eb77e12d6ebc8e0:p17:156:83f1ebe496aa)": {
+      "section": "156",
+      "pdf_page": 17,
+      "printed_page": "17 of 22"
+    },
+    "157 PDF p. 17: 4.3. Cross-Validation Stability and Overfitting Assessment (1eb77e12d6ebc8e0:p17:157:67545fca4b9c)": {
+      "section": "157",
+      "pdf_page": 17,
+      "printed_page": "17 of 22"
+    },
+    "158 PDF p. 17: 4.3. Cross-Validation Stability and Overfitting Assessment (1eb77e12d6ebc8e0:p17:158:16d8a69490d5)": {
+      "section": "158",
+      "pdf_page": 17,
+      "printed_page": "17 of 22"
+    },
+    "159 PDF p. 17: 4.3. Cross-Validation Stability and Overfitting Assessment (1eb77e12d6ebc8e0:p17:159:0dba6a0a15be)": {
+      "section": "159",
+      "pdf_page": 17,
+      "printed_page": "17 of 22"
+    },
+    "160 PDF p. 17: 4.3. Cross-Validation Stability and Overfitting Assessment (1eb77e12d6ebc8e0:p17:160:39101e167c5d)": {
+      "section": "160",
+      "pdf_page": 17,
+      "printed_page": "17 of 22"
+    },
+    "161 PDF p. 17: 4.3. Cross-Validation Stability and Overfitting Assessment (1eb77e12d6ebc8e0:p17:161:0ac0e7ae2865)": {
+      "section": "161",
+      "pdf_page": 17,
+      "printed_page": "17 of 22"
+    },
+    "162 PDF p. 17: 4.3. Cross-Validation Stability and Overfitting Assessment (1eb77e12d6ebc8e0:p17:162:010180ef3057)": {
+      "section": "162",
+      "pdf_page": 17,
+      "printed_page": "17 of 22"
+    },
+    "163 PDF p. 17: 4.3. Cross-Validation Stability and Overfitting Assessment (1eb77e12d6ebc8e0:p17:163:982d9e3c0e46)": {
+      "section": "163",
+      "pdf_page": 17,
+      "printed_page": "17 of 22"
+    },
+    "164 PDF p. 17: 4.3. Cross-Validation Stability and Overfitting Assessment (1eb77e12d6ebc8e0:p17:164:e5315de043f8)": {
+      "section": "164",
+      "pdf_page": 17,
+      "printed_page": "17 of 22"
+    },
+    "165 PDF p. 17: 4.3. Cross-Validation Stability and Overfitting Assessment (1eb77e12d6ebc8e0:p17:165:612cb113ab0f)": {
+      "section": "165",
+      "pdf_page": 17,
+      "printed_page": "17 of 22"
+    },
+    "166 PDF p. 17: 4.3. Cross-Validation Stability and Overfitting Assessment (1eb77e12d6ebc8e0:p17:166:7e25477ca354)": {
+      "section": "166",
+      "pdf_page": 17,
+      "printed_page": "17 of 22"
+    },
+    "167 PDF p. 17: 4.4. Model Interpretability Through Decision Path Visualization (1eb77e12d6ebc8e0:p17:167:d403bb17f604)": {
+      "section": "167",
+      "pdf_page": 17,
+      "printed_page": "17 of 22"
+    },
+    "168 PDF p. 17: 4.4. Model Interpretability Through Decision Path Visualization (1eb77e12d6ebc8e0:p17:168:da915a21119c)": {
+      "section": "168",
+      "pdf_page": 17,
+      "printed_page": "17 of 22"
+    },
+    "169 PDF p. 17: 4.4. Model Interpretability Through Decision Path Visualization (1eb77e12d6ebc8e0:p17:169:827e9357703f)": {
+      "section": "169",
+      "pdf_page": 17,
+      "printed_page": "17 of 22"
+    },
+    "170 PDF p. 17: 4.4. Model Interpretability Through Decision Path Visualization (1eb77e12d6ebc8e0:p17:170:68a942ac1309)": {
+      "section": "170",
+      "pdf_page": 17,
+      "printed_page": "17 of 22"
+    },
+    "171 PDF p. 17: 4.4. Model Interpretability Through Decision Path Visualization (1eb77e12d6ebc8e0:p17:171:61ab0cfec686)": {
+      "section": "171",
+      "pdf_page": 17,
+      "printed_page": "17 of 22"
+    },
+    "172 PDF p. 18: 4.4. Model Interpretability Through Decision Path Visualization (1eb77e12d6ebc8e0:p18:172:3d6ea58e87ce)": {
+      "section": "172",
+      "pdf_page": 18,
+      "printed_page": "18 of 22"
+    },
+    "173 PDF p. 18: 4.4. Model Interpretability Through Decision Path Visualization (1eb77e12d6ebc8e0:p18:173:a82e24410c00)": {
+      "section": "173",
+      "pdf_page": 18,
+      "printed_page": "18 of 22"
+    },
+    "174 PDF p. 18: 4.4. Model Interpretability Through Decision Path Visualization (1eb77e12d6ebc8e0:p18:174:300972c0c18f)": {
+      "section": "174",
+      "pdf_page": 18,
+      "printed_page": "18 of 22"
+    },
+    "175 PDF p. 18: 4.5. Summary and Observations (1eb77e12d6ebc8e0:p18:175:113c240ca3c1)": {
+      "section": "175",
+      "pdf_page": 18,
+      "printed_page": "18 of 22"
+    },
+    "176 PDF p. 18: 4.5. Summary and Observations (1eb77e12d6ebc8e0:p18:176:f64b13ed8d57)": {
+      "section": "176",
+      "pdf_page": 18,
+      "printed_page": "18 of 22"
+    },
+    "177 PDF p. 18: 4.5. Summary and Observations (1eb77e12d6ebc8e0:p18:177:0c0ac45f8317)": {
+      "section": "177",
+      "pdf_page": 18,
+      "printed_page": "18 of 22"
+    },
+    "178 PDF p. 18: 5. Discussion (1eb77e12d6ebc8e0:p18:178:9f1acfcef6ba)": {
+      "section": "178",
+      "pdf_page": 18,
+      "printed_page": "18 of 22"
+    },
+    "179 PDF p. 19: 5. Discussion (1eb77e12d6ebc8e0:p19:179:6778d1fed601)": {
+      "section": "179",
+      "pdf_page": 19,
+      "printed_page": "19 of 22"
+    },
+    "180 PDF p. 19: 5. Discussion (1eb77e12d6ebc8e0:p19:180:fed4b90e7195)": {
+      "section": "180",
+      "pdf_page": 19,
+      "printed_page": "19 of 22"
+    },
+    "181 PDF p. 19: 5. Discussion (1eb77e12d6ebc8e0:p19:181:0131ecdb380a)": {
+      "section": "181",
+      "pdf_page": 19,
+      "printed_page": "19 of 22"
+    },
+    "182 PDF p. 20: 5. Discussion (1eb77e12d6ebc8e0:p20:182:4dbfead2b3ab)": {
+      "section": "182",
+      "pdf_page": 20,
+      "printed_page": "20 of 22"
+    }
+  },
+  "bibliography": {
+    "doi": "10.3390/app15168841",
+    "source_id": "sha256:1eb77e12d6ebc8e0f03f5c902bbf1cdb8720193279047ccaaee18e04aace5368",
+    "title": "Random Forest-Based Machine Failure Prediction: A Performance Comparison",
+    "authors": [
+      "Yaqiao Yang",
+      "Hongjun Wang"
+    ],
+    "year": 2025,
+    "publisher": "MDPI",
+    "venue": "Not established",
+    "license": "CC-BY-4.0",
+    "registry_endpoint": "",
+    "verified_at": "2026-12-22T07:20:39.663704+00:00",
+    "acceptance_policy": "local_research",
+    "verification_scope": "Audit core metadata matched to local PDF; license and registry not evaluated"
+  },
+  "modification_notice": "Front matter, reference section and trailing matter, repeated margins and extraction noise removed; whitespace/Unicode normalized; page-bounded chunks. Not technical approval.",
+  "content_type": "local_research_source_text"
+}

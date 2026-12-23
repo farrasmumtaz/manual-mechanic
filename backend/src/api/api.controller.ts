@@ -7,6 +7,8 @@ import { RatePolicy } from '../security/rate-policy';
 import { AnswerDto, AutoDto, DiagnoseDto, DropoutDto, FaultDto, RejectDto } from './operations.dto';
 import { AgentService } from '../agent/agent.service';
 import { buildCaseLifecycleTimeline, computeNextAction, formatMaintenanceOutcomes } from '../agent/case-lifecycle.builder';
+import { retrieveSimilarCases, type CbrCaseRecord } from '../agent/cbr/cbr.engine';
+import { assessLearningFeedback } from '../agent/learning/learning.agent';
 import { buildCaseReport } from '../agent/case-report.builder';
 import { CaseStore } from '../agent/case.store';
 import { LlmService } from '../agent/llm.service';
@@ -249,6 +251,159 @@ export class ApiController {
     });
 
     return { related, orders: orders.map((order) => ({ ...order, technician: order.technician?.name ?? null })), recent_closed: recentClosed.map((order) => ({ ...order, technician: order.technician?.name ?? null })), preview, procurement_readiness, lifecycle_timeline, next_action, outcomes };
+  }
+
+  @Get('cases/:id/learning')
+  async caseLearning(@Param('id') id: string) {
+    const c = await this.cases.get(id);
+    if (!c) throw bad('kasus tidak ditemukan', 404);
+    const pump = c.pump_id && this.db.client?.pump?.findUnique
+      ? await this.db.client.pump.findUnique({ where: { id: c.pump_id }, select: { id: true, is_demo: true } })
+      : null;
+    const isDemo = Boolean(pump?.is_demo);
+    const histRows = this.db.client?.caseHistory?.findMany
+      ? await this.db.client.caseHistory.findMany({
+          where: { ...(c.pump_id ? { pump_id: c.pump_id } : {}), ...(isDemo ? {} : { demo_session_id: null }) },
+          take: 1,
+        })
+      : [];
+    const h = histRows[0];
+    const assessment = assessLearningFeedback({
+      feedback_id: h?.id ? `FB-${h.id}` : `FB-${id}`,
+      case_id: id,
+      asset_id: c.pump_id ?? 'unknown',
+      component_id: c.component_id ?? h?.component_id ?? null,
+      investigation_mode: c.state?.investigation_mode ?? 'sensor_based',
+      original_ml_prediction: c.fault ?? null,
+      symptoms: c.state?.complaint ?? c.summary ?? null,
+      verified_failure_mode: h?.fault ?? null,
+      verified_root_cause: h?.root_cause ?? null,
+      performed_action: h?.action ?? null,
+      post_maintenance_outcome: h?.verified && h?.verified_by ? 'successful' : 'unknown',
+      verification_status: h?.verified && h?.verified_by ? 'verified' : h ? 'pending' : 'unverified',
+      verified_by: h?.verified_by ?? null,
+      verified_at: h?.verified_at ? Math.floor(h.verified_at.getTime() / 1000) : null,
+      is_demo: isDemo,
+    });
+    return assessment;
+  }
+
+  @Get('cases/:id/cbr')
+  async caseCbr(@Param('id') id: string) {
+    const c = await this.cases.get(id);
+    if (!c) throw bad('kasus tidak ditemukan', 404);
+    const pump = c.pump_id && this.db.client?.pump?.findUnique
+      ? await this.db.client.pump.findUnique({ where: { id: c.pump_id }, select: { id: true, is_demo: true } })
+      : null;
+    const isDemo = Boolean(pump?.is_demo);
+    const rows = this.db.client?.caseHistory?.findMany
+      ? await this.db.client.caseHistory.findMany({
+          where: isDemo ? {} : { demo_session_id: null },
+          take: 200,
+        })
+      : [];
+    const candidates: CbrCaseRecord[] = (rows ?? []).map((r: any) => ({
+      case_id: String(r.id ?? r.case_id ?? ''),
+      pump_id: String(r.pump_id ?? ''),
+      component_id: r.component_id ?? null,
+      symptoms: r.symptoms ?? null,
+      failure_mode: r.fault ?? null,
+      root_cause: r.root_cause ?? null,
+      maintenance_action: r.action ?? null,
+      spare_parts_used: r.part_used ? [String(r.part_used)] : [],
+      verified: Boolean(r.verified ?? r.verified_by),
+      verified_at: r.verified_at ?? null,
+      outcome_status: r.outcome_status === 'unsuccessful' || r.outcome_status === 'partial' ? r.outcome_status : r.verified_by ? 'successful' : 'unknown',
+      is_demo: Boolean(r.demo_session_id),
+      demo_session_id: r.demo_session_id ?? null,
+      provenance: 'case_history',
+    }));
+    const result = retrieveSimilarCases(
+      {
+        case_id: c.id,
+        pump_id: c.pump_id ?? null,
+        component_id: c.component_id ?? c.state?.evidence_context?.component?.id ?? null,
+        investigation_mode: c.state?.investigation_mode ?? 'sensor_based',
+        symptoms: c.state?.complaint ?? c.summary ?? null,
+        failure_mode: c.fault ?? null,
+        is_demo: isDemo,
+      },
+      candidates,
+    );
+    return {
+      case_id: c.id,
+      pump_id: c.pump_id ?? null,
+      investigation_mode: c.state?.investigation_mode ?? 'sensor_based',
+      ...result,
+    };
+  }
+
+  @Get('cases/:id/collaboration')
+  async caseCollaboration(@Param('id') id: string) {
+    const c = await this.cases.get(id);
+    if (!c) throw bad('kasus tidak ditemukan', 404);
+    const trace = Array.isArray(c.state?.multi_agent_trace) ? c.state.multi_agent_trace : [];
+    const adaptivePlan = c.state?.adaptive_plan ?? null;
+    return {
+      case_id: id,
+      investigation_id: c.state?.investigation_id ?? null,
+      pump_id: c.pump_id,
+      investigation_mode: c.state?.investigation_mode ?? 'sensor_based',
+      execution_mode: c.state?.execution_mode ?? null,
+      adaptive_plan: adaptivePlan,
+      communication_summary: c.state?.communication_summary ?? null,
+      strategic_decisions: Array.isArray(c.state?.strategic_decisions) ? c.state.strategic_decisions : [],
+      termination_status: c.state?.termination_status ?? null,
+      collaboration_trace: trace,
+      availability: trace.length > 0 ? 'available' : 'unavailable',
+      authority_notice:
+        'Validasi deterministik dan otorisasi manusia selalu menjadi otoritas akhir; keluaran multi-agent tidak dapat melewati guardrail.',
+    };
+  }
+
+  @Get('cases/:id/explanation')
+  async caseExplanation(@Param('id') id: string) {
+    const c = await this.cases.get(id);
+    if (!c) throw bad('kasus tidak ditemukan', 404);
+
+    if (c.state?.investigation_mode === 'observation_based') {
+      return {
+        case_id: id,
+        pump_id: c.pump_id,
+        investigation_mode: 'observation_based',
+        confidence: null,
+        availability: 'unavailable',
+        reason: 'Kasus berbasis observasi tidak memiliki prediksi ML maupun fitur sensor; gunakan bukti observasi dan sitasi manual.',
+        explanations: null,
+      };
+    }
+
+    const recent = c.pump_id ? await this.sim.recent(c.pump_id, 1) : [];
+    const latest = recent[0];
+    if (!latest?.features) {
+      return {
+        case_id: id,
+        pump_id: c.pump_id,
+        investigation_mode: c.state?.investigation_mode ?? 'sensor_based',
+        confidence: c.state?.plan?.confidence ?? null,
+        availability: 'unavailable',
+        reason: 'Data sensor terbaru tidak tersedia untuk menghasilkan penjelasan ML.',
+        explanations: null,
+      };
+    }
+
+    const explanations = await this.ml.explain(latest.features);
+    return {
+      case_id: id,
+      pump_id: c.pump_id,
+      investigation_mode: c.state?.investigation_mode ?? 'sensor_based',
+      sensor_ts: latest.ts,
+      confidence: c.state?.plan?.confidence ?? null,
+      availability: explanations.statistical_deviation.availability === 'available' || explanations.local_shap_attribution.availability === 'available'
+        ? 'available'
+        : 'unavailable',
+      explanations,
+    };
   }
 
   @Get('cases/:id/report')

@@ -1,0 +1,77 @@
+{
+  "baseline": "1ad4ca0",
+  "status": "PARTIAL_RESOURCE_BLOCKED",
+  "implemented": [
+    "C3 reopenable2-pass globalDF/IDF and insertion-order normalization",
+    "Compact retained numeric TF vectors",
+    "Versioned persisted TF/postings and SHA256/tokenizer compatibility validation",
+    "Role eligibility before ranking in search and knowledge exploration",
+    "Opt-in persisted RagService reload and existing scoped tools"
+  ],
+  "resources": {
+    "total_ram_kib": 24883064,
+    "available_ram_kib_at_start": 5138592,
+    "rss_budget_bytes": 2147483648,
+    "v8_old_space_limit_mib": 1536,
+    "disk_reserve_bytes": 5368709120
+  },
+  "tested": {
+    "unique_correctness_tests": 37,
+    "suites": 4,
+    "backend_build": "PASS",
+    "golden_C3_parity": true,
+    "pilot_authorized_multi_agent_tools": true,
+    "unauthorized_cross_asset_and_write_rejected": true,
+    "role_queries": 3,
+    "source_PDF_or_staging_reopens_during_reload": 0
+  },
+  "pilot": {
+    "scientific_documents": 103,
+    "scientific_chunks": 9317,
+    "manual_chunks": 49,
+    "total_chunks": 9366,
+    "engine_bytes": 44813379,
+    "corpus_metadata_bytes": 26370791,
+    "artifact_bytes_before_verification_report": 71184908,
+    "build_ms": 2603.6414999999997,
+    "total_compile_ms": 3649.3731,
+    "reload_ms": 1254.851,
+    "build_peak_rss_bytes": 371798016,
+    "reload_peak_rss_bytes": 382836736,
+    "directory": "C:\\ManualMechanic-Datasets\\processed\\scientific-index-w101-pilot"
+  },
+  "full": {
+    "state": "STOPPED_RESOURCE_LIMIT",
+    "node_exit_code": 134,
+    "reason": "V8 heap limit reached during full construction",
+    "observed_gc_heap_used_mib": 1529.0,
+    "node_heap_limit_mib": 1536,
+    "windows_process_memory_limit_mib": 2048,
+    "full_index_published": false,
+    "full_indexed_chunks": 0,
+    "exported_metadata_chunk_rows": 199934,
+    "temporary_corpus_bytes": 562919475,
+    "full_peak_rss_bytes": null,
+    "full_load_ms": null,
+    "log": "C:\\ManualMechanic-Datasets\\processed\\w101-full-build.log",
+    "action": "No full retry or memory-budget increase. Subsequent code adds early heap-headroom checks; full corpus remains blocked."
+  },
+  "verification_status": {
+    "implemented": true,
+    "small_fixture_and_pilot_tested": true,
+    "full_corpus_verified": false,
+    "live_LLM_verified": false,
+    "deployed": false
+  },
+  "limitations": [
+    "Full corpus exported199885scientific+49manual rows but construction exhausted allowed V8 heap; full index remains unpublished. No budget increase or full retry.",
+    "Global vocabulary/dictionary still resides in memory. A disk-backed or more compact vocabulary is needed to meet this budget at full scale. Existing two-pass process bounds text/temporaryTF, not global vocabulary size.",
+    "Full-index build/load duration and peak RSS unavailable because construction failed; observed GC heap1529MiB is not peakRSS.",
+    "Role selection uses deterministic query patterns and stored research roles; it is not semantic relevance or factual truth certification. Scientific evidence remains general research.",
+    "Historical role labels absent in117outputs were inferred from supplied titles/categories for indexing; unresolvedlegacy research defaults to AI role and is excluded from technical domain queries.",
+    "Early heap-headroom guards were added after the actual full failure and passed targeted tests; the full corpus was not retried after that guard."
+  ],
+  "next_required_resolution": "Reduce or externalize global vocabulary storage within C3 before another full build; stop beforeW11.",
+  "large_artifacts_outside_git": true,
+  "provider_calls": 0
+}

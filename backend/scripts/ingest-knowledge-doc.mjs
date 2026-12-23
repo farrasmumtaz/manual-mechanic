@@ -16,7 +16,7 @@ const DEFAULT_OUT_DIR = path.resolve(__dirname, '..', 'knowledge');
 const RIGHTS = new Set(['factual_summary_only', 'licensed_full_text', 'public_domain']);
 const nonEmpty = (v) => typeof v === 'string' && v.trim().length > 0;
 
-export function validateManifest(m) {
+export function validateManifest(m, { localResearch = false } = {}) {
   const errors = [];
   const need = (cond, msg) => { if (!cond) errors.push(msg); };
   need(m && typeof m === 'object', 'manifest harus berupa objek');
@@ -30,7 +30,7 @@ export function validateManifest(m) {
   }
   need(nonEmpty(m.url) && /^https?:\/\//i.test(m.url), 'url wajib dan harus http(s)');
   need(typeof m.source_sha256 === 'string' && /^[0-9a-f]{64}$/.test(m.source_sha256), 'source_sha256 harus 64 karakter hex huruf kecil');
-  need(RIGHTS.has(m.rights_status), `rights_status harus salah satu: ${[...RIGHTS].join(', ')}`);
+  need(RIGHTS.has(m.rights_status) || (localResearch && m.rights_status === 'local_research_unverified'), `rights_status harus salah satu: ${[...RIGHTS].join(', ')}`);
 
   need(Array.isArray(m.applicability), 'applicability harus array (boleh kosong)');
   if (Array.isArray(m.applicability)) {

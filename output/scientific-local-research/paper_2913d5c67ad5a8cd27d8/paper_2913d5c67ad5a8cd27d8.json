@@ -1,0 +1,898 @@
+{
+  "scope": "general",
+  "manufacturer": "Not applicable: scientific research, not manufacturer documentation",
+  "publisher": "MDPI",
+  "source_host": "doi.org (resolver; original download host not established)",
+  "document_number": "10.3390/machines14121509",
+  "revision": "Not stated: source identified by DOI or SHA-256",
+  "url": "https://doi.org/10.3390/machines14121509",
+  "source_sha256": "83346c8bbdb2a267690b1e282c207eab5db98005355db088e51eb997261d1d97",
+  "rights_status": "local_research_unverified",
+  "applicability": [],
+  "locations": {
+    "1 PDF p. 1: Abstract (83346c8bbdb2a267:p1:1:caa125381df2)": {
+      "section": "1",
+      "pdf_page": 1,
+      "printed_page": "not detected; PDF p. 1"
+    },
+    "2 PDF p. 1: Abstract (83346c8bbdb2a267:p1:2:702bdf051b80)": {
+      "section": "2",
+      "pdf_page": 1,
+      "printed_page": "not detected; PDF p. 1"
+    },
+    "3 PDF p. 1: 1. Introduction (83346c8bbdb2a267:p1:3:2b31de63db99)": {
+      "section": "3",
+      "pdf_page": 1,
+      "printed_page": "not detected; PDF p. 1"
+    },
+    "4 PDF p. 2: 1. Introduction (83346c8bbdb2a267:p2:4:7caf1c20df45)": {
+      "section": "4",
+      "pdf_page": 2,
+      "printed_page": "2 of 38"
+    },
+    "5 PDF p. 2: 1. Introduction (83346c8bbdb2a267:p2:5:7b410198e1e9)": {
+      "section": "5",
+      "pdf_page": 2,
+      "printed_page": "2 of 38"
+    },
+    "6 PDF p. 2: 1.1. Scope and Terminology (83346c8bbdb2a267:p2:6:711724547b61)": {
+      "section": "6",
+      "pdf_page": 2,
+      "printed_page": "2 of 38"
+    },
+    "7 PDF p. 3: 1.1. Scope and Terminology (83346c8bbdb2a267:p3:7:8c7bd841a7eb)": {
+      "section": "7",
+      "pdf_page": 3,
+      "printed_page": "3 of 38"
+    },
+    "8 PDF p. 3: 1.2. Potential Developments in FDI (83346c8bbdb2a267:p3:8:9deb5b0f60eb)": {
+      "section": "8",
+      "pdf_page": 3,
+      "printed_page": "3 of 38"
+    },
+    "9 PDF p. 3: 1.3. The History of FDI (83346c8bbdb2a267:p3:9:1ae1c4bce08a)": {
+      "section": "9",
+      "pdf_page": 3,
+      "printed_page": "3 of 38"
+    },
+    "10 PDF p. 3: 1.3. The History of FDI (83346c8bbdb2a267:p3:10:96627a150fce)": {
+      "section": "10",
+      "pdf_page": 3,
+      "printed_page": "3 of 38"
+    },
+    "11 PDF p. 3: 1.3. The History of FDI (83346c8bbdb2a267:p3:11:0c46b2e9c3b7)": {
+      "section": "11",
+      "pdf_page": 3,
+      "printed_page": "3 of 38"
+    },
+    "12 PDF p. 4: 1.3. The History of FDI (83346c8bbdb2a267:p4:12:1a561867ba85)": {
+      "section": "12",
+      "pdf_page": 4,
+      "printed_page": "4 of 38"
+    },
+    "13 PDF p. 4: 1.3. The History of FDI (83346c8bbdb2a267:p4:13:6eba7015b4bd)": {
+      "section": "13",
+      "pdf_page": 4,
+      "printed_page": "4 of 38"
+    },
+    "14 PDF p. 4: 1.4. Problem Statement (83346c8bbdb2a267:p4:14:1ae20afabf9f)": {
+      "section": "14",
+      "pdf_page": 4,
+      "printed_page": "4 of 38"
+    },
+    "15 PDF p. 4: 1.5. Review Methodology (83346c8bbdb2a267:p4:15:b6766ce22f72)": {
+      "section": "15",
+      "pdf_page": 4,
+      "printed_page": "4 of 38"
+    },
+    "16 PDF p. 5: 1.5. Review Methodology (83346c8bbdb2a267:p5:16:b13ed6e310f6)": {
+      "section": "16",
+      "pdf_page": 5,
+      "printed_page": "5 of 38"
+    },
+    "17 PDF p. 5: 1.5. Review Methodology (83346c8bbdb2a267:p5:17:98e1aaae3b5a)": {
+      "section": "17",
+      "pdf_page": 5,
+      "printed_page": "5 of 38"
+    },
+    "18 PDF p. 5: 1.5. Review Methodology (83346c8bbdb2a267:p5:18:ee0d05b420a4)": {
+      "section": "18",
+      "pdf_page": 5,
+      "printed_page": "5 of 38"
+    },
+    "19 PDF p. 5: 1.5. Review Methodology (83346c8bbdb2a267:p5:19:4e5b9b58c548)": {
+      "section": "19",
+      "pdf_page": 5,
+      "printed_page": "5 of 38"
+    },
+    "20 PDF p. 6: 1.5. Review Methodology (83346c8bbdb2a267:p6:20:7dd755f93349)": {
+      "section": "20",
+      "pdf_page": 6,
+      "printed_page": "6 of 38"
+    },
+    "21 PDF p. 6: 1.5. Review Methodology (83346c8bbdb2a267:p6:21:2bcb86db0c64)": {
+      "section": "21",
+      "pdf_page": 6,
+      "printed_page": "6 of 38"
+    },
+    "22 PDF p. 6: 1.5. Review Methodology (83346c8bbdb2a267:p6:22:b4069e03f4da)": {
+      "section": "22",
+      "pdf_page": 6,
+      "printed_page": "6 of 38"
+    },
+    "23 PDF p. 6: 1.5. Review Methodology (83346c8bbdb2a267:p6:23:054e174f34b1)": {
+      "section": "23",
+      "pdf_page": 6,
+      "printed_page": "6 of 38"
+    },
+    "24 PDF p. 6: 1.5. Review Methodology (83346c8bbdb2a267:p6:24:178a3e7a8d24)": {
+      "section": "24",
+      "pdf_page": 6,
+      "printed_page": "6 of 38"
+    },
+    "25 PDF p. 6: 1.5. Review Methodology (83346c8bbdb2a267:p6:25:707b4613ae6f)": {
+      "section": "25",
+      "pdf_page": 6,
+      "printed_page": "6 of 38"
+    },
+    "26 PDF p. 6: 1.5. Review Methodology (83346c8bbdb2a267:p6:26:14314ff2706f)": {
+      "section": "26",
+      "pdf_page": 6,
+      "printed_page": "6 of 38"
+    },
+    "27 PDF p. 6: 1.5. Review Methodology (83346c8bbdb2a267:p6:27:e43655123085)": {
+      "section": "27",
+      "pdf_page": 6,
+      "printed_page": "6 of 38"
+    },
+    "28 PDF p. 6: 1.5. Review Methodology (83346c8bbdb2a267:p6:28:7567f2f0ff9b)": {
+      "section": "28",
+      "pdf_page": 6,
+      "printed_page": "6 of 38"
+    },
+    "29 PDF p. 6: 1.5. Review Methodology (83346c8bbdb2a267:p6:29:b723d93c85c3)": {
+      "section": "29",
+      "pdf_page": 6,
+      "printed_page": "6 of 38"
+    },
+    "30 PDF p. 7: 1.5. Review Methodology (83346c8bbdb2a267:p7:30:0ac41fb17f52)": {
+      "section": "30",
+      "pdf_page": 7,
+      "printed_page": "7 of 38"
+    },
+    "31 PDF p. 7: 1.6. Keyword Co-Occurrence Analysis (83346c8bbdb2a267:p7:31:ecd40a454e05)": {
+      "section": "31",
+      "pdf_page": 7,
+      "printed_page": "7 of 38"
+    },
+    "32 PDF p. 7: 1.6. Keyword Co-Occurrence Analysis (83346c8bbdb2a267:p7:32:1464d79a7dbf)": {
+      "section": "32",
+      "pdf_page": 7,
+      "printed_page": "7 of 38"
+    },
+    "33 PDF p. 7: 1.6. Keyword Co-Occurrence Analysis (83346c8bbdb2a267:p7:33:c76f4610bbb8)": {
+      "section": "33",
+      "pdf_page": 7,
+      "printed_page": "7 of 38"
+    },
+    "34 PDF p. 7: 1.6. Keyword Co-Occurrence Analysis (83346c8bbdb2a267:p7:34:7771bdfcadb7)": {
+      "section": "34",
+      "pdf_page": 7,
+      "printed_page": "7 of 38"
+    },
+    "35 PDF p. 7: 1.7. Contributions (83346c8bbdb2a267:p7:35:db66805ed7d9)": {
+      "section": "35",
+      "pdf_page": 7,
+      "printed_page": "7 of 38"
+    },
+    "36 PDF p. 8: 1.7. Contributions (83346c8bbdb2a267:p8:36:34cbc8ff292a)": {
+      "section": "36",
+      "pdf_page": 8,
+      "printed_page": "8 of 38"
+    },
+    "37 PDF p. 8: 1.8. Paper Organization (83346c8bbdb2a267:p8:37:8bd015b44be3)": {
+      "section": "37",
+      "pdf_page": 8,
+      "printed_page": "8 of 38"
+    },
+    "38 PDF p. 8: 1.8. Paper Organization (83346c8bbdb2a267:p8:38:64c39910ea7a)": {
+      "section": "38",
+      "pdf_page": 8,
+      "printed_page": "8 of 38"
+    },
+    "39 PDF p. 8: 1.8. Paper Organization (83346c8bbdb2a267:p8:39:6b9b4916d202)": {
+      "section": "39",
+      "pdf_page": 8,
+      "printed_page": "8 of 38"
+    },
+    "40 PDF p. 8: 1.8. Paper Organization (83346c8bbdb2a267:p8:40:54be07c3823c)": {
+      "section": "40",
+      "pdf_page": 8,
+      "printed_page": "8 of 38"
+    },
+    "41 PDF p. 8: 2. Literature Review (83346c8bbdb2a267:p8:41:92de6e947f42)": {
+      "section": "41",
+      "pdf_page": 8,
+      "printed_page": "8 of 38"
+    },
+    "42 PDF p. 8: 2. Literature Review (83346c8bbdb2a267:p8:42:406f25f13d20)": {
+      "section": "42",
+      "pdf_page": 8,
+      "printed_page": "8 of 38"
+    },
+    "43 PDF p. 8: 2. Literature Review (83346c8bbdb2a267:p8:43:590ab58bc8ab)": {
+      "section": "43",
+      "pdf_page": 8,
+      "printed_page": "8 of 38"
+    },
+    "44 PDF p. 8: 2. Literature Review (83346c8bbdb2a267:p8:44:a0015514636f)": {
+      "section": "44",
+      "pdf_page": 8,
+      "printed_page": "8 of 38"
+    },
+    "45 PDF p. 9: 2. Literature Review (83346c8bbdb2a267:p9:45:39153893e961)": {
+      "section": "45",
+      "pdf_page": 9,
+      "printed_page": "9 of 38"
+    },
+    "46 PDF p. 9: 2. Literature Review (83346c8bbdb2a267:p9:46:7e83f8298f05)": {
+      "section": "46",
+      "pdf_page": 9,
+      "printed_page": "9 of 38"
+    },
+    "47 PDF p. 9: 2. Literature Review (83346c8bbdb2a267:p9:47:35b644294698)": {
+      "section": "47",
+      "pdf_page": 9,
+      "printed_page": "9 of 38"
+    },
+    "48 PDF p. 9: 2. Literature Review (83346c8bbdb2a267:p9:48:bffd1bdd33b6)": {
+      "section": "48",
+      "pdf_page": 9,
+      "printed_page": "9 of 38"
+    },
+    "49 PDF p. 10: 2. Literature Review (83346c8bbdb2a267:p10:49:42820d3104b9)": {
+      "section": "49",
+      "pdf_page": 10,
+      "printed_page": "10 of 38"
+    },
+    "50 PDF p. 10: 2. Literature Review (83346c8bbdb2a267:p10:50:0345763213ea)": {
+      "section": "50",
+      "pdf_page": 10,
+      "printed_page": "10 of 38"
+    },
+    "51 PDF p. 10: 2. Literature Review (83346c8bbdb2a267:p10:51:0ecc546df831)": {
+      "section": "51",
+      "pdf_page": 10,
+      "printed_page": "10 of 38"
+    },
+    "52 PDF p. 10: 2. Literature Review (83346c8bbdb2a267:p10:52:c77c99a13f63)": {
+      "section": "52",
+      "pdf_page": 10,
+      "printed_page": "10 of 38"
+    },
+    "53 PDF p. 10: 2. Literature Review (83346c8bbdb2a267:p10:53:f61b0250abd2)": {
+      "section": "53",
+      "pdf_page": 10,
+      "printed_page": "10 of 38"
+    },
+    "54 PDF p. 10: 2. Literature Review (83346c8bbdb2a267:p10:54:2af3fdb24043)": {
+      "section": "54",
+      "pdf_page": 10,
+      "printed_page": "10 of 38"
+    },
+    "55 PDF p. 11: 2. Literature Review (83346c8bbdb2a267:p11:55:fd41eb7dc9d2)": {
+      "section": "55",
+      "pdf_page": 11,
+      "printed_page": "11 of 38"
+    },
+    "56 PDF p. 11: 3. Multimodal Data Fusion Techniques and Explainable AI Approaches (83346c8bbdb2a267:p11:56:c56732ce7190)": {
+      "section": "56",
+      "pdf_page": 11,
+      "printed_page": "11 of 38"
+    },
+    "57 PDF p. 11: 3.1. Multimodal Data Fusion for Fault Diagnosis (83346c8bbdb2a267:p11:57:aa33ea037b8b)": {
+      "section": "57",
+      "pdf_page": 11,
+      "printed_page": "11 of 38"
+    },
+    "58 PDF p. 11: 3.1.1. Modalities Used in Bearing and Rotating-Machinery Diagnosis (83346c8bbdb2a267:p11:58:2431190700cc)": {
+      "section": "58",
+      "pdf_page": 11,
+      "printed_page": "11 of 38"
+    },
+    "59 PDF p. 11: 3.1.1. Modalities Used in Bearing and Rotating-Machinery Diagnosis (83346c8bbdb2a267:p11:59:0b4ac7651470)": {
+      "section": "59",
+      "pdf_page": 11,
+      "printed_page": "11 of 38"
+    },
+    "60 PDF p. 11: 3.1.1. Modalities Used in Bearing and Rotating-Machinery Diagnosis (83346c8bbdb2a267:p11:60:2b8d810d6cfb)": {
+      "section": "60",
+      "pdf_page": 11,
+      "printed_page": "11 of 38"
+    },
+    "61 PDF p. 12: 3.1.1. Modalities Used in Bearing and Rotating-Machinery Diagnosis (83346c8bbdb2a267:p12:61:4609025d51b1)": {
+      "section": "61",
+      "pdf_page": 12,
+      "printed_page": "12 of 38"
+    },
+    "62 PDF p. 12: 3.1.1. Modalities Used in Bearing and Rotating-Machinery Diagnosis (83346c8bbdb2a267:p12:62:7b91af575254)": {
+      "section": "62",
+      "pdf_page": 12,
+      "printed_page": "12 of 38"
+    },
+    "63 PDF p. 12: 3.1.1. Modalities Used in Bearing and Rotating-Machinery Diagnosis (83346c8bbdb2a267:p12:63:eca9520da768)": {
+      "section": "63",
+      "pdf_page": 12,
+      "printed_page": "12 of 38"
+    },
+    "64 PDF p. 12: 3.1.1. Modalities Used in Bearing and Rotating-Machinery Diagnosis (83346c8bbdb2a267:p12:64:55802fbc4612)": {
+      "section": "64",
+      "pdf_page": 12,
+      "printed_page": "12 of 38"
+    },
+    "65 PDF p. 12: 3.1.1. Modalities Used in Bearing and Rotating-Machinery Diagnosis (83346c8bbdb2a267:p12:65:7e7656d28a53)": {
+      "section": "65",
+      "pdf_page": 12,
+      "printed_page": "12 of 38"
+    },
+    "66 PDF p. 12: 3.1.2. Fusion Strategies: Early, Intermediate, Late, Hybrid, and Temporal Fusion (83346c8bbdb2a267:p12:66:a518517eb24f)": {
+      "section": "66",
+      "pdf_page": 12,
+      "printed_page": "12 of 38"
+    },
+    "67 PDF p. 13: 3.1.2. Fusion Strategies: Early, Intermediate, Late, Hybrid, and Temporal Fusion (83346c8bbdb2a267:p13:67:134c2945328e)": {
+      "section": "67",
+      "pdf_page": 13,
+      "printed_page": "13 of 38"
+    },
+    "68 PDF p. 13: 3.1.2. Fusion Strategies: Early, Intermediate, Late, Hybrid, and Temporal Fusion (83346c8bbdb2a267:p13:68:b69006f34344)": {
+      "section": "68",
+      "pdf_page": 13,
+      "printed_page": "13 of 38"
+    },
+    "69 PDF p. 13: 3.1.2. Fusion Strategies: Early, Intermediate, Late, Hybrid, and Temporal Fusion (83346c8bbdb2a267:p13:69:732ead26afab)": {
+      "section": "69",
+      "pdf_page": 13,
+      "printed_page": "13 of 38"
+    },
+    "70 PDF p. 13: 3.1.2. Fusion Strategies: Early, Intermediate, Late, Hybrid, and Temporal Fusion (83346c8bbdb2a267:p13:70:49730c8053f8)": {
+      "section": "70",
+      "pdf_page": 13,
+      "printed_page": "13 of 38"
+    },
+    "71 PDF p. 13: 3.1.2. Fusion Strategies: Early, Intermediate, Late, Hybrid, and Temporal Fusion (83346c8bbdb2a267:p13:71:f8fb8cc3141b)": {
+      "section": "71",
+      "pdf_page": 13,
+      "printed_page": "13 of 38"
+    },
+    "72 PDF p. 13: 3.1.2. Fusion Strategies: Early, Intermediate, Late, Hybrid, and Temporal Fusion (83346c8bbdb2a267:p13:72:533bdc3c2e5d)": {
+      "section": "72",
+      "pdf_page": 13,
+      "printed_page": "13 of 38"
+    },
+    "73 PDF p. 13: 3.1.2. Fusion Strategies: Early, Intermediate, Late, Hybrid, and Temporal Fusion (83346c8bbdb2a267:p13:73:9e774f145f32)": {
+      "section": "73",
+      "pdf_page": 13,
+      "printed_page": "13 of 38"
+    },
+    "74 PDF p. 14: 3.1.3. Temporal and Cross-Modal Fusion Methods (83346c8bbdb2a267:p14:74:7545d7ec152b)": {
+      "section": "74",
+      "pdf_page": 14,
+      "printed_page": "14 of 38"
+    },
+    "75 PDF p. 14: 3.1.4. Practical Problems in Multimodal Fusion (83346c8bbdb2a267:p14:75:0c1bada753a1)": {
+      "section": "75",
+      "pdf_page": 14,
+      "printed_page": "14 of 38"
+    },
+    "76 PDF p. 14: 3.1.5. Recent Advances in Multimodal Fusion (83346c8bbdb2a267:p14:76:bfb5c5c3ac66)": {
+      "section": "76",
+      "pdf_page": 14,
+      "printed_page": "14 of 38"
+    },
+    "77 PDF p. 14: 3.2. Explainable AI (XAI) in Fault Diagnosis of Rotating Machinery (83346c8bbdb2a267:p14:77:e8e5f1bc00f9)": {
+      "section": "77",
+      "pdf_page": 14,
+      "printed_page": "14 of 38"
+    },
+    "78 PDF p. 14: 3.2. Explainable AI (XAI) in Fault Diagnosis of Rotating Machinery (83346c8bbdb2a267:p14:78:9097ea5ffd29)": {
+      "section": "78",
+      "pdf_page": 14,
+      "printed_page": "14 of 38"
+    },
+    "79 PDF p. 14: 3.2. Explainable AI (XAI) in Fault Diagnosis of Rotating Machinery (83346c8bbdb2a267:p14:79:6c5e31a9119a)": {
+      "section": "79",
+      "pdf_page": 14,
+      "printed_page": "14 of 38"
+    },
+    "80 PDF p. 14: 3.2.1. Explainability Requirements in Safety-Critical Applications (83346c8bbdb2a267:p14:80:e1a813482493)": {
+      "section": "80",
+      "pdf_page": 14,
+      "printed_page": "14 of 38"
+    },
+    "81 PDF p. 15: 3.2.2. Post Hoc Explanation (SHAP , LIME, and Grad-CAM) (83346c8bbdb2a267:p15:81:8378e606abc1)": {
+      "section": "81",
+      "pdf_page": 15,
+      "printed_page": "15 of 38"
+    },
+    "82 PDF p. 15: 3.2.2. Post Hoc Explanation (SHAP , LIME, and Grad-CAM) (83346c8bbdb2a267:p15:82:5ab5aeeac649)": {
+      "section": "82",
+      "pdf_page": 15,
+      "printed_page": "15 of 38"
+    },
+    "83 PDF p. 15: 3.2.2. Post Hoc Explanation (SHAP , LIME, and Grad-CAM) (83346c8bbdb2a267:p15:83:aa7d63591c21)": {
+      "section": "83",
+      "pdf_page": 15,
+      "printed_page": "15 of 38"
+    },
+    "84 PDF p. 15: 3.2.2. Post Hoc Explanation (SHAP , LIME, and Grad-CAM) (83346c8bbdb2a267:p15:84:ccdf48c225a2)": {
+      "section": "84",
+      "pdf_page": 15,
+      "printed_page": "15 of 38"
+    },
+    "85 PDF p. 15: 3.2.3. Attention Mechanisms and Intrinsic Explainable Models (83346c8bbdb2a267:p15:85:ff65e3c90150)": {
+      "section": "85",
+      "pdf_page": 15,
+      "printed_page": "15 of 38"
+    },
+    "86 PDF p. 16: 3.2.3. Attention Mechanisms and Intrinsic Explainable Models (83346c8bbdb2a267:p16:86:fa4f9a04ce63)": {
+      "section": "86",
+      "pdf_page": 16,
+      "printed_page": "16 of 38"
+    },
+    "87 PDF p. 16: 3.2.4. Physics-Informed and Counterfactual Explanations (83346c8bbdb2a267:p16:87:9281193813a7)": {
+      "section": "87",
+      "pdf_page": 16,
+      "printed_page": "16 of 38"
+    },
+    "88 PDF p. 16: 3.2.5. Evaluating Explanations in Fault Diagnosis (83346c8bbdb2a267:p16:88:716f493a30f2)": {
+      "section": "88",
+      "pdf_page": 16,
+      "printed_page": "16 of 38"
+    },
+    "89 PDF p. 16: 3.2.6. Critical Assessment: Are Explanations Reliable and Useful for Maintenance? (83346c8bbdb2a267:p16:89:5526c4ef0ce4)": {
+      "section": "89",
+      "pdf_page": 16,
+      "printed_page": "16 of 38"
+    },
+    "90 PDF p. 16: 3.2.6. Critical Assessment: Are Explanations Reliable and Useful for Maintenance? (83346c8bbdb2a267:p16:90:2fe861359e31)": {
+      "section": "90",
+      "pdf_page": 16,
+      "printed_page": "16 of 38"
+    },
+    "91 PDF p. 17: 3.2.7. Limitations and Future Projections (83346c8bbdb2a267:p17:91:aeb724c5643a)": {
+      "section": "91",
+      "pdf_page": 17,
+      "printed_page": "17 of 38"
+    },
+    "92 PDF p. 17: 4. Methodologies and Application of Deep Learning (83346c8bbdb2a267:p17:92:83ec87f9abae)": {
+      "section": "92",
+      "pdf_page": 17,
+      "printed_page": "17 of 38"
+    },
+    "93 PDF p. 17: 4.1. Deep Learning for Bearing Diagnosis (83346c8bbdb2a267:p17:93:d527d0d8d301)": {
+      "section": "93",
+      "pdf_page": 17,
+      "printed_page": "17 of 38"
+    },
+    "94 PDF p. 17: 4.1. Deep Learning for Bearing Diagnosis (83346c8bbdb2a267:p17:94:dd702d00c4f5)": {
+      "section": "94",
+      "pdf_page": 17,
+      "printed_page": "17 of 38"
+    },
+    "95 PDF p. 17: 4.2. Challenges and Limitations in Deep-Learning Implementation (83346c8bbdb2a267:p17:95:788afd771664)": {
+      "section": "95",
+      "pdf_page": 17,
+      "printed_page": "17 of 38"
+    },
+    "96 PDF p. 18: 4.2. Challenges and Limitations in Deep-Learning Implementation (83346c8bbdb2a267:p18:96:382c8f2d0e53)": {
+      "section": "96",
+      "pdf_page": 18,
+      "printed_page": "18 of 38"
+    },
+    "97 PDF p. 18: 4.2. Challenges and Limitations in Deep-Learning Implementation (83346c8bbdb2a267:p18:97:a7a0824b68ca)": {
+      "section": "97",
+      "pdf_page": 18,
+      "printed_page": "18 of 38"
+    },
+    "98 PDF p. 18: 4.3. Deep-Learning Algorithms (83346c8bbdb2a267:p18:98:ffb239ed7141)": {
+      "section": "98",
+      "pdf_page": 18,
+      "printed_page": "18 of 38"
+    },
+    "99 PDF p. 19: 4.4. Factors Influencing Deep-Learning Architectures (83346c8bbdb2a267:p19:99:908205cd4dcc)": {
+      "section": "99",
+      "pdf_page": 19,
+      "printed_page": "19 of 38"
+    },
+    "100 PDF p. 19: 4.4. Factors Influencing Deep-Learning Architectures (83346c8bbdb2a267:p19:100:4a16b473decc)": {
+      "section": "100",
+      "pdf_page": 19,
+      "printed_page": "19 of 38"
+    },
+    "101 PDF p. 19: 4.4. Factors Influencing Deep-Learning Architectures (83346c8bbdb2a267:p19:101:ffc11002aab2)": {
+      "section": "101",
+      "pdf_page": 19,
+      "printed_page": "19 of 38"
+    },
+    "102 PDF p. 19: 4.5. Recent Developments and Rationale (83346c8bbdb2a267:p19:102:68a2eea88052)": {
+      "section": "102",
+      "pdf_page": 19,
+      "printed_page": "19 of 38"
+    },
+    "103 PDF p. 19: 4.5. Recent Developments and Rationale (83346c8bbdb2a267:p19:103:a8b21c9b7bbc)": {
+      "section": "103",
+      "pdf_page": 19,
+      "printed_page": "19 of 38"
+    },
+    "104 PDF p. 19: 4.5. Recent Developments and Rationale (83346c8bbdb2a267:p19:104:dc087e6618f1)": {
+      "section": "104",
+      "pdf_page": 19,
+      "printed_page": "19 of 38"
+    },
+    "105 PDF p. 20: 4.5. Recent Developments and Rationale (83346c8bbdb2a267:p20:105:b461755d363b)": {
+      "section": "105",
+      "pdf_page": 20,
+      "printed_page": "20 of 38"
+    },
+    "106 PDF p. 20: 4.5. Recent Developments and Rationale (83346c8bbdb2a267:p20:106:8f521afa3776)": {
+      "section": "106",
+      "pdf_page": 20,
+      "printed_page": "20 of 38"
+    },
+    "107 PDF p. 20: 4.5. Recent Developments and Rationale (83346c8bbdb2a267:p20:107:d5f34e866e66)": {
+      "section": "107",
+      "pdf_page": 20,
+      "printed_page": "20 of 38"
+    },
+    "108 PDF p. 20: 4.5. Recent Developments and Rationale (83346c8bbdb2a267:p20:108:6dbae2270e01)": {
+      "section": "108",
+      "pdf_page": 20,
+      "printed_page": "20 of 38"
+    },
+    "109 PDF p. 21: 4.5. Recent Developments and Rationale (83346c8bbdb2a267:p21:109:17e15e720d9c)": {
+      "section": "109",
+      "pdf_page": 21,
+      "printed_page": "21 of 38"
+    },
+    "110 PDF p. 21: 4.5. Recent Developments and Rationale (83346c8bbdb2a267:p21:110:318c2da91149)": {
+      "section": "110",
+      "pdf_page": 21,
+      "printed_page": "21 of 38"
+    },
+    "111 PDF p. 21: 4.5. Recent Developments and Rationale (83346c8bbdb2a267:p21:111:b04b27bbf935)": {
+      "section": "111",
+      "pdf_page": 21,
+      "printed_page": "21 of 38"
+    },
+    "112 PDF p. 21: 4.5. Recent Developments and Rationale (83346c8bbdb2a267:p21:112:a95cb078870b)": {
+      "section": "112",
+      "pdf_page": 21,
+      "printed_page": "21 of 38"
+    },
+    "113 PDF p. 21: 4.5. Recent Developments and Rationale (83346c8bbdb2a267:p21:113:480c513db162)": {
+      "section": "113",
+      "pdf_page": 21,
+      "printed_page": "21 of 38"
+    },
+    "114 PDF p. 21: 4.5. Recent Developments and Rationale (83346c8bbdb2a267:p21:114:58760aeaccac)": {
+      "section": "114",
+      "pdf_page": 21,
+      "printed_page": "21 of 38"
+    },
+    "115 PDF p. 21: 4.5. Recent Developments and Rationale (83346c8bbdb2a267:p21:115:f9570ca84582)": {
+      "section": "115",
+      "pdf_page": 21,
+      "printed_page": "21 of 38"
+    },
+    "116 PDF p. 22: 4.5. Recent Developments and Rationale (83346c8bbdb2a267:p22:116:f482ea80e041)": {
+      "section": "116",
+      "pdf_page": 22,
+      "printed_page": "22 of 38"
+    },
+    "117 PDF p. 22: 4.5. Recent Developments and Rationale (83346c8bbdb2a267:p22:117:cb3ef647c88d)": {
+      "section": "117",
+      "pdf_page": 22,
+      "printed_page": "22 of 38"
+    },
+    "118 PDF p. 22: 4.6. Challenges and Future Work (83346c8bbdb2a267:p22:118:dd394e54e71d)": {
+      "section": "118",
+      "pdf_page": 22,
+      "printed_page": "22 of 38"
+    },
+    "119 PDF p. 22: 5. Comparative Analysis and Discussion (83346c8bbdb2a267:p22:119:dafe5c9514ae)": {
+      "section": "119",
+      "pdf_page": 22,
+      "printed_page": "22 of 38"
+    },
+    "120 PDF p. 22: 5.1. Classical Signal-Processing Methods (83346c8bbdb2a267:p22:120:f83ed5ee598a)": {
+      "section": "120",
+      "pdf_page": 22,
+      "printed_page": "22 of 38"
+    },
+    "121 PDF p. 23: 5.2. Shallow Machine Learning Approaches (83346c8bbdb2a267:p23:121:aa502bab3804)": {
+      "section": "121",
+      "pdf_page": 23,
+      "printed_page": "23 of 38"
+    },
+    "122 PDF p. 23: 5.3. Deep-Learning Paradigm Shift (83346c8bbdb2a267:p23:122:effde9774688)": {
+      "section": "122",
+      "pdf_page": 23,
+      "printed_page": "23 of 38"
+    },
+    "123 PDF p. 23: 5.3. Deep-Learning Paradigm Shift (83346c8bbdb2a267:p23:123:2808420733b6)": {
+      "section": "123",
+      "pdf_page": 23,
+      "printed_page": "23 of 38"
+    },
+    "124 PDF p. 23: 5.3. Deep-Learning Paradigm Shift (83346c8bbdb2a267:p23:124:b617ce413f05)": {
+      "section": "124",
+      "pdf_page": 23,
+      "printed_page": "23 of 38"
+    },
+    "125 PDF p. 23: 5.4. Persistent Challenges (83346c8bbdb2a267:p23:125:9feb2050433f)": {
+      "section": "125",
+      "pdf_page": 23,
+      "printed_page": "23 of 38"
+    },
+    "126 PDF p. 24: 5.4. Persistent Challenges (83346c8bbdb2a267:p24:126:cfd04c6cd2cd)": {
+      "section": "126",
+      "pdf_page": 24,
+      "printed_page": "24 of 38"
+    },
+    "127 PDF p. 24: 5.4. Persistent Challenges (83346c8bbdb2a267:p24:127:f60f79dd00c7)": {
+      "section": "127",
+      "pdf_page": 24,
+      "printed_page": "24 of 38"
+    },
+    "128 PDF p. 24: 5.4. Persistent Challenges (83346c8bbdb2a267:p24:128:1138fcf26c5f)": {
+      "section": "128",
+      "pdf_page": 24,
+      "printed_page": "24 of 38"
+    },
+    "129 PDF p. 25: 5.4. Persistent Challenges (83346c8bbdb2a267:p25:129:4e00e9d6f0a4)": {
+      "section": "129",
+      "pdf_page": 25,
+      "printed_page": "25 of 38"
+    },
+    "130 PDF p. 25: 5.4. Persistent Challenges (83346c8bbdb2a267:p25:130:7d3a41523cde)": {
+      "section": "130",
+      "pdf_page": 25,
+      "printed_page": "25 of 38"
+    },
+    "131 PDF p. 25: 5.4. Persistent Challenges (83346c8bbdb2a267:p25:131:1a28f5b88b3a)": {
+      "section": "131",
+      "pdf_page": 25,
+      "printed_page": "25 of 38"
+    },
+    "132 PDF p. 25: 5.4. Persistent Challenges (83346c8bbdb2a267:p25:132:55abc3238dfa)": {
+      "section": "132",
+      "pdf_page": 25,
+      "printed_page": "25 of 38"
+    },
+    "133 PDF p. 25: 5.4. Persistent Challenges (83346c8bbdb2a267:p25:133:88107fdb21da)": {
+      "section": "133",
+      "pdf_page": 25,
+      "printed_page": "25 of 38"
+    },
+    "134 PDF p. 25: 5.4. Persistent Challenges (83346c8bbdb2a267:p25:134:1deac5e34a5d)": {
+      "section": "134",
+      "pdf_page": 25,
+      "printed_page": "25 of 38"
+    },
+    "135 PDF p. 26: 5.5. Emerging Research Directions (83346c8bbdb2a267:p26:135:0c4923d95948)": {
+      "section": "135",
+      "pdf_page": 26,
+      "printed_page": "26 of 38"
+    },
+    "136 PDF p. 26: 5.5. Emerging Research Directions (83346c8bbdb2a267:p26:136:c48250234ce2)": {
+      "section": "136",
+      "pdf_page": 26,
+      "printed_page": "26 of 38"
+    },
+    "137 PDF p. 26: 5.6. Research Gap and Motivation (83346c8bbdb2a267:p26:137:40b82dbee178)": {
+      "section": "137",
+      "pdf_page": 26,
+      "printed_page": "26 of 38"
+    },
+    "138 PDF p. 26: 5.6. Research Gap and Motivation (83346c8bbdb2a267:p26:138:d2ffdfaf2e5b)": {
+      "section": "138",
+      "pdf_page": 26,
+      "printed_page": "26 of 38"
+    },
+    "139 PDF p. 26: 5.6. Research Gap and Motivation (83346c8bbdb2a267:p26:139:01aff7e95cde)": {
+      "section": "139",
+      "pdf_page": 26,
+      "printed_page": "26 of 38"
+    },
+    "140 PDF p. 27: 5.6. Research Gap and Motivation (83346c8bbdb2a267:p27:140:9295cae660bb)": {
+      "section": "140",
+      "pdf_page": 27,
+      "printed_page": "27 of 38"
+    },
+    "141 PDF p. 27: 5.6. Research Gap and Motivation (83346c8bbdb2a267:p27:141:e7360edeb9cf)": {
+      "section": "141",
+      "pdf_page": 27,
+      "printed_page": "27 of 38"
+    },
+    "142 PDF p. 27: 5.6. Research Gap and Motivation (83346c8bbdb2a267:p27:142:cb8961e53538)": {
+      "section": "142",
+      "pdf_page": 27,
+      "printed_page": "27 of 38"
+    },
+    "143 PDF p. 27: 5.6. Research Gap and Motivation (83346c8bbdb2a267:p27:143:1c2c72ef96c9)": {
+      "section": "143",
+      "pdf_page": 27,
+      "printed_page": "27 of 38"
+    },
+    "144 PDF p. 27: 5.6. Research Gap and Motivation (83346c8bbdb2a267:p27:144:bffc2be4f7ab)": {
+      "section": "144",
+      "pdf_page": 27,
+      "printed_page": "27 of 38"
+    },
+    "145 PDF p. 27: 5.6. Research Gap and Motivation (83346c8bbdb2a267:p27:145:0be9a8551429)": {
+      "section": "145",
+      "pdf_page": 27,
+      "printed_page": "27 of 38"
+    },
+    "146 PDF p. 27: 5.6. Research Gap and Motivation (83346c8bbdb2a267:p27:146:44364ea066c7)": {
+      "section": "146",
+      "pdf_page": 27,
+      "printed_page": "27 of 38"
+    },
+    "147 PDF p. 27: 5.6. Research Gap and Motivation (83346c8bbdb2a267:p27:147:9531213c4642)": {
+      "section": "147",
+      "pdf_page": 27,
+      "printed_page": "27 of 38"
+    },
+    "148 PDF p. 27: 5.6. Research Gap and Motivation (83346c8bbdb2a267:p27:148:d81e9203d558)": {
+      "section": "148",
+      "pdf_page": 27,
+      "printed_page": "27 of 38"
+    },
+    "149 PDF p. 27: 5.6. Research Gap and Motivation (83346c8bbdb2a267:p27:149:53adac1bab68)": {
+      "section": "149",
+      "pdf_page": 27,
+      "printed_page": "27 of 38"
+    },
+    "150 PDF p. 27: 5.6. Research Gap and Motivation (83346c8bbdb2a267:p27:150:a5b53486787a)": {
+      "section": "150",
+      "pdf_page": 27,
+      "printed_page": "27 of 38"
+    },
+    "151 PDF p. 28: 5.7. Conceptual Pipeline Proposed (83346c8bbdb2a267:p28:151:52be42025886)": {
+      "section": "151",
+      "pdf_page": 28,
+      "printed_page": "28 of 38"
+    },
+    "152 PDF p. 28: 5.7. Conceptual Pipeline Proposed (83346c8bbdb2a267:p28:152:7f9424450cc7)": {
+      "section": "152",
+      "pdf_page": 28,
+      "printed_page": "28 of 38"
+    },
+    "153 PDF p. 28: 5.7. Conceptual Pipeline Proposed (83346c8bbdb2a267:p28:153:4fa3527e176b)": {
+      "section": "153",
+      "pdf_page": 28,
+      "printed_page": "28 of 38"
+    },
+    "154 PDF p. 28: 5.7. Conceptual Pipeline Proposed (83346c8bbdb2a267:p28:154:7f7222d9fdea)": {
+      "section": "154",
+      "pdf_page": 28,
+      "printed_page": "28 of 38"
+    },
+    "155 PDF p. 28: 5.7. Conceptual Pipeline Proposed (83346c8bbdb2a267:p28:155:8d3c13ef38cc)": {
+      "section": "155",
+      "pdf_page": 28,
+      "printed_page": "28 of 38"
+    },
+    "156 PDF p. 29: 5.7. Conceptual Pipeline Proposed (83346c8bbdb2a267:p29:156:a2b44cbf04c1)": {
+      "section": "156",
+      "pdf_page": 29,
+      "printed_page": "29 of 38"
+    },
+    "157 PDF p. 29: 5.7. Conceptual Pipeline Proposed (83346c8bbdb2a267:p29:157:f6ae4bc1e5dc)": {
+      "section": "157",
+      "pdf_page": 29,
+      "printed_page": "29 of 38"
+    },
+    "158 PDF p. 29: 5.7. Conceptual Pipeline Proposed (83346c8bbdb2a267:p29:158:d9257b765610)": {
+      "section": "158",
+      "pdf_page": 29,
+      "printed_page": "29 of 38"
+    },
+    "159 PDF p. 29: 5.8. Rotating Machinery Fault Diagnosis Dataset (83346c8bbdb2a267:p29:159:f6c1ad378d90)": {
+      "section": "159",
+      "pdf_page": 29,
+      "printed_page": "29 of 38"
+    },
+    "160 PDF p. 29: 5.8. Rotating Machinery Fault Diagnosis Dataset (83346c8bbdb2a267:p29:160:bbad4662feeb)": {
+      "section": "160",
+      "pdf_page": 29,
+      "printed_page": "29 of 38"
+    },
+    "161 PDF p. 29: 5.8. Rotating Machinery Fault Diagnosis Dataset (83346c8bbdb2a267:p29:161:7185749f08b7)": {
+      "section": "161",
+      "pdf_page": 29,
+      "printed_page": "29 of 38"
+    },
+    "162 PDF p. 30: 5.8. Rotating Machinery Fault Diagnosis Dataset (83346c8bbdb2a267:p30:162:0cde79801a17)": {
+      "section": "162",
+      "pdf_page": 30,
+      "printed_page": "30 of 38"
+    },
+    "163 PDF p. 30: 5.8. Rotating Machinery Fault Diagnosis Dataset (83346c8bbdb2a267:p30:163:8b3dde55a81e)": {
+      "section": "163",
+      "pdf_page": 30,
+      "printed_page": "30 of 38"
+    },
+    "164 PDF p. 30: 5.8. Rotating Machinery Fault Diagnosis Dataset (83346c8bbdb2a267:p30:164:21430dab9390)": {
+      "section": "164",
+      "pdf_page": 30,
+      "printed_page": "30 of 38"
+    },
+    "165 PDF p. 30: 5.8. Rotating Machinery Fault Diagnosis Dataset (83346c8bbdb2a267:p30:165:f159479884fa)": {
+      "section": "165",
+      "pdf_page": 30,
+      "printed_page": "30 of 38"
+    },
+    "166 PDF p. 31: 5.8. Rotating Machinery Fault Diagnosis Dataset (83346c8bbdb2a267:p31:166:d1568efdf077)": {
+      "section": "166",
+      "pdf_page": 31,
+      "printed_page": "31 of 38"
+    },
+    "167 PDF p. 31: 5.9. Key Takeaways (83346c8bbdb2a267:p31:167:6784f2422825)": {
+      "section": "167",
+      "pdf_page": 31,
+      "printed_page": "31 of 38"
+    },
+    "168 PDF p. 31: 5.9. Key Takeaways (83346c8bbdb2a267:p31:168:c9b21d26d7ee)": {
+      "section": "168",
+      "pdf_page": 31,
+      "printed_page": "31 of 38"
+    },
+    "169 PDF p. 31: 6. Conclusions (83346c8bbdb2a267:p31:169:d728caadef57)": {
+      "section": "169",
+      "pdf_page": 31,
+      "printed_page": "31 of 38"
+    },
+    "170 PDF p. 32: 6. Conclusions (83346c8bbdb2a267:p32:170:9be68f4390c6)": {
+      "section": "170",
+      "pdf_page": 32,
+      "printed_page": "32 of 38"
+    },
+    "171 PDF p. 32: 6. Conclusions (83346c8bbdb2a267:p32:171:b5c27b2f2698)": {
+      "section": "171",
+      "pdf_page": 32,
+      "printed_page": "32 of 38"
+    },
+    "172 PDF p. 32: 6. Conclusions (83346c8bbdb2a267:p32:172:8d17dae5551a)": {
+      "section": "172",
+      "pdf_page": 32,
+      "printed_page": "32 of 38"
+    },
+    "173 PDF p. 33: 6. Conclusions (83346c8bbdb2a267:p33:173:8f3e101fe68d)": {
+      "section": "173",
+      "pdf_page": 33,
+      "printed_page": "33 of 38"
+    }
+  },
+  "bibliography": {
+    "doi": "10.3390/machines14121509",
+    "source_id": "sha256:83346c8bbdb2a267690b1e282c207eab5db98005355db088e51eb997261d1d97",
+    "title": "Explainable Multimodal Data Fusion for Fault Diagnosis in Rotating Machinery Using Sensor and Vision Data---A Systematic Literature Review",
+    "authors": [
+      "Chetan Bhusare",
+      "Sameer Sayyad"
+    ],
+    "year": 2026,
+    "publisher": "MDPI",
+    "venue": "Machines",
+    "license": "CC-BY-version-unspecified",
+    "registry_endpoint": "",
+    "verified_at": "2026-12-22T07:21:06.077270+00:00",
+    "acceptance_policy": "local_research",
+    "verification_scope": "Audit core metadata matched to local PDF; license and registry not evaluated"
+  },
+  "modification_notice": "Front matter, reference section and trailing matter, repeated margins and extraction noise removed; whitespace/Unicode normalized; page-bounded chunks. Not technical approval.",
+  "content_type": "local_research_source_text"
+}

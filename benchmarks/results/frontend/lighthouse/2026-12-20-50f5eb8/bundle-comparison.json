@@ -1,0 +1,84 @@
+{
+  "schema_version": "1.0.0",
+  "captured_at": "2026-12-20T18:55:00+07:00",
+  "branch": "farras",
+  "base_commit_sha": "50f5eb8",
+  "origin_main_commit_sha": "7d1f4a8",
+  "build_tool": "vite 8.3.4 (production mode)",
+  "historical_lighthouse_baseline": {
+    "source": "Chrome DevTools Lighthouse 13.6.0 (Chromium 159.0.0.0)",
+    "captured_at": "2026-12-20T18:47:00+07:00",
+    "target_url": "https://manualmechanic.vercel.app/",
+    "device": "Emulated Desktop",
+    "throttling": "Custom throttling",
+    "session": "Single page initial load",
+    "scores": {
+      "performance": 89,
+      "accessibility": 100,
+      "best_practices": 96,
+      "seo": 90
+    },
+    "metrics": {
+      "fcp_s": 1.3,
+      "lcp_s": 1.4,
+      "tbt_ms": 0,
+      "cls": 0.012,
+      "speed_index_s": 2.0
+    },
+    "estimated_savings_kib": {
+      "reduce_unused_js": 449,
+      "minify_js": 92
+    },
+    "long_tasks": 1
+  },
+  "before_code_splitting": {
+    "build_time_ms": 815,
+    "index_html": { "raw_kb": 0.47, "gzip_kb": 0.30 },
+    "css": { "raw_kb": 70.18, "gzip_kb": 14.38 },
+    "initial_js": { "file": "dist/assets/index-BwRuctNj.js", "raw_kb": 561.78, "gzip_kb": 161.88 },
+    "lazy_chunks": [
+      { "file": "dist/assets/DetailedHydraulicUnit-CZ1ZKPFq.js", "raw_kb": 5.21, "gzip_kb": 2.29 },
+      { "file": "dist/assets/FacilityScene-QRG0uH_g.js", "raw_kb": 968.96, "gzip_kb": 264.43 }
+    ]
+  },
+  "after_code_splitting": {
+    "build_time_ms": 584,
+    "index_html": { "raw_kb": 0.82, "gzip_kb": 0.48 },
+    "css": { "raw_kb": 70.18, "gzip_kb": 14.38 },
+    "initial_js": { "file": "dist/assets/index-CCDoXUl4.js", "raw_kb": 232.61, "gzip_kb": 72.56 },
+    "lazy_chunks": [
+      { "file": "dist/assets/Pagination-CW27rXRJ.js", "raw_kb": 0.77, "gzip_kb": 0.43 },
+      { "file": "dist/assets/GroupedNumberInput-XV7q9JaS.js", "raw_kb": 1.21, "gzip_kb": 0.72 },
+      { "file": "dist/assets/useDebounced-J_PKJ_wt.js", "raw_kb": 1.92, "gzip_kb": 0.98 },
+      { "file": "dist/assets/WorkOrderAssignment-DsOkyVbz.js", "raw_kb": 2.88, "gzip_kb": 1.30 },
+      { "file": "dist/assets/SupervisorTasks-CRuuBkNH.js", "raw_kb": 5.18, "gzip_kb": 1.54 },
+      { "file": "dist/assets/DetailedHydraulicUnit-Bkngof67.js", "raw_kb": 5.31, "gzip_kb": 2.35 },
+      { "file": "dist/assets/Profile-DBxZRe37.js", "raw_kb": 6.25, "gzip_kb": 1.90 },
+      { "file": "dist/assets/TeamManagement-rwVasHLH.js", "raw_kb": 6.79, "gzip_kb": 2.12 },
+      { "file": "dist/assets/WorkflowGuide-ba5P8m45.js", "raw_kb": 6.99, "gzip_kb": 2.25 },
+      { "file": "dist/assets/explosionStateMachine-CEjjuyV-.js", "raw_kb": 7.06, "gzip_kb": 2.02 },
+      { "file": "dist/assets/Chat-BalubjcH.js", "raw_kb": 7.55, "gzip_kb": 3.10 },
+      { "file": "dist/assets/jsx-runtime-BsPR_7g3.js", "raw_kb": 7.78, "gzip_kb": 2.99 },
+      { "file": "dist/assets/KnowledgeBase-Djkt8_sW.js", "raw_kb": 8.32, "gzip_kb": 2.58 },
+      { "file": "dist/assets/Inventory-BcosxXc8.js", "raw_kb": 8.62, "gzip_kb": 2.86 },
+      { "file": "dist/assets/WorkOrders-8oxjluPi.js", "raw_kb": 9.24, "gzip_kb": 3.17 },
+      { "file": "dist/assets/Dashboard-Da4bDMj6.js", "raw_kb": 20.07, "gzip_kb": 6.12 },
+      { "file": "dist/assets/Procurement-D1zzwoPF.js", "raw_kb": 25.87, "gzip_kb": 7.16 },
+      { "file": "dist/assets/Cases-DQL7nMNC.js", "raw_kb": 28.03, "gzip_kb": 7.99 },
+      { "file": "dist/assets/PerformanceLab-DdaXiREp.js", "raw_kb": 29.56, "gzip_kb": 7.63 },
+      { "file": "dist/assets/FacilityMap-CkZZ2LMZ.js", "raw_kb": 33.74, "gzip_kb": 10.01 },
+      { "file": "dist/assets/lib-C_b7e6Nv.js", "raw_kb": 116.94, "gzip_kb": 35.43 },
+      { "file": "dist/assets/FacilityScene-85tNbeKf.js", "raw_kb": 969.15, "gzip_kb": 264.50 }
+    ]
+  },
+  "delta_initial_js": {
+    "raw_kb": -329.17,
+    "raw_percent": -58.6,
+    "gzip_kb": -89.32,
+    "gzip_percent": -55.2
+  },
+  "post_optimization_lighthouse": {
+    "status": "BLOCKED",
+    "reason": "Automated headless Chrome / DevToolsActivePort is blocked by Windows sandbox restrictions on this host. Run manual Lighthouse desktop/mobile verification after deployment."
+  }
+}

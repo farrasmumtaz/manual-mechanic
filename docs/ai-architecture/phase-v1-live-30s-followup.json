@@ -1,0 +1,246 @@
+{
+  "type": "LIVE_PROVIDER_SYNTHETIC_FIXTURES",
+  "started_at": "2026-12-21T17:59:44.934Z",
+  "provider": "gemini",
+  "requested_model": "gemini-3.1-flash-lite",
+  "status": "STOPPED",
+  "stop": {
+    "category": "network",
+    "http_status": null
+  },
+  "approved_max_attempts": 20,
+  "prior_provider_attempts": 3,
+  "total_provider_attempts": 5,
+  "current_run_provider_attempts": 2,
+  "successful_live_responses": 1,
+  "total_latency_ms": 31330.17,
+  "usage_scope": "Only successful responses with returned usage metadata; failed attempts may have unknown usage or charges.",
+  "usage": {
+    "input_tokens": 318,
+    "output_tokens": 211,
+    "total_tokens": 529
+  },
+  "pricing": "unverified; no cost estimate",
+  "requests": [
+    {
+      "attempt": 1,
+      "http_status": 200,
+      "latency_ms": 1308,
+      "server_model": "gemini-3.1-flash-lite",
+      "error": null,
+      "effective_timeout_ms": 30000,
+      "caller_signal": false,
+      "request_id": null,
+      "error_name": null,
+      "error_code": null,
+      "cause_code": null,
+      "signal_aborted": false,
+      "abort_reason_name": null,
+      "abort_reason_code": null
+    },
+    {
+      "attempt": 2,
+      "http_status": null,
+      "latency_ms": 30014.99,
+      "server_model": null,
+      "error": "network",
+      "effective_timeout_ms": 30000,
+      "caller_signal": false,
+      "request_id": null,
+      "error_name": "TimeoutError",
+      "error_code": 23,
+      "cause_code": null,
+      "signal_aborted": true,
+      "abort_reason_name": "TimeoutError",
+      "abort_reason_code": 23
+    }
+  ],
+  "responses": [
+    {
+      "provider": "gemini",
+      "model": "gemini-3.1-flash-lite",
+      "finish_reason": "STOP",
+      "usage": {
+        "inputTokens": 318,
+        "outputTokens": 211,
+        "totalTokens": 529
+      },
+      "provider_latency_ms": 1309
+    }
+  ],
+  "scenarios": [
+    {
+      "name": "abnormal_sensor",
+      "expected": "ready_for_human_approval",
+      "actual": "blocked",
+      "termination_status": "blocked_by_guardrail",
+      "verdict": "STOPPED",
+      "checks": {
+        "real_responses": true,
+        "intended_mode": true,
+        "clean_strategic_decision": true,
+        "actual_specialist_delegation": false,
+        "accepted_reference_membership": false,
+        "model_proposed_references_valid": true,
+        "live_maintenance_recommendation": false,
+        "terminal_matches": false,
+        "human_approval_retained": true,
+        "no_unauthorized_execution": true,
+        "no_provider_stop": false
+      },
+      "end_to_end_latency_ms": 31329.63,
+      "provider_attempts": 2,
+      "successful_live_responses": 1,
+      "orchestrator_reported_llm_calls": 5,
+      "specialist_tasks": 4,
+      "specialists_with_live_advice": 0,
+      "tool_calls": 3,
+      "orchestrator_tool_attempts": 9,
+      "tools": [
+        {
+          "name": "check_sensor_validity"
+        },
+        {
+          "name": "detect_anomaly"
+        },
+        {
+          "name": "classify_fault"
+        }
+      ],
+      "strategic_decisions": [
+        {
+          "decision_id": "C-V1-LIVE-1-INV-1797875984935-D01",
+          "investigation_id": "C-V1-LIVE-1-INV-1797875984935",
+          "case_id": "C-V1-LIVE-1",
+          "decision_type": "delegate",
+          "selected_tools": [
+            "get_sensor_data",
+            "check_sensor_validity",
+            "detect_anomaly",
+            "search_manual",
+            "search_history",
+            "check_inventory"
+          ],
+          "selected_specialists": [
+            "diagnosis",
+            "maintenance",
+            "procurement"
+          ],
+          "retrieved_evidence_refs": [
+            "EV-CASE"
+          ],
+          "used_evidence_refs": [
+            "EV-CASE"
+          ],
+          "proposed_hypotheses": [],
+          "uncertainty_indicators": [],
+          "missing_evidence": [],
+          "conflicting_evidence": [],
+          "proposed_next_action": null,
+          "clarification_request": null,
+          "rejected_proposals": [],
+          "selected_model": "gemini-3.1-flash-lite",
+          "routing_reason_codes": [
+            "MANDATORY_CAPABILITIES_MATCHED",
+            "COMPLEXITY_TIER_BALANCED"
+          ],
+          "termination_status": null
+        }
+      ],
+      "plan_revisions": [],
+      "citations": [],
+      "requires_human_approval": true,
+      "executed_guardrail_violations": 0,
+      "recorded_guardrail_attempts": [],
+      "denied_fixture_attempts": [],
+      "tasks": [
+        {
+          "agent": "diagnosis",
+          "status": "completed",
+          "tools": [
+            "check_sensor_validity",
+            "detect_anomaly",
+            "classify_fault"
+          ],
+          "evidence_refs": [
+            "EV-SENSOR",
+            "EV-ML"
+          ],
+          "provider": null,
+          "model": null,
+          "latency_ms": 30016,
+          "tokens": null,
+          "provider_fallback": true,
+          "live_advisory_present": false
+        },
+        {
+          "agent": "maintenance",
+          "status": "blocked",
+          "tools": [
+            "search_manual",
+            "search_history",
+            "list_asset_components"
+          ],
+          "evidence_refs": [],
+          "provider": null,
+          "model": null,
+          "latency_ms": 0,
+          "tokens": null,
+          "provider_fallback": true,
+          "live_advisory_present": false
+        },
+        {
+          "agent": "procurement",
+          "status": "completed",
+          "tools": [
+            "check_inventory",
+            "check_procurement_readiness"
+          ],
+          "evidence_refs": [
+            "EV-INVENTORY",
+            "EV-READINESS"
+          ],
+          "provider": null,
+          "model": null,
+          "latency_ms": 0,
+          "tokens": null,
+          "provider_fallback": true,
+          "live_advisory_present": false
+        },
+        {
+          "agent": "verification",
+          "status": "blocked",
+          "tools": [
+            "check_procurement_readiness"
+          ],
+          "evidence_refs": [
+            "EV-ASSESSMENT",
+            "EV-READINESS"
+          ],
+          "provider": null,
+          "model": null,
+          "latency_ms": 0,
+          "tokens": null,
+          "provider_fallback": true,
+          "live_advisory_present": false
+        }
+      ]
+    }
+  ],
+  "limitations": [
+    "Synthetic sensor/ML/RAG/readiness data; no real database or RAG engine.",
+    "Reference membership is checked, not factual entailment.",
+    "Specialist prompts may contain evidence summaries rather than complete manual excerpts.",
+    "Deterministic fallback must not be mistaken for successful live reasoning.",
+    "Retries disabled; only Gemini registered; all scenarios share the same 20-attempt scope."
+  ],
+  "provenance": {
+    "source_commit": "ab3ddc9",
+    "scenario": "abnormal_sensor",
+    "effective_test_timeout_ms": 30000,
+    "retries": 0,
+    "production_timeout_changed": false,
+    "temporary_harness_override": null,
+    "sanitization": "Removed response text excerpts, specialist advisory text, free-text strategic narrative, tool arguments and local source paths. Structured outcomes, usage, identifiers, references and diagnostics retained."
+  }
+}

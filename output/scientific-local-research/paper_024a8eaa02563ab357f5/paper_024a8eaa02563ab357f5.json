@@ -1,0 +1,1019 @@
+{
+  "scope": "general",
+  "manufacturer": "Not applicable: scientific research, not manufacturer documentation",
+  "publisher": "MDPI",
+  "source_host": "doi.org (resolver; original download host not established)",
+  "document_number": "10.3390/app16189247",
+  "revision": "Not stated: source identified by DOI or SHA-256",
+  "url": "https://doi.org/10.3390/app16189247",
+  "source_sha256": "6f2a280e4f1145d7ce8deba87dd9dd1e23d06a8000b21eb283db76e139df077a",
+  "rights_status": "local_research_unverified",
+  "applicability": [],
+  "locations": {
+    "1 PDF p. 1: Abstract (6f2a280e4f1145d7:p1:1:72ec9fbbeac0)": {
+      "section": "1",
+      "pdf_page": 1,
+      "printed_page": "not detected; PDF p. 1"
+    },
+    "2 PDF p. 1: Abstract (6f2a280e4f1145d7:p1:2:b097bb6d8d96)": {
+      "section": "2",
+      "pdf_page": 1,
+      "printed_page": "not detected; PDF p. 1"
+    },
+    "3 PDF p. 1: 1. Introduction (6f2a280e4f1145d7:p1:3:0de907c203fe)": {
+      "section": "3",
+      "pdf_page": 1,
+      "printed_page": "not detected; PDF p. 1"
+    },
+    "4 PDF p. 2: 1. Introduction (6f2a280e4f1145d7:p2:4:918d273dfc06)": {
+      "section": "4",
+      "pdf_page": 2,
+      "printed_page": "2 of 20"
+    },
+    "5 PDF p. 2: 1. Introduction (6f2a280e4f1145d7:p2:5:c13da9afe346)": {
+      "section": "5",
+      "pdf_page": 2,
+      "printed_page": "2 of 20"
+    },
+    "6 PDF p. 2: 1. Introduction (6f2a280e4f1145d7:p2:6:205fddc18c06)": {
+      "section": "6",
+      "pdf_page": 2,
+      "printed_page": "2 of 20"
+    },
+    "7 PDF p. 3: 2. Related Work (6f2a280e4f1145d7:p3:7:af39e47cb1cb)": {
+      "section": "7",
+      "pdf_page": 3,
+      "printed_page": "3 of 20"
+    },
+    "8 PDF p. 3: 2.1. Digital Twin-Based Bearing Diagnosis (6f2a280e4f1145d7:p3:8:dc7a146b2743)": {
+      "section": "8",
+      "pdf_page": 3,
+      "printed_page": "3 of 20"
+    },
+    "9 PDF p. 3: 2.1. Digital Twin-Based Bearing Diagnosis (6f2a280e4f1145d7:p3:9:abd5183f173f)": {
+      "section": "9",
+      "pdf_page": 3,
+      "printed_page": "3 of 20"
+    },
+    "10 PDF p. 3: 2.1. Digital Twin-Based Bearing Diagnosis (6f2a280e4f1145d7:p3:10:6612f95bc9d1)": {
+      "section": "10",
+      "pdf_page": 3,
+      "printed_page": "3 of 20"
+    },
+    "11 PDF p. 3: 2.2. LLM-Based Bearing Diagnosis (6f2a280e4f1145d7:p3:11:a0c79ba48c16)": {
+      "section": "11",
+      "pdf_page": 3,
+      "printed_page": "3 of 20"
+    },
+    "12 PDF p. 4: 2.2. LLM-Based Bearing Diagnosis (6f2a280e4f1145d7:p4:12:af903395d8e9)": {
+      "section": "12",
+      "pdf_page": 4,
+      "printed_page": "4 of 20"
+    },
+    "13 PDF p. 4: 2.3. Industrial RAG for Maintenance Question Answering (6f2a280e4f1145d7:p4:13:706b0f282d98)": {
+      "section": "13",
+      "pdf_page": 4,
+      "printed_page": "4 of 20"
+    },
+    "14 PDF p. 4: 2.3. Industrial RAG for Maintenance Question Answering (6f2a280e4f1145d7:p4:14:d042a0e2a559)": {
+      "section": "14",
+      "pdf_page": 4,
+      "printed_page": "4 of 20"
+    },
+    "15 PDF p. 4: 2.4. Research Gap (6f2a280e4f1145d7:p4:15:5c4995f75745)": {
+      "section": "15",
+      "pdf_page": 4,
+      "printed_page": "4 of 20"
+    },
+    "16 PDF p. 4: 2.4. Research Gap (6f2a280e4f1145d7:p4:16:450d04b5f9cf)": {
+      "section": "16",
+      "pdf_page": 4,
+      "printed_page": "4 of 20"
+    },
+    "17 PDF p. 4: 2.4. Research Gap (6f2a280e4f1145d7:p4:17:b0db62f07d67)": {
+      "section": "17",
+      "pdf_page": 4,
+      "printed_page": "4 of 20"
+    },
+    "18 PDF p. 4: 2.4. Research Gap (6f2a280e4f1145d7:p4:18:747e78637c99)": {
+      "section": "18",
+      "pdf_page": 4,
+      "printed_page": "4 of 20"
+    },
+    "19 PDF p. 4: 2.4. Research Gap (6f2a280e4f1145d7:p4:19:07ee00817748)": {
+      "section": "19",
+      "pdf_page": 4,
+      "printed_page": "4 of 20"
+    },
+    "20 PDF p. 4: 2.4. Research Gap (6f2a280e4f1145d7:p4:20:fd192ff13899)": {
+      "section": "20",
+      "pdf_page": 4,
+      "printed_page": "4 of 20"
+    },
+    "21 PDF p. 4: 2.4. Research Gap (6f2a280e4f1145d7:p4:21:9e158eed6963)": {
+      "section": "21",
+      "pdf_page": 4,
+      "printed_page": "4 of 20"
+    },
+    "22 PDF p. 5: 2.4. Research Gap (6f2a280e4f1145d7:p5:22:d136de637d30)": {
+      "section": "22",
+      "pdf_page": 5,
+      "printed_page": "5 of 20"
+    },
+    "23 PDF p. 5: 2.4. Research Gap (6f2a280e4f1145d7:p5:23:c60bdce73568)": {
+      "section": "23",
+      "pdf_page": 5,
+      "printed_page": "5 of 20"
+    },
+    "24 PDF p. 5: 3. A Route-Aware DT–RAG Bearing Diagnosis (6f2a280e4f1145d7:p5:24:c900d78d5dfb)": {
+      "section": "24",
+      "pdf_page": 5,
+      "printed_page": "5 of 20"
+    },
+    "25 PDF p. 5: 3. A Route-Aware DT–RAG Bearing Diagnosis (6f2a280e4f1145d7:p5:25:22f23b7f4df1)": {
+      "section": "25",
+      "pdf_page": 5,
+      "printed_page": "5 of 20"
+    },
+    "26 PDF p. 5: 3. A Route-Aware DT–RAG Bearing Diagnosis (6f2a280e4f1145d7:p5:26:d32d18e28689)": {
+      "section": "26",
+      "pdf_page": 5,
+      "printed_page": "5 of 20"
+    },
+    "27 PDF p. 5: 3. A Route-Aware DT–RAG Bearing Diagnosis (6f2a280e4f1145d7:p5:27:5de149249882)": {
+      "section": "27",
+      "pdf_page": 5,
+      "printed_page": "5 of 20"
+    },
+    "28 PDF p. 5: 3. A Route-Aware DT–RAG Bearing Diagnosis (6f2a280e4f1145d7:p5:28:e1063dd06de7)": {
+      "section": "28",
+      "pdf_page": 5,
+      "printed_page": "5 of 20"
+    },
+    "29 PDF p. 6: 3.1. Question Routing (6f2a280e4f1145d7:p6:29:561750d712c5)": {
+      "section": "29",
+      "pdf_page": 6,
+      "printed_page": "6 of 20"
+    },
+    "30 PDF p. 6: 3.1. Question Routing (6f2a280e4f1145d7:p6:30:93c59855c32b)": {
+      "section": "30",
+      "pdf_page": 6,
+      "printed_page": "6 of 20"
+    },
+    "31 PDF p. 6: 3.1. Question Routing (6f2a280e4f1145d7:p6:31:b9d0cfcde028)": {
+      "section": "31",
+      "pdf_page": 6,
+      "printed_page": "6 of 20"
+    },
+    "32 PDF p. 7: 3.1. Question Routing (6f2a280e4f1145d7:p7:32:19fa65f3f62c)": {
+      "section": "32",
+      "pdf_page": 7,
+      "printed_page": "7 of 20"
+    },
+    "33 PDF p. 7: 3.1. Question Routing (6f2a280e4f1145d7:p7:33:07c2e79d8b40)": {
+      "section": "33",
+      "pdf_page": 7,
+      "printed_page": "7 of 20"
+    },
+    "34 PDF p. 7: 3.1. Question Routing (6f2a280e4f1145d7:p7:34:df647f8eb2bd)": {
+      "section": "34",
+      "pdf_page": 7,
+      "printed_page": "7 of 20"
+    },
+    "35 PDF p. 7: 3.1. Question Routing (6f2a280e4f1145d7:p7:35:d1960fcd4861)": {
+      "section": "35",
+      "pdf_page": 7,
+      "printed_page": "7 of 20"
+    },
+    "36 PDF p. 7: 3.1. Question Routing (6f2a280e4f1145d7:p7:36:a1637347acf6)": {
+      "section": "36",
+      "pdf_page": 7,
+      "printed_page": "7 of 20"
+    },
+    "37 PDF p. 7: 3.1. Question Routing (6f2a280e4f1145d7:p7:37:72c0d6bbac4e)": {
+      "section": "37",
+      "pdf_page": 7,
+      "printed_page": "7 of 20"
+    },
+    "38 PDF p. 7: 3.1. Question Routing (6f2a280e4f1145d7:p7:38:9c9d1a084f3d)": {
+      "section": "38",
+      "pdf_page": 7,
+      "printed_page": "7 of 20"
+    },
+    "39 PDF p. 7: 3.1. Question Routing (6f2a280e4f1145d7:p7:39:e4449a484832)": {
+      "section": "39",
+      "pdf_page": 7,
+      "printed_page": "7 of 20"
+    },
+    "40 PDF p. 7: 3.2. Digital Twin Construction and Querying (6f2a280e4f1145d7:p7:40:f60e504546b3)": {
+      "section": "40",
+      "pdf_page": 7,
+      "printed_page": "7 of 20"
+    },
+    "41 PDF p. 8: 3.2. Digital Twin Construction and Querying (6f2a280e4f1145d7:p8:41:8840546faee1)": {
+      "section": "41",
+      "pdf_page": 8,
+      "printed_page": "8 of 20"
+    },
+    "42 PDF p. 8: 3.2. Digital Twin Construction and Querying (6f2a280e4f1145d7:p8:42:00a66110b6da)": {
+      "section": "42",
+      "pdf_page": 8,
+      "printed_page": "8 of 20"
+    },
+    "43 PDF p. 8: 3.2. Digital Twin Construction and Querying (6f2a280e4f1145d7:p8:43:fd253b447306)": {
+      "section": "43",
+      "pdf_page": 8,
+      "printed_page": "8 of 20"
+    },
+    "44 PDF p. 8: 3.2. Digital Twin Construction and Querying (6f2a280e4f1145d7:p8:44:252f10c83610)": {
+      "section": "44",
+      "pdf_page": 8,
+      "printed_page": "8 of 20"
+    },
+    "45 PDF p. 8: 3.2. Digital Twin Construction and Querying (6f2a280e4f1145d7:p8:45:5cf5f2b7e26d)": {
+      "section": "45",
+      "pdf_page": 8,
+      "printed_page": "8 of 20"
+    },
+    "46 PDF p. 8: 3.2. Digital Twin Construction and Querying (6f2a280e4f1145d7:p8:46:7b7f04c8d597)": {
+      "section": "46",
+      "pdf_page": 8,
+      "printed_page": "8 of 20"
+    },
+    "47 PDF p. 8: 3.2. Digital Twin Construction and Querying (6f2a280e4f1145d7:p8:47:1712012aa51e)": {
+      "section": "47",
+      "pdf_page": 8,
+      "printed_page": "8 of 20"
+    },
+    "48 PDF p. 8: 3.2. Digital Twin Construction and Querying (6f2a280e4f1145d7:p8:48:8492595f6602)": {
+      "section": "48",
+      "pdf_page": 8,
+      "printed_page": "8 of 20"
+    },
+    "49 PDF p. 8: 3.2. Digital Twin Construction and Querying (6f2a280e4f1145d7:p8:49:1540ade807e2)": {
+      "section": "49",
+      "pdf_page": 8,
+      "printed_page": "8 of 20"
+    },
+    "50 PDF p. 8: 3.2. Digital Twin Construction and Querying (6f2a280e4f1145d7:p8:50:8ba73a0e5386)": {
+      "section": "50",
+      "pdf_page": 8,
+      "printed_page": "8 of 20"
+    },
+    "51 PDF p. 8: 3.2. Digital Twin Construction and Querying (6f2a280e4f1145d7:p8:51:c313d9ff06e6)": {
+      "section": "51",
+      "pdf_page": 8,
+      "printed_page": "8 of 20"
+    },
+    "52 PDF p. 8: 3.2. Digital Twin Construction and Querying (6f2a280e4f1145d7:p8:52:4444121540d9)": {
+      "section": "52",
+      "pdf_page": 8,
+      "printed_page": "8 of 20"
+    },
+    "53 PDF p. 8: 3.2. Digital Twin Construction and Querying (6f2a280e4f1145d7:p8:53:e9ed9a30c637)": {
+      "section": "53",
+      "pdf_page": 8,
+      "printed_page": "8 of 20"
+    },
+    "54 PDF p. 8: 3.2. Digital Twin Construction and Querying (6f2a280e4f1145d7:p8:54:6bc96c9a7875)": {
+      "section": "54",
+      "pdf_page": 8,
+      "printed_page": "8 of 20"
+    },
+    "55 PDF p. 8: 3.2. Digital Twin Construction and Querying (6f2a280e4f1145d7:p8:55:a99e9c16b80d)": {
+      "section": "55",
+      "pdf_page": 8,
+      "printed_page": "8 of 20"
+    },
+    "56 PDF p. 8: 3.2. Digital Twin Construction and Querying (6f2a280e4f1145d7:p8:56:d834c5e64b8e)": {
+      "section": "56",
+      "pdf_page": 8,
+      "printed_page": "8 of 20"
+    },
+    "57 PDF p. 8: 3.2. Digital Twin Construction and Querying (6f2a280e4f1145d7:p8:57:0f79835be919)": {
+      "section": "57",
+      "pdf_page": 8,
+      "printed_page": "8 of 20"
+    },
+    "58 PDF p. 8: 3.2. Digital Twin Construction and Querying (6f2a280e4f1145d7:p8:58:ac1bbac3ec70)": {
+      "section": "58",
+      "pdf_page": 8,
+      "printed_page": "8 of 20"
+    },
+    "59 PDF p. 8: 3.2. Digital Twin Construction and Querying (6f2a280e4f1145d7:p8:59:af315ded00cc)": {
+      "section": "59",
+      "pdf_page": 8,
+      "printed_page": "8 of 20"
+    },
+    "60 PDF p. 8: 3.2. Digital Twin Construction and Querying (6f2a280e4f1145d7:p8:60:75e89a5d9a8d)": {
+      "section": "60",
+      "pdf_page": 8,
+      "printed_page": "8 of 20"
+    },
+    "61 PDF p. 8: 3.2. Digital Twin Construction and Querying (6f2a280e4f1145d7:p8:61:bb5a824d922c)": {
+      "section": "61",
+      "pdf_page": 8,
+      "printed_page": "8 of 20"
+    },
+    "62 PDF p. 8: 3.2. Digital Twin Construction and Querying (6f2a280e4f1145d7:p8:62:72e7f9ed6390)": {
+      "section": "62",
+      "pdf_page": 8,
+      "printed_page": "8 of 20"
+    },
+    "63 PDF p. 8: 3.2. Digital Twin Construction and Querying (6f2a280e4f1145d7:p8:63:953e024131be)": {
+      "section": "63",
+      "pdf_page": 8,
+      "printed_page": "8 of 20"
+    },
+    "64 PDF p. 8: 3.2. Digital Twin Construction and Querying (6f2a280e4f1145d7:p8:64:9545f1fb5df8)": {
+      "section": "64",
+      "pdf_page": 8,
+      "printed_page": "8 of 20"
+    },
+    "65 PDF p. 9: 3.2. Digital Twin Construction and Querying (6f2a280e4f1145d7:p9:65:81b3e2aef844)": {
+      "section": "65",
+      "pdf_page": 9,
+      "printed_page": "9 of 20"
+    },
+    "66 PDF p. 9: 3.2. Digital Twin Construction and Querying (6f2a280e4f1145d7:p9:66:9ccc3163a7e6)": {
+      "section": "66",
+      "pdf_page": 9,
+      "printed_page": "9 of 20"
+    },
+    "67 PDF p. 9: 3.3. T echnical-Document Corpus Construction and Querying (6f2a280e4f1145d7:p9:67:79eee89ba830)": {
+      "section": "67",
+      "pdf_page": 9,
+      "printed_page": "9 of 20"
+    },
+    "68 PDF p. 9: 3.3. T echnical-Document Corpus Construction and Querying (6f2a280e4f1145d7:p9:68:d98f8ab106ab)": {
+      "section": "68",
+      "pdf_page": 9,
+      "printed_page": "9 of 20"
+    },
+    "69 PDF p. 10: 3.4. DT-Enhanced RAG Reasoning (6f2a280e4f1145d7:p10:69:333f239f7391)": {
+      "section": "69",
+      "pdf_page": 10,
+      "printed_page": "10 of 20"
+    },
+    "70 PDF p. 10: 3.4. DT-Enhanced RAG Reasoning (6f2a280e4f1145d7:p10:70:2107ac6be65f)": {
+      "section": "70",
+      "pdf_page": 10,
+      "printed_page": "10 of 20"
+    },
+    "71 PDF p. 10: 3.4. DT-Enhanced RAG Reasoning (6f2a280e4f1145d7:p10:71:a05678b7e729)": {
+      "section": "71",
+      "pdf_page": 10,
+      "printed_page": "10 of 20"
+    },
+    "72 PDF p. 10: 3.4. DT-Enhanced RAG Reasoning (6f2a280e4f1145d7:p10:72:2586a629b7a5)": {
+      "section": "72",
+      "pdf_page": 10,
+      "printed_page": "10 of 20"
+    },
+    "73 PDF p. 10: 3.5. Benchmark Construction (6f2a280e4f1145d7:p10:73:850cab5e1d61)": {
+      "section": "73",
+      "pdf_page": 10,
+      "printed_page": "10 of 20"
+    },
+    "74 PDF p. 11: 3.5. Benchmark Construction (6f2a280e4f1145d7:p11:74:e242e5b52827)": {
+      "section": "74",
+      "pdf_page": 11,
+      "printed_page": "11 of 20"
+    },
+    "75 PDF p. 11: 3.5. Benchmark Construction (6f2a280e4f1145d7:p11:75:c5b9e94f70b1)": {
+      "section": "75",
+      "pdf_page": 11,
+      "printed_page": "11 of 20"
+    },
+    "76 PDF p. 11: 4. Experimental Results and Analysis (6f2a280e4f1145d7:p11:76:eed68b7fd983)": {
+      "section": "76",
+      "pdf_page": 11,
+      "printed_page": "11 of 20"
+    },
+    "77 PDF p. 11: 4.1. Evaluation Benchmark (6f2a280e4f1145d7:p11:77:5e9088dd77c8)": {
+      "section": "77",
+      "pdf_page": 11,
+      "printed_page": "11 of 20"
+    },
+    "78 PDF p. 11: 4.1. Evaluation Benchmark (6f2a280e4f1145d7:p11:78:3b2c3af7570c)": {
+      "section": "78",
+      "pdf_page": 11,
+      "printed_page": "11 of 20"
+    },
+    "79 PDF p. 12: 4.1. Evaluation Benchmark (6f2a280e4f1145d7:p12:79:83a433801dab)": {
+      "section": "79",
+      "pdf_page": 12,
+      "printed_page": "12 of 20"
+    },
+    "80 PDF p. 12: 4.1. Evaluation Benchmark (6f2a280e4f1145d7:p12:80:8556852ab335)": {
+      "section": "80",
+      "pdf_page": 12,
+      "printed_page": "12 of 20"
+    },
+    "81 PDF p. 12: 4.1. Evaluation Benchmark (6f2a280e4f1145d7:p12:81:2f8da09317d3)": {
+      "section": "81",
+      "pdf_page": 12,
+      "printed_page": "12 of 20"
+    },
+    "82 PDF p. 12: 4.1. Evaluation Benchmark (6f2a280e4f1145d7:p12:82:3d0dfeba592e)": {
+      "section": "82",
+      "pdf_page": 12,
+      "printed_page": "12 of 20"
+    },
+    "83 PDF p. 12: 4.1. Evaluation Benchmark (6f2a280e4f1145d7:p12:83:b560fa7bce7c)": {
+      "section": "83",
+      "pdf_page": 12,
+      "printed_page": "12 of 20"
+    },
+    "84 PDF p. 12: 4.2. Evaluation Metrics (6f2a280e4f1145d7:p12:84:5ca91315045f)": {
+      "section": "84",
+      "pdf_page": 12,
+      "printed_page": "12 of 20"
+    },
+    "85 PDF p. 12: 4.2. Evaluation Metrics (6f2a280e4f1145d7:p12:85:95ad7e9b4cdb)": {
+      "section": "85",
+      "pdf_page": 12,
+      "printed_page": "12 of 20"
+    },
+    "86 PDF p. 12: 4.2. Evaluation Metrics (6f2a280e4f1145d7:p12:86:ca36f59f919f)": {
+      "section": "86",
+      "pdf_page": 12,
+      "printed_page": "12 of 20"
+    },
+    "87 PDF p. 12: 4.2. Evaluation Metrics (6f2a280e4f1145d7:p12:87:be27c7179a61)": {
+      "section": "87",
+      "pdf_page": 12,
+      "printed_page": "12 of 20"
+    },
+    "88 PDF p. 12: 4.2. Evaluation Metrics (6f2a280e4f1145d7:p12:88:3762bf925b6f)": {
+      "section": "88",
+      "pdf_page": 12,
+      "printed_page": "12 of 20"
+    },
+    "89 PDF p. 12: 4.2. Evaluation Metrics (6f2a280e4f1145d7:p12:89:dc01a087be77)": {
+      "section": "89",
+      "pdf_page": 12,
+      "printed_page": "12 of 20"
+    },
+    "90 PDF p. 12: 4.2. Evaluation Metrics (6f2a280e4f1145d7:p12:90:afecb251c299)": {
+      "section": "90",
+      "pdf_page": 12,
+      "printed_page": "12 of 20"
+    },
+    "91 PDF p. 12: 4.2. Evaluation Metrics (6f2a280e4f1145d7:p12:91:8b184b03d3b7)": {
+      "section": "91",
+      "pdf_page": 12,
+      "printed_page": "12 of 20"
+    },
+    "92 PDF p. 12: 4.2. Evaluation Metrics (6f2a280e4f1145d7:p12:92:9ddae2191dc4)": {
+      "section": "92",
+      "pdf_page": 12,
+      "printed_page": "12 of 20"
+    },
+    "93 PDF p. 12: 4.2. Evaluation Metrics (6f2a280e4f1145d7:p12:93:be27c7179a61)": {
+      "section": "93",
+      "pdf_page": 12,
+      "printed_page": "12 of 20"
+    },
+    "94 PDF p. 12: 4.2. Evaluation Metrics (6f2a280e4f1145d7:p12:94:948df25a5c5b)": {
+      "section": "94",
+      "pdf_page": 12,
+      "printed_page": "12 of 20"
+    },
+    "95 PDF p. 12: 4.2. Evaluation Metrics (6f2a280e4f1145d7:p12:95:2284f1e2d49b)": {
+      "section": "95",
+      "pdf_page": 12,
+      "printed_page": "12 of 20"
+    },
+    "96 PDF p. 12: 4.2. Evaluation Metrics (6f2a280e4f1145d7:p12:96:6f92810e7294)": {
+      "section": "96",
+      "pdf_page": 12,
+      "printed_page": "12 of 20"
+    },
+    "97 PDF p. 12: 4.2. Evaluation Metrics (6f2a280e4f1145d7:p12:97:a23a96a49766)": {
+      "section": "97",
+      "pdf_page": 12,
+      "printed_page": "12 of 20"
+    },
+    "98 PDF p. 12: 4.2. Evaluation Metrics (6f2a280e4f1145d7:p12:98:ca36f59f919f)": {
+      "section": "98",
+      "pdf_page": 12,
+      "printed_page": "12 of 20"
+    },
+    "99 PDF p. 12: 4.2. Evaluation Metrics (6f2a280e4f1145d7:p12:99:be27c7179a61)": {
+      "section": "99",
+      "pdf_page": 12,
+      "printed_page": "12 of 20"
+    },
+    "100 PDF p. 12: 4.2. Evaluation Metrics (6f2a280e4f1145d7:p12:100:3762bf925b6f)": {
+      "section": "100",
+      "pdf_page": 12,
+      "printed_page": "12 of 20"
+    },
+    "101 PDF p. 12: 4.2. Evaluation Metrics (6f2a280e4f1145d7:p12:101:960f923c8950)": {
+      "section": "101",
+      "pdf_page": 12,
+      "printed_page": "12 of 20"
+    },
+    "102 PDF p. 12: 4.2. Evaluation Metrics (6f2a280e4f1145d7:p12:102:ca36f59f919f)": {
+      "section": "102",
+      "pdf_page": 12,
+      "printed_page": "12 of 20"
+    },
+    "103 PDF p. 12: 4.2. Evaluation Metrics (6f2a280e4f1145d7:p12:103:be27c7179a61)": {
+      "section": "103",
+      "pdf_page": 12,
+      "printed_page": "12 of 20"
+    },
+    "104 PDF p. 12: 4.2. Evaluation Metrics (6f2a280e4f1145d7:p12:104:3762bf925b6f)": {
+      "section": "104",
+      "pdf_page": 12,
+      "printed_page": "12 of 20"
+    },
+    "105 PDF p. 12: 4.2. Evaluation Metrics (6f2a280e4f1145d7:p12:105:d0946a855b73)": {
+      "section": "105",
+      "pdf_page": 12,
+      "printed_page": "12 of 20"
+    },
+    "106 PDF p. 12: 4.2. Evaluation Metrics (6f2a280e4f1145d7:p12:106:ca36f59f919f)": {
+      "section": "106",
+      "pdf_page": 12,
+      "printed_page": "12 of 20"
+    },
+    "107 PDF p. 12: 4.2. Evaluation Metrics (6f2a280e4f1145d7:p12:107:be27c7179a61)": {
+      "section": "107",
+      "pdf_page": 12,
+      "printed_page": "12 of 20"
+    },
+    "108 PDF p. 12: 4.2. Evaluation Metrics (6f2a280e4f1145d7:p12:108:3762bf925b6f)": {
+      "section": "108",
+      "pdf_page": 12,
+      "printed_page": "12 of 20"
+    },
+    "109 PDF p. 12: 4.2. Evaluation Metrics (6f2a280e4f1145d7:p12:109:4aefc0bcaa1c)": {
+      "section": "109",
+      "pdf_page": 12,
+      "printed_page": "12 of 20"
+    },
+    "110 PDF p. 13: 4.2. Evaluation Metrics (6f2a280e4f1145d7:p13:110:a76f963a8133)": {
+      "section": "110",
+      "pdf_page": 13,
+      "printed_page": "13 of 20"
+    },
+    "111 PDF p. 13: 4.2. Evaluation Metrics (6f2a280e4f1145d7:p13:111:9832501e5bed)": {
+      "section": "111",
+      "pdf_page": 13,
+      "printed_page": "13 of 20"
+    },
+    "112 PDF p. 13: 4.2. Evaluation Metrics (6f2a280e4f1145d7:p13:112:ca36f59f919f)": {
+      "section": "112",
+      "pdf_page": 13,
+      "printed_page": "13 of 20"
+    },
+    "113 PDF p. 13: 4.2. Evaluation Metrics (6f2a280e4f1145d7:p13:113:be27c7179a61)": {
+      "section": "113",
+      "pdf_page": 13,
+      "printed_page": "13 of 20"
+    },
+    "114 PDF p. 13: 4.2. Evaluation Metrics (6f2a280e4f1145d7:p13:114:3762bf925b6f)": {
+      "section": "114",
+      "pdf_page": 13,
+      "printed_page": "13 of 20"
+    },
+    "115 PDF p. 13: 4.2. Evaluation Metrics (6f2a280e4f1145d7:p13:115:f4ab30065531)": {
+      "section": "115",
+      "pdf_page": 13,
+      "printed_page": "13 of 20"
+    },
+    "116 PDF p. 13: 4.2. Evaluation Metrics (6f2a280e4f1145d7:p13:116:a8626b547e3c)": {
+      "section": "116",
+      "pdf_page": 13,
+      "printed_page": "13 of 20"
+    },
+    "117 PDF p. 13: 4.2. Evaluation Metrics (6f2a280e4f1145d7:p13:117:44e3aa8d3583)": {
+      "section": "117",
+      "pdf_page": 13,
+      "printed_page": "13 of 20"
+    },
+    "118 PDF p. 13: 4.2. Evaluation Metrics (6f2a280e4f1145d7:p13:118:3a37364b2e94)": {
+      "section": "118",
+      "pdf_page": 13,
+      "printed_page": "13 of 20"
+    },
+    "119 PDF p. 13: 4.2. Evaluation Metrics (6f2a280e4f1145d7:p13:119:506f37e2c3af)": {
+      "section": "119",
+      "pdf_page": 13,
+      "printed_page": "13 of 20"
+    },
+    "120 PDF p. 13: 4.2. Evaluation Metrics (6f2a280e4f1145d7:p13:120:dcb6f50c3271)": {
+      "section": "120",
+      "pdf_page": 13,
+      "printed_page": "13 of 20"
+    },
+    "121 PDF p. 13: 4.2. Evaluation Metrics (6f2a280e4f1145d7:p13:121:ca36f59f919f)": {
+      "section": "121",
+      "pdf_page": 13,
+      "printed_page": "13 of 20"
+    },
+    "122 PDF p. 13: 4.2. Evaluation Metrics (6f2a280e4f1145d7:p13:122:be27c7179a61)": {
+      "section": "122",
+      "pdf_page": 13,
+      "printed_page": "13 of 20"
+    },
+    "123 PDF p. 13: 4.2. Evaluation Metrics (6f2a280e4f1145d7:p13:123:3762bf925b6f)": {
+      "section": "123",
+      "pdf_page": 13,
+      "printed_page": "13 of 20"
+    },
+    "124 PDF p. 13: 4.2. Evaluation Metrics (6f2a280e4f1145d7:p13:124:231e9f9084c8)": {
+      "section": "124",
+      "pdf_page": 13,
+      "printed_page": "13 of 20"
+    },
+    "125 PDF p. 13: 4.2. Evaluation Metrics (6f2a280e4f1145d7:p13:125:71cfd6e3b03e)": {
+      "section": "125",
+      "pdf_page": 13,
+      "printed_page": "13 of 20"
+    },
+    "126 PDF p. 13: 4.2. Evaluation Metrics (6f2a280e4f1145d7:p13:126:ca36f59f919f)": {
+      "section": "126",
+      "pdf_page": 13,
+      "printed_page": "13 of 20"
+    },
+    "127 PDF p. 13: 4.2. Evaluation Metrics (6f2a280e4f1145d7:p13:127:be27c7179a61)": {
+      "section": "127",
+      "pdf_page": 13,
+      "printed_page": "13 of 20"
+    },
+    "128 PDF p. 13: 4.2. Evaluation Metrics (6f2a280e4f1145d7:p13:128:3762bf925b6f)": {
+      "section": "128",
+      "pdf_page": 13,
+      "printed_page": "13 of 20"
+    },
+    "129 PDF p. 13: 4.2. Evaluation Metrics (6f2a280e4f1145d7:p13:129:00a3b3aced14)": {
+      "section": "129",
+      "pdf_page": 13,
+      "printed_page": "13 of 20"
+    },
+    "130 PDF p. 13: 4.2. Evaluation Metrics (6f2a280e4f1145d7:p13:130:80b382fbd256)": {
+      "section": "130",
+      "pdf_page": 13,
+      "printed_page": "13 of 20"
+    },
+    "131 PDF p. 13: 4.2. Evaluation Metrics (6f2a280e4f1145d7:p13:131:749341b7f0de)": {
+      "section": "131",
+      "pdf_page": 13,
+      "printed_page": "13 of 20"
+    },
+    "132 PDF p. 13: 4.3. Experimental Setting (6f2a280e4f1145d7:p13:132:88fb49575d2d)": {
+      "section": "132",
+      "pdf_page": 13,
+      "printed_page": "13 of 20"
+    },
+    "133 PDF p. 13: 4.3. Experimental Setting (6f2a280e4f1145d7:p13:133:fd0acf2a0cfc)": {
+      "section": "133",
+      "pdf_page": 13,
+      "printed_page": "13 of 20"
+    },
+    "134 PDF p. 13: 4.3. Experimental Setting (6f2a280e4f1145d7:p13:134:83dc1ea3f4ff)": {
+      "section": "134",
+      "pdf_page": 13,
+      "printed_page": "13 of 20"
+    },
+    "135 PDF p. 14: 4.3. Experimental Setting (6f2a280e4f1145d7:p14:135:65c3bc4ed602)": {
+      "section": "135",
+      "pdf_page": 14,
+      "printed_page": "14 of 20"
+    },
+    "136 PDF p. 14: 4.3. Experimental Setting (6f2a280e4f1145d7:p14:136:635ec70abb8d)": {
+      "section": "136",
+      "pdf_page": 14,
+      "printed_page": "14 of 20"
+    },
+    "137 PDF p. 14: 4.3. Experimental Setting (6f2a280e4f1145d7:p14:137:68dbecc6b96a)": {
+      "section": "137",
+      "pdf_page": 14,
+      "printed_page": "14 of 20"
+    },
+    "138 PDF p. 14: 4.3. Experimental Setting (6f2a280e4f1145d7:p14:138:ebb2677dbd46)": {
+      "section": "138",
+      "pdf_page": 14,
+      "printed_page": "14 of 20"
+    },
+    "139 PDF p. 14: 4.3. Experimental Setting (6f2a280e4f1145d7:p14:139:adb4a9a91d91)": {
+      "section": "139",
+      "pdf_page": 14,
+      "printed_page": "14 of 20"
+    },
+    "140 PDF p. 14: 4.3. Experimental Setting (6f2a280e4f1145d7:p14:140:373b1610c81c)": {
+      "section": "140",
+      "pdf_page": 14,
+      "printed_page": "14 of 20"
+    },
+    "141 PDF p. 14: 4.3. Experimental Setting (6f2a280e4f1145d7:p14:141:a4e00df628b8)": {
+      "section": "141",
+      "pdf_page": 14,
+      "printed_page": "14 of 20"
+    },
+    "142 PDF p. 14: 4.3. Experimental Setting (6f2a280e4f1145d7:p14:142:b64181c5579e)": {
+      "section": "142",
+      "pdf_page": 14,
+      "printed_page": "14 of 20"
+    },
+    "143 PDF p. 14: 4.3. Experimental Setting (6f2a280e4f1145d7:p14:143:134ce8bda3eb)": {
+      "section": "143",
+      "pdf_page": 14,
+      "printed_page": "14 of 20"
+    },
+    "144 PDF p. 14: 4.3. Experimental Setting (6f2a280e4f1145d7:p14:144:6d5db170886e)": {
+      "section": "144",
+      "pdf_page": 14,
+      "printed_page": "14 of 20"
+    },
+    "145 PDF p. 14: 4.3. Experimental Setting (6f2a280e4f1145d7:p14:145:70755bfb7825)": {
+      "section": "145",
+      "pdf_page": 14,
+      "printed_page": "14 of 20"
+    },
+    "146 PDF p. 14: 4.3. Experimental Setting (6f2a280e4f1145d7:p14:146:571203a067a2)": {
+      "section": "146",
+      "pdf_page": 14,
+      "printed_page": "14 of 20"
+    },
+    "147 PDF p. 14: 4.3. Experimental Setting (6f2a280e4f1145d7:p14:147:863e53caf353)": {
+      "section": "147",
+      "pdf_page": 14,
+      "printed_page": "14 of 20"
+    },
+    "148 PDF p. 14: 4.3. Experimental Setting (6f2a280e4f1145d7:p14:148:0144ebb4522f)": {
+      "section": "148",
+      "pdf_page": 14,
+      "printed_page": "14 of 20"
+    },
+    "149 PDF p. 15: 4.3. Experimental Setting (6f2a280e4f1145d7:p15:149:200a839e1227)": {
+      "section": "149",
+      "pdf_page": 15,
+      "printed_page": "15 of 20"
+    },
+    "150 PDF p. 15: 4.3. Experimental Setting (6f2a280e4f1145d7:p15:150:77504251fa09)": {
+      "section": "150",
+      "pdf_page": 15,
+      "printed_page": "15 of 20"
+    },
+    "151 PDF p. 15: 4.4. Experimental Results (6f2a280e4f1145d7:p15:151:2fbeb937fdcc)": {
+      "section": "151",
+      "pdf_page": 15,
+      "printed_page": "15 of 20"
+    },
+    "152 PDF p. 15: 4.4.1. Router Performance (6f2a280e4f1145d7:p15:152:2c82251e77cc)": {
+      "section": "152",
+      "pdf_page": 15,
+      "printed_page": "15 of 20"
+    },
+    "153 PDF p. 15: 4.4.1. Router Performance (6f2a280e4f1145d7:p15:153:7cf76fba271f)": {
+      "section": "153",
+      "pdf_page": 15,
+      "printed_page": "15 of 20"
+    },
+    "154 PDF p. 15: 4.4.1. Router Performance (6f2a280e4f1145d7:p15:154:a9a9f5724d63)": {
+      "section": "154",
+      "pdf_page": 15,
+      "printed_page": "15 of 20"
+    },
+    "155 PDF p. 15: 4.4.1. Router Performance (6f2a280e4f1145d7:p15:155:b90e575707ee)": {
+      "section": "155",
+      "pdf_page": 15,
+      "printed_page": "15 of 20"
+    },
+    "156 PDF p. 15: 4.4.1. Router Performance (6f2a280e4f1145d7:p15:156:f74e4eb182f5)": {
+      "section": "156",
+      "pdf_page": 15,
+      "printed_page": "15 of 20"
+    },
+    "157 PDF p. 15: 4.4.1. Router Performance (6f2a280e4f1145d7:p15:157:ab2790b59f27)": {
+      "section": "157",
+      "pdf_page": 15,
+      "printed_page": "15 of 20"
+    },
+    "158 PDF p. 15: 4.4.1. Router Performance (6f2a280e4f1145d7:p15:158:dc3ebfa9f5d4)": {
+      "section": "158",
+      "pdf_page": 15,
+      "printed_page": "15 of 20"
+    },
+    "159 PDF p. 15: 4.4.1. Router Performance (6f2a280e4f1145d7:p15:159:746bb88bf181)": {
+      "section": "159",
+      "pdf_page": 15,
+      "printed_page": "15 of 20"
+    },
+    "160 PDF p. 15: 4.4.2. DT-Only Question Answering (6f2a280e4f1145d7:p15:160:9317bc7b25e6)": {
+      "section": "160",
+      "pdf_page": 15,
+      "printed_page": "15 of 20"
+    },
+    "161 PDF p. 15: 4.4.2. DT-Only Question Answering (6f2a280e4f1145d7:p15:161:ac2f2166d2ef)": {
+      "section": "161",
+      "pdf_page": 15,
+      "printed_page": "15 of 20"
+    },
+    "162 PDF p. 15: 4.4.2. DT-Only Question Answering (6f2a280e4f1145d7:p15:162:84dbe51585b8)": {
+      "section": "162",
+      "pdf_page": 15,
+      "printed_page": "15 of 20"
+    },
+    "163 PDF p. 15: 4.4.2. DT-Only Question Answering (6f2a280e4f1145d7:p15:163:02aca40668e3)": {
+      "section": "163",
+      "pdf_page": 15,
+      "printed_page": "15 of 20"
+    },
+    "164 PDF p. 15: 4.4.2. DT-Only Question Answering (6f2a280e4f1145d7:p15:164:623ec5b61d76)": {
+      "section": "164",
+      "pdf_page": 15,
+      "printed_page": "15 of 20"
+    },
+    "165 PDF p. 15: 4.4.2. DT-Only Question Answering (6f2a280e4f1145d7:p15:165:c9b180322e0d)": {
+      "section": "165",
+      "pdf_page": 15,
+      "printed_page": "15 of 20"
+    },
+    "166 PDF p. 15: 4.4.2. DT-Only Question Answering (6f2a280e4f1145d7:p15:166:1e2c3f10e1f1)": {
+      "section": "166",
+      "pdf_page": 15,
+      "printed_page": "15 of 20"
+    },
+    "167 PDF p. 15: 4.4.2. DT-Only Question Answering (6f2a280e4f1145d7:p15:167:b9200c1c5436)": {
+      "section": "167",
+      "pdf_page": 15,
+      "printed_page": "15 of 20"
+    },
+    "168 PDF p. 15: 4.4.2. DT-Only Question Answering (6f2a280e4f1145d7:p15:168:28ba776ee81e)": {
+      "section": "168",
+      "pdf_page": 15,
+      "printed_page": "15 of 20"
+    },
+    "169 PDF p. 15: 4.4.2. DT-Only Question Answering (6f2a280e4f1145d7:p15:169:98367e73c869)": {
+      "section": "169",
+      "pdf_page": 15,
+      "printed_page": "15 of 20"
+    },
+    "170 PDF p. 16: 4.4.3. RAG-Only Question Answering (6f2a280e4f1145d7:p16:170:fe9936d8825a)": {
+      "section": "170",
+      "pdf_page": 16,
+      "printed_page": "16 of 20"
+    },
+    "171 PDF p. 16: 4.4.3. RAG-Only Question Answering (6f2a280e4f1145d7:p16:171:8482f0e2aca9)": {
+      "section": "171",
+      "pdf_page": 16,
+      "printed_page": "16 of 20"
+    },
+    "172 PDF p. 16: 4.4.3. RAG-Only Question Answering (6f2a280e4f1145d7:p16:172:403af11abb4a)": {
+      "section": "172",
+      "pdf_page": 16,
+      "printed_page": "16 of 20"
+    },
+    "173 PDF p. 16: 4.4.3. RAG-Only Question Answering (6f2a280e4f1145d7:p16:173:74369a60727a)": {
+      "section": "173",
+      "pdf_page": 16,
+      "printed_page": "16 of 20"
+    },
+    "174 PDF p. 16: 4.4.3. RAG-Only Question Answering (6f2a280e4f1145d7:p16:174:e40204ee2c8c)": {
+      "section": "174",
+      "pdf_page": 16,
+      "printed_page": "16 of 20"
+    },
+    "175 PDF p. 16: 4.4.3. RAG-Only Question Answering (6f2a280e4f1145d7:p16:175:f46f21073692)": {
+      "section": "175",
+      "pdf_page": 16,
+      "printed_page": "16 of 20"
+    },
+    "176 PDF p. 16: 4.4.3. RAG-Only Question Answering (6f2a280e4f1145d7:p16:176:e3bf8680842d)": {
+      "section": "176",
+      "pdf_page": 16,
+      "printed_page": "16 of 20"
+    },
+    "177 PDF p. 16: 4.4.3. RAG-Only Question Answering (6f2a280e4f1145d7:p16:177:0659c9c0e759)": {
+      "section": "177",
+      "pdf_page": 16,
+      "printed_page": "16 of 20"
+    },
+    "178 PDF p. 16: 4.4.3. RAG-Only Question Answering (6f2a280e4f1145d7:p16:178:dfd063a7aa6f)": {
+      "section": "178",
+      "pdf_page": 16,
+      "printed_page": "16 of 20"
+    },
+    "179 PDF p. 16: 4.4.3. RAG-Only Question Answering (6f2a280e4f1145d7:p16:179:206346eb4c70)": {
+      "section": "179",
+      "pdf_page": 16,
+      "printed_page": "16 of 20"
+    },
+    "180 PDF p. 16: 4.4.3. RAG-Only Question Answering (6f2a280e4f1145d7:p16:180:72a99ac280c9)": {
+      "section": "180",
+      "pdf_page": 16,
+      "printed_page": "16 of 20"
+    },
+    "181 PDF p. 16: 4.4.3. RAG-Only Question Answering (6f2a280e4f1145d7:p16:181:aedaea40830a)": {
+      "section": "181",
+      "pdf_page": 16,
+      "printed_page": "16 of 20"
+    },
+    "182 PDF p. 16: 4.4.4. DT+RAG Question Answering (6f2a280e4f1145d7:p16:182:e058e8d5f9bf)": {
+      "section": "182",
+      "pdf_page": 16,
+      "printed_page": "16 of 20"
+    },
+    "183 PDF p. 16: 4.4.4. DT+RAG Question Answering (6f2a280e4f1145d7:p16:183:78a52652e89f)": {
+      "section": "183",
+      "pdf_page": 16,
+      "printed_page": "16 of 20"
+    },
+    "184 PDF p. 16: 4.4.4. DT+RAG Question Answering (6f2a280e4f1145d7:p16:184:cde4e7a39835)": {
+      "section": "184",
+      "pdf_page": 16,
+      "printed_page": "16 of 20"
+    },
+    "185 PDF p. 16: 4.4.4. DT+RAG Question Answering (6f2a280e4f1145d7:p16:185:d758e08dcf07)": {
+      "section": "185",
+      "pdf_page": 16,
+      "printed_page": "16 of 20"
+    },
+    "186 PDF p. 16: 4.4.4. DT+RAG Question Answering (6f2a280e4f1145d7:p16:186:e40204ee2c8c)": {
+      "section": "186",
+      "pdf_page": 16,
+      "printed_page": "16 of 20"
+    },
+    "187 PDF p. 16: 4.4.4. DT+RAG Question Answering (6f2a280e4f1145d7:p16:187:fd68fe078edc)": {
+      "section": "187",
+      "pdf_page": 16,
+      "printed_page": "16 of 20"
+    },
+    "188 PDF p. 16: 4.4.4. DT+RAG Question Answering (6f2a280e4f1145d7:p16:188:4baabed42a26)": {
+      "section": "188",
+      "pdf_page": 16,
+      "printed_page": "16 of 20"
+    },
+    "189 PDF p. 16: 4.4.4. DT+RAG Question Answering (6f2a280e4f1145d7:p16:189:0e01f31d6b3b)": {
+      "section": "189",
+      "pdf_page": 16,
+      "printed_page": "16 of 20"
+    },
+    "190 PDF p. 16: 4.4.4. DT+RAG Question Answering (6f2a280e4f1145d7:p16:190:10fdc6517d0c)": {
+      "section": "190",
+      "pdf_page": 16,
+      "printed_page": "16 of 20"
+    },
+    "191 PDF p. 16: 4.4.4. DT+RAG Question Answering (6f2a280e4f1145d7:p16:191:c84d88c394b2)": {
+      "section": "191",
+      "pdf_page": 16,
+      "printed_page": "16 of 20"
+    },
+    "192 PDF p. 16: 4.4.4. DT+RAG Question Answering (6f2a280e4f1145d7:p16:192:1985848534ab)": {
+      "section": "192",
+      "pdf_page": 16,
+      "printed_page": "16 of 20"
+    },
+    "193 PDF p. 17: 4.4.4. DT+RAG Question Answering (6f2a280e4f1145d7:p17:193:59c853d0eb16)": {
+      "section": "193",
+      "pdf_page": 17,
+      "printed_page": "17 of 20"
+    },
+    "194 PDF p. 17: 5. Discussion and Limitations (6f2a280e4f1145d7:p17:194:07e999049935)": {
+      "section": "194",
+      "pdf_page": 17,
+      "printed_page": "17 of 20"
+    },
+    "195 PDF p. 17: 5. Discussion and Limitations (6f2a280e4f1145d7:p17:195:282ae27745c2)": {
+      "section": "195",
+      "pdf_page": 17,
+      "printed_page": "17 of 20"
+    },
+    "196 PDF p. 17: 6. Conclusions (6f2a280e4f1145d7:p17:196:3c43d5d34bec)": {
+      "section": "196",
+      "pdf_page": 17,
+      "printed_page": "17 of 20"
+    },
+    "197 PDF p. 18: 6. Conclusions (6f2a280e4f1145d7:p18:197:c91d05b6d911)": {
+      "section": "197",
+      "pdf_page": 18,
+      "printed_page": "18 of 20"
+    }
+  },
+  "bibliography": {
+    "doi": "10.3390/app16189247",
+    "source_id": "sha256:6f2a280e4f1145d7ce8deba87dd9dd1e23d06a8000b21eb283db76e139df077a",
+    "title": "A Digital-Twin-Based and RAG-Based LLM Agent Framework for Intelligent Bearing Diagnosis and Maintenance",
+    "authors": [
+      "Bingran Zhu",
+      "Hai Huang",
+      "Zhengkui Chen"
+    ],
+    "year": 2026,
+    "publisher": "MDPI",
+    "venue": "Not established",
+    "license": "CC-BY-version-unspecified",
+    "registry_endpoint": "",
+    "verified_at": "2026-12-22T07:22:07.407727+00:00",
+    "acceptance_policy": "local_research",
+    "verification_scope": "Audit core metadata matched to local PDF; license and registry not evaluated"
+  },
+  "modification_notice": "Front matter, reference section and trailing matter, repeated margins and extraction noise removed; whitespace/Unicode normalized; page-bounded chunks. Not technical approval.",
+  "content_type": "local_research_source_text"
+}

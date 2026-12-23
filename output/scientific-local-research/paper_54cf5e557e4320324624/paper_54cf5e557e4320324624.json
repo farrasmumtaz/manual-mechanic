@@ -1,0 +1,1949 @@
+{
+  "scope": "general",
+  "manufacturer": "Not applicable: scientific research, not manufacturer documentation",
+  "publisher": "MDPI",
+  "source_host": "doi.org (resolver; original download host not established)",
+  "document_number": "10.3390/en15197317",
+  "revision": "Not stated: source identified by DOI or SHA-256",
+  "url": "https://doi.org/10.3390/en15197317",
+  "source_sha256": "387d560bd1a3f0f1e2b1df7c84ece6b6fa4b293a69bd5bf37895aa981c557f0d",
+  "rights_status": "local_research_unverified",
+  "applicability": [],
+  "locations": {
+    "1 PDF p. 1: Abstract (387d560bd1a3f0f1:p1:1:da475ef781e7)": {
+      "section": "1",
+      "pdf_page": 1,
+      "printed_page": "not detected; PDF p. 1"
+    },
+    "2 PDF p. 1: 1. Introduction (387d560bd1a3f0f1:p1:2:45ed8076e19e)": {
+      "section": "2",
+      "pdf_page": 1,
+      "printed_page": "not detected; PDF p. 1"
+    },
+    "3 PDF p. 1: 1. Introduction (387d560bd1a3f0f1:p1:3:23fb44bdf03f)": {
+      "section": "3",
+      "pdf_page": 1,
+      "printed_page": "not detected; PDF p. 1"
+    },
+    "4 PDF p. 2: 1. Introduction (387d560bd1a3f0f1:p2:4:b23f22f4eeea)": {
+      "section": "4",
+      "pdf_page": 2,
+      "printed_page": "2 of 28"
+    },
+    "5 PDF p. 2: 1. Introduction (387d560bd1a3f0f1:p2:5:b263df228abf)": {
+      "section": "5",
+      "pdf_page": 2,
+      "printed_page": "2 of 28"
+    },
+    "6 PDF p. 2: 1. Introduction (387d560bd1a3f0f1:p2:6:78c21fb205e3)": {
+      "section": "6",
+      "pdf_page": 2,
+      "printed_page": "2 of 28"
+    },
+    "7 PDF p. 2: 2. Related Work, Objectives, and Contributions (387d560bd1a3f0f1:p2:7:74601ff50616)": {
+      "section": "7",
+      "pdf_page": 2,
+      "printed_page": "2 of 28"
+    },
+    "8 PDF p. 3: 2. Related Work, Objectives, and Contributions (387d560bd1a3f0f1:p3:8:010847467b08)": {
+      "section": "8",
+      "pdf_page": 3,
+      "printed_page": "3 of 28"
+    },
+    "9 PDF p. 3: 2. Related Work, Objectives, and Contributions (387d560bd1a3f0f1:p3:9:044c075b22f7)": {
+      "section": "9",
+      "pdf_page": 3,
+      "printed_page": "3 of 28"
+    },
+    "10 PDF p. 3: 2.1. Objectives (387d560bd1a3f0f1:p3:10:160b2d416d71)": {
+      "section": "10",
+      "pdf_page": 3,
+      "printed_page": "3 of 28"
+    },
+    "11 PDF p. 3: 2.1. Objectives (387d560bd1a3f0f1:p3:11:f49014f8b091)": {
+      "section": "11",
+      "pdf_page": 3,
+      "printed_page": "3 of 28"
+    },
+    "12 PDF p. 3: 2.1. Objectives (387d560bd1a3f0f1:p3:12:3a83b48fc955)": {
+      "section": "12",
+      "pdf_page": 3,
+      "printed_page": "3 of 28"
+    },
+    "13 PDF p. 4: 2.1. Objectives (387d560bd1a3f0f1:p4:13:4cf8a39b4803)": {
+      "section": "13",
+      "pdf_page": 4,
+      "printed_page": "4 of 28"
+    },
+    "14 PDF p. 4: 2.2. Contributions (387d560bd1a3f0f1:p4:14:9b08d9c3db23)": {
+      "section": "14",
+      "pdf_page": 4,
+      "printed_page": "4 of 28"
+    },
+    "15 PDF p. 4: 1. Establishment of a methodology that can be used to develop a system for monitoring (387d560bd1a3f0f1:p4:15:343c73461b35)": {
+      "section": "15",
+      "pdf_page": 4,
+      "printed_page": "4 of 28"
+    },
+    "16 PDF p. 4: 2. Utilization of information from various subsystems of an industrial plant to improve (387d560bd1a3f0f1:p4:16:34898c2f5e49)": {
+      "section": "16",
+      "pdf_page": 4,
+      "printed_page": "4 of 28"
+    },
+    "17 PDF p. 4: 3. Improvement of the certainty of diagnosis of working conditions of industrial systems (387d560bd1a3f0f1:p4:17:0ac332a5499c)": {
+      "section": "17",
+      "pdf_page": 4,
+      "printed_page": "4 of 28"
+    },
+    "18 PDF p. 4: 4. Establishment of a single indicator for the operating conditions of all the subsystems (387d560bd1a3f0f1:p4:18:8d58602bbe28)": {
+      "section": "18",
+      "pdf_page": 4,
+      "printed_page": "4 of 28"
+    },
+    "19 PDF p. 4: 3. Method for Condition Monitoring of Industrial Processes (387d560bd1a3f0f1:p4:19:19c887cfb3cd)": {
+      "section": "19",
+      "pdf_page": 4,
+      "printed_page": "4 of 28"
+    },
+    "20 PDF p. 4: 3. Method for Condition Monitoring of Industrial Processes (387d560bd1a3f0f1:p4:20:c1f4ad59adc4)": {
+      "section": "20",
+      "pdf_page": 4,
+      "printed_page": "4 of 28"
+    },
+    "21 PDF p. 4: 3. Method for Condition Monitoring of Industrial Processes (387d560bd1a3f0f1:p4:21:42c00df525d5)": {
+      "section": "21",
+      "pdf_page": 4,
+      "printed_page": "4 of 28"
+    },
+    "22 PDF p. 4: 3. Method for Condition Monitoring of Industrial Processes (387d560bd1a3f0f1:p4:22:85b94cbb12b9)": {
+      "section": "22",
+      "pdf_page": 4,
+      "printed_page": "4 of 28"
+    },
+    "23 PDF p. 4: 2.2. Contributions (387d560bd1a3f0f1:p4:23:5dee7ee4302e)": {
+      "section": "23",
+      "pdf_page": 4,
+      "printed_page": "4 of 28"
+    },
+    "24 PDF p. 4: 1. Establishment of a methodology that can be used to develop a system for monitoring (387d560bd1a3f0f1:p4:24:343c73461b35)": {
+      "section": "24",
+      "pdf_page": 4,
+      "printed_page": "4 of 28"
+    },
+    "25 PDF p. 4: 2. Utilization of information from various subsystems of an industrial plant to improve (387d560bd1a3f0f1:p4:25:34898c2f5e49)": {
+      "section": "25",
+      "pdf_page": 4,
+      "printed_page": "4 of 28"
+    },
+    "26 PDF p. 4: 3. Improvement of the certainty of diagnosis of working conditions of industrial sys- (387d560bd1a3f0f1:p4:26:9642069814a7)": {
+      "section": "26",
+      "pdf_page": 4,
+      "printed_page": "4 of 28"
+    },
+    "27 PDF p. 4: 4. Establishment of a single indicator for the operating conditions of all the subsystems (387d560bd1a3f0f1:p4:27:de1575d16e27)": {
+      "section": "27",
+      "pdf_page": 4,
+      "printed_page": "4 of 28"
+    },
+    "28 PDF p. 4: 3. Method for Condition Monitoring of Industrial Processes (387d560bd1a3f0f1:p4:28:0793c728dae9)": {
+      "section": "28",
+      "pdf_page": 4,
+      "printed_page": "4 of 28"
+    },
+    "29 PDF p. 4: 3. Method for Condition Monitoring of Industrial Processes (387d560bd1a3f0f1:p4:29:17699804d573)": {
+      "section": "29",
+      "pdf_page": 4,
+      "printed_page": "4 of 28"
+    },
+    "30 PDF p. 4: 3. Method for Condition Monitoring of Industrial Processes (387d560bd1a3f0f1:p4:30:eb38dde3239c)": {
+      "section": "30",
+      "pdf_page": 4,
+      "printed_page": "4 of 28"
+    },
+    "31 PDF p. 4: 3. Method for Condition Monitoring of Industrial Processes (387d560bd1a3f0f1:p4:31:eb38dde3239c)": {
+      "section": "31",
+      "pdf_page": 4,
+      "printed_page": "4 of 28"
+    },
+    "32 PDF p. 4: 3. Method for Condition Monitoring of Industrial Processes (387d560bd1a3f0f1:p4:32:401461ff967b)": {
+      "section": "32",
+      "pdf_page": 4,
+      "printed_page": "4 of 28"
+    },
+    "33 PDF p. 4: 3. Method for Condition Monitoring of Industrial Processes (387d560bd1a3f0f1:p4:33:0ff76d337c0e)": {
+      "section": "33",
+      "pdf_page": 4,
+      "printed_page": "4 of 28"
+    },
+    "34 PDF p. 5: 3. Method for Condition Monitoring of Industrial Processes (387d560bd1a3f0f1:p5:34:19a8cc28db3e)": {
+      "section": "34",
+      "pdf_page": 5,
+      "printed_page": "5 of 28"
+    },
+    "35 PDF p. 5: 3. Method for Condition Monitoring of Industrial Processes (387d560bd1a3f0f1:p5:35:d8847b46f6d9)": {
+      "section": "35",
+      "pdf_page": 5,
+      "printed_page": "5 of 28"
+    },
+    "36 PDF p. 5: 3. Method for Condition Monitoring of Industrial Processes (387d560bd1a3f0f1:p5:36:159f7e1a814f)": {
+      "section": "36",
+      "pdf_page": 5,
+      "printed_page": "5 of 28"
+    },
+    "37 PDF p. 5: 3. Method for Condition Monitoring of Industrial Processes (387d560bd1a3f0f1:p5:37:f661032a0518)": {
+      "section": "37",
+      "pdf_page": 5,
+      "printed_page": "5 of 28"
+    },
+    "38 PDF p. 5: 3.1. Preprocessing of Digital Data (387d560bd1a3f0f1:p5:38:be499d34a4fb)": {
+      "section": "38",
+      "pdf_page": 5,
+      "printed_page": "5 of 28"
+    },
+    "39 PDF p. 5: 3.1. Preprocessing of Digital Data (387d560bd1a3f0f1:p5:39:a8345d8c98eb)": {
+      "section": "39",
+      "pdf_page": 5,
+      "printed_page": "5 of 28"
+    },
+    "40 PDF p. 6: 3.1. Preprocessing of Digital Data (387d560bd1a3f0f1:p6:40:644aa3ae16a1)": {
+      "section": "40",
+      "pdf_page": 6,
+      "printed_page": "6 of 28"
+    },
+    "41 PDF p. 6: 3.2. FMEA Applied for Variable Selection in Industrial Processes (387d560bd1a3f0f1:p6:41:44e195856432)": {
+      "section": "41",
+      "pdf_page": 6,
+      "printed_page": "6 of 28"
+    },
+    "42 PDF p. 6: 3.3. ANNs for Condition Monitoring Models (387d560bd1a3f0f1:p6:42:46bc4783d350)": {
+      "section": "42",
+      "pdf_page": 6,
+      "printed_page": "6 of 28"
+    },
+    "43 PDF p. 6: 3.3. ANNs for Condition Monitoring Models (387d560bd1a3f0f1:p6:43:5aae11a8713b)": {
+      "section": "43",
+      "pdf_page": 6,
+      "printed_page": "6 of 28"
+    },
+    "44 PDF p. 6: 3.3. ANNs for Condition Monitoring Models (387d560bd1a3f0f1:p6:44:cf32ee4f82d0)": {
+      "section": "44",
+      "pdf_page": 6,
+      "printed_page": "6 of 28"
+    },
+    "45 PDF p. 6: 3.3. ANNs for Condition Monitoring Models (387d560bd1a3f0f1:p6:45:462368dfe54f)": {
+      "section": "45",
+      "pdf_page": 6,
+      "printed_page": "6 of 28"
+    },
+    "46 PDF p. 7: 3.3. ANNs for Condition Monitoring Models (387d560bd1a3f0f1:p7:46:6236c1533e68)": {
+      "section": "46",
+      "pdf_page": 7,
+      "printed_page": "7 of 28"
+    },
+    "47 PDF p. 7: 3.3. ANNs for Condition Monitoring Models (387d560bd1a3f0f1:p7:47:cf32ee4f82d0)": {
+      "section": "47",
+      "pdf_page": 7,
+      "printed_page": "7 of 28"
+    },
+    "48 PDF p. 7: 3.3. ANNs for Condition Monitoring Models (387d560bd1a3f0f1:p7:48:462368dfe54f)": {
+      "section": "48",
+      "pdf_page": 7,
+      "printed_page": "7 of 28"
+    },
+    "49 PDF p. 7: 3.3. ANNs for Condition Monitoring Models (387d560bd1a3f0f1:p7:49:3e70e70be09e)": {
+      "section": "49",
+      "pdf_page": 7,
+      "printed_page": "7 of 28"
+    },
+    "50 PDF p. 7: 3.3. ANNs for Condition Monitoring Models (387d560bd1a3f0f1:p7:50:36ae07f1f05d)": {
+      "section": "50",
+      "pdf_page": 7,
+      "printed_page": "7 of 28"
+    },
+    "51 PDF p. 7: 3.3. ANNs for Condition Monitoring Models (387d560bd1a3f0f1:p7:51:bd5803b21d02)": {
+      "section": "51",
+      "pdf_page": 7,
+      "printed_page": "7 of 28"
+    },
+    "52 PDF p. 7: 3.3. ANNs for Condition Monitoring Models (387d560bd1a3f0f1:p7:52:4b860e1f0a6a)": {
+      "section": "52",
+      "pdf_page": 7,
+      "printed_page": "7 of 28"
+    },
+    "53 PDF p. 7: 3.3. ANNs for Condition Monitoring Models (387d560bd1a3f0f1:p7:53:3e70e70be09e)": {
+      "section": "53",
+      "pdf_page": 7,
+      "printed_page": "7 of 28"
+    },
+    "54 PDF p. 7: 3.3. ANNs for Condition Monitoring Models (387d560bd1a3f0f1:p7:54:f87d9d777c36)": {
+      "section": "54",
+      "pdf_page": 7,
+      "printed_page": "7 of 28"
+    },
+    "55 PDF p. 7: 3.3. ANNs for Condition Monitoring Models (387d560bd1a3f0f1:p7:55:0708060b5f13)": {
+      "section": "55",
+      "pdf_page": 7,
+      "printed_page": "7 of 28"
+    },
+    "56 PDF p. 7: 3.3. ANNs for Condition Monitoring Models (387d560bd1a3f0f1:p7:56:522ba76d9ee3)": {
+      "section": "56",
+      "pdf_page": 7,
+      "printed_page": "7 of 28"
+    },
+    "57 PDF p. 8: 3.3. ANNs for Condition Monitoring Models (387d560bd1a3f0f1:p8:57:5ee8dda88e29)": {
+      "section": "57",
+      "pdf_page": 8,
+      "printed_page": "8 of 28"
+    },
+    "58 PDF p. 8: 3.4. False Alarm Detection Strategy (387d560bd1a3f0f1:p8:58:de6992115f20)": {
+      "section": "58",
+      "pdf_page": 8,
+      "printed_page": "8 of 28"
+    },
+    "59 PDF p. 8: 3.4. False Alarm Detection Strategy (387d560bd1a3f0f1:p8:59:6ceb17435259)": {
+      "section": "59",
+      "pdf_page": 8,
+      "printed_page": "8 of 28"
+    },
+    "60 PDF p. 8: 3.4. False Alarm Detection Strategy (387d560bd1a3f0f1:p8:60:66b013cdbb42)": {
+      "section": "60",
+      "pdf_page": 8,
+      "printed_page": "8 of 28"
+    },
+    "61 PDF p. 8: 3.4. False Alarm Detection Strategy (387d560bd1a3f0f1:p8:61:825916e4b627)": {
+      "section": "61",
+      "pdf_page": 8,
+      "printed_page": "8 of 28"
+    },
+    "62 PDF p. 8: 3.4. False Alarm Detection Strategy (387d560bd1a3f0f1:p8:62:2e9b60dcd962)": {
+      "section": "62",
+      "pdf_page": 8,
+      "printed_page": "8 of 28"
+    },
+    "63 PDF p. 8: 3.4. False Alarm Detection Strategy (387d560bd1a3f0f1:p8:63:127da98573c5)": {
+      "section": "63",
+      "pdf_page": 8,
+      "printed_page": "8 of 28"
+    },
+    "64 PDF p. 8: 3.4. False Alarm Detection Strategy (387d560bd1a3f0f1:p8:64:736b7cb4dc9d)": {
+      "section": "64",
+      "pdf_page": 8,
+      "printed_page": "8 of 28"
+    },
+    "65 PDF p. 8: 3.4. False Alarm Detection Strategy (387d560bd1a3f0f1:p8:65:5b043ab8a613)": {
+      "section": "65",
+      "pdf_page": 8,
+      "printed_page": "8 of 28"
+    },
+    "66 PDF p. 8: 3.4. False Alarm Detection Strategy (387d560bd1a3f0f1:p8:66:b074cbceb980)": {
+      "section": "66",
+      "pdf_page": 8,
+      "printed_page": "8 of 28"
+    },
+    "67 PDF p. 8: 3.4. False Alarm Detection Strategy (387d560bd1a3f0f1:p8:67:7dc63f88d056)": {
+      "section": "67",
+      "pdf_page": 8,
+      "printed_page": "8 of 28"
+    },
+    "68 PDF p. 8: 3.4. False Alarm Detection Strategy (387d560bd1a3f0f1:p8:68:fbecd4ac7659)": {
+      "section": "68",
+      "pdf_page": 8,
+      "printed_page": "8 of 28"
+    },
+    "69 PDF p. 8: 3.4. False Alarm Detection Strategy (387d560bd1a3f0f1:p8:69:1a3e13655966)": {
+      "section": "69",
+      "pdf_page": 8,
+      "printed_page": "8 of 28"
+    },
+    "70 PDF p. 8: 3.4. False Alarm Detection Strategy (387d560bd1a3f0f1:p8:70:e55e771ae7bb)": {
+      "section": "70",
+      "pdf_page": 8,
+      "printed_page": "8 of 28"
+    },
+    "71 PDF p. 8: 3.4. False Alarm Detection Strategy (387d560bd1a3f0f1:p8:71:2a6f7ec23c5d)": {
+      "section": "71",
+      "pdf_page": 8,
+      "printed_page": "8 of 28"
+    },
+    "72 PDF p. 9: 3.4. False Alarm Detection Strategy (387d560bd1a3f0f1:p9:72:e55e771ae7bb)": {
+      "section": "72",
+      "pdf_page": 9,
+      "printed_page": "9 of 28"
+    },
+    "73 PDF p. 9: 3.4. False Alarm Detection Strategy (387d560bd1a3f0f1:p9:73:2a6f7ec23c5d)": {
+      "section": "73",
+      "pdf_page": 9,
+      "printed_page": "9 of 28"
+    },
+    "74 PDF p. 9: 3.4. False Alarm Detection Strategy (387d560bd1a3f0f1:p9:74:9be446485ee5)": {
+      "section": "74",
+      "pdf_page": 9,
+      "printed_page": "9 of 28"
+    },
+    "75 PDF p. 9: 3.4. False Alarm Detection Strategy (387d560bd1a3f0f1:p9:75:ef2f38f3e767)": {
+      "section": "75",
+      "pdf_page": 9,
+      "printed_page": "9 of 28"
+    },
+    "76 PDF p. 9: 3.5. MAS for False Alarm Detection (387d560bd1a3f0f1:p9:76:4f167935725e)": {
+      "section": "76",
+      "pdf_page": 9,
+      "printed_page": "9 of 28"
+    },
+    "77 PDF p. 9: 3.5. MAS for False Alarm Detection (387d560bd1a3f0f1:p9:77:0a2d5adc6dba)": {
+      "section": "77",
+      "pdf_page": 9,
+      "printed_page": "9 of 28"
+    },
+    "78 PDF p. 9: 3.5. MAS for False Alarm Detection (387d560bd1a3f0f1:p9:78:9be446485ee5)": {
+      "section": "78",
+      "pdf_page": 9,
+      "printed_page": "9 of 28"
+    },
+    "79 PDF p. 9: 3.5. MAS for False Alarm Detection (387d560bd1a3f0f1:p9:79:162ca77f7554)": {
+      "section": "79",
+      "pdf_page": 9,
+      "printed_page": "9 of 28"
+    },
+    "80 PDF p. 9: 3.5. MAS for False Alarm Detection (387d560bd1a3f0f1:p9:80:754100c1c8d9)": {
+      "section": "80",
+      "pdf_page": 9,
+      "printed_page": "9 of 28"
+    },
+    "81 PDF p. 9: 3.5. MAS for False Alarm Detection (387d560bd1a3f0f1:p9:81:8d758364118a)": {
+      "section": "81",
+      "pdf_page": 9,
+      "printed_page": "9 of 28"
+    },
+    "82 PDF p. 9: 3.5. MAS for False Alarm Detection (387d560bd1a3f0f1:p9:82:35e369a528d1)": {
+      "section": "82",
+      "pdf_page": 9,
+      "printed_page": "9 of 28"
+    },
+    "83 PDF p. 10: 3.5. MAS for False Alarm Detection (387d560bd1a3f0f1:p10:83:665b1a46ea03)": {
+      "section": "83",
+      "pdf_page": 10,
+      "printed_page": "10 of 28"
+    },
+    "84 PDF p. 10: 3.5. MAS for False Alarm Detection (387d560bd1a3f0f1:p10:84:cbd95bd160d7)": {
+      "section": "84",
+      "pdf_page": 10,
+      "printed_page": "10 of 28"
+    },
+    "85 PDF p. 10: 3.5. MAS for False Alarm Detection (387d560bd1a3f0f1:p10:85:566327ed67df)": {
+      "section": "85",
+      "pdf_page": 10,
+      "printed_page": "10 of 28"
+    },
+    "86 PDF p. 10: 3.5. MAS for False Alarm Detection (387d560bd1a3f0f1:p10:86:35e369a528d1)": {
+      "section": "86",
+      "pdf_page": 10,
+      "printed_page": "10 of 28"
+    },
+    "87 PDF p. 10: 3.5. MAS for False Alarm Detection (387d560bd1a3f0f1:p10:87:665b1a46ea03)": {
+      "section": "87",
+      "pdf_page": 10,
+      "printed_page": "10 of 28"
+    },
+    "88 PDF p. 10: 3.5. MAS for False Alarm Detection (387d560bd1a3f0f1:p10:88:3c4895bc4c9a)": {
+      "section": "88",
+      "pdf_page": 10,
+      "printed_page": "10 of 28"
+    },
+    "89 PDF p. 10: 3.5. MAS for False Alarm Detection (387d560bd1a3f0f1:p10:89:21ae91a28823)": {
+      "section": "89",
+      "pdf_page": 10,
+      "printed_page": "10 of 28"
+    },
+    "90 PDF p. 10: 3.5. MAS for False Alarm Detection (387d560bd1a3f0f1:p10:90:dbcc9f36a006)": {
+      "section": "90",
+      "pdf_page": 10,
+      "printed_page": "10 of 28"
+    },
+    "91 PDF p. 10: 3.5. MAS for False Alarm Detection (387d560bd1a3f0f1:p10:91:937545d672e4)": {
+      "section": "91",
+      "pdf_page": 10,
+      "printed_page": "10 of 28"
+    },
+    "92 PDF p. 10: 3.5. MAS for False Alarm Detection (387d560bd1a3f0f1:p10:92:18be4b7072a8)": {
+      "section": "92",
+      "pdf_page": 10,
+      "printed_page": "10 of 28"
+    },
+    "93 PDF p. 10: 3.5. MAS for False Alarm Detection (387d560bd1a3f0f1:p10:93:4a60ebb35e2e)": {
+      "section": "93",
+      "pdf_page": 10,
+      "printed_page": "10 of 28"
+    },
+    "94 PDF p. 10: 3.5. MAS for False Alarm Detection (387d560bd1a3f0f1:p10:94:02342c37e299)": {
+      "section": "94",
+      "pdf_page": 10,
+      "printed_page": "10 of 28"
+    },
+    "95 PDF p. 10: 3.5. MAS for False Alarm Detection (387d560bd1a3f0f1:p10:95:792b1e012d30)": {
+      "section": "95",
+      "pdf_page": 10,
+      "printed_page": "10 of 28"
+    },
+    "96 PDF p. 10: 3.5. MAS for False Alarm Detection (387d560bd1a3f0f1:p10:96:3c4895bc4c9a)": {
+      "section": "96",
+      "pdf_page": 10,
+      "printed_page": "10 of 28"
+    },
+    "97 PDF p. 10: 3.5. MAS for False Alarm Detection (387d560bd1a3f0f1:p10:97:21ae91a28823)": {
+      "section": "97",
+      "pdf_page": 10,
+      "printed_page": "10 of 28"
+    },
+    "98 PDF p. 10: 3.5. MAS for False Alarm Detection (387d560bd1a3f0f1:p10:98:580738b60a78)": {
+      "section": "98",
+      "pdf_page": 10,
+      "printed_page": "10 of 28"
+    },
+    "99 PDF p. 10: 3.5. MAS for False Alarm Detection (387d560bd1a3f0f1:p10:99:c8e8e2b13943)": {
+      "section": "99",
+      "pdf_page": 10,
+      "printed_page": "10 of 28"
+    },
+    "100 PDF p. 10: 3.5. MAS for False Alarm Detection (387d560bd1a3f0f1:p10:100:710a00332177)": {
+      "section": "100",
+      "pdf_page": 10,
+      "printed_page": "10 of 28"
+    },
+    "101 PDF p. 10: 3.5. MAS for False Alarm Detection (387d560bd1a3f0f1:p10:101:467c890cc817)": {
+      "section": "101",
+      "pdf_page": 10,
+      "printed_page": "10 of 28"
+    },
+    "102 PDF p. 10: 3.5. MAS for False Alarm Detection (387d560bd1a3f0f1:p10:102:f956615e0549)": {
+      "section": "102",
+      "pdf_page": 10,
+      "printed_page": "10 of 28"
+    },
+    "103 PDF p. 10: 3.5. MAS for False Alarm Detection (387d560bd1a3f0f1:p10:103:05661219f05d)": {
+      "section": "103",
+      "pdf_page": 10,
+      "printed_page": "10 of 28"
+    },
+    "104 PDF p. 10: 3.5. MAS for False Alarm Detection (387d560bd1a3f0f1:p10:104:d4206b900f7b)": {
+      "section": "104",
+      "pdf_page": 10,
+      "printed_page": "10 of 28"
+    },
+    "105 PDF p. 10: 3.5. MAS for False Alarm Detection (387d560bd1a3f0f1:p10:105:400896e2fe64)": {
+      "section": "105",
+      "pdf_page": 10,
+      "printed_page": "10 of 28"
+    },
+    "106 PDF p. 10: 3.5. MAS for False Alarm Detection (387d560bd1a3f0f1:p10:106:1c31ac254113)": {
+      "section": "106",
+      "pdf_page": 10,
+      "printed_page": "10 of 28"
+    },
+    "107 PDF p. 10: 3.5. MAS for False Alarm Detection (387d560bd1a3f0f1:p10:107:c1a896eedfd7)": {
+      "section": "107",
+      "pdf_page": 10,
+      "printed_page": "10 of 28"
+    },
+    "108 PDF p. 11: 3.5. MAS for False Alarm Detection (387d560bd1a3f0f1:p11:108:e98222d4ac0a)": {
+      "section": "108",
+      "pdf_page": 11,
+      "printed_page": "11 of 28"
+    },
+    "109 PDF p. 11: 3.5. MAS for False Alarm Detection (387d560bd1a3f0f1:p11:109:2dcb8e8fe0df)": {
+      "section": "109",
+      "pdf_page": 11,
+      "printed_page": "11 of 28"
+    },
+    "110 PDF p. 11: 3.5. MAS for False Alarm Detection (387d560bd1a3f0f1:p11:110:2d23d4c49566)": {
+      "section": "110",
+      "pdf_page": 11,
+      "printed_page": "11 of 28"
+    },
+    "111 PDF p. 11: 3.5. MAS for False Alarm Detection (387d560bd1a3f0f1:p11:111:1886db33eaf8)": {
+      "section": "111",
+      "pdf_page": 11,
+      "printed_page": "11 of 28"
+    },
+    "112 PDF p. 11: 3.5. MAS for False Alarm Detection (387d560bd1a3f0f1:p11:112:431a43646b45)": {
+      "section": "112",
+      "pdf_page": 11,
+      "printed_page": "11 of 28"
+    },
+    "113 PDF p. 11: 3.5. MAS for False Alarm Detection (387d560bd1a3f0f1:p11:113:e5a43358618f)": {
+      "section": "113",
+      "pdf_page": 11,
+      "printed_page": "11 of 28"
+    },
+    "114 PDF p. 11: 3.5. MAS for False Alarm Detection (387d560bd1a3f0f1:p11:114:2b61c863744f)": {
+      "section": "114",
+      "pdf_page": 11,
+      "printed_page": "11 of 28"
+    },
+    "115 PDF p. 11: 3.5. MAS for False Alarm Detection (387d560bd1a3f0f1:p11:115:cdff8dc4080f)": {
+      "section": "115",
+      "pdf_page": 11,
+      "printed_page": "11 of 28"
+    },
+    "116 PDF p. 11: 3.5. MAS for False Alarm Detection (387d560bd1a3f0f1:p11:116:ed063be4c74c)": {
+      "section": "116",
+      "pdf_page": 11,
+      "printed_page": "11 of 28"
+    },
+    "117 PDF p. 11: 3.5. MAS for False Alarm Detection (387d560bd1a3f0f1:p11:117:e5b53b2a4f0a)": {
+      "section": "117",
+      "pdf_page": 11,
+      "printed_page": "11 of 28"
+    },
+    "118 PDF p. 11: 3.5. MAS for False Alarm Detection (387d560bd1a3f0f1:p11:118:9d7abb44cf48)": {
+      "section": "118",
+      "pdf_page": 11,
+      "printed_page": "11 of 28"
+    },
+    "119 PDF p. 11: 3.5. MAS for False Alarm Detection (387d560bd1a3f0f1:p11:119:16810a3b7035)": {
+      "section": "119",
+      "pdf_page": 11,
+      "printed_page": "11 of 28"
+    },
+    "120 PDF p. 11: 3.5. MAS for False Alarm Detection (387d560bd1a3f0f1:p11:120:b92f9ca2cf7d)": {
+      "section": "120",
+      "pdf_page": 11,
+      "printed_page": "11 of 28"
+    },
+    "121 PDF p. 11: 3.5. MAS for False Alarm Detection (387d560bd1a3f0f1:p11:121:40b7fd9134cc)": {
+      "section": "121",
+      "pdf_page": 11,
+      "printed_page": "11 of 28"
+    },
+    "122 PDF p. 11: 3.5. MAS for False Alarm Detection (387d560bd1a3f0f1:p11:122:a0120a5f8201)": {
+      "section": "122",
+      "pdf_page": 11,
+      "printed_page": "11 of 28"
+    },
+    "123 PDF p. 11: 3.6. JADE Agent Architecture (387d560bd1a3f0f1:p11:123:2722d66dc68f)": {
+      "section": "123",
+      "pdf_page": 11,
+      "printed_page": "11 of 28"
+    },
+    "124 PDF p. 11: 3.6. JADE Agent Architecture (387d560bd1a3f0f1:p11:124:6a74f27902af)": {
+      "section": "124",
+      "pdf_page": 11,
+      "printed_page": "11 of 28"
+    },
+    "125 PDF p. 12: 3.6. JADE Agent Architecture (387d560bd1a3f0f1:p12:125:d64a74e8173b)": {
+      "section": "125",
+      "pdf_page": 12,
+      "printed_page": "12 of 28"
+    },
+    "126 PDF p. 12: 3.7. Programs for Implementation of the Suggested Strategy (387d560bd1a3f0f1:p12:126:639c1e4e5a46)": {
+      "section": "126",
+      "pdf_page": 12,
+      "printed_page": "12 of 28"
+    },
+    "127 PDF p. 12: 3.7. Programs for Implementation of the Suggested Strategy (387d560bd1a3f0f1:p12:127:1780e408b892)": {
+      "section": "127",
+      "pdf_page": 12,
+      "printed_page": "12 of 28"
+    },
+    "128 PDF p. 12: 3.7. Programs for Implementation of the Suggested Strategy (387d560bd1a3f0f1:p12:128:26218c3f4f61)": {
+      "section": "128",
+      "pdf_page": 12,
+      "printed_page": "12 of 28"
+    },
+    "129 PDF p. 12: 3.7. Programs for Implementation of the Suggested Strategy (387d560bd1a3f0f1:p12:129:db54a7a57810)": {
+      "section": "129",
+      "pdf_page": 12,
+      "printed_page": "12 of 28"
+    },
+    "130 PDF p. 12: 3.7. Programs for Implementation of the Suggested Strategy (387d560bd1a3f0f1:p12:130:949ba100d021)": {
+      "section": "130",
+      "pdf_page": 12,
+      "printed_page": "12 of 28"
+    },
+    "131 PDF p. 12: 3.8. General Indicator for Monitoring the Operating Conditions of Industrial Processes (387d560bd1a3f0f1:p12:131:9a9bf3ba409a)": {
+      "section": "131",
+      "pdf_page": 12,
+      "printed_page": "12 of 28"
+    },
+    "132 PDF p. 12: 3.8. General Indicator for Monitoring the Operating Conditions of Industrial Processes (387d560bd1a3f0f1:p12:132:deacd4e043a1)": {
+      "section": "132",
+      "pdf_page": 12,
+      "printed_page": "12 of 28"
+    },
+    "133 PDF p. 12: 3.8. General Indicator for Monitoring the Operating Conditions of Industrial Processes (387d560bd1a3f0f1:p12:133:2d745563025e)": {
+      "section": "133",
+      "pdf_page": 12,
+      "printed_page": "12 of 28"
+    },
+    "134 PDF p. 12: 3.8. General Indicator for Monitoring the Operating Conditions of Industrial Processes (387d560bd1a3f0f1:p12:134:9b19467654ae)": {
+      "section": "134",
+      "pdf_page": 12,
+      "printed_page": "12 of 28"
+    },
+    "135 PDF p. 12: 3.8. General Indicator for Monitoring the Operating Conditions of Industrial Processes (387d560bd1a3f0f1:p12:135:28c06d28a868)": {
+      "section": "135",
+      "pdf_page": 12,
+      "printed_page": "12 of 28"
+    },
+    "136 PDF p. 12: 3.8. General Indicator for Monitoring the Operating Conditions of Industrial Processes (387d560bd1a3f0f1:p12:136:973e0e5b7b2a)": {
+      "section": "136",
+      "pdf_page": 12,
+      "printed_page": "12 of 28"
+    },
+    "137 PDF p. 12: 3.8. General Indicator for Monitoring the Operating Conditions of Industrial Processes (387d560bd1a3f0f1:p12:137:f04f5df7954d)": {
+      "section": "137",
+      "pdf_page": 12,
+      "printed_page": "12 of 28"
+    },
+    "138 PDF p. 12: 3.8. General Indicator for Monitoring the Operating Conditions of Industrial Processes (387d560bd1a3f0f1:p12:138:429889fa9a31)": {
+      "section": "138",
+      "pdf_page": 12,
+      "printed_page": "12 of 28"
+    },
+    "139 PDF p. 12: 3.8. General Indicator for Monitoring the Operating Conditions of Industrial Processes (387d560bd1a3f0f1:p12:139:cb3ce32c4855)": {
+      "section": "139",
+      "pdf_page": 12,
+      "printed_page": "12 of 28"
+    },
+    "140 PDF p. 12: 3.8. General Indicator for Monitoring the Operating Conditions of Industrial Processes (387d560bd1a3f0f1:p12:140:5f391c0c6558)": {
+      "section": "140",
+      "pdf_page": 12,
+      "printed_page": "12 of 28"
+    },
+    "141 PDF p. 12: 3.8. General Indicator for Monitoring the Operating Conditions of Industrial Processes (387d560bd1a3f0f1:p12:141:37cac657ad53)": {
+      "section": "141",
+      "pdf_page": 12,
+      "printed_page": "12 of 28"
+    },
+    "142 PDF p. 12: 3.8. General Indicator for Monitoring the Operating Conditions of Industrial Processes (387d560bd1a3f0f1:p12:142:ec1b68e3560a)": {
+      "section": "142",
+      "pdf_page": 12,
+      "printed_page": "12 of 28"
+    },
+    "143 PDF p. 12: 3.8. General Indicator for Monitoring the Operating Conditions of Industrial Processes (387d560bd1a3f0f1:p12:143:949ba100d021)": {
+      "section": "143",
+      "pdf_page": 12,
+      "printed_page": "12 of 28"
+    },
+    "144 PDF p. 12: 3.8. General Indicator for Monitoring the Operating Conditions of Industrial Processes (387d560bd1a3f0f1:p12:144:f14853a5a941)": {
+      "section": "144",
+      "pdf_page": 12,
+      "printed_page": "12 of 28"
+    },
+    "145 PDF p. 12: 3.8. General Indicator for Monitoring the Operating Conditions of Industrial Processes (387d560bd1a3f0f1:p12:145:68fdc97dd4b7)": {
+      "section": "145",
+      "pdf_page": 12,
+      "printed_page": "12 of 28"
+    },
+    "146 PDF p. 13: 3.8. General Indicator for Monitoring the Operating Conditions of Industrial Processes (387d560bd1a3f0f1:p13:146:c45b7d58617e)": {
+      "section": "146",
+      "pdf_page": 13,
+      "printed_page": "13 of 28"
+    },
+    "147 PDF p. 13: 3.8. General Indicator for Monitoring the Operating Conditions of Industrial Processes (387d560bd1a3f0f1:p13:147:7dfaafeaddcb)": {
+      "section": "147",
+      "pdf_page": 13,
+      "printed_page": "13 of 28"
+    },
+    "148 PDF p. 13: 3.8. General Indicator for Monitoring the Operating Conditions of Industrial Processes (387d560bd1a3f0f1:p13:148:2d745563025e)": {
+      "section": "148",
+      "pdf_page": 13,
+      "printed_page": "13 of 28"
+    },
+    "149 PDF p. 13: 3.8. General Indicator for Monitoring the Operating Conditions of Industrial Processes (387d560bd1a3f0f1:p13:149:be27c7179a61)": {
+      "section": "149",
+      "pdf_page": 13,
+      "printed_page": "13 of 28"
+    },
+    "150 PDF p. 13: 3.8. General Indicator for Monitoring the Operating Conditions of Industrial Processes (387d560bd1a3f0f1:p13:150:9b19467654ae)": {
+      "section": "150",
+      "pdf_page": 13,
+      "printed_page": "13 of 28"
+    },
+    "151 PDF p. 13: 3.8. General Indicator for Monitoring the Operating Conditions of Industrial Processes (387d560bd1a3f0f1:p13:151:245843abef9e)": {
+      "section": "151",
+      "pdf_page": 13,
+      "printed_page": "13 of 28"
+    },
+    "152 PDF p. 13: 3.8. General Indicator for Monitoring the Operating Conditions of Industrial Processes (387d560bd1a3f0f1:p13:152:4f6148f902b9)": {
+      "section": "152",
+      "pdf_page": 13,
+      "printed_page": "13 of 28"
+    },
+    "153 PDF p. 13: 3.8. General Indicator for Monitoring the Operating Conditions of Industrial Processes (387d560bd1a3f0f1:p13:153:af2dbe277e1e)": {
+      "section": "153",
+      "pdf_page": 13,
+      "printed_page": "13 of 28"
+    },
+    "154 PDF p. 13: 3.8. General Indicator for Monitoring the Operating Conditions of Industrial Processes (387d560bd1a3f0f1:p13:154:a034dd459e9e)": {
+      "section": "154",
+      "pdf_page": 13,
+      "printed_page": "13 of 28"
+    },
+    "155 PDF p. 13: 3.8. General Indicator for Monitoring the Operating Conditions of Industrial Processes (387d560bd1a3f0f1:p13:155:43b8cb8c1728)": {
+      "section": "155",
+      "pdf_page": 13,
+      "printed_page": "13 of 28"
+    },
+    "156 PDF p. 13: 3.8. General Indicator for Monitoring the Operating Conditions of Industrial Processes (387d560bd1a3f0f1:p13:156:e0b9e5921db3)": {
+      "section": "156",
+      "pdf_page": 13,
+      "printed_page": "13 of 28"
+    },
+    "157 PDF p. 13: 3.8. General Indicator for Monitoring the Operating Conditions of Industrial Processes (387d560bd1a3f0f1:p13:157:f02b90ab9c8b)": {
+      "section": "157",
+      "pdf_page": 13,
+      "printed_page": "13 of 28"
+    },
+    "158 PDF p. 13: 3.8. General Indicator for Monitoring the Operating Conditions of Industrial Processes (387d560bd1a3f0f1:p13:158:18667f15af26)": {
+      "section": "158",
+      "pdf_page": 13,
+      "printed_page": "13 of 28"
+    },
+    "159 PDF p. 13: 3.8. General Indicator for Monitoring the Operating Conditions of Industrial Processes (387d560bd1a3f0f1:p13:159:883320f04aca)": {
+      "section": "159",
+      "pdf_page": 13,
+      "printed_page": "13 of 28"
+    },
+    "160 PDF p. 13: 3.8. General Indicator for Monitoring the Operating Conditions of Industrial Processes (387d560bd1a3f0f1:p13:160:40dab879d737)": {
+      "section": "160",
+      "pdf_page": 13,
+      "printed_page": "13 of 28"
+    },
+    "161 PDF p. 13: 4. Wind T urbine FMEA and Experimental Setup (387d560bd1a3f0f1:p13:161:3feba51d72aa)": {
+      "section": "161",
+      "pdf_page": 13,
+      "printed_page": "13 of 28"
+    },
+    "162 PDF p. 13: 4. Wind T urbine FMEA and Experimental Setup (387d560bd1a3f0f1:p13:162:dc40f0fd7295)": {
+      "section": "162",
+      "pdf_page": 13,
+      "printed_page": "13 of 28"
+    },
+    "163 PDF p. 13: 4. Wind T urbine FMEA and Experimental Setup (387d560bd1a3f0f1:p13:163:c6188bea1548)": {
+      "section": "163",
+      "pdf_page": 13,
+      "printed_page": "13 of 28"
+    },
+    "164 PDF p. 13: 4. Wind T urbine FMEA and Experimental Setup (387d560bd1a3f0f1:p13:164:8e92bc7014eb)": {
+      "section": "164",
+      "pdf_page": 13,
+      "printed_page": "13 of 28"
+    },
+    "165 PDF p. 14: 4. Wind T urbine FMEA and Experimental Setup (387d560bd1a3f0f1:p14:165:324e9489edbb)": {
+      "section": "165",
+      "pdf_page": 14,
+      "printed_page": "14 of 28"
+    },
+    "166 PDF p. 14: 4. Wind T urbine FMEA and Experimental Setup (387d560bd1a3f0f1:p14:166:cbfb3ea4d81a)": {
+      "section": "166",
+      "pdf_page": 14,
+      "printed_page": "14 of 28"
+    },
+    "167 PDF p. 14: 4. Wind T urbine FMEA and Experimental Setup (387d560bd1a3f0f1:p14:167:cf5c444b344e)": {
+      "section": "167",
+      "pdf_page": 14,
+      "printed_page": "14 of 28"
+    },
+    "168 PDF p. 14: 4. Wind T urbine FMEA and Experimental Setup (387d560bd1a3f0f1:p14:168:21e07d04e6c6)": {
+      "section": "168",
+      "pdf_page": 14,
+      "printed_page": "14 of 28"
+    },
+    "169 PDF p. 14: 4. Wind T urbine FMEA and Experimental Setup (387d560bd1a3f0f1:p14:169:f09131d06d55)": {
+      "section": "169",
+      "pdf_page": 14,
+      "printed_page": "14 of 28"
+    },
+    "170 PDF p. 14: 4.1. General Indicator for Monitoring the Operating Conditions of Industrial Processes (387d560bd1a3f0f1:p14:170:d0a2000a5142)": {
+      "section": "170",
+      "pdf_page": 14,
+      "printed_page": "14 of 28"
+    },
+    "171 PDF p. 14: 4.1. General Indicator for Monitoring the Operating Conditions of Industrial Processes (387d560bd1a3f0f1:p14:171:06800769aaf4)": {
+      "section": "171",
+      "pdf_page": 14,
+      "printed_page": "14 of 28"
+    },
+    "172 PDF p. 14: 4.1. General Indicator for Monitoring the Operating Conditions of Industrial Processes (387d560bd1a3f0f1:p14:172:cd06480b7141)": {
+      "section": "172",
+      "pdf_page": 14,
+      "printed_page": "14 of 28"
+    },
+    "173 PDF p. 14: 4.1. General Indicator for Monitoring the Operating Conditions of Industrial Processes (387d560bd1a3f0f1:p14:173:6cfe99dab0d7)": {
+      "section": "173",
+      "pdf_page": 14,
+      "printed_page": "14 of 28"
+    },
+    "174 PDF p. 15: 4.1. General Indicator for Monitoring the Operating Conditions of Industrial Processes (387d560bd1a3f0f1:p15:174:148a499acf59)": {
+      "section": "174",
+      "pdf_page": 15,
+      "printed_page": "15 of 28"
+    },
+    "175 PDF p. 15: 4.2. FMEA for Selecting the Input Variables of the ANN Models (387d560bd1a3f0f1:p15:175:07aff9c138de)": {
+      "section": "175",
+      "pdf_page": 15,
+      "printed_page": "15 of 28"
+    },
+    "176 PDF p. 15: 4.2. FMEA for Selecting the Input Variables of the ANN Models (387d560bd1a3f0f1:p15:176:70e73dc4ff8e)": {
+      "section": "176",
+      "pdf_page": 15,
+      "printed_page": "15 of 28"
+    },
+    "177 PDF p. 15: 4.2. FMEA for Selecting the Input Variables of the ANN Models (387d560bd1a3f0f1:p15:177:13dfeb8101a9)": {
+      "section": "177",
+      "pdf_page": 15,
+      "printed_page": "15 of 28"
+    },
+    "178 PDF p. 15: 4.2. FMEA for Selecting the Input Variables of the ANN Models (387d560bd1a3f0f1:p15:178:60dc2113f3a4)": {
+      "section": "178",
+      "pdf_page": 15,
+      "printed_page": "15 of 28"
+    },
+    "179 PDF p. 15: 4.2. FMEA for Selecting the Input Variables of the ANN Models (387d560bd1a3f0f1:p15:179:b516004b6484)": {
+      "section": "179",
+      "pdf_page": 15,
+      "printed_page": "15 of 28"
+    },
+    "180 PDF p. 15: 4.2. FMEA for Selecting the Input Variables of the ANN Models (387d560bd1a3f0f1:p15:180:5767c5ffd8be)": {
+      "section": "180",
+      "pdf_page": 15,
+      "printed_page": "15 of 28"
+    },
+    "181 PDF p. 15: 4.2. FMEA for Selecting the Input Variables of the ANN Models (387d560bd1a3f0f1:p15:181:4afcc6e1675f)": {
+      "section": "181",
+      "pdf_page": 15,
+      "printed_page": "15 of 28"
+    },
+    "182 PDF p. 15: 4.2. FMEA for Selecting the Input Variables of the ANN Models (387d560bd1a3f0f1:p15:182:79392e378ee9)": {
+      "section": "182",
+      "pdf_page": 15,
+      "printed_page": "15 of 28"
+    },
+    "183 PDF p. 15: 4.2. FMEA for Selecting the Input Variables of the ANN Models (387d560bd1a3f0f1:p15:183:5767c5ffd8be)": {
+      "section": "183",
+      "pdf_page": 15,
+      "printed_page": "15 of 28"
+    },
+    "184 PDF p. 15: 4.2. FMEA for Selecting the Input Variables of the ANN Models (387d560bd1a3f0f1:p15:184:82f1ad225ab0)": {
+      "section": "184",
+      "pdf_page": 15,
+      "printed_page": "15 of 28"
+    },
+    "185 PDF p. 15: 4.2. FMEA for Selecting the Input Variables of the ANN Models (387d560bd1a3f0f1:p15:185:4afcc6e1675f)": {
+      "section": "185",
+      "pdf_page": 15,
+      "printed_page": "15 of 28"
+    },
+    "186 PDF p. 15: 4.2. FMEA for Selecting the Input Variables of the ANN Models (387d560bd1a3f0f1:p15:186:89d1c75017c9)": {
+      "section": "186",
+      "pdf_page": 15,
+      "printed_page": "15 of 28"
+    },
+    "187 PDF p. 16: 4.2. FMEA for Selecting the Input Variables of the ANN Models (387d560bd1a3f0f1:p16:187:19348137d6d2)": {
+      "section": "187",
+      "pdf_page": 16,
+      "printed_page": "16 of 28"
+    },
+    "188 PDF p. 16: 4.2. FMEA for Selecting the Input Variables of the ANN Models (387d560bd1a3f0f1:p16:188:b4f7cf5f945b)": {
+      "section": "188",
+      "pdf_page": 16,
+      "printed_page": "16 of 28"
+    },
+    "189 PDF p. 16: 4.2. FMEA for Selecting the Input Variables of the ANN Models (387d560bd1a3f0f1:p16:189:b78ae3c66b13)": {
+      "section": "189",
+      "pdf_page": 16,
+      "printed_page": "16 of 28"
+    },
+    "190 PDF p. 16: 4.2. FMEA for Selecting the Input Variables of the ANN Models (387d560bd1a3f0f1:p16:190:f4bf7481699e)": {
+      "section": "190",
+      "pdf_page": 16,
+      "printed_page": "16 of 28"
+    },
+    "191 PDF p. 16: 4.2. FMEA for Selecting the Input Variables of the ANN Models (387d560bd1a3f0f1:p16:191:188c52a2455d)": {
+      "section": "191",
+      "pdf_page": 16,
+      "printed_page": "16 of 28"
+    },
+    "192 PDF p. 16: 4.2. FMEA for Selecting the Input Variables of the ANN Models (387d560bd1a3f0f1:p16:192:70ba058ab1d5)": {
+      "section": "192",
+      "pdf_page": 16,
+      "printed_page": "16 of 28"
+    },
+    "193 PDF p. 16: 4.2. FMEA for Selecting the Input Variables of the ANN Models (387d560bd1a3f0f1:p16:193:af23a8d82f9a)": {
+      "section": "193",
+      "pdf_page": 16,
+      "printed_page": "16 of 28"
+    },
+    "194 PDF p. 17: 4.2. FMEA for Selecting the Input Variables of the ANN Models (387d560bd1a3f0f1:p17:194:2c3a946873cb)": {
+      "section": "194",
+      "pdf_page": 17,
+      "printed_page": "17 of 28"
+    },
+    "195 PDF p. 17: 4.2. FMEA for Selecting the Input Variables of the ANN Models (387d560bd1a3f0f1:p17:195:ce5c6e3728ac)": {
+      "section": "195",
+      "pdf_page": 17,
+      "printed_page": "17 of 28"
+    },
+    "196 PDF p. 17: 4.2. FMEA for Selecting the Input Variables of the ANN Models (387d560bd1a3f0f1:p17:196:c154019d71cc)": {
+      "section": "196",
+      "pdf_page": 17,
+      "printed_page": "17 of 28"
+    },
+    "197 PDF p. 17: 4.2. FMEA for Selecting the Input Variables of the ANN Models (387d560bd1a3f0f1:p17:197:4fa45257fc37)": {
+      "section": "197",
+      "pdf_page": 17,
+      "printed_page": "17 of 28"
+    },
+    "198 PDF p. 17: 4.2. FMEA for Selecting the Input Variables of the ANN Models (387d560bd1a3f0f1:p17:198:a1415ba6ef5e)": {
+      "section": "198",
+      "pdf_page": 17,
+      "printed_page": "17 of 28"
+    },
+    "199 PDF p. 17: 4.2. FMEA for Selecting the Input Variables of the ANN Models (387d560bd1a3f0f1:p17:199:13b76fb9caf4)": {
+      "section": "199",
+      "pdf_page": 17,
+      "printed_page": "17 of 28"
+    },
+    "200 PDF p. 17: 4.2. FMEA for Selecting the Input Variables of the ANN Models (387d560bd1a3f0f1:p17:200:f004699734f0)": {
+      "section": "200",
+      "pdf_page": 17,
+      "printed_page": "17 of 28"
+    },
+    "201 PDF p. 17: 4.2. FMEA for Selecting the Input Variables of the ANN Models (387d560bd1a3f0f1:p17:201:439713dad0f6)": {
+      "section": "201",
+      "pdf_page": 17,
+      "printed_page": "17 of 28"
+    },
+    "202 PDF p. 17: 4.2. FMEA for Selecting the Input Variables of the ANN Models (387d560bd1a3f0f1:p17:202:a7b3cf133207)": {
+      "section": "202",
+      "pdf_page": 17,
+      "printed_page": "17 of 28"
+    },
+    "203 PDF p. 17: 4.2. FMEA for Selecting the Input Variables of the ANN Models (387d560bd1a3f0f1:p17:203:0d55a04067dc)": {
+      "section": "203",
+      "pdf_page": 17,
+      "printed_page": "17 of 28"
+    },
+    "204 PDF p. 17: 4.2. FMEA for Selecting the Input Variables of the ANN Models (387d560bd1a3f0f1:p17:204:d76ed688c8d6)": {
+      "section": "204",
+      "pdf_page": 17,
+      "printed_page": "17 of 28"
+    },
+    "205 PDF p. 17: 4.2. FMEA for Selecting the Input Variables of the ANN Models (387d560bd1a3f0f1:p17:205:590a0a71ca6e)": {
+      "section": "205",
+      "pdf_page": 17,
+      "printed_page": "17 of 28"
+    },
+    "206 PDF p. 17: 4.2. FMEA for Selecting the Input Variables of the ANN Models (387d560bd1a3f0f1:p17:206:c526cb17822c)": {
+      "section": "206",
+      "pdf_page": 17,
+      "printed_page": "17 of 28"
+    },
+    "207 PDF p. 17: 4.2. FMEA for Selecting the Input Variables of the ANN Models (387d560bd1a3f0f1:p17:207:1fb6d780914a)": {
+      "section": "207",
+      "pdf_page": 17,
+      "printed_page": "17 of 28"
+    },
+    "208 PDF p. 18: 4.2. FMEA for Selecting the Input Variables of the ANN Models (387d560bd1a3f0f1:p18:208:8e0ab32053c8)": {
+      "section": "208",
+      "pdf_page": 18,
+      "printed_page": "18 of 28"
+    },
+    "209 PDF p. 18: 4.2. FMEA for Selecting the Input Variables of the ANN Models (387d560bd1a3f0f1:p18:209:d76ed688c8d6)": {
+      "section": "209",
+      "pdf_page": 18,
+      "printed_page": "18 of 28"
+    },
+    "210 PDF p. 18: 4.2. FMEA for Selecting the Input Variables of the ANN Models (387d560bd1a3f0f1:p18:210:d7c413c79f97)": {
+      "section": "210",
+      "pdf_page": 18,
+      "printed_page": "18 of 28"
+    },
+    "211 PDF p. 18: 4.2. FMEA for Selecting the Input Variables of the ANN Models (387d560bd1a3f0f1:p18:211:18512d9cc0a5)": {
+      "section": "211",
+      "pdf_page": 18,
+      "printed_page": "18 of 28"
+    },
+    "212 PDF p. 18: 4.2. FMEA for Selecting the Input Variables of the ANN Models (387d560bd1a3f0f1:p18:212:6f198ea81343)": {
+      "section": "212",
+      "pdf_page": 18,
+      "printed_page": "18 of 28"
+    },
+    "213 PDF p. 18: 4.2. FMEA for Selecting the Input Variables of the ANN Models (387d560bd1a3f0f1:p18:213:709c7b338a20)": {
+      "section": "213",
+      "pdf_page": 18,
+      "printed_page": "18 of 28"
+    },
+    "214 PDF p. 18: 4.3. Strategy for Error and Alarm Generation, and MAS for Wind Turbines FMEA (387d560bd1a3f0f1:p18:214:dbbf16f4256b)": {
+      "section": "214",
+      "pdf_page": 18,
+      "printed_page": "18 of 28"
+    },
+    "215 PDF p. 18: 4.3. Strategy for Error and Alarm Generation, and MAS for Wind Turbines FMEA (387d560bd1a3f0f1:p18:215:8f165a943f90)": {
+      "section": "215",
+      "pdf_page": 18,
+      "printed_page": "18 of 28"
+    },
+    "216 PDF p. 18: 4.3. Strategy for Error and Alarm Generation, and MAS for Wind Turbines FMEA (387d560bd1a3f0f1:p18:216:50bf2bd16c4d)": {
+      "section": "216",
+      "pdf_page": 18,
+      "printed_page": "18 of 28"
+    },
+    "217 PDF p. 18: 4.3. Strategy for Error and Alarm Generation, and MAS for Wind Turbines FMEA (387d560bd1a3f0f1:p18:217:df08a34b4ea2)": {
+      "section": "217",
+      "pdf_page": 18,
+      "printed_page": "18 of 28"
+    },
+    "218 PDF p. 18: 4.3. Strategy for Error and Alarm Generation, and MAS for Wind Turbines FMEA (387d560bd1a3f0f1:p18:218:b9742e98dcb9)": {
+      "section": "218",
+      "pdf_page": 18,
+      "printed_page": "18 of 28"
+    },
+    "219 PDF p. 18: 4.3. Strategy for Error and Alarm Generation, and MAS for Wind Turbines FMEA (387d560bd1a3f0f1:p18:219:0df7d9d80250)": {
+      "section": "219",
+      "pdf_page": 18,
+      "printed_page": "18 of 28"
+    },
+    "220 PDF p. 18: 4.3. Strategy for Error and Alarm Generation, and MAS for Wind Turbines FMEA (387d560bd1a3f0f1:p18:220:eb090863cb80)": {
+      "section": "220",
+      "pdf_page": 18,
+      "printed_page": "18 of 28"
+    },
+    "221 PDF p. 18: 4.3. Strategy for Error and Alarm Generation, and MAS for Wind Turbines FMEA (387d560bd1a3f0f1:p18:221:135baab67646)": {
+      "section": "221",
+      "pdf_page": 18,
+      "printed_page": "18 of 28"
+    },
+    "222 PDF p. 18: 4.3. Strategy for Error and Alarm Generation, and MAS for Wind Turbines FMEA (387d560bd1a3f0f1:p18:222:67c4b65749cc)": {
+      "section": "222",
+      "pdf_page": 18,
+      "printed_page": "18 of 28"
+    },
+    "223 PDF p. 18: 4.3. Strategy for Error and Alarm Generation, and MAS for Wind Turbines FMEA (387d560bd1a3f0f1:p18:223:c4d73417b792)": {
+      "section": "223",
+      "pdf_page": 18,
+      "printed_page": "18 of 28"
+    },
+    "224 PDF p. 18: 4.3. Strategy for Error and Alarm Generation, and MAS for Wind Turbines FMEA (387d560bd1a3f0f1:p18:224:9b5535b06b44)": {
+      "section": "224",
+      "pdf_page": 18,
+      "printed_page": "18 of 28"
+    },
+    "225 PDF p. 18: 4.3. Strategy for Error and Alarm Generation, and MAS for Wind Turbines FMEA (387d560bd1a3f0f1:p18:225:8abe698654ce)": {
+      "section": "225",
+      "pdf_page": 18,
+      "printed_page": "18 of 28"
+    },
+    "226 PDF p. 18: 4.3. Strategy for Error and Alarm Generation, and MAS for Wind Turbines FMEA (387d560bd1a3f0f1:p18:226:4f03b32b5f9a)": {
+      "section": "226",
+      "pdf_page": 18,
+      "printed_page": "18 of 28"
+    },
+    "227 PDF p. 18: 4.3. Strategy for Error and Alarm Generation, and MAS for Wind Turbines FMEA (387d560bd1a3f0f1:p18:227:4bdb31ef4e44)": {
+      "section": "227",
+      "pdf_page": 18,
+      "printed_page": "18 of 28"
+    },
+    "228 PDF p. 18: 4.3. Strategy for Error and Alarm Generation, and MAS for Wind Turbines FMEA (387d560bd1a3f0f1:p18:228:18d3921aae2a)": {
+      "section": "228",
+      "pdf_page": 18,
+      "printed_page": "18 of 28"
+    },
+    "229 PDF p. 18: 4.3. Strategy for Error and Alarm Generation, and MAS for Wind Turbines FMEA (387d560bd1a3f0f1:p18:229:954ea5f73d2a)": {
+      "section": "229",
+      "pdf_page": 18,
+      "printed_page": "18 of 28"
+    },
+    "230 PDF p. 18: 4.3. Strategy for Error and Alarm Generation, and MAS for Wind Turbines FMEA (387d560bd1a3f0f1:p18:230:c2a9ef96d38d)": {
+      "section": "230",
+      "pdf_page": 18,
+      "printed_page": "18 of 28"
+    },
+    "231 PDF p. 18: 4.3. Strategy for Error and Alarm Generation, and MAS for Wind Turbines FMEA (387d560bd1a3f0f1:p18:231:b5a55458b151)": {
+      "section": "231",
+      "pdf_page": 18,
+      "printed_page": "18 of 28"
+    },
+    "232 PDF p. 18: 4.3. Strategy for Error and Alarm Generation, and MAS for Wind Turbines FMEA (387d560bd1a3f0f1:p18:232:d4a9c9883d4b)": {
+      "section": "232",
+      "pdf_page": 18,
+      "printed_page": "18 of 28"
+    },
+    "233 PDF p. 18: 4.3. Strategy for Error and Alarm Generation, and MAS for Wind Turbines FMEA (387d560bd1a3f0f1:p18:233:b9742e98dcb9)": {
+      "section": "233",
+      "pdf_page": 18,
+      "printed_page": "18 of 28"
+    },
+    "234 PDF p. 19: 4.3. Strategy for Error and Alarm Generation, and MAS for Wind Turbines FMEA (387d560bd1a3f0f1:p19:234:2028c2e2feea)": {
+      "section": "234",
+      "pdf_page": 19,
+      "printed_page": "19 of 28"
+    },
+    "235 PDF p. 19: 4.3. Strategy for Error and Alarm Generation, and MAS for Wind Turbines FMEA (387d560bd1a3f0f1:p19:235:b3e41007313c)": {
+      "section": "235",
+      "pdf_page": 19,
+      "printed_page": "19 of 28"
+    },
+    "236 PDF p. 19: 4.3. Strategy for Error and Alarm Generation, and MAS for Wind Turbines FMEA (387d560bd1a3f0f1:p19:236:b814ec4d6a37)": {
+      "section": "236",
+      "pdf_page": 19,
+      "printed_page": "19 of 28"
+    },
+    "237 PDF p. 19: 4.3. Strategy for Error and Alarm Generation, and MAS for Wind Turbines FMEA (387d560bd1a3f0f1:p19:237:279626e8a9d0)": {
+      "section": "237",
+      "pdf_page": 19,
+      "printed_page": "19 of 28"
+    },
+    "238 PDF p. 19: 4.3. Strategy for Error and Alarm Generation, and MAS for Wind Turbines FMEA (387d560bd1a3f0f1:p19:238:94502ed5e144)": {
+      "section": "238",
+      "pdf_page": 19,
+      "printed_page": "19 of 28"
+    },
+    "239 PDF p. 19: 4.3. Strategy for Error and Alarm Generation, and MAS for Wind Turbines FMEA (387d560bd1a3f0f1:p19:239:1b14db509af1)": {
+      "section": "239",
+      "pdf_page": 19,
+      "printed_page": "19 of 28"
+    },
+    "240 PDF p. 19: 4.3. Strategy for Error and Alarm Generation, and MAS for Wind Turbines FMEA (387d560bd1a3f0f1:p19:240:e79bebb4c3ef)": {
+      "section": "240",
+      "pdf_page": 19,
+      "printed_page": "19 of 28"
+    },
+    "241 PDF p. 19: 4.3. Strategy for Error and Alarm Generation, and MAS for Wind Turbines FMEA (387d560bd1a3f0f1:p19:241:0df7d9d80250)": {
+      "section": "241",
+      "pdf_page": 19,
+      "printed_page": "19 of 28"
+    },
+    "242 PDF p. 19: 4.3. Strategy for Error and Alarm Generation, and MAS for Wind Turbines FMEA (387d560bd1a3f0f1:p19:242:eb090863cb80)": {
+      "section": "242",
+      "pdf_page": 19,
+      "printed_page": "19 of 28"
+    },
+    "243 PDF p. 19: 4.3. Strategy for Error and Alarm Generation, and MAS for Wind Turbines FMEA (387d560bd1a3f0f1:p19:243:135baab67646)": {
+      "section": "243",
+      "pdf_page": 19,
+      "printed_page": "19 of 28"
+    },
+    "244 PDF p. 19: 4.3. Strategy for Error and Alarm Generation, and MAS for Wind Turbines FMEA (387d560bd1a3f0f1:p19:244:67c4b65749cc)": {
+      "section": "244",
+      "pdf_page": 19,
+      "printed_page": "19 of 28"
+    },
+    "245 PDF p. 19: 4.3. Strategy for Error and Alarm Generation, and MAS for Wind Turbines FMEA (387d560bd1a3f0f1:p19:245:c4d73417b792)": {
+      "section": "245",
+      "pdf_page": 19,
+      "printed_page": "19 of 28"
+    },
+    "246 PDF p. 19: 4.3. Strategy for Error and Alarm Generation, and MAS for Wind Turbines FMEA (387d560bd1a3f0f1:p19:246:9b5535b06b44)": {
+      "section": "246",
+      "pdf_page": 19,
+      "printed_page": "19 of 28"
+    },
+    "247 PDF p. 19: 4.3. Strategy for Error and Alarm Generation, and MAS for Wind Turbines FMEA (387d560bd1a3f0f1:p19:247:8abe698654ce)": {
+      "section": "247",
+      "pdf_page": 19,
+      "printed_page": "19 of 28"
+    },
+    "248 PDF p. 19: 4.3. Strategy for Error and Alarm Generation, and MAS for Wind Turbines FMEA (387d560bd1a3f0f1:p19:248:4f03b32b5f9a)": {
+      "section": "248",
+      "pdf_page": 19,
+      "printed_page": "19 of 28"
+    },
+    "249 PDF p. 19: 4.3. Strategy for Error and Alarm Generation, and MAS for Wind Turbines FMEA (387d560bd1a3f0f1:p19:249:4bdb31ef4e44)": {
+      "section": "249",
+      "pdf_page": 19,
+      "printed_page": "19 of 28"
+    },
+    "250 PDF p. 19: 4.3. Strategy for Error and Alarm Generation, and MAS for Wind Turbines FMEA (387d560bd1a3f0f1:p19:250:18d3921aae2a)": {
+      "section": "250",
+      "pdf_page": 19,
+      "printed_page": "19 of 28"
+    },
+    "251 PDF p. 19: 4.3. Strategy for Error and Alarm Generation, and MAS for Wind Turbines FMEA (387d560bd1a3f0f1:p19:251:954ea5f73d2a)": {
+      "section": "251",
+      "pdf_page": 19,
+      "printed_page": "19 of 28"
+    },
+    "252 PDF p. 19: 4.3. Strategy for Error and Alarm Generation, and MAS for Wind Turbines FMEA (387d560bd1a3f0f1:p19:252:2b1eb310518e)": {
+      "section": "252",
+      "pdf_page": 19,
+      "printed_page": "19 of 28"
+    },
+    "253 PDF p. 19: 4.3. Strategy for Error and Alarm Generation, and MAS for Wind Turbines FMEA (387d560bd1a3f0f1:p19:253:9ff10babfe8c)": {
+      "section": "253",
+      "pdf_page": 19,
+      "printed_page": "19 of 28"
+    },
+    "254 PDF p. 19: 4.3. Strategy for Error and Alarm Generation, and MAS for Wind Turbines FMEA (387d560bd1a3f0f1:p19:254:dfc2ce53573a)": {
+      "section": "254",
+      "pdf_page": 19,
+      "printed_page": "19 of 28"
+    },
+    "255 PDF p. 19: 4.3. Strategy for Error and Alarm Generation, and MAS for Wind Turbines FMEA (387d560bd1a3f0f1:p19:255:b5a55458b151)": {
+      "section": "255",
+      "pdf_page": 19,
+      "printed_page": "19 of 28"
+    },
+    "256 PDF p. 19: 4.3. Strategy for Error and Alarm Generation, and MAS for Wind Turbines FMEA (387d560bd1a3f0f1:p19:256:85ca9f86a8b7)": {
+      "section": "256",
+      "pdf_page": 19,
+      "printed_page": "19 of 28"
+    },
+    "257 PDF p. 19: 4.4. JADE agent Architecture for Wind Turbines (387d560bd1a3f0f1:p19:257:5f16860b498c)": {
+      "section": "257",
+      "pdf_page": 19,
+      "printed_page": "19 of 28"
+    },
+    "258 PDF p. 19: 4.4. JADE agent Architecture for Wind Turbines (387d560bd1a3f0f1:p19:258:ce4911d619aa)": {
+      "section": "258",
+      "pdf_page": 19,
+      "printed_page": "19 of 28"
+    },
+    "259 PDF p. 19: 4.4. JADE agent Architecture for Wind Turbines (387d560bd1a3f0f1:p19:259:2a0ab3a5b1f3)": {
+      "section": "259",
+      "pdf_page": 19,
+      "printed_page": "19 of 28"
+    },
+    "260 PDF p. 20: 4.4. JADE agent Architecture for Wind Turbines (387d560bd1a3f0f1:p20:260:985bdaa96176)": {
+      "section": "260",
+      "pdf_page": 20,
+      "printed_page": "20 of 28"
+    },
+    "261 PDF p. 20: 4.4. JADE agent Architecture for Wind Turbines (387d560bd1a3f0f1:p20:261:5f16860b498c)": {
+      "section": "261",
+      "pdf_page": 20,
+      "printed_page": "20 of 28"
+    },
+    "262 PDF p. 20: 4.4. JADE agent Architecture for Wind Turbines (387d560bd1a3f0f1:p20:262:ce4911d619aa)": {
+      "section": "262",
+      "pdf_page": 20,
+      "printed_page": "20 of 28"
+    },
+    "263 PDF p. 20: 4.4. JADE agent Architecture for Wind Turbines (387d560bd1a3f0f1:p20:263:2a0ab3a5b1f3)": {
+      "section": "263",
+      "pdf_page": 20,
+      "printed_page": "20 of 28"
+    },
+    "264 PDF p. 20: 4.4. JADE agent Architecture for Wind Turbines (387d560bd1a3f0f1:p20:264:91b6b7f7c02d)": {
+      "section": "264",
+      "pdf_page": 20,
+      "printed_page": "20 of 28"
+    },
+    "265 PDF p. 20: 4.4. JADE agent Architecture for Wind Turbines (387d560bd1a3f0f1:p20:265:af66ae65be0e)": {
+      "section": "265",
+      "pdf_page": 20,
+      "printed_page": "20 of 28"
+    },
+    "266 PDF p. 20: 4.4. JADE agent Architecture for Wind Turbines (387d560bd1a3f0f1:p20:266:1ea0a273c405)": {
+      "section": "266",
+      "pdf_page": 20,
+      "printed_page": "20 of 28"
+    },
+    "267 PDF p. 20: 4.4. JADE agent Architecture for Wind Turbines (387d560bd1a3f0f1:p20:267:f667a42f0f32)": {
+      "section": "267",
+      "pdf_page": 20,
+      "printed_page": "20 of 28"
+    },
+    "268 PDF p. 20: 4.4. JADE agent Architecture for Wind Turbines (387d560bd1a3f0f1:p20:268:8f320bd545ba)": {
+      "section": "268",
+      "pdf_page": 20,
+      "printed_page": "20 of 28"
+    },
+    "269 PDF p. 20: 4.4. JADE agent Architecture for Wind Turbines (387d560bd1a3f0f1:p20:269:91b6b7f7c02d)": {
+      "section": "269",
+      "pdf_page": 20,
+      "printed_page": "20 of 28"
+    },
+    "270 PDF p. 20: 4.4. JADE agent Architecture for Wind Turbines (387d560bd1a3f0f1:p20:270:7e87f6c6dd07)": {
+      "section": "270",
+      "pdf_page": 20,
+      "printed_page": "20 of 28"
+    },
+    "271 PDF p. 20: 4.4. JADE agent Architecture for Wind Turbines (387d560bd1a3f0f1:p20:271:efb6ad47969d)": {
+      "section": "271",
+      "pdf_page": 20,
+      "printed_page": "20 of 28"
+    },
+    "272 PDF p. 20: 4.4. JADE agent Architecture for Wind Turbines (387d560bd1a3f0f1:p20:272:26dc169146e4)": {
+      "section": "272",
+      "pdf_page": 20,
+      "printed_page": "20 of 28"
+    },
+    "273 PDF p. 20: 4.4. JADE agent Architecture for Wind Turbines (387d560bd1a3f0f1:p20:273:1879d970a78f)": {
+      "section": "273",
+      "pdf_page": 20,
+      "printed_page": "20 of 28"
+    },
+    "274 PDF p. 20: 4.4. JADE agent Architecture for Wind Turbines (387d560bd1a3f0f1:p20:274:b2155a20220e)": {
+      "section": "274",
+      "pdf_page": 20,
+      "printed_page": "20 of 28"
+    },
+    "275 PDF p. 20: 4.4. JADE agent Architecture for Wind Turbines (387d560bd1a3f0f1:p20:275:1835926f5a39)": {
+      "section": "275",
+      "pdf_page": 20,
+      "printed_page": "20 of 28"
+    },
+    "276 PDF p. 20: 4.4. JADE agent Architecture for Wind Turbines (387d560bd1a3f0f1:p20:276:914f5869bab9)": {
+      "section": "276",
+      "pdf_page": 20,
+      "printed_page": "20 of 28"
+    },
+    "277 PDF p. 20: 4.4. JADE agent Architecture for Wind Turbines (387d560bd1a3f0f1:p20:277:95fc99660cd6)": {
+      "section": "277",
+      "pdf_page": 20,
+      "printed_page": "20 of 28"
+    },
+    "278 PDF p. 20: 4.4. JADE agent Architecture for Wind Turbines (387d560bd1a3f0f1:p20:278:3d05dd964be7)": {
+      "section": "278",
+      "pdf_page": 20,
+      "printed_page": "20 of 28"
+    },
+    "279 PDF p. 20: 4.4. JADE agent Architecture for Wind Turbines (387d560bd1a3f0f1:p20:279:3cc8576445e8)": {
+      "section": "279",
+      "pdf_page": 20,
+      "printed_page": "20 of 28"
+    },
+    "280 PDF p. 20: 4.4. JADE agent Architecture for Wind Turbines (387d560bd1a3f0f1:p20:280:b5040483a1e3)": {
+      "section": "280",
+      "pdf_page": 20,
+      "printed_page": "20 of 28"
+    },
+    "281 PDF p. 20: 4.4. JADE agent Architecture for Wind Turbines (387d560bd1a3f0f1:p20:281:3a7443a149ad)": {
+      "section": "281",
+      "pdf_page": 20,
+      "printed_page": "20 of 28"
+    },
+    "282 PDF p. 20: 4.4. JADE agent Architecture for Wind Turbines (387d560bd1a3f0f1:p20:282:84f79197934c)": {
+      "section": "282",
+      "pdf_page": 20,
+      "printed_page": "20 of 28"
+    },
+    "283 PDF p. 20: 4.4. JADE agent Architecture for Wind Turbines (387d560bd1a3f0f1:p20:283:dbad1d08fb1a)": {
+      "section": "283",
+      "pdf_page": 20,
+      "printed_page": "20 of 28"
+    },
+    "284 PDF p. 20: 4.4. JADE agent Architecture for Wind Turbines (387d560bd1a3f0f1:p20:284:148e0ba90810)": {
+      "section": "284",
+      "pdf_page": 20,
+      "printed_page": "20 of 28"
+    },
+    "285 PDF p. 20: 4.4. JADE agent Architecture for Wind Turbines (387d560bd1a3f0f1:p20:285:670dfb2e1d07)": {
+      "section": "285",
+      "pdf_page": 20,
+      "printed_page": "20 of 28"
+    },
+    "286 PDF p. 20: 4.4. JADE agent Architecture for Wind Turbines (387d560bd1a3f0f1:p20:286:0e9c3380ca7f)": {
+      "section": "286",
+      "pdf_page": 20,
+      "printed_page": "20 of 28"
+    },
+    "287 PDF p. 20: 4.4. JADE agent Architecture for Wind Turbines (387d560bd1a3f0f1:p20:287:e5d8886c9260)": {
+      "section": "287",
+      "pdf_page": 20,
+      "printed_page": "20 of 28"
+    },
+    "288 PDF p. 20: 4.4. JADE agent Architecture for Wind Turbines (387d560bd1a3f0f1:p20:288:63d60c8469ad)": {
+      "section": "288",
+      "pdf_page": 20,
+      "printed_page": "20 of 28"
+    },
+    "289 PDF p. 21: 4.4. JADE agent Architecture for Wind Turbines (387d560bd1a3f0f1:p21:289:7fd017ac3286)": {
+      "section": "289",
+      "pdf_page": 21,
+      "printed_page": "21 of 28"
+    },
+    "290 PDF p. 21: 4.4. JADE agent Architecture for Wind Turbines (387d560bd1a3f0f1:p21:290:b064c598cdf5)": {
+      "section": "290",
+      "pdf_page": 21,
+      "printed_page": "21 of 28"
+    },
+    "291 PDF p. 21: 4.4. JADE agent Architecture for Wind Turbines (387d560bd1a3f0f1:p21:291:2984bcfda293)": {
+      "section": "291",
+      "pdf_page": 21,
+      "printed_page": "21 of 28"
+    },
+    "292 PDF p. 21: 4.4. JADE agent Architecture for Wind Turbines (387d560bd1a3f0f1:p21:292:99c978fe12a6)": {
+      "section": "292",
+      "pdf_page": 21,
+      "printed_page": "21 of 28"
+    },
+    "293 PDF p. 21: 4.4. JADE agent Architecture for Wind Turbines (387d560bd1a3f0f1:p21:293:95fc99660cd6)": {
+      "section": "293",
+      "pdf_page": 21,
+      "printed_page": "21 of 28"
+    },
+    "294 PDF p. 21: 4.4. JADE agent Architecture for Wind Turbines (387d560bd1a3f0f1:p21:294:3d05dd964be7)": {
+      "section": "294",
+      "pdf_page": 21,
+      "printed_page": "21 of 28"
+    },
+    "295 PDF p. 21: 4.4. JADE agent Architecture for Wind Turbines (387d560bd1a3f0f1:p21:295:3cc8576445e8)": {
+      "section": "295",
+      "pdf_page": 21,
+      "printed_page": "21 of 28"
+    },
+    "296 PDF p. 21: 4.4. JADE agent Architecture for Wind Turbines (387d560bd1a3f0f1:p21:296:d7d8ef9f5889)": {
+      "section": "296",
+      "pdf_page": 21,
+      "printed_page": "21 of 28"
+    },
+    "297 PDF p. 21: 4.4. JADE agent Architecture for Wind Turbines (387d560bd1a3f0f1:p21:297:b5040483a1e3)": {
+      "section": "297",
+      "pdf_page": 21,
+      "printed_page": "21 of 28"
+    },
+    "298 PDF p. 21: 4.4. JADE agent Architecture for Wind Turbines (387d560bd1a3f0f1:p21:298:3a7443a149ad)": {
+      "section": "298",
+      "pdf_page": 21,
+      "printed_page": "21 of 28"
+    },
+    "299 PDF p. 21: 4.4. JADE agent Architecture for Wind Turbines (387d560bd1a3f0f1:p21:299:d7d8ef9f5889)": {
+      "section": "299",
+      "pdf_page": 21,
+      "printed_page": "21 of 28"
+    },
+    "300 PDF p. 21: 4.4. JADE agent Architecture for Wind Turbines (387d560bd1a3f0f1:p21:300:b837f9fbb3c9)": {
+      "section": "300",
+      "pdf_page": 21,
+      "printed_page": "21 of 28"
+    },
+    "301 PDF p. 21: 4.4. JADE agent Architecture for Wind Turbines (387d560bd1a3f0f1:p21:301:6c81d4f73a8a)": {
+      "section": "301",
+      "pdf_page": 21,
+      "printed_page": "21 of 28"
+    },
+    "302 PDF p. 21: 4.4. JADE agent Architecture for Wind Turbines (387d560bd1a3f0f1:p21:302:84f79197934c)": {
+      "section": "302",
+      "pdf_page": 21,
+      "printed_page": "21 of 28"
+    },
+    "303 PDF p. 21: 4.4. JADE agent Architecture for Wind Turbines (387d560bd1a3f0f1:p21:303:0086a3f3acde)": {
+      "section": "303",
+      "pdf_page": 21,
+      "printed_page": "21 of 28"
+    },
+    "304 PDF p. 21: 4.4. JADE agent Architecture for Wind Turbines (387d560bd1a3f0f1:p21:304:4da7e8ac3926)": {
+      "section": "304",
+      "pdf_page": 21,
+      "printed_page": "21 of 28"
+    },
+    "305 PDF p. 21: 4.4. JADE agent Architecture for Wind Turbines (387d560bd1a3f0f1:p21:305:338a54371b36)": {
+      "section": "305",
+      "pdf_page": 21,
+      "printed_page": "21 of 28"
+    },
+    "306 PDF p. 21: 4.4. JADE agent Architecture for Wind Turbines (387d560bd1a3f0f1:p21:306:ebe841278c6f)": {
+      "section": "306",
+      "pdf_page": 21,
+      "printed_page": "21 of 28"
+    },
+    "307 PDF p. 21: 4.4. JADE agent Architecture for Wind Turbines (387d560bd1a3f0f1:p21:307:76ea09c2634e)": {
+      "section": "307",
+      "pdf_page": 21,
+      "printed_page": "21 of 28"
+    },
+    "308 PDF p. 21: 4.4. JADE agent Architecture for Wind Turbines (387d560bd1a3f0f1:p21:308:6789dcc49528)": {
+      "section": "308",
+      "pdf_page": 21,
+      "printed_page": "21 of 28"
+    },
+    "309 PDF p. 21: 4.4. JADE agent Architecture for Wind Turbines (387d560bd1a3f0f1:p21:309:a45c1372ab93)": {
+      "section": "309",
+      "pdf_page": 21,
+      "printed_page": "21 of 28"
+    },
+    "310 PDF p. 21: 4.4. JADE agent Architecture for Wind Turbines (387d560bd1a3f0f1:p21:310:a8fe1a626490)": {
+      "section": "310",
+      "pdf_page": 21,
+      "printed_page": "21 of 28"
+    },
+    "311 PDF p. 21: 5. Results and Discussion (387d560bd1a3f0f1:p21:311:e0999bcb74d7)": {
+      "section": "311",
+      "pdf_page": 21,
+      "printed_page": "21 of 28"
+    },
+    "312 PDF p. 21: 5. Results and Discussion (387d560bd1a3f0f1:p21:312:6c81d4f73a8a)": {
+      "section": "312",
+      "pdf_page": 21,
+      "printed_page": "21 of 28"
+    },
+    "313 PDF p. 22: 5. Results and Discussion (387d560bd1a3f0f1:p22:313:6bdb71705d84)": {
+      "section": "313",
+      "pdf_page": 22,
+      "printed_page": "22 of 28"
+    },
+    "314 PDF p. 22: 5. Results and Discussion (387d560bd1a3f0f1:p22:314:ef2fc4711993)": {
+      "section": "314",
+      "pdf_page": 22,
+      "printed_page": "22 of 28"
+    },
+    "315 PDF p. 22: 5. Results and Discussion (387d560bd1a3f0f1:p22:315:64db6c6aa4ad)": {
+      "section": "315",
+      "pdf_page": 22,
+      "printed_page": "22 of 28"
+    },
+    "316 PDF p. 22: 5. Results and Discussion (387d560bd1a3f0f1:p22:316:0fdfc4ae7bca)": {
+      "section": "316",
+      "pdf_page": 22,
+      "printed_page": "22 of 28"
+    },
+    "317 PDF p. 22: 5. Results and Discussion (387d560bd1a3f0f1:p22:317:bd10f8f4451e)": {
+      "section": "317",
+      "pdf_page": 22,
+      "printed_page": "22 of 28"
+    },
+    "318 PDF p. 22: 5. Results and Discussion (387d560bd1a3f0f1:p22:318:4869ec925ada)": {
+      "section": "318",
+      "pdf_page": 22,
+      "printed_page": "22 of 28"
+    },
+    "319 PDF p. 22: 5. Results and Discussion (387d560bd1a3f0f1:p22:319:64db6c6aa4ad)": {
+      "section": "319",
+      "pdf_page": 22,
+      "printed_page": "22 of 28"
+    },
+    "320 PDF p. 22: 5. Results and Discussion (387d560bd1a3f0f1:p22:320:7f20a1e5ac8b)": {
+      "section": "320",
+      "pdf_page": 22,
+      "printed_page": "22 of 28"
+    },
+    "321 PDF p. 22: 5. Results and Discussion (387d560bd1a3f0f1:p22:321:edb42d48981a)": {
+      "section": "321",
+      "pdf_page": 22,
+      "printed_page": "22 of 28"
+    },
+    "322 PDF p. 22: 5. Results and Discussion (387d560bd1a3f0f1:p22:322:85dbfdcac7e3)": {
+      "section": "322",
+      "pdf_page": 22,
+      "printed_page": "22 of 28"
+    },
+    "323 PDF p. 22: 5. Results and Discussion (387d560bd1a3f0f1:p22:323:db94f0a11ee5)": {
+      "section": "323",
+      "pdf_page": 22,
+      "printed_page": "22 of 28"
+    },
+    "324 PDF p. 22: 5. Results and Discussion (387d560bd1a3f0f1:p22:324:b4be2626a0f4)": {
+      "section": "324",
+      "pdf_page": 22,
+      "printed_page": "22 of 28"
+    },
+    "325 PDF p. 22: 5. Results and Discussion (387d560bd1a3f0f1:p22:325:b4be2626a0f4)": {
+      "section": "325",
+      "pdf_page": 22,
+      "printed_page": "22 of 28"
+    },
+    "326 PDF p. 22: 5. Results and Discussion (387d560bd1a3f0f1:p22:326:7076e52581ac)": {
+      "section": "326",
+      "pdf_page": 22,
+      "printed_page": "22 of 28"
+    },
+    "327 PDF p. 23: 5. Results and Discussion (387d560bd1a3f0f1:p23:327:a3cfa6151d06)": {
+      "section": "327",
+      "pdf_page": 23,
+      "printed_page": "23 of 28"
+    },
+    "328 PDF p. 23: 5. Results and Discussion (387d560bd1a3f0f1:p23:328:ceffd84445a3)": {
+      "section": "328",
+      "pdf_page": 23,
+      "printed_page": "23 of 28"
+    },
+    "329 PDF p. 23: 5. Results and Discussion (387d560bd1a3f0f1:p23:329:9d7f981ca586)": {
+      "section": "329",
+      "pdf_page": 23,
+      "printed_page": "23 of 28"
+    },
+    "330 PDF p. 23: 5. Results and Discussion (387d560bd1a3f0f1:p23:330:711561fca3d6)": {
+      "section": "330",
+      "pdf_page": 23,
+      "printed_page": "23 of 28"
+    },
+    "331 PDF p. 23: 5. Results and Discussion (387d560bd1a3f0f1:p23:331:3937d9e7dd2b)": {
+      "section": "331",
+      "pdf_page": 23,
+      "printed_page": "23 of 28"
+    },
+    "332 PDF p. 23: 5. Results and Discussion (387d560bd1a3f0f1:p23:332:ee5fdcdff2cb)": {
+      "section": "332",
+      "pdf_page": 23,
+      "printed_page": "23 of 28"
+    },
+    "333 PDF p. 23: 5. Results and Discussion (387d560bd1a3f0f1:p23:333:ae9ad7a42790)": {
+      "section": "333",
+      "pdf_page": 23,
+      "printed_page": "23 of 28"
+    },
+    "334 PDF p. 23: 5. Results and Discussion (387d560bd1a3f0f1:p23:334:e504f1e37117)": {
+      "section": "334",
+      "pdf_page": 23,
+      "printed_page": "23 of 28"
+    },
+    "335 PDF p. 23: 5. Results and Discussion (387d560bd1a3f0f1:p23:335:7628c0cb31da)": {
+      "section": "335",
+      "pdf_page": 23,
+      "printed_page": "23 of 28"
+    },
+    "336 PDF p. 23: 5. Results and Discussion (387d560bd1a3f0f1:p23:336:debe3ea6d455)": {
+      "section": "336",
+      "pdf_page": 23,
+      "printed_page": "23 of 28"
+    },
+    "337 PDF p. 24: 5. Results and Discussion (387d560bd1a3f0f1:p24:337:750faaddfd41)": {
+      "section": "337",
+      "pdf_page": 24,
+      "printed_page": "24 of 28"
+    },
+    "338 PDF p. 24: 5. Results and Discussion (387d560bd1a3f0f1:p24:338:c3677c539511)": {
+      "section": "338",
+      "pdf_page": 24,
+      "printed_page": "24 of 28"
+    },
+    "339 PDF p. 24: 5. Results and Discussion (387d560bd1a3f0f1:p24:339:711561fca3d6)": {
+      "section": "339",
+      "pdf_page": 24,
+      "printed_page": "24 of 28"
+    },
+    "340 PDF p. 24: 5. Results and Discussion (387d560bd1a3f0f1:p24:340:245717563394)": {
+      "section": "340",
+      "pdf_page": 24,
+      "printed_page": "24 of 28"
+    },
+    "341 PDF p. 24: 5. Results and Discussion (387d560bd1a3f0f1:p24:341:22353a08dc9b)": {
+      "section": "341",
+      "pdf_page": 24,
+      "printed_page": "24 of 28"
+    },
+    "342 PDF p. 24: 5. Results and Discussion (387d560bd1a3f0f1:p24:342:6684f291659b)": {
+      "section": "342",
+      "pdf_page": 24,
+      "printed_page": "24 of 28"
+    },
+    "343 PDF p. 24: 5. Results and Discussion (387d560bd1a3f0f1:p24:343:761e8e67b5e9)": {
+      "section": "343",
+      "pdf_page": 24,
+      "printed_page": "24 of 28"
+    },
+    "344 PDF p. 24: 5. Results and Discussion (387d560bd1a3f0f1:p24:344:761e8e67b5e9)": {
+      "section": "344",
+      "pdf_page": 24,
+      "printed_page": "24 of 28"
+    },
+    "345 PDF p. 24: 5. Results and Discussion (387d560bd1a3f0f1:p24:345:a6916f16a063)": {
+      "section": "345",
+      "pdf_page": 24,
+      "printed_page": "24 of 28"
+    },
+    "346 PDF p. 24: 5. Results and Discussion (387d560bd1a3f0f1:p24:346:4274e4440347)": {
+      "section": "346",
+      "pdf_page": 24,
+      "printed_page": "24 of 28"
+    },
+    "347 PDF p. 25: 5. Results and Discussion (387d560bd1a3f0f1:p25:347:6f860967ddb9)": {
+      "section": "347",
+      "pdf_page": 25,
+      "printed_page": "25 of 28"
+    },
+    "348 PDF p. 25: 5. Results and Discussion (387d560bd1a3f0f1:p25:348:0450ba08559e)": {
+      "section": "348",
+      "pdf_page": 25,
+      "printed_page": "25 of 28"
+    },
+    "349 PDF p. 25: 5. Results and Discussion (387d560bd1a3f0f1:p25:349:e504f1e37117)": {
+      "section": "349",
+      "pdf_page": 25,
+      "printed_page": "25 of 28"
+    },
+    "350 PDF p. 25: 5. Results and Discussion (387d560bd1a3f0f1:p25:350:3e8188f7daf6)": {
+      "section": "350",
+      "pdf_page": 25,
+      "printed_page": "25 of 28"
+    },
+    "351 PDF p. 25: 5. Results and Discussion (387d560bd1a3f0f1:p25:351:103ca3bb6656)": {
+      "section": "351",
+      "pdf_page": 25,
+      "printed_page": "25 of 28"
+    },
+    "352 PDF p. 25: 5. Results and Discussion (387d560bd1a3f0f1:p25:352:4486bd0c3f00)": {
+      "section": "352",
+      "pdf_page": 25,
+      "printed_page": "25 of 28"
+    },
+    "353 PDF p. 25: 5. Results and Discussion (387d560bd1a3f0f1:p25:353:4486bd0c3f00)": {
+      "section": "353",
+      "pdf_page": 25,
+      "printed_page": "25 of 28"
+    },
+    "354 PDF p. 25: 5. Results and Discussion (387d560bd1a3f0f1:p25:354:66d0593aa2d3)": {
+      "section": "354",
+      "pdf_page": 25,
+      "printed_page": "25 of 28"
+    },
+    "355 PDF p. 25: 6. Conclusions (387d560bd1a3f0f1:p25:355:608e2d2c5be1)": {
+      "section": "355",
+      "pdf_page": 25,
+      "printed_page": "25 of 28"
+    },
+    "356 PDF p. 26: 6. Conclusions (387d560bd1a3f0f1:p26:356:6041efa33ac7)": {
+      "section": "356",
+      "pdf_page": 26,
+      "printed_page": "26 of 28"
+    },
+    "357 PDF p. 26: 6. Conclusions (387d560bd1a3f0f1:p26:357:bf2bd9340d02)": {
+      "section": "357",
+      "pdf_page": 26,
+      "printed_page": "26 of 28"
+    },
+    "358 PDF p. 26: 6. Conclusions (387d560bd1a3f0f1:p26:358:5ed780b2234b)": {
+      "section": "358",
+      "pdf_page": 26,
+      "printed_page": "26 of 28"
+    },
+    "359 PDF p. 26: 6. Conclusions (387d560bd1a3f0f1:p26:359:df56396aae8e)": {
+      "section": "359",
+      "pdf_page": 26,
+      "printed_page": "26 of 28"
+    },
+    "360 PDF p. 26: 6. Conclusions (387d560bd1a3f0f1:p26:360:f1d5d4b2bd38)": {
+      "section": "360",
+      "pdf_page": 26,
+      "printed_page": "26 of 28"
+    },
+    "361 PDF p. 26: 6. Conclusions (387d560bd1a3f0f1:p26:361:8032ec9065f3)": {
+      "section": "361",
+      "pdf_page": 26,
+      "printed_page": "26 of 28"
+    },
+    "362 PDF p. 26: 6. Conclusions (387d560bd1a3f0f1:p26:362:b5cc89aeca82)": {
+      "section": "362",
+      "pdf_page": 26,
+      "printed_page": "26 of 28"
+    },
+    "363 PDF p. 26: 6. Conclusions (387d560bd1a3f0f1:p26:363:d56f6f84a9ee)": {
+      "section": "363",
+      "pdf_page": 26,
+      "printed_page": "26 of 28"
+    },
+    "364 PDF p. 26: 6. Conclusions (387d560bd1a3f0f1:p26:364:b10150ac9b69)": {
+      "section": "364",
+      "pdf_page": 26,
+      "printed_page": "26 of 28"
+    },
+    "365 PDF p. 26: 6. Conclusions (387d560bd1a3f0f1:p26:365:8d9576de7adb)": {
+      "section": "365",
+      "pdf_page": 26,
+      "printed_page": "26 of 28"
+    },
+    "366 PDF p. 27: 6. Conclusions (387d560bd1a3f0f1:p27:366:a5d9f84805fb)": {
+      "section": "366",
+      "pdf_page": 27,
+      "printed_page": "27 of 28"
+    },
+    "367 PDF p. 27: 6. Conclusions (387d560bd1a3f0f1:p27:367:69825d372d06)": {
+      "section": "367",
+      "pdf_page": 27,
+      "printed_page": "27 of 28"
+    },
+    "368 PDF p. 27: 6. Conclusions (387d560bd1a3f0f1:p27:368:030b436462ae)": {
+      "section": "368",
+      "pdf_page": 27,
+      "printed_page": "27 of 28"
+    },
+    "369 PDF p. 27: 6. Conclusions (387d560bd1a3f0f1:p27:369:9a4cbfc89540)": {
+      "section": "369",
+      "pdf_page": 27,
+      "printed_page": "27 of 28"
+    },
+    "370 PDF p. 27: 6. Conclusions (387d560bd1a3f0f1:p27:370:5ac9443a9598)": {
+      "section": "370",
+      "pdf_page": 27,
+      "printed_page": "27 of 28"
+    },
+    "371 PDF p. 27: 6. Conclusions (387d560bd1a3f0f1:p27:371:15220f35e3a7)": {
+      "section": "371",
+      "pdf_page": 27,
+      "printed_page": "27 of 28"
+    },
+    "372 PDF p. 27: 6. Conclusions (387d560bd1a3f0f1:p27:372:0cea512883d0)": {
+      "section": "372",
+      "pdf_page": 27,
+      "printed_page": "27 of 28"
+    },
+    "373 PDF p. 27: 6. Conclusions (387d560bd1a3f0f1:p27:373:1b8ed9b7ed0e)": {
+      "section": "373",
+      "pdf_page": 27,
+      "printed_page": "27 of 28"
+    },
+    "374 PDF p. 27: 6. Conclusions (387d560bd1a3f0f1:p27:374:5634dfb03b6f)": {
+      "section": "374",
+      "pdf_page": 27,
+      "printed_page": "27 of 28"
+    },
+    "375 PDF p. 27: 6. Conclusions (387d560bd1a3f0f1:p27:375:70c0fd6fe3fc)": {
+      "section": "375",
+      "pdf_page": 27,
+      "printed_page": "27 of 28"
+    },
+    "376 PDF p. 27: 6. Conclusions (387d560bd1a3f0f1:p27:376:037bf8cce561)": {
+      "section": "376",
+      "pdf_page": 27,
+      "printed_page": "27 of 28"
+    },
+    "377 PDF p. 27: 6. Conclusions (387d560bd1a3f0f1:p27:377:e0392fa3f75f)": {
+      "section": "377",
+      "pdf_page": 27,
+      "printed_page": "27 of 28"
+    },
+    "378 PDF p. 27: 6. Conclusions (387d560bd1a3f0f1:p27:378:46534f2c3f11)": {
+      "section": "378",
+      "pdf_page": 27,
+      "printed_page": "27 of 28"
+    },
+    "379 PDF p. 27: 6. Conclusions (387d560bd1a3f0f1:p27:379:d1d7455f1189)": {
+      "section": "379",
+      "pdf_page": 27,
+      "printed_page": "27 of 28"
+    },
+    "380 PDF p. 27: 6. Conclusions (387d560bd1a3f0f1:p27:380:8ca0d3d0f56a)": {
+      "section": "380",
+      "pdf_page": 27,
+      "printed_page": "27 of 28"
+    },
+    "381 PDF p. 27: 6. Conclusions (387d560bd1a3f0f1:p27:381:115871ff492b)": {
+      "section": "381",
+      "pdf_page": 27,
+      "printed_page": "27 of 28"
+    },
+    "382 PDF p. 27: 6. Conclusions (387d560bd1a3f0f1:p27:382:8fdd4de69753)": {
+      "section": "382",
+      "pdf_page": 27,
+      "printed_page": "27 of 28"
+    },
+    "383 PDF p. 27: 6. Conclusions (387d560bd1a3f0f1:p27:383:ea35dfde6337)": {
+      "section": "383",
+      "pdf_page": 27,
+      "printed_page": "27 of 28"
+    }
+  },
+  "bibliography": {
+    "doi": "10.3390/en15197317",
+    "source_id": "sha256:387d560bd1a3f0f1e2b1df7c84ece6b6fa4b293a69bd5bf37895aa981c557f0d",
+    "title": "Applying Intelligent Multi-Agents to Reduce False Alarms in Wind Turbine Monitoring Systems",
+    "authors": [
+      "Weldon Carlos Elias Teixeira",
+      "Miguel Ángel Sanz-Bobi",
+      "Roberto Célio Limão de Oliveira"
+    ],
+    "year": 2022,
+    "publisher": "MDPI",
+    "venue": "Energies",
+    "license": "CC-BY-4.0",
+    "registry_endpoint": "",
+    "verified_at": "2026-12-22T07:21:32.060384+00:00",
+    "acceptance_policy": "local_research",
+    "verification_scope": "Audit core metadata matched to local PDF; license and registry not evaluated"
+  },
+  "modification_notice": "Front matter, reference section and trailing matter, repeated margins and extraction noise removed; whitespace/Unicode normalized; page-bounded chunks. Not technical approval.",
+  "content_type": "local_research_source_text"
+}

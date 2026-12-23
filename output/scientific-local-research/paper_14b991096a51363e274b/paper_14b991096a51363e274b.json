@@ -1,0 +1,905 @@
+{
+  "scope": "general",
+  "manufacturer": "Not applicable: scientific research, not manufacturer documentation",
+  "publisher": "MDPI",
+  "source_host": "doi.org (resolver; original download host not established)",
+  "document_number": "10.3390/electronics14163284",
+  "revision": "Not stated: source identified by DOI or SHA-256",
+  "url": "https://doi.org/10.3390/electronics14163284",
+  "source_sha256": "132322d23e3ccb6b72bb2d84f620cd733575c659fd84c2545eff8a8acc43a56a",
+  "rights_status": "local_research_unverified",
+  "applicability": [],
+  "locations": {
+    "1 PDF p. 1: Abstract (132322d23e3ccb6b:p1:1:ba5ecf1b6ce5)": {
+      "section": "1",
+      "pdf_page": 1,
+      "printed_page": "not detected; PDF p. 1"
+    },
+    "2 PDF p. 1: Abstract (132322d23e3ccb6b:p1:2:267a2b889d6e)": {
+      "section": "2",
+      "pdf_page": 1,
+      "printed_page": "not detected; PDF p. 1"
+    },
+    "3 PDF p. 1: 1. Introduction (132322d23e3ccb6b:p1:3:44a0e9fb81c7)": {
+      "section": "3",
+      "pdf_page": 1,
+      "printed_page": "not detected; PDF p. 1"
+    },
+    "4 PDF p. 2: 1. Introduction (132322d23e3ccb6b:p2:4:5f578fb0b159)": {
+      "section": "4",
+      "pdf_page": 2,
+      "printed_page": "2 of 23"
+    },
+    "5 PDF p. 2: 1. Introduction (132322d23e3ccb6b:p2:5:b1518bad2f27)": {
+      "section": "5",
+      "pdf_page": 2,
+      "printed_page": "2 of 23"
+    },
+    "6 PDF p. 2: 1. Introduction (132322d23e3ccb6b:p2:6:6be60f48bf6f)": {
+      "section": "6",
+      "pdf_page": 2,
+      "printed_page": "2 of 23"
+    },
+    "7 PDF p. 2: 1. Introduction (132322d23e3ccb6b:p2:7:02446c088a8c)": {
+      "section": "7",
+      "pdf_page": 2,
+      "printed_page": "2 of 23"
+    },
+    "8 PDF p. 2: 1. Introduction (132322d23e3ccb6b:p2:8:c3afe4f3d44a)": {
+      "section": "8",
+      "pdf_page": 2,
+      "printed_page": "2 of 23"
+    },
+    "9 PDF p. 3: 1. Introduction (132322d23e3ccb6b:p3:9:7350c8ae68c9)": {
+      "section": "9",
+      "pdf_page": 3,
+      "printed_page": "3 of 23"
+    },
+    "10 PDF p. 3: 1. Introduction (132322d23e3ccb6b:p3:10:423ea5501271)": {
+      "section": "10",
+      "pdf_page": 3,
+      "printed_page": "3 of 23"
+    },
+    "11 PDF p. 3: 1. Introduction (132322d23e3ccb6b:p3:11:2584dae0ff57)": {
+      "section": "11",
+      "pdf_page": 3,
+      "printed_page": "3 of 23"
+    },
+    "12 PDF p. 4: 2. Related Work (132322d23e3ccb6b:p4:12:af39e47cb1cb)": {
+      "section": "12",
+      "pdf_page": 4,
+      "printed_page": "4 of 23"
+    },
+    "13 PDF p. 4: 2.1. Condition Assessment of Power Equipment (132322d23e3ccb6b:p4:13:24b192308432)": {
+      "section": "13",
+      "pdf_page": 4,
+      "printed_page": "4 of 23"
+    },
+    "14 PDF p. 4: 2.1. Condition Assessment of Power Equipment (132322d23e3ccb6b:p4:14:29f74f651bed)": {
+      "section": "14",
+      "pdf_page": 4,
+      "printed_page": "4 of 23"
+    },
+    "15 PDF p. 4: 2.1. Condition Assessment of Power Equipment (132322d23e3ccb6b:p4:15:0c3d514290f1)": {
+      "section": "15",
+      "pdf_page": 4,
+      "printed_page": "4 of 23"
+    },
+    "16 PDF p. 4: 2.1. Condition Assessment of Power Equipment (132322d23e3ccb6b:p4:16:8fb6f05698d8)": {
+      "section": "16",
+      "pdf_page": 4,
+      "printed_page": "4 of 23"
+    },
+    "17 PDF p. 4: 2.2. Optimization Method of RAG (132322d23e3ccb6b:p4:17:67e3dcb1a802)": {
+      "section": "17",
+      "pdf_page": 4,
+      "printed_page": "4 of 23"
+    },
+    "18 PDF p. 4: 2.2. Optimization Method of RAG (132322d23e3ccb6b:p4:18:75a85dcc8839)": {
+      "section": "18",
+      "pdf_page": 4,
+      "printed_page": "4 of 23"
+    },
+    "19 PDF p. 5: 2.3. Evaluation of RAG (132322d23e3ccb6b:p5:19:2333b9aa5423)": {
+      "section": "19",
+      "pdf_page": 5,
+      "printed_page": "5 of 23"
+    },
+    "20 PDF p. 5: 2.3. Evaluation of RAG (132322d23e3ccb6b:p5:20:fa210fbd5768)": {
+      "section": "20",
+      "pdf_page": 5,
+      "printed_page": "5 of 23"
+    },
+    "21 PDF p. 5: 3. Method (132322d23e3ccb6b:p5:21:d3807eccd681)": {
+      "section": "21",
+      "pdf_page": 5,
+      "printed_page": "5 of 23"
+    },
+    "22 PDF p. 5: 3.1. Model Architecture (132322d23e3ccb6b:p5:22:698efedfa6a0)": {
+      "section": "22",
+      "pdf_page": 5,
+      "printed_page": "5 of 23"
+    },
+    "23 PDF p. 5: 3.1. Model Architecture (132322d23e3ccb6b:p5:23:3319a4f246fe)": {
+      "section": "23",
+      "pdf_page": 5,
+      "printed_page": "5 of 23"
+    },
+    "24 PDF p. 5: 3.1. Model Architecture (132322d23e3ccb6b:p5:24:161e43a600b1)": {
+      "section": "24",
+      "pdf_page": 5,
+      "printed_page": "5 of 23"
+    },
+    "25 PDF p. 6: 3.1. Model Architecture (132322d23e3ccb6b:p6:25:d0f4900b9fe0)": {
+      "section": "25",
+      "pdf_page": 6,
+      "printed_page": "6 of 23"
+    },
+    "26 PDF p. 6: 3.2. Query Rewriting Mechanism Based on Few-Shot Learning Prompt Engineering (132322d23e3ccb6b:p6:26:dd6a3aba607f)": {
+      "section": "26",
+      "pdf_page": 6,
+      "printed_page": "6 of 23"
+    },
+    "27 PDF p. 6: 3.2. Query Rewriting Mechanism Based on Few-Shot Learning Prompt Engineering (132322d23e3ccb6b:p6:27:442ffbb6c80c)": {
+      "section": "27",
+      "pdf_page": 6,
+      "printed_page": "6 of 23"
+    },
+    "28 PDF p. 6: 3.2. Query Rewriting Mechanism Based on Few-Shot Learning Prompt Engineering (132322d23e3ccb6b:p6:28:67c88a58a5ec)": {
+      "section": "28",
+      "pdf_page": 6,
+      "printed_page": "6 of 23"
+    },
+    "29 PDF p. 7: 3.2. Query Rewriting Mechanism Based on Few-Shot Learning Prompt Engineering (132322d23e3ccb6b:p7:29:9e04ad299097)": {
+      "section": "29",
+      "pdf_page": 7,
+      "printed_page": "7 of 23"
+    },
+    "30 PDF p. 7: 3.2. Query Rewriting Mechanism Based on Few-Shot Learning Prompt Engineering (132322d23e3ccb6b:p7:30:24a08147374f)": {
+      "section": "30",
+      "pdf_page": 7,
+      "printed_page": "7 of 23"
+    },
+    "31 PDF p. 7: 3.2. Query Rewriting Mechanism Based on Few-Shot Learning Prompt Engineering (132322d23e3ccb6b:p7:31:58314a63a958)": {
+      "section": "31",
+      "pdf_page": 7,
+      "printed_page": "7 of 23"
+    },
+    "32 PDF p. 7: 3.2. Query Rewriting Mechanism Based on Few-Shot Learning Prompt Engineering (132322d23e3ccb6b:p7:32:08dbae6730b8)": {
+      "section": "32",
+      "pdf_page": 7,
+      "printed_page": "7 of 23"
+    },
+    "33 PDF p. 7: 3.3. Integration of Hierarchical and Global Retrieval Mechanisms (132322d23e3ccb6b:p7:33:0089d10daff4)": {
+      "section": "33",
+      "pdf_page": 7,
+      "printed_page": "7 of 23"
+    },
+    "34 PDF p. 7: 3.3. Integration of Hierarchical and Global Retrieval Mechanisms (132322d23e3ccb6b:p7:34:1d6e5284266b)": {
+      "section": "34",
+      "pdf_page": 7,
+      "printed_page": "7 of 23"
+    },
+    "35 PDF p. 7: 3.3. Integration of Hierarchical and Global Retrieval Mechanisms (132322d23e3ccb6b:p7:35:7319f6166dbd)": {
+      "section": "35",
+      "pdf_page": 7,
+      "printed_page": "7 of 23"
+    },
+    "36 PDF p. 8: 3.3. Integration of Hierarchical and Global Retrieval Mechanisms (132322d23e3ccb6b:p8:36:5f4cfd330ec1)": {
+      "section": "36",
+      "pdf_page": 8,
+      "printed_page": "8 of 23"
+    },
+    "37 PDF p. 8: 3.3. Integration of Hierarchical and Global Retrieval Mechanisms (132322d23e3ccb6b:p8:37:505270eb63f9)": {
+      "section": "37",
+      "pdf_page": 8,
+      "printed_page": "8 of 23"
+    },
+    "38 PDF p. 8: 3.3. Integration of Hierarchical and Global Retrieval Mechanisms (132322d23e3ccb6b:p8:38:e6a9d825bd44)": {
+      "section": "38",
+      "pdf_page": 8,
+      "printed_page": "8 of 23"
+    },
+    "39 PDF p. 8: 3.3. Integration of Hierarchical and Global Retrieval Mechanisms (132322d23e3ccb6b:p8:39:2074bec67beb)": {
+      "section": "39",
+      "pdf_page": 8,
+      "printed_page": "8 of 23"
+    },
+    "40 PDF p. 8: 3.3. Integration of Hierarchical and Global Retrieval Mechanisms (132322d23e3ccb6b:p8:40:0ec4fb5a912e)": {
+      "section": "40",
+      "pdf_page": 8,
+      "printed_page": "8 of 23"
+    },
+    "41 PDF p. 8: 3.3. Integration of Hierarchical and Global Retrieval Mechanisms (132322d23e3ccb6b:p8:41:333652bcf25d)": {
+      "section": "41",
+      "pdf_page": 8,
+      "printed_page": "8 of 23"
+    },
+    "42 PDF p. 8: 3.3. Integration of Hierarchical and Global Retrieval Mechanisms (132322d23e3ccb6b:p8:42:6e2dc621781c)": {
+      "section": "42",
+      "pdf_page": 8,
+      "printed_page": "8 of 23"
+    },
+    "43 PDF p. 8: 3.4. Guideline Matching Mechanism (132322d23e3ccb6b:p8:43:760ae2807422)": {
+      "section": "43",
+      "pdf_page": 8,
+      "printed_page": "8 of 23"
+    },
+    "44 PDF p. 8: 3.4. Guideline Matching Mechanism (132322d23e3ccb6b:p8:44:ac1aed397520)": {
+      "section": "44",
+      "pdf_page": 8,
+      "printed_page": "8 of 23"
+    },
+    "45 PDF p. 8: 3.4. Guideline Matching Mechanism (132322d23e3ccb6b:p8:45:0844ea57de79)": {
+      "section": "45",
+      "pdf_page": 8,
+      "printed_page": "8 of 23"
+    },
+    "46 PDF p. 8: 3.4. Guideline Matching Mechanism (132322d23e3ccb6b:p8:46:b29d31bb5e02)": {
+      "section": "46",
+      "pdf_page": 8,
+      "printed_page": "8 of 23"
+    },
+    "47 PDF p. 8: 3.4. Guideline Matching Mechanism (132322d23e3ccb6b:p8:47:a9f9d36c37e7)": {
+      "section": "47",
+      "pdf_page": 8,
+      "printed_page": "8 of 23"
+    },
+    "48 PDF p. 9: 3.4. Guideline Matching Mechanism (132322d23e3ccb6b:p9:48:8fee851d9365)": {
+      "section": "48",
+      "pdf_page": 9,
+      "printed_page": "9 of 23"
+    },
+    "49 PDF p. 9: 3.4. Guideline Matching Mechanism (132322d23e3ccb6b:p9:49:2fab1f826026)": {
+      "section": "49",
+      "pdf_page": 9,
+      "printed_page": "9 of 23"
+    },
+    "50 PDF p. 9: 3.4. Guideline Matching Mechanism (132322d23e3ccb6b:p9:50:c810abd0bc5d)": {
+      "section": "50",
+      "pdf_page": 9,
+      "printed_page": "9 of 23"
+    },
+    "51 PDF p. 9: 3.4. Guideline Matching Mechanism (132322d23e3ccb6b:p9:51:86ce91410dd5)": {
+      "section": "51",
+      "pdf_page": 9,
+      "printed_page": "9 of 23"
+    },
+    "52 PDF p. 9: 4. Experiments (132322d23e3ccb6b:p9:52:fb0d06641402)": {
+      "section": "52",
+      "pdf_page": 9,
+      "printed_page": "9 of 23"
+    },
+    "53 PDF p. 9: 4.1. Model Parameter Settings and Dataset (132322d23e3ccb6b:p9:53:a47da4cc3339)": {
+      "section": "53",
+      "pdf_page": 9,
+      "printed_page": "9 of 23"
+    },
+    "54 PDF p. 10: 4.1. Model Parameter Settings and Dataset (132322d23e3ccb6b:p10:54:bedfb25bf648)": {
+      "section": "54",
+      "pdf_page": 10,
+      "printed_page": "10 of 23"
+    },
+    "55 PDF p. 10: 4.1. Model Parameter Settings and Dataset (132322d23e3ccb6b:p10:55:ced632d7f0b0)": {
+      "section": "55",
+      "pdf_page": 10,
+      "printed_page": "10 of 23"
+    },
+    "56 PDF p. 10: 4.1. Model Parameter Settings and Dataset (132322d23e3ccb6b:p10:56:410d22bb715d)": {
+      "section": "56",
+      "pdf_page": 10,
+      "printed_page": "10 of 23"
+    },
+    "57 PDF p. 10: 4.1. Model Parameter Settings and Dataset (132322d23e3ccb6b:p10:57:4bde496209aa)": {
+      "section": "57",
+      "pdf_page": 10,
+      "printed_page": "10 of 23"
+    },
+    "58 PDF p. 10: 4.1. Model Parameter Settings and Dataset (132322d23e3ccb6b:p10:58:d6a70ff52a1f)": {
+      "section": "58",
+      "pdf_page": 10,
+      "printed_page": "10 of 23"
+    },
+    "59 PDF p. 10: 4.1. Model Parameter Settings and Dataset (132322d23e3ccb6b:p10:59:58ce7e6b7fe6)": {
+      "section": "59",
+      "pdf_page": 10,
+      "printed_page": "10 of 23"
+    },
+    "60 PDF p. 10: 4.2. Evaluation Benchmark (132322d23e3ccb6b:p10:60:5d2d2bcf9c4f)": {
+      "section": "60",
+      "pdf_page": 10,
+      "printed_page": "10 of 23"
+    },
+    "61 PDF p. 11: 4.2. Evaluation Benchmark (132322d23e3ccb6b:p11:61:ca0661216d01)": {
+      "section": "61",
+      "pdf_page": 11,
+      "printed_page": "11 of 23"
+    },
+    "62 PDF p. 11: 4.2. Evaluation Benchmark (132322d23e3ccb6b:p11:62:4d912b520fcb)": {
+      "section": "62",
+      "pdf_page": 11,
+      "printed_page": "11 of 23"
+    },
+    "63 PDF p. 11: 4.2. Evaluation Benchmark (132322d23e3ccb6b:p11:63:8dd92e62bb18)": {
+      "section": "63",
+      "pdf_page": 11,
+      "printed_page": "11 of 23"
+    },
+    "64 PDF p. 11: 4.2. Evaluation Benchmark (132322d23e3ccb6b:p11:64:71cfd6e3b03e)": {
+      "section": "64",
+      "pdf_page": 11,
+      "printed_page": "11 of 23"
+    },
+    "65 PDF p. 11: 4.2. Evaluation Benchmark (132322d23e3ccb6b:p11:65:06958a122b93)": {
+      "section": "65",
+      "pdf_page": 11,
+      "printed_page": "11 of 23"
+    },
+    "66 PDF p. 11: 4.2. Evaluation Benchmark (132322d23e3ccb6b:p11:66:be27c7179a61)": {
+      "section": "66",
+      "pdf_page": 11,
+      "printed_page": "11 of 23"
+    },
+    "67 PDF p. 11: 4.2. Evaluation Benchmark (132322d23e3ccb6b:p11:67:3762bf925b6f)": {
+      "section": "67",
+      "pdf_page": 11,
+      "printed_page": "11 of 23"
+    },
+    "68 PDF p. 11: 4.2. Evaluation Benchmark (132322d23e3ccb6b:p11:68:e8a8f835b711)": {
+      "section": "68",
+      "pdf_page": 11,
+      "printed_page": "11 of 23"
+    },
+    "69 PDF p. 11: 4.2. Evaluation Benchmark (132322d23e3ccb6b:p11:69:fb2a9733c1f0)": {
+      "section": "69",
+      "pdf_page": 11,
+      "printed_page": "11 of 23"
+    },
+    "70 PDF p. 11: 4.2. Evaluation Benchmark (132322d23e3ccb6b:p11:70:5a1b39585257)": {
+      "section": "70",
+      "pdf_page": 11,
+      "printed_page": "11 of 23"
+    },
+    "71 PDF p. 11: 4.2. Evaluation Benchmark (132322d23e3ccb6b:p11:71:be27c7179a61)": {
+      "section": "71",
+      "pdf_page": 11,
+      "printed_page": "11 of 23"
+    },
+    "72 PDF p. 11: 4.2. Evaluation Benchmark (132322d23e3ccb6b:p11:72:3762bf925b6f)": {
+      "section": "72",
+      "pdf_page": 11,
+      "printed_page": "11 of 23"
+    },
+    "73 PDF p. 11: 4.2. Evaluation Benchmark (132322d23e3ccb6b:p11:73:8638a86e14c1)": {
+      "section": "73",
+      "pdf_page": 11,
+      "printed_page": "11 of 23"
+    },
+    "74 PDF p. 11: 4.2. Evaluation Benchmark (132322d23e3ccb6b:p11:74:a639b7f38dc0)": {
+      "section": "74",
+      "pdf_page": 11,
+      "printed_page": "11 of 23"
+    },
+    "75 PDF p. 11: 4.2. Evaluation Benchmark (132322d23e3ccb6b:p11:75:29378fd57f0c)": {
+      "section": "75",
+      "pdf_page": 11,
+      "printed_page": "11 of 23"
+    },
+    "76 PDF p. 11: 4.2. Evaluation Benchmark (132322d23e3ccb6b:p11:76:fb2a9733c1f0)": {
+      "section": "76",
+      "pdf_page": 11,
+      "printed_page": "11 of 23"
+    },
+    "77 PDF p. 11: 4.2. Evaluation Benchmark (132322d23e3ccb6b:p11:77:0ba19e46218f)": {
+      "section": "77",
+      "pdf_page": 11,
+      "printed_page": "11 of 23"
+    },
+    "78 PDF p. 11: 4.2. Evaluation Benchmark (132322d23e3ccb6b:p11:78:be27c7179a61)": {
+      "section": "78",
+      "pdf_page": 11,
+      "printed_page": "11 of 23"
+    },
+    "79 PDF p. 11: 4.2. Evaluation Benchmark (132322d23e3ccb6b:p11:79:3762bf925b6f)": {
+      "section": "79",
+      "pdf_page": 11,
+      "printed_page": "11 of 23"
+    },
+    "80 PDF p. 11: 4.2. Evaluation Benchmark (132322d23e3ccb6b:p11:80:760ddccd7b01)": {
+      "section": "80",
+      "pdf_page": 11,
+      "printed_page": "11 of 23"
+    },
+    "81 PDF p. 12: 4.2. Evaluation Benchmark (132322d23e3ccb6b:p12:81:3e7e9e76ff3f)": {
+      "section": "81",
+      "pdf_page": 12,
+      "printed_page": "12 of 23"
+    },
+    "82 PDF p. 12: 4.2. Evaluation Benchmark (132322d23e3ccb6b:p12:82:a9f500e5b72a)": {
+      "section": "82",
+      "pdf_page": 12,
+      "printed_page": "12 of 23"
+    },
+    "83 PDF p. 12: 4.2. Evaluation Benchmark (132322d23e3ccb6b:p12:83:8254c329a928)": {
+      "section": "83",
+      "pdf_page": 12,
+      "printed_page": "12 of 23"
+    },
+    "84 PDF p. 12: 4.2. Evaluation Benchmark (132322d23e3ccb6b:p12:84:be27c7179a61)": {
+      "section": "84",
+      "pdf_page": 12,
+      "printed_page": "12 of 23"
+    },
+    "85 PDF p. 12: 4.2. Evaluation Benchmark (132322d23e3ccb6b:p12:85:3762bf925b6f)": {
+      "section": "85",
+      "pdf_page": 12,
+      "printed_page": "12 of 23"
+    },
+    "86 PDF p. 12: 4.2. Evaluation Benchmark (132322d23e3ccb6b:p12:86:680f658231a8)": {
+      "section": "86",
+      "pdf_page": 12,
+      "printed_page": "12 of 23"
+    },
+    "87 PDF p. 12: 4.2. Evaluation Benchmark (132322d23e3ccb6b:p12:87:7b40b8100e7d)": {
+      "section": "87",
+      "pdf_page": 12,
+      "printed_page": "12 of 23"
+    },
+    "88 PDF p. 12: 4.2. Evaluation Benchmark (132322d23e3ccb6b:p12:88:9e2ce6256046)": {
+      "section": "88",
+      "pdf_page": 12,
+      "printed_page": "12 of 23"
+    },
+    "89 PDF p. 12: 4.2. Evaluation Benchmark (132322d23e3ccb6b:p12:89:aca286bc71bc)": {
+      "section": "89",
+      "pdf_page": 12,
+      "printed_page": "12 of 23"
+    },
+    "90 PDF p. 12: 4.2. Evaluation Benchmark (132322d23e3ccb6b:p12:90:37b181cf76ed)": {
+      "section": "90",
+      "pdf_page": 12,
+      "printed_page": "12 of 23"
+    },
+    "91 PDF p. 12: 4.2. Evaluation Benchmark (132322d23e3ccb6b:p12:91:84ca06b3c8a7)": {
+      "section": "91",
+      "pdf_page": 12,
+      "printed_page": "12 of 23"
+    },
+    "92 PDF p. 12: 4.2. Evaluation Benchmark (132322d23e3ccb6b:p12:92:2c2ced65bb53)": {
+      "section": "92",
+      "pdf_page": 12,
+      "printed_page": "12 of 23"
+    },
+    "93 PDF p. 12: 4.2. Evaluation Benchmark (132322d23e3ccb6b:p12:93:cce121df8fb4)": {
+      "section": "93",
+      "pdf_page": 12,
+      "printed_page": "12 of 23"
+    },
+    "94 PDF p. 12: 4.2. Evaluation Benchmark (132322d23e3ccb6b:p12:94:be27c7179a61)": {
+      "section": "94",
+      "pdf_page": 12,
+      "printed_page": "12 of 23"
+    },
+    "95 PDF p. 12: 4.2. Evaluation Benchmark (132322d23e3ccb6b:p12:95:02f5e6e36c03)": {
+      "section": "95",
+      "pdf_page": 12,
+      "printed_page": "12 of 23"
+    },
+    "96 PDF p. 12: 4.2. Evaluation Benchmark (132322d23e3ccb6b:p12:96:f0c5bf895356)": {
+      "section": "96",
+      "pdf_page": 12,
+      "printed_page": "12 of 23"
+    },
+    "97 PDF p. 12: 4.2. Evaluation Benchmark (132322d23e3ccb6b:p12:97:db59ef74f9fa)": {
+      "section": "97",
+      "pdf_page": 12,
+      "printed_page": "12 of 23"
+    },
+    "98 PDF p. 12: 4.2. Evaluation Benchmark (132322d23e3ccb6b:p12:98:b17ff352e539)": {
+      "section": "98",
+      "pdf_page": 12,
+      "printed_page": "12 of 23"
+    },
+    "99 PDF p. 12: 4.2. Evaluation Benchmark (132322d23e3ccb6b:p12:99:1c4be8d4df16)": {
+      "section": "99",
+      "pdf_page": 12,
+      "printed_page": "12 of 23"
+    },
+    "100 PDF p. 12: 4.2. Evaluation Benchmark (132322d23e3ccb6b:p12:100:ca8540b14f86)": {
+      "section": "100",
+      "pdf_page": 12,
+      "printed_page": "12 of 23"
+    },
+    "101 PDF p. 12: 4.2. Evaluation Benchmark (132322d23e3ccb6b:p12:101:2eefea69c977)": {
+      "section": "101",
+      "pdf_page": 12,
+      "printed_page": "12 of 23"
+    },
+    "102 PDF p. 12: 4.2. Evaluation Benchmark (132322d23e3ccb6b:p12:102:4ebcce65672d)": {
+      "section": "102",
+      "pdf_page": 12,
+      "printed_page": "12 of 23"
+    },
+    "103 PDF p. 13: 4.2. Evaluation Benchmark (132322d23e3ccb6b:p13:103:4e0964f444f2)": {
+      "section": "103",
+      "pdf_page": 13,
+      "printed_page": "13 of 23"
+    },
+    "104 PDF p. 13: 4.3. Experimental Results (132322d23e3ccb6b:p13:104:2624cb0d091f)": {
+      "section": "104",
+      "pdf_page": 13,
+      "printed_page": "13 of 23"
+    },
+    "105 PDF p. 13: 4.3. Experimental Results (132322d23e3ccb6b:p13:105:2da8f38d4b15)": {
+      "section": "105",
+      "pdf_page": 13,
+      "printed_page": "13 of 23"
+    },
+    "106 PDF p. 13: 4.3. Experimental Results (132322d23e3ccb6b:p13:106:e760a7c32bd2)": {
+      "section": "106",
+      "pdf_page": 13,
+      "printed_page": "13 of 23"
+    },
+    "107 PDF p. 13: 4.3. Experimental Results (132322d23e3ccb6b:p13:107:fc8db8889719)": {
+      "section": "107",
+      "pdf_page": 13,
+      "printed_page": "13 of 23"
+    },
+    "108 PDF p. 13: 4.3. Experimental Results (132322d23e3ccb6b:p13:108:b214f8213007)": {
+      "section": "108",
+      "pdf_page": 13,
+      "printed_page": "13 of 23"
+    },
+    "109 PDF p. 13: 4.3. Experimental Results (132322d23e3ccb6b:p13:109:3708401a5b0c)": {
+      "section": "109",
+      "pdf_page": 13,
+      "printed_page": "13 of 23"
+    },
+    "110 PDF p. 13: 4.3. Experimental Results (132322d23e3ccb6b:p13:110:4ad51c55b72d)": {
+      "section": "110",
+      "pdf_page": 13,
+      "printed_page": "13 of 23"
+    },
+    "111 PDF p. 13: 4.3. Experimental Results (132322d23e3ccb6b:p13:111:a103b78abb92)": {
+      "section": "111",
+      "pdf_page": 13,
+      "printed_page": "13 of 23"
+    },
+    "112 PDF p. 13: 4.3. Experimental Results (132322d23e3ccb6b:p13:112:6de2228ea276)": {
+      "section": "112",
+      "pdf_page": 13,
+      "printed_page": "13 of 23"
+    },
+    "113 PDF p. 13: 4.3. Experimental Results (132322d23e3ccb6b:p13:113:ca86ee961a85)": {
+      "section": "113",
+      "pdf_page": 13,
+      "printed_page": "13 of 23"
+    },
+    "114 PDF p. 13: 4.3. Experimental Results (132322d23e3ccb6b:p13:114:d765daa697dc)": {
+      "section": "114",
+      "pdf_page": 13,
+      "printed_page": "13 of 23"
+    },
+    "115 PDF p. 13: 4.3. Experimental Results (132322d23e3ccb6b:p13:115:8b2e2c35cb75)": {
+      "section": "115",
+      "pdf_page": 13,
+      "printed_page": "13 of 23"
+    },
+    "116 PDF p. 14: 4.3. Experimental Results (132322d23e3ccb6b:p14:116:a885a2814367)": {
+      "section": "116",
+      "pdf_page": 14,
+      "printed_page": "14 of 23"
+    },
+    "117 PDF p. 14: 4.3. Experimental Results (132322d23e3ccb6b:p14:117:c4c4a40ed65a)": {
+      "section": "117",
+      "pdf_page": 14,
+      "printed_page": "14 of 23"
+    },
+    "118 PDF p. 14: 4.3. Experimental Results (132322d23e3ccb6b:p14:118:88d69a528073)": {
+      "section": "118",
+      "pdf_page": 14,
+      "printed_page": "14 of 23"
+    },
+    "119 PDF p. 14: 4.3. Experimental Results (132322d23e3ccb6b:p14:119:d165e8ecb090)": {
+      "section": "119",
+      "pdf_page": 14,
+      "printed_page": "14 of 23"
+    },
+    "120 PDF p. 14: 4.3. Experimental Results (132322d23e3ccb6b:p14:120:e01404c15b06)": {
+      "section": "120",
+      "pdf_page": 14,
+      "printed_page": "14 of 23"
+    },
+    "121 PDF p. 14: 4.3. Experimental Results (132322d23e3ccb6b:p14:121:52e9f725f94e)": {
+      "section": "121",
+      "pdf_page": 14,
+      "printed_page": "14 of 23"
+    },
+    "122 PDF p. 14: 4.3. Experimental Results (132322d23e3ccb6b:p14:122:78670ee2bc98)": {
+      "section": "122",
+      "pdf_page": 14,
+      "printed_page": "14 of 23"
+    },
+    "123 PDF p. 14: 4.3. Experimental Results (132322d23e3ccb6b:p14:123:8c3d8cdec0e3)": {
+      "section": "123",
+      "pdf_page": 14,
+      "printed_page": "14 of 23"
+    },
+    "124 PDF p. 14: 4.3. Experimental Results (132322d23e3ccb6b:p14:124:3708401a5b0c)": {
+      "section": "124",
+      "pdf_page": 14,
+      "printed_page": "14 of 23"
+    },
+    "125 PDF p. 14: 4.3. Experimental Results (132322d23e3ccb6b:p14:125:929b91a3ce4c)": {
+      "section": "125",
+      "pdf_page": 14,
+      "printed_page": "14 of 23"
+    },
+    "126 PDF p. 14: 4.3. Experimental Results (132322d23e3ccb6b:p14:126:6f8a45eebec4)": {
+      "section": "126",
+      "pdf_page": 14,
+      "printed_page": "14 of 23"
+    },
+    "127 PDF p. 14: 4.3. Experimental Results (132322d23e3ccb6b:p14:127:5d582e43f10d)": {
+      "section": "127",
+      "pdf_page": 14,
+      "printed_page": "14 of 23"
+    },
+    "128 PDF p. 15: 4.3. Experimental Results (132322d23e3ccb6b:p15:128:fc28db30dc63)": {
+      "section": "128",
+      "pdf_page": 15,
+      "printed_page": "15 of 23"
+    },
+    "129 PDF p. 15: 4.3. Experimental Results (132322d23e3ccb6b:p15:129:2abda67ae40e)": {
+      "section": "129",
+      "pdf_page": 15,
+      "printed_page": "15 of 23"
+    },
+    "130 PDF p. 15: 4.3. Experimental Results (132322d23e3ccb6b:p15:130:aac0a398366c)": {
+      "section": "130",
+      "pdf_page": 15,
+      "printed_page": "15 of 23"
+    },
+    "131 PDF p. 15: 4.3. Experimental Results (132322d23e3ccb6b:p15:131:988e025b4523)": {
+      "section": "131",
+      "pdf_page": 15,
+      "printed_page": "15 of 23"
+    },
+    "132 PDF p. 15: 4.3. Experimental Results (132322d23e3ccb6b:p15:132:b68f2a871692)": {
+      "section": "132",
+      "pdf_page": 15,
+      "printed_page": "15 of 23"
+    },
+    "133 PDF p. 15: 4.3. Experimental Results (132322d23e3ccb6b:p15:133:a01f5acce3d1)": {
+      "section": "133",
+      "pdf_page": 15,
+      "printed_page": "15 of 23"
+    },
+    "134 PDF p. 15: 4.3. Experimental Results (132322d23e3ccb6b:p15:134:ae15cb91950f)": {
+      "section": "134",
+      "pdf_page": 15,
+      "printed_page": "15 of 23"
+    },
+    "135 PDF p. 15: 4.3. Experimental Results (132322d23e3ccb6b:p15:135:c5c6a280ed16)": {
+      "section": "135",
+      "pdf_page": 15,
+      "printed_page": "15 of 23"
+    },
+    "136 PDF p. 15: 4.3. Experimental Results (132322d23e3ccb6b:p15:136:84f6567152bf)": {
+      "section": "136",
+      "pdf_page": 15,
+      "printed_page": "15 of 23"
+    },
+    "137 PDF p. 16: 4.3. Experimental Results (132322d23e3ccb6b:p16:137:bb2c57664a3e)": {
+      "section": "137",
+      "pdf_page": 16,
+      "printed_page": "16 of 23"
+    },
+    "138 PDF p. 16: 4.3. Experimental Results (132322d23e3ccb6b:p16:138:62d64ba1d85d)": {
+      "section": "138",
+      "pdf_page": 16,
+      "printed_page": "16 of 23"
+    },
+    "139 PDF p. 16: 4.3. Experimental Results (132322d23e3ccb6b:p16:139:fd4b818ef37c)": {
+      "section": "139",
+      "pdf_page": 16,
+      "printed_page": "16 of 23"
+    },
+    "140 PDF p. 16: 4.3. Experimental Results (132322d23e3ccb6b:p16:140:5b708414657c)": {
+      "section": "140",
+      "pdf_page": 16,
+      "printed_page": "16 of 23"
+    },
+    "141 PDF p. 16: 4.3. Experimental Results (132322d23e3ccb6b:p16:141:6b0e0a220522)": {
+      "section": "141",
+      "pdf_page": 16,
+      "printed_page": "16 of 23"
+    },
+    "142 PDF p. 16: 4.3. Experimental Results (132322d23e3ccb6b:p16:142:1e2089d0fca7)": {
+      "section": "142",
+      "pdf_page": 16,
+      "printed_page": "16 of 23"
+    },
+    "143 PDF p. 16: 4.3. Experimental Results (132322d23e3ccb6b:p16:143:12f22c04b08f)": {
+      "section": "143",
+      "pdf_page": 16,
+      "printed_page": "16 of 23"
+    },
+    "144 PDF p. 16: 4.3. Experimental Results (132322d23e3ccb6b:p16:144:091b664bdcf6)": {
+      "section": "144",
+      "pdf_page": 16,
+      "printed_page": "16 of 23"
+    },
+    "145 PDF p. 16: 4.3. Experimental Results (132322d23e3ccb6b:p16:145:49c0d7900213)": {
+      "section": "145",
+      "pdf_page": 16,
+      "printed_page": "16 of 23"
+    },
+    "146 PDF p. 16: 4.3. Experimental Results (132322d23e3ccb6b:p16:146:3d53ffa05c8f)": {
+      "section": "146",
+      "pdf_page": 16,
+      "printed_page": "16 of 23"
+    },
+    "147 PDF p. 16: 4.3. Experimental Results (132322d23e3ccb6b:p16:147:3708401a5b0c)": {
+      "section": "147",
+      "pdf_page": 16,
+      "printed_page": "16 of 23"
+    },
+    "148 PDF p. 16: 4.3. Experimental Results (132322d23e3ccb6b:p16:148:c318ed0f72ab)": {
+      "section": "148",
+      "pdf_page": 16,
+      "printed_page": "16 of 23"
+    },
+    "149 PDF p. 16: 4.3. Experimental Results (132322d23e3ccb6b:p16:149:618b67099e97)": {
+      "section": "149",
+      "pdf_page": 16,
+      "printed_page": "16 of 23"
+    },
+    "150 PDF p. 16: 4.3. Experimental Results (132322d23e3ccb6b:p16:150:ef9e1b897857)": {
+      "section": "150",
+      "pdf_page": 16,
+      "printed_page": "16 of 23"
+    },
+    "151 PDF p. 16: 4.3. Experimental Results (132322d23e3ccb6b:p16:151:f5a1e01e12d7)": {
+      "section": "151",
+      "pdf_page": 16,
+      "printed_page": "16 of 23"
+    },
+    "152 PDF p. 16: 4.3. Experimental Results (132322d23e3ccb6b:p16:152:a6213035ab5d)": {
+      "section": "152",
+      "pdf_page": 16,
+      "printed_page": "16 of 23"
+    },
+    "153 PDF p. 16: 4.3. Experimental Results (132322d23e3ccb6b:p16:153:6de2228ea276)": {
+      "section": "153",
+      "pdf_page": 16,
+      "printed_page": "16 of 23"
+    },
+    "154 PDF p. 16: 4.3. Experimental Results (132322d23e3ccb6b:p16:154:7e4a9e1bf906)": {
+      "section": "154",
+      "pdf_page": 16,
+      "printed_page": "16 of 23"
+    },
+    "155 PDF p. 16: 4.3. Experimental Results (132322d23e3ccb6b:p16:155:ad8052581c00)": {
+      "section": "155",
+      "pdf_page": 16,
+      "printed_page": "16 of 23"
+    },
+    "156 PDF p. 16: 4.3. Experimental Results (132322d23e3ccb6b:p16:156:e64bfc3bda20)": {
+      "section": "156",
+      "pdf_page": 16,
+      "printed_page": "16 of 23"
+    },
+    "157 PDF p. 16: 4.3. Experimental Results (132322d23e3ccb6b:p16:157:7bc587df9e92)": {
+      "section": "157",
+      "pdf_page": 16,
+      "printed_page": "16 of 23"
+    },
+    "158 PDF p. 16: 4.3. Experimental Results (132322d23e3ccb6b:p16:158:914452c1d654)": {
+      "section": "158",
+      "pdf_page": 16,
+      "printed_page": "16 of 23"
+    },
+    "159 PDF p. 16: 4.3. Experimental Results (132322d23e3ccb6b:p16:159:59b30e50a99a)": {
+      "section": "159",
+      "pdf_page": 16,
+      "printed_page": "16 of 23"
+    },
+    "160 PDF p. 16: 4.3. Experimental Results (132322d23e3ccb6b:p16:160:5b2a17344cb1)": {
+      "section": "160",
+      "pdf_page": 16,
+      "printed_page": "16 of 23"
+    },
+    "161 PDF p. 16: 4.3. Experimental Results (132322d23e3ccb6b:p16:161:e444448b78fd)": {
+      "section": "161",
+      "pdf_page": 16,
+      "printed_page": "16 of 23"
+    },
+    "162 PDF p. 16: 4.3. Experimental Results (132322d23e3ccb6b:p16:162:3f6b77761ef2)": {
+      "section": "162",
+      "pdf_page": 16,
+      "printed_page": "16 of 23"
+    },
+    "163 PDF p. 16: 4.3. Experimental Results (132322d23e3ccb6b:p16:163:e4bda67b34b2)": {
+      "section": "163",
+      "pdf_page": 16,
+      "printed_page": "16 of 23"
+    },
+    "164 PDF p. 17: 4.3. Experimental Results (132322d23e3ccb6b:p17:164:5b402483da43)": {
+      "section": "164",
+      "pdf_page": 17,
+      "printed_page": "17 of 23"
+    },
+    "165 PDF p. 17: 4.3. Experimental Results (132322d23e3ccb6b:p17:165:3152d3deea75)": {
+      "section": "165",
+      "pdf_page": 17,
+      "printed_page": "17 of 23"
+    },
+    "166 PDF p. 17: 5. Conclusions (132322d23e3ccb6b:p17:166:edc316457f06)": {
+      "section": "166",
+      "pdf_page": 17,
+      "printed_page": "17 of 23"
+    },
+    "167 PDF p. 17: 5. Conclusions (132322d23e3ccb6b:p17:167:8cf78f209f9a)": {
+      "section": "167",
+      "pdf_page": 17,
+      "printed_page": "17 of 23"
+    },
+    "168 PDF p. 18: 5. Conclusions (132322d23e3ccb6b:p18:168:f2c05a146fac)": {
+      "section": "168",
+      "pdf_page": 18,
+      "printed_page": "18 of 23"
+    },
+    "169 PDF p. 18: 5. Conclusions (132322d23e3ccb6b:p18:169:fe9ce2ec12ba)": {
+      "section": "169",
+      "pdf_page": 18,
+      "printed_page": "18 of 23"
+    },
+    "170 PDF p. 18: 5. Conclusions (132322d23e3ccb6b:p18:170:dc9a57b1b251)": {
+      "section": "170",
+      "pdf_page": 18,
+      "printed_page": "18 of 23"
+    },
+    "171 PDF p. 18: 5. Conclusions (132322d23e3ccb6b:p18:171:6d5630afbb7d)": {
+      "section": "171",
+      "pdf_page": 18,
+      "printed_page": "18 of 23"
+    },
+    "172 PDF p. 19: 5. Conclusions (132322d23e3ccb6b:p19:172:71f1b4dec943)": {
+      "section": "172",
+      "pdf_page": 19,
+      "printed_page": "19 of 23"
+    },
+    "173 PDF p. 20: 5. Conclusions (132322d23e3ccb6b:p20:173:5ac2cf373513)": {
+      "section": "173",
+      "pdf_page": 20,
+      "printed_page": "20 of 23"
+    },
+    "174 PDF p. 21: 5. Conclusions (132322d23e3ccb6b:p21:174:9b13ebc58dff)": {
+      "section": "174",
+      "pdf_page": 21,
+      "printed_page": "21 of 23"
+    }
+  },
+  "bibliography": {
+    "doi": "10.3390/electronics14163284",
+    "source_id": "sha256:132322d23e3ccb6b72bb2d84f620cd733575c659fd84c2545eff8a8acc43a56a",
+    "title": "IHGR-RAG: An Enhanced Retrieval-Augmented Generation Framework for Accurate and Interpretable Power Equipment Condition Assessment",
+    "authors": [
+      "Zhenhao Ye",
+      "Donglian Qi",
+      "Hanlin Liu",
+      "Siqi Zhang"
+    ],
+    "year": 2025,
+    "publisher": "MDPI",
+    "venue": "Electronics",
+    "license": "CC-BY-4.0",
+    "registry_endpoint": "",
+    "verified_at": "2026-12-22T07:22:15.114585+00:00",
+    "acceptance_policy": "local_research",
+    "verification_scope": "Audit core metadata matched to local PDF; license and registry not evaluated"
+  },
+  "modification_notice": "Front matter, reference section and trailing matter, repeated margins and extraction noise removed; whitespace/Unicode normalized; page-bounded chunks. Not technical approval.",
+  "content_type": "local_research_source_text"
+}

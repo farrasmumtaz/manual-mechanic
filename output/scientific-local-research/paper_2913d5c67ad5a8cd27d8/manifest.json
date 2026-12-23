@@ -1,0 +1,1246 @@
+{
+  "slug": "paper_2913d5c67ad5a8cd27d8",
+  "title": "Explainable Multimodal Data Fusion for Fault Diagnosis in Rotating Machinery Using Sensor and Vision Data---A Systematic Literature Review",
+  "scope": "general",
+  "manufacturer": "Not applicable: scientific research, not manufacturer documentation",
+  "publisher": "MDPI",
+  "source_host": "doi.org (resolver; original download host not established)",
+  "document_number": "10.3390/machines14121509",
+  "revision": "Not stated: source identified by DOI or SHA-256",
+  "url": "https://doi.org/10.3390/machines14121509",
+  "source_sha256": "83346c8bbdb2a267690b1e282c207eab5db98005355db088e51eb997261d1d97",
+  "rights_status": "local_research_unverified",
+  "applicability": [],
+  "bibliography": {
+    "doi": "10.3390/machines14121509",
+    "source_id": "sha256:83346c8bbdb2a267690b1e282c207eab5db98005355db088e51eb997261d1d97",
+    "title": "Explainable Multimodal Data Fusion for Fault Diagnosis in Rotating Machinery Using Sensor and Vision Data---A Systematic Literature Review",
+    "authors": [
+      "Chetan Bhusare",
+      "Sameer Sayyad"
+    ],
+    "year": 2026,
+    "publisher": "MDPI",
+    "venue": "Machines",
+    "license": "CC-BY-version-unspecified",
+    "registry_endpoint": "",
+    "verified_at": "2026-12-22T07:21:06.077270+00:00",
+    "acceptance_policy": "local_research",
+    "verification_scope": "Audit core metadata matched to local PDF; license and registry not evaluated"
+  },
+  "content_type": "local_research_source_text",
+  "modification_notice": "Front matter, reference section and trailing matter, repeated margins and extraction noise removed; whitespace/Unicode normalized; page-bounded chunks. Not technical approval.",
+  "sections": [
+    {
+      "section": "1",
+      "heading": "PDF p. 1: Abstract (83346c8bbdb2a267:p1:1:caa125381df2)",
+      "pdf_page": 1,
+      "printed_page": "not detected; PDF p. 1",
+      "summary": "Abstract Rolling-element bearings are critical components of industrial rotating machinery, where degradation can lead to unexpected failures, unplanned downtime, and increased mainte- nance costs. Conventional diagnostic approaches based on individual sensing modalities, including contact-based sensors and vision systems, have limitations in accessibility, instal- lation, and comprehensive fault characterization. This systematic literature review (SLR) critically examines explainable data-driven fault diagnosis, with an emphasis on sensor– vision fusion and complementary sensor-only, vision-only, and multi-sensor approaches. Following the PRISMA 2020 guidelines, 133 studies published within the defined review period were included in the qualitative synthesis. The review covers vibration, acoustic emission, motor current, temperature, RGB imaging, and infrared thermography, as well as high-speed and event-based vision. It also examines intermediate, late, and hybrid fusion strategies, temporal modelling, and explainable artificial intelligence techniques, including SHAP , LIME, Grad-CAM, and attention mechanisms. The review distinguishes sensor– vision fusion from conventional multi-sensor and unimodal approaches and identifies limited synchronized multimodal benchmark datasets, insufficient validation of explana- tions, domain shift, varying operating conditions, and edge-deployment constraints as key"
+    },
+    {
+      "section": "2",
+      "heading": "PDF p. 1: Abstract (83346c8bbdb2a267:p1:2:702bdf051b80)",
+      "pdf_page": 1,
+      "printed_page": "not detected; PDF p. 1",
+      "summary": "research challenges. An Explainable Multimodal Fusion Network (X-MFN) is conceptual- ized as a potential sensor–vision diagnostic architecture without experimental validation. Review also highlights research priorities in synchronized multimodal data acquisition, cross-condition generalization, and explanation fidelity. Keywords: multimodal data fusion; explainable artificial intelligence; fault diagnosis; bearing; rotating machinery; computer vision; sensor fusion; predictive maintenance; Industry 4.0; time-series analysis"
+    },
+    {
+      "section": "3",
+      "heading": "PDF p. 1: 1. Introduction (83346c8bbdb2a267:p1:3:2b31de63db99)",
+      "pdf_page": 1,
+      "printed_page": "not detected; PDF p. 1",
+      "summary": "1. Introduction Machines such as motors, gearboxes, pumps, compressors, and turbines are a key element of power generation, aviation, and manufacturing processes, requiring regular rotation. Bearing degradation can often be an indicator of gear degradation and/or other machine issues and is one of the most common failure modes in the rolling element bearings which are in place to support the rotating shafts of these machines. Undetected defects may propagate and result in large-scale consequences. Safety is the foremost concern. Machines 2026, 14, 1509 https://doi.org/10.3390/machines14121509"
+    },
+    {
+      "section": "4",
+      "heading": "PDF p. 2: 1. Introduction (83346c8bbdb2a267:p2:4:7caf1c20df45)",
+      "pdf_page": 2,
+      "printed_page": "2 of 38",
+      "summary": "When a rotating component, like a seized bearing or broken rotor section, fails, it can throw debris or free up stored energy and pose a hazard to nearby employees. Production is also interrupted by equipment failure, which results in lost cycles, and idle time and delays in delivery, and whose impact goes beyond the outage itself [1]. Undetected faults also have an impact on product quality and maintenance cost. The onset of vibration and misalignment due to a worn bearing can greatly affect machining accuracy and stability, and the cost of repair increases rapidly when a simple problem is allowed to escalate into a secondary problem. The basis of vibration-based bearing diagnostics is characteristic bearing defect signatures [2]. Uncorrected faults tend to get worse with time and increase the repair or replacement costs, while timely intervention helps in increasing the life of the machine and also minimizes the maintenance cost. A machine failure in an interconnected production line can also result in failures at other machines in the line. Manual inspection is slower and less reliable as machines get more complex. Therefore, it is important to have effective fault detection and diagnosis for the performance, reliability, and safety of rotating machinery. An ideal system will have the following capabilities: • Condition monitoring: Continuous measurement and collection of vibration, tempera-"
+    },
+    {
+      "section": "5",
+      "heading": "PDF p. 2: 1. Introduction (83346c8bbdb2a267:p2:5:7b410198e1e9)",
+      "pdf_page": 2,
+      "printed_page": "2 of 38",
+      "summary": "ture, motor-current, and acoustic signals from on-board or external sensors with signal processing to detect normal or abnormal operating conditions [3]. • Fault diagnosis: Algorithms or models which detect the type, location, and severity of a fault. Artificial intelligence (AI) can learn from the previously labeled faults and, hence, can assist in the intelligent fault diagnosis [4]. • Predictive maintenance: Making use of diagnostic and prognostic information to predict failure before it actually occurs, which means that maintenance is planned based on the actual machine’s condition rather than on a fixed time; thereby, the equipment can be used longer and downtime can be reduced [5]. In recent years, fault diagnosis techniques have greatly improved, and there is a need for a systematic and sound approach to integrating these developments. Accordingly, this study adopts established systematic literature review (SLR) guidelines to ensure a structured, rigorous, and transparent review process [6,7]. Despite recent progress, important gaps remain in the reliability of deep-learning diagnosis, the integration of heterogeneous sensor and visual data, and deployment under industrial constraints. This review critically examines explainable fault diagnosis of bearing- supported rotating machinery, distinguishes direct sensor–vision evidence from supporting single-modality and multi-sensor studies, and identifies directions for future research."
+    },
+    {
+      "section": "6",
+      "heading": "PDF p. 2: 1.1. Scope and Terminology (83346c8bbdb2a267:p2:6:711724547b61)",
+      "pdf_page": 2,
+      "printed_page": "2 of 38",
+      "summary": "1.1. Scope and Terminology (a) Scope. This review focuses on fault diagnosis of rotating machinery in which rolling- element bearings are the primary component of interest. Gearboxes, induction motors, pumps, and turbines are included only where the diagnosis targets bearings or bearing- supported rotor faults (for example, unbalance, misalignment, and looseness), or where the study offers methodological insight that transfers directly to bearing diagno- sis, such as multimodal fusion or explainable AI. Boilers, pipelines, chemical processes, industrial robots, electrical power systems, and general industrial automation are out- side the scope; where such work is cited, it is cited only as general methodological background and is identified as such. (b) Terminology: The following terms are used consistently throughout the paper. • Condition monitoring is the continuous or periodic acquisition and trending of machine health indicators. • Fault detection is the decision that a deviation from normal behavior has occurred."
+    },
+    {
+      "section": "7",
+      "heading": "PDF p. 3: 1.1. Scope and Terminology (83346c8bbdb2a267:p3:7:8c7bd841a7eb)",
+      "pdf_page": 3,
+      "printed_page": "3 of 38",
+      "summary": "• Fault diagnosis is the identification of the fault type, location, and severity; it includes fault isolation, that is, distinguishing the faulty component from other possible causes. Fault Detection and Isolation (FDI) is used only when referring to the classical model-based and signal-based literature that adopts this label. • Predictive maintenance is the scheduling of maintenance actions from diagnostic and prognostic information. • Explainability is the ability to give human-understandable reasons for a model decision, whereas interpretability refers to models whose internal mechanism is understandable by design. • Multimodal fusion refers to combining at least two heterogeneous data types, preferably sensor signals (vibration, acoustic, and motor current) with vision data (RGB, infrared, or high-speed video); where the evidence on sensor–vision fusion is limited, closely related multi-sensor fusion studies are discussed and identified as such."
+    },
+    {
+      "section": "8",
+      "heading": "PDF p. 3: 1.2. Potential Developments in FDI (83346c8bbdb2a267:p3:8:9deb5b0f60eb)",
+      "pdf_page": 3,
+      "printed_page": "3 of 38",
+      "summary": "1.2. Potential Developments in FDI Fault diagnosis for rotating machinery is evolving rapidly through advances in artificial intelligence, data analytics, and sensing. Likely developments include the following: • Deep learning can learn highly non-linear relationships from raw or minimally pro- cessed data, but its reliability under changing speeds, loads, and machines still has to be demonstrated outside the laboratory. • Processing sensor data in real time at the network edge allows for rapid fault detection and timely decision-making, reducing response delays. • As diagnostic systems become connected across plants and platforms, cybersecurity mechanisms are needed to protect critical infrastructure from cyber threats. In increasingly automated plants, reliable fault diagnosis is no longer optional; it underpins operator safety, machine reliability, productivity, and cost control."
+    },
+    {
+      "section": "9",
+      "heading": "PDF p. 3: 1.3. The History of FDI (83346c8bbdb2a267:p3:9:1ae1c4bce08a)",
+      "pdf_page": 3,
+      "printed_page": "3 of 38",
+      "summary": "1.3. The History of FDI The development of fault diagnosis for rotating machinery has been a continuous effort to improve reliability and performance. Early practice relied on manual inspection, in which experienced technicians recognized visual and acoustic symptoms of a problem. This was effective but subjective, and it rarely revealed faults at an early stage [8]. With the introduction of sensors in the mid-twentieth century, diagnosis became more objective and quantitative. Early sensor-based systems monitored simple quantities, such as vibra- tion, temperature, and pressure, and used fixed thresholds to raise an alarm when a limit was exceeded. As sensing and computing improved, signal-processing algorithms were developed to extract features that are not visible in the raw signals, such as characteristic bearing defect frequencies in vibration spectra. These features gave a better indication of the internal state of the machine and enabled more selective fault identification [9]. Machine learning (ML) matured in the late twentieth century and offered a data-driven alternative: classifiers trained on historical data can learn complex relationships among features and support earlier detection and more accurate diagnosis. Deep learning has enabled analysis of vibration, acoustic, and image data. However, fusion level, temporal modeling, learning strategy, network architecture, and explainability"
+    },
+    {
+      "section": "10",
+      "heading": "PDF p. 3: 1.3. The History of FDI (83346c8bbdb2a267:p3:10:96627a150fce)",
+      "pdf_page": 3,
+      "printed_page": "3 of 38",
+      "summary": "are distinct methodological dimensions. Figure 1 presents a taxonomy that separates these"
+    },
+    {
+      "section": "11",
+      "heading": "PDF p. 3: 1.3. The History of FDI (83346c8bbdb2a267:p3:11:0c46b2e9c3b7)",
+      "pdf_page": 3,
+      "printed_page": "3 of 38",
+      "summary": "dimensions rather than placing them in a single hierarchy."
+    },
+    {
+      "section": "12",
+      "heading": "PDF p. 4: 1.3. The History of FDI (83346c8bbdb2a267:p4:12:1a561867ba85)",
+      "pdf_page": 4,
+      "printed_page": "4 of 38",
+      "summary": "Figure 1. Taxonomy of explainable multimodal fault diagnosis."
+    },
+    {
+      "section": "13",
+      "heading": "PDF p. 4: 1.3. The History of FDI (83346c8bbdb2a267:p4:13:6eba7015b4bd)",
+      "pdf_page": 4,
+      "printed_page": "4 of 38",
+      "summary": "Fault diagnosis has progressed from manual inspection to AI-enabled models that can detect faults earlier and more accurately than was previously possible. Whether these gains survive realistic operating conditions, and whether the resulting decisions can be explained to maintenance engineers are the questions that this review examines."
+    },
+    {
+      "section": "14",
+      "heading": "PDF p. 4: 1.4. Problem Statement (83346c8bbdb2a267:p4:14:1ae20afabf9f)",
+      "pdf_page": 4,
+      "printed_page": "4 of 38",
+      "summary": "1.4. Problem Statement Rotating machines are central to power production, aviation, and manufacturing. Me- chanical loads on bearings, gears, pumps, and turbines cause defects such as surface cracks, spalling, erosion, corrosion, and misalignment. Reactive and time-based maintenance either causes excess downtime or lets degradation go unnoticed. Single-modality methods also have limitations: vibration sensors typically require physical contact or proximity and are hard to install in hazardous or high-speed settings, whereas vision alone provides limited information on internal dynamics. The central problem is the absence of robust, explainable, and scalable diagnosis meth- ods that integrate heterogeneous sensor and vision data and give maintenance engineers insights that they can understand and verify. Although multimodal and deep-learning methods have recently achieved strong results on benchmark data, systematic understand- ing of how they integrate modalities, how reliable their explanations are, and how they perform under real operating conditions remains fragmented."
+    },
+    {
+      "section": "15",
+      "heading": "PDF p. 4: 1.5. Review Methodology (83346c8bbdb2a267:p4:15:b6766ce22f72)",
+      "pdf_page": 4,
+      "printed_page": "4 of 38",
+      "summary": "1.5. Review Methodology This review follows the PRISMA 2020 [10] guidelines to ensure transparency and reproducibility. A completed PRISMA 2020 checklist is available in the Supplementary Materials. This section reports the research questions, information sources, search strategy, eligibility criteria, screening and quality-assessment procedures, and the synthesis approach."
+    },
+    {
+      "section": "16",
+      "heading": "PDF p. 5: 1.5. Review Methodology (83346c8bbdb2a267:p5:16:b13ed6e310f6)",
+      "pdf_page": 5,
+      "printed_page": "5 of 38",
+      "summary": "Figure 2 shows the study-selection flow, from database records to the studies included in"
+    },
+    {
+      "section": "17",
+      "heading": "PDF p. 5: 1.5. Review Methodology (83346c8bbdb2a267:p5:17:98e1aaae3b5a)",
+      "pdf_page": 5,
+      "printed_page": "5 of 38",
+      "summary": "the synthesis."
+    },
+    {
+      "section": "18",
+      "heading": "PDF p. 5: 1.5. Review Methodology (83346c8bbdb2a267:p5:18:ee0d05b420a4)",
+      "pdf_page": 5,
+      "printed_page": "5 of 38",
+      "summary": "Figure 2. Study selection in the systematic review using PRISMA 2020."
+    },
+    {
+      "section": "19",
+      "heading": "PDF p. 5: 1.5. Review Methodology (83346c8bbdb2a267:p5:19:4e5b9b58c548)",
+      "pdf_page": 5,
+      "printed_page": "5 of 38",
+      "summary": "Research questions: This review addresses five questions. • RQ1: Which sensor and vision modalities are used for bearing and rotating-machinery diagnosis, and how are they combined? • RQ2: How do early, intermediate, late, hybrid, and temporal fusion strategies compare under practical criteria such as synchronization, computational cost, missing-modality handling, noise robustness, interpretability, and edge suitability? • RQ3: Which XAI methods are applied, and how reliable and useful are their explanations? • RQ4: Which datasets support multimodal and cross-domain evaluation, and what are their limitations? • RQ5: Which barriers prevent reliable deployment outside the laboratory? Information sources and search strategy. The literature search was conducted using SpringerLink, Web of Science, and IEEE Xplore. This review adopted a predefined Boolean search strategy combining terms related to rotating machinery, bearing fault diagnosis, ma- chine learning, deep learning, and explainable artificial intelligence. The original database search timestamps were not retained; therefore, the exact dates of individual database searches could not be independently verified. This limitation is acknowledged to maintain transparency and reproducibility of the review methodology. Search group A (machine):"
+    },
+    {
+      "section": "20",
+      "heading": "PDF p. 6: 1.5. Review Methodology (83346c8bbdb2a267:p6:20:7dd755f93349)",
+      "pdf_page": 6,
+      "printed_page": "6 of 38",
+      "summary": "(“bearing” OR “rotating machinery” OR “rotating machine”); Group B (diagnosis): (“fault diagnosis” OR “fault detection” OR “condition monitoring”); Group C (data/fusion): (“multimodal” OR “multi-sensor” OR “sensor fusion” OR “data fusion” OR “vision” OR “thermal imaging” OR “infrared”); and Group D (explainability): (“explainable” OR “inter- pretable” OR “XAI” OR “SHAP” OR “Grad-CAM” OR “attention”). The combined query is A AND B AND C AND D. Eligibility criteria: Studies were included if they (i) were peer-reviewed journal articles or full conference papers written in English; (ii) were published between 2015 and 2026; (iii) addressed fault detection or diagnosis of bearings or bearing-supported rotating ma- chinery; and (iv) applied machine-learning or deep-learning methods to vibration, acoustic, current, thermal, or visual data, or reported on multimodal fusion or explainability for such data. Studies were excluded if they (i) addressed non-rotating equipment such as pipelines, boilers, robots, or electrical networks; (ii) were simulation-only without experimental val- idation; (iii) were editorials, theses, or non-peer-reviewed preprints; or (iv) lacked the methodological detail needed for assessment. Quality assessment: Each included study was intended to be appraised against six criteria: (1) clarity of the fault scenario and dataset description; (2) separation of training and test data and control of segment-level leakage; (3) reporting of operating conditions;"
+    },
+    {
+      "section": "21",
+      "heading": "PDF p. 6: 1.5. Review Methodology (83346c8bbdb2a267:p6:21:2bcb86db0c64)",
+      "pdf_page": 6,
+      "printed_page": "6 of 38",
+      "summary": "(4) reporting of more than one diagnostic metric; (5) evaluation beyond a single dataset or operating condition; and (6) for XAI studies, validation of the explanation. Six methodolog- ical quality criteria were identified to guide the critical appraisal of the included studies. However, study-level appraisal scores were not available in the retained review records. Therefore, quantitative quality-assessment results and quality-based study rankings are not reported. This limitation should be considered when interpreting the methodological strength of the reviewed evidence. Data extraction and synthesis: The extraction fields include modalities, dataset, fault types, operating conditions, method, fusion level, evaluation metrics, XAI method, de- ployment setting, and limitations. The synthesis distinguishes four input configurations: sensor–vision fusion, multi-sensor fusion without vision, sensor-only diagnosis, and vision- only diagnosis. Multiple sensor channels do not, by themselves, constitute sensor–vision fusion. Studies that discuss fusion conceptually without experimentally combining the modalities are not counted as implemented sensor–vision studies. Because datasets, fault definitions, operating conditions, and validation protocols differ, no pooled effect size is calculated. Numerical results are retained only as study-specific observations with their dataset and protocol context."
+    },
+    {
+      "section": "22",
+      "heading": "PDF p. 6: 1.5. Review Methodology (83346c8bbdb2a267:p6:22:b4069e03f4da)",
+      "pdf_page": 6,
+      "printed_page": "6 of 38",
+      "summary": "Registration and protocol: This systematic literature review was not registered in any public registry, such as PROSPERO or the Open Science Framework (OSF), before data extraction commenced (therefore, no registration number or registration date is available)."
+    },
+    {
+      "section": "23",
+      "heading": "PDF p. 6: 1.5. Review Methodology (83346c8bbdb2a267:p6:23:054e174f34b1)",
+      "pdf_page": 6,
+      "printed_page": "6 of 38",
+      "summary": "The identification phase searched SpringerLink (n = 356 records), Web of Science"
+    },
+    {
+      "section": "24",
+      "heading": "PDF p. 6: 1.5. Review Methodology (83346c8bbdb2a267:p6:24:178a3e7a8d24)",
+      "pdf_page": 6,
+      "printed_page": "6 of 38",
+      "summary": "(n = 473), and IEEE Xplore (n = 584), yielding 1413 records. After 328 duplicates were"
+    },
+    {
+      "section": "25",
+      "heading": "PDF p. 6: 1.5. Review Methodology (83346c8bbdb2a267:p6:25:707b4613ae6f)",
+      "pdf_page": 6,
+      "printed_page": "6 of 38",
+      "summary": "removed, 1085 records were screened. Two authors independently screened titles and"
+    },
+    {
+      "section": "26",
+      "heading": "PDF p. 6: 1.5. Review Methodology (83346c8bbdb2a267:p6:26:14314ff2706f)",
+      "pdf_page": 6,
+      "printed_page": "6 of 38",
+      "summary": "abstracts (reported Cohen’s kappa = 0.82) and excluded 715 records, leaving 370 full-text"
+    },
+    {
+      "section": "27",
+      "heading": "PDF p. 6: 1.5. Review Methodology (83346c8bbdb2a267:p6:27:e43655123085)",
+      "pdf_page": 6,
+      "printed_page": "6 of 38",
+      "summary": "reports for assessment. Of the 370 full-text reports, 237 were excluded: 110 because they did not address ML/DL-based diagnosis, and 127 because they were classified as non-English or not peer reviewed. The remaining 133 studies were included in the narrative synthesis."
+    },
+    {
+      "section": "28",
+      "heading": "PDF p. 6: 1.5. Review Methodology (83346c8bbdb2a267:p6:28:7567f2f0ff9b)",
+      "pdf_page": 6,
+      "printed_page": "6 of 38",
+      "summary": "The arithmetic is internally consistent (1085 − 715 = 370; 370 − 237 = 133). The original"
+    },
+    {
+      "section": "29",
+      "heading": "PDF p. 6: 1.5. Review Methodology (83346c8bbdb2a267:p6:29:b723d93c85c3)",
+      "pdf_page": 6,
+      "printed_page": "6 of 38",
+      "summary": "screening record combines non-English and non-peer-reviewed exclusions into one group; the two reasons cannot be disaggregated from the manuscript alone. The timing of these exclusions must be checked against the screening log because language and publication-type eligibility may be assessed before or during full-text screening depending on when the"
+    },
+    {
+      "section": "30",
+      "heading": "PDF p. 7: 1.5. Review Methodology (83346c8bbdb2a267:p7:30:0ac41fb17f52)",
+      "pdf_page": 7,
+      "printed_page": "7 of 38",
+      "summary": "information was available. Earlier foundational works cited for background are not counted among the 133 included studies."
+    },
+    {
+      "section": "31",
+      "heading": "PDF p. 7: 1.6. Keyword Co-Occurrence Analysis (83346c8bbdb2a267:p7:31:ecd40a454e05)",
+      "pdf_page": 7,
+      "printed_page": "7 of 38",
+      "summary": "1.6. Keyword Co-Occurrence Analysis"
+    },
+    {
+      "section": "32",
+      "heading": "PDF p. 7: 1.6. Keyword Co-Occurrence Analysis (83346c8bbdb2a267:p7:32:1464d79a7dbf)",
+      "pdf_page": 7,
+      "printed_page": "7 of 38",
+      "summary": "Figure 3 presents a keyword co-occurrence network generated from the 133 included"
+    },
+    {
+      "section": "33",
+      "heading": "PDF p. 7: 1.6. Keyword Co-Occurrence Analysis (83346c8bbdb2a267:p7:33:c76f4610bbb8)",
+      "pdf_page": 7,
+      "printed_page": "7 of 38",
+      "summary": "studies. The most prominent terms in the supplied map concern fault detection, vibra- tion analysis, artificial intelligence, machine learning, convolutional neural networks, and predictive maintenance. These clusters indicate that sensor-based signal analysis and deep- learning diagnosis dominate the reviewed corpus. Explainable AI appears as a related but less central theme. The map should therefore not be interpreted as evidence that sensor– vision fusion is widely adopted. Instead, its main contribution is to show the difference between the established vibration/signal-analysis literature and the comparatively emerging focus on explainability and heterogeneous sensing. The bibliometric analysis is descriptive: cluster proximity and co-occurrence indicate thematic relationships, not causal influence or model performance."
+    },
+    {
+      "section": "34",
+      "heading": "PDF p. 7: 1.6. Keyword Co-Occurrence Analysis (83346c8bbdb2a267:p7:34:7771bdfcadb7)",
+      "pdf_page": 7,
+      "printed_page": "7 of 38",
+      "summary": "Figure 3. Keyword co-occurrence network for the included studies (generated using VOSviewer 1.6.21)."
+    },
+    {
+      "section": "35",
+      "heading": "PDF p. 7: 1.7. Contributions (83346c8bbdb2a267:p7:35:db66805ed7d9)",
+      "pdf_page": 7,
+      "printed_page": "7 of 38",
+      "summary": "1.7. Contributions This review contributes to the literature on explainable multimodal fault diagnosis of bearings and rotating machinery in the following ways: • It provides a scope-focused synthesis of sensor, vision, sensor–vision, and supporting unimodal approaches used in bearing and rotating-machinery diagnosis, organized through the revised taxonomy. • It provides a qualitative, deployment-oriented comparison of early, intermediate, late, hybrid, and temporal fusion using synchronization, computational cost, missing- modality handling, noise robustness, interpretability, and edge suitability; these ratings are explicitly conceptual rather than experimental benchmarks. • It critically assesses XAI in fault diagnosis, covering explanation faithfulness, stability, physics-based validation, and usefulness for root-cause analysis, together with an"
+    },
+    {
+      "section": "36",
+      "heading": "PDF p. 8: 1.7. Contributions (83346c8bbdb2a267:p8:36:34cbc8ff292a)",
+      "pdf_page": 8,
+      "printed_page": "8 of 38",
+      "summary": "analysis of deployment barriers: domain shift, variable speed and load, sensor noise, class imbalance, scarce industrial datasets, synchronization, and missing modalities. • It reviews the main bearing and rotating-machinery datasets, their modalities, their and limitations, and proposes X-MFN as a conceptual explainable sensor–vision pipeline that requires future experimental validation."
+    },
+    {
+      "section": "37",
+      "heading": "PDF p. 8: 1.8. Paper Organization (83346c8bbdb2a267:p8:37:8bd015b44be3)",
+      "pdf_page": 8,
+      "printed_page": "8 of 38",
+      "summary": "1.8. Paper Organization"
+    },
+    {
+      "section": "38",
+      "heading": "PDF p. 8: 1.8. Paper Organization (83346c8bbdb2a267:p8:38:64c39910ea7a)",
+      "pdf_page": 8,
+      "printed_page": "8 of 38",
+      "summary": "This paper is organized as shown in Figure 4. Section 2 reviews classical fault detection"
+    },
+    {
+      "section": "39",
+      "heading": "PDF p. 8: 1.8. Paper Organization (83346c8bbdb2a267:p8:39:6b9b4916d202)",
+      "pdf_page": 8,
+      "printed_page": "8 of 38",
+      "summary": "and diagnosis methods (signal-processing, rule-based, model-based, acoustic-emission, threshold-based, and motor current analysis) and their limitations for bearing diagno- sis. Section 3 presents multimodal data-fusion techniques (modalities, fusion strategies, temporal, and cross-modal methods) and explainable AI approaches, including the eval- uation of explanations. Section 4 covers deep-learning methods, their challenges, recent developments, and the rationale for this review. Section 5 gives a comparative and critical discussion: signal-processing, shallow ML, and deep-learning paradigms; persistent de- ployment challenges; evidence from real-world studies; emerging directions; the research gap; the proposed conceptual pipeline; and datasets. Section 6 concludes and outlines future directions."
+    },
+    {
+      "section": "40",
+      "heading": "PDF p. 8: 1.8. Paper Organization (83346c8bbdb2a267:p8:40:54be07c3823c)",
+      "pdf_page": 8,
+      "printed_page": "8 of 38",
+      "summary": "Figure 4. Review roadmap."
+    },
+    {
+      "section": "41",
+      "heading": "PDF p. 8: 2. Literature Review (83346c8bbdb2a267:p8:41:92de6e947f42)",
+      "pdf_page": 8,
+      "printed_page": "8 of 38",
+      "summary": "2. Literature Review This section provides classical fault detection and diagnosis methods used for ro- tating machinery, together with their principles and limitations. These methods remain"
+    },
+    {
+      "section": "42",
+      "heading": "PDF p. 8: 2. Literature Review (83346c8bbdb2a267:p8:42:406f25f13d20)",
+      "pdf_page": 8,
+      "printed_page": "8 of 38",
+      "summary": "the basis of industrial condition monitoring. Table 1 summarizes the classical methods"
+    },
+    {
+      "section": "43",
+      "heading": "PDF p. 8: 2. Literature Review (83346c8bbdb2a267:p8:43:590ab58bc8ab)",
+      "pdf_page": 8,
+      "printed_page": "8 of 38",
+      "summary": "and their relevance to bearing diagnosis. Interpretability/transparency rating criteria for"
+    },
+    {
+      "section": "44",
+      "heading": "PDF p. 8: 2. Literature Review (83346c8bbdb2a267:p8:44:a0015514636f)",
+      "pdf_page": 8,
+      "printed_page": "8 of 38",
+      "summary": "Table 1 includes high, medium, and Low. “High” denotes a decision directly traceable to"
+    },
+    {
+      "section": "45",
+      "heading": "PDF p. 9: 2. Literature Review (83346c8bbdb2a267:p9:45:39153893e961)",
+      "pdf_page": 9,
+      "printed_page": "9 of 38",
+      "summary": "explicit rules, physical indicators, or transparent mathematical relationships; “medium” denotes interpretable intermediate features or residuals that still require expert knowledge; and “low” denotes a prediction primarily based on a learned representation without a transparent decision path. These are qualitative judgments about model transparency, not measured explanation, faithfulness, or human trust. Fault detection is the decision that the machine deviates from normal behavior; fault diagnosis is the subsequent identification of the fault type, location, and severity. A fault is any unacceptable deviation of a system property from its normal condition, and faults may occur in sensors, actuators, or machine components [11]. Several authors classify methods as data-driven or model-based [12–19]. Vibration measurement is the most established technique for rotating machinery, because fault-related patterns vary with the defect and the machine condition."
+    },
+    {
+      "section": "46",
+      "heading": "PDF p. 9: 2. Literature Review (83346c8bbdb2a267:p9:46:7e83f8298f05)",
+      "pdf_page": 9,
+      "printed_page": "9 of 38",
+      "summary": "Table 1. Classical fault detection and diagnosis methods and their relevance to bearing diagnosis."
+    },
+    {
+      "section": "47",
+      "heading": "PDF p. 9: 2. Literature Review (83346c8bbdb2a267:p9:47:35b644294698)",
+      "pdf_page": 9,
+      "printed_page": "9 of 38",
+      "summary": "Method Typical Modality Relevance to Bearing and Rotating-Machinery Diagnosis Main Limitation Under Industrial Conditions Qualitative Transparency (Criteria Below) Refs. Signal-processing techniques (FFT, envelope analysis, wavelets, and EMD/VMD) Vibration, acoustic Reveal characteristic bearing defect frequencies and impulsive signatures; effective for single faults at stationary operating points Needs expert selection of bands and parameters; performance degrades under variable speed or load, strong noise, and compound faults High [20,21] Rule-based systems Any monitored variable Encode expert knowledge (for example, fault-frequency rules) for well-understood failure modes Poor adaptability to new or compound faults; rule creation is time-consuming; ambiguous symptoms are hard to handle High [22–24] Model-based FDI Residuals from a dynamic model Compare measured and modeled outputs; useful where a reliable machine or bearing model exists Requires accurate models; sensitive to modeling error and parameter drift; difficult for complex machines Medium to high [25–29] Acoustic emission (AE) monitoring High- frequency stress waves Detects early-stage surface damage and crack growth in bearings and gears Sensitive to noise and attenuation; needs specialized high-rate sensors; complex interpretation Medium [30] Threshold-based monitoring Overall vibration level, temperature Simple, low-cost alarms on overall level; widely used for routine protection High false-alarm rate;"
+    },
+    {
+      "section": "48",
+      "heading": "PDF p. 9: 2. Literature Review (83346c8bbdb2a267:p9:48:bffd1bdd33b6)",
+      "pdf_page": 9,
+      "printed_page": "9 of 38",
+      "summary": "poor sensitivity to incipient faults; thresholds need retuning across operating conditions High [31–35] Motor current signature analysis (MCSA) Stator current Non-invasive detection of bearing-related and electrical faults in motor-driven machines through sidebands Weak bearing signatures that depend on load and supply quality; less effective for non-electrical faults; needs expertise Medium to high [4,36–42] Despite their limitations, classical methods are relevant to rotating machinery: They are easy to apply, cheap and often interpretable, and they are suitable for relatively limited types of faults for stable operating conditions. Their performance is not good in compound fault, variable speed and load and strong noise. AI and machine learning can lead to better accuracy and early diagnosis, while hybrid models that fuse traditional expertise with learned models are generally regarded as a viable solution for more accurate diagnosis."
+    },
+    {
+      "section": "49",
+      "heading": "PDF p. 10: 2. Literature Review (83346c8bbdb2a267:p10:49:42820d3104b9)",
+      "pdf_page": 10,
+      "printed_page": "10 of 38",
+      "summary": "Six assessment criteria; cost, flexibility, robustness, accuracy, interpretability, and ease of implementation are used to compare the classical methods. The following criteria are used to define the criteria: • Cost includes all the financial costs involved in setting up the system, installing sensors, and the long-term maintenance costs. Making economic use of threshold-based and rule-driven approaches is usually the most economically viable because they have a structural simplicity. On the other hand, FDI and acoustic emission (AE) sensors are model-based sensors, which are generally more expensive, primarily because of the long model development process and requiring the use of special sensors [43]. • Flexibility is the range of applicability of the technique, by machine type, fault type, and environment. These rule-based strategies and signal-processing strategies are more flexible and can be tailored to different systems and faults. In contrast, model-based FDI solutions can be very costly to redesign or retune for a new machine [44]. • Robustness assesses the stability of an approach in noisy environments, environmental perturbations, or sensor errors. The use of threshold-based monitoring is very sensitive to noise and is highly sensitive to the values chosen for thresholds. In comparison, signal-processing tools and AE-based monitoring can exhibit better resilience, given that proper filtering and preprocessing approaches are used [45]."
+    },
+    {
+      "section": "50",
+      "heading": "PDF p. 10: 2. Literature Review (83346c8bbdb2a267:p10:50:0345763213ea)",
+      "pdf_page": 10,
+      "printed_page": "10 of 38",
+      "summary": "• Accuracy is the ability of a technique to identify faults correctly with few false alarms and missed detections. The model-based FDI methods can be very accurate when used in systems whose dynamics are clearly stated. Signal-processing techniques may also provide satisfactory results provided that the relevant features are selected. However, basic threshold-based monitoring may fail to detect early-stage fault indicators [46]. • Interpretability is the ease with which results can be understood and the root cause of a fault can be traced. Rule-based systems and motor current signature analysis (MCSA) tend to be more transparent, with their results being directly connected to preset rules or signature characteristics. More sophisticated signal-processing methods may be harder to interpret [47]. • Ease of implementation reflects the technical expertise and computing resources needed to deploy and use a method. Threshold-based and rule-based systems are the easiest to implement. Model-based FDI methods generally need more computation and expertise [48]. Although classical methods are less sophisticated than AI-based approaches, they"
+    },
+    {
+      "section": "51",
+      "heading": "PDF p. 10: 2. Literature Review (83346c8bbdb2a267:p10:51:0ecc546df831)",
+      "pdf_page": 10,
+      "printed_page": "10 of 38",
+      "summary": "have been applied successfully to rotating machinery. Table 2 lists representative classical"
+    },
+    {
+      "section": "52",
+      "heading": "PDF p. 10: 2. Literature Review (83346c8bbdb2a267:p10:52:c77c99a13f63)",
+      "pdf_page": 10,
+      "printed_page": "10 of 38",
+      "summary": "techniques and their typical application. Applications outside rotating machinery (for example, pipelines, chemical plants, electrical switchgear, and industrial robots) are outside the scope of this review."
+    },
+    {
+      "section": "53",
+      "heading": "PDF p. 10: 2. Literature Review (83346c8bbdb2a267:p10:53:f61b0250abd2)",
+      "pdf_page": 10,
+      "printed_page": "10 of 38",
+      "summary": "Table 2. Representative application of vibration-based diagnosis in rotating machinery."
+    },
+    {
+      "section": "54",
+      "heading": "PDF p. 10: 2. Literature Review (83346c8bbdb2a267:p10:54:2af3fdb24043)",
+      "pdf_page": 10,
+      "printed_page": "10 of 38",
+      "summary": "Method Typical Application in Rotating Machinery Benefits Limitations Refs. Vibration-based diagnosis Bearings, gearboxes, pumps, turbines, and compressors Identifies bearing degradation, misalignment, and imbalance; supports condition-based maintenance Requires appropriate sensor placement and expert interpretation; performance can deteriorate under variable speed/load and strong noise [25,49–51] These examples are only a few of the successful industrial applications of classical methods. They offer strong, low-cost options for systems with well-defined failure modes,"
+    },
+    {
+      "section": "55",
+      "heading": "PDF p. 11: 2. Literature Review (83346c8bbdb2a267:p11:55:fd41eb7dc9d2)",
+      "pdf_page": 11,
+      "printed_page": "11 of 38",
+      "summary": "but they depend on domain knowledge and on careful choice of parameters and thresholds, and they are poorly suited to complex systems with multiple fault types or to applications that need very high accuracy [52]. In practice, diagnosis is often performed separately for each physical domain: electrical faults are monitored with motor current signature analysis, whereas mechanical faults are identified with vibration monitoring or acoustic emission analysis. Combining these data sources improves coverage but increases system complexity and real-time computational requirements [53]. Residual values are approximately zero under healthy operating conditions. But as failure arises, the residuals deviate from zero, proportional to the nature and severity of the failure [54]. These deviations are unique fault signatures, enabling both detection of the fault and possible isolation. Residual-based FDI has considerable advantages. Residual-based detection is generic in that it does not restrict the type of fault that can be detected. This method also supports early fault identification, allowing for preventative maintenance to be conducted, thereby reducing the potential to experience catastrophic failure of equipment [55]. Since residuals are generally simple and concise, they also facilitate fault troubleshooting and help locate root sources."
+    },
+    {
+      "section": "56",
+      "heading": "PDF p. 11: 3. Multimodal Data Fusion Techniques and Explainable AI Approaches (83346c8bbdb2a267:p11:56:c56732ce7190)",
+      "pdf_page": 11,
+      "printed_page": "11 of 38",
+      "summary": "3. Multimodal Data Fusion Techniques and Explainable AI Approaches This section reviews how sensor and vision data are combined for bearing and rotating- machinery diagnosis, and how explainable AI is used to make the resulting decisions understandable. Section 3.1 covers modalities and fusion strategies; Section 3.2 covers explainability and the evaluation of explanations."
+    },
+    {
+      "section": "57",
+      "heading": "PDF p. 11: 3.1. Multimodal Data Fusion for Fault Diagnosis (83346c8bbdb2a267:p11:57:aa33ea037b8b)",
+      "pdf_page": 11,
+      "printed_page": "11 of 38",
+      "summary": "3.1. Multimodal Data Fusion for Fault Diagnosis Multimodal data fusion combines heterogeneous data sources, namely sensor streams (vibration, acoustic emission, motor current, and temperature) and vision inputs (RGB, infrared or high-speed video, and endoscopic frames), to overcome the limits of unimodal diagnosis. Single-modality systems use vibration spectra and/or still images only, while multimodal systems make use of complementary information: sensors provide direct information about internal dynamic signatures, which are not visible, and vision provides direct information about surface cracks, wear, discoloration, or misalignment. A few works claim a better accuracy or robustness than the best single modality baseline in the presence of noise or under different conditions [56–58]. The size of the improvement, however, will vary greatly depending on the type of dataset, the baseline, the type of fault, and the evaluation protocol."
+    },
+    {
+      "section": "58",
+      "heading": "PDF p. 11: 3.1.1. Modalities Used in Bearing and Rotating-Machinery Diagnosis (83346c8bbdb2a267:p11:58:2431190700cc)",
+      "pdf_page": 11,
+      "printed_page": "11 of 38",
+      "summary": "3.1.1. Modalities Used in Bearing and Rotating-Machinery Diagnosis The modalities found in the literature and the properties that are of importance for"
+    },
+    {
+      "section": "59",
+      "heading": "PDF p. 11: 3.1.1. Modalities Used in Bearing and Rotating-Machinery Diagnosis (83346c8bbdb2a267:p11:59:0b4ac7651470)",
+      "pdf_page": 11,
+      "printed_page": "11 of 38",
+      "summary": "fusion are summarized in Table 3. The main reason for still using vibration as the modality"
+    },
+    {
+      "section": "60",
+      "heading": "PDF p. 11: 3.1.1. Modalities Used in Bearing and Rotating-Machinery Diagnosis (83346c8bbdb2a267:p11:60:2b8d810d6cfb)",
+      "pdf_page": 11,
+      "printed_page": "11 of 38",
+      "summary": "is the periodic impacts that are produced by the bearing’s defect at characteristic frequen- cies [59,60]. However, AE can detect stress waves of much higher frequency and detect damage at an earlier stage, but this demands specialized equipment and sensors [30]. Motor currents are indirect indicators of mechanical defects in machines with motors [4,61–65]. Airborne sound can be recorded in the absence of contact from a handheld device or drone but is strongly influenced by other background sounds and by the difference between the recording setups [66]."
+    },
+    {
+      "section": "61",
+      "heading": "PDF p. 12: 3.1.1. Modalities Used in Bearing and Rotating-Machinery Diagnosis (83346c8bbdb2a267:p12:61:4609025d51b1)",
+      "pdf_page": 12,
+      "printed_page": "12 of 38",
+      "summary": "Table 3. Sensing modalities used for bearing and rotating-machinery diagnosis."
+    },
+    {
+      "section": "62",
+      "heading": "PDF p. 12: 3.1.1. Modalities Used in Bearing and Rotating-Machinery Diagnosis (83346c8bbdb2a267:p12:62:7b91af575254)",
+      "pdf_page": 12,
+      "printed_page": "12 of 38",
+      "summary": "Modality Measured Quantity Typical Sampling or Frame Rate Sensing What It Reveals in Bearing Diagnosis Main Limitations for Fusion Vibration (accelerometer) Housing acceleration kHz to tens of kHz; (bearing rigs report"
+    },
+    {
+      "section": "63",
+      "heading": "PDF p. 12: 3.1.1. Modalities Used in Bearing and Rotating-Machinery Diagnosis (83346c8bbdb2a267:p12:63:eca9520da768)",
+      "pdf_page": 12,
+      "printed_page": "12 of 38",
+      "summary": "12–64 kHz) [67–71]"
+    },
+    {
+      "section": "64",
+      "heading": "PDF p. 12: 3.1.1. Modalities Used in Bearing and Rotating-Machinery Diagnosis (83346c8bbdb2a267:p12:64:55802fbc4612)",
+      "pdf_page": 12,
+      "printed_page": "12 of 38",
+      "summary": "Contact Periodic defect impacts modulated at characteristic fault frequencies; severity trends Sensor position and transfer path matter; sensitive to speed, load, and noise Acoustic emission High- frequency stress waves Application- dependent high-frequency acquisition [30] Contact Incipient surface damage, crack growth, lubrication problems Very high data rate; signal attenuation; specialized sensors Motor current Stator current kHz range; depends on motor electrical frequency and analysis bandwidth [4,61–65] Indirect (measured at the supply) Bearing-related sidebands; load and torque variation Weak bearing signatures; supply and load interference Airborne acoustic Sound pressure Tens of kHz where required by acoustic bandwidth (study-specific) [66] Non-contact (fixed, handheld or drone-mounted microphone) Radiated noise of defective components Background noise; domain shift between microphones and positions Thermal imaging Surface temperature field A few to tens of frames/s; (study-specific thermal camera settings) [58,72,73] Non-contact Frictional heating, lubrication failure, late-stage damage Slow thermal response; emissivity and ambient effects; late detection RGB image Visible surface appearance Typically, 1–60 frames/s in conventional imaging (study-specific) [73–75] Non-contact Visible cracks, wear, corrosion, and discoloration of accessible surfaces Internal bearing surfaces usually not visible; lighting and occlusion; little temporal information High-speed video"
+    },
+    {
+      "section": "65",
+      "heading": "PDF p. 12: 3.1.1. Modalities Used in Bearing and Rotating-Machinery Diagnosis (83346c8bbdb2a267:p12:65:7e7656d28a53)",
+      "pdf_page": 12,
+      "printed_page": "12 of 38",
+      "summary": "Motion of rotor, housing, or surface Hundreds to thousands of frames/s where motion must be resolved (study-specific) [74] Non-contact Motion and vibration patterns extracted from video High data volume and cost; lighting; line of sight; short recording duration The sampling rates differ by several orders of magnitude, from a few frames per second for thermal imaging to hundreds of kHz for acoustic emission, so fusion requires an explicit synchronization and windowing strategy. Most public bearing datasets contain only vibration, so much of the reported multi-sensor fusion work combines contact sensors rather than sensors with vision data [56,57]."
+    },
+    {
+      "section": "66",
+      "heading": "PDF p. 12: 3.1.2. Fusion Strategies: Early, Intermediate, Late, Hybrid, and Temporal Fusion (83346c8bbdb2a267:p12:66:a518517eb24f)",
+      "pdf_page": 12,
+      "printed_page": "12 of 38",
+      "summary": "3.1.2. Fusion Strategies: Early, Intermediate, Late, Hybrid, and Temporal Fusion Fusion level and temporal modeling are related but distinct dimensions. Early (data- level) fusion combines aligned raw or low-level representations before a shared model; it can expose cross-modal correlations but requires careful alignment and is vulnerable to missing or corrupted inputs. Intermediate (feature-level) fusion uses modality-specific encoders and combines their learned representations; it supports modality-specific preprocessing and cross-modal interactions but requires feature alignment and additional computation. Late (decision-level) fusion combines outputs from independent modality-specific models, for example, by weighted voting or probabilistic/evidential combination; it is modular and can support fallback when a modality is unavailable but captures fewer fine-grained"
+    },
+    {
+      "section": "67",
+      "heading": "PDF p. 13: 3.1.2. Fusion Strategies: Early, Intermediate, Late, Hybrid, and Temporal Fusion (83346c8bbdb2a267:p13:67:134c2945328e)",
+      "pdf_page": 13,
+      "printed_page": "13 of 38",
+      "summary": "cross-modal interactions. Hybrid fusion combines two or more fusion levels. Temporal modeling, by contrast, uses sequence encoders or temporal attention to represent evolution"
+    },
+    {
+      "section": "68",
+      "heading": "PDF p. 13: 3.1.2. Fusion Strategies: Early, Intermediate, Late, Hybrid, and Temporal Fusion (83346c8bbdb2a267:p13:68:b69006f34344)",
+      "pdf_page": 13,
+      "printed_page": "13 of 38",
+      "summary": "over time and can be incorporated into early, intermediate, or late fusion. Table 4 compares"
+    },
+    {
+      "section": "69",
+      "heading": "PDF p. 13: 3.1.2. Fusion Strategies: Early, Intermediate, Late, Hybrid, and Temporal Fusion (83346c8bbdb2a267:p13:69:732ead26afab)",
+      "pdf_page": 13,
+      "printed_page": "13 of 38",
+      "summary": "these strategies qualitatively using deployment-oriented criteria; it does not rank their experimental performance."
+    },
+    {
+      "section": "70",
+      "heading": "PDF p. 13: 3.1.2. Fusion Strategies: Early, Intermediate, Late, Hybrid, and Temporal Fusion (83346c8bbdb2a267:p13:70:49730c8053f8)",
+      "pdf_page": 13,
+      "printed_page": "13 of 38",
+      "summary": "Table 4. Conceptual qualitative comparison of fusion strategies using deployment-oriented criteria."
+    },
+    {
+      "section": "71",
+      "heading": "PDF p. 13: 3.1.2. Fusion Strategies: Early, Intermediate, Late, Hybrid, and Temporal Fusion (83346c8bbdb2a267:p13:71:f8fb8cc3141b)",
+      "pdf_page": 13,
+      "printed_page": "13 of 38",
+      "summary": "Fusion Level/ Temporal Dimension Typical Mechanism Synchronization Demand Computational Cost Missing- Modality Handling Noise Robustness Interpretability and Edge Suitability Early (data-level) Stack or concatenate aligned raw or low-level inputs (for example, spectrogram and image channels) High: shared time base and common resolution required Moderate: one model, but large inputs Poor: a missing input requires imputation or retraining Moderate: a corrupted modality contaminates the shared representation Low interpretability of mixed inputs; feasible on edge if the input is small Intermediate (feature-level) Per-modality encoders; concatenation, cross-attention, or shared latent space Medium: windows must correspond, rates may differ Moderate to high: several encoders Moderate: modality dropout or masking can be trained Good if encoders are trained with noise Medium: per-branch attribution and attention possible; feasible with lightweight encoders Late (decision-level) Independent models; voting, Bayesian, or evidential combination Low: only decisions need to be aligned in time Low per model, additive across models Good: falls back on the remaining model Good: unreliable models can be down weighted High at decision level; models can run separately on edge devices Hybrid/ hierarchical Intermediate fusion followed by decision-level weighting Medium to high High Moderate to good Good Medium; heavier to deploy Temporal modeling (orthogonal) Sequence encoders (LSTM, TCN, and"
+    },
+    {
+      "section": "72",
+      "heading": "PDF p. 13: 3.1.2. Fusion Strategies: Early, Intermediate, Late, Hybrid, and Temporal Fusion (83346c8bbdb2a267:p13:72:533bdc3c2e5d)",
+      "pdf_page": 13,
+      "printed_page": "13 of 38",
+      "summary": "Transformer) over timestamped multi-rate inputs; not a separate fusion level Very high: precise timestamps and clock alignment High Moderate: gaps in the sequence must be handled Good for transients; sensitive to timestamp drift Medium: temporal attention shows when; costly on edge The criteria are defined as follows: synchronization demand refers to the alignment needed between input streams; computational cost refers to the relative number and com- plexity of processing branches; missing-modality handling refers to whether the model can operate when an input is unavailable or degraded; noise robustness refers to the ar- chitectural opportunity to isolate or down-weight corrupted inputs; interpretability refers to how readily modality-specific contributions can be traced; and edge suitability refers to likely resource and latency constraints. The ratings should be interpreted as design tendencies, not universal properties; performance depends on implementation, data, and training protocol. Sensor–vision fusion architectures. Reported architectures include CNN-LSTM hybrids that process vibration time series together with video frames, transformer-based cross- attention modules that pair temporal sensor signals with spatial visual features, and graph neural networks that model relationships between modalities. A typical dual-stream design pairs a vision stream (for example, a 3D-CNN that learns motion patterns from high-speed"
+    },
+    {
+      "section": "73",
+      "heading": "PDF p. 13: 3.1.2. Fusion Strategies: Early, Intermediate, Late, Hybrid, and Temporal Fusion (83346c8bbdb2a267:p13:73:9e774f145f32)",
+      "pdf_page": 13,
+      "printed_page": "13 of 38",
+      "summary": "video) with a sensor stream (1D-CNN or LSTM) and fuses them at the feature level. Such designs are reported to help detect early faults, such as pitting or lubrication degradation, that are difficult to detect with one modality alone [76]; however, most of these results were obtained on laboratory rigs."
+    },
+    {
+      "section": "74",
+      "heading": "PDF p. 14: 3.1.3. Temporal and Cross-Modal Fusion Methods (83346c8bbdb2a267:p14:74:7545d7ec152b)",
+      "pdf_page": 14,
+      "printed_page": "14 of 38",
+      "summary": "3.1.3. Temporal and Cross-Modal Fusion Methods Temporal modeling is important because rotating machinery operates under changing speed, load, and degradation states. Methods include temporal attention, synchronized multi-rate sampling, and cross-modal transformers that align high-frequency sensor data with lower-frame-rate visual sequences. Practical synchronization can use a shared acquisi- tion clock, timestamp-based alignment with resampling or interpolation, and tachometer- referenced windows such as one-shaft-revolution segments. For variable-speed bearing monitoring in wind-turbine generators, Zhang et al. proposed a slice-oriented signal proba- bility distribution measure that addresses speed-related changes in signal distributions [77]. Zhang et al. subsequently developed a statistic discrepancy-oriented cyclo-non-stationary indicator using speed-dependent slicing and resampling-based discrepancy evaluation for wind-turbine condition monitoring under varying speed [78]. These studies provide relevant evidence on variable-speed signal representation and health-indicator construc- tion; they are not sensor–vision fusion or XAI studies and are discussed as supporting condition-monitoring methods."
+    },
+    {
+      "section": "75",
+      "heading": "PDF p. 14: 3.1.4. Practical Problems in Multimodal Fusion (83346c8bbdb2a267:p14:75:0c1bada753a1)",
+      "pdf_page": 14,
+      "printed_page": "14 of 38",
+      "summary": "3.1.4. Practical Problems in Multimodal Fusion Multimodal systems can improve robustness in noisy industrial environments and un- der variable loads, but they introduce practical problems that unimodal systems do not have: (i) synchronization between modalities with very different sampling rates and latencies; (ii) calibration drift and differences in sensor placement; (iii) missing or degraded modal- ities (for example, a camera blocked by dust or poor lighting, or a failed accelerometer), which most fusion architectures are not trained to handle; (iv) larger computational and memory cost for real-time inference; and (v) the lack of public datasets with synchronized sensor and vision data, which limits fair comparison [57]."
+    },
+    {
+      "section": "76",
+      "heading": "PDF p. 14: 3.1.5. Recent Advances in Multimodal Fusion (83346c8bbdb2a267:p14:76:bfb5c5c3ac66)",
+      "pdf_page": 14,
+      "printed_page": "14 of 38",
+      "summary": "3.1.5. Recent Advances in Multimodal Fusion Recent studies propose lightweight, edge-friendly fusion models based on knowledge distillation, quantized networks, and evidence fusion [79], and physics-informed fusion layers that include domain knowledge, such as bearing fault frequencies. Some report high accuracy when moving from laboratory data to field data for turbines and pumps. These results should be read cautiously: they come from different datasets and protocols, are seldom reproduced by independent groups, and may reflect the specific machines used for training."
+    },
+    {
+      "section": "77",
+      "heading": "PDF p. 14: 3.2. Explainable AI (XAI) in Fault Diagnosis of Rotating Machinery (83346c8bbdb2a267:p14:77:e8e5f1bc00f9)",
+      "pdf_page": 14,
+      "printed_page": "14 of 38",
+      "summary": "3.2. Explainable AI (XAI) in Fault Diagnosis of Rotating Machinery Deep learning and multimodal fusion can achieve high predictive accuracy, but their black-box nature is an obstacle in safety-critical applications such as aviation and power generation. Explainable AI (XAI) aims to give human-interpretable insight into model decisions, which can support trust, root-cause analysis, and regulatory compliance [79]."
+    },
+    {
+      "section": "78",
+      "heading": "PDF p. 14: 3.2. Explainable AI (XAI) in Fault Diagnosis of Rotating Machinery (83346c8bbdb2a267:p14:78:9097ea5ffd29)",
+      "pdf_page": 14,
+      "printed_page": "14 of 38",
+      "summary": "Table 5 shows the Explainable AI (XAI) techniques applied in rotating-machinery diagnosis,"
+    },
+    {
+      "section": "79",
+      "heading": "PDF p. 14: 3.2. Explainable AI (XAI) in Fault Diagnosis of Rotating Machinery (83346c8bbdb2a267:p14:79:6c5e31a9119a)",
+      "pdf_page": 14,
+      "printed_page": "14 of 38",
+      "summary": "their reliability concerns, and possible validation routes."
+    },
+    {
+      "section": "80",
+      "heading": "PDF p. 14: 3.2.1. Explainability Requirements in Safety-Critical Applications (83346c8bbdb2a267:p14:80:e1a813482493)",
+      "pdf_page": 14,
+      "printed_page": "14 of 38",
+      "summary": "3.2.1. Explainability Requirements in Safety-Critical Applications Unexplained predictions may lead to missed failures or unnecessary maintenance. XAI methods can help an engineer judge whether a decision is based on genuine degradation indicators (for example, vibration harmonics at bearing fault frequencies, or visible cracks) or on spurious correlations and sensor artifacts [60]. For example, layer-wise relevance propagation applied to a gearbox CNN indicated which frequency bands of the time– frequency spectra influenced the classification [80]."
+    },
+    {
+      "section": "81",
+      "heading": "PDF p. 15: 3.2.2. Post Hoc Explanation (SHAP , LIME, and Grad-CAM) (83346c8bbdb2a267:p15:81:8378e606abc1)",
+      "pdf_page": 15,
+      "printed_page": "15 of 38",
+      "summary": "3.2.2. Post Hoc Explanation (SHAP , LIME, and Grad-CAM) Post hoc methods dominate current research. SHAP (Shapley Additive Explana- tions) [81] attributes a prediction to individual sensor features or image regions; LIME fits a local surrogate model around a single prediction; and Grad-CAM and its variants [82] produce heat maps that mark the image regions that most influenced a CNN output, for example, on a bearing or gear image [83]. Explainable bearing-diagnosis models that combine explainable feature selection with SHAP-based interpretation of the classifier have also been proposed [84]. These explanations are easy to present to maintenance personnel, but they describe what the model used, not necessarily what is physically responsible for the fault."
+    },
+    {
+      "section": "82",
+      "heading": "PDF p. 15: 3.2.2. Post Hoc Explanation (SHAP , LIME, and Grad-CAM) (83346c8bbdb2a267:p15:82:5ab5aeeac649)",
+      "pdf_page": 15,
+      "printed_page": "15 of 38",
+      "summary": "Table 5. Explainable AI (XAI) techniques applied in rotating-machinery diagnosis, their reliability"
+    },
+    {
+      "section": "83",
+      "heading": "PDF p. 15: 3.2.2. Post Hoc Explanation (SHAP , LIME, and Grad-CAM) (83346c8bbdb2a267:p15:83:aa7d63591c21)",
+      "pdf_page": 15,
+      "printed_page": "15 of 38",
+      "summary": "concerns, and possible validation routes. XAI Technique Type Explanation Output Strength in Fault Diagnosis Reliability Concern Possible Physics-Based Validation SHAP Post hoc, model-agnostic Feature contribution scores (time- or frequency- domain features, sensor channels, and image regions) Global and local views; additive attributions Costly for large inputs; attributions depend on the background data and on correlated features, and credit may be split across correlated sensors Check whether top-ranked features coincide with fault characteristic frequencies and orders LIME Post hoc, local surrogate Weights of a local linear surrogate Simple and intuitive for engineers Unstable across similar samples; depends on the perturbation scheme, and perturbed spectrogram segments can be unrealistic signals Repeat on neighboring samples; compare with envelope-spectrum evidence Grad-CAM and Grad-CAM++ Post hoc, gradient-based Heat maps over images or spectrograms Locates the regions that influenced a CNN decision Coarse resolution; a highlighted region need not be causal and may reflect a shortcut, such as lighting or background Compare highlighted bands or regions with known defect- frequency bands or annotated defect locations; run deletion and parameter- randomization sanity checks Attention weights Intrinsic Weights over time steps, frames, or modalities Low overhead; shows modality weighting Attention is not always a faithful explanation of the decision [85] Compare with"
+    },
+    {
+      "section": "84",
+      "heading": "PDF p. 15: 3.2.2. Post Hoc Explanation (SHAP , LIME, and Grad-CAM) (83346c8bbdb2a267:p15:84:ccdf48c225a2)",
+      "pdf_page": 15,
+      "printed_page": "15 of 38",
+      "summary": "perturbation-based importance; ablate high-weight segments Counterfactual Example-based Minimal change that would alter the decision Actionable what-if information for maintenance Needs a realistic generative or optimization procedure; may suggest physically impossible signals Check physical plausibility against machine limits and operating ranges"
+    },
+    {
+      "section": "85",
+      "heading": "PDF p. 15: 3.2.3. Attention Mechanisms and Intrinsic Explainable Models (83346c8bbdb2a267:p15:85:ff65e3c90150)",
+      "pdf_page": 15,
+      "printed_page": "15 of 38",
+      "summary": "3.2.3. Attention Mechanisms and Intrinsic Explainable Models Intrinsic methods build explainability into the architecture. Transformers and cross- attention modules produce attention weights that indicate which time steps of a vibration signal, which video frames or which modality contributed most to a decision. Some studies combine attention maps with SHAP values to provide both global and local explanations of"
+    },
+    {
+      "section": "86",
+      "heading": "PDF p. 16: 3.2.3. Attention Mechanisms and Intrinsic Explainable Models (83346c8bbdb2a267:p16:86:fa4f9a04ce63)",
+      "pdf_page": 16,
+      "printed_page": "16 of 38",
+      "summary": "fused sensor–vision predictions [86]. Attention mechanisms have also been used to improve and to interpret rolling-bearing diagnosis [87]."
+    },
+    {
+      "section": "87",
+      "heading": "PDF p. 16: 3.2.4. Physics-Informed and Counterfactual Explanations (83346c8bbdb2a267:p16:87:9281193813a7)",
+      "pdf_page": 16,
+      "printed_page": "16 of 38",
+      "summary": "3.2.4. Physics-Informed and Counterfactual Explanations A growing line of work embeds domain physics, such as characteristic bearing fault frequencies, into the model or the explanation, using physics-informed neural networks or counterfactual (what-if) explanations. Such methods can indicate whether a decision is consistent with known fault mechanisms, and what the smallest change in operating condition or sensor reading would be that changes the decision [88]."
+    },
+    {
+      "section": "88",
+      "heading": "PDF p. 16: 3.2.5. Evaluating Explanations in Fault Diagnosis (83346c8bbdb2a267:p16:88:716f493a30f2)",
+      "pdf_page": 16,
+      "printed_page": "16 of 38",
+      "summary": "3.2.5. Evaluating Explanations in Fault Diagnosis Beyond conventional accuracy, explanation quality can be assessed along four dimen- sions. Faithfulness measures whether the explanation reflects the actual behavior of the model, commonly tested by deleting or perturbing the features marked as important and observing the change in the prediction. Stability measures whether similar inputs, or re- peated runs, give similar explanations. Human-grounded evaluation measures usefulness through studies with maintenance engineers, for example, whether an explanation helps them identify the faulty component or decide on an action faster and more accurately. Physics-based validation measures whether the highlighted features agree with engineering ground truth, such as bearing fault frequencies and their harmonics, known defect locations, or fault-severity trends [58]."
+    },
+    {
+      "section": "89",
+      "heading": "PDF p. 16: 3.2.6. Critical Assessment: Are Explanations Reliable and Useful for Maintenance? (83346c8bbdb2a267:p16:89:5526c4ef0ce4)",
+      "pdf_page": 16,
+      "printed_page": "16 of 38",
+      "summary": "3.2.6. Critical Assessment: Are Explanations Reliable and Useful for Maintenance? A visually plausible explanation is not evidence that a model has learned the fault physics. Grad-CAM can highlight an image region or a spectrogram band that a CNN used, but the model may be exploiting a shortcut (for example, load- or sensor-specific patterns, background texture, lighting, or a recording-session artifact) that correlates with the label in the training data and fails on other machines; the heat map would look equally convincing in that case. Some saliency methods have also been found to be insensitive to the model parameters [89], so sanity checks such as randomizing the model weights should accompany their use. Attention weights indicate which inputs receive higher weights within a particular attention operation, but they do not necessarily provide a faithful account of the model decision: different attention distributions can produce similar predictions [85]. Explanation stability is another concern. Similar inputs or repeated model evaluations should produce reasonably consistent explanations; otherwise, an attribution may reflect acquisition artifacts, camera viewpoint, lighting, or dataset-specific correlations, rather than fault physics. For example, a model may assign high importance to a camera view that happens to differ systematically between healthy and faulty recordings. Such an explanation can appear"
+    },
+    {
+      "section": "90",
+      "heading": "PDF p. 16: 3.2.6. Critical Assessment: Are Explanations Reliable and Useful for Maintenance? (83346c8bbdb2a267:p16:90:2fe861359e31)",
+      "pdf_page": 16,
+      "printed_page": "16 of 38",
+      "summary": "plausible while failing under a changed viewpoint or machine. XAI outputs should therefore be assessed at three complementary levels: (i) computational sanity and faithfulness tests, including feature perturbation/deletion and model-parameter randomization; (ii) physics- based checks against known bearing fault frequencies, harmonics, defect locations, and severity trends; and (iii) human-grounded evaluation with maintenance engineers using both correct and incorrect model predictions. Few studies establish that explanations improve diagnostic accuracy, decision time, or operator confidence; visual plausibility alone is insufficient evidence of engineering validity."
+    },
+    {
+      "section": "91",
+      "heading": "PDF p. 17: 3.2.7. Limitations and Future Projections (83346c8bbdb2a267:p17:91:aeb724c5643a)",
+      "pdf_page": 17,
+      "printed_page": "17 of 38",
+      "summary": "3.2.7. Limitations and Future Projections Although XAI methods have advanced, important challenges remain when explain- ing high-dimensional multimodal inputs. These include the trade-off between predictive performance and explanation detail, computational cost for real-time inference, attribu- tion instability under changes in operating conditions, and the difficulty of validating explanations against engineering ground truth. Future systems should investigate efficient explanation methods suitable for edge deployment and should report faithfulness, stability, and physics-based validation, alongside conventional diagnostic metrics [90]."
+    },
+    {
+      "section": "92",
+      "heading": "PDF p. 17: 4. Methodologies and Application of Deep Learning (83346c8bbdb2a267:p17:92:83ec87f9abae)",
+      "pdf_page": 17,
+      "printed_page": "17 of 38",
+      "summary": "4. Methodologies and Application of Deep Learning This section focuses on the relevant information to bearing diagnosis and explainable multimodal fusion. Rather than restating generic network structures, it compares the roles, strengths, and limitations of convolutional, temporal, reconstruction-based and attention- based models when processing sensor and vision data."
+    },
+    {
+      "section": "93",
+      "heading": "PDF p. 17: 4.1. Deep Learning for Bearing Diagnosis (83346c8bbdb2a267:p17:93:d527d0d8d301)",
+      "pdf_page": 17,
+      "printed_page": "17 of 38",
+      "summary": "4.1. Deep Learning for Bearing Diagnosis For rotating-machinery diagnosis, architecture selection should follow the input repre- sentation and the diagnostic objective. One-dimensional CNNs can learn local patterns from vibration or current sequences, while two-dimensional CNNs can process spectrograms, time–frequency maps, RGB images, and thermal images. CNNs are effective local feature extractors but may require temporal modules or larger receptive fields to represent long- duration dependencies. In sensor–vision systems, separate CNN encoders can preserve modality-specific structure before feature-level fusion. Their explanations may use SHAP for engineered or latent features and Grad-CAM for image or time–frequency regions; these attributions still require sanity and physics-based validation [91–93]. RNNs and LSTMs model temporal dependencies in sequential sensor measurements and are therefore relevant when fault signatures evolve over time or when degradation trajectories are available. Their application to bearing diagnosis has been demonstrated using parallel CNN–LSTM architectures that extract temporal and spatial characteristics from vibration signals [94]. Their sequential computation can increase inference latency, and long sequences may be difficult to train. Temporal convolutional networks offer an alternative with parallel temporal processing and controllable receptive fields, while Trans-"
+    },
+    {
+      "section": "94",
+      "heading": "PDF p. 17: 4.1. Deep Learning for Bearing Diagnosis (83346c8bbdb2a267:p17:94:dd702d00c4f5)",
+      "pdf_page": 17,
+      "printed_page": "17 of 38",
+      "summary": "formers can model longer-range relationships and cross-modal dependencies at higher memory and data requirements. Attention weights should not be treated as self-validating explanations; they require perturbation and faithfulness tests [85,95]. Autoencoders learn a representation of normal or typical operating data and can flag deviations through reconstruction error or latent-space measures [96–100]. They are useful where fault labels are scarce, but reconstruction error alone may not identify the fault type or physical cause. In multimodal settings, modality-specific autoencoders or shared latent representations can be investigated, provided that the model is tested for missing-modality behavior and domain shift."
+    },
+    {
+      "section": "95",
+      "heading": "PDF p. 17: 4.2. Challenges and Limitations in Deep-Learning Implementation (83346c8bbdb2a267:p17:95:788afd771664)",
+      "pdf_page": 17,
+      "printed_page": "17 of 38",
+      "summary": "4.2. Challenges and Limitations in Deep-Learning Implementation The main limitations relevant to this review are limited labeled data for rare and compound faults, domain shift across machines and operating conditions, poor transparency of learned representations, and computational cost. These constraints are amplified in sensor–vision fusion because heterogeneous inputs require synchronization, calibration, and additional processing. Accordingly, model evaluation should include cross-machine and cross-condition tests, modality ablation, missing-input tests, inference latency, and memory use, in addition to accuracy-based metrics."
+    },
+    {
+      "section": "96",
+      "heading": "PDF p. 18: 4.2. Challenges and Limitations in Deep-Learning Implementation (83346c8bbdb2a267:p18:96:382c8f2d0e53)",
+      "pdf_page": 18,
+      "printed_page": "18 of 38",
+      "summary": "• A diagnostic explanation is useful only when it helps an engineer relate the model output to observable evidence, such as a bearing defect-frequency component or a visible surface anomaly. Post hoc explanations can support this assessment, but they must be tested for stability and faithfulness rather than accepted solely because a heat map appears plausible [101,102]. • In safety-critical applications, model confidence and explanation quality should be assessed together. An explanation that relies on lighting, sensor position, or acquisition- session artifacts can mislead maintenance decisions even when the classification score is high [103]. • Models trained on one machine or operating regime may not generalize to unseen speeds, loads, bearing types, or sensor placements. Transfer learning and domain adaptation can reduce distribution mismatch, but their effectiveness must be tested on held-out machines or operating conditions rather than random segments from the same recording [104–106]. For explainable multimodal diagnosis, the most relevant design responses are as follows: • Explainable AI (XAI): SHAP , LIME, and gradient-based attribution can summarize the contribution of sensor features or visual regions; their faithfulness and stability require independent tests [102]. • Attention-based approaches: Temporal or cross-modal attention can model relation- ships among time steps, frames, and modalities, but attention weights alone are not"
+    },
+    {
+      "section": "97",
+      "heading": "PDF p. 18: 4.2. Challenges and Limitations in Deep-Learning Implementation (83346c8bbdb2a267:p18:97:a7a0824b68ca)",
+      "pdf_page": 18,
+      "printed_page": "18 of 38",
+      "summary": "proof of faithful explanation [85,95]. • Hybrid approaches: Combining signal-processing indicators, learned representations, and physics-informed constraints may improve diagnostic relevance, but the added components should be evaluated through ablation and cross-condition testing. Recent research has also investigated uncertainty-aware attention mechanisms in Transformer-based rotating-machinery diagnosis. Probabilistic attention and uncertainty de- composition provide additional information about diagnostic confidence and the reliability of model predictions under out-of-distribution conditions [107]. Deployment also depends on model size, memory, latency, power consumption, and compatibility with existing condition-monitoring infrastructure. Compression, quanti- zation, and edge inference are potential strategies, but deployment suitability should be demonstrated through measured resource use rather than asserted from architecture de- sign alone."
+    },
+    {
+      "section": "98",
+      "heading": "PDF p. 18: 4.3. Deep-Learning Algorithms (83346c8bbdb2a267:p18:98:ffb239ed7141)",
+      "pdf_page": 18,
+      "printed_page": "18 of 38",
+      "summary": "4.3. Deep-Learning Algorithms The reviewed deep-learning algorithms were compared by their role in the diagnostic pipeline. CNNs for local spatial or time–frequency features; RNN/LSTM and TCN for temporal dependencies; autoencoders for anomaly detection under limited labels; and Transformers for longer-range or cross-modal relationships. The suitability of each archi- tecture depends on data volume, sampling characteristics, fault type, operating-condition variation, and available computing resources. No single architecture is uniformly superior across these settings. CNNs are appropriate for local spatial/time–frequency patterns; RNN/LSTM and TCN are suited to sequential sensor behavior; autoencoders support anomaly detection when fault labels are scarce; and Transformers can model long-range or cross-modal relationships. The choice should be supported by ablation, cross-condition validation, and measured computational cost."
+    },
+    {
+      "section": "99",
+      "heading": "PDF p. 19: 4.4. Factors Influencing Deep-Learning Architectures (83346c8bbdb2a267:p19:99:908205cd4dcc)",
+      "pdf_page": 19,
+      "printed_page": "19 of 38",
+      "summary": "4.4. Factors Influencing Deep-Learning Architectures Architecture selection for bearing diagnosis and sensor–vision fusion should consider the following factors: • Input modality and sampling characteristics: High-rate vibration and acoustic-emission signals require temporal segmentation and efficient encoders, whereas RGB and ther- mal images require spatial feature extraction and camera calibration. • Fault observability: Internal rolling-element defects may be more evident in vibration or acoustic signatures, while externally visible wear, cracks, or thermal anomalies may be captured by vision. The model should not assume that every fault is observable in every modality. • Data volume and compute budget: Temporal sequence length, image resolution, en- coder size, and fusion complexity affect memory, latency, and energy use; these costs should be measured under the intended deployment conditions. The input modality determines the representation and encoder. Vibration and motor- current streams are naturally modeled as time series, whereas RGB and thermal images require spatial encoders. Sensor–vision models therefore commonly use separate modality- specific branches before feature-level fusion; alignment and normalization are necessary to"
+    },
+    {
+      "section": "100",
+      "heading": "PDF p. 19: 4.4. Factors Influencing Deep-Learning Architectures (83346c8bbdb2a267:p19:100:4a16b473decc)",
+      "pdf_page": 19,
+      "printed_page": "19 of 38",
+      "summary": "avoid mixing unrelated time windows [29,73,74,108]."
+    },
+    {
+      "section": "101",
+      "heading": "PDF p. 19: 4.4. Factors Influencing Deep-Learning Architectures (83346c8bbdb2a267:p19:101:ffc11002aab2)",
+      "pdf_page": 19,
+      "printed_page": "19 of 38",
+      "summary": "The target fault and its observability also influence model choice. A surface defect visible to a camera may be localized with image attribution, whereas an internal race defect may require vibration or acoustic evidence. Rare or compound faults require careful treatment of class imbalance and independent validation. Computational demand is a deployment constraint. Multi-branch fusion models can improve access to complementary evidence but increase preprocessing, memory, and inference costs. Lightweight encoders, temporal windowing, and quantization are potential mitigations; their benefits must be measured on the target hardware. The practical value of deep learning in this review lies in its ability to learn modality- specific representations and combine them where complementary evidence exists. Its use should be justified by comparison with signal-processing and unimodal baselines, robust validation across operating conditions, and explanation tests linked to engineering evidence."
+    },
+    {
+      "section": "102",
+      "heading": "PDF p. 19: 4.5. Recent Developments and Rationale (83346c8bbdb2a267:p19:102:68a2eea88052)",
+      "pdf_page": 19,
+      "printed_page": "19 of 38",
+      "summary": "4.5. Recent Developments and Rationale Bearings, gears, pumps, and turbines are the workhorses of industrial processes in"
+    },
+    {
+      "section": "103",
+      "heading": "PDF p. 19: 4.5. Recent Developments and Rationale (83346c8bbdb2a267:p19:103:a8b21c9b7bbc)",
+      "pdf_page": 19,
+      "printed_page": "19 of 38",
+      "summary": "power generation, aviation, and manufacturing (Figure 5). These components experience"
+    },
+    {
+      "section": "104",
+      "heading": "PDF p. 19: 4.5. Recent Developments and Rationale (83346c8bbdb2a267:p19:104:dc087e6618f1)",
+      "pdf_page": 19,
+      "printed_page": "19 of 38",
+      "summary": "constant mechanical loads and degrade through surface fracture, erosion, corrosion, cavita- tion, and misalignment, which may eventually cause unplanned failures and major economic losses [109]. Reactive or time-based maintenance tends to cause either over-maintenance or undetected incipient faults."
+    },
+    {
+      "section": "105",
+      "heading": "PDF p. 20: 4.5. Recent Developments and Rationale (83346c8bbdb2a267:p20:105:b461755d363b)",
+      "pdf_page": 20,
+      "printed_page": "20 of 38",
+      "summary": "Figure 5. Multi-faults in rotating components (e.g., (a) bearing crack, (b) turbine corrosion, (c) pump"
+    },
+    {
+      "section": "106",
+      "heading": "PDF p. 20: 4.5. Recent Developments and Rationale (83346c8bbdb2a267:p20:106:8f521afa3776)",
+      "pdf_page": 20,
+      "printed_page": "20 of 38",
+      "summary": "cavitation, and, (d) gear wear) [110,111]. With Industry 4.0, maintenance strategies have shifted toward predictive and condition- based paradigms supported by continuous monitoring [90,112]. Traditional sensing modal- ities such as vibration, acoustic emission, motor current, and thermal measurements are widely used because they are sensitive to internal defects [56,59]. These methods usually require physical contact with, or proximity to, the monitored equipment, which restricts their use in hazardous, inaccessible, and high-speed conditions. Computer vision (CV) is an attractive non-contact alternative: it can detect surface anomalies in RGB and infrared images obtained from cameras, drones, or inspection scopes [73,74]. Converting vibration signals into images for diagnosis is a related image- processing approach [75]. Vision-based deep-learning models, including CNNs and trans- formers, have shown potential for detecting cracks, wear, discoloration, and other visible flaws [93,113]. Lightweight, optimized architectures are also emerging to support real- time deployment on hardware with limited computing capability [79]. Vision is, however, limited to what is visible: internal bearing surfaces are usually not accessible to a camera,"
+    },
+    {
+      "section": "107",
+      "heading": "PDF p. 20: 4.5. Recent Developments and Rationale (83346c8bbdb2a267:p20:107:d5f34e866e66)",
+      "pdf_page": 20,
+      "printed_page": "20 of 38",
+      "summary": "which is why vision is best combined with sensor signals. Figure 6 shows typical faults in"
+    },
+    {
+      "section": "108",
+      "heading": "PDF p. 20: 4.5. Recent Developments and Rationale (83346c8bbdb2a267:p20:108:6dbae2270e01)",
+      "pdf_page": 20,
+      "printed_page": "20 of 38",
+      "summary": "rotating machines. This work builds on earlier sensor-based fault classification methods, in which machine- learning models achieved high diagnostic accuracy using multi-parameter inputs such as vibration, temperature, pressure, and humidity [109,114]. Vibration is a primary diagnostic feature because it is sensitive to early mechanical degradation [56]. The move toward CV-based systems responds to the limits of contact sensors and allows remote inspection, scaling, and combination with time-series degradation modeling."
+    },
+    {
+      "section": "109",
+      "heading": "PDF p. 21: 4.5. Recent Developments and Rationale (83346c8bbdb2a267:p21:109:17e15e720d9c)",
+      "pdf_page": 21,
+      "printed_page": "21 of 38",
+      "summary": "Figure 6. Common rotating machine faults."
+    },
+    {
+      "section": "110",
+      "heading": "PDF p. 21: 4.5. Recent Developments and Rationale (83346c8bbdb2a267:p21:110:318c2da91149)",
+      "pdf_page": 21,
+      "printed_page": "21 of 38",
+      "summary": "The motivation is the increasing demand for AI-powered predictive-maintenance systems to deal with more complex multi-fault scenarios. The fusion of multiple sensors has been proven to enhance the robustness and reliability of diagnostics over a variety of operating conditions when multiple data sources are heterogeneous [56–58]. When doing classification with good accuracy, however, most deep-learning models are poorly interpretable and lack cross-domain generalization [86,115]. This review is targeted at areas of deficiencies in the recent literature. While multimodal fusion can enhance robustness [116,117] and digital twin-based systems can enhance system- level modeling [90,118] the explainability, the system is generalizable to time-varying operating conditions, and the effective multi-fault diagnosis is open problems. Deep- learning models are known to be black boxes and are difficult to be trusted for safety-critical industrial applications [86,115]. The fusion of non-contact CV , time-series multi-sensor fusion, and explainable AI (XAI) is seen as a way to achieve more interpretable and robust diagnosis. Wavelet transforms continue to be useful in feature extraction [59], and hybrid deep architectures are more successful in learning non-linear features [93,113]. The adaptive learning mechanisms and temporal modeling in the architecture are more robust against time-varying operating conditions (TVOCs) [83,88]."
+    },
+    {
+      "section": "111",
+      "heading": "PDF p. 21: 4.5. Recent Developments and Rationale (83346c8bbdb2a267:p21:111:b04b27bbf935)",
+      "pdf_page": 21,
+      "printed_page": "21 of 38",
+      "summary": "Unplanned downtime remains a major concern in industries that depend on rotating"
+    },
+    {
+      "section": "112",
+      "heading": "PDF p. 21: 4.5. Recent Developments and Rationale (83346c8bbdb2a267:p21:112:a95cb078870b)",
+      "pdf_page": 21,
+      "printed_page": "21 of 38",
+      "summary": "machinery. The research gaps summarized in Table 6 concern interpretability, generalization"
+    },
+    {
+      "section": "113",
+      "heading": "PDF p. 21: 4.5. Recent Developments and Rationale (83346c8bbdb2a267:p21:113:480c513db162)",
+      "pdf_page": 21,
+      "printed_page": "21 of 38",
+      "summary": "under time-varying operating conditions, data scarcity, and non-contact inspection. These gaps require different forms of evidence: explanation faithfulness tests for interpretabil- ity; held-out speeds, loads, and machines for generalization; class-aware evaluation and additional naturally developed faults for data scarcity; and visibility/occlusion testing for non-contact inspection. The separate gap-to-solution illustration was removed because it"
+    },
+    {
+      "section": "114",
+      "heading": "PDF p. 21: 4.5. Recent Developments and Rationale (83346c8bbdb2a267:p21:114:58760aeaccac)",
+      "pdf_page": 21,
+      "printed_page": "21 of 38",
+      "summary": "repeated the mapping already provided in Table 6 without adding a distinct method or"
+    },
+    {
+      "section": "115",
+      "heading": "PDF p. 21: 4.5. Recent Developments and Rationale (83346c8bbdb2a267:p21:115:f9570ca84582)",
+      "pdf_page": 21,
+      "printed_page": "21 of 38",
+      "summary": "evidence. The proposed X-MFN pipeline is discussed separately as a conceptual architecture in Section 5.7."
+    },
+    {
+      "section": "116",
+      "heading": "PDF p. 22: 4.5. Recent Developments and Rationale (83346c8bbdb2a267:p22:116:f482ea80e041)",
+      "pdf_page": 22,
+      "printed_page": "22 of 38",
+      "summary": "Table 6. Rationale and justification from the literature gaps."
+    },
+    {
+      "section": "117",
+      "heading": "PDF p. 22: 4.5. Recent Developments and Rationale (83346c8bbdb2a267:p22:117:cb3ef647c88d)",
+      "pdf_page": 22,
+      "printed_page": "22 of 38",
+      "summary": "Gap Identified Rationale for Addressing Reference Lack of interpretability in DL Explainable AI integration (SHAP) [86,115] Poor generalizability under time-varying operating conditions Time-series multi-sensor fusion [83,88] Data scarcity in multi-faults Curated online datasets with augmentation [117] Non-contact limitations CV for remote diagnostics [73,74]"
+    },
+    {
+      "section": "118",
+      "heading": "PDF p. 22: 4.6. Challenges and Future Work (83346c8bbdb2a267:p22:118:dd394e54e71d)",
+      "pdf_page": 22,
+      "printed_page": "22 of 38",
+      "summary": "4.6. Challenges and Future Work Deep learning-based diagnosis is changing the maintenance of industrial rotating machines. Three major challenges can be identified here (further deployment barriers are analyzed in Section 5.4): • Data acquisition and labeling: Acquiring and labeling large sensor datasets, including rare faults and compound faults, is difficult. Data augmentation, active learning, and semi-supervised methods are being explored to reduce the labeling burden. • Computational resources: Training and deploying deep-learning models can be com- putationally expensive, especially in resource-constrained industrial environments. Edge computing and model compression (for example, distillation and quantization) are expected to make deployment more practical. • Integration with existing systems: Practical use and deployment of deep learning- or AI-based FDI requires effective integration with existing monitoring and mainte- nance infrastructure."
+    },
+    {
+      "section": "119",
+      "heading": "PDF p. 22: 5. Comparative Analysis and Discussion (83346c8bbdb2a267:p22:119:dafe5c9514ae)",
+      "pdf_page": 22,
+      "printed_page": "22 of 38",
+      "summary": "5. Comparative Analysis and Discussion Over the last two decades, fault diagnosis of rotating machinery has shifted from physics-oriented, signal processing-dominated approaches to data-driven, intelligent, and multimodal AI approaches. The change aligns with the increasingly complex structure of modern industrial systems and the increasing quantity of monitoring data generated by sensors. In this section, the major paradigms are compared, the limitations of each paradigm are discussed under real industrial conditions, and the research gap is identified."
+    },
+    {
+      "section": "120",
+      "heading": "PDF p. 22: 5.1. Classical Signal-Processing Methods (83346c8bbdb2a267:p22:120:f83ed5ee598a)",
+      "pdf_page": 22,
+      "printed_page": "22 of 38",
+      "summary": "5.1. Classical Signal-Processing Methods The general paradigm of fault feature extraction was developed based on conventional signal-processing methods. Various methods have been developed to detect characteristic frequencies, impulsive fault signatures of vibration signals such as Fast Fourier Transform (FFT), and Continuous Wavelet Transform (CWT) [59]. They are very interpretable, require little computation, and can work well in stationary operating points, and also in single-fault situations. Their performance, however, reduces significantly during the compound fault, variable speed/load conditions, and high-noise industrial conditions [56,58]. In practice, envelope analysis depends on selecting a suitable resonance band, which is difficult when speed varies or when the signal is dominated by gear-mesh components or background machinery noise. Reliance on expert-designed filters and manually selected features limits scalability, especially when fault signatures overlap or are non-linear. Such limitations have prompted the development of adaptive and data-driven approaches."
+    },
+    {
+      "section": "121",
+      "heading": "PDF p. 23: 5.2. Shallow Machine Learning Approaches (83346c8bbdb2a267:p23:121:aa502bab3804)",
+      "pdf_page": 23,
+      "printed_page": "23 of 38",
+      "summary": "5.2. Shallow Machine Learning Approaches The second stage of development used shallow machine-learning classifiers trained on hand-crafted time-domain, frequency-domain, and time–frequency features. Support vector machines (SVMs), k-nearest neighbors (kNNs), random forests (RFs), naive Bayes, and shallow artificial neural networks improved classification accuracy when sufficient labeled data were available [114]. They still depend on manual feature engineering, which is labor- intensive and domain-specific, and they are sensitive to domain changes when transferred to other machines, operating conditions, or sensor configurations [83]. Their limited ability to model complex non-linear relationships restricts their usefulness in multi-fault and cross-condition settings."
+    },
+    {
+      "section": "122",
+      "heading": "PDF p. 23: 5.3. Deep-Learning Paradigm Shift (83346c8bbdb2a267:p23:122:effde9774688)",
+      "pdf_page": 23,
+      "printed_page": "23 of 38",
+      "summary": "5.3. Deep-Learning Paradigm Shift Deep learning marked a turning point in fault diagnosis. Convolutional neural net- works (CNNs), recurrent neural networks (RNNs/LSTMs), autoencoders (AEs), gen- erative adversarial networks (GANs), vision transformers, and hybrid CNN-LSTM– Transformer designs allow end-to-end feature learning from raw or minimally processed"
+    },
+    {
+      "section": "123",
+      "heading": "PDF p. 23: 5.3. Deep-Learning Paradigm Shift (83346c8bbdb2a267:p23:123:2808420733b6)",
+      "pdf_page": 23,
+      "printed_page": "23 of 38",
+      "summary": "signals [86,91,118,119], thus reducing reliance on hand-crafted features. Bearing-specific"
+    },
+    {
+      "section": "124",
+      "heading": "PDF p. 23: 5.3. Deep-Learning Paradigm Shift (83346c8bbdb2a267:p23:124:b617ce413f05)",
+      "pdf_page": 23,
+      "printed_page": "23 of 38",
+      "summary": "reviews summarize this shift [120,121]. Deep architectures also represent non-linear rela- tionships, hierarchical structure, and fine-grained degradation patterns better [113,119,122]. Reported classification accuracies exceeding 95% are observed in several widely used benchmark studies, including those based on the CWRU dataset [67,120]. However, these results should be interpreted cautiously because laboratory datasets may involve controlled operating conditions, limited fault categories, and potential data leakage arising from inappropriate training–testing splits [123]. Any reported accuracy on these benchmarks is therefore of little value in predicting performance on a different machine, speed, or sensor position. The following three points are common to the literature [58,86,115]."
+    },
+    {
+      "section": "125",
+      "heading": "PDF p. 23: 5.4. Persistent Challenges (83346c8bbdb2a267:p23:125:9feb2050433f)",
+      "pdf_page": 23,
+      "printed_page": "23 of 38",
+      "summary": "5.4. Persistent Challenges (1) Multi-Fault and Compound Fault Diagnosis Most published studies address single-fault classification in controlled experiments. In industrial practice, several faults often occur together and produce overlapping, modulated, and highly non-linear vibration signatures that are hard to separate [56,58]. Deep models usually lose substantial performance in compound-fault scenarios. (2) Limited Domain Generalization Deep models trained under one set of operating conditions often lose a large part of their accuracy on unseen machines, different speeds or loads, or altered sensor positions, a phenomenon known as domain shift [83,88]. Transfer learning and domain adaptation have been studied [105,106], but robust cross-machine generalization remains an open problem (see also the evidence from real-world studies below). (3) Interpretability and Engineering Trust Well-performing deep models are usually black boxes. The inability to justify diagnostic decisions restricts industrial adoption in safety-critical areas such as aerospace, marine propulsion, and power generation [86,115]. Explainable AI methods such as SHAP , attention visualization, and gradient-based attribution have been introduced, but their reliability is rarely validated against engineering ground truth (Section 3.2.6), and little has been done to integrate interpretability systematically into multi-fault industrial systems. (4) Variable Speed, Load, and Sensor Noise"
+    },
+    {
+      "section": "126",
+      "heading": "PDF p. 24: 5.4. Persistent Challenges (83346c8bbdb2a267:p24:126:cfd04c6cd2cd)",
+      "pdf_page": 24,
+      "printed_page": "24 of 38",
+      "summary": "Bearing fault signatures are speed-dependent, load-dependent, and also smear from one another under variable-speed conditions: the characteristic frequencies increase with speed; impact energy increases with load; and under variable-speed conditions, the spectral lines smear unless the signal is order-tracked. A few fixed speeds trained by a classifier may, thus, lead to a misclassification of the changed speed as the changed health state. Weak incipient signatures are further masked by “noise” from nearby machines, gear mesh, or electrical interference in a factory. Many studies assess noise robustness by adding synthetic Gaussian noise to clean laboratory signals [124], which does not reproduce the non-stationary, structured noise of real plants. Domain-adaptation, order-tracking, and noise-augmentation methods help, but they are seldom tested on field data. (5) Class Imbalance, Label Scarcity, and Limited Real-World Data In operating plants, healthy data are abundant, and faults are rare, so real datasets are highly imbalanced, and fault labels are costly because machines are rarely run to failure on purpose. Laboratory datasets avoid this problem through seeded faults, such as electro- discharge-machined notches, whose signatures differ from naturally developed defects, so models trained on seeded faults may transfer poorly to real degradation. Accuracy is a misleading metric under imbalance; fault-class recall, precision, F1-score, and the"
+    },
+    {
+      "section": "127",
+      "heading": "PDF p. 24: 5.4. Persistent Challenges (83346c8bbdb2a267:p24:127:f60f79dd00c7)",
+      "pdf_page": 24,
+      "printed_page": "24 of 38",
+      "summary": "false-alarm rate per operating hour should be reported, together with results on held-out machines. Semi-supervised and unsupervised anomaly detection, which need only healthy data, are a practical response. (6) Synchronization and Missing Modalities In sensor–vision fusion, it is assumed that all modalities are available and time- synchronized. The different kinds of cameras and accelerometers have different clocks, latencies, and sampling rates and can be covered with something while the vibrations sensor is still operating. Most of the fusion architecture presented in the literature has been trained and tested under the assumption that all modalities are available and are therefore not known to perform when a modality is missing or degraded. Possible solutions to this modality dropout in training are either to use late-fusion dropouts or to explicitly provide per-modality confidence estimates; these are rarely studied. (7) Validating XAI Against Engineering Ground Truth Explanations are typically evaluated on the basis of visual plausibility. Ground truth is present in engineering: bearing characteristic frequencies can be calculated based on geometry and speed, defect locations can be verified during teardown, and defect severity can be ranked. There are very few studies that focus on comparing explanations with this type of reference, so it is not clear if the highlighted areas or features indicate the fault mechanism."
+    },
+    {
+      "section": "128",
+      "heading": "PDF p. 24: 5.4. Persistent Challenges (83346c8bbdb2a267:p24:128:1138fcf26c5f)",
+      "pdf_page": 24,
+      "printed_page": "24 of 38",
+      "summary": "(8) Evidence from Real-World and Cross-Domain Studies Research which goes beyond the controlled test rig can demonstrate the magnitude of the gap. Alharbi et al. [66] consider belt-conveyor idlers as an example of a rotating component with bearing-related failure modes that is considered in the context of fault detection via non-contact acoustic recording. They suggest a two-stage transfer-learning approach: a CNN–Transformer model is first pre-trained on recordings from a handheld device (source domain) and then fine-tuned on recordings from a drone (target domain), using progressive layer unfreezing and discriminative learning rates with a mean-covariance alignment (MCA) mechanism to promote domain-invariant features. From their results, they show that the CNN–Transformer model is more transferable, that Mel-spectrogram features are more robust than MFCC features under domain adaptation, and that the alignment of both the first- and second-order statistics has played an important role for"
+    },
+    {
+      "section": "129",
+      "heading": "PDF p. 25: 5.4. Persistent Challenges (83346c8bbdb2a267:p25:129:4e00e9d6f0a4)",
+      "pdf_page": 25,
+      "printed_page": "25 of 38",
+      "summary": "consistent improvement [66]. Their study is relevant for this review because it addresses the problem of a domain shift in the change of recording device and position, and not simply assuming matched training and test conditions; it explicitly accounts for the domain shift of change in the recording device and position; and since it deals with time-series acoustic data, it connects the study to the temporal modeling discussed in Section 3.1.3. As far as the review herein is concerned, its drawbacks are that it is purely acoustic, that it does not incorporate vision or sensor–vision fusion, and that it does not determine if the model decisions are explainable. It thus lends weight to the argument of non-contact, cross domain diagnosis, but it presents a challenge to the explainable multimodal systems that are still to be realized."
+    },
+    {
+      "section": "130",
+      "heading": "PDF p. 25: 5.4. Persistent Challenges (83346c8bbdb2a267:p25:130:7d3a41523cde)",
+      "pdf_page": 25,
+      "printed_page": "25 of 38",
+      "summary": "Table 7 summarizes the deployment barriers discussed above, how they appear in bear-"
+    },
+    {
+      "section": "131",
+      "heading": "PDF p. 25: 5.4. Persistent Challenges (83346c8bbdb2a267:p25:131:1a28f5b88b3a)",
+      "pdf_page": 25,
+      "printed_page": "25 of 38",
+      "summary": "ing and rotating-machinery diagnosis, and why laboratory benchmarks tend to hide them."
+    },
+    {
+      "section": "132",
+      "heading": "PDF p. 25: 5.4. Persistent Challenges (83346c8bbdb2a267:p25:132:55abc3238dfa)",
+      "pdf_page": 25,
+      "printed_page": "25 of 38",
+      "summary": "Table 7. Deployment barriers for explainable multimodal fault diagnosis of bearings and rotating"
+    },
+    {
+      "section": "133",
+      "heading": "PDF p. 25: 5.4. Persistent Challenges (83346c8bbdb2a267:p25:133:88107fdb21da)",
+      "pdf_page": 25,
+      "printed_page": "25 of 38",
+      "summary": "machinery. Barrier How It Appears in Bearing and Rotating-Machinery Diagnosis Why Benchmarks Hide It Mitigation Reported or Proposed Open Gap Domain shift (machine, sensor, and site) A model trained on one rig fails on another machine, bearing type or sensor position Training and test data come from the same machine and session Transfer learning, domain adaptation, pretraining, and fine-tuning [66,83,88] Cross-machine and cross-site tests are rare Variable speed and load Fault frequencies shift with speed; impact energy varies with load; spectra smear Common datasets use a few fixed speed and load classes Order tracking, speed-normalized inputs, augmentation across speeds Few evaluations at unseen speeds and loads Sensor and background noise Weak incipient signatures are masked by plant noise and interference Synthetic Gaussian noise is added to clean signals Denoising, noise-aware training, multimodal redundancy Validation with real field noise is lacking Class imbalance and scarce labels Few fault samples; seeded faults differ from naturally developed defects Balanced datasets with seeded faults Semi-supervised and anomaly detection, augmentation, transfer learning Natural-damage data are scarce Limited real-world datasets Industrial data are proprietary; few multimodal sets exist Reliance on CWRU-type laboratory data Shared benchmarks with natural damage and several modalities No widely used sensor–vision benchmark was identified Synchronization of sensor and vision data"
+    },
+    {
+      "section": "134",
+      "heading": "PDF p. 25: 5.4. Persistent Challenges (83346c8bbdb2a267:p25:134:1deac5e34a5d)",
+      "pdf_page": 25,
+      "printed_page": "25 of 38",
+      "summary": "Different clocks, sampling rates, and latencies Datasets are already aligned or single modality Hardware triggering, timestamp alignment, tachometer-referenced windows Alignment error is rarely quantified Missing or degraded modality Occluded camera or failed sensor during operation All modalities are available at test time Modality dropout, late-fusion fallback, per-modality confidence Rarely tested Validation of XAI Explanations are judged by visual appearance No engineering ground truth or human study Physics-based checks, faithfulness tests, engineer evaluation Little validation against engineering ground truth"
+    },
+    {
+      "section": "135",
+      "heading": "PDF p. 26: 5.5. Emerging Research Directions (83346c8bbdb2a267:p26:135:0c4923d95948)",
+      "pdf_page": 26,
+      "printed_page": "26 of 38",
+      "summary": "5.5. Emerging Research Directions Recent research tries to overcome these shortcomings with a number of promising approaches: (a) Multi-Sensor and Multimodal Fusion Combining vibration signals with acoustic emission, thermal imaging, motor-current signatures, and visual inspection data can increase diagnostic robustness and information richness [56–58]. Feature-level, decision-level, and model-level fusion improve noise re- silience and can allow incipient or compound faults to be detected earlier, although the evidence is mostly laboratory-based (Section 3.1). Bearing-focused examples include the fusion of multiple sensors with sparse autoencoders and deep belief networks [125], and CNN-based diagnosis from multiple sensors [126]. (b) Time-Series and Temporal Modeling Sequence-aware models such as LSTM networks, temporal convolutional networks, and Transformer-based time-series encoders can learn degradation patterns under non- stationary operating conditions [83]. They represent progressive damage evolution more realistically than static classifiers. (c) Computer Vision for Non-Contact Diagnosis Computer vision methods, including RGB and infrared imaging, are increasingly used to detect surface defects, such as cracks, pitting, erosion, and discoloration [73,113]. Non- contact diagnosis removes the need to install physical sensors and allows remote monitoring in hazardous conditions. Non-contact acoustic sensing from handheld or drone-mounted"
+    },
+    {
+      "section": "136",
+      "heading": "PDF p. 26: 5.5. Emerging Research Directions (83346c8bbdb2a267:p26:136:c48250234ce2)",
+      "pdf_page": 26,
+      "printed_page": "26 of 38",
+      "summary": "microphones is a related direction [66]. However, multi-fault diagnosis and domain transfer with CV-based methods are not well investigated. (d) Digital-Twin and Hybrid Modeling Digital-twin systems that combine physical models with data-driven learning can be more interpretable and predictive [90,118]. They allow real-time monitoring and scenario simulation but require substantial computing power and system-modeling effort."
+    },
+    {
+      "section": "137",
+      "heading": "PDF p. 26: 5.6. Research Gap and Motivation (83346c8bbdb2a267:p26:137:40b82dbee178)",
+      "pdf_page": 26,
+      "printed_page": "26 of 38",
+      "summary": "5.6. Research Gap and Motivation Although deep learning, multimodal fusion, computer vision, and digital-twin tech- nologies have advanced, the reviewed evidence does not yet establish a single industrially validated framework that simultaneously addresses: • Realistic multi-fault diagnosis; • Robust cross-domain generalization; • Integrated explainability; • Non-contact visual diagnostics; • Time-series multimodal information exploitation. The reviewed studies address subsets of these requirements, but the evidence base remains fragmented. For example, sensor–vision fusion has been demonstrated for cross- working-condition gearbox diagnosis [127], multi-sensor XAI has been investigated without vision [128], and event-based vision has been evaluated without sensor fusion [74]. These examples should not be treated as interchangeable evidence. This review therefore proposes X-MFN as a synthesis framework whose components are motivated by the identified gaps;"
+    },
+    {
+      "section": "138",
+      "heading": "PDF p. 26: 5.6. Research Gap and Motivation (83346c8bbdb2a267:p26:138:d2ffdfaf2e5b)",
+      "pdf_page": 26,
+      "printed_page": "26 of 38",
+      "summary": "the proposal itself is not evidence of improved performance. Table 8 provides representative"
+    },
+    {
+      "section": "139",
+      "heading": "PDF p. 26: 5.6. Research Gap and Motivation (83346c8bbdb2a267:p26:139:01aff7e95cde)",
+      "pdf_page": 26,
+      "printed_page": "26 of 38",
+      "summary": "numerical results, together with their datasets and protocols, while explicitly cautioning against cross-study ranking."
+    },
+    {
+      "section": "140",
+      "heading": "PDF p. 27: 5.6. Research Gap and Motivation (83346c8bbdb2a267:p27:140:9295cae660bb)",
+      "pdf_page": 27,
+      "printed_page": "27 of 38",
+      "summary": "Table 8. Study-specific quantitative evidence from representative sensor–vision, multi-sensor, and unimodal studies."
+    },
+    {
+      "section": "141",
+      "heading": "PDF p. 27: 5.6. Research Gap and Motivation (83346c8bbdb2a267:p27:141:e7360edeb9cf)",
+      "pdf_page": 27,
+      "printed_page": "27 of 38",
+      "summary": "Study/ Method Input Modality Dataset and Operating Conditions Fault Task Fusion Level Reported Quantitative Result Validation Protocol XAI Interpretation/ Limitation Mao et al. (2022), FDACNN [127] Vibration + infrared thermal images Gearbox test rig; 3000 rpm; four load domains (L0, L30, L70, L100); five health states Structural tooth breakage and non-structural oil-condition faults Data-level sensor–vision fusion + domain adaptation Target-domain accuracy: 100.00% (L0 → L30), 98.98% (L0 → L70), 100.00% (L30 → L70), 100.00% (L70 → L0), 96.67% (L0 → L100) Cross-load transfer tasks; source and unlabeled target domains; study reports modality- specific train/test allocation—consult original protocol when reproducing Not reported as a validated XAI method Direct sensor–vision example; gearbox rather than isolated bearing diagnosis; results are study-specific Gawde et al. (2024), RF multi-sensor [128] Vibration + temperature + current (no vision) Experimental rotating-machine test rig;"
+    },
+    {
+      "section": "142",
+      "heading": "PDF p. 27: 5.6. Research Gap and Motivation (83346c8bbdb2a267:p27:142:cb8961e53538)",
+      "pdf_page": 27,
+      "printed_page": "27 of 38",
+      "summary": "800, 1000, and 1200 rpm; 8"
+    },
+    {
+      "section": "143",
+      "heading": "PDF p. 27: 5.6. Research Gap and Motivation (83346c8bbdb2a267:p27:143:1c2c72ef96c9)",
+      "pdf_page": 27,
+      "printed_page": "27 of 38",
+      "summary": "kHz acquisition Nine machinery states, including bearing defect, unbalance, and misalignment Multi-sensor feature fusion; no vision Validation accuracy/preci-"
+    },
+    {
+      "section": "144",
+      "heading": "PDF p. 27: 5.6. Research Gap and Motivation (83346c8bbdb2a267:p27:144:bffc2be4f7ab)",
+      "pdf_page": 27,
+      "printed_page": "27 of 38",
+      "summary": "sion/recall/F1 ="
+    },
+    {
+      "section": "145",
+      "heading": "PDF p. 27: 5.6. Research Gap and Motivation (83346c8bbdb2a267:p27:145:0be9a8551429)",
+      "pdf_page": 27,
+      "printed_page": "27 of 38",
+      "summary": "0.99/0.99/0.99/0.99 for RF"
+    },
+    {
+      "section": "146",
+      "heading": "PDF p. 27: 5.6. Research Gap and Motivation (83346c8bbdb2a267:p27:146:44364ea066c7)",
+      "pdf_page": 27,
+      "printed_page": "27 of 38",
+      "summary": "in multi-sensor, multi-location setting Validation set reported as"
+    },
+    {
+      "section": "147",
+      "heading": "PDF p. 27: 5.6. Research Gap and Motivation (83346c8bbdb2a267:p27:147:9531213c4642)",
+      "pdf_page": 27,
+      "printed_page": "27 of 38",
+      "summary": "n = 337; multiple speed"
+    },
+    {
+      "section": "148",
+      "heading": "PDF p. 27: 5.6. Research Gap and Motivation (83346c8bbdb2a267:p27:148:d81e9203d558)",
+      "pdf_page": 27,
+      "printed_page": "27 of 38",
+      "summary": "conditions LIME and feature-importance analysis Supporting multi-sensor evidence, not sensor–vision fusion; small experimental setup Ong et al. (2024), CNN [58] Vibration features and thermal images assessed as separate input conditions Worm-gear testbed; vibration, 2.56 kHz; thermal images every 15 s; healthy, chipped-tooth and broken-tooth states Three gearbox health classes No joint fusion result reported for the compared CNN inputs CNN accuracy: 96.78% using vibration features; 100% using thermal- image features Experimental testbed; study reports class-level confusion matrices; exact split protocol should be read from original article Not reported Useful modality comparison, but these two scores are not a sensor– vision fusion benchmark and should not be compared directly Jin et al. (2025), EViT [74] Event-based vision only ER-16K bearing test platform; 1200, 1500, and 1800 rpm; four health states Healthy, inner-race, rolling-element, and outer-race defects Unimodal vision; no sensor–vision fusion"
+    },
+    {
+      "section": "149",
+      "heading": "PDF p. 27: 5.6. Research Gap and Motivation (83346c8bbdb2a267:p27:149:53adac1bab68)",
+      "pdf_page": 27,
+      "printed_page": "27 of 38",
+      "summary": "EViT task B1: 98.8 ± 0.3%"
+    },
+    {
+      "section": "150",
+      "heading": "PDF p. 27: 5.6. Research Gap and Motivation (83346c8bbdb2a267:p27:150:a5b53486787a)",
+      "pdf_page": 27,
+      "printed_page": "27 of 38",
+      "summary": "test accuracy at 1200 rpm Reported 2000 training and 1000 testing samples for the single-speed task; other tasks cover multiple speeds Attention/ model-internal visual pathways; not sensor–vision XAI Vision-only evidence; artificial defects and a laboratory test platform"
+    },
+    {
+      "section": "151",
+      "heading": "PDF p. 28: 5.7. Conceptual Pipeline Proposed (83346c8bbdb2a267:p28:151:52be42025886)",
+      "pdf_page": 28,
+      "printed_page": "28 of 38",
+      "summary": "5.7. Conceptual Pipeline Proposed X-MFN is proposed as a conceptual architecture for explainable sensor–vision-based"
+    },
+    {
+      "section": "152",
+      "heading": "PDF p. 28: 5.7. Conceptual Pipeline Proposed (83346c8bbdb2a267:p28:152:7f9424450cc7)",
+      "pdf_page": 28,
+      "printed_page": "28 of 38",
+      "summary": "fault diagnosis of bearing-supported rotating machinery, as illustrated in Figure 7. It is"
+    },
+    {
+      "section": "153",
+      "heading": "PDF p. 28: 5.7. Conceptual Pipeline Proposed (83346c8bbdb2a267:p28:153:4fa3527e176b)",
+      "pdf_page": 28,
+      "printed_page": "28 of 38",
+      "summary": "intended to organize modality acquisition, synchronization, feature extraction, fusion, classification, and explanation in one pipeline. The framework has not been implemented or experimentally validated in this review; consequently, no accuracy, robustness or edge- deployment advantage is claimed."
+    },
+    {
+      "section": "154",
+      "heading": "PDF p. 28: 5.7. Conceptual Pipeline Proposed (83346c8bbdb2a267:p28:154:7f7222d9fdea)",
+      "pdf_page": 28,
+      "printed_page": "28 of 38",
+      "summary": "Figure 7. Proposed conceptual X-MFN pipeline."
+    },
+    {
+      "section": "155",
+      "heading": "PDF p. 28: 5.7. Conceptual Pipeline Proposed (83346c8bbdb2a267:p28:155:8d3c13ef38cc)",
+      "pdf_page": 28,
+      "printed_page": "28 of 38",
+      "summary": "Stage 1: Multimodal acquisition and synchronization. Sensor streams (for example, vibration, acoustic emission, and motor current) and visual streams (RGB, infrared/thermal, or event-based video) are acquired with timestamps. Where possible, a shared hardware clock or trigger should be used. If independent clocks are unavoidable, timestamp alignment and resampling/windowing are required. Sensor windows may be referenced to shaft angle when a tachometer is available. The residual alignment error, camera frame rate, sensor sampling rate, and dropped-sample rate should be measured and reported. Preprocessing includes signal filtering, normalization, image calibration, and quality checks. Stage 2: Modality-specific encoders and fusion. The sensor branch may use a 1-D CNN or temporal convolutional network (TCN) to represent time- and frequency-domain signal patterns. The vision branch may use a CNN or vision transformer to represent surface,"
+    },
+    {
+      "section": "156",
+      "heading": "PDF p. 29: 5.7. Conceptual Pipeline Proposed (83346c8bbdb2a267:p29:156:a2b44cbf04c1)",
+      "pdf_page": 29,
+      "printed_page": "29 of 38",
+      "summary": "thermal, or motion features. The resulting embeddings are projected to compatible dimen- sions and aligned by synchronized time windows. The proposed Hierarchical Multiscale Attention Fusion (HMAF) module then models within-modality feature relationships and cross-modal interactions. A fault classifier maps the fused representation to a fault class and confidence score. The choice of encoder and fusion level should be compared with simpler early-, intermediate-, and late-fusion baselines. The main pipeline is a two-branch design. The Vision Branch uses a vision encoder (e.g., EfficientNet or ResNet variant) that has an internal attention visualization layer (Grad- CAM) to identify the spatial features of RGB and thermal images. The Sensor Branch applies a temporal feature extractor (e.g., temporal convolutional network, TCN) to synchronized vibration and acoustic signals, which yields weighted sensor features. The proposed Hierarchical Multiscale Attention Fusion (HMAF) module consists of two complementary attention mechanisms. First, intra-modality attention captures rela- tionships among features within each modality independently, including temporal and frequency-related characteristics within the sensor branch and spatial or thermal character- istics within the vision branch. Second, inter-modality attention establishes relationships between the extracted sensor and vision representations to identify complementary cross-"
+    },
+    {
+      "section": "157",
+      "heading": "PDF p. 29: 5.7. Conceptual Pipeline Proposed (83346c8bbdb2a267:p29:157:f6ae4bc1e5dc)",
+      "pdf_page": 29,
+      "printed_page": "29 of 38",
+      "summary": "modal information. The resulting fused representation is subsequently provided to the fault-classification module. The feature attribution maps are created on a visual and a temporal level. This fused representation is then layered after each other with a fault classifier and the final diagnosis output is obtained. The performance of a classification model should be evaluated in validation to determine whether the Explanation Generator introduces loss of performance in classification and whether the explanations are faithful or not, using a parallel Explanation Generator that provides multi-level explanations, such as feature-importance ranking, image-attribution heat maps, and reasoning behind decisions. Stage 3: Explainability and validation. Sensor explanations may use SHAP or tem- poral feature attribution; visual explanations may use Grad-CAM or an equivalent image- attribution method. Attention weights can be inspected as model diagnostics but should not be presented as faithful explanations without validation. Proposed validation includes unimodal baselines, modality-ablation experiments, cross-speed and cross-load tests, cross- machine testing, missing-modality and occlusion tests, explanation perturbation/deletion tests, parameter-randomization sanity checks, physics-based checks against bearing fault frequencies, and expert assessment. Performance metrics, latency, memory, and power"
+    },
+    {
+      "section": "158",
+      "heading": "PDF p. 29: 5.7. Conceptual Pipeline Proposed (83346c8bbdb2a267:p29:158:d9257b765610)",
+      "pdf_page": 29,
+      "printed_page": "29 of 38",
+      "summary": "should be measured on the intended hardware. These are proposed experiments, not results obtained in this review. The potential motivation for X-MFN is the structured combination of complemen- tary information: sensor signals can capture internal dynamic behavior, while visual and thermal streams can reveal accessible surface or thermal anomalies. Separate encoders preserve modality-specific representations, and feature-level cross-modal attention pro- vides a mechanism for learning interactions before classification. This design may be advantageous where both modalities contain complementary fault information, but it also introduces synchronization, calibration, missing-input, and computational burdens. The architecture is therefore a testable research proposal, not a demonstrated lightweight or edge-deployable solution."
+    },
+    {
+      "section": "159",
+      "heading": "PDF p. 29: 5.8. Rotating Machinery Fault Diagnosis Dataset (83346c8bbdb2a267:p29:159:f6c1ad378d90)",
+      "pdf_page": 29,
+      "printed_page": "29 of 38",
+      "summary": "5.8. Rotating Machinery Fault Diagnosis Dataset Openly available datasets have played a major role in the development of fault-"
+    },
+    {
+      "section": "160",
+      "heading": "PDF p. 29: 5.8. Rotating Machinery Fault Diagnosis Dataset (83346c8bbdb2a267:p29:160:bbad4662feeb)",
+      "pdf_page": 29,
+      "printed_page": "29 of 38",
+      "summary": "diagnosis research, but they also shape, and limit, what the literature can show. Table 9"
+    },
+    {
+      "section": "161",
+      "heading": "PDF p. 29: 5.8. Rotating Machinery Fault Diagnosis Dataset (83346c8bbdb2a267:p29:161:7185749f08b7)",
+      "pdf_page": 29,
+      "printed_page": "29 of 38",
+      "summary": "lists the main datasets used for bearing and rotating-machinery diagnosis, together with their modalities, fault types, operating conditions, and limitations, and indicates whether"
+    },
+    {
+      "section": "162",
+      "heading": "PDF p. 30: 5.8. Rotating Machinery Fault Diagnosis Dataset (83346c8bbdb2a267:p30:162:0cde79801a17)",
+      "pdf_page": 30,
+      "printed_page": "30 of 38",
+      "summary": "they support multimodal learning. The Case Western Reserve University (CWRU) bearing dataset [67,120] is the most widely used benchmark; it provides vibration signals under four motor loads and several seeded fault sizes, but it is restricted to laboratory conditions, single-point seeded faults, and vibration only. The Paderborn University dataset adds motor-current signals and includes bearings with naturally developed damage, as well as artificial damage, under four operating conditions [68]. The Machinery Failure Prevention Technology (MFPT) dataset provides baseline, outer-race, and inner-race recordings and a few real-world recordings, but with few samples. Run-to-failure datasets (XJTU-SY [69], PRONOSTIA/FEMTO-ST [70], and IMS [71]) support degradation and remaining-useful- life studies. The MaFaulDa dataset provides vibration and microphone signals for several fault types, which makes it one of the few openly available sets that combine vibration with sound. Real industrial data, for example, from wind turbines or centrifugal pumps, are frequently proprietary and bring class imbalance, noise, and domain shift [56]."
+    },
+    {
+      "section": "163",
+      "heading": "PDF p. 30: 5.8. Rotating Machinery Fault Diagnosis Dataset (83346c8bbdb2a267:p30:163:8b3dde55a81e)",
+      "pdf_page": 30,
+      "printed_page": "30 of 38",
+      "summary": "Table 9. Main datasets for bearing and rotating-machinery diagnosis."
+    },
+    {
+      "section": "164",
+      "heading": "PDF p. 30: 5.8. Rotating Machinery Fault Diagnosis Dataset (83346c8bbdb2a267:p30:164:21430dab9390)",
+      "pdf_page": 30,
+      "printed_page": "30 of 38",
+      "summary": "Dataset Modalities Components and Fault Types Operating Conditions Size and Sampling Multimodal? Main Limitations CWRU [67,120] Vibration (drive-end, fan-end, and base accelerometers) Ball bearings; seeded single-point faults (inner race, outer race, and ball) of several diameters Motor load 0–3 hp (about 1730–1797 rpm) 12 kHz and 48 kHz recordings No Laboratory conditions; seeded faults; vibration only; near-saturated accuracy; split-dependent results Paderborn University [68] Vibration and motor current (also speed, torque, and temperature) 32 bearings: healthy, artificially damaged, and naturally damaged (accelerated life tests) Four operating conditions (speed, load torque, and radial force) 64 kHz vibration and current Partly (no vision) No vision; one test rig and bearing type MFPT Vibration Baseline, outer-race, and inner-race faults; a few real-world recordings (for example a wind-turbine bearing) Varying load for outer-race faults Short recordings at about 49 kHz and 98 kHz No Few samples; mostly single faults; vibration only XJTU-SY [69] Vibration (horizontal and vertical) 15 run-to-failure bearings with naturally developed failures Three speed and load conditions 25.6 kHz, periodic one-minute snapshots No Oriented to degradation and life prediction; few bearings; vibration only PRONOSTIA/ FEMTO-ST [70] Vibration and temperature 17 run-to-failure bearings Three speed and load conditions 25.6 kHz vibration; 10 Hz temperature Partly (no vision) Small number of"
+    },
+    {
+      "section": "165",
+      "heading": "PDF p. 30: 5.8. Rotating Machinery Fault Diagnosis Dataset (83346c8bbdb2a267:p30:165:f159479884fa)",
+      "pdf_page": 30,
+      "printed_page": "30 of 38",
+      "summary": "bearings; accelerated aging IMS (NASA/ University of Cincinnati) [71] Vibration Run-to-failure of four bearings per test on one shaft Constant speed (2000 rpm) and radial load 20 kHz No Few runs; single operating condition; limited label detail MaFaulDa Vibration, tachometer, and microphone Unbalance, misalignment, bearing faults, and healthy states Different rotating speeds 1951 recordings at 50 kHz Partly (vibration and sound; no vision) Test-rig data; laboratory sound recording Handheld and drone idler recordings [66] Airborne acoustic (handheld and drone) Belt-conveyor idler faults Industrial site; source and target recording domains Not specified here No (acoustic only) Specific to idlers; availability and size to be confirmed Overuse of laboratory benchmarks. The dominance of CWRU and similar laboratory datasets has three consequences. First, accuracies close to 100% are routinely reported,"
+    },
+    {
+      "section": "166",
+      "heading": "PDF p. 31: 5.8. Rotating Machinery Fault Diagnosis Dataset (83346c8bbdb2a267:p31:166:d1568efdf077)",
+      "pdf_page": 31,
+      "printed_page": "31 of 38",
+      "summary": "which leaves no room to distinguish methods and can hide data leakage when overlapping segments of one recording appear in both the training and test sets. Second, the data contain only vibration, so multimodal and sensor–vision methods cannot be evaluated on them and are instead evaluated on small self-collected datasets that other groups cannot reuse. Third, because training and test data come from the same machine, results say little about cross-machine or cross-site generalization. Credible claims about deployment therefore need (i) cross-dataset validation, that is, training on one dataset and testing on another with a different bearing type and sensors; (ii) cross-condition validation at unseen speeds and loads; (iii) evaluation on naturally developed damage; and (iv) public multimodal datasets with synchronized sensor and vision recordings. The paired handheld and drone recordings used by Alharbi et al. [66] illustrate the kind of source-domain and target-domain data needed for cross-domain evaluation, although they are acoustic-only."
+    },
+    {
+      "section": "167",
+      "heading": "PDF p. 31: 5.9. Key Takeaways (83346c8bbdb2a267:p31:167:6784f2422825)",
+      "pdf_page": 31,
+      "printed_page": "31 of 38",
+      "summary": "5.9. Key Takeaways • Reported gains of sensor–vision fusion over unimodal baselines are study-specific and depend on the dataset, the baseline, and the protocol; no pooled estimate is justified, and independent cross-machine confirmation is lacking. • XAI methods are proposed to support trust and root-cause analysis, but faithfulness, stability, and physical validity are rarely demonstrated; explanations should be checked against fault frequencies, known defect locations, and maintenance-engineer judg- ments [129,130]. • The fusion strategy should be determined according to the deployment criteria; early fusion, intermediate fusion, and temporal fusion make use of cross-modal information, while late fusion allows for the modalities to be absent and for less precise synchro- nization of sensors. • Cross-device and cross-condition studies show that domain shift must be evaluated explicitly; performance on one source–target pair does not establish generalization to other machines, sites, or operating distributions. • Public datasets containing synchronized sensor and vision recordings for bearing and rotating-machinery diagnosis remain an important research requirement. The reviewed literature includes examples of sensor–vision fusion, such as the fusion domain-adaptation CNN [131–133] using vibration signals and images for gearbox di- agnosis reported by Mao et al. [127]. In contrast, other studies investigate multi-sensor"
+    },
+    {
+      "section": "168",
+      "heading": "PDF p. 31: 5.9. Key Takeaways (83346c8bbdb2a267:p31:168:c9b21d26d7ee)",
+      "pdf_page": 31,
+      "printed_page": "31 of 38",
+      "summary": "fusion without vision [128] or vision-based diagnosis without sensor fusion [74]. These approaches represent different modality configurations and should not be treated as equivalent evidence. The available synthesis does not establish a verified numerical breakdown of all included studies according to their input modalities. Therefore, no ex- act count of sensor–vision fusion studies is reported. Further systematic modality-level classification and the development of publicly accessible datasets with synchronized sensor and vision recordings are needed to support reproducible evaluation and cross- condition validation."
+    },
+    {
+      "section": "169",
+      "heading": "PDF p. 31: 6. Conclusions (83346c8bbdb2a267:p31:169:d728caadef57)",
+      "pdf_page": 31,
+      "printed_page": "31 of 38",
+      "summary": "6. Conclusions This review examines explainable fault diagnosis of bearings and bearing-supported rotating machinery, with particular emphasis on sensor–vision fusion and supporting evidence from sensor-only, vision-only, and multi-sensor studies. Contact sensors, such as accelerometers, provide information about internal dynamic behaviour, whereas RGB and thermal imaging offer complementary information about accessible surface conditions and thermal patterns. However, neither modality alone is sufficient for all fault conditions: internal defects may not be visually observable, while image-based inspection can be affected"
+    },
+    {
+      "section": "170",
+      "heading": "PDF p. 32: 6. Conclusions (83346c8bbdb2a267:p32:170:9be68f4390c6)",
+      "pdf_page": 32,
+      "printed_page": "32 of 38",
+      "summary": "by occlusion, illumination variations, and limited accessibility. The main findings of this study are summarized as follows: • Vision-based methods, including RGB, infrared, and event-based imaging, have demon- strated potential for detecting visible surface defects and motion-related abnormalities in rotating machinery. • Sensor–vision fusion has been investigated in a limited number of studies, including vibration and infrared-image fusion under varying working conditions. Multi-sensor fusion studies without visual inputs have also reported improvements over selected single-sensor baselines. These findings represent distinct evidence categories and should not be interpreted as direct evidence of the general superiority of sensor– vision fusion. • Temporal models, including LSTM, TCN, and Transformer-based architectures, can capture dependencies in sequential data. However, their generalization to unseen operating conditions, particularly variations in rotational speed and load, requires more comprehensive cross-condition validation. • Although deep learning models have demonstrated promising diagnostic performance, their decision-making processes often remain difficult to interpret. Existing XAI ap- proaches provide useful insights into model predictions; however, their reliability and practical applicability remain limited by insufficient validation against engineering knowledge, physical fault characteristics, and independent ground-truth evidence,"
+    },
+    {
+      "section": "171",
+      "heading": "PDF p. 32: 6. Conclusions (83346c8bbdb2a267:p32:171:b5c27b2f2698)",
+      "pdf_page": 32,
+      "printed_page": "32 of 38",
+      "summary": "particularly in safety-critical applications. The findings indicate that computer vision has matured in detecting visible surface faults in rotating machinery. Nevertheless, its potential for multi-fault diagnosis, tempo- ral fault analysis, explainable decision-making, and cross-domain generalization remains largely underexplored. Integrating non-contact visual perception with multimodal time- series analysis and engineering-validated XAI offers a promising direction towards develop- ing more interpretable, generalizable, and industry-ready predictive maintenance systems. Future Directions • Develop physics-informed multimodal Transformer architectures that incorporate bearing and gear fault-frequency characteristics into the fusion layers. • Investigate federated learning frameworks to enable privacy-preserving model training across multiple industrial sites without sharing raw data. • Develop lightweight, quantized multimodal models suitable for edge deployment on drones, embedded cameras, and resource-constrained industrial devices. • Establish standardized XAI evaluation criteria based on explanation faithfulness, sta- bility, physics-based validation, and usability for maintenance engineers. • Develop and release publicly available, time-synchronized sensor–vision datasets for bearing fault diagnosis, incorporating naturally developed damage and previously unseen operating conditions."
+    },
+    {
+      "section": "172",
+      "heading": "PDF p. 32: 6. Conclusions (83346c8bbdb2a267:p32:172:8d17dae5551a)",
+      "pdf_page": 32,
+      "printed_page": "32 of 38",
+      "summary": "Supplementary Materials: The following supporting information can be downloaded at: https://www. mdpi.com/article/10.3390/machines14121509/s1, Table S1: PRISMA 2020 checklist. Reference [10] is cited in the Supplementary Materials. Author Contributions: Conceptualization, S.S. and C.B.; methodology, S.S. and C.B.; software, C.B.; writing—original draft preparation, C.B.; writing—review and editing, S.S.; project adminis- tration, and funding acquisition, S.S. All authors have read and agreed to the published version of the manuscript. Funding: This research received no external funding."
+    },
+    {
+      "section": "173",
+      "heading": "PDF p. 33: 6. Conclusions (83346c8bbdb2a267:p33:173:8f3e101fe68d)",
+      "pdf_page": 33,
+      "printed_page": "33 of 38",
+      "summary": "Data Availability Statement: No new data were created or analyzed in this study. Data sharing is not applicable to this article. Conflicts of Interest: The authors declare no conflicts of interest. Abbreviations The following abbreviations are used in this manuscript: FDI Fault Detection and Isolation XAI Explainable artificial intelligence CV Computer vision CNN Convolutional neural network LSTM Long Short-Term Memory RNN Recurrent neural network AE Acoustic emission MCSA Motor current signature analysis SHAP Shapley Additive Explanations LIME Local Interpretable Model-agnostic Explanations TCN Temporal convolutional network TVOC Time-varying operating condition X-MFN Explainable Multimodal Fusion Network SLR Systematic literature review"
+    }
+  ]
+}

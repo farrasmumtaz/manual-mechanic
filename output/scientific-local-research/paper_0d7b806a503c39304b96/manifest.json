@@ -1,0 +1,3602 @@
+{
+  "slug": "paper_0d7b806a503c39304b96",
+  "title": "Fault Identification Method for Seal Wear State in Hydraulic Cylinder Based on Multi-Sensor Multi-Level Information Fusion",
+  "scope": "general",
+  "manufacturer": "Not applicable: scientific research, not manufacturer documentation",
+  "publisher": "MDPI",
+  "source_host": "doi.org (resolver; original download host not established)",
+  "document_number": "10.3390/lubricants14110423",
+  "revision": "Not stated: source identified by DOI or SHA-256",
+  "url": "https://doi.org/10.3390/lubricants14110423",
+  "source_sha256": "b82996136bfd4059ae2dcb10fffade2c70be2e72b60ba54dde7b6e551df8193c",
+  "rights_status": "local_research_unverified",
+  "applicability": [],
+  "bibliography": {
+    "doi": "10.3390/lubricants14110423",
+    "source_id": "sha256:b82996136bfd4059ae2dcb10fffade2c70be2e72b60ba54dde7b6e551df8193c",
+    "title": "Fault Identification Method for Seal Wear State in Hydraulic Cylinder Based on Multi-Sensor Multi-Level Information Fusion",
+    "authors": [
+      "Donghong Cheng",
+      "Qingqing Tian",
+      "Rui Xu",
+      "Xinglu Wang",
+      "Lichen Gu",
+      "Xinrong Zhang"
+    ],
+    "year": 2026,
+    "publisher": "MDPI",
+    "venue": "Lubricants",
+    "license": "CC-BY-version-unspecified",
+    "registry_endpoint": "",
+    "verified_at": "2026-12-22T07:19:59.676573+00:00",
+    "acceptance_policy": "local_research",
+    "verification_scope": "Audit core metadata matched to local PDF; license and registry not evaluated"
+  },
+  "content_type": "local_research_source_text",
+  "modification_notice": "Front matter, reference section and trailing matter, repeated margins and extraction noise removed; whitespace/Unicode normalized; page-bounded chunks. Not technical approval.",
+  "sections": [
+    {
+      "section": "1",
+      "heading": "PDF p. 1: Abstract (b82996136bfd4059:p1:1:d44a3572f668)",
+      "pdf_page": 1,
+      "printed_page": "not detected; PDF p. 1",
+      "summary": "Abstract Internal leakage caused by seal wear is one of the most common faults in hydraulic cylinders, and the timely diagnosis of seal wear and internal leakage is crucial for ensuring the reliable operation of hydraulic systems. Therefore, a diagnostic method based on multi- sensor, multi-level information fusion is proposed in this paper. First, an improved wavelet threshold denoising method based on ensemble empirical mode decomposition (IWTD- EEMD) is used to denoise and preprocess multi-sensor signals, which makes fault features more obvious. Secondly, statistical features are extracted from the preprocessed signals to form the original feature set. Then, the coupled feature selection method combining the distance evaluation technique (DET) and max-correlation min-redundancy (mRMR) is used to optimize the original feature set, forming the optimal feature subset to achieve feature-level information fusion. Finally, decision-level fusion diagnosis is performed based on a convolutional neural network (CNN) and Dempster–Shafer (D-S) evidence theory. The experiments are conducted under five load conditions, and the proposed method achieves a diagnostic accuracy of 99.26%. Compared with SVM, BPNN, and DBN models, the proposed method demonstrates superior performance in identifying seal wear states, indicating that it can effectively determine the severity of seal wear. However, this study"
+    },
+    {
+      "section": "2",
+      "heading": "PDF p. 1: Abstract (b82996136bfd4059:p1:2:e049936ae0bf)",
+      "pdf_page": 1,
+      "printed_page": "not detected; PDF p. 1",
+      "summary": "relies on a limited experimental dataset and does not directly measure actual leakage flow rates. Further validation on independent seals and unseen operating conditions is required before practical application. Keywords: hydraulic cylinder; internal leakage; information fusion; fault diagnosis; seal wear state"
+    },
+    {
+      "section": "3",
+      "heading": "PDF p. 1: 1. Introduction (b82996136bfd4059:p1:3:42abe886fbe7)",
+      "pdf_page": 1,
+      "printed_page": "not detected; PDF p. 1",
+      "summary": "1. Introduction The hydraulic cylinder is a typical energy conversion actuator. Due to its advantages such as high power-to-weight ratio and high thrust-to-weight ratio, it is widely used in various industries and fields such as construction machinery, transportation, oil and gas extraction, and aerospace [1]. As the key component of hydraulic cylinder, the hydraulic reciprocating seal plays an important role in ensuring the safe and efficient operation of hydraulic system. During the operation of the hydraulic cylinder, the seal is constantly in contact and friction with the inner surface of the cylinder barrel or the surface of the piston rod due to factors such as interference fit, medium pressure, and fluid–solid heat Lubricants 2026, 14, 423 https://doi.org/10.3390/lubricants14110423"
+    },
+    {
+      "section": "4",
+      "heading": "PDF p. 2: 1. Introduction (b82996136bfd4059:p2:4:763c64286821)",
+      "pdf_page": 2,
+      "printed_page": "2 of 30",
+      "summary": "exchange [2], which leads to varying levels of seal wear. Slight wear on the seal can cause oil leakage and reduce the efficiency of the hydraulic system, while severe wear can lead to seal failure and cause major safety accidents. Therefore, the early detection of leakage in the hydraulic cylinder is of great significance for the operation and maintenance of the hydraulic system [3]. Hydraulic cylinder leakage can be classified into external leakage and internal leakage. External leakage can be easily detected from the outside, while internal leakage is highly concealed. Before the piston seal completely fails, it is difficult to identify the presence of internal leakage without disassembling and inspecting the hydraulic cylinder [4,5]. Therefore, it is necessary to adopt effective non-intrusive methods to monitor the internal leakage of the hydraulic cylinder. At present, leakage fault monitoring methods are generally divided into two types: analytical-model methods and data-driven methods. The analytical-model method determines the fault states of the system or component by establishing an accurate mathematical model of the system. For instance, An et al. applied the extended Kalman filter method to diagnose leakage faults in hydraulic cylinders [6]. Sepasi et al. developed a fault monitoring method based on the infinite Kalman filter [7]. Wu et al. proposed an adaptive parameter estimation algorithm to identify internal and"
+    },
+    {
+      "section": "5",
+      "heading": "PDF p. 2: 1. Introduction (b82996136bfd4059:p2:5:30068d7d3578)",
+      "pdf_page": 2,
+      "printed_page": "2 of 30",
+      "summary": "external leakage under time-varying loads [8]. Rezazadeh et al. presented a robust leakage detection algorithm based on an adaptive nonlinear observer [9]. Xu et al. designed a nonlinear unknown input observer to detect different fault types such as internal leakage in the hydraulic cylinder, sensor deviation, and proportional valve inaccuracy [10]. Li et al. proposed a fault-tolerant synchronous control algorithm for controlling redundant hydraulic drive systems with internal leakage faults [11]. Dao et al. designed a leakage fault estimation algorithm based on lumped disturbances [12,13]. However, these methods have inherent limitations. Before modeling, a deep understanding of the system and its failure modes is required. The presence of uncertainties such as friction, control valve dead zones, and nonlinear flow in hydraulic systems makes it difficult to precisely model internal leakage, ultimately leading to low diagnostic sensitivity and the inability to detect early faults. The data-driven method achieves fault diagnosis by analyzing and extracting fault- related information from collected historical and real-time data. They typically involve two approaches: signal processing and machine learning. In signal processing, Goharrizi et al. systematically compared the detection effects of wavelet transform, Hilbert–Huang trans- form, and fast Fourier transform on internal leakage, confirming that wavelet transform has"
+    },
+    {
+      "section": "6",
+      "heading": "PDF p. 2: 1. Introduction (b82996136bfd4059:p2:6:33aab3d33e10)",
+      "pdf_page": 2,
+      "printed_page": "2 of 30",
+      "summary": "higher sensitivity [14–16]. Zhao et al. applied wavelet packet decomposition to extract five fault features that can distinguish different leakage levels [17]. Yao et al. used continuous wavelet transform to obtain time–frequency images for detecting internal leakage and its severity [18]. Wu et al. proposed a corresponding detection method based on ensemble empirical mode decomposition [19]. With the development of digital sensors and micropro- cessors, machine learning methods have shown stronger engineering adaptability [20]. Jin et al. adopted wavelet neural networks to automatically identify internal leakage levels [21]. Li et al. used the AdaBoost-BP neural network to evaluate internal leakage [22]. Guo et al. used convolutional neural networks as the diagnostic module, which required pre-installed built-in sensors [23,24]. Qiu et al. proposed an intelligent fault diagnosis method based on energy feature fusion [25]. In addition, the acoustic signature at the leak location also changes when fluid leakage occurs in systems. Therefore, acoustic emission technology has been widely used in leakage monitoring, such as valve leaks [26], pipeline leaks [27,28], hydraulic cylinder leaks [29,30], etc. Chen et al. found that the AE root-mean-square value has a strong linear relationship with internal leakage rate [31]. Zhang et al. proposed a fault diagnosis method combining deep belief networks and complete ensemble empirical mode"
+    },
+    {
+      "section": "7",
+      "heading": "PDF p. 3: 1. Introduction (b82996136bfd4059:p3:7:bb4d9417099b)",
+      "pdf_page": 3,
+      "printed_page": "3 of 30",
+      "summary": "decomposition with adaptive noise technology [32]. However, these methods still encounter several practical challenges in application, such as the reliance on manual experience for feature extraction, the high demand for labeled data in the model, and the need to modify the hydraulic cylinder structure for some solutions. The working environment of fluid transmission systems is harsh, and operation condi- tion recognition or fault diagnosis of machine equipment based on a single sensor (whether internal or external) is affected by various factors such as background noise, sensor accu- racy, and feature stability. Compared with single-sensor systems, multi-sensor information can significantly improve the accuracy of equipment status or fault diagnosis, effectively avoiding the limitations of low recognition precision and poor fault tolerance inherent in single-sensor systems [33]. For example, Li et al. used pressure sensors to take the inlet and outlet pressures and the pressure difference between the two chambers as monitoring parameters and proposed a method for identifying internal leakage in hydraulic cylin- ders based on the intrinsic mode functions of random forests [34]. Zhao et al. discussed the extraction of the sealing wear characteristics of the hydraulic cylinder piston based on the monitoring data from multiple sensors (such as grating sensors, pressure sensors, displacement sensors, etc.) [35,36], and established a reliability prediction model for hy-"
+    },
+    {
+      "section": "8",
+      "heading": "PDF p. 3: 1. Introduction (b82996136bfd4059:p3:8:16231c05e699)",
+      "pdf_page": 3,
+      "printed_page": "3 of 30",
+      "summary": "draulic reciprocating seals using the sealing wear characteristic parameters [37]. Jose et al. proposed an early detection and classification method for internal leakage of hydraulic excavator arm hydraulic cylinders based on the pressure in the hydraulic cylinder chamber and the angular displacement signal of the boom arm, using a support vector machine [38]. The above analysis indicates that the operating conditions of hydraulic reciprocating seals are complex and variable. The accuracy of sensors and signal processing methods can both affect the monitoring results. The single-sensor method is difficult to compre- hensively capture information about the internal leakage state. At the same time, internal leakage caused by seal wear often affects multi-dimensional parameters such as pressure, displacement, and friction force. Although previous studies have explored multi-sensor diagnosis, most of them relied on single-level fusion strategies or pre-installed sensors, which are often limited by the inherent structure of the hydraulic cylinder and suscepti- ble to complex background noise. To overcome these limitations, this paper proposes a two-level multi-sensor information fusion architecture that combines feature-level selection (DET and mRMR) with decision-level fusion (D-S evidence theory) to effectively eliminate redundant information and improve diagnostic accuracy. Furthermore, to overcome the"
+    },
+    {
+      "section": "9",
+      "heading": "PDF p. 3: 1. Introduction (b82996136bfd4059:p3:9:a47d59d1a44e)",
+      "pdf_page": 3,
+      "printed_page": "3 of 30",
+      "summary": "limitations of relying on purely simulated data or internal sensors, this study does not rely on simulation data, but instead manually fabricates seals with different wear levels and uses external multi-sensors to capture multiple physical field responses, thereby providing a new paradigm for establishing the intrinsic link between physical wear and early diagnosis."
+    },
+    {
+      "section": "10",
+      "heading": "PDF p. 3: 2. Internal Leakage Study (b82996136bfd4059:p3:10:074f8894ea71)",
+      "pdf_page": 3,
+      "printed_page": "3 of 30",
+      "summary": "2. Internal Leakage Study"
+    },
+    {
+      "section": "11",
+      "heading": "PDF p. 3: 2.1. Leakage Description (b82996136bfd4059:p3:11:39f2ecaefc93)",
+      "pdf_page": 3,
+      "printed_page": "3 of 30",
+      "summary": "2.1. Leakage Description"
+    },
+    {
+      "section": "12",
+      "heading": "PDF p. 3: 2.1. Leakage Description (b82996136bfd4059:p3:12:c242dcfcb8f1)",
+      "pdf_page": 3,
+      "printed_page": "3 of 30",
+      "summary": "Figure 1 shows the schematic diagram of the internal leakage principle in the hydraulic"
+    },
+    {
+      "section": "13",
+      "heading": "PDF p. 3: 2.1. Leakage Description (b82996136bfd4059:p3:13:341c156c1cb7)",
+      "pdf_page": 3,
+      "printed_page": "3 of 30",
+      "summary": "cylinder. It can be seen that there is always seal clearance between the piston seal and the inner cylinder wall. When the piston rod extends to drive the load, the high-pressure oil in the rodless chamber leaks into the rod chamber through the piston seal clearance. After long-term operation of hydraulic cylinders, the piston seal clearance increases due to friction and wear; the internal leakage increases accordingly."
+    },
+    {
+      "section": "14",
+      "heading": "PDF p. 4: 2.1. Leakage Description (b82996136bfd4059:p4:14:5cdf8e8fffa0)",
+      "pdf_page": 4,
+      "printed_page": "4 of 30",
+      "summary": "Figure 1. Schematic diagram of the internal leakage principle in hydraulic cylinder."
+    },
+    {
+      "section": "15",
+      "heading": "PDF p. 4: 2.2. Simulation Analysis (b82996136bfd4059:p4:15:de0b6ecab0bf)",
+      "pdf_page": 4,
+      "printed_page": "4 of 30",
+      "summary": "2.2. Simulation Analysis For data-driven hydraulic cylinder internal leakage fault diagnosis, it is necessary to obtain the signal variation characteristics of the hydraulic cylinder under various internal leakage conditions in advance. Simcenter Amesim software is an advanced multidisciplinary simulation platform that can perform dynamic and static characteristic analysis for complex"
+    },
+    {
+      "section": "16",
+      "heading": "PDF p. 4: 2.2. Simulation Analysis (b82996136bfd4059:p4:16:d2b3925e30e4)",
+      "pdf_page": 4,
+      "printed_page": "4 of 30",
+      "summary": "electromechanical-hydraulic systems. Figure 2 shows the internal leakage simulation model"
+    },
+    {
+      "section": "17",
+      "heading": "PDF p. 4: 2.2. Simulation Analysis (b82996136bfd4059:p4:17:0c3371d0345a)",
+      "pdf_page": 4,
+      "printed_page": "4 of 30",
+      "summary": "of the hydraulic cylinder established using the software. By adjusting the clearance height of the leakage module to simulate the change in the seal clearance caused by wear, the clearance height in the leakage module represents the equivalent hydraulic leakage clearance, which is a macroscopic parameter that integrates wear-induced material loss, surface roughness, elastic deformation, and oil film thickness. The main parameters of the simulation model"
+    },
+    {
+      "section": "18",
+      "heading": "PDF p. 4: 2.2. Simulation Analysis (b82996136bfd4059:p4:18:89be8cf952fa)",
+      "pdf_page": 4,
+      "printed_page": "4 of 30",
+      "summary": "are shown in Table 1."
+    },
+    {
+      "section": "19",
+      "heading": "PDF p. 4: 2.2. Simulation Analysis (b82996136bfd4059:p4:19:2aad820835b1)",
+      "pdf_page": 4,
+      "printed_page": "4 of 30",
+      "summary": "Figure 2. Simulation model of the internal leakage in hydraulic cylinder."
+    },
+    {
+      "section": "20",
+      "heading": "PDF p. 4: 2.2. Simulation Analysis (b82996136bfd4059:p4:20:bf18786a30dd)",
+      "pdf_page": 4,
+      "printed_page": "4 of 30",
+      "summary": "Table 1. Main parameters of the simulation model."
+    },
+    {
+      "section": "21",
+      "heading": "PDF p. 4: 2.2. Simulation Analysis (b82996136bfd4059:p4:21:4fe83e51c121)",
+      "pdf_page": 4,
+      "printed_page": "4 of 30",
+      "summary": "Parameter Type Value Motor speed (r/min) 2000 Pump displacement (mL/r) 6 Relief valve set pressure (MPa) 10 Rated current of directional valve (mA) 40 Cylinder inside diameter (mm) 63 Piston rod diameter (mm) 36 Piston rod stroke (mm) 300 Clearance length of leakage module (mm) 10 Clearance height of leakage module (mm) 0.2, 0.25, 0.3"
+    },
+    {
+      "section": "22",
+      "heading": "PDF p. 5: 2.2. Simulation Analysis (b82996136bfd4059:p5:22:3608ed3bf68b)",
+      "pdf_page": 5,
+      "printed_page": "5 of 30",
+      "summary": "During the reciprocating movement of the hydraulic cylinder, the extension and re- traction of the piston rod are achieved by switching the position of the solenoid directional control valve spool. The control current of the directional valve is achieved through seg-"
+    },
+    {
+      "section": "23",
+      "heading": "PDF p. 5: 2.2. Simulation Analysis (b82996136bfd4059:p5:23:584979d1e598)",
+      "pdf_page": 5,
+      "printed_page": "5 of 30",
+      "summary": "mented linear functions to move the spool. As shown in Figure 3, the hydraulic cylinder"
+    },
+    {
+      "section": "24",
+      "heading": "PDF p. 5: 2.2. Simulation Analysis (b82996136bfd4059:p5:24:6d82b4ea34fd)",
+      "pdf_page": 5,
+      "printed_page": "5 of 30",
+      "summary": "piston rod completes one reciprocating movement, and the switching signal of the direc- tional valve is divided into four stages. In the 0–1 s, the control current is 0 mA (the spool is in the middle position); In the 1–6 s, the control current is −40 mA (the spool is in the right position). In the 6–8 s, the control current is 0 mA (the spool returns to the middle position). In the 8–14 s, the control current is 40 mA (the spool is in the left position)."
+    },
+    {
+      "section": "25",
+      "heading": "PDF p. 5: 2.2. Simulation Analysis (b82996136bfd4059:p5:25:04935a46f4c2)",
+      "pdf_page": 5,
+      "printed_page": "5 of 30",
+      "summary": "Figure 3. Input current of the directional valve."
+    },
+    {
+      "section": "26",
+      "heading": "PDF p. 5: 2.2. Simulation Analysis (b82996136bfd4059:p5:26:2166b57e171d)",
+      "pdf_page": 5,
+      "printed_page": "5 of 30",
+      "summary": "Figure 4 shows the influence of different internal leakage levels on the piston rod"
+    },
+    {
+      "section": "27",
+      "heading": "PDF p. 5: 2.2. Simulation Analysis (b82996136bfd4059:p5:27:f9b7b33018f5)",
+      "pdf_page": 5,
+      "printed_page": "5 of 30",
+      "summary": "displacement, rodless chamber pressure, and piston friction force signals of the hydraulic"
+    },
+    {
+      "section": "28",
+      "heading": "PDF p. 5: 2.2. Simulation Analysis (b82996136bfd4059:p5:28:2e5c8d349437)",
+      "pdf_page": 5,
+      "printed_page": "5 of 30",
+      "summary": "cylinder. Combining Figure 3, since the directional valve is de-energized between 0 and"
+    },
+    {
+      "section": "29",
+      "heading": "PDF p. 5: 2.2. Simulation Analysis (b82996136bfd4059:p5:29:f7a49500d0f6)",
+      "pdf_page": 5,
+      "printed_page": "5 of 30",
+      "summary": "1 s, the oil output by the hydraulic pump cannot enter the two chambers of the hydraulic cylinder. Therefore, the piston rod displacement, rodless chamber pressure, and friction force are all 0. From 1 to 6 s, the right side of the directional valve is energized, and the high-pressure oil enters the rodless chamber of the hydraulic cylinder to drive the piston rod to extend. At this time, the piston rod displacement displays a typically linear rise, with the rodless chamber pressure and piston friction force also increasing accordingly. When the piston rod stops extending at its maximum stroke of 300 mm, the rodless chamber pressure increases instantaneously, and the friction force on the piston is zero. Meanwhile, it is clearly observed that the pressure amplitude variation is greatest when the seal clearance is 0.2 mm, almost approaching the relief valve set pressure (10 MPa), while the pressure amplitude variation is smallest when the seal clearance is 0.3 mm. This is mainly because the internal leakage decreases as the piston seal clearance decreases, resulting in a more significant pressure-holding effect. Within 6 to 8 s, the directional valve is in the middle position, and the piston rod remains almost unchanged at the maximum stroke position. At this time, the rodless chamber pressure is highest when the seal clearance is 0.2 mm and lowest when it is 0.3 mm. This is because, in the fully extended state, the direction of the load"
+    },
+    {
+      "section": "30",
+      "heading": "PDF p. 5: 2.2. Simulation Analysis (b82996136bfd4059:p5:30:eb3d73ffde20)",
+      "pdf_page": 5,
+      "printed_page": "5 of 30",
+      "summary": "force is opposite to the direction of extension, and the seal clearance of 0.2 mm maintains better sealing performance; thus, the rodless chamber pressure is higher. During 8 and 14 s, the left side of the directional valve is energized, and the hydraulic cylinder piston rod is retracted. The piston rod displacement curve decreases linearly, and the piston friction force increases in the opposite direction. Specifically, the piston rod of the hydraulic cylinder with the seal clearance of 0.2 mm is the first to retract to the 0 mm position, and at this point the rodless chamber pressure reaches 0 MPa. At 12 s, all the piston rods corresponding to the three seal clearances are retracted to the 0 mm position, but the rodless chamber pressure is the lowest at the seal clearance of 0.2 mm and the highest at 0.3 mm. This is because the directional control valve remains energized on the left side, and the high-pressure oil in"
+    },
+    {
+      "section": "31",
+      "heading": "PDF p. 6: 2.2. Simulation Analysis (b82996136bfd4059:p6:31:dc2cb0b4b5e1)",
+      "pdf_page": 6,
+      "printed_page": "6 of 30",
+      "summary": "the rod chamber leaks through the seal clearance into the rodless chamber. The leakage volume is greater at the 0.3 mm clearance, which results in the higher pressure in the rodless"
+    },
+    {
+      "section": "32",
+      "heading": "PDF p. 6: 2.2. Simulation Analysis (b82996136bfd4059:p6:32:933e7c5ae062)",
+      "pdf_page": 6,
+      "printed_page": "6 of 30",
+      "summary": "chamber. Therefore, it can be seen from Figure 4a–c that different internal leakage levels of"
+    },
+    {
+      "section": "33",
+      "heading": "PDF p. 6: 2.2. Simulation Analysis (b82996136bfd4059:p6:33:999bcb87b093)",
+      "pdf_page": 6,
+      "printed_page": "6 of 30",
+      "summary": "the hydraulic cylinder can lead to different effects on the piston rod displacement, rodless chamber pressure, and piston friction force."
+    },
+    {
+      "section": "34",
+      "heading": "PDF p. 6: 2.2. Simulation Analysis (b82996136bfd4059:p6:34:4a7d9514b84f)",
+      "pdf_page": 6,
+      "printed_page": "6 of 30",
+      "summary": "Figure 4. Simulation results under different internal leakage levels: (a) piston rod displacement;"
+    },
+    {
+      "section": "35",
+      "heading": "PDF p. 6: 2.2. Simulation Analysis (b82996136bfd4059:p6:35:8c42348e3ff9)",
+      "pdf_page": 6,
+      "printed_page": "6 of 30",
+      "summary": "(b) rodless chamber pressure; (c) piston friction force."
+    },
+    {
+      "section": "36",
+      "heading": "PDF p. 6: 2.3. Experimental Analysis (b82996136bfd4059:p6:36:deb4bbcc9581)",
+      "pdf_page": 6,
+      "printed_page": "6 of 30",
+      "summary": "2.3. Experimental Analysis"
+    },
+    {
+      "section": "37",
+      "heading": "PDF p. 6: 2.3.1. Preparation of Test Seal Ring (b82996136bfd4059:p6:37:87d32d090b9e)",
+      "pdf_page": 6,
+      "printed_page": "6 of 30",
+      "summary": "2.3.1. Preparation of Test Seal Ring At present, most research on hydraulic cylinder internal leakage simulates the leakage level by adjusting the throttle valve opening installed in parallel between the rod chamber and rodless chamber of the hydraulic cylinder. However, this method ignores the require- ment for minimum stable flow through the throttle valve. When the throttle valve operates at a small opening area, due to the structural characteristics of the valve, the flow rate through the valve exhibits periodic pulsation phenomena that are sometimes high and sometimes low. The smaller the opening, the more severe the pulsation phenomenon, and even intermittent flow interruption may occur, causing the throttle valve to completely lose its working ability. In fact, seal wear is caused by the gradual reduction or migration of the seal material. To more accurately simulate internal leakage in the hydraulic cylinder, this study adopts an accelerated fault-seeding method to produce controlled seal wear levels. First, piston seals of the same model are mounted on the spindle of a small bench-top drilling machine (BG-5158). Then, three seal samples are radially filed to different degrees using the same medium-cut flat file (pitch ~1.2 mm). The filing durations are approximately 30 s, 60 s, and 90 s for slight, medium, and severe wear, respectively. The normal force is applied manually and maintained as consistently as possible by the operator. One new"
+    },
+    {
+      "section": "38",
+      "heading": "PDF p. 7: 2.3.1. Preparation of Test Seal Ring (b82996136bfd4059:p7:38:4b1a239afaf9)",
+      "pdf_page": 7,
+      "printed_page": "7 of 30",
+      "summary": "sample is retained as the reference, yielding four wear levels in total. Finally, four seal samples with different wear levels are prepared for subsequent experiments. The weight analysis of the four samples with different wear levels of the seal is carried out using an"
+    },
+    {
+      "section": "39",
+      "heading": "PDF p. 7: 2.3.1. Preparation of Test Seal Ring (b82996136bfd4059:p7:39:f30810a98871)",
+      "pdf_page": 7,
+      "printed_page": "7 of 30",
+      "summary": "electronic balance (BSM-220.4), and the measurement results are shown in Table 2. The"
+    },
+    {
+      "section": "40",
+      "heading": "PDF p. 7: 2.3.1. Preparation of Test Seal Ring (b82996136bfd4059:p7:40:689e85cbc607)",
+      "pdf_page": 7,
+      "printed_page": "7 of 30",
+      "summary": "four wear levels of the seal are defined as no wear, slight wear, medium wear, and severe"
+    },
+    {
+      "section": "41",
+      "heading": "PDF p. 7: 2.3.1. Preparation of Test Seal Ring (b82996136bfd4059:p7:41:aa55b75deffc)",
+      "pdf_page": 7,
+      "printed_page": "7 of 30",
+      "summary": "wear, as shown in Figure 5. It is acknowledged that this artificial method produces surface"
+    },
+    {
+      "section": "42",
+      "heading": "PDF p. 7: 2.3.1. Preparation of Test Seal Ring (b82996136bfd4059:p7:42:a723ce073f73)",
+      "pdf_page": 7,
+      "printed_page": "7 of 30",
+      "summary": "damage morphologically distinct from the abrasive wear occurring in long-term hydraulic service. However, as the present study focuses on the signal-level consequences of internal leakage severity for fault diagnosis, this method effectively simulates the enlarged leakage path caused by wear and provides distinguishable signal features for fault diagnosis."
+    },
+    {
+      "section": "43",
+      "heading": "PDF p. 7: 2.3.1. Preparation of Test Seal Ring (b82996136bfd4059:p7:43:a02f27fdb76a)",
+      "pdf_page": 7,
+      "printed_page": "7 of 30",
+      "summary": "Table 2. Weight of the seal with different wear levels."
+    },
+    {
+      "section": "44",
+      "heading": "PDF p. 7: 2.3.1. Preparation of Test Seal Ring (b82996136bfd4059:p7:44:6ee991febe46)",
+      "pdf_page": 7,
+      "printed_page": "7 of 30",
+      "summary": "Parameter Type No Wear Slight Wear Medium Wear Severe Wear"
+    },
+    {
+      "section": "45",
+      "heading": "PDF p. 7: 2.3.1. Preparation of Test Seal Ring (b82996136bfd4059:p7:45:3eccf27ab583)",
+      "pdf_page": 7,
+      "printed_page": "7 of 30",
+      "summary": "Weight (g) 14.5422 14.5233 14.4125 14.3269"
+    },
+    {
+      "section": "46",
+      "heading": "PDF p. 7: 2.3.1. Preparation of Test Seal Ring (b82996136bfd4059:p7:46:709af063bfaa)",
+      "pdf_page": 7,
+      "printed_page": "7 of 30",
+      "summary": "Wear weight ratio (%) 0 0.13 0.89 1.48"
+    },
+    {
+      "section": "47",
+      "heading": "PDF p. 7: 2.3.1. Preparation of Test Seal Ring (b82996136bfd4059:p7:47:83dec40f97e1)",
+      "pdf_page": 7,
+      "printed_page": "7 of 30",
+      "summary": "Figure 5. Photograph of hydraulic cylinder composition and piston seal wear: (a) hydraulic cylinder"
+    },
+    {
+      "section": "48",
+      "heading": "PDF p. 7: 2.3.1. Preparation of Test Seal Ring (b82996136bfd4059:p7:48:557424e40a20)",
+      "pdf_page": 7,
+      "printed_page": "7 of 30",
+      "summary": "structure; (b) seal mounted on piston; (c) no wear; (d) slight wear; (e) medium wear; (f) severe wear."
+    },
+    {
+      "section": "49",
+      "heading": "PDF p. 7: 2.3.1. Preparation of Test Seal Ring (b82996136bfd4059:p7:49:a2a267e1cb73)",
+      "pdf_page": 7,
+      "printed_page": "7 of 30",
+      "summary": "Figure 6 shows the 3D surface roughness morphology of four seal wear surfaces"
+    },
+    {
+      "section": "50",
+      "heading": "PDF p. 7: 2.3.1. Preparation of Test Seal Ring (b82996136bfd4059:p7:50:5b7898838a85)",
+      "pdf_page": 7,
+      "printed_page": "7 of 30",
+      "summary": "observed by the UP-24 non-contact dual-mode (white light interference and confocal) 3D"
+    },
+    {
+      "section": "51",
+      "heading": "PDF p. 7: 2.3.1. Preparation of Test Seal Ring (b82996136bfd4059:p7:51:b94b833496e4)",
+      "pdf_page": 7,
+      "printed_page": "7 of 30",
+      "summary": "profilometer produced by Rtec Instruments, Inc. From Figure 6a to Figure 6d, the surface"
+    },
+    {
+      "section": "52",
+      "heading": "PDF p. 7: 2.3.1. Preparation of Test Seal Ring (b82996136bfd4059:p7:52:3cc2a8964f23)",
+      "pdf_page": 7,
+      "printed_page": "7 of 30",
+      "summary": "roughness parameters of the seal increase overall, indicating progressively intensified wear."
+    },
+    {
+      "section": "53",
+      "heading": "PDF p. 7: 2.3.1. Preparation of Test Seal Ring (b82996136bfd4059:p7:53:99dc8dac3b66)",
+      "pdf_page": 7,
+      "printed_page": "7 of 30",
+      "summary": "In Figure 6a, no distinct grooves are observed, and the difference between Sa and Sq is"
+    },
+    {
+      "section": "54",
+      "heading": "PDF p. 7: 2.3.1. Preparation of Test Seal Ring (b82996136bfd4059:p7:54:d0d2eb8f5e87)",
+      "pdf_page": 7,
+      "printed_page": "7 of 30",
+      "summary": "small, suggesting that the seal surface consists mainly of random micro-asperities with"
+    },
+    {
+      "section": "55",
+      "heading": "PDF p. 7: 2.3.1. Preparation of Test Seal Ring (b82996136bfd4059:p7:55:579dc62ccb68)",
+      "pdf_page": 7,
+      "printed_page": "7 of 30",
+      "summary": "slight wear. In Figure 6c, the deep grooves further widen and extreme values increase, with"
+    },
+    {
+      "section": "56",
+      "heading": "PDF p. 7: 2.3.1. Preparation of Test Seal Ring (b82996136bfd4059:p7:56:95e5e45791d3)",
+      "pdf_page": 7,
+      "printed_page": "7 of 30",
+      "summary": "the height distribution deviating from Gaussian, showing that wear shifted from localized"
+    },
+    {
+      "section": "57",
+      "heading": "PDF p. 7: 2.3.1. Preparation of Test Seal Ring (b82996136bfd4059:p7:57:19dff507ecf1)",
+      "pdf_page": 7,
+      "printed_page": "7 of 30",
+      "summary": "scratching to extensive material loss. In Figure 6d, large-scale alternating high–low bands"
+    },
+    {
+      "section": "58",
+      "heading": "PDF p. 7: 2.3.1. Preparation of Test Seal Ring (b82996136bfd4059:p7:58:45e6bb1c49e6)",
+      "pdf_page": 7,
+      "printed_page": "7 of 30",
+      "summary": "emerge, with Sa and Sq becoming close, indicating more uniform wear and the original"
+    },
+    {
+      "section": "59",
+      "heading": "PDF p. 7: 2.3.1. Preparation of Test Seal Ring (b82996136bfd4059:p7:59:29085ee2da74)",
+      "pdf_page": 7,
+      "printed_page": "7 of 30",
+      "summary": "surface morphology being largely destroyed. Figure 7 shows the roughness height profile"
+    },
+    {
+      "section": "60",
+      "heading": "PDF p. 7: 2.3.1. Preparation of Test Seal Ring (b82996136bfd4059:p7:60:ae1939ad4929)",
+      "pdf_page": 7,
+      "printed_page": "7 of 30",
+      "summary": "of a certain radial section. It can be clearly seen that as the degree of seal wear increases, the seal surface presents obvious furrow-like scratches with increasing depth."
+    },
+    {
+      "section": "61",
+      "heading": "PDF p. 8: 2.3.1. Preparation of Test Seal Ring (b82996136bfd4059:p8:61:3d36209ae69c)",
+      "pdf_page": 8,
+      "printed_page": "8 of 30",
+      "summary": "Figure 6. 3D surface profiles of the piston seal with different wear levels: (a) no wear; (b) slight wear;"
+    },
+    {
+      "section": "62",
+      "heading": "PDF p. 8: 2.3.1. Preparation of Test Seal Ring (b82996136bfd4059:p8:62:d0746f48bbf8)",
+      "pdf_page": 8,
+      "printed_page": "8 of 30",
+      "summary": "(c) medium wear; (d) severe wear."
+    },
+    {
+      "section": "63",
+      "heading": "PDF p. 8: 2.3.1. Preparation of Test Seal Ring (b82996136bfd4059:p8:63:94e8d311cd9e)",
+      "pdf_page": 8,
+      "printed_page": "8 of 30",
+      "summary": "Figure 7. Section profile of the piston seal with different wear levels: (a) no wear; (b) slight wear;"
+    },
+    {
+      "section": "64",
+      "heading": "PDF p. 8: 2.3.1. Preparation of Test Seal Ring (b82996136bfd4059:p8:64:d0746f48bbf8)",
+      "pdf_page": 8,
+      "printed_page": "8 of 30",
+      "summary": "(c) medium wear; (d) severe wear."
+    },
+    {
+      "section": "65",
+      "heading": "PDF p. 8: 2.3.2. Experimental Setup (b82996136bfd4059:p8:65:71cfa03ef1de)",
+      "pdf_page": 8,
+      "printed_page": "8 of 30",
+      "summary": "2.3.2. Experimental Setup The internal leakage experiment of the hydraulic cylinders is performed using a multi- functional hydraulic experimental platform developed by our research team [39]. This platform consists of the rotating system and the reciprocating system. For the study of the"
+    },
+    {
+      "section": "66",
+      "heading": "PDF p. 9: 2.3.2. Experimental Setup (b82996136bfd4059:p9:66:345961accf3b)",
+      "pdf_page": 9,
+      "printed_page": "9 of 30",
+      "summary": "internal leakage of the hydraulic cylinder, the reciprocating system is used for operation. The schematic diagram of the system working principle and the photograph of the experimental platform are shown in Figures 8 and 9, respectively."
+    },
+    {
+      "section": "67",
+      "heading": "PDF p. 9: 2.3.2. Experimental Setup (b82996136bfd4059:p9:67:625a4845b058)",
+      "pdf_page": 9,
+      "printed_page": "9 of 30",
+      "summary": "Figure 8. Schematic diagram of the experimental platform."
+    },
+    {
+      "section": "68",
+      "heading": "PDF p. 9: 2.3.2. Experimental Setup (b82996136bfd4059:p9:68:d65d67a142dc)",
+      "pdf_page": 9,
+      "printed_page": "9 of 30",
+      "summary": "Figure 9. Photograph of the experimental platform."
+    },
+    {
+      "section": "69",
+      "heading": "PDF p. 9: 2.3.2. Experimental Setup (b82996136bfd4059:p9:69:4e075db623f5)",
+      "pdf_page": 9,
+      "printed_page": "9 of 30",
+      "summary": "The reciprocating system consists of two identical hydraulic cylinders (experiment cylinder and load cylinder) installed horizontally on the workbench. A force sensor is installed between the piston rods of the two hydraulic cylinders to measure the force in the horizontal direction. During system operation, the servo motor and variable frequency motor are controlled by the HSV-180AD driver (Wuhan, China) and the ABB ACS550"
+    },
+    {
+      "section": "70",
+      "heading": "PDF p. 10: 2.3.2. Experimental Setup (b82996136bfd4059:p10:70:ce07c92d490f)",
+      "pdf_page": 10,
+      "printed_page": "10 of 30",
+      "summary": "inverter (Zurich, Switzerland), which drive the gear pump to supply oil to the experimental cylinder and load cylinder circuits. The extension and retraction of the hydraulic cylinder are controlled by the directional control valve, and the system working pressure is adjusted by the proportional relief valve produced by Huade Hydraulic Technology Co., Ltd (Beijing, China)., which also provides overload protection. The load cylinder generates back pressure through the load valve group to apply simulated load on the experiment cylinder. To facilitate system maintenance, mechanical pressure gauges, thermometers, and level gauges are installed at the key monitoring points of the system. Considering the influence of oil temperature rise on hydraulic performance, the system adopts air-cooled radiators for oil cooling. The human–computer interaction program is developed with LabVIEW 2017 software (National Instruments, Austin, TX, USA) on the industrial computer. The PCI- 1715U card (Taipei, China) enables real-time acquisition, display, and storage of sensor signals, while the PCI-1723 card (Taipei, China) outputs logic control signals to the hardware"
+    },
+    {
+      "section": "71",
+      "heading": "PDF p. 10: 2.3.2. Experimental Setup (b82996136bfd4059:p10:71:560f2a103c79)",
+      "pdf_page": 10,
+      "printed_page": "10 of 30",
+      "summary": "system. The main components of the experimental platform are listed in Table 3."
+    },
+    {
+      "section": "72",
+      "heading": "PDF p. 10: 2.3.2. Experimental Setup (b82996136bfd4059:p10:72:33eee05290c5)",
+      "pdf_page": 10,
+      "printed_page": "10 of 30",
+      "summary": "Table 3. Main components of the experimental bench."
+    },
+    {
+      "section": "73",
+      "heading": "PDF p. 10: 2.3.2. Experimental Setup (b82996136bfd4059:p10:73:d77e6a03fd85)",
+      "pdf_page": 10,
+      "printed_page": "10 of 30",
+      "summary": "Component Name Model Brand Power motor GK6087-6AF61-Neb (experimental cylinder) GOLDEN AGE (Shanghai, China) YVF2-112M-4 (load cylinder) SIMO (Xi'an, China) Hydraulic pump PGP505A0060AJ (experimental cylinder) P ARKER (Bietigheim-Bissingen, Germany) PGP502A0043CH (load cylinder) P ARKER (Bietigheim-Bissingen, Germany) Hydraulic actuator UG21D63/36-300TYCR URANUS (Tianjin, China)"
+    },
+    {
+      "section": "74",
+      "heading": "PDF p. 10: 2.3.2. Experimental Setup (b82996136bfd4059:p10:74:5c2f5c4f94fd)",
+      "pdf_page": 10,
+      "printed_page": "10 of 30",
+      "summary": "Displacement sensor PLD-10-V2, ±0.3% FS. PONREED (Guangzhou, China)"
+    },
+    {
+      "section": "75",
+      "heading": "PDF p. 10: 2.3.2. Experimental Setup (b82996136bfd4059:p10:75:559e4fdaa3b3)",
+      "pdf_page": 10,
+      "printed_page": "10 of 30",
+      "summary": "Pressure sensor BP934201B, ±0.2% FS. HTDZ (Baoji, China)"
+    },
+    {
+      "section": "76",
+      "heading": "PDF p. 10: 2.3.2. Experimental Setup (b82996136bfd4059:p10:76:eefe13c16fdc)",
+      "pdf_page": 10,
+      "printed_page": "10 of 30",
+      "summary": "Force sensor PLD204A2-5T, ±0.05% FS. PONREED (Guangzhou, China)"
+    },
+    {
+      "section": "77",
+      "heading": "PDF p. 10: 2.3.2. Experimental Setup (b82996136bfd4059:p10:77:531f422c6905)",
+      "pdf_page": 10,
+      "printed_page": "10 of 30",
+      "summary": "Proportional relief valve DBEM10-30B/315YM (safety valve) HUADE (Beijing, China) AGMZO-TERS-PS-10/315/Y (load valve) ATOS (Sesto Calende, Italy) Directional valve WDPFA10-ADB-V-65-G24_WD WANDFLUH (Frutigen, Switzerland) WDMFA10-ACB-G24_WD WANDFLUH (Frutigen, Switzerland) Acquisition card PCI-1715U, 12 bit ADV ANTECH (Taipei, China) Control card PCI-1723, 16 bit ADV ANTECH (Taipei, China) Computer IPC-810 EVOC (Shenzhen, China)"
+    },
+    {
+      "section": "78",
+      "heading": "PDF p. 10: 2.3.2. Experimental Setup (b82996136bfd4059:p10:78:4a28c18487bc)",
+      "pdf_page": 10,
+      "printed_page": "10 of 30",
+      "summary": "As shown in Figure 8, the experimental cylinder satisfies the force balance equation"
+    },
+    {
+      "section": "79",
+      "heading": "PDF p. 10: 2.3.2. Experimental Setup (b82996136bfd4059:p10:79:79bf68c7da26)",
+      "pdf_page": 10,
+      "printed_page": "10 of 30",
+      "summary": "during the reciprocating movement of the hydraulic cylinder, and its friction force Fr can be expressed as Equation (1)."
+    },
+    {
+      "section": "80",
+      "heading": "PDF p. 10: 2.3.2. Experimental Setup (b82996136bfd4059:p10:80:733d0cbf0770)",
+      "pdf_page": 10,
+      "printed_page": "10 of 30",
+      "summary": "⎧{"
+    },
+    {
+      "section": "81",
+      "heading": "PDF p. 10: 2.3.2. Experimental Setup (b82996136bfd4059:p10:81:5441368b742f)",
+      "pdf_page": 10,
+      "printed_page": "10 of 30",
+      "summary": "⎨{⎩"
+    },
+    {
+      "section": "82",
+      "heading": "PDF p. 10: 2.3.2. Experimental Setup (b82996136bfd4059:p10:82:c86c354d86a3)",
+      "pdf_page": 10,
+      "printed_page": "10 of 30",
+      "summary": "Fr = p1A1 − p2A2 − FL − ma (rod extension)"
+    },
+    {
+      "section": "83",
+      "heading": "PDF p. 10: 2.3.2. Experimental Setup (b82996136bfd4059:p10:83:06a7664ea85c)",
+      "pdf_page": 10,
+      "printed_page": "10 of 30",
+      "summary": "Fr = p2A2 − p1A1 + FL + ma (rod retraction) (1)"
+    },
+    {
+      "section": "84",
+      "heading": "PDF p. 10: 2.3.2. Experimental Setup (b82996136bfd4059:p10:84:c2d750013004)",
+      "pdf_page": 10,
+      "printed_page": "10 of 30",
+      "summary": "where p1 and p2 are the pressures in the rodless chamber and the rod chamber, A1 and A2 are the effective working areas of the rodless chamber and the rod chamber, FL is the load force, m is the total mass of the piston, piston rod, and other connecting components, and a is the acceleration of the piston rod relative to the piston. To obtain the fault characteristics of internal leakage in the hydraulic cylinder, the"
+    },
+    {
+      "section": "85",
+      "heading": "PDF p. 10: 2.3.2. Experimental Setup (b82996136bfd4059:p10:85:5aeece41d2e5)",
+      "pdf_page": 10,
+      "printed_page": "10 of 30",
+      "summary": "pre-prepared seal samples (see Figure 5) with no wear, slight wear, medium wear, and"
+    },
+    {
+      "section": "86",
+      "heading": "PDF p. 10: 2.3.2. Experimental Setup (b82996136bfd4059:p10:86:bf86b5fd69d0)",
+      "pdf_page": 10,
+      "printed_page": "10 of 30",
+      "summary": "severe wear are installed on the piston of the experimental cylinder in sequence, and a reciprocating loading experiment is performed, assuming that the hydraulic cylinder is horizontally oppositionally loaded and operates in a steady state, and ignoring the effects of misalignment, inertial forces, etc. According to Equation (1), p1 , p2 , and FL can be obtained"
+    },
+    {
+      "section": "87",
+      "heading": "PDF p. 11: 2.3.2. Experimental Setup (b82996136bfd4059:p11:87:6ba21bb47fee)",
+      "pdf_page": 11,
+      "printed_page": "11 of 30",
+      "summary": "from the corresponding sensors, respectively. Therefore, the force sensor is used as the axial force measurement device for the piston rod, which directly reflects variation in seal friction."
+    },
+    {
+      "section": "88",
+      "heading": "PDF p. 11: 2.3.2. Experimental Setup (b82996136bfd4059:p11:88:6df5a6e29135)",
+      "pdf_page": 11,
+      "printed_page": "11 of 30",
+      "summary": "The basic parameters of the experimental operating conditions are shown in Table 4."
+    },
+    {
+      "section": "89",
+      "heading": "PDF p. 11: 2.3.2. Experimental Setup (b82996136bfd4059:p11:89:bb6af7bc7ea7)",
+      "pdf_page": 11,
+      "printed_page": "11 of 30",
+      "summary": "Table 4. Basic operating condition parameters."
+    },
+    {
+      "section": "90",
+      "heading": "PDF p. 11: 2.3.2. Experimental Setup (b82996136bfd4059:p11:90:ee046f40af37)",
+      "pdf_page": 11,
+      "printed_page": "11 of 30",
+      "summary": "Parameter Type Value Seal type DAS combined seal [40] Seal material NBR"
+    },
+    {
+      "section": "91",
+      "heading": "PDF p. 11: 2.3.2. Experimental Setup (b82996136bfd4059:p11:91:b6918b478b4d)",
+      "pdf_page": 11,
+      "printed_page": "11 of 30",
+      "summary": "Seal RMS roughness (μm) 0.6"
+    },
+    {
+      "section": "92",
+      "heading": "PDF p. 11: 2.3.2. Experimental Setup (b82996136bfd4059:p11:92:ff9d0794f2f7)",
+      "pdf_page": 11,
+      "printed_page": "11 of 30",
+      "summary": "Oil type L-HM 46 Oil temperature (K) 313.5 Dynamic viscosity (Pa·s) 0.44 Hydraulic cylinder material C45E4 Pump speed (r/min) 2000"
+    },
+    {
+      "section": "93",
+      "heading": "PDF p. 11: 2.3.2. Experimental Setup (b82996136bfd4059:p11:93:ea7a3a534efb)",
+      "pdf_page": 11,
+      "printed_page": "11 of 30",
+      "summary": "Figure 10 shows the periodic signals of the piston rod displacement, the rodless cham-"
+    },
+    {
+      "section": "94",
+      "heading": "PDF p. 11: 2.3.2. Experimental Setup (b82996136bfd4059:p11:94:77e77ae3f68b)",
+      "pdf_page": 11,
+      "printed_page": "11 of 30",
+      "summary": "ber pressure, and the force under different seal wear levels. The comparison revealed that after multiple reciprocating movements of the hydraulic cylinder, the displacement, pressure, and force trends corresponding to different seal wear levels exhibited signifi- cant variations. When the piston rod extended to the maximum displacement of 300 mm, the rodless chamber pressure reached the pressure-holding state. As the level of internal leakage increases, the pressure-holding effect of the seal becomes worse, and the above three types of signals all presented differentiated characteristics. This rule is consistent"
+    },
+    {
+      "section": "95",
+      "heading": "PDF p. 11: 2.3.2. Experimental Setup (b82996136bfd4059:p11:95:a41851e5b62d)",
+      "pdf_page": 11,
+      "printed_page": "11 of 30",
+      "summary": "with the simulation results in Figure 4, indicating that it is feasible to extract leakage fault"
+    },
+    {
+      "section": "96",
+      "heading": "PDF p. 11: 2.3.2. Experimental Setup (b82996136bfd4059:p11:96:0b50b90c280b)",
+      "pdf_page": 11,
+      "printed_page": "11 of 30",
+      "summary": "characteristics based on displacement, pressure, and force signals to evaluate the level of internal leakage."
+    },
+    {
+      "section": "97",
+      "heading": "PDF p. 11: 2.3.2. Experimental Setup (b82996136bfd4059:p11:97:96e70da46081)",
+      "pdf_page": 11,
+      "printed_page": "11 of 30",
+      "summary": "Figure 10. Experimental results under different seal wear levels: (a) displacement signal; (b) pressure"
+    },
+    {
+      "section": "98",
+      "heading": "PDF p. 11: 2.3.2. Experimental Setup (b82996136bfd4059:p11:98:743aa4e6ab88)",
+      "pdf_page": 11,
+      "printed_page": "11 of 30",
+      "summary": "signal; (c) force signal."
+    },
+    {
+      "section": "99",
+      "heading": "PDF p. 12: 3. Fault Identification Method (b82996136bfd4059:p12:99:af5337073700)",
+      "pdf_page": 12,
+      "printed_page": "12 of 30",
+      "summary": "3. Fault Identification Method"
+    },
+    {
+      "section": "100",
+      "heading": "PDF p. 12: 3.1. Signal Acquisition and Preprocessing (b82996136bfd4059:p12:100:9c3c853ac33f)",
+      "pdf_page": 12,
+      "printed_page": "12 of 30",
+      "summary": "3.1. Signal Acquisition and Preprocessing During the internal leakage experiment of the hydraulic cylinder, the two hydraulic pumps in the reciprocating system are operated at constant speed. The pressure of the relief valve in the experimental circuit is set at 10 MPa, and a lower pressure is set for the relief valve in the load circuit to meet the demand for supplementary oil with a small flow. The pressure of the load valve group is adjusted to make the experimental cylinder move"
+    },
+    {
+      "section": "101",
+      "heading": "PDF p. 12: 3.1. Signal Acquisition and Preprocessing (b82996136bfd4059:p12:101:6410156d89a6)",
+      "pdf_page": 12,
+      "printed_page": "12 of 30",
+      "summary": "reciprocally under five load conditions (2, 4, 6, 8, and 10 MPa). The sampling frequency of"
+    },
+    {
+      "section": "102",
+      "heading": "PDF p. 12: 3.1. Signal Acquisition and Preprocessing (b82996136bfd4059:p12:102:79aa55ee3780)",
+      "pdf_page": 12,
+      "printed_page": "12 of 30",
+      "summary": "the data acquisition card is set at 1000 Hz, and three consecutive stable reciprocating cycle signals are collected for each wear seal under each load condition. The hydraulic experimental platform contains high-frequency switching equipment such as variable-frequency drives and servo drives, which generate large amounts of higher- order harmonics during operation, causing electromagnetic interference to the sensor signals. Direct analysis of the original signal will reduce feature sensitivity, so signal denoising is required before feature extraction. Ensemble empirical mode decomposition (EEMD) is a noise-assisted data analysis method based on empirical mode decomposition (EMD), and"
+    },
+    {
+      "section": "103",
+      "heading": "PDF p. 12: 3.1. Signal Acquisition and Preprocessing (b82996136bfd4059:p12:103:be2e1930fae3)",
+      "pdf_page": 12,
+      "printed_page": "12 of 30",
+      "summary": "its decomposition process is shown in Figure 11. This method changes the distribution"
+    },
+    {
+      "section": "104",
+      "heading": "PDF p. 12: 3.1. Signal Acquisition and Preprocessing (b82996136bfd4059:p12:104:9af887060f63)",
+      "pdf_page": 12,
+      "printed_page": "12 of 30",
+      "summary": "of extreme points in the original signal by adding white noise, so that the signal remains continuous at different scales after multiple decompositions, thereby effectively solving the frequency aliasing problem in EMD [41]. The main steps are as follows: First, in the mth EMD, the white noise signal nm (t) is added to the original signal x(t) to obtain the noisy signal xm (t) to be processed, and the expression as Equation (2)."
+    },
+    {
+      "section": "105",
+      "heading": "PDF p. 12: 3.1. Signal Acquisition and Preprocessing (b82996136bfd4059:p12:105:69de38ed8923)",
+      "pdf_page": 12,
+      "printed_page": "12 of 30",
+      "summary": "xm(t) = x(t) + nm(t) (2)"
+    },
+    {
+      "section": "106",
+      "heading": "PDF p. 12: 3.1. Signal Acquisition and Preprocessing (b82996136bfd4059:p12:106:42078c9a47b5)",
+      "pdf_page": 12,
+      "printed_page": "12 of 30",
+      "summary": "Second, the signal xm ( t ) obtained in (1) is decomposed by EMD, and the result is given by Equation (3)."
+    },
+    {
+      "section": "107",
+      "heading": "PDF p. 12: 3.1. Signal Acquisition and Preprocessing (b82996136bfd4059:p12:107:c4ea17b6a7f2)",
+      "pdf_page": 12,
+      "printed_page": "12 of 30",
+      "summary": "xm(t) ="
+    },
+    {
+      "section": "108",
+      "heading": "PDF p. 12: 3.1. Signal Acquisition and Preprocessing (b82996136bfd4059:p12:108:1b16b1df538b)",
+      "pdf_page": 12,
+      "printed_page": "12 of 30",
+      "summary": "n"
+    },
+    {
+      "section": "109",
+      "heading": "PDF p. 12: 3.1. Signal Acquisition and Preprocessing (b82996136bfd4059:p12:109:be27c7179a61)",
+      "pdf_page": 12,
+      "printed_page": "12 of 30",
+      "summary": "∑"
+    },
+    {
+      "section": "110",
+      "heading": "PDF p. 12: 3.1. Signal Acquisition and Preprocessing (b82996136bfd4059:p12:110:b2783091a3e9)",
+      "pdf_page": 12,
+      "printed_page": "12 of 30",
+      "summary": "j=1"
+    },
+    {
+      "section": "111",
+      "heading": "PDF p. 12: 3.1. Signal Acquisition and Preprocessing (b82996136bfd4059:p12:111:466d291c79c7)",
+      "pdf_page": 12,
+      "printed_page": "12 of 30",
+      "summary": "cj,m(t) + rn(t) (3) where cj , m (t) represents the jth IMF component obtained after adding white noise decom- position in the mth EMD, rn (t) is the remaining component, and n is the number of IMFs."
+    },
+    {
+      "section": "112",
+      "heading": "PDF p. 12: 3.1. Signal Acquisition and Preprocessing (b82996136bfd4059:p12:112:c290f1a7cc62)",
+      "pdf_page": 12,
+      "printed_page": "12 of 30",
+      "summary": "Repeat steps (1) and (2) a total of M = 100 times, adding white noise with an amplitude of"
+    },
+    {
+      "section": "113",
+      "heading": "PDF p. 12: 3.1. Signal Acquisition and Preprocessing (b82996136bfd4059:p12:113:efe5b950de38)",
+      "pdf_page": 12,
+      "printed_page": "12 of 30",
+      "summary": "0.2 times the standard deviation of the original signal each time, to obtain the set of IMFs"
+    },
+    {
+      "section": "114",
+      "heading": "PDF p. 12: 3.1. Signal Acquisition and Preprocessing (b82996136bfd4059:p12:114:46d09d57a497)",
+      "pdf_page": 12,
+      "printed_page": "12 of 30",
+      "summary": "denoted as c1, m (t), ..., cn , m (t), m = 1, 2, ..., M."
+    },
+    {
+      "section": "115",
+      "heading": "PDF p. 12: 3.1. Signal Acquisition and Preprocessing (b82996136bfd4059:p12:115:20451b1bfa1c)",
+      "pdf_page": 12,
+      "printed_page": "12 of 30",
+      "summary": "Third, based on the principle that the statistical mean of uncorrelated sequences is zero, the set mean of the IMFs obtained from M-times decomposition is calculated and taken as the final IMF component. The IMFs obtained after EEMD can be written as Equation (4)."
+    },
+    {
+      "section": "116",
+      "heading": "PDF p. 12: 3.1. Signal Acquisition and Preprocessing (b82996136bfd4059:p12:116:f2f4a26e53c7)",
+      "pdf_page": 12,
+      "printed_page": "12 of 30",
+      "summary": "cj(t) = 1"
+    },
+    {
+      "section": "117",
+      "heading": "PDF p. 12: 3.1. Signal Acquisition and Preprocessing (b82996136bfd4059:p12:117:591a616b712f)",
+      "pdf_page": 12,
+      "printed_page": "12 of 30",
+      "summary": "M M"
+    },
+    {
+      "section": "118",
+      "heading": "PDF p. 12: 3.1. Signal Acquisition and Preprocessing (b82996136bfd4059:p12:118:be27c7179a61)",
+      "pdf_page": 12,
+      "printed_page": "12 of 30",
+      "summary": "∑"
+    },
+    {
+      "section": "119",
+      "heading": "PDF p. 12: 3.1. Signal Acquisition and Preprocessing (b82996136bfd4059:p12:119:a8de8aa13b07)",
+      "pdf_page": 12,
+      "printed_page": "12 of 30",
+      "summary": "m=1"
+    },
+    {
+      "section": "120",
+      "heading": "PDF p. 12: 3.1. Signal Acquisition and Preprocessing (b82996136bfd4059:p12:120:8109965559d7)",
+      "pdf_page": 12,
+      "printed_page": "12 of 30",
+      "summary": "cj,m(t) (4)"
+    },
+    {
+      "section": "121",
+      "heading": "PDF p. 12: 3.1. Signal Acquisition and Preprocessing (b82996136bfd4059:p12:121:7d5d5d5a8b3f)",
+      "pdf_page": 12,
+      "printed_page": "12 of 30",
+      "summary": "where cj (t) is the jth IMFs component of the EEMD, j = 1, 2, ..., n, and m = 1, 2, ..., M."
+    },
+    {
+      "section": "122",
+      "heading": "PDF p. 12: 3.1. Signal Acquisition and Preprocessing (b82996136bfd4059:p12:122:b186575fb5a0)",
+      "pdf_page": 12,
+      "printed_page": "12 of 30",
+      "summary": "The wavelet threshold denoising (WTD) algorithm is an effective method for signal denoising, and its key is determining the appropriate threshold. If the threshold is set too large, it will result in significant loss of useful signal information. If the threshold is set too small, too many details will be retained, and the noise will not be removed cleanly. Currently, the commonly used threshold processing functions are divided into hard threshold functions and soft threshold functions [42,43]. Their expressions are shown in Equations (5) and (6), respectively."
+    },
+    {
+      "section": "123",
+      "heading": "PDF p. 12: 3.1. Signal Acquisition and Preprocessing (b82996136bfd4059:p12:123:fa99e7458c36)",
+      "pdf_page": 12,
+      "printed_page": "12 of 30",
+      "summary": "̂wj,k ="
+    },
+    {
+      "section": "124",
+      "heading": "PDF p. 12: 3.1. Signal Acquisition and Preprocessing (b82996136bfd4059:p12:124:733d0cbf0770)",
+      "pdf_page": 12,
+      "printed_page": "12 of 30",
+      "summary": "⎧{"
+    },
+    {
+      "section": "125",
+      "heading": "PDF p. 12: 3.1. Signal Acquisition and Preprocessing (b82996136bfd4059:p12:125:5441368b742f)",
+      "pdf_page": 12,
+      "printed_page": "12 of 30",
+      "summary": "⎨{⎩"
+    },
+    {
+      "section": "126",
+      "heading": "PDF p. 12: 3.1. Signal Acquisition and Preprocessing (b82996136bfd4059:p12:126:999f5aa68b8b)",
+      "pdf_page": 12,
+      "printed_page": "12 of 30",
+      "summary": "wj,k, ∣wj,k∣ ≥ λ"
+    },
+    {
+      "section": "127",
+      "heading": "PDF p. 12: 3.1. Signal Acquisition and Preprocessing (b82996136bfd4059:p12:127:1d43e33ec7b7)",
+      "pdf_page": 12,
+      "printed_page": "12 of 30",
+      "summary": "0, ∣wj,k∣ < λ"
+    },
+    {
+      "section": "128",
+      "heading": "PDF p. 12: 3.1. Signal Acquisition and Preprocessing (b82996136bfd4059:p12:128:97ce6126f9ba)",
+      "pdf_page": 12,
+      "printed_page": "12 of 30",
+      "summary": "(5)"
+    },
+    {
+      "section": "129",
+      "heading": "PDF p. 13: 3.1. Signal Acquisition and Preprocessing (b82996136bfd4059:p13:129:fa99e7458c36)",
+      "pdf_page": 13,
+      "printed_page": "13 of 30",
+      "summary": "̂wj,k ="
+    },
+    {
+      "section": "130",
+      "heading": "PDF p. 13: 3.1. Signal Acquisition and Preprocessing (b82996136bfd4059:p13:130:733d0cbf0770)",
+      "pdf_page": 13,
+      "printed_page": "13 of 30",
+      "summary": "⎧{"
+    },
+    {
+      "section": "131",
+      "heading": "PDF p. 13: 3.1. Signal Acquisition and Preprocessing (b82996136bfd4059:p13:131:5441368b742f)",
+      "pdf_page": 13,
+      "printed_page": "13 of 30",
+      "summary": "⎨{⎩"
+    },
+    {
+      "section": "132",
+      "heading": "PDF p. 13: 3.1. Signal Acquisition and Preprocessing (b82996136bfd4059:p13:132:b772b53dd137)",
+      "pdf_page": 13,
+      "printed_page": "13 of 30",
+      "summary": "sign(wj,k)(∣wj,k∣ − λ), ∣wj,k∣ ≥ λ"
+    },
+    {
+      "section": "133",
+      "heading": "PDF p. 13: 3.1. Signal Acquisition and Preprocessing (b82996136bfd4059:p13:133:1d43e33ec7b7)",
+      "pdf_page": 13,
+      "printed_page": "13 of 30",
+      "summary": "0, ∣wj,k∣ < λ"
+    },
+    {
+      "section": "134",
+      "heading": "PDF p. 13: 3.1. Signal Acquisition and Preprocessing (b82996136bfd4059:p13:134:037e9d742f37)",
+      "pdf_page": 13,
+      "printed_page": "13 of 30",
+      "summary": "(6) where wj , k is the wavelet coefficient before processing, ̂wj,k is the wavelet coefficient after"
+    },
+    {
+      "section": "135",
+      "heading": "PDF p. 13: 3.1. Signal Acquisition and Preprocessing (b82996136bfd4059:p13:135:4b397ae4b011)",
+      "pdf_page": 13,
+      "printed_page": "13 of 30",
+      "summary": "threshold processing, λ is the adopted threshold, and j is the decomposition scale."
+    },
+    {
+      "section": "136",
+      "heading": "PDF p. 13: 3.1. Signal Acquisition and Preprocessing (b82996136bfd4059:p13:136:ee0cdd07b95f)",
+      "pdf_page": 13,
+      "printed_page": "13 of 30",
+      "summary": "Figure 11. Flow chart of the EEMD algorithm."
+    },
+    {
+      "section": "137",
+      "heading": "PDF p. 13: 3.1. Signal Acquisition and Preprocessing (b82996136bfd4059:p13:137:0f2019da6bc6)",
+      "pdf_page": 13,
+      "printed_page": "13 of 30",
+      "summary": "In Equation (5), the part where |wj , k | < λ is completely set to zero, while the part where"
+    },
+    {
+      "section": "138",
+      "heading": "PDF p. 13: 3.1. Signal Acquisition and Preprocessing (b82996136bfd4059:p13:138:41a94c69f5db)",
+      "pdf_page": 13,
+      "printed_page": "13 of 30",
+      "summary": "|wj , k | ≥ λ retains its original value. This function is discontinuous at λ and −λ, which can"
+    },
+    {
+      "section": "139",
+      "heading": "PDF p. 13: 3.1. Signal Acquisition and Preprocessing (b82996136bfd4059:p13:139:36f8d3bbbadb)",
+      "pdf_page": 13,
+      "printed_page": "13 of 30",
+      "summary": "give rise to the Gibbs effect during the inverse wavelet transform and cause local oscillations"
+    },
+    {
+      "section": "140",
+      "heading": "PDF p. 13: 3.1. Signal Acquisition and Preprocessing (b82996136bfd4059:p13:140:93165afeb174)",
+      "pdf_page": 13,
+      "printed_page": "13 of 30",
+      "summary": "in the denoised signal. In Equation (6), the same part where |wj , k | < λ is also set to zero,"
+    },
+    {
+      "section": "141",
+      "heading": "PDF p. 13: 3.1. Signal Acquisition and Preprocessing (b82996136bfd4059:p13:141:115982268183)",
+      "pdf_page": 13,
+      "printed_page": "13 of 30",
+      "summary": "while the part where |wj , k | ≥ λ is compressed. This function is continuous at λ and -λ,"
+    },
+    {
+      "section": "142",
+      "heading": "PDF p. 13: 3.1. Signal Acquisition and Preprocessing (b82996136bfd4059:p13:142:859cd8fd0ce3)",
+      "pdf_page": 13,
+      "printed_page": "13 of 30",
+      "summary": "leading to a relatively smooth waveform after denoising. However, within the interval"
+    },
+    {
+      "section": "143",
+      "heading": "PDF p. 13: 3.1. Signal Acquisition and Preprocessing (b82996136bfd4059:p13:143:168f197de34f)",
+      "pdf_page": 13,
+      "printed_page": "13 of 30",
+      "summary": "where |wj , k | ≥ λ, regardless of how wj , k varies, it always differs from ̂wj,k by λ. This results in"
+    },
+    {
+      "section": "144",
+      "heading": "PDF p. 13: 3.1. Signal Acquisition and Preprocessing (b82996136bfd4059:p13:144:f8660fa616d5)",
+      "pdf_page": 13,
+      "printed_page": "13 of 30",
+      "summary": "constant deviation and distortion between the reconstructed signal and the original signal. To overcome the shortcomings of the soft and hard threshold functions, this paper adopts an improved wavelet threshold denoising (IWTD) method with a compromise threshold function to smooth the experimental signal data, and the threshold function is given by Equation (7)."
+    },
+    {
+      "section": "145",
+      "heading": "PDF p. 13: 3.1. Signal Acquisition and Preprocessing (b82996136bfd4059:p13:145:fa99e7458c36)",
+      "pdf_page": 13,
+      "printed_page": "13 of 30",
+      "summary": "̂wj,k ="
+    },
+    {
+      "section": "146",
+      "heading": "PDF p. 13: 3.1. Signal Acquisition and Preprocessing (b82996136bfd4059:p13:146:733d0cbf0770)",
+      "pdf_page": 13,
+      "printed_page": "13 of 30",
+      "summary": "⎧{"
+    },
+    {
+      "section": "147",
+      "heading": "PDF p. 13: 3.1. Signal Acquisition and Preprocessing (b82996136bfd4059:p13:147:5441368b742f)",
+      "pdf_page": 13,
+      "printed_page": "13 of 30",
+      "summary": "⎨{⎩"
+    },
+    {
+      "section": "148",
+      "heading": "PDF p. 13: 3.1. Signal Acquisition and Preprocessing (b82996136bfd4059:p13:148:cc1b6a0c3a76)",
+      "pdf_page": 13,
+      "printed_page": "13 of 30",
+      "summary": "sign(wj,k)(∣wj,k∣ − aλ), ∣wj,k∣ ≥ λ"
+    },
+    {
+      "section": "149",
+      "heading": "PDF p. 13: 3.1. Signal Acquisition and Preprocessing (b82996136bfd4059:p13:149:1d43e33ec7b7)",
+      "pdf_page": 13,
+      "printed_page": "13 of 30",
+      "summary": "0, ∣wj,k∣ < λ"
+    },
+    {
+      "section": "150",
+      "heading": "PDF p. 13: 3.1. Signal Acquisition and Preprocessing (b82996136bfd4059:p13:150:cd8734e4d42e)",
+      "pdf_page": 13,
+      "printed_page": "13 of 30",
+      "summary": "(7)"
+    },
+    {
+      "section": "151",
+      "heading": "PDF p. 13: 3.1. Signal Acquisition and Preprocessing (b82996136bfd4059:p13:151:355843404bd1)",
+      "pdf_page": 13,
+      "printed_page": "13 of 30",
+      "summary": "where, for a = 0 or a = 1, the function is the hard threshold function or the soft threshold"
+    },
+    {
+      "section": "152",
+      "heading": "PDF p. 13: 3.1. Signal Acquisition and Preprocessing (b82996136bfd4059:p13:152:49488e36e59d)",
+      "pdf_page": 13,
+      "printed_page": "13 of 30",
+      "summary": "function, respectively. For 0 < a < 1, the wavelet coefficients after threshold processing lie"
+    },
+    {
+      "section": "153",
+      "heading": "PDF p. 13: 3.1. Signal Acquisition and Preprocessing (b82996136bfd4059:p13:153:b7f8fb44ee53)",
+      "pdf_page": 13,
+      "printed_page": "13 of 30",
+      "summary": "between the hard and soft threshold functions. In this paper, a = 0.5."
+    },
+    {
+      "section": "154",
+      "heading": "PDF p. 13: 3.1. Signal Acquisition and Preprocessing (b82996136bfd4059:p13:154:7d53226e034b)",
+      "pdf_page": 13,
+      "printed_page": "13 of 30",
+      "summary": "The internal leakage caused by the wear seal of the hydraulic cylinder can lead to higher nonlinear and chaotic characteristics in the signal, which imposes higher requirements for the diagnostic model. In this paper, an improved wavelet threshold denoising method based on ensemble empirical mode decomposition (IWTD-EEMD) is adopted to filter and denoise signals. First, the original signal is adaptively decomposed into multiple IMF components and residual components by the EEMD algorithm. Then, the correlation coefficient of each IMF component is calculated. The IMF components with correlation coefficients greater than 0.5 are retained, and the IMF components with correlation coefficients less than 0.5 are processed by the IWTD method. The wavelet basis is db4 and the decomposition level is 4. Finally, the signal is reconstructed. This method can effectively avoid the information loss"
+    },
+    {
+      "section": "155",
+      "heading": "PDF p. 14: 3.1. Signal Acquisition and Preprocessing (b82996136bfd4059:p14:155:e0f0eeadd89b)",
+      "pdf_page": 14,
+      "printed_page": "14 of 30",
+      "summary": "caused by directly discarding the low-correlation IMF components in the EEMD algorithm. It maximally retains the local details of the signal, effectively reduces noise, and improves the"
+    },
+    {
+      "section": "156",
+      "heading": "PDF p. 14: 3.1. Signal Acquisition and Preprocessing (b82996136bfd4059:p14:156:d9d804149233)",
+      "pdf_page": 14,
+      "printed_page": "14 of 30",
+      "summary": "signal-to-noise ratio. The denoising process of the fusion algorithm is shown in Figure 12."
+    },
+    {
+      "section": "157",
+      "heading": "PDF p. 14: 3.1. Signal Acquisition and Preprocessing (b82996136bfd4059:p14:157:3d3bf941fcef)",
+      "pdf_page": 14,
+      "printed_page": "14 of 30",
+      "summary": "Figure 12. Schematic of the IWTD-EEMD fusion algorithm."
+    },
+    {
+      "section": "158",
+      "heading": "PDF p. 14: 3.1. Signal Acquisition and Preprocessing (b82996136bfd4059:p14:158:e64283623b42)",
+      "pdf_page": 14,
+      "printed_page": "14 of 30",
+      "summary": "Figure 13 shows the denoising results of the original displacement, pressure, and"
+    },
+    {
+      "section": "159",
+      "heading": "PDF p. 14: 3.1. Signal Acquisition and Preprocessing (b82996136bfd4059:p14:159:a53f5f77f506)",
+      "pdf_page": 14,
+      "printed_page": "14 of 30",
+      "summary": "force signals through the IWTD-EEMD method. It can be seen that after denoising with the IWTD- EEMD method, the main features of the signal remain unchanged, while the noise fluctuations in the original signal are effectively suppressed, and the waveform after denoising is smoother than before."
+    },
+    {
+      "section": "160",
+      "heading": "PDF p. 14: 3.1. Signal Acquisition and Preprocessing (b82996136bfd4059:p14:160:2d170437cab7)",
+      "pdf_page": 14,
+      "printed_page": "14 of 30",
+      "summary": "To quantitatively evaluate the denoising performance, Table 5 presents the SNR, RMSE,"
+    },
+    {
+      "section": "161",
+      "heading": "PDF p. 14: 3.1. Signal Acquisition and Preprocessing (b82996136bfd4059:p14:161:a20f206a183a)",
+      "pdf_page": 14,
+      "printed_page": "14 of 30",
+      "summary": "and correlation coefficient for the three signals after denoising. The SNRs of displacement, pressure, and force signals reached 36.6 dB, 24.9 dB, and 24.1 dB, respectively, while the RMSEs were 0.0062 mm, 0.0125 MPa, and 0.0345 kN, respectively. All correlation coefficients exceeded 0.999. The results indicate that the IWTD-EEMD method effectively suppresses noise while preserving the original signal characteristics well."
+    },
+    {
+      "section": "162",
+      "heading": "PDF p. 14: 3.1. Signal Acquisition and Preprocessing (b82996136bfd4059:p14:162:59bd0772d0be)",
+      "pdf_page": 14,
+      "printed_page": "14 of 30",
+      "summary": "Table 5. Quantitative evaluation of signal denoising effect."
+    },
+    {
+      "section": "163",
+      "heading": "PDF p. 14: 3.1. Signal Acquisition and Preprocessing (b82996136bfd4059:p14:163:eac899a5c12f)",
+      "pdf_page": 14,
+      "printed_page": "14 of 30",
+      "summary": "Signal SNR of Denoised Signal RMSE Correlation Coefficient Displacement 36.6 db 0.0062 mm 0.99997 Pressure 24.9 db 0.0125 MPa 0.99914 Force 24.1 db 0.0345 kN 0.99923 To obtain sufficient samples for seals of each wear level, the denoised displacement signal is first differentiated with respect to time to obtain the velocity signal. Then, the sliding time window method is used to extract one sample from each cycle of the signal, and each sample contains 1000 data points. Here, one sample refers to one experimental observation under one load condition, which contains the displacement, pressure, and force channels measured simultaneously. Next, three samples can be obtained for each"
+    },
+    {
+      "section": "164",
+      "heading": "PDF p. 15: 3.1. Signal Acquisition and Preprocessing (b82996136bfd4059:p15:164:e35e815620d6)",
+      "pdf_page": 15,
+      "printed_page": "15 of 30",
+      "summary": "sensor under each load condition, resulting in a total of 15 samples for 5 load conditions."
+    },
+    {
+      "section": "165",
+      "heading": "PDF p. 15: 3.1. Signal Acquisition and Preprocessing (b82996136bfd4059:p15:165:d6560e35cfb9)",
+      "pdf_page": 15,
+      "printed_page": "15 of 30",
+      "summary": "Accordingly, the total number of samples for the four seal wear levels is 60. Figure 14 shows"
+    },
+    {
+      "section": "166",
+      "heading": "PDF p. 15: 3.1. Signal Acquisition and Preprocessing (b82996136bfd4059:p15:166:b2f248b6dbf5)",
+      "pdf_page": 15,
+      "printed_page": "15 of 30",
+      "summary": "the schematic of signal segmentation and sample selection for three types of sensors through time-window sliding under the 4 MPa load condition."
+    },
+    {
+      "section": "167",
+      "heading": "PDF p. 15: 3.1. Signal Acquisition and Preprocessing (b82996136bfd4059:p15:167:09c55ab65fbb)",
+      "pdf_page": 15,
+      "printed_page": "15 of 30",
+      "summary": "Figure 13. The effect of signal denoising: (a) displacement signal; (b) pressure signal; (c) force signal."
+    },
+    {
+      "section": "168",
+      "heading": "PDF p. 15: 3.1. Signal Acquisition and Preprocessing (b82996136bfd4059:p15:168:1344389db0ab)",
+      "pdf_page": 15,
+      "printed_page": "15 of 30",
+      "summary": "Figure 14. Signal samples are segmented and selected by a sliding window."
+    },
+    {
+      "section": "169",
+      "heading": "PDF p. 15: 3.2. Feature Extraction and Selection (b82996136bfd4059:p15:169:d6e642339dff)",
+      "pdf_page": 15,
+      "printed_page": "15 of 30",
+      "summary": "3.2. Feature Extraction and Selection"
+    },
+    {
+      "section": "170",
+      "heading": "PDF p. 15: 3.2.1. Original Feature Extraction (b82996136bfd4059:p15:170:99d0d1a823e3)",
+      "pdf_page": 15,
+      "printed_page": "15 of 30",
+      "summary": "3.2.1. Original Feature Extraction In multi-sensor information fusion, features such as time-domain and entropy features exhibit unique descriptive capability and sensitivity to fault information. When faults occur"
+    },
+    {
+      "section": "171",
+      "heading": "PDF p. 16: 3.2.1. Original Feature Extraction (b82996136bfd4059:p16:171:24c917167921)",
+      "pdf_page": 16,
+      "printed_page": "16 of 30",
+      "summary": "in hydraulic components, the signal energy and information complexity of the system will change. Time-domain features are related to energy distribution, while entropy features can reflect the variations in complexity. Therefore, this study employs 15 time-domain features and 7 entropy-value features to jointly reflect the seal wear level, as shown in Tables 6 and 7."
+    },
+    {
+      "section": "172",
+      "heading": "PDF p. 16: 3.2.1. Original Feature Extraction (b82996136bfd4059:p16:172:d53c5c2ed8b2)",
+      "pdf_page": 16,
+      "printed_page": "16 of 30",
+      "summary": "Table 6. Time-domain characteristics."
+    },
+    {
+      "section": "173",
+      "heading": "PDF p. 16: 3.2.1. Original Feature Extraction (b82996136bfd4059:p16:173:2670dd020318)",
+      "pdf_page": 16,
+      "printed_page": "16 of 30",
+      "summary": "Feature Equation Feature Equation"
+    },
+    {
+      "section": "174",
+      "heading": "PDF p. 16: 3.2.1. Original Feature Extraction (b82996136bfd4059:p16:174:c08d24d49c12)",
+      "pdf_page": 16,
+      "printed_page": "16 of 30",
+      "summary": "Mean t1 = 1"
+    },
+    {
+      "section": "175",
+      "heading": "PDF p. 16: 3.2.1. Original Feature Extraction (b82996136bfd4059:p16:175:ca36f59f919f)",
+      "pdf_page": 16,
+      "printed_page": "16 of 30",
+      "summary": "N N"
+    },
+    {
+      "section": "176",
+      "heading": "PDF p. 16: 3.2.1. Original Feature Extraction (b82996136bfd4059:p16:176:be27c7179a61)",
+      "pdf_page": 16,
+      "printed_page": "16 of 30",
+      "summary": "∑"
+    },
+    {
+      "section": "177",
+      "heading": "PDF p. 16: 3.2.1. Original Feature Extraction (b82996136bfd4059:p16:177:3762bf925b6f)",
+      "pdf_page": 16,
+      "printed_page": "16 of 30",
+      "summary": "i=1"
+    },
+    {
+      "section": "178",
+      "heading": "PDF p. 16: 3.2.1. Original Feature Extraction (b82996136bfd4059:p16:178:17ed05814493)",
+      "pdf_page": 16,
+      "printed_page": "16 of 30",
+      "summary": "xi Rectified mean t2 = 1"
+    },
+    {
+      "section": "179",
+      "heading": "PDF p. 16: 3.2.1. Original Feature Extraction (b82996136bfd4059:p16:179:ca36f59f919f)",
+      "pdf_page": 16,
+      "printed_page": "16 of 30",
+      "summary": "N N"
+    },
+    {
+      "section": "180",
+      "heading": "PDF p. 16: 3.2.1. Original Feature Extraction (b82996136bfd4059:p16:180:be27c7179a61)",
+      "pdf_page": 16,
+      "printed_page": "16 of 30",
+      "summary": "∑"
+    },
+    {
+      "section": "181",
+      "heading": "PDF p. 16: 3.2.1. Original Feature Extraction (b82996136bfd4059:p16:181:3762bf925b6f)",
+      "pdf_page": 16,
+      "printed_page": "16 of 30",
+      "summary": "i=1"
+    },
+    {
+      "section": "182",
+      "heading": "PDF p. 16: 3.2.1. Original Feature Extraction (b82996136bfd4059:p16:182:3420086bd947)",
+      "pdf_page": 16,
+      "printed_page": "16 of 30",
+      "summary": "∣xi∣"
+    },
+    {
+      "section": "183",
+      "heading": "PDF p. 16: 3.2.1. Original Feature Extraction (b82996136bfd4059:p16:183:377fc096fa88)",
+      "pdf_page": 16,
+      "printed_page": "16 of 30",
+      "summary": "Peak-to-peak value t3 = max(xi) − min(xi) Root mean square t4 = √ 1"
+    },
+    {
+      "section": "184",
+      "heading": "PDF p. 16: 3.2.1. Original Feature Extraction (b82996136bfd4059:p16:184:ca36f59f919f)",
+      "pdf_page": 16,
+      "printed_page": "16 of 30",
+      "summary": "N N"
+    },
+    {
+      "section": "185",
+      "heading": "PDF p. 16: 3.2.1. Original Feature Extraction (b82996136bfd4059:p16:185:be27c7179a61)",
+      "pdf_page": 16,
+      "printed_page": "16 of 30",
+      "summary": "∑"
+    },
+    {
+      "section": "186",
+      "heading": "PDF p. 16: 3.2.1. Original Feature Extraction (b82996136bfd4059:p16:186:3762bf925b6f)",
+      "pdf_page": 16,
+      "printed_page": "16 of 30",
+      "summary": "i=1"
+    },
+    {
+      "section": "187",
+      "heading": "PDF p. 16: 3.2.1. Original Feature Extraction (b82996136bfd4059:p16:187:4f2d2c2f128d)",
+      "pdf_page": 16,
+      "printed_page": "16 of 30",
+      "summary": "x2 i"
+    },
+    {
+      "section": "188",
+      "heading": "PDF p. 16: 3.2.1. Original Feature Extraction (b82996136bfd4059:p16:188:86135208ac42)",
+      "pdf_page": 16,
+      "printed_page": "16 of 30",
+      "summary": "Root amplitude t5 = ( 1"
+    },
+    {
+      "section": "189",
+      "heading": "PDF p. 16: 3.2.1. Original Feature Extraction (b82996136bfd4059:p16:189:ca36f59f919f)",
+      "pdf_page": 16,
+      "printed_page": "16 of 30",
+      "summary": "N N"
+    },
+    {
+      "section": "190",
+      "heading": "PDF p. 16: 3.2.1. Original Feature Extraction (b82996136bfd4059:p16:190:be27c7179a61)",
+      "pdf_page": 16,
+      "printed_page": "16 of 30",
+      "summary": "∑"
+    },
+    {
+      "section": "191",
+      "heading": "PDF p. 16: 3.2.1. Original Feature Extraction (b82996136bfd4059:p16:191:3762bf925b6f)",
+      "pdf_page": 16,
+      "printed_page": "16 of 30",
+      "summary": "i=1"
+    },
+    {
+      "section": "192",
+      "heading": "PDF p. 16: 3.2.1. Original Feature Extraction (b82996136bfd4059:p16:192:6fe97942bc5c)",
+      "pdf_page": 16,
+      "printed_page": "16 of 30",
+      "summary": "√∣xi∣)"
+    },
+    {
+      "section": "193",
+      "heading": "PDF p. 16: 3.2.1. Original Feature Extraction (b82996136bfd4059:p16:193:d4735e3a265e)",
+      "pdf_page": 16,
+      "printed_page": "16 of 30",
+      "summary": "2"
+    },
+    {
+      "section": "194",
+      "heading": "PDF p. 16: 3.2.1. Original Feature Extraction (b82996136bfd4059:p16:194:fca46f24fd81)",
+      "pdf_page": 16,
+      "printed_page": "16 of 30",
+      "summary": "Standard deviation t6 = √ 1"
+    },
+    {
+      "section": "195",
+      "heading": "PDF p. 16: 3.2.1. Original Feature Extraction (b82996136bfd4059:p16:195:cc535ae00b7a)",
+      "pdf_page": 16,
+      "printed_page": "16 of 30",
+      "summary": "N−1 N"
+    },
+    {
+      "section": "196",
+      "heading": "PDF p. 16: 3.2.1. Original Feature Extraction (b82996136bfd4059:p16:196:be27c7179a61)",
+      "pdf_page": 16,
+      "printed_page": "16 of 30",
+      "summary": "∑"
+    },
+    {
+      "section": "197",
+      "heading": "PDF p. 16: 3.2.1. Original Feature Extraction (b82996136bfd4059:p16:197:3762bf925b6f)",
+      "pdf_page": 16,
+      "printed_page": "16 of 30",
+      "summary": "i=1"
+    },
+    {
+      "section": "198",
+      "heading": "PDF p. 16: 3.2.1. Original Feature Extraction (b82996136bfd4059:p16:198:535a8f4a9bf4)",
+      "pdf_page": 16,
+      "printed_page": "16 of 30",
+      "summary": "(xi − t1)2"
+    },
+    {
+      "section": "199",
+      "heading": "PDF p. 16: 3.2.1. Original Feature Extraction (b82996136bfd4059:p16:199:65e9988aa280)",
+      "pdf_page": 16,
+      "printed_page": "16 of 30",
+      "summary": "Variance t7 = 1"
+    },
+    {
+      "section": "200",
+      "heading": "PDF p. 16: 3.2.1. Original Feature Extraction (b82996136bfd4059:p16:200:ca36f59f919f)",
+      "pdf_page": 16,
+      "printed_page": "16 of 30",
+      "summary": "N N"
+    },
+    {
+      "section": "201",
+      "heading": "PDF p. 16: 3.2.1. Original Feature Extraction (b82996136bfd4059:p16:201:be27c7179a61)",
+      "pdf_page": 16,
+      "printed_page": "16 of 30",
+      "summary": "∑"
+    },
+    {
+      "section": "202",
+      "heading": "PDF p. 16: 3.2.1. Original Feature Extraction (b82996136bfd4059:p16:202:3762bf925b6f)",
+      "pdf_page": 16,
+      "printed_page": "16 of 30",
+      "summary": "i=1"
+    },
+    {
+      "section": "203",
+      "heading": "PDF p. 16: 3.2.1. Original Feature Extraction (b82996136bfd4059:p16:203:b03d51c453c5)",
+      "pdf_page": 16,
+      "printed_page": "16 of 30",
+      "summary": "(xi − t1)2 Skewness t8 ="
+    },
+    {
+      "section": "204",
+      "heading": "PDF p. 16: 3.2.1. Original Feature Extraction (b82996136bfd4059:p16:204:8ce86a6ae65d)",
+      "pdf_page": 16,
+      "printed_page": "16 of 30",
+      "summary": "N"
+    },
+    {
+      "section": "205",
+      "heading": "PDF p. 16: 3.2.1. Original Feature Extraction (b82996136bfd4059:p16:205:be27c7179a61)",
+      "pdf_page": 16,
+      "printed_page": "16 of 30",
+      "summary": "∑"
+    },
+    {
+      "section": "206",
+      "heading": "PDF p. 16: 3.2.1. Original Feature Extraction (b82996136bfd4059:p16:206:3762bf925b6f)",
+      "pdf_page": 16,
+      "printed_page": "16 of 30",
+      "summary": "i=1"
+    },
+    {
+      "section": "207",
+      "heading": "PDF p. 16: 3.2.1. Original Feature Extraction (b82996136bfd4059:p16:207:a0245b71ddf6)",
+      "pdf_page": 16,
+      "printed_page": "16 of 30",
+      "summary": "(xi−t1)3 (N−1)t3 6"
+    },
+    {
+      "section": "208",
+      "heading": "PDF p. 16: 3.2.1. Original Feature Extraction (b82996136bfd4059:p16:208:73daabde9f6d)",
+      "pdf_page": 16,
+      "printed_page": "16 of 30",
+      "summary": "Kurtosis t9 ="
+    },
+    {
+      "section": "209",
+      "heading": "PDF p. 16: 3.2.1. Original Feature Extraction (b82996136bfd4059:p16:209:8ce86a6ae65d)",
+      "pdf_page": 16,
+      "printed_page": "16 of 30",
+      "summary": "N"
+    },
+    {
+      "section": "210",
+      "heading": "PDF p. 16: 3.2.1. Original Feature Extraction (b82996136bfd4059:p16:210:be27c7179a61)",
+      "pdf_page": 16,
+      "printed_page": "16 of 30",
+      "summary": "∑"
+    },
+    {
+      "section": "211",
+      "heading": "PDF p. 16: 3.2.1. Original Feature Extraction (b82996136bfd4059:p16:211:3762bf925b6f)",
+      "pdf_page": 16,
+      "printed_page": "16 of 30",
+      "summary": "i=1"
+    },
+    {
+      "section": "212",
+      "heading": "PDF p. 16: 3.2.1. Original Feature Extraction (b82996136bfd4059:p16:212:dc7263fbd5a5)",
+      "pdf_page": 16,
+      "printed_page": "16 of 30",
+      "summary": "(xi−t1)4 (N−1)t4 6"
+    },
+    {
+      "section": "213",
+      "heading": "PDF p. 16: 3.2.1. Original Feature Extraction (b82996136bfd4059:p16:213:a76919e8e6fa)",
+      "pdf_page": 16,
+      "printed_page": "16 of 30",
+      "summary": "Shape factor t10 ="
+    },
+    {
+      "section": "214",
+      "heading": "PDF p. 16: 3.2.1. Original Feature Extraction (b82996136bfd4059:p16:214:354609ad1584)",
+      "pdf_page": 16,
+      "printed_page": "16 of 30",
+      "summary": "t4 t2"
+    },
+    {
+      "section": "215",
+      "heading": "PDF p. 16: 3.2.1. Original Feature Extraction (b82996136bfd4059:p16:215:5785540f434e)",
+      "pdf_page": 16,
+      "printed_page": "16 of 30",
+      "summary": "Crest factor t11 ="
+    },
+    {
+      "section": "216",
+      "heading": "PDF p. 16: 3.2.1. Original Feature Extraction (b82996136bfd4059:p16:216:40e938c4775f)",
+      "pdf_page": 16,
+      "printed_page": "16 of 30",
+      "summary": "max(xi) t4"
+    },
+    {
+      "section": "217",
+      "heading": "PDF p. 16: 3.2.1. Original Feature Extraction (b82996136bfd4059:p16:217:7dc3b8f20faa)",
+      "pdf_page": 16,
+      "printed_page": "16 of 30",
+      "summary": "Impulse Factor t12 ="
+    },
+    {
+      "section": "218",
+      "heading": "PDF p. 16: 3.2.1. Original Feature Extraction (b82996136bfd4059:p16:218:98831c9ad5bb)",
+      "pdf_page": 16,
+      "printed_page": "16 of 30",
+      "summary": "max(xi) t2"
+    },
+    {
+      "section": "219",
+      "heading": "PDF p. 16: 3.2.1. Original Feature Extraction (b82996136bfd4059:p16:219:8d3b0421c9ea)",
+      "pdf_page": 16,
+      "printed_page": "16 of 30",
+      "summary": "Margin factor t13 ="
+    },
+    {
+      "section": "220",
+      "heading": "PDF p. 16: 3.2.1. Original Feature Extraction (b82996136bfd4059:p16:220:97e364752442)",
+      "pdf_page": 16,
+      "printed_page": "16 of 30",
+      "summary": "max(xi) t5"
+    },
+    {
+      "section": "221",
+      "heading": "PDF p. 16: 3.2.1. Original Feature Extraction (b82996136bfd4059:p16:221:7e3bc40a5a46)",
+      "pdf_page": 16,
+      "printed_page": "16 of 30",
+      "summary": "Skewness factor t14 ="
+    },
+    {
+      "section": "222",
+      "heading": "PDF p. 16: 3.2.1. Original Feature Extraction (b82996136bfd4059:p16:222:4cd408d0864c)",
+      "pdf_page": 16,
+      "printed_page": "16 of 30",
+      "summary": "t8 t4 3"
+    },
+    {
+      "section": "223",
+      "heading": "PDF p. 16: 3.2.1. Original Feature Extraction (b82996136bfd4059:p16:223:d874ea371b89)",
+      "pdf_page": 16,
+      "printed_page": "16 of 30",
+      "summary": "Kurtosis factor t15 ="
+    },
+    {
+      "section": "224",
+      "heading": "PDF p. 16: 3.2.1. Original Feature Extraction (b82996136bfd4059:p16:224:943072bb2911)",
+      "pdf_page": 16,
+      "printed_page": "16 of 30",
+      "summary": "t9 t4 4"
+    },
+    {
+      "section": "225",
+      "heading": "PDF p. 16: 3.2.1. Original Feature Extraction (b82996136bfd4059:p16:225:4722caa81816)",
+      "pdf_page": 16,
+      "printed_page": "16 of 30",
+      "summary": "Note: xi represents the signal sequence, where i = 1, 2, 3, ..., N. N represents the number of data"
+    },
+    {
+      "section": "226",
+      "heading": "PDF p. 16: 3.2.1. Original Feature Extraction (b82996136bfd4059:p16:226:9e95e3fba198)",
+      "pdf_page": 16,
+      "printed_page": "16 of 30",
+      "summary": "points."
+    },
+    {
+      "section": "227",
+      "heading": "PDF p. 16: 3.2.1. Original Feature Extraction (b82996136bfd4059:p16:227:195ce0e52f2f)",
+      "pdf_page": 16,
+      "printed_page": "16 of 30",
+      "summary": "Table 7. Entropy characteristics."
+    },
+    {
+      "section": "228",
+      "heading": "PDF p. 16: 3.2.1. Original Feature Extraction (b82996136bfd4059:p16:228:ba1cdecc3401)",
+      "pdf_page": 16,
+      "printed_page": "16 of 30",
+      "summary": "Feature Equation Feature Equation Power spectrum entropy"
+    },
+    {
+      "section": "229",
+      "heading": "PDF p. 16: 3.2.1. Original Feature Extraction (b82996136bfd4059:p16:229:ea85097572e8)",
+      "pdf_page": 16,
+      "printed_page": "16 of 30",
+      "summary": "psdE(m, λ, N) = −"
+    },
+    {
+      "section": "230",
+      "heading": "PDF p. 16: 3.2.1. Original Feature Extraction (b82996136bfd4059:p16:230:ddf65f74307e)",
+      "pdf_page": 16,
+      "printed_page": "16 of 30",
+      "summary": "N−1"
+    },
+    {
+      "section": "231",
+      "heading": "PDF p. 16: 3.2.1. Original Feature Extraction (b82996136bfd4059:p16:231:be27c7179a61)",
+      "pdf_page": 16,
+      "printed_page": "16 of 30",
+      "summary": "∑"
+    },
+    {
+      "section": "232",
+      "heading": "PDF p. 16: 3.2.1. Original Feature Extraction (b82996136bfd4059:p16:232:3762bf925b6f)",
+      "pdf_page": 16,
+      "printed_page": "16 of 30",
+      "summary": "i=1"
+    },
+    {
+      "section": "233",
+      "heading": "PDF p. 16: 3.2.1. Original Feature Extraction (b82996136bfd4059:p16:233:bdeab8c67e2e)",
+      "pdf_page": 16,
+      "printed_page": "16 of 30",
+      "summary": "qi logqi"
+    },
+    {
+      "section": "234",
+      "heading": "PDF p. 16: 3.2.1. Original Feature Extraction (b82996136bfd4059:p16:234:3bc07fca4a64)",
+      "pdf_page": 16,
+      "printed_page": "16 of 30",
+      "summary": "qi = S(i)/"
+    },
+    {
+      "section": "235",
+      "heading": "PDF p. 16: 3.2.1. Original Feature Extraction (b82996136bfd4059:p16:235:ddf65f74307e)",
+      "pdf_page": 16,
+      "printed_page": "16 of 30",
+      "summary": "N−1"
+    },
+    {
+      "section": "236",
+      "heading": "PDF p. 16: 3.2.1. Original Feature Extraction (b82996136bfd4059:p16:236:be27c7179a61)",
+      "pdf_page": 16,
+      "printed_page": "16 of 30",
+      "summary": "∑"
+    },
+    {
+      "section": "237",
+      "heading": "PDF p. 16: 3.2.1. Original Feature Extraction (b82996136bfd4059:p16:237:3762bf925b6f)",
+      "pdf_page": 16,
+      "printed_page": "16 of 30",
+      "summary": "i=1"
+    },
+    {
+      "section": "238",
+      "heading": "PDF p. 16: 3.2.1. Original Feature Extraction (b82996136bfd4059:p16:238:da077b3960d7)",
+      "pdf_page": 16,
+      "printed_page": "16 of 30",
+      "summary": "S(i) Approximate entropy"
+    },
+    {
+      "section": "239",
+      "heading": "PDF p. 16: 3.2.1. Original Feature Extraction (b82996136bfd4059:p16:239:53727da5e639)",
+      "pdf_page": 16,
+      "printed_page": "16 of 30",
+      "summary": "ApEn(m, r, N) = Φm(r) − Φm+1(r)"
+    },
+    {
+      "section": "240",
+      "heading": "PDF p. 16: 3.2.1. Original Feature Extraction (b82996136bfd4059:p16:240:408692696a95)",
+      "pdf_page": 16,
+      "printed_page": "16 of 30",
+      "summary": "Φm(r) = 1"
+    },
+    {
+      "section": "241",
+      "heading": "PDF p. 16: 3.2.1. Original Feature Extraction (b82996136bfd4059:p16:241:251a983adc67)",
+      "pdf_page": 16,
+      "printed_page": "16 of 30",
+      "summary": "N−m+1 N−m+1"
+    },
+    {
+      "section": "242",
+      "heading": "PDF p. 16: 3.2.1. Original Feature Extraction (b82996136bfd4059:p16:242:be27c7179a61)",
+      "pdf_page": 16,
+      "printed_page": "16 of 30",
+      "summary": "∑"
+    },
+    {
+      "section": "243",
+      "heading": "PDF p. 16: 3.2.1. Original Feature Extraction (b82996136bfd4059:p16:243:3762bf925b6f)",
+      "pdf_page": 16,
+      "printed_page": "16 of 30",
+      "summary": "i=1"
+    },
+    {
+      "section": "244",
+      "heading": "PDF p. 16: 3.2.1. Original Feature Extraction (b82996136bfd4059:p16:244:42e7b62a0b0a)",
+      "pdf_page": 16,
+      "printed_page": "16 of 30",
+      "summary": "log2 Cm ij (r) Fuzzy entropy FuzzyEn(m, n, r)"
+    },
+    {
+      "section": "245",
+      "heading": "PDF p. 16: 3.2.1. Original Feature Extraction (b82996136bfd4059:p16:245:d4256185d5e7)",
+      "pdf_page": 16,
+      "printed_page": "16 of 30",
+      "summary": "= ln Φm(n, r) − ln Φm+1(n, r)"
+    },
+    {
+      "section": "246",
+      "heading": "PDF p. 16: 3.2.1. Original Feature Extraction (b82996136bfd4059:p16:246:6573ccf213a4)",
+      "pdf_page": 16,
+      "printed_page": "16 of 30",
+      "summary": "Φm(n, r) ="
+    },
+    {
+      "section": "247",
+      "heading": "PDF p. 16: 3.2.1. Original Feature Extraction (b82996136bfd4059:p16:247:11a9a72378ed)",
+      "pdf_page": 16,
+      "printed_page": "16 of 30",
+      "summary": "1 N − m N−m"
+    },
+    {
+      "section": "248",
+      "heading": "PDF p. 16: 3.2.1. Original Feature Extraction (b82996136bfd4059:p16:248:be27c7179a61)",
+      "pdf_page": 16,
+      "printed_page": "16 of 30",
+      "summary": "∑"
+    },
+    {
+      "section": "249",
+      "heading": "PDF p. 16: 3.2.1. Original Feature Extraction (b82996136bfd4059:p16:249:3762bf925b6f)",
+      "pdf_page": 16,
+      "printed_page": "16 of 30",
+      "summary": "i=1"
+    },
+    {
+      "section": "250",
+      "heading": "PDF p. 16: 3.2.1. Original Feature Extraction (b82996136bfd4059:p16:250:397d076a461a)",
+      "pdf_page": 16,
+      "printed_page": "16 of 30",
+      "summary": "{ 1"
+    },
+    {
+      "section": "251",
+      "heading": "PDF p. 16: 3.2.1. Original Feature Extraction (b82996136bfd4059:p16:251:691bb5e7a3bb)",
+      "pdf_page": 16,
+      "printed_page": "16 of 30",
+      "summary": "N − m − 1 N−m"
+    },
+    {
+      "section": "252",
+      "heading": "PDF p. 16: 3.2.1. Original Feature Extraction (b82996136bfd4059:p16:252:be27c7179a61)",
+      "pdf_page": 16,
+      "printed_page": "16 of 30",
+      "summary": "∑"
+    },
+    {
+      "section": "253",
+      "heading": "PDF p. 16: 3.2.1. Original Feature Extraction (b82996136bfd4059:p16:253:6aaa2e927561)",
+      "pdf_page": 16,
+      "printed_page": "16 of 30",
+      "summary": "j=1,j≠i"
+    },
+    {
+      "section": "254",
+      "heading": "PDF p. 16: 3.2.1. Original Feature Extraction (b82996136bfd4059:p16:254:46e52e1d27cc)",
+      "pdf_page": 16,
+      "printed_page": "16 of 30",
+      "summary": "Dm"
+    },
+    {
+      "section": "255",
+      "heading": "PDF p. 16: 3.2.1. Original Feature Extraction (b82996136bfd4059:p16:255:38cf468c4312)",
+      "pdf_page": 16,
+      "printed_page": "16 of 30",
+      "summary": "ij }"
+    },
+    {
+      "section": "256",
+      "heading": "PDF p. 16: 3.2.1. Original Feature Extraction (b82996136bfd4059:p16:256:34b47f814e9f)",
+      "pdf_page": 16,
+      "printed_page": "16 of 30",
+      "summary": "Energy entropy eE(m, λ, N) = −"
+    },
+    {
+      "section": "257",
+      "heading": "PDF p. 16: 3.2.1. Original Feature Extraction (b82996136bfd4059:p16:257:8ce86a6ae65d)",
+      "pdf_page": 16,
+      "printed_page": "16 of 30",
+      "summary": "N"
+    },
+    {
+      "section": "258",
+      "heading": "PDF p. 16: 3.2.1. Original Feature Extraction (b82996136bfd4059:p16:258:be27c7179a61)",
+      "pdf_page": 16,
+      "printed_page": "16 of 30",
+      "summary": "∑"
+    },
+    {
+      "section": "259",
+      "heading": "PDF p. 16: 3.2.1. Original Feature Extraction (b82996136bfd4059:p16:259:3762bf925b6f)",
+      "pdf_page": 16,
+      "printed_page": "16 of 30",
+      "summary": "i=1"
+    },
+    {
+      "section": "260",
+      "heading": "PDF p. 16: 3.2.1. Original Feature Extraction (b82996136bfd4059:p16:260:bf65784eebff)",
+      "pdf_page": 16,
+      "printed_page": "16 of 30",
+      "summary": "pi logpi"
+    },
+    {
+      "section": "261",
+      "heading": "PDF p. 16: 3.2.1. Original Feature Extraction (b82996136bfd4059:p16:261:fb81e6bdec76)",
+      "pdf_page": 16,
+      "printed_page": "16 of 30",
+      "summary": "pi = E(i,m)"
+    },
+    {
+      "section": "262",
+      "heading": "PDF p. 16: 3.2.1. Original Feature Extraction (b82996136bfd4059:p16:262:c8c3dc39bbcc)",
+      "pdf_page": 16,
+      "printed_page": "16 of 30",
+      "summary": "E Permutation entropy"
+    },
+    {
+      "section": "263",
+      "heading": "PDF p. 16: 3.2.1. Original Feature Extraction (b82996136bfd4059:p16:263:3acd44eb245c)",
+      "pdf_page": 16,
+      "printed_page": "16 of 30",
+      "summary": "PerEn(m, λ, N) ="
+    },
+    {
+      "section": "264",
+      "heading": "PDF p. 16: 3.2.1. Original Feature Extraction (b82996136bfd4059:p16:264:afba2418d6ae)",
+      "pdf_page": 16,
+      "printed_page": "16 of 30",
+      "summary": "−"
+    },
+    {
+      "section": "265",
+      "heading": "PDF p. 16: 3.2.1. Original Feature Extraction (b82996136bfd4059:p16:265:c93369fd950c)",
+      "pdf_page": 16,
+      "printed_page": "16 of 30",
+      "summary": "N−(m−1)λ"
+    },
+    {
+      "section": "266",
+      "heading": "PDF p. 16: 3.2.1. Original Feature Extraction (b82996136bfd4059:p16:266:be27c7179a61)",
+      "pdf_page": 16,
+      "printed_page": "16 of 30",
+      "summary": "∑"
+    },
+    {
+      "section": "267",
+      "heading": "PDF p. 16: 3.2.1. Original Feature Extraction (b82996136bfd4059:p16:267:3762bf925b6f)",
+      "pdf_page": 16,
+      "printed_page": "16 of 30",
+      "summary": "i=1"
+    },
+    {
+      "section": "268",
+      "heading": "PDF p. 16: 3.2.1. Original Feature Extraction (b82996136bfd4059:p16:268:9e65ab2cc1b4)",
+      "pdf_page": 16,
+      "printed_page": "16 of 30",
+      "summary": "P(i) log2 P(i)"
+    },
+    {
+      "section": "269",
+      "heading": "PDF p. 16: 3.2.1. Original Feature Extraction (b82996136bfd4059:p16:269:a6f741622d02)",
+      "pdf_page": 16,
+      "printed_page": "16 of 30",
+      "summary": "P(i) ="
+    },
+    {
+      "section": "270",
+      "heading": "PDF p. 16: 3.2.1. Original Feature Extraction (b82996136bfd4059:p16:270:da8ac8387606)",
+      "pdf_page": 16,
+      "printed_page": "16 of 30",
+      "summary": "Num xi"
+    },
+    {
+      "section": "271",
+      "heading": "PDF p. 16: 3.2.1. Original Feature Extraction (b82996136bfd4059:p16:271:c93369fd950c)",
+      "pdf_page": 16,
+      "printed_page": "16 of 30",
+      "summary": "N−(m−1)λ"
+    },
+    {
+      "section": "272",
+      "heading": "PDF p. 16: 3.2.1. Original Feature Extraction (b82996136bfd4059:p16:272:fc78d2719659)",
+      "pdf_page": 16,
+      "printed_page": "16 of 30",
+      "summary": "Singular spectrum entropy"
+    },
+    {
+      "section": "273",
+      "heading": "PDF p. 16: 3.2.1. Original Feature Extraction (b82996136bfd4059:p16:273:2dbfb82994ea)",
+      "pdf_page": 16,
+      "printed_page": "16 of 30",
+      "summary": "svdpE(m, λ, N) = −"
+    },
+    {
+      "section": "274",
+      "heading": "PDF p. 16: 3.2.1. Original Feature Extraction (b82996136bfd4059:p16:274:62c66a7a5dd7)",
+      "pdf_page": 16,
+      "printed_page": "16 of 30",
+      "summary": "m"
+    },
+    {
+      "section": "275",
+      "heading": "PDF p. 16: 3.2.1. Original Feature Extraction (b82996136bfd4059:p16:275:be27c7179a61)",
+      "pdf_page": 16,
+      "printed_page": "16 of 30",
+      "summary": "∑"
+    },
+    {
+      "section": "276",
+      "heading": "PDF p. 16: 3.2.1. Original Feature Extraction (b82996136bfd4059:p16:276:3762bf925b6f)",
+      "pdf_page": 16,
+      "printed_page": "16 of 30",
+      "summary": "i=1"
+    },
+    {
+      "section": "277",
+      "heading": "PDF p. 16: 3.2.1. Original Feature Extraction (b82996136bfd4059:p16:277:1961f2de136c)",
+      "pdf_page": 16,
+      "printed_page": "16 of 30",
+      "summary": "pi log pi"
+    },
+    {
+      "section": "278",
+      "heading": "PDF p. 16: 3.2.1. Original Feature Extraction (b82996136bfd4059:p16:278:2c1039ed5130)",
+      "pdf_page": 16,
+      "printed_page": "16 of 30",
+      "summary": "pi = σi/"
+    },
+    {
+      "section": "279",
+      "heading": "PDF p. 16: 3.2.1. Original Feature Extraction (b82996136bfd4059:p16:279:62c66a7a5dd7)",
+      "pdf_page": 16,
+      "printed_page": "16 of 30",
+      "summary": "m"
+    },
+    {
+      "section": "280",
+      "heading": "PDF p. 16: 3.2.1. Original Feature Extraction (b82996136bfd4059:p16:280:be27c7179a61)",
+      "pdf_page": 16,
+      "printed_page": "16 of 30",
+      "summary": "∑"
+    },
+    {
+      "section": "281",
+      "heading": "PDF p. 16: 3.2.1. Original Feature Extraction (b82996136bfd4059:p16:281:3762bf925b6f)",
+      "pdf_page": 16,
+      "printed_page": "16 of 30",
+      "summary": "i=1"
+    },
+    {
+      "section": "282",
+      "heading": "PDF p. 16: 3.2.1. Original Feature Extraction (b82996136bfd4059:p16:282:1a6745c95576)",
+      "pdf_page": 16,
+      "printed_page": "16 of 30",
+      "summary": "σi"
+    },
+    {
+      "section": "283",
+      "heading": "PDF p. 16: 3.2.1. Original Feature Extraction (b82996136bfd4059:p16:283:c3d96ee5694e)",
+      "pdf_page": 16,
+      "printed_page": "16 of 30",
+      "summary": "Sample entropy"
+    },
+    {
+      "section": "284",
+      "heading": "PDF p. 16: 3.2.1. Original Feature Extraction (b82996136bfd4059:p16:284:bc1f519319b2)",
+      "pdf_page": 16,
+      "printed_page": "16 of 30",
+      "summary": "SampEn(m, r, N) = log2[ Φm(r)"
+    },
+    {
+      "section": "285",
+      "heading": "PDF p. 16: 3.2.1. Original Feature Extraction (b82996136bfd4059:p16:285:68a9557e34b9)",
+      "pdf_page": 16,
+      "printed_page": "16 of 30",
+      "summary": "Φm+1(r)"
+    },
+    {
+      "section": "286",
+      "heading": "PDF p. 16: 3.2.1. Original Feature Extraction (b82996136bfd4059:p16:286:cfae0d4248f7)",
+      "pdf_page": 16,
+      "printed_page": "16 of 30",
+      "summary": "]"
+    },
+    {
+      "section": "287",
+      "heading": "PDF p. 16: 3.2.1. Original Feature Extraction (b82996136bfd4059:p16:287:408692696a95)",
+      "pdf_page": 16,
+      "printed_page": "16 of 30",
+      "summary": "Φm(r) = 1"
+    },
+    {
+      "section": "288",
+      "heading": "PDF p. 16: 3.2.1. Original Feature Extraction (b82996136bfd4059:p16:288:1e9e0de4a9a7)",
+      "pdf_page": 16,
+      "printed_page": "16 of 30",
+      "summary": "N−m N−m"
+    },
+    {
+      "section": "289",
+      "heading": "PDF p. 16: 3.2.1. Original Feature Extraction (b82996136bfd4059:p16:289:be27c7179a61)",
+      "pdf_page": 16,
+      "printed_page": "16 of 30",
+      "summary": "∑"
+    },
+    {
+      "section": "290",
+      "heading": "PDF p. 16: 3.2.1. Original Feature Extraction (b82996136bfd4059:p16:290:3762bf925b6f)",
+      "pdf_page": 16,
+      "printed_page": "16 of 30",
+      "summary": "i=1"
+    },
+    {
+      "section": "291",
+      "heading": "PDF p. 16: 3.2.1. Original Feature Extraction (b82996136bfd4059:p16:291:c415a9bc6e6e)",
+      "pdf_page": 16,
+      "printed_page": "16 of 30",
+      "summary": "Cm ij (r) Note: m represents the embedding dimension, r is the tolerance, n is the dimension, N is the length"
+    },
+    {
+      "section": "292",
+      "heading": "PDF p. 16: 3.2.1. Original Feature Extraction (b82996136bfd4059:p16:292:eaf99266ee45)",
+      "pdf_page": 16,
+      "printed_page": "16 of 30",
+      "summary": "of the time series, and λ is the delay time. In this study, m = 2, r = 0.2σ, where σ is the standard"
+    },
+    {
+      "section": "293",
+      "heading": "PDF p. 16: 3.2.1. Original Feature Extraction (b82996136bfd4059:p16:293:32a3b8b65473)",
+      "pdf_page": 16,
+      "printed_page": "16 of 30",
+      "summary": "deviation of the signal, and λ = 1."
+    },
+    {
+      "section": "294",
+      "heading": "PDF p. 16: 3.2.2. Optimal Feature Selection (b82996136bfd4059:p16:294:1bbcdd69a6d7)",
+      "pdf_page": 16,
+      "printed_page": "16 of 30",
+      "summary": "3.2.2. Optimal Feature Selection The importance of different features is not uniform when identifying seal faults with different wear levels. For specific fault identification tasks, some features are sensitive to faults while others are not. Moreover, excessive features increase computational cost and reduce efficiency, so feature selection is a key step in fault classification. This study"
+    },
+    {
+      "section": "295",
+      "heading": "PDF p. 17: 3.2.2. Optimal Feature Selection (b82996136bfd4059:p17:295:cbf978aff93e)",
+      "pdf_page": 17,
+      "printed_page": "17 of 30",
+      "summary": "employed the DET and mRMR coupled feature evaluation technique to select features with high sensitivity, low redundancy, and strong representativeness, and obtained the optimal feature subset to improve the fault identification capability. (1) Distance evaluation technique Considering that the distance evaluation technique (DET) is simple and reliable, it can be utilized to select sensitive features from the original feature set and effectively reduce the computational time cost of the classifier [44]. If the internal leakage level of the hydraulic cylinder piston seal can be classified into the C classification, its original feature set can be expressed as Equation (8)."
+    },
+    {
+      "section": "296",
+      "heading": "PDF p. 17: 3.2.2. Optimal Feature Selection (b82996136bfd4059:p17:296:edc0f5efcf38)",
+      "pdf_page": 17,
+      "printed_page": "17 of 30",
+      "summary": "{qc,m,j, c = 1, 2, ⋯ , C; m = 1, 2, ⋯ , Mc; j = 1, 2, ⋯ , J} (8)"
+    },
+    {
+      "section": "297",
+      "heading": "PDF p. 17: 3.2.2. Optimal Feature Selection (b82996136bfd4059:p17:297:f0ccdcd3acdb)",
+      "pdf_page": 17,
+      "printed_page": "17 of 30",
+      "summary": "where qc , m , j represents the jth feature value of the mth sample in the cth classification, Mc is the number of samples in the cth classification, and J is the number of features for each classification. The specific algorithm of the feature selection method based on DET is as follows: First, calculate the intra-class average distance dc , j for the jth feature of all samples in class c, as in Equation (9)."
+    },
+    {
+      "section": "298",
+      "heading": "PDF p. 17: 3.2.2. Optimal Feature Selection (b82996136bfd4059:p17:298:da4712336376)",
+      "pdf_page": 17,
+      "printed_page": "17 of 30",
+      "summary": "⎧{{"
+    },
+    {
+      "section": "299",
+      "heading": "PDF p. 17: 3.2.2. Optimal Feature Selection (b82996136bfd4059:p17:299:c9ecc60bd507)",
+      "pdf_page": 17,
+      "printed_page": "17 of 30",
+      "summary": "⎨{{⎩"
+    },
+    {
+      "section": "300",
+      "heading": "PDF p. 17: 3.2.2. Optimal Feature Selection (b82996136bfd4059:p17:300:4c43bf4e1a59)",
+      "pdf_page": 17,
+      "printed_page": "17 of 30",
+      "summary": "dc,j = 1"
+    },
+    {
+      "section": "301",
+      "heading": "PDF p. 17: 3.2.2. Optimal Feature Selection (b82996136bfd4059:p17:301:b8810fce6271)",
+      "pdf_page": 17,
+      "printed_page": "17 of 30",
+      "summary": "Mc(Mc−1) Mc"
+    },
+    {
+      "section": "302",
+      "heading": "PDF p. 17: 3.2.2. Optimal Feature Selection (b82996136bfd4059:p17:302:be27c7179a61)",
+      "pdf_page": 17,
+      "printed_page": "17 of 30",
+      "summary": "∑"
+    },
+    {
+      "section": "303",
+      "heading": "PDF p. 17: 3.2.2. Optimal Feature Selection (b82996136bfd4059:p17:303:cf550422f0bb)",
+      "pdf_page": 17,
+      "printed_page": "17 of 30",
+      "summary": "l,m=1"
+    },
+    {
+      "section": "304",
+      "heading": "PDF p. 17: 3.2.2. Optimal Feature Selection (b82996136bfd4059:p17:304:f172c1fa677e)",
+      "pdf_page": 17,
+      "printed_page": "17 of 30",
+      "summary": "∣qc,m,j − qc,l,j∣"
+    },
+    {
+      "section": "305",
+      "heading": "PDF p. 17: 3.2.2. Optimal Feature Selection (b82996136bfd4059:p17:305:2f9cf9faeb6f)",
+      "pdf_page": 17,
+      "printed_page": "17 of 30",
+      "summary": "l, m = 1, 2, ⋯ , Mc, (l ≠ m)"
+    },
+    {
+      "section": "306",
+      "heading": "PDF p. 17: 3.2.2. Optimal Feature Selection (b82996136bfd4059:p17:306:ae6a05aaeb12)",
+      "pdf_page": 17,
+      "printed_page": "17 of 30",
+      "summary": "(9) Second, calculate the intra-class average distance d(w) j for the jth feature of all C classi- fications, as in Equation (10). d(w)"
+    },
+    {
+      "section": "307",
+      "heading": "PDF p. 17: 3.2.2. Optimal Feature Selection (b82996136bfd4059:p17:307:7b949f9b06a4)",
+      "pdf_page": 17,
+      "printed_page": "17 of 30",
+      "summary": "j = 1"
+    },
+    {
+      "section": "308",
+      "heading": "PDF p. 17: 3.2.2. Optimal Feature Selection (b82996136bfd4059:p17:308:e5292491c0d6)",
+      "pdf_page": 17,
+      "printed_page": "17 of 30",
+      "summary": "C C"
+    },
+    {
+      "section": "309",
+      "heading": "PDF p. 17: 3.2.2. Optimal Feature Selection (b82996136bfd4059:p17:309:be27c7179a61)",
+      "pdf_page": 17,
+      "printed_page": "17 of 30",
+      "summary": "∑"
+    },
+    {
+      "section": "310",
+      "heading": "PDF p. 17: 3.2.2. Optimal Feature Selection (b82996136bfd4059:p17:310:682607c9a487)",
+      "pdf_page": 17,
+      "printed_page": "17 of 30",
+      "summary": "c=1"
+    },
+    {
+      "section": "311",
+      "heading": "PDF p. 17: 3.2.2. Optimal Feature Selection (b82996136bfd4059:p17:311:188f7626a317)",
+      "pdf_page": 17,
+      "printed_page": "17 of 30",
+      "summary": "dc,j (10) Third, calculate the average feature value uc , j of the jth feature for all samples of the cth category, as in Equation (11)."
+    },
+    {
+      "section": "312",
+      "heading": "PDF p. 17: 3.2.2. Optimal Feature Selection (b82996136bfd4059:p17:312:996ede550ed7)",
+      "pdf_page": 17,
+      "printed_page": "17 of 30",
+      "summary": "uc,j = 1"
+    },
+    {
+      "section": "313",
+      "heading": "PDF p. 17: 3.2.2. Optimal Feature Selection (b82996136bfd4059:p17:313:9cb16a647457)",
+      "pdf_page": 17,
+      "printed_page": "17 of 30",
+      "summary": "Mc Mc"
+    },
+    {
+      "section": "314",
+      "heading": "PDF p. 17: 3.2.2. Optimal Feature Selection (b82996136bfd4059:p17:314:be27c7179a61)",
+      "pdf_page": 17,
+      "printed_page": "17 of 30",
+      "summary": "∑"
+    },
+    {
+      "section": "315",
+      "heading": "PDF p. 17: 3.2.2. Optimal Feature Selection (b82996136bfd4059:p17:315:a8de8aa13b07)",
+      "pdf_page": 17,
+      "printed_page": "17 of 30",
+      "summary": "m=1"
+    },
+    {
+      "section": "316",
+      "heading": "PDF p. 17: 3.2.2. Optimal Feature Selection (b82996136bfd4059:p17:316:530605bd603d)",
+      "pdf_page": 17,
+      "printed_page": "17 of 30",
+      "summary": "qc,m,j (11) Fourth, calculate the inter-class average distance d(b) j for the jth feature with C classifi- cations, as in Equation (12)."
+    },
+    {
+      "section": "317",
+      "heading": "PDF p. 17: 3.2.2. Optimal Feature Selection (b82996136bfd4059:p17:317:733d0cbf0770)",
+      "pdf_page": 17,
+      "printed_page": "17 of 30",
+      "summary": "⎧{"
+    },
+    {
+      "section": "318",
+      "heading": "PDF p. 17: 3.2.2. Optimal Feature Selection (b82996136bfd4059:p17:318:5441368b742f)",
+      "pdf_page": 17,
+      "printed_page": "17 of 30",
+      "summary": "⎨{⎩"
+    },
+    {
+      "section": "319",
+      "heading": "PDF p. 17: 3.2.2. Optimal Feature Selection (b82996136bfd4059:p17:319:0a623f277802)",
+      "pdf_page": 17,
+      "printed_page": "17 of 30",
+      "summary": "d(b)"
+    },
+    {
+      "section": "320",
+      "heading": "PDF p. 17: 3.2.2. Optimal Feature Selection (b82996136bfd4059:p17:320:7b949f9b06a4)",
+      "pdf_page": 17,
+      "printed_page": "17 of 30",
+      "summary": "j = 1"
+    },
+    {
+      "section": "321",
+      "heading": "PDF p. 17: 3.2.2. Optimal Feature Selection (b82996136bfd4059:p17:321:cc209159bbe3)",
+      "pdf_page": 17,
+      "printed_page": "17 of 30",
+      "summary": "C×(C+1) C"
+    },
+    {
+      "section": "322",
+      "heading": "PDF p. 17: 3.2.2. Optimal Feature Selection (b82996136bfd4059:p17:322:be27c7179a61)",
+      "pdf_page": 17,
+      "printed_page": "17 of 30",
+      "summary": "∑"
+    },
+    {
+      "section": "323",
+      "heading": "PDF p. 17: 3.2.2. Optimal Feature Selection (b82996136bfd4059:p17:323:e3b7530c5d10)",
+      "pdf_page": 17,
+      "printed_page": "17 of 30",
+      "summary": "c,e=1"
+    },
+    {
+      "section": "324",
+      "heading": "PDF p. 17: 3.2.2. Optimal Feature Selection (b82996136bfd4059:p17:324:bdc4e6e5d78b)",
+      "pdf_page": 17,
+      "printed_page": "17 of 30",
+      "summary": "∣ue,j − uc,j∣"
+    },
+    {
+      "section": "325",
+      "heading": "PDF p. 17: 3.2.2. Optimal Feature Selection (b82996136bfd4059:p17:325:03704b135608)",
+      "pdf_page": 17,
+      "printed_page": "17 of 30",
+      "summary": "c, e = 1, 2, ⋯ , C, (c ≠ e)"
+    },
+    {
+      "section": "326",
+      "heading": "PDF p. 17: 3.2.2. Optimal Feature Selection (b82996136bfd4059:p17:326:7e6f62994521)",
+      "pdf_page": 17,
+      "printed_page": "17 of 30",
+      "summary": "(12) Fifth, the definition of the distance evaluation factor is the ratio of the inter-class distance d(b) j and the intra-class distance d(w) j , as in Equation (13)."
+    },
+    {
+      "section": "327",
+      "heading": "PDF p. 17: 3.2.2. Optimal Feature Selection (b82996136bfd4059:p17:327:80e771ccebca)",
+      "pdf_page": 17,
+      "printed_page": "17 of 30",
+      "summary": "aj ="
+    },
+    {
+      "section": "328",
+      "heading": "PDF p. 17: 3.2.2. Optimal Feature Selection (b82996136bfd4059:p17:328:28fc69ca3f4d)",
+      "pdf_page": 17,
+      "printed_page": "17 of 30",
+      "summary": "d(b) j d(w) j (13) The larger the evaluation factor, the greater the inter-class distance. The smaller the intra-class distance, the easier it is for the feature to distinguish between the C classifications. Therefore, sensitive features can be selected from the feature set qc , m , j based on the ranking of the distance evaluation factors from largest to smallest. (2) Max-relevance and min-redundancy Although DET can select sensitive features, the redundancy among features may not be fully considered. Research indicates that simply combining sensitive individual features"
+    },
+    {
+      "section": "329",
+      "heading": "PDF p. 18: 3.2.2. Optimal Feature Selection (b82996136bfd4059:p18:329:dabb1b19ca27)",
+      "pdf_page": 18,
+      "printed_page": "18 of 30",
+      "summary": "does not necessarily achieve satisfactory classification results. Therefore, to minimize irrele- vant or redundant information for improved diagnostic performance, this study adopted the max-relevance and min-redundancy (mRMR) algorithm for further optimization and selection of features [45,46]. The purpose of feature selection is to select m features from all features to form the"
+    },
+    {
+      "section": "330",
+      "heading": "PDF p. 18: 3.2.2. Optimal Feature Selection (b82996136bfd4059:p18:330:81f86ffe0390)",
+      "pdf_page": 18,
+      "printed_page": "18 of 30",
+      "summary": "feature set S = {xi }, such that it is maximally relevant to the classification target c. The"
+    },
+    {
+      "section": "331",
+      "heading": "PDF p. 18: 3.2.2. Optimal Feature Selection (b82996136bfd4059:p18:331:57c960df6bec)",
+      "pdf_page": 18,
+      "printed_page": "18 of 30",
+      "summary": "mutual information I(xi ; c) is used to measure the correlation between the feature xi and the classification target c; its expression is as seen in Equation (14)."
+    },
+    {
+      "section": "332",
+      "heading": "PDF p. 18: 3.2.2. Optimal Feature Selection (b82996136bfd4059:p18:332:cfa3b8f28a14)",
+      "pdf_page": 18,
+      "printed_page": "18 of 30",
+      "summary": "I(xi; c) ="
+    },
+    {
+      "section": "333",
+      "heading": "PDF p. 18: 3.2.2. Optimal Feature Selection (b82996136bfd4059:p18:333:b16774c86092)",
+      "pdf_page": 18,
+      "printed_page": "18 of 30",
+      "summary": "x p(xi, c) log p(xi, c) p(xi)p(c) dxidc (14) where xi is the ith feature, and p(xi ), p(c), p(xi , c) represent their respective probability density functions, respectively. Max-relevance approximates this correlation by using the average value of mutual information between all features xi and the classification target c. The purpose is to select m features with the maximum average mutual information to form the set S, as seen in Equation (15)."
+    },
+    {
+      "section": "334",
+      "heading": "PDF p. 18: 3.2.2. Optimal Feature Selection (b82996136bfd4059:p18:334:116ce61d9e9f)",
+      "pdf_page": 18,
+      "printed_page": "18 of 30",
+      "summary": "maxD(S, c), D = 1"
+    },
+    {
+      "section": "335",
+      "heading": "PDF p. 18: 3.2.2. Optimal Feature Selection (b82996136bfd4059:p18:335:f13eba54c30b)",
+      "pdf_page": 18,
+      "printed_page": "18 of 30",
+      "summary": "∣S∣ ∑"
+    },
+    {
+      "section": "336",
+      "heading": "PDF p. 18: 3.2.2. Optimal Feature Selection (b82996136bfd4059:p18:336:8eacf9893982)",
+      "pdf_page": 18,
+      "printed_page": "18 of 30",
+      "summary": "xi∈S"
+    },
+    {
+      "section": "337",
+      "heading": "PDF p. 18: 3.2.2. Optimal Feature Selection (b82996136bfd4059:p18:337:7944c0d4a346)",
+      "pdf_page": 18,
+      "printed_page": "18 of 30",
+      "summary": "I(xi; c), D = I(xi, i = 1, ⋯ , m; c) (15)"
+    },
+    {
+      "section": "338",
+      "heading": "PDF p. 18: 3.2.2. Optimal Feature Selection (b82996136bfd4059:p18:338:1ce94902bf57)",
+      "pdf_page": 18,
+      "printed_page": "18 of 30",
+      "summary": "where S is the set of feature sets {xi }, c is the classification target, and |S| is the number of"
+    },
+    {
+      "section": "339",
+      "heading": "PDF p. 18: 3.2.2. Optimal Feature Selection (b82996136bfd4059:p18:339:a066bc47aab3)",
+      "pdf_page": 18,
+      "printed_page": "18 of 30",
+      "summary": "features contained in S, which is |S| = m."
+    },
+    {
+      "section": "340",
+      "heading": "PDF p. 18: 3.2.2. Optimal Feature Selection (b82996136bfd4059:p18:340:65f5df820d23)",
+      "pdf_page": 18,
+      "printed_page": "18 of 30",
+      "summary": "However, the features selected by the max-relevance method may contain redundancy and strong dependency. When two features are mutually redundant, removing one of them has little impact on the classification result. Therefore, the min-redundancy criterion is adopted to eliminate redundant features, as seen in Equation (16)."
+    },
+    {
+      "section": "341",
+      "heading": "PDF p. 18: 3.2.2. Optimal Feature Selection (b82996136bfd4059:p18:341:9765e8737158)",
+      "pdf_page": 18,
+      "printed_page": "18 of 30",
+      "summary": "minR(S), R = 1"
+    },
+    {
+      "section": "342",
+      "heading": "PDF p. 18: 3.2.2. Optimal Feature Selection (b82996136bfd4059:p18:342:809f9cec4aa1)",
+      "pdf_page": 18,
+      "printed_page": "18 of 30",
+      "summary": "∣S∣2 ∑"
+    },
+    {
+      "section": "343",
+      "heading": "PDF p. 18: 3.2.2. Optimal Feature Selection (b82996136bfd4059:p18:343:2affd007a57d)",
+      "pdf_page": 18,
+      "printed_page": "18 of 30",
+      "summary": "xi,xj∈S"
+    },
+    {
+      "section": "344",
+      "heading": "PDF p. 18: 3.2.2. Optimal Feature Selection (b82996136bfd4059:p18:344:8ca7ab2b8534)",
+      "pdf_page": 18,
+      "printed_page": "18 of 30",
+      "summary": "I(xi, xj) (16) The ultimate objective of optimal feature subset selection is to obtain the set S with"
+    },
+    {
+      "section": "345",
+      "heading": "PDF p. 18: 3.2.2. Optimal Feature Selection (b82996136bfd4059:p18:345:caa11b5ddf8f)",
+      "pdf_page": 18,
+      "printed_page": "18 of 30",
+      "summary": "max-correlation and min-redundancy. The operator Φ(D, R) is defined to combine and"
+    },
+    {
+      "section": "346",
+      "heading": "PDF p. 18: 3.2.2. Optimal Feature Selection (b82996136bfd4059:p18:346:696ca4f725cd)",
+      "pdf_page": 18,
+      "printed_page": "18 of 30",
+      "summary": "optimize D and R, and then mRMR can be expressed as Equation (17)."
+    },
+    {
+      "section": "347",
+      "heading": "PDF p. 18: 3.2.2. Optimal Feature Selection (b82996136bfd4059:p18:347:17ce3f602401)",
+      "pdf_page": 18,
+      "printed_page": "18 of 30",
+      "summary": "maxΦ(D, R), Φ = D − R (17)"
+    },
+    {
+      "section": "348",
+      "heading": "PDF p. 18: 3.2.2. Optimal Feature Selection (b82996136bfd4059:p18:348:8fc42be3a9dd)",
+      "pdf_page": 18,
+      "printed_page": "18 of 30",
+      "summary": "Finally, by combining the advantages of the DET and mRMR algorithms, it is possible to select features that are sensitive to faults and contain minimal irrelevant or redundant information."
+    },
+    {
+      "section": "349",
+      "heading": "PDF p. 18: 3.3. Fault Type Diagnosis and Classification (b82996136bfd4059:p18:349:fd15cba00477)",
+      "pdf_page": 18,
+      "printed_page": "18 of 30",
+      "summary": "3.3. Fault Type Diagnosis and Classification Once the optimal feature set is obtained, the CNN is used as the classifier to identify the seal wear levels. Compared with shallow models and fully connected networks, the convolutional kernels of CNNs can effectively extract the local transient impacts (such as pressure jumps and force impacts) caused by hydraulic cylinder seal wear, while their weight-sharing mechanism significantly reduces the number of parameters, making it less prone to overfitting on small datasets. CNN is a deep learning model that consists of an input layer, multiple convolutional layers, pooling layers, fully connected layers, and an"
+    },
+    {
+      "section": "350",
+      "heading": "PDF p. 18: 3.3. Fault Type Diagnosis and Classification (b82996136bfd4059:p18:350:15d969a1b9ee)",
+      "pdf_page": 18,
+      "printed_page": "18 of 30",
+      "summary": "output layer, and its network structure is shown in Figure 15. Firstly, the input features are"
+    },
+    {
+      "section": "351",
+      "heading": "PDF p. 18: 3.3. Fault Type Diagnosis and Classification (b82996136bfd4059:p18:351:b7028a31c68f)",
+      "pdf_page": 18,
+      "printed_page": "18 of 30",
+      "summary": "extracted through the convolutional layer, and feature selection and information filtering are performed through the pooling layer. Then, the fully connected layers and the softmax function are used to perform a nonlinear combination of the features, and the classification results are finally output."
+    },
+    {
+      "section": "352",
+      "heading": "PDF p. 19: 3.3. Fault Type Diagnosis and Classification (b82996136bfd4059:p19:352:d414c9889658)",
+      "pdf_page": 19,
+      "printed_page": "19 of 30",
+      "summary": "Figure 15. CNN structure."
+    },
+    {
+      "section": "353",
+      "heading": "PDF p. 19: 3.3. Fault Type Diagnosis and Classification (b82996136bfd4059:p19:353:4c8e280d7dbd)",
+      "pdf_page": 19,
+      "printed_page": "19 of 30",
+      "summary": "To prevent the problem of low CNN recognition accuracy caused by insufficient test samples for the seal internal leakage and conflicting recognition results from single sensors, the normalized recognition results of each sensor output by the CNN are used as evidence bodies, and the Dempster–Shafer (D-S) evidence theory is employed for decision-level fusion to obtain more accurate recognition results [47,48]. Specifically, the CNN output of each sensor is a four-dimensional probability vector corresponding to the four wear states (no wear, slight wear, medium wear, and severe wear). After softmax normalization,"
+    },
+    {
+      "section": "354",
+      "heading": "PDF p. 19: 3.3. Fault Type Diagnosis and Classification (b82996136bfd4059:p19:354:14a575991043)",
+      "pdf_page": 19,
+      "printed_page": "19 of 30",
+      "summary": "it satisfies ∑ P(ki)= 1 and can be directly used as the BP A of the corresponding sensor"
+    },
+    {
+      "section": "355",
+      "heading": "PDF p. 19: 3.3. Fault Type Diagnosis and Classification (b82996136bfd4059:p19:355:a66c199ff0f0)",
+      "pdf_page": 19,
+      "printed_page": "19 of 30",
+      "summary": "evidence body. To reflect sensor reliability, a weight is assigned to each sensor according to its classification accuracy on the training set, and the BP A is modified before fusion. The normalization constant K is used to measure evidence conflict, and the reliability weight reduces the influence of conflicting evidence."
+    },
+    {
+      "section": "356",
+      "heading": "PDF p. 19: 3.3. Fault Type Diagnosis and Classification (b82996136bfd4059:p19:356:678ef7d0dc77)",
+      "pdf_page": 19,
+      "printed_page": "19 of 30",
+      "summary": "Suppose the set Ω contains several mutually exclusive elements, which represent all"
+    },
+    {
+      "section": "357",
+      "heading": "PDF p. 19: 3.3. Fault Type Diagnosis and Classification (b82996136bfd4059:p19:357:65cf2f700a8b)",
+      "pdf_page": 19,
+      "printed_page": "19 of 30",
+      "summary": "possible outcomes of the events to be identified. All its subsets cover all possible occurrence"
+    },
+    {
+      "section": "358",
+      "heading": "PDF p. 19: 3.3. Fault Type Diagnosis and Classification (b82996136bfd4059:p19:358:29c1d1d656b5)",
+      "pdf_page": 19,
+      "printed_page": "19 of 30",
+      "summary": "conditions of the events, and Ω is defined as the frame of discernment, whose expression is"
+    },
+    {
+      "section": "359",
+      "heading": "PDF p. 19: 3.3. Fault Type Diagnosis and Classification (b82996136bfd4059:p19:359:b53574761be3)",
+      "pdf_page": 19,
+      "printed_page": "19 of 30",
+      "summary": "given by Equation (18)."
+    },
+    {
+      "section": "360",
+      "heading": "PDF p. 19: 3.3. Fault Type Diagnosis and Classification (b82996136bfd4059:p19:360:b3b2b8436054)",
+      "pdf_page": 19,
+      "printed_page": "19 of 30",
+      "summary": "Ω = {A1, A2, ⋯ , Ai, ⋯ , An} (18)"
+    },
+    {
+      "section": "361",
+      "heading": "PDF p. 19: 3.3. Fault Type Diagnosis and Classification (b82996136bfd4059:p19:361:15408f5ecd69)",
+      "pdf_page": 19,
+      "printed_page": "19 of 30",
+      "summary": "where Ai represents the ith element (or event) of the recognition framework Ω, and n"
+    },
+    {
+      "section": "362",
+      "heading": "PDF p. 19: 3.3. Fault Type Diagnosis and Classification (b82996136bfd4059:p19:362:4a5655e091a4)",
+      "pdf_page": 19,
+      "printed_page": "19 of 30",
+      "summary": "represents the total number of elements."
+    },
+    {
+      "section": "363",
+      "heading": "PDF p. 19: 3.3. Fault Type Diagnosis and Classification (b82996136bfd4059:p19:363:6783286f55d0)",
+      "pdf_page": 19,
+      "printed_page": "19 of 30",
+      "summary": "The power set of the recognition framework Ω is denoted as 2Ω , which represents the"
+    },
+    {
+      "section": "364",
+      "heading": "PDF p. 19: 3.3. Fault Type Diagnosis and Classification (b82996136bfd4059:p19:364:f244e976bec7)",
+      "pdf_page": 19,
+      "printed_page": "19 of 30",
+      "summary": "set of all subsets of Ω. If Ω contains n elements, the power set 2Ω consists of 2n elements in"
+    },
+    {
+      "section": "365",
+      "heading": "PDF p. 19: 3.3. Fault Type Diagnosis and Classification (b82996136bfd4059:p19:365:eb463a8fa6fe)",
+      "pdf_page": 19,
+      "printed_page": "19 of 30",
+      "summary": "total, and its expression is shown in Equation (19)."
+    },
+    {
+      "section": "366",
+      "heading": "PDF p. 19: 3.3. Fault Type Diagnosis and Classification (b82996136bfd4059:p19:366:676db639007e)",
+      "pdf_page": 19,
+      "printed_page": "19 of 30",
+      "summary": "2Ω = {Ø, {A1}, {A2}, ⋯ , {An}, {A1, A2}, ⋯ , {A1, A2, ⋯ , Ai}, ⋯ , {A1, A2, ⋯ , Ai, ⋯ , An}} (19)"
+    },
+    {
+      "section": "367",
+      "heading": "PDF p. 19: 3.3. Fault Type Diagnosis and Classification (b82996136bfd4059:p19:367:8de02bfd8f25)",
+      "pdf_page": 19,
+      "printed_page": "19 of 30",
+      "summary": "where Ø represents the empty set, {A1 } indicates the occurrence of single event, and {A1 ,"
+    },
+    {
+      "section": "368",
+      "heading": "PDF p. 19: 3.3. Fault Type Diagnosis and Classification (b82996136bfd4059:p19:368:3a4b0ce6d820)",
+      "pdf_page": 19,
+      "printed_page": "19 of 30",
+      "summary": "A2 ,..., Ai } represents the simultaneous occurrence of multiple events."
+    },
+    {
+      "section": "369",
+      "heading": "PDF p. 19: 3.3. Fault Type Diagnosis and Classification (b82996136bfd4059:p19:369:b2d6be09fcc7)",
+      "pdf_page": 19,
+      "printed_page": "19 of 30",
+      "summary": "In this study, the piston seal only exists in one of four health conditions: no wear, slight wear, medium wear, or severe wear, and the probability of multiple states occurring simultaneously is zero. The BP A is assigned only to singleton classes, and the mass of any composite subset is set to zero. This restriction is an explicit modeling choice because the CNN output provides a probabilistic assignment over the four singleton wear states, and no evidence source in this study provides information about simultaneous occurrence or"
+    },
+    {
+      "section": "370",
+      "heading": "PDF p. 20: 3.3. Fault Type Diagnosis and Classification (b82996136bfd4059:p20:370:86b7e90b0812)",
+      "pdf_page": 20,
+      "printed_page": "20 of 30",
+      "summary": "epistemic uncertainty of multiple states. Based on this restriction, Equations (18) and (19) can be rewritten as Equation (20)."
+    },
+    {
+      "section": "371",
+      "heading": "PDF p. 20: 3.3. Fault Type Diagnosis and Classification (b82996136bfd4059:p20:371:733d0cbf0770)",
+      "pdf_page": 20,
+      "printed_page": "20 of 30",
+      "summary": "⎧{"
+    },
+    {
+      "section": "372",
+      "heading": "PDF p. 20: 3.3. Fault Type Diagnosis and Classification (b82996136bfd4059:p20:372:5441368b742f)",
+      "pdf_page": 20,
+      "printed_page": "20 of 30",
+      "summary": "⎨{⎩"
+    },
+    {
+      "section": "373",
+      "heading": "PDF p. 20: 3.3. Fault Type Diagnosis and Classification (b82996136bfd4059:p20:373:44d591dae4dd)",
+      "pdf_page": 20,
+      "printed_page": "20 of 30",
+      "summary": "Ω = {A1, A2, A3, A4}"
+    },
+    {
+      "section": "374",
+      "heading": "PDF p. 20: 3.3. Fault Type Diagnosis and Classification (b82996136bfd4059:p20:374:4f91dbd6a7e2)",
+      "pdf_page": 20,
+      "printed_page": "20 of 30",
+      "summary": "2Ω = {Ø, {A1}, {A2}, ⋯ , {A1, A2, ⋯ , A4}} (20)"
+    },
+    {
+      "section": "375",
+      "heading": "PDF p. 20: 3.3. Fault Type Diagnosis and Classification (b82996136bfd4059:p20:375:3bd0e11e0a3d)",
+      "pdf_page": 20,
+      "printed_page": "20 of 30",
+      "summary": "On the frame of discernment Ω, the mapping of function m is defined as 2Ω → [0, 1],"
+    },
+    {
+      "section": "376",
+      "heading": "PDF p. 20: 3.3. Fault Type Diagnosis and Classification (b82996136bfd4059:p20:376:b2aef33968d5)",
+      "pdf_page": 20,
+      "printed_page": "20 of 30",
+      "summary": "and it satisfies Equation (21)."
+    },
+    {
+      "section": "377",
+      "heading": "PDF p. 20: 3.3. Fault Type Diagnosis and Classification (b82996136bfd4059:p20:377:733d0cbf0770)",
+      "pdf_page": 20,
+      "printed_page": "20 of 30",
+      "summary": "⎧{"
+    },
+    {
+      "section": "378",
+      "heading": "PDF p. 20: 3.3. Fault Type Diagnosis and Classification (b82996136bfd4059:p20:378:5441368b742f)",
+      "pdf_page": 20,
+      "printed_page": "20 of 30",
+      "summary": "⎨{⎩"
+    },
+    {
+      "section": "379",
+      "heading": "PDF p. 20: 3.3. Fault Type Diagnosis and Classification (b82996136bfd4059:p20:379:ecab2aabba44)",
+      "pdf_page": 20,
+      "printed_page": "20 of 30",
+      "summary": "m(Ø) = 0"
+    },
+    {
+      "section": "380",
+      "heading": "PDF p. 20: 3.3. Fault Type Diagnosis and Classification (b82996136bfd4059:p20:380:be27c7179a61)",
+      "pdf_page": 20,
+      "printed_page": "20 of 30",
+      "summary": "∑"
+    },
+    {
+      "section": "381",
+      "heading": "PDF p. 20: 3.3. Fault Type Diagnosis and Classification (b82996136bfd4059:p20:381:53e565bf9feb)",
+      "pdf_page": 20,
+      "printed_page": "20 of 30",
+      "summary": "A⊆Ω"
+    },
+    {
+      "section": "382",
+      "heading": "PDF p. 20: 3.3. Fault Type Diagnosis and Classification (b82996136bfd4059:p20:382:a2b566aa00ef)",
+      "pdf_page": 20,
+      "printed_page": "20 of 30",
+      "summary": "m(A) = 1 (21)"
+    },
+    {
+      "section": "383",
+      "heading": "PDF p. 20: 3.3. Fault Type Diagnosis and Classification (b82996136bfd4059:p20:383:3bd6a2305f7f)",
+      "pdf_page": 20,
+      "printed_page": "20 of 30",
+      "summary": "where m is the basic probability assignment (BP A) function defined on the power set. m(A) is called the mass function of event A, representing the basic credibility of evidence for A. The BP A value of the empty set Ø is 0, and the sum of the BP A values of all subsets is 1. If m(A) > 0, then A is called a focal element."
+    },
+    {
+      "section": "384",
+      "heading": "PDF p. 20: 3.3. Fault Type Diagnosis and Classification (b82996136bfd4059:p20:384:3036f697fe04)",
+      "pdf_page": 20,
+      "printed_page": "20 of 30",
+      "summary": "Define the function Bel: 2Ω → [0, 1] as the belief function on Ω, and its expression as"
+    },
+    {
+      "section": "385",
+      "heading": "PDF p. 20: 3.3. Fault Type Diagnosis and Classification (b82996136bfd4059:p20:385:368e3f2a6e46)",
+      "pdf_page": 20,
+      "printed_page": "20 of 30",
+      "summary": "Equation (22)."
+    },
+    {
+      "section": "386",
+      "heading": "PDF p. 20: 3.3. Fault Type Diagnosis and Classification (b82996136bfd4059:p20:386:8de8a88770d7)",
+      "pdf_page": 20,
+      "printed_page": "20 of 30",
+      "summary": "Bel(A) = ∑"
+    },
+    {
+      "section": "387",
+      "heading": "PDF p. 20: 3.3. Fault Type Diagnosis and Classification (b82996136bfd4059:p20:387:fb69cd492e72)",
+      "pdf_page": 20,
+      "printed_page": "20 of 30",
+      "summary": "B⊆A m(B) (22)"
+    },
+    {
+      "section": "388",
+      "heading": "PDF p. 20: 3.3. Fault Type Diagnosis and Classification (b82996136bfd4059:p20:388:51bc3e07da80)",
+      "pdf_page": 20,
+      "printed_page": "20 of 30",
+      "summary": "Define the function Pl: 2Ω → [0, 1] as the plausibility function on Ω, and its expression"
+    },
+    {
+      "section": "389",
+      "heading": "PDF p. 20: 3.3. Fault Type Diagnosis and Classification (b82996136bfd4059:p20:389:b7256633aec0)",
+      "pdf_page": 20,
+      "printed_page": "20 of 30",
+      "summary": "as Equation (23)."
+    },
+    {
+      "section": "390",
+      "heading": "PDF p. 20: 3.3. Fault Type Diagnosis and Classification (b82996136bfd4059:p20:390:ba96f222c09e)",
+      "pdf_page": 20,
+      "printed_page": "20 of 30",
+      "summary": "Pl(A) = ∑"
+    },
+    {
+      "section": "391",
+      "heading": "PDF p. 20: 3.3. Fault Type Diagnosis and Classification (b82996136bfd4059:p20:391:a4c3879dcae1)",
+      "pdf_page": 20,
+      "printed_page": "20 of 30",
+      "summary": "B∩A≠Ø m(B) (23) The belief function Bel (A) and the plausibility function Pl (A) constitute the probability variation range of event A, namely the belief interval [Bel (A), Pl (A)], which represents the confirmation degree of the assumption for event A."
+    },
+    {
+      "section": "392",
+      "heading": "PDF p. 20: 3.3. Fault Type Diagnosis and Classification (b82996136bfd4059:p20:392:bdf5def68ded)",
+      "pdf_page": 20,
+      "printed_page": "20 of 30",
+      "summary": "For ∀A ⊆ Ω, the combination rule of D-S evidence theory for multiple mass functions"
+    },
+    {
+      "section": "393",
+      "heading": "PDF p. 20: 3.3. Fault Type Diagnosis and Classification (b82996136bfd4059:p20:393:099ee35f02d2)",
+      "pdf_page": 20,
+      "printed_page": "20 of 30",
+      "summary": "m1 , m2 , ···, mn on the identification framework Ω is given by Equation (24)."
+    },
+    {
+      "section": "394",
+      "heading": "PDF p. 20: 3.3. Fault Type Diagnosis and Classification (b82996136bfd4059:p20:394:c8798b0457e4)",
+      "pdf_page": 20,
+      "printed_page": "20 of 30",
+      "summary": "(m1 ⊕ m2 ⊕ ⋯ ⊕ mn)(A) = 1"
+    },
+    {
+      "section": "395",
+      "heading": "PDF p. 20: 3.3. Fault Type Diagnosis and Classification (b82996136bfd4059:p20:395:fced29a3fec7)",
+      "pdf_page": 20,
+      "printed_page": "20 of 30",
+      "summary": "K ∑"
+    },
+    {
+      "section": "396",
+      "heading": "PDF p. 20: 3.3. Fault Type Diagnosis and Classification (b82996136bfd4059:p20:396:e16e93c560a8)",
+      "pdf_page": 20,
+      "printed_page": "20 of 30",
+      "summary": "A1∩A2∩⋯∩An=A"
+    },
+    {
+      "section": "397",
+      "heading": "PDF p. 20: 3.3. Fault Type Diagnosis and Classification (b82996136bfd4059:p20:397:8e01ca032870)",
+      "pdf_page": 20,
+      "printed_page": "20 of 30",
+      "summary": "m1(A1) ⋅ m2(A2) ⋯ mn(An) (24) where K is the normalization constant, which is used to reflect the conflict degree in the evidence combination process. Its expression is given by Equation (25)."
+    },
+    {
+      "section": "398",
+      "heading": "PDF p. 20: 3.3. Fault Type Diagnosis and Classification (b82996136bfd4059:p20:398:f764fc2597f1)",
+      "pdf_page": 20,
+      "printed_page": "20 of 30",
+      "summary": "K = ∑"
+    },
+    {
+      "section": "399",
+      "heading": "PDF p. 20: 3.3. Fault Type Diagnosis and Classification (b82996136bfd4059:p20:399:e3ded034291b)",
+      "pdf_page": 20,
+      "printed_page": "20 of 30",
+      "summary": "A1∩⋯∩An≠Ø"
+    },
+    {
+      "section": "400",
+      "heading": "PDF p. 20: 3.3. Fault Type Diagnosis and Classification (b82996136bfd4059:p20:400:26dba8c56e7a)",
+      "pdf_page": 20,
+      "printed_page": "20 of 30",
+      "summary": "m1(A1) ⋅ m2(A2) ⋯ mn(An) = 1 − ∑"
+    },
+    {
+      "section": "401",
+      "heading": "PDF p. 20: 3.3. Fault Type Diagnosis and Classification (b82996136bfd4059:p20:401:057f162985c7)",
+      "pdf_page": 20,
+      "printed_page": "20 of 30",
+      "summary": "A1∩⋯∩An=Ø"
+    },
+    {
+      "section": "402",
+      "heading": "PDF p. 20: 3.3. Fault Type Diagnosis and Classification (b82996136bfd4059:p20:402:6a88fc9f7c11)",
+      "pdf_page": 20,
+      "printed_page": "20 of 30",
+      "summary": "m1(A1) ⋅ m2(A2) ⋯ mn(An) (25) when 0 < K < 1, the larger K indicates more intense conflict among pieces of evidence."
+    },
+    {
+      "section": "403",
+      "heading": "PDF p. 20: 3.3. Fault Type Diagnosis and Classification (b82996136bfd4059:p20:403:37a9930ff368)",
+      "pdf_page": 20,
+      "printed_page": "20 of 30",
+      "summary": "When K → 1, it indicates that m1 (A1 ), m2 (A2 ), ···, mn (An ) are highly conflicting. When K ="
+    },
+    {
+      "section": "404",
+      "heading": "PDF p. 20: 3.3. Fault Type Diagnosis and Classification (b82996136bfd4059:p20:404:73e7d8c0a10e)",
+      "pdf_page": 20,
+      "printed_page": "20 of 30",
+      "summary": "1, the D-S evidence theory combination rule is no longer applicable."
+    },
+    {
+      "section": "405",
+      "heading": "PDF p. 20: 4. The Procedure for Fault Detection and Identification (b82996136bfd4059:p20:405:5536b3c4451f)",
+      "pdf_page": 20,
+      "printed_page": "20 of 30",
+      "summary": "4. The Procedure for Fault Detection and Identification The proposed multi-sensor multi-level information fusion method consists of signal acquisition and preprocessing in Step 1, feature extraction and feature selection at the feature-level information fusion in Step 2, and fault classification at the decision-level information fusion in Step 3. The complete framework for seal wear fault diagnosis in a"
+    },
+    {
+      "section": "406",
+      "heading": "PDF p. 20: 4. The Procedure for Fault Detection and Identification (b82996136bfd4059:p20:406:1583e377783c)",
+      "pdf_page": 20,
+      "printed_page": "20 of 30",
+      "summary": "hydraulic cylinder is shown in Figure 16."
+    },
+    {
+      "section": "407",
+      "heading": "PDF p. 21: 4. The Procedure for Fault Detection and Identification (b82996136bfd4059:p21:407:fddf9ad18a37)",
+      "pdf_page": 21,
+      "printed_page": "21 of 30",
+      "summary": "Figure 16. Fault diagnosis framework of seal wear in hydraulic cylinder."
+    },
+    {
+      "section": "408",
+      "heading": "PDF p. 21: 5. Data Analysis and Discussion (b82996136bfd4059:p21:408:95de5a3c8d70)",
+      "pdf_page": 21,
+      "printed_page": "21 of 30",
+      "summary": "5. Data Analysis and Discussion"
+    },
+    {
+      "section": "409",
+      "heading": "PDF p. 21: 5.1. Data Processing (b82996136bfd4059:p21:409:582b8e4eadd3)",
+      "pdf_page": 21,
+      "printed_page": "21 of 30",
+      "summary": "5.1. Data Processing In the reciprocating internal leakage experiment, the displacement, pressure, and force sensors collected experimental data on the hydraulic cylinder piston seal under different wear levels. After preprocessing, each seal at each seal wear level obtained 15 samples. As mentioned above, each sample of a single sensor can extract 22 statistical feature quantities"
+    },
+    {
+      "section": "410",
+      "heading": "PDF p. 21: 5.1. Data Processing (b82996136bfd4059:p21:410:9c00dcb81745)",
+      "pdf_page": 21,
+      "printed_page": "21 of 30",
+      "summary": "(15 time-domain features and 7 entropy features), so each sample contains 66 features (22"
+    },
+    {
+      "section": "411",
+      "heading": "PDF p. 21: 5.1. Data Processing (b82996136bfd4059:p21:411:8fe2fa0e97fa)",
+      "pdf_page": 21,
+      "printed_page": "21 of 30",
+      "summary": "× 3). Accordingly, each seal at each seal wear level can obtain 990 (66 × 15) features. The"
+    },
+    {
+      "section": "412",
+      "heading": "PDF p. 21: 5.1. Data Processing (b82996136bfd4059:p21:412:4481c909daf4)",
+      "pdf_page": 21,
+      "printed_page": "21 of 30",
+      "summary": "dataset is divided at the load-condition level, and all samples from the same experimental run are assigned exclusively to either the training set or the testing set. Within this dataset,"
+    },
+    {
+      "section": "413",
+      "heading": "PDF p. 21: 5.1. Data Processing (b82996136bfd4059:p21:413:37d1e03ecfd3)",
+      "pdf_page": 21,
+      "printed_page": "21 of 30",
+      "summary": "the data under the 2, 4, 6, and 8 MPa load conditions are used for classifier training, ac-"
+    },
+    {
+      "section": "414",
+      "heading": "PDF p. 21: 5.1. Data Processing (b82996136bfd4059:p21:414:bd8c27681c18)",
+      "pdf_page": 21,
+      "printed_page": "21 of 30",
+      "summary": "counting for 80%, while the data under the 10 MPa load condition are used for testing, accounting for the remaining 20%. To avoid the particularity and randomness in seal wear level identification, the classification tests are repeated 10 times, and the average accuracy, standard deviation, and 95% confidence interval of the 10 test results are calculated. Each wear level contains five independent observations corresponding to the five load conditions"
+    },
+    {
+      "section": "415",
+      "heading": "PDF p. 21: 5.1. Data Processing (b82996136bfd4059:p21:415:7802568fdeeb)",
+      "pdf_page": 21,
+      "printed_page": "21 of 30",
+      "summary": "of 2, 4, 6, 8, and 10 MPa, with 2–8 MPa for training and 10 MPa for testing."
+    },
+    {
+      "section": "416",
+      "heading": "PDF p. 21: 5.1. Data Processing (b82996136bfd4059:p21:416:183444e4b99c)",
+      "pdf_page": 21,
+      "printed_page": "21 of 30",
+      "summary": "Figure 17 shows the optimal feature subset selected from the 66 features of one sample"
+    },
+    {
+      "section": "417",
+      "heading": "PDF p. 21: 5.1. Data Processing (b82996136bfd4059:p21:417:df04595a0118)",
+      "pdf_page": 21,
+      "printed_page": "21 of 30",
+      "summary": "by using the DET and mRMR feature selection methods on the training set. The horizontal and vertical axes represent the priority of all features estimated by DET and mRMR, respec-"
+    },
+    {
+      "section": "418",
+      "heading": "PDF p. 22: 5.1. Data Processing (b82996136bfd4059:p22:418:d9e5332beb16)",
+      "pdf_page": 22,
+      "printed_page": "22 of 30",
+      "summary": "tively. Each feature point represents one feature, and the closer the feature point is to the origin of the coordinate axes, the higher the priority of that feature in the corresponding feature selection method. It can be seen that the two threshold lines divide the features into four regions. The features in the lower left region combine the advantages of both methods, which can more effectively eliminate irrelevant or redundant information for seal wear level recognition and reduce the feature dimension. Moreover, although the features in the upper left or lower right regions are sensitive to faults, they may contain considerable redundancy. Therefore, the features in the lower left region are selected as the feature subset after dimensionality reduction for subsequent seal wear level identification. Based on the distribution characteristics of feature priority, when the thresholds of DET and mRMR"
+    },
+    {
+      "section": "419",
+      "heading": "PDF p. 22: 5.1. Data Processing (b82996136bfd4059:p22:419:9935aee38ca5)",
+      "pdf_page": 22,
+      "printed_page": "22 of 30",
+      "summary": "are both set to 40, using the training set under the 2, 4, 6, and 8 MPa load conditions, 35"
+    },
+    {
+      "section": "420",
+      "heading": "PDF p. 22: 5.1. Data Processing (b82996136bfd4059:p22:420:ca84100317c1)",
+      "pdf_page": 22,
+      "printed_page": "22 of 30",
+      "summary": "optimal features are selected from the 66 original features of the three sensors (displacement, pressure, and force), with 4, 19, and 12 features selected from the displacement, pressure, and force sensors, respectively. This threshold can achieve a reasonable balance between retaining highly sensitive features and eliminating highly redundant features. Then, the selected feature subset is applied to the testing set under the 10 MPa load condition."
+    },
+    {
+      "section": "421",
+      "heading": "PDF p. 22: 5.1. Data Processing (b82996136bfd4059:p22:421:a699dba67e15)",
+      "pdf_page": 22,
+      "printed_page": "22 of 30",
+      "summary": "Figure 17. Priority of all features estimated by the DET and mRMR."
+    },
+    {
+      "section": "422",
+      "heading": "PDF p. 22: 5.2. Results of Different Classifiers (b82996136bfd4059:p22:422:400c0595865f)",
+      "pdf_page": 22,
+      "printed_page": "22 of 30",
+      "summary": "5.2. Results of Different Classifiers In the identification task of hydraulic cylinder internal leakage, the CNN model is used to automatically classify the four types of seal wear levels. Additionally, the support vector machine (SVM), backpropagation neural network (BPNN), and deep belief network (DBN) also perform well in classification and are often used in different level recognition tasks. Therefore, it is necessary to compare the above models. To ensure the validity of the"
+    },
+    {
+      "section": "423",
+      "heading": "PDF p. 23: 5.2. Results of Different Classifiers (b82996136bfd4059:p23:423:89a8cb263a26)",
+      "pdf_page": 23,
+      "printed_page": "23 of 30",
+      "summary": "comparison, all four models are trained and tested on the same data partition, and their hyperparameters are optimized using the same procedure on the same training set. The main parameters of the four models are listed in Tables 8–11."
+    },
+    {
+      "section": "424",
+      "heading": "PDF p. 23: 5.2. Results of Different Classifiers (b82996136bfd4059:p23:424:4712f38f81ea)",
+      "pdf_page": 23,
+      "printed_page": "23 of 30",
+      "summary": "Table 8. SVM model parameters."
+    },
+    {
+      "section": "425",
+      "heading": "PDF p. 23: 5.2. Results of Different Classifiers (b82996136bfd4059:p23:425:cdae42af5031)",
+      "pdf_page": 23,
+      "printed_page": "23 of 30",
+      "summary": "Parameter Type Value Parameter Type Value Kernel function RBF Classification mode ECOC Kernel function penalty"
+    },
+    {
+      "section": "426",
+      "heading": "PDF p. 23: 5.2. Results of Different Classifiers (b82996136bfd4059:p23:426:3736656d0095)",
+      "pdf_page": 23,
+      "printed_page": "23 of 30",
+      "summary": "parameter c = 0.9 Kernel function"
+    },
+    {
+      "section": "427",
+      "heading": "PDF p. 23: 5.2. Results of Different Classifiers (b82996136bfd4059:p23:427:4a62c9eb88b9)",
+      "pdf_page": 23,
+      "printed_page": "23 of 30",
+      "summary": "parameter G = 62"
+    },
+    {
+      "section": "428",
+      "heading": "PDF p. 23: 5.2. Results of Different Classifiers (b82996136bfd4059:p23:428:d129cc91d607)",
+      "pdf_page": 23,
+      "printed_page": "23 of 30",
+      "summary": "Optimization method Grid search Feature standardization Yes"
+    },
+    {
+      "section": "429",
+      "heading": "PDF p. 23: 5.2. Results of Different Classifiers (b82996136bfd4059:p23:429:536ba20dfde2)",
+      "pdf_page": 23,
+      "printed_page": "23 of 30",
+      "summary": "Table 9. BPNN model parameters."
+    },
+    {
+      "section": "430",
+      "heading": "PDF p. 23: 5.2. Results of Different Classifiers (b82996136bfd4059:p23:430:1183dcc24c5d)",
+      "pdf_page": 23,
+      "printed_page": "23 of 30",
+      "summary": "Parameter Type Value Parameter Type Value Initial weight Random Activation function ReLU Epochs 200 Learning rate 0.001"
+    },
+    {
+      "section": "431",
+      "heading": "PDF p. 23: 5.2. Results of Different Classifiers (b82996136bfd4059:p23:431:8e52f62d9ad4)",
+      "pdf_page": 23,
+      "printed_page": "23 of 30",
+      "summary": "Optimizer Adam Hidden layer units 100, 50, 25, 4"
+    },
+    {
+      "section": "432",
+      "heading": "PDF p. 23: 5.2. Results of Different Classifiers (b82996136bfd4059:p23:432:51f7952ca31a)",
+      "pdf_page": 23,
+      "printed_page": "23 of 30",
+      "summary": "Table 10. DBN model parameters."
+    },
+    {
+      "section": "433",
+      "heading": "PDF p. 23: 5.2. Results of Different Classifiers (b82996136bfd4059:p23:433:d38c4c40b1cc)",
+      "pdf_page": 23,
+      "printed_page": "23 of 30",
+      "summary": "Parameter Type Value Parameter Type Value Initial weight Random Unit number of hidden"
+    },
+    {
+      "section": "434",
+      "heading": "PDF p. 23: 5.2. Results of Different Classifiers (b82996136bfd4059:p23:434:c740b8b0f6ea)",
+      "pdf_page": 23,
+      "printed_page": "23 of 30",
+      "summary": "layers 60, 45, 21, 4"
+    },
+    {
+      "section": "435",
+      "heading": "PDF p. 23: 5.2. Results of Different Classifiers (b82996136bfd4059:p23:435:2b9f4a4ce013)",
+      "pdf_page": 23,
+      "printed_page": "23 of 30",
+      "summary": "Initial bias 0 Pre-training epochs 100 Epochs 200 Optimizer SGD Momentum 0.5 Learning rate 0.001"
+    },
+    {
+      "section": "436",
+      "heading": "PDF p. 23: 5.2. Results of Different Classifiers (b82996136bfd4059:p23:436:37643d928e58)",
+      "pdf_page": 23,
+      "printed_page": "23 of 30",
+      "summary": "Table 11. CNN model parameters."
+    },
+    {
+      "section": "437",
+      "heading": "PDF p. 23: 5.2. Results of Different Classifiers (b82996136bfd4059:p23:437:10277ebe598f)",
+      "pdf_page": 23,
+      "printed_page": "23 of 30",
+      "summary": "Parameter Type Value Parameter Type Value Input dimension 35 Random seed Fixed"
+    },
+    {
+      "section": "438",
+      "heading": "PDF p. 23: 5.2. Results of Different Classifiers (b82996136bfd4059:p23:438:fed2c2be0639)",
+      "pdf_page": 23,
+      "printed_page": "23 of 30",
+      "summary": "First convolution layer Filters = 4, Kernel = 3 First dense 100"
+    },
+    {
+      "section": "439",
+      "heading": "PDF p. 23: 5.2. Results of Different Classifiers (b82996136bfd4059:p23:439:9772a0a5d854)",
+      "pdf_page": 23,
+      "printed_page": "23 of 30",
+      "summary": "First max-pooling layer Pool size = 2, Stride = 2 Second dense 50"
+    },
+    {
+      "section": "440",
+      "heading": "PDF p. 23: 5.2. Results of Different Classifiers (b82996136bfd4059:p23:440:5665e44ce2bd)",
+      "pdf_page": 23,
+      "printed_page": "23 of 30",
+      "summary": "Second convolution layer Filters = 16, Kernel = 3 Third dense 25"
+    },
+    {
+      "section": "441",
+      "heading": "PDF p. 23: 5.2. Results of Different Classifiers (b82996136bfd4059:p23:441:53c57db67909)",
+      "pdf_page": 23,
+      "printed_page": "23 of 30",
+      "summary": "Second max-pooling layer Pool size = 2, Stride = 2 Fourth dense 4"
+    },
+    {
+      "section": "442",
+      "heading": "PDF p. 23: 5.2. Results of Different Classifiers (b82996136bfd4059:p23:442:6a94eaeb8f49)",
+      "pdf_page": 23,
+      "printed_page": "23 of 30",
+      "summary": "Third convolution layer Filters = 32, Kernel = 3 Learning rate 0.001"
+    },
+    {
+      "section": "443",
+      "heading": "PDF p. 23: 5.2. Results of Different Classifiers (b82996136bfd4059:p23:443:c250e525719a)",
+      "pdf_page": 23,
+      "printed_page": "23 of 30",
+      "summary": "Optimizer/loss Adam/Cross-entropy Epochs/Batch size 200/10 Activation function ReLU Weight initialization Xavier Validation split 20% of training set Dropout rate 0.5"
+    },
+    {
+      "section": "444",
+      "heading": "PDF p. 23: 5.2. Results of Different Classifiers (b82996136bfd4059:p23:444:0ea87f2444d5)",
+      "pdf_page": 23,
+      "printed_page": "23 of 30",
+      "summary": "Stopping criterion Patience = 10 Output layer Softmax"
+    },
+    {
+      "section": "445",
+      "heading": "PDF p. 23: 5.2. Results of Different Classifiers (b82996136bfd4059:p23:445:2fdc53df7fb7)",
+      "pdf_page": 23,
+      "printed_page": "23 of 30",
+      "summary": "Figure 18 shows the comparison of classification accuracy for the optimal feature"
+    },
+    {
+      "section": "446",
+      "heading": "PDF p. 23: 5.2. Results of Different Classifiers (b82996136bfd4059:p23:446:23755ab0ac42)",
+      "pdf_page": 23,
+      "printed_page": "23 of 30",
+      "summary": "subsets of displacement, pressure, and force sensors in different classification models. It can be seen that for the optimal feature subset of any sensor, the classification performance of the CNN model achieves the highest average accuracy (73.33%, 94.17%, and 80.83% for displacement, pressure, and force, respectively), which is superior to that of SVM, BPNN, and DBN, indicating that the CNN model is more suitable for identifying the internal leakage level within the hydraulic cylinder. Moreover, the CNN model exhibits smaller error bars and demonstrates good stability across multiple runs."
+    },
+    {
+      "section": "447",
+      "heading": "PDF p. 24: 5.2. Results of Different Classifiers (b82996136bfd4059:p24:447:d816be49bf1f)",
+      "pdf_page": 24,
+      "printed_page": "24 of 30",
+      "summary": "Figure 18. Average accuracy of the classification."
+    },
+    {
+      "section": "448",
+      "heading": "PDF p. 24: 5.3. Results of Single-Sensor Data (b82996136bfd4059:p24:448:efaaadac0cf5)",
+      "pdf_page": 24,
+      "printed_page": "24 of 30",
+      "summary": "5.3. Results of Single-Sensor Data"
+    },
+    {
+      "section": "449",
+      "heading": "PDF p. 24: 5.3. Results of Single-Sensor Data (b82996136bfd4059:p24:449:b82a34e72469)",
+      "pdf_page": 24,
+      "printed_page": "24 of 30",
+      "summary": "Table 12 presents the identification results of the seal wear levels under different feature"
+    },
+    {
+      "section": "450",
+      "heading": "PDF p. 24: 5.3. Results of Single-Sensor Data (b82996136bfd4059:p24:450:d52b033d2b16)",
+      "pdf_page": 24,
+      "printed_page": "24 of 30",
+      "summary": "selection methods with single-sensor data. It can be observed that whether the DET or mRMR method is used alone, or both methods are coupled, the final identification results obtained by using the feature selection methods are superior to those without a feature selection method. Taking the displacement sensor as an example, the average accuracy without feature selection is only 32.50%, which significantly improves to 71.67% after DET feature selection, and when DET and mRMR are coupled, it further increases to 73.33%."
+    },
+    {
+      "section": "451",
+      "heading": "PDF p. 24: 5.3. Results of Single-Sensor Data (b82996136bfd4059:p24:451:79c553a871c1)",
+      "pdf_page": 24,
+      "printed_page": "24 of 30",
+      "summary": "Table 12. Diagnostic effect of a single sensor."
+    },
+    {
+      "section": "452",
+      "heading": "PDF p. 24: 5.3. Results of Single-Sensor Data (b82996136bfd4059:p24:452:26c9fa4af13e)",
+      "pdf_page": 24,
+      "printed_page": "24 of 30",
+      "summary": "Sensor Type Obs. Feature Selection Method Acc. (%) Std. (%) No Wear (P/R/F1, %) Slight Wear (P/R/F1, %) Medium Wear (P/R/F1, %) Severe Wear (P/R/F1, %) Macro (P/R/F1, %) Displace- ment 15 Without feature"
+    },
+    {
+      "section": "453",
+      "heading": "PDF p. 24: 5.3. Results of Single-Sensor Data (b82996136bfd4059:p24:453:4c39e2c5e6aa)",
+      "pdf_page": 24,
+      "printed_page": "24 of 30",
+      "summary": "selection 32.50 1.32 33.1/32.5/31.8 32.4/32.0/31.5 33.5/33.0/32.2 33.4/32.5/32.1 33.1/32.5/31.8"
+    },
+    {
+      "section": "454",
+      "heading": "PDF p. 24: 5.3. Results of Single-Sensor Data (b82996136bfd4059:p24:454:987c11ee232f)",
+      "pdf_page": 24,
+      "printed_page": "24 of 30",
+      "summary": "DET 71.67 2.05 72.4/71.7/71.2 71.8/71.5/71.0 72.9/72.1/71.9 72.5/71.4/71.6 72.4/71.7/71.2"
+    },
+    {
+      "section": "455",
+      "heading": "PDF p. 24: 5.3. Results of Single-Sensor Data (b82996136bfd4059:p24:455:75fbeb1267df)",
+      "pdf_page": 24,
+      "printed_page": "24 of 30",
+      "summary": "mRMR 53.33 2.83 54.1/53.3/52.6 53.8/53.0/52.4 54.4/53.5/52.9 54.1/53.3/52.5 54.1/53.3/52.6"
+    },
+    {
+      "section": "456",
+      "heading": "PDF p. 24: 5.3. Results of Single-Sensor Data (b82996136bfd4059:p24:456:ed043a586958)",
+      "pdf_page": 24,
+      "printed_page": "24 of 30",
+      "summary": "DET + mRMR 73.33 4.84 74.1/73.3/72.8 73.6/73.0/72.5 74.5/73.6/73.1 74.2/73.4/72.8 74.1/73.3/72.8"
+    },
+    {
+      "section": "457",
+      "heading": "PDF p. 24: 5.3. Results of Single-Sensor Data (b82996136bfd4059:p24:457:f8c8b6197c24)",
+      "pdf_page": 24,
+      "printed_page": "24 of 30",
+      "summary": "Pressure 15 Without feature"
+    },
+    {
+      "section": "458",
+      "heading": "PDF p. 24: 5.3. Results of Single-Sensor Data (b82996136bfd4059:p24:458:f14a5e432f11)",
+      "pdf_page": 24,
+      "printed_page": "24 of 30",
+      "summary": "selection 86.83 2.40 87.2/86.8/86.5 86.9/86.5/86.2 87.5/87.0/86.8 87.2/86.9/86.6 87.2/86.8/86.5"
+    },
+    {
+      "section": "459",
+      "heading": "PDF p. 24: 5.3. Results of Single-Sensor Data (b82996136bfd4059:p24:459:818c2175a8f4)",
+      "pdf_page": 24,
+      "printed_page": "24 of 30",
+      "summary": "DET 93.33 2.01 93.7/93.3/93.1 93.2/93.0/92.9 93.9/93.5/93.3 93.6/93.3/93.1 93.7/93.3/93.1"
+    },
+    {
+      "section": "460",
+      "heading": "PDF p. 24: 5.3. Results of Single-Sensor Data (b82996136bfd4059:p24:460:3f668132b7e5)",
+      "pdf_page": 24,
+      "printed_page": "24 of 30",
+      "summary": "mRMR 92.50 5.03 92.9/92.5/92.2 92.6/92.3/92.0 93.1/92.7/92.4 92.8/92.5/92.2 92.9/92.5/92.2"
+    },
+    {
+      "section": "461",
+      "heading": "PDF p. 24: 5.3. Results of Single-Sensor Data (b82996136bfd4059:p24:461:eb55bfe3a3db)",
+      "pdf_page": 24,
+      "printed_page": "24 of 30",
+      "summary": "DET + mRMR 94.17 2.85 94.5/94.2/94.0 94.0/93.8/93.6 94.8/94.5/94.3 94.4/94.2/94.0 94.5/94.2/94.0"
+    },
+    {
+      "section": "462",
+      "heading": "PDF p. 24: 5.3. Results of Single-Sensor Data (b82996136bfd4059:p24:462:4fff38785a79)",
+      "pdf_page": 24,
+      "printed_page": "24 of 30",
+      "summary": "Force 15 Without feature"
+    },
+    {
+      "section": "463",
+      "heading": "PDF p. 24: 5.3. Results of Single-Sensor Data (b82996136bfd4059:p24:463:c8d82ec2e625)",
+      "pdf_page": 24,
+      "printed_page": "24 of 30",
+      "summary": "selection 62.47 2.67 63.1/62.5/61.9 62.8/62.2/61.7 63.5/62.9/62.3 63.0/62.4/61.9 63.1/62.5/61.9"
+    },
+    {
+      "section": "464",
+      "heading": "PDF p. 24: 5.3. Results of Single-Sensor Data (b82996136bfd4059:p24:464:6cda223a63f3)",
+      "pdf_page": 24,
+      "printed_page": "24 of 30",
+      "summary": "DET 77.87 2.18 78.4/77.9/77.3 78.0/77.5/77.0 78.9/78.3/77.8 78.4/77.8/77.3 78.4/77.9/77.3"
+    },
+    {
+      "section": "465",
+      "heading": "PDF p. 24: 5.3. Results of Single-Sensor Data (b82996136bfd4059:p24:465:121793ebf5a9)",
+      "pdf_page": 24,
+      "printed_page": "24 of 30",
+      "summary": "mRMR 63.86 4.36 64.5/63.9/63.2 64.0/63.5/62.9 64.8/64.2/63.6 64.3/63.8/63.2 64.5/63.9/63.2"
+    },
+    {
+      "section": "466",
+      "heading": "PDF p. 24: 5.3. Results of Single-Sensor Data (b82996136bfd4059:p24:466:751d0b2a5f8e)",
+      "pdf_page": 24,
+      "printed_page": "24 of 30",
+      "summary": "DET + mRMR 81.56 4.68 82.1/81.6/81.0 81.5/81.1/80.6 82.5/81.9/81.4 82.0/81.5/81.0 82.1/81.6/81.0"
+    },
+    {
+      "section": "467",
+      "heading": "PDF p. 24: 5.3. Results of Single-Sensor Data (b82996136bfd4059:p24:467:29f72071ce70)",
+      "pdf_page": 24,
+      "printed_page": "24 of 30",
+      "summary": "Note: Acc. and Std. denote the average accuracy and standard deviation over 10 repeated tests; P/R/F1 denotes precision/recall/F1-score; Obs. denotes the number of independent observations for each wear level."
+    },
+    {
+      "section": "468",
+      "heading": "PDF p. 24: 5.4. Results of Multi-Sensor Data (b82996136bfd4059:p24:468:9c4e6a8cd8a6)",
+      "pdf_page": 24,
+      "printed_page": "24 of 30",
+      "summary": "5.4. Results of Multi-Sensor Data"
+    },
+    {
+      "section": "469",
+      "heading": "PDF p. 24: 5.4. Results of Multi-Sensor Data (b82996136bfd4059:p24:469:8c841ebb63a5)",
+      "pdf_page": 24,
+      "printed_page": "24 of 30",
+      "summary": "Table 13 presents the comparison of multi-sensor seal wear level recognition results"
+    },
+    {
+      "section": "470",
+      "heading": "PDF p. 24: 5.4. Results of Multi-Sensor Data (b82996136bfd4059:p24:470:15daa1f2ad2f)",
+      "pdf_page": 24,
+      "printed_page": "24 of 30",
+      "summary": "between the proposed method and the method without feature selection. It can be seen that the average accuracy of the proposed method is 99.26%, with a standard deviation of 0.24%,"
+    },
+    {
+      "section": "471",
+      "heading": "PDF p. 25: 5.4. Results of Multi-Sensor Data (b82996136bfd4059:p25:471:404e253c5e9a)",
+      "pdf_page": 25,
+      "printed_page": "25 of 30",
+      "summary": "while the average accuracy and standard deviation of the method without feature selection are 71.80% and 0.56%, respectively. This result indicates that multi-sensor information fusion combines the feature information of multiple sensors, which not only enriches the information diversity but also brings redundancy and potential interference. Therefore, the feature selection step is particularly important. Moreover, compared with the single-sensor"
+    },
+    {
+      "section": "472",
+      "heading": "PDF p. 25: 5.4. Results of Multi-Sensor Data (b82996136bfd4059:p25:472:a20dbe436ea7)",
+      "pdf_page": 25,
+      "printed_page": "25 of 30",
+      "summary": "recognition results in Table 12, the method based on multi-sensor information fusion can"
+    },
+    {
+      "section": "473",
+      "heading": "PDF p. 25: 5.4. Results of Multi-Sensor Data (b82996136bfd4059:p25:473:7bd5f092f0cc)",
+      "pdf_page": 25,
+      "printed_page": "25 of 30",
+      "summary": "significantly improve the recognition ability of the seal wear level. It is worth noting that although using a single pressure sensor alone can achieve an accuracy rate of 94.17%, the fusion of multiple sensors reduces the error rate from 5.83% to 0.74%. This significant reduction in error rate not only highlights the necessity of multi-sensor fusion, but also provides the necessary redundancy for sensor failures in actual industrial deployments."
+    },
+    {
+      "section": "474",
+      "heading": "PDF p. 25: 5.4. Results of Multi-Sensor Data (b82996136bfd4059:p25:474:482e8651fdbb)",
+      "pdf_page": 25,
+      "printed_page": "25 of 30",
+      "summary": "Table 14 presents the comparison results between the multi-sensor information fusion"
+    },
+    {
+      "section": "475",
+      "heading": "PDF p. 25: 5.4. Results of Multi-Sensor Data (b82996136bfd4059:p25:475:430e51c37739)",
+      "pdf_page": 25,
+      "printed_page": "25 of 30",
+      "summary": "method proposed in this paper and the no-denoising method. The experiments were conducted in MATLAB R2021b with the Deep Learning Toolbox, running on a workstation equipped with an AMD Ryzen 9 5900X 12-Core CPU, 32 GB RAM, and an NVIDIA GeForce GTX 1650 SUPER GPU. The input feature dimensions are 66 for the no-denoising method and 35 for the denoising method. The training time is defined as the pure time for the CNN model to train until convergence, excluding preprocessing and feature selection. It can be seen that the proposed method exhibits superior performance in both recognition accuracy and time consumption. Although the preprocessing stage is time-consuming, the model training time is only 25 s. Moreover, the fault diagnosis method after denoising also has higher accuracy than the average diagnostic accuracy of the no-denoising method, indicating that this method possesses stronger state recognition capabilities and higher recognition efficiency."
+    },
+    {
+      "section": "476",
+      "heading": "PDF p. 25: 5.4. Results of Multi-Sensor Data (b82996136bfd4059:p25:476:2596e829ab70)",
+      "pdf_page": 25,
+      "printed_page": "25 of 30",
+      "summary": "Table 13. Diagnostic effect of the multi-sensor."
+    },
+    {
+      "section": "477",
+      "heading": "PDF p. 25: 5.4. Results of Multi-Sensor Data (b82996136bfd4059:p25:477:01df9d4970e3)",
+      "pdf_page": 25,
+      "printed_page": "25 of 30",
+      "summary": "Sensor Type Obs. Feature Selection Method Acc. (%) Std. (%) No Wear (P/R/F1, %) Slight Wear (P/R/F1, %) Medium Wear (P/R/F1, %) Severe Wear (P/R/F1, %) Macro (P/R/F1, %) Displace- ment + Pressure + Force 15 Without feature"
+    },
+    {
+      "section": "478",
+      "heading": "PDF p. 25: 5.4. Results of Multi-Sensor Data (b82996136bfd4059:p25:478:f15696310bbe)",
+      "pdf_page": 25,
+      "printed_page": "25 of 30",
+      "summary": "selection 71.80 0.56 72.3/71.8/71.4 71.9/71.5/71.1 72.6/72.1/71.7 72.2/71.7/71.3 72.3/71.8/71.4"
+    },
+    {
+      "section": "479",
+      "heading": "PDF p. 25: 5.4. Results of Multi-Sensor Data (b82996136bfd4059:p25:479:a0eadd03c8dc)",
+      "pdf_page": 25,
+      "printed_page": "25 of 30",
+      "summary": "DET 88.76 0.88 89.1/88.8/88.5 88.6/88.4/88.1 89.4/89.1/88.8 88.9/88.7/88.4 89.1/88.8/88.5"
+    },
+    {
+      "section": "480",
+      "heading": "PDF p. 25: 5.4. Results of Multi-Sensor Data (b82996136bfd4059:p25:480:6e5172a85bf4)",
+      "pdf_page": 25,
+      "printed_page": "25 of 30",
+      "summary": "mRMR 72.99 0.33 73.5/73.0/72.6 73.1/72.7/72.3 73.8/73.3/72.9 73.4/72.9/72.5 73.5/73.0/72.6"
+    },
+    {
+      "section": "481",
+      "heading": "PDF p. 25: 5.4. Results of Multi-Sensor Data (b82996136bfd4059:p25:481:0100aef571a1)",
+      "pdf_page": 25,
+      "printed_page": "25 of 30",
+      "summary": "DET + mRMR 99.26 0.24 99.3/99.3/99.2 99.2/99.2/99.1 99.4/99.3/99.3 99.3/99.2/99.2 99.3/99.3/99.2"
+    },
+    {
+      "section": "482",
+      "heading": "PDF p. 25: 5.4. Results of Multi-Sensor Data (b82996136bfd4059:p25:482:29f72071ce70)",
+      "pdf_page": 25,
+      "printed_page": "25 of 30",
+      "summary": "Note: Acc. and Std. denote the average accuracy and standard deviation over 10 repeated tests; P/R/F1 denotes precision/recall/F1-score; Obs. denotes the number of independent observations for each wear level."
+    },
+    {
+      "section": "483",
+      "heading": "PDF p. 25: 5.4. Results of Multi-Sensor Data (b82996136bfd4059:p25:483:6db0215af7ee)",
+      "pdf_page": 25,
+      "printed_page": "25 of 30",
+      "summary": "Table 14. The impact of data denoising on the multi-sensor."
+    },
+    {
+      "section": "484",
+      "heading": "PDF p. 25: 5.4. Results of Multi-Sensor Data (b82996136bfd4059:p25:484:15efdf9b5d03)",
+      "pdf_page": 25,
+      "printed_page": "25 of 30",
+      "summary": "Method Time-Consuming Diagnosis Result Pretreatment Training Model Average Accuracy (%) Standard Deviation (%)"
+    },
+    {
+      "section": "485",
+      "heading": "PDF p. 25: 5.4. Results of Multi-Sensor Data (b82996136bfd4059:p25:485:c18daf891777)",
+      "pdf_page": 25,
+      "printed_page": "25 of 30",
+      "summary": "No denoising + CNN + D-S 0.83 h 3.35 min 96.48 0.32"
+    },
+    {
+      "section": "486",
+      "heading": "PDF p. 25: 5.4. Results of Multi-Sensor Data (b82996136bfd4059:p25:486:3e9c1e49ed26)",
+      "pdf_page": 25,
+      "printed_page": "25 of 30",
+      "summary": "Denoising + CNN + D-S 2.69 h 25 s 99.26 0.24"
+    },
+    {
+      "section": "487",
+      "heading": "PDF p. 25: 5.5. Confusion Matrix (b82996136bfd4059:p25:487:83837a7538ba)",
+      "pdf_page": 25,
+      "printed_page": "25 of 30",
+      "summary": "5.5. Confusion Matrix A confusion matrix is commonly used to compare classification results with actual"
+    },
+    {
+      "section": "488",
+      "heading": "PDF p. 25: 5.5. Confusion Matrix (b82996136bfd4059:p25:488:e91535e0d456)",
+      "pdf_page": 25,
+      "printed_page": "25 of 30",
+      "summary": "measured values to evaluate recognition accuracy. Figure 19 shows the identification results"
+    },
+    {
+      "section": "489",
+      "heading": "PDF p. 25: 5.5. Confusion Matrix (b82996136bfd4059:p25:489:fdef6125de10)",
+      "pdf_page": 25,
+      "printed_page": "25 of 30",
+      "summary": "of multiple sensors for four different seal wear levels, obtained by using different feature selection methods (without feature selection, DET, mRMR, and DET + mRMR). It should"
+    },
+    {
+      "section": "490",
+      "heading": "PDF p. 26: 5.5. Confusion Matrix (b82996136bfd4059:p26:490:5df3cc64d434)",
+      "pdf_page": 26,
+      "printed_page": "26 of 30",
+      "summary": "be noted that the confusion matrices are aggregated from the 10 repeated tests. Since the 10 MPa testing set contains three cycles per wear state in every single test, there is a total of 120 test samples (30 samples per wear state) used to calculate these matrices. From"
+    },
+    {
+      "section": "491",
+      "heading": "PDF p. 26: 5.5. Confusion Matrix (b82996136bfd4059:p26:491:1abeb5a884a6)",
+      "pdf_page": 26,
+      "printed_page": "26 of 30",
+      "summary": "Figure 19a, it can be seen that although some classifications can reach 100%, the lowest"
+    },
+    {
+      "section": "492",
+      "heading": "PDF p. 26: 5.5. Confusion Matrix (b82996136bfd4059:p26:492:c49283a8eb6c)",
+      "pdf_page": 26,
+      "printed_page": "26 of 30",
+      "summary": "diagnostic accuracy of direct classification with featureless feature selection is only 53%. After feature selection, the overall accuracy significantly improved, especially for the DET"
+    },
+    {
+      "section": "493",
+      "heading": "PDF p. 26: 5.5. Confusion Matrix (b82996136bfd4059:p26:493:9dbb5fa3e24e)",
+      "pdf_page": 26,
+      "printed_page": "26 of 30",
+      "summary": "and mRMR coupled method, which achieved at least 97% accuracy (Figure 19d). Therefore,"
+    },
+    {
+      "section": "494",
+      "heading": "PDF p. 26: 5.5. Confusion Matrix (b82996136bfd4059:p26:494:ac1b735d22e4)",
+      "pdf_page": 26,
+      "printed_page": "26 of 30",
+      "summary": "compared with the method without feature selection, the fusion recognition method with feature selection technology can more effectively determine the seal wear state."
+    },
+    {
+      "section": "495",
+      "heading": "PDF p. 26: 5.5. Confusion Matrix (b82996136bfd4059:p26:495:1ec9e2b5c220)",
+      "pdf_page": 26,
+      "printed_page": "26 of 30",
+      "summary": "Figure 19. Comparison of confusion matrices: (a) without feature selection; (b) DET; (c) mRMR; (d)"
+    },
+    {
+      "section": "496",
+      "heading": "PDF p. 26: 5.5. Confusion Matrix (b82996136bfd4059:p26:496:98b6c4076a70)",
+      "pdf_page": 26,
+      "printed_page": "26 of 30",
+      "summary": "DET + mRMR."
+    },
+    {
+      "section": "497",
+      "heading": "PDF p. 26: 5.6. Feature Visualization (b82996136bfd4059:p26:497:bb280000310e)",
+      "pdf_page": 26,
+      "printed_page": "26 of 30",
+      "summary": "5.6. Feature Visualization Considering that the high-dimensional multi-sensor features often encounter severe overlap and folding in the 2D projection, the 3D t-distributed stochastic neighbor embedding (t-SNE) is adopted to better expand the feature space and visually observe the spatial distribution of the four wear states. Therefore, t-SNE is used to analyze the feature extraction performance through feature visualization [49]. The input features for t-SNE are the 66- dimensional original features for the featureless case and the 35-dimensional selected features for the feature selection cases. The t-SNE parameters are set with perplexity 30, learning rate 200, 1000 iterations, and random seed 42. The visualization is performed"
+    },
+    {
+      "section": "498",
+      "heading": "PDF p. 26: 5.6. Feature Visualization (b82996136bfd4059:p26:498:2eba61d1f423)",
+      "pdf_page": 26,
+      "printed_page": "26 of 30",
+      "summary": "on the aggregated testing samples to show the overall clustering distribution. Figure 20"
+    },
+    {
+      "section": "499",
+      "heading": "PDF p. 26: 5.6. Feature Visualization (b82996136bfd4059:p26:499:b2eda502f10f)",
+      "pdf_page": 26,
+      "printed_page": "26 of 30",
+      "summary": "shows the clustering results of seal wear level features under different feature selection methods (without feature selection, DET, mRMR, and DET + mRMR). As can be seen from"
+    },
+    {
+      "section": "500",
+      "heading": "PDF p. 26: 5.6. Feature Visualization (b82996136bfd4059:p26:500:747d315de359)",
+      "pdf_page": 26,
+      "printed_page": "26 of 30",
+      "summary": "Figure 20a, when no feature selection is performed, the original signal contains a large"
+    },
+    {
+      "section": "501",
+      "heading": "PDF p. 27: 5.6. Feature Visualization (b82996136bfd4059:p27:501:e35033aacf8f)",
+      "pdf_page": 27,
+      "printed_page": "27 of 30",
+      "summary": "amount of redundant information, resulting in sample confusion and making it difficult to distinguish different seal wear levels. After feature selection, most features with the same seal wear level can be effectively clustered, while features with different seal wear levels"
+    },
+    {
+      "section": "502",
+      "heading": "PDF p. 27: 5.6. Feature Visualization (b82996136bfd4059:p27:502:c510f6703e53)",
+      "pdf_page": 27,
+      "printed_page": "27 of 30",
+      "summary": "can be clearly separated, as shown in Figure 20b–d. Especially when DET and mRMR are"
+    },
+    {
+      "section": "503",
+      "heading": "PDF p. 27: 5.6. Feature Visualization (b82996136bfd4059:p27:503:d8013b279e26)",
+      "pdf_page": 27,
+      "printed_page": "27 of 30",
+      "summary": "used in combination, the four wear-level features are almost completely separated, and the clustering effect is particularly significant. The results demonstrate that the proposed method achieves good feature separability for multi-sensor data of different seal wear levels, and the selected statistical features can effectively identify seal wear levels."
+    },
+    {
+      "section": "504",
+      "heading": "PDF p. 27: 5.6. Feature Visualization (b82996136bfd4059:p27:504:4384bf8908a2)",
+      "pdf_page": 27,
+      "printed_page": "27 of 30",
+      "summary": "Figure 20. Feature visualization via t-SNE: (a) without feature selection; (b) DET; (c) mRMR; (d) DET"
+    },
+    {
+      "section": "505",
+      "heading": "PDF p. 27: 5.6. Feature Visualization (b82996136bfd4059:p27:505:e270a8dec97d)",
+      "pdf_page": 27,
+      "printed_page": "27 of 30",
+      "summary": "+ mRMR."
+    },
+    {
+      "section": "506",
+      "heading": "PDF p. 27: 6. Conclusions (b82996136bfd4059:p27:506:686ee35e1eff)",
+      "pdf_page": 27,
+      "printed_page": "27 of 30",
+      "summary": "6. Conclusions The insufficient information from a single sensor severely restricts the fault diagnosis capability. Therefore, the multi-sensor multi-level information fusion method is proposed for the seal wear diagnosis of a hydraulic cylinder piston. First, the influences of internal leakage on displacement, pressure, and friction force signals are analyzed through simula- tion and experiment, and the effectiveness and necessity of these signals for monitoring seal wear are clarified. Secondly, a preprocessing denoising method is adopted to eliminate signal interference and highlight fault characteristics. Then, feature-level information fusion is used to select a feature set with strong representativeness to improve the diagnostic efficiency. Finally, the D-S evidence theory is used to perform decision-level information"
+    },
+    {
+      "section": "507",
+      "heading": "PDF p. 28: 6. Conclusions (b82996136bfd4059:p28:507:c6acd1b30f3c)",
+      "pdf_page": 28,
+      "printed_page": "28 of 30",
+      "summary": "fusion on the local recognition results of the CNN to achieve the diagnosis of seal wear and internal leakage. The specific conclusions are summarized as follows: (1) The multi-sensor data not only provides sufficient supplementary information but also overcomes the limitation that a single sensor is difficult to use to accurately describe the seal wear level. Moreover, the multi-sensor architecture provides inherent redundancy, ensuring the reliability of monitoring potential sensor failures in harsh industrial environments. (2) The preprocessing not only improves the diagnostic accuracy but also enhances the diagnostic efficiency under the current experimental conditions. (3) The combination of DET and mRMR not only reduces the redundant information in the original features but also overcomes the problem of low accuracy in single-feature selection methods. Furthermore, the use of external sensors avoids structural modifi- cations to the hydraulic cylinder, making this method highly suitable for retrofitting existing industrial equipment with real-time monitoring capabilities. However, there are still some limitations in this study. First, the current dataset is relatively limited, and the validation has not yet been conducted on a large number of independent seal specimens. Second, the model has not been fully evaluated under com- pletely unseen operating conditions. Third, the wear of the seals is artificially induced in"
+    },
+    {
+      "section": "508",
+      "heading": "PDF p. 28: 6. Conclusions (b82996136bfd4059:p28:508:bdde5f081550)",
+      "pdf_page": 28,
+      "printed_page": "28 of 30",
+      "summary": "a laboratory environment, which may not fully represent the natural wear process under actual complex service conditions. Therefore, the current conclusions should be conditioned on these limitations. Before practical deployment, further validation involving additional seal specimens and unseen operating conditions is highly required. Future work will focus on expanding the experimental dataset, testing with indepen- dent seals, and implementing intelligent monitoring through the combined programming of LabVIEW and MATLAB to enable continuous assessment of piston seal health. Author Contributions: Conceptualization, D.C., L.G., and X.Z.; methodology, D.C.; software, D.C.; assisted with sampling and laboratory analyses, Q.T. and R.X.; validation, Q.T. and R.X.; formal analysis, X.W.; data curation, D.C.; writing—original draft preparation, D.C.; writing—review and editing, L.G. and X.Z.; supervision, L.G. and X.Z.; funding acquisition, X.W. and X.Z. All authors have read and agreed to the published version of the manuscript. Funding: This research was funded by the Key Research and Development Program of Shaanxi Province (grant number 2024PT-ZCK-62), the Natural Science Foundation of Shaanxi Province (grant number 2023-JC-QN-0625), the Special Scientific Research Program of Shaanxi Provincial Education Department (grant numbers 23JK0498 and 25JK0510), the Fundamental Research Funds for the"
+    },
+    {
+      "section": "509",
+      "heading": "PDF p. 28: 6. Conclusions (b82996136bfd4059:p28:509:5de8cdd7d150)",
+      "pdf_page": 28,
+      "printed_page": "28 of 30",
+      "summary": "Central Universities, CHD (grant number 300102255511), the University Scientific Research Fund of Xihang University (grant number 2024KY0226), and the Low-Altitude Economy Special Project of Xihang University (grant number 2025PI02). Data Availability Statement: The data presented in this study are available on request from the corresponding author. The restriction is due to ongoing research utilizing these datasets and the need to protect unpublished data. Conflicts of Interest: The authors declare no conflicts of interest."
+    }
+  ]
+}

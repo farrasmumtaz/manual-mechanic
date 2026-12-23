@@ -1,0 +1,225 @@
+{
+  "baseline": "13c9929",
+  "candidate_chunks": 301,
+  "documents": 5,
+  "before": {
+    "accepted": 48,
+    "quarantined": 253,
+    "reason_incidence": {
+      "NUMERIC_ROW_LAYOUT_NOT_VERIFIED": 182,
+      "TABLE_FIGURE_EQUATION_PAGE_NOT_VISUALLY_VERIFIED": 210,
+      "MATHEMATICAL_LAYOUT_NOT_VERIFIED": 66
+    },
+    "reason_combinations": {
+      "NUMERIC_ROW_LAYOUT_NOT_VERIFIED": 22,
+      "TABLE_FIGURE_EQUATION_PAGE_NOT_VISUALLY_VERIFIED": 42,
+      "TABLE_FIGURE_EQUATION_PAGE_NOT_VISUALLY_VERIFIED + NUMERIC_ROW_LAYOUT_NOT_VERIFIED": 123,
+      "TABLE_FIGURE_EQUATION_PAGE_NOT_VISUALLY_VERIFIED + MATHEMATICAL_LAYOUT_NOT_VERIFIED + NUMERIC_ROW_LAYOUT_NOT_VERIFIED": 33,
+      "MATHEMATICAL_LAYOUT_NOT_VERIFIED + NUMERIC_ROW_LAYOUT_NOT_VERIFIED": 4,
+      "MATHEMATICAL_LAYOUT_NOT_VERIFIED": 17,
+      "TABLE_FIGURE_EQUATION_PAGE_NOT_VISUALLY_VERIFIED + MATHEMATICAL_LAYOUT_NOT_VERIFIED": 12
+    }
+  },
+  "after": {
+    "accepted": 64,
+    "quarantined": 237,
+    "reason_incidence": {
+      "TABLE_FIGURE_EQUATION_PAGE_NOT_VISUALLY_VERIFIED": 210,
+      "NUMERIC_ROW_LAYOUT_NOT_VERIFIED": 166,
+      "MATHEMATICAL_LAYOUT_NOT_VERIFIED": 66
+    },
+    "reason_combinations": {
+      "TABLE_FIGURE_EQUATION_PAGE_NOT_VISUALLY_VERIFIED": 42,
+      "TABLE_FIGURE_EQUATION_PAGE_NOT_VISUALLY_VERIFIED + NUMERIC_ROW_LAYOUT_NOT_VERIFIED": 123,
+      "TABLE_FIGURE_EQUATION_PAGE_NOT_VISUALLY_VERIFIED + MATHEMATICAL_LAYOUT_NOT_VERIFIED + NUMERIC_ROW_LAYOUT_NOT_VERIFIED": 33,
+      "MATHEMATICAL_LAYOUT_NOT_VERIFIED + NUMERIC_ROW_LAYOUT_NOT_VERIFIED": 4,
+      "MATHEMATICAL_LAYOUT_NOT_VERIFIED": 17,
+      "TABLE_FIGURE_EQUATION_PAGE_NOT_VISUALLY_VERIFIED + MATHEMATICAL_LAYOUT_NOT_VERIFIED": 12,
+      "NUMERIC_ROW_LAYOUT_NOT_VERIFIED": 6
+    }
+  },
+  "reason_counts_overlap": true,
+  "source_ledger_unchanged": true,
+  "all_original_accepted_retained": true,
+  "all_original_table_math_quarantines_retained": true,
+  "release_cause": "Explicit DOI/URL metadata and identifiers under the Funding field excluded from numeric cell counting; four-number threshold, other numeric prose, caption/figure/equation and math gates retained.",
+  "released": [
+    {
+      "doi": "10.3390/s21020433",
+      "pdf_page": 1,
+      "chunk_id": "bd8ec29b45622d9e:p1:1:44600f309581",
+      "text_sha256": "44600f309581c13297910a3c0ab2e3694078c08deab2af545d4c733bdc519393",
+      "original_reasons": [
+        "NUMERIC_ROW_LAYOUT_NOT_VERIFIED"
+      ]
+    },
+    {
+      "doi": "10.3390/s21020433",
+      "pdf_page": 1,
+      "chunk_id": "bd8ec29b45622d9e:p1:2:d8167eaa1467",
+      "text_sha256": "d8167eaa14670a5f649e899531fb494460028fcdfcbdd4d157340345240ccd54",
+      "original_reasons": [
+        "NUMERIC_ROW_LAYOUT_NOT_VERIFIED"
+      ]
+    },
+    {
+      "doi": "10.3390/s21020433",
+      "pdf_page": 1,
+      "chunk_id": "bd8ec29b45622d9e:p1:3:94941a7002e4",
+      "text_sha256": "94941a7002e40dbc7002fb9a1e415bd13cf1274b93fa82fc0c8fc785cabbe1fc",
+      "original_reasons": [
+        "NUMERIC_ROW_LAYOUT_NOT_VERIFIED"
+      ]
+    },
+    {
+      "doi": "10.3390/s21020433",
+      "pdf_page": 1,
+      "chunk_id": "bd8ec29b45622d9e:p1:4:9ae28fa46ed5",
+      "text_sha256": "9ae28fa46ed583785c70045020b0812c87856437c3aaa4f49ec4689d1b94e42d",
+      "original_reasons": [
+        "NUMERIC_ROW_LAYOUT_NOT_VERIFIED"
+      ]
+    },
+    {
+      "doi": "10.3390/s21020433",
+      "pdf_page": 20,
+      "chunk_id": "bd8ec29b45622d9e:p20:75:ce8b5e15f0d3",
+      "text_sha256": "ce8b5e15f0d32db10923fbb375ef31ac3ce637f55a20513f5073cffca37ceb19",
+      "original_reasons": [
+        "NUMERIC_ROW_LAYOUT_NOT_VERIFIED"
+      ]
+    },
+    {
+      "doi": "10.3390/s21020433",
+      "pdf_page": 20,
+      "chunk_id": "bd8ec29b45622d9e:p20:76:97d7db270343",
+      "text_sha256": "97d7db2703436ab93c6fc69c82b2973fc7a0b854f63369b11c1e6a53284a2a3a",
+      "original_reasons": [
+        "NUMERIC_ROW_LAYOUT_NOT_VERIFIED"
+      ]
+    },
+    {
+      "doi": "10.3390/s21020433",
+      "pdf_page": 20,
+      "chunk_id": "bd8ec29b45622d9e:p20:77:666fe551aaff",
+      "text_sha256": "666fe551aaff2dc6fd67c30afd0cf08baf55c8d2d8c2ae77cc9fd517c253599a",
+      "original_reasons": [
+        "NUMERIC_ROW_LAYOUT_NOT_VERIFIED"
+      ]
+    },
+    {
+      "doi": "10.3390/s22072479",
+      "pdf_page": 1,
+      "chunk_id": "48f76be26365f955:p1:1:0b38b951207e",
+      "text_sha256": "0b38b951207e9388d362b5b8378bba64245ed35897e1fd8eb84d4a7a6f8aa229",
+      "original_reasons": [
+        "NUMERIC_ROW_LAYOUT_NOT_VERIFIED"
+      ]
+    },
+    {
+      "doi": "10.3390/s22072479",
+      "pdf_page": 1,
+      "chunk_id": "48f76be26365f955:p1:2:c91901e272d5",
+      "text_sha256": "c91901e272d5ce29a27a13ee06f81e854791185727bb32de4961fc7f07f23d30",
+      "original_reasons": [
+        "NUMERIC_ROW_LAYOUT_NOT_VERIFIED"
+      ]
+    },
+    {
+      "doi": "10.3390/s22072479",
+      "pdf_page": 1,
+      "chunk_id": "48f76be26365f955:p1:3:f41c89606e47",
+      "text_sha256": "f41c89606e4768412c30ba1c9c6c54d079eee2d7a9dd20ecf6d0ebb421f68f63",
+      "original_reasons": [
+        "NUMERIC_ROW_LAYOUT_NOT_VERIFIED"
+      ]
+    },
+    {
+      "doi": "10.3390/s22072479",
+      "pdf_page": 1,
+      "chunk_id": "48f76be26365f955:p1:4:2d12b0fe7674",
+      "text_sha256": "2d12b0fe7674ad45e8bd4fd6f3c27c0b4fb54f119ece056d48f96031a735dc62",
+      "original_reasons": [
+        "NUMERIC_ROW_LAYOUT_NOT_VERIFIED"
+      ]
+    },
+    {
+      "doi": "10.3390/app10175933",
+      "pdf_page": 1,
+      "chunk_id": "42cf6bab313d034d:p1:1:92264797de9e",
+      "text_sha256": "92264797de9e9c3a7181a20fc0026145d424592cca7938308532e1a752c7e87d",
+      "original_reasons": [
+        "NUMERIC_ROW_LAYOUT_NOT_VERIFIED"
+      ]
+    },
+    {
+      "doi": "10.3390/app10175933",
+      "pdf_page": 1,
+      "chunk_id": "42cf6bab313d034d:p1:2:f81a95d8a449",
+      "text_sha256": "f81a95d8a44945d99c5561c5a545e37d1f8db4e71854b644dad7263f5fffcbb9",
+      "original_reasons": [
+        "NUMERIC_ROW_LAYOUT_NOT_VERIFIED"
+      ]
+    },
+    {
+      "doi": "10.3390/app10175933",
+      "pdf_page": 1,
+      "chunk_id": "42cf6bab313d034d:p1:3:28ab26f14024",
+      "text_sha256": "28ab26f140243f7469f7fbef6e18e5c9460f0344787b5ed0944a153eae42f25c",
+      "original_reasons": [
+        "NUMERIC_ROW_LAYOUT_NOT_VERIFIED"
+      ]
+    },
+    {
+      "doi": "10.3390/s20113307",
+      "pdf_page": 1,
+      "chunk_id": "e063254c5cdeac31:p1:1:3a64a6f02191",
+      "text_sha256": "3a64a6f021916e7a68c748b2ed807fbec23777e15e00483e582b2fb59b867352",
+      "original_reasons": [
+        "NUMERIC_ROW_LAYOUT_NOT_VERIFIED"
+      ]
+    },
+    {
+      "doi": "10.3390/s20113307",
+      "pdf_page": 1,
+      "chunk_id": "e063254c5cdeac31:p1:2:41cc4d3f25c8",
+      "text_sha256": "41cc4d3f25c8eb7b2bcbb19b41467393009c77e8012cf0463d9afce550a3875f",
+      "original_reasons": [
+        "NUMERIC_ROW_LAYOUT_NOT_VERIFIED"
+      ]
+    }
+  ],
+  "per_document": [
+    {
+      "doi": "10.3390/s21020433",
+      "before_accepted": 15,
+      "after_accepted": 22
+    },
+    {
+      "doi": "10.3390/s22072479",
+      "before_accepted": 11,
+      "after_accepted": 15
+    },
+    {
+      "doi": "10.3390/app10175933",
+      "before_accepted": 1,
+      "after_accepted": 4
+    },
+    {
+      "doi": "10.3390/s20113307",
+      "before_accepted": 9,
+      "after_accepted": 11
+    },
+    {
+      "doi": "10.3390/s23167152",
+      "before_accepted": 12,
+      "after_accepted": 12
+    }
+  ],
+  "verification": {
+    "python_regressions": 6,
+    "c3_targeted_tests": 1,
+    "production_typescript_changes": false,
+    "online_requests": 0
+  }
+}

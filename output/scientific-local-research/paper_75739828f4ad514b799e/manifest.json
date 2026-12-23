@@ -1,0 +1,2300 @@
+{
+  "slug": "paper_75739828f4ad514b799e",
+  "title": "Intelligent Fault Diagnosis of Hydraulic Piston Pump Based on Wavelet Analysis and Improved AlexNet",
+  "scope": "general",
+  "manufacturer": "Not applicable: scientific research, not manufacturer documentation",
+  "publisher": "Not established",
+  "source_host": "doi.org (resolver; original download host not established)",
+  "document_number": "10.3390/s21020549",
+  "revision": "Not stated: source identified by DOI or SHA-256",
+  "url": "https://doi.org/10.3390/s21020549",
+  "source_sha256": "27dd0bbae4823622c189391e537e2c313479f70e30133b0f6d10ebd6645cb372",
+  "rights_status": "local_research_unverified",
+  "applicability": [],
+  "bibliography": {
+    "doi": "10.3390/s21020549",
+    "source_id": "sha256:27dd0bbae4823622c189391e537e2c313479f70e30133b0f6d10ebd6645cb372",
+    "title": "Intelligent Fault Diagnosis of Hydraulic Piston Pump Based on Wavelet Analysis and Improved AlexNet",
+    "authors": [
+      "Yong Zhu",
+      "Guangpeng Li",
+      "Rui Wang",
+      "Shengnan Tang",
+      "Hong Su",
+      "Kai Cao"
+    ],
+    "year": 2021,
+    "publisher": "Not established",
+    "venue": "Sensors",
+    "license": "CC-BY-4.0",
+    "registry_endpoint": "",
+    "verified_at": "2026-12-22T07:18:33.627978+00:00",
+    "acceptance_policy": "local_research",
+    "verification_scope": "Audit core metadata matched to local PDF; license and registry not evaluated"
+  },
+  "content_type": "local_research_source_text",
+  "modification_notice": "Front matter, reference section and trailing matter, repeated margins and extraction noise removed; whitespace/Unicode normalized; page-bounded chunks. Not technical approval.",
+  "sections": [
+    {
+      "section": "1",
+      "heading": "PDF p. 1: Abstract (27dd0bbae4823622:p1:1:4ab9be618077)",
+      "pdf_page": 1,
+      "printed_page": "not detected; PDF p. 1",
+      "summary": "Abstract: Hydraulic piston pump is the heart of hydraulic transmission system. On account of the limitations of traditional fault diagnosis in the dependence on expert experience knowledge and the extraction of fault features, it is of great meaning to explore the intelligent diagnosis methods of hydraulic piston pump. Motivated by deep learning theory, a novel intelligent fault diagnosis method for hydraulic piston pump is proposed via combining wavelet analysis with improved convolutional neural network (CNN). Compared with the classic AlexNet, the proposed method decreases the number of parameters and computational complexity by means of modifying the structure of network. The constructed model fully integrates the ability of wavelet analysis in feature extraction and the ability of CNN in deep learning. The proposed method is employed to extract the fault features from the measured vibration signals of the piston pump and realize the fault classification. The fault data are mainly from five different health states: central spring failure, sliding slipper wear, swash plate wear, loose slipper, and normal state, respectively. The results show that the proposed method can extract the characteristics of the vibration signals of the piston pump in multiple states, and effectively realize intelligent fault recognition. To further demonstrate the recognition property of the proposed model, different CNN models are used for comparisons,"
+    },
+    {
+      "section": "2",
+      "heading": "PDF p. 1: Abstract (27dd0bbae4823622:p1:2:064fa4efae98)",
+      "pdf_page": 1,
+      "printed_page": "not detected; PDF p. 1",
+      "summary": "involving standard LeNet-5, improved 2D LeNet-5, and standard AlexNet. Compared with the models for contrastive analysis, the proposed method has the highest recognition accuracy, and the proposed model is more robust. Keywords: axial piston pump; intelligent fault diagnosis; deep learning; wavelet time-frequency analysis; convolutional neural network"
+    },
+    {
+      "section": "3",
+      "heading": "PDF p. 1: 1. Introduction (27dd0bbae4823622:p1:3:74dff521c877)",
+      "pdf_page": 1,
+      "printed_page": "not detected; PDF p. 1",
+      "summary": "1. Introduction The hydraulic piston pumps are the core power source of the hydraulic transmission system, which are the “heart” of the hydraulic system. The reliability of its work is the key to ensure the high precision, high speed, stable operation of many national defense equipment and industrial equipment. Once the piston pump breaks down, downtime will occur, and the entire production line maybe paralyzed. More severely, it could even cause a catastrophic accident [ 1,2]. However, hydraulic pumps often face rigorous operating conditions such as high temperature, heavy load, high speed, and high pressure, which accelerate the deterioration of the health condition of the hydraulic pumps [3,4]. Therefore, the investigation on the intelligent fault diagnosis of the piston pump plays a practical and significant role in safe and efficient production, personnel health, and so on [5,6]. In recent years, due to the reliance of traditional mechanical fault diagnosis on expert experience and knowledge, the diagnosis process consumes a lot of human resources, which is gradually unable to meet the needs of industrial production. Encouragingly, the rapid development of artificial intelligence has profoundly changed human social life Sensors 2021, 21, 549. https://doi.org/10.3390/s21020549 https://www.mdpi.com/journal/sensors"
+    },
+    {
+      "section": "4",
+      "heading": "PDF p. 2: 1. Introduction (27dd0bbae4823622:p2:4:875eeea02299)",
+      "pdf_page": 2,
+      "printed_page": "2 of 18",
+      "summary": "and promoted the intelligentialize of traditional industries. Correspondingly, intelligent diagnosis methods have gradually become mainstream. On account of the excellent data processing capabilities, many methods based on artificial intelligence have gradually been employed in the territory of mechanical fault diagnosis, such as convolutional neural"
+    },
+    {
+      "section": "5",
+      "heading": "PDF p. 2: 1. Introduction (27dd0bbae4823622:p2:5:e6c8e8ebb2b9)",
+      "pdf_page": 2,
+      "printed_page": "2 of 18",
+      "summary": "networks (CNN) [ 7–9], autoencoder [ 9,10], deep belief networks [ 11,12], and recurrent"
+    },
+    {
+      "section": "6",
+      "heading": "PDF p. 2: 1. Introduction (27dd0bbae4823622:p2:6:b78eb18b0789)",
+      "pdf_page": 2,
+      "printed_page": "2 of 18",
+      "summary": "neural networks [13,14]. Aiming at the difficult operation and maintenance of complex engineering system for health diagnosis, Tamilselvan et al. applied deep learning to accomplish mechanical fault diagnosis [15]. A multi-sensor health diagnosis method was proposed on the basis of deep belief network, which was considered to be the landmark breakthrough for fault diagnosis combining deep learning model [ 15]. Moreover, Jiang et al. combined multi- sensor information fusion with support vector machine (SVM) to realize the fault diagnosis of gear and rolling bearing [ 16]. Azamfar et al. stacked different frequency domains data into two-dimensional matrix as the input of CNN to implement fault diagnosis of gearboxes, and the effect is more accurate than traditional machine learning methods [17]. Luwei et al. fused vibration data of different positions and combined with artificial neural network (ANN) to realize fault diagnosis of rotating machinery [ 18]. On the basis of coherent composite spectrum (CCS), Yunusa-Kaltungo et al. realized fault diagnosis of rotating machinery via combining multi-sensor data with ANN [ 19]. Liu et al. utilized cascade-correlation neural network to realize fault diagnosis of mechanical equipment, which indicates that the result of multi-data fusion is better than single data [20]. Wang et al. alleviated the conflict between multi-sensors data via improving the sensor, which"
+    },
+    {
+      "section": "7",
+      "heading": "PDF p. 2: 1. Introduction (27dd0bbae4823622:p2:7:9917b19fa0fc)",
+      "pdf_page": 2,
+      "printed_page": "2 of 18",
+      "summary": "has good application in the field of fault diagnosis [21]. Based on Elman ANN, Kolanowski et al. built a navigation system, which can easily add other sensors and make data better fusion [22]. In addition, intelligent fault diagnosis generally includes two portions, feature extraction and self-learning classification of neural network model respectively [23]. For the sake of surmounting the problem of over-fitting created by the small amount of data in hydraulic pumps, Kim et al. combined with deep learning models to achieve the status detection of hydraulic system. It was worth pointing out that sensors were used to collect signals and meanwhile joggling was performed to simulate additional noise to expand the amount of sample data [24]. Zhang et al. used continuous wavelet transform (CWT) to obtain single-channel time-frequency diagrams of bearing vibration signals and merged three single-channel samples into three-channel samples as input data. The fault diagnosis was realized by using multi-channel sample data and demonstrated to be better than that of single-channel sample data [ 25]. Quinde et al. combined Wigner–Ville distribution with local mean decomposition (LMD) to realize bearing fault diagnosis based on one- dimensional signals [26]. Zhao et al. proposed a normalized CNN that combined batch normalization (BN) with exponential moving average (EMA) technology to construct a fault diagnosis model. The established model can be suitable for data imbalance and"
+    },
+    {
+      "section": "8",
+      "heading": "PDF p. 2: 1. Introduction (27dd0bbae4823622:p2:8:659d2fb60e4f)",
+      "pdf_page": 2,
+      "printed_page": "2 of 18",
+      "summary": "changing working conditions and obtained the desirable fault diagnosis performance for rotating machinery [ 27]. In terms of the structure of networks, Che et al. built a deep residual network model to tackle the problems such as complex fault types and long vibration signal sequences. The residual module was added to the CNN to further reduce the training error of the model, and intelligent fault diagnosis of bearing was finally achieved [28]. Aiming at the difficulties of feature extraction and poor robustness of the model, Wei et al. combined CNN with long short-term memory (LSTM) to achieve fault diagnosis of piston pumps with different cavitation degrees. The model still presented good robustness in the case of additional noise [ 29]. Kumar et al. introduced a new divergence function into the cost function, thereby reducing the complexity of the hidden layers, and finally the accuracy of diagnosis of centrifugal pump component defects was raised by 3.2% [ 30]. Al-Tubi et al. used genetic algorithms to adjust hidden layers of support vector machines to achieve fault diagnosis of centrifugal pumps [31]. Siano et al. combined fast Fourier transform with an artificial neural network to achieve the online detection of pump cavitation [ 32]. For the fault diagnosis of the piston pump, Du et al."
+    },
+    {
+      "section": "9",
+      "heading": "PDF p. 3: 1. Introduction (27dd0bbae4823622:p3:9:54ed7c016cef)",
+      "pdf_page": 3,
+      "printed_page": "3 of 18",
+      "summary": "built an integrated model and obtained the higher accuracy than the models for contrastive analysis. The model combined the sensitivity analysis (SA) of the characteristic parameters with the empirical mode decomposition (EMD). The higher sensitivity characteristics were input into probabilistic neural networks (PNN) for feature learning. The model still had good generalization performance in the multi-mode recognition state [ 33]. Wang et al. used a band-pass filter to improve the performance of minimum deconvolution and effectively detect the bearing failure of the piston pump [ 34]. Lu et al. used sparse empirical wavelet transform to process vibration signals of gear pump, combined with adaptive dynamic least squares support vector machine method (LSSVM) to achieve gear pump fault diagnosis, and the effect was better than empirical wavelet transform combined with LSSVM [ 35]. Although the above studies have adopted deep learning models in mechanical fault diagnosis and have achieved many beneficial research results, however, they require high signal processing-related knowledge in feature extraction and consume vast range of human resources in data processing. More importantly, deep learning is rarely utilized in the fault diagnosis field of hydraulic piston pump. The advantages of the deep learning models in feature self-learning need to be further explored. The vibration signal of the hydraulic piston pump is a typical non-stationary"
+    },
+    {
+      "section": "10",
+      "heading": "PDF p. 3: 1. Introduction (27dd0bbae4823622:p3:10:9a85688d9cab)",
+      "pdf_page": 3,
+      "printed_page": "3 of 18",
+      "summary": "signal [1,36]. The short-time Fourier transform, Wigner transform, and wavelet trans- form are widely utilized in the analysis of non-stationary signals [ 37–39]. Short-time Fourier transform has a defect of low resolution [ 40]. Wigner transform has so-called “cross-term” interference that cannot be explained and suppressed to multi-component signals [41]. The wavelet transform inherits the localization idea of the short-time Fourier transform and makes up for the weakness that the size of the sliding window does not change with frequency. It has high resolution and can well extract the time domain and frequency domain characteristics of non-stationary signals. Therefore, wavelet transform gradually becomes an important method to deal with non-stationary signals. The results of wavelet transform are displayed in the form of RGB images, which is essentially the response of the energy intensity of the signal at different times and frequencies. It can show the detailed changes of the signal and describe the fault characteristics in the signal [42]. Therefore, it can be used to extract the fault characteristics of the vibration signal of the piston pump, which provides an auxiliary path for the fault diagnosis of piston pumps. This paper takes the hydraulic axial piston pump as the research object, a main contribution is in the following: The constructed deep CNN simplifies the structure of the classic AlexNet network"
+    },
+    {
+      "section": "11",
+      "heading": "PDF p. 3: 1. Introduction (27dd0bbae4823622:p3:11:9a7e6aa1a490)",
+      "pdf_page": 3,
+      "printed_page": "3 of 18",
+      "summary": "model. The classic AlexNet with five convolutional layers is reduced to the model with three convolutional layers. The full connected layer, convolutional layer and maxpooling layer are redesigned. The number of maxpooling kernel, convolutional kernel, and full connected layer neurons are adjusted. The LRN layer is removed on account of the minor influence on the diagnostic accuracy. The constructed deep CNN is trained based on dataset of real axial piston pump. Four optimizers are utilized in the gradient descent process of constructed CNN model, and the Adam optimizer is finally selected, which can make the model training process converge fastest, steady and improve generalization ability. Moreover, the hyperparameters are optimized for the enhance performance, including learning rate, batch size, the number and the size of convolutional kernel, and dropout rate. The quantity of convolution kernels are unified in each layer, and the quantity of nodes in the fully connected layer are improved. The RELU activation function is employed. The input data are three-channel feature images. The constructed deep CNN model is composed of three convolutional layers, three pooling layers, and three fully connected layers. Each pooling layer is connected behind each convolutional layer. The random inactivation neuron operation is added to the former two fully connected layers to avoid the overfitting of proposed model. The last layer is the softmax classifier for image classification."
+    },
+    {
+      "section": "12",
+      "heading": "PDF p. 3: 1. Introduction (27dd0bbae4823622:p3:12:6b05b561bfef)",
+      "pdf_page": 3,
+      "printed_page": "3 of 18",
+      "summary": "Compared with the classic AlexNet model, the structure is simplified, and the number of the parameters is enormously reduced in the improved CNN model. Moreover, the"
+    },
+    {
+      "section": "13",
+      "heading": "PDF p. 4: 1. Introduction (27dd0bbae4823622:p4:13:cce21b11ce53)",
+      "pdf_page": 4,
+      "printed_page": "4 of 18",
+      "summary": "proposed model costs the shorter computation time and presents the higher classification performance compared with the other CNN models. This article is composed as follows: in Section 2, the basic theory of CWT is briefly introduced. In Section 3, the principle of CNN is described, including the convolutional layer, pooling layer, and classification layer. In Section 4, the improvement of AlexNet model is described and analyzed. In Section 5, the proposed method is verified with measured fault data of hydraulic pump, and the test results are discussed. In Section 6, conclusions are drawn, and future research is prospected."
+    },
+    {
+      "section": "14",
+      "heading": "PDF p. 4: 2. Continuous Wavelet Transform (27dd0bbae4823622:p4:14:cec2b5d6530e)",
+      "pdf_page": 4,
+      "printed_page": "4 of 18",
+      "summary": "2. Continuous Wavelet Transform Wavelet transform is extensive employed in the domain of mechanical fault diagnosis. CWT of signal can be expressed as follows [43–45]:"
+    },
+    {
+      "section": "15",
+      "heading": "PDF p. 4: 2. Continuous Wavelet Transform (27dd0bbae4823622:p4:15:618c99b03629)",
+      "pdf_page": 4,
+      "printed_page": "4 of 18",
+      "summary": "ωt(α, τ) = ( f (t), φα,τ) = 1√α"
+    },
+    {
+      "section": "16",
+      "heading": "PDF p. 4: 2. Continuous Wavelet Transform (27dd0bbae4823622:p4:16:eddc17b89de9)",
+      "pdf_page": 4,
+      "printed_page": "4 of 18",
+      "summary": "∫ ∞"
+    },
+    {
+      "section": "17",
+      "heading": "PDF p. 4: 2. Continuous Wavelet Transform (27dd0bbae4823622:p4:17:4c496adbb1cf)",
+      "pdf_page": 4,
+      "printed_page": "4 of 18",
+      "summary": "−∞"
+    },
+    {
+      "section": "18",
+      "heading": "PDF p. 4: 2. Continuous Wavelet Transform (27dd0bbae4823622:p4:18:88f8c5b8baf8)",
+      "pdf_page": 4,
+      "printed_page": "4 of 18",
+      "summary": "f (t)φ∗"
+    },
+    {
+      "section": "19",
+      "heading": "PDF p. 4: 2. Continuous Wavelet Transform (27dd0bbae4823622:p4:19:4e1345f41782)",
+      "pdf_page": 4,
+      "printed_page": "4 of 18",
+      "summary": "( t− τ"
+    },
+    {
+      "section": "20",
+      "heading": "PDF p. 4: 2. Continuous Wavelet Transform (27dd0bbae4823622:p4:20:3e32da9648c7)",
+      "pdf_page": 4,
+      "printed_page": "4 of 18",
+      "summary": "α"
+    },
+    {
+      "section": "21",
+      "heading": "PDF p. 4: 2. Continuous Wavelet Transform (27dd0bbae4823622:p4:21:988ca90ceb81)",
+      "pdf_page": 4,
+      "printed_page": "4 of 18",
+      "summary": ") dt (1)"
+    },
+    {
+      "section": "22",
+      "heading": "PDF p. 4: 2. Continuous Wavelet Transform (27dd0bbae4823622:p4:22:896bab056ae4)",
+      "pdf_page": 4,
+      "printed_page": "4 of 18",
+      "summary": "where φα,τ = 1√α φ"
+    },
+    {
+      "section": "23",
+      "heading": "PDF p. 4: 2. Continuous Wavelet Transform (27dd0bbae4823622:p4:23:207292844576)",
+      "pdf_page": 4,
+      "printed_page": "4 of 18",
+      "summary": "( t−τ"
+    },
+    {
+      "section": "24",
+      "heading": "PDF p. 4: 2. Continuous Wavelet Transform (27dd0bbae4823622:p4:24:3e32da9648c7)",
+      "pdf_page": 4,
+      "printed_page": "4 of 18",
+      "summary": "α"
+    },
+    {
+      "section": "25",
+      "heading": "PDF p. 4: 2. Continuous Wavelet Transform (27dd0bbae4823622:p4:25:00eae4211cc7)",
+      "pdf_page": 4,
+      "printed_page": "4 of 18",
+      "summary": ") is the wavelet basis function, which is obtained from the mother"
+    },
+    {
+      "section": "26",
+      "heading": "PDF p. 4: 2. Continuous Wavelet Transform (27dd0bbae4823622:p4:26:f3446abd9c10)",
+      "pdf_page": 4,
+      "printed_page": "4 of 18",
+      "summary": "wavelet function through a series of expansion and translation. α is the scale factor, which"
+    },
+    {
+      "section": "27",
+      "heading": "PDF p. 4: 2. Continuous Wavelet Transform (27dd0bbae4823622:p4:27:90d3fcbe90af)",
+      "pdf_page": 4,
+      "printed_page": "4 of 18",
+      "summary": "is related to frequency, if the value is larger, the corresponding time resolution is poor and"
+    },
+    {
+      "section": "28",
+      "heading": "PDF p. 4: 2. Continuous Wavelet Transform (27dd0bbae4823622:p4:28:74226e419bb9)",
+      "pdf_page": 4,
+      "printed_page": "4 of 18",
+      "summary": "the frequency resolution is good. τ is the shift factor, which is related to time. φ∗ (t) is the"
+    },
+    {
+      "section": "29",
+      "heading": "PDF p. 4: 2. Continuous Wavelet Transform (27dd0bbae4823622:p4:29:c800c6edac57)",
+      "pdf_page": 4,
+      "printed_page": "4 of 18",
+      "summary": "complex conjugate of φ(t)."
+    },
+    {
+      "section": "30",
+      "heading": "PDF p. 4: 2. Continuous Wavelet Transform (27dd0bbae4823622:p4:30:5b96e8527d6f)",
+      "pdf_page": 4,
+      "printed_page": "4 of 18",
+      "summary": "The choice of wavelet basis is the most crucial step in wavelet transform [ 42]. In this paper, cmor wavelet was choosen as the wavelet basis function. After CWT, the one-"
+    },
+    {
+      "section": "31",
+      "heading": "PDF p. 4: 2. Continuous Wavelet Transform (27dd0bbae4823622:p4:31:539839cc4d3a)",
+      "pdf_page": 4,
+      "printed_page": "4 of 18",
+      "summary": "dimensional signal f (t) is decomposed into wavelet coefficients related to the scale α and"
+    },
+    {
+      "section": "32",
+      "heading": "PDF p. 4: 2. Continuous Wavelet Transform (27dd0bbae4823622:p4:32:1d0b81f58f1e)",
+      "pdf_page": 4,
+      "printed_page": "4 of 18",
+      "summary": "the shift τ, and then the two-dimensional time-frequency distribution images are projected."
+    },
+    {
+      "section": "33",
+      "heading": "PDF p. 4: 3. Convolutional Neural Network (27dd0bbae4823622:p4:33:0fb146407760)",
+      "pdf_page": 4,
+      "printed_page": "4 of 18",
+      "summary": "3. Convolutional Neural Network CNN is a deep learning method centered on image identification. It includes two parts, one is feature self-learning, and the other is classification. The network is composed of fully connected layers, pooling layers, convolutional layers, and so on. The feature self-learning is mainly operated in the convolutional layers. The classification task is performed in the softmax layer. To a certain degree, CNN benefits from the weight sharing mechanism of the convolutional layers and can reduce the number of training parameters. Now, more CNN structures with better generalization capabilities have been developed and applied"
+    },
+    {
+      "section": "34",
+      "heading": "PDF p. 4: 3. Convolutional Neural Network (27dd0bbae4823622:p4:34:4c8e1012301e)",
+      "pdf_page": 4,
+      "printed_page": "4 of 18",
+      "summary": "in various fields, such as LeNet-5 [46], AlexNet [46,47], Vgg [48], and so on."
+    },
+    {
+      "section": "35",
+      "heading": "PDF p. 4: 3.1. Convolutional Layer (27dd0bbae4823622:p4:35:74519b3bbb36)",
+      "pdf_page": 4,
+      "printed_page": "4 of 18",
+      "summary": "3.1. Convolutional Layer As the core layer of CNN, most calculations are performed in the convolutional layer. It contains different feature information extracted by multiple convolution kernels [ 49]. Rich feature data can be extracted with deep convolutional layer. The convolution operation can be illustrated as the following equation: XL"
+    },
+    {
+      "section": "36",
+      "heading": "PDF p. 4: 3.1. Convolutional Layer (27dd0bbae4823622:p4:36:9abf8eea5244)",
+      "pdf_page": 4,
+      "printed_page": "4 of 18",
+      "summary": "j = S"
+    },
+    {
+      "section": "37",
+      "heading": "PDF p. 4: 3.1. Convolutional Layer (27dd0bbae4823622:p4:37:59b32caaa0d1)",
+      "pdf_page": 4,
+      "printed_page": "4 of 18",
+      "summary": ""
+    },
+    {
+      "section": "38",
+      "heading": "PDF p. 4: 3.1. Convolutional Layer (27dd0bbae4823622:p4:38:92b7a114bbbb)",
+      "pdf_page": 4,
+      "printed_page": "4 of 18",
+      "summary": " ∑"
+    },
+    {
+      "section": "39",
+      "heading": "PDF p. 4: 3.1. Convolutional Layer (27dd0bbae4823622:p4:39:4084943bbfaf)",
+      "pdf_page": 4,
+      "printed_page": "4 of 18",
+      "summary": "i∈Mj"
+    },
+    {
+      "section": "40",
+      "heading": "PDF p. 4: 3.1. Convolutional Layer (27dd0bbae4823622:p4:40:3a6566cb09da)",
+      "pdf_page": 4,
+      "printed_page": "4 of 18",
+      "summary": "XL−1 i · wL ij + bj   (2) where L is the current number of layer. XL−1 i is the input trait map of L− 1 layer. XL j is the output trait map of L layer. wL ij is the weight matrix. bj is the bias value of convolution layer. Mj is the input feature set. S(·) is the activation function. After convolution layers, the Rectified Linear Unit (RELU) activation function is generally used for nonlinear transformation, which contributes to speed of gradient descent and avoids vanishing gradient. Its mathematical expression is as follows:"
+    },
+    {
+      "section": "41",
+      "heading": "PDF p. 4: 3.1. Convolutional Layer (27dd0bbae4823622:p4:41:bc183b1e52c9)",
+      "pdf_page": 4,
+      "printed_page": "4 of 18",
+      "summary": "g(x) = max"
+    },
+    {
+      "section": "42",
+      "heading": "PDF p. 4: 3.1. Convolutional Layer (27dd0bbae4823622:p4:42:a8de6b5351ea)",
+      "pdf_page": 4,
+      "printed_page": "4 of 18",
+      "summary": "( 0, XL j ) (3)"
+    },
+    {
+      "section": "43",
+      "heading": "PDF p. 5: 3.2. Pooling Layer (27dd0bbae4823622:p5:43:45199effed57)",
+      "pdf_page": 5,
+      "printed_page": "5 of 18",
+      "summary": "3.2. Pooling Layer The pooling layer generally includes max-pooling, mean-pooling, and stochastic pooling layer. The pooling layers are employed to accomplish down-sample to input feature data [50]. The pooling operation can decrease the space size of the data and the quantity of parameters of each layer of the model. Moreover, the phenomenon of model overfitting can be effectively avoided. In this paper, the max-pooling layer is utilized to take the maximum value of the neural unit in the receptive field as the new feature value through the pooling kernel."
+    },
+    {
+      "section": "44",
+      "heading": "PDF p. 5: 3.3. Softmax Classification (27dd0bbae4823622:p5:44:68c2287efeee)",
+      "pdf_page": 5,
+      "printed_page": "5 of 18",
+      "summary": "3.3. Softmax Classification For multi-classification tasks, the softmax function is usually utilized in the end of the network to map the output value to the interval (0, 1). After processed by the softmax function, the output vector will be converted into the form of the probability distribution. Its mathematical expression can be expressed as follows [51,52]:"
+    },
+    {
+      "section": "45",
+      "heading": "PDF p. 5: 3.3. Softmax Classification (27dd0bbae4823622:p5:45:14dd55361a6a)",
+      "pdf_page": 5,
+      "printed_page": "5 of 18",
+      "summary": "J(i) ="
+    },
+    {
+      "section": "46",
+      "heading": "PDF p. 5: 3.3. Softmax Classification (27dd0bbae4823622:p5:46:a8483d2d0037)",
+      "pdf_page": 5,
+      "printed_page": "5 of 18",
+      "summary": "[ z1, z2,··· , zm−1, zm ]T (4)"
+    },
+    {
+      "section": "47",
+      "heading": "PDF p. 5: 3.3. Softmax Classification (27dd0bbae4823622:p5:47:6656bb73cc96)",
+      "pdf_page": 5,
+      "printed_page": "5 of 18",
+      "summary": "Pk = So f tmax"
+    },
+    {
+      "section": "48",
+      "heading": "PDF p. 5: 3.3. Softmax Classification (27dd0bbae4823622:p5:48:b326b4a1ec84)",
+      "pdf_page": 5,
+      "printed_page": "5 of 18",
+      "summary": "( J(i) )"
+    },
+    {
+      "section": "49",
+      "heading": "PDF p. 5: 3.3. Softmax Classification (27dd0bbae4823622:p5:49:51086c963807)",
+      "pdf_page": 5,
+      "printed_page": "5 of 18",
+      "summary": "= ezk"
+    },
+    {
+      "section": "50",
+      "heading": "PDF p. 5: 3.3. Softmax Classification (27dd0bbae4823622:p5:50:d9480d1bf37e)",
+      "pdf_page": 5,
+      "printed_page": "5 of 18",
+      "summary": "∑m"
+    },
+    {
+      "section": "51",
+      "heading": "PDF p. 5: 3.3. Softmax Classification (27dd0bbae4823622:p5:51:94e616d0509a)",
+      "pdf_page": 5,
+      "printed_page": "5 of 18",
+      "summary": "1 ezm (5)"
+    },
+    {
+      "section": "52",
+      "heading": "PDF p. 5: 3.3. Softmax Classification (27dd0bbae4823622:p5:52:a96861e73863)",
+      "pdf_page": 5,
+      "printed_page": "5 of 18",
+      "summary": "P = So f tmax"
+    },
+    {
+      "section": "53",
+      "heading": "PDF p. 5: 3.3. Softmax Classification (27dd0bbae4823622:p5:53:b326b4a1ec84)",
+      "pdf_page": 5,
+      "printed_page": "5 of 18",
+      "summary": "( J(i) )"
+    },
+    {
+      "section": "54",
+      "heading": "PDF p. 5: 3.3. Softmax Classification (27dd0bbae4823622:p5:54:380918b946a5)",
+      "pdf_page": 5,
+      "printed_page": "5 of 18",
+      "summary": "="
+    },
+    {
+      "section": "55",
+      "heading": "PDF p. 5: 3.3. Softmax Classification (27dd0bbae4823622:p5:55:149ab5567abf)",
+      "pdf_page": 5,
+      "printed_page": "5 of 18",
+      "summary": "[ ez1"
+    },
+    {
+      "section": "56",
+      "heading": "PDF p. 5: 3.3. Softmax Classification (27dd0bbae4823622:p5:56:d9480d1bf37e)",
+      "pdf_page": 5,
+      "printed_page": "5 of 18",
+      "summary": "∑m"
+    },
+    {
+      "section": "57",
+      "heading": "PDF p. 5: 3.3. Softmax Classification (27dd0bbae4823622:p5:57:59e1a970e037)",
+      "pdf_page": 5,
+      "printed_page": "5 of 18",
+      "summary": "1 ezm , ez2"
+    },
+    {
+      "section": "58",
+      "heading": "PDF p. 5: 3.3. Softmax Classification (27dd0bbae4823622:p5:58:d9480d1bf37e)",
+      "pdf_page": 5,
+      "printed_page": "5 of 18",
+      "summary": "∑m"
+    },
+    {
+      "section": "59",
+      "heading": "PDF p. 5: 3.3. Softmax Classification (27dd0bbae4823622:p5:59:c0b320ad0151)",
+      "pdf_page": 5,
+      "printed_page": "5 of 18",
+      "summary": "1 ezm ,··· ezm−1"
+    },
+    {
+      "section": "60",
+      "heading": "PDF p. 5: 3.3. Softmax Classification (27dd0bbae4823622:p5:60:d9480d1bf37e)",
+      "pdf_page": 5,
+      "printed_page": "5 of 18",
+      "summary": "∑m"
+    },
+    {
+      "section": "61",
+      "heading": "PDF p. 5: 3.3. Softmax Classification (27dd0bbae4823622:p5:61:90686a3cd6d9)",
+      "pdf_page": 5,
+      "printed_page": "5 of 18",
+      "summary": "1 ezm , ezm"
+    },
+    {
+      "section": "62",
+      "heading": "PDF p. 5: 3.3. Softmax Classification (27dd0bbae4823622:p5:62:d9480d1bf37e)",
+      "pdf_page": 5,
+      "printed_page": "5 of 18",
+      "summary": "∑m"
+    },
+    {
+      "section": "63",
+      "heading": "PDF p. 5: 3.3. Softmax Classification (27dd0bbae4823622:p5:63:41d3521835ea)",
+      "pdf_page": 5,
+      "printed_page": "5 of 18",
+      "summary": "1 ezm ] (6) where J(i) is the output vector of the output layer. z1,··· , zm are the element values of the output vector of m category. Pk is the probability value of input sample, which belongs to the kth category. P is the probability distribution of the m category. ezk"
+    },
+    {
+      "section": "64",
+      "heading": "PDF p. 5: 3.3. Softmax Classification (27dd0bbae4823622:p5:64:d9480d1bf37e)",
+      "pdf_page": 5,
+      "printed_page": "5 of 18",
+      "summary": "∑m"
+    },
+    {
+      "section": "65",
+      "heading": "PDF p. 5: 3.3. Softmax Classification (27dd0bbae4823622:p5:65:f6b46dbf453a)",
+      "pdf_page": 5,
+      "printed_page": "5 of 18",
+      "summary": "1 ezm is the normalization function."
+    },
+    {
+      "section": "66",
+      "heading": "PDF p. 5: 4. Intelligent Diagnosis Method Combining Wavelet Time-Frequency Analysis with (27dd0bbae4823622:p5:66:91b014f2ee70)",
+      "pdf_page": 5,
+      "printed_page": "5 of 18",
+      "summary": "4. Intelligent Diagnosis Method Combining Wavelet Time-Frequency Analysis with Improved AlexNet Model"
+    },
+    {
+      "section": "67",
+      "heading": "PDF p. 5: 4.1. Improvement of AlexNet Network Model (27dd0bbae4823622:p5:67:2584b957f7a3)",
+      "pdf_page": 5,
+      "printed_page": "5 of 18",
+      "summary": "4.1. Improvement of AlexNet Network Model The standard AlexNet model is a deep CNN, including 5 convolutional layers, 2 local response normalization (LRN) layers, 3 max-pooling layers, and 3 fully connected layers. It was born to solve image classification of 1000 types [ 53]. Compared with 1000 types of image recognition, signal classification of five working condition for the piston pump involved in this article is not considered to be a large-scale image recognition classification. Considering the depth of the classic AlexNet network model, a large number of learning parameters and request for multiple GPUs to work at the same time, it makes model training more difficult. Thus, this paper simplifies the classic AlexNet model, unifies the quantity of convolution kernels in each layer, and improves the quantity of convolutional layers, the quantity of nodes in the fully connected layer, dropout value, and so on. We make use of the RELU activation function. The input data are 3-channel feature images. The model is composed of 3 convolutional layers, 3 pooling layers and 3 fully connected layers. Each pooling layer is connected behind each convolutional layer. The random inactivation neuron operation is added to the former two fully connected layers to avoid the overfitting of proposed model. The last layer is the softmax classifier for image"
+    },
+    {
+      "section": "68",
+      "heading": "PDF p. 5: 4.1. Improvement of AlexNet Network Model (27dd0bbae4823622:p5:68:d5260d8665c0)",
+      "pdf_page": 5,
+      "printed_page": "5 of 18",
+      "summary": "classification. The structure of the model is shown in Figure 1."
+    },
+    {
+      "section": "69",
+      "heading": "PDF p. 6: 4.1. Improvement of AlexNet Network Model (27dd0bbae4823622:p6:69:e0ac850006e3)",
+      "pdf_page": 6,
+      "printed_page": "6 of 18",
+      "summary": "Sensors 2021, 21, x FOR PEER REVIEW 6 of 19"
+    },
+    {
+      "section": "70",
+      "heading": "PDF p. 6: 4.1. Improvement of AlexNet Network Model (27dd0bbae4823622:p6:70:4a8960fca068)",
+      "pdf_page": 6,
+      "printed_page": "6 of 18",
+      "summary": "training more difficult. Thus, this paper simplifies the classic AlexNet model, unifies the quantity of convolution kernels in each layer, and improves the quantity of convolutional layers, the quantity of nodes in the fully connected layer, dropout value, and so on . We make use of the RELU activation function. The input data are 3-channel feature images. The model is composed of 3 convolu tional layers, 3 pooling layers and 3 fully connected layers. Each pooling layer is connected behind each convolutional layer. The random in- activation neuron operation is added to the former two fully connected layers to avoid the overfitting of proposed model. The last layer is the softmax classifier for image classifica-"
+    },
+    {
+      "section": "71",
+      "heading": "PDF p. 6: 4.1. Improvement of AlexNet Network Model (27dd0bbae4823622:p6:71:81278c8527fe)",
+      "pdf_page": 6,
+      "printed_page": "6 of 18",
+      "summary": "tion. The structure of the model is shown in Figure 1."
+    },
+    {
+      "section": "72",
+      "heading": "PDF p. 6: 4.1. Improvement of AlexNet Network Model (27dd0bbae4823622:p6:72:06a967a5df19)",
+      "pdf_page": 6,
+      "printed_page": "6 of 18",
+      "summary": "Figure 1. Improved AlexNet network model."
+    },
+    {
+      "section": "73",
+      "heading": "PDF p. 6: 4.2. Network Model Training Process (27dd0bbae4823622:p6:73:0b89e2630a71)",
+      "pdf_page": 6,
+      "printed_page": "6 of 18",
+      "summary": "4.2. Network Model Training Process The size of time-frequency images is fixed as 224 × 224 through the resize function in"
+    },
+    {
+      "section": "74",
+      "heading": "PDF p. 6: 4.2. Network Model Training Process (27dd0bbae4823622:p6:74:9b07d05384d5)",
+      "pdf_page": 6,
+      "printed_page": "6 of 18",
+      "summary": "Pytorch. Figure 2 reveals the flowchart of proposed model training. Firstly, the datasets"
+    },
+    {
+      "section": "75",
+      "heading": "PDF p. 6: 4.2. Network Model Training Process (27dd0bbae4823622:p6:75:081850a25a55)",
+      "pdf_page": 6,
+      "printed_page": "6 of 18",
+      "summary": "are constructed and divided, and the mini-batch samples are taken as input to train model. Then, weight value, bias value, and other parameters are randomly initialized in the pro- cess of model training. During the model training, time -frequency graphs pass through the convolutional, pooling, fully connected layers, and feature data are forward propa- gated. The error value between the predicted output and the expected output is computed by cross-entropy cost function. In the meantime, weight value and bias value of each layer of the network are updated via back propagation. Finally, the training of the network is terminated with the purpose of reaching the convergence condition."
+    },
+    {
+      "section": "76",
+      "heading": "PDF p. 6: 4.3. Process of the Intelligent Fault Diagnosis Method (27dd0bbae4823622:p6:76:51c32f57386a)",
+      "pdf_page": 6,
+      "printed_page": "6 of 18",
+      "summary": "4.3. Process of the Intelligent Fault Diagnosis Method The research ideas of the intelligent fault diagnosis method of piston pump on ac- count of wavelet time -frequency analysis and improved AlexNet network model are as follows: (1) The signal dataset is constructed by collecting the vibration signals of the piston pump test bench under different conditions. Then samples are constructed through the sliding window, and the length of each sample is 1024. (2) Wavelet transform o n the divided vibration signal dataset is performed to achieve the time-frequency distribution of one -dimensional time series, and 3 -channel time- frequency images are generated. The division of dataset is in the following: the train- ing sets account for 70% and the test sets account for 30%."
+    },
+    {
+      "section": "77",
+      "heading": "PDF p. 6: 4.3. Process of the Intelligent Fault Diagnosis Method (27dd0bbae4823622:p6:77:06a967a5df19)",
+      "pdf_page": 6,
+      "printed_page": "6 of 18",
+      "summary": "Figure 1. Improved AlexNet network model."
+    },
+    {
+      "section": "78",
+      "heading": "PDF p. 6: 4.2. Network Model Training Process (27dd0bbae4823622:p6:78:973210031267)",
+      "pdf_page": 6,
+      "printed_page": "6 of 18",
+      "summary": "4.2. Network Model Training Process The size of time-frequency images is fixed as 224× 224 through the resize function in"
+    },
+    {
+      "section": "79",
+      "heading": "PDF p. 6: 4.2. Network Model Training Process (27dd0bbae4823622:p6:79:9b07d05384d5)",
+      "pdf_page": 6,
+      "printed_page": "6 of 18",
+      "summary": "Pytorch. Figure 2 reveals the flowchart of proposed model training. Firstly, the datasets"
+    },
+    {
+      "section": "80",
+      "heading": "PDF p. 6: 4.2. Network Model Training Process (27dd0bbae4823622:p6:80:e3be5211bb4a)",
+      "pdf_page": 6,
+      "printed_page": "6 of 18",
+      "summary": "are constructed and divided, and the mini-batch samples are taken as input to train model. Then, weight value, bias value, and other parameters are randomly initialized in the process of model training. During the model training, time-frequency graphs pass through the convolutional, pooling, fully connected layers, and feature data are forward propagated. The error value between the predicted output and the expected output is computed by cross-entropy cost function. In the meantime, weight value and bias value of each layer of the network are updated via back propagation. Finally, the training of the network is terminated with the purpose of reaching the convergence condition."
+    },
+    {
+      "section": "81",
+      "heading": "PDF p. 6: 4.2. Network Model Training Process (27dd0bbae4823622:p6:81:ac7206bf8f32)",
+      "pdf_page": 6,
+      "printed_page": "6 of 18",
+      "summary": "Sensors 2021, 21, x FOR PEER REVIEW 7 of 19"
+    },
+    {
+      "section": "82",
+      "heading": "PDF p. 6: 4.2. Network Model Training Process (27dd0bbae4823622:p6:82:673abf0c12e9)",
+      "pdf_page": 6,
+      "printed_page": "6 of 18",
+      "summary": "(3) The structural parameters of the diagnostic model are preliminarily set, such as learn- ing rate, dropout value, the number of convolution kernel, and so on. Then a CNN structure based on the improved AlexNet model is established. (4) The training loss and test accuracy of the model are taken as evaluation indicator to select structural parameters through numerous experiments. (5) Through the above steps, the structural parameters of the neural network model are determined. Then, t he training samples, test samples are input into the network model to retrain and verify the learning effect of the model, and t -distributed sto- chastic neighbor embedding (t -SNE) is utilized to visualize the effect of feature ex- traction. (6) To further validate the diagnosis property of proposed model, the following deep models are used for comparisons, involving classic, improved 2D LeNet -5, classic LeNet-5, and classic AlexNet."
+    },
+    {
+      "section": "83",
+      "heading": "PDF p. 6: 4.2. Network Model Training Process (27dd0bbae4823622:p6:83:d4e5205bb663)",
+      "pdf_page": 6,
+      "printed_page": "6 of 18",
+      "summary": "Figure 2. Network training process."
+    },
+    {
+      "section": "84",
+      "heading": "PDF p. 6: 5. Experimental Verification (27dd0bbae4823622:p6:84:e117c66a5c01)",
+      "pdf_page": 6,
+      "printed_page": "6 of 18",
+      "summary": "5. Experimental Verification"
+    },
+    {
+      "section": "85",
+      "heading": "PDF p. 6: 5.1. Sample Set (27dd0bbae4823622:p6:85:cdceade1f4f9)",
+      "pdf_page": 6,
+      "printed_page": "6 of 18",
+      "summary": "5.1. Sample Set For the sake of validating the effectiveness of the proposed method, a test bench is built to collect the vibration signals of the hydraulic pump in different working conditions. The experimental data collection was completed in Yanshan University. The test bench is Collect vibration data Continuous wavelet transform Divide dataset into train data and test data Build CWT-AlexNet model,set hyperparameters Forward propagation Back propagation Train finish? Print train accuracy,train loss and train time Put test dataset into model to verify performance of the model Print test accuracy,test loss and test time N Y Construct dataset Train model Test model End Start"
+    },
+    {
+      "section": "86",
+      "heading": "PDF p. 6: 5.1. Sample Set (27dd0bbae4823622:p6:86:d4e5205bb663)",
+      "pdf_page": 6,
+      "printed_page": "6 of 18",
+      "summary": "Figure 2. Network training process."
+    },
+    {
+      "section": "87",
+      "heading": "PDF p. 7: 4.3. Process of the Intelligent Fault Diagnosis Method (27dd0bbae4823622:p7:87:33f3d772572a)",
+      "pdf_page": 7,
+      "printed_page": "7 of 18",
+      "summary": "4.3. Process of the Intelligent Fault Diagnosis Method The research ideas of the intelligent fault diagnosis method of piston pump on account of wavelet time-frequency analysis and improved AlexNet network model are as follows: (1) The signal dataset is constructed by collecting the vibration signals of the piston pump test bench under different conditions. Then samples are constructed through the sliding window, and the length of each sample is 1024. (2) Wavelet transform on the divided vibration signal dataset is performed to achieve the time-frequency distribution of one-dimensional time series, and 3-channel time- frequency images are generated. The division of dataset is in the following: the training sets account for 70% and the test sets account for 30%. (3) The structural parameters of the diagnostic model are preliminarily set, such as learning rate, dropout value, the number of convolution kernel, and so on. Then a CNN structure based on the improved AlexNet model is established. (4) The training loss and test accuracy of the model are taken as evaluation indicator to select structural parameters through numerous experiments. (5) Through the above steps, the structural parameters of the neural network model are determined. Then, the training samples, test samples are input into the network model to retrain and verify the learning effect of the model, and t-distributed stochastic neighbor embedding (t-SNE) is utilized to visualize the effect of feature extraction."
+    },
+    {
+      "section": "88",
+      "heading": "PDF p. 7: 4.3. Process of the Intelligent Fault Diagnosis Method (27dd0bbae4823622:p7:88:50755bffb478)",
+      "pdf_page": 7,
+      "printed_page": "7 of 18",
+      "summary": "(6) To further validate the diagnosis property of proposed model, the following deep models are used for comparisons, involving classic, improved 2D LeNet-5, classic LeNet-5, and classic AlexNet."
+    },
+    {
+      "section": "89",
+      "heading": "PDF p. 7: 5. Experimental Verification (27dd0bbae4823622:p7:89:e117c66a5c01)",
+      "pdf_page": 7,
+      "printed_page": "7 of 18",
+      "summary": "5. Experimental Verification"
+    },
+    {
+      "section": "90",
+      "heading": "PDF p. 7: 5.1. Sample Set (27dd0bbae4823622:p7:90:287e70f2d186)",
+      "pdf_page": 7,
+      "printed_page": "7 of 18",
+      "summary": "5.1. Sample Set For the sake of validating the effectiveness of the proposed method, a test bench is built to collect the vibration signals of the hydraulic pump in different working conditions. The experimental data collection was completed in Yanshan University. The test bench"
+    },
+    {
+      "section": "91",
+      "heading": "PDF p. 7: 5.1. Sample Set (27dd0bbae4823622:p7:91:91d57577cf77)",
+      "pdf_page": 7,
+      "printed_page": "7 of 18",
+      "summary": "is shown in Figure 3. In the experiment, a swash plate axial piston pump is selected as"
+    },
+    {
+      "section": "92",
+      "heading": "PDF p. 7: 5.1. Sample Set (27dd0bbae4823622:p7:92:a0e918317188)",
+      "pdf_page": 7,
+      "printed_page": "7 of 18",
+      "summary": "the test object, and the type is MCY14-1B. The rated speed of motor is 1470 r/min, and it means the corresponding rotation frequency is 24.5 Hz. In the test, an acceleration sensor is installed at the end cover center of the pump to acquire the vibration signals, and the type is YD72D. The sampling frequency is 10 kHz."
+    },
+    {
+      "section": "93",
+      "heading": "PDF p. 7: 5.1. Sample Set (27dd0bbae4823622:p7:93:1da59fc414dd)",
+      "pdf_page": 7,
+      "printed_page": "7 of 18",
+      "summary": "Sensors 2021, 21, x FOR PEER REVIEW 8 of 19"
+    },
+    {
+      "section": "94",
+      "heading": "PDF p. 7: 5.1. Sample Set (27dd0bbae4823622:p7:94:258688dfbb7a)",
+      "pdf_page": 7,
+      "printed_page": "7 of 18",
+      "summary": "shown in Figure 3. In the experiment, a swash plate axial piston pump is selected as the"
+    },
+    {
+      "section": "95",
+      "heading": "PDF p. 7: 5.1. Sample Set (27dd0bbae4823622:p7:95:41fde7acd106)",
+      "pdf_page": 7,
+      "printed_page": "7 of 18",
+      "summary": "test object, and the type is MCY14-1B. The rated speed of motor is 1470 r/min, and it means the corresponding rotation frequency is 24.5 Hz . In the test, an acceleration sensor is in- stalled at the end cover center of the pump to acquire the vibration signals, and the type is YD72D. The sampling frequency is 10 kHz. During the experiment, the working pressure of the piston pump is respectively ad-"
+    },
+    {
+      "section": "96",
+      "heading": "PDF p. 7: 5.1. Sample Set (27dd0bbae4823622:p7:96:7870568777b8)",
+      "pdf_page": 7,
+      "printed_page": "7 of 18",
+      "summary": "justed to 2 M Pa, 5 MPa, 8 MPa, 10 MPa, and 15 MPa. Under each working pressure, the"
+    },
+    {
+      "section": "97",
+      "heading": "PDF p. 7: 5.1. Sample Set (27dd0bbae4823622:p7:97:9c536c127e65)",
+      "pdf_page": 7,
+      "printed_page": "7 of 18",
+      "summary": "acceleration sensor is utilized to collect vibration signals of the piston pump in five states: normal state, sliding slipper wear, central spring failure, swash plate wear, and loose slip- per. Among them, the selected four failure states are the common failure cases of piston"
+    },
+    {
+      "section": "98",
+      "heading": "PDF p. 7: 5.1. Sample Set (27dd0bbae4823622:p7:98:c954508d1191)",
+      "pdf_page": 7,
+      "printed_page": "7 of 18",
+      "summary": "pump. The partial time-domain waveforms of vibration signals are shown in Figure 4."
+    },
+    {
+      "section": "99",
+      "heading": "PDF p. 7: 5.1. Sample Set (27dd0bbae4823622:p7:99:763aa766acd2)",
+      "pdf_page": 7,
+      "printed_page": "7 of 18",
+      "summary": "Figure 3. Hydraulic pump test bench."
+    },
+    {
+      "section": "100",
+      "heading": "PDF p. 7: 5.1. Sample Set (27dd0bbae4823622:p7:100:e007100b0003)",
+      "pdf_page": 7,
+      "printed_page": "7 of 18",
+      "summary": "(a) Sliding slipper wear (b) Loose slipper 0.00 0.05 0.10 -0.2 0.0 0.2Amplitude Time (s) sliding slipper wear 0.00 0.05 0.10 -1.0 -0.5 0.0 0.5 1.0Amplitude Time (s) loose slipper"
+    },
+    {
+      "section": "101",
+      "heading": "PDF p. 7: 5.1. Sample Set (27dd0bbae4823622:p7:101:763aa766acd2)",
+      "pdf_page": 7,
+      "printed_page": "7 of 18",
+      "summary": "Figure 3. Hydraulic pump test bench."
+    },
+    {
+      "section": "102",
+      "heading": "PDF p. 7: 5.1. Sample Set (27dd0bbae4823622:p7:102:f9394622f912)",
+      "pdf_page": 7,
+      "printed_page": "7 of 18",
+      "summary": "During the experiment, the working pressure of the piston pump is respectively"
+    },
+    {
+      "section": "103",
+      "heading": "PDF p. 7: 5.1. Sample Set (27dd0bbae4823622:p7:103:0c961c7a37aa)",
+      "pdf_page": 7,
+      "printed_page": "7 of 18",
+      "summary": "adjusted to 2 MPa, 5 MPa, 8 MPa, 10 MPa, and 15 MPa. Under each working pressure,"
+    },
+    {
+      "section": "104",
+      "heading": "PDF p. 7: 5.1. Sample Set (27dd0bbae4823622:p7:104:45551321886f)",
+      "pdf_page": 7,
+      "printed_page": "7 of 18",
+      "summary": "the acceleration sensor is utilized to collect vibration signals of the piston pump in five"
+    },
+    {
+      "section": "105",
+      "heading": "PDF p. 8: 5.1. Sample Set (27dd0bbae4823622:p8:105:c60f484aba6e)",
+      "pdf_page": 8,
+      "printed_page": "8 of 18",
+      "summary": "states: normal state, sliding slipper wear, central spring failure, swash plate wear, and loose slipper. Among them, the selected four failure states are the common failure cases of piston"
+    },
+    {
+      "section": "106",
+      "heading": "PDF p. 8: 5.1. Sample Set (27dd0bbae4823622:p8:106:c954508d1191)",
+      "pdf_page": 8,
+      "printed_page": "8 of 18",
+      "summary": "pump. The partial time-domain waveforms of vibration signals are shown in Figure 4."
+    },
+    {
+      "section": "107",
+      "heading": "PDF p. 8: 5.1. Sample Set (27dd0bbae4823622:p8:107:1da59fc414dd)",
+      "pdf_page": 8,
+      "printed_page": "8 of 18",
+      "summary": "Sensors 2021, 21, x FOR PEER REVIEW 8 of 19"
+    },
+    {
+      "section": "108",
+      "heading": "PDF p. 8: 5.1. Sample Set (27dd0bbae4823622:p8:108:258688dfbb7a)",
+      "pdf_page": 8,
+      "printed_page": "8 of 18",
+      "summary": "shown in Figure 3. In the experiment, a swash plate axial piston pump is selected as the"
+    },
+    {
+      "section": "109",
+      "heading": "PDF p. 8: 5.1. Sample Set (27dd0bbae4823622:p8:109:41fde7acd106)",
+      "pdf_page": 8,
+      "printed_page": "8 of 18",
+      "summary": "test object, and the type is MCY14-1B. The rated speed of motor is 1470 r/min, and it means the corresponding rotation frequency is 24.5 Hz . In the test, an acceleration sensor is in- stalled at the end cover center of the pump to acquire the vibration signals, and the type is YD72D. The sampling frequency is 10 kHz. During the experiment, the working pressure of the piston pump is respectively ad-"
+    },
+    {
+      "section": "110",
+      "heading": "PDF p. 8: 5.1. Sample Set (27dd0bbae4823622:p8:110:7870568777b8)",
+      "pdf_page": 8,
+      "printed_page": "8 of 18",
+      "summary": "justed to 2 M Pa, 5 MPa, 8 MPa, 10 MPa, and 15 MPa. Under each working pressure, the"
+    },
+    {
+      "section": "111",
+      "heading": "PDF p. 8: 5.1. Sample Set (27dd0bbae4823622:p8:111:9c536c127e65)",
+      "pdf_page": 8,
+      "printed_page": "8 of 18",
+      "summary": "acceleration sensor is utilized to collect vibration signals of the piston pump in five states: normal state, sliding slipper wear, central spring failure, swash plate wear, and loose slip- per. Among them, the selected four failure states are the common failure cases of piston"
+    },
+    {
+      "section": "112",
+      "heading": "PDF p. 8: 5.1. Sample Set (27dd0bbae4823622:p8:112:c954508d1191)",
+      "pdf_page": 8,
+      "printed_page": "8 of 18",
+      "summary": "pump. The partial time-domain waveforms of vibration signals are shown in Figure 4."
+    },
+    {
+      "section": "113",
+      "heading": "PDF p. 8: 5.1. Sample Set (27dd0bbae4823622:p8:113:763aa766acd2)",
+      "pdf_page": 8,
+      "printed_page": "8 of 18",
+      "summary": "Figure 3. Hydraulic pump test bench."
+    },
+    {
+      "section": "114",
+      "heading": "PDF p. 8: 5.1. Sample Set (27dd0bbae4823622:p8:114:e007100b0003)",
+      "pdf_page": 8,
+      "printed_page": "8 of 18",
+      "summary": "(a) Sliding slipper wear (b) Loose slipper 0.00 0.05 0.10 -0.2 0.0 0.2Amplitude Time (s) sliding slipper wear 0.00 0.05 0.10 -1.0 -0.5 0.0 0.5 1.0Amplitude Time (s) loose slipper"
+    },
+    {
+      "section": "115",
+      "heading": "PDF p. 8: 5.1. Sample Set (27dd0bbae4823622:p8:115:3a9b8849938f)",
+      "pdf_page": 8,
+      "printed_page": "8 of 18",
+      "summary": "Sensors 2021, 21, x FOR PEER REVIEW 9 of 19"
+    },
+    {
+      "section": "116",
+      "heading": "PDF p. 8: 5.1. Sample Set (27dd0bbae4823622:p8:116:b53f439e49a3)",
+      "pdf_page": 8,
+      "printed_page": "8 of 18",
+      "summary": "(c) Swash plate wear (d) Center spring failure (e) Normal state"
+    },
+    {
+      "section": "117",
+      "heading": "PDF p. 8: 5.1. Sample Set (27dd0bbae4823622:p8:117:d6c4eded344e)",
+      "pdf_page": 8,
+      "printed_page": "8 of 18",
+      "summary": "Figure 4. Time-domain waveform of five states."
+    },
+    {
+      "section": "118",
+      "heading": "PDF p. 8: 5.1. Sample Set (27dd0bbae4823622:p8:118:ddef2b41f9d0)",
+      "pdf_page": 8,
+      "printed_page": "8 of 18",
+      "summary": "In addition, in order to further validating the identification effect of the proposed method on different fault levels, three failure types with different degrees are set under the states of center spring failure, sliding slipper wear , and loose slipper. Three failure levels correspond to minor failures, moderate failures, and severe failures . Therefore, these malfunction data are respectively composed of three different failure sample sets. The composition of the sample set in five states at the working pressure of 8 Mpa is listed"
+    },
+    {
+      "section": "119",
+      "heading": "PDF p. 8: 5.1. Sample Set (27dd0bbae4823622:p8:119:7a5d542fb199)",
+      "pdf_page": 8,
+      "printed_page": "8 of 18",
+      "summary": "in Figure 5. The composition of the sample set in other working pressure is the same as"
+    },
+    {
+      "section": "120",
+      "heading": "PDF p. 8: 5.1. Sample Set (27dd0bbae4823622:p8:120:2f6e33be7ec4)",
+      "pdf_page": 8,
+      "printed_page": "8 of 18",
+      "summary": "that of 8 MPa, including 2 MPa, 5 MPa, 10 MPa, and 15 MPa."
+    },
+    {
+      "section": "121",
+      "heading": "PDF p. 8: 5.1. Sample Set (27dd0bbae4823622:p8:121:5d7047b5aa7a)",
+      "pdf_page": 8,
+      "printed_page": "8 of 18",
+      "summary": "Figure 5. The composition of the sample set when the working pressure is 8 Mpa."
+    },
+    {
+      "section": "122",
+      "heading": "PDF p. 8: 5.1. Sample Set (27dd0bbae4823622:p8:122:1cfb241dce08)",
+      "pdf_page": 8,
+      "printed_page": "8 of 18",
+      "summary": "0.00 0.05 0.10 -0.2 -0.1 0.0 0.1 0.2Amplitude Time (s) swash plate wear 0.00 0.05 0.10 -2 -1 0 1 2Amplitude Time (s) center spring failure 0.00 0.05 0.10 -0.2 0.0 0.2 0.4Amplitude Time (s) normal state Dataset Loss slipper 15Mpa 10Mpa 8Mpa 5Mpa 2Mpa Swash plate wear sliding slipper wearNormal stateCenter spring failure Failure 1 Failure 2 Failure 3 Wear 1 Wear 2 Wear 3 Failure 0.6mm Failure 1.0mm Failure 1.4mm Each failure with 80 samples, total 240 Each wear wi th 80 samples, total 240 Each failure with 80 samples, total 240 240 samples 240 samples"
+    },
+    {
+      "section": "123",
+      "heading": "PDF p. 8: 5.1. Sample Set (27dd0bbae4823622:p8:123:d6c4eded344e)",
+      "pdf_page": 8,
+      "printed_page": "8 of 18",
+      "summary": "Figure 4. Time-domain waveform of five states."
+    },
+    {
+      "section": "124",
+      "heading": "PDF p. 8: 5.1. Sample Set (27dd0bbae4823622:p8:124:57330a7781ed)",
+      "pdf_page": 8,
+      "printed_page": "8 of 18",
+      "summary": "In addition, in order to further validating the identification effect of the proposed method on different fault levels, three failure types with different degrees are set under the states of center spring failure, sliding slipper wear, and loose slipper. Three failure levels correspond to minor failures, moderate failures, and severe failures. Therefore, these malfunction data are respectively composed of three different failure sample sets. The"
+    },
+    {
+      "section": "125",
+      "heading": "PDF p. 9: 5.1. Sample Set (27dd0bbae4823622:p9:125:3b3344c9fa87)",
+      "pdf_page": 9,
+      "printed_page": "9 of 18",
+      "summary": "composition of the sample set in five states at the working pressure of 8 MPa is listed in"
+    },
+    {
+      "section": "126",
+      "heading": "PDF p. 9: 5.1. Sample Set (27dd0bbae4823622:p9:126:297e61582fa3)",
+      "pdf_page": 9,
+      "printed_page": "9 of 18",
+      "summary": "Figure 5. The composition of the sample set in other working pressure is the same as that"
+    },
+    {
+      "section": "127",
+      "heading": "PDF p. 9: 5.1. Sample Set (27dd0bbae4823622:p9:127:4f2acf7f7bd0)",
+      "pdf_page": 9,
+      "printed_page": "9 of 18",
+      "summary": "of 8 MPa, including 2 MPa, 5 MPa, 10 MPa, and 15 MPa."
+    },
+    {
+      "section": "128",
+      "heading": "PDF p. 9: 5.1. Sample Set (27dd0bbae4823622:p9:128:3a9b8849938f)",
+      "pdf_page": 9,
+      "printed_page": "9 of 18",
+      "summary": "Sensors 2021, 21, x FOR PEER REVIEW 9 of 19"
+    },
+    {
+      "section": "129",
+      "heading": "PDF p. 9: 5.1. Sample Set (27dd0bbae4823622:p9:129:b53f439e49a3)",
+      "pdf_page": 9,
+      "printed_page": "9 of 18",
+      "summary": "(c) Swash plate wear (d) Center spring failure (e) Normal state"
+    },
+    {
+      "section": "130",
+      "heading": "PDF p. 9: 5.1. Sample Set (27dd0bbae4823622:p9:130:d6c4eded344e)",
+      "pdf_page": 9,
+      "printed_page": "9 of 18",
+      "summary": "Figure 4. Time-domain waveform of five states."
+    },
+    {
+      "section": "131",
+      "heading": "PDF p. 9: 5.1. Sample Set (27dd0bbae4823622:p9:131:ddef2b41f9d0)",
+      "pdf_page": 9,
+      "printed_page": "9 of 18",
+      "summary": "In addition, in order to further validating the identification effect of the proposed method on different fault levels, three failure types with different degrees are set under the states of center spring failure, sliding slipper wear , and loose slipper. Three failure levels correspond to minor failures, moderate failures, and severe failures . Therefore, these malfunction data are respectively composed of three different failure sample sets. The composition of the sample set in five states at the working pressure of 8 Mpa is listed"
+    },
+    {
+      "section": "132",
+      "heading": "PDF p. 9: 5.1. Sample Set (27dd0bbae4823622:p9:132:7a5d542fb199)",
+      "pdf_page": 9,
+      "printed_page": "9 of 18",
+      "summary": "in Figure 5. The composition of the sample set in other working pressure is the same as"
+    },
+    {
+      "section": "133",
+      "heading": "PDF p. 9: 5.1. Sample Set (27dd0bbae4823622:p9:133:2f6e33be7ec4)",
+      "pdf_page": 9,
+      "printed_page": "9 of 18",
+      "summary": "that of 8 MPa, including 2 MPa, 5 MPa, 10 MPa, and 15 MPa."
+    },
+    {
+      "section": "134",
+      "heading": "PDF p. 9: 5.1. Sample Set (27dd0bbae4823622:p9:134:5d7047b5aa7a)",
+      "pdf_page": 9,
+      "printed_page": "9 of 18",
+      "summary": "Figure 5. The composition of the sample set when the working pressure is 8 Mpa."
+    },
+    {
+      "section": "135",
+      "heading": "PDF p. 9: 5.1. Sample Set (27dd0bbae4823622:p9:135:1cfb241dce08)",
+      "pdf_page": 9,
+      "printed_page": "9 of 18",
+      "summary": "0.00 0.05 0.10 -0.2 -0.1 0.0 0.1 0.2Amplitude Time (s) swash plate wear 0.00 0.05 0.10 -2 -1 0 1 2Amplitude Time (s) center spring failure 0.00 0.05 0.10 -0.2 0.0 0.2 0.4Amplitude Time (s) normal state Dataset Loss slipper 15Mpa 10Mpa 8Mpa 5Mpa 2Mpa Swash plate wear sliding slipper wearNormal stateCenter spring failure Failure 1 Failure 2 Failure 3 Wear 1 Wear 2 Wear 3 Failure 0.6mm Failure 1.0mm Failure 1.4mm Each failure with 80 samples, total 240 Each wear wi th 80 samples, total 240 Each failure with 80 samples, total 240 240 samples 240 samples"
+    },
+    {
+      "section": "136",
+      "heading": "PDF p. 9: 5.1. Sample Set (27dd0bbae4823622:p9:136:e80c56e4f2d0)",
+      "pdf_page": 9,
+      "printed_page": "9 of 18",
+      "summary": "Figure 5. The composition of the sample set when the working pressure is 8 MPa."
+    },
+    {
+      "section": "137",
+      "heading": "PDF p. 9: 5.1. Sample Set (27dd0bbae4823622:p9:137:ba60def7f016)",
+      "pdf_page": 9,
+      "printed_page": "9 of 18",
+      "summary": "Seen from Figure 4, it is difficult to estimate the health status of the piston pump"
+    },
+    {
+      "section": "138",
+      "heading": "PDF p. 9: 5.1. Sample Set (27dd0bbae4823622:p9:138:a3b93729ce59)",
+      "pdf_page": 9,
+      "printed_page": "9 of 18",
+      "summary": "corresponding to the vibration signal via simply observing the time-domain waveform diagrams. Therefore, the vibration time-domain signal is converted into the time-frequency domain distribution with the wavelet time-frequency analysis method to highlight the internal characteristics. The partial wavelet time-frequency diagrams of five states of the"
+    },
+    {
+      "section": "139",
+      "heading": "PDF p. 9: 5.1. Sample Set (27dd0bbae4823622:p9:139:6984228b31de)",
+      "pdf_page": 9,
+      "printed_page": "9 of 18",
+      "summary": "piston pump are shown in Figure 6."
+    },
+    {
+      "section": "140",
+      "heading": "PDF p. 9: 5.1. Sample Set (27dd0bbae4823622:p9:140:1e58357dc5e7)",
+      "pdf_page": 9,
+      "printed_page": "9 of 18",
+      "summary": "Sensors 2021, 21, x FOR PEER REVIEW 10 of 19"
+    },
+    {
+      "section": "141",
+      "heading": "PDF p. 9: 5.1. Sample Set (27dd0bbae4823622:p9:141:0ca7b07b4171)",
+      "pdf_page": 9,
+      "printed_page": "9 of 18",
+      "summary": "Seen from Figure 4 , it is difficult to estimate the health status of the piston pump"
+    },
+    {
+      "section": "142",
+      "heading": "PDF p. 9: 5.1. Sample Set (27dd0bbae4823622:p9:142:49a3ac555862)",
+      "pdf_page": 9,
+      "printed_page": "9 of 18",
+      "summary": "corresponding to the vibration signal via s imply observing the time -domain waveform diagrams. Therefore, the vibration time -domain signal is converted into the time -fre- quency domain distribution with the wavelet time -frequency analysis method to high- light the internal characteristics. The partial w avelet time -frequency diagrams of five"
+    },
+    {
+      "section": "143",
+      "heading": "PDF p. 9: 5.1. Sample Set (27dd0bbae4823622:p9:143:d0e61ac1b0bb)",
+      "pdf_page": 9,
+      "printed_page": "9 of 18",
+      "summary": "states of the piston pump are shown in Figure 6."
+    },
+    {
+      "section": "144",
+      "heading": "PDF p. 9: 5.1. Sample Set (27dd0bbae4823622:p9:144:1271cf692433)",
+      "pdf_page": 9,
+      "printed_page": "9 of 18",
+      "summary": "(a) Normal state (b) Sliding slipper wear (c) Loose slipper (d) Center spring failure (e) Swash plate wear"
+    },
+    {
+      "section": "145",
+      "heading": "PDF p. 9: 5.1. Sample Set (27dd0bbae4823622:p9:145:632248f083ff)",
+      "pdf_page": 9,
+      "printed_page": "9 of 18",
+      "summary": "Figure 6. Time-frequency picture of five states of piston pump."
+    },
+    {
+      "section": "146",
+      "heading": "PDF p. 9: 5.1. Sample Set (27dd0bbae4823622:p9:146:91e0f953bf53)",
+      "pdf_page": 9,
+      "printed_page": "9 of 18",
+      "summary": "About the experiment, the wavelet time -frequency diagrams of the vibration signal are taken as the analysis sample for fault identification. Under each working pressure, the number of each state data sample is 240 and it means the total sample is 6000. The samples"
+    },
+    {
+      "section": "147",
+      "heading": "PDF p. 9: 5.1. Sample Set (27dd0bbae4823622:p9:147:e68baad35bc4)",
+      "pdf_page": 9,
+      "printed_page": "9 of 18",
+      "summary": "are arranged randomly. The composition of the sample-set is displayed in Table 1."
+    },
+    {
+      "section": "148",
+      "heading": "PDF p. 9: 5.1. Sample Set (27dd0bbae4823622:p9:148:2b1c0e53f6b3)",
+      "pdf_page": 9,
+      "printed_page": "9 of 18",
+      "summary": "Table 1. Signal samples and labels."
+    },
+    {
+      "section": "149",
+      "heading": "PDF p. 9: 5.1. Sample Set (27dd0bbae4823622:p9:149:146f7c0176b3)",
+      "pdf_page": 9,
+      "printed_page": "9 of 18",
+      "summary": "Sample Type Total Training Sample Test Sample Labels"
+    },
+    {
+      "section": "150",
+      "heading": "PDF p. 9: 5.1. Sample Set (27dd0bbae4823622:p9:150:8f1008c057ea)",
+      "pdf_page": 9,
+      "printed_page": "9 of 18",
+      "summary": "Sliding slipper wear 1200 840 360 0"
+    },
+    {
+      "section": "151",
+      "heading": "PDF p. 9: 5.1. Sample Set (27dd0bbae4823622:p9:151:c9c879027963)",
+      "pdf_page": 9,
+      "printed_page": "9 of 18",
+      "summary": "Loose slipper 1200 840 360 1"
+    },
+    {
+      "section": "152",
+      "heading": "PDF p. 9: 5.1. Sample Set (27dd0bbae4823622:p9:152:7946bef9ca75)",
+      "pdf_page": 9,
+      "printed_page": "9 of 18",
+      "summary": "Swashplate wear 1200 840 360 2"
+    },
+    {
+      "section": "153",
+      "heading": "PDF p. 9: 5.1. Sample Set (27dd0bbae4823622:p9:153:ac875003a8f7)",
+      "pdf_page": 9,
+      "printed_page": "9 of 18",
+      "summary": "Normal state 1200 840 360 3"
+    },
+    {
+      "section": "154",
+      "heading": "PDF p. 9: 5.1. Sample Set (27dd0bbae4823622:p9:154:287568c45f0f)",
+      "pdf_page": 9,
+      "printed_page": "9 of 18",
+      "summary": "Center spring failure 1200 840 360 4"
+    },
+    {
+      "section": "155",
+      "heading": "PDF p. 9: 5.1. Sample Set (27dd0bbae4823622:p9:155:0474d98cff4f)",
+      "pdf_page": 9,
+      "printed_page": "9 of 18",
+      "summary": "Total 6000 4200 1800 —"
+    },
+    {
+      "section": "156",
+      "heading": "PDF p. 9: 5.2. Optimal Selection of Model Structure Parameters (27dd0bbae4823622:p9:156:a852b0129bd1)",
+      "pdf_page": 9,
+      "printed_page": "9 of 18",
+      "summary": "5.2. Optimal Selection of Model Structure Parameters The selection of structure parameters plays a significant role in the c onstruction of neural networks. The measured data analysis in this article is based on the deep learning framework PyTorch 1.5.1 and python programming language . The computer configura- tion is W-2235CPU @3.80 GHz, the graphics card is RTX4000, and RAM (random access memory) is 32GB. The PyTorch framework is employed to initially build a CNN model,"
+    },
+    {
+      "section": "157",
+      "heading": "PDF p. 9: 5.2. Optimal Selection of Model Structure Parameters (27dd0bbae4823622:p9:157:632248f083ff)",
+      "pdf_page": 9,
+      "printed_page": "9 of 18",
+      "summary": "Figure 6. Time-frequency picture of five states of piston pump."
+    },
+    {
+      "section": "158",
+      "heading": "PDF p. 9: 5.2. Optimal Selection of Model Structure Parameters (27dd0bbae4823622:p9:158:309fc6dde7ff)",
+      "pdf_page": 9,
+      "printed_page": "9 of 18",
+      "summary": "About the experiment, the wavelet time-frequency diagrams of the vibration signal are taken as the analysis sample for fault identification. Under each working pressure, the number of each state data sample is 240 and it means the total sample is 6000. The samples"
+    },
+    {
+      "section": "159",
+      "heading": "PDF p. 9: 5.2. Optimal Selection of Model Structure Parameters (27dd0bbae4823622:p9:159:e68baad35bc4)",
+      "pdf_page": 9,
+      "printed_page": "9 of 18",
+      "summary": "are arranged randomly. The composition of the sample-set is displayed in Table 1."
+    },
+    {
+      "section": "160",
+      "heading": "PDF p. 10: 5.2. Optimal Selection of Model Structure Parameters (27dd0bbae4823622:p10:160:2b1c0e53f6b3)",
+      "pdf_page": 10,
+      "printed_page": "10 of 18",
+      "summary": "Table 1. Signal samples and labels."
+    },
+    {
+      "section": "161",
+      "heading": "PDF p. 10: 5.2. Optimal Selection of Model Structure Parameters (27dd0bbae4823622:p10:161:146f7c0176b3)",
+      "pdf_page": 10,
+      "printed_page": "10 of 18",
+      "summary": "Sample Type Total Training Sample Test Sample Labels"
+    },
+    {
+      "section": "162",
+      "heading": "PDF p. 10: 5.2. Optimal Selection of Model Structure Parameters (27dd0bbae4823622:p10:162:8f1008c057ea)",
+      "pdf_page": 10,
+      "printed_page": "10 of 18",
+      "summary": "Sliding slipper wear 1200 840 360 0"
+    },
+    {
+      "section": "163",
+      "heading": "PDF p. 10: 5.2. Optimal Selection of Model Structure Parameters (27dd0bbae4823622:p10:163:c9c879027963)",
+      "pdf_page": 10,
+      "printed_page": "10 of 18",
+      "summary": "Loose slipper 1200 840 360 1"
+    },
+    {
+      "section": "164",
+      "heading": "PDF p. 10: 5.2. Optimal Selection of Model Structure Parameters (27dd0bbae4823622:p10:164:7946bef9ca75)",
+      "pdf_page": 10,
+      "printed_page": "10 of 18",
+      "summary": "Swashplate wear 1200 840 360 2"
+    },
+    {
+      "section": "165",
+      "heading": "PDF p. 10: 5.2. Optimal Selection of Model Structure Parameters (27dd0bbae4823622:p10:165:ac875003a8f7)",
+      "pdf_page": 10,
+      "printed_page": "10 of 18",
+      "summary": "Normal state 1200 840 360 3"
+    },
+    {
+      "section": "166",
+      "heading": "PDF p. 10: 5.2. Optimal Selection of Model Structure Parameters (27dd0bbae4823622:p10:166:287568c45f0f)",
+      "pdf_page": 10,
+      "printed_page": "10 of 18",
+      "summary": "Center spring failure 1200 840 360 4"
+    },
+    {
+      "section": "167",
+      "heading": "PDF p. 10: 5.2. Optimal Selection of Model Structure Parameters (27dd0bbae4823622:p10:167:0474d98cff4f)",
+      "pdf_page": 10,
+      "printed_page": "10 of 18",
+      "summary": "Total 6000 4200 1800 —"
+    },
+    {
+      "section": "168",
+      "heading": "PDF p. 10: 5.2. Optimal Selection of Model Structure Parameters (27dd0bbae4823622:p10:168:6bb684070660)",
+      "pdf_page": 10,
+      "printed_page": "10 of 18",
+      "summary": "5.2. Optimal Selection of Model Structure Parameters The selection of structure parameters plays a significant role in the construction of neural networks. The measured data analysis in this article is based on the deep learning framework PyTorch 1.5.1 and python programming language. The computer configuration is W-2235CPU @3.80 GHz, the graphics card is RTX4000, and RAM (random access memory) is 32 GB. The PyTorch framework is employed to initially build a CNN model, including 3 diverse convolutional layers, 3 uniform max-pooling layers, and 3 diverse fully connected layers. The batch size, learning rate, dropout value, and the number of convolution kernels are determined via debugging the parameter of the model. On behalf of ensuring the robustness of the experiment results, all experiments are repeated 10 times. The computational formula of the test accuracy is as follows:"
+    },
+    {
+      "section": "169",
+      "heading": "PDF p. 10: 5.2. Optimal Selection of Model Structure Parameters (27dd0bbae4823622:p10:169:4bb433ec4418)",
+      "pdf_page": 10,
+      "printed_page": "10 of 18",
+      "summary": "Model accuracy = ncorrect"
+    },
+    {
+      "section": "170",
+      "heading": "PDF p. 10: 5.2. Optimal Selection of Model Structure Parameters (27dd0bbae4823622:p10:170:10dba82e9a07)",
+      "pdf_page": 10,
+      "printed_page": "10 of 18",
+      "summary": "Nall × 100% (7) where ncorrect is the quantity of samples whose predicted label is consistent with the target label through the convolutional neural network. Nall is the total quantity of samples in the training sample set or test sample set, respectively correspond to the training accuracy rate and test accuracy rate of the proposed model."
+    },
+    {
+      "section": "171",
+      "heading": "PDF p. 10: 5.2. Optimal Selection of Model Structure Parameters (27dd0bbae4823622:p10:171:84fd5c9fc16a)",
+      "pdf_page": 10,
+      "printed_page": "10 of 18",
+      "summary": "The consequences of debugging the model are revealed in Figure 7."
+    },
+    {
+      "section": "172",
+      "heading": "PDF p. 10: 5.2. Optimal Selection of Model Structure Parameters (27dd0bbae4823622:p10:172:bc2e1f6d826a)",
+      "pdf_page": 10,
+      "printed_page": "10 of 18",
+      "summary": "Seen from Figure 7a, with different batchsizes, the loss curves present different con-"
+    },
+    {
+      "section": "173",
+      "heading": "PDF p. 10: 5.2. Optimal Selection of Model Structure Parameters (27dd0bbae4823622:p10:173:62576eb6f0d4)",
+      "pdf_page": 10,
+      "printed_page": "10 of 18",
+      "summary": "vergence rates. When the number of batchsize is 55, the loss curve converges faster and the training accuracy curve achieves stable in fewer epochs. To sum up, the overall effect is better than the other four batchsize."
+    },
+    {
+      "section": "174",
+      "heading": "PDF p. 10: 5.2. Optimal Selection of Model Structure Parameters (27dd0bbae4823622:p10:174:2e90f5c6b990)",
+      "pdf_page": 10,
+      "printed_page": "10 of 18",
+      "summary": "In terms of different learning rates, Figure 7b reflects the changes of test accuracy and"
+    },
+    {
+      "section": "175",
+      "heading": "PDF p. 10: 5.2. Optimal Selection of Model Structure Parameters (27dd0bbae4823622:p10:175:1397ebe0f1b3)",
+      "pdf_page": 10,
+      "printed_page": "10 of 18",
+      "summary": "training error loss. When the learning rate is 0.001, the training error loss curve and test accuracy curve are undulating. The convergence effect of training error curve with learning rate of 0.0001 is poorer than that with learning rate of 0.0002 and 0.0003. When the learning rate is 0.0002 and 0.0003, the convergence speed of the error loss curve of the two training sets is small, but the convergence trend of the test set accuracy curve is more stable at the learning rate of 0.0002."
+    },
+    {
+      "section": "176",
+      "heading": "PDF p. 10: 5.2. Optimal Selection of Model Structure Parameters (27dd0bbae4823622:p10:176:f8190e9d8095)",
+      "pdf_page": 10,
+      "printed_page": "10 of 18",
+      "summary": "Seen from Figure 7c, different dropout values have different impact on the perfor-"
+    },
+    {
+      "section": "177",
+      "heading": "PDF p. 10: 5.2. Optimal Selection of Model Structure Parameters (27dd0bbae4823622:p10:177:43c8796d3514)",
+      "pdf_page": 10,
+      "printed_page": "10 of 18",
+      "summary": "mance of the model with the same number of epochs. From the perspective of the training loss curve, when the dropout value is 0.8 and 0.9, the convergence speed of loss curve is slower, and the test accuracy curve of the model displays great fluctuation. It can be indicated that the larger dropout value leads to the insufficient feature extraction and the unfavorable learning effect. However, the average error of the model is small, and the convergence speed of error loss curve is fast at the dropout value of 0.5. At the same time, the test accuracy curve converges rapidly and presents a steady trend. Moreover, a higher convergence accuracy is obtained."
+    },
+    {
+      "section": "178",
+      "heading": "PDF p. 11: 5.2. Optimal Selection of Model Structure Parameters (27dd0bbae4823622:p11:178:f1fa1de7ee85)",
+      "pdf_page": 11,
+      "printed_page": "11 of 18",
+      "summary": "Sensors 2021, 21, x FOR PEER REVIEW 11 of 19"
+    },
+    {
+      "section": "179",
+      "heading": "PDF p. 11: 5.2. Optimal Selection of Model Structure Parameters (27dd0bbae4823622:p11:179:cb6c1db7a1d4)",
+      "pdf_page": 11,
+      "printed_page": "11 of 18",
+      "summary": "including 3 diverse convolutional layers, 3 uniform max -pooling layers, and 3 diverse fully connected layers. The batch size, learning rate, dropout value , and the number of convolution kernels are determined via debugging the parameter of the model. On behalf of ensuring the robustness of the experiment results, all experiments are repeated 10 times. The computational formula of the test accuracy is as follows: 100% correct all nModel accuracy N  (7) where correctn is the quantity of samples whose predicted label is consistent with the tar- get label through the convolutional neural network. allN is the total quantity of samples in the training sample set or test sample set, respectively correspond to the training accu- racy rate and test accuracy rate of the proposed model."
+    },
+    {
+      "section": "180",
+      "heading": "PDF p. 11: 5.2. Optimal Selection of Model Structure Parameters (27dd0bbae4823622:p11:180:84fd5c9fc16a)",
+      "pdf_page": 11,
+      "printed_page": "11 of 18",
+      "summary": "The consequences of debugging the model are revealed in Figure 7."
+    },
+    {
+      "section": "181",
+      "heading": "PDF p. 11: 5.2. Optimal Selection of Model Structure Parameters (27dd0bbae4823622:p11:181:45a929c225bb)",
+      "pdf_page": 11,
+      "printed_page": "11 of 18",
+      "summary": "(a) Different mini-batch (b) Different learning rate (c) Different dropout values (d) Different number of convolution kernels"
+    },
+    {
+      "section": "182",
+      "heading": "PDF p. 11: 5.2. Optimal Selection of Model Structure Parameters (27dd0bbae4823622:p11:182:7129df6ccf86)",
+      "pdf_page": 11,
+      "printed_page": "11 of 18",
+      "summary": "0 5 10 15 20 25 30 35 40 45 500.0"
+    },
+    {
+      "section": "183",
+      "heading": "PDF p. 11: 5.2. Optimal Selection of Model Structure Parameters (27dd0bbae4823622:p11:183:9fc4326158fe)",
+      "pdf_page": 11,
+      "printed_page": "11 of 18",
+      "summary": "0.5 1.0 1.5 train_loss_batch30; test_acc_batch30 train_loss_batch55; test_acc_batch55 train_loss_batch70; test_acc_batch70 train_loss_batch85; test_acc_batch85 train_loss_batch100; test_acc_batch100 Epochs Training loss 0.0 0.2 0.4 0.6 0.8 1.0 Test accuracy"
+    },
+    {
+      "section": "184",
+      "heading": "PDF p. 11: 5.2. Optimal Selection of Model Structure Parameters (27dd0bbae4823622:p11:184:7129df6ccf86)",
+      "pdf_page": 11,
+      "printed_page": "11 of 18",
+      "summary": "0 5 10 15 20 25 30 35 40 45 500.0"
+    },
+    {
+      "section": "185",
+      "heading": "PDF p. 11: 5.2. Optimal Selection of Model Structure Parameters (27dd0bbae4823622:p11:185:30857d324512)",
+      "pdf_page": 11,
+      "printed_page": "11 of 18",
+      "summary": "0.5 1.0 1.5 2.0 train_loss_lr0.001; test_acc_lr0.001 train_loss_lr0.0001; test_acc_lr0.0001 train_loss_lr0.0002; test_acc_lr0.0002 train_loss_lr0.0003; test_acc_lr0.0003 Epochs Training loss 0.0 0.2 0.4 0.6 0.8 1.0 Test accuracy"
+    },
+    {
+      "section": "186",
+      "heading": "PDF p. 11: 5.2. Optimal Selection of Model Structure Parameters (27dd0bbae4823622:p11:186:7129df6ccf86)",
+      "pdf_page": 11,
+      "printed_page": "11 of 18",
+      "summary": "0 5 10 15 20 25 30 35 40 45 500.0"
+    },
+    {
+      "section": "187",
+      "heading": "PDF p. 11: 5.2. Optimal Selection of Model Structure Parameters (27dd0bbae4823622:p11:187:7b442b700dd0)",
+      "pdf_page": 11,
+      "printed_page": "11 of 18",
+      "summary": "0.2 0.4 0.6 0.8 1.0 1.2 1.4 1.6 1.8 loss_dropout0.5 ; acc_dropout0.5 loss_dropout0.6 ; acc_dropout0.6 loss_dropout0.65; acc_dropout0.65 loss_dropout0.8 ; acc_dropout0.8 loss_dropout0.9 ; acc_dropout0.9 Epochs Training loss 0.0 0.1 0.2 0.3 0.4 0.5 0.6 0.7 0.8 0.9 1.0 Test accuracy"
+    },
+    {
+      "section": "188",
+      "heading": "PDF p. 11: 5.2. Optimal Selection of Model Structure Parameters (27dd0bbae4823622:p11:188:8130ce4b73ca)",
+      "pdf_page": 11,
+      "printed_page": "11 of 18",
+      "summary": "0 20 40 60 80 1000.7"
+    },
+    {
+      "section": "189",
+      "heading": "PDF p. 11: 5.2. Optimal Selection of Model Structure Parameters (27dd0bbae4823622:p11:189:bda38b88b668)",
+      "pdf_page": 11,
+      "printed_page": "11 of 18",
+      "summary": "0.8 0.9 1.0Test accuracy Convolution kernel number"
+    },
+    {
+      "section": "190",
+      "heading": "PDF p. 11: 5.2. Optimal Selection of Model Structure Parameters (27dd0bbae4823622:p11:190:e338f00aa364)",
+      "pdf_page": 11,
+      "printed_page": "11 of 18",
+      "summary": "Sensors 2021, 21, x FOR PEER REVIEW 12 of 19"
+    },
+    {
+      "section": "191",
+      "heading": "PDF p. 11: 5.2. Optimal Selection of Model Structure Parameters (27dd0bbae4823622:p11:191:863da387473b)",
+      "pdf_page": 11,
+      "printed_page": "11 of 18",
+      "summary": "(e) Test accuracy with different optimizers (f) Training loss with different optimizers"
+    },
+    {
+      "section": "192",
+      "heading": "PDF p. 11: 5.2. Optimal Selection of Model Structure Parameters (27dd0bbae4823622:p11:192:a5d5d00fe9bb)",
+      "pdf_page": 11,
+      "printed_page": "11 of 18",
+      "summary": "Figure 7. The tendency of different model parameters."
+    },
+    {
+      "section": "193",
+      "heading": "PDF p. 11: 5.2. Optimal Selection of Model Structure Parameters (27dd0bbae4823622:p11:193:bc2e1f6d826a)",
+      "pdf_page": 11,
+      "printed_page": "11 of 18",
+      "summary": "Seen from Figure 7a, with different batchsizes, the loss curves present different con-"
+    },
+    {
+      "section": "194",
+      "heading": "PDF p. 11: 5.2. Optimal Selection of Model Structure Parameters (27dd0bbae4823622:p11:194:62576eb6f0d4)",
+      "pdf_page": 11,
+      "printed_page": "11 of 18",
+      "summary": "vergence rates. When the number of batchsize is 55, the loss curve converges faster and the training accuracy curve achieves stable in fewer epochs. To sum up, the overall effect is better than the other four batchsize."
+    },
+    {
+      "section": "195",
+      "heading": "PDF p. 11: 5.2. Optimal Selection of Model Structure Parameters (27dd0bbae4823622:p11:195:2e90f5c6b990)",
+      "pdf_page": 11,
+      "printed_page": "11 of 18",
+      "summary": "In terms of different learning rates, Figure 7b reflects the changes of test accuracy and"
+    },
+    {
+      "section": "196",
+      "heading": "PDF p. 11: 5.2. Optimal Selection of Model Structure Parameters (27dd0bbae4823622:p11:196:0871183b04fc)",
+      "pdf_page": 11,
+      "printed_page": "11 of 18",
+      "summary": "training error loss. When the learning rate is 0.001, the training error loss curve and test accuracy curve are undulating. The convergence effect of training error curve with learn- ing rate of 0.0001 is poorer than that with learning rate of 0.0002 and 0.0003. When the learning rate is 0.0002 and 0.0003, the convergence speed of the error loss curve of the two training sets is small, but the convergence trend of the test set accuracy curve is more stable at the learning rate of 0.0002."
+    },
+    {
+      "section": "197",
+      "heading": "PDF p. 11: 5.2. Optimal Selection of Model Structure Parameters (27dd0bbae4823622:p11:197:d44833b0bc97)",
+      "pdf_page": 11,
+      "printed_page": "11 of 18",
+      "summary": "Seen from Figure 7c , different dropout values have different impact on the perfor-"
+    },
+    {
+      "section": "198",
+      "heading": "PDF p. 11: 5.2. Optimal Selection of Model Structure Parameters (27dd0bbae4823622:p11:198:12622dbb8975)",
+      "pdf_page": 11,
+      "printed_page": "11 of 18",
+      "summary": "mance of the model with the same number of epochs. From the perspective of the training loss curve, when the dropout value is 0.8 and 0.9, the convergence speed of loss curve is slower, and the test accuracy curve of the model displays great fluctuation. It can be indi- cated that the larger dropout value leads to the insufficient feature extraction and the un- favorable learning effect. However, the average error of the model is small , and the con- vergence speed of error loss curve is fast at the dropout value of 0.5. At the same time, the test accuracy cu rve converges rapidly and presents a steady trend. Moreover, a higher convergence accuracy is obtained. The learning effect under different numbers of convolution kernels are displayed in"
+    },
+    {
+      "section": "199",
+      "heading": "PDF p. 11: 5.2. Optimal Selection of Model Structure Parameters (27dd0bbae4823622:p11:199:9ce219f33c05)",
+      "pdf_page": 11,
+      "printed_page": "11 of 18",
+      "summary": "Figure 7d. It can be seen that the learning effect is not good , and the test accuracy is low"
+    },
+    {
+      "section": "200",
+      "heading": "PDF p. 11: 5.2. Optimal Selection of Model Structure Parameters (27dd0bbae4823622:p11:200:4972902dd186)",
+      "pdf_page": 11,
+      "printed_page": "11 of 18",
+      "summary": "within the interval (1, 20). With the increase of the number of convolution kernels, the eigenvalues extracted by the model are more representative. In the meantime, the test ac- curacy of proposed model gradually augments and tends to be stabilized. The test accu- racy value is close to the maximum value at the number of convolution kernels of 35. As the number of convolution kernels is directly proportional to the computational complex- ity of the model, it already meets the needs of sample testing at the quantity of convolution kernels in each convolution layer of 35. The selection of appropriate optimizer can make the training loss of the model de-"
+    },
+    {
+      "section": "201",
+      "heading": "PDF p. 11: 5.2. Optimal Selection of Model Structure Parameters (27dd0bbae4823622:p11:201:2e1d83a48119)",
+      "pdf_page": 11,
+      "printed_page": "11 of 18",
+      "summary": "crease quickly and steadily. Seen from Figure 7e ,f, the accuracy curve of the model fluc-"
+    },
+    {
+      "section": "202",
+      "heading": "PDF p. 11: 5.2. Optimal Selection of Model Structure Parameters (27dd0bbae4823622:p11:202:fc4ae1b003ae)",
+      "pdf_page": 11,
+      "printed_page": "11 of 18",
+      "summary": "tuates sharply with the RMSprop optimizer. When Adadelta, SGD, and RMSprop opti- mizers are employed in the model, the initial accuracy of the model is all low. With the epochs increasing, although the accuracy gradually increases, the accuracy of the model fluctuates greatly. Nevertheless, the higher accuracy and lower training loss value are at- tained in the initial training stage when Adam optimizer is employed. The corresponding accuracy curve converges faster, and the training loss curve falls smoother than that with Adadelta, SGD , and RMSprop. When the epoch reaches 15 , the optimal accuracy i s achieved."
+    },
+    {
+      "section": "203",
+      "heading": "PDF p. 11: 5.2. Optimal Selection of Model Structure Parameters (27dd0bbae4823622:p11:203:7129df6ccf86)",
+      "pdf_page": 11,
+      "printed_page": "11 of 18",
+      "summary": "0 5 10 15 20 25 30 35 40 45 500.0"
+    },
+    {
+      "section": "204",
+      "heading": "PDF p. 11: 5.2. Optimal Selection of Model Structure Parameters (27dd0bbae4823622:p11:204:4e8035ca844b)",
+      "pdf_page": 11,
+      "printed_page": "11 of 18",
+      "summary": "0.2 0.4 0.6 0.8 1.0Test accuracy Epochs Adadelta RMSprop SGD Adam"
+    },
+    {
+      "section": "205",
+      "heading": "PDF p. 11: 5.2. Optimal Selection of Model Structure Parameters (27dd0bbae4823622:p11:205:7129df6ccf86)",
+      "pdf_page": 11,
+      "printed_page": "11 of 18",
+      "summary": "0 5 10 15 20 25 30 35 40 45 500.0"
+    },
+    {
+      "section": "206",
+      "heading": "PDF p. 11: 5.2. Optimal Selection of Model Structure Parameters (27dd0bbae4823622:p11:206:772b273fee27)",
+      "pdf_page": 11,
+      "printed_page": "11 of 18",
+      "summary": "0.5 1.0 1.5 2.0Training loss Epochs Adadelta RMSprop SGD Adam"
+    },
+    {
+      "section": "207",
+      "heading": "PDF p. 11: 5.2. Optimal Selection of Model Structure Parameters (27dd0bbae4823622:p11:207:a5d5d00fe9bb)",
+      "pdf_page": 11,
+      "printed_page": "11 of 18",
+      "summary": "Figure 7. The tendency of different model parameters."
+    },
+    {
+      "section": "208",
+      "heading": "PDF p. 11: 5.2. Optimal Selection of Model Structure Parameters (27dd0bbae4823622:p11:208:caf81b374555)",
+      "pdf_page": 11,
+      "printed_page": "11 of 18",
+      "summary": "The learning effect under different numbers of convolution kernels are displayed"
+    },
+    {
+      "section": "209",
+      "heading": "PDF p. 11: 5.2. Optimal Selection of Model Structure Parameters (27dd0bbae4823622:p11:209:d9a6fcb62d96)",
+      "pdf_page": 11,
+      "printed_page": "11 of 18",
+      "summary": "in Figure 7d. It can be seen that the learning effect is not good, and the test accuracy is"
+    },
+    {
+      "section": "210",
+      "heading": "PDF p. 11: 5.2. Optimal Selection of Model Structure Parameters (27dd0bbae4823622:p11:210:b67a580b2306)",
+      "pdf_page": 11,
+      "printed_page": "11 of 18",
+      "summary": "low within the interval (1, 20). With the increase of the number of convolution kernels, the eigenvalues extracted by the model are more representative. In the meantime, the test accuracy of proposed model gradually augments and tends to be stabilized. The test accuracy value is close to the maximum value at the number of convolution kernels of"
+    },
+    {
+      "section": "211",
+      "heading": "PDF p. 11: 35. As the number of convolution kernels is directly proportional to the computational (27dd0bbae4823622:p11:211:a85bf79663a7)",
+      "pdf_page": 11,
+      "printed_page": "11 of 18",
+      "summary": "35. As the number of convolution kernels is directly proportional to the computational complexity of the model, it already meets the needs of sample testing at the quantity of convolution kernels in each convolution layer of 35."
+    },
+    {
+      "section": "212",
+      "heading": "PDF p. 12: 35. As the number of convolution kernels is directly proportional to the computational (27dd0bbae4823622:p12:212:1c831962e676)",
+      "pdf_page": 12,
+      "printed_page": "12 of 18",
+      "summary": "The selection of appropriate optimizer can make the training loss of the model decrease"
+    },
+    {
+      "section": "213",
+      "heading": "PDF p. 12: 35. As the number of convolution kernels is directly proportional to the computational (27dd0bbae4823622:p12:213:d88ddc9440df)",
+      "pdf_page": 12,
+      "printed_page": "12 of 18",
+      "summary": "quickly and steadily. Seen from Figure 7e,f, the accuracy curve of the model fluctuates"
+    },
+    {
+      "section": "214",
+      "heading": "PDF p. 12: 35. As the number of convolution kernels is directly proportional to the computational (27dd0bbae4823622:p12:214:aaf945fb2dfc)",
+      "pdf_page": 12,
+      "printed_page": "12 of 18",
+      "summary": "sharply with the RMSprop optimizer. When Adadelta, SGD, and RMSprop optimizers are employed in the model, the initial accuracy of the model is all low. With the epochs increasing, although the accuracy gradually increases, the accuracy of the model fluctuates greatly. Nevertheless, the higher accuracy and lower training loss value are attained in the initial training stage when Adam optimizer is employed. The corresponding accuracy curve converges faster, and the training loss curve falls smoother than that with Adadelta, SGD, and RMSprop. When the epoch reaches 15, the optimal accuracy is achieved. According to the above analysis, the structure of the proposed model is elected as follows: the batchsize is 55, the learning rate is 0.0002, the dropout value is 0.5, the quantity of convolution kernels is 35, and the optimizer is Adam. The structure parameters of each"
+    },
+    {
+      "section": "215",
+      "heading": "PDF p. 12: 35. As the number of convolution kernels is directly proportional to the computational (27dd0bbae4823622:p12:215:ce75e43fd72b)",
+      "pdf_page": 12,
+      "printed_page": "12 of 18",
+      "summary": "layer of the model are revealed in Table 2."
+    },
+    {
+      "section": "216",
+      "heading": "PDF p. 12: 35. As the number of convolution kernels is directly proportional to the computational (27dd0bbae4823622:p12:216:60e93ea8dff1)",
+      "pdf_page": 12,
+      "printed_page": "12 of 18",
+      "summary": "Table 2. Parameters of each layer."
+    },
+    {
+      "section": "217",
+      "heading": "PDF p. 12: 35. As the number of convolution kernels is directly proportional to the computational (27dd0bbae4823622:p12:217:c315bbd69ab1)",
+      "pdf_page": 12,
+      "printed_page": "12 of 18",
+      "summary": "Layers Convolution Kernels × Convolution Kernel Size Output Activation Function"
+    },
+    {
+      "section": "218",
+      "heading": "PDF p. 12: 35. As the number of convolution kernels is directly proportional to the computational (27dd0bbae4823622:p12:218:c2a29ce6d62f)",
+      "pdf_page": 12,
+      "printed_page": "12 of 18",
+      "summary": "First convolution layer 35 × 11× 11 35 × 55× 55 RELU"
+    },
+    {
+      "section": "219",
+      "heading": "PDF p. 12: 35. As the number of convolution kernels is directly proportional to the computational (27dd0bbae4823622:p12:219:4469b4a4e3fc)",
+      "pdf_page": 12,
+      "printed_page": "12 of 18",
+      "summary": "First max-pooling layer 35 × 3× 3 35 × 27× 27 —"
+    },
+    {
+      "section": "220",
+      "heading": "PDF p. 12: 35. As the number of convolution kernels is directly proportional to the computational (27dd0bbae4823622:p12:220:d5b8a76cdb31)",
+      "pdf_page": 12,
+      "printed_page": "12 of 18",
+      "summary": "Second convolution layer 35 × 3× 3 35 × 27× 27 RELU"
+    },
+    {
+      "section": "221",
+      "heading": "PDF p. 12: 35. As the number of convolution kernels is directly proportional to the computational (27dd0bbae4823622:p12:221:e7b381652a2c)",
+      "pdf_page": 12,
+      "printed_page": "12 of 18",
+      "summary": "Second max-pooling layer 35 × 5× 5 35 × 13× 13 —"
+    },
+    {
+      "section": "222",
+      "heading": "PDF p. 12: 35. As the number of convolution kernels is directly proportional to the computational (27dd0bbae4823622:p12:222:6b6555e58356)",
+      "pdf_page": 12,
+      "printed_page": "12 of 18",
+      "summary": "Third convolution layer 35 × 3× 3 35 × 13× 13 RELU"
+    },
+    {
+      "section": "223",
+      "heading": "PDF p. 12: 35. As the number of convolution kernels is directly proportional to the computational (27dd0bbae4823622:p12:223:02355671b1f8)",
+      "pdf_page": 12,
+      "printed_page": "12 of 18",
+      "summary": "Third max-pooling layer 35 × 3× 3 35 × 6× 6 —"
+    },
+    {
+      "section": "224",
+      "heading": "PDF p. 12: 35. As the number of convolution kernels is directly proportional to the computational (27dd0bbae4823622:p12:224:c009eca354a8)",
+      "pdf_page": 12,
+      "printed_page": "12 of 18",
+      "summary": "First full connection layer — 1024 RELU Second full connection layer — 512 RELU Third full connection layer — 5 —"
+    },
+    {
+      "section": "225",
+      "heading": "PDF p. 12: 5.3. Fault Diagnosis Based on CWT-AlexNet (27dd0bbae4823622:p12:225:d87ca321f498)",
+      "pdf_page": 12,
+      "printed_page": "12 of 18",
+      "summary": "5.3. Fault Diagnosis Based on CWT-AlexNet Based on randomly initialized weight value and bias value, a fault diagnosis model is built. The cross-entropy loss function is employed to calculate the loss value between output labels and real labels, and an Adam optimization algorithm is utilized to update the weight value and bias value of each layer. The training of model is not terminated until the training loss curve and test accuracy curve no longer decline or rise greatly with the increase of epoch. After repeating experiments 10 times, the average accuracy of the model is 98.06%. The highest accuracy can reach 98.33%. The accuracy curves and loss curves of"
+    },
+    {
+      "section": "226",
+      "heading": "PDF p. 12: 5.3. Fault Diagnosis Based on CWT-AlexNet (27dd0bbae4823622:p12:226:adbbdf827dc6)",
+      "pdf_page": 12,
+      "printed_page": "12 of 18",
+      "summary": "the model are shown in Figure 8."
+    },
+    {
+      "section": "227",
+      "heading": "PDF p. 12: 5.3. Fault Diagnosis Based on CWT-AlexNet (27dd0bbae4823622:p12:227:b8349fcca39d)",
+      "pdf_page": 12,
+      "printed_page": "12 of 18",
+      "summary": "Sensors 2021, 21, x FOR PEER REVIEW 13 of 19"
+    },
+    {
+      "section": "228",
+      "heading": "PDF p. 12: 5.3. Fault Diagnosis Based on CWT-AlexNet (27dd0bbae4823622:p12:228:45d10ac63299)",
+      "pdf_page": 12,
+      "printed_page": "12 of 18",
+      "summary": "According to the above analysis, the structure of the proposed model is elected as follows: the batchsize is 55, the learning rate is 0.0002, the dropout value is 0.5, the quantity of convolution kernels is 35, and the optimizer is Adam. The structure parameters of each"
+    },
+    {
+      "section": "229",
+      "heading": "PDF p. 12: 5.3. Fault Diagnosis Based on CWT-AlexNet (27dd0bbae4823622:p12:229:ce75e43fd72b)",
+      "pdf_page": 12,
+      "printed_page": "12 of 18",
+      "summary": "layer of the model are revealed in Table 2."
+    },
+    {
+      "section": "230",
+      "heading": "PDF p. 12: 5.3. Fault Diagnosis Based on CWT-AlexNet (27dd0bbae4823622:p12:230:60e93ea8dff1)",
+      "pdf_page": 12,
+      "printed_page": "12 of 18",
+      "summary": "Table 2. Parameters of each layer."
+    },
+    {
+      "section": "231",
+      "heading": "PDF p. 12: 5.3. Fault Diagnosis Based on CWT-AlexNet (27dd0bbae4823622:p12:231:aa0b5e414a27)",
+      "pdf_page": 12,
+      "printed_page": "12 of 18",
+      "summary": "Layers Convolution kernels × Convolution Kernel Size Output Activation Function"
+    },
+    {
+      "section": "232",
+      "heading": "PDF p. 12: 5.3. Fault Diagnosis Based on CWT-AlexNet (27dd0bbae4823622:p12:232:ee1dc7a9c4c2)",
+      "pdf_page": 12,
+      "printed_page": "12 of 18",
+      "summary": "First convolution layer 35 × 11 × 11 35 × 55 × 55 RELU"
+    },
+    {
+      "section": "233",
+      "heading": "PDF p. 12: 5.3. Fault Diagnosis Based on CWT-AlexNet (27dd0bbae4823622:p12:233:bb3c0295dd8d)",
+      "pdf_page": 12,
+      "printed_page": "12 of 18",
+      "summary": "First max-pooling layer 35 × 3 × 3 35 × 27 × 27 —"
+    },
+    {
+      "section": "234",
+      "heading": "PDF p. 12: 5.3. Fault Diagnosis Based on CWT-AlexNet (27dd0bbae4823622:p12:234:28eee0b154c6)",
+      "pdf_page": 12,
+      "printed_page": "12 of 18",
+      "summary": "Second convolution layer 35 × 3 × 3 35 × 27 × 27 RELU"
+    },
+    {
+      "section": "235",
+      "heading": "PDF p. 12: 5.3. Fault Diagnosis Based on CWT-AlexNet (27dd0bbae4823622:p12:235:f702796609fb)",
+      "pdf_page": 12,
+      "printed_page": "12 of 18",
+      "summary": "Second max-pooling layer 35 × 5 × 5 35 × 13 × 13 —"
+    },
+    {
+      "section": "236",
+      "heading": "PDF p. 12: 5.3. Fault Diagnosis Based on CWT-AlexNet (27dd0bbae4823622:p12:236:8091991c67a2)",
+      "pdf_page": 12,
+      "printed_page": "12 of 18",
+      "summary": "Third convolution layer 35 × 3 × 3 35 × 13 × 13 RELU"
+    },
+    {
+      "section": "237",
+      "heading": "PDF p. 12: 5.3. Fault Diagnosis Based on CWT-AlexNet (27dd0bbae4823622:p12:237:98c092edfe7e)",
+      "pdf_page": 12,
+      "printed_page": "12 of 18",
+      "summary": "Third max-pooling layer 35 × 3 × 3 35 × 6 × 6 —"
+    },
+    {
+      "section": "238",
+      "heading": "PDF p. 12: 5.3. Fault Diagnosis Based on CWT-AlexNet (27dd0bbae4823622:p12:238:c009eca354a8)",
+      "pdf_page": 12,
+      "printed_page": "12 of 18",
+      "summary": "First full connection layer — 1024 RELU Second full connection layer — 512 RELU Third full connection layer — 5 —"
+    },
+    {
+      "section": "239",
+      "heading": "PDF p. 12: 5.3. Fault Diagnosis Based on CWT-AlexNet (27dd0bbae4823622:p12:239:d357a3b02e04)",
+      "pdf_page": 12,
+      "printed_page": "12 of 18",
+      "summary": "5.3. Fault Diagnosis Based on CWT-AlexNet Based on randomly initialized weight value and bias value, a fault diagnosis model is built. The cross -entropy loss function is employed to calculate the loss value between output labels and real labels , and an Adam optimization algorithm is utilized to update the weight v alue and bias value of each layer. The training of model is not terminated until the training loss curve and test accuracy curve no longer decline or rise greatly with the increase of epoch. After repeat ing experiments 10 times, the average accuracy of the model is 98.06% . The highest accuracy can reach 98.33%. The accuracy curves and loss"
+    },
+    {
+      "section": "240",
+      "heading": "PDF p. 12: 5.3. Fault Diagnosis Based on CWT-AlexNet (27dd0bbae4823622:p12:240:73519bceb8bd)",
+      "pdf_page": 12,
+      "printed_page": "12 of 18",
+      "summary": "curves of the model are shown in Figure 8."
+    },
+    {
+      "section": "241",
+      "heading": "PDF p. 12: 5.3. Fault Diagnosis Based on CWT-AlexNet (27dd0bbae4823622:p12:241:9e99d7f844f2)",
+      "pdf_page": 12,
+      "printed_page": "12 of 18",
+      "summary": "(a) Change of accuracy (b) Change of loss"
+    },
+    {
+      "section": "242",
+      "heading": "PDF p. 12: 5.3. Fault Diagnosis Based on CWT-AlexNet (27dd0bbae4823622:p12:242:e326aea97969)",
+      "pdf_page": 12,
+      "printed_page": "12 of 18",
+      "summary": "Figure 8. The curve of accuracy and loss error."
+    },
+    {
+      "section": "243",
+      "heading": "PDF p. 12: 5.3. Fault Diagnosis Based on CWT-AlexNet (27dd0bbae4823622:p12:243:1cc3643ee426)",
+      "pdf_page": 12,
+      "printed_page": "12 of 18",
+      "summary": "The recognition accuracy of eac h state test sample based on proposed model is re-"
+    },
+    {
+      "section": "244",
+      "heading": "PDF p. 12: 5.3. Fault Diagnosis Based on CWT-AlexNet (27dd0bbae4823622:p12:244:af94cbe22e79)",
+      "pdf_page": 12,
+      "printed_page": "12 of 18",
+      "summary": "vealed in Table 3."
+    },
+    {
+      "section": "245",
+      "heading": "PDF p. 12: 5.3. Fault Diagnosis Based on CWT-AlexNet (27dd0bbae4823622:p12:245:7129df6ccf86)",
+      "pdf_page": 12,
+      "printed_page": "12 of 18",
+      "summary": "0 5 10 15 20 25 30 35 40 45 500.0"
+    },
+    {
+      "section": "246",
+      "heading": "PDF p. 12: 5.3. Fault Diagnosis Based on CWT-AlexNet (27dd0bbae4823622:p12:246:f18a7e35bb7b)",
+      "pdf_page": 12,
+      "printed_page": "12 of 18",
+      "summary": "0.2 0.4 0.6 0.8 1.0Accuracy Epochs Training accuracy Test accuracy"
+    },
+    {
+      "section": "247",
+      "heading": "PDF p. 12: 5.3. Fault Diagnosis Based on CWT-AlexNet (27dd0bbae4823622:p12:247:f902f0c053a3)",
+      "pdf_page": 12,
+      "printed_page": "12 of 18",
+      "summary": "0 10 20 30 40 500.0"
+    },
+    {
+      "section": "248",
+      "heading": "PDF p. 12: 5.3. Fault Diagnosis Based on CWT-AlexNet (27dd0bbae4823622:p12:248:badc1a7018a5)",
+      "pdf_page": 12,
+      "printed_page": "12 of 18",
+      "summary": "0.4 0.8 1.2 1.6Loss Epochs Training loss Test loss"
+    },
+    {
+      "section": "249",
+      "heading": "PDF p. 12: 5.3. Fault Diagnosis Based on CWT-AlexNet (27dd0bbae4823622:p12:249:e326aea97969)",
+      "pdf_page": 12,
+      "printed_page": "12 of 18",
+      "summary": "Figure 8. The curve of accuracy and loss error."
+    },
+    {
+      "section": "250",
+      "heading": "PDF p. 13: 5.3. Fault Diagnosis Based on CWT-AlexNet (27dd0bbae4823622:p13:250:33c7955548b8)",
+      "pdf_page": 13,
+      "printed_page": "13 of 18",
+      "summary": "The recognition accuracy of each state test sample based on proposed model is revealed"
+    },
+    {
+      "section": "251",
+      "heading": "PDF p. 13: 5.3. Fault Diagnosis Based on CWT-AlexNet (27dd0bbae4823622:p13:251:b0bef2265bcd)",
+      "pdf_page": 13,
+      "printed_page": "13 of 18",
+      "summary": "in Table 3."
+    },
+    {
+      "section": "252",
+      "heading": "PDF p. 13: 5.3. Fault Diagnosis Based on CWT-AlexNet (27dd0bbae4823622:p13:252:7e329f577179)",
+      "pdf_page": 13,
+      "printed_page": "13 of 18",
+      "summary": "Table 3. The recognition accuracy rate of each state."
+    },
+    {
+      "section": "253",
+      "heading": "PDF p. 13: 5.3. Fault Diagnosis Based on CWT-AlexNet (27dd0bbae4823622:p13:253:e6870b45f5ff)",
+      "pdf_page": 13,
+      "printed_page": "13 of 18",
+      "summary": "Sample Type Recognition Accuracy Normal state 100.00% Loose slipper 97.22% Sliding slipper wear 100.00% Swash plate fault 100.00% Center spring failure 94.72%"
+    },
+    {
+      "section": "254",
+      "heading": "PDF p. 13: 5.3. Fault Diagnosis Based on CWT-AlexNet (27dd0bbae4823622:p13:254:72e981616d17)",
+      "pdf_page": 13,
+      "printed_page": "13 of 18",
+      "summary": "Seen from Table 3, the features of the vibration signals of the piston pump can be"
+    },
+    {
+      "section": "255",
+      "heading": "PDF p. 13: 5.3. Fault Diagnosis Based on CWT-AlexNet (27dd0bbae4823622:p13:255:07bc07efc70a)",
+      "pdf_page": 13,
+      "printed_page": "13 of 18",
+      "summary": "extracted via the fault diagnosis model with CWT-AlexNet, and the different types of faults are distinguished effectively. Among the signals of the piston pump, the recognition accuracy of the normal state, sliding slipper wear, and swashplate wear all achieve 100%, which indicates that the hidden characteristics of the vibration signals of these three states can be self-learned by the diagnostic model. Due to the similarity of the characteristics of the vibration signals of loose slipper failure and center spring failure, it may easily cause misclassification. Therefore, the corresponding recognition accuracies respectively only reach 97.22% and 94.72%. In order to further clearly show the feature extraction and classification capabilities of the model, t-SNE is utilized to visualize the process of feature extraction of some middle"
+    },
+    {
+      "section": "256",
+      "heading": "PDF p. 13: 5.3. Fault Diagnosis Based on CWT-AlexNet (27dd0bbae4823622:p13:256:d501fc68ec20)",
+      "pdf_page": 13,
+      "printed_page": "13 of 18",
+      "summary": "layers. Seen from Figure 9, the visual clustering effects of the followings are analyzed,"
+    },
+    {
+      "section": "257",
+      "heading": "PDF p. 13: 5.3. Fault Diagnosis Based on CWT-AlexNet (27dd0bbae4823622:p13:257:f05999847b42)",
+      "pdf_page": 13,
+      "printed_page": "13 of 18",
+      "summary": "including the first max-pooling layer (Maxpool1), second max-pooling layer (Maxpool2), third convolution layer (Conv3), and penultimate fully connected layer (FC2). Through the feature extraction of the Maxpool1 layer, it can be seen that the feature data of the piston pump are mixed with each other, and difficult to distinguish. However, after extracted by the FC2 layer, the input features represent good five cluster distribution. It can be observed that the same fault signatures congregate with each other and the different fault signatures repel each other, which indicates that the model has good classification and recognition ability. It means the ability of feature extraction of the model is gradually enhanced with the deepening of the neural network."
+    },
+    {
+      "section": "258",
+      "heading": "PDF p. 13: 5.4. Comparative Verification (27dd0bbae4823622:p13:258:322f3c1c04e8)",
+      "pdf_page": 13,
+      "printed_page": "13 of 18",
+      "summary": "5.4. Comparative Verification In order to validate the feature extraction availability of the proposed model, the performance of the CWT-AlexNet network is compared with other commonly used mod- els, including standard LeNet-5, AlexNet and improved 2D LeNet-5 [ 54] network. The detailed setting of improved 2D LeNet-5 network can be searched in [54]. After repeating experiments 10 times, the average test accuracy, standard deviation (Std), training time, and test time are taken as evaluation indicators. Comparison consequences are revealed in"
+    },
+    {
+      "section": "259",
+      "heading": "PDF p. 13: 5.4. Comparative Verification (27dd0bbae4823622:p13:259:070926343a4f)",
+      "pdf_page": 13,
+      "printed_page": "13 of 18",
+      "summary": "Table 4."
+    },
+    {
+      "section": "260",
+      "heading": "PDF p. 13: 5.4. Comparative Verification (27dd0bbae4823622:p13:260:83587e09cbda)",
+      "pdf_page": 13,
+      "printed_page": "13 of 18",
+      "summary": "Table 4. Comparison with different models."
+    },
+    {
+      "section": "261",
+      "heading": "PDF p. 13: 5.4. Comparative Verification (27dd0bbae4823622:p13:261:3d894d88c05b)",
+      "pdf_page": 13,
+      "printed_page": "13 of 18",
+      "summary": "Model Average Accuracy Std Training Time (s/epoch) Test Time (s/epoch)"
+    },
+    {
+      "section": "262",
+      "heading": "PDF p. 13: 5.4. Comparative Verification (27dd0bbae4823622:p13:262:5d5fb7ef93c3)",
+      "pdf_page": 13,
+      "printed_page": "13 of 18",
+      "summary": "CWT-AlexNet 98.06% 0.171 7.27 3.12"
+    },
+    {
+      "section": "263",
+      "heading": "PDF p. 13: 5.4. Comparative Verification (27dd0bbae4823622:p13:263:64275e83f8fc)",
+      "pdf_page": 13,
+      "printed_page": "13 of 18",
+      "summary": "Tradition LeNet-5 93.79% 0.348 5.33 1.41"
+    },
+    {
+      "section": "264",
+      "heading": "PDF p. 13: 5.4. Comparative Verification (27dd0bbae4823622:p13:264:fa33a9b2cc12)",
+      "pdf_page": 13,
+      "printed_page": "13 of 18",
+      "summary": "Improved 2D LeNet-5 95.63% 0.739 10.29 1.53"
+    },
+    {
+      "section": "265",
+      "heading": "PDF p. 13: 5.4. Comparative Verification (27dd0bbae4823622:p13:265:d2247beead11)",
+      "pdf_page": 13,
+      "printed_page": "13 of 18",
+      "summary": "Tradition AlexNet 98.02% 0.134 11.54 4.25"
+    },
+    {
+      "section": "266",
+      "heading": "PDF p. 14: 5.4. Comparative Verification (27dd0bbae4823622:p14:266:2cf31c64140f)",
+      "pdf_page": 14,
+      "printed_page": "14 of 18",
+      "summary": "Sensors 2021, 21, x FOR PEER REVIEW 14 of 19"
+    },
+    {
+      "section": "267",
+      "heading": "PDF p. 14: 5.4. Comparative Verification (27dd0bbae4823622:p14:267:7e329f577179)",
+      "pdf_page": 14,
+      "printed_page": "14 of 18",
+      "summary": "Table 3. The recognition accuracy rate of each state."
+    },
+    {
+      "section": "268",
+      "heading": "PDF p. 14: 5.4. Comparative Verification (27dd0bbae4823622:p14:268:e6870b45f5ff)",
+      "pdf_page": 14,
+      "printed_page": "14 of 18",
+      "summary": "Sample Type Recognition Accuracy Normal state 100.00% Loose slipper 97.22% Sliding slipper wear 100.00% Swash plate fault 100.00% Center spring failure 94.72%"
+    },
+    {
+      "section": "269",
+      "heading": "PDF p. 14: 5.4. Comparative Verification (27dd0bbae4823622:p14:269:72e981616d17)",
+      "pdf_page": 14,
+      "printed_page": "14 of 18",
+      "summary": "Seen from Table 3, the features of the vibration signals of the piston pump can be"
+    },
+    {
+      "section": "270",
+      "heading": "PDF p. 14: 5.4. Comparative Verification (27dd0bbae4823622:p14:270:c8c3cbbe39d9)",
+      "pdf_page": 14,
+      "printed_page": "14 of 18",
+      "summary": "extracted via the fault diagnosis model with CWT -AlexNet, and the different types of faults are distinguished effectively. Among the signals of the piston pump, the recognition accuracy of the normal state, sliding slipper wear, and swashplate wear all achieve 100%, which indicates that the hidden characteristics of the vibration signals of these three states can be self-learned by the diagnostic model. Due to the similarity of the characteristics of the vibration signals of loose slipper failure and center spring failure, it may easily cause misclassification. Therefore, the corresponding recognition accurac ies respectively only reach 97.22% and 94.72%. In order to further clearly show the feature extraction and classification capabilities of the model, t-SNE is utilized to visualize the process of feature extraction of some middle"
+    },
+    {
+      "section": "271",
+      "heading": "PDF p. 14: 5.4. Comparative Verification (27dd0bbae4823622:p14:271:d501fc68ec20)",
+      "pdf_page": 14,
+      "printed_page": "14 of 18",
+      "summary": "layers. Seen from Figure 9, the visual clustering effects of the followings are analyzed,"
+    },
+    {
+      "section": "272",
+      "heading": "PDF p. 14: 5.4. Comparative Verification (27dd0bbae4823622:p14:272:e7e3eef44463)",
+      "pdf_page": 14,
+      "printed_page": "14 of 18",
+      "summary": "including the first max-pooling layer (Maxpool1), second max-pooling layer (Maxpool2), third convolution layer (Conv3) , and penultimate fully connected layer (FC2). Through the feature extraction of the Maxpool1 layer, it can be se en that the feature data of the piston pump are mixed with each other, and difficult to distinguish. However, after ex- tracted by the FC2 layer, the input features represent good five cluster distribution. It can be observed that t he same fault signatures c ongregate with each other and the different fault signatures repel each other, which indicates that the model has good classification and recognition ability. It means the ability of feature extraction of the model is gradually enhanced with the deepening of the neural network. (a) Maxpool1 (b) Maxpool2"
+    },
+    {
+      "section": "273",
+      "heading": "PDF p. 14: 5.4. Comparative Verification (27dd0bbae4823622:p14:273:72cb7fe0f90a)",
+      "pdf_page": 14,
+      "printed_page": "14 of 18",
+      "summary": "-80 -60 -40 -20 0 20 40 60 80 100"
+    },
+    {
+      "section": "274",
+      "heading": "PDF p. 14: 5.4. Comparative Verification (27dd0bbae4823622:p14:274:55b2a22fafb9)",
+      "pdf_page": 14,
+      "printed_page": "14 of 18",
+      "summary": "-60 -40 -20 0 20 40 60 80 hx sx xp zc zxth t-sne-2"
+    },
+    {
+      "section": "275",
+      "heading": "PDF p. 14: 5.4. Comparative Verification (27dd0bbae4823622:p14:275:6b77134fdad3)",
+      "pdf_page": 14,
+      "printed_page": "14 of 18",
+      "summary": "t-sne-1 -60 -40 -20 0 20 40 60 80-80"
+    },
+    {
+      "section": "276",
+      "heading": "PDF p. 14: 5.4. Comparative Verification (27dd0bbae4823622:p14:276:16440e033be3)",
+      "pdf_page": 14,
+      "printed_page": "14 of 18",
+      "summary": "-60 -40 -20 0 20 40 60 80 hx sx zc xp zxth t-sne-2 t-sne-1"
+    },
+    {
+      "section": "277",
+      "heading": "PDF p. 14: 5.4. Comparative Verification (27dd0bbae4823622:p14:277:7e09a60ad27f)",
+      "pdf_page": 14,
+      "printed_page": "14 of 18",
+      "summary": "Sensors 2021, 21, x FOR PEER REVIEW 15 of 19"
+    },
+    {
+      "section": "278",
+      "heading": "PDF p. 14: 5.4. Comparative Verification (27dd0bbae4823622:p14:278:296a9f72091c)",
+      "pdf_page": 14,
+      "printed_page": "14 of 18",
+      "summary": "(c) Conv3 (d) FC2"
+    },
+    {
+      "section": "279",
+      "heading": "PDF p. 14: 5.4. Comparative Verification (27dd0bbae4823622:p14:279:df5e30c832cf)",
+      "pdf_page": 14,
+      "printed_page": "14 of 18",
+      "summary": "Figure 9. Visualization of t-distributed stochastic neighbor embedding (t-SNE). where, hx is the sliding slipper wear, sx is"
+    },
+    {
+      "section": "280",
+      "heading": "PDF p. 14: 5.4. Comparative Verification (27dd0bbae4823622:p14:280:eab57deb07c4)",
+      "pdf_page": 14,
+      "printed_page": "14 of 18",
+      "summary": "the loose slipper, xp is the swash plate fault, zc is the normal state, and zxth is the center spring failure."
+    },
+    {
+      "section": "281",
+      "heading": "PDF p. 14: 5.4. Comparative Verification (27dd0bbae4823622:p14:281:0a42ed856e02)",
+      "pdf_page": 14,
+      "printed_page": "14 of 18",
+      "summary": "5.4. Comparative Verification In order to validate the feature extraction availability of the proposed model, the per- formance of the CWT-AlexNet network is compared with other commonly used models, including standard LeNet -5, AlexNet and improved 2D LeNet -5 [54] network. The de- tailed setting of improved 2D LeNet -5 network can be searched in [54]. After repeat ing experiments 10 times, the average test accuracy, standard deviation (Std), training time , and test time are taken as evaluation indicators. Comparison consequences are revealed"
+    },
+    {
+      "section": "282",
+      "heading": "PDF p. 14: 5.4. Comparative Verification (27dd0bbae4823622:p14:282:1268b6432a34)",
+      "pdf_page": 14,
+      "printed_page": "14 of 18",
+      "summary": "in Table 4."
+    },
+    {
+      "section": "283",
+      "heading": "PDF p. 14: 5.4. Comparative Verification (27dd0bbae4823622:p14:283:83587e09cbda)",
+      "pdf_page": 14,
+      "printed_page": "14 of 18",
+      "summary": "Table 4. Comparison with different models."
+    },
+    {
+      "section": "284",
+      "heading": "PDF p. 14: 5.4. Comparative Verification (27dd0bbae4823622:p14:284:3d894d88c05b)",
+      "pdf_page": 14,
+      "printed_page": "14 of 18",
+      "summary": "Model Average Accuracy Std Training Time (s/epoch) Test Time (s/epoch)"
+    },
+    {
+      "section": "285",
+      "heading": "PDF p. 14: 5.4. Comparative Verification (27dd0bbae4823622:p14:285:5d5fb7ef93c3)",
+      "pdf_page": 14,
+      "printed_page": "14 of 18",
+      "summary": "CWT-AlexNet 98.06% 0.171 7.27 3.12"
+    },
+    {
+      "section": "286",
+      "heading": "PDF p. 14: 5.4. Comparative Verification (27dd0bbae4823622:p14:286:64275e83f8fc)",
+      "pdf_page": 14,
+      "printed_page": "14 of 18",
+      "summary": "Tradition LeNet-5 93.79% 0.348 5.33 1.41"
+    },
+    {
+      "section": "287",
+      "heading": "PDF p. 14: 5.4. Comparative Verification (27dd0bbae4823622:p14:287:26abfac324fd)",
+      "pdf_page": 14,
+      "printed_page": "14 of 18",
+      "summary": "Improved 2D Le-"
+    },
+    {
+      "section": "288",
+      "heading": "PDF p. 14: 5.4. Comparative Verification (27dd0bbae4823622:p14:288:ac9f669554ce)",
+      "pdf_page": 14,
+      "printed_page": "14 of 18",
+      "summary": "Net-5 95.63% 0.739 10.29 1.53"
+    },
+    {
+      "section": "289",
+      "heading": "PDF p. 14: 5.4. Comparative Verification (27dd0bbae4823622:p14:289:d2247beead11)",
+      "pdf_page": 14,
+      "printed_page": "14 of 18",
+      "summary": "Tradition AlexNet 98.02% 0.134 11.54 4.25"
+    },
+    {
+      "section": "290",
+      "heading": "PDF p. 14: 5.4. Comparative Verification (27dd0bbae4823622:p14:290:c049e0f08774)",
+      "pdf_page": 14,
+      "printed_page": "14 of 18",
+      "summary": "Seen from Table 4, the average accuracy of the four models is all above 90%. The"
+    },
+    {
+      "section": "291",
+      "heading": "PDF p. 14: 5.4. Comparative Verification (27dd0bbae4823622:p14:291:5a576b88ed3b)",
+      "pdf_page": 14,
+      "printed_page": "14 of 18",
+      "summary": "CWT-AlexNet model has obvious advantages in comp arison with traditional LetNet -5 and improved 2D LeNet -5 model. The average accuracy of the CWT -AlexNet model is respectively higher than LetNet -5 and improved 2D LeNet -5 model about 4.27% and 2.43%, and the Std of the proposed model is low er. When compare d with the classic AlexNet model, the average accuracy of the CWT -AlexNet model increases only 0.4% ; however, the model takes less calculation time, and the diagnostic efficiency is better than the classic AlexNet model. For the purpose of visually show th e performance of the model for multi -fault clas- sification prediction, the classification effect confusion matrix of the above four models"
+    },
+    {
+      "section": "292",
+      "heading": "PDF p. 14: 5.4. Comparative Verification (27dd0bbae4823622:p14:292:438cdd01fed3)",
+      "pdf_page": 14,
+      "printed_page": "14 of 18",
+      "summary": "are shown in Figure 10."
+    },
+    {
+      "section": "293",
+      "heading": "PDF p. 14: 5.4. Comparative Verification (27dd0bbae4823622:p14:293:e4fc0e029b19)",
+      "pdf_page": 14,
+      "printed_page": "14 of 18",
+      "summary": "Figure 10 a–d are the confusion matrix of LeNet -5, improved 2D LeNet -5, classic"
+    },
+    {
+      "section": "294",
+      "heading": "PDF p. 14: 5.4. Comparative Verification (27dd0bbae4823622:p14:294:bbbe1dda807e)",
+      "pdf_page": 14,
+      "printed_page": "14 of 18",
+      "summary": "AlexNet and CWT-AlexNet model, which reflect the misclassification of the five state sig- nal samples. According to the results presented by the confusion matrix, four models have good performance on the signals under normal state, sliding slipper wear, and swashplate wear, and the number of misclassified samples is small. The proposed model performs"
+    },
+    {
+      "section": "295",
+      "heading": "PDF p. 14: 5.4. Comparative Verification (27dd0bbae4823622:p14:295:6a559a7cbdf2)",
+      "pdf_page": 14,
+      "printed_page": "14 of 18",
+      "summary": "-60 -40 -20 0 20 40-60"
+    },
+    {
+      "section": "296",
+      "heading": "PDF p. 14: 5.4. Comparative Verification (27dd0bbae4823622:p14:296:2b8c6d4fcfe8)",
+      "pdf_page": 14,
+      "printed_page": "14 of 18",
+      "summary": "-40 -20 0 20 40 hx sx xp zc zxth t-sne-2 t-sne-1"
+    },
+    {
+      "section": "297",
+      "heading": "PDF p. 14: 5.4. Comparative Verification (27dd0bbae4823622:p14:297:72cb7fe0f90a)",
+      "pdf_page": 14,
+      "printed_page": "14 of 18",
+      "summary": "-80 -60 -40 -20 0 20 40 60 80 100"
+    },
+    {
+      "section": "298",
+      "heading": "PDF p. 14: 5.4. Comparative Verification (27dd0bbae4823622:p14:298:67dd68d3ac8c)",
+      "pdf_page": 14,
+      "printed_page": "14 of 18",
+      "summary": "-60 -40 -20 0 20 40 60 hx sx xp zc zxth t-sne-2 t-sne-1"
+    },
+    {
+      "section": "299",
+      "heading": "PDF p. 14: 5.4. Comparative Verification (27dd0bbae4823622:p14:299:df5e30c832cf)",
+      "pdf_page": 14,
+      "printed_page": "14 of 18",
+      "summary": "Figure 9. Visualization of t-distributed stochastic neighbor embedding (t-SNE). where, hx is the sliding slipper wear, sx is"
+    },
+    {
+      "section": "300",
+      "heading": "PDF p. 14: 5.4. Comparative Verification (27dd0bbae4823622:p14:300:eab57deb07c4)",
+      "pdf_page": 14,
+      "printed_page": "14 of 18",
+      "summary": "the loose slipper, xp is the swash plate fault, zc is the normal state, and zxth is the center spring failure."
+    },
+    {
+      "section": "301",
+      "heading": "PDF p. 14: 5.4. Comparative Verification (27dd0bbae4823622:p14:301:c049e0f08774)",
+      "pdf_page": 14,
+      "printed_page": "14 of 18",
+      "summary": "Seen from Table 4, the average accuracy of the four models is all above 90%. The"
+    },
+    {
+      "section": "302",
+      "heading": "PDF p. 14: 5.4. Comparative Verification (27dd0bbae4823622:p14:302:7495c15dc867)",
+      "pdf_page": 14,
+      "printed_page": "14 of 18",
+      "summary": "CWT-AlexNet model has obvious advantages in comparison with traditional LetNet-5 and improved 2D LeNet-5 model. The average accuracy of the CWT-AlexNet model is"
+    },
+    {
+      "section": "303",
+      "heading": "PDF p. 14: 5.4. Comparative Verification (27dd0bbae4823622:p14:303:38278f4e6623)",
+      "pdf_page": 14,
+      "printed_page": "14 of 18",
+      "summary": "respectively higher than LetNet-5 and improved 2D LeNet-5 model about 4.27% and 2.43%,"
+    },
+    {
+      "section": "304",
+      "heading": "PDF p. 14: 5.4. Comparative Verification (27dd0bbae4823622:p14:304:3ef7318b40dd)",
+      "pdf_page": 14,
+      "printed_page": "14 of 18",
+      "summary": "and the Std of the proposed model is lower. When compared with the classic AlexNet model, the average accuracy of the CWT-AlexNet model increases only 0.4%; however, the model takes less calculation time, and the diagnostic efficiency is better than the classic AlexNet model. For the purpose of visually show the performance of the model for multi-fault classifi- cation prediction, the classification effect confusion matrix of the above four models are"
+    },
+    {
+      "section": "305",
+      "heading": "PDF p. 14: 5.4. Comparative Verification (27dd0bbae4823622:p14:305:930a4315e26e)",
+      "pdf_page": 14,
+      "printed_page": "14 of 18",
+      "summary": "shown in Figure 10."
+    },
+    {
+      "section": "306",
+      "heading": "PDF p. 15: 5.4. Comparative Verification (27dd0bbae4823622:p15:306:857e6c81dde2)",
+      "pdf_page": 15,
+      "printed_page": "15 of 18",
+      "summary": "Sensors 2021, 21, x FOR PEER REVIEW 16 of 19"
+    },
+    {
+      "section": "307",
+      "heading": "PDF p. 15: 5.4. Comparative Verification (27dd0bbae4823622:p15:307:6f226768a938)",
+      "pdf_page": 15,
+      "printed_page": "15 of 18",
+      "summary": "best on center spring failure samples and loose slipper failure, and the quantity of mis- classifications is less than that of the classic AlexNet model, LeNet -5 and improved 2D LeNet-5 models. (a) LeNet-5 (b) Improved 2D LeNet-5 (c) Classic AlexNet model (d) Proposed model"
+    },
+    {
+      "section": "308",
+      "heading": "PDF p. 15: 5.4. Comparative Verification (27dd0bbae4823622:p15:308:154df47ca972)",
+      "pdf_page": 15,
+      "printed_page": "15 of 18",
+      "summary": "Figure 10. Comparison of model classification effect."
+    },
+    {
+      "section": "309",
+      "heading": "PDF p. 15: 5.4. Comparative Verification (27dd0bbae4823622:p15:309:5d0f80236cbb)",
+      "pdf_page": 15,
+      "printed_page": "15 of 18",
+      "summary": "For the purpose of intuitively compare the correct classification results of above mod-"
+    },
+    {
+      "section": "310",
+      "heading": "PDF p. 15: 5.4. Comparative Verification (27dd0bbae4823622:p15:310:c2809b913452)",
+      "pdf_page": 15,
+      "printed_page": "15 of 18",
+      "summary": "els. The histograms of the signal classification in different states are shown in Figure 11. It"
+    },
+    {
+      "section": "311",
+      "heading": "PDF p. 15: 5.4. Comparative Verification (27dd0bbae4823622:p15:311:5f685cd28983)",
+      "pdf_page": 15,
+      "printed_page": "15 of 18",
+      "summary": "vividly shows that the CWT -AlexNet model has the highest recognition accuracy for the five state signals, which further illustrates that the diagnostic model has highe r recogni- tion accuracy and stronger model robustness."
+    },
+    {
+      "section": "312",
+      "heading": "PDF p. 15: 5.4. Comparative Verification (27dd0bbae4823622:p15:312:154df47ca972)",
+      "pdf_page": 15,
+      "printed_page": "15 of 18",
+      "summary": "Figure 10. Comparison of model classification effect."
+    },
+    {
+      "section": "313",
+      "heading": "PDF p. 15: 5.4. Comparative Verification (27dd0bbae4823622:p15:313:f18c20788817)",
+      "pdf_page": 15,
+      "printed_page": "15 of 18",
+      "summary": "Figure 10a–d are the confusion matrix of LeNet-5, improved 2D LeNet-5, classic"
+    },
+    {
+      "section": "314",
+      "heading": "PDF p. 15: 5.4. Comparative Verification (27dd0bbae4823622:p15:314:db0b7ad307c7)",
+      "pdf_page": 15,
+      "printed_page": "15 of 18",
+      "summary": "AlexNet and CWT-AlexNet model, which reflect the misclassification of the five state signal samples. According to the results presented by the confusion matrix, four models have good performance on the signals under normal state, sliding slipper wear, and swashplate wear, and the number of misclassified samples is small. The proposed model performs best on center spring failure samples and loose slipper failure, and the quantity of misclassifications is less than that of the classic AlexNet model, LeNet-5 and improved 2D LeNet-5 models. For the purpose of intuitively compare the correct classification results of above models. The histograms of the signal classification in different states are shown in"
+    },
+    {
+      "section": "315",
+      "heading": "PDF p. 15: 5.4. Comparative Verification (27dd0bbae4823622:p15:315:1cbd4c29d798)",
+      "pdf_page": 15,
+      "printed_page": "15 of 18",
+      "summary": "Figure 11. It vividly shows that the CWT-AlexNet model has the highest recognition"
+    },
+    {
+      "section": "316",
+      "heading": "PDF p. 15: 5.4. Comparative Verification (27dd0bbae4823622:p15:316:e650f3705f9d)",
+      "pdf_page": 15,
+      "printed_page": "15 of 18",
+      "summary": "accuracy for the five state signals, which further illustrates that the diagnostic model has higher recognition accuracy and stronger model robustness."
+    },
+    {
+      "section": "317",
+      "heading": "PDF p. 16: 5.4. Comparative Verification (27dd0bbae4823622:p16:317:285a39173eb6)",
+      "pdf_page": 16,
+      "printed_page": "16 of 18",
+      "summary": "Sensors 2021, 21, x FOR PEER REVIEW 17 of 19"
+    },
+    {
+      "section": "318",
+      "heading": "PDF p. 16: 5.4. Comparative Verification (27dd0bbae4823622:p16:318:7a2c4b103e9b)",
+      "pdf_page": 16,
+      "printed_page": "16 of 18",
+      "summary": "Figure 11. Histogram of the classification results for different state signals."
+    },
+    {
+      "section": "319",
+      "heading": "PDF p. 16: 6. Conclusions (27dd0bbae4823622:p16:319:68e7a87ec34a)",
+      "pdf_page": 16,
+      "printed_page": "16 of 18",
+      "summary": "6. Conclusions In this study, a novel intelligent fault diagnosis method is proposed via combining CWT with CNN, which f ully integrates the ability of wavelet time -frequency analysis in feature extraction and the ability of AlexNet in automatic learning. (1) The structure of AlexNet network is improved through reducing the number of pa- rameters and calculation complexity of each layer. The proposed model can extract features from the vibration signals of the piston pump in different states and identify various fault types effectively. The recognition accuracy of the normal state, sliding slipper wear, and wear swash plate fault can reach 100%, the recognition accuracy of the loose slipper fault can reach 97.22%, and the recognition accuracy of the center spring failure can reach 94.72%. (2) Compared with standard LeNet -5 network, standard AlexNet network and im- proved 2D LeNet -5 networ k, the proposed CWT -AlexNet model has the highest recognition accuracy for five fault types of the piston pump, and the proposed model has strong robustness. This research will provide a theoretical reference for the intelligent fault diagnosis of piston pump and conducive to the failure prediction of piston pump. Author Contribution s: Conceptualization, Y.Z.; methodology, Y.Z. and G.L.; investigation, G.L.; writing—original draft preparation, G.L., H.S. and K.C.; writing—review and editing, Y.Z. and S.T.;"
+    },
+    {
+      "section": "320",
+      "heading": "PDF p. 16: 6. Conclusions (27dd0bbae4823622:p16:320:54eb6192a88d)",
+      "pdf_page": 16,
+      "printed_page": "16 of 18",
+      "summary": "supervision, R.W. All authors have read and agreed to the published version of the manuscript. Funding: This work is supported by the National Natural Science Foundation of China (51805214), National Key Research and Development Program of China (2019YFB20 05204, 2020YFC1512402), China Postdoctoral Science Foundation (2019M651722), Postdoctoral Science Foundation of Zhejiang Province (ZJ2020090), Ningbo Natural Science Foundation (202003N4034), Open Founda- tion of the State Key Laboratory of Fluid Power and M echatronic Systems (GZKF-201905), and the Youth Talent Development Program of Jiangsu University. Data Availability Statement: The data presented in this study are available on request from the corresponding author upon reasonable request. Acknowledgments: Thanks to Wanlu Jiang and Siyuan Liu of Yanshan University for their support in experimental data collection. Conflicts of Interest: The authors declare no conflict of interest. zc hx sx xp zxth0 20 40 60 80 100Accuracy Signal type CWT-AlexNet; Improved 2D LeNet-5; AlexNet; Lenet-5"
+    },
+    {
+      "section": "321",
+      "heading": "PDF p. 16: 6. Conclusions (27dd0bbae4823622:p16:321:7a2c4b103e9b)",
+      "pdf_page": 16,
+      "printed_page": "16 of 18",
+      "summary": "Figure 11. Histogram of the classification results for different state signals."
+    },
+    {
+      "section": "322",
+      "heading": "PDF p. 16: 6. Conclusions (27dd0bbae4823622:p16:322:22e48bd83014)",
+      "pdf_page": 16,
+      "printed_page": "16 of 18",
+      "summary": "6. Conclusions In this study, a novel intelligent fault diagnosis method is proposed via combining CWT with CNN, which fully integrates the ability of wavelet time-frequency analysis in feature extraction and the ability of AlexNet in automatic learning. (1) The structure of AlexNet network is improved through reducing the number of parameters and calculation complexity of each layer. The proposed model can extract features from the vibration signals of the piston pump in different states and identify various fault types effectively. The recognition accuracy of the normal state, sliding slipper wear, and wear swash plate fault can reach 100%, the recognition accuracy of the loose slipper fault can reach 97.22%, and the recognition accuracy of the center spring failure can reach 94.72%. (2) Compared with standard LeNet-5 network, standard AlexNet network and improved 2D LeNet-5 network, the proposed CWT-AlexNet model has the highest recognition accuracy for five fault types of the piston pump, and the proposed model has strong robustness. This research will provide a theoretical reference for the intelligent fault diagnosis of piston pump and conducive to the failure prediction of piston pump. Author Contributions: Conceptualization, Y.Z.; methodology, Y.Z. and G.L.; investigation, G.L.; writing—original draft preparation, G.L., H.S. and K.C.; writing—review and editing, Y.Z. and S.T.;"
+    },
+    {
+      "section": "323",
+      "heading": "PDF p. 16: 6. Conclusions (27dd0bbae4823622:p16:323:cf2569337cad)",
+      "pdf_page": 16,
+      "printed_page": "16 of 18",
+      "summary": "supervision, R.W. All authors have read and agreed to the published version of the manuscript. Funding: This work is supported by the National Natural Science Foundation of China (51805214), National Key Research and Development Program of China (2019YFB2005204, 2020YFC1512402), China Postdoctoral Science Foundation (2019M651722), Postdoctoral Science Foundation of Zhejiang Province (ZJ2020090), Ningbo Natural Science Foundation (202003N4034), Open Foundation of the State Key Laboratory of Fluid Power and Mechatronic Systems (GZKF-201905), and the Youth Talent Development Program of Jiangsu University. Data Availability Statement: The data presented in this study are available on request from the corresponding author upon reasonable request. Acknowledgments: Thanks to Wanlu Jiang and Siyuan Liu of Yanshan University for their support in experimental data collection. Conflicts of Interest: The authors declare no conflict of interest."
+    }
+  ]
+}

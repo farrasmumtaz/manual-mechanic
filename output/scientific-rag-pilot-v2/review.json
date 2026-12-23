@@ -1,0 +1,3143 @@
+{
+  "schema_version": 1,
+  "source_ledger_sha256": "fc6cbfcc6b151e33748f298bcae1074ba1062d289b7e3091fd3ee47705c5f58f",
+  "method": "Conservative page-level text/layout triage with bibliographic/funding token normalization",
+  "review_code_sha256": "88e19d12f95d532e8989720a1cae79e34c90e6bf1f669698d438fefa25b99085",
+  "documents": [
+    {
+      "doi": "10.3390/s21020433",
+      "source_sha256": "bd8ec29b45622d9ea76ac8f17ea673f3292079943ba514be968609b02938fcde",
+      "slug": "paper_0926ea3d4aa5b0bd6751",
+      "verification_file": "0926ea3d4aa5b0bd67513fbfe637de045ebeb4cae1ab16298dcad0737b4a8ffa.json",
+      "verification_sha256": "2b5bdb6a9d6d24d9ec4874d9319265cc2fd73986db0a266ef04a551ac5cf3ce7",
+      "chunks": [
+        {
+          "chunk_id": "bd8ec29b45622d9e:p1:1:44600f309581",
+          "text_sha256": "44600f309581c13297910a3c0ab2e3694078c08deab2af545d4c733bdc519393",
+          "pdf_page": 1,
+          "decision": "include_narrative",
+          "source_spans_verified": true,
+          "reasons": []
+        },
+        {
+          "chunk_id": "bd8ec29b45622d9e:p1:2:d8167eaa1467",
+          "text_sha256": "d8167eaa14670a5f649e899531fb494460028fcdfcbdd4d157340345240ccd54",
+          "pdf_page": 1,
+          "decision": "include_narrative",
+          "source_spans_verified": true,
+          "reasons": []
+        },
+        {
+          "chunk_id": "bd8ec29b45622d9e:p1:3:94941a7002e4",
+          "text_sha256": "94941a7002e40dbc7002fb9a1e415bd13cf1274b93fa82fc0c8fc785cabbe1fc",
+          "pdf_page": 1,
+          "decision": "include_narrative",
+          "source_spans_verified": true,
+          "reasons": []
+        },
+        {
+          "chunk_id": "bd8ec29b45622d9e:p1:4:9ae28fa46ed5",
+          "text_sha256": "9ae28fa46ed583785c70045020b0812c87856437c3aaa4f49ec4689d1b94e42d",
+          "pdf_page": 1,
+          "decision": "include_narrative",
+          "source_spans_verified": true,
+          "reasons": []
+        },
+        {
+          "chunk_id": "bd8ec29b45622d9e:p2:5:854ec9476b41",
+          "text_sha256": "854ec9476b415af50ca760dc952ebad9085e0111a2b907a34ca88c9b92757ecc",
+          "pdf_page": 2,
+          "decision": "include_narrative",
+          "source_spans_verified": true,
+          "reasons": []
+        },
+        {
+          "chunk_id": "bd8ec29b45622d9e:p2:6:be4e991dfcce",
+          "text_sha256": "be4e991dfcce48697472e3ab8fa5fb52b230468872c82d8f0ec25122a1e1cf6f",
+          "pdf_page": 2,
+          "decision": "include_narrative",
+          "source_spans_verified": true,
+          "reasons": []
+        },
+        {
+          "chunk_id": "bd8ec29b45622d9e:p2:7:887d701087fe",
+          "text_sha256": "887d701087fe3c9cae5c52fd5d7b780147d1160c6d8164d057c7e275bf966bf7",
+          "pdf_page": 2,
+          "decision": "include_narrative",
+          "source_spans_verified": true,
+          "reasons": []
+        },
+        {
+          "chunk_id": "bd8ec29b45622d9e:p2:8:7608560018be",
+          "text_sha256": "7608560018beee6086f75416ae9137da0ad6913c8fdd06fa234c6fd01b0a0813",
+          "pdf_page": 2,
+          "decision": "include_narrative",
+          "source_spans_verified": true,
+          "reasons": []
+        },
+        {
+          "chunk_id": "bd8ec29b45622d9e:p3:9:7d97d0353566",
+          "text_sha256": "7d97d03535664f3873aebb84bc571286085c33dc85f170119687547344fdd473",
+          "pdf_page": 3,
+          "decision": "include_narrative",
+          "source_spans_verified": true,
+          "reasons": []
+        },
+        {
+          "chunk_id": "bd8ec29b45622d9e:p3:10:ee1b4b553634",
+          "text_sha256": "ee1b4b55363484e8c3b0a9133659d10a5d2ce7b2ded0f7b2f2330c980386bc6e",
+          "pdf_page": 3,
+          "decision": "include_narrative",
+          "source_spans_verified": true,
+          "reasons": []
+        },
+        {
+          "chunk_id": "bd8ec29b45622d9e:p3:11:9818035922f3",
+          "text_sha256": "9818035922f3a079e793d1c5661199c675ce94252d9ab0fe48f2ffeff9361923",
+          "pdf_page": 3,
+          "decision": "include_narrative",
+          "source_spans_verified": true,
+          "reasons": []
+        },
+        {
+          "chunk_id": "bd8ec29b45622d9e:p3:12:3cc9579a97ae",
+          "text_sha256": "3cc9579a97aee4bbb7f833a6c3aba9acf355da2375d2fd41a9507af20cc94421",
+          "pdf_page": 3,
+          "decision": "include_narrative",
+          "source_spans_verified": true,
+          "reasons": []
+        },
+        {
+          "chunk_id": "bd8ec29b45622d9e:p4:13:112ccbf1a514",
+          "text_sha256": "112ccbf1a5145ab0c69bec85e943f7c5f57fe066d239b519fff4cfd38b1b5c29",
+          "pdf_page": 4,
+          "decision": "include_narrative",
+          "source_spans_verified": true,
+          "reasons": []
+        },
+        {
+          "chunk_id": "bd8ec29b45622d9e:p4:14:33e56caca10f",
+          "text_sha256": "33e56caca10f867c9b9ff45f3ef96caaeaafdb2a6f7166744f2ec0941e23fd24",
+          "pdf_page": 4,
+          "decision": "include_narrative",
+          "source_spans_verified": true,
+          "reasons": []
+        },
+        {
+          "chunk_id": "bd8ec29b45622d9e:p4:15:5cf06448041a",
+          "text_sha256": "5cf06448041a21874713a2f8111a185b6b73fea476d6c5f7a88f3f17635d97e9",
+          "pdf_page": 4,
+          "decision": "include_narrative",
+          "source_spans_verified": true,
+          "reasons": []
+        },
+        {
+          "chunk_id": "bd8ec29b45622d9e:p4:16:907fd68e12bd",
+          "text_sha256": "907fd68e12bdc7e9f792952d461604a2349515bd40aab557d263635ef0de9dec",
+          "pdf_page": 4,
+          "decision": "include_narrative",
+          "source_spans_verified": true,
+          "reasons": []
+        },
+        {
+          "chunk_id": "bd8ec29b45622d9e:p5:17:6fb90138ca9f",
+          "text_sha256": "6fb90138ca9f5f1f1b51931d1d9ee552e6bf4622c183bd4abdeac69016d581c2",
+          "pdf_page": 5,
+          "decision": "quarantine",
+          "source_spans_verified": true,
+          "reasons": [
+            "TABLE_FIGURE_EQUATION_PAGE_NOT_VISUALLY_VERIFIED"
+          ]
+        },
+        {
+          "chunk_id": "bd8ec29b45622d9e:p5:18:9d074b475058",
+          "text_sha256": "9d074b4750588c12d6ddee610e7fe44236b4802999da216f996160029bba99ac",
+          "pdf_page": 5,
+          "decision": "quarantine",
+          "source_spans_verified": true,
+          "reasons": [
+            "TABLE_FIGURE_EQUATION_PAGE_NOT_VISUALLY_VERIFIED"
+          ]
+        },
+        {
+          "chunk_id": "bd8ec29b45622d9e:p5:19:b071f618cbbf",
+          "text_sha256": "b071f618cbbf3d464e031a25b4355d4042dbcb522f7c415dbe69b10f7aed8bbe",
+          "pdf_page": 5,
+          "decision": "quarantine",
+          "source_spans_verified": true,
+          "reasons": [
+            "TABLE_FIGURE_EQUATION_PAGE_NOT_VISUALLY_VERIFIED"
+          ]
+        },
+        {
+          "chunk_id": "bd8ec29b45622d9e:p6:20:6bddac68b513",
+          "text_sha256": "6bddac68b513f89f6f014655815638441720e42af0e21cd340573d587bdced4e",
+          "pdf_page": 6,
+          "decision": "quarantine",
+          "source_spans_verified": true,
+          "reasons": [
+            "TABLE_FIGURE_EQUATION_PAGE_NOT_VISUALLY_VERIFIED",
+            "NUMERIC_ROW_LAYOUT_NOT_VERIFIED"
+          ]
+        },
+        {
+          "chunk_id": "bd8ec29b45622d9e:p6:21:eafba723faa0",
+          "text_sha256": "eafba723faa0a5ae5e50bcef705136a32ef93fb8bdcb325cbfb0b34eedfc1c6e",
+          "pdf_page": 6,
+          "decision": "quarantine",
+          "source_spans_verified": true,
+          "reasons": [
+            "TABLE_FIGURE_EQUATION_PAGE_NOT_VISUALLY_VERIFIED",
+            "NUMERIC_ROW_LAYOUT_NOT_VERIFIED"
+          ]
+        },
+        {
+          "chunk_id": "bd8ec29b45622d9e:p6:22:01c0ec8795ad",
+          "text_sha256": "01c0ec8795ad4c77e2df0e4ee31d1ec0568e7bffd1495898ce38dc7347fd21b9",
+          "pdf_page": 6,
+          "decision": "quarantine",
+          "source_spans_verified": true,
+          "reasons": [
+            "TABLE_FIGURE_EQUATION_PAGE_NOT_VISUALLY_VERIFIED",
+            "NUMERIC_ROW_LAYOUT_NOT_VERIFIED"
+          ]
+        },
+        {
+          "chunk_id": "bd8ec29b45622d9e:p6:23:0157f471c7c6",
+          "text_sha256": "0157f471c7c68455838f5591caf4c6f5ee51a6d6c3ed5eae4e31345515796051",
+          "pdf_page": 6,
+          "decision": "quarantine",
+          "source_spans_verified": true,
+          "reasons": [
+            "TABLE_FIGURE_EQUATION_PAGE_NOT_VISUALLY_VERIFIED",
+            "NUMERIC_ROW_LAYOUT_NOT_VERIFIED"
+          ]
+        },
+        {
+          "chunk_id": "bd8ec29b45622d9e:p7:24:7f40676ca5f7",
+          "text_sha256": "7f40676ca5f7adf95da4b115fb8dbed4f8dda9782c9271aefdb2db0ab49db524",
+          "pdf_page": 7,
+          "decision": "quarantine",
+          "source_spans_verified": true,
+          "reasons": [
+            "TABLE_FIGURE_EQUATION_PAGE_NOT_VISUALLY_VERIFIED"
+          ]
+        },
+        {
+          "chunk_id": "bd8ec29b45622d9e:p7:25:4b4b16964c43",
+          "text_sha256": "4b4b16964c4304e1ccbc5937810b5941cce4a871dc4bbadeab770a7f449b3941",
+          "pdf_page": 7,
+          "decision": "quarantine",
+          "source_spans_verified": true,
+          "reasons": [
+            "TABLE_FIGURE_EQUATION_PAGE_NOT_VISUALLY_VERIFIED"
+          ]
+        },
+        {
+          "chunk_id": "bd8ec29b45622d9e:p7:26:a03cc215b3ce",
+          "text_sha256": "a03cc215b3ceaeefb7276cf51595e3fa45d8b476e5f354191bfdea361f2271ba",
+          "pdf_page": 7,
+          "decision": "quarantine",
+          "source_spans_verified": true,
+          "reasons": [
+            "TABLE_FIGURE_EQUATION_PAGE_NOT_VISUALLY_VERIFIED"
+          ]
+        },
+        {
+          "chunk_id": "bd8ec29b45622d9e:p7:27:1a7309d60a1d",
+          "text_sha256": "1a7309d60a1d543c78698e82a2c0e1b2168e12bef881b849919f9f5958f492ca",
+          "pdf_page": 7,
+          "decision": "quarantine",
+          "source_spans_verified": true,
+          "reasons": [
+            "TABLE_FIGURE_EQUATION_PAGE_NOT_VISUALLY_VERIFIED"
+          ]
+        },
+        {
+          "chunk_id": "bd8ec29b45622d9e:p8:28:ba2f11cff312",
+          "text_sha256": "ba2f11cff312322410f372faaee4cad37333d99d04d58f605ffbd580fce6b969",
+          "pdf_page": 8,
+          "decision": "quarantine",
+          "source_spans_verified": true,
+          "reasons": [
+            "TABLE_FIGURE_EQUATION_PAGE_NOT_VISUALLY_VERIFIED",
+            "MATHEMATICAL_LAYOUT_NOT_VERIFIED",
+            "NUMERIC_ROW_LAYOUT_NOT_VERIFIED"
+          ]
+        },
+        {
+          "chunk_id": "bd8ec29b45622d9e:p8:29:e1de92942a9c",
+          "text_sha256": "e1de92942a9cfb0cd66a7ecbae244621357b113e044876f8029d0e8340b86d41",
+          "pdf_page": 8,
+          "decision": "quarantine",
+          "source_spans_verified": true,
+          "reasons": [
+            "TABLE_FIGURE_EQUATION_PAGE_NOT_VISUALLY_VERIFIED",
+            "MATHEMATICAL_LAYOUT_NOT_VERIFIED",
+            "NUMERIC_ROW_LAYOUT_NOT_VERIFIED"
+          ]
+        },
+        {
+          "chunk_id": "bd8ec29b45622d9e:p8:30:2945cb6851d0",
+          "text_sha256": "2945cb6851d0e130cb89eea46ac8042b03573f1f595fe3ef9fc64843f0f58d7b",
+          "pdf_page": 8,
+          "decision": "quarantine",
+          "source_spans_verified": true,
+          "reasons": [
+            "TABLE_FIGURE_EQUATION_PAGE_NOT_VISUALLY_VERIFIED",
+            "MATHEMATICAL_LAYOUT_NOT_VERIFIED",
+            "NUMERIC_ROW_LAYOUT_NOT_VERIFIED"
+          ]
+        },
+        {
+          "chunk_id": "bd8ec29b45622d9e:p8:31:8b4777ab49aa",
+          "text_sha256": "8b4777ab49aa48a70105b2663522688f2f3c18dcc80f07f7e8d2a45af17f684b",
+          "pdf_page": 8,
+          "decision": "quarantine",
+          "source_spans_verified": true,
+          "reasons": [
+            "TABLE_FIGURE_EQUATION_PAGE_NOT_VISUALLY_VERIFIED",
+            "MATHEMATICAL_LAYOUT_NOT_VERIFIED",
+            "NUMERIC_ROW_LAYOUT_NOT_VERIFIED"
+          ]
+        },
+        {
+          "chunk_id": "bd8ec29b45622d9e:p9:32:ebc73a0492f6",
+          "text_sha256": "ebc73a0492f6d6f028992634297ab6a31cf1b6cd71d036166d9ec7292094cccb",
+          "pdf_page": 9,
+          "decision": "quarantine",
+          "source_spans_verified": true,
+          "reasons": [
+            "MATHEMATICAL_LAYOUT_NOT_VERIFIED",
+            "NUMERIC_ROW_LAYOUT_NOT_VERIFIED"
+          ]
+        },
+        {
+          "chunk_id": "bd8ec29b45622d9e:p9:33:6552c68ee311",
+          "text_sha256": "6552c68ee3115672cdb9fd1e6bae6c911e669e1f9bf281c14fac7408f23dc754",
+          "pdf_page": 9,
+          "decision": "quarantine",
+          "source_spans_verified": true,
+          "reasons": [
+            "MATHEMATICAL_LAYOUT_NOT_VERIFIED",
+            "NUMERIC_ROW_LAYOUT_NOT_VERIFIED"
+          ]
+        },
+        {
+          "chunk_id": "bd8ec29b45622d9e:p9:34:a046c957b863",
+          "text_sha256": "a046c957b863aa8df28831d82c9497beb69bec47aafc2eab83fc701743af68a0",
+          "pdf_page": 9,
+          "decision": "quarantine",
+          "source_spans_verified": true,
+          "reasons": [
+            "MATHEMATICAL_LAYOUT_NOT_VERIFIED",
+            "NUMERIC_ROW_LAYOUT_NOT_VERIFIED"
+          ]
+        },
+        {
+          "chunk_id": "bd8ec29b45622d9e:p9:35:a05c4c7f69ab",
+          "text_sha256": "a05c4c7f69ab48d8f275fa975889e92823a361a8f74fd5135201582180b30e3b",
+          "pdf_page": 9,
+          "decision": "quarantine",
+          "source_spans_verified": true,
+          "reasons": [
+            "MATHEMATICAL_LAYOUT_NOT_VERIFIED",
+            "NUMERIC_ROW_LAYOUT_NOT_VERIFIED"
+          ]
+        },
+        {
+          "chunk_id": "bd8ec29b45622d9e:p10:36:5213035f30ce",
+          "text_sha256": "5213035f30ce52e3751c939f5e9ac8125a53b58fb37b50d20ec1ff94511e3cee",
+          "pdf_page": 10,
+          "decision": "quarantine",
+          "source_spans_verified": true,
+          "reasons": [
+            "MATHEMATICAL_LAYOUT_NOT_VERIFIED"
+          ]
+        },
+        {
+          "chunk_id": "bd8ec29b45622d9e:p10:37:5be1a33a401f",
+          "text_sha256": "5be1a33a401f81bf3eab4f48ce4d0fe4c337d2885d4b296266410d0d7e537d4d",
+          "pdf_page": 10,
+          "decision": "quarantine",
+          "source_spans_verified": true,
+          "reasons": [
+            "MATHEMATICAL_LAYOUT_NOT_VERIFIED"
+          ]
+        },
+        {
+          "chunk_id": "bd8ec29b45622d9e:p10:38:c936e71f905c",
+          "text_sha256": "c936e71f905cb773cc826a11be030ef499ae0cfdb43797087ebdb02cc44d3a56",
+          "pdf_page": 10,
+          "decision": "quarantine",
+          "source_spans_verified": true,
+          "reasons": [
+            "MATHEMATICAL_LAYOUT_NOT_VERIFIED"
+          ]
+        },
+        {
+          "chunk_id": "bd8ec29b45622d9e:p11:39:05b7438e5f97",
+          "text_sha256": "05b7438e5f971cee8bf3542757ce91d8df2730ee6135ba21b779cd52c7425c1e",
+          "pdf_page": 11,
+          "decision": "quarantine",
+          "source_spans_verified": true,
+          "reasons": [
+            "TABLE_FIGURE_EQUATION_PAGE_NOT_VISUALLY_VERIFIED",
+            "NUMERIC_ROW_LAYOUT_NOT_VERIFIED"
+          ]
+        },
+        {
+          "chunk_id": "bd8ec29b45622d9e:p11:40:b2745aabd9ed",
+          "text_sha256": "b2745aabd9ed19b896113368d58e89a247bf626e7c27f68b01d36189cb58d51e",
+          "pdf_page": 11,
+          "decision": "quarantine",
+          "source_spans_verified": true,
+          "reasons": [
+            "TABLE_FIGURE_EQUATION_PAGE_NOT_VISUALLY_VERIFIED",
+            "NUMERIC_ROW_LAYOUT_NOT_VERIFIED"
+          ]
+        },
+        {
+          "chunk_id": "bd8ec29b45622d9e:p11:41:455a6447db18",
+          "text_sha256": "455a6447db18053304dbcf56446b24fcb44bd05866ce84274c9f2e2fbe93329a",
+          "pdf_page": 11,
+          "decision": "quarantine",
+          "source_spans_verified": true,
+          "reasons": [
+            "TABLE_FIGURE_EQUATION_PAGE_NOT_VISUALLY_VERIFIED",
+            "NUMERIC_ROW_LAYOUT_NOT_VERIFIED"
+          ]
+        },
+        {
+          "chunk_id": "bd8ec29b45622d9e:p11:42:ee3b1b2d8da2",
+          "text_sha256": "ee3b1b2d8da2890470f6a08d073c955daa599b5a7506e573163feea98fea2d08",
+          "pdf_page": 11,
+          "decision": "quarantine",
+          "source_spans_verified": true,
+          "reasons": [
+            "TABLE_FIGURE_EQUATION_PAGE_NOT_VISUALLY_VERIFIED",
+            "NUMERIC_ROW_LAYOUT_NOT_VERIFIED"
+          ]
+        },
+        {
+          "chunk_id": "bd8ec29b45622d9e:p12:43:527f832738ca",
+          "text_sha256": "527f832738caa74b81f3a182398e1307f51ac63cf064ac502c72e8f271583147",
+          "pdf_page": 12,
+          "decision": "quarantine",
+          "source_spans_verified": true,
+          "reasons": [
+            "TABLE_FIGURE_EQUATION_PAGE_NOT_VISUALLY_VERIFIED",
+            "NUMERIC_ROW_LAYOUT_NOT_VERIFIED"
+          ]
+        },
+        {
+          "chunk_id": "bd8ec29b45622d9e:p12:44:fa27dabcb9f7",
+          "text_sha256": "fa27dabcb9f7db2acf656a157163d61e80690c744eeb21cd7a16107fa2a431fd",
+          "pdf_page": 12,
+          "decision": "quarantine",
+          "source_spans_verified": true,
+          "reasons": [
+            "TABLE_FIGURE_EQUATION_PAGE_NOT_VISUALLY_VERIFIED",
+            "NUMERIC_ROW_LAYOUT_NOT_VERIFIED"
+          ]
+        },
+        {
+          "chunk_id": "bd8ec29b45622d9e:p12:45:f7a9c720f71a",
+          "text_sha256": "f7a9c720f71a3c1687263a89ccb4fb26fc35d66bf75b8c8917adf8464f25d924",
+          "pdf_page": 12,
+          "decision": "quarantine",
+          "source_spans_verified": true,
+          "reasons": [
+            "TABLE_FIGURE_EQUATION_PAGE_NOT_VISUALLY_VERIFIED",
+            "NUMERIC_ROW_LAYOUT_NOT_VERIFIED"
+          ]
+        },
+        {
+          "chunk_id": "bd8ec29b45622d9e:p12:46:bfce213ab39a",
+          "text_sha256": "bfce213ab39a6ccdf01c170a0fb9c5aaf2126c3b6b808fbb52eb0c3aa4fec6a8",
+          "pdf_page": 12,
+          "decision": "quarantine",
+          "source_spans_verified": true,
+          "reasons": [
+            "TABLE_FIGURE_EQUATION_PAGE_NOT_VISUALLY_VERIFIED",
+            "NUMERIC_ROW_LAYOUT_NOT_VERIFIED"
+          ]
+        },
+        {
+          "chunk_id": "bd8ec29b45622d9e:p12:47:ce60c69cbdbc",
+          "text_sha256": "ce60c69cbdbc15a8f8f0062d5c273b4a24ac0821bc5eeab9b51c5cf0204cded9",
+          "pdf_page": 12,
+          "decision": "quarantine",
+          "source_spans_verified": true,
+          "reasons": [
+            "TABLE_FIGURE_EQUATION_PAGE_NOT_VISUALLY_VERIFIED",
+            "NUMERIC_ROW_LAYOUT_NOT_VERIFIED"
+          ]
+        },
+        {
+          "chunk_id": "bd8ec29b45622d9e:p13:48:22b98e479824",
+          "text_sha256": "22b98e479824a9a2037cdece8a9aeb41d7582ee10ff2a970e184e9b497bb31e8",
+          "pdf_page": 13,
+          "decision": "quarantine",
+          "source_spans_verified": true,
+          "reasons": [
+            "TABLE_FIGURE_EQUATION_PAGE_NOT_VISUALLY_VERIFIED",
+            "NUMERIC_ROW_LAYOUT_NOT_VERIFIED"
+          ]
+        },
+        {
+          "chunk_id": "bd8ec29b45622d9e:p13:49:4cf0dce94e71",
+          "text_sha256": "4cf0dce94e7103127995fe85f87fd09a2e296a01970cb674bf1a25ce92478c97",
+          "pdf_page": 13,
+          "decision": "quarantine",
+          "source_spans_verified": true,
+          "reasons": [
+            "TABLE_FIGURE_EQUATION_PAGE_NOT_VISUALLY_VERIFIED",
+            "NUMERIC_ROW_LAYOUT_NOT_VERIFIED"
+          ]
+        },
+        {
+          "chunk_id": "bd8ec29b45622d9e:p13:50:1a7097787fc7",
+          "text_sha256": "1a7097787fc7765ff3c5c24956b45c95ec1b46e508d56e33866d92095d3330ac",
+          "pdf_page": 13,
+          "decision": "quarantine",
+          "source_spans_verified": true,
+          "reasons": [
+            "TABLE_FIGURE_EQUATION_PAGE_NOT_VISUALLY_VERIFIED",
+            "NUMERIC_ROW_LAYOUT_NOT_VERIFIED"
+          ]
+        },
+        {
+          "chunk_id": "bd8ec29b45622d9e:p14:51:72a81b1234cf",
+          "text_sha256": "72a81b1234cfd30af0b45003527b6b90cd286ab422a2de2f965539849bd84743",
+          "pdf_page": 14,
+          "decision": "quarantine",
+          "source_spans_verified": true,
+          "reasons": [
+            "TABLE_FIGURE_EQUATION_PAGE_NOT_VISUALLY_VERIFIED",
+            "NUMERIC_ROW_LAYOUT_NOT_VERIFIED"
+          ]
+        },
+        {
+          "chunk_id": "bd8ec29b45622d9e:p14:52:60c3331dd03d",
+          "text_sha256": "60c3331dd03df64aefd07a2efffd26cefa491aec401202e718d64ba357b4737b",
+          "pdf_page": 14,
+          "decision": "quarantine",
+          "source_spans_verified": true,
+          "reasons": [
+            "TABLE_FIGURE_EQUATION_PAGE_NOT_VISUALLY_VERIFIED",
+            "NUMERIC_ROW_LAYOUT_NOT_VERIFIED"
+          ]
+        },
+        {
+          "chunk_id": "bd8ec29b45622d9e:p14:53:6341185f3f73",
+          "text_sha256": "6341185f3f739dcd1f9d71b758ca0fa407e360d3fed9b54c067232e4f469e377",
+          "pdf_page": 14,
+          "decision": "quarantine",
+          "source_spans_verified": true,
+          "reasons": [
+            "TABLE_FIGURE_EQUATION_PAGE_NOT_VISUALLY_VERIFIED",
+            "NUMERIC_ROW_LAYOUT_NOT_VERIFIED"
+          ]
+        },
+        {
+          "chunk_id": "bd8ec29b45622d9e:p14:54:1a78e181accd",
+          "text_sha256": "1a78e181accd8cda50ffe15e106ccb72111c7fe35785f638317197ee53a9e361",
+          "pdf_page": 14,
+          "decision": "quarantine",
+          "source_spans_verified": true,
+          "reasons": [
+            "TABLE_FIGURE_EQUATION_PAGE_NOT_VISUALLY_VERIFIED",
+            "NUMERIC_ROW_LAYOUT_NOT_VERIFIED"
+          ]
+        },
+        {
+          "chunk_id": "bd8ec29b45622d9e:p14:55:9d1bc386490b",
+          "text_sha256": "9d1bc386490b715e9c8f3a6cc604501cdfb838c4db19c82f3b6ff7961cd985cb",
+          "pdf_page": 14,
+          "decision": "quarantine",
+          "source_spans_verified": true,
+          "reasons": [
+            "TABLE_FIGURE_EQUATION_PAGE_NOT_VISUALLY_VERIFIED",
+            "NUMERIC_ROW_LAYOUT_NOT_VERIFIED"
+          ]
+        },
+        {
+          "chunk_id": "bd8ec29b45622d9e:p15:56:92c462006891",
+          "text_sha256": "92c462006891c80fa080fa1a44d9128e96d81ac247ca9666697090061a08f338",
+          "pdf_page": 15,
+          "decision": "quarantine",
+          "source_spans_verified": true,
+          "reasons": [
+            "MATHEMATICAL_LAYOUT_NOT_VERIFIED"
+          ]
+        },
+        {
+          "chunk_id": "bd8ec29b45622d9e:p15:57:27fa01084724",
+          "text_sha256": "27fa0108472439864c8d897c2162d4aba307f60cc3f0f1283ae37f432f610316",
+          "pdf_page": 15,
+          "decision": "quarantine",
+          "source_spans_verified": true,
+          "reasons": [
+            "MATHEMATICAL_LAYOUT_NOT_VERIFIED"
+          ]
+        },
+        {
+          "chunk_id": "bd8ec29b45622d9e:p15:58:d8cf997251df",
+          "text_sha256": "d8cf997251df2dc54aa71a676ff20e501c10260a4aebb5ccf367cdbe5c108990",
+          "pdf_page": 15,
+          "decision": "quarantine",
+          "source_spans_verified": true,
+          "reasons": [
+            "MATHEMATICAL_LAYOUT_NOT_VERIFIED"
+          ]
+        },
+        {
+          "chunk_id": "bd8ec29b45622d9e:p15:59:75fc13ffe9fd",
+          "text_sha256": "75fc13ffe9fd420d0da575c3dcd02b4993e1ba6688dc5bf5febab17cd0d23117",
+          "pdf_page": 15,
+          "decision": "quarantine",
+          "source_spans_verified": true,
+          "reasons": [
+            "MATHEMATICAL_LAYOUT_NOT_VERIFIED"
+          ]
+        },
+        {
+          "chunk_id": "bd8ec29b45622d9e:p16:60:6d5605310c13",
+          "text_sha256": "6d5605310c136fab023436cb6ff927438be6ecdd39797c7e3ab6b0b6bd37aa8a",
+          "pdf_page": 16,
+          "decision": "quarantine",
+          "source_spans_verified": true,
+          "reasons": [
+            "TABLE_FIGURE_EQUATION_PAGE_NOT_VISUALLY_VERIFIED",
+            "NUMERIC_ROW_LAYOUT_NOT_VERIFIED"
+          ]
+        },
+        {
+          "chunk_id": "bd8ec29b45622d9e:p16:61:f40a8d673752",
+          "text_sha256": "f40a8d6737525030ef6f5d644b104110c4e86cb3737f3c24d1fdaa162572bc18",
+          "pdf_page": 16,
+          "decision": "quarantine",
+          "source_spans_verified": true,
+          "reasons": [
+            "TABLE_FIGURE_EQUATION_PAGE_NOT_VISUALLY_VERIFIED",
+            "NUMERIC_ROW_LAYOUT_NOT_VERIFIED"
+          ]
+        },
+        {
+          "chunk_id": "bd8ec29b45622d9e:p16:62:be8d9dd29fbb",
+          "text_sha256": "be8d9dd29fbbc551ed22277ec5a2813aa9f5d56747239900983ffd1e2cb10094",
+          "pdf_page": 16,
+          "decision": "quarantine",
+          "source_spans_verified": true,
+          "reasons": [
+            "TABLE_FIGURE_EQUATION_PAGE_NOT_VISUALLY_VERIFIED",
+            "NUMERIC_ROW_LAYOUT_NOT_VERIFIED"
+          ]
+        },
+        {
+          "chunk_id": "bd8ec29b45622d9e:p16:63:b9a8054a35e3",
+          "text_sha256": "b9a8054a35e3a75d31b15f77cb3b68b4d02f6c2d0fe346d084fe778bb8495868",
+          "pdf_page": 16,
+          "decision": "quarantine",
+          "source_spans_verified": true,
+          "reasons": [
+            "TABLE_FIGURE_EQUATION_PAGE_NOT_VISUALLY_VERIFIED",
+            "NUMERIC_ROW_LAYOUT_NOT_VERIFIED"
+          ]
+        },
+        {
+          "chunk_id": "bd8ec29b45622d9e:p17:64:bab9e227a4c0",
+          "text_sha256": "bab9e227a4c0054c1cccc961eea2da317aa469c6de0def6b10f44671f3af84d5",
+          "pdf_page": 17,
+          "decision": "quarantine",
+          "source_spans_verified": true,
+          "reasons": [
+            "TABLE_FIGURE_EQUATION_PAGE_NOT_VISUALLY_VERIFIED",
+            "NUMERIC_ROW_LAYOUT_NOT_VERIFIED"
+          ]
+        },
+        {
+          "chunk_id": "bd8ec29b45622d9e:p17:65:8904c3e98e22",
+          "text_sha256": "8904c3e98e22fdb4f63c439e4bbcbd77459f93c3411fe029dc2f894fa52d493c",
+          "pdf_page": 17,
+          "decision": "quarantine",
+          "source_spans_verified": true,
+          "reasons": [
+            "TABLE_FIGURE_EQUATION_PAGE_NOT_VISUALLY_VERIFIED",
+            "NUMERIC_ROW_LAYOUT_NOT_VERIFIED"
+          ]
+        },
+        {
+          "chunk_id": "bd8ec29b45622d9e:p17:66:9ab560ba36b4",
+          "text_sha256": "9ab560ba36b48c507e9dc54486ddfa78b2ac737bb5e1c60e3ff5b58cb4411bd9",
+          "pdf_page": 17,
+          "decision": "quarantine",
+          "source_spans_verified": true,
+          "reasons": [
+            "TABLE_FIGURE_EQUATION_PAGE_NOT_VISUALLY_VERIFIED",
+            "NUMERIC_ROW_LAYOUT_NOT_VERIFIED"
+          ]
+        },
+        {
+          "chunk_id": "bd8ec29b45622d9e:p17:67:b5d4995c0d1f",
+          "text_sha256": "b5d4995c0d1f060ed41361e4f1e679ddb8fa0e14bbe94dbd75c1e03c39bd8fb6",
+          "pdf_page": 17,
+          "decision": "quarantine",
+          "source_spans_verified": true,
+          "reasons": [
+            "TABLE_FIGURE_EQUATION_PAGE_NOT_VISUALLY_VERIFIED",
+            "NUMERIC_ROW_LAYOUT_NOT_VERIFIED"
+          ]
+        },
+        {
+          "chunk_id": "bd8ec29b45622d9e:p17:68:fb35efd8142f",
+          "text_sha256": "fb35efd8142fb683b1c14c34d8ae78d9804048a4bfc9eda20fc9db55fe930ee7",
+          "pdf_page": 17,
+          "decision": "quarantine",
+          "source_spans_verified": true,
+          "reasons": [
+            "TABLE_FIGURE_EQUATION_PAGE_NOT_VISUALLY_VERIFIED",
+            "NUMERIC_ROW_LAYOUT_NOT_VERIFIED"
+          ]
+        },
+        {
+          "chunk_id": "bd8ec29b45622d9e:p18:69:addd476f2f59",
+          "text_sha256": "addd476f2f59ffa394b5e140eff903fe9e3d1a92808e09f513e4b9b868322f4c",
+          "pdf_page": 18,
+          "decision": "quarantine",
+          "source_spans_verified": true,
+          "reasons": [
+            "TABLE_FIGURE_EQUATION_PAGE_NOT_VISUALLY_VERIFIED",
+            "NUMERIC_ROW_LAYOUT_NOT_VERIFIED"
+          ]
+        },
+        {
+          "chunk_id": "bd8ec29b45622d9e:p18:70:b24d04df7400",
+          "text_sha256": "b24d04df74008afa97631eeb836f2b285717ab176c718df12d4d4ab5dfc3e165",
+          "pdf_page": 18,
+          "decision": "quarantine",
+          "source_spans_verified": true,
+          "reasons": [
+            "TABLE_FIGURE_EQUATION_PAGE_NOT_VISUALLY_VERIFIED",
+            "NUMERIC_ROW_LAYOUT_NOT_VERIFIED"
+          ]
+        },
+        {
+          "chunk_id": "bd8ec29b45622d9e:p18:71:e98404dd5e2a",
+          "text_sha256": "e98404dd5e2a499edb44643d7b8d5486641cb0594bb5cd4fed92e9082b606614",
+          "pdf_page": 18,
+          "decision": "quarantine",
+          "source_spans_verified": true,
+          "reasons": [
+            "TABLE_FIGURE_EQUATION_PAGE_NOT_VISUALLY_VERIFIED",
+            "NUMERIC_ROW_LAYOUT_NOT_VERIFIED"
+          ]
+        },
+        {
+          "chunk_id": "bd8ec29b45622d9e:p19:72:dbab0249f972",
+          "text_sha256": "dbab0249f972d013821cf150d7697e1f5f3d2718e2fc577e35870e4eb8b5515a",
+          "pdf_page": 19,
+          "decision": "include_narrative",
+          "source_spans_verified": true,
+          "reasons": []
+        },
+        {
+          "chunk_id": "bd8ec29b45622d9e:p19:73:08af97050d04",
+          "text_sha256": "08af97050d044b7c4c2b5bfae204ff2fcdd521eab8fa86c73b8105b630df1919",
+          "pdf_page": 19,
+          "decision": "include_narrative",
+          "source_spans_verified": true,
+          "reasons": []
+        },
+        {
+          "chunk_id": "bd8ec29b45622d9e:p19:74:005b841e0851",
+          "text_sha256": "005b841e0851c7f81002d148059f1e0fe88ee34adfb3428245e3091c0563f658",
+          "pdf_page": 19,
+          "decision": "include_narrative",
+          "source_spans_verified": true,
+          "reasons": []
+        },
+        {
+          "chunk_id": "bd8ec29b45622d9e:p20:75:ce8b5e15f0d3",
+          "text_sha256": "ce8b5e15f0d32db10923fbb375ef31ac3ce637f55a20513f5073cffca37ceb19",
+          "pdf_page": 20,
+          "decision": "include_narrative",
+          "source_spans_verified": true,
+          "reasons": []
+        },
+        {
+          "chunk_id": "bd8ec29b45622d9e:p20:76:97d7db270343",
+          "text_sha256": "97d7db2703436ab93c6fc69c82b2973fc7a0b854f63369b11c1e6a53284a2a3a",
+          "pdf_page": 20,
+          "decision": "include_narrative",
+          "source_spans_verified": true,
+          "reasons": []
+        },
+        {
+          "chunk_id": "bd8ec29b45622d9e:p20:77:666fe551aaff",
+          "text_sha256": "666fe551aaff2dc6fd67c30afd0cf08baf55c8d2d8c2ae77cc9fd517c253599a",
+          "pdf_page": 20,
+          "decision": "include_narrative",
+          "source_spans_verified": true,
+          "reasons": []
+        }
+      ]
+    },
+    {
+      "doi": "10.3390/s22072479",
+      "source_sha256": "48f76be26365f9551cb79b343671b0ef737f6c6f9d3ff17b0f2381272d67c555",
+      "slug": "paper_78d0070ce58773998fb7",
+      "verification_file": "78d0070ce58773998fb7af4b99d2ae4f66a3f545d9feebb516671fdd61b792b7.json",
+      "verification_sha256": "935ae925dabbaf5c8a8b4ffdd92e846dff3c8cbe9fc99d4bb82dae3bda98feef",
+      "chunks": [
+        {
+          "chunk_id": "48f76be26365f955:p1:1:0b38b951207e",
+          "text_sha256": "0b38b951207e9388d362b5b8378bba64245ed35897e1fd8eb84d4a7a6f8aa229",
+          "pdf_page": 1,
+          "decision": "include_narrative",
+          "source_spans_verified": true,
+          "reasons": []
+        },
+        {
+          "chunk_id": "48f76be26365f955:p1:2:c91901e272d5",
+          "text_sha256": "c91901e272d5ce29a27a13ee06f81e854791185727bb32de4961fc7f07f23d30",
+          "pdf_page": 1,
+          "decision": "include_narrative",
+          "source_spans_verified": true,
+          "reasons": []
+        },
+        {
+          "chunk_id": "48f76be26365f955:p1:3:f41c89606e47",
+          "text_sha256": "f41c89606e4768412c30ba1c9c6c54d079eee2d7a9dd20ecf6d0ebb421f68f63",
+          "pdf_page": 1,
+          "decision": "include_narrative",
+          "source_spans_verified": true,
+          "reasons": []
+        },
+        {
+          "chunk_id": "48f76be26365f955:p1:4:2d12b0fe7674",
+          "text_sha256": "2d12b0fe7674ad45e8bd4fd6f3c27c0b4fb54f119ece056d48f96031a735dc62",
+          "pdf_page": 1,
+          "decision": "include_narrative",
+          "source_spans_verified": true,
+          "reasons": []
+        },
+        {
+          "chunk_id": "48f76be26365f955:p2:5:55d786a2ed9d",
+          "text_sha256": "55d786a2ed9d3c0e2f8108656e18164dc9d626bbdb40651e629b0270506f2d32",
+          "pdf_page": 2,
+          "decision": "include_narrative",
+          "source_spans_verified": true,
+          "reasons": []
+        },
+        {
+          "chunk_id": "48f76be26365f955:p2:6:797589b17e54",
+          "text_sha256": "797589b17e5440e463aae7a5e3166edf264317b525e8e9c97bbc9826068152c8",
+          "pdf_page": 2,
+          "decision": "include_narrative",
+          "source_spans_verified": true,
+          "reasons": []
+        },
+        {
+          "chunk_id": "48f76be26365f955:p2:7:b451176c5709",
+          "text_sha256": "b451176c5709fd2d7100afefbcbc062f2284fdbb5074c515db2ec46b33ddb969",
+          "pdf_page": 2,
+          "decision": "include_narrative",
+          "source_spans_verified": true,
+          "reasons": []
+        },
+        {
+          "chunk_id": "48f76be26365f955:p2:8:f6b464582428",
+          "text_sha256": "f6b464582428f241e8461ec60cca6463b00d42b43f20990dbf50ba6492a0e087",
+          "pdf_page": 2,
+          "decision": "include_narrative",
+          "source_spans_verified": true,
+          "reasons": []
+        },
+        {
+          "chunk_id": "48f76be26365f955:p3:9:7a2aea514596",
+          "text_sha256": "7a2aea5145967d9e48a1d36a16023094526ee9af0230b6e1f9bfe499e7dfbc33",
+          "pdf_page": 3,
+          "decision": "quarantine",
+          "source_spans_verified": true,
+          "reasons": [
+            "TABLE_FIGURE_EQUATION_PAGE_NOT_VISUALLY_VERIFIED"
+          ]
+        },
+        {
+          "chunk_id": "48f76be26365f955:p3:10:10805432bc96",
+          "text_sha256": "10805432bc960f847c4534fe746df52688c14df96a01882aedecc91b25be82be",
+          "pdf_page": 3,
+          "decision": "quarantine",
+          "source_spans_verified": true,
+          "reasons": [
+            "TABLE_FIGURE_EQUATION_PAGE_NOT_VISUALLY_VERIFIED"
+          ]
+        },
+        {
+          "chunk_id": "48f76be26365f955:p3:11:f03d20038df7",
+          "text_sha256": "f03d20038df7e759a4bf62412d654b955f5a769e46a3b8e00390f9b4c4b27849",
+          "pdf_page": 3,
+          "decision": "quarantine",
+          "source_spans_verified": true,
+          "reasons": [
+            "TABLE_FIGURE_EQUATION_PAGE_NOT_VISUALLY_VERIFIED"
+          ]
+        },
+        {
+          "chunk_id": "48f76be26365f955:p3:12:d8df96e4ebb2",
+          "text_sha256": "d8df96e4ebb226640516a6d1fc4809280e5ba5b7652f131afcb8e48817796553",
+          "pdf_page": 3,
+          "decision": "quarantine",
+          "source_spans_verified": true,
+          "reasons": [
+            "TABLE_FIGURE_EQUATION_PAGE_NOT_VISUALLY_VERIFIED"
+          ]
+        },
+        {
+          "chunk_id": "48f76be26365f955:p4:13:32381474995c",
+          "text_sha256": "32381474995ca98d14ea13b5ca5ba6d138a7de8e3be10de3e04973000ef8eb3a",
+          "pdf_page": 4,
+          "decision": "quarantine",
+          "source_spans_verified": true,
+          "reasons": [
+            "TABLE_FIGURE_EQUATION_PAGE_NOT_VISUALLY_VERIFIED",
+            "NUMERIC_ROW_LAYOUT_NOT_VERIFIED"
+          ]
+        },
+        {
+          "chunk_id": "48f76be26365f955:p4:14:c3b43c3c7c91",
+          "text_sha256": "c3b43c3c7c910a3f19d37439f59883bbd4984aa3cc03c8c94fb16cbf2d7e8bc8",
+          "pdf_page": 4,
+          "decision": "quarantine",
+          "source_spans_verified": true,
+          "reasons": [
+            "TABLE_FIGURE_EQUATION_PAGE_NOT_VISUALLY_VERIFIED",
+            "NUMERIC_ROW_LAYOUT_NOT_VERIFIED"
+          ]
+        },
+        {
+          "chunk_id": "48f76be26365f955:p5:15:aad01239eb40",
+          "text_sha256": "aad01239eb40d945047fb571e19cf3e7f8d747eebf77fc19ba8d0f93c5cf032a",
+          "pdf_page": 5,
+          "decision": "quarantine",
+          "source_spans_verified": true,
+          "reasons": [
+            "TABLE_FIGURE_EQUATION_PAGE_NOT_VISUALLY_VERIFIED"
+          ]
+        },
+        {
+          "chunk_id": "48f76be26365f955:p5:16:eaf918e71d99",
+          "text_sha256": "eaf918e71d999ab6d18f1471fa3983345bcfb591ba284582072229e6f0e15726",
+          "pdf_page": 5,
+          "decision": "quarantine",
+          "source_spans_verified": true,
+          "reasons": [
+            "TABLE_FIGURE_EQUATION_PAGE_NOT_VISUALLY_VERIFIED"
+          ]
+        },
+        {
+          "chunk_id": "48f76be26365f955:p5:17:f0486298e9ac",
+          "text_sha256": "f0486298e9ac12349764419810683373c6ea01c1a84fcf3b15a47bd28d44e6c9",
+          "pdf_page": 5,
+          "decision": "quarantine",
+          "source_spans_verified": true,
+          "reasons": [
+            "TABLE_FIGURE_EQUATION_PAGE_NOT_VISUALLY_VERIFIED"
+          ]
+        },
+        {
+          "chunk_id": "48f76be26365f955:p6:18:5272eedf7227",
+          "text_sha256": "5272eedf7227f550536a4fb9e24ae5d1404a98fade1cc941696df0ec8b4e836d",
+          "pdf_page": 6,
+          "decision": "quarantine",
+          "source_spans_verified": true,
+          "reasons": [
+            "TABLE_FIGURE_EQUATION_PAGE_NOT_VISUALLY_VERIFIED"
+          ]
+        },
+        {
+          "chunk_id": "48f76be26365f955:p7:19:a5a56633ea46",
+          "text_sha256": "a5a56633ea466a672709f7762da327157c33462e05b01b783efeb2f781ffb783",
+          "pdf_page": 7,
+          "decision": "quarantine",
+          "source_spans_verified": true,
+          "reasons": [
+            "TABLE_FIGURE_EQUATION_PAGE_NOT_VISUALLY_VERIFIED",
+            "NUMERIC_ROW_LAYOUT_NOT_VERIFIED"
+          ]
+        },
+        {
+          "chunk_id": "48f76be26365f955:p7:20:78a2c60e7f06",
+          "text_sha256": "78a2c60e7f06dd70b76c96de65b6b014d2e065213905982ab6c6db0f76b23a3b",
+          "pdf_page": 7,
+          "decision": "quarantine",
+          "source_spans_verified": true,
+          "reasons": [
+            "TABLE_FIGURE_EQUATION_PAGE_NOT_VISUALLY_VERIFIED",
+            "NUMERIC_ROW_LAYOUT_NOT_VERIFIED"
+          ]
+        },
+        {
+          "chunk_id": "48f76be26365f955:p7:21:e29bb15b87f4",
+          "text_sha256": "e29bb15b87f4cd156701021f13669f82e9b69779a55e958dde77517eda1be471",
+          "pdf_page": 7,
+          "decision": "quarantine",
+          "source_spans_verified": true,
+          "reasons": [
+            "TABLE_FIGURE_EQUATION_PAGE_NOT_VISUALLY_VERIFIED",
+            "NUMERIC_ROW_LAYOUT_NOT_VERIFIED"
+          ]
+        },
+        {
+          "chunk_id": "48f76be26365f955:p7:22:47300e50865d",
+          "text_sha256": "47300e50865de3f6c8a7c980685800a475a85d430b7b3c44f263c67db851142f",
+          "pdf_page": 7,
+          "decision": "quarantine",
+          "source_spans_verified": true,
+          "reasons": [
+            "TABLE_FIGURE_EQUATION_PAGE_NOT_VISUALLY_VERIFIED",
+            "NUMERIC_ROW_LAYOUT_NOT_VERIFIED"
+          ]
+        },
+        {
+          "chunk_id": "48f76be26365f955:p7:23:740e1b86e4c6",
+          "text_sha256": "740e1b86e4c6361fc3e48a480eb6422fb31f4a250a4f38aa229ea51f91fc1028",
+          "pdf_page": 7,
+          "decision": "quarantine",
+          "source_spans_verified": true,
+          "reasons": [
+            "TABLE_FIGURE_EQUATION_PAGE_NOT_VISUALLY_VERIFIED",
+            "NUMERIC_ROW_LAYOUT_NOT_VERIFIED"
+          ]
+        },
+        {
+          "chunk_id": "48f76be26365f955:p8:24:2d0b7450d92a",
+          "text_sha256": "2d0b7450d92a771c28c5eb56b2297d2d7cbc491ff630652cdb7fdf0d29148d0a",
+          "pdf_page": 8,
+          "decision": "quarantine",
+          "source_spans_verified": true,
+          "reasons": [
+            "TABLE_FIGURE_EQUATION_PAGE_NOT_VISUALLY_VERIFIED",
+            "NUMERIC_ROW_LAYOUT_NOT_VERIFIED"
+          ]
+        },
+        {
+          "chunk_id": "48f76be26365f955:p8:25:2bf90850fa8a",
+          "text_sha256": "2bf90850fa8a2147464c40d8ed158fc8cbf75e57752f3475fbc23a06614f9523",
+          "pdf_page": 8,
+          "decision": "quarantine",
+          "source_spans_verified": true,
+          "reasons": [
+            "TABLE_FIGURE_EQUATION_PAGE_NOT_VISUALLY_VERIFIED",
+            "NUMERIC_ROW_LAYOUT_NOT_VERIFIED"
+          ]
+        },
+        {
+          "chunk_id": "48f76be26365f955:p8:26:278c507fbd70",
+          "text_sha256": "278c507fbd709471facedb7484267bbb9ccb992fc67862dbf1b9cbdf40c28a3a",
+          "pdf_page": 8,
+          "decision": "quarantine",
+          "source_spans_verified": true,
+          "reasons": [
+            "TABLE_FIGURE_EQUATION_PAGE_NOT_VISUALLY_VERIFIED",
+            "NUMERIC_ROW_LAYOUT_NOT_VERIFIED"
+          ]
+        },
+        {
+          "chunk_id": "48f76be26365f955:p9:27:2b63fdeb988f",
+          "text_sha256": "2b63fdeb988f4d84aa9fc01a2a51fbeebe8bb80d951ca684696592ff33975b55",
+          "pdf_page": 9,
+          "decision": "quarantine",
+          "source_spans_verified": true,
+          "reasons": [
+            "TABLE_FIGURE_EQUATION_PAGE_NOT_VISUALLY_VERIFIED",
+            "MATHEMATICAL_LAYOUT_NOT_VERIFIED",
+            "NUMERIC_ROW_LAYOUT_NOT_VERIFIED"
+          ]
+        },
+        {
+          "chunk_id": "48f76be26365f955:p9:28:a0db6f01ef35",
+          "text_sha256": "a0db6f01ef3534b69b20d0fc520777791697e1464ce3e9033a8a1710fa19d066",
+          "pdf_page": 9,
+          "decision": "quarantine",
+          "source_spans_verified": true,
+          "reasons": [
+            "TABLE_FIGURE_EQUATION_PAGE_NOT_VISUALLY_VERIFIED",
+            "MATHEMATICAL_LAYOUT_NOT_VERIFIED",
+            "NUMERIC_ROW_LAYOUT_NOT_VERIFIED"
+          ]
+        },
+        {
+          "chunk_id": "48f76be26365f955:p9:29:8858ec04952b",
+          "text_sha256": "8858ec04952b385379e1c59ca3e338540954b6a582a7c054e76cad6ee8633aff",
+          "pdf_page": 9,
+          "decision": "quarantine",
+          "source_spans_verified": true,
+          "reasons": [
+            "TABLE_FIGURE_EQUATION_PAGE_NOT_VISUALLY_VERIFIED",
+            "MATHEMATICAL_LAYOUT_NOT_VERIFIED",
+            "NUMERIC_ROW_LAYOUT_NOT_VERIFIED"
+          ]
+        },
+        {
+          "chunk_id": "48f76be26365f955:p9:30:4bc2ed904935",
+          "text_sha256": "4bc2ed904935b35f8e29eb66084ae95620f650c2674200d3c03370b0f909dceb",
+          "pdf_page": 9,
+          "decision": "quarantine",
+          "source_spans_verified": true,
+          "reasons": [
+            "TABLE_FIGURE_EQUATION_PAGE_NOT_VISUALLY_VERIFIED",
+            "MATHEMATICAL_LAYOUT_NOT_VERIFIED",
+            "NUMERIC_ROW_LAYOUT_NOT_VERIFIED"
+          ]
+        },
+        {
+          "chunk_id": "48f76be26365f955:p10:31:c67b24b7f4ce",
+          "text_sha256": "c67b24b7f4ced4bb7993e0c84831fefba5db0bff288cb79fd8581f2d696ea3ec",
+          "pdf_page": 10,
+          "decision": "quarantine",
+          "source_spans_verified": true,
+          "reasons": [
+            "TABLE_FIGURE_EQUATION_PAGE_NOT_VISUALLY_VERIFIED",
+            "MATHEMATICAL_LAYOUT_NOT_VERIFIED"
+          ]
+        },
+        {
+          "chunk_id": "48f76be26365f955:p10:32:4136f1d465ba",
+          "text_sha256": "4136f1d465bab444e192caf1b1890c8905a6fb59ae5c141f369847afba13a758",
+          "pdf_page": 10,
+          "decision": "quarantine",
+          "source_spans_verified": true,
+          "reasons": [
+            "TABLE_FIGURE_EQUATION_PAGE_NOT_VISUALLY_VERIFIED",
+            "MATHEMATICAL_LAYOUT_NOT_VERIFIED"
+          ]
+        },
+        {
+          "chunk_id": "48f76be26365f955:p11:33:623ea7e99298",
+          "text_sha256": "623ea7e99298282c78dc9cfabf012437785b1efb124227f94e01f42c9ef2b325",
+          "pdf_page": 11,
+          "decision": "quarantine",
+          "source_spans_verified": true,
+          "reasons": [
+            "MATHEMATICAL_LAYOUT_NOT_VERIFIED"
+          ]
+        },
+        {
+          "chunk_id": "48f76be26365f955:p11:34:8b36c31086d0",
+          "text_sha256": "8b36c31086d09afe505339a81a4fe13ebd7b11570d3a8e154795824eb28a8c1e",
+          "pdf_page": 11,
+          "decision": "quarantine",
+          "source_spans_verified": true,
+          "reasons": [
+            "MATHEMATICAL_LAYOUT_NOT_VERIFIED"
+          ]
+        },
+        {
+          "chunk_id": "48f76be26365f955:p11:35:52100bb239a4",
+          "text_sha256": "52100bb239a4e0799b43a0bcb429a840dc4f61abc4005b6cdb8cdfe89d3c7892",
+          "pdf_page": 11,
+          "decision": "quarantine",
+          "source_spans_verified": true,
+          "reasons": [
+            "MATHEMATICAL_LAYOUT_NOT_VERIFIED"
+          ]
+        },
+        {
+          "chunk_id": "48f76be26365f955:p11:36:b89ba4ff2ea1",
+          "text_sha256": "b89ba4ff2ea1c750333aae9eec928151e2525ab9dec5917cc1eb77b088f0248d",
+          "pdf_page": 11,
+          "decision": "quarantine",
+          "source_spans_verified": true,
+          "reasons": [
+            "MATHEMATICAL_LAYOUT_NOT_VERIFIED"
+          ]
+        },
+        {
+          "chunk_id": "48f76be26365f955:p11:37:48668d47cbd4",
+          "text_sha256": "48668d47cbd42425667095ea58f392ae5ee06fab1fc00e7a220644fef874a8fa",
+          "pdf_page": 11,
+          "decision": "quarantine",
+          "source_spans_verified": true,
+          "reasons": [
+            "MATHEMATICAL_LAYOUT_NOT_VERIFIED"
+          ]
+        },
+        {
+          "chunk_id": "48f76be26365f955:p11:38:a1fa398646a4",
+          "text_sha256": "a1fa398646a4fc61df95057e59fd656a97a466fd0612f2c35bbc28e949bb57f8",
+          "pdf_page": 11,
+          "decision": "quarantine",
+          "source_spans_verified": true,
+          "reasons": [
+            "MATHEMATICAL_LAYOUT_NOT_VERIFIED"
+          ]
+        },
+        {
+          "chunk_id": "48f76be26365f955:p12:39:a4668ca65448",
+          "text_sha256": "a4668ca654480e1546ddcc4947aa08320af2bc98c48b4d58d5ecf93025e84516",
+          "pdf_page": 12,
+          "decision": "include_narrative",
+          "source_spans_verified": true,
+          "reasons": []
+        },
+        {
+          "chunk_id": "48f76be26365f955:p12:40:ebe81cd26af5",
+          "text_sha256": "ebe81cd26af51b31b525d12ee7ca61cc4b6c40ed63d36bb2d47290b84f58e4b7",
+          "pdf_page": 12,
+          "decision": "include_narrative",
+          "source_spans_verified": true,
+          "reasons": []
+        },
+        {
+          "chunk_id": "48f76be26365f955:p12:41:37179078c08b",
+          "text_sha256": "37179078c08b6c82b089a919c6201abe26f30600f06436bc8a208c31b73f1153",
+          "pdf_page": 12,
+          "decision": "include_narrative",
+          "source_spans_verified": true,
+          "reasons": []
+        },
+        {
+          "chunk_id": "48f76be26365f955:p12:42:218862eebc1c",
+          "text_sha256": "218862eebc1c911bddb6ba2f664ebe43b6f97f75c87ebfc22147fdfc6e6d9e56",
+          "pdf_page": 12,
+          "decision": "include_narrative",
+          "source_spans_verified": true,
+          "reasons": []
+        },
+        {
+          "chunk_id": "48f76be26365f955:p12:43:19d2a3c05966",
+          "text_sha256": "19d2a3c05966a00b47b8bef9973f91a45dd44c8898dac2bead364d1a9439ddd2",
+          "pdf_page": 12,
+          "decision": "include_narrative",
+          "source_spans_verified": true,
+          "reasons": []
+        },
+        {
+          "chunk_id": "48f76be26365f955:p13:44:5f5d6ca791eb",
+          "text_sha256": "5f5d6ca791eb480e01518e5fb9cda9b5b2cd64013c119b2b5e8f8f7cc9692bd6",
+          "pdf_page": 13,
+          "decision": "quarantine",
+          "source_spans_verified": true,
+          "reasons": [
+            "TABLE_FIGURE_EQUATION_PAGE_NOT_VISUALLY_VERIFIED",
+            "MATHEMATICAL_LAYOUT_NOT_VERIFIED",
+            "NUMERIC_ROW_LAYOUT_NOT_VERIFIED"
+          ]
+        },
+        {
+          "chunk_id": "48f76be26365f955:p13:45:890f000841b2",
+          "text_sha256": "890f000841b2f5a34714e1ac48a3af6f6beb196d5502333d5e449b47e2a5979d",
+          "pdf_page": 13,
+          "decision": "quarantine",
+          "source_spans_verified": true,
+          "reasons": [
+            "TABLE_FIGURE_EQUATION_PAGE_NOT_VISUALLY_VERIFIED",
+            "MATHEMATICAL_LAYOUT_NOT_VERIFIED",
+            "NUMERIC_ROW_LAYOUT_NOT_VERIFIED"
+          ]
+        },
+        {
+          "chunk_id": "48f76be26365f955:p13:46:4b0a2bd706f6",
+          "text_sha256": "4b0a2bd706f6a3421b784a382c8e50a111320115569699cdf8fd237d2ea66c8d",
+          "pdf_page": 13,
+          "decision": "quarantine",
+          "source_spans_verified": true,
+          "reasons": [
+            "TABLE_FIGURE_EQUATION_PAGE_NOT_VISUALLY_VERIFIED",
+            "MATHEMATICAL_LAYOUT_NOT_VERIFIED",
+            "NUMERIC_ROW_LAYOUT_NOT_VERIFIED"
+          ]
+        },
+        {
+          "chunk_id": "48f76be26365f955:p14:47:f841cb6645c4",
+          "text_sha256": "f841cb6645c46d298345ef35f5ac6b6ccd4db9803825171f41f55878c84f68b6",
+          "pdf_page": 14,
+          "decision": "quarantine",
+          "source_spans_verified": true,
+          "reasons": [
+            "TABLE_FIGURE_EQUATION_PAGE_NOT_VISUALLY_VERIFIED",
+            "NUMERIC_ROW_LAYOUT_NOT_VERIFIED"
+          ]
+        },
+        {
+          "chunk_id": "48f76be26365f955:p14:48:c4af528fac7c",
+          "text_sha256": "c4af528fac7c4499319d9ade86675b673c20d05fac3d40615292857f46956008",
+          "pdf_page": 14,
+          "decision": "quarantine",
+          "source_spans_verified": true,
+          "reasons": [
+            "TABLE_FIGURE_EQUATION_PAGE_NOT_VISUALLY_VERIFIED",
+            "NUMERIC_ROW_LAYOUT_NOT_VERIFIED"
+          ]
+        },
+        {
+          "chunk_id": "48f76be26365f955:p14:49:9d3ca59682bf",
+          "text_sha256": "9d3ca59682bfabfa20bf92ef52a212bf080171271b6e515687f7392445c6ac0a",
+          "pdf_page": 14,
+          "decision": "quarantine",
+          "source_spans_verified": true,
+          "reasons": [
+            "TABLE_FIGURE_EQUATION_PAGE_NOT_VISUALLY_VERIFIED",
+            "NUMERIC_ROW_LAYOUT_NOT_VERIFIED"
+          ]
+        },
+        {
+          "chunk_id": "48f76be26365f955:p15:50:6d2372cf1e1e",
+          "text_sha256": "6d2372cf1e1ef54af42a4e257050dcb5cbc19442c2fb08d6ba7fcafd31e1c7aa",
+          "pdf_page": 15,
+          "decision": "quarantine",
+          "source_spans_verified": true,
+          "reasons": [
+            "TABLE_FIGURE_EQUATION_PAGE_NOT_VISUALLY_VERIFIED",
+            "NUMERIC_ROW_LAYOUT_NOT_VERIFIED"
+          ]
+        },
+        {
+          "chunk_id": "48f76be26365f955:p15:51:bcac02bc09f4",
+          "text_sha256": "bcac02bc09f4d8bea05896b6b882805f2215415b4c02187a87d50a0a8aa9aad9",
+          "pdf_page": 15,
+          "decision": "quarantine",
+          "source_spans_verified": true,
+          "reasons": [
+            "TABLE_FIGURE_EQUATION_PAGE_NOT_VISUALLY_VERIFIED",
+            "NUMERIC_ROW_LAYOUT_NOT_VERIFIED"
+          ]
+        },
+        {
+          "chunk_id": "48f76be26365f955:p16:52:dd2b60bad644",
+          "text_sha256": "dd2b60bad6447253649bb93c8d46ec486307231950f232cd196dd4f7bb90c228",
+          "pdf_page": 16,
+          "decision": "quarantine",
+          "source_spans_verified": true,
+          "reasons": [
+            "TABLE_FIGURE_EQUATION_PAGE_NOT_VISUALLY_VERIFIED",
+            "NUMERIC_ROW_LAYOUT_NOT_VERIFIED"
+          ]
+        },
+        {
+          "chunk_id": "48f76be26365f955:p16:53:2a0fae8f903f",
+          "text_sha256": "2a0fae8f903ff43d338115c6fcd58962dcd55add40bcaeb0e7c32c0199bf5675",
+          "pdf_page": 16,
+          "decision": "quarantine",
+          "source_spans_verified": true,
+          "reasons": [
+            "TABLE_FIGURE_EQUATION_PAGE_NOT_VISUALLY_VERIFIED",
+            "NUMERIC_ROW_LAYOUT_NOT_VERIFIED"
+          ]
+        },
+        {
+          "chunk_id": "48f76be26365f955:p16:54:5de04595c663",
+          "text_sha256": "5de04595c6638bb465932de2791c13ba856684ce7a6256482ebf95e91db880f4",
+          "pdf_page": 16,
+          "decision": "quarantine",
+          "source_spans_verified": true,
+          "reasons": [
+            "TABLE_FIGURE_EQUATION_PAGE_NOT_VISUALLY_VERIFIED",
+            "NUMERIC_ROW_LAYOUT_NOT_VERIFIED"
+          ]
+        },
+        {
+          "chunk_id": "48f76be26365f955:p17:55:086deb6c818a",
+          "text_sha256": "086deb6c818ac33f3eaec896d7d37a90d125df2b21fe8ee00193ef4c98cd48af",
+          "pdf_page": 17,
+          "decision": "quarantine",
+          "source_spans_verified": true,
+          "reasons": [
+            "TABLE_FIGURE_EQUATION_PAGE_NOT_VISUALLY_VERIFIED",
+            "NUMERIC_ROW_LAYOUT_NOT_VERIFIED"
+          ]
+        },
+        {
+          "chunk_id": "48f76be26365f955:p17:56:acdf51179391",
+          "text_sha256": "acdf511793914bae3af93e6f95f92a1b9ac98551cda1e0b5a585b7792a859641",
+          "pdf_page": 17,
+          "decision": "quarantine",
+          "source_spans_verified": true,
+          "reasons": [
+            "TABLE_FIGURE_EQUATION_PAGE_NOT_VISUALLY_VERIFIED",
+            "NUMERIC_ROW_LAYOUT_NOT_VERIFIED"
+          ]
+        },
+        {
+          "chunk_id": "48f76be26365f955:p18:57:b6a37d8fd811",
+          "text_sha256": "b6a37d8fd81196087cf9b37bb23c963d5678bffadfac7a5e4d3871c5b667c173",
+          "pdf_page": 18,
+          "decision": "quarantine",
+          "source_spans_verified": true,
+          "reasons": [
+            "TABLE_FIGURE_EQUATION_PAGE_NOT_VISUALLY_VERIFIED",
+            "NUMERIC_ROW_LAYOUT_NOT_VERIFIED"
+          ]
+        },
+        {
+          "chunk_id": "48f76be26365f955:p18:58:54a431ebf3ad",
+          "text_sha256": "54a431ebf3ad866d04ebc7ba414780f9d81195de4dca70393efce8e4318d06fc",
+          "pdf_page": 18,
+          "decision": "quarantine",
+          "source_spans_verified": true,
+          "reasons": [
+            "TABLE_FIGURE_EQUATION_PAGE_NOT_VISUALLY_VERIFIED",
+            "NUMERIC_ROW_LAYOUT_NOT_VERIFIED"
+          ]
+        },
+        {
+          "chunk_id": "48f76be26365f955:p19:59:10714cd91687",
+          "text_sha256": "10714cd91687ddc79dfef637b4b9a9c82e6ecbf877ba16dff37a1a49ff9e9da0",
+          "pdf_page": 19,
+          "decision": "quarantine",
+          "source_spans_verified": true,
+          "reasons": [
+            "TABLE_FIGURE_EQUATION_PAGE_NOT_VISUALLY_VERIFIED",
+            "NUMERIC_ROW_LAYOUT_NOT_VERIFIED"
+          ]
+        },
+        {
+          "chunk_id": "48f76be26365f955:p19:60:de6db6b3c9ff",
+          "text_sha256": "de6db6b3c9ff7771f69bf1898702bb95bb80cec5aacf54cd8f17f8d3a9cc5b48",
+          "pdf_page": 19,
+          "decision": "quarantine",
+          "source_spans_verified": true,
+          "reasons": [
+            "TABLE_FIGURE_EQUATION_PAGE_NOT_VISUALLY_VERIFIED",
+            "NUMERIC_ROW_LAYOUT_NOT_VERIFIED"
+          ]
+        },
+        {
+          "chunk_id": "48f76be26365f955:p20:61:d78cba6e99d5",
+          "text_sha256": "d78cba6e99d5206ddd427752eb7a10109fe1004d972b43be848ff92cf8467375",
+          "pdf_page": 20,
+          "decision": "quarantine",
+          "source_spans_verified": true,
+          "reasons": [
+            "TABLE_FIGURE_EQUATION_PAGE_NOT_VISUALLY_VERIFIED",
+            "NUMERIC_ROW_LAYOUT_NOT_VERIFIED"
+          ]
+        },
+        {
+          "chunk_id": "48f76be26365f955:p20:62:32412e7737cc",
+          "text_sha256": "32412e7737cccc65374a2c23e2e7ac845cbe828f0f00270c50c58ddbf76bcfcc",
+          "pdf_page": 20,
+          "decision": "quarantine",
+          "source_spans_verified": true,
+          "reasons": [
+            "TABLE_FIGURE_EQUATION_PAGE_NOT_VISUALLY_VERIFIED",
+            "NUMERIC_ROW_LAYOUT_NOT_VERIFIED"
+          ]
+        },
+        {
+          "chunk_id": "48f76be26365f955:p20:63:193065f3f1e1",
+          "text_sha256": "193065f3f1e186e521f32f8197cb464371d40dfdfa8e771e9c37d0bb6e850987",
+          "pdf_page": 20,
+          "decision": "quarantine",
+          "source_spans_verified": true,
+          "reasons": [
+            "TABLE_FIGURE_EQUATION_PAGE_NOT_VISUALLY_VERIFIED",
+            "NUMERIC_ROW_LAYOUT_NOT_VERIFIED"
+          ]
+        },
+        {
+          "chunk_id": "48f76be26365f955:p21:64:d3f1ee77b513",
+          "text_sha256": "d3f1ee77b5134bbf3b71929c136f4ca1616c779691bcb470ee681a9d0cf53dff",
+          "pdf_page": 21,
+          "decision": "quarantine",
+          "source_spans_verified": true,
+          "reasons": [
+            "TABLE_FIGURE_EQUATION_PAGE_NOT_VISUALLY_VERIFIED",
+            "NUMERIC_ROW_LAYOUT_NOT_VERIFIED"
+          ]
+        },
+        {
+          "chunk_id": "48f76be26365f955:p21:65:c5f9304126b7",
+          "text_sha256": "c5f9304126b788a74c0c93f45d28caea09362fd32f4527a4a32269a2f9c998e9",
+          "pdf_page": 21,
+          "decision": "quarantine",
+          "source_spans_verified": true,
+          "reasons": [
+            "TABLE_FIGURE_EQUATION_PAGE_NOT_VISUALLY_VERIFIED",
+            "NUMERIC_ROW_LAYOUT_NOT_VERIFIED"
+          ]
+        },
+        {
+          "chunk_id": "48f76be26365f955:p22:66:ff7854321eeb",
+          "text_sha256": "ff7854321eebf8a44a1794a2fcdf2fc170f44c3c32e6a690cd5f73c6fab0953e",
+          "pdf_page": 22,
+          "decision": "quarantine",
+          "source_spans_verified": true,
+          "reasons": [
+            "TABLE_FIGURE_EQUATION_PAGE_NOT_VISUALLY_VERIFIED",
+            "NUMERIC_ROW_LAYOUT_NOT_VERIFIED"
+          ]
+        },
+        {
+          "chunk_id": "48f76be26365f955:p22:67:b0641a9b3ef6",
+          "text_sha256": "b0641a9b3ef60d6e57f5503b29b10857d289814b6f4ddd6c127a8aef0eb8d534",
+          "pdf_page": 22,
+          "decision": "quarantine",
+          "source_spans_verified": true,
+          "reasons": [
+            "TABLE_FIGURE_EQUATION_PAGE_NOT_VISUALLY_VERIFIED",
+            "NUMERIC_ROW_LAYOUT_NOT_VERIFIED"
+          ]
+        },
+        {
+          "chunk_id": "48f76be26365f955:p22:68:cc3bf4896f3e",
+          "text_sha256": "cc3bf4896f3ec27fccb5b0f7c501e62242ef1300df47d16f52e7b103549970cf",
+          "pdf_page": 22,
+          "decision": "quarantine",
+          "source_spans_verified": true,
+          "reasons": [
+            "TABLE_FIGURE_EQUATION_PAGE_NOT_VISUALLY_VERIFIED",
+            "NUMERIC_ROW_LAYOUT_NOT_VERIFIED"
+          ]
+        },
+        {
+          "chunk_id": "48f76be26365f955:p22:69:cda63481c4fb",
+          "text_sha256": "cda63481c4fb10425cdca7f05830d1fe8c6873c63c4da2459a71bec309c69bad",
+          "pdf_page": 22,
+          "decision": "quarantine",
+          "source_spans_verified": true,
+          "reasons": [
+            "TABLE_FIGURE_EQUATION_PAGE_NOT_VISUALLY_VERIFIED",
+            "NUMERIC_ROW_LAYOUT_NOT_VERIFIED"
+          ]
+        },
+        {
+          "chunk_id": "48f76be26365f955:p23:70:c7a1767b533c",
+          "text_sha256": "c7a1767b533c8316f2ea585162b1614144ba2cde39d027e9c1297ad9fcdc8c36",
+          "pdf_page": 23,
+          "decision": "include_narrative",
+          "source_spans_verified": true,
+          "reasons": []
+        },
+        {
+          "chunk_id": "48f76be26365f955:p23:71:186f82469d8d",
+          "text_sha256": "186f82469d8d7e918951db447550e11c9a6e82e5a27a1f988c603a86555f83e9",
+          "pdf_page": 23,
+          "decision": "include_narrative",
+          "source_spans_verified": true,
+          "reasons": []
+        }
+      ]
+    },
+    {
+      "doi": "10.3390/app10175933",
+      "source_sha256": "42cf6bab313d034db4923d42f192642b7cf36626c688d8f72a2faf24a909f677",
+      "slug": "paper_338562abf52fae5cdca5",
+      "verification_file": "338562abf52fae5cdca56b54ac2293b4123788731a58c354100076a3d81251b8.json",
+      "verification_sha256": "bbbeba0a29a89a00d066fa0dad1de94ebe7a7212e1bb6c5afa3a9eeb145fd237",
+      "chunks": [
+        {
+          "chunk_id": "42cf6bab313d034d:p1:1:92264797de9e",
+          "text_sha256": "92264797de9e9c3a7181a20fc0026145d424592cca7938308532e1a752c7e87d",
+          "pdf_page": 1,
+          "decision": "include_narrative",
+          "source_spans_verified": true,
+          "reasons": []
+        },
+        {
+          "chunk_id": "42cf6bab313d034d:p1:2:f81a95d8a449",
+          "text_sha256": "f81a95d8a44945d99c5561c5a545e37d1f8db4e71854b644dad7263f5fffcbb9",
+          "pdf_page": 1,
+          "decision": "include_narrative",
+          "source_spans_verified": true,
+          "reasons": []
+        },
+        {
+          "chunk_id": "42cf6bab313d034d:p1:3:28ab26f14024",
+          "text_sha256": "28ab26f140243f7469f7fbef6e18e5c9460f0344787b5ed0944a153eae42f25c",
+          "pdf_page": 1,
+          "decision": "include_narrative",
+          "source_spans_verified": true,
+          "reasons": []
+        },
+        {
+          "chunk_id": "42cf6bab313d034d:p2:4:d1d826b5bbf0",
+          "text_sha256": "d1d826b5bbf064b6f103c3e8a1ffeda31c95ed456468bbf21fd5cf3d8c1fb8ac",
+          "pdf_page": 2,
+          "decision": "quarantine",
+          "source_spans_verified": true,
+          "reasons": [
+            "TABLE_FIGURE_EQUATION_PAGE_NOT_VISUALLY_VERIFIED"
+          ]
+        },
+        {
+          "chunk_id": "42cf6bab313d034d:p2:5:517d51962a2b",
+          "text_sha256": "517d51962a2b792724265f6222842ef0e2651e7c15529b8545dc6ce526612e1f",
+          "pdf_page": 2,
+          "decision": "quarantine",
+          "source_spans_verified": true,
+          "reasons": [
+            "TABLE_FIGURE_EQUATION_PAGE_NOT_VISUALLY_VERIFIED"
+          ]
+        },
+        {
+          "chunk_id": "42cf6bab313d034d:p2:6:a7a523ea0b67",
+          "text_sha256": "a7a523ea0b672788779bae84a314dac538d72f023add19346239126afc3ecfc9",
+          "pdf_page": 2,
+          "decision": "quarantine",
+          "source_spans_verified": true,
+          "reasons": [
+            "TABLE_FIGURE_EQUATION_PAGE_NOT_VISUALLY_VERIFIED"
+          ]
+        },
+        {
+          "chunk_id": "42cf6bab313d034d:p2:7:c84ceec9cc20",
+          "text_sha256": "c84ceec9cc2053c23e258a30c86b973070bcee14c2db25de6c8beb500359ecd4",
+          "pdf_page": 2,
+          "decision": "quarantine",
+          "source_spans_verified": true,
+          "reasons": [
+            "TABLE_FIGURE_EQUATION_PAGE_NOT_VISUALLY_VERIFIED"
+          ]
+        },
+        {
+          "chunk_id": "42cf6bab313d034d:p3:8:91cd4e200bc3",
+          "text_sha256": "91cd4e200bc34d830607bc58fb7ca8e53719da4cfef05f2937316636e39439a3",
+          "pdf_page": 3,
+          "decision": "quarantine",
+          "source_spans_verified": true,
+          "reasons": [
+            "TABLE_FIGURE_EQUATION_PAGE_NOT_VISUALLY_VERIFIED"
+          ]
+        },
+        {
+          "chunk_id": "42cf6bab313d034d:p3:9:31104a587917",
+          "text_sha256": "31104a5879179ba5acc63c73ef1e7c3b21d0be3a2caaa3d68307e5a556f67e03",
+          "pdf_page": 3,
+          "decision": "quarantine",
+          "source_spans_verified": true,
+          "reasons": [
+            "TABLE_FIGURE_EQUATION_PAGE_NOT_VISUALLY_VERIFIED"
+          ]
+        },
+        {
+          "chunk_id": "42cf6bab313d034d:p4:10:eadb19fdd9db",
+          "text_sha256": "eadb19fdd9db46f1b07604cdd46a9e4226b51459b7b02ef122967e2404bcbc4d",
+          "pdf_page": 4,
+          "decision": "quarantine",
+          "source_spans_verified": true,
+          "reasons": [
+            "TABLE_FIGURE_EQUATION_PAGE_NOT_VISUALLY_VERIFIED"
+          ]
+        },
+        {
+          "chunk_id": "42cf6bab313d034d:p4:11:089d8b0204a7",
+          "text_sha256": "089d8b0204a7edf9750d691567a91d1a1821a4390222952b43cdb8da71ba8712",
+          "pdf_page": 4,
+          "decision": "quarantine",
+          "source_spans_verified": true,
+          "reasons": [
+            "TABLE_FIGURE_EQUATION_PAGE_NOT_VISUALLY_VERIFIED"
+          ]
+        },
+        {
+          "chunk_id": "42cf6bab313d034d:p4:12:d0f7111cc9a5",
+          "text_sha256": "d0f7111cc9a5a73cb6ded670ef13d0e0bfaaf59c89463d76ad3d9a7c94d35c89",
+          "pdf_page": 4,
+          "decision": "quarantine",
+          "source_spans_verified": true,
+          "reasons": [
+            "TABLE_FIGURE_EQUATION_PAGE_NOT_VISUALLY_VERIFIED"
+          ]
+        },
+        {
+          "chunk_id": "42cf6bab313d034d:p5:13:13906c9b18f0",
+          "text_sha256": "13906c9b18f0fe514c98f6e39d227ee5ea18b9d5df1584893c69c92943a8c13c",
+          "pdf_page": 5,
+          "decision": "quarantine",
+          "source_spans_verified": true,
+          "reasons": [
+            "TABLE_FIGURE_EQUATION_PAGE_NOT_VISUALLY_VERIFIED",
+            "MATHEMATICAL_LAYOUT_NOT_VERIFIED",
+            "NUMERIC_ROW_LAYOUT_NOT_VERIFIED"
+          ]
+        },
+        {
+          "chunk_id": "42cf6bab313d034d:p5:14:51b03a788e73",
+          "text_sha256": "51b03a788e73937ba2d5510f94293e49aeb47c9e7999b4f8abb64bdd0c6625fe",
+          "pdf_page": 5,
+          "decision": "quarantine",
+          "source_spans_verified": true,
+          "reasons": [
+            "TABLE_FIGURE_EQUATION_PAGE_NOT_VISUALLY_VERIFIED",
+            "MATHEMATICAL_LAYOUT_NOT_VERIFIED",
+            "NUMERIC_ROW_LAYOUT_NOT_VERIFIED"
+          ]
+        },
+        {
+          "chunk_id": "42cf6bab313d034d:p5:15:2206d671a5bc",
+          "text_sha256": "2206d671a5bca50069e13d84022af3011140515052cf54077da2b24f7159e651",
+          "pdf_page": 5,
+          "decision": "quarantine",
+          "source_spans_verified": true,
+          "reasons": [
+            "TABLE_FIGURE_EQUATION_PAGE_NOT_VISUALLY_VERIFIED",
+            "MATHEMATICAL_LAYOUT_NOT_VERIFIED",
+            "NUMERIC_ROW_LAYOUT_NOT_VERIFIED"
+          ]
+        },
+        {
+          "chunk_id": "42cf6bab313d034d:p6:16:8e51ca6e27bc",
+          "text_sha256": "8e51ca6e27bcb8711aa85731b608314e6d31ffb612c9cea710399e382f2f8e4b",
+          "pdf_page": 6,
+          "decision": "quarantine",
+          "source_spans_verified": true,
+          "reasons": [
+            "TABLE_FIGURE_EQUATION_PAGE_NOT_VISUALLY_VERIFIED",
+            "MATHEMATICAL_LAYOUT_NOT_VERIFIED",
+            "NUMERIC_ROW_LAYOUT_NOT_VERIFIED"
+          ]
+        },
+        {
+          "chunk_id": "42cf6bab313d034d:p6:17:6481fd4c195d",
+          "text_sha256": "6481fd4c195d4ec5f85f6efd4072acbed5e63b06a4c6975f543b27cc30c8afd0",
+          "pdf_page": 6,
+          "decision": "quarantine",
+          "source_spans_verified": true,
+          "reasons": [
+            "TABLE_FIGURE_EQUATION_PAGE_NOT_VISUALLY_VERIFIED",
+            "MATHEMATICAL_LAYOUT_NOT_VERIFIED",
+            "NUMERIC_ROW_LAYOUT_NOT_VERIFIED"
+          ]
+        },
+        {
+          "chunk_id": "42cf6bab313d034d:p6:18:c6983b2d8fa6",
+          "text_sha256": "c6983b2d8fa608ff8e99088a21df339446d0f493bdb3b5ad0621016abb4e088d",
+          "pdf_page": 6,
+          "decision": "quarantine",
+          "source_spans_verified": true,
+          "reasons": [
+            "TABLE_FIGURE_EQUATION_PAGE_NOT_VISUALLY_VERIFIED",
+            "MATHEMATICAL_LAYOUT_NOT_VERIFIED",
+            "NUMERIC_ROW_LAYOUT_NOT_VERIFIED"
+          ]
+        },
+        {
+          "chunk_id": "42cf6bab313d034d:p6:19:f9ba5788e27c",
+          "text_sha256": "f9ba5788e27c37e670e318c700daae1e1d3eb66cd23e7a680b7dc15adea15512",
+          "pdf_page": 6,
+          "decision": "quarantine",
+          "source_spans_verified": true,
+          "reasons": [
+            "TABLE_FIGURE_EQUATION_PAGE_NOT_VISUALLY_VERIFIED",
+            "MATHEMATICAL_LAYOUT_NOT_VERIFIED",
+            "NUMERIC_ROW_LAYOUT_NOT_VERIFIED"
+          ]
+        },
+        {
+          "chunk_id": "42cf6bab313d034d:p6:20:e8f1604bf515",
+          "text_sha256": "e8f1604bf51559c16d4f06d1a2a6c8dabfc7bc96903b51832f732c85672fba0d",
+          "pdf_page": 6,
+          "decision": "quarantine",
+          "source_spans_verified": true,
+          "reasons": [
+            "TABLE_FIGURE_EQUATION_PAGE_NOT_VISUALLY_VERIFIED",
+            "MATHEMATICAL_LAYOUT_NOT_VERIFIED",
+            "NUMERIC_ROW_LAYOUT_NOT_VERIFIED"
+          ]
+        },
+        {
+          "chunk_id": "42cf6bab313d034d:p6:21:78ad3482221c",
+          "text_sha256": "78ad3482221cc473537478adf14b3a247ecf1c587b18c09a89676fafa217a690",
+          "pdf_page": 6,
+          "decision": "quarantine",
+          "source_spans_verified": true,
+          "reasons": [
+            "TABLE_FIGURE_EQUATION_PAGE_NOT_VISUALLY_VERIFIED",
+            "MATHEMATICAL_LAYOUT_NOT_VERIFIED",
+            "NUMERIC_ROW_LAYOUT_NOT_VERIFIED"
+          ]
+        },
+        {
+          "chunk_id": "42cf6bab313d034d:p7:22:a560649d77c9",
+          "text_sha256": "a560649d77c9f1799f634a09ebb4d40525093ae48724ec45713fe82ee4214742",
+          "pdf_page": 7,
+          "decision": "quarantine",
+          "source_spans_verified": true,
+          "reasons": [
+            "TABLE_FIGURE_EQUATION_PAGE_NOT_VISUALLY_VERIFIED",
+            "NUMERIC_ROW_LAYOUT_NOT_VERIFIED"
+          ]
+        },
+        {
+          "chunk_id": "42cf6bab313d034d:p7:23:0167f91ffe7c",
+          "text_sha256": "0167f91ffe7c9fad056d47c9c2df76c0d2f7656af350ebb18468d64d3d240c82",
+          "pdf_page": 7,
+          "decision": "quarantine",
+          "source_spans_verified": true,
+          "reasons": [
+            "TABLE_FIGURE_EQUATION_PAGE_NOT_VISUALLY_VERIFIED",
+            "NUMERIC_ROW_LAYOUT_NOT_VERIFIED"
+          ]
+        },
+        {
+          "chunk_id": "42cf6bab313d034d:p7:24:b10e1017fd90",
+          "text_sha256": "b10e1017fd9063ebab4a2f96b70c210ffc1f2d3976568ac5f9b60ffec73d9629",
+          "pdf_page": 7,
+          "decision": "quarantine",
+          "source_spans_verified": true,
+          "reasons": [
+            "TABLE_FIGURE_EQUATION_PAGE_NOT_VISUALLY_VERIFIED",
+            "NUMERIC_ROW_LAYOUT_NOT_VERIFIED"
+          ]
+        },
+        {
+          "chunk_id": "42cf6bab313d034d:p7:25:4cf092531dda",
+          "text_sha256": "4cf092531dda43355d4a70412895c72d3f147790ed7e4a234d8df30f0d6a4c38",
+          "pdf_page": 7,
+          "decision": "quarantine",
+          "source_spans_verified": true,
+          "reasons": [
+            "TABLE_FIGURE_EQUATION_PAGE_NOT_VISUALLY_VERIFIED",
+            "NUMERIC_ROW_LAYOUT_NOT_VERIFIED"
+          ]
+        },
+        {
+          "chunk_id": "42cf6bab313d034d:p7:26:0c876c557610",
+          "text_sha256": "0c876c5576106084b244a56c25eecee42deaa0a77ac90d556a8a4c61bde4369d",
+          "pdf_page": 7,
+          "decision": "quarantine",
+          "source_spans_verified": true,
+          "reasons": [
+            "TABLE_FIGURE_EQUATION_PAGE_NOT_VISUALLY_VERIFIED",
+            "NUMERIC_ROW_LAYOUT_NOT_VERIFIED"
+          ]
+        },
+        {
+          "chunk_id": "42cf6bab313d034d:p7:27:281839311f95",
+          "text_sha256": "281839311f955f23c8af0a28dd5d41532ba29870463a8adaed3b055336cffec9",
+          "pdf_page": 7,
+          "decision": "quarantine",
+          "source_spans_verified": true,
+          "reasons": [
+            "TABLE_FIGURE_EQUATION_PAGE_NOT_VISUALLY_VERIFIED",
+            "NUMERIC_ROW_LAYOUT_NOT_VERIFIED"
+          ]
+        },
+        {
+          "chunk_id": "42cf6bab313d034d:p7:28:345ee3f59687",
+          "text_sha256": "345ee3f596876284fe31fd6954656844478e7f201101db800a12b1315266f60c",
+          "pdf_page": 7,
+          "decision": "quarantine",
+          "source_spans_verified": true,
+          "reasons": [
+            "TABLE_FIGURE_EQUATION_PAGE_NOT_VISUALLY_VERIFIED",
+            "NUMERIC_ROW_LAYOUT_NOT_VERIFIED"
+          ]
+        },
+        {
+          "chunk_id": "42cf6bab313d034d:p8:29:c720f8c59995",
+          "text_sha256": "c720f8c59995f791c90f54d99b0b8f03479f88247c2bb6d54e9e0dcb58b846c4",
+          "pdf_page": 8,
+          "decision": "quarantine",
+          "source_spans_verified": true,
+          "reasons": [
+            "MATHEMATICAL_LAYOUT_NOT_VERIFIED"
+          ]
+        },
+        {
+          "chunk_id": "42cf6bab313d034d:p8:30:04057f9f22a7",
+          "text_sha256": "04057f9f22a7d70a21d8c6534b132a80c93f355d34862b4e4b154807f4be0160",
+          "pdf_page": 8,
+          "decision": "quarantine",
+          "source_spans_verified": true,
+          "reasons": [
+            "MATHEMATICAL_LAYOUT_NOT_VERIFIED"
+          ]
+        },
+        {
+          "chunk_id": "42cf6bab313d034d:p8:31:93da68e807c3",
+          "text_sha256": "93da68e807c30a496171e3cfcc66fedb15df650753a3c270d195f9ace18635d8",
+          "pdf_page": 8,
+          "decision": "quarantine",
+          "source_spans_verified": true,
+          "reasons": [
+            "MATHEMATICAL_LAYOUT_NOT_VERIFIED"
+          ]
+        },
+        {
+          "chunk_id": "42cf6bab313d034d:p8:32:c5980a948787",
+          "text_sha256": "c5980a948787446e7e1d2b24a45c07a867d09e19a641d02f52d42ef21a10305c",
+          "pdf_page": 8,
+          "decision": "quarantine",
+          "source_spans_verified": true,
+          "reasons": [
+            "MATHEMATICAL_LAYOUT_NOT_VERIFIED"
+          ]
+        },
+        {
+          "chunk_id": "42cf6bab313d034d:p9:33:7cf32d561170",
+          "text_sha256": "7cf32d5611703e8f38b62c43bfa8882a4afe2230ee1a9d285695cf883e0b6ce0",
+          "pdf_page": 9,
+          "decision": "quarantine",
+          "source_spans_verified": true,
+          "reasons": [
+            "TABLE_FIGURE_EQUATION_PAGE_NOT_VISUALLY_VERIFIED",
+            "MATHEMATICAL_LAYOUT_NOT_VERIFIED"
+          ]
+        },
+        {
+          "chunk_id": "42cf6bab313d034d:p9:34:fb8fa0f553d2",
+          "text_sha256": "fb8fa0f553d2f833a541ac52301985eacba2ef6725ff71386466ceb79f2183cf",
+          "pdf_page": 9,
+          "decision": "quarantine",
+          "source_spans_verified": true,
+          "reasons": [
+            "TABLE_FIGURE_EQUATION_PAGE_NOT_VISUALLY_VERIFIED",
+            "MATHEMATICAL_LAYOUT_NOT_VERIFIED"
+          ]
+        },
+        {
+          "chunk_id": "42cf6bab313d034d:p9:35:d3ff5b80c115",
+          "text_sha256": "d3ff5b80c11583caef56a674828ac46b92ec63c0308c367097a326026a3eb225",
+          "pdf_page": 9,
+          "decision": "quarantine",
+          "source_spans_verified": true,
+          "reasons": [
+            "TABLE_FIGURE_EQUATION_PAGE_NOT_VISUALLY_VERIFIED",
+            "MATHEMATICAL_LAYOUT_NOT_VERIFIED"
+          ]
+        },
+        {
+          "chunk_id": "42cf6bab313d034d:p10:36:185d0e4d7274",
+          "text_sha256": "185d0e4d7274d83ff4748ce0e38fc14072060218f9c95480e29672daab9920c9",
+          "pdf_page": 10,
+          "decision": "quarantine",
+          "source_spans_verified": true,
+          "reasons": [
+            "TABLE_FIGURE_EQUATION_PAGE_NOT_VISUALLY_VERIFIED",
+            "MATHEMATICAL_LAYOUT_NOT_VERIFIED"
+          ]
+        },
+        {
+          "chunk_id": "42cf6bab313d034d:p10:37:ef4accd1d211",
+          "text_sha256": "ef4accd1d21178e0a784886758e3b43630c59b316d2e09e4c45201f092195784",
+          "pdf_page": 10,
+          "decision": "quarantine",
+          "source_spans_verified": true,
+          "reasons": [
+            "TABLE_FIGURE_EQUATION_PAGE_NOT_VISUALLY_VERIFIED",
+            "MATHEMATICAL_LAYOUT_NOT_VERIFIED"
+          ]
+        },
+        {
+          "chunk_id": "42cf6bab313d034d:p10:38:da6fd29a452f",
+          "text_sha256": "da6fd29a452f98b137a23a187ffd1d0e7ec302092cbf8d9329dd0a3a117440c0",
+          "pdf_page": 10,
+          "decision": "quarantine",
+          "source_spans_verified": true,
+          "reasons": [
+            "TABLE_FIGURE_EQUATION_PAGE_NOT_VISUALLY_VERIFIED",
+            "MATHEMATICAL_LAYOUT_NOT_VERIFIED"
+          ]
+        },
+        {
+          "chunk_id": "42cf6bab313d034d:p10:39:f6e5630841b6",
+          "text_sha256": "f6e5630841b669bea15c56df4be33921a2df1f6e40ce70a08b32e9d44a834cdb",
+          "pdf_page": 10,
+          "decision": "quarantine",
+          "source_spans_verified": true,
+          "reasons": [
+            "TABLE_FIGURE_EQUATION_PAGE_NOT_VISUALLY_VERIFIED",
+            "MATHEMATICAL_LAYOUT_NOT_VERIFIED"
+          ]
+        },
+        {
+          "chunk_id": "42cf6bab313d034d:p11:40:aaf1f85ce4b6",
+          "text_sha256": "aaf1f85ce4b62440b78a3061576b966579b09211c01f06a2f4c97003fd37288a",
+          "pdf_page": 11,
+          "decision": "quarantine",
+          "source_spans_verified": true,
+          "reasons": [
+            "TABLE_FIGURE_EQUATION_PAGE_NOT_VISUALLY_VERIFIED",
+            "MATHEMATICAL_LAYOUT_NOT_VERIFIED",
+            "NUMERIC_ROW_LAYOUT_NOT_VERIFIED"
+          ]
+        },
+        {
+          "chunk_id": "42cf6bab313d034d:p11:41:20c1658d2b90",
+          "text_sha256": "20c1658d2b90ab576359788a1e1bbb097b967762b8cb322b5d47b6096f82417e",
+          "pdf_page": 11,
+          "decision": "quarantine",
+          "source_spans_verified": true,
+          "reasons": [
+            "TABLE_FIGURE_EQUATION_PAGE_NOT_VISUALLY_VERIFIED",
+            "MATHEMATICAL_LAYOUT_NOT_VERIFIED",
+            "NUMERIC_ROW_LAYOUT_NOT_VERIFIED"
+          ]
+        },
+        {
+          "chunk_id": "42cf6bab313d034d:p11:42:0656bfd0e26f",
+          "text_sha256": "0656bfd0e26f311903044acf54726c26e2d80d98205b2a7ce106570ae70c6d49",
+          "pdf_page": 11,
+          "decision": "quarantine",
+          "source_spans_verified": true,
+          "reasons": [
+            "TABLE_FIGURE_EQUATION_PAGE_NOT_VISUALLY_VERIFIED",
+            "MATHEMATICAL_LAYOUT_NOT_VERIFIED",
+            "NUMERIC_ROW_LAYOUT_NOT_VERIFIED"
+          ]
+        },
+        {
+          "chunk_id": "42cf6bab313d034d:p12:43:5e66364efa36",
+          "text_sha256": "5e66364efa365d9459f6fffa83212955e57e4a5981c1d56fbdf4267d6e9fa65a",
+          "pdf_page": 12,
+          "decision": "quarantine",
+          "source_spans_verified": true,
+          "reasons": [
+            "TABLE_FIGURE_EQUATION_PAGE_NOT_VISUALLY_VERIFIED",
+            "NUMERIC_ROW_LAYOUT_NOT_VERIFIED"
+          ]
+        },
+        {
+          "chunk_id": "42cf6bab313d034d:p12:44:4205ed43333b",
+          "text_sha256": "4205ed43333ba8f2a321c7d6907242a62f06b450721a0469fcb189d89e238028",
+          "pdf_page": 12,
+          "decision": "quarantine",
+          "source_spans_verified": true,
+          "reasons": [
+            "TABLE_FIGURE_EQUATION_PAGE_NOT_VISUALLY_VERIFIED",
+            "NUMERIC_ROW_LAYOUT_NOT_VERIFIED"
+          ]
+        },
+        {
+          "chunk_id": "42cf6bab313d034d:p12:45:ba1462d4ef59",
+          "text_sha256": "ba1462d4ef59123d2911429b79d7b2875e9f78ed566e457a70a3fbca929e8900",
+          "pdf_page": 12,
+          "decision": "quarantine",
+          "source_spans_verified": true,
+          "reasons": [
+            "TABLE_FIGURE_EQUATION_PAGE_NOT_VISUALLY_VERIFIED",
+            "NUMERIC_ROW_LAYOUT_NOT_VERIFIED"
+          ]
+        },
+        {
+          "chunk_id": "42cf6bab313d034d:p13:46:be6288e7f445",
+          "text_sha256": "be6288e7f4453729ea865d5b3c327f7ec19fa2f8ee35879c3150a8a19bd46fed",
+          "pdf_page": 13,
+          "decision": "quarantine",
+          "source_spans_verified": true,
+          "reasons": [
+            "TABLE_FIGURE_EQUATION_PAGE_NOT_VISUALLY_VERIFIED"
+          ]
+        },
+        {
+          "chunk_id": "42cf6bab313d034d:p13:47:0a1ad967ad57",
+          "text_sha256": "0a1ad967ad5770a6571a3a5da16180e555761be13a554bec0ef4845daa52e4c5",
+          "pdf_page": 13,
+          "decision": "quarantine",
+          "source_spans_verified": true,
+          "reasons": [
+            "TABLE_FIGURE_EQUATION_PAGE_NOT_VISUALLY_VERIFIED"
+          ]
+        },
+        {
+          "chunk_id": "42cf6bab313d034d:p13:48:49324b450eda",
+          "text_sha256": "49324b450eda4269574db21a59d3aa2f7c22cbec094e31c9fbc4c57d5d9c30d1",
+          "pdf_page": 13,
+          "decision": "quarantine",
+          "source_spans_verified": true,
+          "reasons": [
+            "TABLE_FIGURE_EQUATION_PAGE_NOT_VISUALLY_VERIFIED"
+          ]
+        },
+        {
+          "chunk_id": "42cf6bab313d034d:p14:49:ff629528a3d0",
+          "text_sha256": "ff629528a3d041db9f67f61b5a6249b28671b9975cba76d84fe0373df3cb8092",
+          "pdf_page": 14,
+          "decision": "quarantine",
+          "source_spans_verified": true,
+          "reasons": [
+            "TABLE_FIGURE_EQUATION_PAGE_NOT_VISUALLY_VERIFIED",
+            "NUMERIC_ROW_LAYOUT_NOT_VERIFIED"
+          ]
+        },
+        {
+          "chunk_id": "42cf6bab313d034d:p14:50:2d34f233c3bd",
+          "text_sha256": "2d34f233c3bd4e2942dcfe6c2cc641dc71681b276382c71c287f3532baa65861",
+          "pdf_page": 14,
+          "decision": "quarantine",
+          "source_spans_verified": true,
+          "reasons": [
+            "TABLE_FIGURE_EQUATION_PAGE_NOT_VISUALLY_VERIFIED",
+            "NUMERIC_ROW_LAYOUT_NOT_VERIFIED"
+          ]
+        },
+        {
+          "chunk_id": "42cf6bab313d034d:p15:51:189868aa6a93",
+          "text_sha256": "189868aa6a93e1979488f78f0ef8bf473e8c625b08a5d8479d0ca9c44416cf6a",
+          "pdf_page": 15,
+          "decision": "quarantine",
+          "source_spans_verified": true,
+          "reasons": [
+            "TABLE_FIGURE_EQUATION_PAGE_NOT_VISUALLY_VERIFIED",
+            "NUMERIC_ROW_LAYOUT_NOT_VERIFIED"
+          ]
+        },
+        {
+          "chunk_id": "42cf6bab313d034d:p15:52:2c365f68329f",
+          "text_sha256": "2c365f68329fcb9cf514c506602f931a4546c3402c0608931f76b2044df2714f",
+          "pdf_page": 15,
+          "decision": "quarantine",
+          "source_spans_verified": true,
+          "reasons": [
+            "TABLE_FIGURE_EQUATION_PAGE_NOT_VISUALLY_VERIFIED",
+            "NUMERIC_ROW_LAYOUT_NOT_VERIFIED"
+          ]
+        },
+        {
+          "chunk_id": "42cf6bab313d034d:p15:53:f41c44771a17",
+          "text_sha256": "f41c44771a17cff52918008330198f2625e1cc79c2b94a36fe3bbe1581cd2e0c",
+          "pdf_page": 15,
+          "decision": "quarantine",
+          "source_spans_verified": true,
+          "reasons": [
+            "TABLE_FIGURE_EQUATION_PAGE_NOT_VISUALLY_VERIFIED",
+            "NUMERIC_ROW_LAYOUT_NOT_VERIFIED"
+          ]
+        },
+        {
+          "chunk_id": "42cf6bab313d034d:p16:54:ae32bbb4de54",
+          "text_sha256": "ae32bbb4de549f464f422f3984f5d2427fc7155b0976a17482cd30ea9e6aaa42",
+          "pdf_page": 16,
+          "decision": "quarantine",
+          "source_spans_verified": true,
+          "reasons": [
+            "TABLE_FIGURE_EQUATION_PAGE_NOT_VISUALLY_VERIFIED",
+            "NUMERIC_ROW_LAYOUT_NOT_VERIFIED"
+          ]
+        },
+        {
+          "chunk_id": "42cf6bab313d034d:p16:55:7d206f3d1070",
+          "text_sha256": "7d206f3d1070b6cfbc0689156dc0b3c3125e77ea104586a4efac167c6cc4550d",
+          "pdf_page": 16,
+          "decision": "quarantine",
+          "source_spans_verified": true,
+          "reasons": [
+            "TABLE_FIGURE_EQUATION_PAGE_NOT_VISUALLY_VERIFIED",
+            "NUMERIC_ROW_LAYOUT_NOT_VERIFIED"
+          ]
+        },
+        {
+          "chunk_id": "42cf6bab313d034d:p17:56:0cb35f21d6d3",
+          "text_sha256": "0cb35f21d6d36ff95fae65aa9048e7b0c680aa0193fc495eb06ab3701db31f45",
+          "pdf_page": 17,
+          "decision": "include_narrative",
+          "source_spans_verified": true,
+          "reasons": []
+        }
+      ]
+    },
+    {
+      "doi": "10.3390/s20113307",
+      "source_sha256": "e063254c5cdeac31da2f0ea7e23067213d6c7457accfa06d1688a0e8cb50ce4c",
+      "slug": "paper_6480dc9c0af02b7bfabd",
+      "verification_file": "6480dc9c0af02b7bfabd3da47f7b1b24e155c52cca94ec081d206a19b3c8fe11.json",
+      "verification_sha256": "d8208087c5d682adf72f96eef9c2f72da6250638ead3c4a5c046ce579352c858",
+      "chunks": [
+        {
+          "chunk_id": "e063254c5cdeac31:p1:1:3a64a6f02191",
+          "text_sha256": "3a64a6f021916e7a68c748b2ed807fbec23777e15e00483e582b2fb59b867352",
+          "pdf_page": 1,
+          "decision": "include_narrative",
+          "source_spans_verified": true,
+          "reasons": []
+        },
+        {
+          "chunk_id": "e063254c5cdeac31:p1:2:41cc4d3f25c8",
+          "text_sha256": "41cc4d3f25c8eb7b2bcbb19b41467393009c77e8012cf0463d9afce550a3875f",
+          "pdf_page": 1,
+          "decision": "include_narrative",
+          "source_spans_verified": true,
+          "reasons": []
+        },
+        {
+          "chunk_id": "e063254c5cdeac31:p2:3:99df3ec958bf",
+          "text_sha256": "99df3ec958bfcb4b0254f8606fa5dad186cbeef15eefabd4b803baec1c15cc03",
+          "pdf_page": 2,
+          "decision": "include_narrative",
+          "source_spans_verified": true,
+          "reasons": []
+        },
+        {
+          "chunk_id": "e063254c5cdeac31:p2:4:8b81bfaeaf5b",
+          "text_sha256": "8b81bfaeaf5b1ec7454407809a7658d5f9966f33dc5abf578f6e5bf71da505e6",
+          "pdf_page": 2,
+          "decision": "include_narrative",
+          "source_spans_verified": true,
+          "reasons": []
+        },
+        {
+          "chunk_id": "e063254c5cdeac31:p2:5:c936161b6af4",
+          "text_sha256": "c936161b6af4669ea7d72533636855a1bf251e33c224c3766de98c0a63c70650",
+          "pdf_page": 2,
+          "decision": "include_narrative",
+          "source_spans_verified": true,
+          "reasons": []
+        },
+        {
+          "chunk_id": "e063254c5cdeac31:p2:6:d388b28dd6a2",
+          "text_sha256": "d388b28dd6a243e8fb21afdffab8d5c1fa5344e4950d5f996cd266d86e1af21e",
+          "pdf_page": 2,
+          "decision": "include_narrative",
+          "source_spans_verified": true,
+          "reasons": []
+        },
+        {
+          "chunk_id": "e063254c5cdeac31:p3:7:0bd672ba1d41",
+          "text_sha256": "0bd672ba1d416166efbf1700bb8120a4e0239dd5e720a03b61ece0de61a18ff0",
+          "pdf_page": 3,
+          "decision": "quarantine",
+          "source_spans_verified": true,
+          "reasons": [
+            "TABLE_FIGURE_EQUATION_PAGE_NOT_VISUALLY_VERIFIED"
+          ]
+        },
+        {
+          "chunk_id": "e063254c5cdeac31:p3:8:f9d1c8ba0913",
+          "text_sha256": "f9d1c8ba0913756b806e93d8e5786a3016504ea46bb579648b223ce5ff87b2f7",
+          "pdf_page": 3,
+          "decision": "quarantine",
+          "source_spans_verified": true,
+          "reasons": [
+            "TABLE_FIGURE_EQUATION_PAGE_NOT_VISUALLY_VERIFIED"
+          ]
+        },
+        {
+          "chunk_id": "e063254c5cdeac31:p4:9:c7bed264a113",
+          "text_sha256": "c7bed264a113157f763474cef283396354acf59d59c94491a32fb6ea5614fd2e",
+          "pdf_page": 4,
+          "decision": "quarantine",
+          "source_spans_verified": true,
+          "reasons": [
+            "TABLE_FIGURE_EQUATION_PAGE_NOT_VISUALLY_VERIFIED",
+            "NUMERIC_ROW_LAYOUT_NOT_VERIFIED"
+          ]
+        },
+        {
+          "chunk_id": "e063254c5cdeac31:p4:10:57846f66aefb",
+          "text_sha256": "57846f66aefbb2359bd2494cf9e24fceaf570ae583f68ad2ab8bea7ae03ec78f",
+          "pdf_page": 4,
+          "decision": "quarantine",
+          "source_spans_verified": true,
+          "reasons": [
+            "TABLE_FIGURE_EQUATION_PAGE_NOT_VISUALLY_VERIFIED",
+            "NUMERIC_ROW_LAYOUT_NOT_VERIFIED"
+          ]
+        },
+        {
+          "chunk_id": "e063254c5cdeac31:p5:11:5c6d50b4fbcb",
+          "text_sha256": "5c6d50b4fbcbafd140bc724db8a9e41ef598c993a8af81d9b046331e862c002f",
+          "pdf_page": 5,
+          "decision": "quarantine",
+          "source_spans_verified": true,
+          "reasons": [
+            "TABLE_FIGURE_EQUATION_PAGE_NOT_VISUALLY_VERIFIED",
+            "NUMERIC_ROW_LAYOUT_NOT_VERIFIED"
+          ]
+        },
+        {
+          "chunk_id": "e063254c5cdeac31:p5:12:0fc5b13ecf96",
+          "text_sha256": "0fc5b13ecf96d994d6d62507f9becd06c57dee4526e0e07d364762a465c4bf97",
+          "pdf_page": 5,
+          "decision": "quarantine",
+          "source_spans_verified": true,
+          "reasons": [
+            "TABLE_FIGURE_EQUATION_PAGE_NOT_VISUALLY_VERIFIED",
+            "NUMERIC_ROW_LAYOUT_NOT_VERIFIED"
+          ]
+        },
+        {
+          "chunk_id": "e063254c5cdeac31:p5:13:7471d60e2aa4",
+          "text_sha256": "7471d60e2aa41665157ab635d79522122907f1cc2cde8437ff9346bd5257b1b2",
+          "pdf_page": 5,
+          "decision": "quarantine",
+          "source_spans_verified": true,
+          "reasons": [
+            "TABLE_FIGURE_EQUATION_PAGE_NOT_VISUALLY_VERIFIED",
+            "NUMERIC_ROW_LAYOUT_NOT_VERIFIED"
+          ]
+        },
+        {
+          "chunk_id": "e063254c5cdeac31:p6:14:2cf6067120c3",
+          "text_sha256": "2cf6067120c3d21f5a202dc32bc0f7bc1299a6a383673661c5a88161b0d009ce",
+          "pdf_page": 6,
+          "decision": "quarantine",
+          "source_spans_verified": true,
+          "reasons": [
+            "TABLE_FIGURE_EQUATION_PAGE_NOT_VISUALLY_VERIFIED"
+          ]
+        },
+        {
+          "chunk_id": "e063254c5cdeac31:p6:15:734b0d1b08ea",
+          "text_sha256": "734b0d1b08ea4063853ce445a5191bb182f61c997f94e66c00a1950873f301e9",
+          "pdf_page": 6,
+          "decision": "quarantine",
+          "source_spans_verified": true,
+          "reasons": [
+            "TABLE_FIGURE_EQUATION_PAGE_NOT_VISUALLY_VERIFIED"
+          ]
+        },
+        {
+          "chunk_id": "e063254c5cdeac31:p6:16:5848e3eb4596",
+          "text_sha256": "5848e3eb45961e34eb3b36e3fe1d2ecba939f040fd0e09e5100a7c00f575ff31",
+          "pdf_page": 6,
+          "decision": "quarantine",
+          "source_spans_verified": true,
+          "reasons": [
+            "TABLE_FIGURE_EQUATION_PAGE_NOT_VISUALLY_VERIFIED"
+          ]
+        },
+        {
+          "chunk_id": "e063254c5cdeac31:p6:17:05fefd7f324f",
+          "text_sha256": "05fefd7f324f227f3ad7b12de9aa2121ea6fccc2504e18ace0928ec5c2bb97a3",
+          "pdf_page": 6,
+          "decision": "quarantine",
+          "source_spans_verified": true,
+          "reasons": [
+            "TABLE_FIGURE_EQUATION_PAGE_NOT_VISUALLY_VERIFIED"
+          ]
+        },
+        {
+          "chunk_id": "e063254c5cdeac31:p7:18:e863dde5a854",
+          "text_sha256": "e863dde5a854ee29527232e21c030296dba18e79a295543595425439b43a9f2f",
+          "pdf_page": 7,
+          "decision": "quarantine",
+          "source_spans_verified": true,
+          "reasons": [
+            "TABLE_FIGURE_EQUATION_PAGE_NOT_VISUALLY_VERIFIED",
+            "MATHEMATICAL_LAYOUT_NOT_VERIFIED",
+            "NUMERIC_ROW_LAYOUT_NOT_VERIFIED"
+          ]
+        },
+        {
+          "chunk_id": "e063254c5cdeac31:p7:19:1b486469e78d",
+          "text_sha256": "1b486469e78df7c30cf7c251d403af9a72976f8b0e2beceb25a348b6bcc88f98",
+          "pdf_page": 7,
+          "decision": "quarantine",
+          "source_spans_verified": true,
+          "reasons": [
+            "TABLE_FIGURE_EQUATION_PAGE_NOT_VISUALLY_VERIFIED",
+            "MATHEMATICAL_LAYOUT_NOT_VERIFIED",
+            "NUMERIC_ROW_LAYOUT_NOT_VERIFIED"
+          ]
+        },
+        {
+          "chunk_id": "e063254c5cdeac31:p7:20:85b2e0d078ed",
+          "text_sha256": "85b2e0d078eddbe209c1d9b838aab458afbcbdcfe777a4230657d4eb2dc9270e",
+          "pdf_page": 7,
+          "decision": "quarantine",
+          "source_spans_verified": true,
+          "reasons": [
+            "TABLE_FIGURE_EQUATION_PAGE_NOT_VISUALLY_VERIFIED",
+            "MATHEMATICAL_LAYOUT_NOT_VERIFIED",
+            "NUMERIC_ROW_LAYOUT_NOT_VERIFIED"
+          ]
+        },
+        {
+          "chunk_id": "e063254c5cdeac31:p8:21:7ac6799295bb",
+          "text_sha256": "7ac6799295bbe36b720425e7e0f165bb3d78bf2bce5721ebc74e28d95bf39664",
+          "pdf_page": 8,
+          "decision": "quarantine",
+          "source_spans_verified": true,
+          "reasons": [
+            "TABLE_FIGURE_EQUATION_PAGE_NOT_VISUALLY_VERIFIED",
+            "NUMERIC_ROW_LAYOUT_NOT_VERIFIED"
+          ]
+        },
+        {
+          "chunk_id": "e063254c5cdeac31:p8:22:2da214bf07ff",
+          "text_sha256": "2da214bf07ff2323a97e0459c280a58bec6668cbceb4f271cd1c5d666f98fa9f",
+          "pdf_page": 8,
+          "decision": "quarantine",
+          "source_spans_verified": true,
+          "reasons": [
+            "TABLE_FIGURE_EQUATION_PAGE_NOT_VISUALLY_VERIFIED",
+            "NUMERIC_ROW_LAYOUT_NOT_VERIFIED"
+          ]
+        },
+        {
+          "chunk_id": "e063254c5cdeac31:p8:23:cdb9bb222658",
+          "text_sha256": "cdb9bb222658586328049b9263821e8dabc13f09350e1857d55f8a815419829c",
+          "pdf_page": 8,
+          "decision": "quarantine",
+          "source_spans_verified": true,
+          "reasons": [
+            "TABLE_FIGURE_EQUATION_PAGE_NOT_VISUALLY_VERIFIED",
+            "NUMERIC_ROW_LAYOUT_NOT_VERIFIED"
+          ]
+        },
+        {
+          "chunk_id": "e063254c5cdeac31:p8:24:63262486e66b",
+          "text_sha256": "63262486e66b757b75992a3d476bad7754a6dddabac03112b611cb488051e039",
+          "pdf_page": 8,
+          "decision": "quarantine",
+          "source_spans_verified": true,
+          "reasons": [
+            "TABLE_FIGURE_EQUATION_PAGE_NOT_VISUALLY_VERIFIED",
+            "NUMERIC_ROW_LAYOUT_NOT_VERIFIED"
+          ]
+        },
+        {
+          "chunk_id": "e063254c5cdeac31:p8:25:6a0851f87e0d",
+          "text_sha256": "6a0851f87e0dd8c370d444e5321d731056e8d233a09e8e3cc81a495cad300893",
+          "pdf_page": 8,
+          "decision": "quarantine",
+          "source_spans_verified": true,
+          "reasons": [
+            "TABLE_FIGURE_EQUATION_PAGE_NOT_VISUALLY_VERIFIED",
+            "NUMERIC_ROW_LAYOUT_NOT_VERIFIED"
+          ]
+        },
+        {
+          "chunk_id": "e063254c5cdeac31:p9:26:0a007bae46d9",
+          "text_sha256": "0a007bae46d97565a78042b574eaaf9008fad45ce75557b66a498d86b9c6ebcb",
+          "pdf_page": 9,
+          "decision": "quarantine",
+          "source_spans_verified": true,
+          "reasons": [
+            "TABLE_FIGURE_EQUATION_PAGE_NOT_VISUALLY_VERIFIED",
+            "NUMERIC_ROW_LAYOUT_NOT_VERIFIED"
+          ]
+        },
+        {
+          "chunk_id": "e063254c5cdeac31:p9:27:ef1ce250e2ff",
+          "text_sha256": "ef1ce250e2ff600dbe553405cde0849db3e7437e23c8b72eabf3ecc76ad7ffd5",
+          "pdf_page": 9,
+          "decision": "quarantine",
+          "source_spans_verified": true,
+          "reasons": [
+            "TABLE_FIGURE_EQUATION_PAGE_NOT_VISUALLY_VERIFIED",
+            "NUMERIC_ROW_LAYOUT_NOT_VERIFIED"
+          ]
+        },
+        {
+          "chunk_id": "e063254c5cdeac31:p10:28:46dc682f688c",
+          "text_sha256": "46dc682f688c55eb1097dc813830f03b1a89a3770f5338ce5c7f540a58d67194",
+          "pdf_page": 10,
+          "decision": "quarantine",
+          "source_spans_verified": true,
+          "reasons": [
+            "TABLE_FIGURE_EQUATION_PAGE_NOT_VISUALLY_VERIFIED",
+            "NUMERIC_ROW_LAYOUT_NOT_VERIFIED"
+          ]
+        },
+        {
+          "chunk_id": "e063254c5cdeac31:p10:29:8219f651c5dc",
+          "text_sha256": "8219f651c5dc3fa2b93afda9888a7575cc37de2d35147d0d6ed714f7db3186e7",
+          "pdf_page": 10,
+          "decision": "quarantine",
+          "source_spans_verified": true,
+          "reasons": [
+            "TABLE_FIGURE_EQUATION_PAGE_NOT_VISUALLY_VERIFIED",
+            "NUMERIC_ROW_LAYOUT_NOT_VERIFIED"
+          ]
+        },
+        {
+          "chunk_id": "e063254c5cdeac31:p10:30:0fff31940783",
+          "text_sha256": "0fff319407835d7e3a33bffbd07e64a9aaa83d8486741f1d16a63d6b7a4e63b2",
+          "pdf_page": 10,
+          "decision": "quarantine",
+          "source_spans_verified": true,
+          "reasons": [
+            "TABLE_FIGURE_EQUATION_PAGE_NOT_VISUALLY_VERIFIED",
+            "NUMERIC_ROW_LAYOUT_NOT_VERIFIED"
+          ]
+        },
+        {
+          "chunk_id": "e063254c5cdeac31:p10:31:38c764344433",
+          "text_sha256": "38c7643444335a5c5f9a8fbb63e230ccc92e1e3c27246eadbf5c2ec8fa8bc2fc",
+          "pdf_page": 10,
+          "decision": "quarantine",
+          "source_spans_verified": true,
+          "reasons": [
+            "TABLE_FIGURE_EQUATION_PAGE_NOT_VISUALLY_VERIFIED",
+            "NUMERIC_ROW_LAYOUT_NOT_VERIFIED"
+          ]
+        },
+        {
+          "chunk_id": "e063254c5cdeac31:p11:32:9c02c6f2b733",
+          "text_sha256": "9c02c6f2b7338d3770fb0ba056a15c058bcbe3fa310f87e195d5e741c46145af",
+          "pdf_page": 11,
+          "decision": "quarantine",
+          "source_spans_verified": true,
+          "reasons": [
+            "TABLE_FIGURE_EQUATION_PAGE_NOT_VISUALLY_VERIFIED",
+            "NUMERIC_ROW_LAYOUT_NOT_VERIFIED"
+          ]
+        },
+        {
+          "chunk_id": "e063254c5cdeac31:p11:33:8c5643841d3b",
+          "text_sha256": "8c5643841d3b1091ad445fcd3ea7caab1941809f69ff4ed447f55603a2df90dc",
+          "pdf_page": 11,
+          "decision": "quarantine",
+          "source_spans_verified": true,
+          "reasons": [
+            "TABLE_FIGURE_EQUATION_PAGE_NOT_VISUALLY_VERIFIED",
+            "NUMERIC_ROW_LAYOUT_NOT_VERIFIED"
+          ]
+        },
+        {
+          "chunk_id": "e063254c5cdeac31:p11:34:dcb03963a7bc",
+          "text_sha256": "dcb03963a7bc2aac9d0c4f5e20b0187a250fc997c5bcb35bc786e7a64cc7d264",
+          "pdf_page": 11,
+          "decision": "quarantine",
+          "source_spans_verified": true,
+          "reasons": [
+            "TABLE_FIGURE_EQUATION_PAGE_NOT_VISUALLY_VERIFIED",
+            "NUMERIC_ROW_LAYOUT_NOT_VERIFIED"
+          ]
+        },
+        {
+          "chunk_id": "e063254c5cdeac31:p12:35:4498728b0f7d",
+          "text_sha256": "4498728b0f7d401ac828c53d60dd8ad643b5670c28d73b3e63e51367da57d165",
+          "pdf_page": 12,
+          "decision": "quarantine",
+          "source_spans_verified": true,
+          "reasons": [
+            "TABLE_FIGURE_EQUATION_PAGE_NOT_VISUALLY_VERIFIED"
+          ]
+        },
+        {
+          "chunk_id": "e063254c5cdeac31:p13:36:6108767c3e53",
+          "text_sha256": "6108767c3e534996bbc18eb37cadfbcc2a90696ea4dbb93057aa067f8037e7ee",
+          "pdf_page": 13,
+          "decision": "quarantine",
+          "source_spans_verified": true,
+          "reasons": [
+            "TABLE_FIGURE_EQUATION_PAGE_NOT_VISUALLY_VERIFIED",
+            "NUMERIC_ROW_LAYOUT_NOT_VERIFIED"
+          ]
+        },
+        {
+          "chunk_id": "e063254c5cdeac31:p13:37:485a0db2a0f7",
+          "text_sha256": "485a0db2a0f73d1a54e6cea7e3657a4bc941e0b0b4efa542ec8a33498ee873a3",
+          "pdf_page": 13,
+          "decision": "quarantine",
+          "source_spans_verified": true,
+          "reasons": [
+            "TABLE_FIGURE_EQUATION_PAGE_NOT_VISUALLY_VERIFIED",
+            "NUMERIC_ROW_LAYOUT_NOT_VERIFIED"
+          ]
+        },
+        {
+          "chunk_id": "e063254c5cdeac31:p14:38:224263b9ef6a",
+          "text_sha256": "224263b9ef6a3dcac439fad661008853da888e30db590b1129633446354a6d3a",
+          "pdf_page": 14,
+          "decision": "quarantine",
+          "source_spans_verified": true,
+          "reasons": [
+            "TABLE_FIGURE_EQUATION_PAGE_NOT_VISUALLY_VERIFIED",
+            "MATHEMATICAL_LAYOUT_NOT_VERIFIED",
+            "NUMERIC_ROW_LAYOUT_NOT_VERIFIED"
+          ]
+        },
+        {
+          "chunk_id": "e063254c5cdeac31:p14:39:2ffdf887bc76",
+          "text_sha256": "2ffdf887bc7612507afa29bdf5be7d4a09073f7aa1a0586925270e669fd361d4",
+          "pdf_page": 14,
+          "decision": "quarantine",
+          "source_spans_verified": true,
+          "reasons": [
+            "TABLE_FIGURE_EQUATION_PAGE_NOT_VISUALLY_VERIFIED",
+            "MATHEMATICAL_LAYOUT_NOT_VERIFIED",
+            "NUMERIC_ROW_LAYOUT_NOT_VERIFIED"
+          ]
+        },
+        {
+          "chunk_id": "e063254c5cdeac31:p15:40:1f3b628984e9",
+          "text_sha256": "1f3b628984e9baff06541197e448f1f16d3589e52be175206868a688a5c7a58e",
+          "pdf_page": 15,
+          "decision": "quarantine",
+          "source_spans_verified": true,
+          "reasons": [
+            "TABLE_FIGURE_EQUATION_PAGE_NOT_VISUALLY_VERIFIED"
+          ]
+        },
+        {
+          "chunk_id": "e063254c5cdeac31:p15:41:41ce373fbe23",
+          "text_sha256": "41ce373fbe2340ccd509e877933449180412a378c771c34b8eaec45a40a3c050",
+          "pdf_page": 15,
+          "decision": "quarantine",
+          "source_spans_verified": true,
+          "reasons": [
+            "TABLE_FIGURE_EQUATION_PAGE_NOT_VISUALLY_VERIFIED"
+          ]
+        },
+        {
+          "chunk_id": "e063254c5cdeac31:p16:42:90e57892d1a3",
+          "text_sha256": "90e57892d1a34e2ac5b2e30838f3a933801c39ef2c5e47bb0de4f07a0bc0cd09",
+          "pdf_page": 16,
+          "decision": "include_narrative",
+          "source_spans_verified": true,
+          "reasons": []
+        },
+        {
+          "chunk_id": "e063254c5cdeac31:p16:43:694980f14c03",
+          "text_sha256": "694980f14c03e2a831ab27f34c4a0d6b8c18036d6fecd396300dc154ef11a6eb",
+          "pdf_page": 16,
+          "decision": "include_narrative",
+          "source_spans_verified": true,
+          "reasons": []
+        },
+        {
+          "chunk_id": "e063254c5cdeac31:p16:44:81f471d55273",
+          "text_sha256": "81f471d5527313ac814e837f6f06efdd2cf3242c5d168c653ad7732106c1ba4d",
+          "pdf_page": 16,
+          "decision": "include_narrative",
+          "source_spans_verified": true,
+          "reasons": []
+        },
+        {
+          "chunk_id": "e063254c5cdeac31:p16:45:8331478ac5be",
+          "text_sha256": "8331478ac5be3db91a907518c9c7260dd0d8e01ecc69f581a92dcef3d14f684a",
+          "pdf_page": 16,
+          "decision": "include_narrative",
+          "source_spans_verified": true,
+          "reasons": []
+        },
+        {
+          "chunk_id": "e063254c5cdeac31:p17:46:e9c08d09471a",
+          "text_sha256": "e9c08d09471a0be58a82a08abcbea124b6cb2c53be5e830330610fe88dd3f242",
+          "pdf_page": 17,
+          "decision": "include_narrative",
+          "source_spans_verified": true,
+          "reasons": []
+        }
+      ]
+    },
+    {
+      "doi": "10.3390/s23167152",
+      "source_sha256": "20229ee8e7cc7a06f089bd85634a68d8a12dec0f5298018af73df100f46639c9",
+      "slug": "paper_e659afc4db7106a2cd06",
+      "verification_file": "e659afc4db7106a2cd06c557eb88697dd70d8fcc6ece8a585c6318108afce45e.json",
+      "verification_sha256": "f0752941bc0036538f94e0b8b9423387d07be01e820f27d697139c24da9670cd",
+      "chunks": [
+        {
+          "chunk_id": "20229ee8e7cc7a06:p1:1:6a63f81ee2ba",
+          "text_sha256": "6a63f81ee2ba330d040ca62659b3e5b0a9a69023db903d2962fa6cbedc828e97",
+          "pdf_page": 1,
+          "decision": "quarantine",
+          "source_spans_verified": true,
+          "reasons": [
+            "NUMERIC_ROW_LAYOUT_NOT_VERIFIED"
+          ]
+        },
+        {
+          "chunk_id": "20229ee8e7cc7a06:p1:2:c3f043ebc748",
+          "text_sha256": "c3f043ebc74826b98881a4fef7d419ec34321c1579f19dbbffa41521a6e887fb",
+          "pdf_page": 1,
+          "decision": "quarantine",
+          "source_spans_verified": true,
+          "reasons": [
+            "NUMERIC_ROW_LAYOUT_NOT_VERIFIED"
+          ]
+        },
+        {
+          "chunk_id": "20229ee8e7cc7a06:p2:3:fadda0edec92",
+          "text_sha256": "fadda0edec929ba08771890e829b6be8716a2e687f40e6dc2bb5433ffbb59bd2",
+          "pdf_page": 2,
+          "decision": "include_narrative",
+          "source_spans_verified": true,
+          "reasons": []
+        },
+        {
+          "chunk_id": "20229ee8e7cc7a06:p2:4:51f9df212ac6",
+          "text_sha256": "51f9df212ac639a809ea381aefc7e8190248c358204b3372229308ae5debc132",
+          "pdf_page": 2,
+          "decision": "include_narrative",
+          "source_spans_verified": true,
+          "reasons": []
+        },
+        {
+          "chunk_id": "20229ee8e7cc7a06:p2:5:b2ef21853ecf",
+          "text_sha256": "b2ef21853ecfa0b0b778f5d4086c0e2e9d6dcfebd9c495fa84e4a8f1f4b5699d",
+          "pdf_page": 2,
+          "decision": "include_narrative",
+          "source_spans_verified": true,
+          "reasons": []
+        },
+        {
+          "chunk_id": "20229ee8e7cc7a06:p2:6:cbc7d67783b6",
+          "text_sha256": "cbc7d67783b6c2524974cc2ffa92566100a2c35ef66b37a080734bd367eb0108",
+          "pdf_page": 2,
+          "decision": "include_narrative",
+          "source_spans_verified": true,
+          "reasons": []
+        },
+        {
+          "chunk_id": "20229ee8e7cc7a06:p3:7:4462993796a5",
+          "text_sha256": "4462993796a518eaf62791242368b20c88a56a45082f0d7bf5e5500a5749a447",
+          "pdf_page": 3,
+          "decision": "quarantine",
+          "source_spans_verified": true,
+          "reasons": [
+            "NUMERIC_ROW_LAYOUT_NOT_VERIFIED"
+          ]
+        },
+        {
+          "chunk_id": "20229ee8e7cc7a06:p3:8:fcd7103d243d",
+          "text_sha256": "fcd7103d243d9fd4d548675bba5b43abf59999c270e07795cc20eb74e6dca7b2",
+          "pdf_page": 3,
+          "decision": "quarantine",
+          "source_spans_verified": true,
+          "reasons": [
+            "NUMERIC_ROW_LAYOUT_NOT_VERIFIED"
+          ]
+        },
+        {
+          "chunk_id": "20229ee8e7cc7a06:p3:9:609630318521",
+          "text_sha256": "60963031852124fe770fe9879b31f9ba20ab1d62ddf2611648ad9c240a66b0e2",
+          "pdf_page": 3,
+          "decision": "quarantine",
+          "source_spans_verified": true,
+          "reasons": [
+            "NUMERIC_ROW_LAYOUT_NOT_VERIFIED"
+          ]
+        },
+        {
+          "chunk_id": "20229ee8e7cc7a06:p3:10:4760f1dc4494",
+          "text_sha256": "4760f1dc4494f6109d85afb1a97d2988ce5c180358bd37b25d7735b700576164",
+          "pdf_page": 3,
+          "decision": "quarantine",
+          "source_spans_verified": true,
+          "reasons": [
+            "NUMERIC_ROW_LAYOUT_NOT_VERIFIED"
+          ]
+        },
+        {
+          "chunk_id": "20229ee8e7cc7a06:p4:11:950df0302134",
+          "text_sha256": "950df03021340e88325cbcdd00988b988887fbe3eb30a9281023ccca49b04468",
+          "pdf_page": 4,
+          "decision": "include_narrative",
+          "source_spans_verified": true,
+          "reasons": []
+        },
+        {
+          "chunk_id": "20229ee8e7cc7a06:p4:12:59e5c2300532",
+          "text_sha256": "59e5c2300532716235c2108139e0eda92dc14a2067859297232c0e4a3ccf2d63",
+          "pdf_page": 4,
+          "decision": "include_narrative",
+          "source_spans_verified": true,
+          "reasons": []
+        },
+        {
+          "chunk_id": "20229ee8e7cc7a06:p4:13:e3fd6083a58c",
+          "text_sha256": "e3fd6083a58cd61a866a2250c22466b5980664a5a9e70b08097bdde0588ef424",
+          "pdf_page": 4,
+          "decision": "include_narrative",
+          "source_spans_verified": true,
+          "reasons": []
+        },
+        {
+          "chunk_id": "20229ee8e7cc7a06:p4:14:0d09312003fa",
+          "text_sha256": "0d09312003faa3571b50bf50fc41288456cf7348ed5f6e194c1db78ca7401248",
+          "pdf_page": 4,
+          "decision": "include_narrative",
+          "source_spans_verified": true,
+          "reasons": []
+        },
+        {
+          "chunk_id": "20229ee8e7cc7a06:p5:15:f1719c0a2010",
+          "text_sha256": "f1719c0a20109e495da69fc0e33ed9a6e7f53cdd6e503cbdddc5f7dac53cb64b",
+          "pdf_page": 5,
+          "decision": "quarantine",
+          "source_spans_verified": true,
+          "reasons": [
+            "TABLE_FIGURE_EQUATION_PAGE_NOT_VISUALLY_VERIFIED"
+          ]
+        },
+        {
+          "chunk_id": "20229ee8e7cc7a06:p5:16:262eab20e164",
+          "text_sha256": "262eab20e1648e344ce7490750cd2d2abb778c9644e13861ca016fb13fac5ed6",
+          "pdf_page": 5,
+          "decision": "quarantine",
+          "source_spans_verified": true,
+          "reasons": [
+            "TABLE_FIGURE_EQUATION_PAGE_NOT_VISUALLY_VERIFIED"
+          ]
+        },
+        {
+          "chunk_id": "20229ee8e7cc7a06:p5:17:8dd49df22ab3",
+          "text_sha256": "8dd49df22ab38f51bcc9dbc1347ce9cb609b5601c912be264010a49fcc339e26",
+          "pdf_page": 5,
+          "decision": "quarantine",
+          "source_spans_verified": true,
+          "reasons": [
+            "TABLE_FIGURE_EQUATION_PAGE_NOT_VISUALLY_VERIFIED"
+          ]
+        },
+        {
+          "chunk_id": "20229ee8e7cc7a06:p5:18:3637ac6a10ab",
+          "text_sha256": "3637ac6a10ab9aaa781f565090b3d01918e3c75096492a5cb11f4cee85c4b1ad",
+          "pdf_page": 5,
+          "decision": "quarantine",
+          "source_spans_verified": true,
+          "reasons": [
+            "TABLE_FIGURE_EQUATION_PAGE_NOT_VISUALLY_VERIFIED"
+          ]
+        },
+        {
+          "chunk_id": "20229ee8e7cc7a06:p6:19:5089729a15f2",
+          "text_sha256": "5089729a15f2b2991f9bc89730241c43727d5234f268e499a1314eca1f40fddc",
+          "pdf_page": 6,
+          "decision": "quarantine",
+          "source_spans_verified": true,
+          "reasons": [
+            "TABLE_FIGURE_EQUATION_PAGE_NOT_VISUALLY_VERIFIED",
+            "MATHEMATICAL_LAYOUT_NOT_VERIFIED",
+            "NUMERIC_ROW_LAYOUT_NOT_VERIFIED"
+          ]
+        },
+        {
+          "chunk_id": "20229ee8e7cc7a06:p6:20:20d196a827a2",
+          "text_sha256": "20d196a827a259db2f589ebdd98cb989d1f8e24bdd60e20a04578f3a6d33f537",
+          "pdf_page": 6,
+          "decision": "quarantine",
+          "source_spans_verified": true,
+          "reasons": [
+            "TABLE_FIGURE_EQUATION_PAGE_NOT_VISUALLY_VERIFIED",
+            "MATHEMATICAL_LAYOUT_NOT_VERIFIED",
+            "NUMERIC_ROW_LAYOUT_NOT_VERIFIED"
+          ]
+        },
+        {
+          "chunk_id": "20229ee8e7cc7a06:p6:21:8245352b0b19",
+          "text_sha256": "8245352b0b1997ed00f6723f9ad17d52a7d803a3da09af881f146094bd7a7751",
+          "pdf_page": 6,
+          "decision": "quarantine",
+          "source_spans_verified": true,
+          "reasons": [
+            "TABLE_FIGURE_EQUATION_PAGE_NOT_VISUALLY_VERIFIED",
+            "MATHEMATICAL_LAYOUT_NOT_VERIFIED",
+            "NUMERIC_ROW_LAYOUT_NOT_VERIFIED"
+          ]
+        },
+        {
+          "chunk_id": "20229ee8e7cc7a06:p6:22:7aca0617c84a",
+          "text_sha256": "7aca0617c84a5bce98585d7397a48609d6cc28b3653d5e5753fd8c15b44baab2",
+          "pdf_page": 6,
+          "decision": "quarantine",
+          "source_spans_verified": true,
+          "reasons": [
+            "TABLE_FIGURE_EQUATION_PAGE_NOT_VISUALLY_VERIFIED",
+            "MATHEMATICAL_LAYOUT_NOT_VERIFIED",
+            "NUMERIC_ROW_LAYOUT_NOT_VERIFIED"
+          ]
+        },
+        {
+          "chunk_id": "20229ee8e7cc7a06:p6:23:d9676fb37591",
+          "text_sha256": "d9676fb375919da2747e6f6633108853eba821c90c2143f1861279ba2fab7486",
+          "pdf_page": 6,
+          "decision": "quarantine",
+          "source_spans_verified": true,
+          "reasons": [
+            "TABLE_FIGURE_EQUATION_PAGE_NOT_VISUALLY_VERIFIED",
+            "MATHEMATICAL_LAYOUT_NOT_VERIFIED",
+            "NUMERIC_ROW_LAYOUT_NOT_VERIFIED"
+          ]
+        },
+        {
+          "chunk_id": "20229ee8e7cc7a06:p7:24:c3c0dc0b90f5",
+          "text_sha256": "c3c0dc0b90f53e91dd59eeb264b57794212295e3618df8992ee22d2d50928da2",
+          "pdf_page": 7,
+          "decision": "include_narrative",
+          "source_spans_verified": true,
+          "reasons": []
+        },
+        {
+          "chunk_id": "20229ee8e7cc7a06:p7:25:92c28e8590be",
+          "text_sha256": "92c28e8590beda8882f5fbe8d71125ed8b6864327950f9b88616294aabbb2931",
+          "pdf_page": 7,
+          "decision": "include_narrative",
+          "source_spans_verified": true,
+          "reasons": []
+        },
+        {
+          "chunk_id": "20229ee8e7cc7a06:p7:26:acd9bd133c4c",
+          "text_sha256": "acd9bd133c4c08d67cf8da111157871a2ebcbf8752eea9291e72d77c2c7331ee",
+          "pdf_page": 7,
+          "decision": "include_narrative",
+          "source_spans_verified": true,
+          "reasons": []
+        },
+        {
+          "chunk_id": "20229ee8e7cc7a06:p8:27:6b965339eea3",
+          "text_sha256": "6b965339eea32eb4da06165d32685aeabdf79ab0f448064404ca354d30407ddd",
+          "pdf_page": 8,
+          "decision": "quarantine",
+          "source_spans_verified": true,
+          "reasons": [
+            "TABLE_FIGURE_EQUATION_PAGE_NOT_VISUALLY_VERIFIED",
+            "MATHEMATICAL_LAYOUT_NOT_VERIFIED"
+          ]
+        },
+        {
+          "chunk_id": "20229ee8e7cc7a06:p8:28:cdaa0ec088ee",
+          "text_sha256": "cdaa0ec088eec08ad04d02c7f91fae6635e71ab1852ebc94b76a19bffa213a0b",
+          "pdf_page": 8,
+          "decision": "quarantine",
+          "source_spans_verified": true,
+          "reasons": [
+            "TABLE_FIGURE_EQUATION_PAGE_NOT_VISUALLY_VERIFIED",
+            "MATHEMATICAL_LAYOUT_NOT_VERIFIED"
+          ]
+        },
+        {
+          "chunk_id": "20229ee8e7cc7a06:p8:29:be5329d9933f",
+          "text_sha256": "be5329d9933f253faacb1530e32b23189bd1bcbbfb21b46e97552ebdd60ef9a7",
+          "pdf_page": 8,
+          "decision": "quarantine",
+          "source_spans_verified": true,
+          "reasons": [
+            "TABLE_FIGURE_EQUATION_PAGE_NOT_VISUALLY_VERIFIED",
+            "MATHEMATICAL_LAYOUT_NOT_VERIFIED"
+          ]
+        },
+        {
+          "chunk_id": "20229ee8e7cc7a06:p9:30:cded6e37d51b",
+          "text_sha256": "cded6e37d51b7b89f889ed8bc9586a99449ac8a117705a8ef33a13354f2a4726",
+          "pdf_page": 9,
+          "decision": "quarantine",
+          "source_spans_verified": true,
+          "reasons": [
+            "TABLE_FIGURE_EQUATION_PAGE_NOT_VISUALLY_VERIFIED"
+          ]
+        },
+        {
+          "chunk_id": "20229ee8e7cc7a06:p9:31:f3a48c079912",
+          "text_sha256": "f3a48c07991214062ad6c0bac1ec98fd2908d74bb2a93d8af60ea4c63571896c",
+          "pdf_page": 9,
+          "decision": "quarantine",
+          "source_spans_verified": true,
+          "reasons": [
+            "TABLE_FIGURE_EQUATION_PAGE_NOT_VISUALLY_VERIFIED"
+          ]
+        },
+        {
+          "chunk_id": "20229ee8e7cc7a06:p10:32:a4803066841c",
+          "text_sha256": "a4803066841c24e8795f5ab9ed2da59a11794a00f8a971b8df643badc884f9bd",
+          "pdf_page": 10,
+          "decision": "quarantine",
+          "source_spans_verified": true,
+          "reasons": [
+            "TABLE_FIGURE_EQUATION_PAGE_NOT_VISUALLY_VERIFIED",
+            "NUMERIC_ROW_LAYOUT_NOT_VERIFIED"
+          ]
+        },
+        {
+          "chunk_id": "20229ee8e7cc7a06:p10:33:136b1c341b01",
+          "text_sha256": "136b1c341b01ad4fe15155fabc5814d7c680d509bf97c5a644b01a92b95213c2",
+          "pdf_page": 10,
+          "decision": "quarantine",
+          "source_spans_verified": true,
+          "reasons": [
+            "TABLE_FIGURE_EQUATION_PAGE_NOT_VISUALLY_VERIFIED",
+            "NUMERIC_ROW_LAYOUT_NOT_VERIFIED"
+          ]
+        },
+        {
+          "chunk_id": "20229ee8e7cc7a06:p10:34:26bf29101303",
+          "text_sha256": "26bf2910130328144e9fcfd8e40063f9fe6407acc0f6c6557c6305f40634afc2",
+          "pdf_page": 10,
+          "decision": "quarantine",
+          "source_spans_verified": true,
+          "reasons": [
+            "TABLE_FIGURE_EQUATION_PAGE_NOT_VISUALLY_VERIFIED",
+            "NUMERIC_ROW_LAYOUT_NOT_VERIFIED"
+          ]
+        },
+        {
+          "chunk_id": "20229ee8e7cc7a06:p10:35:7de6766af29d",
+          "text_sha256": "7de6766af29d76e55f210812d62d9a0a02d805e64703c7c6b655a9eba9fc2ab7",
+          "pdf_page": 10,
+          "decision": "quarantine",
+          "source_spans_verified": true,
+          "reasons": [
+            "TABLE_FIGURE_EQUATION_PAGE_NOT_VISUALLY_VERIFIED",
+            "NUMERIC_ROW_LAYOUT_NOT_VERIFIED"
+          ]
+        },
+        {
+          "chunk_id": "20229ee8e7cc7a06:p10:36:c29c6de067f3",
+          "text_sha256": "c29c6de067f3bbe71978f0b47f554691097977577a60d18dda986d9a39c8f551",
+          "pdf_page": 10,
+          "decision": "quarantine",
+          "source_spans_verified": true,
+          "reasons": [
+            "TABLE_FIGURE_EQUATION_PAGE_NOT_VISUALLY_VERIFIED",
+            "NUMERIC_ROW_LAYOUT_NOT_VERIFIED"
+          ]
+        },
+        {
+          "chunk_id": "20229ee8e7cc7a06:p11:37:b2549ac431f3",
+          "text_sha256": "b2549ac431f3bfa69171bacf86113de56a9659b4ea1c74c8b2bf160472ed00fc",
+          "pdf_page": 11,
+          "decision": "quarantine",
+          "source_spans_verified": true,
+          "reasons": [
+            "TABLE_FIGURE_EQUATION_PAGE_NOT_VISUALLY_VERIFIED",
+            "NUMERIC_ROW_LAYOUT_NOT_VERIFIED"
+          ]
+        },
+        {
+          "chunk_id": "20229ee8e7cc7a06:p11:38:6f9274d7af38",
+          "text_sha256": "6f9274d7af38792340a93acdcbae9fc5027bad3959a12366e91b21edf984f560",
+          "pdf_page": 11,
+          "decision": "quarantine",
+          "source_spans_verified": true,
+          "reasons": [
+            "TABLE_FIGURE_EQUATION_PAGE_NOT_VISUALLY_VERIFIED",
+            "NUMERIC_ROW_LAYOUT_NOT_VERIFIED"
+          ]
+        },
+        {
+          "chunk_id": "20229ee8e7cc7a06:p11:39:14340cef8934",
+          "text_sha256": "14340cef8934bda6e68ce82115b09d94fa890a108e4078a9cec5bda3e9d95737",
+          "pdf_page": 11,
+          "decision": "quarantine",
+          "source_spans_verified": true,
+          "reasons": [
+            "TABLE_FIGURE_EQUATION_PAGE_NOT_VISUALLY_VERIFIED",
+            "NUMERIC_ROW_LAYOUT_NOT_VERIFIED"
+          ]
+        },
+        {
+          "chunk_id": "20229ee8e7cc7a06:p12:40:df040ef0b317",
+          "text_sha256": "df040ef0b317da2efa335659cbc180c8633b4762fa2ecfbd8234918c990d2ea5",
+          "pdf_page": 12,
+          "decision": "quarantine",
+          "source_spans_verified": true,
+          "reasons": [
+            "TABLE_FIGURE_EQUATION_PAGE_NOT_VISUALLY_VERIFIED",
+            "NUMERIC_ROW_LAYOUT_NOT_VERIFIED"
+          ]
+        },
+        {
+          "chunk_id": "20229ee8e7cc7a06:p12:41:cb41e9508305",
+          "text_sha256": "cb41e95083056a130149810136409014faac0f670136f16530db608e26c520ab",
+          "pdf_page": 12,
+          "decision": "quarantine",
+          "source_spans_verified": true,
+          "reasons": [
+            "TABLE_FIGURE_EQUATION_PAGE_NOT_VISUALLY_VERIFIED",
+            "NUMERIC_ROW_LAYOUT_NOT_VERIFIED"
+          ]
+        },
+        {
+          "chunk_id": "20229ee8e7cc7a06:p12:42:462dfd844540",
+          "text_sha256": "462dfd844540da1d85326a267a0ffc147c024123a511c47f4eededea92b1ba29",
+          "pdf_page": 12,
+          "decision": "quarantine",
+          "source_spans_verified": true,
+          "reasons": [
+            "TABLE_FIGURE_EQUATION_PAGE_NOT_VISUALLY_VERIFIED",
+            "NUMERIC_ROW_LAYOUT_NOT_VERIFIED"
+          ]
+        },
+        {
+          "chunk_id": "20229ee8e7cc7a06:p13:43:468d5ff1d2cc",
+          "text_sha256": "468d5ff1d2cc9a9061d689b0aace9f40ee7e76087cb245ac0ebcbc16ad0e1fdb",
+          "pdf_page": 13,
+          "decision": "quarantine",
+          "source_spans_verified": true,
+          "reasons": [
+            "TABLE_FIGURE_EQUATION_PAGE_NOT_VISUALLY_VERIFIED",
+            "NUMERIC_ROW_LAYOUT_NOT_VERIFIED"
+          ]
+        },
+        {
+          "chunk_id": "20229ee8e7cc7a06:p13:44:0c0cc3152f6c",
+          "text_sha256": "0c0cc3152f6c718362d5743b805aeef9ef4bacf5453225053c835d1efc16590d",
+          "pdf_page": 13,
+          "decision": "quarantine",
+          "source_spans_verified": true,
+          "reasons": [
+            "TABLE_FIGURE_EQUATION_PAGE_NOT_VISUALLY_VERIFIED",
+            "NUMERIC_ROW_LAYOUT_NOT_VERIFIED"
+          ]
+        },
+        {
+          "chunk_id": "20229ee8e7cc7a06:p13:45:0b731fa2d221",
+          "text_sha256": "0b731fa2d221452ef72300e818c8eed19708d1e5c411c13e484a2e6f25811f65",
+          "pdf_page": 13,
+          "decision": "quarantine",
+          "source_spans_verified": true,
+          "reasons": [
+            "TABLE_FIGURE_EQUATION_PAGE_NOT_VISUALLY_VERIFIED",
+            "NUMERIC_ROW_LAYOUT_NOT_VERIFIED"
+          ]
+        },
+        {
+          "chunk_id": "20229ee8e7cc7a06:p14:46:ab68107d3f6a",
+          "text_sha256": "ab68107d3f6aaa26302b771f2cae61183138dde9aed57b0763132c79c0772d89",
+          "pdf_page": 14,
+          "decision": "quarantine",
+          "source_spans_verified": true,
+          "reasons": [
+            "TABLE_FIGURE_EQUATION_PAGE_NOT_VISUALLY_VERIFIED",
+            "NUMERIC_ROW_LAYOUT_NOT_VERIFIED"
+          ]
+        },
+        {
+          "chunk_id": "20229ee8e7cc7a06:p14:47:6cb01231934a",
+          "text_sha256": "6cb01231934a58cb814073d1e1d370c5603f4fe574538a25c8fd6cbf739b25ec",
+          "pdf_page": 14,
+          "decision": "quarantine",
+          "source_spans_verified": true,
+          "reasons": [
+            "TABLE_FIGURE_EQUATION_PAGE_NOT_VISUALLY_VERIFIED",
+            "NUMERIC_ROW_LAYOUT_NOT_VERIFIED"
+          ]
+        },
+        {
+          "chunk_id": "20229ee8e7cc7a06:p14:48:733583b485c1",
+          "text_sha256": "733583b485c166067c184fd6d1d05e03fa1e23c87dda5026c169164b1f6e3947",
+          "pdf_page": 14,
+          "decision": "quarantine",
+          "source_spans_verified": true,
+          "reasons": [
+            "TABLE_FIGURE_EQUATION_PAGE_NOT_VISUALLY_VERIFIED",
+            "NUMERIC_ROW_LAYOUT_NOT_VERIFIED"
+          ]
+        },
+        {
+          "chunk_id": "20229ee8e7cc7a06:p14:49:1ed7dd86cafc",
+          "text_sha256": "1ed7dd86cafcd4c62c678416e7f9b3bd7cfe9b2e79f6995af3aee44500868a3a",
+          "pdf_page": 14,
+          "decision": "quarantine",
+          "source_spans_verified": true,
+          "reasons": [
+            "TABLE_FIGURE_EQUATION_PAGE_NOT_VISUALLY_VERIFIED",
+            "NUMERIC_ROW_LAYOUT_NOT_VERIFIED"
+          ]
+        },
+        {
+          "chunk_id": "20229ee8e7cc7a06:p14:50:4aede3e54482",
+          "text_sha256": "4aede3e54482e8dacf94e925f8e59c8a4e8c4043159d97d1b21cc57de013435a",
+          "pdf_page": 14,
+          "decision": "quarantine",
+          "source_spans_verified": true,
+          "reasons": [
+            "TABLE_FIGURE_EQUATION_PAGE_NOT_VISUALLY_VERIFIED",
+            "NUMERIC_ROW_LAYOUT_NOT_VERIFIED"
+          ]
+        },
+        {
+          "chunk_id": "20229ee8e7cc7a06:p15:51:ea810a4bafa5",
+          "text_sha256": "ea810a4bafa5b45077a698f7abfd0d1498b45c8cd62e66ea70476e10c07f8f95",
+          "pdf_page": 15,
+          "decision": "include_narrative",
+          "source_spans_verified": true,
+          "reasons": []
+        }
+      ]
+    }
+  ],
+  "candidate_chunks": 301,
+  "included_chunks": 64,
+  "quarantined_chunks": 237
+}

@@ -1,0 +1,377 @@
+{
+  "endpoint": "https://api.crossref.org/works/10.3390%2Fs22072479",
+  "retrieved_at": "2026-12-21T18:36:08.424684+00:00",
+  "response_sha256": "293c897c51364a0f8aef82adc8bec233db2bdf63adbb5720570cc013b021bd15",
+  "response": {
+    "status": "ok",
+    "message-type": "work",
+    "message-version": "1.0.0",
+    "message": {
+      "indexed": {
+        "date-parts": [
+          [
+            2026,
+            12,
+            2
+          ]
+        ],
+        "date-time": "2026-12-02T19:17:08Z",
+        "timestamp": 1796239028443,
+        "version": "4.11.3"
+      },
+      "reference-count": 22,
+      "publisher": "MDPI AG",
+      "issue": "7",
+      "license": [
+        {
+          "start": {
+            "date-parts": [
+              [
+                2022,
+                3,
+                23
+              ]
+            ],
+            "date-time": "2022-03-23T00:00:00Z",
+            "timestamp": 1647993600000
+          },
+          "content-version": "vor",
+          "delay-in-days": 0,
+          "URL": "https://creativecommons.org/licenses/by/4.0/"
+        }
+      ],
+      "content-domain": {
+        "domain": [],
+        "crossmark-restriction": false
+      },
+      "short-container-title": [
+        "Sensors"
+      ],
+      "abstract": "<jats:p>Hydraulic systems are advanced in function and level as they are used in various industrial fields. Furthermore, condition monitoring using internet of things (IoT) sensors is applied for system maintenance and management. In this study, meaningful features were identified through extraction and selection of various features, and classification evaluation metrics were presented through machine learning and deep learning to expand the diagnosis of abnormalities and defects in each component of the hydraulic system. Data collected from IoT sensor data in the time domain were divided into clusters in predefined sections. The shape and density characteristics were extracted by cluster. Among 2335 newly extracted features, related features were selected using correlation coefficients and the Boruta algorithm for each hydraulic component and used for model learning. Linear discriminant analysis (LDA), logistic regression, support vector classifier (SVC), decision tree, random forest, XGBoost, LightGBM, and multi-layer perceptron were used to calculate the true positive rate (TPR) and true negative rate (TNR) for each hydraulic component to detect normal and abnormal conditions. Valve condition, internal pump leakage, and hydraulic accumulator data showed TPR performance of 0.94 or more and a TNR performance of 0.84 or more. This study’s findings can help to determine the stable and unstable states of each component of the hydraulic system and form the basis for engineers’ judgment.</jats:p>",
+      "DOI": "10.3390/s22072479",
+      "type": "journal-article",
+      "created": {
+        "date-parts": [
+          [
+            2022,
+            3,
+            23
+          ]
+        ],
+        "date-time": "2022-03-23T22:08:06Z",
+        "timestamp": 1648073286000
+      },
+      "page": "2479",
+      "update-policy": "https://doi.org/10.3390/mdpi_crossmark_policy",
+      "source": "Crossref",
+      "is-referenced-by-count": 47,
+      "title": [
+        "Anomaly Detection with Feature Extraction Based on Machine Learning Using Hydraulic System IoT Sensor Data"
+      ],
+      "prefix": "10.3390",
+      "volume": "22",
+      "author": [
+        {
+          "given": "Doyun",
+          "family": "Kim",
+          "sequence": "first",
+          "affiliation": [
+            {
+              "name": "Department of Information & Statistics, Chungbuk National University, Cheongju 28644, Korea"
+            }
+          ],
+          "role": [
+            {
+              "vocabulary": "crossref",
+              "role": "author"
+            }
+          ]
+        },
+        {
+          "ORCID": "https://orcid.org/0000-0002-0505-5559",
+          "authenticated-orcid": false,
+          "given": "Tae-Young",
+          "family": "Heo",
+          "sequence": "additional",
+          "affiliation": [
+            {
+              "name": "Department of Information & Statistics, Chungbuk National University, Cheongju 28644, Korea"
+            }
+          ],
+          "role": [
+            {
+              "vocabulary": "crossref",
+              "role": "author"
+            }
+          ]
+        }
+      ],
+      "member": "1968",
+      "published-online": {
+        "date-parts": [
+          [
+            2022,
+            3,
+            23
+          ]
+        ]
+      },
+      "reference": [
+        {
+          "key": "ref_1",
+          "unstructured": "Hoover, J.B., Bailey, J.L., Willauer, H.D., and Williams, F.W. (2005). Evaluation of Submarine Hydraulic System Explosion and Fire Hazards, NRL Memorandum Report 6180-05-8908."
+        },
+        {
+          "key": "ref_2",
+          "doi-asserted-by": "crossref",
+          "first-page": "1693",
+          "DOI": "10.1007/s00170-017-0833-9",
+          "article-title": "Active control of hydraulic oil contamination to extend the service life of aviation hydraulic system",
+          "volume": "96",
+          "author": "Zhang",
+          "year": "2018",
+          "journal-title": "Int. J. Adv. Manuf. Technol."
+        },
+        {
+          "key": "ref_3",
+          "doi-asserted-by": "crossref",
+          "first-page": "655",
+          "DOI": "10.1109/ACCESS.2017.2648642",
+          "article-title": "Review of the Energy Saving Hydraulic System Based on Common Pressure Rail",
+          "volume": "5",
+          "author": "Shen",
+          "year": "2017",
+          "journal-title": "IEEE Access"
+        },
+        {
+          "key": "ref_4",
+          "unstructured": "Ning, C., and Zhang, X. (2012, January 28–30). Study on Vibration and Noise for the Hydraulic System of Hydraulic hoist. Proceedings of the 1st International Conference on Mechanical Engineering and Material Science, Shanghai, China."
+        },
+        {
+          "key": "ref_5",
+          "doi-asserted-by": "crossref",
+          "first-page": "1088",
+          "DOI": "10.1109/TITS.2014.2366512",
+          "article-title": "Wireless Sensor Networks for Condition Monitoring in the Railway Industry: A Survey",
+          "volume": "16",
+          "author": "Hodge",
+          "year": "2015",
+          "journal-title": "IEEE Trans. Intell. Transp. Syst."
+        },
+        {
+          "key": "ref_6",
+          "doi-asserted-by": "crossref",
+          "first-page": "169",
+          "DOI": "10.1016/j.renene.2012.03.003",
+          "article-title": "Condition monitoring of wind turbines: Techniques and methods",
+          "volume": "46",
+          "author": "Tobias",
+          "year": "2012",
+          "journal-title": "Renew. Energy"
+        },
+        {
+          "key": "ref_7",
+          "doi-asserted-by": "crossref",
+          "first-page": "75",
+          "DOI": "10.1186/s10033-019-0388-9",
+          "article-title": "Signal-Based Intelligent Hydraulic Fault Diagnosis Methods: Review and Prospects",
+          "volume": "32",
+          "author": "Dai",
+          "year": "2019",
+          "journal-title": "Chin. J. Mech. Eng."
+        },
+        {
+          "key": "ref_8",
+          "doi-asserted-by": "crossref",
+          "first-page": "3086",
+          "DOI": "10.1109/TIA.2016.2637307",
+          "article-title": "Multifault Diagnosis Method Applied to an Electric Machine Based on High-Dimensional Feature Reduction",
+          "volume": "53",
+          "author": "Juan",
+          "year": "2017",
+          "journal-title": "IEEE Trans. Ind. Appl."
+        },
+        {
+          "key": "ref_9",
+          "doi-asserted-by": "crossref",
+          "unstructured": "Pacella, M., and Papadia, G. (2020). Fault Diagnosis by Multisensor Data: A Data-Driven Approach Based on Spectral Clustering and Pairwise Constraints. Sensors, 20.",
+          "DOI": "10.3390/s20247065"
+        },
+        {
+          "key": "ref_10",
+          "doi-asserted-by": "crossref",
+          "unstructured": "Helwig, N., Pignanelli, E., and Schütze, A. (2015, January 11–14). Condition monitoring of a complex hydraulic system using multivariate statistics. Proceedings of the IEEE International Instrumentation and Measurement Technology Conference (I2MTC) Proceedings, Pisa, Italy.",
+          "DOI": "10.1109/I2MTC.2015.7151267"
+        },
+        {
+          "key": "ref_11",
+          "doi-asserted-by": "crossref",
+          "unstructured": "Helwig, N., Pingnalli, E., and Schütze, A. (2015, January 19–21). Detecting and Compensating Sensor Faults in a Hydraulic Condition Monitoring System. Proceedings of the AMA Conferences, Nürnberg, Germany.",
+          "DOI": "10.5162/sensor2015/D8.1"
+        },
+        {
+          "key": "ref_12",
+          "first-page": "133",
+          "article-title": "Comprehensive Analysis for Sensor-Based Hydraulic System Condition Monitoring",
+          "volume": "12",
+          "author": "Alenany",
+          "year": "2021",
+          "journal-title": "Int. J. Adv. Comput. Sci. Appl."
+        },
+        {
+          "key": "ref_13",
+          "doi-asserted-by": "crossref",
+          "unstructured": "Caesarendra, W., and Tjahjowidodo, T. (2017). A Review of Feature Extraction Methods in Vibration-Based Condition Monitoring and Its Application for Degradation Trend Estimation of Low-Speed Slew Bearing. Machines, 5.",
+          "DOI": "10.3390/machines5040021"
+        },
+        {
+          "key": "ref_14",
+          "doi-asserted-by": "crossref",
+          "unstructured": "Casoli, P., Pastori, M., Scolari, F., and Rundo, M. (2019). A Vibration Signal-Based Method for Fault Identification and Classification in Hydraulic Axial Piston Pumps. Energies, 12.",
+          "DOI": "10.3390/en12050953"
+        },
+        {
+          "key": "ref_15",
+          "doi-asserted-by": "crossref",
+          "unstructured": "Lei, Y., Jiang, W., Jiang, A., Zhu, Y., Niu, H., and Zhang, S. (2019). Fault Diagnosis Method for Hydraulic Directional Valves Integrating PCA and XGBoost. Processes, 7.",
+          "DOI": "10.3390/pr7090589"
+        },
+        {
+          "key": "ref_16",
+          "doi-asserted-by": "crossref",
+          "unstructured": "König, C., and Helmi, A.M. (2020). Sensitivity Analysis of Sensors in a Hydraulic Condition Monitoring System Using CNN Models. Sensors, 20.",
+          "DOI": "10.3390/s20113307"
+        },
+        {
+          "key": "ref_17",
+          "doi-asserted-by": "crossref",
+          "unstructured": "Joo, Y., Kim, K., and Jeong, J. (2020, January 3–5). Performance Comparison of Machine Learning Algorithms for Imbalanced Class Classification in Hydraulic System. Proceedings of the 14th International Conference on Ubiquitous Information Management and Communication (IMCOM), Taichung, Taiwan.",
+          "DOI": "10.1109/IMCOM48794.2020.9001673"
+        },
+        {
+          "key": "ref_18",
+          "doi-asserted-by": "crossref",
+          "first-page": "104492",
+          "DOI": "10.1016/j.engappai.2021.104492",
+          "article-title": "Early detection and classification of internal leakage in boom actuator of mobile hydraulic machines using SVM",
+          "volume": "106",
+          "author": "Jose",
+          "year": "2021",
+          "journal-title": "Eng. Appl. Artif. Intell."
+        },
+        {
+          "key": "ref_19",
+          "doi-asserted-by": "crossref",
+          "unstructured": "Moleda, M., Momot, A., and Mrozek, D. (2020). Predictive Maintenance of Boiler Feed Water Pumps Using SCADA Data. Sensors, 20.",
+          "DOI": "10.3390/s20020571"
+        },
+        {
+          "key": "ref_20",
+          "doi-asserted-by": "crossref",
+          "first-page": "107373",
+          "DOI": "10.1016/j.triboint.2021.107373",
+          "article-title": "A simulation investigation of lubricating characteristics for a cylindrical roller bearing of a high-power gearbox",
+          "volume": "167",
+          "author": "Jing",
+          "year": "2022",
+          "journal-title": "Tribol. Int."
+        },
+        {
+          "key": "ref_21",
+          "doi-asserted-by": "crossref",
+          "unstructured": "Chawathe, S.S. (2019, January 7–9). Condition Monitoring of Hydraulic Systems by Classifying Sensor Data Streams. Proceedings of the IEEE 9th Annual Computing and Communication Workshop and Conference (CCWC), Las Vegas, NV, USA.",
+          "DOI": "10.1109/CCWC.2019.8666564"
+        },
+        {
+          "key": "ref_22",
+          "doi-asserted-by": "crossref",
+          "first-page": "198",
+          "DOI": "10.1515/teme-2016-0072",
+          "article-title": "Automatic feature extraction and selection for classification of cyclical time series data",
+          "volume": "84",
+          "author": "Schneider",
+          "year": "2017",
+          "journal-title": "Tech. Mess."
+        }
+      ],
+      "container-title": [
+        "Sensors"
+      ],
+      "original-title": [],
+      "language": "en",
+      "link": [
+        {
+          "URL": "https://www.mdpi.com/1424-8220/22/7/2479/pdf",
+          "content-type": "unspecified",
+          "content-version": "vor",
+          "intended-application": "similarity-checking"
+        }
+      ],
+      "deposited": {
+        "date-parts": [
+          [
+            2025,
+            10,
+            10
+          ]
+        ],
+        "date-time": "2025-10-10T22:41:59Z",
+        "timestamp": 1760136119000
+      },
+      "score": 1,
+      "resource": {
+        "primary": {
+          "URL": "https://www.mdpi.com/1424-8220/22/7/2479"
+        }
+      },
+      "subtitle": [],
+      "short-title": [],
+      "issued": {
+        "date-parts": [
+          [
+            2022,
+            3,
+            23
+          ]
+        ]
+      },
+      "references-count": 22,
+      "journal-issue": {
+        "issue": "7",
+        "published-online": {
+          "date-parts": [
+            [
+              2022,
+              4
+            ]
+          ]
+        }
+      },
+      "alternative-id": [
+        "s22072479"
+      ],
+      "URL": "https://doi.org/10.3390/s22072479",
+      "relation": {},
+      "ISSN": [
+        "1424-8220"
+      ],
+      "issn-type": [
+        {
+          "value": "1424-8220",
+          "type": "electronic"
+        }
+      ],
+      "subject": [],
+      "published": {
+        "date-parts": [
+          [
+            2022,
+            3,
+            23
+          ]
+        ]
+      }
+    }
+  },
+  "canonical_response_sha256": "35fc28f57dba9a8b34e43bebf7e7fcc51fda44277e1b2948267dbac343710aff"
+}

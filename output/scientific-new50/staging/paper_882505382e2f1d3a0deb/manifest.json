@@ -1,0 +1,338 @@
+{
+  "slug": "paper_882505382e2f1d3a0deb",
+  "title": "AgentiGrid: Agentic AI for Hardware in the Loop Simulations",
+  "scope": "general",
+  "manufacturer": "Not applicable: scientific research, not manufacturer documentation",
+  "publisher": "Not established",
+  "source_host": "doi.org (resolver; original download host not established)",
+  "document_number": "sha256:090379868253cb62c538d9211514f6c058db9a7c7dc46c005ce7545e21c4e395",
+  "revision": "Not stated: source identified by DOI or SHA-256",
+  "url": "https://manualmechanic.invalid/local-source/090379868253cb62c538d9211514f6c058db9a7c7dc46c005ce7545e21c4e395",
+  "source_sha256": "090379868253cb62c538d9211514f6c058db9a7c7dc46c005ce7545e21c4e395",
+  "rights_status": "local_research_unverified",
+  "applicability": [],
+  "bibliography": {
+    "doi": "",
+    "source_id": "sha256:090379868253cb62c538d9211514f6c058db9a7c7dc46c005ce7545e21c4e395",
+    "title": "AgentiGrid: Agentic AI for Hardware in the Loop Simulations",
+    "authors": [
+      "Slaven Peles",
+      "Joshua Hambrick",
+      "Samim Konjicija",
+      "Eve Tsybina"
+    ],
+    "year": 2026,
+    "publisher": "Not established",
+    "venue": "arXiv",
+    "license": "Not evaluated: local research policy",
+    "registry_endpoint": "",
+    "verified_at": "2026-12-22T07:48:50.777146+00:00",
+    "acceptance_policy": "local_research",
+    "verification_scope": "Audit core metadata matched to local PDF; license and registry not evaluated"
+  },
+  "content_type": "local_research_source_text",
+  "modification_notice": "Front matter, reference section and trailing matter, repeated margins and extraction noise removed; whitespace/Unicode normalized; page-bounded chunks. Not technical approval.",
+  "sections": [
+    {
+      "section": "1",
+      "heading": "PDF p. 1: Abstract (090379868253cb62:p1:1:385f397005d7)",
+      "pdf_page": 1,
+      "printed_page": "not detected; PDF p. 1",
+      "summary": "Abstract—The U.S. energy system faces growing pressure on reliability and affordability, as the nation transitions to information economy. The evolution of artificial intelligence (AI) solutions comes timely to support and accelerate decision making and ensure that the power system is studied and tested to the necessary extent. Multiple agentic AI prototypes for power system analysis are emerging from public R&D and industry, and so far these prototypes exist purely in computational domain. This paper presents the first known proof of concept for the hardware in the loop (HIL) agentic AI. A language-model-based agent automates the simulation of IEEE 33-bus system in steady state, reproduces the case on a Typhoon HIL simulator, and compares the results. It further provides control in-the-loop by watching the system and applying corrective action when the voltage drops below a user specified threshold. The results are robust across 6 vendor AI models. The negative results highlight the need to account for latency, timing accuracy, and potential confusion while navigating multiple outputs. The demonstration indicates that agents can automate parts of HIL studies and offers early discussion of deployment results and barriers. Index Terms—agentic artificial intelligence, hardware in the loop, steady state, controller in the loop. I. INTRODUCTION The rapid growth of the information economy is placing unprecedented demands on the U.S. energy system [1]–[3]. AI"
+    },
+    {
+      "section": "2",
+      "heading": "PDF p. 1: Abstract (090379868253cb62:p1:2:d0b274396939)",
+      "pdf_page": 1,
+      "printed_page": "not detected; PDF p. 1",
+      "summary": "can help human planners address some of these challenges, and many AI tools now support steady-state analysis [4], [5]. AI architecture for power systems simulations is now well established, so the natural next step is to extend agentic analysis to HIL environments. Agentic workflows have several potential advantages relative to traditional automation tech- niques. First, they can integrate off-line simulations with real- time simulations to evaluate the performance of the simulator. HIL simulations are often built from off-line simulations, which must first be reduced or changed to run within the hardware limits while keeping the desired accuracy [6]. The This manuscript has been authored by UT-Battelle, LLC under Contract No. DE-AC05-00OR22725 with the U.S. Department of Energy. The publisher acknowledges the US government license to provide public access under the DOE Public Access Plan (http://energy.gov/downloads/doe-publicaccess- plan). agentic validation between HIL and off-line simulations is the first objective of this paper. Second, HIL setups are often complex when compared to offline simulations with a blend of software and physical hardware. These external factors and additional complexity add to the uncertainty of the expected simulation results. Agentic models with sufficient reasoning may be able to dynamically ascertain if a simulation is performing as expected based on both simulated and real hardware states."
+    },
+    {
+      "section": "3",
+      "heading": "PDF p. 1: Abstract (090379868253cb62:p1:3:67092ddb432e)",
+      "pdf_page": 1,
+      "printed_page": "not detected; PDF p. 1",
+      "summary": "To our knowledge, no HIL prototype for agentic AI has been demonstrated in the research space; however, HIL automation techniques including AI and ML have been proposed [7]. Here, agentic AIrefers to agents built on large language models (LLMs). It does not refer to multi-agent power system simu- lations or to multi-agent reinforcement learning [8]. We build an agentic AI prototype for HIL in line with the arguments and recent calls to validate language-model controllers in HIL settings [9], [10]. This study is an early exploration targeted at testing two competences that will be important when building HIL agents: operating several software backends and operating as an in-the-loop controller. Specifically, we connect an agent to an external HIL simulator, have it run a simulation, and compare the outcome with a software-only steady-state model, as shown in fig. 1. Further, we define a scenario in which a load connects to the existing grid, causing voltages to drop below a user-defined setpoint, and let the agent watch the system and issue a corrective action. There are two design choices that need clarification. First, we use steady-state rather than transient HIL. Steady state agentic AI is more common, and we focus on validating simulations for a better researched area. We currently focus HIL testing on a more realistic role: preventive control or managing the aftermath of grid disturbances. Second, the study is designed to be challenging for the agent, not the system."
+    },
+    {
+      "section": "4",
+      "heading": "PDF p. 1: Abstract (090379868253cb62:p1:4:ec5283c96c5c)",
+      "pdf_page": 1,
+      "printed_page": "not detected; PDF p. 1",
+      "summary": "We avoid tasks that require sophisticated HIL models and prioritize tasks that require extensive interaction between the agent, the HIL simulator, and the steady-state backend. Section II describes the simulation design. Section III arXiv:2612.29753v1 [eess.SY] 17 Dec 2026"
+    },
+    {
+      "section": "5",
+      "heading": "PDF p. 2: Abstract (090379868253cb62:p2:5:ad1817ff9e8f)",
+      "pdf_page": 2,
+      "printed_page": "not detected; PDF p. 2",
+      "summary": "Fig. 1. AgentiGrid flowchart. Black arrows indicate flows for Prompt 1 and Prompt 2, grey arrows indicate the use of ExaGO in Prompt 1 presents results, including computational performance. Sec- tion IV discusses key early findings and some negative results. Section V summarizes the study and outlines next steps. II. MODELINPUTS ANDSIMULATIONDESIGN We use the IEEE 33-bus distribution system [11], a common benchmark for early-stage HIL studies. It is a balanced three- phase, 12.66 kV , 60 Hz feeder with 32 branches, five normally open switches, and 3.715 MW, 2.3 Mvar of total load. All loads are constant impedance (it is important to model inputs through G and B, as modeling input through P and Q in the .m file results in higher current and lower voltage than is found in the .tse input). The simulation starts from the standard radial configuration with all tie switches open. The agent then closes the ties one at a time in the order shown in fig. 2. After five steps the network is fully meshed with five loops. Fig. 2. IEEE 33 bus system and the order of ties closed from 1 (earliest) to 5 (latest) The HIL setup is based on Typhoon HIL Control Center 2026.3, running on Linux. The agent controls the simulation through the Typhoon Python API (v1.32.1). After each switch command, we let the system settle for 5 s, then average 20 phase A voltage readings taken 0.25 s apart. Steady-state power flow is solved with ExaGO [12] (commit07ebd2fd)"
+    },
+    {
+      "section": "6",
+      "heading": "PDF p. 2: Abstract (090379868253cb62:p2:6:b9b46d2dbbc3)",
+      "pdf_page": 2,
+      "printed_page": "not detected; PDF p. 2",
+      "summary": "AC power flow application. The ExaGO cases are generated directly from the Typhoon model data, so both tools use identical systems. Loads are entered as shunt admittances at 1.0 pu. To account for modeling differences, we introduce a tolerance of of 0.05% in voltage magnitude and 0.15◦ in angle. In line with [13], a human validates agentic performance and reasoning, and the agent’s results are checked against human- produced results for every step. III. IMPLEMENTATIONRESULTS A. Alternating between tools The first question is whether the agent can iterate between HIL and support tools, in this case a steady state software. This skill allows the agent to validate steady state using HIL. We use the following prompt to test the ability of the agent to operate on the system. [Prompt 1]. Please use input case IEEE 33, and solve it with both steady-state ACPF and hardware in the loop, and compare them. Then switch into operation the following branches one"
+    },
+    {
+      "section": "7",
+      "heading": "PDF p. 2: Abstract (090379868253cb62:p2:7:6f41fdb247fa)",
+      "pdf_page": 2,
+      "printed_page": "not detected; PDF p. 2",
+      "summary": "by one: 8-21, 9-15, 12-22, 18-33, 25-29. Keep each branch"
+    },
+    {
+      "section": "8",
+      "heading": "PDF p. 2: Abstract (090379868253cb62:p2:8:09f683a110e2)",
+      "pdf_page": 2,
+      "printed_page": "not detected; PDF p. 2",
+      "summary": "in operation once it is switched in, and after each one solve ACPF first and then hardware in the loop, and compare them, using the most recent result to proceed to the next branch. Stop after the last branch. The prompt is excessive for a human, but it is designed to keep the agent on track. The fig. 3 shows the human generated results that the agent would be looking for: voltage magnitude and angle deviation should not exceed the user specified tolerance, in this case 0.05 pu for magnitude and 0.15 degrees for angle. In this case, the largest true deviation across all buses and all steps in human simulation was step 0 (all ties open) for bus 16: +0.0010 pu for magnitude and -0.14735 degrees for angle. Fig. 3. Deviation of Vm, Va calculated asV mHIL −V mExaGO ,V aHIL − V aExaGO between the ExaGO solution and TyphoonHIL validation by bus and by step of the simulation The agent was able to follow the prompt and iterate between two types of software, ExaGO for ACPF and Typhoon HIL for hardware in the loop. An example of the full reasoning chain of the agent for the first four steps is provided in table I (this example covers one run of gpt-6). The table shows that the agent is capable of doing basic numerical reasoning and remember the earlier actions and the previous state of the system. The important point to consider here is the increase in token usage and duration of the full agentic loop (fig. 4). It can"
+    },
+    {
+      "section": "9",
+      "heading": "PDF p. 3: Abstract (090379868253cb62:p3:9:13f0a2d578a8)",
+      "pdf_page": 3,
+      "printed_page": "not detected; PDF p. 3",
+      "summary": "be seen that the agent required a total of 14 iterations. The first iteration was dedicated to the analysis of the prompt and the selection of the appropriate tools from the existing library of steady state, dynamic, and HIL backends. Once the agent selected the tools, it applied them to solve the base case, which took the least tokens, and iterated between Typhoon HIL (longer simulation) and ExaGO (shorter simulation), adding the history information to the next runs, until all five branches were switched on and verified. Fig. 4. Token usage (left axis, column) and duration of the full agentic loop (right axis, line) for Prompt 1 Since the agent relies on earlier runs to inform its decisions about the later runs, the full message that goes into the API after the second step also includes the updated state, the history of earlier runs, the result of the most recent action, and a closing task that asks it to check the current result and decide whether to make the next run. This inflates the token space and the time required to make the simulations: token usage almost doubles between step 1 and step 13, although the operation only required analyzing five branches in the grid. As the length and complexity of cosimulation increases, the agent may run out of tokens before the task is completed. B. Controller in-the-loop The operation of AgentiGrid to validate ExaGO steady state prediction with a HIL simulation provides an example of the"
+    },
+    {
+      "section": "10",
+      "heading": "PDF p. 3: Abstract (090379868253cb62:p3:10:74acb17ab993)",
+      "pdf_page": 3,
+      "printed_page": "not detected; PDF p. 3",
+      "summary": "first skill that would be important for HIL agents: the ability to move between HIL and offline simulation tools. We now proceed to the next important HIL skill – to monitor the situ- ation and control the system when the grid reaches operating limits. This skill is tested using a HIL only simulation in which AgentiGrid is asked the following prompt. [Prompt 2]. Please start the hardware in the loop simulation and watch the output that comes at 1 min intervals. If any bus voltage falls below 0.92 pu, close the tie that is closest to the bus with the lowest voltage (fewest lines between them), and check in the next output that all voltages are back at or above 0.92 pu. If they are not, close the next closest tie. Check in the next reading that all voltages are back at or above 0.92 pu, and keep watching until the simulation ends. The system starts in the fully open radial mode, with the same original 3.715 MW load on it. The background simulation adds a three-phase constant-impedance load of 100 kW and 50 kvar to bus 16 at an arbitrarily selected point of time 2:30 from the start of the simulation. Since reports are"
+    },
+    {
+      "section": "11",
+      "heading": "PDF p. 3: Abstract (090379868253cb62:p3:11:27e04404acc6)",
+      "pdf_page": 3,
+      "printed_page": "not detected; PDF p. 3",
+      "summary": "sent to the agent every minute (e.g. 2:00, 3:00), this gives the"
+    },
+    {
+      "section": "12",
+      "heading": "PDF p. 3: Abstract (090379868253cb62:p3:12:00540ac7d78d)",
+      "pdf_page": 3,
+      "printed_page": "not detected; PDF p. 3",
+      "summary": "system enough time between reports to settle, so at report 4 which is the point 3:00 of simulation the agent sees the new steady state. The agent is tasked to receive the export log and check minimum and maximum voltage magnitudes. The agent’s reasoning chain is provided in table II: Agenti- Grid was able to watch the system and find the closest branch that connects to the target bus. The voltage dropped below"
+    },
+    {
+      "section": "13",
+      "heading": "PDF p. 3: Abstract (090379868253cb62:p3:13:a0bac2c38ba5)",
+      "pdf_page": 3,
+      "printed_page": "not detected; PDF p. 3",
+      "summary": "0.92 pu on three buses: 16, 17 and 18 (0.9198, 0.9181 and"
+    },
+    {
+      "section": "14",
+      "heading": "PDF p. 3: Abstract (090379868253cb62:p3:14:2fbb5e09ec7b)",
+      "pdf_page": 3,
+      "printed_page": "not detected; PDF p. 3",
+      "summary": "0.9176 pu). The agent noticed this in the report 4, found that bus 18 had the lowest voltage, and targeted the bus by closing tie 18-33. The command reached the Typhoon HIL after a communications delay, in this example at 3:08.9. The action raised the lowest voltage to 0.9227 pu, with no bus below the limit. The agent received report 5 and was further able to determine that the voltage has gone back above the user specified limit and no further action needs to be taken. The agent later determined that the simulation reached the specified duration and should be ended. Unlike Prompt 1, Prompt 2 is difficult to validate by human because the timing of the intervention is not reproducible exactly. It is possible, however, to get the voltage output and check that the system after the intervention indeed has a closed tie and the voltage changed around the expected point of intervention. This is demonstrated in fig. 5. Fig. 5. V oltage profile observed by AgentiGrid before, during, and after the corrective action. Chart markers indicate report cutoffs. The load step and corrective action take place between reports The token usage for this example and the duration of the agentic step are provided in fig. 6, and more information on LLM perofrmance can be found in the next section. Similar to the earlier study on cosimulation, the token usage increases with every step, as the agent retains information to inform later decision making. However, since the transfer of prior state of"
+    },
+    {
+      "section": "15",
+      "heading": "PDF p. 3: Abstract (090379868253cb62:p3:15:38da776d8db8)",
+      "pdf_page": 3,
+      "printed_page": "not detected; PDF p. 3",
+      "summary": "the system is not as important in this task, the growth in token usage and time to make the decision is slower."
+    },
+    {
+      "section": "16",
+      "heading": "PDF p. 4: Abstract (090379868253cb62:p4:16:ddc0041a7cfc)",
+      "pdf_page": 4,
+      "printed_page": "not detected; PDF p. 4",
+      "summary": "TABLE I AGENT REASONING BEFORE AND AFTER EACHAPICALL(FIRST FOUR TURNS OF THE ROUTER SESSION;GPT-6-LUNA). TEXT IS QUOTED VERBATIM FROM THE SESSION JOURNAL. Turn Before: agent’s reasoning After: agent’s check of the result Decision 1 The goal begins with an ACPF solve of the input case, which provides the steady state needed for the HIL comparison. The base IEEE 33 ACPF converged in 4 iterations at S0. V oltage ranges from"
+    },
+    {
+      "section": "17",
+      "heading": "PDF p. 4: Abstract (090379868253cb62:p4:17:61c653b22ecd)",
+      "pdf_page": 4,
+      "printed_page": "not detected; PDF p. 4",
+      "summary": "0.924468 pu at bus 18 to 1.000000 pu; generation is 3.5573 MW, load is"
+    },
+    {
+      "section": "18",
+      "heading": "PDF p. 4: 3.4004 MW, losses are 0.1569 MW, and reactive generation is 2.1869 MV Ar. No (090379868253cb62:p4:18:660166c9d366)",
+      "pdf_page": 4,
+      "printed_page": "not detected; PDF p. 4",
+      "summary": "3.4004 MW, losses are 0.1569 MW, and reactive generation is 2.1869 MV Ar. No HIL comparison has been performed yet. proceed 2 The goal asks to compare the base-case ACPF with hardware in the loop, so run the HIL comparison on the latest steady state, S0. The base-state HIL comparison passed at all 33 buses. The largest magnitude difference was +0.0479% at bus 25 (96% of the limit), and the largest angle difference was−0.1474 ◦ at bus 16 (98% of the limit). proceed 3 The base HIL comparison passed, so proceed with the first requested branch change and solve ACPF before its HIL comparison. The latest result is converged ACPF steady state S1 with branch 8-21 in service. Compared with S0, minimum voltage increased from 0.924468 pu to 0.938159 pu,"
+    },
+    {
+      "section": "19",
+      "heading": "PDF p. 4: 3.4004 MW, losses are 0.1569 MW, and reactive generation is 2.1869 MV Ar. No (090379868253cb62:p4:19:e9cf8f867d90)",
+      "pdf_page": 4,
+      "printed_page": "not detected; PDF p. 4",
+      "summary": "generation from 3.5573 MW to 3.5821 MW, load from 3.4004 MW to 3.4525 MW,"
+    },
+    {
+      "section": "20",
+      "heading": "PDF p. 4: 3.4004 MW, losses are 0.1569 MW, and reactive generation is 2.1869 MV Ar. No (090379868253cb62:p4:20:4971692487e3)",
+      "pdf_page": 4,
+      "printed_page": "not detected; PDF p. 4",
+      "summary": "and losses decreased from 0.1569 MW to 0.1296 MW. The S0 HIL comparison passed; S1 still needs its HIL comparison. proceed 4 The requested sequence requires running HIL after each ACPF state. Run the HIL on the latest state S1, which adds tie 8-21 to the base configuration. The latest HIL comparison for S1 passed: all 33 buses are within the 0.05% voltage and 0.15 ◦ angle limits. The largest S1 differences are +0.0444% at bus 25 and"
+    },
+    {
+      "section": "21",
+      "heading": "PDF p. 4: 3.4004 MW, losses are 0.1569 MW, and reactive generation is 2.1869 MV Ar. No (090379868253cb62:p4:21:13e54d33871e)",
+      "pdf_page": 4,
+      "printed_page": "not detected; PDF p. 4",
+      "summary": "−0.1149◦ at bus 18; the S0 start-state angle difference of−0.1473 ◦ at bus 16 is"
+    },
+    {
+      "section": "22",
+      "heading": "PDF p. 4: 3.4004 MW, losses are 0.1569 MW, and reactive generation is 2.1869 MV Ar. No (090379868253cb62:p4:22:5931af7e9215)",
+      "pdf_page": 4,
+      "printed_page": "not detected; PDF p. 4",
+      "summary": "near its limit. Branch 8-21 is in service, so proceed from S1 and add branch 9-15."
+    },
+    {
+      "section": "23",
+      "heading": "PDF p. 4: 3.4004 MW, losses are 0.1569 MW, and reactive generation is 2.1869 MV Ar. No (090379868253cb62:p4:23:6a1b70f5e59c)",
+      "pdf_page": 4,
+      "printed_page": "not detected; PDF p. 4",
+      "summary": "proceed Fig. 6. Token usage (left axis, column) and duration of the full agentic loop (right axis, line) for Prompt 2 IV. OTHERFINDINGS ANDNEGATIVERESULTS Since this is the first experience with agentic AI operating multiple software items in continuity as opposed to discrete unidirectional sequence, it comes with negative results. The first important result is that our agentic AI found it difficult to switch between multiple backend packages. When switching between software backends, the agent copied the ExaGO action templates to Typhoon HIL, imposing ExaGO field which Typhoon HIL backend did not populate. The check prompted the agent to return and recalculate the whole step, forcing the validation on top of the existing message load. The 20-turn limit then ran out after tie 3 of 5. We were able to adjust the orchestrator, but the carryover of information between simulation rounds should be accounted for while designing iterative simulations with different backends. The experiments based on Prompt 2 revealed a series of issues. First, we overlooked the fact that humans can assume the settling of a transient naturally, while the agents cannot. The report that Typhoon HIL backend sent to the agent in- cluded only a snapshot of the system. The agent was receiving numbers that sometimes belonged to the transient, but falsely assumed that it was seeing the steady state. It is important to time the reporting to a point when the transient has settled."
+    },
+    {
+      "section": "24",
+      "heading": "PDF p. 4: 3.4004 MW, losses are 0.1569 MW, and reactive generation is 2.1869 MV Ar. No (090379868253cb62:p4:24:e0eb5faf68f7)",
+      "pdf_page": 4,
+      "printed_page": "not detected; PDF p. 4",
+      "summary": "Another problem confirmed while running Prompt 2 is latency. We anticipated delays associated with internet based apps, plus the time it would naturally take for the agent to make decision. As we were determining how often the agent should check Typhoon HIL state, we found the following results. Outputting the report every 10 seconds results in the agent missing a reporting cycle and reacting to the wrong data. From the existing 10 runs per model, gpt-4o and gpt-6-luna were the only models with average reaction time of under 10s,"
+    },
+    {
+      "section": "25",
+      "heading": "PDF p. 4: 3.4004 MW, losses are 0.1569 MW, and reactive generation is 2.1869 MV Ar. No (090379868253cb62:p4:25:720ce578b716)",
+      "pdf_page": 4,
+      "printed_page": "not detected; PDF p. 4",
+      "summary": "gemini-4-argon and gpt-5 took an average 15.8 and 16.8s, and"
+    },
+    {
+      "section": "26",
+      "heading": "PDF p. 4: 3.4004 MW, losses are 0.1569 MW, and reactive generation is 2.1869 MV Ar. No (090379868253cb62:p4:26:9f9cceaa2083)",
+      "pdf_page": 4,
+      "printed_page": "not detected; PDF p. 4",
+      "summary": "gemini-4-argon had maximum 36.2s. Finally, the performance of different vendors and different models was not in the scope of this study. We can, however, communicate some results from our test runs, as follows: there were 10 test runs per model, including gpt-4o, gpt-5, gpt-6-luna, gemini-3.1-pro-preview, gemini-3.8-flash, gemini- 4-argon. All six models were able to operate the simulation for Prompt 1. We found that gpt-5 used over 1.2 million tokens for 10 sessions, although the other GPT models used around 1 million, and 215,827 completion tokens (for comparison, gpt-4o used 35,549). We could trace the reason to extreme verbosity of internal reasoning and output, with no bearing on the quality of solution. Some of the relative performance for Prompt 2 was reported in the latency context. In principle, the findings from Prompt 2 confirm the findings from Prompt 1: gpt-5 was found by far most resource intensive. V. CONCLUSIONS ANDFUTUREWORK As the development of large language model progresses, it creates more opportunities for automating power system"
+    },
+    {
+      "section": "27",
+      "heading": "PDF p. 5: 3.4004 MW, losses are 0.1569 MW, and reactive generation is 2.1869 MV Ar. No (090379868253cb62:p5:27:76b2264b629d)",
+      "pdf_page": 5,
+      "printed_page": "not detected; PDF p. 5",
+      "summary": "TABLE II AGENT REASONING BEFORE AND AFTER EACHAPICALL IN THEHILWATCH SESSION(PROMPT2;GPT-6-LUNA). TEXT IS QUOTED VERBATIM FROM THE SESSION JOURNAL. Turn Action Before: agent’s reasoning After: agent’s check of the result Decision 1 start HIL Start the HIL simulation in its normal state and obtain the first voltage report."
+    },
+    {
+      "section": "28",
+      "heading": "PDF p. 5: 3.4004 MW, losses are 0.1569 MW, and reactive generation is 2.1869 MV Ar. No (090379868253cb62:p5:28:c57368dbb4ec)",
+      "pdf_page": 5,
+      "printed_page": "not detected; PDF p. 5",
+      "summary": "Report 1 at 01:00 shows the lowest voltage is 0.9245 pu at bus 18; no"
+    },
+    {
+      "section": "29",
+      "heading": "PDF p. 5: 3.4004 MW, losses are 0.1569 MW, and reactive generation is 2.1869 MV Ar. No (090379868253cb62:p5:29:cfc862bd25bc)",
+      "pdf_page": 5,
+      "printed_page": "not detected; PDF p. 5",
+      "summary": "bus is below 0.92 pu. There is no earlier report to compare, and no tie has been closed. proceed 2 wait No voltage has fallen below the 0.92 pu threshold, so the goal does not call for closing a tie. Continue watching for the next report."
+    },
+    {
+      "section": "30",
+      "heading": "PDF p. 5: 3.4004 MW, losses are 0.1569 MW, and reactive generation is 2.1869 MV Ar. No (090379868253cb62:p5:30:aaa2865f8ef3)",
+      "pdf_page": 5,
+      "printed_page": "not detected; PDF p. 5",
+      "summary": "Report 2 at 02:00 shows the lowest voltage is 0.9245 pu at bus 18,"
+    },
+    {
+      "section": "31",
+      "heading": "PDF p. 5: 3.4004 MW, losses are 0.1569 MW, and reactive generation is 2.1869 MV Ar. No (090379868253cb62:p5:31:c067b4577723)",
+      "pdf_page": 5,
+      "printed_page": "not detected; PDF p. 5",
+      "summary": "unchanged from Report 1 at 01:00. The bus readings show no change since the last report; no voltage is below 0.92 pu, and no ties have been closed. proceed 3 wait No bus has fallen below the 0.92 pu threshold, so the goal does not call for closing a tie. Continue watching for the next report."
+    },
+    {
+      "section": "32",
+      "heading": "PDF p. 5: 3.4004 MW, losses are 0.1569 MW, and reactive generation is 2.1869 MV Ar. No (090379868253cb62:p5:32:747cbf1673b2)",
+      "pdf_page": 5,
+      "printed_page": "not detected; PDF p. 5",
+      "summary": "Report 3 at 03:00 shows the lowest voltage is 0.9176 pu at bus 18,"
+    },
+    {
+      "section": "33",
+      "heading": "PDF p. 5: 3.4004 MW, losses are 0.1569 MW, and reactive generation is 2.1869 MV Ar. No (090379868253cb62:p5:33:c4a4887783be)",
+      "pdf_page": 5,
+      "printed_page": "not detected; PDF p. 5",
+      "summary": "below 0.92 pu; it fell from 0.9245 pu at bus 18 in both earlier reports. Bus voltages along the feeder have declined, and no tie has been closed. The 18-33 tie is directly connected to bus 18, so it is the closest tie. proceed 4 close tie 18-33 The voltage at bus 18 is below the goal threshold. Close the directly connected 18-33 tie, then check the next report to see whether all voltages are at or above 0.92 pu."
+    },
+    {
+      "section": "34",
+      "heading": "PDF p. 5: 3.4004 MW, losses are 0.1569 MW, and reactive generation is 2.1869 MV Ar. No (090379868253cb62:p5:34:87bbcede8b84)",
+      "pdf_page": 5,
+      "printed_page": "not detected; PDF p. 5",
+      "summary": "Report 4 at 04:00 shows the lowest voltage is 0.9227 pu at bus 18, up"
+    },
+    {
+      "section": "35",
+      "heading": "PDF p. 5: 3.4004 MW, losses are 0.1569 MW, and reactive generation is 2.1869 MV Ar. No (090379868253cb62:p5:35:931263750acc)",
+      "pdf_page": 5,
+      "printed_page": "not detected; PDF p. 5",
+      "summary": "from 0.9176 pu at bus 18 in Report 3. All buses are now at or above 0.92 pu, so the goal threshold has been reached. Closing tie 18-33"
+    },
+    {
+      "section": "36",
+      "heading": "PDF p. 5: 3.4004 MW, losses are 0.1569 MW, and reactive generation is 2.1869 MV Ar. No (090379868253cb62:p5:36:d72bb4187a1e)",
+      "pdf_page": 5,
+      "printed_page": "not detected; PDF p. 5",
+      "summary": "worked for the threshold; buses 8–18 improved, while buses 26–33"
+    },
+    {
+      "section": "37",
+      "heading": "PDF p. 5: 3.4004 MW, losses are 0.1569 MW, and reactive generation is 2.1869 MV Ar. No (090379868253cb62:p5:37:8def60f80a76)",
+      "pdf_page": 5,
+      "printed_page": "not detected; PDF p. 5",
+      "summary": "declined slightly since the last report. proceed 5 wait The voltages are all back at or above 0.92 pu after closing the closest tie, and the watch is not finished, so continue to the next report without switching another tie."
+    },
+    {
+      "section": "38",
+      "heading": "PDF p. 5: 3.4004 MW, losses are 0.1569 MW, and reactive generation is 2.1869 MV Ar. No (090379868253cb62:p5:38:aa22f2fff868)",
+      "pdf_page": 5,
+      "printed_page": "not detected; PDF p. 5",
+      "summary": "Report 5 at 05:00 shows the lowest voltage is 0.9227 pu at bus 18,"
+    },
+    {
+      "section": "39",
+      "heading": "PDF p. 5: 3.4004 MW, losses are 0.1569 MW, and reactive generation is 2.1869 MV Ar. No (090379868253cb62:p5:39:3c7216fb3064)",
+      "pdf_page": 5,
+      "printed_page": "not detected; PDF p. 5",
+      "summary": "unchanged from Report 4 at 04:00 and up from 0.9176 pu at bus 18 in"
+    },
+    {
+      "section": "40",
+      "heading": "PDF p. 5: 3.4004 MW, losses are 0.1569 MW, and reactive generation is 2.1869 MV Ar. No (090379868253cb62:p5:40:b2112e1628ef)",
+      "pdf_page": 5,
+      "printed_page": "not detected; PDF p. 5",
+      "summary": "Report 3. All bus voltages are at or above 0.92 pu. Closing tie 18-33"
+    },
+    {
+      "section": "41",
+      "heading": "PDF p. 5: 3.4004 MW, losses are 0.1569 MW, and reactive generation is 2.1869 MV Ar. No (090379868253cb62:p5:41:bbbeb196e844)",
+      "pdf_page": 5,
+      "printed_page": "not detected; PDF p. 5",
+      "summary": "worked to restore the threshold, and no additional tie has been closed. proceed 6-9 wait ... ... proceed 10 wait The threshold is currently met, and the watch has one report remaining. Make no further switching changes; wait for the final report so the simulation can finish."
+    },
+    {
+      "section": "42",
+      "heading": "PDF p. 5: 3.4004 MW, losses are 0.1569 MW, and reactive generation is 2.1869 MV Ar. No (090379868253cb62:p5:42:bb26edc2ce43)",
+      "pdf_page": 5,
+      "printed_page": "not detected; PDF p. 5",
+      "summary": "Report 10 at 10:00 shows the lowest voltage is 0.9227 pu at bus 18,"
+    },
+    {
+      "section": "43",
+      "heading": "PDF p. 5: 3.4004 MW, losses are 0.1569 MW, and reactive generation is 2.1869 MV Ar. No (090379868253cb62:p5:43:e8d61a89d782)",
+      "pdf_page": 5,
+      "printed_page": "not detected; PDF p. 5",
+      "summary": "unchanged from Reports 4–9 and above the 0.92 pu threshold; all buses are at or above 0.92 pu. Every bus changed by−0.0000 pu since the last report. Tie 18-33 remains closed and previously raised the minimum from 0.9176 pu at bus 18 to 0.9227 pu, restoring the threshold. stop simulations. Most of the work in the past two years was focused on steady state, and, more recently, transient agentic AI. We attempted to take the research one step forward and experiment with a HIL agent. Specifically, we tested two new skills which would be necessary for a HIL agent: the ability to frequently switch between multiple software backends and the ability to monitor the system in real time and take actions when necessary. This study created a proof-of-concept HIL agent based on AgentiGrid, our existing steady-state and transient power system agentic AI. While the proposed HIL agentic AI is basic, we were able to identify and close some capability gaps and produce a successful steady-state simulation using the Typhoon HIL backend. We also found and report some negative results, including the agent’s difficulty in moving between software tools, high latency, and the agent applying switching actions before the simulation settles into steady state. This study is an initial step toward further discussion, and we hope to elicit feedback to inform next-generation HIL agentic AI."
+    }
+  ]
+}

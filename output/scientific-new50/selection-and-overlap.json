@@ -1,0 +1,26 @@
+{
+  "baseline": "815ddfc",
+  "csv_records": 5000,
+  "jsonl_records": 5000,
+  "pdf_files_present": 5000,
+  "old_unique_manifest_papers": 99,
+  "old_pdfs_read_or_reprocessed": 0,
+  "overlap_matches": [
+    {
+      "record_id": "AX-2611_34563v1",
+      "hash_match": true,
+      "doi_match": false,
+      "title_match": true
+    }
+  ],
+  "new_metadata_duplicate_hash_rows": 0,
+  "pilot_selected": 50,
+  "selected_hashes_verified_against_actual_pdf": 50,
+  "selected_csv_jsonl_field_agreement": 50,
+  "selected_overlap_with_old": 0,
+  "metadata_inputs_sha256": {
+    "metadata.csv": "5938ee25213fbf29b29cd48671c3462a6b651372bdea64296baa2c0903bc66cb",
+    "metadata.jsonl": "33fd8453492373c1b4667b754bdb83cbeea0a89ba912fef3e91e8283fc2e199b"
+  },
+  "scope": "Metadata-only inventory of5000, exactly50 new selected PDFs for preprocessing; no old corpus reprocessing. Overlap based on supplied hashes/DOIs/titles; remaining4950PDFs not rehashed."
+}

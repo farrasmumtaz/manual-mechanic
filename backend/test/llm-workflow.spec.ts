@@ -213,6 +213,7 @@ it('requires clarification instead of repairing a low-confidence diagnosis', asy
   diagnosis.confidence = 0.4;
   const escalated = await agent.chat('Gejalanya belum jelas', result.case.id, true);
   expect(escalated.case.status).toBe('dieskalasi');
+  expect(escalated.case.state.investigation_outcome.status).toBe('escalated');
   expect(await db.client.workOrder.findFirst({ where: { case_id: result.case.id } })).toMatchObject({ title: 'Eskalasi diagnosis Pump-91', status: 'terjadwal' });
 }));
 
@@ -256,4 +257,38 @@ it('runs the autonomous monitor workflow without a chat request and skips the ne
   expect(await db.client.maintenanceCase.count({ where: { pump_id: 'Pump-91' } })).toBe(1);
   expect(await db.client.workOrder.count({ where: { pump_id: 'Pump-91' } })).toBe(1);
   expect(fetch).not.toHaveBeenCalled();
+}));
+
+it('V.0.3 policy path records a real normal terminal without maintenance actions', async () => fixture(async () => {
+  const network = jest.spyOn(globalThis, 'fetch').mockRejectedValue(Error('No external requests'));
+  await testModule.get(SimService).init(['Pump-91']);
+  diagnosis.label = 'normal'; diagnosis.probs = { normal: 1 }; diagnosis.is_anomaly = false;
+  const result = await agent.diagnose('Pump-91', '', 'manual', false);
+  expect(result.status).toBe('tidak_ada_gangguan');
+  expect(await db.client.workOrder.count({ where: { case_id: result.id } })).toBe(0);
+  expect(network).not.toHaveBeenCalled();
+}));
+
+it('V.0.3 policy path creates an isolated sensor-inspection order using production tools', async () => fixture(async () => {
+  const network = jest.spyOn(globalThis, 'fetch').mockRejectedValue(Error('No external requests'));
+  await testModule.get(SimService).init(['Pump-91']);
+  jest.spyOn(tools, 'check_sensor_validity').mockResolvedValue({ valid: false, suspect_sensors: ['PS1'] });
+  const result = await agent.diagnose('Pump-91', '', 'manual', false);
+  expect(result.status).toBe('sensor_bermasalah');
+  expect(await db.client.workOrder.count({ where: { case_id: result.id } })).toBe(1);
+  expect(network).not.toHaveBeenCalled();
+}));
+
+it('V.0.3 policy high-risk action requires supervisor approval and cannot execute twice', async () => fixture(async () => {
+  const network = jest.spyOn(globalThis, 'fetch').mockRejectedValue(Error('No external requests'));
+  await testModule.get(SimService).init(['Pump-91']);
+  const result = await agent.diagnose('Pump-91', '', 'manual', false);
+  expect(result.status).toBe('menunggu_persetujuan');
+  expect(await db.client.workOrder.count({ where: { case_id: result.id } })).toBe(0);
+  const api = new ApiController(db, agent, cases, llm, {} as never, tools as never, {} as never, {} as never, {} as never);
+  await expect(api.approve(result.id, 'teknisi')).rejects.toMatchObject({ status: 403 });
+  await api.approve(result.id, 'supervisor');
+  await expect(api.approve(result.id, 'supervisor')).rejects.toMatchObject({ status: 400 });
+  expect(await db.client.workOrder.count({ where: { case_id: result.id } })).toBe(1);
+  expect(network).not.toHaveBeenCalled();
 }));

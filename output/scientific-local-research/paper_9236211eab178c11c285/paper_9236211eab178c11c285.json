@@ -1,0 +1,832 @@
+{
+  "scope": "general",
+  "manufacturer": "Not applicable: scientific research, not manufacturer documentation",
+  "publisher": "MDPI",
+  "source_host": "doi.org (resolver; original download host not established)",
+  "document_number": "10.3390/app152111414",
+  "revision": "Not stated: source identified by DOI or SHA-256",
+  "url": "https://doi.org/10.3390/app152111414",
+  "source_sha256": "e65ebdf770f9d152cda2b6c889f8bc0f13add0af3d2832bd092e164656b2a57f",
+  "rights_status": "local_research_unverified",
+  "applicability": [],
+  "locations": {
+    "1 PDF p. 1: Abstract (e65ebdf770f9d152:p1:1:31e6e3143320)": {
+      "section": "1",
+      "pdf_page": 1,
+      "printed_page": "not detected; PDF p. 1"
+    },
+    "2 PDF p. 1: Abstract (e65ebdf770f9d152:p1:2:a68fbd9c2b28)": {
+      "section": "2",
+      "pdf_page": 1,
+      "printed_page": "not detected; PDF p. 1"
+    },
+    "3 PDF p. 2: 1. Introduction (e65ebdf770f9d152:p2:3:0f36697a979e)": {
+      "section": "3",
+      "pdf_page": 2,
+      "printed_page": "2 of 31"
+    },
+    "4 PDF p. 2: 1.1. Current Limitations in Machinery Health Monitoring (e65ebdf770f9d152:p2:4:3451d7f15cc7)": {
+      "section": "4",
+      "pdf_page": 2,
+      "printed_page": "2 of 31"
+    },
+    "5 PDF p. 2: 1.2. Evolution Toward Autonomous Industrial Intelligence (e65ebdf770f9d152:p2:5:b43f85b06fa9)": {
+      "section": "5",
+      "pdf_page": 2,
+      "printed_page": "2 of 31"
+    },
+    "6 PDF p. 2: 1.2. Evolution Toward Autonomous Industrial Intelligence (e65ebdf770f9d152:p2:6:e2d7c68d4c17)": {
+      "section": "6",
+      "pdf_page": 2,
+      "printed_page": "2 of 31"
+    },
+    "7 PDF p. 2: 1.3. Multi-Agent Systems in Industrial Applications (e65ebdf770f9d152:p2:7:38d101c63cb1)": {
+      "section": "7",
+      "pdf_page": 2,
+      "printed_page": "2 of 31"
+    },
+    "8 PDF p. 3: 1.3. Multi-Agent Systems in Industrial Applications (e65ebdf770f9d152:p3:8:226d882c04c3)": {
+      "section": "8",
+      "pdf_page": 3,
+      "printed_page": "3 of 31"
+    },
+    "9 PDF p. 3: 1.4. Research Gap and Motivation (e65ebdf770f9d152:p3:9:0ca8220b8a8d)": {
+      "section": "9",
+      "pdf_page": 3,
+      "printed_page": "3 of 31"
+    },
+    "10 PDF p. 3: 1.4. Research Gap and Motivation (e65ebdf770f9d152:p3:10:ced11c276999)": {
+      "section": "10",
+      "pdf_page": 3,
+      "printed_page": "3 of 31"
+    },
+    "11 PDF p. 4: 1.4. Research Gap and Motivation (e65ebdf770f9d152:p4:11:f8a6ae57f520)": {
+      "section": "11",
+      "pdf_page": 4,
+      "printed_page": "4 of 31"
+    },
+    "12 PDF p. 4: 1.4. Research Gap and Motivation (e65ebdf770f9d152:p4:12:4c79d0d0db65)": {
+      "section": "12",
+      "pdf_page": 4,
+      "printed_page": "4 of 31"
+    },
+    "13 PDF p. 4: 1.4. Research Gap and Motivation (e65ebdf770f9d152:p4:13:61c69db7a0a4)": {
+      "section": "13",
+      "pdf_page": 4,
+      "printed_page": "4 of 31"
+    },
+    "14 PDF p. 4: 1.4. Research Gap and Motivation (e65ebdf770f9d152:p4:14:d3213b370dd8)": {
+      "section": "14",
+      "pdf_page": 4,
+      "printed_page": "4 of 31"
+    },
+    "15 PDF p. 4: 1.4. Research Gap and Motivation (e65ebdf770f9d152:p4:15:4ab6d8ec9cef)": {
+      "section": "15",
+      "pdf_page": 4,
+      "printed_page": "4 of 31"
+    },
+    "16 PDF p. 4: 1.5. Objectives and Contributions (e65ebdf770f9d152:p4:16:22a2dfd31d8b)": {
+      "section": "16",
+      "pdf_page": 4,
+      "printed_page": "4 of 31"
+    },
+    "17 PDF p. 4: 1.5. Objectives and Contributions (e65ebdf770f9d152:p4:17:333a3e5a3d23)": {
+      "section": "17",
+      "pdf_page": 4,
+      "printed_page": "4 of 31"
+    },
+    "18 PDF p. 5: 1.5. Objectives and Contributions (e65ebdf770f9d152:p5:18:b51441825a24)": {
+      "section": "18",
+      "pdf_page": 5,
+      "printed_page": "5 of 31"
+    },
+    "19 PDF p. 5: 1.5. Objectives and Contributions (e65ebdf770f9d152:p5:19:94ac1dfee61b)": {
+      "section": "19",
+      "pdf_page": 5,
+      "printed_page": "5 of 31"
+    },
+    "20 PDF p. 5: 1.5. Objectives and Contributions (e65ebdf770f9d152:p5:20:e02ddaab2a98)": {
+      "section": "20",
+      "pdf_page": 5,
+      "printed_page": "5 of 31"
+    },
+    "21 PDF p. 5: 2. Theoretical Framework (e65ebdf770f9d152:p5:21:c80c978dbddb)": {
+      "section": "21",
+      "pdf_page": 5,
+      "printed_page": "5 of 31"
+    },
+    "22 PDF p. 6: 2. Theoretical Framework (e65ebdf770f9d152:p6:22:f01c7d4c6f89)": {
+      "section": "22",
+      "pdf_page": 6,
+      "printed_page": "6 of 31"
+    },
+    "23 PDF p. 6: 2.1. Autonomous Intelligence Maturity Model (AIMM) (e65ebdf770f9d152:p6:23:8dbd54b0a07f)": {
+      "section": "23",
+      "pdf_page": 6,
+      "printed_page": "6 of 31"
+    },
+    "24 PDF p. 6: 2.1. Autonomous Intelligence Maturity Model (AIMM) (e65ebdf770f9d152:p6:24:938a1c1fcb21)": {
+      "section": "24",
+      "pdf_page": 6,
+      "printed_page": "6 of 31"
+    },
+    "25 PDF p. 6: 2.1. Autonomous Intelligence Maturity Model (AIMM) (e65ebdf770f9d152:p6:25:e9e166944b78)": {
+      "section": "25",
+      "pdf_page": 6,
+      "printed_page": "6 of 31"
+    },
+    "26 PDF p. 6: 2.1. Autonomous Intelligence Maturity Model (AIMM) (e65ebdf770f9d152:p6:26:9fd65fc8c58b)": {
+      "section": "26",
+      "pdf_page": 6,
+      "printed_page": "6 of 31"
+    },
+    "27 PDF p. 6: 2.1. Autonomous Intelligence Maturity Model (AIMM) (e65ebdf770f9d152:p6:27:d96cf3db9a54)": {
+      "section": "27",
+      "pdf_page": 6,
+      "printed_page": "6 of 31"
+    },
+    "28 PDF p. 7: 2.1. Autonomous Intelligence Maturity Model (AIMM) (e65ebdf770f9d152:p7:28:7f578ec449f0)": {
+      "section": "28",
+      "pdf_page": 7,
+      "printed_page": "7 of 31"
+    },
+    "29 PDF p. 7: 2.1. Autonomous Intelligence Maturity Model (AIMM) (e65ebdf770f9d152:p7:29:5925dcdd66fc)": {
+      "section": "29",
+      "pdf_page": 7,
+      "printed_page": "7 of 31"
+    },
+    "30 PDF p. 7: 2.1. Autonomous Intelligence Maturity Model (AIMM) (e65ebdf770f9d152:p7:30:df5038c85a7c)": {
+      "section": "30",
+      "pdf_page": 7,
+      "printed_page": "7 of 31"
+    },
+    "31 PDF p. 7: 2.1. Autonomous Intelligence Maturity Model (AIMM) (e65ebdf770f9d152:p7:31:74e819aac60e)": {
+      "section": "31",
+      "pdf_page": 7,
+      "printed_page": "7 of 31"
+    },
+    "32 PDF p. 7: 2.1. Autonomous Intelligence Maturity Model (AIMM) (e65ebdf770f9d152:p7:32:6b6afd3caba3)": {
+      "section": "32",
+      "pdf_page": 7,
+      "printed_page": "7 of 31"
+    },
+    "33 PDF p. 7: 2.1. Autonomous Intelligence Maturity Model (AIMM) (e65ebdf770f9d152:p7:33:347b7faafdcf)": {
+      "section": "33",
+      "pdf_page": 7,
+      "printed_page": "7 of 31"
+    },
+    "34 PDF p. 8: 2.2. Multi-Agent Architecture Design Principles (e65ebdf770f9d152:p8:34:15434ae1c291)": {
+      "section": "34",
+      "pdf_page": 8,
+      "printed_page": "8 of 31"
+    },
+    "35 PDF p. 8: 2.2.1. Agent Specialization and Role Definition (e65ebdf770f9d152:p8:35:3d28de584193)": {
+      "section": "35",
+      "pdf_page": 8,
+      "printed_page": "8 of 31"
+    },
+    "36 PDF p. 8: 2.2.1. Agent Specialization and Role Definition (e65ebdf770f9d152:p8:36:10a0bd919d0c)": {
+      "section": "36",
+      "pdf_page": 8,
+      "printed_page": "8 of 31"
+    },
+    "37 PDF p. 8: 2.2.2. Communication Protocols and Information Sharing (e65ebdf770f9d152:p8:37:bd0e59d77bd2)": {
+      "section": "37",
+      "pdf_page": 8,
+      "printed_page": "8 of 31"
+    },
+    "38 PDF p. 9: 2.2.3. Learning and Adaptation Mechanisms (e65ebdf770f9d152:p9:38:5d14d5c634f1)": {
+      "section": "38",
+      "pdf_page": 9,
+      "printed_page": "9 of 31"
+    },
+    "39 PDF p. 9: 2.3. Federated Learning for Industrial AI (e65ebdf770f9d152:p9:39:1dad01b7022a)": {
+      "section": "39",
+      "pdf_page": 9,
+      "printed_page": "9 of 31"
+    },
+    "40 PDF p. 9: 2.3. Federated Learning for Industrial AI (e65ebdf770f9d152:p9:40:67f727fac0e0)": {
+      "section": "40",
+      "pdf_page": 9,
+      "printed_page": "9 of 31"
+    },
+    "41 PDF p. 9: 2.4. Human-Centric Collaborative Intelligence (e65ebdf770f9d152:p9:41:2f058fefa685)": {
+      "section": "41",
+      "pdf_page": 9,
+      "printed_page": "9 of 31"
+    },
+    "42 PDF p. 10: 2.4. Human-Centric Collaborative Intelligence (e65ebdf770f9d152:p10:42:99f65f7dcb71)": {
+      "section": "42",
+      "pdf_page": 10,
+      "printed_page": "10 of 31"
+    },
+    "43 PDF p. 10: 2.4. Human-Centric Collaborative Intelligence (e65ebdf770f9d152:p10:43:a2be22fa05db)": {
+      "section": "43",
+      "pdf_page": 10,
+      "printed_page": "10 of 31"
+    },
+    "44 PDF p. 10: 3. Materials and Methods (e65ebdf770f9d152:p10:44:5bf0c4148528)": {
+      "section": "44",
+      "pdf_page": 10,
+      "printed_page": "10 of 31"
+    },
+    "45 PDF p. 10: 3.1. Multi-Agent System Architecture (e65ebdf770f9d152:p10:45:64942edba540)": {
+      "section": "45",
+      "pdf_page": 10,
+      "printed_page": "10 of 31"
+    },
+    "46 PDF p. 11: 3.1. Multi-Agent System Architecture (e65ebdf770f9d152:p11:46:df6549b7f52d)": {
+      "section": "46",
+      "pdf_page": 11,
+      "printed_page": "11 of 31"
+    },
+    "47 PDF p. 11: 3.1. Multi-Agent System Architecture (e65ebdf770f9d152:p11:47:f56c4481ec19)": {
+      "section": "47",
+      "pdf_page": 11,
+      "printed_page": "11 of 31"
+    },
+    "48 PDF p. 11: 3.1. Multi-Agent System Architecture (e65ebdf770f9d152:p11:48:f0eb35fef032)": {
+      "section": "48",
+      "pdf_page": 11,
+      "printed_page": "11 of 31"
+    },
+    "49 PDF p. 11: 3.1. Multi-Agent System Architecture (e65ebdf770f9d152:p11:49:f971425f41ed)": {
+      "section": "49",
+      "pdf_page": 11,
+      "printed_page": "11 of 31"
+    },
+    "50 PDF p. 11: 3.1. Multi-Agent System Architecture (e65ebdf770f9d152:p11:50:d418de6bef21)": {
+      "section": "50",
+      "pdf_page": 11,
+      "printed_page": "11 of 31"
+    },
+    "51 PDF p. 12: 3.2. Implementation Environment (e65ebdf770f9d152:p12:51:adca5bb8aca0)": {
+      "section": "51",
+      "pdf_page": 12,
+      "printed_page": "12 of 31"
+    },
+    "52 PDF p. 12: 3.2. Implementation Environment (e65ebdf770f9d152:p12:52:ae7620217bce)": {
+      "section": "52",
+      "pdf_page": 12,
+      "printed_page": "12 of 31"
+    },
+    "53 PDF p. 12: 3.3. Experimental Design and Validation Methodology (e65ebdf770f9d152:p12:53:00b4b8c95a07)": {
+      "section": "53",
+      "pdf_page": 12,
+      "printed_page": "12 of 31"
+    },
+    "54 PDF p. 12: 3.3. Experimental Design and Validation Methodology (e65ebdf770f9d152:p12:54:c4474a9d9f9f)": {
+      "section": "54",
+      "pdf_page": 12,
+      "printed_page": "12 of 31"
+    },
+    "55 PDF p. 12: 3.3. Experimental Design and Validation Methodology (e65ebdf770f9d152:p12:55:b02ff194274f)": {
+      "section": "55",
+      "pdf_page": 12,
+      "printed_page": "12 of 31"
+    },
+    "56 PDF p. 13: 3.3. Experimental Design and Validation Methodology (e65ebdf770f9d152:p13:56:09210d86dda3)": {
+      "section": "56",
+      "pdf_page": 13,
+      "printed_page": "13 of 31"
+    },
+    "57 PDF p. 13: 3.3. Experimental Design and Validation Methodology (e65ebdf770f9d152:p13:57:14f439e44237)": {
+      "section": "57",
+      "pdf_page": 13,
+      "printed_page": "13 of 31"
+    },
+    "58 PDF p. 13: 3.3. Experimental Design and Validation Methodology (e65ebdf770f9d152:p13:58:a1045b0a4b9f)": {
+      "section": "58",
+      "pdf_page": 13,
+      "printed_page": "13 of 31"
+    },
+    "59 PDF p. 13: 3.3. Experimental Design and Validation Methodology (e65ebdf770f9d152:p13:59:6fed48dc3cef)": {
+      "section": "59",
+      "pdf_page": 13,
+      "printed_page": "13 of 31"
+    },
+    "60 PDF p. 13: 3.3. Experimental Design and Validation Methodology (e65ebdf770f9d152:p13:60:b7db53e31541)": {
+      "section": "60",
+      "pdf_page": 13,
+      "printed_page": "13 of 31"
+    },
+    "61 PDF p. 13: 3.3. Experimental Design and Validation Methodology (e65ebdf770f9d152:p13:61:ee1a7df76861)": {
+      "section": "61",
+      "pdf_page": 13,
+      "printed_page": "13 of 31"
+    },
+    "62 PDF p. 13: 4. Results (e65ebdf770f9d152:p13:62:62142059f88d)": {
+      "section": "62",
+      "pdf_page": 13,
+      "printed_page": "13 of 31"
+    },
+    "63 PDF p. 13: 4.1. Agent Performance Analysis (e65ebdf770f9d152:p13:63:ccff6f6bc1d5)": {
+      "section": "63",
+      "pdf_page": 13,
+      "printed_page": "13 of 31"
+    },
+    "64 PDF p. 13: 4.1. Agent Performance Analysis (e65ebdf770f9d152:p13:64:e65dfd0947c3)": {
+      "section": "64",
+      "pdf_page": 13,
+      "printed_page": "13 of 31"
+    },
+    "65 PDF p. 13: 4.1. Agent Performance Analysis (e65ebdf770f9d152:p13:65:a3f762c883e7)": {
+      "section": "65",
+      "pdf_page": 13,
+      "printed_page": "13 of 31"
+    },
+    "66 PDF p. 14: 4.1. Agent Performance Analysis (e65ebdf770f9d152:p14:66:01c183fbcaa1)": {
+      "section": "66",
+      "pdf_page": 14,
+      "printed_page": "14 of 31"
+    },
+    "67 PDF p. 14: 4.1. Agent Performance Analysis (e65ebdf770f9d152:p14:67:8e89739dc0cf)": {
+      "section": "67",
+      "pdf_page": 14,
+      "printed_page": "14 of 31"
+    },
+    "68 PDF p. 14: 4.2. Predictive Accuracy Assessment (e65ebdf770f9d152:p14:68:5de833b39ee3)": {
+      "section": "68",
+      "pdf_page": 14,
+      "printed_page": "14 of 31"
+    },
+    "69 PDF p. 15: 4.2. Predictive Accuracy Assessment (e65ebdf770f9d152:p15:69:ba3250e70dd3)": {
+      "section": "69",
+      "pdf_page": 15,
+      "printed_page": "15 of 31"
+    },
+    "70 PDF p. 15: 4.3. False Positive Rate Reduction (e65ebdf770f9d152:p15:70:5ea41f6529be)": {
+      "section": "70",
+      "pdf_page": 15,
+      "printed_page": "15 of 31"
+    },
+    "71 PDF p. 15: 4.3. False Positive Rate Reduction (e65ebdf770f9d152:p15:71:6c63eb7a7429)": {
+      "section": "71",
+      "pdf_page": 15,
+      "printed_page": "15 of 31"
+    },
+    "72 PDF p. 15: 4.4. Operational Efficiency Improvements (e65ebdf770f9d152:p15:72:1da93e438c0b)": {
+      "section": "72",
+      "pdf_page": 15,
+      "printed_page": "15 of 31"
+    },
+    "73 PDF p. 16: 4.4. Operational Efficiency Improvements (e65ebdf770f9d152:p16:73:4c071a3ca77f)": {
+      "section": "73",
+      "pdf_page": 16,
+      "printed_page": "16 of 31"
+    },
+    "74 PDF p. 16: 4.4. Operational Efficiency Improvements (e65ebdf770f9d152:p16:74:666198e11d21)": {
+      "section": "74",
+      "pdf_page": 16,
+      "printed_page": "16 of 31"
+    },
+    "75 PDF p. 16: 4.5. Learning Curve Analysis (e65ebdf770f9d152:p16:75:a44e36386013)": {
+      "section": "75",
+      "pdf_page": 16,
+      "printed_page": "16 of 31"
+    },
+    "76 PDF p. 16: 4.5. Learning Curve Analysis (e65ebdf770f9d152:p16:76:baa80bcad3c6)": {
+      "section": "76",
+      "pdf_page": 16,
+      "printed_page": "16 of 31"
+    },
+    "77 PDF p. 16: 4.5. Learning Curve Analysis (e65ebdf770f9d152:p16:77:23641bdc245d)": {
+      "section": "77",
+      "pdf_page": 16,
+      "printed_page": "16 of 31"
+    },
+    "78 PDF p. 16: 4.5. Learning Curve Analysis (e65ebdf770f9d152:p16:78:956d0b3af75f)": {
+      "section": "78",
+      "pdf_page": 16,
+      "printed_page": "16 of 31"
+    },
+    "79 PDF p. 17: 4.5. Learning Curve Analysis (e65ebdf770f9d152:p17:79:0a1f0d7c8889)": {
+      "section": "79",
+      "pdf_page": 17,
+      "printed_page": "17 of 31"
+    },
+    "80 PDF p. 17: 4.5. Learning Curve Analysis (e65ebdf770f9d152:p17:80:7c143ceb40c7)": {
+      "section": "80",
+      "pdf_page": 17,
+      "printed_page": "17 of 31"
+    },
+    "81 PDF p. 17: 4.6. Comparison with Traditional Systems (e65ebdf770f9d152:p17:81:3d73a071f6af)": {
+      "section": "81",
+      "pdf_page": 17,
+      "printed_page": "17 of 31"
+    },
+    "82 PDF p. 17: 4.6.1. Quantitative Performance Comparison (e65ebdf770f9d152:p17:82:b2650654b438)": {
+      "section": "82",
+      "pdf_page": 17,
+      "printed_page": "17 of 31"
+    },
+    "83 PDF p. 17: 4.6.1. Quantitative Performance Comparison (e65ebdf770f9d152:p17:83:5dbf24f1c202)": {
+      "section": "83",
+      "pdf_page": 17,
+      "printed_page": "17 of 31"
+    },
+    "84 PDF p. 17: 4.6.1. Quantitative Performance Comparison (e65ebdf770f9d152:p17:84:39291404ec1e)": {
+      "section": "84",
+      "pdf_page": 17,
+      "printed_page": "17 of 31"
+    },
+    "85 PDF p. 18: 4.6.1. Quantitative Performance Comparison (e65ebdf770f9d152:p18:85:5fb1f0a258d5)": {
+      "section": "85",
+      "pdf_page": 18,
+      "printed_page": "18 of 31"
+    },
+    "86 PDF p. 18: 4.6.1. Quantitative Performance Comparison (e65ebdf770f9d152:p18:86:87893fde0c46)": {
+      "section": "86",
+      "pdf_page": 18,
+      "printed_page": "18 of 31"
+    },
+    "87 PDF p. 18: 4.6.1. Quantitative Performance Comparison (e65ebdf770f9d152:p18:87:23427a54e216)": {
+      "section": "87",
+      "pdf_page": 18,
+      "printed_page": "18 of 31"
+    },
+    "88 PDF p. 18: 4.6.1. Quantitative Performance Comparison (e65ebdf770f9d152:p18:88:38c9ebfd4b4c)": {
+      "section": "88",
+      "pdf_page": 18,
+      "printed_page": "18 of 31"
+    },
+    "89 PDF p. 18: 4.6.1. Quantitative Performance Comparison (e65ebdf770f9d152:p18:89:d5772d844190)": {
+      "section": "89",
+      "pdf_page": 18,
+      "printed_page": "18 of 31"
+    },
+    "90 PDF p. 18: 4.6.1. Quantitative Performance Comparison (e65ebdf770f9d152:p18:90:54313020b7e2)": {
+      "section": "90",
+      "pdf_page": 18,
+      "printed_page": "18 of 31"
+    },
+    "91 PDF p. 18: 4.6.1. Quantitative Performance Comparison (e65ebdf770f9d152:p18:91:72d3752a9778)": {
+      "section": "91",
+      "pdf_page": 18,
+      "printed_page": "18 of 31"
+    },
+    "92 PDF p. 18: 4.6.1. Quantitative Performance Comparison (e65ebdf770f9d152:p18:92:208a5511910a)": {
+      "section": "92",
+      "pdf_page": 18,
+      "printed_page": "18 of 31"
+    },
+    "93 PDF p. 18: 4.6.1. Quantitative Performance Comparison (e65ebdf770f9d152:p18:93:fae5c8ede939)": {
+      "section": "93",
+      "pdf_page": 18,
+      "printed_page": "18 of 31"
+    },
+    "94 PDF p. 18: 4.6.1. Quantitative Performance Comparison (e65ebdf770f9d152:p18:94:5a6793ddf21e)": {
+      "section": "94",
+      "pdf_page": 18,
+      "printed_page": "18 of 31"
+    },
+    "95 PDF p. 18: 4.6.1. Quantitative Performance Comparison (e65ebdf770f9d152:p18:95:890dd14a1878)": {
+      "section": "95",
+      "pdf_page": 18,
+      "printed_page": "18 of 31"
+    },
+    "96 PDF p. 18: 4.6.1. Quantitative Performance Comparison (e65ebdf770f9d152:p18:96:1374aa80b9cf)": {
+      "section": "96",
+      "pdf_page": 18,
+      "printed_page": "18 of 31"
+    },
+    "97 PDF p. 18: 4.6.1. Quantitative Performance Comparison (e65ebdf770f9d152:p18:97:d2ff81e88c1d)": {
+      "section": "97",
+      "pdf_page": 18,
+      "printed_page": "18 of 31"
+    },
+    "98 PDF p. 18: 4.6.1. Quantitative Performance Comparison (e65ebdf770f9d152:p18:98:417dc19525bd)": {
+      "section": "98",
+      "pdf_page": 18,
+      "printed_page": "18 of 31"
+    },
+    "99 PDF p. 18: 4.6.1. Quantitative Performance Comparison (e65ebdf770f9d152:p18:99:b8b0a798fb37)": {
+      "section": "99",
+      "pdf_page": 18,
+      "printed_page": "18 of 31"
+    },
+    "100 PDF p. 18: 4.6.1. Quantitative Performance Comparison (e65ebdf770f9d152:p18:100:c4e2c330cfc4)": {
+      "section": "100",
+      "pdf_page": 18,
+      "printed_page": "18 of 31"
+    },
+    "101 PDF p. 18: 4.6.1. Quantitative Performance Comparison (e65ebdf770f9d152:p18:101:6a6b04dc0fde)": {
+      "section": "101",
+      "pdf_page": 18,
+      "printed_page": "18 of 31"
+    },
+    "102 PDF p. 18: 4.6.1. Quantitative Performance Comparison (e65ebdf770f9d152:p18:102:386fa187ab0c)": {
+      "section": "102",
+      "pdf_page": 18,
+      "printed_page": "18 of 31"
+    },
+    "103 PDF p. 19: 4.6.1. Quantitative Performance Comparison (e65ebdf770f9d152:p19:103:ef7b70b0c56b)": {
+      "section": "103",
+      "pdf_page": 19,
+      "printed_page": "19 of 31"
+    },
+    "104 PDF p. 19: 4.6.1. Quantitative Performance Comparison (e65ebdf770f9d152:p19:104:b1b016d83fbe)": {
+      "section": "104",
+      "pdf_page": 19,
+      "printed_page": "19 of 31"
+    },
+    "105 PDF p. 19: 4.6.1. Quantitative Performance Comparison (e65ebdf770f9d152:p19:105:f4090fba3481)": {
+      "section": "105",
+      "pdf_page": 19,
+      "printed_page": "19 of 31"
+    },
+    "106 PDF p. 19: 4.6.1. Quantitative Performance Comparison (e65ebdf770f9d152:p19:106:2dcac74132b5)": {
+      "section": "106",
+      "pdf_page": 19,
+      "printed_page": "19 of 31"
+    },
+    "107 PDF p. 19: 4.6.1. Quantitative Performance Comparison (e65ebdf770f9d152:p19:107:16791a33f5c7)": {
+      "section": "107",
+      "pdf_page": 19,
+      "printed_page": "19 of 31"
+    },
+    "108 PDF p. 19: 4.6.2. Qualitative Assessment Results (e65ebdf770f9d152:p19:108:5b059dfcd9ce)": {
+      "section": "108",
+      "pdf_page": 19,
+      "printed_page": "19 of 31"
+    },
+    "109 PDF p. 19: 4.6.2. Qualitative Assessment Results (e65ebdf770f9d152:p19:109:5c0e0ff0c06e)": {
+      "section": "109",
+      "pdf_page": 19,
+      "printed_page": "19 of 31"
+    },
+    "110 PDF p. 19: 4.6.2. Qualitative Assessment Results (e65ebdf770f9d152:p19:110:c4a474b5cd1c)": {
+      "section": "110",
+      "pdf_page": 19,
+      "printed_page": "19 of 31"
+    },
+    "111 PDF p. 19: 4.6.2. Qualitative Assessment Results (e65ebdf770f9d152:p19:111:7d34762e4791)": {
+      "section": "111",
+      "pdf_page": 19,
+      "printed_page": "19 of 31"
+    },
+    "112 PDF p. 19: 4.6.2. Qualitative Assessment Results (e65ebdf770f9d152:p19:112:5b577e77a700)": {
+      "section": "112",
+      "pdf_page": 19,
+      "printed_page": "19 of 31"
+    },
+    "113 PDF p. 19: 4.6.2. Qualitative Assessment Results (e65ebdf770f9d152:p19:113:7cc805117109)": {
+      "section": "113",
+      "pdf_page": 19,
+      "printed_page": "19 of 31"
+    },
+    "114 PDF p. 19: 4.6.3. Return on Investment Analysis (e65ebdf770f9d152:p19:114:d91fd2034488)": {
+      "section": "114",
+      "pdf_page": 19,
+      "printed_page": "19 of 31"
+    },
+    "115 PDF p. 19: 4.6.3. Return on Investment Analysis (e65ebdf770f9d152:p19:115:bacd3c9c8ab5)": {
+      "section": "115",
+      "pdf_page": 19,
+      "printed_page": "19 of 31"
+    },
+    "116 PDF p. 19: 4.6.3. Return on Investment Analysis (e65ebdf770f9d152:p19:116:fe4369c18696)": {
+      "section": "116",
+      "pdf_page": 19,
+      "printed_page": "19 of 31"
+    },
+    "117 PDF p. 19: 4.6.3. Return on Investment Analysis (e65ebdf770f9d152:p19:117:7a3667e7e3e3)": {
+      "section": "117",
+      "pdf_page": 19,
+      "printed_page": "19 of 31"
+    },
+    "118 PDF p. 19: 4.6.3. Return on Investment Analysis (e65ebdf770f9d152:p19:118:fa2093fd8a8a)": {
+      "section": "118",
+      "pdf_page": 19,
+      "printed_page": "19 of 31"
+    },
+    "119 PDF p. 19: 4.6.3. Return on Investment Analysis (e65ebdf770f9d152:p19:119:2b854505f848)": {
+      "section": "119",
+      "pdf_page": 19,
+      "printed_page": "19 of 31"
+    },
+    "120 PDF p. 19: 4.6.3. Return on Investment Analysis (e65ebdf770f9d152:p19:120:05b5900efcd0)": {
+      "section": "120",
+      "pdf_page": 19,
+      "printed_page": "19 of 31"
+    },
+    "121 PDF p. 20: 5. Discussion (e65ebdf770f9d152:p20:121:a1c5138e7ebf)": {
+      "section": "121",
+      "pdf_page": 20,
+      "printed_page": "20 of 31"
+    },
+    "122 PDF p. 20: 5.1. Technical Performance Evaluation (e65ebdf770f9d152:p20:122:6babc0171edc)": {
+      "section": "122",
+      "pdf_page": 20,
+      "printed_page": "20 of 31"
+    },
+    "123 PDF p. 20: 5.1. Technical Performance Evaluation (e65ebdf770f9d152:p20:123:b34f91d35053)": {
+      "section": "123",
+      "pdf_page": 20,
+      "printed_page": "20 of 31"
+    },
+    "124 PDF p. 20: 5.1. Technical Performance Evaluation (e65ebdf770f9d152:p20:124:1483be2f112b)": {
+      "section": "124",
+      "pdf_page": 20,
+      "printed_page": "20 of 31"
+    },
+    "125 PDF p. 21: 5.1. Technical Performance Evaluation (e65ebdf770f9d152:p21:125:f68167d605be)": {
+      "section": "125",
+      "pdf_page": 21,
+      "printed_page": "21 of 31"
+    },
+    "126 PDF p. 21: 5.2. Industrial Implementation Challenges (e65ebdf770f9d152:p21:126:f107a8a0f684)": {
+      "section": "126",
+      "pdf_page": 21,
+      "printed_page": "21 of 31"
+    },
+    "127 PDF p. 21: 5.2. Industrial Implementation Challenges (e65ebdf770f9d152:p21:127:c21c60da5591)": {
+      "section": "127",
+      "pdf_page": 21,
+      "printed_page": "21 of 31"
+    },
+    "128 PDF p. 21: 5.3. Human–Machine Collaboration Effectiveness (e65ebdf770f9d152:p21:128:c6a6aefd052e)": {
+      "section": "128",
+      "pdf_page": 21,
+      "printed_page": "21 of 31"
+    },
+    "129 PDF p. 22: 5.3. Human–Machine Collaboration Effectiveness (e65ebdf770f9d152:p22:129:87fefb6115a2)": {
+      "section": "129",
+      "pdf_page": 22,
+      "printed_page": "22 of 31"
+    },
+    "130 PDF p. 22: 5.4. Scalability and Generalizability (e65ebdf770f9d152:p22:130:65b8c74ae1be)": {
+      "section": "130",
+      "pdf_page": 22,
+      "printed_page": "22 of 31"
+    },
+    "131 PDF p. 22: 5.4. Scalability and Generalizability (e65ebdf770f9d152:p22:131:677222a072da)": {
+      "section": "131",
+      "pdf_page": 22,
+      "printed_page": "22 of 31"
+    },
+    "132 PDF p. 22: 5.4. Scalability and Generalizability (e65ebdf770f9d152:p22:132:4c28a59d6da5)": {
+      "section": "132",
+      "pdf_page": 22,
+      "printed_page": "22 of 31"
+    },
+    "133 PDF p. 22: 5.5. Safety and Explainability Considerations (e65ebdf770f9d152:p22:133:8dc52fa367e8)": {
+      "section": "133",
+      "pdf_page": 22,
+      "printed_page": "22 of 31"
+    },
+    "134 PDF p. 23: 5.5. Safety and Explainability Considerations (e65ebdf770f9d152:p23:134:0d21125d1a87)": {
+      "section": "134",
+      "pdf_page": 23,
+      "printed_page": "23 of 31"
+    },
+    "135 PDF p. 23: 5.5. Safety and Explainability Considerations (e65ebdf770f9d152:p23:135:b9bd08edf07c)": {
+      "section": "135",
+      "pdf_page": 23,
+      "printed_page": "23 of 31"
+    },
+    "136 PDF p. 23: 5.6. Limitations and Future Research Directions (e65ebdf770f9d152:p23:136:58f9ae4ccc6a)": {
+      "section": "136",
+      "pdf_page": 23,
+      "printed_page": "23 of 31"
+    },
+    "137 PDF p. 23: 5.6. Limitations and Future Research Directions (e65ebdf770f9d152:p23:137:bd4de0ce6ce9)": {
+      "section": "137",
+      "pdf_page": 23,
+      "printed_page": "23 of 31"
+    },
+    "138 PDF p. 24: 5.6. Limitations and Future Research Directions (e65ebdf770f9d152:p24:138:de3fdefb2927)": {
+      "section": "138",
+      "pdf_page": 24,
+      "printed_page": "24 of 31"
+    },
+    "139 PDF p. 24: 5.7. Positioning the AIMM as Theoretical Contribution (e65ebdf770f9d152:p24:139:49ffc144d9c5)": {
+      "section": "139",
+      "pdf_page": 24,
+      "printed_page": "24 of 31"
+    },
+    "140 PDF p. 24: 5.7. Positioning the AIMM as Theoretical Contribution (e65ebdf770f9d152:p24:140:1d9fa0be0d29)": {
+      "section": "140",
+      "pdf_page": 24,
+      "printed_page": "24 of 31"
+    },
+    "141 PDF p. 24: 5.7. Positioning the AIMM as Theoretical Contribution (e65ebdf770f9d152:p24:141:ba9bc4bd3ee7)": {
+      "section": "141",
+      "pdf_page": 24,
+      "printed_page": "24 of 31"
+    },
+    "142 PDF p. 25: 5.7. Positioning the AIMM as Theoretical Contribution (e65ebdf770f9d152:p25:142:d4a2962884b6)": {
+      "section": "142",
+      "pdf_page": 25,
+      "printed_page": "25 of 31"
+    },
+    "143 PDF p. 25: 6. Conclusions (e65ebdf770f9d152:p25:143:dea64711dabe)": {
+      "section": "143",
+      "pdf_page": 25,
+      "printed_page": "25 of 31"
+    },
+    "144 PDF p. 25: 6.1. Primary Research Contributions (e65ebdf770f9d152:p25:144:805b90d8eebd)": {
+      "section": "144",
+      "pdf_page": 25,
+      "printed_page": "25 of 31"
+    },
+    "145 PDF p. 25: 6.1. Primary Research Contributions (e65ebdf770f9d152:p25:145:4432f7b61350)": {
+      "section": "145",
+      "pdf_page": 25,
+      "printed_page": "25 of 31"
+    },
+    "146 PDF p. 25: 6.2. Practical Industrial Impact (e65ebdf770f9d152:p25:146:a0de619e4948)": {
+      "section": "146",
+      "pdf_page": 25,
+      "printed_page": "25 of 31"
+    },
+    "147 PDF p. 25: 6.2. Practical Industrial Impact (e65ebdf770f9d152:p25:147:e82893875622)": {
+      "section": "147",
+      "pdf_page": 25,
+      "printed_page": "25 of 31"
+    },
+    "148 PDF p. 25: 6.2. Practical Industrial Impact (e65ebdf770f9d152:p25:148:98bcf2cceb20)": {
+      "section": "148",
+      "pdf_page": 25,
+      "printed_page": "25 of 31"
+    },
+    "149 PDF p. 25: 6.2. Practical Industrial Impact (e65ebdf770f9d152:p25:149:116ffe1146ce)": {
+      "section": "149",
+      "pdf_page": 25,
+      "printed_page": "25 of 31"
+    },
+    "150 PDF p. 26: 6.2. Practical Industrial Impact (e65ebdf770f9d152:p26:150:665fd7c03ab1)": {
+      "section": "150",
+      "pdf_page": 26,
+      "printed_page": "26 of 31"
+    },
+    "151 PDF p. 26: 6.2. Practical Industrial Impact (e65ebdf770f9d152:p26:151:4d831a1582f6)": {
+      "section": "151",
+      "pdf_page": 26,
+      "printed_page": "26 of 31"
+    },
+    "152 PDF p. 26: 6.2. Practical Industrial Impact (e65ebdf770f9d152:p26:152:60c891a673f9)": {
+      "section": "152",
+      "pdf_page": 26,
+      "printed_page": "26 of 31"
+    },
+    "153 PDF p. 26: 6.2. Practical Industrial Impact (e65ebdf770f9d152:p26:153:143168845e7b)": {
+      "section": "153",
+      "pdf_page": 26,
+      "printed_page": "26 of 31"
+    },
+    "154 PDF p. 26: 6.3. Limitations and Implementation Considerations (e65ebdf770f9d152:p26:154:eff004ea33de)": {
+      "section": "154",
+      "pdf_page": 26,
+      "printed_page": "26 of 31"
+    },
+    "155 PDF p. 26: 6.4. Future Research Priorities (e65ebdf770f9d152:p26:155:42c3f222a33b)": {
+      "section": "155",
+      "pdf_page": 26,
+      "printed_page": "26 of 31"
+    },
+    "156 PDF p. 27: 6.4. Future Research Priorities (e65ebdf770f9d152:p27:156:19365e418534)": {
+      "section": "156",
+      "pdf_page": 27,
+      "printed_page": "27 of 31"
+    },
+    "157 PDF p. 27: 6.5. Industrial Implementation Roadmap (e65ebdf770f9d152:p27:157:1a6a1ca9d3a0)": {
+      "section": "157",
+      "pdf_page": 27,
+      "printed_page": "27 of 31"
+    },
+    "158 PDF p. 27: 6.6. Concluding Remarks (e65ebdf770f9d152:p27:158:25d7c281765e)": {
+      "section": "158",
+      "pdf_page": 27,
+      "printed_page": "27 of 31"
+    },
+    "159 PDF p. 27: 6.6. Concluding Remarks (e65ebdf770f9d152:p27:159:f0d0d3d0a3d9)": {
+      "section": "159",
+      "pdf_page": 27,
+      "printed_page": "27 of 31"
+    }
+  },
+  "bibliography": {
+    "doi": "10.3390/app152111414",
+    "source_id": "sha256:e65ebdf770f9d152cda2b6c889f8bc0f13add0af3d2832bd092e164656b2a57f",
+    "title": "Agentic AI in Smart Manufacturing: Enabling Human-Centric Predictive Maintenance Ecosystems",
+    "authors": [
+      "Andrés Fernández-Miguel",
+      "Susana Ortíz-Marcos",
+      "Mariano Jiménez-Calzado",
+      "Alfonso P. Fernández del Hoyo",
+      "Fernando E. García-Muiña",
+      "Davide Settembre-Blundo"
+    ],
+    "year": 2025,
+    "publisher": "MDPI",
+    "venue": "Not established",
+    "license": "CC-BY-4.0",
+    "registry_endpoint": "",
+    "verified_at": "2026-12-22T07:21:23.694507+00:00",
+    "acceptance_policy": "local_research",
+    "verification_scope": "Audit core metadata matched to local PDF; license and registry not evaluated"
+  },
+  "modification_notice": "Front matter, reference section and trailing matter, repeated margins and extraction noise removed; whitespace/Unicode normalized; page-bounded chunks. Not technical approval.",
+  "content_type": "local_research_source_text"
+}

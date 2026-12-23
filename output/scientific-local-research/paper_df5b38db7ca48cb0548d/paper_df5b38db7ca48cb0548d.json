@@ -1,0 +1,856 @@
+{
+  "scope": "general",
+  "manufacturer": "Not applicable: scientific research, not manufacturer documentation",
+  "publisher": "MDPI",
+  "source_host": "doi.org (resolver; original download host not established)",
+  "document_number": "10.3390/jmse11081609",
+  "revision": "Not stated: source identified by DOI or SHA-256",
+  "url": "https://doi.org/10.3390/jmse11081609",
+  "source_sha256": "2f88ab89d0eec11ab2e535e49b3dd7235f76bde540e4e2e363e37539a0db9ea2",
+  "rights_status": "local_research_unverified",
+  "applicability": [],
+  "locations": {
+    "1 PDF p. 1: Abstract (2f88ab89d0eec11a:p1:1:ebb482850e38)": {
+      "section": "1",
+      "pdf_page": 1,
+      "printed_page": "not detected; PDF p. 1"
+    },
+    "2 PDF p. 1: Abstract (2f88ab89d0eec11a:p1:2:dcbac08b8a62)": {
+      "section": "2",
+      "pdf_page": 1,
+      "printed_page": "not detected; PDF p. 1"
+    },
+    "3 PDF p. 1: 1. Introduction (2f88ab89d0eec11a:p1:3:955d65e8cc6d)": {
+      "section": "3",
+      "pdf_page": 1,
+      "printed_page": "not detected; PDF p. 1"
+    },
+    "4 PDF p. 2: 1. Introduction (2f88ab89d0eec11a:p2:4:e7d029e929ff)": {
+      "section": "4",
+      "pdf_page": 2,
+      "printed_page": "2 of 26"
+    },
+    "5 PDF p. 2: 1. Introduction (2f88ab89d0eec11a:p2:5:d2101ab0e5db)": {
+      "section": "5",
+      "pdf_page": 2,
+      "printed_page": "2 of 26"
+    },
+    "6 PDF p. 2: 1. Introduction (2f88ab89d0eec11a:p2:6:34ca5dd33405)": {
+      "section": "6",
+      "pdf_page": 2,
+      "printed_page": "2 of 26"
+    },
+    "7 PDF p. 2: 1. Introduction (2f88ab89d0eec11a:p2:7:94a24eb28171)": {
+      "section": "7",
+      "pdf_page": 2,
+      "printed_page": "2 of 26"
+    },
+    "8 PDF p. 3: 2. Fault Types and Mechanisms of Hydraulic Piston Pumps (2f88ab89d0eec11a:p3:8:02e6771df26b)": {
+      "section": "8",
+      "pdf_page": 3,
+      "printed_page": "3 of 26"
+    },
+    "9 PDF p. 3: 2. Fault Types and Mechanisms of Hydraulic Piston Pumps (2f88ab89d0eec11a:p3:9:5049b8ededae)": {
+      "section": "9",
+      "pdf_page": 3,
+      "printed_page": "3 of 26"
+    },
+    "10 PDF p. 3: 2. Fault Types and Mechanisms of Hydraulic Piston Pumps (2f88ab89d0eec11a:p3:10:81c86baa90f2)": {
+      "section": "10",
+      "pdf_page": 3,
+      "printed_page": "3 of 26"
+    },
+    "11 PDF p. 3: 2. Fault Types and Mechanisms of Hydraulic Piston Pumps (2f88ab89d0eec11a:p3:11:ea7575e09d12)": {
+      "section": "11",
+      "pdf_page": 3,
+      "printed_page": "3 of 26"
+    },
+    "12 PDF p. 3: 2. Fault Types and Mechanisms of Hydraulic Piston Pumps (2f88ab89d0eec11a:p3:12:faace17a49c3)": {
+      "section": "12",
+      "pdf_page": 3,
+      "printed_page": "3 of 26"
+    },
+    "13 PDF p. 3: 2. Fault Types and Mechanisms of Hydraulic Piston Pumps (2f88ab89d0eec11a:p3:13:7316c07cc212)": {
+      "section": "13",
+      "pdf_page": 3,
+      "printed_page": "3 of 26"
+    },
+    "14 PDF p. 3: 2. Fault Types and Mechanisms of Hydraulic Piston Pumps (2f88ab89d0eec11a:p3:14:d7c330c60934)": {
+      "section": "14",
+      "pdf_page": 3,
+      "printed_page": "3 of 26"
+    },
+    "15 PDF p. 3: 2. Fault Types and Mechanisms of Hydraulic Piston Pumps (2f88ab89d0eec11a:p3:15:8f7e2baf47c4)": {
+      "section": "15",
+      "pdf_page": 3,
+      "printed_page": "3 of 26"
+    },
+    "16 PDF p. 3: 2. Fault Types and Mechanisms of Hydraulic Piston Pumps (2f88ab89d0eec11a:p3:16:3a6b462b89b7)": {
+      "section": "16",
+      "pdf_page": 3,
+      "printed_page": "3 of 26"
+    },
+    "17 PDF p. 3: 2. Fault Types and Mechanisms of Hydraulic Piston Pumps (2f88ab89d0eec11a:p3:17:6b96dc1ae03c)": {
+      "section": "17",
+      "pdf_page": 3,
+      "printed_page": "3 of 26"
+    },
+    "18 PDF p. 3: 2. Fault Types and Mechanisms of Hydraulic Piston Pumps (2f88ab89d0eec11a:p3:18:1b5ea4d7bf11)": {
+      "section": "18",
+      "pdf_page": 3,
+      "printed_page": "3 of 26"
+    },
+    "19 PDF p. 3: 2. Fault Types and Mechanisms of Hydraulic Piston Pumps (2f88ab89d0eec11a:p3:19:74aba0f75724)": {
+      "section": "19",
+      "pdf_page": 3,
+      "printed_page": "3 of 26"
+    },
+    "20 PDF p. 3: 2. Fault Types and Mechanisms of Hydraulic Piston Pumps (2f88ab89d0eec11a:p3:20:84ddf1529ac1)": {
+      "section": "20",
+      "pdf_page": 3,
+      "printed_page": "3 of 26"
+    },
+    "21 PDF p. 3: 2. Fault Types and Mechanisms of Hydraulic Piston Pumps (2f88ab89d0eec11a:p3:21:3a9f0094fb45)": {
+      "section": "21",
+      "pdf_page": 3,
+      "printed_page": "3 of 26"
+    },
+    "22 PDF p. 3: 2. Fault Types and Mechanisms of Hydraulic Piston Pumps (2f88ab89d0eec11a:p3:22:c821c836d448)": {
+      "section": "22",
+      "pdf_page": 3,
+      "printed_page": "3 of 26"
+    },
+    "23 PDF p. 3: 2. Fault Types and Mechanisms of Hydraulic Piston Pumps (2f88ab89d0eec11a:p3:23:d96732e72ff2)": {
+      "section": "23",
+      "pdf_page": 3,
+      "printed_page": "3 of 26"
+    },
+    "24 PDF p. 3: 2. Fault Types and Mechanisms of Hydraulic Piston Pumps (2f88ab89d0eec11a:p3:24:a8ff03cc9ce1)": {
+      "section": "24",
+      "pdf_page": 3,
+      "printed_page": "3 of 26"
+    },
+    "25 PDF p. 3: 2. Fault Types and Mechanisms of Hydraulic Piston Pumps (2f88ab89d0eec11a:p3:25:ff22bdc753f3)": {
+      "section": "25",
+      "pdf_page": 3,
+      "printed_page": "3 of 26"
+    },
+    "26 PDF p. 3: 2. Fault Types and Mechanisms of Hydraulic Piston Pumps (2f88ab89d0eec11a:p3:26:f6c3e518408c)": {
+      "section": "26",
+      "pdf_page": 3,
+      "printed_page": "3 of 26"
+    },
+    "27 PDF p. 3: 2. Fault Types and Mechanisms of Hydraulic Piston Pumps (2f88ab89d0eec11a:p3:27:b304dab0d279)": {
+      "section": "27",
+      "pdf_page": 3,
+      "printed_page": "3 of 26"
+    },
+    "28 PDF p. 4: 2. Fault Types and Mechanisms of Hydraulic Piston Pumps (2f88ab89d0eec11a:p4:28:c9a95d45add2)": {
+      "section": "28",
+      "pdf_page": 4,
+      "printed_page": "4 of 26"
+    },
+    "29 PDF p. 4: 2. Fault Types and Mechanisms of Hydraulic Piston Pumps (2f88ab89d0eec11a:p4:29:a709bc982fa3)": {
+      "section": "29",
+      "pdf_page": 4,
+      "printed_page": "4 of 26"
+    },
+    "30 PDF p. 4: 2. Fault Types and Mechanisms of Hydraulic Piston Pumps (2f88ab89d0eec11a:p4:30:2e8702bf84a7)": {
+      "section": "30",
+      "pdf_page": 4,
+      "printed_page": "4 of 26"
+    },
+    "31 PDF p. 4: 2. Fault Types and Mechanisms of Hydraulic Piston Pumps (2f88ab89d0eec11a:p4:31:42288667e5fa)": {
+      "section": "31",
+      "pdf_page": 4,
+      "printed_page": "4 of 26"
+    },
+    "32 PDF p. 4: 2. Fault Types and Mechanisms of Hydraulic Piston Pumps (2f88ab89d0eec11a:p4:32:1920061e8570)": {
+      "section": "32",
+      "pdf_page": 4,
+      "printed_page": "4 of 26"
+    },
+    "33 PDF p. 4: 2. Fault Types and Mechanisms of Hydraulic Piston Pumps (2f88ab89d0eec11a:p4:33:b1dfc6acd3a5)": {
+      "section": "33",
+      "pdf_page": 4,
+      "printed_page": "4 of 26"
+    },
+    "34 PDF p. 4: 2. Fault Types and Mechanisms of Hydraulic Piston Pumps (2f88ab89d0eec11a:p4:34:338b522c1255)": {
+      "section": "34",
+      "pdf_page": 4,
+      "printed_page": "4 of 26"
+    },
+    "35 PDF p. 4: 2. Fault Types and Mechanisms of Hydraulic Piston Pumps (2f88ab89d0eec11a:p4:35:2e8702bf84a7)": {
+      "section": "35",
+      "pdf_page": 4,
+      "printed_page": "4 of 26"
+    },
+    "36 PDF p. 4: 2. Fault Types and Mechanisms of Hydraulic Piston Pumps (2f88ab89d0eec11a:p4:36:42288667e5fa)": {
+      "section": "36",
+      "pdf_page": 4,
+      "printed_page": "4 of 26"
+    },
+    "37 PDF p. 4: 2. Fault Types and Mechanisms of Hydraulic Piston Pumps (2f88ab89d0eec11a:p4:37:1920061e8570)": {
+      "section": "37",
+      "pdf_page": 4,
+      "printed_page": "4 of 26"
+    },
+    "38 PDF p. 4: 2. Fault Types and Mechanisms of Hydraulic Piston Pumps (2f88ab89d0eec11a:p4:38:68ae45f7bed6)": {
+      "section": "38",
+      "pdf_page": 4,
+      "printed_page": "4 of 26"
+    },
+    "39 PDF p. 4: 2. Fault Types and Mechanisms of Hydraulic Piston Pumps (2f88ab89d0eec11a:p4:39:3997ab7e81ea)": {
+      "section": "39",
+      "pdf_page": 4,
+      "printed_page": "4 of 26"
+    },
+    "40 PDF p. 5: 2. Fault Types and Mechanisms of Hydraulic Piston Pumps (2f88ab89d0eec11a:p5:40:347d4638758a)": {
+      "section": "40",
+      "pdf_page": 5,
+      "printed_page": "5 of 26"
+    },
+    "41 PDF p. 5: 2. Fault Types and Mechanisms of Hydraulic Piston Pumps (2f88ab89d0eec11a:p5:41:cce007b3035d)": {
+      "section": "41",
+      "pdf_page": 5,
+      "printed_page": "5 of 26"
+    },
+    "42 PDF p. 5: 3. Fault Diagnosis Methods (2f88ab89d0eec11a:p5:42:59424dcedb1b)": {
+      "section": "42",
+      "pdf_page": 5,
+      "printed_page": "5 of 26"
+    },
+    "43 PDF p. 5: 3. Fault Diagnosis Methods (2f88ab89d0eec11a:p5:43:f41e54a819ea)": {
+      "section": "43",
+      "pdf_page": 5,
+      "printed_page": "5 of 26"
+    },
+    "44 PDF p. 5: 3.1. Traditional Intelligent Fault Diagnosis Methods (2f88ab89d0eec11a:p5:44:4e669f131ff6)": {
+      "section": "44",
+      "pdf_page": 5,
+      "printed_page": "5 of 26"
+    },
+    "45 PDF p. 5: 3.1. Traditional Intelligent Fault Diagnosis Methods (2f88ab89d0eec11a:p5:45:a7b2e22dd558)": {
+      "section": "45",
+      "pdf_page": 5,
+      "printed_page": "5 of 26"
+    },
+    "46 PDF p. 6: 3.1. Traditional Intelligent Fault Diagnosis Methods (2f88ab89d0eec11a:p6:46:988a0175ea0f)": {
+      "section": "46",
+      "pdf_page": 6,
+      "printed_page": "6 of 26"
+    },
+    "47 PDF p. 6: 3.1. Traditional Intelligent Fault Diagnosis Methods (2f88ab89d0eec11a:p6:47:0504e71711d4)": {
+      "section": "47",
+      "pdf_page": 6,
+      "printed_page": "6 of 26"
+    },
+    "48 PDF p. 6: 3.1. Traditional Intelligent Fault Diagnosis Methods (2f88ab89d0eec11a:p6:48:f7001939df1b)": {
+      "section": "48",
+      "pdf_page": 6,
+      "printed_page": "6 of 26"
+    },
+    "49 PDF p. 6: 3.1. Traditional Intelligent Fault Diagnosis Methods (2f88ab89d0eec11a:p6:49:dbf96e3efde7)": {
+      "section": "49",
+      "pdf_page": 6,
+      "printed_page": "6 of 26"
+    },
+    "50 PDF p. 6: 3.1. Traditional Intelligent Fault Diagnosis Methods (2f88ab89d0eec11a:p6:50:f7001939df1b)": {
+      "section": "50",
+      "pdf_page": 6,
+      "printed_page": "6 of 26"
+    },
+    "51 PDF p. 6: 3.1. Traditional Intelligent Fault Diagnosis Methods (2f88ab89d0eec11a:p6:51:64aa29fe7690)": {
+      "section": "51",
+      "pdf_page": 6,
+      "printed_page": "6 of 26"
+    },
+    "52 PDF p. 7: 3.2. Modern Intelligent Fault Diagnosis Methods (2f88ab89d0eec11a:p7:52:1d3f9f00800b)": {
+      "section": "52",
+      "pdf_page": 7,
+      "printed_page": "7 of 26"
+    },
+    "53 PDF p. 7: 3.2. Modern Intelligent Fault Diagnosis Methods (2f88ab89d0eec11a:p7:53:f53fd5923707)": {
+      "section": "53",
+      "pdf_page": 7,
+      "printed_page": "7 of 26"
+    },
+    "54 PDF p. 7: 3.2. Modern Intelligent Fault Diagnosis Methods (2f88ab89d0eec11a:p7:54:7e731c9d9e77)": {
+      "section": "54",
+      "pdf_page": 7,
+      "printed_page": "7 of 26"
+    },
+    "55 PDF p. 7: 3.2. Modern Intelligent Fault Diagnosis Methods (2f88ab89d0eec11a:p7:55:a2ea0d2ec4f2)": {
+      "section": "55",
+      "pdf_page": 7,
+      "printed_page": "7 of 26"
+    },
+    "56 PDF p. 7: 3.2. Modern Intelligent Fault Diagnosis Methods (2f88ab89d0eec11a:p7:56:1b8ae3d94986)": {
+      "section": "56",
+      "pdf_page": 7,
+      "printed_page": "7 of 26"
+    },
+    "57 PDF p. 7: 3.2. Modern Intelligent Fault Diagnosis Methods (2f88ab89d0eec11a:p7:57:0a84dc58d1bf)": {
+      "section": "57",
+      "pdf_page": 7,
+      "printed_page": "7 of 26"
+    },
+    "58 PDF p. 7: 3.2. Modern Intelligent Fault Diagnosis Methods (2f88ab89d0eec11a:p7:58:98dec8035ed4)": {
+      "section": "58",
+      "pdf_page": 7,
+      "printed_page": "7 of 26"
+    },
+    "59 PDF p. 7: 3.2. Modern Intelligent Fault Diagnosis Methods (2f88ab89d0eec11a:p7:59:13ec83c16c73)": {
+      "section": "59",
+      "pdf_page": 7,
+      "printed_page": "7 of 26"
+    },
+    "60 PDF p. 7: 3.2. Modern Intelligent Fault Diagnosis Methods (2f88ab89d0eec11a:p7:60:ff9b50db83e1)": {
+      "section": "60",
+      "pdf_page": 7,
+      "printed_page": "7 of 26"
+    },
+    "61 PDF p. 7: 3.3. Combined Intelligent Fault Diagnosis Methods (2f88ab89d0eec11a:p7:61:ba6261234448)": {
+      "section": "61",
+      "pdf_page": 7,
+      "printed_page": "7 of 26"
+    },
+    "62 PDF p. 7: 3.3. Combined Intelligent Fault Diagnosis Methods (2f88ab89d0eec11a:p7:62:13ec83c16c73)": {
+      "section": "62",
+      "pdf_page": 7,
+      "printed_page": "7 of 26"
+    },
+    "63 PDF p. 7: 3.3. Combined Intelligent Fault Diagnosis Methods (2f88ab89d0eec11a:p7:63:0a5d64032289)": {
+      "section": "63",
+      "pdf_page": 7,
+      "printed_page": "7 of 26"
+    },
+    "64 PDF p. 7: 3.3. Combined Intelligent Fault Diagnosis Methods (2f88ab89d0eec11a:p7:64:9c6b60d4fe43)": {
+      "section": "64",
+      "pdf_page": 7,
+      "printed_page": "7 of 26"
+    },
+    "65 PDF p. 8: 4. Research Status of Fault Diagnosis for Hydraulic Piston Pumps (2f88ab89d0eec11a:p8:65:722c0826ddb4)": {
+      "section": "65",
+      "pdf_page": 8,
+      "printed_page": "8 of 26"
+    },
+    "66 PDF p. 8: 4.1. Traditional Intelligent Fault Diagnosis Methods (2f88ab89d0eec11a:p8:66:239dbeb47334)": {
+      "section": "66",
+      "pdf_page": 8,
+      "printed_page": "8 of 26"
+    },
+    "67 PDF p. 8: 4.1.1. Model-Based Fault Diagnosis Methods (2f88ab89d0eec11a:p8:67:3d0feeba8316)": {
+      "section": "67",
+      "pdf_page": 8,
+      "printed_page": "8 of 26"
+    },
+    "68 PDF p. 8: 4.1.1. Model-Based Fault Diagnosis Methods (2f88ab89d0eec11a:p8:68:1b6699f069db)": {
+      "section": "68",
+      "pdf_page": 8,
+      "printed_page": "8 of 26"
+    },
+    "69 PDF p. 8: 4.1.2. Data-Driven Fault Diagnosis Methods (2f88ab89d0eec11a:p8:69:ab290c030cae)": {
+      "section": "69",
+      "pdf_page": 8,
+      "printed_page": "8 of 26"
+    },
+    "70 PDF p. 8: 4.1.2. Data-Driven Fault Diagnosis Methods (2f88ab89d0eec11a:p8:70:9bf372c97f10)": {
+      "section": "70",
+      "pdf_page": 8,
+      "printed_page": "8 of 26"
+    },
+    "71 PDF p. 9: 4.1.2. Data-Driven Fault Diagnosis Methods (2f88ab89d0eec11a:p9:71:1188604df4de)": {
+      "section": "71",
+      "pdf_page": 9,
+      "printed_page": "9 of 26"
+    },
+    "72 PDF p. 9: 4.1.2. Data-Driven Fault Diagnosis Methods (2f88ab89d0eec11a:p9:72:21cb1358d57d)": {
+      "section": "72",
+      "pdf_page": 9,
+      "printed_page": "9 of 26"
+    },
+    "73 PDF p. 9: 4.1.2. Data-Driven Fault Diagnosis Methods (2f88ab89d0eec11a:p9:73:88149a27a936)": {
+      "section": "73",
+      "pdf_page": 9,
+      "printed_page": "9 of 26"
+    },
+    "74 PDF p. 9: 4.1.2. Data-Driven Fault Diagnosis Methods (2f88ab89d0eec11a:p9:74:1b50c606a644)": {
+      "section": "74",
+      "pdf_page": 9,
+      "printed_page": "9 of 26"
+    },
+    "75 PDF p. 9: 4.1.2. Data-Driven Fault Diagnosis Methods (2f88ab89d0eec11a:p9:75:9e4f5a8a9d0f)": {
+      "section": "75",
+      "pdf_page": 9,
+      "printed_page": "9 of 26"
+    },
+    "76 PDF p. 10: 4.1.2. Data-Driven Fault Diagnosis Methods (2f88ab89d0eec11a:p10:76:339d5bcda3ea)": {
+      "section": "76",
+      "pdf_page": 10,
+      "printed_page": "10 of 26"
+    },
+    "77 PDF p. 10: 4.1.2. Data-Driven Fault Diagnosis Methods (2f88ab89d0eec11a:p10:77:b478cf8fd1e9)": {
+      "section": "77",
+      "pdf_page": 10,
+      "printed_page": "10 of 26"
+    },
+    "78 PDF p. 10: 4.1.2. Data-Driven Fault Diagnosis Methods (2f88ab89d0eec11a:p10:78:374f11e5ff4d)": {
+      "section": "78",
+      "pdf_page": 10,
+      "printed_page": "10 of 26"
+    },
+    "79 PDF p. 10: 4.1.2. Data-Driven Fault Diagnosis Methods (2f88ab89d0eec11a:p10:79:c969ab8926e9)": {
+      "section": "79",
+      "pdf_page": 10,
+      "printed_page": "10 of 26"
+    },
+    "80 PDF p. 10: 4.2. Modern Intelligent Fault Diagnosis Methods (2f88ab89d0eec11a:p10:80:97101902b6de)": {
+      "section": "80",
+      "pdf_page": 10,
+      "printed_page": "10 of 26"
+    },
+    "81 PDF p. 10: 4.2. Modern Intelligent Fault Diagnosis Methods (2f88ab89d0eec11a:p10:81:fe6b9e4a95d9)": {
+      "section": "81",
+      "pdf_page": 10,
+      "printed_page": "10 of 26"
+    },
+    "82 PDF p. 10: 4.2. Modern Intelligent Fault Diagnosis Methods (2f88ab89d0eec11a:p10:82:be6909dd789b)": {
+      "section": "82",
+      "pdf_page": 10,
+      "printed_page": "10 of 26"
+    },
+    "83 PDF p. 10: 4.2. Modern Intelligent Fault Diagnosis Methods (2f88ab89d0eec11a:p10:83:b93ab9c98b9d)": {
+      "section": "83",
+      "pdf_page": 10,
+      "printed_page": "10 of 26"
+    },
+    "84 PDF p. 10: 4.2. Modern Intelligent Fault Diagnosis Methods (2f88ab89d0eec11a:p10:84:e886c25c3cb6)": {
+      "section": "84",
+      "pdf_page": 10,
+      "printed_page": "10 of 26"
+    },
+    "85 PDF p. 11: 4.2. Modern Intelligent Fault Diagnosis Methods (2f88ab89d0eec11a:p11:85:82998d0782eb)": {
+      "section": "85",
+      "pdf_page": 11,
+      "printed_page": "11 of 26"
+    },
+    "86 PDF p. 11: 4.2. Modern Intelligent Fault Diagnosis Methods (2f88ab89d0eec11a:p11:86:d7dee04b8073)": {
+      "section": "86",
+      "pdf_page": 11,
+      "printed_page": "11 of 26"
+    },
+    "87 PDF p. 11: 4.2. Modern Intelligent Fault Diagnosis Methods (2f88ab89d0eec11a:p11:87:4ed326d189ed)": {
+      "section": "87",
+      "pdf_page": 11,
+      "printed_page": "11 of 26"
+    },
+    "88 PDF p. 11: 4.2. Modern Intelligent Fault Diagnosis Methods (2f88ab89d0eec11a:p11:88:dfe1a0cf9c5a)": {
+      "section": "88",
+      "pdf_page": 11,
+      "printed_page": "11 of 26"
+    },
+    "89 PDF p. 11: 4.2. Modern Intelligent Fault Diagnosis Methods (2f88ab89d0eec11a:p11:89:e69de6089daa)": {
+      "section": "89",
+      "pdf_page": 11,
+      "printed_page": "11 of 26"
+    },
+    "90 PDF p. 11: 4.2. Modern Intelligent Fault Diagnosis Methods (2f88ab89d0eec11a:p11:90:9964acbdcf8f)": {
+      "section": "90",
+      "pdf_page": 11,
+      "printed_page": "11 of 26"
+    },
+    "91 PDF p. 11: 4.2. Modern Intelligent Fault Diagnosis Methods (2f88ab89d0eec11a:p11:91:b59947f41b28)": {
+      "section": "91",
+      "pdf_page": 11,
+      "printed_page": "11 of 26"
+    },
+    "92 PDF p. 11: 4.2. Modern Intelligent Fault Diagnosis Methods (2f88ab89d0eec11a:p11:92:45799c6cbc19)": {
+      "section": "92",
+      "pdf_page": 11,
+      "printed_page": "11 of 26"
+    },
+    "93 PDF p. 11: 4.2. Modern Intelligent Fault Diagnosis Methods (2f88ab89d0eec11a:p11:93:5136ccc01b61)": {
+      "section": "93",
+      "pdf_page": 11,
+      "printed_page": "11 of 26"
+    },
+    "94 PDF p. 11: 4.2. Modern Intelligent Fault Diagnosis Methods (2f88ab89d0eec11a:p11:94:f963d1cf0509)": {
+      "section": "94",
+      "pdf_page": 11,
+      "printed_page": "11 of 26"
+    },
+    "95 PDF p. 11: 4.2. Modern Intelligent Fault Diagnosis Methods (2f88ab89d0eec11a:p11:95:c2809d561dd2)": {
+      "section": "95",
+      "pdf_page": 11,
+      "printed_page": "11 of 26"
+    },
+    "96 PDF p. 11: 4.3. Combined Intelligent Fault Diagnosis Methods (2f88ab89d0eec11a:p11:96:dfe66c4453b5)": {
+      "section": "96",
+      "pdf_page": 11,
+      "printed_page": "11 of 26"
+    },
+    "97 PDF p. 11: 4.3. Combined Intelligent Fault Diagnosis Methods (2f88ab89d0eec11a:p11:97:c2809d561dd2)": {
+      "section": "97",
+      "pdf_page": 11,
+      "printed_page": "11 of 26"
+    },
+    "98 PDF p. 11: 4.3. Combined Intelligent Fault Diagnosis Methods (2f88ab89d0eec11a:p11:98:dfe66c4453b5)": {
+      "section": "98",
+      "pdf_page": 11,
+      "printed_page": "11 of 26"
+    },
+    "99 PDF p. 11: 4.3.1. Combined with Artificial Neural Networks (2f88ab89d0eec11a:p11:99:2a826cd732b3)": {
+      "section": "99",
+      "pdf_page": 11,
+      "printed_page": "11 of 26"
+    },
+    "100 PDF p. 12: 4.3.1. Combined with Artificial Neural Networks (2f88ab89d0eec11a:p12:100:f1b335941d4c)": {
+      "section": "100",
+      "pdf_page": 12,
+      "printed_page": "12 of 26"
+    },
+    "101 PDF p. 12: 4.3.1. Combined with Artificial Neural Networks (2f88ab89d0eec11a:p12:101:7701f2c3830a)": {
+      "section": "101",
+      "pdf_page": 12,
+      "printed_page": "12 of 26"
+    },
+    "102 PDF p. 12: 4.3.1. Combined with Artificial Neural Networks (2f88ab89d0eec11a:p12:102:97376a8663cd)": {
+      "section": "102",
+      "pdf_page": 12,
+      "printed_page": "12 of 26"
+    },
+    "103 PDF p. 12: 4.3.1. Combined with Artificial Neural Networks (2f88ab89d0eec11a:p12:103:2945a77cf647)": {
+      "section": "103",
+      "pdf_page": 12,
+      "printed_page": "12 of 26"
+    },
+    "104 PDF p. 12: 4.3.1. Combined with Artificial Neural Networks (2f88ab89d0eec11a:p12:104:d1f209bafb2e)": {
+      "section": "104",
+      "pdf_page": 12,
+      "printed_page": "12 of 26"
+    },
+    "105 PDF p. 13: 4.3.1. Combined with Artificial Neural Networks (2f88ab89d0eec11a:p13:105:392d4a25aee3)": {
+      "section": "105",
+      "pdf_page": 13,
+      "printed_page": "13 of 26"
+    },
+    "106 PDF p. 13: 4.3.1. Combined with Artificial Neural Networks (2f88ab89d0eec11a:p13:106:05d08525fa71)": {
+      "section": "106",
+      "pdf_page": 13,
+      "printed_page": "13 of 26"
+    },
+    "107 PDF p. 13: 4.3.1. Combined with Artificial Neural Networks (2f88ab89d0eec11a:p13:107:13b25335e0f0)": {
+      "section": "107",
+      "pdf_page": 13,
+      "printed_page": "13 of 26"
+    },
+    "108 PDF p. 13: 4.3.1. Combined with Artificial Neural Networks (2f88ab89d0eec11a:p13:108:70fdbf0174e9)": {
+      "section": "108",
+      "pdf_page": 13,
+      "printed_page": "13 of 26"
+    },
+    "109 PDF p. 13: 4.3.2. Combined with Entropy Theory (2f88ab89d0eec11a:p13:109:085ddd860c38)": {
+      "section": "109",
+      "pdf_page": 13,
+      "printed_page": "13 of 26"
+    },
+    "110 PDF p. 13: 4.3.2. Combined with Entropy Theory (2f88ab89d0eec11a:p13:110:1103e289101e)": {
+      "section": "110",
+      "pdf_page": 13,
+      "printed_page": "13 of 26"
+    },
+    "111 PDF p. 13: 4.3.2. Combined with Entropy Theory (2f88ab89d0eec11a:p13:111:e90439708888)": {
+      "section": "111",
+      "pdf_page": 13,
+      "printed_page": "13 of 26"
+    },
+    "112 PDF p. 13: 4.3.2. Combined with Entropy Theory (2f88ab89d0eec11a:p13:112:403ea2431ac3)": {
+      "section": "112",
+      "pdf_page": 13,
+      "printed_page": "13 of 26"
+    },
+    "113 PDF p. 13: 4.3.2. Combined with Entropy Theory (2f88ab89d0eec11a:p13:113:9dfb38cf58a5)": {
+      "section": "113",
+      "pdf_page": 13,
+      "printed_page": "13 of 26"
+    },
+    "114 PDF p. 13: 4.3.2. Combined with Entropy Theory (2f88ab89d0eec11a:p13:114:30633af9fb3d)": {
+      "section": "114",
+      "pdf_page": 13,
+      "printed_page": "13 of 26"
+    },
+    "115 PDF p. 14: 4.3.2. Combined with Entropy Theory (2f88ab89d0eec11a:p14:115:78798060d126)": {
+      "section": "115",
+      "pdf_page": 14,
+      "printed_page": "14 of 26"
+    },
+    "116 PDF p. 14: 4.3.3. Combined with Convolutional Neural Network (2f88ab89d0eec11a:p14:116:f78e25cfa836)": {
+      "section": "116",
+      "pdf_page": 14,
+      "printed_page": "14 of 26"
+    },
+    "117 PDF p. 14: 4.3.3. Combined with Convolutional Neural Network (2f88ab89d0eec11a:p14:117:cc8a96d4193b)": {
+      "section": "117",
+      "pdf_page": 14,
+      "printed_page": "14 of 26"
+    },
+    "118 PDF p. 14: 4.3.3. Combined with Convolutional Neural Network (2f88ab89d0eec11a:p14:118:81bcebfc6d04)": {
+      "section": "118",
+      "pdf_page": 14,
+      "printed_page": "14 of 26"
+    },
+    "119 PDF p. 14: 4.3.3. Combined with Convolutional Neural Network (2f88ab89d0eec11a:p14:119:d8b16d881e8c)": {
+      "section": "119",
+      "pdf_page": 14,
+      "printed_page": "14 of 26"
+    },
+    "120 PDF p. 15: 4.3.3. Combined with Convolutional Neural Network (2f88ab89d0eec11a:p15:120:4e3b3b1c944d)": {
+      "section": "120",
+      "pdf_page": 15,
+      "printed_page": "15 of 26"
+    },
+    "121 PDF p. 15: 4.3.3. Combined with Convolutional Neural Network (2f88ab89d0eec11a:p15:121:fe9323767d0b)": {
+      "section": "121",
+      "pdf_page": 15,
+      "printed_page": "15 of 26"
+    },
+    "122 PDF p. 15: 4.3.3. Combined with Convolutional Neural Network (2f88ab89d0eec11a:p15:122:a4dcb8330575)": {
+      "section": "122",
+      "pdf_page": 15,
+      "printed_page": "15 of 26"
+    },
+    "123 PDF p. 15: 4.3.3. Combined with Convolutional Neural Network (2f88ab89d0eec11a:p15:123:c8d5b1a52e00)": {
+      "section": "123",
+      "pdf_page": 15,
+      "printed_page": "15 of 26"
+    },
+    "124 PDF p. 15: 4.3.4. Combined with Extreme Learning Machine (2f88ab89d0eec11a:p15:124:22ec407bcf19)": {
+      "section": "124",
+      "pdf_page": 15,
+      "printed_page": "15 of 26"
+    },
+    "125 PDF p. 15: 4.3.4. Combined with Extreme Learning Machine (2f88ab89d0eec11a:p15:125:dfa9f3598797)": {
+      "section": "125",
+      "pdf_page": 15,
+      "printed_page": "15 of 26"
+    },
+    "126 PDF p. 15: 4.3.5. Combined with Three or More Algorithms (2f88ab89d0eec11a:p15:126:8bd4cc73992d)": {
+      "section": "126",
+      "pdf_page": 15,
+      "printed_page": "15 of 26"
+    },
+    "127 PDF p. 15: 4.3.5. Combined with Three or More Algorithms (2f88ab89d0eec11a:p15:127:a4dcb8330575)": {
+      "section": "127",
+      "pdf_page": 15,
+      "printed_page": "15 of 26"
+    },
+    "128 PDF p. 15: 4.3.5. Combined with Three or More Algorithms (2f88ab89d0eec11a:p15:128:234484235c56)": {
+      "section": "128",
+      "pdf_page": 15,
+      "printed_page": "15 of 26"
+    },
+    "129 PDF p. 15: 4.3.4. Combined with Extreme Learning Machine (2f88ab89d0eec11a:p15:129:759afe81266c)": {
+      "section": "129",
+      "pdf_page": 15,
+      "printed_page": "15 of 26"
+    },
+    "130 PDF p. 15: 4.3.4. Combined with Extreme Learning Machine (2f88ab89d0eec11a:p15:130:262a24f38a15)": {
+      "section": "130",
+      "pdf_page": 15,
+      "printed_page": "15 of 26"
+    },
+    "131 PDF p. 15: 4.3.5. Combined with Three or More Algorithms (2f88ab89d0eec11a:p15:131:8facba73f59d)": {
+      "section": "131",
+      "pdf_page": 15,
+      "printed_page": "15 of 26"
+    },
+    "132 PDF p. 16: 4.3.5. Combined with Three or More Algorithms (2f88ab89d0eec11a:p16:132:551c4d5e68d3)": {
+      "section": "132",
+      "pdf_page": 16,
+      "printed_page": "16 of 26"
+    },
+    "133 PDF p. 16: 4.3.5. Combined with Three or More Algorithms (2f88ab89d0eec11a:p16:133:a6ae91eaa083)": {
+      "section": "133",
+      "pdf_page": 16,
+      "printed_page": "16 of 26"
+    },
+    "134 PDF p. 16: 4.3.5. Combined with Three or More Algorithms (2f88ab89d0eec11a:p16:134:c59f29818bf8)": {
+      "section": "134",
+      "pdf_page": 16,
+      "printed_page": "16 of 26"
+    },
+    "135 PDF p. 16: 4.3.5. Combined with Three or More Algorithms (2f88ab89d0eec11a:p16:135:23b273c9167f)": {
+      "section": "135",
+      "pdf_page": 16,
+      "printed_page": "16 of 26"
+    },
+    "136 PDF p. 16: 4.3.5. Combined with Three or More Algorithms (2f88ab89d0eec11a:p16:136:e3160a5f23bb)": {
+      "section": "136",
+      "pdf_page": 16,
+      "printed_page": "16 of 26"
+    },
+    "137 PDF p. 16: 4.3.5. Combined with Three or More Algorithms (2f88ab89d0eec11a:p16:137:71670bc5ee49)": {
+      "section": "137",
+      "pdf_page": 16,
+      "printed_page": "16 of 26"
+    },
+    "138 PDF p. 16: 4.4. Summary of Fault Diagnosis Methods for Hydraulic Piston Pumps (2f88ab89d0eec11a:p16:138:e7ee1b23cae8)": {
+      "section": "138",
+      "pdf_page": 16,
+      "printed_page": "16 of 26"
+    },
+    "139 PDF p. 16: 4.4. Summary of Fault Diagnosis Methods for Hydraulic Piston Pumps (2f88ab89d0eec11a:p16:139:f9b3cf20ad37)": {
+      "section": "139",
+      "pdf_page": 16,
+      "printed_page": "16 of 26"
+    },
+    "140 PDF p. 16: 4.4. Summary of Fault Diagnosis Methods for Hydraulic Piston Pumps (2f88ab89d0eec11a:p16:140:26b91525bba1)": {
+      "section": "140",
+      "pdf_page": 16,
+      "printed_page": "16 of 26"
+    },
+    "141 PDF p. 16: 4.4. Summary of Fault Diagnosis Methods for Hydraulic Piston Pumps (2f88ab89d0eec11a:p16:141:71670bc5ee49)": {
+      "section": "141",
+      "pdf_page": 16,
+      "printed_page": "16 of 26"
+    },
+    "142 PDF p. 16: 4.4. Summary of Fault Diagnosis Methods for Hydraulic Piston Pumps (2f88ab89d0eec11a:p16:142:f1eca90cbf0f)": {
+      "section": "142",
+      "pdf_page": 16,
+      "printed_page": "16 of 26"
+    },
+    "143 PDF p. 17: 4.4. Summary of Fault Diagnosis Methods for Hydraulic Piston Pumps (2f88ab89d0eec11a:p17:143:f9b3cf20ad37)": {
+      "section": "143",
+      "pdf_page": 17,
+      "printed_page": "17 of 26"
+    },
+    "144 PDF p. 17: 4.4. Summary of Fault Diagnosis Methods for Hydraulic Piston Pumps (2f88ab89d0eec11a:p17:144:9e49bf23c566)": {
+      "section": "144",
+      "pdf_page": 17,
+      "printed_page": "17 of 26"
+    },
+    "145 PDF p. 17: 4.4. Summary of Fault Diagnosis Methods for Hydraulic Piston Pumps (2f88ab89d0eec11a:p17:145:10ca0faca795)": {
+      "section": "145",
+      "pdf_page": 17,
+      "printed_page": "17 of 26"
+    },
+    "146 PDF p. 17: 4.4. Summary of Fault Diagnosis Methods for Hydraulic Piston Pumps (2f88ab89d0eec11a:p17:146:795f9b5ff5c6)": {
+      "section": "146",
+      "pdf_page": 17,
+      "printed_page": "17 of 26"
+    },
+    "147 PDF p. 17: 4.4. Summary of Fault Diagnosis Methods for Hydraulic Piston Pumps (2f88ab89d0eec11a:p17:147:a3d24c381a60)": {
+      "section": "147",
+      "pdf_page": 17,
+      "printed_page": "17 of 26"
+    },
+    "148 PDF p. 18: 4.4. Summary of Fault Diagnosis Methods for Hydraulic Piston Pumps (2f88ab89d0eec11a:p18:148:d50bc03811bf)": {
+      "section": "148",
+      "pdf_page": 18,
+      "printed_page": "18 of 26"
+    },
+    "149 PDF p. 18: 4.4. Summary of Fault Diagnosis Methods for Hydraulic Piston Pumps (2f88ab89d0eec11a:p18:149:4d2d80ee4f79)": {
+      "section": "149",
+      "pdf_page": 18,
+      "printed_page": "18 of 26"
+    },
+    "150 PDF p. 18: 4.4. Summary of Fault Diagnosis Methods for Hydraulic Piston Pumps (2f88ab89d0eec11a:p18:150:b8846b3bd2b0)": {
+      "section": "150",
+      "pdf_page": 18,
+      "printed_page": "18 of 26"
+    },
+    "151 PDF p. 18: 4.4. Summary of Fault Diagnosis Methods for Hydraulic Piston Pumps (2f88ab89d0eec11a:p18:151:2975853b924e)": {
+      "section": "151",
+      "pdf_page": 18,
+      "printed_page": "18 of 26"
+    },
+    "152 PDF p. 18: 4.4. Summary of Fault Diagnosis Methods for Hydraulic Piston Pumps (2f88ab89d0eec11a:p18:152:ab6c3a8a1a97)": {
+      "section": "152",
+      "pdf_page": 18,
+      "printed_page": "18 of 26"
+    },
+    "153 PDF p. 19: 4.4. Summary of Fault Diagnosis Methods for Hydraulic Piston Pumps (2f88ab89d0eec11a:p19:153:c5a9972c0ad9)": {
+      "section": "153",
+      "pdf_page": 19,
+      "printed_page": "19 of 26"
+    },
+    "154 PDF p. 19: 4.4. Summary of Fault Diagnosis Methods for Hydraulic Piston Pumps (2f88ab89d0eec11a:p19:154:9d3ac58b5ebd)": {
+      "section": "154",
+      "pdf_page": 19,
+      "printed_page": "19 of 26"
+    },
+    "155 PDF p. 19: 4.4. Summary of Fault Diagnosis Methods for Hydraulic Piston Pumps (2f88ab89d0eec11a:p19:155:51edbc340fe3)": {
+      "section": "155",
+      "pdf_page": 19,
+      "printed_page": "19 of 26"
+    },
+    "156 PDF p. 19: 5. Challenges and Trends in Fault Diagnosis of Hydraulic Piston Pumps (2f88ab89d0eec11a:p19:156:40350630d65c)": {
+      "section": "156",
+      "pdf_page": 19,
+      "printed_page": "19 of 26"
+    },
+    "157 PDF p. 19: 5. Challenges and Trends in Fault Diagnosis of Hydraulic Piston Pumps (2f88ab89d0eec11a:p19:157:d69fefa2f72f)": {
+      "section": "157",
+      "pdf_page": 19,
+      "printed_page": "19 of 26"
+    },
+    "158 PDF p. 20: 5. Challenges and Trends in Fault Diagnosis of Hydraulic Piston Pumps (2f88ab89d0eec11a:p20:158:7a6f65f85c75)": {
+      "section": "158",
+      "pdf_page": 20,
+      "printed_page": "20 of 26"
+    },
+    "159 PDF p. 20: 5. Challenges and Trends in Fault Diagnosis of Hydraulic Piston Pumps (2f88ab89d0eec11a:p20:159:200f513403cd)": {
+      "section": "159",
+      "pdf_page": 20,
+      "printed_page": "20 of 26"
+    },
+    "160 PDF p. 20: 5. Challenges and Trends in Fault Diagnosis of Hydraulic Piston Pumps (2f88ab89d0eec11a:p20:160:e379a235fbd0)": {
+      "section": "160",
+      "pdf_page": 20,
+      "printed_page": "20 of 26"
+    },
+    "161 PDF p. 20: 6. Conclusions (2f88ab89d0eec11a:p20:161:be896a3b0a38)": {
+      "section": "161",
+      "pdf_page": 20,
+      "printed_page": "20 of 26"
+    },
+    "162 PDF p. 21: 6. Conclusions (2f88ab89d0eec11a:p21:162:d3e82b7a40cf)": {
+      "section": "162",
+      "pdf_page": 21,
+      "printed_page": "21 of 26"
+    },
+    "163 PDF p. 21: 6. Conclusions (2f88ab89d0eec11a:p21:163:1d9dbc40832f)": {
+      "section": "163",
+      "pdf_page": 21,
+      "printed_page": "21 of 26"
+    },
+    "164 PDF p. 21: 6. Conclusions (2f88ab89d0eec11a:p21:164:8b48fcab2276)": {
+      "section": "164",
+      "pdf_page": 21,
+      "printed_page": "21 of 26"
+    }
+  },
+  "bibliography": {
+    "doi": "10.3390/jmse11081609",
+    "source_id": "sha256:2f88ab89d0eec11ab2e535e49b3dd7235f76bde540e4e2e363e37539a0db9ea2",
+    "title": "Intelligent Fault Diagnosis Methods for Hydraulic Piston Pumps: A Review",
+    "authors": [
+      "Yong Zhu",
+      "Qingyi Wu",
+      "Shengnan Tang",
+      "Boo Cheong Khoo",
+      "Zhengxi Chang"
+    ],
+    "year": 2023,
+    "publisher": "MDPI",
+    "venue": "Not established",
+    "license": "CC-BY-4.0",
+    "registry_endpoint": "",
+    "verified_at": "2026-12-22T07:18:22.945855+00:00",
+    "acceptance_policy": "local_research",
+    "verification_scope": "Audit core metadata matched to local PDF; license and registry not evaluated"
+  },
+  "modification_notice": "Front matter, reference section and trailing matter, repeated margins and extraction noise removed; whitespace/Unicode normalized; page-bounded chunks. Not technical approval.",
+  "content_type": "local_research_source_text"
+}

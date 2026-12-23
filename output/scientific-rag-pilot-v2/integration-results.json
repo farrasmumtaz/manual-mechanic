@@ -1,0 +1,1231 @@
+{
+  "type": "ISOLATED_FUNCTIONAL_SCIENTIFIC_C3_PILOT",
+  "engine": "typescript-c3",
+  "history_mode": "empty read-only adapter; no database connection",
+  "production_ingestion": false,
+  "provider_calls": 0,
+  "original_manual_chunks": 49,
+  "indexed_total": 113,
+  "scientific": {
+    "candidate_chunks": 301,
+    "indexed_chunks": 64,
+    "duplicates_skipped": 0,
+    "quarantined": [
+      {
+        "chunk_id": "bd8ec29b45622d9e:p5:17:6fb90138ca9f",
+        "reason": "TABLE_FIGURE_EQUATION_PAGE_NOT_VISUALLY_VERIFIED"
+      },
+      {
+        "chunk_id": "bd8ec29b45622d9e:p5:18:9d074b475058",
+        "reason": "TABLE_FIGURE_EQUATION_PAGE_NOT_VISUALLY_VERIFIED"
+      },
+      {
+        "chunk_id": "bd8ec29b45622d9e:p5:19:b071f618cbbf",
+        "reason": "TABLE_FIGURE_EQUATION_PAGE_NOT_VISUALLY_VERIFIED"
+      },
+      {
+        "chunk_id": "bd8ec29b45622d9e:p6:20:6bddac68b513",
+        "reason": "TABLE_FIGURE_EQUATION_PAGE_NOT_VISUALLY_VERIFIED;NUMERIC_ROW_LAYOUT_NOT_VERIFIED"
+      },
+      {
+        "chunk_id": "bd8ec29b45622d9e:p6:21:eafba723faa0",
+        "reason": "TABLE_FIGURE_EQUATION_PAGE_NOT_VISUALLY_VERIFIED;NUMERIC_ROW_LAYOUT_NOT_VERIFIED"
+      },
+      {
+        "chunk_id": "bd8ec29b45622d9e:p6:22:01c0ec8795ad",
+        "reason": "TABLE_FIGURE_EQUATION_PAGE_NOT_VISUALLY_VERIFIED;NUMERIC_ROW_LAYOUT_NOT_VERIFIED"
+      },
+      {
+        "chunk_id": "bd8ec29b45622d9e:p6:23:0157f471c7c6",
+        "reason": "TABLE_FIGURE_EQUATION_PAGE_NOT_VISUALLY_VERIFIED;NUMERIC_ROW_LAYOUT_NOT_VERIFIED"
+      },
+      {
+        "chunk_id": "bd8ec29b45622d9e:p7:24:7f40676ca5f7",
+        "reason": "TABLE_FIGURE_EQUATION_PAGE_NOT_VISUALLY_VERIFIED"
+      },
+      {
+        "chunk_id": "bd8ec29b45622d9e:p7:25:4b4b16964c43",
+        "reason": "TABLE_FIGURE_EQUATION_PAGE_NOT_VISUALLY_VERIFIED"
+      },
+      {
+        "chunk_id": "bd8ec29b45622d9e:p7:26:a03cc215b3ce",
+        "reason": "TABLE_FIGURE_EQUATION_PAGE_NOT_VISUALLY_VERIFIED"
+      },
+      {
+        "chunk_id": "bd8ec29b45622d9e:p7:27:1a7309d60a1d",
+        "reason": "TABLE_FIGURE_EQUATION_PAGE_NOT_VISUALLY_VERIFIED"
+      },
+      {
+        "chunk_id": "bd8ec29b45622d9e:p8:28:ba2f11cff312",
+        "reason": "TABLE_FIGURE_EQUATION_PAGE_NOT_VISUALLY_VERIFIED;MATHEMATICAL_LAYOUT_NOT_VERIFIED;NUMERIC_ROW_LAYOUT_NOT_VERIFIED"
+      },
+      {
+        "chunk_id": "bd8ec29b45622d9e:p8:29:e1de92942a9c",
+        "reason": "TABLE_FIGURE_EQUATION_PAGE_NOT_VISUALLY_VERIFIED;MATHEMATICAL_LAYOUT_NOT_VERIFIED;NUMERIC_ROW_LAYOUT_NOT_VERIFIED"
+      },
+      {
+        "chunk_id": "bd8ec29b45622d9e:p8:30:2945cb6851d0",
+        "reason": "TABLE_FIGURE_EQUATION_PAGE_NOT_VISUALLY_VERIFIED;MATHEMATICAL_LAYOUT_NOT_VERIFIED;NUMERIC_ROW_LAYOUT_NOT_VERIFIED"
+      },
+      {
+        "chunk_id": "bd8ec29b45622d9e:p8:31:8b4777ab49aa",
+        "reason": "TABLE_FIGURE_EQUATION_PAGE_NOT_VISUALLY_VERIFIED;MATHEMATICAL_LAYOUT_NOT_VERIFIED;NUMERIC_ROW_LAYOUT_NOT_VERIFIED"
+      },
+      {
+        "chunk_id": "bd8ec29b45622d9e:p9:32:ebc73a0492f6",
+        "reason": "MATHEMATICAL_LAYOUT_NOT_VERIFIED;NUMERIC_ROW_LAYOUT_NOT_VERIFIED"
+      },
+      {
+        "chunk_id": "bd8ec29b45622d9e:p9:33:6552c68ee311",
+        "reason": "MATHEMATICAL_LAYOUT_NOT_VERIFIED;NUMERIC_ROW_LAYOUT_NOT_VERIFIED"
+      },
+      {
+        "chunk_id": "bd8ec29b45622d9e:p9:34:a046c957b863",
+        "reason": "MATHEMATICAL_LAYOUT_NOT_VERIFIED;NUMERIC_ROW_LAYOUT_NOT_VERIFIED"
+      },
+      {
+        "chunk_id": "bd8ec29b45622d9e:p9:35:a05c4c7f69ab",
+        "reason": "MATHEMATICAL_LAYOUT_NOT_VERIFIED;NUMERIC_ROW_LAYOUT_NOT_VERIFIED"
+      },
+      {
+        "chunk_id": "bd8ec29b45622d9e:p10:36:5213035f30ce",
+        "reason": "MATHEMATICAL_LAYOUT_NOT_VERIFIED"
+      },
+      {
+        "chunk_id": "bd8ec29b45622d9e:p10:37:5be1a33a401f",
+        "reason": "MATHEMATICAL_LAYOUT_NOT_VERIFIED"
+      },
+      {
+        "chunk_id": "bd8ec29b45622d9e:p10:38:c936e71f905c",
+        "reason": "MATHEMATICAL_LAYOUT_NOT_VERIFIED"
+      },
+      {
+        "chunk_id": "bd8ec29b45622d9e:p11:39:05b7438e5f97",
+        "reason": "TABLE_FIGURE_EQUATION_PAGE_NOT_VISUALLY_VERIFIED;NUMERIC_ROW_LAYOUT_NOT_VERIFIED"
+      },
+      {
+        "chunk_id": "bd8ec29b45622d9e:p11:40:b2745aabd9ed",
+        "reason": "TABLE_FIGURE_EQUATION_PAGE_NOT_VISUALLY_VERIFIED;NUMERIC_ROW_LAYOUT_NOT_VERIFIED"
+      },
+      {
+        "chunk_id": "bd8ec29b45622d9e:p11:41:455a6447db18",
+        "reason": "TABLE_FIGURE_EQUATION_PAGE_NOT_VISUALLY_VERIFIED;NUMERIC_ROW_LAYOUT_NOT_VERIFIED"
+      },
+      {
+        "chunk_id": "bd8ec29b45622d9e:p11:42:ee3b1b2d8da2",
+        "reason": "TABLE_FIGURE_EQUATION_PAGE_NOT_VISUALLY_VERIFIED;NUMERIC_ROW_LAYOUT_NOT_VERIFIED"
+      },
+      {
+        "chunk_id": "bd8ec29b45622d9e:p12:43:527f832738ca",
+        "reason": "TABLE_FIGURE_EQUATION_PAGE_NOT_VISUALLY_VERIFIED;NUMERIC_ROW_LAYOUT_NOT_VERIFIED"
+      },
+      {
+        "chunk_id": "bd8ec29b45622d9e:p12:44:fa27dabcb9f7",
+        "reason": "TABLE_FIGURE_EQUATION_PAGE_NOT_VISUALLY_VERIFIED;NUMERIC_ROW_LAYOUT_NOT_VERIFIED"
+      },
+      {
+        "chunk_id": "bd8ec29b45622d9e:p12:45:f7a9c720f71a",
+        "reason": "TABLE_FIGURE_EQUATION_PAGE_NOT_VISUALLY_VERIFIED;NUMERIC_ROW_LAYOUT_NOT_VERIFIED"
+      },
+      {
+        "chunk_id": "bd8ec29b45622d9e:p12:46:bfce213ab39a",
+        "reason": "TABLE_FIGURE_EQUATION_PAGE_NOT_VISUALLY_VERIFIED;NUMERIC_ROW_LAYOUT_NOT_VERIFIED"
+      },
+      {
+        "chunk_id": "bd8ec29b45622d9e:p12:47:ce60c69cbdbc",
+        "reason": "TABLE_FIGURE_EQUATION_PAGE_NOT_VISUALLY_VERIFIED;NUMERIC_ROW_LAYOUT_NOT_VERIFIED"
+      },
+      {
+        "chunk_id": "bd8ec29b45622d9e:p13:48:22b98e479824",
+        "reason": "TABLE_FIGURE_EQUATION_PAGE_NOT_VISUALLY_VERIFIED;NUMERIC_ROW_LAYOUT_NOT_VERIFIED"
+      },
+      {
+        "chunk_id": "bd8ec29b45622d9e:p13:49:4cf0dce94e71",
+        "reason": "TABLE_FIGURE_EQUATION_PAGE_NOT_VISUALLY_VERIFIED;NUMERIC_ROW_LAYOUT_NOT_VERIFIED"
+      },
+      {
+        "chunk_id": "bd8ec29b45622d9e:p13:50:1a7097787fc7",
+        "reason": "TABLE_FIGURE_EQUATION_PAGE_NOT_VISUALLY_VERIFIED;NUMERIC_ROW_LAYOUT_NOT_VERIFIED"
+      },
+      {
+        "chunk_id": "bd8ec29b45622d9e:p14:51:72a81b1234cf",
+        "reason": "TABLE_FIGURE_EQUATION_PAGE_NOT_VISUALLY_VERIFIED;NUMERIC_ROW_LAYOUT_NOT_VERIFIED"
+      },
+      {
+        "chunk_id": "bd8ec29b45622d9e:p14:52:60c3331dd03d",
+        "reason": "TABLE_FIGURE_EQUATION_PAGE_NOT_VISUALLY_VERIFIED;NUMERIC_ROW_LAYOUT_NOT_VERIFIED"
+      },
+      {
+        "chunk_id": "bd8ec29b45622d9e:p14:53:6341185f3f73",
+        "reason": "TABLE_FIGURE_EQUATION_PAGE_NOT_VISUALLY_VERIFIED;NUMERIC_ROW_LAYOUT_NOT_VERIFIED"
+      },
+      {
+        "chunk_id": "bd8ec29b45622d9e:p14:54:1a78e181accd",
+        "reason": "TABLE_FIGURE_EQUATION_PAGE_NOT_VISUALLY_VERIFIED;NUMERIC_ROW_LAYOUT_NOT_VERIFIED"
+      },
+      {
+        "chunk_id": "bd8ec29b45622d9e:p14:55:9d1bc386490b",
+        "reason": "TABLE_FIGURE_EQUATION_PAGE_NOT_VISUALLY_VERIFIED;NUMERIC_ROW_LAYOUT_NOT_VERIFIED"
+      },
+      {
+        "chunk_id": "bd8ec29b45622d9e:p15:56:92c462006891",
+        "reason": "MATHEMATICAL_LAYOUT_NOT_VERIFIED"
+      },
+      {
+        "chunk_id": "bd8ec29b45622d9e:p15:57:27fa01084724",
+        "reason": "MATHEMATICAL_LAYOUT_NOT_VERIFIED"
+      },
+      {
+        "chunk_id": "bd8ec29b45622d9e:p15:58:d8cf997251df",
+        "reason": "MATHEMATICAL_LAYOUT_NOT_VERIFIED"
+      },
+      {
+        "chunk_id": "bd8ec29b45622d9e:p15:59:75fc13ffe9fd",
+        "reason": "MATHEMATICAL_LAYOUT_NOT_VERIFIED"
+      },
+      {
+        "chunk_id": "bd8ec29b45622d9e:p16:60:6d5605310c13",
+        "reason": "TABLE_FIGURE_EQUATION_PAGE_NOT_VISUALLY_VERIFIED;NUMERIC_ROW_LAYOUT_NOT_VERIFIED"
+      },
+      {
+        "chunk_id": "bd8ec29b45622d9e:p16:61:f40a8d673752",
+        "reason": "TABLE_FIGURE_EQUATION_PAGE_NOT_VISUALLY_VERIFIED;NUMERIC_ROW_LAYOUT_NOT_VERIFIED"
+      },
+      {
+        "chunk_id": "bd8ec29b45622d9e:p16:62:be8d9dd29fbb",
+        "reason": "TABLE_FIGURE_EQUATION_PAGE_NOT_VISUALLY_VERIFIED;NUMERIC_ROW_LAYOUT_NOT_VERIFIED"
+      },
+      {
+        "chunk_id": "bd8ec29b45622d9e:p16:63:b9a8054a35e3",
+        "reason": "TABLE_FIGURE_EQUATION_PAGE_NOT_VISUALLY_VERIFIED;NUMERIC_ROW_LAYOUT_NOT_VERIFIED"
+      },
+      {
+        "chunk_id": "bd8ec29b45622d9e:p17:64:bab9e227a4c0",
+        "reason": "TABLE_FIGURE_EQUATION_PAGE_NOT_VISUALLY_VERIFIED;NUMERIC_ROW_LAYOUT_NOT_VERIFIED"
+      },
+      {
+        "chunk_id": "bd8ec29b45622d9e:p17:65:8904c3e98e22",
+        "reason": "TABLE_FIGURE_EQUATION_PAGE_NOT_VISUALLY_VERIFIED;NUMERIC_ROW_LAYOUT_NOT_VERIFIED"
+      },
+      {
+        "chunk_id": "bd8ec29b45622d9e:p17:66:9ab560ba36b4",
+        "reason": "TABLE_FIGURE_EQUATION_PAGE_NOT_VISUALLY_VERIFIED;NUMERIC_ROW_LAYOUT_NOT_VERIFIED"
+      },
+      {
+        "chunk_id": "bd8ec29b45622d9e:p17:67:b5d4995c0d1f",
+        "reason": "TABLE_FIGURE_EQUATION_PAGE_NOT_VISUALLY_VERIFIED;NUMERIC_ROW_LAYOUT_NOT_VERIFIED"
+      },
+      {
+        "chunk_id": "bd8ec29b45622d9e:p17:68:fb35efd8142f",
+        "reason": "TABLE_FIGURE_EQUATION_PAGE_NOT_VISUALLY_VERIFIED;NUMERIC_ROW_LAYOUT_NOT_VERIFIED"
+      },
+      {
+        "chunk_id": "bd8ec29b45622d9e:p18:69:addd476f2f59",
+        "reason": "TABLE_FIGURE_EQUATION_PAGE_NOT_VISUALLY_VERIFIED;NUMERIC_ROW_LAYOUT_NOT_VERIFIED"
+      },
+      {
+        "chunk_id": "bd8ec29b45622d9e:p18:70:b24d04df7400",
+        "reason": "TABLE_FIGURE_EQUATION_PAGE_NOT_VISUALLY_VERIFIED;NUMERIC_ROW_LAYOUT_NOT_VERIFIED"
+      },
+      {
+        "chunk_id": "bd8ec29b45622d9e:p18:71:e98404dd5e2a",
+        "reason": "TABLE_FIGURE_EQUATION_PAGE_NOT_VISUALLY_VERIFIED;NUMERIC_ROW_LAYOUT_NOT_VERIFIED"
+      },
+      {
+        "chunk_id": "48f76be26365f955:p3:9:7a2aea514596",
+        "reason": "TABLE_FIGURE_EQUATION_PAGE_NOT_VISUALLY_VERIFIED"
+      },
+      {
+        "chunk_id": "48f76be26365f955:p3:10:10805432bc96",
+        "reason": "TABLE_FIGURE_EQUATION_PAGE_NOT_VISUALLY_VERIFIED"
+      },
+      {
+        "chunk_id": "48f76be26365f955:p3:11:f03d20038df7",
+        "reason": "TABLE_FIGURE_EQUATION_PAGE_NOT_VISUALLY_VERIFIED"
+      },
+      {
+        "chunk_id": "48f76be26365f955:p3:12:d8df96e4ebb2",
+        "reason": "TABLE_FIGURE_EQUATION_PAGE_NOT_VISUALLY_VERIFIED"
+      },
+      {
+        "chunk_id": "48f76be26365f955:p4:13:32381474995c",
+        "reason": "TABLE_FIGURE_EQUATION_PAGE_NOT_VISUALLY_VERIFIED;NUMERIC_ROW_LAYOUT_NOT_VERIFIED"
+      },
+      {
+        "chunk_id": "48f76be26365f955:p4:14:c3b43c3c7c91",
+        "reason": "TABLE_FIGURE_EQUATION_PAGE_NOT_VISUALLY_VERIFIED;NUMERIC_ROW_LAYOUT_NOT_VERIFIED"
+      },
+      {
+        "chunk_id": "48f76be26365f955:p5:15:aad01239eb40",
+        "reason": "TABLE_FIGURE_EQUATION_PAGE_NOT_VISUALLY_VERIFIED"
+      },
+      {
+        "chunk_id": "48f76be26365f955:p5:16:eaf918e71d99",
+        "reason": "TABLE_FIGURE_EQUATION_PAGE_NOT_VISUALLY_VERIFIED"
+      },
+      {
+        "chunk_id": "48f76be26365f955:p5:17:f0486298e9ac",
+        "reason": "TABLE_FIGURE_EQUATION_PAGE_NOT_VISUALLY_VERIFIED"
+      },
+      {
+        "chunk_id": "48f76be26365f955:p6:18:5272eedf7227",
+        "reason": "TABLE_FIGURE_EQUATION_PAGE_NOT_VISUALLY_VERIFIED"
+      },
+      {
+        "chunk_id": "48f76be26365f955:p7:19:a5a56633ea46",
+        "reason": "TABLE_FIGURE_EQUATION_PAGE_NOT_VISUALLY_VERIFIED;NUMERIC_ROW_LAYOUT_NOT_VERIFIED"
+      },
+      {
+        "chunk_id": "48f76be26365f955:p7:20:78a2c60e7f06",
+        "reason": "TABLE_FIGURE_EQUATION_PAGE_NOT_VISUALLY_VERIFIED;NUMERIC_ROW_LAYOUT_NOT_VERIFIED"
+      },
+      {
+        "chunk_id": "48f76be26365f955:p7:21:e29bb15b87f4",
+        "reason": "TABLE_FIGURE_EQUATION_PAGE_NOT_VISUALLY_VERIFIED;NUMERIC_ROW_LAYOUT_NOT_VERIFIED"
+      },
+      {
+        "chunk_id": "48f76be26365f955:p7:22:47300e50865d",
+        "reason": "TABLE_FIGURE_EQUATION_PAGE_NOT_VISUALLY_VERIFIED;NUMERIC_ROW_LAYOUT_NOT_VERIFIED"
+      },
+      {
+        "chunk_id": "48f76be26365f955:p7:23:740e1b86e4c6",
+        "reason": "TABLE_FIGURE_EQUATION_PAGE_NOT_VISUALLY_VERIFIED;NUMERIC_ROW_LAYOUT_NOT_VERIFIED"
+      },
+      {
+        "chunk_id": "48f76be26365f955:p8:24:2d0b7450d92a",
+        "reason": "TABLE_FIGURE_EQUATION_PAGE_NOT_VISUALLY_VERIFIED;NUMERIC_ROW_LAYOUT_NOT_VERIFIED"
+      },
+      {
+        "chunk_id": "48f76be26365f955:p8:25:2bf90850fa8a",
+        "reason": "TABLE_FIGURE_EQUATION_PAGE_NOT_VISUALLY_VERIFIED;NUMERIC_ROW_LAYOUT_NOT_VERIFIED"
+      },
+      {
+        "chunk_id": "48f76be26365f955:p8:26:278c507fbd70",
+        "reason": "TABLE_FIGURE_EQUATION_PAGE_NOT_VISUALLY_VERIFIED;NUMERIC_ROW_LAYOUT_NOT_VERIFIED"
+      },
+      {
+        "chunk_id": "48f76be26365f955:p9:27:2b63fdeb988f",
+        "reason": "TABLE_FIGURE_EQUATION_PAGE_NOT_VISUALLY_VERIFIED;MATHEMATICAL_LAYOUT_NOT_VERIFIED;NUMERIC_ROW_LAYOUT_NOT_VERIFIED"
+      },
+      {
+        "chunk_id": "48f76be26365f955:p9:28:a0db6f01ef35",
+        "reason": "TABLE_FIGURE_EQUATION_PAGE_NOT_VISUALLY_VERIFIED;MATHEMATICAL_LAYOUT_NOT_VERIFIED;NUMERIC_ROW_LAYOUT_NOT_VERIFIED"
+      },
+      {
+        "chunk_id": "48f76be26365f955:p9:29:8858ec04952b",
+        "reason": "TABLE_FIGURE_EQUATION_PAGE_NOT_VISUALLY_VERIFIED;MATHEMATICAL_LAYOUT_NOT_VERIFIED;NUMERIC_ROW_LAYOUT_NOT_VERIFIED"
+      },
+      {
+        "chunk_id": "48f76be26365f955:p9:30:4bc2ed904935",
+        "reason": "TABLE_FIGURE_EQUATION_PAGE_NOT_VISUALLY_VERIFIED;MATHEMATICAL_LAYOUT_NOT_VERIFIED;NUMERIC_ROW_LAYOUT_NOT_VERIFIED"
+      },
+      {
+        "chunk_id": "48f76be26365f955:p10:31:c67b24b7f4ce",
+        "reason": "TABLE_FIGURE_EQUATION_PAGE_NOT_VISUALLY_VERIFIED;MATHEMATICAL_LAYOUT_NOT_VERIFIED"
+      },
+      {
+        "chunk_id": "48f76be26365f955:p10:32:4136f1d465ba",
+        "reason": "TABLE_FIGURE_EQUATION_PAGE_NOT_VISUALLY_VERIFIED;MATHEMATICAL_LAYOUT_NOT_VERIFIED"
+      },
+      {
+        "chunk_id": "48f76be26365f955:p11:33:623ea7e99298",
+        "reason": "MATHEMATICAL_LAYOUT_NOT_VERIFIED"
+      },
+      {
+        "chunk_id": "48f76be26365f955:p11:34:8b36c31086d0",
+        "reason": "MATHEMATICAL_LAYOUT_NOT_VERIFIED"
+      },
+      {
+        "chunk_id": "48f76be26365f955:p11:35:52100bb239a4",
+        "reason": "MATHEMATICAL_LAYOUT_NOT_VERIFIED"
+      },
+      {
+        "chunk_id": "48f76be26365f955:p11:36:b89ba4ff2ea1",
+        "reason": "MATHEMATICAL_LAYOUT_NOT_VERIFIED"
+      },
+      {
+        "chunk_id": "48f76be26365f955:p11:37:48668d47cbd4",
+        "reason": "MATHEMATICAL_LAYOUT_NOT_VERIFIED"
+      },
+      {
+        "chunk_id": "48f76be26365f955:p11:38:a1fa398646a4",
+        "reason": "MATHEMATICAL_LAYOUT_NOT_VERIFIED"
+      },
+      {
+        "chunk_id": "48f76be26365f955:p13:44:5f5d6ca791eb",
+        "reason": "TABLE_FIGURE_EQUATION_PAGE_NOT_VISUALLY_VERIFIED;MATHEMATICAL_LAYOUT_NOT_VERIFIED;NUMERIC_ROW_LAYOUT_NOT_VERIFIED"
+      },
+      {
+        "chunk_id": "48f76be26365f955:p13:45:890f000841b2",
+        "reason": "TABLE_FIGURE_EQUATION_PAGE_NOT_VISUALLY_VERIFIED;MATHEMATICAL_LAYOUT_NOT_VERIFIED;NUMERIC_ROW_LAYOUT_NOT_VERIFIED"
+      },
+      {
+        "chunk_id": "48f76be26365f955:p13:46:4b0a2bd706f6",
+        "reason": "TABLE_FIGURE_EQUATION_PAGE_NOT_VISUALLY_VERIFIED;MATHEMATICAL_LAYOUT_NOT_VERIFIED;NUMERIC_ROW_LAYOUT_NOT_VERIFIED"
+      },
+      {
+        "chunk_id": "48f76be26365f955:p14:47:f841cb6645c4",
+        "reason": "TABLE_FIGURE_EQUATION_PAGE_NOT_VISUALLY_VERIFIED;NUMERIC_ROW_LAYOUT_NOT_VERIFIED"
+      },
+      {
+        "chunk_id": "48f76be26365f955:p14:48:c4af528fac7c",
+        "reason": "TABLE_FIGURE_EQUATION_PAGE_NOT_VISUALLY_VERIFIED;NUMERIC_ROW_LAYOUT_NOT_VERIFIED"
+      },
+      {
+        "chunk_id": "48f76be26365f955:p14:49:9d3ca59682bf",
+        "reason": "TABLE_FIGURE_EQUATION_PAGE_NOT_VISUALLY_VERIFIED;NUMERIC_ROW_LAYOUT_NOT_VERIFIED"
+      },
+      {
+        "chunk_id": "48f76be26365f955:p15:50:6d2372cf1e1e",
+        "reason": "TABLE_FIGURE_EQUATION_PAGE_NOT_VISUALLY_VERIFIED;NUMERIC_ROW_LAYOUT_NOT_VERIFIED"
+      },
+      {
+        "chunk_id": "48f76be26365f955:p15:51:bcac02bc09f4",
+        "reason": "TABLE_FIGURE_EQUATION_PAGE_NOT_VISUALLY_VERIFIED;NUMERIC_ROW_LAYOUT_NOT_VERIFIED"
+      },
+      {
+        "chunk_id": "48f76be26365f955:p16:52:dd2b60bad644",
+        "reason": "TABLE_FIGURE_EQUATION_PAGE_NOT_VISUALLY_VERIFIED;NUMERIC_ROW_LAYOUT_NOT_VERIFIED"
+      },
+      {
+        "chunk_id": "48f76be26365f955:p16:53:2a0fae8f903f",
+        "reason": "TABLE_FIGURE_EQUATION_PAGE_NOT_VISUALLY_VERIFIED;NUMERIC_ROW_LAYOUT_NOT_VERIFIED"
+      },
+      {
+        "chunk_id": "48f76be26365f955:p16:54:5de04595c663",
+        "reason": "TABLE_FIGURE_EQUATION_PAGE_NOT_VISUALLY_VERIFIED;NUMERIC_ROW_LAYOUT_NOT_VERIFIED"
+      },
+      {
+        "chunk_id": "48f76be26365f955:p17:55:086deb6c818a",
+        "reason": "TABLE_FIGURE_EQUATION_PAGE_NOT_VISUALLY_VERIFIED;NUMERIC_ROW_LAYOUT_NOT_VERIFIED"
+      },
+      {
+        "chunk_id": "48f76be26365f955:p17:56:acdf51179391",
+        "reason": "TABLE_FIGURE_EQUATION_PAGE_NOT_VISUALLY_VERIFIED;NUMERIC_ROW_LAYOUT_NOT_VERIFIED"
+      },
+      {
+        "chunk_id": "48f76be26365f955:p18:57:b6a37d8fd811",
+        "reason": "TABLE_FIGURE_EQUATION_PAGE_NOT_VISUALLY_VERIFIED;NUMERIC_ROW_LAYOUT_NOT_VERIFIED"
+      },
+      {
+        "chunk_id": "48f76be26365f955:p18:58:54a431ebf3ad",
+        "reason": "TABLE_FIGURE_EQUATION_PAGE_NOT_VISUALLY_VERIFIED;NUMERIC_ROW_LAYOUT_NOT_VERIFIED"
+      },
+      {
+        "chunk_id": "48f76be26365f955:p19:59:10714cd91687",
+        "reason": "TABLE_FIGURE_EQUATION_PAGE_NOT_VISUALLY_VERIFIED;NUMERIC_ROW_LAYOUT_NOT_VERIFIED"
+      },
+      {
+        "chunk_id": "48f76be26365f955:p19:60:de6db6b3c9ff",
+        "reason": "TABLE_FIGURE_EQUATION_PAGE_NOT_VISUALLY_VERIFIED;NUMERIC_ROW_LAYOUT_NOT_VERIFIED"
+      },
+      {
+        "chunk_id": "48f76be26365f955:p20:61:d78cba6e99d5",
+        "reason": "TABLE_FIGURE_EQUATION_PAGE_NOT_VISUALLY_VERIFIED;NUMERIC_ROW_LAYOUT_NOT_VERIFIED"
+      },
+      {
+        "chunk_id": "48f76be26365f955:p20:62:32412e7737cc",
+        "reason": "TABLE_FIGURE_EQUATION_PAGE_NOT_VISUALLY_VERIFIED;NUMERIC_ROW_LAYOUT_NOT_VERIFIED"
+      },
+      {
+        "chunk_id": "48f76be26365f955:p20:63:193065f3f1e1",
+        "reason": "TABLE_FIGURE_EQUATION_PAGE_NOT_VISUALLY_VERIFIED;NUMERIC_ROW_LAYOUT_NOT_VERIFIED"
+      },
+      {
+        "chunk_id": "48f76be26365f955:p21:64:d3f1ee77b513",
+        "reason": "TABLE_FIGURE_EQUATION_PAGE_NOT_VISUALLY_VERIFIED;NUMERIC_ROW_LAYOUT_NOT_VERIFIED"
+      },
+      {
+        "chunk_id": "48f76be26365f955:p21:65:c5f9304126b7",
+        "reason": "TABLE_FIGURE_EQUATION_PAGE_NOT_VISUALLY_VERIFIED;NUMERIC_ROW_LAYOUT_NOT_VERIFIED"
+      },
+      {
+        "chunk_id": "48f76be26365f955:p22:66:ff7854321eeb",
+        "reason": "TABLE_FIGURE_EQUATION_PAGE_NOT_VISUALLY_VERIFIED;NUMERIC_ROW_LAYOUT_NOT_VERIFIED"
+      },
+      {
+        "chunk_id": "48f76be26365f955:p22:67:b0641a9b3ef6",
+        "reason": "TABLE_FIGURE_EQUATION_PAGE_NOT_VISUALLY_VERIFIED;NUMERIC_ROW_LAYOUT_NOT_VERIFIED"
+      },
+      {
+        "chunk_id": "48f76be26365f955:p22:68:cc3bf4896f3e",
+        "reason": "TABLE_FIGURE_EQUATION_PAGE_NOT_VISUALLY_VERIFIED;NUMERIC_ROW_LAYOUT_NOT_VERIFIED"
+      },
+      {
+        "chunk_id": "48f76be26365f955:p22:69:cda63481c4fb",
+        "reason": "TABLE_FIGURE_EQUATION_PAGE_NOT_VISUALLY_VERIFIED;NUMERIC_ROW_LAYOUT_NOT_VERIFIED"
+      },
+      {
+        "chunk_id": "42cf6bab313d034d:p2:4:d1d826b5bbf0",
+        "reason": "TABLE_FIGURE_EQUATION_PAGE_NOT_VISUALLY_VERIFIED"
+      },
+      {
+        "chunk_id": "42cf6bab313d034d:p2:5:517d51962a2b",
+        "reason": "TABLE_FIGURE_EQUATION_PAGE_NOT_VISUALLY_VERIFIED"
+      },
+      {
+        "chunk_id": "42cf6bab313d034d:p2:6:a7a523ea0b67",
+        "reason": "TABLE_FIGURE_EQUATION_PAGE_NOT_VISUALLY_VERIFIED"
+      },
+      {
+        "chunk_id": "42cf6bab313d034d:p2:7:c84ceec9cc20",
+        "reason": "TABLE_FIGURE_EQUATION_PAGE_NOT_VISUALLY_VERIFIED"
+      },
+      {
+        "chunk_id": "42cf6bab313d034d:p3:8:91cd4e200bc3",
+        "reason": "TABLE_FIGURE_EQUATION_PAGE_NOT_VISUALLY_VERIFIED"
+      },
+      {
+        "chunk_id": "42cf6bab313d034d:p3:9:31104a587917",
+        "reason": "TABLE_FIGURE_EQUATION_PAGE_NOT_VISUALLY_VERIFIED"
+      },
+      {
+        "chunk_id": "42cf6bab313d034d:p4:10:eadb19fdd9db",
+        "reason": "TABLE_FIGURE_EQUATION_PAGE_NOT_VISUALLY_VERIFIED"
+      },
+      {
+        "chunk_id": "42cf6bab313d034d:p4:11:089d8b0204a7",
+        "reason": "TABLE_FIGURE_EQUATION_PAGE_NOT_VISUALLY_VERIFIED"
+      },
+      {
+        "chunk_id": "42cf6bab313d034d:p4:12:d0f7111cc9a5",
+        "reason": "TABLE_FIGURE_EQUATION_PAGE_NOT_VISUALLY_VERIFIED"
+      },
+      {
+        "chunk_id": "42cf6bab313d034d:p5:13:13906c9b18f0",
+        "reason": "TABLE_FIGURE_EQUATION_PAGE_NOT_VISUALLY_VERIFIED;MATHEMATICAL_LAYOUT_NOT_VERIFIED;NUMERIC_ROW_LAYOUT_NOT_VERIFIED"
+      },
+      {
+        "chunk_id": "42cf6bab313d034d:p5:14:51b03a788e73",
+        "reason": "TABLE_FIGURE_EQUATION_PAGE_NOT_VISUALLY_VERIFIED;MATHEMATICAL_LAYOUT_NOT_VERIFIED;NUMERIC_ROW_LAYOUT_NOT_VERIFIED"
+      },
+      {
+        "chunk_id": "42cf6bab313d034d:p5:15:2206d671a5bc",
+        "reason": "TABLE_FIGURE_EQUATION_PAGE_NOT_VISUALLY_VERIFIED;MATHEMATICAL_LAYOUT_NOT_VERIFIED;NUMERIC_ROW_LAYOUT_NOT_VERIFIED"
+      },
+      {
+        "chunk_id": "42cf6bab313d034d:p6:16:8e51ca6e27bc",
+        "reason": "TABLE_FIGURE_EQUATION_PAGE_NOT_VISUALLY_VERIFIED;MATHEMATICAL_LAYOUT_NOT_VERIFIED;NUMERIC_ROW_LAYOUT_NOT_VERIFIED"
+      },
+      {
+        "chunk_id": "42cf6bab313d034d:p6:17:6481fd4c195d",
+        "reason": "TABLE_FIGURE_EQUATION_PAGE_NOT_VISUALLY_VERIFIED;MATHEMATICAL_LAYOUT_NOT_VERIFIED;NUMERIC_ROW_LAYOUT_NOT_VERIFIED"
+      },
+      {
+        "chunk_id": "42cf6bab313d034d:p6:18:c6983b2d8fa6",
+        "reason": "TABLE_FIGURE_EQUATION_PAGE_NOT_VISUALLY_VERIFIED;MATHEMATICAL_LAYOUT_NOT_VERIFIED;NUMERIC_ROW_LAYOUT_NOT_VERIFIED"
+      },
+      {
+        "chunk_id": "42cf6bab313d034d:p6:19:f9ba5788e27c",
+        "reason": "TABLE_FIGURE_EQUATION_PAGE_NOT_VISUALLY_VERIFIED;MATHEMATICAL_LAYOUT_NOT_VERIFIED;NUMERIC_ROW_LAYOUT_NOT_VERIFIED"
+      },
+      {
+        "chunk_id": "42cf6bab313d034d:p6:20:e8f1604bf515",
+        "reason": "TABLE_FIGURE_EQUATION_PAGE_NOT_VISUALLY_VERIFIED;MATHEMATICAL_LAYOUT_NOT_VERIFIED;NUMERIC_ROW_LAYOUT_NOT_VERIFIED"
+      },
+      {
+        "chunk_id": "42cf6bab313d034d:p6:21:78ad3482221c",
+        "reason": "TABLE_FIGURE_EQUATION_PAGE_NOT_VISUALLY_VERIFIED;MATHEMATICAL_LAYOUT_NOT_VERIFIED;NUMERIC_ROW_LAYOUT_NOT_VERIFIED"
+      },
+      {
+        "chunk_id": "42cf6bab313d034d:p7:22:a560649d77c9",
+        "reason": "TABLE_FIGURE_EQUATION_PAGE_NOT_VISUALLY_VERIFIED;NUMERIC_ROW_LAYOUT_NOT_VERIFIED"
+      },
+      {
+        "chunk_id": "42cf6bab313d034d:p7:23:0167f91ffe7c",
+        "reason": "TABLE_FIGURE_EQUATION_PAGE_NOT_VISUALLY_VERIFIED;NUMERIC_ROW_LAYOUT_NOT_VERIFIED"
+      },
+      {
+        "chunk_id": "42cf6bab313d034d:p7:24:b10e1017fd90",
+        "reason": "TABLE_FIGURE_EQUATION_PAGE_NOT_VISUALLY_VERIFIED;NUMERIC_ROW_LAYOUT_NOT_VERIFIED"
+      },
+      {
+        "chunk_id": "42cf6bab313d034d:p7:25:4cf092531dda",
+        "reason": "TABLE_FIGURE_EQUATION_PAGE_NOT_VISUALLY_VERIFIED;NUMERIC_ROW_LAYOUT_NOT_VERIFIED"
+      },
+      {
+        "chunk_id": "42cf6bab313d034d:p7:26:0c876c557610",
+        "reason": "TABLE_FIGURE_EQUATION_PAGE_NOT_VISUALLY_VERIFIED;NUMERIC_ROW_LAYOUT_NOT_VERIFIED"
+      },
+      {
+        "chunk_id": "42cf6bab313d034d:p7:27:281839311f95",
+        "reason": "TABLE_FIGURE_EQUATION_PAGE_NOT_VISUALLY_VERIFIED;NUMERIC_ROW_LAYOUT_NOT_VERIFIED"
+      },
+      {
+        "chunk_id": "42cf6bab313d034d:p7:28:345ee3f59687",
+        "reason": "TABLE_FIGURE_EQUATION_PAGE_NOT_VISUALLY_VERIFIED;NUMERIC_ROW_LAYOUT_NOT_VERIFIED"
+      },
+      {
+        "chunk_id": "42cf6bab313d034d:p8:29:c720f8c59995",
+        "reason": "MATHEMATICAL_LAYOUT_NOT_VERIFIED"
+      },
+      {
+        "chunk_id": "42cf6bab313d034d:p8:30:04057f9f22a7",
+        "reason": "MATHEMATICAL_LAYOUT_NOT_VERIFIED"
+      },
+      {
+        "chunk_id": "42cf6bab313d034d:p8:31:93da68e807c3",
+        "reason": "MATHEMATICAL_LAYOUT_NOT_VERIFIED"
+      },
+      {
+        "chunk_id": "42cf6bab313d034d:p8:32:c5980a948787",
+        "reason": "MATHEMATICAL_LAYOUT_NOT_VERIFIED"
+      },
+      {
+        "chunk_id": "42cf6bab313d034d:p9:33:7cf32d561170",
+        "reason": "TABLE_FIGURE_EQUATION_PAGE_NOT_VISUALLY_VERIFIED;MATHEMATICAL_LAYOUT_NOT_VERIFIED"
+      },
+      {
+        "chunk_id": "42cf6bab313d034d:p9:34:fb8fa0f553d2",
+        "reason": "TABLE_FIGURE_EQUATION_PAGE_NOT_VISUALLY_VERIFIED;MATHEMATICAL_LAYOUT_NOT_VERIFIED"
+      },
+      {
+        "chunk_id": "42cf6bab313d034d:p9:35:d3ff5b80c115",
+        "reason": "TABLE_FIGURE_EQUATION_PAGE_NOT_VISUALLY_VERIFIED;MATHEMATICAL_LAYOUT_NOT_VERIFIED"
+      },
+      {
+        "chunk_id": "42cf6bab313d034d:p10:36:185d0e4d7274",
+        "reason": "TABLE_FIGURE_EQUATION_PAGE_NOT_VISUALLY_VERIFIED;MATHEMATICAL_LAYOUT_NOT_VERIFIED"
+      },
+      {
+        "chunk_id": "42cf6bab313d034d:p10:37:ef4accd1d211",
+        "reason": "TABLE_FIGURE_EQUATION_PAGE_NOT_VISUALLY_VERIFIED;MATHEMATICAL_LAYOUT_NOT_VERIFIED"
+      },
+      {
+        "chunk_id": "42cf6bab313d034d:p10:38:da6fd29a452f",
+        "reason": "TABLE_FIGURE_EQUATION_PAGE_NOT_VISUALLY_VERIFIED;MATHEMATICAL_LAYOUT_NOT_VERIFIED"
+      },
+      {
+        "chunk_id": "42cf6bab313d034d:p10:39:f6e5630841b6",
+        "reason": "TABLE_FIGURE_EQUATION_PAGE_NOT_VISUALLY_VERIFIED;MATHEMATICAL_LAYOUT_NOT_VERIFIED"
+      },
+      {
+        "chunk_id": "42cf6bab313d034d:p11:40:aaf1f85ce4b6",
+        "reason": "TABLE_FIGURE_EQUATION_PAGE_NOT_VISUALLY_VERIFIED;MATHEMATICAL_LAYOUT_NOT_VERIFIED;NUMERIC_ROW_LAYOUT_NOT_VERIFIED"
+      },
+      {
+        "chunk_id": "42cf6bab313d034d:p11:41:20c1658d2b90",
+        "reason": "TABLE_FIGURE_EQUATION_PAGE_NOT_VISUALLY_VERIFIED;MATHEMATICAL_LAYOUT_NOT_VERIFIED;NUMERIC_ROW_LAYOUT_NOT_VERIFIED"
+      },
+      {
+        "chunk_id": "42cf6bab313d034d:p11:42:0656bfd0e26f",
+        "reason": "TABLE_FIGURE_EQUATION_PAGE_NOT_VISUALLY_VERIFIED;MATHEMATICAL_LAYOUT_NOT_VERIFIED;NUMERIC_ROW_LAYOUT_NOT_VERIFIED"
+      },
+      {
+        "chunk_id": "42cf6bab313d034d:p12:43:5e66364efa36",
+        "reason": "TABLE_FIGURE_EQUATION_PAGE_NOT_VISUALLY_VERIFIED;NUMERIC_ROW_LAYOUT_NOT_VERIFIED"
+      },
+      {
+        "chunk_id": "42cf6bab313d034d:p12:44:4205ed43333b",
+        "reason": "TABLE_FIGURE_EQUATION_PAGE_NOT_VISUALLY_VERIFIED;NUMERIC_ROW_LAYOUT_NOT_VERIFIED"
+      },
+      {
+        "chunk_id": "42cf6bab313d034d:p12:45:ba1462d4ef59",
+        "reason": "TABLE_FIGURE_EQUATION_PAGE_NOT_VISUALLY_VERIFIED;NUMERIC_ROW_LAYOUT_NOT_VERIFIED"
+      },
+      {
+        "chunk_id": "42cf6bab313d034d:p13:46:be6288e7f445",
+        "reason": "TABLE_FIGURE_EQUATION_PAGE_NOT_VISUALLY_VERIFIED"
+      },
+      {
+        "chunk_id": "42cf6bab313d034d:p13:47:0a1ad967ad57",
+        "reason": "TABLE_FIGURE_EQUATION_PAGE_NOT_VISUALLY_VERIFIED"
+      },
+      {
+        "chunk_id": "42cf6bab313d034d:p13:48:49324b450eda",
+        "reason": "TABLE_FIGURE_EQUATION_PAGE_NOT_VISUALLY_VERIFIED"
+      },
+      {
+        "chunk_id": "42cf6bab313d034d:p14:49:ff629528a3d0",
+        "reason": "TABLE_FIGURE_EQUATION_PAGE_NOT_VISUALLY_VERIFIED;NUMERIC_ROW_LAYOUT_NOT_VERIFIED"
+      },
+      {
+        "chunk_id": "42cf6bab313d034d:p14:50:2d34f233c3bd",
+        "reason": "TABLE_FIGURE_EQUATION_PAGE_NOT_VISUALLY_VERIFIED;NUMERIC_ROW_LAYOUT_NOT_VERIFIED"
+      },
+      {
+        "chunk_id": "42cf6bab313d034d:p15:51:189868aa6a93",
+        "reason": "TABLE_FIGURE_EQUATION_PAGE_NOT_VISUALLY_VERIFIED;NUMERIC_ROW_LAYOUT_NOT_VERIFIED"
+      },
+      {
+        "chunk_id": "42cf6bab313d034d:p15:52:2c365f68329f",
+        "reason": "TABLE_FIGURE_EQUATION_PAGE_NOT_VISUALLY_VERIFIED;NUMERIC_ROW_LAYOUT_NOT_VERIFIED"
+      },
+      {
+        "chunk_id": "42cf6bab313d034d:p15:53:f41c44771a17",
+        "reason": "TABLE_FIGURE_EQUATION_PAGE_NOT_VISUALLY_VERIFIED;NUMERIC_ROW_LAYOUT_NOT_VERIFIED"
+      },
+      {
+        "chunk_id": "42cf6bab313d034d:p16:54:ae32bbb4de54",
+        "reason": "TABLE_FIGURE_EQUATION_PAGE_NOT_VISUALLY_VERIFIED;NUMERIC_ROW_LAYOUT_NOT_VERIFIED"
+      },
+      {
+        "chunk_id": "42cf6bab313d034d:p16:55:7d206f3d1070",
+        "reason": "TABLE_FIGURE_EQUATION_PAGE_NOT_VISUALLY_VERIFIED;NUMERIC_ROW_LAYOUT_NOT_VERIFIED"
+      },
+      {
+        "chunk_id": "e063254c5cdeac31:p3:7:0bd672ba1d41",
+        "reason": "TABLE_FIGURE_EQUATION_PAGE_NOT_VISUALLY_VERIFIED"
+      },
+      {
+        "chunk_id": "e063254c5cdeac31:p3:8:f9d1c8ba0913",
+        "reason": "TABLE_FIGURE_EQUATION_PAGE_NOT_VISUALLY_VERIFIED"
+      },
+      {
+        "chunk_id": "e063254c5cdeac31:p4:9:c7bed264a113",
+        "reason": "TABLE_FIGURE_EQUATION_PAGE_NOT_VISUALLY_VERIFIED;NUMERIC_ROW_LAYOUT_NOT_VERIFIED"
+      },
+      {
+        "chunk_id": "e063254c5cdeac31:p4:10:57846f66aefb",
+        "reason": "TABLE_FIGURE_EQUATION_PAGE_NOT_VISUALLY_VERIFIED;NUMERIC_ROW_LAYOUT_NOT_VERIFIED"
+      },
+      {
+        "chunk_id": "e063254c5cdeac31:p5:11:5c6d50b4fbcb",
+        "reason": "TABLE_FIGURE_EQUATION_PAGE_NOT_VISUALLY_VERIFIED;NUMERIC_ROW_LAYOUT_NOT_VERIFIED"
+      },
+      {
+        "chunk_id": "e063254c5cdeac31:p5:12:0fc5b13ecf96",
+        "reason": "TABLE_FIGURE_EQUATION_PAGE_NOT_VISUALLY_VERIFIED;NUMERIC_ROW_LAYOUT_NOT_VERIFIED"
+      },
+      {
+        "chunk_id": "e063254c5cdeac31:p5:13:7471d60e2aa4",
+        "reason": "TABLE_FIGURE_EQUATION_PAGE_NOT_VISUALLY_VERIFIED;NUMERIC_ROW_LAYOUT_NOT_VERIFIED"
+      },
+      {
+        "chunk_id": "e063254c5cdeac31:p6:14:2cf6067120c3",
+        "reason": "TABLE_FIGURE_EQUATION_PAGE_NOT_VISUALLY_VERIFIED"
+      },
+      {
+        "chunk_id": "e063254c5cdeac31:p6:15:734b0d1b08ea",
+        "reason": "TABLE_FIGURE_EQUATION_PAGE_NOT_VISUALLY_VERIFIED"
+      },
+      {
+        "chunk_id": "e063254c5cdeac31:p6:16:5848e3eb4596",
+        "reason": "TABLE_FIGURE_EQUATION_PAGE_NOT_VISUALLY_VERIFIED"
+      },
+      {
+        "chunk_id": "e063254c5cdeac31:p6:17:05fefd7f324f",
+        "reason": "TABLE_FIGURE_EQUATION_PAGE_NOT_VISUALLY_VERIFIED"
+      },
+      {
+        "chunk_id": "e063254c5cdeac31:p7:18:e863dde5a854",
+        "reason": "TABLE_FIGURE_EQUATION_PAGE_NOT_VISUALLY_VERIFIED;MATHEMATICAL_LAYOUT_NOT_VERIFIED;NUMERIC_ROW_LAYOUT_NOT_VERIFIED"
+      },
+      {
+        "chunk_id": "e063254c5cdeac31:p7:19:1b486469e78d",
+        "reason": "TABLE_FIGURE_EQUATION_PAGE_NOT_VISUALLY_VERIFIED;MATHEMATICAL_LAYOUT_NOT_VERIFIED;NUMERIC_ROW_LAYOUT_NOT_VERIFIED"
+      },
+      {
+        "chunk_id": "e063254c5cdeac31:p7:20:85b2e0d078ed",
+        "reason": "TABLE_FIGURE_EQUATION_PAGE_NOT_VISUALLY_VERIFIED;MATHEMATICAL_LAYOUT_NOT_VERIFIED;NUMERIC_ROW_LAYOUT_NOT_VERIFIED"
+      },
+      {
+        "chunk_id": "e063254c5cdeac31:p8:21:7ac6799295bb",
+        "reason": "TABLE_FIGURE_EQUATION_PAGE_NOT_VISUALLY_VERIFIED;NUMERIC_ROW_LAYOUT_NOT_VERIFIED"
+      },
+      {
+        "chunk_id": "e063254c5cdeac31:p8:22:2da214bf07ff",
+        "reason": "TABLE_FIGURE_EQUATION_PAGE_NOT_VISUALLY_VERIFIED;NUMERIC_ROW_LAYOUT_NOT_VERIFIED"
+      },
+      {
+        "chunk_id": "e063254c5cdeac31:p8:23:cdb9bb222658",
+        "reason": "TABLE_FIGURE_EQUATION_PAGE_NOT_VISUALLY_VERIFIED;NUMERIC_ROW_LAYOUT_NOT_VERIFIED"
+      },
+      {
+        "chunk_id": "e063254c5cdeac31:p8:24:63262486e66b",
+        "reason": "TABLE_FIGURE_EQUATION_PAGE_NOT_VISUALLY_VERIFIED;NUMERIC_ROW_LAYOUT_NOT_VERIFIED"
+      },
+      {
+        "chunk_id": "e063254c5cdeac31:p8:25:6a0851f87e0d",
+        "reason": "TABLE_FIGURE_EQUATION_PAGE_NOT_VISUALLY_VERIFIED;NUMERIC_ROW_LAYOUT_NOT_VERIFIED"
+      },
+      {
+        "chunk_id": "e063254c5cdeac31:p9:26:0a007bae46d9",
+        "reason": "TABLE_FIGURE_EQUATION_PAGE_NOT_VISUALLY_VERIFIED;NUMERIC_ROW_LAYOUT_NOT_VERIFIED"
+      },
+      {
+        "chunk_id": "e063254c5cdeac31:p9:27:ef1ce250e2ff",
+        "reason": "TABLE_FIGURE_EQUATION_PAGE_NOT_VISUALLY_VERIFIED;NUMERIC_ROW_LAYOUT_NOT_VERIFIED"
+      },
+      {
+        "chunk_id": "e063254c5cdeac31:p10:28:46dc682f688c",
+        "reason": "TABLE_FIGURE_EQUATION_PAGE_NOT_VISUALLY_VERIFIED;NUMERIC_ROW_LAYOUT_NOT_VERIFIED"
+      },
+      {
+        "chunk_id": "e063254c5cdeac31:p10:29:8219f651c5dc",
+        "reason": "TABLE_FIGURE_EQUATION_PAGE_NOT_VISUALLY_VERIFIED;NUMERIC_ROW_LAYOUT_NOT_VERIFIED"
+      },
+      {
+        "chunk_id": "e063254c5cdeac31:p10:30:0fff31940783",
+        "reason": "TABLE_FIGURE_EQUATION_PAGE_NOT_VISUALLY_VERIFIED;NUMERIC_ROW_LAYOUT_NOT_VERIFIED"
+      },
+      {
+        "chunk_id": "e063254c5cdeac31:p10:31:38c764344433",
+        "reason": "TABLE_FIGURE_EQUATION_PAGE_NOT_VISUALLY_VERIFIED;NUMERIC_ROW_LAYOUT_NOT_VERIFIED"
+      },
+      {
+        "chunk_id": "e063254c5cdeac31:p11:32:9c02c6f2b733",
+        "reason": "TABLE_FIGURE_EQUATION_PAGE_NOT_VISUALLY_VERIFIED;NUMERIC_ROW_LAYOUT_NOT_VERIFIED"
+      },
+      {
+        "chunk_id": "e063254c5cdeac31:p11:33:8c5643841d3b",
+        "reason": "TABLE_FIGURE_EQUATION_PAGE_NOT_VISUALLY_VERIFIED;NUMERIC_ROW_LAYOUT_NOT_VERIFIED"
+      },
+      {
+        "chunk_id": "e063254c5cdeac31:p11:34:dcb03963a7bc",
+        "reason": "TABLE_FIGURE_EQUATION_PAGE_NOT_VISUALLY_VERIFIED;NUMERIC_ROW_LAYOUT_NOT_VERIFIED"
+      },
+      {
+        "chunk_id": "e063254c5cdeac31:p12:35:4498728b0f7d",
+        "reason": "TABLE_FIGURE_EQUATION_PAGE_NOT_VISUALLY_VERIFIED"
+      },
+      {
+        "chunk_id": "e063254c5cdeac31:p13:36:6108767c3e53",
+        "reason": "TABLE_FIGURE_EQUATION_PAGE_NOT_VISUALLY_VERIFIED;NUMERIC_ROW_LAYOUT_NOT_VERIFIED"
+      },
+      {
+        "chunk_id": "e063254c5cdeac31:p13:37:485a0db2a0f7",
+        "reason": "TABLE_FIGURE_EQUATION_PAGE_NOT_VISUALLY_VERIFIED;NUMERIC_ROW_LAYOUT_NOT_VERIFIED"
+      },
+      {
+        "chunk_id": "e063254c5cdeac31:p14:38:224263b9ef6a",
+        "reason": "TABLE_FIGURE_EQUATION_PAGE_NOT_VISUALLY_VERIFIED;MATHEMATICAL_LAYOUT_NOT_VERIFIED;NUMERIC_ROW_LAYOUT_NOT_VERIFIED"
+      },
+      {
+        "chunk_id": "e063254c5cdeac31:p14:39:2ffdf887bc76",
+        "reason": "TABLE_FIGURE_EQUATION_PAGE_NOT_VISUALLY_VERIFIED;MATHEMATICAL_LAYOUT_NOT_VERIFIED;NUMERIC_ROW_LAYOUT_NOT_VERIFIED"
+      },
+      {
+        "chunk_id": "e063254c5cdeac31:p15:40:1f3b628984e9",
+        "reason": "TABLE_FIGURE_EQUATION_PAGE_NOT_VISUALLY_VERIFIED"
+      },
+      {
+        "chunk_id": "e063254c5cdeac31:p15:41:41ce373fbe23",
+        "reason": "TABLE_FIGURE_EQUATION_PAGE_NOT_VISUALLY_VERIFIED"
+      },
+      {
+        "chunk_id": "20229ee8e7cc7a06:p1:1:6a63f81ee2ba",
+        "reason": "NUMERIC_ROW_LAYOUT_NOT_VERIFIED"
+      },
+      {
+        "chunk_id": "20229ee8e7cc7a06:p1:2:c3f043ebc748",
+        "reason": "NUMERIC_ROW_LAYOUT_NOT_VERIFIED"
+      },
+      {
+        "chunk_id": "20229ee8e7cc7a06:p3:7:4462993796a5",
+        "reason": "NUMERIC_ROW_LAYOUT_NOT_VERIFIED"
+      },
+      {
+        "chunk_id": "20229ee8e7cc7a06:p3:8:fcd7103d243d",
+        "reason": "NUMERIC_ROW_LAYOUT_NOT_VERIFIED"
+      },
+      {
+        "chunk_id": "20229ee8e7cc7a06:p3:9:609630318521",
+        "reason": "NUMERIC_ROW_LAYOUT_NOT_VERIFIED"
+      },
+      {
+        "chunk_id": "20229ee8e7cc7a06:p3:10:4760f1dc4494",
+        "reason": "NUMERIC_ROW_LAYOUT_NOT_VERIFIED"
+      },
+      {
+        "chunk_id": "20229ee8e7cc7a06:p5:15:f1719c0a2010",
+        "reason": "TABLE_FIGURE_EQUATION_PAGE_NOT_VISUALLY_VERIFIED"
+      },
+      {
+        "chunk_id": "20229ee8e7cc7a06:p5:16:262eab20e164",
+        "reason": "TABLE_FIGURE_EQUATION_PAGE_NOT_VISUALLY_VERIFIED"
+      },
+      {
+        "chunk_id": "20229ee8e7cc7a06:p5:17:8dd49df22ab3",
+        "reason": "TABLE_FIGURE_EQUATION_PAGE_NOT_VISUALLY_VERIFIED"
+      },
+      {
+        "chunk_id": "20229ee8e7cc7a06:p5:18:3637ac6a10ab",
+        "reason": "TABLE_FIGURE_EQUATION_PAGE_NOT_VISUALLY_VERIFIED"
+      },
+      {
+        "chunk_id": "20229ee8e7cc7a06:p6:19:5089729a15f2",
+        "reason": "TABLE_FIGURE_EQUATION_PAGE_NOT_VISUALLY_VERIFIED;MATHEMATICAL_LAYOUT_NOT_VERIFIED;NUMERIC_ROW_LAYOUT_NOT_VERIFIED"
+      },
+      {
+        "chunk_id": "20229ee8e7cc7a06:p6:20:20d196a827a2",
+        "reason": "TABLE_FIGURE_EQUATION_PAGE_NOT_VISUALLY_VERIFIED;MATHEMATICAL_LAYOUT_NOT_VERIFIED;NUMERIC_ROW_LAYOUT_NOT_VERIFIED"
+      },
+      {
+        "chunk_id": "20229ee8e7cc7a06:p6:21:8245352b0b19",
+        "reason": "TABLE_FIGURE_EQUATION_PAGE_NOT_VISUALLY_VERIFIED;MATHEMATICAL_LAYOUT_NOT_VERIFIED;NUMERIC_ROW_LAYOUT_NOT_VERIFIED"
+      },
+      {
+        "chunk_id": "20229ee8e7cc7a06:p6:22:7aca0617c84a",
+        "reason": "TABLE_FIGURE_EQUATION_PAGE_NOT_VISUALLY_VERIFIED;MATHEMATICAL_LAYOUT_NOT_VERIFIED;NUMERIC_ROW_LAYOUT_NOT_VERIFIED"
+      },
+      {
+        "chunk_id": "20229ee8e7cc7a06:p6:23:d9676fb37591",
+        "reason": "TABLE_FIGURE_EQUATION_PAGE_NOT_VISUALLY_VERIFIED;MATHEMATICAL_LAYOUT_NOT_VERIFIED;NUMERIC_ROW_LAYOUT_NOT_VERIFIED"
+      },
+      {
+        "chunk_id": "20229ee8e7cc7a06:p8:27:6b965339eea3",
+        "reason": "TABLE_FIGURE_EQUATION_PAGE_NOT_VISUALLY_VERIFIED;MATHEMATICAL_LAYOUT_NOT_VERIFIED"
+      },
+      {
+        "chunk_id": "20229ee8e7cc7a06:p8:28:cdaa0ec088ee",
+        "reason": "TABLE_FIGURE_EQUATION_PAGE_NOT_VISUALLY_VERIFIED;MATHEMATICAL_LAYOUT_NOT_VERIFIED"
+      },
+      {
+        "chunk_id": "20229ee8e7cc7a06:p8:29:be5329d9933f",
+        "reason": "TABLE_FIGURE_EQUATION_PAGE_NOT_VISUALLY_VERIFIED;MATHEMATICAL_LAYOUT_NOT_VERIFIED"
+      },
+      {
+        "chunk_id": "20229ee8e7cc7a06:p9:30:cded6e37d51b",
+        "reason": "TABLE_FIGURE_EQUATION_PAGE_NOT_VISUALLY_VERIFIED"
+      },
+      {
+        "chunk_id": "20229ee8e7cc7a06:p9:31:f3a48c079912",
+        "reason": "TABLE_FIGURE_EQUATION_PAGE_NOT_VISUALLY_VERIFIED"
+      },
+      {
+        "chunk_id": "20229ee8e7cc7a06:p10:32:a4803066841c",
+        "reason": "TABLE_FIGURE_EQUATION_PAGE_NOT_VISUALLY_VERIFIED;NUMERIC_ROW_LAYOUT_NOT_VERIFIED"
+      },
+      {
+        "chunk_id": "20229ee8e7cc7a06:p10:33:136b1c341b01",
+        "reason": "TABLE_FIGURE_EQUATION_PAGE_NOT_VISUALLY_VERIFIED;NUMERIC_ROW_LAYOUT_NOT_VERIFIED"
+      },
+      {
+        "chunk_id": "20229ee8e7cc7a06:p10:34:26bf29101303",
+        "reason": "TABLE_FIGURE_EQUATION_PAGE_NOT_VISUALLY_VERIFIED;NUMERIC_ROW_LAYOUT_NOT_VERIFIED"
+      },
+      {
+        "chunk_id": "20229ee8e7cc7a06:p10:35:7de6766af29d",
+        "reason": "TABLE_FIGURE_EQUATION_PAGE_NOT_VISUALLY_VERIFIED;NUMERIC_ROW_LAYOUT_NOT_VERIFIED"
+      },
+      {
+        "chunk_id": "20229ee8e7cc7a06:p10:36:c29c6de067f3",
+        "reason": "TABLE_FIGURE_EQUATION_PAGE_NOT_VISUALLY_VERIFIED;NUMERIC_ROW_LAYOUT_NOT_VERIFIED"
+      },
+      {
+        "chunk_id": "20229ee8e7cc7a06:p11:37:b2549ac431f3",
+        "reason": "TABLE_FIGURE_EQUATION_PAGE_NOT_VISUALLY_VERIFIED;NUMERIC_ROW_LAYOUT_NOT_VERIFIED"
+      },
+      {
+        "chunk_id": "20229ee8e7cc7a06:p11:38:6f9274d7af38",
+        "reason": "TABLE_FIGURE_EQUATION_PAGE_NOT_VISUALLY_VERIFIED;NUMERIC_ROW_LAYOUT_NOT_VERIFIED"
+      },
+      {
+        "chunk_id": "20229ee8e7cc7a06:p11:39:14340cef8934",
+        "reason": "TABLE_FIGURE_EQUATION_PAGE_NOT_VISUALLY_VERIFIED;NUMERIC_ROW_LAYOUT_NOT_VERIFIED"
+      },
+      {
+        "chunk_id": "20229ee8e7cc7a06:p12:40:df040ef0b317",
+        "reason": "TABLE_FIGURE_EQUATION_PAGE_NOT_VISUALLY_VERIFIED;NUMERIC_ROW_LAYOUT_NOT_VERIFIED"
+      },
+      {
+        "chunk_id": "20229ee8e7cc7a06:p12:41:cb41e9508305",
+        "reason": "TABLE_FIGURE_EQUATION_PAGE_NOT_VISUALLY_VERIFIED;NUMERIC_ROW_LAYOUT_NOT_VERIFIED"
+      },
+      {
+        "chunk_id": "20229ee8e7cc7a06:p12:42:462dfd844540",
+        "reason": "TABLE_FIGURE_EQUATION_PAGE_NOT_VISUALLY_VERIFIED;NUMERIC_ROW_LAYOUT_NOT_VERIFIED"
+      },
+      {
+        "chunk_id": "20229ee8e7cc7a06:p13:43:468d5ff1d2cc",
+        "reason": "TABLE_FIGURE_EQUATION_PAGE_NOT_VISUALLY_VERIFIED;NUMERIC_ROW_LAYOUT_NOT_VERIFIED"
+      },
+      {
+        "chunk_id": "20229ee8e7cc7a06:p13:44:0c0cc3152f6c",
+        "reason": "TABLE_FIGURE_EQUATION_PAGE_NOT_VISUALLY_VERIFIED;NUMERIC_ROW_LAYOUT_NOT_VERIFIED"
+      },
+      {
+        "chunk_id": "20229ee8e7cc7a06:p13:45:0b731fa2d221",
+        "reason": "TABLE_FIGURE_EQUATION_PAGE_NOT_VISUALLY_VERIFIED;NUMERIC_ROW_LAYOUT_NOT_VERIFIED"
+      },
+      {
+        "chunk_id": "20229ee8e7cc7a06:p14:46:ab68107d3f6a",
+        "reason": "TABLE_FIGURE_EQUATION_PAGE_NOT_VISUALLY_VERIFIED;NUMERIC_ROW_LAYOUT_NOT_VERIFIED"
+      },
+      {
+        "chunk_id": "20229ee8e7cc7a06:p14:47:6cb01231934a",
+        "reason": "TABLE_FIGURE_EQUATION_PAGE_NOT_VISUALLY_VERIFIED;NUMERIC_ROW_LAYOUT_NOT_VERIFIED"
+      },
+      {
+        "chunk_id": "20229ee8e7cc7a06:p14:48:733583b485c1",
+        "reason": "TABLE_FIGURE_EQUATION_PAGE_NOT_VISUALLY_VERIFIED;NUMERIC_ROW_LAYOUT_NOT_VERIFIED"
+      },
+      {
+        "chunk_id": "20229ee8e7cc7a06:p14:49:1ed7dd86cafc",
+        "reason": "TABLE_FIGURE_EQUATION_PAGE_NOT_VISUALLY_VERIFIED;NUMERIC_ROW_LAYOUT_NOT_VERIFIED"
+      },
+      {
+        "chunk_id": "20229ee8e7cc7a06:p14:50:4aede3e54482",
+        "reason": "TABLE_FIGURE_EQUATION_PAGE_NOT_VISUALLY_VERIFIED;NUMERIC_ROW_LAYOUT_NOT_VERIFIED"
+      }
+    ]
+  },
+  "research": {
+    "query": "sensor faults hydraulic machinery",
+    "abstained": false,
+    "hits": [
+      {
+        "kind": "scientific",
+        "citation": "Scientific paper (general research; not asset applicability), Sensor and Component Fault Detection and Diagnosis for Hydraulic Machinery Integrating LSTM Autoencoder Detector and Diagnostic Classifiers, Ahlam Mallak; Madjid Fathi (2021), DOI https://doi.org/10.3390/s21020433, halaman PDF 1, not detected; PDF p. 1, license https://creativecommons.org/licenses/by/4.0/, chunk bd8ec29b45622d9e:p1:2:d8167eaa1467",
+        "pdf_page": 1,
+        "scientific": {
+          "doi": "10.3390/s21020433",
+          "title": "Sensor and Component Fault Detection and Diagnosis for Hydraulic Machinery Integrating LSTM Autoencoder Detector and Diagnostic Classifiers",
+          "authors": [
+            "Ahlam Mallak",
+            "Madjid Fathi"
+          ],
+          "year": 2021,
+          "publisher": "MDPI AG",
+          "venue": "Sensors",
+          "license": "https://creativecommons.org/licenses/by/4.0/",
+          "registry_endpoint": "https://api.crossref.org/works/10.3390%2Fs21020433",
+          "verified_at": "2026-12-21T18:36:04.510000+00:00",
+          "verification_scope": "Crossref metadata/VOR license matched to PDF; publisher PDF byte identity not certified",
+          "source_sha256": "bd8ec29b45622d9ea76ac8f17ea673f3292079943ba514be968609b02938fcde",
+          "chunk_id": "bd8ec29b45622d9e:p1:2:d8167eaa1467",
+          "text_sha256": "d8167eaa14670a5f649e899531fb494460028fcdfcbdd4d157340345240ccd54",
+          "source_spans": [
+            {
+              "start": 2695,
+              "end": 2794,
+              "raw_sha256": "0d44c1f5504f68442d90e68ce74397664a16d7bb7a6c41927ec707fc37328f5f"
+            },
+            {
+              "start": 2794,
+              "end": 2811,
+              "raw_sha256": "e312c5514c800d8f6e979c7329fecd2eacb02cedce06dfc15d868280a4f8b02b"
+            }
+          ],
+          "offset_unit": "unicode_codepoint_in_pypdf_page_text"
+        }
+      },
+      {
+        "kind": "scientific",
+        "citation": "Scientific paper (general research; not asset applicability), Sensor and Component Fault Detection and Diagnosis for Hydraulic Machinery Integrating LSTM Autoencoder Detector and Diagnostic Classifiers, Ahlam Mallak; Madjid Fathi (2021), DOI https://doi.org/10.3390/s21020433, halaman PDF 1, not detected; PDF p. 1, license https://creativecommons.org/licenses/by/4.0/, chunk bd8ec29b45622d9e:p1:1:44600f309581",
+        "pdf_page": 1,
+        "scientific": {
+          "doi": "10.3390/s21020433",
+          "title": "Sensor and Component Fault Detection and Diagnosis for Hydraulic Machinery Integrating LSTM Autoencoder Detector and Diagnostic Classifiers",
+          "authors": [
+            "Ahlam Mallak",
+            "Madjid Fathi"
+          ],
+          "year": 2021,
+          "publisher": "MDPI AG",
+          "venue": "Sensors",
+          "license": "https://creativecommons.org/licenses/by/4.0/",
+          "registry_endpoint": "https://api.crossref.org/works/10.3390%2Fs21020433",
+          "verified_at": "2026-12-21T18:36:04.510000+00:00",
+          "verification_scope": "Crossref metadata/VOR license matched to PDF; publisher PDF byte identity not certified",
+          "source_sha256": "bd8ec29b45622d9ea76ac8f17ea673f3292079943ba514be968609b02938fcde",
+          "chunk_id": "bd8ec29b45622d9e:p1:1:44600f309581",
+          "text_sha256": "44600f309581c13297910a3c0ab2e3694078c08deab2af545d4c733bdc519393",
+          "source_spans": [
+            {
+              "start": 1264,
+              "end": 1357,
+              "raw_sha256": "af82338bf9dc4015198c7cb5fc4dbb3b06148a32dd72c20828913b84f1ebe0d6"
+            },
+            {
+              "start": 1357,
+              "end": 1453,
+              "raw_sha256": "2b9aa173603a3829501a1ffc371158ad83c8e75c49c0ce3a80b697d59e734d6c"
+            },
+            {
+              "start": 1453,
+              "end": 1551,
+              "raw_sha256": "945734aef361695bcd4346eb29d0d0481b4b55d392dd3f9e86f94775172d0e56"
+            },
+            {
+              "start": 1551,
+              "end": 1650,
+              "raw_sha256": "8a84707f6b9854ded1cdf546d1536b416fcdf11c7ebb0769e77a00694d2a16ce"
+            },
+            {
+              "start": 1650,
+              "end": 1745,
+              "raw_sha256": "b93f8726d995003d9b1fd86342d8bfe5cf202a2d1d54a73c0ace744c9b1be48a"
+            },
+            {
+              "start": 1745,
+              "end": 1839,
+              "raw_sha256": "ae4d4f401d210fcc831e180949c3f610c03526aa1187dccc2ff63325e82ae2ca"
+            },
+            {
+              "start": 1839,
+              "end": 1939,
+              "raw_sha256": "a44057bac731150ec39bbaf493e017c0260f9b4eb5eef301cf201d6b46d462e8"
+            },
+            {
+              "start": 1939,
+              "end": 2036,
+              "raw_sha256": "b934c85aeb1406182a5a6dae842f7476d0cb8f56f4cc2f8434650559738e0895"
+            },
+            {
+              "start": 2036,
+              "end": 2129,
+              "raw_sha256": "c0ca5892245725562cc10454768b5b17e38925a4073968a3b96b49ee50835e87"
+            },
+            {
+              "start": 2129,
+              "end": 2223,
+              "raw_sha256": "19eade45c28cdaf53939c9a55ca2a5219e84848f74efb1ea4b907f7b9d07595d"
+            },
+            {
+              "start": 2223,
+              "end": 2322,
+              "raw_sha256": "dd6238c903ee24cfef8a1db32916489f217485f3339e182941353a8f4ca4e989"
+            },
+            {
+              "start": 2322,
+              "end": 2413,
+              "raw_sha256": "420313ff4e60cc02c717634c3192244a046c3d5ffc813e9475f84f2b234122b4"
+            },
+            {
+              "start": 2413,
+              "end": 2509,
+              "raw_sha256": "7840c8dcc56f411b0ad4e6bd327d769662bb86d267529466a3c59e7a6e54a933"
+            },
+            {
+              "start": 2509,
+              "end": 2607,
+              "raw_sha256": "2d0ef525db85cf823d2fbe89d4d1d0c6099ebcd13e882602d38411e8f0fe8622"
+            },
+            {
+              "start": 2607,
+              "end": 2695,
+              "raw_sha256": "0e4ee0b05d057c33c5c12ee33a2dcf38fc47dc880d57ff9f1e109867baef9602"
+            }
+          ],
+          "offset_unit": "unicode_codepoint_in_pypdf_page_text"
+        }
+      },
+      {
+        "kind": "scientific",
+        "citation": "Scientific paper (general research; not asset applicability), Sensor and Component Fault Detection and Diagnosis for Hydraulic Machinery Integrating LSTM Autoencoder Detector and Diagnostic Classifiers, Ahlam Mallak; Madjid Fathi (2021), DOI https://doi.org/10.3390/s21020433, halaman PDF 2, 2 of 22, license https://creativecommons.org/licenses/by/4.0/, chunk bd8ec29b45622d9e:p2:6:be4e991dfcce",
+        "pdf_page": 2,
+        "scientific": {
+          "doi": "10.3390/s21020433",
+          "title": "Sensor and Component Fault Detection and Diagnosis for Hydraulic Machinery Integrating LSTM Autoencoder Detector and Diagnostic Classifiers",
+          "authors": [
+            "Ahlam Mallak",
+            "Madjid Fathi"
+          ],
+          "year": 2021,
+          "publisher": "MDPI AG",
+          "venue": "Sensors",
+          "license": "https://creativecommons.org/licenses/by/4.0/",
+          "registry_endpoint": "https://api.crossref.org/works/10.3390%2Fs21020433",
+          "verified_at": "2026-12-21T18:36:04.510000+00:00",
+          "verification_scope": "Crossref metadata/VOR license matched to PDF; publisher PDF byte identity not certified",
+          "source_sha256": "bd8ec29b45622d9ea76ac8f17ea673f3292079943ba514be968609b02938fcde",
+          "chunk_id": "bd8ec29b45622d9e:p2:6:be4e991dfcce",
+          "text_sha256": "be4e991dfcce48697472e3ab8fa5fb52b230468872c82d8f0ec25122a1e1cf6f",
+          "source_spans": [
+            {
+              "start": 1526,
+              "end": 1620,
+              "raw_sha256": "c4bce9c38b896747eb945f0c8036b0c2fd356d7f47fef37094ff6f921fb5b044"
+            },
+            {
+              "start": 1620,
+              "end": 1711,
+              "raw_sha256": "57dbe57a8c864e1f043a4d74756edac47cf0a49c4812682ff94371960c2bfc64"
+            },
+            {
+              "start": 1711,
+              "end": 1807,
+              "raw_sha256": "55d960ec6cd79defba96e297ba5458a01e3047974e1a6542c9f19f5d802f9cb9"
+            },
+            {
+              "start": 1807,
+              "end": 1892,
+              "raw_sha256": "6293e85cd077363a9e1ead96b6c2f21e0bba99e96888e4c6cbac0bd98db6f5f3"
+            },
+            {
+              "start": 1892,
+              "end": 1978,
+              "raw_sha256": "8817f69625877df79668a52a70150eacf9878ba60e99111d645c799b448de90d"
+            },
+            {
+              "start": 1978,
+              "end": 2074,
+              "raw_sha256": "71c7587e2d2de3ff7b1c5552d9cfe6901a9b09758245cf9ad608c0d76b5949d1"
+            },
+            {
+              "start": 2074,
+              "end": 2161,
+              "raw_sha256": "90970fa3ecabb680fee147601bf650e6e80d6dd51af791c02bbcf6463320e07e"
+            },
+            {
+              "start": 2161,
+              "end": 2249,
+              "raw_sha256": "346ecf81c05cc7ef14838bc2c5dbc4c560eac1d33ff0d095cb570967a23768a2"
+            },
+            {
+              "start": 2249,
+              "end": 2338,
+              "raw_sha256": "7b350f690be65a0369d11a4d5b45da101a844ad2aa1c27fadc6a6f00e658be8d"
+            },
+            {
+              "start": 2338,
+              "end": 2426,
+              "raw_sha256": "cc6a69b66a4501dfcdd00588b2bc5fdd9d0de2a48a06eb53915132e6d264e8b1"
+            },
+            {
+              "start": 2426,
+              "end": 2514,
+              "raw_sha256": "e2dfad6d655e107f08aeeab891db742f4cee87163fa6afcecc4a434902e386b9"
+            },
+            {
+              "start": 2514,
+              "end": 2604,
+              "raw_sha256": "7c5f82c36f68567d4aa59054edf8bcf44f8c236537365120a9448ac27e1440be"
+            },
+            {
+              "start": 2604,
+              "end": 2692,
+              "raw_sha256": "52c2361bbdda891502d073110527457db51e510c3838f10df99f99cb6b513555"
+            },
+            {
+              "start": 2692,
+              "end": 2737,
+              "raw_sha256": "16365e0367a0d6a871690a9666f1c0c055fcf4e43f55b6f909cbe119249a2fd9"
+            },
+            {
+              "start": 2737,
+              "end": 2823,
+              "raw_sha256": "7fa373b3ffbef850e77ea285c4c894595ae806d017ab8ed7d3fa21e602dfbc46"
+            },
+            {
+              "start": 2823,
+              "end": 2907,
+              "raw_sha256": "1f48014ca1a78659ab9208448ad02f44d1612f2c66053918c569eec8186e335f"
+            },
+            {
+              "start": 2907,
+              "end": 3000,
+              "raw_sha256": "7b9f5d96ffe938c57a9b445f95dacc886a534e7a158d9619f02f69cc253fc61c"
+            }
+          ],
+          "offset_unit": "unicode_codepoint_in_pypdf_page_text"
+        }
+      }
+    ]
+  },
+  "technical": {
+    "abstained": true,
+    "reason": "no_asset_applicable_manual",
+    "applicable_manual_hits": 0,
+    "supporting_scientific_hits": 3
+  },
+  "unsupported": {
+    "abstained": true,
+    "reason": "no_verified_scientific_evidence"
+  },
+  "idempotent_rebuild": true,
+  "original_manufacturer_kb_unchanged": true,
+  "original_scientific_staging_unchanged": true
+}

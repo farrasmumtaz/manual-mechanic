@@ -1,0 +1,3012 @@
+{
+  "slug": "paper_d1377a76ca64da47c035",
+  "title": "Case-Based Reasoning System for Aeroengine Fault Diagnosis Enhanced with Attitudinal Choquet Integral",
+  "scope": "general",
+  "manufacturer": "Not applicable: scientific research, not manufacturer documentation",
+  "publisher": "MDPI",
+  "source_host": "doi.org (resolver; original download host not established)",
+  "document_number": "10.3390/app12115696",
+  "revision": "Not stated: source identified by DOI or SHA-256",
+  "url": "https://doi.org/10.3390/app12115696",
+  "source_sha256": "2ddbcc33fddfb8a3911d517cc68c01757cc9e76e01fe296e39f70e8982c38ead",
+  "rights_status": "local_research_unverified",
+  "applicability": [],
+  "bibliography": {
+    "doi": "10.3390/app12115696",
+    "source_id": "sha256:2ddbcc33fddfb8a3911d517cc68c01757cc9e76e01fe296e39f70e8982c38ead",
+    "title": "Case-Based Reasoning System for Aeroengine Fault Diagnosis Enhanced with Attitudinal Choquet Integral",
+    "authors": [
+      "Mengqi Chen",
+      "Jingyang Xia",
+      "Ruoyun Huang",
+      "Weiguo Fang"
+    ],
+    "year": 2022,
+    "publisher": "MDPI",
+    "venue": "Not established",
+    "license": "CC-BY-4.0",
+    "registry_endpoint": "",
+    "verified_at": "2026-12-22T07:22:34.948756+00:00",
+    "acceptance_policy": "local_research",
+    "verification_scope": "Audit core metadata matched to local PDF; license and registry not evaluated"
+  },
+  "content_type": "local_research_source_text",
+  "modification_notice": "Front matter, reference section and trailing matter, repeated margins and extraction noise removed; whitespace/Unicode normalized; page-bounded chunks. Not technical approval.",
+  "sections": [
+    {
+      "section": "1",
+      "heading": "PDF p. 1: Abstract (2ddbcc33fddfb8a3:p1:1:80dea2a05e26)",
+      "pdf_page": 1,
+      "printed_page": "not detected; PDF p. 1",
+      "summary": "Abstract: As the core process of case-based reasoning (CBR), case retrieval is the foundation for CBR success, and the quality of case retrieval depends on the case similarity measure. We improved the CBR system for aeroengine fault diagnosis by embedding the attitudinal Choquet integral (ACI) and 2-order additive measure to consider attribute interactions and decision makers’ attitudes. The enhanced case retrieval method can not only integrate the local similarity, attribute importance, and interaction between attributes, but also incorporate the attitude of the decision maker, thus producing more comprehensive and reasonable global similarity and high-quality recommendations. An experimental study of aeroengine fault diagnosis and comparisons with other similarity aggregation methods were performed to demonstrate the effectiveness of the proposed method. Keywords: case-based reasoning (CBR); aeroengines; fault diagnosis; attitudinal Choquetintegral (ACI)"
+    },
+    {
+      "section": "2",
+      "heading": "PDF p. 1: 1. Introduction (2ddbcc33fddfb8a3:p1:2:eb1c94474a9a)",
+      "pdf_page": 1,
+      "printed_page": "not detected; PDF p. 1",
+      "summary": "1. Introduction When faced with a new problem, it is always helpful to consider the solution to a similar problem from the past. From increasing historical experience, it is possible to identify useful solutions. Case-based reasoning (CBR), a knowledge-based system, is an experience-based method [1]. It solves new problems by retrieving the most similar case from a member of cases [ 2], which is also the core process of the CBR cycle [ 3]. CBR is demonstrably suitable for solving problems in fault diagnosis. Yang et al. (2004) added a Petri net to a CBR system to improve the revision function, and successfully applied it to electronic motor diagnosis [4]. Owing to the complexity and uncertainty of the operating environment, Yang et al. (2017) proposed an optimized hybrid model combining CBR and a Bayesian network for embedded software fault diagnosis [5]. A CBR system for the intelligent fault diagnosis of power equipment was proposed by Ma [6]. Decision makers often need to weigh different criteria when making decisions as the factors involved in decision making become more complex. In addition, the importance of different criteria should be considered. Multi-attribute decision making (MADM), or multi-criteria decision making (MCDM), is a decision making methodological framework based on multiple criteria or multiple attributes [ 7]. MADM provides decision makers with a set of recommendations for alternatives, goals, or solutions [ 8]. The main task of"
+    },
+    {
+      "section": "3",
+      "heading": "PDF p. 1: 1. Introduction (2ddbcc33fddfb8a3:p1:3:889a7ce28dd8)",
+      "pdf_page": 1,
+      "printed_page": "not detected; PDF p. 1",
+      "summary": "MADM is to assess a member of the alternatives and then rank them [9,10]. MCDM has been applied in many fields such as supplier [ 11], material [ 12], and flotation machine selections [13]. Evidently, MADM and CBR have some commonalities. Both can solve the problem of choosing the best solution from among numerous alternatives [14]. On the one hand, CBR is good at dealing with knowledge-intensive and multidisciplinary complex problems, Appl. Sci. 2022, 12, 5696. https://doi.org/10.3390/app12115696 https://www.mdpi.com/journal/applsci"
+    },
+    {
+      "section": "4",
+      "heading": "PDF p. 2: 1. Introduction (2ddbcc33fddfb8a3:p2:4:6e86fad554a5)",
+      "pdf_page": 2,
+      "printed_page": "2 of 16",
+      "summary": "such as medical diagnosis and aviation fault diagnosis. In general, fault diagnosis in these domains cannot be achieved simply by searching for a few keywords. In most cases, a detailed description of the fault is required. Therefore, it may be more reasonable to consider the semantics of fault descriptions rather than strings. In addition, there are several complex unstructured problems in these domains. Some similarity retrieval methods used in CBR can solve these problems. On the other hand, MADM can provide decision makers with a ranking of alternatives and suggest the best solution. To select the optimal solution among multiple solutions, the trade-offs between different attributes and the weight of each attribute must be considered in the MADM. Thus, integrating CBR with MADM can not only deal with complex problems in some fields, but also consider the weights of multiple attributes, thus improving the accuracy of CBR. In view of this, Alptekin and Büyüközkan (2011) combined AHP with CBR to build an intelligent tourism system [14], Malekpoor et al. (2018) proposed a TOPSIS-CBR approach for cancer therapy and successfully tested it using real datasets [ 15], and Berman et al. (2015) proposed a hybrid approach to select construction materials in mechanical engineering [16]. However, two defects exist in the aforementioned studies. First, in most cases, the interactions among decision attributes were ignored; that is, different attributes were"
+    },
+    {
+      "section": "5",
+      "heading": "PDF p. 2: 1. Introduction (2ddbcc33fddfb8a3:p2:5:80c579566a66)",
+      "pdf_page": 2,
+      "printed_page": "2 of 16",
+      "summary": "assumed to be noninteractive or independent of each other. In fact, there are positive or negative interactions between certain attributes that cannot be ignored [ 17]. Therefore, nonadditive measures should be introduced to remedy this defect. In addition, when synthesizing the importance and interaction of attributes, few studies have considered the influence of decision makers’ attitudes on the decision making process. Aggarwal (2017, 2018) believes that the attitude of decision makers may be the reason why many classical operators do not work in the process of human aggregation, and there are three basic elements that need to be considered in the decision making process: the initial weight of attributes, interaction between attributes, and the attitude of decision makers [ 18,19]. In decision making, the reliability of alternatives is usually derived from human decision behavior [20]. The model based on ACI can effectively model human decision behavior by considering the preference information of decision makers, which has been applied in the fields of decision making, assessment, and preference learning in recent years [21–23]. In this study, an improved case retrieval method is proposed to remedy the shortcom- ings of the most critical case similarity measure in the existing CBR system for aeroengine fault diagnosis, that is, attribute weight, attribute interaction and decision maker’s attitude"
+    },
+    {
+      "section": "6",
+      "heading": "PDF p. 2: 1. Introduction (2ddbcc33fddfb8a3:p2:6:cdef21dc3be0)",
+      "pdf_page": 2,
+      "printed_page": "2 of 16",
+      "summary": "are not considered. Specifically, our improvement includes three aspects: (1) the best–worst method (BWM) for MADM is adopted to determine the initial weights of attributes. (2) An approximation of non-additive measures, the 2-order additive measure, is used to consider different interaction relationships between attributes, including positive, independent, and negative interactions. (3) The ACI is exploited to integrate the local similarities associated with different attribute categories, the non-additive measure related to attribute interaction, and the preference depending on decision maker’s attitude to obtain the global similarity. The remainder of this paper is organized as follows. Section 2 reviews the relevant literature. In Section 3, the preliminary knowledge is presented. Section 4 describes the method and process of CBR for aeroengine fault diagnosis, including three local similarity measures associated with different attribute types, a 2-order additive measure considering the interaction between attributes, and a global similarity measure based on ACI. In Section 5, an experimental study on the proposed retrieval method in aeroengine fault diagnosis is performed. Finally, in Section 6, we summarize our main conclusions and discuss future research directions."
+    },
+    {
+      "section": "7",
+      "heading": "PDF p. 2: 2. Literature Review (2ddbcc33fddfb8a3:p2:7:41b10d8e814a)",
+      "pdf_page": 2,
+      "printed_page": "2 of 16",
+      "summary": "2. Literature Review"
+    },
+    {
+      "section": "8",
+      "heading": "PDF p. 2: 2.1. Fault Diagnosis of Aeroengines (2ddbcc33fddfb8a3:p2:8:68eb22d0125e)",
+      "pdf_page": 2,
+      "printed_page": "2 of 16",
+      "summary": "2.1. Fault Diagnosis of Aeroengines As one of the most complicated structures of aircraft, aeroengines work in extremely harsh environments of high temperature, high pressure, and strong vibration for a long time, leading to fatigue, creep, fracture, and many other component failures. Therefore,"
+    },
+    {
+      "section": "9",
+      "heading": "PDF p. 3: 2.1. Fault Diagnosis of Aeroengines (2ddbcc33fddfb8a3:p3:9:fab0e9e1f1b9)",
+      "pdf_page": 3,
+      "printed_page": "3 of 16",
+      "summary": "fault diagnosis of aeroengines is necessary to ensure safe and efficient operation of the engine. There are three widely used methods for aeroengine fault diagnosis: model-based, knowledge-based, and statistical learning methods. Model-based fault diagnosis needs to analyze the entire structure of mechanical equipment and establish corresponding mathematical or simulation models. Peng et al. (2018) established a simulation model for lubricating oil systems [24]. Using this model, an online fault diagnosis system was built using the parameter trend analysis method. Kim and Mylaraswamy (2006) developed a fault diagnosis and prediction system based on discrete event system modeling and tested the system using actual flight data of startup component failures [25]. They believed that such qualitative modeling methods can be applied to the hierarchical diagnosis of complex large-scale systems because they do not require a detailed model of the system. Wang et al. (2018) established a nonlinear model for the fault diagnosis of a fuel regulator using a particle swarm optimization algorithm combined with a back-propagation neural network for higher diagnosis precision [ 26]. The nonlinear modeling method is closer to the real operating state of an aeroengine with higher modeling accuracy. This type of method, combined with some conventional fault classification algorithms, can better serve the fault diagnosis of aeroengines."
+    },
+    {
+      "section": "10",
+      "heading": "PDF p. 3: 2.1. Fault Diagnosis of Aeroengines (2ddbcc33fddfb8a3:p3:10:d7d8d43e73c1)",
+      "pdf_page": 3,
+      "printed_page": "3 of 16",
+      "summary": "Knowledge-based fault diagnosis can effectively utilize expert knowledge and experi- ence to make judgments without relying on analytical mathematical models. An expert system is the most classic knowledge-based fault-diagnosis method. Sun et al. (2021) proposed an expert system for aeroengine gas-path fault diagnosis to manage the flight data of various types of engines [27]. Chen, Qu, and Fang (2022) built the first tentative case base in the field of aeroengine fault diagnosis, and developed a CBR system with a highly accurate novel similarity measure for fault diagnosis of aeroengines, where three local similarity measures associated with different attributes were integrated [28]. Statistical learning methods for the fault diagnosis of aeroengines mainly include neural networks, support vector machines, and Bayesian networks. Zhao et al. (2020) used neural network methods such as convolutional neural networks and back-propagation neural networks for aeroengine gas-path fault diagnosis instead of traditional thermo- dynamic methods [ 29]. Neural networks can not only obtain higher accuracy of fault diagnosis but also have better adaptability to aeroengine data. Romessis and Mathioudakis (2004) proposed a Bayesian belief network for gas turbine performance fault diagnosis, which can be built from mathematical models rather than hard-to-obtain flight data from malfunctioning operations [30]."
+    },
+    {
+      "section": "11",
+      "heading": "PDF p. 3: 2.2. Nonadditive Measure (2ddbcc33fddfb8a3:p3:11:124f3009ef5e)",
+      "pdf_page": 3,
+      "printed_page": "3 of 16",
+      "summary": "2.2. Nonadditive Measure Mathematically, a measure is a function that assigns a number to a subset of a set. This number can be compared with the size, volume, probability, etc. The characteristic of classical measures is additivity. For example, the probability of several mutually exclusive events is the sum of the probability of each event. However, in certain cases, the additive measure does not satisfy this requirement. For example, the work efficiency of two people is not simply the sum of their work efficiency. Similarly, in CBR, interactions may exist between attributes, indicating that attributes are not always independent of each other. Therefore, the combined weight of two interactive attributes is not always the sum of the weights of the two attributes. In response to the above violation of additivity, Choquet (1954) [ 31] and Sugeno (1974) [32] proposed nonadditive measures, namely fuzzy measures, which were, respec- tively, the Choquet and Sugeno integrals. These two nonadditive measures have a wide range of applications, particularly in MCDM situations [33]. The MCDM with fuzzy mea- sures can not only fully consider the relative weight of the decision criteria, but also flexibly describe the interaction between criteria [34]. However, with an increase in parameters, the complexity of the nonadditive measure increases exponentially, which is one of the defects of the fuzzy measure. For example, when the cardinality of set X is n, the values of"
+    },
+    {
+      "section": "12",
+      "heading": "PDF p. 3: 2.2. Nonadditive Measure (2ddbcc33fddfb8a3:p3:12:4c508ccd3f62)",
+      "pdf_page": 3,
+      "printed_page": "3 of 16",
+      "summary": "n parameters must be determined for additive measures; for a nonadditive measure, we"
+    },
+    {
+      "section": "13",
+      "heading": "PDF p. 4: 2.2. Nonadditive Measure (2ddbcc33fddfb8a3:p4:13:814ca0dd5d84)",
+      "pdf_page": 4,
+      "printed_page": "4 of 16",
+      "summary": "must compute the values of all subsets of X with 2n parameters. To address the complexity"
+    },
+    {
+      "section": "14",
+      "heading": "PDF p. 4: 2.2. Nonadditive Measure (2ddbcc33fddfb8a3:p4:14:fa74e1386aee)",
+      "pdf_page": 4,
+      "printed_page": "4 of 16",
+      "summary": "of the model, many other nonadditive measures have been proposed, such as λ-addition"
+    },
+    {
+      "section": "15",
+      "heading": "PDF p. 4: 2.2. Nonadditive Measure (2ddbcc33fddfb8a3:p4:15:55c9f1e8eacb)",
+      "pdf_page": 4,
+      "printed_page": "4 of 16",
+      "summary": "fuzzy measures [35], in which only n− 1 parameters are required. However, λ-addition"
+    },
+    {
+      "section": "16",
+      "heading": "PDF p. 4: 2.2. Nonadditive Measure (2ddbcc33fddfb8a3:p4:16:40bc3b121273)",
+      "pdf_page": 4,
+      "printed_page": "4 of 16",
+      "summary": "fuzzy measures also have some disadvantages. For nonadditive measures, there are three"
+    },
+    {
+      "section": "17",
+      "heading": "PDF p. 4: 2.2. Nonadditive Measure (2ddbcc33fddfb8a3:p4:17:ac9e7df2ee74)",
+      "pdf_page": 4,
+      "printed_page": "4 of 16",
+      "summary": "types of interactions: independent, redundant, and complementary. In the λ-addition fuzzy"
+    },
+    {
+      "section": "18",
+      "heading": "PDF p. 4: 2.2. Nonadditive Measure (2ddbcc33fddfb8a3:p4:18:41de33100e9c)",
+      "pdf_page": 4,
+      "printed_page": "4 of 16",
+      "summary": "measure model, only one interaction exists [36]. Grabisch (1997) [ 37] proposed an additive discrete fuzzy measure of order k. The definition of the k-order additive measure is based on the pseudo-Boolean function [38], which is an approximate representation of the k-order nonadditive measure. In addition, the Mobius transformation is used to describe k-order additive measures [39]. The k-order additive measures can not only deal with the complexity of nonadditive measures, but also represent three different types of interactions using Shapley indices as the development of the Shapley value [40]. Many scholars have improved and developed k-order additive measures and applied them in various fields. For example, Honda et al. (2022) developed a k-order additive measure for a nondiscrete case [41]. The 2-order additive measure can solve the contradiction between complexity and precision in a wide range of applications [42]. Zhang et al. (2021) proposed a 2-order additive fuzzy measure based on intuitionistic fuzzy sets to quantitatively evaluate the interactions between attributes [43]. Li et al. (2016) proposed a simulation credibility group evaluation method using 2-order additive fuzzy measure to train a traction-drive simulation system [ 44]. The 2-order additive measure is only concerned with the importance of each attribute and the interaction between two attributes, which is a perfect compromise between the performance and computational"
+    },
+    {
+      "section": "19",
+      "heading": "PDF p. 4: 2.2. Nonadditive Measure (2ddbcc33fddfb8a3:p4:19:d6cc49b119fb)",
+      "pdf_page": 4,
+      "printed_page": "4 of 16",
+      "summary": "complexity of the nonadditive measure, and has been widely used in MADM methods [45]."
+    },
+    {
+      "section": "20",
+      "heading": "PDF p. 4: 3. Preliminaries (2ddbcc33fddfb8a3:p4:20:d2997c514368)",
+      "pdf_page": 4,
+      "printed_page": "4 of 16",
+      "summary": "3. Preliminaries In this section, we provide three definitions that constitute the basis for subsequent discussion. Definition 1. Nonadditive measure [32]."
+    },
+    {
+      "section": "21",
+      "heading": "PDF p. 4: 3. Preliminaries (2ddbcc33fddfb8a3:p4:21:6a3642415682)",
+      "pdf_page": 4,
+      "printed_page": "4 of 16",
+      "summary": "If X is a finite nonempty set, then a set functionμ: Γ(X)→ [0, 1] can be defined as a nonadditive"
+    },
+    {
+      "section": "22",
+      "heading": "PDF p. 4: 3. Preliminaries (2ddbcc33fddfb8a3:p4:22:ea3e3919cc5d)",
+      "pdf_page": 4,
+      "printed_page": "4 of 16",
+      "summary": "measure or fuzzy measure if the set function satisfies the following conditions:"
+    },
+    {
+      "section": "23",
+      "heading": "PDF p. 4: 3. Preliminaries (2ddbcc33fddfb8a3:p4:23:5e756f8b8558)",
+      "pdf_page": 4,
+      "printed_page": "4 of 16",
+      "summary": "(i) μ(∅) = 0, μ(X) = 1"
+    },
+    {
+      "section": "24",
+      "heading": "PDF p. 4: 3. Preliminaries (2ddbcc33fddfb8a3:p4:24:f5175faaa0f5)",
+      "pdf_page": 4,
+      "printed_page": "4 of 16",
+      "summary": "(ii) μ(M)≤ μ(N),∀M⊆ N⊆ X"
+    },
+    {
+      "section": "25",
+      "heading": "PDF p. 4: 3. Preliminaries (2ddbcc33fddfb8a3:p4:25:ef9ac32ffc84)",
+      "pdf_page": 4,
+      "printed_page": "4 of 16",
+      "summary": "where μ is a regular fuzzy measure on X."
+    },
+    {
+      "section": "26",
+      "heading": "PDF p. 4: 3. Preliminaries (2ddbcc33fddfb8a3:p4:26:6aafaaa1ea03)",
+      "pdf_page": 4,
+      "printed_page": "4 of 16",
+      "summary": "Definition 2. Choquet integral (CI) [31]."
+    },
+    {
+      "section": "27",
+      "heading": "PDF p. 4: 3. Preliminaries (2ddbcc33fddfb8a3:p4:27:5dcdb063da0e)",
+      "pdf_page": 4,
+      "printed_page": "4 of 16",
+      "summary": "Let μ: Γ(X)→ [0, 1] be a nonadditive measure of X; then, the Choquet integral of function F(x)"
+    },
+    {
+      "section": "28",
+      "heading": "PDF p. 4: 3. Preliminaries (2ddbcc33fddfb8a3:p4:28:e08fcae06b1e)",
+      "pdf_page": 4,
+      "printed_page": "4 of 16",
+      "summary": "can be defined as"
+    },
+    {
+      "section": "29",
+      "heading": "PDF p. 4: 3. Preliminaries (2ddbcc33fddfb8a3:p4:29:baca4279a979)",
+      "pdf_page": 4,
+      "printed_page": "4 of 16",
+      "summary": "CI μ ="
+    },
+    {
+      "section": "30",
+      "heading": "PDF p. 4: 3. Preliminaries (2ddbcc33fddfb8a3:p4:30:1b16b1df538b)",
+      "pdf_page": 4,
+      "printed_page": "4 of 16",
+      "summary": "n"
+    },
+    {
+      "section": "31",
+      "heading": "PDF p. 4: 3. Preliminaries (2ddbcc33fddfb8a3:p4:31:be27c7179a61)",
+      "pdf_page": 4,
+      "printed_page": "4 of 16",
+      "summary": "∑"
+    },
+    {
+      "section": "32",
+      "heading": "PDF p. 4: 3. Preliminaries (2ddbcc33fddfb8a3:p4:32:3762bf925b6f)",
+      "pdf_page": 4,
+      "printed_page": "4 of 16",
+      "summary": "i=1"
+    },
+    {
+      "section": "33",
+      "heading": "PDF p. 4: 3. Preliminaries (2ddbcc33fddfb8a3:p4:33:e2ffdb0aa7f6)",
+      "pdf_page": 4,
+      "printed_page": "4 of 16",
+      "summary": "F ("
+    },
+    {
+      "section": "34",
+      "heading": "PDF p. 4: 3. Preliminaries (2ddbcc33fddfb8a3:p4:34:33c0011c9940)",
+      "pdf_page": 4,
+      "printed_page": "4 of 16",
+      "summary": "xρ(i)"
+    },
+    {
+      "section": "35",
+      "heading": "PDF p. 4: 3. Preliminaries (2ddbcc33fddfb8a3:p4:35:ba5ec51d07a4)",
+      "pdf_page": 4,
+      "printed_page": "4 of 16",
+      "summary": ")"
+    },
+    {
+      "section": "36",
+      "heading": "PDF p. 4: 3. Preliminaries (2ddbcc33fddfb8a3:p4:36:5e2187c405b5)",
+      "pdf_page": 4,
+      "printed_page": "4 of 16",
+      "summary": "(μ(Ai)− μ(Ai+1)) (1)"
+    },
+    {
+      "section": "37",
+      "heading": "PDF p. 4: 3. Preliminaries (2ddbcc33fddfb8a3:p4:37:f7fdf0655d92)",
+      "pdf_page": 4,
+      "printed_page": "4 of 16",
+      "summary": "where Ai ="
+    },
+    {
+      "section": "38",
+      "heading": "PDF p. 4: 3. Preliminaries (2ddbcc33fddfb8a3:p4:38:021fb596db81)",
+      "pdf_page": 4,
+      "printed_page": "4 of 16",
+      "summary": "{"
+    },
+    {
+      "section": "39",
+      "heading": "PDF p. 4: 3. Preliminaries (2ddbcc33fddfb8a3:p4:39:83664bef5820)",
+      "pdf_page": 4,
+      "printed_page": "4 of 16",
+      "summary": "xρ(i), . . . , xρ(n)"
+    },
+    {
+      "section": "40",
+      "heading": "PDF p. 4: 3. Preliminaries (2ddbcc33fddfb8a3:p4:40:d10b36aa74a5)",
+      "pdf_page": 4,
+      "printed_page": "4 of 16",
+      "summary": "}"
+    },
+    {
+      "section": "41",
+      "heading": "PDF p. 4: 3. Preliminaries (2ddbcc33fddfb8a3:p4:41:b22529e98fd7)",
+      "pdf_page": 4,
+      "printed_page": "4 of 16",
+      "summary": ". Ai is a permutation on set A that satisfies xρ(1)≤ xρ(2)≤···≤"
+    },
+    {
+      "section": "42",
+      "heading": "PDF p. 4: 3. Preliminaries (2ddbcc33fddfb8a3:p4:42:299a8f66e0c6)",
+      "pdf_page": 4,
+      "printed_page": "4 of 16",
+      "summary": "xρ(n) . Note that A i+1 = ∅."
+    },
+    {
+      "section": "43",
+      "heading": "PDF p. 4: 3. Preliminaries (2ddbcc33fddfb8a3:p4:43:4622bc847ab8)",
+      "pdf_page": 4,
+      "printed_page": "4 of 16",
+      "summary": "Definition 3. Attitudinal Choquet integral (ACI) [19]."
+    },
+    {
+      "section": "44",
+      "heading": "PDF p. 4: 3. Preliminaries (2ddbcc33fddfb8a3:p4:44:dfdb82a4495d)",
+      "pdf_page": 4,
+      "printed_page": "4 of 16",
+      "summary": "Let μ: Γ(X)→[0, 1] be a nonadditive measure on X; then, the attitudinal Choquet integral can"
+    },
+    {
+      "section": "45",
+      "heading": "PDF p. 4: 3. Preliminaries (2ddbcc33fddfb8a3:p4:45:b5cba67ac2d0)",
+      "pdf_page": 4,
+      "printed_page": "4 of 16",
+      "summary": "be defined as"
+    },
+    {
+      "section": "46",
+      "heading": "PDF p. 4: 3. Preliminaries (2ddbcc33fddfb8a3:p4:46:05590ffc118e)",
+      "pdf_page": 4,
+      "printed_page": "4 of 16",
+      "summary": "ACI μ,λ = logλ"
+    },
+    {
+      "section": "47",
+      "heading": "PDF p. 4: 3. Preliminaries (2ddbcc33fddfb8a3:p4:47:9f6691f8529e)",
+      "pdf_page": 4,
+      "printed_page": "4 of 16",
+      "summary": "( n"
+    },
+    {
+      "section": "48",
+      "heading": "PDF p. 4: 3. Preliminaries (2ddbcc33fddfb8a3:p4:48:be27c7179a61)",
+      "pdf_page": 4,
+      "printed_page": "4 of 16",
+      "summary": "∑"
+    },
+    {
+      "section": "49",
+      "heading": "PDF p. 4: 3. Preliminaries (2ddbcc33fddfb8a3:p4:49:3762bf925b6f)",
+      "pdf_page": 4,
+      "printed_page": "4 of 16",
+      "summary": "i=1"
+    },
+    {
+      "section": "50",
+      "heading": "PDF p. 4: 3. Preliminaries (2ddbcc33fddfb8a3:p4:50:3e1f0d3c8198)",
+      "pdf_page": 4,
+      "printed_page": "4 of 16",
+      "summary": "[μ(Ai)− μ(Ai+1)]λF(xρ(i))"
+    },
+    {
+      "section": "51",
+      "heading": "PDF p. 4: 3. Preliminaries (2ddbcc33fddfb8a3:p4:51:a03734ebbe49)",
+      "pdf_page": 4,
+      "printed_page": "4 of 16",
+      "summary": ") (2)"
+    },
+    {
+      "section": "52",
+      "heading": "PDF p. 4: 3. Preliminaries (2ddbcc33fddfb8a3:p4:52:184dd395c7e5)",
+      "pdf_page": 4,
+      "printed_page": "4 of 16",
+      "summary": "where λ indicates the decision maker’s attitude satisfying λ∈ (0, ∞) and λ⁄= 1. A higher λ"
+    },
+    {
+      "section": "53",
+      "heading": "PDF p. 4: 3. Preliminaries (2ddbcc33fddfb8a3:p4:53:0d3c3c873c84)",
+      "pdf_page": 4,
+      "printed_page": "4 of 16",
+      "summary": "indicates a more optimistic decision maker. Typically, the value of λ is set to 10n [19]. μ refers to"
+    },
+    {
+      "section": "54",
+      "heading": "PDF p. 4: 3. Preliminaries (2ddbcc33fddfb8a3:p4:54:af85ea934e06)",
+      "pdf_page": 4,
+      "printed_page": "4 of 16",
+      "summary": "the importance of individual attributes and their interactions."
+    },
+    {
+      "section": "55",
+      "heading": "PDF p. 5: 4. Improved Retrieval Method for CBR (2ddbcc33fddfb8a3:p5:55:d3ce1e380040)",
+      "pdf_page": 5,
+      "printed_page": "5 of 16",
+      "summary": "4. Improved Retrieval Method for CBR"
+    },
+    {
+      "section": "56",
+      "heading": "PDF p. 5: 4.1. CBR Framework (2ddbcc33fddfb8a3:p5:56:c53dc95256c9)",
+      "pdf_page": 5,
+      "printed_page": "5 of 16",
+      "summary": "4.1. CBR Framework When a new case appears, a CBR system begins with case retrieval. First, key attributes are extracted to represent the case. Generally, attribute data can be divided into several types. In this study, we propose different similarity measures for three types of attribute data. In addition, for an accurate CBR system, the weights of individual attributes and the interaction between attributes should be considered. Many previous studies calculated the weight of attributes using an average operator or weighted average operator, which may lead to a significant difference between the calculated weights and the actual weights. However, the attribute weights are not the same in most cases. In some cases, attributes are not independent of each other, and the interaction between attributes is too important to ignore. Therefore, the joint weights of multiple attributes are not always the sum of the weights of each attribute. We adopt a 2-order additive measure to elaborate on all interactions between attributes. Furthermore, considering the influence of the decision maker’s attitude, the ACI was used to obtain the global similarity between the two cases."
+    },
+    {
+      "section": "57",
+      "heading": "PDF p. 5: 4.1. CBR Framework (2ddbcc33fddfb8a3:p5:57:bb9fe6269bf4)",
+      "pdf_page": 5,
+      "printed_page": "5 of 16",
+      "summary": "The framework of the proposed CBR system is shown in Figure 1 and elaborated below."
+    },
+    {
+      "section": "58",
+      "heading": "PDF p. 5: 4.1. CBR Framework (2ddbcc33fddfb8a3:p5:58:6b6ce4d9d640)",
+      "pdf_page": 5,
+      "printed_page": "5 of 16",
+      "summary": "Appl. Sci. 2022, 12, x FOR PEER REVIEW 5 of 17"
+    },
+    {
+      "section": "59",
+      "heading": "PDF p. 5: 4.1. CBR Framework (2ddbcc33fddfb8a3:p5:59:9a2f6a806a98)",
+      "pdf_page": 5,
+      "printed_page": "5 of 16",
+      "summary": "Let μ: Г(X) → [0, 1] be a nonadditive measure on X; then, the attitudinal Choquet integral"
+    },
+    {
+      "section": "60",
+      "heading": "PDF p. 5: 4.1. CBR Framework (2ddbcc33fddfb8a3:p5:60:67a1f813eb9e)",
+      "pdf_page": 5,
+      "printed_page": "5 of 16",
+      "summary": "can be defined as [] ()() ,1 1 log ( ) ( ) i n Fx ii i ACI A A"
+    },
+    {
+      "section": "61",
+      "heading": "PDF p. 5: 4.1. CBR Framework (2ddbcc33fddfb8a3:p5:61:c6bb324c3d3e)",
+      "pdf_page": 5,
+      "printed_page": "5 of 16",
+      "summary": "ρ"
+    },
+    {
+      "section": "62",
+      "heading": "PDF p. 5: 4.1. CBR Framework (2ddbcc33fddfb8a3:p5:62:1b247e30acd6)",
+      "pdf_page": 5,
+      "printed_page": "5 of 16",
+      "summary": "μλ λ μμλ +"
+    },
+    {
+      "section": "63",
+      "heading": "PDF p. 5: 4.1. CBR Framework (2ddbcc33fddfb8a3:p5:63:380918b946a5)",
+      "pdf_page": 5,
+      "printed_page": "5 of 16",
+      "summary": "="
+    },
+    {
+      "section": "64",
+      "heading": "PDF p. 5: 4.1. CBR Framework (2ddbcc33fddfb8a3:p5:64:feda03d36aae)",
+      "pdf_page": 5,
+      "printed_page": "5 of 16",
+      "summary": "=−  (2)"
+    },
+    {
+      "section": "65",
+      "heading": "PDF p. 5: 4.1. CBR Framework (2ddbcc33fddfb8a3:p5:65:e5895431adee)",
+      "pdf_page": 5,
+      "printed_page": "5 of 16",
+      "summary": "where λ indicates the decision maker’s attitude satisfying (0, )λ ∈∞ and 1λ≠ . A higher λ in-"
+    },
+    {
+      "section": "66",
+      "heading": "PDF p. 5: 4.1. CBR Framework (2ddbcc33fddfb8a3:p5:66:0c7c5a685022)",
+      "pdf_page": 5,
+      "printed_page": "5 of 16",
+      "summary": "dicates a more optimistic decision maker. Typically, the value of λ is set to 10n [19]. μ refers to the"
+    },
+    {
+      "section": "67",
+      "heading": "PDF p. 5: 4.1. CBR Framework (2ddbcc33fddfb8a3:p5:67:b4474a77072a)",
+      "pdf_page": 5,
+      "printed_page": "5 of 16",
+      "summary": "importance of individual attributes and their interactions."
+    },
+    {
+      "section": "68",
+      "heading": "PDF p. 5: 4. Improved Retrieval Method for CBR (2ddbcc33fddfb8a3:p5:68:d3ce1e380040)",
+      "pdf_page": 5,
+      "printed_page": "5 of 16",
+      "summary": "4. Improved Retrieval Method for CBR"
+    },
+    {
+      "section": "69",
+      "heading": "PDF p. 5: 4.1. CBR Framework (2ddbcc33fddfb8a3:p5:69:dc4569243356)",
+      "pdf_page": 5,
+      "printed_page": "5 of 16",
+      "summary": "4.1. CBR Framework When a new case appears, a CBR system begins with case retrieval. First, key attrib- utes are extracted to represent the case. Generally, attribute data can be divided into sev- eral types. In this study, we propose different similarity measures for three types of attrib- ute data. In addition, for an accurate CBR system, the weights of individual attributes and the interaction between attributes should be considered. Many previous studies calcu- lated the weight of attributes using an av erage operator or weighted average operator, which may lead to a significant difference between the calculated weights and the actual weights. However, the attribute weights are not the same in most cases. In some cases, attributes are not independent of each other, and the interaction between attributes is too important to ignore. Therefore, the joint weights of multiple attributes are not always the sum of the weights of each attribute. We adopt a 2-order additive measure to elaborate on all interactions between attributes. Furthermore, considering the influence of the decision maker’s attitude, the ACI was used to obtain the global similarity between the two cases."
+    },
+    {
+      "section": "70",
+      "heading": "PDF p. 5: 4.1. CBR Framework (2ddbcc33fddfb8a3:p5:70:bb9fe6269bf4)",
+      "pdf_page": 5,
+      "printed_page": "5 of 16",
+      "summary": "The framework of the proposed CBR system is shown in Figure 1 and elaborated below."
+    },
+    {
+      "section": "71",
+      "heading": "PDF p. 5: 4.1. CBR Framework (2ddbcc33fddfb8a3:p5:71:128314d25bfc)",
+      "pdf_page": 5,
+      "printed_page": "5 of 16",
+      "summary": "Figure 1. Framework of the proposed case-based reasoning (CBR) system."
+    },
+    {
+      "section": "72",
+      "heading": "PDF p. 5: 4.2. Local Similarity Measure (2ddbcc33fddfb8a3:p5:72:91cba35c60e9)",
+      "pdf_page": 5,
+      "printed_page": "5 of 16",
+      "summary": "4.2. Local Similarity Measure In general, there are various data types in CBR systems. In our case base, the data attributes are divided into three types: cate gorical, numerical, and semantic. Categorical attributes include the aeroengine model, aeroengine category, aeroengine operation state, thrust performance, temperature performance, rotational performance, aeroengine shut- down, and other anomalies. Numerical attrib utes contain flight height and speed. The semantic attributes contain the fault part an d mode in aeroengines. The similarity calcu- lation methods for the three types of data a ttributes can be found in our previous study [28]. (1) Categorical Attributes."
+    },
+    {
+      "section": "73",
+      "heading": "PDF p. 5: 4.2. Local Similarity Measure (2ddbcc33fddfb8a3:p5:73:128314d25bfc)",
+      "pdf_page": 5,
+      "printed_page": "5 of 16",
+      "summary": "Figure 1. Framework of the proposed case-based reasoning (CBR) system."
+    },
+    {
+      "section": "74",
+      "heading": "PDF p. 5: 4.2. Local Similarity Measure (2ddbcc33fddfb8a3:p5:74:e94ddc4af05d)",
+      "pdf_page": 5,
+      "printed_page": "5 of 16",
+      "summary": "4.2. Local Similarity Measure In general, there are various data types in CBR systems. In our case base, the data attributes are divided into three types: categorical, numerical, and semantic. Categori- cal attributes include the aeroengine model, aeroengine category, aeroengine operation state, thrust performance, temperature performance, rotational performance, aeroengine shutdown, and other anomalies. Numerical attributes contain flight height and speed. The semantic attributes contain the fault part and mode in aeroengines. The similarity calculation methods for the three types of data attributes can be found in our previous study [28]. (1) Categorical Attributes. In our CBR system, the similarity of categorical attributes is calculated usingEquation (3). sima(anc j ,a ci"
+    },
+    {
+      "section": "75",
+      "heading": "PDF p. 5: 4.2. Local Similarity Measure (2ddbcc33fddfb8a3:p5:75:ab17cb33d933)",
+      "pdf_page": 5,
+      "printed_page": "5 of 16",
+      "summary": "j ) ="
+    },
+    {
+      "section": "76",
+      "heading": "PDF p. 5: 4.2. Local Similarity Measure (2ddbcc33fddfb8a3:p5:76:021fb596db81)",
+      "pdf_page": 5,
+      "printed_page": "5 of 16",
+      "summary": "{"
+    },
+    {
+      "section": "77",
+      "heading": "PDF p. 5: 4.2. Local Similarity Measure (2ddbcc33fddfb8a3:p5:77:dc1252350a9f)",
+      "pdf_page": 5,
+      "printed_page": "5 of 16",
+      "summary": "0 i f a nc"
+    },
+    {
+      "section": "78",
+      "heading": "PDF p. 5: 4.2. Local Similarity Measure (2ddbcc33fddfb8a3:p5:78:55a709df6a3a)",
+      "pdf_page": 5,
+      "printed_page": "5 of 16",
+      "summary": "j ⁄= aci"
+    },
+    {
+      "section": "79",
+      "heading": "PDF p. 5: 4.2. Local Similarity Measure (2ddbcc33fddfb8a3:p5:79:bdea909de523)",
+      "pdf_page": 5,
+      "printed_page": "5 of 16",
+      "summary": "j 1 i f a nc"
+    },
+    {
+      "section": "80",
+      "heading": "PDF p. 5: 4.2. Local Similarity Measure (2ddbcc33fddfb8a3:p5:80:e0b9f3132492)",
+      "pdf_page": 5,
+      "printed_page": "5 of 16",
+      "summary": "j = aci"
+    },
+    {
+      "section": "81",
+      "heading": "PDF p. 5: 4.2. Local Similarity Measure (2ddbcc33fddfb8a3:p5:81:5e2f2bfffa14)",
+      "pdf_page": 5,
+      "printed_page": "5 of 16",
+      "summary": "j (3) where anc j is the value of attribute j in new case nc, and aci j is the value of attribute j in case"
+    },
+    {
+      "section": "82",
+      "heading": "PDF p. 5: 4.2. Local Similarity Measure (2ddbcc33fddfb8a3:p5:82:38df8272a8bd)",
+      "pdf_page": 5,
+      "printed_page": "5 of 16",
+      "summary": "ci. i∈{1, 2, . . . ,I}, where I is the total number of cases. j∈{1, 2, . . . ,J}, where J is the total"
+    },
+    {
+      "section": "83",
+      "heading": "PDF p. 5: 4.2. Local Similarity Measure (2ddbcc33fddfb8a3:p5:83:f2328f1d2375)",
+      "pdf_page": 5,
+      "printed_page": "5 of 16",
+      "summary": "number of attributes."
+    },
+    {
+      "section": "84",
+      "heading": "PDF p. 6: 4.2. Local Similarity Measure (2ddbcc33fddfb8a3:p6:84:1c2a2dc1b678)",
+      "pdf_page": 6,
+      "printed_page": "6 of 16",
+      "summary": "(2) Numerical Attributes. The similarity between numerical attributes is defined as the normalized distance between two attribute values, calculated using Equations (4) and (5). simb(bnc j ,b ci"
+    },
+    {
+      "section": "85",
+      "heading": "PDF p. 6: 4.2. Local Similarity Measure (2ddbcc33fddfb8a3:p6:85:2f4693cc475a)",
+      "pdf_page": 6,
+      "printed_page": "6 of 16",
+      "summary": "j ) = 1− DIST (bnc"
+    },
+    {
+      "section": "86",
+      "heading": "PDF p. 6: 4.2. Local Similarity Measure (2ddbcc33fddfb8a3:p6:86:2cac5d545f59)",
+      "pdf_page": 6,
+      "printed_page": "6 of 16",
+      "summary": "j , bci j ) (4) DIST (bnc j , bci"
+    },
+    {
+      "section": "87",
+      "heading": "PDF p. 6: 4.2. Local Similarity Measure (2ddbcc33fddfb8a3:p6:87:ab17cb33d933)",
+      "pdf_page": 6,
+      "printed_page": "6 of 16",
+      "summary": "j ) ="
+    },
+    {
+      "section": "88",
+      "heading": "PDF p. 6: 4.2. Local Similarity Measure (2ddbcc33fddfb8a3:p6:88:08bf7ba2a780)",
+      "pdf_page": 6,
+      "printed_page": "6 of 16",
+      "summary": "⏐⏐⏐bnc j − bci j ⏐⏐⏐ bmax j − bmin j (5) where bnc j is the value of attribute j in nc, bci j is the value of attribute j in ci, while bmax j and bmin j represent the maximum and minimum values of attribute j, respectively. (3) Semantic Attributes. The semantic similarity based on tree is used to measure the semantic attribute simi- larity of the aeroengine fault part and fault mode, which defines the association of the fault mode with the fault part. It consists of two elements: tree structure of the fault part and"
+    },
+    {
+      "section": "89",
+      "heading": "PDF p. 6: 4.2. Local Similarity Measure (2ddbcc33fddfb8a3:p6:89:382ae6944ad8)",
+      "pdf_page": 6,
+      "printed_page": "6 of 16",
+      "summary": "semantic diagram of the fault mode. Figure 2 shows a schematic diagram of the fault part"
+    },
+    {
+      "section": "90",
+      "heading": "PDF p. 6: 4.2. Local Similarity Measure (2ddbcc33fddfb8a3:p6:90:df5d01597d88)",
+      "pdf_page": 6,
+      "printed_page": "6 of 16",
+      "summary": "tree structure of an aeroengine, wherein parts are differentiated and structured to calculate their similarities under the same or different fault modes. Further, a fault mode semantic"
+    },
+    {
+      "section": "91",
+      "heading": "PDF p. 6: 4.2. Local Similarity Measure (2ddbcc33fddfb8a3:p6:91:a7ce12c6a5af)",
+      "pdf_page": 6,
+      "printed_page": "6 of 16",
+      "summary": "diagram is developed, as shown in Figure 3. Finally, the association of fault mode with"
+    },
+    {
+      "section": "92",
+      "heading": "PDF p. 6: 4.2. Local Similarity Measure (2ddbcc33fddfb8a3:p6:92:0612c92c5d2a)",
+      "pdf_page": 6,
+      "printed_page": "6 of 16",
+      "summary": "fault part is defined by combining the fault part tree structure and the fault mode semantic"
+    },
+    {
+      "section": "93",
+      "heading": "PDF p. 6: 4.2. Local Similarity Measure (2ddbcc33fddfb8a3:p6:93:2020108b85a5)",
+      "pdf_page": 6,
+      "printed_page": "6 of 16",
+      "summary": "diagram, as shown in Figure 4."
+    },
+    {
+      "section": "94",
+      "heading": "PDF p. 6: 4.2. Local Similarity Measure (2ddbcc33fddfb8a3:p6:94:1f6016a4dce9)",
+      "pdf_page": 6,
+      "printed_page": "6 of 16",
+      "summary": "Appl. Sci. 2022, 12, x FOR PEER REVIEW 6 of 17"
+    },
+    {
+      "section": "95",
+      "heading": "PDF p. 6: 4.2. Local Similarity Measure (2ddbcc33fddfb8a3:p6:95:ff44cf664eee)",
+      "pdf_page": 6,
+      "printed_page": "6 of 16",
+      "summary": "In our CBR system, the similarity of catego rical attributes is calculated using Equa- tion (3). (, ) 0 1 i cnc i jj i cnc j j aa a cnc j j if a a sim if a a"
+    },
+    {
+      "section": "96",
+      "heading": "PDF p. 6: 4.2. Local Similarity Measure (2ddbcc33fddfb8a3:p6:96:6312a3686630)",
+      "pdf_page": 6,
+      "printed_page": "6 of 16",
+      "summary": " ≠=  ="
+    },
+    {
+      "section": "97",
+      "heading": "PDF p. 6: 4.2. Local Similarity Measure (2ddbcc33fddfb8a3:p6:97:a9be1f44ffa6)",
+      "pdf_page": 6,
+      "printed_page": "6 of 16",
+      "summary": "(3) where nc ja is the value of attribute j in new case nc, and ic ja is the value of attribute j in"
+    },
+    {
+      "section": "98",
+      "heading": "PDF p. 6: 4.2. Local Similarity Measure (2ddbcc33fddfb8a3:p6:98:053ab34875ea)",
+      "pdf_page": 6,
+      "printed_page": "6 of 16",
+      "summary": "case ci. { }1, 2,...,iI∈ , where I is the total number of cases. { }1, 2,...,j J∈ , where J is the"
+    },
+    {
+      "section": "99",
+      "heading": "PDF p. 6: 4.2. Local Similarity Measure (2ddbcc33fddfb8a3:p6:99:35173ce57927)",
+      "pdf_page": 6,
+      "printed_page": "6 of 16",
+      "summary": "total number of attributes. (2) Numerical Attributes. The similarity between numerical attributes is defined as the normalized distance between two attribute values, calculated using Equations (4) and (5). (, ) 1, ) i cnc ij j cnc"
+    },
+    {
+      "section": "100",
+      "heading": "PDF p. 6: 4.2. Local Similarity Measure (2ddbcc33fddfb8a3:p6:100:e84d3145a035)",
+      "pdf_page": 6,
+      "printed_page": "6 of 16",
+      "summary": "j jbb bsim DIST b b=− ( (4)"
+    },
+    {
+      "section": "101",
+      "heading": "PDF p. 6: 4.2. Local Similarity Measure (2ddbcc33fddfb8a3:p6:101:1f10925cd780)",
+      "pdf_page": 6,
+      "printed_page": "6 of 16",
+      "summary": "max min,) i i cnc jjcnc jj jj bb DIST b b bb −"
+    },
+    {
+      "section": "102",
+      "heading": "PDF p. 6: 4.2. Local Similarity Measure (2ddbcc33fddfb8a3:p6:102:bdeb86c6ab7c)",
+      "pdf_page": 6,
+      "printed_page": "6 of 16",
+      "summary": "= −( (5)"
+    },
+    {
+      "section": "103",
+      "heading": "PDF p. 6: 4.2. Local Similarity Measure (2ddbcc33fddfb8a3:p6:103:67d156224dd0)",
+      "pdf_page": 6,
+      "printed_page": "6 of 16",
+      "summary": "where nc jb is the value of attribute j in nc, ic jb is the value of attribute j in ci, while ma x jb and min jb represent the maximum and mi nimum values of attribute j, respectively. (3) Semantic Attributes. The semantic similarity based on tree is used to measure the semantic attribute sim- ilarity of the aeroengine fault part and fault mode, which defines the association of the fault mode with the fault part. It consists of two elements: tree structure of the fault part"
+    },
+    {
+      "section": "104",
+      "heading": "PDF p. 6: 4.2. Local Similarity Measure (2ddbcc33fddfb8a3:p6:104:231e9bf4d1c0)",
+      "pdf_page": 6,
+      "printed_page": "6 of 16",
+      "summary": "and semantic diagram of the fault mode. Figure 2 shows a schematic diagram of the fault"
+    },
+    {
+      "section": "105",
+      "heading": "PDF p. 6: 4.2. Local Similarity Measure (2ddbcc33fddfb8a3:p6:105:41d0c45478f8)",
+      "pdf_page": 6,
+      "printed_page": "6 of 16",
+      "summary": "part tree structure of an aeroengine, wherei n parts are differentiated and structured to calculate their similarities under the same or different fault modes. Further, a fault mode"
+    },
+    {
+      "section": "106",
+      "heading": "PDF p. 6: 4.2. Local Similarity Measure (2ddbcc33fddfb8a3:p6:106:db75c87e25f0)",
+      "pdf_page": 6,
+      "printed_page": "6 of 16",
+      "summary": "semantic diagram is developed, as shown in Figure 3. Finally, the association of fault"
+    },
+    {
+      "section": "107",
+      "heading": "PDF p. 6: 4.2. Local Similarity Measure (2ddbcc33fddfb8a3:p6:107:e526fa4ad219)",
+      "pdf_page": 6,
+      "printed_page": "6 of 16",
+      "summary": "mode with fault part is defined by combining the fault part tree structure and the fault"
+    },
+    {
+      "section": "108",
+      "heading": "PDF p. 6: 4.2. Local Similarity Measure (2ddbcc33fddfb8a3:p6:108:00a24f0a8ab5)",
+      "pdf_page": 6,
+      "printed_page": "6 of 16",
+      "summary": "mode semantic diagram, as shown in Figure 4."
+    },
+    {
+      "section": "109",
+      "heading": "PDF p. 6: 4.2. Local Similarity Measure (2ddbcc33fddfb8a3:p6:109:b06072658413)",
+      "pdf_page": 6,
+      "printed_page": "6 of 16",
+      "summary": "Figure 2. Tree structure of fault part."
+    },
+    {
+      "section": "110",
+      "heading": "PDF p. 6: 4.2. Local Similarity Measure (2ddbcc33fddfb8a3:p6:110:84b1c2e9ece8)",
+      "pdf_page": 6,
+      "printed_page": "6 of 16",
+      "summary": "Aeroengine Compressor Turbine... ... Compressor Vane Compressor Blade Compressor Disc ... ..."
+    },
+    {
+      "section": "111",
+      "heading": "PDF p. 6: 4.2. Local Similarity Measure (2ddbcc33fddfb8a3:p6:111:b06072658413)",
+      "pdf_page": 6,
+      "printed_page": "6 of 16",
+      "summary": "Figure 2. Tree structure of fault part."
+    },
+    {
+      "section": "112",
+      "heading": "PDF p. 6: 4.2. Local Similarity Measure (2ddbcc33fddfb8a3:p6:112:d5f5051f8f63)",
+      "pdf_page": 6,
+      "printed_page": "6 of 16",
+      "summary": "Appl. Sci. 2022, 12, x FOR PEER REVIEW 7 of 17"
+    },
+    {
+      "section": "113",
+      "heading": "PDF p. 6: 4.2. Local Similarity Measure (2ddbcc33fddfb8a3:p6:113:17236768b1d3)",
+      "pdf_page": 6,
+      "printed_page": "6 of 16",
+      "summary": "Figure 3. Semantic diagraph of fault mode."
+    },
+    {
+      "section": "114",
+      "heading": "PDF p. 6: 4.2. Local Similarity Measure (2ddbcc33fddfb8a3:p6:114:061a3d3be02b)",
+      "pdf_page": 6,
+      "printed_page": "6 of 16",
+      "summary": "Figure 4. Aeroengine fault semantic graph."
+    },
+    {
+      "section": "115",
+      "heading": "PDF p. 6: 4.2. Local Similarity Measure (2ddbcc33fddfb8a3:p6:115:fc2f27f24f14)",
+      "pdf_page": 6,
+      "printed_page": "6 of 16",
+      "summary": "The measure of semantic similarity is based on the following three constructs. (i) In the semantic graph, two nodes with shorter distance are more similar than two nodes with longer distance. The shortest path between nodes ni and nj is denoted as Dist ( ni, n j). For example, Dist (“ Fracture (Compressor Blade )”, “ Wear (Compressor"
+    },
+    {
+      "section": "116",
+      "heading": "PDF p. 6: 4.2. Local Similarity Measure (2ddbcc33fddfb8a3:p6:116:0d8fd83289b0)",
+      "pdf_page": 6,
+      "printed_page": "6 of 16",
+      "summary": "Blade)”) = 4 implies that the shortest path between Fracture (Compressor Blade ) and"
+    },
+    {
+      "section": "117",
+      "heading": "PDF p. 6: 4.2. Local Similarity Measure (2ddbcc33fddfb8a3:p6:117:d03f199b24de)",
+      "pdf_page": 6,
+      "printed_page": "6 of 16",
+      "summary": "Wear (Compressor Blade) is 4. (ii) The nearest shared parent node nk of nodes ni and nj is represented by Nspn (ni, nj)."
+    },
+    {
+      "section": "118",
+      "heading": "PDF p. 6: 4.2. Local Similarity Measure (2ddbcc33fddfb8a3:p6:118:3c31f1aa3211)",
+      "pdf_page": 6,
+      "printed_page": "6 of 16",
+      "summary": "For example, Nspn (“Crack (Compressor Vane),” “Crack (Compressor Blade)”) = Compres-"
+    },
+    {
+      "section": "119",
+      "heading": "PDF p. 6: 4.2. Local Similarity Measure (2ddbcc33fddfb8a3:p6:119:fa91c2ba2ebb)",
+      "pdf_page": 6,
+      "printed_page": "6 of 16",
+      "summary": "sor, which means compressor is the nearest shared parent node of Crack (Compressor Vane) and Crack (Compressor Blade). (iii) The distance from a node to the root node is defined as the depth of the node, denoted"
+    },
+    {
+      "section": "120",
+      "heading": "PDF p. 6: 4.2. Local Similarity Measure (2ddbcc33fddfb8a3:p6:120:edb779b5b324)",
+      "pdf_page": 6,
+      "printed_page": "6 of 16",
+      "summary": "as Depth(nk). For example, Depth (Compressor Vane) = 2 indicates that the depth of node"
+    },
+    {
+      "section": "121",
+      "heading": "PDF p. 6: 4.2. Local Similarity Measure (2ddbcc33fddfb8a3:p6:121:01903f6d26f7)",
+      "pdf_page": 6,
+      "printed_page": "6 of 16",
+      "summary": "Compressor Vane from root node Aeroengine is 2. Then, the semantic similarity is defined as a function of the node location in the tax- onomy, which is calculated using Equation (6). 2( ( , ) )(,) (,) 2 ( (,) ) i i ii cnc jjcnc cj j ccnc nc jj jj Depth Nspn c cSim c c Dist c c Depth Nspn c c"
+    },
+    {
+      "section": "122",
+      "heading": "PDF p. 6: 4.2. Local Similarity Measure (2ddbcc33fddfb8a3:p6:122:ecc90f1e7aab)",
+      "pdf_page": 6,
+      "printed_page": "6 of 16",
+      "summary": "×="
+    },
+    {
+      "section": "123",
+      "heading": "PDF p. 6: 4.2. Local Similarity Measure (2ddbcc33fddfb8a3:p6:123:621fac631d1a)",
+      "pdf_page": 6,
+      "printed_page": "6 of 16",
+      "summary": "+× (6)"
+    },
+    {
+      "section": "124",
+      "heading": "PDF p. 6: 4.3. A 2-Order Additive Measure Method (2ddbcc33fddfb8a3:p6:124:76bddd7b8210)",
+      "pdf_page": 6,
+      "printed_page": "6 of 16",
+      "summary": "4.3. A 2-Order Additive Measure Method The main purpose of the proposed method is to determine the range of interaction by combining the weight of each attribute based on the BWM with the degree of interac- tion between attributes. The maximum entropy principle is then em ployed to build an optimization model, and finally, the 2-order additive measure is obtained. First, we present the theoretical basis of the 2-order additive measure. For"
+    },
+    {
+      "section": "125",
+      "heading": "PDF p. 6: 4.3. A 2-Order Additive Measure Method (2ddbcc33fddfb8a3:p6:125:372a6470454f)",
+      "pdf_page": 6,
+      "printed_page": "6 of 16",
+      "summary": "{ }12,,, nA aa a=  , a unique 2-order additive measure can be determined when the interac-"
+    },
+    {
+      "section": "126",
+      "heading": "PDF p. 6: 4.3. A 2-Order Additive Measure Method (2ddbcc33fddfb8a3:p6:126:9fba1686c71b)",
+      "pdf_page": 6,
+      "printed_page": "6 of 16",
+      "summary": "tion between attributes satisfies the following conditions [46]: Fault Mode Flaw ... Creep Deformation Crack Fracture ... Wear ...Phase change Sinter Aeroengine Compressor Compressor Vane ... ... Fault mode Turbine Flaw Crack Compressor Blade ... Fault mode Flaw Deformation Crack Fracture Peeling ... Wear"
+    },
+    {
+      "section": "127",
+      "heading": "PDF p. 6: 4.3. A 2-Order Additive Measure Method (2ddbcc33fddfb8a3:p6:127:17236768b1d3)",
+      "pdf_page": 6,
+      "printed_page": "6 of 16",
+      "summary": "Figure 3. Semantic diagraph of fault mode."
+    },
+    {
+      "section": "128",
+      "heading": "PDF p. 7: 4.3. A 2-Order Additive Measure Method (2ddbcc33fddfb8a3:p7:128:d5f5051f8f63)",
+      "pdf_page": 7,
+      "printed_page": "7 of 16",
+      "summary": "Appl. Sci. 2022, 12, x FOR PEER REVIEW 7 of 17"
+    },
+    {
+      "section": "129",
+      "heading": "PDF p. 7: 4.3. A 2-Order Additive Measure Method (2ddbcc33fddfb8a3:p7:129:17236768b1d3)",
+      "pdf_page": 7,
+      "printed_page": "7 of 16",
+      "summary": "Figure 3. Semantic diagraph of fault mode."
+    },
+    {
+      "section": "130",
+      "heading": "PDF p. 7: 4.3. A 2-Order Additive Measure Method (2ddbcc33fddfb8a3:p7:130:061a3d3be02b)",
+      "pdf_page": 7,
+      "printed_page": "7 of 16",
+      "summary": "Figure 4. Aeroengine fault semantic graph."
+    },
+    {
+      "section": "131",
+      "heading": "PDF p. 7: 4.3. A 2-Order Additive Measure Method (2ddbcc33fddfb8a3:p7:131:fc2f27f24f14)",
+      "pdf_page": 7,
+      "printed_page": "7 of 16",
+      "summary": "The measure of semantic similarity is based on the following three constructs. (i) In the semantic graph, two nodes with shorter distance are more similar than two nodes with longer distance. The shortest path between nodes ni and nj is denoted as Dist ( ni, n j). For example, Dist (“ Fracture (Compressor Blade )”, “ Wear (Compressor"
+    },
+    {
+      "section": "132",
+      "heading": "PDF p. 7: 4.3. A 2-Order Additive Measure Method (2ddbcc33fddfb8a3:p7:132:0d8fd83289b0)",
+      "pdf_page": 7,
+      "printed_page": "7 of 16",
+      "summary": "Blade)”) = 4 implies that the shortest path between Fracture (Compressor Blade ) and"
+    },
+    {
+      "section": "133",
+      "heading": "PDF p. 7: 4.3. A 2-Order Additive Measure Method (2ddbcc33fddfb8a3:p7:133:d03f199b24de)",
+      "pdf_page": 7,
+      "printed_page": "7 of 16",
+      "summary": "Wear (Compressor Blade) is 4. (ii) The nearest shared parent node nk of nodes ni and nj is represented by Nspn (ni, nj)."
+    },
+    {
+      "section": "134",
+      "heading": "PDF p. 7: 4.3. A 2-Order Additive Measure Method (2ddbcc33fddfb8a3:p7:134:3c31f1aa3211)",
+      "pdf_page": 7,
+      "printed_page": "7 of 16",
+      "summary": "For example, Nspn (“Crack (Compressor Vane),” “Crack (Compressor Blade)”) = Compres-"
+    },
+    {
+      "section": "135",
+      "heading": "PDF p. 7: 4.3. A 2-Order Additive Measure Method (2ddbcc33fddfb8a3:p7:135:fa91c2ba2ebb)",
+      "pdf_page": 7,
+      "printed_page": "7 of 16",
+      "summary": "sor, which means compressor is the nearest shared parent node of Crack (Compressor Vane) and Crack (Compressor Blade). (iii) The distance from a node to the root node is defined as the depth of the node, denoted"
+    },
+    {
+      "section": "136",
+      "heading": "PDF p. 7: 4.3. A 2-Order Additive Measure Method (2ddbcc33fddfb8a3:p7:136:edb779b5b324)",
+      "pdf_page": 7,
+      "printed_page": "7 of 16",
+      "summary": "as Depth(nk). For example, Depth (Compressor Vane) = 2 indicates that the depth of node"
+    },
+    {
+      "section": "137",
+      "heading": "PDF p. 7: 4.3. A 2-Order Additive Measure Method (2ddbcc33fddfb8a3:p7:137:01903f6d26f7)",
+      "pdf_page": 7,
+      "printed_page": "7 of 16",
+      "summary": "Compressor Vane from root node Aeroengine is 2. Then, the semantic similarity is defined as a function of the node location in the tax- onomy, which is calculated using Equation (6). 2( ( , ) )(,) (,) 2 ( (,) ) i i ii cnc jjcnc cj j ccnc nc jj jj Depth Nspn c cSim c c Dist c c Depth Nspn c c"
+    },
+    {
+      "section": "138",
+      "heading": "PDF p. 7: 4.3. A 2-Order Additive Measure Method (2ddbcc33fddfb8a3:p7:138:ecc90f1e7aab)",
+      "pdf_page": 7,
+      "printed_page": "7 of 16",
+      "summary": "×="
+    },
+    {
+      "section": "139",
+      "heading": "PDF p. 7: 4.3. A 2-Order Additive Measure Method (2ddbcc33fddfb8a3:p7:139:621fac631d1a)",
+      "pdf_page": 7,
+      "printed_page": "7 of 16",
+      "summary": "+× (6)"
+    },
+    {
+      "section": "140",
+      "heading": "PDF p. 7: 4.3. A 2-Order Additive Measure Method (2ddbcc33fddfb8a3:p7:140:76bddd7b8210)",
+      "pdf_page": 7,
+      "printed_page": "7 of 16",
+      "summary": "4.3. A 2-Order Additive Measure Method The main purpose of the proposed method is to determine the range of interaction by combining the weight of each attribute based on the BWM with the degree of interac- tion between attributes. The maximum entropy principle is then em ployed to build an optimization model, and finally, the 2-order additive measure is obtained. First, we present the theoretical basis of the 2-order additive measure. For"
+    },
+    {
+      "section": "141",
+      "heading": "PDF p. 7: 4.3. A 2-Order Additive Measure Method (2ddbcc33fddfb8a3:p7:141:372a6470454f)",
+      "pdf_page": 7,
+      "printed_page": "7 of 16",
+      "summary": "{ }12,,, nA aa a=  , a unique 2-order additive measure can be determined when the interac-"
+    },
+    {
+      "section": "142",
+      "heading": "PDF p. 7: 4.3. A 2-Order Additive Measure Method (2ddbcc33fddfb8a3:p7:142:9fba1686c71b)",
+      "pdf_page": 7,
+      "printed_page": "7 of 16",
+      "summary": "tion between attributes satisfies the following conditions [46]: Fault Mode Flaw ... Creep Deformation Crack Fracture ... Wear ...Phase change Sinter Aeroengine Compressor Compressor Vane ... ... Fault mode Turbine Flaw Crack Compressor Blade ... Fault mode Flaw Deformation Crack Fracture Peeling ... Wear"
+    },
+    {
+      "section": "143",
+      "heading": "PDF p. 7: 4.3. A 2-Order Additive Measure Method (2ddbcc33fddfb8a3:p7:143:061a3d3be02b)",
+      "pdf_page": 7,
+      "printed_page": "7 of 16",
+      "summary": "Figure 4. Aeroengine fault semantic graph."
+    },
+    {
+      "section": "144",
+      "heading": "PDF p. 7: 4.3. A 2-Order Additive Measure Method (2ddbcc33fddfb8a3:p7:144:ba27638550a8)",
+      "pdf_page": 7,
+      "printed_page": "7 of 16",
+      "summary": "The measure of semantic similarity is based on the following three constructs. (i) In the semantic graph, two nodes with shorter distance are more similar than two nodes with longer distance. The shortest path between nodes ni and nj is denoted as Dist (ni, nj). For example, Dist (“Fracture (Compressor Blade)”, “Wear (Compressor"
+    },
+    {
+      "section": "145",
+      "heading": "PDF p. 7: 4.3. A 2-Order Additive Measure Method (2ddbcc33fddfb8a3:p7:145:a83728ba0311)",
+      "pdf_page": 7,
+      "printed_page": "7 of 16",
+      "summary": "Blade)”) = 4 implies that the shortest path between Fracture (Compressor Blade) and"
+    },
+    {
+      "section": "146",
+      "heading": "PDF p. 7: 4.3. A 2-Order Additive Measure Method (2ddbcc33fddfb8a3:p7:146:45ef187910c6)",
+      "pdf_page": 7,
+      "printed_page": "7 of 16",
+      "summary": "Wear (Compressor Blade) is 4. (ii) The nearest shared parent node nk of nodes ni and nj is represented byNspn (ni, nj). For"
+    },
+    {
+      "section": "147",
+      "heading": "PDF p. 7: 4.3. A 2-Order Additive Measure Method (2ddbcc33fddfb8a3:p7:147:fd86a3b69f89)",
+      "pdf_page": 7,
+      "printed_page": "7 of 16",
+      "summary": "example, Nspn (“Crack (Compressor Vane)”, “Crack (Compressor Blade)”) = Compressor,"
+    },
+    {
+      "section": "148",
+      "heading": "PDF p. 7: 4.3. A 2-Order Additive Measure Method (2ddbcc33fddfb8a3:p7:148:142fd79cf767)",
+      "pdf_page": 7,
+      "printed_page": "7 of 16",
+      "summary": "which means compressor is the nearest shared parent node of Crack (Compressor Vane) and Crack (Compressor Blade). (iii) The distance from a node to the root node is defined as the depth of the node, denoted"
+    },
+    {
+      "section": "149",
+      "heading": "PDF p. 7: 4.3. A 2-Order Additive Measure Method (2ddbcc33fddfb8a3:p7:149:c708a6ee3a44)",
+      "pdf_page": 7,
+      "printed_page": "7 of 16",
+      "summary": "as Depth(nk). For example, Depth (Compressor Vane) = 2 indicates that the depth of"
+    },
+    {
+      "section": "150",
+      "heading": "PDF p. 7: 4.3. A 2-Order Additive Measure Method (2ddbcc33fddfb8a3:p7:150:96d21a750add)",
+      "pdf_page": 7,
+      "printed_page": "7 of 16",
+      "summary": "node Compressor Vane from root node Aeroengine is 2. Then, the semantic similarity is defined as a function of the node location in the taxonomy, which is calculated using Equation (6). Simc(cnc j , cci"
+    },
+    {
+      "section": "151",
+      "heading": "PDF p. 7: 4.3. A 2-Order Additive Measure Method (2ddbcc33fddfb8a3:p7:151:ab17cb33d933)",
+      "pdf_page": 7,
+      "printed_page": "7 of 16",
+      "summary": "j ) ="
+    },
+    {
+      "section": "152",
+      "heading": "PDF p. 7: 4.3. A 2-Order Additive Measure Method (2ddbcc33fddfb8a3:p7:152:4f4aa298d533)",
+      "pdf_page": 7,
+      "printed_page": "7 of 16",
+      "summary": "2× Depth ( Nspn (cnc j , cci j )) Dist (cnc j , cci j ) + 2× Depth ( Nspn (cnc j , cci j )) (6)"
+    },
+    {
+      "section": "153",
+      "heading": "PDF p. 7: 4.3. A 2-Order Additive Measure Method (2ddbcc33fddfb8a3:p7:153:0d31b9fa0b0c)",
+      "pdf_page": 7,
+      "printed_page": "7 of 16",
+      "summary": "4.3. A 2-Order Additive Measure Method The main purpose of the proposed method is to determine the range of interaction by combining the weight of each attribute based on the BWM with the degree of interac- tion between attributes. The maximum entropy principle is then employed to build an optimization model, and finally, the 2-order additive measure is obtained. First, we present the theoretical basis of the 2-order additive measure. For"
+    },
+    {
+      "section": "154",
+      "heading": "PDF p. 7: 4.3. A 2-Order Additive Measure Method (2ddbcc33fddfb8a3:p7:154:915ba0619cf9)",
+      "pdf_page": 7,
+      "printed_page": "7 of 16",
+      "summary": "A ={a1, a2,··· , an}, a unique 2-order additive measure can be determined when the"
+    },
+    {
+      "section": "155",
+      "heading": "PDF p. 7: 4.3. A 2-Order Additive Measure Method (2ddbcc33fddfb8a3:p7:155:1e4b8ab4092e)",
+      "pdf_page": 7,
+      "printed_page": "7 of 16",
+      "summary": "interaction between attributes satisfies the following conditions [46]:"
+    },
+    {
+      "section": "156",
+      "heading": "PDF p. 7: 4.3. A 2-Order Additive Measure Method (2ddbcc33fddfb8a3:p7:156:7885007c14ad)",
+      "pdf_page": 7,
+      "printed_page": "7 of 16",
+      "summary": "(i) I(∅) = 1"
+    },
+    {
+      "section": "157",
+      "heading": "PDF p. 7: 4.3. A 2-Order Additive Measure Method (2ddbcc33fddfb8a3:p7:157:a4472a633c6c)",
+      "pdf_page": 7,
+      "printed_page": "7 of 16",
+      "summary": "2 ∑"
+    },
+    {
+      "section": "158",
+      "heading": "PDF p. 7: 4.3. A 2-Order Additive Measure Method (2ddbcc33fddfb8a3:p7:158:b398f89199d4)",
+      "pdf_page": 7,
+      "printed_page": "7 of 16",
+      "summary": "aj∈A"
+    },
+    {
+      "section": "159",
+      "heading": "PDF p. 7: 4.3. A 2-Order Additive Measure Method (2ddbcc33fddfb8a3:p7:159:90b141602055)",
+      "pdf_page": 7,
+      "printed_page": "7 of 16",
+      "summary": "Ii− 1"
+    },
+    {
+      "section": "160",
+      "heading": "PDF p. 7: 4.3. A 2-Order Additive Measure Method (2ddbcc33fddfb8a3:p7:160:a7236dcfe4ef)",
+      "pdf_page": 7,
+      "printed_page": "7 of 16",
+      "summary": "6 ∑"
+    },
+    {
+      "section": "161",
+      "heading": "PDF p. 7: 4.3. A 2-Order Additive Measure Method (2ddbcc33fddfb8a3:p7:161:90a9fc0d0c74)",
+      "pdf_page": 7,
+      "printed_page": "7 of 16",
+      "summary": "{aj,ak}⊂A"
+    },
+    {
+      "section": "162",
+      "heading": "PDF p. 7: 4.3. A 2-Order Additive Measure Method (2ddbcc33fddfb8a3:p7:162:d33d211da4a9)",
+      "pdf_page": 7,
+      "printed_page": "7 of 16",
+      "summary": "Ijk, Ij≥ 0,"
+    },
+    {
+      "section": "163",
+      "heading": "PDF p. 7: 4.3. A 2-Order Additive Measure Method (2ddbcc33fddfb8a3:p7:163:1b16b1df538b)",
+      "pdf_page": 7,
+      "printed_page": "7 of 16",
+      "summary": "n"
+    },
+    {
+      "section": "164",
+      "heading": "PDF p. 7: 4.3. A 2-Order Additive Measure Method (2ddbcc33fddfb8a3:p7:164:be27c7179a61)",
+      "pdf_page": 7,
+      "printed_page": "7 of 16",
+      "summary": "∑"
+    },
+    {
+      "section": "165",
+      "heading": "PDF p. 7: 4.3. A 2-Order Additive Measure Method (2ddbcc33fddfb8a3:p7:165:b2783091a3e9)",
+      "pdf_page": 7,
+      "printed_page": "7 of 16",
+      "summary": "j=1"
+    },
+    {
+      "section": "166",
+      "heading": "PDF p. 7: 4.3. A 2-Order Additive Measure Method (2ddbcc33fddfb8a3:p7:166:e908541b61fc)",
+      "pdf_page": 7,
+      "printed_page": "7 of 16",
+      "summary": "Ij = 1,"
+    },
+    {
+      "section": "167",
+      "heading": "PDF p. 7: 4.3. A 2-Order Additive Measure Method (2ddbcc33fddfb8a3:p7:167:bfd0900994bc)",
+      "pdf_page": 7,
+      "printed_page": "7 of 16",
+      "summary": "where Ijk indicates the interaction between aj and ak, and Ij indicates the weight of aj. (ii) ⏐⏐⏐Ijk"
+    },
+    {
+      "section": "168",
+      "heading": "PDF p. 7: 4.3. A 2-Order Additive Measure Method (2ddbcc33fddfb8a3:p7:168:bc0a842e5369)",
+      "pdf_page": 7,
+      "printed_page": "7 of 16",
+      "summary": "⏐⏐⏐≤"
+    },
+    {
+      "section": "169",
+      "heading": "PDF p. 7: 4.3. A 2-Order Additive Measure Method (2ddbcc33fddfb8a3:p7:169:98cc8d573026)",
+      "pdf_page": 7,
+      "printed_page": "7 of 16",
+      "summary": "2Ij n−1."
+    },
+    {
+      "section": "170",
+      "heading": "PDF p. 7: 4.3. A 2-Order Additive Measure Method (2ddbcc33fddfb8a3:p7:170:55ae657cdd29)",
+      "pdf_page": 7,
+      "printed_page": "7 of 16",
+      "summary": "(iii) IX = 0, for both∀X⊂ A and|X| > 2."
+    },
+    {
+      "section": "171",
+      "heading": "PDF p. 7: 4.3. A 2-Order Additive Measure Method (2ddbcc33fddfb8a3:p7:171:f560bbf702e1)",
+      "pdf_page": 7,
+      "printed_page": "7 of 16",
+      "summary": "(iv) At least one subset T satisfies IT⁄= 0, where|T| = 2."
+    },
+    {
+      "section": "172",
+      "heading": "PDF p. 7: 4.3. A 2-Order Additive Measure Method (2ddbcc33fddfb8a3:p7:172:c27ab6563152)",
+      "pdf_page": 7,
+      "printed_page": "7 of 16",
+      "summary": "The calculation of the 2-order additive measure comprises the following five progres- sive operations. (1) Determine optimal attribute weights by BWM [47]. Step 1. Choose key attributes. Decision makers must choose key attributes to represent a case. The key attribute set"
+    },
+    {
+      "section": "173",
+      "heading": "PDF p. 7: 4.3. A 2-Order Additive Measure Method (2ddbcc33fddfb8a3:p7:173:be97394fd278)",
+      "pdf_page": 7,
+      "printed_page": "7 of 16",
+      "summary": "is denoted as A ={a1, a2,··· an}."
+    },
+    {
+      "section": "174",
+      "heading": "PDF p. 8: 4.3. A 2-Order Additive Measure Method (2ddbcc33fddfb8a3:p8:174:e640e09c10e1)",
+      "pdf_page": 8,
+      "printed_page": "8 of 16",
+      "summary": "Step 2. Select the best and the worst attributes among all attributes. The best attribute ab usually refers to the most important or considerable attribute, whereas the worst attribute aw refers to the least important attribute. Notably, if there is more than one best/worst attribute, any can be selected. Step 3. Compare ab to other attributes using the numbers 1 through 9. The decision maker needs to compare the preference of each attribute (except the best"
+    },
+    {
+      "section": "175",
+      "heading": "PDF p. 8: 4.3. A 2-Order Additive Measure Method (2ddbcc33fddfb8a3:p8:175:4af2c6e701da)",
+      "pdf_page": 8,
+      "printed_page": "8 of 16",
+      "summary": "one) over ab in turn. The importance scale is presented in Table 1. The importance ratio"
+    },
+    {
+      "section": "176",
+      "heading": "PDF p. 8: 4.3. A 2-Order Additive Measure Method (2ddbcc33fddfb8a3:p8:176:925ab745021e)",
+      "pdf_page": 8,
+      "printed_page": "8 of 16",
+      "summary": "vector is denoted as Rb ={rb1, rb2,··· , rbn}T, where rbj denotes the importance ratio of"
+    },
+    {
+      "section": "177",
+      "heading": "PDF p. 8: 4.3. A 2-Order Additive Measure Method (2ddbcc33fddfb8a3:p8:177:84673bfbfeca)",
+      "pdf_page": 8,
+      "printed_page": "8 of 16",
+      "summary": "ab to aj."
+    },
+    {
+      "section": "178",
+      "heading": "PDF p. 8: 4.3. A 2-Order Additive Measure Method (2ddbcc33fddfb8a3:p8:178:443a30d2bc22)",
+      "pdf_page": 8,
+      "printed_page": "8 of 16",
+      "summary": "Table 1. Importance scale."
+    },
+    {
+      "section": "179",
+      "heading": "PDF p. 8: 4.3. A 2-Order Additive Measure Method (2ddbcc33fddfb8a3:p8:179:bca9952958de)",
+      "pdf_page": 8,
+      "printed_page": "8 of 16",
+      "summary": "Degree of Importance Number Equally important 1 Slightly important 3 Very important 5 Highly important 7 Extremely important 9"
+    },
+    {
+      "section": "180",
+      "heading": "PDF p. 8: 4.3. A 2-Order Additive Measure Method (2ddbcc33fddfb8a3:p8:180:fffdd1924b27)",
+      "pdf_page": 8,
+      "printed_page": "8 of 16",
+      "summary": "The importance between two adjacent judgments 2, 4, 6, 8"
+    },
+    {
+      "section": "181",
+      "heading": "PDF p. 8: 4.3. A 2-Order Additive Measure Method (2ddbcc33fddfb8a3:p8:181:bfbbff09d6f6)",
+      "pdf_page": 8,
+      "printed_page": "8 of 16",
+      "summary": "Step 4. Compare other attributes to aw using numbers 1 through 9. Similar to step 3, the preference of other attributes (except the worst one) for aw is"
+    },
+    {
+      "section": "182",
+      "heading": "PDF p. 8: 4.3. A 2-Order Additive Measure Method (2ddbcc33fddfb8a3:p8:182:9229da0fc437)",
+      "pdf_page": 8,
+      "printed_page": "8 of 16",
+      "summary": "compared in turn. The importance ratio vector is denoted as Rw ={r1w, r2w,··· , rnw}T,"
+    },
+    {
+      "section": "183",
+      "heading": "PDF p. 8: 4.3. A 2-Order Additive Measure Method (2ddbcc33fddfb8a3:p8:183:196dfef3773e)",
+      "pdf_page": 8,
+      "printed_page": "8 of 16",
+      "summary": "where rjw is the importance ratio of aj to aw. Step 5. Compute the optimal weight of each attribute. Steps 3 and 4 obtain the importance ratio vectors Rb and Rw, which can be regarded as the ratios of weights. Therefore, the importance ratio of ab to aj can be expressed as"
+    },
+    {
+      "section": "184",
+      "heading": "PDF p. 8: 4.3. A 2-Order Additive Measure Method (2ddbcc33fddfb8a3:p8:184:eb30db5ebec4)",
+      "pdf_page": 8,
+      "printed_page": "8 of 16",
+      "summary": "rbj = ωb/ωj. Similarly, the importance ratio of aj to aw is rjw = ωj/ωw. The optimal"
+    },
+    {
+      "section": "185",
+      "heading": "PDF p. 8: 4.3. A 2-Order Additive Measure Method (2ddbcc33fddfb8a3:p8:185:4be5d0898e4c)",
+      "pdf_page": 8,
+      "printed_page": "8 of 16",
+      "summary": "weights{ω1, ω2,··· , ωn} can be obtained by solving the following optimal model."
+    },
+    {
+      "section": "186",
+      "heading": "PDF p. 8: 4.3. A 2-Order Additive Measure Method (2ddbcc33fddfb8a3:p8:186:b06df67c9a3e)",
+      "pdf_page": 8,
+      "printed_page": "8 of 16",
+      "summary": "minδ"
+    },
+    {
+      "section": "187",
+      "heading": "PDF p. 8: 4.3. A 2-Order Additive Measure Method (2ddbcc33fddfb8a3:p8:187:2075210a4cce)",
+      "pdf_page": 8,
+      "printed_page": "8 of 16",
+      "summary": "s.t.   "
+    },
+    {
+      "section": "188",
+      "heading": "PDF p. 8: 4.3. A 2-Order Additive Measure Method (2ddbcc33fddfb8a3:p8:188:7d5bb7c29af4)",
+      "pdf_page": 8,
+      "printed_page": "8 of 16",
+      "summary": "⏐⏐⏐ ωb"
+    },
+    {
+      "section": "189",
+      "heading": "PDF p. 8: 4.3. A 2-Order Additive Measure Method (2ddbcc33fddfb8a3:p8:189:2cf053d869ee)",
+      "pdf_page": 8,
+      "printed_page": "8 of 16",
+      "summary": "ωj"
+    },
+    {
+      "section": "190",
+      "heading": "PDF p. 8: 4.3. A 2-Order Additive Measure Method (2ddbcc33fddfb8a3:p8:190:a5f9bcf730e5)",
+      "pdf_page": 8,
+      "printed_page": "8 of 16",
+      "summary": "− rbj"
+    },
+    {
+      "section": "191",
+      "heading": "PDF p. 8: 4.3. A 2-Order Additive Measure Method (2ddbcc33fddfb8a3:p8:191:2f1dfa155660)",
+      "pdf_page": 8,
+      "printed_page": "8 of 16",
+      "summary": "⏐⏐⏐≤ δ⏐⏐⏐"
+    },
+    {
+      "section": "192",
+      "heading": "PDF p. 8: 4.3. A 2-Order Additive Measure Method (2ddbcc33fddfb8a3:p8:192:2cf053d869ee)",
+      "pdf_page": 8,
+      "printed_page": "8 of 16",
+      "summary": "ωj"
+    },
+    {
+      "section": "193",
+      "heading": "PDF p. 8: 4.3. A 2-Order Additive Measure Method (2ddbcc33fddfb8a3:p8:193:c9d869a1fd9c)",
+      "pdf_page": 8,
+      "printed_page": "8 of 16",
+      "summary": "ωw− rjw"
+    },
+    {
+      "section": "194",
+      "heading": "PDF p. 8: 4.3. A 2-Order Additive Measure Method (2ddbcc33fddfb8a3:p8:194:93733bc59e5a)",
+      "pdf_page": 8,
+      "printed_page": "8 of 16",
+      "summary": "⏐⏐⏐≤ δ"
+    },
+    {
+      "section": "195",
+      "heading": "PDF p. 8: 4.3. A 2-Order Additive Measure Method (2ddbcc33fddfb8a3:p8:195:1b16b1df538b)",
+      "pdf_page": 8,
+      "printed_page": "8 of 16",
+      "summary": "n"
+    },
+    {
+      "section": "196",
+      "heading": "PDF p. 8: 4.3. A 2-Order Additive Measure Method (2ddbcc33fddfb8a3:p8:196:be27c7179a61)",
+      "pdf_page": 8,
+      "printed_page": "8 of 16",
+      "summary": "∑"
+    },
+    {
+      "section": "197",
+      "heading": "PDF p. 8: 4.3. A 2-Order Additive Measure Method (2ddbcc33fddfb8a3:p8:197:b2783091a3e9)",
+      "pdf_page": 8,
+      "printed_page": "8 of 16",
+      "summary": "j=1"
+    },
+    {
+      "section": "198",
+      "heading": "PDF p. 8: 4.3. A 2-Order Additive Measure Method (2ddbcc33fddfb8a3:p8:198:5b5faa79be4b)",
+      "pdf_page": 8,
+      "printed_page": "8 of 16",
+      "summary": "ωj = 1, ωj≥ 0, f or all j"
+    },
+    {
+      "section": "199",
+      "heading": "PDF p. 8: 4.3. A 2-Order Additive Measure Method (2ddbcc33fddfb8a3:p8:199:cd8734e4d42e)",
+      "pdf_page": 8,
+      "printed_page": "8 of 16",
+      "summary": "(7)"
+    },
+    {
+      "section": "200",
+      "heading": "PDF p. 8: 4.3. A 2-Order Additive Measure Method (2ddbcc33fddfb8a3:p8:200:7313fe00df95)",
+      "pdf_page": 8,
+      "printed_page": "8 of 16",
+      "summary": "Under ideal conditions, the minimum value of the objective function δ should be 0."
+    },
+    {
+      "section": "201",
+      "heading": "PDF p. 8: 4.3. A 2-Order Additive Measure Method (2ddbcc33fddfb8a3:p8:201:055a0e1b3415)",
+      "pdf_page": 8,
+      "printed_page": "8 of 16",
+      "summary": "Generally, rbj = ωb/ωj and rjw = ωj/ωw cannot both be satisfied. Therefore, the logic un-"
+    },
+    {
+      "section": "202",
+      "heading": "PDF p. 8: 4.3. A 2-Order Additive Measure Method (2ddbcc33fddfb8a3:p8:202:a6dbcff399f5)",
+      "pdf_page": 8,
+      "printed_page": "8 of 16",
+      "summary": "derlying Model (7) is to search for optimal weights to minimizemax j"
+    },
+    {
+      "section": "203",
+      "heading": "PDF p. 8: 4.3. A 2-Order Additive Measure Method (2ddbcc33fddfb8a3:p8:203:df72fab0fd0a)",
+      "pdf_page": 8,
+      "printed_page": "8 of 16",
+      "summary": "{⏐⏐⏐ ωb"
+    },
+    {
+      "section": "204",
+      "heading": "PDF p. 8: 4.3. A 2-Order Additive Measure Method (2ddbcc33fddfb8a3:p8:204:2cf053d869ee)",
+      "pdf_page": 8,
+      "printed_page": "8 of 16",
+      "summary": "ωj"
+    },
+    {
+      "section": "205",
+      "heading": "PDF p. 8: 4.3. A 2-Order Additive Measure Method (2ddbcc33fddfb8a3:p8:205:20ccc176f9af)",
+      "pdf_page": 8,
+      "printed_page": "8 of 16",
+      "summary": "− rbj ⏐⏐⏐, ⏐⏐⏐"
+    },
+    {
+      "section": "206",
+      "heading": "PDF p. 8: 4.3. A 2-Order Additive Measure Method (2ddbcc33fddfb8a3:p8:206:2cf053d869ee)",
+      "pdf_page": 8,
+      "printed_page": "8 of 16",
+      "summary": "ωj"
+    },
+    {
+      "section": "207",
+      "heading": "PDF p. 8: 4.3. A 2-Order Additive Measure Method (2ddbcc33fddfb8a3:p8:207:c9d869a1fd9c)",
+      "pdf_page": 8,
+      "printed_page": "8 of 16",
+      "summary": "ωw− rjw"
+    },
+    {
+      "section": "208",
+      "heading": "PDF p. 8: 4.3. A 2-Order Additive Measure Method (2ddbcc33fddfb8a3:p8:208:5e317e6e8e3f)",
+      "pdf_page": 8,
+      "printed_page": "8 of 16",
+      "summary": "⏐⏐⏐"
+    },
+    {
+      "section": "209",
+      "heading": "PDF p. 8: 4.3. A 2-Order Additive Measure Method (2ddbcc33fddfb8a3:p8:209:d10b36aa74a5)",
+      "pdf_page": 8,
+      "printed_page": "8 of 16",
+      "summary": "}"
+    },
+    {
+      "section": "210",
+      "heading": "PDF p. 8: 4.3. A 2-Order Additive Measure Method (2ddbcc33fddfb8a3:p8:210:0ba5650a8073)",
+      "pdf_page": 8,
+      "printed_page": "8 of 16",
+      "summary": ". (2) Specify attribute interaction intensity. According to the above theoretical basis, the interaction Ijk between aj and ak should satisfy the following inequalities: ⏐⏐⏐Ijk"
+    },
+    {
+      "section": "211",
+      "heading": "PDF p. 8: 4.3. A 2-Order Additive Measure Method (2ddbcc33fddfb8a3:p8:211:8fc85bbcaa4b)",
+      "pdf_page": 8,
+      "printed_page": "8 of 16",
+      "summary": "⏐⏐⏐≤ 2ωj"
+    },
+    {
+      "section": "212",
+      "heading": "PDF p. 8: 4.3. A 2-Order Additive Measure Method (2ddbcc33fddfb8a3:p8:212:695cf758b0ee)",
+      "pdf_page": 8,
+      "printed_page": "8 of 16",
+      "summary": "n− 1, ⏐⏐⏐Ijk"
+    },
+    {
+      "section": "213",
+      "heading": "PDF p. 8: 4.3. A 2-Order Additive Measure Method (2ddbcc33fddfb8a3:p8:213:59cba7d0ad0d)",
+      "pdf_page": 8,
+      "printed_page": "8 of 16",
+      "summary": "⏐⏐⏐≤ 2ωk"
+    },
+    {
+      "section": "214",
+      "heading": "PDF p. 8: 4.3. A 2-Order Additive Measure Method (2ddbcc33fddfb8a3:p8:214:1cc23ad49712)",
+      "pdf_page": 8,
+      "printed_page": "8 of 16",
+      "summary": "n− 1 (8) The minimum value of the interaction is defined as"
+    },
+    {
+      "section": "215",
+      "heading": "PDF p. 8: 4.3. A 2-Order Additive Measure Method (2ddbcc33fddfb8a3:p8:215:96064b60e4ec)",
+      "pdf_page": 8,
+      "printed_page": "8 of 16",
+      "summary": "Xjk = min"
+    },
+    {
+      "section": "216",
+      "heading": "PDF p. 8: 4.3. A 2-Order Additive Measure Method (2ddbcc33fddfb8a3:p8:216:6207aa2b6b6d)",
+      "pdf_page": 8,
+      "printed_page": "8 of 16",
+      "summary": "( 2ωj"
+    },
+    {
+      "section": "217",
+      "heading": "PDF p. 8: 4.3. A 2-Order Additive Measure Method (2ddbcc33fddfb8a3:p8:217:c130fcd7c133)",
+      "pdf_page": 8,
+      "printed_page": "8 of 16",
+      "summary": "n− 1, 2ωk"
+    },
+    {
+      "section": "218",
+      "heading": "PDF p. 8: 4.3. A 2-Order Additive Measure Method (2ddbcc33fddfb8a3:p8:218:a1655dab3293)",
+      "pdf_page": 8,
+      "printed_page": "8 of 16",
+      "summary": "n− 1 ) (9) Therefore, the value of interaction Ijk belongs to the interval [−Xjk, Xjk]. Subsequently, the interval [−Xjk, Xjk] is further divided into t (t is an odd number) subintervals, repre- senting different interaction intensities between attributes, denoted as"
+    },
+    {
+      "section": "219",
+      "heading": "PDF p. 9: 4.3. A 2-Order Additive Measure Method (2ddbcc33fddfb8a3:p9:219:af43ee0c75d5)",
+      "pdf_page": 9,
+      "printed_page": "9 of 16",
+      "summary": "[−Xjk,− t− 2 t Xjk], [− t− 2 t Xjk,− t− 4 t Xjk],··· , [− 1 t Xjk, 1 t Xjk],··· , [ t− 4 t Xjk, t− 2 t Xjk], [ t− 2 t Xjk, Xjk] Interval [−1/t· Xjk, 1/t· Xjk] indicates that aj and ak have no interaction; that is, aj and ak are independent of each other. The interval [−Xjk,− t−2 t · Xjk], . . ., [− 3 t· Xjk,− 1 t· Xjk] indicates that interaction Ijk is negative or redundant, where the interaction intensity of the left term is greater than that of the right term. Interval [ 1 t· Xjk, 3 t· Xjk], . . ., [ t−2 t · Xjk, Xjk] indicates that interaction Ijk is positive or complementary, where the interaction intensity"
+    },
+    {
+      "section": "220",
+      "heading": "PDF p. 9: 4.3. A 2-Order Additive Measure Method (2ddbcc33fddfb8a3:p9:220:4ddd9193ac0d)",
+      "pdf_page": 9,
+      "printed_page": "9 of 16",
+      "summary": "of the left term is less than that of the right term. Let us consider t = 5 for convenience."
+    },
+    {
+      "section": "221",
+      "heading": "PDF p. 9: 4.3. A 2-Order Additive Measure Method (2ddbcc33fddfb8a3:p9:221:a5eab360cad7)",
+      "pdf_page": 9,
+      "printed_page": "9 of 16",
+      "summary": "Therefore, the interval [−Xjk, Xjk] can be represented as [−Xjk,− 3 5 Xjk], [− 3 5 Xjk,− 1 5 Xjk], [− 1 5 Xjk, 1 5 Xjk], [ 1 5 Xjk, 3 5 Xjk], [ 3 5 Xjk, Xjk] (3) Determine attribute interaction based on the maximum entropy principle. Applying the maximum entropy principle, the value of interaction Iij can be obtained by solving the following nonlinear programming problem. max n"
+    },
+    {
+      "section": "222",
+      "heading": "PDF p. 9: 4.3. A 2-Order Additive Measure Method (2ddbcc33fddfb8a3:p9:222:be27c7179a61)",
+      "pdf_page": 9,
+      "printed_page": "9 of 16",
+      "summary": "∑"
+    },
+    {
+      "section": "223",
+      "heading": "PDF p. 9: 4.3. A 2-Order Additive Measure Method (2ddbcc33fddfb8a3:p9:223:b2783091a3e9)",
+      "pdf_page": 9,
+      "printed_page": "9 of 16",
+      "summary": "j=1"
+    },
+    {
+      "section": "224",
+      "heading": "PDF p. 9: 4.3. A 2-Order Additive Measure Method (2ddbcc33fddfb8a3:p9:224:be27c7179a61)",
+      "pdf_page": 9,
+      "printed_page": "9 of 16",
+      "summary": "∑"
+    },
+    {
+      "section": "225",
+      "heading": "PDF p. 9: 4.3. A 2-Order Additive Measure Method (2ddbcc33fddfb8a3:p9:225:4a27f0f139ad)",
+      "pdf_page": 9,
+      "printed_page": "9 of 16",
+      "summary": "T⊂A\\aj (|X|−| A|−1)!|A|! |X|! h ( Ij− 1"
+    },
+    {
+      "section": "226",
+      "heading": "PDF p. 9: 4.3. A 2-Order Additive Measure Method (2ddbcc33fddfb8a3:p9:226:a4472a633c6c)",
+      "pdf_page": 9,
+      "printed_page": "9 of 16",
+      "summary": "2 ∑"
+    },
+    {
+      "section": "227",
+      "heading": "PDF p. 9: 4.3. A 2-Order Additive Measure Method (2ddbcc33fddfb8a3:p9:227:372f31071665)",
+      "pdf_page": 9,
+      "printed_page": "9 of 16",
+      "summary": "ak∈A\\{T∪{aj}}"
+    },
+    {
+      "section": "228",
+      "heading": "PDF p. 9: 4.3. A 2-Order Additive Measure Method (2ddbcc33fddfb8a3:p9:228:12230f89b4e2)",
+      "pdf_page": 9,
+      "printed_page": "9 of 16",
+      "summary": "Ijk + 1"
+    },
+    {
+      "section": "229",
+      "heading": "PDF p. 9: 4.3. A 2-Order Additive Measure Method (2ddbcc33fddfb8a3:p9:229:a4472a633c6c)",
+      "pdf_page": 9,
+      "printed_page": "9 of 16",
+      "summary": "2 ∑"
+    },
+    {
+      "section": "230",
+      "heading": "PDF p. 9: 4.3. A 2-Order Additive Measure Method (2ddbcc33fddfb8a3:p9:230:09441b9303a3)",
+      "pdf_page": 9,
+      "printed_page": "9 of 16",
+      "summary": "ak∈T"
+    },
+    {
+      "section": "231",
+      "heading": "PDF p. 9: 4.3. A 2-Order Additive Measure Method (2ddbcc33fddfb8a3:p9:231:71f497db4b4f)",
+      "pdf_page": 9,
+      "printed_page": "9 of 16",
+      "summary": "Ijk ) s.t."
+    },
+    {
+      "section": "232",
+      "heading": "PDF p. 9: 4.3. A 2-Order Additive Measure Method (2ddbcc33fddfb8a3:p9:232:021fb596db81)",
+      "pdf_page": 9,
+      "printed_page": "9 of 16",
+      "summary": "{"
+    },
+    {
+      "section": "233",
+      "heading": "PDF p. 9: 4.3. A 2-Order Additive Measure Method (2ddbcc33fddfb8a3:p9:233:7202ce9d6e5d)",
+      "pdf_page": 9,
+      "printed_page": "9 of 16",
+      "summary": "Ijk∈"
+    },
+    {
+      "section": "234",
+      "heading": "PDF p. 9: 4.3. A 2-Order Additive Measure Method (2ddbcc33fddfb8a3:p9:234:e8d6e5e897ea)",
+      "pdf_page": 9,
+      "printed_page": "9 of 16",
+      "summary": "[ −Xjk, Xjk ]"
+    },
+    {
+      "section": "235",
+      "heading": "PDF p. 9: 4.3. A 2-Order Additive Measure Method (2ddbcc33fddfb8a3:p9:235:81f21676f09a)",
+      "pdf_page": 9,
+      "printed_page": "9 of 16",
+      "summary": "j, k = 1, 2,··· , J, j⁄= k"
+    },
+    {
+      "section": "236",
+      "heading": "PDF p. 9: 4.3. A 2-Order Additive Measure Method (2ddbcc33fddfb8a3:p9:236:6c2d89f668f6)",
+      "pdf_page": 9,
+      "printed_page": "9 of 16",
+      "summary": "(10)"
+    },
+    {
+      "section": "237",
+      "heading": "PDF p. 9: 4.3. A 2-Order Additive Measure Method (2ddbcc33fddfb8a3:p9:237:5a0e4de58cdc)",
+      "pdf_page": 9,
+      "printed_page": "9 of 16",
+      "summary": "where h(x) ="
+    },
+    {
+      "section": "238",
+      "heading": "PDF p. 9: 4.3. A 2-Order Additive Measure Method (2ddbcc33fddfb8a3:p9:238:82637bf3623f)",
+      "pdf_page": 9,
+      "printed_page": "9 of 16",
+      "summary": "{ −x ln x, x > 0"
+    },
+    {
+      "section": "239",
+      "heading": "PDF p. 9: 4.3. A 2-Order Additive Measure Method (2ddbcc33fddfb8a3:p9:239:ecc0a34a0d3a)",
+      "pdf_page": 9,
+      "printed_page": "9 of 16",
+      "summary": "0, x = 0 , Ij = ωj, and symbol|·| represents the cardinality of"
+    },
+    {
+      "section": "240",
+      "heading": "PDF p. 9: 4.3. A 2-Order Additive Measure Method (2ddbcc33fddfb8a3:p9:240:e588dab8a858)",
+      "pdf_page": 9,
+      "printed_page": "9 of 16",
+      "summary": "a set. (4) Determine value of the Mobius representation. According to the corresponding relationship between the Mobius representation and Ijk [48], the value of Mobius can be calculated using Equation (11).   "
+    },
+    {
+      "section": "241",
+      "heading": "PDF p. 9: 4.3. A 2-Order Additive Measure Method (2ddbcc33fddfb8a3:p9:241:1616296e1d97)",
+      "pdf_page": 9,
+      "printed_page": "9 of 16",
+      "summary": "Mj = Ij− 1"
+    },
+    {
+      "section": "242",
+      "heading": "PDF p. 9: 4.3. A 2-Order Additive Measure Method (2ddbcc33fddfb8a3:p9:242:a4472a633c6c)",
+      "pdf_page": 9,
+      "printed_page": "9 of 16",
+      "summary": "2 ∑"
+    },
+    {
+      "section": "243",
+      "heading": "PDF p. 9: 4.3. A 2-Order Additive Measure Method (2ddbcc33fddfb8a3:p9:243:90a9fc0d0c74)",
+      "pdf_page": 9,
+      "printed_page": "9 of 16",
+      "summary": "{aj,ak}⊂A"
+    },
+    {
+      "section": "244",
+      "heading": "PDF p. 9: 4.3. A 2-Order Additive Measure Method (2ddbcc33fddfb8a3:p9:244:bb52f4ae8a68)",
+      "pdf_page": 9,
+      "printed_page": "9 of 16",
+      "summary": "Ijk"
+    },
+    {
+      "section": "245",
+      "heading": "PDF p. 9: 4.3. A 2-Order Additive Measure Method (2ddbcc33fddfb8a3:p9:245:b734d4da3893)",
+      "pdf_page": 9,
+      "printed_page": "9 of 16",
+      "summary": "Mjk = Ijk"
+    },
+    {
+      "section": "246",
+      "heading": "PDF p. 9: 4.3. A 2-Order Additive Measure Method (2ddbcc33fddfb8a3:p9:246:279b6807ae5a)",
+      "pdf_page": 9,
+      "printed_page": "9 of 16",
+      "summary": "(11) (5) Calculate the 2-order additive measure."
+    },
+    {
+      "section": "247",
+      "heading": "PDF p. 9: 4.3. A 2-Order Additive Measure Method (2ddbcc33fddfb8a3:p9:247:d73136de2b90)",
+      "pdf_page": 9,
+      "printed_page": "9 of 16",
+      "summary": "All values of the 2-order additive measure, υ(T), are computed using Equation (12)."
+    },
+    {
+      "section": "248",
+      "heading": "PDF p. 9: 4.3. A 2-Order Additive Measure Method (2ddbcc33fddfb8a3:p9:248:dc998cb32ea6)",
+      "pdf_page": 9,
+      "printed_page": "9 of 16",
+      "summary": "υ(T) = ∑"
+    },
+    {
+      "section": "249",
+      "heading": "PDF p. 9: 4.3. A 2-Order Additive Measure Method (2ddbcc33fddfb8a3:p9:249:f08824d13fee)",
+      "pdf_page": 9,
+      "printed_page": "9 of 16",
+      "summary": "C⊂T MC,∀T⊂ A (12)"
+    },
+    {
+      "section": "250",
+      "heading": "PDF p. 9: 4.4. Global Similarity (2ddbcc33fddfb8a3:p9:250:6dc04cbedc3e)",
+      "pdf_page": 9,
+      "printed_page": "9 of 16",
+      "summary": "4.4. Global Similarity The global similarity between cases is the weighted sum of similarity obtained by integrating the local similarity of different attributes calculated using ACI, as shown in Equation (13)."
+    },
+    {
+      "section": "251",
+      "heading": "PDF p. 9: 4.4. Global Similarity (2ddbcc33fddfb8a3:p9:251:f40c4979b697)",
+      "pdf_page": 9,
+      "printed_page": "9 of 16",
+      "summary": "Sim(nc,ci) = logλ("
+    },
+    {
+      "section": "252",
+      "heading": "PDF p. 9: 4.4. Global Similarity (2ddbcc33fddfb8a3:p9:252:6da43b944e49)",
+      "pdf_page": 9,
+      "printed_page": "9 of 16",
+      "summary": "J"
+    },
+    {
+      "section": "253",
+      "heading": "PDF p. 9: 4.4. Global Similarity (2ddbcc33fddfb8a3:p9:253:be27c7179a61)",
+      "pdf_page": 9,
+      "printed_page": "9 of 16",
+      "summary": "∑"
+    },
+    {
+      "section": "254",
+      "heading": "PDF p. 9: 4.4. Global Similarity (2ddbcc33fddfb8a3:p9:254:b2783091a3e9)",
+      "pdf_page": 9,
+      "printed_page": "9 of 16",
+      "summary": "j=1"
+    },
+    {
+      "section": "255",
+      "heading": "PDF p. 9: 4.4. Global Similarity (2ddbcc33fddfb8a3:p9:255:df985d4bec20)",
+      "pdf_page": 9,
+      "printed_page": "9 of 16",
+      "summary": "[μ(Aj)− μ(Aj+1)]λsimρ(j) ) (13)"
+    },
+    {
+      "section": "256",
+      "heading": "PDF p. 9: 4.4. Global Similarity (2ddbcc33fddfb8a3:p9:256:96f7876b4c54)",
+      "pdf_page": 9,
+      "printed_page": "9 of 16",
+      "summary": "where simρ(j) = simh(hnc"
+    },
+    {
+      "section": "257",
+      "heading": "PDF p. 9: 4.4. Global Similarity (2ddbcc33fddfb8a3:p9:257:3d066cfc314b)",
+      "pdf_page": 9,
+      "printed_page": "9 of 16",
+      "summary": "j ,h ci j ). simh(hnc j ,h ni j ) indicates the local similarity considering the"
+    },
+    {
+      "section": "258",
+      "heading": "PDF p. 9: 4.4. Global Similarity (2ddbcc33fddfb8a3:p9:258:148bc67a0bda)",
+      "pdf_page": 9,
+      "printed_page": "9 of 16",
+      "summary": "three types of similarity calculations with h ∈ {a, b, c}, as explained in Section 4.2."
+    },
+    {
+      "section": "259",
+      "heading": "PDF p. 9: 4.4. Global Similarity (2ddbcc33fddfb8a3:p9:259:e48dc8f567e6)",
+      "pdf_page": 9,
+      "printed_page": "9 of 16",
+      "summary": "Aj ="
+    },
+    {
+      "section": "260",
+      "heading": "PDF p. 9: 4.4. Global Similarity (2ddbcc33fddfb8a3:p9:260:021fb596db81)",
+      "pdf_page": 9,
+      "printed_page": "9 of 16",
+      "summary": "{"
+    },
+    {
+      "section": "261",
+      "heading": "PDF p. 9: 4.4. Global Similarity (2ddbcc33fddfb8a3:p9:261:614812cd13bd)",
+      "pdf_page": 9,
+      "printed_page": "9 of 16",
+      "summary": "simρ(j), . . . ,simρ(J)"
+    },
+    {
+      "section": "262",
+      "heading": "PDF p. 9: 4.4. Global Similarity (2ddbcc33fddfb8a3:p9:262:d10b36aa74a5)",
+      "pdf_page": 9,
+      "printed_page": "9 of 16",
+      "summary": "}"
+    },
+    {
+      "section": "263",
+      "heading": "PDF p. 9: 4.4. Global Similarity (2ddbcc33fddfb8a3:p9:263:548acbe9ffb5)",
+      "pdf_page": 9,
+      "printed_page": "9 of 16",
+      "summary": ", where ρ(j) is a permutation ofJ that satisfiessimρ(1)≤ simρ(2)≤"
+    },
+    {
+      "section": "264",
+      "heading": "PDF p. 9: 4.4. Global Similarity (2ddbcc33fddfb8a3:p9:264:cb49a8bb5c7d)",
+      "pdf_page": 9,
+      "printed_page": "9 of 16",
+      "summary": "···≤ simρ(J). Note that Aj+1 = ∅. Recall that in ACI, μ describes the importance of indi-"
+    },
+    {
+      "section": "265",
+      "heading": "PDF p. 9: 4.4. Global Similarity (2ddbcc33fddfb8a3:p9:265:1aa7d7d68b67)",
+      "pdf_page": 9,
+      "printed_page": "9 of 16",
+      "summary": "vidual attributes and their interactions, and λ represents the attitudes of thedecision maker."
+    },
+    {
+      "section": "266",
+      "heading": "PDF p. 10: 4.4. Global Similarity (2ddbcc33fddfb8a3:p10:266:3eb8f3cf1a87)",
+      "pdf_page": 10,
+      "printed_page": "10 of 16",
+      "summary": "In the study of Chen et al. (2022) [28], a prototype CBR system for fault diagnosis of aeroengines has been established. However, the system does not consider the weight of attributes, interaction between attributes, and the attitude of decision makers in determin- ing the similarity measure. To address the above defects, this study introduces the 2-order additive measure, an approximation of the nonadditive measure, and ACI to improve the case retrieval method. In particular, the preliminaries presented in Section 3 constitute the theoretical basis of nonadditive measures. The CBR system enhanced with the improved retrieval method can diagnose aeroengine faults more efficiently."
+    },
+    {
+      "section": "267",
+      "heading": "PDF p. 10: 5. Experimental Study and Discussion (2ddbcc33fddfb8a3:p10:267:552c61c354de)",
+      "pdf_page": 10,
+      "printed_page": "10 of 16",
+      "summary": "5. Experimental Study and Discussion This section illustrates the proposed retrieval method using an experimental study. In the experiment, there are four cases of aeroengine fault diagnosis in the case base, as listed"
+    },
+    {
+      "section": "268",
+      "heading": "PDF p. 10: 5. Experimental Study and Discussion (2ddbcc33fddfb8a3:p10:268:4107e9798d82)",
+      "pdf_page": 10,
+      "printed_page": "10 of 16",
+      "summary": "in Table 2. The case base is stored in ACCESS software, in which each case is represented"
+    },
+    {
+      "section": "269",
+      "heading": "PDF p. 10: 5. Experimental Study and Discussion (2ddbcc33fddfb8a3:p10:269:ef2e0a6a2b57)",
+      "pdf_page": 10,
+      "printed_page": "10 of 16",
+      "summary": "by five attributes: the aeroengine model, aeroengine category, aeroengine operation state, other anomalies, and aeroengine fault part and fault mode, denoted by a1, a2, a3, a4, and a5, respectively. Here, a1, a2, a3, a4 are categorical attributes, while a5 is a semantic attribute. Note that in this experiment, we do not cover numerical attributes that are relatively simple"
+    },
+    {
+      "section": "270",
+      "heading": "PDF p. 10: 5. Experimental Study and Discussion (2ddbcc33fddfb8a3:p10:270:7a987f887d11)",
+      "pdf_page": 10,
+      "printed_page": "10 of 16",
+      "summary": "and easy to handle. New case information is presented in Table 3. In CBR, the existing"
+    },
+    {
+      "section": "271",
+      "heading": "PDF p. 10: 5. Experimental Study and Discussion (2ddbcc33fddfb8a3:p10:271:ac94114cd82f)",
+      "pdf_page": 10,
+      "printed_page": "10 of 16",
+      "summary": "cases in the case base must be sorted; therefore, the most similar case is selected to solve the new case."
+    },
+    {
+      "section": "272",
+      "heading": "PDF p. 10: 5. Experimental Study and Discussion (2ddbcc33fddfb8a3:p10:272:07f78e71d32b)",
+      "pdf_page": 10,
+      "printed_page": "10 of 16",
+      "summary": "Table 2. Four cases in the case base."
+    },
+    {
+      "section": "273",
+      "heading": "PDF p. 10: 5. Experimental Study and Discussion (2ddbcc33fddfb8a3:p10:273:447f87dfe3b7)",
+      "pdf_page": 10,
+      "printed_page": "10 of 16",
+      "summary": "Case Aeroengine Model (a1) Aeroengine Category (a2) Aeroengine Operation State (a3) Other Anomalies (a4) Aeroengine Fault Part and Fault Mode (a5) c1 XP-6 Military Intermediate Engine explosion Compressor Disc-Fracture c2 XP-6 Military Intermediate Engine explosion Turbine Shaft-Crack c3 XP-6 Military Maximum \\ Turbine Shaft-Fracture c4 XP-8 Military Engine idling Abnormal engine sound Turbine Blade Groove-Fracture"
+    },
+    {
+      "section": "274",
+      "heading": "PDF p. 10: 5. Experimental Study and Discussion (2ddbcc33fddfb8a3:p10:274:e2ea76927331)",
+      "pdf_page": 10,
+      "printed_page": "10 of 16",
+      "summary": "Table 3. A new case for case retrieval."
+    },
+    {
+      "section": "275",
+      "heading": "PDF p. 10: 5. Experimental Study and Discussion (2ddbcc33fddfb8a3:p10:275:39808de09c2e)",
+      "pdf_page": 10,
+      "printed_page": "10 of 16",
+      "summary": "Case a1 a2 a3 a4 a5 nc XP-6 Military Maximum Engine explosion Turbine Shaft-Fracture"
+    },
+    {
+      "section": "276",
+      "heading": "PDF p. 10: 5.1. Nonadditive Measure Calculation (2ddbcc33fddfb8a3:p10:276:9e5209368fae)",
+      "pdf_page": 10,
+      "printed_page": "10 of 16",
+      "summary": "5.1. Nonadditive Measure Calculation"
+    },
+    {
+      "section": "277",
+      "heading": "PDF p. 10: 5.1. Nonadditive Measure Calculation (2ddbcc33fddfb8a3:p10:277:799155de67c1)",
+      "pdf_page": 10,
+      "printed_page": "10 of 16",
+      "summary": "First, BWM is used to calculate the initial attribute weights. Attribute set A = {a1, a2,"
+    },
+    {
+      "section": "278",
+      "heading": "PDF p. 10: 5.1. Nonadditive Measure Calculation (2ddbcc33fddfb8a3:p10:278:dd0cc10d9d7b)",
+      "pdf_page": 10,
+      "printed_page": "10 of 16",
+      "summary": "a3, a4, a5}. According to the decision maker, a5 is the best attribute (ab) and a2 is the worst"
+    },
+    {
+      "section": "279",
+      "heading": "PDF p. 10: 5.1. Nonadditive Measure Calculation (2ddbcc33fddfb8a3:p10:279:b1e565089247)",
+      "pdf_page": 10,
+      "printed_page": "10 of 16",
+      "summary": "attribute (aw). The importance ratios of ab to the other attributes are listed in Table 4, and"
+    },
+    {
+      "section": "280",
+      "heading": "PDF p. 10: 5.1. Nonadditive Measure Calculation (2ddbcc33fddfb8a3:p10:280:bc328b0c166b)",
+      "pdf_page": 10,
+      "printed_page": "10 of 16",
+      "summary": "the importance ratios of other attributes to aw are listed in Table 5."
+    },
+    {
+      "section": "281",
+      "heading": "PDF p. 10: 5.1. Nonadditive Measure Calculation (2ddbcc33fddfb8a3:p10:281:74de9ef76e61)",
+      "pdf_page": 10,
+      "printed_page": "10 of 16",
+      "summary": "Table 4. Importance ratios of ab to other attributes."
+    },
+    {
+      "section": "282",
+      "heading": "PDF p. 10: 5.1. Nonadditive Measure Calculation (2ddbcc33fddfb8a3:p10:282:ca21ea1ea044)",
+      "pdf_page": 10,
+      "printed_page": "10 of 16",
+      "summary": "a1 a2 a3 a4"
+    },
+    {
+      "section": "283",
+      "heading": "PDF p. 10: 5.1. Nonadditive Measure Calculation (2ddbcc33fddfb8a3:p10:283:5277ca8bb79b)",
+      "pdf_page": 10,
+      "printed_page": "10 of 16",
+      "summary": "a5 7 8 3 1"
+    },
+    {
+      "section": "284",
+      "heading": "PDF p. 10: 5.1. Nonadditive Measure Calculation (2ddbcc33fddfb8a3:p10:284:7729d830ad7c)",
+      "pdf_page": 10,
+      "printed_page": "10 of 16",
+      "summary": "Table 5. Importance ratios of other attributes to aw."
+    },
+    {
+      "section": "285",
+      "heading": "PDF p. 10: 5.1. Nonadditive Measure Calculation (2ddbcc33fddfb8a3:p10:285:7d823c27cec3)",
+      "pdf_page": 10,
+      "printed_page": "10 of 16",
+      "summary": "a1 a3 a4 a2 2 4 7"
+    },
+    {
+      "section": "286",
+      "heading": "PDF p. 11: 5.1. Nonadditive Measure Calculation (2ddbcc33fddfb8a3:p11:286:af8981083ce8)",
+      "pdf_page": 11,
+      "printed_page": "11 of 16",
+      "summary": "The optimal attribute weights can then be obtained by solving the following optimiza- tion problem:"
+    },
+    {
+      "section": "287",
+      "heading": "PDF p. 11: 5.1. Nonadditive Measure Calculation (2ddbcc33fddfb8a3:p11:287:b06df67c9a3e)",
+      "pdf_page": 11,
+      "printed_page": "11 of 16",
+      "summary": "minδ"
+    },
+    {
+      "section": "288",
+      "heading": "PDF p. 11: 5.1. Nonadditive Measure Calculation (2ddbcc33fddfb8a3:p11:288:2075210a4cce)",
+      "pdf_page": 11,
+      "printed_page": "11 of 16",
+      "summary": "s.t.   "
+    },
+    {
+      "section": "289",
+      "heading": "PDF p. 11: 5.1. Nonadditive Measure Calculation (2ddbcc33fddfb8a3:p11:289:0b315fb9aab0)",
+      "pdf_page": 11,
+      "printed_page": "11 of 16",
+      "summary": "⏐⏐⏐ ω5"
+    },
+    {
+      "section": "290",
+      "heading": "PDF p. 11: 5.1. Nonadditive Measure Calculation (2ddbcc33fddfb8a3:p11:290:3eaf3bc07d2a)",
+      "pdf_page": 11,
+      "printed_page": "11 of 16",
+      "summary": "ω1"
+    },
+    {
+      "section": "291",
+      "heading": "PDF p. 11: 5.1. Nonadditive Measure Calculation (2ddbcc33fddfb8a3:p11:291:6b56a86791de)",
+      "pdf_page": 11,
+      "printed_page": "11 of 16",
+      "summary": "− 7"
+    },
+    {
+      "section": "292",
+      "heading": "PDF p. 11: 5.1. Nonadditive Measure Calculation (2ddbcc33fddfb8a3:p11:292:87464fd40145)",
+      "pdf_page": 11,
+      "printed_page": "11 of 16",
+      "summary": "⏐⏐⏐≤ δ,"
+    },
+    {
+      "section": "293",
+      "heading": "PDF p. 11: 5.1. Nonadditive Measure Calculation (2ddbcc33fddfb8a3:p11:293:0b315fb9aab0)",
+      "pdf_page": 11,
+      "printed_page": "11 of 16",
+      "summary": "⏐⏐⏐ ω5"
+    },
+    {
+      "section": "294",
+      "heading": "PDF p. 11: 5.1. Nonadditive Measure Calculation (2ddbcc33fddfb8a3:p11:294:c2a87eaea4ca)",
+      "pdf_page": 11,
+      "printed_page": "11 of 16",
+      "summary": "ω2"
+    },
+    {
+      "section": "295",
+      "heading": "PDF p. 11: 5.1. Nonadditive Measure Calculation (2ddbcc33fddfb8a3:p11:295:b86e787bd524)",
+      "pdf_page": 11,
+      "printed_page": "11 of 16",
+      "summary": "− 8"
+    },
+    {
+      "section": "296",
+      "heading": "PDF p. 11: 5.1. Nonadditive Measure Calculation (2ddbcc33fddfb8a3:p11:296:87464fd40145)",
+      "pdf_page": 11,
+      "printed_page": "11 of 16",
+      "summary": "⏐⏐⏐≤ δ,"
+    },
+    {
+      "section": "297",
+      "heading": "PDF p. 11: 5.1. Nonadditive Measure Calculation (2ddbcc33fddfb8a3:p11:297:0b315fb9aab0)",
+      "pdf_page": 11,
+      "printed_page": "11 of 16",
+      "summary": "⏐⏐⏐ ω5"
+    },
+    {
+      "section": "298",
+      "heading": "PDF p. 11: 5.1. Nonadditive Measure Calculation (2ddbcc33fddfb8a3:p11:298:1fdf096ec7ba)",
+      "pdf_page": 11,
+      "printed_page": "11 of 16",
+      "summary": "ω3"
+    },
+    {
+      "section": "299",
+      "heading": "PDF p. 11: 5.1. Nonadditive Measure Calculation (2ddbcc33fddfb8a3:p11:299:b7c513cf5523)",
+      "pdf_page": 11,
+      "printed_page": "11 of 16",
+      "summary": "− 3"
+    },
+    {
+      "section": "300",
+      "heading": "PDF p. 11: 5.1. Nonadditive Measure Calculation (2ddbcc33fddfb8a3:p11:300:87464fd40145)",
+      "pdf_page": 11,
+      "printed_page": "11 of 16",
+      "summary": "⏐⏐⏐≤ δ,"
+    },
+    {
+      "section": "301",
+      "heading": "PDF p. 11: 5.1. Nonadditive Measure Calculation (2ddbcc33fddfb8a3:p11:301:0b315fb9aab0)",
+      "pdf_page": 11,
+      "printed_page": "11 of 16",
+      "summary": "⏐⏐⏐ ω5"
+    },
+    {
+      "section": "302",
+      "heading": "PDF p. 11: 5.1. Nonadditive Measure Calculation (2ddbcc33fddfb8a3:p11:302:143a24a56f47)",
+      "pdf_page": 11,
+      "printed_page": "11 of 16",
+      "summary": "ω4"
+    },
+    {
+      "section": "303",
+      "heading": "PDF p. 11: 5.1. Nonadditive Measure Calculation (2ddbcc33fddfb8a3:p11:303:8626423676bf)",
+      "pdf_page": 11,
+      "printed_page": "11 of 16",
+      "summary": "− 1"
+    },
+    {
+      "section": "304",
+      "heading": "PDF p. 11: 5.1. Nonadditive Measure Calculation (2ddbcc33fddfb8a3:p11:304:6d76cdadc206)",
+      "pdf_page": 11,
+      "printed_page": "11 of 16",
+      "summary": "⏐⏐⏐≤ δ,⏐⏐⏐ ω1"
+    },
+    {
+      "section": "305",
+      "heading": "PDF p. 11: 5.1. Nonadditive Measure Calculation (2ddbcc33fddfb8a3:p11:305:c2a87eaea4ca)",
+      "pdf_page": 11,
+      "printed_page": "11 of 16",
+      "summary": "ω2"
+    },
+    {
+      "section": "306",
+      "heading": "PDF p. 11: 5.1. Nonadditive Measure Calculation (2ddbcc33fddfb8a3:p11:306:453295ab7c4b)",
+      "pdf_page": 11,
+      "printed_page": "11 of 16",
+      "summary": "− 2"
+    },
+    {
+      "section": "307",
+      "heading": "PDF p. 11: 5.1. Nonadditive Measure Calculation (2ddbcc33fddfb8a3:p11:307:87464fd40145)",
+      "pdf_page": 11,
+      "printed_page": "11 of 16",
+      "summary": "⏐⏐⏐≤ δ,"
+    },
+    {
+      "section": "308",
+      "heading": "PDF p. 11: 5.1. Nonadditive Measure Calculation (2ddbcc33fddfb8a3:p11:308:c8593c95c18d)",
+      "pdf_page": 11,
+      "printed_page": "11 of 16",
+      "summary": "⏐⏐⏐ ω3"
+    },
+    {
+      "section": "309",
+      "heading": "PDF p. 11: 5.1. Nonadditive Measure Calculation (2ddbcc33fddfb8a3:p11:309:c2a87eaea4ca)",
+      "pdf_page": 11,
+      "printed_page": "11 of 16",
+      "summary": "ω2"
+    },
+    {
+      "section": "310",
+      "heading": "PDF p. 11: 5.1. Nonadditive Measure Calculation (2ddbcc33fddfb8a3:p11:310:4f2ad448b5d4)",
+      "pdf_page": 11,
+      "printed_page": "11 of 16",
+      "summary": "− 4"
+    },
+    {
+      "section": "311",
+      "heading": "PDF p. 11: 5.1. Nonadditive Measure Calculation (2ddbcc33fddfb8a3:p11:311:87464fd40145)",
+      "pdf_page": 11,
+      "printed_page": "11 of 16",
+      "summary": "⏐⏐⏐≤ δ,"
+    },
+    {
+      "section": "312",
+      "heading": "PDF p. 11: 5.1. Nonadditive Measure Calculation (2ddbcc33fddfb8a3:p11:312:a32413bb4e39)",
+      "pdf_page": 11,
+      "printed_page": "11 of 16",
+      "summary": "⏐⏐⏐ ω4"
+    },
+    {
+      "section": "313",
+      "heading": "PDF p. 11: 5.1. Nonadditive Measure Calculation (2ddbcc33fddfb8a3:p11:313:c2a87eaea4ca)",
+      "pdf_page": 11,
+      "printed_page": "11 of 16",
+      "summary": "ω2"
+    },
+    {
+      "section": "314",
+      "heading": "PDF p. 11: 5.1. Nonadditive Measure Calculation (2ddbcc33fddfb8a3:p11:314:6b56a86791de)",
+      "pdf_page": 11,
+      "printed_page": "11 of 16",
+      "summary": "− 7"
+    },
+    {
+      "section": "315",
+      "heading": "PDF p. 11: 5.1. Nonadditive Measure Calculation (2ddbcc33fddfb8a3:p11:315:87464fd40145)",
+      "pdf_page": 11,
+      "printed_page": "11 of 16",
+      "summary": "⏐⏐⏐≤ δ,"
+    },
+    {
+      "section": "316",
+      "heading": "PDF p. 11: 5.1. Nonadditive Measure Calculation (2ddbcc33fddfb8a3:p11:316:ef2d127de37b)",
+      "pdf_page": 11,
+      "printed_page": "11 of 16",
+      "summary": "5"
+    },
+    {
+      "section": "317",
+      "heading": "PDF p. 11: 5.1. Nonadditive Measure Calculation (2ddbcc33fddfb8a3:p11:317:be27c7179a61)",
+      "pdf_page": 11,
+      "printed_page": "11 of 16",
+      "summary": "∑"
+    },
+    {
+      "section": "318",
+      "heading": "PDF p. 11: 5.1. Nonadditive Measure Calculation (2ddbcc33fddfb8a3:p11:318:b2783091a3e9)",
+      "pdf_page": 11,
+      "printed_page": "11 of 16",
+      "summary": "j=1"
+    },
+    {
+      "section": "319",
+      "heading": "PDF p. 11: 5.1. Nonadditive Measure Calculation (2ddbcc33fddfb8a3:p11:319:5bb5f5bdb240)",
+      "pdf_page": 11,
+      "printed_page": "11 of 16",
+      "summary": "ωj = 1, ωj≥ 0"
+    },
+    {
+      "section": "320",
+      "heading": "PDF p. 11: 5.1. Nonadditive Measure Calculation (2ddbcc33fddfb8a3:p11:320:054f8f8c4260)",
+      "pdf_page": 11,
+      "printed_page": "11 of 16",
+      "summary": "(14) By using MATLAB programming (Version No. R2019b, License No. 40865358, Math-"
+    },
+    {
+      "section": "321",
+      "heading": "PDF p. 11: 5.1. Nonadditive Measure Calculation (2ddbcc33fddfb8a3:p11:321:de94d09a8e2f)",
+      "pdf_page": 11,
+      "printed_page": "11 of 16",
+      "summary": "Works, Beijing, China), we have ω1 = 0.0632, ω2 = 0.0465, ω3 = 0.1631, ω4 = 0.3255,"
+    },
+    {
+      "section": "322",
+      "heading": "PDF p. 11: 5.1. Nonadditive Measure Calculation (2ddbcc33fddfb8a3:p11:322:3a1bd069d37f)",
+      "pdf_page": 11,
+      "printed_page": "11 of 16",
+      "summary": "ω5 = 0.4018, and the minimum deviation δ = 0.6411. The decision maker’s attitude in"
+    },
+    {
+      "section": "323",
+      "heading": "PDF p. 11: 5.1. Nonadditive Measure Calculation (2ddbcc33fddfb8a3:p11:323:31e176fd2e75)",
+      "pdf_page": 11,
+      "printed_page": "11 of 16",
+      "summary": "Tables 4 and 5reveal that the weight relation of the five attributes isω5 > ω4 > ω3 > ω1 > ω2."
+    },
+    {
+      "section": "324",
+      "heading": "PDF p. 11: 5.1. Nonadditive Measure Calculation (2ddbcc33fddfb8a3:p11:324:1cff0deadf88)",
+      "pdf_page": 11,
+      "printed_page": "11 of 16",
+      "summary": "The calculation result is consistent with the decision maker’s attitude. After obtaining the initial attribute weights, the interactions between attributes must"
+    },
+    {
+      "section": "325",
+      "heading": "PDF p. 11: 5.1. Nonadditive Measure Calculation (2ddbcc33fddfb8a3:p11:325:f092ed28fc28)",
+      "pdf_page": 11,
+      "printed_page": "11 of 16",
+      "summary": "be considered. According to Equation (9), we can getX12 = min (2I1/4, 2I2/4) = min (0.0316,"
+    },
+    {
+      "section": "326",
+      "heading": "PDF p. 11: 5.1. Nonadditive Measure Calculation (2ddbcc33fddfb8a3:p11:326:43a4fabcf9e3)",
+      "pdf_page": 11,
+      "printed_page": "11 of 16",
+      "summary": "0.0233) = 0.0233. Here, In refers to ωn. In this experiment study, the attribute number n = 5."
+    },
+    {
+      "section": "327",
+      "heading": "PDF p. 11: 5.1. Nonadditive Measure Calculation (2ddbcc33fddfb8a3:p11:327:c0cc91ffb88f)",
+      "pdf_page": 11,
+      "printed_page": "11 of 16",
+      "summary": "Similarly, all values for Xjk are calculated and the results are listed in Table 6."
+    },
+    {
+      "section": "328",
+      "heading": "PDF p. 11: 5.1. Nonadditive Measure Calculation (2ddbcc33fddfb8a3:p11:328:bce166a0595c)",
+      "pdf_page": 11,
+      "printed_page": "11 of 16",
+      "summary": "Table 6. Values for Xjk."
+    },
+    {
+      "section": "329",
+      "heading": "PDF p. 11: 5.1. Nonadditive Measure Calculation (2ddbcc33fddfb8a3:p11:329:663cf9fefe3c)",
+      "pdf_page": 11,
+      "printed_page": "11 of 16",
+      "summary": "Xjk Value Xjk Value X12 0.0233 X24 0.0233 X13 0.0316 X25 0.0233 X14 0.0316 X34 0.0816 X15 0.0316 X35 0.0816 X23 0.0233 X45 0.1628 Second, the interaction interval is divided into subintervals to specify the intensity"
+    },
+    {
+      "section": "330",
+      "heading": "PDF p. 11: 5.1. Nonadditive Measure Calculation (2ddbcc33fddfb8a3:p11:330:c456d0f11b4f)",
+      "pdf_page": 11,
+      "printed_page": "11 of 16",
+      "summary": "of the attribute interaction. In the experiment, t = 5. Therefore, the interval [−Xjk, Xjk] is"
+    },
+    {
+      "section": "331",
+      "heading": "PDF p. 11: 5.1. Nonadditive Measure Calculation (2ddbcc33fddfb8a3:p11:331:0bb02ad5013d)",
+      "pdf_page": 11,
+      "printed_page": "11 of 16",
+      "summary": "divided into five sub-intervals: [−Xjk,− 3 5 Xjk], [− 3 5 Xjk,− 1 5 Xjk], [− 1 5 Xjk, 1 5 Xjk], [ 1 5 Xjk, 3 5 Xjk], [ 3 5 Xjk, Xjk] Here, we use K1 to K5 to denote the five subintervals. The decision maker then determines the interaction between any two attributes as a negative/independent/positive relationship. According to the decision maker, the interaction between a1 and a2 is quite negative, thus, the interaction interval between a1 and a2 belongs to K1. Similarly, a1 and a3, a2 and a3 belong to K2; a2 and a4, a2 and a5 belong to K3; a1 and a4, a1 and a5, a3 and"
+    },
+    {
+      "section": "332",
+      "heading": "PDF p. 11: 5.1. Nonadditive Measure Calculation (2ddbcc33fddfb8a3:p11:332:671c2ce0c618)",
+      "pdf_page": 11,
+      "printed_page": "11 of 16",
+      "summary": "a4, a3 and a5 belong to K4; a4 and a5 belongs to K5. Therefore, I12∈ [−X12,− 3"
+    },
+    {
+      "section": "333",
+      "heading": "PDF p. 11: 5.1. Nonadditive Measure Calculation (2ddbcc33fddfb8a3:p11:333:d7069eed0d85)",
+      "pdf_page": 11,
+      "printed_page": "11 of 16",
+      "summary": "5 X12] can"
+    },
+    {
+      "section": "334",
+      "heading": "PDF p. 11: 5.1. Nonadditive Measure Calculation (2ddbcc33fddfb8a3:p11:334:6f542830cd2d)",
+      "pdf_page": 11,
+      "printed_page": "11 of 16",
+      "summary": "be obtained, that is, I12∈ [−0.0233,−0.0140]. Similarly, we can obtain all the interaction"
+    },
+    {
+      "section": "335",
+      "heading": "PDF p. 11: 5.1. Nonadditive Measure Calculation (2ddbcc33fddfb8a3:p11:335:fb3093e31b31)",
+      "pdf_page": 11,
+      "printed_page": "11 of 16",
+      "summary": "intervals for the possible attribute pairs, as listed in Table 7."
+    },
+    {
+      "section": "336",
+      "heading": "PDF p. 11: 5.1. Nonadditive Measure Calculation (2ddbcc33fddfb8a3:p11:336:fa8f527d35ad)",
+      "pdf_page": 11,
+      "printed_page": "11 of 16",
+      "summary": "Table 7. Interaction intervals."
+    },
+    {
+      "section": "337",
+      "heading": "PDF p. 11: 5.1. Nonadditive Measure Calculation (2ddbcc33fddfb8a3:p11:337:22944cc8cb12)",
+      "pdf_page": 11,
+      "printed_page": "11 of 16",
+      "summary": "Ijk Interaction Interval Ijk Interaction Interval"
+    },
+    {
+      "section": "338",
+      "heading": "PDF p. 11: 5.1. Nonadditive Measure Calculation (2ddbcc33fddfb8a3:p11:338:7c52de4f5e64)",
+      "pdf_page": 11,
+      "printed_page": "11 of 16",
+      "summary": "I12 [−0.0233,−0.0140] I24 [−0.0047, 0.0047]"
+    },
+    {
+      "section": "339",
+      "heading": "PDF p. 11: 5.1. Nonadditive Measure Calculation (2ddbcc33fddfb8a3:p11:339:3d36b321215e)",
+      "pdf_page": 11,
+      "printed_page": "11 of 16",
+      "summary": "I13 [−0.0190,−0.0063] I25 [−0.0047, 0.0047]"
+    },
+    {
+      "section": "340",
+      "heading": "PDF p. 11: 5.1. Nonadditive Measure Calculation (2ddbcc33fddfb8a3:p11:340:51c0bcda17fc)",
+      "pdf_page": 11,
+      "printed_page": "11 of 16",
+      "summary": "I14 [0.0063, 0.0190] I34 [0.0163, 0.0490]"
+    },
+    {
+      "section": "341",
+      "heading": "PDF p. 11: 5.1. Nonadditive Measure Calculation (2ddbcc33fddfb8a3:p11:341:f1020bd5f2e6)",
+      "pdf_page": 11,
+      "printed_page": "11 of 16",
+      "summary": "I15 [0.0063, 0.0190] I35 [0.0163, 0.0490]"
+    },
+    {
+      "section": "342",
+      "heading": "PDF p. 11: 5.1. Nonadditive Measure Calculation (2ddbcc33fddfb8a3:p11:342:163290d44cde)",
+      "pdf_page": 11,
+      "printed_page": "11 of 16",
+      "summary": "I23 [−0.0140,−0.0047] I45 [0.0977, 0.1628]"
+    },
+    {
+      "section": "343",
+      "heading": "PDF p. 12: 5.1. Nonadditive Measure Calculation (2ddbcc33fddfb8a3:p12:343:ab90a2717252)",
+      "pdf_page": 12,
+      "printed_page": "12 of 16",
+      "summary": "Third, based on Model (10), the value of the interaction Ijk can be calculated by solving the following nonlinear programming: max 5"
+    },
+    {
+      "section": "344",
+      "heading": "PDF p. 12: 5.1. Nonadditive Measure Calculation (2ddbcc33fddfb8a3:p12:344:be27c7179a61)",
+      "pdf_page": 12,
+      "printed_page": "12 of 16",
+      "summary": "∑"
+    },
+    {
+      "section": "345",
+      "heading": "PDF p. 12: 5.1. Nonadditive Measure Calculation (2ddbcc33fddfb8a3:p12:345:b2783091a3e9)",
+      "pdf_page": 12,
+      "printed_page": "12 of 16",
+      "summary": "j=1"
+    },
+    {
+      "section": "346",
+      "heading": "PDF p. 12: 5.1. Nonadditive Measure Calculation (2ddbcc33fddfb8a3:p12:346:be27c7179a61)",
+      "pdf_page": 12,
+      "printed_page": "12 of 16",
+      "summary": "∑"
+    },
+    {
+      "section": "347",
+      "heading": "PDF p. 12: 5.1. Nonadditive Measure Calculation (2ddbcc33fddfb8a3:p12:347:c309150475d2)",
+      "pdf_page": 12,
+      "printed_page": "12 of 16",
+      "summary": "T⊂A\\aj (4−|A|)!|A|! 5! h ( Ij− 1"
+    },
+    {
+      "section": "348",
+      "heading": "PDF p. 12: 5.1. Nonadditive Measure Calculation (2ddbcc33fddfb8a3:p12:348:a4472a633c6c)",
+      "pdf_page": 12,
+      "printed_page": "12 of 16",
+      "summary": "2 ∑"
+    },
+    {
+      "section": "349",
+      "heading": "PDF p. 12: 5.1. Nonadditive Measure Calculation (2ddbcc33fddfb8a3:p12:349:372f31071665)",
+      "pdf_page": 12,
+      "printed_page": "12 of 16",
+      "summary": "ak∈A\\{T∪{aj}}"
+    },
+    {
+      "section": "350",
+      "heading": "PDF p. 12: 5.1. Nonadditive Measure Calculation (2ddbcc33fddfb8a3:p12:350:12230f89b4e2)",
+      "pdf_page": 12,
+      "printed_page": "12 of 16",
+      "summary": "Ijk + 1"
+    },
+    {
+      "section": "351",
+      "heading": "PDF p. 12: 5.1. Nonadditive Measure Calculation (2ddbcc33fddfb8a3:p12:351:a4472a633c6c)",
+      "pdf_page": 12,
+      "printed_page": "12 of 16",
+      "summary": "2 ∑"
+    },
+    {
+      "section": "352",
+      "heading": "PDF p. 12: 5.1. Nonadditive Measure Calculation (2ddbcc33fddfb8a3:p12:352:09441b9303a3)",
+      "pdf_page": 12,
+      "printed_page": "12 of 16",
+      "summary": "ak∈T"
+    },
+    {
+      "section": "353",
+      "heading": "PDF p. 12: 5.1. Nonadditive Measure Calculation (2ddbcc33fddfb8a3:p12:353:c0e68a02e94e)",
+      "pdf_page": 12,
+      "printed_page": "12 of 16",
+      "summary": "Ijk ) s.t.   "
+    },
+    {
+      "section": "354",
+      "heading": "PDF p. 12: 5.1. Nonadditive Measure Calculation (2ddbcc33fddfb8a3:p12:354:b51d0a15f2d4)",
+      "pdf_page": 12,
+      "printed_page": "12 of 16",
+      "summary": "I1 = 0.0632, I2 = 0.0465, I3 = 0.1631, I4 = 0.3255, I5 = 0.4018"
+    },
+    {
+      "section": "355",
+      "heading": "PDF p. 12: 5.1. Nonadditive Measure Calculation (2ddbcc33fddfb8a3:p12:355:a3a7fab0545a)",
+      "pdf_page": 12,
+      "printed_page": "12 of 16",
+      "summary": "I12∈ [−0.0233,−0.0140], I13∈ [−0.0190,−0.0063], I14, I15∈ [0.0063, 0.0190 ]"
+    },
+    {
+      "section": "356",
+      "heading": "PDF p. 12: 5.1. Nonadditive Measure Calculation (2ddbcc33fddfb8a3:p12:356:e1f005dfb8ce)",
+      "pdf_page": 12,
+      "printed_page": "12 of 16",
+      "summary": "I23∈ [−0.0140,−0.0047], I24, I25∈ [−0.0047, 0.0047 ]"
+    },
+    {
+      "section": "357",
+      "heading": "PDF p. 12: 5.1. Nonadditive Measure Calculation (2ddbcc33fddfb8a3:p12:357:d7694145f3fb)",
+      "pdf_page": 12,
+      "printed_page": "12 of 16",
+      "summary": "I34, I35∈ [0.0163, 0.0490 ], I45∈ [0.0977, 0.1628 ]"
+    },
+    {
+      "section": "358",
+      "heading": "PDF p. 12: 5.1. Nonadditive Measure Calculation (2ddbcc33fddfb8a3:p12:358:9fddd15dcc45)",
+      "pdf_page": 12,
+      "printed_page": "12 of 16",
+      "summary": "By using MATLAB programming, we obtain all the values of Ijk, as listed in Table 8."
+    },
+    {
+      "section": "359",
+      "heading": "PDF p. 12: 5.1. Nonadditive Measure Calculation (2ddbcc33fddfb8a3:p12:359:0a116821aae0)",
+      "pdf_page": 12,
+      "printed_page": "12 of 16",
+      "summary": "Table 8. Values for Ijk."
+    },
+    {
+      "section": "360",
+      "heading": "PDF p. 12: 5.1. Nonadditive Measure Calculation (2ddbcc33fddfb8a3:p12:360:9bce0053e60c)",
+      "pdf_page": 12,
+      "printed_page": "12 of 16",
+      "summary": "Ijk Value Ijk Value I12 −0.0225 I24 −0.0006 I13 −0.0150 I25 −0.0014 I14 0.0175 I34 0.0479 I15 0.0173 I35 0.0478 I23 −0.0124 I45 0.1620 Fourth, the values of Mobius representation can be obtained using Equation (11), as"
+    },
+    {
+      "section": "361",
+      "heading": "PDF p. 12: 5.1. Nonadditive Measure Calculation (2ddbcc33fddfb8a3:p12:361:56c585c9d466)",
+      "pdf_page": 12,
+      "printed_page": "12 of 16",
+      "summary": "listed in Table 9. For example, M1 = I1− 1"
+    },
+    {
+      "section": "362",
+      "heading": "PDF p. 12: 5.1. Nonadditive Measure Calculation (2ddbcc33fddfb8a3:p12:362:057844bfe2ad)",
+      "pdf_page": 12,
+      "printed_page": "12 of 16",
+      "summary": "2 (I12 + I13 + I14 + I15 + I12) = 0.0646."
+    },
+    {
+      "section": "363",
+      "heading": "PDF p. 12: 5.1. Nonadditive Measure Calculation (2ddbcc33fddfb8a3:p12:363:a8ef5707cebd)",
+      "pdf_page": 12,
+      "printed_page": "12 of 16",
+      "summary": "Table 9. Values of Mobius representation."
+    },
+    {
+      "section": "364",
+      "heading": "PDF p. 12: 5.1. Nonadditive Measure Calculation (2ddbcc33fddfb8a3:p12:364:fe7eca341a86)",
+      "pdf_page": 12,
+      "printed_page": "12 of 16",
+      "summary": "Mj Value Mjk Value Mjk Value M1 0.0646 M12 −0.0225 M24 −0.0006 M2 0.0650 M13 −0.0150 M25 −0.0014 M3 0.1290 M14 0.0175 M34 0.0479 M4 0.2121 M15 0.0173 M35 0.0478 M5 0.2890 M23 −0.0124 M45 0.1620 Finally , the 2-order additive measures of all subsets ofA are calculated usingEquation (12)."
+    },
+    {
+      "section": "365",
+      "heading": "PDF p. 12: 5.1. Nonadditive Measure Calculation (2ddbcc33fddfb8a3:p12:365:884af0f21707)",
+      "pdf_page": 12,
+      "printed_page": "12 of 16",
+      "summary": "The results are listed in Table 10. For example, μ(a1, a2) = M1 + M2 + M12 = 0.1070,"
+    },
+    {
+      "section": "366",
+      "heading": "PDF p. 12: 5.1. Nonadditive Measure Calculation (2ddbcc33fddfb8a3:p12:366:74508fab6e12)",
+      "pdf_page": 12,
+      "printed_page": "12 of 16",
+      "summary": "μ(a1, a2, a3) = M1 + M2 + M3 + M12 + M13 + M23 = 0.2086."
+    },
+    {
+      "section": "367",
+      "heading": "PDF p. 12: 5.1. Nonadditive Measure Calculation (2ddbcc33fddfb8a3:p12:367:13d80843faad)",
+      "pdf_page": 12,
+      "printed_page": "12 of 16",
+      "summary": "Table 10. Nonadditive measures of set A."
+    },
+    {
+      "section": "368",
+      "heading": "PDF p. 12: 5.1. Nonadditive Measure Calculation (2ddbcc33fddfb8a3:p12:368:e6964878dd51)",
+      "pdf_page": 12,
+      "printed_page": "12 of 16",
+      "summary": "Subset Nonadditive Measure Subset Nonadditive Measure"
+    },
+    {
+      "section": "369",
+      "heading": "PDF p. 12: 5.1. Nonadditive Measure Calculation (2ddbcc33fddfb8a3:p12:369:7214b49927ae)",
+      "pdf_page": 12,
+      "printed_page": "12 of 16",
+      "summary": "{} 0 { a1, a2, a3} 0.2086"
+    },
+    {
+      "section": "370",
+      "heading": "PDF p. 12: 5.1. Nonadditive Measure Calculation (2ddbcc33fddfb8a3:p12:370:f62a28c783b3)",
+      "pdf_page": 12,
+      "printed_page": "12 of 16",
+      "summary": "{a1} 0.0646 { a1, a2, a4} 0.3360"
+    },
+    {
+      "section": "371",
+      "heading": "PDF p. 12: 5.1. Nonadditive Measure Calculation (2ddbcc33fddfb8a3:p12:371:ef7d60a377f0)",
+      "pdf_page": 12,
+      "printed_page": "12 of 16",
+      "summary": "{a2} 0.0650 { a1, a2, a5} 0.4119"
+    },
+    {
+      "section": "372",
+      "heading": "PDF p. 12: 5.1. Nonadditive Measure Calculation (2ddbcc33fddfb8a3:p12:372:3a9281761c2e)",
+      "pdf_page": 12,
+      "printed_page": "12 of 16",
+      "summary": "{a3} 0.1290 { a1, a3, a4} 0.4560"
+    },
+    {
+      "section": "373",
+      "heading": "PDF p. 12: 5.1. Nonadditive Measure Calculation (2ddbcc33fddfb8a3:p12:373:ed540b1eaceb)",
+      "pdf_page": 12,
+      "printed_page": "12 of 16",
+      "summary": "{a4} 0.2121 { a1, a3, a5} 0.5326"
+    },
+    {
+      "section": "374",
+      "heading": "PDF p. 12: 5.1. Nonadditive Measure Calculation (2ddbcc33fddfb8a3:p12:374:154cc6ec0c84)",
+      "pdf_page": 12,
+      "printed_page": "12 of 16",
+      "summary": "{a5} 0.2890 { a1, a4, a5} 0.7624"
+    },
+    {
+      "section": "375",
+      "heading": "PDF p. 12: 5.1. Nonadditive Measure Calculation (2ddbcc33fddfb8a3:p12:375:3de3803c57ff)",
+      "pdf_page": 12,
+      "printed_page": "12 of 16",
+      "summary": "{a1, a2} 0.1070 { a2, a3, a4} 0.4409"
+    },
+    {
+      "section": "376",
+      "heading": "PDF p. 12: 5.1. Nonadditive Measure Calculation (2ddbcc33fddfb8a3:p12:376:984c95ea1027)",
+      "pdf_page": 12,
+      "printed_page": "12 of 16",
+      "summary": "{a1, a3} 0.1785 { a2, a3, a5} 0.5169"
+    },
+    {
+      "section": "377",
+      "heading": "PDF p. 12: 5.1. Nonadditive Measure Calculation (2ddbcc33fddfb8a3:p12:377:e1fb5a39e49e)",
+      "pdf_page": 12,
+      "printed_page": "12 of 16",
+      "summary": "{a1, a4} 0.2942 { a2, a4, a5} 0.7260"
+    },
+    {
+      "section": "378",
+      "heading": "PDF p. 12: 5.1. Nonadditive Measure Calculation (2ddbcc33fddfb8a3:p12:378:b989ecc8fba4)",
+      "pdf_page": 12,
+      "printed_page": "12 of 16",
+      "summary": "{a1, a5} 0.3708 { a3, a4, a5} 0.8877"
+    },
+    {
+      "section": "379",
+      "heading": "PDF p. 12: 5.1. Nonadditive Measure Calculation (2ddbcc33fddfb8a3:p12:379:f67f8a22b99c)",
+      "pdf_page": 12,
+      "printed_page": "12 of 16",
+      "summary": "{a2, a3} 0.1815 { a1, a2, a3, a4} 0.4855"
+    },
+    {
+      "section": "380",
+      "heading": "PDF p. 12: 5.1. Nonadditive Measure Calculation (2ddbcc33fddfb8a3:p12:380:370cc9259109)",
+      "pdf_page": 12,
+      "printed_page": "12 of 16",
+      "summary": "{a2, a4} 0.2765 { a1, a2, a3, a5} 0.5612"
+    },
+    {
+      "section": "381",
+      "heading": "PDF p. 12: 5.1. Nonadditive Measure Calculation (2ddbcc33fddfb8a3:p12:381:bcdff4943754)",
+      "pdf_page": 12,
+      "printed_page": "12 of 16",
+      "summary": "{a2, a5} 0.3525 { a1, a2, a4, a5} 0.8029"
+    },
+    {
+      "section": "382",
+      "heading": "PDF p. 12: 5.1. Nonadditive Measure Calculation (2ddbcc33fddfb8a3:p12:382:e611bbf54389)",
+      "pdf_page": 12,
+      "printed_page": "12 of 16",
+      "summary": "{a3, a4} 0.3890 { a1, a3, a4, a5} 0.9721"
+    },
+    {
+      "section": "383",
+      "heading": "PDF p. 12: 5.1. Nonadditive Measure Calculation (2ddbcc33fddfb8a3:p12:383:07e93f9dce04)",
+      "pdf_page": 12,
+      "printed_page": "12 of 16",
+      "summary": "{a3, a5} 0.4657 { a2, a3, a4, a5} 0.9383"
+    },
+    {
+      "section": "384",
+      "heading": "PDF p. 12: 5.1. Nonadditive Measure Calculation (2ddbcc33fddfb8a3:p12:384:b4f0f86617bc)",
+      "pdf_page": 12,
+      "printed_page": "12 of 16",
+      "summary": "{a4, a5} 0.6631 { a1, a2, a3, a4, a5} 1"
+    },
+    {
+      "section": "385",
+      "heading": "PDF p. 13: 5.2. Similarity Calculation by ACI (2ddbcc33fddfb8a3:p13:385:46d50c508d1c)",
+      "pdf_page": 13,
+      "printed_page": "13 of 16",
+      "summary": "5.2. Similarity Calculation by ACI"
+    },
+    {
+      "section": "386",
+      "heading": "PDF p. 13: 5.2. Similarity Calculation by ACI (2ddbcc33fddfb8a3:p13:386:e2bea910f8fb)",
+      "pdf_page": 13,
+      "printed_page": "13 of 16",
+      "summary": "The local similarity between ci and nc can be obtained as shown in Table 11. Recall"
+    },
+    {
+      "section": "387",
+      "heading": "PDF p. 13: 5.2. Similarity Calculation by ACI (2ddbcc33fddfb8a3:p13:387:cdd4cb5ede68)",
+      "pdf_page": 13,
+      "printed_page": "13 of 16",
+      "summary": "that a1, a2, a3, and a4 are categorical attributes and a5 is a semantic attribute. Hence, the similarity measures a1, a2, a3, and a4 are calculated using Equation (3), and the similarity measures of a5 are calculated using Equation (6)."
+    },
+    {
+      "section": "388",
+      "heading": "PDF p. 13: 5.2. Similarity Calculation by ACI (2ddbcc33fddfb8a3:p13:388:80913aa3b1f2)",
+      "pdf_page": 13,
+      "printed_page": "13 of 16",
+      "summary": "Table 11. Local similarity between ci and nc."
+    },
+    {
+      "section": "389",
+      "heading": "PDF p. 13: 5.2. Similarity Calculation by ACI (2ddbcc33fddfb8a3:p13:389:35b5efcc1961)",
+      "pdf_page": 13,
+      "printed_page": "13 of 16",
+      "summary": "Case a1 a2 a3 a4 a5"
+    },
+    {
+      "section": "390",
+      "heading": "PDF p. 13: 5.2. Similarity Calculation by ACI (2ddbcc33fddfb8a3:p13:390:ae8859aebb4c)",
+      "pdf_page": 13,
+      "printed_page": "13 of 16",
+      "summary": "c1 1 1 0 1 0.17"
+    },
+    {
+      "section": "391",
+      "heading": "PDF p. 13: 5.2. Similarity Calculation by ACI (2ddbcc33fddfb8a3:p13:391:746cb7241486)",
+      "pdf_page": 13,
+      "printed_page": "13 of 16",
+      "summary": "c2 1 1 0 1 0.91"
+    },
+    {
+      "section": "392",
+      "heading": "PDF p. 13: 5.2. Similarity Calculation by ACI (2ddbcc33fddfb8a3:p13:392:d0394034dca8)",
+      "pdf_page": 13,
+      "printed_page": "13 of 16",
+      "summary": "c3 1 1 1 0 1"
+    },
+    {
+      "section": "393",
+      "heading": "PDF p. 13: 5.2. Similarity Calculation by ACI (2ddbcc33fddfb8a3:p13:393:351964ddce7c)",
+      "pdf_page": 13,
+      "printed_page": "13 of 16",
+      "summary": "c4 0 1 0 0 0.31"
+    },
+    {
+      "section": "394",
+      "heading": "PDF p. 13: 5.2. Similarity Calculation by ACI (2ddbcc33fddfb8a3:p13:394:fc06a3c1d690)",
+      "pdf_page": 13,
+      "printed_page": "13 of 16",
+      "summary": "After obtaining the nonadditive measures and local similarity, the ACI is used to aggregate them and calculate the global similarity. Using ACI, the similarity between c1 and nc is calculated from Equation (2), as follows:"
+    },
+    {
+      "section": "395",
+      "heading": "PDF p. 13: 5.2. Similarity Calculation by ACI (2ddbcc33fddfb8a3:p13:395:5e01a9286052)",
+      "pdf_page": 13,
+      "printed_page": "13 of 16",
+      "summary": "Sim(c1, nc) = logλ"
+    },
+    {
+      "section": "396",
+      "heading": "PDF p. 13: 5.2. Similarity Calculation by ACI (2ddbcc33fddfb8a3:p13:396:9f6691f8529e)",
+      "pdf_page": 13,
+      "printed_page": "13 of 16",
+      "summary": "( n"
+    },
+    {
+      "section": "397",
+      "heading": "PDF p. 13: 5.2. Similarity Calculation by ACI (2ddbcc33fddfb8a3:p13:397:be27c7179a61)",
+      "pdf_page": 13,
+      "printed_page": "13 of 16",
+      "summary": "∑"
+    },
+    {
+      "section": "398",
+      "heading": "PDF p. 13: 5.2. Similarity Calculation by ACI (2ddbcc33fddfb8a3:p13:398:3762bf925b6f)",
+      "pdf_page": 13,
+      "printed_page": "13 of 16",
+      "summary": "i=1"
+    },
+    {
+      "section": "399",
+      "heading": "PDF p. 13: 5.2. Similarity Calculation by ACI (2ddbcc33fddfb8a3:p13:399:3e1f0d3c8198)",
+      "pdf_page": 13,
+      "printed_page": "13 of 16",
+      "summary": "[μ(Ai)− μ(Ai+1)]λF(xρ(i))"
+    },
+    {
+      "section": "400",
+      "heading": "PDF p. 13: 5.2. Similarity Calculation by ACI (2ddbcc33fddfb8a3:p13:400:ba5ec51d07a4)",
+      "pdf_page": 13,
+      "printed_page": "13 of 16",
+      "summary": ")"
+    },
+    {
+      "section": "401",
+      "heading": "PDF p. 13: 5.2. Similarity Calculation by ACI (2ddbcc33fddfb8a3:p13:401:53c52c1ac38a)",
+      "pdf_page": 13,
+      "printed_page": "13 of 16",
+      "summary": "= logλ([μ(a3, a5, a1, a2, a4)− μ(a5, a1, a2, a4)]λsima3 + [μ(a5, a1, a2, a4)− μ(a1, a2, a4)]λsima5 +"
+    },
+    {
+      "section": "402",
+      "heading": "PDF p. 13: 5.2. Similarity Calculation by ACI (2ddbcc33fddfb8a3:p13:402:13c1a1166d73)",
+      "pdf_page": 13,
+      "printed_page": "13 of 16",
+      "summary": "[μ(a1, a2, a4)− μ(a2, a4)]λsima1 + [μ(a2, a4)− μ(a4)]λsima2 + [μ(a4)− μ(∅)]λsima4 )"
+    },
+    {
+      "section": "403",
+      "heading": "PDF p. 13: 5.2. Similarity Calculation by ACI (2ddbcc33fddfb8a3:p13:403:271810c1eba9)",
+      "pdf_page": 13,
+      "printed_page": "13 of 16",
+      "summary": "= log102 ((1− 0.8029)· 1020"
+    },
+    {
+      "section": "404",
+      "heading": "PDF p. 13: 5.2. Similarity Calculation by ACI (2ddbcc33fddfb8a3:p13:404:2243eb131ab9)",
+      "pdf_page": 13,
+      "printed_page": "13 of 16",
+      "summary": "+ (0.8029− 0.3360)· 1020.17 + (0.3360− 0.2765)· 1021 + (0.2765− 0.2121)· 1021 + (0.2121− 0)· 1021 )"
+    },
+    {
+      "section": "405",
+      "heading": "PDF p. 13: 5.2. Similarity Calculation by ACI (2ddbcc33fddfb8a3:p13:405:10e60a2ade84)",
+      "pdf_page": 13,
+      "printed_page": "13 of 16",
+      "summary": "= 0.7709"
+    },
+    {
+      "section": "406",
+      "heading": "PDF p. 13: 5.2. Similarity Calculation by ACI (2ddbcc33fddfb8a3:p13:406:4fb5a16bae12)",
+      "pdf_page": 13,
+      "printed_page": "13 of 16",
+      "summary": "The values of μ(Ai) are taken from Table 10. In the experiment, the similarity between"
+    },
+    {
+      "section": "407",
+      "heading": "PDF p. 13: 5.2. Similarity Calculation by ACI (2ddbcc33fddfb8a3:p13:407:edaeada95081)",
+      "pdf_page": 13,
+      "printed_page": "13 of 16",
+      "summary": "c1, c2, c3, and c4 and nc are 0.7709, 0.9455, 0.9373, and 0.2752, and the corresponding λ"
+    },
+    {
+      "section": "408",
+      "heading": "PDF p. 13: 5.2. Similarity Calculation by ACI (2ddbcc33fddfb8a3:p13:408:9d49fdaaa16b)",
+      "pdf_page": 13,
+      "printed_page": "13 of 16",
+      "summary": "values are set to 10 2, 106, 104 and 10 respectively. The value of λ is determined by the"
+    },
+    {
+      "section": "409",
+      "heading": "PDF p. 13: 5.2. Similarity Calculation by ACI (2ddbcc33fddfb8a3:p13:409:793a33db4f8b)",
+      "pdf_page": 13,
+      "printed_page": "13 of 16",
+      "summary": "decision maker, which varies with the decision maker’s different attitudes towardsci and nc. Notably, the decision maker is most optimistic about c2 and most pessimistic about c4;"
+    },
+    {
+      "section": "410",
+      "heading": "PDF p. 13: 5.2. Similarity Calculation by ACI (2ddbcc33fddfb8a3:p13:410:7fdf77f2bcba)",
+      "pdf_page": 13,
+      "printed_page": "13 of 16",
+      "summary": "therefore, we set a larger λ for c2 and a smaller λ for c4."
+    },
+    {
+      "section": "411",
+      "heading": "PDF p. 13: 5.3. Sorting Results and Comparison (2ddbcc33fddfb8a3:p13:411:b884b452b456)",
+      "pdf_page": 13,
+      "printed_page": "13 of 16",
+      "summary": "5.3. Sorting Results and Comparison"
+    },
+    {
+      "section": "412",
+      "heading": "PDF p. 13: 5.3. Sorting Results and Comparison (2ddbcc33fddfb8a3:p13:412:927e844f474d)",
+      "pdf_page": 13,
+      "printed_page": "13 of 16",
+      "summary": "Table 12 shows the global similarity between cn and nc under different aggregation"
+    },
+    {
+      "section": "413",
+      "heading": "PDF p. 13: 5.3. Sorting Results and Comparison (2ddbcc33fddfb8a3:p13:413:c3b566fc17b0)",
+      "pdf_page": 13,
+      "printed_page": "13 of 16",
+      "summary": "functions, including ACI, AO (average operator), and OWA (ordered weighted averag- ing), where the attribute weights in OWA are determined by the BWM and calculated by Model (14)."
+    },
+    {
+      "section": "414",
+      "heading": "PDF p. 13: 5.3. Sorting Results and Comparison (2ddbcc33fddfb8a3:p13:414:1f4fcdb37c6b)",
+      "pdf_page": 13,
+      "printed_page": "13 of 16",
+      "summary": "Table 12. Global similarity under different aggregation functions."
+    },
+    {
+      "section": "415",
+      "heading": "PDF p. 13: 5.3. Sorting Results and Comparison (2ddbcc33fddfb8a3:p13:415:79ec9360769e)",
+      "pdf_page": 13,
+      "printed_page": "13 of 16",
+      "summary": "Case Attitudinal Choquet Integral (ACI) Average Operator (AO) Ordered Weighted Averaging (OWA) c1 0.7709 0.6340 0.5035 c2 0.9455 0.7820 0.8008 c3 0.9373 0.8000 0.6746 c4 0.2752 0.2620 0.1711 According to the decision maker, the preferred solution to the new coming case (nc)"
+    },
+    {
+      "section": "416",
+      "heading": "PDF p. 13: 5.3. Sorting Results and Comparison (2ddbcc33fddfb8a3:p13:416:212b480cfeb7)",
+      "pdf_page": 13,
+      "printed_page": "13 of 16",
+      "summary": "should be c2≻ c3≻≻ c1≻ c4. From Table 12, the preference ranking of solutions to the new"
+    },
+    {
+      "section": "417",
+      "heading": "PDF p. 13: 5.3. Sorting Results and Comparison (2ddbcc33fddfb8a3:p13:417:72dd9783bb5b)",
+      "pdf_page": 13,
+      "printed_page": "13 of 16",
+      "summary": "coming case by ACI and OWA is c2≻ c3≻ c1≻≻ c4. However, AO produces a preference ranking c3≻ c2≻ c1≻≻ c4, which is inconsistent with the preference derived from the decision maker’s attitude. This is because the attribute importance varies significantly, and the AO does not consider this. Both ACI and OWA consider the attribute importance, thus producing reasonable ranking results. In particular, the preference ranking from ACI"
+    },
+    {
+      "section": "418",
+      "heading": "PDF p. 14: 5.3. Sorting Results and Comparison (2ddbcc33fddfb8a3:p14:418:6a6aeec06c00)",
+      "pdf_page": 14,
+      "printed_page": "14 of 16",
+      "summary": "is closer to the decision maker’s cognition. However, regarding the magnitude of global similarity given by ACI, c2 (with a similarity of 0.9455) has only a 0.87% advantage over c3 (with a similarity of 0.9373). Thus, when solving nc, c3, in addition to the first choice c2, is worth considering. Perhaps the combination of c2 and c3 will produce a better solution for nc. This is because ACI considers the decision maker’s attitude in addition to the interaction between attributes, thus helping the decision maker to make higher-quality decisions. Notably, decision makers must possess professional knowledge and decision"
+    },
+    {
+      "section": "419",
+      "heading": "PDF p. 14: 5.3. Sorting Results and Comparison (2ddbcc33fddfb8a3:p14:419:691e20a2ef7f)",
+      "pdf_page": 14,
+      "printed_page": "14 of 16",
+      "summary": "making ability when determining the value ofλ in ACI. In CBR embedded with ACI, correct"
+    },
+    {
+      "section": "420",
+      "heading": "PDF p. 14: 5.3. Sorting Results and Comparison (2ddbcc33fddfb8a3:p14:420:e61f4628ca7e)",
+      "pdf_page": 14,
+      "printed_page": "14 of 16",
+      "summary": "judgment of λ can yield a more accurate case retrieval result, whereas wrong judgment"
+    },
+    {
+      "section": "421",
+      "heading": "PDF p. 14: 5.3. Sorting Results and Comparison (2ddbcc33fddfb8a3:p14:421:070b7ec071df)",
+      "pdf_page": 14,
+      "printed_page": "14 of 16",
+      "summary": "may lead to an unreasonable result. CBR is an experience-based approach to knowledge-intensive problem solving. The case base of the CBR system contains cases that are considered to have been successfully solved. However, in case representation, one type of empirical knowledge, namely the attitude or preference of decision makers, is difficult to describe and model. The key to the success of CBR is to retrieve the most appropriate cases to solve a new coming case. Therefore, case retrieval is the core process of CBR cycle. Chen et al. (2022) [28] adopted the AO method to calculate the global similarity and obtained high retrieval accuracy. In this study, we synthesize other important but often ignored factors in similarity calculation, including attribute weight, interaction between attributes, and attitude of decision makers, to further improve the accuracy of case retrieval while inheriting the reliability and validity of the method proposed in [28]. Note that in the above experiment, the preference ranking obtained by using AO violates the preference associated with the decision maker’s attitude. The improved retrieval method actually adjusts and optimizes the ranking result from AO, producing a more comprehensive and reasonable ranking. It is this difference that indicates the superiority of the improved retrieval method. At the same time, in practice, we may continuously verify and improve the validity of the improved retrieval methods"
+    },
+    {
+      "section": "422",
+      "heading": "PDF p. 14: 5.3. Sorting Results and Comparison (2ddbcc33fddfb8a3:p14:422:e4018d129d06)",
+      "pdf_page": 14,
+      "printed_page": "14 of 16",
+      "summary": "while updating and enriching the case base. For a new coming case, the CBR system first recommends several cases and ranks them from most similar to least similar. Then, without showing the ranking result of the system, the decision maker is required to rank the cases recommended by the system according to his expertise and attitude. If the two rankings are consistent, it indicates that the improved retrieval method is reliable and valid. Otherwise, we need to examine the cause of the inconsistency and determine whether to further improve the retrieval method."
+    },
+    {
+      "section": "423",
+      "heading": "PDF p. 14: 6. Conclusions (2ddbcc33fddfb8a3:p14:423:9365458dfc3e)",
+      "pdf_page": 14,
+      "printed_page": "14 of 16",
+      "summary": "6. Conclusions In this study, an improved case-retrieval method for a CBR system for aeroengine fault diagnosis is developed. To overcome the limitation of assuming that the attributes of the case description are independent of each other, we consider the interaction between attributes. A simple and practical approximation of a nonadditive measure, that is, the 2-order additive measure, is introduced into the aggregation of attribute weights, which combines the weights of each attribute with the interaction between attributes to determine the nature and intensity of the interaction. The calculation procedure of the 2-order additive measures for all subsets of the attribute set is presented. The ACI can be used to determine the global similarity between two cases by synthesizing the local similarity, attribute weight, and attitude characteristics of the decision maker. Through an experimental study in the field of aeroengine fault diagnosis, along with a comparison analysis, the application of the proposed method is demonstrated, and its effectiveness is verified. The results show that the method is feasible in CBR for aeroengine fault diagnosis and can improve the accuracy of case retrieval. In complex knowledge-intensive fields such as aeroengineering, intricate relationships among attributes with positive or negative interactions often exist. In addition, when determining case similarity in a CBR system, the decision maker’s attitude is an influ-"
+    },
+    {
+      "section": "424",
+      "heading": "PDF p. 14: 6. Conclusions (2ddbcc33fddfb8a3:p14:424:085ae56e8b58)",
+      "pdf_page": 14,
+      "printed_page": "14 of 16",
+      "summary": "encing factor that cannot be ignored. The ACI incorporating a nonadditive measure can appropriately quantify attribute interactions and embed the decision maker’s attitude."
+    },
+    {
+      "section": "425",
+      "heading": "PDF p. 15: 6. Conclusions (2ddbcc33fddfb8a3:p15:425:02abe27e5aa7)",
+      "pdf_page": 15,
+      "printed_page": "15 of 16",
+      "summary": "The CBR system enhanced with ACI improves the case retrieval accuracy by providing high-quality recommendations. There is room for improvement in our work. We will collect new aeroengine fault diagnosis cases to refine and enrich potentially critical attributes. With the updating and expansion of the case base, we will further verify the validity of the proposed retrieval method and continue to improve it through practical application. For example, when deter- mining attribute weight, the judgment information about attribute importance generally has fuzzy characteristics. Therefore, it is worth considering the adoption of fuzzy set theory to determine attribute weight. In addition, utility theory can be introduced within the framework of ACI to consider the preference of decision makers in the future. Author Contributions: Conceptualization, M.C., J.X. and W.F.; methodology, M.C., J.X. and R.H.; software, M.C.; investigation, M.C. and R.H.; writing—original draft preparation, M.C.; writing— review and editing, W.F.; supervision, W.F. All authors have read and agreed to the published version of the manuscript. Funding: This research received no external funding. Conflicts of Interest: The authors declare no conflict of interest."
+    }
+  ]
+}

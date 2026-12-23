@@ -1,0 +1,573 @@
+{
+  "scope": "general",
+  "manufacturer": "Not applicable: scientific research, not manufacturer documentation",
+  "publisher": "Not established",
+  "source_host": "doi.org (resolver; original download host not established)",
+  "document_number": "sha256:0a671b51eb6c9eec5cbfdb2b5bee3f09d5efd2811d5cbf8307471cc76deefc18",
+  "revision": "Not stated: source identified by DOI or SHA-256",
+  "url": "https://manualmechanic.invalid/local-source/0a671b51eb6c9eec5cbfdb2b5bee3f09d5efd2811d5cbf8307471cc76deefc18",
+  "source_sha256": "0a671b51eb6c9eec5cbfdb2b5bee3f09d5efd2811d5cbf8307471cc76deefc18",
+  "rights_status": "local_research_unverified",
+  "applicability": [],
+  "locations": {
+    "1 PDF p. 1: Abstract (0a671b51eb6c9eec:p1:1:98c309f98137)": {
+      "section": "1",
+      "pdf_page": 1,
+      "printed_page": "not detected; PDF p. 1"
+    },
+    "2 PDF p. 1: Abstract (0a671b51eb6c9eec:p1:2:151469275d89)": {
+      "section": "2",
+      "pdf_page": 1,
+      "printed_page": "not detected; PDF p. 1"
+    },
+    "3 PDF p. 1: 1.1 From AI-assisted coding to agentic engineering (0a671b51eb6c9eec:p1:3:a7a413bca225)": {
+      "section": "3",
+      "pdf_page": 1,
+      "printed_page": "not detected; PDF p. 1"
+    },
+    "4 PDF p. 2: 1.1 From AI-assisted coding to agentic engineering (0a671b51eb6c9eec:p2:4:6d2eef3d47c4)": {
+      "section": "4",
+      "pdf_page": 2,
+      "printed_page": "not detected; PDF p. 2"
+    },
+    "5 PDF p. 2: 1.2 The engineering gap (0a671b51eb6c9eec:p2:5:8553463b077e)": {
+      "section": "5",
+      "pdf_page": 2,
+      "printed_page": "not detected; PDF p. 2"
+    },
+    "6 PDF p. 2: 1.3 Research objective and contributions (0a671b51eb6c9eec:p2:6:66be3946b962)": {
+      "section": "6",
+      "pdf_page": 2,
+      "printed_page": "not detected; PDF p. 2"
+    },
+    "7 PDF p. 2: 1. A historically contextualized account of the SE 1.0–SE 3.0 evolution framework, including its (0a671b51eb6c9eec:p2:7:5ba8c701530a)": {
+      "section": "7",
+      "pdf_page": 2,
+      "printed_page": "not detected; PDF p. 2"
+    },
+    "8 PDF p. 2: 2. A paradigm-level definition and a three-pillar architecture comprising Spec Engineering, Harness (0a671b51eb6c9eec:p2:8:11573256050b)": {
+      "section": "8",
+      "pdf_page": 2,
+      "printed_page": "not detected; PDF p. 2"
+    },
+    "9 PDF p. 2: 3. A minimal engineering meta-model that defines the principal entities, relations, contracts, and (0a671b51eb6c9eec:p2:9:f71473f5ebe4)": {
+      "section": "9",
+      "pdf_page": 2,
+      "printed_page": "not detected; PDF p. 2"
+    },
+    "10 PDF p. 2: 4. A set of operational semantics for task contracts, authorization, evidence evaluation, and (0a671b51eb6c9eec:p2:10:478d8a4caced)": {
+      "section": "10",
+      "pdf_page": 2,
+      "printed_page": "not detected; PDF p. 2"
+    },
+    "11 PDF p. 2: 5. A positioning of SDD, human-led agentic organization, and the Agentic Engineering Platform (0a671b51eb6c9eec:p2:11:4c700cf9d567)": {
+      "section": "11",
+      "pdf_page": 2,
+      "printed_page": "not detected; PDF p. 2"
+    },
+    "12 PDF p. 3: 6. A testable research agenda and a concrete empirical protocol for evaluating the framework (0a671b51eb6c9eec:p3:12:3d75876dd891)": {
+      "section": "12",
+      "pdf_page": 3,
+      "printed_page": "not detected; PDF p. 3"
+    },
+    "13 PDF p. 3: 2.1 SE 1.0: Process- and discipline-oriented engineering (0a671b51eb6c9eec:p3:13:9c4836d438fd)": {
+      "section": "13",
+      "pdf_page": 3,
+      "printed_page": "not detected; PDF p. 3"
+    },
+    "14 PDF p. 3: 2.1 SE 1.0: Process- and discipline-oriented engineering (0a671b51eb6c9eec:p3:14:46143e7d4f5e)": {
+      "section": "14",
+      "pdf_page": 3,
+      "printed_page": "not detected; PDF p. 3"
+    },
+    "15 PDF p. 3: 2.2 SE 2.0: Agile and continuous engineering (0a671b51eb6c9eec:p3:15:6e1fe6106ac4)": {
+      "section": "15",
+      "pdf_page": 3,
+      "printed_page": "not detected; PDF p. 3"
+    },
+    "16 PDF p. 4: 2.2 SE 2.0: Agile and continuous engineering (0a671b51eb6c9eec:p4:16:6231f2b81c5d)": {
+      "section": "16",
+      "pdf_page": 4,
+      "printed_page": "not detected; PDF p. 4"
+    },
+    "17 PDF p. 4: 2.3 SE 3.0: LLM-enabled and agentic engineering (0a671b51eb6c9eec:p4:17:01ef2eddee08)": {
+      "section": "17",
+      "pdf_page": 4,
+      "printed_page": "not detected; PDF p. 4"
+    },
+    "18 PDF p. 4: 2.3 SE 3.0: LLM-enabled and agentic engineering (0a671b51eb6c9eec:p4:18:1391e6c58693)": {
+      "section": "18",
+      "pdf_page": 4,
+      "printed_page": "not detected; PDF p. 4"
+    },
+    "19 PDF p. 4: 2.4 A comparative view of the three paradigms (0a671b51eb6c9eec:p4:19:85e7355175ea)": {
+      "section": "19",
+      "pdf_page": 4,
+      "printed_page": "not detected; PDF p. 4"
+    },
+    "20 PDF p. 4: 2.4 A comparative view of the three paradigms (0a671b51eb6c9eec:p4:20:84a67795c50e)": {
+      "section": "20",
+      "pdf_page": 4,
+      "printed_page": "not detected; PDF p. 4"
+    },
+    "21 PDF p. 4: 2.4 A comparative view of the three paradigms (0a671b51eb6c9eec:p4:21:09a42b436288)": {
+      "section": "21",
+      "pdf_page": 4,
+      "printed_page": "not detected; PDF p. 4"
+    },
+    "22 PDF p. 4: 2.5 Evolution through accumulation, not replacement (0a671b51eb6c9eec:p4:22:5804ee1145b9)": {
+      "section": "22",
+      "pdf_page": 4,
+      "printed_page": "not detected; PDF p. 4"
+    },
+    "23 PDF p. 5: 2.5 Evolution through accumulation, not replacement (0a671b51eb6c9eec:p5:23:5b0f59eecb3b)": {
+      "section": "23",
+      "pdf_page": 5,
+      "printed_page": "not detected; PDF p. 5"
+    },
+    "24 PDF p. 5: 2.5 Evolution through accumulation, not replacement (0a671b51eb6c9eec:p5:24:40277abeb19a)": {
+      "section": "24",
+      "pdf_page": 5,
+      "printed_page": "not detected; PDF p. 5"
+    },
+    "25 PDF p. 5: 2.5 Evolution through accumulation, not replacement (0a671b51eb6c9eec:p5:25:6164b2c17418)": {
+      "section": "25",
+      "pdf_page": 5,
+      "printed_page": "not detected; PDF p. 5"
+    },
+    "26 PDF p. 5: 2.6 Attribution and conceptual scope (0a671b51eb6c9eec:p5:26:111cae89d994)": {
+      "section": "26",
+      "pdf_page": 5,
+      "printed_page": "not detected; PDF p. 5"
+    },
+    "27 PDF p. 5: 3.1 Repository-level software engineering agents (0a671b51eb6c9eec:p5:27:e5c80f5ea6e6)": {
+      "section": "27",
+      "pdf_page": 5,
+      "printed_page": "not detected; PDF p. 5"
+    },
+    "28 PDF p. 6: 3.1 Repository-level software engineering agents (0a671b51eb6c9eec:p6:28:d6c0e201f217)": {
+      "section": "28",
+      "pdf_page": 6,
+      "printed_page": "not detected; PDF p. 6"
+    },
+    "29 PDF p. 6: 3.2 Multi-agent software development (0a671b51eb6c9eec:p6:29:82830b215839)": {
+      "section": "29",
+      "pdf_page": 6,
+      "printed_page": "not detected; PDF p. 6"
+    },
+    "30 PDF p. 6: 3.3 Specification-driven development and contracts (0a671b51eb6c9eec:p6:30:2f6ff6bdb5bc)": {
+      "section": "30",
+      "pdf_page": 6,
+      "printed_page": "not detected; PDF p. 6"
+    },
+    "31 PDF p. 6: 3.4 Harness engineering and agent runtime systems (0a671b51eb6c9eec:p6:31:ee6c23d52cbd)": {
+      "section": "31",
+      "pdf_page": 6,
+      "printed_page": "not detected; PDF p. 6"
+    },
+    "32 PDF p. 7: 3.4 Harness engineering and agent runtime systems (0a671b51eb6c9eec:p7:32:c566ccccffa8)": {
+      "section": "32",
+      "pdf_page": 7,
+      "printed_page": "not detected; PDF p. 7"
+    },
+    "33 PDF p. 7: 3.4 Harness engineering and agent runtime systems (0a671b51eb6c9eec:p7:33:123f4daa435e)": {
+      "section": "33",
+      "pdf_page": 7,
+      "printed_page": "not detected; PDF p. 7"
+    },
+    "34 PDF p. 7: 3.5 Quality assurance, provenance, and AI governance (0a671b51eb6c9eec:p7:34:e91b504c3a77)": {
+      "section": "34",
+      "pdf_page": 7,
+      "printed_page": "not detected; PDF p. 7"
+    },
+    "35 PDF p. 7: 3.6 Synthesis and research gap (0a671b51eb6c9eec:p7:35:2436bc9dd010)": {
+      "section": "35",
+      "pdf_page": 7,
+      "printed_page": "not detected; PDF p. 7"
+    },
+    "36 PDF p. 7: 3.6 Synthesis and research gap (0a671b51eb6c9eec:p7:36:77919e378509)": {
+      "section": "36",
+      "pdf_page": 7,
+      "printed_page": "not detected; PDF p. 7"
+    },
+    "37 PDF p. 7: 3.6 Synthesis and research gap (0a671b51eb6c9eec:p7:37:3f4562552627)": {
+      "section": "37",
+      "pdf_page": 7,
+      "printed_page": "not detected; PDF p. 7"
+    },
+    "38 PDF p. 7: 4.1 Definition (0a671b51eb6c9eec:p7:38:ee6a64612ff6)": {
+      "section": "38",
+      "pdf_page": 7,
+      "printed_page": "not detected; PDF p. 7"
+    },
+    "39 PDF p. 8: 4.1 Definition (0a671b51eb6c9eec:p8:39:2579e0f44070)": {
+      "section": "39",
+      "pdf_page": 8,
+      "printed_page": "not detected; PDF p. 8"
+    },
+    "40 PDF p. 8: 4.2 Three engineering pillars (0a671b51eb6c9eec:p8:40:feeffd32c8eb)": {
+      "section": "40",
+      "pdf_page": 8,
+      "printed_page": "not detected; PDF p. 8"
+    },
+    "41 PDF p. 8: 4.3 Engineering Cognition System (0a671b51eb6c9eec:p8:41:aec67e356ff5)": {
+      "section": "41",
+      "pdf_page": 8,
+      "printed_page": "not detected; PDF p. 8"
+    },
+    "42 PDF p. 8: 4.4 Method, organization, and platform (0a671b51eb6c9eec:p8:42:3505ea9c5a50)": {
+      "section": "42",
+      "pdf_page": 8,
+      "printed_page": "not detected; PDF p. 8"
+    },
+    "43 PDF p. 9: 4.4 Method, organization, and platform (0a671b51eb6c9eec:p9:43:f7bbc93eebd8)": {
+      "section": "43",
+      "pdf_page": 9,
+      "printed_page": "not detected; PDF p. 9"
+    },
+    "44 PDF p. 9: 4.4 Method, organization, and platform (0a671b51eb6c9eec:p9:44:b54bc0bd4b39)": {
+      "section": "44",
+      "pdf_page": 9,
+      "printed_page": "not detected; PDF p. 9"
+    },
+    "45 PDF p. 9: 4.4 Method, organization, and platform (0a671b51eb6c9eec:p9:45:6b314dff6f84)": {
+      "section": "45",
+      "pdf_page": 9,
+      "printed_page": "not detected; PDF p. 9"
+    },
+    "46 PDF p. 9: 4.5 Reference architecture (0a671b51eb6c9eec:p9:46:af3f4fccb414)": {
+      "section": "46",
+      "pdf_page": 9,
+      "printed_page": "not detected; PDF p. 9"
+    },
+    "47 PDF p. 9: 4.5 Reference architecture (0a671b51eb6c9eec:p9:47:91b120497598)": {
+      "section": "47",
+      "pdf_page": 9,
+      "printed_page": "not detected; PDF p. 9"
+    },
+    "48 PDF p. 9: 4.5 Reference architecture (0a671b51eb6c9eec:p9:48:052c47915126)": {
+      "section": "48",
+      "pdf_page": 9,
+      "printed_page": "not detected; PDF p. 9"
+    },
+    "49 PDF p. 9: 5.1 Design objectives (0a671b51eb6c9eec:p9:49:d1227444694a)": {
+      "section": "49",
+      "pdf_page": 9,
+      "printed_page": "not detected; PDF p. 9"
+    },
+    "50 PDF p. 9: 5.2 Core entities (0a671b51eb6c9eec:p9:50:1197e0103b69)": {
+      "section": "50",
+      "pdf_page": 9,
+      "printed_page": "not detected; PDF p. 9"
+    },
+    "51 PDF p. 9: 5.2 Core entities (0a671b51eb6c9eec:p9:51:ab8e6acaa90c)": {
+      "section": "51",
+      "pdf_page": 9,
+      "printed_page": "not detected; PDF p. 9"
+    },
+    "52 PDF p. 10: 5.2 Core entities (0a671b51eb6c9eec:p10:52:565879c7c478)": {
+      "section": "52",
+      "pdf_page": 10,
+      "printed_page": "not detected; PDF p. 10"
+    },
+    "53 PDF p. 10: 5.2 Core entities (0a671b51eb6c9eec:p10:53:76eec1b212ad)": {
+      "section": "53",
+      "pdf_page": 10,
+      "printed_page": "not detected; PDF p. 10"
+    },
+    "54 PDF p. 10: 5.2 Core entities (0a671b51eb6c9eec:p10:54:04e789b74c50)": {
+      "section": "54",
+      "pdf_page": 10,
+      "printed_page": "not detected; PDF p. 10"
+    },
+    "55 PDF p. 10: 5.3 Relations and traceability (0a671b51eb6c9eec:p10:55:e1b58961e674)": {
+      "section": "55",
+      "pdf_page": 10,
+      "printed_page": "not detected; PDF p. 10"
+    },
+    "56 PDF p. 11: 5.4 Task Contract (0a671b51eb6c9eec:p11:56:bff0c92373d1)": {
+      "section": "56",
+      "pdf_page": 11,
+      "printed_page": "not detected; PDF p. 11"
+    },
+    "57 PDF p. 11: 5.4 Task Contract (0a671b51eb6c9eec:p11:57:241305b88010)": {
+      "section": "57",
+      "pdf_page": 11,
+      "printed_page": "not detected; PDF p. 11"
+    },
+    "58 PDF p. 11: 5.4 Task Contract (0a671b51eb6c9eec:p11:58:e3a7b2f8ea97)": {
+      "section": "58",
+      "pdf_page": 11,
+      "printed_page": "not detected; PDF p. 11"
+    },
+    "59 PDF p. 11: 5.5 Lifecycle states (0a671b51eb6c9eec:p11:59:bcede7494544)": {
+      "section": "59",
+      "pdf_page": 11,
+      "printed_page": "not detected; PDF p. 11"
+    },
+    "60 PDF p. 11: 5.6 Meta-model invariants (0a671b51eb6c9eec:p11:60:95d57ff78a98)": {
+      "section": "60",
+      "pdf_page": 11,
+      "printed_page": "not detected; PDF p. 11"
+    },
+    "61 PDF p. 11: 1. Every executable task has an identifiable contract and accountable human owner. (0a671b51eb6c9eec:p11:61:2d18dbda7b69)": {
+      "section": "61",
+      "pdf_page": 11,
+      "printed_page": "not detected; PDF p. 11"
+    },
+    "62 PDF p. 11: 2. Every agent action is attributable to an agent identity and an execution episode. (0a671b51eb6c9eec:p11:62:20cfcfd784c7)": {
+      "section": "62",
+      "pdf_page": 11,
+      "printed_page": "not detected; PDF p. 11"
+    },
+    "63 PDF p. 11: 3. Every artifact modification is associated with a task and a versioned source state. (0a671b51eb6c9eec:p11:63:427805531128)": {
+      "section": "63",
+      "pdf_page": 11,
+      "printed_page": "not detected; PDF p. 11"
+    },
+    "64 PDF p. 11: 4. Every mandatory verification obligation has an explicit result or an explicit unresolved status. (0a671b51eb6c9eec:p11:64:c8876d77395b)": {
+      "section": "64",
+      "pdf_page": 11,
+      "printed_page": "not detected; PDF p. 11"
+    },
+    "65 PDF p. 11: 5. Every delivery decision references the applicable artifacts, evidence, risks, and authorized (0a671b51eb6c9eec:p11:65:97096a9bd16e)": {
+      "section": "65",
+      "pdf_page": 11,
+      "printed_page": "not detected; PDF p. 11"
+    },
+    "66 PDF p. 11: 6. Evidence applicability is invalidated or re-evaluated when its dependent versions change. (0a671b51eb6c9eec:p11:66:55b5f466f952)": {
+      "section": "66",
+      "pdf_page": 11,
+      "printed_page": "not detected; PDF p. 11"
+    },
+    "67 PDF p. 12: 6. Evidence applicability is invalidated or re-evaluated when its dependent versions change. (0a671b51eb6c9eec:p12:67:8715e191c291)": {
+      "section": "67",
+      "pdf_page": 12,
+      "printed_page": "not detected; PDF p. 12"
+    },
+    "68 PDF p. 12: 6. Evidence applicability is invalidated or re-evaluated when its dependent versions change. (0a671b51eb6c9eec:p12:68:88f9b793cc70)": {
+      "section": "68",
+      "pdf_page": 12,
+      "printed_page": "not detected; PDF p. 12"
+    },
+    "69 PDF p. 12: 8.1 Evidence model (0a671b51eb6c9eec:p12:69:b50088ead6b4)": {
+      "section": "69",
+      "pdf_page": 12,
+      "printed_page": "not detected; PDF p. 12"
+    },
+    "70 PDF p. 12: 8.1 Evidence model (0a671b51eb6c9eec:p12:70:a134ef0a0e1d)": {
+      "section": "70",
+      "pdf_page": 12,
+      "printed_page": "not detected; PDF p. 12"
+    },
+    "71 PDF p. 12: 8.1 Evidence model (0a671b51eb6c9eec:p12:71:94746ff4f0e7)": {
+      "section": "71",
+      "pdf_page": 12,
+      "printed_page": "not detected; PDF p. 12"
+    },
+    "72 PDF p. 12: 8.2 Agent evaluation (0a671b51eb6c9eec:p12:72:ad6700548dbd)": {
+      "section": "72",
+      "pdf_page": 12,
+      "printed_page": "not detected; PDF p. 12"
+    },
+    "73 PDF p. 13: 8.2 Agent evaluation (0a671b51eb6c9eec:p13:73:9538bb76b7ae)": {
+      "section": "73",
+      "pdf_page": 13,
+      "printed_page": "not detected; PDF p. 13"
+    },
+    "74 PDF p. 13: 8.3 Quality-gate semantics (0a671b51eb6c9eec:p13:74:5ebfb9d292f4)": {
+      "section": "74",
+      "pdf_page": 13,
+      "printed_page": "not detected; PDF p. 13"
+    },
+    "75 PDF p. 13: 9.1 Lifecycle (0a671b51eb6c9eec:p13:75:54051bd9fc30)": {
+      "section": "75",
+      "pdf_page": 13,
+      "printed_page": "not detected; PDF p. 13"
+    },
+    "76 PDF p. 13: 9.1 Lifecycle (0a671b51eb6c9eec:p13:76:72fd01c1ae20)": {
+      "section": "76",
+      "pdf_page": 13,
+      "printed_page": "not detected; PDF p. 13"
+    },
+    "77 PDF p. 13: 9.1 Lifecycle (0a671b51eb6c9eec:p13:77:10d9cfdac81a)": {
+      "section": "77",
+      "pdf_page": 13,
+      "printed_page": "not detected; PDF p. 13"
+    },
+    "78 PDF p. 14: 1. Intent (0a671b51eb6c9eec:p14:78:d81bfb4a5fd7)": {
+      "section": "78",
+      "pdf_page": 14,
+      "printed_page": "not detected; PDF p. 14"
+    },
+    "79 PDF p. 14: 2. Task (0a671b51eb6c9eec:p14:79:c57c3f64fefa)": {
+      "section": "79",
+      "pdf_page": 14,
+      "printed_page": "not detected; PDF p. 14"
+    },
+    "80 PDF p. 14: 3. Agent (0a671b51eb6c9eec:p14:80:524bea4d2b7e)": {
+      "section": "80",
+      "pdf_page": 14,
+      "printed_page": "not detected; PDF p. 14"
+    },
+    "81 PDF p. 14: 4. Engineering (0a671b51eb6c9eec:p14:81:f5dc0b2c1e89)": {
+      "section": "81",
+      "pdf_page": 14,
+      "printed_page": "not detected; PDF p. 14"
+    },
+    "82 PDF p. 14: 5. Verification (0a671b51eb6c9eec:p14:82:58657af583b7)": {
+      "section": "82",
+      "pdf_page": 14,
+      "printed_page": "not detected; PDF p. 14"
+    },
+    "83 PDF p. 14: 6. Evidence (0a671b51eb6c9eec:p14:83:c475967222c4)": {
+      "section": "83",
+      "pdf_page": 14,
+      "printed_page": "not detected; PDF p. 14"
+    },
+    "84 PDF p. 14: 7. Qual- (0a671b51eb6c9eec:p14:84:4daa3d57ae6d)": {
+      "section": "84",
+      "pdf_page": 14,
+      "printed_page": "not detected; PDF p. 14"
+    },
+    "85 PDF p. 14: 8. Delivery (0a671b51eb6c9eec:p14:85:bc99468a581d)": {
+      "section": "85",
+      "pdf_page": 14,
+      "printed_page": "not detected; PDF p. 14"
+    },
+    "86 PDF p. 14: 8. Delivery (0a671b51eb6c9eec:p14:86:cfabf386170c)": {
+      "section": "86",
+      "pdf_page": 14,
+      "printed_page": "not detected; PDF p. 14"
+    },
+    "87 PDF p. 14: 8. Delivery (0a671b51eb6c9eec:p14:87:02f684e890c8)": {
+      "section": "87",
+      "pdf_page": 14,
+      "printed_page": "not detected; PDF p. 14"
+    },
+    "88 PDF p. 14: 9.2 Human-led agentic organization (0a671b51eb6c9eec:p14:88:4ae2931e71b5)": {
+      "section": "88",
+      "pdf_page": 14,
+      "printed_page": "not detected; PDF p. 14"
+    },
+    "89 PDF p. 14: 9.2 Human-led agentic organization (0a671b51eb6c9eec:p14:89:ddf4fc273a7a)": {
+      "section": "89",
+      "pdf_page": 14,
+      "printed_page": "not detected; PDF p. 14"
+    },
+    "90 PDF p. 14: 9.2 Human-led agentic organization (0a671b51eb6c9eec:p14:90:33516d07005f)": {
+      "section": "90",
+      "pdf_page": 14,
+      "printed_page": "not detected; PDF p. 14"
+    },
+    "91 PDF p. 15: 9.2 Human-led agentic organization (0a671b51eb6c9eec:p15:91:938e2926dfaa)": {
+      "section": "91",
+      "pdf_page": 15,
+      "printed_page": "not detected; PDF p. 15"
+    },
+    "92 PDF p. 15: 10.1 Study design: embedded-software agentic engineering (0a671b51eb6c9eec:p15:92:fc8e8ec994e0)": {
+      "section": "92",
+      "pdf_page": 15,
+      "printed_page": "not detected; PDF p. 15"
+    },
+    "93 PDF p. 15: 10.2 Experimental conditions (0a671b51eb6c9eec:p15:93:e147f7254e8e)": {
+      "section": "93",
+      "pdf_page": 15,
+      "printed_page": "not detected; PDF p. 15"
+    },
+    "94 PDF p. 15: 3. B2: Spec + Harness conditionadding the full execution controls, context services, permis- (0a671b51eb6c9eec:p15:94:180cfe8cbf40)": {
+      "section": "94",
+      "pdf_page": 15,
+      "printed_page": "not detected; PDF p. 15"
+    },
+    "95 PDF p. 15: 4. B3: Full SE 3.0 conditionadding independent verification, evidence evaluation, agent (0a671b51eb6c9eec:p15:95:0dcc3c84f7fd)": {
+      "section": "95",
+      "pdf_page": 15,
+      "printed_page": "not detected; PDF p. 15"
+    },
+    "96 PDF p. 16: 4. B3: Full SE 3.0 conditionadding independent verification, evidence evaluation, agent (0a671b51eb6c9eec:p16:96:3f4f5cb198ad)": {
+      "section": "96",
+      "pdf_page": 16,
+      "printed_page": "not detected; PDF p. 16"
+    },
+    "97 PDF p. 16: 10.3 Controls and reproducibility (0a671b51eb6c9eec:p16:97:7a3e9d495261)": {
+      "section": "97",
+      "pdf_page": 16,
+      "printed_page": "not detected; PDF p. 16"
+    },
+    "98 PDF p. 16: 10.4 Measures (0a671b51eb6c9eec:p16:98:617c6ffed3c5)": {
+      "section": "98",
+      "pdf_page": 16,
+      "printed_page": "not detected; PDF p. 16"
+    },
+    "99 PDF p. 16: 10.5 Analysis plan (0a671b51eb6c9eec:p16:99:abe8f12c907b)": {
+      "section": "99",
+      "pdf_page": 16,
+      "printed_page": "not detected; PDF p. 16"
+    },
+    "100 PDF p. 17: 10.5 Analysis plan (0a671b51eb6c9eec:p17:100:76151cde8e66)": {
+      "section": "100",
+      "pdf_page": 17,
+      "printed_page": "not detected; PDF p. 17"
+    },
+    "101 PDF p. 17: 10.6 Threats to validity (0a671b51eb6c9eec:p17:101:0e0efc9f54f5)": {
+      "section": "101",
+      "pdf_page": 17,
+      "printed_page": "not detected; PDF p. 17"
+    },
+    "102 PDF p. 17: 11.1 What SE 3.0 claims (0a671b51eb6c9eec:p17:102:31971c500722)": {
+      "section": "102",
+      "pdf_page": 17,
+      "printed_page": "not detected; PDF p. 17"
+    },
+    "103 PDF p. 17: 11.2 What SE 3.0 does not claim (0a671b51eb6c9eec:p17:103:b99e7f6fae62)": {
+      "section": "103",
+      "pdf_page": 17,
+      "printed_page": "not detected; PDF p. 17"
+    },
+    "104 PDF p. 17: 11.3 Implications for industrial engineering (0a671b51eb6c9eec:p17:104:ed3e319a0bbe)": {
+      "section": "104",
+      "pdf_page": 17,
+      "printed_page": "not detected; PDF p. 17"
+    },
+    "105 PDF p. 18: 11.3 Implications for industrial engineering (0a671b51eb6c9eec:p18:105:23f8daa18072)": {
+      "section": "105",
+      "pdf_page": 18,
+      "printed_page": "not detected; PDF p. 18"
+    },
+    "106 PDF p. 18: 11.3 Implications for industrial engineering (0a671b51eb6c9eec:p18:106:6cbc95ec0e88)": {
+      "section": "106",
+      "pdf_page": 18,
+      "printed_page": "not detected; PDF p. 18"
+    },
+    "107 PDF p. 18: 11.3 Implications for industrial engineering (0a671b51eb6c9eec:p18:107:8f244ed9402e)": {
+      "section": "107",
+      "pdf_page": 18,
+      "printed_page": "not detected; PDF p. 18"
+    },
+    "108 PDF p. 19: 11.3 Implications for industrial engineering (0a671b51eb6c9eec:p19:108:d34203095584)": {
+      "section": "108",
+      "pdf_page": 19,
+      "printed_page": "not detected; PDF p. 19"
+    }
+  },
+  "bibliography": {
+    "doi": "",
+    "source_id": "sha256:0a671b51eb6c9eec5cbfdb2b5bee3f09d5efd2811d5cbf8307471cc76deefc18",
+    "title": "Software Engineering 3.0: A Specification-Driven Agentic Engineering Paradigm",
+    "authors": [
+      "Shaomin Zhu",
+      "Chunrong Fang"
+    ],
+    "year": 2026,
+    "publisher": "Not established",
+    "venue": "arXiv",
+    "license": "Not evaluated: local research policy",
+    "registry_endpoint": "",
+    "verified_at": "2026-12-22T07:49:10.184687+00:00",
+    "acceptance_policy": "local_research",
+    "verification_scope": "Audit core metadata matched to local PDF; license and registry not evaluated"
+  },
+  "modification_notice": "Front matter, reference section and trailing matter, repeated margins and extraction noise removed; whitespace/Unicode normalized; page-bounded chunks. Not technical approval.",
+  "content_type": "local_research_source_text"
+}

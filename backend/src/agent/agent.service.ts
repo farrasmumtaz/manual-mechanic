@@ -1,4 +1,4 @@
-import { BadRequestException, ForbiddenException, Injectable, Logger, ServiceUnavailableException } from '@nestjs/common';
+import { BadRequestException, ForbiddenException, Injectable, Logger, Optional, ServiceUnavailableException } from '@nestjs/common';
 import { canSupervise, type Role } from '../auth/auth.service';
 import { ChatImageDto, validateChatImage } from '../api/chat.dto';
 import { CONFIG } from '../config';
@@ -16,6 +16,8 @@ import {
   type SensorAvailability,
 } from './evidence.analyzer';
 import { LlmService } from './llm.service';
+import { MultiAgentOrchestrator } from './multi-agent/multi-agent.orchestrator';
+import type { MultiAgentInput, MultiAgentRunResult } from './multi-agent/types';
 
 const pct = (v: number) => `${(v * 100).toFixed(0)}%`;
 const KEY_SENSORS: [string, string][] = [['PS1', 'tekanan'], ['EPS1', 'daya motor'], ['FS1', 'debit'], ['TS1', 'suhu'], ['VS1', 'getaran'], ['CE', 'efisiensi pendingin']];
@@ -51,7 +53,55 @@ export function applyEvidence(probs: Record<string, number>, text: string): [Rec
 export class AgentService {
   private log = new Logger('Agent');
   constructor(private db: DbService, private tools: ToolsService, private cases: CaseStore, private llm: LlmService,
-    private sim: SimService, private status: StatusStore) { }
+    private sim: SimService, private status: StatusStore,
+    @Optional() private readonly multiAgent?: MultiAgentOrchestrator) { }
+
+  /** Opt-in flag: defaults to false until explicitly approved for production. */
+  isMultiAgentEnabled(optIn?: boolean): boolean {
+    return optIn === true || process.env.MULTI_AGENT_ENABLED === 'true';
+  }
+
+  /** Opt-in flag for Mode D (LLM-centric adaptive multi-agent): defaults to false. */
+  isLlmCentricEnabled(optIn?: boolean): boolean {
+    return optIn === true || process.env.LLM_CENTRIC_ENABLED === 'true';
+  }
+
+  /** Explicit execution-mode precedence: llm_centric (opt-in) > multi_agent (opt-in) > llm > policy. */
+  resolveExecutionMode(
+    useLlm: boolean,
+    optInMultiAgent?: boolean,
+    optInLlmCentric?: boolean,
+  ): 'llm_centric' | 'multi_agent' | 'llm' | 'policy' {
+    if (this.isLlmCentricEnabled(optInLlmCentric)) return 'llm_centric';
+    if (this.isMultiAgentEnabled(optInMultiAgent)) return 'multi_agent';
+    if (useLlm && this.llm?.enabled) return 'llm';
+    return 'policy';
+  }
+
+  private readonly activeMultiAgentCases = new Set<string>();
+
+  /**
+   * Opt-in runtime entry point for MultiAgentOrchestrator with recursion/duplicate guard.
+   * Persists collaboration trace + adaptive plan in cases.state without creating
+   * a second work-order/procurement execution pipeline.
+   */
+  async investigateMultiAgent(
+    caseId: string,
+    input: Omit<MultiAgentInput, 'case_id'>,
+  ): Promise<MultiAgentRunResult> {
+    if (!this.multiAgent) {
+      throw new ServiceUnavailableException('MultiAgentOrchestrator tidak tersedia pada runtime ini.');
+    }
+    if (this.activeMultiAgentCases.has(caseId)) {
+      throw new BadRequestException(`Investigasi multi-agent sedang berjalan untuk kasus ${caseId}.`);
+    }
+    this.activeMultiAgentCases.add(caseId);
+    try {
+      return await this.multiAgent.run({ ...input, case_id: caseId });
+    } finally {
+      this.activeMultiAgentCases.delete(caseId);
+    }
+  }
 
   // ------------------------------------------------------------ eksekusi rencana
   private async prewarmAnalysis(pumpId?: string | null) {

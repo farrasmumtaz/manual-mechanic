@@ -1,0 +1,2049 @@
+{
+  "slug": "paper_1ac143bcfaea463aaa4f",
+  "title": "Research on Cavitation Fault Diagnosis of Axial Piston Pumps Based on Rough Set Attribute Weighted Convolutional Neural Networks",
+  "scope": "general",
+  "manufacturer": "Not applicable: scientific research, not manufacturer documentation",
+  "publisher": "MDPI",
+  "source_host": "doi.org (resolver; original download host not established)",
+  "document_number": "10.3390/s25216769",
+  "revision": "Not stated: source identified by DOI or SHA-256",
+  "url": "https://doi.org/10.3390/s25216769",
+  "source_sha256": "41c2ae2de0b3d97223ab5c8642c9fed2514e931af95207b0ea5c5522fd974956",
+  "rights_status": "local_research_unverified",
+  "applicability": [],
+  "bibliography": {
+    "doi": "10.3390/s25216769",
+    "source_id": "sha256:41c2ae2de0b3d97223ab5c8642c9fed2514e931af95207b0ea5c5522fd974956",
+    "title": "Research on Cavitation Fault Diagnosis of Axial Piston Pumps Based on Rough Set Attribute Weighted Convolutional Neural Networks",
+    "authors": [
+      "Min Liu",
+      "Zhiqi Liu",
+      "Jinyuan Cui",
+      "Yigang Kong",
+      "Zhipeng Ma",
+      "Wenwen Jiang",
+      "Le Ma"
+    ],
+    "year": 2025,
+    "publisher": "MDPI",
+    "venue": "Sensors",
+    "license": "CC-BY-4.0",
+    "registry_endpoint": "",
+    "verified_at": "2026-12-22T07:20:12.731524+00:00",
+    "acceptance_policy": "local_research",
+    "verification_scope": "Audit core metadata matched to local PDF; license and registry not evaluated"
+  },
+  "content_type": "local_research_source_text",
+  "modification_notice": "Front matter, reference section and trailing matter, repeated margins and extraction noise removed; whitespace/Unicode normalized; page-bounded chunks. Not technical approval.",
+  "sections": [
+    {
+      "section": "1",
+      "heading": "PDF p. 1: Abstract (41c2ae2de0b3d972:p1:1:590d9e364694)",
+      "pdf_page": 1,
+      "printed_page": "not detected; PDF p. 1",
+      "summary": "Abstract Cavitation phenomenon in piston pumps not only causes vibration and noise but also leads to component damage. Conventional diagnostic methods suffer from low accuracy, while deep learning approaches lack interpretability. To address these limitations, this paper proposes an intelligent fault diagnosis method based on the rough set Attribute Weighted Convolutional Neural Network (RSAW-CNN). First, based on cavitation mechanisms and the mathematical model, the computational fluid dynamics model of the piston pump is established to simulate the failure condition. Subsequently, employing rough set theory, an original fault decision table is constructed, discretized, and subjected to attribute reduction. A weight matrix is generated according to the importance of each data channel in the classi- fication decision and embedded into the input layer of the Convolutional Neural Network (CNN) to enhance the influence of key features. Decision rules are also extracted to provide interpretable decision support for fault diagnosis. Experimental results demonstrate that the proposed RSAW-CNN method achieves an average diagnostic accuracy of over 99.2%. Compared to the backpropagation neural network, residual neural network, CNN, and the CNN with squeeze-and-excitation networks, its average accuracy has improved by 15.87%, 10.83%, 7.48%, and 5.40%. The proposed method not only exhibits high diagnostic accuracy but also offers strong interpretability and reliability."
+    },
+    {
+      "section": "2",
+      "heading": "PDF p. 1: Abstract (41c2ae2de0b3d972:p1:2:037de6f866b1)",
+      "pdf_page": 1,
+      "printed_page": "not detected; PDF p. 1",
+      "summary": "Keywords: piston pump; cavitation fault; rough set theory; weight; interpretability"
+    },
+    {
+      "section": "3",
+      "heading": "PDF p. 1: 1. Introduction (41c2ae2de0b3d972:p1:3:390bd10bdf2c)",
+      "pdf_page": 1,
+      "printed_page": "not detected; PDF p. 1",
+      "summary": "1. Introduction Axial piston pumps serve as the power source of high-end equipment hydraulic sys- tems, delivering continuous and stable hydraulic power to actuators [1]. Once a malfunction in a piston pump can compromise the entire hydraulic system, leading to degraded equip- ment performance, reduced operational efficiency, and even complete system failure [2]. Among these failures, cavitation represents a particularly common and detrimental type of failure. Prolonged cavitation significantly shortens the service life of piston pump compo- nents, potentially causing critical failures such as damage to the valve plate or cracking of the cylinder block [3,4]. Such failures not only incur substantial repair costs but also result in production delays or safety incidents due to unexpected equipment downtime [5,6]. This underscores the significant value of cavitation fault diagnosis research. Sensors 2025, 25, 6769 https://doi.org/10.3390/s25216769"
+    },
+    {
+      "section": "4",
+      "heading": "PDF p. 2: 1. Introduction (41c2ae2de0b3d972:p2:4:401865685ee0)",
+      "pdf_page": 2,
+      "printed_page": "2 of 19",
+      "summary": "Since cavitation occurs internally within the pump, technicians cannot directly observe and make precise judgments about its occurrence based on visual inspection alone [ 7]. Furthermore, cavitation faults often manifest as weak characteristic signals with low dis- tinguishability, presenting considerable challenges for accurate diagnosis [8]. Traditional diagnostic approaches, including visual observation, pressure/flow signal analysis, and vibration signal analysis, have inherent limitations [9,10]. High-speed camera visualization allows direct observation of cavitation phenomena [11] but lacks sensitivity in capturing micro-cavitation and intermittent cavitation [12]. Quantitative assessment of cavitation through pressure and flow signal analysis is possible, yet it frequently misdiagnoses early subtle changes [ 13,14]. In contrast, vibration signal analysis is highly sensitive to the high-frequency shock responses induced by cavitation [15]. Nevertheless, the complexity of vibration sources necessitates specialized signal processing techniques to effectively distinguish cavitation from other mechanical faults [16,17]. Therefore, integrating multiple diagnostic methods is a promising approach to enhance both accuracy and reliability. The advancement of artificial intelligence has spurred the adoption of intelligent diagnostic methods [18]. Machine learning techniques (e.g., decision trees, support vector"
+    },
+    {
+      "section": "5",
+      "heading": "PDF p. 2: 1. Introduction (41c2ae2de0b3d972:p2:5:66a938bee394)",
+      "pdf_page": 2,
+      "printed_page": "2 of 19",
+      "summary": "machines, neural networks) [19] and multi-channel CNN models [20] have shown promise but suffer from data redundancy and poor interpretability [ 21]. Composite approaches integrating data preprocessing have addressed these issues to some extent: wavelet analysis combined with rough set rule generation and fuzzy classification [ 22], improved CNN variants [23,24], and transient flow measurement with enhanced transfer learning [25] have optimized feature extraction and reduced redundancy [26]. Collectively, these composite methods reduce data redundancy through preprocessing, and optimize feature extraction, leading to improved model performance and generalization capabilities [27,28]. In summary, composite fault diagnosis methods not only leverage the synergistic advantages of multiple techniques to improve diagnostic accuracy but also provide more intuitive insights, thereby strengthening operators trust and understanding of equipment condition [29,30]. Although deep learning models such as convolutional neural network (CNN) have demonstrated great potential in the field of fault diagnosis for axial piston pumps, they still face challenges, including low diagnostic efficiency, poor interpretability, and insufficient credibility. Deep learning models fail to identify the key input features causing faults, leading to a lack of targeting in subsequent maintenance work. Their “black- box” nature prevents users from directly participating in the decision-making process,"
+    },
+    {
+      "section": "6",
+      "heading": "PDF p. 2: 1. Introduction (41c2ae2de0b3d972:p2:6:c7276d5d2ab4)",
+      "pdf_page": 2,
+      "printed_page": "2 of 19",
+      "summary": "greatly reducing user trust and severely limiting their practical application value. To address these issues, there is an urgent practical demand for an intelligent diagnostic model with both high accuracy and strong interpretability. This paper proposes an intelligent fault diagnosis method based on a rough set attribute-weighted convolutional neural network (RSAW-CNN), enhancing the accuracy and interpretability of fault diagnosis. It provides a novel approach to improving the intelligence and reliability of axial piston pumps. Our contributions are as follows: (1) Proposal of a novel Rough Set-based Attribute Weighted Convolutional Neural Net- work (RSAW-CNN) model for fault diagnosis. This model achieves a deep integration of the knowledge discovery capability inherent in rough set theory and the deep learn- ing power of a one-dimensional convolutional neural network (1DCNN). Guided by the feature importance derived from rough set theory, the CNN learning process is enhanced, effectively improving both model convergence speed and diagnostic accuracy. Furthermore, the decision rules obtained through rough set theory augment the model’s fault diagnosis efficiency and interpretability. (2) Introduction of an innovative weighting mechanism for the 1DCNN. Based on rough set theory, an attribute weight matrix is generated to quantify the importance of each"
+    },
+    {
+      "section": "7",
+      "heading": "PDF p. 3: 1. Introduction (41c2ae2de0b3d972:p3:7:62aaa87517f9)",
+      "pdf_page": 3,
+      "printed_page": "3 of 19",
+      "summary": "input channel. This matrix is embedded into the input layer of the CNN, thereby incorporating derived prior knowledge at the initial stage of model learning. Guiding the CNN learning based on input feature importance directs the network focus towards identified critical attributes, enhancing the efficiency and targeted nature of feature learning. (3) Achievement of dual interpretability concerning both the diagnostic process and the underlying fault mechanism. Based on the physical mechanism and mathematical model of cavitation, an original fault decision table for cavitation faults is constructed. Following rough set-based discretization and attribute reduction, rules for cavitation faults are derived to serve as the decision basis. When physical parameters, such as piston pump outlet pressure and outlet flow rate, fall within specific threshold ranges, concrete cavitation fault states are deduced. This provides engineers with valuable, interpretable analysis concerning the fault mechanism, thereby enhancing the reliability and trustworthiness of the diagnostic system. The remainder of this paper is structured as follows: Section 2 introduces the cavitation failure mechanisms and mathematical models. Section 3 describes the computational fluid dynamics simulation analysis of the piston pump. Section 4 details the proposed methodology, incorporating rough set theory and convolutional neural networks. Section 5"
+    },
+    {
+      "section": "8",
+      "heading": "PDF p. 3: 1. Introduction (41c2ae2de0b3d972:p3:8:7fe3d0ee5c29)",
+      "pdf_page": 3,
+      "printed_page": "3 of 19",
+      "summary": "presents the RSAW-CNN fault diagnosis model and discusses the diagnostic results. Finally, Section 6 provides the conclusion of the study."
+    },
+    {
+      "section": "9",
+      "heading": "PDF p. 3: 2. Cavitation Failure Mechanisms and Mathematical Models (41c2ae2de0b3d972:p3:9:67277bc3d847)",
+      "pdf_page": 3,
+      "printed_page": "3 of 19",
+      "summary": "2. Cavitation Failure Mechanisms and Mathematical Models"
+    },
+    {
+      "section": "10",
+      "heading": "PDF p. 3: 2.1. Cavitation Failure Mechanisms (41c2ae2de0b3d972:p3:10:7c36859fba6d)",
+      "pdf_page": 3,
+      "printed_page": "3 of 19",
+      "summary": "2.1. Cavitation Failure Mechanisms This study focuses on the swash plate type axial piston pump. The schematic diagram"
+    },
+    {
+      "section": "11",
+      "heading": "PDF p. 3: 2.1. Cavitation Failure Mechanisms (41c2ae2de0b3d972:p3:11:4bf6b9b8dc10)",
+      "pdf_page": 3,
+      "printed_page": "3 of 19",
+      "summary": "of the piston pump structure is shown in Figure 1. The key components include the"
+    },
+    {
+      "section": "12",
+      "heading": "PDF p. 3: 2.1. Cavitation Failure Mechanisms (41c2ae2de0b3d972:p3:12:0ed26011f779)",
+      "pdf_page": 3,
+      "printed_page": "3 of 19",
+      "summary": "drive shaft, bearings, valve plate, cylinder block, pistons, slippers, and swashplate. The piston pump acts as a power unit that converts mechanical energy into hydraulic energy. Mechanical power is transmitted to the cylinder block via shafts. The cylinder block, combined with the piston and sliding shoe assembly, converts oscillating motion into linear reciprocating motion. The reciprocating movement of each piston causes periodic volume changes in its respective piston chamber. This cycle draws in low-pressure fluid through the inlet port and expels high-pressure fluid through the outlet port. Each piston chamber communicates with ports on the valve plate, which are connected to the pump inlet and outlet, facilitating fluid intake and discharge. Valve plate High pressure Low pressure PistonSlipper Shaft Bearing Swash plate Cylinder block"
+    },
+    {
+      "section": "13",
+      "heading": "PDF p. 3: 2.1. Cavitation Failure Mechanisms (41c2ae2de0b3d972:p3:13:b955d48308c0)",
+      "pdf_page": 3,
+      "printed_page": "3 of 19",
+      "summary": "Figure 1. Schematic diagram of the piston pump structure."
+    },
+    {
+      "section": "14",
+      "heading": "PDF p. 4: 2.1. Cavitation Failure Mechanisms (41c2ae2de0b3d972:p4:14:bb1a7ad71632)",
+      "pdf_page": 4,
+      "printed_page": "4 of 19",
+      "summary": "Figure 2 illustrates the complete process of cavitation inception, development, and"
+    },
+    {
+      "section": "15",
+      "heading": "PDF p. 4: 2.1. Cavitation Failure Mechanisms (41c2ae2de0b3d972:p4:15:20905f3ff241)",
+      "pdf_page": 4,
+      "printed_page": "4 of 19",
+      "summary": "collapse. During the suction process of the piston pump, the piston moves outward within its cylinder bore. As a result, the sealed volume of the suction chamber increases, creating a localized low-pressure region. If the pressure in this region drops below the saturated vapor pressure of the hydraulic oil, dissolved gases are released, forming bubbles. Simultaneously, partial vaporization of the oil may occur, producing vapor bubbles and initiating cavitation. As the piston moves back inward, the suction chamber volume decreases and the pressure increases. Under this high pressure, the bubbles implode violently, generating localized high-temperature, high-pressure micro-jets that impinge on critical components such as the piston, cylinder bore, and valve plate. This repeated impingement leads to material fatigue and erosion, directly impairing pump performance and service life."
+    },
+    {
+      "section": "16",
+      "heading": "PDF p. 4: 2.1. Cavitation Failure Mechanisms (41c2ae2de0b3d972:p4:16:3dae35606dee)",
+      "pdf_page": 4,
+      "printed_page": "4 of 19",
+      "summary": "Figure 2. Process of cavitation formation, development, and collapse."
+    },
+    {
+      "section": "17",
+      "heading": "PDF p. 4: 2.1. Cavitation Failure Mechanisms (41c2ae2de0b3d972:p4:17:0c1691579b64)",
+      "pdf_page": 4,
+      "printed_page": "4 of 19",
+      "summary": "Furthermore, cavitation induces pressure fluctuations in the hydraulic oil, resulting in noise and vibration. These effects accelerate component wear, compromise sealing integrity, and reduce the volumetric efficiency of the pump."
+    },
+    {
+      "section": "18",
+      "heading": "PDF p. 4: 2.2. Mathematical Models (41c2ae2de0b3d972:p4:18:b3ece2ba1817)",
+      "pdf_page": 4,
+      "printed_page": "4 of 19",
+      "summary": "2.2. Mathematical Models The hydraulic oil within the piston pump is a mixture composed of gas and liquid phases, and its behavior is governed by the following equilibrium equation."
+    },
+    {
+      "section": "19",
+      "heading": "PDF p. 4: 2.2. Mathematical Models (41c2ae2de0b3d972:p4:19:50b604ccd782)",
+      "pdf_page": 4,
+      "printed_page": "4 of 19",
+      "summary": "∂ρad"
+    },
+    {
+      "section": "20",
+      "heading": "PDF p. 4: 2.2. Mathematical Models (41c2ae2de0b3d972:p4:20:83b61be702f0)",
+      "pdf_page": 4,
+      "printed_page": "4 of 19",
+      "summary": "∂t + ∇(ρadμav) = 0 (1)"
+    },
+    {
+      "section": "21",
+      "heading": "PDF p. 4: 2.2. Mathematical Models (41c2ae2de0b3d972:p4:21:6a9b682bf3b7)",
+      "pdf_page": 4,
+      "printed_page": "4 of 19",
+      "summary": "where ρad is the average density of the gas–liquid two-phase flow,μav is the average velocity"
+    },
+    {
+      "section": "22",
+      "heading": "PDF p. 4: 2.2. Mathematical Models (41c2ae2de0b3d972:p4:22:f1f19f0228df)",
+      "pdf_page": 4,
+      "printed_page": "4 of 19",
+      "summary": "of the gas–liquid two-phase flow. During operation, the oil in the gas–liquid two-phase flow experiences varying pres- sures at different locations. The pressure coefficient Cp(xi) is used to represent the pressure variation at a specific point in the oil."
+    },
+    {
+      "section": "23",
+      "heading": "PDF p. 4: 2.2. Mathematical Models (41c2ae2de0b3d972:p4:23:f8b617e9b794)",
+      "pdf_page": 4,
+      "printed_page": "4 of 19",
+      "summary": "Cp = 2(pi − p∞)/(ρpump V2"
+    },
+    {
+      "section": "24",
+      "heading": "PDF p. 4: 2.2. Mathematical Models (41c2ae2de0b3d972:p4:24:9daaec7b64d0)",
+      "pdf_page": 4,
+      "printed_page": "4 of 19",
+      "summary": "pump ) (2) where pi is the pressure at a point in the fluid, p∞ is the reference pressure of the fluid,"
+    },
+    {
+      "section": "25",
+      "heading": "PDF p. 4: 2.2. Mathematical Models (41c2ae2de0b3d972:p4:25:666415395f8a)",
+      "pdf_page": 4,
+      "printed_page": "4 of 19",
+      "summary": "ρpump is the density of the oil within the piston pump, Vpump is the flow velocity of the oil."
+    },
+    {
+      "section": "26",
+      "heading": "PDF p. 4: 2.2. Mathematical Models (41c2ae2de0b3d972:p4:26:d8ebe8520775)",
+      "pdf_page": 4,
+      "printed_page": "4 of 19",
+      "summary": "When pmin < p0 in the oil fluid, gas will separate out to form cavitation. Defin-"
+    },
+    {
+      "section": "27",
+      "heading": "PDF p. 4: 2.2. Mathematical Models (41c2ae2de0b3d972:p4:27:0cb07449a153)",
+      "pdf_page": 4,
+      "printed_page": "4 of 19",
+      "summary": "ing pmin = p0 as the cavitation initiation state, the cavitation initiation coefficient is"
+    },
+    {
+      "section": "28",
+      "heading": "PDF p. 4: 2.2. Mathematical Models (41c2ae2de0b3d972:p4:28:89aeb1fb7436)",
+      "pdf_page": 4,
+      "printed_page": "4 of 19",
+      "summary": "expressed as"
+    },
+    {
+      "section": "29",
+      "heading": "PDF p. 4: 2.2. Mathematical Models (41c2ae2de0b3d972:p4:29:36a8b480882f)",
+      "pdf_page": 4,
+      "printed_page": "4 of 19",
+      "summary": "σ = 2(p∞ − p0)/(ρpump V2"
+    },
+    {
+      "section": "30",
+      "heading": "PDF p. 4: 2.2. Mathematical Models (41c2ae2de0b3d972:p4:30:421b8109485f)",
+      "pdf_page": 4,
+      "printed_page": "4 of 19",
+      "summary": "pump ) (3)"
+    },
+    {
+      "section": "31",
+      "heading": "PDF p. 4: 2.2. Mathematical Models (41c2ae2de0b3d972:p4:31:047e89976532)",
+      "pdf_page": 4,
+      "printed_page": "4 of 19",
+      "summary": "where σ is the cavitation initiation coefficient, p0 is the saturated vapor pressure."
+    },
+    {
+      "section": "32",
+      "heading": "PDF p. 5: 2.2. Mathematical Models (41c2ae2de0b3d972:p5:32:8da13a1fe45c)",
+      "pdf_page": 5,
+      "printed_page": "5 of 19",
+      "summary": "Simultaneously, from a microscopic perspective of cavitation, the kinetic equation for bubble formation is introduced to model cavitation. The bubble radius can be described as dRb"
+    },
+    {
+      "section": "33",
+      "heading": "PDF p. 5: 2.2. Mathematical Models (41c2ae2de0b3d972:p5:33:3c7f560dda23)",
+      "pdf_page": 5,
+      "printed_page": "5 of 19",
+      "summary": "dt = sgn(p0 − pi)"
+    },
+    {
+      "section": "34",
+      "heading": "PDF p. 5: 2.2. Mathematical Models (41c2ae2de0b3d972:p5:34:26e338d22052)",
+      "pdf_page": 5,
+      "printed_page": "5 of 19",
+      "summary": "s 2(p0 − pi)"
+    },
+    {
+      "section": "35",
+      "heading": "PDF p. 5: 2.2. Mathematical Models (41c2ae2de0b3d972:p5:35:a52d562d5c64)",
+      "pdf_page": 5,
+      "printed_page": "5 of 19",
+      "summary": "3ρpump"
+    },
+    {
+      "section": "36",
+      "heading": "PDF p. 5: 2.2. Mathematical Models (41c2ae2de0b3d972:p5:36:afb8dbd1012b)",
+      "pdf_page": 5,
+      "printed_page": "5 of 19",
+      "summary": "(4) where Rb is the radius of the cavitation bubble. Considering the surface tension coefficient of bubbles, the bubble generation rate and compression ratio can be expressed as"
+    },
+    {
+      "section": "37",
+      "heading": "PDF p. 5: 2.2. Mathematical Models (41c2ae2de0b3d972:p5:37:c323516a3906)",
+      "pdf_page": 5,
+      "printed_page": "5 of 19",
+      "summary": "Rgr = Cy(1 − fe) ρeρpump"
+    },
+    {
+      "section": "38",
+      "heading": "PDF p. 5: 2.2. Mathematical Models (41c2ae2de0b3d972:p5:38:f49ba738bbee)",
+      "pdf_page": 5,
+      "printed_page": "5 of 19",
+      "summary": "σg"
+    },
+    {
+      "section": "39",
+      "heading": "PDF p. 5: 2.2. Mathematical Models (41c2ae2de0b3d972:p5:39:b17ddbae49fc)",
+      "pdf_page": 5,
+      "printed_page": "5 of 19",
+      "summary": "s 2K(p0 − pi)"
+    },
+    {
+      "section": "40",
+      "heading": "PDF p. 5: 2.2. Mathematical Models (41c2ae2de0b3d972:p5:40:a52d562d5c64)",
+      "pdf_page": 5,
+      "printed_page": "5 of 19",
+      "summary": "3ρpump"
+    },
+    {
+      "section": "41",
+      "heading": "PDF p. 5: 2.2. Mathematical Models (41c2ae2de0b3d972:p5:41:97ce6126f9ba)",
+      "pdf_page": 5,
+      "printed_page": "5 of 19",
+      "summary": "(5)"
+    },
+    {
+      "section": "42",
+      "heading": "PDF p. 5: 2.2. Mathematical Models (41c2ae2de0b3d972:p5:42:a50aff21c6d3)",
+      "pdf_page": 5,
+      "printed_page": "5 of 19",
+      "summary": "Rco = Cc fe"
+    },
+    {
+      "section": "43",
+      "heading": "PDF p. 5: 2.2. Mathematical Models (41c2ae2de0b3d972:p5:43:b4708769399a)",
+      "pdf_page": 5,
+      "printed_page": "5 of 19",
+      "summary": "ρeρpump"
+    },
+    {
+      "section": "44",
+      "heading": "PDF p. 5: 2.2. Mathematical Models (41c2ae2de0b3d972:p5:44:f49ba738bbee)",
+      "pdf_page": 5,
+      "printed_page": "5 of 19",
+      "summary": "σg"
+    },
+    {
+      "section": "45",
+      "heading": "PDF p. 5: 2.2. Mathematical Models (41c2ae2de0b3d972:p5:45:b17ddbae49fc)",
+      "pdf_page": 5,
+      "printed_page": "5 of 19",
+      "summary": "s 2K(p0 − pi)"
+    },
+    {
+      "section": "46",
+      "heading": "PDF p. 5: 2.2. Mathematical Models (41c2ae2de0b3d972:p5:46:a52d562d5c64)",
+      "pdf_page": 5,
+      "printed_page": "5 of 19",
+      "summary": "3ρpump"
+    },
+    {
+      "section": "47",
+      "heading": "PDF p. 5: 2.2. Mathematical Models (41c2ae2de0b3d972:p5:47:f8bfaa667f36)",
+      "pdf_page": 5,
+      "printed_page": "5 of 19",
+      "summary": "(6) where Rgr is the bubble generation rate, Rco is the bubble compression ratio, fe is the gas"
+    },
+    {
+      "section": "48",
+      "heading": "PDF p. 5: 2.2. Mathematical Models (41c2ae2de0b3d972:p5:48:ef1364783d8d)",
+      "pdf_page": 5,
+      "printed_page": "5 of 19",
+      "summary": "mass fraction, σg is the gas surface tension coefficient, K is the transfer coefficient, Cy and"
+    },
+    {
+      "section": "49",
+      "heading": "PDF p. 5: 2.2. Mathematical Models (41c2ae2de0b3d972:p5:49:cb9aa75fe690)",
+      "pdf_page": 5,
+      "printed_page": "5 of 19",
+      "summary": "Cc are constants."
+    },
+    {
+      "section": "50",
+      "heading": "PDF p. 5: 3. Simulation Analysis (41c2ae2de0b3d972:p5:50:7bee9013fbde)",
+      "pdf_page": 5,
+      "printed_page": "5 of 19",
+      "summary": "3. Simulation Analysis"
+    },
+    {
+      "section": "51",
+      "heading": "PDF p. 5: 3.1. Simulation Model (41c2ae2de0b3d972:p5:51:228ee99e88b0)",
+      "pdf_page": 5,
+      "printed_page": "5 of 19",
+      "summary": "3.1. Simulation Model This study employs the computational fluid dynamics (CFD) method and utilizes the PumpLinx v4.6.0 simulation software to conduct simulation analysis on the system charac-"
+    },
+    {
+      "section": "52",
+      "heading": "PDF p. 5: 3.1. Simulation Model (41c2ae2de0b3d972:p5:52:901a1905fe9a)",
+      "pdf_page": 5,
+      "printed_page": "5 of 19",
+      "summary": "teristics of piston pumps under different cavitation levels. Figure 3 presents a schematic"
+    },
+    {
+      "section": "53",
+      "heading": "PDF p. 5: 3.1. Simulation Model (41c2ae2de0b3d972:p5:53:1a1832cd5d6a)",
+      "pdf_page": 5,
+      "printed_page": "5 of 19",
+      "summary": "diagram of the simulation analysis, which primarily consists of three steps. Firstly, the three-dimensional geometric model of the piston pump fluid domain is constructed using SolidWorks 2012 software, imported into the PumpLinx simulation platform, with inter- faces constructed to ensure geometric feature integrity, and the fluid domain is discretized using high-precision Cartesian hexahedral meshes to enhance subsequent simulation accu- racy. Subsequently, the necessary parameters for the simulation model are set, including the cavitation model, boundary conditions, parameters of the research object, and operating conditions. Finally, different cavitation levels are simulated by adjusting the inlet pressure. Meanwhile, the necessary data from the simulation analysis is collected and analyzed."
+    },
+    {
+      "section": "54",
+      "heading": "PDF p. 5: 3.1. Simulation Model (41c2ae2de0b3d972:p5:54:c479d8d710ab)",
+      "pdf_page": 5,
+      "printed_page": "5 of 19",
+      "summary": "Table 1 lists the key structural parameters of the piston pump under investigation, which"
+    },
+    {
+      "section": "55",
+      "heading": "PDF p. 5: 3.1. Simulation Model (41c2ae2de0b3d972:p5:55:8db2115e25f3)",
+      "pdf_page": 5,
+      "printed_page": "5 of 19",
+      "summary": "mainly include displacement, rated pressure, peak pressure, maximum speed, number of pistons, and swash plate inclination angle."
+    },
+    {
+      "section": "56",
+      "heading": "PDF p. 5: 3.1. Simulation Model (41c2ae2de0b3d972:p5:56:d9d9f1b51c1a)",
+      "pdf_page": 5,
+      "printed_page": "5 of 19",
+      "summary": "Figure 3. Schematic diagram of simulation analysis."
+    },
+    {
+      "section": "57",
+      "heading": "PDF p. 6: 3.1. Simulation Model (41c2ae2de0b3d972:p6:57:6e92a2602e37)",
+      "pdf_page": 6,
+      "printed_page": "6 of 19",
+      "summary": "Table 1. Main parameters of the piston pump."
+    },
+    {
+      "section": "58",
+      "heading": "PDF p. 6: 3.1. Simulation Model (41c2ae2de0b3d972:p6:58:52ec34723d15)",
+      "pdf_page": 6,
+      "printed_page": "6 of 19",
+      "summary": "Number Parameter Value Unit 1 Pump displacement 18 mL/r 2 Rated pressure 30 MPa 3 Peak pressure 32 MPa 4 Max. rotation speed 3900 rpm 5 Piston number 9 / 6 Swash plate inclination 7 ◦"
+    },
+    {
+      "section": "59",
+      "heading": "PDF p. 6: 3.2. Simulation Result (41c2ae2de0b3d972:p6:59:61a1bec3b43e)",
+      "pdf_page": 6,
+      "printed_page": "6 of 19",
+      "summary": "3.2. Simulation Result A significant negative correlation exists between the cavitation severity of the piston pump and its inlet pressure. When the hydraulic oil flows from the oil tank into the piston pump through the suction line, the pressure is highly prone to dropping below the vapor pressure of the oil. Conversely, if the inlet pressure of the piston pump is maintained at a relatively high level and consistently exceeds the oil vapor pressure, the release of dissolved gases from the oil is effectively inhibited, and cavitation can thus be suppressed"
+    },
+    {
+      "section": "60",
+      "heading": "PDF p. 6: 3.2. Simulation Result (41c2ae2de0b3d972:p6:60:c12ec1ced311)",
+      "pdf_page": 6,
+      "printed_page": "6 of 19",
+      "summary": "significantly. Figure 4 illustrates the four cavitation levels corresponding to different inlet"
+    },
+    {
+      "section": "61",
+      "heading": "PDF p. 6: 3.2. Simulation Result (41c2ae2de0b3d972:p6:61:19a14699e222)",
+      "pdf_page": 6,
+      "printed_page": "6 of 19",
+      "summary": "pressures of the piston pump. Specifically, by setting the piston pump inlet pressure to"
+    },
+    {
+      "section": "62",
+      "heading": "PDF p. 6: 3.2. Simulation Result (41c2ae2de0b3d972:p6:62:3ac183bcc675)",
+      "pdf_page": 6,
+      "printed_page": "6 of 19",
+      "summary": "0.4 MPa, 0.3 MPa, 0.2 MPa, and 0.1 MPa, respectively, the corresponding cavitation levels"
+    },
+    {
+      "section": "63",
+      "heading": "PDF p. 6: 3.2. Simulation Result (41c2ae2de0b3d972:p6:63:2fca9375c983)",
+      "pdf_page": 6,
+      "printed_page": "6 of 19",
+      "summary": "are defined as four states: normal operation, mild cavitation, moderate cavitation, and severe cavitation."
+    },
+    {
+      "section": "64",
+      "heading": "PDF p. 6: 3.2. Simulation Result (41c2ae2de0b3d972:p6:64:a96381983b90)",
+      "pdf_page": 6,
+      "printed_page": "6 of 19",
+      "summary": "0.00 0.01 0.02 0.03 0.04 0.05 0.06 0.07"
+    },
+    {
+      "section": "65",
+      "heading": "PDF p. 6: 3.2. Simulation Result (41c2ae2de0b3d972:p6:65:8d262b061ed1)",
+      "pdf_page": 6,
+      "printed_page": "6 of 19",
+      "summary": "0.0 0.1 0.2 0.3 0.4 0.5 0.6 Time (s) Inlet Pressure (MPa) Severe Moderate Slight Normal"
+    },
+    {
+      "section": "66",
+      "heading": "PDF p. 6: 3.2. Simulation Result (41c2ae2de0b3d972:p6:66:e7f1892269de)",
+      "pdf_page": 6,
+      "printed_page": "6 of 19",
+      "summary": "Figure 4. Different cavitation levels corresponding to different inlet pressures."
+    },
+    {
+      "section": "67",
+      "heading": "PDF p. 6: 3.2. Simulation Result (41c2ae2de0b3d972:p6:67:caa6f34fdebb)",
+      "pdf_page": 6,
+      "printed_page": "6 of 19",
+      "summary": "Based on the four cavitation states corresponding to different inlet pressures, the pressure and flow characteristics at the key positions of the piston pump are analyzed."
+    },
+    {
+      "section": "68",
+      "heading": "PDF p. 6: 3.2. Simulation Result (41c2ae2de0b3d972:p6:68:fe76f2994296)",
+      "pdf_page": 6,
+      "printed_page": "6 of 19",
+      "summary": "Figure 5 presents the characteristic curves of the piston pump under various cavitation lev-"
+    },
+    {
+      "section": "69",
+      "heading": "PDF p. 6: 3.2. Simulation Result (41c2ae2de0b3d972:p6:69:635283d64392)",
+      "pdf_page": 6,
+      "printed_page": "6 of 19",
+      "summary": "els, including inlet flow rate, outlet pressure, outlet flow rate, and piston chamber pressure. As an axial piston pump is a positive-displacement hydraulic pump, all curves exhibit an overall periodic variation throughout its continuous oil suction and discharge cycles. In the normal cavitation state, only a small quantity of cavitation bubbles is generated, and these bubbles dissolve in the surrounding hydraulic fluid. With the gradual deteriora- tion of cavitation severity, the number of cavitation bubbles increases progressively—this is accompanied by increasingly significant fluctuations in pressure and flow rate at the"
+    },
+    {
+      "section": "70",
+      "heading": "PDF p. 6: 3.2. Simulation Result (41c2ae2de0b3d972:p6:70:012039be5587)",
+      "pdf_page": 6,
+      "printed_page": "6 of 19",
+      "summary": "key positions of the piston pump. Figure 5a illustrates the inlet flow rate. As shown in"
+    },
+    {
+      "section": "71",
+      "heading": "PDF p. 6: 3.2. Simulation Result (41c2ae2de0b3d972:p6:71:4dbf967894fc)",
+      "pdf_page": 6,
+      "printed_page": "6 of 19",
+      "summary": "Figure 5a,c, the flow fluctuations become more pronounced with intensifying cavitation."
+    },
+    {
+      "section": "72",
+      "heading": "PDF p. 6: 3.2. Simulation Result (41c2ae2de0b3d972:p6:72:9149cb51fafe)",
+      "pdf_page": 6,
+      "printed_page": "6 of 19",
+      "summary": "Figure 5b shows the outlet pressure. Since the research object is a nine-piston axial piston"
+    },
+    {
+      "section": "73",
+      "heading": "PDF p. 6: 3.2. Simulation Result (41c2ae2de0b3d972:p6:73:c277fce7c459)",
+      "pdf_page": 6,
+      "printed_page": "6 of 19",
+      "summary": "pump, the pressure presents nine distinct peaks during one full rotation of the cylinder block. Notably, both the pressure and flow rate of the pistons display increasingly large"
+    },
+    {
+      "section": "74",
+      "heading": "PDF p. 6: 3.2. Simulation Result (41c2ae2de0b3d972:p6:74:201e046735ea)",
+      "pdf_page": 6,
+      "printed_page": "6 of 19",
+      "summary": "fluctuations with worsening cavitation. Figure 5c depicts the outlet flow rate. Consistent"
+    },
+    {
+      "section": "75",
+      "heading": "PDF p. 7: 3.2. Simulation Result (41c2ae2de0b3d972:p7:75:a720ad036ef8)",
+      "pdf_page": 7,
+      "printed_page": "7 of 19",
+      "summary": "with the structural characteristics of the nine-piston pump, the flow rate also forms nine"
+    },
+    {
+      "section": "76",
+      "heading": "PDF p. 7: 3.2. Simulation Result (41c2ae2de0b3d972:p7:76:b056861c4ed3)",
+      "pdf_page": 7,
+      "printed_page": "7 of 19",
+      "summary": "peaks per complete rotation of the cylinder block. Figure 5d presents the dynamic pressure"
+    },
+    {
+      "section": "77",
+      "heading": "PDF p. 7: 3.2. Simulation Result (41c2ae2de0b3d972:p7:77:7578bba0115e)",
+      "pdf_page": 7,
+      "printed_page": "7 of 19",
+      "summary": "of the piston chamber. When the piston pump operates in the oil discharge zone, the piston chamber pressure rises to the rated pressure of 30 MPa with a certain degree of fluctuation. When it operates in the oil suction zone, the pressure in the piston chamber drops to near atmospheric pressure. The variation trend of this curve clearly indicates that the piston pump alternates between the oil discharge and suction phases during operation. (a) (b) (c) (d)"
+    },
+    {
+      "section": "78",
+      "heading": "PDF p. 7: 3.2. Simulation Result (41c2ae2de0b3d972:p7:78:a96381983b90)",
+      "pdf_page": 7,
+      "printed_page": "7 of 19",
+      "summary": "0.00 0.01 0.02 0.03 0.04 0.05 0.06 0.07"
+    },
+    {
+      "section": "79",
+      "heading": "PDF p. 7: 3.2. Simulation Result (41c2ae2de0b3d972:p7:79:11064f6cf514)",
+      "pdf_page": 7,
+      "printed_page": "7 of 19",
+      "summary": "0.0 10.0 20.0 30.0 40.0 50.0 60.0 70.0 80.0 90.0 Time (s) Severe Moderate Slight Normal Inlet Flowrate (L/min)"
+    },
+    {
+      "section": "80",
+      "heading": "PDF p. 7: 3.2. Simulation Result (41c2ae2de0b3d972:p7:80:0db3b0240202)",
+      "pdf_page": 7,
+      "printed_page": "7 of 19",
+      "summary": "0.019 0.020 0.021 0.022 0.023"
+    },
+    {
+      "section": "81",
+      "heading": "PDF p. 7: 3.2. Simulation Result (41c2ae2de0b3d972:p7:81:1b44b1bf3f07)",
+      "pdf_page": 7,
+      "printed_page": "7 of 19",
+      "summary": "20.0 30.0 40.0"
+    },
+    {
+      "section": "82",
+      "heading": "PDF p. 7: 3.2. Simulation Result (41c2ae2de0b3d972:p7:82:a96381983b90)",
+      "pdf_page": 7,
+      "printed_page": "7 of 19",
+      "summary": "0.00 0.01 0.02 0.03 0.04 0.05 0.06 0.07"
+    },
+    {
+      "section": "83",
+      "heading": "PDF p. 7: 3.2. Simulation Result (41c2ae2de0b3d972:p7:83:f32d1ff288f7)",
+      "pdf_page": 7,
+      "printed_page": "7 of 19",
+      "summary": "29.0 29.5 30.0 30.5 31.0 31.5 32.0 Time (s) Severe Moderate Slight Normal Outlet Pressure (MPa)"
+    },
+    {
+      "section": "84",
+      "heading": "PDF p. 7: 3.2. Simulation Result (41c2ae2de0b3d972:p7:84:e007a181902f)",
+      "pdf_page": 7,
+      "printed_page": "7 of 19",
+      "summary": "0.0090 0.0095 0.0100 0.0105 0.0110"
+    },
+    {
+      "section": "85",
+      "heading": "PDF p. 7: 3.2. Simulation Result (41c2ae2de0b3d972:p7:85:8c34cd7568ea)",
+      "pdf_page": 7,
+      "printed_page": "7 of 19",
+      "summary": "29.9 30.0 30.0 30.1 30.1"
+    },
+    {
+      "section": "86",
+      "heading": "PDF p. 7: 3.2. Simulation Result (41c2ae2de0b3d972:p7:86:a96381983b90)",
+      "pdf_page": 7,
+      "printed_page": "7 of 19",
+      "summary": "0.00 0.01 0.02 0.03 0.04 0.05 0.06 0.07"
+    },
+    {
+      "section": "87",
+      "heading": "PDF p. 7: 3.2. Simulation Result (41c2ae2de0b3d972:p7:87:da26d6f30507)",
+      "pdf_page": 7,
+      "printed_page": "7 of 19",
+      "summary": "0.0 10.0 20.0 30.0 40.0 50.0 60.0 70.0 80.0 90.0 Time (s) Severe Moderate Slight Normal Outlet Flowrate (L/min)"
+    },
+    {
+      "section": "88",
+      "heading": "PDF p. 7: 3.2. Simulation Result (41c2ae2de0b3d972:p7:88:d22ed896b4ef)",
+      "pdf_page": 7,
+      "printed_page": "7 of 19",
+      "summary": "0.0045 0.0050 0.0055 0.0060 0.0065"
+    },
+    {
+      "section": "89",
+      "heading": "PDF p. 7: 3.2. Simulation Result (41c2ae2de0b3d972:p7:89:129c6467286c)",
+      "pdf_page": 7,
+      "printed_page": "7 of 19",
+      "summary": "20.0 30.0"
+    },
+    {
+      "section": "90",
+      "heading": "PDF p. 7: 3.2. Simulation Result (41c2ae2de0b3d972:p7:90:a96381983b90)",
+      "pdf_page": 7,
+      "printed_page": "7 of 19",
+      "summary": "0.00 0.01 0.02 0.03 0.04 0.05 0.06 0.07"
+    },
+    {
+      "section": "91",
+      "heading": "PDF p. 7: 3.2. Simulation Result (41c2ae2de0b3d972:p7:91:396c550aa919)",
+      "pdf_page": 7,
+      "printed_page": "7 of 19",
+      "summary": "0.0 10.0 20.0 30.0 40.0 50.0 60.0Inlet Flowrate (L/min) Severe Moderate Slight Normal Time (s)"
+    },
+    {
+      "section": "92",
+      "heading": "PDF p. 7: 3.2. Simulation Result (41c2ae2de0b3d972:p7:92:91f30ef6eae2)",
+      "pdf_page": 7,
+      "printed_page": "7 of 19",
+      "summary": "0.0110 0.0115 0.0120 0.0125"
+    },
+    {
+      "section": "93",
+      "heading": "PDF p. 7: 3.2. Simulation Result (41c2ae2de0b3d972:p7:93:1a31923f0656)",
+      "pdf_page": 7,
+      "printed_page": "7 of 19",
+      "summary": "29.0 29.5 30.0 30.5 31.0 31.5 32.0"
+    },
+    {
+      "section": "94",
+      "heading": "PDF p. 7: 3.2. Simulation Result (41c2ae2de0b3d972:p7:94:f390e637fbe7)",
+      "pdf_page": 7,
+      "printed_page": "7 of 19",
+      "summary": "Figure 5. Characteristic curves of the different cavitation levels: (a) inlet flow rate; (b) outlet pressure;"
+    },
+    {
+      "section": "95",
+      "heading": "PDF p. 7: 3.2. Simulation Result (41c2ae2de0b3d972:p7:95:7510c5a792ae)",
+      "pdf_page": 7,
+      "printed_page": "7 of 19",
+      "summary": "(c) outlet flow rate; and (d) piston chamber pressure."
+    },
+    {
+      "section": "96",
+      "heading": "PDF p. 7: 4. Rough Set Attribute Weighted Convolutional Neural Network (41c2ae2de0b3d972:p7:96:a1d763f7521c)",
+      "pdf_page": 7,
+      "printed_page": "7 of 19",
+      "summary": "4. Rough Set Attribute Weighted Convolutional Neural Network"
+    },
+    {
+      "section": "97",
+      "heading": "PDF p. 7: 4.1. Rough Set Theory (41c2ae2de0b3d972:p7:97:d3f7b1fe66eb)",
+      "pdf_page": 7,
+      "printed_page": "7 of 19",
+      "summary": "4.1. Rough Set Theory The rough set theory, proposed by Polish mathematician Zdzisław Pawlak, is a mathe- matical framework for handling incomplete, imprecise, and vague data. Its core idea lies in describing unknown and ambiguous concepts using known and observable information. Without relying on prior knowledge external to the data, it excavates hidden patterns solely through the indiscernibility of data. The fundamental theories of rough sets are defined and described as follows [31,32]."
+    },
+    {
+      "section": "98",
+      "heading": "PDF p. 7: 4.1. Rough Set Theory (41c2ae2de0b3d972:p7:98:659c33cb2e53)",
+      "pdf_page": 7,
+      "printed_page": "7 of 19",
+      "summary": "The first definition is the knowledge representation system. ES = ( U, A, V, f )"
+    },
+    {
+      "section": "99",
+      "heading": "PDF p. 7: 4.1. Rough Set Theory (41c2ae2de0b3d972:p7:99:8e4bf77a8e41)",
+      "pdf_page": 7,
+      "printed_page": "7 of 19",
+      "summary": "knowledge representation system is composed of universe of discourse U, attribute set A, value domain V, and factor mapping relationship f. The mapping f : U × A → V assigns"
+    },
+    {
+      "section": "100",
+      "heading": "PDF p. 7: 4.1. Rough Set Theory (41c2ae2de0b3d972:p7:100:1e074c54ef32)",
+      "pdf_page": 7,
+      "printed_page": "7 of 19",
+      "summary": "values to all attributes within the system. For any a ∈ A and x ∈ U, then f (x, a) ∈ Va. If the"
+    },
+    {
+      "section": "101",
+      "heading": "PDF p. 7: 4.1. Rough Set Theory (41c2ae2de0b3d972:p7:101:514cfe9f6d37)",
+      "pdf_page": 7,
+      "printed_page": "7 of 19",
+      "summary": "A satisfies the conditions that A = C ∪ D and C ∩ D = ∅ where denotes the conditional"
+    },
+    {
+      "section": "102",
+      "heading": "PDF p. 8: 4.1. Rough Set Theory (41c2ae2de0b3d972:p8:102:753c1f2b7502)",
+      "pdf_page": 8,
+      "printed_page": "8 of 19",
+      "summary": "attribute set C and denotes the decision attribute set D then the system constituted by and is defined as a decision table [33]. The second definition is the indiscernibility relation. For B ⊆ A, the indistinguishable relationship IND(B) is described as follows:"
+    },
+    {
+      "section": "103",
+      "heading": "PDF p. 8: 4.1. Rough Set Theory (41c2ae2de0b3d972:p8:103:fb34bca12da8)",
+      "pdf_page": 8,
+      "printed_page": "8 of 19",
+      "summary": "I ND(B) ="
+    },
+    {
+      "section": "104",
+      "heading": "PDF p. 8: 4.1. Rough Set Theory (41c2ae2de0b3d972:p8:104:82d6fa91b2f3)",
+      "pdf_page": 8,
+      "printed_page": "8 of 19",
+      "summary": "n (x, y)"
+    },
+    {
+      "section": "105",
+      "heading": "PDF p. 8: 4.1. Rough Set Theory (41c2ae2de0b3d972:p8:105:9a943745152e)",
+      "pdf_page": 8,
+      "printed_page": "8 of 19",
+      "summary": "(x, y) ∈ U2, ∀b ∈ B(b(x) = b(y))"
+    },
+    {
+      "section": "106",
+      "heading": "PDF p. 8: 4.1. Rough Set Theory (41c2ae2de0b3d972:p8:106:6186c8d17c53)",
+      "pdf_page": 8,
+      "printed_page": "8 of 19",
+      "summary": "o (7)"
+    },
+    {
+      "section": "107",
+      "heading": "PDF p. 8: 4.1. Rough Set Theory (41c2ae2de0b3d972:p8:107:1ede44e86593)",
+      "pdf_page": 8,
+      "printed_page": "8 of 19",
+      "summary": "The IND(B) is an equivalence relation, satisfying I ND(B) = ∩"
+    },
+    {
+      "section": "108",
+      "heading": "PDF p. 8: 4.1. Rough Set Theory (41c2ae2de0b3d972:p8:108:f5fd797ddc75)",
+      "pdf_page": 8,
+      "printed_page": "8 of 19",
+      "summary": "b∈B"
+    },
+    {
+      "section": "109",
+      "heading": "PDF p. 8: 4.1. Rough Set Theory (41c2ae2de0b3d972:p8:109:c01539cf0ae0)",
+      "pdf_page": 8,
+      "printed_page": "8 of 19",
+      "summary": "I ND({b})."
+    },
+    {
+      "section": "110",
+      "heading": "PDF p. 8: 4.1. Rough Set Theory (41c2ae2de0b3d972:p8:110:9c65eca7c757)",
+      "pdf_page": 8,
+      "printed_page": "8 of 19",
+      "summary": "The decision table are ES = (U, A, V, f ) and A = C ∪ D. The breakpoints in the do-"
+    },
+    {
+      "section": "111",
+      "heading": "PDF p. 8: 4.1. Rough Set Theory (41c2ae2de0b3d972:p8:111:6fb0fc590ab3)",
+      "pdf_page": 8,
+      "printed_page": "8 of 19",
+      "summary": "main Va are denoted as (a, c). Selecting a set of breakpoints {(a, c1a), (a, c2a), · · ·, (a, cka"
+    },
+    {
+      "section": "112",
+      "heading": "PDF p. 8: 4.1. Rough Set Theory (41c2ae2de0b3d972:p8:112:9abd0865bbeb)",
+      "pdf_page": 8,
+      "printed_page": "8 of 19",
+      "summary": "a)}"
+    },
+    {
+      "section": "113",
+      "heading": "PDF p. 8: 4.1. Rough Set Theory (41c2ae2de0b3d972:p8:113:03ce06b098fb)",
+      "pdf_page": 8,
+      "printed_page": "8 of 19",
+      "summary": "for [ha, la] within the domain Va defines the classification Pa."
+    },
+    {
+      "section": "114",
+      "heading": "PDF p. 8: 4.1. Rough Set Theory (41c2ae2de0b3d972:p8:114:bbf55a2f1e36)",
+      "pdf_page": 8,
+      "printed_page": "8 of 19",
+      "summary": "Pa = {[ca"
+    },
+    {
+      "section": "115",
+      "heading": "PDF p. 8: 4.1. Rough Set Theory (41c2ae2de0b3d972:p8:115:0e8d6f37201d)",
+      "pdf_page": 8,
+      "printed_page": "8 of 19",
+      "summary": "0, ca 1), [ca 1, ca 2), · · ·, [cka a, cka+1"
+    },
+    {
+      "section": "116",
+      "heading": "PDF p. 8: 4.1. Rough Set Theory (41c2ae2de0b3d972:p8:116:f1739065e10a)",
+      "pdf_page": 8,
+      "printed_page": "8 of 19",
+      "summary": "a]} (8)"
+    },
+    {
+      "section": "117",
+      "heading": "PDF p. 8: 4.1. Rough Set Theory (41c2ae2de0b3d972:p8:117:8cb53b9a9129)",
+      "pdf_page": 8,
+      "printed_page": "8 of 19",
+      "summary": "ha = ca"
+    },
+    {
+      "section": "118",
+      "heading": "PDF p. 8: 4.1. Rough Set Theory (41c2ae2de0b3d972:p8:118:3f70412abc76)",
+      "pdf_page": 8,
+      "printed_page": "8 of 19",
+      "summary": "0 < ca 1 < ca 2 < L < cka a < cka+1"
+    },
+    {
+      "section": "119",
+      "heading": "PDF p. 8: 4.1. Rough Set Theory (41c2ae2de0b3d972:p8:119:12f33d21f2a9)",
+      "pdf_page": 8,
+      "printed_page": "8 of 19",
+      "summary": "a = la (9)"
+    },
+    {
+      "section": "120",
+      "heading": "PDF p. 8: 4.1. Rough Set Theory (41c2ae2de0b3d972:p8:120:a46a52f46be8)",
+      "pdf_page": 8,
+      "printed_page": "8 of 19",
+      "summary": "Va = [ca"
+    },
+    {
+      "section": "121",
+      "heading": "PDF p. 8: 4.1. Rough Set Theory (41c2ae2de0b3d972:p8:121:cbf2df84a045)",
+      "pdf_page": 8,
+      "printed_page": "8 of 19",
+      "summary": "0, ca 1) ∪ [ca 1, ca 2) ∪ · · · ∪[cka a, cka+1 a] (10)"
+    },
+    {
+      "section": "122",
+      "heading": "PDF p. 8: 4.1. Rough Set Theory (41c2ae2de0b3d972:p8:122:d8ef561df876)",
+      "pdf_page": 8,
+      "printed_page": "8 of 19",
+      "summary": "Arbitrary classification P = ∪"
+    },
+    {
+      "section": "123",
+      "heading": "PDF p. 8: 4.1. Rough Set Theory (41c2ae2de0b3d972:p8:123:ee2db0ced557)",
+      "pdf_page": 8,
+      "printed_page": "8 of 19",
+      "summary": "a∈R"
+    },
+    {
+      "section": "124",
+      "heading": "PDF p. 8: 4.1. Rough Set Theory (41c2ae2de0b3d972:p8:124:3f9d4b4ba873)",
+      "pdf_page": 8,
+      "printed_page": "8 of 19",
+      "summary": "Pa constitutes a new decision-making system."
+    },
+    {
+      "section": "125",
+      "heading": "PDF p. 8: 4.1. Rough Set Theory (41c2ae2de0b3d972:p8:125:1f657e8f4bb5)",
+      "pdf_page": 8,
+      "printed_page": "8 of 19",
+      "summary": "ES ="
+    },
+    {
+      "section": "126",
+      "heading": "PDF p. 8: 4.1. Rough Set Theory (41c2ae2de0b3d972:p8:126:883fbd965de3)",
+      "pdf_page": 8,
+      "printed_page": "8 of 19",
+      "summary": "U, A, V P, f P (11)"
+    },
+    {
+      "section": "127",
+      "heading": "PDF p. 8: 4.1. Rough Set Theory (41c2ae2de0b3d972:p8:127:133df4b69bc2)",
+      "pdf_page": 8,
+      "printed_page": "8 of 19",
+      "summary": "f P(xa) = i ⇔ f (xa) ∈ [ci"
+    },
+    {
+      "section": "128",
+      "heading": "PDF p. 8: 4.1. Rough Set Theory (41c2ae2de0b3d972:p8:128:4b95f581f2b2)",
+      "pdf_page": 8,
+      "printed_page": "8 of 19",
+      "summary": "a, ci+1 a) (12) Divide the values of a conditional attribute into equidistant intervals based on specified parameters, disregarding the number of values within each interval. If the maximum and minimum values of a given attribute are xmax and xmin, respectively, and a parameter k"
+    },
+    {
+      "section": "129",
+      "heading": "PDF p. 8: 4.1. Rough Set Theory (41c2ae2de0b3d972:p8:129:269c6cf29db3)",
+      "pdf_page": 8,
+      "printed_page": "8 of 19",
+      "summary": "is specified such that the distance between intervals is δ = (xmax − xmin )/k, this can be"
+    },
+    {
+      "section": "130",
+      "heading": "PDF p. 8: 4.1. Rough Set Theory (41c2ae2de0b3d972:p8:130:3fd3907a93a2)",
+      "pdf_page": 8,
+      "printed_page": "8 of 19",
+      "summary": "expressed as xmin + iδ, i = 0, . . . ,k."
+    },
+    {
+      "section": "131",
+      "heading": "PDF p. 8: 4.1. Rough Set Theory (41c2ae2de0b3d972:p8:131:94404d096b98)",
+      "pdf_page": 8,
+      "printed_page": "8 of 19",
+      "summary": "Attribute reduction: Ensures diagnostic capability remains unchanged while retaining critical knowledge and eliminating irrelevant information. Relative reduction: If H ⊆ J, the H is a K-reduction in J, and only if the H is a K-"
+    },
+    {
+      "section": "132",
+      "heading": "PDF p. 8: 4.1. Rough Set Theory (41c2ae2de0b3d972:p8:132:bc10dde65679)",
+      "pdf_page": 8,
+      "printed_page": "8 of 19",
+      "summary": "independent subfamily of J and pos ind(H)(K) = pos ind(J)(K). The K-reductions in J are"
+    },
+    {
+      "section": "133",
+      "heading": "PDF p. 8: 4.1. Rough Set Theory (41c2ae2de0b3d972:p8:133:30bb76cd887a)",
+      "pdf_page": 8,
+      "printed_page": "8 of 19",
+      "summary": "relative reductions."
+    },
+    {
+      "section": "134",
+      "heading": "PDF p. 8: 4.1. Rough Set Theory (41c2ae2de0b3d972:p8:134:0300403a0080)",
+      "pdf_page": 8,
+      "printed_page": "8 of 19",
+      "summary": "In the ES = (U, A, V, f ), the importance of each attribute can be computed without"
+    },
+    {
+      "section": "135",
+      "heading": "PDF p. 8: 4.1. Rough Set Theory (41c2ae2de0b3d972:p8:135:adaad2eaf439)",
+      "pdf_page": 8,
+      "printed_page": "8 of 19",
+      "summary": "relying on prior knowledge based on rough set theory. ZC(D) represents the degree of dependence of attribute C on category D. When removing a specific attribute from the overall attribute set C, the change in ZC(D) can be used to evaluate the attribute importance."
+    },
+    {
+      "section": "136",
+      "heading": "PDF p. 8: 4.1. Rough Set Theory (41c2ae2de0b3d972:p8:136:1a1140fa6000)",
+      "pdf_page": 8,
+      "printed_page": "8 of 19",
+      "summary": "The attribute importance βD(Ci) is defined as follows:"
+    },
+    {
+      "section": "137",
+      "heading": "PDF p. 8: 4.1. Rough Set Theory (41c2ae2de0b3d972:p8:137:71b453cda4e5)",
+      "pdf_page": 8,
+      "printed_page": "8 of 19",
+      "summary": "βD(Ci) = ZC(D) − ZC−Ci (D)"
+    },
+    {
+      "section": "138",
+      "heading": "PDF p. 8: 4.1. Rough Set Theory (41c2ae2de0b3d972:p8:138:6fe5e6a3efc6)",
+      "pdf_page": 8,
+      "printed_page": "8 of 19",
+      "summary": "ZC(D) = 1 − ZC−Ci (D)"
+    },
+    {
+      "section": "139",
+      "heading": "PDF p. 8: 4.1. Rough Set Theory (41c2ae2de0b3d972:p8:139:808f38d498cd)",
+      "pdf_page": 8,
+      "printed_page": "8 of 19",
+      "summary": "ZC(D) (13) where ZC(D) represents the dependency level of attribute C on category D, ZC−Ci (D)"
+    },
+    {
+      "section": "140",
+      "heading": "PDF p. 8: 4.1. Rough Set Theory (41c2ae2de0b3d972:p8:140:f17444c14671)",
+      "pdf_page": 8,
+      "printed_page": "8 of 19",
+      "summary": "represents the dependency level of category D after removing attribute C, a smaller βD(Ci)"
+    },
+    {
+      "section": "141",
+      "heading": "PDF p. 8: 4.1. Rough Set Theory (41c2ae2de0b3d972:p8:141:7b09fb678c49)",
+      "pdf_page": 8,
+      "printed_page": "8 of 19",
+      "summary": "value indicates that the attribute has a lesser impact on the entire system and a smaller influence on fault diagnosis, making it an unimportant attribute. Conversely, a larger"
+    },
+    {
+      "section": "142",
+      "heading": "PDF p. 8: 4.1. Rough Set Theory (41c2ae2de0b3d972:p8:142:6bc2d0175055)",
+      "pdf_page": 8,
+      "printed_page": "8 of 19",
+      "summary": "βD(Ci) value indicates an important attribute."
+    },
+    {
+      "section": "143",
+      "heading": "PDF p. 8: 4.1. Rough Set Theory (41c2ae2de0b3d972:p8:143:34240cf531ab)",
+      "pdf_page": 8,
+      "printed_page": "8 of 19",
+      "summary": "The steps for calculating attribute weights primarily consist of the following four parts. (1) Determine the cavitation failure decision attribute D and the conditional attribute set C. (2) Establish a discretized decision table."
+    },
+    {
+      "section": "144",
+      "heading": "PDF p. 9: 4.1. Rough Set Theory (41c2ae2de0b3d972:p9:144:df1f914a4711)",
+      "pdf_page": 9,
+      "printed_page": "9 of 19",
+      "summary": "(3) Calculate the values of ZC(D) and ZC−Ci (D), respectively, using the following expres- sions:"
+    },
+    {
+      "section": "145",
+      "heading": "PDF p. 9: 4.1. Rough Set Theory (41c2ae2de0b3d972:p9:145:c6233bef427a)",
+      "pdf_page": 9,
+      "printed_page": "9 of 19",
+      "summary": "ZC(D) = |POSC(D)|"
+    },
+    {
+      "section": "146",
+      "heading": "PDF p. 9: 4.1. Rough Set Theory (41c2ae2de0b3d972:p9:146:7297e77a84e0)",
+      "pdf_page": 9,
+      "printed_page": "9 of 19",
+      "summary": "|U| (14) where |POSC(D)| denotes the number of positive regions for attributeC regarding category D, and |U| denotes the number of domains."
+    },
+    {
+      "section": "147",
+      "heading": "PDF p. 9: 4.1. Rough Set Theory (41c2ae2de0b3d972:p9:147:b7c1ca40eaaf)",
+      "pdf_page": 9,
+      "printed_page": "9 of 19",
+      "summary": "ZC−Ci (D) ="
+    },
+    {
+      "section": "148",
+      "heading": "PDF p. 9: 4.1. Rough Set Theory (41c2ae2de0b3d972:p9:148:70f26dcf7dd6)",
+      "pdf_page": 9,
+      "printed_page": "9 of 19",
+      "summary": "POSC−Ci (D) |U| (15) where POSC−Ci (D) denotes the number of positive regions in category D after removing attribute C. (4) Finally, calculate the weight for each conditional attribute as described below:"
+    },
+    {
+      "section": "149",
+      "heading": "PDF p. 9: 4.1. Rough Set Theory (41c2ae2de0b3d972:p9:149:b117f13c63b6)",
+      "pdf_page": 9,
+      "printed_page": "9 of 19",
+      "summary": "αi = βD(Ci)"
+    },
+    {
+      "section": "150",
+      "heading": "PDF p. 9: 4.1. Rough Set Theory (41c2ae2de0b3d972:p9:150:1b16b1df538b)",
+      "pdf_page": 9,
+      "printed_page": "9 of 19",
+      "summary": "n"
+    },
+    {
+      "section": "151",
+      "heading": "PDF p. 9: 4.1. Rough Set Theory (41c2ae2de0b3d972:p9:151:be27c7179a61)",
+      "pdf_page": 9,
+      "printed_page": "9 of 19",
+      "summary": "∑"
+    },
+    {
+      "section": "152",
+      "heading": "PDF p. 9: 4.1. Rough Set Theory (41c2ae2de0b3d972:p9:152:034a69bf5d96)",
+      "pdf_page": 9,
+      "printed_page": "9 of 19",
+      "summary": "i = 1"
+    },
+    {
+      "section": "153",
+      "heading": "PDF p. 9: 4.1. Rough Set Theory (41c2ae2de0b3d972:p9:153:e4823abba69d)",
+      "pdf_page": 9,
+      "printed_page": "9 of 19",
+      "summary": "βD(Ci)"
+    },
+    {
+      "section": "154",
+      "heading": "PDF p. 9: 4.1. Rough Set Theory (41c2ae2de0b3d972:p9:154:70b05f2d2cc3)",
+      "pdf_page": 9,
+      "printed_page": "9 of 19",
+      "summary": "(16) where n"
+    },
+    {
+      "section": "155",
+      "heading": "PDF p. 9: 4.1. Rough Set Theory (41c2ae2de0b3d972:p9:155:be27c7179a61)",
+      "pdf_page": 9,
+      "printed_page": "9 of 19",
+      "summary": "∑"
+    },
+    {
+      "section": "156",
+      "heading": "PDF p. 9: 4.1. Rough Set Theory (41c2ae2de0b3d972:p9:156:034a69bf5d96)",
+      "pdf_page": 9,
+      "printed_page": "9 of 19",
+      "summary": "i = 1"
+    },
+    {
+      "section": "157",
+      "heading": "PDF p. 9: 4.1. Rough Set Theory (41c2ae2de0b3d972:p9:157:0e905043e314)",
+      "pdf_page": 9,
+      "printed_page": "9 of 19",
+      "summary": "βD(Ci) represents the sum of all condition attribute weights."
+    },
+    {
+      "section": "158",
+      "heading": "PDF p. 9: 4.2. Convolutional Neural Network (41c2ae2de0b3d972:p9:158:12ed83b868e4)",
+      "pdf_page": 9,
+      "printed_page": "9 of 19",
+      "summary": "4.2. Convolutional Neural Network A convolutional neural network (CNN), a typical feedforward neural network, features sparse connectivity and weight sharing. Sparse connectivity, through spatial topological structures, creates a non-fully connected relationship between adjacent layers, reducing the number of parameters for model training. Weight sharing mainly serves to prevent algorithmic overfitting. The CNNs have been widely applied in fields such as image recognition and fault diagnosis [34]. Depending on the type of input data, the CNN architectures can be categorized into 1D (one-dimensional), 2D (two-dimensional), and 3D (three-dimensional) models. Since the signals collected in this study, such as pressure and flow rate signals of the piston pump, are data-type signals, the 1D CNN is selected for fault diagnosis, with its network"
+    },
+    {
+      "section": "159",
+      "heading": "PDF p. 9: 4.2. Convolutional Neural Network (41c2ae2de0b3d972:p9:159:cf2c954145a2)",
+      "pdf_page": 9,
+      "printed_page": "9 of 19",
+      "summary": "structure illustrated in Figure 6. The 1D CNN architecture comprises an input layer,"
+    },
+    {
+      "section": "160",
+      "heading": "PDF p. 9: 4.2. Convolutional Neural Network (41c2ae2de0b3d972:p9:160:6a3828599039)",
+      "pdf_page": 9,
+      "printed_page": "9 of 19",
+      "summary": "convolutional layers, pooling layers, fully connected layers, and an output layer. During the early feature extraction phase of the CNN, convolutional layers and pooling layers are alternately utilized to extract features from the input data. Near the output layer, a conventional multi-layer neural network structure is employed. In the convolutional layer, the convolution kernel performs a convolution operation on the feature vectors output by the previous layer. A nonlinear activation function is then used to construct the output feature vectors. The output of each convolutional layer corresponds to the convolution results of multiple input features, and its mathematical model can be described as follows: x(l)"
+    },
+    {
+      "section": "161",
+      "heading": "PDF p. 9: 4.2. Convolutional Neural Network (41c2ae2de0b3d972:p9:161:e14123b83545)",
+      "pdf_page": 9,
+      "printed_page": "9 of 19",
+      "summary": "j = f"
+    },
+    {
+      "section": "162",
+      "heading": "PDF p. 9: 4.2. Convolutional Neural Network (41c2ae2de0b3d972:p9:162:be27c7179a61)",
+      "pdf_page": 9,
+      "printed_page": "9 of 19",
+      "summary": "∑"
+    },
+    {
+      "section": "163",
+      "heading": "PDF p. 9: 4.2. Convolutional Neural Network (41c2ae2de0b3d972:p9:163:cd1e76302594)",
+      "pdf_page": 9,
+      "printed_page": "9 of 19",
+      "summary": "d k(l) j,d ∗ x(l−1) d + b(l) j ! (17) where l denotes the number of network layers, j represents the number of channels, f is the activation function, k(l) j,d is the dth vector in the jth convolution kernel, and b(l) j is the network bias term."
+    },
+    {
+      "section": "164",
+      "heading": "PDF p. 10: 4.2. Convolutional Neural Network (41c2ae2de0b3d972:p10:164:803c161f29a7)",
+      "pdf_page": 10,
+      "printed_page": "10 of 19",
+      "summary": "Filter stage Classification classSample Pooling layer Fully connected layer Softmax layer Convolutional layer Pooling layer Convolutional layer"
+    },
+    {
+      "section": "165",
+      "heading": "PDF p. 10: 4.2. Convolutional Neural Network (41c2ae2de0b3d972:p10:165:5eda25af3b15)",
+      "pdf_page": 10,
+      "printed_page": "10 of 19",
+      "summary": "Figure 6. Schematic diagram of the 1D CNN architecture."
+    },
+    {
+      "section": "166",
+      "heading": "PDF p. 10: 4.2. Convolutional Neural Network (41c2ae2de0b3d972:p10:166:5d9452643676)",
+      "pdf_page": 10,
+      "printed_page": "10 of 19",
+      "summary": "The pooling layer maps data from the convolutional layer, typically employing a max pooling operator. This operator extracts local maxima from data features, thereby reducing the number of training parameters while enhancing feature robustness. The max pooling function can be described as T(l+1)"
+    },
+    {
+      "section": "167",
+      "heading": "PDF p. 10: 4.2. Convolutional Neural Network (41c2ae2de0b3d972:p10:167:48cb79ea7ba2)",
+      "pdf_page": 10,
+      "printed_page": "10 of 19",
+      "summary": "j = max"
+    },
+    {
+      "section": "168",
+      "heading": "PDF p. 10: 4.2. Convolutional Neural Network (41c2ae2de0b3d972:p10:168:b6aa90ae7804)",
+      "pdf_page": 10,
+      "printed_page": "10 of 19",
+      "summary": "(j−1)W+1≤t≤jW"
+    },
+    {
+      "section": "169",
+      "heading": "PDF p. 10: 4.2. Convolutional Neural Network (41c2ae2de0b3d972:p10:169:80ee17287030)",
+      "pdf_page": 10,
+      "printed_page": "10 of 19",
+      "summary": "n ml j(t) o (18) where ml j(t) is the jth feature vector in thelth pooling layer,t ranges over [(j − 1)W + 1, jW], W is the pooling width, T(l+1) j is the value of the l + 1th layer neuron. The output of the 1D CNN employs the Softmax classifier to address the fault classifi- cation problem. The function can be expressed as"
+    },
+    {
+      "section": "170",
+      "heading": "PDF p. 10: 4.2. Convolutional Neural Network (41c2ae2de0b3d972:p10:170:38db9ff4c9d1)",
+      "pdf_page": 10,
+      "printed_page": "10 of 19",
+      "summary": "O = f (bo + wo fv) (19)"
+    },
+    {
+      "section": "171",
+      "heading": "PDF p. 10: 4.2. Convolutional Neural Network (41c2ae2de0b3d972:p10:171:3f472cdc088c)",
+      "pdf_page": 10,
+      "printed_page": "10 of 19",
+      "summary": "where bo and wo represent the bias vector and weight matrix, respectively, and fv denotes the feature vector."
+    },
+    {
+      "section": "172",
+      "heading": "PDF p. 10: 5. Fault Diagnosis Process and Results (41c2ae2de0b3d972:p10:172:221eb474e115)",
+      "pdf_page": 10,
+      "printed_page": "10 of 19",
+      "summary": "5. Fault Diagnosis Process and Results"
+    },
+    {
+      "section": "173",
+      "heading": "PDF p. 10: 5.1. Fault Diagnosis Model (41c2ae2de0b3d972:p10:173:96e3496acfe2)",
+      "pdf_page": 10,
+      "printed_page": "10 of 19",
+      "summary": "5.1. Fault Diagnosis Model This paper puts forward an intelligent fault diagnosis method based on the rough"
+    },
+    {
+      "section": "174",
+      "heading": "PDF p. 10: 5.1. Fault Diagnosis Model (41c2ae2de0b3d972:p10:174:12fc60a3f2a5)",
+      "pdf_page": 10,
+      "printed_page": "10 of 19",
+      "summary": "set attribute weighted convolutional neural network (RSAW-CNN). As shown in Figure 7,"
+    },
+    {
+      "section": "175",
+      "heading": "PDF p. 10: 5.1. Fault Diagnosis Model (41c2ae2de0b3d972:p10:175:c6b46f8ec494)",
+      "pdf_page": 10,
+      "printed_page": "10 of 19",
+      "summary": "the workflow and architecture of this state recognition method are presented. The core architecture consists of the following components: data input layer, rough-set (RS)-based attribute weight assignment layer, convolutional layers, pooling layers, fully connected layers, result output layer, and RS-rule-based auxiliary decision-making layer. (1) Data input layer. A transient computational fluid dynamics (CFD) model of the axial piston pump is established. This CFD model is used to generate signals (e.g., flow rate and pressure) for the healthy axial piston pump; meanwhile, based on the cavitation mechanism of the piston pump, it simulates flow rate, pressure, and other signals under different cavitation levels. Both the healthy and cavitation fault signals are collected as the original dataset for subsequent processing."
+    },
+    {
+      "section": "176",
+      "heading": "PDF p. 11: 5.1. Fault Diagnosis Model (41c2ae2de0b3d972:p11:176:c71ea000b6b6)",
+      "pdf_page": 11,
+      "printed_page": "11 of 19",
+      "summary": "ReLU Conv1D BatchNorm Max pooling ReLU Conv1D BatchNorm GlobalAveragePooling ReLU Dense Dropout Channel Re-weighting Layer Based on RS Dynamic parameter adjustment Softmax (Results) ReLU Dense Dropout Explainable Diagnosis Based on RS rules Classification of Cavitation Failures"
+    },
+    {
+      "section": "177",
+      "heading": "PDF p. 11: 5.1. Fault Diagnosis Model (41c2ae2de0b3d972:p11:177:407fca313700)",
+      "pdf_page": 11,
+      "printed_page": "11 of 19",
+      "summary": "Figure 7. Flowchart of the RSAW-CNN-based cavitation fault diagnosis model."
+    },
+    {
+      "section": "178",
+      "heading": "PDF p. 11: 5.1. Fault Diagnosis Model (41c2ae2de0b3d972:p11:178:9369fb4e7856)",
+      "pdf_page": 11,
+      "printed_page": "11 of 19",
+      "summary": "(2) Rough set attribute weighted layer. The input channel signals are preprocessed to identify condition attributes and de- cision attributes for plunger pump cavitation faults based on rough set theory, thereby establishing the original fault decision table. The table is then discretized to obtain a dis- cretized decision table. Attribute dependencies are calculated to determine channel weights, which are dynamically adjusted to highlight key channel information most relevant to cavitation faults. This process not only optimizes feature extraction but also significantly enhances the interpretability of the network model. (3) Convolutional layers. The convolutional layer module consists of two one-dimensional convolutional layers designed to extract local features from the input signal. The ReLU activation function is then applied to provide nonlinear transformation capabilities, enabling the model to learn more complex feature relationships. Concurrently, data normalization is employed to accelerate training convergence and improve the model’s overall stability. (4) Pooling layers. Max pooling and global average pooling are implemented. These operations reduce the number of parameters while preserving the most significant features, thereby enhancing the model’s anti-interference ability. (5) Fully connected layers. Two fully connected layers are employed. The first layer integrates the extracted local"
+    },
+    {
+      "section": "179",
+      "heading": "PDF p. 11: 5.1. Fault Diagnosis Model (41c2ae2de0b3d972:p11:179:c26b7bae4990)",
+      "pdf_page": 11,
+      "printed_page": "11 of 19",
+      "summary": "features into a global representation, while the second layer functions as the classifier for cavitation faults. A Dropout layer is also incorporated to further prevent overfitting. (6) Result output layer and RS rule-based auxiliary decision-making layer. This layer outputs the classification results for cavitation faults. Based on rough set theory, we first construct the initial decision table for piston pump cavitation faults. Then, through data discretization, we obtain a discrete decision table. Next, we apply genetic algorithms for attribute reduction, extracting the minimal reduced attribute set and its corresponding decision rules. These rules are used to assist in cavitation fault diagnosis, effectively enhancing the stability, interpretability, and credibility of the RSAW-CNN model. This approach meets the industrial demand for trustworthy artificial intelligence models."
+    },
+    {
+      "section": "180",
+      "heading": "PDF p. 11: 5.1. Fault Diagnosis Model (41c2ae2de0b3d972:p11:180:da39584f0cb5)",
+      "pdf_page": 11,
+      "printed_page": "11 of 19",
+      "summary": "Table 2 presents the parameters of the fault diagnosis model. The configured model"
+    },
+    {
+      "section": "181",
+      "heading": "PDF p. 11: 5.1. Fault Diagnosis Model (41c2ae2de0b3d972:p11:181:72a7e518bae8)",
+      "pdf_page": 11,
+      "printed_page": "11 of 19",
+      "summary": "parameters primarily include input shape, rough set attribute weighted layer, convolution layer, pooling layer, dense layer, Softmax layer, and optimizer."
+    },
+    {
+      "section": "182",
+      "heading": "PDF p. 12: 5.1. Fault Diagnosis Model (41c2ae2de0b3d972:p12:182:efb69d931a0f)",
+      "pdf_page": 12,
+      "printed_page": "12 of 19",
+      "summary": "Table 2. Parameters of the RSAW-CNN-based cavitation fault diagnosis model."
+    },
+    {
+      "section": "183",
+      "heading": "PDF p. 12: 5.1. Fault Diagnosis Model (41c2ae2de0b3d972:p12:183:cf8662f52a0c)",
+      "pdf_page": 12,
+      "printed_page": "12 of 19",
+      "summary": "Model 1D CNN Input shape (4800, 5)"
+    },
+    {
+      "section": "184",
+      "heading": "PDF p. 12: 5.1. Fault Diagnosis Model (41c2ae2de0b3d972:p12:184:e93e7d72f924)",
+      "pdf_page": 12,
+      "printed_page": "12 of 19",
+      "summary": "Rough set attribute weighted layer Initial weight = [0.343707, 0.339648,"
+    },
+    {
+      "section": "185",
+      "heading": "PDF p. 12: 5.1. Fault Diagnosis Model (41c2ae2de0b3d972:p12:185:6aef86b561fa)",
+      "pdf_page": 12,
+      "printed_page": "12 of 19",
+      "summary": "0.125846, 0.096075, 0.094724]"
+    },
+    {
+      "section": "186",
+      "heading": "PDF p. 12: 5.1. Fault Diagnosis Model (41c2ae2de0b3d972:p12:186:a6ea2a21de9c)",
+      "pdf_page": 12,
+      "printed_page": "12 of 19",
+      "summary": "Convolution layer 1 Filters = 16, Kernel size = 3,"
+    },
+    {
+      "section": "187",
+      "heading": "PDF p. 12: 5.1. Fault Diagnosis Model (41c2ae2de0b3d972:p12:187:5a6dabb7885c)",
+      "pdf_page": 12,
+      "printed_page": "12 of 19",
+      "summary": "Activation = ‘ReLU’"
+    },
+    {
+      "section": "188",
+      "heading": "PDF p. 12: 5.1. Fault Diagnosis Model (41c2ae2de0b3d972:p12:188:6b8db4b0bb42)",
+      "pdf_page": 12,
+      "printed_page": "12 of 19",
+      "summary": "Max pooling layer Pool size = 2"
+    },
+    {
+      "section": "189",
+      "heading": "PDF p. 12: 5.1. Fault Diagnosis Model (41c2ae2de0b3d972:p12:189:ca5a341fe0b5)",
+      "pdf_page": 12,
+      "printed_page": "12 of 19",
+      "summary": "Convolution layer 2 Filters = 32, Kernel size = 3,"
+    },
+    {
+      "section": "190",
+      "heading": "PDF p. 12: 5.1. Fault Diagnosis Model (41c2ae2de0b3d972:p12:190:5a6dabb7885c)",
+      "pdf_page": 12,
+      "printed_page": "12 of 19",
+      "summary": "Activation = ‘ReLU’"
+    },
+    {
+      "section": "191",
+      "heading": "PDF p. 12: 5.1. Fault Diagnosis Model (41c2ae2de0b3d972:p12:191:919b4e6329c4)",
+      "pdf_page": 12,
+      "printed_page": "12 of 19",
+      "summary": "Global average pooling Pool size = 2"
+    },
+    {
+      "section": "192",
+      "heading": "PDF p. 12: 5.1. Fault Diagnosis Model (41c2ae2de0b3d972:p12:192:137eb3b970a3)",
+      "pdf_page": 12,
+      "printed_page": "12 of 19",
+      "summary": "Dense layer 1 Dropout (0.3) + ReLU Dense layer 2 Dropout (0.2) + ReLU Softmax layer Classification of Cavitation Failures Optimizer Adam"
+    },
+    {
+      "section": "193",
+      "heading": "PDF p. 12: 5.2. Fault Diagnosis Process (41c2ae2de0b3d972:p12:193:af6bc577ec77)",
+      "pdf_page": 12,
+      "printed_page": "12 of 19",
+      "summary": "5.2. Fault Diagnosis Process The piston pump operates at an outlet pressure of 30 MPa and a rotational speed of 1800 r/min. Cavitation of varying degrees is induced by adjusting the inlet pressure of the"
+    },
+    {
+      "section": "194",
+      "heading": "PDF p. 12: 5.2. Fault Diagnosis Process (41c2ae2de0b3d972:p12:194:9113dc765131)",
+      "pdf_page": 12,
+      "printed_page": "12 of 19",
+      "summary": "piston pump. Specifically, inlet pressures of 0.4 MPa, 0.3 MPa, 0.2 MPa, and 0.1 MPa are set,"
+    },
+    {
+      "section": "195",
+      "heading": "PDF p. 12: 5.2. Fault Diagnosis Process (41c2ae2de0b3d972:p12:195:5086947be6f9)",
+      "pdf_page": 12,
+      "printed_page": "12 of 19",
+      "summary": "which represent four cavitation levels: normal, no cavitation, mild cavitation, and severe cavitation. A total of 4800 datasets are collected across the four cavitation levels (one set corresponding to a 5 s continuous operation cycle of the piston pump), with 1200 sets per level to ensure balanced sample distribution. Among these, training samples constitute 80% of the total (3840 sets) for model training and parameter optimization, while test samples comprise the remaining 20% (960 sets) for independent validation of diagnostic"
+    },
+    {
+      "section": "196",
+      "heading": "PDF p. 12: 5.2. Fault Diagnosis Process (41c2ae2de0b3d972:p12:196:8d8c0723a18d)",
+      "pdf_page": 12,
+      "printed_page": "12 of 19",
+      "summary": "performance, as shown in Table 3."
+    },
+    {
+      "section": "197",
+      "heading": "PDF p. 12: 5.2. Fault Diagnosis Process (41c2ae2de0b3d972:p12:197:a9462ce4f7ca)",
+      "pdf_page": 12,
+      "printed_page": "12 of 19",
+      "summary": "Table 3. Four cavitation levels and fault data."
+    },
+    {
+      "section": "198",
+      "heading": "PDF p. 12: 5.2. Fault Diagnosis Process (41c2ae2de0b3d972:p12:198:a3fad847639b)",
+      "pdf_page": 12,
+      "printed_page": "12 of 19",
+      "summary": "Inlet Pressure (MPa) Cavitation Rate (%) Cavitation Severity Total Samples Training Samples Test Samples"
+    },
+    {
+      "section": "199",
+      "heading": "PDF p. 12: 5.2. Fault Diagnosis Process (41c2ae2de0b3d972:p12:199:641adb0212c5)",
+      "pdf_page": 12,
+      "printed_page": "12 of 19",
+      "summary": "0.4 MPa 0 Normal 1200 960 240"
+    },
+    {
+      "section": "200",
+      "heading": "PDF p. 12: 5.2. Fault Diagnosis Process (41c2ae2de0b3d972:p12:200:2ba737051d7b)",
+      "pdf_page": 12,
+      "printed_page": "12 of 19",
+      "summary": "0.3 MPa 1.0% Mild 1200 960 240"
+    },
+    {
+      "section": "201",
+      "heading": "PDF p. 12: 5.2. Fault Diagnosis Process (41c2ae2de0b3d972:p12:201:fae55184aa1d)",
+      "pdf_page": 12,
+      "printed_page": "12 of 19",
+      "summary": "0.2 MPa 2.0% Moderate 1200 960 240"
+    },
+    {
+      "section": "202",
+      "heading": "PDF p. 12: 5.2. Fault Diagnosis Process (41c2ae2de0b3d972:p12:202:d9e561242134)",
+      "pdf_page": 12,
+      "printed_page": "12 of 19",
+      "summary": "0.1 MPa 8.0% Severe 1200 960 240"
+    },
+    {
+      "section": "203",
+      "heading": "PDF p. 12: 5.2. Fault Diagnosis Process (41c2ae2de0b3d972:p12:203:b4757a949b05)",
+      "pdf_page": 12,
+      "printed_page": "12 of 19",
+      "summary": "This paper applies wavelet transform noise filtering to the acquired signals. The dbN wavelet family is selected for signal decomposition and reconstruction. The signal undergoes five-level decomposition and reconstruction using wavelet basis functions. The noise-reduced signals achieve a signal-to-noise ratio exceeding 30 dB, demonstrating effective noise reduction. Computing attribute weights and extracting rules based on rough set theory. Features are extracted based on the rough set theory. The domain U represents 4800 sample datasets. The conditional attributes C1–C5 are outlet pressure, outlet flow rate, inlet flow rate, piston chamber pressure, and piston chamber volume. The decision attribute D is categorized as normal, slight cavitation, moderate cavitation, and severe cavitation, labeled as classes 0, 1, 2, and 3, respectively. This constructs the decision table for cavitation faults, as shown in"
+    },
+    {
+      "section": "204",
+      "heading": "PDF p. 12: 5.2. Fault Diagnosis Process (41c2ae2de0b3d972:p12:204:070926343a4f)",
+      "pdf_page": 12,
+      "printed_page": "12 of 19",
+      "summary": "Table 4."
+    },
+    {
+      "section": "205",
+      "heading": "PDF p. 13: 5.2. Fault Diagnosis Process (41c2ae2de0b3d972:p13:205:d2c42af13967)",
+      "pdf_page": 13,
+      "printed_page": "13 of 19",
+      "summary": "Table 4. Decision table for cavitation failures."
+    },
+    {
+      "section": "206",
+      "heading": "PDF p. 13: 5.2. Fault Diagnosis Process (41c2ae2de0b3d972:p13:206:712d6f7ed5ea)",
+      "pdf_page": 13,
+      "printed_page": "13 of 19",
+      "summary": "Samples C 1 C2 C3 C4 C5 D"
+    },
+    {
+      "section": "207",
+      "heading": "PDF p. 13: 5.2. Fault Diagnosis Process (41c2ae2de0b3d972:p13:207:f55e79e156a5)",
+      "pdf_page": 13,
+      "printed_page": "13 of 19",
+      "summary": "1 30.000486 32.717197 28.460391 0.194822 0.001425 0"
+    },
+    {
+      "section": "208",
+      "heading": "PDF p. 13: 5.2. Fault Diagnosis Process (41c2ae2de0b3d972:p13:208:b598d52f1891)",
+      "pdf_page": 13,
+      "printed_page": "13 of 19",
+      "summary": "2 29.998681 32.825382 29.805336 0.193485 0.001429 0"
+    },
+    {
+      "section": "209",
+      "heading": "PDF p. 13: 5.2. Fault Diagnosis Process (41c2ae2de0b3d972:p13:209:e777e6957c85)",
+      "pdf_page": 13,
+      "printed_page": "13 of 19",
+      "summary": ". . . . . . . . . . . . . . . . . . . . ."
+    },
+    {
+      "section": "210",
+      "heading": "PDF p. 13: 5.2. Fault Diagnosis Process (41c2ae2de0b3d972:p13:210:d539a197af59)",
+      "pdf_page": 13,
+      "printed_page": "13 of 19",
+      "summary": "601 29.997748 32.008094 29.603951 0.098347 0.001444 1"
+    },
+    {
+      "section": "211",
+      "heading": "PDF p. 13: 5.2. Fault Diagnosis Process (41c2ae2de0b3d972:p13:211:9576a02b9e78)",
+      "pdf_page": 13,
+      "printed_page": "13 of 19",
+      "summary": "602 29.995564 31.560013 30.328955 0.080565 0.001451 1"
+    },
+    {
+      "section": "212",
+      "heading": "PDF p. 13: 5.2. Fault Diagnosis Process (41c2ae2de0b3d972:p13:212:e777e6957c85)",
+      "pdf_page": 13,
+      "printed_page": "13 of 19",
+      "summary": ". . . . . . . . . . . . . . . . . . . . ."
+    },
+    {
+      "section": "213",
+      "heading": "PDF p. 13: 5.2. Fault Diagnosis Process (41c2ae2de0b3d972:p13:213:e9b2ea6f7c27)",
+      "pdf_page": 13,
+      "printed_page": "13 of 19",
+      "summary": "4800 30.002306 30.606237 38.107013 0.042861 0.002342 3"
+    },
+    {
+      "section": "214",
+      "heading": "PDF p. 13: 5.2. Fault Diagnosis Process (41c2ae2de0b3d972:p13:214:09e45c91520e)",
+      "pdf_page": 13,
+      "printed_page": "13 of 19",
+      "summary": "The core of rough set theory lies in indistinguishable relations and equivalence classes, requiring the discretization of continuous attributes. Signals such as the outlet pressure of the piston pump are continuous and must be discretized. After equidistant discretization of the decision table for piston pump cavitation faults, the resulting discrete cavitation table"
+    },
+    {
+      "section": "215",
+      "heading": "PDF p. 13: 5.2. Fault Diagnosis Process (41c2ae2de0b3d972:p13:215:7d4d03bfb08f)",
+      "pdf_page": 13,
+      "printed_page": "13 of 19",
+      "summary": "is shown in Table 5."
+    },
+    {
+      "section": "216",
+      "heading": "PDF p. 13: 5.2. Fault Diagnosis Process (41c2ae2de0b3d972:p13:216:6bd03b2a1550)",
+      "pdf_page": 13,
+      "printed_page": "13 of 19",
+      "summary": "Table 5. Discrete cavitation table for piston pump."
+    },
+    {
+      "section": "217",
+      "heading": "PDF p. 13: 5.2. Fault Diagnosis Process (41c2ae2de0b3d972:p13:217:712d6f7ed5ea)",
+      "pdf_page": 13,
+      "printed_page": "13 of 19",
+      "summary": "Samples C 1 C2 C3 C4 C5 D"
+    },
+    {
+      "section": "218",
+      "heading": "PDF p. 13: 5.2. Fault Diagnosis Process (41c2ae2de0b3d972:p13:218:e5d16ec82345)",
+      "pdf_page": 13,
+      "printed_page": "13 of 19",
+      "summary": "1 1 3 1 0 0 0"
+    },
+    {
+      "section": "219",
+      "heading": "PDF p. 13: 5.2. Fault Diagnosis Process (41c2ae2de0b3d972:p13:219:985c036e5629)",
+      "pdf_page": 13,
+      "printed_page": "13 of 19",
+      "summary": "2 1 3 2 0 0 0"
+    },
+    {
+      "section": "220",
+      "heading": "PDF p. 13: 5.2. Fault Diagnosis Process (41c2ae2de0b3d972:p13:220:e777e6957c85)",
+      "pdf_page": 13,
+      "printed_page": "13 of 19",
+      "summary": ". . . . . . . . . . . . . . . . . . . . ."
+    },
+    {
+      "section": "221",
+      "heading": "PDF p. 13: 5.2. Fault Diagnosis Process (41c2ae2de0b3d972:p13:221:026cd7f208d1)",
+      "pdf_page": 13,
+      "printed_page": "13 of 19",
+      "summary": "601 1 3 1 0 0 1"
+    },
+    {
+      "section": "222",
+      "heading": "PDF p. 13: 5.2. Fault Diagnosis Process (41c2ae2de0b3d972:p13:222:4e9b88c4860b)",
+      "pdf_page": 13,
+      "printed_page": "13 of 19",
+      "summary": "602 1 3 1 0 0 1"
+    },
+    {
+      "section": "223",
+      "heading": "PDF p. 13: 5.2. Fault Diagnosis Process (41c2ae2de0b3d972:p13:223:e777e6957c85)",
+      "pdf_page": 13,
+      "printed_page": "13 of 19",
+      "summary": ". . . . . . . . . . . . . . . . . . . . ."
+    },
+    {
+      "section": "224",
+      "heading": "PDF p. 13: 5.2. Fault Diagnosis Process (41c2ae2de0b3d972:p13:224:b51de550ef85)",
+      "pdf_page": 13,
+      "printed_page": "13 of 19",
+      "summary": "4800 1 3 3 0 1 3"
+    },
+    {
+      "section": "225",
+      "heading": "PDF p. 13: 5.2. Fault Diagnosis Process (41c2ae2de0b3d972:p13:225:c675f5627f32)",
+      "pdf_page": 13,
+      "printed_page": "13 of 19",
+      "summary": "The attribute importance and weights for the five input channels (conditional at-"
+    },
+    {
+      "section": "226",
+      "heading": "PDF p. 13: 5.2. Fault Diagnosis Process (41c2ae2de0b3d972:p13:226:0ddff2b4f441)",
+      "pdf_page": 13,
+      "printed_page": "13 of 19",
+      "summary": "tributes) are calculated according to Equation (16), as shown in Table 6."
+    },
+    {
+      "section": "227",
+      "heading": "PDF p. 13: 5.2. Fault Diagnosis Process (41c2ae2de0b3d972:p13:227:a5b6e433437f)",
+      "pdf_page": 13,
+      "printed_page": "13 of 19",
+      "summary": "Table 6. Rough set attribute weight table."
+    },
+    {
+      "section": "228",
+      "heading": "PDF p. 13: 5.2. Fault Diagnosis Process (41c2ae2de0b3d972:p13:228:54262ecdeac5)",
+      "pdf_page": 13,
+      "printed_page": "13 of 19",
+      "summary": "Condition Attribute Attribute Importance Weight Condition attribute 1 0.105833 0.343707 Condition attribute 2 0.104583 0.339648 Condition attribute 3 0.038750 0.125846 Condition attribute 4 0.029583 0.096075 Condition attribute 5 0.029167 0.094724 Compared to classical attribute reduction algorithms, the genetic algorithm is more suitable for handling large-scale and high-dimensional data, and it is less prone to becoming trapped in local optima, thereby having a higher probability of finding the global optimal reduction subset. Using attribute reduction based on the genetic algorithm, five reduced conditional attributes are obtained: outlet pressure, outlet flow rate, inlet flow rate, piston chamber pressure, and piston chamber volume. We have explicitly set the key parameters of the genetic algorithm. The population size is 335; the maximum number of iterations is 200; the crossover method adopts single-point crossover with a crossover probability of 0.8; the mutation method uses bit-flipping mutation with a mutation probability of 0.01. Meanwhile, we have clarified the core mechanism of the algorithm: each individual is encoded as a binary string, whose length is equal to the number of original conditional attributes. A bit value of 1 indicates that the corresponding attribute is selected into the reduced subset,"
+    },
+    {
+      "section": "229",
+      "heading": "PDF p. 13: 5.2. Fault Diagnosis Process (41c2ae2de0b3d972:p13:229:577178205c8f)",
+      "pdf_page": 13,
+      "printed_page": "13 of 19",
+      "summary": "while 0 indicates elimination. The fitness function is defined as Fitness = 0.9 × classification"
+    },
+    {
+      "section": "230",
+      "heading": "PDF p. 13: 5.2. Fault Diagnosis Process (41c2ae2de0b3d972:p13:230:a821851a8f52)",
+      "pdf_page": 13,
+      "printed_page": "13 of 19",
+      "summary": "accuracy + 0.1 × (1 − reduction rate). This function aims to balance classification accuracy"
+    },
+    {
+      "section": "231",
+      "heading": "PDF p. 14: 5.2. Fault Diagnosis Process (41c2ae2de0b3d972:p14:231:53ba8845f56f)",
+      "pdf_page": 14,
+      "printed_page": "14 of 19",
+      "summary": "and the parsimony of the attribute set, where classification accuracy refers to the accuracy of the decision table composed of the subset obtained through rough set classification, and reduction rate is the ratio of the size of the reduced subset to the size of the original attribute set. The weight coefficient of 0.9 implies that we prioritize maintaining high classification performance. Retaining the reduced attributes and removing duplicate rows yields the"
+    },
+    {
+      "section": "232",
+      "heading": "PDF p. 14: 5.2. Fault Diagnosis Process (41c2ae2de0b3d972:p14:232:da79365b5b34)",
+      "pdf_page": 14,
+      "printed_page": "14 of 19",
+      "summary": "minimal decision table presented in Table 7."
+    },
+    {
+      "section": "233",
+      "heading": "PDF p. 14: 5.2. Fault Diagnosis Process (41c2ae2de0b3d972:p14:233:11e800d30ebf)",
+      "pdf_page": 14,
+      "printed_page": "14 of 19",
+      "summary": "Table 7. Minimal decision table."
+    },
+    {
+      "section": "234",
+      "heading": "PDF p. 14: 5.2. Fault Diagnosis Process (41c2ae2de0b3d972:p14:234:712d6f7ed5ea)",
+      "pdf_page": 14,
+      "printed_page": "14 of 19",
+      "summary": "Samples C 1 C2 C3 C4 C5 D"
+    },
+    {
+      "section": "235",
+      "heading": "PDF p. 14: 5.2. Fault Diagnosis Process (41c2ae2de0b3d972:p14:235:e5d16ec82345)",
+      "pdf_page": 14,
+      "printed_page": "14 of 19",
+      "summary": "1 1 3 1 0 0 0"
+    },
+    {
+      "section": "236",
+      "heading": "PDF p. 14: 5.2. Fault Diagnosis Process (41c2ae2de0b3d972:p14:236:985c036e5629)",
+      "pdf_page": 14,
+      "printed_page": "14 of 19",
+      "summary": "2 1 3 2 0 0 0"
+    },
+    {
+      "section": "237",
+      "heading": "PDF p. 14: 5.2. Fault Diagnosis Process (41c2ae2de0b3d972:p14:237:e777e6957c85)",
+      "pdf_page": 14,
+      "printed_page": "14 of 19",
+      "summary": ". . . . . . . . . . . . . . . . . . . . ."
+    },
+    {
+      "section": "238",
+      "heading": "PDF p. 14: 5.2. Fault Diagnosis Process (41c2ae2de0b3d972:p14:238:1ef23f8aa8c0)",
+      "pdf_page": 14,
+      "printed_page": "14 of 19",
+      "summary": "65 1 3 1 0 0 1"
+    },
+    {
+      "section": "239",
+      "heading": "PDF p. 14: 5.2. Fault Diagnosis Process (41c2ae2de0b3d972:p14:239:4325061d96a1)",
+      "pdf_page": 14,
+      "printed_page": "14 of 19",
+      "summary": "66 1 3 2 0 0 1"
+    },
+    {
+      "section": "240",
+      "heading": "PDF p. 14: 5.2. Fault Diagnosis Process (41c2ae2de0b3d972:p14:240:e777e6957c85)",
+      "pdf_page": 14,
+      "printed_page": "14 of 19",
+      "summary": ". . . . . . . . . . . . . . . . . . . . ."
+    },
+    {
+      "section": "241",
+      "heading": "PDF p. 14: 5.2. Fault Diagnosis Process (41c2ae2de0b3d972:p14:241:9f7a854d8712)",
+      "pdf_page": 14,
+      "printed_page": "14 of 19",
+      "summary": "335 1 2 1 0 1 3"
+    },
+    {
+      "section": "242",
+      "heading": "PDF p. 14: 5.2. Fault Diagnosis Process (41c2ae2de0b3d972:p14:242:399e0114c6d0)",
+      "pdf_page": 14,
+      "printed_page": "14 of 19",
+      "summary": "The decision rules derived from rough sets are shown in Table 8. Each rule consists of"
+    },
+    {
+      "section": "243",
+      "heading": "PDF p. 14: 5.2. Fault Diagnosis Process (41c2ae2de0b3d972:p14:243:173af30fe2af)",
+      "pdf_page": 14,
+      "printed_page": "14 of 19",
+      "summary": "conditional attributes (different monitoring features) and a decision attribute (cavitation fault type or severity), forming a conditional logic. For example, Rule 1 can be interpreted as follows: If the outlet pressure is in the range of 29.9701 MPa to 30.0237 MPa, the outlet"
+    },
+    {
+      "section": "244",
+      "heading": "PDF p. 14: 5.2. Fault Diagnosis Process (41c2ae2de0b3d972:p14:244:cfc449f3b4d4)",
+      "pdf_page": 14,
+      "printed_page": "14 of 19",
+      "summary": "flow rate is in 30.4636 mL/r to 34.3511 mL/r, the inlet flow rate is in 24.2675 mL/r to 29.7890"
+    },
+    {
+      "section": "245",
+      "heading": "PDF p. 14: 5.2. Fault Diagnosis Process (41c2ae2de0b3d972:p14:245:dd43246636ac)",
+      "pdf_page": 14,
+      "printed_page": "14 of 19",
+      "summary": "mL/r, the piston chamber pressure is in 0.0576 MPa to 7.7585 MPa, and the piston chamber volume is in 0.0019 L to 0.0024 L, then the decision result is normal. The Right-Hand Side Coverage is 0.016667, and the RHS Accuracy is 0.454545. These rules transform the implicit features of piston pump cavitation faults into interpretable quantitative interval logic. In practical decision-making support, they not only provide a method to quickly determine fault types based on parameter intervals but also quantify the reliability of each rule through coverage and accuracy indicators."
+    },
+    {
+      "section": "246",
+      "heading": "PDF p. 14: 5.2. Fault Diagnosis Process (41c2ae2de0b3d972:p14:246:f136a4c5ec83)",
+      "pdf_page": 14,
+      "printed_page": "14 of 19",
+      "summary": "Table 8. Decision rules."
+    },
+    {
+      "section": "247",
+      "heading": "PDF p. 14: 5.2. Fault Diagnosis Process (41c2ae2de0b3d972:p14:247:1a8462a5e01d)",
+      "pdf_page": 14,
+      "printed_page": "14 of 19",
+      "summary": "Number Rule Right-Hand Side Coverage Right-Hand Side Accuracy 1 If C1 ranges from 29.9701 to 30.0237, C2 ranges from 30.4636 to 34.3511, C3 ranges from 24.2675 to 29.7890, C4 ranges from 0.0576 to 7.7585 and C5 ranges from 0.0019 to 0.0024, then fault(0) 0.016667 0.454545 2 If C1 ranges from 29.9701 to 30.0237, C2 ranges from 30.4636 to 34.3511, C3 ranges from 24.2675 to 29.7890, C4 ranges from 0.0576 to 7.7585 and C5 ranges from 0.0019 to 0.0024, then fault(1). 0.02 0.545455 3 If C1 ranges from 29.9701 to 30.0237, C2 ranges from 30.4636 to 34.3511 C3 ranges from 18.7459 to 24.2675, C4 ranges from 0.0001 to 7.7585 and C5 ranges from 0.0019 to 0.0024, then fault(2). 0.011667 1.0 . . . . . . . . . 45 If C1 ranges from 29.9701 to 30.0237, C2 ranges from 18.8012 to 22.6887, C3 ranges from 18.7459 to 24.2675, C4 ranges from 23.3907 to 31.2067 and C5 ranges from 0.0014 to 0.0019, then fault(3). 0.01 1.0"
+    },
+    {
+      "section": "248",
+      "heading": "PDF p. 15: 5.2. Fault Diagnosis Process (41c2ae2de0b3d972:p15:248:a68074469575)",
+      "pdf_page": 15,
+      "printed_page": "15 of 19",
+      "summary": "To mitigate the effects of random variations, ten trials are conducted to improve the reliability and accuracy of the results. The loss rate and accuracy of the RSAW-CNN"
+    },
+    {
+      "section": "249",
+      "heading": "PDF p. 15: 5.2. Fault Diagnosis Process (41c2ae2de0b3d972:p15:249:f65d34a746a8)",
+      "pdf_page": 15,
+      "printed_page": "15 of 19",
+      "summary": "diagnostic method are presented in Figure 8."
+    },
+    {
+      "section": "250",
+      "heading": "PDF p. 15: 5.2. Fault Diagnosis Process (41c2ae2de0b3d972:p15:250:8e5e42365a19)",
+      "pdf_page": 15,
+      "printed_page": "15 of 19",
+      "summary": "(a) (b)"
+    },
+    {
+      "section": "251",
+      "heading": "PDF p. 15: 5.2. Fault Diagnosis Process (41c2ae2de0b3d972:p15:251:a6cc71c93cf1)",
+      "pdf_page": 15,
+      "printed_page": "15 of 19",
+      "summary": "0 10 20 30 40 50 60−0.2"
+    },
+    {
+      "section": "252",
+      "heading": "PDF p. 15: 5.2. Fault Diagnosis Process (41c2ae2de0b3d972:p15:252:5c7f5223ad81)",
+      "pdf_page": 15,
+      "printed_page": "15 of 19",
+      "summary": "0.0 0.2 0.4 0.6 0.8 1.0 1.2 1.4 1.6 RS-CNN Loss Epoch"
+    },
+    {
+      "section": "253",
+      "heading": "PDF p. 15: 5.2. Fault Diagnosis Process (41c2ae2de0b3d972:p15:253:8e7eab648a8b)",
+      "pdf_page": 15,
+      "printed_page": "15 of 19",
+      "summary": "0 10 20 30 40 50 60"
+    },
+    {
+      "section": "254",
+      "heading": "PDF p. 15: 5.2. Fault Diagnosis Process (41c2ae2de0b3d972:p15:254:e609bd87a0ab)",
+      "pdf_page": 15,
+      "printed_page": "15 of 19",
+      "summary": "Accuracy (%) Epoch RS-CNN 100 80 60 40 20"
+    },
+    {
+      "section": "255",
+      "heading": "PDF p. 15: 5.2. Fault Diagnosis Process (41c2ae2de0b3d972:p15:255:f4797d390b85)",
+      "pdf_page": 15,
+      "printed_page": "15 of 19",
+      "summary": "Figure 8. Experimental results of the RSAW-CNN: (a) Loss; (b) Accuracy."
+    },
+    {
+      "section": "256",
+      "heading": "PDF p. 15: 5.2. Fault Diagnosis Process (41c2ae2de0b3d972:p15:256:e425844541c8)",
+      "pdf_page": 15,
+      "printed_page": "15 of 19",
+      "summary": "In Figure 8a, as the number of epochs increases, the loss rate gradually decreases and"
+    },
+    {
+      "section": "257",
+      "heading": "PDF p. 15: 5.2. Fault Diagnosis Process (41c2ae2de0b3d972:p15:257:228faa641821)",
+      "pdf_page": 15,
+      "printed_page": "15 of 19",
+      "summary": "tends to be stable and finally stabilizes close to 0. This indicates that the prediction error of the model for the fault diagnosis task is continuously reduced, and the learning effect"
+    },
+    {
+      "section": "258",
+      "heading": "PDF p. 15: 5.2. Fault Diagnosis Process (41c2ae2de0b3d972:p15:258:6050d53008d6)",
+      "pdf_page": 15,
+      "printed_page": "15 of 19",
+      "summary": "is good. From Figure 8b, it can be seen that the accuracy of the RSAW-CNN model rises"
+    },
+    {
+      "section": "259",
+      "heading": "PDF p. 15: 5.2. Fault Diagnosis Process (41c2ae2de0b3d972:p15:259:eb671c5bea9b)",
+      "pdf_page": 15,
+      "printed_page": "15 of 19",
+      "summary": "rapidly with the increase in epochs. After the number of epochs reaches a certain value (about 22), the accuracy gradually becomes stable and finally stabilizes at a high level close to 100%. This shows that the model can perform fault diagnosis very accurately and has high classification performance."
+    },
+    {
+      "section": "260",
+      "heading": "PDF p. 15: 5.3. Comparative Analysis (41c2ae2de0b3d972:p15:260:2746b5ce47f5)",
+      "pdf_page": 15,
+      "printed_page": "15 of 19",
+      "summary": "5.3. Comparative Analysis To validate the effectiveness of the proposed RSAW-CNN model, a comparative analysis has been carried out with five diagnostic approaches: Backpropagation Neural Network (BPNN), Residual Neural Network (ResNet), conventional Convolutional Neural Network (CNN), CNN-SENet (a CNN incorporating a squeeze-and-excitation attention mechanism) [35], and the proposed RSAW-CNN model. To maintain consistency, the CNN architecture and input data remain identical for all models. The input data comprises five-channel cavitation fault signals collected from a piston pump, with 3840 samples used for training and 960 for testing. Each experiment has been repeated ten times, and the average of the results is considered as the final outcome."
+    },
+    {
+      "section": "261",
+      "heading": "PDF p. 15: 5.3. Comparative Analysis (41c2ae2de0b3d972:p15:261:ac3220224505)",
+      "pdf_page": 15,
+      "printed_page": "15 of 19",
+      "summary": "Figure 9 illustrates the loss and accuracy curves of the five diagnostic methods. The"
+    },
+    {
+      "section": "262",
+      "heading": "PDF p. 15: 5.3. Comparative Analysis (41c2ae2de0b3d972:p15:262:cf0236f0f06c)",
+      "pdf_page": 15,
+      "printed_page": "15 of 19",
+      "summary": "loss values of all methods eventually approach zero, which indicates no overfitting occurs. Among them, the RSAW-CNN model demonstrates the best performance, showing higher stability and superior diagnostic accuracy compared to the other four methods. In the later training stages, the loss of the proposed RSAW-CNN model converges to a value close to zero (0.006). The accuracy reaches 100% by the 22nd epoch and remains stable afterwards. The CNN-SENet model exhibits the second-best performance, while the baseline CNN outperforms ResNet. The BPNN model displays the lowest performance among all the methods compared."
+    },
+    {
+      "section": "263",
+      "heading": "PDF p. 15: 5.3. Comparative Analysis (41c2ae2de0b3d972:p15:263:d0284f991017)",
+      "pdf_page": 15,
+      "printed_page": "15 of 19",
+      "summary": "As shown in Figure 10, Figure 10a–e illustrate the diagnostic performance of five"
+    },
+    {
+      "section": "264",
+      "heading": "PDF p. 15: 5.3. Comparative Analysis (41c2ae2de0b3d972:p15:264:6677c2b2ab28)",
+      "pdf_page": 15,
+      "printed_page": "15 of 19",
+      "summary": "methods (BPNN, ResNet, CNN, CNN-SENet, and RSAW-CNN) for cavitation faults via confusion matrices. The vertical axis displays the model’s diagnostic results, while the horizontal axis shows the actual fault labels. The labels NM, SC, MC, and LC denote the following: NM for Normal Condition, SC for Slight Cavitation, MC for Moderate Cavita-"
+    },
+    {
+      "section": "265",
+      "heading": "PDF p. 16: 5.3. Comparative Analysis (41c2ae2de0b3d972:p16:265:d2a54007ca5f)",
+      "pdf_page": 16,
+      "printed_page": "16 of 19",
+      "summary": "tion, and LC for Severe Cavitation. The BPNN model struggles to accurately distinguish between Normal Condition and Slight Cavitation, as well as between Slight Cavitation and Moderate Cavitation. The ResNet and CNN models also fail to accurately differentiate between Normal Condition and Slight Cavitation, while CNN-SENet cannot precisely iden- tify Moderate and Severe Cavitation. The primary reasons are as follows: the BPNN model is prone to local optimization issues; the ResNet model suffers from low computational efficiency due to its complex parameters; and the pure CNN treats the importance of each channel as equivalent, failing to capture subtle differences in weak faults, thereby generat- ing diagnostic errors and resulting in inconsistent fault identification capabilities. As shown"
+    },
+    {
+      "section": "266",
+      "heading": "PDF p. 16: 5.3. Comparative Analysis (41c2ae2de0b3d972:p16:266:597800e4928b)",
+      "pdf_page": 16,
+      "printed_page": "16 of 19",
+      "summary": "in Figure 10e, compared to the other four methods, RSAW-CNN can accurately identify"
+    },
+    {
+      "section": "267",
+      "heading": "PDF p. 16: 5.3. Comparative Analysis (41c2ae2de0b3d972:p16:267:64098e531264)",
+      "pdf_page": 16,
+      "printed_page": "16 of 19",
+      "summary": "cavitation faults across all categories. The model demonstrates robust performance and high diagnostic accuracy, making it well-suited for piston pump cavitation fault diagnosis. (a) (b)"
+    },
+    {
+      "section": "268",
+      "heading": "PDF p. 16: 5.3. Comparative Analysis (41c2ae2de0b3d972:p16:268:8e7eab648a8b)",
+      "pdf_page": 16,
+      "printed_page": "16 of 19",
+      "summary": "0 10 20 30 40 50 60"
+    },
+    {
+      "section": "269",
+      "heading": "PDF p. 16: 5.3. Comparative Analysis (41c2ae2de0b3d972:p16:269:2f11e1b06a69)",
+      "pdf_page": 16,
+      "printed_page": "16 of 19",
+      "summary": "0.0 0.2 0.4 0.6 0.8 1.0 1.2 1.4"
+    },
+    {
+      "section": "270",
+      "heading": "PDF p. 16: 1.6 BPNN (41c2ae2de0b3d972:p16:270:83f0940856c5)",
+      "pdf_page": 16,
+      "printed_page": "16 of 19",
+      "summary": "1.6 BPNN ResNet CNN CNN-SENet RSAW-CNN Epoch Loss"
+    },
+    {
+      "section": "271",
+      "heading": "PDF p. 16: 1.6 BPNN (41c2ae2de0b3d972:p16:271:8e7eab648a8b)",
+      "pdf_page": 16,
+      "printed_page": "16 of 19",
+      "summary": "0 10 20 30 40 50 60"
+    },
+    {
+      "section": "272",
+      "heading": "PDF p. 16: 1.6 BPNN (41c2ae2de0b3d972:p16:272:f1cb61771534)",
+      "pdf_page": 16,
+      "printed_page": "16 of 19",
+      "summary": "BPNN ResNet CNN CNN-SENet RSAW-CNN 100 80 60 40 20 Accuracy (%) Epoch"
+    },
+    {
+      "section": "273",
+      "heading": "PDF p. 16: 1.6 BPNN (41c2ae2de0b3d972:p16:273:cd66058836f1)",
+      "pdf_page": 16,
+      "printed_page": "16 of 19",
+      "summary": "Figure 9. Comparison of test results for different diagnostic methods: (a) Loss; (b) Accuracy."
+    },
+    {
+      "section": "274",
+      "heading": "PDF p. 16: 1.6 BPNN (41c2ae2de0b3d972:p16:274:80b966b12a33)",
+      "pdf_page": 16,
+      "printed_page": "16 of 19",
+      "summary": "(a) (b) (c) (d) (e)"
+    },
+    {
+      "section": "275",
+      "heading": "PDF p. 16: 1.6 BPNN (41c2ae2de0b3d972:p16:275:bd37879b99b8)",
+      "pdf_page": 16,
+      "printed_page": "16 of 19",
+      "summary": "Figure 10. Confusion matrix for five fault diagnosis methods: ( a) BPNN; ( b) ResNet; ( c) CNN;"
+    },
+    {
+      "section": "276",
+      "heading": "PDF p. 16: 1.6 BPNN (41c2ae2de0b3d972:p16:276:39fa485b4fb9)",
+      "pdf_page": 16,
+      "printed_page": "16 of 19",
+      "summary": "(d) CNN-SENet; (e) RSAW-CNN."
+    },
+    {
+      "section": "277",
+      "heading": "PDF p. 17: 1.6 BPNN (41c2ae2de0b3d972:p17:277:32d135d8a450)",
+      "pdf_page": 17,
+      "printed_page": "17 of 19",
+      "summary": "The proposed RSAW-CNN method employs a rough set theory-weighted convolu- tional neural network diagnostic approach. It focuses more on critical information across multiple channels, allocates weights rationally, and utilizes rough set decision rules to assist diagnosis. This enables accurate identification of cavitation faults across various categories,"
+    },
+    {
+      "section": "278",
+      "heading": "PDF p. 17: 1.6 BPNN (41c2ae2de0b3d972:p17:278:38124b9ba8e2)",
+      "pdf_page": 17,
+      "printed_page": "17 of 19",
+      "summary": "enhancing the interpretability and reliability of fault diagnosis. Figure 11 shows the av-"
+    },
+    {
+      "section": "279",
+      "heading": "PDF p. 17: 1.6 BPNN (41c2ae2de0b3d972:p17:279:b0725e8f54a6)",
+      "pdf_page": 17,
+      "printed_page": "17 of 19",
+      "summary": "erage accuracy across ten trials on the dataset. The BPNN method achieves an average accuracy of 83.33%, the ResNet method reaches 88.37%, the CNN method attains 91.72%, and the CNN-SENet method achieves 93.80%. Comparative analysis with other methods demonstrates that the RSAW-CNN method exhibits significant advantages in performance metrics such as accuracy and training speed, with an average accuracy of 99.2%. Compared to the BPNN, ResNet, CNN, and CNN-SENet methods, its average accuracy has improved"
+    },
+    {
+      "section": "280",
+      "heading": "PDF p. 17: 1.6 BPNN (41c2ae2de0b3d972:p17:280:1a73d09c8261)",
+      "pdf_page": 17,
+      "printed_page": "17 of 19",
+      "summary": "by 15.87%, 10.83%, 7.48%, and 5.40%, respectively. This validates the proposed method’s"
+    },
+    {
+      "section": "281",
+      "heading": "PDF p. 17: 1.6 BPNN (41c2ae2de0b3d972:p17:281:e1806a10a4aa)",
+      "pdf_page": 17,
+      "printed_page": "17 of 19",
+      "summary": "significant advantages in diagnosing cavitation faults in piston pumps. 0 25 50 75 100 125 BPNN ResNet CNN CNN-SENet RSAW-CNN Frequency Accuracy (%) 10987654321"
+    },
+    {
+      "section": "282",
+      "heading": "PDF p. 17: 1.6 BPNN (41c2ae2de0b3d972:p17:282:c2d4f5a2d57e)",
+      "pdf_page": 17,
+      "printed_page": "17 of 19",
+      "summary": "83.33% 88.37% 91.72% 93.38% 99.20%"
+    },
+    {
+      "section": "283",
+      "heading": "PDF p. 17: 1.6 BPNN (41c2ae2de0b3d972:p17:283:553176f8c3ea)",
+      "pdf_page": 17,
+      "printed_page": "17 of 19",
+      "summary": "Figure 11. Average accuracy of three methods."
+    },
+    {
+      "section": "284",
+      "heading": "PDF p. 17: 6. Conclusions (41c2ae2de0b3d972:p17:284:d0ff32992e3d)",
+      "pdf_page": 17,
+      "printed_page": "17 of 19",
+      "summary": "6. Conclusions The proposed rough set attribute weighted convolutional neural network (RSAW- CNN) model does not rely on prior knowledge. It assigns weights to each channel sensor based on conditional attribute weights, enabling the model to focus on important condi- tional attributes and enhance classification performance. The model learns classification rules from data, embodying them as weights, thereby improving model interpretability and credibility. Through multiple experiments, the RSAW-CNN fault diagnosis model demonstrated high accuracy for piston pump cavitation diagnosis, achieving an average accuracy of 99.2% with stable convergence. Compared to the BPNN, ResNet, CNN, and"
+    },
+    {
+      "section": "285",
+      "heading": "PDF p. 17: 6. Conclusions (41c2ae2de0b3d972:p17:285:a0cb49336870)",
+      "pdf_page": 17,
+      "printed_page": "17 of 19",
+      "summary": "CNN-SENet, its average accuracy has improved by 15.87%, 10.83%, 7.48%, and 5.40%,"
+    },
+    {
+      "section": "286",
+      "heading": "PDF p. 17: 6. Conclusions (41c2ae2de0b3d972:p17:286:442b11c1a7a5)",
+      "pdf_page": 17,
+      "printed_page": "17 of 19",
+      "summary": "exhibiting higher accuracy and greater stability. The RSAW-CNN fault diagnosis method employs rough set theory to extract rules for auxiliary diagnosis. While ensuring high accuracy, it significantly enhances the reliability and credibility of the diagnostic process, aligning with industry demands for trustworthy AI. This fully demonstrates the method’s application value in future industrial equipment health management, driving axial piston pump fault diagnosis toward smarter, more reliable, and more efficient solutions. Author Contributions: Conceptualization, M.L. and Z.L.; methodology, M.L.; software, J.C.; valida- tion, M.L., Z.L. and W.J.; formal analysis, Z.M.; investigation, L.M.; resources, Z.L.; data curation, M.L.; writing—original draft preparation, M.L.; writing—review and editing, Z.L.; visualization, J.C.; supervision, Z.M.; project administration, Y.K.; funding acquisition, Z.L. All authors have read and agreed to the published version of the manuscript."
+    },
+    {
+      "section": "287",
+      "heading": "PDF p. 18: 6. Conclusions (41c2ae2de0b3d972:p18:287:c739963d567b)",
+      "pdf_page": 18,
+      "printed_page": "18 of 19",
+      "summary": "Funding: This research was funded by Shanxi Province Major Science and Technology Special Projects Program: Open Bidding for Talents (202401150102004), Shanxi Provincial Key R&D Program Project (202202100401021), Provincial Graduate Education Innovation Program Project (2024KY630) and Scientific and Technological Innovation Programs of Higher Education Institutions in Shanxi (2023L444). Institutional Review Board Statement: Not applicable. Informed Consent Statement: Not applicable. Data Availability Statement: The original contributions presented in the study are included in the article, further inquiries can be directed to the corresponding author. Conflicts of Interest: The authors declare no conflicts of interest. Abbreviations The following abbreviations are used in this manuscript: CFD Computational Fluid Dynamics CNN Convolutional Neural Networks 1D CNN One-dimensional Convolutional Neural Networks CNN-SENet Convolutional Neural Networks Squeeze-and-Excitation Networks LC Severe Cavitation MC Moderate Cavitation NM Normal State RSAW-CNN Rough Set Attribute Weighted Convolutional Neural Network SC Slight Cavitation"
+    }
+  ]
+}
