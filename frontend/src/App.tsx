@@ -39,7 +39,7 @@ const KnowledgeBase = lazy(() => import('./components/KnowledgeBase'));
 
 const routeFallback = (
   <div className="card card-b" role="status" aria-live="polite" style={{ minHeight: 240 }}>
-    Memuat tampilan…
+    Memuat…
   </div>
 );
 

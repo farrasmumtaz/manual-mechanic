@@ -45,7 +45,7 @@ export const CONFIG = {
   OPENAI_COMPAT_MODEL: env('OPENAI_COMPAT_MODEL'),
   TELEGRAM_BOT_TOKEN: env('TELEGRAM_BOT_TOKEN'),
   TELEGRAM_CHAT_ID: env('TELEGRAM_CHAT_ID'),
-  FRONTEND_ORIGIN: env('FRONTEND_ORIGIN', 'http://localhost:5173,http://localhost:8080'),
+  FRONTEND_ORIGIN: env('FRONTEND_ORIGIN', 'http://localhost:5173,http://127.0.0.1:5173,http://localhost:8080,http://127.0.0.1:8080'),
   TICK_SECONDS: Number(env('TICK_SECONDS', '3')),
   AUTO_AGENT: ['1', 'true', 'yes'].includes(env('AUTO_AGENT', 'true').toLowerCase()),
   SIM_ENABLED: ['1', 'true', 'yes'].includes(env('SIM_ENABLED', 'true').toLowerCase()),

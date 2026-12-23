@@ -91,8 +91,9 @@ export class TypeScriptC3RagEngine implements RagSearchEngine {
     const idToPos = new Map<string, number>();
     let totalTokens = 0;
     let entries = 0;
+    const startRss = process.memoryUsage().rss;
     const check = () => {
-      if (process.memoryUsage().rss > budgetBytes) throw new Error('C3_MEMORY_BUDGET_EXHAUSTED');
+      if (process.memoryUsage().rss - startRss > budgetBytes) throw new Error('C3_MEMORY_BUDGET_EXHAUSTED');
       if (process.memoryUsage().heapUsed > getHeapStatistics().heap_size_limit * 0.8) throw new Error('C3_HEAP_BUDGET_EXHAUSTED');
     };
     for (const c of source()) {
@@ -114,7 +115,7 @@ export class TypeScriptC3RagEngine implements RagSearchEngine {
     TypeScriptC3RagEngine.validateRange(ids.length, entries);
     check();
     // Reserve posting payload before allocation. TF maps remain subject to the RSS guard.
-    if (entries * 12 + process.memoryUsage().rss > budgetBytes) throw new Error('C3_MEMORY_BUDGET_EXHAUSTED');
+    if (entries * 12 + (process.memoryUsage().rss - startRss) > budgetBytes) throw new Error('C3_MEMORY_BUDGET_EXHAUSTED');
     const postings = df.map(n => new Uint32Array(n));
     const cursors = new Uint32Array(df.length);
     const idf = df.map(n => Math.log((Math.max(1, ids.length) + 1) / (n + 1)) + 1);
