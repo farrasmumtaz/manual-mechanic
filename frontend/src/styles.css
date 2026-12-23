@@ -542,6 +542,9 @@ button:focus-visible, a:focus-visible, summary:focus-visible { outline: 2px soli
   .agent-settings-panel { position: fixed; top: 56px; right: 12px; }
   .nav button { padding: 0 8px; font-size: 12px; }
   .inventory-grid { grid-template-columns: minmax(0, 1fr); }
+  .inventory-grid .card > table { min-width: 0; }
+  .inventory-grid .card > table :is(th, td) { padding-inline: 8px; }
+  .inventory-grid td .badge { white-space: normal; }
   .charts { grid-template-columns: minmax(0, 1fr); }
   .attention-row { align-items: flex-start; flex-wrap: wrap; }
   .attention-row .btn { min-height: 44px; }

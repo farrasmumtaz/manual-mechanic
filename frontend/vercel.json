@@ -34,6 +34,7 @@
     { "source": "/inventory", "destination": "/index.html" },
     { "source": "/assistant", "destination": "/index.html" },
     { "source": "/knowledge", "destination": "/index.html" },
-    { "source": "/developer/performance", "destination": "/index.html" }
+    { "source": "/developer/performance", "destination": "/index.html" },
+    { "source": "/((?!api/|api$)[^.]*)", "destination": "/index.html" }
   ]
 }

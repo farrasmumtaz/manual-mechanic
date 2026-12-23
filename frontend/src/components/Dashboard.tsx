@@ -1,31 +1,40 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { api } from '../api';
-import type { Overview, Pump, ReadingsResp } from '../types';
+import type { AssetComponentSummary, Overview, Pump, ReadingsResp } from '../types';
 import { RequestState, usePolling, errorMessage } from '../usePolling';
 import { FAULT, guess, guessText, when } from '../plain';
 import { jobTitle } from '../tasks';
 import SensorChart from './SensorChart';
 import ConfirmDialog from './ConfirmDialog';
+import { CONFIRM_LABEL, PART_STATE } from './ComponentDetailPanel';
 import { Badge, Empty, StateBadge, WorkOrderBadge } from './ui';
 import { translate, translateList } from '../i18n/translate';
 
 const FAULTS: [string, string][] = [['pump', 'Kebocoran pompa'], ['valve', 'Katup lambat'], ['cooler', 'Pendingin'], ['accumulator', 'Akumulator']];
 
-function Health({ data }: { data: ReadingsResp }) {
+/** The technician's finding on a part, if any. It outranks the sensor guess, as in the 3D view. */
+const findingOn = (parts: AssetComponentSummary[], target: string) => {
+  const found = parts.filter((p) => p.ml_target === target && p.status_source === 'technician');
+  return found.find((p) => p.display_state !== 'hijau') ?? found[0];
+};
+
+function Health({ data, parts }: { data: ReadingsResp; parts: AssetComponentSummary[] }) {
   const comps = data.status?.components;
   if (!comps) return <Empty>Sistem belum bisa menilai bagian mesin ini.</Empty>;
   return (
     <div className="comp">
       {Object.entries(comps).map(([k, c]) => {
         const meta = data.components[k];
+        const finding = findingOn(parts, k);
         const tone = c.severity >= 1 ? 'bad' : c.severity > 0 ? 'warn' : '';
         return (
           <div className="comp-row" key={k}>
             <div className="top">
               <span className="name">{FAULT[k]?.part.replace(/^./, (first) => first.toUpperCase()) ?? meta?.name ?? k}</span>
-              <span className="sub">{c.severity >= 1 ? 'Parah' : c.severity > 0 ? 'Mulai menurun' : 'Baik'}{c.severity > 0 && `, ${translate(guess(c.confidence).toLowerCase())}`}</span>
+              {finding ? <Badge tone={PART_STATE[finding.display_state][0]} symbol={PART_STATE[finding.display_state][2]}>{PART_STATE[finding.display_state][1]}</Badge> : <span className="sub">{c.severity >= 1 ? 'Parah' : c.severity > 0 ? 'Mulai menurun' : 'Baik'}{c.severity > 0 && `, ${translate(guess(c.confidence).toLowerCase())}`}</span>}
             </div>
             <div className="bar"><i className={tone} style={{ transform: `scaleX(${Math.max(0.04, Math.min(1, c.p_degraded))})` }} /></div>
+            {finding && <span className="sub">{CONFIRM_LABEL[finding.technician_confirmation] ?? finding.status_text}</span>}
           </div>
         );
       })}
@@ -35,12 +44,15 @@ function Health({ data }: { data: ReadingsResp }) {
 }
 
 /** What is wrong with this machine, in one title and one sentence. */
-function verdict(pump: Pump, labels: Record<string, string>): [title: string, text: string] {
+function verdict(pump: Pump, labels: Record<string, string>, demo: boolean, flagged: boolean): [title: string, text: string] {
   const { state, label, stale, stale_reason, error, flags } = pump.status;
   if (stale || state === 'tidak ada data') return ['Kondisi mesin belum diketahui', stale_reason ? `Data sensornya tidak bisa dipakai: ${stale_reason}.` : 'Belum ada data sensor yang masuk.'];
   if (state === 'sensor') return ['Sensor perlu diperiksa', 'Data sensor tidak bisa dipercaya, jadi kondisi mesin belum bisa dinilai.'];
   if (state === 'ml_error') return ['Kondisi mesin belum bisa dinilai', error ? `Pemeriksaan otomatis gagal: ${error}` : 'Pemeriksaan otomatis sedang tidak tersedia.'];
   const fault = label ? FAULT[label] : undefined;
+  if (state === 'normal' && demo) return ['Sensor mesin normal', 'Kasus latihan di mode demo disiapkan terpisah dari sensor, jadi mesinnya bisa tetap tampil normal.'];
+  if (state === 'normal' && (pump.open_case || pump.open_work_orders)) return ['Sensor mesin normal', 'Masih ada masalah atau pekerjaan yang belum selesai di mesin ini.'];
+  if (state === 'normal' && flagged) return ['Sensor mesin normal', 'Teknisi menandai salah satu bagian mesin ini. Lihat Kondisi tiap bagian.'];
   if (state === 'normal') return ['Mesin berjalan normal', 'Tidak ada yang perlu dilakukan sekarang.'];
   return [fault?.problem ?? (label && label !== 'normal' ? labels[label] ?? label : 'Ada pembacaan yang tidak wajar'), fault?.symptom ?? (flags?.length ? `${flags.join('; ')}.` : 'Sensornya berbeda dari saat mesin sehat.')];
 }
@@ -51,6 +63,8 @@ export default function Dashboard({ ov, canManage, demo = false, selected, onSel
   const loadReadings = useCallback((signal: AbortSignal) => api.readings(selected, 60, signal), [selected]);
   const readings = usePolling(loadReadings, Math.max(10000, ov.tick_seconds * 1000), !!pump, ['readings', selected, 60], 10000);
   const data = readings.data;
+  // Same resource as the 3D view, so both show the same condition for a part.
+  const parts = usePolling(useCallback((signal: AbortSignal) => api.components(selected, signal), [selected]), 30000, !!pump, ['components', selected], 10000).data ?? [];
   const workOrders = usePolling(api.workOrders, 30000, true, ['work-orders', 'all']);
   const orders = workOrders.data?.filter((w) => w.pump_id === selected);
   const [busy, setBusy] = useState(false);
@@ -81,7 +95,7 @@ export default function Dashboard({ ov, canManage, demo = false, selected, onSel
   const back = <button type="button" className="btn crumb" onClick={onBack}>← Kembali ke peta</button>;
   if (!pump) return <div className="page machine-page">{back}<div className="page-head"><div><h1 ref={heading} tabIndex={-1}>Mesin tidak ditemukan</h1><p>{selected} tidak ada di daftar mesin.</p></div></div>{ov.pumps[0] && <button className="btn" onClick={() => onSelect(ov.pumps[0].id)}>Buka {ov.pumps[0].id}</button>}</div>;
 
-  const [title, text] = verdict(pump, ov.fault_labels);
+  const [title, text] = verdict(pump, ov.fault_labels, demo, parts.some((p) => p.status_source === 'technician' && p.display_state !== 'hijau'));
   const abnormal = pump.status.state === 'kritis' || pump.status.state === 'waspada';
   return (
     <div className="page machine-page">
@@ -109,7 +123,7 @@ export default function Dashboard({ ov, canManage, demo = false, selected, onSel
           <div className="card-b"><SensorChart data={data} /></div>
         </div>}
         <div className="grid">
-          {data && <div className="card"><div className="card-h"><h3>Kondisi tiap bagian</h3></div><div className="card-b"><Health data={data} /></div></div>}
+          {data && <div className="card"><div className="card-h"><h3>Kondisi tiap bagian</h3></div><div className="card-b"><Health data={data} parts={parts} /></div></div>}
           <div className="card"><div className="card-h"><h3>Perintah kerja mesin ini</h3></div><div className="card-b">
             {(workOrders.error || !workOrders.data) && <RequestState {...workOrders} retry={workOrders.refresh} showUpdated={false} />}
             {orders?.map((w) => <div className="attention-row" key={w.id}><div><div className="row wrap"><span className="plate">{w.id}</span><WorkOrderBadge status={w.status} /></div><div>{jobTitle(w)}</div><div className="sub">{w.technician ?? 'Belum ada teknisi'}{w.scheduled_at ? `, ${when(w.scheduled_at)}` : ''}</div></div>{w.case_id && <button className="btn sm" aria-label={`Buka masalah ${w.case_id}`} onClick={() => onOpenCase(w.case_id)}>Buka masalah</button>}</div>)}

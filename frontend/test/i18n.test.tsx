@@ -64,6 +64,20 @@ describe('translate', () => {
     expect(translate('Pembelian seal kit katup')).toBe('Acquisto kit guarnizioni valvola');
   });
 
+  it.each([
+    ['Identitas komponen terverifikasi', 'Part identity verified'],
+    ['Status identitas komponen masih pending.', 'The part identity is still pending.'],
+    ['Stok tidak mencukupi (1 tersedia, butuh 2).', 'Not enough stock (1 available, 2 needed).'],
+    ['Verifikasi teknis teknisi belum tersedia.', 'No technician check yet.'],
+    ['Lakukan pemeriksaan & verifikasi teknis komponen', 'Check the part and record the result'],
+    ['Status kasus saat ini selesai. Tidak ada tindakan lanjutan yang tertunda.', 'This case is now done. Nothing else is pending.'],
+    ['aman', 'safe'],
+    ['Selanjutnya', 'Next'],
+  ])('translates the server text "%s"', async (from, to) => {
+    await setLanguage('en');
+    expect(translate(from)).toBe(to);
+  });
+
   it('does not half-translate a long sentence from the server', async () => {
     await setLanguage('en');
     const text = 'Periksa gejala berikut di unit ini, lalu catat hasilnya dengan lengkap sebelum pekerjaan diteruskan ke teknisi lain.';

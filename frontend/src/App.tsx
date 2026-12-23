@@ -13,6 +13,7 @@ import SessionGate from './SessionGate';
 import ConnectionStatus from './components/ConnectionStatus';
 import Welcome from './components/Welcome';
 import { RequestState, usePolling, errorMessage } from './usePolling';
+import NotFound from './components/NotFound';
 import { useNavigation, type Tab } from './navigation';
 import { UnsavedChangesPrompt } from './useUnsavedChanges';
 import { useTheme } from './useTheme';
@@ -211,7 +212,7 @@ function Workspace({
 
   const visibleTabs = TABS.filter(([k]) => uiRole === 'procurement' ? BUYER_TABS.includes(k) : k !== 'tim' || (canSupervise(role) && !demoSession));
   const facility = ov && isMap ? <FacilityMap ov={ov} updated={overview.updated} freshness={<RequestState {...overview} retry={refresh} />} demoRole={!user || !!demoSession} selected={selectedMachine ?? (tab === 'tampilan3d' ? pumpId : null)} onSelect={(id) => { if (tab === 'tampilan3d') navigate('ringkasan'); setSelectedMachine(id); }} onOpenCase={openCase} onOpenUnit={(id) => navigate('ringkasan', id, true)} onOpenProcurement={openProcurement} onOpenGuide={() => setGuideOpen(true)} onChanged={refresh} zonePages={visibleTabs.map(([id, label]) => ({ id, label }))} onOpenPage={go} /> : null;
-  const pageTitle = tab === 'ringkasan' ? (pumpId ? `Mesin ${pumpId}` : 'Ruang kendali') : tab === 'tampilan3d' ? 'Peta 3D' : tab === 'profil' ? 'Profil' : tab === 'performance' ? 'Performance Lab' : TABS.find(([k]) => k === tab)?.[1] ?? '';
+  const pageTitle = tab === 'ringkasan' ? (pumpId ? `Mesin ${pumpId}` : 'Ruang kendali') : tab === 'tampilan3d' ? 'Peta 3D' : tab === 'profil' ? 'Profil' : tab === 'performance' ? 'Performance Lab' : tab === 'hilang' ? 'Halaman tidak ditemukan' : TABS.find(([k]) => k === tab)?.[1] ?? '';
   useEffect(() => { document.title = [translate(pageTitle), 'ManualMechanic'].filter(Boolean).join(', '); }, [pageTitle, lang]);
   const commands: PaletteCommand[] = [
     ...visibleTabs.map(([k, l]) => ({ id: `go:${k}`, group: 'Halaman', label: l, keywords: { kasus: 'kasus', wo: 'work order wo', inventaris: 'inventaris gudang sparepart', pengadaan: 'pengadaan po supplier', ringkasan: 'dashboard peta 3d unit' }[k as string] ?? '', run: () => go(k) })),
@@ -333,6 +334,7 @@ function Workspace({
         ? <TechnicianTasks name={user && !demoSession ? user.name || user.username : 'Teknisi'} tasks={tasks} workId={workId} onWork={(id) => navigate('tugas', id ?? undefined)} onOpen={openTask} onAsk={() => go('asisten')} onChanged={refresh} />
         : <MyTasks role={uiRole} tasks={tasks} ov={ov} flash={flash} onChanged={refresh} onOpen={openTask} onNavigate={go} />)}
       {tab === 'tim' && !demoSession && <TeamManagement role={role} />}
+      {tab === 'hilang' && <NotFound onHome={() => go('tugas')} />}
       {tab === 'pengetahuan' && <KnowledgeBase demo={!!demoSession} />}
       {tab === 'performance' && (canSupervise(role) && !demoSession
         ? <PerformanceLab />

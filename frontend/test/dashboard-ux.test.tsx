@@ -18,6 +18,7 @@ beforeEach(() => {
   queryClient.clear();
   vi.spyOn(api, 'workOrders').mockResolvedValue([]);
   vi.spyOn(api, 'readings').mockRejectedValue(new Error('Belum ada data'));
+  vi.spyOn(api, 'components').mockResolvedValue([]);
 });
 afterEach(() => { cleanup(); queryClient.clear(); vi.restoreAllMocks(); });
 
@@ -58,5 +59,32 @@ describe('Halaman mesin', () => {
     show(ov(critical), { demo: true });
     expect((screen.getByRole('button', { name: 'Periksa mesin ini' }) as HTMLButtonElement).disabled).toBe(true);
     expect(screen.getByText('Pemeriksaan baru tidak tersedia di mode demo.')).toBeTruthy();
+  });
+
+  const part = { p_degraded: 0.1, confidence: 0.9, severity: 0, level: 0, probs: {} };
+  const readings = { status: { state: 'normal', components: { valve: part, pump: part } }, components: {}, readings: [], sensors: [], nominal: {} };
+  const checked = (over: object) => [{ id: 'P1:valve', ml_target: 'valve', display_state: 'kuning', status_source: 'technician', technician_confirmation: 'confirmed_part', severity: 0, ...over }];
+
+  it('shows the technician finding on a part, as the 3D view does', async () => {
+    vi.mocked(api.readings).mockResolvedValue(readings as unknown as Awaited<ReturnType<typeof api.readings>>);
+    vi.mocked(api.components).mockResolvedValue(checked({}) as unknown as Awaited<ReturnType<typeof api.components>>);
+    show(ov());
+    const row = (await screen.findByText('Teknisi memastikan suku cadangnya perlu diganti')).closest('.comp-row') as HTMLElement;
+    expect(row.textContent).toContain('Katup');
+    expect(row.textContent).toContain('Waspada');
+    expect(row.textContent).not.toContain('Baik');
+    expect(screen.queryByText('Tidak ada yang perlu dilakukan sekarang.')).toBeNull();
+    expect(screen.getAllByText('Baik')).toHaveLength(1);
+  });
+
+  it('does not say nothing is left to do while work is still open', () => {
+    show(ov({ open_work_orders: 1 }));
+    expect(screen.getByRole('heading', { name: 'Sensor mesin normal' })).toBeTruthy();
+    expect(screen.queryByText('Tidak ada yang perlu dilakukan sekarang.')).toBeNull();
+  });
+
+  it('explains in the demo why the machine is normal while a practice case is open', () => {
+    show(ov(), { demo: true });
+    expect(screen.getByText('Kasus latihan di mode demo disiapkan terpisah dari sensor, jadi mesinnya bisa tetap tampil normal.')).toBeTruthy();
   });
 });

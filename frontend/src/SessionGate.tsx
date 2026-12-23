@@ -101,11 +101,12 @@ export default function SessionGate({
 
   useEffect(() => { void refreshDemo(); }, [refreshDemo]);
   useEffect(() => {
-    const expired = () => { clearPrivateCache(); clearChats(); setLoggedOut(true); setDemoSession(null); setError('Sesi berakhir. Silakan masuk kembali.'); queryClient.setQueryData(['session'], { enabled: true, user: null }); };
+    // Requests still running at logout come back as 401; that is the logout itself, not an expired session.
+    const expired = () => { if (submitting.current || loggedOut) return; clearPrivateCache(); clearChats(); setLoggedOut(true); setDemoSession(null); setError('Sesi berakhir. Silakan masuk kembali.'); queryClient.setQueryData(['session'], { enabled: true, user: null }); };
     const updated = () => { void session.refresh(); };
     window.addEventListener('session-expired', expired); window.addEventListener('session-updated', updated);
     return () => { window.removeEventListener('session-expired', expired); window.removeEventListener('session-updated', updated); };
-  }, [session.refresh]);
+  }, [session.refresh, loggedOut]);
   useEffect(() => subscribeSessionChange(() => {
     clearPrivateCache(); clearChats(); setLoggedOut(true); setError('');
     void queryClient.cancelQueries({ queryKey: ['session'] }).then(async () => {

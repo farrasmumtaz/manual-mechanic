@@ -1,4 +1,4 @@
-import { cleanup, fireEvent, render, screen } from '@testing-library/react';
+import { act, cleanup, fireEvent, render, screen } from '@testing-library/react';
 import { afterEach, expect, it, vi } from 'vitest';
 import SessionGate from '../src/SessionGate';
 import { api } from '../src/api';
@@ -59,4 +59,29 @@ it('keeps the dashboard and shows an error when logout fails', async () => {
   fireEvent.click(await screen.findByText('Logout'));
   expect((await screen.findByRole('alert')).textContent).toContain('Logout gagal');
   expect(screen.getByText('Logout')).toBeTruthy();
+});
+
+it('does not say the session expired when requests still running at logout come back as 401', async () => {
+  let user: AuthUser | null = { username: 'teknisi', role: 'teknisi' };
+  vi.spyOn(api, 'session').mockImplementation(async () => ({ enabled: true, user }));
+  let finish = () => {};
+  vi.spyOn(api, 'logout').mockImplementation(() => new Promise((resolve) => { finish = () => { user = null; resolve({ ok: true }); }; }));
+  render(<SessionGate>{(_user, exit) => <button onClick={() => void exit()}>Logout</button>}</SessionGate>);
+  fireEvent.click(await screen.findByText('Logout'));
+  await vi.waitFor(() => expect(api.logout).toHaveBeenCalled());
+  act(() => { window.dispatchEvent(new Event('session-expired')); });
+  await act(async () => finish());
+  await screen.findByText('Selamat datang kembali');
+  act(() => { window.dispatchEvent(new Event('session-expired')); });
+  expect(screen.queryByText(/Sesi berakhir/)).toBeNull();
+});
+
+it('still says the session expired when nobody logged out', async () => {
+  let user: AuthUser | null = { username: 'teknisi', role: 'teknisi' };
+  vi.spyOn(api, 'session').mockImplementation(async () => ({ enabled: true, user }));
+  render(<SessionGate>{() => <span>Private dashboard</span>}</SessionGate>);
+  await screen.findByText('Private dashboard');
+  user = null;
+  act(() => { window.dispatchEvent(new Event('session-expired')); });
+  expect(await screen.findByText(/Sesi berakhir/)).toBeTruthy();
 });

@@ -11,7 +11,7 @@ import Pagination from './Pagination';
 import SearchField from './SearchField';
 import TechnicianPicker from './TechnicianPicker';
 import WorkOrderAssignment from './WorkOrderAssignment';
-import { COMPONENT_KEYS, FAULT, guess, guessText, nextStep, problemText, problemTitle, when } from '../plain';
+import { COMPONENT_KEYS, FAULT, guess, guessText, nextStep, problemText, problemTitle, roleName, when } from '../plain';
 import { jobTitle } from '../tasks';
 import { useDebounced } from '../useDebounced';
 import { RequestState, usePolling, errorMessage } from '../usePolling';
@@ -64,6 +64,8 @@ export function CaseDetail({ id, role, labels, flash, onChanged, overview, updat
   useEffect(() => { if (rejecting) rejectRef.current?.focus(); }, [rejecting]);
   useEffect(() => { if (assigned) doneRef.current?.focus(); }, [assigned]);
   const canClarify = c?.status === 'menunggu_klarifikasi' && !!c.question;
+  /** Seen in production (C-0136): the case waits for an answer, but the server holds no question. */
+  const questionMissing = c?.status === 'menunggu_klarifikasi' && !c.question;
   const canDecide = c?.status === 'menunggu_persetujuan';
   useEffect(() => {
     if (c && !canClarify) setText('');
@@ -194,7 +196,8 @@ export function CaseDetail({ id, role, labels, flash, onChanged, overview, updat
     const [step, who] = nextStep(c);
     const open = assigning ? null : orders.filter((o) => !['selesai', 'dibatalkan'].includes(o.status));
     action = assigning ? <WorkOrderAssignment orderId={assigning} onBusy={setBusy} onCancel={() => setAssigning(null)} onDone={(r) => { setAssigning(null); setAssigned({ who: r.technician }); void refresh(); }} />
-      : <section><h2>Langkah berikutnya</h2><p>{step}{who !== 'Tidak ada' && who !== 'Sistem' ? `, oleh ${who.toLowerCase()}` : ''}.</p>
+      : <section><h2>Langkah berikutnya</h2>{questionMissing ? <p>Sistem menunggu jawaban, tetapi pertanyaannya tidak tersedia. Periksa mesin langsung untuk memastikan kondisinya.</p>
+        : <p>{step}{who !== 'Tidak ada' && who !== 'Sistem' ? `, oleh ${who.toLowerCase()}` : ''}.</p>}
         {actionError && <p className="form-error" role="alert">{actionError}</p>}
         {open && open.length > 0 && <ul className="plain-list">{open.map(orderLine)}</ul>}
         {isSup && open?.map((o) => <button key={o.id} className={`btn big${o.technician ? '' : ' primary'}`} onClick={() => setAssigning(o.id)}>{o.technician ? `Ganti teknisi ${open.length > 1 ? o.id : ''}` : `Tugaskan teknisi ${open.length > 1 ? o.id : ''}`}</button>)}
@@ -312,11 +315,11 @@ export function CaseDetail({ id, role, labels, flash, onChanged, overview, updat
             )}
           </section>
         )}
-        {context.data?.next_action && (
+        {context.data?.next_action && !(questionMissing && context.data.next_action.code === 'PROVIDE_CLARIFICATION') && (
           <section className="callout" aria-label="Langkah berikutnya">
             <div className="row wrap" style={{ justifyContent: 'space-between' }}>
               <b>Langkah berikutnya: {context.data.next_action.label}</b>
-              <span className="plate">Peran: {context.data.next_action.actor_role}</span>
+              {context.data.next_action.actor_role !== 'none' && <span className="plate">Peran: {roleName[context.data.next_action.actor_role] ?? context.data.next_action.actor_role}</span>}
             </div>
             <p style={{ margin: '6px 0' }}>{context.data.next_action.reason}</p>
             <div className="row wrap">
