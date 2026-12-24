@@ -14,6 +14,7 @@ export default function InventoryEditor({ parts, refresh }: { parts: InventoryIt
   const [deltaText, setDeltaText] = useState('1');
   const [reason, setReason] = useState('');
   const [busy, setBusy] = useState(false);
+  const [saving, setSaving] = useState(false);
   const pending = useRef(false);
   const operation = useRef<{ payload: string; id: string; expectedStock: number }>();
   const [message, setMessage] = useState('');
@@ -23,13 +24,13 @@ export default function InventoryEditor({ parts, refresh }: { parts: InventoryIt
   const validDelta = Number.isSafeInteger(delta) && delta !== 0 && Math.abs(delta) <= 1000000;
   const newPartDirty = !!part.part_id || !!part.name || !!part.part_number || !!part.location || part.stock !== 0 || part.min_stock !== 1;
   const stockDirty = !!reason || deltaText !== '1';
-  useUnsavedChanges(newPartDirty || stockDirty || busy);
+  useUnsavedChanges(newPartDirty || stockDirty || saving);
   const load = useCallback((signal: AbortSignal) => api.stockMovements(selected, signal), [selected]);
   const history = usePolling(load, 60000, !!selected, ['stock-movements', selected]);
   const run = async (action: () => Promise<void>) => {
-    if (pending.current) return; pending.current = true; setBusy(true); setError(''); setMessage('');
-    try { await action(); await refresh(); } catch (failure: unknown) { setError(errorMessage(failure)); if (failure instanceof ApiError && failure.status === 409) { operation.current = undefined; await refresh(); } }
-    finally { pending.current = false; setBusy(false); }
+    if (pending.current) return; pending.current = true; setBusy(true); setSaving(true); setError(''); setMessage('');
+    try { await action(); await refresh(); } catch (failure: unknown) { setSaving(false); setError(errorMessage(failure)); if (failure instanceof ApiError && failure.status === 409) { operation.current = undefined; await refresh(); } }
+    finally { pending.current = false; setBusy(false); setSaving(false); }
   };
   const current = parts.find((item) => item.part_id === selected);
   const choosePart = (id: string) => { setSelected(id); setReason(''); setDeltaText('1'); operation.current = undefined; };
@@ -37,7 +38,7 @@ export default function InventoryEditor({ parts, refresh }: { parts: InventoryIt
     {(newPartDirty || stockDirty) && <div className="notice warn" role="status">Ada perubahan stok yang belum disimpan.</div>}
     {error && <div role="alert" className="notice bad">{error}</div>}{message && <div role="status" className="notice">{message}</div>}
     <div className="profile-grid">
-      <form onSubmit={(event) => { event.preventDefault(); void run(async () => { await api.createPart(part); setPart({ part_id: '', name: '', location: '', stock: 0, min_stock: 1 }); setMessage('Suku cadang ditambahkan.'); }); }}><h3>Tambah suku cadang</h3><fieldset className="form-stack" disabled={busy}>
+      <form onSubmit={(event) => { event.preventDefault(); void run(async () => { await api.createPart(part); setSaving(false); setPart({ part_id: '', name: '', location: '', stock: 0, min_stock: 1 }); setMessage('Suku cadang ditambahkan.'); }); }}><h3>Tambah suku cadang</h3><fieldset className="form-stack" disabled={busy}>
         {(['part_id', 'name', 'location'] as const).map((key) => <label className="field" key={key}>{key === 'part_id' ? 'Kode suku cadang' : key === 'name' ? 'Nama suku cadang' : 'Lokasi'}<input className="input" required maxLength={key === 'part_id' ? 40 : key === 'name' ? 160 : 100} value={part[key]} onChange={(e) => setPart({ ...part, [key]: e.target.value })} /></label>)}
         <label className="field">Nomor dari pabrik (boleh dikosongkan)<input className="input" maxLength={160} value={part.part_number ?? ''} onChange={(e) => setPart({ ...part, part_number: e.target.value })} /></label>
         {(['stock', 'min_stock'] as const).map((key) => <label className="field" key={key}>{key === 'stock' ? 'Stok awal' : 'Stok minimum'}<GroupedNumberInput className="input" required min={0} max={1000000} step={1} value={part[key]} onValueChange={(raw) => setPart({ ...part, [key]: Number(raw) })} /></label>)}
@@ -47,7 +48,7 @@ export default function InventoryEditor({ parts, refresh }: { parts: InventoryIt
         const payload = JSON.stringify({ selected, delta, reason: reason.trim() });
         if (operation.current?.payload !== payload) operation.current = { payload, id: crypto.randomUUID(), expectedStock: current.stock };
         await api.adjustStock(selected, { operationId: operation.current.id, delta, reason: reason.trim(), expectedStock: operation.current.expectedStock });
-        operation.current = undefined; setReason(''); setDeltaText('1'); setMessage('Perubahan stok tersimpan.'); await history.refresh();
+        setSaving(false); operation.current = undefined; setReason(''); setDeltaText('1'); setMessage('Perubahan stok tersimpan.'); await history.refresh();
       }); }}><h3>Catat stok masuk atau keluar</h3><fieldset className="form-stack" disabled={busy}>
         <label className="field">Suku cadang<select className="sel" required value={selected} onChange={(e) => { const next = e.target.value; if (stockDirty) setPendingPart(next); else choosePart(next); }}><option value="">Pilih suku cadang</option>{parts.map((item) => <option value={item.part_id} key={item.part_id}>{item.name}, stok {groupNumber(item.stock)}</option>)}</select></label>
         <label className="field">Perubahan jumlah (+ masuk, − keluar)<GroupedNumberInput className="input" required min={-1000000} max={1000000} step={1} value={deltaText} onValueChange={(raw) => setDeltaText(raw)} /></label>

@@ -51,6 +51,7 @@ export function CaseDetail({ id, role, labels, flash, onChanged, overview, updat
   const [note, setNote] = useState('');
   const [chosen, setChosen] = useState('');
   const [busy, setBusy] = useState(false);
+  const [saving, setSaving] = useState(false);
   const [actionError, setActionError] = useState('');
   const [rejecting, setRejecting] = useState(false);
   const [assigning, setAssigning] = useState<string | null>(null);
@@ -73,7 +74,7 @@ export function CaseDetail({ id, role, labels, flash, onChanged, overview, updat
     if (c && !canDecide) { setNote(''); setRejecting(false); }
   }, [c?.status, canClarify, canDecide]);
   const hasDraft = (canClarify && !!text) || (canDecide && !!note);
-  useUnsavedChanges(hasDraft || busy);
+  useUnsavedChanges(hasDraft || saving);
 
   if (!c) return <div className="card card-b"><RequestState {...detail} retry={detail.refresh} /></div>;
 
@@ -96,15 +97,17 @@ export function CaseDetail({ id, role, labels, flash, onChanged, overview, updat
   const supply = c.pump_id && fault && COMPONENT_KEYS.includes(fault) && onOpenProcurement ? () => onOpenProcurement(c.pump_id!, `${c.pump_id}:${fault}`) : null;
   const refresh = async () => { await Promise.all([detail.refresh(), context.refresh()]); onChanged(); };
 
-  const run = async (fn: () => Promise<void>) => {
+  // `saved` ends the leave-page warning once the server has stored the decision; `busy` still covers the reload after it.
+  const run = async (fn: (saved: () => void) => Promise<void>) => {
     if (busy) return;
-    setBusy(true); setActionError('');
-    try { await fn(); } catch (e: unknown) { setActionError(errorMessage(e)); } finally { setBusy(false); }
+    setBusy(true); setSaving(true); setActionError('');
+    try { await fn(() => setSaving(false)); } catch (e: unknown) { setActionError(errorMessage(e)); } finally { setBusy(false); setSaving(false); }
   };
-  const answer = () => run(async () => { await api.answer(c.id, text); setText(''); await refresh(); flash('Jawaban terkirim. Sistem menimbang ulang dugaannya.'); });
-  const reject = () => run(async () => { await api.reject(c.id, note); setNote(''); setRejecting(false); await refresh(); flash('Dugaan ditolak. Alasan Anda tersimpan.'); });
-  const approve = () => run(async () => {
+  const answer = () => run(async (saved) => { await api.answer(c.id, text); saved(); setText(''); await refresh(); flash('Jawaban terkirim. Sistem menimbang ulang dugaannya.'); });
+  const reject = () => run(async (saved) => { await api.reject(c.id, note); saved(); setNote(''); setRejecting(false); await refresh(); flash('Dugaan ditolak. Alasan Anda tersimpan.'); });
+  const approve = () => run(async (saved) => {
     const result = await api.approve(c.id);
+    if (!pick || result.status !== 'disetujui_dijalankan') saved();
     if (result.status !== 'disetujui_dijalankan') { await detail.refresh(); onChanged(); setActionError(result.summary ?? 'Tindakan belum berhasil. Periksa lagi masalah ini.'); return; }
     // The backend picks a technician while approving; a specific choice is applied to that work order right after.
     let order: WorkOrder | undefined, problem: string | undefined;
@@ -114,6 +117,7 @@ export function CaseDetail({ id, role, labels, flash, onChanged, overview, updat
       if (pick && order && order.technician_id !== pick.id) order = { ...order, technician: (await api.assignTechnician(order.id, pick.id, order.technician_id ?? null)).technician };
       else if (pick && !order) problem = 'Perintah kerja belum ditemukan, jadi pilihan teknisi belum tersimpan.';
     } catch (e: unknown) { problem = pick ? `${pick.name} belum bisa ditugaskan: ${errorMessage(e)}` : undefined; }
+    saved();
     setAssigned({ who: order?.technician ?? null, problem });
     await refresh();
   });

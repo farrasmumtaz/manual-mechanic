@@ -44,6 +44,7 @@ export default function WorkOrders({ role = 'teknisi', mine = false, demo = fals
   const [verifyForRag, setVerifyForRag] = useState(false);
 
   const [busy, setBusy] = useState(false);
+  const [sending, setSending] = useState(false);
   const saving = useRef(false);
   const [error, setError] = useState('');
   const [discard, setDiscard] = useState<{ run: () => void } | null>(null);
@@ -54,7 +55,7 @@ export default function WorkOrders({ role = 'teknisi', mine = false, demo = fals
     if (result.data && open && !openVisible) resetReport();
     if (result.data && assignment && !rows.some((w) => w.id === assignment && !['selesai', 'dibatalkan'].includes(w.status))) setAssignment(null);
   }, [result.data, open, openVisible, assignment, rows]);
-  useUnsavedChanges(dirty || busy);
+  useUnsavedChanges(dirty || sending);
   const discardCompletion = (resume?: () => void) => {
     if (busy) return false;
     if (dirty) { setDiscard({ run: () => { resetReport(); resume?.(); } }); return false; }
@@ -66,16 +67,17 @@ export default function WorkOrders({ role = 'teknisi', mine = false, demo = fals
     if (saving.current) return;
     if (!cause.trim() || !action.trim()) { setError('Isi dulu penyebab dan tindakannya.'); return; }
     if (listedPart && installed === null) { setError('Pilih dulu apakah suku cadangnya dipasang.'); return; }
-    saving.current = true; setBusy(true); setError('');
+    saving.current = true; setBusy(true); setSending(true); setError('');
     try {
       const v2Fields = listedPart || partUsed.trim() || postCheck.trim() || verifyForRag
         ? { ...(listedPart ? { part_installed: installed! } : {}), part_used: partUsed.trim() || undefined, post_check_result: postCheck.trim() || undefined, verified_for_rag: verifyForRag }
         : undefined;
       await api.complete(id, cause.trim(), action.trim(), v2Fields);
+      setSending(false);
       flash(verifyForRag ? `${id} selesai. Catatannya menjadi acuan Asisten.` : `${id} selesai. Hasilnya tersimpan di riwayat.`);
       resetReport(); await result.refresh(); onChanged();
     } catch (e: unknown) { setError(errorMessage(e)); }
-    finally { saving.current = false; setBusy(false); }
+    finally { saving.current = false; setBusy(false); setSending(false); }
   };
 
   return (
