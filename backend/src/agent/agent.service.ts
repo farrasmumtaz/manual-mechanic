@@ -16,7 +16,7 @@ import {
   type PreliminaryHypothesis,
   type SensorAvailability,
 } from './evidence.analyzer';
-import { LlmService } from './llm.service';
+import { DEMO_NOTICE, demoDecision, LlmService } from './llm.service';
 import { MultiAgentOrchestrator } from './multi-agent/multi-agent.orchestrator';
 import type { MultiAgentInput, MultiAgentRunResult } from './multi-agent/types';
 
@@ -942,7 +942,7 @@ export class AgentService {
     }
   }
 
-  async triage(trigger = 'manual') {
+  private async rankUnits() {
     const crit: Record<string, number> = { tinggi: 2, sedang: 1 };
     const pumps = await this.db.q('SELECT * FROM pumps ORDER BY id');
     await this.ensureStatuses(pumps);
@@ -957,6 +957,11 @@ export class AgentService {
       ranking.push({ pump_id: p.id, state: st.state, label: st.label, criticality: p.criticality, score: Math.round(score * 100) / 100 });
     }
     ranking.sort((a, b) => b.score - a.score);
+    return { ranking, unavailable };
+  }
+
+  async triage(trigger = 'manual') {
+    const { ranking, unavailable } = await this.rankUnits();
     const cases: any[] = [];
     for (const r of ranking) {
       const c = await this.diagnose(r.pump_id, '', trigger);
@@ -965,7 +970,9 @@ export class AgentService {
     return { ranking, cases, unavailable };
   }
 
-  async chat(message: string, caseId?: string | null, useLlm = false, history: { from: string; text: string }[] = [], image?: ChatImageDto): Promise<any> {
+  async chat(message: string, caseId?: string | null, useLlm = false, history: { from: string; text: string }[] = [], image?: ChatImageDto, demo = false): Promise<any> {
+    // Sesi demo tidak boleh membaca atau mengubah kasus operasional, apa pun ID yang dikirim klien.
+    if (demo) caseId = null;
     const attachment = validateChatImage(image);
     if (attachment && (!useLlm || !this.llm.enabled)) throw new BadRequestException('Aktifkan Mode LLM yang sudah dikonfigurasi untuk membaca gambar.');
     if (caseId && !attachment) {
@@ -980,21 +987,23 @@ export class AgentService {
       }
     }
     if (!attachment && /^(?:(?:cek|lihat|berapa)\s+)?(?:stok|stock|persediaan)\b/i.test(message.trim())) {
-      const result = await this.chatPolicy(message, caseId);
+      const result = await this.chatPolicy(message, caseId, demo);
       return { ...result, case: caseId ? await this.cases.get(caseId) : null };
     }
+    // LLM bekerja per unit, jadi ringkasan semua mesin dibaca langsung dari status.
+    if (!attachment && /\b(?:status|kondisi)\b.*\b(?:semua|seluruh|setiap|tiap)\s+(?:mesin|unit|pompa)\b/i.test(message)) return { reply: await this.fleetStatus(), case: null };
     if (useLlm && this.llm.enabled && (message || '').trim()) {
-      try { return await this.llm.chat(message.trim(), history, attachment, caseId); }
+      try { return await this.llm.chat(message.trim(), history, attachment, caseId, demo); }
       catch (e: any) {
         const err = String(e?.message ?? e).slice(0, 200);
         this.log.warn(`Mode LLM gagal pada chat: ${err}`);
         if (attachment) throw new ServiceUnavailableException('Gambar belum berhasil dianalisis. Coba kirim ulang.');
         const hasUnit = /\b(?:pump|pompa|unit)[\s-]*0*\d+\b/i.test(message) || (caseId && (await this.cases.get(caseId))?.pump_id);
         if (!hasUnit) return { reply: await this.answerFromManual(message) ?? 'Jawaban LLM belum tersedia. Coba lagi nanti; tidak ada tindakan dijalankan.', case: null, llm_error: err };
-        return { ...(await this.chatPolicy(message, caseId)), llm_error: err };
+        return { ...(await this.chatPolicy(message, caseId, demo)), llm_error: err };
       }
     }
-    return this.chatPolicy(message, caseId);
+    return this.chatPolicy(message, caseId, demo);
   }
 
   /** Kutipan manual apa adanya, tanpa LLM. Null bila tidak ada bukti yang cukup relevan. */
@@ -1011,7 +1020,23 @@ export class AgentService {
     return `Bagian manual yang paling cocok:\n\n${quote(hits)}\n\nUntuk pekerjaan pada peralatan bertekanan, ikuti manual pabrikan dan teknisi berkualifikasi.`;
   }
 
-  private async chatPolicy(message: string, caseId?: string | null): Promise<any> {
+  private async fleetStatus(): Promise<string> {
+    const pumps = await this.db.q('SELECT id FROM pumps ORDER BY id');
+    await this.ensureStatuses(pumps);
+    const summary = pumps.map((p: any) => `${p.id} ${this.status.map[p.id]?.state ?? 'tidak ada data'}`);
+    return summary.length ? 'Status unit: ' + summary.join('; ') : 'Belum ada unit terdaftar.';
+  }
+
+  /** Diagnosis tanpa menyimpan apa pun, untuk sesi demo. */
+  private async demoAnalysis(pumpId: string): Promise<string> {
+    const prepared = await this.tools.maintenancePlan(pumpId);
+    if ('error' in prepared) return `${pumpId}: ${prepared.error}`;
+    const { plan } = prepared;
+    if (!plan) return `${pumpId}: tidak ada pola gangguan, keyakinan ${pct(prepared.analysis.confidence)}.`;
+    return `${pumpId}: ${FAULT_LABEL[plan.fault] ?? plan.fault}, keyakinan ${pct(plan.confidence)}, risiko ${plan.risk}. ${demoDecision(plan)}\n\nSaran: ${plan.advice}\nSumber: ${plan.citation}`;
+  }
+
+  private async chatPolicy(message: string, caseId?: string | null, demo = false): Promise<any> {
     const msg = (message || '').trim();
     if (!msg) return { reply: 'Tulis pertanyaan atau keluhan, misalnya: "Unit 3 oli cepat panas dan tekanan sulit naik".', case: null };
     const low = msg.toLowerCase();
@@ -1046,24 +1071,23 @@ export class AgentService {
         const detail = st?.stale_reason ?? st?.error ?? (st?.suspect?.length ? `sensor ${st.suspect.join(', ')} mencurigakan` : st?.label ? `${FAULT_LABEL[st.label] ?? st.label}, keyakinan ${pct(st.confidence ?? 0)}` : '');
         return { reply: `Status ${pid}: ${st?.state ?? 'tidak ada data'}${detail ? ` (${detail})` : ''}. Tulis "analisis unit ${Number(m[1])}" untuk menjalankan diagnosis.`, case: null };
       }
+      if (demo) return { reply: `${await this.demoAnalysis(pid)}\n\n${DEMO_NOTICE}`, case: null };
       const r = await this.diagnose(pid, complaint);
       return { reply: r.summary || 'Analisis selesai.', case: r };
     }
     if (['prioritas', 'triage', 'semua unit', 'semua pompa', 'urutan'].some((w) => low.includes(w))) {
-      const t = await this.triage();
+      const t = demo ? await this.rankUnits() : await this.triage();
       const unknown = t.unavailable.length ? `\nKondisi belum diketahui (data sensor atau ML tidak tersedia): ${t.unavailable.join(', ')}.` : '';
       if (!t.ranking.length) return { reply: unknown ? `Tidak ada gangguan pada unit yang datanya tersedia.${unknown}` : 'Semua unit dalam kondisi normal.', case: null };
       return { reply: 'Urutan prioritas penanganan:\n' + t.ranking.map((r, i) => `${i + 1}. ${r.pump_id} (${r.state}, ${FAULT_LABEL[r.label] ?? r.label})`).join('\n') + unknown, case: null };
     }
+    if (demo && (low.includes('work order') || /\bwo\b/.test(low))) return { reply: 'Perintah kerja sesi demo ada di halaman Perintah kerja.', case: null };
     if (low.includes('work order') || /\bwo\b/.test(low)) {
       const wos = await this.db.q("SELECT * FROM work_orders WHERE demo_session_id IS NULL AND status NOT IN ('selesai','dibatalkan') ORDER BY created_at DESC LIMIT 8");
       return { reply: wos.length ? 'Work order terbuka: ' + wos.map((w: any) => `${w.id} ${w.pump_id} (${w.status})`).join('; ') : 'Tidak ada work order terbuka.', case: null };
     }
     if (low.includes('status') || low.includes('kondisi')) {
-      const pumps = await this.db.q('SELECT id FROM pumps ORDER BY id');
-      await this.ensureStatuses(pumps);
-      const summary = pumps.map((p: any) => `${p.id} ${this.status.map[p.id]?.state ?? 'tidak ada data'}`);
-      return { reply: summary.length ? 'Status unit: ' + summary.join('; ') : 'Belum ada unit terdaftar.', case: null };
+      return { reply: await this.fleetStatus(), case: null };
     }
     const manual = await this.answerFromManual(msg);
     if (manual) return { reply: manual, case: null };

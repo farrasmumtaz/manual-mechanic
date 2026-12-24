@@ -45,6 +45,24 @@ const READ_ONLY_TOOLS = new Set([
   'search_supplier_catalog',
   'compare_procurement_options',
 ]);
+/** Sesi demo hanya membaca data mesin, manual, dan stok; riwayat dan pengadaan operasional tidak ikut. */
+const DEMO_TOOLS = new Set([
+  'get_sensor_data',
+  'check_sensor_validity',
+  'detect_anomaly',
+  'classify_fault',
+  'list_asset_components',
+  'search_manual',
+  'check_inventory',
+]);
+export const DEMO_NOTICE = 'Mode demo: data sensor dan manual benar-benar diperiksa, tetapi masalah dan perintah kerja tidak disimpan. Masuk dengan akun untuk menjalankan tindakannya.';
+/** Tindakan yang akan diambil agent bila analisis yang sama dijalankan dengan akun. */
+export function demoDecision(plan: MaintenancePlan): string {
+  if (plan.confidence < CONFIG.CONF_CONFIRM) return 'Dengan akun, masalah ini diteruskan ke teknisi senior.';
+  if (plan.risk === 'tinggi') return 'Dengan akun, tindakan ini menunggu persetujuan supervisor karena risikonya tinggi.';
+  if (plan.confidence < CONFIG.CONF_ACT) return 'Dengan akun, asisten meminta klarifikasi dulu sebelum membuat perintah kerja.';
+  return 'Dengan akun, asisten langsung membuat perintah kerja dan menjadwalkan teknisi.';
+}
 function timeLeft(deadline: number, reserve = 0): number {
   const remaining = deadline - Date.now();
   if (remaining <= reserve) throw new Error(DEADLINE_MESSAGE);
@@ -65,7 +83,7 @@ function pendingTool(plan: MaintenancePlan, attempted: Set<string>, orderSaved: 
   return orderSaved && !attempted.has('schedule_technician') ? 'schedule_technician' : null;
 }
 /** Bentuk khusus LLM: keyakinan diagnosis dan keyakinan tingkat keparahan tidak boleh bernama sama. */
-function faultForLlm(result: any, plan?: MaintenancePlan | null, manual?: unknown) {
+function faultForLlm(result: any, plan?: MaintenancePlan | null, manual?: unknown, decide = planDecision) {
   const { confidence, components, ...rest } = result;
   return {
     ...rest,
@@ -74,7 +92,7 @@ function faultForLlm(result: any, plan?: MaintenancePlan | null, manual?: unknow
       const { confidence: severity_level_confidence, ...component } = value as Record<string, unknown>;
       return [key, { ...component, severity_level_confidence }];
     })),
-    ...(plan ? { risk: plan.risk, decision: planDecision(plan) } : {}),
+    ...(plan ? { risk: plan.risk, decision: decide(plan) } : {}),
     ...(manual ? { manual } : {}),
   };
 }
@@ -195,7 +213,7 @@ export class LlmService {
   }
 
   /** route berlaku untuk satu jawaban: setelah pindah ke cadangan, percakapan tidak kembali ke provider utama di tengah jalan. */
-  private async call(messages: ModelMessage[], deadline: number, readOnly: boolean, route: { fallback?: ModelProviderName }, retried = false): Promise<ModelResponse> {
+  private async call(messages: ModelMessage[], deadline: number, readOnly: boolean, route: { fallback?: ModelProviderName; demo?: boolean }, retried = false): Promise<ModelResponse> {
     if (!route.fallback && Date.now() < this.quotaPausedUntil) {
       const fallback = this.fallbackFor(messages);
       if (!fallback) throw new Error(QUOTA_MESSAGE);
@@ -204,14 +222,15 @@ export class LlmService {
     const callLimit = (route.fallback ?? CONFIG.LLM_PROVIDER) === 'ollama' ? LLM_BUDGET_MS : CLOUD_CALL_MS;
     try {
       const res = await this.gateway.generate({
-        systemInstruction: SYSTEM + (readOnly ? '\nMODE BACA SAJA: jawab pertanyaan terbaru menggunakan konteks kasus dan tool pembacaan. Jangan mengubah keputusan, rencana, atau membuat tindakan. Pertanyaan stok harus dijawab dengan stok dari tool, bukan mengulang diagnosis. Foto boleh dijelaskan sebagai bukti visual tanpa mengubah keputusan kasus.' : ''),
+        systemInstruction: SYSTEM + (readOnly ? '\nMODE BACA SAJA: jawab pertanyaan terbaru menggunakan konteks kasus dan tool pembacaan. Jangan mengubah keputusan, rencana, atau membuat tindakan. Pertanyaan stok harus dijawab dengan stok dari tool, bukan mengulang diagnosis. Foto boleh dijelaskan sebagai bukti visual tanpa mengubah keputusan kasus.' : '')
+          + (route.demo ? '\nMODE DEMO: pengunjung belum masuk dengan akun dan tidak ada yang disimpan. Tetap analisis unit memakai tool pembacaan, lalu sampaikan decision apa adanya. Jangan mengaku sudah membuat, menjadwalkan, atau mengeskalasi apa pun.' : ''),
         messages,
         temperature: 0.4,
         maxOutputTokens: 4096,
         timeoutMs: Math.min(timeLeft(deadline), callLimit),
         retries: 1,
         tools: TOOL_SPECS
-          .filter(([name]) => !readOnly || READ_ONLY_TOOLS.has(name))
+          .filter(([name]) => route.demo ? DEMO_TOOLS.has(name) : !readOnly || READ_ONLY_TOOLS.has(name))
           .map(([name, description, parameters]) => ({ name, description, parameters })),
       }, route.fallback);
       if (!route.fallback) this.connected();
@@ -237,7 +256,7 @@ export class LlmService {
     }
   }
 
-  private async loop(task: string, trace: Trace, state: LlmCaseState, deadline: number, history: { from: string; text: string }[] = [], image?: ChatImageDto, readOnly = false) {
+  private async loop(task: string, trace: Trace, state: LlmCaseState, deadline: number, history: { from: string; text: string }[] = [], image?: ChatImageDto, readOnly = false, demo = false) {
     const isResumed = !readOnly && !!state.adaptive_plan;
     if (!readOnly && !state.adaptive_plan) {
       state.adaptive_plan = createInitialPlan(task, 'llm');
@@ -261,7 +280,7 @@ export class LlmService {
     let readinessBlocked = false;
     const observedTools = new Set<string>();
     const actions: string[] = [];
-    const route: { fallback?: ModelProviderName } = {};
+    const route: { fallback?: ModelProviderName; demo?: boolean } = { demo };
     const attempted = new Set<string>();
     let orderSaved = false, reminders = 0, productNotice = '', manualFound = false;
     if (!readOnly) delete state.investigation_outcome;
@@ -292,7 +311,8 @@ export class LlmService {
         timeLeft(deadline, TOOL_ALLOWANCE_MS);
         const args = fc.name === 'create_work_order' ? { ...fc.args, approved: false } : fc.args || {};
         let error: string | undefined;
-        if (readOnly && !READ_ONLY_TOOLS.has(fc.name)) error = 'Percakapan ini hanya membaca data. Keputusan dan tindakan kasus tidak boleh diubah.';
+        if (demo) delete args.case_id;
+        if (demo ? !DEMO_TOOLS.has(fc.name) : readOnly && !READ_ONLY_TOOLS.has(fc.name)) error = 'Percakapan ini hanya membaca data. Keputusan dan tindakan kasus tidak boleh diubah.';
         if (args.pump_id && args.pump_id !== state.pump_id) error = 'Pilih satu unit secara eksplisit; tool tidak boleh berpindah dari unit kasus.';
         if (args.component_id && !error) {
           const component = state.pump_id && await this.db.client.assetComponent.findFirst({
@@ -366,7 +386,10 @@ export class LlmService {
           const query = FAULT_QUERY[toolRes.label];
           const manual = query ? await trace.tool('search_manual', { query, pump_id: state.pump_id, component_id: toolRes.components?.[toolRes.label]?.component_id ?? undefined }) : undefined;
           if (!readOnly && manual?.results?.length) observedTools.add('search_manual');
-          llmResult = faultForLlm(toolRes, state.plan, manual?.results);
+          const prepared = demo && state.pump_id ? await this.tools.maintenancePlan(state.pump_id) : null;
+          llmResult = prepared && 'plan' in prepared
+            ? faultForLlm(toolRes, prepared.plan, manual?.results, demoDecision)
+            : faultForLlm(toolRes, state.plan, manual?.results);
         }
         results.push({ callId: fc.id, name: fc.name, result: llmResult });
       }
@@ -397,25 +420,28 @@ export class LlmService {
     return (await this.respond(`Diagnosis dan tindak lanjut untuk ${pumpId}. ${complaint}`, pumpId)).case;
   }
 
-  async chat(message: string, history: { from: string; text: string }[] = [], image?: ChatImageDto, caseId?: string | null) {
-    const units = [...message.matchAll(/\b(?:pump|pompa|unit)[\s-]*0*(\d+)\b/gi)].map((m) => `Pump-${m[1].padStart(2, '0')}`);
+  async chat(message: string, history: { from: string; text: string }[] = [], image?: ChatImageDto, caseId?: string | null, demo = false) {
+    const unitsIn = (text: string) => [...text.matchAll(/\b(?:pump|pompa|unit)[\s-]*0*(\d+)\b/gi)].map((m) => `Pump-${m[1].padStart(2, '0')}`);
+    const units = unitsIn(message);
     if (new Set(units).size > 1) return { reply: 'Pilih satu unit dahulu agar diagnosis dan tindakannya tetap berada pada kasus yang tepat.', case: null };
     const current = caseId ? await this.cases.get(caseId) : null;
-    const pumpId: string | null = units[0] ?? current?.pump_id ?? null;
+    const pumpId: string | null = units[0] ?? current?.pump_id
+      // Demo tidak punya kasus tersimpan, jadi pertanyaan lanjutan memakai unit terakhir dari percakapan.
+      ?? (demo && isFollowUp(message) ? history.filter((item) => item.from === 'user').flatMap((item) => unitsIn(item.text)).at(-1) : null) ?? null;
     if (pumpId && !(await this.tools.getPump(pumpId))) return { reply: `${pumpId} tidak terdaftar.`, case: null };
     const closedStatuses = ['selesai', 'ditolak', 'tidak_ada_gangguan', 'sensor_bermasalah', 'dipantau'];
     const reuseClosed = current && closedStatuses.includes(current.status) && !asksForInformation(message) && units.length > 0;
-    return this.respond(message, pumpId, current?.pump_id === pumpId && !reuseClosed ? current : null, history, image);
+    return this.respond(message, pumpId, current?.pump_id === pumpId && !reuseClosed ? current : null, history, image, demo);
   }
 
-  private async respond(task: string, pumpId: string | null, current: Awaited<ReturnType<CaseStore['get']>> = null, history: { from: string; text: string }[] = [], image?: ChatImageDto) {
+  private async respond(task: string, pumpId: string | null, current: Awaited<ReturnType<CaseStore['get']>> = null, history: { from: string; text: string }[] = [], image?: ChatImageDto, demo = false) {
     const deadline = Date.now() + LLM_BUDGET_MS;
     if (!pumpId) {
       const key = answerKey(task);
       const firstQuestion = !history.some((item) => item.from === 'user');
       const saved = !image && (firstQuestion || !isFollowUp(task)) ? this.answers.get(key) : undefined;
       if (saved && Date.now() - saved.at < ANSWER_TTL_MS) return { reply: saved.reply, case: null };
-      const result = await this.loop(task, this.cases.trace(''), { pump_id: null }, deadline, history, image, true);
+      const result = await this.loop(task, this.cases.trace(''), { pump_id: null }, deadline, history, image, true, demo);
       const reply = result.productNotice ? `${result.final}\n\n${result.productNotice}` : result.final;
       if (!image && firstQuestion && !isFollowUp(task) && result.manualOnly) {
         this.answers.delete(key);
@@ -423,6 +449,10 @@ export class LlmService {
         this.answers.set(key, { reply, at: Date.now() });
       }
       return { reply, case: null };
+    }
+    if (demo) {
+      const { final } = await this.loop(`Unit ${pumpId}. ${task}`, this.cases.trace(''), { pump_id: pumpId }, deadline, history, image, true, true);
+      return { reply: `${final}\n\n${DEMO_NOTICE}`, case: null };
     }
     let id: string;
     if (current) id = current.id;

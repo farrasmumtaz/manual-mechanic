@@ -9,6 +9,11 @@ import { SimService } from '../sim/sim.service';
 import { ToolsService } from '../tools/tools.service';
 import { classifyStatusState, PumpStatus, StatusStore } from './status.store';
 
+/** Tanpa timer, satu instance memeriksa pemicu agent otomatis paling sering tiap jeda ini. */
+const READ_AUTO_EVERY = 30;
+/** Pada jalur tanpa timer, unit yang sama tidak didiagnosis ulang otomatis sebelum jeda ini. */
+const READ_AUTO_COOLDOWN = 1800;
+
 /** Monitor: tiap siklus bangkitkan data, hitung status tiap unit, picu agent otomatis bila perlu. */
 @Injectable()
 export class MonitorService implements OnApplicationBootstrap, OnModuleDestroy {
@@ -16,6 +21,7 @@ export class MonitorService implements OnApplicationBootstrap, OnModuleDestroy {
   private timer: NodeJS.Timeout | null = null;
   private busy = false;
   private refreshing: Promise<void> | null = null;
+  private lastReadAuto = 0;
 
   constructor(private db: DbService, private sim: SimService, private tools: ToolsService, private agent: AgentService,
     private cases: CaseStore, private rag: RagService, private status: StatusStore) {}
@@ -79,20 +85,44 @@ export class MonitorService implements OnApplicationBootstrap, OnModuleDestroy {
     try {
       await this.sim.stepAll();
       await this.refreshStatus();
-      if (!this.status.auto.enabled) return;
-      const t = now();
-      for (const [pid, st] of Object.entries(this.status.map)) {
-        // Agent otomatis hanya dipicu oleh pola gangguan, ambang kritis, atau sensor bermasalah.
-        const pattern = st.state === 'waspada' && st.label && st.label !== 'normal';
-        if (!(st.state === 'kritis' || st.state === 'sensor' || pattern)) continue;
-        if ((await this.hasOpenWork(pid)) || (await this.cases.openFor(pid))) continue;
-        const last = await this.db.one('SELECT created_at FROM cases WHERE pump_id=$1 AND demo_session_id IS NULL ORDER BY created_at DESC', [pid]);
-        if (last && t - Number(last.created_at) < 30) continue;
-        try { await this.agent.diagnose(pid, '', 'auto'); }
-        catch (error: unknown) { this.log.error(`Diagnosis otomatis gagal untuk ${pid}: ${error instanceof Error ? error.message : String(error)}`); }
-      }
+      if (this.status.auto.enabled) await this.diagnoseFlagged(30);
     } finally {
       this.busy = false;
+    }
+  }
+
+  /** Host serverless tidak punya timer, jadi pembacaan overview yang memeriksa unit dan memicu agent otomatis. */
+  async refreshOnRead() {
+    await this.refreshStatus();
+    try {
+      const saved = await this.db.client.auditEvent.findFirst({ where: { entity_type: 'monitor', entity_id: 'auto' }, orderBy: { id: 'desc' }, select: { changes: true } });
+      if (saved) this.status.auto.enabled = (saved.changes as { enabled?: boolean } | null)?.enabled === true;
+      if (!this.status.auto.enabled || this.busy || now() - this.lastReadAuto < READ_AUTO_EVERY) return;
+      this.lastReadAuto = now();
+      this.busy = true;
+      try { await this.diagnoseFlagged(READ_AUTO_COOLDOWN, 1); } finally { this.busy = false; }
+    } catch (error: unknown) { this.log.error(`Agent otomatis dilewati: ${error instanceof Error ? error.message : String(error)}`); }
+  }
+
+  /** Pilihan supervisor disimpan di database karena memori instance serverless tidak dipakai bersama. */
+  async setAuto(enabled: boolean, role: string) {
+    await this.db.client.auditEvent.create({ data: { actor: role, actor_role: role, action: 'auto_monitoring_changed', entity_type: 'monitor', entity_id: 'auto', changes: { enabled }, outcome: 'success' } });
+    this.status.auto.enabled = enabled;
+  }
+
+  private async diagnoseFlagged(cooldown: number, limit = Infinity) {
+    const t = now();
+    let started = 0;
+    for (const [pid, st] of Object.entries(this.status.map)) {
+      // Agent otomatis hanya dipicu oleh pola gangguan, ambang kritis, atau sensor bermasalah.
+      const pattern = st.state === 'waspada' && st.label && st.label !== 'normal';
+      if (!(st.state === 'kritis' || st.state === 'sensor' || pattern)) continue;
+      if ((await this.hasOpenWork(pid)) || (await this.cases.openFor(pid))) continue;
+      const last = await this.db.one('SELECT created_at FROM cases WHERE pump_id=$1 AND demo_session_id IS NULL ORDER BY created_at DESC', [pid]);
+      if (last && t - Number(last.created_at) < cooldown) continue;
+      if (started++ >= limit) return;
+      try { await this.agent.diagnose(pid, '', 'auto'); }
+      catch (error: unknown) { this.log.error(`Diagnosis otomatis gagal untuk ${pid}: ${error instanceof Error ? error.message : String(error)}`); }
     }
   }
 }
