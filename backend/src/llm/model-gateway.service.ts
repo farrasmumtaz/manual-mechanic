@@ -51,7 +51,7 @@ export class ModelGatewayService {
 
   constructor() {
     this.providers = new Map<ModelProviderName, ModelProvider>([
-      ['gemini', new GeminiProvider({ apiKey: () => CONFIG.GEMINI_API_KEY, model: CONFIG.GEMINI_MODEL })],
+      ['gemini', new GeminiProvider({ apiKey: () => CONFIG.GEMINI_API_KEY, model: CONFIG.GEMINI_MODEL, backupModels: CONFIG.GEMINI_BACKUP_MODELS })],
       ['ollama', new OllamaProvider({ baseUrl: CONFIG.OLLAMA_BASE_URL, model: CONFIG.OLLAMA_MODEL, supportsTools: CONFIG.OLLAMA_SUPPORTS_TOOLS })],
       ['openai-compatible', new OpenAiCompatibleProvider({ baseUrl: CONFIG.OPENAI_COMPAT_BASE_URL, apiKey: CONFIG.OPENAI_COMPAT_API_KEY, model: CONFIG.OPENAI_COMPAT_MODEL })],
     ]);

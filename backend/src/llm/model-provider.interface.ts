@@ -39,6 +39,8 @@ export interface ModelRequest {
   temperature?: number;
   maxOutputTokens?: number;
   timeoutMs?: number;
+  /** Mulai dari model cadangan ke-n bila provider punya beberapa model. */
+  modelOffset?: number;
   signal?: AbortSignal;
   retries?: number;
   /** Opt-in evaluation scope; consumed at each transport attempt. */

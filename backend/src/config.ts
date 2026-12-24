@@ -41,6 +41,8 @@ export const CONFIG = {
     : '') as 'gemini' | 'ollama' | 'openai-compatible' | '',
   GEMINI_API_KEY: env('GEMINI_API_KEY'),
   GEMINI_MODEL: env('GEMINI_MODEL', 'gemini-2.5-flash'),
+  /** Model Gemini lain dengan API key yang sama, dipisah koma. */
+  GEMINI_BACKUP_MODELS: env('GEMINI_BACKUP_MODELS').split(',').map((name) => name.trim()).filter(Boolean),
   OLLAMA_BASE_URL: env('OLLAMA_BASE_URL', 'http://127.0.0.1:11434'),
   OLLAMA_MODEL: env('OLLAMA_MODEL', 'llama3.1'),
   OLLAMA_SUPPORTS_TOOLS: ['1', 'true', 'yes'].includes(env('OLLAMA_SUPPORTS_TOOLS', 'false').toLowerCase()),

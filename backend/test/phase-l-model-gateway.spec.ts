@@ -280,3 +280,32 @@ describe('Phase L — Model Gateway & Provider Abstraction', () => {
     expect(fb.answer).toContain('[E1]');
   });
 });
+
+describe('Gemini backup models', () => {
+  const ok = () => new Response(JSON.stringify({ candidates: [{ content: { parts: [{ text: 'ok' }] } }] }), { status: 200 });
+  const limited = () => new Response('{"error":{"message":"quota"}}', { status: 429 });
+  const used = (spy: jest.SpiedFunction<typeof fetch>) => spy.mock.calls.map(([url]) => /models\/([^:]+):/.exec(String(url))![1]);
+  const request = { messages: [{ role: 'user' as const, text: 'halo' }] };
+  const make = () => new GeminiProvider({ apiKey: 'test-key', model: 'utama', backupModels: ['cadangan-1', 'cadangan-2'] });
+  afterEach(() => jest.restoreAllMocks());
+
+  it('moves to the next model on a quota error and skips the limited model for a while', async () => {
+    const provider = make();
+    const spy = jest.spyOn(global, 'fetch').mockResolvedValueOnce(limited()).mockImplementation(async () => ok());
+    expect((await provider.generate(request)).model).toBe('cadangan-1');
+    expect((await provider.generate(request)).model).toBe('cadangan-1');
+    expect(used(spy)).toEqual(['utama', 'cadangan-1', 'cadangan-1']);
+  });
+
+  it('reports the quota error only after every model is limited', async () => {
+    const spy = jest.spyOn(global, 'fetch').mockImplementation(async () => limited());
+    await expect(make().generate(request)).rejects.toMatchObject({ status: 429 });
+    expect(used(spy)).toEqual(['utama', 'cadangan-1', 'cadangan-2']);
+  });
+
+  it('starts a resent request on another model', async () => {
+    const spy = jest.spyOn(global, 'fetch').mockImplementation(async () => ok());
+    await make().generate({ ...request, modelOffset: 1 });
+    expect(used(spy)).toEqual(['cadangan-1']);
+  });
+});

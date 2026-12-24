@@ -119,6 +119,17 @@ it('sends a silent cloud call again and uses the first answer that arrives', asy
   expect(cancelled).toBe(true);
 }));
 
+it.each([[0.33, 'hanya 33%', 'Jangan menyatakan unit normal'], [0.78, 'keyakinan 78%', 'pemantauan rutin saja']])('tells the LLM how certain a normal result is (%s)', async (confidence, shown, rule) => fixture(async () => {
+  diagnosis = { ...diagnosis, label: 'normal', confidence, probs: { normal: confidence, valve: 1 - confidence }, is_anomaly: false };
+  const fetch = jest.spyOn(global, 'fetch')
+    .mockResolvedValueOnce(response([call('classify_fault', { pump_id: 'Pump-91' })]))
+    .mockResolvedValueOnce(response([{ text: 'Selesai.' }]));
+  await llm.chat('Analisis Pump-91');
+  const sent = JSON.parse(String(fetch.mock.calls[1][1]?.body)).contents.at(-1).parts[0].functionResponse.response.result;
+  expect(sent.decision).toContain(shown);
+  expect(sent.decision).toContain(rule);
+}));
+
 it('pauses LLM calls after a quota error and answers from the manual with a readable reason', async () => fixture(async () => {
   let clock = Date.now();
   jest.spyOn(Date, 'now').mockImplementation(() => clock);

@@ -15,8 +15,12 @@ import {
 export interface GeminiProviderConfig {
   apiKey: string | (() => string);
   model: string;
+  /** Dipakai berurutan saat model utama limit, sibuk, atau dihentikan. Kuota gratis Gemini dihitung per model, dengan API key yang sama. */
+  backupModels?: string[];
   baseUrl?: string;
 }
+
+const MODEL_PAUSE_MS = 60000;
 
 function toGeminiContents(messages: ModelMessage[]): Record<string, unknown>[] {
   const contents: Record<string, unknown>[] = [];
@@ -75,10 +79,13 @@ export class GeminiProvider implements ModelProvider {
   };
   private readonly apiKeySource: string | (() => string);
   private readonly baseUrl: string;
+  private readonly models: string[];
+  private readonly pausedUntil = new Map<string, number>();
 
   constructor(cfg: GeminiProviderConfig) {
     this.apiKeySource = cfg.apiKey;
     this.model = (cfg.model ?? '').trim() || 'gemini-2.5-flash';
+    this.models = [...new Set([this.model, ...(cfg.backupModels ?? []).map((name) => name.trim()).filter(Boolean)])];
     this.baseUrl = (cfg.baseUrl ?? 'https://generativelanguage.googleapis.com').replace(/\/$/, '');
   }
 
@@ -90,9 +97,17 @@ export class GeminiProvider implements ModelProvider {
     return this.apiKey.length > 0;
   }
 
-  private endpoint(): string {
+  /** Model yang siap dipakai, dimulai dari urutan yang diminta supaya permintaan ulang tidak menunggu model yang sama. */
+  private candidates(offset: number): string[] {
+    const ready = this.models.filter((name) => (this.pausedUntil.get(name) ?? 0) <= Date.now());
+    const list = ready.length ? ready : this.models;
+    const start = offset % list.length;
+    return [...list.slice(start), ...list.slice(0, start)];
+  }
+
+  private endpoint(model = this.model): string {
     // API key is NEVER placed in the URL query string — always sent via x-goog-api-key header.
-    return `${this.baseUrl}/v1beta/models/${encodeURIComponent(this.model)}:generateContent`;
+    return `${this.baseUrl}/v1beta/models/${encodeURIComponent(model)}:generateContent`;
   }
 
   async probe(): Promise<ProviderProbeResult> {
@@ -145,11 +160,14 @@ export class GeminiProvider implements ModelProvider {
       }];
     }
 
-    const retries = Math.max(0, req.retries ?? 1);
+    const models = this.candidates(req.modelOffset ?? 0);
+    const retries = Math.max(0, req.retries ?? 1, models.length - 1);
     const start = Date.now();
     let lastErr: ModelProviderError | null = null;
 
     for (let attempt = 0; attempt <= retries; attempt++) {
+      const model = models[attempt % models.length];
+      const canSwitch = models.length > 1 && attempt < models.length - 1;
       try {
         const signal = req.signal
           ? req.signal
@@ -157,7 +175,7 @@ export class GeminiProvider implements ModelProvider {
             ? AbortSignal.timeout(Math.max(1, req.timeoutMs))
             : undefined;
         req.attemptBudget?.consume(this.name);
-        const r = await fetch(this.endpoint(), {
+        const r = await fetch(this.endpoint(model), {
           method: 'POST',
           headers: { 'content-type': 'application/json', 'x-goog-api-key': this.apiKey },
           body: JSON.stringify(body),
@@ -168,6 +186,8 @@ export class GeminiProvider implements ModelProvider {
           const retryable = [429, 500, 502, 503, 504].includes(r.status);
           const category = r.status === 401 || r.status === 403 ? 'auth' : r.status === 429 ? 'rate_limit' : 'upstream_error';
           lastErr = new ModelProviderError('gemini', category, `Gemini HTTP ${r.status}: ${txt}`, r.status, retryable);
+          if (this.models.length > 1 && [404, 429, 503].includes(r.status)) this.pausedUntil.set(model, Date.now() + MODEL_PAUSE_MS);
+          if (canSwitch && (retryable || r.status === 404)) continue;
           // Kuota habis tidak pulih dalam hitungan detik; mencoba lagi hanya memakan kuota.
           if (!retryable || r.status === 429) throw lastErr;
         } else {
@@ -194,7 +214,7 @@ export class GeminiProvider implements ModelProvider {
             .join('\n');
           return {
             provider: 'gemini',
-            model: this.model,
+            model,
             text,
             toolCalls,
             finishReason: typeof candidate?.finishReason === 'string' ? candidate.finishReason : null,

@@ -68,6 +68,13 @@ function pendingTool(plan: MaintenancePlan, attempted: Set<string>, orderSaved: 
   if (!attempted.has('create_work_order')) return 'create_work_order';
   return orderSaved && !attempted.has('schedule_technician') ? 'schedule_technician' : null;
 }
+/** Label normal hanya berarti tidak ada gangguan yang menonjol. Mesin sehat pun kadang mendapat keyakinan sekitar 50%. */
+function normalDecision(confidence: number, probs: Record<string, number> = {}): string {
+  const percent = (value: number) => `${Math.round(value * 100)}%`;
+  if (confidence >= CONFIG.CONF_CONFIRM) return `Tidak ada gangguan terdeteksi, keyakinan ${percent(confidence)}. Sebutkan angkanya dan sarankan pemantauan rutin saja. Tidak perlu work order.`;
+  const [suspect] = Object.entries(probs).filter(([key]) => key !== 'normal').sort((a, b) => b[1] - a[1]);
+  return `Tidak ada gangguan yang menonjol, tetapi keyakinan normal hanya ${percent(confidence)}. Jangan menyatakan unit normal, sehat, atau tidak perlu diperiksa. Katakan hasilnya belum pasti beserta angkanya${suspect ? `, sebutkan kemungkinan terbesar berikutnya (${FAULT_LABEL[suspect[0]] ?? suspect[0]}, ${percent(suspect[1])})` : ''}, dan sarankan pemeriksaan fisik oleh teknisi. Jangan buat work order perbaikan.`;
+}
 /** Bentuk khusus LLM: keyakinan diagnosis dan keyakinan tingkat keparahan tidak boleh bernama sama. */
 function faultForLlm(result: any, plan?: MaintenancePlan | null, manual?: unknown) {
   const { confidence, components, ...rest } = result;
@@ -78,7 +85,7 @@ function faultForLlm(result: any, plan?: MaintenancePlan | null, manual?: unknow
       const { confidence: severity_level_confidence, ...component } = value as Record<string, unknown>;
       return [key, { ...component, severity_level_confidence }];
     })),
-    ...(plan ? { risk: plan.risk, decision: planDecision(plan) } : {}),
+    ...(plan ? { risk: plan.risk, decision: planDecision(plan) } : result.label === 'normal' ? { decision: normalDecision(confidence, result.probs) } : {}),
     ...(manual ? { manual } : {}),
   };
 }
@@ -242,9 +249,10 @@ export class LlmService {
       const limit = AbortSignal.timeout(Math.max(1, request.timeoutMs ?? CLOUD_CALL_MS));
       let sent = 0, open = 0, timer: NodeJS.Timeout | undefined;
       const send = () => {
+        const modelOffset = sent;
         sent++; open++;
         if (sent <= MAX_HEDGES) timer = setTimeout(send, HEDGE_AFTER_MS);
-        this.gateway.generate({ ...request, signal: AbortSignal.any([cancel.signal, limit]) }, provider).then(
+        this.gateway.generate({ ...request, modelOffset, signal: AbortSignal.any([cancel.signal, limit]) }, provider).then(
           (answer) => { clearTimeout(timer); resolve(answer); cancel.abort(); },
           (error: unknown) => {
             open--;
