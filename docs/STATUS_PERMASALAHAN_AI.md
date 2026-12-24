@@ -1,8 +1,8 @@
 # Status permasalahan AI ManualMechanic
 
-Diperbarui 25 Desember 2026. Dokumen ini menindaklanjuti "Rangkuman permasalahan AI dan status pembuktian" tanggal yang sama. Kode acuan: `main` di `7964d81`.
+Diperbarui 25 Desember 2026. Dokumen ini menindaklanjuti "Rangkuman permasalahan AI dan status pembuktian" tanggal yang sama.
 
-**Belum semuanya beres.** Masalah yang menghambat demo sudah selesai. Yang tersisa terutama sitasi manual khusus unit, tanggal penawaran contoh di demo, dan validasi oleh orang teknik.
+**Belum semuanya beres.** Masalah yang menghambat demo sudah selesai. Yang tersisa terutama sitasi manual khusus unit, data mesin asli, dan validasi oleh orang teknik.
 
 Semua hasil di web memakai data dummy di mode "Coba Demo". Hasil ini tidak membuktikan akurasi pada mesin pabrik sungguhan.
 
@@ -28,6 +28,8 @@ Masalah lain yang ditemukan dan diselesaikan hari ini, di luar rangkuman:
 - **Persetujuan supervisor error di web.** Work order dari satu sesi demo menghalangi sesi lain. Database produksi sudah diperbaiki.
 - **Demo lambat.** Backend dipindahkan dari Washington ke Singapura, dekat database. Persetujuan turun dari 16–20 detik menjadi sekitar 0,3 detik.
 - **Semua mesin tampak normal saat demo.** Pump-03 sekarang rusak di setiap sesi demo.
+- **Penawaran contoh akan habis masa berlakunya pada 7 Januari 2027.** Masa berlakunya sekarang selalu 14 hari ke depan, jadi demo pembelian tidak berhenti.
+- **AI selalu menjawab dalam bahasa Indonesia.** `/api/chat` sekarang menerima `language` (`id`, `en`, `zh`, `ja`, `es`, `fr`, `de`, `it`). Frontend belum mengirimnya.
 
 ## Baru sebagian
 
@@ -37,7 +39,7 @@ Masalah lain yang ditemukan dan diselesaikan hari ini, di luar rangkuman:
 | AI cadangan saat kuota Gemini habis | 9 | Backend pindah otomatis ke dua model Gemini lain dengan API key yang sama. Bila semuanya habis, jawaban diambil langsung dari manual, dan diagnosis serta persetujuan tetap jalan | Diuji dengan kuota habis tiruan di laptop. Semua model masih bergantung pada layanan Google |
 | Sitasi sesuai aset (S-02) | 7 | Jawaban menyebut sumber | Sumber untuk Pump-03 masih "referensi umum", bukan manual khusus unit itu |
 | Keyakinan rendah, bukti kurang, dan ketidakpastian kritis (S-05, S-06, S-15) | 7 | Diuji di laptop dengan Gemini asli: saat ragu AI bertanya atau meminta pemeriksaan, saat layanan prediksi mati AI tidak menebak kerusakan | Belum diuji di web |
-| Stok dan kecocokan suku cadang (S-09, S-10, S-11) | 7 | Stok kosong menghasilkan permintaan pembelian, dan penawaran supplier yang kedaluwarsa ditolak, diuji di web. Suku cadang yang tidak cocok ditolak, diuji di laptop | Penawaran contoh habis masa berlakunya pada 7 Januari 2027 pukul 18.57 WIB. Setelah itu demo pembelian berhenti. Perbaikannya ada di branch `fix/demo-offer-dates` (`6b63f20`), belum di-merge |
+| Stok dan kecocokan suku cadang (S-09, S-10, S-11) | 7 | Stok kosong menghasilkan permintaan pembelian, dan penawaran supplier yang kedaluwarsa ditolak, diuji di web. Suku cadang yang tidak cocok ditolak, diuji di laptop | Penawaran supplier asli sudah bisa dicatat di halaman Beli suku cadang, tetapi belum bisa dipakai membeli karena belum ada mesin asli yang terdaftar. Belum ada halaman untuk mendaftarkannya |
 
 ## Belum beres
 
@@ -53,7 +55,7 @@ Catatan tambahan: `technician-assignment.spec.ts` pernah gagal sekali di laptop,
 
 ## Yang dikerjakan berikutnya
 
-1. Merge `fix/demo-offer-dates` supaya demo pembelian tetap jalan setelah 7 Januari 2027.
+1. Kirim bahasa pilihan pengguna dari frontend ke `/api/chat`.
 2. Minta teknisi atau SO alat press menilai beberapa jawaban AI.
 3. Commit tes skenario W.11 yang masih berguna. Eksperimen lainnya tetap dijeda.
 

@@ -77,7 +77,7 @@ describe('Procurement hardening: separation of duties, reservations, actor resol
   it('acts as the logged-in account even when a demo cookie is still present', async () => {
     const auth = { enabled: true, current: jest.fn().mockResolvedValue({ username: 'budi', role: 'supervisor' }) };
     const demo = { resolve: jest.fn().mockResolvedValue({ id: 'DEMO-1', active_role: 'teknisi' }) };
-    const controller = new ProcurementController(auth as any, demo as any, {} as any, {} as any, {} as any, {} as any);
+    const controller = new ProcurementController(auth as any, demo as any, {} as any, {} as any, {} as any, {} as any, {} as any);
     const actor = await (controller as any).actorFrom({ headers: {} });
     expect(actor).toEqual({ username: 'budi', role: 'supervisor', demoSessionId: null });
     expect(demo.resolve).not.toHaveBeenCalled();

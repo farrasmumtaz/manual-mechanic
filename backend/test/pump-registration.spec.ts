@@ -5,7 +5,8 @@ import { ADDITIONAL_DEMO_PUMPS } from '../src/db/additional-demo-pumps';
 it('registers both units without duplicating or overwriting existing machines', async () => {
   const db = new DbService();
   try {
-    await db.prisma.$connect();
+    // Mengisi data awal lebih dulu: seed dilewati bila sudah ada mesin, dan tes lain memakai database yang sama.
+    await db.onModuleInit();
     const existing = await db.prisma.pump.findMany({ where: { id: { in: ADDITIONAL_DEMO_PUMPS.map((pump) => pump.id) } } });
     const added = await db.prisma.pump.createMany({ data: ADDITIONAL_DEMO_PUMPS, skipDuplicates: true });
     expect(added.count).toBe(2 - existing.length);

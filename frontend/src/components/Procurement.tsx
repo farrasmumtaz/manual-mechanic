@@ -13,6 +13,7 @@ import GroupedNumberInput, { groupNumber } from './GroupedNumberInput';
 import LoadingSkeleton from './LoadingSkeleton';
 import OrderDetail, { poBadge } from './OrderDetail';
 import { Route, type Journey } from './Route';
+import SupplierOffers from './SupplierOffers';
 import { Badge, Empty } from './ui';
 
 /** `caseId` is set when the form was opened from a case; the check result is then saved on that case. */
@@ -28,10 +29,11 @@ export default function Procurement({ ov, role, actor, orderId, onOrder, onHome,
   if (target && !ov) return <LoadingSkeleton />;
   if (target && ov) return <NewPurchase key={`${target.pumpId}:${target.componentId}:${target.caseId ?? ''}`} ov={ov} role={role} target={target} flash={flash} onBack={() => setTarget(null)} onHome={onHome} onCreated={onOrder} />;
   const worst = [...(ov?.pumps ?? [])].sort((a, b) => (URGENCY[a.status.state] ?? 2) - (URGENCY[b.status.state] ?? 2))[0];
-  return <Orders onOpen={onOrder} onNew={role === 'procurement' || !worst ? null : () => setTarget({ pumpId: worst.id, componentId: worst.status.label ? `${worst.id}:${worst.status.label}` : '' })} />;
+  const canEnterOffers = role !== 'teknisi' && !actor.startsWith('demo:');
+  return <Orders canEnterOffers={canEnterOffers} onOpen={onOrder} onNew={role === 'procurement' || !worst ? null : () => setTarget({ pumpId: worst.id, componentId: worst.status.label ? `${worst.id}:${worst.status.label}` : '' })} />;
 }
 
-function Orders({ onOpen, onNew }: { onOpen: (id: string) => void; onNew: (() => void) | null }) {
+function Orders({ canEnterOffers, onOpen, onNew }: { canEnterOffers: boolean; onOpen: (id: string) => void; onNew: (() => void) | null }) {
   const query = useQuery({ queryKey: ['purchase-orders'], queryFn: ({ signal }) => api.purchaseOrders(signal) }, queryClient);
   const list = query.data ?? [];
   const live = list.filter((po) => !['Selesai', 'Ditolak', 'Dibatalkan'].includes(poBadge(po)[1]));
@@ -44,6 +46,7 @@ function Orders({ onOpen, onNew }: { onOpen: (id: string) => void; onNew: (() =>
     {query.error ? <p className="notice bad" role="alert">Daftar pembelian tidak dapat dimuat: {errorMessage(query.error)} <button type="button" className="btn sm" onClick={() => void query.refetch()}>Coba lagi</button></p>
       : !query.data ? <LoadingSkeleton /> : !list.length ? <div className="card"><Empty>Belum ada pembelian.</Empty></div>
         : <>{rows(live)}{rest.length > 0 && <details className="older"><summary>Sudah selesai atau ditutup ({rest.length})</summary>{rows(rest)}</details>}</>}
+    {canEnterOffers && <SupplierOffers />}
   </div>;
 }
 

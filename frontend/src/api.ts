@@ -11,8 +11,10 @@ import type {
   DemoScenario,
   DemoSessionInfo,
   InventoryCheckResult,
+  NewSupplierOffer,
   ProcurementComparisonResult,
   PurchaseOrder,
+  SupplierOfferEntry,
   TechnicalVerification,
 } from './types';
 import { invalidateAfterMutation } from './mutationCache';
@@ -174,6 +176,9 @@ export const api = {
     operating_hours_per_day?: number; technician_wait_hours?: number; installation_hours?: number;
     assumption_label?: string; include_expired?: boolean;
   }) => post<ProcurementComparisonResult>('/procurement/compare', body),
+  supplierOffers: (signal?: AbortSignal) => req<SupplierOfferEntry[]>('/procurement/offers', { signal }),
+  createSupplierOffer: (body: NewSupplierOffer) => post<{ id: string }>('/procurement/offers', body),
+  withdrawSupplierOffer: (id: string) => post<{ id: string }>(`/procurement/offers/${encodeURIComponent(id)}/withdraw`),
   purchaseOrders: (signal?: AbortSignal) => req<PurchaseOrder[]>('/procurement/purchase-orders', { signal }),
   purchaseOrder: (id: string, signal?: AbortSignal) => req<PurchaseOrder>(`/procurement/purchase-orders/${encodeURIComponent(id)}`, { signal }),
   draftPurchaseOrder: (body: {
