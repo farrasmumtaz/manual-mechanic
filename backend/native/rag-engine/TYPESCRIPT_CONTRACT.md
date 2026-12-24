@@ -53,6 +53,6 @@ Dokumen ini mencatat kontrak aktual dari implementasi TypeScript `RagService` (`
 16. **Empty query:** `tokens("")` menghasilkan `[]` → `qw` kosong → `dot = 0` → `s = 0` (tidak lolos `> 0.01`) → mengembalikan `[]`.
 17. **Empty corpus:** `RagService.search()` memanggil `if (!this.chunks.length) await this.build()`. Jika tetap kosong (`N = 0`), `idf` kosong → `qw` kosong → mengembalikan `[]`.
 18. **Index rebuild:** `build()` membaca ulang seluruh manual markdown & query history dari DB, membangun `chunks` dan `idf` baru di variabel lokal, lalu mengganti `this.chunks = chunks; this.idf = idf;` secara atomik sebagai snapshot baru.
-19. **Citation construction & text slice:** Dibentuk di TypeScript setelah Top-K:
-    - `text`: `c.text.slice(0, 700)`
+19. **Citation construction & text:** Dibentuk di TypeScript setelah Top-K:
+    - `text`: `c.text` (utuh, agar akhir bagian manual seperti spare part dan risiko tidak hilang)
     - `citation`: `[c.source, document?.document_number, document?.revision && \`rev. ${document.revision}\`, c.locator, c.location?.pdf_page && \`halaman PDF ${c.location.pdf_page}\`, c.location?.printed_page && \`halaman cetak ${c.location.printed_page}\`, document?.scope === 'general' && 'referensi umum'].filter(Boolean).join(', ')`.

@@ -417,7 +417,6 @@
  "Ringkasan keadaan": "Zustandsübersicht",
  "Normal": "Normal",
  "Masalah": "Problem",
- "Pemeriksaan baru tidak tersedia di mode demo.": "Neue Prüfungen sind im Demo-Modus nicht verfügbar.",
  "Keadaan": "Zustand",
  "Dugaan": "Vermutung",
  "Keyakinan model": "Sicherheit des Modells",
@@ -558,7 +557,6 @@
  "Belum tersedia": "Noch nicht verfügbar",
  "Pemeriksaan {0}": "Prüfung von {0}",
  "Buka masalah {0} untuk membaca dugaan sistem dan memutuskan siapa yang memeriksa.": "Öffnen Sie Problem {0}, um die Vermutung des Systems zu lesen und zu entscheiden, wer prüft.",
- "Pilih bagian yang merah atau kuning di daftar bawah ini, lalu periksa kebutuhan suku cadangnya.": "Wählen Sie unten ein rotes oder gelbes Teil aus der Liste und prüfen Sie dann den Ersatzteilbedarf.",
  "Tekan Periksa mesin ini. Sistem akan mencatat masalahnya dan menyarankan langkah perbaikan.": "Drücken Sie Diese Maschine prüfen. Das System erfasst das Problem und schlägt Reparaturschritte vor.",
  "Masukkan angka yang valid.": "Geben Sie eine gültige Zahl ein.",
  "Nilai minimum {0}.": "Mindestwert {0}.",
@@ -1662,7 +1660,6 @@
  "Sensor mesin normal": "Die Sensoren der Maschine sind normal",
  "Masih ada masalah atau pekerjaan yang belum selesai di mesin ini.": "An dieser Maschine gibt es noch ein offenes Problem oder eine offene Arbeit.",
  "Teknisi menandai salah satu bagian mesin ini. Lihat Kondisi tiap bagian.": "Ein Techniker hat ein Teil dieser Maschine markiert. Siehe Zustand der einzelnen Teile.",
- "Kasus latihan di mode demo disiapkan terpisah dari sensor, jadi mesinnya bisa tetap tampil normal.": "Übungsfälle im Demomodus werden getrennt von den Sensoren vorbereitet, daher kann die Maschine weiterhin als normal erscheinen.",
  "Sistem menunggu jawaban, tetapi pertanyaannya tidak tersedia. Periksa mesin langsung untuk memastikan kondisinya.": "Das System wartet auf eine Antwort, aber die Frage ist nicht verfügbar. Prüfen Sie die Maschine vor Ort, um ihren Zustand zu bestätigen.",
  "Tanda ini berasal dari pemeriksaan teknisi, bukan dari sensor.": "Diese Markierung stammt aus der Prüfung eines Technikers, nicht von den Sensoren.",
  "Identitas komponen terverifikasi": "Teileidentität bestätigt",
@@ -1720,5 +1717,12 @@
  "Manual spesifik pabrikan belum berlaku untuk aset ini; gunakan referensi umum dan verifikasi manual resmi bersama teknisi.": "Für diese Maschine gilt noch kein Herstellerhandbuch. Nutzen Sie die allgemeine Referenz und prüfen Sie das offizielle Handbuch mit einem Techniker.",
  "Riwayat perbaikan terverifikasi masih kosong; tidak menghalangi diagnosis atau inspeksi.": "Noch keine bestätigte Reparaturhistorie. Das verhindert weder Diagnose noch Prüfung.",
  "Verifikasi teknis komponen/part oleh teknisi belum tercatat; draf PO memerlukan verifikasi teknis.": "Noch keine Technikerprüfung des Teils erfasst. Ein Bestellentwurf braucht sie.",
- "Detektor anomali menandai kondisi abnormal sementara classifier memilih normal (indikasi dini).": "Eine Prüfung hält die Werte für auffällig, die andere für normal (frühes Anzeichen)."
+ "Detektor anomali menandai kondisi abnormal sementara classifier memilih normal (indikasi dini).": "Eine Prüfung hält die Werte für auffällig, die andere für normal (frühes Anzeichen).",
+ "Pratinjau email": "E-Mail-Vorschau",
+ "Simulasi, tidak dikirim": "Simulation, nicht gesendet",
+ "Kepada": "An",
+ "Subjek": "Betreff",
+ "Perlu persetujuan Anda": "Ihre Freigabe ist erforderlich",
+ "Pemberitahuan pekerjaan": "Arbeitsbenachrichtigung",
+ "Email yang akan diterima": "E-Mails, die eingehen würden"
 }

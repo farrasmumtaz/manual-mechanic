@@ -35,7 +35,7 @@ export interface ReadingsResp {
   components: Record<string, { name: string; levels: number[]; meaning: Record<string, string> }>;
 }
 export interface TraceItem {
-  n: number; kind: 'reasoning' | 'tool' | 'decision' | 'action'; title: string; detail: string; tool: string | null; result?: string; ts: number;
+  n: number; kind: 'reasoning' | 'tool' | 'decision' | 'action'; title: string; detail: string; tool: string | null; args?: Record<string, unknown> | null; result?: string; ts: number;
 }
 export interface EvidenceSummary {
   schema_version: string;
@@ -154,7 +154,7 @@ export interface TeamData { technicians: (Technician & { user: TeamAccount | nul
 export interface NewAccount { username: string; name: string; password: string }
 export interface NewTechnician extends NewAccount { skill: string; level: string }
 export interface PurchaseRequest { id: string; part_name: string; qty: number; reason: string; status: string }
-export interface Notification { id: number; ts: number; recipient: string; message: string; status: string }
+export interface Notification { id: number; ts: number; recipient: string; message: string; status: string; case_id?: string }
 export interface Inbox { unread: number; approvalCount: number; approvals: { id: string; pump_id: string | null; summary: string | null }[]; notifications: (Notification & { read: boolean })[] }
 export interface RecordsPage<T> { items: T[]; total: number; page: number; pageSize: number; counts?: Record<string, number> }
 export interface WorkOrdersPage extends RecordsPage<WorkOrder> { technicians: { id: string; name: string }[]; units: string[] }

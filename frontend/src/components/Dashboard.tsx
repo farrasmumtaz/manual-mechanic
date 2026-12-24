@@ -44,13 +44,12 @@ function Health({ data, parts }: { data: ReadingsResp; parts: AssetComponentSumm
 }
 
 /** What is wrong with this machine, in one title and one sentence. */
-function verdict(pump: Pump, labels: Record<string, string>, demo: boolean, flagged: boolean): [title: string, text: string] {
+function verdict(pump: Pump, labels: Record<string, string>, flagged: boolean): [title: string, text: string] {
   const { state, label, stale, stale_reason, error, flags } = pump.status;
   if (stale || state === 'tidak ada data') return ['Kondisi mesin belum diketahui', stale_reason ? `Data sensornya tidak bisa dipakai: ${stale_reason}.` : 'Belum ada data sensor yang masuk.'];
   if (state === 'sensor') return ['Sensor perlu diperiksa', 'Data sensor tidak bisa dipercaya, jadi kondisi mesin belum bisa dinilai.'];
   if (state === 'ml_error') return ['Kondisi mesin belum bisa dinilai', error ? `Pemeriksaan otomatis gagal: ${error}` : 'Pemeriksaan otomatis sedang tidak tersedia.'];
   const fault = label ? FAULT[label] : undefined;
-  if (state === 'normal' && demo) return ['Sensor mesin normal', 'Kasus latihan di mode demo disiapkan terpisah dari sensor, jadi mesinnya bisa tetap tampil normal.'];
   if (state === 'normal' && (pump.open_case || pump.open_work_orders)) return ['Sensor mesin normal', 'Masih ada masalah atau pekerjaan yang belum selesai di mesin ini.'];
   if (state === 'normal' && flagged) return ['Sensor mesin normal', 'Teknisi menandai salah satu bagian mesin ini. Lihat Kondisi tiap bagian.'];
   if (state === 'normal') return ['Mesin berjalan normal', 'Tidak ada yang perlu dilakukan sekarang.'];
@@ -58,7 +57,7 @@ function verdict(pump: Pump, labels: Record<string, string>, demo: boolean, flag
 }
 
 /** Machine page: what is wrong, what to do now, then the data behind it. */
-export default function Dashboard({ ov, canManage, demo = false, selected, onSelect, onOpenCase, onBack, flash, refresh }: { ov: Overview; canManage: boolean; demo?: boolean; selected: string; onSelect: (id: string) => void; onOpenCase: (id: string) => void; onBack?: () => void; flash: (m: string) => void; refresh: () => void }) {
+export default function Dashboard({ ov, canManage, selected, onSelect, onOpenCase, onBack, flash, refresh }: { ov: Overview; canManage: boolean; selected: string; onSelect: (id: string) => void; onOpenCase: (id: string) => void; onBack?: () => void; flash: (m: string) => void; refresh: () => void }) {
   const pump = ov.pumps.find((p) => p.id === selected);
   const loadReadings = useCallback((signal: AbortSignal) => api.readings(selected, 60, signal), [selected]);
   const readings = usePolling(loadReadings, Math.max(10000, ov.tick_seconds * 1000), !!pump, ['readings', selected, 60], 10000);
@@ -95,7 +94,7 @@ export default function Dashboard({ ov, canManage, demo = false, selected, onSel
   const back = <button type="button" className="btn crumb" onClick={onBack}>← Kembali ke peta</button>;
   if (!pump) return <div className="page machine-page">{back}<div className="page-head"><div><h1 ref={heading} tabIndex={-1}>Mesin tidak ditemukan</h1><p>{selected} tidak ada di daftar mesin.</p></div></div>{ov.pumps[0] && <button className="btn" onClick={() => onSelect(ov.pumps[0].id)}>Buka {ov.pumps[0].id}</button>}</div>;
 
-  const [title, text] = verdict(pump, ov.fault_labels, demo, parts.some((p) => p.status_source === 'technician' && p.display_state !== 'hijau'));
+  const [title, text] = verdict(pump, ov.fault_labels, parts.some((p) => p.status_source === 'technician' && p.display_state !== 'hijau'));
   const abnormal = pump.status.state === 'kritis' || pump.status.state === 'waspada';
   return (
     <div className="page machine-page">
@@ -111,8 +110,8 @@ export default function Dashboard({ ov, canManage, demo = false, selected, onSel
           <button className="btn primary big" onClick={() => onOpenCase(pump.open_case!)}>Buka masalah {pump.open_case}</button>
           <p className="sub">Masalah ini dicatat sebelumnya, jadi dugaannya bisa berbeda dari kondisi sensor sekarang.</p>
         </> : <>
-          <button className={`btn big${abnormal ? ' primary' : ''}`} disabled={busy || demo} aria-describedby={demo ? 'check-demo' : undefined} onClick={() => void check(pump.id)}>{checking ? 'Memeriksa…' : 'Periksa mesin ini'}</button>
-          {demo ? <p className="sub" id="check-demo">Pemeriksaan baru tidak tersedia di mode demo.</p> : <p className="sub">Sistem membaca sensor, mencari panduan di manual, lalu menyarankan langkahnya.</p>}
+          <button className={`btn big${abnormal ? ' primary' : ''}`} disabled={busy} onClick={() => void check(pump.id)}>{checking ? 'Memeriksa…' : 'Periksa mesin ini'}</button>
+          <p className="sub">Sistem membaca sensor, mencari panduan di manual, lalu menyarankan langkahnya.</p>
         </>}
       </section>
 

@@ -11,6 +11,7 @@ import Pagination from './Pagination';
 import SearchField from './SearchField';
 import TechnicianPicker from './TechnicianPicker';
 import WorkOrderAssignment from './WorkOrderAssignment';
+import EmailPreview from './EmailPreview';
 import { COMPONENT_KEYS, FAULT, guess, guessText, nextStep, problemText, problemTitle, roleName, when } from '../plain';
 import { jobTitle } from '../tasks';
 import { useDebounced } from '../useDebounced';
@@ -29,12 +30,12 @@ function caseAge(ts: number | null | undefined) {
   return `${Math.floor(minutes / 1440)} hari lalu`;
 }
 
-type CaseProps = { role: Role; labels: Record<string, string>; flash: (m: string) => void; onChanged: () => void; overview?: Overview | null; updated?: number | null; onOpenUnit?: (id: string) => void; authenticated?: boolean; onHome?: () => void; onOpenProcurement?: (pumpId: string, componentId: string) => void };
+type CaseProps = { role: Role; labels: Record<string, string>; flash: (m: string) => void; onChanged: () => void; overview?: Overview | null; updated?: number | null; onOpenUnit?: (id: string) => void; authenticated?: boolean; demo?: boolean; onHome?: () => void; onOpenProcurement?: (pumpId: string, componentId: string) => void };
 
 /** Sensor text for reading, not for logs: 157.449 becomes 157,4. */
 const short = (text: string) => text.replace(/\b(\d+)\.(\d)\d*\b/g, '$1,$2').replace(/ C\b/g, ' °C');
 
-export function CaseDetail({ id, role, labels, flash, onChanged, overview, updated, onOpenUnit, onSelectCase, onHome, onOpenProcurement, authenticated = false }: CaseProps & { id: string; onSelectCase?: (id: string) => void }) {
+export function CaseDetail({ id, role, labels, flash, onChanged, overview, updated, onOpenUnit, onSelectCase, onHome, onOpenProcurement, authenticated = false, demo = false }: CaseProps & { id: string; onSelectCase?: (id: string) => void }) {
   const load = useCallback((signal: AbortSignal) => api.getCase(id, signal), [id]);
   const detail = usePolling(load, 30000, true, ['case', id]);
   const c = detail.data;
@@ -45,7 +46,7 @@ export function CaseDetail({ id, role, labels, flash, onChanged, overview, updat
     // With real accounts, the server refuses a technician who cannot sign in, so the list must know that too.
     if (!authenticated) return (await api.technicians(signal)).map((t) => ({ ...t, canSignIn: true }));
     return (await api.team(signal)).technicians.map((t) => ({ ...t, canSignIn: t.user?.active === true }));
-  }, enabled: isSup && c?.status === 'menunggu_persetujuan' && !!c.plan }, queryClient);
+  }, enabled: isSup && !demo && c?.status === 'menunggu_persetujuan' && !!c.plan }, queryClient);
   const [text, setText] = useState('');
   const [note, setNote] = useState('');
   const [chosen, setChosen] = useState('');
@@ -83,6 +84,7 @@ export function CaseDetail({ id, role, labels, flash, onChanged, overview, updat
   const current = overview?.pumps.find((pump) => pump.id === c.pump_id);
   const probs = c.probs ? Object.entries(c.probs).sort((a, b) => b[1] - a[1]).slice(0, 5) : [];
   const runnerUp = probs.find(([k]) => k !== fault && k !== 'normal');
+  const emails = (c.trace ?? []).filter((item) => item.tool === 'send_notification' && item.args);
   const evidence = (c.trace ?? []).filter((item) => item.title === 'Perbandingan dengan kondisi sehat' || item.tool === 'check_sensor_validity' || item.tool === 'get_sensor_data').filter((item) => item.detail || item.result).slice(0, 3);
   const preview = context.data?.preview;
   const people = (team.data ?? []).map((t) => {
@@ -200,7 +202,7 @@ export function CaseDetail({ id, role, labels, flash, onChanged, overview, updat
         : <p>{step}{who !== 'Tidak ada' && who !== 'Sistem' ? `, oleh ${who.toLowerCase()}` : ''}.</p>}
         {actionError && <p className="form-error" role="alert">{actionError}</p>}
         {open && open.length > 0 && <ul className="plain-list">{open.map(orderLine)}</ul>}
-        {isSup && open?.map((o) => <button key={o.id} className={`btn big${o.technician ? '' : ' primary'}`} onClick={() => setAssigning(o.id)}>{o.technician ? `Ganti teknisi ${open.length > 1 ? o.id : ''}` : `Tugaskan teknisi ${open.length > 1 ? o.id : ''}`}</button>)}
+        {isSup && !demo && open?.map((o) => <button key={o.id} className={`btn big${o.technician ? '' : ' primary'}`} onClick={() => setAssigning(o.id)}>{o.technician ? `Ganti teknisi ${open.length > 1 ? o.id : ''}` : `Tugaskan teknisi ${open.length > 1 ? o.id : ''}`}</button>)}
         {supply && !['selesai', 'ditolak', 'tidak_ada_gangguan'].includes(c.status) && <button className="btn big" onClick={supply}>Siapkan suku cadang</button>}</section>;
   }
 
@@ -231,6 +233,7 @@ export function CaseDetail({ id, role, labels, flash, onChanged, overview, updat
         {(evidence.length > 0 || plan) && <section className="card card-b"><h2>{part ? `Mengapa sistem menduga ${part}?` : 'Dasar dugaan sistem'}</h2>
           {evidence.length > 0 ? <p>Data sensor berbeda dari kondisi sehat: {short(evidence[0].detail || evidence[0].result || '')}</p> : <p>Pola sensornya mirip dengan gangguan ini.</p>}{plan?.citation && <p className="sub">Sumber: {plan.citation}</p>}</section>}
         {(c.confidence != null || canDecide) && <section className="card card-b"><h2>Yang belum pasti</h2><p>{guessText(c.confidence)}.{runnerUp && runnerUp[1] >= 0.15 ? ` Kemungkinan lain: ${(FAULT[runnerUp[0]]?.problem ?? labels[runnerUp[0]] ?? runnerUp[0]).toLowerCase()} (${guess(runnerUp[1]).toLowerCase()}).` : ''}</p>{canDecide && <p className="sub">Kondisi mesin bisa berubah sejak masalah ini ditemukan.</p>}</section>}
+        {demo && emails.length > 0 && <section className="card card-b"><h2>Email yang akan diterima</h2>{emails.map((step) => <EmailPreview key={step.n} recipient={String(step.args!.recipient)} message={String(step.args!.message)} pumpId={c.pump_id} />)}</section>}
         {!probs.length && c.preliminary_hypotheses && c.preliminary_hypotheses.length > 0 && (
           <section className="callout" aria-label="Hipotesis awal kualitatif">
             <b>Hipotesis awal kualitatif (belum terkonfirmasi)</b>

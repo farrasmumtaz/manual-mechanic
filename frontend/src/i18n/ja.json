@@ -417,7 +417,6 @@
  "Ringkasan keadaan": "状態の概要",
  "Normal": "正常",
  "Masalah": "問題",
- "Pemeriksaan baru tidak tersedia di mode demo.": "デモモードでは新しい確認はできません。",
  "Keadaan": "状態",
  "Dugaan": "推定",
  "Keyakinan model": "モデルの確信度",
@@ -558,7 +557,6 @@
  "Belum tersedia": "まだ利用できません",
  "Pemeriksaan {0}": "{0} の確認",
  "Buka masalah {0} untuk membaca dugaan sistem dan memutuskan siapa yang memeriksa.": "問題 {0} を開いてシステムの推定を読み、誰が確認するか決めてください。",
- "Pilih bagian yang merah atau kuning di daftar bawah ini, lalu periksa kebutuhan suku cadangnya.": "下の一覧から赤または黄色の部位を選び、必要な予備品を確認してください。",
  "Tekan Periksa mesin ini. Sistem akan mencatat masalahnya dan menyarankan langkah perbaikan.": "「この機械を確認」を押してください。システムが問題を記録し、修理手順を提案します。",
  "Masukkan angka yang valid.": "正しい数値を入力してください。",
  "Nilai minimum {0}.": "最小値は {0} です。",
@@ -1662,7 +1660,6 @@
  "Sensor mesin normal": "機械のセンサーは正常です",
  "Masih ada masalah atau pekerjaan yang belum selesai di mesin ini.": "この機械には未完了の問題または作業があります。",
  "Teknisi menandai salah satu bagian mesin ini. Lihat Kondisi tiap bagian.": "技術者がこの機械の部品に印を付けました。各部品の状態をご覧ください。",
- "Kasus latihan di mode demo disiapkan terpisah dari sensor, jadi mesinnya bisa tetap tampil normal.": "デモモードの練習用ケースはセンサーとは別に用意されているため、機械は正常と表示されることがあります。",
  "Sistem menunggu jawaban, tetapi pertanyaannya tidak tersedia. Periksa mesin langsung untuk memastikan kondisinya.": "システムは回答を待っていますが、質問の内容がありません。機械を直接点検して状態を確認してください。",
  "Tanda ini berasal dari pemeriksaan teknisi, bukan dari sensor.": "この表示は技術者の点検によるもので、センサーによるものではありません。",
  "Identitas komponen terverifikasi": "部品の識別を確認済み",
@@ -1720,5 +1717,12 @@
  "Manual spesifik pabrikan belum berlaku untuk aset ini; gunakan referensi umum dan verifikasi manual resmi bersama teknisi.": "この機械に使えるメーカーのマニュアルがまだありません。一般資料を使い、公式マニュアルを技術者と確認してください。",
  "Riwayat perbaikan terverifikasi masih kosong; tidak menghalangi diagnosis atau inspeksi.": "確認済みの修理履歴はまだありません。診断や点検の妨げにはなりません。",
  "Verifikasi teknis komponen/part oleh teknisi belum tercatat; draf PO memerlukan verifikasi teknis.": "技術者による部品の点検がまだ記録されていません。発注書の下書きには点検が必要です。",
- "Detektor anomali menandai kondisi abnormal sementara classifier memilih normal (indikasi dini).": "一方の判定は異常、もう一方は正常としています（初期の兆候）。"
+ "Detektor anomali menandai kondisi abnormal sementara classifier memilih normal (indikasi dini).": "一方の判定は異常、もう一方は正常としています（初期の兆候）。",
+ "Pratinjau email": "メールのプレビュー",
+ "Simulasi, tidak dikirim": "シミュレーション（未送信）",
+ "Kepada": "宛先",
+ "Subjek": "件名",
+ "Perlu persetujuan Anda": "承認が必要です",
+ "Pemberitahuan pekerjaan": "作業のお知らせ",
+ "Email yang akan diterima": "届く予定のメール"
 }
