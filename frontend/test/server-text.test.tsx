@@ -24,6 +24,8 @@ const ENTRY: Record<string, string[]> = {
   'Prediksi normal ({0}%), anomali=ya.': ['Prediksi {0} ({1}%), anomali=ya.'],
   'Prediksi normal ({0}%), anomali=tidak.': ['Prediksi {0} ({1}%), anomali=tidak.'],
   '{0} berstatus identitas unverified.': ['{0} berstatus identitas {1}.'],
+  // An action code from the audit log, not a sentence.
+  '{0} (recorded)': [],
   // The preview shows the first words as the subject.
   'PERSETUJUAN DIPERLUKAN {0}: {1}. Buka dashboard untuk menyetujui atau menolak.': ['{0}: {1}. Buka dashboard untuk menyetujui atau menolak.'],
 };
@@ -59,6 +61,9 @@ describe('server sentences with real values', () => {
     ['Panduan Troubleshooting Unit Tenaga Hidrolik (Pompa Hidrolik), bagian 1.2, referensi umum (skor 0.331); Perawatan Katup Proporsional, bagian 4.1, referensi umum (skor 0.194)', 'Panduan Troubleshooting Unit Tenaga Hidrolik (Pompa Hidrolik), section 1.2, general reference (score 0.331); Perawatan Katup Proporsional, section 4.1, general reference (score 0.194)'],
     ['WO-0012 prioritas sedang', 'WO-0012, priority medium'],
     ['Farras pada 2026-12-25 08:00', 'Farras on 2026-12-25 08:00'],
+    ['Oleh supervisor', 'By supervisor'],
+    ['Work order WO-0064 dibuat', 'Work order WO-0064 created'],
+    ['Work order WO-0064 ditutup (selesai)', 'Work order WO-0064 closed (done)'],
     ['supervisor: disimulasikan', 'supervisor: simulated'],
     ["'oli panas' mendukung Pendingin oli tidak efisien; 'bocor' dinegasikan, menurunkan Kebocoran internal pompa", '"oli panas" supports Inefficient oil cooler; "bocor" is denied, which lowers Internal pump leak'],
     ['Model menilai 2 komponen menurun bersamaan: Kebocoran internal pompa, Pendingin oli tidak efisien.', 'The model sees 2 parts wearing at the same time: Internal pump leak, Inefficient oil cooler.'],

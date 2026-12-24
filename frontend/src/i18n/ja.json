@@ -1979,5 +1979,21 @@
  "Status konfigurasi atau ketersediaan sensor belum diketahui (unknown).": "センサーの設定または利用可否はまだ不明です。",
  "Layanan ML (FastAPI) tidak tersedia saat sensor valid.": "センサーは有効でしたが、ML サービスを利用できませんでした。",
  "Model ML tidak dijalankan pada mode investigasi berbasis observasi.": "観察にもとづく調査では ML モデルを実行しません。",
- "{0} terverifikasi ({1}).": "{0} は確認済み（{1}）。"
+ "{0} terverifikasi ({1}).": "{0} は確認済み（{1}）。",
+ "Referensi umum tersedia. Periksa identitas komponen dan manual yang berlaku bersama teknisi.": "一般的な参考資料があります。部品の識別情報と適用されるマニュアルを技術者と確認してください。",
+ "Kasus serupa sebelumnya ({0}): {1}. Periksa akar masalah ini agar tidak berulang.": "過去の類似の問題（{0}）：{1}。再発しないよう、この根本原因を確認してください。",
+ "Langkah agent": "システムの手順",
+ "Verifikasi teknis ({0})": "技術確認（{0}）",
+ "Part: {0}": "部品：{0}",
+ "Work order {0} dibuat": "作業指示 {0} を作成",
+ "Work order {0} ditutup ({1})": "作業指示 {0} を終了（{1}）",
+ "Work order {0} ditutup (selesai)": "作業指示 {0} を終了（完了）",
+ "Purchase order {0} ({1})": "発注書 {0}（{1}）",
+ "Keputusan PO {0}: {1}": "発注書 {0} の判断：{1}",
+ "Keputusan PO {0}: diproses": "発注書 {0} の判断：処理中",
+ "Oleh {0}": "担当：{0}",
+ "Penerimaan barang {0}": "入荷 {0}",
+ "Hasil perbaikan {0} (terverifikasi)": "修理結果 {0}（確認済み）",
+ "Hasil perbaikan {0} (tercatat)": "修理結果 {0}（記録済み）",
+ "Tidak tercatat": "記録なし"
 }
