@@ -107,7 +107,7 @@ Buka `http://localhost:5173`.
 
 ## Contoh Alur Penggunaan (Skenario Demo `Pump-03`)
 
-1. Klik **Coba Demo** di layar login dan pilih skenario **Pengadaan Normal (SP-002 stok 0)** (atau masuk dengan akun demo).
+1. Klik **Coba Demo** di layar login dan pilih skenario **Pengadaan Normal (SP-002 stok 0)**.
 2. Pada Dashboard 3D, klik **`Pump-03`**, lalu klik **Lihat Komponen** untuk membuka *exploded view* 4 komponen utama.
 3. Pilih **`Katup Proporsional 4/3` (`Pump-03:valve`)** dari objek 3D maupun dari **Daftar Komponen** di panel. Tinjau status terpisah, bukti sensor, referensi manual RAG, dan stok `SP-002` (`available: 0`).
 4. Klik **Verifikasi Teknis & Pengadaan** → catat temuan lapangan dan konfirmasi sparepart kompatibel **`SP-002` (`COIL-PR24-55`)**.
@@ -124,12 +124,8 @@ Buka `http://localhost:5173`.
 ### Mode Demo Terisolasi (Direkomendasikan)
 Klik **Coba Demo** langsung dari halaman login. Sistem membuat sesi sandbox terisolasi (`mm_demo_session`) yang tidak menyentuh data operasional maupun sesi pengunjung lain. Gunakan tombol **Reset Demo** pada banner atas (kuota maks. 10 reset/sesi) atau **Keluar Demo** untuk membersihkan seluruh data sesi.
 
-### Akun Demo Bersama (Deployment GTNIC)
-| Peran | Username | Password |
-| --- | --- | --- |
-| Owner (akses supervisor) | `mumtaz` | `verstappen` |
-| Supervisor | `daffa` | `Daffa!123444` |
-| Teknisi | `farras` | `leclerc` |
+### Akun Login (Deployment GTNIC)
+Kata sandi tidak disimpan di repositori. Juri cukup memakai **Coba Demo**, yang dapat berganti peran Teknisi, Supervisor, dan Procurement tanpa akun. Bila login sungguhan diperlukan, tim memberikan akun khusus juri berperan **Teknisi** secara pribadi. Lihat [Akun dan penugasan tim](docs/TEAM_ACCOUNTS.md#akun-untuk-juri).
 
 ---
 
