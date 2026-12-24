@@ -4,7 +4,7 @@ import { DbService } from '../db/db.service';
 import { TOOL_SPECS, ToolsService } from '../tools/tools.service';
 import { CaseStore, OPEN_STATUSES, Trace } from './case.store';
 import type { ChatImageDto } from '../api/chat.dto';
-import { asksForInformation, type MaintenancePlan, type Risk } from '../domain';
+import { asksForInformation, FAULT_QUERY, type MaintenancePlan, type Risk } from '../domain';
 import { ModelGatewayService } from '../llm/model-gateway.service';
 import { ModelMessage, ModelProviderError, ModelResponse } from '../llm/model-provider.interface';
 import {
@@ -35,6 +35,43 @@ function timeLeft(deadline: number, reserve = 0): number {
   const remaining = deadline - Date.now();
   if (remaining <= reserve) throw new Error(DEADLINE_MESSAGE);
   return remaining;
+}
+/** Keputusan dihitung backend dari rencana, supaya LLM tidak menafsirkan sendiri angka keyakinan dan risiko. */
+function planDecision(plan: MaintenancePlan): string {
+  if (plan.confidence < CONFIG.CONF_CONFIRM) return 'Keyakinan rendah: eskalasi ke teknisi senior, jangan buat work order perbaikan.';
+  if (plan.risk === 'tinggi') return 'Risiko tinggi: jangan buat work order, tunggu persetujuan supervisor.';
+  if (plan.confidence < CONFIG.CONF_ACT) return 'Keyakinan menengah: ajukan pertanyaan klarifikasi, jangan buat work order.';
+  return 'Keyakinan cukup dan risiko tidak tinggi: buat work order dan jadwalkan teknisi sekarang, tanpa menunggu persetujuan.';
+}
+/** Tool yang diwajibkan keputusan backend tetapi belum dicoba. LLM kadang mengaku sudah bertindak tanpa memanggilnya. */
+function pendingTool(plan: MaintenancePlan, attempted: Set<string>, orderSaved: boolean): string | null {
+  if (plan.confidence < CONFIG.CONF_CONFIRM) return attempted.has('escalate_to_senior') ? null : 'escalate_to_senior';
+  if (plan.risk === 'tinggi' || plan.confidence < CONFIG.CONF_ACT || attempted.has('escalate_to_senior')) return null;
+  if (!attempted.has('create_work_order')) return 'create_work_order';
+  return orderSaved && !attempted.has('schedule_technician') ? 'schedule_technician' : null;
+}
+/** Bentuk khusus LLM: keyakinan diagnosis dan keyakinan tingkat keparahan tidak boleh bernama sama. */
+function faultForLlm(result: any, plan?: MaintenancePlan | null, manual?: unknown) {
+  const { confidence, components, ...rest } = result;
+  return {
+    ...rest,
+    diagnosis_confidence: confidence,
+    components: Object.fromEntries(Object.entries(components ?? {}).map(([key, value]) => {
+      const { confidence: severity_level_confidence, ...component } = value as Record<string, unknown>;
+      return [key, { ...component, severity_level_confidence }];
+    })),
+    ...(plan ? { risk: plan.risk, decision: planDecision(plan) } : {}),
+    ...(manual ? { manual } : {}),
+  };
+}
+/** Tindakan yang benar-benar tersimpan, dibaca dari hasil tool dan bukan dari kalimat LLM. */
+function savedAction(name: string, result: any): string | null {
+  if (!result || result.error) return null;
+  if (name === 'create_work_order' && result.id) return `work order ${result.id} ${result.duplicate ? 'sudah ada dan dipakai kembali' : 'dibuat'}`;
+  if (name === 'schedule_technician' && result.scheduled) return `${result.technician} dijadwalkan ${result.scheduled_at}`;
+  if (name === 'create_purchase_request' && result.id) return `permintaan pembelian ${result.id} ${result.duplicate ? 'sudah ada' : 'diajukan'}`;
+  if (name === 'escalate_to_senior' && result.work_order?.id) return `eskalasi ke teknisi senior lewat work order ${result.work_order.id}${result.schedule?.scheduled ? `, ${result.schedule.technician} dijadwalkan ${result.schedule.scheduled_at}` : ', teknisi belum terjadwal'}`;
+  return null;
 }
 export interface InvestigationOutcome {
   schema_version: '1.0';
@@ -74,7 +111,9 @@ CARA KERJA
   risiko tinggi -> hanya rekomendasikan dan minta persetujuan supervisor, jangan buat work order.
 - Jika tool mengembalikan error, baca pesannya lalu perbaiki parameter atau pilih langkah lain. Jika tindakan ditolak guardrail, jelaskan alasannya apa adanya.
 - Urutan prioritas umum adalah panduan, bukan diagnosis atau keputusan untuk unit tertentu. Jangan mengklaim sudah memeriksa sensor, menghentikan mesin, mengeskalasi, atau membuat pekerjaan tanpa hasil tool yang berhasil. Pisahkan saran dari tindakan tersimpan; keputusan backend dan persetujuan supervisor tetap menentukan izin tindakan.
-- Pertanyaan umum (cara kerja pompa hidrolik, arti sebuah sensor, perawatan, istilah teknis) boleh dijawab dari pengetahuanmu tanpa tool. Bila pertanyaan menyangkut data atau tindakan nyata di sistem, wajib pakai tool. Jika pertanyaan di luar topik perawatan, jawab singkat dan arahkan kembali dengan sopan. Jika tidak tahu atau data tidak ada, katakan terus terang.
+- Hasil klasifikasi memuat diagnosis_confidence (keyakinan jenis gangguan; hanya ini yang dipakai untuk batas 50% dan 80%), severity_level_confidence (keyakinan tingkat keparahan, bukan keyakinan diagnosis), decision (keputusan backend yang wajib diikuti), dan manual (kutipan yang wajib menjadi dasar saran, lengkap dengan sitasinya).
+- Jangan menulis "saya akan" atau menawarkan membuat work order, menjadwalkan, atau mengeskalasi. Jalankan lewat tool sebelum menjawab bila decision mengizinkan; bila tidak, sebutkan siapa yang perlu memutuskan.
+- Pertanyaan teknis umum (cara kerja pompa hidrolik, arti sebuah sensor, gejala, perawatan, keselamatan, istilah teknis) wajib dicari dulu dengan search_manual, tanpa perlu ID unit. Bila hasilnya menjawab, jawab sesuai isi manual dan sebutkan sitasinya. Bila hasilnya tidak menjawab, katakan manual tidak memuatnya sebelum memberi penjelasan umum, dan jangan mengisi angka atau prosedur keselamatan dari ingatan. Bila pertanyaan menyangkut data atau tindakan nyata di sistem, wajib pakai tool. Jika pertanyaan di luar topik perawatan, jawab singkat dan arahkan kembali dengan sopan. Jika tidak tahu atau data tidak ada, katakan terus terang.
 - Gunakan riwayat percakapan: pertanyaan lanjutan seperti "kenapa begitu?" atau "unit tadi" merujuk ke jawaban sebelumnya.
 
 CARA MENJAWAB
@@ -176,6 +215,9 @@ export class LlmService {
     let sensorValid: boolean | undefined, anomaly: boolean | undefined, fault: string | undefined;
     let readinessBlocked = false;
     const observedTools = new Set<string>();
+    const actions: string[] = [];
+    const attempted = new Set<string>();
+    let orderSaved = false, reminders = 0;
     if (!readOnly) delete state.investigation_outcome;
     for (let i = 0; i < MAX_STEPS; i++) {
       const res = await this.call(messages, deadline, readOnly);
@@ -189,6 +231,14 @@ export class LlmService {
       if (!res.toolCalls.length) {
         final = res.text.trim();
         if (!final) throw new Error('Provider LLM tidak mengembalikan jawaban. Periksa jejak sebelum mencoba ulang.');
+        const pending = !readOnly && state.plan ? pendingTool(state.plan, attempted, orderSaved) : null;
+        if (pending && reminders < 2) {
+          reminders++;
+          trace.add('decision', 'Tindakan belum dijalankan', `Jawaban ditahan karena ${pending} belum dipanggil.`);
+          messages.push({ role: 'user', text: `Pemeriksaan backend: ${pending} belum dipanggil, jadi tindakannya belum tersimpan. ${planDecision(state.plan!)} Panggil ${pending} sekarang, lalu tulis ulang jawaban lengkap untuk pengguna sesuai hasilnya tanpa menyebut pesan ini.` });
+          final = '';
+          continue;
+        }
         break;
       }
       const results: { callId?: string; name: string; result: unknown }[] = [];
@@ -251,7 +301,18 @@ export class LlmService {
           });
         }
         if (!readOnly) await this.cases.save(trace.caseId, trace, 'diproses', state, { mode: 'llm', risk: state.risk, fault: state.plan?.fault, conf: state.plan?.confidence });
-        results.push({ callId: fc.id, name: fc.name, result: toolRes });
+        attempted.add(fc.name);
+        if (fc.name === 'create_work_order' && toolRes?.id) orderSaved = true;
+        const action = savedAction(fc.name, toolRes);
+        if (action && !actions.includes(action)) actions.push(action);
+        let llmResult = toolRes;
+        if (fc.name === 'classify_fault' && toolRes?.label && !toolRes.error) {
+          const query = FAULT_QUERY[toolRes.label];
+          const manual = query ? await trace.tool('search_manual', { query, pump_id: state.pump_id, component_id: toolRes.components?.[toolRes.label]?.component_id ?? undefined }) : undefined;
+          if (!readOnly && manual?.results?.length) observedTools.add('search_manual');
+          llmResult = faultForLlm(toolRes, state.plan, manual?.results);
+        }
+        results.push({ callId: fc.id, name: fc.name, result: llmResult });
       }
       messages.push({ role: 'tool', results });
     }
@@ -273,7 +334,7 @@ export class LlmService {
         : observedTools.size ? 'evidence_collected' : 'insufficient_evidence';
       state.investigation_outcome = { schema_version: '1.0', status, source_tools: [...observedTools] };
     }
-    return { final, needs: needsApproval, escalated };
+    return { final, needs: needsApproval, escalated, actions };
   }
 
   async diagnose(pumpId: string, complaint = '') {
@@ -329,18 +390,20 @@ export class LlmService {
     const trace = this.cases.trace(id, current?.trace ?? []);
     const metadata = () => ({ mode: 'llm', fault: state.plan?.fault, conf: state.plan?.confidence, risk: state.risk });
     await this.cases.save(id, trace, 'diproses', state, metadata());
-    let result: { final: string; needs: boolean; escalated: boolean };
+    let result: { final: string; needs: boolean; escalated: boolean; actions: string[] };
     try { result = await this.loop(pumpId ? `Konteks kasus ${id}, unit ${pumpId}. ${task}` : task, trace, state, deadline, history, image); }
     catch (error: unknown) {
       state.investigation_outcome = { schema_version: '1.0', status: error instanceof ModelProviderError && error.category === 'budget_exhausted' ? 'budget_exhausted' : 'failed', source_tools: [] };
       await this.cases.save(id, trace, state.plan?.risk === 'tinggi' ? 'menunggu_persetujuan' : 'gagal', state, { ...metadata(), summary: 'Layanan LLM gagal. Periksa rencana dan jejak tindakan sebelum mencoba ulang.' });
       throw error;
     }
-    const { final, needs, escalated } = result;
+    const { needs, escalated, actions } = result;
+    const final = actions.length ? `${result.final}\n\nTindakan tersimpan: ${actions.join('; ')}.`
+      : state.plan ? `${result.final}\n\nCatatan sistem: pada analisis ini belum ada tindakan yang dijalankan.` : result.final;
     const clarify = !escalated && !needs && state.plan && state.plan.confidence < CONFIG.CONF_ACT;
     const status = escalated ? 'dieskalasi' : needs ? state.plan ? 'menunggu_persetujuan' : 'gagal' : clarify ? 'menunggu_klarifikasi' : 'selesai_llm';
     const reply = !escalated && needs ? state.plan ? `${final}\n\nRencana tindakan menunggu persetujuan supervisor di kasus ${id}.` : 'Tindakan ditahan karena belum ada rencana diagnosis yang valid. Periksa sensor dan ulangi analisis.' : final;
-    if (clarify) state.question = final;
+    if (clarify) state.question = result.final;
     await this.cases.save(id, trace, status, state, { ...metadata(), summary: reply });
     return { reply, case: pumpId || current || trace.items.some((i) => i.kind === 'tool') ? await this.cases.get(id) : null };
   }

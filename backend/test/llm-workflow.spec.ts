@@ -139,6 +139,41 @@ it('creates a low-risk order, schedules it, and keeps the same case on a follow-
   expect(await db.client.workOrder.count({ where: { pump_id: 'Pump-91' } })).toBe(1);
 }));
 
+it('gives the LLM one unambiguous confidence, the backend decision, and manual citations', async () => fixture(async () => {
+  diagnosis.confidence = 1; diagnosis.components.pump.confidence = 0.648;
+  const fetch = jest.spyOn(global, 'fetch')
+    .mockResolvedValueOnce(response([call('classify_fault', { pump_id: 'Pump-91' })]))
+    .mockResolvedValueOnce(response([{ text: 'Saya akan mengeskalasi kasus ini.' }]));
+  const result = await agent.chat('Pump-91 berisik', null, true);
+  const sent = JSON.parse(String(fetch.mock.calls[1][1]?.body)).contents.at(-1).parts[0].functionResponse.response.result;
+  expect(sent).toMatchObject({ label: 'pump', diagnosis_confidence: 1, risk: 'tinggi', decision: expect.stringContaining('persetujuan supervisor') });
+  expect(sent).not.toHaveProperty('confidence');
+  expect(sent.components.pump).toMatchObject({ severity_level_confidence: 0.648 });
+  expect(sent.components.pump).not.toHaveProperty('confidence');
+  expect(sent.manual[0].citation).toBeTruthy();
+  expect(result.case.trace).toEqual(expect.arrayContaining([expect.objectContaining({ tool: 'search_manual' })]));
+  expect(result.reply).toContain('belum ada tindakan yang dijalankan');
+  expect(await db.client.workOrder.count({ where: { pump_id: 'Pump-91' } })).toBe(0);
+}));
+
+it('holds an answer that claims a work order which was never created', async () => fixture(async () => {
+  diagnosis.components.pump.severity = 0.5;
+  const fetch = jest.spyOn(global, 'fetch')
+    .mockResolvedValueOnce(response([call('classify_fault', { pump_id: 'Pump-91' })]))
+    .mockResolvedValueOnce(response([{ text: 'Saya telah membuat work order.' }]))
+    .mockResolvedValueOnce(response([call('create_work_order', order)]))
+    .mockResolvedValueOnce(response([{ text: 'Work order dibuat, jadwal menyusul.' }]))
+    .mockResolvedValueOnce(response([{ text: 'Seal perlu diganti.' }]));
+  const result = await agent.chat('Pump-91 oli panas', null, true);
+  const sent = JSON.parse(String(fetch.mock.calls[1][1]?.body)).contents.at(-1).parts[0].functionResponse.response.result;
+  expect(sent).toMatchObject({ risk: 'sedang', decision: expect.stringContaining('tanpa menunggu persetujuan') });
+  const saved = await db.client.workOrder.findFirstOrThrow({ where: { case_id: result.case.id } });
+  expect(fetch).toHaveBeenCalledTimes(5);
+  expect(JSON.stringify(fetch.mock.calls[2][1]?.body)).toContain('create_work_order belum dipanggil');
+  expect(JSON.stringify(fetch.mock.calls[4][1]?.body)).toContain('schedule_technician belum dipanggil');
+  expect(result.reply).toBe(`Seal perlu diganti.\n\nTindakan tersimpan: work order ${saved.id} dibuat.`);
+}));
+
 it('reuses a sensor/policy case without overwriting its pending decision', async () => fixture(async () => {
   const reserved = await cases.reserve('Pump-91');
   await cases.save(reserved.id, cases.trace(reserved.id), 'menunggu_persetujuan', { pump_id: 'Pump-91', plan: { fault: 'pump', risk: 'tinggi' } }, { summary: 'Menunggu supervisor', mode: 'policy' });

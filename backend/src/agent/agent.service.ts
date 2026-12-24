@@ -6,6 +6,7 @@ import { DbService } from '../db/db.service';
 import { asksForInformation, assessRisk, complaintFrom, FAULT_LABEL, FAULT_PART, FAULT_QUERY, FAULT_SKILL, KEYWORDS, NEGATORS, QUESTION, now, staleReading } from '../domain';
 import { classifyStatusState, StatusStore } from '../monitor/status.store';
 import { SimService } from '../sim/sim.service';
+import { MIN_EVIDENCE_SCORE } from '../rag/rag.service';
 import { ToolsService } from '../tools/tools.service';
 import { CaseStore, OPEN_STATUSES, Trace } from './case.store';
 import {
@@ -989,11 +990,18 @@ export class AgentService {
         this.log.warn(`Mode LLM gagal pada chat: ${err}`);
         if (attachment) throw new ServiceUnavailableException('Gambar belum berhasil dianalisis. Coba kirim ulang.');
         const hasUnit = /\b(?:pump|pompa|unit)[\s-]*0*\d+\b/i.test(message) || (caseId && (await this.cases.get(caseId))?.pump_id);
-        if (!hasUnit) return { reply: 'Jawaban LLM belum tersedia. Coba lagi nanti; tidak ada tindakan dijalankan.', case: null, llm_error: err };
+        if (!hasUnit) return { reply: await this.answerFromManual(message) ?? 'Jawaban LLM belum tersedia. Coba lagi nanti; tidak ada tindakan dijalankan.', case: null, llm_error: err };
         return { ...(await this.chatPolicy(message, caseId)), llm_error: err };
       }
     }
     return this.chatPolicy(message, caseId);
+  }
+
+  /** Kutipan manual apa adanya, tanpa LLM. Null bila tidak ada bukti yang cukup relevan. */
+  private async answerFromManual(question: string): Promise<string | null> {
+    const { results: hits = [] } = await this.tools.search_manual({ query: question });
+    if (!hits.length || hits[0].score < MIN_EVIDENCE_SCORE) return null;
+    return `Bagian manual yang paling cocok:\n\n${hits.map((hit, i) => `${i + 1}. ${hit.text}\nSumber: ${hit.citation}`).join('\n\n')}\n\nUntuk pekerjaan pada peralatan bertekanan, ikuti manual pabrikan dan teknisi berkualifikasi.`;
   }
 
   private async chatPolicy(message: string, caseId?: string | null): Promise<any> {
@@ -1050,6 +1058,8 @@ export class AgentService {
       const summary = pumps.map((p: any) => `${p.id} ${this.status.map[p.id]?.state ?? 'tidak ada data'}`);
       return { reply: summary.length ? 'Status unit: ' + summary.join('; ') : 'Belum ada unit terdaftar.', case: null };
     }
+    const manual = await this.answerFromManual(msg);
+    if (manual) return { reply: manual, case: null };
     return { reply: 'Saya bisa menganalisis unit (contoh: "Unit 3 oli cepat panas"), menampilkan prioritas, stok part, atau work order terbuka.', case: null };
   }
 }

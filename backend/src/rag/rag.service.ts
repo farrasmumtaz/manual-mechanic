@@ -401,7 +401,7 @@ export class RagService {
       ].filter(Boolean).join(', ');
       return {
         source: c.source, locator: c.locator, heading: c.heading, score: Math.round(hit.score * 1000) / 1000, kind: c.kind,
-        citation, text: c.scientific ? c.text : c.text.slice(0, 700), pump_id: c.pump_id, fault: c.fault,
+        citation, text: c.text, pump_id: c.pump_id, fault: c.fault,
         scope: c.scientific ? 'general' : document?.scope, document,
         location: c.scientific && c.location ? { ...c.location } : c.location,
         scientific: c.scientific && { ...c.scientific, authors: [...c.scientific.authors],
