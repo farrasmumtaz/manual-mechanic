@@ -32,7 +32,11 @@ describe('Stok dan permintaan pembelian di sesi demo', () => {
       await db.client.inventory.update({ where: { part_id }, data: { stock } });
     }
   });
+  // Batas pembukaan sesi demo dihitung per alamat IP lintas berkas tes, jadi berkas ini tidak boleh menghabiskannya.
+  const clearLimits = () => db.client.requestLimit.deleteMany({});
+  beforeEach(clearLimits);
   afterAll(async () => {
+    await clearLimits();
     for (const [part_id, stock] of Object.entries(shelf)) await db.client.inventory.update({ where: { part_id }, data: { stock } });
     Object.assign(CONFIG, saved);
     await app?.close();
