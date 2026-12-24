@@ -1,81 +1,91 @@
-# ManualMechanic v2 — Maintenance-to-Procurement Agent
+# ManualMechanic
 
-Agen pendamping maintenance dan pengadaan sparepart untuk tim maintenance pada pabrik menengah yang menggunakan unit tenaga hidrolik (*hydraulic power unit*) dan berkoordinasi dengan bagian pengadaan.
+ManualMechanic membantu tim perawatan pabrik menangani gangguan mesin hidrolik, dari tanda pertama di sensor sampai suku cadang pengganti diterima di gudang. Agen AI memeriksa data sensor, buku manual, riwayat perbaikan, dan stok. Keputusan berisiko tinggi dan pembelian tetap disetujui manusia.
 
-ManualMechanic v2 memperluas fondasi v1 (dashboard 3D, pemantauan sensor ML, RAG manual perawatan, work order, dan persetujuan supervisor) menjadi alur terpadu **deteksi indikasi gangguan → visualisasi komponen 3D interaktif → pemeriksaan & verifikasi teknisi → cek stok & reservasi gudang → perbandingan katalog supplier deterministik → draf & persetujuan PO → PDF PO/WO & notifikasi Telegram demo → penerimaan barang (Goods Receipt) → penutupan kasus & basis pengetahuan RAG terverifikasi**.
+**Coba langsung:** [manualmechanic.vercel.app](https://manualmechanic.vercel.app), lalu klik **Coba demo**. Tidak perlu akun.
 
-> **Status data & integrasi:** Sensor menggunakan simulator profil dataset UCI (`uci_real` / sintetis), katalog supplier menggunakan 3 supplier demo simulasi, dan seluruh transaksi pengadaan bersifat **nonkomersial (DEMO)**. Integrasi sensor pabrik (MQTT/OPC-UA), ERP/CMMS nyata, dan pembayaran nyata belum diimplementasikan.
+![Ruang kendali dengan enam mesin hidrolik dalam 3D. Pump-03 ditandai kritis karena katupnya lambat bereaksi.](docs/images/ruang-kendali.jpg)
 
----
+> **Yang masih simulasi:** data sensor berasal dari simulator berbasis dataset UCI, dan ketiga supplier di demo adalah contoh. Model belum diuji pada mesin pabrik sungguhan. Rinciannya ada di [Batasan](#batasan).
 
-## Fitur Utama (v1 & v2)
+## Apa yang bisa dilakukan
 
-### Fitur v1 yang Digunakan Kembali
-- **Dashboard 3D & peta fasilitas:** enam unit demo (`Pump-01`..`Pump-06`) memakai aset `hydraulic-unit.glb` hasil skrip Blender internal dengan pencahayaan, bayangan, zona, zoom/pan/rotasi 90°, dan daftar unit alternatif.
-- **Monitoring & ML:** validasi sensor, deteksi anomali (`IsolationForest`), serta klasifikasi kondisi 4 komponen (`pump`, `valve`, `cooler`, `accumulator`) memakai 4 `RandomForestClassifier` atas 34 fitur UCI.
-- **Agent maintenance & RAG bersitasi:** pencarian manual Markdown dan riwayat perbaikan (TF-IDF + cosine similarity), chat teks & gambar (Gemini opsional + fallback mode policy), antrean tugas supervisor, manajemen tim (`Owner`, `Supervisor`, `Teknisi`), dan konsumsi inventaris atomik saat penutupan Work Order.
-- **Keamanan & autentikasi:** JWT HttpOnly + rotasi refresh token, RBAC backend, proteksi CSRF (`x-mm-client: web`), Helmet/CSP, dan rate limiter PostgreSQL.
+### Memantau dan mendiagnosis
 
-### Fitur Baru di v2
-- **Exploded View 3D Komponen Interaktif:** klik mesin → **Lihat Komponen** memisahkan 4 kelompok komponen utama (`pump`, `valve`, `cooler`, `accumulator`) yang terhubung ke ID stabil backend (`Pump-03:valve`, dst.), lengkap dengan label ikon+teks, penyorotan pilihan, tombol **Kembalikan susunan**, opsi **Lewati animasi** / `prefers-reduced-motion`, label **Visualisasi representatif**, dan daftar komponen fallback yang membuka data identik.
-- **Pemisahan Makna Status & Kebaruan Data:** memisahkan jenis gangguan, tingkat keparahan, keyakinan prediksi (*bukan persentase kerusakan*), status konfirmasi teknisi, sumber status (`model` / `rule` / `technician`), serta kualitas data (`fresh` / `stale` / `invalid` / `missing`). Data kedaluwarsa ditampilkan **abu-abu**, tidak pernah sebagai normal terbaru.
-- **Pemetaan Mesin ke Sparepart & Gerbang Verifikasi Teknis:** matriks kompatibilitas kurasi (`component_part_compatibilities`) per model unit (`HPU-75`, `HPU-55`, `HPU-37`). Part tidak kompatibel atau belum diverifikasi diblokir dari verifikasi dan PO.
-- **Procurement Agent & Perbandingan Deterministik:** 3 supplier demo dengan harga, ongkir, lead time, garansi, dan masa berlaku penawaran. Perhitungan total menggunakan aritmetika integer (`BigInt` IDR) secara deterministik tanpa biaya platform fiktif; biaya downtime opsional hanya dihitung jika tarif asumsi diberikan. Mendukung cabang **stok gudang cukup (reservasi tanpa PO)**.
-- **Approval Snapshot, Idempotensi & Audit Trail:** siklus `DRAFT → PENDING_APPROVAL → APPROVED → DISPATCHED` (+ `REJECTED`, `CANCELLED`). Approval terikat pada `version` dan SHA-256 `snapshot_hash`; mengubah draf setelah disetujui otomatis membatalkan approval lama. Pengiriman PO idempoten dan **tidak** langsung menambah stok.
-- **Penerimaan Barang (Goods Receipt) & RAG Terverifikasi:** stok baru bertambah saat Goods Receipt dicatat (idempoten, menolak penerimaan ganda/berlebih). Catatan penutupan WO yang belum diverifikasi tidak masuk ke RAG hingga diverifikasi secara eksplisit (`POST /api/case-history/:id/verify`), dan dibedakan tegas dari pelatihan ulang model ML.
-- **PDF PO & Work Order + Ketahanan Telegram:** generator PDF 1.4 murni TypeScript (tanpa dependensi eksternal/font disk) dari snapshot tersimpan dengan label **DEMO**. Kegagalan Telegram tidak membatalkan PO/approval dan dapat dicoba ulang tanpa menggandakan PO.
-- **Mode Demo Terisolasi ("Coba Demo"):** tombol **Coba Demo** pada layar login membuat sesi `DemoSession` terisolasi per pengunjung dengan 6 skenario (pengadaan normal, stok cukup, sensor tidak valid, part belum pasti, penawaran kedaluwarsa, simulasi gagal Telegram), pergantian peran sandbox (`Teknisi`/`Supervisor`/`Procurement`), pembatasan reset, dan isolasi penuh terhadap data operasional maupun sesi demo lain.
+- **Ruang kendali 3D** menampilkan enam mesin beserta statusnya. Mesin dapat dibuka untuk melihat pompa, katup, pendingin, dan akumulator.
+- **Model ML** mendeteksi pembacaan yang tidak wajar dan memperkirakan bagian mana yang bermasalah. Data sensor yang rusak atau kedaluwarsa ditandai, tidak dianggap normal.
+- **Tanya asisten** menjawab pertanyaan teknisi dengan rujukan ke manual dan riwayat perbaikan. Asisten menerima teks dan foto.
 
----
+![Jawaban asisten untuk permintaan analisis Pump-03](docs/images/tanya-asisten.png)
 
-## Tech Stack
+### Bertindak dalam batas aman
+
+Agen memilih tindakan berdasarkan keyakinan model dan tingkat risiko:
+
+| Keadaan | Tindakan agen |
+| --- | --- |
+| Keyakinan minimal 80%, risiko tidak tinggi | Membuat perintah kerja dan menjadwalkan teknisi |
+| Keyakinan 50–80%, risiko tidak tinggi | Bertanya dulu ke teknisi |
+| Keyakinan di bawah 50% | Meneruskan ke teknisi senior |
+| Risiko tinggi | Tidak membuat perintah kerja sebelum supervisor menyetujui |
+
+Aturan ini diperiksa di backend, jadi tetap berlaku walaupun usulannya datang dari LLM.
+
+![Halaman masalah mesin tempat supervisor menugaskan teknisi](docs/images/masalah-mesin.png)
+
+### Membeli suku cadang
+
+- Setelah teknisi memastikan suku cadang yang dibutuhkan, sistem mengecek stok. Jika stok cukup, barang disisihkan tanpa pembelian.
+- Jika stok habis, harga, ongkos kirim, waktu tiba, dan garansi tiap supplier dibandingkan. Totalnya dihitung oleh kode, bukan oleh AI.
+- Persetujuan terikat pada isi pesanan. Jika pesanan diubah, persetujuan lama batal.
+- Stok baru bertambah setelah barang dicatat diterima.
+- Surat pesanan dapat diunduh sebagai PDF, dan pemberitahuan dikirim lewat Telegram.
+
+| Membandingkan supplier | Menyetujui pembelian |
+| --- | --- |
+| ![Perbandingan penawaran tiga supplier](docs/images/pilih-supplier.png) | ![Halaman persetujuan pembelian oleh supervisor](docs/images/persetujuan.png) |
+
+## Coba demo
+
+Setiap pengunjung mendapat ruang demo sendiri yang terpisah dari data operasional dan pengunjung lain.
+
+1. Di halaman masuk, klik **Coba demo**, pilih **Stok gudang habis, harus membeli**, lalu **Mulai demo**. Tutup kotak sambutan dengan **Mulai bekerja**.
+2. Sebagai **Teknisi**, klik **Periksa kebutuhan suku cadang**. Pilih **Perlu ganti suku cadang**, isi temuan Anda, lalu klik **Simpan dan cek stok**.
+3. Pilih salah satu supplier dan klik **Ajukan pembelian**.
+4. Di bilah demo, ubah **Coba sebagai** menjadi **Supervisor**. Buka pembelian tadi dan klik **Setujui pembelian**, lalu **Kirim pesanan ke supplier**.
+5. Klik **Catat barang diterima**. Stok gudang bertambah pada langkah ini.
+6. Untuk melihat kerja agen, buka **Tanya asisten** dan ketik `Analisis Pump-03`. Karena risikonya tinggi, agen menunggu keputusan supervisor.
+
+Lima keadaan lain juga tersedia: stok masih cukup, data sensor bermasalah, suku cadang belum diketahui, penawaran kedaluwarsa, dan pemberitahuan gagal terkirim. **Ulangi demo** mengembalikan keadaan awal, maksimal 10 kali per sesi.
+
+## Teknologi
 
 | Lapisan | Teknologi |
 | --- | --- |
-| Frontend | React 18, TypeScript 5.5, Vite 8, TanStack Query 5, React Three Fiber 8, Drei 9, Three.js 0.170 |
-| Backend | NestJS 12, Prisma 7, PostgreSQL (`@prisma/adapter-pg`), pure-TS PDF 1.4 builder |
-| Layanan ML | Python 3.12, FastAPI, scikit-learn 1.9.1 |
-| Pengujian | Vitest + Testing Library (frontend), Jest + Supertest + PGlite PostgreSQL (backend), pytest (ML) |
+| Frontend | React 18, TypeScript, Vite 8, TanStack Query, Three.js dengan React Three Fiber |
+| Backend | NestJS 12, Prisma 7, PostgreSQL |
+| Layanan ML | Python 3.12, FastAPI, scikit-learn 1.9 (`IsolationForest` dan empat `RandomForestClassifier`) |
+| AI | Gemini dengan pemanggilan tool dan pencarian dokumen TF-IDF. Tanpa Gemini, agen berjalan dengan aturan tetap |
+| Pengujian | Vitest, Jest, Supertest, PGlite, pytest |
 
----
+## Menjalankan di komputer sendiri
 
-## Prasyarat Sistem
+### Dengan Docker
 
-- **Node.js 24** (teruji pada `v24.12.0`, `npm 11.6.2`)
-- **Python 3.12** (untuk layanan ML dan evaluasi kalibrasi)
-- **PostgreSQL 15+** (lokal, Docker, atau Supabase)
+```powershell
+Copy-Item .env.docker.example .env.docker
+# Isi JWT_SECRET di .env.docker dengan teks acak minimal 32 karakter
+docker compose --env-file .env.docker up --build
+```
 
----
+Buka `http://localhost:8080`.
 
-## Environment Variables
+### Mulai di Windows / PowerShell
 
-Lihat contoh lengkap pada [backend/.env.example](backend/.env.example).
+Siapkan Node.js 24, Python 3.12, dan PostgreSQL 15 atau lebih baru. Jalankan tiap layanan di terminal terpisah, mulai dari folder utama proyek.
 
-| Variabel Backend | Wajib | Fungsi |
-| --- | --- | --- |
-| `DATABASE_URL`, `DIRECT_URL` | Ya | Koneksi PostgreSQL runtime dan migrasi |
-| `JWT_SECRET`, `AUTH_ENABLED` | Ya (prod) | Autentikasi sesi HttpOnly (secret ≥ 32 karakter) |
-| `FRONTEND_ORIGIN` | Ya | Origin frontend eksplisit (tanpa wildcard) |
-| `ML_URL`, `ML_API_KEY` | Opsional | Endpoint dan kunci layanan FastAPI ML |
-| `GEMINI_API_KEY`, `GEMINI_MODEL` | Opsional | Mode LLM function calling (tanpa ini mode policy tetap jalan) |
-| `LLM_FALLBACK_PROVIDER` | Opsional | Penyedia LLM cadangan saat yang utama limit atau gangguan, misalnya `openai-compatible` dengan `OPENAI_COMPAT_BASE_URL`, `OPENAI_COMPAT_API_KEY`, `OPENAI_COMPAT_MODEL` |
-| `TELEGRAM_BOT_TOKEN`, `TELEGRAM_CHAT_ID` | Opsional | Tujuan demo Telegram (tanpa ini notifikasi dicatat dalam mode simulasi) |
-| `TELEGRAM_DEMO_LABEL` | Opsional | Label tujuan channel demo pada riwayat pengiriman |
-| `DATA_STALE_SECONDS` | Opsional | Batas umur data sensor sebelum ditandai kedaluwarsa dan diagnosis ditunda (default `600` dtk) |
-| `VERIFICATION_VALID_HOURS` | Opsional | Masa berlaku verifikasi "alarm palsu" pada status komponen (default `24` jam) |
-| `SIMULATE_RECOVERY` | Opsional | `true` hanya untuk demo: menutup work order menulis pembacaan sehat buatan (default `false`; selalu aktif saat simulator hidup) |
-| `PLANT_TIMEZONE` | Opsional | Zona waktu jadwal teknisi (default `Asia/Jakarta`) |
-| `RAG_ENGINE` | Opsional | Engine RAG: default `typescript-c3` (rollback: `typescript`; eksperimental: `rust`) |
-| `PROCUREMENT_TAX_RATE_BPS` | Opsional | Tarif pajak default dalam basis points (default `0`, mis. `1100` = 11%) |
-| `SEED_DEMO_DATA` | Opsional | Set `true` saat inisialisasi pertama agar unit, komponen, kompatibilitas, dan 3 supplier demo ter-seed secara idempoten |
+**1. Layanan ML, port 8100**
 
-Frontend hanya menggunakan `VITE_API_URL` (default `/api`). Rahasia tidak pernah diletakkan di variabel frontend.
-
----
-
-## Getting Started (Windows / PowerShell)
-
-### 1. Layanan ML — port 8100
 ```powershell
 Set-Location .\ml
 py -3.12 -m venv .venv
@@ -83,73 +93,80 @@ py -3.12 -m venv .venv
 .\.venv\Scripts\python.exe -m uvicorn app:app --port 8100
 ```
 
-### 2. Backend — port 8000
+**2. Backend, port 8000**
+
 ```powershell
 Set-Location .\backend
 npm.cmd ci
 if (!(Test-Path .env)) { Copy-Item .env.example .env }
-# Isi DATABASE_URL di backend/.env
+# Isi DATABASE_URL dan DIRECT_URL di backend/.env.
+# Untuk pertama kali, set SEED_DEMO_DATA=true agar data contoh dibuat, lalu kembalikan ke false.
 npm.cmd run db:migrate
 npm.cmd run auth:setup
-# Set SEED_DEMO_DATA=true pada startup pertama untuk seed katalog v1 + v2, lalu kembalikan ke false
 npm.cmd run start:dev
 ```
 
-### 3. Frontend — port 5173
+**3. Frontend, port 5173**
+
 ```powershell
 Set-Location .\frontend
 npm.cmd ci
 npm.cmd run dev
 ```
+
 Buka `http://localhost:5173`.
 
----
+### Pengaturan backend
 
-## Contoh Alur Penggunaan (Skenario Demo `Pump-03`)
+Tabel ini memuat pengaturan yang paling sering dipakai. Daftar lengkapnya ada di [backend/.env.example](backend/.env.example).
 
-1. Klik **Coba Demo** di layar login dan pilih skenario **Pengadaan Normal (SP-002 stok 0)** (atau masuk dengan akun demo).
-2. Pada Dashboard 3D, klik **`Pump-03`**, lalu klik **Lihat Komponen** untuk membuka *exploded view* 4 komponen utama.
-3. Pilih **`Katup Proporsional 4/3` (`Pump-03:valve`)** dari objek 3D maupun dari **Daftar Komponen** di panel. Tinjau status terpisah, bukti sensor, referensi manual RAG, dan stok `SP-002` (`available: 0`).
-4. Klik **Verifikasi Teknis & Pengadaan** → catat temuan lapangan dan konfirmasi sparepart kompatibel **`SP-002` (`COIL-PR24-55`)**.
-5. Klik **Bandingkan Opsi Supplier Demo** (opsional: isi tarif biaya downtime/jam berlabel asumsi untuk melihat perubahan peringkat secara deterministik).
-6. Klik **Buat Draf PO** → **Ajukan Approval**.
-7. Ganti peran sandbox ke **Supervisor** pada banner demo → klik **Setujui PO** → **Kirim PO (Dispatch Demo)** → unduh **PDF PO** (berlabel **DEMO**) dan pantau status Telegram.
-8. Catat **Penerimaan Barang (Goods Receipt)** → stok bertambah setelah barang diterima.
-9. Untuk skenario tanpa pembelian, ulangi dengan skenario **Stok Gudang Cukup** pada `Pump-03:pump` (`SP-001`) dan klik **Reservasi Stok Gudang (Tanpa PO)**.
-
----
-
-## Akun Demo & Reset Sandbox
-
-### Mode Demo Terisolasi (Direkomendasikan)
-Klik **Coba Demo** langsung dari halaman login. Sistem membuat sesi sandbox terisolasi (`mm_demo_session`) yang tidak menyentuh data operasional maupun sesi pengunjung lain. Gunakan tombol **Reset Demo** pada banner atas (kuota maks. 10 reset/sesi) atau **Keluar Demo** untuk membersihkan seluruh data sesi.
-
-### Akun Demo Bersama (Deployment GTNIC)
-| Peran | Username | Password |
+| Variabel | Wajib | Fungsi |
 | --- | --- | --- |
-| Owner (akses supervisor) | `mumtaz` | `verstappen` |
-| Supervisor | `daffa` | `Daffa!123444` |
-| Teknisi | `farras` | `leclerc` |
+| `DATABASE_URL`, `DIRECT_URL` | Ya | Koneksi PostgreSQL untuk aplikasi dan migrasi |
+| `JWT_SECRET`, `AUTH_ENABLED` | Ya di produksi | Login; secret minimal 32 karakter |
+| `FRONTEND_ORIGIN` | Ya di produksi | Alamat frontend yang diizinkan, tanpa wildcard |
+| `ML_URL`, `ML_API_KEY` | Tidak | Alamat dan kunci layanan ML |
+| `GEMINI_API_KEY`, `GEMINI_MODEL` | Tidak | Mengaktifkan LLM |
+| `GEMINI_BACKUP_MODELS` | Tidak | Model Gemini cadangan saat model utama terkena limit, dipisah koma |
+| `LLM_FALLBACK_PROVIDER` | Tidak | Penyedia LLM cadangan selain Gemini |
+| `TELEGRAM_BOT_TOKEN`, `TELEGRAM_CHAT_ID` | Tidak | Mengirim Telegram sungguhan; jika kosong, pesan hanya dicatat |
+| `AUTO_AGENT` | Tidak | Agen memeriksa gangguan secara otomatis (bawaan `true`) |
+| `SIM_ENABLED`, `SIM_ON_READ` | Tidak | Simulator sensor; `SIM_ON_READ` untuk hosting serverless seperti Vercel |
+| `DATA_STALE_SECONDS` | Tidak | Umur data sensor sebelum dianggap kedaluwarsa (bawaan 600 detik) |
+| `RAG_ENGINE` | Tidak | Mesin pencari dokumen (bawaan `typescript-c3`) |
+| `SEED_DEMO_DATA` | Tidak | Mengisi mesin, suku cadang, dan supplier contoh |
 
----
+Frontend hanya memakai `VITE_API_URL` (bawaan `/api`). Jangan menaruh rahasia di variabel frontend.
 
-## Aset 3D, Batas ML & Hasil Pengujian Terverifikasi
+## Pengujian
 
-- **Sumber & lisensi aset 3D:** `frontend/public/models/hydraulic-unit.glb` dibuat secara prosedural oleh skrip internal proyek [build_hydraulic_model.py](frontend/scripts/build_hydraulic_model.py) (tanpa aset pihak ketiga eksternal, tanpa tekstur gambar/blob). Sub-modul *exploded view* (`pump`, `valve`, `cooler`, `accumulator`) dirender secara prosedural dengan Three.js sebagai **visualisasi representatif**, bukan model CAD internal detail.
-- **Batas kemampuan ML:** lihat [docs/ML_RELIABILITY.md](docs/ML_RELIABILITY.md) dan skrip evaluasi kalibrasi [ml/evaluate_calibration.py](ml/evaluate_calibration.py). Split kronologis dataset UCI menunjukkan penurunan akurasi tajam pada `valve` (34,78%) dan `accumulator` (27,72%); model belum divalidasi pada mesin pabrik nyata.
-- **Referensi API v1 & v2:** lihat [docs/API.md](docs/API.md).
-- **Hasil pengujian terverifikasi (branch `farras`, 8 Desember 2026):**
-  - **Backend (`npm.cmd test -- --testPathIgnorePatterns=e2e.spec.ts` pada PGlite):** **19/19 suite, 116/116 tes lulus** (mencakup 109 tes regresi v1 + `v2-procurement.spec.ts` dan `v2-demo-isolation.spec.ts`).
-  - **Backend build:** `npm.cmd run build` (`nest build`) dan `npm.cmd run build:vercel` (bundle esbuild serverless) **berhasil tanpa error**.
-  - **Frontend (`npm.cmd test`):** **32/32 file tes, 85/85 tes lulus** (mencakup 82 tes regresi v1 + `v2-components-3d.test.tsx`, `v2-procurement-ui.test.tsx`, `v2-demo-mode.test.tsx`, serta `scene-asset-security.test.tsx`).
-  - **Frontend build:** `npm.cmd run build` (`tsc --noEmit && vite build`) **berhasil tanpa error**.
-  - **Belum dijalankan pada lingkungan ini:** `backend/test/e2e.spec.ts` (membutuhkan proses layanan ML aktif di port 8100), `pytest` pada `ml/` (venv Python belum dibuat di checkout lokal ini), dan pengiriman live Telegram/Gemini (diuji dengan mock).
+Hasil per 25 Desember 2026:
 
----
+| Bagian | Perintah | Hasil |
+| --- | --- | --- |
+| Backend | `npm.cmd test` | 518 tes lulus, 1 dilewati |
+| Frontend | `npm.cmd test` | 341 tes lulus |
 
-## License & Acknowledgments
+Tes backend mencakup alur lengkap dengan layanan ML yang berjalan, jadi nyalakan layanan ML dulu. [CI](.github/workflows) menjalankan tes backend, frontend, dan ML serta membangun image Docker pada setiap perubahan di `main`. Gemini dan pengiriman Telegram juga sudah dicoba langsung di situs produksi.
 
-- Dataset acuan ML: Helwig, N., Pignanelli, E., & Schütze, A. (2015), *Condition monitoring of hydraulic systems*, UCI Machine Learning Repository, DOI [10.24432/C5CW21](https://doi.org/10.24432/C5CW21).
-- Lisensi kode proyek mengikuti ketentuan repositori ManualMechanic (belum ditetapkan lisensi OSI eksplisit di root repositori).
+## Batasan
 
-Panduan kontribusi, CI/CD, proteksi branch, dan Docker tim tersedia di [Workflow tim](docs/TEAM_WORKFLOW.md).
+- **Akurasi pada kondisi baru belum cukup untuk semua bagian.** Saat model diuji pada data yang urutan waktunya lebih baru, akurasi katup turun menjadi 34,78% dan akumulator 27,72%. Pada pembagian acak keduanya di atas 98%. Lihat [audit model](docs/ML_RELIABILITY.md).
+- **Persentase keyakinan bukan persentase kerusakan.** Angka itu menunjukkan seberapa yakin model pada tebakannya.
+- **Belum terhubung ke sistem pabrik.** Sensor lewat MQTT atau OPC-UA, ERP, dan pembayaran belum tersedia.
+- **Pembelian dari supplier asli belum bisa dijalankan penuh.** Penawaran asli sudah dapat dicatat, tetapi baru bisa dipakai setelah ada mesin asli dengan suku cadang yang sudah diverifikasi.
+- **Telegram di demo selalu simulasi.** Pengiriman ke supplier lewat email belum ada.
+
+## Dokumentasi
+
+- [Panduan pengguna](docs/USER_GUIDE.md)
+- [Penjelasan teknis](docs/TECHNICAL.md)
+- [Referensi API](docs/API.md)
+- [Cara deploy](docs/DEPLOY.md)
+- [Alur kerja tim](docs/TEAM_WORKFLOW.md)
+
+## Sumber dan lisensi
+
+- **Dataset:** Helwig, N., Pignanelli, E., & Schütze, A. (2015), *Condition monitoring of hydraulic systems*, UCI Machine Learning Repository, DOI [10.24432/C5CW21](https://doi.org/10.24432/C5CW21).
+- **Model 3D:** mesin hidrolik dibuat sendiri dengan [skrip Blender](frontend/scripts/build_hydraulic_model.py), tanpa aset pihak ketiga. Bentuk bagian dalamnya adalah gambaran, bukan CAD.
+- **Kode:** lisensi belum ditetapkan.

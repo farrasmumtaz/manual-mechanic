@@ -4,7 +4,7 @@ Dokumen ini adalah panduan uji untuk juri/penguji. **Belum ada hasil uji penggun
 
 ## Persiapan
 
-- Gunakan dua sesi browser terpisah: satu akun supervisor dan satu teknisi. Akun demo tersedia pada README; pastikan mengakses versi deployment yang memuat fitur terbaru.
+- Gunakan dua sesi browser terpisah: satu akun supervisor dan satu teknisi. Minta akun uji kepada tim; kata sandi tidak disimpan di repositori. Untuk mencoba tanpa akun, gunakan **Coba Demo**; pastikan mengakses versi deployment yang memuat fitur terbaru.
 - Catat commit/deployment, perangkat, lebar layar, waktu, serta mode policy/LLM. Untuk chat bergambar, aktifkan Mode LLM.
 - Gunakan data demonstrasi. Persetujuan, penugasan, dan penyelesaian pekerjaan mengubah data tim; catat ID kasus dan pekerjaan yang dipakai. Jangan menutup pekerjaan lapangan sungguhan untuk keperluan uji.
 - Siapkan satu kasus menunggu persetujuan, satu kasus eskalasi, dan satu pekerjaan aktif tanpa teknisi. Kondisi data dapat berbeda antarsesi; bila antrean kosong, catat sebagai prasyarat belum tersedia.

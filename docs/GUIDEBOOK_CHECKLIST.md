@@ -32,4 +32,4 @@ Acuan tinjauan 8 November 2026. Status tersedia menunjukkan keberadaan implement
 - Angka akurasi: tulis hanya angka dari `ml/artifacts/metrics.json` hasil training dengan dataset asli, sebut metode split-nya, dan sebut bahwa data berasal dari satu test rig.
 - Mode demo dengan pemilih peran bukan autentikasi. Mode JWT memakai login dan role guard server; jelaskan mode yang benar-benar digunakan dalam demo/proposal.
 - Telegram bersifat simulasi (pesan dicatat) sampai `TELEGRAM_BOT_TOKEN` dan `TELEGRAM_CHAT_ID` diisi.
-- Fitur foto sudah tersedia pada chat LLM. Video pada proposal CPESS masih berupa placeholder; akun demo dan panduan uji sudah ada di README.
+- Fitur foto sudah tersedia pada chat LLM. Video pada proposal CPESS masih berupa placeholder; mode **Coba Demo** dijelaskan di README dan panduan uji ada di [USER_TEST.md](USER_TEST.md).
