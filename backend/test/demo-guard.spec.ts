@@ -28,7 +28,7 @@ describe('AuthGuard demo isolation', () => {
     ['POST', '/api/cases/C-0001/reject'],
     ['POST', '/api/work-orders/WO-0001/complete'],
     ['POST', '/api/work-orders/WO-0001/assign'],
-    ['POST', '/api/chat'],
+    ['POST', '/api/chat/lain'],
     ['POST', '/api/diagnose'],
     ['GET', '/api/profile'],
   ])('refuses %s %s from a demo session (auth on and off)', async (method, url) => {
@@ -41,6 +41,7 @@ describe('AuthGuard demo isolation', () => {
   it.each([
     ['GET', '/api/overview'],
     ['GET', '/api/cases'],
+    ['POST', '/api/chat'],
     ['POST', '/api/verifications'],
     ['POST', '/api/procurement/purchase-orders'],
     ['POST', '/api/procurement/purchase-orders/PO-0001/approve?x=1'],

@@ -35,6 +35,10 @@ export const CONFIG = {
   LLM_PROVIDER: (['gemini', 'ollama', 'openai-compatible'].includes(env('LLM_PROVIDER', 'gemini').toLowerCase())
     ? env('LLM_PROVIDER', 'gemini').toLowerCase()
     : 'gemini') as 'gemini' | 'ollama' | 'openai-compatible',
+  /** Dipakai otomatis saat provider utama limit, gangguan, atau diam. Kosong = langsung ke mode biasa. */
+  LLM_FALLBACK_PROVIDER: (['gemini', 'ollama', 'openai-compatible'].includes(env('LLM_FALLBACK_PROVIDER').toLowerCase())
+    ? env('LLM_FALLBACK_PROVIDER').toLowerCase()
+    : '') as 'gemini' | 'ollama' | 'openai-compatible' | '',
   GEMINI_API_KEY: env('GEMINI_API_KEY'),
   GEMINI_MODEL: env('GEMINI_MODEL', 'gemini-2.5-flash'),
   OLLAMA_BASE_URL: env('OLLAMA_BASE_URL', 'http://127.0.0.1:11434'),

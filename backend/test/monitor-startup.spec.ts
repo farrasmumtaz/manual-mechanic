@@ -36,3 +36,38 @@ it('shares concurrent refreshes and bounds prediction concurrency to three machi
   await monitor.refreshStatus();
   expect(db.q).toHaveBeenCalledTimes(2);
 });
+
+it('runs the automatic agent on reads for hosts without a timer, once per cooldown, and honours the saved switch', async () => {
+  const status = new StatusStore();
+  let saved: { changes: { enabled: boolean } } | null = null;
+  let last: { created_at: number } | null = null;
+  const db = {
+    q: jest.fn().mockResolvedValue([{ id: 'Pump-01' }, { id: 'Pump-02' }]),
+    one: jest.fn(async (sql: string) => sql.includes('FROM cases') ? last : null),
+    client: { auditEvent: { findFirst: jest.fn(async () => saved), create: jest.fn(async ({ data }) => { saved = { changes: data.changes }; }) } },
+  };
+  const agent = { diagnose: jest.fn().mockResolvedValue({}) };
+  const make = () => {
+    const monitor = new MonitorService(db as never, {} as never, {} as never, agent as never, { openFor: async () => null } as never, {} as never, status);
+    jest.spyOn(monitor, 'computeStatus').mockResolvedValue({ state: 'kritis', label: 'pump' });
+    return monitor;
+  };
+  const monitor = make();
+  await monitor.refreshOnRead();
+  expect(agent.diagnose.mock.calls).toEqual([['Pump-01', '', 'auto']]);
+  await monitor.refreshOnRead();
+  expect(agent.diagnose).toHaveBeenCalledTimes(1);
+  last = { created_at: Date.now() / 1000 - 60 };
+  await make().refreshOnRead();
+  expect(agent.diagnose).toHaveBeenCalledTimes(1);
+  last = null;
+  await monitor.setAuto(false, 'supervisor');
+  status.auto.enabled = true;
+  await make().refreshOnRead();
+  expect(status.auto.enabled).toBe(false);
+  expect(agent.diagnose).toHaveBeenCalledTimes(1);
+  agent.diagnose.mockRejectedValueOnce(new Error('ML mati'));
+  await monitor.setAuto(true, 'supervisor');
+  await expect(make().refreshOnRead()).resolves.toBeUndefined();
+  expect(agent.diagnose).toHaveBeenCalledTimes(2);
+});

@@ -4,9 +4,9 @@ import { DbService } from '../db/db.service';
 import { TOOL_SPECS, ToolsService } from '../tools/tools.service';
 import { CaseStore, OPEN_STATUSES, Trace } from './case.store';
 import type { ChatImageDto } from '../api/chat.dto';
-import { asksForInformation, type MaintenancePlan, type Risk } from '../domain';
+import { asksForInformation, FAULT_QUERY, type MaintenancePlan, type Risk } from '../domain';
 import { ModelGatewayService } from '../llm/model-gateway.service';
-import { ModelMessage, ModelProviderError, ModelResponse } from '../llm/model-provider.interface';
+import { ModelMessage, ModelProviderError, ModelProviderName, ModelResponse } from '../llm/model-provider.interface';
 import {
   AdaptivePlan,
   completePlan,
@@ -17,6 +17,20 @@ import {
 const MAX_STEPS = 12;
 const LLM_BUDGET_MS = 45000;
 const TOOL_ALLOWANCE_MS = 12000;
+/** Provider cloud yang diam lebih lama dari ini diputus dan dicoba sekali lagi. Ollama lokal memang bisa lebih lambat. */
+const CLOUD_CALL_MS = 15000;
+/** Setelah kuota habis, LLM tidak dipanggil selama jeda ini agar chat langsung memakai mode biasa. */
+const QUOTA_PAUSE_MS = 60000;
+const QUOTA_MESSAGE = 'kuota AI sedang habis, coba lagi beberapa saat';
+const ANSWER_TTL_MS = 24 * 3600e3;
+const ANSWER_LIMIT = 200;
+const answerKey = (question: string) => question.toLowerCase().replace(/\s+/g, ' ').replace(/[\s?!.]+$/, '').trim();
+/** Pertanyaan lanjutan bergantung pada percakapan, jadi tidak boleh dijawab dari simpanan. */
+const isFollowUp = (question: string) => {
+  const text = question.toLowerCase().replace(/^\s*apa itu\b/, 'arti');
+  return (text.match(/[a-z0-9]+/g) ?? []).length < 2
+    || /\b(?:itu|ini|tadi|tersebut|begitu|begini|gitu|gini|lagi|terus|lalu|kalau|kalo|selain|dengan)\b|nya\b/.test(text);
+};
 const DEADLINE_MESSAGE = 'Agent mencapai batas waktu. Periksa jejak tindakan sebelum mencoba ulang.';
 const READ_ONLY_TOOLS = new Set([
   'get_sensor_data',
@@ -31,10 +45,65 @@ const READ_ONLY_TOOLS = new Set([
   'search_supplier_catalog',
   'compare_procurement_options',
 ]);
+/** Sesi demo hanya membaca data mesin, manual, dan stok; riwayat dan pengadaan operasional tidak ikut. */
+const DEMO_TOOLS = new Set([
+  'get_sensor_data',
+  'check_sensor_validity',
+  'detect_anomaly',
+  'classify_fault',
+  'list_asset_components',
+  'search_manual',
+  'check_inventory',
+]);
+export const DEMO_NOTICE = 'Mode demo: data sensor dan manual benar-benar diperiksa, tetapi masalah dan perintah kerja tidak disimpan. Masuk dengan akun untuk menjalankan tindakannya.';
+/** Tindakan yang akan diambil agent bila analisis yang sama dijalankan dengan akun. */
+export function demoDecision(plan: MaintenancePlan): string {
+  if (plan.confidence < CONFIG.CONF_CONFIRM) return 'Dengan akun, masalah ini diteruskan ke teknisi senior.';
+  if (plan.risk === 'tinggi') return 'Dengan akun, tindakan ini menunggu persetujuan supervisor karena risikonya tinggi.';
+  if (plan.confidence < CONFIG.CONF_ACT) return 'Dengan akun, asisten meminta klarifikasi dulu sebelum membuat perintah kerja.';
+  return 'Dengan akun, asisten langsung membuat perintah kerja dan menjadwalkan teknisi.';
+}
 function timeLeft(deadline: number, reserve = 0): number {
   const remaining = deadline - Date.now();
   if (remaining <= reserve) throw new Error(DEADLINE_MESSAGE);
   return remaining;
+}
+/** Keputusan dihitung backend dari rencana, supaya LLM tidak menafsirkan sendiri angka keyakinan dan risiko. */
+function planDecision(plan: MaintenancePlan): string {
+  if (plan.confidence < CONFIG.CONF_CONFIRM) return 'Keyakinan rendah: eskalasi ke teknisi senior, jangan buat work order perbaikan.';
+  if (plan.risk === 'tinggi') return 'Risiko tinggi: jangan buat work order, tunggu persetujuan supervisor.';
+  if (plan.confidence < CONFIG.CONF_ACT) return 'Keyakinan menengah: ajukan pertanyaan klarifikasi, jangan buat work order.';
+  return 'Keyakinan cukup dan risiko tidak tinggi: buat work order dan jadwalkan teknisi sekarang, tanpa menunggu persetujuan.';
+}
+/** Tool yang diwajibkan keputusan backend tetapi belum dicoba. LLM kadang mengaku sudah bertindak tanpa memanggilnya. */
+function pendingTool(plan: MaintenancePlan, attempted: Set<string>, orderSaved: boolean): string | null {
+  if (plan.confidence < CONFIG.CONF_CONFIRM) return attempted.has('escalate_to_senior') ? null : 'escalate_to_senior';
+  if (plan.risk === 'tinggi' || plan.confidence < CONFIG.CONF_ACT || attempted.has('escalate_to_senior')) return null;
+  if (!attempted.has('create_work_order')) return 'create_work_order';
+  return orderSaved && !attempted.has('schedule_technician') ? 'schedule_technician' : null;
+}
+/** Bentuk khusus LLM: keyakinan diagnosis dan keyakinan tingkat keparahan tidak boleh bernama sama. */
+function faultForLlm(result: any, plan?: MaintenancePlan | null, manual?: unknown, decide = planDecision) {
+  const { confidence, components, ...rest } = result;
+  return {
+    ...rest,
+    diagnosis_confidence: confidence,
+    components: Object.fromEntries(Object.entries(components ?? {}).map(([key, value]) => {
+      const { confidence: severity_level_confidence, ...component } = value as Record<string, unknown>;
+      return [key, { ...component, severity_level_confidence }];
+    })),
+    ...(plan ? { risk: plan.risk, decision: decide(plan) } : {}),
+    ...(manual ? { manual } : {}),
+  };
+}
+/** Tindakan yang benar-benar tersimpan, dibaca dari hasil tool dan bukan dari kalimat LLM. */
+function savedAction(name: string, result: any): string | null {
+  if (!result || result.error) return null;
+  if (name === 'create_work_order' && result.id) return `work order ${result.id} ${result.duplicate ? 'sudah ada dan dipakai kembali' : 'dibuat'}`;
+  if (name === 'schedule_technician' && result.scheduled) return `${result.technician} dijadwalkan ${result.scheduled_at}`;
+  if (name === 'create_purchase_request' && result.id) return `permintaan pembelian ${result.id} ${result.duplicate ? 'sudah ada' : 'diajukan'}`;
+  if (name === 'escalate_to_senior' && result.work_order?.id) return `eskalasi ke teknisi senior lewat work order ${result.work_order.id}${result.schedule?.scheduled ? `, ${result.schedule.technician} dijadwalkan ${result.schedule.scheduled_at}` : ', teknisi belum terjadwal'}`;
+  return null;
 }
 export interface InvestigationOutcome {
   schema_version: '1.0';
@@ -74,7 +143,10 @@ CARA KERJA
   risiko tinggi -> hanya rekomendasikan dan minta persetujuan supervisor, jangan buat work order.
 - Jika tool mengembalikan error, baca pesannya lalu perbaiki parameter atau pilih langkah lain. Jika tindakan ditolak guardrail, jelaskan alasannya apa adanya.
 - Urutan prioritas umum adalah panduan, bukan diagnosis atau keputusan untuk unit tertentu. Jangan mengklaim sudah memeriksa sensor, menghentikan mesin, mengeskalasi, atau membuat pekerjaan tanpa hasil tool yang berhasil. Pisahkan saran dari tindakan tersimpan; keputusan backend dan persetujuan supervisor tetap menentukan izin tindakan.
-- Pertanyaan umum (cara kerja pompa hidrolik, arti sebuah sensor, perawatan, istilah teknis) boleh dijawab dari pengetahuanmu tanpa tool. Bila pertanyaan menyangkut data atau tindakan nyata di sistem, wajib pakai tool. Jika pertanyaan di luar topik perawatan, jawab singkat dan arahkan kembali dengan sopan. Jika tidak tahu atau data tidak ada, katakan terus terang.
+- Hasil klasifikasi memuat diagnosis_confidence (keyakinan jenis gangguan; hanya ini yang dipakai untuk batas 50% dan 80%), severity_level_confidence (keyakinan tingkat keparahan, bukan keyakinan diagnosis), decision (keputusan backend yang wajib diikuti), dan manual (kutipan yang wajib menjadi dasar saran, lengkap dengan sitasinya).
+- Jangan menulis "saya akan" atau menawarkan membuat work order, menjadwalkan, atau mengeskalasi. Jalankan lewat tool sebelum menjawab bila decision mengizinkan; bila tidak, sebutkan siapa yang perlu memutuskan.
+- Pertanyaan teknis umum (cara kerja pompa hidrolik, arti sebuah sensor, gejala, perawatan, keselamatan, istilah teknis) wajib dicari dulu dengan search_manual, tanpa perlu ID unit. Bila hasilnya menjawab, jawab sesuai isi manual dan sebutkan sitasinya. Bila hasilnya tidak menjawab, katakan manual tidak memuatnya sebelum memberi penjelasan umum, dan jangan mengisi angka atau prosedur keselamatan dari ingatan. Bila pertanyaan menyangkut data atau tindakan nyata di sistem, wajib pakai tool. Jika pertanyaan di luar topik perawatan, jawab singkat dan arahkan kembali dengan sopan. Jika tidak tahu atau data tidak ada, katakan terus terang.
+- Bila hasil pencarian manual memuat product_reference, pengguna menyebut produk pabrikan tertentu. Utamakan bagian itu untuk menjawab, sebutkan nama produk dan sitasinya, dan jangan menerapkannya pada unit mana pun atau mengisi angka yang tidak tertulis di sana. Peringatan kecocokan ditambahkan otomatis oleh sistem.
 - Gunakan riwayat percakapan: pertanyaan lanjutan seperti "kenapa begitu?" atau "unit tadi" merujuk ke jawaban sebelumnya.
 
 CARA MENJAWAB
@@ -108,8 +180,12 @@ export class LlmService {
   private connection: LlmConnectionStatus = { state: 'unchecked', checkedAt: null, code: null, message: 'Key terisi; koneksi belum diuji.' };
   private probePending: Promise<LlmConnectionStatus> | null = null;
   status(): LlmConnectionStatus { return this.enabled ? { ...this.connection } : { state: 'unconfigured', checkedAt: null, code: null, message: 'Provider LLM belum dikonfigurasi. Mode policy tetap tersedia.' }; }
-  private connected() { this.connection = { state: 'ready', checkedAt: Date.now(), code: null, message: 'Permintaan LLM terakhir berhasil.' }; }
+  private quotaPausedUntil = 0;
+  /** Hanya jawaban umum yang seluruhnya bersumber dari manual; tidak pernah memuat data unit, stok, atau kasus. */
+  private readonly answers = new Map<string, { reply: string; at: number }>();
+  private connected() { this.quotaPausedUntil = 0; this.connection = { state: 'ready', checkedAt: Date.now(), code: null, message: 'Permintaan LLM terakhir berhasil.' }; }
   private failed(status?: number) {
+    if (status === 429) this.quotaPausedUntil = Date.now() + QUOTA_PAUSE_MS;
     const messages: Record<number, string> = { 400: 'Konfigurasi atau format permintaan LLM ditolak.', 401: 'Key LLM ditolak. Periksa key di backend.', 403: 'Akses LLM ditolak. Periksa izin proyek dan key.', 404: 'Model LLM tidak ditemukan atau tidak tersedia.', 429: 'Batas penggunaan LLM tercapai. Cek kuota atau billing proyek.', 500: 'Provider LLM mengalami gangguan sementara.', 503: 'Provider LLM sedang sibuk atau tidak tersedia sementara.' };
     this.connection = { state: 'error', checkedAt: Date.now(), code: status ? `HTTP_${status}` : 'NETWORK', message: status ? messages[status] ?? `LLM gagal merespons (HTTP ${status}).` : 'Koneksi LLM terputus atau melewati batas waktu.' };
   }
@@ -127,33 +203,60 @@ export class LlmService {
     return this.probePending;
   }
 
-  private async call(messages: ModelMessage[], deadline: number, readOnly = false): Promise<ModelResponse> {
+  /** Provider cadangan yang siap dan mampu melayani percakapan ini, atau null. */
+  private fallbackFor(messages: ModelMessage[]): ModelProviderName | null {
+    const name = CONFIG.LLM_FALLBACK_PROVIDER;
+    if (!name || name === CONFIG.LLM_PROVIDER) return null;
+    const { enabled, capabilities } = this.gateway.getProvider(name);
+    const hasImage = messages.some((message) => message.role === 'user' && message.images?.length);
+    return enabled && capabilities.toolCalling && (!hasImage || capabilities.images) ? name : null;
+  }
+
+  /** route berlaku untuk satu jawaban: setelah pindah ke cadangan, percakapan tidak kembali ke provider utama di tengah jalan. */
+  private async call(messages: ModelMessage[], deadline: number, readOnly: boolean, route: { fallback?: ModelProviderName; demo?: boolean }, retried = false): Promise<ModelResponse> {
+    if (!route.fallback && Date.now() < this.quotaPausedUntil) {
+      const fallback = this.fallbackFor(messages);
+      if (!fallback) throw new Error(QUOTA_MESSAGE);
+      route.fallback = fallback;
+    }
+    const callLimit = (route.fallback ?? CONFIG.LLM_PROVIDER) === 'ollama' ? LLM_BUDGET_MS : CLOUD_CALL_MS;
     try {
       const res = await this.gateway.generate({
-        systemInstruction: SYSTEM + (readOnly ? '\nMODE BACA SAJA: jawab pertanyaan terbaru menggunakan konteks kasus dan tool pembacaan. Jangan mengubah keputusan, rencana, atau membuat tindakan. Pertanyaan stok harus dijawab dengan stok dari tool, bukan mengulang diagnosis. Foto boleh dijelaskan sebagai bukti visual tanpa mengubah keputusan kasus.' : ''),
+        systemInstruction: SYSTEM + (readOnly ? '\nMODE BACA SAJA: jawab pertanyaan terbaru menggunakan konteks kasus dan tool pembacaan. Jangan mengubah keputusan, rencana, atau membuat tindakan. Pertanyaan stok harus dijawab dengan stok dari tool, bukan mengulang diagnosis. Foto boleh dijelaskan sebagai bukti visual tanpa mengubah keputusan kasus.' : '')
+          + (route.demo ? '\nMODE DEMO: pengunjung belum masuk dengan akun dan tidak ada yang disimpan. Tetap analisis unit memakai tool pembacaan, lalu sampaikan decision apa adanya. Jangan mengaku sudah membuat, menjadwalkan, atau mengeskalasi apa pun.' : ''),
         messages,
         temperature: 0.4,
         maxOutputTokens: 4096,
-        timeoutMs: timeLeft(deadline),
+        timeoutMs: Math.min(timeLeft(deadline), callLimit),
         retries: 1,
         tools: TOOL_SPECS
-          .filter(([name]) => !readOnly || READ_ONLY_TOOLS.has(name))
+          .filter(([name]) => route.demo ? DEMO_TOOLS.has(name) : !readOnly || READ_ONLY_TOOLS.has(name))
           .map(([name, description, parameters]) => ({ name, description, parameters })),
-      });
-      this.connected();
+      }, route.fallback);
+      if (!route.fallback) this.connected();
       return res;
     } catch (e: unknown) {
       if (e instanceof ModelProviderError) {
         if (e.category === 'budget_exhausted') throw e;
+        const canContinue = deadline - Date.now() > TOOL_ALLOWANCE_MS;
+        const fallback = route.fallback || !canContinue ? null : this.fallbackFor(messages);
+        if (fallback) {
+          this.failed(e.status);
+          route.fallback = fallback;
+          return this.call(messages, deadline, readOnly, route);
+        }
+        if (e.category === 'timeout' && !retried && deadline - Date.now() > callLimit) return this.call(messages, deadline, readOnly, route, true);
+        if (route.fallback) throw new Error('AI utama dan cadangan sedang tidak tersedia');
         this.failed(e.status);
-        throw new Error(e.category === 'timeout' ? DEADLINE_MESSAGE : e.message);
+        // Isi respons provider tidak untuk pengguna; status() menyimpan penjelasan yang aman ditampilkan.
+        throw new Error(e.status === 429 ? QUOTA_MESSAGE : e.category === 'timeout' ? DEADLINE_MESSAGE : e.status ? this.connection.message.replace(/\.$/, '') : e.message);
       }
-      this.failed();
+      if (!route.fallback) this.failed();
       throw e;
     }
   }
 
-  private async loop(task: string, trace: Trace, state: LlmCaseState, deadline: number, history: { from: string; text: string }[] = [], image?: ChatImageDto, readOnly = false) {
+  private async loop(task: string, trace: Trace, state: LlmCaseState, deadline: number, history: { from: string; text: string }[] = [], image?: ChatImageDto, readOnly = false, demo = false) {
     const isResumed = !readOnly && !!state.adaptive_plan;
     if (!readOnly && !state.adaptive_plan) {
       state.adaptive_plan = createInitialPlan(task, 'llm');
@@ -176,9 +279,13 @@ export class LlmService {
     let sensorValid: boolean | undefined, anomaly: boolean | undefined, fault: string | undefined;
     let readinessBlocked = false;
     const observedTools = new Set<string>();
+    const actions: string[] = [];
+    const route: { fallback?: ModelProviderName; demo?: boolean } = { demo };
+    const attempted = new Set<string>();
+    let orderSaved = false, reminders = 0, productNotice = '', manualFound = false;
     if (!readOnly) delete state.investigation_outcome;
     for (let i = 0; i < MAX_STEPS; i++) {
-      const res = await this.call(messages, deadline, readOnly);
+      const res = await this.call(messages, deadline, readOnly, route);
       messages.push({
         role: 'assistant',
         text: res.text || undefined,
@@ -189,6 +296,14 @@ export class LlmService {
       if (!res.toolCalls.length) {
         final = res.text.trim();
         if (!final) throw new Error('Provider LLM tidak mengembalikan jawaban. Periksa jejak sebelum mencoba ulang.');
+        const pending = !readOnly && state.plan ? pendingTool(state.plan, attempted, orderSaved) : null;
+        if (pending && reminders < 2) {
+          reminders++;
+          trace.add('decision', 'Tindakan belum dijalankan', `Jawaban ditahan karena ${pending} belum dipanggil.`);
+          messages.push({ role: 'user', text: `Pemeriksaan backend: ${pending} belum dipanggil, jadi tindakannya belum tersimpan. ${planDecision(state.plan!)} Panggil ${pending} sekarang, lalu tulis ulang jawaban lengkap untuk pengguna sesuai hasilnya tanpa menyebut pesan ini.` });
+          final = '';
+          continue;
+        }
         break;
       }
       const results: { callId?: string; name: string; result: unknown }[] = [];
@@ -196,7 +311,8 @@ export class LlmService {
         timeLeft(deadline, TOOL_ALLOWANCE_MS);
         const args = fc.name === 'create_work_order' ? { ...fc.args, approved: false } : fc.args || {};
         let error: string | undefined;
-        if (readOnly && !READ_ONLY_TOOLS.has(fc.name)) error = 'Percakapan ini hanya membaca data. Keputusan dan tindakan kasus tidak boleh diubah.';
+        if (demo) delete args.case_id;
+        if (demo ? !DEMO_TOOLS.has(fc.name) : readOnly && !READ_ONLY_TOOLS.has(fc.name)) error = 'Percakapan ini hanya membaca data. Keputusan dan tindakan kasus tidak boleh diubah.';
         if (args.pump_id && args.pump_id !== state.pump_id) error = 'Pilih satu unit secara eksplisit; tool tidak boleh berpindah dari unit kasus.';
         if (args.component_id && !error) {
           const component = state.pump_id && await this.db.client.assetComponent.findFirst({
@@ -251,7 +367,31 @@ export class LlmService {
           });
         }
         if (!readOnly) await this.cases.save(trace.caseId, trace, 'diproses', state, { mode: 'llm', risk: state.risk, fault: state.plan?.fault, conf: state.plan?.confidence });
-        results.push({ callId: fc.id, name: fc.name, result: toolRes });
+        attempted.add(fc.name);
+        if (fc.name === 'create_work_order' && toolRes?.id) orderSaved = true;
+        const action = savedAction(fc.name, toolRes);
+        if (action && !actions.includes(action)) actions.push(action);
+        if (fc.name === 'search_manual' && toolRes?.results?.length) manualFound = true;
+        let llmResult = toolRes;
+        // Hanya untuk tanya jawab tanpa unit; diagnosis tetap memakai manual yang sudah terbukti cocok.
+        if (fc.name === 'search_manual' && !state.pump_id && !toolRes?.error) {
+          const query = String(args.query ?? task);
+          const product = await this.tools.productManual(`${task} ${query}`, query, 24);
+          if (product) {
+            productNotice = product.notice;
+            llmResult = { ...toolRes, product_reference: product };
+          }
+        }
+        if (fc.name === 'classify_fault' && toolRes?.label && !toolRes.error) {
+          const query = FAULT_QUERY[toolRes.label];
+          const manual = query ? await trace.tool('search_manual', { query, pump_id: state.pump_id, component_id: toolRes.components?.[toolRes.label]?.component_id ?? undefined }) : undefined;
+          if (!readOnly && manual?.results?.length) observedTools.add('search_manual');
+          const prepared = demo && state.pump_id ? await this.tools.maintenancePlan(state.pump_id) : null;
+          llmResult = prepared && 'plan' in prepared
+            ? faultForLlm(toolRes, prepared.plan, manual?.results, demoDecision)
+            : faultForLlm(toolRes, state.plan, manual?.results);
+        }
+        results.push({ callId: fc.id, name: fc.name, result: llmResult });
       }
       messages.push({ role: 'tool', results });
     }
@@ -273,29 +413,46 @@ export class LlmService {
         : observedTools.size ? 'evidence_collected' : 'insufficient_evidence';
       state.investigation_outcome = { schema_version: '1.0', status, source_tools: [...observedTools] };
     }
-    return { final, needs: needsApproval, escalated };
+    return { final, needs: needsApproval, escalated, actions, productNotice, manualOnly: manualFound && attempted.size === 1 };
   }
 
   async diagnose(pumpId: string, complaint = '') {
     return (await this.respond(`Diagnosis dan tindak lanjut untuk ${pumpId}. ${complaint}`, pumpId)).case;
   }
 
-  async chat(message: string, history: { from: string; text: string }[] = [], image?: ChatImageDto, caseId?: string | null) {
-    const units = [...message.matchAll(/\b(?:pump|pompa|unit)[\s-]*0*(\d+)\b/gi)].map((m) => `Pump-${m[1].padStart(2, '0')}`);
+  async chat(message: string, history: { from: string; text: string }[] = [], image?: ChatImageDto, caseId?: string | null, demo = false) {
+    const unitsIn = (text: string) => [...text.matchAll(/\b(?:pump|pompa|unit)[\s-]*0*(\d+)\b/gi)].map((m) => `Pump-${m[1].padStart(2, '0')}`);
+    const units = unitsIn(message);
     if (new Set(units).size > 1) return { reply: 'Pilih satu unit dahulu agar diagnosis dan tindakannya tetap berada pada kasus yang tepat.', case: null };
     const current = caseId ? await this.cases.get(caseId) : null;
-    const pumpId: string | null = units[0] ?? current?.pump_id ?? null;
+    const pumpId: string | null = units[0] ?? current?.pump_id
+      // Demo tidak punya kasus tersimpan, jadi pertanyaan lanjutan memakai unit terakhir dari percakapan.
+      ?? (demo && isFollowUp(message) ? history.filter((item) => item.from === 'user').flatMap((item) => unitsIn(item.text)).at(-1) : null) ?? null;
     if (pumpId && !(await this.tools.getPump(pumpId))) return { reply: `${pumpId} tidak terdaftar.`, case: null };
     const closedStatuses = ['selesai', 'ditolak', 'tidak_ada_gangguan', 'sensor_bermasalah', 'dipantau'];
     const reuseClosed = current && closedStatuses.includes(current.status) && !asksForInformation(message) && units.length > 0;
-    return this.respond(message, pumpId, current?.pump_id === pumpId && !reuseClosed ? current : null, history, image);
+    return this.respond(message, pumpId, current?.pump_id === pumpId && !reuseClosed ? current : null, history, image, demo);
   }
 
-  private async respond(task: string, pumpId: string | null, current: Awaited<ReturnType<CaseStore['get']>> = null, history: { from: string; text: string }[] = [], image?: ChatImageDto) {
+  private async respond(task: string, pumpId: string | null, current: Awaited<ReturnType<CaseStore['get']>> = null, history: { from: string; text: string }[] = [], image?: ChatImageDto, demo = false) {
     const deadline = Date.now() + LLM_BUDGET_MS;
     if (!pumpId) {
-      const result = await this.loop(task, this.cases.trace(''), { pump_id: null }, deadline, history, image, true);
-      return { reply: result.final, case: null };
+      const key = answerKey(task);
+      const firstQuestion = !history.some((item) => item.from === 'user');
+      const saved = !image && (firstQuestion || !isFollowUp(task)) ? this.answers.get(key) : undefined;
+      if (saved && Date.now() - saved.at < ANSWER_TTL_MS) return { reply: saved.reply, case: null };
+      const result = await this.loop(task, this.cases.trace(''), { pump_id: null }, deadline, history, image, true, demo);
+      const reply = result.productNotice ? `${result.final}\n\n${result.productNotice}` : result.final;
+      if (!image && firstQuestion && !isFollowUp(task) && result.manualOnly) {
+        this.answers.delete(key);
+        if (this.answers.size >= ANSWER_LIMIT) this.answers.delete(this.answers.keys().next().value!);
+        this.answers.set(key, { reply, at: Date.now() });
+      }
+      return { reply, case: null };
+    }
+    if (demo) {
+      const { final } = await this.loop(`Unit ${pumpId}. ${task}`, this.cases.trace(''), { pump_id: pumpId }, deadline, history, image, true, true);
+      return { reply: `${final}\n\n${DEMO_NOTICE}`, case: null };
     }
     let id: string;
     if (current) id = current.id;
@@ -329,18 +486,20 @@ export class LlmService {
     const trace = this.cases.trace(id, current?.trace ?? []);
     const metadata = () => ({ mode: 'llm', fault: state.plan?.fault, conf: state.plan?.confidence, risk: state.risk });
     await this.cases.save(id, trace, 'diproses', state, metadata());
-    let result: { final: string; needs: boolean; escalated: boolean };
+    let result: { final: string; needs: boolean; escalated: boolean; actions: string[] };
     try { result = await this.loop(pumpId ? `Konteks kasus ${id}, unit ${pumpId}. ${task}` : task, trace, state, deadline, history, image); }
     catch (error: unknown) {
       state.investigation_outcome = { schema_version: '1.0', status: error instanceof ModelProviderError && error.category === 'budget_exhausted' ? 'budget_exhausted' : 'failed', source_tools: [] };
       await this.cases.save(id, trace, state.plan?.risk === 'tinggi' ? 'menunggu_persetujuan' : 'gagal', state, { ...metadata(), summary: 'Layanan LLM gagal. Periksa rencana dan jejak tindakan sebelum mencoba ulang.' });
       throw error;
     }
-    const { final, needs, escalated } = result;
+    const { needs, escalated, actions } = result;
+    const final = actions.length ? `${result.final}\n\nTindakan tersimpan: ${actions.join('; ')}.`
+      : state.plan ? `${result.final}\n\nCatatan sistem: pada analisis ini belum ada tindakan yang dijalankan.` : result.final;
     const clarify = !escalated && !needs && state.plan && state.plan.confidence < CONFIG.CONF_ACT;
     const status = escalated ? 'dieskalasi' : needs ? state.plan ? 'menunggu_persetujuan' : 'gagal' : clarify ? 'menunggu_klarifikasi' : 'selesai_llm';
     const reply = !escalated && needs ? state.plan ? `${final}\n\nRencana tindakan menunggu persetujuan supervisor di kasus ${id}.` : 'Tindakan ditahan karena belum ada rencana diagnosis yang valid. Periksa sensor dan ulangi analisis.' : final;
-    if (clarify) state.question = final;
+    if (clarify) state.question = result.final;
     await this.cases.save(id, trace, status, state, { ...metadata(), summary: reply });
     return { reply, case: pumpId || current || trace.items.some((i) => i.kind === 'tool') ? await this.cases.get(id) : null };
   }

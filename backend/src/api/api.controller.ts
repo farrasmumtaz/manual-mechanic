@@ -57,7 +57,7 @@ export class ApiController {
       this.db.q("SELECT pump_id, COUNT(*) AS n FROM work_orders WHERE demo_session_id IS NOT DISTINCT FROM $1::text AND status NOT IN ('selesai','dibatalkan') GROUP BY pump_id", [demoId(req)]),
       this.db.q("SELECT DISTINCT ON (pump_id) id, pump_id FROM cases WHERE demo_session_id IS NOT DISTINCT FROM $1::text AND status IN ('diproses','menunggu_klarifikasi','menunggu_persetujuan') ORDER BY pump_id, created_at DESC, id DESC", [demoId(req)]),
       this.ml.meta(),
-      CONFIG.SIM_ENABLED ? Promise.resolve() : this.monitor.refreshStatus(),
+      CONFIG.SIM_ENABLED ? Promise.resolve() : this.monitor.refreshOnRead(),
     ]);
     const wmap = Object.fromEntries(wos.map((w: any) => [w.pump_id, Number(w.n)]));
     const out: any[] = [];
@@ -120,8 +120,8 @@ export class ApiController {
   @Post('chat')
   @RatePolicy('ai')
   @UsePipes(new ValidationPipe({ whitelist: true, forbidNonWhitelisted: true, transform: true }))
-  async chat(@Body() b: ChatDto) {
-    const result = await this.agent.chat(b.message, b.case_id ?? null, b.use_llm, b.history, b.image);
+  async chat(@Body() b: ChatDto, @Req() req?: Request) {
+    const result = await this.agent.chat(b.message, b.case_id ?? null, b.use_llm, b.history, b.image, !!demoId(req));
     if (!result.case?.id) return result;
     try { return { ...result, action_summary: await this.cases.actionSummary(result.case.id) }; }
     // A summary read failure must not encourage retrying an action that already succeeded.
@@ -563,7 +563,7 @@ export class ApiController {
 
   @Post('auto')
   @SetMetadata('roles', ['supervisor'])
-  setAuto(@Body() b: AutoDto, @Headers('x-role') role?: string) { this.needSupervisor(role); this.status.auto.enabled = b.enabled; return { auto: this.status.auto.enabled }; }
+  async setAuto(@Body() b: AutoDto, @Headers('x-role') role?: string) { this.needSupervisor(role); await this.monitor.setAuto(b.enabled, role ?? 'supervisor'); return { auto: this.status.auto.enabled }; }
 
   @Post('scenario/start')
   @SetMetadata('roles', ['supervisor'])

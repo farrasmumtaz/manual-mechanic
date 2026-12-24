@@ -83,7 +83,7 @@ Pertahankan pula pengaturan project Production berikut, sesuai `backend/vercel.j
 
 ```text
 SIM_ENABLED=false
-AUTO_AGENT=false
+AUTO_AGENT=true
 DEMO_SCENARIO=false
 SCENARIO_CONTROLS_ENABLED=false
 SEED_DEMO_DATA=false
@@ -93,13 +93,13 @@ DB_POOL_MAX=2
 Pada pemulihan 7 November 2026, runtime hasil redeploy sempat menjalankan simulator
 dan mengalami timeout database. Flag di atas kemudian dipasang pada environment
 project, diikuti deployment dari source terbaru. Setelah setiap redeploy, pastikan
-overview melaporkan simulator/agent otomatis nonaktif dan periksa log jika muncul 503.
+overview melaporkan `auto: true`, log tidak menunjukkan simulator bertimer berjalan, dan periksa log jika muncul 503.
 Limiter memakai database; respons 503 dapat terjadi sebelum request mencapai Gemini.
 
 ## Update dari PowerShell
 
 Deployment saat ini menggunakan Vercel CLI dari checkout branch `farras`.
-Push GitHub saja belum memicu deployment otomatis karena integrasi repo belum terhubung.
+Repo GitHub sudah terhubung ke Vercel: push ke `main` memicu deployment Production, dan push ke branch lain memicu Preview. Langkah CLI di bawah hanya diperlukan untuk deploy manual.
 Jalankan dari root repo setelah commit perubahan:
 
 ```powershell
