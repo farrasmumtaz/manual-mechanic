@@ -500,6 +500,7 @@ tr.sel td { background: var(--accent-soft); }
 .request-state .notice:not(.bad) { background: var(--info-bg); border-color: var(--border); color: var(--text); }
 .unit-detail { grid-template-columns: minmax(0, 1fr) 320px; align-items: start; }
 .inventory-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.request-buy { margin-top: 8px; }
 .grid > *, .card, .attention-row > div { min-width: 0; }
 .card:has(> table) { overflow-x: auto; }
 .card > table { min-width: 600px; }
@@ -549,7 +550,8 @@ button:focus-visible, a:focus-visible, summary:focus-visible { outline: 2px soli
   .nav button { padding: 0 8px; font-size: 12px; }
   .inventory-grid { grid-template-columns: minmax(0, 1fr); }
   .inventory-grid .card > table { min-width: 0; }
-  .inventory-grid .card > table :is(th, td) { padding-inline: 8px; }
+  .inventory-grid .card > table:not(.work-orders-table) :is(th, td) { padding-inline: 8px; }
+  .inventory-grid .work-order-row td.num { text-align: left; }
   .inventory-grid td .badge { white-space: normal; }
   .charts { grid-template-columns: minmax(0, 1fr); }
   .attention-row { align-items: flex-start; flex-wrap: wrap; }

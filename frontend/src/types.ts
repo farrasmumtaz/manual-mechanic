@@ -153,7 +153,7 @@ export interface TeamAccount { username: string; name: string | null; role: Role
 export interface TeamData { technicians: (Technician & { user: TeamAccount | null })[]; accounts: TeamAccount[]; supervisors: TeamAccount[] }
 export interface NewAccount { username: string; name: string; password: string }
 export interface NewTechnician extends NewAccount { skill: string; level: string }
-export interface PurchaseRequest { id: string; part_name: string; qty: number; reason: string; status: string }
+export interface PurchaseRequest { id: string; part_name: string; qty: number; reason: string; status: string; work_order_id?: string | null }
 export interface Notification { id: number; ts: number; recipient: string; message: string; status: string; case_id?: string }
 export interface Inbox { unread: number; approvalCount: number; approvals: { id: string; pump_id: string | null; summary: string | null }[]; notifications: (Notification & { read: boolean })[] }
 export interface RecordsPage<T> { items: T[]; total: number; page: number; pageSize: number; counts?: Record<string, number> }

@@ -1,5 +1,5 @@
 import { cleanup, render, screen } from '@testing-library/react';
-import { afterEach, beforeEach, expect, it, vi } from 'vitest';
+import { afterEach, beforeAll, beforeEach, expect, it, vi } from 'vitest';
 import App from '../src/App';
 import { queryClient } from '../src/queryClient';
 
@@ -11,6 +11,8 @@ const replies: Record<string, unknown> = {
   '/api/inventory': [{ part_id: 'SP-1', name: 'Seal kit', stock: 3, min_stock: 1, location: 'A-1' }],
   '/api/procurement/purchase-orders': [], '/api/inbox': { unread: 0, approvalCount: 0, approvals: [], notifications: [] },
 };
+// The pages load on demand; compiling them here keeps a busy machine from using up the wait below.
+beforeAll(() => Promise.all([import('../src/components/Inventory'), import('../src/components/WorkOrders'), import('../src/components/Cases'), import('../src/components/Procurement')]), 30000);
 beforeEach(() => {
   localStorage.setItem('mm_welcome:daffa:supervisor', '1');
   // The overview never answers, like a slow server.
