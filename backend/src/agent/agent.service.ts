@@ -6,7 +6,7 @@ import { DbService } from '../db/db.service';
 import { asksForInformation, assessRisk, complaintFrom, FAULT_LABEL, FAULT_PART, FAULT_QUERY, FAULT_SKILL, KEYWORDS, NEGATORS, QUESTION, now, staleReading } from '../domain';
 import { classifyStatusState, StatusStore } from '../monitor/status.store';
 import { SimService } from '../sim/sim.service';
-import { MIN_EVIDENCE_SCORE } from '../rag/rag.service';
+import { Hit, MIN_EVIDENCE_SCORE } from '../rag/rag.service';
 import { ToolsService } from '../tools/tools.service';
 import { CaseStore, OPEN_STATUSES, Trace } from './case.store';
 import {
@@ -999,9 +999,16 @@ export class AgentService {
 
   /** Kutipan manual apa adanya, tanpa LLM. Null bila tidak ada bukti yang cukup relevan. */
   private async answerFromManual(question: string): Promise<string | null> {
+    const quote = (hits: Hit[]) => hits.map((hit, i) => `${i + 1}. ${hit.text}\nSumber: ${hit.citation}`).join('\n\n');
+    const product = await this.tools.productManual(question);
+    if (product) {
+      // Satu manual produk hanya berisi beberapa bagian, jadi kecocokan yang lebih lemah masih berguna.
+      const relevant = product.results.filter((hit) => hit.score >= 0.05);
+      return `${product.notice}\n\n${relevant.length ? quote(relevant) : `Bagian yang cocok dengan pertanyaan ini belum ditemukan. Manual tersebut memuat:\n${product.sections.map((heading) => `- ${heading}`).join('\n')}`}`;
+    }
     const { results: hits = [] } = await this.tools.search_manual({ query: question });
     if (!hits.length || hits[0].score < MIN_EVIDENCE_SCORE) return null;
-    return `Bagian manual yang paling cocok:\n\n${hits.map((hit, i) => `${i + 1}. ${hit.text}\nSumber: ${hit.citation}`).join('\n\n')}\n\nUntuk pekerjaan pada peralatan bertekanan, ikuti manual pabrikan dan teknisi berkualifikasi.`;
+    return `Bagian manual yang paling cocok:\n\n${quote(hits)}\n\nUntuk pekerjaan pada peralatan bertekanan, ikuti manual pabrikan dan teknisi berkualifikasi.`;
   }
 
   private async chatPolicy(message: string, caseId?: string | null): Promise<any> {

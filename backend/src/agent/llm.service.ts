@@ -114,6 +114,7 @@ CARA KERJA
 - Hasil klasifikasi memuat diagnosis_confidence (keyakinan jenis gangguan; hanya ini yang dipakai untuk batas 50% dan 80%), severity_level_confidence (keyakinan tingkat keparahan, bukan keyakinan diagnosis), decision (keputusan backend yang wajib diikuti), dan manual (kutipan yang wajib menjadi dasar saran, lengkap dengan sitasinya).
 - Jangan menulis "saya akan" atau menawarkan membuat work order, menjadwalkan, atau mengeskalasi. Jalankan lewat tool sebelum menjawab bila decision mengizinkan; bila tidak, sebutkan siapa yang perlu memutuskan.
 - Pertanyaan teknis umum (cara kerja pompa hidrolik, arti sebuah sensor, gejala, perawatan, keselamatan, istilah teknis) wajib dicari dulu dengan search_manual, tanpa perlu ID unit. Bila hasilnya menjawab, jawab sesuai isi manual dan sebutkan sitasinya. Bila hasilnya tidak menjawab, katakan manual tidak memuatnya sebelum memberi penjelasan umum, dan jangan mengisi angka atau prosedur keselamatan dari ingatan. Bila pertanyaan menyangkut data atau tindakan nyata di sistem, wajib pakai tool. Jika pertanyaan di luar topik perawatan, jawab singkat dan arahkan kembali dengan sopan. Jika tidak tahu atau data tidak ada, katakan terus terang.
+- Bila hasil pencarian manual memuat product_reference, pengguna menyebut produk pabrikan tertentu. Utamakan bagian itu untuk menjawab, sebutkan nama produk dan sitasinya, dan jangan menerapkannya pada unit mana pun atau mengisi angka yang tidak tertulis di sana. Peringatan kecocokan ditambahkan otomatis oleh sistem.
 - Gunakan riwayat percakapan: pertanyaan lanjutan seperti "kenapa begitu?" atau "unit tadi" merujuk ke jawaban sebelumnya.
 
 CARA MENJAWAB
@@ -217,7 +218,7 @@ export class LlmService {
     const observedTools = new Set<string>();
     const actions: string[] = [];
     const attempted = new Set<string>();
-    let orderSaved = false, reminders = 0;
+    let orderSaved = false, reminders = 0, productNotice = '';
     if (!readOnly) delete state.investigation_outcome;
     for (let i = 0; i < MAX_STEPS; i++) {
       const res = await this.call(messages, deadline, readOnly);
@@ -306,6 +307,15 @@ export class LlmService {
         const action = savedAction(fc.name, toolRes);
         if (action && !actions.includes(action)) actions.push(action);
         let llmResult = toolRes;
+        // Hanya untuk tanya jawab tanpa unit; diagnosis tetap memakai manual yang sudah terbukti cocok.
+        if (fc.name === 'search_manual' && !state.pump_id && !toolRes?.error) {
+          const query = String(args.query ?? task);
+          const product = await this.tools.productManual(`${task} ${query}`, query, 24);
+          if (product) {
+            productNotice = product.notice;
+            llmResult = { ...toolRes, product_reference: product };
+          }
+        }
         if (fc.name === 'classify_fault' && toolRes?.label && !toolRes.error) {
           const query = FAULT_QUERY[toolRes.label];
           const manual = query ? await trace.tool('search_manual', { query, pump_id: state.pump_id, component_id: toolRes.components?.[toolRes.label]?.component_id ?? undefined }) : undefined;
@@ -334,7 +344,7 @@ export class LlmService {
         : observedTools.size ? 'evidence_collected' : 'insufficient_evidence';
       state.investigation_outcome = { schema_version: '1.0', status, source_tools: [...observedTools] };
     }
-    return { final, needs: needsApproval, escalated, actions };
+    return { final, needs: needsApproval, escalated, actions, productNotice };
   }
 
   async diagnose(pumpId: string, complaint = '') {
@@ -356,7 +366,7 @@ export class LlmService {
     const deadline = Date.now() + LLM_BUDGET_MS;
     if (!pumpId) {
       const result = await this.loop(task, this.cases.trace(''), { pump_id: null }, deadline, history, image, true);
-      return { reply: result.final, case: null };
+      return { reply: result.productNotice ? `${result.final}\n\n${result.productNotice}` : result.final, case: null };
     }
     let id: string;
     if (current) id = current.id;

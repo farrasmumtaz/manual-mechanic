@@ -49,6 +49,23 @@ it('keeps general chat out of cases and only exposes read-only tools', async () 
   expect(body.tools[0].function_declarations.map((tool: { name: string }) => tool.name)).not.toContain('create_work_order');
 }));
 
+it('offers a named product manual only outside unit cases and always appends the applicability notice', async () => fixture(async () => {
+  const fetch = jest.spyOn(global, 'fetch')
+    .mockResolvedValueOnce(response([call('search_manual', { query: 'masa simpan akumulator' })]))
+    .mockResolvedValueOnce(response([{ text: 'Maksimum lima tahun.' }]))
+    .mockResolvedValueOnce(response([call('search_manual', { query: 'masa simpan akumulator HAB' })]))
+    .mockResolvedValueOnce(response([{ text: 'Perlu verifikasi unit.' }]));
+  const sent = (index: number) => JSON.parse(String(fetch.mock.calls[index][1]?.body)).contents.at(-1).parts[0].functionResponse.response.result;
+  const general = await llm.chat('Berapa lama masa simpan HAB?');
+  expect(sent(1).product_reference.results[0].text).toContain('lima tahun');
+  // Seluruh manual ikut, termasuk bagian yang tidak memuat kata pencarian.
+  expect(sent(1).product_reference.results).toHaveLength(sent(1).product_reference.sections.length);
+  expect(general.reply).toContain('Belum tentu cocok dengan unit Anda');
+  const unit = await llm.chat('Pump-91 masa simpan HAB?');
+  expect(sent(3)).not.toHaveProperty('product_reference');
+  expect(unit.reply).not.toContain('Khusus ');
+}));
+
 it('keeps old general conversations stored but excludes them from the legacy case list', async () => fixture(async () => {
   await db.client.maintenanceCase.create({ data: { id: 'C-archive-fixture', mode: 'llm', status: 'selesai_llm', summary: 'Panduan umum', created_at: Date.now() } });
   expect((await cases.list(100)).some((item) => item.id === 'C-archive-fixture')).toBe(false);

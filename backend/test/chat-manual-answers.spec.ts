@@ -44,6 +44,34 @@ describe('chat tanpa LLM menjawab dari manual', () => {
     expect((await agent.chat(question)).reply).toContain('Saya bisa menganalisis unit');
   });
 
+  it.each([
+    ['Berapa lama masa simpan akumulator HAB?', 'lima tahun', 'HAB..-4X'],
+    ['HAB boleh disimpan berapa lama?', 'lima tahun', 'HAB..-4X'],
+    ['Berapa lama penyimpanan pompa PGH?', '24 bulan', 'PGH.-3X'],
+    ['Rentang suhu oli ABUKG berapa?', '25 hingga 80 derajat', 'ABUKG 4X'],
+    ['Interval pemeriksaan akumulator Rexroth?', 'satu minggu', 'HAB..-4X'],
+  ])('mengutip manual produk dengan label untuk: %s', async (question, fact, product) => {
+    const { reply, case: kase } = await agent.chat(question);
+    expect(reply).toContain(fact);
+    expect(reply).toMatch(/^Khusus .*Belum tentu cocok dengan unit Anda/);
+    expect(reply).toContain(product);
+    expect(kase).toBeNull();
+  });
+
+  it('menampilkan daftar isi, bukan kutipan asal, bila manual produk tidak memuat jawabannya', async () => {
+    const { reply } = await agent.chat('Berapa torsi baut HAB?');
+    expect(reply).toContain('belum ditemukan');
+    expect(reply).toContain('- Penyimpanan dan batas masa simpan');
+    expect(reply).not.toContain('Sumber: ');
+  });
+
+  it('tidak membawa manual produk ke pencarian diagnosis atau ke pertanyaan tanpa nama produk', async () => {
+    const tools = (agent as never as { tools: ToolsService }).tools;
+    const { results = [] } = await tools.search_manual({ query: 'masa simpan akumulator HAB' });
+    expect(results.every((hit) => hit.scope === 'general')).toBe(true);
+    expect(await tools.productManual('Berapa lama masa simpan akumulator? habis dipakai')).toBeNull();
+  });
+
   it('tetap menjawab dari manual bila mode LLM gagal', async () => {
     const llm = { enabled: true, chat: async () => { throw new Error('tidak mendukung tool calling'); } };
     const failing = new AgentService({} as never, (agent as never as { tools: never }).tools, {} as never, llm as never, {} as never, { map: {} } as never);

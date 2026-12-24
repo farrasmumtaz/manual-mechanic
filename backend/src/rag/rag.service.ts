@@ -573,6 +573,13 @@ export class RagService {
     };
   }
 
+  /** Seluruh bagian satu dokumen manual, urut dokumen dan tanpa skor. Baca-saja, bukan bukti kecocokan aset. */
+  async readManual(file: string): Promise<Hit[]> {
+    if (!this.snapshot.chunks.length) await this.build();
+    const ids = this.snapshot.chunks.filter((c) => c.kind === 'manual' && c.file === file).map((c) => c.id);
+    return this.formatHits(this.snapshot, new Set(ids), ids.map((id) => ({ id, score: 0 })));
+  }
+
   /** Benchmark-only breakdown of eligibility filtering, engine search, and citation construction. */
   async searchBreakdownForBenchmark(query: string, k = 3, kind?: 'manual' | 'history', component?: ManualComponent) {
     if (!this.snapshot.chunks.length) await this.build();
