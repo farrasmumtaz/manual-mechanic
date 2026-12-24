@@ -16,7 +16,7 @@ import { Route, type Journey } from './Route';
 import { Badge, Empty } from './ui';
 
 type Target = { pumpId: string; componentId: string };
-type Props = { ov: Overview; role: UiRole; actor: string; orderId?: string | null; onOrder: (id: string | null) => void; onHome: () => void; initialPumpId?: string | null; initialComponentId?: string | null; flash: (msg: string) => void };
+type Props = { ov: Overview | null; role: UiRole; actor: string; orderId?: string | null; onOrder: (id: string | null) => void; onHome: () => void; initialPumpId?: string | null; initialComponentId?: string | null; flash: (msg: string) => void };
 const URGENCY: Record<string, number> = { kritis: 0, waspada: 1 };
 
 export default function Procurement({ ov, role, actor, orderId, onOrder, onHome, initialPumpId, initialComponentId, flash }: Props) {
@@ -24,8 +24,9 @@ export default function Procurement({ ov, role, actor, orderId, onOrder, onHome,
   const [target, setTarget] = useState<Target | null>(initial);
   useEffect(() => { setTarget(initial); }, [initialPumpId, initialComponentId]);
   if (orderId) return <OrderDetail key={orderId} id={orderId} role={role} actor={actor} flash={flash} onBack={() => { setTarget(null); onOrder(null); }} onHome={onHome} />;
-  if (target) return <NewPurchase key={`${target.pumpId}:${target.componentId}`} ov={ov} role={role} target={target} flash={flash} onBack={() => setTarget(null)} onHome={onHome} onCreated={onOrder} />;
-  const worst = [...ov.pumps].sort((a, b) => (URGENCY[a.status.state] ?? 2) - (URGENCY[b.status.state] ?? 2))[0];
+  if (target && !ov) return <LoadingSkeleton />;
+  if (target && ov) return <NewPurchase key={`${target.pumpId}:${target.componentId}`} ov={ov} role={role} target={target} flash={flash} onBack={() => setTarget(null)} onHome={onHome} onCreated={onOrder} />;
+  const worst = [...(ov?.pumps ?? [])].sort((a, b) => (URGENCY[a.status.state] ?? 2) - (URGENCY[b.status.state] ?? 2))[0];
   return <Orders onOpen={onOrder} onNew={role === 'procurement' || !worst ? null : () => setTarget({ pumpId: worst.id, componentId: worst.status.label ? `${worst.id}:${worst.status.label}` : '' })} />;
 }
 
@@ -51,7 +52,7 @@ const LAST_CHECK: Record<string, string> = { confirmed_part: 'suku cadang perlu 
 
 function NewPurchase({ ov, role, target, flash, onBack, onHome, onCreated }: { ov: Overview; role: UiRole; target: Target; flash: (m: string) => void; onBack: () => void; onHome: () => void; onCreated: (id: string) => void }) {
   const boss = role === 'supervisor' || role === 'owner';
-  const { busy, error, run } = useAction();
+  const { busy, saving, error, run } = useAction();
   const [pumpId, setPumpId] = useState(target.pumpId);
   const [wanted, setWanted] = useState(target.componentId);
   const [verdict, setVerdict] = useState<Verdict | ''>('');
@@ -69,7 +70,7 @@ function NewPurchase({ ov, role, target, flash, onBack, onHome, onCreated }: { o
   const [cost, setCost] = useState({ rate: '', hours: '8', wait: '0', install: '2' });
   const [applied, setApplied] = useState(cost);
   const heading = useRef<HTMLHeadingElement>(null);
-  useUnsavedChanges(busy || !!findings);
+  useUnsavedChanges(saving || !!findings);
   const [createdId, setCreatedId] = useState('');
   // Opens the new order only after the busy guard above has been released.
   useEffect(() => { if (createdId && !busy) onCreated(createdId); }, [createdId, busy]);
@@ -110,13 +111,13 @@ function NewPurchase({ ov, role, target, flash, onBack, onHome, onCreated }: { o
   const reset = () => { setVerdict(''); setPartChoice(''); setQtyChoice(null); setRecheck(false); setBuyAnyway(false); setOfferChoice(''); setReserved(false); };
   const journey: Journey = { stations: STEPS, index: step, state: 'now', note: `langkah ${step + 1} dari 5`, complete: false };
 
-  const saveCheck = () => run(async () => {
+  const saveCheck = () => run(async (saved) => {
     if (!verdict) return;
     await api.createVerification({
       pump_id: pumpId, component_id: componentId, status: verdict, severity_override: severity || undefined, findings: findings.trim(),
       confirmed_spare_part_id: verdict === 'confirmed_part' ? partId : undefined, required_qty: qty, uncertainty_reason: verdict !== 'confirmed_part' ? doubt.trim() || undefined : undefined,
     });
-    setFindings(''); setRecheck(false); await checks.refetch(); flash('Hasil pemeriksaan tersimpan.');
+    setFindings(''); setRecheck(false); saved(); await checks.refetch(); flash('Hasil pemeriksaan tersimpan.');
   });
   const reserve = () => run(async () => {
     const job = jobs.some((w) => w.id === workOrder) ? workOrder : '';

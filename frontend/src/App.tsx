@@ -194,6 +194,8 @@ function Workspace({
 
   const critical = ov?.pumps.filter((p) => p.status.state === 'kritis').length ?? 0;
   const isMap = (tab === 'ringkasan' && !pumpId) || tab === 'tampilan3d';
+  // Only these pages are built from the overview; the others load their own data and must not wait for it.
+  const needsOverview = tab === 'ringkasan' || tab === 'tampilan3d' || tab === 'asisten';
   const [paletteOpen, setPaletteOpen] = useState(false);
   const [guideOpen, setGuideOpen] = useState(false);
   const [railOpen, setRailOpen] = useState(false);
@@ -326,7 +328,7 @@ function Workspace({
       )}
 
       <main id="main-content">
-      {tab !== 'profil' && tab !== 'tugas' && (!ov || !!overview.error) && <div className="page connection"><RequestState {...overview} retry={refresh} />{!user && !demoSession && <span className="sub">Mode lokal tanpa akun.</span>}</div>}
+      {tab !== 'profil' && tab !== 'tugas' && ((!ov && needsOverview) || !!overview.error) && <div className="page connection"><RequestState {...overview} retry={refresh} />{!user && !demoSession && <span className="sub">Mode lokal tanpa akun.</span>}</div>}
       <Suspense fallback={routeFallback}>
       {user && !demoSession && tab === 'profil' && <Profile logout={logout} loggingOut={loggingOut} />}
       {(!user || demoSession) && tab === 'profil' && <div className="page"><p className="notice warn" role="status">Halaman profil hanya tersedia saat login akun aktif.</p></div>}
@@ -341,11 +343,11 @@ function Workspace({
         : <div className="page"><p className="notice warn" role="status">Performance Lab hanya tersedia untuk owner atau supervisor di luar sesi demo.</p></div>)}
       {ov && tab === 'ringkasan' && pumpId && <Dashboard ov={ov} canManage={canSupervise(role)} demo={!!demoSession} selected={pumpId} onSelect={(id) => navigate('ringkasan', id, true)} onOpenCase={openCase} onBack={() => { setSelectedMachine(null); navigate('ringkasan'); }} flash={flash} refresh={refresh} />}
       {facility && (tab === 'ringkasan' ? <div className="control-room"><div className="cr-hero">{facility}<HeroReadouts ov={ov!} id={selectedMachine ?? worstUnit(ov!.pumps)?.id ?? null} /><MachineSwitcher pumps={ov!.pumps} id={selectedMachine ?? worstUnit(ov!.pumps)?.id ?? null} onSelect={setSelectedMachine} />{(selectedMachine ?? worstUnit(ov!.pumps)?.id) && <UnitInspector key={selectedMachine ?? 'top'} ov={ov!} id={(selectedMachine ?? worstUnit(ov!.pumps)!.id)} onOpenUnit={openUnit} onOpenCase={openCase} onClose={selectedMachine ? () => setSelectedMachine(null) : undefined} />}</div><ControlDeck ov={ov!} focusId={selectedMachine} onOpenCase={openCase} onOpenCases={() => go('kasus')} onSelect={setSelectedMachine} onOpenBoard={() => document.getElementById('board-title')?.scrollIntoView({ behavior: 'smooth', block: 'start' })} /><ControlSide ov={ov!} demo={!!demoSession} selected={selectedMachine} onSelect={setSelectedMachine} onOpenUnit={openUnit} onOpenCase={openCase} onOpenCases={() => go('kasus')} onOpenProcurement={(id) => id ? navigate('pengadaan', id) : go('pengadaan')} flash={flash} refresh={refresh} /></div> : facility)}
-      {ov && tab === 'kasus' && <Cases role={role} onHome={() => go('tugas')} onOpenProcurement={openProcurement} labels={ov.fault_labels} overview={ov} updated={overview.updated} onOpenUnit={(id) => navigate('ringkasan', id, true)} flash={flash} selected={caseId} onSelect={openCase} onClear={() => navigate('kasus')} onChanged={refresh} authenticated={!!user && !demoSession} />}
-      {ov && tab === 'wo' && <WorkOrders role={role} flash={flash} onChanged={refresh} onOpenCase={openCase} />}
-      {ov && tab === 'inventaris' && <Inventory role={role} />}
-      {ov && tab === 'pengadaan' && <Procurement ov={ov} role={uiRole} actor={me} orderId={poId} onOrder={(id) => navigate('pengadaan', id ?? undefined)} onHome={() => go('tugas')} initialPumpId={procTarget?.pumpId} initialComponentId={procTarget?.componentId} flash={flash} />}
-      {ov && chatMounted && <div hidden={tab !== 'asisten'}><Chat username={user?.username ?? 'demo'} useLlm={useLlm && ov.llm_available} onOpenCase={openCase} onChanged={refresh} /></div>}
+      {tab === 'kasus' && <Cases role={role} onHome={() => go('tugas')} onOpenProcurement={openProcurement} labels={ov?.fault_labels ?? {}} overview={ov} updated={overview.updated} onOpenUnit={(id) => navigate('ringkasan', id, true)} flash={flash} selected={caseId} onSelect={openCase} onClear={() => navigate('kasus')} onChanged={refresh} authenticated={!!user && !demoSession} />}
+      {tab === 'wo' && <WorkOrders role={role} flash={flash} onChanged={refresh} onOpenCase={openCase} />}
+      {tab === 'inventaris' && <Inventory role={role} />}
+      {tab === 'pengadaan' && <Procurement ov={ov} role={uiRole} actor={me} orderId={poId} onOrder={(id) => navigate('pengadaan', id ?? undefined)} onHome={() => go('tugas')} initialPumpId={procTarget?.pumpId} initialComponentId={procTarget?.componentId} flash={flash} />}
+      {ov && chatMounted && <div hidden={tab !== 'asisten'}><Chat username={user?.username ?? 'demo'} useLlm={useLlm && ov.llm_available} demo={!!demoSession} onOpenCase={openCase} onChanged={refresh} /></div>}
       </Suspense>
       </main>
       </div>

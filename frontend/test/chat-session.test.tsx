@@ -41,3 +41,15 @@ it('renders safe markdown from a restored answer and keeps the draft', () => {
   expect(view.container.querySelector('script')).toBeNull();
   expect(view.container.querySelector('a')?.getAttribute('href')).not.toMatch(/^javascript:/);
 });
+it('explains that the assistant is unavailable in demo mode instead of sending', () => {
+  Element.prototype.scrollIntoView = vi.fn();
+  const chat = vi.spyOn(api, 'chat').mockRejectedValue(new Error('Sesi demo hanya dapat mengubah data sandbox demo, bukan data operasional.'));
+  render(<Chat username="demo" useLlm={false} demo onOpenCase={vi.fn()} onChanged={vi.fn()} />);
+  const question = screen.getByRole('button', { name: 'Bagaimana kondisi semua mesin?' }) as HTMLButtonElement;
+  fireEvent.click(question);
+  expect(chat).not.toHaveBeenCalled();
+  expect(question.disabled).toBe(true);
+  expect((screen.getByRole('button', { name: /Isi contoh laporan: Pump-03/ }) as HTMLButtonElement).disabled).toBe(true);
+  expect((screen.getByLabelText('Pesan untuk asisten') as HTMLInputElement).disabled).toBe(true);
+  expect(screen.getByText('Asisten belum tersedia di mode demo. Masuk dengan akun untuk bertanya.')).toBeTruthy();
+});
