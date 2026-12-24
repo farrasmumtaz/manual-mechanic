@@ -17,6 +17,20 @@ import {
 const MAX_STEPS = 12;
 const LLM_BUDGET_MS = 45000;
 const TOOL_ALLOWANCE_MS = 12000;
+/** Provider cloud yang diam lebih lama dari ini diputus dan dicoba sekali lagi. Ollama lokal memang bisa lebih lambat. */
+const CLOUD_CALL_MS = 15000;
+/** Setelah kuota habis, LLM tidak dipanggil selama jeda ini agar chat langsung memakai mode biasa. */
+const QUOTA_PAUSE_MS = 60000;
+const QUOTA_MESSAGE = 'kuota AI sedang habis, coba lagi beberapa saat';
+const ANSWER_TTL_MS = 24 * 3600e3;
+const ANSWER_LIMIT = 200;
+const answerKey = (question: string) => question.toLowerCase().replace(/\s+/g, ' ').replace(/[\s?!.]+$/, '').trim();
+/** Pertanyaan lanjutan bergantung pada percakapan, jadi tidak boleh dijawab dari simpanan. */
+const isFollowUp = (question: string) => {
+  const text = question.toLowerCase().replace(/^\s*apa itu\b/, 'arti');
+  return (text.match(/[a-z0-9]+/g) ?? []).length < 2
+    || /\b(?:itu|ini|tadi|tersebut|begitu|begini|gitu|gini|lagi|terus|lalu|kalau|kalo|selain|dengan)\b|nya\b/.test(text);
+};
 const DEADLINE_MESSAGE = 'Agent mencapai batas waktu. Periksa jejak tindakan sebelum mencoba ulang.';
 const READ_ONLY_TOOLS = new Set([
   'get_sensor_data',
@@ -148,8 +162,12 @@ export class LlmService {
   private connection: LlmConnectionStatus = { state: 'unchecked', checkedAt: null, code: null, message: 'Key terisi; koneksi belum diuji.' };
   private probePending: Promise<LlmConnectionStatus> | null = null;
   status(): LlmConnectionStatus { return this.enabled ? { ...this.connection } : { state: 'unconfigured', checkedAt: null, code: null, message: 'Provider LLM belum dikonfigurasi. Mode policy tetap tersedia.' }; }
-  private connected() { this.connection = { state: 'ready', checkedAt: Date.now(), code: null, message: 'Permintaan LLM terakhir berhasil.' }; }
+  private quotaPausedUntil = 0;
+  /** Hanya jawaban umum yang seluruhnya bersumber dari manual; tidak pernah memuat data unit, stok, atau kasus. */
+  private readonly answers = new Map<string, { reply: string; at: number }>();
+  private connected() { this.quotaPausedUntil = 0; this.connection = { state: 'ready', checkedAt: Date.now(), code: null, message: 'Permintaan LLM terakhir berhasil.' }; }
   private failed(status?: number) {
+    if (status === 429) this.quotaPausedUntil = Date.now() + QUOTA_PAUSE_MS;
     const messages: Record<number, string> = { 400: 'Konfigurasi atau format permintaan LLM ditolak.', 401: 'Key LLM ditolak. Periksa key di backend.', 403: 'Akses LLM ditolak. Periksa izin proyek dan key.', 404: 'Model LLM tidak ditemukan atau tidak tersedia.', 429: 'Batas penggunaan LLM tercapai. Cek kuota atau billing proyek.', 500: 'Provider LLM mengalami gangguan sementara.', 503: 'Provider LLM sedang sibuk atau tidak tersedia sementara.' };
     this.connection = { state: 'error', checkedAt: Date.now(), code: status ? `HTTP_${status}` : 'NETWORK', message: status ? messages[status] ?? `LLM gagal merespons (HTTP ${status}).` : 'Koneksi LLM terputus atau melewati batas waktu.' };
   }
@@ -167,14 +185,16 @@ export class LlmService {
     return this.probePending;
   }
 
-  private async call(messages: ModelMessage[], deadline: number, readOnly = false): Promise<ModelResponse> {
+  private async call(messages: ModelMessage[], deadline: number, readOnly = false, retried = false): Promise<ModelResponse> {
+    const callLimit = CONFIG.LLM_PROVIDER === 'ollama' ? LLM_BUDGET_MS : CLOUD_CALL_MS;
+    if (Date.now() < this.quotaPausedUntil) throw new Error(QUOTA_MESSAGE);
     try {
       const res = await this.gateway.generate({
         systemInstruction: SYSTEM + (readOnly ? '\nMODE BACA SAJA: jawab pertanyaan terbaru menggunakan konteks kasus dan tool pembacaan. Jangan mengubah keputusan, rencana, atau membuat tindakan. Pertanyaan stok harus dijawab dengan stok dari tool, bukan mengulang diagnosis. Foto boleh dijelaskan sebagai bukti visual tanpa mengubah keputusan kasus.' : ''),
         messages,
         temperature: 0.4,
         maxOutputTokens: 4096,
-        timeoutMs: timeLeft(deadline),
+        timeoutMs: Math.min(timeLeft(deadline), callLimit),
         retries: 1,
         tools: TOOL_SPECS
           .filter(([name]) => !readOnly || READ_ONLY_TOOLS.has(name))
@@ -185,8 +205,10 @@ export class LlmService {
     } catch (e: unknown) {
       if (e instanceof ModelProviderError) {
         if (e.category === 'budget_exhausted') throw e;
+        if (e.category === 'timeout' && !retried && deadline - Date.now() > callLimit) return this.call(messages, deadline, readOnly, true);
         this.failed(e.status);
-        throw new Error(e.category === 'timeout' ? DEADLINE_MESSAGE : e.message);
+        // Isi respons provider tidak untuk pengguna; status() menyimpan penjelasan yang aman ditampilkan.
+        throw new Error(e.status === 429 ? QUOTA_MESSAGE : e.category === 'timeout' ? DEADLINE_MESSAGE : e.status ? this.connection.message.replace(/\.$/, '') : e.message);
       }
       this.failed();
       throw e;
@@ -218,7 +240,7 @@ export class LlmService {
     const observedTools = new Set<string>();
     const actions: string[] = [];
     const attempted = new Set<string>();
-    let orderSaved = false, reminders = 0, productNotice = '';
+    let orderSaved = false, reminders = 0, productNotice = '', manualFound = false;
     if (!readOnly) delete state.investigation_outcome;
     for (let i = 0; i < MAX_STEPS; i++) {
       const res = await this.call(messages, deadline, readOnly);
@@ -306,6 +328,7 @@ export class LlmService {
         if (fc.name === 'create_work_order' && toolRes?.id) orderSaved = true;
         const action = savedAction(fc.name, toolRes);
         if (action && !actions.includes(action)) actions.push(action);
+        if (fc.name === 'search_manual' && toolRes?.results?.length) manualFound = true;
         let llmResult = toolRes;
         // Hanya untuk tanya jawab tanpa unit; diagnosis tetap memakai manual yang sudah terbukti cocok.
         if (fc.name === 'search_manual' && !state.pump_id && !toolRes?.error) {
@@ -344,7 +367,7 @@ export class LlmService {
         : observedTools.size ? 'evidence_collected' : 'insufficient_evidence';
       state.investigation_outcome = { schema_version: '1.0', status, source_tools: [...observedTools] };
     }
-    return { final, needs: needsApproval, escalated, actions, productNotice };
+    return { final, needs: needsApproval, escalated, actions, productNotice, manualOnly: manualFound && attempted.size === 1 };
   }
 
   async diagnose(pumpId: string, complaint = '') {
@@ -365,8 +388,18 @@ export class LlmService {
   private async respond(task: string, pumpId: string | null, current: Awaited<ReturnType<CaseStore['get']>> = null, history: { from: string; text: string }[] = [], image?: ChatImageDto) {
     const deadline = Date.now() + LLM_BUDGET_MS;
     if (!pumpId) {
+      const key = answerKey(task);
+      const firstQuestion = !history.some((item) => item.from === 'user');
+      const saved = !image && (firstQuestion || !isFollowUp(task)) ? this.answers.get(key) : undefined;
+      if (saved && Date.now() - saved.at < ANSWER_TTL_MS) return { reply: saved.reply, case: null };
       const result = await this.loop(task, this.cases.trace(''), { pump_id: null }, deadline, history, image, true);
-      return { reply: result.productNotice ? `${result.final}\n\n${result.productNotice}` : result.final, case: null };
+      const reply = result.productNotice ? `${result.final}\n\n${result.productNotice}` : result.final;
+      if (!image && firstQuestion && !isFollowUp(task) && result.manualOnly) {
+        this.answers.delete(key);
+        if (this.answers.size >= ANSWER_LIMIT) this.answers.delete(this.answers.keys().next().value!);
+        this.answers.set(key, { reply, at: Date.now() });
+      }
+      return { reply, case: null };
     }
     let id: string;
     if (current) id = current.id;

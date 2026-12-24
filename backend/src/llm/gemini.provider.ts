@@ -168,7 +168,8 @@ export class GeminiProvider implements ModelProvider {
           const retryable = [429, 500, 502, 503, 504].includes(r.status);
           const category = r.status === 401 || r.status === 403 ? 'auth' : r.status === 429 ? 'rate_limit' : 'upstream_error';
           lastErr = new ModelProviderError('gemini', category, `Gemini HTTP ${r.status}: ${txt}`, r.status, retryable);
-          if (!retryable) throw lastErr;
+          // Kuota habis tidak pulih dalam hitungan detik; mencoba lagi hanya memakan kuota.
+          if (!retryable || r.status === 429) throw lastErr;
         } else {
           const data = (await r.json().catch(() => null)) as Record<string, unknown> | null;
           if (!data || typeof data !== 'object') {
@@ -205,7 +206,7 @@ export class GeminiProvider implements ModelProvider {
       } catch (err) {
         if (err instanceof ModelProviderError) {
           lastErr = err;
-          if (!err.retryable) throw err;
+          if (!err.retryable || err.status === 429) throw err;
         } else {
           const kind = isAbortOrTimeout(err);
           const msg = kind === 'timeout'

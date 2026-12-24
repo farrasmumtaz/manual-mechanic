@@ -66,6 +66,52 @@ it('offers a named product manual only outside unit cases and always appends the
   expect(unit.reply).not.toContain('Khusus ');
 }));
 
+it('reuses a manual-only answer without calling the LLM, but never for live data or follow-ups', async () => fixture(async () => {
+  const fetch = jest.spyOn(global, 'fetch')
+    .mockResolvedValueOnce(response([call('search_manual', { query: 'LOTO' })]))
+    .mockResolvedValueOnce(response([{ text: 'LOTO mengunci sumber energi.' }]));
+  const first = await llm.chat('Apa itu LOTO?');
+  const history = [{ from: 'user', text: 'Oli panas' }, { from: 'agent', text: 'Periksa pendingin.' }];
+  expect(await llm.chat('  apa itu  loto', history)).toEqual(first);
+  expect(fetch).toHaveBeenCalledTimes(2);
+
+  for (const [question, tool, args] of [['Seal kit masih ada berapa?', 'check_inventory', { part_name: 'seal' }], ['Kenapa begitu?', 'search_manual', { query: 'pompa hidrolik' }]] as const) {
+    for (let i = 0; i < 2; i++) {
+      fetch.mockClear().mockResolvedValueOnce(response([call(tool, args)])).mockResolvedValueOnce(response([{ text: `Jawaban ${i}` }]));
+      expect((await llm.chat(question)).reply).toBe(`Jawaban ${i}`);
+      expect(fetch).toHaveBeenCalledTimes(2);
+    }
+  }
+}));
+
+it('cuts a silent cloud call at 15 seconds and retries it once before falling back', async () => fixture(async () => {
+  const limits = jest.spyOn(AbortSignal, 'timeout');
+  const silent = Object.assign(new Error('The operation was aborted due to timeout'), { name: 'TimeoutError' });
+  const fetch = jest.spyOn(global, 'fetch').mockRejectedValueOnce(silent).mockResolvedValueOnce(response([{ text: 'Terjawab.' }]));
+  expect((await llm.chat('Jelaskan fungsi pompa')).reply).toBe('Terjawab.');
+  expect(limits.mock.calls.map(([ms]) => ms)).toEqual([15000, 15000]);
+  fetch.mockReset().mockRejectedValue(silent);
+  const fallback = await agent.chat('Siapa yang boleh melepas gembok LOTO?', null, true);
+  expect(fetch).toHaveBeenCalledTimes(2);
+  expect(fallback.reply).toContain('memasang gembok');
+}));
+
+it('pauses LLM calls after a quota error and answers from the manual with a readable reason', async () => fixture(async () => {
+  let clock = Date.now();
+  jest.spyOn(Date, 'now').mockImplementation(() => clock);
+  const fetch = jest.spyOn(global, 'fetch').mockImplementation(async () => new Response('{"error":{"message":"You exceeded your current quota"}}', { status: 429 }));
+  const first = await agent.chat('Siapa yang boleh melepas gembok LOTO?', null, true);
+  expect(first).toMatchObject({ reply: expect.stringContaining('memasang gembok'), llm_error: 'kuota AI sedang habis, coba lagi beberapa saat' });
+  expect(fetch).toHaveBeenCalledTimes(1);
+  expect(llm.status().code).toBe('HTTP_429');
+  const unit = await agent.chat('Pump-91 oli panas', null, true);
+  expect(unit).toMatchObject({ llm_error: first.llm_error, case: { pump_id: 'Pump-91' } });
+  expect(fetch).toHaveBeenCalledTimes(1);
+  clock += 61000;
+  fetch.mockImplementation(async () => response([{ text: 'Sudah pulih.' }]));
+  expect((await agent.chat('Siapa yang boleh melepas gembok LOTO?', null, true)).reply).toBe('Sudah pulih.');
+}));
+
 it('keeps old general conversations stored but excludes them from the legacy case list', async () => fixture(async () => {
   await db.client.maintenanceCase.create({ data: { id: 'C-archive-fixture', mode: 'llm', status: 'selesai_llm', summary: 'Panduan umum', created_at: Date.now() } });
   expect((await cases.list(100)).some((item) => item.id === 'C-archive-fixture')).toBe(false);
