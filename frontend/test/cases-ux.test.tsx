@@ -122,3 +122,38 @@ it('does not ask for an answer when the case holds no question', async () => {
   expect(screen.queryByText(/Jawab pertanyaan sistem/)).toBeNull();
   expect(screen.queryByText(/Berikan klarifikasi pengamatan lapangan/)).toBeNull();
 });
+
+it('names the technician from the reloaded case when the lookup right after approval fails', async () => {
+  const context = await api.caseContext('C-001');
+  vi.spyOn(api, 'approve').mockResolvedValue({ ...testCase, status: 'disetujui_dijalankan' });
+  render(<Cases role="supervisor" labels={{}} flash={vi.fn()} selected="C-001" onSelect={vi.fn()} onClear={vi.fn()} onChanged={vi.fn()} />);
+  const assign = await screen.findByRole('button', { name: 'Tugaskan teknisi' });
+  await waitFor(() => expect(assign.hasAttribute('disabled')).toBe(false));
+  vi.mocked(api.caseContext).mockRejectedValueOnce(new Error('Server belum merespons.')).mockResolvedValue({ ...context, orders: [{ id: 'WO-1', pump_id: 'Pump-01', case_id: 'C-001', title: 'Perbaikan pompa', description: '', priority: 'tinggi', status: 'terjadwal', technician: 'Fajar', technician_id: 'T-06', scheduled_at: null, part: '', created_at: 1700000000 }] });
+  fireEvent.click(assign);
+  expect(await screen.findByText(/^Fajar akan memeriksa Pump-01/)).toBeTruthy();
+  expect(screen.getByRole('heading', { name: 'Berhasil ditugaskan' })).toBeTruthy();
+});
+
+it('does not claim that no technician is available when the assignment cannot be loaded', async () => {
+  vi.spyOn(api, 'approve').mockResolvedValue({ ...testCase, status: 'disetujui_dijalankan' });
+  render(<Cases role="supervisor" labels={{}} flash={vi.fn()} selected="C-001" onSelect={vi.fn()} onClear={vi.fn()} onChanged={vi.fn()} />);
+  const assign = await screen.findByRole('button', { name: 'Tugaskan teknisi' });
+  await waitFor(() => expect(assign.hasAttribute('disabled')).toBe(false));
+  vi.mocked(api.caseContext).mockRejectedValue(new Error('Server belum merespons.'));
+  fireEvent.click(assign);
+  expect(await screen.findByRole('heading', { name: 'Perintah kerja dibuat' })).toBeTruthy();
+  expect(screen.queryByText(/Belum ada teknisi yang tersedia/)).toBeNull();
+  expect(screen.getByText(/Nama teknisinya belum bisa dimuat/)).toBeTruthy();
+});
+
+it('says that no technician is available when the new work order has none', async () => {
+  const context = await api.caseContext('C-001');
+  vi.spyOn(api, 'approve').mockResolvedValue({ ...testCase, status: 'disetujui_dijalankan' });
+  render(<Cases role="supervisor" labels={{}} flash={vi.fn()} selected="C-001" onSelect={vi.fn()} onClear={vi.fn()} onChanged={vi.fn()} />);
+  const assign = await screen.findByRole('button', { name: 'Tugaskan teknisi' });
+  await waitFor(() => expect(assign.hasAttribute('disabled')).toBe(false));
+  vi.mocked(api.caseContext).mockResolvedValue({ ...context, orders: [{ id: 'WO-1', pump_id: 'Pump-01', case_id: 'C-001', title: 'Perbaikan pompa', description: '', priority: 'tinggi', status: 'terbuka', technician: null, technician_id: null, scheduled_at: null, part: '', created_at: 1700000000 }] });
+  fireEvent.click(assign);
+  expect(await screen.findByText(/Belum ada teknisi yang tersedia/)).toBeTruthy();
+});
