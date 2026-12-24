@@ -28,14 +28,14 @@ const when = (iso: string) => new Date(iso).toLocaleString(locale(), { day: 'num
 
 export default function OrderDetail({ id, role, actor, flash, onBack, onHome }: { id: string; role: UiRole; actor: string; flash: (m: string) => void; onBack: () => void; onHome: () => void }) {
   const query = useQuery({ queryKey: ['purchase-order', id], queryFn: ({ signal }) => api.purchaseOrder(id, signal) }, queryClient);
-  const { busy, error, run } = useAction();
+  const { busy, saving, error, run } = useAction();
   const [rejecting, setRejecting] = useState(false);
   const [note, setNote] = useState('');
   const [editing, setEditing] = useState(false);
   const [qty, setQty] = useState('');
   const [got, setGot] = useState<string | null>(null);
   const [condition, setCondition] = useState('');
-  useUnsavedChanges(busy || !!note || !!condition);
+  useUnsavedChanges(saving || !!note || !!condition);
   const po = query.data;
   const back = <button type="button" className="btn crumb" onClick={onBack}>← Semua pembelian</button>;
   if (!po) return <div className="page procurement-page">{back}{query.error ? <p className="notice bad" role="alert">Pesanan tidak dapat dimuat: {errorMessage(query.error)} <button type="button" className="btn sm" onClick={() => void query.refetch()}>Coba lagi</button></p> : <LoadingSkeleton />}</div>;
@@ -48,7 +48,7 @@ export default function OrderDetail({ id, role, actor, flash, onBack, onHome }: 
   const received = poReceived(po);
   const editable = ['DRAFT', 'PENDING_APPROVAL'].includes(po.status) || (po.status === 'APPROVED' && buyer);
   const cancellable = ['DRAFT', 'PENDING_APPROVAL', 'APPROVED'].includes(po.status) && (boss || own);
-  const act = (fn: () => Promise<unknown>, message: string) => run(async () => { await fn(); await query.refetch(); flash(message); });
+  const act = (fn: () => Promise<unknown>, message: string) => run(async (saved) => { await fn(); saved(); await query.refetch(); flash(message); });
   const incoming = got ?? String(left || 1);
 
   let action;
@@ -103,7 +103,7 @@ export default function OrderDetail({ id, role, actor, flash, onBack, onHome }: 
         <div className="row wrap"><a className="btn" href={api.poPdfUrl(po.id)} target="_blank" rel="noreferrer">Unduh surat pesanan (PDF)</a>{editable && !editing && <button className="btn" disabled={busy} onClick={() => { setQty(String(line?.qty ?? 1)); setEditing(true); }}>Ubah jumlah</button>}</div>
         {editing && editable && <form className="row wrap edit-qty" onSubmit={(e) => {
           e.preventDefault();
-          void run(async () => { const r = await api.updatePurchaseOrderDraft(po.id, { qty: Number(qty) }); setEditing(false); await query.refetch(); flash(r.approval_invalidated ? 'Jumlah diubah. Pembelian perlu disetujui lagi.' : 'Jumlah diubah.'); });
+          void run(async (saved) => { const r = await api.updatePurchaseOrderDraft(po.id, { qty: Number(qty) }); setEditing(false); saved(); await query.refetch(); flash(r.approval_invalidated ? 'Jumlah diubah. Pembelian perlu disetujui lagi.' : 'Jumlah diubah.'); });
         }}>
           <label className="field">Jumlah baru<GroupedNumberInput className="input" min={1} max={50} value={qty} onValueChange={setQty} /></label>
           <button className="btn primary" disabled={busy || !(Number(qty) >= 1)}>Simpan</button><button type="button" className="btn" onClick={() => setEditing(false)}>Batal</button>
