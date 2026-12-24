@@ -5,7 +5,7 @@ Skrip ini mengikuti mode **Coba demo** pada aplikasi. Ada enam unit (`Pump-01` s
 1. **Stok gudang habis, harus membeli**: gangguan katup berisiko tinggi, menunggu supervisor, lalu pembelian suku cadang.
 2. **Stok gudang masih cukup**: gangguan pompa berisiko sedang, agent bertindak sendiri.
 
-Batas durasi panitia 3 sampai 5 menit. Tulisan **tebal** adalah nama tombol, menu, atau pilihan di layar.
+**Tech League 2026 membatasi video demo 90 detik sampai 3 menit, jadi skrip ini harus dipotong sebelum direkam untuk lomba tersebut.** Tulisan **tebal** adalah nama tombol, menu, atau pilihan di layar.
 
 ## Persiapan sebelum merekam
 
@@ -145,4 +145,4 @@ Batas durasi panitia 3 sampai 5 menit. Tulisan **tebal** adalah nama tombol, men
 | Salah klik atau urutan tertukar | Klik **Ulangi demo**. Contoh keadaannya tetap sama, peran kembali ke Teknisi, dan data sesi diulang dari awal. Tombol ini dibatasi 5 kali per 15 menit pada pengaturan bawaan |
 | Muncul pesan batas pemanggilan sesi | Klik **Ulangi demo**, atau keluar lalu mulai demo lagi |
 | Mesin berstatus "Belum bisa dinilai" | Layanan ML sedang tidak tersedia. Jangan merekam sampai Pump-03 kembali **Kritis** |
-| Video melewati 5 menit | Persingkat adegan 5 dan 6 lebih dulu. Pertahankan adegan 4, 7, dan 8 |
+| Video melewati batas durasi | Persingkat adegan 5 dan 6 lebih dulu. Pertahankan adegan 4, 7, dan 8 |
