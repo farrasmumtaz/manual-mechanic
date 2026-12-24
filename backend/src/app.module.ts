@@ -31,6 +31,7 @@ import { ProcurementCoreModule } from './procurement/procurement.module';
 import { ComponentsService } from './procurement/components.service';
 import { VerificationService } from './procurement/verification.service';
 import { ProcurementService } from './procurement/procurement.service';
+import { SupplierOffersService } from './procurement/supplier-offers.service';
 import { DemoController } from './procurement/demo.controller';
 import { ProcurementController } from './procurement/procurement.controller';
 
@@ -68,6 +69,7 @@ import { ProcurementController } from './procurement/procurement.controller';
     ComponentsService,
     VerificationService,
     ProcurementService,
+    SupplierOffersService,
   ],
 })
 export class AppModule {}

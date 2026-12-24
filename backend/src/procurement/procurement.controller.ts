@@ -8,6 +8,7 @@ import {
   CompareProcurementDto,
   ComponentIdentityDto,
   CreateComponentDto,
+  CreateSupplierOfferDto,
   CreateVerificationDto,
   DecidePurchaseOrderDto,
   DispatchPurchaseOrderDto,
@@ -19,6 +20,7 @@ import {
   UpdatePurchaseOrderDraftDto,
 } from './procurement.dto';
 import { ProcurementService } from './procurement.service';
+import { SupplierOffersService } from './supplier-offers.service';
 import { type ActorContext, VerificationService } from './verification.service';
 
 @Controller()
@@ -30,6 +32,7 @@ export class ProcurementController {
     private readonly verifications: VerificationService,
     private readonly procurement: ProcurementService,
     private readonly audit: AuditService,
+    private readonly supplierOffers: SupplierOffersService,
   ) {}
 
   private async actorFrom(req: Request): Promise<ActorContext> {
@@ -142,6 +145,21 @@ export class ProcurementController {
     @Query('component_id') componentId?: string,
   ) {
     return this.procurement.searchSupplierCatalog(sparePartId, Number(qty) || 1, includeExpired === 'true', componentId);
+  }
+
+  @Get('procurement/offers')
+  async listSupplierOffers(@Req() req: Request) {
+    return this.supplierOffers.list(await this.actorFrom(req));
+  }
+
+  @Post('procurement/offers')
+  async createSupplierOffer(@Req() req: Request, @Body() dto: CreateSupplierOfferDto) {
+    return this.supplierOffers.create(dto, await this.actorFrom(req));
+  }
+
+  @Post('procurement/offers/:id/withdraw')
+  async withdrawSupplierOffer(@Req() req: Request, @Param('id') id: string) {
+    return this.supplierOffers.withdraw(id, await this.actorFrom(req));
   }
 
   @Post('procurement/compare')

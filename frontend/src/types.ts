@@ -377,6 +377,30 @@ export interface AuditEvent {
   created_at: string;
 }
 
+export interface NewSupplierOffer {
+  spare_part_id: string;
+  supplier_name: string;
+  supplier_city: string;
+  supplier_contact?: string;
+  source: string;
+  unit_price_idr: number;
+  shipping_cost_idr: number;
+  tax_rate_bps: number;
+  available_qty: number;
+  lead_time_days: number;
+  warranty_months?: number;
+  valid_until: string;
+}
+
+export interface SupplierOfferEntry extends Omit<NewSupplierOffer, 'warranty_months' | 'supplier_contact'> {
+  id: string;
+  supplier_contact: string;
+  part_name: string;
+  part_number: string;
+  warranty_months: number | null;
+  expired: boolean;
+}
+
 export interface PurchaseOrder {
   id: string;
   po_number: string;

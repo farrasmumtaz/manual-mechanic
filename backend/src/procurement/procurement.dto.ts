@@ -1,5 +1,5 @@
 import { Type } from 'class-transformer';
-import { IsBoolean, IsIn, IsInt, IsNumber, IsOptional, IsString, IsUrl, Max, MaxLength, Min, MinLength } from 'class-validator';
+import { IsBoolean, IsIn, IsInt, IsNumber, IsOptional, IsString, IsUrl, Matches, Max, MaxLength, Min, MinLength } from 'class-validator';
 
 export class IdentityEvidenceDto {
   @IsOptional() @IsIn(['public_product', 'installed_unit'])
@@ -84,6 +84,45 @@ export class RecordCompatibilityDto {
 
   @IsOptional() @IsString() @MaxLength(1000)
   review_note?: string;
+}
+
+export class CreateSupplierOfferDto {
+  @IsString() @MinLength(1) @MaxLength(64)
+  spare_part_id!: string;
+
+  @IsString() @MinLength(2) @MaxLength(120)
+  supplier_name!: string;
+
+  @IsString() @MinLength(2) @MaxLength(80)
+  supplier_city!: string;
+
+  @IsOptional() @IsString() @MaxLength(160)
+  supplier_contact?: string;
+
+  /** Nomor surat atau asal penawaran, supaya harganya bisa ditelusuri. */
+  @IsString() @MinLength(3) @MaxLength(300)
+  source!: string;
+
+  @IsInt() @Min(1) @Max(100_000_000_000)
+  unit_price_idr!: number;
+
+  @IsInt() @Min(0) @Max(100_000_000_000)
+  shipping_cost_idr!: number;
+
+  @IsInt() @Min(0) @Max(10_000)
+  tax_rate_bps!: number;
+
+  @IsInt() @Min(1) @Max(1_000_000)
+  available_qty!: number;
+
+  @IsInt() @Min(0) @Max(365)
+  lead_time_days!: number;
+
+  @IsOptional() @IsInt() @Min(0) @Max(240)
+  warranty_months?: number;
+
+  @Matches(/^\d{4}-\d{2}-\d{2}$/)
+  valid_until!: string;
 }
 
 export class CreateVerificationDto {
