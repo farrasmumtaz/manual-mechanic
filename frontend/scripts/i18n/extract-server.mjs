@@ -1,0 +1,134 @@
+import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
+import ts from 'typescript';
+
+/**
+ * Sentences the server writes into the system's step notes and the email previews.
+ * Values become {0}, {1}… and every choice inside a sentence gives its own variant.
+ */
+const FILES = ['agent/agent.service.ts', 'agent/case.store.ts', 'agent/llm.service.ts', 'agent/evidence.analyzer.ts', 'tools/tools.service.ts', 'ml/ml.service.ts', 'procurement/demo-session.service.ts', 'domain.ts'];
+/** Lookup tables whose values end up inside a sentence. */
+const TABLES = new Set(['FAULT_LABEL', 'FAULT_PART', 'QUESTION']);
+/** Functions whose return value is shown as a sentence. */
+const WRITERS = new Set(['short', 'staleReading', 'summaryAfter']);
+/** Object fields shown as a sentence, by the file that writes them. */
+const FIELDS = { 'agent/agent.service.ts': ['message', 'error', 'summary', 'citation'], 'agent/case.store.ts': ['message'], 'agent/evidence.analyzer.ts': ['message', 'source', 'summary'], 'procurement/demo-session.service.ts': ['summary'] };
+/** Written by a person, a language model or a manual, so there is no fixed sentence to translate. */
+const FREE_TEXT = new Set(['text', 'note', 'final', 'res.text', 'c.root_cause', 'elsewhere.text']);
+
+/** Codes such as 'auto' are not sentences. */
+const isText = (value) => !/^[a-z_]+$/.test(value) && /^\S/.test(value) && /\p{L}{3}/u.test(value.replace(/\{\d*\}/g, ''));
+
+export function extractServer(root) {
+  const found = new Map(), unknown = new Set();
+  for (const name of FILES) {
+    const file = ts.createSourceFile(name, readFileSync(join(root, name), 'utf8'), ts.ScriptTarget.Latest, true);
+    const keep = (values) => values.filter(isText).forEach((value) => found.set(number(value), name));
+    const number = (value) => { let n = 0; return value.replace(/\{\}/g, () => `{${n++}}`); };
+
+    /** The value a name had at this point: the nearest declaration above it, or a later assignment such as error = '…'. */
+    const declared = (id) => {
+      for (let scope = id.parent; scope; scope = scope.parent) {
+        if (!ts.isBlock(scope) && !ts.isSourceFile(scope) && !ts.isCaseClause(scope)) continue;
+        for (const statement of scope.statements) {
+          if (!ts.isVariableStatement(statement) || statement.pos > id.pos) continue;
+          const hit = statement.declarationList.declarations.find((d) => ts.isIdentifier(d.name) && d.name.text === id.text);
+          if (!hit) continue;
+          const later = [];
+          const look = (node) => {
+            if (ts.isBinaryExpression(node) && ts.isIdentifier(node.left) && node.left.text === id.text && node.pos < id.pos) {
+              if (node.operatorToken.kind === ts.SyntaxKind.EqualsToken) later.push({ set: node.right });
+              if (node.operatorToken.kind === ts.SyntaxKind.PlusEqualsToken) later.push({ add: node.right });
+            }
+            ts.forEachChild(node, look);
+          };
+          look(scope);
+          return { first: hit.initializer, later };
+        }
+      }
+      return null;
+    };
+
+    /** Every form a text expression can take, with {} for a value. Null when it is not a sentence. */
+    const forms = (node, depth = 0) => {
+      if (!node || depth > 6) return null;
+      if (ts.isParenthesizedExpression(node) || ts.isAsExpression(node) || ts.isNonNullExpression(node)) return forms(node.expression, depth);
+      if (ts.isStringLiteralLike(node)) return [node.text];
+      if (ts.isConditionalExpression(node)) return either(node.whenTrue, node.whenFalse, depth);
+      if (ts.isBinaryExpression(node)) {
+        const kind = node.operatorToken.kind;
+        if (kind === ts.SyntaxKind.BarBarToken || kind === ts.SyntaxKind.QuestionQuestionToken) return either(node.left, node.right, depth);
+        if (kind === ts.SyntaxKind.PlusToken) { const a = forms(node.left, depth), b = forms(node.right, depth); return a || b ? (a ?? ['{}']).flatMap((x) => (b ?? ['{}']).map((y) => x + y)) : null; }
+        return null;
+      }
+      if (ts.isTemplateExpression(node)) {
+        let out = [node.head.text];
+        for (const span of node.templateSpans) {
+          let inner = forms(span.expression, depth + 1);
+          if (inner && ts.isIdentifier(span.expression) && inner.length > 1) { keep(inner); inner = null; }
+          if (!inner) inside(span.expression);
+          out = out.flatMap((start) => (inner ?? ['{}']).map((part) => start + part + span.literal.text));
+        }
+        return out;
+      }
+      if (ts.isIdentifier(node)) {
+        const known = declared(node);
+        if (!known) return null;
+        let out = known.first ? forms(known.first, depth + 1) : null;
+        for (const { set, add } of known.later) {
+          const more = forms(set ?? add, depth + 1);
+          if (more) out = set ? [...(out ?? []), ...more] : [...(out ?? []), ...(out ?? []).flatMap((a) => more.map((b) => a + b))];
+        }
+        if (out) return [...new Set(out)];
+      }
+      inside(node);
+      return null;
+    };
+    const either = (a, b, depth) => {
+      const left = forms(a, depth), right = forms(b, depth);
+      return left || right ? [...new Set([...(left ?? ['{}']), ...(right ?? ['{}'])])] : null;
+    };
+    /** Sentences built inside a value, such as names.map((k) => `…`).join(). */
+    const inside = (node) => {
+      const look = (child) => {
+        if (ts.isArrowFunction(child) && !ts.isBlock(child.body)) { const values = forms(child.body, 3); if (values) keep(values); return; }
+        ts.forEachChild(child, look);
+      };
+      look(node);
+    };
+    const take = (node) => {
+      if (!node) return;
+      const values = forms(node);
+      if (values) keep(values);
+      else if (!FREE_TEXT.has(node.getText())) unknown.add(`${name}: ${node.getText().slice(0, 80)}`);
+    };
+
+    const visit = (node) => {
+      if (ts.isCallExpression(node)) {
+        const call = node.expression.getText();
+        if (/(^|\.)trace\.add$|^this\.add$/.test(call)) { take(node.arguments[1]); if (node.arguments[2] && !/^short\(/.test(node.arguments[2].getText())) take(node.arguments[2]); }
+        if (call === 'askApproval') take(node.arguments[2]);
+        if (/^(notes|flags|acts)\.push$/.test(call)) take(node.arguments[0]);
+      }
+      // A failed AI run is written down with its reason.
+      if (ts.isNewExpression(node) && name === 'agent/llm.service.ts' && node.expression.getText() === 'Error') { const values = node.arguments?.[0] && forms(node.arguments[0]); if (values) keep(values); }
+      if (ts.isPropertyAssignment(node)) {
+        const key = node.name.getText();
+        const plain = ts.isStringLiteralLike(node.initializer) || ts.isTemplateExpression(node.initializer);
+        if ((FIELDS[name] ?? ['error']).includes(key) && (plain || key === 'message' || key === 'citation' || (key === 'summary' && ts.isConditionalExpression(node.initializer)))) take(node.initializer);
+      }
+      if (ts.isReturnStatement(node) && node.expression) {
+        let owner = node.parent;
+        while (owner && !ts.isFunctionDeclaration(owner) && !ts.isMethodDeclaration(owner)) owner = owner.parent;
+        const writer = owner?.name?.getText();
+        if (WRITERS.has(writer)) { const values = forms(node.expression); if (values) keep(values); }
+        // decide() answers [status, summary, saved].
+        if (writer === 'decide' && ts.isArrayLiteralExpression(node.expression)) take(node.expression.elements[1]);
+      }
+      if (ts.isVariableDeclaration(node) && TABLES.has(node.name.getText()) && node.initializer && ts.isObjectLiteralExpression(node.initializer)) node.initializer.properties.forEach((p) => take(p.initializer));
+      ts.forEachChild(node, visit);
+    };
+    visit(file);
+  }
+  return { found, unknown };
+}
