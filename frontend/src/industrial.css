@@ -366,8 +366,9 @@ ol.route { list-style: none; margin: 0; padding-left: 0; padding-right: 0; }
 .cr-hero .facility-panel > details.component-list-fallback { grid-row: auto; }
 .cr-hero .facility-unit-list, .cr-hero .component-detail, .cr-hero .sensor-detail { margin-top: 12px; border-radius: var(--radius-lg); }
 
-/* On wide screens the legend shares the first row, so the map starts higher. */
-@media (min-width: 1561px) { .cr-hero .facility-meta { grid-row: 1; align-self: center; justify-self: center; padding: 0 0 6px; } }
+/* The legend shares the first row only where it cannot reach the data status beside it.
+   The longest texts (French, offline) need 2205px; Indonesian needs 2003px. */
+@media (min-width: 2240px) { .cr-hero .facility-meta { grid-row: 1; align-self: center; justify-self: center; padding: 0 0 6px; } }
 @media (min-width: 1281px) {
   /* Exploded view: keep the unit card, the readings and the map buttons beside the scene, not on its labels. */
   .cr-hero .facility-visual.is-exploded { height: clamp(560px, calc(100vh - var(--topbar-h) - 122px), 940px); margin: 0 150px 0 376px; overflow: visible; }
