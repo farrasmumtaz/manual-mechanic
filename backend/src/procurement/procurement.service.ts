@@ -9,7 +9,7 @@ import {
 import { randomUUID } from 'node:crypto';
 import { CONFIG } from '../config';
 import { DbService } from '../db/db.service';
-import { offerValidUntil, shelfStock } from '../demo-scope';
+import { demoSessionId, offerValidUntil, shelfStock } from '../demo-scope';
 import { RagService } from '../rag/rag.service';
 import { AuditService, type AuditInput } from './audit.service';
 import { eligibleCompatibility } from './component-compatibility';
@@ -313,7 +313,9 @@ export class ProcurementService {
     const component = componentId ? await this.db.client.assetComponent.findUnique({
       where: { id: componentId }, include: { pump: true },
     }) : null;
-    const compatibility = part.part_number?.trim() && (component || !componentId)
+    // Siapa pun bisa membuka sesi demo, jadi harga dari supplier asli tidak boleh terlihat di sana.
+    const realInDemo = !!demoSessionId() && component?.pump.is_demo === false;
+    const compatibility = part.part_number?.trim() && !realInDemo && (component || !componentId)
       ? await this.db.client.componentPartCompatibility.findFirst({
         where: {
           ...(component ? eligibleCompatibility(component) : {
@@ -734,6 +736,7 @@ export class ProcurementService {
         throw new ConflictException(`Hanya PO berstatus DRAFT yang dapat diajukan approval (status saat ini: ${po.status}).`);
       }
       await this.assertOrderCompatibility(po);
+      await this.assertOffersNotWithdrawn(po);
       for (const line of po.lines) {
         if (line.offer_valid_until.getTime() <= Date.now()) {
           throw new BadRequestException(`Penawaran pada baris ${line.part_number} sudah kedaluwarsa. Perbarui draf terlebih dahulu.`);
@@ -797,10 +800,17 @@ export class ProcurementService {
           deny({ action: 'po_approved_denied', entityType: 'purchase_order', entityId: po.id, version: po.version, reason: `PO tidak dapat disetujui oleh ${who}.` });
           throw new ForbiddenException(`PO tidak dapat disetujui oleh ${who}. Minta supervisor lain untuk meninjau.`);
         }
+        // Harga penawaran asli diketik manual, jadi pengetiknya tidak boleh sekaligus menyetujui pembeliannya.
+        const offers = await this.db.client.supplierOffer.findMany({ where: { id: { in: po.lines.map((l) => l.offer_id) } }, select: { spec_match: true } });
+        if (offers.some((o) => (o.spec_match as { entered_by?: unknown } | null)?.entered_by === actor.username)) {
+          deny({ action: 'po_approved_denied', entityType: 'purchase_order', entityId: po.id, version: po.version, reason: 'PO tidak dapat disetujui oleh orang yang mencatat harganya.' });
+          throw new ForbiddenException('PO tidak dapat disetujui oleh orang yang mencatat harganya. Minta supervisor lain untuk meninjau.');
+        }
         if (!po.verification || po.verification.status !== 'confirmed_part') {
           throw new BadRequestException('Verifikasi teknis sparepart tidak valid.');
         }
         await this.assertOrderCompatibility(po);
+        await this.assertOffersNotWithdrawn(po);
         await this.assertVerificationCurrent(po.verification);
         for (const line of po.lines) {
           if (line.offer_valid_until.getTime() <= Date.now()) {
@@ -944,6 +954,7 @@ export class ProcurementService {
         throw new ConflictException('Draf PO telah berubah setelah disetujui. Diperlukan approval ulang.');
       }
       await this.assertOrderCompatibility(po);
+      await this.assertOffersNotWithdrawn(po);
 
       for (const line of po.lines) {
         if (line.offer_valid_until.getTime() <= Date.now()) {
@@ -1380,6 +1391,13 @@ export class ProcurementService {
       && part.part_number === line.part_number && part.sparePart.part_number === line.part_number))) {
       throw new BadRequestException('Kompatibilitas salah satu part PO belum disetujui untuk instance ini.');
     }
+  }
+
+  /** Baris PO menyimpan masa berlaku saat dibuat, jadi penawaran yang ditarik sesudahnya harus dicek ke sumbernya. */
+  private async assertOffersNotWithdrawn(po: { lines: { offer_id: string; part_number: string }[] }) {
+    const offers = await this.db.client.supplierOffer.findMany({ where: { id: { in: po.lines.map((l) => l.offer_id) } } });
+    const ended = offers.find((offer) => offerValidUntil(offer).getTime() <= Date.now());
+    if (ended) throw new BadRequestException(`Penawaran untuk ${ended.part_number} sudah ditarik atau kedaluwarsa. Batalkan PO ini, lalu ajukan ulang dengan penawaran lain.`);
   }
 
   private readonly poInclude = {

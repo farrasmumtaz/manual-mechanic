@@ -44,6 +44,11 @@ describe('Penawaran supplier asli', () => {
   afterAll(async () => {
     // Database dipakai bersama berkas tes lain.
     if (db) {
+      const orders = { purchaseOrder: { pump_id: 'Asli-01' } };
+      await db.client.poApproval.deleteMany({ where: orders });
+      await db.client.purchaseOrderLine.deleteMany({ where: orders });
+      await db.client.purchaseOrder.deleteMany({ where: { pump_id: 'Asli-01' } });
+      await db.client.technicalVerification.deleteMany({ where: { pump_id: 'Asli-01' } });
       await db.client.supplierOffer.deleteMany({ where: { is_demo: false } });
       await db.client.supplier.deleteMany({ where: { is_demo: false } });
       await db.client.componentPartCompatibility.deleteMany({ where: { id: 'compat-asli' } });
@@ -95,5 +100,58 @@ describe('Penawaran supplier asli', () => {
     await demo.post('/api/demo/sessions/role').set('x-mm-client', 'web').send({ role: 'supervisor' }).expect(201);
     await demo.get('/api/procurement/offers').expect(403);
     await demo.post('/api/procurement/offers').set('x-mm-client', 'web').send(offer()).expect(403);
+  });
+
+  it('hides real offers from a demo session that names a real machine', async () => {
+    await as('procurement').post('offers', offer()).expect(201);
+    const demo = request.agent(app.getHttpServer());
+    await demo.post('/api/demo/sessions').set('x-mm-client', 'web').send({ scenario: 'normal_procurement' }).expect(201);
+    const catalog = async (component: string) => (await demo.get(`/api/procurement/catalog?spare_part_id=SP-002&component_id=${component}`).expect(200)).body.offers;
+    const compare = async (component: string) => (await demo.post('/api/procurement/compare').set('x-mm-client', 'web')
+      .send({ spare_part_id: 'SP-002', component_id: component, required_qty: 1 }).expect(201)).body.options;
+    expect(await catalog('Asli-01:valve')).toEqual([]);
+    expect(await compare('Asli-01:valve')).toEqual([]);
+    expect((await catalog('Pump-03:valve')).length).toBeGreaterThan(0);
+    expect((await compare('Pump-03:valve')).length).toBeGreaterThan(0);
+  });
+
+  describe('purchase orders', () => {
+    /** The purchasing team drafts an order from an offer that `enteredBy` typed in, and submits it. */
+    const submitted = async (enteredBy: string) => {
+      const offerId: string = (await as(enteredBy).post('offers', offer()).expect(201)).body.id;
+      const verification = (await request(app.getHttpServer()).post('/api/verifications').set('x-mm-client', 'web').set('x-role', 'teknisi').send({
+        pump_id: 'Asli-01', component_id: 'Asli-01:valve', status: 'confirmed_part', findings: 'Kumparan putus', confirmed_spare_part_id: 'SP-002', required_qty: 1,
+      }).expect(201)).body;
+      const orderId: string = (await as('procurement').post('purchase-orders', {
+        pump_id: 'Asli-01', component_id: 'Asli-01:valve', verification_id: verification.id, offer_id: offerId, qty: 1, recommendation_reason: 'Termurah',
+      }).expect(201)).body.id;
+      await as('procurement').post(`purchase-orders/${orderId}/submit`).expect(201);
+      return { offerId, orderId };
+    };
+
+    it('cannot be approved by the person who typed in the price', async () => {
+      const { orderId } = await submitted('supervisor');
+      await as('supervisor').post(`purchase-orders/${orderId}/approve`).expect(403);
+      expect(await db.client.auditEvent.count({ where: { entity_id: orderId, action: 'po_approved_denied', outcome: 'denied' } })).toBe(1);
+      await as('owner').post(`purchase-orders/${orderId}/approve`).expect(201);
+    });
+
+    it('cannot be approved or sent once the offer is withdrawn, until another offer is chosen', async () => {
+      const waiting = await submitted('procurement');
+      await as('procurement').post(`offers/${waiting.offerId}/withdraw`).expect(201);
+      await as('supervisor').post(`purchase-orders/${waiting.orderId}/approve`).expect(400);
+
+      const approved = await submitted('procurement');
+      await as('supervisor').post(`purchase-orders/${approved.orderId}/approve`).expect(201);
+      await as('procurement').post(`offers/${approved.offerId}/withdraw`).expect(201);
+      await as('procurement').post(`purchase-orders/${approved.orderId}/dispatch`).expect(400);
+
+      const replacement = (await as('procurement').post('offers', offer({ unit_price_idr: 1_600_000 })).expect(201)).body.id;
+      await as('procurement').post(`purchase-orders/${approved.orderId}/update`, { offer_id: replacement }).expect(201);
+      await as('procurement').post(`purchase-orders/${approved.orderId}/dispatch`).expect(403);
+      await as('procurement').post(`purchase-orders/${approved.orderId}/submit`).expect(201);
+      await as('supervisor').post(`purchase-orders/${approved.orderId}/approve`).expect(201);
+      await as('procurement').post(`purchase-orders/${approved.orderId}/dispatch`).expect(201);
+    });
   });
 });

@@ -2075,7 +2075,6 @@
  "Berlaku": "Valable",
  "Tarik penawaran {0}": "Retirer l'offre de {0}",
  "Simpan penawaran": "Enregistrer l'offre",
- "Penawaran tidak bisa dipilih lagi untuk pembelian baru. Pembelian yang sudah dibuat tidak berubah.": "L'offre ne pourra plus être choisie pour de nouveaux achats. Les achats déjà créés ne changent pas.",
  "Pesan uji terkirim. Periksa Telegram Anda.": "Message de test envoyé. Vérifiez votre Telegram.",
  "Telegram belum diatur di server. Isi token dan ID chat, lalu deploy ulang.": "Telegram n'est pas configuré sur le serveur. Saisissez le jeton et l'ID du chat, puis redéployez.",
  "Token bot Telegram salah. Salin ulang dari BotFather.": "Le jeton du bot Telegram est incorrect. Copiez-le à nouveau depuis BotFather.",
@@ -2083,5 +2082,6 @@
  "Bot tidak boleh mengirim ke chat ini. Buka bot, lalu kirim /start.": "Le bot ne peut pas écrire dans ce chat. Ouvrez le bot, puis envoyez /start.",
  "Telegram tidak merespons. Coba lagi sebentar lagi.": "Telegram ne répond pas. Réessayez dans un instant.",
  "Mengirim pesan uji…": "Envoi du message de test…",
- "Uji Telegram": "Tester Telegram"
+ "Uji Telegram": "Tester Telegram",
+ "Penawaran tidak bisa dipilih lagi. Pembelian yang belum dikirim ke supplier harus memakai penawaran lain.": "L'offre ne pourra plus être choisie. Les achats pas encore envoyés au fournisseur doivent utiliser une autre offre."
 }
