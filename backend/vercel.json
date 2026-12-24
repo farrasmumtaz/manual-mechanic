@@ -3,6 +3,7 @@
   "framework": null,
   "buildCommand": "npm run build:vercel",
   "outputDirectory": "public",
+  "regions": ["sin1"],
   "functions": {
     "api/index.mjs": {
       "includeFiles": "{assets/**,knowledge/**,certs/**,package.json,dist-vercel/**}",
