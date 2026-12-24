@@ -14,7 +14,7 @@ import { translate } from '../i18n/translate';
 const EXAMPLES = ['Pump-03 oli cepat panas dan tekanan sulit naik', 'Pump-02 gerakan mesin tersendat'];
 const QUESTIONS = ['Bagaimana kondisi semua mesin?', 'Berapa stok seal kit pompa?'];
 
-export default function Chat({ username, useLlm, demo = false, onOpenCase, onChanged }: { username: string; useLlm: boolean; demo?: boolean; onOpenCase: (id: string) => void; onChanged: () => void }) {
+export default function Chat({ username, useLlm, onOpenCase, onChanged }: { username: string; useLlm: boolean; onOpenCase: (id: string) => void; onChanged: () => void }) {
   const [saved] = useState(() => readChat(username));
   const [msgs, setMsgs] = useState<ChatMsg[]>(saved.messages.length ? saved.messages : [
     { from: 'agent', text: 'Laporkan keluhan dari lapangan, misalnya "Pump-03 oli cepat panas". Saya akan memeriksa sensornya dan mencari panduan di buku manual. Masalah yang berisiko tinggi tetap menunggu keputusan supervisor.' },
@@ -113,18 +113,18 @@ export default function Chat({ username, useLlm, demo = false, onOpenCase, onCha
           {busy && <div className="msg agent sub">Asisten sedang mencari jawaban…</div>}
           <div ref={end} />
         </div>
-        <div className="chips">{QUESTIONS.map((s) => <button key={s} type="button" className="chip" disabled={demo || busy || readingImage || !!attachment} onClick={() => send(s)}>{s}</button>)}
-          {EXAMPLES.map((s) => <button key={s} type="button" className="chip" disabled={demo || busy || readingImage} aria-label={`Isi contoh laporan: ${s}`} onClick={() => { setText(s); input.current?.focus(); }}>Contoh laporan: {s}</button>)}</div>
+        <div className="chips">{QUESTIONS.map((s) => <button key={s} type="button" className="chip" disabled={busy || readingImage || !!attachment} onClick={() => send(s)}>{s}</button>)}
+          {EXAMPLES.map((s) => <button key={s} type="button" className="chip" disabled={busy || readingImage} aria-label={`Isi contoh laporan: ${s}`} onClick={() => { setText(s); input.current?.focus(); }}>Contoh laporan: {s}</button>)}</div>
         <div className="chat-attachment-area">
           {attachment && <div className="chat-attachment"><img src={`data:${attachment.image.mimeType};base64,${attachment.image.data}`} alt="Pratinjau lampiran" /><span>{attachment.name}</span><button type="button" className="btn sm" disabled={busy} onClick={() => { setAttachment(null); setImageError(''); }}>Hapus gambar</button></div>}
           {imageError && <p className="notice bad" role="alert">{imageError}</p>}
-          {demo ? <p className="notice" role="status">Asisten belum tersedia di mode demo. Masuk dengan akun untuk bertanya.</p> : (readingImage || !useLlm) && <p className="sub" id="chat-image-help">{readingImage ? 'Membaca gambar…' : 'Nyalakan Jawaban AI lengkap di pengaturan untuk mengirim gambar.'}</p>}
+          {(readingImage || !useLlm) && <p className="sub" id="chat-image-help">{readingImage ? 'Membaca gambar…' : 'Nyalakan Jawaban AI lengkap di pengaturan untuk mengirim gambar.'}</p>}
         </div>
         <form className="composer" onSubmit={(e) => { e.preventDefault(); void send(text); }}>
-          <input ref={fileInput} type="file" accept="image/jpeg,image/png,image/webp" aria-label="Unggah gambar" aria-describedby={!demo && (readingImage || !useLlm) ? 'chat-image-help' : undefined} hidden disabled={demo || busy || readingImage || !useLlm} onChange={chooseImage} />
-          <button type="button" className="btn" disabled={demo || busy || readingImage || !useLlm} onClick={() => fileInput.current?.click()}>Tambah gambar</button>
-          <input ref={input} className="input" aria-label="Pesan untuk asisten" maxLength={8000} disabled={demo || busy} placeholder="Tulis keluhan atau pertanyaan lanjutan…" value={text} onChange={(e) => setText(e.target.value)} />
-          <button className="btn primary" disabled={demo || busy || readingImage || (!text.trim() && !attachment) || (!!attachment && !useLlm)}>Kirim</button>
+          <input ref={fileInput} type="file" accept="image/jpeg,image/png,image/webp" aria-label="Unggah gambar" aria-describedby={readingImage || !useLlm ? 'chat-image-help' : undefined} hidden disabled={busy || readingImage || !useLlm} onChange={chooseImage} />
+          <button type="button" className="btn" disabled={busy || readingImage || !useLlm} onClick={() => fileInput.current?.click()}>Tambah gambar</button>
+          <input ref={input} className="input" aria-label="Pesan untuk asisten" maxLength={8000} disabled={busy} placeholder="Tulis keluhan atau pertanyaan lanjutan…" value={text} onChange={(e) => setText(e.target.value)} />
+          <button className="btn primary" disabled={busy || readingImage || (!text.trim() && !attachment) || (!!attachment && !useLlm)}>Kirim</button>
         </form>
       </div>
       {confirmClear && <ConfirmDialog title="Mulai percakapan baru?" description="Riwayat percakapan sesi ini dihapus. Masalah dan perintah kerja tetap tersimpan." confirmLabel="Hapus percakapan" onCancel={() => setConfirmClear(false)} onConfirm={() => { setMsgs([]); setText(''); setAttachment(null); setImageError(''); setOpenCase(null); setConfirmClear(false); }} />}
