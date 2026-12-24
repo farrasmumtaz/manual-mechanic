@@ -1747,5 +1747,12 @@
  "Belum ada referensi manual yang cocok.": "No matching manual reference yet.",
  "{0} riwayat terverifikasi ditemukan (terbaru {1}).": "Verified past problems found: {0} (latest {1}).",
  "Belum ada riwayat kasus terverifikasi untuk konteks komponen ini.": "No verified past problems for this part yet.",
- "Pembacaan sensor valid ({0} sampel).": "Sensor readings are valid ({0} samples)."
+ "Pembacaan sensor valid ({0} sampel).": "Sensor readings are valid ({0} samples).",
+ "Status kasus saat ini tidak ada gangguan. Tidak ada tindakan lanjutan yang tertunda.": "No fault was found, so this case is closed. Nothing else is pending.",
+ "Kasus {0} dibuat": "Problem {0} created",
+ "Tidak ada gangguan terdeteksi pada cakupan model untuk {0}.": "The system found no fault on {0}.",
+ "Tidak ada gangguan terdeteksi pada cakupan model untuk {0}. Karena ada keluhan, disarankan inspeksi fisik untuk memastikan.": "The system found no fault on {0}. Because a problem was reported, check the machine in person to be sure.",
+ "{0}: mendekati gagal total": "{0}: close to complete failure",
+ "semua sensor valid": "all sensors are valid",
+ "Deviasi pembacaan terbaru terhadap rata-rata kondisi sehat: tekanan {0}, daya motor {1}, debit {2}, suhu {3}, getaran {4}, efisiensi pendingin {5}.": "Latest readings compared with the healthy average: pressure {0}, motor power {1}, flow {2}, temperature {3}, vibration {4}, cooling efficiency {5}."
 }

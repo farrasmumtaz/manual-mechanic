@@ -117,3 +117,32 @@ it('shows the sensor sentence of a case in one language', async () => {
   const line = await screen.findByText(/Sensor data differs/);
   expect(line.textContent).toBe('Sensor data differs from the healthy condition: pressure 161.1 bar, motor power 2551.2 W, flow 6.7 L/min, temperature 35.5 °C, vibration 0.5 mm/s, cooling efficiency 47.2%');
 });
+
+const closed = {
+  next_action: { code: 'CASE_CLOSED', label: 'Kasus telah ditutup', actor_role: 'none', reason: 'Status kasus saat ini tidak_ada_gangguan. Tidak ada tindakan lanjutan yang tertunda.', target_route: null, advisory_only: true },
+  lifecycle_timeline: [{ id: 'case_created:C-1', ts: 1, type: 'case_created', label: 'Kasus C-1 dibuat', source: 'cases', reference: 'C-1', detail: 'tidak_ada_gangguan' }],
+};
+
+it.each([
+  ['id', 'Status kasus saat ini tidak ada gangguan. Tidak ada tindakan lanjutan yang tertunda.', 'Kasus C-1 dibuat — Tidak ada gangguan'],
+  ['en', 'No fault was found, so this case is closed. Nothing else is pending.', 'Problem C-1 created — No fault'],
+] as const)('words the case status instead of showing its code (%s)', async (lang, reason, event) => {
+  await setLanguage(lang);
+  vi.mocked(api.getCase).mockResolvedValue({ ...kase, status: 'tidak_ada_gangguan' } as Case);
+  vi.mocked(api.caseContext).mockResolvedValue({ ...context, ...closed } as never);
+  const { container } = render(<CaseDetail id="C-1" role="teknisi" labels={{}} flash={() => {}} onChanged={() => {}} />);
+  expect(await screen.findByText(reason)).toBeTruthy();
+  expect(container.textContent).toContain(event);
+  expect(container.textContent).not.toContain('tidak_ada_gangguan');
+});
+
+it('words the schedule of a job in one language', async () => {
+  await setLanguage('en');
+  const now = new Date();
+  const day = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`;
+  vi.mocked(api.getCase).mockResolvedValue({ ...kase, status: 'disetujui_dijalankan' } as Case);
+  vi.mocked(api.caseContext).mockResolvedValue({ ...context, orders: [{ id: 'WO-1', pump_id: 'Pump-03', case_id: 'C-1', title: 'Periksa katup', status: 'terjadwal', technician: 'Fajar', scheduled_at: `${day} 23:24` }] } as never);
+  const { container } = render(<CaseDetail id="C-1" role="teknisi" labels={{}} flash={() => {}} onChanged={() => {}} />);
+  await screen.findAllByText('Fajar');
+  expect(container.textContent).toContain('Today, 23:24');
+});

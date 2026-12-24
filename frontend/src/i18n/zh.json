@@ -1747,5 +1747,12 @@
  "Belum ada referensi manual yang cocok.": "还没有匹配的手册参考。",
  "{0} riwayat terverifikasi ditemukan (terbaru {1}).": "找到的已核实历史问题：{0}（最新 {1}）。",
  "Belum ada riwayat kasus terverifikasi untuk konteks komponen ini.": "此部件还没有已核实的历史问题。",
- "Pembacaan sensor valid ({0} sampel).": "传感器读数有效（{0} 个样本）。"
+ "Pembacaan sensor valid ({0} sampel).": "传感器读数有效（{0} 个样本）。",
+ "Status kasus saat ini tidak ada gangguan. Tidak ada tindakan lanjutan yang tertunda.": "未发现故障，此问题已关闭。没有其他待办事项。",
+ "Kasus {0} dibuat": "问题 {0} 已创建",
+ "Tidak ada gangguan terdeteksi pada cakupan model untuk {0}.": "系统未在 {0} 上发现故障。",
+ "Tidak ada gangguan terdeteksi pada cakupan model untuk {0}. Karena ada keluhan, disarankan inspeksi fisik untuk memastikan.": "系统未在 {0} 上发现故障。由于有人报告了问题，建议到现场检查确认。",
+ "{0}: mendekati gagal total": "{0}：接近完全失效",
+ "semua sensor valid": "所有传感器均有效",
+ "Deviasi pembacaan terbaru terhadap rata-rata kondisi sehat: tekanan {0}, daya motor {1}, debit {2}, suhu {3}, getaran {4}, efisiensi pendingin {5}.": "最新读数与健康状态平均值的偏差：压力 {0}，电机功率 {1}，流量 {2}，温度 {3}，振动 {4}，冷却效率 {5}。"
 }

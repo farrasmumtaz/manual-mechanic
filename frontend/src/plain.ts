@@ -1,5 +1,5 @@
 import type { Case, Pump } from './types';
-import { locale } from './i18n/translate';
+import { language, locale, translate } from './i18n/translate';
 
 /** Plain-language names for the four faults the model can suspect. Work steps summarise backend/knowledge 01–06. */
 export interface WorkStep { title: string; help?: string; caution?: string; done: string; loto?: boolean }
@@ -106,7 +106,8 @@ export function when(text: string | null | undefined, today = new Date()): strin
   const day = new Date(+m[1], +m[2] - 1, +m[3]);
   const days = Math.round((day.getTime() - new Date(today.getFullYear(), today.getMonth(), today.getDate()).getTime()) / 86400000);
   const name = days === 0 ? 'Hari ini' : days === 1 ? 'Besok' : days === -1 ? 'Kemarin' : day.toLocaleDateString(locale(), { weekday: 'long', day: 'numeric', month: 'long' });
-  return `${name}, ${m[4]}.${m[5]}`;
+  // Worded here: callers put it inside longer texts, which the dictionary does not know as a whole.
+  return `${translate(name)}, ${m[4]}${language() === 'id' ? '.' : ':'}${m[5]}`;
 }
 
 /** Indonesian number format: 48,5 and not 48.5. Large values need no decimals. */
