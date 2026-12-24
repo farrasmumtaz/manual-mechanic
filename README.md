@@ -58,6 +58,7 @@ Lihat contoh lengkap pada [backend/.env.example](backend/.env.example).
 | `FRONTEND_ORIGIN` | Ya | Origin frontend eksplisit (tanpa wildcard) |
 | `ML_URL`, `ML_API_KEY` | Opsional | Endpoint dan kunci layanan FastAPI ML |
 | `GEMINI_API_KEY`, `GEMINI_MODEL` | Opsional | Mode LLM function calling (tanpa ini mode policy tetap jalan) |
+| `LLM_FALLBACK_PROVIDER` | Opsional | Penyedia LLM cadangan saat yang utama limit atau gangguan, misalnya `openai-compatible` dengan `OPENAI_COMPAT_BASE_URL`, `OPENAI_COMPAT_API_KEY`, `OPENAI_COMPAT_MODEL` |
 | `TELEGRAM_BOT_TOKEN`, `TELEGRAM_CHAT_ID` | Opsional | Tujuan demo Telegram (tanpa ini notifikasi dicatat dalam mode simulasi) |
 | `TELEGRAM_DEMO_LABEL` | Opsional | Label tujuan channel demo pada riwayat pengiriman |
 | `DATA_STALE_SECONDS` | Opsional | Batas umur data sensor sebelum ditandai kedaluwarsa dan diagnosis ditunda (default `600` dtk) |

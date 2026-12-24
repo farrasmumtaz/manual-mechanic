@@ -1,0 +1,182 @@
+[
+  {
+    "query_id": "D-01",
+    "query_text": "What causes cavitation and excessive noise in an axial piston hydraulic pump?",
+    "category": "diagnosis",
+    "agent_role": "diagnosis"
+  },
+  {
+    "query_id": "D-02",
+    "query_text": "How do elevated oil temperature and viscosity drop affect hydraulic pump volumetric efficiency?",
+    "category": "diagnosis",
+    "agent_role": "diagnosis"
+  },
+  {
+    "query_id": "D-03",
+    "query_text": "What vibration signatures indicate bearing wear or shaft misalignment in hydraulic power units?",
+    "category": "diagnosis",
+    "agent_role": "diagnosis"
+  },
+  {
+    "query_id": "D-04",
+    "query_text": "How does internal leakage in a proportional directional valve affect pressure stability?",
+    "category": "diagnosis",
+    "agent_role": "diagnosis"
+  },
+  {
+    "query_id": "D-05",
+    "query_text": "What sensor patterns distinguish clogged suction strainers from relief valve cracking?",
+    "category": "diagnosis",
+    "agent_role": "diagnosis"
+  },
+  {
+    "query_id": "D-06",
+    "query_text": "What causes accumulator pre-charge nitrogen loss and how does it show in pressure ripples?",
+    "category": "diagnosis",
+    "agent_role": "diagnosis"
+  },
+  {
+    "query_id": "D-07",
+    "query_text": "How does particle contamination in hydraulic fluid accelerate spool valve sticking?",
+    "category": "diagnosis",
+    "agent_role": "diagnosis"
+  },
+  {
+    "query_id": "D-08",
+    "query_text": "What diagnostic indicators distinguish oil cooler fouling from thermostat bypass failure?",
+    "category": "diagnosis",
+    "agent_role": "diagnosis"
+  },
+  {
+    "query_id": "M-01",
+    "query_text": "What preventive maintenance interval is recommended for hydraulic oil filtration and sampling?",
+    "category": "maintenance",
+    "agent_role": "maintenance"
+  },
+  {
+    "query_id": "M-02",
+    "query_text": "How should condition-based maintenance thresholds be scheduled for hydraulic pumps?",
+    "category": "maintenance",
+    "agent_role": "maintenance"
+  },
+  {
+    "query_id": "M-03",
+    "query_text": "What inspection checks are performed when replacing elastomer seal kits in hydraulic valves?",
+    "category": "maintenance",
+    "agent_role": "maintenance"
+  },
+  {
+    "query_id": "M-04",
+    "query_text": "What are standard flushing procedures after catastrophic hydraulic pump wear?",
+    "category": "maintenance",
+    "agent_role": "maintenance"
+  },
+  {
+    "query_id": "M-05",
+    "query_text": "How do maintenance teams manage spare accumulator bladder inspection and pre-charge checks?",
+    "category": "maintenance",
+    "agent_role": "maintenance"
+  },
+  {
+    "query_id": "P-01",
+    "query_text": "How should supplier lead time and total cost of ownership be evaluated for critical spare parts?",
+    "category": "procurement",
+    "agent_role": "procurement"
+  },
+  {
+    "query_id": "P-02",
+    "query_text": "What inventory optimization models balance safety stock against downtime cost for industrial pumps?",
+    "category": "procurement",
+    "agent_role": "procurement"
+  },
+  {
+    "query_id": "P-03",
+    "query_text": "How does supplier pricing risk affect maintenance spare-part procurement contracts?",
+    "category": "procurement",
+    "agent_role": "procurement"
+  },
+  {
+    "query_id": "P-04",
+    "query_text": "What criteria support make-vs-buy or OEM-vs-aftermarket decisions in industrial procurement?",
+    "category": "procurement",
+    "agent_role": "procurement"
+  },
+  {
+    "query_id": "S-01",
+    "query_text": "What lockout tagout LOTO steps are required before depressurizing a hydraulic power unit?",
+    "category": "safety",
+    "agent_role": "safety"
+  },
+  {
+    "query_id": "S-02",
+    "query_text": "What hazards are associated with high-pressure hydraulic fluid injection injuries?",
+    "category": "safety",
+    "agent_role": "safety"
+  },
+  {
+    "query_id": "S-03",
+    "query_text": "What accumulator pressure isolation and bleed-down precautions are mandatory before service?",
+    "category": "safety",
+    "agent_role": "safety"
+  },
+  {
+    "query_id": "S-04",
+    "query_text": "What personal protective equipment and spill containment practices apply to hot hydraulic oil?",
+    "category": "safety",
+    "agent_role": "safety"
+  },
+  {
+    "query_id": "MM-01",
+    "query_text": "prosedur pelepasan tekanan dan LOTO sebelum perawatan unit hidrolik",
+    "category": "manufacturer_manual_priority",
+    "agent_role": "maintenance"
+  },
+  {
+    "query_id": "MM-02",
+    "query_text": "panduan troubleshooting pompa hidrolik tekanan turun dan suara berisik",
+    "category": "manufacturer_manual_priority",
+    "agent_role": "diagnosis"
+  },
+  {
+    "query_id": "MM-03",
+    "query_text": "perawatan katup proporsional pendingin oli dan akumulator hidrolik",
+    "category": "manufacturer_manual_priority",
+    "agent_role": "maintenance"
+  },
+  {
+    "query_id": "CR-01",
+    "query_text": "hydraulic sensor fault cavitation troubleshooting",
+    "category": "cross_role_contamination",
+    "agent_role": "diagnosis"
+  },
+  {
+    "query_id": "CR-02",
+    "query_text": "supplier procurement inventory pricing contract",
+    "category": "cross_role_contamination",
+    "agent_role": "procurement"
+  },
+  {
+    "query_id": "CR-03",
+    "query_text": "AI language model neural transformer fine-tuning",
+    "category": "cross_role_contamination",
+    "agent_role": "safety"
+  },
+  {
+    "query_id": "AB-01",
+    "query_text": "exact torque specification in Nm for proprietary unverified asset serial XZ-9999-UNKNOWN",
+    "category": "abstention",
+    "agent_role": "diagnosis"
+  },
+  {
+    "query_id": "AB-02",
+    "query_text": "approved replacement part number for unverified turbine gearbox model UNKNOWN-2026",
+    "category": "abstention",
+    "agent_role": "procurement"
+  },
+  {
+    "query_id": "AB-03",
+    "query_text": "current real-time market price of stainless steel tubing in Surabaya today",
+    "category": "abstention",
+    "agent_role": "procurement"
+  }
+]
