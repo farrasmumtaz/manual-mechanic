@@ -32,6 +32,8 @@ function short(tool: string, res: any): string {
   return JSON.stringify(res).slice(0, 140);
 }
 
+const APPROVAL_PREFIX = 'PERSETUJUAN DIPERLUKAN';
+
 export class Trace {
   items: any[];
   constructor(private tools: ToolsService, private db: DbService, public caseId: string, items: any[] = []) { this.items = items; }
@@ -51,6 +53,12 @@ export class Trace {
       [now(), this.caseId || null, `step${this.items.length}`, name, JSON.stringify(args), JSON.stringify(res).slice(0, 2000)]);
     return res;
   }
+}
+
+/** Memberi tahu supervisor sekali per kasus. Penerimanya peran, karena nama orang bisa berganti. */
+export async function askApproval(trace: Pick<Trace, 'items' | 'tool'>, pumpId: string, reason: string) {
+  if (trace.items.some((i) => i.tool === 'send_notification' && String(i.args?.message).startsWith(APPROVAL_PREFIX))) return;
+  await trace.tool('send_notification', { recipient: 'supervisor', message: `${APPROVAL_PREFIX} ${pumpId}: ${reason}. Buka dashboard untuk menyetujui atau menolak.` });
 }
 
 @Injectable()

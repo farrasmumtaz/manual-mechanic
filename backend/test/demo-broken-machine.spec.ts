@@ -72,6 +72,11 @@ describe('broken machine inside a demo session', () => {
     expect(diagnosed).toMatchObject({ status: 'menunggu_persetujuan', fault: 'valve', risk: 'tinggi' });
     expect(await db.client.workOrder.count({ where: { demo_session_id: a.id } })).toBe(0);
 
+    // Supervisor dikabari lewat pesan simulasi yang hanya terlihat di sesi ini.
+    const messages = (await a.client.get('/api/notifications').expect(200)).body;
+    expect(messages).toEqual([expect.objectContaining({ recipient: 'supervisor', status: 'disimulasikan', case_id: diagnosed.id, message: expect.stringMatching(/^PERSETUJUAN DIPERLUKAN Pump-03: /) })]);
+    expect((await b.client.get('/api/notifications').expect(200)).body).toEqual([]);
+
     // Hanya supervisor sesi itu sendiri yang bisa memutuskan.
     await post(a.client, `/cases/${diagnosed.id}/approve`).expect(403);
     await supervisor(b.client);

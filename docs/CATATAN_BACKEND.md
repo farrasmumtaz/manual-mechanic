@@ -44,6 +44,8 @@ Isinya hal-hal yang terlihat salah di layar, tetapi penyebabnya ada di backend. 
 
 ## 3. Notifikasi selalu ditujukan ke "Dewi Anggraini"
 
+**Sudah diperbaiki:** penerimanya sekarang peran `supervisor`, dan semua kasus yang menunggu persetujuan mengirim satu notifikasi, termasuk dari chat LLM. Sesi demo menampilkannya sebagai pratinjau email tanpa mengirim apa pun.
+
 **Yang terjadi.** Nama penerima ditulis langsung di kode, jadi akun supervisor yang sebenarnya tidak pernah disebut.
 
 **Lokasi.** `backend/src/agent/agent.service.ts` baris 87 dan 176.

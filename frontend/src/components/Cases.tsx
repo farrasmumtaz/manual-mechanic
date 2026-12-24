@@ -11,6 +11,7 @@ import Pagination from './Pagination';
 import SearchField from './SearchField';
 import TechnicianPicker from './TechnicianPicker';
 import WorkOrderAssignment from './WorkOrderAssignment';
+import EmailPreview from './EmailPreview';
 import { COMPONENT_KEYS, FAULT, guess, guessText, nextStep, problemText, problemTitle, when } from '../plain';
 import { jobTitle } from '../tasks';
 import { useDebounced } from '../useDebounced';
@@ -81,6 +82,7 @@ export function CaseDetail({ id, role, labels, flash, onChanged, overview, updat
   const current = overview?.pumps.find((pump) => pump.id === c.pump_id);
   const probs = c.probs ? Object.entries(c.probs).sort((a, b) => b[1] - a[1]).slice(0, 5) : [];
   const runnerUp = probs.find(([k]) => k !== fault && k !== 'normal');
+  const emails = (c.trace ?? []).filter((item) => item.tool === 'send_notification' && item.args);
   const evidence = (c.trace ?? []).filter((item) => item.title === 'Perbandingan dengan kondisi sehat' || item.tool === 'check_sensor_validity' || item.tool === 'get_sensor_data').filter((item) => item.detail || item.result).slice(0, 3);
   const preview = context.data?.preview;
   const people = (team.data ?? []).map((t) => {
@@ -228,6 +230,7 @@ export function CaseDetail({ id, role, labels, flash, onChanged, overview, updat
         {(evidence.length > 0 || plan) && <section className="card card-b"><h2>{part ? `Mengapa sistem menduga ${part}?` : 'Dasar dugaan sistem'}</h2>
           {evidence.length > 0 ? <p>Data sensor berbeda dari kondisi sehat: {short(evidence[0].detail || evidence[0].result || '')}</p> : <p>Pola sensornya mirip dengan gangguan ini.</p>}{plan?.citation && <p className="sub">Sumber: {plan.citation}</p>}</section>}
         {(c.confidence != null || canDecide) && <section className="card card-b"><h2>Yang belum pasti</h2><p>{guessText(c.confidence)}.{runnerUp && runnerUp[1] >= 0.15 ? ` Kemungkinan lain: ${(FAULT[runnerUp[0]]?.problem ?? labels[runnerUp[0]] ?? runnerUp[0]).toLowerCase()} (${guess(runnerUp[1]).toLowerCase()}).` : ''}</p>{canDecide && <p className="sub">Kondisi mesin bisa berubah sejak masalah ini ditemukan.</p>}</section>}
+        {demo && emails.length > 0 && <section className="card card-b"><h2>Email yang akan diterima</h2>{emails.map((step) => <EmailPreview key={step.n} recipient={String(step.args!.recipient)} message={String(step.args!.message)} pumpId={c.pump_id} />)}</section>}
         {!probs.length && c.preliminary_hypotheses && c.preliminary_hypotheses.length > 0 && (
           <section className="callout" aria-label="Hipotesis awal kualitatif">
             <b>Hipotesis awal kualitatif (belum terkonfirmasi)</b>

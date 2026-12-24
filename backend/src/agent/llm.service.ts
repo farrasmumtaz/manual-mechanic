@@ -3,9 +3,9 @@ import { CONFIG } from '../config';
 import { DbService } from '../db/db.service';
 import { demoSessionId } from '../demo-scope';
 import { TOOL_SPECS, ToolsService } from '../tools/tools.service';
-import { CaseStore, OPEN_STATUSES, Trace } from './case.store';
+import { askApproval, CaseStore, OPEN_STATUSES, Trace } from './case.store';
 import type { ChatImageDto } from '../api/chat.dto';
-import { asksForInformation, FAULT_QUERY, type MaintenancePlan, type Risk } from '../domain';
+import { asksForInformation, FAULT_LABEL, FAULT_QUERY, type MaintenancePlan, type Risk } from '../domain';
 import { ModelGatewayService } from '../llm/model-gateway.service';
 import { ModelMessage, ModelProviderError, ModelProviderName, ModelResponse } from '../llm/model-provider.interface';
 import {
@@ -457,12 +457,14 @@ export class LlmService {
     }
     const state: LlmCaseState = { ...current?.state, pump_id: pumpId };
     const trace = this.cases.trace(id, current?.trace ?? []);
+    const notifyApproval = async () => { if (state.plan && pumpId) await askApproval(trace, pumpId, `${FAULT_LABEL[state.plan.fault] ?? state.plan.fault} (${Math.round(state.plan.confidence * 100)}%), risiko ${state.plan.risk}`); };
     const metadata = () => ({ mode: 'llm', fault: state.plan?.fault, conf: state.plan?.confidence, risk: state.risk });
     await this.cases.save(id, trace, 'diproses', state, metadata());
     let result: { final: string; needs: boolean; escalated: boolean; actions: string[] };
     try { result = await this.loop(pumpId ? `Konteks kasus ${id}, unit ${pumpId}. ${task}` : task, trace, state, deadline, history, image); }
     catch (error: unknown) {
       state.investigation_outcome = { schema_version: '1.0', status: error instanceof ModelProviderError && error.category === 'budget_exhausted' ? 'budget_exhausted' : 'failed', source_tools: [] };
+      if (state.plan?.risk === 'tinggi') await notifyApproval();
       await this.cases.save(id, trace, state.plan?.risk === 'tinggi' ? 'menunggu_persetujuan' : 'gagal', state, { ...metadata(), summary: 'Layanan LLM gagal. Periksa rencana dan jejak tindakan sebelum mencoba ulang.' });
       throw error;
     }
@@ -473,6 +475,7 @@ export class LlmService {
     const status = escalated ? 'dieskalasi' : needs ? state.plan ? 'menunggu_persetujuan' : 'gagal' : clarify ? 'menunggu_klarifikasi' : 'selesai_llm';
     const reply = !escalated && needs ? state.plan ? `${final}\n\nRencana tindakan menunggu persetujuan supervisor di kasus ${id}.` : 'Tindakan ditahan karena belum ada rencana diagnosis yang valid. Periksa sensor dan ulangi analisis.' : final;
     if (clarify) state.question = result.final;
+    if (status === 'menunggu_persetujuan') await notifyApproval();
     await this.cases.save(id, trace, status, state, { ...metadata(), summary: reply });
     return { reply, case: pumpId || current || trace.items.some((i) => i.kind === 'tool') ? await this.cases.get(id) : null };
   }

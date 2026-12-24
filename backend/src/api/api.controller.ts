@@ -564,7 +564,13 @@ export class ApiController {
 
   @Get('notifications')
   async notifications(@Req() req?: Request) {
-    if (demoId(req)) return []; // notifikasi agent selalu operasional; notifikasi PO demo ada di detail PO
+    // Sesi demo tidak mencatat notifikasi; pesan simulasinya dibaca dari jejak kasus. Notifikasi PO demo ada di detail PO.
+    if (demoId(req)) {
+      const cases = await this.db.client.maintenanceCase.findMany({ where: { demo_session_id: demoId(req) }, select: { id: true, trace: true } });
+      return cases.flatMap(({ id, trace }) => (Array.isArray(trace) ? trace as { tool?: string; ts: number; args?: { recipient: string; message: string } }[] : [])
+        .filter((step) => step.tool === 'send_notification' && step.args).map((step) => ({ ts: step.ts, recipient: step.args!.recipient, message: step.args!.message, status: 'disimulasikan', case_id: id })))
+        .sort((a, b) => b.ts - a.ts).map((item, index, all) => ({ id: all.length - index, ...item }));
+    }
     const r = await this.db.q('SELECT * FROM notifications ORDER BY id DESC LIMIT 40');
     return r.map((x: any) => ({ ...x, id: num(x.id), ts: num(x.ts) }));
   }

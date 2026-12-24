@@ -8,7 +8,7 @@ import { classifyStatusState, StatusStore } from '../monitor/status.store';
 import { SimService } from '../sim/sim.service';
 import { Hit, MIN_EVIDENCE_SCORE } from '../rag/rag.service';
 import { ToolsService } from '../tools/tools.service';
-import { CaseStore, OPEN_STATUSES, Trace } from './case.store';
+import { askApproval, CaseStore, OPEN_STATUSES, Trace } from './case.store';
 import {
   analyzeEvidence,
   type InvestigationMode,
@@ -143,7 +143,7 @@ export class AgentService {
     const sched = await trace.tool('schedule_technician', { work_order_id: wo.id, skill: FAULT_SKILL[label] ?? 'mekanik', senior: risk === 'tinggi' });
     if (!sched.scheduled) {
       trace.add('decision', 'Teknisi belum tersedia', 'Work order tetap terbuka dan masuk antrean; supervisor diberi tahu.');
-      const n = await trace.tool('send_notification', { recipient: 'Dewi Anggraini', message: `${wo.id} untuk ${pumpId} (${FAULT_LABEL[label]}) belum punya teknisi tersedia. Mohon alokasikan.` });
+      const n = await trace.tool('send_notification', { recipient: 'supervisor', message: `${wo.id} untuk ${pumpId} (${FAULT_LABEL[label]}) belum punya teknisi tersedia. Mohon alokasikan.` });
       result.notified = n.status;
       const summary = this.summaryAfter(state, result);
       if (finalizeCase) await this.cases.save(caseId, trace, 'selesai_otomatis', state, { fault: label, conf: plan.confidence, risk, summary });
@@ -232,6 +232,7 @@ export class AgentService {
           return ['menunggu_klarifikasi', 'Konflik bukti signifikan terdeteksi. Agent meminta klarifikasi teknisi sebelum bertindak.', false];
         }
         trace.add('decision', 'Konflik bukti signifikan: butuh persetujuan manusia', conflictMsg);
+        await askApproval(trace, pumpId, `${FAULT_LABEL[label]} (${pct(conf)}), bukti di lapangan bertentangan`);
         return ['menunggu_persetujuan', `Diagnosis: ${FAULT_LABEL[label]} (${pct(conf)}), namun terdapat konflik bukti signifikan yang memerlukan persetujuan manusia.`, false];
       }
       trace.add('decision', 'Eksekusi otomatis', 'Keyakinan tinggi dan risiko tidak tinggi, agent menjalankan rantai tindakan tanpa menunggu manusia.');
@@ -242,10 +243,7 @@ export class AgentService {
 
     if (risk === 'tinggi') {
       trace.add('decision', 'Butuh persetujuan manusia', 'Risiko tinggi: agent hanya merekomendasikan dan tidak menjalankan tindakan sebelum supervisor menyetujui.');
-      await trace.tool('send_notification', {
-        recipient: 'Dewi Anggraini',
-        message: `PERSETUJUAN DIPERLUKAN ${pumpId}: ${FAULT_LABEL[label]} (${pct(conf)}), risiko tinggi. Buka dashboard untuk menyetujui atau menolak.`,
-      });
+      await askApproval(trace, pumpId, `${FAULT_LABEL[label]} (${pct(conf)}), risiko tinggi`);
       return ['menunggu_persetujuan', `Diagnosis: ${FAULT_LABEL[label]} (keyakinan ${pct(conf)}), risiko tinggi. Menunggu persetujuan supervisor. Dasar: ${plan.citation}.`, false];
     }
 
@@ -720,6 +718,7 @@ export class AgentService {
         trace.add('reasoning', 'Pembaruan penilaian bukti observasi', `Mode tetap observation_based; hipotesis kualitatif: ${hypotheses.length}.`);
         Object.assign(state, { clarified: true, question: null, preliminary_hypotheses: hypotheses, evidence_summary: evidenceSummary });
         const summary = `Klarifikasi observasi diterima (${hypotheses.length} hipotesis kualitatif unconfirmed, tanpa confidence ML). Pemeriksaan teknis dan persetujuan manusia tetap diperlukan.`;
+        await askApproval(trace, state.pump_id, 'hasil pengamatan teknisi perlu ditinjau');
         await this.cases.save(caseId, trace, 'menunggu_persetujuan', state, { fault: null, conf: null, risk: state.risk ?? 'sedang', summary });
         return this.cases.get(caseId);
       }
