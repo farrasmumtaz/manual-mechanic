@@ -17,7 +17,7 @@ export const PART_STATE: Record<ComponentDisplayState, ['ok' | 'warn' | 'bad' | 
 };
 
 const SOURCE_LABEL: Record<string, string> = { model: 'Dugaan sistem dari data sensor', rule: 'Batas nilai sensor', technician: 'Pemeriksaan teknisi' };
-const CONFIRM_LABEL: Record<string, string> = {
+export const CONFIRM_LABEL: Record<string, string> = {
   unconfirmed: 'Belum diperiksa teknisi',
   confirmed_part: 'Teknisi memastikan suku cadangnya perlu diganti',
   needs_investigation: 'Teknisi belum yakin, perlu diperiksa lagi',
@@ -28,6 +28,7 @@ const QUALITY_LABEL: Record<string, string> = { fresh: 'Terbaru', stale: 'Sudah 
 function explain(data: AssetComponentDetail): string {
   if (data.display_state === 'hijau') return 'Tidak ada tanda gangguan di bagian ini.';
   if (data.display_state === 'abu-abu') return data.status_text;
+  if (data.status_source === 'technician' && !data.severity) return 'Tanda ini berasal dari pemeriksaan teknisi, bukan dari sensor.';
   return (data.ml_target && FAULT[data.ml_target]?.symptom) || data.status_text;
 }
 /** Excerpts arrive cut at a fixed length; end on a whole word instead of half of one. */

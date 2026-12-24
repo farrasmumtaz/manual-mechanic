@@ -108,3 +108,17 @@ it('does not offer a technician without an account, because the server would ref
   render(<Cases authenticated role="supervisor" labels={{}} flash={vi.fn()} selected="C-001" onSelect={vi.fn()} onClear={vi.fn()} onChanged={vi.fn()} />);
   expect((await screen.findByRole('radio', { name: /Budi.*belum punya akun/, hidden: true }) as HTMLInputElement).disabled).toBe(true);
 });
+
+it('does not ask for an answer when the case holds no question', async () => {
+  vi.mocked(api.getCase).mockResolvedValue({ ...testCase, status: 'menunggu_klarifikasi', plan: null, question: null });
+  vi.mocked(api.caseContext).mockResolvedValue({
+    related: [], orders: [], recent_closed: [],
+    next_action: { code: 'PROVIDE_CLARIFICATION', label: 'Berikan klarifikasi pengamatan lapangan', actor_role: 'teknisi', reason: 'Agent membutuhkan konfirmasi lapangan untuk memperjelas hipotesis.', target_route: '/cases/C-001', advisory_only: true },
+  } as unknown as Awaited<ReturnType<typeof api.caseContext>>);
+  render(<Cases role="teknisi" labels={{}} flash={vi.fn()} selected="C-001" onSelect={vi.fn()} onClear={vi.fn()} onChanged={vi.fn()} />);
+  expect(await screen.findByText(/pertanyaannya tidak tersedia/)).toBeTruthy();
+  await waitFor(() => expect(api.caseContext).toHaveBeenCalled());
+  await new Promise((done) => setTimeout(done, 0));
+  expect(screen.queryByText(/Jawab pertanyaan sistem/)).toBeNull();
+  expect(screen.queryByText(/Berikan klarifikasi pengamatan lapangan/)).toBeNull();
+});

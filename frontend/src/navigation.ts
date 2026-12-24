@@ -2,11 +2,13 @@ import { useEffect, useRef, useState } from 'react';
 import { canLeavePage } from './useUnsavedChanges';
 import { LOCATION_CHANGED, writeLocation } from './location';
 
-export type Tab = 'ringkasan' | 'tampilan3d' | 'kasus' | 'wo' | 'inventaris' | 'pengadaan' | 'asisten' | 'pengetahuan' | 'profil' | 'tugas' | 'tim' | 'performance';
-const paths: Record<Tab, string> = { ringkasan: '/control', tampilan3d: '/3d', kasus: '/cases', wo: '/work-orders', inventaris: '/inventory', pengadaan: '/procurement', asisten: '/assistant', pengetahuan: '/knowledge', profil: '/profile', tugas: '/tasks', tim: '/team', performance: '/developer/performance' };
+export type Tab = 'ringkasan' | 'tampilan3d' | 'kasus' | 'wo' | 'inventaris' | 'pengadaan' | 'asisten' | 'pengetahuan' | 'profil' | 'tugas' | 'tim' | 'performance' | 'hilang';
+const paths: Record<Tab, string> = { ringkasan: '/control', tampilan3d: '/3d', kasus: '/cases', wo: '/work-orders', inventaris: '/inventory', pengadaan: '/procurement', asisten: '/assistant', pengetahuan: '/knowledge', profil: '/profile', tugas: '/tasks', tim: '/team', performance: '/developer/performance', hilang: '/' };
 function readRoute() {
   const parts = window.location.pathname.split('/').filter(Boolean);
-  const tab: Tab = (parts[0] === 'developer' && parts[1] === 'performance') ? 'performance' : parts[0] === 'team' ? 'tim' : parts[0] === 'tasks' ? 'tugas' : parts[0] === '3d' ? 'tampilan3d' : parts[0] === 'profile' ? 'profil' : parts[0] === 'cases' ? 'kasus' : parts[0] === 'work-orders' ? 'wo' : parts[0] === 'inventory' ? 'inventaris' : parts[0] === 'procurement' ? 'pengadaan' : parts[0] === 'assistant' ? 'asisten' : parts[0] === 'knowledge' ? 'pengetahuan' : parts[0] === 'control' || parts[0] === 'units' ? 'ringkasan' : 'tugas';
+  const tab: Tab = (parts[0] === 'developer' && parts[1] === 'performance') ? 'performance' : parts[0] === 'team' ? 'tim' : parts[0] === 'tasks' ? 'tugas' : parts[0] === '3d' ? 'tampilan3d' : parts[0] === 'profile' ? 'profil' : parts[0] === 'cases' ? 'kasus' : parts[0] === 'work-orders' ? 'wo' : parts[0] === 'inventory' ? 'inventaris' : parts[0] === 'procurement' ? 'pengadaan' : parts[0] === 'assistant' ? 'asisten' : parts[0] === 'knowledge' ? 'pengetahuan' : parts[0] === 'control' || parts[0] === 'units' ? 'ringkasan' : parts[0] === undefined ? 'tugas' : 'hilang';
+  // No address in the app has a third part; showing the page of the first part would hide the mistake.
+  if (parts.length > 2) return { tab: 'hilang' as Tab, caseId: null, workId: null, poId: null, pumpId: null };
   let id: string | null = null;
   try { id = parts[1] ? decodeURIComponent(parts[1]) : null; } catch { /* Invalid encoded URLs show the list. */ }
   return { tab, caseId: tab === 'kasus' ? id : null, workId: tab === 'tugas' ? id : null, poId: tab === 'pengadaan' ? id : null, pumpId: parts[0] === 'units' || tab === 'tampilan3d' ? id : null };
