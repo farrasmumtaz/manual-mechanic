@@ -17,7 +17,7 @@ import { jobTitle } from '../tasks';
 import { useDebounced } from '../useDebounced';
 import { RequestState, usePolling, errorMessage } from '../usePolling';
 import { useUnsavedChanges } from '../useUnsavedChanges';
-import { locale, translateList } from '../i18n/translate';
+import { locale, translate, translateList } from '../i18n/translate';
 
 const KIND: Record<string, string> = { reasoning: 'Pertimbangan', tool: 'Pengecekan', decision: 'Keputusan', action: 'Tindakan' };
 const QUICK_FILTERS = [['keputusan', 'Perlu keputusan'], ['dijalankan', 'Sedang dikerjakan'], ['eskalasi', 'Butuh teknisi senior'], ['selesai', 'Selesai']] as const;
@@ -156,7 +156,7 @@ export function CaseDetail({ id, role, labels, flash, onChanged, overview, updat
   };
 
   const orderLine = (o: WorkOrder) => <li key={o.id}><b>{o.technician ?? 'Belum ada teknisi'}</b><span><span className="plate">{o.id}</span> {jobTitle(o)}. {WO_LABEL[o.status] ?? o.status}{o.scheduled_at ? `, ${when(o.scheduled_at)}` : ''}</span></li>;
-  const summary = c.summary && c.summary !== problemText(c) && <div className="markdown sub"><Markdown skipHtml components={{ a: ({ children, href }) => <a href={href} target="_blank" rel="noopener noreferrer">{children}</a> }}>{c.summary}</Markdown></div>;
+  const summary = c.summary && c.summary !== problemText(c) && <div className="markdown sub"><Markdown skipHtml components={{ a: ({ children, href }) => <a href={href} target="_blank" rel="noopener noreferrer">{children}</a> }}>{translate(c.summary)}</Markdown></div>;
   const data = <details className="card card-b case-data"><summary>Lihat data sensor dan manual</summary>
     {c.fault && summary && <section><h3>Ringkasan dari sistem</h3>{summary}</section>}
     <section aria-label="Bukti saat diagnosis"><h3>Data sensor saat masalah ditemukan</h3>{evidence.length ? evidence.map((item) => <p key={item.n}>{item.detail || item.result}</p>) : <p>Rincian sensor tidak tersimpan untuk masalah ini.</p>}</section>
