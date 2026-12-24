@@ -6,7 +6,7 @@ import { CaseStore, OPEN_STATUSES, Trace } from './case.store';
 import type { ChatImageDto } from '../api/chat.dto';
 import { asksForInformation, FAULT_QUERY, type MaintenancePlan, type Risk } from '../domain';
 import { ModelGatewayService } from '../llm/model-gateway.service';
-import { ModelMessage, ModelProviderError, ModelResponse } from '../llm/model-provider.interface';
+import { ModelMessage, ModelProviderError, ModelProviderName, ModelResponse } from '../llm/model-provider.interface';
 import {
   AdaptivePlan,
   completePlan,
@@ -185,9 +185,23 @@ export class LlmService {
     return this.probePending;
   }
 
-  private async call(messages: ModelMessage[], deadline: number, readOnly = false, retried = false): Promise<ModelResponse> {
-    const callLimit = CONFIG.LLM_PROVIDER === 'ollama' ? LLM_BUDGET_MS : CLOUD_CALL_MS;
-    if (Date.now() < this.quotaPausedUntil) throw new Error(QUOTA_MESSAGE);
+  /** Provider cadangan yang siap dan mampu melayani percakapan ini, atau null. */
+  private fallbackFor(messages: ModelMessage[]): ModelProviderName | null {
+    const name = CONFIG.LLM_FALLBACK_PROVIDER;
+    if (!name || name === CONFIG.LLM_PROVIDER) return null;
+    const { enabled, capabilities } = this.gateway.getProvider(name);
+    const hasImage = messages.some((message) => message.role === 'user' && message.images?.length);
+    return enabled && capabilities.toolCalling && (!hasImage || capabilities.images) ? name : null;
+  }
+
+  /** route berlaku untuk satu jawaban: setelah pindah ke cadangan, percakapan tidak kembali ke provider utama di tengah jalan. */
+  private async call(messages: ModelMessage[], deadline: number, readOnly: boolean, route: { fallback?: ModelProviderName }, retried = false): Promise<ModelResponse> {
+    if (!route.fallback && Date.now() < this.quotaPausedUntil) {
+      const fallback = this.fallbackFor(messages);
+      if (!fallback) throw new Error(QUOTA_MESSAGE);
+      route.fallback = fallback;
+    }
+    const callLimit = (route.fallback ?? CONFIG.LLM_PROVIDER) === 'ollama' ? LLM_BUDGET_MS : CLOUD_CALL_MS;
     try {
       const res = await this.gateway.generate({
         systemInstruction: SYSTEM + (readOnly ? '\nMODE BACA SAJA: jawab pertanyaan terbaru menggunakan konteks kasus dan tool pembacaan. Jangan mengubah keputusan, rencana, atau membuat tindakan. Pertanyaan stok harus dijawab dengan stok dari tool, bukan mengulang diagnosis. Foto boleh dijelaskan sebagai bukti visual tanpa mengubah keputusan kasus.' : ''),
@@ -199,18 +213,26 @@ export class LlmService {
         tools: TOOL_SPECS
           .filter(([name]) => !readOnly || READ_ONLY_TOOLS.has(name))
           .map(([name, description, parameters]) => ({ name, description, parameters })),
-      });
-      this.connected();
+      }, route.fallback);
+      if (!route.fallback) this.connected();
       return res;
     } catch (e: unknown) {
       if (e instanceof ModelProviderError) {
         if (e.category === 'budget_exhausted') throw e;
-        if (e.category === 'timeout' && !retried && deadline - Date.now() > callLimit) return this.call(messages, deadline, readOnly, true);
+        const canContinue = deadline - Date.now() > TOOL_ALLOWANCE_MS;
+        const fallback = route.fallback || !canContinue ? null : this.fallbackFor(messages);
+        if (fallback) {
+          this.failed(e.status);
+          route.fallback = fallback;
+          return this.call(messages, deadline, readOnly, route);
+        }
+        if (e.category === 'timeout' && !retried && deadline - Date.now() > callLimit) return this.call(messages, deadline, readOnly, route, true);
+        if (route.fallback) throw new Error('AI utama dan cadangan sedang tidak tersedia');
         this.failed(e.status);
         // Isi respons provider tidak untuk pengguna; status() menyimpan penjelasan yang aman ditampilkan.
         throw new Error(e.status === 429 ? QUOTA_MESSAGE : e.category === 'timeout' ? DEADLINE_MESSAGE : e.status ? this.connection.message.replace(/\.$/, '') : e.message);
       }
-      this.failed();
+      if (!route.fallback) this.failed();
       throw e;
     }
   }
@@ -239,11 +261,12 @@ export class LlmService {
     let readinessBlocked = false;
     const observedTools = new Set<string>();
     const actions: string[] = [];
+    const route: { fallback?: ModelProviderName } = {};
     const attempted = new Set<string>();
     let orderSaved = false, reminders = 0, productNotice = '', manualFound = false;
     if (!readOnly) delete state.investigation_outcome;
     for (let i = 0; i < MAX_STEPS; i++) {
-      const res = await this.call(messages, deadline, readOnly);
+      const res = await this.call(messages, deadline, readOnly, route);
       messages.push({
         role: 'assistant',
         text: res.text || undefined,

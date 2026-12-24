@@ -125,7 +125,7 @@ function Workspace({
   const [role, setRoleState] = useState<Role>(user?.role ?? (store.get('mm_role', 'teknisi') === 'supervisor' ? 'supervisor' : 'teknisi'));
   // Sync module-level x-role synchronously so child effects never send a stale demo role header.
   setRole(role);
-  const [useLlm, setUseLlm] = useState(store.get('mm_llm', '0') === '1');
+  const [useLlm, setUseLlm] = useState(store.get('mm_ai', '1') === '1'); // kunci baru: 'mm_llm' lama tersimpan '0' tanpa pilihan pengguna
   const [autoBusy, setAutoBusy] = useState(false);
   const [demoBusy, setDemoBusy] = useState(false);
   const [toast, setToast] = useState('');
@@ -137,7 +137,7 @@ function Workspace({
 
   useEffect(() => { setRole(role); store.set('mm_role', role); }, [role]);
   useEffect(() => { if (user) setRoleState(user.role); }, [user?.role]);
-  useEffect(() => { store.set('mm_llm', useLlm ? '1' : '0'); }, [useLlm]);
+  useEffect(() => { store.set('mm_ai', useLlm ? '1' : '0'); }, [useLlm]);
 
   useEffect(() => () => window.clearTimeout(tt.current), []);
   useEffect(() => {

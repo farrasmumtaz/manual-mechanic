@@ -112,6 +112,33 @@ it('pauses LLM calls after a quota error and answers from the manual with a read
   expect((await agent.chat('Siapa yang boleh melepas gembok LOTO?', null, true)).reply).toBe('Sudah pulih.');
 }));
 
+it('moves an answer to the backup provider mid-way, stays there, and keeps the approval guardrail', async () => fixture(async () => {
+  const saved = { ...CONFIG };
+  Object.assign(CONFIG, { LLM_FALLBACK_PROVIDER: 'openai-compatible', OPENAI_COMPAT_BASE_URL: 'https://backup.test/v1', OPENAI_COMPAT_API_KEY: 'backup-key', OPENAI_COMPAT_MODEL: 'backup-model' });
+  try {
+    const backed = new LlmService(tools, db, cases);
+    const replies = [{ tool_calls: [{ id: 'b1', function: { name: 'create_work_order', arguments: JSON.stringify(order) } }] }, { content: 'Menunggu supervisor.' }];
+    let primary = 0;
+    const backup: { messages: { role: string; tool_calls?: { id: string }[]; tool_call_id?: string }[] }[] = [];
+    jest.spyOn(global, 'fetch').mockImplementation(async (url, options) => {
+      if (String(url).startsWith('https://backup.test')) {
+        backup.push(JSON.parse(String(options?.body)));
+        return new Response(JSON.stringify({ choices: [{ message: replies.shift() ?? { content: 'Dari cadangan.' } }] }));
+      }
+      return ++primary === 1 ? response([call('detect_anomaly', { pump_id: 'Pump-91' }), call('classify_fault', { pump_id: 'Pump-91' })]) : new Response('{}', { status: 429 });
+    });
+    const result = await backed.chat('Pump-91 oli panas');
+    expect(result.case).toMatchObject({ status: 'menunggu_persetujuan' });
+    expect(await db.client.workOrder.count({ where: { pump_id: 'Pump-91' } })).toBe(0);
+    expect(primary).toBe(2);
+    expect(backup).toHaveLength(2);
+    const calls = backup[0].messages.find((message) => message.tool_calls)!.tool_calls!.map(({ id }) => id);
+    expect(backup[0].messages.filter((message) => message.role === 'tool').map((message) => message.tool_call_id)).toEqual(calls);
+    expect((await backed.chat('Jelaskan fungsi pompa')).reply).toBe('Dari cadangan.');
+    expect(primary).toBe(2);
+  } finally { Object.assign(CONFIG, saved); }
+}));
+
 it('keeps old general conversations stored but excludes them from the legacy case list', async () => fixture(async () => {
   await db.client.maintenanceCase.create({ data: { id: 'C-archive-fixture', mode: 'llm', status: 'selesai_llm', summary: 'Panduan umum', created_at: Date.now() } });
   expect((await cases.list(100)).some((item) => item.id === 'C-archive-fixture')).toBe(false);

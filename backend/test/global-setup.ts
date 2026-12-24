@@ -25,6 +25,7 @@ export default async function setup() {
   process.env.SCENARIO_CONTROLS_ENABLED ??= 'true';
   process.env.LLM_PROVIDER ??= 'gemini';
   process.env.GEMINI_API_KEY ??= '';
+  process.env.LLM_FALLBACK_PROVIDER ??= '';
   process.env.TELEGRAM_BOT_TOKEN = '';
   process.env.TELEGRAM_CHAT_ID = '';
 }
