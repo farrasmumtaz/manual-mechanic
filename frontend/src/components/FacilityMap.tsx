@@ -371,10 +371,9 @@ export default function FacilityMap({ ov, updated, freshness, demoRole = false, 
             {pump.status.flags && pump.status.flags.length > 0 && <p><b>Yang tidak wajar:</b> {translateList(pump.status.flags, '; ')}</p>}
             {analysisError && <p className="form-error" role="alert">{analysisError}</p>}
             <div className="row wrap">
-              {pump.open_case ? <button className="btn sm" onClick={() => onOpenCase(pump.open_case!)}>Buka masalah</button> : <button className="btn sm primary" disabled={analyzing || !ov.ml.ok || demoRole} aria-describedby={demoRole ? 'map-check-demo' : undefined} onClick={() => void analyze(pump.id)}>{analyzing ? 'Memeriksa…' : 'Periksa mesin ini'}</button>}
+              {pump.open_case ? <button className="btn sm" onClick={() => onOpenCase(pump.open_case!)}>Buka masalah</button> : <button className="btn sm primary" disabled={analyzing || !ov.ml.ok} onClick={() => void analyze(pump.id)}>{analyzing ? 'Memeriksa…' : 'Periksa mesin ini'}</button>}
               <button className="btn sm" onClick={() => onOpenUnit(pump.id)}>Lihat detail mesin</button>
             </div>
-            {demoRole && !pump.open_case && <p className="sub" id="map-check-demo">Pemeriksaan baru tidak tersedia di mode demo.</p>}
 
             {analyzing && (
               <div className="analysis-progress" role="status" aria-label={`Pemeriksaan ${pump.id}`}>
@@ -389,9 +388,7 @@ export default function FacilityMap({ ov, updated, freshness, demoRole = false, 
                 <strong>Langkah berikutnya</strong>
                 <p>{pump.open_case
                   ? `Buka masalah ${pump.open_case} untuk membaca dugaan sistem dan memutuskan siapa yang memeriksa.`
-                  : demoRole
-                    ? 'Pilih bagian yang merah atau kuning di daftar bawah ini, lalu periksa kebutuhan suku cadangnya.'
-                    : 'Tekan Periksa mesin ini. Sistem akan mencatat masalahnya dan menyarankan langkah perbaikan.'}</p>
+                  : 'Tekan Periksa mesin ini. Sistem akan mencatat masalahnya dan menyarankan langkah perbaikan.'}</p>
                 {onOpenGuide && <button type="button" className="link-button" onClick={onOpenGuide}>Buka panduan</button>}
               </div>
             )}

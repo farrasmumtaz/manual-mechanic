@@ -24,12 +24,11 @@ const supervisorDemo: Session = { id: 'DEMO-1', active_role: 'supervisor' };
 describe('AuthGuard demo isolation', () => {
   it.each([
     ['POST', '/api/inventory/SP-001/stock'],
-    ['POST', '/api/cases/C-0001/approve'],
-    ['POST', '/api/cases/C-0001/reject'],
     ['POST', '/api/work-orders/WO-0001/complete'],
     ['POST', '/api/work-orders/WO-0001/assign'],
     ['POST', '/api/chat/lain'],
-    ['POST', '/api/diagnose'],
+    ['POST', '/api/cases/C-0001/close'],
+    ['POST', '/api/auto'],
     ['GET', '/api/profile'],
   ])('refuses %s %s from a demo session (auth on and off)', async (method, url) => {
     for (const authEnabled of [true, false]) {
@@ -42,6 +41,10 @@ describe('AuthGuard demo isolation', () => {
     ['GET', '/api/overview'],
     ['GET', '/api/cases'],
     ['POST', '/api/chat'],
+    ['POST', '/api/diagnose'],
+    ['POST', '/api/triage'],
+    ['POST', '/api/cases/C-0001/approve'],
+    ['POST', '/api/cases/C-0001/reject'],
     ['POST', '/api/verifications'],
     ['POST', '/api/procurement/purchase-orders'],
     ['POST', '/api/procurement/purchase-orders/PO-0001/approve?x=1'],

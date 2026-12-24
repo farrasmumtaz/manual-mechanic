@@ -46,7 +46,7 @@ function verdict(pump: Pump, labels: Record<string, string>): [title: string, te
 }
 
 /** Machine page: what is wrong, what to do now, then the data behind it. */
-export default function Dashboard({ ov, canManage, demo = false, selected, onSelect, onOpenCase, onBack, flash, refresh }: { ov: Overview; canManage: boolean; demo?: boolean; selected: string; onSelect: (id: string) => void; onOpenCase: (id: string) => void; onBack?: () => void; flash: (m: string) => void; refresh: () => void }) {
+export default function Dashboard({ ov, canManage, selected, onSelect, onOpenCase, onBack, flash, refresh }: { ov: Overview; canManage: boolean; selected: string; onSelect: (id: string) => void; onOpenCase: (id: string) => void; onBack?: () => void; flash: (m: string) => void; refresh: () => void }) {
   const pump = ov.pumps.find((p) => p.id === selected);
   const loadReadings = useCallback((signal: AbortSignal) => api.readings(selected, 60, signal), [selected]);
   const readings = usePolling(loadReadings, Math.max(10000, ov.tick_seconds * 1000), !!pump, ['readings', selected, 60], 10000);
@@ -97,8 +97,8 @@ export default function Dashboard({ ov, canManage, demo = false, selected, onSel
           <button className="btn primary big" onClick={() => onOpenCase(pump.open_case!)}>Buka masalah {pump.open_case}</button>
           <p className="sub">Masalah ini dicatat sebelumnya, jadi dugaannya bisa berbeda dari kondisi sensor sekarang.</p>
         </> : <>
-          <button className={`btn big${abnormal ? ' primary' : ''}`} disabled={busy || demo} aria-describedby={demo ? 'check-demo' : undefined} onClick={() => void check(pump.id)}>{checking ? 'Memeriksa…' : 'Periksa mesin ini'}</button>
-          {demo ? <p className="sub" id="check-demo">Pemeriksaan baru tidak tersedia di mode demo.</p> : <p className="sub">Sistem membaca sensor, mencari panduan di manual, lalu menyarankan langkahnya.</p>}
+          <button className={`btn big${abnormal ? ' primary' : ''}`} disabled={busy} onClick={() => void check(pump.id)}>{checking ? 'Memeriksa…' : 'Periksa mesin ini'}</button>
+          <p className="sub">Sistem membaca sensor, mencari panduan di manual, lalu menyarankan langkahnya.</p>
         </>}
       </section>
 

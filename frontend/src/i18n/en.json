@@ -417,7 +417,6 @@
  "Ringkasan keadaan": "Condition summary",
  "Normal": "Normal",
  "Masalah": "Problem",
- "Pemeriksaan baru tidak tersedia di mode demo.": "New checks are not available in demo mode.",
  "Keadaan": "Condition",
  "Dugaan": "Suspicion",
  "Keyakinan model": "Model confidence",
@@ -558,7 +557,6 @@
  "Belum tersedia": "Not available yet",
  "Pemeriksaan {0}": "Checking {0}",
  "Buka masalah {0} untuk membaca dugaan sistem dan memutuskan siapa yang memeriksa.": "Open problem {0} to read the system's suspicion and decide who checks it.",
- "Pilih bagian yang merah atau kuning di daftar bawah ini, lalu periksa kebutuhan suku cadangnya.": "Choose a red or yellow part from the list below, then check its spare part needs.",
  "Tekan Periksa mesin ini. Sistem akan mencatat masalahnya dan menyarankan langkah perbaikan.": "Press Check this machine. The system records the problem and suggests repair steps.",
  "Masukkan angka yang valid.": "Enter a valid number.",
  "Nilai minimum {0}.": "Minimum value {0}.",
@@ -1653,5 +1651,12 @@
  "Ganti seal kit katup": "Replace the valve seal kit",
  "Risiko {0}": "{0} risk",
  "Buat akun teknisi": "Create technician account",
- "Buat akun supervisor": "Create supervisor account"
+ "Buat akun supervisor": "Create supervisor account",
+ "Pratinjau email": "Email preview",
+ "Simulasi, tidak dikirim": "Simulation, not sent",
+ "Kepada": "To",
+ "Subjek": "Subject",
+ "Perlu persetujuan Anda": "Needs your approval",
+ "Pemberitahuan pekerjaan": "Work notification",
+ "Email yang akan diterima": "Emails that would be received"
 }

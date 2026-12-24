@@ -1,4 +1,5 @@
 import { Injectable } from '@nestjs/common';
+import { DEMO_PUMP, demoScope } from '../demo-scope';
 
 export interface PumpStatus {
   state: 'normal' | 'waspada' | 'kritis' | 'sensor' | 'tidak ada data' | 'ml_error';
@@ -17,6 +18,11 @@ export function classifyStatusState(an: { flags: string[]; label: string; confid
 
 @Injectable()
 export class StatusStore {
-  map: Record<string, PumpStatus> = {};
+  /** Kondisi mesin contoh yang rusak, per skenario demo; tidak pernah tercampur dengan kondisi operasional. */
+  private readonly demo = new Map<string, PumpStatus>();
+  map: Record<string, PumpStatus> = new Proxy({} as Record<string, PumpStatus>, {
+    get: (shared, key) => { const scope = key === DEMO_PUMP && demoScope(); return scope ? this.demo.get(scope.scenario) : Reflect.get(shared, key); },
+    set: (shared, key, value) => { const scope = key === DEMO_PUMP && demoScope(); if (scope) { this.demo.set(scope.scenario, value); return true; } return Reflect.set(shared, key, value); },
+  });
   auto = { enabled: true };
 }

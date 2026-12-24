@@ -54,9 +54,4 @@ describe('Halaman mesin', () => {
     expect(screen.queryByRole('heading', { name: 'Mesin berjalan normal' })).toBeNull();
   });
 
-  it('explains in the demo why a new check is not possible', () => {
-    show(ov(critical), { demo: true });
-    expect((screen.getByRole('button', { name: 'Periksa mesin ini' }) as HTMLButtonElement).disabled).toBe(true);
-    expect(screen.getByText('Pemeriksaan baru tidak tersedia di mode demo.')).toBeTruthy();
-  });
 });

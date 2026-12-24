@@ -2,6 +2,7 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import { api } from '../api';
 import { errorMessage, RequestState, usePolling } from '../usePolling';
 import { fmtTime } from './ui';
+import EmailPreview from './EmailPreview';
 
 export default function NotificationBell({ onOpenCase, demo = false }: { onOpenCase: (id: string) => void; demo?: boolean }) {
   const load = useCallback(async (signal: AbortSignal) => {
@@ -32,7 +33,7 @@ export default function NotificationBell({ onOpenCase, demo = false }: { onOpenC
       {demo && <p className="sub">Mode demo: pemberitahuan hanya bisa dilihat.</p>}
       {inbox.data && <>{!demo && <button type="button" className="btn sm" disabled={busy || !unread} onClick={async () => {
         setBusy(true); setError(''); try { await api.readInbox(inbox.data?.notifications[0]?.id ?? 0); await inbox.refresh(); } catch (failure: unknown) { setError(errorMessage(failure)); } finally { setBusy(false); }
-      }}>Tandai semua dibaca</button>}<ul className="notification-list">{inbox.data.notifications.map((item) => <li key={item.id} className={item.read ? '' : 'unread'}><p>{item.message}</p><span className="sub">{fmtTime(item.ts)}, untuk {item.recipient}</span></li>)}</ul>{inbox.data.notifications.length === 0 && <p className="sub">Belum ada pemberitahuan.</p>}</>}
+      }}>Tandai semua dibaca</button>}<ul className="notification-list">{inbox.data.notifications.map((item) => <li key={item.id} className={item.read ? '' : 'unread'}>{item.case_id ? <EmailPreview recipient={item.recipient} message={item.message} onOpen={() => { if (details.current) details.current.open = false; onOpenCase(item.case_id!); }} /> : <p>{item.message}</p>}<span className="sub">{fmtTime(item.ts)}, untuk {item.recipient}</span></li>)}</ul>{inbox.data.notifications.length === 0 && <p className="sub">Belum ada pemberitahuan.</p>}</>}
     </section>
   </details>;
 }

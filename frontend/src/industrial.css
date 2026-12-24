@@ -509,7 +509,6 @@ ol.route { list-style: none; margin: 0; padding-left: 0; padding-right: 0; }
 .board-summary b { font-size: 0.95rem; font-weight: 500; color: var(--text); }
 .board-summary .is-bad { background: var(--bad-bg); } .board-summary .is-bad b { color: var(--bad); }
 .board-summary .is-warn { background: var(--warn-bg); } .board-summary .is-warn b { color: var(--warn); }
-.side-note { margin: 0 20px 10px; }
 .fleet-cols, .machine-pick { display: grid; grid-template-columns: minmax(220px, 1.6fr) minmax(150px, 0.9fr) minmax(170px, 1.3fr) minmax(150px, 1fr); gap: 16px; align-items: center; }
 .fleet-cols { padding: 10px 20px; margin-right: 128px; font-size: 0.74rem; font-weight: 500; color: var(--faint); }
 .fleet-cols > span:last-child { display: none; }

@@ -417,7 +417,6 @@
  "Ringkasan keadaan": "状态概览",
  "Normal": "正常",
  "Masalah": "问题",
- "Pemeriksaan baru tidak tersedia di mode demo.": "演示模式下无法进行新检查。",
  "Keadaan": "状态",
  "Dugaan": "判断",
  "Keyakinan model": "模型置信度",
@@ -558,7 +557,6 @@
  "Belum tersedia": "暂不可用",
  "Pemeriksaan {0}": "检查 {0}",
  "Buka masalah {0} untuk membaca dugaan sistem dan memutuskan siapa yang memeriksa.": "打开问题 {0}，查看系统判断并决定由谁检查。",
- "Pilih bagian yang merah atau kuning di daftar bawah ini, lalu periksa kebutuhan suku cadangnya.": "从下方列表选择红色或黄色部件，然后检查备件需求。",
  "Tekan Periksa mesin ini. Sistem akan mencatat masalahnya dan menyarankan langkah perbaikan.": "点击“检查这台机器”。系统会记录问题并建议维修步骤。",
  "Masukkan angka yang valid.": "请输入有效数字。",
  "Nilai minimum {0}.": "最小值为 {0}。",
@@ -1653,5 +1651,12 @@
  "Ganti seal kit katup": "更换阀门密封套件",
  "Risiko {0}": "{0}风险",
  "Buat akun teknisi": "创建技术员账户",
- "Buat akun supervisor": "创建主管账户"
+ "Buat akun supervisor": "创建主管账户",
+ "Pratinjau email": "邮件预览",
+ "Simulasi, tidak dikirim": "模拟，未发送",
+ "Kepada": "收件人",
+ "Subjek": "主题",
+ "Perlu persetujuan Anda": "需要您批准",
+ "Pemberitahuan pekerjaan": "工作通知",
+ "Email yang akan diterima": "将会收到的邮件"
 }

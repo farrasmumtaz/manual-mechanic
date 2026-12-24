@@ -37,6 +37,11 @@ export class ApiController {
     if (r && typeof r === 'object' && (r as any).error) throw bad((r as any).error);
     return r;
   }
+  /** Keputusan hanya boleh diambil pada kasus milik lingkup yang sama: sesi demo ini, atau data operasional. */
+  private async ownCase(id: string, req?: Request) {
+    const current = await this.cases.get(id);
+    if (current && (current.demo_session_id ?? null) !== demoId(req)) throw bad('kasus tidak ditemukan', 404);
+  }
   /** Peran demo (header x-role). Bukan autentikasi sungguhan; hanya memisahkan hak persetujuan. */
   private needSupervisor(role?: string) {
     if (!canSupervise(role)) throw bad('Hanya owner atau supervisor yang dapat menyetujui atau menolak.', 403);
@@ -120,8 +125,8 @@ export class ApiController {
   @Post('chat')
   @RatePolicy('ai')
   @UsePipes(new ValidationPipe({ whitelist: true, forbidNonWhitelisted: true, transform: true }))
-  async chat(@Body() b: ChatDto, @Req() req?: Request) {
-    const result = await this.agent.chat(b.message, b.case_id ?? null, b.use_llm, b.history, b.image, !!demoId(req));
+  async chat(@Body() b: ChatDto) {
+    const result = await this.agent.chat(b.message, b.case_id ?? null, b.use_llm, b.history, b.image);
     if (!result.case?.id) return result;
     try { return { ...result, action_summary: await this.cases.actionSummary(result.case.id) }; }
     // A summary read failure must not encourage retrying an action that already succeeded.
@@ -500,7 +505,8 @@ export class ApiController {
   }
 
   @Post('cases/:id/answer')
-  async answer(@Param('id') id: string, @Body() b: AnswerDto) {
+  async answer(@Param('id') id: string, @Body() b: AnswerDto, @Req() req?: Request) {
+    await this.ownCase(id, req);
     return this.fail(await this.agent.continueCase(id, b.text));
   }
 
@@ -508,14 +514,16 @@ export class ApiController {
   @SetMetadata('roles', ['supervisor'])
   async approve(@Param('id') id: string, @Headers('x-role') role?: string, @Req() req?: Request) {
     this.needSupervisor(role);
+    await this.ownCase(id, req);
     const actor = req && typeof this.auth?.current === 'function' ? (await this.auth.current(req))?.username ?? (role || 'supervisor') : (role || 'supervisor');
     return this.fail(await this.agent.approve(id, actor));
   }
 
   @Post('cases/:id/reject')
   @SetMetadata('roles', ['supervisor'])
-  async reject(@Param('id') id: string, @Body() b: RejectDto, @Headers('x-role') role?: string) {
+  async reject(@Param('id') id: string, @Body() b: RejectDto, @Headers('x-role') role?: string, @Req() req?: Request) {
     this.needSupervisor(role);
+    await this.ownCase(id, req);
     return this.fail(await this.agent.reject(id, b?.note ?? ''));
   }
 
@@ -556,7 +564,13 @@ export class ApiController {
 
   @Get('notifications')
   async notifications(@Req() req?: Request) {
-    if (demoId(req)) return []; // notifikasi agent selalu operasional; notifikasi PO demo ada di detail PO
+    // Sesi demo tidak mencatat notifikasi; pesan simulasinya dibaca dari jejak kasus. Notifikasi PO demo ada di detail PO.
+    if (demoId(req)) {
+      const cases = await this.db.client.maintenanceCase.findMany({ where: { demo_session_id: demoId(req) }, select: { id: true, trace: true } });
+      return cases.flatMap(({ id, trace }) => (Array.isArray(trace) ? trace as { tool?: string; ts: number; args?: { recipient: string; message: string } }[] : [])
+        .filter((step) => step.tool === 'send_notification' && step.args).map((step) => ({ ts: step.ts, recipient: step.args!.recipient, message: step.args!.message, status: 'disimulasikan', case_id: id })))
+        .sort((a, b) => b.ts - a.ts).map((item, index, all) => ({ id: all.length - index, ...item }));
+    }
     const r = await this.db.q('SELECT * FROM notifications ORDER BY id DESC LIMIT 40');
     return r.map((x: any) => ({ ...x, id: num(x.id), ts: num(x.ts) }));
   }

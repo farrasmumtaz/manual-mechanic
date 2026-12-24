@@ -163,22 +163,25 @@ describe('ManualMechanic v2 — Isolated Demo Session Acceptance Suite (AC-15)',
       .set('x-mm-client', 'web')
       .send({ operationId: '00000000-0000-4000-8000-000000000001', delta: 5, expectedStock: before, reason: 'demo mencoba ubah stok asli' })
       .expect(403);
-    await agent.post('/api/cases/C-0001/approve').set('x-mm-client', 'web').expect(403);
+    const operational = await db.client.maintenanceCase.create({ data: { id: 'C-OPS-DEMO', pump_id: 'Pump-03', status: 'menunggu_persetujuan', state: {}, trace: [], created_at: 1, updated_at: 1, mode: 'policy' } });
+    for (const decision of ['approve', 'reject', 'answer']) {
+      await agent.post(`/api/cases/${operational.id}/${decision}`).set('x-mm-client', 'web').send(decision === 'answer' ? { text: 'x' } : decision === 'reject' ? { note: 'x' } : {}).expect(404);
+    }
     await agent.post('/api/work-orders/WO-0001/complete').set('x-mm-client', 'web').send({ root_cause: 'x', action: 'y' }).expect(403);
-    await agent.post('/api/diagnose').set('x-mm-client', 'web').send({ pump_id: 'Pump-03', complaint: '' }).expect(403);
 
-    // Chat boleh dipakai, tetapi tidak boleh meninggalkan jejak di data operasional atau membaca kasusnya.
-    const counts = () => Promise.all([db.client.maintenanceCase.count(), db.client.workOrder.count(), db.client.purchaseRequest.count(), db.client.notification.count()]);
+    // Chat menyimpan kasusnya di sesi demo dan tidak pernah membuka kasus operasional.
+    const counts = () => Promise.all([db.client.maintenanceCase.count({ where: { demo_session_id: null } }), db.client.workOrder.count({ where: { demo_session_id: null } }), db.client.purchaseRequest.count(), db.client.notification.count()]);
     const saved = await counts();
     for (const message of ['Pump-03 oli cepat panas', 'Urutan prioritas semua unit', 'daftar work order', 'kenapa begitu?']) {
-      const reply = await agent.post('/api/chat').set('x-mm-client', 'web').send({ message, use_llm: false, case_id: 'C-0001' }).expect(201);
-      expect(reply.body.case).toBeNull();
-      expect(reply.body.reply).not.toMatch(/WO-\d/);
+      const reply = await agent.post('/api/chat').set('x-mm-client', 'web').send({ message, use_llm: false, case_id: operational.id }).expect(201);
+      expect(reply.body.case?.id).not.toBe(operational.id);
     }
     expect(await counts()).toEqual(saved);
 
     const after = (await db.client.inventory.findUnique({ where: { part_id: 'SP-001' } }))!.stock;
     expect(after).toBe(before);
+    expect(await db.client.maintenanceCase.findUnique({ where: { id: operational.id } })).toEqual(operational);
+    await db.client.maintenanceCase.delete({ where: { id: operational.id } });
     // Reads and sandbox procurement still work.
     await agent.get('/api/procurement/purchase-orders').expect(200);
   });

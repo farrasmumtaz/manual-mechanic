@@ -188,6 +188,8 @@ it('holds forged low-risk/approved arguments and persists an executable plan for
     .mockResolvedValueOnce(response([{ text: 'Foto tambahan dapat dijelaskan, keputusan tetap menunggu supervisor.' }]));
   const result = await agent.chat('Pump-91 oli panas', null, true);
   expect(result.case).toMatchObject({ pump_id: 'Pump-91', status: 'menunggu_persetujuan', mode: 'llm', plan: { fault: 'pump', risk: 'tinggi' } });
+  const told = await db.client.notification.findMany({ where: { recipient: 'supervisor', message: { startsWith: 'PERSETUJUAN DIPERLUKAN Pump-91' } } });
+  expect(told).toHaveLength(1);
   expect(result.case.plan.citation).not.toBe('belum ada sitasi');
   expect(await db.client.workOrder.count({ where: { pump_id: 'Pump-91' } })).toBe(0);
   const image = { mimeType: 'image/png', data: 'iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+j5lEAAAAASUVORK5CYII=' };
@@ -416,27 +418,6 @@ it('V.0.3 policy high-risk action requires supervisor approval and cannot execut
   await expect(api.approve(result.id, 'supervisor')).rejects.toMatchObject({ status: 400 });
   expect(await db.client.workOrder.count({ where: { case_id: result.id } })).toBe(1);
   expect(network).not.toHaveBeenCalled();
-}));
-
-it('analyses a unit in demo mode without saving, even when the model asks for a work order', async () => fixture(async () => {
-  const counts = () => Promise.all([db.client.maintenanceCase.count(), db.client.workOrder.count(), db.client.notification.count()]);
-  const before = await counts();
-  const fetch = jest.spyOn(global, 'fetch')
-    .mockResolvedValueOnce(response([{ functionCall: { name: 'classify_fault', args: { pump_id: 'Pump-91' } } }]))
-    .mockResolvedValueOnce(response([{ functionCall: { name: 'create_work_order', args: order } }]))
-    .mockResolvedValueOnce(response([{ text: 'Ada kebocoran pompa.' }]));
-  const result = await agent.chat('Kenapa begitu?', 'C-0001', true, [{ from: 'user', text: 'Pump-91 oli panas' }], undefined, true);
-  expect(result).toMatchObject({ case: null });
-  expect(result.reply).toContain('Ada kebocoran pompa.');
-  expect(result.reply).toContain('Mode demo:');
-  const bodies = fetch.mock.calls.map(([, init]) => String((init as RequestInit).body));
-  const offered = JSON.parse(bodies[0]).tools[0].function_declarations.map((tool: { name: string }) => tool.name);
-  expect(offered).toContain('classify_fault');
-  expect(offered).not.toEqual(expect.arrayContaining(['create_work_order']));
-  expect(offered).not.toEqual(expect.arrayContaining(['search_history']));
-  expect(bodies[1]).toContain('Dengan akun,');
-  expect(bodies[2]).toContain('hanya membaca data');
-  expect(await counts()).toEqual(before);
 }));
 
 it('answers the ready-made question about all machines from their status while the LLM is on', async () => fixture(async () => {

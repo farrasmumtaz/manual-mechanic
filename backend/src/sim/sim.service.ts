@@ -2,6 +2,7 @@ import { Injectable, Logger } from '@nestjs/common';
 import * as fs from 'fs';
 import * as path from 'path';
 import { CONFIG } from '../config';
+import { DEMO_FAULTS, DEMO_PUMP, demoScope } from '../demo-scope';
 import { COMP_KEYS, DISPLAY_SENSORS, asObj, now } from '../domain';
 import { DbService } from '../db/db.service';
 
@@ -20,6 +21,8 @@ const TOP_UP_EVERY = 30;
 /** Readings written per pump in one top-up: enough for the model window (CONFIG.WINDOW). */
 const TOP_UP_MAX = 40;
 const TOP_UP_LOCK = 157002;
+/** Jumlah siklus terakhir yang rusak pada mesin contoh sesi demo. */
+const DEMO_FAULT_CYCLES = 12;
 
 /**
  * Simulator sensor: memutar ulang siklus NYATA dari bank profiles.json (diekspor oleh ml/train.py; untuk putar ulang demo, bukan evaluasi).
@@ -147,8 +150,25 @@ export class SimService {
     }
   }
 
+  /** Pembacaan mesin contoh pada sesi demo: sehat, lalu rusak pada siklus terakhir. Tidak ditulis ke database. */
+  private demoReadings(limit: number): Reading[] | null {
+    const scope = demoScope();
+    const fault = scope && DEMO_FAULTS[scope.scenario];
+    if (!fault) return null;
+    const t = now(), { healthy, banks } = this.profiles;
+    return Array.from({ length: limit }, (_, i) => {
+      const age = limit - 1 - i, broken = age < DEMO_FAULT_CYCLES;
+      const bank = broken && 'bank' in fault ? banks[fault.bank][fault.level] : healthy;
+      const features = this.vec2obj(bank[age % bank.length]);
+      if (broken && 'dropout' in fault) { features[`${fault.dropout}_mean`] = 0; features[`${fault.dropout}_std`] = 0; }
+      return { id: `demo:${scope.scenario}:${age}`, ts: t - age * CONFIG.TICK_SECONDS, features };
+    });
+  }
+
   async recent(id: string, n: number): Promise<Reading[]> {
     const limit = Math.max(1, Math.min(Number.isFinite(n) ? Math.trunc(n) : 1, 300));
+    const demo = id === DEMO_PUMP ? this.demoReadings(limit) : null;
+    if (demo) return demo;
     if (CONFIG.SIM_ENABLED && this.state[id]) {
       if (!this.ring[id]) {
         const rows = await this.db.q('SELECT ts, features FROM sensor_readings WHERE pump_id=$1 ORDER BY id DESC LIMIT $2', [id, KEEP]);
