@@ -1721,5 +1721,9 @@
  "Manual spesifik pabrikan belum berlaku untuk aset ini; gunakan referensi umum dan verifikasi manual resmi bersama teknisi.": "尚无适用于此机器的制造商手册。请使用通用资料，并与技术员核对官方手册。",
  "Riwayat perbaikan terverifikasi masih kosong; tidak menghalangi diagnosis atau inspeksi.": "尚无已核实的维修历史。这不影响诊断或检查。",
  "Verifikasi teknis komponen/part oleh teknisi belum tercatat; draf PO memerlukan verifikasi teknis.": "尚未记录技术员对部件的检查。起草采购订单需要该检查。",
- "Detektor anomali menandai kondisi abnormal sementara classifier memilih normal (indikasi dini).": "一项检测认为读数异常，而另一项判断为正常（早期迹象）。"
+ "Detektor anomali menandai kondisi abnormal sementara classifier memilih normal (indikasi dini).": "一项检测认为读数异常，而另一项判断为正常（早期迹象）。",
+ "Perlu dibelikan": "需要采购",
+ "Pekerjaan sudah ditutup": "工单已关闭",
+ "Buat pembelian": "创建采购",
+ "Buat pembelian untuk {0}": "为 {0} 创建采购"
 }
