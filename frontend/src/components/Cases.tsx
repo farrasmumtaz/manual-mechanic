@@ -29,12 +29,12 @@ function caseAge(ts: number | null | undefined) {
   return `${Math.floor(minutes / 1440)} hari lalu`;
 }
 
-type CaseProps = { role: Role; labels: Record<string, string>; flash: (m: string) => void; onChanged: () => void; overview?: Overview | null; updated?: number | null; onOpenUnit?: (id: string) => void; authenticated?: boolean; onHome?: () => void; onOpenProcurement?: (pumpId: string, componentId: string) => void };
+type CaseProps = { role: Role; labels: Record<string, string>; flash: (m: string) => void; onChanged: () => void; overview?: Overview | null; updated?: number | null; onOpenUnit?: (id: string) => void; authenticated?: boolean; demo?: boolean; onHome?: () => void; onOpenProcurement?: (pumpId: string, componentId: string) => void };
 
 /** Sensor text for reading, not for logs: 157.449 becomes 157,4. */
 const short = (text: string) => text.replace(/\b(\d+)\.(\d)\d*\b/g, '$1,$2').replace(/ C\b/g, ' °C');
 
-export function CaseDetail({ id, role, labels, flash, onChanged, overview, updated, onOpenUnit, onSelectCase, onHome, onOpenProcurement, authenticated = false }: CaseProps & { id: string; onSelectCase?: (id: string) => void }) {
+export function CaseDetail({ id, role, labels, flash, onChanged, overview, updated, onOpenUnit, onSelectCase, onHome, onOpenProcurement, authenticated = false, demo = false }: CaseProps & { id: string; onSelectCase?: (id: string) => void }) {
   const load = useCallback((signal: AbortSignal) => api.getCase(id, signal), [id]);
   const detail = usePolling(load, 30000, true, ['case', id]);
   const c = detail.data;
@@ -45,7 +45,7 @@ export function CaseDetail({ id, role, labels, flash, onChanged, overview, updat
     // With real accounts, the server refuses a technician who cannot sign in, so the list must know that too.
     if (!authenticated) return (await api.technicians(signal)).map((t) => ({ ...t, canSignIn: true }));
     return (await api.team(signal)).technicians.map((t) => ({ ...t, canSignIn: t.user?.active === true }));
-  }, enabled: isSup && c?.status === 'menunggu_persetujuan' && !!c.plan }, queryClient);
+  }, enabled: isSup && !demo && c?.status === 'menunggu_persetujuan' && !!c.plan }, queryClient);
   const [text, setText] = useState('');
   const [note, setNote] = useState('');
   const [chosen, setChosen] = useState('');
@@ -197,7 +197,7 @@ export function CaseDetail({ id, role, labels, flash, onChanged, overview, updat
       : <section><h2>Langkah berikutnya</h2><p>{step}{who !== 'Tidak ada' && who !== 'Sistem' ? `, oleh ${who.toLowerCase()}` : ''}.</p>
         {actionError && <p className="form-error" role="alert">{actionError}</p>}
         {open && open.length > 0 && <ul className="plain-list">{open.map(orderLine)}</ul>}
-        {isSup && open?.map((o) => <button key={o.id} className={`btn big${o.technician ? '' : ' primary'}`} onClick={() => setAssigning(o.id)}>{o.technician ? `Ganti teknisi ${open.length > 1 ? o.id : ''}` : `Tugaskan teknisi ${open.length > 1 ? o.id : ''}`}</button>)}
+        {isSup && !demo && open?.map((o) => <button key={o.id} className={`btn big${o.technician ? '' : ' primary'}`} onClick={() => setAssigning(o.id)}>{o.technician ? `Ganti teknisi ${open.length > 1 ? o.id : ''}` : `Tugaskan teknisi ${open.length > 1 ? o.id : ''}`}</button>)}
         {supply && !['selesai', 'ditolak', 'tidak_ada_gangguan'].includes(c.status) && <button className="btn big" onClick={supply}>Siapkan suku cadang</button>}</section>;
   }
 

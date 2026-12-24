@@ -37,9 +37,8 @@ function useFlip(keys: string[]) {
   return (key: string) => (el: HTMLElement | null) => { if (el) nodes.current.set(key, el); else nodes.current.delete(key); };
 }
 
-export default function ControlSide({ ov, demo = false, selected, onSelect, onOpenUnit, onOpenCase, onOpenCases, onOpenProcurement, flash, refresh }: {
+export default function ControlSide({ ov, selected, onSelect, onOpenUnit, onOpenCase, onOpenCases, onOpenProcurement, flash, refresh }: {
   ov: Overview;
-  demo?: boolean;
   selected: string | null;
   onSelect: (id: string | null) => void;
   onOpenUnit: (id: string) => void;
@@ -93,9 +92,8 @@ export default function ControlSide({ ov, demo = false, selected, onSelect, onOp
             <span><b>{count('normal')}</b> Normal</span>
             <span><b>{cases.data ? openCases.length : '—'}</b> Masalah</span>
           </div>
-          <button type="button" className="btn sm primary" disabled={busy || demo} onClick={triage}>{busy ? 'Memeriksa…' : 'Periksa mesin bermasalah'}</button>
+          <button type="button" className="btn sm primary" disabled={busy} onClick={triage}>{busy ? 'Memeriksa…' : 'Periksa mesin bermasalah'}</button>
         </header>
-        {demo && <p className="sub side-note">Pemeriksaan baru tidak tersedia di mode demo.</p>}
         <div className="fleet-cols" aria-hidden="true"><span>Mesin</span><span>Keadaan</span><span>Dugaan</span><span>Keyakinan model</span><span /></div>
         <ul className="machine-list">
           {ranked.map((p) => {

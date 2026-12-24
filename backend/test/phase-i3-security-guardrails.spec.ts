@@ -35,9 +35,9 @@ describe('Phase I3: Security & AI Guardrail Integration Testing', () => {
     };
     await expect(guard.canActivate(ctx)).rejects.toMatchObject({ status: 401 });
 
-    // Demo session blocked from operational POST /api/diagnose and GET /api/developer/performance
+    // Demo session blocked from operational POST /api/auto and GET /api/developer/performance
     expect(() =>
-      assertDemoRequestAllowed({ method: 'POST', originalUrl: '/api/diagnose' } as any),
+      assertDemoRequestAllowed({ method: 'POST', originalUrl: '/api/auto' } as any),
     ).toThrow(ForbiddenException);
     expect(() =>
       assertDemoRequestAllowed({ method: 'GET', originalUrl: '/api/developer/performance' } as any),

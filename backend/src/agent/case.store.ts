@@ -1,5 +1,6 @@
 import { Injectable } from '@nestjs/common';
 import { DbService } from '../db/db.service';
+import { demoSessionId } from '../demo-scope';
 import { FAULT_LABEL, asObj, now } from '../domain';
 import { ToolsService } from '../tools/tools.service';
 
@@ -59,12 +60,12 @@ export class CaseStore {
   async reserve(pumpId: string, complaint = '') {
     return this.db.transaction(async () => {
       await this.db.q('SELECT id FROM pumps WHERE id=$1 FOR UPDATE', [pumpId]);
-      const existing = await this.db.client.maintenanceCase.findFirst({ where: { pump_id: pumpId, demo_session_id: null, status: { in: OPEN_STATUSES } } });
+      const existing = await this.db.client.maintenanceCase.findFirst({ where: { pump_id: pumpId, demo_session_id: demoSessionId(), status: { in: OPEN_STATUSES } } });
       if (existing) return { id: existing.id, existing: true };
-      const activeOrder = await this.db.client.workOrder.findFirst({ where: { pump_id: pumpId, demo_session_id: null, case_id: { not: null }, status: { notIn: ['selesai', 'dibatalkan'] } }, select: { case_id: true } });
+      const activeOrder = await this.db.client.workOrder.findFirst({ where: { pump_id: pumpId, demo_session_id: demoSessionId(), case_id: { not: null }, status: { notIn: ['selesai', 'dibatalkan'] } }, select: { case_id: true } });
       if (activeOrder?.case_id) return { id: activeOrder.case_id, existing: true };
       const id = await this.db.nextId('C', 'cases');
-      await this.db.client.maintenanceCase.create({ data: { id, pump_id: pumpId, status: 'diproses', state: { pump_id: pumpId, complaint }, trace: [], created_at: now(), updated_at: now(), mode: 'policy' } });
+      await this.db.client.maintenanceCase.create({ data: { id, pump_id: pumpId, demo_session_id: demoSessionId(), status: 'diproses', state: { pump_id: pumpId, complaint }, trace: [], created_at: now(), updated_at: now(), mode: 'policy' } });
       return { id, existing: false };
     });
   }
@@ -75,9 +76,9 @@ export class CaseStore {
     const t = now();
     const exists = await this.db.one('SELECT id FROM cases WHERE id=$1', [caseId]);
     if (!exists) {
-      await this.db.x('INSERT INTO cases (id,pump_id,status,fault,confidence,risk,summary,trace,state,created_at,updated_at,mode) VALUES ($1,$2,$3,$4,$5,$6,$7,$8::jsonb,$9::jsonb,$10,$11,$12)',
+      await this.db.x('INSERT INTO cases (id,pump_id,status,fault,confidence,risk,summary,trace,state,created_at,updated_at,mode,demo_session_id) VALUES ($1,$2,$3,$4,$5,$6,$7,$8::jsonb,$9::jsonb,$10,$11,$12,$13)',
         [caseId, state?.pump_id ?? null, status, o.fault ?? null, o.conf ?? null, o.risk ?? null, o.summary ?? null,
-          JSON.stringify(trace.items), JSON.stringify(state ?? {}), t, t, o.mode ?? 'policy']);
+          JSON.stringify(trace.items), JSON.stringify(state ?? {}), t, t, o.mode ?? 'policy', demoSessionId()]);
     } else {
       await this.db.x('UPDATE cases SET status=$1, fault=$2, confidence=$3, risk=$4, summary=$5, trace=$6::jsonb, state=$7::jsonb, updated_at=$8, pump_id=$10, mode=COALESCE($11,mode) WHERE id=$9',
         [status, o.fault ?? null, o.conf ?? null, o.risk ?? null, o.summary ?? null, JSON.stringify(trace.items), JSON.stringify(state ?? {}), t, caseId, state?.pump_id ?? null, o.mode ?? null]);
@@ -104,6 +105,6 @@ export class CaseStore {
   }
 
   openFor(pumpId: string) {
-    return this.db.one("SELECT id FROM cases WHERE pump_id=$1 AND demo_session_id IS NULL AND status IN ('diproses','menunggu_klarifikasi','menunggu_persetujuan') ORDER BY created_at DESC", [pumpId]);
+    return this.db.one("SELECT id FROM cases WHERE pump_id=$1 AND demo_session_id IS NOT DISTINCT FROM $2::text AND status IN ('diproses','menunggu_klarifikasi','menunggu_persetujuan') ORDER BY created_at DESC", [pumpId, demoSessionId()]);
   }
 }

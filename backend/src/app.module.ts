@@ -18,6 +18,7 @@ import { A2aAdapterService } from './a2a/a2a.adapter';
 import { A2aController } from './a2a/a2a.controller';
 import { ModelGatewayService } from './llm/model-gateway.service';
 import { ApiController } from './api/api.controller';
+import { DemoScopeInterceptor } from './api/demo-scope.interceptor';
 import { DbModule } from './db/db.module';
 import { MlService } from './ml/ml.service';
 import { MonitorService } from './monitor/monitor.service';
@@ -55,6 +56,7 @@ import { ProcurementController } from './procurement/procurement.controller';
     ToolsService,
     NotificationDispatcher,
     { provide: APP_INTERCEPTOR, useClass: OutboxFlushInterceptor },
+    { provide: APP_INTERCEPTOR, useClass: DemoScopeInterceptor },
     CaseStore,
     ModelGatewayService,
     LlmService,

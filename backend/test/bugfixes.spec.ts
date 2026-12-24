@@ -102,7 +102,7 @@ describe('Regression tests for audited backend bugs', () => {
     expect(res.reply).toBe('Analisis Pump-10');
 
     await agent.chat('daftar work order');
-    expect(db.q).toHaveBeenCalledWith(expect.stringContaining("status NOT IN ('selesai','dibatalkan')"));
+    expect(db.q).toHaveBeenCalledWith(expect.stringContaining("status NOT IN ('selesai','dibatalkan')"), [null]);
   });
 
   it('rejects continuing an LLM case via continueCase and uses a transaction lock', async () => {

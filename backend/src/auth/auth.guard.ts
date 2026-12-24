@@ -8,12 +8,12 @@ import { DemoSessionService } from '../procurement/demo-session.service';
 const DEMO_BLOCKED_PREFIXES = ['/api/profile', '/api/technicians', '/api/auto', '/api/scenario', '/api/developer/performance'];
 /**
  * Mutations a demo session may perform. Every service behind these prefixes scopes its writes
- * by demo_session_id. Any other write (case approval, stock adjustment, work order completion,
- * diagnose that can create operational cases) would touch operational data and is refused.
- * Chat is allowed because the controller runs demo sessions without saving cases or actions.
+ * by demo_session_id. Any other write (stock adjustment, work order completion or assignment,
+ * team management) would touch operational data and is refused.
+ * The agent paths are allowed because DemoScopeInterceptor keeps everything they save inside the session.
  */
 const DEMO_WRITE_PREFIXES = ['/api/demo/', '/api/verifications', '/api/procurement/', '/api/case-history/'];
-const DEMO_CHAT_PATH = '/api/chat';
+const DEMO_AGENT_PATHS = /^\/api\/(?:chat|diagnose|triage|cases\/[^/]+\/(?:answer|approve|reject))$/;
 const READ_METHODS = ['GET', 'HEAD', 'OPTIONS'];
 
 /** Throws when a request made with a demo session would reach operational endpoints. */
@@ -22,7 +22,7 @@ export function assertDemoRequestAllowed(req: Request): void {
   if (DEMO_BLOCKED_PREFIXES.some((prefix) => path.startsWith(prefix))) {
     throw new ForbiddenException('Endpoint operasional tidak dapat diakses dari sesi demo.');
   }
-  if (!READ_METHODS.includes(req.method) && path !== DEMO_CHAT_PATH && !DEMO_WRITE_PREFIXES.some((prefix) => path === prefix.replace(/\/$/, '') || path.startsWith(prefix))) {
+  if (!READ_METHODS.includes(req.method) && !DEMO_AGENT_PATHS.test(path) && !DEMO_WRITE_PREFIXES.some((prefix) => path === prefix.replace(/\/$/, '') || path.startsWith(prefix))) {
     throw new ForbiddenException('Sesi demo hanya dapat mengubah data sandbox demo, bukan data operasional.');
   }
 }

@@ -3,6 +3,7 @@ import { AgentService } from '../agent/agent.service';
 import { CaseStore } from '../agent/case.store';
 import { CONFIG } from '../config';
 import { DbService } from '../db/db.service';
+import { DEMO_PUMP, demoScope, runOutsideDemo } from '../demo-scope';
 import { now, staleReading } from '../domain';
 import { RagService } from '../rag/rag.service';
 import { SimService } from '../sim/sim.service';
@@ -11,6 +12,8 @@ import { classifyStatusState, PumpStatus, StatusStore } from './status.store';
 
 /** Tanpa timer, satu instance memeriksa pemicu agent otomatis paling sering tiap jeda ini. */
 const READ_AUTO_EVERY = 30;
+/** Jeda sebelum mesin contoh sesi demo dinilai ulang setelah layanan ML gagal, dalam detik. */
+const DEMO_RETRY = 10;
 /** Pada jalur tanpa timer, unit yang sama tidak didiagnosis ulang otomatis sebelum jeda ini. */
 const READ_AUTO_COOLDOWN = 1800;
 
@@ -22,6 +25,7 @@ export class MonitorService implements OnApplicationBootstrap, OnModuleDestroy {
   private busy = false;
   private refreshing: Promise<void> | null = null;
   private lastReadAuto = 0;
+  private readonly demoChecks = new Map<string, { at: number; done: Promise<void> }>();
 
   constructor(private db: DbService, private sim: SimService, private tools: ToolsService, private agent: AgentService,
     private cases: CaseStore, private rag: RagService, private status: StatusStore) {}
@@ -62,9 +66,23 @@ export class MonitorService implements OnApplicationBootstrap, OnModuleDestroy {
     };
   }
 
+  /** Sensor mesin contoh tetap sama selama sesi, jadi cukup dinilai sekali per skenario. */
+  async ensureDemoStatus() {
+    const scope = demoScope();
+    const current = this.status.map[DEMO_PUMP];
+    if (!scope || (current && current.state !== 'ml_error')) return;
+    // Permintaan yang datang bersamaan menunggu pemeriksaan yang sama; layanan ML yang gagal dicoba lagi setelah jeda.
+    let check = this.demoChecks.get(scope.scenario);
+    if (!check || now() - check.at > DEMO_RETRY) {
+      check = { at: now(), done: this.computeStatus(DEMO_PUMP).then((status) => { this.status.map[DEMO_PUMP] = status; }) };
+      this.demoChecks.set(scope.scenario, check);
+    }
+    await check.done;
+  }
+
   async refreshStatus() {
     if (this.refreshing) return this.refreshing;
-    this.refreshing = this.updateStatus();
+    this.refreshing = runOutsideDemo(() => this.updateStatus());
     try { await this.refreshing; } finally { this.refreshing = null; }
   }
 
@@ -92,7 +110,9 @@ export class MonitorService implements OnApplicationBootstrap, OnModuleDestroy {
   }
 
   /** Host serverless tidak punya timer, jadi pembacaan overview yang memeriksa unit dan memicu agent otomatis. */
-  async refreshOnRead() {
+  refreshOnRead() { return runOutsideDemo(() => this.refreshAndDiagnose()); }
+
+  private async refreshAndDiagnose() {
     await this.refreshStatus();
     try {
       const saved = await this.db.client.auditEvent.findFirst({ where: { entity_type: 'monitor', entity_id: 'auto' }, orderBy: { id: 'desc' }, select: { changes: true } });
