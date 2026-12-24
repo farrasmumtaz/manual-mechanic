@@ -2,6 +2,7 @@ import { Injectable, Logger, Optional } from '@nestjs/common';
 import { CONFIG } from '../config';
 import { assessRisk, COMP_KEYS, DISPLAY_SENSORS, FAULT_LABEL, FAULT_QUERY, type MaintenancePlan, asObj, now, staleReading } from '../domain';
 import { DbService } from '../db/db.service';
+import { demoScope, demoSessionId } from '../demo-scope';
 import { Analysis, MlService } from '../ml/ml.service';
 import { ProcurementService } from '../procurement/procurement.service';
 import { eligibleCompatibility } from '../procurement/component-compatibility';
@@ -120,13 +121,14 @@ export class ToolsService {
     const stale = staleReading(rows[0].ts);
     if (stale) return { error: stale, stale: true };
     const version = rows[0].id ?? rows[0].ts;
-    const hit = this.cache.get(pump_id);
+    const key = `${pump_id}:${demoScope()?.scenario ?? ''}`;
+    const hit = this.cache.get(key);
     if (hit && hit.version === version) return hit.a;
     const feats = rows[0].features;
     try {
       const raw = await this.ml.predict(feats);
       const a = this.ml.toAnalysis(raw, this.names);
-      this.cache.set(pump_id, { version, a });
+      this.cache.set(key, { version, a });
       return a;
     } catch (e: any) {
       return { error: `layanan ML gagal: ${e?.message ?? e}` };
@@ -212,15 +214,43 @@ export class ToolsService {
       ...(research ? { scientific_results: research.hits, scientific_abstained: research.abstained } : {}) };
   }
 
+  /**
+   * Referensi baca-saja dari manual pabrikan yang produk atau mereknya disebut pengguna (contoh: HAB, PGH, Rexroth).
+   * Sengaja bukan tool dan terpisah dari search_manual: hasilnya tidak pernah menjadi dasar diagnosis atau work order.
+   */
+  async productManual(mention: string, query = mention, k = 3): Promise<{ title: string; notice: string; sections: string[]; results: Hit[] } | null> {
+    const named = (word: string) => new RegExp(`\\b${word}(?![a-z])`, 'i').test(mention);
+    const documents = (await this.rag.listKnowledgeDocuments()).filter((doc) => doc.scope === 'specific').map((doc) => ({
+      ...doc, code: /\b([A-Z]{3,})(?:\.*-| )\d+X\b/.exec(doc.title)?.[1] ?? '', brand: (doc.manufacturer ?? '').split(/\s+/).filter((word) => word.length > 3),
+    }));
+    const byCode = documents.filter((doc) => doc.code && named(doc.code));
+    const matches = byCode.length ? byCode : documents.filter((doc) => doc.brand.some(named));
+    if (!matches.length) return null;
+    // Nama produk ada di semua bagian manualnya, jadi dibuang agar skor mencerminkan isi pertanyaan.
+    const content = query.replace(new RegExp(`\\b(?:${matches.flatMap((doc) => [doc.code, ...doc.brand]).filter(Boolean).join('|')})(?![a-z])`, 'gi'), ' ');
+    const ranked = (await Promise.all(matches.map((doc) => this.rag.exploreKnowledge(content, { document_number: doc.document_number ?? undefined, scope: 'specific', source_kind: 'manual', k }))))
+      .flatMap((found) => found.hits).sort((a, b) => b.score - a.score);
+    // Bagian yang tidak cocok kata ikut di belakang (skor 0): istilah manual bisa berbeda, misalnya "shaft sealing ring" untuk seal poros.
+    const found = new Set(ranked.map((hit) => hit.citation));
+    const rest = (await Promise.all(matches.map((doc) => this.rag.readManual(doc.file)))).flat().filter((hit) => !found.has(hit.citation));
+    const results = [...ranked, ...rest].slice(0, k);
+    const title = matches.map((doc) => doc.title).join('; ');
+    return {
+      title, results, sections: matches.flatMap((doc) => doc.sections.map((section) => section.heading)),
+      notice: `Khusus ${title}. Belum tentu cocok dengan unit Anda: cocokkan tipe pada pelat unit dan ikuti manual resmi pabrikan.`,
+    };
+  }
+
   /** cases: riwayat unit/gangguan dari database. similar: pengalaman terverifikasi dari semua unit lewat indeks RAG. */
   async search_history(a: { pump_id?: string; component_id?: string; fault?: string; days?: number; query?: string }) {
-    const params: any[] = [now() - (a.days ?? 365) * 86400];
-    let sql = 'SELECT * FROM case_history WHERE ts >= $1 AND verified = true AND demo_session_id IS NULL';
+    const demo = demoSessionId();
+    const params: any[] = [now() - (a.days ?? 365) * 86400, demo];
+    let sql = 'SELECT * FROM case_history WHERE ts >= $1 AND verified = true AND demo_session_id IS NOT DISTINCT FROM $2::text';
     if (a.pump_id) { params.push(a.pump_id); sql += ` AND pump_id=$${params.length}`; }
     if (a.fault) { params.push(a.fault); sql += ` AND fault=$${params.length}`; }
     if (a.component_id) { params.push(a.component_id); sql += ` AND component_id=$${params.length}`; }
     const query = a.query?.trim() || FAULT_QUERY[a.fault ?? ''];
-    return { pump_id: a.pump_id, component_id: a.component_id, fault: a.fault, cases: await this.db.q(sql + ' ORDER BY ts DESC', params), similar: query ? await this.rag.search(query, 3, 'history') : [] };
+    return { pump_id: a.pump_id, component_id: a.component_id, fault: a.fault, cases: await this.db.q(sql + ' ORDER BY ts DESC', params), similar: query && !demo ? await this.rag.search(query, 3, 'history') : [] };
   }
 
   // ---------------------------------------------------------- inventory & procurement
@@ -237,7 +267,7 @@ export class ToolsService {
     if (caseId !== undefined && !component.pump.is_demo) {
       if (!caseId) return null;
       const verification = await this.db.client.technicalVerification.findFirst({
-        where: { case_id: caseId, component_id: componentId, demo_session_id: null },
+        where: { case_id: caseId, component_id: componentId, demo_session_id: demoSessionId() },
         orderBy: [{ created_at: 'desc' }, { id: 'desc' }],
       });
       if (verification?.status !== 'confirmed_part' || verification.confirmed_spare_part_id !== partId
@@ -347,7 +377,7 @@ export class ToolsService {
           where: {
             case_id: a.case_id,
             component_id: componentId,
-            ...(component?.pump?.is_demo ? {} : { demo_session_id: null }),
+            ...(component?.pump?.is_demo && !demoSessionId() ? {} : { demo_session_id: demoSessionId() }),
           },
           orderBy: [{ created_at: 'desc' }, { id: 'desc' }],
         })
@@ -541,10 +571,10 @@ export class ToolsService {
         });
         if (!linked.count) return { error: 'Kasus merujuk ke instance komponen lain.' };
       }
-      const duplicate = await this.db.client.workOrder.findFirst({ where: { pump_id: a.pump_id, component_id: componentId, OR: [{ title: a.title }, ...(a.case_id ? [{ case_id: a.case_id }] : [])], status: { notIn: ['selesai', 'dibatalkan'] } } });
+      const duplicate = await this.db.client.workOrder.findFirst({ where: { pump_id: a.pump_id, demo_session_id: demoSessionId(), component_id: componentId, OR: [{ title: a.title }, ...(a.case_id ? [{ case_id: a.case_id }] : [])], status: { notIn: ['selesai', 'dibatalkan'] } } });
       if (duplicate) return { id: duplicate.id, duplicate: true };
       const id = await this.db.nextId('WO', 'work_orders');
-      await this.db.client.workOrder.create({ data: { id, pump_id: a.pump_id, component_id: componentId, case_id: a.case_id || null, title: a.title, description: a.description, priority: a.priority, status: 'terbuka', part: resolvedPart, created_at: now() } });
+      await this.db.client.workOrder.create({ data: { id, pump_id: a.pump_id, demo_session_id: demoSessionId(), component_id: componentId, case_id: a.case_id || null, title: a.title, description: a.description, priority: a.priority, status: 'terbuka', part: resolvedPart, created_at: now() } });
       return { id, pump_id: a.pump_id, priority: a.priority, status: 'terbuka' };
     });
   }
@@ -554,7 +584,7 @@ export class ToolsService {
     if (!order) return { error: 'Work order tidak ditemukan.', code: 404 };
     const needs = assignmentRequirements(order, order.case);
     const technicians = await this.db.client.technician.findMany({ orderBy: { name: 'asc' }, include: { user: { select: { role: true, active: true } } } });
-    const active = await this.db.client.workOrder.findMany({ where: { technician_id: { not: null }, id: { not: id }, status: { notIn: ['selesai', 'dibatalkan'] } }, select: { technician_id: true } });
+    const active = await this.db.client.workOrder.findMany({ where: { technician_id: { not: null }, demo_session_id: null, id: { not: id }, status: { notIn: ['selesai', 'dibatalkan'] } }, select: { technician_id: true } });
     const busy = new Set(active.map(item => item.technician_id));
     const candidates = technicians.map(t => {
       const current = t.id === order.technician_id;
@@ -579,6 +609,8 @@ export class ToolsService {
   }
 
   async schedule_technician(a: { work_order_id: string; skill: string; senior?: boolean }, manual?: { technicianId: string | null; expectedTechnicianId: string | null }) {
+    // Pada sesi demo, teknisi hanya dicatat di work order demo; kesediaan dan beban kerja aslinya tidak berubah.
+    const demo = demoSessionId();
     return this.db.transaction(async () => {
       await this.db.q('SELECT id FROM work_orders WHERE id=$1 FOR UPDATE', [a.work_order_id]);
       const wo = await this.db.client.workOrder.findUnique({ where: { id: a.work_order_id }, include: { technician: true } });
@@ -587,24 +619,24 @@ export class ToolsService {
       if (wo.technician && (!manual?.technicianId || manual.technicianId === wo.technician_id)) return { scheduled: true, technician: wo.technician.name, technician_id: wo.technician.id, scheduled_at: wo.scheduled_at, duplicate: true };
       const candidates = manual?.technicianId
         ? await this.db.q('SELECT * FROM technicians WHERE id=$1 FOR UPDATE', [manual.technicianId])
-        : await this.db.q("SELECT * FROM technicians t WHERE available=true AND skill=$1 AND ($2=false OR level='senior') AND ($3=true OR EXISTS (SELECT 1 FROM app_users u WHERE u.id=t.\"userId\" AND u.active=true AND u.role='teknisi')) AND NOT EXISTS (SELECT 1 FROM work_orders w WHERE w.technician_id=t.id AND w.status NOT IN ('selesai','dibatalkan')) ORDER BY id LIMIT 1 FOR UPDATE SKIP LOCKED", [a.skill, !!a.senior, process.env.AUTH_ENABLED === 'false']);
+        : await this.db.q("SELECT * FROM technicians t WHERE (available=true OR $4::text IS NOT NULL) AND skill=$1 AND ($2=false OR level='senior') AND ($3=true OR EXISTS (SELECT 1 FROM app_users u WHERE u.id=t.\"userId\" AND u.active=true AND u.role='teknisi')) AND NOT EXISTS (SELECT 1 FROM work_orders w WHERE w.technician_id=t.id AND w.demo_session_id IS NOT DISTINCT FROM $4::text AND w.status NOT IN ('selesai','dibatalkan')) ORDER BY id LIMIT 1 FOR UPDATE SKIP LOCKED", [a.skill, !!a.senior, !!demo || process.env.AUTH_ENABLED === 'false', demo]);
       const technician = candidates[0];
       if (!technician) return { error: manual?.technicianId ? 'Teknisi tidak ditemukan.' : `Tidak ada teknisi ${a.senior ? 'senior ' : ''}${a.skill} yang tersedia saat ini. Perbarui pilihan atau coba lagi setelah teknisi tersedia.`, scheduled: false };
-      if (process.env.AUTH_ENABLED !== 'false') {
+      if (!demo && process.env.AUTH_ENABLED !== 'false') {
         const account = await this.db.client.user.findFirst({ where: { technician: { id: technician.id }, role: 'teknisi', active: true } });
         if (!account) return { error: 'Profil belum memiliki akun teknisi aktif. Hubungkan akun melalui Kelola tim.', scheduled: false };
       }
-      const active = await this.db.one("SELECT id FROM work_orders WHERE technician_id=$1 AND id<>$2 AND status NOT IN ('selesai','dibatalkan')", [technician.id, wo.id]);
-      const reason = technicianReason({ ...technician, busy: !!active }, { skill: a.skill, senior: !!a.senior });
+      const active = await this.db.one("SELECT id FROM work_orders WHERE technician_id=$1 AND id<>$2 AND demo_session_id IS NOT DISTINCT FROM $3::text AND status NOT IN ('selesai','dibatalkan')", [technician.id, wo.id, demo]);
+      const reason = technicianReason({ ...technician, available: !!demo || technician.available, busy: !!active }, { skill: a.skill, senior: !!a.senior });
       if (reason) return { error: reason, scheduled: false };
       const when = new Date(Date.now() + (wo.priority === 'tinggi' ? 2 * 3600e3 : (wo.priority === 'sedang' ? 1 : 2) * 86400e3));
       // Server produksi memakai UTC; jadwal dibaca teknisi dalam waktu pabrik.
       const local = new Intl.DateTimeFormat('sv-SE', { timeZone: CONFIG.PLANT_TIMEZONE, dateStyle: 'short', timeStyle: 'short' }).format(when);
       const scheduled_at = wo.priority === 'tinggi' ? local : `${local.slice(0, 10)} 08:00`;
-      await this.db.client.technician.update({ where: { id: technician.id }, data: { available: false } });
+      if (!demo) await this.db.client.technician.update({ where: { id: technician.id }, data: { available: false } });
       await this.db.client.workOrder.update({ where: { id: wo.id }, data: { technician_id: technician.id, scheduled_at, status: 'terjadwal' } });
       if (wo.technician_id && wo.technician_id !== technician.id) {
-        const remaining = await this.db.client.workOrder.count({ where: { technician_id: wo.technician_id, status: { notIn: ['selesai', 'dibatalkan'] } } });
+        const remaining = await this.db.client.workOrder.count({ where: { technician_id: wo.technician_id, demo_session_id: null, status: { notIn: ['selesai', 'dibatalkan'] } } });
         if (!remaining) await this.db.client.technician.update({ where: { id: wo.technician_id }, data: { available: true } });
       }
       return { scheduled: true, technician: technician.name, technician_id: technician.id, contact: technician.contact, scheduled_at };
@@ -615,6 +647,7 @@ export class ToolsService {
   async send_notification(a: { recipient: string; message: string; channel?: string }) {
     if (!a.message) return { error: 'pesan kosong' };
     const channel = a.channel ?? 'telegram';
+    if (demoSessionId()) return { recipient: a.recipient, status: 'disimulasikan', detail: 'Sesi demo tidak mengirim atau mencatat notifikasi.' };
     const enabled = channel === 'telegram' && !!CONFIG.TELEGRAM_BOT_TOKEN && !!CONFIG.TELEGRAM_CHAT_ID;
     const status = enabled ? 'diantrekan' : 'disimulasikan';
     const row = await this.db.client.notification.create({ data: { ts: now(), recipient: a.recipient, channel, message: a.message, status, detail: enabled ? 'Menunggu pengiriman setelah transaksi commit.' : 'Telegram belum dikonfigurasi; pesan hanya dicatat.' } });

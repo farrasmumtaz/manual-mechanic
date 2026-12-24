@@ -244,7 +244,9 @@ export class DemoSessionService {
       await this.db.client.inventoryReservation.deleteMany({ where: { demo_session_id: demoSessionId } });
       await this.db.client.technicalVerification.deleteMany({ where: { demo_session_id: demoSessionId } });
       await this.db.client.caseHistory.deleteMany({ where: { demo_session_id: demoSessionId } });
+      await this.db.client.purchaseRequest.deleteMany({ where: { workOrder: { demo_session_id: demoSessionId } } });
       await this.db.client.workOrder.deleteMany({ where: { demo_session_id: demoSessionId } });
+      await this.db.client.agentLog.deleteMany({ where: { case: { demo_session_id: demoSessionId } } });
       await this.db.client.maintenanceCase.deleteMany({ where: { demo_session_id: demoSessionId } });
       await this.db.client.auditEvent.deleteMany({ where: { demo_session_id: demoSessionId } });
     });

@@ -49,6 +49,96 @@ it('keeps general chat out of cases and only exposes read-only tools', async () 
   expect(body.tools[0].function_declarations.map((tool: { name: string }) => tool.name)).not.toContain('create_work_order');
 }));
 
+it('offers a named product manual only outside unit cases and always appends the applicability notice', async () => fixture(async () => {
+  const fetch = jest.spyOn(global, 'fetch')
+    .mockResolvedValueOnce(response([call('search_manual', { query: 'masa simpan akumulator' })]))
+    .mockResolvedValueOnce(response([{ text: 'Maksimum lima tahun.' }]))
+    .mockResolvedValueOnce(response([call('search_manual', { query: 'masa simpan akumulator HAB' })]))
+    .mockResolvedValueOnce(response([{ text: 'Perlu verifikasi unit.' }]));
+  const sent = (index: number) => JSON.parse(String(fetch.mock.calls[index][1]?.body)).contents.at(-1).parts[0].functionResponse.response.result;
+  const general = await llm.chat('Berapa lama masa simpan HAB?');
+  expect(sent(1).product_reference.results[0].text).toContain('lima tahun');
+  // Seluruh manual ikut, termasuk bagian yang tidak memuat kata pencarian.
+  expect(sent(1).product_reference.results).toHaveLength(sent(1).product_reference.sections.length);
+  expect(general.reply).toContain('Belum tentu cocok dengan unit Anda');
+  const unit = await llm.chat('Pump-91 masa simpan HAB?');
+  expect(sent(3)).not.toHaveProperty('product_reference');
+  expect(unit.reply).not.toContain('Khusus ');
+}));
+
+it('reuses a manual-only answer without calling the LLM, but never for live data or follow-ups', async () => fixture(async () => {
+  const fetch = jest.spyOn(global, 'fetch')
+    .mockResolvedValueOnce(response([call('search_manual', { query: 'LOTO' })]))
+    .mockResolvedValueOnce(response([{ text: 'LOTO mengunci sumber energi.' }]));
+  const first = await llm.chat('Apa itu LOTO?');
+  const history = [{ from: 'user', text: 'Oli panas' }, { from: 'agent', text: 'Periksa pendingin.' }];
+  expect(await llm.chat('  apa itu  loto', history)).toEqual(first);
+  expect(fetch).toHaveBeenCalledTimes(2);
+
+  for (const [question, tool, args] of [['Seal kit masih ada berapa?', 'check_inventory', { part_name: 'seal' }], ['Kenapa begitu?', 'search_manual', { query: 'pompa hidrolik' }]] as const) {
+    for (let i = 0; i < 2; i++) {
+      fetch.mockClear().mockResolvedValueOnce(response([call(tool, args)])).mockResolvedValueOnce(response([{ text: `Jawaban ${i}` }]));
+      expect((await llm.chat(question)).reply).toBe(`Jawaban ${i}`);
+      expect(fetch).toHaveBeenCalledTimes(2);
+    }
+  }
+}));
+
+it('cuts a silent cloud call at 15 seconds and retries it once before falling back', async () => fixture(async () => {
+  const limits = jest.spyOn(AbortSignal, 'timeout');
+  const silent = Object.assign(new Error('The operation was aborted due to timeout'), { name: 'TimeoutError' });
+  const fetch = jest.spyOn(global, 'fetch').mockRejectedValueOnce(silent).mockResolvedValueOnce(response([{ text: 'Terjawab.' }]));
+  expect((await llm.chat('Jelaskan fungsi pompa')).reply).toBe('Terjawab.');
+  expect(limits.mock.calls.map(([ms]) => ms)).toEqual([15000, 15000]);
+  fetch.mockReset().mockRejectedValue(silent);
+  const fallback = await agent.chat('Siapa yang boleh melepas gembok LOTO?', null, true);
+  expect(fetch).toHaveBeenCalledTimes(2);
+  expect(fallback.reply).toContain('memasang gembok');
+}));
+
+it('pauses LLM calls after a quota error and answers from the manual with a readable reason', async () => fixture(async () => {
+  let clock = Date.now();
+  jest.spyOn(Date, 'now').mockImplementation(() => clock);
+  const fetch = jest.spyOn(global, 'fetch').mockImplementation(async () => new Response('{"error":{"message":"You exceeded your current quota"}}', { status: 429 }));
+  const first = await agent.chat('Siapa yang boleh melepas gembok LOTO?', null, true);
+  expect(first).toMatchObject({ reply: expect.stringContaining('memasang gembok'), llm_error: 'kuota AI sedang habis, coba lagi beberapa saat' });
+  expect(fetch).toHaveBeenCalledTimes(1);
+  expect(llm.status().code).toBe('HTTP_429');
+  const unit = await agent.chat('Pump-91 oli panas', null, true);
+  expect(unit).toMatchObject({ llm_error: first.llm_error, case: { pump_id: 'Pump-91' } });
+  expect(fetch).toHaveBeenCalledTimes(1);
+  clock += 61000;
+  fetch.mockImplementation(async () => response([{ text: 'Sudah pulih.' }]));
+  expect((await agent.chat('Siapa yang boleh melepas gembok LOTO?', null, true)).reply).toBe('Sudah pulih.');
+}));
+
+it('moves an answer to the backup provider mid-way, stays there, and keeps the approval guardrail', async () => fixture(async () => {
+  const saved = { ...CONFIG };
+  Object.assign(CONFIG, { LLM_FALLBACK_PROVIDER: 'openai-compatible', OPENAI_COMPAT_BASE_URL: 'https://backup.test/v1', OPENAI_COMPAT_API_KEY: 'backup-key', OPENAI_COMPAT_MODEL: 'backup-model' });
+  try {
+    const backed = new LlmService(tools, db, cases);
+    const replies = [{ tool_calls: [{ id: 'b1', function: { name: 'create_work_order', arguments: JSON.stringify(order) } }] }, { content: 'Menunggu supervisor.' }];
+    let primary = 0;
+    const backup: { messages: { role: string; tool_calls?: { id: string }[]; tool_call_id?: string }[] }[] = [];
+    jest.spyOn(global, 'fetch').mockImplementation(async (url, options) => {
+      if (String(url).startsWith('https://backup.test')) {
+        backup.push(JSON.parse(String(options?.body)));
+        return new Response(JSON.stringify({ choices: [{ message: replies.shift() ?? { content: 'Dari cadangan.' } }] }));
+      }
+      return ++primary === 1 ? response([call('detect_anomaly', { pump_id: 'Pump-91' }), call('classify_fault', { pump_id: 'Pump-91' })]) : new Response('{}', { status: 429 });
+    });
+    const result = await backed.chat('Pump-91 oli panas');
+    expect(result.case).toMatchObject({ status: 'menunggu_persetujuan' });
+    expect(await db.client.workOrder.count({ where: { pump_id: 'Pump-91' } })).toBe(0);
+    expect(primary).toBe(2);
+    expect(backup).toHaveLength(2);
+    const calls = backup[0].messages.find((message) => message.tool_calls)!.tool_calls!.map(({ id }) => id);
+    expect(backup[0].messages.filter((message) => message.role === 'tool').map((message) => message.tool_call_id)).toEqual(calls);
+    expect((await backed.chat('Jelaskan fungsi pompa')).reply).toBe('Dari cadangan.');
+    expect(primary).toBe(2);
+  } finally { Object.assign(CONFIG, saved); }
+}));
+
 it('keeps old general conversations stored but excludes them from the legacy case list', async () => fixture(async () => {
   await db.client.maintenanceCase.create({ data: { id: 'C-archive-fixture', mode: 'llm', status: 'selesai_llm', summary: 'Panduan umum', created_at: Date.now() } });
   expect((await cases.list(100)).some((item) => item.id === 'C-archive-fixture')).toBe(false);
@@ -98,6 +188,8 @@ it('holds forged low-risk/approved arguments and persists an executable plan for
     .mockResolvedValueOnce(response([{ text: 'Foto tambahan dapat dijelaskan, keputusan tetap menunggu supervisor.' }]));
   const result = await agent.chat('Pump-91 oli panas', null, true);
   expect(result.case).toMatchObject({ pump_id: 'Pump-91', status: 'menunggu_persetujuan', mode: 'llm', plan: { fault: 'pump', risk: 'tinggi' } });
+  const told = await db.client.notification.findMany({ where: { recipient: 'supervisor', message: { startsWith: 'PERSETUJUAN DIPERLUKAN Pump-91' } } });
+  expect(told).toHaveLength(1);
   expect(result.case.plan.citation).not.toBe('belum ada sitasi');
   expect(await db.client.workOrder.count({ where: { pump_id: 'Pump-91' } })).toBe(0);
   const image = { mimeType: 'image/png', data: 'iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+j5lEAAAAASUVORK5CYII=' };
@@ -137,6 +229,41 @@ it('creates a low-risk order, schedules it, and keeps the same case on a follow-
   const fresh = await agent.chat('Pump-91 masih perlu ditangani', null, true);
   expect(fresh.case.id).toBe(first.case.id);
   expect(await db.client.workOrder.count({ where: { pump_id: 'Pump-91' } })).toBe(1);
+}));
+
+it('gives the LLM one unambiguous confidence, the backend decision, and manual citations', async () => fixture(async () => {
+  diagnosis.confidence = 1; diagnosis.components.pump.confidence = 0.648;
+  const fetch = jest.spyOn(global, 'fetch')
+    .mockResolvedValueOnce(response([call('classify_fault', { pump_id: 'Pump-91' })]))
+    .mockResolvedValueOnce(response([{ text: 'Saya akan mengeskalasi kasus ini.' }]));
+  const result = await agent.chat('Pump-91 berisik', null, true);
+  const sent = JSON.parse(String(fetch.mock.calls[1][1]?.body)).contents.at(-1).parts[0].functionResponse.response.result;
+  expect(sent).toMatchObject({ label: 'pump', diagnosis_confidence: 1, risk: 'tinggi', decision: expect.stringContaining('persetujuan supervisor') });
+  expect(sent).not.toHaveProperty('confidence');
+  expect(sent.components.pump).toMatchObject({ severity_level_confidence: 0.648 });
+  expect(sent.components.pump).not.toHaveProperty('confidence');
+  expect(sent.manual[0].citation).toBeTruthy();
+  expect(result.case.trace).toEqual(expect.arrayContaining([expect.objectContaining({ tool: 'search_manual' })]));
+  expect(result.reply).toContain('belum ada tindakan yang dijalankan');
+  expect(await db.client.workOrder.count({ where: { pump_id: 'Pump-91' } })).toBe(0);
+}));
+
+it('holds an answer that claims a work order which was never created', async () => fixture(async () => {
+  diagnosis.components.pump.severity = 0.5;
+  const fetch = jest.spyOn(global, 'fetch')
+    .mockResolvedValueOnce(response([call('classify_fault', { pump_id: 'Pump-91' })]))
+    .mockResolvedValueOnce(response([{ text: 'Saya telah membuat work order.' }]))
+    .mockResolvedValueOnce(response([call('create_work_order', order)]))
+    .mockResolvedValueOnce(response([{ text: 'Work order dibuat, jadwal menyusul.' }]))
+    .mockResolvedValueOnce(response([{ text: 'Seal perlu diganti.' }]));
+  const result = await agent.chat('Pump-91 oli panas', null, true);
+  const sent = JSON.parse(String(fetch.mock.calls[1][1]?.body)).contents.at(-1).parts[0].functionResponse.response.result;
+  expect(sent).toMatchObject({ risk: 'sedang', decision: expect.stringContaining('tanpa menunggu persetujuan') });
+  const saved = await db.client.workOrder.findFirstOrThrow({ where: { case_id: result.case.id } });
+  expect(fetch).toHaveBeenCalledTimes(5);
+  expect(JSON.stringify(fetch.mock.calls[2][1]?.body)).toContain('create_work_order belum dipanggil');
+  expect(JSON.stringify(fetch.mock.calls[4][1]?.body)).toContain('schedule_technician belum dipanggil');
+  expect(result.reply).toBe(`Seal perlu diganti.\n\nTindakan tersimpan: work order ${saved.id} dibuat.`);
 }));
 
 it('reuses a sensor/policy case without overwriting its pending decision', async () => fixture(async () => {
@@ -291,4 +418,12 @@ it('V.0.3 policy high-risk action requires supervisor approval and cannot execut
   await expect(api.approve(result.id, 'supervisor')).rejects.toMatchObject({ status: 400 });
   expect(await db.client.workOrder.count({ where: { case_id: result.id } })).toBe(1);
   expect(network).not.toHaveBeenCalled();
+}));
+
+it('answers the ready-made question about all machines from their status while the LLM is on', async () => fixture(async () => {
+  const fetch = jest.spyOn(global, 'fetch');
+  const result = await agent.chat('Bagaimana kondisi semua mesin?', null, true);
+  expect(result.reply).toMatch(/^Status unit: .*Pump-91/);
+  expect(result.case).toBeNull();
+  expect(fetch).not.toHaveBeenCalled();
 }));

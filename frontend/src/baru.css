@@ -152,7 +152,6 @@
 /* Panel mesin di ruang kendali */
 .facility-page .page-head { padding-top: 4px; }
 .sensor-group-bar { padding: 8px 12px 10px; }
-.side-note { margin: 0 0 10px; padding: 0 18px; }
 .facility-panel .component-list-fallback { width: 100%; }
 .component-detail h3 { font-size: 1rem; font-weight: 800; color: var(--text); }
 .component-detail p { margin: 0; } .component-detail .facility-panel-head { margin-bottom: 8px; } .component-detail .facility-panel-head .plate { margin-right: 4px; }

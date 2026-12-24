@@ -417,7 +417,6 @@
  "Ringkasan keadaan": "Riepilogo dello stato",
  "Normal": "Normale",
  "Masalah": "Problema",
- "Pemeriksaan baru tidak tersedia di mode demo.": "I nuovi controlli non sono disponibili in modalità demo.",
  "Keadaan": "Stato",
  "Dugaan": "Sospetto",
  "Keyakinan model": "Sicurezza del modello",
@@ -558,7 +557,6 @@
  "Belum tersedia": "Non ancora disponibile",
  "Pemeriksaan {0}": "Controllo di {0}",
  "Buka masalah {0} untuk membaca dugaan sistem dan memutuskan siapa yang memeriksa.": "Apra il problema {0} per leggere il sospetto del sistema e decidere chi lo controlla.",
- "Pilih bagian yang merah atau kuning di daftar bawah ini, lalu periksa kebutuhan suku cadangnya.": "Scelga una parte rossa o gialla dall'elenco qui sotto, poi verifichi i ricambi necessari.",
  "Tekan Periksa mesin ini. Sistem akan mencatat masalahnya dan menyarankan langkah perbaikan.": "Prema Controlla questa macchina. Il sistema registra il problema e suggerisce i passaggi di riparazione.",
  "Masukkan angka yang valid.": "Inserisca un numero valido.",
  "Nilai minimum {0}.": "Valore minimo {0}.",
@@ -1653,5 +1651,12 @@
  "Ganti seal kit katup": "Sostituire il kit guarnizioni della valvola",
  "Risiko {0}": "Rischio {0}",
  "Buat akun teknisi": "Crea account tecnico",
- "Buat akun supervisor": "Crea account supervisore"
+ "Buat akun supervisor": "Crea account supervisore",
+ "Pratinjau email": "Anteprima dell’e-mail",
+ "Simulasi, tidak dikirim": "Simulazione, non inviata",
+ "Kepada": "A",
+ "Subjek": "Oggetto",
+ "Perlu persetujuan Anda": "Serve la Sua approvazione",
+ "Pemberitahuan pekerjaan": "Avviso di lavoro",
+ "Email yang akan diterima": "E-mail che verrebbero ricevute"
 }

@@ -21,17 +21,20 @@ export interface OpenAiCompatProviderConfig {
 function toOpenAiMessages(messages: ModelMessage[], systemInstruction?: string): Record<string, unknown>[] {
   const out: Record<string, unknown>[] = [];
   if (systemInstruction) out.push({ role: 'system', content: systemInstruction });
+  // Panggilan dari provider lain (Gemini) tidak ber-ID; hasil tool dipasangkan menurut urutannya.
+  let callIds: string[] = [];
   for (const msg of messages) {
     if (msg.role === 'user') {
       out.push({ role: 'user', content: msg.text });
     } else if (msg.role === 'assistant') {
+      callIds = (msg.toolCalls ?? []).map((c, idx) => c.id || `call_${idx}_${c.name}`);
       out.push({
         role: 'assistant',
         content: msg.text ?? null,
         ...(msg.toolCalls?.length
           ? {
               tool_calls: msg.toolCalls.map((c, idx) => ({
-                id: c.id || `call_${idx}_${c.name}`,
+                id: callIds[idx],
                 type: 'function',
                 function: { name: c.name, arguments: JSON.stringify(c.args ?? {}) },
               })),
@@ -39,10 +42,10 @@ function toOpenAiMessages(messages: ModelMessage[], systemInstruction?: string):
           : {}),
       });
     } else if (msg.role === 'tool') {
-      for (const r of msg.results) {
+      for (const [idx, r] of msg.results.entries()) {
         out.push({
           role: 'tool',
-          tool_call_id: r.callId || `call_${r.name}`,
+          tool_call_id: r.callId || callIds[idx] || `call_${r.name}`,
           content: typeof r.result === 'string' ? r.result : JSON.stringify(r.result),
         });
       }

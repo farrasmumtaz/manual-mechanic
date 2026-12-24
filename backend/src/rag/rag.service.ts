@@ -401,7 +401,7 @@ export class RagService {
       ].filter(Boolean).join(', ');
       return {
         source: c.source, locator: c.locator, heading: c.heading, score: Math.round(hit.score * 1000) / 1000, kind: c.kind,
-        citation, text: c.scientific ? c.text : c.text.slice(0, 700), pump_id: c.pump_id, fault: c.fault,
+        citation, text: c.text, pump_id: c.pump_id, fault: c.fault,
         scope: c.scientific ? 'general' : document?.scope, document,
         location: c.scientific && c.location ? { ...c.location } : c.location,
         scientific: c.scientific && { ...c.scientific, authors: [...c.scientific.authors],
@@ -571,6 +571,13 @@ export class RagService {
         'Mode eksplorasi referensi bersifat read-only dan tidak menyatakan kecocokan atau applicability terhadap aset pabrik sebelum identitas komponen terverifikasi.',
       hits: this.formatHits(snap, eligibleSet, rawHits),
     };
+  }
+
+  /** Seluruh bagian satu dokumen manual, urut dokumen dan tanpa skor. Baca-saja, bukan bukti kecocokan aset. */
+  async readManual(file: string): Promise<Hit[]> {
+    if (!this.snapshot.chunks.length) await this.build();
+    const ids = this.snapshot.chunks.filter((c) => c.kind === 'manual' && c.file === file).map((c) => c.id);
+    return this.formatHits(this.snapshot, new Set(ids), ids.map((id) => ({ id, score: 0 })));
   }
 
   /** Benchmark-only breakdown of eligibility filtering, engine search, and citation construction. */
