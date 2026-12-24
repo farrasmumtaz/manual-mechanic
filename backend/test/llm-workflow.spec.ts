@@ -52,7 +52,8 @@ it('keeps general chat out of cases and only exposes read-only tools', async () 
 it('offers a named product manual only outside unit cases and always appends the applicability notice', async () => fixture(async () => {
   const fetch = jest.spyOn(global, 'fetch')
     .mockResolvedValueOnce(response([call('search_manual', { query: 'masa simpan akumulator' })]))
-    .mockResolvedValueOnce(response([{ text: 'Maksimum lima tahun.' }]))
+    .mockResolvedValueOnce(response([{ text: 'Maksimum lima tahun. Panas merusak bladder (bagian 4.2).' }]))
+    .mockResolvedValueOnce(response([{ text: 'Maksimum lima tahun (bagian 5.2).' }]))
     .mockResolvedValueOnce(response([call('search_manual', { query: 'masa simpan akumulator HAB' })]))
     .mockResolvedValueOnce(response([{ text: 'Perlu verifikasi unit.' }]));
   const sent = (index: number) => JSON.parse(String(fetch.mock.calls[index][1]?.body)).contents.at(-1).parts[0].functionResponse.response.result;
@@ -61,8 +62,16 @@ it('offers a named product manual only outside unit cases and always appends the
   // Seluruh manual ikut, termasuk bagian yang tidak memuat kata pencarian.
   expect(sent(1).product_reference.results).toHaveLength(sent(1).product_reference.sections.length);
   expect(general.reply).toContain('Belum tentu cocok dengan unit Anda');
+  // Draf diperiksa ulang terhadap kutipan tanpa tool; hasil pemeriksaan yang ditampilkan.
+  const check = JSON.parse(String(fetch.mock.calls[2][1]?.body));
+  expect(check.tools).toBeUndefined();
+  expect(check.contents[0].parts[0].text).toContain('Panas merusak bladder');
+  expect(check.contents[0].parts[0].text).toContain('batas masa simpan maksimum lima tahun');
+  expect(general.reply).toContain('(bagian 5.2)');
+  expect(general.reply).not.toContain('bladder (bagian 4.2)');
   const unit = await llm.chat('Pump-91 masa simpan HAB?');
-  expect(sent(3)).not.toHaveProperty('product_reference');
+  expect(sent(4)).not.toHaveProperty('product_reference');
+  expect(fetch).toHaveBeenCalledTimes(5);
   expect(unit.reply).not.toContain('Khusus ');
 }));
 
@@ -94,6 +103,20 @@ it('cuts a silent cloud call at 15 seconds and retries it once before falling ba
   const fallback = await agent.chat('Siapa yang boleh melepas gembok LOTO?', null, true);
   expect(fetch).toHaveBeenCalledTimes(2);
   expect(fallback.reply).toContain('memasang gembok');
+}));
+
+it('sends a silent cloud call again and uses the first answer that arrives', async () => fixture(async () => {
+  let cancelled = false;
+  const fetch = jest.spyOn(global, 'fetch')
+    .mockImplementationOnce((_url, init) => new Promise((_resolve, reject) => {
+      init!.signal!.addEventListener('abort', () => { cancelled = true; reject(init!.signal!.reason); });
+    }))
+    .mockResolvedValueOnce(response([{ text: 'Jawaban kedua.' }]));
+  const start = Date.now();
+  expect((await llm.chat('Jelaskan fungsi pompa')).reply).toBe('Jawaban kedua.');
+  expect(Date.now() - start).toBeLessThan(9000);
+  expect(fetch).toHaveBeenCalledTimes(2);
+  expect(cancelled).toBe(true);
 }));
 
 it('pauses LLM calls after a quota error and answers from the manual with a readable reason', async () => fixture(async () => {
