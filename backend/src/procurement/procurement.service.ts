@@ -9,7 +9,7 @@ import {
 import { randomUUID } from 'node:crypto';
 import { CONFIG } from '../config';
 import { DbService } from '../db/db.service';
-import { offerValidUntil, shelfStock } from '../demo-scope';
+import { demoSessionId, offerValidUntil, shelfStock } from '../demo-scope';
 import { RagService } from '../rag/rag.service';
 import { AuditService, type AuditInput } from './audit.service';
 import { eligibleCompatibility } from './component-compatibility';
@@ -313,7 +313,9 @@ export class ProcurementService {
     const component = componentId ? await this.db.client.assetComponent.findUnique({
       where: { id: componentId }, include: { pump: true },
     }) : null;
-    const compatibility = part.part_number?.trim() && (component || !componentId)
+    // Siapa pun bisa membuka sesi demo, jadi harga dari supplier asli tidak boleh terlihat di sana.
+    const realInDemo = !!demoSessionId() && component?.pump.is_demo === false;
+    const compatibility = part.part_number?.trim() && !realInDemo && (component || !componentId)
       ? await this.db.client.componentPartCompatibility.findFirst({
         where: {
           ...(component ? eligibleCompatibility(component) : {
