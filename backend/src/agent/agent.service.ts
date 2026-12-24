@@ -3,6 +3,7 @@ import { canSupervise, type Role } from '../auth/auth.service';
 import { ChatImageDto, validateChatImage } from '../api/chat.dto';
 import { CONFIG } from '../config';
 import { DbService } from '../db/db.service';
+import { visibleInventory } from '../procurement/visible-inventory';
 import { asksForInformation, assessRisk, complaintFrom, FAULT_LABEL, FAULT_PART, FAULT_QUERY, FAULT_SKILL, KEYWORDS, NEGATORS, QUESTION, now, staleReading } from '../domain';
 import { classifyStatusState, StatusStore } from '../monitor/status.store';
 import { SimService } from '../sim/sim.service';
@@ -1027,7 +1028,7 @@ export class AgentService {
     if (!msg) return { reply: 'Tulis pertanyaan atau keluhan, misalnya: "Unit 3 oli cepat panas dan tekanan sulit naik".', case: null };
     const low = msg.toLowerCase();
     if (['stok', 'stock', 'persediaan'].some((w) => low.includes(w))) {
-      const items = await this.db.q('SELECT * FROM inventory');
+      const items = await visibleInventory(this.db);
       const toks = low.match(/[a-z0-9]{4,}/g) || [];
       const hit = items.filter((item) => toks.some((token) => [item.name, item.part_number, item.part_id].join(' ').toLowerCase().includes(token)));
       const balances = (hit.length ? hit : items).map((item) =>

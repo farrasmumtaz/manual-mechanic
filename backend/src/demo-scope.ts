@@ -12,10 +12,23 @@ export const DEMO_FAULTS: Record<string, { bank: string; level: string } | { dro
   telegram_failure: { bank: 'valve', level: '73' },
 };
 
+/** Stok awal suku cadang yang diceritakan skenario. Isi gudang asli berubah-ubah, jadi tidak boleh menentukan jalannya demo. */
+const COIL_EMPTY = { 'SP-002': 0 };
+const DEMO_STOCK: Record<string, Record<string, number>> = {
+  normal_procurement: COIL_EMPTY,
+  stock_sufficient: { 'SP-001': 2 },
+  ambiguous_part: COIL_EMPTY,
+  offer_expired: COIL_EMPTY,
+  telegram_failure: COIL_EMPTY,
+};
+
 export interface DemoScope { id: string; scenario: string }
 const scope = new AsyncLocalStorage<DemoScope | null>();
 export const demoScope = (): DemoScope | null => scope.getStore() ?? null;
 /** Pemilik data pada permintaan ini: ID sesi demo, atau null untuk data operasional. */
 export const demoSessionId = (): string | null => demoScope()?.id ?? null;
+/** Stok di rak pada permintaan ini: angka skenario di dalam sesi demo, selain itu stok gudang asli. */
+export const shelfStock = (part: { part_id: string; stock: number | null }): number =>
+  DEMO_STOCK[demoScope()?.scenario ?? '']?.[part.part_id] ?? Number(part.stock ?? 0);
 export const runInDemo = <T>(session: DemoScope, work: () => T): T => scope.run({ id: session.id, scenario: session.scenario }, work);
 export const runOutsideDemo = <T>(work: () => T): T => scope.run(null, work);

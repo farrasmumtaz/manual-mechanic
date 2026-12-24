@@ -9,6 +9,7 @@ import {
 import { randomUUID } from 'node:crypto';
 import { CONFIG } from '../config';
 import { DbService } from '../db/db.service';
+import { shelfStock } from '../demo-scope';
 import { RagService } from '../rag/rag.service';
 import { AuditService, type AuditInput } from './audit.service';
 import { eligibleCompatibility } from './component-compatibility';
@@ -118,7 +119,7 @@ export class ProcurementService {
       return sum + Math.max(0, line.qty - rec);
     }, 0);
 
-    const physicalStock = Number(part.stock ?? 0) + Number(demoReceived._sum.qty_received ?? 0);
+    const physicalStock = shelfStock(part) + Number(demoReceived._sum.qty_received ?? 0);
     const reservedStock = Number(activeRes._sum.qty ?? 0);
     const availableStock = Math.max(0, physicalStock - reservedStock);
     const sufficient = availableStock >= qty;
@@ -1193,7 +1194,9 @@ export class ProcurementService {
       });
 
       // Only mutate operational inventory.stock outside isolated demo sessions
-      let newBalance = Number(inv.stock ?? 0) + dto.qty_received;
+      const newBalance = actor.demoSessionId
+        ? Number((await this.checkInventory(poLine.spare_part_id, 1, actor.demoSessionId)).physical_stock)
+        : Number(inv.stock ?? 0) + dto.qty_received;
       if (!actor.demoSessionId) {
         await this.db.client.inventory.update({
           where: { part_id: poLine.spare_part_id },
