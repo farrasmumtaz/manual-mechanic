@@ -82,6 +82,6 @@ export default function SupplierOffers() {
       {error && <p className="notice bad" role="alert">{error}</p>}
       {message && <p role="status">{message}</p>}
     </div>
-    {removing && <ConfirmDialog title="Tarik penawaran ini?" description="Penawaran tidak bisa dipilih lagi untuk pembelian baru. Pembelian yang sudah dibuat tidak berubah." confirmLabel="Tarik penawaran" onCancel={() => setRemoving(null)} onConfirm={() => withdraw(removing)} />}
+    {removing && <ConfirmDialog title="Tarik penawaran ini?" description="Penawaran tidak bisa dipilih lagi. Pembelian yang belum dikirim ke supplier harus memakai penawaran lain." confirmLabel="Tarik penawaran" onCancel={() => setRemoving(null)} onConfirm={() => withdraw(removing)} />}
   </details>;
 }
