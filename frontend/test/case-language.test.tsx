@@ -32,16 +32,24 @@ const steps: [string, string, string, Record<string, unknown>?][] = [
 const kase = {
   id: 'C-0176', pump_id: 'Pump-03', status: 'disetujui_dijalankan', fault: 'valve', confidence: 1, risk: 'tinggi', created_at: 1, mode: 'policy',
   summary: `Diagnosis: Katup proporsional lambat/aus (keyakinan 100%), risiko tinggi. Tindakan: WO-0061 dibuat, teknisi Fajar Nugroho dijadwalkan, PR-0005 diajukan karena stok kosong, notifikasi disimulasikan. Dasar: ${SOURCE}.`,
-  plan: null, probs: { valve: 1 }, trace: steps.map(([kind, title, detail, args], i) => ({ n: i + 1, kind, title, detail, tool: kind === 'tool' ? title.slice(10) : null, args: args ?? null })),
+  plan: { fault: 'valve', confidence: 1, risk: 'tinggi', citation: SOURCE, advice: 'Referensi umum tersedia. Periksa identitas komponen dan manual yang berlaku bersama teknisi.' }, probs: { valve: 1 }, trace: steps.map(([kind, title, detail, args], i) => ({ n: i + 1, kind, title, detail, tool: kind === 'tool' ? title.slice(10) : null, args: args ?? null })),
 } as unknown as Case;
 
-const INDONESIAN = /\b(?:yang|dan|untuk|dengan|tidak|belum|sebelum|karena|dari|pada|dibuat|kasus|teknisi|tindakan|risiko|keyakinan|persetujuan|memanggil|katup|pompa|stok|skor|bagian|jadwal|dasar|mesin|masalah|suku cadang)\b/gi;
+/** The timeline of a case from its first check to a verified repair. */
+const timeline = [
+  ['case_created', 'Kasus C-0176 dibuat', 'disetujui_dijalankan'], ['work_order', 'Work order WO-0061 dibuat', 'Katup proporsional lambat/aus pada Pump-03'],
+  ['verification', 'Verifikasi teknis (confirmed_part)', 'Part: COIL-PR24-55'], ['purchase_order', 'Purchase order PO-0003 (approved)', null],
+  ['approval', 'Keputusan PO PO-0003: approved', 'Oleh supervisor'], ['goods_receipt', 'Penerimaan barang GR-0001', null],
+  ['work_order', 'Work order WO-0061 ditutup (selesai)', 'Katup proporsional lambat/aus pada Pump-03'], ['history', 'Hasil perbaikan H-0009 (terverifikasi)', 'Tidak tercatat'],
+].map(([type, label, detail], i) => ({ id: `${type}:${i}`, ts: 1, type, label, detail }));
+
+const INDONESIAN = /\b(?:yang|dan|untuk|dengan|tidak|belum|sebelum|karena|dari|pada|dibuat|kasus|teknisi|tindakan|risiko|keyakinan|persetujuan|memanggil|katup|pompa|stok|skor|bagian|jadwal|dasar|mesin|masalah|suku cadang|tersedia|terverifikasi|tercatat|ditutup|selesai|keputusan|oleh|hasil|penerimaan)\b/gi;
 /** Words that are also right in that language. */
 const SHARED: Record<string, string[]> = { de: ['risiko'], it: ['pompa'] };
 
 beforeEach(() => {
   vi.spyOn(api, 'getCase').mockResolvedValue(kase);
-  vi.spyOn(api, 'caseContext').mockResolvedValue({ related: [], orders: [], recent_closed: [], preview: null } as never);
+  vi.spyOn(api, 'caseContext').mockResolvedValue({ related: [], orders: [], recent_closed: [], preview: null, lifecycle_timeline: timeline } as never);
 });
 afterEach(async () => { cleanup(); await act(() => setLanguage('id')); queryClient.clear(); vi.restoreAllMocks(); });
 

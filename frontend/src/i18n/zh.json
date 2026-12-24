@@ -1979,5 +1979,21 @@
  "Status konfigurasi atau ketersediaan sensor belum diketahui (unknown).": "传感器的配置或可用状态未知。",
  "Layanan ML (FastAPI) tidak tersedia saat sensor valid.": "传感器有效时 ML 服务不可用。",
  "Model ML tidak dijalankan pada mode investigasi berbasis observasi.": "基于观察的调查模式下不运行 ML 模型。",
- "{0} terverifikasi ({1}).": "{0} 已核实（{1}）。"
+ "{0} terverifikasi ({1}).": "{0} 已核实（{1}）。",
+ "Referensi umum tersedia. Periksa identitas komponen dan manual yang berlaku bersama teknisi.": "有通用参考资料。请与技术员一起核对部件身份和适用手册。",
+ "Kasus serupa sebelumnya ({0}): {1}. Periksa akar masalah ini agar tidak berulang.": "以往类似问题（{0}）：{1}。请检查此根本原因，避免再次发生。",
+ "Langkah agent": "系统步骤",
+ "Verifikasi teknis ({0})": "技术核实（{0}）",
+ "Part: {0}": "备件：{0}",
+ "Work order {0} dibuat": "工单 {0} 已创建",
+ "Work order {0} ditutup ({1})": "工单 {0} 已关闭（{1}）",
+ "Work order {0} ditutup (selesai)": "工单 {0} 已关闭（完成）",
+ "Purchase order {0} ({1})": "采购订单 {0}（{1}）",
+ "Keputusan PO {0}: {1}": "采购订单 {0} 的决定：{1}",
+ "Keputusan PO {0}: diproses": "采购订单 {0} 的决定：处理中",
+ "Oleh {0}": "由 {0}",
+ "Penerimaan barang {0}": "收货 {0}",
+ "Hasil perbaikan {0} (terverifikasi)": "维修结果 {0}（已核实）",
+ "Hasil perbaikan {0} (tercatat)": "维修结果 {0}（已记录）",
+ "Tidak tercatat": "未记录"
 }

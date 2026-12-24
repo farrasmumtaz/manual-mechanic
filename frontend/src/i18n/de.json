@@ -1979,5 +1979,21 @@
  "Status konfigurasi atau ketersediaan sensor belum diketahui (unknown).": "Es ist noch nicht bekannt, ob die Sensoren eingerichtet oder verfügbar sind.",
  "Layanan ML (FastAPI) tidak tersedia saat sensor valid.": "Der ML-Dienst war nicht verfügbar, obwohl die Sensoren gültig waren.",
  "Model ML tidak dijalankan pada mode investigasi berbasis observasi.": "Das ML-Modell läuft bei einer Untersuchung nach Beobachtungen nicht.",
- "{0} terverifikasi ({1}).": "{0} geprüft ({1})."
+ "{0} terverifikasi ({1}).": "{0} geprüft ({1}).",
+ "Referensi umum tersedia. Periksa identitas komponen dan manual yang berlaku bersama teknisi.": "Eine allgemeine Quelle ist vorhanden. Prüfen Sie mit einem Techniker die Identität des Teils und das passende Handbuch.",
+ "Kasus serupa sebelumnya ({0}): {1}. Periksa akar masalah ini agar tidak berulang.": "Ähnliches früheres Problem ({0}): {1}. Prüfen Sie diese Ursache, damit es nicht wieder auftritt.",
+ "Langkah agent": "Systemschritt",
+ "Verifikasi teknis ({0})": "Technische Prüfung ({0})",
+ "Part: {0}": "Teil: {0}",
+ "Work order {0} dibuat": "Arbeitsauftrag {0} erstellt",
+ "Work order {0} ditutup ({1})": "Arbeitsauftrag {0} abgeschlossen ({1})",
+ "Work order {0} ditutup (selesai)": "Arbeitsauftrag {0} abgeschlossen (fertig)",
+ "Purchase order {0} ({1})": "Bestellung {0} ({1})",
+ "Keputusan PO {0}: {1}": "Entscheidung zur Bestellung {0}: {1}",
+ "Keputusan PO {0}: diproses": "Entscheidung zur Bestellung {0}: in Bearbeitung",
+ "Oleh {0}": "Von {0}",
+ "Penerimaan barang {0}": "Wareneingang {0}",
+ "Hasil perbaikan {0} (terverifikasi)": "Reparaturergebnis {0} (geprüft)",
+ "Hasil perbaikan {0} (tercatat)": "Reparaturergebnis {0} (erfasst)",
+ "Tidak tercatat": "Nicht erfasst"
 }

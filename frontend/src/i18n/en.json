@@ -1979,5 +1979,21 @@
  "Status konfigurasi atau ketersediaan sensor belum diketahui (unknown).": "It is not known yet whether the sensors are set up or available.",
  "Layanan ML (FastAPI) tidak tersedia saat sensor valid.": "The ML service was not available while the sensors were valid.",
  "Model ML tidak dijalankan pada mode investigasi berbasis observasi.": "The ML model does not run when working from observations.",
- "{0} terverifikasi ({1}).": "{0} is verified ({1})."
+ "{0} terverifikasi ({1}).": "{0} is verified ({1}).",
+ "Referensi umum tersedia. Periksa identitas komponen dan manual yang berlaku bersama teknisi.": "A general reference is available. Check the part's identity and the manual that applies together with a technician.",
+ "Kasus serupa sebelumnya ({0}): {1}. Periksa akar masalah ini agar tidak berulang.": "A similar past problem ({0}): {1}. Check this root cause so that it does not come back.",
+ "Langkah agent": "System step",
+ "Verifikasi teknis ({0})": "Technician check ({0})",
+ "Part: {0}": "Part: {0}",
+ "Work order {0} dibuat": "Work order {0} created",
+ "Work order {0} ditutup ({1})": "Work order {0} closed ({1})",
+ "Work order {0} ditutup (selesai)": "Work order {0} closed (done)",
+ "Purchase order {0} ({1})": "Purchase order {0} ({1})",
+ "Keputusan PO {0}: {1}": "Decision on purchase order {0}: {1}",
+ "Keputusan PO {0}: diproses": "Decision on purchase order {0}: in progress",
+ "Oleh {0}": "By {0}",
+ "Penerimaan barang {0}": "Goods received {0}",
+ "Hasil perbaikan {0} (terverifikasi)": "Repair result {0} (verified)",
+ "Hasil perbaikan {0} (tercatat)": "Repair result {0} (recorded)",
+ "Tidak tercatat": "Not recorded"
 }

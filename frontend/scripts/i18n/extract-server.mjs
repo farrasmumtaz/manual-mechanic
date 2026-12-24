@@ -6,13 +6,13 @@ import ts from 'typescript';
  * Sentences the server writes into the system's step notes and the email previews.
  * Values become {0}, {1}… and every choice inside a sentence gives its own variant.
  */
-const FILES = ['agent/agent.service.ts', 'agent/case.store.ts', 'agent/llm.service.ts', 'agent/evidence.analyzer.ts', 'tools/tools.service.ts', 'ml/ml.service.ts', 'procurement/demo-session.service.ts', 'domain.ts'];
+const FILES = ['agent/agent.service.ts', 'agent/case.store.ts', 'agent/llm.service.ts', 'agent/evidence.analyzer.ts', 'agent/case-lifecycle.builder.ts', 'tools/tools.service.ts', 'ml/ml.service.ts', 'procurement/demo-session.service.ts', 'domain.ts'];
 /** Lookup tables whose values end up inside a sentence. */
 const TABLES = new Set(['FAULT_LABEL', 'FAULT_PART', 'QUESTION']);
 /** Functions whose return value is shown as a sentence. */
-const WRITERS = new Set(['short', 'staleReading', 'summaryAfter']);
+const WRITERS = new Set(['short', 'staleReading', 'summaryAfter', 'adviceFrom']);
 /** Object fields shown as a sentence, by the file that writes them. */
-const FIELDS = { 'agent/agent.service.ts': ['message', 'error', 'summary', 'citation'], 'agent/case.store.ts': ['message'], 'agent/evidence.analyzer.ts': ['message', 'source', 'summary'], 'procurement/demo-session.service.ts': ['summary'] };
+const FIELDS = { 'agent/agent.service.ts': ['message', 'error', 'summary', 'citation'], 'agent/case.store.ts': ['message'], 'agent/evidence.analyzer.ts': ['message', 'source', 'summary'], 'agent/case-lifecycle.builder.ts': ['label', 'detail', 'reason', 'root_cause', 'action'], 'procurement/demo-session.service.ts': ['summary'] };
 /** Written by a person, a language model or a manual, so there is no fixed sentence to translate. */
 const FREE_TEXT = new Set(['text', 'note', 'final', 'res.text', 'c.root_cause', 'elsewhere.text']);
 
@@ -110,11 +110,12 @@ export function extractServer(root) {
         if (call === 'askApproval') take(node.arguments[2]);
         if (/^(notes|flags|acts)\.push$/.test(call)) take(node.arguments[0]);
       }
+      if (ts.isBinaryExpression(node) && node.operatorToken.kind === ts.SyntaxKind.EqualsToken && node.left.getText() === 'state.advice' && ts.isTemplateExpression(node.right)) take(node.right);
       // A failed AI run is written down with its reason.
       if (ts.isNewExpression(node) && name === 'agent/llm.service.ts' && node.expression.getText() === 'Error') { const values = node.arguments?.[0] && forms(node.arguments[0]); if (values) keep(values); }
       if (ts.isPropertyAssignment(node)) {
         const key = node.name.getText();
-        const plain = ts.isStringLiteralLike(node.initializer) || ts.isTemplateExpression(node.initializer);
+        const plain = ts.isStringLiteralLike(node.initializer) || ts.isTemplateExpression(node.initializer) || (name === 'agent/case-lifecycle.builder.ts' && forms(node.initializer));
         if ((FIELDS[name] ?? ['error']).includes(key) && (plain || key === 'message' || key === 'citation' || (key === 'summary' && ts.isConditionalExpression(node.initializer)))) take(node.initializer);
       }
       if (ts.isReturnStatement(node) && node.expression) {
