@@ -26,6 +26,10 @@ const ENTRY: Record<string, string[]> = {
   '{0} berstatus identitas unverified.': ['{0} berstatus identitas {1}.'],
   // An action code from the audit log, not a sentence.
   '{0} (recorded)': [],
+  '{0} tidak terdaftar.': ['Pump-{0} tidak terdaftar.'],
+  '{0} tidak ada data': ['tidak ada data'],
+  '{0} dijadwalkan {1}': ['{0} dijadwalkan 20{1}'],
+  'Tidak ada gangguan pada unit yang datanya tersedia.{0}': ['Tidak ada gangguan pada unit yang datanya tersedia.'],
   // The preview shows the first words as the subject.
   'PERSETUJUAN DIPERLUKAN {0}: {1}. Buka dashboard untuk menyetujui atau menolak.': ['{0}: {1}. Buka dashboard untuk menyetujui atau menolak.'],
 };
