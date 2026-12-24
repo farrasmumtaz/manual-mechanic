@@ -30,5 +30,14 @@ export const demoSessionId = (): string | null => demoScope()?.id ?? null;
 /** Stok di rak pada permintaan ini: angka skenario di dalam sesi demo, selain itu stok gudang asli. */
 export const shelfStock = (part: { part_id: string; stock: number | null }): number =>
   DEMO_STOCK[demoScope()?.scenario ?? '']?.[part.part_id] ?? Number(part.stock ?? 0);
+const OFFER_DAYS = 14;
+/**
+ * Masa berlaku penawaran. Tanggal katalog contoh ditulis sekali saat data awal dibuat, jadi tanpa ini semua supplier contoh
+ * kedaluwarsa bersamaan. Penawaran berakhiran -EXP memang disiapkan kedaluwarsa; penawaran asli tidak diubah.
+ */
+export const offerValidUntil = (offer: { id: string; is_demo: boolean; valid_until: Date }): Date =>
+  offer.is_demo && !offer.id.endsWith('-EXP')
+    ? new Date(Math.max(offer.valid_until.getTime(), Date.now() + OFFER_DAYS * 86400_000))
+    : offer.valid_until;
 export const runInDemo = <T>(session: DemoScope, work: () => T): T => scope.run({ id: session.id, scenario: session.scenario }, work);
 export const runOutsideDemo = <T>(work: () => T): T => scope.run(null, work);

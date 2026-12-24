@@ -69,6 +69,21 @@ describe('Stok dan permintaan pembelian di sesi demo', () => {
     expect((await post(client, '/chat', { message: 'stok kumparan', use_llm: false }).expect(201)).body.reply).toContain('Kumparan katup proporsional = 0');
   });
 
+  it('penawaran contoh tetap berlaku lama setelah data awal dibuat, kecuali yang memang disiapkan kedaluwarsa', async () => {
+    const offers = await db.client.supplierOffer.findMany({ where: { spare_part_id: COIL } });
+    await db.client.supplierOffer.updateMany({ where: { spare_part_id: COIL }, data: { valid_until: new Date(Date.now() - 60 * 86400_000) } });
+    try {
+      const session = await start('normal_procurement');
+      const catalog = async (query = '') => (await session.client.get(`/api/procurement/catalog?spare_part_id=${COIL}${query}`).expect(200)).body.offers as { id: string; expired: boolean }[];
+      expect((await catalog()).map((offer) => offer.id).sort()).toEqual(['OFF-SP002-01', 'OFF-SP002-02', 'OFF-SP002-03']);
+      expect((await catalog('&include_expired=true')).filter((offer) => offer.expired).map((offer) => offer.id)).toEqual(['OFF-SP002-EXP']);
+      const po = await order(session);
+      expect((await post(session.client, `/procurement/purchase-orders/${po.id}/submit`).expect(201)).body.status).toBe('PENDING_APPROVAL');
+    } finally {
+      for (const { id, valid_until } of offers) await db.client.supplierOffer.update({ where: { id }, data: { valid_until } });
+    }
+  });
+
   it('stock_sufficient: seal tersedia walau gudang asli sedang kosong', async () => {
     const { client } = await start('stock_sufficient');
     expect(await check(client, SEAL)).toMatchObject({ available_stock: 2, sufficient: true });

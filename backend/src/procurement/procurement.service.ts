@@ -9,7 +9,7 @@ import {
 import { randomUUID } from 'node:crypto';
 import { CONFIG } from '../config';
 import { DbService } from '../db/db.service';
-import { shelfStock } from '../demo-scope';
+import { offerValidUntil, shelfStock } from '../demo-scope';
 import { RagService } from '../rag/rag.service';
 import { AuditService, type AuditInput } from './audit.service';
 import { eligibleCompatibility } from './component-compatibility';
@@ -342,13 +342,12 @@ export class ProcurementService {
         part_number: compatibility.part_number,
         is_demo: compatibility.verification_status === 'simulated',
         supplier: { active: true, is_demo: compatibility.verification_status === 'simulated' },
-        ...(includeExpired ? {} : { valid_until: { gt: nowDate } }),
       },
       include: { supplier: true, sparePart: true },
       orderBy: [{ unit_price_idr: 'asc' }, { lead_time_days: 'asc' }],
     });
 
-    const offers = rawOffers.map((o) => ({
+    const offers = rawOffers.filter((o) => includeExpired || offerValidUntil(o) > nowDate).map((o) => ({
       id: o.id,
       supplier_id: o.supplier_id,
       supplier_name: o.supplier.name,
@@ -366,9 +365,9 @@ export class ProcurementService {
       lead_time_days: o.lead_time_days,
       warranty_months: o.warranty_months,
       is_demo: o.is_demo,
-      expired: o.valid_until.getTime() <= nowDate.getTime(),
+      expired: offerValidUntil(o) <= nowDate,
       updated_at: o.updated_at.toISOString(),
-      valid_until: o.valid_until.toISOString(),
+      valid_until: offerValidUntil(o).toISOString(),
     }));
 
     return {
@@ -467,7 +466,7 @@ export class ProcurementService {
       if (offer.spare_part_id !== verification.confirmed_spare_part_id) {
         throw new BadRequestException('Penawaran supplier tidak cocok dengan sparepart yang diverifikasi.');
       }
-      if (offer.valid_until.getTime() <= Date.now()) {
+      if (offerValidUntil(offer).getTime() <= Date.now()) {
         deny({
           action: 'po_draft_blocked_expired_offer',
           entityType: 'supplier_offer',
@@ -568,7 +567,7 @@ export class ProcurementService {
               qty: dto.qty,
               unit_price_idr: offer.unit_price_idr,
               line_total_idr: lineTotal,
-              offer_valid_until: offer.valid_until,
+              offer_valid_until: offerValidUntil(offer),
               offer_updated_at: offer.updated_at,
             },
           },
@@ -629,7 +628,7 @@ export class ProcurementService {
         || offer.is_demo !== po.pump.is_demo || offer.supplier.is_demo !== offer.is_demo) {
         throw new BadRequestException('Nomor part atau cakupan penawaran tidak sesuai dengan instance PO.');
       }
-      if (offer.valid_until.getTime() <= Date.now()) {
+      if (offerValidUntil(offer).getTime() <= Date.now()) {
         throw new BadRequestException('Penawaran baru sudah kedaluwarsa.');
       }
       if (offer.available_qty < nextQty) {
@@ -671,7 +670,7 @@ export class ProcurementService {
           qty: nextQty,
           unit_price_idr: offer.unit_price_idr,
           line_total_idr: subtotal,
-          offer_valid_until: offer.valid_until,
+          offer_valid_until: offerValidUntil(offer),
           offer_updated_at: offer.updated_at,
         },
       });
