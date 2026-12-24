@@ -58,6 +58,16 @@ Setiap pengunjung mendapat ruang demo sendiri yang terpisah dari data operasiona
 
 Lima keadaan lain juga tersedia: stok masih cukup, data sensor bermasalah, suku cadang belum diketahui, penawaran kedaluwarsa, dan pemberitahuan gagal terkirim. **Ulangi demo** mengembalikan keadaan awal, maksimal 10 kali per sesi.
 
+## Akun demo
+
+Tidak ada username atau password yang perlu diisi. **Coba demo** langsung memberi akses, dan peran diganti lewat **Coba sebagai**:
+
+| Peran | Yang bisa dicoba |
+| --- | --- |
+| Teknisi | Memeriksa mesin, bertanya ke asisten, memastikan suku cadang, mengajukan pembelian |
+| Supervisor | Menugaskan teknisi, menyetujui atau menolak pembelian |
+| Pengadaan | Mengirim pesanan yang sudah disetujui dan mencatat barang diterima |
+
 ## Teknologi
 
 | Lapisan | Teknologi |
@@ -69,6 +79,11 @@ Lima keadaan lain juga tersedia: stok masih cukup, data sensor bermasalah, suku 
 | Pengujian | Vitest, Jest, Supertest, PGlite, pytest |
 
 ## Menjalankan di komputer sendiri
+
+### Prasyarat
+
+- Dengan Docker: Docker Desktop saja.
+- Tanpa Docker: Node.js 24, Python 3.12, dan PostgreSQL 15 atau lebih baru.
 
 ### Dengan Docker
 
@@ -82,7 +97,7 @@ Buka `http://localhost:8080`.
 
 ### Mulai di Windows / PowerShell
 
-Siapkan Node.js 24, Python 3.12, dan PostgreSQL 15 atau lebih baru. Jalankan tiap layanan di terminal terpisah, mulai dari folder utama proyek.
+Jalankan tiap layanan di terminal terpisah, mulai dari folder utama proyek.
 
 **1. Layanan ML, port 8100**
 
