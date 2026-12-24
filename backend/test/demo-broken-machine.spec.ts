@@ -102,6 +102,29 @@ describe('broken machine inside a demo session', () => {
     expect((await pump03(a.client)).status).toMatchObject({ state: 'kritis', label: 'valve' });
   });
 
+  it('lets several visitors approve the same fault while the technician also has a real job', async () => {
+    const first = await start('normal_procurement');
+    const approve = async (client: Client) => {
+      const { id } = (await post(client, '/diagnose', { pump_id: 'Pump-03', complaint: '', use_llm: false }).expect(201)).body;
+      await supervisor(client);
+      expect((await post(client, `/cases/${id}/approve`).expect(201)).body.status).toBe('disetujui_dijalankan');
+    };
+    await approve(first.client);
+    const { technician_id, title } = await db.client.workOrder.findFirstOrThrow({ where: { demo_session_id: first.id } });
+    // Data operasional boleh memakai judul dan teknisi yang sama, dan tetap dibatasi satu yang aktif.
+    const real = { pump_id: 'Pump-03', title, technician_id, status: 'terjadwal', created_at: 1 };
+    await db.client.workOrder.updateMany({ where: { demo_session_id: null, technician_id, status: { notIn: ['selesai', 'dibatalkan'] } }, data: { status: 'dibatalkan' } });
+    await db.client.workOrder.create({ data: { id: 'WO-REAL-1', ...real } });
+    try {
+      await expect(db.client.workOrder.create({ data: { id: 'WO-REAL-2', ...real, title: 'Pekerjaan lain' } })).rejects.toMatchObject({ code: 'P2002' });
+      const second = await start('normal_procurement');
+      await approve(second.client);
+      expect(await db.client.workOrder.count({ where: { demo_session_id: { in: [first.id, second.id] }, technician_id } })).toBe(2);
+      await post(second.client, '/demo/sessions/exit').expect(201);
+    } finally { await db.client.workOrder.delete({ where: { id: 'WO-REAL-1' } }); }
+    await post(first.client, '/demo/sessions/exit').expect(201);
+  });
+
   it('lets the agent create the work order itself for a medium risk and removes it on exit', async () => {
     const before = await operational();
     const { client, id } = await start('stock_sufficient');
