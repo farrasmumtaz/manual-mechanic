@@ -41,21 +41,28 @@ export class NotificationDispatcher implements OnApplicationBootstrap, OnModuleD
   }
 }
 
+const READ_FLUSH_EVERY_MS = 15000; // overview dibaca terus-menerus oleh setiap layar yang terbuka
 const FLUSH_BEFORE_MS = 40000; // sisakan waktu untuk dua pengiriman 8 detik sebelum batas fungsi 60 detik
 
 /**
- * Pada serverless tidak ada timer yang hidup di antara permintaan, jadi antrean dikirim di akhir permintaan yang mengubah data.
+ * Pada serverless tidak ada timer yang hidup di antara permintaan, jadi antrean dikirim di akhir permintaan yang mengubah data
+ * dan di akhir pembacaan overview, karena pembacaan itulah yang memicu agent otomatis.
  * Pesan yang belum terkirim (gagal atau melewati batas waktu) dicoba lagi pada permintaan berikutnya.
  */
 @Injectable()
 export class OutboxFlushInterceptor implements NestInterceptor {
   private readonly log = new Logger('NotificationOutbox');
+  private lastReadFlush = 0;
   constructor(private readonly outbox: NotificationDispatcher) {}
   intercept(context: ExecutionContext, next: CallHandler) {
-    if (process.env.VERCEL !== '1' || context.getType() !== 'http' || context.switchToHttp().getRequest<{ method: string }>().method !== 'POST') return next.handle();
+    if (process.env.VERCEL !== '1' || context.getType() !== 'http') return next.handle();
+    const { method, originalUrl = '' } = context.switchToHttp().getRequest<{ method: string; originalUrl?: string }>();
+    const overview = method === 'GET' && originalUrl.split('?')[0].endsWith('/overview');
+    if (method !== 'POST' && !overview) return next.handle();
     const started = Date.now();
     return next.handle().pipe(mergeMap(async (value: unknown) => {
-      if (Date.now() - started < FLUSH_BEFORE_MS) {
+      if (Date.now() - started < FLUSH_BEFORE_MS && (!overview || Date.now() - this.lastReadFlush >= READ_FLUSH_EVERY_MS)) {
+        if (overview) this.lastReadFlush = Date.now();
         try { await this.outbox.deliver(2); }
         catch (error: unknown) { this.log.error(error instanceof Error ? error.message : 'Pengiriman gagal'); }
       }

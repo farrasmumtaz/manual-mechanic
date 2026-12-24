@@ -1065,7 +1065,8 @@ export class ProcurementService {
       ? (await this.db.client.demoSession.findUnique({ where: { id: delivery.demo_session_id }, select: { scenario: true } }))?.scenario
       : null;
     const simulateFailure = scenario === 'telegram_failure';
-    const configured = !!CONFIG.TELEGRAM_BOT_TOKEN && !!CONFIG.TELEGRAM_CHAT_ID;
+    // Sesi demo dibuka siapa saja, jadi tidak boleh mengirim pesan ke grup asli.
+    const configured = !delivery.demo_session_id && !!CONFIG.TELEGRAM_BOT_TOKEN && !!CONFIG.TELEGRAM_CHAT_ID;
     if (!configured && !simulateFailure) {
       const simulated = await this.db.client.notificationDelivery.update({
         where: { id: deliveryId },

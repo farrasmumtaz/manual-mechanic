@@ -1,7 +1,6 @@
 import { createHash, randomBytes, randomUUID } from 'crypto';
 import { BadRequestException, ForbiddenException, Injectable, Logger, UnauthorizedException } from '@nestjs/common';
 import type { Request, Response } from 'express';
-import { CONFIG } from '../config';
 import { DbService } from '../db/db.service';
 import { now } from '../domain';
 import { AuditService } from './audit.service';
@@ -341,9 +340,7 @@ export class DemoSessionService {
         sensor_data: 'Data sensor simulasi',
         supplier_catalog: 'Katalog supplier demo',
         transactions: 'Transaksi nonkomersial',
-        telegram: CONFIG.TELEGRAM_BOT_TOKEN && CONFIG.TELEGRAM_CHAT_ID
-          ? `Telegram aktif ke tujuan demo (${CONFIG.TELEGRAM_DEMO_LABEL})`
-          : 'Telegram dalam mode simulasi (belum dikonfigurasi)',
+        telegram: 'Telegram dalam mode simulasi',
       },
     };
   }

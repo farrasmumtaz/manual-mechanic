@@ -397,11 +397,41 @@ describe('Sesi demo', () => {
     await send(`procurement/purchase-orders/${po.id}/approve`);
     const dispatched = (await send(`procurement/purchase-orders/${po.id}/dispatch`)).body;
     expect(dispatched).toMatchObject({ status: 'DISPATCHED', dispatch_status: 'failed', notification: { status: 'failed' } });
-    expect((await send(`procurement/purchase-orders/${po.id}/retry-notification`)).body.notification.status).toBe('simulated');
+    // Walau Telegram asli sudah diatur, sesi demo tidak boleh mengirim pesan ke grup asli.
+    const realFetch = global.fetch;
+    const telegram: string[] = [];
+    Object.assign(CONFIG, { TELEGRAM_BOT_TOKEN: 'uji', TELEGRAM_CHAT_ID: '1' });
+    global.fetch = (async (url: string, init?: RequestInit) => { if (String(url).includes('api.telegram.org')) { telegram.push(String(url)); return new Response('{}'); } return realFetch(url, init); }) as typeof fetch;
+    try {
+      expect((await send(`procurement/purchase-orders/${po.id}/retry-notification`)).body.notification.status).toBe('simulated');
+      expect(telegram).toEqual([]);
+    } finally { global.fetch = realFetch; Object.assign(CONFIG, { TELEGRAM_BOT_TOKEN: '', TELEGRAM_CHAT_ID: '' }); }
   });
 });
 
 describe('Antrean Telegram pada serverless', () => {
+  it('mengirim pesan yang tertahan saat overview dibaca, tanpa menunggu tindakan pengguna', async () => {
+    const realFetch = global.fetch;
+    let sent = 0;
+    await db.client.notification.deleteMany({});
+    const waiting = (message: string) => db.client.notification.create({ data: { ts: 1, recipient: 'supervisor', channel: 'telegram', message, status: 'diantrekan' } });
+    Object.assign(CONFIG, { TELEGRAM_BOT_TOKEN: 'uji', TELEGRAM_CHAT_ID: '1' });
+    process.env.VERCEL = '1';
+    global.fetch = (async (url: string) => { if (String(url).includes('api.telegram.org')) sent++; return new Response('{}', { status: 200 }); }) as typeof fetch;
+    try {
+      const first = await waiting('Mesin perlu diperiksa');
+      await http().get('/api/work-orders').set('x-role', 'teknisi').expect(200);
+      expect(sent).toBe(0);
+      await http().get('/api/overview').set('x-role', 'teknisi').expect(200);
+      expect(sent).toBe(1);
+      expect(await db.client.notification.findUnique({ where: { id: first.id } })).toMatchObject({ status: 'terkirim' });
+      // Layar yang terus membaca overview tidak memeriksa antrean setiap kali.
+      await waiting('Pesan kedua');
+      await http().get('/api/overview').set('x-role', 'teknisi').expect(200);
+      expect(sent).toBe(1);
+    } finally { global.fetch = realFetch; delete process.env.VERCEL; Object.assign(CONFIG, { TELEGRAM_BOT_TOKEN: '', TELEGRAM_CHAT_ID: '' }); await db.client.notification.deleteMany({}); }
+  });
+
   it('mengirim notifikasi agent di akhir permintaan pada Vercel', async () => {
     const realFetch = global.fetch;
     const sent: string[] = [];
