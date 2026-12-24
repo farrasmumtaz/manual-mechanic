@@ -131,7 +131,7 @@ function Workspace({
   const [demoBusy, setDemoBusy] = useState(false);
   const [toast, setToast] = useState('');
   const [selectedMachine, setSelectedMachine] = useState<string | null>(null);
-  const [procTarget, setProcTarget] = useState<{ pumpId: string; componentId: string } | null>(null);
+  const [procTarget, setProcTarget] = useState<{ pumpId: string; componentId: string; caseId?: string } | null>(null);
   const tt = useRef<number>();
   const settings = useRef<HTMLDetailsElement>(null);
   const [settingsOpen, setSettingsOpen] = useState(false);
@@ -150,8 +150,8 @@ function Workspace({
 
   const flash = (m: string) => { setToast(m); window.clearTimeout(tt.current); tt.current = window.setTimeout(() => setToast(''), 3800); };
   const openCase = (id: string) => navigate('kasus', id);
-  const openProcurement = (targetPumpId: string, targetCompId: string) => {
-    setProcTarget({ pumpId: targetPumpId, componentId: targetCompId });
+  const openProcurement = (targetPumpId: string, targetCompId: string, caseId?: string) => {
+    setProcTarget({ pumpId: targetPumpId, componentId: targetCompId, caseId });
     navigate('pengadaan');
   };
   const toggleAuto = async () => {
@@ -166,7 +166,7 @@ function Workspace({
   const openTask = (target: TaskTarget) => {
     if (target.to === 'case') openCase(target.id);
     else if (target.to === 'po') navigate('pengadaan', target.id);
-    else if (target.to === 'need') openProcurement(target.pumpId, target.componentId);
+    else if (target.to === 'need') openProcurement(target.pumpId, target.componentId, target.caseId);
     else if (target.to === 'work') navigate('tugas', target.order.id);
     else if (target.to === 'machine') navigate('ringkasan', target.id, true);
   };
@@ -345,8 +345,8 @@ function Workspace({
       {facility && (tab === 'ringkasan' ? <div className="control-room"><div className="cr-hero">{facility}<HeroReadouts ov={ov!} id={selectedMachine ?? worstUnit(ov!.pumps)?.id ?? null} /><MachineSwitcher pumps={ov!.pumps} id={selectedMachine ?? worstUnit(ov!.pumps)?.id ?? null} onSelect={setSelectedMachine} />{(selectedMachine ?? worstUnit(ov!.pumps)?.id) && <UnitInspector key={selectedMachine ?? 'top'} ov={ov!} id={(selectedMachine ?? worstUnit(ov!.pumps)!.id)} onOpenUnit={openUnit} onOpenCase={openCase} onClose={selectedMachine ? () => setSelectedMachine(null) : undefined} />}</div><ControlDeck ov={ov!} focusId={selectedMachine} onOpenCase={openCase} onOpenCases={() => go('kasus')} onSelect={setSelectedMachine} onOpenBoard={() => document.getElementById('board-title')?.scrollIntoView({ behavior: 'smooth', block: 'start' })} /><ControlSide ov={ov!} selected={selectedMachine} onSelect={setSelectedMachine} onOpenUnit={openUnit} onOpenCase={openCase} onOpenCases={() => go('kasus')} onOpenProcurement={(id) => id ? navigate('pengadaan', id) : go('pengadaan')} flash={flash} refresh={refresh} /></div> : facility)}
       {tab === 'kasus' && <Cases role={role} onHome={() => go('tugas')} onOpenProcurement={openProcurement} labels={ov?.fault_labels ?? {}} overview={ov} updated={overview.updated} onOpenUnit={(id) => navigate('ringkasan', id, true)} flash={flash} selected={caseId} onSelect={openCase} onClear={() => navigate('kasus')} onChanged={refresh} authenticated={!!user && !demoSession} demo={!!demoSession} />}
       {tab === 'wo' && <WorkOrders role={role} demo={!!demoSession} flash={flash} onChanged={refresh} onOpenCase={openCase} />}
-      {tab === 'inventaris' && <Inventory role={role} onBuy={uiRole === 'procurement' ? undefined : (target) => { if (target) openProcurement(target.pumpId, target.componentId); else { setProcTarget(null); navigate('pengadaan'); } }} />}
-      {tab === 'pengadaan' && <Procurement ov={ov} role={uiRole} actor={me} orderId={poId} onOrder={(id) => navigate('pengadaan', id ?? undefined)} onHome={() => go('tugas')} initialPumpId={procTarget?.pumpId} initialComponentId={procTarget?.componentId} flash={flash} />}
+      {tab === 'inventaris' && <Inventory role={role} onBuy={uiRole === 'procurement' ? undefined : (target) => { if (target) openProcurement(target.pumpId, target.componentId, target.caseId); else { setProcTarget(null); navigate('pengadaan'); } }} />}
+      {tab === 'pengadaan' && <Procurement ov={ov} role={uiRole} actor={me} orderId={poId} onOrder={(id) => navigate('pengadaan', id ?? undefined)} onHome={() => go('tugas')} initialPumpId={procTarget?.pumpId} initialComponentId={procTarget?.componentId} initialCaseId={procTarget?.caseId} flash={flash} />}
       {ov && chatMounted && <div hidden={tab !== 'asisten'}><Chat username={user?.username ?? 'demo'} useLlm={useLlm && ov.llm_available} onOpenCase={openCase} onChanged={refresh} /></div>}
       </Suspense>
       </main>

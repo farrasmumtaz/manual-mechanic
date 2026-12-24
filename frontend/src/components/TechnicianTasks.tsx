@@ -81,7 +81,7 @@ function Job({ order, stage, onNeed, onBack, onAsk, onSent }: { order: WorkOrder
 /** Tells a technician who reopens a job what their last report started and what is left for them. */
 function StageNotice({ order, stage, onNeed }: { order: WorkOrder; stage: JobStage; onNeed: (target: TaskTarget) => void }) {
   if (stage.kind === 'need') return <div className="notice warn" role="status"><p><b>Suku cadang dibutuhkan: {stage.part}.</b> Ambil dari gudang atau ajukan pembelian dulu. Setelah terpasang, pilih "Sudah diperbaiki" di laporan dan tandai suku cadangnya dipasang.</p>
-    <button type="button" className="btn" onClick={() => onNeed({ to: 'need', pumpId: order.pump_id, componentId: stage.componentId })}>Siapkan suku cadang</button></div>;
+    <button type="button" className="btn" onClick={() => onNeed({ to: 'need', pumpId: order.pump_id, componentId: stage.componentId, caseId: order.case_id || undefined })}>Siapkan suku cadang</button></div>;
   if (stage.kind === 'arrived') return <p className="notice ok" role="status"><b>{stage.part} sudah tiba.</b> Pasang suku cadangnya, lalu di laporan pilih "Sudah diperbaiki" dan tandai suku cadangnya dipasang. Pekerjaan tertutup setelah laporan terkirim.</p>;
   if (stage.kind === 'ordered') return <p className="notice" role="status"><b>Menunggu {stage.part}.</b> {stage.step}. Kembali ke pekerjaan ini setelah barangnya tiba; tugas Anda akan berubah menjadi "Suku cadang tiba".</p>;
   return <p className="notice" role="status"><b>Menunggu supervisor.</b> Laporan Anda sudah masuk. Lanjutkan setelah supervisor menentukan langkah berikutnya.</p>;
@@ -132,7 +132,7 @@ function Report({ order, fault, onBack, onSent }: { order: WorkOrder; fault: str
         onSent({ title: 'Laporan terkirim', text: `${order.id} tetap terbuka. Supervisor perlu memilihkan suku cadang yang cocok dulu. Beri tahu supervisor Anda bahwa laporan sudah masuk.` });
       } else if (outcome === 'part') {
         await api.createVerification({ ...(order.case_id ? { case_id: order.case_id } : {}), pump_id: order.pump_id, component_id: componentId!, status: 'confirmed_part', findings: found.trim(), confirmed_spare_part_id: part!.spare_part_id, required_qty: qty });
-        onSent({ title: 'Kebutuhan suku cadang tercatat', text: `${order.id} tetap terbuka sampai suku cadang terpasang. Berikutnya, cek stok gudang atau ajukan pembelian.`, next: { to: 'need', pumpId: order.pump_id, componentId: componentId! } });
+        onSent({ title: 'Kebutuhan suku cadang tercatat', text: `${order.id} tetap terbuka sampai suku cadang terpasang. Berikutnya, cek stok gudang atau ajukan pembelian.`, next: { to: 'need', pumpId: order.pump_id, componentId: componentId!, caseId: order.case_id || undefined } });
       } else {
         await api.createVerification({ ...(order.case_id ? { case_id: order.case_id } : {}), pump_id: order.pump_id, component_id: componentId!, status: 'needs_investigation', findings: found.trim(), uncertainty_reason: `Teknisi menilai masalahnya bukan di ${name}.` });
         onSent({ title: 'Temuan tersimpan', text: `${order.id} tetap terbuka. Beri tahu supervisor Anda supaya pemeriksaan diarahkan ke bagian lain.` });
