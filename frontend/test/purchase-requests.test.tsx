@@ -1,7 +1,9 @@
-import { cleanup, fireEvent, render, screen, waitFor, within } from '@testing-library/react';
+import { act, cleanup, fireEvent, render, screen, waitFor, within } from '@testing-library/react';
 import { afterEach, beforeEach, expect, it, vi } from 'vitest';
 import Inventory from '../src/components/Inventory';
 import { api } from '../src/api';
+import { setLanguage } from '../src/i18n/language';
+import { invalidateAfterMutation } from '../src/mutationCache';
 import { queryClient } from '../src/queryClient';
 import type { WorkOrder } from '../src/types';
 
@@ -59,4 +61,26 @@ it('keeps any other status from the server and shows no button to roles that can
   expect((await row('PR-4')).getByText('Selesai')).toBeTruthy();
   expect((await row('PR-5')).getByText('Perlu dibelikan')).toBeTruthy();
   expect(screen.queryByRole('button', { name: /^Buat pembelian/ })).toBeNull();
+});
+
+it('stops asking to buy once the server says the purchase exists, in the language of the page', async () => {
+  vi.spyOn(api, 'purchases').mockResolvedValue([request('PR-6', 'WO-6', 'pembelian sudah dibuat')]);
+  vi.spyOn(api, 'workOrders').mockResolvedValue([order('WO-6', 'terjadwal')]);
+  await setLanguage('en');
+  try {
+    render(<Inventory role="teknisi" onBuy={vi.fn()} />);
+    const pr = await row('PR-6');
+    expect(pr.getByText('Purchase already created')).toBeTruthy();
+    expect(pr.queryByRole('button')).toBeNull();
+  } finally { await act(() => setLanguage('id')); }
+});
+
+it('asks the server for the request status again right after a purchase is created or cancelled', async () => {
+  const purchases = vi.spyOn(api, 'purchases').mockResolvedValue([request('PR-7', 'WO-7')]);
+  vi.spyOn(api, 'workOrders').mockResolvedValue([order('WO-7', 'terjadwal')]);
+  render(<Inventory role="teknisi" onBuy={vi.fn()} />);
+  await row('PR-7');
+  purchases.mockResolvedValue([request('PR-7', 'WO-7', 'pembelian sudah dibuat')]);
+  act(() => invalidateAfterMutation('/procurement/purchase-orders'));
+  expect(await screen.findByText('Pembelian sudah dibuat')).toBeTruthy();
 });

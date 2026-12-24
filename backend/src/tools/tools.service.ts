@@ -280,7 +280,7 @@ export class ToolsService {
     const query = a.part_name?.trim();
     if (!query) return { error: 'nama part kosong' };
     if (this.procurement) {
-      const stock = await this.procurement.checkInventory(query, a.required_qty ?? 1, null);
+      const stock = await this.procurement.checkInventory(query, a.required_qty ?? 1, demoSessionId());
       const match = stock.found && stock.part_id && a.component_id ? await this.compatiblePart(a.component_id, stock.part_id, a.case_id) : null;
       return { ...stock, compatible: !!match, compatibility_status: match?.verification_status ?? 'unknown' };
     }

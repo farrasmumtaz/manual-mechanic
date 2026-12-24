@@ -14,6 +14,7 @@ import { CaseStore } from '../agent/case.store';
 import { LlmService } from '../agent/llm.service';
 import { CONFIG } from '../config';
 import { DbService } from '../db/db.service';
+import { visibleInventory } from '../procurement/visible-inventory';
 import { DISPLAY_SENSORS, FAULT_LABEL, FAULT_PART, FAULT_SKILL } from '../domain';
 import { MlService } from '../ml/ml.service';
 import { MonitorService } from '../monitor/monitor.service';
@@ -550,7 +551,7 @@ export class ApiController {
   }
 
   @Get('inventory')
-  inventory() { return this.db.q('SELECT * FROM inventory ORDER BY part_id'); }
+  inventory() { return visibleInventory(this.db); }
 
   @Get('technicians')
   technicians() { return this.db.q('SELECT id, name, skill, level, available, contact FROM technicians ORDER BY id'); }
@@ -558,8 +559,16 @@ export class ApiController {
   @Get('purchase-requests')
   async purchases(@Req() req?: Request) {
     const demo = demoId(req);
-    const r = await this.db.q(`SELECT p.* FROM purchase_requests p LEFT JOIN work_orders w ON w.id = p.work_order_id WHERE ${demo ? 'w.demo_session_id = $1' : '$1::text IS NULL AND w.demo_session_id IS NULL'} ORDER BY p.created_at DESC LIMIT 40`, [demo]);
-    return r.map((x: any) => ({ ...x, created_at: num(x.created_at) }));
+    // Permintaan dianggap terpenuhi selama ada pesanan yang masih berlaku untuk pekerjaan yang sama. Dihitung saat dibaca,
+    // jadi permintaan terbuka lagi dengan sendirinya bila pesanannya ditolak atau dibatalkan.
+    const ordered = `(SELECT COALESCE(SUM(l.qty), 0) FROM purchase_orders o JOIN purchase_order_lines l ON l.purchase_order_id = o.id
+      WHERE o.status NOT IN ('REJECTED', 'CANCELLED') AND l.spare_part_id = p.part_name
+        AND (o.work_order_id = w.id OR (o.work_order_id IS NULL AND o.case_id = w.case_id AND o.component_id = w.component_id)))`;
+    const r = await this.db.q(`SELECT p.*, ${ordered} AS ordered_qty FROM purchase_requests p LEFT JOIN work_orders w ON w.id = p.work_order_id WHERE ${demo ? 'w.demo_session_id = $1' : '$1::text IS NULL AND w.demo_session_id IS NULL'} ORDER BY p.created_at DESC LIMIT 40`, [demo]);
+    return r.map(({ ordered_qty, ...x }: any) => ({
+      ...x, created_at: num(x.created_at),
+      status: x.status === 'menunggu persetujuan' && Number(ordered_qty) >= (x.qty ?? 1) ? 'pembelian sudah dibuat' : x.status,
+    }));
   }
 
   @Get('notifications')

@@ -2,6 +2,7 @@ import { BadRequestException, ConflictException, Injectable, NotFoundException }
 import { randomUUID } from 'node:crypto';
 import { CONFIG } from '../config';
 import { DbService } from '../db/db.service';
+import { shelfStock } from '../demo-scope';
 import { seedV2Catalog } from '../db/v2-seed';
 import { FAULT_LABEL, FAULT_QUERY, now } from '../domain';
 import { StatusStore } from '../monitor/status.store';
@@ -474,7 +475,7 @@ export class ComponentsService {
           _sum: { qty_received: true },
         })
       : { _sum: { qty_received: 0 } };
-    const physical = Number(inv.stock ?? 0) + Number(demoReceived._sum.qty_received ?? 0);
+    const physical = shelfStock(inv) + Number(demoReceived._sum.qty_received ?? 0);
     const reserved = Number(activeRes._sum.qty ?? 0);
     const available = Math.max(0, physical - reserved);
     return {
