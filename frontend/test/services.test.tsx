@@ -38,3 +38,14 @@ it('distinguishes a confirmed unavailable ML service from an unconfirmed connect
   expect(screen.getByText('ML sensor: Tidak tersedia')).toBeTruthy();
   expect(screen.getByText('Database: Terhubung')).toBeTruthy();
 });
+
+it.each([['sent', 'Pesan uji terkirim. Periksa Telegram Anda.'], ['token', 'Token bot Telegram salah. Salin ulang dari BotFather.']] as const)('sends a Telegram test only on request and explains %s', async (result, text) => {
+  vi.spyOn(api, 'services').mockResolvedValue({ checkedAt: Date.now(), database: { ok: true }, ml: { ok: true }, llm: { state: 'unconfigured', checkedAt: null, code: null, message: 'Gemini belum dikonfigurasi.' } });
+  const check = vi.spyOn(api, 'checkTelegram').mockResolvedValue({ result });
+  render(<ServiceStatus />);
+  await screen.findByText('Gemini belum dikonfigurasi.'); expect(check).not.toHaveBeenCalled();
+  fireEvent.click(screen.getByText('Status layanan'));
+  fireEvent.click(screen.getByRole('button', { name: 'Uji Telegram' }));
+  expect(await screen.findByText(text)).toBeTruthy();
+  expect(check).toHaveBeenCalledTimes(1);
+});

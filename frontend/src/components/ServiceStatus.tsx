@@ -2,9 +2,19 @@ import { useRef, useState } from 'react';
 import { api } from '../api';
 import { errorMessage, usePolling } from '../usePolling';
 import { Badge } from './ui';
-import type { LlmConnectionStatus } from '../types';
+import type { LlmConnectionStatus, TelegramCheck } from '../types';
 import { locale } from '../i18n/translate';
+const TELEGRAM: Record<TelegramCheck, string> = {
+  sent: 'Pesan uji terkirim. Periksa Telegram Anda.',
+  unconfigured: 'Telegram belum diatur di server. Isi token dan ID chat, lalu deploy ulang.',
+  token: 'Token bot Telegram salah. Salin ulang dari BotFather.',
+  chat: 'ID chat Telegram tidak ditemukan. Periksa angkanya dan kirim /start ke bot.',
+  blocked: 'Bot tidak boleh mengirim ke chat ini. Buka bot, lalu kirim /start.',
+  network: 'Telegram tidak merespons. Coba lagi sebentar lagi.',
+};
 export default function ServiceStatus() {
+  const [telegram, setTelegram] = useState<TelegramCheck | null>(null);
+  const [sending, setSending] = useState(false);
   const services = usePolling(api.services, data => !data || !data.ml.ok ? 5000 : 60000, true, ['services']);
   const [probe, setProbe] = useState<LlmConnectionStatus | null>(null);
   const [busy, setBusy] = useState(false);
@@ -20,10 +30,14 @@ export default function ServiceStatus() {
     </div><p>{llm?.message ?? 'Memeriksa koneksi backend…'}{llm?.code ? ` (${llm.code})` : ''}</p>
     {llm?.checkedAt && <p className="sub">Hasil Gemini terakhir: {new Date(llm.checkedAt).toLocaleString(locale())}. Status ini bukan jaminan kuota untuk permintaan berikutnya.</p>}
     {(error || services.error) && <p className="notice bad" role="alert">{error || services.error}</p>}
+    {telegram && <p className={`notice ${telegram === 'sent' ? '' : 'bad'}`} role="status">{TELEGRAM[telegram]}</p>}
     <div className="row wrap"><button type="button" className="btn sm" disabled={busy || !services.data || llm?.state === 'unconfigured'} onClick={async () => {
       if (pending.current) return; pending.current = true; setBusy(true); setError('');
       try { setProbe(await api.checkLlm()); await services.refresh(); } catch (failure: unknown) { setError(errorMessage(failure)); } finally { pending.current = false; setBusy(false); }
-    }}>{busy ? 'Menguji Gemini…' : 'Uji Gemini'}</button><button type="button" className="btn sm" disabled={services.loading} onClick={() => void services.refresh()}>Periksa ulang layanan</button><span className="sub">Uji Gemini mengirim satu permintaan singkat dan memakai kuota API.</span></div>
+    }}>{busy ? 'Menguji Gemini…' : 'Uji Gemini'}</button><button type="button" className="btn sm" disabled={sending} onClick={async () => {
+      setSending(true); setTelegram(null); setError('');
+      try { setTelegram((await api.checkTelegram()).result); } catch (failure: unknown) { setError(errorMessage(failure)); } finally { setSending(false); }
+    }}>{sending ? 'Mengirim pesan uji…' : 'Uji Telegram'}</button><button type="button" className="btn sm" disabled={services.loading} onClick={() => void services.refresh()}>Periksa ulang layanan</button><span className="sub">Uji Gemini mengirim satu permintaan singkat dan memakai kuota API.</span></div>
     </div>
   </details>;
 }

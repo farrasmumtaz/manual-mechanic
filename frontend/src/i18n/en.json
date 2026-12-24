@@ -2075,5 +2075,13 @@
  "Berlaku": "Valid",
  "Tarik penawaran {0}": "Withdraw offer from {0}",
  "Simpan penawaran": "Save offer",
- "Penawaran tidak bisa dipilih lagi untuk pembelian baru. Pembelian yang sudah dibuat tidak berubah.": "The offer can no longer be chosen for new purchases. Purchases already created do not change."
+ "Penawaran tidak bisa dipilih lagi untuk pembelian baru. Pembelian yang sudah dibuat tidak berubah.": "The offer can no longer be chosen for new purchases. Purchases already created do not change.",
+ "Pesan uji terkirim. Periksa Telegram Anda.": "Test message sent. Check your Telegram.",
+ "Telegram belum diatur di server. Isi token dan ID chat, lalu deploy ulang.": "Telegram is not set up on the server. Enter the token and chat ID, then redeploy.",
+ "Token bot Telegram salah. Salin ulang dari BotFather.": "The Telegram bot token is wrong. Copy it again from BotFather.",
+ "ID chat Telegram tidak ditemukan. Periksa angkanya dan kirim /start ke bot.": "The Telegram chat ID was not found. Check the number and send /start to the bot.",
+ "Bot tidak boleh mengirim ke chat ini. Buka bot, lalu kirim /start.": "The bot may not send to this chat. Open the bot, then send /start.",
+ "Telegram tidak merespons. Coba lagi sebentar lagi.": "Telegram is not responding. Try again shortly.",
+ "Mengirim pesan uji…": "Sending test message…",
+ "Uji Telegram": "Test Telegram"
 }

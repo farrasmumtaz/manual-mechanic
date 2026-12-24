@@ -159,6 +159,7 @@ export interface Inbox { unread: number; approvalCount: number; approvals: { id:
 export interface RecordsPage<T> { items: T[]; total: number; page: number; pageSize: number; counts?: Record<string, number> }
 export interface WorkOrdersPage extends RecordsPage<WorkOrder> { technicians: { id: string; name: string }[]; units: string[] }
 export interface LlmConnectionStatus { state: 'unconfigured' | 'unchecked' | 'ready' | 'error'; checkedAt: number | null; code: string | null; message: string }
+export type TelegramCheck = 'sent' | 'unconfigured' | 'token' | 'chat' | 'blocked' | 'network';
 export interface ServicesStatus { checkedAt: number; database: { ok: boolean }; ml: { ok: boolean }; llm: LlmConnectionStatus }
 
 // ============================================================

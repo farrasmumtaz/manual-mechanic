@@ -2075,5 +2075,13 @@
  "Berlaku": "有效",
  "Tarik penawaran {0}": "撤回 {0} 的报价",
  "Simpan penawaran": "保存报价",
- "Penawaran tidak bisa dipilih lagi untuk pembelian baru. Pembelian yang sudah dibuat tidak berubah.": "该报价将不能再用于新的采购。已创建的采购不受影响。"
+ "Penawaran tidak bisa dipilih lagi untuk pembelian baru. Pembelian yang sudah dibuat tidak berubah.": "该报价将不能再用于新的采购。已创建的采购不受影响。",
+ "Pesan uji terkirim. Periksa Telegram Anda.": "测试消息已发送。请查看您的 Telegram。",
+ "Telegram belum diatur di server. Isi token dan ID chat, lalu deploy ulang.": "服务器尚未设置 Telegram。请填写令牌和聊天 ID，然后重新部署。",
+ "Token bot Telegram salah. Salin ulang dari BotFather.": "Telegram 机器人令牌错误。请从 BotFather 重新复制。",
+ "ID chat Telegram tidak ditemukan. Periksa angkanya dan kirim /start ke bot.": "找不到 Telegram 聊天 ID。请检查数字并向机器人发送 /start。",
+ "Bot tidak boleh mengirim ke chat ini. Buka bot, lalu kirim /start.": "机器人无权向此聊天发送消息。请打开机器人并发送 /start。",
+ "Telegram tidak merespons. Coba lagi sebentar lagi.": "Telegram 没有响应。请稍后重试。",
+ "Mengirim pesan uji…": "正在发送测试消息…",
+ "Uji Telegram": "测试 Telegram"
 }

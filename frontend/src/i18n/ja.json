@@ -2075,5 +2075,13 @@
  "Berlaku": "有効",
  "Tarik penawaran {0}": "{0} の見積もりを取り下げる",
  "Simpan penawaran": "見積もりを保存",
- "Penawaran tidak bisa dipilih lagi untuk pembelian baru. Pembelian yang sudah dibuat tidak berubah.": "この見積もりは新しい購入では選べなくなります。作成済みの購入は変わりません。"
+ "Penawaran tidak bisa dipilih lagi untuk pembelian baru. Pembelian yang sudah dibuat tidak berubah.": "この見積もりは新しい購入では選べなくなります。作成済みの購入は変わりません。",
+ "Pesan uji terkirim. Periksa Telegram Anda.": "テストメッセージを送信しました。Telegram を確認してください。",
+ "Telegram belum diatur di server. Isi token dan ID chat, lalu deploy ulang.": "サーバーで Telegram が設定されていません。トークンとチャット ID を入力して再デプロイしてください。",
+ "Token bot Telegram salah. Salin ulang dari BotFather.": "Telegram ボットのトークンが正しくありません。BotFather からもう一度コピーしてください。",
+ "ID chat Telegram tidak ditemukan. Periksa angkanya dan kirim /start ke bot.": "Telegram のチャット ID が見つかりません。番号を確認し、ボットに /start を送信してください。",
+ "Bot tidak boleh mengirim ke chat ini. Buka bot, lalu kirim /start.": "ボットはこのチャットに送信できません。ボットを開いて /start を送信してください。",
+ "Telegram tidak merespons. Coba lagi sebentar lagi.": "Telegram が応答しません。しばらくしてからもう一度お試しください。",
+ "Mengirim pesan uji…": "テストメッセージを送信中…",
+ "Uji Telegram": "Telegram をテスト"
 }
