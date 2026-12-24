@@ -15,17 +15,18 @@ import OrderDetail, { poBadge } from './OrderDetail';
 import { Route, type Journey } from './Route';
 import { Badge, Empty } from './ui';
 
-type Target = { pumpId: string; componentId: string };
-type Props = { ov: Overview | null; role: UiRole; actor: string; orderId?: string | null; onOrder: (id: string | null) => void; onHome: () => void; initialPumpId?: string | null; initialComponentId?: string | null; flash: (msg: string) => void };
+/** `caseId` is set when the form was opened from a case; the check result is then saved on that case. */
+type Target = { pumpId: string; componentId: string; caseId?: string };
+type Props = { ov: Overview | null; role: UiRole; actor: string; orderId?: string | null; onOrder: (id: string | null) => void; onHome: () => void; initialPumpId?: string | null; initialComponentId?: string | null; initialCaseId?: string; flash: (msg: string) => void };
 const URGENCY: Record<string, number> = { kritis: 0, waspada: 1 };
 
-export default function Procurement({ ov, role, actor, orderId, onOrder, onHome, initialPumpId, initialComponentId, flash }: Props) {
-  const initial = initialPumpId ? { pumpId: initialPumpId, componentId: initialComponentId ?? '' } : null;
+export default function Procurement({ ov, role, actor, orderId, onOrder, onHome, initialPumpId, initialComponentId, initialCaseId, flash }: Props) {
+  const initial = initialPumpId ? { pumpId: initialPumpId, componentId: initialComponentId ?? '', caseId: initialCaseId } : null;
   const [target, setTarget] = useState<Target | null>(initial);
-  useEffect(() => { setTarget(initial); }, [initialPumpId, initialComponentId]);
+  useEffect(() => { setTarget(initial); }, [initialPumpId, initialComponentId, initialCaseId]);
   if (orderId) return <OrderDetail key={orderId} id={orderId} role={role} actor={actor} flash={flash} onBack={() => { setTarget(null); onOrder(null); }} onHome={onHome} />;
   if (target && !ov) return <LoadingSkeleton />;
-  if (target && ov) return <NewPurchase key={`${target.pumpId}:${target.componentId}`} ov={ov} role={role} target={target} flash={flash} onBack={() => setTarget(null)} onHome={onHome} onCreated={onOrder} />;
+  if (target && ov) return <NewPurchase key={`${target.pumpId}:${target.componentId}:${target.caseId ?? ''}`} ov={ov} role={role} target={target} flash={flash} onBack={() => setTarget(null)} onHome={onHome} onCreated={onOrder} />;
   const worst = [...(ov?.pumps ?? [])].sort((a, b) => (URGENCY[a.status.state] ?? 2) - (URGENCY[b.status.state] ?? 2))[0];
   return <Orders onOpen={onOrder} onNew={role === 'procurement' || !worst ? null : () => setTarget({ pumpId: worst.id, componentId: worst.status.label ? `${worst.id}:${worst.status.label}` : '' })} />;
 }
@@ -81,13 +82,15 @@ function NewPurchase({ ov, role, target, flash, onBack, onHome, onCreated }: { o
   const checks = useQuery({ queryKey: ['verifications', componentId], queryFn: ({ signal }) => api.verifications({ component_id: componentId }, signal), enabled: !!componentId }, queryClient);
   const orders = useQuery({ queryKey: ['work-orders', 'reservation'], queryFn: ({ signal }) => api.workOrders(signal) }, queryClient);
 
+  // The case is about one part of one machine; a check of anything else is not its check.
+  const caseId = pumpId === target.pumpId && componentId === target.componentId ? target.caseId : undefined;
   // Newest first: a later check that contradicts an older confirmation cancels it.
   const latest = checks.data?.[0];
   const parts = detail.data?.compatible_parts ?? [];
   const usable = parts.filter((p) => p.eligible);
   const part = usable.find((p) => p.spare_part_id === (partChoice || latest?.confirmed_spare_part_id)) ?? usable[0];
   const partId = part?.spare_part_id ?? '';
-  const confirmed = !recheck && !!partId && latest?.status === 'confirmed_part' && latest.confirmed_spare_part_id === partId ? latest : null;
+  const confirmed = !recheck && !!partId && latest?.status === 'confirmed_part' && latest.confirmed_spare_part_id === partId && (!caseId || latest.case_id === caseId) ? latest : null;
   const qty = qtyChoice ?? (confirmed?.required_qty || 1);
   const stock = useQuery({ queryKey: ['inventory-check', partId, qty], queryFn: ({ signal }) => api.inventoryCheck(partId, qty, signal), enabled: !!partId }, queryClient);
   const choosing = !!confirmed && !!stock.data && (buyAnyway || !stock.data.sufficient);
@@ -114,7 +117,7 @@ function NewPurchase({ ov, role, target, flash, onBack, onHome, onCreated }: { o
   const saveCheck = () => run(async (saved) => {
     if (!verdict) return;
     await api.createVerification({
-      pump_id: pumpId, component_id: componentId, status: verdict, severity_override: severity || undefined, findings: findings.trim(),
+      ...(caseId ? { case_id: caseId } : {}), pump_id: pumpId, component_id: componentId, status: verdict, severity_override: severity || undefined, findings: findings.trim(),
       confirmed_spare_part_id: verdict === 'confirmed_part' ? partId : undefined, required_qty: qty, uncertainty_reason: verdict !== 'confirmed_part' ? doubt.trim() || undefined : undefined,
     });
     setFindings(''); setRecheck(false); saved(); await checks.refetch(); flash('Hasil pemeriksaan tersimpan.');

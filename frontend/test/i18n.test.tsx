@@ -73,6 +73,12 @@ describe('translate', () => {
     ['Status kasus saat ini selesai. Tidak ada tindakan lanjutan yang tertunda.', 'This case is now done. Nothing else is pending.'],
     ['aman', 'safe'],
     ['Selanjutnya', 'Next'],
+    ['tekanan 161,1 bar, daya motor 2551,2 W, debit 6,7 L/mnt, suhu 35,5 °C, getaran 0,5 mm/s, efisiensi pendingin 47,2%', 'pressure 161,1 bar, motor power 2551,2 W, flow 6,7 L/min, temperature 35,5 °C, vibration 0,5 mm/s, cooling efficiency 47,2%'],
+    ['Dibutuhkan untuk WO-0008 (Katup proporsional lambat/aus pada Pump-01)', 'Needed for WO-0008 (Slow/worn proportional valve on Pump-01)'],
+    ['Belum ada catatan pengamatan teknisi.', 'No notes from the technician yet.'],
+    ['Prediksi Kebocoran internal pompa (86%), anomali=tidak.', 'Model result: Internal pump leak (86%). No anomaly detected.'],
+    ['Pompa Hidrolik Utama berstatus identitas simulated.', 'Identity status of Main Hydraulic Pump: simulated.'],
+    ['Tersedia 3 referensi umum; belum ada manual spesifik yang terverifikasi berlaku.', 'General references available: 3. No verified manual applies to this machine yet.'],
   ])('translates the server text "%s"', async (from, to) => {
     await setLanguage('en');
     expect(translate(from)).toBe(to);

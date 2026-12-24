@@ -30,10 +30,10 @@ function caseAge(ts: number | null | undefined) {
   return `${Math.floor(minutes / 1440)} hari lalu`;
 }
 
-type CaseProps = { role: Role; labels: Record<string, string>; flash: (m: string) => void; onChanged: () => void; overview?: Overview | null; updated?: number | null; onOpenUnit?: (id: string) => void; authenticated?: boolean; demo?: boolean; onHome?: () => void; onOpenProcurement?: (pumpId: string, componentId: string) => void };
+type CaseProps = { role: Role; labels: Record<string, string>; flash: (m: string) => void; onChanged: () => void; overview?: Overview | null; updated?: number | null; onOpenUnit?: (id: string) => void; authenticated?: boolean; demo?: boolean; onHome?: () => void; onOpenProcurement?: (pumpId: string, componentId: string, caseId?: string) => void };
 
 /** Sensor text for reading, not for logs: 157.449 becomes 157,4. */
-const short = (text: string) => text.replace(/\b(\d+)\.(\d)\d*\b/g, '$1,$2').replace(/ C\b/g, ' °C');
+const short = (text: string) => text.replace(/\b(\d+)\.(\d)\d*\b/g, `$1${(0.5).toLocaleString(locale()).charAt(1)}$2`).replace(/ C\b/g, ' °C');
 
 export function CaseDetail({ id, role, labels, flash, onChanged, overview, updated, onOpenUnit, onSelectCase, onHome, onOpenProcurement, authenticated = false, demo = false }: CaseProps & { id: string; onSelectCase?: (id: string) => void }) {
   const load = useCallback((signal: AbortSignal) => api.getCase(id, signal), [id]);
@@ -94,7 +94,7 @@ export function CaseDetail({ id, role, labels, flash, onChanged, overview, updat
   });
   const pick = people.find((t) => t.id === chosen && t.eligible);
   const orders = (context.data?.orders ?? []).filter((o) => o.case_id === c.id);
-  const supply = c.pump_id && fault && COMPONENT_KEYS.includes(fault) && onOpenProcurement ? () => onOpenProcurement(c.pump_id!, `${c.pump_id}:${fault}`) : null;
+  const supply = c.pump_id && fault && COMPONENT_KEYS.includes(fault) && onOpenProcurement ? () => onOpenProcurement(c.pump_id!, `${c.pump_id}:${fault}`, c.id) : null;
   const refresh = async () => { await Promise.all([detail.refresh(), context.refresh()]); onChanged(); };
 
   // `saved` ends the leave-page warning once the server has stored the decision; `busy` still covers the reload after it.
@@ -206,7 +206,7 @@ export function CaseDetail({ id, role, labels, flash, onChanged, overview, updat
     const open = assigning ? null : orders.filter((o) => !['selesai', 'dibatalkan'].includes(o.status));
     action = assigning ? <WorkOrderAssignment orderId={assigning} onBusy={setBusy} onCancel={() => setAssigning(null)} onDone={(r) => { setAssigning(null); setAssigned({ who: r.technician }); void refresh(); }} />
       : <section><h2>Langkah berikutnya</h2>{questionMissing ? <p>Sistem menunggu jawaban, tetapi pertanyaannya tidak tersedia. Periksa mesin langsung untuk memastikan kondisinya.</p>
-        : <p>{step}{who !== 'Tidak ada' && who !== 'Sistem' ? `, oleh ${who.toLowerCase()}` : ''}.</p>}
+        : <p>{step}{who !== 'Tidak ada' && who !== 'Sistem' && !step.toLowerCase().includes(who.toLowerCase()) ? `, oleh ${who.toLowerCase()}` : ''}.</p>}
         {actionError && <p className="form-error" role="alert">{actionError}</p>}
         {open && open.length > 0 && <ul className="plain-list">{open.map(orderLine)}</ul>}
         {isSup && !demo && open?.map((o) => <button key={o.id} className={`btn big${o.technician ? '' : ' primary'}`} onClick={() => setAssigning(o.id)}>{o.technician ? `Ganti teknisi ${open.length > 1 ? o.id : ''}` : `Tugaskan teknisi ${open.length > 1 ? o.id : ''}`}</button>)}

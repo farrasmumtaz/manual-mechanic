@@ -9,7 +9,7 @@ import { canSupervise } from '../types';
 import { useDebounced } from '../useDebounced';
 import SearchField from './SearchField';
 
-export type PurchaseTarget = { pumpId: string; componentId: string };
+export type PurchaseTarget = { pumpId: string; componentId: string; caseId?: string };
 
 /** `onBuy` opens the purchase form; null means the machine is unknown, so only the purchase page opens. */
 export default function Inventory({ role, onBuy }: { role: Role; onBuy?: (target: PurchaseTarget | null) => void }) {
@@ -50,7 +50,7 @@ export default function Inventory({ role, onBuy }: { role: Role; onBuy?: (target
                 // The request has no approval of its own: it only says what to buy. Approval happens on the purchase order.
                 const wanted = p.status === 'menunggu persetujuan' && !closed;
                 return <tr key={p.id} className="work-order-row"><td className="id"><span className="plate">{p.id}</span></td><td>{inv.find((i) => i.part_id === p.part_name)?.name ?? p.part_name}<div className="sub">{p.reason}</div></td><td className="num" data-label="Jumlah">{groupNumber(p.qty)}</td><td>{wanted ? <Badge tone="warn">Perlu dibelikan</Badge> : closed ? <Badge tone="info">Pekerjaan sudah ditutup</Badge> : <Badge tone="info">{p.status.charAt(0).toUpperCase() + p.status.slice(1)}</Badge>}
-                  {wanted && onBuy && <div className="request-buy"><button type="button" className="btn sm" aria-label={`Buat pembelian untuk ${p.id}`} disabled={!orders.data && !orders.error} onClick={() => onBuy(job ? { pumpId: job.pump_id, componentId: job.component_id ?? '' } : null)}>Buat pembelian</button></div>}</td></tr>;
+                  {wanted && onBuy && <div className="request-buy"><button type="button" className="btn sm" aria-label={`Buat pembelian untuk ${p.id}`} disabled={!orders.data && !orders.error} onClick={() => onBuy(job ? { pumpId: job.pump_id, componentId: job.component_id ?? '', caseId: job.case_id || undefined } : null)}>Buat pembelian</button></div>}</td></tr>;
               })}
             </tbody></table>
           )}

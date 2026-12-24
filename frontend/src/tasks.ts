@@ -6,7 +6,7 @@ import { FAULT, guessText, nextStep, problemText, problemTitle, rupiah, when } f
 
 export type UiRole = Role | 'procurement';
 type Tone = 'ok' | 'warn' | 'bad' | 'info' | 'acc';
-export type TaskTarget = { to: 'case'; id: string } | { to: 'assign'; id: string } | { to: 'po'; id: string } | { to: 'work'; order: WorkOrder } | { to: 'need'; pumpId: string; componentId: string } | { to: 'machine'; id: string };
+export type TaskTarget = { to: 'case'; id: string } | { to: 'assign'; id: string } | { to: 'po'; id: string } | { to: 'work'; order: WorkOrder } | { to: 'need'; pumpId: string; componentId: string; caseId?: string } | { to: 'machine'; id: string };
 export interface Task {
   key: string; plates: string[]; badge: [Tone, string]; title: string; text: string;
   rows: [string, string][]; action: string; short: string; target: TaskTarget;
@@ -134,7 +134,7 @@ export function useTasks(role: UiRole, demo: boolean, me: string, pumps: Pump[] 
     ...approvals.map(po => poTask(po, { badge: ['warn', 'Perlu persetujuan'], title: `Setujui pembelian ${part(po)}`, text: 'Belum ada yang dibayar. Pesanan baru dikirim setelah Anda setuju.', action: 'Periksa pembelian', short: 'Periksa' }, 'Periksa lalu setujui atau tolak')),
     ...send.map(po => poTask(po, { badge: ['ok', 'Sudah disetujui'], title: `Pesan ${part(po)}`, text: 'Pembelian sudah disetujui. Pesanan tinggal dikirim ke supplier.', action: 'Buka dan kirim pesanan', short: 'Kirim' }, 'Kirim pesanan ke supplier')),
     ...receive.map(po => poTask(po, { badge: ['acc', 'Dalam perjalanan'], title: `Terima ${part(po)}`, text: `Perkiraan sampai ${po.estimated_delivery_days} hari setelah dikirim. Catat begitu barang tiba.`, action: 'Catat barang diterima', short: 'Catat' }, 'Catat barang saat sudah tiba')),
-    ...needs.map((c): Task => ({ ...caseTask(c, 'Periksa kebutuhan suku cadang', 'Periksa'), target: { to: 'need', pumpId: c.pump_id!, componentId: `${c.pump_id}:${c.fault}` } })),
+    ...needs.map((c): Task => ({ ...caseTask(c, 'Periksa kebutuhan suku cadang', 'Periksa'), target: { to: 'need', pumpId: c.pump_id!, componentId: `${c.pump_id}:${c.fault}`, caseId: c.id } })),
     ...sensors.map(c => caseTask(c, 'Lihat masalahnya', 'Lihat')),
     ...drafts.map(po => poTask(po, { badge: ['info', 'Belum dikirim'], title: `Lanjutkan pembelian ${part(po)}`, text: 'Pengajuan ini belum dikirim untuk disetujui.', action: 'Lanjutkan pengajuan', short: 'Lanjutkan' }, 'Ajukan untuk disetujui')),
     ...(escalated.data?.items ?? []).filter(c => !unassigned.data?.items.some(w => w.case_id === c.id)).map(c => caseTask(c, 'Lihat tindak lanjut', 'Lihat', pumps)),

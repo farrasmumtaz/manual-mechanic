@@ -28,7 +28,7 @@ it('opens the purchase form for the machine and part of the request', async () =
   const buy = pr.getByRole('button', { name: 'Buat pembelian untuk PR-1' }) as HTMLButtonElement;
   await waitFor(() => expect(buy.disabled).toBe(false));
   fireEvent.click(buy);
-  expect(onBuy).toHaveBeenCalledWith({ pumpId: 'Pump-03', componentId: 'Pump-03:pump' });
+  expect(onBuy).toHaveBeenCalledWith({ pumpId: 'Pump-03', componentId: 'Pump-03:pump', caseId: 'C-1' });
 });
 
 it('still leads to the purchase page when the work order is not in the list', async () => {
