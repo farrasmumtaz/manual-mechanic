@@ -1747,5 +1747,12 @@
  "Belum ada referensi manual yang cocok.": "Non c'è ancora un riferimento di manuale corrispondente.",
  "{0} riwayat terverifikasi ditemukan (terbaru {1}).": "Problemi passati verificati: {0} (il più recente: {1}).",
  "Belum ada riwayat kasus terverifikasi untuk konteks komponen ini.": "Non ci sono ancora problemi passati verificati per questo componente.",
- "Pembacaan sensor valid ({0} sampel).": "Le letture dei sensori sono valide ({0} campioni)."
+ "Pembacaan sensor valid ({0} sampel).": "Le letture dei sensori sono valide ({0} campioni).",
+ "Status kasus saat ini tidak ada gangguan. Tidak ada tindakan lanjutan yang tertunda.": "Non è stato trovato alcun guasto, quindi questo caso è chiuso. Non c'è altro in sospeso.",
+ "Kasus {0} dibuat": "Problema {0} creato",
+ "Tidak ada gangguan terdeteksi pada cakupan model untuk {0}.": "Il sistema non ha trovato guasti su {0}.",
+ "Tidak ada gangguan terdeteksi pada cakupan model untuk {0}. Karena ada keluhan, disarankan inspeksi fisik untuk memastikan.": "Il sistema non ha trovato guasti su {0}. Poiché è stato segnalato un problema, conviene controllare la macchina di persona per esserne certi.",
+ "{0}: mendekati gagal total": "{0}: vicino al guasto totale",
+ "semua sensor valid": "tutti i sensori sono validi",
+ "Deviasi pembacaan terbaru terhadap rata-rata kondisi sehat: tekanan {0}, daya motor {1}, debit {2}, suhu {3}, getaran {4}, efisiensi pendingin {5}.": "Ultime letture rispetto alla media in buono stato: pressione {0}, potenza del motore {1}, portata {2}, temperatura {3}, vibrazione {4}, efficienza di raffreddamento {5}."
 }

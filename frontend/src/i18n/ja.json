@@ -1747,5 +1747,12 @@
  "Belum ada referensi manual yang cocok.": "該当するマニュアルの記載はまだありません。",
  "{0} riwayat terverifikasi ditemukan (terbaru {1}).": "確認済みの過去の問題：{0}件（最新 {1}）。",
  "Belum ada riwayat kasus terverifikasi untuk konteks komponen ini.": "この部品の確認済みの過去の問題はまだありません。",
- "Pembacaan sensor valid ({0} sampel).": "センサー値は有効です（{0}サンプル）。"
+ "Pembacaan sensor valid ({0} sampel).": "センサー値は有効です（{0}サンプル）。",
+ "Status kasus saat ini tidak ada gangguan. Tidak ada tindakan lanjutan yang tertunda.": "異常は見つからなかったため、この問題は終了しています。ほかに保留中の作業はありません。",
+ "Kasus {0} dibuat": "問題 {0} を作成",
+ "Tidak ada gangguan terdeteksi pada cakupan model untuk {0}.": "システムは {0} に異常を検出しませんでした。",
+ "Tidak ada gangguan terdeteksi pada cakupan model untuk {0}. Karena ada keluhan, disarankan inspeksi fisik untuk memastikan.": "システムは {0} に異常を検出しませんでした。問題の報告があったため、念のため現場で点検してください。",
+ "{0}: mendekati gagal total": "{0}：完全な故障に近い状態",
+ "semua sensor valid": "すべてのセンサーが有効",
+ "Deviasi pembacaan terbaru terhadap rata-rata kondisi sehat: tekanan {0}, daya motor {1}, debit {2}, suhu {3}, getaran {4}, efisiensi pendingin {5}.": "最新の測定値と正常時の平均との差：圧力 {0}、モーター出力 {1}、流量 {2}、温度 {3}、振動 {4}、冷却効率 {5}。"
 }

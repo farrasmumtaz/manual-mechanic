@@ -79,9 +79,23 @@ describe('translate', () => {
     ['Prediksi Kebocoran internal pompa (86%), anomali=tidak.', 'Model result: Internal pump leak (86%). No anomaly detected.'],
     ['Pompa Hidrolik Utama berstatus identitas simulated.', 'Identity status of Main Hydraulic Pump: simulated.'],
     ['Tersedia 3 referensi umum; belum ada manual spesifik yang terverifikasi berlaku.', 'General references available: 3. No verified manual applies to this machine yet.'],
+    ['Tidak ada gangguan terdeteksi pada cakupan model untuk Pump-01.', 'The system found no fault on Pump-01.'],
+    ['Tidak ada gangguan terdeteksi pada cakupan model untuk Pump-01. Karena ada keluhan, disarankan inspeksi fisik untuk memastikan.', 'The system found no fault on Pump-01. Because a problem was reported, check the machine in person to be sure.'],
+    ['Katup proporsional: mendekati gagal total', 'Proportional valve: close to complete failure'],
+    ['semua sensor valid', 'all sensors are valid'],
+    ['Deviasi pembacaan terbaru terhadap rata-rata kondisi sehat: tekanan -0%, daya motor -0%, debit 0%, suhu 1%, getaran 0%, efisiensi pendingin 0%.', 'Latest readings compared with the healthy average: pressure -0%, motor power -0%, flow 0%, temperature 1%, vibration 0%, cooling efficiency 0%.'],
+    ['Kasus C-0167 dibuat', 'Problem C-0167 created'],
   ])('translates the server text "%s"', async (from, to) => {
     await setLanguage('en');
     expect(translate(from)).toBe(to);
+  });
+
+  it('translates the example in a text box, but never what someone typed in it', async () => {
+    await setLanguage('en');
+    render(<textarea placeholder="Contoh: seal aus dan oli merembes" defaultValue="Simpan" />);
+    const box = screen.getByRole('textbox') as HTMLTextAreaElement;
+    expect(box.placeholder).toBe('Example: worn seal and seeping oil');
+    expect(box.value).toBe('Simpan');
   });
 
   it('does not half-translate a long sentence from the server', async () => {

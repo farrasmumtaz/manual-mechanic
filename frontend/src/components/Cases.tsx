@@ -33,6 +33,8 @@ function caseAge(ts: number | null | undefined) {
 type CaseProps = { role: Role; labels: Record<string, string>; flash: (m: string) => void; onChanged: () => void; overview?: Overview | null; updated?: number | null; onOpenUnit?: (id: string) => void; authenticated?: boolean; demo?: boolean; onHome?: () => void; onOpenProcurement?: (pumpId: string, componentId: string, caseId?: string) => void };
 
 /** Sensor text for reading, not for logs: 157.449 becomes 157,4. */
+/** The server puts the status code in this sentence; people read its name. */
+const wordStatus = (text: string) => text.replace(/^(Status kasus saat ini )(\w+)\./, (_, start, code) => `${start}${CASE[code]?.[1].toLowerCase() ?? code}.`);
 const short = (text: string) => text.replace(/\b(\d+)\.(\d)\d*\b/g, `$1${(0.5).toLocaleString(locale()).charAt(1)}$2`).replace(/ C\b/g, ' °C');
 
 export function CaseDetail({ id, role, labels, flash, onChanged, overview, updated, onOpenUnit, onSelectCase, onHome, onOpenProcurement, authenticated = false, demo = false }: CaseProps & { id: string; onSelectCase?: (id: string) => void }) {
@@ -331,7 +333,7 @@ export function CaseDetail({ id, role, labels, flash, onChanged, overview, updat
               <b>Langkah berikutnya: {context.data.next_action.label}</b>
               {context.data.next_action.actor_role !== 'none' && <span className="plate">Peran: {roleName[context.data.next_action.actor_role] ?? context.data.next_action.actor_role}</span>}
             </div>
-            <p style={{ margin: '6px 0' }}>{context.data.next_action.reason}</p>
+            <p style={{ margin: '6px 0' }}>{wordStatus(context.data.next_action.reason)}</p>
             <div className="row wrap">
               <span className="sub">Rekomendasi sistem (bukan eksekusi otomatis; izin tetap mengikuti RBAC &amp; approval).</span>
               {context.data.next_action.target_route && (
@@ -363,7 +365,7 @@ export function CaseDetail({ id, role, labels, flash, onChanged, overview, updat
                 {context.data.lifecycle_timeline.map((ev) => (
                   <li key={ev.id}>
                     <span className="mono">{fmtTime(ev.ts)}</span> · <span className="plate">{ev.type}</span> · {ev.label}
-                    {ev.detail ? <span className="sub"> — {ev.detail}</span> : null}
+                    {ev.detail ? <span className="sub"> — {CASE[ev.detail]?.[1] ?? ev.detail}</span> : null}
                   </li>
                 ))}
               </ol>
