@@ -20,6 +20,11 @@ export default async function setup() {
   process.env.SEED_DEMO_DATA = 'true';
   process.env.DEMO_SCENARIO = 'false';
   process.env.AUTH_ENABLED = 'false';
+  // .env laptop tidak boleh mengubah hasil tes atau memanggil LLM asli; nilai dari baris perintah tetap menang.
+  process.env.SIM_ENABLED ??= 'true';
+  process.env.SCENARIO_CONTROLS_ENABLED ??= 'true';
+  process.env.LLM_PROVIDER ??= 'gemini';
+  process.env.GEMINI_API_KEY ??= '';
   process.env.TELEGRAM_BOT_TOKEN = '';
   process.env.TELEGRAM_CHAT_ID = '';
 }
