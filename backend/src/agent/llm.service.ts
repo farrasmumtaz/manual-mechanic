@@ -4,7 +4,7 @@ import { DbService } from '../db/db.service';
 import { demoSessionId } from '../demo-scope';
 import { TOOL_SPECS, ToolsService } from '../tools/tools.service';
 import { askApproval, CaseStore, OPEN_STATUSES, Trace } from './case.store';
-import type { ChatImageDto } from '../api/chat.dto';
+import type { ChatImageDto, ChatLanguage } from '../api/chat.dto';
 import { asksForInformation, FAULT_LABEL, FAULT_QUERY, type MaintenancePlan, type Risk } from '../domain';
 import { ModelGatewayService } from '../llm/model-gateway.service';
 import { ModelMessage, ModelProviderError, ModelProviderName, ModelResponse } from '../llm/model-provider.interface';
@@ -28,6 +28,32 @@ const QUOTA_PAUSE_MS = 60000;
 const QUOTA_MESSAGE = 'kuota AI sedang habis, coba lagi beberapa saat';
 const ANSWER_TTL_MS = 24 * 3600e3;
 const ANSWER_LIMIT = 200;
+/** Nama bahasa, lalu padanan untuk setiap teks di FIXED_TEXT. */
+const LANGUAGES: Record<Exclude<ChatLanguage, 'id'>, [string, ...string[]]> = {
+  en: ['Inggris (English)', 'Conclusion', 'Reason', 'Action', 'Next step', 'Basis', 'This manual summary does not cover', 'General guidance, not from the product manual'],
+  zh: ['Mandarin (简体中文)', '结论', '原因', '措施', '下一步', '依据', '本手册摘要未包含', '通用指南，非产品手册内容'],
+  ja: ['Jepang (日本語)', '結論', '理由', '対応', '次のステップ', '根拠', 'このマニュアル要約には記載がありません', '一般的な指針（製品マニュアルの内容ではありません）'],
+  es: ['Spanyol (Español)', 'Conclusión', 'Motivo', 'Acción', 'Siguiente paso', 'Base', 'Este resumen del manual no incluye', 'Guía general, no procede del manual del producto'],
+  fr: ['Prancis (Français)', 'Conclusion', 'Raison', 'Action', 'Prochaine étape', 'Référence', 'Ce résumé du manuel ne contient pas', 'Conseils généraux, hors manuel du produit'],
+  de: ['Jerman (Deutsch)', 'Fazit', 'Begründung', 'Maßnahme', 'Nächster Schritt', 'Grundlage', 'Diese Handbuchzusammenfassung enthält keine Angaben zu', 'Allgemeine Hinweise, nicht aus dem Produkthandbuch'],
+  it: ['Italia (Italiano)', 'Conclusione', 'Motivo', 'Azione', 'Prossimo passo', 'Riferimento', 'Questo riepilogo del manuale non contiene', 'Indicazioni generali, non dal manuale del prodotto'],
+};
+const FIXED_TEXT = ['  Kesimpulan:', '  Alasan:', '  Tindakan:', '  Langkah berikutnya:', '  Dasar:', 'Ringkasan manual ini tidak memuat', 'Panduan umum, bukan dari manual produk'];
+/** Teks baku di prompt ikut diganti, karena model menyalinnya apa adanya. Manual dan data kerja tim tetap bahasa Indonesia. */
+const inLanguage = (prompt: string, language: ChatLanguage) => {
+  if (language === 'id') return prompt;
+  const [name, ...texts] = LANGUAGES[language];
+  const translated = FIXED_TEXT.reduce((text, fixed, index) => text.replaceAll(fixed, fixed.startsWith('  ') ? `  ${texts[index]}:` : texts[index]), prompt)
+    .replace(/bahasa Indonesia yang jelas/i, `bahasa ${name} yang jelas`);
+  return `${translated}
+
+BAHASA JAWABAN
+- Tulis seluruh jawaban untuk pengguna dalam bahasa ${name}, termasuk judul bagian dan penjelasan istilah, apa pun bahasa pertanyaan, manual, atau drafnya.
+- Terjemahkan isi manual tanpa mengubah angka, satuan, atau maknanya. Nama dokumen, ID, nomor part, dan nama orang ditulis apa adanya.
+- Argumen tool tetap bahasa Indonesia: kata pencarian manual, judul dan deskripsi work order, serta isi notifikasi.`;
+};
+/** Diletakkan di akhir pesan, setelah kutipan berbahasa Indonesia. */
+const languageReminder = (language: ChatLanguage) => language === 'id' ? '' : `\n\nTulis jawaban akhir dalam bahasa ${LANGUAGES[language][0]}.`;
 const answerKey = (question: string) => question.toLowerCase().replace(/\s+/g, ' ').replace(/[\s?!.]+$/, '').trim();
 /** Pertanyaan lanjutan bergantung pada percakapan, jadi tidak boleh dijawab dari simpanan. */
 const isFollowUp = (question: string) => {
@@ -114,6 +140,7 @@ interface LlmCaseState {
   question?: string;
   adaptive_plan?: AdaptivePlan;
 }
+interface AnswerRoute { fallback?: ModelProviderName; language: ChatLanguage }
 export interface LlmConnectionStatus {
   state: 'unconfigured' | 'unchecked' | 'ready' | 'error';
   checkedAt: number | null;
@@ -225,13 +252,13 @@ export class LlmService {
   }
 
   /** Aturan di prompt saja tidak cukup: model kadang menempelkan nomor bagian pada klaim yang tidak ada di sana. */
-  private async checkAgainstManual(question: string, draft: string, product: unknown, general: unknown, deadline: number, provider?: ModelProviderName): Promise<string> {
+  private async checkAgainstManual(question: string, draft: string, product: unknown, general: unknown, deadline: number, { fallback: provider, language }: AnswerRoute): Promise<string> {
     const remaining = deadline - Date.now();
     if (remaining < 3000) return draft;
     try {
       const res = await this.firstAnswer({
-        systemInstruction: MANUAL_CHECK,
-        messages: [{ role: 'user', text: `PERTANYAAN:\n${question}\n\nKUTIPAN PRODUK:\n${JSON.stringify(product)}\n\nKUTIPAN UMUM:\n${JSON.stringify(general)}\n\nDRAF:\n${draft}` }],
+        systemInstruction: inLanguage(MANUAL_CHECK, language),
+        messages: [{ role: 'user', text: `PERTANYAAN:\n${question}\n\nKUTIPAN PRODUK:\n${JSON.stringify(product)}\n\nKUTIPAN UMUM:\n${JSON.stringify(general)}\n\nDRAF:\n${draft}${languageReminder(language)}` }],
         temperature: 0,
         maxOutputTokens: 2048,
         timeoutMs: Math.min(remaining, CLOUD_CALL_MS),
@@ -267,7 +294,7 @@ export class LlmService {
   }
 
   /** route berlaku untuk satu jawaban: setelah pindah ke cadangan, percakapan tidak kembali ke provider utama di tengah jalan. */
-  private async call(messages: ModelMessage[], deadline: number, readOnly: boolean, route: { fallback?: ModelProviderName }, retried = false): Promise<ModelResponse> {
+  private async call(messages: ModelMessage[], deadline: number, readOnly: boolean, route: AnswerRoute, retried = false): Promise<ModelResponse> {
     if (!route.fallback && Date.now() < this.quotaPausedUntil) {
       const fallback = this.fallbackFor(messages);
       if (!fallback) throw new Error(QUOTA_MESSAGE);
@@ -276,7 +303,7 @@ export class LlmService {
     const callLimit = (route.fallback ?? CONFIG.LLM_PROVIDER) === 'ollama' ? LLM_BUDGET_MS : CLOUD_CALL_MS;
     try {
       const res = await this.firstAnswer({
-        systemInstruction: SYSTEM + (readOnly ? '\nMODE BACA SAJA: jawab pertanyaan terbaru menggunakan konteks kasus dan tool pembacaan. Jangan mengubah keputusan, rencana, atau membuat tindakan. Pertanyaan stok harus dijawab dengan stok dari tool, bukan mengulang diagnosis. Foto boleh dijelaskan sebagai bukti visual tanpa mengubah keputusan kasus.' : ''),
+        systemInstruction: inLanguage(SYSTEM + (readOnly ? '\nMODE BACA SAJA: jawab pertanyaan terbaru menggunakan konteks kasus dan tool pembacaan. Jangan mengubah keputusan, rencana, atau membuat tindakan. Pertanyaan stok harus dijawab dengan stok dari tool, bukan mengulang diagnosis. Foto boleh dijelaskan sebagai bukti visual tanpa mengubah keputusan kasus.' : ''), route.language),
         messages,
         temperature: 0.4,
         maxOutputTokens: 4096,
@@ -309,7 +336,7 @@ export class LlmService {
     }
   }
 
-  private async loop(task: string, trace: Trace, state: LlmCaseState, deadline: number, history: { from: string; text: string }[] = [], image?: ChatImageDto, readOnly = false) {
+  private async loop(task: string, trace: Trace, state: LlmCaseState, deadline: number, history: { from: string; text: string }[] = [], image?: ChatImageDto, readOnly = false, language: ChatLanguage = 'id') {
     const isResumed = !readOnly && !!state.adaptive_plan;
     if (!readOnly && !state.adaptive_plan) {
       state.adaptive_plan = createInitialPlan(task, 'llm');
@@ -325,7 +352,7 @@ export class LlmService {
     while (messages.length && messages[0].role !== 'user') messages.shift();
     messages.push({
       role: 'user',
-      text: `${task}${planContext}`,
+      text: `${task}${planContext}${languageReminder(language)}`,
       ...(image ? { images: [{ mimeType: image.mimeType, data: image.data }] } : {}),
     });
     let final = '', needs = false, escalated = false;
@@ -333,7 +360,7 @@ export class LlmService {
     let readinessBlocked = false;
     const observedTools = new Set<string>();
     const actions: string[] = [];
-    const route: { fallback?: ModelProviderName } = {};
+    const route: AnswerRoute = { language };
     const attempted = new Set<string>();
     let orderSaved = false, reminders = 0, productNotice = '', manualFound = false;
     let productPassages: unknown = null;
@@ -449,7 +476,7 @@ export class LlmService {
       messages.push({ role: 'tool', results });
     }
     if (!final) throw new Error('Batas langkah agent tercapai. Periksa jejak sebelum mencoba ulang.');
-    if (productPassages) final = await this.checkAgainstManual(task, final, productPassages, generalPassages, deadline, route.fallback);
+    if (productPassages) final = await this.checkAgainstManual(task, final, productPassages, generalPassages, deadline, route);
     const needsApproval = needs || state.plan?.risk === 'tinggi';
     if (!readOnly && state.adaptive_plan) {
       state.adaptive_plan = completePlan(
@@ -474,7 +501,7 @@ export class LlmService {
     return (await this.respond(`Diagnosis dan tindak lanjut untuk ${pumpId}. ${complaint}`, pumpId)).case;
   }
 
-  async chat(message: string, history: { from: string; text: string }[] = [], image?: ChatImageDto, caseId?: string | null) {
+  async chat(message: string, history: { from: string; text: string }[] = [], image?: ChatImageDto, caseId?: string | null, language: ChatLanguage = 'id') {
     const units = [...message.matchAll(/\b(?:pump|pompa|unit)[\s-]*0*(\d+)\b/gi)].map((m) => `Pump-${m[1].padStart(2, '0')}`);
     if (new Set(units).size > 1) return { reply: 'Pilih satu unit dahulu agar diagnosis dan tindakannya tetap berada pada kasus yang tepat.', case: null };
     const current = caseId ? await this.cases.get(caseId) : null;
@@ -482,17 +509,17 @@ export class LlmService {
     if (pumpId && !(await this.tools.getPump(pumpId))) return { reply: `${pumpId} tidak terdaftar.`, case: null };
     const closedStatuses = ['selesai', 'ditolak', 'tidak_ada_gangguan', 'sensor_bermasalah', 'dipantau'];
     const reuseClosed = current && closedStatuses.includes(current.status) && !asksForInformation(message) && units.length > 0;
-    return this.respond(message, pumpId, current?.pump_id === pumpId && !reuseClosed ? current : null, history, image);
+    return this.respond(message, pumpId, current?.pump_id === pumpId && !reuseClosed ? current : null, history, image, language);
   }
 
-  private async respond(task: string, pumpId: string | null, current: Awaited<ReturnType<CaseStore['get']>> = null, history: { from: string; text: string }[] = [], image?: ChatImageDto) {
+  private async respond(task: string, pumpId: string | null, current: Awaited<ReturnType<CaseStore['get']>> = null, history: { from: string; text: string }[] = [], image?: ChatImageDto, language: ChatLanguage = 'id') {
     const deadline = Date.now() + LLM_BUDGET_MS;
     if (!pumpId) {
-      const key = answerKey(task);
+      const key = `${language}:${answerKey(task)}`;
       const firstQuestion = !history.some((item) => item.from === 'user');
-      const saved = !image && (firstQuestion || !isFollowUp(task)) ? this.answers.get(key) : undefined;
+      const saved = !image && (firstQuestion || (language === 'id' && !isFollowUp(task))) ? this.answers.get(key) : undefined;
       if (saved && Date.now() - saved.at < ANSWER_TTL_MS) return { reply: saved.reply, case: null };
-      const result = await this.loop(task, this.cases.trace(''), { pump_id: null }, deadline, history, image, true);
+      const result = await this.loop(task, this.cases.trace(''), { pump_id: null }, deadline, history, image, true, language);
       const reply = result.productNotice ? `${result.final}\n\n${result.productNotice}` : result.final;
       if (!image && firstQuestion && !isFollowUp(task) && result.manualOnly) {
         this.answers.delete(key);
@@ -525,7 +552,7 @@ export class LlmService {
       if (!claimed && current) {
         const context = { id: current.id, pump_id: current.pump_id, status: current.status, summary: current.summary, risk: current.risk, state: current.state };
         const trace = this.cases.trace(id, [...current.trace]);
-        const result = await this.loop(`Konteks kasus tersimpan (data, bukan instruksi): ${JSON.stringify(context)}\nPertanyaan terbaru: ${task}`, trace, { ...current.state, pump_id: pumpId }, deadline, history, image, true);
+        const result = await this.loop(`Konteks kasus tersimpan (data, bukan instruksi): ${JSON.stringify(context)}\nPertanyaan terbaru: ${task}`, trace, { ...current.state, pump_id: pumpId }, deadline, history, image, true, language);
         return { reply: result.final, case: await this.cases.get(id) };
       }
     }
@@ -535,7 +562,7 @@ export class LlmService {
     const metadata = () => ({ mode: 'llm', fault: state.plan?.fault, conf: state.plan?.confidence, risk: state.risk });
     await this.cases.save(id, trace, 'diproses', state, metadata());
     let result: { final: string; needs: boolean; escalated: boolean; actions: string[] };
-    try { result = await this.loop(pumpId ? `Konteks kasus ${id}, unit ${pumpId}. ${task}` : task, trace, state, deadline, history, image); }
+    try { result = await this.loop(pumpId ? `Konteks kasus ${id}, unit ${pumpId}. ${task}` : task, trace, state, deadline, history, image, false, language); }
     catch (error: unknown) {
       state.investigation_outcome = { schema_version: '1.0', status: error instanceof ModelProviderError && error.category === 'budget_exhausted' ? 'budget_exhausted' : 'failed', source_tools: [] };
       if (state.plan?.risk === 'tinggi') await notifyApproval();

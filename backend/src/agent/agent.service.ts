@@ -1,6 +1,6 @@
 import { BadRequestException, ForbiddenException, Injectable, Logger, Optional, ServiceUnavailableException } from '@nestjs/common';
 import { canSupervise, type Role } from '../auth/auth.service';
-import { ChatImageDto, validateChatImage } from '../api/chat.dto';
+import { ChatImageDto, type ChatLanguage, validateChatImage } from '../api/chat.dto';
 import { CONFIG } from '../config';
 import { DbService } from '../db/db.service';
 import { visibleInventory } from '../procurement/visible-inventory';
@@ -966,7 +966,7 @@ export class AgentService {
     return { ranking, cases, unavailable };
   }
 
-  async chat(message: string, caseId?: string | null, useLlm = false, history: { from: string; text: string }[] = [], image?: ChatImageDto): Promise<any> {
+  async chat(message: string, caseId?: string | null, useLlm = false, history: { from: string; text: string }[] = [], image?: ChatImageDto, language: ChatLanguage = 'id'): Promise<any> {
     const attachment = validateChatImage(image);
     // Kasus sesi demo dan kasus operasional tidak boleh saling dibuka, apa pun ID yang dikirim klien.
     if (caseId && ((await this.cases.get(caseId))?.demo_session_id ?? null) !== demoSessionId()) caseId = null;
@@ -989,7 +989,7 @@ export class AgentService {
     // LLM bekerja per unit, jadi ringkasan semua mesin dibaca langsung dari status.
     if (!attachment && /\b(?:status|kondisi)\b.*\b(?:semua|seluruh|setiap|tiap)\s+(?:mesin|unit|pompa)\b/i.test(message)) return { reply: await this.fleetStatus(), case: null };
     if (useLlm && this.llm.enabled && (message || '').trim()) {
-      try { return await this.llm.chat(message.trim(), history, attachment, caseId); }
+      try { return await this.llm.chat(message.trim(), history, attachment, caseId, language); }
       catch (e: any) {
         const err = String(e?.message ?? e).slice(0, 200);
         this.log.warn(`Mode LLM gagal pada chat: ${err}`);

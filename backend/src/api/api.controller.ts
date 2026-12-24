@@ -127,7 +127,7 @@ export class ApiController {
   @RatePolicy('ai')
   @UsePipes(new ValidationPipe({ whitelist: true, forbidNonWhitelisted: true, transform: true }))
   async chat(@Body() b: ChatDto) {
-    const result = await this.agent.chat(b.message, b.case_id ?? null, b.use_llm, b.history, b.image);
+    const result = await this.agent.chat(b.message, b.case_id ?? null, b.use_llm, b.history, b.image, b.language);
     if (!result.case?.id) return result;
     try { return { ...result, action_summary: await this.cases.actionSummary(result.case.id) }; }
     // A summary read failure must not encourage retrying an action that already succeeded.

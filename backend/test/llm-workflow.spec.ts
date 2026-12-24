@@ -130,6 +130,22 @@ it.each([[0.33, 'hanya 33%', 'Jangan menyatakan unit normal'], [0.78, 'keyakinan
   expect(sent.decision).toContain(rule);
 }));
 
+it('answers in the chosen language, keeps tool arguments Indonesian and never mixes saved answers', async () => fixture(async () => {
+  const answer = (text: string) => [response([call('search_manual', { query: 'LOTO kunci energi' })]), response([{ text }])];
+  const fetch = jest.spyOn(global, 'fetch');
+  for (const item of [...answer('LOTO locks energy sources.'), ...answer('LOTO mengunci sumber energi.')]) fetch.mockResolvedValueOnce(item);
+  const system = (index: number) => JSON.parse(String(fetch.mock.calls[index][1]?.body)).system_instruction.parts[0].text as string;
+  expect((await agent.chat('Jelaskan LOTO', null, true, [], undefined, 'en')).reply).toBe('LOTO locks energy sources.');
+  expect(system(0)).toContain('dalam bahasa Inggris (English)');
+  expect(system(0)).toContain('Argumen tool tetap bahasa Indonesia');
+  expect(system(0)).toContain('  Conclusion:');
+  expect(system(0)).not.toContain('  Kesimpulan:');
+  expect((await agent.chat('Jelaskan LOTO', null, true)).reply).toBe('LOTO mengunci sumber energi.');
+  expect(system(2)).not.toContain('BAHASA JAWABAN');
+  expect((await agent.chat('Jelaskan LOTO', null, true, [], undefined, 'en')).reply).toBe('LOTO locks energy sources.');
+  expect(fetch).toHaveBeenCalledTimes(4);
+}));
+
 it('pauses LLM calls after a quota error and answers from the manual with a readable reason', async () => fixture(async () => {
   let clock = Date.now();
   jest.spyOn(Date, 'now').mockImplementation(() => clock);
