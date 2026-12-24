@@ -55,7 +55,7 @@ export function CaseDetail({ id, role, labels, flash, onChanged, overview, updat
   const [actionError, setActionError] = useState('');
   const [rejecting, setRejecting] = useState(false);
   const [assigning, setAssigning] = useState<string | null>(null);
-  const [assigned, setAssigned] = useState<{ who: string | null; problem?: string } | null>(null);
+  const [assigned, setAssigned] = useState<{ who: string | null; problem?: string; unknown?: boolean } | null>(null);
   const [reportData, setReportData] = useState<CaseReport | null>(null);
   const [reportOpen, setReportOpen] = useState(false);
   const [reportBusy, setReportBusy] = useState(false);
@@ -110,15 +110,15 @@ export function CaseDetail({ id, role, labels, flash, onChanged, overview, updat
     if (!pick || result.status !== 'disetujui_dijalankan') saved();
     if (result.status !== 'disetujui_dijalankan') { await detail.refresh(); onChanged(); setActionError(result.summary ?? 'Tindakan belum berhasil. Periksa lagi masalah ini.'); return; }
     // The backend picks a technician while approving; a specific choice is applied to that work order right after.
-    let order: WorkOrder | undefined, problem: string | undefined;
+    let order: WorkOrder | undefined, problem: string | undefined, unknown = false;
     try {
       const open = (await api.caseContext(c.id)).orders;
       order = open.find((o) => o.case_id === c.id) ?? open.find((o) => o.title === preview?.title);
       if (pick && order && order.technician_id !== pick.id) order = { ...order, technician: (await api.assignTechnician(order.id, pick.id, order.technician_id ?? null)).technician };
       else if (pick && !order) problem = 'Perintah kerja belum ditemukan, jadi pilihan teknisi belum tersimpan.';
-    } catch (e: unknown) { problem = pick ? `${pick.name} belum bisa ditugaskan: ${errorMessage(e)}` : undefined; }
+    } catch (e: unknown) { unknown = !order; problem = pick ? `${pick.name} belum bisa ditugaskan: ${errorMessage(e)}` : undefined; }
     saved();
-    setAssigned({ who: order?.technician ?? null, problem });
+    setAssigned({ who: order?.technician ?? null, problem, unknown });
     await refresh();
   });
 
@@ -176,9 +176,12 @@ export function CaseDetail({ id, role, labels, flash, onChanged, overview, updat
     <button className="btn big" disabled={busy} onClick={() => { setActionError(''); setRejecting(false); setNote(''); }}>Batal</button>
   </div>;
 
+  // The lookup right after approval can time out; the reloaded case then says who got the work.
+  const workOrder = orders.find((o) => o.technician) ?? orders[0];
+  const who = assigned?.who ?? workOrder?.technician;
   let action;
-  if (assigned) action = <div className="done-inline" role="status"><span className="done-mark" aria-hidden="true">✓</span><h2 ref={doneRef} tabIndex={-1}>{assigned.who ? 'Berhasil ditugaskan' : 'Perintah kerja dibuat'}</h2>
-    <p>{assigned.who ? `${assigned.who} akan memeriksa ${c.pump_id}. Tugasnya sudah muncul di halaman Tugas saya miliknya.` : 'Belum ada teknisi yang tersedia. Pekerjaan ini muncul di Tugas saya sampai Anda menunjuk seseorang.'}</p>
+  if (assigned) action = <div className="done-inline" role="status"><span className="done-mark" aria-hidden="true">✓</span><h2 ref={doneRef} tabIndex={-1}>{who ? 'Berhasil ditugaskan' : 'Perintah kerja dibuat'}</h2>
+    <p>{who ? `${who} akan memeriksa ${c.pump_id}. Tugasnya sudah muncul di halaman Tugas saya miliknya.` : assigned.unknown && !workOrder ? 'Nama teknisinya belum bisa dimuat. Lihat di halaman Perintah kerja.' : 'Belum ada teknisi yang tersedia. Pekerjaan ini muncul di Tugas saya sampai Anda menunjuk seseorang.'}</p>
     {assigned.problem && <p className="notice warn">{assigned.problem}</p>}
     {onHome && <button className="btn primary big" onClick={onHome}>Kembali ke Tugas saya</button>}{supply && <button className="btn big" onClick={supply}>Siapkan suku cadang</button>}</div>;
   else if (c.mode === 'demo_sandbox') action = <section role="region" aria-label="Langkah berikutnya"><h2>Siapkan suku cadang</h2><p>Masalah latihan ini dipakai untuk mencoba pembelian suku cadang, dari pemeriksaan sampai barang diterima.</p>{supply ? <button className="btn primary big" onClick={supply}>Siapkan suku cadang</button> : <a className="btn primary big" href="/procurement">Buka Beli suku cadang</a>}</section>;
