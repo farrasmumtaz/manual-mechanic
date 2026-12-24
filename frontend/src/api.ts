@@ -18,6 +18,7 @@ import type {
   TechnicalVerification,
 } from './types';
 import { invalidateAfterMutation } from './mutationCache';
+import { language, type Language } from './i18n/translate';
 
 export const API = (import.meta.env.VITE_API_URL as string | undefined)?.replace(/\/$/, '') || '/api';
 
@@ -83,6 +84,16 @@ const post = async <T,>(path: string, body: unknown = {}): Promise<T> => {
   return value;
 };
 
+/** Body of POST /chat, see backend/src/api/chat.dto.ts. */
+interface ChatRequest {
+  message: string;
+  case_id: string | null;
+  use_llm: boolean;
+  history: { from: string; text: string }[];
+  image?: ChatImage;
+  language: Language;
+}
+
 export const api = {
   session: async (signal?: AbortSignal) => {
     const session = await req<SessionInfo>('/auth/session', { signal });
@@ -116,7 +127,7 @@ export const api = {
       observation?: { symptoms: string; component_id?: string; severity?: 'rendah' | 'sedang' | 'tinggi'; operating_condition?: string };
     },
   ) => post<Case>('/diagnose', { pump_id, complaint, use_llm, ...opts }),
-  chat: (message: string, case_id: string | null, use_llm: boolean, history: { from: string; text: string }[] = [], image?: ChatImage) => post<{ reply: string; case: Case | null; llm_error?: string; action_summary?: ActionSummary | null; action_summary_error?: string }>('/chat', { message, case_id, use_llm, history, image }),
+  chat: (message: string, case_id: string | null, use_llm: boolean, history: { from: string; text: string }[] = [], image?: ChatImage) => post<{ reply: string; case: Case | null; llm_error?: string; action_summary?: ActionSummary | null; action_summary_error?: string }>('/chat', { message, case_id, use_llm, history, image, language: language() } satisfies ChatRequest),
   answer: (id: string, text: string) => post<Case>(`/cases/${encodeURIComponent(id)}/answer`, { text }),
   approve: (id: string) => post<Case>(`/cases/${encodeURIComponent(id)}/approve`),
   reject: (id: string, note: string) => post<Case>(`/cases/${encodeURIComponent(id)}/reject`, { note }),
