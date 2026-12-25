@@ -40,9 +40,9 @@ Ditulis 25 Desember 2026 malam. Yang belum selesai ditulis apa adanya.
 
 - PIC dan task ID: Yafi, FE-04
 - Status: PARTIAL
-- Output: [wireframe.html](landing/wireframe.html), buka di browser
-- Bukti verifikasi: tampilan dicek di lebar 1280 dan 375 piksel. Hitungan ROI dicek dengan enam isian, termasuk angka kosong, harga 0, dan persen di atas 100
+- Output: [wireframe.html](landing/wireframe.html), buka di browser. Rumusnya dari Rafi di [README_RUMUS_ROI.md](landing/README_RUMUS_ROI.md)
+- Bukti verifikasi: tampilan dicek di lebar 1280, 900, dan 375 piksel. Hasil kalkulator sama dengan contoh di README Rafi (ROI 20%, balik modal 10 bulan, titik impas Rp2.500.000 per bulan). Batas paket di 1, 6, 7, 15, 16, 20, dan 21 mesin juga dicek
 - Temuan utama: landing page belum ada di `frontend/src`. Klaim hemat waktu atau biaya belum boleh dipakai (CLM-07 di `validation/CLAIMS_AND_EVIDENCE_REGISTER.md`)
-- Asumsi/TBD: teks, nama paket, harga, dan tujuan formulir demo masih TBD. Rumus ROI adalah usulan Yafi
-- Blocker: perlu keputusan Rafi soal harga, rumus, dan teks
-- Next step: kirim wireframe ke Rafi, lalu isi TBD
+- Asumsi/TBD: email penerima formulir demo belum diputuskan. Mesin tambahan dapat diskon tahunan, hemat 2 bulan seperti paketnya. Batas kuota per paket, unggah manual, sensor fisik, dan koneksi ERP ditawarkan di paket tetapi belum ada di aplikasi
+- Blocker: perlu keputusan tim soal email penerima dan isi paket yang belum ada di aplikasi
+- Next step: review wireframe bersama Rafi, lalu putuskan apakah halamannya dibuat di `frontend/src`
