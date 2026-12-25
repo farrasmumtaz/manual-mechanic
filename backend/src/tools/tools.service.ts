@@ -6,6 +6,7 @@ import { demoScope, demoSessionId } from '../demo-scope';
 import { weighHypotheses } from '../agent/observation';
 import { analyzeEvidence, type EvidenceSummary } from '../agent/evidence.analyzer';
 import { highestRisk, isDangerInspection, isHeldRepair, isInspectionTitle, DANGER_SQL, type Assessment, type WorkScope } from '../agent/assessment';
+import { trustedHistorySql } from '../agent/history-trust';
 import { randomUUID } from 'node:crypto';
 import { clarifyingQuestion, multipleFaults, nextStep, rank } from '../agent/decision.policy';
 import { Analysis, MlService } from '../ml/ml.service';
@@ -322,7 +323,7 @@ export class ToolsService {
   async search_history(a: { pump_id?: string; component_id?: string; fault?: string; days?: number; query?: string }) {
     const demo = demoSessionId();
     const params: any[] = [now() - (a.days ?? 365) * 86400, demo];
-    let sql = 'SELECT * FROM case_history WHERE ts >= $1 AND verified = true AND demo_session_id IS NOT DISTINCT FROM $2::text';
+    let sql = `SELECT h.* FROM case_history h WHERE h.ts >= $1 AND ${trustedHistorySql('h')} AND h.demo_session_id IS NOT DISTINCT FROM $2::text`;
     if (a.pump_id) { params.push(a.pump_id); sql += ` AND pump_id=$${params.length}`; }
     if (a.fault) { params.push(a.fault); sql += ` AND fault=$${params.length}`; }
     if (a.component_id) { params.push(a.component_id); sql += ` AND component_id=$${params.length}`; }

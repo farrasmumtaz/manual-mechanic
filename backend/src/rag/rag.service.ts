@@ -1,6 +1,7 @@
 import { Injectable, Logger, Optional } from '@nestjs/common';
 import * as fs from 'fs';
 import * as path from 'path';
+import { trustedHistorySql } from '../agent/history-trust';
 import { CONFIG } from '../config';
 import { DbService } from '../db/db.service';
 import { RagEngineKind, RagEngineRuntimeInfo, RagSearchEngine } from './rag-engine.interface';
@@ -349,7 +350,7 @@ export class RagService {
     }
     const chunks = this.manualChunks();
     const hist = await this.db.q(`SELECT h.* FROM case_history h LEFT JOIN pumps p ON p.id = h.pump_id
-      WHERE h.verified AND h.verified_by IS NOT NULL AND h.verified_at IS NOT NULL
+      WHERE ${trustedHistorySql('h')}
         AND h.demo_session_id IS NULL AND p.is_demo IS DISTINCT FROM true`);
     for (const h of hist) {
       chunks.push({

@@ -1,5 +1,6 @@
 import { BadRequestException, ForbiddenException, Injectable, Logger, Optional, ServiceUnavailableException } from '@nestjs/common';
 import { canSupervise, type Role } from '../auth/auth.service';
+import { withHistoryTrust } from './history-trust';
 import { ChatImageDto, type ChatLanguage, validateChatImage } from '../api/chat.dto';
 import { CONFIG } from '../config';
 import { DbService } from '../db/db.service';
@@ -697,7 +698,7 @@ export class AgentService {
       const trace = this.cases.trace(caseId, c.trace);
       trace.add('reasoning', 'Jawaban teknisi', text);
       if (state.investigation_mode === 'observation_based') {
-        const ctx = state.evidence_context ?? {
+        const stored = state.evidence_context ?? {
           pumpId: state.pump_id,
           investigationMode: 'observation_based' as InvestigationMode,
           sensorAvailability: state.sensor_availability ?? 'unknown',
@@ -705,6 +706,8 @@ export class AgentService {
           sensorValid: state.sensor_availability === 'available',
           ml: null,
         };
+        // Kasus lama bisa menyimpan riwayat yang pengesahannya tidak sah.
+        const ctx = { ...stored, historyCases: (await withHistoryTrust<any>(this.db, stored.historyCases ?? [])).filter((row) => row.verified) };
         const hypotheses = this.buildQualitativeHypotheses(combinedText, (ctx.manualHits?.length ?? 0) > 0, ctx.historyCases ?? []);
         const evidenceSummary = analyzeEvidence({
           ...ctx,

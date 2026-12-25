@@ -1,5 +1,6 @@
 import { BadRequestException, ConflictException, Injectable, NotFoundException } from '@nestjs/common';
 import { randomUUID } from 'node:crypto';
+import { withHistoryTrust } from '../agent/history-trust';
 import { CONFIG } from '../config';
 import { DbService } from '../db/db.service';
 import { shelfStock } from '../demo-scope';
@@ -230,7 +231,7 @@ export class ComponentsService {
 
     const simulationReference = await this.rag.simulationReference(FAULT_QUERY[component.component_key] ?? component.name, component);
 
-    const historyRows = await this.db.client.caseHistory.findMany({
+    const historyRows = await withHistoryTrust(this.db, await this.db.client.caseHistory.findMany({
       where: {
         pump_id: component.pump_id,
         component_id: component.id,
@@ -238,7 +239,7 @@ export class ComponentsService {
       },
       orderBy: { ts: 'desc' },
       take: 5,
-    });
+    }));
 
     const latestVerification = await this.db.client.technicalVerification.findFirst({
       where: { component_id: component.id, demo_session_id: demoSessionId },

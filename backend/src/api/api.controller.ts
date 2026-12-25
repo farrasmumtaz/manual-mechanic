@@ -10,6 +10,7 @@ import { buildCaseLifecycleTimeline, computeNextAction, formatMaintenanceOutcome
 import { retrieveSimilarCases, type CbrCaseRecord } from '../agent/cbr/cbr.engine';
 import { assessLearningFeedback } from '../agent/learning/learning.agent';
 import { dangerPumps, isHeldRepair } from '../agent/assessment';
+import { withHistoryTrust } from '../agent/history-trust';
 import { buildCaseReport } from '../agent/case-report.builder';
 import { CaseStore } from '../agent/case.store';
 import { LlmService } from '../agent/llm.service';
@@ -239,7 +240,7 @@ export class ApiController {
           take: 20,
         })
       : [];
-    const outcomes = formatMaintenanceOutcomes(historyRowsCtx, isDemo);
+    const outcomes = formatMaintenanceOutcomes(await withHistoryTrust(this.db, historyRowsCtx), isDemo);
     const lifecycle_timeline = buildCaseLifecycleTimeline({
       kase: c,
       verifications: caseVerifications,
@@ -279,7 +280,7 @@ export class ApiController {
           take: 1,
         })
       : [];
-    const h = histRows[0];
+    const [h] = await withHistoryTrust(this.db, histRows);
     const assessment = assessLearningFeedback({
       feedback_id: h?.id ? `FB-${h.id}` : `FB-${id}`,
       case_id: id,
@@ -314,7 +315,7 @@ export class ApiController {
           take: 200,
         })
       : [];
-    const candidates: CbrCaseRecord[] = (rows ?? []).map((r: any) => ({
+    const candidates: CbrCaseRecord[] = (await withHistoryTrust(this.db, rows ?? [])).map((r: any) => ({
       case_id: String(r.id ?? r.case_id ?? ''),
       pump_id: String(r.pump_id ?? ''),
       component_id: r.component_id ?? null,
@@ -323,9 +324,9 @@ export class ApiController {
       root_cause: r.root_cause ?? null,
       maintenance_action: r.action ?? null,
       spare_parts_used: r.part_used ? [String(r.part_used)] : [],
-      verified: Boolean(r.verified ?? r.verified_by),
+      verified: Boolean(r.verified),
       verified_at: r.verified_at ?? null,
-      outcome_status: r.outcome_status === 'unsuccessful' || r.outcome_status === 'partial' ? r.outcome_status : r.verified_by ? 'successful' : 'unknown',
+      outcome_status: r.outcome_status === 'unsuccessful' || r.outcome_status === 'partial' ? r.outcome_status : r.verified && r.verified_by ? 'successful' : 'unknown',
       is_demo: Boolean(r.demo_session_id),
       demo_session_id: r.demo_session_id ?? null,
       provenance: 'case_history',
@@ -481,7 +482,7 @@ export class ApiController {
           take: 20,
         })
       : [];
-    const outcomes = formatMaintenanceOutcomes(historyRows, isDemo);
+    const outcomes = formatMaintenanceOutcomes(await withHistoryTrust(this.db, historyRows), isDemo);
 
     let procurementReadiness: any = null;
     if (c.pump_id && this.tools && typeof this.tools.check_procurement_readiness === 'function') {

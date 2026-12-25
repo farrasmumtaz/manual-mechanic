@@ -168,7 +168,7 @@ Interaksi LLM mempunyai anggaran 45 detik termasuk retry; panggilan Gemini memak
 
 Byte gambar berada dalam memori halaman dan permintaan ke Gemini. `writeChat` hanya menyimpan nama lampiran, teks, dan ID kasus di session storage; kasus backend tidak menyimpan byte gambar. `retainChatMessages` membatasi memori tampilan menjadi 100 pesan dan tiga pratinjau foto terbaru; teks/nama foto tetap ada saat pratinjau dilepas. Lampiran yang masih menunggu pengiriman atau retry tetap tersedia terpisah dari batas pratinjau pesan.
 
-RAG menggunakan TF-IDF + cosine similarity, bukan embedding atau vector database. Manual `backend/knowledge/*.md` dipotong berdasarkan heading bagian; indeks juga memuat `case_history`. Sitasi menyebut dokumen dan bagian/ID riwayat. Menyelesaikan WO menambah riwayat untuk pencarian; tidak melatih ulang model secara otomatis.
+RAG menggunakan TF-IDF + cosine similarity, bukan embedding atau vector database. Manual `backend/knowledge/*.md` dipotong berdasarkan heading bagian; indeks juga memuat `case_history` yang disahkan supervisor atau owner (aturannya di `backend/src/agent/history-trust.ts`, dicek setiap kali dibaca). Sitasi menyebut dokumen dan bagian/ID riwayat. Menyelesaikan WO menambah riwayat untuk pencarian; tidak melatih ulang model secara otomatis.
 
 Panduan maintenance adalah pengetahuan teknik umum yang ditulis untuk prototipe. Penggunaan lapangan memerlukan penyesuaian terhadap manual produsen dan prosedur perusahaan.
 

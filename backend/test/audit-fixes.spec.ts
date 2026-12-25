@@ -240,6 +240,84 @@ describe('Work order dan riwayat', () => {
     expect((await search()).similar[0]).toMatchObject({ pump_id: P, kind: 'history' });
   });
 
+  describe('Catatan lama yang disahkan sebelum hanya supervisor boleh mengesahkan', () => {
+    const id = `H-lama-${P}`, users = ['teknisi', 'supervisor', 'owner'].map((role) => ({ id: `uji-${role}`, username: `akun-${role}`, role, passwordHash: 'x' }));
+    const auth = process.env.AUTH_ENABLED;
+    const removeUsers = () => db.client.user.deleteMany({ where: { id: { in: users.map((u) => u.id) } } });
+    const audited = (actor: string, actor_role: string, outcome = 'success') => db.client.auditEvent.create({ data: { actor, actor_role, action: 'case_history_verified_for_rag', entity_type: 'case_history', entity_id: id, outcome } });
+    beforeEach(async () => {
+      await removeUsers();
+      await db.client.user.createMany({ data: users });
+      await db.client.pump.update({ where: { id: P }, data: { is_demo: false } });
+      predict.mockResolvedValue(raw({ pump: 1 }));
+    });
+    afterEach(async () => {
+      process.env.AUTH_ENABLED = auth;
+      await db.client.auditEvent.deleteMany({ where: { entity_id: id } });
+      await removeUsers();
+    });
+
+    /** Semua tempat riwayat bisa memengaruhi jawaban Asisten, dengan login aktif seperti di produksi. */
+    async function influence(verified_by: string | null) {
+      const saved = await db.client.caseHistory.create({ data: { id, pump_id: P, component_id: `${P}:pump`, fault: 'pump', ts: Date.now() / 1000, symptoms: 'zirkon berdecit', root_cause: 'bantalan zirkon retak', action: 'ganti bantalan zirkon', verified: true, verified_by, verified_at: new Date() } });
+      process.env.AUTH_ENABLED = 'true';
+      await tools.refreshKnowledge();
+      await put(P);
+      const found = (await tools.search_history({ pump_id: P, fault: 'pump', query: 'bantalan zirkon retak' })) as any;
+      const kase = await agent.diagnose(P, 'pompa berisik') as any;
+      const get = async (path: string) => (await http().get(path).expect(200)).body;
+      const learning = await get(`/api/cases/${kase.id}/learning`), cbr = await get(`/api/cases/${kase.id}/cbr`);
+      expect(await db.client.caseHistory.findUnique({ where: { id } })).toEqual(saved); // catatan aslinya tidak pernah diubah
+      return {
+        cases: found.cases.length, similar: JSON.stringify(found.similar).includes('zirkon'),
+        advice: JSON.stringify([kase.state.advice, kase.trace]).includes('zirkon'),
+        evidence: kase.state.evidence_summary.items.find((e: any) => e.id === 'EV-HISTORY').status,
+        learning: learning.available_for_experience_reuse, cbr: JSON.stringify(cbr).includes(id),
+      };
+    }
+    const NONE = { cases: 0, similar: false, advice: false, evidence: 'missing', learning: false, cbr: false };
+    const USED = { cases: 1, similar: true, advice: true, evidence: 'available', learning: true, cbr: true };
+
+    it.each([['id teknisi', 'uji-teknisi'], ['username teknisi', 'akun-teknisi'], ['tanpa akun', 'technician'], ['akun yang sudah dihapus', 'uji-hilang'], ['pengesah kosong', null]])(
+      'tidak dipakai sebagai bukti: %s', async (_n, by) => { expect(await influence(by)).toEqual(NONE); });
+
+    it.each(['uji-supervisor', 'akun-supervisor', 'uji-owner'])('tetap dipakai bila disahkan %s', async (by) => { expect(await influence(by)).toEqual(USED); });
+
+    it('memakai peran saat pengesahan, bukan peran akun sekarang', async () => {
+      await audited('akun-supervisor', 'teknisi');
+      expect(await influence('akun-supervisor')).toEqual(NONE);
+    });
+
+    it('jejak audit milik orang lain atau yang ditolak tidak membuat catatan teknisi dipercaya', async () => {
+      await audited('akun-supervisor', 'supervisor');
+      await audited('akun-teknisi', 'supervisor', 'denied');
+      expect(await influence('akun-teknisi')).toEqual(NONE);
+    });
+
+    it('dipercaya lagi setelah supervisor mengesahkannya ulang', async () => {
+      expect(await influence('uji-teknisi')).toEqual(NONE);
+      process.env.AUTH_ENABLED = 'false';
+      await post('supervisor', `/api/case-history/${id}/verify`).expect(201);
+      process.env.AUTH_ENABLED = 'true';
+      await tools.refreshKnowledge();
+      const found = (await tools.search_history({ pump_id: P, query: 'bantalan zirkon retak' })) as any;
+      expect(found.cases).toHaveLength(1);
+      expect(JSON.stringify(found.similar)).toContain('zirkon');
+    });
+
+    it('klarifikasi kasus lama tidak memakai riwayat tersimpan yang pengesahannya tidak sah', async () => {
+      await influence('uji-teknisi');
+      const row = await db.client.caseHistory.findUniqueOrThrow({ where: { id } });
+      await db.client.maintenanceCase.updateMany({ where: { pump_id: P }, data: { status: 'ditolak' } });
+      await db.client.maintenanceCase.create({ data: { id: `C-lama-${P}`, pump_id: P, status: 'menunggu_klarifikasi', risk: 'sedang', mode: 'policy', trace: [], created_at: 1, updated_at: 1,
+        state: { pump_id: P, risk: 'sedang', complaint: 'pompa berisik', investigation_mode: 'observation_based', evidence_context: { pumpId: P, sensorValid: false, ml: null, historyCases: [JSON.parse(JSON.stringify(row))] } } } });
+      const done = await agent.continueCase(`C-lama-${P}`, 'pompa berdecit kasar') as any;
+      expect(done.status).toBe('menunggu_persetujuan');
+      expect(done.state.preliminary_hypotheses.length).toBeGreaterThan(0);
+      expect(JSON.stringify([done.state.preliminary_hypotheses, done.state.evidence_summary])).not.toContain(id);
+    });
+  });
+
   it('menjadwalkan teknisi dalam waktu pabrik (WIB), bukan waktu server', async () => {
     jest.useFakeTimers({ doNotFake: ['nextTick', 'setImmediate', 'setTimeout', 'setInterval', 'clearTimeout', 'clearInterval', 'queueMicrotask'], now: new Date('2026-12-15T20:30:00Z') });
     try {
