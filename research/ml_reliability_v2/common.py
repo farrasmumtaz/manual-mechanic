@@ -1,6 +1,7 @@
 """Bagian bersama diagnosis ML Reliability V2. Model hanya hidup di memori; tidak ada artefak produksi yang ditulis."""
 import json
 import sys
+import warnings
 from pathlib import Path
 
 import numpy as np
@@ -12,6 +13,8 @@ sys.path.insert(0, str(ROOT / "ml"))
 from data import COMPONENTS, SENSORS, load_uci  # noqa: E402
 from evaluate_reliability import condition_groups, dataset_hash, splits  # noqa: E402,F401
 from train import SEED, healthy_mask, new_forest  # noqa: E402,F401
+
+warnings.filterwarnings("ignore", message=".*sklearn.utils.parallel.delayed.*")
 
 OUT = ROOT / "docs" / "research" / "ml-reliability-v2"
 EVALUATION = ROOT / "docs" / "ml-reliability" / "evaluation.json"

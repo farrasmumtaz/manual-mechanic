@@ -50,7 +50,8 @@ def carries_over(x, y, bad, train, test):
     k = int(np.argmax(score))
     v = x[:, k]
     gap = v[train & bad].mean() - v[train & ~bad].mean()
-    return k, {"variance_explained_in_training": float(score[k]), "auroc_training": auc(bad[train], v[train]), "auroc_test": auc(bad[test], v[test]),
+    return k, {"variance_explained_in_training": float(score[k]), "variance_explained_in_test": float(eta2(v[test], y[test])[0]),
+               "auroc_training": auc(bad[train], v[train]), "auroc_test": auc(bad[test], v[test]),
                "direction_kept": bool((roc_auc_score(bad[train], v[train]) > .5) == (roc_auc_score(bad[test], v[test]) > .5)),
                "healthy_offset_in_test": float((v[test & ~bad].mean() - v[train & ~bad].mean()) / gap)}
 
@@ -129,7 +130,14 @@ def main():
             k, r = carries_over(x, y, bad, train, test)
             transfer.append({"component": c, "source": source, "signal": names[k], **r})
     save_csv("signal_transfer.csv", pd.DataFrame(transfer))
+    levels = [{"signal": f, "valve": lv, "cooler": cv, "min": v[m].min(), "mean": v[m].mean(), "max": v[m].max(), "n": int(m.sum())}
+              for f, v in (("PS2 t=9.48s", signals["PS2"][1][:, 948]), ("PS1 t=9.70s", signals["PS1"][1][:, 970]), ("PS2_std", X["PS2_std"].to_numpy()))
+              for lv in COMPONENTS["valve"]["levels"] for cv in (3, 20, 100) if (m := (cooler == cv) & (Y["valve"].to_numpy() == lv)).any()]
+    save_csv("valve_signal_by_cooler.csv", pd.DataFrame(levels))
 
+    # Arah hubungan akumulator dengan suhu di tiap blok cooler: tetap berarti mungkin fisik, berubah berarti ikut urutan percobaan.
+    heat = {int(v): {lv: {f: float(X[f][m].mean()) for f in ("TS4_mean", "CE_mean", "FS2_mean")} for lv in COMPONENTS["accumulator"]["levels"]
+                     if (m := (cooler == v) & (Y["accumulator"] == lv) & (Y["stable"] == 0)).any()} for v in (3, 20, 100)}
     corr = X.corr(method="spearman")
     derived = {f: {o: float(corr.loc[f, o]) for o in corr[f].drop([f, f.replace("mean", "std")]).abs().sort_values(ascending=False).index[:4]} for f in ("CE_mean", "CP_mean", "SE_mean")}
     pairs = [(i, j) for k, i in enumerate(X) for j in list(X)[k + 1:] if abs(corr.loc[i, j]) >= .95]
@@ -137,7 +145,7 @@ def main():
         "components": out, "recall_by_cooler_group_by_condition": by_cooler, "spearman_of_derived_sensors": derived, "pairs_with_spearman_ge_0.95": len(pairs),
         "variance_of_thermal_features_explained": {c: float(eta2(X[THERMAL], Y[c].to_numpy()).mean()) for c in COMPONENTS},
         "variance_explained_inside_cooler_test_block": {c: {f: float(v) for v, f in sorted(zip(eta2(X[test], Y[c].to_numpy()[test]), X), reverse=True)[:5]} for c in ("valve", "pump", "accumulator")},
-        "label_vs_cycle_number_eta2": {c: float(eta2(pos, Y[c].to_numpy())[0]) for c in COMPONENTS}})
+        "thermal_by_cooler_and_accumulator_stable_cycles": heat, "label_vs_cycle_number_eta2": {c: float(eta2(pos, Y[c].to_numpy())[0]) for c in COMPONENTS}})
     save_csv("feature_importance.csv", pd.DataFrame(table))
     print(pd.DataFrame(transfer).round(3).to_string())
 

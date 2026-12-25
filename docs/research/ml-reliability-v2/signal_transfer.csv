@@ -1,25 +1,25 @@
-component,source,signal,variance_explained_in_training,auroc_training,auroc_test,direction_kept,healthy_offset_in_test
-valve,mean/std (34 fitur sekarang),SE_mean,0.073,0.799,0.7184,True,-0.1678
-valve,PS1,PS1 t=9.70s,0.9772,0.9859,1.0,True,0.1863
-valve,PS2,PS2 t=9.48s,0.9995,0.6668,0.6667,True,-0.0484
-valve,PS3,PS3 t=9.57s,0.9898,0.6667,0.6667,True,0.0445
-valve,PS4,PS4 t=4.50s,0.0219,0.505,0.5188,True,168.4376
-valve,PS5,PS5 t=31.06s,0.001,0.5081,0.5162,True,-54.8134
-valve,PS6,PS6 t=36.57s,0.001,0.5106,0.5589,True,-54.7244
-valve,EPS1,EPS1 t=9.88s,0.8539,0.9522,0.9711,True,0.5433
-pump,mean/std (34 fitur sekarang),EPS1_mean,0.3228,0.8675,0.9861,True,1.2866
-pump,PS1,PS1 t=2.24s,0.2045,0.7455,0.998,True,-2.3464
-pump,PS2,PS2 t=39.05s,0.2131,0.7369,0.9536,False,0.4558
-pump,PS3,PS3 t=39.05s,0.2843,0.8213,0.736,True,0.5066
-pump,PS4,PS4 t=1.40s,0.0215,0.5209,0.5693,True,74.6826
-pump,PS5,PS5 t=30.98s,0.0013,0.5109,0.5224,False,-51.4059
-pump,PS6,PS6 t=30.64s,0.0013,0.5113,0.5191,False,-52.2143
-pump,EPS1,EPS1 t=19.76s,0.3185,0.8506,0.9295,True,2.103
-accumulator,mean/std (34 fitur sekarang),EPS1_mean,0.1675,0.7326,0.6,False,2.1538
-accumulator,PS1,PS1 t=19.05s,0.6439,0.9582,0.6459,False,0.4338
-accumulator,PS2,PS2 t=19.05s,0.6525,0.9652,0.6252,False,0.4602
-accumulator,PS3,PS3 t=19.13s,0.5715,0.8974,0.6734,False,0.8313
-accumulator,PS4,PS4 t=51.84s,0.0456,0.5175,0.6445,False,194.1199
-accumulator,PS5,PS5 t=42.67s,0.0293,0.5414,0.6694,False,12.1886
-accumulator,PS6,PS6 t=42.67s,0.0304,0.5432,0.666,False,11.8979
-accumulator,EPS1,EPS1 t=0.96s,0.2112,0.6811,0.7786,True,4.1166
+component,source,signal,variance_explained_in_training,variance_explained_in_test,auroc_training,auroc_test,direction_kept,healthy_offset_in_test
+valve,mean/std (34 fitur sekarang),SE_mean,0.073,0.1609,0.799,0.7184,True,-0.1678
+valve,PS1,PS1 t=9.70s,0.9772,0.9943,0.9859,1.0,True,0.1863
+valve,PS2,PS2 t=9.48s,0.9995,0.9993,0.6668,0.6667,True,-0.0484
+valve,PS3,PS3 t=9.57s,0.9898,0.9965,0.6667,0.6667,True,0.0445
+valve,PS4,PS4 t=4.50s,0.0219,0.018,0.505,0.5188,True,168.4376
+valve,PS5,PS5 t=31.06s,0.001,0.0038,0.5081,0.5162,True,-54.8134
+valve,PS6,PS6 t=36.57s,0.001,0.014,0.5106,0.5589,True,-54.7244
+valve,EPS1,EPS1 t=9.88s,0.8539,0.8964,0.9522,0.9711,True,0.5433
+pump,mean/std (34 fitur sekarang),EPS1_mean,0.3228,0.7465,0.8675,0.9861,True,1.2866
+pump,PS1,PS1 t=2.24s,0.2045,0.8248,0.7455,0.998,True,-2.3464
+pump,PS2,PS2 t=39.05s,0.2131,0.654,0.7369,0.9536,False,0.4558
+pump,PS3,PS3 t=39.05s,0.2843,0.1787,0.8213,0.736,True,0.5066
+pump,PS4,PS4 t=1.40s,0.0215,0.0561,0.5209,0.5693,True,74.6826
+pump,PS5,PS5 t=30.98s,0.0013,0.005,0.5109,0.5224,False,-51.4059
+pump,PS6,PS6 t=30.64s,0.0013,0.005,0.5113,0.5191,False,-52.2143
+pump,EPS1,EPS1 t=19.76s,0.3185,0.698,0.8506,0.9295,True,2.103
+accumulator,mean/std (34 fitur sekarang),EPS1_mean,0.1675,0.076,0.7326,0.6,False,2.1538
+accumulator,PS1,PS1 t=19.05s,0.6439,0.3151,0.9582,0.6459,False,0.4338
+accumulator,PS2,PS2 t=19.05s,0.6525,0.2471,0.9652,0.6252,False,0.4602
+accumulator,PS3,PS3 t=19.13s,0.5715,0.155,0.8974,0.6734,False,0.8313
+accumulator,PS4,PS4 t=51.84s,0.0456,0.0712,0.5175,0.6445,False,194.1199
+accumulator,PS5,PS5 t=42.67s,0.0293,0.5141,0.5414,0.6694,False,12.1886
+accumulator,PS6,PS6 t=42.67s,0.0304,0.4981,0.5432,0.666,False,11.8979
+accumulator,EPS1,EPS1 t=0.96s,0.2112,0.498,0.6811,0.7786,True,4.1166

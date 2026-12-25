@@ -132,6 +132,9 @@ def multifault(X, Y, fold, pred, p, conf, proba, models, truth, modules):
     score = iso.score_samples(X.iloc[test])
     groups = condition_groups(Y)
     seen, multi = set(groups[train]), T.sum(axis=0) >= 2
+    lo, hi = X.iloc[train].min(), X.iloc[train].max()   # aturan out_of_range di ml/app.py, dengan rentang data latih fold ini
+    outside = (X.iloc[test] < lo - (hi - lo)) | (X.iloc[test] > hi + (hi - lo))
+    assert not outside.any(axis=None), "ada pembacaan di luar rentang: payload backend harus menyertakannya"
     payload = [{"anomaly": {"score": score[j], "threshold": cutoff, "is_anomaly": score[j] < cutoff}, "source": "research", "out_of_range": [],
                 "components": {c: {"level": pred[c][j], "severity": severity(c, pred[c][j]), "confidence": conf[c][j],
                                    "probs": proba[c][j], "p_degraded": p[c][j]} for c in NAMES}} for j in range(len(test))]
