@@ -17,6 +17,12 @@
     "A10VNO",
     "A10VSNO"
   ],
+  "coverage": [
+    { "model": "A10VO", "series": ["52", "53"], "source": "Bagian 1.1, halaman 5/60" },
+    { "model": "A10VSO", "series": ["52"], "source": "Bagian 1.1, halaman 5/60" },
+    { "model": "A10VNO", "series": ["52", "53"], "source": "Bagian 1.1, halaman 5/60" },
+    { "model": "A10VSNO", "series": ["52"], "source": "Bagian 1.1, halaman 5/60" }
+  ],
   "sections": [
     {
       "section": "2.6",

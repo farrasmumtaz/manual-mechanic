@@ -18,7 +18,7 @@ import { useNavigation, type Tab } from './navigation';
 import { UnsavedChangesPrompt } from './useUnsavedChanges';
 import { useTheme } from './useTheme';
 import { useTasks, type TaskTarget, type UiRole } from './tasks';
-import { roleName } from './plain';
+import { alertState, roleName } from './plain';
 import LanguageSelect from './components/LanguageSelect';
 import { useLanguage } from './i18n/language';
 import { translate } from './i18n/translate';
@@ -192,7 +192,7 @@ function Workspace({
     } catch (err: unknown) { flash(errorMessage(err)); } finally { setDemoBusy(false); }
   };
 
-  const critical = ov?.pumps.filter((p) => p.status.state === 'kritis').length ?? 0;
+  const critical = ov?.pumps.filter((p) => alertState(p) === 'kritis').length ?? 0;
   const isMap = (tab === 'ringkasan' && !pumpId) || tab === 'tampilan3d';
   // Only these pages are built from the overview; the others load their own data and must not wait for it.
   const needsOverview = tab === 'ringkasan' || tab === 'tampilan3d' || tab === 'asisten';

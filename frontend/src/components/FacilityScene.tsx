@@ -5,6 +5,7 @@ import { ACESFilmicToneMapping, CanvasTexture, Group, Mesh, MeshStandardMaterial
 import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
 import { MeshoptDecoder } from 'three/examples/jsm/libs/meshopt_decoder.module.js';
 import type { Pump } from '../types';
+import { alertState } from '../plain';
 import { FactoryProps, PipeRack } from './FactoryProps';
 import { ConcreteFloor, MachineBay, MachinePlinth, zoneOf } from './FacilityFloor';
 import { BayOutline, FloorGlow, StackLight } from './StatusBeacon';
@@ -463,7 +464,7 @@ function Machine({
         </FadeGroup>
       )}
       <group rotation={[0, index % 2 ? Math.PI / 2 : 0, 0]}>
-        {showSurroundings && <FadeGroup phase={explosionPhase} phaseStartMs={phaseStartMs} instant={instantFade}><MachinePlinth dark={dark} dimmed={dimmed} /><StackLight state={pump.status.state} pulse={pulse} /></FadeGroup>}
+        {showSurroundings && <FadeGroup phase={explosionPhase} phaseStartMs={phaseStartMs} instant={instantFade}><MachinePlinth dark={dark} dimmed={dimmed} /><StackLight state={alertState(pump)} pulse={pulse} /></FadeGroup>}
         {useDetailed ? (
           <Suspense fallback={<HydraulicUnit dimmed={false} />}>
             <DetailedHydraulicUnit
@@ -491,7 +492,7 @@ function Machine({
       </group>
       {showSurroundings && (
         <FadeGroup phase={explosionPhase} phaseStartMs={phaseStartMs} instant={instantFade}>
-          <FloorGlow state={pump.status.state} pulse={pulse} dark={dark} />
+          <FloorGlow state={alertState(pump)} pulse={pulse} dark={dark} />
           <BayOutline selected={active} hovered={hovered} dark={dark} />
         </FadeGroup>
       )}
@@ -597,8 +598,8 @@ export default function FacilityScene({
   const focus: [number, number] = [baseFocus[0] + pan[0], baseFocus[1] + pan[1]];
   const angle = rotation * Math.PI / 2;
   const direction: [number, number] = [Math.sign(10 * Math.cos(angle) + 12 * Math.sin(angle)), Math.sign(12 * Math.cos(angle) - 10 * Math.sin(angle))];
-  const alertKey = JSON.stringify(pumps.map((pump) => [pump.id, pump.status.state]));
-  const hasAlert = pumps.some((pump) => pump.status.state === 'kritis' || pump.status.state === 'waspada');
+  const alertKey = JSON.stringify(pumps.map((pump) => [pump.id, alertState(pump)]));
+  const hasAlert = pumps.some((pump) => ['kritis', 'waspada'].includes(alertState(pump)));
   const [animated, setAnimated] = useState(false);
   useEffect(() => {
     let timer: number | undefined;

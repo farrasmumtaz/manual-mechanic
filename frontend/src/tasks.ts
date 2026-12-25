@@ -42,16 +42,19 @@ const qty = (po: PurchaseOrder) => `${(po.lines ?? []).reduce((sum, line) => sum
 const faultOf = (title: string) => Object.entries({ pendingin: 'cooler', katup: 'valve', akumulator: 'accumulator', pompa: 'pump' }).find(([word]) => title.toLowerCase().includes(word))?.[1];
 export const jobTitle = (order: Pick<WorkOrder, 'title'>) => { const fault = faultOf(order.title); return fault ? FAULT[fault].job : order.title.replace(/^Eskalasi diagnosis (.+)$/, 'Periksa $1 lebih lanjut'); };
 export const jobFault = (order: Pick<WorkOrder, 'title'>) => faultOf(order.title) ?? null;
+/** Inspection tickets; on a machine with an active danger report these need a final check and a second reviewer. */
+export const isInspection = (title: string) => /^(Inspeksi visual|Eskalasi diagnosis)/.test(title);
 export const riskBadge = (risk: string | null | undefined): [Tone, string] => risk === 'tinggi' ? ['bad', 'Mendesak'] : risk === 'sedang' ? ['warn', 'Perlu segera'] : ['info', 'Tidak mendesak'];
 
 const caseTask = (c: Case, action: string, short: string, pumps: Pump[] = []): Task => {
   const [step, who] = nextStep(c);
   const base: Task = {
     key: `case:${c.id}`, plates: [c.pump_id, c.id].filter((v): v is string => !!v), badge: riskBadge(c.risk), title: problemTitle(c), text: problemText(c),
-    rows: [['Langkah berikutnya', step], ['Yang bertindak', who], ['Keyakinan sistem', guessText(c.confidence)]], action, short, target: { to: 'case', id: c.id },
+    rows: [['Langkah berikutnya', step], ['Yang bertindak', who], ['Skor model (eksperimental)', guessText(c.confidence)]], action, short, target: { to: 'case', id: c.id },
   };
   // The case stays open until someone decides on it, even after the machine reads normal again; say so, and offer to close it where the backend allows.
   const pump = pumps.find(p => p.id === c.pump_id);
+  if (pump?.danger_case) return c.id === pump.danger_case ? { ...base, badge: ['bad', 'Bahaya belum selesai'] } : base;
   if (pump?.status.state !== 'normal' || pump.status.stale) return base;
   const closable = c.status === 'menunggu_persetujuan';
   return {
@@ -103,6 +106,7 @@ export function useTasks(role: UiRole, demo: boolean, me: string, pumps: Pump[] 
   const jobTask = (w: WorkOrder): Task => {
     const fault = jobFault(w), stage = stages.get(w.id);
     const base = { key: `wo:${w.id}`, plates: [w.pump_id, w.id], title: jobTitle(w), target: { to: 'work', order: w } as TaskTarget };
+    if (w.danger_hold) return { ...base, badge: ['bad', 'Ditahan'], text: 'Laporan bahaya di mesin ini belum selesai diperiksa. Hentikan perbaikan ini dulu.', rows: [['Langkah berikutnya', 'Tunggu laporan bahayanya ditutup'], ['Yang bertindak', 'Supervisor']], action: 'Lihat pekerjaan', short: 'Lihat' };
     if (stage?.kind === 'need') return { ...base, badge: ['warn', 'Perlu suku cadang'], text: `Laporan Anda sudah masuk. Ambil ${lower(stage.part)} dari gudang atau ajukan pembelian, lalu pasang.`, rows: [['Langkah berikutnya', 'Siapkan suku cadang'], ['Yang bertindak', 'Anda']], action: 'Lanjutkan pekerjaan', short: 'Lanjutkan' };
     if (stage?.kind === 'arrived') return { ...base, badge: ['ok', 'Suku cadang tiba'], text: `${stage.part} sudah diterima. Pasang lalu tutup pekerjaan ini.`, rows: [['Langkah berikutnya', 'Pasang suku cadang dan tutup pekerjaan'], ['Yang bertindak', 'Anda']], action: 'Pasang suku cadang & tutup pekerjaan', short: 'Pasang' };
     if (stage?.kind === 'ordered') return { ...base, badge: ['info', 'Menunggu suku cadang'], text: `Pembelian ${lower(stage.part)} sedang diproses. Tugas ini berubah saat barangnya tiba.`, rows: [['Status pembelian', stage.step], ['Yang bertindak', 'Bagian pembelian']], action: 'Lihat pekerjaan', short: 'Lihat' };
@@ -112,7 +116,7 @@ export function useTasks(role: UiRole, demo: boolean, me: string, pumps: Pump[] 
       rows: [['Jadwal', when(w.scheduled_at)], ...(w.part ? [['Suku cadang', parts.data?.find(p => p.part_id === w.part)?.name ?? w.part] as [string, string]] : [])], action: 'Mulai pekerjaan', short: 'Mulai',
     };
   };
-  const held = (w: WorkOrder) => ['ordered', 'supervisor'].includes(stages.get(w.id)?.kind ?? '');
+  const held = (w: WorkOrder) => w.danger_hold || ['ordered', 'supervisor'].includes(stages.get(w.id)?.kind ?? '');
   // Jobs waiting on someone else are listed apart, so they never sit on top or count as work for the technician.
   const blocked = (mine.data?.items ?? []).filter(held).map(jobTask);
 
@@ -123,11 +127,11 @@ export function useTasks(role: UiRole, demo: boolean, me: string, pumps: Pump[] 
       const fault = p.status.label ? FAULT[p.status.label] : undefined;
       return {
         key: `pump:${p.id}`, plates: [p.id], badge: ['bad', 'Mesin kritis'], title: fault?.problem ?? `Periksa ${p.name}`, text: fault?.symptom ?? 'Kondisi mesin ini kritis dan belum ada yang menanganinya.',
-        rows: [['Langkah berikutnya', 'Periksa mesin ini lewat sistem'], ['Yang bertindak', 'Anda'], ['Keyakinan sistem', guessText(p.status.confidence)]], action: `Buka ${p.id}`, short: 'Buka', target: { to: 'machine', id: p.id },
+        rows: [['Langkah berikutnya', 'Periksa mesin ini lewat sistem'], ['Yang bertindak', 'Anda'], ['Skor model (eksperimental)', guessText(p.status.confidence)]], action: `Buka ${p.id}`, short: 'Buka', target: { to: 'machine', id: p.id },
       };
     }),
     ...(decisions.data?.items ?? []).map(c => caseTask(c, 'Baca dan tugaskan teknisi', 'Baca', pumps)),
-    ...(unassigned.data?.items ?? []).map((w): Task => ({
+    ...(unassigned.data?.items ?? []).filter(w => !w.danger_hold).map((w): Task => ({
       key: `wo:${w.id}`, plates: [w.pump_id, w.id], badge: riskBadge(w.priority), title: jobTitle(w), text: 'Pekerjaan sudah dibuat, tetapi belum ada teknisi yang mengerjakannya.',
       rows: [['Langkah berikutnya', 'Pilih teknisi'], ['Yang bertindak', 'Anda'], ...(w.assignment_reason ? [['Keterangan', w.assignment_reason] as [string, string]] : [])], action: 'Tugaskan teknisi', short: 'Tugaskan', target: { to: 'assign', id: w.id },
     })),

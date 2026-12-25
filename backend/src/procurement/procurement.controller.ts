@@ -277,6 +277,7 @@ export class ProcurementController {
   }
 
   @Post('case-history/:id/verify')
+  @SetMetadata('roles', ['supervisor'])
   async verifyCaseHistory(@Req() req: Request, @Param('id') id: string) {
     const actor = await this.actorFrom(req);
     return this.procurement.verifyCaseHistoryForRag(id, actor);

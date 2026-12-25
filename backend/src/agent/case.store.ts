@@ -3,6 +3,7 @@ import { DbService } from '../db/db.service';
 import { demoSessionId } from '../demo-scope';
 import { FAULT_LABEL, asObj, now } from '../domain';
 import { ToolsService } from '../tools/tools.service';
+import { assessmentsOf, DANGER_KEYS, highestRisk, mergeAssessments } from './assessment';
 
 export const OPEN_STATUSES = ['diproses', 'menunggu_klarifikasi', 'menunggu_persetujuan'];
 
@@ -82,7 +83,7 @@ export class CaseStore {
 
   trace(caseId: string, items: any[] = []) { return new Trace(this.tools, this.db, caseId, items); }
 
-  async save(caseId: string, trace: Trace, status: string, state: any, o: { fault?: string | null; conf?: number | null; risk?: string | null; summary?: string | null; mode?: string } = {}) {
+  async save(caseId: string, trace: Trace, status: string, state: any, o: { fault?: string | null; conf?: number | null; risk?: string | null; summary?: string | null; mode?: string; /** Hanya laporan bahaya dan penyelesaiannya. */ danger?: boolean } = {}) {
     const t = now();
     return this.db.transaction(async () => {
     const stored = await this.db.one('SELECT status, risk, summary, trace, state FROM cases WHERE id=$1 FOR UPDATE', [caseId]);
@@ -91,11 +92,17 @@ export class CaseStore {
     const key = (i: any) => `${i.ts}|${i.title}|${i.detail}`, known = new Set(items.map(key));
     const missed = asObj(stored?.trace, []).filter((i: any) => i.danger && !known.has(key(i)));
     if (stored && missed.length) {
-      const before = asObj(stored.state, {});
+      const saved = asObj(stored.state, {});
       items = [...items, ...missed].sort((a, b) => a.ts - b.ts).map((i, n) => ({ ...i, n: n + 1 }));
-      state = { ...state, complaint: before.complaint, danger_reports: before.danger_reports, plan: before.plan ?? null, question: null };
+      state = { ...state, complaint: saved.complaint, plan: saved.plan ?? null, question: null };
       status = stored.status; o = { ...o, risk: stored.risk, summary: stored.summary };
     }
+    const before = asObj(stored?.state, {});
+    state = { ...state, highest_observed_risk: highestRisk(before.highest_observed_risk, before.risk, stored?.risk, state?.highest_observed_risk, state?.risk, o.risk) };
+    // Digabung di dalam kunci baris: penulis yang membaca versi lama tidak bisa menghapus penilaian penulis lain.
+    const history = mergeAssessments(assessmentsOf(before), assessmentsOf(state));
+    if (history.length) state.assessments = history;
+    if (!o.danger) for (const name of DANGER_KEYS) { if (before[name] === undefined) delete state[name]; else state[name] = before[name]; }
     if (!stored) {
       await this.db.x('INSERT INTO cases (id,pump_id,status,fault,confidence,risk,summary,trace,state,created_at,updated_at,mode,demo_session_id) VALUES ($1,$2,$3,$4,$5,$6,$7,$8::jsonb,$9::jsonb,$10,$11,$12,$13)',
         [caseId, state?.pump_id ?? null, status, o.fault ?? null, o.conf ?? null, o.risk ?? null, o.summary ?? null,

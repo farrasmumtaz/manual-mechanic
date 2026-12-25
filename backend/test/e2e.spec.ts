@@ -59,6 +59,11 @@ afterAll(async () => {
   await app.close();
 });
 
+/** Persetujuan supervisor untuk versi penilaian yang sedang tampil. */
+const approve = async (id: string) => {
+  const { approval } = (await api().get(`/api/cases/${id}`)).body;
+  return api().post(`/api/cases/${id}/approve`).set(SUP).send({ version: approval?.version });
+};
 const run = (name: string, fn: () => Promise<void>) => it(name, fn);
 
 describe('ManualMechanic end-to-end', () => {
@@ -112,13 +117,14 @@ describe('ManualMechanic end-to-end', () => {
     // Policy assertions use a fixed diagnosis; random UCI cycles can contain multiple faults.
     const spy = jest.spyOn(app.get(ToolsService), 'analyze').mockResolvedValue(fake({ cooler: 0.95, normal: 0.05 }));
     try {
-    const c = (await api().post('/api/diagnose').send({ pump_id: 'Pump-02' })).body;
+    const { id } = (await api().post('/api/diagnose').send({ pump_id: 'Pump-02' })).body;
+    const c = (await api().get(`/api/cases/${id}`)).body;
     expect(c.fault).toBe('cooler');
     expect(c.status).toBe('menunggu_persetujuan');
     expect(c.trace.some((t: any) => ['create_work_order', 'schedule_technician'].includes(t.tool))).toBe(false);
-    const approvals = await Promise.all([0, 1].map(() => api().post(`/api/cases/${c.id}/approve`).set(SUP)));
-    expect(approvals.map((r) => r.status).sort()).toEqual([201, 400]);
-    expect(approvals.find((r) => r.status === 201)!.body.status).toBe('disetujui_dijalankan');
+    const approvals = await Promise.all([0, 1].map(() => api().post(`/api/cases/${c.id}/approve`).set(SUP).send({ version: c.assessments.at(-1).version })));
+    // Klik kedua pada versi yang sama mendapat hasil yang sama, bukan pekerjaan kedua.
+    expect(approvals.map((r) => [r.status, r.body.status])).toEqual([[201, 'disetujui_dijalankan'], [201, 'disetujui_dijalankan']]);
     expect(await app.get(DbService).client.workOrder.count({ where: { case_id: c.id } })).toBe(1);
     const wos = (await api().get('/api/work-orders')).body;
     expect(wos.some((w: any) => w.pump_id === 'Pump-02' && w.status === 'terjadwal')).toBe(true);
@@ -141,7 +147,7 @@ describe('ManualMechanic end-to-end', () => {
     const again = (await api().post('/api/diagnose').send({ pump_id: 'Pump-03' })).body;
     expect(again.id).toBe(c.id); // satu kasus terbuka per unit, tidak duplikat
     expect((await api().post(`/api/cases/${c.id}/approve`)).status).toBe(403);
-    const ok = (await api().post(`/api/cases/${c.id}/approve`).set(SUP)).body;
+    const ok = (await approve(c.id)).body;
     expect(ok.status).toBe('disetujui_dijalankan');
     const wo = (await api().get('/api/work-orders')).body.find((w: any) => w.pump_id === 'Pump-03');
     expect(wo).toBeTruthy();
@@ -165,7 +171,7 @@ describe('ManualMechanic end-to-end', () => {
     await tick(1);
     const c = (await api().post('/api/diagnose').send({ pump_id: 'Pump-03' })).body;
     expect(c).toMatchObject({ fault: 'pump', status: 'menunggu_persetujuan' });
-    await api().post(`/api/cases/${c.id}/approve`).set(SUP);
+    expect((await approve(c.id)).body.status).toBe('disetujui_dijalankan');
     await closeFixtureWork('Pump-03');
     await api().post('/api/scenario/reset').set(SUP);
   });

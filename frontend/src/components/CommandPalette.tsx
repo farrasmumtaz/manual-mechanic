@@ -38,7 +38,7 @@ export default function CommandPalette({ open, onClose, ov, commands, onOpenUnit
     const all: PaletteCommand[] = [
       ...commands,
       ...(ov?.pumps ?? []).map((p) => ({
-        id: `unit:${p.id}`, group: 'Mesin', label: `${p.id}, ${p.name}`, hint: STATE_LABEL[p.status.state] ?? p.status.state, keywords: `${p.location} ${p.model}`,
+        id: `unit:${p.id}`, group: 'Mesin', label: `${p.id}, ${p.name}`, hint: p.danger_case ? 'Bahaya belum selesai' : STATE_LABEL[p.status.state] ?? p.status.state, keywords: `${p.location} ${p.model}`,
         run: () => onOpenUnit(p.id),
       })),
       ...(cases.data ?? []).slice(0, 40).map((c) => ({

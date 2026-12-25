@@ -1,10 +1,13 @@
 import { Injectable, Logger, Optional } from '@nestjs/common';
 import { CONFIG } from '../config';
-import { assessRisk, COMP_KEYS, DISPLAY_SENSORS, FAULT_LABEL, FAULT_QUERY, type MaintenancePlan, asObj, now, staleReading } from '../domain';
+import { assessRisk, COMP_KEYS, DISPLAY_SENSORS, FAULT_LABEL, FAULT_PART, FAULT_QUERY, manualAdvice, supportingHits, type MaintenancePlan, asObj, now, staleReading, verifiedManual } from '../domain';
 import { DbService } from '../db/db.service';
 import { demoScope, demoSessionId } from '../demo-scope';
 import { weighHypotheses } from '../agent/observation';
-import { analyzeEvidence } from '../agent/evidence.analyzer';
+import { analyzeEvidence, type EvidenceSummary } from '../agent/evidence.analyzer';
+import { highestRisk, isDangerInspection, isHeldRepair, isInspectionTitle, DANGER_SQL, type Assessment, type WorkScope } from '../agent/assessment';
+import { trustedHistorySql } from '../agent/history-trust';
+import { randomUUID } from 'node:crypto';
 import { clarifyingQuestion, multipleFaults, nextStep, rank } from '../agent/decision.policy';
 import { Analysis, MlService } from '../ml/ml.service';
 import { ProcurementService } from '../procurement/procurement.service';
@@ -118,6 +121,23 @@ export class ToolsService {
     return { valid: bad.length === 0, suspect_sensors: bad };
   }
 
+  private snapshotId(pumpId: string, reading: { id?: string; ts: number }) { return `${pumpId}:${reading.id ?? reading.ts}`; }
+  /** Identitas pembacaan terbaru, untuk memastikan yang dinilai masih yang terbaru. */
+  async latestSnapshot(pumpId: string) {
+    const [reading] = await this.sim.recent(pumpId, 1);
+    return reading ? { snapshot_id: this.snapshotId(pumpId, reading), ts: Number(reading.ts), features: reading.features } : null;
+  }
+
+  /** Bahaya berlaku per mesin, bukan per kasus, dan tetap aktif walau tiket atau notifikasinya gagal dibuat. */
+  async dangerCases(pumpId: string, scope: string | null = demoSessionId()): Promise<string[]> {
+    const rows = await this.db.q<{ id: string }>(`SELECT id FROM cases WHERE pump_id=$1 AND demo_session_id IS NOT DISTINCT FROM $2::text AND ${DANGER_SQL} ORDER BY created_at`, [pumpId, scope]);
+    return rows.map((row) => row.id);
+  }
+  private async dangerHolds(order: { title: string | null; status: string | null; pump_id: string | null; demo_session_id: string | null }) {
+    return !!order.pump_id && isHeldRepair(order, (await this.dangerCases(order.pump_id, order.demo_session_id)).length > 0);
+  }
+  async activeDanger(pumpId: string) { return (await this.dangerCases(pumpId)).length > 0; }
+
   /** Analisis ML untuk satu unit, di-cache per pembacaan terbaru. */
   async analyze(pump_id: string): Promise<Analysis | { error: string; stale?: boolean }> {
     if (!(await this.getPump(pump_id))) return { error: `unit tidak ditemukan: ${pump_id}` };
@@ -132,7 +152,7 @@ export class ToolsService {
     const feats = rows[0].features;
     try {
       const raw = await this.ml.predict(feats);
-      const a = this.ml.toAnalysis(raw, this.names);
+      const a: Analysis = { ...this.ml.toAnalysis(raw, this.names), reading: { snapshot_id: this.snapshotId(pump_id, rows[0]), ts: rows[0].ts, features: feats }, inferred_at: now() };
       this.cache.set(key, { version, a });
       return a;
     } catch (e: any) {
@@ -165,39 +185,65 @@ export class ToolsService {
     return { pump_id: a.pump_id, label: r.label, confidence: r.confidence, probs: r.probs, components: comps, out_of_range: r.out_of_range ?? [] };
   }
 
-  /** Penilaian untuk mode LLM, dengan pemeriksaan bukti dan kebijakan yang sama seperti mode biasa. */
-  async maintenancePlan(pumpId: string, { complaint = '', clarified = false, risk: knownRisk, caseId }: { complaint?: string; clarified?: boolean; risk?: string; caseId?: string } = {}) {
-    const validity = await this.check_sensor_validity({ pump_id: pumpId });
-    if (!validity.valid) return {
-      error: 'Sensor perlu diperiksa sebelum merencanakan perbaikan.',
-      suspect_sensors: validity.suspect_sensors as string[],
-      evidence: analyzeEvidence({ pumpId, sensorValid: false, suspectSensors: validity.suspect_sensors, technicianText: complaint }),
-    };
-    const analysis = await this.analyze(pumpId);
-    if ('error' in analysis) return { ...analysis, suspect_sensors: undefined, evidence: undefined };
+  /**
+   * Satu-satunya penilaian kondisi terbaru: dipakai diagnosis, klarifikasi, dan persetujuan, dengan atau tanpa Gemini.
+   * `risk` adalah risiko tertinggi yang pernah tercatat pada kasus, jadi risiko untuk keputusan tidak pernah turun.
+   */
+  async maintenancePlan(pumpId: string, { complaint = '', clarified = false, risk: knownRisk, caseId, kind = clarified ? 'clarification' : 'diagnosis', analysis: given }: {
+    complaint?: string; clarified?: boolean; risk?: string | null; caseId?: string; kind?: Assessment['kind']; analysis?: Analysis;
+  } = {}) {
+    const latest = given?.reading ? null : await this.latestSnapshot(pumpId);
+    const entry = (status: Assessment['status'], more: Partial<Assessment> = {}): Assessment => ({
+      id: randomUUID(), version: 0, kind, status, snapshot_id: latest?.snapshot_id ?? null, features: latest?.features ?? null, reading_ts: latest?.ts ?? null, inferred_at: null, assessed_at: now(),
+      model_version: null, suspect_sensors: [], ml_label: null, fault: null, confidence: null, weight: null, current_risk: null, highest_observed_risk: highestRisk(knownRisk),
+      multiple_faults: [], out_of_range: [], plan: null, scope: null, evidence: null, normal_basis: null, changes: [], note: null, ...more,
+    });
+    const validity = given ? { valid: true, suspect_sensors: [] } : await this.check_sensor_validity({ pump_id: pumpId });
+    if (!validity.valid) {
+      const suspect_sensors = validity.suspect_sensors as string[];
+      const evidence = analyzeEvidence({ pumpId, sensorValid: false, suspectSensors: suspect_sensors, technicianText: complaint });
+      return { error: 'Sensor perlu diperiksa sebelum merencanakan perbaikan.', suspect_sensors, evidence, assessment: entry('sensor_invalid', { suspect_sensors, evidence }) };
+    }
+    const analysis = given ?? await this.analyze(pumpId);
+    if ('error' in analysis) return { ...analysis, suspect_sensors: undefined, evidence: undefined, assessment: entry(analysis.stale ? 'stale' : 'unavailable', { note: analysis.error }) };
     const { probs } = weighHypotheses(analysis, complaint);
-    const fault = rank(probs)[0][0] as MaintenancePlan['fault'];
-    const risk = knownRisk === 'tinggi' ? 'tinggi' : assessRisk(fault, analysis.components, analysis.flags);
-    const component = fault === 'normal' ? null : await this.componentForDiagnosis(pumpId, fault);
-    const manual = fault === 'normal' ? { results: [] } : await this.search_manual({ query: FAULT_QUERY[fault], pump_id: pumpId, component_id: component?.id });
+    const [fault, weight] = rank(probs)[0] as [MaintenancePlan['fault'], number];
+    const currentRisk = assessRisk(fault, analysis.components, analysis.flags);
+    const risk = highestRisk(knownRisk, currentRisk)!;
+    const component = fault === 'normal' ? null : await this.componentForDiagnosis(pumpId, fault, caseId);
+    const manual = fault === 'normal' ? { results: [] } : await this.search_manual({ query: FAULT_QUERY[fault], pump_id: pumpId, component_id: component?.id, k: 5 });
+    const hits = supportingHits(manual.results, fault).slice(0, 3);
     const history = fault === 'normal' ? { cases: [] } : await this.search_history({ pump_id: pumpId, component_id: component?.id, fault, days: 90 });
     const verification = component && caseId ? await this.db.client.technicalVerification.findFirst({
       where: { case_id: caseId, component_id: component.id, status: 'confirmed_part', demo_session_id: demoSessionId() }, select: { id: true },
     }) : null;
-    const evidence = analyzeEvidence({
+    const evidence: EvidenceSummary = analyzeEvidence({
       pumpId, sensorValid: true, ml: { label: analysis.label, confidence: analysis.confidence, is_anomaly: analysis.is_anomaly, out_of_range: analysis.out_of_range, probs },
-      component, manualHits: manual.results ?? [], historyCases: history.cases, hasTechnicalVerification: !!verification, technicianText: complaint, clarified, risk,
+      component, manualHits: hits, historyCases: history.cases, hasTechnicalVerification: !!verification, technicianText: complaint, clarified, risk,
     });
-    const decision = { probs, risk, complaint, clarified, isAnomaly: analysis.is_anomaly, multi: multipleFaults(analysis.components), evidence };
+    const multi = multipleFaults(analysis.components);
+    const decision = { probs, risk, complaint, clarified, isAnomaly: analysis.is_anomaly, multi, evidence, danger: await this.activeDanger(pumpId) };
     const next = nextStep(decision);
     const confidence = analysis.probs[fault] ?? 0;
-    const plan: MaintenancePlan | null = fault === 'normal' || next === 'escalate' ? null : {
-      fault, confidence, risk,
-      citation: manual.results?.[0]?.citation ?? 'belum ada sitasi',
-      advice: manual.results?.find((hit) => hit.scope === 'specific')?.text.slice(0, 600)
-        ?? 'Periksa identitas komponen dan manual yang berlaku bersama teknisi sebelum perbaikan.',
-    };
-    return { analysis, plan, fault, confidence, decision, next, question: next === 'clarify' ? clarifyingQuestion(decision) : null };
+    const verified = verifiedManual(hits);
+    const citation = hits[0]?.citation ?? 'belum ada sitasi';
+    const citation_section = hits[0]?.heading;
+    const advice = verified ? manualAdvice(verified.text) : 'Periksa identitas komponen dan manual yang berlaku bersama teknisi sebelum perbaikan.';
+    const plan: MaintenancePlan | null = fault === 'normal' || next === 'escalate' ? null : { fault, confidence, risk, citation, citation_section, advice };
+    let scope: WorkScope | null = null;
+    if (fault !== 'normal') {
+      const stock = component && FAULT_PART[fault] ? await this.check_inventory({ part_name: FAULT_PART[fault], component_id: component.id, case_id: caseId }) : null;
+      const part = stock?.found && 'compatible' in stock && stock.compatible ? stock : null;
+      scope = { component_id: component?.id ?? null, part_id: part?.part_id ?? null, needs_purchase: !!part && !part.available, action: `${citation}\n${advice}` };
+    }
+    const simulated = fault === 'normal' && (CONFIG.SIM_ENABLED || !!demoSessionId() || !!(await this.db.client.pump.findUnique({ where: { id: pumpId }, select: { is_demo: true } }))?.is_demo);
+    const reading = analysis.reading ?? latest;
+    const assessment = entry('complete', {
+      snapshot_id: reading?.snapshot_id ?? null, features: reading?.features ?? null, reading_ts: reading?.ts ?? null, inferred_at: analysis.inferred_at ?? null, model_version: analysis.model_version ?? null,
+      ml_label: analysis.label, fault, confidence, weight, current_risk: currentRisk, highest_observed_risk: risk, multiple_faults: multi, out_of_range: analysis.out_of_range ?? [],
+      plan, scope, evidence, normal_basis: fault !== 'normal' ? null : simulated ? 'simulation' : 'sensor',
+    });
+    return { analysis, plan, fault, confidence, citation, citation_section, advice, decision, next, question: next === 'clarify' ? clarifyingQuestion(decision) : null, assessment };
   }
 
   // ---------------------------------------------------------- RAG
@@ -265,11 +311,19 @@ export class ToolsService {
     };
   }
 
+  /** Acuan manual untuk komponen simulasi, khusus tampilan. Bukan tool dan tidak pernah masuk bukti kasus. */
+  async simulationReference(pumpId: string, componentId: string | null, fault: string | null) {
+    const component = await this.db.client.assetComponent.findFirst({
+      where: { pump_id: pumpId, ...(componentId ? { id: componentId } : { ml_target: fault ?? '' }) },
+    });
+    return component && this.rag.simulationReference(FAULT_QUERY[component.component_key] ?? component.name, component);
+  }
+
   /** cases: riwayat unit/gangguan dari database. similar: pengalaman terverifikasi dari semua unit lewat indeks RAG. */
   async search_history(a: { pump_id?: string; component_id?: string; fault?: string; days?: number; query?: string }) {
     const demo = demoSessionId();
     const params: any[] = [now() - (a.days ?? 365) * 86400, demo];
-    let sql = 'SELECT * FROM case_history WHERE ts >= $1 AND verified = true AND demo_session_id IS NOT DISTINCT FROM $2::text';
+    let sql = `SELECT h.* FROM case_history h WHERE h.ts >= $1 AND ${trustedHistorySql('h')} AND h.demo_session_id IS NOT DISTINCT FROM $2::text`;
     if (a.pump_id) { params.push(a.pump_id); sql += ` AND pump_id=$${params.length}`; }
     if (a.fault) { params.push(a.fault); sql += ` AND fault=$${params.length}`; }
     if (a.component_id) { params.push(a.component_id); sql += ` AND component_id=$${params.length}`; }
@@ -350,6 +404,9 @@ export class ToolsService {
   private async caseApproved(caseId?: string | null): Promise<boolean> {
     return !!caseId && this.isApproved(await this.db.client.maintenanceCase.findUnique({ where: { id: caseId } }));
   }
+
+  /** Aturan yang sama dengan create_purchase_request: konflik bukti menahan permintaan pembelian walau perbaikannya disetujui. */
+  purchaseRequestHeld(state: any): boolean { return this.hasUnresolvedConflict(state, false); }
 
   private hasUnresolvedConflict(state: any, approved: boolean): boolean {
     if (!state?.evidence_summary?.has_significant_conflict) return false;
@@ -524,7 +581,7 @@ export class ToolsService {
       if (order.case_id && this.db.client?.maintenanceCase?.findUnique) {
         const kase = await this.db.client.maintenanceCase.findUnique({ where: { id: order.case_id } });
         const caseState = asObj(kase?.state, {});
-        if (this.hasUnresolvedConflict(caseState, false)) {
+        if (this.purchaseRequestHeld(caseState)) {
           return { error: 'Permintaan pembelian tertahan: konflik bukti signifikan pada kasus belum diselesaikan.', requires_approval: true };
         }
       }
@@ -556,15 +613,16 @@ export class ToolsService {
       return { error: 'Instance pada work order tidak sesuai dengan unit atau kasus.' };
     }
     if (!inspection) {
+      if (await this.activeDanger(a.pump_id)) return { error: 'Laporan bahaya pada mesin ini belum selesai diperiksa. Hanya inspeksi yang diizinkan.', requires_approval: true };
       const approved = a.approved === true && this.isApproved(approvedCase);
       const analysis = await this.analyze(a.pump_id);
-      // Rencana yang sudah disetujui manusia tetap berlaku walau data menjadi basi selama menunggu persetujuan.
-      if ('error' in analysis && !(approved && analysis.stale)) return { error: `Tindakan ditunda: ${analysis.error}` };
+      // Persetujuan tidak menggantikan data yang segar: data basi hanya mengizinkan inspeksi.
+      if ('error' in analysis) return { error: `Tindakan ditunda: ${analysis.error}` };
       if (!(await this.check_sensor_validity({ pump_id: a.pump_id })).valid) return { error: 'Sensor perlu diperiksa sebelum perbaikan.' };
-      if (component && component.ml_target !== (state.plan?.fault ?? ('error' in analysis ? undefined : analysis.label))) {
+      if (component && component.ml_target !== (state.plan?.fault ?? analysis.label)) {
         return { error: 'Diagnosis ML tidak mencakup instance ini. Gunakan pemeriksaan teknis.' };
       }
-      if (!approved && !('error' in analysis)) {
+      if (!approved) {
         const highRisk = [a.risk, approvedCase?.risk, state.risk, state.plan?.risk, assessRisk(analysis.label, analysis.components, analysis.flags)].includes('tinggi');
         if (highRisk) return { error: 'tindakan berisiko tinggi membutuhkan persetujuan manusia', requires_approval: true };
         if (this.hasUnresolvedConflict(state, approved)) {
@@ -576,7 +634,7 @@ export class ToolsService {
         return needsApproval();
       }
       // Supervisor belum melihat peringatan ini saat menyetujui.
-      if (!('error' in analysis) && analysis.out_of_range?.length && !state.evidence_summary?.out_of_range?.length) return { error: 'Pembacaan terbaru jauh di luar rentang data latih. Analisis ulang sebelum menyetujui perbaikan.', requires_approval: true };
+      if (analysis.out_of_range?.length && !state.evidence_summary?.out_of_range?.length) return { error: 'Pembacaan terbaru jauh di luar rentang data latih. Analisis ulang sebelum menyetujui perbaikan.', requires_approval: true };
     }
     let resolvedPart = '';
     const rawPart = String(a.part ?? '').trim();
@@ -608,7 +666,10 @@ export class ToolsService {
         });
         if (!linked.count) return { error: 'Kasus merujuk ke instance komponen lain.' };
       }
-      const duplicate = await this.db.client.workOrder.findFirst({ where: { pump_id: a.pump_id, demo_session_id: demoSessionId(), component_id: componentId, OR: [{ title: a.title }, ...(a.case_id ? [{ case_id: a.case_id }] : [])], status: { notIn: ['selesai', 'dibatalkan'] } } });
+      // Tiket inspeksi dan perbaikan tidak saling menggantikan, dan pemeriksaan sensor bukan inspeksi mesin.
+      const open = await this.db.client.workOrder.findMany({ where: { pump_id: a.pump_id, demo_session_id: demoSessionId(), component_id: componentId, OR: [{ title: a.title }, ...(a.case_id ? [{ case_id: a.case_id }] : [])], status: { notIn: ['selesai', 'dibatalkan'] } }, orderBy: { created_at: 'asc' } });
+      const kind = (title: string | null) => !isInspectionTitle(title) ? 'perbaikan' : isDangerInspection(title) ? 'inspeksi' : 'sensor';
+      const duplicate = open.find((order) => order.title === a.title) ?? open.find((order) => kind(order.title) === kind(a.title));
       if (duplicate) return { id: duplicate.id, duplicate: true };
       const id = await this.db.nextId('WO', 'work_orders');
       await this.db.client.workOrder.create({ data: { id, pump_id: a.pump_id, demo_session_id: demoSessionId(), component_id: componentId, case_id: a.case_id || null, title: a.title, description: a.description, priority: a.priority, status: 'terbuka', part: resolvedPart, created_at: now() } });
@@ -619,6 +680,7 @@ export class ToolsService {
   async assignmentOptions(id: string) {
     const order = await this.db.client.workOrder.findUnique({ where: { id }, include: { case: true } });
     if (!order) return { error: 'Work order tidak ditemukan.', code: 404 };
+    if (await this.dangerHolds(order)) return { error: 'Laporan bahaya pada mesin ini belum selesai diperiksa. Hanya inspeksi yang diizinkan.', code: 409 };
     const needs = assignmentRequirements(order, order.case);
     const technicians = await this.db.client.technician.findMany({ orderBy: { name: 'asc' }, include: { user: { select: { role: true, active: true } } } });
     const active = await this.db.client.workOrder.findMany({ where: { technician_id: { not: null }, demo_session_id: null, id: { not: id }, status: { notIn: ['selesai', 'dibatalkan'] } }, select: { technician_id: true } });
@@ -650,9 +712,12 @@ export class ToolsService {
     // Pada sesi demo, teknisi hanya dicatat di work order demo; kesediaan dan beban kerja aslinya tidak berubah.
     const demo = demoSessionId();
     return this.db.transaction(async () => {
+      // Kunci mesin lebih dulu, sama seperti laporan bahaya, supaya keduanya tidak saling mendahului.
+      await this.db.q('SELECT p.id FROM pumps p JOIN work_orders w ON w.pump_id=p.id WHERE w.id=$1 FOR UPDATE OF p', [a.work_order_id]);
       await this.db.q('SELECT id FROM work_orders WHERE id=$1 FOR UPDATE', [a.work_order_id]);
       const wo = await this.db.client.workOrder.findUnique({ where: { id: a.work_order_id }, include: { technician: true } });
       if (!wo || ['selesai', 'dibatalkan'].includes(wo.status ?? '')) return { error: 'work order tidak tersedia', scheduled: false };
+      if (await this.dangerHolds(wo)) return { error: 'Laporan bahaya pada mesin ini belum selesai diperiksa. Hanya inspeksi yang diizinkan.', code: 409, scheduled: false };
       if (manual && wo.technician_id !== manual.expectedTechnicianId) return { error: 'Penugasan sudah berubah. Perbarui pilihan sebelum menyimpan.', code: 409, scheduled: false };
       if (wo.technician && (!manual?.technicianId || manual.technicianId === wo.technician_id)) return { scheduled: true, technician: wo.technician.name, technician_id: wo.technician.id, scheduled_at: wo.scheduled_at, duplicate: true };
       if (!manual && !await this.caseApproved(wo.case_id)) return { ...needsApproval(), scheduled: false };

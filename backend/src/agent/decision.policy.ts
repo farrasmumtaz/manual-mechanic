@@ -12,6 +12,8 @@ export interface DecisionInput {
   /** Bobot hipotesis setelah keluhan ditimbang, bukan keyakinan asli model. */
   probs: Record<string, number>;
   risk: string; complaint: string; clarified: boolean; isAnomaly: boolean; multi?: string[]; evidence: EvidenceSummary;
+  /** Laporan bahaya pada mesin ini belum diselesaikan lewat inspeksi. */
+  danger?: boolean;
 }
 export const rank = (probs: Record<string, number>) => Object.entries(probs).sort((a, b) => b[1] - a[1]);
 export const multipleFaults = (components: Record<string, { p_degraded?: number }>): string[] => {
@@ -21,16 +23,18 @@ export const multipleFaults = (components: Record<string, { p_degraded?: number 
 /** Bagian yang dikeluhkan panas tetapi tidak dipantau model, misalnya motor listrik. */
 export const areaOutsideModel = (complaint: string) => { const area = reportsHeat(complaint) ? namedArea(complaint) : null; return area && !area.model ? area.name : null; };
 
-export function nextStep({ probs, risk, complaint, clarified, isAnomaly, multi = [], evidence }: DecisionInput): NextStep {
+export function nextStep({ probs, risk, complaint, clarified, isAnomaly, multi = [], evidence, danger }: DecisionInput): NextStep {
   const [[label, weight], ...others] = rank(probs);
   const missing = (code: string) => evidence.gaps.some((gap) => gap.code === code);
-  if (urgentSign(complaint) || multi.length >= 2) return 'escalate';
+  if (danger || urgentSign(complaint) || multi.length >= 2) return 'escalate';
   if (areaOutsideModel(complaint) && (label === 'normal' || risk !== 'tinggi')) return 'escalate';
   if (label === 'normal') {
     if (missing('OUT_OF_TRAINING_RANGE')) return 'escalate';
     if (reportsSymptom(complaint)) return clarified ? 'escalate' : 'clarify';
+    // Satu pembacaan normal tidak menutup kasus yang sebelumnya mencurigakan.
+    if (clarified) return risk === 'tinggi' ? 'escalate' : 'monitor';
     if (!isAnomaly && (!complaint || weight >= CONFIG.CONF_ACT)) return 'normal';
-    return (others[0]?.[1] ?? 0) >= 0.15 && !clarified ? 'clarify' : 'monitor';
+    return (others[0]?.[1] ?? 0) >= 0.15 ? 'clarify' : 'monitor';
   }
   if (weight < CONFIG.CONF_CONFIRM) return 'escalate';
   if (risk === 'tinggi') return 'approval';
@@ -62,8 +66,9 @@ export const sensorOrder = (pumpId: string, bad: string) => ({
 export function sensorNotice(orderId: string, pumpId: string, bad: string) { return `Tiket ${orderId} untuk memeriksa sensor ${bad} pada ${pumpId} menunggu penugasan teknisi.`; }
 /** Dipakai bila work order eskalasi tidak tersimpan, supaya kasus tidak terlihat sudah ditangani. */
 export const ESCALATION_FAILED = 'Eskalasi gagal disimpan. Hubungi supervisor atau teknisi senior secara langsung.';
-export function escalationReason({ probs, complaint, multi = [] }: Pick<DecisionInput, 'probs' | 'complaint' | 'multi'>, pumpId: string): string {
+export function escalationReason({ probs, complaint, multi = [], danger }: Pick<DecisionInput, 'probs' | 'complaint' | 'multi' | 'danger'>, pumpId: string): string {
   if (urgentSign(complaint)) return DANGER;
+  if (danger) return `Laporan bahaya pada ${pumpId} belum selesai diperiksa. Perbaikan ditahan sampai inspeksinya ditutup supervisor.`;
   if (multi.length >= 2) return `Beberapa komponen menurun bersamaan (${multi.map((k) => FAULT_LABEL[k]).join(' dan ')}). Kasus majemuk dieskalasi ke teknisi senior untuk inspeksi langsung.`;
   const [label, weight] = rank(probs)[0];
   if (label !== 'normal' && weight < CONFIG.CONF_CONFIRM) return `Keyakinan ${pct(weight)} di bawah ambang eskalasi. Kasus dieskalasi ke teknisi senior dengan ringkasan data.`;

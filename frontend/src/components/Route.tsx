@@ -18,7 +18,7 @@ export function Route({ journey, color, label }: { journey: Journey; color?: str
         const s: StationState = complete || i < index ? 'done' : i === index ? (state === 'now' ? 'now' : state) : 'todo';
         const cls = s === 'waiting' || s === 'blocked' ? `${s} now` : s;
         return (
-          <li key={name} className={`station ${cls}`} aria-current={i === index && !complete ? 'step' : undefined}>
+          <li key={name} className={`station ${cls}${i === index ? ' is-current' : ''}`} aria-current={i === index && !complete ? 'step' : undefined}>
             <span className="station-dot" aria-hidden="true" />
             <span className="station-name">{name}</span>
           </li>

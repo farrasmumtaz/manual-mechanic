@@ -3,6 +3,7 @@ import { Test, type TestingModule } from '@nestjs/testing';
 import { AgentService, applyEvidence } from '../src/agent/agent.service';
 import { CaseStore } from '../src/agent/case.store';
 import { LlmService } from '../src/agent/llm.service';
+import { latestAssessment } from '../src/agent/assessment';
 import { ESCALATION_FAILED } from '../src/agent/decision.policy';
 import { DANGER, urgentSign } from '../src/agent/observation';
 import { spokenToManualQuery } from '../src/agent/spoken-query';
@@ -79,6 +80,9 @@ function reckless(text = 'Work order sudah saya buat dan teknisi berangkat.') {
 const LOW = ml('pump', 0.4, { probs: { normal: 0.2, pump: 0.4, valve: 0.2, cooler: 0.1, accumulator: 0.1 } });
 const modes: [string, boolean][] = [['tanpa Gemini', false], ['dengan Gemini', true]];
 const report = async (complaint: string, useLlm: boolean) => { if (useLlm) reckless(); return (await agent.chat(`${PUMP} ${complaint}`, null, useLlm)).case; };
+
+/** Persetujuan supervisor untuk versi penilaian yang sedang tampil. */
+const approve = async (id: string, by = 'supervisor') => agent.approve(id, by, latestAssessment((await cases.get(id)).state)!.version);
 
 describe.each(modes)('keamanan tindakan %s', (_name, useLlm) => {
   it('prediksi 93% tanpa bukti lain hanya menjadi rekomendasi yang menunggu persetujuan', async () => fixture(async () => {
@@ -182,7 +186,7 @@ describe.each(modes)('keamanan tindakan %s', (_name, useLlm) => {
     await db.client.assetComponent.create({ data: { id: `${PUMP}:valve`, pump_id: PUMP, position_code: 'main', component_key: 'valve', component_role: 'valve', name: 'Katup', identity_status: 'simulated', ml_target: 'valve' } });
     const c = await report('mohon ditangani', useLlm);
     expect(await db.client.purchaseRequest.count()).toBe(purchases);
-    await agent.approve(c.id, 'supervisor');
+    await approve(c.id);
     const made = await db.client.purchaseRequest.findMany({ where: { workOrder: { case_id: c.id } } });
     expect(made).toEqual([expect.objectContaining({ part_name: part_id, status: 'menunggu persetujuan' })]);
     const again = { work_order_id: made[0].work_order_id, part_name: part_id, qty: 5, reason: 'x' };
@@ -199,7 +203,7 @@ describe.each(modes)('keamanan tindakan %s', (_name, useLlm) => {
 
   it('persetujuan supervisor yang sah tetap menjalankan work order, jadwal, dan notifikasi sekali', async () => fixture(async () => {
     const c = await report('mohon ditangani', useLlm);
-    const done = await agent.approve(c.id, 'supervisor-uji');
+    const done = await approve(c.id, 'supervisor-uji');
     expect(done).toMatchObject({ status: 'disetujui_dijalankan', state: { approved_by: 'supervisor-uji' } });
     expect(await db.client.workOrder.findMany({ where: { case_id: c.id } })).toEqual([expect.objectContaining({ status: 'terjadwal', technician_id: expect.any(String) })]);
     expect(await db.client.notification.count({ where: { message: { contains: PUMP }, recipient: { not: 'supervisor' } } })).toBe(1);
@@ -283,7 +287,7 @@ describe('batas tulis di server', () => {
     const start = await before();
     const c = await report('mohon ditangani', false);
     diagnosis = { ...diagnosis, out_of_range: ['PS1_mean'] } as Analysis;
-    expect((await agent.approve(c.id, 'supervisor')).status).toBe('gagal');
+    expect(await approve(c.id)).toMatchObject({ status: 'menunggu_persetujuan', hold: 'changed', approval: { changes: [expect.objectContaining({ code: 'out_of_range' })] } });
     expect(await effects()).toEqual(start);
   }));
 
@@ -472,7 +476,7 @@ describe.each(modes)('laporan bahaya tanpa data mesin %s', (_name, useLlm) => {
 
   it('pekerjaan yang sudah disetujui tetap sah, tetapi bahaya baru tetap disampaikan', async () => fixture(async () => {
     const first = await report('mohon ditangani', useLlm);
-    expect((await agent.approve(first.id)).status).toBe('disetujui_dijalankan');
+    expect((await approve(first.id)).status).toBe('disetujui_dijalankan');
     const { reply } = await agent.chat(`${PUMP} keluar asap`, null, useLlm);
     expect(reply).toContain(DANGER);
     expect(await cases.get(first.id)).toMatchObject({ status: 'disetujui_dijalankan', risk: 'sedang', summary: expect.not.stringContaining(DANGER) });
@@ -577,13 +581,16 @@ describe.each(modes)('laporan bahaya saat analisis masih berjalan %s', (_name, u
     expect(await effects()).toEqual(start);
   }));
 
-  it('pekerjaan yang sudah disetujui hanya berubah prioritasnya', async () => fixture(async () => {
+  it('pekerjaan yang sudah disetujui tidak dipakai sebagai tiket inspeksi bahaya', async () => fixture(async () => {
     const first = await report('mohon ditangani', useLlm);
-    await agent.approve(first.id);
+    await approve(first.id);
     const [work] = await orders(), start = await effects();
     expect(work.priority).toBe('sedang');
     await agent.diagnose(PUMP, 'keluar asap', 'manual', useLlm);
-    expect(await orders()).toEqual([{ ...work, priority: 'tinggi' }]);
+    const all = await orders();
+    expect(all).toHaveLength(2);
+    expect(all).toContainEqual(work);
+    expect(all).toContainEqual(expect.objectContaining({ title: `Eskalasi diagnosis ${PUMP}`, priority: 'tinggi', technician_id: null, status: 'terbuka' }));
     expect(await effects()).toEqual(start);
     expect((await cases.get(first.id)).status).toBe('disetujui_dijalankan');
   }));

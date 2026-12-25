@@ -8,7 +8,8 @@ import { translate } from '../i18n/translate';
 const MATCH: Record<KnowledgeDocumentSummary['applicability_status'], string> = {
   general_reference: 'Panduan umum, tidak khusus satu mesin.',
   unverified_runtime_empty: 'Belum dipastikan cocok dengan mesin di pabrik ini.',
-  verified_assets_mapped: 'Sudah dicocokkan dengan mesin di pabrik ini.',
+  mapping_unverified: 'Ada catatan kecocokan, tetapi identitas mesinnya belum terverifikasi.',
+  verified_assets_mapped: 'Cocok dengan komponen yang identitasnya sudah terverifikasi.',
 };
 const EXAMPLES = ['Cara memasang LOTO', 'Tekanan nitrogen akumulator', 'Membersihkan pendingin oli', 'Uji kebocoran pompa'];
 const NO_FILTER = { document_number: '', manufacturer: '', model: '', series: '' };
@@ -109,6 +110,7 @@ export default function KnowledgeBase({ demo = false }: { demo?: boolean }) {
         <ol className="card knowledge-hits">{result.hits.map((hit, i) => <li key={`${hit.source}-${hit.locator}-${i}`}>
           <h3>{answer?.mode === 'llm_grounded' && <span className="mono">E{i + 1} </span>}{hit.heading}</h3>
           <p className="sub">{hit.citation}{hit.document?.url && <>. <a href={hit.document.url} target="_blank" rel="noreferrer">Buka sumbernya (tab baru)</a></>}</p>
+          <p className="sub">{hit.scope === 'specific' ? 'Manual pabrikan. Kecocokan dengan mesin Anda belum dipastikan di sini.' : MATCH.general_reference}</p>
           <Passage hit={hit} />
         </li>)}</ol>
       </> : !answer && <p>{filtered ? 'Coba cari di semua dokumen, atau pakai kata lain.' : 'Coba kata yang lebih umum, misalnya nama bagian mesinnya.'}</p>}

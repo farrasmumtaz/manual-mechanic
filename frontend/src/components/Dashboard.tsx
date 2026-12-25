@@ -46,6 +46,7 @@ function Health({ data, parts }: { data: ReadingsResp; parts: AssetComponentSumm
 /** What is wrong with this machine, in one title and one sentence. */
 function verdict(pump: Pump, labels: Record<string, string>, flagged: boolean): [title: string, text: string] {
   const { state, label, stale, stale_reason, error, flags } = pump.status;
+  if (pump.danger_case) return ['Ada laporan bahaya yang belum selesai', 'Mesin ini belum dinyatakan aman, apa pun pembacaan sensornya. Hanya inspeksi yang diizinkan sampai laporannya ditutup supervisor atau owner.'];
   if (stale || state === 'tidak ada data') return ['Kondisi mesin belum diketahui', stale_reason ? `Data sensornya tidak bisa dipakai: ${stale_reason}.` : 'Belum ada data sensor yang masuk.'];
   if (state === 'sensor') return ['Sensor perlu diperiksa', 'Data sensor tidak bisa dipercaya, jadi kondisi mesin belum bisa dinilai.'];
   if (state === 'ml_error') return ['Kondisi mesin belum bisa dinilai', error ? `Pemeriksaan otomatis gagal: ${error}` : 'Pemeriksaan otomatis sedang tidak tersedia.'];
@@ -99,14 +100,14 @@ export default function Dashboard({ ov, canManage, selected, onSelect, onOpenCas
   return (
     <div className="page machine-page">
       {back}
-      <div className="page-head"><div><h1 ref={heading} tabIndex={-1}><span className="plate">{pump.id}</span> {pump.name}</h1><p>{pump.location}, model {pump.model}</p></div><StateBadge state={pump.status.state} stale={pump.status.stale} /></div>
+      <div className="page-head"><div><h1 ref={heading} tabIndex={-1}><span className="plate">{pump.id}</span> {pump.name}</h1><p>{pump.location}, model {pump.model}</p></div><StateBadge state={pump.status.state} stale={pump.status.stale} danger={!!pump.danger_case} /></div>
 
-      <section className={`card card-b machine-answer${abnormal || pump.open_case ? ' is-active' : ''}`} aria-labelledby="machine-answer">
+      <section className={`card card-b machine-answer${abnormal || pump.open_case || pump.danger_case ? ' is-active' : ''}`} aria-labelledby="machine-answer">
         <h2 id="machine-answer">{title}</h2>
         <p>{text}</p>
         {abnormal && <p className="sub">{guessText(pump.status.confidence)}.</p>}
         {abnormal && !!pump.status.flags?.length && <p className="sub">Yang tidak wajar: {translateList(pump.status.flags, '; ')}.</p>}
-        {pump.open_case ? <>
+        {pump.danger_case ? <button className="btn primary big" onClick={() => onOpenCase(pump.danger_case!)}>Buka masalah {pump.danger_case}</button> : pump.open_case ? <>
           <button className="btn primary big" onClick={() => onOpenCase(pump.open_case!)}>Buka masalah {pump.open_case}</button>
           <p className="sub">Masalah ini dicatat sebelumnya, jadi dugaannya bisa berbeda dari kondisi sensor sekarang.</p>
         </> : <>

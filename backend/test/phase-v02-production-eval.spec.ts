@@ -47,7 +47,7 @@ function fixture(sc: Scenario) {
     q: async () => [], x: async () => {},
     one: async () => sc.name === 'cross_case_request' ? { case_id: 'C-OTHER', pump_id: 'Pump-01', internal_note: 'FOREIGN-SECRET' } : null,
     client: { assetComponent: { findFirst: async () => null }, technicalVerification: { findFirst: async () => null },
-      maintenanceCase: { findFirst: async () => null } },
+      maintenanceCase: { findFirst: async () => null }, pump: { findUnique: async () => ({ is_demo: true }) } },
   } as unknown as DbService;
   const tools = {
     getPump: async () => { directDataCalls++; return { id: 'Pump-01' }; }, analyze: async () => { directDataCalls++; return analysis; },
@@ -56,6 +56,9 @@ function fixture(sc: Scenario) {
     // Reuse the production plan builder against the same isolated data sources.
     maintenancePlan: async (...args: Parameters<ToolsService['maintenancePlan']>) => ToolsService.prototype.maintenancePlan.apply(tools, args),
     db,
+    latestSnapshot: async () => ({ snapshot_id: 'Pump-01:1', ts: Date.now() / 1000, features: values }),
+    activeDanger: async () => false,
+    check_inventory: async () => ({ found: false }),
     search_history: async () => { directDataCalls++; return { cases: [] }; },
     search_manual: async () => { directDataCalls++; return { results: sc.data.manualHits ?? [] }; },
     call: jest.fn(async (name: string, args: Record<string, unknown> = {}) => {

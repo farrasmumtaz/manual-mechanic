@@ -50,7 +50,7 @@ describe('Regression tests for audited backend bugs', () => {
     const db = {
       client: {
         maintenanceCase: { findUnique: jest.fn().mockResolvedValue(stored) },
-        workOrder: { findFirst: jest.fn().mockResolvedValue(null), create: jest.fn().mockResolvedValue({}) },
+        workOrder: { findMany: jest.fn().mockResolvedValue([]), create: jest.fn().mockResolvedValue({}) },
       },
       transaction: async (work: () => Promise<unknown>) => work(),
       one: jest.fn().mockResolvedValue({ id: 'Pump-01' }),
@@ -111,7 +111,7 @@ describe('Regression tests for audited backend bugs', () => {
       q: jest.fn().mockResolvedValue([{ id: 'C-1' }]),
     };
     const cases = { get: jest.fn().mockResolvedValue({ id: 'C-1', mode: 'llm', status: 'menunggu_klarifikasi', state: {} }) };
-    const agent = new AgentService(db as never, {} as never, cases as never, {} as never, {} as never, {} as never);
+    const agent = new AgentService(db as never, {} as never, cases as never, { enabled: true } as never, {} as never, {} as never);
     expect(await agent.continueCase('C-1', 'ya bocor')).toEqual({ error: expect.stringContaining('mode LLM') });
     expect(db.transaction).toHaveBeenCalledTimes(1);
     expect(db.q).toHaveBeenCalledWith('SELECT id FROM cases WHERE id=$1 FOR UPDATE', ['C-1']);

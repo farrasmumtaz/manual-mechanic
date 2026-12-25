@@ -4,7 +4,7 @@ import { api } from '../api';
 import { queryClient } from '../queryClient';
 import type { WorkOrder } from '../types';
 import { FAULT, GENERIC_STEPS } from '../plain';
-import { jobFault, jobTitle, type JobStage, type TaskTarget, type useTasks } from '../tasks';
+import { isInspection, jobFault, jobTitle, type JobStage, type TaskTarget, type useTasks } from '../tasks';
 import { errorMessage } from '../usePolling';
 import PartInstalled from './PartInstalled';
 import { useUnsavedChanges } from '../useUnsavedChanges';
@@ -59,7 +59,8 @@ function Job({ order, stage, onNeed, onBack, onAsk, onSent }: { order: WorkOrder
 
   return <div className="page tech-page">
     <div className="job-head"><button type="button" className="btn" onClick={onBack}>← Tugas saya</button><h1 ref={title} tabIndex={-1}>{jobTitle(order)}</h1></div>
-    <div className="job-meta"><span><span className="plate">{order.pump_id}</span> <span className="plate">{order.id}</span></span><b>{step ? `Langkah ${done + 1} dari ${steps.length}` : 'Laporan hasil'}</b></div>
+    <div className="job-meta"><span><span className="plate">{order.pump_id}</span> <span className="plate">{order.id}</span></span><b>{order.danger_hold ? 'Ditahan' : step ? `Langkah ${done + 1} dari ${steps.length}` : 'Laporan hasil'}</b></div>
+    {order.danger_hold ? <p className="notice bad" role="alert"><b>Hentikan perbaikan ini dulu.</b> Laporan bahaya di mesin ini belum selesai diperiksa. Lanjutkan setelah laporannya ditutup supervisor atau owner.</p> : <>
     {stage && <StageNotice order={order} stage={stage} onNeed={onNeed} />}
     {step ? <>
       <ol className="card job-steps">{steps.map((s, i) => <li key={s.title} className={i < done ? 'is-done' : i === done ? 'is-now' : ''} aria-current={i === done ? 'step' : undefined}>
@@ -72,7 +73,7 @@ function Job({ order, stage, onNeed, onBack, onAsk, onSent }: { order: WorkOrder
         <button type="button" className="link-button" onClick={() => setSheet('help')}>Saya butuh bantuan</button></div>
       <p className="sub">Langkah ini ringkasan. Ikuti juga manual pabrikan dan aturan keselamatan di tempat kerja Anda.</p>
       {order.description && <details className="card card-b"><summary>Catatan dari sistem</summary><p>{order.description}</p></details>}
-    </> : <Report order={order} fault={fault} onBack={() => move(steps.length - 1)} onSent={result => { saved.set(order.id, 0); onSent(result); }} />}
+    </> : <Report order={order} fault={fault} onBack={() => move(steps.length - 1)} onSent={result => { saved.set(order.id, 0); onSent(result); }} />}</>}
     {sheet === 'loto' && <Sheet title="Apa itu LOTO?" onClose={() => setSheet(null)}><p>LOTO singkatan dari Lockout-Tagout. Artinya mengunci sumber energi mesin dan memasang tanda peringatan, supaya mesin tidak bisa dinyalakan selama Anda bekerja.</p><p className="sub">Hanya orang yang memasang kunci yang boleh melepasnya. Bila ragu, tanya supervisor sebelum lanjut.</p></Sheet>}
     {sheet === 'help' && <Sheet title="Butuh bantuan?" closeLabel="Kembali ke langkah kerja" onClose={() => setSheet(null)}><p>Kalau ada risiko keselamatan, berhenti dulu dan hubungi supervisor Anda langsung.</p><p>Untuk pertanyaan teknis, Asisten bisa mencarikan jawabannya di manual mesin.</p><button type="button" className="btn big" onClick={onAsk}>Tanya asisten</button></Sheet>}
   </div>;
@@ -98,7 +99,6 @@ function Report({ order, fault, onBack, onSent }: { order: WorkOrder; fault: str
   const [picked, setPicked] = useState(''), [needName, setNeedName] = useState('');
   const componentId = known ?? (picked || null);
   const [found, setFound] = useState(''), [did, setDid] = useState(''), [check, setCheck] = useState('');
-  const [share, setShare] = useState(false);
   const [partId, setPartId] = useState(''), [qty, setQty] = useState(1), [usedPart, setUsedPart] = useState('');
   const listedPart = order.part?.trim() ?? '';
   const [installed, setInstalled] = useState<boolean | null>(null);
@@ -124,9 +124,10 @@ function Report({ order, fault, onBack, onSent }: { order: WorkOrder; fault: str
     const name = fault ? FAULT[fault].part : 'bagian ini';
     try {
       if (outcome === 'fixed') {
-        const extra = listedPart || usedPart.trim() || check.trim() || share ? { ...(listedPart ? { part_installed: installed! } : {}), part_used: usedPart.trim() || undefined, post_check_result: check.trim() || undefined, verified_for_rag: share } : undefined;
-        await api.complete(order.id, found.trim(), did.trim(), extra);
-        onSent({ title: 'Laporan terkirim', text: `${order.id} sudah ditutup. Hasilnya masuk ke riwayat ${order.pump_id}.` });
+        const extra = listedPart || usedPart.trim() || check.trim() ? { ...(listedPart ? { part_installed: installed! } : {}), part_used: usedPart.trim() || undefined, post_check_result: check.trim() || undefined } : undefined;
+        const done = await api.complete(order.id, found.trim(), did.trim(), extra);
+        if (done?.pending_review) onSent({ title: 'Laporan terkirim', text: done.message! });
+        else onSent({ title: 'Laporan terkirim', text: `${order.id} sudah ditutup. Hasilnya masuk ke riwayat ${order.pump_id}.` });
       } else if (noPart) {
         await api.createVerification({ ...(order.case_id ? { case_id: order.case_id } : {}), pump_id: order.pump_id, component_id: componentId!, status: 'needs_investigation', findings: found.trim(), uncertainty_reason: `Perlu ganti suku cadang: ${needName.trim()}, ${qty} buah. Belum ada suku cadang yang disetujui untuk bagian ini.` });
         onSent({ title: 'Laporan terkirim', text: `${order.id} tetap terbuka. Supervisor perlu memilihkan suku cadang yang cocok dulu. Beri tahu supervisor Anda bahwa laporan sudah masuk.` });
@@ -163,10 +164,10 @@ function Report({ order, fault, onBack, onSent }: { order: WorkOrder; fault: str
     {outcome === 'fixed' && <>
       <label className="field">Apa yang Anda lakukan?<textarea className="textarea" rows={3} maxLength={2000} value={did} disabled={busy} placeholder="Contoh: saringan dibersihkan, aliran air kembali normal" onChange={e => setDid(e.target.value)} /></label>
       {listedPart && <PartInstalled partId={listedPart} value={installed} onChange={setInstalled} disabled={busy} />}
-      <details><summary>Keterangan tambahan (boleh dilewati)</summary><div className="form-stack">
+      <details open={isInspection(order.title)}><summary>{isInspection(order.title) ? 'Hasil inspeksi' : 'Keterangan tambahan (boleh dilewati)'}</summary><div className="form-stack">
         <label className="field">Suku cadang yang dipakai<input className="input" maxLength={200} value={usedPart} disabled={busy} onChange={e => setUsedPart(e.target.value)} /></label>
-        <label className="field">Hasil cek setelah perbaikan<input className="input" maxLength={1000} value={check} disabled={busy} placeholder="Contoh: suhu oli kembali 45 °C" onChange={e => setCheck(e.target.value)} /></label>
-        <label className="check"><input type="checkbox" checked={share} disabled={busy} onChange={e => setShare(e.target.checked)} /><span>Jadikan catatan ini acuan Asisten untuk masalah serupa</span></label></div></details>
+        <label className="field">{isInspection(order.title) ? 'Hasil pemeriksaan akhir (wajib untuk laporan bahaya)' : 'Hasil cek setelah perbaikan'}<input className="input" maxLength={1000} value={check} disabled={busy} placeholder="Contoh: suhu oli kembali 45 °C" onChange={e => setCheck(e.target.value)} /></label>
+        <p className="sub">Catatan ini belum menjadi acuan Asisten sampai disahkan supervisor atau owner.</p></div></details>
 </>}
     {error && <p className="form-error" role="alert">{error}</p>}
     {missing && <p className="sub" id="report-missing">{missing}</p>}

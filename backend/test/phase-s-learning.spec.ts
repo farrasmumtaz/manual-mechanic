@@ -242,11 +242,12 @@ describe('Phase S — Supervised Self-Learning & Phase R Closure', () => {
       ),
     } as any;
     const db = {
+      q: async () => [{ id: 'H-01' }],
       client: {
         pump: { findUnique: jest.fn(async () => ({ id: 'Pump-01', is_demo: false })) },
         caseHistory: {
           findMany: jest.fn(async () => [
-            { id: 'H-01', pump_id: 'Pump-01', fault: 'cooler', root_cause: 'fouling', action: 'clean', verified: true, verified_by: 'tech-1', demo_session_id: null },
+            { id: 'H-01', pump_id: 'Pump-01', fault: 'cooler', root_cause: 'fouling', action: 'clean', verified: true, verified_by: 'spv-1', demo_session_id: null },
           ]),
         },
       },

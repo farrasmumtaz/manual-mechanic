@@ -4,11 +4,12 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import { useQuery } from '@tanstack/react-query';
 import { api } from '../api';
 import { queryClient } from '../queryClient';
-import type { Case, CaseReport, Overview, Role, WorkOrder } from '../types';
+import type { AssessmentChange, Case, CaseApproval, CaseAssessment, CaseReport, Overview, Role, WorkOrder } from '../types';
 import { COMPONENT_LINE, Route, caseJourney } from './Route';
 import { CASE, CaseBadge, Empty, RiskBadge, StateBadge, WO_LABEL, fmtTime, pct } from './ui';
 import Pagination from './Pagination';
 import SearchField from './SearchField';
+import SimulationReference from './SimulationReference';
 import TechnicianPicker from './TechnicianPicker';
 import WorkOrderAssignment from './WorkOrderAssignment';
 import EmailPreview from './EmailPreview';
@@ -32,6 +33,47 @@ function caseAge(ts: number | null | undefined) {
 }
 
 type CaseProps = { role: Role; labels: Record<string, string>; flash: (m: string) => void; onChanged: () => void; overview?: Overview | null; updated?: number | null; onOpenUnit?: (id: string) => void; authenticated?: boolean; demo?: boolean; onHome?: () => void; onOpenProcurement?: (pumpId: string, componentId: string, caseId?: string) => void };
+
+/** Why nothing can be approved right now. */
+const HOLD: Record<NonNullable<CaseApproval['hold']>, string> = {
+  danger: 'Ada laporan bahaya yang belum selesai diperiksa di mesin ini. Hanya inspeksi yang diizinkan.',
+  sensor_invalid: 'Sensor mesin ini perlu diperiksa dulu. Hanya inspeksi yang diizinkan.',
+  stale: 'Data sensor terlalu lama untuk memastikan kondisi mesin. Hanya inspeksi yang diizinkan.',
+  unavailable: 'Kondisi terbaru belum bisa dipastikan. Coba lagi.',
+  recovered: 'Pembacaan terbaru normal, tetapi itu bukan bukti mesin sudah diperbaiki. Masalah ini tetap terbuka.',
+  changed: 'Kondisi mesin berubah sejak rencana dibuat.',
+  unversioned: 'Kondisi mesin perlu diperiksa dulu sebelum rencana ini bisa disetujui.',
+  no_plan: 'Belum ada rencana untuk disetujui.',
+};
+const faultName = (fault: string | null) => fault === 'normal' ? 'Normal' : (fault && FAULT[fault]?.problem) || 'Belum diketahui';
+function changeText({ code, from, to }: AssessmentChange): string {
+  switch (code) {
+    case 'fault': return `Dugaan berganti dari "${faultName(from)}" menjadi "${faultName(to)}".`;
+    case 'risk': return `Risiko naik dari ${from ?? 'belum diketahui'} menjadi ${to}.`;
+    case 'recovered': return 'Pembacaan terbaru normal.';
+    case 'multiple_faults': return 'Beberapa bagian terdeteksi bermasalah bersamaan.';
+    case 'out_of_range': return 'Pembacaan baru berada di luar rentang data latih.';
+    case 'low_confidence': return 'Skor model turun di bawah 50%.';
+    case 'component': return 'Bagian mesin yang dituju berubah.';
+    case 'action': return 'Rencana tindakannya berubah.';
+    default: return 'Kebutuhan suku cadangnya berubah.';
+  }
+}
+function conditionText({ status, fault, normal_basis }: CaseAssessment): string {
+  if (status === 'sensor_invalid') return 'Sensor tidak valid';
+  if (status === 'stale') return 'Data sensor terlalu lama';
+  if (status === 'unavailable') return 'Belum bisa dinilai';
+  return fault === 'normal' && normal_basis === 'simulation' ? 'Normal, dari data simulasi' : faultName(fault);
+}
+/** What was seen at diagnosis and what the last check saw, each with the time its sensor was read. */
+function Conditions({ assessments, highest }: { assessments: CaseAssessment[]; highest?: string | null }) {
+  const row = (title: string, item: CaseAssessment) => <div><dt>{title}</dt><dd>{conditionText(item)}<div className="sub">{item.reading_ts ? `Sensor dibaca ${fmtTime(item.reading_ts)}` : 'Waktu baca sensor tidak tersimpan'}</div>{assessments.length > 1 && <div className="sub">{`Dinilai ${fmtTime(item.assessed_at)}`}</div>}</dd></div>;
+  return <dl className="plain-rows conditions" aria-label="Perbandingan kondisi">
+    {row('Saat didiagnosis', assessments[0])}
+    {assessments.length > 1 && row('Sekarang, menurut pemeriksaan terakhir', assessments[assessments.length - 1])}
+    {highest && <div><dt>Risiko tertinggi yang pernah tercatat</dt><dd><RiskBadge risk={highest} /></dd></div>}
+  </dl>;
+}
 
 /** Sensor text for reading, not for logs: 157.449 becomes 157,4. */
 /** The server puts the status code in this sentence; people read its name. */
@@ -84,7 +126,10 @@ export function CaseDetail({ id, role, labels, flash, onChanged, overview, updat
   const plan = c.plan;
   const fault = c.fault ?? plan?.fault ?? null;
   const part = fault && FAULT[fault]?.part;
-  const highRisk = c.risk === 'tinggi' || plan?.risk === 'tinggi';
+  const highRisk = [c.risk, plan?.risk, c.state?.highest_observed_risk].includes('tinggi');
+  const approval = c.approval, checked = c.assessments ?? [], danger = c.state?.danger_active ? c.state : null;
+  /** The server refuses to act on this plan until the machine is checked again. */
+  const mustCheck = !!approval && !approval.ready;
   const current = overview?.pumps.find((pump) => pump.id === c.pump_id);
   const probs = c.probs ? Object.entries(c.probs).sort((a, b) => b[1] - a[1]).slice(0, 5) : [];
   const runnerUp = probs.find(([k]) => k !== fault && k !== 'normal');
@@ -108,10 +153,22 @@ export function CaseDetail({ id, role, labels, flash, onChanged, overview, updat
   };
   const answer = () => run(async (saved) => { await api.answer(c.id, text); saved(); setText(''); await refresh(); flash('Jawaban terkirim. Sistem menimbang ulang dugaannya.'); });
   const reject = () => run(async (saved) => { await api.reject(c.id, note); saved(); setNote(''); setRejecting(false); await refresh(); flash('Dugaan ditolak. Alasan Anda tersimpan.'); });
-  const approve = () => run(async (saved) => {
+  const recheck = () => run(async (saved) => {
     const result = await api.approve(c.id);
+    saved(); await refresh();
+    if (result.status === 'menunggu_persetujuan') flash(result.approval?.ready ? 'Kondisi terbaru sudah diperiksa. Tinjau rencananya sebelum menyetujui.' : 'Kondisi terbaru sudah diperiksa. Rencana belum bisa disetujui.');
+    else setActionError(result.message ?? result.summary ?? '');
+  });
+  const approve = () => run(async (saved) => {
+    const result = await api.approve(c.id, approval?.version);
     if (!pick || result.status !== 'disetujui_dijalankan') saved();
-    if (result.status !== 'disetujui_dijalankan') { await detail.refresh(); onChanged(); setActionError(result.summary ?? 'Tindakan belum berhasil. Periksa lagi masalah ini.'); return; }
+    if (result.status !== 'disetujui_dijalankan') {
+      await refresh();
+      // The panel already explains a held plan; say it here only when it has nothing to show.
+      if (result.hold && result.status === 'menunggu_persetujuan' && (!result.approval?.ready || result.approval.changes.length)) return;
+      setActionError(result.message ?? result.summary ?? 'Tindakan belum berhasil. Periksa lagi masalah ini.');
+      return;
+    }
     // The backend picks a technician while approving; a specific choice is applied to that work order right after.
     let order: WorkOrder | undefined, problem: string | undefined, unknown = false;
     try {
@@ -158,11 +215,12 @@ export function CaseDetail({ id, role, labels, flash, onChanged, overview, updat
 
   const orderLine = (o: WorkOrder) => <li key={o.id}><b>{o.technician ?? 'Belum ada teknisi'}</b><span><span className="plate">{o.id}</span> {jobTitle(o)}. {WO_LABEL[o.status] ?? o.status}{o.scheduled_at ? `, ${when(o.scheduled_at)}` : ''}</span></li>;
   const summary = c.summary && c.summary !== problemText(c) && <div className="markdown sub"><Markdown skipHtml components={{ a: ({ children, href }) => <a href={href} target="_blank" rel="noopener noreferrer">{children}</a> }}>{translateReply(c.summary)}</Markdown></div>;
+  const section = plan?.citation_section && <p className="sub">Bagian yang dirujuk: <span translate="no">{plan.citation_section}</span></p>;
   const data = <details className="card card-b case-data"><summary>Lihat data sensor dan manual</summary>
     {c.fault && summary && <section><h3>Ringkasan dari sistem</h3>{summary}</section>}
     <section aria-label="Bukti saat diagnosis"><h3>Data sensor saat masalah ditemukan</h3>{evidence.length ? evidence.map((item) => <p key={item.n}>{item.detail || item.result}</p>) : <p>Rincian sensor tidak tersimpan untuk masalah ini.</p>}</section>
-    {probs.length > 0 && <section aria-label="Kemungkinan penyebab"><h3>Kemungkinan penyebab menurut sistem</h3><div className="comp">{probs.map(([k, v]) => <div className="comp-row" key={k}><div className="top"><span>{FAULT[k]?.problem ?? labels[k] ?? k}</span><span className="num">{pct(v)}</span></div><div className="bar"><i className="acc" style={{ transform: `scaleX(${Math.max(0.02, Math.min(1, v))})` }} /></div></div>)}</div><p className="sub">Ini tingkat keyakinan sistem, bukan persen kerusakan. Angkanya belum diuji pada mesin nyata.</p></section>}
-    {plan && <section><h3>Dasar dari manual</h3><p>{plan.citation}</p>{plan.advice && <p>{plan.advice}</p>}</section>}
+    {probs.length > 0 && <section aria-label="Kemungkinan penyebab"><h3>Skor model tiap kemungkinan penyebab (eksperimental)</h3><div className="comp">{probs.map(([k, v]) => <div className="comp-row" key={k}><div className="top"><span>{FAULT[k]?.problem ?? labels[k] ?? k}</span><span className="num">{pct(v)}</span></div><div className="bar"><i className="acc" style={{ transform: `scaleX(${Math.max(0.02, Math.min(1, v))})` }} /></div></div>)}</div><p className="sub">Skor ini bukan ukuran ketepatan diagnosis dan bukan persen kerusakan. Angkanya belum diuji pada mesin nyata.</p></section>}
+    {plan && <section><h3>Dasar dari manual</h3><p>{plan.citation}</p>{section}{plan.advice && <p>{plan.advice}</p>}</section>}
     {c.pump_id && <section><h3>Riwayat {c.pump_id}</h3>{context.error ? <p role="alert">Riwayat tidak dapat dimuat. <button className="btn sm" onClick={() => void context.refresh()}>Coba lagi</button></p> : !context.data ? <p>Memuat riwayat…</p> : <>
       {context.data.orders.length ? <ul className="plain-list">{context.data.orders.map(orderLine)}</ul> : <p>Tidak ada pekerjaan yang sedang berjalan.</p>}
       {context.data.related.length > 0 && <ul className="plain-list">{context.data.related.map((r) => <li key={r.id}>{onSelectCase ? <button className="link-button" onClick={() => onSelectCase(r.id)}>{r.id}</button> : <b>{r.id}</b>}<span>{problemTitle({ ...r, pump_id: c.pump_id }, labels)}. {CASE[r.status]?.[1] ?? r.status}, {caseAge(r.created_at)}</span></li>)}</ul>}
@@ -182,6 +240,7 @@ export function CaseDetail({ id, role, labels, flash, onChanged, overview, updat
   // The lookup right after approval can time out; the reloaded case then says who got the work.
   const workOrder = orders.find((o) => o.technician) ?? orders[0];
   const who = assigned?.who ?? workOrder?.technician;
+  const changes = approval?.changes.length ? <ul>{approval.changes.map((change) => <li key={change.code}>{changeText(change)}</li>)}</ul> : null;
   let action;
   if (assigned) action = <div className="done-inline" role="status"><span className="done-mark" aria-hidden="true">✓</span><h2 ref={doneRef} tabIndex={-1}>{who ? 'Berhasil ditugaskan' : 'Perintah kerja dibuat'}</h2>
     <p>{who ? `${who} akan memeriksa ${c.pump_id}. Tugasnya sudah muncul di halaman Tugas saya miliknya.` : assigned.unknown && !workOrder ? 'Nama teknisinya belum bisa dimuat. Lihat di halaman Perintah kerja.' : 'Belum ada teknisi yang tersedia. Pekerjaan ini muncul di Tugas saya sampai Anda menunjuk seseorang.'}</p>
@@ -189,13 +248,23 @@ export function CaseDetail({ id, role, labels, flash, onChanged, overview, updat
     {onHome && <button className="btn primary big" onClick={onHome}>Kembali ke Tugas saya</button>}{supply && <button className="btn big" onClick={supply}>Siapkan suku cadang</button>}</div>;
   else if (c.mode === 'demo_sandbox') action = <section role="region" aria-label="Langkah berikutnya"><h2>Siapkan suku cadang</h2><p>Masalah latihan ini dipakai untuk mencoba pembelian suku cadang, dari pemeriksaan sampai barang diterima.</p>{supply ? <button className="btn primary big" onClick={supply}>Siapkan suku cadang</button> : <a className="btn primary big" href="/procurement">Buka Beli suku cadang</a>}</section>;
   else if (rejecting) action = rejectForm;
+  else if (canDecide && mustCheck) action = <form className="form-stack" aria-busy={busy} onSubmit={(e) => { e.preventDefault(); void recheck(); }}>
+    <h2>{isSup ? 'Rencana belum bisa disetujui' : 'Menunggu supervisor'}</h2>
+    <div className="notice warn" role="status"><p>{HOLD[approval!.hold ?? 'unversioned']}</p>{approval!.hold !== 'recovered' && changes}</div>
+    {actionError && <p className="form-error" role="alert">{actionError}</p>}
+    {isSup && <><button className="btn primary big" disabled={busy}>{busy ? 'Memeriksa…' : 'Periksa kondisi terbaru'}</button>
+      <button type="button" className="btn big" disabled={busy} onClick={() => { setActionError(''); setRejecting(true); }}>Saya rasa bukan ini masalahnya</button></>}
+  </form>;
   else if (canDecide && !plan) action = <section role="region" aria-label="Masalah perlu dilengkapi"><h2>Rencana belum tersedia</h2><p>Sistem belum punya rencana untuk masalah ini, jadi belum ada yang bisa disetujui.</p>{isSup ? <><p>Tolak dengan alasan rencananya tidak lengkap, lalu minta analisis baru dari halaman mesin.</p><button className="btn danger big" disabled={busy} onClick={() => setRejecting(true)}>Tolak</button></> : <p>Hubungi supervisor untuk meninjaunya.</p>}</section>;
   else if (canDecide && isSup) action = <form className="form-stack" aria-busy={busy} onSubmit={(e) => { e.preventDefault(); void approve(); }}>
     <h2>Siapa yang akan memeriksa?</h2>
+    {changes && <div className="notice warn" role="status"><p>{HOLD.changed} Belum ada yang dijalankan. Tinjau rencana terbaru, lalu setujui.</p>{changes}</div>}
     {context.error ? <p className="notice bad" role="alert">Rencana tidak dapat dimuat. <button type="button" className="btn sm" onClick={() => void context.refresh()}>Coba lagi</button></p> : !context.data ? <p className="sub">Memuat rencana…</p> : !preview ? <p className="notice warn">Rencana tindakan tidak tersedia untuk masalah ini.</p> : <>
       <TechnicianPicker people={people} value={pick ? chosen : ''} onChange={setChosen} disabled={busy} autoText={team.data && !people.some((t) => t.eligible) ? 'Belum ada yang bisa ditugaskan sekarang. Perintah kerja tetap dibuat dan menunggu teknisi.' : undefined} />
       <div className="sub"><p>{preview.existing_order ? `Pekerjaan ini masuk ke ${preview.existing_order} yang masih berjalan.` : 'Teknisi akan melihat tugas ini di halaman Tugas saya.'}</p>
-        {preview.part && <p>Suku cadang yang mungkin dibutuhkan: {preview.part} ({preview.inventory_found ? `stok ${preview.stock}` : 'tidak ada di gudang'}).{(preview.stock ?? 0) <= 0 && ' Sistem akan ikut mengajukan pembelian.'}</p>}</div></>}
+        {preview.part && <p>Suku cadang yang mungkin dibutuhkan: {preview.part} ({preview.inventory_found ? `stok ${preview.stock}` : 'tidak ada di gudang'}).</p>}
+        {preview.purchase_request === 'will_create' && <p>Setelah disetujui, sistem mencatat permintaan pembelian internal. Pesanan ke supplier belum dibuat sampai suku cadangnya diverifikasi dan pembeliannya disetujui.</p>}
+        {preview.purchase_request === 'held' && <p>Permintaan pembelian tidak akan dibuat dulu karena ada bukti yang bertentangan. Selesaikan konflik buktinya lebih dulu.</p>}</div></>}
     {actionError && <p className="form-error" role="alert">{actionError}</p>}
     <button className="btn primary big" disabled={busy || !preview || !!context.error}>{busy ? 'Menugaskan…' : pick ? `Tugaskan ${pick.name}` : 'Tugaskan teknisi'}</button>
     <button type="button" className="btn big" disabled={busy} onClick={() => { setActionError(''); setRejecting(true); }}>Saya rasa bukan ini masalahnya</button>
@@ -212,7 +281,8 @@ export function CaseDetail({ id, role, labels, flash, onChanged, overview, updat
         : <p>{step}{who !== 'Tidak ada' && who !== 'Sistem' && !step.toLowerCase().includes(who.toLowerCase()) ? `, oleh ${who.toLowerCase()}` : ''}.</p>}
         {actionError && <p className="form-error" role="alert">{actionError}</p>}
         {open && open.length > 0 && <ul className="plain-list">{open.map(orderLine)}</ul>}
-        {isSup && !demo && open?.map((o) => <button key={o.id} className={`btn big${o.technician ? '' : ' primary'}`} onClick={() => setAssigning(o.id)}>{o.technician ? `Ganti teknisi ${open.length > 1 ? o.id : ''}` : `Tugaskan teknisi ${open.length > 1 ? o.id : ''}`}</button>)}
+        {open?.some((o) => o.danger_hold) && <p className="notice bad" role="status">Perbaikan di mesin ini ditahan sampai laporan bahayanya ditutup. Teknisinya tidak bisa diganti dulu.</p>}
+        {isSup && !demo && open?.filter((o) => !o.danger_hold).map((o) => <button key={o.id} className={`btn big${o.technician ? '' : ' primary'}`} onClick={() => setAssigning(o.id)}>{o.technician ? `Ganti teknisi ${open.length > 1 ? o.id : ''}` : `Tugaskan teknisi ${open.length > 1 ? o.id : ''}`}</button>)}
         {supply && !['selesai', 'ditolak', 'tidak_ada_gangguan'].includes(c.status) && <button className="btn big" onClick={supply}>Siapkan suku cadang</button>}</section>;
   }
 
@@ -237,12 +307,17 @@ export function CaseDetail({ id, role, labels, flash, onChanged, overview, updat
     )}
     <div className="detail-grid">
       <div className="detail-main">
-        <section className="card card-b"><h2>Apa yang terjadi?</h2><p>{problemText(c)}</p>
+        <section className="card card-b"><h2>Apa yang terjadi?</h2>
+          {(danger || current?.danger_case) && <div className="notice bad" role="status"><p><b>Mesin ini belum dinyatakan aman.</b> {HOLD.danger}</p>{danger?.danger_inspection ? <><p>{`Hasil inspeksi ${danger.danger_inspection.work_order} sudah dicatat. Supervisor atau owner lain perlu meninjau dan menutup tiketnya.`}</p>
+            <ul><li>Penyebab: {danger.danger_inspection.root_cause}</li><li>Tindakan: {danger.danger_inspection.action}</li><li>Pemeriksaan akhir: {danger.danger_inspection.post_check_result}</li></ul></> : null}</div>}
+          <p>{problemText(c)}</p>
           {!c.fault && summary}
-          {c.pump_id && <p className="row wrap">Kondisi mesin sekarang: {current ? <StateBadge state={current.status.state} stale={current.status.stale} /> : 'belum tersedia'}{updated != null && <span className="sub">per {new Date(updated).toLocaleTimeString(locale())}</span>}{onOpenUnit && <button type="button" className="link-button" onClick={() => onOpenUnit(c.pump_id!)}>Lihat mesin</button>}</p>}</section>
+          {c.pump_id && <p className="row wrap">Pembacaan sensor sekarang: {current ? <StateBadge state={current.status.state} stale={current.status.stale} /> : 'belum tersedia'}{updated != null && <span className="sub">per {new Date(updated).toLocaleTimeString(locale())}</span>}{onOpenUnit && <button type="button" className="link-button" onClick={() => onOpenUnit(c.pump_id!)}>Lihat mesin</button>}</p>}
+          {(danger || current?.danger_case) && <p className="sub">Pembacaan sensor yang normal bukan tanda mesin sudah aman.</p>}
+          {checked.length > 0 && <Conditions assessments={checked} highest={c.state?.highest_observed_risk} />}</section>
         {(evidence.length > 0 || plan) && <section className="card card-b"><h2>{part ? `Mengapa sistem menduga ${part}?` : 'Dasar dugaan sistem'}</h2>
-          {evidence.length > 0 ? <p>Data sensor berbeda dari kondisi sehat: {short(evidence[0].detail || evidence[0].result || '')}</p> : <p>Pola sensornya mirip dengan gangguan ini.</p>}{plan?.citation && <p className="sub">Sumber: {plan.citation}</p>}</section>}
-        {(c.confidence != null || canDecide) && <section className="card card-b"><h2>Yang belum pasti</h2><p>{guessText(c.confidence)}.{runnerUp && runnerUp[1] >= 0.15 ? ` Kemungkinan lain: ${(FAULT[runnerUp[0]]?.problem ?? labels[runnerUp[0]] ?? runnerUp[0]).toLowerCase()} (${guess(runnerUp[1]).toLowerCase()}).` : ''}</p>{canDecide && <p className="sub">Kondisi mesin bisa berubah sejak masalah ini ditemukan.</p>}</section>}
+          {evidence.length > 0 ? <p>Data sensor berbeda dari kondisi sehat: {short(evidence[0].detail || evidence[0].result || '')}</p> : <p>Pola sensornya mirip dengan gangguan ini.</p>}{plan?.citation && <p className="sub">Sumber: {plan.citation}</p>}{section}</section>}
+        {(c.confidence != null || canDecide) && <section className="card card-b"><h2>Yang belum pasti</h2><p>{guessText(c.confidence)}.{runnerUp && runnerUp[1] >= 0.15 ? ` Kemungkinan lain: ${(FAULT[runnerUp[0]]?.problem ?? labels[runnerUp[0]] ?? runnerUp[0]).toLowerCase()} (${guess(runnerUp[1]).toLowerCase()}).` : ''}</p>{c.confidence != null && <p className="sub">Kuat atau lemahnya dugaan ini dari skor model yang masih eksperimental, bukan ukuran ketepatan diagnosis.</p>}{canDecide && <p className="sub">Kondisi mesin diperiksa lagi saat Anda menyetujui. Kalau berubah, tidak ada yang dijalankan.</p>}</section>}
         {demo && emails.length > 0 && <section className="card card-b"><h2>Email yang akan diterima</h2>{emails.map((step) => <EmailPreview key={step.n} recipient={String(step.args!.recipient)} message={String(step.args!.message)} pumpId={c.pump_id} />)}</section>}
         {!probs.length && c.preliminary_hypotheses && c.preliminary_hypotheses.length > 0 && (
           <section className="callout" aria-label="Hipotesis awal kualitatif">
@@ -263,13 +338,13 @@ export function CaseDetail({ id, role, labels, flash, onChanged, overview, updat
             <div className="row wrap" style={{ justifyContent: 'space-between' }}>
               <b>Penilaian bukti</b>
               <span className="sub mono">
-                status: {c.evidence_summary.diagnosis_status}
-                {c.evidence_summary.ml_confidence != null ? ` · ML ${pct(c.evidence_summary.ml_confidence)}` : ''}
+                Status: {DIAGNOSIS_STATUS[c.evidence_summary.diagnosis_status] ?? c.evidence_summary.diagnosis_status}
+                {c.evidence_summary.ml_confidence != null ? ` · Skor model ${pct(c.evidence_summary.ml_confidence)} (eksperimental)` : ''}
               </span>
             </div>
             {c.evidence_summary.model_reliability && (
               <ul>
-                {c.evidence_summary.model_reliability !== 'not_used' && <li>Ini dugaan awal dari model yang masih eksperimental. Keyakinan model bukan ukuran ketepatan.</li>}
+                {c.evidence_summary.model_reliability !== 'not_used' && <li>Ini dugaan awal dari model yang masih eksperimental. Skor model bukan ukuran ketepatan.</li>}
                 <li>{SUFFICIENCY[c.evidence_summary.evidence_sufficiency ?? 'insufficient']}</li>
                 {c.evidence_summary.out_of_range?.length ? <li>Pembacaan mesin di luar rentang data latih. Jangan andalkan dugaan ini tanpa pemeriksaan langsung.</li> : null}
                 <li>{c.evidence_summary.action_authorization === 'blocked' ? 'Perbaikan belum bisa diajukan sampai datanya bisa dinilai.' : 'Perbaikan, jadwal, dan pembelian butuh persetujuan supervisor.'}</li>
@@ -294,7 +369,7 @@ export function CaseDetail({ id, role, labels, flash, onChanged, overview, updat
                 <ul>
                   {c.evidence_summary.gaps.map((g, idx) => (
                     <li key={idx}>
-                      <span className="plate">{g.affected_decision}</span> · {g.message}
+                      <span className="plate">{AFFECTED[g.affected_decision] ?? g.affected_decision}</span> · {g.message}
                     </li>
                   ))}
                 </ul>
@@ -305,13 +380,14 @@ export function CaseDetail({ id, role, labels, flash, onChanged, overview, updat
               <ul>
                 {c.evidence_summary.items.map((item) => (
                   <li key={item.id}>
-                    <span className="mono">{item.id}</span> · {item.source} ({item.status}): {item.summary}
+                    <span className="mono">{item.id}</span> · {item.source} ({ITEM_STATUS[item.status] ?? item.status}): {item.summary}
                   </li>
                 ))}
               </ul>
             </details>
           </section>
         )}
+        {context.data?.simulation_reference && <SimulationReference reference={context.data.simulation_reference} />}
         {context.data?.procurement_readiness && (
           <section className="callout" aria-label="Kesiapan pengadaan">
             <div className="row wrap" style={{ justifyContent: 'space-between' }}>
@@ -388,6 +464,12 @@ export function CaseDetail({ id, role, labels, flash, onChanged, overview, updat
   </div>;
 }
 
+const DIAGNOSIS_STATUS: Record<string, string> = {
+  blocked_sensor: 'Sensor perlu diperiksa dulu', normal: 'Tidak ada gangguan terdeteksi', needs_clarification: 'Perlu jawaban teknisi',
+  needs_human_review: 'Perlu ditinjau orang', ready: 'Siap diputuskan supervisor',
+};
+const AFFECTED: Record<string, string> = { diagnosis: 'Diagnosis', maintenance_review: 'Tinjauan perbaikan', procurement: 'Pengadaan' };
+const ITEM_STATUS: Record<string, string> = { available: 'tersedia', missing: 'belum ada', skipped: 'dilewati', invalid: 'tidak valid', unverified: 'belum terverifikasi' };
 const SUFFICIENCY = {
   sufficient: 'Bukti cukup untuk ditinjau supervisor.',
   insufficient: 'Bukti belum lengkap. Lihat celah bukti di bawah.',

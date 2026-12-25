@@ -182,5 +182,7 @@ def predict(req: Req):
             "probs": {str(int(cl)): round(float(v), 4) for cl, v in zip(rf.classes_, p)},
             "p_degraded": round(float(1 - p[list(rf.classes_).index(COMPONENTS[c]["levels"][0])]), 4),
         }
-    return {"anomaly": {"score": round(score, 4), "threshold": round(m["threshold"], 4), "is_anomaly": bool(out_of_range) or score < m["threshold"]},
+    # Ikut di jawaban supaya identitas model melekat pada inferensi ini, bukan pada model yang aktif belakangan.
+    return {"model_version": f'{m["source"]}@{m["trained_at"]}' if m.get("trained_at") else None,
+            "anomaly": {"score": round(score, 4), "threshold": round(m["threshold"], 4), "is_anomaly": bool(out_of_range) or score < m["threshold"]},
             "out_of_range": out_of_range, "components": comps, "source": m["source"]}

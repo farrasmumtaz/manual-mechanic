@@ -11,6 +11,7 @@ import PartInstalled from './PartInstalled';
 import { useUnsavedChanges } from '../useUnsavedChanges';
 import ConfirmDialog from './ConfirmDialog';
 import WorkOrderAssignment from './WorkOrderAssignment';
+import { isInspection } from '../tasks';
 import type { Role } from '../types';
 import { canSupervise } from '../types';
 
@@ -72,9 +73,9 @@ export default function WorkOrders({ role = 'teknisi', mine = false, demo = fals
       const v2Fields = listedPart || partUsed.trim() || postCheck.trim() || verifyForRag
         ? { ...(listedPart ? { part_installed: installed! } : {}), part_used: partUsed.trim() || undefined, post_check_result: postCheck.trim() || undefined, verified_for_rag: verifyForRag }
         : undefined;
-      await api.complete(id, cause.trim(), action.trim(), v2Fields);
+      const done = await api.complete(id, cause.trim(), action.trim(), v2Fields);
       setSending(false);
-      flash(verifyForRag ? `${id} selesai. Catatannya menjadi acuan Asisten.` : `${id} selesai. Hasilnya tersimpan di riwayat.`);
+      flash(done?.pending_review ? done.message! : verifyForRag ? `${id} selesai. Catatannya menjadi acuan Asisten.` : `${id} selesai. Hasilnya tersimpan di riwayat.`);
       resetReport(); await result.refresh(); onChanged();
     } catch (e: unknown) { setError(errorMessage(e)); }
     finally { saving.current = false; setBusy(false); setSending(false); }
@@ -107,20 +108,20 @@ export default function WorkOrders({ role = 'teknisi', mine = false, demo = fals
                     <td data-label="Prioritas"><PriorityBadge priority={w.priority} /></td>
                     <td data-label="Status"><WorkOrderBadge status={w.status} /></td>
                     <td data-label="Teknisi">{w.technician ?? (['selesai', 'dibatalkan'].includes(w.status) ? 'Tanpa penugasan' : 'Belum ditugaskan')}<div className="sub">{w.scheduled_at ? when(w.scheduled_at) : w.assignment_reason ?? ''}</div></td>
-                    <td className="work-order-actions"><div className="row wrap"><a className="btn sm" href={api.woPdfUrl(w.id)} target="_blank" rel="noreferrer">PDF</a>{!demo && !['selesai', 'dibatalkan'].includes(w.status) && <>{canSupervise(role) && <button className="btn sm" disabled={busy} onClick={() => { const next = assignment === w.id ? null : w.id; if (discardCompletion(() => setAssignment(next))) setAssignment(next); }}>{w.technician ? 'Ubah teknisi' : 'Tugaskan teknisi'}</button>}{(canSupervise(role) || w.can_complete !== false) && <button className="btn sm" disabled={busy} onClick={() => { const next = open === w.id ? null : w.id; if (discardCompletion(() => { setAssignment(null); setOpen(next); })) { setAssignment(null); setOpen(next); } }}>Selesaikan</button>}</>}</div></td>
+                    <td className="work-order-actions"><div className="row wrap"><a className="btn sm" href={api.woPdfUrl(w.id)} target="_blank" rel="noreferrer">PDF</a>{!demo && !['selesai', 'dibatalkan'].includes(w.status) && <>{w.danger_hold && <span className="sub">Ditahan: laporan bahaya belum selesai</span>}{canSupervise(role) && !w.danger_hold && <button className="btn sm" disabled={busy} onClick={() => { const next = assignment === w.id ? null : w.id; if (discardCompletion(() => setAssignment(next))) setAssignment(next); }}>{w.technician ? 'Ubah teknisi' : 'Tugaskan teknisi'}</button>}{(canSupervise(role) || w.can_complete !== false) && <button className="btn sm" disabled={busy} onClick={() => { const next = open === w.id ? null : w.id; if (discardCompletion(() => { setAssignment(null); setOpen(next); })) { setAssignment(null); setOpen(next); } }}>Selesaikan</button>}</>}</div></td>
                   </tr>
-                  {assignment === w.id && canSupervise(role) && !['selesai', 'dibatalkan'].includes(w.status) && <tr className="work-order-report"><td colSpan={7} className="work-order-report-cell"><WorkOrderAssignment orderId={w.id} onBusy={setBusy} onCancel={() => setAssignment(null)} onDone={assigned => { setAssignment(null); flash(`${w.id} ditugaskan kepada ${assigned.technician}.`); void result.refresh(); onChanged(); }} /></td></tr>}
+                  {assignment === w.id && canSupervise(role) && !w.danger_hold && !['selesai', 'dibatalkan'].includes(w.status) && <tr className="work-order-report"><td colSpan={7} className="work-order-report-cell"><WorkOrderAssignment orderId={w.id} onBusy={setBusy} onCancel={() => setAssignment(null)} onDone={assigned => { setAssignment(null); flash(`${w.id} ditugaskan kepada ${assigned.technician}.`); void result.refresh(); onChanged(); }} /></td></tr>}
                   {open === w.id && !['selesai', 'dibatalkan'].includes(w.status) && (
                     <tr className="work-order-report"><td colSpan={7} className="work-order-report-cell">
                       <form className="row wrap" aria-busy={busy} onSubmit={(e) => { e.preventDefault(); void complete(w.id, !!w.part?.trim()); }}>
                         <label className="field">Apa penyebabnya?<textarea className="textarea" rows={3} required maxLength={2000} disabled={busy} value={cause} onChange={(e) => setCause(e.target.value)} /></label>
                         <label className="field">Apa yang dilakukan?<textarea className="textarea" rows={3} required maxLength={2000} disabled={busy} value={action} onChange={(e) => setAction(e.target.value)} /></label>
                         <label className="field">Suku cadang yang dipakai (boleh dikosongkan)<input className="input" maxLength={200} disabled={busy} placeholder="Contoh: SP-002 (COIL-PR24-55)" value={partUsed} onChange={(e) => setPartUsed(e.target.value)} /></label>
-                        <label className="field">Hasil cek setelah perbaikan (boleh dikosongkan)<input className="input" maxLength={1000} disabled={busy} placeholder="Contoh: tekanan stabil 185 bar, respons katup normal" value={postCheck} onChange={(e) => setPostCheck(e.target.value)} /></label>
-                        <label className="row" style={{ gap: 6, width: '100%' }}>
+                        <label className="field">{isInspection(w.title) ? 'Hasil pemeriksaan akhir (wajib untuk laporan bahaya)' : 'Hasil cek setelah perbaikan (boleh dikosongkan)'}<input className="input" maxLength={1000} disabled={busy} placeholder="Contoh: tekanan stabil 185 bar, respons katup normal" value={postCheck} onChange={(e) => setPostCheck(e.target.value)} /></label>
+                        {!canSupervise(role) ? <p className="sub">Catatan ini belum menjadi acuan Asisten sampai disahkan supervisor atau owner.</p> : <label className="row" style={{ gap: 6, width: '100%' }}>
                           <input type="checkbox" disabled={busy} checked={verifyForRag} onChange={(e) => setVerifyForRag(e.target.checked)} />
                           <span>Jadikan catatan ini acuan Asisten untuk masalah serupa</span>
-                        </label>
+                        </label>}
                         {w.part?.trim() && <PartInstalled partId={w.part.trim()} value={installed} onChange={setInstalled} disabled={busy} />}
                         <button className="btn primary" disabled={busy || !cause.trim() || !action.trim() || (!!w.part?.trim() && installed === null)}>{busy ? 'Menyimpan…' : 'Simpan dan tutup'}</button>
                         {error && <div className="form-error" role="alert">{error}</div>}
