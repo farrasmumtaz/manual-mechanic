@@ -17,7 +17,7 @@ const QUESTIONS = ['Bagaimana kondisi semua mesin?', 'Berapa stok seal kit pompa
 export default function Chat({ username, useLlm, onOpenCase, onChanged }: { username: string; useLlm: boolean; onOpenCase: (id: string) => void; onChanged: () => void }) {
   const [saved] = useState(() => readChat(username));
   const [msgs, setMsgs] = useState<ChatMsg[]>(saved.messages.length ? saved.messages : [
-    { from: 'agent', text: 'Laporkan keluhan dari lapangan, misalnya "Pump-03 oli cepat panas". Saya akan memeriksa sensornya dan mencari panduan di buku manual. Masalah yang berisiko tinggi tetap menunggu keputusan supervisor.' },
+    { from: 'agent', text: 'Laporkan keluhan dari lapangan, misalnya "Pump-03 oli cepat panas". Saya akan memeriksa sensornya dan mencari panduan di buku manual. Perbaikan tetap menunggu keputusan supervisor.' },
   ]);
   const [text, setText] = useState(saved.draft);
   const [busy, setBusy] = useState(false);

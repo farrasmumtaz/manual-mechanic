@@ -106,7 +106,7 @@ describe('ManualMechanic end-to-end', () => {
     expect(r.requires_approval).toBe(true);
   });
 
-  run('tingkat menengah: agent bertindak otomatis (WO, jadwal, notifikasi)', async () => {
+  run('tingkat menengah: menunggu persetujuan, lalu WO dan jadwal dijalankan', async () => {
     await api().post('/api/scenario/fault').set(SUP).send({ pump_id: 'Pump-02', fault: 'cooler', rate: 0.5 });
     await tick(1);
     // Policy assertions use a fixed diagnosis; random UCI cycles can contain multiple faults.
@@ -114,8 +114,12 @@ describe('ManualMechanic end-to-end', () => {
     try {
     const c = (await api().post('/api/diagnose').send({ pump_id: 'Pump-02' })).body;
     expect(c.fault).toBe('cooler');
-    expect(c.status).toBe('selesai_otomatis');
-    expect(c.trace.some((t: any) => t.tool === 'create_work_order')).toBe(true);
+    expect(c.status).toBe('menunggu_persetujuan');
+    expect(c.trace.some((t: any) => ['create_work_order', 'schedule_technician'].includes(t.tool))).toBe(false);
+    const approvals = await Promise.all([0, 1].map(() => api().post(`/api/cases/${c.id}/approve`).set(SUP)));
+    expect(approvals.map((r) => r.status).sort()).toEqual([201, 400]);
+    expect(approvals.find((r) => r.status === 201)!.body.status).toBe('disetujui_dijalankan');
+    expect(await app.get(DbService).client.workOrder.count({ where: { case_id: c.id } })).toBe(1);
     const wos = (await api().get('/api/work-orders')).body;
     expect(wos.some((w: any) => w.pump_id === 'Pump-02' && w.status === 'terjadwal')).toBe(true);
     } finally { spy.mockRestore(); }
@@ -180,7 +184,8 @@ describe('ManualMechanic end-to-end', () => {
     const spy = jest.spyOn(app.get(ToolsService), 'analyze').mockResolvedValue(healthy);
     try {
     const r = (await api().post('/api/chat').send({ message: 'Unit 1 terasa agak berisik' })).body;
-    expect(r.case.status).toBe('tidak_ada_gangguan');
+    expect(r.case.status).toBe('menunggu_klarifikasi');
+    expect(await app.get(DbService).client.workOrder.findMany({ where: { case_id: r.case.id } })).toEqual([expect.objectContaining({ title: 'Inspeksi visual Pump-01', technician_id: null })]);
     } finally { spy.mockRestore(); }
   });
 
@@ -263,8 +268,9 @@ describe('ManualMechanic end-to-end', () => {
       compatibility_spec: {}, verification_status: 'simulated', source: 'Fixture idempotensi',
     } });
     await db.client.technician.create({ data: { id: 'T-Test', name: 'Fixture', skill: 'fixture', available: true } });
+    await db.client.maintenanceCase.create({ data: { id: fixture, pump_id: 'Pump-Test', status: 'menunggu_persetujuan', state: { pump_id: 'Pump-Test', approved_by: 'supervisor', plan: { fault: 'pump' } }, created_at: 1 } });
     const orders = await Promise.all([0, 1].map(() => tools.create_work_order({
-      pump_id: 'Pump-Test', component_id: fixture, part: fixture, title: 'Idempotency fixture', description: 'fixture', priority: 'rendah',
+      pump_id: 'Pump-Test', component_id: fixture, part: fixture, case_id: fixture, title: 'Idempotency fixture', description: 'fixture', priority: 'rendah',
     }, true)));
     const [first, second] = orders;
     if (!('id' in first) || !('id' in second)) throw new Error('Fixture orders failed');

@@ -30,7 +30,7 @@ Saat dicoba pada 25 Desember 2026, semua klik dan waktu tunggu di skrip ini mema
 | 3 | 0:55–1:13 | 18 dtk | Supervisor memutuskan |
 | 4 | 1:13–1:38 | 25 dtk | Teknisi memastikan, supplier dibandingkan |
 | 5 | 1:38–2:00 | 22 dtk | Pembelian disetujui sampai barang diterima |
-| 6 | 2:00–2:35 | 35 dtk | Risiko sedang, agen bertindak sendiri |
+| 6 | 2:00–2:35 | 35 dtk | Keluhan teknisi, agen menyusun rencana |
 | 7 | 2:35–2:50 | 15 dtk | Batasan dan penutup |
 
 ## Adegan 1: Masalah (0:00–0:20)
@@ -74,15 +74,16 @@ Saat dicoba pada 25 Desember 2026, semua klik dan waktu tunggu di skrip ini mema
 **Narasi:**
 > Supervisor menyetujui, baru pesanan bisa dikirim. Di demo ini tidak ada supplier sungguhan yang dihubungi. Stok bertambah setelah barang dicatat diterima, bukan saat dipesan.
 
-## Adegan 6: Agen bertindak sendiri (2:00–2:35)
+## Adegan 6: Keluhan teknisi (2:00–2:35)
 
 **Aksi:**
 1. Klik **Keluar demo**, pilih **Stok gudang masih cukup**, lalu **Mulai demo**.
 2. Buka **Tanya asisten**, ketik `Pump-03 terdengar kasar`, klik **Kirim**.
-3. Tunjukkan nomor perintah kerja, nama teknisi, jadwal, dan label **Risiko sedang**.
+3. Klik **Buka masalah**, tunjukkan **Penilaian bukti** dan label **Risiko sedang**.
+4. Ubah peran menjadi **Supervisor**, klik **Tugaskan teknisi**, lalu tunjukkan nomor perintah kerja dan jadwalnya.
 
 **Narasi:**
-> Sekarang keadaan lain, dengan satu keluhan singkat dari teknisi. Agen mencocokkan keluhan itu dengan data sensor dan menduga ada kebocoran di dalam pompa. Kali ini risikonya sedang dan keyakinannya di atas delapan puluh persen. Maka agen langsung membuat perintah kerja dan menjadwalkan teknisi, tanpa menunggu. Otonominya mengikuti tingkat risiko.
+> Sekarang keadaan lain, dengan satu keluhan singkat dari teknisi. Agen mencocokkan keluhan itu dengan data sensor dan menduga ada kebocoran di dalam pompa. Keyakinan modelnya di atas delapan puluh persen, tetapi itu bukan bukti kerusakan. Jadi agen menyiapkan rencana dan menunggu. Setelah supervisor menyetujui, perintah kerja dan jadwal teknisi dibuat otomatis.
 
 ## Adegan 7: Penutup (2:35–2:50)
 

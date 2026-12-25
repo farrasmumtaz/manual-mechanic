@@ -24,6 +24,8 @@ function short(tool: string, res: any): string {
       case 'search_history': return `${res.cases.length} kasus serupa`;
       case 'check_inventory': return res.found ? `${res.name}: stok ${res.stock}` : 'part tidak ditemukan';
       case 'create_work_order': return `${res.id ?? ''}${res.duplicate ? ' (sudah ada)' : ` prioritas ${res.priority}`}`;
+      // Antrean atau simulasi belum berarti pesannya sampai.
+      case 'escalate_to_senior': return `${res.work_order.id}, notifikasi ${res.notification?.status ?? 'gagal'}`;
       case 'schedule_technician': return res.scheduled ? `${res.technician} pada ${res.scheduled_at}` : 'teknisi belum tersedia';
       case 'send_notification': return `${res.recipient}: ${res.status}`;
       case 'create_purchase_request': return `${res.id} ${res.part_name} x${res.qty}`;
@@ -46,7 +48,7 @@ export class Trace {
   }
 
   async tool(name: string, args: any = {}, inspection = false): Promise<any> {
-    if (['create_work_order', 'escalate_to_senior'].includes(name)) args = { ...args, case_id: this.caseId };
+    if (['create_work_order', 'escalate_to_senior', 'send_notification'].includes(name)) args = { ...args, case_id: this.caseId };
     const res = await this.tools.call(name, args, inspection);
     this.add('tool', `Memanggil ${name}`, short(name, res), name, args, res);
     await this.db.x('INSERT INTO agent_logs (ts, case_id, step, tool, input, output) VALUES ($1,$2,$3,$4,$5,$6)',

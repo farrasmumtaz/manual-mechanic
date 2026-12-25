@@ -10,7 +10,7 @@ export interface Comp {
 export interface PumpStatus {
   state: 'normal' | 'waspada' | 'kritis' | 'sensor' | 'tidak ada data' | 'ml_error';
   label?: string; confidence?: number; probs?: Record<string, number>; flags?: string[];
-  suspect?: string[]; components?: Record<string, Comp>; is_anomaly?: boolean; anomaly_score?: number; threshold?: number; error?: string;
+  suspect?: string[]; out_of_range?: string[]; components?: Record<string, Comp>; is_anomaly?: boolean; anomaly_score?: number; threshold?: number; error?: string;
   stale?: boolean; stale_reason?: string;
 }
 export interface Pump {
@@ -44,6 +44,11 @@ export interface EvidenceSummary {
   needs_clarification: boolean;
   has_significant_conflict: boolean;
   ml_confidence: number | null;
+  /** Absent on cases stored before the shared decision policy. */
+  evidence_sufficiency?: 'sufficient' | 'insufficient' | 'conflicting';
+  model_reliability?: 'experimental' | 'out_of_training_range' | 'not_used';
+  action_authorization?: 'approval_required' | 'blocked';
+  out_of_range?: string[];
   items: { id: string; kind: string; source: string; status: string; summary: string; reference?: string | null; heuristic?: boolean }[];
   gaps: { code: string; severity: 'info' | 'warning' | 'blocking'; affected_decision: string; message: string }[];
   conflicts: { code: string; severity: 'warning' | 'significant'; heuristic: boolean; evidence_ids: string[]; message: string }[];

@@ -288,7 +288,7 @@ function Workspace({
               <button role="switch" aria-checked={!!ov?.auto} className={`switch ${ov?.auto ? 'on' : ''}`} disabled={!canSupervise(role) || !!demoSession || !ov || autoBusy || !!overview.error} onClick={toggleAuto} aria-label="Pemantauan otomatis" title={!canSupervise(role) ? 'Hanya owner atau supervisor yang dapat mengubah pemantauan otomatis.' : undefined} />
               {!canSupervise(role) && <span className="sub">Hanya owner atau supervisor</span>}
             </label>
-            <p className="sub">Pemantauan otomatis memeriksa mesin terus-menerus dan membuat masalah baru bila ada yang tidak wajar. Masalah berisiko tinggi tetap menunggu persetujuan supervisor.</p>
+            <p className="sub">Pemantauan otomatis memeriksa mesin terus-menerus dan membuat masalah baru bila ada yang tidak wajar. Perbaikan tetap menunggu persetujuan supervisor.</p>
             {settingsOpen && canSupervise(role) && !demoSession && <ServiceStatus />}
           </div></details>
           <button

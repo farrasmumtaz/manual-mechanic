@@ -49,6 +49,7 @@ export default function UnitInspector({ ov, id, onOpenUnit, onOpenCase, onClose 
         <div className="inspector-tile"><span>Data</span><b className="is-text"><FreshnessTag freshness={freshness} at={readings.data?.latest_ts} /></b></div>
       </div>
       {showConfidence && <p className="inspector-caption">Seberapa yakin model, bukan persentase kerusakan. Sumber: <SourceTag source="model" /></p>}
+      {showConfidence && !!s.out_of_range?.length && <p className="inspector-note" role="status">Pembacaan mesin di luar rentang data latih. Jangan andalkan dugaan ini tanpa pemeriksaan langsung.</p>}
 
       <button type="button" className={`btn ${s.state === 'normal' && !pump.open_case ? 'ghost' : 'cta'} inspector-cta`} onClick={open}>
         {pump.open_case ? `Lanjutkan masalah ${pump.open_case}` : 'Buka halaman mesin'}

@@ -62,7 +62,7 @@ export class MonitorService implements OnApplicationBootstrap, OnModuleDestroy {
     const state = classifyStatusState(an);
     return {
       state, label: an.label, confidence: an.confidence, anomaly_score: an.anomaly_score, threshold: an.threshold,
-      is_anomaly: an.is_anomaly, probs: an.probs, flags: an.flags, components: an.components, latest,
+      is_anomaly: an.is_anomaly, probs: an.probs, flags: an.flags, components: an.components, out_of_range: an.out_of_range, latest,
     };
   }
 

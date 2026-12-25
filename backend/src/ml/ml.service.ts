@@ -15,12 +15,14 @@ export interface MlRaw {
   anomaly: { score: number; threshold: number; is_anomaly: boolean };
   components: Record<string, CompResult>;
   source: string;
+  /** Fitur yang jauh di luar data latih; prediksinya tidak boleh dianggap andal. */
+  out_of_range?: string[];
 }
 export interface Analysis {
   ready: true;
   is_anomaly: boolean; anomaly_score: number; threshold: number;
   label: Fault; confidence: number; probs: Record<string, number>;
-  components: Record<string, CompResult>; flags: string[]; source: string;
+  components: Record<string, CompResult>; flags: string[]; source: string; out_of_range?: string[];
 }
 interface MlMetadata {
   source?: string;
@@ -132,7 +134,7 @@ export class MlService {
     }
     return {
       ready: true, is_anomaly: raw.anomaly.is_anomaly, anomaly_score: raw.anomaly.score, threshold: raw.anomaly.threshold,
-      label, confidence: probs[label], probs, components: comps, flags, source: raw.source,
+      label, confidence: probs[label], probs, components: comps, flags, source: raw.source, out_of_range: raw.out_of_range ?? [],
     };
   }
 }

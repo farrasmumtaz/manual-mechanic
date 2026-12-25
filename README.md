@@ -20,14 +20,15 @@ ManualMechanic membantu tim perawatan pabrik menangani gangguan mesin hidrolik, 
 
 ### Bertindak dalam batas aman
 
-Agen memilih tindakan berdasarkan keyakinan model dan tingkat risiko:
+Agen memilih langkah berdasarkan bukti, keyakinan model, dan tingkat risiko. Keyakinan model saja tidak pernah cukup untuk menjalankan perbaikan:
 
 | Keadaan | Tindakan agen |
 | --- | --- |
-| Keyakinan minimal 80%, risiko tidak tinggi | Membuat perintah kerja dan menjadwalkan teknisi |
-| Keyakinan 50–80%, risiko tidak tinggi | Bertanya dulu ke teknisi |
+| Keyakinan minimal 80%, atau risiko tinggi | Menyusun rekomendasi, lalu menunggu supervisor sebelum membuat perintah kerja, jadwal, atau pembelian |
+| Keyakinan 50–80%, atau bukti saling bertentangan | Bertanya dulu ke teknisi |
+| Model menyebut normal, tetapi teknisi melaporkan gejala | Membuka inspeksi fisik dan bertanya, tidak menutup kasus sebagai normal |
 | Keyakinan di bawah 50% | Meneruskan ke teknisi senior |
-| Risiko tinggi | Tidak membuat perintah kerja sebelum supervisor menyetujui |
+| Pembacaan di luar rentang data latih | Memberi peringatan dan meminta peninjauan manusia |
 
 Aturan ini diperiksa di backend, jadi tetap berlaku walaupun usulannya datang dari LLM.
 
@@ -159,8 +160,8 @@ Hasil per 25 Desember 2026:
 
 | Bagian | Perintah | Hasil |
 | --- | --- | --- |
-| Backend | `npm.cmd test` | 564 tes lulus, 1 dilewati |
-| Frontend | `npm.cmd test` | 351 tes lulus |
+| Backend | `npm.cmd test` | 626 tes lulus, 1 dilewati |
+| Frontend | `npm.cmd test` | 353 tes lulus |
 
 Tes backend mencakup alur lengkap dengan layanan ML yang berjalan, jadi nyalakan layanan ML dulu. [CI](.github/workflows) menjalankan tes backend, frontend, dan ML serta membangun image Docker pada setiap perubahan di `main`. Gemini dan pengiriman Telegram juga sudah dicoba langsung di situs produksi.
 

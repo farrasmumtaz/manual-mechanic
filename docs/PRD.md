@@ -94,12 +94,12 @@ Status pada peta berasal dari monitor backend, bukan keputusan yang dihitung ula
 | Inferensi gagal | Status `ml_error`; tidak dinyatakan mesin rusak |
 | Flag komponen kritis | Status `kritis` |
 | Gangguan berkeyakinan cukup/anomali kuat | Status `waspada` sesuai aturan monitor |
-| Keyakinan agent tinggi dan risiko tidak tinggi | Rantai tindakan otomatis sesuai policy |
+| Keyakinan agent tinggi dan risiko tidak tinggi | Rekomendasi; tindakan dijalankan setelah supervisor menyetujui |
 | Keyakinan menengah | Klarifikasi dan/atau konfirmasi manusia |
 | Keyakinan rendah atau gangguan majemuk | Eskalasi ke senior |
 | Risiko tinggi | Persetujuan sebelum tindakan berisiko; guardrail berlaku juga pada tool |
 
-Ambang policy saat ini `CONF_ACT=0.8` dan `CONF_CONFIRM=0.5`; pemeriksaan normal, sensor, majemuk, dan risiko membuat alurnya lebih kaya daripada satu tabel ambang sederhana. Sumber aturan: `backend/src/agent/agent.service.ts`, `backend/src/monitor/monitor.service.ts`, dan `backend/src/tools/`.
+Ambang policy saat ini `CONF_ACT=0.8` dan `CONF_CONFIRM=0.5`; pemeriksaan normal, sensor, majemuk, dan risiko membuat alurnya lebih kaya daripada satu tabel ambang sederhana. Sumber aturan: `backend/src/agent/decision.policy.ts`, `backend/src/monitor/monitor.service.ts`, dan `backend/src/tools/`.
 
 Warna dan animasi tidak menyatakan motor benar-benar berputar atau berhenti. Status kritis adalah hasil analisis yang perlu diverifikasi, bukan konfirmasi kerusakan fisik.
 
