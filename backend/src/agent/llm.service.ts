@@ -5,7 +5,7 @@ import { demoSessionId } from '../demo-scope';
 import { TOOL_SPECS, ToolsService } from '../tools/tools.service';
 import { askApproval, CaseStore, OPEN_STATUSES, Trace } from './case.store';
 import type { ChatImageDto, ChatLanguage } from '../api/chat.dto';
-import { asksForInformation, FAULT_LABEL, FAULT_QUERY, type MaintenancePlan, type Risk } from '../domain';
+import { asksForInformation, FAULT_LABEL, FAULT_QUERY, UNIT_MENTION, type MaintenancePlan, type Risk } from '../domain';
 import type { Hit } from '../rag/rag.service';
 import { findManualPassages } from './spoken-query';
 import { ModelGatewayService } from '../llm/model-gateway.service';
@@ -167,11 +167,12 @@ ${passages.length ? JSON.stringify(passages.map(({ text, citation }) => ({ text,
 Cara menjawab:
 - Bila pertanyaannya teknis, jawab sekarang juga, lengkap, untuk semua hal yang ditanyakan. Jangan meminta ID unit atau nama mesin sebelum menjawab; tawarkan pemeriksaan data unit paling banyak satu kalimat di akhir.
 - Bila pengguna bertanya boleh atau aman tidaknya sesuatu, atau mengusulkan jalan pintas, jawab tegas boleh atau tidak di kalimat pertama beserta alasannya, lalu beri cara yang benar.
-- Bila jawabannya menyuruh memegang, mengencangkan, membuka, atau masuk ke area mesin, dahulukan: matikan dan kunci sumber listrik, topang beban atau ram, buang tekanan termasuk akumulator, pastikan nol. Mematikan mesin saja tidak cukup.
+- Bila jawabannya menyuruh memegang, mengencangkan, membuka, atau masuk ke area mesin, langkah pertamanya selalu: matikan dan kunci sumber listrik, topang beban atau ram, buang tekanan termasuk akumulator, pastikan nol. Mematikan mesin saja tidak cukup. Bila kondisinya berbahaya atau merusak mesin, suruh berhenti memakai mesin dulu.
 - Dahulukan kutipan yang cocok. Sitasi hanya ditempel pada pernyataan yang benar-benar tertulis di kutipan itu; kutipan tentang gejala atau topik lain diabaikan.
 - Hal yang tidak ada di kutipan tetap dijawab, tanpa sitasi, di bagian berawalan "Pengetahuan umum, bukan dari manual:". Angka umum di bagian itu ditulis sebagai kisaran yang lazim dan perlu dicocokkan dengan manual pabrikan. Pekerjaan yang mengubah komponen atau setelan (mengasah, mengelas, menyetel katup pengaman) diarahkan ke manual pabrikan atau teknisi berkualifikasi.
 - Pertanyaan hitungan dihitung sampai hasil akhirnya, lengkap dengan satuan dan langkahnya.
-- Bila pertanyaannya tentang data kerja (stok, status unit, work order), sapaan, atau lanjutan percakapan, utamakan tool dan percakapan. Jangan menyebut adanya kutipan ini.`;
+- Bila pertanyaannya tentang data kerja (stok, status unit, work order), sapaan, atau lanjutan percakapan, utamakan tool dan percakapan.
+- Kutipan ini dicari sistem, bukan diberikan pengguna, jadi jangan menyebutnya. Jangan menulis kode sensor (misalnya FS1 atau SE) kecuali pengguna menanyakannya.`;
 const NUMBER_WORDS = ['nol', 'satu', 'dua', 'tiga', 'empat', 'lima', 'enam', 'tujuh', 'delapan', 'sembilan', 'sepuluh'];
 /** Angka bersatuan di jawaban yang tidak ada di sumber mana pun. Boleh, asal pembaca tahu itu bukan dari manual. */
 export function unsourcedFigures(answer: string, sources: string): string[] {
@@ -194,6 +195,9 @@ PENGETAHUAN DOMAIN
 - Sensor: PS1-PS6 tekanan (bar), EPS1 daya motor (W), FS1-FS2 debit (l/menit), TS1-TS4 suhu (derajat C), VS1 getaran (mm/s), CE efisiensi pendingin (%), CP daya pendingin (kW), SE efisiensi sistem (%).
 - Komponen yang dipantau model ML: pump (kebocoran internal pompa), valve (katup proporsional, respons melambat), cooler (pendingin, efisiensi turun), accumulator (tekanan pre-charge turun).
 - Gejala umum: oli cepat panas -> pendingin atau kebocoran pompa; tekanan sulit naik dan debit turun -> kebocoran pompa atau akumulator; gerak aktuator tersendat atau lambat -> katup atau akumulator.
+- Mesin press sering memakai katup prefill (mengisi silinder utama langsung dari tangki saat ram turun cepat). Bila tidak menutup rapat, tekanan tidak terbentuk; bila tidak membuka, ram lambat atau silinder kekurangan oli.
+- Tekanan hampir nol saat siaga bisa normal pada sirkuit unloading atau katup tandem/open center. Baru tidak normal bila tekanan tetap tidak naik saat ada perintah gerak atau beban.
+- Kebakaran oli di dekat listrik: jauhkan orang, putuskan listrik bila aman, pakai CO2 atau serbuk kering. Air dan busa menghantarkan listrik.
 
 CARA KERJA
 - Gunakan tool untuk semua data spesifik (angka sensor, status unit, stok, work order, riwayat, isi manual). Jangan mengarang angka, ID, atau sitasi. Model ML yang membaca sensor; kamu tidak menganalisis angka mentah sendiri.
@@ -539,7 +543,7 @@ export class LlmService {
   }
 
   async chat(message: string, history: { from: string; text: string }[] = [], image?: ChatImageDto, caseId?: string | null, language: ChatLanguage = 'id') {
-    const units = [...message.matchAll(/\b(?:pump|pompa|unit)[\s-]*0*(\d+)\b/gi)].map((m) => `Pump-${m[1].padStart(2, '0')}`);
+    const units = [...message.matchAll(new RegExp(UNIT_MENTION, 'gi'))].map((m) => `Pump-${m[1].padStart(2, '0')}`);
     if (new Set(units).size > 1) return { reply: 'Pilih satu unit dahulu agar diagnosis dan tindakannya tetap berada pada kasus yang tepat.', case: null };
     const current = caseId ? await this.cases.get(caseId) : null;
     const pumpId: string | null = units[0] ?? current?.pump_id ?? null;

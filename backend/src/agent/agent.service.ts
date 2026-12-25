@@ -4,7 +4,7 @@ import { ChatImageDto, type ChatLanguage, validateChatImage } from '../api/chat.
 import { CONFIG } from '../config';
 import { DbService } from '../db/db.service';
 import { visibleInventory } from '../procurement/visible-inventory';
-import { asksForInformation, assessRisk, complaintFrom, FAULT_LABEL, FAULT_PART, FAULT_QUERY, FAULT_SKILL, KEYWORDS, NEGATORS, QUESTION, now, staleReading } from '../domain';
+import { asksForInformation, assessRisk, complaintFrom, FAULT_LABEL, FAULT_PART, FAULT_QUERY, FAULT_SKILL, KEYWORDS, NEGATORS, QUESTION, UNIT_MENTION, now, staleReading } from '../domain';
 import { classifyStatusState, StatusStore } from '../monitor/status.store';
 import { SimService } from '../sim/sim.service';
 import type { Hit } from '../rag/rag.service';
@@ -977,7 +977,7 @@ export class AgentService {
     if (attachment && (!useLlm || !this.llm.enabled)) throw new BadRequestException('Aktifkan Mode LLM yang sudah dikonfigurasi untuk membaca gambar.');
     if (caseId && !attachment) {
       const current = await this.cases.get(caseId);
-      const explicit = message.match(/\b(?:pump|pompa|unit)[\s-]*0*(\d+)\b/i);
+      const explicit = message.match(UNIT_MENTION);
       const sameUnit = !explicit || current?.pump_id === `Pump-${explicit[1].padStart(2, '0')}`;
       if (!sameUnit) caseId = null;
       if (sameUnit && caseId && !asksForInformation(message) && current?.mode !== 'llm' && current?.status === 'menunggu_klarifikasi') {
@@ -987,7 +987,7 @@ export class AgentService {
       }
     }
     const asksOpenOrders = /\b(?:work order|wo)\b/i.test(message) && /\b(?:terbuka|kebuka|aktif|berjalan|daftar|apa (?:aja|saja)|belum (?:selesai|beres|kelar))\b/i.test(message)
-      && !/\b(?:buat|buatkan|bikin|tutup|jadwalkan)\b|\b(?:pump|pompa|unit)[\s-]*0*\d+\b/i.test(message);
+      && !/\b(?:buat|buatkan|bikin|tutup|jadwalkan)\b/i.test(message) && !UNIT_MENTION.test(message);
     if (!attachment && (asksOpenOrders || (/^(?:(?:cek|lihat|berapa)\s+)?(?:stok|stock|persediaan)\b/i.test(message.trim()) && !asksAdvice(message)))) {
       const result = await this.chatPolicy(message, caseId);
       return { ...result, case: caseId ? await this.cases.get(caseId) : null };
@@ -1000,7 +1000,7 @@ export class AgentService {
         const err = String(e?.message ?? e).slice(0, 200);
         this.log.warn(`Mode LLM gagal pada chat: ${err}`);
         if (attachment) throw new ServiceUnavailableException('Gambar belum berhasil dianalisis. Coba kirim ulang.');
-        const hasUnit = /\b(?:pump|pompa|unit)[\s-]*0*\d+\b/i.test(message) || (caseId && (await this.cases.get(caseId))?.pump_id);
+        const hasUnit = UNIT_MENTION.test(message) || (caseId && (await this.cases.get(caseId))?.pump_id);
         if (!hasUnit) return { reply: await this.answerFromManual(message) ?? 'Jawaban LLM belum tersedia. Coba lagi nanti; tidak ada tindakan dijalankan.', case: null, llm_error: err };
         return { ...(await this.chatPolicy(message, caseId)), llm_error: err };
       }
@@ -1053,7 +1053,7 @@ export class AgentService {
         return { reply: r.summary || 'Jawaban diterima.', case: r };
       }
     }
-    const m = low.match(/\b(?:pompa|pump|unit)[\s-]*0*(\d+)\b/);
+    const m = low.match(UNIT_MENTION);
     if (m) {
       const pid = `Pump-${m[1].padStart(2, '0')}`;
       if (!(await this.tools.getPump(pid))) return { reply: `${pid} tidak terdaftar.`, case: null };

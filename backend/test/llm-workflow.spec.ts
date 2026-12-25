@@ -12,6 +12,7 @@ import { RagService } from '../src/rag/rag.service';
 import { SimService } from '../src/sim/sim.service';
 import { ToolsService } from '../src/tools/tools.service';
 import { CONFIG } from '../src/config';
+import { UNIT_MENTION } from '../src/domain';
 
 const response = (parts: unknown[]) => new Response(JSON.stringify({ candidates: [{ content: { parts } }] }), { status: 200 });
 const call = (name: string, args: Record<string, unknown>) => ({ functionCall: { name, args } });
@@ -96,6 +97,18 @@ it('reads open work orders from the system but leaves safety questions about sto
   expect(fetch).not.toHaveBeenCalled();
   expect((await agent.chat('stok selang tinggal yg 150 bar, mesin 210 bar, pasang dulu bisa?', null, true)).reply).toContain('Tidak boleh');
   expect((await agent.chat('stok seal kit yang bisa dipakai berapa?', null, true)).reply).toMatch(/^Stok: /);
+}));
+
+it.each([
+  ['Unit 3 oli panas', '3'], ['cek Pump-091, tekanan turun', '91'], ['pompa 2, bunyi kasar', '2'],
+  ['pompa 40 liter/menit, piston 100 mm', undefined], ['daya motor untuk pompa 60 lpm pada 180 bar', undefined], ['pompa 2 bulan udah jebol', undefined], ['pompa 7,5 kW', undefined],
+])('reads a unit number but not a measurement in: %s', (message, id) => {
+  expect(message.match(UNIT_MENTION)?.[1]).toBe(id);
+});
+
+it('joins answer parts without breaking words', async () => fixture(async () => {
+  jest.spyOn(global, 'fetch').mockResolvedValueOnce(response([{ text: 'Mode stand' }, { text: 'by normal.' }]));
+  expect((await llm.chat('Tekanan rendah saat pompa siaga normal?')).reply).toBe('Mode standby normal.');
 }));
 
 it('finds figures with a unit that no source contains', () => {

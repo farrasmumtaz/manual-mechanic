@@ -9,6 +9,8 @@ export function assessRisk(label: string, components: Record<string, { severity:
   return (components[label]?.severity ?? 0) >= 0.5 ? 'sedang' : 'rendah';
 }
 /** Kata perintah/pertanyaan dalam chat. Bila tidak ada yang tersisa setelah dibuang, pesan itu bukan keluhan. */
+/** Nomor unit yang disebut pengguna. "Pompa 40 liter/menit" atau "pompa 2 bulan" adalah ukuran, bukan nomor unit. */
+export const UNIT_MENTION = /\b(?:pump|pompa|unit)[\s-]*0*(\d+)\b(?![.,]\d|\s*(?:l|lt|ltr|lpm|liter|cc|ml|gpm|bar|psi|mpa|kw|kilowatt|watt|hp|pk|ton|kg|mm|cm|inch|inci|rpm|volt|v|ampere|jam|menit|detik|hari|minggu|bulan|tahun|buah|biji)\b|\s*%)/i;
 const NOT_COMPLAINT = /\b(?:tolong|mohon|coba|cek|check|periksa|lihat|tampilkan|analisis|analisa|diagnosis|diagnosa|status|kondisi(?:nya)?|bagaimana|gimana|apa|apakah|ada|masalah|saat|ini|sekarang|terkini|terbaru|untuk|pada|di|dan|yang|dong|ya|normal|sehat|aman|baik|pump|pompa|unit)\b|[\d\p{P}\p{S}]+/giu;
 export const complaintFrom = (message: string) => message.replace(NOT_COMPLAINT, ' ').trim() ? message : '';
 

@@ -211,7 +211,7 @@ export class GeminiProvider implements ModelProvider {
           const text = parts
             .filter((p) => typeof p?.text === 'string')
             .map((p) => String(p.text))
-            .join('\n');
+            .join('');
           return {
             provider: 'gemini',
             model,
