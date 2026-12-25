@@ -15,6 +15,8 @@ export interface MlRaw {
   anomaly: { score: number; threshold: number; is_anomaly: boolean };
   components: Record<string, CompResult>;
   source: string;
+  /** Tidak dikirim oleh layanan ML versi lama. */
+  model_version?: string | null;
   /** Fitur yang jauh di luar data latih; prediksinya tidak boleh dianggap andal. */
   out_of_range?: string[];
 }
@@ -23,6 +25,10 @@ export interface Analysis {
   is_anomaly: boolean; anomaly_score: number; threshold: number;
   label: Fault; confidence: number; probs: Record<string, number>;
   components: Record<string, CompResult>; flags: string[]; source: string; out_of_range?: string[];
+  model_version?: string | null;
+  /** Pembacaan yang dianalisis dan kapan ML menjalankannya. Hasil dari cache tetap memakai waktu aslinya. */
+  reading?: { snapshot_id: string; ts: number; features: Record<string, number> };
+  inferred_at?: number;
 }
 interface MlMetadata {
   source?: string;
@@ -135,6 +141,7 @@ export class MlService {
     return {
       ready: true, is_anomaly: raw.anomaly.is_anomaly, anomaly_score: raw.anomaly.score, threshold: raw.anomaly.threshold,
       label, confidence: probs[label], probs, components: comps, flags, source: raw.source, out_of_range: raw.out_of_range ?? [],
+      ...(raw.model_version ? { model_version: raw.model_version } : {}),
     };
   }
 }

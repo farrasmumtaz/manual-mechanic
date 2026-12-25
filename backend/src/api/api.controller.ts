@@ -4,11 +4,13 @@ import { AuthService, canSupervise } from '../auth/auth.service';
 import { CompleteWorkOrderDto } from './complete-work-order.dto';
 import { ChatDto } from './chat.dto';
 import { RatePolicy } from '../security/rate-policy';
-import { AnswerDto, AutoDto, DiagnoseDto, DropoutDto, FaultDto, RejectDto } from './operations.dto';
+import { AnswerDto, AutoDto, DiagnoseDto, DropoutDto, FaultDto, ApproveDto, RejectDto } from './operations.dto';
 import { AgentService } from '../agent/agent.service';
 import { buildCaseLifecycleTimeline, computeNextAction, formatMaintenanceOutcomes } from '../agent/case-lifecycle.builder';
 import { retrieveSimilarCases, type CbrCaseRecord } from '../agent/cbr/cbr.engine';
 import { assessLearningFeedback } from '../agent/learning/learning.agent';
+import { dangerPumps, isHeldRepair } from '../agent/assessment';
+import { withHistoryTrust } from '../agent/history-trust';
 import { buildCaseReport } from '../agent/case-report.builder';
 import { CaseStore } from '../agent/case.store';
 import { LlmService } from '../agent/llm.service';
@@ -58,10 +60,11 @@ export class ApiController {
 
   @Get('overview')
   async overview(@Req() req?: Request) {
-    const [pumps, wos, openCases, meta] = await Promise.all([
+    const [pumps, wos, openCases, dangers, meta] = await Promise.all([
       this.db.q('SELECT * FROM pumps ORDER BY id'),
       this.db.q("SELECT pump_id, COUNT(*) AS n FROM work_orders WHERE demo_session_id IS NOT DISTINCT FROM $1::text AND status NOT IN ('selesai','dibatalkan') GROUP BY pump_id", [demoId(req)]),
       this.db.q("SELECT DISTINCT ON (pump_id) id, pump_id FROM cases WHERE demo_session_id IS NOT DISTINCT FROM $1::text AND status IN ('diproses','menunggu_klarifikasi','menunggu_persetujuan') ORDER BY pump_id, created_at DESC, id DESC", [demoId(req)]),
+      dangerPumps(this.db, demoId(req)),
       this.ml.meta(),
       CONFIG.SIM_ENABLED ? Promise.resolve() : this.monitor.refreshOnRead(),
     ]);
@@ -69,7 +72,7 @@ export class ApiController {
     const out: any[] = [];
     for (const p of pumps) {
       const oc = openCases.find(c => c.pump_id === p.id);
-      out.push({ ...p, status: this.status.map[p.id] ?? { state: 'tidak ada data' }, open_work_orders: wmap[p.id] ?? 0, open_case: oc?.id ?? null });
+      out.push({ ...p, status: this.status.map[p.id] ?? { state: 'tidak ada data' }, open_work_orders: wmap[p.id] ?? 0, open_case: oc?.id ?? null, danger_case: dangers.get(p.id) ?? null });
     }
     return {
       pumps: out, auto: this.status.auto.enabled, llm_available: this.llm.enabled, llm_model: this.llm.enabled ? CONFIG.GEMINI_MODEL : null,
@@ -148,7 +151,7 @@ export class ApiController {
   async getCase(@Param('id') id: string, @Req() req?: Request) {
     const c = await this.cases.get(id);
     if (!c || (c.demo_session_id ?? null) !== demoId(req)) throw bad('kasus tidak ditemukan', 404);
-    return c;
+    return this.agent.withApproval(c);
   }
 
   @Get('cases/:id/context')
@@ -160,8 +163,9 @@ export class ApiController {
     const related = await this.db.client.maintenanceCase.findMany({ where: { pump_id: c.pump_id, demo_session_id, id: { not: id } }, orderBy: [{ created_at: 'desc' }, { id: 'desc' }], take: 10, select: { id: true, status: true, fault: true, created_at: true } });
     const orders = await this.db.client.workOrder.findMany({ where: { pump_id: c.pump_id, demo_session_id, status: { notIn: ['selesai', 'dibatalkan'] } }, orderBy: [{ created_at: 'desc' }, { id: 'desc' }], take: 50, include: { technician: { select: { name: true } } } });
     const recentClosed = await this.db.client.workOrder.findMany({ where: { pump_id: c.pump_id, demo_session_id, status: { in: ['selesai', 'dibatalkan'] } }, orderBy: [{ created_at: 'desc' }, { id: 'desc' }], take: 10, include: { technician: { select: { name: true } } } });
+    const danger = (await dangerPumps(this.db, demo_session_id)).has(c.pump_id);
     const plan = c.plan;
-    let preview: { title: string; priority: string; part: string | null; stock: number | null; inventory_found: boolean; skill: string; senior: boolean; existing_order: string | null } | null = null;
+    let preview: { title: string; priority: string; part: string | null; stock: number | null; inventory_found: boolean; skill: string; senior: boolean; existing_order: string | null; purchase_request: 'will_create' | 'held' | null } | null = null;
     if (plan && FAULT_LABEL[plan.fault]) {
       const component = await this.tools?.componentForDiagnosis(c.pump_id, plan.fault, id);
       const candidate = FAULT_PART[plan.fault];
@@ -170,7 +174,7 @@ export class ApiController {
       const part = inventory?.name ?? null;
       const title = `${FAULT_LABEL[plan.fault]} pada ${c.pump_id}`;
       const existing = await this.db.client.workOrder.findFirst({ where: { pump_id: c.pump_id, demo_session_id, title, status: { notIn: ['selesai', 'dibatalkan'] } }, select: { id: true } });
-      preview = { title, priority: ['rendah', 'sedang', 'tinggi'].includes(plan.risk) ? plan.risk : 'sedang', part: part || null, stock: inventory ? Number(inventory.stock) : null, inventory_found: !!inventory, skill: FAULT_SKILL[plan.fault] ?? 'mekanik', senior: plan.risk === 'tinggi', existing_order: existing?.id ?? null };
+      preview = { title, priority: ['rendah', 'sedang', 'tinggi'].includes(plan.risk) ? plan.risk : 'sedang', part: part || null, stock: inventory ? Number(inventory.stock) : null, inventory_found: !!inventory, skill: FAULT_SKILL[plan.fault] ?? 'mekanik', senior: plan.risk === 'tinggi', existing_order: existing?.id ?? null, purchase_request: !inventory || inventory.available ? null : this.tools?.purchaseRequestHeld(c.state) ? 'held' : 'will_create' };
     }
     let procurement_readiness: any = null;
     if (this.tools && typeof this.tools.check_procurement_readiness === 'function') {
@@ -236,7 +240,7 @@ export class ApiController {
           take: 20,
         })
       : [];
-    const outcomes = formatMaintenanceOutcomes(historyRowsCtx, isDemo);
+    const outcomes = formatMaintenanceOutcomes(await withHistoryTrust(this.db, historyRowsCtx), isDemo);
     const lifecycle_timeline = buildCaseLifecycleTimeline({
       kase: c,
       verifications: caseVerifications,
@@ -245,6 +249,9 @@ export class ApiController {
       auditEvents: caseAudits,
       outcomes,
     });
+    // Dibaca saat ditampilkan dan tidak disimpan ke kasus, jadi tidak ikut bukti, keyakinan, atau persetujuan.
+    const simulation_reference = isDemo && c.pump_id && this.tools?.simulationReference
+      ? await this.tools.simulationReference(c.pump_id, c.component_id ?? null, c.fault ?? null) : null;
     const next_action = computeNextAction({
       caseId: id,
       status: c.status,
@@ -256,7 +263,7 @@ export class ApiController {
       purchaseOrders: casePos,
     });
 
-    return { related, orders: orders.map((order) => ({ ...order, technician: order.technician?.name ?? null })), recent_closed: recentClosed.map((order) => ({ ...order, technician: order.technician?.name ?? null })), preview, procurement_readiness, lifecycle_timeline, next_action, outcomes };
+    return { related, orders: orders.map((order) => ({ ...order, danger_hold: isHeldRepair(order, danger), technician: order.technician?.name ?? null })), recent_closed: recentClosed.map((order) => ({ ...order, technician: order.technician?.name ?? null })), preview, procurement_readiness, lifecycle_timeline, next_action, outcomes, simulation_reference };
   }
 
   @Get('cases/:id/learning')
@@ -273,7 +280,7 @@ export class ApiController {
           take: 1,
         })
       : [];
-    const h = histRows[0];
+    const [h] = await withHistoryTrust(this.db, histRows);
     const assessment = assessLearningFeedback({
       feedback_id: h?.id ? `FB-${h.id}` : `FB-${id}`,
       case_id: id,
@@ -308,7 +315,7 @@ export class ApiController {
           take: 200,
         })
       : [];
-    const candidates: CbrCaseRecord[] = (rows ?? []).map((r: any) => ({
+    const candidates: CbrCaseRecord[] = (await withHistoryTrust(this.db, rows ?? [])).map((r: any) => ({
       case_id: String(r.id ?? r.case_id ?? ''),
       pump_id: String(r.pump_id ?? ''),
       component_id: r.component_id ?? null,
@@ -317,9 +324,9 @@ export class ApiController {
       root_cause: r.root_cause ?? null,
       maintenance_action: r.action ?? null,
       spare_parts_used: r.part_used ? [String(r.part_used)] : [],
-      verified: Boolean(r.verified ?? r.verified_by),
+      verified: Boolean(r.verified),
       verified_at: r.verified_at ?? null,
-      outcome_status: r.outcome_status === 'unsuccessful' || r.outcome_status === 'partial' ? r.outcome_status : r.verified_by ? 'successful' : 'unknown',
+      outcome_status: r.outcome_status === 'unsuccessful' || r.outcome_status === 'partial' ? r.outcome_status : r.verified && r.verified_by ? 'successful' : 'unknown',
       is_demo: Boolean(r.demo_session_id),
       demo_session_id: r.demo_session_id ?? null,
       provenance: 'case_history',
@@ -475,7 +482,7 @@ export class ApiController {
           take: 20,
         })
       : [];
-    const outcomes = formatMaintenanceOutcomes(historyRows, isDemo);
+    const outcomes = formatMaintenanceOutcomes(await withHistoryTrust(this.db, historyRows), isDemo);
 
     let procurementReadiness: any = null;
     if (c.pump_id && this.tools && typeof this.tools.check_procurement_readiness === 'function') {
@@ -511,13 +518,19 @@ export class ApiController {
     return this.fail(await this.agent.continueCase(id, b.text));
   }
 
+  /** Pelaku untuk catatan audit: akun yang masuk, atau peran demo. */
+  private async actor(req?: Request, role?: string) {
+    const user = req && typeof this.auth?.current === 'function' ? await this.auth.current(req) : null;
+    return { name: user?.username ?? (role || 'supervisor'), role: user?.role ?? (role || 'supervisor') };
+  }
+
   @Post('cases/:id/approve')
   @SetMetadata('roles', ['supervisor'])
-  async approve(@Param('id') id: string, @Headers('x-role') role?: string, @Req() req?: Request) {
+  async approve(@Param('id') id: string, @Headers('x-role') role?: string, @Req() req?: Request, @Body() b?: ApproveDto) {
     this.needSupervisor(role);
     await this.ownCase(id, req);
-    const actor = req && typeof this.auth?.current === 'function' ? (await this.auth.current(req))?.username ?? (role || 'supervisor') : (role || 'supervisor');
-    return this.fail(await this.agent.approve(id, actor));
+    const actor = await this.actor(req, role);
+    return this.fail(await this.agent.approve(id, actor.name, b?.version ?? null, actor.role));
   }
 
   @Post('cases/:id/reject')
@@ -525,7 +538,8 @@ export class ApiController {
   async reject(@Param('id') id: string, @Body() b: RejectDto, @Headers('x-role') role?: string, @Req() req?: Request) {
     this.needSupervisor(role);
     await this.ownCase(id, req);
-    return this.fail(await this.agent.reject(id, b?.note ?? ''));
+    const actor = await this.actor(req, role);
+    return this.fail(await this.agent.reject(id, b?.note ?? '', actor.name, actor.role));
   }
 
   @Get('work-orders')

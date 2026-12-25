@@ -41,6 +41,27 @@ Simpan Markdown di `backend/knowledge` dan metadata JSON dengan nama dasar yang 
 
 Kunci di `locations` mengikuti judul lengkap setelah `##`. Dokumen spesifik masuk pemeringkatan jika instance, produsen, model, dan seri cocok, serta bukti applicability tersedia. Gunakan `"scope": "general"` untuk referensi umum. Setiap hasil menyertakan cakupan dan lokasi kutipan. Simpan revisi sebagai dokumen terpisah dan tinjau ulang applicability ketika revisi berubah. Register tahap ini dikelola melalui berkas repo dan dimuat ketika indeks dibangun ulang.
 
+## Asal bukti manual dan referensi simulasi
+
+Setiap kutipan manual membawa `provenance`:
+
+| Nilai | Arti | Dipakai sebagai bukti |
+| --- | --- | --- |
+| `VERIFIED_OEM` | Manual pabrikan yang lolos `manualMatches()` untuk instance terverifikasi | Ya |
+| `GENERAL_KNOWLEDGE` | Panduan umum atau makalah ilmiah | Hanya referensi umum |
+| `SIMULATION_REFERENCE` | Manual acuan untuk aset simulasi | Tidak pernah |
+
+Manual `VERIFIED_OEM` yang relevan (skor minimal 0,08) ditambahkan satu bagian bila kalah peringkat dari panduan umum. Panduan umum tidak digeser, dan manual yang tidak relevan tidak dipaksakan.
+
+Referensi simulasi hanya ditampilkan pada detail komponen dan kasus aset simulasi. Isinya dibaca saat halaman dibuka dan tidak disimpan ke kasus, sehingga tidak mengubah identitas, keyakinan ML, kecukupan bukti, persetujuan, atau kecocokan part. Pump-01 memakai Bosch Rexroth A10VSO seri 52 (RE 92703-01-B, bagian 1.1, halaman 5/60). Data sensornya tetap simulasi berbasis dataset UCI, bukan data operasi A10VSO.
+
+Untuk menambah komponen simulasi lain:
+
+1. Isi `coverage` pada manifest dokumen sesuai cakupan yang tertulis di dokumen aslinya, lalu jalankan `backend/scripts/ingest-knowledge-doc.mjs`. Contoh: `"coverage": [{ "model": "A10VSO", "series": ["52"], "source": "Bagian 1.1, halaman 5/60" }]`.
+2. Tambah satu baris di `DEMO_SIMULATION_REFERENCES` (`backend/src/db/v2-seed.ts`). Produsen, nomor dokumen, revisi, model, dan seri harus sama persis dengan metadata dokumen.
+
+Seed hanya mengisi `public_evidence` yang masih kosong pada komponen berstatus `simulated`. Produksi memakai `SEED_DEMO_DATA=false`, jadi datanya perlu diisi lewat langkah terpisah yang disetujui.
+
 ## Strategi migrasi
 
 1. Uji pada basis data terisolasi dengan skema sebelumnya dan data representatif. Periksa jumlah record dan ikatan work order, verifikasi, PO, dan riwayat sebelum serta sesudah migrasi.

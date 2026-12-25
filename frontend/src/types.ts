@@ -17,6 +17,8 @@ export interface Pump {
   is_demo?: boolean;
   id: string; name: string; location: string; model: string; criticality: string;
   status: PumpStatus; open_work_orders: number; open_case: string | null;
+  /** Case whose danger report is still unresolved on this machine; it outranks any sensor reading. */
+  danger_case?: string | null;
 }
 export interface Overview {
   pumps: Pump[]; auto: boolean; llm_available: boolean; llm_model: string | null; db: string; tick_seconds: number; simulator: boolean;
@@ -62,17 +64,34 @@ export interface PreliminaryHypothesis {
   rationale: string;
   limitation: string;
 }
+export interface AssessmentChange { code: 'fault' | 'recovered' | 'risk' | 'multiple_faults' | 'out_of_range' | 'low_confidence' | 'component' | 'action' | 'part'; from: string | null; to: string | null }
+/** One saved check of the machine. The three times differ: sensor read, model run, decision made. */
+export interface CaseAssessment {
+  id: string; version: number; status: 'complete' | 'sensor_invalid' | 'stale' | 'unavailable'; fault: string | null;
+  reading_ts: number | null; inferred_at: number | null; assessed_at: number; normal_basis?: 'simulation' | 'sensor' | null;
+}
+export interface CaseApproval {
+  version: number | null; ready: boolean;
+  hold: 'danger' | 'sensor_invalid' | 'stale' | 'unavailable' | 'recovered' | 'changed' | 'unversioned' | 'no_plan' | null;
+  changes: AssessmentChange[];
+}
 export interface Case {
   id: string; pump_id: string | null; status: string; fault: string | null; confidence: number | null; risk: string | null;
   summary: string | null; created_at: number; mode: string;
   /** The machine part the case is tied to; only the single-case endpoint returns it. */
   component_id?: string | null;
-  trace?: TraceItem[]; question?: string | null; plan?: { fault: string; confidence: number; risk: string; citation: string; advice?: string } | null; probs?: Record<string, number> | null;
+  trace?: TraceItem[]; question?: string | null; plan?: { fault: string; confidence: number; risk: string; citation: string; citation_section?: string | null; advice?: string } | null; probs?: Record<string, number> | null;
   evidence_summary?: EvidenceSummary | null;
   investigation_mode?: 'sensor_based' | 'observation_based';
   sensor_availability?: 'available' | 'invalid' | 'unavailable' | 'unknown' | null;
   ml_execution_status?: 'executed' | 'skipped_observation_mode' | 'failed_service_unavailable' | 'not_run' | null;
   preliminary_hypotheses?: PreliminaryHypothesis[] | null;
+  /** Whether the plan on screen can be approved; only while the case waits for approval. */
+  approval?: CaseApproval | null;
+  assessments?: CaseAssessment[];
+  /** Set when an approval was held: nothing was carried out. */
+  hold?: CaseApproval['hold']; message?: string;
+  state?: { highest_observed_risk?: string | null; danger_active?: boolean; danger_inspection?: { root_cause: string; action: string; post_check_result: string; work_order: string } | null } | null;
 }
 export interface ProcurementReadiness {
   status: 'ready_for_draft_po' | 'stock_sufficient' | 'blocked';
@@ -127,17 +146,20 @@ export interface CaseContext {
   related: { id: string; status: string; fault: string | null; created_at: number }[];
   orders: WorkOrder[];
   recent_closed: WorkOrder[];
-  preview: { title: string; priority: string; part: string | null; stock: number | null; inventory_found: boolean; skill: string; senior: boolean; existing_order: string | null } | null;
+  preview: { title: string; priority: string; part: string | null; stock: number | null; inventory_found: boolean; skill: string; senior: boolean; existing_order: string | null; purchase_request?: 'will_create' | 'held' | null } | null;
   procurement_readiness?: ProcurementReadiness | null;
   lifecycle_timeline?: LifecycleEvent[];
   next_action?: WorkflowNextAction | null;
   outcomes?: MaintenanceOutcome[];
+  simulation_reference?: SimulationReference | null;
 }
 export interface WorkOrder {
   id: string; pump_id: string; case_id: string; title: string; description: string; priority: string; status: string;
   technician: string | null; scheduled_at: string | null; part: string; created_at: number;
   technician_id?: string | null; assignment_reason?: string | null;
   can_complete?: boolean;
+  /** A repair that must stop while the machine has an unresolved danger report. */
+  danger_hold?: boolean;
   component_id?: string | null;
 }
 export interface AssignmentOptions {
@@ -259,15 +281,27 @@ export interface TechnicalVerification {
   updated_at?: string;
 }
 
+export type ManualProvenance = 'VERIFIED_OEM' | 'SIMULATION_REFERENCE' | 'GENERAL_KNOWLEDGE';
+/** Manual acuan mesin simulasi. Bukan bukti diagnosis dan bukan identitas terpasang. */
+export interface SimulationReference {
+  provenance: 'SIMULATION_REFERENCE';
+  product: { manufacturer: string; model: string; series: string };
+  document: { title: string; manufacturer: string; document_number: string; revision: string; url: string };
+  coverage_source: string;
+  sections: { citation: string; heading: string; locator: string; text: string; score: number; location?: { section?: string; pdf_page?: number; printed_page?: string } }[];
+}
+
 export interface AssetComponentDetail extends AssetComponentSummary {
   representative_visual_notice: string;
   sensor_evidence: { timestamp: string; readings: Record<string, number>; nominal: Record<string, number> } | null;
   manual_references: {
     citation: string; heading: string; excerpt: string; score: number;
     scope: 'general' | 'specific';
+    provenance?: ManualProvenance;
     document?: { manufacturer?: string; document_number?: string; revision?: string; url?: string };
     location?: { section?: string; pdf_page?: number; printed_page?: string };
   }[];
+  simulation_reference?: SimulationReference | null;
   maintenance_history: { id: string; ts: string | null; fault: string | null; root_cause: string | null; action: string | null; part_used: string | null; verified: boolean }[];
   compatible_parts: CompatiblePart[];
   stock_availability: {

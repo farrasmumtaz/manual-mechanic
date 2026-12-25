@@ -129,14 +129,14 @@ export const api = {
   ) => post<Case>('/diagnose', { pump_id, complaint, use_llm, ...opts }),
   chat: (message: string, case_id: string | null, use_llm: boolean, history: { from: string; text: string }[] = [], image?: ChatImage) => post<{ reply: string; case: Case | null; llm_error?: string; action_summary?: ActionSummary | null; action_summary_error?: string }>('/chat', { message, case_id, use_llm, history, image, language: language() } satisfies ChatRequest),
   answer: (id: string, text: string) => post<Case>(`/cases/${encodeURIComponent(id)}/answer`, { text }),
-  approve: (id: string) => post<Case>(`/cases/${encodeURIComponent(id)}/approve`),
+  approve: (id: string, version?: number | null) => post<Case>(`/cases/${encodeURIComponent(id)}/approve`, version == null ? {} : { version }),
   reject: (id: string, note: string) => post<Case>(`/cases/${encodeURIComponent(id)}/reject`, { note }),
   triage: () => post<{ ranking: unknown[]; cases: { pump_id: string; case_id?: string | null; status?: string }[] }>('/triage'),
   workOrders: (signal?: AbortSignal) => req<WorkOrder[]>('/work-orders', { signal }),
   assignmentOptions: (id: string, signal?: AbortSignal) => req<AssignmentOptions>(`/work-orders/${encodeURIComponent(id)}/assignment`, { signal }),
   assignTechnician: (id: string, technician_id: string | null, expected_technician_id: string | null) => post<AssignmentResult>(`/work-orders/${encodeURIComponent(id)}/assign`, { technician_id, expected_technician_id }),
   complete: (id: string, root_cause: string, action: string, v2?: { part_used?: string; part_installed?: boolean; post_check_result?: string; verified_for_rag?: boolean }) =>
-    post(`/work-orders/${encodeURIComponent(id)}/complete`, { root_cause, action, ...v2 }),
+    post<{ ok?: boolean; pending_review?: boolean; message?: string }>(`/work-orders/${encodeURIComponent(id)}/complete`, { root_cause, action, ...v2 }),
   verifyCaseHistory: (id: string) => post<{ id: string; verified: boolean; note: string }>(`/case-history/${encodeURIComponent(id)}/verify`),
   inventory: (signal?: AbortSignal) => req<InventoryItem[]>('/inventory', { signal }),
   createPart: (data: InventoryItem) => post<InventoryItem>('/inventory', data),
@@ -243,7 +243,7 @@ export interface KnowledgeDocumentSummary {
   source_sha256: string | null;
   rights_status: string | null;
   applicability_count: number;
-  applicability_status: 'unverified_runtime_empty' | 'verified_assets_mapped' | 'general_reference';
+  applicability_status: 'unverified_runtime_empty' | 'mapping_unverified' | 'verified_assets_mapped' | 'general_reference';
   chunk_count: number;
   sections: { section: string; heading: string; pdf_page?: number; printed_page?: string }[];
 }

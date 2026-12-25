@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { api } from '../api';
 import type { Overview } from '../types';
 import { jobTitle, poName, type Task, type TaskTarget, type UiRole, type useTasks } from '../tasks';
+import { alertState } from '../plain';
 import { useUnsavedChanges } from '../useUnsavedChanges';
 import LoadingSkeleton from './LoadingSkeleton';
 import WorkOrderAssignment from './WorkOrderAssignment';
@@ -62,7 +63,7 @@ export default function MyTasks({ role, tasks, ov, flash, onChanged, onOpen, onN
   };
   const [first, ...rest] = tasks.items;
   const buying = role === 'procurement';
-  const count = (state: string) => ov?.pumps.filter(p => p.status.state === state).length ?? 0;
+  const count = (state: string) => ov?.pumps.filter(p => alertState(p) === state).length ?? 0;
   const noun = buying ? 'pesanan' : 'hal';
   const critical = buying ? 0 : count('kritis');
   const unknown = !buying && !ov;

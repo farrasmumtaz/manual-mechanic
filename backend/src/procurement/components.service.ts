@@ -1,5 +1,6 @@
 import { BadRequestException, ConflictException, Injectable, NotFoundException } from '@nestjs/common';
 import { randomUUID } from 'node:crypto';
+import { withHistoryTrust } from '../agent/history-trust';
 import { CONFIG } from '../config';
 import { DbService } from '../db/db.service';
 import { shelfStock } from '../demo-scope';
@@ -8,7 +9,7 @@ import { FAULT_LABEL, FAULT_QUERY, now } from '../domain';
 import { StatusStore } from '../monitor/status.store';
 import { RagService } from '../rag/rag.service';
 import { SimService } from '../sim/sim.service';
-import type { AssetComponent, Pump } from '../generated/prisma/client';
+import type { AssetComponent, Prisma, Pump } from '../generated/prisma/client';
 import { eligibleCompatibility } from './component-compatibility';
 import type { ComponentIdentityDto, CreateComponentDto, HpuIdentityDto, IdentityEvidenceDto } from './procurement.dto';
 import { AuditService } from './audit.service';
@@ -125,7 +126,10 @@ export class ComponentsService {
       const row = await this.db.client.assetComponent.findUnique({ where: { id: componentId }, include: { pump: true } });
       if (!row) throw new NotFoundException('Instance komponen tidak ditemukan.');
       const identity = this.identityData(dto, row.pump, actor);
-      const data = identity.public_evidence ? { public_evidence: identity.public_evidence } : identity;
+      const previous = row.public_evidence as { document?: string; revision?: string | null; product?: Prisma.JsonObject } | null;
+      const sameDocument = previous?.document === identity.public_evidence?.document && previous?.revision === identity.public_evidence?.revision;
+      const data = identity.public_evidence
+        ? { public_evidence: { ...identity.public_evidence, ...(sameDocument && previous?.product ? { product: previous.product } : {}) } } : identity;
       const changed = !identity.public_evidence && ((identity.identity_evidence && Object.entries(identity.identity_evidence).some(([key, value]) => (row.identity_evidence as Record<string, unknown> | null)?.[key] !== value)) || row.manufacturer !== identity.manufacturer || row.model !== identity.model
         || row.series !== identity.series || row.installed_part_number !== identity.installed_part_number
         || row.identity_status !== identity.identity_status);
@@ -225,7 +229,9 @@ export class ComponentsService {
 
     const manualRefs = await this.rag.search(FAULT_QUERY[component.component_key] ?? component.name, 3, 'manual', component);
 
-    const historyRows = await this.db.client.caseHistory.findMany({
+    const simulationReference = await this.rag.simulationReference(FAULT_QUERY[component.component_key] ?? component.name, component);
+
+    const historyRows = await withHistoryTrust(this.db, await this.db.client.caseHistory.findMany({
       where: {
         pump_id: component.pump_id,
         component_id: component.id,
@@ -233,7 +239,7 @@ export class ComponentsService {
       },
       orderBy: { ts: 'desc' },
       take: 5,
-    });
+    }));
 
     const latestVerification = await this.db.client.technicalVerification.findFirst({
       where: { component_id: component.id, demo_session_id: demoSessionId },
@@ -258,9 +264,11 @@ export class ComponentsService {
         excerpt: h.text.slice(0, 260),
         score: h.score,
         scope: h.scope,
+        provenance: h.provenance,
         document: h.document,
         location: h.location,
       })),
+      simulation_reference: simulationReference,
       maintenance_history: historyRows.map((h) => ({
         id: h.id,
         ts: h.ts ? new Date(h.ts * 1000).toISOString() : null,

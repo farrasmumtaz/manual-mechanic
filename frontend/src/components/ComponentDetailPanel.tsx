@@ -5,6 +5,7 @@ import type { AssetComponentDetail, ComponentDisplayState } from '../types';
 import { errorMessage } from '../usePolling';
 import { FAULT, guess, num } from '../plain';
 import { SENSORS_3D } from '../scene/hydraulicConfig';
+import SimulationReference from './SimulationReference';
 import { Badge } from './ui';
 import { locale, translate, translateList } from '../i18n/translate';
 
@@ -67,7 +68,7 @@ export default function ComponentDetailPanel({ componentId, onClose, onOpenProcu
         <div className="component-detail-body">
           <p>{explain(data)}</p>
           <dl className="facility-facts">
-            {['kuning', 'merah'].includes(data.display_state) && <div><dt>Keyakinan sistem</dt><dd>{guess(data.model_confidence)}</dd></div>}
+            {['kuning', 'merah'].includes(data.display_state) && <div><dt>Skor model (eksperimental)</dt><dd>{guess(data.model_confidence)}</dd></div>}
             <div><dt>Pemeriksaan teknisi</dt><dd>{CONFIRM_LABEL[data.technician_confirmation] ?? data.technician_confirmation}</dd></div>
             {stock && <div><dt>Suku cadang di gudang</dt><dd>{stock.name}: {stock.available_stock > 0 ? `${num(stock.available_stock)} tersedia di ${stock.location}` : 'stok kosong'}{stock.reserved_stock > 0 ? ` (${num(stock.reserved_stock)} sudah disisihkan)` : ''}</dd></div>}
           </dl>
@@ -79,7 +80,7 @@ export default function ComponentDetailPanel({ componentId, onClose, onOpenProcu
               <ul className="compact-list">
                 {data.manual_references.map((ref) => (
                   <li key={ref.citation}>
-                    <strong>{ref.citation.replace(/, referensi (umum|khusus).*$/, '')}</strong> {ref.scope === 'specific' ? '(khusus mesin ini)' : '(umum)'}
+                    <strong>{ref.citation.replace(/, referensi (umum|khusus).*$/, '')}</strong> {ref.provenance === 'VERIFIED_OEM' ? '(manual pabrikan, kecocokan terverifikasi)' : '(umum)'}
                     <div>{cut(ref.excerpt)}</div>
                     {ref.document?.url && /^https?:\/\//i.test(ref.document.url) && <a href={ref.document.url} target="_blank" rel="noreferrer">Buka dokumen{ref.document.manufacturer ? ` ${ref.document.manufacturer}` : ''}</a>}
                   </li>
@@ -87,6 +88,8 @@ export default function ComponentDetailPanel({ componentId, onClose, onOpenProcu
               </ul>
             </div>
           )}
+
+          {data.simulation_reference && <SimulationReference reference={data.simulation_reference} />}
 
           {data.maintenance_history.length > 0 && (
             <div className="component-section">

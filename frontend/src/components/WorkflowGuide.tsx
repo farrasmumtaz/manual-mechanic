@@ -1,5 +1,5 @@
 import type { Tab } from '../navigation';
-import { roleName } from '../plain';
+import { alertState, roleName } from '../plain';
 import type { UiRole } from '../tasks';
 import type { Overview } from '../types';
 import Sheet from './Sheet';
@@ -19,14 +19,14 @@ export default function WorkflowGuide({ open, onClose, ov, role, demo, onSelectC
   onSelectCriticalUnit: (pumpId: string) => void; onOpenCase: (caseId: string) => void; onNavigate: (tab: Tab) => void;
 }) {
   if (!open) return null;
-  const urgent = role === 'procurement' ? [] : ov?.pumps.filter((p) => p.status.state === 'kritis' || p.status.state === 'waspada') ?? [];
-  const worst = urgent.find((p) => p.status.state === 'kritis') ?? urgent[0];
+  const urgent = role === 'procurement' ? [] : ov?.pumps.filter((p) => ['kritis', 'waspada'].includes(alertState(p))) ?? [];
+  const worst = urgent.find((p) => p.danger_case) ?? urgent.find((p) => p.status.state === 'kritis') ?? urgent[0];
   const leave = (run: () => void) => { run(); onClose(); };
   return <Sheet title="Panduan singkat" closeLabel="Tutup panduan" onClose={onClose} wide>
     <p>Langkah kerja untuk {roleName[role].toLowerCase()}{demo ? ' (mode demo)' : ''}.</p>
     <ol className="welcome-steps">{WELCOME_STEPS[role].map(([title, text], i) => <li key={title}><span className="job-num" aria-hidden="true">{i + 1}</span><div><b>{title}</b><p>{text}</p></div></li>)}</ol>
     <p className="row wrap"><button type="button" className="btn" onClick={() => leave(() => onNavigate('tugas'))}>Buka Tugas saya</button>
-      {worst && (worst.open_case ? <button type="button" className="btn" onClick={() => leave(() => onOpenCase(worst.open_case!))}>Lihat masalah {worst.id}</button> : <button type="button" className="btn" onClick={() => leave(() => onSelectCriticalUnit(worst.id))}>Lihat {worst.id} di peta</button>)}</p>
+      {worst && ((worst.danger_case ?? worst.open_case) ? <button type="button" className="btn" onClick={() => leave(() => onOpenCase((worst.danger_case ?? worst.open_case)!))}>Lihat masalah {worst.id}</button> : <button type="button" className="btn" onClick={() => leave(() => onSelectCriticalUnit(worst.id))}>Lihat {worst.id} di peta</button>)}</p>
     <h3>Pertanyaan yang sering muncul</h3>
     <div className="guide-questions">{QUESTIONS.filter((x) => !x.roles || x.roles.includes(role)).map((x) => <details key={x.q}><summary>{x.q}</summary><p>{x.a}</p></details>)}</div>
   </Sheet>;

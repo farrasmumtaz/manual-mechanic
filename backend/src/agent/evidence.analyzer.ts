@@ -1,5 +1,5 @@
 import { CONFIG } from '../config';
-import { FAULT_LABEL, now } from '../domain';
+import { FAULT_LABEL, now, verifiedManual } from '../domain';
 import { namedArea, readObservations, reportsHeat, reportsSymptom, unclearHeat } from './observation';
 
 export const EVIDENCE_SCHEMA_VERSION = '1.0' as const;
@@ -122,6 +122,7 @@ export interface EvidenceAnalysisInput {
     locator: string;
     citation: string;
     scope?: string;
+    provenance?: string;
   }>;
   historyCases?: Array<{
     id: string;
@@ -274,12 +275,12 @@ export function analyzeEvidence(input: EvidenceAnalysisInput): EvidenceSummary {
       code: 'COMPONENT_IDENTITY_UNVERIFIED',
       severity: 'warning',
       affected_decision: 'procurement',
-      message: 'Identitas model/seri komponen belum terverifikasi; manual spesifik dan pengadaan part ditahan hingga verifikasi.',
+      message: 'Identitas model/seri komponen belum terverifikasi; manual spesifik dan pesanan ke supplier ditahan hingga verifikasi.',
     });
   }
 
-  const manualHits = input.manualHits ?? [];
-  const specificHit = manualHits.find((h) => h.scope === 'specific');
+  const manualHits = (input.manualHits ?? []).filter((h) => h.provenance !== 'SIMULATION_REFERENCE');
+  const specificHit = verifiedManual(manualHits);
   items.push({
     id: 'EV-MANUAL',
     kind: 'manual',
@@ -328,7 +329,7 @@ export function analyzeEvidence(input: EvidenceAnalysisInput): EvidenceSummary {
       code: 'TECHNICAL_VERIFICATION_MISSING',
       severity: 'warning',
       affected_decision: 'procurement',
-      message: 'Verifikasi teknis komponen/part oleh teknisi belum tercatat; draf PO memerlukan verifikasi teknis.',
+      message: 'Verifikasi teknis komponen/part oleh teknisi belum tercatat; pesanan ke supplier memerlukan verifikasi teknis.',
     });
   }
 

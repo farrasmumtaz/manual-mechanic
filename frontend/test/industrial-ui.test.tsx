@@ -20,13 +20,13 @@ const noReadings = () => vi.spyOn(api, 'readings').mockResolvedValue({ pump: ove
 const deck = (ov: Overview) => <ControlDeck ov={ov} focusId={null} onOpenCase={() => {}} onOpenCases={() => {}} onSelect={() => {}} onOpenBoard={() => {}} />;
 
 describe('Kartu ruang kendali', () => {
-  it('menyebut keyakinan model, bukan persentase kerusakan', async () => {
+  it('menyebut skor model sebagai angka eksperimental, bukan ketepatan diagnosis', async () => {
     vi.spyOn(api, 'cases').mockResolvedValue([kase({})]);
     noReadings();
     render(deck(overview({ state: 'kritis', label: 'pump', confidence: 0.82 })));
     expect(screen.getByText('perlu tindakan')).toBeTruthy();
     expect(screen.getByText('Dugaan kuat')).toBeTruthy();
-    expect(screen.getByText(/bukan persentase kerusakan/)).toBeTruthy();
+    expect(screen.getByText(/Skor model 82% \(eksperimental\), bukan ukuran ketepatan diagnosis/)).toBeTruthy();
     expect(await screen.findByText('Supervisor')).toBeTruthy();
     expect(screen.getByRole('button', { name: 'Buka C-0001' })).toBeTruthy();
   });

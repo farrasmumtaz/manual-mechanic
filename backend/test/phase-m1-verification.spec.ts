@@ -16,6 +16,7 @@ function makeInMemoryHarness(initialCases: Record<string, any> = {}) {
       analysis: { probs: { pump: 0.9, normal: 0.1 } },
       decision: { probs: { pump: 0.9, normal: 0.1 }, risk: pumpId === 'Pump-02' ? 'tinggi' : 'sedang', complaint: '' },
       next: 'approval', question: null,
+      assessment: { id: `A-${pumpId}`, kind: 'diagnosis', status: 'complete', fault: 'pump', confidence: 0.9, weight: 0.9, current_risk: 'sedang', multiple_faults: [], out_of_range: [], changes: [] },
     })),
     call: jest.fn(async (name: string, args: any) => {
       toolLog.push({ name, args });

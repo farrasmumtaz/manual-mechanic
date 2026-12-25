@@ -52,7 +52,7 @@ describe('server sentences', () => {
     // Each of these passes on sentences that are found where they are written.
     expect([...unknown].sort()).toEqual([
       'agent/agent.service.ts: DANGER', 'agent/agent.service.ts: an.error', 'agent/agent.service.ts: data.error',
-      "agent/agent.service.ts: flags.join('; ')", "agent/agent.service.ts: notes.join('; ')", 'agent/agent.service.ts: s', 'agent/agent.service.ts: sensorNotice(wo.id, pumpId, bad)', 'agent/agent.service.ts: state.question',
+      "agent/agent.service.ts: flags.join('; ')", 'agent/agent.service.ts: keep ? c.summary : summary', "agent/agent.service.ts: notes.join('; ')", 'agent/agent.service.ts: reason[hold]', 'agent/agent.service.ts: s', 'agent/agent.service.ts: sensorNotice(order.id, pumpId, bad)', 'agent/agent.service.ts: sensorNotice(wo.id, pumpId, bad)', 'agent/agent.service.ts: state.question',
       'agent/llm.service.ts: res.text.slice(0, 600)',
     ]);
   });

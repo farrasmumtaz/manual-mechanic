@@ -269,11 +269,12 @@ describe('Phase R — Case-Based Reasoning (CBR)', () => {
       ),
     } as any;
     const db = {
+      q: async () => [{ id: 'H-1' }],
       client: {
         pump: { findUnique: jest.fn(async () => ({ id: 'Pump-01', is_demo: false })) },
         caseHistory: {
           findMany: jest.fn(async () => [
-            { id: 'H-1', pump_id: 'Pump-01', fault: 'cooler', symptoms: 'oli cepat panas', root_cause: 'fouling', action: 'clean', verified_by: 'tech-1', demo_session_id: null },
+            { id: 'H-1', pump_id: 'Pump-01', fault: 'cooler', symptoms: 'oli cepat panas', root_cause: 'fouling', action: 'clean', verified: true, verified_by: 'spv-1', demo_session_id: null },
           ]),
         },
       },

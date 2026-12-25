@@ -139,7 +139,7 @@ it('separates model confidence, evidence, training range, and approval in plain 
   vi.spyOn(api, 'getCase').mockResolvedValue(sensorCase);
   render(<Cases role="teknisi" labels={{}} flash={vi.fn()} selected="C-OBS-1" onSelect={vi.fn()} onClear={vi.fn()} onChanged={vi.fn()} />);
 
-  expect(await screen.findByText(/Keyakinan model bukan ukuran ketepatan/)).toBeTruthy();
+  expect(await screen.findByText(/Skor model bukan ukuran ketepatan/)).toBeTruthy();
   expect(screen.getByText('Bukti saling bertentangan dan perlu dipastikan di mesin.')).toBeTruthy();
   expect(screen.getByText(/di luar rentang data latih/)).toBeTruthy();
   expect(screen.getByText('Perbaikan, jadwal, dan pembelian butuh persetujuan supervisor.')).toBeTruthy();

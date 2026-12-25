@@ -142,6 +142,18 @@ Controller chat menambahkan `action_summary` dari `CaseStore.actionSummary`, men
 
 `create_work_order` mempertimbangkan risiko kasus, rencana tersimpan, serta analisis ML terbaru; argumen model hanya dapat memperketat risiko. Persetujuan harus tercatat pada kasus untuk unit yang sama dan masih menunggu keputusan. Loop LLM tidak dapat memberi dirinya flag `approved`. Jalur inspeksi merupakan parameter internal backend, tidak dapat diaktifkan melalui argumen model. Keyakinan untuk tindakan memakai rencana backend, termasuk bukti teknisi yang diproses policy.
 
+#### Penilaian ulang sebelum klarifikasi dan persetujuan
+
+`ToolsService.maintenancePlan` adalah satu-satunya penilaian kondisi terbaru. Diagnosis, jawaban klarifikasi, dan tombol persetujuan memakainya, dengan atau tanpa Gemini. Setiap hasil ditambahkan ke `state.assessments` (tidak pernah ditimpa) dengan nomor versi, identitas dan isi pembacaan, versi model ML, serta tiga waktu terpisah: sensor dibaca, ML dijalankan, dan keputusan dinilai.
+
+- **Kesegaran** dihitung dari waktu sensor dibaca. Menilai ulang pembacaan lama tidak membuatnya segar. `DATA_STALE_SECONDS` (bawaan 10 menit) adalah aturan aplikasi ini, bukan standar keselamatan industri.
+- **Persetujuan ditahan** bila dugaan utama berganti, risiko naik, muncul gangguan kedua, data keluar dari rentang latih, keyakinan turun di bawah 50%, atau rencana tindakan, komponen sasaran, dan part berubah. Naik turunnya angka tanpa ganti kategori tidak menahan. Batas 50% adalah kebijakan MVP, bukan bukti akurasi.
+- **Data basi, sensor tidak valid, atau bahaya aktif** hanya mengizinkan inspeksi. ML yang mati membuat kasus tetap menunggu.
+- **Bahaya aktif berlaku per mesin** dan disimpan sebelum tiketnya dibuat. Tiketnya hanya bisa ditutup supervisor atau owner yang bukan pencatat hasil inspeksi.
+- **Pembacaan normal bukan bukti perbaikan**, terlebih bila datanya simulasi. Kasus tetap terbuka.
+
+Keterbatasan: `model_version` bernilai null bila layanan ML yang berjalan belum mengirimnya. Mengganti teknisi pada work order yang sudah disetujui tidak menjalankan penilaian ulang.
+
 Chat meneruskan `case_id`, mengikat satu ID unit yang disebut pengguna, serta memakai reservasi kasus yang sama dengan monitor/policy. LLM membangun `state.plan` dari ML dan manual backend, bukan dari klaim model, sehingga endpoint approve dapat menjalankan rantai stok, WO, jadwal, dan notifikasi yang sudah ada. Kasus pending tidak ditimpa percakapan baru. Hasil pengujian dan batas deployment ada di [validasi agent](AGENT_VALIDATION_2026-11-08.md).
 
 Kasus terkunci tetap mendukung pertanyaan lanjutan. Mode baca saja menyertakan konteks kasus tersimpan, hanya menawarkan tool pembacaan kepada Gemini, dan menolak pemanggilan tool mutasi secara server-side. Loop tersebut tidak menyimpan ulang state/status/rencana kasus; pembacaan tool tetap dicatat pada `agent_logs`. Pertanyaan informasi yang dikenali juga tidak menggantikan pertanyaan klarifikasi. Pada mode policy atau fallback, permintaan stok membaca inventaris dan pertanyaan alasan mengambil bukti dari trace.
@@ -156,7 +168,7 @@ Interaksi LLM mempunyai anggaran 45 detik termasuk retry; panggilan Gemini memak
 
 Byte gambar berada dalam memori halaman dan permintaan ke Gemini. `writeChat` hanya menyimpan nama lampiran, teks, dan ID kasus di session storage; kasus backend tidak menyimpan byte gambar. `retainChatMessages` membatasi memori tampilan menjadi 100 pesan dan tiga pratinjau foto terbaru; teks/nama foto tetap ada saat pratinjau dilepas. Lampiran yang masih menunggu pengiriman atau retry tetap tersedia terpisah dari batas pratinjau pesan.
 
-RAG menggunakan TF-IDF + cosine similarity, bukan embedding atau vector database. Manual `backend/knowledge/*.md` dipotong berdasarkan heading bagian; indeks juga memuat `case_history`. Sitasi menyebut dokumen dan bagian/ID riwayat. Menyelesaikan WO menambah riwayat untuk pencarian; tidak melatih ulang model secara otomatis.
+RAG menggunakan TF-IDF + cosine similarity, bukan embedding atau vector database. Manual `backend/knowledge/*.md` dipotong berdasarkan heading bagian; indeks juga memuat `case_history` yang disahkan supervisor atau owner (aturannya di `backend/src/agent/history-trust.ts`, dicek setiap kali dibaca). Sitasi menyebut dokumen dan bagian/ID riwayat. Menyelesaikan WO menambah riwayat untuk pencarian; tidak melatih ulang model secara otomatis.
 
 Panduan maintenance adalah pengetahuan teknik umum yang ditulis untuk prototipe. Penggunaan lapangan memerlukan penyesuaian terhadap manual produsen dan prosedur perusahaan.
 
@@ -276,7 +288,7 @@ Backend persisten diperlukan untuk timer simulasi yang terus bergerak. Gunakan h
 
 Pada sesi demo, sensor Pump-03 rusak sesuai skenario (`backend/src/demo-scope.ts`) dengan siklus nyata dari dataset UCI; lima mesin lain memakai data sensor bersama. `DemoScopeInterceptor` menjalankan permintaan demo di lingkup sesinya, sehingga chat, diagnosis, dan persetujuan menyimpan kasus serta work order dengan `demo_session_id`. Risiko tinggi tetap menunggu supervisor sesi itu. Stok, kesediaan teknisi, dan data operasional tidak berubah, notifikasi dari agent hanya disimulasikan, dan semua data sesi dihapus saat demo diulang atau ditutup. Menugaskan ulang teknisi dan menyelesaikan work order belum tersedia di sesi demo.
 
-Karena simulator mati dan belum ada endpoint penerima data sensor, pembacaan di lingkungan ini akan melewati `DATA_STALE_SECONDS`: unit tampil "Data kedaluwarsa" dan diagnosis ditunda. Menutup work order juga tidak menulis pembacaan sehat buatan. Untuk presentasi, naikkan `DATA_STALE_SECONDS` dan/atau isi `SIMULATE_RECOVERY=true` secara sadar. Deploy `ml/app.py` dan `ml/artifacts/model.joblib` bersamaan; model lama tanpa rentang latih dijawab 503.
+Karena simulator mati dan belum ada endpoint penerima data sensor, pembacaan di lingkungan ini akan melewati `DATA_STALE_SECONDS`: unit tampil "Data kedaluwarsa" dan diagnosis ditunda. Menutup work order juga tidak menulis pembacaan sehat buatan. Untuk presentasi, naikkan `DATA_STALE_SECONDS` dan/atau isi `SIMULATE_RECOVERY=true` secara sadar. Menaikkannya juga melonggarkan syarat data segar saat persetujuan. Deploy `ml/app.py` dan `ml/artifacts/model.joblib` bersamaan; model lama tanpa rentang latih dijawab 503.
 
 Detail build/rewrite tersedia di [VERCEL_WEB.md](VERCEL_WEB.md). Jalankan smoke login, refresh, overview, ML melalui backend, dan alur kasus setelah deploy. Pemeriksaan dokumentasi 8 November 2026 memverifikasi login kedua peran, overview enam unit, serta metadata ML `uci_real` melalui frontend; alur mutasi operasional tidak dijalankan ulang pada pemeriksaan ini.
 

@@ -14,8 +14,13 @@ describe('Bounded global C3 and persisted index correctness', () => {
   const rows = [{ id: 'a', text: 'hydraulic sensor pressure pressure oil' },
     { id: 'b', text: 'hydraulic sensor supplier pricing' }, { id: 'c', text: 'pressure sensor maintenance' },
     { id: 'd', text: 'pressure sensor maintenance' }, { id: 'empty', text: '' }];
-  beforeEach(() => { dir = fs.mkdtempSync(path.join(os.tmpdir(), 'mm-c3-fixture-')); });
-  afterEach(() => { fs.rmSync(dir, { recursive: true, force: true }); });
+  beforeEach(() => {
+    dir = fs.mkdtempSync(path.join(os.tmpdir(), 'mm-c3-fixture-'));
+    // Batas memori dihitung dari RSS seluruh proses; berkas tes yang jalan lebih dulu tidak boleh ikut dihitung.
+    const measure = process.memoryUsage, before = measure().rss;
+    jest.spyOn(process, 'memoryUsage').mockImplementation((() => { const now = measure(); return { ...now, rss: Math.max(1024 ** 2, now.rss - before) }; }) as typeof process.memoryUsage);
+  });
+  afterEach(() => { jest.restoreAllMocks(); fs.rmSync(dir, { recursive: true, force: true }); });
   it('matches global reference TF-IDF, normalization, ties and eligibility across passes', () => {
     const expected = new TypeScriptRagEngine(); expected.buildIndex(rows);
     const actual = new TypeScriptC3RagEngine(); let passes = 0;

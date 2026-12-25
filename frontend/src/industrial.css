@@ -128,7 +128,8 @@
 }
 
 /* ---------- Base ---------- */
-html { background: var(--bg); }
+/* Keyboard focus and in-page jumps stop clear of the sticky header and, on a phone, the bottom menu. */
+html { background: var(--bg); scroll-padding: 96px 0 24px; }
 body { font-family: var(--font-sans); font-size: 14px; line-height: 1.5; color: var(--text); background: var(--bg); -webkit-font-smoothing: antialiased; font-variant-numeric: lining-nums tabular-nums; }
 ::selection { background: var(--accent-fill); color: #fff; }
 * { scrollbar-width: thin; scrollbar-color: var(--border-strong) transparent; }
@@ -539,6 +540,12 @@ ol.route { list-style: none; margin: 0; padding-left: 0; padding-right: 0; }
 .case-line .route .station-name { display: none; }
 .case-line .route .station.now .station-name { display: block; position: absolute; top: 28px; white-space: nowrap; max-width: none; }
 .case-line .route { padding-bottom: 22px; }
+/* Five names do not fit side by side on a phone: only the current one shows, on one line. Screen readers still get all of them. */
+@media (max-width: 640px) {
+  .route { padding-bottom: 24px; }
+  .route .station:not(.is-current) .station-name { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .route .station.is-current .station-name { position: absolute; top: 28px; max-width: none; white-space: nowrap; }
+}
 .legend { display: flex; flex-wrap: wrap; gap: 8px 14px; padding: 0 20px 14px; font-size: 0.76rem; color: var(--muted); }
 .legend i { display: inline-block; width: 14px; height: 4px; border-radius: 2px; margin-right: 6px; vertical-align: middle; }
 
