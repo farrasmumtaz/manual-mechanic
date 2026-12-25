@@ -47,8 +47,8 @@
         "Tests pass"
       ],
       "priority": 3,
-      "passes": false,
-      "notes": ""
+      "passes": true,
+      "notes": "Kejadian 9,3/18,9/28,9/38,9/48,9 detik ditemukan sama di 9 fold, dari siklus latih saja dan tanpa label; tes mengubah siklus uji tidak mengubah hasilnya. Koreksi: SVG US-002 yang tersimpan masih versi terpotong, dibuat ulang; angka CSV dan JSON-nya tidak berubah."
     },
     {
       "id": "US-004",

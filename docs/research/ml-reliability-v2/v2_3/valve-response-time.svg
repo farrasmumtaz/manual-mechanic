@@ -7,110 +7,116 @@
 <rect x="559.6" y="42" width="14" height="10" rx="2" fill="#0b2f66"/><text x="578.6" y="51">valve 73 (mendekati gagal total)</text>
 <text x="62" y="83" font-size="12" font-weight="600" fill="#191919">PS2: waktu respons</text>
 <path d="M62 262.0h250" stroke="#e3e6ea"/><text x="56" y="266.0" text-anchor="end">0</text>
-<path d="M62 228.0h250" stroke="#e3e6ea"/><text x="56" y="232.0" text-anchor="end">0,1</text>
-<path d="M62 194.0h250" stroke="#e3e6ea"/><text x="56" y="198.0" text-anchor="end">0,2</text>
-<path d="M62 160.0h250" stroke="#e3e6ea"/><text x="56" y="164.0" text-anchor="end">0,3</text>
-<path d="M62 126.0h250" stroke="#e3e6ea"/><text x="56" y="130.0" text-anchor="end">0,4</text>
-<path d="M62 92.0h250" stroke="#e3e6ea"/><text x="56" y="96.0" text-anchor="end">0,5</text>
+<path d="M62 237.7h250" stroke="#e3e6ea"/><text x="56" y="241.7" text-anchor="end">0,1</text>
+<path d="M62 213.4h250" stroke="#e3e6ea"/><text x="56" y="217.4" text-anchor="end">0,2</text>
+<path d="M62 189.1h250" stroke="#e3e6ea"/><text x="56" y="193.1" text-anchor="end">0,3</text>
+<path d="M62 164.9h250" stroke="#e3e6ea"/><text x="56" y="168.9" text-anchor="end">0,4</text>
+<path d="M62 140.6h250" stroke="#e3e6ea"/><text x="56" y="144.6" text-anchor="end">0,5</text>
+<path d="M62 116.3h250" stroke="#e3e6ea"/><text x="56" y="120.3" text-anchor="end">0,6</text>
+<path d="M62 92.0h250" stroke="#e3e6ea"/><text x="56" y="96.0" text-anchor="end">0,7</text>
 <text x="103.7" y="277" text-anchor="middle">cooler 3</text>
 <text x="187.0" y="277" text-anchor="middle">cooler 20</text>
 <text x="270.3" y="277" text-anchor="middle">cooler 100</text>
-<path d="M103.7 238.2L103.7 231.4" fill="none" stroke="#7fb0e6" stroke-width="2"/>
-<path d="M103.7 211.0L103.7 204.2" fill="none" stroke="#3f86d3" stroke-width="2"/>
-<path d="M103.7 177.0L103.7 166.8" fill="none" stroke="#1d5cab" stroke-width="2"/>
-<path d="M103.7 136.2L103.7 122.6" fill="none" stroke="#0b2f66" stroke-width="2"/>
-<path d="M187.0 234.8L187.0 234.8" fill="none" stroke="#7fb0e6" stroke-width="2"/>
-<path d="M187.0 214.4L187.0 211.0" fill="none" stroke="#3f86d3" stroke-width="2"/>
-<path d="M187.0 177.0L187.0 173.6" fill="none" stroke="#1d5cab" stroke-width="2"/>
-<path d="M187.0 136.2L187.0 132.8" fill="none" stroke="#0b2f66" stroke-width="2"/>
-<path d="M270.3 238.2L270.3 234.8" fill="none" stroke="#7fb0e6" stroke-width="2"/>
-<path d="M270.3 214.4L270.3 211.0" fill="none" stroke="#3f86d3" stroke-width="2"/>
-<path d="M270.3 180.4L270.3 177.0" fill="none" stroke="#1d5cab" stroke-width="2"/>
-<path d="M270.3 136.2L270.3 132.8" fill="none" stroke="#0b2f66" stroke-width="2"/>
-<circle cx="103.7" cy="234.8" r="4" fill="#7fb0e6" stroke="#fff"/>
-<circle cx="103.7" cy="211.0" r="4" fill="#3f86d3" stroke="#fff"/>
-<circle cx="103.7" cy="173.6" r="4" fill="#1d5cab" stroke="#fff"/>
-<circle cx="103.7" cy="132.8" r="4" fill="#0b2f66" stroke="#fff"/>
-<circle cx="187.0" cy="234.8" r="4" fill="#7fb0e6" stroke="#fff"/>
-<circle cx="187.0" cy="211.0" r="4" fill="#3f86d3" stroke="#fff"/>
-<circle cx="187.0" cy="177.0" r="4" fill="#1d5cab" stroke="#fff"/>
-<circle cx="187.0" cy="132.8" r="4" fill="#0b2f66" stroke="#fff"/>
-<circle cx="270.3" cy="238.2" r="4" fill="#7fb0e6" stroke="#fff"/>
-<circle cx="270.3" cy="214.4" r="4" fill="#3f86d3" stroke="#fff"/>
-<circle cx="270.3" cy="177.0" r="4" fill="#1d5cab" stroke="#fff"/>
-<circle cx="270.3" cy="132.8" r="4" fill="#0b2f66" stroke="#fff"/>
+<path d="M103.7 245.0L103.7 240.1" fill="none" stroke="#7fb0e6" stroke-width="2"/>
+<path d="M103.7 225.6L103.7 220.7" fill="none" stroke="#3f86d3" stroke-width="2"/>
+<path d="M103.7 201.3L103.7 194.0" fill="none" stroke="#1d5cab" stroke-width="2"/>
+<path d="M103.7 172.1L103.7 162.4" fill="none" stroke="#0b2f66" stroke-width="2"/>
+<path d="M187.0 242.6L187.0 242.6" fill="none" stroke="#7fb0e6" stroke-width="2"/>
+<path d="M187.0 228.0L187.0 225.6" fill="none" stroke="#3f86d3" stroke-width="2"/>
+<path d="M187.0 201.3L187.0 198.9" fill="none" stroke="#1d5cab" stroke-width="2"/>
+<path d="M187.0 172.1L187.0 169.7" fill="none" stroke="#0b2f66" stroke-width="2"/>
+<path d="M270.3 245.0L270.3 242.6" fill="none" stroke="#7fb0e6" stroke-width="2"/>
+<path d="M270.3 228.0L270.3 225.6" fill="none" stroke="#3f86d3" stroke-width="2"/>
+<path d="M270.3 203.7L270.3 201.3" fill="none" stroke="#1d5cab" stroke-width="2"/>
+<path d="M270.3 172.1L270.3 169.7" fill="none" stroke="#0b2f66" stroke-width="2"/>
+<circle cx="103.7" cy="242.6" r="4" fill="#7fb0e6" stroke="#fff"/>
+<circle cx="103.7" cy="225.6" r="4" fill="#3f86d3" stroke="#fff"/>
+<circle cx="103.7" cy="198.9" r="4" fill="#1d5cab" stroke="#fff"/>
+<circle cx="103.7" cy="169.7" r="4" fill="#0b2f66" stroke="#fff"/>
+<circle cx="187.0" cy="242.6" r="4" fill="#7fb0e6" stroke="#fff"/>
+<circle cx="187.0" cy="225.6" r="4" fill="#3f86d3" stroke="#fff"/>
+<circle cx="187.0" cy="201.3" r="4" fill="#1d5cab" stroke="#fff"/>
+<circle cx="187.0" cy="169.7" r="4" fill="#0b2f66" stroke="#fff"/>
+<circle cx="270.3" cy="245.0" r="4" fill="#7fb0e6" stroke="#fff"/>
+<circle cx="270.3" cy="228.0" r="4" fill="#3f86d3" stroke="#fff"/>
+<circle cx="270.3" cy="201.3" r="4" fill="#1d5cab" stroke="#fff"/>
+<circle cx="270.3" cy="169.7" r="4" fill="#0b2f66" stroke="#fff"/>
 <text x="187.0" y="293" text-anchor="middle"></text>
 <text x="18" y="177.0" text-anchor="middle" transform="rotate(-90 18 177.0)">detik setelah 9,3</text>
 <text x="370" y="83" font-size="12" font-weight="600" fill="#191919">PS1: waktu respons</text>
 <path d="M370 262.0h250" stroke="#e3e6ea"/><text x="364" y="266.0" text-anchor="end">0</text>
-<path d="M370 228.0h250" stroke="#e3e6ea"/><text x="364" y="232.0" text-anchor="end">0,1</text>
-<path d="M370 194.0h250" stroke="#e3e6ea"/><text x="364" y="198.0" text-anchor="end">0,2</text>
-<path d="M370 160.0h250" stroke="#e3e6ea"/><text x="364" y="164.0" text-anchor="end">0,3</text>
-<path d="M370 126.0h250" stroke="#e3e6ea"/><text x="364" y="130.0" text-anchor="end">0,4</text>
-<path d="M370 92.0h250" stroke="#e3e6ea"/><text x="364" y="96.0" text-anchor="end">0,5</text>
+<path d="M370 237.7h250" stroke="#e3e6ea"/><text x="364" y="241.7" text-anchor="end">0,1</text>
+<path d="M370 213.4h250" stroke="#e3e6ea"/><text x="364" y="217.4" text-anchor="end">0,2</text>
+<path d="M370 189.1h250" stroke="#e3e6ea"/><text x="364" y="193.1" text-anchor="end">0,3</text>
+<path d="M370 164.9h250" stroke="#e3e6ea"/><text x="364" y="168.9" text-anchor="end">0,4</text>
+<path d="M370 140.6h250" stroke="#e3e6ea"/><text x="364" y="144.6" text-anchor="end">0,5</text>
+<path d="M370 116.3h250" stroke="#e3e6ea"/><text x="364" y="120.3" text-anchor="end">0,6</text>
+<path d="M370 92.0h250" stroke="#e3e6ea"/><text x="364" y="96.0" text-anchor="end">0,7</text>
 <text x="411.7" y="277" text-anchor="middle">cooler 3</text>
 <text x="495.0" y="277" text-anchor="middle">cooler 20</text>
 <text x="578.3" y="277" text-anchor="middle">cooler 100</text>
-<path d="M411.7 173.6L411.7 146.4" fill="none" stroke="#7fb0e6" stroke-width="2"/>
-<path d="M411.7 149.8L411.7 129.4" fill="none" stroke="#3f86d3" stroke-width="2"/>
-<path d="M411.7 112.4L411.7 92.0" fill="none" stroke="#1d5cab" stroke-width="2"/>
-<path d="M411.7 92.0L411.7 92.0" fill="none" stroke="#0b2f66" stroke-width="2"/>
-<path d="M495.0 173.6L495.0 149.8" fill="none" stroke="#7fb0e6" stroke-width="2"/>
-<path d="M495.0 143.0L495.0 122.6" fill="none" stroke="#3f86d3" stroke-width="2"/>
-<path d="M495.0 105.6L495.0 92.0" fill="none" stroke="#1d5cab" stroke-width="2"/>
-<path d="M495.0 92.0L495.0 92.0" fill="none" stroke="#0b2f66" stroke-width="2"/>
-<path d="M578.3 173.6L578.3 149.8" fill="none" stroke="#7fb0e6" stroke-width="2"/>
-<path d="M578.3 139.6L578.3 126.0" fill="none" stroke="#3f86d3" stroke-width="2"/>
-<path d="M578.3 102.2L578.3 92.0" fill="none" stroke="#1d5cab" stroke-width="2"/>
-<path d="M578.3 92.0L578.3 92.0" fill="none" stroke="#0b2f66" stroke-width="2"/>
-<circle cx="411.7" cy="156.6" r="4" fill="#7fb0e6" stroke="#fff"/>
-<circle cx="411.7" cy="136.2" r="4" fill="#3f86d3" stroke="#fff"/>
-<circle cx="411.7" cy="102.2" r="4" fill="#1d5cab" stroke="#fff"/>
-<circle cx="411.7" cy="92.0" r="4" fill="#0b2f66" stroke="#fff"/>
-<circle cx="495.0" cy="166.8" r="4" fill="#7fb0e6" stroke="#fff"/>
-<circle cx="495.0" cy="129.4" r="4" fill="#3f86d3" stroke="#fff"/>
-<circle cx="495.0" cy="95.4" r="4" fill="#1d5cab" stroke="#fff"/>
-<circle cx="495.0" cy="92.0" r="4" fill="#0b2f66" stroke="#fff"/>
-<circle cx="578.3" cy="166.8" r="4" fill="#7fb0e6" stroke="#fff"/>
-<circle cx="578.3" cy="132.8" r="4" fill="#3f86d3" stroke="#fff"/>
-<circle cx="578.3" cy="95.4" r="4" fill="#1d5cab" stroke="#fff"/>
-<circle cx="578.3" cy="92.0" r="4" fill="#0b2f66" stroke="#fff"/>
+<path d="M411.7 198.9L411.7 179.4" fill="none" stroke="#7fb0e6" stroke-width="2"/>
+<path d="M411.7 181.9L411.7 167.3" fill="none" stroke="#3f86d3" stroke-width="2"/>
+<path d="M411.7 155.1L411.7 140.6" fill="none" stroke="#1d5cab" stroke-width="2"/>
+<path d="M411.7 123.6L411.7 111.4" fill="none" stroke="#0b2f66" stroke-width="2"/>
+<path d="M495.0 198.9L495.0 181.9" fill="none" stroke="#7fb0e6" stroke-width="2"/>
+<path d="M495.0 177.0L495.0 162.4" fill="none" stroke="#3f86d3" stroke-width="2"/>
+<path d="M495.0 150.3L495.0 138.1" fill="none" stroke="#1d5cab" stroke-width="2"/>
+<path d="M495.0 118.7L495.0 109.0" fill="none" stroke="#0b2f66" stroke-width="2"/>
+<path d="M578.3 198.9L578.3 181.9" fill="none" stroke="#7fb0e6" stroke-width="2"/>
+<path d="M578.3 174.6L578.3 164.9" fill="none" stroke="#3f86d3" stroke-width="2"/>
+<path d="M578.3 147.9L578.3 140.6" fill="none" stroke="#1d5cab" stroke-width="2"/>
+<path d="M578.3 116.3L578.3 109.0" fill="none" stroke="#0b2f66" stroke-width="2"/>
+<circle cx="411.7" cy="186.7" r="4" fill="#7fb0e6" stroke="#fff"/>
+<circle cx="411.7" cy="172.1" r="4" fill="#3f86d3" stroke="#fff"/>
+<circle cx="411.7" cy="147.9" r="4" fill="#1d5cab" stroke="#fff"/>
+<circle cx="411.7" cy="116.3" r="4" fill="#0b2f66" stroke="#fff"/>
+<circle cx="495.0" cy="194.0" r="4" fill="#7fb0e6" stroke="#fff"/>
+<circle cx="495.0" cy="167.3" r="4" fill="#3f86d3" stroke="#fff"/>
+<circle cx="495.0" cy="143.0" r="4" fill="#1d5cab" stroke="#fff"/>
+<circle cx="495.0" cy="113.9" r="4" fill="#0b2f66" stroke="#fff"/>
+<circle cx="578.3" cy="194.0" r="4" fill="#7fb0e6" stroke="#fff"/>
+<circle cx="578.3" cy="169.7" r="4" fill="#3f86d3" stroke="#fff"/>
+<circle cx="578.3" cy="143.0" r="4" fill="#1d5cab" stroke="#fff"/>
+<circle cx="578.3" cy="111.4" r="4" fill="#0b2f66" stroke="#fff"/>
 <text x="495.0" y="293" text-anchor="middle"></text>
 <text x="326" y="177.0" text-anchor="middle" transform="rotate(-90 326 177.0)">detik setelah 9,3</text>
 <text x="678" y="83" font-size="12" font-weight="600" fill="#191919">FS1: waktu respons</text>
 <path d="M678 262.0h250" stroke="#e3e6ea"/><text x="672" y="266.0" text-anchor="end">0</text>
-<path d="M678 228.0h250" stroke="#e3e6ea"/><text x="672" y="232.0" text-anchor="end">0,1</text>
-<path d="M678 194.0h250" stroke="#e3e6ea"/><text x="672" y="198.0" text-anchor="end">0,2</text>
-<path d="M678 160.0h250" stroke="#e3e6ea"/><text x="672" y="164.0" text-anchor="end">0,3</text>
-<path d="M678 126.0h250" stroke="#e3e6ea"/><text x="672" y="130.0" text-anchor="end">0,4</text>
-<path d="M678 92.0h250" stroke="#e3e6ea"/><text x="672" y="96.0" text-anchor="end">0,5</text>
+<path d="M678 237.7h250" stroke="#e3e6ea"/><text x="672" y="241.7" text-anchor="end">0,1</text>
+<path d="M678 213.4h250" stroke="#e3e6ea"/><text x="672" y="217.4" text-anchor="end">0,2</text>
+<path d="M678 189.1h250" stroke="#e3e6ea"/><text x="672" y="193.1" text-anchor="end">0,3</text>
+<path d="M678 164.9h250" stroke="#e3e6ea"/><text x="672" y="168.9" text-anchor="end">0,4</text>
+<path d="M678 140.6h250" stroke="#e3e6ea"/><text x="672" y="144.6" text-anchor="end">0,5</text>
+<path d="M678 116.3h250" stroke="#e3e6ea"/><text x="672" y="120.3" text-anchor="end">0,6</text>
+<path d="M678 92.0h250" stroke="#e3e6ea"/><text x="672" y="96.0" text-anchor="end">0,7</text>
 <text x="719.7" y="277" text-anchor="middle">cooler 3</text>
 <text x="803.0" y="277" text-anchor="middle">cooler 20</text>
 <text x="886.3" y="277" text-anchor="middle">cooler 100</text>
-<path d="M719.7 228.0L719.7 194.0" fill="none" stroke="#7fb0e6" stroke-width="2"/>
-<path d="M719.7 194.0L719.7 160.0" fill="none" stroke="#3f86d3" stroke-width="2"/>
-<path d="M719.7 160.0L719.7 126.0" fill="none" stroke="#1d5cab" stroke-width="2"/>
-<path d="M719.7 126.0L719.7 92.0" fill="none" stroke="#0b2f66" stroke-width="2"/>
-<path d="M803.0 228.0L803.0 194.0" fill="none" stroke="#7fb0e6" stroke-width="2"/>
-<path d="M803.0 194.0L803.0 160.0" fill="none" stroke="#3f86d3" stroke-width="2"/>
-<path d="M803.0 160.0L803.0 126.0" fill="none" stroke="#1d5cab" stroke-width="2"/>
-<path d="M803.0 126.0L803.0 92.0" fill="none" stroke="#0b2f66" stroke-width="2"/>
-<path d="M886.3 228.0L886.3 194.0" fill="none" stroke="#7fb0e6" stroke-width="2"/>
-<path d="M886.3 194.0L886.3 160.0" fill="none" stroke="#3f86d3" stroke-width="2"/>
-<path d="M886.3 160.0L886.3 126.0" fill="none" stroke="#1d5cab" stroke-width="2"/>
-<path d="M886.3 126.0L886.3 92.0" fill="none" stroke="#0b2f66" stroke-width="2"/>
-<circle cx="719.7" cy="194.0" r="4" fill="#7fb0e6" stroke="#fff"/>
-<circle cx="719.7" cy="194.0" r="4" fill="#3f86d3" stroke="#fff"/>
-<circle cx="719.7" cy="160.0" r="4" fill="#1d5cab" stroke="#fff"/>
-<circle cx="719.7" cy="92.0" r="4" fill="#0b2f66" stroke="#fff"/>
-<circle cx="803.0" cy="194.0" r="4" fill="#7fb0e6" stroke="#fff"/>
-<circle cx="803.0" cy="194.0" r="4" fill="#3f86d3" stroke="#fff"/>
-<circle cx="803.0" cy="160.0" r="4" fill="#1d5cab" stroke="#fff"/>
-<circle cx="803.0" cy="92.0" r="4" fill="#0b2f66" stroke="#fff"/>
-<circle cx="886.3" cy="194.0" r="4" fill="#7fb0e6" stroke="#fff"/>
-<circle cx="886.3" cy="194.0" r="4" fill="#3f86d3" stroke="#fff"/>
-<circle cx="886.3" cy="160.0" r="4" fill="#1d5cab" stroke="#fff"/>
-<circle cx="886.3" cy="92.0" r="4" fill="#0b2f66" stroke="#fff"/>
+<path d="M719.7 237.7L719.7 213.4" fill="none" stroke="#7fb0e6" stroke-width="2"/>
+<path d="M719.7 213.4L719.7 189.1" fill="none" stroke="#3f86d3" stroke-width="2"/>
+<path d="M719.7 189.1L719.7 164.9" fill="none" stroke="#1d5cab" stroke-width="2"/>
+<path d="M719.7 164.9L719.7 140.6" fill="none" stroke="#0b2f66" stroke-width="2"/>
+<path d="M803.0 237.7L803.0 213.4" fill="none" stroke="#7fb0e6" stroke-width="2"/>
+<path d="M803.0 213.4L803.0 189.1" fill="none" stroke="#3f86d3" stroke-width="2"/>
+<path d="M803.0 189.1L803.0 164.9" fill="none" stroke="#1d5cab" stroke-width="2"/>
+<path d="M803.0 164.9L803.0 140.6" fill="none" stroke="#0b2f66" stroke-width="2"/>
+<path d="M886.3 237.7L886.3 213.4" fill="none" stroke="#7fb0e6" stroke-width="2"/>
+<path d="M886.3 213.4L886.3 189.1" fill="none" stroke="#3f86d3" stroke-width="2"/>
+<path d="M886.3 189.1L886.3 164.9" fill="none" stroke="#1d5cab" stroke-width="2"/>
+<path d="M886.3 164.9L886.3 140.6" fill="none" stroke="#0b2f66" stroke-width="2"/>
+<circle cx="719.7" cy="213.4" r="4" fill="#7fb0e6" stroke="#fff"/>
+<circle cx="719.7" cy="213.4" r="4" fill="#3f86d3" stroke="#fff"/>
+<circle cx="719.7" cy="189.1" r="4" fill="#1d5cab" stroke="#fff"/>
+<circle cx="719.7" cy="140.6" r="4" fill="#0b2f66" stroke="#fff"/>
+<circle cx="803.0" cy="213.4" r="4" fill="#7fb0e6" stroke="#fff"/>
+<circle cx="803.0" cy="213.4" r="4" fill="#3f86d3" stroke="#fff"/>
+<circle cx="803.0" cy="189.1" r="4" fill="#1d5cab" stroke="#fff"/>
+<circle cx="803.0" cy="140.6" r="4" fill="#0b2f66" stroke="#fff"/>
+<circle cx="886.3" cy="213.4" r="4" fill="#7fb0e6" stroke="#fff"/>
+<circle cx="886.3" cy="213.4" r="4" fill="#3f86d3" stroke="#fff"/>
+<circle cx="886.3" cy="189.1" r="4" fill="#1d5cab" stroke="#fff"/>
+<circle cx="886.3" cy="140.6" r="4" fill="#0b2f66" stroke="#fff"/>
 <text x="803.0" y="293" text-anchor="middle"></text>
 <text x="634" y="177.0" text-anchor="middle" transform="rotate(-90 634 177.0)">detik setelah 9,3</text>
 <text x="16" y="342">Titik = median, garis = nilai terkecil sampai terbesar dari semua siklus.</text>

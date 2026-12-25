@@ -19,3 +19,6 @@ GROUP dan CHRONO identik dengan evaluation.json. LOCO A dan B sama dengan audit 
 
 ### Iterasi 2: US-002 Analisis sinyal mentah valve: LULUS
 Fisik, bukan artefak atau jalan pintas statistik di rig ini: PS2 baru naik saat valve membuka, dan keterlambatannya 0,07-0,09 / 0,14-0,17 / 0,24-0,28 / 0,37-0,41 detik setelah 9,3 untuk valve 100/90/80/73. Tidak tumpang tindih, sama di tiga cooler, tidak bergantung pada status stabil atau pompa, dan tidak muncul di empat perubahan beban lain. Skema pipa resmi tidak bisa dikonfirmasi: PDF disertasi gagal diunduh.
+
+### Iterasi 3: US-003 Fitur transien: LULUS
+Kejadian 9,3/18,9/28,9/38,9/48,9 detik ditemukan sama di 9 fold, dari siklus latih saja dan tanpa label; tes mengubah siklus uji tidak mengubah hasilnya. Koreksi: SVG US-002 yang tersimpan masih versi terpotong, dibuat ulang; angka CSV dan JSON-nya tidak berubah.
