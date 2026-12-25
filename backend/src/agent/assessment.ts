@@ -1,5 +1,6 @@
 import { CONFIG } from '../config';
 import { now, type MaintenancePlan, type Risk } from '../domain';
+import type { PredictionProvenance } from '../ml/explanation';
 import type { EvidenceSummary } from './evidence.analyzer';
 
 /** Yang akan dikerjakan bila rencana disetujui. Dihitung ulang setiap penilaian supaya perubahannya terlihat. */
@@ -23,6 +24,8 @@ export interface Assessment {
   assessed_at: number;
   /** Null bila layanan ML belum mengirim identitas modelnya. */
   model_version: string | null;
+  /** Syarat penjelasan SHAP; kosong pada penilaian lama dan bila layanan ML belum mengirimnya. */
+  provenance?: PredictionProvenance | null;
   suspect_sensors: string[];
   ml_label: string | null;
   fault: string | null;

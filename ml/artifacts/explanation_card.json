@@ -1,0 +1,77 @@
+{
+  "model_fingerprint": "a4e92f73ec096ae5220627beeccc198154bc1de56ce7e17d99c954d7159ea621",
+  "background_fingerprint": "897b9306b237dd8ba16e30d42bcf921b52a73c718e8b008fa52bebe405e95b18",
+  "explainer_version": "shap-0.54.1/tree/interventional/p_degraded/1",
+  "additivity_tolerance": 0.001,
+  "samples_per_component": 200,
+  "background": {
+    "dataset": "UCI Condition Monitoring of Hydraulic Systems (CC BY 4.0)",
+    "cycles": 21,
+    "unstable_cycles": 11,
+    "cycles_used_in_training": 15,
+    "separated_index_ranges": 3,
+    "note": "separated_index_ranges counts gaps of more than 30 cycles between healthy cycles. It is a heuristic, not proof of independent recording sessions. These are laboratory cycles, not normal limits of any customer machine."
+  },
+  "split": {
+    "random": "stratified 75/25, seed 42; neighbouring cycles are alike, so this is optimistic",
+    "chronological": "separate forests fitted by train.py on the first 75% of cycles and tested on the last 25%; not the deployed forests"
+  },
+  "components": {
+    "cooler": {
+      "random_split_accuracy": 0.9982,
+      "chronological_accuracy": null,
+      "chronological_test_classes": 1,
+      "max_additivity_error": 4.8e-08,
+      "opposed_mean_std_share": 0.038,
+      "baseline_sensitivity": {
+        "same_top1": 1.0,
+        "same_top3": 1.0,
+        "max_sensor_change": 0.0011,
+        "base_all": 0.001,
+        "base_stable_only": 0.0004
+      }
+    },
+    "valve": {
+      "random_split_accuracy": 0.9873,
+      "chronological_accuracy": 0.3478,
+      "chronological_test_classes": 4,
+      "max_additivity_error": 5.6e-08,
+      "opposed_mean_std_share": 0.472,
+      "baseline_sensitivity": {
+        "same_top1": 0.96,
+        "same_top3": 0.845,
+        "max_sensor_change": 0.042,
+        "base_all": 0.1086,
+        "base_stable_only": 0.1224
+      }
+    },
+    "pump": {
+      "random_split_accuracy": 0.9982,
+      "chronological_accuracy": 0.7301,
+      "chronological_test_classes": 3,
+      "max_additivity_error": 5.1e-08,
+      "opposed_mean_std_share": 0.065,
+      "baseline_sensitivity": {
+        "same_top1": 0.945,
+        "same_top3": 1.0,
+        "max_sensor_change": 0.0256,
+        "base_all": 0.0093,
+        "base_stable_only": 0.0
+      }
+    },
+    "accumulator": {
+      "random_split_accuracy": 0.9891,
+      "chronological_accuracy": 0.2772,
+      "chronological_test_classes": 4,
+      "max_additivity_error": 5.3e-08,
+      "opposed_mean_std_share": 0.158,
+      "baseline_sensitivity": {
+        "same_top1": 0.935,
+        "same_top3": 0.425,
+        "max_sensor_change": 0.1032,
+        "base_all": 0.1486,
+        "base_stable_only": 0.1208
+      }
+    }
+  }
+}

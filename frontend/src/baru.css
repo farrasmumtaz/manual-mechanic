@@ -262,3 +262,20 @@
 .choices legend, .tabs button { font-weight: 600; }
 .offer-fields { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap: 12px 16px; }
 .offer-fields :is(.sel, .input) { width: 100%; min-width: 0; }
+
+/* Why the model gave its score (CaseExplanation.tsx) */
+.why { margin-top: 14px; }
+.why > section { margin-top: 14px; }
+.why p { margin: 8px 0; }
+.why .btn, .why summary { min-height: 44px; } .why summary { display: flex; align-items: center; cursor: pointer; font-weight: 600; }
+.why summary::before { content: "▸"; margin-right: 8px; } .why details[open] > summary::before { content: "▾"; }
+.why-part + .why-part { margin-top: 20px; padding-top: 16px; border-top: 1px solid var(--border); }
+.why-part h4 { margin: 8px 0; font-size: 1rem; }
+.why-sensors { list-style: none; margin: 0; padding: 0; } .why-sensors li { padding: 10px 0; border-top: 1px solid var(--border); }
+.why-top { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 2px 12px; } .why-top span { font-size: 0.84rem; font-weight: 600; }
+.why-top .is-up { color: var(--info); } .why-top .is-down { color: var(--warn); }
+.why-bar { position: relative; height: 12px; margin: 7px 0; border-left: 1px solid var(--border-strong); } .why-bar i { position: absolute; inset-block: 0; left: 0; min-width: 2px; border-radius: 0 4px 4px 0; background: var(--info); }
+.why-bar.is-both { border-left: 0; background: linear-gradient(var(--border-strong), var(--border-strong)) center / 1px 100% no-repeat; } .why-bar.is-both i { left: 50%; }
+.why-bar.is-down i { left: auto; right: 50%; border-radius: 4px 0 0 4px; background: var(--warn-line); }
+.why-table { width: 100%; min-width: 0; table-layout: fixed; border-collapse: collapse; font-size: 0.88rem; font-variant-numeric: tabular-nums; } .why-table :is(th, td) { position: static; padding: 7px 2px; white-space: normal; overflow-wrap: break-word; hyphens: auto; text-transform: none; letter-spacing: 0; border-top: 1px solid var(--border); text-align: right; font-weight: 400; } .why-table th:first-child { width: 27%; padding-left: 0; text-align: left; } .why-table th { font-size: 0.78rem; } .why-table thead th { border-top: 0; color: var(--muted); font-size: 0.72rem; } .why-table .is-total :is(th, td) { font-weight: 700; }
+@media (max-width: 480px) { .why-table thead th { font-size: 0.66rem; } }

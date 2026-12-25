@@ -1,4 +1,4 @@
-import type { Case, CaseContext, CaseReport, Overview, ReadingsResp, Role, WorkOrder, InventoryItem, Technician, PurchaseRequest, Notification, SessionInfo } from './types';
+import type { Case, CaseContext, CaseExplanationResult, CaseReport, Overview, ReadingsResp, Role, WorkOrder, InventoryItem, Technician, PurchaseRequest, Notification, SessionInfo } from './types';
 import type { UserProfile } from './types';
 import type { TeamData, NewAccount, NewTechnician } from './types';
 import type { Inbox, TelegramCheck } from './types';
@@ -115,6 +115,7 @@ export const api = {
   cases: (signal?: AbortSignal) => req<Case[]>('/cases', { signal }),
   casesPage: (query: URLSearchParams, signal?: AbortSignal) => req<RecordsPage<Case>>(`/records/cases?${query}`, { signal }),
   caseContext: (id: string, signal?: AbortSignal) => req<CaseContext>(`/cases/${encodeURIComponent(id)}/context`, { signal }),
+  caseExplanation: (id: string, version: number, signal?: AbortSignal) => req<CaseExplanationResult>(`/cases/${encodeURIComponent(id)}/explanation?version=${version}`, { signal }),
   caseReport: (id: string, signal?: AbortSignal) => req<CaseReport>(`/cases/${encodeURIComponent(id)}/report`, { signal }),
   workOrdersPage: (query: URLSearchParams, signal?: AbortSignal) => req<WorkOrdersPage>(`/records/work-orders?${query}`, { signal }),
   getCase: (id: string, signal?: AbortSignal) => req<Case>(`/cases/${encodeURIComponent(id)}`, { signal }),

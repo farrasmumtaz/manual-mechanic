@@ -3,7 +3,8 @@
 Provides:
   - statistical_deviation: z-score relative to healthy UCI reference cycles
   - global_feature_importance: impurity-based feature_importances_ from Random Forest classifiers
-  - build_shap_explainers / local_shap_attribution: TreeExplainer local attribution for all 4 RF classifiers
+  - build_shap_explainers / local_shap_attribution: which features moved p_degraded of a component away from
+    the average healthy UCI cycle (interventional TreeExplainer)
 
 Important:
   - Statistical deviation is contextual evidence, NOT direct model attribution or physical causation.
@@ -12,12 +13,20 @@ Important:
 """
 from __future__ import annotations
 
+import hashlib
+import importlib.metadata
 import json
 import math
 from pathlib import Path
 from typing import Any
 
 from data import SENSOR_INFO
+
+# What is explained: 1 - P(healthy level) of one component. Not the predicted level and not the diagnosis score.
+TARGET = "p_degraded"
+# Allowed |base + sum(all contributions) - p_degraded|: 0.1 point. Floating-point sums are never exactly equal;
+# the largest difference measured on held-out cycles is in artifacts/explanation_card.json.
+ADDITIVITY_TOLERANCE = 1e-3
 
 
 def _parse_feature_meta(feature_name: str, sensor_info: dict[str, tuple[str, str]]) -> dict[str, str]:
@@ -206,132 +215,133 @@ def global_feature_importance(
     }
 
 
-def build_shap_explainers(rfs: dict[str, Any]) -> dict[str, Any]:
-    """Initialize TreeExplainer instances once per loaded model artifact."""
+def load_background(profiles_path: Path, feature_names: list[str]) -> list[list[float]] | None:
+    """Healthy UCI cycles used as the SHAP reference, or None when they do not fit this model."""
     try:
+        data = json.loads(profiles_path.read_text(encoding="utf-8"))
+        rows = [[float(v) for v in row] for row in data["healthy"]]
+    except (OSError, ValueError, KeyError, TypeError):
+        return None
+    if list(data.get("features") or []) != list(feature_names) or not rows:
+        return None
+    if any(len(row) != len(feature_names) or not all(map(math.isfinite, row)) for row in rows):
+        return None
+    return rows
+
+
+def background_fingerprint(rows: list[list[float]], feature_names: list[str]) -> str:
+    """SHA-256 of the values themselves, so line endings or formatting of the file do not matter."""
+    return hashlib.sha256(json.dumps([list(feature_names), rows], separators=(",", ":")).encode()).hexdigest()
+
+
+def explainer_version() -> str | None:
+    """Read from package metadata: importing shap takes seconds and /predict must not wait for it."""
+    try:
+        return f"shap-{importlib.metadata.version('shap')}/tree/interventional/{TARGET}/1"
+    except importlib.metadata.PackageNotFoundError:
+        return None
+
+
+def build_shap_explainers(rfs: dict[str, Any], background: list[list[float]] | None) -> dict[str, Any]:
+    """One TreeExplainer per component, measured against the healthy cycles. Empty when anything is missing."""
+    if not background:
+        return {}
+    try:
+        import numpy as np
         import shap  # type: ignore[import-not-found]
     except Exception:
         return {}
+    data = np.asarray(background, dtype=float)
     explainers: dict[str, Any] = {}
     for comp, rf in rfs.items():
         try:
-            # Handle sklearn Pipeline(StandardScaler, RandomForestClassifier) if used
-            estimator = rf.steps[-1][1] if hasattr(rf, "steps") and rf.steps else rf
-            explainers[comp] = shap.TreeExplainer(estimator)
+            explainers[comp] = shap.TreeExplainer(rf, data=data, feature_perturbation="interventional", model_output="raw")
         except Exception:
             continue
     return explainers
 
 
-def _extract_class_shap(shap_values: Any, expected_value: Any, class_idx: int, n_features: int) -> tuple[list[float], float]:
+def explain_degraded(explainer: Any, rf: Any, x: Any, healthy_level: int, model_output: float) -> tuple[float, list[float]]:
+    """(base value, one contribution per feature) for p_degraded = 1 - P(healthy level).
+
+    Raises ValueError when base + every contribution is not the model output within ADDITIVITY_TOLERANCE.
+    """
     import numpy as np
 
-    if isinstance(shap_values, list):
-        arr = np.asarray(shap_values[class_idx], dtype=float)
-        vec = arr[0] if arr.ndim == 2 else arr
-        base = float(np.asarray(expected_value, dtype=float).ravel()[class_idx])
-        return vec.tolist(), base
-
-    arr = np.asarray(shap_values, dtype=float)
-    if arr.ndim == 3 and arr.shape[1] == n_features:
-        vec = arr[0, :, class_idx]
-    elif arr.ndim == 3 and arr.shape[2] == n_features:
-        vec = arr[0, class_idx, :]
-    elif arr.ndim == 2 and arr.shape[1] == n_features:
-        vec = arr[0]
-    else:
-        raise ValueError(f"Unsupported SHAP output shape: {arr.shape}")
-
-    exp = np.asarray(expected_value, dtype=float).ravel()
-    base = float(exp[class_idx]) if exp.size > class_idx else float(exp[0])
-    return vec.tolist(), base
+    k = [int(c) for c in rf.classes_].index(healthy_level)
+    values = np.asarray(explainer.shap_values(x), dtype=float)
+    expected = np.asarray(explainer.expected_value, dtype=float).ravel()
+    if values.shape != (1, x.shape[1], len(rf.classes_)) or expected.size != len(rf.classes_):
+        raise ValueError(f"unexpected SHAP shape {values.shape}")
+    base, contributions = 1.0 - float(expected[k]), (-values[0, :, k]).tolist()
+    if not abs(base + math.fsum(contributions) - model_output) <= ADDITIVITY_TOLERANCE:
+        raise ValueError("SHAP contributions do not add up to the model output")
+    return base, contributions
 
 
 def local_shap_attribution(
     explainers: dict[str, Any],
     rfs: dict[str, Any],
-    x_df: Any,
+    x_row: list[float],
     feature_names: list[str],
-    pred_components: dict[str, Any],
-    model_source: str,
-    model_version: str = "1.0",
-    top_k: int = 8,
+    healthy_levels: dict[str, int],
+    background: list[list[float]] | None,
+    components: list[str] | None = None,
     sensor_info: dict[str, tuple[str, str]] = SENSOR_INFO,
 ) -> dict[str, Any]:
-    if not explainers:
-        return {
-            "schema_version": "1.0",
-            "method": "local_shap_attribution",
-            "availability": "unavailable",
-            "reason": "SHAP TreeExplainer tidak tersedia pada runtime ini.",
-            "classifiers": {},
-            "contributions": [],
-        }
+    """Explain p_degraded of each requested component. A component that fails is unavailable; the others still answer."""
+    import numpy as np
+    import pandas as pd
 
-    classifiers: dict[str, Any] = {}
-    for comp, rf in rfs.items():
-        explainer = explainers.get(comp)
-        comp_pred = pred_components.get(comp)
-        if explainer is None or comp_pred is None:
-            classifiers[comp] = {"availability": "unavailable", "reason": "Explainer atau prediksi tidak tersedia."}
+    out: dict[str, Any] = {}
+    x = pd.DataFrame([x_row], columns=feature_names)
+    reference = np.asarray(background, dtype=float).mean(axis=0) if background else None
+    for comp in components if components is not None else list(rfs):
+        rf, explainer = rfs.get(comp), explainers.get(comp)
+        if rf is None or explainer is None or reference is None:
+            out[comp] = {"availability": "unavailable", "reason": "explainer_unavailable"}
             continue
         try:
-            classes = [int(c) for c in getattr(rf, "classes_", [])]
-            predicted_class = int(comp_pred["level"])
-            class_idx = classes.index(predicted_class)
-            model_output = float(comp_pred["probs"][str(predicted_class)])
-
-            # Apply any preprocessing step (e.g. StandardScaler) before TreeExplainer
-            x_in = x_df
-            if hasattr(rf, "steps") and len(rf.steps) > 1:
-                for _, step in rf.steps[:-1]:
-                    x_in = step.transform(x_in)
-
-            sv = explainer.shap_values(x_in)
-            contribs, baseline_val = _extract_class_shap(sv, explainer.expected_value, class_idx, len(feature_names))
-            additivity_err = abs((baseline_val + sum(contribs)) - model_output)
-
-            all_entries = [
-                {
-                    "feature_name": fname,
-                    **_parse_feature_meta(fname, sensor_info),
-                    "observed_value": round(float(x_df.iloc[0][fname]), 4),
-                    "contribution": round(float(c), 6),
-                }
-                for fname, c in zip(feature_names, contribs)
-            ]
-            all_entries.sort(key=lambda item: abs(item["contribution"]), reverse=True)
-            top = all_entries[: max(1, top_k)]
-            remaining = sum(item["contribution"] for item in all_entries[max(1, top_k) :])
-
-            classifiers[comp] = {
-                "schema_version": "1.0",
-                "model_id": f"rf_{comp}",
-                "model_version": model_version,
-                "predicted_class": predicted_class,
-                "explained_class": predicted_class,
-                "explanation_method": "shap_tree_explainer",
-                "output_units": "probability",
-                "baseline_value": round(baseline_val, 6),
-                "model_output": round(model_output, 6),
-                "additivity_error": round(additivity_err, 6),
-                "top_contributing_features": top,
-                "remaining_contribution": round(remaining, 6),
+            healthy = healthy_levels[comp]
+            model_output = 1.0 - float(rf.predict_proba(x)[0][[int(c) for c in rf.classes_].index(healthy)])
+            base, contributions = explain_degraded(explainer, rf, x, healthy, model_output)
+            out[comp] = {
                 "availability": "available",
-                "provenance": model_source,
+                "target": TARGET,
+                "base_value": round(base, 6),
+                "model_output": round(model_output, 6),
+                "additivity_error": round(abs(base + math.fsum(contributions) - model_output), 6),
+                # Every feature, not only the largest, so the caller can check the whole sum itself.
+                "contributions": [
+                    {
+                        "feature_name": name,
+                        **_parse_feature_meta(name, sensor_info),
+                        "observed_value": float(x_row[i]),
+                        "reference_value": round(float(reference[i]), 6),
+                        "contribution": round(contributions[i], 6),
+                    }
+                    for i, name in enumerate(feature_names)
+                ],
             }
         except Exception as err:
-            classifiers[comp] = {
-                "availability": "unavailable",
-                "reason": f"SHAP gagal dihitung ({type(err).__name__}).",
-            }
-
-    any_ok = any(v.get("availability") == "available" for v in classifiers.values())
+            out[comp] = {"availability": "unavailable", "reason": f"shap_failed ({type(err).__name__})"}
+    any_ok = any(v["availability"] == "available" for v in out.values())
     return {
-        "schema_version": "1.0",
+        "schema_version": "2.0",
         "method": "local_shap_attribution",
         "availability": "available" if any_ok else "unavailable",
-        "classifiers": classifiers,
-        "contributions": [],
-        "disclaimer": "Kontribusi fitur SHAP menjelaskan output probabilitas model Random Forest untuk kelas prediksi; bukan bukti hubungan sebab-akibat fisik.",
+        "target": TARGET,
+        "classifiers": out,
+        "disclaimer": "Kontribusi SHAP menjelaskan keluaran model Random Forest; bukan bukti penyebab fisik.",
     }
+
+
+def load_explanation_card(path: Path, model_fingerprint: str | None, bg_fingerprint: str | None) -> dict[str, Any] | None:
+    """Evaluation figures measured by evaluate_explanations.py. They belong to one model and one reference only."""
+    try:
+        card = json.loads(path.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return None
+    if not model_fingerprint or card.get("model_fingerprint") != model_fingerprint or card.get("background_fingerprint") != bg_fingerprint:
+        return None
+    return card
