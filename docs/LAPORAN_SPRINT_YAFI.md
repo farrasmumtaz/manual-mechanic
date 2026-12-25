@@ -28,7 +28,7 @@ Dari 12 butir tugas di Notion, 10 selesai dan 2 baru sebagian. Semua tugas sudah
 | FE-02 | Jalankan tes dan build frontend, buat PR dengan bukti | Selesai | 353 tes frontend lolos dan build berhasil di `d3e3c1e`. CI `main` di `fffc1ba` lolos |
 | FE-03 | Susun storyboard 3–5 menit | Selesai, durasinya berbeda | [DEMO_FE-03.md](DEMO_FE-03.md), 2 menit 50 detik. Naskah tim menulis batas panitia 90 detik sampai 3 menit |
 | FE-03 | Tandai data simulasi, fitur belum aktif, dan bagian yang berfungsi | Selesai | Kolom "Status fitur" di storyboard |
-| FE-03 | Buat daftar screenshot dan rekaman untuk Rafi | Selesai | 18 gambar 1920×1080 di `demo-fe03/`, diambil ulang 25 Desember. Logonya masih yang lama |
+| FE-03 | Buat daftar screenshot dan rekaman untuk Rafi | Selesai | 18 gambar 1920×1080 di `demo-fe03/`, diambil ulang 26 Desember dengan logo baru |
 | FE-04 | Audit landing page, buat wireframe | Selesai | [wireframe.html](landing/wireframe.html). Landing page belum ada di `frontend/src` |
 | FE-04 | Cocokkan teks, harga, dan rumus ROI dengan Rafi | Sebagian | Cocok dengan README Rafi yang pertama. Rafi mengirim versi baru 25 Desember malam |
 
@@ -62,7 +62,6 @@ Tidak ada dependency baru di semua PR ini.
 4. PR 27 belum di-merge.
 5. `TEAM_WORKFLOW.md` belum dibaca, dan perlu ditanyakan ke Farras apakah `AGENTS.md` memang ada.
 6. Laporan ini belum dikirim ke tim.
-7. Logo diganti setelah gambar demo diambil, jadi 18 gambar itu masih menampilkan logo lama. Putuskan apakah perlu diambil ulang sebelum dikirim ke Rafi.
 
 ### Kekurangan aplikasi yang diketahui
 
@@ -106,7 +105,7 @@ Notion juga menaruh AI-113E (label simulasi dan bukti di tampilan), AI-114E (tam
 - Output: PR 6 sampai PR 17
 - Implemented: QA-09, QA-07, dan QA-03 bagian frontend, lalu bug lain dari FE-01
 - Tested: 67 file dan 353 tes frontend lolos di `d3e3c1e`, build berhasil. CI `main` di `fffc1ba` lolos
-- Live verified: alur demo adegan 1–7 berjalan sampai selesai di situs asli, 25 Desember 21.33 WIB
+- Live verified: alur demo adegan 1–7 berjalan sampai selesai di situs asli, terakhir 26 Desember 01.01 WIB
 - Deployed: Vercel berhasil untuk frontend dan API di `fffc1ba`
 - Asumsi/TBD: Notion meminta maksimal 3 bug, yang dikerjakan lebih dari itu. PR 14 juga mengubah backend, pastikan Farras sudah tahu
 - Blocker: tidak ada
@@ -117,7 +116,7 @@ Notion juga menaruh AI-113E (label simulasi dan bukti di tampilan), AI-114E (tam
 - PIC dan task ID: Yafi, FE-03
 - Status: PARTIAL
 - Output: [DEMO_FE-03.md](DEMO_FE-03.md) dan 18 gambar di `demo-fe03/`
-- Bukti verifikasi: semua adegan dijalankan di mode demo situs asli setelah PR 24
+- Bukti verifikasi: semua adegan dijalankan di mode demo situs asli, terakhir 26 Desember dengan `main` di `c6cfd4b`
 - Temuan utama: agen sekarang selalu menunggu supervisor sebelum membuat perintah kerja, jadi storyboard lama diganti
 - Asumsi/TBD: durasi belum diukur dengan suara
 - Blocker: tidak ada
