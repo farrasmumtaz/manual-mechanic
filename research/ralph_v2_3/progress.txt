@@ -1,0 +1,15 @@
+# Progres Ralph: ML Reliability V2.3 valve
+Mulai: 26 Desember 2026. Maksimal 10 iterasi. Branch: research/ml-reliability-v2.
+
+## Setup
+- Skill /prd dan /ralph tersedia dan dipakai.
+- BLOCKED: loop Ralph sebagai proses terpisah.
+  - Plugin ralph-loop ada di marketplace lokal tetapi belum terpasang. Script-nya sudah dibaca: hanya menulis .claude/ralph-loop.local.md dan menahan sesi berhenti. Hook-nya membutuhkan jq, yang tidak ada.
+  - ralph.sh tidak ada. Menjalankan agent di container butuh kredensial Claude masuk ke container; itu di luar izin.
+  - Penggantinya: iterasi yang sama dijalankan di sesi ini, satu story per iterasi, satu agent, tanpa --dangerously-skip-permissions.
+
+## Pola yang perlu diingat
+- Pakai ulang research/ml_reliability_v2/common.py dan fungsi ml/; jangan menyalin.
+- Kejadian transien hanya boleh dicari dari siklus latih.
+
+## Iterasi
