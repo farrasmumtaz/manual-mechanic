@@ -46,6 +46,12 @@ export class ApiController {
     const current = await this.cases.get(id);
     if (current && (current.demo_session_id ?? null) !== demoId(req)) throw bad('kasus tidak ditemukan', 404);
   }
+  /** Kasus untuk dibaca. Milik lingkup lain dijawab sama dengan yang tidak ada: nomor kasus berurutan dan mudah ditebak. */
+  private async visibleCase(id: string, req?: Request) {
+    const c = await this.cases.get(id);
+    if (!c || (c.demo_session_id ?? null) !== demoId(req)) throw bad('kasus tidak ditemukan', 404);
+    return c;
+  }
   /** Peran demo (header x-role). Bukan autentikasi sungguhan; hanya memisahkan hak persetujuan. */
   private needSupervisor(role?: string) {
     if (!canSupervise(role)) throw bad('Hanya owner atau supervisor yang dapat menyetujui atau menolak.', 403);
@@ -150,16 +156,14 @@ export class ApiController {
 
   @Get('cases/:id')
   async getCase(@Param('id') id: string, @Req() req?: Request) {
-    const c = await this.cases.get(id);
-    if (!c || (c.demo_session_id ?? null) !== demoId(req)) throw bad('kasus tidak ditemukan', 404);
+    const c = await this.visibleCase(id, req);
     return this.agent.withApproval(c);
   }
 
   @Get('cases/:id/context')
   async caseContext(@Param('id') id: string, @Req() req?: Request) {
-    const c = await this.cases.get(id);
+    const c = await this.visibleCase(id, req);
     const demo_session_id = demoId(req);
-    if (!c || (c.demo_session_id ?? null) !== demo_session_id) throw bad('kasus tidak ditemukan', 404);
     if (!c.pump_id) return { related: [], orders: [], recent_closed: [], preview: null };
     const related = await this.db.client.maintenanceCase.findMany({ where: { pump_id: c.pump_id, demo_session_id, id: { not: id } }, orderBy: [{ created_at: 'desc' }, { id: 'desc' }], take: 10, select: { id: true, status: true, fault: true, created_at: true } });
     const orders = await this.db.client.workOrder.findMany({ where: { pump_id: c.pump_id, demo_session_id, status: { notIn: ['selesai', 'dibatalkan'] } }, orderBy: [{ created_at: 'desc' }, { id: 'desc' }], take: 50, include: { technician: { select: { name: true } } } });
@@ -268,16 +272,15 @@ export class ApiController {
   }
 
   @Get('cases/:id/learning')
-  async caseLearning(@Param('id') id: string) {
-    const c = await this.cases.get(id);
-    if (!c) throw bad('kasus tidak ditemukan', 404);
+  async caseLearning(@Param('id') id: string, @Req() req?: Request) {
+    const c = await this.visibleCase(id, req);
     const pump = c.pump_id && this.db.client?.pump?.findUnique
       ? await this.db.client.pump.findUnique({ where: { id: c.pump_id }, select: { id: true, is_demo: true } })
       : null;
     const isDemo = Boolean(pump?.is_demo);
     const histRows = this.db.client?.caseHistory?.findMany
       ? await this.db.client.caseHistory.findMany({
-          where: { ...(c.pump_id ? { pump_id: c.pump_id } : {}), ...(isDemo ? {} : { demo_session_id: null }) },
+          where: { ...(c.pump_id ? { pump_id: c.pump_id } : {}), demo_session_id: c.demo_session_id ?? null },
           take: 1,
         })
       : [];
@@ -303,16 +306,15 @@ export class ApiController {
   }
 
   @Get('cases/:id/cbr')
-  async caseCbr(@Param('id') id: string) {
-    const c = await this.cases.get(id);
-    if (!c) throw bad('kasus tidak ditemukan', 404);
+  async caseCbr(@Param('id') id: string, @Req() req?: Request) {
+    const c = await this.visibleCase(id, req);
     const pump = c.pump_id && this.db.client?.pump?.findUnique
       ? await this.db.client.pump.findUnique({ where: { id: c.pump_id }, select: { id: true, is_demo: true } })
       : null;
     const isDemo = Boolean(pump?.is_demo);
     const rows = this.db.client?.caseHistory?.findMany
       ? await this.db.client.caseHistory.findMany({
-          where: isDemo ? {} : { demo_session_id: null },
+          where: { demo_session_id: c.demo_session_id ?? null },
           take: 200,
         })
       : [];
@@ -353,9 +355,8 @@ export class ApiController {
   }
 
   @Get('cases/:id/collaboration')
-  async caseCollaboration(@Param('id') id: string) {
-    const c = await this.cases.get(id);
-    if (!c) throw bad('kasus tidak ditemukan', 404);
+  async caseCollaboration(@Param('id') id: string, @Req() req?: Request) {
+    const c = await this.visibleCase(id, req);
     const trace = Array.isArray(c.state?.multi_agent_trace) ? c.state.multi_agent_trace : [];
     const adaptivePlan = c.state?.adaptive_plan ?? null;
     return {
@@ -378,8 +379,7 @@ export class ApiController {
   /** Penjelasan SHAP satu penilaian; tanpa `version` berarti yang terakhir. Tidak pernah beralih ke penilaian atau sensor lain. */
   @Get('cases/:id/explanation')
   async caseExplanation(@Param('id') id: string, @Query('version') version?: string, @Req() req?: Request) {
-    const c = await this.cases.get(id);
-    if (!c || (c.demo_session_id ?? null) !== demoId(req)) throw bad('kasus tidak ditemukan', 404);
+    const c = await this.visibleCase(id, req);
     const list = assessmentsOf(c.state);
     const entry = version === undefined ? list.at(-1) ?? null : list.find((item) => String(item.version) === version) ?? null;
     if (version !== undefined && !entry) throw bad('penilaian tidak ditemukan', 404);
@@ -389,9 +389,8 @@ export class ApiController {
   }
 
   @Get('cases/:id/report')
-  async caseReport(@Param('id') id: string) {
-    const c = await this.cases.get(id);
-    if (!c) throw bad('kasus tidak ditemukan', 404);
+  async caseReport(@Param('id') id: string, @Req() req?: Request) {
+    const c = await this.visibleCase(id, req);
 
     const pump = c.pump_id && this.db.client?.pump?.findUnique
       ? await this.db.client.pump.findUnique({ where: { id: c.pump_id }, select: { id: true, name: true, is_demo: true } })

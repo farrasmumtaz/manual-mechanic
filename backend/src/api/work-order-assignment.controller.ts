@@ -15,8 +15,10 @@ export class WorkOrderAssignmentController {
   constructor(private readonly tools: ToolsService, private readonly auth: AuthService) {}
   private supervisor(role?: string) { if (!canSupervise(role)) throw new ForbiddenException('Hanya owner atau supervisor yang dapat menugaskan teknisi.'); }
   @Get(':id/assignment')
-  async options(@Param('id') id: string, @Headers('x-role') role?: string) {
+  async options(@Param('id') id: string, @Headers('x-role') role?: string, @Req() req?: Request & { demoSession?: { id: string } }) {
     this.supervisor(role);
+    // Berisi nama teknisi asli; sesi demo juga tidak boleh menugaskan.
+    if (req?.demoSession) throw new HttpException({ detail: 'Work order tidak ditemukan.' }, 404);
     const result = await this.tools.assignmentOptions(id);
     if ('error' in result) throw new HttpException({ detail: result.error }, result.code ?? 404);
     return result;
