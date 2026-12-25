@@ -69,6 +69,23 @@ export interface AssessmentChange { code: 'fault' | 'recovered' | 'risk' | 'mult
 export interface CaseAssessment {
   id: string; version: number; status: 'complete' | 'sensor_invalid' | 'stale' | 'unavailable'; fault: string | null;
   reading_ts: number | null; inferred_at: number | null; assessed_at: number; normal_basis?: 'simulation' | 'sensor' | null;
+  /** What an explanation must match; absent on older checks. */
+  provenance?: { model_fingerprint: string; background_fingerprint: string; explainer_version: string; snapshot_hash: string } | null;
+}
+export type ExplanationReason = 'observation_only' | 'no_assessment' | 'sensor_invalid' | 'stale' | 'not_assessed' | 'unverifiable' | 'snapshot_changed' | 'model_changed' | 'reference_changed' | 'explainer_changed' | 'service_unavailable' | 'check_failed';
+interface SensorPart { observed: number; reference: number; contribution: number }
+export interface SensorContribution { sensor_id: string; mean: SensorPart; std: SensorPart; contribution: number }
+export interface ComponentExplanation {
+  component: string; base_value: number; p_degraded: number;
+  /** All sensors, largest influence first. */
+  sensors: SensorContribution[];
+  evaluation: { random_split_accuracy: number; chronological_accuracy: number | null; baseline_sensitivity: { same_top3: number } } | null;
+}
+/** Why the model gave its score for one saved check. Information only. */
+export interface CaseExplanationResult {
+  case_id: string; version: number | null; availability: 'available' | 'normal' | 'unavailable'; reason: ExplanationReason | null;
+  confidence: number | null; shifted_by_complaint: boolean; components: ComponentExplanation[];
+  background: { cycles: number; unstable_cycles: number; cycles_used_in_training: number } | null;
 }
 export interface CaseApproval {
   version: number | null; ready: boolean;
