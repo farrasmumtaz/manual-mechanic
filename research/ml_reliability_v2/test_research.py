@@ -8,6 +8,9 @@ from common import condition_runs, eta2
 from dataset_limits import icc
 from multifault import category, leaf_shares, severity_audit
 from shift import psi
+from valve_decision import judge
+from valve_experiment import metrics
+from valve_multifault import tally
 from valve_features import STATS, find_events, transient, valve_splits
 
 
@@ -75,3 +78,27 @@ def test_valve_splits_keep_groups_apart():
     cooler = Y["cooler"].to_numpy()
     assert [set(cooler[b]) for _, b in valve_splits(Y)["LOCO"]] == [{100}, {20}, {3}]
     assert all(not set(cooler[a]) & set(cooler[b]) for a, b in valve_splits(Y)["LOCO"])
+
+
+def test_fold_metrics_and_not_evaluable():
+    truth, pred = np.array([100, 100, 90, 80, 73, 73]), np.array([100, 90, 100, 80, 73, 80])
+    m = metrics(truth, pred, np.array([0, .6, .3, .9, .95, .7]), np.full(6, .9))
+    assert m["false_negative_rate"] == .25 and m["false_positive_rate"] == .5 and m["severe_recall_73"] == .5
+    assert m["false_negatives"] == 1 and m["false_negatives_over_0.8"] == 2 and m["balanced_accuracy"] == pytest.approx(.5)
+    assert metrics(truth[:2], pred[:2], np.zeros(2), np.ones(2))["balanced_accuracy"] == "NOT_EVALUABLE"
+
+
+def test_tally_keeps_recognised_apart_from_over_threshold():
+    truth = np.array([[100, 3], [90, 100], [1, 0], [130, 130]])   # siklus 1: valve+pump rusak, siklus 2: cooler saja
+    pred = np.array([[100, 3], [90, 100], [1, 0], [130, 130]])
+    r = tally(truth, pred, np.array([[0, 1], [.6, 0], [.9, 0], [0, .85]]))
+    assert r["n_multiple"] == 1 and r["mean_faults_recognised"] == 2 and r["mean_true_faults_over_threshold"] == 1
+    assert r["multiple_detected"] == 0 and r["multiple_false_alarms"] == 1 and r["valve_faulty_below_threshold"] == 1
+
+
+def test_one_bad_cooler_fails_the_candidate():
+    row = lambda c, split, fold, bal, seed=42: {"config": c, "seed": seed, "split": split, "fold": fold, "n_features": 10, "balanced_accuracy": bal, "macro_f1": bal, "severe_recall_73": 1., "false_negative_rate": 0. if c != "A" else .5}
+    folds = [("LOCO", f) for f in ("cooler 100", "cooler 20", "cooler 3")] + [("GROUP", "lipatan 1")]
+    table = pd.DataFrame([row(c, s, f, .3 if c == "A" else .25 if c == "B" and f == "cooler 3" else .9) for c in "ABCDE" for s, f in folds])
+    r = judge(table)
+    assert not r["criteria"]["B"]["layak_V2.4"] and not r["criteria"]["B"]["K2_bal_acc_setiap_cooler_ge_0.80"] and r["passed"] == ["C", "D", "E"]

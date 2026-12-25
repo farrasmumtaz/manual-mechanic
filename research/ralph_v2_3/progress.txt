@@ -31,3 +31,6 @@ Balanced accuracy LOCO cooler 100/20/3: A 0,250/0,321/0,250; E 1,000/1,000/0,960
 
 ### Iterasi 6: US-006 Dampak ke gangguan majemuk: LULUS
 Deteksi gangguan majemuk E dibanding A: GROUP 1355 vs 1270 dari 1618, cooler 20 387 vs 285 dari 711, cooler 3 405 vs 271 dari 511, CHRONO 148 vs 0 dari 396 (alarm palsu 11 vs 0). Cooler 100 NOT_EVALUABLE. Aturan Python dicocokkan dengan kode backend asli.
+
+### Iterasi 7: US-007 Rekomendasi: LULUS
+Kandidat V2.4: E, satu-satunya yang lolos K1-K5. C gagal K5 (0,054), D gagal K2 (0,794) dan K4, B gagal K2-K5; batas tidak dilonggarkan. Bukan validasi independen. Berkas produksi tidak berubah, model tetap a4e92f73ec09. Ketujuh story selesai: berhenti.

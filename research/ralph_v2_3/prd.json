@@ -107,8 +107,8 @@
         "Tests pass"
       ],
       "priority": 7,
-      "passes": false,
-      "notes": ""
+      "passes": true,
+      "notes": "Kandidat V2.4: E, satu-satunya yang lolos K1-K5. C gagal K5 (0,054), D gagal K2 (0,794) dan K4, B gagal K2-K5; batas tidak dilonggarkan. Bukan validasi independen. Berkas produksi tidak berubah, model tetap a4e92f73ec09. Ketujuh story selesai: berhenti."
     }
   ]
 }
