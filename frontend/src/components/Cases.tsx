@@ -9,6 +9,7 @@ import { COMPONENT_LINE, Route, caseJourney } from './Route';
 import { CASE, CaseBadge, Empty, RiskBadge, StateBadge, WO_LABEL, fmtTime, pct } from './ui';
 import Pagination from './Pagination';
 import SearchField from './SearchField';
+import CaseExplanation from './CaseExplanation';
 import SimulationReference from './SimulationReference';
 import TechnicianPicker from './TechnicianPicker';
 import WorkOrderAssignment from './WorkOrderAssignment';
@@ -316,8 +317,9 @@ export function CaseDetail({ id, role, labels, flash, onChanged, overview, updat
           {c.pump_id && <p className="row wrap">Pembacaan sensor sekarang: {current ? <StateBadge state={current.status.state} stale={current.status.stale} /> : 'belum tersedia'}{updated != null && <span className="sub">per {new Date(updated).toLocaleTimeString(locale())}</span>}{onOpenUnit && <button type="button" className="link-button" onClick={() => onOpenUnit(c.pump_id!)}>Lihat mesin</button>}</p>}
           {(danger || current?.danger_case) && <p className="sub">Pembacaan sensor yang normal bukan tanda mesin sudah aman.</p>}
           {checked.length > 0 && <Conditions assessments={checked} highest={c.state?.highest_observed_risk} />}</section>
-        {(evidence.length > 0 || plan) && <section className="card card-b"><h2>{part ? `Mengapa sistem menduga ${part}?` : 'Dasar dugaan sistem'}</h2>
-          {evidence.length > 0 ? <p>Data sensor berbeda dari kondisi sehat: {short(evidence[0].detail || evidence[0].result || '')}</p> : <p>Pola sensornya mirip dengan gangguan ini.</p>}{plan?.citation && <p className="sub">Sumber: {plan.citation}</p>}{section}</section>}
+        {(evidence.length > 0 || plan || checked.length > 0) && <section className="card card-b"><h2>{part ? `Mengapa sistem menduga ${part}?` : 'Dasar dugaan sistem'}</h2>
+          {evidence.length > 0 ? <p>Data sensor berbeda dari kondisi sehat: {short(evidence[0].detail || evidence[0].result || '')}</p> : plan && <p>Pola sensornya mirip dengan gangguan ini.</p>}{plan?.citation && <p className="sub">Sumber: {plan.citation}</p>}{section}
+          <CaseExplanation key={c.id} caseId={c.id} assessments={checked} /></section>}
         {(c.confidence != null || canDecide) && <section className="card card-b"><h2>Yang belum pasti</h2><p>{guessText(c.confidence)}.{runnerUp && runnerUp[1] >= 0.15 ? ` Kemungkinan lain: ${(FAULT[runnerUp[0]]?.problem ?? labels[runnerUp[0]] ?? runnerUp[0]).toLowerCase()} (${guess(runnerUp[1]).toLowerCase()}).` : ''}</p>{c.confidence != null && <p className="sub">Kuat atau lemahnya dugaan ini dari skor model yang masih eksperimental, bukan ukuran ketepatan diagnosis.</p>}{canDecide && <p className="sub">Kondisi mesin diperiksa lagi saat Anda menyetujui. Kalau berubah, tidak ada yang dijalankan.</p>}</section>}
         {demo && emails.length > 0 && <section className="card card-b"><h2>Email yang akan diterima</h2>{emails.map((step) => <EmailPreview key={step.n} recipient={String(step.args!.recipient)} message={String(step.args!.message)} pumpId={c.pump_id} />)}</section>}
         {!probs.length && c.preliminary_hypotheses && c.preliminary_hypotheses.length > 0 && (

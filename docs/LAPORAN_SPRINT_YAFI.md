@@ -1,48 +1,135 @@
 # Laporan akhir sprint Yafi, 24–26 Desember 2026
 
-Ditulis 25 Desember 2026 malam. Yang belum selesai ditulis apa adanya.
+Peran: Frontend & product readiness.
+Diperbarui 26 Desember 2026 dini hari, setelah daftar tugas dicocokkan lagi dengan [halaman Notion tim](https://app.notion.com/p/ManualMechanic-Team-Sprint-Jobdesk-24-26-Desember-2026-43fdf11a54848159a2a7e05aa40287e9).
+Deadline laporan: Sabtu 26 Desember 2026, 23.59 WIB.
 
-## FE-01 Audit frontend
+## Hasil akhir
+
+Dari 12 butir tugas di Notion, 10 selesai dan 2 baru sebagian. Semua tugas sudah dikerjakan, tetapi belum semuanya tuntas. Yang menahan status DONE adalah serah terima ke Rafi (FE-03), harga dan rumus yang berubah lagi (FE-04), dan satu dokumen yang belum dibaca (FE-01).
+
+| ID | Prioritas | Tugas | Status | Yang masih kurang |
+|---|---|---|---|---|
+| FE-01 | P0 | Audit alur pengguna dan integrasi | PARTIAL, syarat minimal terpenuhi | `TEAM_WORKFLOW.md` belum dibaca, `AGENTS.md` tidak ada di `main` |
+| FE-02 | P0 | Perbaikan bug prioritas | DONE | Tidak ada |
+| FE-03 | P0 | Alur demo dan serah terima | PARTIAL | Belum dikirim ke Rafi |
+| FE-04 | P1 | Landing page dan kalkulator ROI | PARTIAL | Wireframe masih memakai harga dan rumus Rafi yang lama |
+
+## Tabel tugas dari Notion
+
+| ID | Butir tugas di Notion | Status | Bukti |
+|---|---|---|---|
+| FE-01 | Samakan branch dengan `main`, baca `AGENTS.md` dan `TEAM_WORKFLOW.md` | Sebagian | Branch sudah sama pada 24 Desember. Dokumennya belum dibaca |
+| FE-01 | Uji login, navigasi, dashboard, 3D, histori, perintah kerja, stok, pengadaan, persetujuan | Selesai | [Tabel_QA.md](Tabel_QA.md). Aksi yang mengubah data dicoba di mode demo, karena Notion melarang menulis ke data production |
+| FE-01 | Uji tiap role, akses terlarang ditolak backend | Selesai | QA-02, QA-08, QA-19, QA-23. Memakai akun tim di situs asli, bukan akun lokal |
+| FE-01 | Uji loading, data kosong, error API, sesi habis, refresh, ukuran layar, bahasa | Selesai | QA-03, QA-12 sampai QA-17, QA-26, QA-27 |
+| FE-01 | Buat QA matrix, minimal 12 skenario | Selesai | 30 skenario |
+| FE-02 | Pilih maksimal 3 bug, perbaiki, jalankan tes terkait | Selesai | QA-09, QA-07, dan QA-03 bagian frontend di [PR 6](https://github.com/farrasmumtaz/manual-mechanic/pull/6) |
+| FE-02 | Jalankan tes dan build frontend, buat PR dengan bukti | Selesai | 353 tes frontend lolos dan build berhasil di `d3e3c1e`. CI `main` di `fffc1ba` lolos |
+| FE-03 | Susun storyboard 3–5 menit | Selesai, durasinya berbeda | [DEMO_FE-03.md](DEMO_FE-03.md), 2 menit 50 detik. Naskah tim menulis batas panitia 90 detik sampai 3 menit |
+| FE-03 | Tandai data simulasi, fitur belum aktif, dan bagian yang berfungsi | Selesai | Kolom "Status fitur" di storyboard |
+| FE-03 | Buat daftar screenshot dan rekaman untuk Rafi | Selesai | 18 gambar 1920×1080 di `demo-fe03/`, diambil ulang 25 Desember. Logonya masih yang lama |
+| FE-04 | Audit landing page, buat wireframe | Selesai | [wireframe.html](landing/wireframe.html). Landing page belum ada di `frontend/src` |
+| FE-04 | Cocokkan teks, harga, dan rumus ROI dengan Rafi | Sebagian | Cocok dengan README Rafi yang pertama. Rafi mengirim versi baru 25 Desember malam |
+
+## Pull request
+
+| PR | Isi | Status |
+|---|---|---|
+| [6](https://github.com/farrasmumtaz/manual-mechanic/pull/6) | Asisten di demo, peringatan keliru, halaman yang tertahan loading | Merged |
+| [7](https://github.com/farrasmumtaz/manual-mechanic/pull/7) | Sisa bug dari FE-01 | Merged |
+| [8](https://github.com/farrasmumtaz/manual-mechanic/pull/8) | Permintaan pembelian otomatis terhubung ke formulir | Merged |
+| [9](https://github.com/farrasmumtaz/manual-mechanic/pull/9) | Legenda ruang kendali tidak lagi menutupi status data | Merged |
+| [10](https://github.com/farrasmumtaz/manual-mechanic/pull/10) | Peringatan "belum disimpan" yang keliru | Merged |
+| [11](https://github.com/farrasmumtaz/manual-mechanic/pull/11) | Nama teknisi tetap tampil saat server lambat | Merged |
+| [12](https://github.com/farrasmumtaz/manual-mechanic/pull/12) | Pemeriksaan suku cadang tersimpan di kasus asalnya | Merged |
+| [13](https://github.com/farrasmumtaz/manual-mechanic/pull/13), [15](https://github.com/farrasmumtaz/manual-mechanic/pull/15), [16](https://github.com/farrasmumtaz/manual-mechanic/pull/16), [17](https://github.com/farrasmumtaz/manual-mechanic/pull/17) | Terjemahan yang tertinggal | Merged |
+| [14](https://github.com/farrasmumtaz/manual-mechanic/pull/14) | Stok demo sesuai skenario, permintaan ditutup setelah dipesan. PR ini juga mengubah backend | Merged |
+| [23](https://github.com/farrasmumtaz/manual-mechanic/pull/23) | Dokumen FE-01 sampai FE-04 | Merged |
+| [25](https://github.com/farrasmumtaz/manual-mechanic/pull/25) | Gambar demo dan storyboard terbaru, logo baru | Merged |
+| [26](https://github.com/farrasmumtaz/manual-mechanic/pull/26) | Ikon tab browser ikut memakai logo baru | Merged |
+| [27](https://github.com/farrasmumtaz/manual-mechanic/pull/27) | Sorotan mesin 3D tidak lagi mati-nyala saat kursor bergerak | Terbuka |
+
+Tidak ada dependency baru di semua PR ini.
+
+## Kekurangan yang masih ada
+
+### Harus beres sebelum 26 Desember 23.59
+
+1. Storyboard dan gambar demo belum dikirim ke Rafi.
+2. Wireframe masih menampilkan harga lama: Max Rp9 juta (versi baru Rp7,5 juta) dan Free Pilot 2 mesin selama 6 bulan (versi baru 1 mesin). Jangan dibagikan ke luar tim sebelum disesuaikan.
+3. Dua hal di rumus baru menunggu keputusan Rafi: harga sensor ditampilkan atau tidak, dan asumsi penurunan downtime 15%.
+4. PR 27 belum di-merge.
+5. `TEAM_WORKFLOW.md` belum dibaca, dan perlu ditanyakan ke Farras apakah `AGENTS.md` memang ada.
+6. Laporan ini belum dikirim ke tim.
+7. Logo diganti setelah gambar demo diambil, jadi 18 gambar itu masih menampilkan logo lama. Putuskan apakah perlu diambil ulang sebelum dikirim ke Rafi.
+
+### Kekurangan aplikasi yang diketahui
+
+| Kekurangan | Pemilik |
+|---|---|
+| QA-03: pembukaan pertama setelah server lama tidak dipakai masih 5–8 detik | Farras |
+| QA-21: isi kasus C-0136 masih bertentangan | Farras |
+| Jawaban asisten lambat, antara 4 dan 22 detik saat dicoba 25 Desember | Farras |
+| Data sensor masih simulasi, dan belum ada jalur untuk menerima sensor sungguhan | Farras |
+| Model belum diuji di mesin pabrik | Tim |
+| Kuota AI per paket, unggah manual, dan koneksi ERP ditawarkan di paket tetapi belum ada di aplikasi | Rafi dan Farras |
+| `DEMO_SCRIPT.md` baris 86 masih menulis "Keyakinan modelnya", di layar sudah "Skor model" | Farras |
+
+### Bukan syarat Notion, tetapi perlu untuk pitch
+
+- Latihan demo dengan suara. Durasi 2 menit 50 detik baru dihitung dari panjang narasi, dan jawaban asisten yang lama bisa membuatnya lewat 3 menit.
+- Rekaman demo lengkap.
+- Email penerima formulir "Minta demo".
+
+### Lanjutan setelah sprint
+
+Notion juga menaruh AI-113E (label simulasi dan bukti di tampilan), AI-114E (tampilan persetujuan), dan AI-130B (dua jalur demo) atas nama Yafi. Ketiganya direncanakan setelah sprint, jadi tidak dihitung sebagai kekurangan sekarang dan belum dinilai di laporan ini.
+
+## Laporan per tugas
+
+### FE-01 Audit alur pengguna dan integrasi
 
 - PIC dan task ID: Yafi, FE-01
 - Status: PARTIAL
 - Output: [Tabel_QA.md](Tabel_QA.md) dan gambar bukti di `qa-fe01/`
-- Bukti verifikasi: 30 skenario di situs asli, 28 PASS dan 2 sebagian
-- Temuan utama: 14 skenario pernah gagal, 12 sudah beres. Sisanya QA-03 (ruang kendali lambat saat pertama dibuka) dan QA-21 (isi kasus C-0136 bertentangan)
-- Asumsi/TBD: aksi yang mengubah data asli belum dites, hanya dicoba di mode demo
-- Blocker: sisa QA-03 dan QA-21 ada di backend dan ML, perlu Farras
-- Next step: Farras meninjau usul di bagian akhir `Tabel_QA.md`
+- Bukti verifikasi: 30 skenario di situs asli. 16 lolos sejak awal, 14 pernah gagal, dan 12 di antaranya sudah beres
+- Temuan utama: yang tersisa QA-03 dan QA-21
+- Asumsi/TBD: aksi yang mengubah data hanya dicoba di mode demo
+- Blocker: QA-03 dan QA-21 ada di backend dan ML, perlu Farras
+- Next step: baca `TEAM_WORKFLOW.md`, tanyakan `AGENTS.md` ke Farras
 
-## FE-02 Perbaikan bug
+### FE-02 Perbaikan bug prioritas
 
 - PIC dan task ID: Yafi, FE-02
-- Status: DONE untuk bagian frontend
-- Output: [PR 6](https://github.com/farrasmumtaz/manual-mechanic/pull/6) sampai [PR 17](https://github.com/farrasmumtaz/manual-mechanic/pull/17), semuanya sudah di-merge
+- Status: DONE
+- Output: PR 6 sampai PR 17
 - Implemented: QA-09, QA-07, dan QA-03 bagian frontend, lalu bug lain dari FE-01
-- Tested: 25 Desember, di kode yang sama dengan `main` d3e3c1e, 67 file dan 353 tes frontend lolos, build berhasil
-- Live verified dan deployed: file situs asli sama dengan hasil build `main` d3e3c1e
-- Asumsi/TBD: tidak ada
+- Tested: 67 file dan 353 tes frontend lolos di `d3e3c1e`, build berhasil. CI `main` di `fffc1ba` lolos
+- Live verified: alur demo adegan 1–7 berjalan sampai selesai di situs asli, 25 Desember 21.33 WIB
+- Deployed: Vercel berhasil untuk frontend dan API di `fffc1ba`
+- Asumsi/TBD: Notion meminta maksimal 3 bug, yang dikerjakan lebih dari itu. PR 14 juga mengubah backend, pastikan Farras sudah tahu
 - Blocker: tidak ada
 - Next step: tidak ada
 
-## FE-03 Alur demo
+### FE-03 Alur demo dan serah terima
 
 - PIC dan task ID: Yafi, FE-03
 - Status: PARTIAL
-- Output: [DEMO_FE-03.md](DEMO_FE-03.md) dan 18 gambar 1920×1080 di `demo-fe03/`
-- Bukti verifikasi: semua adegan dijalankan di mode demo situs asli, 25 Desember 2026
+- Output: [DEMO_FE-03.md](DEMO_FE-03.md) dan 18 gambar di `demo-fe03/`
+- Bukti verifikasi: semua adegan dijalankan di mode demo situs asli setelah PR 24
 - Temuan utama: agen sekarang selalu menunggu supervisor sebelum membuat perintah kerja, jadi storyboard lama diganti
-- Asumsi/TBD: durasi 2 menit 50 detik dihitung dari panjang narasi, belum diukur dengan suara
+- Asumsi/TBD: durasi belum diukur dengan suara
 - Blocker: tidak ada
-- Next step: latihan sekali dengan narasi, rekam, lalu kirim ke Rafi
+- Next step: kirim ke Rafi, lalu latihan dan rekam
 
-## FE-04 Landing page dan kalkulator ROI
+### FE-04 Landing page dan kalkulator ROI
 
 - PIC dan task ID: Yafi, FE-04
 - Status: PARTIAL
-- Output: [wireframe.html](landing/wireframe.html), buka di browser. Rumusnya dari Rafi di [README_RUMUS_ROI.md](landing/README_RUMUS_ROI.md)
-- Bukti verifikasi: tampilan dicek di lebar 1280, 900, dan 375 piksel. Hasil kalkulator sama dengan contoh di README Rafi (ROI 20%, balik modal 10 bulan, titik impas Rp2.500.000 per bulan). Batas paket di 1, 6, 7, 15, 16, 20, dan 21 mesin juga dicek
-- Temuan utama: landing page belum ada di `frontend/src`. Klaim hemat waktu atau biaya belum boleh dipakai (CLM-07 di `validation/CLAIMS_AND_EVIDENCE_REGISTER.md`)
-- Asumsi/TBD: email penerima formulir demo belum diputuskan. Mesin tambahan dapat diskon tahunan, hemat 2 bulan seperti paketnya. Batas kuota per paket, unggah manual, sensor fisik, dan koneksi ERP ditawarkan di paket tetapi belum ada di aplikasi
-- Blocker: perlu keputusan tim soal email penerima dan isi paket yang belum ada di aplikasi
-- Next step: review wireframe bersama Rafi, lalu putuskan apakah halamannya dibuat di `frontend/src`
+- Output: [wireframe.html](landing/wireframe.html) dan rumus asalnya di [README_RUMUS_ROI.md](landing/README_RUMUS_ROI.md), versi pertama
+- Bukti verifikasi: tampilan dicek di lebar 1280, 900, dan 375 piksel. Hasil kalkulator sama dengan contoh di README Rafi yang pertama
+- Temuan utama: di versi baru, angka tabelnya cocok saat kodenya dijalankan. Namun 1 mesin tetap ditagih Rp30 juta padahal ada paket Free, dan harga sensor ditawarkan padahal aplikasi belum bisa menerima data sensor
+- Asumsi/TBD: 15% penurunan downtime, 12 kejadian, 4 jam, dan Rp5 juta per jam belum ada sumbernya
+- Blocker: keputusan Rafi soal harga sensor, asumsi 15%, dan email formulir
+- Next step: setelah Rafi menjawab, sesuaikan harga, rumus, dan kalkulator di wireframe

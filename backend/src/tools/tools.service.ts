@@ -9,6 +9,7 @@ import { highestRisk, isDangerInspection, isHeldRepair, isInspectionTitle, DANGE
 import { trustedHistorySql } from '../agent/history-trust';
 import { randomUUID } from 'node:crypto';
 import { clarifyingQuestion, multipleFaults, nextStep, rank } from '../agent/decision.policy';
+import { predictionProvenance } from '../ml/explanation';
 import { Analysis, MlService } from '../ml/ml.service';
 import { ProcurementService } from '../procurement/procurement.service';
 import { eligibleCompatibility } from '../procurement/component-compatibility';
@@ -152,7 +153,8 @@ export class ToolsService {
     const feats = rows[0].features;
     try {
       const raw = await this.ml.predict(feats);
-      const a: Analysis = { ...this.ml.toAnalysis(raw, this.names), reading: { snapshot_id: this.snapshotId(pump_id, rows[0]), ts: rows[0].ts, features: feats }, inferred_at: now() };
+      const analysis = this.ml.toAnalysis(raw, this.names);
+      const a: Analysis = { ...analysis, provenance: predictionProvenance(raw, analysis.components, feats), reading: { snapshot_id: this.snapshotId(pump_id, rows[0]), ts: rows[0].ts, features: feats }, inferred_at: now() };
       this.cache.set(key, { version, a });
       return a;
     } catch (e: any) {
@@ -239,7 +241,7 @@ export class ToolsService {
     const simulated = fault === 'normal' && (CONFIG.SIM_ENABLED || !!demoSessionId() || !!(await this.db.client.pump.findUnique({ where: { id: pumpId }, select: { is_demo: true } }))?.is_demo);
     const reading = analysis.reading ?? latest;
     const assessment = entry('complete', {
-      snapshot_id: reading?.snapshot_id ?? null, features: reading?.features ?? null, reading_ts: reading?.ts ?? null, inferred_at: analysis.inferred_at ?? null, model_version: analysis.model_version ?? null,
+      snapshot_id: reading?.snapshot_id ?? null, features: reading?.features ?? null, reading_ts: reading?.ts ?? null, inferred_at: analysis.inferred_at ?? null, model_version: analysis.model_version ?? null, provenance: analysis.provenance ?? null,
       ml_label: analysis.label, fault, confidence, weight, current_risk: currentRisk, highest_observed_risk: risk, multiple_faults: multi, out_of_range: analysis.out_of_range ?? [],
       plan, scope, evidence, normal_basis: fault !== 'normal' ? null : simulated ? 'simulation' : 'sensor',
     });

@@ -7,6 +7,7 @@ import {
   MlExplainResponse,
   unavailableExplanationBundle,
 } from './xai.contract';
+import type { PredictionProvenance } from './explanation';
 
 export interface CompResult {
   level: number; severity: number; confidence: number; probs: Record<string, number>; p_degraded: number;
@@ -17,6 +18,10 @@ export interface MlRaw {
   source: string;
   /** Tidak dikirim oleh layanan ML versi lama. */
   model_version?: string | null;
+  /** Identitas untuk memastikan sebuah penjelasan milik prediksi ini; lihat explanation.ts. */
+  model_fingerprint?: string | null;
+  background_fingerprint?: string | null;
+  explainer_version?: string | null;
   /** Fitur yang jauh di luar data latih; prediksinya tidak boleh dianggap andal. */
   out_of_range?: string[];
 }
@@ -29,6 +34,7 @@ export interface Analysis {
   /** Pembacaan yang dianalisis dan kapan ML menjalankannya. Hasil dari cache tetap memakai waktu aslinya. */
   reading?: { snapshot_id: string; ts: number; features: Record<string, number> };
   inferred_at?: number;
+  provenance?: PredictionProvenance | null;
 }
 interface MlMetadata {
   source?: string;
@@ -74,11 +80,11 @@ export class MlService {
   }
 
   /** Additive XAI endpoint; gracefully degrades to unavailable without breaking prediction or guardrails. */
-  async explain(features: Record<string, number>): Promise<MlExplanationBundle> {
+  async explain(features: Record<string, number>, components?: string[]): Promise<MlExplanationBundle> {
     try {
       const res = await this.request<MlExplainResponse>('/explain', {
         method: 'POST',
-        body: JSON.stringify({ features }),
+        body: JSON.stringify({ features, components }),
       });
       return res.explanations;
     } catch (error: unknown) {
