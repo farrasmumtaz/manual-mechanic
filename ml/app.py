@@ -148,6 +148,8 @@ def explain(req: ExplainReq):
     m = model()
     if unknown := [c for c in req.components or [] if c not in m["rfs"]]:
         raise HTTPException(422, f"komponen tidak dikenal: {unknown[:4]}")
+    # Pengulangan tidak menambah jawaban, hanya mengulang hitungan yang berat.
+    components = None if req.components is None else list(dict.fromkeys(req.components))
     pred = predict(req)
     ref_st, gimp, explainers = _ensure_explain_cache(m)
     provenance = m.get("provenance", UNVERIFIED)
@@ -165,7 +167,7 @@ def explain(req: ExplainReq):
                     m["features"],
                     {c: spec["levels"][0] for c, spec in COMPONENTS.items()},
                     m.get("background"),
-                    req.components,
+                    components,
                 ),
                 **provenance,
                 "card": load_explanation_card(ART / "explanation_card.json", provenance["model_fingerprint"], provenance["background_fingerprint"]),

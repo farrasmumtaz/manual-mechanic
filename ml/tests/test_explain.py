@@ -176,6 +176,15 @@ def test_answer_names_the_exact_model_reference_and_explainer():
     assert client.post("/explain", json={"features": _sample_features(), "components": ["motor"]}).status_code == 422
 
 
+def test_repeated_components_are_explained_once(monkeypatch):
+    seen = []
+    real = ml_app.local_shap_attribution
+    monkeypatch.setattr(ml_app, "local_shap_attribution", lambda *args: seen.append(args[-1]) or real(*args))
+    r = client.post("/explain", json={"features": _sample_features(), "components": ["pump", "valve"] * 50})
+    assert r.status_code == 200
+    assert seen == [["pump", "valve"]]
+
+
 def test_reference_is_the_21_healthy_cycles_and_its_weak_points_are_recorded():
     m = ml_app.model()
     assert len(m["background"]) == 21
