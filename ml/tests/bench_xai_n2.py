@@ -16,13 +16,13 @@ import sys
 import time
 from pathlib import Path
 
-import pandas as pd
 
 ML_DIR = Path(__file__).resolve().parents[1]
 if str(ML_DIR) not in sys.path:
     sys.path.insert(0, str(ML_DIR))
 
 import app as ml_app  # noqa: E402
+from data import COMPONENTS  # noqa: E402
 from explain import (  # noqa: E402
     build_shap_explainers,
     compute_reference_stats,
@@ -84,7 +84,7 @@ def main() -> None:
     cold_c_ms = (time.perf_counter() - t0) * 1000
 
     t1 = time.perf_counter()
-    explainers = build_shap_explainers(m["rfs"])
+    explainers = build_shap_explainers(m["rfs"], m["background"])
     cold_d_shap_ms = (time.perf_counter() - t1) * 1000
 
     feats = {f: ref_cached[f]["mean"] if f in ref_cached else 0.0 for f in m["features"]}
@@ -139,7 +139,6 @@ def main() -> None:
 
     def run_d():
         pred = ml_app.predict(req)
-        x_df = pd.DataFrame([[req.features[f] for f in m["features"]]], columns=m["features"])
         return {
             **pred,
             "explanations": {
@@ -149,11 +148,10 @@ def main() -> None:
                 "local_shap_attribution": local_shap_attribution(
                     explainers,
                     m["rfs"],
-                    x_df,
+                    [req.features[f] for f in m["features"]],
                     m["features"],
-                    pred["components"],
-                    m["source"],
-                    str(m.get("trained_at", "1.0")),
+                    {c: spec["levels"][0] for c, spec in COMPONENTS.items()},
+                    m["background"],
                 ),
                 "isolation_forest_note": iso_note,
             },

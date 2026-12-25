@@ -1,6 +1,8 @@
 """Tests and micro-benchmark for Phase N.1 Explainable AI (including local SHAP TreeExplainer)."""
 from __future__ import annotations
 
+import hashlib
+import json
 import math
 import statistics
 import sys
@@ -11,9 +13,16 @@ ML_DIR = Path(__file__).resolve().parents[1]
 if str(ML_DIR) not in sys.path:
     sys.path.insert(0, str(ML_DIR))
 
+import numpy as np  # noqa: E402
+import pandas as pd  # noqa: E402
+import pytest  # noqa: E402
 from fastapi.testclient import TestClient  # noqa: E402
 import app as ml_app  # noqa: E402
-from explain import compute_reference_stats, global_feature_importance, statistical_deviation  # noqa: E402
+from data import COMPONENTS  # noqa: E402
+from explain import (  # noqa: E402
+    ADDITIVITY_TOLERANCE, background_fingerprint, build_shap_explainers, compute_reference_stats, explain_degraded, global_feature_importance,
+    load_background, load_explanation_card, local_shap_attribution, statistical_deviation,
+)
 
 client = TestClient(ml_app.app)
 
@@ -73,16 +82,127 @@ def test_predict_and_explain_parity_and_local_shap_additivity():
     assert ej["explanations"]["global_feature_importance"]["availability"] == "available"
     assert ej["explanations"]["isolation_forest_note"]["is_probability"] is False
 
-    shap_block = ej["explanations"]["local_shap_attribution"]
-    assert shap_block["availability"] == "available"
-    for comp in ("cooler", "valve", "pump", "accumulator"):
-        info = shap_block["classifiers"][comp]
-        assert info["availability"] == "available"
-        assert info["explanation_method"] == "shap_tree_explainer"
-        assert info["output_units"] == "probability"
-        assert info["additivity_error"] < 1e-3, f"{comp} additivity error too high: {info['additivity_error']}"
-        assert info["predicted_class"] == pj["components"][comp]["level"]
-        assert len(info["top_contributing_features"]) > 0
+    assert ej["explanations"]["local_shap_attribution"]["availability"] == "available"
+
+
+LEVELS = {c: spec["levels"][0] for c, spec in COMPONENTS.items()}
+BANKS = json.loads((ml_app.ART / "profiles.json").read_text(encoding="utf-8"))["banks"]
+
+
+def _explain(row, components=None):
+    m = ml_app.model()
+    body = {"features": dict(zip(m["features"], row))}
+    if components is not None:
+        body["components"] = components
+    r = client.post("/explain", json=body)
+    assert r.status_code == 200
+    return r.json()
+
+
+@pytest.mark.parametrize("comp", list(COMPONENTS))
+def test_every_contribution_adds_up_to_p_degraded(comp):
+    """base + all 34 contributions = p_degraded, for real cycles of every damage level and for healthy ones."""
+    m = ml_app.model()
+    rows = [row for bank in BANKS[comp].values() for row in bank[:4]] + m["background"][:3]
+    healthy = list(m["rfs"][comp].classes_).index(LEVELS[comp])
+    for row in rows:
+        body = _explain(row, [comp])
+        info = body["explanations"]["local_shap_attribution"]["classifiers"][comp]
+        assert info["availability"] == "available" and info["target"] == "p_degraded"
+        assert len(info["contributions"]) == 34
+        total = info["base_value"] + sum(c["contribution"] for c in info["contributions"])
+        truth = 1 - m["rfs"][comp].predict_proba(pd.DataFrame([row], columns=m["features"]))[0][healthy]
+        assert abs(total - truth) <= ADDITIVITY_TOLERANCE
+        assert abs(info["model_output"] - truth) <= 1e-6
+        assert abs(info["model_output"] - body["components"][comp]["p_degraded"]) <= 1e-4
+
+
+@pytest.mark.parametrize("comp", list(COMPONENTS))
+def test_base_value_is_the_mean_output_of_the_healthy_reference(comp):
+    m = ml_app.model()
+    healthy = list(m["rfs"][comp].classes_).index(LEVELS[comp])
+    mean = 1 - m["rfs"][comp].predict_proba(pd.DataFrame(m["background"], columns=m["features"]))[:, healthy].mean()
+    info = _explain(m["background"][0], [comp])["explanations"]["local_shap_attribution"]["classifiers"][comp]
+    assert info["base_value"] == pytest.approx(mean, abs=1e-6)
+
+
+def test_a_known_model_gets_the_exact_shapley_values():
+    """Independent of shap: average over both feature orders and every reference row, worked out by brute force."""
+    import shap
+    from sklearn.ensemble import RandomForestClassifier
+
+    rng = np.random.default_rng(0)
+    X = pd.DataFrame(rng.random((200, 2)), columns=["A_mean", "A_std"])
+    rf = RandomForestClassifier(20, random_state=0).fit(X, (X["A_mean"] * X["A_std"] > 0.25).astype(int))
+    ref, x = X.iloc[:9], X.iloc[[50]]
+    f = lambda a, s: 1 - rf.predict_proba(pd.DataFrame({"A_mean": a, "A_std": s}))[:, 0].mean()
+    xa, xs = np.full(9, x.iloc[0, 0]), np.full(9, x.iloc[0, 1])
+    none, both, only_a, only_s = f(ref["A_mean"], ref["A_std"]), f(xa, xs), f(xa, ref["A_std"]), f(ref["A_mean"], xs)
+    expected = [((only_a - none) + (both - only_s)) / 2, ((only_s - none) + (both - only_a)) / 2]
+    base, got = explain_degraded(shap.TreeExplainer(rf, data=ref.to_numpy(), feature_perturbation="interventional"), rf, x, 0, both)
+    assert base == pytest.approx(none, abs=1e-6)
+    assert got == pytest.approx(expected, abs=1e-6)
+
+
+@pytest.mark.parametrize("feature", [0, 33])
+def test_one_wrong_contribution_is_refused(feature):
+    m = ml_app.model()
+    rf, x = m["rfs"]["pump"], pd.DataFrame([BANKS["pump"]["2"][0]], columns=m["features"])
+    real = ml_app._ensure_explain_cache(m)[2]["pump"]
+
+    class Tampered:
+        expected_value = real.expected_value
+
+        def shap_values(self, value):
+            out = np.array(real.shap_values(value))
+            out[0, feature, :] += 0.002
+            return out
+
+    out = 1 - rf.predict_proba(x)[0][0]
+    explain_degraded(real, rf, x, 0, out)
+    with pytest.raises(ValueError):
+        explain_degraded(Tampered(), rf, x, 0, out)
+
+
+def test_answer_names_the_exact_model_reference_and_explainer():
+    m = ml_app.model()
+    p = client.post("/predict", json={"features": _sample_features()}).json()
+    block = _explain(m["background"][0], ["pump"])["explanations"]["local_shap_attribution"]
+    assert p["model_fingerprint"] == hashlib.sha256((ml_app.ART / "model.joblib").read_bytes()).hexdigest()
+    for key in ("model_fingerprint", "background_fingerprint", "explainer_version"):
+        assert p[key] and block[key] == p[key]
+    assert "interventional" in p["explainer_version"] and "p_degraded" in p["explainer_version"]
+    assert list(block["classifiers"]) == ["pump"]
+    assert client.post("/explain", json={"features": _sample_features(), "components": ["motor"]}).status_code == 422
+
+
+def test_reference_is_the_21_healthy_cycles_and_its_weak_points_are_recorded():
+    m = ml_app.model()
+    assert len(m["background"]) == 21
+    changed = [list(row) for row in m["background"]]
+    changed[20][33] += 0.0001
+    assert background_fingerprint(changed, m["features"]) != m["provenance"]["background_fingerprint"]
+    assert load_background(ml_app.ART / "profiles.json", m["features"][::-1]) is None
+    card = _explain(m["background"][0], [])["explanations"]["local_shap_attribution"]["card"]
+    assert (card["background"]["cycles"], card["background"]["unstable_cycles"], card["background"]["cycles_used_in_training"]) == (21, 11, 15)
+    assert "heuristic" in card["background"]["note"]
+    assert card["components"]["accumulator"]["baseline_sensitivity"]["same_top3"] < 0.9
+    # The late part of the dataset holds one cooler class only, so its 100% must never be offered as a result.
+    assert card["components"]["cooler"]["chronological_accuracy"] is None
+
+
+def test_evaluation_figures_are_never_lent_to_another_model():
+    path, own = ml_app.ART / "explanation_card.json", ml_app.model()["provenance"]
+    assert load_explanation_card(path, own["model_fingerprint"], own["background_fingerprint"])
+    assert load_explanation_card(path, "0" * 64, own["background_fingerprint"]) is None
+    assert load_explanation_card(path, own["model_fingerprint"], None) is None
+
+
+def test_missing_reference_makes_explanations_unavailable():
+    m = ml_app.model()
+    assert build_shap_explainers(m["rfs"], None) == {}
+    block = local_shap_attribution({}, m["rfs"], m["background"][0], m["features"], LEVELS, None)
+    assert block["availability"] == "unavailable"
 
 
 def test_explain_global_endpoint():
