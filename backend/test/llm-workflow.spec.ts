@@ -2,7 +2,7 @@ import 'reflect-metadata';
 import { Test, type TestingModule } from '@nestjs/testing';
 import { AgentService } from '../src/agent/agent.service';
 import { CaseStore } from '../src/agent/case.store';
-import { LlmService } from '../src/agent/llm.service';
+import { LlmService, unsourcedFigures } from '../src/agent/llm.service';
 import { ApiController } from '../src/api/api.controller';
 import { DbService } from '../src/db/db.service';
 import { MlService, type Analysis } from '../src/ml/ml.service';
@@ -74,6 +74,27 @@ it('offers a named product manual only outside unit cases and always appends the
   expect(fetch).toHaveBeenCalledTimes(5);
   expect(unit.reply).not.toContain('Khusus ');
 }));
+
+it('hands general questions the matching manual text up front and takes out figures no source contains', async () => fixture(async () => {
+  const fetch = jest.spyOn(global, 'fetch')
+    .mockResolvedValueOnce(response([{ text: 'Cek setelan tekanan. Batas suhu koil 155 derajat.' }]))
+    .mockResolvedValueOnce(response([{ text: 'Cek setelan tekanan kerja dulu.' }]))
+    .mockResolvedValueOnce(response([{ text: 'Halo.' }]));
+  const sent = (index: number) => JSON.stringify(JSON.parse(String(fetch.mock.calls[index][1]?.body)).contents);
+  expect((await llm.chat('press loyo gak kuat neken, cek apa dulu')).reply).toBe('Cek setelan tekanan kerja dulu.');
+  expect(sent(0)).toContain('tekanan kerja disetel terlalu rendah');
+  expect(sent(0)).toContain('Jangan meminta ID unit sebelum menjawab');
+  expect(sent(1)).toContain('155 derajat. Tulis ulang');
+  await llm.chat('Siapa presiden Indonesia?');
+  expect(sent(2)).not.toContain('KUTIPAN MANUAL UMUM');
+  expect(fetch).toHaveBeenCalledTimes(3);
+}));
+
+it('finds figures with a unit that no source contains', () => {
+  const sources = 'Ganti selang setelah enam tahun. Suhu 30 hingga 60 derajat, 210 bar.';
+  expect(unsourcedFigures('Ganti tiap 6 tahun, suhu 30-60 °C, tekanan 210 bar, langkah 9.', sources)).toEqual([]);
+  expect(unsourcedFigures('Suhu 80 hingga 100 derajat, tekanan 250 bar.', sources)).toEqual(['80 hingga 100 derajat', '250 bar']);
+});
 
 it('reuses a manual-only answer without calling the LLM, but never for live data or follow-ups', async () => fixture(async () => {
   const fetch = jest.spyOn(global, 'fetch')

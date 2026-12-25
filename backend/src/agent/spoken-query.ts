@@ -1,3 +1,6 @@
+import { type Hit, MIN_EVIDENCE_SCORE } from '../rag/rag.service';
+import type { ToolsService } from '../tools/tools.service';
+
 /** Kata obrolan yang tidak membawa topik; bila ikut dicari, bobot kata teknisnya turun. */
 const FILLER = /\b(?:bagaimana|gimana|gmn|cara|caranya|apakah|apa|apaan|saja|udah|udh|sudah|gak|ga|nggak|enggak|kok|sih|nih|tuh|deh|dong|kan|ya|yah|aja|doang|banget|bgt|kayak|kayaknya|kyk|kalo|kalau|gitu|trus|biar|abis|bang|bos|kenapa|knp|harus|hrs|boleh|bisa|masih|msh|lagi|lg|pas|jadi|jd|dikit|padahal)\b/g;
 
@@ -58,4 +61,11 @@ export function preferMatchingHeadings<T extends { heading: string; score: numbe
     return hit.score * (1 + heading.filter((word) => asked.has(word)).length / Math.max(3, heading.length));
   };
   return [...hits].sort((a, b) => rank(b) - rank(a)).slice(0, k);
+}
+
+/** Kutipan manual umum yang cukup relevan, dari kosakata obrolan. Kosong bila manual tidak membahasnya. */
+export async function findManualPassages(tools: Pick<ToolsService, 'search_manual'>, question: string, k = 3): Promise<Hit[]> {
+  const query = spokenToManualQuery(question);
+  const { results = [] } = await tools.search_manual({ query, k: 10 });
+  return preferMatchingHeadings(query, results.filter((hit) => hit.score >= MIN_EVIDENCE_SCORE), k);
 }
