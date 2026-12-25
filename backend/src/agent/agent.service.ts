@@ -211,28 +211,42 @@ export class AgentService {
    */
   private async reportDanger(pumpId: string, text: string): Promise<any> {
     const failed = `${DANGER} ${ESCALATION_FAILED}`;
+    let reserved: { id: string; existing: boolean } | null = null;
     try {
-      const { id, existing } = await this.cases.reserve(pumpId, text);
-      const c = await this.cases.get(id);
-      const told: string[] = c.state.danger_reports ?? [];
-      if (told.includes(text)) return { ...c, summary: DANGER };
-      const state = existing ? { ...c.state, complaint: [c.state.complaint, text].filter(Boolean).join(' | '), question: null } : {
-        ...c.state, investigation_mode: 'observation_based' as InvestigationMode, sensor_availability: 'unknown' as SensorAvailability, ml_execution_status: 'not_run' as MlExecutionStatus,
-        evidence_summary: analyzeEvidence({ pumpId, investigationMode: 'observation_based', sensorAvailability: 'unknown', mlExecutionStatus: 'not_run', sensorValid: false, ml: null, technicianText: text, risk: 'tinggi' }),
-      };
-      const trace = this.cases.trace(id, c.trace);
-      trace.add('reasoning', 'Bukti dari keluhan teknisi', text);
-      trace.add('decision', 'Eskalasi ke teknisi senior', DANGER);
-      const saved = await trace.tool('escalate_to_senior', { pump_id: pumpId, summary: `${DANGER} Keluhan: ${text}.` });
-      const ok = !!saved?.work_order?.id;
-      if (ok) state.danger_reports = [...told, text];
-      const summary = ok ? DANGER : failed;
-      // Pekerjaan yang sudah disetujui atau sedang diproses tetap pada statusnya; peringatannya tercatat di jejak dan notifikasi.
-      const keep = existing && ['diproses', 'disetujui_dijalankan', 'selesai_otomatis'].includes(c.status);
-      await this.cases.save(id, trace, keep ? c.status : ok ? 'dieskalasi' : 'gagal', state, { fault: c.fault, conf: c.confidence, risk: keep ? c.risk : 'tinggi', summary: keep ? c.summary : summary });
-      return { ...(await this.cases.get(id)), summary };
+      reserved = await this.cases.reserve(pumpId, text);
+      const { id, existing } = reserved;
+      return await this.db.transaction(async () => {
+        await this.db.q('SELECT id FROM pumps WHERE id=$1 FOR UPDATE', [pumpId]);
+        await this.db.q('SELECT id FROM cases WHERE id=$1 FOR UPDATE', [id]);
+        const c = await this.cases.get(id);
+        const told: string[] = c.state.danger_reports ?? [];
+        if (told.includes(text)) return { ...c, summary: DANGER };
+        const state = existing ? { ...c.state, complaint: [c.state.complaint, text].filter(Boolean).join(' | '), question: null } : {
+          ...c.state, investigation_mode: 'observation_based' as InvestigationMode, sensor_availability: 'unknown' as SensorAvailability, ml_execution_status: 'not_run' as MlExecutionStatus,
+          evidence_summary: analyzeEvidence({ pumpId, investigationMode: 'observation_based', sensorAvailability: 'unknown', mlExecutionStatus: 'not_run', sensorValid: false, ml: null, technicianText: text, risk: 'tinggi' }),
+        };
+        const trace = this.cases.trace(id, c.trace), from = trace.items.length;
+        trace.add('reasoning', 'Bukti dari keluhan teknisi', text);
+        trace.add('decision', 'Eskalasi ke teknisi senior', DANGER);
+        const saved = await trace.tool('escalate_to_senior', { pump_id: pumpId, summary: `${DANGER} Keluhan: ${text}.` });
+        const order: string | undefined = saved?.work_order?.id;
+        if (order) {
+          state.danger_reports = [...told, text];
+          // Tiket lama yang dipakai kembali ikut naik; penugasan, jadwal, dan persetujuannya tidak disentuh.
+          const raised = await this.db.client.workOrder.updateMany({ where: { id: order, OR: [{ priority: null }, { priority: { not: 'tinggi' } }] }, data: { priority: 'tinggi' } });
+          if (raised.count) trace.add('decision', 'Prioritas tiket dinaikkan', `Prioritas ${order} menjadi tinggi karena laporan bahaya.`);
+        }
+        // CaseStore.save memakai tanda ini agar analisis yang selesai belakangan tidak menimpa laporan bahaya.
+        for (const item of trace.items.slice(from)) item.danger = true;
+        const summary = order ? DANGER : failed;
+        // Pekerjaan yang sudah disetujui tetap pada statusnya; peringatannya tercatat di jejak dan notifikasi.
+        const keep = existing && ['disetujui_dijalankan', 'selesai_otomatis'].includes(c.status);
+        await this.cases.save(id, trace, keep ? c.status : order ? 'dieskalasi' : 'gagal', state, { fault: c.fault, conf: c.confidence, risk: keep ? c.risk : 'tinggi', summary: keep ? c.summary : summary });
+        return { ...(await this.cases.get(id)), summary };
+      });
     } catch (error: unknown) {
       this.log.error(`Eskalasi bahaya gagal: ${error instanceof Error ? error.message : String(error)}`);
+      if (reserved && !reserved.existing) await this.cases.save(reserved.id, this.cases.trace(reserved.id), 'gagal', { pump_id: pumpId, complaint: text }, { risk: 'tinggi', summary: failed }).catch(() => undefined);
       return { error: failed };
     }
   }

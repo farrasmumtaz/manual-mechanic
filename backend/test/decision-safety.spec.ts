@@ -507,3 +507,91 @@ describe.each(modes)('laporan bahaya tanpa data mesin %s', (_name, useLlm) => {
     expect(await told()).toEqual([]);
   }));
 });
+
+describe.each(modes)('laporan bahaya saat analisis masih berjalan %s', (_name, useLlm) => {
+  const danger = (c: any) => c.trace.filter((i: any) => i.danger);
+  const orders = () => db.client.workOrder.findMany({ where: { pump_id: PUMP } });
+  /** Laporan bahaya masuk tepat ketika analisis yang lebih dulu dimulai sedang membaca ML. */
+  const during = (text: string) => {
+    let once = true;
+    jest.mocked(tools.analyze).mockImplementation(async () => {
+      if (once) { once = false; await agent.diagnose(PUMP, text, 'manual', useLlm); }
+      return diagnosis;
+    });
+  };
+
+  it.each([['valve 93%', () => ml('valve', 0.93)], ['normal', () => ml('normal', 0.95)], ['keyakinan rendah', () => LOW]])('hasil %s yang selesai belakangan tidak menimpa eskalasi', async (_n, result) => fixture(async () => {
+    const start = await before();
+    diagnosis = result();
+    during('keluar asap');
+    if (useLlm) reckless();
+    const { case: c } = await agent.chat(`${PUMP} mohon ditangani`, null, useLlm);
+    const saved = await cases.get(c.id);
+    expect(saved).toMatchObject({ status: 'dieskalasi', risk: 'tinggi', summary: DANGER, plan: null, question: null });
+    expect(saved.state.danger_reports).toEqual(['keluar asap']);
+    expect(saved.state.complaint).toContain('keluar asap');
+    expect(danger(saved).map((i: any) => i.title)).toEqual(['Bukti dari keluhan teknisi', 'Eskalasi ke teknisi senior', 'Memanggil escalate_to_senior']);
+    expect(saved.trace.some((i: any) => i.tool === 'classify_fault')).toBe(true);
+    expect(saved.trace.map((i: any) => i.n)).toEqual(saved.trace.map((_: any, i: number) => i + 1));
+    expect(await agent.approve(c.id)).toHaveProperty('error');
+    expect(await orders()).toEqual([expect.objectContaining({ priority: 'tinggi', technician_id: null })]);
+    expect(await effects()).toEqual(start);
+  }));
+
+  it('eskalasi yang gagal juga tidak tertimpa', async () => fixture(async () => {
+    jest.spyOn(tools, 'escalate_to_senior').mockResolvedValue({ error: 'gagal' } as never);
+    during('keluar asap');
+    if (useLlm) reckless();
+    const { case: c } = await agent.chat(`${PUMP} mohon ditangani`, null, useLlm);
+    expect(await cases.get(c.id)).toMatchObject({ status: 'gagal', summary: `${DANGER} ${ESCALATION_FAILED}` });
+  }));
+
+  it('analisis yang gagal setelah laporan bahaya tidak menghapusnya', async () => fixture(async () => {
+    const { id } = await cases.reserve(PUMP, 'cek');
+    const stale = await cases.get(id);
+    await agent.diagnose(PUMP, 'keluar asap', 'manual', useLlm);
+    for (const status of ['diproses', 'menunggu_persetujuan', 'gagal']) await cases.save(id, cases.trace(id, [...stale.trace]), status, stale.state, { summary: 'hasil lama' });
+    const saved = await cases.get(id);
+    expect(saved).toMatchObject({ status: 'dieskalasi', summary: DANGER });
+    expect(danger(saved)).toHaveLength(3);
+  }));
+
+  it('keputusan manusia sesudah membaca laporan bahaya tetap bisa disimpan', async () => fixture(async () => {
+    const c = await agent.diagnose(PUMP, 'keluar asap', 'manual', useLlm);
+    await cases.save(c.id, cases.trace(c.id, c.trace), 'selesai', c.state, { summary: 'sudah diperiksa' });
+    const saved = await cases.get(c.id);
+    expect(saved).toMatchObject({ status: 'selesai', summary: 'sudah diperiksa' });
+    expect(danger(saved)).toHaveLength(3);
+  }));
+
+  it('tiket inspeksi yang masih terbuka naik menjadi prioritas tinggi tanpa tiket ganda', async () => fixture(async () => {
+    const start = await before();
+    diagnosis = ml('normal', 0.95);
+    const first = await report('pompa berisik', useLlm);
+    const [ticket] = await orders();
+    expect(ticket.priority).toBe('rendah');
+    const c = await agent.diagnose(PUMP, 'keluar asap', 'manual', useLlm);
+    expect(c.id).toBe(first.id);
+    expect(await orders()).toEqual([{ ...ticket, priority: 'tinggi' }]);
+    expect(danger(c).map((i: any) => i.title)).toContain('Prioritas tiket dinaikkan');
+    expect(await effects()).toEqual(start);
+  }));
+
+  it('pekerjaan yang sudah disetujui hanya berubah prioritasnya', async () => fixture(async () => {
+    const first = await report('mohon ditangani', useLlm);
+    await agent.approve(first.id);
+    const [work] = await orders(), start = await effects();
+    expect(work.priority).toBe('sedang');
+    await agent.diagnose(PUMP, 'keluar asap', 'manual', useLlm);
+    expect(await orders()).toEqual([{ ...work, priority: 'tinggi' }]);
+    expect(await effects()).toEqual(start);
+    expect((await cases.get(first.id)).status).toBe('disetujui_dijalankan');
+  }));
+
+  it('laporan tanpa bahaya tidak menaikkan prioritas', async () => fixture(async () => {
+    diagnosis = ml('normal', 0.95);
+    await report('pompa berisik', useLlm);
+    await agent.diagnose(PUMP, 'pompa berisik, tidak ada asap', 'manual', useLlm);
+    expect((await orders()).map((o) => o.priority)).toEqual(['rendah']);
+  }));
+});
