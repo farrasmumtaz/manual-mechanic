@@ -24,6 +24,21 @@ Jaga alat dan tempat kerja tetap bersih, bersihkan area sekitar sambungan sebelu
 ## 3 Mengambil sampel oli untuk diperiksa
 Ambil sampel saat oli bersirkulasi atau segera setelah sistem berhenti, ketika suhunya masih dekat suhu kerja. Buang aliran pertama, sebanyak satu sampai dua kali isi saluran sampel. Hindari ujung pipa buntu, dasar tangki, dan permukaan atas tangki karena tidak mewakili sistem.
 
+## 7 Mengganti O-ring yang bocor
+O-ring yang menunjukkan kebocoran harus diganti, begitu juga setiap kali dudukannya dibongkar; jangan memasang lagi O-ring lama. Jangan melepasnya dengan alat runcing atau tajam: goresan pada permukaan seal membuat seal baru tetap bocor. Pakai alat berujung tumpul dari kuningan, aluminium, kayu, atau plastik (halaman 114).
+
+## 7 Memeriksa dan memasang O-ring baru
+Bersihkan dudukannya, lalu periksa O-ring baru dari goresan, sayatan, dan retak kecil, karena cacat halus saja dapat membuatnya bocor. Pastikan ukuran dan jenisnya benar. Lumasi tipis dengan oli sistem, regangkan sesedikit mungkin, dan jangan sampai terpuntir atau tergores ulir dan tepi tajam.
+
+## 7 Seal batang silinder cepat rusak atau masih bocor setelah diganti
+Batang silinder membawa debu dan kotoran ke seal bila wiper atau scraper aus. Sering kali hanya sealnya yang diganti, sedangkan wiper lama yang rusak dipasang lagi dan merusak seal baru. Periksa wiper setiap ganti seal, dan ganti bila aus, kotor, atau tertanam serpihan logam.
+
+## 8 Jarum pressure gauge (manometer) bergoyang tidak stabil
+Denyut tekanan dapat membuat jarum manometer bergoyang. Snubber, yaitu peredam di saluran menuju manometer, membatasi aliran sehingga pembacaan stabil dan manometer terlindung dari lonjakan. Relief valve sederhana juga dapat membuka dan menutup cepat di sekitar setelannya sehingga tekanan berdenyut, bergetar, dan berisik (halaman 86).
+
+## 3 Beda kavitasi dan udara masuk ke oli
+Kavitasi adalah rongga gas setempat yang terbentuk di dalam aliran oli ketika tekanannya turun sampai tekanan uap, misalnya karena saringan hisap tersumbat (halaman 140). Udara masuk atau busa berasal dari gas yang tercampur di dalam oli dan mengembang saat tekanan turun. Busa yang banyak juga dapat menyebabkan kavitasi pompa (halaman 32).
+
 ## 9 Tanda filter mampet atau tersumbat
 Filter yang makin kotor menaikkan selisih tekanan antara sisi masuk dan sisi keluar. Selisih itu terbaca pada manometer, atau indikator pada kepala filter akan menonjol keluar. Indikator yang menonjol berarti filter harus dibersihkan atau diganti. Pada oli dingin, indikator tanpa pengunci suhu rendah dapat memberi tanda palsu karena oli lebih kental.
 

@@ -8,6 +8,7 @@ import { asksForInformation, assessRisk, complaintFrom, FAULT_LABEL, FAULT_PART,
 import { classifyStatusState, StatusStore } from '../monitor/status.store';
 import { SimService } from '../sim/sim.service';
 import { Hit, MIN_EVIDENCE_SCORE } from '../rag/rag.service';
+import { preferMatchingHeadings, spokenToManualQuery } from './spoken-query';
 import { ToolsService } from '../tools/tools.service';
 import { askApproval, CaseStore, OPEN_STATUSES, Trace } from './case.store';
 import {
@@ -51,11 +52,6 @@ export function applyEvidence(probs: Record<string, number>, text: string): [Rec
   for (const [k, v] of Object.entries(p)) out[k] = Math.round((v / s) * 10000) / 10000;
   return [out, notes];
 }
-
-/** Kata obrolan yang tidak membawa topik; bila ikut dicari, bobot kata teknisnya turun. */
-const FILLER = /\b(?:bagaimana|gimana|gmn|cara|caranya|apakah|udah|udh|gak|ga|nggak|enggak|kok|sih|nih|tuh|deh|dong|ya|aja|doang|banget|bgt|kayak|kayaknya|kalo|gitu|trus|biar|abis)\b/gi;
-/** Ejaan lisan ke ejaan yang dipakai di manual. */
-const SPOKEN = new Map([['cepet', 'cepat'], ['bener', 'benar'], ['merk', 'merek'], ['nyendat', 'tersendat'], ['olie', 'oli'], ['slang', 'selang'], ['klep', 'katup'], ['valve', 'katup']]);
 
 @Injectable()
 export class AgentService {
@@ -1010,17 +1006,16 @@ export class AgentService {
   /** Kutipan manual apa adanya, tanpa LLM. Null bila tidak ada bukti yang cukup relevan. */
   private async answerFromManual(question: string): Promise<string | null> {
     const quote = (hits: Hit[]) => hits.map((hit, i) => `${i + 1}. ${hit.text}\nSumber: ${hit.citation}`).join('\n\n');
-    const product = await this.tools.productManual(question);
+    const query = spokenToManualQuery(question);
+    const product = await this.tools.productManual(question, query);
     if (product) {
       // Satu manual produk hanya berisi beberapa bagian, jadi kecocokan yang lebih lemah masih berguna.
       const relevant = product.results.filter((hit) => hit.score >= 0.05);
       return `${product.notice}\n\n${relevant.length ? quote(relevant) : `Bagian yang cocok dengan pertanyaan ini belum ditemukan. Manual tersebut memuat:\n${product.sections.map((heading) => `- ${heading}`).join('\n')}`}`;
     }
-    // Kata tanya muncul di banyak bagian manual, jadi dibuang agar tidak mengalahkan isi pertanyaan.
-    const topic = question.toLowerCase().replace(FILLER, ' ').replace(/([a-z]{5,})nya\b/g, '$1')
-      .replace(/[a-z]+/g, (word) => SPOKEN.get(word) ?? word).trim() || question;
-    const { results: hits = [] } = await this.tools.search_manual({ query: topic });
-    if (!hits.length || hits[0].score < MIN_EVIDENCE_SCORE) return null;
+    const { results: found = [] } = await this.tools.search_manual({ query, k: 10 });
+    const hits = preferMatchingHeadings(query, found.filter((hit) => hit.score >= MIN_EVIDENCE_SCORE));
+    if (!hits.length) return null;
     return `Bagian manual yang paling cocok:\n\n${quote(hits)}\n\nUntuk pekerjaan pada peralatan bertekanan, ikuti manual pabrikan dan teknisi berkualifikasi.`;
   }
 

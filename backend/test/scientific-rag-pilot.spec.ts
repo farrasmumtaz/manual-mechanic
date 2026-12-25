@@ -350,8 +350,8 @@ describe('Scientific C3 isolated pilot integration', () => {
     }
     const service = new RagService(db, { engine: 'typescript-c3', knowledgeDir: isolatedManuals,
       scientificPilot: { sourceDir: SOURCE, reviewFile: revisedFile } });
-    expect(await service.build()).toBe(185);
-    expect(await service.build()).toBe(185);
+    expect(await service.build()).toBe(216);
+    expect(await service.build()).toBe(216);
     for (const hit of await service.search('sensor faults hydraulic machinery', 3, 'scientific')) {
       expect(hit.scientific!.license).toBe('https://creativecommons.org/licenses/by/4.0/');
       expect(hit.scientific!.text_sha256).toBe(digest(hit.text));

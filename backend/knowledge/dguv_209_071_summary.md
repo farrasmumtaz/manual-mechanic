@@ -13,7 +13,7 @@ Urutannya: putuskan pasokan energi; cegah energi tersambung kembali; buang tekan
 Oli yang tumpah harus segera dibersihkan sampai habis karena membuat lantai licin dan dapat memicu kebakaran. Siapkan wadah penampung, bahan penyerap oli, dan tempat limbah. Pompa atau katup yang sudah dilepas masih menyimpan sisa oli, jadi taruh di wadah yang cukup besar.
 
 ## 2.3 Mencari kebocoran oli dengan aman
-Cari kebocoran secara sistematis, sebisa mungkin saat tekanan sistem diturunkan. Pakai pelindung seperti sarung tangan, pakaian pelindung karet, dan kacamata atau helm bervisor, serta alat bantu seperti kertas penyerap. Jauhi titik yang dicurigai bocor: semburan bertekanan tinggi dapat menyebabkan cedera sangat serius, dan alat pelindung tidak melindungi sepenuhnya.
+Cari kebocoran secara sistematis, sebisa mungkin saat tekanan sistem diturunkan. Pakai pelindung seperti sarung tangan, pakaian pelindung karet, dan kacamata atau helm bervisor, serta alat bantu seperti kertas penyerap. Jangan mencari bocor halus dengan meraba memakai tangan. Jauhi titik yang dicurigai bocor: semburan bertekanan tinggi dapat menyebabkan cedera sangat serius, dan alat pelindung tidak melindungi sepenuhnya.
 
 ## 2.4 Mengganti oli hidrolik
 Pakai jenis oli yang ditentukan pembuat mesin atau komponen dan pastikan cocok dengan bahan seal. Saat mengganti oli, jaga agar kotoran tidak masuk ke tangki atau sirkuit. Oli baru dari drum tetap harus disaring agar mencapai kelas kebersihan yang diminta.
@@ -23,6 +23,12 @@ Siapkan dulu manual, diagram hidrolik dan listrik, titik ukur, serta daftar komp
 
 ## 3 Penyebab gangguan hidrolik yang sering terjadi
 Contoh yang umum: filter hidrolik tersumbat, katup macet karena kotoran, katup gagal karena pegas patah, dan mesin menyala tak terduga karena sakelar posisi atau sakelar stop tersentuh. Penyebab kerusakan komponen perlu dicari, bukan hanya komponennya diganti. Bekerja secara sistematis: membongkar atau mengubah setelan secara acak dapat menghilangkan jejak penyebab awal. Catat setiap langkah dan perubahan setelan.
+
+## 4.3.2 Memilih selang hidrolik pengganti
+Tekanan kerja maksimum selang tidak boleh terlampaui, termasuk lonjakan tekanan. Ukuran penampang harus cukup, bahan selang dan seal harus cocok dengan oli dan suhunya, dan radius tekuk minimum harus terpenuhi. Selang yang asalnya tidak jelas atau tandanya tidak lengkap tidak boleh dipakai (halaman 42).
+
+## 4.3.4 Cara memasang selang hidrolik baru supaya awet
+Pasang selang pada posisi alaminya: jangan tertarik, terpuntir, atau tertekan, dan jangan ditekuk lebih kecil dari radius minimum pabrikan. Hindarkan dari gesekan, panas, dan bahan kimia. Jangan mengecat selang karena retak dan tandanya jadi tidak terlihat. Pasang kembali semua pelindungnya.
 
 ## 4.3.5 Pemeriksaan berkala selang hidrolik
 Selang diperiksa secara visual oleh orang yang berwenang sedikitnya setahun sekali dan hasilnya dicatat. Yang diperiksa: kebocoran, selang keluar dari fitting, fitting rusak atau berkarat, lapisan luar tergores, terpotong, atau retak, selang menjadi getas, menggelembung, terjepit, atau tertekuk, dan umur pakai yang terlampaui. Jangan meraba selang dengan tangan saat memeriksa.
@@ -54,6 +60,18 @@ Periksa filter secara berkala dan ganti sesuai jadwal perawatan atau saat indika
 ## 4.8 Mengganti filter oli hidrolik dengan aman
 Saat mengganti filter, pastikan filter tidak bertekanan, waspadai risiko luka bakar, cegah kotoran dan air masuk, periksa kondisi seal, lalu buang udara dari sistem.
 
+## 5.1.1 Sisa tekanan yang terjebak dan cara melonggarkan sambungan
+Tekanan sisa masih dapat terjebak di antara katup; buang dengan menggerakkan katup beberapa kali atau sesuai petunjuk pabrikan (halaman 67). Beban yang terangkat harus diturunkan, dikunci, atau ditopang. Longgarkan sambungan pelan-pelan. Bila ternyata masih bertekanan, berhenti melonggarkan, ulangi pembuangan tekanan, lalu periksa lagi.
+
+## 5.1.2 Uji jalan setelah perbaikan hidrolik
+Cocokkan sambungan dan komponen dengan diagram sirkuit, kencangkan dan periksa semua baut, sambungan saluran, dan konektor listrik, serta buka kembali saluran tangki yang tadi ditutup. Pasang pelindung mesin dan jaga jarak. Isi oli dan buang udaranya sampai tuntas, karena udara yang tertinggal dapat membuat silinder bergerak mendadak.
+
+## 5.1.2 Larangan menaikkan setelan relief valve (katup pelepas tekanan)
+Setelan relief valve hanya boleh diubah oleh pabrikan atau menurut spesifikasi dan urutan kerja pabrikan. Jangan dinaikkan supaya mesin press lebih kuat: katup tekanan yang salah setel atau diubah dapat menimbulkan gaya berlebih yang berbahaya (halaman 14-15).
+
+## 5.3 Mengganjal slide mesin press sebelum bekerja di bawahnya
+Matikan penggerak dan operasikan sakelar pemutus. Sebelum bekerja di bawah beban yang terangkat, misalnya cetakan atas, pasang alat penahan slide; bila mesin tidak memilikinya, pakai penyangga yang kuat menahan gaya yang ada.
+
 ## 8 Pertolongan pertama bila tangan atau jari kena semprot oli tekanan tinggi
 Oli bertekanan tinggi yang menyemprot dan menembus kulit adalah keadaan darurat: segera ke dokter walaupun lukanya tampak kecil, dan beri tahu dokter bahwa penyebabnya semburan oli serta jenis olinya. Tanpa informasi itu luka dapat terlewat atau salah ditangani.
 
@@ -63,13 +81,13 @@ Oli masuk mata: bilas dengan air bersih sedikitnya 15 menit lalu hubungi dokter.
 ## A.1 Penyebab bunyi berisik berlebihan pada sistem hidrolik
 Periksa sisi hisap: katup hisap belum terbuka penuh, filter atau saluran hisap tersumbat, saluran hisap bocor atau terlalu kecil, dan level oli rendah. Periksa juga oli yang terlalu kental, kotor, atau berbusa, udara yang belum terbuang, putaran pompa berlebih, seal poros pompa rusak, kopling longgar atau tidak segaris, dudukan motor atau pompa longgar, pipa tidak terikat, dan katup yang bergetar.
 
-## A.2 Penyebab tekanan atau tenaga penggerak kurang
+## A.2 Penyebab tekanan tidak mau naik atau tenaga kurang
 Kemungkinan penyebab: tekanan kerja disetel terlalu rendah, kebocoran dalam karena pompa, katup, atau silinder aus, spool macet atau salah posisi, solenoid rusak, dudukan katup tekanan kotor, pegas patah, filter tersumbat, saluran bocor, hambatan di sisi hisap, oli terlalu encer, terlalu kental, atau berbusa, serta penerus daya rusak, sabuk selip, arah putaran salah, atau motor rusak. Alat ukur yang rusak juga dapat menyesatkan.
 
 ## A.3 Penyebab gerakan silinder atau motor hidrolik tersendat dan patah-patah
 Kemungkinan penyebab: udara di saluran belum terbuang sempurna, oli kotor atau berbusa, hambatan atau kebocoran di sisi hisap, level oli rendah, katup bergetar karena solenoid rusak atau tegangan kurang, katup aus atau kotor, tekanan pilot naik turun, regulator pompa rusak, gesekan seal silinder terlalu besar, atau penahan beban kurang.
 
-## A.4 Penyebab penggerak lambat atau tidak bergerak
+## A.4 Penyebab gerakan silinder atau ram lambat atau tidak bergerak
 Kemungkinan penyebab: aliran disetel terlalu kecil, katup manual belum terbuka, spool macet atau salah posisi, solenoid rusak, sambungan listrik kontrol terputus, sakelar tekanan salah setel, sakelar batas tidak tersentuh, kebocoran saluran, filter tersumbat, hambatan di sisi hisap, pompa aus, arah putaran salah, atau silinder macet.
 
 ## A.5 Penyebab oli cepat panas atau suhu kerja terlalu tinggi
@@ -78,7 +96,7 @@ Kemungkinan penyebab: daya pendingin kurang, air pendingin tidak mengalir atau t
 ## A.6 Penyebab oli berbusa
 Periksa saluran hisap yang bocor, level oli rendah, seal poros atau seal sisi hisap pompa rusak, ujung saluran balik atau saluran bocoran yang berada di atas permukaan oli, aliran balik yang berpusar, rancangan tangki yang kurang tepat, atau jenis oli yang tidak cocok.
 
-## A.7 Penyebab silinder terus bergeser setelah dihentikan
+## A.7 Penyebab silinder turun sendiri atau terus bergeser setelah dihentikan
 Kemungkinan penyebab: kebocoran dalam silinder, udara belum terbuang, selang terlalu lentur, katup lambat menutup, katup atau solenoid rusak atau kotor, atau katup searah berpilot tidak langsung menutup karena dudukannya kotor atau rusak.
 
 ## A.8 Penyebab hentakan pada saluran saat katup berpindah

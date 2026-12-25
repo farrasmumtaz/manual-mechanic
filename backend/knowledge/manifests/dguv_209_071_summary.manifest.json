@@ -45,7 +45,7 @@
       "heading": "Mencari kebocoran oli dengan aman",
       "pdf_page": 29,
       "printed_page": "29",
-      "summary": "Cari kebocoran secara sistematis, sebisa mungkin saat tekanan sistem diturunkan. Pakai pelindung seperti sarung tangan, pakaian pelindung karet, dan kacamata atau helm bervisor, serta alat bantu seperti kertas penyerap. Jauhi titik yang dicurigai bocor: semburan bertekanan tinggi dapat menyebabkan cedera sangat serius, dan alat pelindung tidak melindungi sepenuhnya."
+      "summary": "Cari kebocoran secara sistematis, sebisa mungkin saat tekanan sistem diturunkan. Pakai pelindung seperti sarung tangan, pakaian pelindung karet, dan kacamata atau helm bervisor, serta alat bantu seperti kertas penyerap. Jangan mencari bocor halus dengan meraba memakai tangan. Jauhi titik yang dicurigai bocor: semburan bertekanan tinggi dapat menyebabkan cedera sangat serius, dan alat pelindung tidak melindungi sepenuhnya."
     },
     {
       "section": "2.4",
@@ -67,6 +67,20 @@
       "pdf_page": 33,
       "printed_page": "33",
       "summary": "Contoh yang umum: filter hidrolik tersumbat, katup macet karena kotoran, katup gagal karena pegas patah, dan mesin menyala tak terduga karena sakelar posisi atau sakelar stop tersentuh. Penyebab kerusakan komponen perlu dicari, bukan hanya komponennya diganti. Bekerja secara sistematis: membongkar atau mengubah setelan secara acak dapat menghilangkan jejak penyebab awal. Catat setiap langkah dan perubahan setelan."
+    },
+    {
+      "section": "4.3.2",
+      "heading": "Memilih selang hidrolik pengganti",
+      "pdf_page": 43,
+      "printed_page": "43",
+      "summary": "Tekanan kerja maksimum selang tidak boleh terlampaui, termasuk lonjakan tekanan. Ukuran penampang harus cukup, bahan selang dan seal harus cocok dengan oli dan suhunya, dan radius tekuk minimum harus terpenuhi. Selang yang asalnya tidak jelas atau tandanya tidak lengkap tidak boleh dipakai (halaman 42)."
+    },
+    {
+      "section": "4.3.4",
+      "heading": "Cara memasang selang hidrolik baru supaya awet",
+      "pdf_page": 46,
+      "printed_page": "46",
+      "summary": "Pasang selang pada posisi alaminya: jangan tertarik, terpuntir, atau tertekan, dan jangan ditekuk lebih kecil dari radius minimum pabrikan. Hindarkan dari gesekan, panas, dan bahan kimia. Jangan mengecat selang karena retak dan tandanya jadi tidak terlihat. Pasang kembali semua pelindungnya."
     },
     {
       "section": "4.3.5",
@@ -139,6 +153,34 @@
       "summary": "Saat mengganti filter, pastikan filter tidak bertekanan, waspadai risiko luka bakar, cegah kotoran dan air masuk, periksa kondisi seal, lalu buang udara dari sistem."
     },
     {
+      "section": "5.1.1",
+      "heading": "Sisa tekanan yang terjebak dan cara melonggarkan sambungan",
+      "pdf_page": 68,
+      "printed_page": "68",
+      "summary": "Tekanan sisa masih dapat terjebak di antara katup; buang dengan menggerakkan katup beberapa kali atau sesuai petunjuk pabrikan (halaman 67). Beban yang terangkat harus diturunkan, dikunci, atau ditopang. Longgarkan sambungan pelan-pelan. Bila ternyata masih bertekanan, berhenti melonggarkan, ulangi pembuangan tekanan, lalu periksa lagi."
+    },
+    {
+      "section": "5.1.2",
+      "heading": "Uji jalan setelah perbaikan hidrolik",
+      "pdf_page": 69,
+      "printed_page": "69",
+      "summary": "Cocokkan sambungan dan komponen dengan diagram sirkuit, kencangkan dan periksa semua baut, sambungan saluran, dan konektor listrik, serta buka kembali saluran tangki yang tadi ditutup. Pasang pelindung mesin dan jaga jarak. Isi oli dan buang udaranya sampai tuntas, karena udara yang tertinggal dapat membuat silinder bergerak mendadak."
+    },
+    {
+      "section": "5.1.2",
+      "heading": "Larangan menaikkan setelan relief valve (katup pelepas tekanan)",
+      "pdf_page": 70,
+      "printed_page": "70",
+      "summary": "Setelan relief valve hanya boleh diubah oleh pabrikan atau menurut spesifikasi dan urutan kerja pabrikan. Jangan dinaikkan supaya mesin press lebih kuat: katup tekanan yang salah setel atau diubah dapat menimbulkan gaya berlebih yang berbahaya (halaman 14-15)."
+    },
+    {
+      "section": "5.3",
+      "heading": "Mengganjal slide mesin press sebelum bekerja di bawahnya",
+      "pdf_page": 72,
+      "printed_page": "72",
+      "summary": "Matikan penggerak dan operasikan sakelar pemutus. Sebelum bekerja di bawah beban yang terangkat, misalnya cetakan atas, pasang alat penahan slide; bila mesin tidak memilikinya, pakai penyangga yang kuat menahan gaya yang ada."
+    },
+    {
       "section": "8",
       "heading": "Pertolongan pertama bila tangan atau jari kena semprot oli tekanan tinggi",
       "pdf_page": 104,
@@ -161,7 +203,7 @@
     },
     {
       "section": "A.2",
-      "heading": "Penyebab tekanan atau tenaga penggerak kurang",
+      "heading": "Penyebab tekanan tidak mau naik atau tenaga kurang",
       "pdf_page": 107,
       "printed_page": "107",
       "summary": "Kemungkinan penyebab: tekanan kerja disetel terlalu rendah, kebocoran dalam karena pompa, katup, atau silinder aus, spool macet atau salah posisi, solenoid rusak, dudukan katup tekanan kotor, pegas patah, filter tersumbat, saluran bocor, hambatan di sisi hisap, oli terlalu encer, terlalu kental, atau berbusa, serta penerus daya rusak, sabuk selip, arah putaran salah, atau motor rusak. Alat ukur yang rusak juga dapat menyesatkan."
@@ -175,7 +217,7 @@
     },
     {
       "section": "A.4",
-      "heading": "Penyebab penggerak lambat atau tidak bergerak",
+      "heading": "Penyebab gerakan silinder atau ram lambat atau tidak bergerak",
       "pdf_page": 109,
       "printed_page": "109",
       "summary": "Kemungkinan penyebab: aliran disetel terlalu kecil, katup manual belum terbuka, spool macet atau salah posisi, solenoid rusak, sambungan listrik kontrol terputus, sakelar tekanan salah setel, sakelar batas tidak tersentuh, kebocoran saluran, filter tersumbat, hambatan di sisi hisap, pompa aus, arah putaran salah, atau silinder macet."
@@ -196,7 +238,7 @@
     },
     {
       "section": "A.7",
-      "heading": "Penyebab silinder terus bergeser setelah dihentikan",
+      "heading": "Penyebab silinder turun sendiri atau terus bergeser setelah dihentikan",
       "pdf_page": 111,
       "printed_page": "111",
       "summary": "Kemungkinan penyebab: kebocoran dalam silinder, udara belum terbuang, selang terlalu lentur, katup lambat menutup, katup atau solenoid rusak atau kotor, atau katup searah berpilot tidak langsung menutup karena dudukannya kotor atau rusak."
