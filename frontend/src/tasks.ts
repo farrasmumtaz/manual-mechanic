@@ -42,6 +42,8 @@ const qty = (po: PurchaseOrder) => `${(po.lines ?? []).reduce((sum, line) => sum
 const faultOf = (title: string) => Object.entries({ pendingin: 'cooler', katup: 'valve', akumulator: 'accumulator', pompa: 'pump' }).find(([word]) => title.toLowerCase().includes(word))?.[1];
 export const jobTitle = (order: Pick<WorkOrder, 'title'>) => { const fault = faultOf(order.title); return fault ? FAULT[fault].job : order.title.replace(/^Eskalasi diagnosis (.+)$/, 'Periksa $1 lebih lanjut'); };
 export const jobFault = (order: Pick<WorkOrder, 'title'>) => faultOf(order.title) ?? null;
+/** Inspection tickets; on a machine with an active danger report these need a final check and a second reviewer. */
+export const isInspection = (title: string) => /^(Inspeksi visual|Eskalasi diagnosis)/.test(title);
 export const riskBadge = (risk: string | null | undefined): [Tone, string] => risk === 'tinggi' ? ['bad', 'Mendesak'] : risk === 'sedang' ? ['warn', 'Perlu segera'] : ['info', 'Tidak mendesak'];
 
 const caseTask = (c: Case, action: string, short: string, pumps: Pump[] = []): Task => {

@@ -4,7 +4,7 @@ import { api } from '../api';
 import { queryClient } from '../queryClient';
 import type { WorkOrder } from '../types';
 import { FAULT, GENERIC_STEPS } from '../plain';
-import { jobFault, jobTitle, type JobStage, type TaskTarget, type useTasks } from '../tasks';
+import { isInspection, jobFault, jobTitle, type JobStage, type TaskTarget, type useTasks } from '../tasks';
 import { errorMessage } from '../usePolling';
 import PartInstalled from './PartInstalled';
 import { useUnsavedChanges } from '../useUnsavedChanges';
@@ -125,8 +125,9 @@ function Report({ order, fault, onBack, onSent }: { order: WorkOrder; fault: str
     try {
       if (outcome === 'fixed') {
         const extra = listedPart || usedPart.trim() || check.trim() || share ? { ...(listedPart ? { part_installed: installed! } : {}), part_used: usedPart.trim() || undefined, post_check_result: check.trim() || undefined, verified_for_rag: share } : undefined;
-        await api.complete(order.id, found.trim(), did.trim(), extra);
-        onSent({ title: 'Laporan terkirim', text: `${order.id} sudah ditutup. Hasilnya masuk ke riwayat ${order.pump_id}.` });
+        const done = await api.complete(order.id, found.trim(), did.trim(), extra);
+        if (done?.pending_review) onSent({ title: 'Laporan terkirim', text: done.message! });
+        else onSent({ title: 'Laporan terkirim', text: `${order.id} sudah ditutup. Hasilnya masuk ke riwayat ${order.pump_id}.` });
       } else if (noPart) {
         await api.createVerification({ ...(order.case_id ? { case_id: order.case_id } : {}), pump_id: order.pump_id, component_id: componentId!, status: 'needs_investigation', findings: found.trim(), uncertainty_reason: `Perlu ganti suku cadang: ${needName.trim()}, ${qty} buah. Belum ada suku cadang yang disetujui untuk bagian ini.` });
         onSent({ title: 'Laporan terkirim', text: `${order.id} tetap terbuka. Supervisor perlu memilihkan suku cadang yang cocok dulu. Beri tahu supervisor Anda bahwa laporan sudah masuk.` });
@@ -163,9 +164,9 @@ function Report({ order, fault, onBack, onSent }: { order: WorkOrder; fault: str
     {outcome === 'fixed' && <>
       <label className="field">Apa yang Anda lakukan?<textarea className="textarea" rows={3} maxLength={2000} value={did} disabled={busy} placeholder="Contoh: saringan dibersihkan, aliran air kembali normal" onChange={e => setDid(e.target.value)} /></label>
       {listedPart && <PartInstalled partId={listedPart} value={installed} onChange={setInstalled} disabled={busy} />}
-      <details><summary>Keterangan tambahan (boleh dilewati)</summary><div className="form-stack">
+      <details open={isInspection(order.title)}><summary>{isInspection(order.title) ? 'Hasil inspeksi' : 'Keterangan tambahan (boleh dilewati)'}</summary><div className="form-stack">
         <label className="field">Suku cadang yang dipakai<input className="input" maxLength={200} value={usedPart} disabled={busy} onChange={e => setUsedPart(e.target.value)} /></label>
-        <label className="field">Hasil cek setelah perbaikan<input className="input" maxLength={1000} value={check} disabled={busy} placeholder="Contoh: suhu oli kembali 45 °C" onChange={e => setCheck(e.target.value)} /></label>
+        <label className="field">{isInspection(order.title) ? 'Hasil pemeriksaan akhir (wajib untuk laporan bahaya)' : 'Hasil cek setelah perbaikan'}<input className="input" maxLength={1000} value={check} disabled={busy} placeholder="Contoh: suhu oli kembali 45 °C" onChange={e => setCheck(e.target.value)} /></label>
         <label className="check"><input type="checkbox" checked={share} disabled={busy} onChange={e => setShare(e.target.checked)} /><span>Jadikan catatan ini acuan Asisten untuk masalah serupa</span></label></div></details>
 </>}
     {error && <p className="form-error" role="alert">{error}</p>}

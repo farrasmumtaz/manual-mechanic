@@ -62,6 +62,17 @@ export interface PreliminaryHypothesis {
   rationale: string;
   limitation: string;
 }
+export interface AssessmentChange { code: 'fault' | 'recovered' | 'risk' | 'multiple_faults' | 'out_of_range' | 'low_confidence' | 'component' | 'action' | 'part'; from: string | null; to: string | null }
+/** One saved check of the machine. The three times differ: sensor read, model run, decision made. */
+export interface CaseAssessment {
+  id: string; version: number; status: 'complete' | 'sensor_invalid' | 'stale' | 'unavailable'; fault: string | null;
+  reading_ts: number | null; inferred_at: number | null; assessed_at: number; normal_basis?: 'simulation' | 'sensor' | null;
+}
+export interface CaseApproval {
+  version: number | null; ready: boolean;
+  hold: 'danger' | 'sensor_invalid' | 'stale' | 'unavailable' | 'recovered' | 'changed' | 'unversioned' | 'no_plan' | null;
+  changes: AssessmentChange[];
+}
 export interface Case {
   id: string; pump_id: string | null; status: string; fault: string | null; confidence: number | null; risk: string | null;
   summary: string | null; created_at: number; mode: string;
@@ -73,6 +84,12 @@ export interface Case {
   sensor_availability?: 'available' | 'invalid' | 'unavailable' | 'unknown' | null;
   ml_execution_status?: 'executed' | 'skipped_observation_mode' | 'failed_service_unavailable' | 'not_run' | null;
   preliminary_hypotheses?: PreliminaryHypothesis[] | null;
+  /** Whether the plan on screen can be approved; only while the case waits for approval. */
+  approval?: CaseApproval | null;
+  assessments?: CaseAssessment[];
+  /** Set when an approval was held: nothing was carried out. */
+  hold?: CaseApproval['hold']; message?: string;
+  state?: { highest_observed_risk?: string | null; danger_active?: boolean; danger_inspection?: { root_cause: string; action: string; post_check_result: string; work_order: string } | null } | null;
 }
 export interface ProcurementReadiness {
   status: 'ready_for_draft_po' | 'stock_sufficient' | 'blocked';
