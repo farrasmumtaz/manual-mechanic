@@ -95,6 +95,12 @@ describe('chat tanpa LLM menjawab dari manual', () => {
     expect(reply).not.toContain('Sumber: ');
   });
 
+  it('pertanyaan keamanan yang menyebut stok dijawab dari manual, bukan dengan daftar stok', async () => {
+    const { reply } = await agent.chat('stok selang tinggal yg 150 bar, mesin kerjanya 210 bar. pasang dulu sementara bisa lah ya?');
+    expect(reply).not.toContain('Stok:');
+    expect(reply).toContain('Tekanan kerja maksimum selang tidak boleh');
+  });
+
   it('label hanya menyebut manual yang dikutip, bukan semua manual merek itu', async () => {
     const label = (await agent.chat('Pompa Rexroth A10VSO berisik kenapa?')).reply.split('\n')[0];
     expect(label).toContain('RE 92703-01-B');

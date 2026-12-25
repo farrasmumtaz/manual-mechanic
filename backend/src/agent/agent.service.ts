@@ -53,6 +53,9 @@ export function applyEvidence(probs: Record<string, number>, text: string): [Rec
   return [out, notes];
 }
 
+/** "Stok selang tinggal yang 150 bar, boleh dipasang?" menanyakan keamanan, bukan jumlah barang. */
+const asksAdvice = (message: string) => /\b(?:boleh|bisa|aman|(?:di)?pasang|(?:di)?pakai|(?:di)?pake|gimana|bagaimana|kenapa|mengapa|gpp|gapapa)\b/i.test(message) && !/\b(?:berapa|brp)\b/i.test(message);
+
 @Injectable()
 export class AgentService {
   private log = new Logger('Agent');
@@ -983,7 +986,9 @@ export class AgentService {
         return { reply: result.summary || 'Jawaban diterima.', case: result };
       }
     }
-    if (!attachment && /^(?:(?:cek|lihat|berapa)\s+)?(?:stok|stock|persediaan)\b/i.test(message.trim())) {
+    const asksOpenOrders = /\b(?:work order|wo)\b/i.test(message) && /\b(?:terbuka|kebuka|aktif|berjalan|daftar|apa (?:aja|saja)|belum (?:selesai|beres|kelar))\b/i.test(message)
+      && !/\b(?:buat|buatkan|bikin|tutup|jadwalkan)\b|\b(?:pump|pompa|unit)[\s-]*0*\d+\b/i.test(message);
+    if (!attachment && (asksOpenOrders || (/^(?:(?:cek|lihat|berapa)\s+)?(?:stok|stock|persediaan)\b/i.test(message.trim()) && !asksAdvice(message)))) {
       const result = await this.chatPolicy(message, caseId);
       return { ...result, case: caseId ? await this.cases.get(caseId) : null };
     }
@@ -1028,7 +1033,7 @@ export class AgentService {
     const msg = (message || '').trim();
     if (!msg) return { reply: 'Tulis pertanyaan atau keluhan, misalnya: "Unit 3 oli cepat panas dan tekanan sulit naik".', case: null };
     const low = msg.toLowerCase();
-    if (['stok', 'stock', 'persediaan'].some((w) => low.includes(w))) {
+    if (['stok', 'stock', 'persediaan'].some((w) => low.includes(w)) && !asksAdvice(low)) {
       const items = await visibleInventory(this.db);
       const toks = low.match(/[a-z0-9]{4,}/g) || [];
       const hit = items.filter((item) => toks.some((token) => [item.name, item.part_number, item.part_id].join(' ').toLowerCase().includes(token)));

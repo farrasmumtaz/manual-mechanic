@@ -38,6 +38,7 @@ const TERMS: [RegExp, string][] = [
   [/\b(?:cek|ngecek|dicek|periksa|memeriksa|ukur)\b.*\bakumulator\b/, 'pemeriksaan pre charge nitrogen'],
   [/\b(?:ganti|mengganti|diganti|lepas|melepas|copot)\b.*\bpompa\b|\bpompa\b.*\b(?:diganti|dilepas|dicopot)\b/, 'persiapan mengganti pompa'],
   [/\b(?:ganti|mengganti|lepas|melepas|pasang)\b.*\bselang\b/, 'cara mengganti memasang selang baru'],
+  [/\bselang\b.*\b(?:rating|\d+ ?bar)\b|\brating\b.*\bselang\b/, 'memilih selang hidrolik pengganti tekanan kerja maksimum'],
   [/\bakar (?:masalah|penyebab)\b|\btrouble\b|\brusak\b.*\brusak\b/, 'mencari penyebab gangguan unit hidrolik'],
   [/\b(?:simpan|disimpan|nyimpen|nyimpan|menyimpan)\b/, 'penyimpanan masa simpan'],
   [/\bas silinder\b/, 'batang silinder'],

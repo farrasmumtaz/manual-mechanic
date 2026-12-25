@@ -75,19 +75,27 @@ it('offers a named product manual only outside unit cases and always appends the
   expect(unit.reply).not.toContain('Khusus ');
 }));
 
-it('hands general questions the matching manual text up front and takes out figures no source contains', async () => fixture(async () => {
+it('hands general questions the matching manual text up front and has unlabelled figures without a source rewritten', async () => fixture(async () => {
   const fetch = jest.spyOn(global, 'fetch')
     .mockResolvedValueOnce(response([{ text: 'Cek setelan tekanan. Batas suhu koil 155 derajat.' }]))
     .mockResolvedValueOnce(response([{ text: 'Cek setelan tekanan kerja dulu.' }]))
-    .mockResolvedValueOnce(response([{ text: 'Halo.' }]));
+    .mockResolvedValueOnce(response([{ text: 'Pengetahuan umum, bukan dari manual: suhu lazim 45 derajat.' }]));
   const sent = (index: number) => JSON.stringify(JSON.parse(String(fetch.mock.calls[index][1]?.body)).contents);
   expect((await llm.chat('press loyo gak kuat neken, cek apa dulu')).reply).toBe('Cek setelan tekanan kerja dulu.');
   expect(sent(0)).toContain('tekanan kerja disetel terlalu rendah');
-  expect(sent(0)).toContain('Jangan meminta ID unit sebelum menjawab');
+  expect(sent(0)).toContain('Jangan meminta ID unit atau nama mesin sebelum menjawab');
   expect(sent(1)).toContain('155 derajat. Tulis ulang');
   await llm.chat('Siapa presiden Indonesia?');
-  expect(sent(2)).not.toContain('KUTIPAN MANUAL UMUM');
+  expect(sent(2)).toContain('Tidak ada bagian yang cocok.');
   expect(fetch).toHaveBeenCalledTimes(3);
+}));
+
+it('reads open work orders from the system but leaves safety questions about stock to the LLM', async () => fixture(async () => {
+  const fetch = jest.spyOn(global, 'fetch').mockResolvedValue(response([{ text: 'Tidak boleh, ratingnya di bawah tekanan kerja.' }]));
+  expect((await agent.chat('work order apa aja yang masih kebuka?', null, true)).reply).toMatch(/work order terbuka/i);
+  expect(fetch).not.toHaveBeenCalled();
+  expect((await agent.chat('stok selang tinggal yg 150 bar, mesin 210 bar, pasang dulu bisa?', null, true)).reply).toContain('Tidak boleh');
+  expect((await agent.chat('stok seal kit yang bisa dipakai berapa?', null, true)).reply).toMatch(/^Stok: /);
 }));
 
 it('finds figures with a unit that no source contains', () => {
