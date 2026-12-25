@@ -55,6 +55,7 @@ function Component({ item, several, confidence, shifted }: { item: ComponentExpl
       </li>;
     })}</ul>
     <p className="sub">Dibandingkan dengan contoh kondisi sehat dari dataset laboratorium UCI.</p>
+    {evaluation && evaluation.baseline_sensitivity.same_top3 < STEADY && <p className="notice">{`Urutan sensor ini peka terhadap contoh sehatnya: pada ${share(1 - evaluation.baseline_sensitivity.same_top3)} siklus uji, tiga sensor teratasnya berganti saat hanya siklus stabil yang dipakai.`}</p>}
     <details><summary>{`Lihat rincian ${name}`}</summary>
       <table className="why-table"><thead><tr><th scope="col">Poin skor</th><th scope="col">Rata-rata</th><th scope="col">Naik-turun</th><th scope="col">Gabungan</th></tr></thead><tbody>
         <tr><th scope="row">Skor awal contoh sehat</th><td /><td /><td>{number(item.base_value * 100)}</td></tr>
@@ -71,7 +72,6 @@ function Component({ item, several, confidence, shifted }: { item: ComponentExpl
         <p className="sub">{evaluation.chronological_accuracy == null ? `Hasil uji model: ${share(evaluation.random_split_accuracy)} pada pembagian acak. Pada data berurutan belum bisa dinilai, karena data ujinya hanya punya satu kelas.`
           : `Hasil uji model: ${share(evaluation.random_split_accuracy)} pada pembagian acak, ${share(evaluation.chronological_accuracy)} pada data berurutan dengan model terpisah yang dilatih dari rekaman awal.`}</p>
         <p className="sub">Pembagian acak cenderung terlalu bagus karena siklus yang berdekatan mirip.</p>
-        {evaluation.baseline_sensitivity.same_top3 < STEADY && <p className="sub">{`Urutan sensor ini peka terhadap contoh sehatnya: pada ${share(1 - evaluation.baseline_sensitivity.same_top3)} siklus uji, tiga sensor teratasnya berganti saat hanya siklus stabil yang dipakai.`}</p>}
       </>}
     </details>
   </section>;

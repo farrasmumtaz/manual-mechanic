@@ -81,6 +81,12 @@ it('uses the combined value for the direction, also when the parts oppose', asyn
   expect(table().find(([name]) => name === 'FS1')).toEqual(['FS1', '+5,0', '−30,0', '−25,0']);
 });
 
+it('shows the accumulator sensitivity without opening the details', async () => {
+  const accumulator = { ...pump, component: 'accumulator', evaluation: { random_split_accuracy: 0.989, chronological_accuracy: 0.277, baseline_sensitivity: { same_top3: 0.425 } } };
+  await show(result({ components: [accumulator] }));
+  expect((await screen.findByText(/pada 57,5% siklus uji, tiga sensor teratasnya berganti/)).closest('details')).toBeNull();
+});
+
 it('explains each component of a multiple fault, with its own limits', async () => {
   const valve = { ...pump, component: 'valve', evaluation: { random_split_accuracy: 0.98, chronological_accuracy: 0.3478, baseline_sensitivity: { same_top3: 0.845 } } };
   const cooler = { ...pump, component: 'cooler', evaluation: { random_split_accuracy: 0.9982, chronological_accuracy: null, baseline_sensitivity: { same_top3: 1 } } };
