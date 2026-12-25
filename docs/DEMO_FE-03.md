@@ -4,7 +4,7 @@ Diperbarui 26 Desember 2026. Semua adegan dicoba 25 Desember pukul 18.07–18.12
 
 Adegan 2, 3, dan 6 dicoba lagi pukul 21.29–21.31 WIB setelah PR 24, dengan `main` di `fffc1ba`. Ketiganya berjalan sampai selesai. Yang berubah: tulisan "keyakinan" di layar menjadi "Skor model (eksperimental)", dan kondisi mesin diperiksa lagi saat supervisor menyetujui. Pukul 21.33 semua adegan 1–7 dijalankan lagi dengan skrip di Edge, mode demo, dan semuanya selesai.
 
-Tanggal 26 Desember pukul 01.01 semua adegan dijalankan sekali lagi dengan skrip yang sama, dengan `main` di `c6cfd4b`, karena logonya diganti. Semuanya selesai, dan gambarnya diambil dari situ.
+Tanggal 26 Desember pukul 01.51–01.53 semua adegan dijalankan lagi dengan skrip yang sama, dengan `main` di `bdc79cf` (setelah logo baru, PR 29, dan PR 30). Semuanya selesai, dan gambarnya diambil dari situ. Yang baru di layar: tombol **Lihat alasan model** di halaman kasus. Tombol itu tidak dipakai di storyboard ini, dan narasinya tidak berubah.
 
 Urutan dan narasinya mengikuti naskah tim, [`DEMO_SCRIPT.md`](DEMO_SCRIPT.md).
 
@@ -91,7 +91,7 @@ Kalau juri bertanya kenapa di adegan 6 asisten menulis sensor masih normal padah
 
 ## Daftar gambar dan rekaman untuk Rafi
 
-Folder `docs/demo-fe03/` berisi 18 gambar ukuran penuh (1920×1080), diambil 26 Desember pukul 01.01–01.03 di mode demo dengan logo baru, dan siap dipakai untuk pitch. Gambar di `lama-24des/` menunjukkan alur lama, jangan dipakai.
+Folder `docs/demo-fe03/` berisi 18 gambar ukuran penuh (1920×1080), diambil 26 Desember pukul 01.51–01.53 di mode demo, setelah logo baru dan PR 30, dan siap dipakai untuk pitch. Gambar di `lama-24des/` menunjukkan alur lama, jangan dipakai.
 
 | No | Yang diambil | Bentuk | Status |
 |---|---|---|---|
@@ -113,6 +113,7 @@ Yang jangan dipakai di pitch:
 
 - Pump-03 harus **Kritis** di skenario stok habis dan **Waspada** di skenario stok cukup. Kalau tertulis "Belum bisa dinilai", layanan ML sedang mati.
 - Satu sesi demo berlaku 4 jam, 400 panggilan data, dan 10 kali ulang. Mulai sesi baru sebelum merekam.
+- Baca dulu jawaban asisten di adegan 2. Kata-katanya berubah setiap kali, dan kadang menulis "keyakinan 100%" atau "sensor normal". Kalau itu muncul, ulangi demo sebelum merekam.
 - Rekam setelah kode selesai, karena versi di video harus sama dengan versi yang dikumpulkan. Kalau aturan agent atau mode demo berubah lagi, coba ulang adegan 2, 3, dan 6.
 - Tanggal supplier contoh tidak lagi habis pada 7 Januari 2027. Sudah diperbaiki Farras (commit `6b63f20`).
 
