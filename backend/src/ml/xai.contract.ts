@@ -59,42 +59,50 @@ export interface GlobalFeatureImportanceExplanation {
 }
 
 export interface LocalShapClassifierResult {
-  schema_version?: '1.0';
-  model_id?: string;
-  model_version?: string;
-  predicted_class?: number;
-  explained_class?: number;
-  explanation_method?: 'shap_tree_explainer';
-  output_units?: 'probability';
-  baseline_value?: number;
+  /** Yang dijelaskan: 1 - P(kelas sehat), bukan tingkat kerusakan tertentu. */
+  target?: 'p_degraded';
+  base_value?: number;
   model_output?: number;
   additivity_error?: number;
-  top_contributing_features?: Array<{
+  /** Seluruh fitur, supaya penerimanya bisa memeriksa jumlahnya sendiri. */
+  contributions?: Array<{
     feature_name: string;
     sensor_id: string;
     sensor_label: string;
     feature_type: string;
     unit: string;
     observed_value: number;
+    /** Rata-rata fitur ini pada siklus sehat UCI; bukan batas normal mesin. */
+    reference_value: number;
     contribution: number;
   }>;
-  remaining_contribution?: number;
   availability: ExplanationAvailability;
   provenance?: string;
   reason?: string;
 }
 
+/** Hasil ukur ml/evaluate_explanations.py; hanya dikirim bila sidik jari model dan acuannya cocok. */
+export interface ExplanationCard {
+  background: { cycles: number; unstable_cycles: number; cycles_used_in_training: number };
+  components: Record<string, {
+    random_split_accuracy: number;
+    /** Null bila data uji berurutannya hanya punya satu kelas, jadi angkanya tidak berarti. */
+    chronological_accuracy: number | null;
+    baseline_sensitivity: { same_top1: number; same_top3: number; max_sensor_change: number };
+  }>;
+}
+
 export interface LocalShapExplanation {
-  schema_version: '1.0';
+  schema_version: '1.0' | '2.0';
   method: 'local_shap_attribution';
   availability: ExplanationAvailability;
   reason?: string;
+  target?: 'p_degraded';
+  model_fingerprint?: string | null;
+  background_fingerprint?: string | null;
+  explainer_version?: string | null;
+  card?: ExplanationCard | null;
   classifiers?: Record<string, LocalShapClassifierResult>;
-  contributions: Array<{
-    feature_name: string;
-    value: number;
-    contribution: number;
-  }>;
   disclaimer?: string;
 }
 
@@ -143,8 +151,7 @@ export function unavailableExplanationBundle(reason: string): MlExplanationBundl
       schema_version: '1.0',
       method: 'local_shap_attribution',
       availability: 'unavailable',
-      reason: 'SHAP belum diinstal; menunggu persetujuan dependency.',
-      contributions: [],
+      reason,
     },
   };
 }

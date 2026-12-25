@@ -106,6 +106,7 @@ Body JSON `/api/chat` dibatasi 3 MiB; endpoint lain tetap 128 KiB. Jika hanya ga
 | GET | `/cases` | Maksimal 40 kasus terbaru |
 | GET | `/cases/:id` | Detail kasus, jejak, dan state terkait |
 | GET | `/cases/:id/context` | Maksimal 10 kasus terkait, 50 work order aktif, 10 pekerjaan selesai/dibatalkan, dan pratinjau berbasis stok saat diminta; bukan reservasi stok atau teknisi |
+| GET | `/cases/:id/explanation` | Alasan model (SHAP) untuk satu penilaian; `?version=` memilih penilaian, tanpa itu yang terakhir. Hanya dibaca. `availability`: `available`, `normal`, atau `unavailable` dengan kode `reason`. Lihat [EXPLAINABLE_AI.md](EXPLAINABLE_AI.md) |
 | POST | `/cases/:id/answer` | `{text}`; 1–4000 karakter |
 | POST | `/cases/:id/approve` | `{version}`: nomor penilaian yang tampil (`approval.version` dari `GET /cases/:id`); supervisor saja. Kondisi mesin dinilai ulang sebelum apa pun dijalankan. Tanpa versi, dengan versi lain, atau bila kondisi berubah, kasus tetap menunggu dan jawabannya memuat `hold`, `message`, serta `approval` terbaru |
 | POST | `/cases/:id/reject` | `{note}` maksimal 2000 karakter; supervisor saja; alasan tidak boleh kosong bila kasus pernah berisiko tinggi |

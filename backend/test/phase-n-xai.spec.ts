@@ -17,7 +17,7 @@ describe('Phase N.1 — SHAP Local Attribution & Authorized Backend XAI API', ()
     expect(bundle.statistical_deviation.items).toEqual([]);
     expect(bundle.global_feature_importance.availability).toBe('unavailable');
     expect(bundle.local_shap_attribution.availability).toBe('unavailable');
-    expect(bundle.local_shap_attribution.contributions).toEqual([]);
+    expect(bundle.local_shap_attribution.classifiers).toBeUndefined();
   });
 
   test('MlService.explain returns SHAP local attribution bundle when available', async () => {
@@ -45,22 +45,14 @@ describe('Phase N.1 — SHAP Local Attribution & Authorized Backend XAI API', ()
         availability: 'available',
         classifiers: {
           cooler: {
-            schema_version: '1.0',
-            model_id: 'rf_cooler',
-            predicted_class: 100,
-            explained_class: 100,
-            explanation_method: 'shap_tree_explainer',
-            output_units: 'probability',
-            baseline_value: 0.33,
+            target: 'p_degraded',
+            base_value: 0.001,
             model_output: 0.99,
             additivity_error: 0.00001,
-            top_contributing_features: [],
-            remaining_contribution: 0,
+            contributions: [],
             availability: 'available',
-            provenance: 'uci_real',
           },
         },
-        contributions: [],
       },
     };
     global.fetch = jest.fn(async () =>
@@ -160,7 +152,6 @@ describe('Phase N.1 — SHAP Local Attribution & Authorized Backend XAI API', ()
           classifiers: {
             cooler: { availability: 'available' as const, provenance: 'uci_healthy_simulator_profiles' },
           },
-          contributions: [],
         },
       },
     };
