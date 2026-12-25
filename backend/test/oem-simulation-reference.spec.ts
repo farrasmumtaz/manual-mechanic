@@ -110,6 +110,8 @@ describe('referensi simulasi Pump-01', () => {
     jest.spyOn(tools, 'analyze').mockResolvedValue(analysis);
     jest.spyOn(tools, 'check_sensor_validity').mockResolvedValue({ valid: true, suspect_sensors: [] } as never);
     const run = (present: boolean) => rolledBack(async () => {
+      // Database tes dipakai bersama: kasus Pump-01 yang masih terbuka dari berkas lain akan dilanjutkan, bukan dimulai baru.
+      await db.q("UPDATE cases SET status = 'ditolak', state = '{}' WHERE pump_id = 'Pump-01'");
       if (!present) await db.q('UPDATE asset_components SET public_evidence = NULL WHERE id = $1', [ID]);
       await app.get(SimService).init(['Pump-01']);
       const counts = async () => ({
