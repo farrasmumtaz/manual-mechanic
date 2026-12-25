@@ -139,6 +139,8 @@ interface LlmCaseState {
   pump_id: string | null;
   plan?: MaintenancePlan | null;
   probs?: Record<string, number>;
+  /** Komponen yang menurun bersamaan. */
+  multi?: string[];
   risk?: Risk;
   question?: string | null;
   complaint?: string;
@@ -395,11 +397,11 @@ export class LlmService {
     state.investigated_area = areaOutsideModel(complaint);
     if ('error' in result) state.suspect_sensors = result.suspect_sensors;
     // Hasil lama tidak ditampilkan sebagai kondisi sekarang; penilaiannya tetap ada di riwayat.
-    if ('error' in result) Object.assign(state, { plan: null, probs: undefined, sensor_probs: undefined, current_risk: null });
+    if ('error' in result) Object.assign(state, { plan: null, multi: [], probs: undefined, sensor_probs: undefined, current_risk: null });
     if ('error' in result) return result.error ?? 'Data sensor belum bisa dinilai.';
     Object.assign(state, {
       plan: result.plan, probs: result.decision.probs, sensor_probs: result.analysis.probs, risk: result.decision.risk, current_risk: result.assessment.current_risk,
-      next_step: result.next, question: result.question, escalation_reason: escalationReason(result.decision, state.pump_id!),
+      multi: result.decision.multi, next_step: result.next, question: result.question, escalation_reason: escalationReason(result.decision, state.pump_id!),
     });
     return null;
   }

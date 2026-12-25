@@ -42,6 +42,17 @@ describe('Halaman mesin', () => {
     expect(diagnose).toHaveBeenCalledWith('Pump-01', '', false);
   });
 
+  it('names every degraded part, not only the one in the title', () => {
+    show(ov({ status: { state: 'waspada', label: 'valve', confidence: 0.49, multiple_faults: ['valve', 'accumulator'] } }));
+    expect(screen.getByRole('heading', { name: 'Katup lambat bereaksi' })).toBeTruthy();
+    expect(screen.getByText(/bermasalah bersamaan/).parentElement!.textContent).toContain('Katup lambat bereaksi; Tekanan akumulator turun');
+  });
+
+  it('does not mention several parts when only one is degraded', () => {
+    show(ov({ status: { state: 'waspada', label: 'valve', confidence: 0.9, multiple_faults: [] } }));
+    expect(screen.queryByText(/bermasalah bersamaan/)).toBeNull();
+  });
+
   it('sends the user to the open case instead of checking again', () => {
     const open = vi.fn();
     show(ov({ ...critical, open_case: 'C-001' }), { onOpenCase: open });

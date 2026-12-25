@@ -109,6 +109,8 @@ export interface EvidenceAnalysisInput {
     out_of_range?: string[];
     probs?: Record<string, number>;
   } | null;
+  /** Komponen yang menurun bersamaan menurut multipleFaults; label di atas hanya menyebut salah satunya. */
+  multipleFaults?: string[];
   component?: {
     id: string;
     name?: string | null;
@@ -374,6 +376,8 @@ export function analyzeEvidence(input: EvidenceAnalysisInput): EvidenceSummary {
   } else if (investigationMode === 'observation_based') {
     diagnosisStatus = input.clarified ? 'needs_human_review' : 'needs_clarification';
   } else if (mlExecutionStatus === 'failed_service_unavailable') {
+    diagnosisStatus = 'needs_human_review';
+  } else if (input.multipleFaults?.length) {
     diagnosisStatus = 'needs_human_review';
   } else if (hasSignificantConflict) {
     diagnosisStatus = input.clarified ? 'needs_human_review' : 'needs_clarification';

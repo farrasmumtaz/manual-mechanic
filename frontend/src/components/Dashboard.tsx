@@ -3,6 +3,7 @@ import { api } from '../api';
 import type { AssetComponentSummary, Overview, Pump, ReadingsResp } from '../types';
 import { RequestState, usePolling, errorMessage } from '../usePolling';
 import { FAULT, guess, guessText, when } from '../plain';
+import { MultipleFaults } from './MultipleFaults';
 import { jobTitle } from '../tasks';
 import SensorChart from './SensorChart';
 import ConfirmDialog from './ConfirmDialog';
@@ -105,6 +106,7 @@ export default function Dashboard({ ov, canManage, selected, onSelect, onOpenCas
       <section className={`card card-b machine-answer${abnormal || pump.open_case || pump.danger_case ? ' is-active' : ''}`} aria-labelledby="machine-answer">
         <h2 id="machine-answer">{title}</h2>
         <p>{text}</p>
+        <MultipleFaults parts={pump.status.multiple_faults} />
         {abnormal && <p className="sub">{guessText(pump.status.confidence)}.</p>}
         {abnormal && !!pump.status.flags?.length && <p className="sub">Yang tidak wajar: {translateList(pump.status.flags, '; ')}.</p>}
         {pump.danger_case ? <button className="btn primary big" onClick={() => onOpenCase(pump.danger_case!)}>Buka masalah {pump.danger_case}</button> : pump.open_case ? <>

@@ -178,11 +178,11 @@ export class ToolsService {
       const c = r.components?.[k];
       const instance = instances.find((item) => item.ml_target === k);
       if (c) comps[k] = {
-        level: c.level, severity: c.severity, confidence: c.confidence,
+        level: c.level, severity: c.severity, confidence: c.confidence, p_degraded: c.p_degraded,
         component_id: instance?.id ?? null, component_role: instance?.component_role ?? null,
       };
     }
-    return { pump_id: a.pump_id, label: r.label, confidence: r.confidence, probs: r.probs, components: comps, out_of_range: r.out_of_range ?? [] };
+    return { pump_id: a.pump_id, label: r.label, confidence: r.confidence, probs: r.probs, components: comps, multiple_faults: multipleFaults(r.components ?? {}), out_of_range: r.out_of_range ?? [] };
   }
 
   /**
@@ -217,11 +217,11 @@ export class ToolsService {
     const verification = component && caseId ? await this.db.client.technicalVerification.findFirst({
       where: { case_id: caseId, component_id: component.id, status: 'confirmed_part', demo_session_id: demoSessionId() }, select: { id: true },
     }) : null;
+    const multi = multipleFaults(analysis.components);
     const evidence: EvidenceSummary = analyzeEvidence({
       pumpId, sensorValid: true, ml: { label: analysis.label, confidence: analysis.confidence, is_anomaly: analysis.is_anomaly, out_of_range: analysis.out_of_range, probs },
-      component, manualHits: hits, historyCases: history.cases, hasTechnicalVerification: !!verification, technicianText: complaint, clarified, risk,
+      component, manualHits: hits, historyCases: history.cases, hasTechnicalVerification: !!verification, technicianText: complaint, clarified, risk, multipleFaults: multi,
     });
-    const multi = multipleFaults(analysis.components);
     const decision = { probs, risk, complaint, clarified, isAnomaly: analysis.is_anomaly, multi, evidence, danger: await this.activeDanger(pumpId) };
     const next = nextStep(decision);
     const confidence = analysis.probs[fault] ?? 0;
