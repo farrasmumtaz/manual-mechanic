@@ -1,14 +1,77 @@
 # Deployment web dan koneksi layanan ML
 
-> Acuan pemeriksaan terbaru: 8 November 2026. Login kedua peran, overview, dan metadata ML diperiksa melalui domain frontend. Konfigurasi hosting serta kondisi layanan dapat berubah. Untuk arsitektur lihat [dokumentasi teknis](TECHNICAL.md#deployment).
+> Kondisi terbaru: 26 Desember 2026, setelah layanan ML pindah ke Singapore. Bagian "Kondisi saat ini" dan "Panduan operasional" adalah acuan aktif. "Catatan rilis lama" menggambarkan keadaan pada tanggalnya, termasuk domain lama. Untuk arsitektur lihat [dokumentasi teknis](TECHNICAL.md#deployment).
 
-- Frontend: https://manualmechanic-gtnic.vercel.app
-- API: https://manualmechanic-api.vercel.app/api
-- ML eksternal: https://manualmechanic-ml.vercel.app (`ML_URL` pada backend)
-- Database: PostgreSQL Supabase yang sudah ada.
-- Kedua project memakai akun Vercel Hobby. Tidak membuat resource Azure atau Render.
+## Kondisi saat ini
 
-Frontend mem-proxy `/api/*` ke API sehingga cookie tetap pada origin frontend.
+| Bagian | Project Vercel | Alamat | Root | Region fungsi |
+| --- | --- | --- | --- | --- |
+| Frontend | `manualmechanic` | https://manualmechanic.vercel.app | `frontend` | Statis; `/api/*` diteruskan ke API |
+| API | `manualmechanic-api` | https://manualmechanic-api.vercel.app/api | `backend` | `sin1` (Singapore) |
+| ML | `manualmechanic-ml-sg` | https://manualmechanic-ml-sg.vercel.app | `ml` | `sin1` (Singapore) |
+
+- Domain lama `manualmechanic-gtnic.vercel.app` dialihkan (307) ke `manualmechanic.vercel.app`.
+- Frontend hanya memanggil `/api` pada origin yang sama, sehingga cookie tetap satu origin. Browser tidak pernah memanggil ML langsung; ML hanya dipanggil backend.
+- Push ke `main` men-deploy ketiga project ke Production. Push ke branch lain membuat Preview.
+- Semua project memakai paket Hobby tanpa add-on berbayar.
+
+### Kepemilikan
+
+| Layanan | Pemilik | Status |
+| --- | --- | --- |
+| Repo GitHub dan tiga project Vercel di atas | `farrasmumtaz` | Terverifikasi 26 Desember 2026 |
+| Database PostgreSQL di Supabase | Belum dicatat | Pemilik akun perlu dikonfirmasi |
+| API key Gemini dan bot Telegram | Belum dicatat | Dipasang `farrasmumtaz` di Vercel; pemilik akun penyedianya perlu dikonfirmasi |
+| Layanan ML lama | Akun Vercel anggota tim lain | Tidak dipakai produksi; hanya cadangan rollback. Jangan diubah atau dihapus |
+
+### Environment Production
+
+Nilai secret hanya ada di Vercel, bertipe Sensitive. Jangan menulisnya di repo, log, atau chat.
+
+| Project | Variabel |
+| --- | --- |
+| `manualmechanic-ml-sg` | `ML_API_KEY` |
+| `manualmechanic-api`, secret | `DATABASE_URL`, `JWT_SECRET`, `ML_API_KEY`, `GEMINI_API_KEY`, `TELEGRAM_BOT_TOKEN`, `TELEGRAM_CHAT_ID` |
+| `manualmechanic-api`, konfigurasi | `ML_URL`, `GEMINI_MODEL`, `FRONTEND_ORIGIN`, `AUTH_ENABLED`, `SESSION_COOKIE_SECURE`, serta flag simulator di bawah |
+| `manualmechanic` | Tidak perlu apa pun. `API_UPSTREAM_URL` dan `API_UPSTREAM_BYPASS_SECRET` hanya untuk Preview |
+
+- `ML_API_KEY` harus sama di project ML dan API. Tanpa key yang benar, semua endpoint ML kecuali `/health` menjawab 401.
+- Frontend tidak membaca `ML_URL`, `DATABASE_URL`, `GEMINI_API_KEY`, atau `GEMINI_MODEL`. Jangan memasangnya di sana.
+- Preview project ML tidak punya `ML_API_KEY`, jadi endpoint-nya tidak meminta key. Aksesnya ditutup login Vercel; jangan matikan perlindungan itu.
+- Jangan mengimpor `backend/.env` ke project ML atau frontend.
+- Setiap deployment menyimpan environment saat dibuat. Perubahan variabel baru berlaku setelah redeploy, dan deployment lama tetap membawa nilai lama.
+
+### Layanan ML
+
+- Model dibekukan (ML FREEZE). Fingerprint model diawali `a4e92f73ec09`.
+- Ukuran paket melewati batas biasa, jadi Vercel memasang dependensi saat cold start. Panggilan pertama setelah lama menganggur terukur sekitar 4,3 detik di Preview; prediksi berikutnya sekitar 0,2 detik. Backend memberi batas 10 detik untuk `/predict`, 6 detik untuk endpoint lain, dan satu kali percobaan ulang.
+- `/docs` dan `/openapi.json` terbuka untuk umum dan hanya berisi skema API.
+
+### Mengganti URL atau key ML
+
+1. Pasang key baru di `manualmechanic-ml-sg`, pastikan waktu "Updated" berubah, lalu redeploy ML. Prediksi dari backend gagal (401) sampai langkah 3 selesai.
+2. Pasang key yang sama, dan `ML_URL` bila berubah, di `manualmechanic-api`. Jangan redeploy sebelum keduanya benar: key bisa terkirim ke alamat yang salah.
+3. Redeploy API satu kali, lalu periksa hasilnya.
+4. Hapus salinan key di luar Vercel.
+
+### Pemeriksaan setelah deploy
+
+1. `/api/health` lewat domain frontend menjawab 200.
+2. `/meta` pada layanan ML tanpa key menjawab 401.
+3. Setelah masuk, **Status layanan** menampilkan "ML sensor: Terhubung".
+4. Di **Coba demo**, periksa Pump-03, buka masalah barunya, lalu klik **Lihat alasan model**. Tiga sensor teratas harus tampil. Keluar dari demo setelah selesai; data sesinya ikut terhapus.
+
+Kasus yang dibuat sebelum fitur SHAP tidak menyimpan sidik model dan skor, jadi penjelasannya memang tidak tersedia. Itu bukan kegagalan ML.
+
+### Rollback
+
+- **Kode API atau frontend bermasalah:** di Vercel, buka Deployments pada project itu lalu pilih rollback ke deployment Production sebelumnya. Environment ikut kembali ke saat deployment itu dibuat.
+- **Layanan ML Singapore bermasalah karena rilis baru:** rollback project `manualmechanic-ml-sg` ke deployment sebelumnya yang memakai key yang sama. Deployment sebelum `dpl_AKZ4gF9PGSsK5ZnB4uLjaKBkcxvG` memakai key lain, jadi jangan dipakai.
+- **Kembali ke layanan ML lama:** rollback `manualmechanic-api` ke `dpl_71zoKpxLvjV94ELBZkLhZPWAjkLn`. Deployment itu memakai URL lama tanpa key baru, sehingga URL dan key kembali sekaligus. Cara ini hanya berhasil selama layanan lama masih hidup.
+- Setelah rollback, push baru ke `main` tidak otomatis mengganti Production sampai rollback dibatalkan atau sebuah deployment dipromosikan. Betulkan environment dulu, karena deploy berikutnya memakai nilai terbaru di project.
+- Rollback tidak mengembalikan perubahan skema atau isi database.
+
+# Catatan rilis lama
 
 ## Pemulihan koneksi database — 9 November 2026
 
@@ -66,8 +129,8 @@ Environment production API berisi `DATABASE_URL`, `JWT_SECRET`, `AUTH_ENABLED=tr
 Secret dikelola di Vercel dan tidak disimpan dalam repo atau bundle frontend.
 
 Simulator, agent otomatis, skenario, dan seeding dinonaktifkan lewat konfigurasi
-deployment. Backend mengakses layanan ML eksternal melalui `ML_URL`;
-redeploy web tidak melakukan training atau deployment layanan ML tersebut.
+deployment. Backend mengakses layanan ML melalui `ML_URL`;
+redeploy web tidak melakukan training.
 Pada pemeriksaan 8 November 2026, metadata ML production melaporkan `uci_real`,
 training `2026-11-07 02:07:53`, serta 2.205 siklus dan 552 siklus uji.
 Overview melaporkan Gemini tersedia dengan model `gemini-3.1-flash-lite`.
@@ -96,9 +159,10 @@ project, diikuti deployment dari source terbaru. Setelah setiap redeploy, pastik
 overview melaporkan `auto: true`, log tidak menunjukkan simulator bertimer berjalan, dan periksa log jika muncul 503.
 Limiter memakai database; respons 503 dapat terjadi sebelum request mencapai Gemini.
 
+# Panduan operasional
+
 ## Update dari PowerShell
 
-Deployment saat ini menggunakan Vercel CLI dari checkout branch `farras`.
 Repo GitHub sudah terhubung ke Vercel: push ke `main` memicu deployment Production, dan push ke branch lain memicu Preview. Langkah CLI di bawah hanya diperlukan untuk deploy manual.
 Jalankan dari root repo setelah commit perubahan:
 
@@ -119,7 +183,7 @@ dibutuhkan pada runtime. Bundle hasil build, `.env*`, dan metadata `.vercel` tid
 di-commit. `.vercelignore` mengecualikan semua file secret lokal dari upload.
 
 Untuk checkout baru, lakukan `vercel login` lalu `vercel link --project
-manualmechanic-api` dari backend dan `vercel link --project manualmechanic-gtnic`
+manualmechanic-api` dari backend dan `vercel link --project manualmechanic`
 dari frontend. Jangan mengaktifkan paket Pro atau add-on berbayar untuk deployment ini.
 
 Jalankan **Status layanan → Uji Gemini** melalui akun yang login untuk menguji
@@ -131,8 +195,8 @@ chat. Lampiran JPG/PNG/WebP dibatasi 2 MiB, dengan batas JSON chat 3 MiB.
 ```powershell
 Set-Location backend
 npm.cmd run build
-$env:VERIFY_API_BASE='https://manualmechanic-gtnic.vercel.app/api'
-$env:VERIFY_ORIGIN='https://manualmechanic-gtnic.vercel.app'
+$env:VERIFY_API_BASE='https://manualmechanic.vercel.app/api'
+$env:VERIFY_ORIGIN='https://manualmechanic.vercel.app'
 node dist/scripts/verify-web.js
 ```
 

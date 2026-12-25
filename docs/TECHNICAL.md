@@ -290,7 +290,7 @@ Pada sesi demo, sensor Pump-03 rusak sesuai skenario (`backend/src/demo-scope.ts
 
 Karena simulator mati dan belum ada endpoint penerima data sensor, pembacaan di lingkungan ini akan melewati `DATA_STALE_SECONDS`: unit tampil "Data kedaluwarsa" dan diagnosis ditunda. Menutup work order juga tidak menulis pembacaan sehat buatan. Untuk presentasi, naikkan `DATA_STALE_SECONDS` dan/atau isi `SIMULATE_RECOVERY=true` secara sadar. Menaikkannya juga melonggarkan syarat data segar saat persetujuan. Deploy `ml/app.py` dan `ml/artifacts/model.joblib` bersamaan; model lama tanpa rentang latih dijawab 503.
 
-Detail build/rewrite tersedia di [VERCEL_WEB.md](VERCEL_WEB.md). Jalankan smoke login, refresh, overview, ML melalui backend, dan alur kasus setelah deploy. Pemeriksaan dokumentasi 8 November 2026 memverifikasi login kedua peran, overview enam unit, serta metadata ML `uci_real` melalui frontend; alur mutasi operasional tidak dijalankan ulang pada pemeriksaan ini.
+Alamat layanan, kepemilikan, environment, dan prosedur rollback produksi, termasuk layanan ML di Singapore, tersedia di [VERCEL_WEB.md](VERCEL_WEB.md). Jalankan smoke login, refresh, overview, ML melalui backend, dan alur kasus setelah deploy. Pemeriksaan dokumentasi 8 November 2026 memverifikasi login kedua peran, overview enam unit, serta metadata ML `uci_real` melalui frontend; alur mutasi operasional tidak dijalankan ulang pada pemeriksaan ini.
 
 ## Pengujian
 
