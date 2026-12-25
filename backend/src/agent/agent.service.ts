@@ -4,7 +4,7 @@ import { ChatImageDto, type ChatLanguage, validateChatImage } from '../api/chat.
 import { CONFIG } from '../config';
 import { DbService } from '../db/db.service';
 import { visibleInventory } from '../procurement/visible-inventory';
-import { asksForInformation, assessRisk, complaintFrom, FAULT_LABEL, FAULT_PART, FAULT_QUERY, FAULT_SKILL, manualAdvice, QUESTION, UNIT_MENTION, now, staleReading, verifiedManual } from '../domain';
+import { asksForInformation, assessRisk, complaintFrom, FAULT_LABEL, FAULT_PART, FAULT_QUERY, FAULT_SKILL, manualAdvice, QUESTION, UNIT_MENTION, now, staleReading, supportingHits, verifiedManual } from '../domain';
 import { classifyStatusState, StatusStore } from '../monitor/status.store';
 import { SimService } from '../sim/sim.service';
 import type { Hit } from '../rag/rag.service';
@@ -139,7 +139,7 @@ export class AgentService {
     const acts: string[] = [];
     if (r.work_order) acts.push(`${r.work_order} dibuat`);
     if (r.technician) acts.push(`teknisi ${r.technician} dijadwalkan`);
-    if (r.purchase_request) acts.push(`${r.purchase_request} diajukan karena stok kosong`);
+    if (r.purchase_request) acts.push(`${r.purchase_request} dicatat sebagai permintaan pembelian internal karena stok kosong`);
     if (r.notified) acts.push(`notifikasi ${r.notified}`);
     return `Dugaan awal: ${FAULT_LABEL[p.fault]} (keyakinan model ${pct(p.confidence)}), risiko ${p.risk}.${acts.length ? ` Tindakan: ${acts.join(', ')}.` : ''} Dasar: ${p.citation}.`;
   }
@@ -270,7 +270,7 @@ export class AgentService {
 
   /** Rekomendasi yang tertunda. confidence adalah peluang asli model, bukan bobot setelah keluhan. */
   private planFrom(state: any, label: string) {
-    return { fault: label, confidence: Number((state.sensor_probs ?? state.probs)?.[label] ?? 0), risk: state.risk, citation: state.citations?.[0] ?? 'belum ada sitasi', advice: state.advice ?? '' };
+    return { fault: label, confidence: Number((state.sensor_probs ?? state.probs)?.[label] ?? 0), risk: state.risk, citation: state.citations?.[0] ?? 'belum ada sitasi', citation_section: state.citation_section, advice: state.advice ?? '' };
   }
 
   /** Kolom kasus menyimpan peluang asli model untuk dugaan teratas. */
@@ -634,9 +634,7 @@ export class AgentService {
     if (!rec.cases?.length && elsewhere) trace.add('reasoning', 'Pengalaman terverifikasi dari unit lain', `${elsewhere.citation} (${elsewhere.pump_id}): ${elsewhere.text}`);
 
     const man = await trace.tool('search_manual', { pump_id: pumpId, component_id: component?.id, query: FAULT_QUERY[label] ?? 'anomali unit hidrolik', k: 5 });
-    const verified = verifiedManual<Hit>(man.results);
-    man.results = (man.results ?? []).filter((hit: Hit) => hit !== verified).sort((a: any, b: any) => (a.text.includes('Tindakan:') ? 0 : 1) - (b.text.includes('Tindakan:') ? 0 : 1)).slice(0, 3);
-    if (verified) man.results.unshift(verified);
+    man.results = supportingHits<Hit>(man.results, label).slice(0, 3);
     const cites = man.results.map((h: any) => h.citation);
     const techVerification = component && this.db.client?.technicalVerification?.findFirst
       ? await this.db.client.technicalVerification.findFirst({
@@ -662,7 +660,7 @@ export class AgentService {
       trace.add('reasoning', 'Penilaian bukti terstruktur',
         `Celah: ${evidenceSummary.gaps.map((g) => g.code).join(', ') || 'tidak ada'}; Konflik: ${evidenceSummary.conflicts.map((c) => c.code).join(', ') || 'tidak ada'}.`);
     }
-    Object.assign(state, { probs, risk, current_risk: risk, citations: cites, evidence_context: evidenceContext, evidence_summary: evidenceSummary });
+    Object.assign(state, { probs, risk, current_risk: risk, citations: cites, citation_section: man.results[0]?.heading, evidence_context: evidenceContext, evidence_summary: evidenceSummary });
     const adv = this.adviceFrom(man);
     if (adv) state.advice = state.advice ? `${state.advice} ${adv}` : adv;
 
@@ -676,7 +674,7 @@ export class AgentService {
   private applyEvaluation(state: any, evaluation: Extract<Awaited<ReturnType<ToolsService['maintenancePlan']>>, { decision: unknown }>) {
     const { analysis, decision, assessment } = evaluation;
     Object.assign(state, {
-      probs: decision.probs, sensor_probs: analysis.probs, risk: decision.risk, current_risk: assessment.current_risk, multi: decision.multi, citations: [evaluation.citation], advice: evaluation.advice,
+      probs: decision.probs, sensor_probs: analysis.probs, risk: decision.risk, current_risk: assessment.current_risk, multi: decision.multi, citations: [evaluation.citation], citation_section: evaluation.citation_section, advice: evaluation.advice,
       evidence_summary: decision.evidence, ml_execution_status: 'executed', sensor_availability: 'available',
       evidence_context: { ...state.evidence_context, pumpId: state.pump_id, sensorValid: true, risk: decision.risk, ml: { label: analysis.label, confidence: analysis.confidence, is_anomaly: analysis.is_anomaly, out_of_range: analysis.out_of_range, probs: decision.probs } },
     });
@@ -986,7 +984,8 @@ export class AgentService {
       const simulated = canRecover && this.simulatesRecovery;
       const historyId = await this.db.nextId('H', 'case_history');
       // Unverified closure notes stay out of RAG until explicitly verified.
-      const verified = v2Meta?.verifiedForRag === true;
+      // Teknisi tidak boleh mengesahkan catatannya sendiri sebagai bukti untuk Asisten; itu tugas supervisor atau owner.
+      const verified = v2Meta?.verifiedForRag === true && (!actor || canSupervise(actor.role));
       await this.db.client.caseHistory.create({
         data: {
           id: historyId, work_order_id: woId, ts: now(),

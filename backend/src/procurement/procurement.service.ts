@@ -1340,6 +1340,7 @@ export class ProcurementService {
 
   // ------------------------------------------------------------------ Verified RAG Ingestion
   async verifyCaseHistoryForRag(historyId: string, actor: ActorContext) {
+    if (!isSupervisor(actor)) throw new ForbiddenException('Hanya supervisor atau owner yang dapat mengesahkan catatan ini sebagai acuan Asisten.');
     const row = await this.db.client.caseHistory.findUnique({ where: { id: historyId }, include: { pump: true } });
     if (!row || row.demo_session_id !== actor.demoSessionId) {
       throw new NotFoundException(`Catatan penyelesaian ${historyId} tidak ditemukan.`);

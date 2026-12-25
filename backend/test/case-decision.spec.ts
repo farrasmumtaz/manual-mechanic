@@ -1,5 +1,6 @@
 import { AgentService } from '../src/agent/agent.service';
 import { ApiController } from '../src/api/api.controller';
+import { ToolsService } from '../src/tools/tools.service';
 
 it('requires a nonblank reason server-side before rejecting a high-risk plan', async () => {
   const auditEvent = { create: jest.fn() };
@@ -17,15 +18,23 @@ it('requires a nonblank reason server-side before rejecting a high-risk plan', a
 
 it('builds a read-only preview using the same fault mapping, eligible stock and active order', async () => {
   const findFirst = jest.fn().mockResolvedValue({ id: 'WO-1' });
-  const db = { client: { maintenanceCase: { findMany: jest.fn().mockResolvedValue([]) }, workOrder: { findMany: jest.fn().mockResolvedValue([]), findFirst } }, one: jest.fn().mockResolvedValue({ name: 'Seal kit pompa hidrolik', stock: 0 }) };
+  const rules = new ToolsService({} as never, {} as never, {} as never, {} as never);
+  const db = { q: jest.fn().mockResolvedValue([]), client: { maintenanceCase: { findMany: jest.fn().mockResolvedValue([]) }, workOrder: { findMany: jest.fn().mockResolvedValue([]), findFirst } }, one: jest.fn().mockResolvedValue({ name: 'Seal kit pompa hidrolik', stock: 0 }) };
   const cases = { get: jest.fn().mockResolvedValue({ id: 'C-1', pump_id: 'Pump-01', plan: { fault: 'pump', risk: 'tinggi' } }) };
   const tools = {
     componentForDiagnosis: jest.fn().mockResolvedValue({ id: 'Pump-01:pump' }),
-    check_inventory: jest.fn().mockResolvedValue({ found: true, compatible: true, name: 'Seal kit pompa hidrolik', stock: 0 }),
+    check_inventory: jest.fn().mockResolvedValue({ found: true, compatible: true, name: 'Seal kit pompa hidrolik', stock: 0, available: false }),
+    purchaseRequestHeld: (state: unknown) => rules.purchaseRequestHeld(state),
   };
   const api = new ApiController(db as never, {} as never, cases as never, {} as never, {} as never, {} as never, {} as never, {} as never, {} as never, tools as never);
   const context = await api.caseContext('C-1');
-  expect(context.preview).toMatchObject({ title: 'Kebocoran internal pompa pada Pump-01', part: 'Seal kit pompa hidrolik', stock: 0, senior: true, existing_order: 'WO-1' });
+  expect(context.preview).toMatchObject({ title: 'Kebocoran internal pompa pada Pump-01', part: 'Seal kit pompa hidrolik', stock: 0, senior: true, existing_order: 'WO-1', purchase_request: 'will_create' });
+  // Janji di layar mengikuti aturan create_purchase_request: konflik bukti menahan permintaan, stok yang ada tidak memerlukannya.
+  const plan = { fault: 'pump', risk: 'tinggi' };
+  cases.get.mockResolvedValue({ id: 'C-1', pump_id: 'Pump-01', plan, state: { approved_by: 'supervisor', evidence_summary: { has_significant_conflict: true } } } as never);
+  expect((await api.caseContext('C-1')).preview).toMatchObject({ purchase_request: 'held' });
+  tools.check_inventory.mockResolvedValue({ found: true, compatible: true, name: 'Seal kit pompa hidrolik', stock: 2, available: true });
+  expect((await api.caseContext('C-1')).preview).toMatchObject({ purchase_request: null });
   expect(findFirst).toHaveBeenCalledWith(expect.objectContaining({ where: expect.objectContaining({ pump_id: 'Pump-01', title: 'Kebocoran internal pompa pada Pump-01' }) }));
 });
 

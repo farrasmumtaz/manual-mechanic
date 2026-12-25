@@ -9,6 +9,7 @@ import { AgentService } from '../agent/agent.service';
 import { buildCaseLifecycleTimeline, computeNextAction, formatMaintenanceOutcomes } from '../agent/case-lifecycle.builder';
 import { retrieveSimilarCases, type CbrCaseRecord } from '../agent/cbr/cbr.engine';
 import { assessLearningFeedback } from '../agent/learning/learning.agent';
+import { dangerPumps, isHeldRepair } from '../agent/assessment';
 import { buildCaseReport } from '../agent/case-report.builder';
 import { CaseStore } from '../agent/case.store';
 import { LlmService } from '../agent/llm.service';
@@ -58,10 +59,11 @@ export class ApiController {
 
   @Get('overview')
   async overview(@Req() req?: Request) {
-    const [pumps, wos, openCases, meta] = await Promise.all([
+    const [pumps, wos, openCases, dangers, meta] = await Promise.all([
       this.db.q('SELECT * FROM pumps ORDER BY id'),
       this.db.q("SELECT pump_id, COUNT(*) AS n FROM work_orders WHERE demo_session_id IS NOT DISTINCT FROM $1::text AND status NOT IN ('selesai','dibatalkan') GROUP BY pump_id", [demoId(req)]),
       this.db.q("SELECT DISTINCT ON (pump_id) id, pump_id FROM cases WHERE demo_session_id IS NOT DISTINCT FROM $1::text AND status IN ('diproses','menunggu_klarifikasi','menunggu_persetujuan') ORDER BY pump_id, created_at DESC, id DESC", [demoId(req)]),
+      dangerPumps(this.db, demoId(req)),
       this.ml.meta(),
       CONFIG.SIM_ENABLED ? Promise.resolve() : this.monitor.refreshOnRead(),
     ]);
@@ -69,7 +71,7 @@ export class ApiController {
     const out: any[] = [];
     for (const p of pumps) {
       const oc = openCases.find(c => c.pump_id === p.id);
-      out.push({ ...p, status: this.status.map[p.id] ?? { state: 'tidak ada data' }, open_work_orders: wmap[p.id] ?? 0, open_case: oc?.id ?? null });
+      out.push({ ...p, status: this.status.map[p.id] ?? { state: 'tidak ada data' }, open_work_orders: wmap[p.id] ?? 0, open_case: oc?.id ?? null, danger_case: dangers.get(p.id) ?? null });
     }
     return {
       pumps: out, auto: this.status.auto.enabled, llm_available: this.llm.enabled, llm_model: this.llm.enabled ? CONFIG.GEMINI_MODEL : null,
@@ -160,8 +162,9 @@ export class ApiController {
     const related = await this.db.client.maintenanceCase.findMany({ where: { pump_id: c.pump_id, demo_session_id, id: { not: id } }, orderBy: [{ created_at: 'desc' }, { id: 'desc' }], take: 10, select: { id: true, status: true, fault: true, created_at: true } });
     const orders = await this.db.client.workOrder.findMany({ where: { pump_id: c.pump_id, demo_session_id, status: { notIn: ['selesai', 'dibatalkan'] } }, orderBy: [{ created_at: 'desc' }, { id: 'desc' }], take: 50, include: { technician: { select: { name: true } } } });
     const recentClosed = await this.db.client.workOrder.findMany({ where: { pump_id: c.pump_id, demo_session_id, status: { in: ['selesai', 'dibatalkan'] } }, orderBy: [{ created_at: 'desc' }, { id: 'desc' }], take: 10, include: { technician: { select: { name: true } } } });
+    const danger = (await dangerPumps(this.db, demo_session_id)).has(c.pump_id);
     const plan = c.plan;
-    let preview: { title: string; priority: string; part: string | null; stock: number | null; inventory_found: boolean; skill: string; senior: boolean; existing_order: string | null } | null = null;
+    let preview: { title: string; priority: string; part: string | null; stock: number | null; inventory_found: boolean; skill: string; senior: boolean; existing_order: string | null; purchase_request: 'will_create' | 'held' | null } | null = null;
     if (plan && FAULT_LABEL[plan.fault]) {
       const component = await this.tools?.componentForDiagnosis(c.pump_id, plan.fault, id);
       const candidate = FAULT_PART[plan.fault];
@@ -170,7 +173,7 @@ export class ApiController {
       const part = inventory?.name ?? null;
       const title = `${FAULT_LABEL[plan.fault]} pada ${c.pump_id}`;
       const existing = await this.db.client.workOrder.findFirst({ where: { pump_id: c.pump_id, demo_session_id, title, status: { notIn: ['selesai', 'dibatalkan'] } }, select: { id: true } });
-      preview = { title, priority: ['rendah', 'sedang', 'tinggi'].includes(plan.risk) ? plan.risk : 'sedang', part: part || null, stock: inventory ? Number(inventory.stock) : null, inventory_found: !!inventory, skill: FAULT_SKILL[plan.fault] ?? 'mekanik', senior: plan.risk === 'tinggi', existing_order: existing?.id ?? null };
+      preview = { title, priority: ['rendah', 'sedang', 'tinggi'].includes(plan.risk) ? plan.risk : 'sedang', part: part || null, stock: inventory ? Number(inventory.stock) : null, inventory_found: !!inventory, skill: FAULT_SKILL[plan.fault] ?? 'mekanik', senior: plan.risk === 'tinggi', existing_order: existing?.id ?? null, purchase_request: !inventory || inventory.available ? null : this.tools?.purchaseRequestHeld(c.state) ? 'held' : 'will_create' };
     }
     let procurement_readiness: any = null;
     if (this.tools && typeof this.tools.check_procurement_readiness === 'function') {
@@ -259,7 +262,7 @@ export class ApiController {
       purchaseOrders: casePos,
     });
 
-    return { related, orders: orders.map((order) => ({ ...order, technician: order.technician?.name ?? null })), recent_closed: recentClosed.map((order) => ({ ...order, technician: order.technician?.name ?? null })), preview, procurement_readiness, lifecycle_timeline, next_action, outcomes, simulation_reference };
+    return { related, orders: orders.map((order) => ({ ...order, danger_hold: isHeldRepair(order, danger), technician: order.technician?.name ?? null })), recent_closed: recentClosed.map((order) => ({ ...order, technician: order.technician?.name ?? null })), preview, procurement_readiness, lifecycle_timeline, next_action, outcomes, simulation_reference };
   }
 
   @Get('cases/:id/learning')

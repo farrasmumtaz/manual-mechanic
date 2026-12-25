@@ -20,7 +20,7 @@ describe('Laporan work order', () => {
   const open = async () => {
     vi.spyOn(api, 'workOrdersPage').mockResolvedValue({ items: [order('WO-1'), order('WO-2')], total: 2, page: 1, pageSize: 20, technicians: [], units: ['Pump-03'] });
     const complete = vi.spyOn(api, 'complete').mockResolvedValue({});
-    render(<WorkOrders flash={() => {}} onChanged={() => {}} onOpenCase={() => {}} />);
+    render(<WorkOrders role="supervisor" flash={() => {}} onChanged={() => {}} onOpenCase={() => {}} />);
     fireEvent.click((await screen.findAllByRole('button', { name: 'Selesaikan' }, { timeout: 5000 }))[0]);
     return complete;
   };

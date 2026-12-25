@@ -58,7 +58,7 @@ Daftar kasus mendukung pencarian, filter cepat, dan paginasi. Kasus yang menungg
 - **Laporan bahaya:** perbaikan di mesin itu ditahan lewat semua kasus. Teknisi mencatat penyebab, tindakan, dan hasil pemeriksaan akhir di tiket inspeksi, lalu supervisor atau owner lain meninjau dan menutupnya.
 - **Gagal:** periksa kegagalan layanan/operasi sebelum mengulangi tindakan.
 
-Persetujuan dapat membuat atau menggunakan work order aktif, mengajukan pembelian jika stok kosong, mencoba penjadwalan teknisi, dan membuat notifikasi. Pratinjau tidak mencadangkan stok atau teknisi; hasil akhir tersedia pada jejak kasus. Status kasus lama dapat berbeda dari kondisi sensor terbaru pada peta.
+Persetujuan dapat membuat atau menggunakan work order aktif, mencatat permintaan pembelian internal jika stok kosong dan buktinya tidak bertentangan (pesanan ke supplier tetap menunggu verifikasi suku cadang dan persetujuan pembelian), mencoba penjadwalan teknisi, dan membuat notifikasi. Pratinjau tidak mencadangkan stok atau teknisi; hasil akhir tersedia pada jejak kasus. Status kasus lama dapat berbeda dari kondisi sensor terbaru pada peta.
 
 ## Work order
 
@@ -68,7 +68,7 @@ Cari/filter pekerjaan berdasarkan data yang tersedia, termasuk unit, status, pri
 
 Untuk menugaskan atau mengganti teknisi, login sebagai **supervisor**:
 
-1. Buka **Work order**, lalu klik **Tugaskan teknisi** atau **Ubah teknisi** pada pekerjaan aktif.
+1. Buka **Work order**, lalu klik **Tugaskan teknisi** atau **Ubah teknisi** pada pekerjaan aktif. Selama laporan bahaya di mesin itu belum ditutup, hanya tiket inspeksi yang bisa ditugaskan.
 2. Pilih nama teknisi yang tersedia dan sesuai keahlian, atau **Pilih otomatis** untuk pekerjaan tanpa penanggung jawab. Pekerjaan berisiko tinggi dan inspeksi eskalasi memerlukan teknisi senior. Pilihan otomatis pada pekerjaan yang sudah ditugaskan mempertahankan teknisi saat ini.
 3. Klik **Simpan penugasan**. Nama, status terjadwal, dan jadwal pekerjaan diperbarui setelah berhasil. Jadwal mengikuti aturan prioritas yang sudah digunakan agent; form ini tidak menyediakan kalender shift.
 

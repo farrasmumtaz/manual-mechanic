@@ -224,7 +224,7 @@ Semua mutasi menggunakan metode `POST` dan wajib menyertakan header `x-mm-client
 | `GET /api/procurement/purchase-orders/:id/pdf` | Auth / Demo | Unduh PDF Purchase Order dari snapshot tersimpan (berlabel DEMO jika simulasi) |
 | `GET /api/work-orders/:id/pdf` | Auth / Demo | Unduh PDF Work Order |
 | `GET /api/audit-events` | Auth / Demo | Jejak audit terstruktur per entitas dan sesi |
-| `POST /api/case-history/:id/verify` | Auth / Demo | Verifikasi catatan penyelesaian agar masuk ke indeks RAG (bukan retraining ML) |
+| `POST /api/case-history/:id/verify` | Supervisor / Owner (juga peran supervisor di Demo) | Verifikasi catatan penyelesaian agar masuk ke indeks RAG (bukan retraining ML) |
 | `POST /api/demo/sessions` | Publik | Mulai sesi demo terisolasi (`mm_demo_session` HttpOnly cookie) |
 | `GET /api/demo/sessions/current` | Publik | Info sesi demo aktif |
 | `POST /api/demo/sessions/role` | Demo | Ganti peran sandbox (`teknisi` / `supervisor` / `procurement`) khusus dalam sesi demo |

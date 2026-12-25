@@ -275,7 +275,7 @@ export function analyzeEvidence(input: EvidenceAnalysisInput): EvidenceSummary {
       code: 'COMPONENT_IDENTITY_UNVERIFIED',
       severity: 'warning',
       affected_decision: 'procurement',
-      message: 'Identitas model/seri komponen belum terverifikasi; manual spesifik dan pengadaan part ditahan hingga verifikasi.',
+      message: 'Identitas model/seri komponen belum terverifikasi; manual spesifik dan pesanan ke supplier ditahan hingga verifikasi.',
     });
   }
 
@@ -329,7 +329,7 @@ export function analyzeEvidence(input: EvidenceAnalysisInput): EvidenceSummary {
       code: 'TECHNICAL_VERIFICATION_MISSING',
       severity: 'warning',
       affected_decision: 'procurement',
-      message: 'Verifikasi teknis komponen/part oleh teknisi belum tercatat; draf PO memerlukan verifikasi teknis.',
+      message: 'Verifikasi teknis komponen/part oleh teknisi belum tercatat; pesanan ke supplier memerlukan verifikasi teknis.',
     });
   }
 

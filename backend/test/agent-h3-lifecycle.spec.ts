@@ -175,6 +175,7 @@ describe('Phase H3.1: Unified Case Lifecycle Timeline, Next Action, & Maintenanc
     const whereCaptured: any[] = [];
     const db: any = {
       x: async () => { throw new Error('must not write'); },
+      q: async () => [],
       client: {
         maintenanceCase: { findMany: async () => [] },
         pump: { findUnique: async () => ({ id: 'Pump-01', name: 'HPU-01', is_demo: false }) },

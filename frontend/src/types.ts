@@ -17,6 +17,8 @@ export interface Pump {
   is_demo?: boolean;
   id: string; name: string; location: string; model: string; criticality: string;
   status: PumpStatus; open_work_orders: number; open_case: string | null;
+  /** Case whose danger report is still unresolved on this machine; it outranks any sensor reading. */
+  danger_case?: string | null;
 }
 export interface Overview {
   pumps: Pump[]; auto: boolean; llm_available: boolean; llm_model: string | null; db: string; tick_seconds: number; simulator: boolean;
@@ -78,7 +80,7 @@ export interface Case {
   summary: string | null; created_at: number; mode: string;
   /** The machine part the case is tied to; only the single-case endpoint returns it. */
   component_id?: string | null;
-  trace?: TraceItem[]; question?: string | null; plan?: { fault: string; confidence: number; risk: string; citation: string; advice?: string } | null; probs?: Record<string, number> | null;
+  trace?: TraceItem[]; question?: string | null; plan?: { fault: string; confidence: number; risk: string; citation: string; citation_section?: string | null; advice?: string } | null; probs?: Record<string, number> | null;
   evidence_summary?: EvidenceSummary | null;
   investigation_mode?: 'sensor_based' | 'observation_based';
   sensor_availability?: 'available' | 'invalid' | 'unavailable' | 'unknown' | null;
@@ -144,7 +146,7 @@ export interface CaseContext {
   related: { id: string; status: string; fault: string | null; created_at: number }[];
   orders: WorkOrder[];
   recent_closed: WorkOrder[];
-  preview: { title: string; priority: string; part: string | null; stock: number | null; inventory_found: boolean; skill: string; senior: boolean; existing_order: string | null } | null;
+  preview: { title: string; priority: string; part: string | null; stock: number | null; inventory_found: boolean; skill: string; senior: boolean; existing_order: string | null; purchase_request?: 'will_create' | 'held' | null } | null;
   procurement_readiness?: ProcurementReadiness | null;
   lifecycle_timeline?: LifecycleEvent[];
   next_action?: WorkflowNextAction | null;
@@ -156,6 +158,8 @@ export interface WorkOrder {
   technician: string | null; scheduled_at: string | null; part: string; created_at: number;
   technician_id?: string | null; assignment_reason?: string | null;
   can_complete?: boolean;
+  /** A repair that must stop while the machine has an unresolved danger report. */
+  danger_hold?: boolean;
   component_id?: string | null;
 }
 export interface AssignmentOptions {

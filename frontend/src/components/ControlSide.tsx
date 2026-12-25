@@ -4,7 +4,7 @@ import { api } from '../api';
 import { queryClient } from '../queryClient';
 import type { Overview, Pump } from '../types';
 import { errorMessage } from '../usePolling';
-import { FAULT, problemTitle, rupiah } from '../plain';
+import { alertState, FAULT, problemTitle, rupiah } from '../plain';
 import { poName } from '../tasks';
 import { StateBadge } from './ui';
 import { COMPONENT_LINE, Route, caseJourney, poJourney } from './Route';
@@ -15,7 +15,7 @@ const CLOSED = new Set(['selesai', 'tidak_ada_gangguan', 'ditolak']);
 
 function rank(pumps: Pump[]): Pump[] {
   return [...pumps].sort((a, b) =>
-    (URGENCY[a.status.state] ?? 5) - (URGENCY[b.status.state] ?? 5)
+    (URGENCY[alertState(a)] ?? 5) - (URGENCY[alertState(b)] ?? 5)
     || (b.status.confidence ?? 0) - (a.status.confidence ?? 0)
     || a.id.localeCompare(b.id));
 }
@@ -72,7 +72,7 @@ export default function ControlSide({ ov, selected, onSelect, onOpenUnit, onOpen
   const openCases = (cases.data ?? []).filter((c) => !CLOSED.has(c.status));
   const livePos = (pos.data ?? []).filter((p) => !['CANCELLED', 'REJECTED'].includes(p.status) && !poJourney(p).complete);
 
-  const count = (s: string) => ov.pumps.filter((p) => p.status.state === s).length;
+  const count = (s: string) => ov.pumps.filter((p) => alertState(p) === s).length;
   const triage = async () => {
     setBusy(true);
     try { const r = await api.triage(); flash(`Pemeriksaan selesai: ${r.cases.length} mesin diperiksa.`); refresh(); void cases.refetch(); }
@@ -94,7 +94,7 @@ export default function ControlSide({ ov, selected, onSelect, onOpenUnit, onOpen
           </div>
           <button type="button" className="btn sm primary" disabled={busy} onClick={triage}>{busy ? 'Memeriksa…' : 'Periksa mesin bermasalah'}</button>
         </header>
-        <div className="fleet-cols" aria-hidden="true"><span>Mesin</span><span>Keadaan</span><span>Dugaan</span><span>Keyakinan model</span><span /></div>
+        <div className="fleet-cols" aria-hidden="true"><span>Mesin</span><span>Keadaan</span><span>Dugaan</span><span>Skor model</span><span /></div>
         <ul className="machine-list">
           {ranked.map((p) => {
             const label = p.status.label;
@@ -103,10 +103,10 @@ export default function ControlSide({ ov, selected, onSelect, onOpenUnit, onOpen
             const name = label && FAULT[label] ? FAULT[label].problem : label && label !== 'sensor' ? ov.fault_labels[label] ?? label : null;
             const conf = unreliable || normal ? null : pct(p.status.confidence);
             return (
-              <li key={p.id} ref={ref(p.id)} data-state={p.status.state} className={`${changed.has(p.id) ? 'changed' : ''}${selected === p.id ? ' selected' : ''}`.trim() || undefined} onMouseEnter={() => acknowledge(p.id)} onFocus={() => acknowledge(p.id)}>
+              <li key={p.id} ref={ref(p.id)} data-state={alertState(p)} className={`${changed.has(p.id) ? 'changed' : ''}${selected === p.id ? ' selected' : ''}`.trim() || undefined} onMouseEnter={() => acknowledge(p.id)} onFocus={() => acknowledge(p.id)}>
                 <button type="button" className="machine-pick" aria-pressed={selected === p.id} aria-label={`Sorot ${p.id} ${p.name} di peta${changed.has(p.id) ? ', baru berubah' : ''}`} onClick={() => onSelect(p.id)}>
                   <span className="machine-id"><span className="plate">{p.id}</span><b>{p.name}</b><small>{p.location}</small></span>
-                  <span className="machine-state"><StateBadge state={p.status.state} stale={p.status.stale} /></span>
+                  <span className="machine-state"><StateBadge state={p.status.state} stale={p.status.stale} danger={!!p.danger_case} /></span>
                   <span className="machine-fault">{unreliable ? <span className="sub">Tidak dinilai</span> : !normal && name ? name : <span className="sub">Tidak ada</span>}</span>
                   <span className="machine-conf">{conf == null ? <span className="sub">—</span> : <><i className="conf-track" aria-hidden="true"><i style={{ width: `${conf}%` }} /></i><span className="num">{conf}%</span></>}</span>
                 </button>
@@ -115,7 +115,7 @@ export default function ControlSide({ ov, selected, onSelect, onOpenUnit, onOpen
             );
           })}
         </ul>
-        <p className="sub fleet-note">Keyakinan model menunjukkan seberapa yakin model, bukan persentase kerusakan.</p>
+        <p className="sub fleet-note">Skor model masih eksperimental: bukan ukuran ketepatan diagnosis dan bukan persentase kerusakan.</p>
       </section>
 
       <section className="panel" aria-labelledby="lines-title">

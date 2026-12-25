@@ -3,7 +3,7 @@ import { randomUUID } from 'node:crypto';
 import { Test, type TestingModule } from '@nestjs/testing';
 import { AgentService } from '../src/agent/agent.service';
 import { CaseStore } from '../src/agent/case.store';
-import { latestAssessment, type Assessment } from '../src/agent/assessment';
+import { dangerPumps, isHeldRepair, latestAssessment, type Assessment } from '../src/agent/assessment';
 import { LlmService } from '../src/agent/llm.service';
 import { AGENT_TOOL_ALLOWLIST, WRITE_TOOLS } from '../src/agent/multi-agent/tool-policy';
 import { MultiAgentOrchestrator } from '../src/agent/multi-agent/multi-agent.orchestrator';
@@ -309,6 +309,43 @@ describe('laporan bahaya aktif', () => {
     expect(await agent.approve(`${PUMP}-baru`, 'supervisor', await version(`${PUMP}-baru`))).toMatchObject({ hold: 'danger' });
     expect(await agent.approve(c.id, 'supervisor', shown)).toHaveProperty('error');
     expect(await effects()).toEqual(NONE);
+  }));
+
+  it('mengganti teknisi tidak menghidupkan perbaikan yang tertahan, tetapi inspeksi tetap bisa ditugaskan', async () => fixture(async () => {
+    const c = await waiting();
+    await approve(c.id);
+    const [repair] = await repairs();
+    expect(repair.technician_id).toBe(`${PUMP}-listrik`);
+    await db.client.technician.create({ data: { id: `${PUMP}-cadangan`, name: 'Cadangan', skill: 'listrik', level: 'senior', available: true } });
+    await agent.chat(`${PUMP} keluar asap`, null, false);
+    expect(await tools.activeDanger(PUMP)).toBe(true);
+    const holds = await dangerPumps(db, null);
+    expect(holds.has(PUMP)).toBe(true);
+    expect((await orders()).filter((o) => isHeldRepair(o, true)).map((o) => o.id)).toEqual([repair.id]);
+    expect((await dangerPumps(db, 'sesi-lain')).has(PUMP)).toBe(false);
+    const blocked = { error: expect.stringContaining('Hanya inspeksi yang diizinkan'), code: 409 };
+    expect(await tools.assignmentOptions(repair.id)).toMatchObject(blocked);
+    expect(await tools.assignWorkOrder(repair.id, `${PUMP}-cadangan`, repair.technician_id, 'supervisor')).toMatchObject(blocked);
+    // Memilih orang yang sama juga tidak dijawab "terjadwal".
+    expect(await tools.assignWorkOrder(repair.id, repair.technician_id, repair.technician_id, 'supervisor')).toMatchObject(blocked);
+    expect(await db.client.workOrder.findUnique({ where: { id: repair.id } })).toMatchObject({ technician_id: repair.technician_id, scheduled_at: repair.scheduled_at });
+    const ticket = (await orders()).find((o) => /^Eskalasi/.test(o.title ?? ''))!;
+    expect(await tools.assignWorkOrder(ticket.id, `${PUMP}-mekanik`, null, 'supervisor')).toMatchObject({ scheduled: true });
+    // Setelah bahayanya selesai, penugasan ulang kembali normal.
+    await db.client.$executeRaw`UPDATE cases SET state = jsonb_set(state, '{danger_active}', 'false') WHERE pump_id = ${PUMP}`;
+    expect(await tools.assignWorkOrder(repair.id, `${PUMP}-cadangan`, repair.technician_id, 'supervisor')).toMatchObject({ scheduled: true });
+  }));
+
+  it('hanya supervisor atau owner yang mengesahkan catatan penyelesaian sebagai acuan Asisten', async () => fixture(async () => {
+    for (const role of ['teknisi', 'supervisor', 'owner'] as const) {
+      const id = `${PUMP}-${role}`;
+      await account(id, role);
+      const technician = role === 'teknisi' ? `${PUMP}-mekanik` : null;
+      if (technician) await db.client.technician.update({ where: { id: technician }, data: { userId: id } });
+      await db.client.workOrder.create({ data: { id: `WO-${id}`, pump_id: PUMP, title: `Uji ${role}`, description: 'x', status: 'terbuka', priority: 'rendah', technician_id: technician } });
+      expect(await agent.completeWorkOrder(`WO-${id}`, 'penyebab', 'tindakan', 10, { userId: id, role }, { verifiedForRag: true })).not.toHaveProperty('error');
+      expect(await db.client.caseHistory.findFirst({ where: { work_order_id: `WO-${id}` } })).toMatchObject(role === 'teknisi' ? { verified: false, verified_by: null } : { verified: true, verified_by: id });
+    }
   }));
 
   it.each(modes)('klarifikasi pada kasus lain di mesin itu dieskalasi %s', async (_n, useLlm) => fixture(async () => {

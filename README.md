@@ -160,8 +160,8 @@ Hasil per 25 Desember 2026:
 
 | Bagian | Perintah | Hasil |
 | --- | --- | --- |
-| Backend | `npm.cmd test` | 784 tes lulus, 1 dilewati |
-| Frontend | `npm.cmd test` | 381 tes lulus |
+| Backend | `npm.cmd test` | 791 tes lulus, 1 dilewati |
+| Frontend | `npm.cmd test` | 392 tes lulus |
 
 Tes backend mencakup alur lengkap dengan layanan ML yang berjalan, jadi nyalakan layanan ML dulu. [CI](.github/workflows) menjalankan tes backend, frontend, dan ML serta membangun image Docker pada setiap perubahan di `main`. Gemini dan pengiriman Telegram juga sudah dicoba langsung di situs produksi.
 

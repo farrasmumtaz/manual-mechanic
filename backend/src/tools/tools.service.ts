@@ -1,11 +1,11 @@
 import { Injectable, Logger, Optional } from '@nestjs/common';
 import { CONFIG } from '../config';
-import { assessRisk, COMP_KEYS, DISPLAY_SENSORS, FAULT_LABEL, FAULT_PART, FAULT_QUERY, manualAdvice, type MaintenancePlan, asObj, now, staleReading, verifiedManual } from '../domain';
+import { assessRisk, COMP_KEYS, DISPLAY_SENSORS, FAULT_LABEL, FAULT_PART, FAULT_QUERY, manualAdvice, supportingHits, type MaintenancePlan, asObj, now, staleReading, verifiedManual } from '../domain';
 import { DbService } from '../db/db.service';
 import { demoScope, demoSessionId } from '../demo-scope';
 import { weighHypotheses } from '../agent/observation';
 import { analyzeEvidence, type EvidenceSummary } from '../agent/evidence.analyzer';
-import { highestRisk, isDangerInspection, isInspectionTitle, type Assessment, type WorkScope } from '../agent/assessment';
+import { highestRisk, isDangerInspection, isHeldRepair, isInspectionTitle, DANGER_SQL, type Assessment, type WorkScope } from '../agent/assessment';
 import { randomUUID } from 'node:crypto';
 import { clarifyingQuestion, multipleFaults, nextStep, rank } from '../agent/decision.policy';
 import { Analysis, MlService } from '../ml/ml.service';
@@ -129,9 +129,11 @@ export class ToolsService {
 
   /** Bahaya berlaku per mesin, bukan per kasus, dan tetap aktif walau tiket atau notifikasinya gagal dibuat. */
   async dangerCases(pumpId: string, scope: string | null = demoSessionId()): Promise<string[]> {
-    const rows = await this.db.q<{ id: string }>(`SELECT id FROM cases WHERE pump_id=$1 AND demo_session_id IS NOT DISTINCT FROM $2::text
-      AND (state->>'danger_active'='true' OR (state->'danger_active' IS NULL AND status<>'selesai' AND state->'danger_reports'->>0 IS NOT NULL)) ORDER BY created_at`, [pumpId, scope]);
+    const rows = await this.db.q<{ id: string }>(`SELECT id FROM cases WHERE pump_id=$1 AND demo_session_id IS NOT DISTINCT FROM $2::text AND ${DANGER_SQL} ORDER BY created_at`, [pumpId, scope]);
     return rows.map((row) => row.id);
+  }
+  private async dangerHolds(order: { title: string | null; status: string | null; pump_id: string | null; demo_session_id: string | null }) {
+    return !!order.pump_id && isHeldRepair(order, (await this.dangerCases(order.pump_id, order.demo_session_id)).length > 0);
   }
   async activeDanger(pumpId: string) { return (await this.dangerCases(pumpId)).length > 0; }
 
@@ -208,23 +210,25 @@ export class ToolsService {
     const currentRisk = assessRisk(fault, analysis.components, analysis.flags);
     const risk = highestRisk(knownRisk, currentRisk)!;
     const component = fault === 'normal' ? null : await this.componentForDiagnosis(pumpId, fault, caseId);
-    const manual = fault === 'normal' ? { results: [] } : await this.search_manual({ query: FAULT_QUERY[fault], pump_id: pumpId, component_id: component?.id });
+    const manual = fault === 'normal' ? { results: [] } : await this.search_manual({ query: FAULT_QUERY[fault], pump_id: pumpId, component_id: component?.id, k: 5 });
+    const hits = supportingHits(manual.results, fault).slice(0, 3);
     const history = fault === 'normal' ? { cases: [] } : await this.search_history({ pump_id: pumpId, component_id: component?.id, fault, days: 90 });
     const verification = component && caseId ? await this.db.client.technicalVerification.findFirst({
       where: { case_id: caseId, component_id: component.id, status: 'confirmed_part', demo_session_id: demoSessionId() }, select: { id: true },
     }) : null;
     const evidence: EvidenceSummary = analyzeEvidence({
       pumpId, sensorValid: true, ml: { label: analysis.label, confidence: analysis.confidence, is_anomaly: analysis.is_anomaly, out_of_range: analysis.out_of_range, probs },
-      component, manualHits: manual.results ?? [], historyCases: history.cases, hasTechnicalVerification: !!verification, technicianText: complaint, clarified, risk,
+      component, manualHits: hits, historyCases: history.cases, hasTechnicalVerification: !!verification, technicianText: complaint, clarified, risk,
     });
     const multi = multipleFaults(analysis.components);
     const decision = { probs, risk, complaint, clarified, isAnomaly: analysis.is_anomaly, multi, evidence, danger: await this.activeDanger(pumpId) };
     const next = nextStep(decision);
     const confidence = analysis.probs[fault] ?? 0;
-    const verified = verifiedManual(manual.results);
-    const citation = (verified ?? manual.results?.[0])?.citation ?? 'belum ada sitasi';
+    const verified = verifiedManual(hits);
+    const citation = hits[0]?.citation ?? 'belum ada sitasi';
+    const citation_section = hits[0]?.heading;
     const advice = verified ? manualAdvice(verified.text) : 'Periksa identitas komponen dan manual yang berlaku bersama teknisi sebelum perbaikan.';
-    const plan: MaintenancePlan | null = fault === 'normal' || next === 'escalate' ? null : { fault, confidence, risk, citation, advice };
+    const plan: MaintenancePlan | null = fault === 'normal' || next === 'escalate' ? null : { fault, confidence, risk, citation, citation_section, advice };
     let scope: WorkScope | null = null;
     if (fault !== 'normal') {
       const stock = component && FAULT_PART[fault] ? await this.check_inventory({ part_name: FAULT_PART[fault], component_id: component.id, case_id: caseId }) : null;
@@ -238,7 +242,7 @@ export class ToolsService {
       ml_label: analysis.label, fault, confidence, weight, current_risk: currentRisk, highest_observed_risk: risk, multiple_faults: multi, out_of_range: analysis.out_of_range ?? [],
       plan, scope, evidence, normal_basis: fault !== 'normal' ? null : simulated ? 'simulation' : 'sensor',
     });
-    return { analysis, plan, fault, confidence, citation, advice, decision, next, question: next === 'clarify' ? clarifyingQuestion(decision) : null, assessment };
+    return { analysis, plan, fault, confidence, citation, citation_section, advice, decision, next, question: next === 'clarify' ? clarifyingQuestion(decision) : null, assessment };
   }
 
   // ---------------------------------------------------------- RAG
@@ -399,6 +403,9 @@ export class ToolsService {
   private async caseApproved(caseId?: string | null): Promise<boolean> {
     return !!caseId && this.isApproved(await this.db.client.maintenanceCase.findUnique({ where: { id: caseId } }));
   }
+
+  /** Aturan yang sama dengan create_purchase_request: konflik bukti menahan permintaan pembelian walau perbaikannya disetujui. */
+  purchaseRequestHeld(state: any): boolean { return this.hasUnresolvedConflict(state, false); }
 
   private hasUnresolvedConflict(state: any, approved: boolean): boolean {
     if (!state?.evidence_summary?.has_significant_conflict) return false;
@@ -573,7 +580,7 @@ export class ToolsService {
       if (order.case_id && this.db.client?.maintenanceCase?.findUnique) {
         const kase = await this.db.client.maintenanceCase.findUnique({ where: { id: order.case_id } });
         const caseState = asObj(kase?.state, {});
-        if (this.hasUnresolvedConflict(caseState, false)) {
+        if (this.purchaseRequestHeld(caseState)) {
           return { error: 'Permintaan pembelian tertahan: konflik bukti signifikan pada kasus belum diselesaikan.', requires_approval: true };
         }
       }
@@ -672,6 +679,7 @@ export class ToolsService {
   async assignmentOptions(id: string) {
     const order = await this.db.client.workOrder.findUnique({ where: { id }, include: { case: true } });
     if (!order) return { error: 'Work order tidak ditemukan.', code: 404 };
+    if (await this.dangerHolds(order)) return { error: 'Laporan bahaya pada mesin ini belum selesai diperiksa. Hanya inspeksi yang diizinkan.', code: 409 };
     const needs = assignmentRequirements(order, order.case);
     const technicians = await this.db.client.technician.findMany({ orderBy: { name: 'asc' }, include: { user: { select: { role: true, active: true } } } });
     const active = await this.db.client.workOrder.findMany({ where: { technician_id: { not: null }, demo_session_id: null, id: { not: id }, status: { notIn: ['selesai', 'dibatalkan'] } }, select: { technician_id: true } });
@@ -703,9 +711,12 @@ export class ToolsService {
     // Pada sesi demo, teknisi hanya dicatat di work order demo; kesediaan dan beban kerja aslinya tidak berubah.
     const demo = demoSessionId();
     return this.db.transaction(async () => {
+      // Kunci mesin lebih dulu, sama seperti laporan bahaya, supaya keduanya tidak saling mendahului.
+      await this.db.q('SELECT p.id FROM pumps p JOIN work_orders w ON w.pump_id=p.id WHERE w.id=$1 FOR UPDATE OF p', [a.work_order_id]);
       await this.db.q('SELECT id FROM work_orders WHERE id=$1 FOR UPDATE', [a.work_order_id]);
       const wo = await this.db.client.workOrder.findUnique({ where: { id: a.work_order_id }, include: { technician: true } });
       if (!wo || ['selesai', 'dibatalkan'].includes(wo.status ?? '')) return { error: 'work order tidak tersedia', scheduled: false };
+      if (await this.dangerHolds(wo)) return { error: 'Laporan bahaya pada mesin ini belum selesai diperiksa. Hanya inspeksi yang diizinkan.', code: 409, scheduled: false };
       if (manual && wo.technician_id !== manual.expectedTechnicianId) return { error: 'Penugasan sudah berubah. Perbarui pilihan sebelum menyimpan.', code: 409, scheduled: false };
       if (wo.technician && (!manual?.technicianId || manual.technicianId === wo.technician_id)) return { scheduled: true, technician: wo.technician.name, technician_id: wo.technician.id, scheduled_at: wo.scheduled_at, duplicate: true };
       if (!manual && !await this.caseApproved(wo.case_id)) return { ...needsApproval(), scheduled: false };

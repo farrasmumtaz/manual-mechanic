@@ -81,6 +81,8 @@ export function guess(confidence: number | null | undefined): string {
   if (confidence == null || confidence <= 0) return 'Belum ada dugaan';
   return confidence >= 0.8 ? 'Dugaan kuat' : confidence >= 0.5 ? 'Dugaan sedang' : 'Dugaan lemah';
 }
+/** For counts, order and warning lights: an unresolved danger report counts as critical whatever the sensors read. */
+export const alertState = (pump: Pump) => pump.danger_case ? 'kritis' : pump.status.state;
 export const guessText = (confidence: number | null | undefined) =>
   confidence == null || confidence <= 0 ? 'Belum ada dugaan. Periksa langsung di mesin.' : `${guess(confidence)}, tetap perlu dicek langsung`;
 

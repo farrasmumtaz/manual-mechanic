@@ -3,7 +3,7 @@ import { useQuery } from '@tanstack/react-query';
 import { api } from '../api';
 import { queryClient } from '../queryClient';
 import type { Case, Overview, Pump, ReadingsResp } from '../types';
-import { FAULT, guess, nextStep, problemTitle } from '../plain';
+import { alertState, FAULT, guess, nextStep, problemTitle } from '../plain';
 import { caseJourney } from './Route';
 import { locale, translate } from '../i18n/translate';
 
@@ -14,7 +14,7 @@ const UNRELIABLE = new Set(['sensor', 'ml_error', 'tidak ada data']);
 
 export const isUnreliable = (p: Pump) => !!p.status.stale || UNRELIABLE.has(p.status.state);
 /** The unit that needs someone most: critical first, then bad data, then watch. */
-export const worstUnit = (pumps: Pump[]) => [...pumps].sort((a, b) => (URGENCY[a.status.state] ?? 5) - (URGENCY[b.status.state] ?? 5) || (b.status.confidence ?? 0) - (a.status.confidence ?? 0))[0];
+export const worstUnit = (pumps: Pump[]) => [...pumps].sort((a, b) => (URGENCY[alertState(a)] ?? 5) - (URGENCY[alertState(b)] ?? 5) || (b.status.confidence ?? 0) - (a.status.confidence ?? 0))[0];
 export const faultName = (p: Pump, labels: Record<string, string>) => {
   const l = p.status.label;
   return l && p.status.state !== 'normal' && l !== 'sensor' ? FAULT[l]?.problem ?? labels[l] ?? l : null;
@@ -148,22 +148,24 @@ export default function ControlDeck({ ov, focusId, onOpenCase, onOpenCases, onSe
 }) {
   const cases = useQuery({ queryKey: ['cases', 'all'], queryFn: ({ signal }) => api.cases(signal), staleTime: 15000, refetchInterval: 30000 }, queryClient);
   const total = ov.pumps.length;
-  const critical = ov.pumps.filter((p) => p.status.state === 'kritis').length;
-  const watch = ov.pumps.filter((p) => p.status.state === 'waspada').length;
+  const critical = ov.pumps.filter((p) => alertState(p) === 'kritis').length;
+  const watch = ov.pumps.filter((p) => alertState(p) === 'waspada').length;
   const unreliable = ov.pumps.filter(isUnreliable).length;
-  const normal = ov.pumps.filter((p) => p.status.state === 'normal' && !isUnreliable(p)).length;
+  const normal = ov.pumps.filter((p) => alertState(p) === 'normal' && !isUnreliable(p)).length;
   const top = worstUnit(ov.pumps);
   const focus = ov.pumps.find((p) => p.id === focusId) ?? top;
   const readings = useUnitReadings(focus ? focus.id : null);
   const topStale = !!top && isUnreliable(top);
   const topFault = top ? faultName(top, ov.fault_labels) : null;
 
-  const open = (cases.data ?? []).filter((c) => !CLOSED.has(c.status)).sort((a, b) => (CASE_URGENCY[a.status] ?? 9) - (CASE_URGENCY[b.status] ?? 9) || b.created_at - a.created_at);
+  const dangerous = new Set(ov.pumps.map((p) => p.danger_case));
+  const open = (cases.data ?? []).filter((c) => !CLOSED.has(c.status)).sort((a, b) => Number(dangerous.has(b.id)) - Number(dangerous.has(a.id)) || (CASE_URGENCY[a.status] ?? 9) - (CASE_URGENCY[b.status] ?? 9) || b.created_at - a.created_at);
   const nextCase = open[0];
   const [step, who] = nextCase ? nextStep(nextCase) : [null, null];
   const journey = nextCase ? caseJourney(nextCase.status) : null;
   const caseTone = (c: Case) => {
     const p = ov.pumps.find((x) => x.id === c.pump_id);
+    if (p?.danger_case === c.id) return ['bad', 'Bahaya'] as const;
     if (c.status === 'sensor_bermasalah' || (p && isUnreliable(p))) return ['stale', 'Data'] as const;
     if (p?.status.state === 'kritis') return ['bad', 'Kritis'] as const;
     if (c.status === 'menunggu_persetujuan') return ['warn', 'Perlu keputusan'] as const;
@@ -250,17 +252,19 @@ export default function ControlDeck({ ov, focusId, onOpenCase, onOpenCases, onSe
           <div className="insight-body">
             <div className="insight-id">
               <b>{top.id}</b>
-              <span className="insight-guess">{top.status.state === 'normal' ? 'Tidak ada dugaan' : topStale ? 'Belum bisa dinilai' : guess(top.status.confidence)}</span>
+              <span className="insight-guess">{top.danger_case ? 'Bahaya belum selesai' : top.status.state === 'normal' ? 'Tidak ada dugaan' : topStale ? 'Belum bisa dinilai' : guess(top.status.confidence)}</span>
             </div>
             <i className="insight-dots" aria-hidden="true">{Array.from({ length: DOTS }, (_, i) => <i key={i} className={i < filled ? 'on' : ''} />)}</i>
           </div>
         )}
         <p className="insight-text">
-          {!top || top.status.state === 'normal'
+          {top?.danger_case
+            ? 'Laporan bahaya di mesin ini belum selesai diperiksa. Mesin belum dinyatakan aman, apa pun pembacaan sensornya.'
+            : !top || top.status.state === 'normal'
             ? 'Semua mesin terbaca normal.'
             : topStale
               ? `${top.status.stale_reason ?? 'Data sensor tidak baru'}. Data lama atau tidak valid tidak dipakai sebagai dasar keputusan.`
-              : `${topFault ?? 'Perlu dicek'}. Keyakinan model ${Math.round((top.status.confidence ?? 0) * 100)}%, bukan persentase kerusakan. Belum divalidasi di mesin nyata.`}
+              : `${topFault ?? 'Perlu dicek'}. Skor model ${Math.round((top.status.confidence ?? 0) * 100)}% (eksperimental), bukan ukuran ketepatan diagnosis. Belum divalidasi di mesin nyata.`}
         </p>
       </section>
     </div>

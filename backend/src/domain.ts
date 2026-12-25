@@ -2,7 +2,7 @@ import { CONFIG } from './config';
 
 export type Fault = 'normal' | 'pump' | 'valve' | 'cooler' | 'accumulator';
 export type Risk = 'rendah' | 'sedang' | 'tinggi';
-export interface MaintenancePlan { fault: Fault; confidence: number; risk: Risk; citation: string; advice: string }
+export interface MaintenancePlan { fault: Fault; confidence: number; risk: Risk; citation: string; citation_section?: string; advice: string }
 export const asksForInformation = (message: string) => /^(?:kenapa|mengapa|jelaskan|apa alasan(?:nya)?|(?:cek |lihat |berapa )?(?:stok|stock|persediaan)|work order|status)\b/i.test(message.trim());
 export function assessRisk(label: string, components: Record<string, { severity: number }>, flags: string[]): Risk {
   if (flags.length || (components[label]?.severity ?? 0) >= 1) return 'tinggi';
@@ -41,6 +41,17 @@ export const FAULT_QUERY: Record<string, string> = {
 /** Manual pabrikan yang lolos pemeriksaan kecocokan. Referensi simulasi tidak pernah dihitung. */
 export const verifiedManual = <T extends { scope?: string; provenance?: string }>(hits: T[] = []) =>
   hits.find((hit) => hit.scope === 'specific' && hit.provenance !== 'SIMULATION_REFERENCE');
+
+const FAULT_SECTION: Record<string, RegExp> = {
+  pump: /pompa|pump/i, valve: /katup|valve|spool/i, cooler: /pendingin|cooler|cooling|suhu oli|oil temperature/i, accumulator: /akumulator|accumulator|pre-?charge|bladder/i,
+};
+/** Hanya bagian manual yang membahas gangguan itu yang boleh menjadi sitasi diagnosis; bagian lain di dokumen yang sama bukan dasarnya. */
+export function supportingHits<T extends { heading?: string; text: string; scope?: string; provenance?: string }>(hits: T[] = [], fault: string): T[] {
+  const topic = FAULT_SECTION[fault], verified = verifiedManual(hits);
+  const rest = hits.filter((hit) => hit !== verified && (!topic || topic.test(hit.heading || hit.text)))
+    .sort((a, b) => Number(b.text.includes('Tindakan:')) - Number(a.text.includes('Tindakan:')));
+  return verified ? [verified, ...rest] : rest;
+}
 
 export const MANUAL_REVIEW = 'Manual pabrikan yang berlaku ditemukan, tetapi bagian yang cocok tidak memuat langkah tindakan. Minta tinjauan teknis sebelum perbaikan.';
 const ACTION = /^(?:periksa|pastikan|bersihkan|ganti|isi|buang|matikan|hentikan|lepas|tutup|saring|amati|kencangkan|siapkan|pasang|tunggu|jaga|cari|uji|mulai dari|jangan)\b/i;

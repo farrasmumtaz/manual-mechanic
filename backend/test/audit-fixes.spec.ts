@@ -233,7 +233,9 @@ describe('Work order dan riwayat', () => {
     const search = async (): Promise<any> => tools.search_history({ pump_id: Q, fault: 'pump', query: 'bantalan zirkon retak' } as never);
     expect((await tools.search_history({ pump_id: P })).cases).toEqual([]);
     expect(JSON.stringify((await search()).similar)).not.toContain('zirkon');
-    await post('teknisi', `/api/case-history/H-${P}/verify`).expect(201);
+    for (const role of ['teknisi', 'procurement']) await post(role, `/api/case-history/H-${P}/verify`).expect(403);
+    expect((await tools.search_history({ pump_id: P })).cases).toEqual([]);
+    await post('supervisor', `/api/case-history/H-${P}/verify`).expect(201);
     expect((await tools.search_history({ pump_id: P })).cases).toHaveLength(1);
     expect((await search()).similar[0]).toMatchObject({ pump_id: P, kind: 'history' });
   });

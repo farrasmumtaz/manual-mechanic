@@ -54,6 +54,7 @@ describe('Phase I3: Security & AI Guardrail Integration Testing', () => {
     const capturedWhere: any[] = [];
     const db: any = {
       x: async () => { throw new Error('Read-only endpoint must not write'); },
+      q: async () => [],
       client: {
         pump: { findUnique: async () => ({ id: 'Pump-01', name: 'HPU-01', is_demo: false }) },
         assetComponent: { findFirst: async () => null },

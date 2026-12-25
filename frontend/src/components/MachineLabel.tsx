@@ -1,6 +1,6 @@
 import { Html } from '@react-three/drei';
 import type { Pump, PumpStatus } from '../types';
-import { FAULT } from '../plain';
+import { alertState, FAULT } from '../plain';
 import './facility-overview.css';
 import { translate } from '../i18n/translate';
 
@@ -29,11 +29,11 @@ export function labelReason(status: PumpStatus): string {
 type Props = { pump: Pump; hovered: boolean; active: boolean; dimmed: boolean; onSelect: (id: string) => void };
 
 export function MachineLabelContent({ pump, hovered, active, dimmed, onSelect }: Props) {
-  const { state, stale } = pump.status;
-  const stateName = stale ? 'Data kedaluwarsa' : STATE_LABEL[state] ?? state;
-  const shortState = stale ? 'Data lama' : SHORT_STATE[state] ?? STATE_LABEL[state];
+  const danger = !!pump.danger_case, state = alertState(pump), stale = !danger && pump.status.stale;
+  const stateName = danger ? 'Bahaya belum selesai' : stale ? 'Data kedaluwarsa' : STATE_LABEL[state] ?? state;
+  const shortState = danger ? 'Bahaya' : stale ? 'Data lama' : SHORT_STATE[state] ?? STATE_LABEL[state];
   const mode = labelMode(state, hovered);
-  const reason = labelReason(pump.status);
+  const reason = danger ? 'Laporan bahaya belum selesai diperiksa' : labelReason(pump.status);
   return (
     <button
       type="button"
@@ -60,7 +60,7 @@ export function MachineLabelContent({ pump, hovered, active, dimmed, onSelect }:
 /** The label anchored beside a machine in the 3D view. */
 export function MachineLabel({ position, compact, ...props }: Props & { position: [number, number, number]; compact: boolean }) {
   return (
-    <Html position={position} center distanceFactor={compact ? undefined : 0.025} zIndexRange={[props.hovered ? 20 : props.pump.status.state === 'kritis' ? 12 : props.pump.status.state === 'waspada' ? 11 : 5, 0]}>
+    <Html position={position} center distanceFactor={compact ? undefined : 0.025} zIndexRange={[props.hovered ? 20 : alertState(props.pump) === 'kritis' ? 12 : props.pump.status.state === 'waspada' ? 11 : 5, 0]}>
       <MachineLabelContent {...props} />
     </Html>
   );

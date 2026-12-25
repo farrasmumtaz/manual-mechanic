@@ -68,7 +68,7 @@ export default function ComponentDetailPanel({ componentId, onClose, onOpenProcu
         <div className="component-detail-body">
           <p>{explain(data)}</p>
           <dl className="facility-facts">
-            {['kuning', 'merah'].includes(data.display_state) && <div><dt>Keyakinan sistem</dt><dd>{guess(data.model_confidence)}</dd></div>}
+            {['kuning', 'merah'].includes(data.display_state) && <div><dt>Skor model (eksperimental)</dt><dd>{guess(data.model_confidence)}</dd></div>}
             <div><dt>Pemeriksaan teknisi</dt><dd>{CONFIRM_LABEL[data.technician_confirmation] ?? data.technician_confirmation}</dd></div>
             {stock && <div><dt>Suku cadang di gudang</dt><dd>{stock.name}: {stock.available_stock > 0 ? `${num(stock.available_stock)} tersedia di ${stock.location}` : 'stok kosong'}{stock.reserved_stock > 0 ? ` (${num(stock.reserved_stock)} sudah disisihkan)` : ''}</dd></div>}
           </dl>
