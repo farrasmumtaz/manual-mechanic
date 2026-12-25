@@ -13,3 +13,6 @@ Mulai: 26 Desember 2026. Maksimal 10 iterasi. Branch: research/ml-reliability-v2
 - Kejadian transien hanya boleh dicari dari siklus latih.
 
 ## Iterasi
+
+### Iterasi 1: US-001 Reproduksi baseline: LULUS
+GROUP dan CHRONO identik dengan evaluation.json. LOCO A dan B sama dengan audit 25 Desember; B di cooler 100 hanya sama bila sinyal dibulatkan float32 seperti di audit (0,744), dengan presisi penuh 0,748. Pelajaran: selisih sekitar 0,004 adalah derau pembulatan.
