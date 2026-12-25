@@ -1,4 +1,5 @@
 import { Html } from '@react-three/drei';
+import { useEffect } from 'react';
 import type { Pump, PumpStatus } from '../types';
 import { alertState, FAULT } from '../plain';
 import './facility-overview.css';
@@ -26,9 +27,11 @@ export function labelReason(status: PumpStatus): string {
   return fault?.problem ?? STATE_LABEL[status.state] ?? status.state;
 }
 
-type Props = { pump: Pump; hovered: boolean; active: boolean; dimmed: boolean; onSelect: (id: string) => void };
+type Props = { pump: Pump; hovered: boolean; active: boolean; dimmed: boolean; onSelect: (id: string) => void; onHover?: (hovered: boolean) => void };
 
-export function MachineLabelContent({ pump, hovered, active, dimmed, onSelect }: Props) {
+export function MachineLabelContent({ pump, hovered, active, dimmed, onSelect, onHover }: Props) {
+  // The label can disappear under the pointer, and then no leave event arrives.
+  useEffect(() => () => onHover?.(false), [onHover]);
   const danger = !!pump.danger_case, state = alertState(pump), stale = !danger && pump.status.stale;
   const stateName = danger ? 'Bahaya belum selesai' : stale ? 'Data kedaluwarsa' : STATE_LABEL[state] ?? state;
   const shortState = danger ? 'Bahaya' : stale ? 'Data lama' : SHORT_STATE[state] ?? STATE_LABEL[state];
@@ -43,6 +46,8 @@ export function MachineLabelContent({ pump, hovered, active, dimmed, onSelect }:
       aria-pressed={active}
       aria-label={`${pump.id}, ${translate(stateName)}`}
       onClick={(event) => { event.stopPropagation(); onSelect(pump.id); }}
+      onPointerEnter={() => onHover?.(true)}
+      onPointerLeave={() => onHover?.(false)}
     >
       <span className="unit-card-head">
         <span className="unit-chip-symbol" aria-hidden="true">{SYMBOL[state] ?? '◆'}</span>

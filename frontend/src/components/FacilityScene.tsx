@@ -18,6 +18,7 @@ import { floorCorners, siteBounds, siteCenter, siteCorners, siteHalfExtent, zone
 import type { Tab } from '../navigation';
 import type { IsolatedBounds, ProjectedCalloutResult, SelectedSceneItem } from '../scene/DetailedHydraulicUnit';
 import type { PartTelemetryState, SensorTelemetryState } from '../scene/useHydraulicMlData';
+import { useMachineHover } from './useMachineHover';
 
 const loadDetailedUnit = () => import('../scene/DetailedHydraulicUnit');
 const DetailedHydraulicUnit = lazy(loadDetailedUnit);
@@ -422,10 +423,12 @@ function Machine({
   reducedMotion: boolean;
   skipAnimation: boolean;
 }) {
-  const [hovered, setHovered] = useState(false);
-  const { gl, size } = useThree();
+  const { hovered: machineHovered, handlers: hoverHandlers } = useMachineHover();
+  // The label covers the canvas. Without this, its card would open under the pointer, end the hover, close, and start again.
+  const [labelHovered, setLabelHovered] = useState(false);
+  const hovered = machineHovered || labelHovered;
+  const { size } = useThree();
   const pointerDownPos = useRef<{ x: number; y: number } | null>(null);
-  useEffect(() => () => { gl.domElement.style.cursor = ''; }, [gl]);
 
   const fadingOut = explosionPhase === 'zooming' || explosionPhase === 'closing';
   if (isExploding && !active && !fadingOut) return null;
@@ -448,15 +451,7 @@ function Machine({
         }
         if (!useDetailed) onSelect(pump.id);
       }}
-      onPointerOver={(event) => {
-        event.stopPropagation();
-        setHovered(true);
-        gl.domElement.style.cursor = 'pointer';
-      }}
-      onPointerOut={() => {
-        setHovered(false);
-        gl.domElement.style.cursor = '';
-      }}
+      {...hoverHandlers}
     >
       {showSurroundings && (
         <FadeGroup phase={explosionPhase} phaseStartMs={phaseStartMs} instant={instantFade}>
@@ -498,7 +493,7 @@ function Machine({
       )}
       {!isExploding && labelled && (
         <>
-          <MachineLabel position={[direction[0] * 0.95, 0.2, direction[1] * 1.85]} compact={size.width <= 700} pump={pump} hovered={hovered} active={active} dimmed={dimmed} onSelect={onSelect} />
+          <MachineLabel position={[direction[0] * 0.95, 0.2, direction[1] * 1.85]} compact={size.width <= 700} pump={pump} hovered={hovered} active={active} dimmed={dimmed} onSelect={onSelect} onHover={setLabelHovered} />
         </>
       )}
     </group>
