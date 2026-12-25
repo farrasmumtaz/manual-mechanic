@@ -13,7 +13,7 @@ Urutannya: putuskan pasokan energi; cegah energi tersambung kembali; buang tekan
 Oli yang tumpah harus segera dibersihkan sampai habis karena membuat lantai licin dan dapat memicu kebakaran. Siapkan wadah penampung, bahan penyerap oli, dan tempat limbah. Pompa atau katup yang sudah dilepas masih menyimpan sisa oli, jadi taruh di wadah yang cukup besar.
 
 ## 2.3 Mencari kebocoran oli dengan aman
-Cari kebocoran secara sistematis, sebisa mungkin saat tekanan sistem diturunkan. Pakai pelindung seperti sarung tangan, pakaian pelindung karet, dan kacamata atau helm bervisor, serta alat bantu seperti kertas penyerap. Jangan mencari bocor halus dengan meraba memakai tangan. Jauhi titik yang dicurigai bocor: semburan bertekanan tinggi dapat menyebabkan cedera sangat serius, dan alat pelindung tidak melindungi sepenuhnya.
+Cari kebocoran secara sistematis, sebisa mungkin saat tekanan sistem diturunkan. Pakai pelindung seperti sarung tangan, pakaian pelindung karet, dan kacamata atau helm bervisor, serta alat bantu seperti kertas penyerap. Jangan meraba selang dengan tangan saat memeriksa (halaman 49). Jauhi titik yang dicurigai bocor: semburan bertekanan tinggi dapat menyebabkan cedera sangat serius, dan alat pelindung tidak melindungi sepenuhnya.
 
 ## 2.4 Mengganti oli hidrolik
 Pakai jenis oli yang ditentukan pembuat mesin atau komponen dan pastikan cocok dengan bahan seal. Saat mengganti oli, jaga agar kotoran tidak masuk ke tangki atau sirkuit. Oli baru dari drum tetap harus disaring agar mencapai kelas kebersihan yang diminta.
@@ -25,10 +25,10 @@ Siapkan dulu manual, diagram hidrolik dan listrik, titik ukur, serta daftar komp
 Contoh yang umum: filter hidrolik tersumbat, katup macet karena kotoran, katup gagal karena pegas patah, dan mesin menyala tak terduga karena sakelar posisi atau sakelar stop tersentuh. Penyebab kerusakan komponen perlu dicari, bukan hanya komponennya diganti. Bekerja secara sistematis: membongkar atau mengubah setelan secara acak dapat menghilangkan jejak penyebab awal. Catat setiap langkah dan perubahan setelan.
 
 ## 4.3.2 Memilih selang hidrolik pengganti
-Tekanan kerja maksimum selang tidak boleh terlampaui, termasuk lonjakan tekanan. Ukuran penampang harus cukup, bahan selang dan seal harus cocok dengan oli dan suhunya, dan radius tekuk minimum harus terpenuhi. Selang yang asalnya tidak jelas atau tandanya tidak lengkap tidak boleh dipakai (halaman 42).
+Ikuti dulu petunjuk pabrikan untuk selang pengganti. Bila datanya tidak ada, pakai kriteria berikut (halaman 42). Tekanan kerja maksimum selang tidak boleh terlampaui, termasuk lonjakan tekanan. Ukuran penampang harus cukup, bahan selang dan seal harus cocok dengan oli dan suhunya, dan radius tekuk minimum harus terpenuhi. Selang yang asalnya tidak jelas atau tandanya tidak lengkap tidak boleh dipakai (halaman 42).
 
-## 4.3.4 Cara memasang selang hidrolik baru supaya awet
-Pasang selang pada posisi alaminya: jangan tertarik, terpuntir, atau tertekan, dan jangan ditekuk lebih kecil dari radius minimum pabrikan. Hindarkan dari gesekan, panas, dan bahan kimia. Jangan mengecat selang karena retak dan tandanya jadi tidak terlihat. Pasang kembali semua pelindungnya.
+## 4.3.4 Cara mengganti dan memasang selang hidrolik baru supaya awet
+Sebelum selang lama dilepas, putuskan pasokan energi, cegah tersambung kembali, turunkan atau topang beban, lalu buang tekanan seluruh sistem termasuk akumulator dan pastikan sudah nol (halaman 19). Petunjuk pemasangan dari pabrikan selang wajib diikuti. Pasang selang pada posisi alaminya: jangan tertarik, terpuntir, atau tertekan, dan jangan ditekuk lebih kecil dari radius minimum pabrikan. Hindarkan dari gesekan, panas, dan bahan kimia. Jangan mengecat selang karena retak dan tandanya jadi tidak terlihat. Pasang kembali semua pelindungnya.
 
 ## 4.3.5 Pemeriksaan berkala selang hidrolik
 Selang diperiksa secara visual oleh orang yang berwenang sedikitnya setahun sekali dan hasilnya dicatat. Yang diperiksa: kebocoran, selang keluar dari fitting, fitting rusak atau berkarat, lapisan luar tergores, terpotong, atau retak, selang menjadi getas, menggelembung, terjepit, atau tertekuk, dan umur pakai yang terlampaui. Jangan meraba selang dengan tangan saat memeriksa.
@@ -49,7 +49,7 @@ Siapkan wadah penampung karena banyak oli dapat keluar. Setelah pompa tidak bert
 Nomori atau tandai sambungan sebelum katup dibongkar dan jaga kebersihan. Periksa dudukan O-ring dan ganti seal yang rusak. Data teknis, simbol, dan setelan katup pengganti harus sesuai ketentuan pabrikan atau data katup yang diganti, dan posisi pasang mengikuti pabrikan. Ukuran, kelas kekuatan, dan torsi baut harus sesuai lembar data katup.
 
 ## 4.6 Tegangan solenoid pengganti
-Tegangan solenoid pengganti harus sesuai: solenoid 24 volt tidak akan bekerja bila diberi 12 volt.
+Tegangan dan data daya solenoid pengganti harus sesuai: solenoid 24 volt tidak akan bekerja bila diberi 12 volt.
 
 ## 4.7 Larangan dan keselamatan akumulator
 Akumulator dilarang diisi oksigen atau udara karena dapat meledak; pengisian memakai nitrogen. Akumulator dilarang dilas, disolder, atau dikerjakan dengan mesin. Pekerjaan hanya boleh dilakukan teknisi yang terlatih khusus atau pabrikan. Buang tekanan dan periksa hasilnya dengan manometer; sebelum dilepas dari sistem, sisi oli dan sisi gas harus sama-sama kosong dari tekanan.
@@ -61,13 +61,13 @@ Periksa filter secara berkala dan ganti sesuai jadwal perawatan atau saat indika
 Saat mengganti filter, pastikan filter tidak bertekanan, waspadai risiko luka bakar, cegah kotoran dan air masuk, periksa kondisi seal, lalu buang udara dari sistem.
 
 ## 5.1.1 Sisa tekanan yang terjebak dan cara melonggarkan sambungan
-Tekanan sisa masih dapat terjebak di antara katup; buang dengan menggerakkan katup beberapa kali atau sesuai petunjuk pabrikan (halaman 67). Beban yang terangkat harus diturunkan, dikunci, atau ditopang. Longgarkan sambungan pelan-pelan. Bila ternyata masih bertekanan, berhenti melonggarkan, ulangi pembuangan tekanan, lalu periksa lagi.
+Tekanan sisa masih dapat terjebak di antara katup; buang dengan menggerakkan katup beberapa kali atau sesuai petunjuk pabrikan (halaman 67). Cegah sistem tersambung kembali, dan putuskan akumulator dari sistem atau buang tekanannya. Beban yang terangkat harus diturunkan, dikunci, atau ditopang (halaman 66). Longgarkan sambungan pelan-pelan. Bila ternyata masih bertekanan, berhenti melonggarkan, ulangi pembuangan tekanan, lalu periksa lagi.
 
 ## 5.1.2 Uji jalan setelah perbaikan hidrolik
-Cocokkan sambungan dan komponen dengan diagram sirkuit, kencangkan dan periksa semua baut, sambungan saluran, dan konektor listrik, serta buka kembali saluran tangki yang tadi ditutup. Pasang pelindung mesin dan jaga jarak. Isi oli dan buang udaranya sampai tuntas, karena udara yang tertinggal dapat membuat silinder bergerak mendadak.
+Cocokkan sambungan dan komponen dengan diagram sirkuit, kencangkan dan periksa semua baut, sambungan saluran, dan konektor listrik, serta buka kembali saluran tangki yang tadi ditutup. Pasang pelindung mesin dan jaga jarak. Isi oli dan buang udaranya sampai tuntas, karena udara yang tertinggal dapat membuat silinder bergerak mendadak (halaman 70). Uji setiap fungsi silinder satu per satu, sebisa mungkin pelan dan tanpa beban. Tidak boleh ada orang di bawah beban atau di area bahaya. Lepas penyangga hanya setelah beban kembali ditahan aman oleh sistem hidrolik (halaman 70).
 
-## 5.1.2 Larangan menaikkan setelan relief valve (katup pelepas tekanan)
-Setelan relief valve hanya boleh diubah oleh pabrikan atau menurut spesifikasi dan urutan kerja pabrikan. Jangan dinaikkan supaya mesin press lebih kuat: katup tekanan yang salah setel atau diubah dapat menimbulkan gaya berlebih yang berbahaya (halaman 14-15).
+## 5.1.2 Aturan mengubah atau menaikkan setelan relief valve (katup pelepas tekanan)
+Setelan relief valve hanya boleh diubah oleh pabrikan atau menurut spesifikasi dan urutan kerja pabrikan. Jadi jangan menaikkannya sendiri: katup tekanan yang salah setel atau dimodifikasi dapat menimbulkan gaya berlebih yang berbahaya (halaman 15).
 
 ## 5.3 Mengganjal slide mesin press sebelum bekerja di bawahnya
 Matikan penggerak dan operasikan sakelar pemutus. Sebelum bekerja di bawah beban yang terangkat, misalnya cetakan atas, pasang alat penahan slide; bila mesin tidak memilikinya, pakai penyangga yang kuat menahan gaya yang ada.
@@ -76,7 +76,7 @@ Matikan penggerak dan operasikan sakelar pemutus. Sebelum bekerja di bawah beban
 Oli bertekanan tinggi yang menyemprot dan menembus kulit adalah keadaan darurat: segera ke dokter walaupun lukanya tampak kecil, dan beri tahu dokter bahwa penyebabnya semburan oli serta jenis olinya. Tanpa informasi itu luka dapat terlewat atau salah ditangani.
 
 ## 8 Pertolongan pertama bila oli masuk mata, tertelan, atau membakar kulit
-Oli masuk mata: bilas dengan air bersih sedikitnya 15 menit lalu hubungi dokter. Oli tertelan: jangan memancing muntah dan segera hubungi dokter. Luka bakar karena oli panas: tutup dengan pembalut steril yang tidak lengket dan hubungi dokter; luka bakar ringan di tangan atau lengan bawah dapat didinginkan dulu dengan air sejuk sedikitnya 10 menit.
+Oli masuk mata: bilas dengan air bersih sedikitnya 15 menit lalu hubungi dokter. Oli tertelan: jangan memancing muntah dan segera hubungi dokter. Luka bakar karena oli panas: tutup dengan pembalut steril yang tidak lengket dan hubungi dokter; luka bakar ringan di tangan atau lengan bawah dapat didinginkan dulu dengan air bersuhu sedang sedikitnya 10 menit.
 
 ## A.1 Penyebab bunyi berisik berlebihan pada sistem hidrolik
 Periksa sisi hisap: katup hisap belum terbuka penuh, filter atau saluran hisap tersumbat, saluran hisap bocor atau terlalu kecil, dan level oli rendah. Periksa juga oli yang terlalu kental, kotor, atau berbusa, udara yang belum terbuang, putaran pompa berlebih, seal poros pompa rusak, kopling longgar atau tidak segaris, dudukan motor atau pompa longgar, pipa tidak terikat, dan katup yang bergetar.
