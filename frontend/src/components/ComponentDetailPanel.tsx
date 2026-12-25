@@ -5,6 +5,7 @@ import type { AssetComponentDetail, ComponentDisplayState } from '../types';
 import { errorMessage } from '../usePolling';
 import { FAULT, guess, num } from '../plain';
 import { SENSORS_3D } from '../scene/hydraulicConfig';
+import SimulationReference from './SimulationReference';
 import { Badge } from './ui';
 import { locale, translate, translateList } from '../i18n/translate';
 
@@ -79,7 +80,7 @@ export default function ComponentDetailPanel({ componentId, onClose, onOpenProcu
               <ul className="compact-list">
                 {data.manual_references.map((ref) => (
                   <li key={ref.citation}>
-                    <strong>{ref.citation.replace(/, referensi (umum|khusus).*$/, '')}</strong> {ref.scope === 'specific' ? '(khusus mesin ini)' : '(umum)'}
+                    <strong>{ref.citation.replace(/, referensi (umum|khusus).*$/, '')}</strong> {ref.provenance === 'VERIFIED_OEM' ? '(manual pabrikan, kecocokan terverifikasi)' : '(umum)'}
                     <div>{cut(ref.excerpt)}</div>
                     {ref.document?.url && /^https?:\/\//i.test(ref.document.url) && <a href={ref.document.url} target="_blank" rel="noreferrer">Buka dokumen{ref.document.manufacturer ? ` ${ref.document.manufacturer}` : ''}</a>}
                   </li>
@@ -87,6 +88,8 @@ export default function ComponentDetailPanel({ componentId, onClose, onOpenProcu
               </ul>
             </div>
           )}
+
+          {data.simulation_reference && <SimulationReference reference={data.simulation_reference} />}
 
           {data.maintenance_history.length > 0 && (
             <div className="component-section">

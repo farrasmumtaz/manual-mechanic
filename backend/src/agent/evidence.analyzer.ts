@@ -1,5 +1,5 @@
 import { CONFIG } from '../config';
-import { FAULT_LABEL, now } from '../domain';
+import { FAULT_LABEL, now, verifiedManual } from '../domain';
 import { namedArea, readObservations, reportsHeat, reportsSymptom, unclearHeat } from './observation';
 
 export const EVIDENCE_SCHEMA_VERSION = '1.0' as const;
@@ -122,6 +122,7 @@ export interface EvidenceAnalysisInput {
     locator: string;
     citation: string;
     scope?: string;
+    provenance?: string;
   }>;
   historyCases?: Array<{
     id: string;
@@ -278,8 +279,8 @@ export function analyzeEvidence(input: EvidenceAnalysisInput): EvidenceSummary {
     });
   }
 
-  const manualHits = input.manualHits ?? [];
-  const specificHit = manualHits.find((h) => h.scope === 'specific');
+  const manualHits = (input.manualHits ?? []).filter((h) => h.provenance !== 'SIMULATION_REFERENCE');
+  const specificHit = verifiedManual(manualHits);
   items.push({
     id: 'EV-MANUAL',
     kind: 'manual',

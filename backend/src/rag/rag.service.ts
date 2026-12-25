@@ -23,10 +23,14 @@ function researchRoles(query: string): string[] {
   return ['technical_diagnosis', 'maintenance', 'procurement_economics', 'safety'];
 }
 
+/** Asal bukti manual. Kosong bila manual pabrikan hanya dibaca tanpa kecocokan aset (eksplorasi). */
+export type ManualProvenance = 'VERIFIED_OEM' | 'SIMULATION_REFERENCE' | 'GENERAL_KNOWLEDGE';
+
 export interface Hit {
   source: string; locator: string; heading: string; score: number; kind: string; citation: string; text: string;
   pump_id?: string; fault?: string;
   scope?: 'general' | 'specific';
+  provenance?: ManualProvenance;
   document?: Omit<ManualMetadata, 'applicability'>;
   location?: CitationLocation;
   scientific?: ScientificMetadata;
@@ -46,6 +50,8 @@ interface ManualMetadata {
   /** Nama produk yang dipakai chat untuk menemukan manual ini. Bukan bukti kecocokan aset. */
   product_names?: string[];
   covered_series?: string;
+  /** Produk yang tertulis dicakup dokumen aslinya. Bukan bukti kecocokan aset. */
+  coverage?: { model: string; series: string[]; source: string }[];
   applicability?: { component_id: string; model: string; series: string; source: string; reviewed_by: string }[];
 }
 
@@ -73,7 +79,7 @@ export interface KnowledgeDocumentSummary {
   product_names: string[];
   rights_status: string | null;
   applicability_count: number;
-  applicability_status: 'unverified_runtime_empty' | 'verified_assets_mapped' | 'general_reference';
+  applicability_status: 'unverified_runtime_empty' | 'mapping_unverified' | 'verified_assets_mapped' | 'general_reference';
   applicability: NonNullable<ManualMetadata['applicability']>;
   chunk_count: number;
   sections: { section: string; heading: string; pdf_page?: number; printed_page?: string }[];
@@ -84,6 +90,14 @@ export interface ManualComponent {
   model: string | null;
   series: string | null;
   identity_status: string;
+}
+/** Manual acuan untuk aset simulasi. Tidak pernah menjadi bukti diagnosis atau kecocokan aset. */
+export interface SimulationReference {
+  provenance: 'SIMULATION_REFERENCE';
+  product: { manufacturer: string; model: string; series: string };
+  document: { title: string; manufacturer: string; document_number: string; revision: string; url: string };
+  coverage_source: string;
+  sections: Hit[];
 }
 interface Chunk {
   research_scope?: 'general';
@@ -111,10 +125,11 @@ interface CorpusSnapshot {
   chunkById: Map<string, Chunk>;
 }
 
+const normalize = (value: unknown) => typeof value === 'string' ? value.trim().toLowerCase() : '';
+
 export function manualMatches(manual: ManualMetadata, component?: ManualComponent): boolean {
   if (manual.scope === 'general') return true;
   if (manual.scope !== 'specific' || component?.identity_status !== 'verified') return false;
-  const normalize = (value: unknown) => typeof value === 'string' ? value.trim().toLowerCase() : '';
   if (!normalize(manual.manufacturer) || normalize(manual.manufacturer) !== normalize(component.manufacturer)
     || !normalize(component.model) || !normalize(component.series)
     || !normalize(manual.document_number) || !normalize(manual.revision)
@@ -122,6 +137,19 @@ export function manualMatches(manual: ManualMetadata, component?: ManualComponen
   return Array.isArray(manual.applicability) && manual.applicability.some((match) =>
     match?.component_id === component.id && !!normalize(match.source) && !!normalize(match.reviewed_by)
     && normalize(match.model) === normalize(component.model) && normalize(match.series) === normalize(component.series));
+}
+
+/** Cakupan dokumen untuk produk acuan sebuah aset simulasi, atau null bila tidak persis sama. */
+function referencedCoverage(manual: ManualMetadata, component: ManualComponent & { public_evidence?: unknown }) {
+  if (component.identity_status !== 'simulated' || manual.scope !== 'specific') return null;
+  const reference = component.public_evidence as { kind?: string; document?: string; revision?: string; product?: Record<string, string> } | null | undefined;
+  const product = reference?.product;
+  if (reference?.kind !== 'public_product' || !product) return null;
+  const same = (a: unknown, b: unknown) => !!normalize(a) && normalize(a) === normalize(b);
+  if (!same(manual.manufacturer, product.manufacturer) || !same(manual.document_number, reference.document)
+    || !same(manual.revision, reference.revision) || typeof manual.url !== 'string' || !/^https?:\/\//i.test(manual.url)) return null;
+  return manual.coverage?.find((item) => same(item.model, product.model) && !!normalize(item.source)
+    && item.series?.some((series) => same(series, product.series))) ?? null;
 }
 
 const GENERAL_MANUALS = new Set([
@@ -375,7 +403,7 @@ export class RagService {
     return { eligibleIds, eligibleSet };
   }
 
-  private formatHits(snap: CorpusSnapshot, eligibleSet: Set<string>, rawHits: { id: string; score: number }[]): Hit[] {
+  private formatHits(snap: CorpusSnapshot, eligibleSet: Set<string>, rawHits: { id: string; score: number }[], specificProvenance?: ManualProvenance): Hit[] {
     return rawHits.map((hit) => {
       if (!eligibleSet.has(hit.id)) {
         throw new Error(`Engine returned ineligible chunk ID: ${hit.id}`);
@@ -391,6 +419,7 @@ export class RagService {
         document_number: c.manual.document_number, revision: c.manual.revision,
         url: c.manual.url,
       };
+      const provenance = c.scientific || document?.scope === 'general' ? 'GENERAL_KNOWLEDGE' : document && specificProvenance;
       const citation = c.scientific ? [
         'Scientific paper (general research; not asset applicability)', c.source,
         `${c.scientific.authors.join('; ')} (${c.scientific.year})`, c.scientific.doi ? `DOI https://doi.org/${c.scientific.doi}` : `Source ${c.scientific.source_id}`,
@@ -401,11 +430,12 @@ export class RagService {
         c.location?.pdf_page && `halaman PDF ${c.location.pdf_page}`,
         c.location?.printed_page && `halaman cetak ${c.location.printed_page}`,
         document?.scope === 'general' && 'referensi umum',
+        provenance === 'SIMULATION_REFERENCE' && 'referensi simulasi',
       ].filter(Boolean).join(', ');
       return {
         source: c.source, locator: c.locator, heading: c.heading, score: Math.round(hit.score * 1000) / 1000, kind: c.kind,
         citation, text: c.text, pump_id: c.pump_id, fault: c.fault,
-        scope: c.scientific ? 'general' : document?.scope, document,
+        scope: c.scientific ? 'general' : document?.scope, provenance, document,
         location: c.scientific && c.location ? { ...c.location } : c.location,
         scientific: c.scientific && { ...c.scientific, authors: [...c.scientific.authors],
           source_spans: c.scientific.source_spans.map(span => ({ ...span })) },
@@ -433,8 +463,32 @@ export class RagService {
       rawHits.push(...this.engine.search(query, eligibleIds.filter(id => !preferred.has(id)), Math.max(0, k - rawHits.length)));
     } else {
       rawHits = this.engine.search(query, eligibleIds, k);
+      // Manual pabrikan yang sudah lolos kecocokan ditambahkan bila relevan, tanpa menggeser panduan umum dan keselamatan.
+      const isSpecific = (id: string) => snap.chunkById.get(id)?.manual?.scope === 'specific';
+      if (component && !rawHits.some((hit) => isSpecific(hit.id))) {
+        rawHits.push(...this.engine.search(query, eligibleIds.filter(isSpecific), 1).filter((hit) => hit.score >= MIN_EVIDENCE_SCORE));
+      }
     }
-    return this.formatHits(snap, eligibleSet, rawHits);
+    return this.formatHits(snap, eligibleSet, rawHits, 'VERIFIED_OEM');
+  }
+
+  /** Acuan baca-saja untuk aset simulasi, terpisah dari `search()` agar tidak pernah masuk bukti diagnosis. */
+  async simulationReference(query: string, component: ManualComponent & { public_evidence?: unknown }): Promise<SimulationReference | null> {
+    if (!this.snapshot.chunks.length) await this.build();
+    const snap = this.snapshot;
+    const chunks = snap.chunks.filter((c) => c.kind === 'manual' && c.manual && referencedCoverage(c.manual, component));
+    const manual = chunks[0]?.manual;
+    if (!manual) return null;
+    const ids = chunks.map((c) => c.id);
+    const relevant = this.engine.search(query, ids, 3).filter((hit) => hit.score >= MIN_EVIDENCE_SCORE);
+    const { manufacturer, model, series } = (component.public_evidence as { product: SimulationReference['product'] }).product;
+    return {
+      provenance: 'SIMULATION_REFERENCE',
+      product: { manufacturer, model, series },
+      document: { title: chunks[0].source, manufacturer: manual.manufacturer!, document_number: manual.document_number!, revision: manual.revision!, url: manual.url! },
+      coverage_source: referencedCoverage(manual, component)!.source,
+      sections: this.formatHits(snap, new Set(ids), relevant, 'SIMULATION_REFERENCE'),
+    };
   }
 
   /** Explicit evidence adequacy, not a technical action authorization or an entailment claim. */
@@ -450,7 +504,7 @@ export class RagService {
       const ids = component?.identity_status === 'verified' ? this.snapshot.chunks.filter(c =>
         c.kind === 'manual' && c.manual?.scope === 'specific' && manualMatches(c.manual, component)).map(c => c.id) : [];
       if (ids.length) reason = 'insufficient_relevant_asset_manual_evidence';
-      hits = this.formatHits(this.snapshot, new Set(ids), this.engine.search(query, ids, k));
+      hits = this.formatHits(this.snapshot, new Set(ids), this.engine.search(query, ids, k), 'VERIFIED_OEM');
     }
     hits = hits.filter(hit => hit.score >= MIN_EVIDENCE_SCORE);
     return { hits, supporting_research: context.purpose === 'asset_technical' ? supportingResearch : [],
@@ -478,6 +532,9 @@ export class RagService {
   async listKnowledgeDocuments(): Promise<KnowledgeDocumentSummary[]> {
     if (!this.snapshot.chunks.length) await this.build();
     const byFile = new Map<string, KnowledgeDocumentSummary>();
+    const mappedIds = [...new Set(this.snapshot.chunks.flatMap((c) => (c.manual?.applicability ?? []).map((match) => match.component_id)))];
+    const assets = mappedIds.length
+      ? await this.db.q<ManualComponent>('SELECT id, manufacturer, model, series, identity_status FROM asset_components WHERE id = ANY($1)', [mappedIds]) : [];
     for (const c of this.snapshot.chunks) {
       if (c.kind !== 'manual') continue;
       let doc = byFile.get(c.file);
@@ -488,7 +545,7 @@ export class RagService {
           m.scope === 'general'
             ? 'general_reference'
             : app.length > 0
-              ? 'verified_assets_mapped'
+              ? assets.some((asset) => manualMatches(m, asset)) ? 'verified_assets_mapped' : 'mapping_unverified'
               : 'unverified_runtime_empty';
         doc = {
           file: c.file,

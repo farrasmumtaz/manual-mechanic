@@ -243,7 +243,7 @@ export interface KnowledgeDocumentSummary {
   source_sha256: string | null;
   rights_status: string | null;
   applicability_count: number;
-  applicability_status: 'unverified_runtime_empty' | 'verified_assets_mapped' | 'general_reference';
+  applicability_status: 'unverified_runtime_empty' | 'mapping_unverified' | 'verified_assets_mapped' | 'general_reference';
   chunk_count: number;
   sections: { section: string; heading: string; pdf_page?: number; printed_page?: string }[];
 }

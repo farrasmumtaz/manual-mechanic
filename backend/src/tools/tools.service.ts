@@ -1,6 +1,6 @@
 import { Injectable, Logger, Optional } from '@nestjs/common';
 import { CONFIG } from '../config';
-import { assessRisk, COMP_KEYS, DISPLAY_SENSORS, FAULT_LABEL, FAULT_QUERY, type MaintenancePlan, asObj, now, staleReading } from '../domain';
+import { assessRisk, COMP_KEYS, DISPLAY_SENSORS, FAULT_LABEL, FAULT_QUERY, manualAdvice, type MaintenancePlan, asObj, now, staleReading, verifiedManual } from '../domain';
 import { DbService } from '../db/db.service';
 import { demoScope, demoSessionId } from '../demo-scope';
 import { weighHypotheses } from '../agent/observation';
@@ -191,11 +191,12 @@ export class ToolsService {
     const decision = { probs, risk, complaint, clarified, isAnomaly: analysis.is_anomaly, multi: multipleFaults(analysis.components), evidence };
     const next = nextStep(decision);
     const confidence = analysis.probs[fault] ?? 0;
+    const verified = verifiedManual(manual.results);
     const plan: MaintenancePlan | null = fault === 'normal' || next === 'escalate' ? null : {
       fault, confidence, risk,
-      citation: manual.results?.[0]?.citation ?? 'belum ada sitasi',
-      advice: manual.results?.find((hit) => hit.scope === 'specific')?.text.slice(0, 600)
-        ?? 'Periksa identitas komponen dan manual yang berlaku bersama teknisi sebelum perbaikan.',
+      citation: (verified ?? manual.results?.[0])?.citation ?? 'belum ada sitasi',
+      advice: verified ? manualAdvice(verified.text)
+        : 'Periksa identitas komponen dan manual yang berlaku bersama teknisi sebelum perbaikan.',
     };
     return { analysis, plan, fault, confidence, decision, next, question: next === 'clarify' ? clarifyingQuestion(decision) : null };
   }
@@ -263,6 +264,14 @@ export class ToolsService {
       title, results, sections: matches.flatMap((doc) => doc.sections.map((section) => section.heading)),
       notice: `Khusus ${title}. Belum tentu cocok dengan unit Anda: cocokkan tipe pada pelat unit dan ikuti manual resmi pabrikan.`,
     };
+  }
+
+  /** Acuan manual untuk komponen simulasi, khusus tampilan. Bukan tool dan tidak pernah masuk bukti kasus. */
+  async simulationReference(pumpId: string, componentId: string | null, fault: string | null) {
+    const component = await this.db.client.assetComponent.findFirst({
+      where: { pump_id: pumpId, ...(componentId ? { id: componentId } : { ml_target: fault ?? '' }) },
+    });
+    return component && this.rag.simulationReference(FAULT_QUERY[component.component_key] ?? component.name, component);
   }
 
   /** cases: riwayat unit/gangguan dari database. similar: pengalaman terverifikasi dari semua unit lewat indeks RAG. */

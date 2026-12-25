@@ -4,7 +4,7 @@ import { ChatImageDto, type ChatLanguage, validateChatImage } from '../api/chat.
 import { CONFIG } from '../config';
 import { DbService } from '../db/db.service';
 import { visibleInventory } from '../procurement/visible-inventory';
-import { asksForInformation, assessRisk, complaintFrom, FAULT_LABEL, FAULT_PART, FAULT_QUERY, FAULT_SKILL, QUESTION, UNIT_MENTION, now, staleReading } from '../domain';
+import { asksForInformation, assessRisk, complaintFrom, FAULT_LABEL, FAULT_PART, FAULT_QUERY, FAULT_SKILL, manualAdvice, QUESTION, UNIT_MENTION, now, staleReading, verifiedManual } from '../domain';
 import { classifyStatusState, StatusStore } from '../monitor/status.store';
 import { SimService } from '../sim/sim.service';
 import type { Hit } from '../rag/rag.service';
@@ -262,20 +262,10 @@ export class AgentService {
     await this.cases.save(caseId, trace, status, state, { fault, conf: fault ? this.planFrom(state, fault).confidence : null, risk: state.risk, summary });
   }
 
-  /** Potong teks di batas kalimat/kata agar tidak berhenti di tengah kata. */
-  private clip(s: string, n: number): string {
-    if (s.length <= n) return s;
-    const cut = s.slice(0, n);
-    const dot = cut.lastIndexOf('. ');
-    return dot > 60 ? cut.slice(0, dot + 1) : `${cut.slice(0, cut.lastIndexOf(' '))}…`;
-  }
-
   private adviceFrom(man: any): string {
     if (!man.results?.length) return '';
-    const specific = man.results.find((hit: { scope?: string }) => hit.scope === 'specific');
-    if (!specific) return 'Referensi umum tersedia. Periksa identitas komponen dan manual yang berlaku bersama teknisi.';
-    const m = specific.text.match(/Tindakan:\s*([\s\S]*?)(?:\sSpare part|\sRisiko|$)/);
-    return m ? this.clip(m[1].trim(), 260) : '';
+    const verified = verifiedManual<Hit>(man.results);
+    return verified ? manualAdvice(verified.text) : 'Referensi umum tersedia. Periksa identitas komponen dan manual yang berlaku bersama teknisi.';
   }
 
   private buildQualitativeHypotheses(
@@ -624,7 +614,9 @@ export class AgentService {
     if (!rec.cases?.length && elsewhere) trace.add('reasoning', 'Pengalaman terverifikasi dari unit lain', `${elsewhere.citation} (${elsewhere.pump_id}): ${elsewhere.text}`);
 
     const man = await trace.tool('search_manual', { pump_id: pumpId, component_id: component?.id, query: FAULT_QUERY[label] ?? 'anomali unit hidrolik', k: 5 });
-    man.results = [...(man.results ?? [])].sort((a: any, b: any) => (a.text.includes('Tindakan:') ? 0 : 1) - (b.text.includes('Tindakan:') ? 0 : 1)).slice(0, 3);
+    const verified = verifiedManual<Hit>(man.results);
+    man.results = (man.results ?? []).filter((hit: Hit) => hit !== verified).sort((a: any, b: any) => (a.text.includes('Tindakan:') ? 0 : 1) - (b.text.includes('Tindakan:') ? 0 : 1)).slice(0, 3);
+    if (verified) man.results.unshift(verified);
     const cites = man.results.map((h: any) => h.citation);
     const techVerification = component && this.db.client?.technicalVerification?.findFirst
       ? await this.db.client.technicalVerification.findFirst({
@@ -652,7 +644,7 @@ export class AgentService {
     }
     Object.assign(state, { probs, risk, citations: cites, evidence_context: evidenceContext, evidence_summary: evidenceSummary });
     const adv = this.adviceFrom(man);
-    if (adv) state.advice = state.advice ? `${state.advice} ${this.clip(adv, 200)}` : adv;
+    if (adv) state.advice = state.advice ? `${state.advice} ${adv}` : adv;
 
     const [status, summary] = await this.decide(caseId, trace, state);
     await this.saveDecision(caseId, trace, status, state, summary);

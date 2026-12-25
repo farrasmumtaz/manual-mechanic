@@ -132,6 +132,7 @@ export interface CaseContext {
   lifecycle_timeline?: LifecycleEvent[];
   next_action?: WorkflowNextAction | null;
   outcomes?: MaintenanceOutcome[];
+  simulation_reference?: SimulationReference | null;
 }
 export interface WorkOrder {
   id: string; pump_id: string; case_id: string; title: string; description: string; priority: string; status: string;
@@ -259,15 +260,27 @@ export interface TechnicalVerification {
   updated_at?: string;
 }
 
+export type ManualProvenance = 'VERIFIED_OEM' | 'SIMULATION_REFERENCE' | 'GENERAL_KNOWLEDGE';
+/** Manual acuan mesin simulasi. Bukan bukti diagnosis dan bukan identitas terpasang. */
+export interface SimulationReference {
+  provenance: 'SIMULATION_REFERENCE';
+  product: { manufacturer: string; model: string; series: string };
+  document: { title: string; manufacturer: string; document_number: string; revision: string; url: string };
+  coverage_source: string;
+  sections: { citation: string; heading: string; locator: string; text: string; score: number; location?: { section?: string; pdf_page?: number; printed_page?: string } }[];
+}
+
 export interface AssetComponentDetail extends AssetComponentSummary {
   representative_visual_notice: string;
   sensor_evidence: { timestamp: string; readings: Record<string, number>; nominal: Record<string, number> } | null;
   manual_references: {
     citation: string; heading: string; excerpt: string; score: number;
     scope: 'general' | 'specific';
+    provenance?: ManualProvenance;
     document?: { manufacturer?: string; document_number?: string; revision?: string; url?: string };
     location?: { section?: string; pdf_page?: number; printed_page?: string };
   }[];
+  simulation_reference?: SimulationReference | null;
   maintenance_history: { id: string; ts: string | null; fault: string | null; root_cause: string | null; action: string | null; part_used: string | null; verified: boolean }[];
   compatible_parts: CompatiblePart[];
   stock_availability: {

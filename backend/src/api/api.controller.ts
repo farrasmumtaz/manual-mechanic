@@ -245,6 +245,9 @@ export class ApiController {
       auditEvents: caseAudits,
       outcomes,
     });
+    // Dibaca saat ditampilkan dan tidak disimpan ke kasus, jadi tidak ikut bukti, keyakinan, atau persetujuan.
+    const simulation_reference = isDemo && c.pump_id && this.tools?.simulationReference
+      ? await this.tools.simulationReference(c.pump_id, c.component_id ?? null, c.fault ?? null) : null;
     const next_action = computeNextAction({
       caseId: id,
       status: c.status,
@@ -256,7 +259,7 @@ export class ApiController {
       purchaseOrders: casePos,
     });
 
-    return { related, orders: orders.map((order) => ({ ...order, technician: order.technician?.name ?? null })), recent_closed: recentClosed.map((order) => ({ ...order, technician: order.technician?.name ?? null })), preview, procurement_readiness, lifecycle_timeline, next_action, outcomes };
+    return { related, orders: orders.map((order) => ({ ...order, technician: order.technician?.name ?? null })), recent_closed: recentClosed.map((order) => ({ ...order, technician: order.technician?.name ?? null })), preview, procurement_readiness, lifecycle_timeline, next_action, outcomes, simulation_reference };
   }
 
   @Get('cases/:id/learning')

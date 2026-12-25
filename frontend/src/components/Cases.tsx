@@ -9,6 +9,7 @@ import { COMPONENT_LINE, Route, caseJourney } from './Route';
 import { CASE, CaseBadge, Empty, RiskBadge, StateBadge, WO_LABEL, fmtTime, pct } from './ui';
 import Pagination from './Pagination';
 import SearchField from './SearchField';
+import SimulationReference from './SimulationReference';
 import TechnicianPicker from './TechnicianPicker';
 import WorkOrderAssignment from './WorkOrderAssignment';
 import EmailPreview from './EmailPreview';
@@ -312,6 +313,7 @@ export function CaseDetail({ id, role, labels, flash, onChanged, overview, updat
             </details>
           </section>
         )}
+        {context.data?.simulation_reference && <SimulationReference reference={context.data.simulation_reference} />}
         {context.data?.procurement_readiness && (
           <section className="callout" aria-label="Kesiapan pengadaan">
             <div className="row wrap" style={{ justifyContent: 'space-between' }}>

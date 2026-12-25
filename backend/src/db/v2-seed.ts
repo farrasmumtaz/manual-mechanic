@@ -1,3 +1,4 @@
+import type { Prisma } from '../generated/prisma/client';
 import type { DbService } from './db.service';
 
 export const DEMO_PART_METADATA: Record<string, { part_number: string; unit: string; spec_summary: string }> = {
@@ -15,6 +16,20 @@ export const COMPONENT_META: Record<string, { name: string; role: string; spec: 
   valve: { name: 'Katup Proporsional 4/3', role: 'control_valve', spec: 'Proportional directional control valve 24VDC' },
   cooler: { name: 'Pendingin Oli Hidrolik', role: 'oil_cooler', spec: 'Air/water oil cooler core, target < 55°C' },
   accumulator: { name: 'Akumulator Hidrolik', role: 'pressure_accumulator', spec: 'Bladder hydraulic accumulator, N2 pre-charge 110 bar' },
+};
+
+/**
+ * Produk acuan untuk aset simulasi. Menambah komponen lain cukup menambah baris di sini dan `coverage` di metadata manualnya.
+ * Bukan identitas terpasang: produsen, model, seri, dan nomor part aset tetap kosong.
+ */
+export const DEMO_SIMULATION_REFERENCES: Record<string, Prisma.InputJsonObject> = {
+  'Pump-01:pump': {
+    kind: 'public_product', document: 'RE 92703-01-B', revision: '04.2018',
+    url: 'https://ahlsell.fi/external-assets/Documents/92/68/AssetDocument76559268.pdf',
+    location: 'Bagian 1.1, halaman 5/60', reviewer: 'Simulator ManualMechanic',
+    review: 'Acuan untuk aset simulasi. Bukan bukti bahwa produk ini terpasang.',
+    product: { manufacturer: 'Bosch Rexroth', model: 'A10VSO', series: '52' },
+  },
 };
 
 const COMP_PART_MAP: Record<string, string> = {
@@ -56,6 +71,10 @@ export async function seedV2Catalog(db: DbService): Promise<void> {
       });
 
       if (component.identity_status !== 'simulated') continue;
+      const reference = DEMO_SIMULATION_REFERENCES[compId];
+      if (reference && !component.public_evidence) {
+        await db.client.assetComponent.update({ where: { id: compId }, data: { public_evidence: reference } });
+      }
       const partIds = key === 'pump' ? [COMP_PART_MAP[key], 'SP-006'] : [COMP_PART_MAP[key]];
       for (const partId of partIds) {
         if (!existingInv.has(partId)) continue;

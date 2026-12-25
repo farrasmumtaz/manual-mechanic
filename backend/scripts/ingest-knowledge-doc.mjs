@@ -33,6 +33,8 @@ export function validateManifest(m, { localResearch = false } = {}) {
   need(RIGHTS.has(m.rights_status) || (localResearch && m.rights_status === 'local_research_unverified'), `rights_status harus salah satu: ${[...RIGHTS].join(', ')}`);
 
   need(m.product_names === undefined || (Array.isArray(m.product_names) && m.product_names.length > 0 && m.product_names.every((n) => typeof n === 'string' && /^[A-Za-z0-9]+$/.test(n))), 'product_names harus array nama produk [A-Za-z0-9]');
+  need(m.coverage === undefined || (Array.isArray(m.coverage) && m.coverage.length > 0 && m.coverage.every((c) => nonEmpty(c?.model) && nonEmpty(c?.source)
+    && Array.isArray(c.series) && c.series.length > 0 && c.series.every(nonEmpty))), 'coverage harus array berisi model, series, dan source');
   need(Array.isArray(m.applicability), 'applicability harus array (boleh kosong)');
   if (Array.isArray(m.applicability)) {
     m.applicability.forEach((a, i) => {
@@ -79,6 +81,7 @@ export function buildOutputs(m) {
     rights_status: m.rights_status,
     applicability: m.applicability,
     ...(m.product_names ? { product_names: m.product_names } : {}),
+    ...(m.coverage ? { coverage: m.coverage } : {}),
     locations,
   };
   return { markdown: md.join('\n'), sidecar };
