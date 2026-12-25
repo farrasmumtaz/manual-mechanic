@@ -10,7 +10,7 @@ const FILES = ['agent/agent.service.ts', 'agent/case.store.ts', 'agent/llm.servi
 /** Lookup tables whose values end up inside a sentence. */
 const TABLES = new Set(['FAULT_LABEL', 'FAULT_PART', 'QUESTION']);
 /** Sentences shared by several server files. */
-const TEXTS = new Set(['HEAT_QUESTION', 'HEAT_SAFETY', 'DANGER', 'ESCALATION_FAILED']);
+const TEXTS = new Set(['HEAT_QUESTION', 'HEAT_SAFETY', 'DANGER', 'DANGER_UNIT', 'ESCALATION_FAILED']);
 /** Functions whose return value is shown as a sentence. */
 const WRITERS = new Set(['short', 'staleReading', 'summaryAfter', 'adviceFrom', 'savedAction', 'fleetStatus', 'clarifyingQuestion', 'escalationReason', 'sensorNotice']);
 /** Object fields shown as a sentence, by the file that writes them. */

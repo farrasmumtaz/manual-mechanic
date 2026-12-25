@@ -3,6 +3,8 @@ import { Test, type TestingModule } from '@nestjs/testing';
 import { AgentService, applyEvidence } from '../src/agent/agent.service';
 import { CaseStore } from '../src/agent/case.store';
 import { LlmService } from '../src/agent/llm.service';
+import { ESCALATION_FAILED } from '../src/agent/decision.policy';
+import { DANGER, urgentSign } from '../src/agent/observation';
 import { spokenToManualQuery } from '../src/agent/spoken-query';
 import { CONFIG } from '../src/config';
 import { FAULT_PART } from '../src/domain';
@@ -382,3 +384,126 @@ it('hasil ML normal di mode Gemini tercatat sebagai normal', async () => fixture
   jest.spyOn(global, 'fetch').mockResolvedValueOnce(response(['check_sensor_validity', 'detect_anomaly', 'classify_fault'].map((name) => call(name, { pump_id: PUMP })))).mockResolvedValue(response([{ text: 'Tidak ada gangguan.' }]));
   expect((await agent.chat(`cek ${PUMP}`, null, true)).case.state.investigation_outcome.status).toBe('normal');
 }));
+
+describe('pembacaan laporan bahaya', () => {
+  it.each(['keluar asap', 'asapnya tebal', 'kipas tidak jalan ada asap', 'mesin tidak normal, asap', 'tidak ada api tapi ada asap', 'tidak ada api, asap tebal', 'oli tidak ada, asap', 'motornya kebakar', 'kabel konslet', 'keluar asap tidak ada api', 'tidak ada asap ada percikan api', 'asap tidak hilang'])(
+    '"%s" dibaca sebagai bahaya', (text) => expect(urgentSign(text)).toBe(true));
+  it.each(['tidak ada asap', 'asapnya tidak ada', 'tidak ada api dan asap', 'tidak ada asap, api, atau percikan api', 'asap dan api tidak ada', 'tidak terlihat ada asap', 'asap tidak terlihat', 'belum ada bau hangus', 'bukan asap, cuma uap', 'selang tahan api', 'oli cepat panas'])(
+    '"%s" bukan laporan bahaya', (text) => expect(urgentSign(text)).toBe(false));
+});
+
+describe.each(modes)('laporan bahaya tanpa data mesin %s', (_name, useLlm) => {
+  const escalations = () => db.client.workOrder.findMany({ where: { pump_id: PUMP, title: { startsWith: 'Eskalasi' } } });
+  const told = () => db.client.notification.findMany({ where: { recipient: 'supervisor', message: { contains: DANGER } } });
+  /** Tidak ada sensor, ML, atau Gemini yang bisa ditanya. */
+  const offline = () => {
+    jest.spyOn(tools, 'get_sensor_data').mockResolvedValue({ error: 'belum ada data sensor' } as never);
+    jest.mocked(tools.check_sensor_validity).mockRejectedValue(new Error('sensor mati'));
+    jest.mocked(tools.analyze).mockRejectedValue(new Error('ML mati'));
+  };
+  const escalated = async (c: any) => {
+    expect(c).toMatchObject({ status: 'dieskalasi', risk: 'tinggi', fault: null, confidence: null, summary: DANGER });
+    expect(c.probs).toBeNull();
+    expect(c.plan).toBeNull();
+    expect(await escalations()).toEqual([expect.objectContaining({ status: 'terbuka', technician_id: null, part: '' })]);
+    expect(await told()).toHaveLength(1);
+  };
+
+  it('mode pengamatan mendahulukan bahaya dan tidak mengarang pembacaan', async () => fixture(async () => {
+    offline();
+    const start = await before(), readings = await db.client.sensorReading.count();
+    const c = await agent.diagnose(PUMP, '', 'manual', useLlm, { investigationMode: 'observation_based', observation: { symptoms: 'pompa berisik dan keluar asap', severity: 'rendah' } });
+    await escalated(c);
+    expect(c.question).toBeNull();
+    expect(c.evidence_summary.ml_confidence ?? null).toBeNull();
+    expect(await effects()).toEqual(start);
+    expect(await db.client.sensorReading.count()).toBe(readings);
+    expect(tools.analyze).not.toHaveBeenCalled();
+    expect(global.fetch).not.toHaveBeenCalled();
+  }));
+
+  it.each([['keluhan', 'muncul percikan api', undefined], ['kondisi operasi', '', 'keluar asap saat beban penuh']])('bahaya di %s tidak tertutup gejala lain', async (_n, complaint, operating_condition) => fixture(async () => {
+    offline();
+    await escalated(await agent.diagnose(PUMP, complaint, 'manual', useLlm, { investigationMode: 'observation_based', observation: { symptoms: 'pompa berisik', operating_condition } }));
+  }));
+
+  it('chat tanpa sensor, ML, dan Gemini tetap mengeskalasi', async () => fixture(async () => {
+    offline();
+    const { reply, case: c } = await agent.chat(`${PUMP} keluar asap`, null, useLlm);
+    expect(reply).toContain(DANGER);
+    await escalated(c);
+  }));
+
+  it('mode pengamatan tanpa bahaya tetap bertanya dan tidak mengeskalasi', async () => fixture(async () => {
+    const c = await agent.diagnose(PUMP, '', 'manual', useLlm, { investigationMode: 'observation_based', observation: { symptoms: 'pompa berisik tapi tidak ada asap' } });
+    expect(c.status).toBe('menunggu_klarifikasi');
+    expect(await escalations()).toEqual([]);
+  }));
+
+  it('bahaya yang baru disebut saat klarifikasi atau laporan ulang mengeskalasi kasus yang sama, sekali saja', async () => fixture(async () => {
+    offline();
+    const first = await agent.diagnose(PUMP, '', 'manual', useLlm, { investigationMode: 'observation_based', observation: { symptoms: 'pompa berisik' } });
+    expect(first.status).toBe('menunggu_klarifikasi');
+    const { reply, case: c } = await agent.chat('sekarang keluar asap', first.id, useLlm);
+    expect(reply).toContain(DANGER);
+    expect(c.id).toBe(first.id);
+    await escalated(c);
+    await agent.chat('sekarang keluar asap', first.id, useLlm);
+    await escalated((await agent.chat('sekarang keluar asap', first.id, useLlm)).case);
+  }));
+
+  it('jawaban klarifikasi lewat API juga dieskalasi', async () => fixture(async () => {
+    offline();
+    const first = await agent.diagnose(PUMP, '', 'manual', useLlm, { investigationMode: 'observation_based', observation: { symptoms: 'pompa berisik' } });
+    if (useLlm) await db.client.maintenanceCase.update({ where: { id: first.id }, data: { mode: 'llm' } });
+    await escalated(await agent.continueCase(first.id, 'kabelnya terbakar'));
+  }));
+
+  it('kasus yang menunggu persetujuan tidak menelan laporan bahaya dan tidak bisa lagi disetujui', async () => fixture(async () => {
+    const start = await before();
+    const first = await report('mohon ditangani', useLlm);
+    expect(first.status).toBe('menunggu_persetujuan');
+    const c = await agent.diagnose(PUMP, 'keluar asap', 'manual', useLlm);
+    expect(c).toMatchObject({ id: first.id, status: 'dieskalasi', summary: DANGER });
+    expect(await told()).toHaveLength(1);
+    expect(await agent.approve(first.id)).toHaveProperty('error');
+    expect(await effects()).toEqual(start);
+  }));
+
+  it('pekerjaan yang sudah disetujui tetap sah, tetapi bahaya baru tetap disampaikan', async () => fixture(async () => {
+    const first = await report('mohon ditangani', useLlm);
+    expect((await agent.approve(first.id)).status).toBe('disetujui_dijalankan');
+    const { reply } = await agent.chat(`${PUMP} keluar asap`, null, useLlm);
+    expect(reply).toContain(DANGER);
+    expect(await cases.get(first.id)).toMatchObject({ status: 'disetujui_dijalankan', risk: 'sedang', summary: expect.not.stringContaining(DANGER) });
+    expect(await told()).toHaveLength(1);
+  }));
+
+  it('eskalasi yang gagal disimpan tidak menghilangkan peringatan', async () => fixture(async () => {
+    offline();
+    jest.spyOn(tools, 'escalate_to_senior').mockResolvedValue({ error: 'gagal' } as never);
+    const { reply, case: c } = await agent.chat(`${PUMP} keluar asap`, null, useLlm);
+    expect(reply).toBe(`${DANGER} ${ESCALATION_FAILED}`);
+    expect(c.status).toBe('gagal');
+    jest.spyOn(cases, 'reserve').mockRejectedValue(new Error('database mati'));
+    expect(await agent.chat(`${PUMP} keluar asap`, null, useLlm)).toEqual({ reply: `${DANGER} ${ESCALATION_FAILED}`, case: null });
+  }));
+
+  it('tanpa nomor unit: peringatan dulu, lalu eskalasi setelah unit disebut', async () => fixture(async () => {
+    offline();
+    const text = 'Mesin panas dan keluar asap';
+    const first = await agent.chat(text, null, useLlm);
+    expect(first.reply.startsWith(DANGER)).toBe(true);
+    expect(first.reply).toMatch(/nomor unit/);
+    expect(first.case).toBeNull();
+    await escalated((await agent.chat(PUMP, null, useLlm, [{ from: 'user', text }, { from: 'agent', text: first.reply }])).case);
+  }));
+
+  it('pertanyaan umum tetap dijawab dengan peringatan di depan, tanpa eskalasi', async () => fixture(async () => {
+    if (useLlm) jest.spyOn(global, 'fetch').mockImplementation(async () => response([{ text: 'Isolasi kabel rusak.' }]));
+    const { reply } = await agent.chat('Apa penyebab percikan api di panel?', null, useLlm);
+    expect(reply.startsWith(DANGER)).toBe(true);
+    expect(reply.length).toBeGreaterThan(DANGER.length + 10);
+    expect(await told()).toEqual([]);
+  }));
+});

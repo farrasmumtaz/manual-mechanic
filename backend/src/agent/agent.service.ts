@@ -20,7 +20,7 @@ import {
 } from './evidence.analyzer';
 import { areaOutsideModel, clarifyingQuestion, escalationReason, ESCALATION_FAILED, inspectionOrder, multipleFaults, nextStep, rank, sensorNotice, sensorOrder, symptomUnexplained } from './decision.policy';
 import { LlmService } from './llm.service';
-import { applyEvidence, type Area, DANGER, HEAT_QUESTION, HEAT_SAFETY, heatTurn, readObservations, urgentSign, weighHypotheses } from './observation';
+import { applyEvidence, type Area, DANGER, DANGER_UNIT, HEAT_QUESTION, HEAT_SAFETY, heatTurn, readObservations, urgentSign, weighHypotheses } from './observation';
 import { demoSessionId } from '../demo-scope';
 import { MultiAgentOrchestrator } from './multi-agent/multi-agent.orchestrator';
 import type { MultiAgentInput, MultiAgentRunResult } from './multi-agent/types';
@@ -205,14 +205,36 @@ export class AgentService {
     }
   }
 
-  /** Tanda bahaya tidak boleh hilang hanya karena sensor, data, atau ML sedang tidak bisa dinilai. */
-  private async escalateDanger(caseId: string, trace: Trace, state: any) {
-    if (!urgentSign(state.complaint ?? '')) return null;
-    trace.add('decision', 'Eskalasi ke teknisi senior', DANGER);
-    const saved = await trace.tool('escalate_to_senior', { pump_id: state.pump_id, summary: `${DANGER} Keluhan: ${state.complaint}.` });
-    const ok = !!saved?.work_order?.id;
-    await this.cases.save(caseId, trace, ok ? 'dieskalasi' : 'gagal', state, { risk: 'tinggi', summary: ok ? DANGER : `${DANGER} ${ESCALATION_FAILED}` });
-    return this.cases.get(caseId);
+  /**
+   * Laporan bahaya ditangani sebelum sensor, ML, atau Gemini ditanya, supaya tidak hilang saat semuanya mati.
+   * Hanya membuka inspeksi dan memberi tahu supervisor; tidak ada diagnosis atau perbaikan.
+   */
+  private async reportDanger(pumpId: string, text: string): Promise<any> {
+    const failed = `${DANGER} ${ESCALATION_FAILED}`;
+    try {
+      const { id, existing } = await this.cases.reserve(pumpId, text);
+      const c = await this.cases.get(id);
+      const told: string[] = c.state.danger_reports ?? [];
+      if (told.includes(text)) return { ...c, summary: DANGER };
+      const state = existing ? { ...c.state, complaint: [c.state.complaint, text].filter(Boolean).join(' | '), question: null } : {
+        ...c.state, investigation_mode: 'observation_based' as InvestigationMode, sensor_availability: 'unknown' as SensorAvailability, ml_execution_status: 'not_run' as MlExecutionStatus,
+        evidence_summary: analyzeEvidence({ pumpId, investigationMode: 'observation_based', sensorAvailability: 'unknown', mlExecutionStatus: 'not_run', sensorValid: false, ml: null, technicianText: text, risk: 'tinggi' }),
+      };
+      const trace = this.cases.trace(id, c.trace);
+      trace.add('reasoning', 'Bukti dari keluhan teknisi', text);
+      trace.add('decision', 'Eskalasi ke teknisi senior', DANGER);
+      const saved = await trace.tool('escalate_to_senior', { pump_id: pumpId, summary: `${DANGER} Keluhan: ${text}.` });
+      const ok = !!saved?.work_order?.id;
+      if (ok) state.danger_reports = [...told, text];
+      const summary = ok ? DANGER : failed;
+      // Pekerjaan yang sudah disetujui atau sedang diproses tetap pada statusnya; peringatannya tercatat di jejak dan notifikasi.
+      const keep = existing && ['diproses', 'disetujui_dijalankan', 'selesai_otomatis'].includes(c.status);
+      await this.cases.save(id, trace, keep ? c.status : ok ? 'dieskalasi' : 'gagal', state, { fault: c.fault, conf: c.confidence, risk: keep ? c.risk : 'tinggi', summary: keep ? c.summary : summary });
+      return { ...(await this.cases.get(id)), summary };
+    } catch (error: unknown) {
+      this.log.error(`Eskalasi bahaya gagal: ${error instanceof Error ? error.message : String(error)}`);
+      return { error: failed };
+    }
   }
 
   /** Rekomendasi yang tertunda. confidence adalah peluang asli model, bukan bobot setelah keluhan. */
@@ -421,6 +443,8 @@ export class AgentService {
     },
   ): Promise<any> {
     if (!(await this.tools.getPump(pumpId))) return { error: `unit tidak ditemukan: ${pumpId}` };
+    const said = [...new Set([complaint, opts?.observation?.symptoms, opts?.observation?.operating_condition].filter(Boolean))].join(' | ');
+    if (urgentSign(said)) return this.reportDanger(pumpId, said);
     const validatedComponent = opts?.observation?.component_id && this.db.client?.assetComponent?.findFirst
       ? await this.db.client.assetComponent.findFirst({ where: { id: opts.observation.component_id, pump_id: pumpId } })
       : null;
@@ -469,8 +493,6 @@ export class AgentService {
       ml_execution_status: 'not_run' as MlExecutionStatus,
     };
     if (data.error) {
-      const danger = await this.escalateDanger(caseId, trace, state);
-      if (danger) return danger;
       if (requestedMode === 'auto' && effectiveComplaint.length >= 3) {
         return this.diagnoseObservationBased(
           caseId,
@@ -498,8 +520,6 @@ export class AgentService {
     }
     if (data.stale) {
       trace.add('decision', 'Diagnosis ditunda', `${data.warning}. Agent tidak menyimpulkan kondisi terkini dari data lama.`);
-      const danger = await this.escalateDanger(caseId, trace, state);
-      if (danger) return danger;
       await this.cases.save(caseId, trace, 'gagal', state, { summary: `Diagnosis ${pumpId} ditunda: ${data.warning}. Periksa pengiriman data sensor, lalu ulangi.` });
       return this.cases.get(caseId);
     }
@@ -521,8 +541,6 @@ export class AgentService {
       });
       trace.add('decision', 'Sensor mencurigakan, diagnosis ditunda',
         `Sensor ${bad} mengirim nilai nol, hilang, macet, atau di luar batas fisik. Agent tidak menyimpulkan kerusakan mesin dari sensor yang diragukan.`);
-      const danger = await this.escalateDanger(caseId, trace, state);
-      if (danger) return danger;
       const wo = await trace.tool('create_work_order', sensorOrder(pumpId, bad), true);
       if (wo.id) await trace.tool('send_notification', { recipient: 'supervisor', message: sensorNotice(wo.id, pumpId, bad) });
       await this.cases.save(caseId, trace, wo.id ? 'sensor_bermasalah' : 'gagal', state, { risk: 'rendah', summary: wo.id ? `Sensor ${bad} pada ${pumpId} diduga bermasalah. Tiket pemeriksaan sensor dibuat.` : `Sensor ${bad} pada ${pumpId} diduga bermasalah. Tiket pemeriksaan sensor gagal dibuat; hubungi supervisor langsung.` });
@@ -545,8 +563,6 @@ export class AgentService {
         technicianText: effectiveComplaint,
       });
       trace.add('decision', 'Analisis ML tidak tersedia', an.error);
-      const danger = await this.escalateDanger(caseId, trace, state);
-      if (danger) return danger;
       await this.cases.save(caseId, trace, 'gagal', state, { summary: `Analisis ML gagal (sensor tetap valid): ${an.error}` });
       return this.cases.get(caseId);
     }
@@ -631,6 +647,7 @@ export class AgentService {
 
   async continueCase(caseId: string, text: string) {
     const initial = await this.cases.get(caseId);
+    if (initial?.pump_id && urgentSign(text)) return this.reportDanger(initial.pump_id, text);
     if (initial?.pump_id) await this.prewarmAnalysis(initial.pump_id);
     return this.db.transaction(async () => {
       await this.db.q('SELECT id FROM cases WHERE id=$1 FOR UPDATE', [caseId]);
@@ -907,9 +924,26 @@ export class AgentService {
   }
 
   async chat(message: string, caseId?: string | null, useLlm = false, history: { from: string; text: string }[] = [], image?: ChatImageDto, language: ChatLanguage = 'id'): Promise<any> {
-    const attachment = validateChatImage(image);
     // Kasus sesi demo dan kasus operasional tidak boleh saling dibuka, apa pun ID yang dikirim klien.
     if (caseId && ((await this.cases.get(caseId))?.demo_session_id ?? null) !== demoSessionId()) caseId = null;
+    const last = history.at(-1), asked = !!last && last.from !== 'user' && last.text.includes(DANGER_UNIT) && UNIT_MENTION.test(message);
+    // Balasan yang hanya menyebut unit melanjutkan laporan bahaya sebelumnya.
+    const said = asked ? [history.filter((h) => h.from === 'user').at(-1)?.text, message].filter(Boolean).join(' | ') : message;
+    if (!urgentSign(said)) return this.answerChat(message, caseId, useLlm, history, image, language);
+    const units = [...new Set([...message.matchAll(new RegExp(UNIT_MENTION, 'gi'))].map((m) => `Pump-${m[1].padStart(2, '0')}`))];
+    const question = !units.length && (asksForInformation(message) || /^(?:apa|apakah|bagaimana|gimana|cara|kalau|jika|bila)\b/i.test(message.trim()));
+    if (question) {
+      const answer = await this.answerChat(message, caseId, useLlm, history, image, language);
+      return answer.reply.includes(DANGER) ? answer : { ...answer, reply: `${DANGER}\n\n${answer.reply}` };
+    }
+    const pumpId = units.length ? units[0] : caseId ? (await this.cases.get(caseId))?.pump_id : null;
+    if (!pumpId || units.length > 1 || !(await this.tools.getPump(pumpId))) return { reply: `${DANGER}\n\n${DANGER_UNIT}`, case: null };
+    const c = await this.reportDanger(pumpId, said);
+    return { reply: c.error ?? c.summary, case: c.error ? null : c };
+  }
+
+  private async answerChat(message: string, caseId: string | null | undefined, useLlm: boolean, history: { from: string; text: string }[], image: ChatImageDto | undefined, language: ChatLanguage): Promise<any> {
+    const attachment = validateChatImage(image);
     if (attachment && (!useLlm || !this.llm.enabled)) throw new BadRequestException('Aktifkan Mode LLM yang sudah dikonfigurasi untuk membaca gambar.');
     if (caseId && !attachment) {
       const current = await this.cases.get(caseId);

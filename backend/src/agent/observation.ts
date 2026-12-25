@@ -124,15 +124,30 @@ export const reportsHeat = (text: string) => HEAT.test(plain(text)) && !OTHER_HE
 /** "Mesin panas" belum menyebut bagiannya, jadi tidak boleh diartikan sebagai oli panas. */
 export const unclearHeat = (text: string) => reportsHeat(text) && !namedArea(text)
   && clausesOf(text).flat().some((clause) => signalsIn(clause).some((s) => s.polarity === 'abnormal' && HEAT.test(clause.slice(s.at, s.end))));
-/** Tanda bahaya yang tidak menunggu klarifikasi. */
-export const urgentSign = (text: string) => clausesOf(text).flat().some((clause) => {
-  const at = clause.search(/\b(?:asap|berasap|ngebul|api|terbakar|kebakaran|percikan|gosong|hangus|meledak|menyembur|semburan|korsleting)\b/);
-  return at >= 0 && !(clause.slice(0, at).match(/[a-z0-9]+/g) ?? []).slice(-3).some((w) => NEGATORS.includes(w)) && !/^\s*(?:\S+\s+){1,2}(?:tidak|gak|nggak) ada\b/.test(clause.slice(at));
+const HAZARD = 'asap|asep|berasap|ngebul|mengepul|api|terbakar|kebakar|kebakaran|percikan|gosong|hangus|meledak|ledakan|menyembur|nyembur|semburan|korsleting|korslet|konslet';
+/** Kata yang boleh berada di antara penyangkal dan bahayanya: "tidak terlihat ada asap". Kata lain berarti yang disangkal hal lain. */
+const SEEN = 'ada|terlihat|kelihatan|tampak|nampak|melihat|keluar|mengeluarkan|muncul|tercium|mencium|menemukan|ditemukan|bau|tanda|indikasi|lagi|sampai|pernah';
+const NOT = NEGATORS.join('|');
+const DENIED_BEFORE = new RegExp(`\\b(?:${NOT})(?:\\s+(?:${SEEN}))*(?:\\s+(?:${HAZARD}))*\\s*$`);
+const DENIED_AFTER = new RegExp(`^(?:\\s+(?:${HAZARD}))*\\s+(?:${NOT})\\s+(?:ada|terlihat|kelihatan|tampak|nampak|muncul|keluar|tercium)\\b(?!\\s+(?:${HAZARD})\\b)`);
+const ONLY_HAZARD = new RegExp(`^\\s*(?:(?:${HAZARD}|bau)\\s*)+$`);
+/** Tanda bahaya yang tidak menunggu klarifikasi. Kalimat yang meragukan dibaca sebagai bahaya. */
+export const urgentSign = (text: string) => clausesOf(plain(text).replace(/\b(?:tahan|anti|pemadam) (?:api|kebakaran)\b/g, ' ')).some((group) => {
+  const read = group.filter((clause) => clause.trim()).map((clause) => {
+    const hits = [...clause.matchAll(new RegExp(`\\b(?:${HAZARD})\\b`, 'g'))];
+    const denied = hits.length > 0 && hits.every((hit) => DENIED_BEFORE.test(clause.slice(0, hit.index)) || DENIED_AFTER.test(clause.slice(hit.index + hit[0].length)));
+    return { hit: hits.length > 0, denied, bare: ONLY_HAZARD.test(clause) };
+  });
+  // Sangkalan berlaku untuk seluruh daftar: "tidak ada api, asap, atau percikan", "asap dan api tidak ada".
+  for (let i = 1; i < read.length; i++) if (read[i].bare && read[i - 1].denied) read[i].denied = true;
+  for (let i = read.length - 2; i >= 0; i--) if (read[i].bare && read[i + 1].denied) read[i].denied = true;
+  return read.some(({ hit, denied }) => hit && !denied);
 });
 
 export const HEAT_QUESTION = 'Bagian mana yang terasa panas: motor listrik, oli atau tangki, pompa, katup, atau panel listrik? Sebutkan juga suhu yang terbaca dan alarm yang muncul, bila ada.';
 export const HEAT_SAFETY = 'Hentikan mesin dan panggil teknisi bila ada asap, bau terbakar, percikan api, semburan oli, atau panas yang terus naik. Jangan sentuh bagian yang panas.';
 export const DANGER = 'Tanda bahaya dilaporkan: hentikan mesin sekarang lewat tombol darurat, jauhkan orang, putuskan listrik bila aman, dan panggil teknisi.';
+export const DANGER_UNIT = 'Sebutkan satu nomor unit yang terdaftar supaya eskalasi bisa dicatat dan supervisor diberi tahu.';
 
 export type HeatTurn = { step: 'ask' } | { step: 'unresolved' } | { step: 'area'; area: Area };
 /** Langkah berikutnya untuk keluhan panas tanpa unit: tanya sekali, pakai jawabannya, atau serahkan ke teknisi. */
