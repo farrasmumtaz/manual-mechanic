@@ -22,3 +22,6 @@ Fisik, bukan artefak atau jalan pintas statistik di rig ini: PS2 baru naik saat 
 
 ### Iterasi 3: US-003 Fitur transien: LULUS
 Kejadian 9,3/18,9/28,9/38,9/48,9 detik ditemukan sama di 9 fold, dari siklus latih saja dan tanpa label; tes mengubah siklus uji tidak mengubah hasilnya. Koreksi: SVG US-002 yang tersimpan masih versi terpotong, dibuat ulang; angka CSV dan JSON-nya tidak berubah.
+
+### Iterasi 4: US-004 Eksperimen Random Forest terkontrol: LULUS
+180 pelatihan selesai: 5 konfigurasi x 9 fold x 4 seed. Parameter hutan sama selain random_state, fold sama.

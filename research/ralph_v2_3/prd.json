@@ -61,8 +61,8 @@
         "Tests pass"
       ],
       "priority": 4,
-      "passes": false,
-      "notes": ""
+      "passes": true,
+      "notes": "180 pelatihan selesai: 5 konfigurasi x 9 fold x 4 seed. Parameter hutan sama selain random_state, fold sama."
     },
     {
       "id": "US-005",
