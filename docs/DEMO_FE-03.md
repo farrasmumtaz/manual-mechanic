@@ -2,6 +2,8 @@
 
 Diperbarui 25 Desember 2026. Semua adegan dicoba pukul 18.07–18.12 WIB di https://manualmechanic.vercel.app lewat Brave, mode demo, bahasa Indonesia. Frontend yang tayang saat itu sama dengan `main` di `d3e3c1e`.
 
+Adegan 2, 3, dan 6 dicoba lagi pukul 21.29–21.31 WIB setelah PR 24, dengan `main` di `fffc1ba`. Ketiganya berjalan sampai selesai. Yang berubah: tulisan "keyakinan" di layar menjadi "Skor model (eksperimental)", dan kondisi mesin diperiksa lagi saat supervisor menyetujui. Pukul 21.33 semua adegan 1–7 dijalankan lagi dengan skrip di Edge, mode demo, dan semuanya selesai. Gambarnya diambil dari situ.
+
 Urutan dan narasinya mengikuti naskah tim, [`DEMO_SCRIPT.md`](DEMO_SCRIPT.md).
 
 Yang berubah dari storyboard 24 Desember:
@@ -24,16 +26,20 @@ Yang berubah dari storyboard 24 Desember:
 | Waktu | Halaman | Narasi | Expected output | Status fitur | Fallback |
 |---|---|---|---|---|---|
 | 0:00–0:20 | Halaman masuk. Klik **Coba demo**, pilih **Stok gudang habis, harus membeli**, lalu **Mulai demo** | "Saat mesin hidrolik pabrik bermasalah, data sensor, manual, stok, dan penawaran supplier tersebar di banyak tempat. ManualMechanic menyatukannya dengan agen AI. Semua data di video ini adalah data latihan." | Tugas saya, kartu Pump-03 "Katup lambat bereaksi", tanda Mendesak, label DEMO | Berfungsi, kasus pertamanya disiapkan | [1](demo-fe03/1-tugas-saya.jpg). Muat ulang, lalu mulai demo lagi |
-| 0:20–0:55 | **Tanya asisten**, ketik `Analisis Pump-03`, **Kirim**, lalu **Buka masalah**. Buka **Lihat data sensor dan manual**, gulir ke **Catatan langkah sistem** | "Teknisi cukup memberi satu perintah. Agen memilih alatnya sendiri: membaca sensor, memastikan datanya valid, mendeteksi anomali, memperkirakan gangguan, lalu mencari panduan di manual. Setiap langkah tercatat di sini. Dugaannya, katup lambat bereaksi. Karena risikonya tinggi, agen berhenti dan menunggu keputusan manusia." | Kasus baru, "Perlu keputusan" dan "Risiko tinggi", belum ada perintah kerja, 7 langkah tercatat | Berfungsi, sensor simulasi. Kata-kata jawabannya bisa berbeda | [2a](demo-fe03/2-jawaban-asisten.jpg), [2b](demo-fe03/2-kasus-katup.jpg), [2c](demo-fe03/2-catatan-langkah.jpg) |
+| 0:20–0:55 | **Tanya asisten**, ketik `Analisis Pump-03`, **Kirim**, lalu **Buka masalah**. Buka **Lihat data sensor dan manual**, gulir ke **Catatan langkah sistem** | "Teknisi cukup memberi satu perintah. Agen memilih alatnya sendiri: membaca sensor, memastikan datanya valid, mendeteksi anomali, memperkirakan gangguan, lalu mencari panduan di manual. Setiap langkah tercatat di sini. Dugaannya, katup lambat bereaksi. Karena risikonya tinggi, agen berhenti dan menunggu keputusan manusia." | Kasus baru, "Perlu keputusan" dan "Risiko tinggi", belum ada perintah kerja, 7 sampai 9 langkah tercatat, jangan sebut jumlahnya | Berfungsi, sensor simulasi. Kata-kata jawabannya bisa berbeda | [2a](demo-fe03/2-jawaban-asisten.jpg), [2b](demo-fe03/2-kasus-katup.jpg), [2c](demo-fe03/2-catatan-langkah.jpg) |
 | 0:55–1:13 | Halaman kasus, **Coba sebagai** Supervisor, klik **Tugaskan teknisi** | "Teknisi tidak bisa menyetujui tindakan ini. Setelah supervisor menyetujuinya, barulah perintah kerja dibuat dan teknisi yang tersedia dijadwalkan." | "Berhasil ditugaskan", status "Sedang dikerjakan" | Berfungsi | [3a](demo-fe03/3-keputusan-supervisor.jpg), [3b](demo-fe03/3-teknisi-ditugaskan.jpg) |
 | 1:13–1:38 | Halaman kasus, peran Teknisi, **Siapkan suku cadang**. Pilih **Perlu ganti suku cadang**, isi `Koil katup panas`, klik **Simpan dan cek stok**, lalu **Ajukan pembelian** | "Dugaan sistem tetap dipastikan teknisi di mesin. Stok gudang nol, jadi sistem membandingkan harga, ongkos kirim, waktu tiba, dan garansi dari tiga supplier contoh. Teknisi hanya bisa mengajukan, bukan menyetujui." | "Stok gudang 0, kurang dari 1 yang dibutuhkan". Rp3.070.000 tiba 6 hari, Rp3.220.000 tiba 3 hari, Rp3.600.000 tiba 1 hari | Berfungsi, supplier dan harga contoh | [4a](demo-fe03/4-pemeriksaan.jpg), [4b](demo-fe03/4-pilih-supplier.jpg) |
 | 1:38–2:00 | Halaman pembelian, peran Supervisor. Klik **Setujui pembelian**, **Kirim pesanan ke supplier**, **Catat barang diterima** | "Supervisor menyetujui, baru pesanan bisa dikirim. Di demo ini tidak ada supplier sungguhan yang dihubungi. Stok bertambah setelah barang dicatat diterima, bukan saat dipesan." | "Sudah disetujui", "Dalam perjalanan", lalu "Barang sudah diterima" | Persetujuan dan pencatatan berfungsi, pengiriman simulasi | [5a](demo-fe03/5-persetujuan.jpg), [5b](demo-fe03/5-disetujui.jpg), [5c](demo-fe03/5-dikirim-simulasi.jpg), [5d](demo-fe03/5-barang-diterima.jpg) |
-| 2:00–2:35 | **Keluar demo**, pilih **Stok gudang masih cukup**, **Mulai demo**. **Tanya asisten**, ketik `Pump-03 terdengar kasar`, **Buka masalah**, tunjukkan **Penilaian bukti**. Peran Supervisor, **Tugaskan teknisi**, lalu buka **Perintah kerja** | "Sekarang keadaan lain, dengan satu keluhan singkat dari teknisi. Agen mencocokkan keluhan itu dengan data sensor dan menduga ada kebocoran di dalam pompa. Keyakinan modelnya di atas delapan puluh persen, tetapi itu bukan bukti kerusakan. Jadi agen menyiapkan rencana dan menunggu. Setelah supervisor menyetujui, perintah kerja dan jadwal teknisi dibuat otomatis." | "Risiko sedang", "Perlu keputusan", ML 86%. Setelah ditugaskan, ada satu perintah kerja dengan nama teknisi dan jadwal | Berfungsi, sensor simulasi | [6a](demo-fe03/6-keluhan-asisten.jpg), [6b](demo-fe03/6-kasus-pompa.jpg), [6c](demo-fe03/6-penilaian-bukti.jpg), [6d](demo-fe03/6-berhasil-ditugaskan.jpg), [6e](demo-fe03/6-perintah-kerja.jpg) |
+| 2:00–2:35 | **Keluar demo**, pilih **Stok gudang masih cukup**, **Mulai demo**. **Tanya asisten**, ketik `Pump-03 terdengar kasar`, **Buka masalah**, tunjukkan **Penilaian bukti**. Peran Supervisor, **Tugaskan teknisi**, lalu buka **Perintah kerja** | "Sekarang keadaan lain, dengan satu keluhan singkat dari teknisi. Agen mencocokkan keluhan itu dengan data sensor dan menduga ada kebocoran di dalam pompa. Skor modelnya di atas delapan puluh persen, tetapi itu bukan bukti kerusakan. Jadi agen menyiapkan rencana dan menunggu. Setelah supervisor menyetujui, perintah kerja dan jadwal teknisi dibuat otomatis." | "Risiko sedang", "Perlu keputusan", "Skor model 86% (eksperimental)". Setelah ditugaskan, ada satu perintah kerja dengan nama teknisi dan jadwal | Berfungsi, sensor simulasi | [6a](demo-fe03/6-keluhan-asisten.jpg), [6b](demo-fe03/6-kasus-pompa.jpg), [6c](demo-fe03/6-penilaian-bukti.jpg), [6d](demo-fe03/6-berhasil-ditugaskan.jpg), [6e](demo-fe03/6-perintah-kerja.jpg) |
 | 2:35–2:50 | **Ruang kendali** | "Model kami belum diuji di mesin pabrik sungguhan, dan itu langkah berikutnya. ManualMechanic: agen AI yang bekerja, manusia yang memutuskan." | Denah 3D enam mesin, Pump-03 "Waspada" | Berfungsi, sensor simulasi | [7](demo-fe03/7-ruang-kendali.jpg) |
 
 Tambahan dari naskah tim ada di adegan 6: buka **Perintah kerja**. Panel "Berhasil ditugaskan" hanya menulis nama teknisi. Nomor dan jadwalnya tampil di halaman Perintah kerja.
 
 Tunggu sampai peran selesai berganti sebelum menekan **Siapkan suku cadang**. Saat dicoba terlalu cepat, yang terbuka malah daftar pembelian kosong.
+
+Tombol **Tugaskan teknisi** ada di kolom kanan dan perlu digulir sedikit di layar laptop.
+
+Kalau setelah menyetujui muncul "Rencana belum bisa disetujui", kondisi mesinnya berubah sejak dianalisis. Klik **Periksa kondisi terbaru**, lalu setujui lagi. Saat merekam, lebih aman mulai demo dari awal. Ini belum pernah muncul saat dicoba, baru dibaca dari kode.
 
 Kalau situs tidak bisa dibuka sama sekali saat presentasi, putar rekaman lengkap. Simpan salinannya di laptop.
 
@@ -43,7 +49,7 @@ Diukur satu kali, dari klik sampai layar berubah.
 
 | Langkah | Detik |
 |---|---|
-| Jawaban asisten | 4,0 dan 3,2. Naskah tim mencatat 4 sampai 11 |
+| Jawaban asisten | 4,0 dan 3,2. Setelah PR 24, dua kali dicoba: adegan 2 sekitar 4 dan 11, adegan 6 di atas 11 dan sekitar 22. Naskah tim mencatat 4 sampai 11 |
 | Simpan dan cek stok | 0,3 |
 | Ajukan pembelian | 0,8 |
 | Setujui pembelian | 0,4 |
@@ -83,7 +89,7 @@ Kalau juri bertanya kenapa di adegan 6 asisten menulis sensor masih normal padah
 
 ## Daftar gambar dan rekaman untuk Rafi
 
-Folder `docs/demo-fe03/` berisi 18 gambar ukuran penuh (1920×1080), diambil 25 Desember di mode demo dan siap dipakai untuk pitch. Gambar di `lama-24des/` menunjukkan alur lama, jangan dipakai.
+Folder `docs/demo-fe03/` berisi 18 gambar ukuran penuh (1920×1080), diambil 25 Desember pukul 21.33 di mode demo, setelah PR 24, dan siap dipakai untuk pitch. Gambar di `lama-24des/` menunjukkan alur lama, jangan dipakai.
 
 | No | Yang diambil | Bentuk | Status |
 |---|---|---|---|
