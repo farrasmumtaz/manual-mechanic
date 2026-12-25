@@ -62,14 +62,10 @@ def degraded_count(Y):
     return sum((Y[c].to_numpy() != spec["levels"][0]).astype(int) for c, spec in COMPONENTS.items())
 
 
-def fit_anomaly(X, Y):
-    """Latih Isolation Forest hanya pada siklus sehat. Ambang = skor terendah siklus sehat yang dinilai detektor
-    yang tidak dilatih dengannya (atau detektor akhir, bila lebih rendah), jadi alarm palsu pada siklus sehat ini nol karena definisi dan bukan bukti keandalan.
-    Ukuran yang jujur adalah false_alarm_rate_unseen_session."""
-    healthy = np.where(healthy_mask(Y))[0]
-    if len(healthy) < MIN_HEALTHY:
-        raise ValueError(f"hanya ada {len(healthy)} siklus sehat; detektor anomali butuh minimal {MIN_HEALTHY}")
-
+def _fit_healthy(X, healthy):
+    """Penskalaan, Isolation Forest, dan ambang hanya dari posisi siklus sehat yang diberikan.
+    Ambang = skor terendah siklus sehat yang dinilai detektor yang tidak dilatih dengannya (atau detektor akhir, bila lebih
+    rendah), jadi alarm palsu pada siklus ini nol karena definisi dan bukan bukti keandalan."""
     def fit(idx):
         return make_pipeline(StandardScaler(), IsolationForest(n_estimators=300, random_state=SEED)).fit(X.iloc[idx])
 
@@ -81,19 +77,44 @@ def fit_anomaly(X, Y):
     # Skor di bawah ambang = anomali. Margin kecil menyerap pembulatan bank siklus di profiles.json.
     threshold = float(min(held_out.min(), iso.score_samples(X.iloc[healthy]).min())) - 0.001
 
-    # Siklus sehat yang berjauhan urutannya berasal dari sesi rekaman berbeda: ukur alarm palsu pada sesi yang tak pernah dilihat.
-    session = np.cumsum(np.r_[0, np.diff(healthy) > 30])
-    unseen = []
-    for k in np.unique(session):
-        if len(np.unique(session)) > 1 and (session != k).sum() >= MIN_HEALTHY:
-            unseen.extend(fit(healthy[session != k]).score_samples(X.iloc[healthy[session == k]]) < threshold)
+    return iso, threshold
 
+
+def evaluate_alarm_groups(X, healthy, faulty=()):
+    """Uji tiap kelompok sehat dengan detektor DAN ambang yang tidak pernah melihatnya.
+    Kelompok hanya perkiraan sesi rekaman dari jeda urutan siklus; dataset tidak menyimpan identitas sesi."""
+    groups = np.cumsum(np.r_[0, np.diff(healthy) > 30])
+    rows = []
+    for k in np.unique(groups):
+        train, test = healthy[groups != k], healthy[groups == k]
+        row = {"group": int(k), "n_train": len(train), "n_test": len(test)}
+        rows.append(row)
+        if len(train) < MIN_HEALTHY:
+            row["skipped"] = f"siklus sehat untuk latihan kurang dari {MIN_HEALTHY}"
+            continue
+        detector, cutoff = _fit_healthy(X, train)
+        alarms = detector.score_samples(X.iloc[test]) < cutoff
+        row.update(threshold=round(cutoff, 4), false_alarms=int(alarms.sum()))
+        if len(faulty):
+            row["detection_rate_faulty"] = round(float((detector.score_samples(X.iloc[faulty]) < cutoff).mean()), 4)
+    n = sum(r["n_test"] for r in rows if "false_alarms" in r)
+    errors = sum(r.get("false_alarms", 0) for r in rows)
+    return {"n_healthy_sessions": len(rows), "group_method": "cycle_gap_gt_30_proxy",
+            "healthy_group_folds": rows, "n_healthy_evaluated": n,
+            "false_alarm_rate_unseen_session": round(errors / n, 4) if n else None}
+
+
+def fit_anomaly(X, Y):
+    """Detektor akhir memakai semua siklus sehat; ukuran jujurnya adalah false_alarm_rate_unseen_session."""
+    healthy = np.flatnonzero(healthy_mask(Y))
+    if len(healthy) < MIN_HEALTHY:
+        raise ValueError(f"hanya ada {len(healthy)} siklus sehat; detektor anomali butuh minimal {MIN_HEALTHY}")
+    iso, threshold = _fit_healthy(X, healthy)
     faulty = iso.score_samples(X[~healthy_mask(Y)])
     return iso, threshold, {
         "trained_on_healthy_cycles": int(len(healthy)), "n_healthy_total": int(healthy_mask(Y).sum()),
         "threshold": round(threshold, 4),
-        "n_healthy_sessions": int(len(np.unique(session))),
-        "false_alarm_rate_unseen_session": round(float(np.mean(unseen)), 4) if unseen else None,
+        **evaluate_alarm_groups(X, healthy, np.flatnonzero(~healthy_mask(Y))),
         "detection_rate_faulty": round(float((faulty < threshold).mean()), 4), "n_faulty": int(len(faulty)),
     }
 

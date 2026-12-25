@@ -43,6 +43,14 @@ it('approves exactly the plan version on screen', async () => {
   await waitFor(() => expect(approve).toHaveBeenCalledWith('C-001', 7));
 });
 
+it.each([['id', 'Katup lambat bereaksi', 'bermasalah bersamaan'], ['en', 'valve', 'Several parts show problems']] as const)('shows every degraded part of a multiple-fault case (%s)', async (language, part, notice) => {
+  await act(() => setLanguage(language as Language));
+  open({ ...base, status: 'dieskalasi', plan: null, approval: null, assessments: [{ ...first, multiple_faults: ['pump', 'valve'] }] });
+  const text = (await screen.findByText(new RegExp(notice))).parentElement!.textContent!;
+  expect(text.toLowerCase()).toContain(part.toLowerCase());
+  if (language !== 'id') expect(text).not.toContain('Katup');
+});
+
 it.each([
   ['stale', 'Data sensor terlalu lama'], ['danger', 'laporan bahaya'], ['sensor_invalid', 'Sensor mesin ini perlu diperiksa'], ['recovered', 'bukan bukti mesin sudah diperbaiki'],
   ['unavailable', 'belum bisa dipastikan'], ['unversioned', 'perlu diperiksa dulu'], ['no_plan', 'Belum ada rencana'],

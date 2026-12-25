@@ -8,6 +8,7 @@ import { now, staleReading } from '../domain';
 import { RagService } from '../rag/rag.service';
 import { SimService } from '../sim/sim.service';
 import { ToolsService } from '../tools/tools.service';
+import { multipleFaults } from '../agent/decision.policy';
 import { classifyStatusState, PumpStatus, StatusStore } from './status.store';
 
 /** Tanpa timer, satu instance memeriksa pemicu agent otomatis paling sering tiap jeda ini. */
@@ -62,7 +63,7 @@ export class MonitorService implements OnApplicationBootstrap, OnModuleDestroy {
     const state = classifyStatusState(an);
     return {
       state, label: an.label, confidence: an.confidence, anomaly_score: an.anomaly_score, threshold: an.threshold,
-      is_anomaly: an.is_anomaly, probs: an.probs, flags: an.flags, components: an.components, out_of_range: an.out_of_range, latest,
+      is_anomaly: an.is_anomaly, probs: an.probs, flags: an.flags, components: an.components, multiple_faults: multipleFaults(an.components), out_of_range: an.out_of_range, latest,
     };
   }
 

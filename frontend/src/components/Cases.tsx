@@ -15,6 +15,7 @@ import TechnicianPicker from './TechnicianPicker';
 import WorkOrderAssignment from './WorkOrderAssignment';
 import EmailPreview from './EmailPreview';
 import { COMPONENT_KEYS, FAULT, guess, guessText, nextStep, problemText, problemTitle, roleName, when } from '../plain';
+import { MultipleFaults } from './MultipleFaults';
 import { jobTitle } from '../tasks';
 import { useDebounced } from '../useDebounced';
 import { RequestState, usePolling, errorMessage } from '../usePolling';
@@ -68,7 +69,7 @@ function conditionText({ status, fault, normal_basis }: CaseAssessment): string 
 }
 /** What was seen at diagnosis and what the last check saw, each with the time its sensor was read. */
 function Conditions({ assessments, highest }: { assessments: CaseAssessment[]; highest?: string | null }) {
-  const row = (title: string, item: CaseAssessment) => <div><dt>{title}</dt><dd>{conditionText(item)}<div className="sub">{item.reading_ts ? `Sensor dibaca ${fmtTime(item.reading_ts)}` : 'Waktu baca sensor tidak tersimpan'}</div>{assessments.length > 1 && <div className="sub">{`Dinilai ${fmtTime(item.assessed_at)}`}</div>}</dd></div>;
+  const row = (title: string, item: CaseAssessment) => <div><dt>{title}</dt><dd>{conditionText(item)}<MultipleFaults parts={item.multiple_faults} /><div className="sub">{item.reading_ts ? `Sensor dibaca ${fmtTime(item.reading_ts)}` : 'Waktu baca sensor tidak tersimpan'}</div>{assessments.length > 1 && <div className="sub">{`Dinilai ${fmtTime(item.assessed_at)}`}</div>}</dd></div>;
   return <dl className="plain-rows conditions" aria-label="Perbandingan kondisi">
     {row('Saat didiagnosis', assessments[0])}
     {assessments.length > 1 && row('Sekarang, menurut pemeriksaan terakhir', assessments[assessments.length - 1])}

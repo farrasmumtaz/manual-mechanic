@@ -10,7 +10,7 @@ export interface Comp {
 export interface PumpStatus {
   state: 'normal' | 'waspada' | 'kritis' | 'sensor' | 'tidak ada data' | 'ml_error';
   label?: string; confidence?: number; probs?: Record<string, number>; flags?: string[];
-  suspect?: string[]; out_of_range?: string[]; components?: Record<string, Comp>; is_anomaly?: boolean; anomaly_score?: number; threshold?: number; error?: string;
+  suspect?: string[]; out_of_range?: string[]; components?: Record<string, Comp>; multiple_faults?: string[]; is_anomaly?: boolean; anomaly_score?: number; threshold?: number; error?: string;
   stale?: boolean; stale_reason?: string;
 }
 export interface Pump {
@@ -67,7 +67,7 @@ export interface PreliminaryHypothesis {
 export interface AssessmentChange { code: 'fault' | 'recovered' | 'risk' | 'multiple_faults' | 'out_of_range' | 'low_confidence' | 'component' | 'action' | 'part'; from: string | null; to: string | null }
 /** One saved check of the machine. The three times differ: sensor read, model run, decision made. */
 export interface CaseAssessment {
-  id: string; version: number; status: 'complete' | 'sensor_invalid' | 'stale' | 'unavailable'; fault: string | null;
+  id: string; version: number; status: 'complete' | 'sensor_invalid' | 'stale' | 'unavailable'; fault: string | null; multiple_faults?: string[];
   reading_ts: number | null; inferred_at: number | null; assessed_at: number; normal_basis?: 'simulation' | 'sensor' | null;
   /** What an explanation must match; absent on older checks. */
   provenance?: { model_fingerprint: string; background_fingerprint: string; explainer_version: string; snapshot_hash: string } | null;

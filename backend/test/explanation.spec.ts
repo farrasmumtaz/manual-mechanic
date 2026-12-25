@@ -30,8 +30,11 @@ beforeAll(async () => {
   await app.init();
   db = app.get(DbService); ml = app.get(MlService); sim = app.get(SimService); tools = app.get(ToolsService); agent = app.get(AgentService); cases = app.get(CaseStore);
 });
+// Batas permintaan dihitung per alamat IP lintas berkas tes, jadi berkas ini tidak boleh menghabiskannya.
+const clearLimits = () => db.client.requestLimit.deleteMany({});
+beforeEach(clearLimits);
 afterEach(() => { jest.restoreAllMocks(); (tools as any).cache.clear(); });
-afterAll(async () => { Object.assign(CONFIG, saved); await app?.close(); });
+afterAll(async () => { await clearLimits(); Object.assign(CONFIG, saved); await app?.close(); });
 
 const local = async (features: Record<string, number>, components: string[]) => (await ml.explain(features, components)).local_shap_attribution;
 const post = (client: Client, path: string, body: object = {}) => client.post(`/api${path}`).set('x-mm-client', 'web').send(body);

@@ -597,9 +597,10 @@ export class AgentService {
     if (notes.length) trace.add('reasoning', 'Bukti dari keluhan teknisi', notes.join('; '));
     state.sensor_probs = an.probs;
     const mlEvidence = { label: an.label, confidence: an.confidence, is_anomaly: an.is_anomaly, out_of_range: an.out_of_range, probs };
-    const normalEvidence = analyzeEvidence({ pumpId, sensorValid: true, ml: mlEvidence, technicianText: complaint, risk: 'rendah' });
+    const multi = multipleFaults(an.components);
+    const normalEvidence = analyzeEvidence({ pumpId, sensorValid: true, ml: mlEvidence, multipleFaults: multi, technicianText: complaint, risk: 'rendah' });
 
-    if (nextStep({ probs, risk: 'rendah', complaint, clarified: false, isAnomaly: an.is_anomaly, evidence: normalEvidence, danger: !!await this.tools.activeDanger(pumpId) }) === 'normal') {
+    if (nextStep({ probs, risk: 'rendah', complaint, clarified: false, isAnomaly: an.is_anomaly, multi, evidence: normalEvidence, danger: !!await this.tools.activeDanger(pumpId) }) === 'normal') {
       state.evidence_summary = normalEvidence;
       state.current_risk = 'rendah';
       addAssessment(state, (await this.tools.maintenancePlan(pumpId, { complaint, caseId, analysis: an })).assessment);
@@ -617,7 +618,6 @@ export class AgentService {
     const flags: string[] = an.flags;
     if (flags.length) trace.add('reasoning', 'Komponen mendekati gagal total', flags.join('; '));
     const risk = assessRisk(label, an.components, flags);
-    const multi = multipleFaults(an.components);
     if (multi.length) {
       state.multi = multi;
       trace.add('reasoning', 'Gangguan majemuk terdeteksi', `Model menilai ${multi.length} komponen menurun bersamaan: ${multi.map((k) => FAULT_LABEL[k]).join(', ')}.`);
@@ -647,6 +647,7 @@ export class AgentService {
       pumpId,
       sensorValid: true,
       ml: mlEvidence,
+      multipleFaults: multi,
       component: component ? {
         id: component.id, name: component.name, identity_status: component.identity_status,
         manufacturer: component.manufacturer, model: component.model, series: component.series,
@@ -1109,7 +1110,7 @@ export class AgentService {
         if (an.error) { this.status.map[p.id] = { state: 'ml_error', error: an.error, latest }; return; }
         this.status.map[p.id] = {
           state: classifyStatusState(an), label: an.label, confidence: an.confidence, anomaly_score: an.anomaly_score,
-          threshold: an.threshold, is_anomaly: an.is_anomaly, probs: an.probs, flags: an.flags, components: an.components, out_of_range: an.out_of_range, latest,
+          threshold: an.threshold, is_anomaly: an.is_anomaly, probs: an.probs, flags: an.flags, components: an.components, multiple_faults: multipleFaults(an.components), out_of_range: an.out_of_range, latest,
         };
       }));
     }
