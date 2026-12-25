@@ -76,8 +76,8 @@
         "Tests pass"
       ],
       "priority": 5,
-      "passes": false,
-      "notes": ""
+      "passes": true,
+      "notes": "Balanced accuracy LOCO cooler 100/20/3: A 0,250/0,321/0,250; E 1,000/1,000/0,960. B gagal total di cooler 3 (0,250). Confusion matrix dan grafik perbandingan sudah dilihat."
     },
     {
       "id": "US-006",

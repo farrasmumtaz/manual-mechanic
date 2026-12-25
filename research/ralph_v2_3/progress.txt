@@ -25,3 +25,6 @@ Kejadian 9,3/18,9/28,9/38,9/48,9 detik ditemukan sama di 9 fold, dari siklus lat
 
 ### Iterasi 4: US-004 Eksperimen Random Forest terkontrol: LULUS
 180 pelatihan selesai: 5 konfigurasi x 9 fold x 4 seed. Parameter hutan sama selain random_state, fold sama.
+
+### Iterasi 5: US-005 Evaluasi generalisasi: LULUS
+Balanced accuracy LOCO cooler 100/20/3: A 0,250/0,321/0,250; E 1,000/1,000/0,960. B gagal total di cooler 3 (0,250). Confusion matrix dan grafik perbandingan sudah dilihat.
