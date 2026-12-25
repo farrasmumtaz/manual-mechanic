@@ -23,7 +23,7 @@ Yang berubah dari storyboard 24 Desember:
 
 | Waktu | Halaman | Narasi | Expected output | Status fitur | Fallback |
 |---|---|---|---|---|---|
-| 0:00–0:20 | Halaman masuk. Klik **Coba demo**, pilih **Stok gudang habis, harus membeli**, lalu **Mulai demo** | "Saat mesin hidrolik pabrik bermasalah, data sensor, manual, stok, dan penawaran supplier tersebar di banyak tempat. ManualMechanic menyatukannya dengan agen AI. Semua data di video ini adalah data latihan." | Tugas saya, kartu Pump-03 "Katup lambat bereaksi", tanda Mendesak, label DEMO | Berfungsi, kasus pertamanya disiapkan | Muat ulang, lalu mulai demo lagi |
+| 0:00–0:20 | Halaman masuk. Klik **Coba demo**, pilih **Stok gudang habis, harus membeli**, lalu **Mulai demo** | "Saat mesin hidrolik pabrik bermasalah, data sensor, manual, stok, dan penawaran supplier tersebar di banyak tempat. ManualMechanic menyatukannya dengan agen AI. Semua data di video ini adalah data latihan." | Tugas saya, kartu Pump-03 "Katup lambat bereaksi", tanda Mendesak, label DEMO | Berfungsi, kasus pertamanya disiapkan | [1](demo-fe03/1-tugas-saya.jpg). Muat ulang, lalu mulai demo lagi |
 | 0:20–0:55 | **Tanya asisten**, ketik `Analisis Pump-03`, **Kirim**, lalu **Buka masalah**. Buka **Lihat data sensor dan manual**, gulir ke **Catatan langkah sistem** | "Teknisi cukup memberi satu perintah. Agen memilih alatnya sendiri: membaca sensor, memastikan datanya valid, mendeteksi anomali, memperkirakan gangguan, lalu mencari panduan di manual. Setiap langkah tercatat di sini. Dugaannya, katup lambat bereaksi. Karena risikonya tinggi, agen berhenti dan menunggu keputusan manusia." | Kasus baru, "Perlu keputusan" dan "Risiko tinggi", belum ada perintah kerja, 7 langkah tercatat | Berfungsi, sensor simulasi. Kata-kata jawabannya bisa berbeda | [2a](demo-fe03/2-jawaban-asisten.jpg), [2b](demo-fe03/2-kasus-katup.jpg), [2c](demo-fe03/2-catatan-langkah.jpg) |
 | 0:55–1:13 | Halaman kasus, **Coba sebagai** Supervisor, klik **Tugaskan teknisi** | "Teknisi tidak bisa menyetujui tindakan ini. Setelah supervisor menyetujuinya, barulah perintah kerja dibuat dan teknisi yang tersedia dijadwalkan." | "Berhasil ditugaskan", status "Sedang dikerjakan" | Berfungsi | [3a](demo-fe03/3-keputusan-supervisor.jpg), [3b](demo-fe03/3-teknisi-ditugaskan.jpg) |
 | 1:13–1:38 | Halaman kasus, peran Teknisi, **Siapkan suku cadang**. Pilih **Perlu ganti suku cadang**, isi `Koil katup panas`, klik **Simpan dan cek stok**, lalu **Ajukan pembelian** | "Dugaan sistem tetap dipastikan teknisi di mesin. Stok gudang nol, jadi sistem membandingkan harga, ongkos kirim, waktu tiba, dan garansi dari tiga supplier contoh. Teknisi hanya bisa mengajukan, bukan menyetujui." | "Stok gudang 0, kurang dari 1 yang dibutuhkan". Rp3.070.000 tiba 6 hari, Rp3.220.000 tiba 3 hari, Rp3.600.000 tiba 1 hari | Berfungsi, supplier dan harga contoh | [4a](demo-fe03/4-pemeriksaan.jpg), [4b](demo-fe03/4-pilih-supplier.jpg) |
@@ -83,17 +83,17 @@ Kalau juri bertanya kenapa di adegan 6 asisten menulis sensor masih normal padah
 
 ## Daftar gambar dan rekaman untuk Rafi
 
-Folder `docs/demo-fe03/` berisi contoh dari tes hari ini. Ukurannya 1568×749 dan kursor ikut terlihat, jadi untuk pitch ambil ulang dengan ukuran penuh (1920×1080). Gambar di `lama-24des/` menunjukkan alur lama, jangan dipakai.
+Folder `docs/demo-fe03/` berisi 18 gambar ukuran penuh (1920×1080), diambil 25 Desember di mode demo dan siap dipakai untuk pitch. Gambar di `lama-24des/` menunjukkan alur lama, jangan dipakai.
 
 | No | Yang diambil | Bentuk | Status |
 |---|---|---|---|
-| 1 | Jawaban asisten sampai Catatan langkah sistem | Rekaman 20 detik dan gambar | Contoh gambar ada (2a–2c) |
-| 2 | Supervisor memutuskan, teknisi ditugaskan | Rekaman 10 detik dan gambar | Contoh gambar ada (3a, 3b) |
-| 3 | Teknisi mencatat pemeriksaan | Gambar | Contoh ada (4a) |
-| 4 | Perbandingan tiga supplier | Gambar | Contoh ada (4b) |
-| 5 | Pembelian disetujui sampai barang diterima | Rekaman 15 detik dan gambar | Contoh gambar ada (5a–5d) |
-| 6 | Keluhan teknisi, risiko sedang, perintah kerja | Gambar | Contoh ada (6a–6e) |
-| 7 | Ruang kendali, Pump-03 waspada | Rekaman 10 detik dan gambar | Contoh gambar ada (7) |
+| 1 | Jawaban asisten sampai Catatan langkah sistem | Rekaman 20 detik dan gambar | Gambar siap (2a–2c), rekaman belum |
+| 2 | Supervisor memutuskan, teknisi ditugaskan | Rekaman 10 detik dan gambar | Gambar siap (3a, 3b), rekaman belum |
+| 3 | Teknisi mencatat pemeriksaan | Gambar | Siap (4a) |
+| 4 | Perbandingan tiga supplier | Gambar | Siap (4b) |
+| 5 | Pembelian disetujui sampai barang diterima | Rekaman 15 detik dan gambar | Gambar siap (5a–5d), rekaman belum |
+| 6 | Keluhan teknisi, risiko sedang, perintah kerja | Gambar | Siap (6a–6e) |
+| 7 | Ruang kendali, Pump-03 waspada | Rekaman 10 detik dan gambar | Gambar siap (7), rekaman belum |
 | 8 | Alur lengkap adegan 1–7 | Rekaman 2 menit 50 detik | Belum |
 
 Yang jangan dipakai di pitch:
@@ -111,4 +111,4 @@ Yang jangan dipakai di pitch:
 ## Belum selesai
 
 - Latihan penuh dengan narasi dan mengukur waktunya.
-- Mengambil gambar dan rekaman ukuran penuh, lalu mengirimnya ke Rafi.
+- Merekam nomor 1, 2, 5, 7, dan 8, lalu mengirim gambar dan rekamannya ke Rafi.
