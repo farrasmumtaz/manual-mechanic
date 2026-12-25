@@ -16,3 +16,6 @@ Mulai: 26 Desember 2026. Maksimal 10 iterasi. Branch: research/ml-reliability-v2
 
 ### Iterasi 1: US-001 Reproduksi baseline: LULUS
 GROUP dan CHRONO identik dengan evaluation.json. LOCO A dan B sama dengan audit 25 Desember; B di cooler 100 hanya sama bila sinyal dibulatkan float32 seperti di audit (0,744), dengan presisi penuh 0,748. Pelajaran: selisih sekitar 0,004 adalah derau pembulatan.
+
+### Iterasi 2: US-002 Analisis sinyal mentah valve: LULUS
+Fisik, bukan artefak atau jalan pintas statistik di rig ini: PS2 baru naik saat valve membuka, dan keterlambatannya 0,07-0,09 / 0,14-0,17 / 0,24-0,28 / 0,37-0,41 detik setelah 9,3 untuk valve 100/90/80/73. Tidak tumpang tindih, sama di tiga cooler, tidak bergantung pada status stabil atau pompa, dan tidak muncul di empat perubahan beban lain. Skema pipa resmi tidak bisa dikonfirmasi: PDF disertasi gagal diunduh.

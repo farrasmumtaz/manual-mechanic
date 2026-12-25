@@ -32,8 +32,8 @@
         "Tests pass"
       ],
       "priority": 2,
-      "passes": false,
-      "notes": ""
+      "passes": true,
+      "notes": "Fisik, bukan artefak atau jalan pintas statistik di rig ini: PS2 baru naik saat valve membuka, dan keterlambatannya 0,07-0,09 / 0,14-0,17 / 0,24-0,28 / 0,37-0,41 detik setelah 9,3 untuk valve 100/90/80/73. Tidak tumpang tindih, sama di tiga cooler, tidak bergantung pada status stabil atau pompa, dan tidak muncul di empat perubahan beban lain. Skema pipa resmi tidak bisa dikonfirmasi: PDF disertasi gagal diunduh."
     },
     {
       "id": "US-003",

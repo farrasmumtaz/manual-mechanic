@@ -1,0 +1,254 @@
+{
+ "events_s": [
+  9.3,
+  18.9,
+  28.9,
+  38.9,
+  48.9
+ ],
+ "response_time_range_by_level_s": {
+  "PS1": {
+   "100": [
+    0.26,
+    0.34
+   ],
+   "90": [
+    0.33,
+    0.41
+   ],
+   "80": [
+    0.44,
+    0.51
+   ],
+   "73": [
+    0.57,
+    0.63
+   ]
+  },
+  "PS2": {
+   "100": [
+    0.07,
+    0.09
+   ],
+   "90": [
+    0.14,
+    0.17
+   ],
+   "80": [
+    0.24,
+    0.28
+   ],
+   "73": [
+    0.37,
+    0.41
+   ]
+  },
+  "PS3": {
+   "100": [
+    0.09,
+    0.18
+   ],
+   "90": [
+    0.18,
+    0.26
+   ],
+   "80": [
+    0.29,
+    0.36
+   ],
+   "73": [
+    0.41,
+    0.48
+   ]
+  },
+  "FS1": {
+   "100": [
+    0.1,
+    0.2
+   ],
+   "90": [
+    0.2,
+    0.3
+   ],
+   "80": [
+    0.3,
+    0.4
+   ],
+   "73": [
+    0.4,
+    0.5
+   ]
+  },
+  "EPS1": {
+   "100": [
+    0.49,
+    0.67
+   ],
+   "90": [
+    0.56,
+    0.73
+   ],
+   "80": [
+    0.67,
+    0.83
+   ],
+   "73": [
+    0.8,
+    0.96
+   ]
+  }
+ },
+ "largest_std_attributable_to_other_factors_s": {
+  "PS1": {
+   "cooler": 0.0061,
+   "pump": 0.0022,
+   "accumulator": 0.0124,
+   "stable": 0.0036
+  },
+  "PS2": {
+   "cooler": 0.0039,
+   "pump": 0.0001,
+   "accumulator": 0.0003,
+   "stable": 0.0
+  },
+  "PS3": {
+   "cooler": 0.0103,
+   "pump": 0.0012,
+   "accumulator": 0.0037,
+   "stable": 0.0021
+  },
+  "FS1": {
+   "cooler": 0.0019,
+   "pump": 0.0005,
+   "accumulator": 0.0056,
+   "stable": 0.0003
+  },
+  "EPS1": {
+   "cooler": 0.0079,
+   "pump": 0.0008,
+   "accumulator": 0.0056,
+   "stable": 0.0019
+  }
+ },
+ "response_time_variance_explained_by_valve": {
+  "PS1": 0.9769,
+  "PS2": 0.9977,
+  "PS3": 0.9811,
+  "FS1": 0.9225,
+  "EPS1": 0.9001
+ },
+ "response_time_variance_explained_at_each_event_PS2": {
+  "9.3": 0.9977,
+  "18.9": 0.0317,
+  "28.9": 0.0196,
+  "38.9": 0.0204,
+  "48.9": 0.0033
+ },
+ "healthy_valve_stable_vs_not_PS2_s": {
+  "stabil": [
+   0.07,
+   0.09
+  ],
+  "belum_tentu_stabil": [
+   0.07,
+   0.09
+  ]
+ },
+ "blocks_PS2": {
+  "100": {
+   "n_blocks": 86,
+   "range_of_block_medians_s": [
+    0.07,
+    0.09
+   ]
+  },
+  "90": {
+   "n_blocks": 36,
+   "range_of_block_medians_s": [
+    0.14,
+    0.16
+   ]
+  },
+  "80": {
+   "n_blocks": 36,
+   "range_of_block_medians_s": [
+    0.25,
+    0.26
+   ]
+  },
+  "73": {
+   "n_blocks": 36,
+   "range_of_block_medians_s": [
+    0.37,
+    0.39
+   ]
+  }
+ },
+ "correlation_between_sensors": {
+  "PS1": {
+   "PS1": 1.0,
+   "PS2": 0.892,
+   "PS3": 0.943,
+   "FS1": 0.808,
+   "EPS1": 0.905
+  },
+  "PS2": {
+   "PS1": 0.892,
+   "PS2": 1.0,
+   "PS3": 0.856,
+   "FS1": 0.837,
+   "EPS1": 0.856
+  },
+  "PS3": {
+   "PS1": 0.943,
+   "PS2": 0.856,
+   "PS3": 1.0,
+   "FS1": 0.838,
+   "EPS1": 0.878
+  },
+  "FS1": {
+   "PS1": 0.808,
+   "PS2": 0.837,
+   "PS3": 0.838,
+   "FS1": 1.0,
+   "EPS1": 0.8
+  },
+  "EPS1": {
+   "PS1": 0.905,
+   "PS2": 0.856,
+   "PS3": 0.878,
+   "FS1": 0.8,
+   "EPS1": 1.0
+  }
+ },
+ "sampling_rate_needed_PS2": {
+  "100": {
+   "levels_separated": true,
+   "variance_explained": 0.9977
+  },
+  "50": {
+   "levels_separated": true,
+   "variance_explained": 0.9979
+  },
+  "20": {
+   "levels_separated": true,
+   "variance_explained": 0.9934
+  },
+  "10": {
+   "levels_separated": true,
+   "variance_explained": 0.9993
+  },
+  "5": {
+   "levels_separated": false,
+   "variance_explained": 1.0
+  },
+  "2": {
+   "levels_separated": false,
+   "variance_explained": 1.0
+  },
+  "1": {
+   "levels_separated": false,
+   "variance_explained": 0.0
+  }
+ }
+}
