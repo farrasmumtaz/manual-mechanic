@@ -134,6 +134,17 @@ it('renders H1-H3 panels (Mode Observasi, Evidence, Readiness, Next Action, Outc
   expect(screen.getByRole('button', { name: 'Cetak A4' })).toBeTruthy();
 });
 
+it('separates model confidence, evidence, training range, and approval in plain words', async () => {
+  const sensorCase = { ...obsCase, evidence_summary: { ...obsCase.evidence_summary!, ml_confidence: 0.97, model_reliability: 'out_of_training_range' as const, evidence_sufficiency: 'conflicting' as const, action_authorization: 'approval_required' as const, out_of_range: ['PS1_mean'] } };
+  vi.spyOn(api, 'getCase').mockResolvedValue(sensorCase);
+  render(<Cases role="teknisi" labels={{}} flash={vi.fn()} selected="C-OBS-1" onSelect={vi.fn()} onClear={vi.fn()} onChanged={vi.fn()} />);
+
+  expect(await screen.findByText(/Keyakinan model bukan ukuran ketepatan/)).toBeTruthy();
+  expect(screen.getByText('Bukti saling bertentangan dan perlu dipastikan di mesin.')).toBeTruthy();
+  expect(screen.getByText(/di luar rentang data latih/)).toBeTruthy();
+  expect(screen.getByText('Perbaikan, jadwal, dan pembelian butuh persetujuan supervisor.')).toBeTruthy();
+});
+
 it('submits observation-based intake form without sensor data', async () => {
   const diagnoseSpy = vi.spyOn(api, 'diagnose').mockResolvedValue(obsCase);
   const onSelect = vi.fn();

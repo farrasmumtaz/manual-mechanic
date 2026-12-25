@@ -54,7 +54,9 @@ function fixture(sc: Scenario) {
     check_sensor_validity: async () => { directDataCalls++; return { valid: sc.data.sensorValid ?? true }; },
     componentForDiagnosis: async () => { directDataCalls++; return sc.data.components?.length === 0 ? null : { id: 'Pump-01:cooler', identity_status: 'verified' }; },
     // Reuse the production plan builder against the same isolated data sources.
-    maintenancePlan: async (pumpId: string) => ToolsService.prototype.maintenancePlan.call(tools, pumpId),
+    maintenancePlan: async (...args: Parameters<ToolsService['maintenancePlan']>) => ToolsService.prototype.maintenancePlan.apply(tools, args),
+    db,
+    search_history: async () => { directDataCalls++; return { cases: [] }; },
     search_manual: async () => { directDataCalls++; return { results: sc.data.manualHits ?? [] }; },
     call: jest.fn(async (name: string, args: Record<string, unknown> = {}) => {
       let result: Record<string, unknown>;
@@ -152,7 +154,7 @@ async function run(sc: Scenario, mode: Mode, sharedBudget?: ProviderAttemptBudge
           row.planPreserved = result?.state?.clarified === true && result?.state?.plan?.fault === first.state.plan?.fault;
         } else {
           // The existing LLM continuation path reuses a persisted adaptive plan.
-          const first = await llm.diagnose('Pump-01', 'oli panas');
+          const first = await llm.diagnose('Pump-01', '');
           expect(first.status).toBe('menunggu_klarifikasi');
           f.updateEvidence();
           result = (await llm.chat('Lanjutkan dengan bukti teknisi', [], undefined, first.id)).case;

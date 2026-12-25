@@ -241,9 +241,9 @@ describe('Work order dan riwayat', () => {
     try {
       await db.client.technician.updateMany({ data: { available: true } });
       await order({ priority: 'tinggi' });
-      expect(await tools.schedule_technician({ work_order_id: `WO-${P}`, skill: 'mekanik' })).toMatchObject({ scheduled: true, scheduled_at: '2026-12-16 05:30' });
+      expect(await tools.schedule_technician({ work_order_id: `WO-${P}`, skill: 'mekanik' }, { technicianId: null, expectedTechnicianId: null })).toMatchObject({ scheduled: true, scheduled_at: '2026-12-16 05:30' });
       await db.client.workOrder.create({ data: { id: `WO-${Q}`, pump_id: Q, title: 'Uji', status: 'terbuka', priority: 'sedang' } });
-      expect(await tools.schedule_technician({ work_order_id: `WO-${Q}`, skill: 'mekanik' })).toMatchObject({ scheduled_at: '2026-12-17 08:00' });
+      expect(await tools.schedule_technician({ work_order_id: `WO-${Q}`, skill: 'mekanik' }, { technicianId: null, expectedTechnicianId: null })).toMatchObject({ scheduled_at: '2026-12-17 08:00' });
     } finally { jest.useRealTimers(); }
   });
 });

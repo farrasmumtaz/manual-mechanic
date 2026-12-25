@@ -24,6 +24,8 @@ function short(tool: string, res: any): string {
       case 'search_history': return `${res.cases.length} kasus serupa`;
       case 'check_inventory': return res.found ? `${res.name}: stok ${res.stock}` : 'part tidak ditemukan';
       case 'create_work_order': return `${res.id ?? ''}${res.duplicate ? ' (sudah ada)' : ` prioritas ${res.priority}`}`;
+      // Antrean atau simulasi belum berarti pesannya sampai.
+      case 'escalate_to_senior': return `${res.work_order.id}, notifikasi ${res.notification?.status ?? 'gagal'}`;
       case 'schedule_technician': return res.scheduled ? `${res.technician} pada ${res.scheduled_at}` : 'teknisi belum tersedia';
       case 'send_notification': return `${res.recipient}: ${res.status}`;
       case 'create_purchase_request': return `${res.id} ${res.part_name} x${res.qty}`;
@@ -46,7 +48,7 @@ export class Trace {
   }
 
   async tool(name: string, args: any = {}, inspection = false): Promise<any> {
-    if (['create_work_order', 'escalate_to_senior'].includes(name)) args = { ...args, case_id: this.caseId };
+    if (['create_work_order', 'escalate_to_senior', 'send_notification'].includes(name)) args = { ...args, case_id: this.caseId };
     const res = await this.tools.call(name, args, inspection);
     this.add('tool', `Memanggil ${name}`, short(name, res), name, args, res);
     await this.db.x('INSERT INTO agent_logs (ts, case_id, step, tool, input, output) VALUES ($1,$2,$3,$4,$5,$6)',
@@ -82,15 +84,27 @@ export class CaseStore {
 
   async save(caseId: string, trace: Trace, status: string, state: any, o: { fault?: string | null; conf?: number | null; risk?: string | null; summary?: string | null; mode?: string } = {}) {
     const t = now();
-    const exists = await this.db.one('SELECT id FROM cases WHERE id=$1', [caseId]);
-    if (!exists) {
+    return this.db.transaction(async () => {
+    const stored = await this.db.one('SELECT status, risk, summary, trace, state FROM cases WHERE id=$1 FOR UPDATE', [caseId]);
+    let items = trace.items;
+    // Penulis yang membaca kasus sebelum laporan bahaya masuk tidak boleh menghapus atau menurunkannya.
+    const key = (i: any) => `${i.ts}|${i.title}|${i.detail}`, known = new Set(items.map(key));
+    const missed = asObj(stored?.trace, []).filter((i: any) => i.danger && !known.has(key(i)));
+    if (stored && missed.length) {
+      const before = asObj(stored.state, {});
+      items = [...items, ...missed].sort((a, b) => a.ts - b.ts).map((i, n) => ({ ...i, n: n + 1 }));
+      state = { ...state, complaint: before.complaint, danger_reports: before.danger_reports, plan: before.plan ?? null, question: null };
+      status = stored.status; o = { ...o, risk: stored.risk, summary: stored.summary };
+    }
+    if (!stored) {
       await this.db.x('INSERT INTO cases (id,pump_id,status,fault,confidence,risk,summary,trace,state,created_at,updated_at,mode,demo_session_id) VALUES ($1,$2,$3,$4,$5,$6,$7,$8::jsonb,$9::jsonb,$10,$11,$12,$13)',
         [caseId, state?.pump_id ?? null, status, o.fault ?? null, o.conf ?? null, o.risk ?? null, o.summary ?? null,
-          JSON.stringify(trace.items), JSON.stringify(state ?? {}), t, t, o.mode ?? 'policy', demoSessionId()]);
+          JSON.stringify(items), JSON.stringify(state ?? {}), t, t, o.mode ?? 'policy', demoSessionId()]);
     } else {
       await this.db.x('UPDATE cases SET status=$1, fault=$2, confidence=$3, risk=$4, summary=$5, trace=$6::jsonb, state=$7::jsonb, updated_at=$8, pump_id=$10, mode=COALESCE($11,mode) WHERE id=$9',
-        [status, o.fault ?? null, o.conf ?? null, o.risk ?? null, o.summary ?? null, JSON.stringify(trace.items), JSON.stringify(state ?? {}), t, caseId, state?.pump_id ?? null, o.mode ?? null]);
+        [status, o.fault ?? null, o.conf ?? null, o.risk ?? null, o.summary ?? null, JSON.stringify(items), JSON.stringify(state ?? {}), t, caseId, state?.pump_id ?? null, o.mode ?? null]);
     }
+    });
   }
 
   async get(caseId: string): Promise<any | null> {

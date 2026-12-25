@@ -125,11 +125,14 @@ describe('broken machine inside a demo session', () => {
     await post(first.client, '/demo/sessions/exit').expect(201);
   });
 
-  it('lets the agent create the work order itself for a medium risk and removes it on exit', async () => {
+  it('waits for the supervisor on a medium risk, then creates one work order and removes it on exit', async () => {
     const before = await operational();
     const { client, id } = await start('stock_sufficient');
     const reply = (await post(client, '/chat', { message: 'Pump-03 terdengar kasar', use_llm: false }).expect(201)).body;
-    expect(reply.case).toMatchObject({ fault: 'pump', risk: 'sedang', status: 'selesai_otomatis' });
+    expect(reply.case).toMatchObject({ fault: 'pump', risk: 'sedang', status: 'menunggu_persetujuan' });
+    expect(await db.client.workOrder.count({ where: { demo_session_id: id } })).toBe(0);
+    await supervisor(client);
+    await post(client, `/cases/${reply.case.id}/approve`).expect(201);
     const orders = await db.client.workOrder.findMany({ where: { demo_session_id: id } });
     expect(orders).toHaveLength(1);
     expect(await operational()).toEqual(before);

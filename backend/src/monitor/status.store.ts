@@ -4,7 +4,7 @@ import { DEMO_PUMP, demoScope } from '../demo-scope';
 export interface PumpStatus {
   state: 'normal' | 'waspada' | 'kritis' | 'sensor' | 'tidak ada data' | 'ml_error';
   label?: string; confidence?: number; anomaly_score?: number; threshold?: number; is_anomaly?: boolean;
-  probs?: Record<string, number>; flags?: string[]; suspect?: string[]; components?: any; error?: string;
+  probs?: Record<string, number>; flags?: string[]; suspect?: string[]; out_of_range?: string[]; components?: any; error?: string;
   latest?: Record<string, number>;
   /** Ada pembacaan, tetapi terlalu lama untuk menyatakan kondisi terkini. */
   stale?: boolean; stale_reason?: string;

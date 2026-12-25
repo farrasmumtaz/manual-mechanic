@@ -1,5 +1,6 @@
 import { type Hit, MIN_EVIDENCE_SCORE } from '../rag/rag.service';
 import type { ToolsService } from '../tools/tools.service';
+import type { Area } from './observation';
 
 /** Kata obrolan yang tidak membawa topik; bila ikut dicari, bobot kata teknisnya turun. */
 const FILLER = /\b(?:bagaimana|gimana|gmn|cara|caranya|apakah|apa|apaan|saja|udah|udh|sudah|gak|ga|nggak|enggak|kok|sih|nih|tuh|deh|dong|kan|ya|yah|aja|doang|banget|bgt|kayak|kayaknya|kyk|kalo|kalau|gitu|trus|biar|abis|bang|bos|kenapa|knp|harus|hrs|boleh|bisa|masih|msh|lagi|lg|pas|jadi|jd|dikit|padahal)\b/g;
@@ -30,7 +31,8 @@ const TERMS: [RegExp, string][] = [
   [/\b(?:lepas|bongkar|dibongkar|copot)\b.*\bakumulator\b|\bakumulator\b.*\b(?:lepas|dibongkar|dicopot)\b/, 'melepas akumulator dengan aman'],
   [/\b(?:mengamankan|ngamanin|amankan)\b/, 'langkah aman sebelum membuka sistem hidrolik'],
   [/\b(?:kesiram|tersiram|kecipratan|melepuh|luka bakar)\b/, 'pertolongan pertama luka bakar oli panas membakar kulit'],
-  [/^(?!.*\b(?:kesiram|tersiram|kecipratan|solenoid|kumparan|koil)\b).*\bpanas\b/, 'suhu oli terlalu panas'],
+  // Hanya bila olinya memang disebut: "mesin panas" bisa berarti motor, panel, atau bagian lain.
+  [/^(?!.*\b(?:kesiram|tersiram|kecipratan|solenoid|kumparan|koil)\b)(?=.*\b(?:oli|minyak|fluida|tangki|pendingin)\b).*\bpanas\b/, 'suhu oli terlalu panas'],
   [/\b(?:stop|dimatiin|distop|berhentiin)\b/, 'menghentikan unit'],
   [/\bsolenoid\b.*\b(?:gerak|narik|pindah|klik)\b/, 'tekanan kurang katup arah tidak berpindah'],
   [/\b(?:umur|jebol|awet)\b.*\bpompa\b|\bpompa\b.*\b(?:umur|jebol|awet)/, 'kesalahan sering terjadi menjalankan pompa'],
@@ -70,3 +72,7 @@ export async function findManualPassages(tools: Pick<ToolsService, 'search_manua
   const { results = [] } = await tools.search_manual({ query, k: 10 });
   return preferMatchingHeadings(query, results.filter((hit) => hit.score >= MIN_EVIDENCE_SCORE), k);
 }
+
+/** Kutipan yang membahas panas pada bagian itu sendiri; "daya motor naik" di bab suhu oli bukan bahasan motor panas. */
+export const hotAreaPassages = (hits: Hit[], { name, pattern }: Area) => hits.filter((hit) =>
+  hit.text.toLowerCase().split(/(?<=[.;])\s/).some((line) => pattern.test(line) && /\b(?:panas|suhu)\b/.test(line) && (name.includes('oli') || !/\boli\b/.test(line))));

@@ -18,7 +18,7 @@ const ANSWERED: [string, string][] = [
   ['Kapan unit harus dihentikan?', 'Hentikan unit bila'],
   ['Apa beda kebocoran pompa dan pendingin kotor?', 'tanpa mengubah debit'],
   ['Satuan sensor getaran VS1 apa?', 'getaran (mm/s)'],
-  ['Berapa keyakinan minimum untuk tindakan otomatis?', '80 persen'],
+  ['Berapa keyakinan minimum untuk tindakan otomatis?', 'tidak pernah cukup untuk menjalankan perbaikan'],
   ['Berapa umur pakai selang hidrolik?', 'enam tahun'],
   ['Bagaimana cara mencari kebocoran oli dengan aman?', 'jauhi titik yang dicurigai bocor'],
   ['Kapan filter oli hidrolik diganti?', 'indikator sumbat'],

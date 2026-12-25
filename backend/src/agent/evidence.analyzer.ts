@@ -1,5 +1,6 @@
 import { CONFIG } from '../config';
-import { FAULT_LABEL, KEYWORDS, NEGATORS, now } from '../domain';
+import { FAULT_LABEL, now } from '../domain';
+import { namedArea, readObservations, reportsHeat, reportsSymptom, unclearHeat } from './observation';
 
 export const EVIDENCE_SCHEMA_VERSION = '1.0' as const;
 
@@ -51,7 +52,9 @@ export interface EvidenceGap {
     | 'COMPONENT_IDENTITY_UNVERIFIED'
     | 'NO_SPECIFIC_MANUAL_APPLICABLE'
     | 'TECHNICAL_VERIFICATION_MISSING'
-    | 'VERIFIED_HISTORY_EMPTY';
+    | 'VERIFIED_HISTORY_EMPTY'
+    | 'OUT_OF_TRAINING_RANGE'
+    | 'SYMPTOM_LOCATION_UNKNOWN';
   severity: GapSeverity;
   affected_decision: AffectedDecision;
   message: string;
@@ -79,7 +82,13 @@ export interface EvidenceSummary {
     | 'ready';
   needs_clarification: boolean;
   has_significant_conflict: boolean;
+  /** Peluang dari model apa adanya. Bukan akurasi, dan tidak diubah oleh keluhan teknisi. */
   ml_confidence: number | null;
+  evidence_sufficiency: 'sufficient' | 'insufficient' | 'conflicting';
+  model_reliability: 'experimental' | 'out_of_training_range' | 'not_used';
+  /** Bukti sekuat apa pun tidak memberi izin; perbaikan selalu perlu persetujuan. */
+  action_authorization: 'approval_required' | 'blocked';
+  out_of_range: string[];
   items: EvidenceItem[];
   gaps: EvidenceGap[];
   conflicts: EvidenceConflict[];
@@ -97,6 +106,7 @@ export interface EvidenceAnalysisInput {
     label: string;
     confidence: number;
     is_anomaly: boolean;
+    out_of_range?: string[];
     probs?: Record<string, number>;
   } | null;
   component?: {
@@ -130,49 +140,24 @@ function detectTechnicianConflict(
   mlConfidence: number,
   text: string,
 ): EvidenceConflict | null {
-  const clean = text.trim().toLowerCase();
-  if (!clean || mlLabel === 'normal') return null;
+  if (!text.trim()) return null;
+  const conflict = (message: string): EvidenceConflict => ({ code: 'ML_VS_TECHNICIAN_OBSERVATION', severity: 'significant', heuristic: true, evidence_ids: ['EV-ML', 'EV-TECH'], message });
+  if (mlLabel === 'normal') return reportsSymptom(text) ? conflict('Teknisi melaporkan gejala, sedangkan model ML menilai normal. Keluhan perlu diperiksa langsung di mesin.') : null;
+  const area = reportsHeat(text) ? namedArea(text) : null;
+  if (area && !area.model) return conflict(`Keluhan mengarah ke ${area.name}, bagian yang tidak dipantau model ML.`);
 
-  let negatedTarget = false;
-  let supportsTarget = false;
-  const supportedOther: string[] = [];
-
-  for (const [fault, words] of Object.entries(KEYWORDS)) {
-    for (const w of words) {
-      const idx = clean.indexOf(w);
-      if (idx < 0) continue;
-      const before = (clean.slice(Math.max(0, idx - 28), idx).match(/[a-z0-9]+/g) || []).slice(-3);
-      const isNegated = before.some((b) => NEGATORS.includes(b));
-      if (fault === mlLabel) {
-        if (isNegated) negatedTarget = true;
-        else supportsTarget = true;
-      } else if (!isNegated) {
-        supportedOther.push(fault);
-      }
-      break;
-    }
-  }
+  const seen = readObservations(text);
+  const negatedTarget = seen[mlLabel]?.polarity === 'normal', supportsTarget = seen[mlLabel]?.polarity === 'abnormal';
+  const supportedOther = Object.keys(seen).filter((fault) => fault !== mlLabel && seen[fault].polarity === 'abnormal');
 
   const mlName = FAULT_LABEL[mlLabel] ?? mlLabel;
   if (negatedTarget) {
-    return {
-      code: 'ML_VS_TECHNICIAN_OBSERVATION',
-      severity: 'significant',
-      heuristic: true,
-      evidence_ids: ['EV-ML', 'EV-TECH'],
-      message: `Observasi teknisi (deteksi heuristik kata kunci) menegasikan indikasi ML (${mlName}). Diperlukan klarifikasi atau inspeksi manusia sebelum tindakan otomatis.`,
-    };
+    return conflict(`Observasi teknisi (deteksi heuristik kata kunci) menegasikan indikasi ML (${mlName}). Diperlukan klarifikasi atau inspeksi manusia sebelum tindakan otomatis.`);
   }
 
   if (supportedOther.length > 0 && !supportsTarget && mlConfidence >= 0.5) {
     const otherNames = supportedOther.map((f) => FAULT_LABEL[f] ?? f).join(', ');
-    return {
-      code: 'ML_VS_TECHNICIAN_OBSERVATION',
-      severity: 'significant',
-      heuristic: true,
-      evidence_ids: ['EV-ML', 'EV-TECH'],
-      message: `Observasi teknisi (deteksi heuristik kata kunci) mengarah ke ${otherNames}, berbeda dari indikasi ML (${mlName}). Diperlukan klarifikasi sebelum tindakan otomatis.`,
-    };
+    return conflict(`Observasi teknisi (deteksi heuristik kata kunci) mengarah ke ${otherNames}, berbeda dari indikasi ML (${mlName}). Diperlukan klarifikasi sebelum tindakan otomatis.`);
   }
 
   return null;
@@ -256,6 +241,16 @@ export function analyzeEvidence(input: EvidenceAnalysisInput): EvidenceSummary {
         mlExecutionStatus === 'failed_service_unavailable'
           ? 'Layanan ML offline sehingga klasifikasi otomatis tidak tersedia.'
           : 'ML tidak dijalankan pada mode berbasis observasi; tidak ada confidence numerik yang dihasilkan.',
+    });
+  }
+
+  const outOfRange = input.ml?.out_of_range ?? [];
+  if (outOfRange.length) {
+    gaps.push({
+      code: 'OUT_OF_TRAINING_RANGE',
+      severity: 'blocking',
+      affected_decision: 'diagnosis',
+      message: `Pembacaan ${[...new Set(outOfRange.map((name) => name.replace(/_(?:mean|std)$/, '')))].join(', ')} jauh di luar rentang data latih, jadi prediksi ML tidak bisa diandalkan.`,
     });
   }
 
@@ -347,6 +342,15 @@ export function analyzeEvidence(input: EvidenceAnalysisInput): EvidenceSummary {
     heuristic: techText ? true : undefined,
   });
 
+  if (unclearHeat(techText)) {
+    gaps.push({
+      code: 'SYMPTOM_LOCATION_UNKNOWN',
+      severity: 'warning',
+      affected_decision: 'diagnosis',
+      message: 'Bagian yang panas belum disebutkan, jadi lokasi gejala perlu dipastikan dulu.',
+    });
+  }
+
   if (input.ml?.is_anomaly && input.ml.label === 'normal') {
     conflicts.push({
       code: 'ANOMALY_VS_CLASSIFIER',
@@ -372,6 +376,10 @@ export function analyzeEvidence(input: EvidenceAnalysisInput): EvidenceSummary {
     diagnosisStatus = 'needs_human_review';
   } else if (hasSignificantConflict) {
     diagnosisStatus = input.clarified ? 'needs_human_review' : 'needs_clarification';
+  } else if (outOfRange.length) {
+    diagnosisStatus = 'needs_human_review';
+  } else if (unclearHeat(techText)) {
+    diagnosisStatus = input.clarified ? 'needs_human_review' : 'needs_clarification';
   } else if (input.ml && input.ml.label === 'normal' && !input.ml.is_anomaly) {
     diagnosisStatus = 'normal';
   } else if (input.risk === 'tinggi' || (mlConfidence !== null && mlConfidence < CONFIG.CONF_ACT)) {
@@ -394,6 +402,10 @@ export function analyzeEvidence(input: EvidenceAnalysisInput): EvidenceSummary {
     needs_clarification: needsClarification,
     has_significant_conflict: hasSignificantConflict,
     ml_confidence: mlConfidence,
+    evidence_sufficiency: hasSignificantConflict ? 'conflicting' : gaps.some((gap) => gap.severity !== 'info') ? 'insufficient' : 'sufficient',
+    model_reliability: !input.ml ? 'not_used' : outOfRange.length ? 'out_of_training_range' : 'experimental',
+    action_authorization: diagnosisStatus === 'blocked_sensor' || mlExecutionStatus === 'failed_service_unavailable' ? 'blocked' : 'approval_required',
+    out_of_range: outOfRange,
     items,
     gaps,
     conflicts,

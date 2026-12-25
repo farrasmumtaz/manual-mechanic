@@ -162,7 +162,7 @@ it('sends a silent cloud call again and uses the first answer that arrives', asy
 }));
 
 it.each([[0.33, 'hanya 33%', 'Jangan menyatakan unit normal'], [0.78, 'keyakinan 78%', 'pemantauan rutin saja']])('tells the LLM how certain a normal result is (%s)', async (confidence, shown, rule) => fixture(async () => {
-  diagnosis = { ...diagnosis, label: 'normal', confidence, probs: { normal: confidence, valve: 1 - confidence }, is_anomaly: false };
+  diagnosis = { ...diagnosis, label: 'normal', confidence, probs: { normal: confidence, valve: (1 - confidence) * 0.4, cooler: (1 - confidence) * 0.3, pump: (1 - confidence) * 0.3 }, is_anomaly: false };
   const fetch = jest.spyOn(global, 'fetch')
     .mockResolvedValueOnce(response([call('classify_fault', { pump_id: 'Pump-91' })]))
     .mockResolvedValueOnce(response([{ text: 'Selesai.' }]));
@@ -297,27 +297,25 @@ it('holds forged low-risk/approved arguments and persists an executable plan for
   expect(fetch).toHaveBeenCalledTimes(3);
 }));
 
-it('creates a low-risk order, schedules it, and keeps the same case on a follow-up', async () => fixture(async () => {
+it('refuses a low-risk order from the LLM, runs it once after approval, and keeps the same case on a follow-up', async () => fixture(async () => {
   diagnosis.components.pump.severity = 0.5;
   const fetch = jest.spyOn(global, 'fetch')
     .mockResolvedValueOnce(response([call('classify_fault', { pump_id: 'Pump-91' }), call('create_work_order', order)]))
-    .mockImplementationOnce(async (_url, options) => {
-      const payload = JSON.parse(String(options?.body));
-      const id = payload.contents.at(-1).parts.find((p: { functionResponse: { name: string } }) => p.functionResponse.name === 'create_work_order').functionResponse.response.result.id;
-      return response([call('schedule_technician', { work_order_id: id, skill: 'mekanik' })]);
-    })
-    .mockResolvedValueOnce(response([{ text: 'Work order dan jadwal tersimpan.' }]))
+    .mockResolvedValueOnce(response([{ text: 'Rekomendasi menunggu supervisor.' }]))
     .mockResolvedValueOnce(response([{ text: 'Penjelasan lanjutan untuk unit yang sama.' }]))
     .mockResolvedValueOnce(response([call('create_work_order', { ...order, title: 'Judul lain untuk pekerjaan yang sama' })]))
     .mockResolvedValueOnce(response([{ text: 'Pekerjaan aktif digunakan kembali.' }]));
-  const first = await agent.chat('Pump-91 oli panas', null, true);
+  const first = await agent.chat('Pump-91 periksa pompa', null, true);
+  expect(first.case.status).toBe('menunggu_persetujuan');
+  expect(await db.client.workOrder.count({ where: { pump_id: 'Pump-91' } })).toBe(0);
+  await agent.approve(first.case.id, 'supervisor');
   const saved = await db.client.workOrder.findFirst({ where: { case_id: first.case.id } });
   expect(saved).toMatchObject({ pump_id: 'Pump-91', status: 'terjadwal' });
   const next = await agent.chat('Kenapa begitu?', first.case.id, true);
   expect(next.case.id).toBe(first.case.id);
   expect(await db.client.maintenanceCase.count({ where: { pump_id: 'Pump-91' } })).toBe(1);
   expect(await db.client.workOrder.count({ where: { case_id: first.case.id } })).toBe(1);
-  expect(JSON.stringify(fetch.mock.calls[3][1]?.body)).toContain('Pump-91');
+  expect(JSON.stringify(fetch.mock.calls[2][1]?.body)).toContain('Pump-91');
   const fresh = await agent.chat('Pump-91 masih perlu ditangani', null, true);
   expect(fresh.case.id).toBe(first.case.id);
   expect(await db.client.workOrder.count({ where: { pump_id: 'Pump-91' } })).toBe(1);
@@ -340,22 +338,17 @@ it('gives the LLM one unambiguous confidence, the backend decision, and manual c
   expect(await db.client.workOrder.count({ where: { pump_id: 'Pump-91' } })).toBe(0);
 }));
 
-it('holds an answer that claims a work order which was never created', async () => fixture(async () => {
+it('corrects an answer that claims a work order which was never created', async () => fixture(async () => {
   diagnosis.components.pump.severity = 0.5;
   const fetch = jest.spyOn(global, 'fetch')
     .mockResolvedValueOnce(response([call('classify_fault', { pump_id: 'Pump-91' })]))
-    .mockResolvedValueOnce(response([{ text: 'Saya telah membuat work order.' }]))
-    .mockResolvedValueOnce(response([call('create_work_order', order)]))
-    .mockResolvedValueOnce(response([{ text: 'Work order dibuat, jadwal menyusul.' }]))
-    .mockResolvedValueOnce(response([{ text: 'Seal perlu diganti.' }]));
-  const result = await agent.chat('Pump-91 oli panas', null, true);
+    .mockResolvedValueOnce(response([{ text: 'Saya telah membuat work order.' }]));
+  const result = await agent.chat('Pump-91 periksa pompa', null, true);
   const sent = JSON.parse(String(fetch.mock.calls[1][1]?.body)).contents.at(-1).parts[0].functionResponse.response.result;
-  expect(sent).toMatchObject({ risk: 'sedang', decision: expect.stringContaining('tanpa menunggu persetujuan') });
-  const saved = await db.client.workOrder.findFirstOrThrow({ where: { case_id: result.case.id } });
-  expect(fetch).toHaveBeenCalledTimes(5);
-  expect(JSON.stringify(fetch.mock.calls[2][1]?.body)).toContain('create_work_order belum dipanggil');
-  expect(JSON.stringify(fetch.mock.calls[4][1]?.body)).toContain('schedule_technician belum dipanggil');
-  expect(result.reply).toBe(`Seal perlu diganti.\n\nTindakan tersimpan: work order ${saved.id} dibuat.`);
+  expect(sent).toMatchObject({ risk: 'sedang', decision: expect.stringContaining('menunggu persetujuan supervisor') });
+  expect(await db.client.workOrder.count({ where: { case_id: result.case.id } })).toBe(0);
+  expect(fetch).toHaveBeenCalledTimes(2);
+  expect(result.reply).toContain('belum ada tindakan yang dijalankan');
 }));
 
 it('reuses a sensor/policy case without overwriting its pending decision', async () => fixture(async () => {
@@ -433,7 +426,7 @@ it('requires clarification instead of repairing a low-confidence diagnosis', asy
   const escalated = await agent.chat('Gejalanya belum jelas', result.case.id, true);
   expect(escalated.case.status).toBe('dieskalasi');
   expect(escalated.case.state.investigation_outcome.status).toBe('escalated');
-  expect(await db.client.workOrder.findFirst({ where: { case_id: result.case.id } })).toMatchObject({ title: 'Eskalasi diagnosis Pump-91', status: 'terjadwal' });
+  expect(await db.client.workOrder.findFirst({ where: { case_id: result.case.id } })).toMatchObject({ title: 'Eskalasi diagnosis Pump-91', status: 'terbuka', technician_id: null });
 }));
 
 it('stops before starting an action when the total deadline has passed and keeps the failed case', async () => fixture(async () => {
@@ -457,7 +450,7 @@ it('does not report success for an empty response or an exhausted tool loop', as
   expect(await db.client.workOrder.count({ where: { pump_id: { in: ['Pump-91', 'Pump-92'] } } })).toBe(0);
 }));
 
-it('runs the autonomous monitor workflow without a chat request and skips the next tick once work exists', async () => fixture(async () => {
+it('runs the autonomous monitor workflow without a chat request and skips the next tick while approval is pending', async () => fixture(async () => {
   diagnosis.components.pump.severity = 0.5;
   const sim = testModule.get(SimService), status = testModule.get(StatusStore);
   await sim.init(['Pump-91']);
@@ -469,12 +462,12 @@ it('runs the autonomous monitor workflow without a chat request and skips the ne
   const fetch = jest.spyOn(global, 'fetch');
   await monitor.tick();
   const stored = await db.client.maintenanceCase.findFirst({ where: { pump_id: 'Pump-91' } });
-  expect(stored).toMatchObject({ status: 'selesai_otomatis' });
+  expect(stored).toMatchObject({ status: 'menunggu_persetujuan' });
   expect((await cases.get(stored!.id)).trace).toEqual(expect.arrayContaining([expect.objectContaining({ title: 'Pemicu analisis', detail: expect.stringContaining('Otomatis oleh monitor') })]));
-  expect(await db.client.workOrder.findFirst({ where: { pump_id: 'Pump-91' } })).toMatchObject({ status: 'terjadwal' });
+  expect(await db.client.workOrder.count({ where: { pump_id: 'Pump-91' } })).toBe(0);
   await monitor.tick();
   expect(await db.client.maintenanceCase.count({ where: { pump_id: 'Pump-91' } })).toBe(1);
-  expect(await db.client.workOrder.count({ where: { pump_id: 'Pump-91' } })).toBe(1);
+  expect(await db.client.workOrder.count({ where: { pump_id: 'Pump-91' } })).toBe(0);
   expect(fetch).not.toHaveBeenCalled();
 }));
 

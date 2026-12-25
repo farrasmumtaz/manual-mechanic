@@ -23,8 +23,10 @@ async function main() {
       compatibility_spec: {}, verification_status: 'simulated', source: 'Disposable verification fixture',
     } });
     await db.client.technician.create({ data: { id: fixture, name: 'Disposable fixture', skill: fixture, available: true } });
+    // Pembelian dan jadwal hanya boleh mengikuti kasus yang sudah disetujui.
+    await db.client.maintenanceCase.create({ data: { id: fixture, pump_id: fixture, status: 'menunggu_persetujuan', state: { pump_id: fixture, approved_by: 'verify-database', plan: { fault: 'pump' } }, created_at: Date.now() } });
     const orders = await Promise.all([0, 1].map(() => tools.create_work_order({
-      pump_id: fixture, component_id: fixture, part: fixture, title: fixture, description: fixture, priority: 'rendah',
+      pump_id: fixture, component_id: fixture, part: fixture, case_id: fixture, title: fixture, description: fixture, priority: 'rendah',
     }, true)));
     const [first, second] = orders;
     if (!('id' in first) || !('id' in second) || !first.id || first.id !== second.id) throw new Error('Concurrent work order idempotency failed');
@@ -50,6 +52,7 @@ async function main() {
     await db.transaction(async () => {
       await db.client.purchaseRequest.deleteMany({ where: { workOrder: { pump_id: fixture } } });
       await db.client.workOrder.deleteMany({ where: { pump_id: fixture } });
+      await db.client.maintenanceCase.deleteMany({ where: { id: fixture } });
       await db.client.technician.deleteMany({ where: { id: fixture } });
       await db.client.componentPartCompatibility.deleteMany({ where: { id: fixture } });
       await db.client.assetComponent.deleteMany({ where: { id: fixture } });

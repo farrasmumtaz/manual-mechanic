@@ -267,6 +267,14 @@ export function CaseDetail({ id, role, labels, flash, onChanged, overview, updat
                 {c.evidence_summary.ml_confidence != null ? ` · ML ${pct(c.evidence_summary.ml_confidence)}` : ''}
               </span>
             </div>
+            {c.evidence_summary.model_reliability && (
+              <ul>
+                {c.evidence_summary.model_reliability !== 'not_used' && <li>Ini dugaan awal dari model yang masih eksperimental. Keyakinan model bukan ukuran ketepatan.</li>}
+                <li>{SUFFICIENCY[c.evidence_summary.evidence_sufficiency ?? 'insufficient']}</li>
+                {c.evidence_summary.out_of_range?.length ? <li>Pembacaan mesin di luar rentang data latih. Jangan andalkan dugaan ini tanpa pemeriksaan langsung.</li> : null}
+                <li>{c.evidence_summary.action_authorization === 'blocked' ? 'Perbaikan belum bisa diajukan sampai datanya bisa dinilai.' : 'Perbaikan, jadwal, dan pembelian butuh persetujuan supervisor.'}</li>
+              </ul>
+            )}
             {c.evidence_summary.conflicts.length > 0 && (
               <div className="callout warn" style={{ marginTop: 8 }}>
                 <b>Konflik bukti ({c.evidence_summary.conflicts.length})</b>
@@ -379,6 +387,12 @@ export function CaseDetail({ id, role, labels, flash, onChanged, overview, updat
     </div>
   </div>;
 }
+
+const SUFFICIENCY = {
+  sufficient: 'Bukti cukup untuk ditinjau supervisor.',
+  insufficient: 'Bukti belum lengkap. Lihat celah bukti di bawah.',
+  conflicting: 'Bukti saling bertentangan dan perlu dipastikan di mesin.',
+};
 
 export default function Cases({ selected, onSelect, onClear, ...rest }: CaseProps & { selected: string | null; onSelect: (id: string) => void; onClear: () => void }) {
   const { role, labels, flash, onChanged, overview } = rest;

@@ -3,6 +3,9 @@ import { CONFIG } from '../config';
 import { assessRisk, COMP_KEYS, DISPLAY_SENSORS, FAULT_LABEL, FAULT_QUERY, type MaintenancePlan, asObj, now, staleReading } from '../domain';
 import { DbService } from '../db/db.service';
 import { demoScope, demoSessionId } from '../demo-scope';
+import { weighHypotheses } from '../agent/observation';
+import { analyzeEvidence } from '../agent/evidence.analyzer';
+import { clarifyingQuestion, multipleFaults, nextStep, rank } from '../agent/decision.policy';
 import { Analysis, MlService } from '../ml/ml.service';
 import { ProcurementService } from '../procurement/procurement.service';
 import { eligibleCompatibility } from '../procurement/component-compatibility';
@@ -11,6 +14,8 @@ import { SimService } from '../sim/sim.service';
 import { assignmentRequirements, technicianReason, unassignedReason } from './technician-assignment';
 
 const S = { type: 'STRING' }, I = { type: 'INTEGER' }, B = { type: 'BOOLEAN' }, N = { type: 'NUMBER' };
+/** Batas tulis terakhir. Keyakinan model, argumen tool, atau ucapan LLM tidak pernah menggantikan keputusan supervisor yang tersimpan. */
+const needsApproval = () => ({ error: 'Tindakan ini membutuhkan persetujuan supervisor.', requires_approval: true as const });
 const obj = (properties: any, required: string[]) => ({ type: 'OBJECT', properties, required });
 
 export const TOOL_SPECS: [string, string, any][] = [
@@ -28,7 +33,7 @@ export const TOOL_SPECS: [string, string, any][] = [
   ['draft_purchase_order', 'Buat draf PO (status DRAFT) setelah kebutuhan sparepart terverifikasi teknisi dan penawaran masih berlaku.', obj({ pump_id: S, component_id: S, verification_id: S, offer_id: S, qty: I, recommendation_reason: S, case_id: S }, ['pump_id', 'component_id', 'verification_id', 'offer_id', 'qty', 'recommendation_reason'])],
   ['dispatch_supplier_po', 'Kirim PO ke tujuan demo HANYA setelah PO memiliki approval backend yang valid.', obj({ purchase_order_id: S, idempotency_key: S }, ['purchase_order_id'])],
   ['create_purchase_request', 'Buat permintaan pembelian part untuk work order yang memiliki instance dengan kompatibilitas aktif.', obj({ part_name: S, qty: I, reason: S, work_order_id: S }, ['part_name', 'qty', 'reason', 'work_order_id'])],
-  ['create_work_order', "Buat work order. Risiko 'tinggi' ditolak kecuali sudah disetujui manusia.", obj({ pump_id: S, component_id: S, title: S, description: S, priority: S, part: S, risk: S }, ['pump_id', 'title', 'description', 'priority', 'risk'])],
+  ['create_work_order', "Buat work order. Selalu ditolak sampai supervisor menyetujui kasusnya.", obj({ pump_id: S, component_id: S, title: S, description: S, priority: S, part: S, risk: S }, ['pump_id', 'title', 'description', 'priority', 'risk'])],
   ['schedule_technician', 'Jadwalkan teknisi untuk work order. skill: mekanik atau listrik.', obj({ work_order_id: S, skill: S, senior: B }, ['work_order_id', 'skill'])],
   ['send_notification', 'Kirim notifikasi ke teknisi atau supervisor.', obj({ recipient: S, message: S }, ['recipient', 'message'])],
   ['escalate_to_senior', 'Eskalasi kasus ke teknisi senior dengan ringkasan.', obj({ pump_id: S, summary: S }, ['pump_id', 'summary'])],
@@ -138,7 +143,7 @@ export class ToolsService {
   async detect_anomaly(a: { pump_id: string }) {
     const r: any = await this.analyze(a.pump_id);
     if (r.error) return r;
-    return { pump_id: a.pump_id, is_anomaly: r.is_anomaly, anomaly_score: r.anomaly_score, threshold: r.threshold };
+    return { pump_id: a.pump_id, is_anomaly: r.is_anomaly, anomaly_score: r.anomaly_score, threshold: r.threshold, out_of_range: r.out_of_range ?? [] };
   }
 
   async classify_fault(a: { pump_id: string }) {
@@ -157,25 +162,42 @@ export class ToolsService {
         component_id: instance?.id ?? null, component_role: instance?.component_role ?? null,
       };
     }
-    return { pump_id: a.pump_id, label: r.label, confidence: r.confidence, probs: r.probs, components: comps };
+    return { pump_id: a.pump_id, label: r.label, confidence: r.confidence, probs: r.probs, components: comps, out_of_range: r.out_of_range ?? [] };
   }
 
-  async maintenancePlan(pumpId: string) {
-    const analysis = await this.analyze(pumpId);
-    if ('error' in analysis) return analysis;
+  /** Penilaian untuk mode LLM, dengan pemeriksaan bukti dan kebijakan yang sama seperti mode biasa. */
+  async maintenancePlan(pumpId: string, { complaint = '', clarified = false, risk: knownRisk, caseId }: { complaint?: string; clarified?: boolean; risk?: string; caseId?: string } = {}) {
     const validity = await this.check_sensor_validity({ pump_id: pumpId });
-    if (!validity.valid) return { error: 'Sensor perlu diperiksa sebelum merencanakan perbaikan.' };
-    if (analysis.label === 'normal') return { analysis, plan: null };
-    const component = await this.componentForDiagnosis(pumpId, analysis.label);
-    const manual = await this.search_manual({ query: FAULT_QUERY[analysis.label], pump_id: pumpId, component_id: component?.id });
-    const plan: MaintenancePlan = {
-      fault: analysis.label, confidence: analysis.confidence,
-      risk: assessRisk(analysis.label, analysis.components, analysis.flags),
+    if (!validity.valid) return {
+      error: 'Sensor perlu diperiksa sebelum merencanakan perbaikan.',
+      suspect_sensors: validity.suspect_sensors as string[],
+      evidence: analyzeEvidence({ pumpId, sensorValid: false, suspectSensors: validity.suspect_sensors, technicianText: complaint }),
+    };
+    const analysis = await this.analyze(pumpId);
+    if ('error' in analysis) return { ...analysis, suspect_sensors: undefined, evidence: undefined };
+    const { probs } = weighHypotheses(analysis, complaint);
+    const fault = rank(probs)[0][0] as MaintenancePlan['fault'];
+    const risk = knownRisk === 'tinggi' ? 'tinggi' : assessRisk(fault, analysis.components, analysis.flags);
+    const component = fault === 'normal' ? null : await this.componentForDiagnosis(pumpId, fault);
+    const manual = fault === 'normal' ? { results: [] } : await this.search_manual({ query: FAULT_QUERY[fault], pump_id: pumpId, component_id: component?.id });
+    const history = fault === 'normal' ? { cases: [] } : await this.search_history({ pump_id: pumpId, component_id: component?.id, fault, days: 90 });
+    const verification = component && caseId ? await this.db.client.technicalVerification.findFirst({
+      where: { case_id: caseId, component_id: component.id, status: 'confirmed_part', demo_session_id: demoSessionId() }, select: { id: true },
+    }) : null;
+    const evidence = analyzeEvidence({
+      pumpId, sensorValid: true, ml: { label: analysis.label, confidence: analysis.confidence, is_anomaly: analysis.is_anomaly, out_of_range: analysis.out_of_range, probs },
+      component, manualHits: manual.results ?? [], historyCases: history.cases, hasTechnicalVerification: !!verification, technicianText: complaint, clarified, risk,
+    });
+    const decision = { probs, risk, complaint, clarified, isAnomaly: analysis.is_anomaly, multi: multipleFaults(analysis.components), evidence };
+    const next = nextStep(decision);
+    const confidence = analysis.probs[fault] ?? 0;
+    const plan: MaintenancePlan | null = fault === 'normal' || next === 'escalate' ? null : {
+      fault, confidence, risk,
       citation: manual.results?.[0]?.citation ?? 'belum ada sitasi',
       advice: manual.results?.find((hit) => hit.scope === 'specific')?.text.slice(0, 600)
         ?? 'Periksa identitas komponen dan manual yang berlaku bersama teknisi sebelum perbaikan.',
     };
-    return { analysis, plan };
+    return { analysis, plan, fault, confidence, decision, next, question: next === 'clarify' ? clarifyingQuestion(decision) : null };
   }
 
   // ---------------------------------------------------------- RAG
@@ -317,7 +339,16 @@ export class ToolsService {
   private isStaleApproval(state: any): boolean {
     const approvedAt = state?.approved_evidence_assessed_at;
     const assessedAt = state?.evidence_summary?.assessed_at;
-    return approvedAt != null && assessedAt != null && approvedAt !== assessedAt;
+    return assessedAt != null && approvedAt !== assessedAt;
+  }
+
+  /** Hanya AgentService.approve yang menulis approved_by, di dalam transaksi dengan status ini. */
+  private isApproved(kase: { status: string | null; state: unknown } | null | undefined): boolean {
+    const state = asObj(kase?.state, {});
+    return !!state.approved_by && kase?.status === 'menunggu_persetujuan' && !!state.plan && !this.isStaleApproval(state);
+  }
+  private async caseApproved(caseId?: string | null): Promise<boolean> {
+    return !!caseId && this.isApproved(await this.db.client.maintenanceCase.findUnique({ where: { id: caseId } }));
   }
 
   private hasUnresolvedConflict(state: any, approved: boolean): boolean {
@@ -497,6 +528,7 @@ export class ToolsService {
           return { error: 'Permintaan pembelian tertahan: konflik bukti signifikan pada kasus belum diselesaikan.', requires_approval: true };
         }
       }
+      if (!await this.caseApproved(order.case_id)) return needsApproval();
       const inventory = await this.check_inventory({ part_name: a.part_name });
       if (!order.component_id || !inventory.found || !inventory.part_id
         || order.part !== inventory.part_id || !await this.compatiblePart(order.component_id, inventory.part_id, order.case_id ?? null)) {
@@ -524,7 +556,7 @@ export class ToolsService {
       return { error: 'Instance pada work order tidak sesuai dengan unit atau kasus.' };
     }
     if (!inspection) {
-      const approved = a.approved === true && !!state.approved_by && approvedCase?.status === 'menunggu_persetujuan' && !!state.plan && !this.isStaleApproval(state);
+      const approved = a.approved === true && this.isApproved(approvedCase);
       const analysis = await this.analyze(a.pump_id);
       // Rencana yang sudah disetujui manusia tetap berlaku walau data menjadi basi selama menunggu persetujuan.
       if ('error' in analysis && !(approved && analysis.stale)) return { error: `Tindakan ditunda: ${analysis.error}` };
@@ -541,7 +573,10 @@ export class ToolsService {
         const confidence = state.plan?.confidence ?? analysis.confidence;
         if (confidence < CONFIG.CONF_ACT) return { error: 'Keyakinan diagnosis belum cukup untuk perbaikan otomatis. Minta klarifikasi atau eskalasi inspeksi.', requires_clarification: true };
         if (analysis.label === 'normal' && (!state.plan?.fault || state.plan.fault === 'normal')) return { error: 'Belum ada diagnosis gangguan untuk perbaikan. Gunakan jalur inspeksi.' };
+        return needsApproval();
       }
+      // Supervisor belum melihat peringatan ini saat menyetujui.
+      if (!('error' in analysis) && analysis.out_of_range?.length && !state.evidence_summary?.out_of_range?.length) return { error: 'Pembacaan terbaru jauh di luar rentang data latih. Analisis ulang sebelum menyetujui perbaikan.', requires_approval: true };
     }
     let resolvedPart = '';
     const rawPart = String(a.part ?? '').trim();
@@ -611,6 +646,7 @@ export class ToolsService {
   }
 
   async schedule_technician(a: { work_order_id: string; skill: string; senior?: boolean }, manual?: { technicianId: string | null; expectedTechnicianId: string | null }) {
+    // Tanpa pilihan supervisor (manual), jadwal hanya boleh mengikuti kasus yang baru disetujui.
     // Pada sesi demo, teknisi hanya dicatat di work order demo; kesediaan dan beban kerja aslinya tidak berubah.
     const demo = demoSessionId();
     return this.db.transaction(async () => {
@@ -619,6 +655,7 @@ export class ToolsService {
       if (!wo || ['selesai', 'dibatalkan'].includes(wo.status ?? '')) return { error: 'work order tidak tersedia', scheduled: false };
       if (manual && wo.technician_id !== manual.expectedTechnicianId) return { error: 'Penugasan sudah berubah. Perbarui pilihan sebelum menyimpan.', code: 409, scheduled: false };
       if (wo.technician && (!manual?.technicianId || manual.technicianId === wo.technician_id)) return { scheduled: true, technician: wo.technician.name, technician_id: wo.technician.id, scheduled_at: wo.scheduled_at, duplicate: true };
+      if (!manual && !await this.caseApproved(wo.case_id)) return { ...needsApproval(), scheduled: false };
       const candidates = manual?.technicianId
         ? await this.db.q('SELECT * FROM technicians WHERE id=$1 FOR UPDATE', [manual.technicianId])
         : await this.db.q("SELECT * FROM technicians t WHERE (available=true OR $4::text IS NOT NULL) AND skill=$1 AND ($2=false OR level='senior') AND ($3=true OR EXISTS (SELECT 1 FROM app_users u WHERE u.id=t.\"userId\" AND u.active=true AND u.role='teknisi')) AND NOT EXISTS (SELECT 1 FROM work_orders w WHERE w.technician_id=t.id AND w.demo_session_id IS NOT DISTINCT FROM $4::text AND w.status NOT IN ('selesai','dibatalkan')) ORDER BY id LIMIT 1 FOR UPDATE SKIP LOCKED", [a.skill, !!a.senior, !!demo || process.env.AUTH_ENABLED === 'false', demo]);
@@ -646,8 +683,10 @@ export class ToolsService {
   }
 
   // ---------------------------------------------------------- notifikasi
-  async send_notification(a: { recipient: string; message: string; channel?: string }) {
+  async send_notification(a: { recipient: string; message: string; channel?: string; case_id?: string }) {
     if (!a.message) return { error: 'pesan kosong' };
+    // Supervisor boleh dikabari untuk memutuskan; pesan ke teknisi sudah berarti penugasan.
+    if (a.recipient !== 'supervisor' && !await this.caseApproved(a.case_id)) return needsApproval();
     const channel = a.channel ?? 'telegram';
     if (demoSessionId()) return { recipient: a.recipient, status: 'disimulasikan', detail: 'Sesi demo tidak mengirim atau mencatat notifikasi.' };
     const enabled = channel === 'telegram' && !!CONFIG.TELEGRAM_BOT_TOKEN && !!CONFIG.TELEGRAM_CHAT_ID;
@@ -660,9 +699,9 @@ export class ToolsService {
     return this.db.transaction(async () => {
       const wo: any = await this.create_work_order({ pump_id: a.pump_id, title: `Eskalasi diagnosis ${a.pump_id}`, description: `Inspeksi oleh teknisi senior; perbaikan berisiko tetap membutuhkan persetujuan supervisor. ${a.summary}`, priority: 'tinggi', case_id: a.case_id, risk: 'sedang' }, true);
       if (!wo.id) return { error: wo.error ?? 'work order eskalasi gagal dibuat', work_order: wo };
-      const sched: any = await this.schedule_technician({ work_order_id: wo.id, skill: 'mekanik', senior: true });
-      const n = await this.send_notification({ recipient: sched.technician ?? 'supervisor', message: `ESKALASI ${a.pump_id}: ${a.summary}` });
-      return { work_order: wo, schedule: sched, notification: n };
+      // Inspeksi hanya dibuka; teknisinya dipilih supervisor.
+      const n = await this.send_notification({ recipient: 'supervisor', message: `ESKALASI ${a.pump_id}: ${a.summary}` });
+      return { work_order: wo, schedule: { ...needsApproval(), scheduled: false }, notification: n };
     });
   }
 

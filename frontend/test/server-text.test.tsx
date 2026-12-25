@@ -12,6 +12,9 @@ import { translate } from '../src/i18n/translate';
  */
 const ENTRY: Record<string, string[]> = {
   '{0} (skor {1})': ['(skor {0})'],
+  '{0}, notifikasi {1}': ['notifikasi disimulasikan', 'notifikasi diantrekan'],
+  '{0}, notifikasi gagal': ['notifikasi gagal'],
+  '{0} ({1}), risiko {2}': ['{0} ({1}%), risiko {2}'],
   '{0} tersedia': ['SP-{0} tersedia'],
   '{0} dibuat': ['WO-{0} dibuat'],
   '{0} (sudah ada)': ['WO-{0} (sudah ada)'],
@@ -48,8 +51,8 @@ describe('server sentences', () => {
   it('are all readable in the code (a step note built in a new way needs support in extract-server.mjs)', () => {
     // Each of these passes on sentences that are found where they are written.
     expect([...unknown].sort()).toEqual([
-      'agent/agent.service.ts: an.error', 'agent/agent.service.ts: conflictMsg', 'agent/agent.service.ts: data.error',
-      "agent/agent.service.ts: flags.join('; ')", "agent/agent.service.ts: notes.join('; ')", 'agent/agent.service.ts: summary',
+      'agent/agent.service.ts: DANGER', 'agent/agent.service.ts: an.error', 'agent/agent.service.ts: data.error',
+      "agent/agent.service.ts: flags.join('; ')", "agent/agent.service.ts: notes.join('; ')", 'agent/agent.service.ts: s', 'agent/agent.service.ts: sensorNotice(wo.id, pumpId, bad)', 'agent/agent.service.ts: state.question',
       'agent/llm.service.ts: res.text.slice(0, 600)',
     ]);
   });
@@ -68,6 +71,7 @@ describe('server sentences with real values', () => {
     ['Oleh supervisor', 'By supervisor'],
     ['Work order WO-0064 dibuat', 'Work order WO-0064 created'],
     ['Work order WO-0064 ditutup (selesai)', 'Work order WO-0064 closed (done)'],
+    ['WO-0012, notifikasi disimulasikan', 'WO-0012, notification simulated'],
     ['supervisor: disimulasikan', 'supervisor: simulated'],
     ["'oli panas' mendukung Pendingin oli tidak efisien; 'bocor' dinegasikan, menurunkan Kebocoran internal pompa", '"oli panas" supports Inefficient oil cooler; "bocor" is denied, which lowers Internal pump leak'],
     ['Model menilai 2 komponen menurun bersamaan: Kebocoran internal pompa, Pendingin oli tidak efisien.', 'The model sees 2 parts wearing at the same time: Internal pump leak, Inefficient oil cooler.'],

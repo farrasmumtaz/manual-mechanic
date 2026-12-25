@@ -694,7 +694,7 @@ export class MultiAgentOrchestrator {
         is_anomaly: isAnomaly,
         ml_label: mlLabel,
         ml_confidence: mlConfidence,
-        ml: { label: mlLabel, confidence: mlConfidence, is_anomaly: isAnomaly, probs },
+        ml: { label: mlLabel, confidence: mlConfidence, is_anomaly: isAnomaly, probs, out_of_range: cls.data?.out_of_range ?? [] },
         xai_status: xaiStatus,
         xai_non_causal_notice: 'Atribusi fitur SHAP bukan bukti kausalitas fisik.',
         llm_called: llmOut.usedLlm,

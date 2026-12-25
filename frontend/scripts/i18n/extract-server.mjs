@@ -6,15 +6,17 @@ import ts from 'typescript';
  * Sentences the server writes into the system's step notes, the email previews and the assistant's answers.
  * Values become {0}, {1}… and every choice inside a sentence gives its own variant.
  */
-const FILES = ['agent/agent.service.ts', 'agent/case.store.ts', 'agent/llm.service.ts', 'agent/evidence.analyzer.ts', 'agent/case-lifecycle.builder.ts', 'tools/tools.service.ts', 'ml/ml.service.ts', 'procurement/demo-session.service.ts', 'domain.ts'];
+const FILES = ['agent/agent.service.ts', 'agent/case.store.ts', 'agent/llm.service.ts', 'agent/evidence.analyzer.ts', 'agent/decision.policy.ts', 'agent/observation.ts', 'agent/case-lifecycle.builder.ts', 'tools/tools.service.ts', 'ml/ml.service.ts', 'procurement/demo-session.service.ts', 'domain.ts'];
 /** Lookup tables whose values end up inside a sentence. */
 const TABLES = new Set(['FAULT_LABEL', 'FAULT_PART', 'QUESTION']);
+/** Sentences shared by several server files. */
+const TEXTS = new Set(['HEAT_QUESTION', 'HEAT_SAFETY', 'DANGER', 'DANGER_UNIT', 'ESCALATION_FAILED']);
 /** Functions whose return value is shown as a sentence. */
-const WRITERS = new Set(['short', 'staleReading', 'summaryAfter', 'adviceFrom', 'savedAction', 'fleetStatus']);
+const WRITERS = new Set(['short', 'staleReading', 'summaryAfter', 'adviceFrom', 'savedAction', 'fleetStatus', 'clarifyingQuestion', 'escalationReason', 'sensorNotice']);
 /** Object fields shown as a sentence, by the file that writes them. */
 const FIELDS = { 'agent/agent.service.ts': ['message', 'error', 'summary', 'citation'], 'agent/case.store.ts': ['message'], 'agent/evidence.analyzer.ts': ['message', 'source', 'summary'], 'agent/case-lifecycle.builder.ts': ['label', 'detail', 'reason', 'root_cause', 'action'], 'procurement/demo-session.service.ts': ['summary'], 'tools/tools.service.ts': ['error', 'notice'] };
 /** Written by a person, a language model or a manual, so there is no fixed sentence to translate. */
-const FREE_TEXT = new Set(['text', 'note', 'final', 'res.text', 'c.root_cause', 'elsewhere.text']);
+const FREE_TEXT = new Set(['text', 'note', '...found', 'final', 'res.text', 'c.root_cause', 'elsewhere.text']);
 
 /** Codes such as 'auto' are not sentences. */
 const isText = (value) => !/^[a-z_]+$/.test(value) && /^\S/.test(value) && /\p{L}{3}/u.test(value.replace(/\{\d*\}/g, ''));
@@ -109,6 +111,7 @@ export function extractServer(root) {
       if (ts.isCallExpression(node)) {
         const call = node.expression.getText();
         if (/(^|\.)trace\.add$|^this\.add$/.test(call)) { take(node.arguments[1]); if (node.arguments[2] && !/^short\(/.test(node.arguments[2].getText())) take(node.arguments[2]); }
+        if (call === 'conflict') take(node.arguments[0]);
         if (call === 'askApproval') take(node.arguments[2]);
         if (/^(notes|flags|acts)\.push$/.test(call)) take(node.arguments[0]);
       }
@@ -126,12 +129,14 @@ export function extractServer(root) {
         let owner = node.parent;
         while (owner && !ts.isFunctionDeclaration(owner) && !ts.isMethodDeclaration(owner)) owner = owner.parent;
         const writer = owner?.name?.getText();
-        if (writer === 'answerFromManual') keepLines(forms(node.expression) ?? []);
+        if (writer === 'answerFromManual' || writer === 'areaReply') keepLines(forms(node.expression) ?? []);
         if (WRITERS.has(writer)) { const values = forms(node.expression); if (values) keep(values); }
         // decide() answers [status, summary, saved].
         if (writer === 'decide' && ts.isArrayLiteralExpression(node.expression)) take(node.expression.elements[1]);
       }
       if (ts.isVariableDeclaration(node) && TABLES.has(node.name.getText()) && node.initializer && ts.isObjectLiteralExpression(node.initializer)) node.initializer.properties.forEach((p) => take(p.initializer));
+      if (ts.isVariableDeclaration(node) && TEXTS.has(node.name.getText())) take(node.initializer);
+      if (ts.isVariableDeclaration(node) && node.name.getText() === 'text' && node.initializer && ts.isConditionalExpression(node.initializer)) keepLines(forms(node.initializer) ?? []);
       // Why the AI could not answer. The chat puts the reason between brackets, without its full stop.
       if (ts.isVariableDeclaration(node) && name === 'agent/llm.service.ts' && node.name.getText() === 'messages' && node.initializer && ts.isObjectLiteralExpression(node.initializer)) node.initializer.properties.forEach((p) => keep(forms(p.initializer).map((value) => value.replace(/\.$/, ''))));
       ts.forEachChild(node, visit);
