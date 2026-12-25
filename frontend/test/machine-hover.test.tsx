@@ -11,11 +11,11 @@ let hovered: Record<string, boolean> = {};
 let unmount: (() => void) | undefined;
 
 /** Two overlapping parts, like the pipes and pump on a real unit. */
-function FakeMachine({ id, z = 0 }: { id: string; z?: number }) {
+function FakeMachine({ id, x = 0, z = 0 }: { id: string; x?: number; z?: number }) {
   const hover = useMachineHover();
   hovered[id] = hover.hovered;
   return (
-    <group position={[0, 0, z]} {...hover.handlers}>
+    <group position={[x, 0, z]} {...hover.handlers}>
       <mesh position={[0, 0, 0]}><boxGeometry args={[4, 4, 0.1]} /></mesh>
       <mesh position={[1, 0, 1]}><boxGeometry args={[1, 1, 0.1]} /></mesh>
     </group>
@@ -64,6 +64,23 @@ describe('useMachineHover', () => {
     await moveTo(4, 4);
     expect(hovered.a).toBe(false);
     expect(canvas.style.cursor).toBe('');
+  });
+
+  it('turns off when the pointer leaves right after crossing onto another part', async () => {
+    const { canvas, moveTo } = await mount(<FakeMachine id="a" />);
+    await moveTo(-1, 0);
+    await moveTo(1, 0);
+    await moveTo(4, 4);
+    expect(hovered.a).toBe(false);
+    expect(canvas.style.cursor).toBe('');
+  });
+
+  it('never leaves a machine lit after the pointer crosses parts and moves to a neighbour', async () => {
+    const { moveTo } = await mount(<><FakeMachine id="left" x={-1.5} z={-3} /><FakeMachine id="right" x={1.5} /></>);
+    for (const [x, lit] of [[-3, 'left'], [-1.4, 'left'], [0.5, 'right'], [2.5, 'right'], [-1, 'left'], [-3, 'left'], [2.5, 'right'], [-0.9, 'left'], [4.8, '']] as const) {
+      await moveTo(x, 0);
+      expect(Object.keys(hovered).filter((id) => hovered[id]).join(), `at x=${x}`).toBe(lit);
+    }
   });
 
   it('highlights only the nearest of two machines under the pointer', async () => {

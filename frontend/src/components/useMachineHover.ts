@@ -1,12 +1,19 @@
 import { useThree, type ThreeEvent } from '@react-three/fiber';
 import { useEffect, useState } from 'react';
+import type { Object3D } from 'three';
+
+function isInside(object: Object3D | null, group: Object3D): boolean {
+  for (let node = object; node; node = node.parent) if (node === group) return true;
+  return false;
+}
 
 /**
  * Hover for a whole machine, which is made of many overlapping parts.
  *
- * Listens to move, not over. When the pointer crosses onto another part while the first one is still
- * behind it, stopPropagation makes react-three-fiber send "out" for the machine with no new "over",
- * so the highlight would drop until the next move. The move that follows "out" in the same event sets it again.
+ * Does not call stopPropagation. react-three-fiber remembers one part per hovered group, and stopping
+ * the event drops the group as soon as another of its parts comes in front: the highlight then blinks,
+ * or stays on because "out" never arrives. Every machine under the pointer gets the move instead, and
+ * only the one that owns the nearest part lights up.
  */
 export function useMachineHover() {
   const gl = useThree((state) => state.gl);
@@ -16,11 +23,10 @@ export function useMachineHover() {
     hovered,
     handlers: {
       onPointerMove: (event: ThreeEvent<PointerEvent>) => {
-        // Only the nearest machine lights up when two overlap on screen.
-        event.stopPropagation();
-        setHovered(true);
+        const nearest = isInside(event.intersections[0].object, event.eventObject);
+        setHovered(nearest);
         // While a button is held the map is being dragged and shows its own cursor.
-        if (!event.buttons) gl.domElement.style.cursor = 'pointer';
+        if (nearest && !event.buttons) gl.domElement.style.cursor = 'pointer';
       },
       onPointerOut: () => {
         setHovered(false);
