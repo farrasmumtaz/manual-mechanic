@@ -96,6 +96,7 @@
   --facility-bg: radial-gradient(ellipse at 50% 40%, #1E2531 0%, #0F1319 100%);
   --facility-meta-fg: #C4C8CD;
   --chip-bg: rgba(33, 40, 53, 0.95); --chip-fg: #EEF2F8; --chip-border: rgba(255, 255, 255, 0.14); --chip-shadow: 0 6px 16px -8px rgba(0, 0, 0, 0.7);
+  --logo-filter: brightness(0) invert(1);
   color-scheme: dark;
 }
 @media (prefers-color-scheme: dark) {
@@ -123,6 +124,7 @@
     --facility-bg: radial-gradient(ellipse at 50% 40%, #1E2531 0%, #0F1319 100%);
     --facility-meta-fg: #C4C8CD;
     --chip-bg: rgba(33, 40, 53, 0.95); --chip-fg: #EEF2F8; --chip-border: rgba(255, 255, 255, 0.14); --chip-shadow: 0 6px 16px -8px rgba(0, 0, 0, 0.7);
+    --logo-filter: brightness(0) invert(1);
     color-scheme: dark;
   }
 }
@@ -154,6 +156,8 @@ p { max-width: 75ch; }
 .rail { z-index: 30; }
 .rail-brand { display: flex; align-items: center; gap: 12px; padding: 4px 8px 22px; color: var(--text); text-decoration: none; font-weight: 600; font-size: 1rem; }
 .rail-logo { flex-shrink: 0; display: block; width: 36px; height: 36px; object-fit: contain; }
+/* The mark is one flat blue; on dark surfaces it turns white. */
+.rail-logo, .topbar-logo { filter: var(--logo-filter, none); }
 .rail-brand small { display: block; font-weight: 400; font-size: 0.72rem; color: var(--faint); }
 .rail-group { position: relative; display: grid; grid-template-columns: minmax(0, 1fr); gap: 4px; }
 .rail-group-label { padding: 14px 12px 6px; font-size: 0.72rem; font-weight: 500; color: var(--faint); }
@@ -192,7 +196,7 @@ p { max-width: 75ch; }
 .workspace-main { min-width: 0; display: flex; flex-direction: column; }
 .topbar { position: sticky; top: 0; z-index: 25; background: color-mix(in srgb, var(--bg) 86%, transparent); backdrop-filter: blur(14px); border-bottom: 0; }
 .topbar-in { display: flex; align-items: center; gap: 10px; height: var(--topbar-h); padding: 0 28px 0 0; max-width: none; }
-.topbar-logo { flex-shrink: 0; width: 46px; height: 46px; border-radius: 13px; }
+.topbar-logo { flex-shrink: 0; width: 46px; height: 46px; }
 .topbar-title { margin-left: 10px; font-weight: 500; font-size: 1.75rem; letter-spacing: -0.015em; white-space: nowrap; }
 .topbar .spacer { display: none; }
 .palette-trigger { display: inline-flex; align-items: center; gap: 10px; width: 320px; height: 46px; margin-left: auto; padding: 0 8px 0 18px; border: 1px solid var(--card-line); border-radius: 999px; background: var(--chrome); color: var(--faint); font: inherit; font-size: 0.88rem; cursor: pointer; transition: background 160ms var(--ease); }
