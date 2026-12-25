@@ -154,7 +154,6 @@
  "Mode berbasis observasi tidak menjalankan ML dan tidak menghasilkan confidence numerik.": "Der beobachtungsbasierte Modus nutzt kein ML und nennt keine Sicherheit in Zahlen.",
  "Penilaian bukti terstruktur": "Strukturierte Bewertung der Belege",
  "Penilaian bukti": "Bewertung der Belege",
- "status:": "Status:",
  "Konflik bukti (": "Widersprüchliche Belege (",
  "(heuristik)": "(heuristisch)",
  "Celah bukti (": "Fehlende Belege (",
@@ -2138,5 +2137,16 @@
  "Bagian {0}, halaman {1}": "Abschnitt {0}, Seite {1}",
  "Tidak ada bagian manual yang cukup cocok dengan gangguan ini.": "Kein Abschnitt des Handbuchs passt gut genug zu dieser Störung.",
  "Angka sensor berasal dari simulasi berbasis dataset UCI, bukan data operasi produk acuan ini.": "Die Sensorwerte stammen aus einer Simulation auf Basis des UCI-Datensatzes, nicht aus Betriebsdaten dieses Referenzprodukts.",
- "Manual pabrikan yang berlaku ditemukan, tetapi bagian yang cocok tidak memuat langkah tindakan. Minta tinjauan teknis sebelum perbaikan.": "Das zutreffende Herstellerhandbuch wurde gefunden, aber der passende Abschnitt enthält keine Arbeitsschritte. Bitten Sie vor einer Reparatur um eine technische Prüfung."
+ "Manual pabrikan yang berlaku ditemukan, tetapi bagian yang cocok tidak memuat langkah tindakan. Minta tinjauan teknis sebelum perbaikan.": "Das zutreffende Herstellerhandbuch wurde gefunden, aber der passende Abschnitt enthält keine Arbeitsschritte. Bitten Sie vor einer Reparatur um eine technische Prüfung.",
+ "Status:": "Status:",
+ "Sensor perlu diperiksa dulu": "Sensor muss zuerst geprüft werden",
+ "Tidak ada gangguan terdeteksi": "Keine Störung erkannt",
+ "Perlu jawaban teknisi": "Antwort des Technikers nötig",
+ "Perlu ditinjau orang": "Prüfung durch einen Menschen nötig",
+ "Siap diputuskan supervisor": "Bereit für die Entscheidung des Supervisors",
+ "Tinjauan perbaikan": "Reparaturprüfung",
+ "belum ada": "noch nicht vorhanden",
+ "dilewati": "übersprungen",
+ "tidak valid": "ungültig",
+ "belum terverifikasi": "noch nicht verifiziert"
 }

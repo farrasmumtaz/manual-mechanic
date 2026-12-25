@@ -154,7 +154,6 @@
  "Mode berbasis observasi tidak menjalankan ML dan tidak menghasilkan confidence numerik.": "El modo por observación no ejecuta ML ni da una confianza numérica.",
  "Penilaian bukti terstruktur": "Evaluación estructurada de la evidencia",
  "Penilaian bukti": "Evaluación de la evidencia",
- "status:": "estado:",
  "Konflik bukti (": "Evidencia contradictoria (",
  "(heuristik)": "(heurístico)",
  "Celah bukti (": "Lagunas de evidencia (",
@@ -2138,5 +2137,16 @@
  "Bagian {0}, halaman {1}": "Sección {0}, página {1}",
  "Tidak ada bagian manual yang cukup cocok dengan gangguan ini.": "Ninguna sección del manual se ajusta lo suficiente a esta falla.",
  "Angka sensor berasal dari simulasi berbasis dataset UCI, bukan data operasi produk acuan ini.": "Los valores de los sensores provienen de una simulación basada en el conjunto de datos UCI, no de datos de operación de este producto de referencia.",
- "Manual pabrikan yang berlaku ditemukan, tetapi bagian yang cocok tidak memuat langkah tindakan. Minta tinjauan teknis sebelum perbaikan.": "Se encontró el manual del fabricante aplicable, pero la sección correspondiente no incluye pasos de actuación. Pida una revisión técnica antes de reparar."
+ "Manual pabrikan yang berlaku ditemukan, tetapi bagian yang cocok tidak memuat langkah tindakan. Minta tinjauan teknis sebelum perbaikan.": "Se encontró el manual del fabricante aplicable, pero la sección correspondiente no incluye pasos de actuación. Pida una revisión técnica antes de reparar.",
+ "Status:": "Estado:",
+ "Sensor perlu diperiksa dulu": "Primero hay que revisar el sensor",
+ "Tidak ada gangguan terdeteksi": "No se detectó ninguna falla",
+ "Perlu jawaban teknisi": "Falta la respuesta del técnico",
+ "Perlu ditinjau orang": "Necesita revisión humana",
+ "Siap diputuskan supervisor": "Listo para la decisión del supervisor",
+ "Tinjauan perbaikan": "Revisión de la reparación",
+ "belum ada": "aún no disponible",
+ "dilewati": "omitido",
+ "tidak valid": "no válido",
+ "belum terverifikasi": "aún sin verificar"
 }

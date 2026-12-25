@@ -264,7 +264,7 @@ export function CaseDetail({ id, role, labels, flash, onChanged, overview, updat
             <div className="row wrap" style={{ justifyContent: 'space-between' }}>
               <b>Penilaian bukti</b>
               <span className="sub mono">
-                status: {c.evidence_summary.diagnosis_status}
+                Status: {DIAGNOSIS_STATUS[c.evidence_summary.diagnosis_status] ?? c.evidence_summary.diagnosis_status}
                 {c.evidence_summary.ml_confidence != null ? ` · ML ${pct(c.evidence_summary.ml_confidence)}` : ''}
               </span>
             </div>
@@ -295,7 +295,7 @@ export function CaseDetail({ id, role, labels, flash, onChanged, overview, updat
                 <ul>
                   {c.evidence_summary.gaps.map((g, idx) => (
                     <li key={idx}>
-                      <span className="plate">{g.affected_decision}</span> · {g.message}
+                      <span className="plate">{AFFECTED[g.affected_decision] ?? g.affected_decision}</span> · {g.message}
                     </li>
                   ))}
                 </ul>
@@ -306,7 +306,7 @@ export function CaseDetail({ id, role, labels, flash, onChanged, overview, updat
               <ul>
                 {c.evidence_summary.items.map((item) => (
                   <li key={item.id}>
-                    <span className="mono">{item.id}</span> · {item.source} ({item.status}): {item.summary}
+                    <span className="mono">{item.id}</span> · {item.source} ({ITEM_STATUS[item.status] ?? item.status}): {item.summary}
                   </li>
                 ))}
               </ul>
@@ -390,6 +390,12 @@ export function CaseDetail({ id, role, labels, flash, onChanged, overview, updat
   </div>;
 }
 
+const DIAGNOSIS_STATUS: Record<string, string> = {
+  blocked_sensor: 'Sensor perlu diperiksa dulu', normal: 'Tidak ada gangguan terdeteksi', needs_clarification: 'Perlu jawaban teknisi',
+  needs_human_review: 'Perlu ditinjau orang', ready: 'Siap diputuskan supervisor',
+};
+const AFFECTED: Record<string, string> = { diagnosis: 'Diagnosis', maintenance_review: 'Tinjauan perbaikan', procurement: 'Pengadaan' };
+const ITEM_STATUS: Record<string, string> = { available: 'tersedia', missing: 'belum ada', skipped: 'dilewati', invalid: 'tidak valid', unverified: 'belum terverifikasi' };
 const SUFFICIENCY = {
   sufficient: 'Bukti cukup untuk ditinjau supervisor.',
   insufficient: 'Bukti belum lengkap. Lihat celah bukti di bawah.',

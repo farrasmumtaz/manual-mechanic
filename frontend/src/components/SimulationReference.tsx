@@ -4,7 +4,7 @@ import type { SimulationReference as Reference } from '../types';
 export default function SimulationReference({ reference }: { reference: Reference }) {
   const { product, document: doc } = reference;
   return (
-    <section className="callout" aria-label="Referensi untuk simulasi">
+    <section className="callout simulation-reference" aria-label="Referensi untuk simulasi">
       <b>Referensi untuk simulasi</b>
       <p>Mesin ini simulasi. Manual ini hanya contoh acuan, bukan bukti bahwa produknya terpasang. Isinya tidak memengaruhi diagnosis, persetujuan, atau pembelian.</p>
       <dl className="facility-facts">
@@ -19,10 +19,10 @@ export default function SimulationReference({ reference }: { reference: Referenc
         ? <ul className="compact-list">{reference.sections.map((s) => (
           <li key={s.citation}>
             <strong>{s.heading}</strong> <span className="sub">{`Bagian ${s.location?.section ?? s.locator}, halaman ${s.location?.printed_page ?? s.location?.pdf_page ?? '-'}`}</span>
-            <div>{s.text.startsWith(`${s.heading}.`) ? s.text.slice(s.heading.length + 1).trim() : s.text}</div>
+            <div className="simulation-quote">{s.text.startsWith(`${s.heading}.`) ? s.text.slice(s.heading.length + 1).trim() : s.text}</div>
           </li>))}</ul>
         : <p>Tidak ada bagian manual yang cukup cocok dengan gangguan ini.</p>}
-      <p className="sub">Angka sensor berasal dari simulasi berbasis dataset UCI, bukan data operasi produk acuan ini.</p>
+      <p className="sub simulation-note">Angka sensor berasal dari simulasi berbasis dataset UCI, bukan data operasi produk acuan ini.</p>
       <a href={doc.url} target="_blank" rel="noreferrer">Buka sumbernya (tab baru)</a>
     </section>
   );

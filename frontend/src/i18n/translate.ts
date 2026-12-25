@@ -78,7 +78,7 @@ const SHARE = /^(.*\p{L}\S*) (\d+%)$/u;
 const SCORE = /^([\s\S]*) (\(skor -?[\d.]+\))$/;
 
 /** Where a source is found. The title of a manual stays as it is printed on the manual. */
-const PLACE = /, (bagian|halaman PDF|halaman cetak|referensi umum)(?= [\d.]+(?:[,.)]|$)|\.?$)/g;
+const PLACE = /, (bagian|halaman PDF|halaman cetak|referensi umum)(?= (?:[A-Z]+-)?[\d.]+(?:[/-]\d+)?(?:[,.)]|$)|\.?$)/g;
 
 /** Text with an entry of its own, or a pattern that leaves no loose sentence in between. */
 function certain(text: string): boolean {

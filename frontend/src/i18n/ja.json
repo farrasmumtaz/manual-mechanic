@@ -154,7 +154,6 @@
  "Mode berbasis observasi tidak menjalankan ML dan tidak menghasilkan confidence numerik.": "観察ベースのモードではMLを実行せず、数値の確信度も示しません。",
  "Penilaian bukti terstruktur": "構造化された証拠の評価",
  "Penilaian bukti": "証拠の評価",
- "status:": "状態：",
  "Konflik bukti (": "矛盾する証拠（",
  "(heuristik)": "（経験則）",
  "Celah bukti (": "証拠の不足（",
@@ -2138,5 +2137,16 @@
  "Bagian {0}, halaman {1}": "第{0}節、{1}ページ",
  "Tidak ada bagian manual yang cukup cocok dengan gangguan ini.": "この不具合に十分合う箇所はマニュアルにありません。",
  "Angka sensor berasal dari simulasi berbasis dataset UCI, bukan data operasi produk acuan ini.": "センサー値は UCI データセットに基づくシミュレーションのもので、この参考製品の運転データではありません。",
- "Manual pabrikan yang berlaku ditemukan, tetapi bagian yang cocok tidak memuat langkah tindakan. Minta tinjauan teknis sebelum perbaikan.": "該当するメーカーのマニュアルは見つかりましたが、一致した箇所に作業手順がありません。修理の前に技術レビューを依頼してください。"
+ "Manual pabrikan yang berlaku ditemukan, tetapi bagian yang cocok tidak memuat langkah tindakan. Minta tinjauan teknis sebelum perbaikan.": "該当するメーカーのマニュアルは見つかりましたが、一致した箇所に作業手順がありません。修理の前に技術レビューを依頼してください。",
+ "Status:": "状態:",
+ "Sensor perlu diperiksa dulu": "先にセンサーの点検が必要",
+ "Tidak ada gangguan terdeteksi": "異常は検出されていません",
+ "Perlu jawaban teknisi": "技術者の回答が必要",
+ "Perlu ditinjau orang": "人による確認が必要",
+ "Siap diputuskan supervisor": "監督者の判断待ち",
+ "Tinjauan perbaikan": "修理の確認",
+ "belum ada": "まだありません",
+ "dilewati": "省略",
+ "tidak valid": "無効",
+ "belum terverifikasi": "未確認"
 }

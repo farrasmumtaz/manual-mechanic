@@ -600,6 +600,11 @@ button:focus-visible, a:focus-visible, summary:focus-visible { outline: 2px soli
 .component-detail-body { display: grid; gap: 10px; margin-top: 8px; }
 .component-section h4 { margin: 0 0 6px; font-size: 13px; }
 .compact-list { margin: 4px 0 0; padding-left: 18px; display: grid; gap: 4px; font-size: 13px; }
+.simulation-reference .facility-facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); column-gap: 16px; }
+.simulation-reference .facility-facts > div:first-child { grid-column: 1 / -1; }
+.simulation-reference .compact-list { gap: 12px; font-size: inherit; }
+.simulation-quote { max-width: 75ch; margin-top: 4px; line-height: 1.6; }
+.simulation-reference .simulation-note { margin: 16px 0 8px; }
 .procurement-page > .card { margin-top: 16px; }
 .sensor-group-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; padding: 6px 0 10px; }
 

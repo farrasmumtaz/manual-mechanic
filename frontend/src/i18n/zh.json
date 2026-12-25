@@ -154,7 +154,6 @@
  "Mode berbasis observasi tidak menjalankan ML dan tidak menghasilkan confidence numerik.": "基于观察的模式不运行 ML，也不给出数值置信度。",
  "Penilaian bukti terstruktur": "结构化证据评估",
  "Penilaian bukti": "证据评估",
- "status:": "状态：",
  "Konflik bukti (": "证据冲突（",
  "(heuristik)": "（启发式）",
  "Celah bukti (": "证据缺口（",
@@ -2138,5 +2137,16 @@
  "Bagian {0}, halaman {1}": "第 {0} 节，第 {1} 页",
  "Tidak ada bagian manual yang cukup cocok dengan gangguan ini.": "手册中没有与此故障足够匹配的章节。",
  "Angka sensor berasal dari simulasi berbasis dataset UCI, bukan data operasi produk acuan ini.": "传感器数值来自基于 UCI 数据集的模拟，并非该参考产品的运行数据。",
- "Manual pabrikan yang berlaku ditemukan, tetapi bagian yang cocok tidak memuat langkah tindakan. Minta tinjauan teknis sebelum perbaikan.": "已找到适用的制造商手册，但匹配的章节不含操作步骤。维修前请先进行技术审查。"
+ "Manual pabrikan yang berlaku ditemukan, tetapi bagian yang cocok tidak memuat langkah tindakan. Minta tinjauan teknis sebelum perbaikan.": "已找到适用的制造商手册，但匹配的章节不含操作步骤。维修前请先进行技术审查。",
+ "Status:": "状态：",
+ "Sensor perlu diperiksa dulu": "需要先检查传感器",
+ "Tidak ada gangguan terdeteksi": "未检测到故障",
+ "Perlu jawaban teknisi": "需要技术员答复",
+ "Perlu ditinjau orang": "需要人工审核",
+ "Siap diputuskan supervisor": "可由主管决定",
+ "Tinjauan perbaikan": "维修审核",
+ "belum ada": "尚无",
+ "dilewati": "已跳过",
+ "tidak valid": "无效",
+ "belum terverifikasi": "尚未验证"
 }

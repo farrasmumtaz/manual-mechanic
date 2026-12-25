@@ -154,7 +154,6 @@
  "Mode berbasis observasi tidak menjalankan ML dan tidak menghasilkan confidence numerik.": "Observation-based mode does not run ML and gives no numeric confidence.",
  "Penilaian bukti terstruktur": "Structured evidence assessment",
  "Penilaian bukti": "Evidence assessment",
- "status:": "status:",
  "Konflik bukti (": "Conflicting evidence (",
  "(heuristik)": "(heuristic)",
  "Celah bukti (": "Evidence gaps (",
@@ -2138,5 +2137,16 @@
  "Bagian {0}, halaman {1}": "Section {0}, page {1}",
  "Tidak ada bagian manual yang cukup cocok dengan gangguan ini.": "No section of the manual fits this fault well enough.",
  "Angka sensor berasal dari simulasi berbasis dataset UCI, bukan data operasi produk acuan ini.": "The sensor values come from a simulation based on the UCI dataset, not from operating data of this reference product.",
- "Manual pabrikan yang berlaku ditemukan, tetapi bagian yang cocok tidak memuat langkah tindakan. Minta tinjauan teknis sebelum perbaikan.": "The manufacturer manual that applies was found, but the matching section contains no action steps. Ask for a technical review before any repair."
+ "Manual pabrikan yang berlaku ditemukan, tetapi bagian yang cocok tidak memuat langkah tindakan. Minta tinjauan teknis sebelum perbaikan.": "The manufacturer manual that applies was found, but the matching section contains no action steps. Ask for a technical review before any repair.",
+ "Status:": "Status:",
+ "Sensor perlu diperiksa dulu": "Sensor needs a check first",
+ "Tidak ada gangguan terdeteksi": "No fault detected",
+ "Perlu jawaban teknisi": "Needs the technician's answer",
+ "Perlu ditinjau orang": "Needs human review",
+ "Siap diputuskan supervisor": "Ready for the supervisor to decide",
+ "Tinjauan perbaikan": "Repair review",
+ "belum ada": "not available yet",
+ "dilewati": "skipped",
+ "tidak valid": "not valid",
+ "belum terverifikasi": "not verified yet"
 }

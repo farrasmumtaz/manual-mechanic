@@ -5,6 +5,8 @@ import { api } from '../src/api';
 import Cases from '../src/components/Cases';
 import ComponentDetailPanel from '../src/components/ComponentDetailPanel';
 import KnowledgeBase from '../src/components/KnowledgeBase';
+import en from '../src/i18n/en.json';
+import { setDictionary, translate } from '../src/i18n/translate';
 import { queryClient } from '../src/queryClient';
 import type { SimulationReference } from '../src/types';
 
@@ -61,6 +63,37 @@ test('a case shows the reference only when the server sends one', async () => {
   view();
   await vi.waitFor(() => expect(context).toHaveBeenCalledTimes(2));
   expect(screen.queryByRole('region', { name: 'Referensi untuk simulasi' })).toBeNull();
+});
+
+test('the case names evidence states in words instead of stored codes, in both languages', async () => {
+  const kase = { id: 'C-1', pump_id: 'Pump-01', status: 'menunggu_persetujuan', fault: 'pump', confidence: 0.93, risk: 'sedang', summary: 'Uji', created_at: 1797400000, mode: 'policy', trace: [], evidence_summary: {
+    schema_version: '1.0', assessed_at: 1, diagnosis_status: 'needs_human_review', needs_clarification: false, has_significant_conflict: false, ml_confidence: null, conflicts: [],
+    items: [{ id: 'EV-1', kind: 'manual', source: 'Basis Pengetahuan', status: 'missing', summary: 'Kosong' }],
+    gaps: ['diagnosis', 'maintenance_review', 'procurement'].map((affected_decision) => ({ code: 'X', severity: 'info', affected_decision, message: 'Celah' })) } };
+  vi.spyOn(api, 'casesPage').mockResolvedValue({ items: [kase], total: 1, page: 1, pageSize: 20 } as never);
+  vi.spyOn(api, 'getCase').mockResolvedValue(kase as never);
+  vi.spyOn(api, 'caseContext').mockResolvedValue({ related: [], orders: [], recent_closed: [], preview: null } as never);
+  const text = async (name: string) => {
+    render(<Cases role="teknisi" labels={{}} flash={vi.fn()} selected="C-1" onSelect={vi.fn()} onClear={vi.fn()} onChanged={vi.fn()} />);
+    return (await screen.findByRole('region', { name })).textContent;
+  };
+  const id = await text('Penilaian bukti terstruktur');
+  for (const words of ['Status: Perlu ditinjau orang', 'Diagnosis', 'Tinjauan perbaikan', 'Pengadaan', '(belum ada)']) expect(id).toContain(words);
+  expect(id).not.toMatch(/needs_human_review|maintenance_review|procurement|missing/);
+  cleanup();
+  setDictionary('en', en);
+  try {
+    const translated = await text(en['Penilaian bukti terstruktur']);
+    for (const words of ['Status: Needs human review', 'Repair review', 'Procurement', '(not available yet)']) expect(translated).toContain(words);
+  } finally { setDictionary('id', {}); }
+});
+
+test('page numbers written as part of a total are translated, the manual title is not', () => {
+  setDictionary('en', en);
+  try {
+    expect(translate('Manual halaman A, RE 1, rev. 04.2018, bagian 14.2, halaman PDF 55, halaman cetak 55/60')).toBe('Manual halaman A, RE 1, rev. 04.2018, section 14.2, PDF page 55, printed page 55/60');
+    for (const [from, to] of [['halaman cetak 6', 'printed page 6'], ['halaman cetak 3-12', 'printed page 3-12'], ['halaman cetak AI-3', 'printed page AI-3']]) expect(translate(`Manual, ${from}`)).toBe(`Manual, ${to}`);
+  } finally { setDictionary('id', {}); }
 });
 
 test('the library claims a verified match only for verified identities', async () => {

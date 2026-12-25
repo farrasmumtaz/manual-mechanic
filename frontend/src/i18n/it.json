@@ -154,7 +154,6 @@
  "Mode berbasis observasi tidak menjalankan ML dan tidak menghasilkan confidence numerik.": "La modalità basata sull'osservazione non usa il ML e non fornisce una sicurezza numerica.",
  "Penilaian bukti terstruktur": "Valutazione strutturata delle prove",
  "Penilaian bukti": "Valutazione delle prove",
- "status:": "stato:",
  "Konflik bukti (": "Prove contrastanti (",
  "(heuristik)": "(euristica)",
  "Celah bukti (": "Lacune nelle prove (",
@@ -2138,5 +2137,16 @@
  "Bagian {0}, halaman {1}": "Sezione {0}, pagina {1}",
  "Tidak ada bagian manual yang cukup cocok dengan gangguan ini.": "Nessuna sezione del manuale è abbastanza pertinente a questo guasto.",
  "Angka sensor berasal dari simulasi berbasis dataset UCI, bukan data operasi produk acuan ini.": "I valori dei sensori provengono da una simulazione basata sul dataset UCI, non da dati operativi di questo prodotto di riferimento.",
- "Manual pabrikan yang berlaku ditemukan, tetapi bagian yang cocok tidak memuat langkah tindakan. Minta tinjauan teknis sebelum perbaikan.": "È stato trovato il manuale del produttore applicabile, ma la sezione pertinente non contiene azioni da eseguire. Richieda una revisione tecnica prima della riparazione."
+ "Manual pabrikan yang berlaku ditemukan, tetapi bagian yang cocok tidak memuat langkah tindakan. Minta tinjauan teknis sebelum perbaikan.": "È stato trovato il manuale del produttore applicabile, ma la sezione pertinente non contiene azioni da eseguire. Richieda una revisione tecnica prima della riparazione.",
+ "Status:": "Stato:",
+ "Sensor perlu diperiksa dulu": "Prima va controllato il sensore",
+ "Tidak ada gangguan terdeteksi": "Nessun guasto rilevato",
+ "Perlu jawaban teknisi": "Serve la risposta del tecnico",
+ "Perlu ditinjau orang": "Serve una verifica umana",
+ "Siap diputuskan supervisor": "Pronto per la decisione del supervisore",
+ "Tinjauan perbaikan": "Verifica della riparazione",
+ "belum ada": "non ancora disponibile",
+ "dilewati": "saltato",
+ "tidak valid": "non valido",
+ "belum terverifikasi": "non ancora verificato"
 }
