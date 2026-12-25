@@ -1,0 +1,103 @@
+{
+  "slug": "cytropac_re51055_b_summary",
+  "title": "Ringkasan Faktual Manual Unit Tenaga Hidrolik CytroPac (RE 51055-B/06.17)",
+  "scope": "specific",
+  "manufacturer": "Bosch Rexroth",
+  "publisher": "Bosch Rexroth AG",
+  "source_host": "TMTS (www.tmts.tw)",
+  "document_number": "RE 51055-B",
+  "revision": "06.17",
+  "url": "https://www.tmts.tw/storage/files/1ff5b0f42197.pdf",
+  "source_sha256": "8ad1b46cc37de1ca21fa8f33f9d4cc1ea1b9477ee8df8b6d19334ff0c3aadf4b",
+  "rights_status": "factual_summary_only",
+  "applicability": [],
+  "product_names": [
+    "CytroPac"
+  ],
+  "sections": [
+    {
+      "section": "2.6",
+      "heading": "Keselamatan sebelum perawatan CytroPac",
+      "pdf_page": 13,
+      "printed_page": "13/84",
+      "summary": "Ringkasan ini bukan pengganti dokumen resmi. Pastikan komponen hidrolik tidak bertekanan, listrik mati, dan sistem tidak dapat menyala kembali. Tunggu sedikitnya 30 menit agar muatan kapasitor habis. Bila oli bocor, segera matikan sistem; jangan menahan semburan oli dengan kain."
+    },
+    {
+      "section": "8.1.2",
+      "heading": "Pengisian oli CytroPac",
+      "pdf_page": 46,
+      "printed_page": "46/84",
+      "summary": "Tekanan pengisian paling tinggi 2 bar dan permukaan oli harus berada di antara tanda pada indikator. Oli baru dari drum sering belum memenuhi kelas kebersihan, jadi manual menganjurkan unit pengisi khusus atau stasiun filter halus 10 mikrometer."
+    },
+    {
+      "section": "8.1.5",
+      "heading": "Tanda udara sudah terbuang dari sistem",
+      "pdf_page": 47,
+      "printed_page": "47/84",
+      "summary": "Pembuangan udara dianggap selesai bila oli di tangki tidak berbusa, aktuator tidak bergerak tersendat, dan tidak ada bunyi tidak wajar. Udara dibuang pada titik tertinggi komponen hidrolik."
+    },
+    {
+      "section": "10",
+      "heading": "Tanda awal keausan dari suhu dan filter",
+      "pdf_page": 56,
+      "printed_page": "56/84",
+      "summary": "Suhu yang naik perlahan atau filter yang makin cepat kotor menandakan kemungkinan keausan pompa dan seal atau penuaan oli, sehingga komponen terkait perlu diperiksa. Suhu yang melonjak tiba-tiba memerlukan pemeriksaan segera."
+    },
+    {
+      "section": "10.3",
+      "heading": "Arti lampu LED berkedip",
+      "pdf_page": 57,
+      "printed_page": "57/84",
+      "summary": "Pada konfigurasi Advanced dan Premium: hijau berarti normal, hijau dengan kedip kuning berarti peringatan, merah dengan kedip kuning berarti gangguan. Jumlah kedip: satu untuk filter oli, dua untuk level oli, tiga untuk suhu oli, empat untuk penggantian oli, lima untuk hal lain."
+    },
+    {
+      "section": "10.4",
+      "heading": "Jadwal perawatan CytroPac",
+      "pdf_page": 58,
+      "printed_page": "58/84",
+      "summary": "Setiap enam bulan: periksa kebocoran, retak, bekas benturan, dan korosi, serta periksa nilai tekanan. Setiap tahun: periksa komponen listrik, periksa mutu oli lewat sampel, ganti elemen filter saluran balik, dan periksa atau ganti filter pengisian dan pernapasan tangki. Oli diganti pada 20.000 jam operasi. Komponen aus diganti lebih awal bila kondisinya menuntut."
+    },
+    {
+      "section": "10.5.2",
+      "heading": "Level oli terlalu tinggi atau terlalu rendah",
+      "pdf_page": 59,
+      "printed_page": "59/84",
+      "summary": "Level yang terlalu rendah: cari dan perbaiki kebocoran, lalu isi sampai level yang benar. Level yang terlalu tinggi dapat berasal dari pemuaian karena panas atau air yang masuk. Bila dicurigai air, tutup katup air pendingin dan ambil sampel oli dari dasar tangki; bila terbukti, hentikan mesin dengan aman, perbaiki penyebabnya, lalu bersihkan atau ganti oli."
+    },
+    {
+      "section": "10.5.4",
+      "heading": "Mengganti elemen filter saluran balik",
+      "pdf_page": 60,
+      "printed_page": "60/84",
+      "summary": "Siapkan wadah, buang tekanan, dan cegah unit menyala. Buka klip pegas, lepas tutup filter, tarik elemen lama, pasang elemen baru, lalu kunci kembali tutupnya. Bila indikator kotor tidak pernah berubah selama beberapa kali pemeriksaan, olinya mungkin memang bersih, tetapi periksa juga kemungkinan indikator atau elemen filter rusak."
+    },
+    {
+      "section": "15.1.1",
+      "heading": "CytroPac berisik",
+      "pdf_page": 70,
+      "printed_page": "70/84",
+      "summary": "Kemungkinan penyebab: oli di tangki kurang, unit berdiri di permukaan yang bergetar, atau unit tersambung ke mesin dengan pipa kaku. Periksa level oli dan kebocoran, pastikan dudukan stabil, dan gunakan selang untuk sambungan ke mesin."
+    },
+    {
+      "section": "15.1.1",
+      "heading": "Tekanan tidak tercapai atau aliran kurang",
+      "pdf_page": 70,
+      "printed_page": "70/84",
+      "summary": "Manual menyebut batas kecepatan yang disetel terlalu rendah. Tekanan kerja yang salah dapat berasal dari nilai perintah tekanan yang keliru atau selang yang ukurannya terlalu kecil. Perubahan parameter mengikuti panduan Sytronix, dan kecepatan maksimum yang diizinkan untuk aplikasi tidak boleh dilampaui."
+    },
+    {
+      "section": "15.1.1",
+      "heading": "Suhu oli CytroPac terlalu tinggi",
+      "pdf_page": 71,
+      "printed_page": "71/84",
+      "summary": "Kemungkinan penyebab: daya pendingin kurang, aliran air pendingin kurang atau airnya terlalu panas, endapan di penukar panas, katup pelepas tekanan disetel terlalu rendah, sumber panas di dekat unit, atau komponen aus. Manual meminta katup pelepas tekanan disetel 10 persen di atas tekanan kerja."
+    },
+    {
+      "section": "16",
+      "heading": "Batas suhu dan kebersihan oli CytroPac",
+      "pdf_page": 73,
+      "printed_page": "73/84",
+      "summary": "Rentang suhu oli 10 sampai 65 derajat Celsius; peringatan pada 60 dan batas penghentian unit pada 65 derajat Celsius. Pada konfigurasi Basic, kontrol mesin yang harus memastikan unit berhenti (halaman 59). Kebersihan oli paling buruk kelas 20/18/15 menurut ISO 4406. Tekanan kerja maksimum 240 bar. Oli mineral yang disebut manual: HLP ISO VG 32 atau VG 46."
+    }
+  ]
+}

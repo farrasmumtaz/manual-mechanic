@@ -221,20 +221,22 @@ export class ToolsService {
   async productManual(mention: string, query = mention, k = 3): Promise<{ title: string; notice: string; sections: string[]; results: Hit[] } | null> {
     const named = (word: string) => new RegExp(`\\b${word}(?![a-z])`, 'i').test(mention);
     const documents = (await this.rag.listKnowledgeDocuments()).filter((doc) => doc.scope === 'specific').map((doc) => ({
-      ...doc, code: /\b([A-Z]{3,})(?:\.*-| )\d+X\b/.exec(doc.title)?.[1] ?? '', brand: (doc.manufacturer ?? '').split(/\s+/).filter((word) => word.length > 3),
+      ...doc, codes: [/\b([A-Z]{3,})(?:\.*-| )\d+X\b/.exec(doc.title)?.[1] ?? '', ...doc.product_names].filter(Boolean), brand: (doc.manufacturer ?? '').split(/\s+/).filter((word) => word.length > 3),
     }));
-    const byCode = documents.filter((doc) => doc.code && named(doc.code));
+    const byCode = documents.filter((doc) => doc.codes.some(named));
     const matches = byCode.length ? byCode : documents.filter((doc) => doc.brand.some(named));
     if (!matches.length) return null;
     // Nama produk ada di semua bagian manualnya, jadi dibuang agar skor mencerminkan isi pertanyaan.
-    const content = query.replace(new RegExp(`\\b(?:${matches.flatMap((doc) => [doc.code, ...doc.brand]).filter(Boolean).join('|')})(?![a-z])`, 'gi'), ' ');
+    const content = query.replace(new RegExp(`\\b(?:${matches.flatMap((doc) => [...doc.codes, ...doc.brand]).join('|')})(?![a-z])`, 'gi'), ' ');
     const ranked = (await Promise.all(matches.map((doc) => this.rag.exploreKnowledge(content, { document_number: doc.document_number ?? undefined, scope: 'specific', source_kind: 'manual', k }))))
       .flatMap((found) => found.hits).sort((a, b) => b.score - a.score);
     // Bagian yang tidak cocok kata ikut di belakang (skor 0): istilah manual bisa berbeda, misalnya "shaft sealing ring" untuk seal poros.
     const found = new Set(ranked.map((hit) => hit.citation));
     const rest = (await Promise.all(matches.map((doc) => this.rag.readManual(doc.file)))).flat().filter((hit) => !found.has(hit.citation));
     const results = [...ranked, ...rest].slice(0, k);
-    const title = matches.map((doc) => doc.title).join('; ');
+    // Satu merek bisa punya banyak manual, jadi label hanya menyebut manual yang benar-benar cocok dengan pertanyaan.
+    const cited = new Set(results.filter((hit) => hit.score >= 0.05).map((hit) => hit.source));
+    const title = matches.map((doc) => doc.title).filter((name) => !cited.size || cited.has(name)).join('; ');
     return {
       title, results, sections: matches.flatMap((doc) => doc.sections.map((section) => section.heading)),
       notice: `Khusus ${title}. Belum tentu cocok dengan unit Anda: cocokkan tipe pada pelat unit dan ikuti manual resmi pabrikan.`,

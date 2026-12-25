@@ -1,0 +1,86 @@
+{
+  "slug": "navedtra_12964_summary",
+  "title": "Ringkasan Faktual Oli dan Filter Hidrolik (Fluid Power, NAVEDTRA 12964/07.1990)",
+  "scope": "general",
+  "manufacturer": "US Navy",
+  "publisher": "Naval Education and Training Command",
+  "source_host": "TeachEngineering (teachengineering.org)",
+  "document_number": "NAVEDTRA 12964",
+  "revision": "07.1990",
+  "url": "https://www.teachengineering.org/content/pur_/lessons/pur_fluidpower_less1/pur_fluidpower_lesson01_trainingmanualfluidpower.pdf",
+  "source_sha256": "88b4d72cd36eb4a73637507df2afa9e71e6f022d1f6d19a465b33b5627d257c9",
+  "rights_status": "factual_summary_only",
+  "applicability": [],
+  "sections": [
+    {
+      "section": "3",
+      "heading": "Ciri oli hidrolik sudah jelek atau rusak",
+      "pdf_page": 31,
+      "printed_page": "3-3",
+      "summary": "Ringkasan ini bukan pengganti dokumen resmi. Oli yang mulai rusak biasanya berwarna lebih gelap, menjadi lebih kental, dan membentuk asam. Lumpur, getah, atau endapan karbon dapat menyumbat lubang, membuat katup dan piston macet atau bocor, dan mengurangi pelumasan. Setelah endapan mulai terbentuk, penambahannya biasanya terus meningkat."
+    },
+    {
+      "section": "3",
+      "heading": "Oli rusak karena suhu berlebihan",
+      "pdf_page": 37,
+      "printed_page": "3-9",
+      "summary": "Pada suhu yang sangat tinggi, di atas sekitar 121 derajat Celsius untuk sebagian besar cairan hidrolik, oli terurai dan berubah menjadi cokelat."
+    },
+    {
+      "section": "3",
+      "heading": "Titik panas setempat pada oli",
+      "pdf_page": 31,
+      "printed_page": "3-3",
+      "summary": "Suhu oli di tangki tidak selalu menunjukkan titik panas setempat, misalnya pada bearing, gigi gear, atau lubang sempit."
+    },
+    {
+      "section": "3",
+      "heading": "Akibat busa dan udara di dalam oli",
+      "pdf_page": 32,
+      "printed_page": "3-4",
+      "summary": "Busa muncul ketika gelembung gas mengembang saat tekanan oli turun, misalnya di tangki. Busa dapat menimbulkan kavitasi pompa, respons sistem yang buruk, dan kendali yang terasa lembek."
+    },
+    {
+      "section": "3",
+      "heading": "Air di dalam oli",
+      "pdf_page": 37,
+      "printed_page": "3-9",
+      "summary": "Air dapat masuk lewat pengembunan udara lembap dan biasanya mengendap di dasar tangki. Saat oli teraduk, air, oli, dan udara membentuk emulsi. Bila ada debu halus dan karat, emulsi dapat berubah menjadi lumpur. Air juga memicu oksidasi dan karat pada logam."
+    },
+    {
+      "section": "3",
+      "heading": "Larangan mencampur jenis oli hidrolik",
+      "pdf_page": 36,
+      "printed_page": "3-8",
+      "summary": "Jenis oli hidrolik yang berbeda tidak boleh dicampur dalam satu sistem. Campurannya biasanya membentuk endapan kental seperti getah yang menyumbat saluran, dan seal untuk satu jenis oli sering tidak cocok dengan jenis lain."
+    },
+    {
+      "section": "3",
+      "heading": "Menjaga kebersihan saat membongkar sistem",
+      "pdf_page": 38,
+      "printed_page": "3-10",
+      "summary": "Jaga alat dan tempat kerja tetap bersih, bersihkan area sekitar sambungan sebelum dilepas, dan segera tutup saluran yang terbuka. Pakai kain yang tidak meninggalkan serat. Pada sebagian besar sistem, oli yang sudah dikuras tidak boleh dipakai lagi."
+    },
+    {
+      "section": "3",
+      "heading": "Mengambil sampel oli untuk diperiksa",
+      "pdf_page": 39,
+      "printed_page": "3-11",
+      "summary": "Ambil sampel saat oli bersirkulasi atau segera setelah sistem berhenti, ketika suhunya masih dekat suhu kerja. Buang aliran pertama, sebanyak satu sampai dua kali isi saluran sampel. Hindari ujung pipa buntu, dasar tangki, dan permukaan atas tangki karena tidak mewakili sistem."
+    },
+    {
+      "section": "9",
+      "heading": "Tanda filter mampet atau tersumbat",
+      "pdf_page": 140,
+      "printed_page": "9-8",
+      "summary": "Filter yang makin kotor menaikkan selisih tekanan antara sisi masuk dan sisi keluar. Selisih itu terbaca pada manometer, atau indikator pada kepala filter akan menonjol keluar. Indikator yang menonjol berarti filter harus dibersihkan atau diganti. Pada oli dingin, indikator tanpa pengunci suhu rendah dapat memberi tanda palsu karena oli lebih kental."
+    },
+    {
+      "section": "9",
+      "heading": "Saringan hisap di tangki kotor",
+      "pdf_page": 140,
+      "printed_page": "9-8",
+      "summary": "Saringan pada saluran hisap di dalam tangki sering terlupakan. Bila lumpur dan kotoran menumpuk, pompa mengalami kavitasi dan kerusakannya segera menyusul."
+    }
+  ]
+}

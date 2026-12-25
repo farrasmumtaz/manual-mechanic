@@ -52,6 +52,11 @@ export function applyEvidence(probs: Record<string, number>, text: string): [Rec
   return [out, notes];
 }
 
+/** Kata obrolan yang tidak membawa topik; bila ikut dicari, bobot kata teknisnya turun. */
+const FILLER = /\b(?:bagaimana|gimana|gmn|cara|caranya|apakah|udah|udh|gak|ga|nggak|enggak|kok|sih|nih|tuh|deh|dong|ya|aja|doang|banget|bgt|kayak|kayaknya|kalo|gitu|trus|biar|abis)\b/gi;
+/** Ejaan lisan ke ejaan yang dipakai di manual. */
+const SPOKEN = new Map([['cepet', 'cepat'], ['bener', 'benar'], ['merk', 'merek'], ['nyendat', 'tersendat'], ['olie', 'oli'], ['slang', 'selang'], ['klep', 'katup'], ['valve', 'katup']]);
+
 @Injectable()
 export class AgentService {
   private log = new Logger('Agent');
@@ -1011,7 +1016,10 @@ export class AgentService {
       const relevant = product.results.filter((hit) => hit.score >= 0.05);
       return `${product.notice}\n\n${relevant.length ? quote(relevant) : `Bagian yang cocok dengan pertanyaan ini belum ditemukan. Manual tersebut memuat:\n${product.sections.map((heading) => `- ${heading}`).join('\n')}`}`;
     }
-    const { results: hits = [] } = await this.tools.search_manual({ query: question });
+    // Kata tanya muncul di banyak bagian manual, jadi dibuang agar tidak mengalahkan isi pertanyaan.
+    const topic = question.toLowerCase().replace(FILLER, ' ').replace(/([a-z]{5,})nya\b/g, '$1')
+      .replace(/[a-z]+/g, (word) => SPOKEN.get(word) ?? word).trim() || question;
+    const { results: hits = [] } = await this.tools.search_manual({ query: topic });
     if (!hits.length || hits[0].score < MIN_EVIDENCE_SCORE) return null;
     return `Bagian manual yang paling cocok:\n\n${quote(hits)}\n\nUntuk pekerjaan pada peralatan bertekanan, ikuti manual pabrikan dan teknisi berkualifikasi.`;
   }
@@ -1061,7 +1069,7 @@ export class AgentService {
       const r = await this.diagnose(pid, complaint);
       return { reply: r.summary || 'Analisis selesai.', case: r };
     }
-    if (['prioritas', 'triage', 'semua unit', 'semua pompa', 'urutan'].some((w) => low.includes(w))) {
+    if (['prioritas', 'triage', 'semua unit', 'semua pompa'].some((w) => low.includes(w)) || /\burutan (?:unit|pompa|perbaikan|penanganan)\b/.test(low)) {
       const t = await this.triage();
       const unknown = t.unavailable.length ? `\nKondisi belum diketahui (data sensor atau ML tidak tersedia): ${t.unavailable.join(', ')}.` : '';
       if (!t.ranking.length) return { reply: unknown ? `Tidak ada gangguan pada unit yang datanya tersedia.${unknown}` : 'Semua unit dalam kondisi normal.', case: null };

@@ -1,0 +1,86 @@
+{
+  "slug": "rexroth_valves_re07600_b_summary",
+  "title": "Ringkasan Faktual Manual Katup Hidrolik Industri Rexroth (RE 07600-B/06.2021)",
+  "scope": "specific",
+  "manufacturer": "Bosch Rexroth",
+  "publisher": "Bosch Rexroth AG",
+  "source_host": "Airline Hydraulics (info.airlinehyd.com)",
+  "document_number": "RE 07600-B",
+  "revision": "06.2021",
+  "url": "https://info.airlinehyd.com/hubfs/RE07600-B_06-2021.pdf",
+  "source_sha256": "6f7cc8e7c5c6827c8b35027121291f5c96ad505598811c729044bd25e483f41d",
+  "rights_status": "factual_summary_only",
+  "applicability": [],
+  "sections": [
+    {
+      "section": "2.6",
+      "heading": "Keselamatan sebelum bekerja pada katup Rexroth",
+      "pdf_page": 9,
+      "printed_page": "9/32",
+      "summary": "Ringkasan ini bukan pengganti dokumen resmi. Katup dapat tetap bertekanan setelah pasokan dimatikan, misalnya karena akumulator atau silinder yang menahan beban. Pastikan sistem hidrolik tidak bertekanan dan kontrol listrik tidak bertegangan sebelum katup dikerjakan."
+    },
+    {
+      "section": "2.6",
+      "heading": "Akibat oli kotor pada katup",
+      "pdf_page": 11,
+      "printed_page": "11/32",
+      "summary": "Kontaminasi oli dapat membuat katup macet atau lubang halusnya tersumbat, dan pada kasus terburuk mesin bergerak tak terduga. Jaga kelas kebersihan oli sesuai kebutuhan katup di seluruh rentang kerja. Katup dan solenoid dapat sangat panas; biarkan dingin sebelum disentuh."
+    },
+    {
+      "section": "8.2",
+      "heading": "Memakai override manual pada katup solenoid",
+      "pdf_page": 23,
+      "printed_page": "23/32",
+      "summary": "Override manual dapat memindahkan katup saat solenoid tidak dialiri listrik. Fungsinya hanya untuk pengoperasian singkat dan tidak boleh ditahan permanen dengan alat mekanis. Tekan dengan tangan atau alat khusus untuk tipe N9. Override hanya berguna bila tekanan saluran tangki tidak lebih dari 50 bar."
+    },
+    {
+      "section": "10",
+      "heading": "Perawatan katup dan penggantian seal",
+      "pdf_page": 24,
+      "printed_page": "24/32",
+      "summary": "Katup umumnya tidak memerlukan perawatan khusus, tetapi seal mengalami keausan dan penuaan. Periksa kerapatan katup dan permukaan sambungan secara rutin, dan ganti seal secara preventif pada selang waktu yang wajar. Selang waktunya terutama bergantung pada kondisi kerja dan kebersihan oli."
+    },
+    {
+      "section": "10.1",
+      "heading": "Cara membersihkan katup",
+      "pdf_page": 25,
+      "printed_page": "25/32",
+      "summary": "Jangan memakai alat semprot bertekanan tinggi, pelarut, atau pembersih agresif karena dapat merusak seal. Tutup semua lubang dengan penutup yang sesuai, lalu bersihkan memakai kain lembap yang tidak berserat; bila perlu dengan air dan pembersih ringan."
+    },
+    {
+      "section": "10.3",
+      "heading": "Mengatasi bocor di permukaan dudukan katup",
+      "pdf_page": 26,
+      "printed_page": "26/32",
+      "summary": "Lepas komponen setelah tekanan sistem dibuang dan kontrol listrik tidak bertegangan, periksa alur seal pada permukaan sambungan apakah bersih dan utuh, keringkan kedua permukaan, pasang seal baru, lalu pasang kembali komponennya sesuai petunjuk pemasangan."
+    },
+    {
+      "section": "11",
+      "heading": "Langkah melepas katup",
+      "pdf_page": 27,
+      "printed_page": "27/32",
+      "summary": "Matikan listrik dan buang tekanan sistem, kosongkan tekanan akumulator, lalu cegah sistem menyala lagi. Siapkan tempat kerja bersih dan wadah oli, lepas baut dengan alat yang sesuai, angkat katup, dan tutup pelat dasar agar kotoran tidak masuk. Tahan katup supaya tidak jatuh; katup berpegas dapat terlepas mendadak."
+    },
+    {
+      "section": "14.1.1",
+      "heading": "Katup tidak mau berpindah posisi atau macet",
+      "pdf_page": 29,
+      "printed_page": "29/32",
+      "summary": "Penyebab mekanis yang disebut manual: tekanan pilot kurang atau spool macet karena kotoran. Periksa tekanan pada port, lalu coba bebaskan spool dengan override manual. Bila override terasa berat, lepas katup dan ganti dengan yang baru. Setelah gangguan akibat kotoran, periksa mutu oli dan perbaiki, misalnya dengan flushing atau filter tambahan."
+    },
+    {
+      "section": "14.1.1",
+      "heading": "Katup bocor ke luar",
+      "pdf_page": 29,
+      "printed_page": "29/32",
+      "summary": "Bila seal pada permukaan sambungan rusak, lepas komponen dan ganti seal. Untuk kebocoran luar lainnya, manual mengarahkan penggantian katup."
+    },
+    {
+      "section": "14.1.1",
+      "heading": "Katup tidak bekerja karena gangguan listrik",
+      "pdf_page": 30,
+      "printed_page": "30/32",
+      "summary": "Kemungkinan penyebab: sambungan listrik terputus, kabel putus, kumparan solenoid rusak, atau konektor rusak. Periksa apakah konektor terpasang benar dan rapat, lalu ganti kabel, konektor, atau kumparan yang rusak. Katup yang mengalami hubung singkat harus diganti, dan katup perlu dilindungi sekring sesuai arus maksimumnya."
+    }
+  ]
+}

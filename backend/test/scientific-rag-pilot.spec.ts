@@ -304,10 +304,10 @@ describe('Scientific C3 isolated pilot integration', () => {
     expect(hits[0].kind).toBe('manual');
     expect(hits[0].document?.document_number).toBe('RE 50170-B');
     expect(hits[0].scope).toBe('specific');
-    const technical = await scoped.retrieveEvidence('nitrogen tekanan', { purpose: 'asset_technical', component });
+    const technical = await scoped.retrieveEvidence('nitrogen 99,99% akumulator', { purpose: 'asset_technical', component });
     expect(technical.abstained).toBe(false);
     expect(technical.hits.every(h => h.kind === 'manual' && h.scope === 'specific')).toBe(true);
-    const other = await scoped.retrieveEvidence('nitrogen tekanan', { purpose: 'asset_technical', component: { ...component, id: 'OTHER-ASSET' } });
+    const other = await scoped.retrieveEvidence('nitrogen 99,99% akumulator', { purpose: 'asset_technical', component: { ...component, id: 'OTHER-ASSET' } });
     expect(other.abstained).toBe(true);
   });
 
@@ -350,8 +350,8 @@ describe('Scientific C3 isolated pilot integration', () => {
     }
     const service = new RagService(db, { engine: 'typescript-c3', knowledgeDir: isolatedManuals,
       scientificPilot: { sourceDir: SOURCE, reviewFile: revisedFile } });
-    expect(await service.build()).toBe(113);
-    expect(await service.build()).toBe(113);
+    expect(await service.build()).toBe(185);
+    expect(await service.build()).toBe(185);
     for (const hit of await service.search('sensor faults hydraulic machinery', 3, 'scientific')) {
       expect(hit.scientific!.license).toBe('https://creativecommons.org/licenses/by/4.0/');
       expect(hit.scientific!.text_sha256).toBe(digest(hit.text));

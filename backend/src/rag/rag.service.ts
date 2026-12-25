@@ -43,6 +43,8 @@ interface ManualMetadata {
   source_sha256?: string;
   rights_status?: string;
   covered_model?: string;
+  /** Nama produk yang dipakai chat untuk menemukan manual ini. Bukan bukti kecocokan aset. */
+  product_names?: string[];
   covered_series?: string;
   applicability?: { component_id: string; model: string; series: string; source: string; reviewed_by: string }[];
 }
@@ -68,6 +70,7 @@ export interface KnowledgeDocumentSummary {
   revision: string | null;
   url: string | null;
   source_sha256: string | null;
+  product_names: string[];
   rights_status: string | null;
   applicability_count: number;
   applicability_status: 'unverified_runtime_empty' | 'verified_assets_mapped' | 'general_reference';
@@ -243,7 +246,7 @@ export class RagService {
         const nl = p.indexOf('\n');
         const head = (nl < 0 ? p : p.slice(0, nl)).trim();
         const body = nl < 0 ? '' : p.slice(nl + 1).trim();
-        const m = head.match(/^([\d.]+)\s+(.*)/);
+        const m = head.match(/^([\d.]+|[A-Z]\.\d+)\s+(.*)/);
         const locator = m ? `bagian ${m[1]}` : head;
         out.push({
           id: `manual:${out.length}:${f}:${locator}`,
@@ -498,6 +501,7 @@ export class RagService {
           revision: m.revision ?? null,
           url: m.url ?? null,
           source_sha256: m.source_sha256 ?? null,
+          product_names: m.product_names ?? [],
           rights_status: m.rights_status ?? (m.scope === 'general' ? 'internal_reference' : null),
           applicability_count: app.length,
           applicability_status,

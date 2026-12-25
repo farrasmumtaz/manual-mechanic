@@ -10,4 +10,4 @@ Setelah pekerjaan: catat tekanan, debit, dan suhu; bandingkan dengan sebelum per
 Ukur aliran drain casing pompa pada tekanan kerja. Aliran drain yang jauh di atas data pabrikan menandakan keausan internal. Catat hasil tiap pengujian agar tren terlihat.
 
 ## 3.3 Kebersihan oli
-Mayoritas keausan pompa hidrolik berkaitan dengan kontaminasi. Ganti filter sesuai jadwal, ambil sampel oli berkala, dan tutup tangki dengan breather yang baik.
+Mayoritas keausan pompa hidrolik berkaitan dengan kontaminasi. Ganti filter sesuai jadwal, ambil sampel oli berkala, dan tutup tangki dengan breather yang baik. Oli keruh atau putih seperti susu menandakan ada air di dalam oli: cari sumber airnya, lalu kuras, bilas, dan isi ulang sistem (sejalan dengan tabel gangguan TM 5-4210-233-14&P-1).

@@ -1,0 +1,99 @@
+{
+  "slug": "a10vso_52_53_re92703_01_b_summary",
+  "title": "Ringkasan Faktual Manual Pompa Piston Aksial A10VO, A10VSO, A10VNO, A10VSNO Seri 52 dan 53 (RE 92703-01-B/04.2018)",
+  "scope": "specific",
+  "manufacturer": "Bosch Rexroth",
+  "publisher": "Bosch Rexroth AG",
+  "source_host": "Ahlsell (ahlsell.fi)",
+  "document_number": "RE 92703-01-B",
+  "revision": "04.2018",
+  "url": "https://ahlsell.fi/external-assets/Documents/92/68/AssetDocument76559268.pdf",
+  "source_sha256": "78d175048f4adc1948e16f850a0e3caafef508d7e7d7b8630daa350b8213acd6",
+  "rights_status": "factual_summary_only",
+  "applicability": [],
+  "product_names": [
+    "A10VO",
+    "A10VSO",
+    "A10VNO",
+    "A10VSNO"
+  ],
+  "sections": [
+    {
+      "section": "2.6",
+      "heading": "Keselamatan dan larangan mengubah setelan tekanan",
+      "pdf_page": 11,
+      "printed_page": "11/60",
+      "summary": "Ringkasan ini bukan pengganti dokumen resmi. Setelan tekanan pabrik hanya boleh diubah oleh spesialis Bosch Rexroth. Sistem tetap memerlukan katup pelepas tekanan terpisah karena pembatas tekanan pada pompa bukan pengaman yang cukup. Matikan sistem, cegah menyala kembali, dan buang tekanan sebelum melepas saluran apa pun."
+    },
+    {
+      "section": "3",
+      "heading": "Pompa tidak boleh berjalan kering atau dicampur oli",
+      "pdf_page": 14,
+      "printed_page": "14/60",
+      "summary": "Rumah pompa dan saluran hisap harus selalu terisi oli saat mulai dijalankan dan saat beroperasi; pelumasan yang kurang dapat merusak pompa. Jangan mencampur oli dari merek berbeda atau jenis berbeda dari merek yang sama."
+    },
+    {
+      "section": "8.1.1",
+      "heading": "Pengisian oli dan pembuangan udara pompa",
+      "pdf_page": 44,
+      "printed_page": "44/60",
+      "summary": "Sebelum penggerak diputar, isi pompa dengan oli dan buang udaranya lewat port yang sesuai, lalu isi juga saluran hidrolik sistem. Saring oli saat pengisian karena oli baru biasanya belum cukup bersih; kelas yang diminta sedikitnya 20/18/15 menurut ISO 4406, atau 19/17/14 bila kekentalan oli di port drain di bawah 10 mm2/s. Katup pada saluran hisap dan drain harus terbuka sebelum penggerak dijalankan. Periksa arah putaran, lalu jalankan pada putaran rendah sampai oli dari saluran drain tidak bergelembung."
+    },
+    {
+      "section": "8.1.2",
+      "heading": "Tanda pompa kekurangan pasokan oli",
+      "pdf_page": 44,
+      "printed_page": "44/60",
+      "summary": "Pompa yang makin berisik karena kavitasi atau oli drain yang bergelembung menandakan pasokan oli ke pompa kurang. Amati bunyi dan level oli tangki saat pengujian."
+    },
+    {
+      "section": "10.2",
+      "heading": "Jadwal pemeriksaan pompa",
+      "pdf_page": 48,
+      "printed_page": "48/60",
+      "summary": "Setiap hari: level oli tangki, kebocoran pompa, dan bunyi tidak wajar. Setiap minggu: suhu kerja di saluran drain dan tangki pada beban yang sebanding. Setiap bulan: kekencangan pengikat saat sistem mati, tidak bertekanan, dan dingin. Filter diperiksa tiap tahun atau 1.000 jam operasi; analisis oli tiap tahun atau 2.000 jam operasi, mana yang lebih dulu."
+    },
+    {
+      "section": "10.3",
+      "heading": "Kapan oli pompa diganti",
+      "pdf_page": 48,
+      "printed_page": "48/60",
+      "summary": "Manual menganjurkan oli diganti sedikitnya setahun sekali atau setiap 2.000 jam operasi, mana yang lebih dulu, atau dianalisis laboratorium untuk memastikan masih layak. Umur pompa sangat bergantung pada mutu oli dan dibatasi oleh umur bearing."
+    },
+    {
+      "section": "10.4",
+      "heading": "Perbaikan dan suku cadang pompa",
+      "pdf_page": 49,
+      "printed_page": "49/60",
+      "summary": "Perbaikan pompa hanya dilakukan pusat servis yang disertifikasi Bosch Rexroth dengan suku cadang asli. Untuk memesan, sebutkan nomor material dan nomor seri pompa serta nomor material suku cadangnya."
+    },
+    {
+      "section": "14.2",
+      "heading": "Pompa berisik atau bunyi tidak wajar",
+      "pdf_page": 53,
+      "printed_page": "53/60",
+      "summary": "Kemungkinan penyebab: udara belum terbuang, kondisi hisap buruk (saluran hisap kurang besar, oli terlalu kental, tinggi hisap berlebih, benda asing, atau filter hisap yang tidak diizinkan), putaran terlalu tinggi, arah putaran salah, pemasangan atau kopling kurang tepat, katup atau regulator bergetar, atau bearing rusak. Isi oli dan buang udara, bersihkan saluran hisap, serta periksa pemasangan. Getaran yang meningkat dapat menandakan bearing aus."
+    },
+    {
+      "section": "14.2",
+      "heading": "Pompa tidak menghasilkan aliran atau debit kurang",
+      "pdf_page": 54,
+      "printed_page": "54/60",
+      "summary": "Kemungkinan penyebab: udara belum terbuang, penggerak atau kopling rusak, putaran terlalu rendah, kondisi hisap buruk, kekentalan oli tidak sesuai, tekanan pilot atau kontrol kurang, regulator bermasalah, atau pompa aus. Mulai dari pengisian oli, pembuangan udara, dan saluran hisap; masalah regulator dan keausan ditangani servis resmi."
+    },
+    {
+      "section": "14.2",
+      "heading": "Pompa tidak menghasilkan tekanan atau tekanan kurang",
+      "pdf_page": 55,
+      "printed_page": "55/60",
+      "summary": "Kemungkinan penyebab: udara belum terbuang, kopling atau penggerak rusak, daya penggerak kurang, kondisi hisap buruk, kekentalan oli tidak sesuai, tekanan pilot atau kontrol kurang, regulator bermasalah, atau pompa aus. Tekanan yang naik turun juga dapat berasal dari motor hidrolik atau silinder yang rusak dan sinyal kontrol yang tidak stabil."
+    },
+    {
+      "section": "14.2",
+      "heading": "Pompa atau oli terlalu panas",
+      "pdf_page": 56,
+      "printed_page": "56/60",
+      "summary": "Kemungkinan penyebab: suhu oli masuk pompa terlalu tinggi, misalnya karena pendingin bermasalah atau oli tangki kurang; katup pelepas atau pengatur tekanan salah setel atau rusak; atau pompa aus. Periksa pendingin dan level oli lebih dahulu."
+    }
+  ]
+}

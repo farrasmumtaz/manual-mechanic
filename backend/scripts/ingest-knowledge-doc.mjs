@@ -32,6 +32,7 @@ export function validateManifest(m, { localResearch = false } = {}) {
   need(typeof m.source_sha256 === 'string' && /^[0-9a-f]{64}$/.test(m.source_sha256), 'source_sha256 harus 64 karakter hex huruf kecil');
   need(RIGHTS.has(m.rights_status) || (localResearch && m.rights_status === 'local_research_unverified'), `rights_status harus salah satu: ${[...RIGHTS].join(', ')}`);
 
+  need(m.product_names === undefined || (Array.isArray(m.product_names) && m.product_names.length > 0 && m.product_names.every((n) => typeof n === 'string' && /^[A-Za-z0-9]+$/.test(n))), 'product_names harus array nama produk [A-Za-z0-9]');
   need(Array.isArray(m.applicability), 'applicability harus array (boleh kosong)');
   if (Array.isArray(m.applicability)) {
     m.applicability.forEach((a, i) => {
@@ -45,7 +46,7 @@ export function validateManifest(m, { localResearch = false } = {}) {
   if (Array.isArray(m.sections)) {
     const seen = new Set();
     m.sections.forEach((s, i) => {
-      need(nonEmpty(s?.section) && /^[\d.]+$/.test(s.section), `sections[${i}].section harus nomor bagian (mis. 9.1)`);
+      need(nonEmpty(s?.section) && /^(?:[\d.]+|[A-Z]\.\d+)$/.test(s.section), `sections[${i}].section harus nomor bagian (mis. 9.1) atau lampiran (mis. A.1)`);
       need(nonEmpty(s?.heading), `sections[${i}].heading wajib`);
       need(Number.isInteger(s?.pdf_page) && s.pdf_page > 0, `sections[${i}].pdf_page harus bilangan bulat positif`);
       need(nonEmpty(s?.printed_page), `sections[${i}].printed_page wajib`);
@@ -77,6 +78,7 @@ export function buildOutputs(m) {
     source_sha256: m.source_sha256,
     rights_status: m.rights_status,
     applicability: m.applicability,
+    ...(m.product_names ? { product_names: m.product_names } : {}),
     locations,
   };
   return { markdown: md.join('\n'), sidecar };

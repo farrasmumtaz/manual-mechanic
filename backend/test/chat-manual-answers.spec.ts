@@ -9,7 +9,7 @@ const ANSWERED: [string, string][] = [
   ['Spare part apa untuk kebocoran internal pompa?', 'Spare part terkait: Seal kit pompa hidrolik'],
   ['Bagaimana cara memperbaiki katup proporsional yang lambat?', 'bersihkan atau ganti spool'],
   ['Spare part untuk pendingin oli yang tidak efisien apa?', 'Spare part terkait: Elemen pendingin oli'],
-  ['Kenapa oli cepat panas?', 'elemen pendingin kotor'],
+  ['Kenapa oli cepat panas?', 'endapan di pendingin'],
   ['Tekanan akumulator turun harus diapakan?', 'isi ulang nitrogen'],
   ['Apa itu LOTO?', 'kunci sumber listrik'],
   ['Siapa yang boleh melepas gembok LOTO?', 'memasang gembok'],
@@ -19,6 +19,18 @@ const ANSWERED: [string, string][] = [
   ['Apa beda kebocoran pompa dan pendingin kotor?', 'tanpa mengubah debit'],
   ['Satuan sensor getaran VS1 apa?', 'getaran (mm/s)'],
   ['Berapa keyakinan minimum untuk tindakan otomatis?', '80 persen'],
+  ['Berapa umur pakai selang hidrolik?', 'enam tahun'],
+  ['Bagaimana cara mencari kebocoran oli dengan aman?', 'jauhi titik yang dicurigai bocor'],
+  ['Kapan filter oli hidrolik diganti?', 'indikator sumbat'],
+  ['akumulator boleh diisi angin kompresor?', 'dilarang diisi oksigen atau udara'],
+  ['Apa ciri oli hidrolik sudah jelek?', 'lebih gelap'],
+  ['oli keruh kayak susu kenapa', 'ada air di dalam oli'],
+  ['filternya mampet tandanya apa', 'indikator pada kepala filter'],
+  ['silinder gerak patah-patah', 'udara di saluran belum terbuang'],
+  ['oli cepet banget panas kenapa ya', 'endapan di pendingin'],
+  ['jari kena semprot oli tekanan tinggi, cukup diplester?', 'segera ke dokter'],
+  ['mau lepas akumulator, tekanannya dibuang dulu gimana biar aman', 'tekanan sisi oli dibuang dulu'],
+  ['akumulatornya masih aman dibongkar kan?', 'jangan membongkar akumulator yang masih bertekanan'],
   ['Sensor menunjukkan nol, apa yang harus dilakukan?', 'tiket pemeriksaan sensor'],
 ];
 
@@ -50,6 +62,9 @@ describe('chat tanpa LLM menjawab dari manual', () => {
     ['Berapa lama penyimpanan pompa PGH?', '24 bulan', 'PGH.-3X'],
     ['Rentang suhu oli ABUKG berapa?', '25 hingga 80 derajat', 'ABUKG 4X'],
     ['Interval pemeriksaan akumulator Rexroth?', 'satu minggu', 'HAB..-4X'],
+    ['Pompa A10VSO berisik kenapa?', 'udara belum terbuang', 'RE 92703-01-B'],
+    ['Lampu CytroPac berkedip dua kali artinya apa?', 'dua untuk level oli', 'RE 51055-B'],
+    ['Katup Rexroth tidak mau pindah posisi, kenapa?', 'spool macet karena kotoran', 'RE 07600-B'],
   ])('mengutip manual produk dengan label untuk: %s', async (question, fact, product) => {
     const { reply, case: kase } = await agent.chat(question);
     expect(reply).toContain(fact);
@@ -65,10 +80,18 @@ describe('chat tanpa LLM menjawab dari manual', () => {
     expect(reply).not.toContain('Sumber: ');
   });
 
+  it('label hanya menyebut manual yang dikutip, bukan semua manual merek itu', async () => {
+    const label = (await agent.chat('Pompa Rexroth A10VSO berisik kenapa?')).reply.split('\n')[0];
+    expect(label).toContain('RE 92703-01-B');
+    expect(label).not.toMatch(/HAB|PGH|ABUKG|CytroPac/);
+  });
+
   it('tidak membawa manual produk ke pencarian diagnosis atau ke pertanyaan tanpa nama produk', async () => {
     const tools = (agent as never as { tools: ToolsService }).tools;
     const { results = [] } = await tools.search_manual({ query: 'masa simpan akumulator HAB' });
     expect(results.every((hit) => hit.scope === 'general')).toBe(true);
+    const pump = await tools.search_manual({ query: 'pompa A10VSO berisik, CytroPac, katup Rexroth', k: 10 });
+    expect(pump.results!.every((hit) => hit.scope === 'general')).toBe(true);
     expect(await tools.productManual('Berapa lama masa simpan akumulator? habis dipakai')).toBeNull();
   });
 

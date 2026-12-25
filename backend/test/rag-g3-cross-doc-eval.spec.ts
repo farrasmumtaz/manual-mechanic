@@ -3,6 +3,7 @@ import * as os from 'node:os';
 import * as path from 'node:path';
 import { KnowledgeService } from '../src/api/knowledge.service';
 import { CONFIG } from '../src/config';
+import { FAULT_QUERY } from '../src/domain';
 import { RagService } from '../src/rag/rag.service';
 
 const ROOT_DIR = path.resolve(__dirname, '..', '..');
@@ -64,14 +65,15 @@ describe('Phase G3: Cross-Document Manufacturer Knowledge Evaluation (HAB, PGH, 
     CONFIG.KNOWLEDGE_DIR = prevDir;
   });
 
-  it('1. Pustaka dokumen memuat 11 dokumen (54 chunks) dengan metadata, provenance, dan applicability kosong di runtime', async () => {
+  it('1. Pustaka dokumen memuat 16 dokumen (126 chunks) dengan metadata, provenance, dan applicability kosong di runtime', async () => {
     const rag = new RagService(makeMockDb(loadHistoryRows()), { engine: 'typescript', allowFallback: false });
     const total = await rag.build();
-    expect(total).toBe(54); // 28 general + 8 HAB + 7 PGH + 6 ABUKG + 5 verified history
+    expect(total).toBe(126); // 28 general + 29 DGUV + 10 Navy + 8 HAB + 7 PGH + 6 ABUKG + 10 katup + 12 CytroPac + 11 A10VSO + 5 verified history
 
     const knowledge = new KnowledgeService(rag);
     const docs = await knowledge.getLibrary();
-    expect(docs.length).toBe(11);
+    expect(docs.length).toBe(16);
+    expect(docs.filter((d) => d.scope === 'specific' && d.applicability_count > 0)).toEqual([]);
 
     const hab = docs.find((d) => d.document_number === 'RE 50170-B');
     const pgh = docs.find((d) => d.document_number === 'RE 10227-B');
@@ -219,12 +221,13 @@ describe('Phase G3: Cross-Document Manufacturer Knowledge Evaluation (HAB, PGH, 
 
       CONFIG.KNOWLEDGE_DIR = KNOWLEDGE_DIR;
       const afterRag = new RagService(db, { engine: 'typescript', allowFallback: false });
-      expect(await afterRag.build()).toBe(54);
+      expect(await afterRag.build()).toBe(126);
 
       const generalQueries = [
         'kebocoran internal pompa tekanan turun',
         'prosedur LOTO pelepasan tekanan sebelum perbaikan',
         'suhu oli naik sirip pendingin kotor',
+        ...Object.values(FAULT_QUERY),
       ];
       for (const q of generalQueries) {
         const before = await beforeRag.search(q, 3, 'manual');
