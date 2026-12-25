@@ -267,6 +267,7 @@ async function fixture(work: () => Promise<void>) {
       await db.client.pump.createMany({ data: [{ id: 'Pump-91' }, { id: 'Pump-92' }] });
       // Scheduling must not depend on seed technicians consumed by other integration suites.
       await db.client.technician.create({ data: { id: 'llm-fixture-senior', name: 'Teknisi fixture LLM', skill: 'mekanik', level: 'senior', available: true } });
+      await testModule.get(SimService).init(['Pump-91', 'Pump-92']);
       await work();
       throw rollback;
     });
@@ -290,7 +291,7 @@ it('holds forged low-risk/approved arguments and persists an executable plan for
   expect(pendingPhoto.case).toEqual(result.case);
   const api = new ApiController(db, agent, cases, llm, {} as never, tools as never, {} as never, {} as never, {} as never);
   await expect(api.approve(result.case.id, 'teknisi')).rejects.toMatchObject({ status: 403 });
-  const approved = await api.approve(result.case.id, 'supervisor');
+  const approved = await api.approve(result.case.id, 'supervisor', undefined, { version: result.case.state.assessments.at(-1).version });
   expect(approved).toMatchObject({ status: 'disetujui_dijalankan', mode: 'llm' });
   expect(await db.client.workOrder.count({ where: { case_id: result.case.id } })).toBe(1);
   await expect(api.approve(result.case.id, 'supervisor')).rejects.toMatchObject({ status: 400 });
@@ -308,7 +309,7 @@ it('refuses a low-risk order from the LLM, runs it once after approval, and keep
   const first = await agent.chat('Pump-91 periksa pompa', null, true);
   expect(first.case.status).toBe('menunggu_persetujuan');
   expect(await db.client.workOrder.count({ where: { pump_id: 'Pump-91' } })).toBe(0);
-  await agent.approve(first.case.id, 'supervisor');
+  await agent.approve(first.case.id, 'supervisor', first.case.state.assessments.at(-1).version);
   const saved = await db.client.workOrder.findFirst({ where: { case_id: first.case.id } });
   expect(saved).toMatchObject({ pump_id: 'Pump-91', status: 'terjadwal' });
   const next = await agent.chat('Kenapa begitu?', first.case.id, true);
@@ -499,7 +500,7 @@ it('V.0.3 policy high-risk action requires supervisor approval and cannot execut
   expect(await db.client.workOrder.count({ where: { case_id: result.id } })).toBe(0);
   const api = new ApiController(db, agent, cases, llm, {} as never, tools as never, {} as never, {} as never, {} as never);
   await expect(api.approve(result.id, 'teknisi')).rejects.toMatchObject({ status: 403 });
-  await api.approve(result.id, 'supervisor');
+  await api.approve(result.id, 'supervisor', undefined, { version: result.state.assessments.at(-1).version });
   await expect(api.approve(result.id, 'supervisor')).rejects.toMatchObject({ status: 400 });
   expect(await db.client.workOrder.count({ where: { case_id: result.id } })).toBe(1);
   expect(network).not.toHaveBeenCalled();

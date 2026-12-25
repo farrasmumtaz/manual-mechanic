@@ -6,7 +6,7 @@ function fixture() {
   const state = { pump_id: 'Pump-01', risk: 'tinggi', plan: { risk: 'tinggi' }, approved_by: null as string | null };
   const stored = { pump_id: 'Pump-01', status: 'menunggu_persetujuan', risk: 'tinggi', state };
   const db = {
-    client: { maintenanceCase: { findUnique: jest.fn().mockResolvedValue(stored) }, workOrder: { findFirst: jest.fn().mockResolvedValue(null), create: jest.fn() } },
+    client: { maintenanceCase: { findUnique: jest.fn().mockResolvedValue(stored) }, workOrder: { findMany: jest.fn().mockResolvedValue([]), create: jest.fn() } }, q: jest.fn().mockResolvedValue([]),
     transaction: async (work: () => Promise<unknown>) => work(), one: jest.fn().mockResolvedValue({ id: 'Pump-01' }), nextId: jest.fn().mockResolvedValue('WO-1'),
   };
   const tools = new ToolsService(db as never, {} as never, {} as never, {} as never);

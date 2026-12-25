@@ -1,5 +1,5 @@
 import { Transform, Type } from 'class-transformer';
-import { IsBoolean, IsIn, IsNumber, IsOptional, IsString, Length, Max, MaxLength, Min, ValidateNested } from 'class-validator';
+import { IsBoolean, IsIn, IsInt, IsNumber, IsOptional, IsString, Length, Max, MaxLength, Min, ValidateNested } from 'class-validator';
 const trim = ({ value }: { value: unknown }): unknown => typeof value === 'string' ? value.trim() : value;
 export class PumpRequestDto { @Transform(trim) @IsString() @Length(1, 80) pump_id!: string; }
 export class ObservationIntakeDto {
@@ -15,6 +15,8 @@ export class DiagnoseDto extends PumpRequestDto {
   @IsOptional() @ValidateNested() @Type(() => ObservationIntakeDto) observation?: ObservationIntakeDto;
 }
 export class AnswerDto { @Transform(trim) @IsString() @Length(1, 4000) text!: string; }
+/** Versi penilaian yang tampil di layar supervisor. Tanpa versi, kondisinya hanya diperiksa ulang. */
+export class ApproveDto { @IsOptional() @IsInt() @Min(1) version?: number; }
 export class RejectDto { @Transform(trim) @IsString() @MaxLength(2000) note = ''; }
 export class AutoDto { @IsBoolean() enabled!: boolean; }
 export class FaultDto extends PumpRequestDto {

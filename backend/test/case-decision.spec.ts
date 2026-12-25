@@ -2,7 +2,8 @@ import { AgentService } from '../src/agent/agent.service';
 import { ApiController } from '../src/api/api.controller';
 
 it('requires a nonblank reason server-side before rejecting a high-risk plan', async () => {
-  const db = { transaction: async (work: () => Promise<unknown>) => work(), q: jest.fn() };
+  const auditEvent = { create: jest.fn() };
+  const db = { transaction: async (work: () => Promise<unknown>) => work(), q: jest.fn(), client: { auditEvent } };
   const trace = { add: jest.fn() };
   const cases = { get: jest.fn().mockResolvedValue({ id: 'C-1', status: 'menunggu_persetujuan', risk: 'tinggi', state: {}, trace: [] }), trace: jest.fn().mockReturnValue(trace), save: jest.fn() };
   const agent = new AgentService(db as never, {} as never, cases as never, {} as never, {} as never, {} as never);
@@ -11,6 +12,7 @@ it('requires a nonblank reason server-side before rejecting a high-risk plan', a
   await agent.reject('C-1', ' Perlu inspeksi ');
   expect(trace.add).toHaveBeenCalledWith('decision', 'Ditolak supervisor', 'Perlu inspeksi');
   expect(cases.save).toHaveBeenCalled();
+  expect(auditEvent.create).toHaveBeenCalledWith({ data: expect.objectContaining({ action: 'case_rejected', reason: 'Perlu inspeksi' }) });
 });
 
 it('builds a read-only preview using the same fault mapping, eligible stock and active order', async () => {

@@ -51,6 +51,9 @@ describe('broken machine inside a demo session', () => {
     await db.client.purchaseRequest.count({ where: { work_order_id: { in: orderIds } } }),
   ];
 
+  /** Persetujuan supervisor untuk versi penilaian yang sedang tampil. */
+  const approveShown = async (client: Client, id: string) => post(client, `/cases/${id}/approve`, { version: (await client.get(`/api/cases/${id}`).expect(200)).body.approval.version });
+
   it('shows the same fault everywhere, waits for the supervisor, then removes everything on reset', async () => {
     const before = await operational();
     const a = await start('normal_procurement'), b = await start('stock_sufficient');
@@ -83,7 +86,7 @@ describe('broken machine inside a demo session', () => {
     await post(b.client, `/cases/${diagnosed.id}/approve`).expect(404);
     await visitor().post(`/api/cases/${diagnosed.id}/approve`).set('x-mm-client', 'web').set('x-role', 'supervisor').expect(404);
     await supervisor(a.client);
-    const approved = (await post(a.client, `/cases/${diagnosed.id}/approve`).expect(201)).body;
+    const approved = (await approveShown(a.client, diagnosed.id)).body;
     expect(approved.status).toBe('disetujui_dijalankan');
     const orders = await db.client.workOrder.findMany({ where: { demo_session_id: a.id } });
     expect(orders).toHaveLength(1);
@@ -107,7 +110,7 @@ describe('broken machine inside a demo session', () => {
     const approve = async (client: Client) => {
       const { id } = (await post(client, '/diagnose', { pump_id: 'Pump-03', complaint: '', use_llm: false }).expect(201)).body;
       await supervisor(client);
-      expect((await post(client, `/cases/${id}/approve`).expect(201)).body.status).toBe('disetujui_dijalankan');
+      expect((await approveShown(client, id)).body.status).toBe('disetujui_dijalankan');
     };
     await approve(first.client);
     const { technician_id, title } = await db.client.workOrder.findFirstOrThrow({ where: { demo_session_id: first.id } });
@@ -132,7 +135,7 @@ describe('broken machine inside a demo session', () => {
     expect(reply.case).toMatchObject({ fault: 'pump', risk: 'sedang', status: 'menunggu_persetujuan' });
     expect(await db.client.workOrder.count({ where: { demo_session_id: id } })).toBe(0);
     await supervisor(client);
-    await post(client, `/cases/${reply.case.id}/approve`).expect(201);
+    expect((await approveShown(client, reply.case.id)).status).toBe(201);
     const orders = await db.client.workOrder.findMany({ where: { demo_session_id: id } });
     expect(orders).toHaveLength(1);
     expect(await operational()).toEqual(before);

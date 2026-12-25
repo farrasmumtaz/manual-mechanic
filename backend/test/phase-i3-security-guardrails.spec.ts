@@ -98,6 +98,7 @@ describe('Phase I3: Security & AI Guardrail Integration Testing', () => {
     const tools = new ToolsService(
       {
         one: async (sql: string) => (sql.includes('FROM work_orders') ? { component_id: 'Pump-01:pump', case_id: 'C-STALE', part: 'SP-1' } : { id: 'Pump-01' }),
+        q: async () => [],
         transaction: async (fn: any) => fn(),
         client: {
           maintenanceCase: {

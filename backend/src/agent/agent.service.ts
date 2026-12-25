@@ -11,6 +11,7 @@ import type { Hit } from '../rag/rag.service';
 import { findManualPassages, hotAreaPassages, spokenToManualQuery } from './spoken-query';
 import { ToolsService } from '../tools/tools.service';
 import { askApproval, CaseStore, OPEN_STATUSES, Trace } from './case.store';
+import { addAssessment, approvalView, type Assessment, assessmentsOf, changesSinceApprovedPlan, highestRisk, type HoldCode, isDangerInspection, latestAssessment, withLegacyAssessment } from './assessment';
 import {
   analyzeEvidence,
   type InvestigationMode,
@@ -89,15 +90,8 @@ export class AgentService {
   }
 
   // ------------------------------------------------------------ eksekusi rencana
-  private async prewarmAnalysis(pumpId?: string | null) {
-    if (!pumpId || typeof this.tools?.analyze !== 'function') return;
-    await Promise.allSettled([this.tools.analyze(pumpId), this.tools.check_sensor_validity({ pump_id: pumpId })]);
-  }
-
   /** Hanya dipanggil approve(): rencana yang belum disetujui manusia tetap berupa rekomendasi. */
   private async execute(caseId: string, trace: Trace, state: any) {
-    // Warm cached ML inference before opening the transaction so HTTP waits never hold DB locks.
-    await this.prewarmAnalysis(state.pump_id);
     return this.db.transaction(async () => {
     const plan = state.plan;
     const pumpId = state.pump_id, label = plan.fault, risk = plan.risk;
@@ -165,7 +159,7 @@ export class AgentService {
       `Hipotesis teratas: ${FAULT_LABEL[label]} (${pct(weight)}), berikutnya ${FAULT_LABEL[second[0]]} (${pct(second[1])}). Risiko dinilai ${risk}. Angka ini hanya urutan dugaan; perbaikan selalu menunggu persetujuan manusia.`);
     // Kasus lama belum menyimpan ringkasan bukti; tanpa itu keputusan tetap berakhir di manusia.
     const evidence = state.evidence_summary ?? analyzeEvidence({ pumpId, sensorValid: true, technicianText: state.complaint });
-    const input = { probs: state.probs, risk, complaint: state.complaint ?? '', clarified: !!state.clarified, isAnomaly: state.evidence_context?.ml?.is_anomaly ?? true, multi: state.multi, evidence };
+    const input = { probs: state.probs, risk, complaint: state.complaint ?? '', clarified: !!state.clarified, isAnomaly: state.evidence_context?.ml?.is_anomaly ?? true, multi: state.multi, evidence, danger: !!await this.tools.activeDanger(pumpId) };
     state.plan = null;
     state.investigated_area = areaOutsideModel(input.complaint);
 
@@ -211,44 +205,67 @@ export class AgentService {
    */
   private async reportDanger(pumpId: string, text: string): Promise<any> {
     const failed = `${DANGER} ${ESCALATION_FAILED}`;
-    let reserved: { id: string; existing: boolean } | null = null;
+    let id: string;
     try {
-      reserved = await this.cases.reserve(pumpId, text);
-      const { id, existing } = reserved;
-      return await this.db.transaction(async () => {
-        await this.db.q('SELECT id FROM pumps WHERE id=$1 FOR UPDATE', [pumpId]);
-        await this.db.q('SELECT id FROM cases WHERE id=$1 FOR UPDATE', [id]);
-        const c = await this.cases.get(id);
+      const reserved = await this.cases.reserve(pumpId, text);
+      id = reserved.id;
+      // Bahaya disimpan lebih dulu di transaksi sendiri: ia tetap memblokir perbaikan walau tiket atau notifikasinya gagal.
+      const known = await this.db.transaction(async () => {
+        const c = await this.lockCase(pumpId, id);
         const told: string[] = c.state.danger_reports ?? [];
-        if (told.includes(text)) return { ...c, summary: DANGER };
-        const state = existing ? { ...c.state, complaint: [c.state.complaint, text].filter(Boolean).join(' | '), question: null } : {
+        if (told.includes(text) && c.state.danger_active !== false) return c;
+        const state = reserved.existing ? { ...c.state, complaint: [c.state.complaint, text].filter(Boolean).join(' | '), question: null } : {
           ...c.state, investigation_mode: 'observation_based' as InvestigationMode, sensor_availability: 'unknown' as SensorAvailability, ml_execution_status: 'not_run' as MlExecutionStatus,
           evidence_summary: analyzeEvidence({ pumpId, investigationMode: 'observation_based', sensorAvailability: 'unknown', mlExecutionStatus: 'not_run', sensorValid: false, ml: null, technicianText: text, risk: 'tinggi' }),
         };
+        // Hasil inspeksi yang dicatat sebelum laporan ini tidak bisa menyelesaikannya.
+        Object.assign(state, { danger_active: true, danger_reported_at: now(), danger_inspection: null, highest_observed_risk: 'tinggi' });
         const trace = this.cases.trace(id, c.trace), from = trace.items.length;
         trace.add('reasoning', 'Bukti dari keluhan teknisi', text);
         trace.add('decision', 'Eskalasi ke teknisi senior', DANGER);
+        await this.saveDanger(c, trace, from, 'gagal', state, failed);
+        return null;
+      });
+      if (known) return { ...known, summary: DANGER };
+    } catch (error: unknown) {
+      this.log.error(`Laporan bahaya gagal disimpan: ${error instanceof Error ? error.message : String(error)}`);
+      return { error: failed };
+    }
+    try {
+      return await this.db.transaction(async () => {
+        const c = await this.lockCase(pumpId, id), state = c.state;
+        const trace = this.cases.trace(id, c.trace), from = trace.items.length;
         const saved = await trace.tool('escalate_to_senior', { pump_id: pumpId, summary: `${DANGER} Keluhan: ${text}.` });
         const order: string | undefined = saved?.work_order?.id;
         if (order) {
-          state.danger_reports = [...told, text];
-          // Tiket lama yang dipakai kembali ikut naik; penugasan, jadwal, dan persetujuannya tidak disentuh.
+          state.danger_reports = [...(state.danger_reports ?? []), text];
+          // Tiket inspeksi lama yang dipakai kembali ikut naik; penugasan dan jadwalnya tidak disentuh.
           const raised = await this.db.client.workOrder.updateMany({ where: { id: order, OR: [{ priority: null }, { priority: { not: 'tinggi' } }] }, data: { priority: 'tinggi' } });
           if (raised.count) trace.add('decision', 'Prioritas tiket dinaikkan', `Prioritas ${order} menjadi tinggi karena laporan bahaya.`);
         }
-        // CaseStore.save memakai tanda ini agar analisis yang selesai belakangan tidak menimpa laporan bahaya.
-        for (const item of trace.items.slice(from)) item.danger = true;
         const summary = order ? DANGER : failed;
-        // Pekerjaan yang sudah disetujui tetap pada statusnya; peringatannya tercatat di jejak dan notifikasi.
-        const keep = existing && ['disetujui_dijalankan', 'selesai_otomatis'].includes(c.status);
-        await this.cases.save(id, trace, keep ? c.status : order ? 'dieskalasi' : 'gagal', state, { fault: c.fault, conf: c.confidence, risk: keep ? c.risk : 'tinggi', summary: keep ? c.summary : summary });
+        await this.saveDanger(c, trace, from, order ? 'dieskalasi' : 'gagal', state, summary);
         return { ...(await this.cases.get(id)), summary };
       });
     } catch (error: unknown) {
       this.log.error(`Eskalasi bahaya gagal: ${error instanceof Error ? error.message : String(error)}`);
-      if (reserved && !reserved.existing) await this.cases.save(reserved.id, this.cases.trace(reserved.id), 'gagal', { pump_id: pumpId, complaint: text }, { risk: 'tinggi', summary: failed }).catch(() => undefined);
-      return { error: failed };
+      return { ...(await this.cases.get(id)), summary: failed };
     }
+  }
+
+  /** Urutan kunci selalu mesin lalu kasus, supaya laporan bahaya, jawaban, dan persetujuan tidak saling mengunci. */
+  private async lockCase(pumpId: string | null, id: string) {
+    if (pumpId) await this.db.q('SELECT id FROM pumps WHERE id=$1 FOR UPDATE', [pumpId]);
+    await this.db.q('SELECT id FROM cases WHERE id=$1 FOR UPDATE', [id]);
+    return this.cases.get(id);
+  }
+
+  private async saveDanger(c: any, trace: Trace, from: number, status: string, state: any, summary: string) {
+    // CaseStore.save memakai tanda ini agar analisis yang selesai belakangan tidak menimpa laporan bahaya.
+    for (const item of trace.items.slice(from)) item.danger = true;
+    // Pekerjaan yang sudah disetujui tetap pada statusnya; peringatannya tercatat di jejak dan notifikasi.
+    const keep = ['disetujui_dijalankan', 'selesai_otomatis'].includes(c.status);
+    await this.cases.save(c.id, trace, keep ? c.status : status, state, { fault: c.fault, conf: c.confidence, risk: keep ? c.risk : 'tinggi', summary: keep ? c.summary : summary, danger: true });
   }
 
   /** Rekomendasi yang tertunda. confidence adalah peluang asli model, bukan bobot setelah keluhan. */
@@ -257,7 +274,8 @@ export class AgentService {
   }
 
   /** Kolom kasus menyimpan peluang asli model untuk dugaan teratas. */
-  private async saveDecision(caseId: string, trace: Trace, status: string, state: any, summary: string) {
+  private async saveDecision(caseId: string, trace: Trace, status: string, state: any, summary: string, assessment?: Assessment) {
+    if (assessment) addAssessment(state, { ...assessment, plan: state.plan ?? null });
     const fault = rank(state.probs ?? {})[0]?.[0] ?? null;
     await this.cases.save(caseId, trace, status, state, { fault, conf: fault ? this.planFrom(state, fault).confidence : null, risk: state.risk, summary });
   }
@@ -580,8 +598,10 @@ export class AgentService {
     const mlEvidence = { label: an.label, confidence: an.confidence, is_anomaly: an.is_anomaly, out_of_range: an.out_of_range, probs };
     const normalEvidence = analyzeEvidence({ pumpId, sensorValid: true, ml: mlEvidence, technicianText: complaint, risk: 'rendah' });
 
-    if (nextStep({ probs, risk: 'rendah', complaint, clarified: false, isAnomaly: an.is_anomaly, evidence: normalEvidence }) === 'normal') {
+    if (nextStep({ probs, risk: 'rendah', complaint, clarified: false, isAnomaly: an.is_anomaly, evidence: normalEvidence, danger: !!await this.tools.activeDanger(pumpId) }) === 'normal') {
       state.evidence_summary = normalEvidence;
+      state.current_risk = 'rendah';
+      addAssessment(state, (await this.tools.maintenancePlan(pumpId, { complaint, caseId, analysis: an })).assessment);
       let summary = `Tidak ada gangguan terdeteksi pada cakupan model untuk ${pumpId}.`;
       if (complaint) {
         summary += ' Karena ada keluhan, disarankan inspeksi fisik untuk memastikan.';
@@ -642,29 +662,42 @@ export class AgentService {
       trace.add('reasoning', 'Penilaian bukti terstruktur',
         `Celah: ${evidenceSummary.gaps.map((g) => g.code).join(', ') || 'tidak ada'}; Konflik: ${evidenceSummary.conflicts.map((c) => c.code).join(', ') || 'tidak ada'}.`);
     }
-    Object.assign(state, { probs, risk, citations: cites, evidence_context: evidenceContext, evidence_summary: evidenceSummary });
+    Object.assign(state, { probs, risk, current_risk: risk, citations: cites, evidence_context: evidenceContext, evidence_summary: evidenceSummary });
     const adv = this.adviceFrom(man);
     if (adv) state.advice = state.advice ? `${state.advice} ${adv}` : adv;
 
+    const { assessment } = await this.tools.maintenancePlan(pumpId, { complaint, caseId, analysis: an });
     const [status, summary] = await this.decide(caseId, trace, state);
-    await this.saveDecision(caseId, trace, status, state, summary);
+    await this.saveDecision(caseId, trace, status, state, summary, assessment);
     return this.cases.get(caseId);
   }
 
-  async continueCase(caseId: string, text: string) {
+  /** Memindahkan penilaian terbaru ke keputusan kasus. Penilaian sebelumnya tetap di state.assessments. */
+  private applyEvaluation(state: any, evaluation: Extract<Awaited<ReturnType<ToolsService['maintenancePlan']>>, { decision: unknown }>) {
+    const { analysis, decision, assessment } = evaluation;
+    Object.assign(state, {
+      probs: decision.probs, sensor_probs: analysis.probs, risk: decision.risk, current_risk: assessment.current_risk, multi: decision.multi, citations: [evaluation.citation], advice: evaluation.advice,
+      evidence_summary: decision.evidence, ml_execution_status: 'executed', sensor_availability: 'available',
+      evidence_context: { ...state.evidence_context, pumpId: state.pump_id, sensorValid: true, risk: decision.risk, ml: { label: analysis.label, confidence: analysis.confidence, is_anomaly: analysis.is_anomaly, out_of_range: analysis.out_of_range, probs: decision.probs } },
+    });
+  }
+
+  /** fromChat: kasus Gemini boleh dilanjutkan jalur ini saat Gemini mati atau dimatikan; keputusannya memakai penilaian yang sama. */
+  async continueCase(caseId: string, text: string, fromChat = false) {
     const initial = await this.cases.get(caseId);
     if (initial?.pump_id && urgentSign(text)) return this.reportDanger(initial.pump_id, text);
-    if (initial?.pump_id) await this.prewarmAnalysis(initial.pump_id);
+    const combinedText = [initial?.state?.complaint, text].filter(Boolean).join(' | ');
+    // Dihitung sebelum transaksi supaya panggilan ML tidak menahan kunci database.
+    const evaluation = initial?.pump_id && initial.status === 'menunggu_klarifikasi' && initial.state?.investigation_mode !== 'observation_based'
+      ? await this.tools.maintenancePlan(initial.pump_id, { complaint: combinedText, clarified: true, risk: highestRisk(initial.state.highest_observed_risk, initial.risk), caseId }) : null;
     return this.db.transaction(async () => {
-      await this.db.q('SELECT id FROM cases WHERE id=$1 FOR UPDATE', [caseId]);
-      const c = await this.cases.get(caseId);
+      const c = await this.lockCase(initial?.pump_id ?? null, caseId);
       if (!c) return { error: 'kasus tidak ditemukan' };
-      if (c.mode === 'llm') return { error: 'kasus mode LLM harus dilanjutkan melalui chat' };
+      if (c.mode === 'llm' && !fromChat && this.llm.enabled) return { error: 'kasus mode LLM harus dilanjutkan melalui chat' };
       if (c.status !== 'menunggu_klarifikasi') return { error: `kasus berstatus ${c.status}, tidak menunggu klarifikasi` };
-      const state = c.state;
+      const state = withLegacyAssessment(c.state);
       const trace = this.cases.trace(caseId, c.trace);
       trace.add('reasoning', 'Jawaban teknisi', text);
-      const combinedText = [state.complaint, text].filter(Boolean).join(' | ');
       if (state.investigation_mode === 'observation_based') {
         const ctx = state.evidence_context ?? {
           pumpId: state.pump_id,
@@ -689,53 +722,180 @@ export class AgentService {
         await this.cases.save(caseId, trace, 'menunggu_persetujuan', state, { fault: null, conf: null, risk: state.risk ?? 'sedang', summary });
         return this.cases.get(caseId);
       }
-      const [probs, notes] = applyEvidence(state.probs ?? {}, text);
-      trace.add('reasoning', 'Pembaruan hipotesis', notes.length ? notes.join('; ') : 'Jawaban tidak mengandung bukti yang dikenali, keyakinan tidak berubah.');
-      const evidenceSummary = analyzeEvidence({
-        ...(state.evidence_context ?? { pumpId: state.pump_id, sensorValid: true }),
-        technicianText: combinedText,
-        clarified: true,
-        risk: state.risk,
-      });
-      trace.add('reasoning', 'Pembaruan penilaian bukti', `Status bukti: ${evidenceSummary.diagnosis_status}; Konflik signifikan: ${evidenceSummary.has_significant_conflict ? 'ya' : 'tidak'}.`);
-      Object.assign(state, { probs, complaint: combinedText, clarified: true, question: null, evidence_summary: evidenceSummary });
+      if (!evaluation) return { error: 'Kondisi terbaru belum bisa dinilai. Coba lagi.' };
+      Object.assign(state, { complaint: combinedText, clarified: true, question: null });
+      if (evaluation.error !== undefined) return this.continueWithoutAnalysis(c, trace, state, evaluation);
+      const { assessment } = evaluation;
+      assessment.changes = changesSinceApprovedPlan(state, assessment);
+      const notes = applyEvidence(evaluation.analysis.probs, text)[1];
+      trace.add('reasoning', 'Pembaruan hipotesis', notes.length ? notes.join('; ') : 'Jawaban tidak mengandung bukti yang dikenali.');
+      trace.add('reasoning', 'Kondisi terbaru dinilai ulang', `Pembacaan terbaru: ${FAULT_LABEL[assessment.fault!]} (keyakinan model ${pct(assessment.confidence!)}). Penilaian sebelumnya tetap tersimpan.`);
+      this.applyEvaluation(state, evaluation);
+      trace.add('reasoning', 'Pembaruan penilaian bukti', `Status bukti: ${state.evidence_summary.diagnosis_status}; Konflik signifikan: ${state.evidence_summary.has_significant_conflict ? 'ya' : 'tidak'}.`);
       const [status, summary] = await this.decide(caseId, trace, state);
-      await this.saveDecision(caseId, trace, status, state, summary);
+      await this.saveDecision(caseId, trace, status, state, summary, assessment);
       return this.cases.get(caseId);
     });
   }
 
-  async approve(caseId: string, by = 'supervisor') {
-    const pre = await this.cases.get(caseId);
-    if (pre?.pump_id) await this.prewarmAnalysis(pre.pump_id);
-    return this.db.transaction(async () => {
-      await this.db.q('SELECT id FROM cases WHERE id=$1 FOR UPDATE', [caseId]);
-      const c = await this.cases.get(caseId);
-      if (!c || c.status !== 'menunggu_persetujuan') return { error: 'kasus tidak menunggu persetujuan' };
-      if (!c.state?.plan) return { error: 'kasus ini tidak memiliki rencana tindakan untuk disetujui' };
-      c.state.approved_by = by;
-      c.state.approved_evidence_assessed_at = c.state.evidence_summary?.assessed_at ?? null;
-      await this.cases.save(caseId, this.cases.trace(caseId, c.trace), c.status, c.state, { fault: c.fault, conf: c.confidence, risk: c.risk, summary: c.summary });
-      const trace = this.cases.trace(caseId, c.trace);
-      trace.add('decision', 'Disetujui supervisor', `Tindakan dijalankan setelah persetujuan manusia (${by}).`);
-      const { result, ok } = await this.execute(caseId, trace, c.state);
-      await this.cases.save(caseId, trace, ok ? 'disetujui_dijalankan' : 'gagal', c.state, {
-        fault: c.fault, conf: c.confidence, risk: c.risk,
-        summary: ok ? this.summaryAfter(c.state, result) : 'Persetujuan diberikan tetapi tindakan gagal dijalankan.',
+  /** Sensor rusak menjadi tiket sensor; data basi atau ML mati dieskalasi. Hasil lama tidak dipakai sebagai kondisi sekarang. */
+  private async continueWithoutAnalysis(c: any, trace: Trace, state: any, evaluation: { error: string; evidence?: unknown; suspect_sensors?: string[]; assessment: Assessment }) {
+    const pumpId = c.pump_id as string, bad = evaluation.suspect_sensors?.join(', ');
+    addAssessment(state, evaluation.assessment);
+    Object.assign(state, {
+      plan: null, probs: null, sensor_probs: null, current_risk: null, multi: [], sensor_availability: bad ? 'invalid' : 'unavailable', ml_execution_status: bad ? 'not_run' : 'failed_service_unavailable',
+      evidence_summary: evaluation.evidence ?? analyzeEvidence({ pumpId, sensorAvailability: 'unavailable', mlExecutionStatus: 'failed_service_unavailable', sensorValid: false, ml: null, technicianText: state.complaint, clarified: true }),
+    });
+    let status: string, summary: string;
+    if (bad) {
+      trace.add('decision', 'Sensor mencurigakan, diagnosis ditunda', `Sensor ${bad} mengirim nilai nol, hilang, macet, atau di luar batas fisik. Agent tidak menyimpulkan kerusakan mesin dari sensor yang diragukan.`);
+      const order = await this.openSensorTicket(trace, pumpId, bad);
+      status = order ? 'sensor_bermasalah' : 'gagal';
+      summary = order ? `Sensor ${bad} pada ${pumpId} diduga bermasalah. Tiket pemeriksaan sensor dibuat.` : `Sensor ${bad} pada ${pumpId} diduga bermasalah. Tiket pemeriksaan sensor gagal dibuat; hubungi supervisor langsung.`;
+    } else {
+      summary = `Kondisi terbaru ${pumpId} belum bisa dinilai: ${evaluation.error}. Kasus diteruskan ke teknisi senior untuk inspeksi langsung.`;
+      trace.add('decision', 'Eskalasi ke teknisi senior', summary);
+      const saved = await trace.tool('escalate_to_senior', { pump_id: pumpId, summary: `${summary} Keluhan: ${state.complaint || 'tidak ada'}.` });
+      status = saved?.work_order?.id ? 'dieskalasi' : 'gagal';
+      if (status === 'gagal') summary = ESCALATION_FAILED;
+    }
+    await this.cases.save(c.id, trace, status, state, { fault: null, conf: null, risk: highestRisk(state.highest_observed_risk, c.risk), summary });
+    return this.cases.get(c.id);
+  }
+
+  private async openSensorTicket(trace: Trace, pumpId: string, bad: string): Promise<string | undefined> {
+    const order = await trace.tool('create_work_order', sensorOrder(pumpId, bad), true);
+    if (order.id && !order.duplicate) await trace.tool('send_notification', { recipient: 'supervisor', message: sensorNotice(order.id, pumpId, bad) });
+    return order.id;
+  }
+
+  private async audit(c: any, actor: string, role: string, action: string, outcome: 'success' | 'denied' | 'failed', more: { version?: number | null; changes?: object; reason?: string } = {}) {
+    await this.db.client.auditEvent.create({ data: {
+      actor, actor_role: role, action, entity_type: 'case', entity_id: c.id, demo_session_id: c.demo_session_id ?? null, outcome,
+      version: more.version ?? null, changes: more.changes ? JSON.parse(JSON.stringify(more.changes)) : undefined, reason: more.reason ?? null,
+    } });
+  }
+
+  /**
+   * Persetujuan hanya berlaku untuk versi penilaian yang dilihat supervisor, dan kondisinya dinilai ulang sebelum apa pun dijalankan.
+   * Tanpa versi, atau bila tombolnya memang belum aktif, panggilan ini hanya memeriksa kondisi terbaru.
+   */
+  async approve(caseId: string, by = 'supervisor', version: number | null = null, role = 'supervisor'): Promise<any> {
+    for (let attempt = 0; attempt < 2; attempt++) {
+      const seen = await this.cases.get(caseId);
+      const refused = this.approvalRefusal(seen, version);
+      if (refused) return refused;
+      // Dihitung sebelum transaksi supaya panggilan ML tidak menahan kunci database.
+      const evaluation = await this.tools.maintenancePlan(seen.pump_id, { complaint: seen.state.complaint ?? '', clarified: true, risk: highestRisk(seen.state.highest_observed_risk, seen.risk, seen.state.plan?.risk), caseId, kind: 'approval_check' });
+      const settled = await this.db.transaction(async () => {
+        const c = await this.lockCase(seen.pump_id, caseId);
+        const changed = this.approvalRefusal(c, version);
+        if (changed) return changed;
+        const moved = latestAssessment(c.state)?.id !== latestAssessment(seen.state)?.id || c.state.complaint !== seen.state.complaint
+          || (evaluation.assessment.snapshot_id ?? null) !== ((await this.tools.latestSnapshot(c.pump_id))?.snapshot_id ?? null);
+        if (!moved) return this.settleApproval(c, evaluation, by, role, version);
+        if (attempt === 0) return null;
+        const { assessment } = evaluation;
+        return this.holdApproval(c, withLegacyAssessment(c.state), { ...assessment, status: 'unavailable', changes: [], note: 'Pembacaan terus berganti selama pemeriksaan.' }, 'unavailable', by, role, version);
       });
-      return this.cases.get(caseId);
-    });
+      if (settled) return settled;
+    }
   }
 
-  async reject(caseId: string, note = '') {
+  private approvalRefusal(c: any, version: number | null) {
+    // Klik ganda pada versi yang sudah dijalankan mendapat hasil yang sama, tanpa tindakan kedua.
+    if (version != null && c?.status === 'disetujui_dijalankan' && c.state.executed_version === version) return c;
+    if (!c || c.status !== 'menunggu_persetujuan') return { error: 'kasus tidak menunggu persetujuan' };
+    if (!c.state?.plan && !assessmentsOf(c.state).length) return { error: 'kasus ini tidak memiliki rencana tindakan untuk disetujui' };
+    return null;
+  }
+
+  /** Dipanggil di dalam kunci mesin dan kasus, setelah dipastikan penilaiannya memakai pembacaan terbaru. */
+  private async settleApproval(c: any, evaluation: Awaited<ReturnType<ToolsService['maintenancePlan']>>, by: string, role: string, version: number | null) {
+    const state = withLegacyAssessment(c.state), { assessment } = evaluation;
+    const danger = !!await this.tools.activeDanger(c.pump_id);
+    if (danger) return this.holdApproval(c, state, assessment, 'danger', by, role, version);
+    if (evaluation.error !== undefined) return this.holdApproval(c, state, assessment, assessment.status as HoldCode, by, role, version);
+    assessment.changes = changesSinceApprovedPlan(state, assessment);
+    if (assessment.fault === 'normal') {
+      this.applyEvaluation(state, evaluation);
+      state.plan = null;
+      return this.holdApproval(c, state, assessment, 'recovered', by, role, version);
+    }
+    if (evaluation.next === 'escalate') {
+      const trace = this.cases.trace(c.id, c.trace);
+      const message = 'Kondisi terbaru tidak lagi mendukung rencana ini. Tidak ada perbaikan yang dijalankan.';
+      trace.add('decision', 'Persetujuan ditahan', message);
+      this.applyEvaluation(state, evaluation);
+      const [status, summary] = await this.decide(c.id, trace, state);
+      await this.saveDecision(c.id, trace, status, state, summary, assessment);
+      await this.audit(c, by, role, 'case_approval_held', 'denied', { version, changes: assessment.changes, reason: 'escalated' });
+      return { ...(await this.approvalResult(c.id)), hold: 'changed', message };
+    }
+    const shown = approvalView({ status: c.status, state }, danger);
+    if (assessment.changes.length || !shown.ready || version !== shown.version) {
+      this.applyEvaluation(state, evaluation);
+      state.plan = evaluation.plan;
+      return this.holdApproval(c, state, assessment, assessment.changes.length ? 'changed' : 'unversioned', by, role, version);
+    }
+    addAssessment(state, assessment);
+    Object.assign(state, { current_risk: assessment.current_risk, approved_by: by, approved_evidence_assessed_at: state.evidence_summary?.assessed_at ?? null, executed_version: version });
+    const meta = { fault: c.fault, conf: c.confidence, risk: c.risk };
+    await this.cases.save(c.id, this.cases.trace(c.id, c.trace), c.status, state, { ...meta, summary: c.summary });
+    const trace = this.cases.trace(c.id, c.trace);
+    trace.add('decision', 'Disetujui supervisor', `Tindakan dijalankan setelah persetujuan manusia (${by}).`);
+    const { result, ok } = await this.execute(c.id, trace, state);
+    if (!ok) for (const key of ['approved_by', 'approved_evidence_assessed_at', 'executed_version']) delete state[key];
+    await this.cases.save(c.id, trace, ok ? 'disetujui_dijalankan' : 'gagal', state, { ...meta, summary: ok ? this.summaryAfter(state, result) : 'Persetujuan diberikan tetapi tindakan gagal dijalankan.' });
+    await this.audit(c, by, role, 'case_approved', ok ? 'success' : 'failed', { version, changes: { snapshot_id: assessment.snapshot_id, work_order: result.work_order } });
+    return this.approvalResult(c.id);
+  }
+
+  /** Persetujuan ditahan: kasus tetap menunggu, tidak ada perbaikan, dan persetujuan lama tidak ikut ke rencana baru. */
+  private async holdApproval(c: any, state: any, assessment: Assessment, hold: HoldCode, by: string, role: string, version: number | null) {
+    const pumpId = c.pump_id as string, trace = this.cases.trace(c.id, c.trace);
+    for (const key of ['approved_by', 'approved_evidence_assessed_at', 'executed_version']) delete state[key];
+    addAssessment(state, { ...assessment, plan: state.plan ?? null });
+    state.current_risk = assessment.current_risk;
+    const bad = assessment.suspect_sensors.join(', ');
+    const reason: Record<HoldCode, string> = {
+      danger: `Laporan bahaya pada ${pumpId} belum selesai diperiksa. Hanya inspeksi yang diizinkan.`,
+      sensor_invalid: `Sensor ${bad} tidak valid. Hanya inspeksi yang diizinkan sampai sensornya diperiksa.`,
+      stale: 'Data sensor terlalu lama untuk memastikan kondisi mesin. Hanya inspeksi yang diizinkan.',
+      unavailable: 'Kondisi terbaru belum bisa dipastikan. Coba lagi.',
+      recovered: `Pembacaan terbaru normal${assessment.normal_basis === 'simulation' ? ' (data simulasi)' : ''}. Ini bukan bukti mesin sudah diperbaiki, jadi kasus tetap terbuka.`,
+      changed: 'Kondisi mesin berubah sejak rencana dibuat. Tinjau rencana terbaru sebelum menyetujui.',
+      unversioned: 'Kondisi terbaru sudah diperiksa. Tinjau rencananya, lalu setujui.',
+      no_plan: 'Belum ada rencana untuk disetujui.',
+    };
+    trace.add('decision', hold === 'unversioned' ? 'Kondisi terbaru diperiksa' : 'Persetujuan ditahan', reason[hold]);
+    if (hold === 'sensor_invalid') await this.openSensorTicket(trace, pumpId, bad);
+    if (hold === 'stale') await trace.tool('create_work_order', { ...inspectionOrder(pumpId, ''), description: 'Data sensor terlalu lama untuk memastikan kondisi mesin. Periksa mesin dan pengiriman data sensornya.' }, true);
+    if (hold === 'danger' && !await this.db.client.workOrder.findFirst({ where: { pump_id: pumpId, demo_session_id: c.demo_session_id ?? null, status: { notIn: ['selesai', 'dibatalkan'] }, OR: [{ title: { startsWith: 'Inspeksi visual' } }, { title: { startsWith: 'Eskalasi diagnosis' } }] }, select: { id: true } })) {
+      await trace.tool('escalate_to_senior', { pump_id: pumpId, summary: reason.danger });
+    }
+    const top = rank(state.probs ?? {})[0]?.[0] ?? c.fault, plan = state.plan;
+    const fresh = ['changed', 'unversioned', 'recovered'].includes(hold);
+    const summary = !fresh ? c.summary : plan ? `Dugaan awal: ${FAULT_LABEL[plan.fault]} (keyakinan model ${pct(plan.confidence)}), risiko ${plan.risk}. Perbaikan menunggu persetujuan supervisor. Dasar: ${plan.citation}.` : reason.recovered;
+    await this.cases.save(c.id, trace, 'menunggu_persetujuan', state, { fault: top, conf: fresh ? this.planFrom(state, top).confidence : c.confidence, risk: highestRisk(state.risk, c.risk), summary });
+    await this.audit(c, by, role, hold === 'unversioned' ? 'case_approval_checked' : 'case_approval_held', 'denied', { version, changes: { hold, changes: assessment.changes, snapshot_id: assessment.snapshot_id, status: assessment.status }, reason: hold });
+    return { ...(await this.approvalResult(c.id)), hold, message: reason[hold] };
+  }
+
+  /** Kasus beserta boleh tidaknya tombol persetujuan aktif. */
+  async withApproval(c: any) { return c && { ...c, approval: c.status === 'menunggu_persetujuan' ? approvalView(c, !!(c.pump_id && await this.tools.activeDanger(c.pump_id))) : null, assessments: assessmentsOf(c.state).map(({ features: _features, evidence: _evidence, ...item }) => item) }; }
+  private async approvalResult(id: string) { return this.withApproval(await this.cases.get(id)); }
+
+  async reject(caseId: string, note = '', by = 'supervisor', role = 'supervisor') {
     return this.db.transaction(async () => {
       await this.db.q('SELECT id FROM cases WHERE id=$1 FOR UPDATE', [caseId]);
       const c = await this.cases.get(caseId);
       if (!c || !['menunggu_klarifikasi', 'menunggu_persetujuan'].includes(c.status)) return { error: 'kasus tidak dapat ditolak' };
-      if ((c.risk === 'tinggi' || c.state?.plan?.risk === 'tinggi') && !note.trim()) return { error: 'alasan penolakan wajib diisi untuk risiko tinggi' };
+      if (highestRisk(c.risk, c.state?.plan?.risk, c.state?.highest_observed_risk) === 'tinggi' && !note.trim()) return { error: 'alasan penolakan wajib diisi untuk risiko tinggi' };
       const trace = this.cases.trace(caseId, c.trace);
       trace.add('decision', 'Ditolak supervisor', note.trim() || 'Tidak ada tindakan dijalankan.');
       await this.cases.save(caseId, trace, 'ditolak', c.state, { fault: c.fault, conf: c.confidence, risk: c.risk, summary: 'Rekomendasi ditolak oleh supervisor. Tidak ada tindakan dijalankan.' });
+      await this.audit(c, by, role, 'case_rejected', 'success', { version: latestAssessment(c.state)?.version, reason: note.trim() || undefined });
       return this.cases.get(caseId);
     });
   }
@@ -749,6 +909,7 @@ export class AgentService {
     v2Meta?: { partUsed?: string; partInstalled?: boolean; postCheckResult?: string; verifiedForRag?: boolean },
   ) {
     const result = await this.db.transaction(async () => {
+      await this.db.q('SELECT p.id FROM pumps p JOIN work_orders w ON w.pump_id=p.id WHERE w.id=$1 FOR UPDATE OF p', [woId]);
       await this.db.q('SELECT id FROM work_orders WHERE id=$1 FOR UPDATE', [woId]);
       const wo = await this.db.one('SELECT * FROM work_orders WHERE id=$1', [woId]);
       if (!wo) return { error: 'work order tidak ditemukan' };
@@ -777,6 +938,13 @@ export class AgentService {
           }
         });
         return { ok: true as const, work_order: woId, pump_id: wo.pump_id, recovery };
+      }
+      const dangers = wo.pump_id && wo.status !== 'dibatalkan' ? await this.tools.dangerCases(wo.pump_id, (wo as any).demo_session_id ?? null) : [];
+      const resolving = dangers.length > 0 && isDangerInspection(wo.title);
+      const findings = { root_cause: rootCause.trim(), action: action.trim(), post_check_result: v2Meta?.postCheckResult?.trim() ?? '' };
+      if (resolving) {
+        const pending = await this.recordDangerInspection(woId, dangers, findings, actor);
+        if (pending) return pending;
       }
       // The listed part is only a plan. A technician who did not install it must not consume stock or be blocked by an empty shelf.
       const notInstalled = v2Meta?.partInstalled === false;
@@ -815,6 +983,7 @@ export class AgentService {
         if (!remaining) await this.db.x('UPDATE technicians SET available=true WHERE id=$1', [wo.technician_id]);
       }
       const c = linkedCase;
+      const simulated = canRecover && this.simulatesRecovery;
       const historyId = await this.db.nextId('H', 'case_history');
       // Unverified closure notes stay out of RAG until explicitly verified.
       const verified = v2Meta?.verifiedForRag === true;
@@ -832,14 +1001,20 @@ export class AgentService {
           demo_session_id: (wo as any).demo_session_id ?? null,
         }
       });
-      if (c && ['selesai_otomatis', 'disetujui_dijalankan', 'dieskalasi', 'selesai_llm', 'sensor_bermasalah', 'tidak_ada_gangguan', 'menunggu_klarifikasi'].includes(c.status)) {
+      if (resolving) await this.resolveDanger(woId, dangers, findings, actor!);
+      else if (c && dangers.includes(c.id)) {
         const trace = this.cases.trace(c.id, c.trace);
-        trace.add('action', 'Pekerjaan selesai', `${woId} ditutup. Hasil disimpan ke riwayat kasus (${verified ? 'terverifikasi untuk RAG' : 'menunggu verifikasi untuk RAG'}).`);
+        trace.add('action', 'Pekerjaan selesai', `${woId} ditutup. Kasus tetap terbuka karena laporan bahayanya belum selesai diperiksa.`);
+        await this.cases.save(c.id, trace, c.status, c.state, { fault: c.fault, conf: c.confidence, risk: c.risk, summary: c.summary });
+      } else if (c && ['selesai_otomatis', 'disetujui_dijalankan', 'dieskalasi', 'selesai_llm', 'sensor_bermasalah', 'tidak_ada_gangguan', 'menunggu_klarifikasi'].includes(c.status)) {
+        const trace = this.cases.trace(c.id, c.trace);
+        trace.add('action', 'Pekerjaan selesai', `${woId} ditutup. Hasil disimpan ke riwayat kasus (${verified ? 'terverifikasi untuk RAG' : 'menunggu verifikasi untuk RAG'}).${simulated ? ' Data sensor sehat sesudahnya adalah data simulasi, bukan bukti perbaikan berhasil.' : ''}`);
         await this.cases.save(c.id, trace, 'selesai', c.state, { fault: c.fault, conf: c.confidence, risk: c.risk, summary: c.summary });
       }
-      const recovery = canRecover && this.simulatesRecovery ? await this.sim.recover(wo.pump_id) : [];
+      const recovery = simulated ? await this.sim.recover(wo.pump_id) : [];
       return { ok: true as const, work_order: woId, case_history_id: historyId, verified_for_rag: verified, pump_id: wo.pump_id, recovery };
     });
+    if ('pending_review' in result) return result;
     if ('ok' in result && result.ok) {
       if (result.pump_id && result.recovery.length) this.sim.applyRecovery(result.pump_id, result.recovery);
       try { await this.tools.refreshKnowledge(); }
@@ -850,6 +1025,38 @@ export class AgentService {
       return { ok: true, work_order: woId };
     }
     return result;
+  }
+
+  /**
+   * Siapa pun yang berwenang atas tiketnya boleh mencatat hasil inspeksi, tetapi bahaya baru selesai setelah supervisor atau owner
+   * yang BUKAN pencatatnya meninjau. Mengembalikan jawaban bila tiket masih harus menunggu tinjauan itu.
+   */
+  private async recordDangerInspection(woId: string, caseIds: string[], findings: { root_cause: string; action: string; post_check_result: string }, actor?: { userId: string; role: Role }) {
+    if (!actor) return { error: 'Inspeksi laporan bahaya hanya bisa dicatat dan ditutup lewat akun yang masuk.' };
+    if (!findings.root_cause || !findings.action || !findings.post_check_result) return { error: 'Inspeksi laporan bahaya wajib berisi penyebab, tindakan, dan hasil pemeriksaan akhir.' };
+    const dangers = await Promise.all(caseIds.map((id) => this.cases.get(id)));
+    const inspected = dangers.every((c) => c.state.danger_inspection?.work_order === woId);
+    if (inspected && canSupervise(actor.role) && dangers.every((c) => c.state.danger_inspection.by !== actor.userId)) return null;
+    for (const c of dangers) {
+      const trace = this.cases.trace(c.id, c.trace);
+      trace.add('action', 'Hasil inspeksi bahaya dicatat', `${woId}: ${findings.root_cause}. ${findings.action}. Pemeriksaan akhir: ${findings.post_check_result}. Menunggu tinjauan supervisor atau owner lain.`);
+      await this.cases.save(c.id, trace, c.status, { ...c.state, danger_active: true, danger_inspection: { ...findings, work_order: woId, by: actor.userId, role: actor.role, at: now() } }, { fault: c.fault, conf: c.confidence, risk: c.risk, summary: c.summary, danger: true });
+      await this.audit(c, actor.userId, actor.role, 'danger_inspection_recorded', 'success', { changes: { work_order: woId, ...findings } });
+    }
+    return { ok: true as const, work_order: woId, pending_review: true as const, message: 'Hasil inspeksi tercatat. Bahaya tetap aktif sampai supervisor atau owner lain meninjau dan menutup tiket ini.' };
+  }
+
+  private async resolveDanger(woId: string, caseIds: string[], findings: object, actor: { userId: string; role: Role }) {
+    for (const id of caseIds) {
+      const c = await this.cases.get(id), trace = this.cases.trace(id, c.trace);
+      const otherWork = await this.db.client.workOrder.count({ where: { case_id: id, id: { not: woId }, status: { notIn: ['selesai', 'dibatalkan'] } } });
+      const inspection = c.state.danger_inspection;
+      trace.add('decision', 'Laporan bahaya diselesaikan', `${woId} ditinjau dan ditutup ${actor.role}. Laporan bahaya dan risiko tertingginya tetap tersimpan di riwayat.`);
+      await this.cases.save(id, trace, ['dieskalasi', 'gagal'].includes(c.status) && !otherWork ? 'selesai' : c.status,
+        { ...c.state, danger_active: false, danger_resolution: { ...findings, work_order: woId, inspected_by: inspection.by, reviewed_by: actor.userId, at: now() } },
+        { fault: c.fault, conf: c.confidence, risk: c.risk, summary: c.summary, danger: true });
+      await this.audit(c, actor.userId, actor.role, 'danger_resolved', 'success', { changes: { work_order: woId, inspected_by: inspection.by, ...findings } });
+    }
   }
 
   /** Data sensor sehat buatan hanya boleh ditulis pada simulator atau demo yang memintanya secara eksplisit. */
@@ -1040,7 +1247,7 @@ export class AgentService {
         return { reply: `${c.summary || 'Keputusan mengikuti bukti pada kasus ini.'}\n\nDasar keputusan:\n${reasons.length ? reasons.join('\n') : 'Bukti terperinci belum tersedia; buka jejak kasus untuk memeriksa diagnosis dan rencana.'}`, case: c };
       }
       if (c && c.status === 'menunggu_klarifikasi' && !asksForInformation(msg)) {
-        const r = await this.continueCase(caseId, msg);
+        const r = await this.continueCase(caseId, msg, true);
         if (r?.error) return { reply: `Klarifikasi tidak dapat diproses: ${r.error}`, case: await this.cases.get(caseId) };
         return { reply: r.summary || 'Jawaban diterima.', case: r };
       }

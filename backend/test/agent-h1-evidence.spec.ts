@@ -172,8 +172,15 @@ describe('Phase H1.1: Structured Evidence Analyzer, Gaps, Conflicts & Guardrail 
       one: async (_sql: string, [id]: string[]) => saved[id] ?? null,
     };
     const tools: any = {
-      analyze: async () => ({}),
-      check_sensor_validity: async () => ({ valid: true }),
+      activeDanger: async () => false,
+      maintenancePlan: async (_id: string, { complaint }: any) => {
+        const { state } = saved['C-H1'];
+        return {
+          analysis: { label: 'cooler', confidence: 0.88, probs: state.probs, is_anomaly: true }, plan: null, next: 'approve',
+          decision: { probs: state.probs, risk: 'sedang', multi: [], complaint, clarified: true, isAnomaly: true, evidence: analyzeEvidence({ ...state.evidence_context, technicianText: complaint, clarified: true }) },
+          assessment: { id: 'A-1', kind: 'clarification', status: 'complete', fault: 'cooler', confidence: 0.88, weight: 0.88, current_risk: 'sedang', multiple_faults: [], out_of_range: [], changes: [] },
+        };
+      },
       componentForDiagnosis: async () => ({ id: 'Pump-02:cooler' }),
       call: async (name: string) => (name === 'check_inventory' ? { found: false } : { id: 'WO-1' }),
     };
@@ -234,6 +241,7 @@ describe('Phase H1.1: Structured Evidence Analyzer, Gaps, Conflicts & Guardrail 
     const tools = new ToolsService(
       {
         one: async () => ({ id: 'Pump-02' }),
+        q: async () => [],
         client: {
           maintenanceCase: {
             findUnique: async () => ({

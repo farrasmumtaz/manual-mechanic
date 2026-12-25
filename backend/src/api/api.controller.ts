@@ -4,7 +4,7 @@ import { AuthService, canSupervise } from '../auth/auth.service';
 import { CompleteWorkOrderDto } from './complete-work-order.dto';
 import { ChatDto } from './chat.dto';
 import { RatePolicy } from '../security/rate-policy';
-import { AnswerDto, AutoDto, DiagnoseDto, DropoutDto, FaultDto, RejectDto } from './operations.dto';
+import { AnswerDto, AutoDto, DiagnoseDto, DropoutDto, FaultDto, ApproveDto, RejectDto } from './operations.dto';
 import { AgentService } from '../agent/agent.service';
 import { buildCaseLifecycleTimeline, computeNextAction, formatMaintenanceOutcomes } from '../agent/case-lifecycle.builder';
 import { retrieveSimilarCases, type CbrCaseRecord } from '../agent/cbr/cbr.engine';
@@ -148,7 +148,7 @@ export class ApiController {
   async getCase(@Param('id') id: string, @Req() req?: Request) {
     const c = await this.cases.get(id);
     if (!c || (c.demo_session_id ?? null) !== demoId(req)) throw bad('kasus tidak ditemukan', 404);
-    return c;
+    return this.agent.withApproval(c);
   }
 
   @Get('cases/:id/context')
@@ -514,13 +514,19 @@ export class ApiController {
     return this.fail(await this.agent.continueCase(id, b.text));
   }
 
+  /** Pelaku untuk catatan audit: akun yang masuk, atau peran demo. */
+  private async actor(req?: Request, role?: string) {
+    const user = req && typeof this.auth?.current === 'function' ? await this.auth.current(req) : null;
+    return { name: user?.username ?? (role || 'supervisor'), role: user?.role ?? (role || 'supervisor') };
+  }
+
   @Post('cases/:id/approve')
   @SetMetadata('roles', ['supervisor'])
-  async approve(@Param('id') id: string, @Headers('x-role') role?: string, @Req() req?: Request) {
+  async approve(@Param('id') id: string, @Headers('x-role') role?: string, @Req() req?: Request, @Body() b?: ApproveDto) {
     this.needSupervisor(role);
     await this.ownCase(id, req);
-    const actor = req && typeof this.auth?.current === 'function' ? (await this.auth.current(req))?.username ?? (role || 'supervisor') : (role || 'supervisor');
-    return this.fail(await this.agent.approve(id, actor));
+    const actor = await this.actor(req, role);
+    return this.fail(await this.agent.approve(id, actor.name, b?.version ?? null, actor.role));
   }
 
   @Post('cases/:id/reject')
@@ -528,7 +534,8 @@ export class ApiController {
   async reject(@Param('id') id: string, @Body() b: RejectDto, @Headers('x-role') role?: string, @Req() req?: Request) {
     this.needSupervisor(role);
     await this.ownCase(id, req);
-    return this.fail(await this.agent.reject(id, b?.note ?? ''));
+    const actor = await this.actor(req, role);
+    return this.fail(await this.agent.reject(id, b?.note ?? '', actor.name, actor.role));
   }
 
   @Get('work-orders')

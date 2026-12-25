@@ -108,14 +108,16 @@ describe('Kesegaran dan kewajaran data sensor', () => {
     expect(result.summary).toMatch(/kedaluwarsa/);
   });
 
-  it('tetap menjalankan rencana yang disetujui walau data menjadi basi saat menunggu', async () => {
+  it('menahan persetujuan bila data menjadi basi saat menunggu; hanya inspeksi yang dibuka', async () => {
     predict.mockResolvedValue(raw({ pump: 1 }));
     const reading = await put(P);
     const waiting = (await post('teknisi', '/api/diagnose', { pump_id: P }).expect(201)).body;
     expect(waiting.status).toBe('menunggu_persetujuan');
     await db.client.sensorReading.update({ where: { id: reading.id }, data: { ts: reading.ts! - DAY } });
-    const approved = (await post('supervisor', `/api/cases/${waiting.id}/approve`).expect(201)).body;
-    expect(approved.status).toBe('disetujui_dijalankan');
+    const held = (await post('supervisor', `/api/cases/${waiting.id}/approve`, { version: 1 }).expect(201)).body;
+    expect(held).toMatchObject({ status: 'menunggu_persetujuan', hold: 'stale', approval: { ready: false } });
+    const orders = await db.client.workOrder.findMany({ where: { pump_id: P, created_at: { gte: waiting.created_at } } });
+    expect(orders).toEqual([expect.objectContaining({ title: `Inspeksi visual ${P}`, technician_id: null })]);
   });
 
   it.each([['PS1_mean', 9999], ['TS1_mean', -50], ['CE_mean', 140]])('mencurigai sensor saat %s = %d', async (feature, value) => {

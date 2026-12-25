@@ -209,6 +209,7 @@ describe('Phase H2.1: Observation-Based Investigation Mode', () => {
     const tools = new ToolsService(
       {
         one: async () => ({ id: 'Pump-01' }),
+        q: async () => [],
         client: {
           maintenanceCase: {
             findUnique: async () => ({
