@@ -11,6 +11,7 @@ from shift import psi
 from valve_decision import judge
 from valve_experiment import metrics
 from valve_multifault import tally
+from accumulator_multifault import summary
 from accumulator_features import Compensated, start_features
 from valve_robustness import clock_shift, filled, moved, required
 from valve_features import STATS, find_events, transient, valve_splits
@@ -138,3 +139,11 @@ def test_compensation_removes_temperature_and_never_needs_test_labels():
     assert e.slope[0, 0] == pytest.approx(5, rel=.02) and e.keep[0] == 0 and len(e.keep) == 20
     hot = np.array([[60., 6.]])
     assert e.correct(np.r_[100 + 5 * 60, np.zeros(30)][None], hot)[0, 0] - e.correct(np.r_[90 + 5 * 60, np.zeros(30)][None], hot)[0, 0] == pytest.approx(10)
+
+
+def test_multifault_summary_separates_recognised_from_over_threshold():
+    truth = np.array([[20, 100], [100, 100], [1, 0], [130, 130]])   # urutan NAMES: cooler, valve, pump, accumulator
+    pred = np.array([[20, 100], [100, 100], [1, 0], [130, 90]])
+    r, multi, flagged = summary(truth, pred, np.array([[.9, .1], [.1, .1], [.6, .1], [.1, .9]]))
+    assert r["n_multiple"] == 1 and r["detected"] == 0 and r["faulty_components_called_healthy"] == 0 and r["faulty_components_below_threshold"] == 1
+    assert r["accumulator_healthy_over_threshold"] == 1 and r["exact_match_all_components"] == 1 and not flagged.any()
