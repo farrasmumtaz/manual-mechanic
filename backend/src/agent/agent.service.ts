@@ -37,10 +37,13 @@ const quote = (hits: Hit[]) => hits.map((hit, i) => `${i + 1}. ${hit.text}\nSumb
 /** Notifikasi yang masuk antrean belum tentu sampai, dan yang disimulasikan pasti tidak sampai. */
 export const REPORT_QUEUED = 'Laporan bahaya tercatat. Pesan ke supervisor masih dalam antrean dan belum tentu sudah dibaca. Hubungi supervisor langsung bila belum ada jawaban.';
 export const REPORT_SIMULATED = 'Laporan bahaya tercatat di aplikasi, tetapi pesan ke supervisor tidak dikirim (simulasi). Hubungi supervisor langsung.';
+export const REPORT_UNCONFIRMED = 'Belum bisa dipastikan apakah laporan tersimpan. Hubungi supervisor atau teknisi senior secara langsung, lalu kirim ulang laporannya.';
+/** Peringatan tidak boleh menunggu database yang menggantung. */
+const REPORT_WAIT_MS = 8000;
 export const REPORT_UNKNOWN_UNIT = 'Mesinnya belum dikenali, jadi laporan dicatat tanpa nomor unit.';
 export const STALE_NOTICE = 'Penilaian kasus ini memakai pembacaan sensor lama, bukan kondisi mesin sekarang.';
 export const IMAGE_LANGUAGE = 'Pembahasan gambar baru tersedia dalam bahasa Indonesia dan Inggris. Tidak ada yang dianalisis dari gambar ini.';
-export interface DangerReport { recorded: boolean; case_id: string | null; pump_id: string | null; level: 'aktif' | 'potensi'; notification: string | null }
+export interface DangerReport { recorded: boolean | null; case_id: string | null; pump_id: string | null; level: 'aktif' | 'potensi'; notification: string | null }
 const HAZARD_LABEL: Record<DangerKind | 'tidak_yakin', string> = {
   api_asap: 'Api atau asap', semburan: 'Semburan oli', injeksi: 'Orang terkena semburan bertekanan', selang: 'Selang atau pipa rusak', berputar: 'Bagian berputar terbuka', jepit: 'Orang di area jepit',
   akumulator: 'Akumulator bermasalah', tekanan: 'Tekanan tidak terkendali', listrik: 'Bahaya listrik', gerak_liar: 'Mesin bergerak sendiri', pengaman: 'Pengaman tidak berfungsi', panas: 'Panas berlebihan', cedera: 'Orang terluka', tidak_yakin: 'Belum yakin, tetapi tampak berbahaya',
@@ -304,7 +307,18 @@ export class AgentService {
   async reportHazard({ kind, note = '', pump_id, location = '' }: { kind: DangerKind | 'tidak_yakin'; note?: string; pump_id?: string | null; location?: string }) {
     const level = kind === 'tidak_yakin' ? 'potensi' : 'aktif';
     const text = [`Tombol bahaya: ${HAZARD_LABEL[kind]}`, location.trim() && `Lokasi: ${location.trim()}`, note.trim()].filter(Boolean).join('. ');
-    return this.reportAll(pump_id ? [pump_id] : [], text, level, kind === 'tidak_yakin' ? [] : [kind], !pump_id);
+    const kinds = kind === 'tidak_yakin' ? [] : [kind];
+    return this.answerInTime(this.reportAll(pump_id ? [pump_id] : [], text, level, kinds, !pump_id), level, kinds);
+  }
+
+  /** Laporan tetap diproses di belakang; yang dijawab hanya hal yang sudah pasti. */
+  private answerInTime(report: Promise<any>, level: 'aktif' | 'potensi', kinds: DangerKind[]): Promise<any> {
+    let timer: NodeJS.Timeout;
+    const late = new Promise((resolve) => { timer = setTimeout(() => resolve({
+      reply: [warningFor(level), ...adviceFor(kinds), REPORT_UNCONFIRMED].join('\n\n'), case: null,
+      danger_report: [{ recorded: null, case_id: null, pump_id: null, level, notification: null } satisfies DangerReport],
+    }), REPORT_WAIT_MS); });
+    return Promise.race([report, late]).finally(() => clearTimeout(timer));
   }
 
   /** Peringatan disusun sebelum menyentuh database, sehingga kegagalan apa pun hanya mengubah kalimat statusnya. */
@@ -1235,7 +1249,7 @@ export class AgentService {
   async chat(message: string, caseId?: string | null, useLlm = false, history: { from: string; text: string }[] = [], image?: ChatImageDto, language: ChatLanguage = 'id'): Promise<any> {
     // Dinilai sebelum database, sensor, atau AI disentuh.
     const { danger, said } = this.dangerIn(message, history);
-    if (danger.level === 'aktif' || danger.level === 'potensi') return this.dangerChat(danger, said, message, caseId, history, language);
+    if (danger.level === 'aktif' || danger.level === 'potensi') return this.answerInTime(this.dangerChat(danger, said, message, caseId, history, language), danger.level, danger.kinds);
     try {
       // Kasus sesi demo dan kasus operasional tidak boleh saling dibuka, apa pun ID yang dikirim klien.
       if (caseId && ((await this.cases.get(caseId))?.demo_session_id ?? null) !== demoSessionId()) caseId = null;

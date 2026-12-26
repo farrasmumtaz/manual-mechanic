@@ -1,8 +1,10 @@
-import { Body, Controller, Get, Headers, HttpException, Param, Post, Query, Req, SetMetadata, UsePipes, ValidationPipe } from '@nestjs/common';
+import { Body, Controller, Get, Headers, HttpException, Param, Post, Query, Req, SetMetadata, UseFilters, UsePipes, ValidationPipe } from '@nestjs/common';
 import type { Request } from 'express';
 import { AuthService, canSupervise } from '../auth/auth.service';
 import { CompleteWorkOrderDto } from './complete-work-order.dto';
 import { ChatDto } from './chat.dto';
+import { DangerReportDto } from './danger-report.dto';
+import { DangerWarningFilter } from './danger-warning.filter';
 import { RatePolicy } from '../security/rate-policy';
 import { AnswerDto, AutoDto, DiagnoseDto, DropoutDto, FaultDto, ApproveDto, RejectDto } from './operations.dto';
 import { AgentService } from '../agent/agent.service';
@@ -133,8 +135,14 @@ export class ApiController {
     }));
   }
 
+  /** Tidak memakai kuota AI: melaporkan bahaya tidak boleh tertolak karena terlalu banyak bertanya. */
+  @Post('danger-reports')
+  @UseFilters(DangerWarningFilter)
+  dangerReport(@Body() b: DangerReportDto) { return this.agent.reportHazard(b); }
+
   @Post('chat')
   @RatePolicy('ai')
+  @UseFilters(DangerWarningFilter)
   @UsePipes(new ValidationPipe({ whitelist: true, forbidNonWhitelisted: true, transform: true }))
   async chat(@Body() b: ChatDto) {
     const result = await this.agent.chat(b.message, b.case_id ?? null, b.use_llm, b.history, b.image, b.language);

@@ -294,7 +294,7 @@ export function isSupportedText(text: string): boolean {
 
 // ------------------------------------------------------------ kalimat tetap
 export const DANGER = 'Tanda bahaya dilaporkan: hentikan mesin sekarang lewat tombol darurat, jauhkan orang, putuskan listrik bila aman, dan panggil teknisi.';
-export const DANGER_UNIT = 'Sebutkan satu nomor unit yang terdaftar supaya eskalasi bisa dicatat dan supervisor diberi tahu.';
+export const DANGER_UNIT = 'Sebutkan nomor unitnya bila tahu, supaya laporan ini terhubung ke mesin yang benar.';
 export const POTENTIAL = 'Kemungkinan bahaya serius: hentikan dulu pekerjaan, jauhkan orang, dan jangan menyentuh atau membuka apa pun sampai kondisinya diperiksa.';
 export const POTENTIAL_QUESTION = 'Apakah tandanya masih ada sekarang, di mesin mana, dan apakah ada orang di dekatnya?';
 export const UNCLEAR = 'Sebelum dilanjutkan, pastikan dulu: apakah mesin sudah dimatikan dan dikunci, tekanannya sudah dibuang, dan apakah ada asap, semburan, atau gerakan yang tidak wajar sekarang?';
