@@ -131,7 +131,7 @@ describe('chat tanpa LLM menjawab dari manual', () => {
 
   it('tetap menjawab dari manual bila mode LLM gagal', async () => {
     const llm = { enabled: true, chat: async () => { throw new Error('tidak mendukung tool calling'); } };
-    const failing = new AgentService({} as never, (agent as never as { tools: never }).tools, {} as never, llm as never, {} as never, { map: {} } as never);
+    const failing = new AgentService({ q: async () => [] } as never, (agent as never as { tools: never }).tools, {} as never, llm as never, {} as never, { map: {} } as never);
     const result = await failing.chat('Apa itu LOTO?', null, true);
     expect(result.reply).toContain('kunci sumber listrik');
     expect(result.llm_error).toContain('tool calling');

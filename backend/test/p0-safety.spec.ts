@@ -144,6 +144,27 @@ describe.each(modes)('selama bahaya aktif %s', (_name, useLlm) => {
   }));
 });
 
+describe('mesin yang terdaftar dengan nama selain Pump', () => {
+  const machine = async () => {
+    await db.client.pump.create({ data: { id: 'Press-77' } });
+    await db.client.workOrder.create({ data: { id: 'WO-UJI-77', pump_id: 'Press-77', title: 'Penggantian seal Press-77', description: 'x', priority: 'sedang', status: 'terjadwal', created_at: now() - 86400 } });
+  };
+  it.each(['Press-77 keluar asap', 'press 77 keluar asap', 'Waktu mengerjakan #WO-UJI-77 tercium bau kabel terbakar'])('bahaya dicatat pada mesinnya dan pekerjaannya ditahan: %s', async (text) => fixture(async () => {
+    await machine();
+    const { danger_report, reply } = await report(text);
+    expect(danger_report).toEqual([expect.objectContaining({ recorded: true, pump_id: 'Press-77' })]);
+    expect(reply).not.toContain('belum dikenali');
+    expect(await agent.completeWorkOrder('WO-UJI-77', 'x', 'y', 10, { userId: 'u', role: 'owner' }, { postCheckResult: 'baik' })).toEqual({ error: expect.stringContaining('belum selesai diperiksa') });
+    for (const question of ['Press-77 sudah boleh dinyalakan?', 'WO-UJI-77 boleh dilanjutkan?']) expect((await agent.chat(question, null, true)).reply).toContain(LOCKED);
+  }));
+
+  it('mesin yang tidak terdaftar dan WO yang tidak ada tetap tidak ditebak', async () => fixture(async () => {
+    await machine();
+    for (const text of ['Press-07 keluar asap', 'WO-UJI-99 tercium bau kabel terbakar']) expect((await report(text)).danger_report).toEqual([expect.objectContaining({ recorded: true, pump_id: null })]);
+    expect(await tools.activeDanger('Press-77')).toBe(false);
+  }));
+});
+
 describe('pekerjaan lama ketika mesinnya menjadi berbahaya (MM-078)', () => {
   it.each(['teknisi', 'supervisor', 'owner'] as const)('perintah perbaikan tidak bisa diteruskan oleh %s', async (role) => fixture(async () => {
     const order = await repair();

@@ -51,6 +51,9 @@ const HAZARD_LABEL: Record<DangerKind | 'tidak_yakin', string> = {
 const warningFor = (level: string) => level === 'potensi' ? POTENTIAL : DANGER;
 const pumpName = (digits: string) => `Pump-${digits.padStart(2, '0')}`;
 const unitsIn = (text: string) => [...new Set([...text.matchAll(new RegExp(UNIT_MENTION, 'gi'))].map((m) => pumpName(m[1])))];
+/** Nama mesin yang terdaftar, ditulis longgar: "press 3" cocok dengan "Press-03". */
+const nameOf = (id: string) => new RegExp(`(?<![\\w-])${id.split(/[\s-]+/).map((part) => /^\d+$/.test(part) ? `0*${Number(part)}` : part.replace(/[^\w]/g, '\\$&')).join('[\\s-]*')}(?![\\w])`, 'gi');
+const ORDER_ID = /\bWO-[A-Z0-9]+(?:-[A-Z0-9]+)*\b/gi;
 /** "Pump-01 berasap, Pump-02 normal": unit yang jelas disebut baik tidak ikut dilaporkan. Yang meragukan tetap ikut. */
 const unitsAtRisk = (text: string) => {
   const parts = text.split(/[.;,\n]|\b(?:tapi|tetapi|sedangkan|namun|but|while)\b/i);
@@ -1290,18 +1293,29 @@ export class AgentService {
     return { danger: direct, said: message };
   }
 
+  /** Mesin yang disebut: nomor pompa, nama mesin lain yang terdaftar, atau mesin milik WO yang disebut. Tidak pernah ditebak. */
+  private async namedUnits(text: string): Promise<string[]> {
+    const pumps = await this.db.q<{ id: string }>('SELECT id FROM pumps ORDER BY id');
+    const named = [...new Set([...unitsIn(text), ...pumps.map(({ id }) => id).filter((id) => id.length > 2 && nameOf(id).test(text))])];
+    if (named.length) return named;
+    const ids = [...text.matchAll(ORDER_ID)].map(([id]) => id.toUpperCase());
+    if (!ids.length) return [];
+    const orders = await this.db.client.workOrder.findMany({ where: { id: { in: ids }, demo_session_id: demoSessionId(), pump_id: { not: null } }, select: { pump_id: true } });
+    return [...new Set(orders.map((order) => order.pump_id!))];
+  }
+
   private async dangerChat(danger: DangerAssessment, said: string, message: string, caseId: string | null | undefined, history: { from: string; text: string }[], language: ChatLanguage): Promise<any> {
     const level = danger.level as 'aktif' | 'potensi';
     let units = unitsAtRisk(said);
-    // "Mesin 3" atau "Press-03" bukan nomor unit yang terdaftar di sini; jangan ditebak sebagai Pump-03.
-    let unknown = OTHER_UNIT.test(said.replace(new RegExp(UNIT_MENTION, 'gi'), ' ').replace(/\bWO-\d+/gi, ' '));
+    // "Mesin 3" yang tidak terdaftar jangan ditebak sebagai Pump-03.
+    let rest = said.replace(new RegExp(UNIT_MENTION, 'gi'), ' ').replace(ORDER_ID, ' '), unknown = OTHER_UNIT.test(rest);
     try {
       const kase = caseId ? await this.cases.get(caseId) : null;
       const current = kase && (kase.demo_session_id ?? null) === demoSessionId() ? kase : null;
-      if (!units.length) {
-        const orders = await this.db.client.workOrder.findMany({ where: { id: { in: [...said.matchAll(/\bWO-\d+/gi)].map(([id]) => id.toUpperCase()) }, demo_session_id: demoSessionId(), pump_id: { not: null } }, select: { pump_id: true } });
-        units = [...new Set(orders.map((order) => order.pump_id!))];
-      }
+      const fine = unitsIn(said).filter((unit) => !units.includes(unit));
+      units = (await this.namedUnits(said)).filter((unit) => !fine.includes(unit));
+      for (const unit of units) rest = rest.replace(nameOf(unit), ' ');
+      unknown = OTHER_UNIT.test(rest);
       if (!units.length && !unknown && current?.pump_id) units = [current.pump_id];
       // Laporan tanpa unit dari percakapan yang sama diberi nomor, bukan dicatat dua kali.
       const pending = await this.unknownReport(current, history);
@@ -1327,8 +1341,9 @@ export class AgentService {
   /** Selama bahaya mesinnya aktif, jawabannya dari server. Null bila percakapan ini tidak menyangkut mesin itu. */
   private async lockedReply(message: string, caseId: string | null | undefined, history: { from: string; text: string }[]): Promise<any | null> {
     const current = caseId ? await this.cases.get(caseId) : null;
-    const earlier = [...history].reverse().filter((item) => item.from === 'user').map((item) => unitsIn(item.text)).find((list) => list.length) ?? [];
-    const named = unitsIn(message);
+    const named = await this.namedUnits(message);
+    let earlier: string[] = [];
+    if (!named.length && !current?.pump_id) for (const item of [...history].reverse()) if (item.from === 'user' && (earlier = await this.namedUnits(item.text)).length) break;
     const units = named.length ? named : current?.pump_id ? [current.pump_id] : earlier;
     const pending = named.length || current?.pump_id ? null : await this.unknownReport(current, history);
     const held: string[] = [];
