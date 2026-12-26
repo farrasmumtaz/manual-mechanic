@@ -190,7 +190,6 @@ p { max-width: 75ch; }
   .rail-line:hover .count, .rail-line:has(:focus-visible) .count { top: 11px; right: 10px; border-color: transparent; }
   .rail-foot { position: absolute; bottom: 20px; left: 0; right: 0; display: grid; justify-items: center; }
   .rail-who > :not(:first-child) { display: none; }
-  .rail .profile-avatar { width: 44px; height: 44px; }
 }
 
 .workspace-main { min-width: 0; display: flex; flex-direction: column; }
@@ -616,7 +615,6 @@ ol.route { list-style: none; margin: 0; padding-left: 0; padding-right: 0; }
 .composer { border-top: 1px solid var(--border); }
 
 /* ---------- Overrides of styles.css selection states: selection is ink ---------- */
-.profile-avatar:hover, .profile-avatar.active { border-color: var(--text); }
 .nav button.on { color: var(--text); border-bottom-color: var(--text); }
 .unit-chip:hover, .unit-chip[aria-pressed="true"] { border-color: var(--text); color: var(--text); }
 .facility-unit:hover { border-color: var(--border-strong); }
