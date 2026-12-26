@@ -59,46 +59,45 @@ export default function MembershipCheckout({ plan, extra, machinesInUse, yearly,
   const [done, setDone] = useState(false);
   useEffect(() => title.current?.focus(), []);
 
-  const quote = plan.monthlyIdr === null;
   const price = (yearly ? plan.yearlyIdr ?? plan.monthlyIdr : plan.monthlyIdr) ?? 0;
   const added = machines - included, addedPrice = added * (yearly ? extra.yearlyIdr : extra.monthlyIdr);
   const submit = (event: FormEvent) => { event.preventDefault(); setCard(''); setExpiry(''); setCvv(''); setDone(true); };
 
   return <div className="page">
     <button type="button" className="btn crumb" onClick={onBack}>← Semua paket</button>
-    <div className="page-head"><h1 ref={title} tabIndex={-1}>{quote ? `Minta penawaran ${plan.name}` : `Langganan ${plan.name}`}</h1></div>
+    <div className="page-head"><h1 ref={title} tabIndex={-1}>{`Langganan ${plan.name}`}</h1></div>
     <form className="checkout" onSubmit={submit} onChange={() => setDone(false)}>
       <div className="tasks-main">
-        <p className="notice warn">{quote ? 'Pengiriman permintaan belum aktif. Form ini masih contoh.' : 'Pembayaran belum aktif. Form ini masih contoh, jadi jangan isi nomor kartu asli.'}</p>
+        <p className="notice warn">Pembayaran belum aktif. Form ini masih contoh, jadi jangan isi nomor kartu asli.</p>
         <fieldset className="card card-b checkout-fields"><legend>Data perusahaan</legend>
           <label className="field is-wide">Nama perusahaan<input className="input" autoComplete="organization" maxLength={160} required /></label>
-          <label className="field is-wide">{quote ? 'Email' : 'Email tagihan'}<input className="input" type="email" autoComplete="email" maxLength={200} required /></label>
+          <label className="field is-wide">Email tagihan<input className="input" type="email" autoComplete="email" maxLength={200} required /></label>
           <label className="field is-wide">Alamat<input className="input" autoComplete="street-address" maxLength={300} required /></label>
           <label className="field">Kota<input className="input" autoComplete="address-level2" maxLength={100} required /></label>
           <label className="field">Provinsi<input className="input" autoComplete="address-level1" maxLength={100} required /></label>
           <DigitField label="Kode pos" value={postcode} max={5} error={postcode.length === 5 ? '' : 'Kode pos berisi 5 angka.'} onValue={setPostcode} />
         </fieldset>
-        {!quote && <fieldset className="card card-b checkout-fields"><legend>Kartu</legend>
+        <fieldset className="card card-b checkout-fields"><legend>Kartu</legend>
           <label className="field is-wide">Nama di kartu<input className="input" autoComplete="off" maxLength={100} required /></label>
           <div className="is-wide"><DigitField label="Nomor kartu" value={card} max={19} show={(text) => text.replace(/(\d{4})(?=\d)/g, '$1 ')} error={cardOk(card) ? '' : 'Nomor kartu tidak valid.'} onValue={setCard} /></div>
           <DigitField label="Berlaku sampai" value={expiry} max={4} show={(text) => text.length > 2 ? `${text.slice(0, 2)}/${text.slice(2)}` : text} placeholder="BB/TT" error={expiryOk(expiry) ? '' : 'Isi bulan dan tahun yang belum lewat.'} onValue={setExpiry} />
           <DigitField label="CVV" value={cvv} max={4} error={cvv.length >= 3 ? '' : 'CVV berisi 3 atau 4 angka.'} onValue={setCvv} />
-        </fieldset>}
+        </fieldset>
       </div>
       <section className="card card-b checkout-sum">
         <h2>Ringkasan</h2>
-        {!quote && <PeriodTabs yearly={yearly} onYearly={onYearly} />}
+        <PeriodTabs yearly={yearly} onYearly={onYearly} />
         {plan.id === 'pro' && <label className="field">Jumlah mesin<select className="sel" value={machines} onChange={(event) => setMachines(Number(event.target.value))}>
           {Array.from({ length: most - included + 1 }, (_, i) => <option key={i}>{included + i}</option>)}
         </select></label>}
-        {!quote && machinesInUse > most && <p className="notice warn">{`Mesin Anda ada ${machinesInUse}, sedangkan paket ini sampai ${most} mesin.`}</p>}
+        {machinesInUse > most && <p className="notice warn">{`Mesin Anda ada ${machinesInUse}, sedangkan paket ini sampai ${most} mesin.`}</p>}
         <dl className="plain-rows">
-          <div><dt>{`Paket ${plan.name}`}</dt><dd className="num">{quote ? 'Lewat penawaran' : rupiah(price)}</dd></div>
+          <div><dt>{`Paket ${plan.name}`}</dt><dd className="num">{rupiah(price)}</dd></div>
           {added > 0 && <div><dt>{`Tambahan ${added} mesin`}</dt><dd className="num">{rupiah(addedPrice)}</dd></div>}
-          {!quote && <div className="is-total"><dt>{yearly ? 'Total per tahun' : 'Total per bulan'}</dt><dd>{rupiah(price + addedPrice)}</dd></div>}
+          <div className="is-total"><dt>{yearly ? 'Total per tahun' : 'Total per bulan'}</dt><dd>{rupiah(price + addedPrice)}</dd></div>
         </dl>
-        <button className="btn primary big">{quote ? 'Minta penawaran' : 'Bayar'}</button>
-        {done && <p className="notice" role="status">{quote ? 'Permintaan belum terkirim karena fitur ini belum aktif. Data di form ini tidak disimpan.' : 'Pembayaran belum aktif, jadi Anda tidak ditagih. Data di form ini tidak dikirim atau disimpan.'}</p>}
+        <button className="btn primary big">Bayar</button>
+        {done && <p className="notice" role="status">Pembayaran belum aktif, jadi Anda tidak ditagih. Data di form ini tidak dikirim atau disimpan.</p>}
       </section>
     </form>
   </div>;
