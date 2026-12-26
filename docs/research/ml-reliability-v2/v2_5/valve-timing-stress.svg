@@ -1,0 +1,99 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 986 518" role="img" aria-label="Ketahanan empat cara terhadap pergeseran jam siklus" font-family="system-ui, sans-serif" font-size="11" fill="#555">
+<rect width="986" height="518" fill="#fff"/>
+<text x="16" y="26" font-size="16" font-weight="600" fill="#191919">Ketahanan empat cara terhadap pergeseran jam siklus</text>
+<rect x="16" y="42" width="14" height="10" rx="2" fill="#8a94a3"/><text x="35" y="51">A: jam tetap</text>
+<rect x="126.80000000000001" y="42" width="14" height="10" rx="2" fill="#2a78d6"/><text x="145.8" y="51">B: awal kejadian dicari</text>
+<rect x="308.0" y="42" width="14" height="10" rx="2" fill="#1baf7a"/><text x="327.0" y="51">C: acuan V11</text>
+<rect x="418.8" y="42" width="14" height="10" rx="2" fill="#4a3aa7"/><text x="437.8" y="51">D: bentuk saja</text>
+<text x="62" y="83" font-size="12" font-weight="600" fill="#191919">Balanced accuracy, cooler 100</text>
+<path d="M62 222.0h250" stroke="#e3e6ea"/><text x="56" y="226.0" text-anchor="end">0%</text>
+<path d="M62 157.0h250" stroke="#e3e6ea"/><text x="56" y="161.0" text-anchor="end">50%</text>
+<path d="M62 92.0h250" stroke="#e3e6ea"/><text x="56" y="96.0" text-anchor="end">100%</text>
+<text x="62.0" y="237" text-anchor="middle">-100</text>
+<text x="124.5" y="237" text-anchor="middle">-50</text>
+<text x="187.0" y="237" text-anchor="middle">0</text>
+<text x="249.5" y="237" text-anchor="middle">50</text>
+<text x="312.0" y="237" text-anchor="middle">100</text>
+<path d="M62.0 189.5L124.5 145.4L162.0 92.0L174.5 92.0L187.0 92.0L199.5 92.1L212.0 93.6L249.5 116.4L312.0 189.5" fill="none" stroke="#8a94a3" stroke-width="2"/>
+<path d="M62.0 92.0L124.5 92.0L162.0 92.0L174.5 92.0L187.0 92.0L199.5 92.0L212.0 92.0L249.5 92.0L312.0 92.0" fill="none" stroke="#2a78d6" stroke-width="2"/>
+<path d="M62.0 92.0L124.5 92.0L162.0 92.0L174.5 92.0L187.0 92.0L199.5 92.0L212.0 92.0L249.5 92.0L312.0 92.0" fill="none" stroke="#1baf7a" stroke-width="2"/>
+<path d="M62.0 148.4L124.5 157.8L162.0 167.5L174.5 168.8L187.0 148.3L199.5 154.8L212.0 156.8L249.5 157.9L312.0 148.7" fill="none" stroke="#4a3aa7" stroke-width="2"/>
+<text x="187.0" y="253" text-anchor="middle">semua sensor bergeser (ms)</text>
+<text x="18" y="157.0" text-anchor="middle" transform="rotate(-90 18 157.0)"></text>
+<text x="370" y="83" font-size="12" font-weight="600" fill="#191919">Balanced accuracy, cooler 20</text>
+<path d="M370 222.0h250" stroke="#e3e6ea"/><text x="364" y="226.0" text-anchor="end">0%</text>
+<path d="M370 157.0h250" stroke="#e3e6ea"/><text x="364" y="161.0" text-anchor="end">50%</text>
+<path d="M370 92.0h250" stroke="#e3e6ea"/><text x="364" y="96.0" text-anchor="end">100%</text>
+<text x="370.0" y="237" text-anchor="middle">-100</text>
+<text x="432.5" y="237" text-anchor="middle">-50</text>
+<text x="495.0" y="237" text-anchor="middle">0</text>
+<text x="557.5" y="237" text-anchor="middle">50</text>
+<text x="620.0" y="237" text-anchor="middle">100</text>
+<path d="M370.0 189.5L432.5 130.5L470.0 92.8L482.5 92.0L495.0 92.0L507.5 92.0L520.0 92.2L557.5 127.9L620.0 189.5" fill="none" stroke="#8a94a3" stroke-width="2"/>
+<path d="M370.0 92.0L432.5 92.0L470.0 92.0L482.5 92.0L495.0 92.0L507.5 92.0L520.0 92.0L557.5 92.0L620.0 92.0" fill="none" stroke="#2a78d6" stroke-width="2"/>
+<path d="M370.0 92.0L432.5 92.0L470.0 92.0L482.5 92.0L495.0 92.0L507.5 92.0L520.0 92.0L557.5 92.0L620.0 92.0" fill="none" stroke="#1baf7a" stroke-width="2"/>
+<path d="M370.0 144.8L432.5 151.6L470.0 151.6L482.5 153.2L495.0 143.2L507.5 142.1L520.0 143.5L557.5 151.9L620.0 144.0" fill="none" stroke="#4a3aa7" stroke-width="2"/>
+<text x="495.0" y="253" text-anchor="middle">semua sensor bergeser (ms)</text>
+<text x="326" y="157.0" text-anchor="middle" transform="rotate(-90 326 157.0)"></text>
+<text x="678" y="83" font-size="12" font-weight="600" fill="#191919">Balanced accuracy, cooler 3</text>
+<path d="M678 222.0h250" stroke="#e3e6ea"/><text x="672" y="226.0" text-anchor="end">0%</text>
+<path d="M678 157.0h250" stroke="#e3e6ea"/><text x="672" y="161.0" text-anchor="end">50%</text>
+<path d="M678 92.0h250" stroke="#e3e6ea"/><text x="672" y="96.0" text-anchor="end">100%</text>
+<text x="678.0" y="237" text-anchor="middle">-100</text>
+<text x="740.5" y="237" text-anchor="middle">-50</text>
+<text x="803.0" y="237" text-anchor="middle">0</text>
+<text x="865.5" y="237" text-anchor="middle">50</text>
+<text x="928.0" y="237" text-anchor="middle">100</text>
+<path d="M678.0 189.0L740.5 139.4L778.0 116.1L790.5 109.1L803.0 97.1L815.5 92.5L828.0 92.8L865.5 132.5L928.0 188.7" fill="none" stroke="#8a94a3" stroke-width="2"/>
+<path d="M678.0 96.1L740.5 92.8L778.0 93.1L790.5 92.5L803.0 96.1L815.5 105.3L828.0 108.5L865.5 92.8L928.0 95.5" fill="none" stroke="#2a78d6" stroke-width="2"/>
+<path d="M678.0 92.5L740.5 92.8L778.0 93.1L790.5 93.1L803.0 92.8L815.5 93.1L828.0 93.1L865.5 93.1L928.0 92.8" fill="none" stroke="#1baf7a" stroke-width="2"/>
+<path d="M678.0 155.1L740.5 164.8L778.0 159.4L790.5 159.0L803.0 154.6L815.5 159.6L828.0 163.4L865.5 165.2L928.0 153.8" fill="none" stroke="#4a3aa7" stroke-width="2"/>
+<text x="803.0" y="253" text-anchor="middle">semua sensor bergeser (ms)</text>
+<text x="634" y="157.0" text-anchor="middle" transform="rotate(-90 634 157.0)"></text>
+<text x="62" y="289" font-size="12" font-weight="600" fill="#191919">Valve rusak dianggap sehat, cooler 100</text>
+<path d="M62 428.0h250" stroke="#e3e6ea"/><text x="56" y="432.0" text-anchor="end">0%</text>
+<path d="M62 363.0h250" stroke="#e3e6ea"/><text x="56" y="367.0" text-anchor="end">50%</text>
+<path d="M62 298.0h250" stroke="#e3e6ea"/><text x="56" y="302.0" text-anchor="end">100%</text>
+<text x="62.0" y="443" text-anchor="middle">-100</text>
+<text x="124.5" y="443" text-anchor="middle">-50</text>
+<text x="187.0" y="443" text-anchor="middle">0</text>
+<text x="249.5" y="443" text-anchor="middle">50</text>
+<text x="312.0" y="443" text-anchor="middle">100</text>
+<path d="M62.0 384.7L124.5 389.4L162.0 428.0L174.5 428.0L187.0 428.0L199.5 428.0L212.0 428.0L249.5 428.0L312.0 428.0" fill="none" stroke="#8a94a3" stroke-width="2"/>
+<path d="M62.0 428.0L124.5 428.0L162.0 428.0L174.5 428.0L187.0 428.0L199.5 428.0L212.0 428.0L249.5 428.0L312.0 428.0" fill="none" stroke="#2a78d6" stroke-width="2"/>
+<path d="M62.0 428.0L124.5 428.0L162.0 428.0L174.5 428.0L187.0 428.0L199.5 428.0L212.0 428.0L249.5 428.0L312.0 428.0" fill="none" stroke="#1baf7a" stroke-width="2"/>
+<path d="M62.0 427.6L124.5 425.5L162.0 410.7L174.5 408.1L187.0 427.6L199.5 427.6L212.0 427.6L249.5 425.1L312.0 427.6" fill="none" stroke="#4a3aa7" stroke-width="2"/>
+<text x="187.0" y="459" text-anchor="middle">semua sensor bergeser (ms)</text>
+<text x="18" y="363.0" text-anchor="middle" transform="rotate(-90 18 363.0)"></text>
+<text x="370" y="289" font-size="12" font-weight="600" fill="#191919">Valve rusak dianggap sehat, cooler 20</text>
+<path d="M370 428.0h250" stroke="#e3e6ea"/><text x="364" y="432.0" text-anchor="end">0%</text>
+<path d="M370 363.0h250" stroke="#e3e6ea"/><text x="364" y="367.0" text-anchor="end">50%</text>
+<path d="M370 298.0h250" stroke="#e3e6ea"/><text x="364" y="302.0" text-anchor="end">100%</text>
+<text x="370.0" y="443" text-anchor="middle">-100</text>
+<text x="432.5" y="443" text-anchor="middle">-50</text>
+<text x="495.0" y="443" text-anchor="middle">0</text>
+<text x="557.5" y="443" text-anchor="middle">50</text>
+<text x="620.0" y="443" text-anchor="middle">100</text>
+<path d="M370.0 384.7L432.5 384.7L470.0 426.9L482.5 428.0L495.0 428.0L507.5 428.0L520.0 428.0L557.5 428.0L620.0 428.0" fill="none" stroke="#8a94a3" stroke-width="2"/>
+<path d="M370.0 428.0L432.5 428.0L470.0 428.0L482.5 428.0L495.0 428.0L507.5 428.0L520.0 428.0L557.5 428.0L620.0 428.0" fill="none" stroke="#2a78d6" stroke-width="2"/>
+<path d="M370.0 428.0L432.5 428.0L470.0 428.0L482.5 428.0L495.0 428.0L507.5 428.0L520.0 428.0L557.5 428.0L620.0 428.0" fill="none" stroke="#1baf7a" stroke-width="2"/>
+<path d="M370.0 368.4L432.5 360.1L470.0 360.5L482.5 360.8L495.0 369.9L507.5 370.2L520.0 367.0L557.5 360.1L620.0 368.4" fill="none" stroke="#4a3aa7" stroke-width="2"/>
+<text x="495.0" y="459" text-anchor="middle">semua sensor bergeser (ms)</text>
+<text x="326" y="363.0" text-anchor="middle" transform="rotate(-90 326 363.0)"></text>
+<text x="678" y="289" font-size="12" font-weight="600" fill="#191919">Valve rusak dianggap sehat, cooler 3</text>
+<path d="M678 428.0h250" stroke="#e3e6ea"/><text x="672" y="432.0" text-anchor="end">0%</text>
+<path d="M678 363.0h250" stroke="#e3e6ea"/><text x="672" y="367.0" text-anchor="end">50%</text>
+<path d="M678 298.0h250" stroke="#e3e6ea"/><text x="672" y="302.0" text-anchor="end">100%</text>
+<text x="678.0" y="443" text-anchor="middle">-100</text>
+<text x="740.5" y="443" text-anchor="middle">-50</text>
+<text x="803.0" y="443" text-anchor="middle">0</text>
+<text x="865.5" y="443" text-anchor="middle">50</text>
+<text x="928.0" y="443" text-anchor="middle">100</text>
+<path d="M678.0 379.6L740.5 384.7L778.0 395.9L790.5 405.2L803.0 421.1L815.5 427.6L828.0 428.0L865.5 428.0L928.0 428.0" fill="none" stroke="#8a94a3" stroke-width="2"/>
+<path d="M678.0 422.6L740.5 426.9L778.0 426.6L790.5 427.3L803.0 422.6L815.5 410.3L828.0 406.0L865.5 426.9L928.0 423.3" fill="none" stroke="#2a78d6" stroke-width="2"/>
+<path d="M678.0 427.3L740.5 426.9L778.0 426.6L790.5 426.6L803.0 426.9L815.5 426.6L828.0 426.6L865.5 426.6L928.0 426.9" fill="none" stroke="#1baf7a" stroke-width="2"/>
+<path d="M678.0 409.6L740.5 381.1L778.0 385.8L790.5 391.5L803.0 410.7L815.5 400.2L828.0 390.8L865.5 380.3L928.0 410.7" fill="none" stroke="#4a3aa7" stroke-width="2"/>
+<text x="803.0" y="459" text-anchor="middle">semua sensor bergeser (ms)</text>
+<text x="634" y="363.0" text-anchor="middle" transform="rotate(-90 634 363.0)"></text>
+<text x="16" y="508">Model dilatih dengan data asli; hanya data uji yang digeser. Simulasi sensitivitas, bukan bukti untuk mesin lain.</text>
+</svg>

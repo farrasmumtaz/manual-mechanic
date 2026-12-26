@@ -154,9 +154,8 @@ def decide(args, raw, y, plan, events, Y):
     options = out["configs"]
     out["selected_for_multifault"] = min("BCD", key=lambda c: (-options[c]["worst_required"]["balanced_accuracy"], options[c]["worst_required_fnr"]))
     out["eligible"] = [c for c in "BCD" if all(options[c][t] for t in ("T1", "T2", "T3"))]
-    rows = []   # ketelitian acuan dibanding beda waktu antar-tingkat valve
-    for name, (a, b) in zip(FOLDS["LOCO"], plan["LOCO"]):
-        clock = Clock(raw["PS2"][a], events)
+    rows, clock = [], Clock(raw["PS2"], events)   # deskriptif, bukan fitur: satu acuan dari semua siklus supaya antar-cooler dapat dibandingkan
+    for name, (_, b) in zip(FOLDS["LOCO"], plan["LOCO"]):
         late, offset = clock.late(raw["PS2"][b])
         for lv in LEVELS:
             m = y[b] == lv
@@ -164,6 +163,9 @@ def decide(args, raw, y, plan, events, Y):
             rows.append({"cooler": name, "valve": lv, "n": int(m.sum()), **{f"V10_{k}_ms": v for k, v in q(late[m, 0]).items()}, **{f"acuan_V11_{k}_ms": v for k, v in q(offset[m]).items()},
                          **{f"V10_minus_acuan_{k}_ms": v for k, v in q(late[m, 0] - offset[m]).items()}, "siklus_tanpa_acuan": int(np.isnan(late[m, 1:]).all(axis=1).sum())})
     save_csv("v2_5/valve_identifiability.csv", pd.DataFrame(rows))
+    ident = pd.DataFrame(rows)
+    margin = lambda k: float(ident[ident.valve == 90][f"{k}_p5_ms"].min() - ident[ident.valve == 100][f"{k}_p95_ms"].max())
+    out["margin_ms_valve_90_p5_minus_valve_100_p95_all_coolers"] = {"jam tetap": margin("V10"), "terhadap acuan V11": margin("V10_minus_acuan")}
     save("v2_5/valve_timing_decision.json", plain(out))
     items = []
     for metric, name in (("balanced_accuracy", "Balanced accuracy"), ("false_negative_rate", "Valve rusak dianggap sehat")):
