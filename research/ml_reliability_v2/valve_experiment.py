@@ -24,23 +24,23 @@ FOLDS = {"GROUP": [f"lipatan {i}" for i in range(1, 6)], "LOCO": ["cooler 100", 
 NE = "NOT_EVALUABLE"
 
 
-def metrics(truth, pred, p, conf):
-    """Semua metrik US-005 untuk satu fold. Metrik tanpa penyebut = NOT_EVALUABLE."""
-    cm = confusion_matrix(truth, pred, labels=LEVELS)
+def metrics(truth, pred, p, conf, levels=LEVELS):
+    """Semua metrik US-005 untuk satu fold. Metrik tanpa penyebut = NOT_EVALUABLE. levels: sehat dulu, paling parah terakhir."""
+    cm = confusion_matrix(truth, pred, labels=levels)
     n, called = cm.sum(axis=1), cm.sum(axis=0)
-    bad, flagged, wrong = truth != 100, pred != 100, truth != pred
+    bad, flagged, wrong = truth != levels[0], pred != levels[0], truth != pred
     ratio = lambda a, b: float(a / b) if b else NE
     recall = [ratio(cm[i, i], n[i]) for i in range(4)]
     precision = [ratio(cm[i, i], called[i]) for i in range(4)]
     f1 = [2 * cm[i, i] / (n[i] + called[i]) if n[i] + called[i] else 0. for i in range(4)]
     complete = bool((n > 0).all())
     return {"n": len(truth), "accuracy": float((~wrong).mean()), "balanced_accuracy": float(np.mean(recall)) if complete else NE, "macro_f1": float(np.mean(f1)) if complete else NE,
-            "fault_recall": ratio((flagged & bad).sum(), bad.sum()), "severe_recall_73": recall[3], "false_negative_rate": ratio((~flagged & bad).sum(), bad.sum()),
+            "fault_recall": ratio((flagged & bad).sum(), bad.sum()), f"severe_recall_{levels[-1]}": recall[3], "false_negative_rate": ratio((~flagged & bad).sum(), bad.sum()),
             "false_positive_rate": ratio((flagged & ~bad).sum(), (~bad).sum()), "mean_confidence_when_wrong": float(conf[wrong].mean()) if wrong.any() else NE,
             "share_wrong_with_confidence_ge_0.8": float((conf[wrong] >= .8).mean()) if wrong.any() else NE,
             "false_negatives": int((~flagged & bad).sum()), "false_negatives_over_0.8": int((bad & (np.round(p, 4) < .8)).sum()),
-            **{f"n_{lv}": int(k) for lv, k in zip(LEVELS, n)}, **{f"precision_{lv}": v for lv, v in zip(LEVELS, precision)}, **{f"recall_{lv}": v for lv, v in zip(LEVELS, recall)},
-            **{f"cm_{a}_{b}": int(cm[i, j]) for i, a in enumerate(LEVELS) for j, b in enumerate(LEVELS)}}
+            **{f"n_{lv}": int(k) for lv, k in zip(levels, n)}, **{f"precision_{lv}": v for lv, v in zip(levels, precision)}, **{f"recall_{lv}": v for lv, v in zip(levels, recall)},
+            **{f"cm_{a}_{b}": int(cm[i, j]) for i, a in enumerate(levels) for j, b in enumerate(levels)}}
 
 
 def main():

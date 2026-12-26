@@ -11,6 +11,8 @@ from shift import psi
 from valve_decision import judge
 from valve_experiment import metrics
 from valve_multifault import tally
+from accumulator_features import Compensated, start_features
+from valve_robustness import clock_shift, filled, moved, required
 from valve_features import STATS, find_events, transient, valve_splits
 
 
@@ -102,3 +104,37 @@ def test_one_bad_cooler_fails_the_candidate():
     table = pd.DataFrame([row(c, s, f, .3 if c == "A" else .25 if c == "B" and f == "cooler 3" else .9) for c in "ABCDE" for s, f in folds])
     r = judge(table)
     assert not r["criteria"]["B"]["layak_V2.4"] and not r["criteria"]["B"]["K2_bal_acc_setiap_cooler_ge_0.80"] and r["passed"] == ["C", "D", "E"]
+
+
+def test_disturbances_do_what_they_say():
+    t = np.arange(6000) / 100
+    x = np.repeat((t >= 20).astype(float)[None], 3, axis=0)
+    assert (moved(x, .05, 100).argmax(axis=1) == 2005).all() and (moved(x, [0, .1, -.1], 100).argmax(axis=1) == [2000, 2010, 1990]).all()
+    line, lost = np.arange(10.)[None], np.zeros((1, 10), dtype=bool)
+    lost[0, 3:6] = True
+    assert np.allclose(filled(line, lost), line)
+    assert required("noise", .001, .005) and not required("noise", .01, .005) and required("sampling_PS_uji_saja", 50, 50) and not required("sampling_PS_uji_saja", 20, 50)
+
+
+def test_clock_shift_is_recovered():
+    rng, t = np.random.default_rng(0), np.arange(6000) / 100
+    base = {s: np.sin(t + k) + 5 * (t > 28.9) for k, s in enumerate(("PS1", "PS2", "PS3"))}
+    x = {s: moved(np.repeat(v[None], 3, axis=0), [0, .3, -.5], 100) + rng.normal(0, .001, (3, 6000)) for s, v in base.items()}
+    assert np.allclose(clock_shift(x, base), [0, .3, -.5], atol=.011)
+
+
+def test_start_features_measure_a_known_ramp():
+    t = np.arange(6000) / 100
+    f = start_features(np.minimum(150 + 40 * t, 190)[None])[0]   # 150 ke 190 bar dalam satu detik
+    assert f[:3] == pytest.approx([40, .5, .9], abs=.011) and f[3:5] == pytest.approx([40, 40], rel=.02) and f[6] == 0
+
+
+def test_compensation_removes_temperature_and_never_needs_test_labels():
+    rng = np.random.default_rng(0)
+    cooler, y = np.repeat([3, 20], 200), np.tile([130, 115, 100, 90], 100)
+    Z = np.column_stack([cooler * 1. + rng.normal(0, 1, 400), rng.normal(6, .1, 400)])
+    F = np.column_stack([y + 5 * Z[:, 0], rng.normal(0, 1, (400, 30))])
+    e = Compensated().fit(F, Z, y, cooler)
+    assert e.slope[0, 0] == pytest.approx(5, rel=.02) and e.keep[0] == 0 and len(e.keep) == 20
+    hot = np.array([[60., 6.]])
+    assert e.correct(np.r_[100 + 5 * 60, np.zeros(30)][None], hot)[0, 0] - e.correct(np.r_[90 + 5 * 60, np.zeros(30)][None], hot)[0, 0] == pytest.approx(10)
