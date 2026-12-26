@@ -279,3 +279,11 @@
 .why-bar.is-down i { left: auto; right: 50%; border-radius: 4px 0 0 4px; background: var(--warn-line); }
 .why-table { width: 100%; min-width: 0; table-layout: fixed; border-collapse: collapse; font-size: 0.88rem; font-variant-numeric: tabular-nums; } .why-table :is(th, td) { position: static; padding: 7px 2px; white-space: normal; overflow-wrap: break-word; hyphens: auto; text-transform: none; letter-spacing: 0; border-top: 1px solid var(--border); text-align: right; font-weight: 400; } .why-table th:first-child { width: 27%; padding-left: 0; text-align: left; } .why-table th { font-size: 0.78rem; } .why-table thead th { border-top: 0; color: var(--muted); font-size: 0.72rem; } .why-table .is-total :is(th, td) { font-weight: 700; }
 @media (max-width: 480px) { .why-table thead th { font-size: 0.66rem; } }
+
+/* Laporkan bahaya: selalu terlihat di bilah atas, juga di ponsel. */
+.danger-report-btn { flex-shrink: 0; display: inline-flex; align-items: center; gap: 8px; min-height: 46px; padding: 0 18px; border-radius: 999px; font-weight: 700; white-space: nowrap; }
+.danger-report-btn .label-short { display: none; }
+.sheet .notice { margin-bottom: 14px; }
+.sheet .notice p { margin: 6px 0 0; }
+@media (max-width: 1200px) { .danger-report-btn .label-long { display: none; } .danger-report-btn .label-short { display: inline; } }
+@media (max-width: 900px) { .danger-report-btn { min-height: 44px; padding: 0 12px; gap: 5px; } }

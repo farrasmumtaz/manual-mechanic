@@ -14,6 +14,10 @@ import { translateReply } from '../chatReply';
 const EXAMPLES = ['Pump-03 oli cepat panas dan tekanan sulit naik', 'Pump-02 gerakan mesin tersendat'];
 const QUESTIONS = ['Bagaimana kondisi semua mesin?', 'Berapa stok seal kit pompa?'];
 
+/** Shown whenever an answer fails or is late, because the message may have been about danger. */
+const SAFETY = 'Bila ada api, asap, semburan, orang terluka, atau mesin bergerak sendiri, jangan menunggu jawaban di sini. Hentikan mesin bila aman, jauhkan orang, dan hubungi supervisor langsung.';
+const SLOW_MS = 8000;
+
 export default function Chat({ username, useLlm, onOpenCase, onChanged }: { username: string; useLlm: boolean; onOpenCase: (id: string) => void; onChanged: () => void }) {
   const [saved] = useState(() => readChat(username));
   const [msgs, setMsgs] = useState<ChatMsg[]>(saved.messages.length ? saved.messages : [
@@ -32,6 +36,12 @@ export default function Chat({ username, useLlm, onOpenCase, onChanged }: { user
   // Chat stays mounted across tabs; warn on refresh only when its draft cannot be saved.
   useUnsavedChanges(busy || readingImage || !!attachment || (storageFailed && !!text), false);
   const sending = useRef(false);
+  const [slow, setSlow] = useState(false);
+  useEffect(() => {
+    if (!busy) { setSlow(false); return; }
+    const timer = window.setTimeout(() => setSlow(true), SLOW_MS);
+    return () => window.clearTimeout(timer);
+  }, [busy]);
   const appendMessage = (message: ChatMsg) => setMsgs((current) => retainChatMessages([...current, message]));
   useEffect(() => { setStorageFailed(!writeChat(username, { messages: msgs, draft: text, openCase })); }, [username, msgs, text, openCase]);
   const end = useRef<HTMLDivElement>(null);
@@ -75,7 +85,7 @@ export default function Chat({ username, useLlm, onOpenCase, onChanged }: { user
       onChanged();
     } catch (e: unknown) {
       setText(m);
-      appendMessage({ from: 'agent', text: `Terjadi kesalahan: ${errorMessage(e)}` });
+      appendMessage({ from: 'agent', text: [`Terjadi kesalahan: ${errorMessage(e)}`, SAFETY].join('\n\n') });
     } finally { sending.current = false; setBusy(false); }
   };
 
@@ -111,6 +121,7 @@ export default function Chat({ username, useLlm, onOpenCase, onChanged }: { user
             </div>
           ))}
           {busy && <div className="msg agent sub">Asisten sedang mencari jawaban…</div>}
+          {slow && <div className="msg agent" role="alert">{SAFETY}</div>}
           <div ref={end} />
         </div>
         <div className="chips">{QUESTIONS.map((s) => <button key={s} type="button" className="chip" disabled={busy || readingImage || !!attachment} onClick={() => send(s)}>{s}</button>)}

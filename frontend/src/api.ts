@@ -50,6 +50,7 @@ async function req<T>(path: string, init?: RequestInit, retry = true): Promise<T
   if (init?.signal?.aborted) timeout.abort();
   let timeoutMs = 15000;
   if (path === '/diagnose') timeoutMs = 45000;
+  else if (path === '/danger-reports') timeoutMs = 20000; // someone in danger must not wait two minutes for "not sent"
   else if (init?.method === 'POST') timeoutMs = 130000;
   else if (path === '/overview' || path === '/services') timeoutMs = 45000;
   const timer = window.setTimeout(() => timeout.abort(), timeoutMs);
@@ -94,7 +95,13 @@ interface ChatRequest {
   language: Language;
 }
 
+export type HazardKind = 'api_asap' | 'semburan' | 'injeksi' | 'selang' | 'berputar' | 'jepit' | 'akumulator' | 'tekanan' | 'listrik' | 'gerak_liar' | 'pengaman' | 'panas' | 'cedera' | 'tidak_yakin';
+/** `recorded: null` means the server could not tell in time. */
+interface DangerReportResult { reply: string; danger_report: { recorded: boolean | null; case_id: string | null; pump_id: string | null }[] }
+
 export const api = {
+  /** Body of POST /danger-reports, see backend/src/api/danger-report.dto.ts. */
+  dangerReport: (body: { kind: HazardKind; pump_id: string | null; location: string; note: string }) => post<DangerReportResult>('/danger-reports', body),
   session: async (signal?: AbortSignal) => {
     const session = await req<SessionInfo>('/auth/session', { signal });
     if (session.enabled && !session.user && await renewAccess()) return req<SessionInfo>('/auth/session', { signal });

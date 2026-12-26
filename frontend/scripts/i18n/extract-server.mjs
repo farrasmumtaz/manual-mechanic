@@ -6,11 +6,12 @@ import ts from 'typescript';
  * Sentences the server writes into the system's step notes, the email previews and the assistant's answers.
  * Values become {0}, {1}… and every choice inside a sentence gives its own variant.
  */
-const FILES = ['agent/agent.service.ts', 'agent/case.store.ts', 'agent/llm.service.ts', 'agent/evidence.analyzer.ts', 'agent/decision.policy.ts', 'agent/observation.ts', 'agent/case-lifecycle.builder.ts', 'tools/tools.service.ts', 'ml/ml.service.ts', 'procurement/demo-session.service.ts', 'domain.ts'];
+const FILES = ['agent/agent.service.ts', 'agent/danger.ts', 'agent/output-gate.ts', 'agent/assessment.ts', 'agent/case.store.ts', 'agent/llm.service.ts', 'agent/evidence.analyzer.ts', 'agent/decision.policy.ts', 'agent/observation.ts', 'agent/case-lifecycle.builder.ts', 'tools/tools.service.ts', 'ml/ml.service.ts', 'procurement/demo-session.service.ts', 'domain.ts'];
 /** Lookup tables whose values end up inside a sentence. */
-const TABLES = new Set(['FAULT_LABEL', 'FAULT_PART', 'QUESTION']);
+const TABLES = new Set(['FAULT_LABEL', 'FAULT_PART', 'QUESTION', 'KIND_ADVICE', 'HAZARD_LABEL']);
 /** Sentences shared by several server files. */
-const TEXTS = new Set(['HEAT_QUESTION', 'HEAT_SAFETY', 'DANGER', 'DANGER_UNIT', 'ESCALATION_FAILED']);
+const TEXTS = new Set(['HEAT_QUESTION', 'HEAT_SAFETY', 'DANGER', 'DANGER_UNIT', 'ESCALATION_FAILED', 'POTENTIAL', 'POTENTIAL_QUESTION', 'UNCLEAR', 'LOCKED', 'INFO_ONLY', 'LANGUAGE_NOTICE', 'BLOCKED', 'BLOCKED_NOTE', 'DANGER_HOLD', 'UNKNOWN_UNIT_ORDER',
+  'REPORT_QUEUED', 'REPORT_SIMULATED', 'REPORT_UNCONFIRMED', 'REPORT_UNKNOWN_UNIT', 'STALE_NOTICE', 'IMAGE_LANGUAGE', 'SENSOR_ONLY', 'ASK_TECHNICIAN']);
 /** Functions whose return value is shown as a sentence. */
 const WRITERS = new Set(['short', 'staleReading', 'summaryAfter', 'adviceFrom', 'savedAction', 'fleetStatus', 'clarifyingQuestion', 'escalationReason', 'sensorNotice']);
 /** Object fields shown as a sentence, by the file that writes them. */

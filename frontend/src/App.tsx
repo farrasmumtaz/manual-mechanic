@@ -5,6 +5,7 @@ import ControlDeck, { HeroReadouts, MachineSwitcher, worstUnit } from './compone
 import UnitInspector from './components/UnitInspector';
 import ControlSide from './components/ControlSide';
 import ProfileAvatar from './components/ProfileAvatar';
+import DangerReport from './components/DangerReport';
 import NotificationBell from './components/NotificationBell';
 import ServiceStatus from './components/ServiceStatus';
 import { canSupervise } from './types';
@@ -269,6 +270,7 @@ function Workspace({
             <kbd>Ctrl K</kbd>
           </button>
           <span className="spacer" />
+          <DangerReport units={ov?.pumps.map((pump) => pump.id) ?? []} onOpenCase={openCase} onSent={() => void refresh()} />
           <button type="button" className="btn sm topbar-guide-btn" onClick={() => setGuideOpen(true)} aria-label="Buka panduan penggunaan">
             <span>Panduan</span>
           </button>
