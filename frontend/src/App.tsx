@@ -120,7 +120,7 @@ function Workspace({
   demoSession: DemoSessionInfo | null;
   refreshDemo: () => Promise<void>;
 }) {
-  const { tab, caseId, pumpId, workId, poId, navigate } = useNavigation();
+  const { tab, caseId, pumpId, workId, poId, planId, navigate } = useNavigation();
   const { theme, toggleTheme } = useTheme();
   const lang = useLanguage();
   const overview = usePolling(api.overview, 15000, true, ['overview'], 10000);
@@ -344,7 +344,7 @@ function Workspace({
         ? <TechnicianTasks name={user && !demoSession ? user.name || user.username : 'Teknisi'} tasks={tasks} workId={workId} onWork={(id) => navigate('tugas', id ?? undefined)} onOpen={openTask} onAsk={() => go('asisten')} onChanged={refresh} />
         : <MyTasks role={uiRole} tasks={tasks} ov={ov} flash={flash} onChanged={refresh} onOpen={openTask} onNavigate={go} />)}
       {tab === 'tim' && !demoSession && <TeamManagement role={role} />}
-      {tab === 'paket' && !demoSession && <Membership role={role} />}
+      {tab === 'paket' && !demoSession && <Membership role={role} planId={planId} onPlan={(id) => navigate('paket', id ?? undefined)} />}
       {tab === 'hilang' && <NotFound onHome={() => go('tugas')} />}
       {tab === 'pengetahuan' && <KnowledgeBase demo={!!demoSession} />}
       {tab === 'performance' && (canSupervise(role) && !demoSession

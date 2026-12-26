@@ -6,6 +6,8 @@ Sumber aturan: BUS-04 dan README pricing dari Rafi, 26 Desember 2026.
 
 - `backend/src/membership/`: daftar paket, aturan paket, dan `GET /api/membership` (owner dan supervisor, ditutup untuk sesi demo).
 - Halaman **Paket** (`/membership`) di frontend.
+- Pilihan paket hanya Pro, Max, dan Enterprise. Free tidak dijual karena akun baru langsung memakainya.
+- Form langganan (`/membership/pro`, `/membership/max`) dan permintaan penawaran (`/membership/enterprise`). Isinya belum dikirim atau disimpan. Saat gateway dipasang, kolom kartu harus diganti milik gateway supaya nomor kartu dan CVV tidak melewati server kita.
 - Paket diatur lewat env `MEMBERSHIP_PLAN`, `MEMBERSHIP_STARTED_ON`, dan `MEMBERSHIP_MACHINES`. Kosong berarti mati.
 - `allows()` di `membership.policy.ts` menjawab apakah satu tindakan masih muat di paket. Laporan dan inspeksi bahaya, persetujuan, penyelesaian pekerjaan dan PO, serta pemantauan sensor selalu diizinkan.
 
