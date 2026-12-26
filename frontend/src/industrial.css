@@ -207,6 +207,8 @@ p { max-width: 75ch; }
 .palette-trigger kbd, .kbd { margin-left: auto; font-family: var(--font-sans); font-size: 0.68rem; padding: 3px 8px; border: 0; border-radius: 999px; color: var(--muted); background: var(--surface-raised); }
 .icon-btn, .theme-toggle { display: inline-grid; place-items: center; width: 46px; height: 46px; border: 1px solid var(--card-line); border-radius: 50%; background: var(--chrome); color: var(--text); cursor: pointer; transition: background 160ms var(--ease); }
 .icon-btn:hover, .theme-toggle:hover { background: var(--surface); }
+.topbar .icon-btn[aria-current='page'] { border-color: var(--accent-ink); color: var(--accent-ink); }
+.topbar-plan { margin-left: auto; } .topbar-plan + .controls { margin-left: 0; }
 .topbar .notification-bell > summary, .topbar .agent-settings > summary { border-radius: 50%; }
 .topbar .btn.topbar-guide-btn { height: 46px; padding: 0 20px; border-radius: 999px; border-color: var(--card-line); background: var(--chrome); }
 .rail-toggle { display: none; }
