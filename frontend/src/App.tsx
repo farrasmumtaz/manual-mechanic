@@ -242,7 +242,7 @@ function Workspace({
           <span>ManualMechanic<small>Perawatan mesin hidrolik</small></span>
         </a>
         <div className="rail-line">
-          <div className="rail-group">{visibleTabs.map(([k, label]) => stop(k, label, k === 'tugas' && tasks.total > 0 ? <span className="count alert">{tasks.total}<span className="sr-only"> menunggu Anda</span></span> : k === 'ringkasan' && critical > 0 ? <span className="count warn">{critical}<span className="sr-only"> mesin kritis</span></span> : undefined))}</div>
+          <div className="rail-group">{visibleTabs.filter(([k]) => k !== 'paket').map(([k, label]) => stop(k, label, k === 'tugas' && tasks.total > 0 ? <span className="count alert">{tasks.total}<span className="sr-only"> menunggu Anda</span></span> : k === 'ringkasan' && critical > 0 ? <span className="count warn">{critical}<span className="sr-only"> mesin kritis</span></span> : undefined))}</div>
           {canSupervise(role) && !demoSession && (
             <div className="rail-group">
               <div className="rail-group-label">Pengembang</div>
@@ -275,6 +275,11 @@ function Workspace({
           <button type="button" className="btn sm topbar-guide-btn" onClick={() => setGuideOpen(true)} aria-label="Buka panduan penggunaan">
             <span>Panduan</span>
           </button>
+          {visibleTabs.some(([k]) => k === 'paket') && (
+            <button type="button" className="icon-btn topbar-plan" aria-label="Paket" title="Paket" aria-current={tab === 'paket' ? 'page' : undefined} onClick={() => go('paket')}>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d={TAB_ICONS.paket} /></svg>
+            </button>
+          )}
           <details className="controls agent-settings" ref={settings} onToggle={(event) => setSettingsOpen(event.currentTarget.open)}><summary className="icon-btn" aria-label="Pengaturan sistem" title="Pengaturan sistem"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0" /><circle cx="16" cy="6" r="2" /><circle cx="10" cy="12" r="2" /><circle cx="18" cy="18" r="2" /></svg></summary><div className="agent-settings-panel card">
             <LanguageSelect />
             {!user && !demoSession && <label className="ctl">Peran demo
