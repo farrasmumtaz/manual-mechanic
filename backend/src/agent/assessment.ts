@@ -135,14 +135,17 @@ export function approvalView(kase: { status: string | null; state: any }, danger
 }
 
 /** Kolom bahaya hanya boleh ditulis oleh laporan bahaya dan penyelesaiannya, tidak oleh analisis yang berjalan bersamaan. */
-export const DANGER_KEYS = ['danger_active', 'danger_reported_at', 'danger_reports', 'danger_inspection', 'danger_resolution'] as const;
+export const DANGER_KEYS = ['danger_active', 'danger_level', 'danger_reported_at', 'danger_reports', 'danger_inspection', 'danger_resolution'] as const;
 /** Syarat SQL kasus yang laporan bahayanya masih aktif. */
 export const DANGER_SQL = `(state->>'danger_active'='true' OR (state->'danger_active' IS NULL AND status<>'selesai' AND state->'danger_reports'->>0 IS NOT NULL))`;
 /** Mesin yang laporan bahayanya masih aktif, beserta kasus tertuanya. */
 export async function dangerPumps(db: { q: (sql: string, params?: any[]) => Promise<any[]> }, scope: string | null): Promise<Map<string, string>> {
-  const rows = await db.q(`SELECT DISTINCT ON (pump_id) pump_id, id FROM cases WHERE demo_session_id IS NOT DISTINCT FROM $1::text AND ${DANGER_SQL} ORDER BY pump_id, created_at`, [scope]);
+  const rows = await db.q(`SELECT DISTINCT ON (pump_id) pump_id, id FROM cases WHERE pump_id IS NOT NULL AND demo_session_id IS NOT DISTINCT FROM $1::text AND ${DANGER_SQL} ORDER BY pump_id, created_at`, [scope]);
   return new Map(rows.map((row) => [row.pump_id, row.id]));
 }
+export const DANGER_HOLD = 'Laporan bahaya pada mesin ini belum selesai diperiksa. Hanya inspeksi yang diizinkan.';
+/** Laporan bahaya yang mesinnya belum diketahui. Sistem tidak menebak mesinnya. */
+export const UNKNOWN_UNIT_ORDER = 'Eskalasi diagnosis unit belum dikenal';
 /** Pekerjaan perbaikan yang harus berhenti selama laporan bahaya di mesinnya aktif. */
 export const isHeldRepair = (order: { title: string | null; status: string | null }, danger: boolean) =>
   danger && !isInspectionTitle(order.title) && !['selesai', 'dibatalkan'].includes(order.status ?? '');

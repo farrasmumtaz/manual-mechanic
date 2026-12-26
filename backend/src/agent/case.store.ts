@@ -3,7 +3,7 @@ import { DbService } from '../db/db.service';
 import { demoSessionId } from '../demo-scope';
 import { FAULT_LABEL, asObj, now } from '../domain';
 import { ToolsService } from '../tools/tools.service';
-import { assessmentsOf, DANGER_KEYS, highestRisk, mergeAssessments } from './assessment';
+import { assessmentsOf, DANGER_KEYS, DANGER_SQL, highestRisk, mergeAssessments } from './assessment';
 
 export const OPEN_STATUSES = ['diproses', 'menunggu_klarifikasi', 'menunggu_persetujuan'];
 
@@ -77,6 +77,17 @@ export class CaseStore {
       if (activeOrder?.case_id) return { id: activeOrder.case_id, existing: true };
       const id = await this.db.nextId('C', 'cases');
       await this.db.client.maintenanceCase.create({ data: { id, pump_id: pumpId, demo_session_id: demoSessionId(), status: 'diproses', state: { pump_id: pumpId, complaint }, trace: [], created_at: now(), updated_at: now(), mode: 'policy' } });
+      return { id, existing: false };
+    });
+  }
+
+  /** Laporan bahaya tanpa mesin yang dikenal. Hanya laporan dengan kalimat yang sama persis yang dianggap laporan ulang. */
+  async reserveUnknownUnit(complaint: string) {
+    return this.db.transaction(async () => {
+      const [same] = await this.db.q<{ id: string }>(`SELECT id FROM cases WHERE pump_id IS NULL AND demo_session_id IS NOT DISTINCT FROM $1::text AND ${DANGER_SQL} AND state->>'complaint'=$2 ORDER BY created_at LIMIT 1`, [demoSessionId(), complaint]);
+      if (same) return { id: same.id, existing: true };
+      const id = await this.db.nextId('C', 'cases');
+      await this.db.client.maintenanceCase.create({ data: { id, pump_id: null, demo_session_id: demoSessionId(), status: 'diproses', state: { pump_id: null, complaint }, trace: [], created_at: now(), updated_at: now(), mode: 'policy' } });
       return { id, existing: false };
     });
   }

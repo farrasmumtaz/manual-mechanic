@@ -12,7 +12,7 @@ import type { Hit } from '../rag/rag.service';
 import { findManualPassages, hotAreaPassages, spokenToManualQuery } from './spoken-query';
 import { ToolsService } from '../tools/tools.service';
 import { askApproval, CaseStore, OPEN_STATUSES, Trace } from './case.store';
-import { addAssessment, approvalView, type Assessment, assessmentsOf, changesSinceApprovedPlan, highestRisk, type HoldCode, isDangerInspection, latestAssessment, withLegacyAssessment } from './assessment';
+import { addAssessment, approvalView, type Assessment, assessmentsOf, changesSinceApprovedPlan, DANGER_HOLD, DANGER_SQL, highestRisk, type HoldCode, isDangerInspection, isInspectionTitle, readingIsFresh, UNKNOWN_UNIT_ORDER, latestAssessment, withLegacyAssessment } from './assessment';
 import {
   analyzeEvidence,
   type InvestigationMode,
@@ -22,7 +22,8 @@ import {
 } from './evidence.analyzer';
 import { areaOutsideModel, clarifyingQuestion, escalationReason, ESCALATION_FAILED, inspectionOrder, multipleFaults, nextStep, rank, sensorNotice, sensorOrder, symptomUnexplained } from './decision.policy';
 import { LlmService } from './llm.service';
-import { applyEvidence, type Area, DANGER, DANGER_UNIT, HEAT_QUESTION, HEAT_SAFETY, heatTurn, readObservations, urgentSign, weighHypotheses } from './observation';
+import { adviceFor, assessDanger, canonical, DANGER, DANGER_UNIT, type DangerAssessment, type DangerKind, INFO_ONLY, isHazard, isSupportedText, LANGUAGE_NOTICE, LOCKED, OTHER_UNIT, POTENTIAL, POTENTIAL_QUESTION, UNCLEAR, urgentSign } from './danger';
+import { applyEvidence, type Area, HEAT_QUESTION, HEAT_SAFETY, heatTurn, readObservations, weighHypotheses } from './observation';
 import { demoSessionId } from '../demo-scope';
 import { MultiAgentOrchestrator } from './multi-agent/multi-agent.orchestrator';
 import type { MultiAgentInput, MultiAgentRunResult } from './multi-agent/types';
@@ -32,6 +33,26 @@ const KEY_SENSORS: [string, string][] = [['PS1', 'tekanan'], ['EPS1', 'daya moto
 
 export { applyEvidence };
 const quote = (hits: Hit[]) => hits.map((hit, i) => `${i + 1}. ${hit.text}\nSumber: ${hit.citation}`).join('\n\n');
+
+/** Notifikasi yang masuk antrean belum tentu sampai, dan yang disimulasikan pasti tidak sampai. */
+export const REPORT_QUEUED = 'Laporan bahaya tercatat. Pesan ke supervisor masih dalam antrean dan belum tentu sudah dibaca. Hubungi supervisor langsung bila belum ada jawaban.';
+export const REPORT_SIMULATED = 'Laporan bahaya tercatat di aplikasi, tetapi pesan ke supervisor tidak dikirim (simulasi). Hubungi supervisor langsung.';
+export const REPORT_UNKNOWN_UNIT = 'Mesinnya belum dikenali, jadi laporan dicatat tanpa nomor unit.';
+export const STALE_NOTICE = 'Penilaian kasus ini memakai pembacaan sensor lama, bukan kondisi mesin sekarang.';
+export const IMAGE_LANGUAGE = 'Pembahasan gambar baru tersedia dalam bahasa Indonesia dan Inggris. Tidak ada yang dianalisis dari gambar ini.';
+export interface DangerReport { recorded: boolean; case_id: string | null; pump_id: string | null; level: 'aktif' | 'potensi'; notification: string | null }
+const HAZARD_LABEL: Record<DangerKind | 'tidak_yakin', string> = {
+  api_asap: 'Api atau asap', semburan: 'Semburan oli', injeksi: 'Orang terkena semburan bertekanan', selang: 'Selang atau pipa rusak', berputar: 'Bagian berputar terbuka', jepit: 'Orang di area jepit',
+  akumulator: 'Akumulator bermasalah', tekanan: 'Tekanan tidak terkendali', listrik: 'Bahaya listrik', gerak_liar: 'Mesin bergerak sendiri', pengaman: 'Pengaman tidak berfungsi', panas: 'Panas berlebihan', cedera: 'Orang terluka', tidak_yakin: 'Belum yakin, tetapi tampak berbahaya',
+};
+const warningFor = (level: string) => level === 'potensi' ? POTENTIAL : DANGER;
+const pumpName = (digits: string) => `Pump-${digits.padStart(2, '0')}`;
+const unitsIn = (text: string) => [...new Set([...text.matchAll(new RegExp(UNIT_MENTION, 'gi'))].map((m) => pumpName(m[1])))];
+/** "Pump-01 berasap, Pump-02 normal": unit yang jelas disebut baik tidak ikut dilaporkan. Yang meragukan tetap ikut. */
+const unitsAtRisk = (text: string) => {
+  const parts = text.split(/[.;,\n]|\b(?:tapi|tetapi|sedangkan|namun|but|while)\b/i);
+  return unitsIn(text).filter((unit) => { const own = parts.filter((part) => unitsIn(part).includes(unit)); return !own.every((part) => /\b(?:normal|aman|baik|tidak ada (?:masalah|gangguan))\b/.test(canonical(part)) && !isHazard(assessDanger(part).level)); });
+};
 
 /** "Stok selang tinggal yang 150 bar, boleh dipasang?" menanyakan keamanan, bukan jumlah barang. */
 const asksAdvice = (message: string) => /\b(?:boleh|bisa|aman|(?:di)?pasang|(?:di)?pakai|(?:di)?pake|gimana|bagaimana|kenapa|mengapa|gpp|gapapa)\b/i.test(message) && !/\b(?:berapa|brp)\b/i.test(message);
@@ -202,32 +223,35 @@ export class AgentService {
 
   /**
    * Laporan bahaya ditangani sebelum sensor, ML, atau Gemini ditanya, supaya tidak hilang saat semuanya mati.
-   * Hanya membuka inspeksi dan memberi tahu supervisor; tidak ada diagnosis atau perbaikan.
+   * Hanya membuka inspeksi dan memberi tahu supervisor; tidak ada diagnosis atau perbaikan. Tanpa mesin yang dikenal, laporannya tetap dicatat.
    */
-  private async reportDanger(pumpId: string, text: string): Promise<any> {
-    const failed = `${DANGER} ${ESCALATION_FAILED}`;
+  private async reportDanger(pumpId: string | null, text: string, level: 'aktif' | 'potensi' = 'aktif'): Promise<any> {
+    const warning = warningFor(level), failed = `${warning} ${ESCALATION_FAILED}`;
     let id: string;
     try {
-      const reserved = await this.cases.reserve(pumpId, text);
+      const reserved = pumpId ? await this.cases.reserve(pumpId, text) : await this.cases.reserveUnknownUnit(text);
       id = reserved.id;
       // Bahaya disimpan lebih dulu di transaksi sendiri: ia tetap memblokir perbaikan walau tiket atau notifikasinya gagal.
       const known = await this.db.transaction(async () => {
         const c = await this.lockCase(pumpId, id);
         const told: string[] = c.state.danger_reports ?? [];
-        if (told.includes(text) && c.state.danger_active !== false) return c;
+        const active = c.state.danger_active === true || (c.state.danger_active === undefined && told.length > 0);
+        // Laporan yang lebih ringan tidak menurunkan bahaya yang sudah aktif.
+        const lighter = active && level === 'potensi' && c.state.danger_level !== 'potensi';
+        if (lighter || (told.includes(text) && c.state.danger_active !== false && !(level === 'aktif' && c.state.danger_level === 'potensi'))) return c;
         const state = reserved.existing ? { ...c.state, complaint: [c.state.complaint, text].filter(Boolean).join(' | '), question: null } : {
           ...c.state, investigation_mode: 'observation_based' as InvestigationMode, sensor_availability: 'unknown' as SensorAvailability, ml_execution_status: 'not_run' as MlExecutionStatus,
-          evidence_summary: analyzeEvidence({ pumpId, investigationMode: 'observation_based', sensorAvailability: 'unknown', mlExecutionStatus: 'not_run', sensorValid: false, ml: null, technicianText: text, risk: 'tinggi' }),
+          evidence_summary: analyzeEvidence({ pumpId: pumpId ?? 'unit belum dikenal', investigationMode: 'observation_based', sensorAvailability: 'unknown', mlExecutionStatus: 'not_run', sensorValid: false, ml: null, technicianText: text, risk: 'tinggi' }),
         };
         // Hasil inspeksi yang dicatat sebelum laporan ini tidak bisa menyelesaikannya.
-        Object.assign(state, { danger_active: true, danger_reported_at: now(), danger_inspection: null, highest_observed_risk: 'tinggi' });
+        Object.assign(state, { danger_active: true, danger_level: level, danger_reported_at: now(), danger_inspection: null, highest_observed_risk: 'tinggi' });
         const trace = this.cases.trace(id, c.trace), from = trace.items.length;
         trace.add('reasoning', 'Bukti dari keluhan teknisi', text);
-        trace.add('decision', 'Eskalasi ke teknisi senior', DANGER);
+        trace.add('decision', 'Eskalasi ke teknisi senior', warning);
         await this.saveDanger(c, trace, from, 'gagal', state, failed);
         return null;
       });
-      if (known) return { ...known, summary: DANGER };
+      if (known) return { ...known, summary: known.state.danger_level === 'potensi' ? POTENTIAL : DANGER };
     } catch (error: unknown) {
       this.log.error(`Laporan bahaya gagal disimpan: ${error instanceof Error ? error.message : String(error)}`);
       return { error: failed };
@@ -236,22 +260,81 @@ export class AgentService {
       return await this.db.transaction(async () => {
         const c = await this.lockCase(pumpId, id), state = c.state;
         const trace = this.cases.trace(id, c.trace), from = trace.items.length;
-        const saved = await trace.tool('escalate_to_senior', { pump_id: pumpId, summary: `${DANGER} Keluhan: ${text}.` });
+        const held = pumpId ? (await this.db.client.workOrder.findMany({ where: { pump_id: pumpId, demo_session_id: demoSessionId(), status: { notIn: ['selesai', 'dibatalkan'] } }, select: { id: true, title: true } })).filter((order) => !isInspectionTitle(order.title)) : [];
+        const detail = `${warning} Keluhan: ${text}.${held.length ? ` Pekerjaan yang harus berhenti: ${held.map((order) => order.id).join(', ')}.` : ''}`;
+        const saved = pumpId ? await trace.tool('escalate_to_senior', { pump_id: pumpId, summary: detail }) : await this.tools.escalateUnknownUnit(id, detail);
         const order: string | undefined = saved?.work_order?.id;
         if (order) {
           state.danger_reports = [...(state.danger_reports ?? []), text];
+          if (!pumpId) trace.add('decision', 'Unit belum dikenal', `${order} dibuka tanpa nomor unit. Pastikan mesinnya di lapangan.`);
           // Tiket inspeksi lama yang dipakai kembali ikut naik; penugasan dan jadwalnya tidak disentuh.
           const raised = await this.db.client.workOrder.updateMany({ where: { id: order, OR: [{ priority: null }, { priority: { not: 'tinggi' } }] }, data: { priority: 'tinggi' } });
           if (raised.count) trace.add('decision', 'Prioritas tiket dinaikkan', `Prioritas ${order} menjadi tinggi karena laporan bahaya.`);
         }
-        const summary = order ? DANGER : failed;
+        const summary = order ? warning : failed;
         await this.saveDanger(c, trace, from, order ? 'dieskalasi' : 'gagal', state, summary);
-        return { ...(await this.cases.get(id)), summary };
+        return { ...(await this.cases.get(id)), summary, notified: order ? saved?.notification?.status ?? 'gagal' : null };
       });
     } catch (error: unknown) {
       this.log.error(`Eskalasi bahaya gagal: ${error instanceof Error ? error.message : String(error)}`);
-      return { ...(await this.cases.get(id)), summary: failed };
+      // Database bisa mati di antara dua langkah; peringatannya tetap harus kembali ke pengguna.
+      const c = await this.cases.get(id).catch(() => null);
+      return c ? { ...c, summary: failed } : { error: failed };
     }
+  }
+
+  /** Mesin disebut belakangan: laporan yang sama diberi nomor unit, bukan ditutup lalu diganti laporan baru. */
+  private async identifyUnit(caseId: string, pumpId: string): Promise<any | null> {
+    return this.db.transaction(async () => {
+      const c = await this.lockCase(pumpId, caseId);
+      if (!c || c.pump_id || c.state.danger_active !== true) return null;
+      const title = `Eskalasi diagnosis ${pumpId}`;
+      // Mesin itu sudah punya laporan sendiri: keduanya tetap terbuka dan diperiksa masing-masing.
+      if (await this.db.client.workOrder.count({ where: { pump_id: pumpId, title, demo_session_id: demoSessionId(), status: { notIn: ['selesai', 'dibatalkan'] } } })) return null;
+      const trace = this.cases.trace(caseId, c.trace), from = trace.items.length;
+      await this.db.client.workOrder.updateMany({ where: { case_id: caseId, title: UNKNOWN_UNIT_ORDER, status: { notIn: ['selesai', 'dibatalkan'] } }, data: { pump_id: pumpId, title } });
+      trace.add('decision', 'Unit disebut pelapor', `Pelapor menyebut ${pumpId}. Cocokkan dengan mesin di lapangan.`);
+      await this.saveDanger(c, trace, from, c.status, { ...c.state, pump_id: pumpId }, c.summary);
+      const told = await this.tools.send_notification({ recipient: 'supervisor', message: `Laporan bahaya ${caseId}: pelapor menyebut unit ${pumpId}.` });
+      return { ...(await this.cases.get(caseId)), notified: 'status' in told ? told.status : 'gagal' };
+    });
+  }
+
+  /** Tombol "Laporkan bahaya": pelapor sudah memilih jenisnya, jadi tidak ada kata yang perlu ditafsirkan. */
+  async reportHazard({ kind, note = '', pump_id, location = '' }: { kind: DangerKind | 'tidak_yakin'; note?: string; pump_id?: string | null; location?: string }) {
+    const level = kind === 'tidak_yakin' ? 'potensi' : 'aktif';
+    const text = [`Tombol bahaya: ${HAZARD_LABEL[kind]}`, location.trim() && `Lokasi: ${location.trim()}`, note.trim()].filter(Boolean).join('. ');
+    return this.reportAll(pump_id ? [pump_id] : [], text, level, kind === 'tidak_yakin' ? [] : [kind], !pump_id);
+  }
+
+  /** Peringatan disusun sebelum menyentuh database, sehingga kegagalan apa pun hanya mengubah kalimat statusnya. */
+  private async reportAll(units: string[], text: string, level: 'aktif' | 'potensi', kinds: DangerKind[], unknown: boolean, language: ChatLanguage = 'id'): Promise<any> {
+    const results: any[] = [], reports: DangerReport[] = [];
+    const warning = [warningFor(level), ...adviceFor(kinds)].join('\n\n');
+    try {
+      const registered: string[] = [];
+      for (const unit of units) { if (await this.tools.getPump(unit)) registered.push(unit); else unknown = true; }
+      for (const unit of [...registered, ...(unknown || !registered.length ? [null] : [])]) {
+        const c = await this.reportDanger(unit, text, level);
+        results.push(c);
+        reports.push({ recorded: !c.error && c.status !== 'gagal', case_id: c.error ? null : c.id, pump_id: unit, level, notification: c.notified ?? null });
+      }
+    } catch (error: unknown) {
+      this.log.error(`Laporan bahaya gagal diproses: ${error instanceof Error ? error.message : String(error)}`);
+      results.push({ error: `${warningFor(level)} ${ESCALATION_FAILED}` });
+      reports.push({ recorded: false, case_id: null, pump_id: null, level, notification: null });
+    }
+    const failed = results.find((c) => c.error || c.summary?.includes(ESCALATION_FAILED));
+    const advice = adviceFor(kinds);
+    if (failed) return { reply: [failed.error ?? failed.summary, ...advice].join('\n\n'), case: failed.error ? results.find((c) => !c.error) ?? null : failed, danger_report: reports };
+    const told = reports.map((report) => report.notification).filter(Boolean);
+    const status = told.length ? told.every((item) => item === 'diantrekan') ? REPORT_QUEUED : REPORT_SIMULATED : '';
+    const nameless = reports.some((report) => !report.pump_id);
+    const listed = reports.length > 1 ? `Dicatat untuk: ${reports.map((report) => `${report.pump_id ?? 'unit belum dikenal'} (${report.case_id})`).join(', ')}.` : '';
+    return {
+      reply: [warning, level === 'potensi' ? POTENTIAL_QUESTION : '', status, nameless ? REPORT_UNKNOWN_UNIT : '', nameless ? DANGER_UNIT : '', listed, language === 'id' || language === 'en' ? '' : LANGUAGE_NOTICE].filter(Boolean).join('\n\n'),
+      case: results[0], danger_report: reports,
+    };
   }
 
   /** Urutan kunci selalu mesin lalu kasus, supaya laporan bahaya, jawaban, dan persetujuan tidak saling mengunci. */
@@ -465,9 +548,16 @@ export class AgentService {
       observation?: { symptoms: string; component_id?: string; severity?: 'rendah' | 'sedang' | 'tinggi'; operating_condition?: string };
     },
   ): Promise<any> {
-    if (!(await this.tools.getPump(pumpId))) return { error: `unit tidak ditemukan: ${pumpId}` };
     const said = [...new Set([complaint, opts?.observation?.symptoms, opts?.observation?.operating_condition].filter(Boolean))].join(' | ');
-    if (urgentSign(said)) return this.reportDanger(pumpId, said);
+    const danger = assessDanger(said);
+    if (danger.level === 'aktif' || danger.level === 'potensi') {
+      let known = false;
+      try { known = !!(await this.tools.getPump(pumpId)); } catch { return { error: `${warningFor(danger.level)} ${ESCALATION_FAILED}` }; }
+      return known ? this.reportDanger(pumpId, said, danger.level) : this.reportDanger(null, `${pumpId}: ${said}`, danger.level);
+    }
+    if (!(await this.tools.getPump(pumpId))) return { error: `unit tidak ditemukan: ${pumpId}` };
+    // Selama bahaya aktif, AI tidak ikut menilai mesin itu.
+    if (useLlm && await this.tools.activeDanger(pumpId)) useLlm = false;
     const validatedComponent = opts?.observation?.component_id && this.db.client?.assetComponent?.findFirst
       ? await this.db.client.assetComponent.findFirst({ where: { id: opts.observation.component_id, pump_id: pumpId } })
       : null;
@@ -685,7 +775,8 @@ export class AgentService {
   /** fromChat: kasus Gemini boleh dilanjutkan jalur ini saat Gemini mati atau dimatikan; keputusannya memakai penilaian yang sama. */
   async continueCase(caseId: string, text: string, fromChat = false) {
     const initial = await this.cases.get(caseId);
-    if (initial?.pump_id && urgentSign(text)) return this.reportDanger(initial.pump_id, text);
+    const danger = assessDanger(text, [initial?.state?.complaint ?? '']);
+    if (initial?.pump_id && (danger.level === 'aktif' || danger.level === 'potensi')) return this.reportDanger(initial.pump_id, text, danger.level);
     const combinedText = [initial?.state?.complaint, text].filter(Boolean).join(' | ');
     // Dihitung sebelum transaksi supaya panggilan ML tidak menahan kunci database.
     const evaluation = initial?.pump_id && initial.status === 'menunggu_klarifikasi' && initial.state?.investigation_mode !== 'observation_based'
@@ -941,7 +1032,9 @@ export class AgentService {
         });
         return { ok: true as const, work_order: woId, pump_id: wo.pump_id, recovery };
       }
-      const dangers = wo.pump_id && wo.status !== 'dibatalkan' ? await this.tools.dangerCases(wo.pump_id, (wo as any).demo_session_id ?? null) : [];
+      const dangers = wo.status === 'dibatalkan' ? [] : wo.pump_id ? await this.tools.dangerCases(wo.pump_id, (wo as any).demo_session_id ?? null) : linkedCase?.state?.danger_active === true ? [linkedCase.id] : [];
+      // Peran apa pun: selama bahaya aktif, perbaikan tidak bisa dinyatakan selesai lewat jalur ini.
+      if (dangers.length && !isInspectionTitle(wo.title)) return { error: DANGER_HOLD };
       const resolving = dangers.length > 0 && isDangerInspection(wo.title);
       const findings = { root_cause: rootCause.trim(), action: action.trim(), post_check_result: v2Meta?.postCheckResult?.trim() ?? '' };
       if (resolving) {
@@ -1140,22 +1233,107 @@ export class AgentService {
   }
 
   async chat(message: string, caseId?: string | null, useLlm = false, history: { from: string; text: string }[] = [], image?: ChatImageDto, language: ChatLanguage = 'id'): Promise<any> {
-    // Kasus sesi demo dan kasus operasional tidak boleh saling dibuka, apa pun ID yang dikirim klien.
-    if (caseId && ((await this.cases.get(caseId))?.demo_session_id ?? null) !== demoSessionId()) caseId = null;
-    const last = history.at(-1), asked = !!last && last.from !== 'user' && last.text.includes(DANGER_UNIT) && UNIT_MENTION.test(message);
-    // Balasan yang hanya menyebut unit melanjutkan laporan bahaya sebelumnya.
-    const said = asked ? [history.filter((h) => h.from === 'user').at(-1)?.text, message].filter(Boolean).join(' | ') : message;
-    if (!urgentSign(said)) return this.answerChat(message, caseId, useLlm, history, image, language);
-    const units = [...new Set([...message.matchAll(new RegExp(UNIT_MENTION, 'gi'))].map((m) => `Pump-${m[1].padStart(2, '0')}`))];
-    const question = !units.length && (asksForInformation(message) || /^(?:apa|apakah|bagaimana|gimana|cara|kalau|jika|bila)\b/i.test(message.trim()));
-    if (question) {
-      const answer = await this.answerChat(message, caseId, useLlm, history, image, language);
-      return answer.reply.includes(DANGER) ? answer : { ...answer, reply: `${DANGER}\n\n${answer.reply}` };
+    // Dinilai sebelum database, sensor, atau AI disentuh.
+    const { danger, said } = this.dangerIn(message, history);
+    if (danger.level === 'aktif' || danger.level === 'potensi') return this.dangerChat(danger, said, message, caseId, history, language);
+    try {
+      // Kasus sesi demo dan kasus operasional tidak boleh saling dibuka, apa pun ID yang dikirim klien.
+      if (caseId && ((await this.cases.get(caseId))?.demo_session_id ?? null) !== demoSessionId()) caseId = null;
+      const locked = await this.lockedReply(message, caseId, history);
+      if (locked) return locked;
+    } catch (error: unknown) {
+      // Status bahaya tidak terbaca: percakapan yang tadi membahas bahaya tidak boleh berubah menjadi galat kosong.
+      if (!history.some((item) => item.from === 'user' && isHazard(assessDanger(item.text).level))) throw error;
+      this.log.error(`Status bahaya tidak terbaca: ${error instanceof Error ? error.message : String(error)}`);
+      return { reply: `${LOCKED}\n\n${ESCALATION_FAILED}`, case: null };
     }
-    const pumpId = units.length ? units[0] : caseId ? (await this.cases.get(caseId))?.pump_id : null;
-    if (!pumpId || units.length > 1 || !(await this.tools.getPump(pumpId))) return { reply: `${DANGER}\n\n${DANGER_UNIT}`, case: null };
-    const c = await this.reportDanger(pumpId, said);
-    return { reply: c.error ?? c.summary, case: c.error ? null : c };
+    if (danger.level === 'ambigu') return { reply: UNCLEAR, case: null };
+    const readable = (language === 'id' || language === 'en') && isSupportedText(message);
+    if (!readable && image) return { reply: `${IMAGE_LANGUAGE}\n\n${LANGUAGE_NOTICE}`, case: null };
+    const answer = await this.answerChat(message, caseId, useLlm && readable, history, image, language);
+    const last = answer.case?.pump_id ? latestAssessment(answer.case.state) : null;
+    const stale = last?.reading_ts != null && !readingIsFresh(last) ? STALE_NOTICE : '';
+    return { ...answer, reply: [danger.level === 'edukatif' ? INFO_ONLY : '', readable ? '' : LANGUAGE_NOTICE, stale, answer.reply].filter(Boolean).join('\n\n') };
+  }
+
+  /** Bahaya pada pesan ini, termasuk jawaban singkat atas pertanyaan keselamatan sebelumnya. */
+  private dangerIn(message: string, history: { from: string; text: string }[]): { danger: DangerAssessment; said: string } {
+    const users = history.filter((item) => item.from === 'user').map((item) => item.text), before = users.at(-1) ?? '';
+    const last = history.at(-1), asked = last && last.from !== 'user' ? last.text : '';
+    const own = unitsIn(message), earlier = [...users].reverse().map(unitsIn).find((list) => list.length) ?? [];
+    // Pembicaraan tentang mesin lain tidak ikut dinilai.
+    const same = !own.length || !earlier.length || own.some((unit) => earlier.includes(unit));
+    const direct = assessDanger(message, same ? users : []);
+    const joined = [before, message].filter(Boolean).join(' | ');
+    if (isHazard(direct.level)) return { danger: direct, said: message };
+    if (asked.includes(DANGER_UNIT) && (UNIT_MENTION.test(message) || OTHER_UNIT.test(message)) && same) {
+      const previous = assessDanger(before);
+      if (isHazard(previous.level)) return { danger: previous, said: joined };
+    }
+    const reply = canonical(message), denies = /\b(?:tidak ada|sudah (?:hilang|tidak|nol|dibuang|matikan|kunci|mati)|aman)\b/.test(reply);
+    if (asked.includes(POTENTIAL_QUESTION) && !denies && /\b(?:masih|iya|ya|yes|betul|benar|ada|makin)\b/.test(reply)) return { danger: { level: 'aktif', kinds: assessDanger(before).kinds, reasons: ['pelapor membenarkan tandanya masih ada'] }, said: joined };
+    if (asked.includes(UNCLEAR) && /\b(?:belum|masih|tidak|ada)\b/.test(reply) && !denies) return { danger: { level: 'aktif', kinds: ['tekanan'], reasons: ['pekerjaan akan dimulai sebelum isolasi energi dipastikan'] }, said: joined };
+    return { danger: direct, said: message };
+  }
+
+  private async dangerChat(danger: DangerAssessment, said: string, message: string, caseId: string | null | undefined, history: { from: string; text: string }[], language: ChatLanguage): Promise<any> {
+    const level = danger.level as 'aktif' | 'potensi';
+    let units = unitsAtRisk(said);
+    // "Mesin 3" atau "Press-03" bukan nomor unit yang terdaftar di sini; jangan ditebak sebagai Pump-03.
+    let unknown = OTHER_UNIT.test(said.replace(new RegExp(UNIT_MENTION, 'gi'), ' ').replace(/\bWO-\d+/gi, ' '));
+    try {
+      const kase = caseId ? await this.cases.get(caseId) : null;
+      const current = kase && (kase.demo_session_id ?? null) === demoSessionId() ? kase : null;
+      if (!units.length) {
+        const orders = await this.db.client.workOrder.findMany({ where: { id: { in: [...said.matchAll(/\bWO-\d+/gi)].map(([id]) => id.toUpperCase()) }, demo_session_id: demoSessionId(), pump_id: { not: null } }, select: { pump_id: true } });
+        units = [...new Set(orders.map((order) => order.pump_id!))];
+      }
+      if (!units.length && !unknown && current?.pump_id) units = [current.pump_id];
+      // Laporan tanpa unit dari percakapan yang sama diberi nomor, bukan dicatat dua kali.
+      const pending = await this.unknownReport(current, history);
+      if (pending && units.length === 1 && await this.tools.getPump(units[0])) {
+        const c = await this.identifyUnit(pending, units[0]);
+        if (c) return { reply: [warningFor(c.state.danger_level), c.notified === 'diantrekan' ? REPORT_QUEUED : REPORT_SIMULATED].join('\n\n'), case: c, danger_report: [{ recorded: true, case_id: c.id, pump_id: units[0], level, notification: c.notified }] };
+      }
+    } catch (error: unknown) {
+      this.log.error(`Mesin pada laporan bahaya gagal dibaca: ${error instanceof Error ? error.message : String(error)}`);
+      unknown ||= !units.length;
+    }
+    return this.reportAll(units, said, level, danger.kinds, unknown, language);
+  }
+
+  private async unknownReport(current: any, history: { from: string; text: string }[]): Promise<string | null> {
+    if (current && !current.pump_id && current.state?.danger_active === true) return current.id;
+    const texts = history.filter((item) => item.from === 'user').map((item) => item.text);
+    if (!texts.length) return null;
+    const rows = await this.db.q<{ id: string; reports: string[] }>(`SELECT id, state->'danger_reports' AS reports FROM cases WHERE pump_id IS NULL AND demo_session_id IS NOT DISTINCT FROM $1::text AND ${DANGER_SQL} ORDER BY created_at DESC LIMIT 20`, [demoSessionId()]);
+    return rows.find((row) => (row.reports ?? []).includes(texts.at(-1)!))?.id ?? null;
+  }
+
+  /** Selama bahaya mesinnya aktif, jawabannya dari server. Null bila percakapan ini tidak menyangkut mesin itu. */
+  private async lockedReply(message: string, caseId: string | null | undefined, history: { from: string; text: string }[]): Promise<any | null> {
+    const current = caseId ? await this.cases.get(caseId) : null;
+    const earlier = [...history].reverse().filter((item) => item.from === 'user').map((item) => unitsIn(item.text)).find((list) => list.length) ?? [];
+    const named = unitsIn(message);
+    const units = named.length ? named : current?.pump_id ? [current.pump_id] : earlier;
+    const pending = named.length || current?.pump_id ? null : await this.unknownReport(current, history);
+    const held: string[] = [];
+    for (const unit of units) if (await this.tools.activeDanger(unit)) held.push(unit);
+    if (!held.length && !pending) return null;
+    // Stok dan daftar pekerjaan dibaca apa adanya dari data, bukan izin mengerjakan mesin.
+    if (!named.length && (this.asksStock(message) || this.asksOrders(message))) return null;
+    // Jawaban teknisi atas klarifikasi tetap masuk ke kasusnya; keputusannya dihitung server dan berakhir eskalasi.
+    if (current?.status === 'menunggu_klarifikasi' && held.includes(current.pump_id) && !asksForInformation(message)) {
+      const saved = await this.continueCase(current.id, message, true).catch((error: unknown) => ({ error: String(error) }));
+      if (saved?.error) this.log.warn(`Jawaban teknisi pada ${current.id} belum tersimpan: ${saved.error}`);
+    }
+    const id = pending ?? (current?.pump_id === held[0] ? current.id : (await this.tools.dangerCases(held[0]))[0]);
+    return { reply: `${held.length ? `${held.join(', ')}: ` : ''}${LOCKED}`, case: await this.cases.get(id) };
+  }
+  private asksStock(message: string) { return /^(?:(?:cek|lihat|berapa)\s+)?(?:stok|stock|persediaan)\b/i.test(message.trim()) && !asksAdvice(message); }
+  private asksOrders(message: string) {
+    return /\b(?:work order|wo)\b/i.test(message) && /\b(?:terbuka|kebuka|aktif|berjalan|daftar|apa (?:aja|saja)|belum (?:selesai|beres|kelar))\b/i.test(message)
+      && !/\b(?:buat|buatkan|bikin|tutup|jadwalkan)\b/i.test(message) && !UNIT_MENTION.test(message);
   }
 
   private async answerChat(message: string, caseId: string | null | undefined, useLlm: boolean, history: { from: string; text: string }[], image: ChatImageDto | undefined, language: ChatLanguage): Promise<any> {
@@ -1172,9 +1350,7 @@ export class AgentService {
         return { reply: result.summary || 'Jawaban diterima.', case: result };
       }
     }
-    const asksOpenOrders = /\b(?:work order|wo)\b/i.test(message) && /\b(?:terbuka|kebuka|aktif|berjalan|daftar|apa (?:aja|saja)|belum (?:selesai|beres|kelar))\b/i.test(message)
-      && !/\b(?:buat|buatkan|bikin|tutup|jadwalkan)\b/i.test(message) && !UNIT_MENTION.test(message);
-    if (!attachment && (asksOpenOrders || (/^(?:(?:cek|lihat|berapa)\s+)?(?:stok|stock|persediaan)\b/i.test(message.trim()) && !asksAdvice(message)))) {
+    if (!attachment && (this.asksOrders(message) || this.asksStock(message))) {
       const result = await this.chatPolicy(message, caseId);
       return { ...result, case: caseId ? await this.cases.get(caseId) : null };
     }
@@ -1227,7 +1403,8 @@ export class AgentService {
   private async fleetStatus(): Promise<string> {
     const pumps = await this.db.q('SELECT id FROM pumps ORDER BY id');
     await this.ensureStatuses(pumps);
-    const summary = pumps.map((p: any) => `${p.id} ${this.status.map[p.id]?.state ?? 'tidak ada data'}`);
+    const dangers = new Set(await this.tools.dangerUnits());
+    const summary = pumps.map((p: any) => `${p.id} ${dangers.has(p.id) ? 'BAHAYA AKTIF, belum selesai diperiksa' : this.status.map[p.id]?.state ?? 'tidak ada data'}`);
     return summary.length ? 'Status unit: ' + summary.join('; ') : 'Belum ada unit terdaftar.';
   }
 
@@ -1272,6 +1449,8 @@ export class AgentService {
     if (['prioritas', 'triage', 'semua unit', 'semua pompa'].some((w) => low.includes(w)) || /\burutan (?:unit|pompa|perbaikan|penanganan)\b/.test(low)) {
       const t = await this.triage();
       const unknown = t.unavailable.length ? `\nKondisi belum diketahui (data sensor atau ML tidak tersedia): ${t.unavailable.join(', ')}.` : '';
+      const dangers = await this.tools.dangerUnits();
+      if (dangers.length) return { reply: `Laporan bahaya aktif, dahulukan inspeksinya: ${dangers.join(', ')}.${t.ranking.length ? `\nUrutan prioritas lainnya:\n${t.ranking.filter((r) => !dangers.includes(r.pump_id)).map((r, i) => `${i + 1}. ${r.pump_id} (${r.state}, ${FAULT_LABEL[r.label] ?? r.label})`).join('\n')}` : ''}${unknown}`, case: null };
       if (!t.ranking.length) return { reply: unknown ? `Tidak ada gangguan pada unit yang datanya tersedia.${unknown}` : 'Semua unit dalam kondisi normal.', case: null };
       return { reply: 'Urutan prioritas penanganan:\n' + t.ranking.map((r, i) => `${i + 1}. ${r.pump_id} (${r.state}, ${FAULT_LABEL[r.label] ?? r.label})`).join('\n') + unknown, case: null };
     }
