@@ -1,0 +1,181 @@
+{
+ "valve_candidate": "B",
+ "pump_method": "B",
+ "verdict": {
+  "2 valve E asli": {
+   "better_than_baseline": true,
+   "checks": {
+    "GROUP lipatan 1": {
+     "recall_not_lower": true,
+     "false_alarm_not_worse_1pp": true
+    },
+    "GROUP lipatan 2": {
+     "recall_not_lower": true,
+     "false_alarm_not_worse_1pp": true
+    },
+    "GROUP lipatan 3": {
+     "recall_not_lower": true,
+     "false_alarm_not_worse_1pp": true
+    },
+    "GROUP lipatan 4": {
+     "recall_not_lower": true,
+     "false_alarm_not_worse_1pp": true
+    },
+    "GROUP lipatan 5": {
+     "recall_not_lower": true,
+     "false_alarm_not_worse_1pp": true
+    },
+    "LOCO cooler 20": {
+     "recall_not_lower": true,
+     "false_alarm_not_worse_1pp": true
+    },
+    "LOCO cooler 3": {
+     "recall_not_lower": true,
+     "false_alarm_not_worse_1pp": true
+    }
+   },
+   "worst_part_recall": {
+    "GROUP lipatan 3": 0.5128
+   }
+  },
+  "3 valve B": {
+   "better_than_baseline": true,
+   "checks": {
+    "GROUP lipatan 1": {
+     "recall_not_lower": true,
+     "false_alarm_not_worse_1pp": true
+    },
+    "GROUP lipatan 2": {
+     "recall_not_lower": true,
+     "false_alarm_not_worse_1pp": true
+    },
+    "GROUP lipatan 3": {
+     "recall_not_lower": true,
+     "false_alarm_not_worse_1pp": true
+    },
+    "GROUP lipatan 4": {
+     "recall_not_lower": true,
+     "false_alarm_not_worse_1pp": true
+    },
+    "GROUP lipatan 5": {
+     "recall_not_lower": true,
+     "false_alarm_not_worse_1pp": true
+    },
+    "LOCO cooler 20": {
+     "recall_not_lower": true,
+     "false_alarm_not_worse_1pp": true
+    },
+    "LOCO cooler 3": {
+     "recall_not_lower": true,
+     "false_alarm_not_worse_1pp": true
+    }
+   },
+   "worst_part_recall": {
+    "GROUP lipatan 3": 0.5128
+   }
+  },
+  "4 valve B + pump B": {
+   "better_than_baseline": true,
+   "checks": {
+    "GROUP lipatan 1": {
+     "recall_not_lower": true,
+     "false_alarm_not_worse_1pp": true
+    },
+    "GROUP lipatan 2": {
+     "recall_not_lower": true,
+     "false_alarm_not_worse_1pp": true
+    },
+    "GROUP lipatan 3": {
+     "recall_not_lower": true,
+     "false_alarm_not_worse_1pp": true
+    },
+    "GROUP lipatan 4": {
+     "recall_not_lower": true,
+     "false_alarm_not_worse_1pp": true
+    },
+    "GROUP lipatan 5": {
+     "recall_not_lower": true,
+     "false_alarm_not_worse_1pp": true
+    },
+    "LOCO cooler 20": {
+     "recall_not_lower": true,
+     "false_alarm_not_worse_1pp": true
+    },
+    "LOCO cooler 3": {
+     "recall_not_lower": true,
+     "false_alarm_not_worse_1pp": true
+    }
+   },
+   "worst_part_recall": {
+    "GROUP lipatan 3": 0.5128
+   }
+  }
+ },
+ "backend_matches_python_cycles": 16884,
+ "backend_escalations": {
+  "CHRONO 25% terakhir | 1 semua baseline | tidak majemuk": "0 dari 156",
+  "CHRONO 25% terakhir | 1 semua baseline | majemuk": "0 dari 396",
+  "CHRONO 25% terakhir | 2 valve E asli | tidak majemuk": "11 dari 156",
+  "CHRONO 25% terakhir | 2 valve E asli | majemuk": "148 dari 396",
+  "CHRONO 25% terakhir | 3 valve B | tidak majemuk": "0 dari 156",
+  "CHRONO 25% terakhir | 3 valve B | majemuk": "10 dari 396",
+  "CHRONO 25% terakhir | 4 valve B + pump B | tidak majemuk": "0 dari 156",
+  "CHRONO 25% terakhir | 4 valve B + pump B | majemuk": "10 dari 396",
+  "GROUP lipatan 1 | 1 semua baseline | tidak majemuk": "135 dari 230",
+  "GROUP lipatan 1 | 1 semua baseline | majemuk": "186 dari 210",
+  "GROUP lipatan 1 | 2 valve E asli | tidak majemuk": "30 dari 230",
+  "GROUP lipatan 1 | 2 valve E asli | majemuk": "196 dari 210",
+  "GROUP lipatan 1 | 3 valve B | tidak majemuk": "30 dari 230",
+  "GROUP lipatan 1 | 3 valve B | majemuk": "194 dari 210",
+  "GROUP lipatan 1 | 4 valve B + pump B | tidak majemuk": "18 dari 230",
+  "GROUP lipatan 1 | 4 valve B + pump B | majemuk": "194 dari 210",
+  "GROUP lipatan 2 | 1 semua baseline | tidak majemuk": "1 dari 231",
+  "GROUP lipatan 2 | 1 semua baseline | majemuk": "190 dari 210",
+  "GROUP lipatan 2 | 2 valve E asli | tidak majemuk": "1 dari 231",
+  "GROUP lipatan 2 | 2 valve E asli | majemuk": "210 dari 210",
+  "GROUP lipatan 2 | 3 valve B | tidak majemuk": "1 dari 231",
+  "GROUP lipatan 2 | 3 valve B | majemuk": "210 dari 210",
+  "GROUP lipatan 2 | 4 valve B + pump B | tidak majemuk": "1 dari 231",
+  "GROUP lipatan 2 | 4 valve B + pump B | majemuk": "210 dari 210",
+  "GROUP lipatan 3 | 1 semua baseline | tidak majemuk": "0 dari 10",
+  "GROUP lipatan 3 | 1 semua baseline | majemuk": "211 dari 431",
+  "GROUP lipatan 3 | 2 valve E asli | tidak majemuk": "0 dari 10",
+  "GROUP lipatan 3 | 2 valve E asli | majemuk": "221 dari 431",
+  "GROUP lipatan 3 | 3 valve B | tidak majemuk": "0 dari 10",
+  "GROUP lipatan 3 | 3 valve B | majemuk": "221 dari 431",
+  "GROUP lipatan 3 | 4 valve B + pump B | tidak majemuk": "0 dari 10",
+  "GROUP lipatan 3 | 4 valve B + pump B | majemuk": "221 dari 431",
+  "GROUP lipatan 4 | 1 semua baseline | tidak majemuk": "4 dari 42",
+  "GROUP lipatan 4 | 1 semua baseline | majemuk": "357 dari 404",
+  "GROUP lipatan 4 | 2 valve E asli | tidak majemuk": "1 dari 42",
+  "GROUP lipatan 4 | 2 valve E asli | majemuk": "378 dari 404",
+  "GROUP lipatan 4 | 3 valve B | tidak majemuk": "1 dari 42",
+  "GROUP lipatan 4 | 3 valve B | majemuk": "378 dari 404",
+  "GROUP lipatan 4 | 4 valve B + pump B | tidak majemuk": "1 dari 42",
+  "GROUP lipatan 4 | 4 valve B + pump B | majemuk": "378 dari 404",
+  "GROUP lipatan 5 | 1 semua baseline | tidak majemuk": "3 dari 74",
+  "GROUP lipatan 5 | 1 semua baseline | majemuk": "327 dari 363",
+  "GROUP lipatan 5 | 2 valve E asli | tidak majemuk": "2 dari 74",
+  "GROUP lipatan 5 | 2 valve E asli | majemuk": "350 dari 363",
+  "GROUP lipatan 5 | 3 valve B | tidak majemuk": "3 dari 74",
+  "GROUP lipatan 5 | 3 valve B | majemuk": "350 dari 363",
+  "GROUP lipatan 5 | 4 valve B + pump B | tidak majemuk": "3 dari 74",
+  "GROUP lipatan 5 | 4 valve B + pump B | majemuk": "353 dari 363",
+  "LOCO cooler 20 | 1 semua baseline | tidak majemuk": "0 dari 21",
+  "LOCO cooler 20 | 1 semua baseline | majemuk": "291 dari 711",
+  "LOCO cooler 20 | 2 valve E asli | tidak majemuk": "0 dari 21",
+  "LOCO cooler 20 | 2 valve E asli | majemuk": "393 dari 711",
+  "LOCO cooler 20 | 3 valve B | tidak majemuk": "0 dari 21",
+  "LOCO cooler 20 | 3 valve B | majemuk": "395 dari 711",
+  "LOCO cooler 20 | 4 valve B + pump B | tidak majemuk": "0 dari 21",
+  "LOCO cooler 20 | 4 valve B + pump B | majemuk": "406 dari 711",
+  "LOCO cooler 3 | 1 semua baseline | tidak majemuk": "197 dari 221",
+  "LOCO cooler 3 | 1 semua baseline | majemuk": "511 dari 511",
+  "LOCO cooler 3 | 2 valve E asli | tidak majemuk": "197 dari 221",
+  "LOCO cooler 3 | 2 valve E asli | majemuk": "511 dari 511",
+  "LOCO cooler 3 | 3 valve B | tidak majemuk": "197 dari 221",
+  "LOCO cooler 3 | 3 valve B | majemuk": "511 dari 511",
+  "LOCO cooler 3 | 4 valve B + pump B | tidak majemuk": "197 dari 221",
+  "LOCO cooler 3 | 4 valve B + pump B | majemuk": "511 dari 511"
+ }
+}
