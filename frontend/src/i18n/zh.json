@@ -2309,6 +2309,13 @@
  "Paket belum diatur di server ini. Semua fitur terbuka.": "此服务器尚未设置套餐。所有功能均开放。",
  "Batas paket baru ditampilkan, belum diterapkan.": "套餐限制目前仅供显示，尚未生效。",
  "Laporan bahaya, persetujuan, dan pekerjaan yang sudah berjalan tetap terbuka di semua paket.": "危险报告、审批和正在进行的工作在所有套餐中始终开放。",
- "Free: angka di atas untuk 3 bulan pertama. Setelah itu 5 sesi AI, 1 manual, dan 10 perintah kerja per bulan.": "Free：以上数字适用于前 3 个月。之后每月 5 次 AI 会话、1 份手册和 10 张工单。",
- "Pro bisa ditambah sampai {0} mesin, {1} per mesin per bulan. Jatah sesi AI tidak ikut bertambah.": "Pro 最多可增加到 {0} 台机器，每台每月 {1}。AI 会话次数不会增加。"
+ "Paket Anda": "您的套餐",
+ "Gratis": "免费",
+ "Periode pembayaran": "付款周期",
+ "Hemat {0} dibanding bayar bulanan.": "比按月付款节省{0}。",
+ "Jatah ini untuk 3 bulan pertama. Setelah itu 5 sesi AI, 1 manual, dan 10 perintah kerja per bulan.": "此额度适用于前3个月。之后每月5次AI会话、1份手册和10个工单。",
+ "Bisa ditambah sampai {0} mesin, {1} per mesin per bulan. Jatah sesi AI tetap.": "最多可增加到{0}台机器，每台每月{1}。AI会话额度不变。",
+ "Bisa ditambah sampai {0} mesin, {1} per mesin per tahun. Jatah sesi AI tetap.": "最多可增加到{0}台机器，每台每年{1}。AI会话额度不变。",
+ "per bulan": "每月",
+ "per tahun": "每年"
 }

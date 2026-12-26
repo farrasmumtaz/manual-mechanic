@@ -1,4 +1,4 @@
-import { cleanup, render, screen, within } from '@testing-library/react';
+import { cleanup, fireEvent, render, screen, within } from '@testing-library/react';
 import { afterEach, beforeEach, expect, it, vi } from 'vitest';
 import Membership from '../src/components/Membership';
 import { api } from '../src/api';
@@ -29,9 +29,12 @@ it('says everything is open when no plan is set, and shows the price list', asyn
   vi.spyOn(api, 'membership').mockResolvedValue(off);
   render(<Membership role="owner" />);
   expect(await screen.findByText('Paket belum diatur di server ini. Semua fitur terbuka.')).toBeTruthy();
-  const pro = screen.getByRole('row', { name: /^Pro/ });
-  expect(within(pro).getByText(/3\.000\.000/)).toBeTruthy();
-  expect(within(screen.getByRole('row', { name: /^Enterprise/ })).getAllByText('Lewat penawaran').length).toBeGreaterThan(0);
+  const pro = screen.getByRole('heading', { name: 'Pro' }).closest('li')!;
+  expect(within(pro).getByText('per bulan').parentElement!.textContent).toContain('3.000.000');
+  fireEvent.click(screen.getByRole('button', { name: 'Per tahun' }));
+  expect(within(pro).getByText('per tahun').parentElement!.textContent).toContain('30.000.000');
+  expect(within(pro).getByText(/Hemat .*6\.000\.000/)).toBeTruthy();
+  expect(within(screen.getByRole('heading', { name: 'Enterprise' }).closest('li')!).getByText('Lewat penawaran')).toBeTruthy();
 });
 
 it('shows use against the limits, admits AI use is not counted yet and that safety stays open', async () => {

@@ -2309,6 +2309,13 @@
  "Paket belum diatur di server ini. Semua fitur terbuka.": "このサーバーにはプランが設定されていません。全機能を利用できます。",
  "Batas paket baru ditampilkan, belum diterapkan.": "プランの上限は表示のみで、まだ適用されていません。",
  "Laporan bahaya, persetujuan, dan pekerjaan yang sudah berjalan tetap terbuka di semua paket.": "危険報告、承認、進行中の作業は、どのプランでも常に利用できます。",
- "Free: angka di atas untuk 3 bulan pertama. Setelah itu 5 sesi AI, 1 manual, dan 10 perintah kerja per bulan.": "Free：上の数字は最初の3か月のものです。その後は月にAIセッション5回、マニュアル1件、作業指示10件です。",
- "Pro bisa ditambah sampai {0} mesin, {1} per mesin per bulan. Jatah sesi AI tidak ikut bertambah.": "Proは{0}台まで追加でき、1台につき月額{1}です。AIセッション数は増えません。"
+ "Paket Anda": "ご利用中のプラン",
+ "Gratis": "無料",
+ "Periode pembayaran": "支払い期間",
+ "Hemat {0} dibanding bayar bulanan.": "月払いより{0}お得です。",
+ "Jatah ini untuk 3 bulan pertama. Setelah itu 5 sesi AI, 1 manual, dan 10 perintah kerja per bulan.": "この数字は最初の3か月のものです。その後は月にAIセッション5回、マニュアル1件、作業指示10件です。",
+ "Bisa ditambah sampai {0} mesin, {1} per mesin per bulan. Jatah sesi AI tetap.": "{0}台まで追加でき、1台につき月額{1}です。AIセッション数は変わりません。",
+ "Bisa ditambah sampai {0} mesin, {1} per mesin per tahun. Jatah sesi AI tetap.": "{0}台まで追加でき、1台につき年額{1}です。AIセッション数は変わりません。",
+ "per bulan": "月額",
+ "per tahun": "年額"
 }
