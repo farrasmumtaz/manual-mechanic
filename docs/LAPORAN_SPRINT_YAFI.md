@@ -6,14 +6,14 @@ Deadline laporan: Sabtu 26 Desember 2026, 23.59 WIB.
 
 ## Hasil akhir
 
-Dari 12 butir tugas di Notion, 10 selesai dan 2 baru sebagian. Semua tugas sudah dikerjakan, tetapi belum semuanya tuntas. Yang menahan status DONE adalah serah terima ke Rafi (FE-03), harga dan rumus yang berubah lagi (FE-04), dan satu dokumen yang belum dibaca (FE-01).
+Dari 12 butir tugas di Notion, 10 selesai dan 2 baru sebagian. Semua tugas sudah dikerjakan, tetapi belum semuanya tuntas. Yang menahan status DONE adalah serah terima ke Rafi (FE-03), harga dan rumus yang belum dikunci (FE-04), dan satu dokumen yang belum dibaca (FE-01).
 
 | ID | Prioritas | Tugas | Status | Yang masih kurang |
 |---|---|---|---|---|
 | FE-01 | P0 | Audit alur pengguna dan integrasi | PARTIAL, syarat minimal terpenuhi | `TEAM_WORKFLOW.md` belum dibaca, `AGENTS.md` tidak ada di `main` |
 | FE-02 | P0 | Perbaikan bug prioritas | DONE | Tidak ada |
 | FE-03 | P0 | Alur demo dan serah terima | PARTIAL | Belum dikirim ke Rafi |
-| FE-04 | P1 | Landing page dan kalkulator ROI | PARTIAL | Wireframe masih memakai harga dan rumus Rafi yang lama |
+| FE-04 | P1 | Landing page dan kalkulator ROI | PARTIAL | Harga dan rumus masih draf, menunggu persetujuan Farras dan Rafi. Email formulir belum ada |
 
 ## Tabel tugas dari Notion
 
@@ -28,9 +28,9 @@ Dari 12 butir tugas di Notion, 10 selesai dan 2 baru sebagian. Semua tugas sudah
 | FE-02 | Jalankan tes dan build frontend, buat PR dengan bukti | Selesai | 353 tes frontend lolos dan build berhasil di `d3e3c1e`. CI `main` di `fffc1ba` lolos |
 | FE-03 | Susun storyboard 3–5 menit | Selesai, durasinya berbeda | [DEMO_FE-03.md](DEMO_FE-03.md), 2 menit 50 detik. Naskah tim menulis batas panitia 90 detik sampai 3 menit |
 | FE-03 | Tandai data simulasi, fitur belum aktif, dan bagian yang berfungsi | Selesai | Kolom "Status fitur" di storyboard |
-| FE-03 | Buat daftar screenshot dan rekaman untuk Rafi | Selesai | 18 gambar 1920×1080 di `demo-fe03/`, diambil ulang 25 Desember. Logonya masih yang lama |
+| FE-03 | Buat daftar screenshot dan rekaman untuk Rafi | Selesai | 18 gambar 1920×1080 di `demo-fe03/`, diambil ulang 26 Desember di versi terbaru (`bdc79cf`) |
 | FE-04 | Audit landing page, buat wireframe | Selesai | [wireframe.html](landing/wireframe.html). Landing page belum ada di `frontend/src` |
-| FE-04 | Cocokkan teks, harga, dan rumus ROI dengan Rafi | Sebagian | Cocok dengan README Rafi yang pertama. Rafi mengirim versi baru 25 Desember malam |
+| FE-04 | Cocokkan teks, harga, dan rumus ROI dengan Rafi | Sebagian | Wireframe dan kalkulatornya sudah mengikuti draf Rafi 26 Desember. Draf itu belum dikunci |
 
 ## Pull request
 
@@ -48,7 +48,8 @@ Dari 12 butir tugas di Notion, 10 selesai dan 2 baru sebagian. Semua tugas sudah
 | [23](https://github.com/farrasmumtaz/manual-mechanic/pull/23) | Dokumen FE-01 sampai FE-04 | Merged |
 | [25](https://github.com/farrasmumtaz/manual-mechanic/pull/25) | Gambar demo dan storyboard terbaru, logo baru | Merged |
 | [26](https://github.com/farrasmumtaz/manual-mechanic/pull/26) | Ikon tab browser ikut memakai logo baru | Merged |
-| [27](https://github.com/farrasmumtaz/manual-mechanic/pull/27) | Sorotan mesin 3D tidak lagi mati-nyala saat kursor bergerak | Terbuka |
+| [27](https://github.com/farrasmumtaz/manual-mechanic/pull/27) | Sorotan mesin 3D tidak lagi mati-nyala saat kursor bergerak | Merged |
+| [28](https://github.com/farrasmumtaz/manual-mechanic/pull/28) | Sorotan mesin tidak lagi tertinggal setelah kursor pergi | Merged |
 
 Tidak ada dependency baru di semua PR ini.
 
@@ -57,12 +58,11 @@ Tidak ada dependency baru di semua PR ini.
 ### Harus beres sebelum 26 Desember 23.59
 
 1. Storyboard dan gambar demo belum dikirim ke Rafi.
-2. Wireframe masih menampilkan harga lama: Max Rp9 juta (versi baru Rp7,5 juta) dan Free Pilot 2 mesin selama 6 bulan (versi baru 1 mesin). Jangan dibagikan ke luar tim sebelum disesuaikan.
-3. Dua hal di rumus baru menunggu keputusan Rafi: harga sensor ditampilkan atau tidak, dan asumsi penurunan downtime 15%.
-4. PR 27 belum di-merge.
+2. Harga dan rumus di wireframe masih draf. Farras perlu menyetujui batas kuota per paket dan penurunan otomatis Free, karena keduanya belum ada di kode.
+3. Rafi perlu mengunci harga dan rumusnya, dan memutuskan kuota Pro untuk 15 mesin.
+4. Gambar demo dan wireframe terbaru belum masuk ke `main`, perlu PR baru dari `yafi`.
 5. `TEAM_WORKFLOW.md` belum dibaca, dan perlu ditanyakan ke Farras apakah `AGENTS.md` memang ada.
 6. Laporan ini belum dikirim ke tim.
-7. Logo diganti setelah gambar demo diambil, jadi 18 gambar itu masih menampilkan logo lama. Putuskan apakah perlu diambil ulang sebelum dikirim ke Rafi.
 
 ### Kekurangan aplikasi yang diketahui
 
@@ -71,6 +71,7 @@ Tidak ada dependency baru di semua PR ini.
 | QA-03: pembukaan pertama setelah server lama tidak dipakai masih 5–8 detik | Farras |
 | QA-21: isi kasus C-0136 masih bertentangan | Farras |
 | Jawaban asisten lambat, antara 4 dan 22 detik saat dicoba 25 Desember | Farras |
+| Jawaban asisten kadang menulis "keyakinan 100%", padahal di layar lain sudah "Skor model (eksperimental)" | Farras |
 | Data sensor masih simulasi, dan belum ada jalur untuk menerima sensor sungguhan | Farras |
 | Model belum diuji di mesin pabrik | Tim |
 | Kuota AI per paket, unggah manual, dan koneksi ERP ditawarkan di paket tetapi belum ada di aplikasi | Rafi dan Farras |
@@ -105,8 +106,8 @@ Notion juga menaruh AI-113E (label simulasi dan bukti di tampilan), AI-114E (tam
 - Status: DONE
 - Output: PR 6 sampai PR 17
 - Implemented: QA-09, QA-07, dan QA-03 bagian frontend, lalu bug lain dari FE-01
-- Tested: 67 file dan 353 tes frontend lolos di `d3e3c1e`, build berhasil. CI `main` di `fffc1ba` lolos
-- Live verified: alur demo adegan 1–7 berjalan sampai selesai di situs asli, 25 Desember 21.33 WIB
+- Tested: 67 file dan 353 tes frontend lolos di `d3e3c1e`, build berhasil. CI `main` terakhir dicek di `bdc79cf`, lolos semua
+- Live verified: alur demo adegan 1–7 berjalan sampai selesai di situs asli, terakhir 26 Desember 01.53 WIB
 - Deployed: Vercel berhasil untuk frontend dan API di `fffc1ba`
 - Asumsi/TBD: Notion meminta maksimal 3 bug, yang dikerjakan lebih dari itu. PR 14 juga mengubah backend, pastikan Farras sudah tahu
 - Blocker: tidak ada
@@ -117,7 +118,7 @@ Notion juga menaruh AI-113E (label simulasi dan bukti di tampilan), AI-114E (tam
 - PIC dan task ID: Yafi, FE-03
 - Status: PARTIAL
 - Output: [DEMO_FE-03.md](DEMO_FE-03.md) dan 18 gambar di `demo-fe03/`
-- Bukti verifikasi: semua adegan dijalankan di mode demo situs asli setelah PR 24
+- Bukti verifikasi: semua adegan dijalankan di mode demo situs asli, terakhir 26 Desember dengan `main` di `bdc79cf`
 - Temuan utama: agen sekarang selalu menunggu supervisor sebelum membuat perintah kerja, jadi storyboard lama diganti
 - Asumsi/TBD: durasi belum diukur dengan suara
 - Blocker: tidak ada
@@ -127,9 +128,9 @@ Notion juga menaruh AI-113E (label simulasi dan bukti di tampilan), AI-114E (tam
 
 - PIC dan task ID: Yafi, FE-04
 - Status: PARTIAL
-- Output: [wireframe.html](landing/wireframe.html) dan rumus asalnya di [README_RUMUS_ROI.md](landing/README_RUMUS_ROI.md), versi pertama
-- Bukti verifikasi: tampilan dicek di lebar 1280, 900, dan 375 piksel. Hasil kalkulator sama dengan contoh di README Rafi yang pertama
-- Temuan utama: di versi baru, angka tabelnya cocok saat kodenya dijalankan. Namun 1 mesin tetap ditagih Rp30 juta padahal ada paket Free, dan harga sensor ditawarkan padahal aplikasi belum bisa menerima data sensor
-- Asumsi/TBD: 15% penurunan downtime, 12 kejadian, 4 jam, dan Rp5 juta per jam belum ada sumbernya
-- Blocker: keputusan Rafi soal harga sensor, asumsi 15%, dan email formulir
-- Next step: setelah Rafi menjawab, sesuaikan harga, rumus, dan kalkulator di wireframe
+- Output: [wireframe.html](landing/wireframe.html) dan rumus asalnya di [README_RUMUS_ROI.md](landing/README_RUMUS_ROI.md), versi 26 Desember
+- Bukti verifikasi: tampilan dicek di lebar 1280, 900, dan 375 piksel. Hasil kalkulator sama dengan kode Rafi di semua 20.736 kombinasi angka yang dicoba, dan cocok dengan tabel contohnya
+- Temuan utama: harga sensor dan asumsi downtime turun 15% sudah dihapus Rafi. Kalkulator sekarang mengikuti kode Rafi sepenuhnya. Dua hal yang bisa ditanya juri: paket Free dihitung untung setahun penuh walau fiturnya berkurang di bulan ke-4, dan titik impas tidak menghitung penghematan lain
+- Asumsi/TBD: 36 menit lebih cepat, 12 kejadian, 4 jam, dan Rp5 juta per jam adalah contoh, belum ada sumbernya
+- Blocker: persetujuan Rafi dan Farras, serta email formulir
+- Next step: minta persetujuan Rafi dan Farras, lalu kunci harga dan rumusnya

@@ -49,6 +49,9 @@
   dl div { display: flex; justify-content: space-between; gap: 16px; padding: 12px 0; border-top: 1px solid var(--line); }
   dl div:first-child { border-top: 0; }
   dd { margin: 0; font-weight: 700; text-align: right; font-variant-numeric: tabular-nums; }
+  .check { display: flex; gap: 10px; align-items: center; min-height: 44px; } .check input { width: 20px; min-height: 20px; margin: 0; }
+  .lead { font-size: 20px; font-weight: 700; line-height: 1.35; }
+  [hidden] { display: none !important; }
   .tbd { display: inline-block; padding: 0 8px; border: 1px dashed var(--note); border-radius: 6px; color: var(--note); background: var(--note-bg); font-weight: 600; }
   .note { margin-top: 20px; padding: 12px 16px; border-radius: 8px; background: var(--note-bg); color: var(--note); font-size: 14px; max-width: none; }
   .hero + .note { margin: 0 0 40px; }
@@ -63,7 +66,7 @@
 <body>
 
 <div class="bar"><div class="wrap">
-  <span>Wireframe FE-04 untuk direview, 25 Desember 2026. Teks, harga, dan rumus dari jawaban Rafi sudah masuk. Tanda <span class="tbd">TBD</span> belum diputuskan.</span>
+  <span>Wireframe FE-04 untuk direview, 26 Desember 2026. Harga dan rumus mengikuti draf Rafi tanggal 26 Desember, yang masih menunggu persetujuan Farras dan Yafi. Tanda <span class="tbd">TBD</span> belum diputuskan.</span>
   <button class="btn ghost" id="toggle" type="button" aria-pressed="true">Sembunyikan catatan</button>
 </div></div>
 
@@ -117,71 +120,69 @@
       <div class="box"><h3>Persetujuan manusia</h3><p>Perbaikan dan pembelian tidak berjalan sebelum ada yang menyetujui.</p></div>
       <div class="box"><h3>Ruang kendali 3D</h3><p>Status setiap mesin terlihat dalam satu denah.</p></div>
     </div>
-    <div class="note"><p>Semua fitur di bagian ini dicoba di mode demo pada 25 Desember. Sensor, supplier, dan pengiriman pesanan di demo masih simulasi. Jangan menulis klaim hemat downtime atau biaya: CLM-07 di <code>CLAIMS_AND_EVIDENCE_REGISTER.md</code> menyatakan belum ada bukti lapangan.</p></div>
+    <p class="muted" style="margin-top:20px">Integrasi Sensor IoT: Tahap Berikutnya (Roadmap Pilot).</p>
+    <div class="note"><p>Semua fitur di bagian ini dicoba di mode demo pada 26 Desember. Sensor, supplier, dan pengiriman pesanan di demo masih simulasi. Jangan menulis klaim hemat downtime atau biaya: CLM-07 di <code>CLAIMS_AND_EVIDENCE_REGISTER.md</code> menyatakan belum ada bukti lapangan. Harga sensor tidak ditampilkan (keputusan Rafi, 26 Desember), karena aplikasi belum bisa menerima data sensor sungguhan.</p></div>
   </section>
 
   <section id="paket">
     <h2>Paket</h2>
-    <p>Harga dihitung per lokasi pabrik. Sensor IoT, pemasangannya, dan setup khusus ditagih terpisah.</p>
+    <p>Satu akun perusahaan memakai satu paket. Bayar setahun hemat 2 bulan.</p>
     <div class="cols four">
-      <div class="box"><h3>Free Pilot</h3><p class="price">Rp0</p><p class="muted">Paling lama 6 bulan</p><ul><li>2 mesin</li><li>30 sesi AI per bulan, model ringan</li><li>3 dokumen manual</li><li>Pencatatan gangguan dan cek stok</li><li>Tidak perlu beli sensor</li></ul></div>
-      <div class="box"><h3>Pro</h3><p class="price">Rp3.000.000 / bulan</p><p class="muted">atau Rp30.000.000 / tahun, hemat 2 bulan</p><ul><li>6 mesin, bisa ditambah sampai 15</li><li>Mesin ke-7 dan seterusnya Rp350.000 per mesin per bulan, atau Rp3.500.000 per tahun</li><li>200 sesi AI per bulan (150 ringan, 50 lanjutan)</li><li>25 dokumen manual</li><li>Work order, reservasi stok, sampai persetujuan pengajuan suku cadang</li></ul></div>
-      <div class="box"><h3>Max</h3><p class="price">Rp9.000.000 / bulan</p><p class="muted">atau Rp90.000.000 / tahun, hemat 2 bulan</p><ul><li>Hingga 20 mesin</li><li>1.000 sesi AI per bulan (700 ringan, 300 lanjutan)</li><li>150 dokumen manual</li><li>Semua fitur Pro</li><li>Prioritas dukungan teknis</li></ul></div>
-      <div class="box"><h3>Enterprise</h3><p class="price">Penawaran khusus</p><p class="muted">Sesuai kontrak</p><ul><li>Lebih dari 20 mesin atau kebutuhan khusus</li><li>Jumlah manual sesuai kontrak</li><li>Integrasi khusus: ekspor PR, webhook ERP, data sensor yang sudah ada</li></ul><p style="margin-top:12px"><a href="#demo">Minta penawaran</a></p></div>
+      <div class="box"><h3>Free</h3><p class="price">Rp0</p><p class="muted">1 mesin selamanya, fitur penuh 3 bulan pertama</p><ul><li>Bulan 1 sampai 3: 50 sesi AI per bulan (35 ringan, 15 lanjutan) dan 5 dokumen manual</li><li>Mulai bulan ke-4: 5 sesi AI ringan per bulan, 1 dokumen manual, 10 perintah kerja per bulan, dan riwayat 30 hari</li><li>Perbandingan supplier dan surat pesanan hanya di 3 bulan pertama</li></ul></div>
+      <div class="box"><h3>Pro</h3><p class="price">Rp3.000.000 / bulan</p><p class="muted">atau Rp30.000.000 / tahun, hemat 2 bulan</p><ul><li>6 mesin, bisa ditambah sampai 15</li><li>Mesin ke-7 dan seterusnya Rp350.000 per mesin per bulan, atau Rp3.500.000 per tahun</li><li>200 sesi AI per bulan (150 ringan, 50 lanjutan)</li><li>25 dokumen manual</li><li>Perintah kerja, reservasi stok, sampai persetujuan pengajuan suku cadang</li></ul></div>
+      <div class="box"><h3>Max</h3><p class="price">Rp7.500.000 / bulan</p><p class="muted">atau Rp75.000.000 / tahun, hemat 2 bulan</p><ul><li>Hingga 20 mesin</li><li>1.000 sesi AI per bulan (700 ringan, 300 lanjutan)</li><li>150 dokumen manual</li><li>Semua fitur Pro</li></ul></div>
+      <div class="box"><h3>Enterprise</h3><p class="price">Penawaran khusus</p><p class="muted">Sesuai kontrak</p><ul><li>Lebih dari 20 mesin atau beberapa lokasi</li><li>Kuota AI dan jumlah manual sesuai kontrak</li><li>Integrasi khusus dibahas per proyek</li></ul><p style="margin-top:12px"><a href="#demo">Minta penawaran</a></p></div>
     </div>
-    <p class="muted" style="margin-top:20px">Kalau kuota AI bulanan habis, sistem beralih ke mode aturan. Pencatatan, pemantauan, dan persetujuan supervisor tetap berjalan.</p>
+    <p class="muted" style="margin-top:20px">Kalau kuota AI bulanan habis, sistem beralih ke mode aturan. Pemantauan, alarm, dan persetujuan supervisor tetap berjalan di semua paket.</p>
+    <p class="muted">Paket berlangganan masih disiapkan. Harga dan batasnya bisa berubah sebelum diluncurkan.</p>
     <div class="note">
-      <p>Paket dan harga dari Rafi. Mesin tambahan juga dapat diskon kalau bayar tahunan (keputusan Rafi, 25 Desember). Besarnya hemat 2 bulan, sama dengan paket (disetujui Yafi). Ini menggantikan catatan "belum final" di <code>README_RUMUS_ROI.md</code>.</p>
-      <p>Belum ada di aplikasi: batas kuota per paket, unggah manual lewat aplikasi, sensor fisik, dan koneksi ERP (tiga yang terakhir di luar cakupan <code>PRD.md</code>). Putuskan dulu mau dibangun, dikerjakan manual oleh tim, atau ditulis "segera" <span class="tbd">TBD</span>.</p>
+      <p>Paket dan harga dari draf Rafi, 26 Desember. Pembatasan per paket, kuota AI, dan penurunan otomatis Free di bulan ke-4 belum ada di kode, dan perlu persetujuan Farras. Unggah manual lewat aplikasi dan koneksi ERP juga belum ada.</p>
+      <p>Usul Yafi untuk Rafi: kuota Pro tetap 200 sesi walau mesinnya ditambah sampai 15, jadi jatah per mesin turun dari 33 ke 13 sesi. Pertimbangkan menambah kuota untuk setiap mesin tambahan <span class="tbd">TBD</span>.</p>
     </div>
   </section>
 
   <section id="roi">
     <h2>Hitung dengan angka pabrik Anda</h2>
-    <p>Simulasi untuk 12 bulan pertama. Semua angka berasal dari Anda.</p>
+    <p>Contoh simulasi (bukan hasil survei) — ubah angka sesuai kondisi pabrik Anda.</p>
     <div class="calc">
       <form id="calc" autocomplete="off">
-        <label>Jumlah mesin<input name="machines" type="number" min="1" step="1" inputmode="numeric" required></label>
-        <label>Cara bayar<select name="cycle"><option value="annual">Tahunan</option><option value="monthly">Bulanan</option></select></label>
-        <label>Mesin berhenti per tahun (kali)<input name="events" type="number" min="0" step="any" inputmode="decimal" required></label>
-        <label>Lama berhenti setiap kejadian (jam)<input name="hours" type="number" min="0" step="any" inputmode="decimal" required></label>
-        <label>Kerugian per jam berhenti (Rp)<small>Margin kontribusi per jam yang bisa dipulihkan, bukan total omzet.</small><input name="loss" type="number" min="0" step="any" inputmode="decimal" required></label>
-        <label>Waktu henti yang berkurang: <output id="cutv">15%</output><small>Asumsi simulasi Anda, bukan jaminan.</small><input name="cut" type="range" min="5" max="30" step="1" value="15"></label>
+        <label>Jumlah mesin<input name="machines" type="number" min="1" step="1" inputmode="numeric" value="6" required></label>
+        <label class="check" id="proRow" hidden><input name="pro" type="checkbox"> Hitung dengan paket Pro</label>
+        <label>Cara bayar<select name="cycle"><option value="annual">Tahunan, dibayar di muka</option><option value="monthly">Bulanan</option></select></label>
+        <label>Mesin berhenti per tahun (kali)<input name="events" type="number" min="0" step="any" inputmode="decimal" value="12" required></label>
+        <label>Lama berhenti setiap kejadian (jam)<input name="hours" type="number" min="0" step="any" inputmode="decimal" value="4" required></label>
+        <label>Kerugian per jam berhenti (Rp)<small>Margin kontribusi per jam yang bisa dipulihkan, bukan total omzet.</small><input name="loss" type="number" min="0" step="any" inputmode="decimal" value="5000000" required></label>
+        <label>Selesai lebih cepat per kejadian: <output id="cutv">36 menit</output><small>Perkiraan Anda, bukan jaminan. Paling banyak selama mesin berhenti.</small><input name="cut" type="range" min="0" max="240" step="1" value="36"></label>
         <details>
           <summary>Biaya dan penghematan lain (opsional)</summary>
-          <label>Salah beli suku cadang yang dihindari per tahun (kali)<input name="parts" type="number" min="0" step="any" inputmode="decimal" placeholder="0"></label>
-          <label>Selisih biaya setiap salah beli (Rp)<input name="partCost" type="number" min="0" step="any" inputmode="decimal" placeholder="0"></label>
-          <label>Waktu staf yang dihemat per bulan (jam)<small>Jangan isi kalau sudah masuk di kerugian per jam.</small><input name="staff" type="number" min="0" step="any" inputmode="decimal" placeholder="0"></label>
-          <label>Biaya tenaga kerja per jam (Rp)<input name="wage" type="number" min="0" step="any" inputmode="decimal" placeholder="0"></label>
-          <label>Setup dan pelatihan (Rp)<input name="setup" type="number" min="0" step="any" inputmode="decimal" placeholder="0"></label>
-          <label>Sensor IoT dan pemasangan, bagian tahun ini (Rp)<small>Kosongkan kalau mulai tanpa sensor.</small><input name="iot" type="number" min="0" step="any" inputmode="decimal" placeholder="0"></label>
-          <label>Biaya operasional tambahan per tahun (Rp)<input name="ops" type="number" min="0" step="any" inputmode="decimal" placeholder="0"></label>
+          <label>Salah beli dan pembelian darurat yang dihindari per tahun (Rp)<input name="parts" type="number" min="0" step="any" inputmode="decimal" placeholder="0"></label>
+          <label>Waktu staf yang dihemat per tahun (Rp)<small>Jangan isi kalau sudah masuk di kerugian per jam.</small><input name="staff" type="number" min="0" step="any" inputmode="decimal" placeholder="0"></label>
+          <label>Setup dan pelatihan, sekali bayar (Rp)<input name="setup" type="number" min="0" step="any" inputmode="decimal" placeholder="0"></label>
         </details>
       </form>
       <div class="box" aria-live="polite">
         <h3>Hasil simulasi tahun pertama</h3>
+        <p class="lead" id="msg"></p>
         <dl>
           <div><dt>Paket</dt><dd id="oPlan">-</dd></div>
-          <div><dt>Biaya mesin berhenti</dt><dd id="oDown">-</dd></div>
-          <div><dt>Total perkiraan manfaat</dt><dd id="oBen">-</dd></div>
+          <div><dt>Jam berhenti yang dipangkas</dt><dd id="oHours">-</dd></div>
+          <div><dt>Perkiraan manfaat</dt><dd id="oBen">-</dd></div>
           <div><dt>Total biaya</dt><dd id="oCost">-</dd></div>
+          <div><dt>Manfaat bersih</dt><dd id="oNet">-</dd></div>
           <div><dt>Estimasi ROI</dt><dd id="oRoi">-</dd></div>
           <div><dt>Balik modal</dt><dd id="oPay">-</dd></div>
-          <div><dt>Titik impas, manfaat minimal</dt><dd id="oBep">-</dd></div>
         </dl>
-        <p id="msg">Isi semua kolom untuk melihat hasilnya.</p>
-        <p class="muted" style="font-size:14px">Angka di atas adalah simulasi matematis berdasarkan asumsi yang Anda masukkan, bukan jaminan penghematan aktual. Evaluasi manfaat nyata dilakukan bersama tim perawatan selama masa uji coba (Free Pilot).</p>
+        <p class="muted" style="font-size:14px">Hasil merupakan estimasi matematis, bukan jaminan penghematan aktual.</p>
       </div>
     </div>
     <div class="note">
       <p>Rumus dari Rafi, <code>README_RUMUS_ROI.md</code> bagian 2:</p>
       <ul>
-        <li>F1 Biaya mesin berhenti = kejadian × jam × margin kontribusi per jam</li>
-        <li>F2 Total manfaat = F1 × persen pengurangan + salah beli × selisih biaya + jam staf × biaya per jam × 12</li>
-        <li>F3 Total biaya = langganan sesuai paket + setup + sensor + operasional</li>
-        <li>F4 ROI = (F2 − F3) ÷ F3. Balik modal = F3 ÷ (F2 ÷ 12). Titik impas = F3 ÷ 12 per bulan</li>
+        <li>Manfaat = kejadian × menit lebih cepat ÷ 60 × kerugian per jam + penghematan lain</li>
+        <li>Biaya = langganan 12 bulan + setup. ROI = (manfaat − biaya) ÷ biaya</li>
+        <li>Balik modal bayar tahunan = biaya ÷ (manfaat ÷ 12). Bayar bulanan = setup ÷ (manfaat per bulan − langganan per bulan)</li>
       </ul>
-      <p>Tambahan Yafi: kalau hasilnya lewat 12 bulan, balik modal ditulis "Lebih dari 12 bulan", karena biaya langganan tahun kedua belum ikut dihitung.</p>
+      <p>Hitungan dan contoh awal 36 menit mengikuti kode Rafi di bagian 4 dokumen itu.</p>
     </div>
   </section>
 
@@ -208,46 +209,57 @@
 
 <script>
   const form = document.getElementById('calc'), out = (id, text) => { document.getElementById(id).textContent = text; };
-  const rp = (n) => 'Rp' + Math.round(n).toLocaleString('id-ID');
+  const rp = (n) => (n < 0 ? '-' : '') + 'Rp' + Math.abs(Math.round(n)).toLocaleString('id-ID');
   const num = (n, digits) => n.toLocaleString('id-ID', { maximumFractionDigits: digits });
-  function subscription(machines, cycle) {
-    const annual = cycle === 'annual', pro = annual ? 30e6 : 36e6;
-    if (machines <= 6) return { plan: 'Pro', cost: pro };
-    if (machines <= 15) return { plan: 'Pro + ' + (machines - 6) + ' mesin tambahan', cost: pro + (machines - 6) * 350e3 * (annual ? 10 : 12) };
-    if (machines <= 20) return { plan: 'Max', cost: annual ? 90e6 : 108e6 };
-    return { plan: 'Enterprise', cost: null };
+  const months = (n) => n.toLocaleString('id-ID', { minimumFractionDigits: 1, maximumFractionDigits: 1 }) + ' bulan';
+  // Same rules as calcSaasPlanIdr and calculateSoftwareRoi in README_RUMUS_ROI.md, section 4.
+  function subscription(machines, cycle, pro) {
+    const annual = cycle === 'annual';
+    if (machines === 1 && !pro) return { plan: 'Free (1 mesin, 3 bulan penuh, lalu fitur dasar)', monthly: 0, yearly: 0, free: true };
+    if (machines > 20) return { plan: 'Enterprise', monthly: null, yearly: null };
+    const extra = machines > 6 && machines <= 15 ? machines - 6 : 0;
+    const monthly = machines > 15 ? 7.5e6 : 3e6 + extra * 350e3;
+    return { plan: machines > 15 ? 'Max' : extra ? 'Pro + ' + extra + ' mesin tambahan' : 'Pro', monthly, yearly: monthly * (annual ? 10 : 12) };
   }
   function roi(v) {
-    const { plan, cost: saas } = subscription(v.machines, v.cycle);
-    const downtime = v.events * v.hours * v.loss;
-    const benefit = downtime * v.cut / 100 + v.parts * v.partCost + v.staff * v.wage * 12;
-    if (saas === null) return { plan, downtime, benefit, cost: null };
-    const cost = saas + v.setup + v.iot + v.ops;
-    return { plan, downtime, benefit, cost, roi: (benefit - cost) / cost, payback: benefit > 0 ? cost / (benefit / 12) : Infinity, breakEven: cost / 12 };
+    const sub = subscription(v.machines, v.cycle, v.pro);
+    if (sub.yearly === null) return sub;
+    const saved = v.events * Math.min(v.cut, v.hours * 60) / 60;
+    const benefit = saved * v.loss + v.parts + v.staff, cost = sub.yearly + v.setup, net = benefit - cost;
+    // Rounded to whole rupiah so a decimal remainder is not read as a loss.
+    const monthlyNet = Math.round(benefit / 12 - sub.monthly);
+    let payback;
+    if (cost === 0) payback = 'Paket Free (Rp0 biaya langganan)';
+    else if (v.cycle === 'annual') {
+      const n = cost / (benefit / 12);
+      payback = benefit <= 0 ? 'Payback tidak tercapai pada asumsi ini' : n <= 12 ? 'Balik modal kas kontrak sekitar ' + months(n) : 'Belum impas dalam 12 bulan (~' + months(n) + ')';
+    } else if (monthlyNet < 0) payback = 'Payback tidak tercapai (manfaat bulanan < biaya bulanan)';
+    else if (v.setup === 0) payback = monthlyNet === 0 ? 'Impas setiap bulan sejak bulan ke-1' : 'Arus kas bulanan positif sejak bulan ke-1 (tanpa biaya awal)';
+    else payback = monthlyNet === 0 ? 'Payback biaya awal tidak tercapai (manfaat bersih bulanan = Rp0)' : 'Balik modal biaya awal sekitar ' + months(v.setup / monthlyNet);
+    const breakEven = v.events > 0 && v.loss > 0 ? cost / (v.events * v.loss) * 60 : null;
+    return { ...sub, saved, benefit, cost, net, roi: cost > 0 ? net / cost : null, payback, breakEven };
   }
-  const outputs = ['oPlan', 'oDown', 'oBen', 'oCost', 'oRoi', 'oPay', 'oBep'];
+  const outputs = ['oPlan', 'oHours', 'oBen', 'oCost', 'oNet', 'oRoi', 'oPay'];
   function update() {
-    const fields = [...form.elements].filter((f) => f.name);
-    out('cutv', form.elements.cut.value + '%');
+    const f = form.elements, fields = [...f].filter((x) => x.name);
+    f.cut.max = f.hours.validity.valid && f.hours.value !== '' ? Math.floor(f.hours.value * 60) : 240;
+    out('cutv', f.cut.value + ' menit');
+    document.getElementById('proRow').hidden = Number(f.machines.value) !== 1;
+    outputs.forEach((id) => out(id, '-'));
     if (!form.checkValidity()) {
-      outputs.forEach((id) => out(id, '-'));
-      out('msg', fields.some((f) => !f.validity.valid && !f.validity.valueMissing) ? 'Ada angka yang di luar batas. Jumlah mesin harus bilangan bulat mulai dari 1, dan angka lain tidak boleh minus.' : 'Isi semua kolom untuk melihat hasilnya.');
+      out('msg', fields.some((x) => !x.validity.valid && !x.validity.valueMissing) ? 'Ada angka yang di luar batas. Jumlah mesin harus bilangan bulat mulai dari 1, dan angka lain tidak boleh minus.' : 'Isi semua kolom untuk melihat hasilnya.');
       return;
     }
-    const r = roi(Object.fromEntries(fields.map((f) => [f.name, f.name === 'cycle' ? f.value : Number(f.value)])));
-    out('oPlan', r.plan); out('oDown', rp(r.downtime)); out('oBen', rp(r.benefit));
-    if (r.cost === null) {
-      ['oCost', 'oRoi', 'oPay', 'oBep'].forEach((id) => out(id, '-'));
-      out('msg', 'Untuk lebih dari 20 mesin, harganya lewat penawaran khusus. Isi formulir Minta demo di bawah.');
-      return;
-    }
-    out('oCost', rp(r.cost)); out('oRoi', num(r.roi * 100, 0) + '%');
-    out('oPay', r.payback <= 12 ? num(r.payback, 1) + ' bulan' : 'Lebih dari 12 bulan');
-    out('oBep', rp(r.breakEven) + ' / bulan');
-    out('msg', 'Impas kalau manfaatnya minimal ' + rp(r.breakEven) + ' per bulan.' + (r.roi < 0 ? ' Dengan angka ini, biayanya masih lebih besar daripada manfaatnya.' : '') + (form.elements.machines.value <= 2 ? ' Untuk 1 sampai 2 mesin, Anda bisa mulai dari Free Pilot tanpa biaya.' : ''));
+    const r = roi(Object.fromEntries(fields.map((x) => [x.name, x.name === 'cycle' ? x.value : x.type === 'checkbox' ? x.checked : Number(x.value)])));
+    out('oPlan', r.plan);
+    if (r.yearly === null) { out('msg', 'Untuk lebih dari 20 mesin, harganya lewat penawaran khusus. Isi formulir Minta demo di bawah.'); return; }
+    out('oHours', num(r.saved, 1) + ' jam'); out('oBen', rp(r.benefit)); out('oCost', rp(r.cost)); out('oNet', rp(r.net));
+    out('oRoi', r.roi === null ? '-' : num(r.roi * 100, 1) + '%'); out('oPay', r.payback);
+    out('msg', r.free ? '1 mesin memakai paket Free tanpa biaya langganan. Fiturnya penuh selama 3 bulan, lalu terbatas.' : r.breakEven === null ? 'Isi jumlah kejadian dan kerugian per jam untuk melihat titik impas.' : 'Impas kalau setiap kejadian selesai minimal ' + num(Math.ceil(r.breakEven - 1e-9), 0) + ' menit lebih cepat.');
   }
   form.addEventListener('input', update);
   form.addEventListener('submit', (e) => e.preventDefault());
+  update();
   document.getElementById('toggle').addEventListener('click', (e) => {
     const clean = document.body.classList.toggle('clean');
     e.target.textContent = clean ? 'Tampilkan catatan' : 'Sembunyikan catatan';
