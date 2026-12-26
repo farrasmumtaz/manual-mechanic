@@ -293,7 +293,7 @@
 .plan-card .sub { margin: 4px 0 0; }
 .plan-card .plain-rows { margin: 14px 0 8px; }
 .plan-card { display: flex; flex-direction: column; }
-.plan-card > .btn { margin-top: auto; }
+.plan-card > .btn { margin-top: auto; text-decoration: none; }
 .plan-card > .sub { margin-bottom: 16px; }
 /* Order form (MembershipCheckout.tsx) */
 .checkout { display: grid; gap: 16px; align-items: start; }

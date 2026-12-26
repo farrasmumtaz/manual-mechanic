@@ -7,6 +7,9 @@ import { locale } from '../i18n/translate';
 import MembershipCheckout, { PeriodTabs } from './MembershipCheckout';
 import { Badge } from './ui';
 
+/** Where Enterprise requests go. */
+export const SALES_EMAIL = 'manualmechanic10@gmail.com';
+
 const PHASE = { trial: 'Fitur penuh 3 bulan', basic: 'Mode dasar', paid: 'Aktif' } as const;
 const day = (date: string) => new Date(`${date}T00:00:00`).toLocaleDateString(locale(), { day: 'numeric', month: 'long', year: 'numeric' });
 const used = (count: number, limit: number | null) => limit === null ? `${count}, tanpa batas` : `${count} / ${limit}`;
@@ -51,7 +54,8 @@ function PlanCard({ plan, yearly, active, extra, onChoose }: { plan: MembershipP
       <div><dt>Dokumen manual</dt><dd className="num">{limit(limits.manuals)}</dd></div>
     </dl>
     {plan.id === 'pro' && <p className="sub">{yearly ? `Bisa ditambah sampai ${extra.maxMachines} mesin, ${rupiah(extra.yearlyIdr)} per mesin per tahun. Jatah sesi AI tetap.` : `Bisa ditambah sampai ${extra.maxMachines} mesin, ${rupiah(extra.monthlyIdr)} per mesin per bulan. Jatah sesi AI tetap.`}</p>}
-    {!active && <button type="button" className={`btn big${price === null ? '' : ' primary'}`} onClick={onChoose}>{price === null ? 'Minta penawaran' : `Langganan ${plan.name}`}</button>}
+    {!active && (price === null ? <a className="btn big" href={`mailto:${SALES_EMAIL}?subject=Subscription%20${plan.name}`}>Minta penawaran</a>
+      : <button type="button" className="btn big primary" onClick={onChoose}>{`Langganan ${plan.name}`}</button>)}
   </li>;
 }
 
@@ -63,7 +67,7 @@ export default function Membership({ role, planId, onPlan }: { role: Role; planI
   const data = result.data;
   // Every new account starts on Free, so it is not something to buy.
   const forSale = data?.plans.filter((plan) => plan.id !== 'free') ?? [];
-  const chosen = forSale.find((plan) => plan.id === planId);
+  const chosen = forSale.find((plan) => plan.id === planId && plan.monthlyIdr !== null);
   if (data && chosen) return <MembershipCheckout key={chosen.id} plan={chosen} extra={data.proExtraMachine} machinesInUse={data.usage.machines} yearly={yearly} onYearly={setYearly} onBack={() => onPlan(null)} />;
   return <div className="page">
     <div className="page-head"><div><h1>Paket</h1><p>Laporan bahaya, persetujuan, dan pekerjaan yang sudah berjalan tetap terbuka di semua paket.</p></div></div>
