@@ -7,3 +7,4 @@ Satu sesi Claude Code, bukan Ralph Loop.
 - US-102: tidak ada kebocoran. Valve E tidak robust: gagal pada pergeseran jam (FNR 17,5% pada 0,01 detik lebih awal). PS2 mendominasi. Dua eksperimen selesai; kode keluar 1 hanya dari perintah tail sesudahnya.
 - US-103: 27,72% = selalu menebak 90. Sebelas alarm palsu = satu blok, siklus 1757-1767. Keadaan tekanan tinggi khusus cooler 3 pada 240 siklus; hitungan pertama 1,8 detik salah karena jendela terpotong, yang benar sekitar 29 detik.
 - US-104: 180 pelatihan. Tidak ada konfigurasi yang layak; cooler terburuk 0,23-0,37. Kriteria tidak diubah dan tidak ada konfigurasi tambahan.
+- US-105: alarm palsu 11 ke 10; 148 dari 396 tidak berubah; 106 deteksi hilang di cooler 3.

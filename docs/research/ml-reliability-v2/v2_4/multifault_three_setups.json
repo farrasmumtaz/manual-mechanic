@@ -1,0 +1,109 @@
+{
+ "accumulator_candidate": "D",
+ "changes": {
+  "GROUP": {
+   "false_alarms": [
+    5,
+    4,
+    10
+   ],
+   "false_alarms_of_setup_2_gone_in_3": 3,
+   "new_false_alarms_in_3": 9,
+   "detected": [
+    1270,
+    1355,
+    1577
+   ],
+   "detections_of_setup_2_lost_in_3": 14,
+   "new_detections_in_3": 236,
+   "backend_escalations_multiple": {
+    "1 semua baseline": 1271,
+    "2 valve E, accumulator A": 1355,
+    "3 valve E, accumulator D": 1577
+   },
+   "backend_escalations_not_multiple": {
+    "1 semua baseline": 143,
+    "2 valve E, accumulator A": 34,
+    "3 valve E, accumulator D": 12
+   }
+  },
+  "LOCO cooler 20": {
+   "false_alarms": [
+    0,
+    0,
+    0
+   ],
+   "false_alarms_of_setup_2_gone_in_3": 0,
+   "new_false_alarms_in_3": 0,
+   "detected": [
+    285,
+    387,
+    616
+   ],
+   "detections_of_setup_2_lost_in_3": 0,
+   "new_detections_in_3": 229,
+   "backend_escalations_multiple": {
+    "1 semua baseline": 291,
+    "2 valve E, accumulator A": 393,
+    "3 valve E, accumulator D": 625
+   },
+   "backend_escalations_not_multiple": {
+    "1 semua baseline": 0,
+    "2 valve E, accumulator A": 0,
+    "3 valve E, accumulator D": 0
+   }
+  },
+  "LOCO cooler 3": {
+   "false_alarms": [
+    196,
+    196,
+    0
+   ],
+   "false_alarms_of_setup_2_gone_in_3": 196,
+   "new_false_alarms_in_3": 0,
+   "detected": [
+    271,
+    405,
+    299
+   ],
+   "detections_of_setup_2_lost_in_3": 106,
+   "new_detections_in_3": 0,
+   "backend_escalations_multiple": {
+    "1 semua baseline": 511,
+    "2 valve E, accumulator A": 511,
+    "3 valve E, accumulator D": 361
+   },
+   "backend_escalations_not_multiple": {
+    "1 semua baseline": 197,
+    "2 valve E, accumulator A": 197,
+    "3 valve E, accumulator D": 1
+   }
+  },
+  "CHRONO": {
+   "false_alarms": [
+    0,
+    11,
+    10
+   ],
+   "false_alarms_of_setup_2_gone_in_3": 1,
+   "new_false_alarms_in_3": 0,
+   "detected": [
+    0,
+    148,
+    148
+   ],
+   "detections_of_setup_2_lost_in_3": 0,
+   "new_detections_in_3": 0,
+   "backend_escalations_multiple": {
+    "1 semua baseline": 0,
+    "2 valve E, accumulator A": 148,
+    "3 valve E, accumulator D": 179
+   },
+   "backend_escalations_not_multiple": {
+    "1 semua baseline": 0,
+    "2 valve E, accumulator A": 11,
+    "3 valve E, accumulator D": 20
+   }
+  }
+ }
+}
