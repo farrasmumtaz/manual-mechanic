@@ -52,7 +52,8 @@ function quoted(sentence: string, source: string): boolean {
   return list.length >= 5 && flat.includes(` ${list.join(' ')} `);
 }
 function numbersIn(text: string): number[] {
-  return (text.match(/\d+(?:[.,]\d+)?/g) ?? []).map((value) => Number(value.replace(',', '.')));
+  // Angka di dalam nama (Pump-91, WO-0091, PS1) bukan pembacaan, jadi tidak membenarkan "91 derajat".
+  return (text.match(/(?<![\p{L}\d_]|\p{L}-\d*|\d[.,])\d+(?:[.,]\d+)?/gu) ?? []).map((value) => Number(value.replace(',', '.')));
 }
 /** Pembulatan wajar diterima: 153,4 boleh ditulis 153, dan 0,93 boleh ditulis 93%. */
 const known = (value: number, sources: number[]) => sources.some((source) => Math.abs(source - value) <= (Number.isInteger(value) ? 0.5 : 0.051) || Math.abs(source * 100 - value) <= 0.5);
