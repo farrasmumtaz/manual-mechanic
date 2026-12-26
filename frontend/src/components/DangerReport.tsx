@@ -1,4 +1,5 @@
 import { useState, type FormEvent } from 'react';
+import { createPortal } from 'react-dom';
 import { api, ApiError, type HazardKind } from '../api';
 import { translateReply } from '../chatReply';
 import { errorMessage } from '../usePolling';
@@ -45,7 +46,8 @@ export default function DangerReport({ units, onOpenCase, onSent }: { units: str
       <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M12 4 3 20h18L12 4ZM12 10v4M12 17h.01" /></svg>
       <span className="label-long">Laporkan bahaya</span><span className="label-short">Bahaya</span>
     </button>
-    {open && <Sheet title="Laporkan bahaya" closeLabel="Tutup" onClose={close}>
+    {/* The topbar's backdrop-filter would trap a fixed sheet inside the bar, so it is drawn on the body. */}
+    {open && createPortal(<Sheet title="Laporkan bahaya" closeLabel="Tutup" onClose={close}>
       <p className="notice bad"><b>Jangan menunggu laporan ini terkirim.</b> <span>Bila aman, hentikan mesin lewat tombol darurat dan jauhkan orang.</span></p>
       {!online && <p className="notice warn" role="status">Sedang offline, jadi laporan ini belum bisa dikirim. Hubungi supervisor langsung lewat telepon, radio, atau temui orangnya. Isian Anda tetap ada di sini.</p>}
       {outcome && <div className={`notice ${outcome.state === 'recorded' ? 'ok' : 'bad'}`} role={outcome.state === 'recorded' ? 'status' : 'alert'}>
@@ -71,6 +73,6 @@ export default function DangerReport({ units, onOpenCase, onSent }: { units: str
         <label className="field">Catatan, boleh kosong<input className="input" maxLength={1000} value={form.note} disabled={busy} onChange={(e) => set({ note: e.target.value })} /></label>
         <button className="btn danger big" disabled={busy || !form.kind}>{busy ? 'Mengirim…' : 'Kirim laporan bahaya'}</button>
       </form>}
-    </Sheet>}
+    </Sheet>, document.body)}
   </>;
 }

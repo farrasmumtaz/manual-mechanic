@@ -5,6 +5,8 @@ import Chat from '../src/components/Chat';
 import ConnectionStatus from '../src/components/ConnectionStatus';
 import DangerReport, { HAZARDS } from '../src/components/DangerReport';
 import { setLanguage } from '../src/i18n/language';
+import { queryClient } from '../src/queryClient';
+import SessionGate from '../src/SessionGate';
 
 const json = (body: unknown, status = 200) => new Response(JSON.stringify(body), { status });
 const WARNING = 'Tanda bahaya dilaporkan: hentikan mesin sekarang lewat tombol darurat, jauhkan orang, putuskan listrik bila aman, dan panggil teknisi.';
@@ -23,10 +25,23 @@ const fill = () => {
 const send = () => fireEvent.click(screen.getByRole('button', { name: 'Kirim laporan bahaya' }));
 const kept = () => expect((screen.getByLabelText('Catatan, boleh kosong') as HTMLInputElement).value).toBe('dekat panel');
 
+it('tetap memberi arahan bahaya saat aplikasi tidak bisa dimuat karena server gagal', async () => {
+  queryClient.clear();
+  fetch.mockImplementation(async () => json({ message: 'Layanan sementara tidak tersedia.' }, 503));
+  render(<SessionGate>{() => <p>aplikasi</p>}</SessionGate>);
+  expect(await screen.findByText(/^Bila ada bahaya, hentikan mesin/, {}, { timeout: 4000 })).toBeTruthy();
+});
+
 describe('tombol Laporkan bahaya', () => {
   it('memakai jenis bahaya yang sama dengan server', () => {
     const list = /DANGER_KINDS = \[([^\]]+)\]/.exec(readFileSync('../backend/src/agent/danger.ts', 'utf8'))![1].match(/\w+/g)!;
     expect(Object.keys(HAZARDS).sort()).toEqual([...list, 'tidak_yakin'].sort());
+  });
+
+  it('menggambar form di luar bilah atas, karena backdrop-filter di sana memotong form', () => {
+    render(<header className="topbar"><DangerReport units={[]} onOpenCase={vi.fn()} onSent={vi.fn()} /></header>);
+    fireEvent.click(screen.getByRole('button', { name: 'Laporkan bahaya' }));
+    expect(screen.getByRole('dialog').closest('.topbar')).toBeNull();
   });
 
   it('menampilkan arahan sebelum apa pun dikirim, dan mengirim tanpa mewajibkan nomor unit', async () => {

@@ -287,3 +287,7 @@
 .sheet .notice p { margin: 6px 0 0; }
 @media (max-width: 1200px) { .danger-report-btn .label-long { display: none; } .danger-report-btn .label-short { display: inline; } }
 @media (max-width: 900px) { .danger-report-btn { min-height: 44px; padding: 0 12px; gap: 5px; } }
+/* Small phones: the decorative logo, then the button's icon, give way so the bar stays one row. */
+@media (max-width: 385px) { .topbar-logo { display: none; } }
+@media (max-width: 345px) { .danger-report-btn { padding: 0 8px; } .danger-report-btn svg { display: none; } }
+.sheet .form-stack :is(.sel, .input) { width: 100%; min-width: 0; }
