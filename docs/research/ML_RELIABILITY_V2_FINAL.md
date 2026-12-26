@@ -314,7 +314,7 @@ Diperiksa 26 Desember 2026 dengan `research/ml_reliability_v2/audit_reports.py`.
 | V2.4 menyebut letak sensor belum dapat dinilai | Digantikan V2.5: letaknya terverifikasi dari makalah pembuat rig |
 | V2.4 menyebut kesalahan jam harus di bawah 0,01 detik | Berlaku untuk valve E saja. V2.5 mengoreksi pergeseran bersama, bukan selisih antar-sensor |
 | V2.1 menyebut generalisasi cooler tidak dapat dinilai, tetapi LOCO tetap dilaporkan | Tetap berlaku. LOCO adalah uji tekanan pada kondisi baru, bukan bukti generalisasi |
-| `docs/STATUS_PERMASALAHAN_AI.md` masih menulis alarm palsu 95% | Sudah dikoreksi menjadi 47,62% di `docs/ML_RELIABILITY.md`. Dokumen status itu di luar branch ini dan belum diubah |
+| `docs/STATUS_PERMASALAHAN_AI.md` menulis alarm palsu 95%, sedangkan `docs/ML_RELIABILITY.md` menulis 47,62% | Dokumen status sudah dikoreksi menjadi 47,62% (10 dari 21). Ini koreksi cara menguji, bukan peningkatan model produksi |
 
 ## 12. Keputusan penutup
 
