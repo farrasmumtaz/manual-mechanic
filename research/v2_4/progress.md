@@ -6,3 +6,4 @@ Satu sesi Claude Code, bukan Ralph Loop.
   - arXiv 2308.06987 (ZeMA/LMT) mengonfirmasi label accumulator adalah penurunan tekanan pre-charge.
 - US-102: tidak ada kebocoran. Valve E tidak robust: gagal pada pergeseran jam (FNR 17,5% pada 0,01 detik lebih awal). PS2 mendominasi. Dua eksperimen selesai; kode keluar 1 hanya dari perintah tail sesudahnya.
 - US-103: 27,72% = selalu menebak 90. Sebelas alarm palsu = satu blok, siklus 1757-1767. Keadaan tekanan tinggi khusus cooler 3 pada 240 siklus; hitungan pertama 1,8 detik salah karena jendela terpotong, yang benar sekitar 29 detik.
+- US-104: 180 pelatihan. Tidak ada konfigurasi yang layak; cooler terburuk 0,23-0,37. Kriteria tidak diubah dan tidak ada konfigurasi tambahan.
