@@ -77,10 +77,6 @@
 .case-data > section { padding: 14px 0; border-top: 1px solid var(--border); }
 .edit-qty { align-items: flex-end; margin: 14px 0; }
 .edit-qty .sub { width: 100%; margin: 0; }
-.tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
-.tabs button { min-height: 36px; padding: 0 14px; border: 1px solid var(--border-strong); border-radius: var(--radius-ctl); background: var(--surface); color: var(--text); font: inherit; font-weight: 700; font-size: 0.92rem; cursor: pointer; }
-.tabs button:hover { background: var(--surface-raised); }
-.tabs button[aria-pressed="true"] { background: var(--primary); border-color: var(--primary); color: var(--primary-fg); }
 .problem-list { list-style: none; display: grid; gap: 12px; margin: 14px 0; padding: 0; }
 .problem-list > li { display: flex; align-items: center; justify-content: space-between; gap: 24px; }
 .problem-list > li > div { flex: 1; min-width: 0; }
