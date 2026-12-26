@@ -45,7 +45,7 @@ describe('Chat image boundary', () => {
 it('sends inline image bytes to Gemini without persisting them in cases', async () => {
   const trace = { items: [], add: jest.fn(), tool: jest.fn() };
   const cases = { trace: jest.fn().mockReturnValue(trace), save: jest.fn(), get: jest.fn() };
-  const db = { nextId: jest.fn().mockResolvedValue('C-test') };
+  const db = { q: jest.fn().mockResolvedValue([]), nextId: jest.fn().mockResolvedValue('C-test') };
   const fetch = jest.spyOn(global, 'fetch').mockResolvedValue(new Response(JSON.stringify({ candidates: [{ content: { parts: [{ text: 'Gambar terbaca.' }] } }] }), { status: 200 }));
   const key = CONFIG.GEMINI_API_KEY;
   CONFIG.GEMINI_API_KEY = 'test-key';
@@ -62,7 +62,7 @@ it('sends inline image bytes to Gemini without persisting them in cases', async 
 it('reports failed image analysis without creating a unitless case or falling back to text-only diagnosis', async () => {
   const trace = { items: [], add: jest.fn(), tool: jest.fn() };
   const cases = { trace: jest.fn().mockReturnValue(trace), save: jest.fn() };
-  const db = { nextId: jest.fn().mockResolvedValue('C-test') };
+  const db = { q: jest.fn().mockResolvedValue([]), nextId: jest.fn().mockResolvedValue('C-test') };
   const fetch = jest.spyOn(global, 'fetch').mockResolvedValue(new Response('{}', { status: 400 }));
   const key = CONFIG.GEMINI_API_KEY;
   CONFIG.GEMINI_API_KEY = 'test-key';

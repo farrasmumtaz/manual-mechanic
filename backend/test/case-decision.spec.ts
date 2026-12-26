@@ -4,7 +4,7 @@ import { ToolsService } from '../src/tools/tools.service';
 
 it('requires a nonblank reason server-side before rejecting a high-risk plan', async () => {
   const auditEvent = { create: jest.fn() };
-  const db = { transaction: async (work: () => Promise<unknown>) => work(), q: jest.fn(), client: { auditEvent } };
+  const db = { transaction: async (work: () => Promise<unknown>) => work(), q: jest.fn().mockResolvedValue([]), client: { auditEvent } };
   const trace = { add: jest.fn() };
   const cases = { get: jest.fn().mockResolvedValue({ id: 'C-1', status: 'menunggu_persetujuan', risk: 'tinggi', state: {}, trace: [] }), trace: jest.fn().mockReturnValue(trace), save: jest.fn() };
   const agent = new AgentService(db as never, {} as never, cases as never, {} as never, {} as never, {} as never);
@@ -41,7 +41,7 @@ it('builds a read-only preview using the same fault mapping, eligible stock and 
 it('switches units explicitly instead of treating a new unit report as an answer to the old case', async () => {
   const cases = { get: jest.fn().mockResolvedValue({ pump_id: 'Pump-01', mode: 'policy', status: 'menunggu_klarifikasi' }) };
   const tools = { activeDanger: async () => false, getPump: jest.fn().mockResolvedValue({ id: 'Pump-02' }) };
-  const agent = new AgentService({} as never, tools as never, cases as never, {} as never, {} as never, {} as never);
+  const agent = new AgentService({ q: jest.fn().mockResolvedValue([]) } as never, tools as never, cases as never, {} as never, {} as never, {} as never);
   const continueCase = jest.spyOn(agent, 'continueCase');
   const diagnose = jest.spyOn(agent, 'diagnose').mockResolvedValue({ id: 'C-2', summary: 'Unit baru' });
   expect(await agent.chat('Pump-02 panas', 'C-1')).toMatchObject({ case: { id: 'C-2' } });
@@ -51,7 +51,7 @@ it('switches units explicitly instead of treating a new unit report as an answer
 
 it('answers information requests without consuming a pending clarification in policy mode', async () => {
   const current = { id: 'C-1', pump_id: 'Pump-01', mode: 'policy', status: 'menunggu_klarifikasi', summary: 'Perlu pemeriksaan.', trace: [{ kind: 'reasoning', title: 'Bukti sensor', detail: 'Tekanan turun dan suhu naik.' }] };
-  const db = { q: jest.fn().mockResolvedValue([{ name: 'Seal kit pompa', stock: 3 }]) };
+  const db = { q: jest.fn(async (sql: string) => sql.includes('FROM pumps') ? [{ id: 'Pump-01' }] : [{ name: 'Seal kit pompa', stock: 3 }]) };
   const cases = { get: jest.fn().mockResolvedValue(current) };
   const agent = new AgentService(db as never, { activeDanger: async () => false } as never, cases as never, {} as never, {} as never, {} as never);
   const continuation = jest.spyOn(agent, 'continueCase');
