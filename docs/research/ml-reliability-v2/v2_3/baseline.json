@@ -1,0 +1,110 @@
+{
+ "dataset_sha256": "f3070f7ab4963013012043fad5685b97a38f2d10ec83a56e652613bf0bd02e67",
+ "n": 2205,
+ "valve_counts": {
+  "100": 1125,
+  "90": 360,
+  "80": 360,
+  "73": 360
+ },
+ "folds": {
+  "GROUP": [
+   {
+    "n_train": 1765,
+    "n_test": 440
+   },
+   {
+    "n_train": 1764,
+    "n_test": 441
+   },
+   {
+    "n_train": 1764,
+    "n_test": 441
+   },
+   {
+    "n_train": 1759,
+    "n_test": 446
+   },
+   {
+    "n_train": 1768,
+    "n_test": 437
+   }
+  ],
+  "LOCO": [
+   {
+    "n_train": 1464,
+    "n_test": 741
+   },
+   {
+    "n_train": 1473,
+    "n_test": 732
+   },
+   {
+    "n_train": 1473,
+    "n_test": 732
+   }
+  ],
+  "CHRONO": [
+   {
+    "n_train": 1653,
+    "n_test": 552
+   }
+  ]
+ },
+ "fold_sha256": {
+  "GROUP": "d38c6f954c2c6ef5",
+  "LOCO": "4a17f4c602b727c3",
+  "CHRONO": "ce9e2f82c6b6514c"
+ },
+ "forest": {
+  "bootstrap": true,
+  "ccp_alpha": 0.0,
+  "class_weight": "balanced",
+  "criterion": "gini",
+  "max_depth": null,
+  "max_features": "sqrt",
+  "max_leaf_nodes": null,
+  "max_samples": null,
+  "min_impurity_decrease": 0.0,
+  "min_samples_leaf": 1,
+  "min_samples_split": 2,
+  "min_weight_fraction_leaf": 0.0,
+  "monotonic_cst": null,
+  "n_estimators": 250,
+  "n_jobs": -1,
+  "oob_score": false,
+  "random_state": 42,
+  "verbose": 0,
+  "warm_start": false
+ },
+ "checks": {
+  "GROUP_identical_to_evaluation_json": true,
+  "CHRONO_identical_to_evaluation_json": true,
+  "LOCO_A": {
+   "balanced_accuracy": [
+    0.25,
+    0.3208,
+    0.25
+   ],
+   "audit": [
+    0.25,
+    0.321,
+    0.25
+   ],
+   "identical": true
+  },
+  "LOCO_B": {
+   "balanced_accuracy": [
+    0.7442,
+    0.8333,
+    0.25
+   ],
+   "audit": [
+    0.744,
+    0.833,
+    0.25
+   ],
+   "identical": true
+  }
+ }
+}

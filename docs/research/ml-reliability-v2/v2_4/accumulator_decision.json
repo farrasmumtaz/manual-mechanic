@@ -1,0 +1,1205 @@
+{
+ "dataset_sha256": "f3070f7ab4963013012043fad5685b97a38f2d10ec83a56e652613bf0bd02e67",
+ "seeds": [
+  42,
+  1,
+  2,
+  3
+ ],
+ "n_fits": 180,
+ "configs": {
+  "A": "34 mean/std",
+  "B": "mean/std PS1-3, FS1",
+  "C": "transien PS1-3, FS1",
+  "D": "A + C",
+  "E": "C dikoreksi suhu dan debit"
+ },
+ "criteria": {
+  "B": {
+   "P_peningkatan_konsisten": false,
+   "K1_lebih_baik_dari_A": false,
+   "K2_bal_acc_setiap_cooler_ge_0.80": false,
+   "K3_recall_90_setiap_cooler_ge_0.90": false,
+   "K4_rusak_dianggap_sehat_le_0.10": false,
+   "K5_rentang_antar_seed_le_0.05": true,
+   "K6_sehat_dituduh_rusak_le_0.10": false,
+   "layak": false,
+   "worst_loco_balanced_accuracy": 0.233,
+   "mean_loco_balanced_accuracy": 0.2448,
+   "n_features": 8
+  },
+  "C": {
+   "P_peningkatan_konsisten": true,
+   "K1_lebih_baik_dari_A": true,
+   "K2_bal_acc_setiap_cooler_ge_0.80": false,
+   "K3_recall_90_setiap_cooler_ge_0.90": false,
+   "K4_rusak_dianggap_sehat_le_0.10": false,
+   "K5_rentang_antar_seed_le_0.05": false,
+   "K6_sehat_dituduh_rusak_le_0.10": false,
+   "layak": false,
+   "worst_loco_balanced_accuracy": 0.3639,
+   "mean_loco_balanced_accuracy": 0.5299,
+   "n_features": 207
+  },
+  "D": {
+   "P_peningkatan_konsisten": true,
+   "K1_lebih_baik_dari_A": true,
+   "K2_bal_acc_setiap_cooler_ge_0.80": false,
+   "K3_recall_90_setiap_cooler_ge_0.90": false,
+   "K4_rusak_dianggap_sehat_le_0.10": false,
+   "K5_rentang_antar_seed_le_0.05": false,
+   "K6_sehat_dituduh_rusak_le_0.10": false,
+   "layak": false,
+   "worst_loco_balanced_accuracy": 0.3647,
+   "mean_loco_balanced_accuracy": 0.4928,
+   "n_features": 241
+  },
+  "E": {
+   "P_peningkatan_konsisten": false,
+   "K1_lebih_baik_dari_A": true,
+   "K2_bal_acc_setiap_cooler_ge_0.80": false,
+   "K3_recall_90_setiap_cooler_ge_0.90": false,
+   "K4_rusak_dianggap_sehat_le_0.10": false,
+   "K5_rentang_antar_seed_le_0.05": false,
+   "K6_sehat_dituduh_rusak_le_0.10": false,
+   "layak": false,
+   "worst_loco_balanced_accuracy": 0.3353,
+   "mean_loco_balanced_accuracy": 0.4929,
+   "n_features": 20
+  }
+ },
+ "best_for_part_E": "D",
+ "eligible": [],
+ "consistent_improvement": [
+  "C",
+  "D"
+ ],
+ "temperature": {
+  "A": {
+   "abs_spearman_score_vs_TS1_within_level": 0.2998,
+   "increase_in_error": 0.002
+  },
+  "B": {
+   "abs_spearman_score_vs_TS1_within_level": 0.3984,
+   "increase_in_error": 0.0
+  },
+  "C": {
+   "abs_spearman_score_vs_TS1_within_level": 0.2887,
+   "increase_in_error": 0.0
+  },
+  "D": {
+   "abs_spearman_score_vs_TS1_within_level": 0.345,
+   "increase_in_error": -0.002
+  },
+  "E": {
+   "abs_spearman_score_vs_TS1_within_level": 0.2802,
+   "increase_in_error": -0.0064
+  }
+ },
+ "temperature_dependence_reduced": {
+  "B": false,
+  "C": true,
+  "D": false,
+  "E": true
+ },
+ "features_chosen_by_E": {
+  "GROUP lipatan 1": [
+   {
+    "feature": "PS1 @9.3s std_berjalan_maks",
+    "consistency": 0.8138,
+    "slope_per_degree_TS1": 0.017,
+    "slope_per_lpm_FS1": 0.0055
+   },
+   {
+    "feature": "FS1 @9.3s slope_min",
+    "consistency": 0.4936,
+    "slope_per_degree_TS1": -0.3341,
+    "slope_per_lpm_FS1": -1.6429
+   },
+   {
+    "feature": "PS1 @0.0s slope_maks",
+    "consistency": 0.4823,
+    "slope_per_degree_TS1": 7.9183,
+    "slope_per_lpm_FS1": 39.6195
+   },
+   {
+    "feature": "PS1 @18.9s slope_maks",
+    "consistency": 0.4735,
+    "slope_per_degree_TS1": 10.5765,
+    "slope_per_lpm_FS1": 33.7969
+   },
+   {
+    "feature": "PS1 @9.3s slope_min",
+    "consistency": 0.4531,
+    "slope_per_degree_TS1": -6.1444,
+    "slope_per_lpm_FS1": -17.7168
+   },
+   {
+    "feature": "FS1 @18.9s rentang",
+    "consistency": 0.343,
+    "slope_per_degree_TS1": -0.089,
+    "slope_per_lpm_FS1": -0.2981
+   },
+   {
+    "feature": "FS1 @18.9s lembah",
+    "consistency": 0.3171,
+    "slope_per_degree_TS1": 0.0926,
+    "slope_per_lpm_FS1": 0.3219
+   },
+   {
+    "feature": "PS2 @18.9s slope_maks",
+    "consistency": 0.2993,
+    "slope_per_degree_TS1": 9.7225,
+    "slope_per_lpm_FS1": 35.9424
+   },
+   {
+    "feature": "PS1 @0.0s slope_10_90",
+    "consistency": 0.2893,
+    "slope_per_degree_TS1": -0.2803,
+    "slope_per_lpm_FS1": 0.7129
+   },
+   {
+    "feature": "FS1 @9.3s settling_time",
+    "consistency": 0.2506,
+    "slope_per_degree_TS1": -0.0109,
+    "slope_per_lpm_FS1": -0.0555
+   },
+   {
+    "feature": "PS3 @38.9s std_berjalan_maks",
+    "consistency": 0.2457,
+    "slope_per_degree_TS1": 0.01,
+    "slope_per_lpm_FS1": 0.2353
+   },
+   {
+    "feature": "PS2 @18.9s std_berjalan_maks",
+    "consistency": 0.229,
+    "slope_per_degree_TS1": 0.0584,
+    "slope_per_lpm_FS1": 0.1244
+   },
+   {
+    "feature": "PS1 @0.0s penurunan_terdalam",
+    "consistency": 0.2273,
+    "slope_per_degree_TS1": 0.1502,
+    "slope_per_lpm_FS1": 0.4524
+   },
+   {
+    "feature": "PS3 @9.3s std_berjalan_maks",
+    "consistency": 0.2228,
+    "slope_per_degree_TS1": 0.0315,
+    "slope_per_lpm_FS1": 0.0588
+   },
+   {
+    "feature": "PS1 @0.0s waktu_90",
+    "consistency": 0.2209,
+    "slope_per_degree_TS1": 0.0043,
+    "slope_per_lpm_FS1": -0.0107
+   },
+   {
+    "feature": "PS1 @18.9s waktu_respons_50",
+    "consistency": 0.2052,
+    "slope_per_degree_TS1": -0.0025,
+    "slope_per_lpm_FS1": -0.1392
+   },
+   {
+    "feature": "FS1 @18.9s slope_min",
+    "consistency": 0.2038,
+    "slope_per_degree_TS1": 0.705,
+    "slope_per_lpm_FS1": 1.7162
+   },
+   {
+    "feature": "FS1 @18.9s std_berjalan_maks",
+    "consistency": 0.2022,
+    "slope_per_degree_TS1": -0.034,
+    "slope_per_lpm_FS1": -0.0787
+   },
+   {
+    "feature": "FS1 @38.9s luas",
+    "consistency": 0.1904,
+    "slope_per_degree_TS1": 0.0065,
+    "slope_per_lpm_FS1": 0.4204
+   },
+   {
+    "feature": "PS3 @38.9s puncak",
+    "consistency": 0.1752,
+    "slope_per_degree_TS1": 0.0176,
+    "slope_per_lpm_FS1": 0.5615
+   }
+  ],
+  "GROUP lipatan 2": [
+   {
+    "feature": "PS1 @9.3s std_berjalan_maks",
+    "consistency": 0.847,
+    "slope_per_degree_TS1": 0.0184,
+    "slope_per_lpm_FS1": 0.007
+   },
+   {
+    "feature": "PS1 @9.3s slope_min",
+    "consistency": 0.6639,
+    "slope_per_degree_TS1": -5.0479,
+    "slope_per_lpm_FS1": -15.1646
+   },
+   {
+    "feature": "FS1 @9.3s slope_min",
+    "consistency": 0.5825,
+    "slope_per_degree_TS1": -0.2364,
+    "slope_per_lpm_FS1": -1.3487
+   },
+   {
+    "feature": "PS1 @0.0s slope_maks",
+    "consistency": 0.5167,
+    "slope_per_degree_TS1": 5.672,
+    "slope_per_lpm_FS1": 34.7706
+   },
+   {
+    "feature": "PS1 @18.9s slope_maks",
+    "consistency": 0.4273,
+    "slope_per_degree_TS1": 6.8364,
+    "slope_per_lpm_FS1": 22.8104
+   },
+   {
+    "feature": "PS1 @9.3s settling_time",
+    "consistency": 0.3565,
+    "slope_per_degree_TS1": -0.004,
+    "slope_per_lpm_FS1": -0.0241
+   },
+   {
+    "feature": "FS1 @9.3s settling_time",
+    "consistency": 0.3391,
+    "slope_per_degree_TS1": -0.0042,
+    "slope_per_lpm_FS1": -0.0385
+   },
+   {
+    "feature": "FS1 @18.9s rentang",
+    "consistency": 0.317,
+    "slope_per_degree_TS1": -0.0367,
+    "slope_per_lpm_FS1": -0.1345
+   },
+   {
+    "feature": "FS1 @18.9s lembah",
+    "consistency": 0.2891,
+    "slope_per_degree_TS1": 0.0387,
+    "slope_per_lpm_FS1": 0.1558
+   },
+   {
+    "feature": "FS1 @38.9s rentang",
+    "consistency": 0.2848,
+    "slope_per_degree_TS1": -0.0049,
+    "slope_per_lpm_FS1": 1.3842
+   },
+   {
+    "feature": "FS1 @38.9s puncak",
+    "consistency": 0.2821,
+    "slope_per_degree_TS1": -0.0016,
+    "slope_per_lpm_FS1": 1.361
+   },
+   {
+    "feature": "FS1 @9.3s puncak",
+    "consistency": 0.2538,
+    "slope_per_degree_TS1": 0.0233,
+    "slope_per_lpm_FS1": 0.1189
+   },
+   {
+    "feature": "FS1 @9.3s rentang",
+    "consistency": 0.2537,
+    "slope_per_degree_TS1": 0.0234,
+    "slope_per_lpm_FS1": 0.1187
+   },
+   {
+    "feature": "PS2 @18.9s slope_maks",
+    "consistency": 0.2459,
+    "slope_per_degree_TS1": 6.4021,
+    "slope_per_lpm_FS1": 25.9879
+   },
+   {
+    "feature": "PS1 @0.0s slope_10_90",
+    "consistency": 0.2396,
+    "slope_per_degree_TS1": -0.3176,
+    "slope_per_lpm_FS1": 0.6604
+   },
+   {
+    "feature": "PS1 @48.9s waktu_respons_50",
+    "consistency": 0.2343,
+    "slope_per_degree_TS1": -0.0028,
+    "slope_per_lpm_FS1": -0.007
+   },
+   {
+    "feature": "PS1 @0.0s waktu_90",
+    "consistency": 0.2306,
+    "slope_per_degree_TS1": 0.005,
+    "slope_per_lpm_FS1": -0.0076
+   },
+   {
+    "feature": "PS1 @48.9s slope_min",
+    "consistency": 0.2287,
+    "slope_per_degree_TS1": -4.0407,
+    "slope_per_lpm_FS1": 65.3043
+   },
+   {
+    "feature": "PS3 @38.9s std_berjalan_maks",
+    "consistency": 0.2265,
+    "slope_per_degree_TS1": 0.0111,
+    "slope_per_lpm_FS1": 0.237
+   },
+   {
+    "feature": "FS1 @18.9s std_berjalan_maks",
+    "consistency": 0.2182,
+    "slope_per_degree_TS1": -0.0212,
+    "slope_per_lpm_FS1": -0.0414
+   }
+  ],
+  "GROUP lipatan 3": [
+   {
+    "feature": "PS1 @9.3s std_berjalan_maks",
+    "consistency": 0.8175,
+    "slope_per_degree_TS1": 0.0168,
+    "slope_per_lpm_FS1": -0.0063
+   },
+   {
+    "feature": "PS1 @0.0s slope_maks",
+    "consistency": 0.5811,
+    "slope_per_degree_TS1": 7.3505,
+    "slope_per_lpm_FS1": 41.324
+   },
+   {
+    "feature": "FS1 @9.3s slope_min",
+    "consistency": 0.4872,
+    "slope_per_degree_TS1": -0.3129,
+    "slope_per_lpm_FS1": -1.6677
+   },
+   {
+    "feature": "PS1 @9.3s slope_min",
+    "consistency": 0.4352,
+    "slope_per_degree_TS1": -5.7493,
+    "slope_per_lpm_FS1": -17.6158
+   },
+   {
+    "feature": "PS1 @18.9s slope_maks",
+    "consistency": 0.3045,
+    "slope_per_degree_TS1": 9.7052,
+    "slope_per_lpm_FS1": 36.4294
+   },
+   {
+    "feature": "PS1 @48.9s slope_min",
+    "consistency": 0.2853,
+    "slope_per_degree_TS1": -6.0953,
+    "slope_per_lpm_FS1": 51.6279
+   },
+   {
+    "feature": "PS3 @9.3s std_berjalan_maks",
+    "consistency": 0.2548,
+    "slope_per_degree_TS1": 0.028,
+    "slope_per_lpm_FS1": 0.0379
+   },
+   {
+    "feature": "PS1 @0.0s slope_10_90",
+    "consistency": 0.249,
+    "slope_per_degree_TS1": -0.3106,
+    "slope_per_lpm_FS1": 0.829
+   },
+   {
+    "feature": "PS1 @48.9s waktu_respons_50",
+    "consistency": 0.246,
+    "slope_per_degree_TS1": -0.0036,
+    "slope_per_lpm_FS1": -0.0057
+   },
+   {
+    "feature": "FS1 @18.9s rentang",
+    "consistency": 0.2421,
+    "slope_per_degree_TS1": -0.0796,
+    "slope_per_lpm_FS1": -0.3451
+   },
+   {
+    "feature": "PS1 @0.0s waktu_90",
+    "consistency": 0.2346,
+    "slope_per_degree_TS1": 0.0045,
+    "slope_per_lpm_FS1": -0.0099
+   },
+   {
+    "feature": "PS1 @48.9s std_berjalan_maks",
+    "consistency": 0.2294,
+    "slope_per_degree_TS1": 0.0562,
+    "slope_per_lpm_FS1": -1.4448
+   },
+   {
+    "feature": "PS3 @38.9s std_berjalan_maks",
+    "consistency": 0.2287,
+    "slope_per_degree_TS1": 0.0097,
+    "slope_per_lpm_FS1": 0.2293
+   },
+   {
+    "feature": "FS1 @18.9s lembah",
+    "consistency": 0.2151,
+    "slope_per_degree_TS1": 0.0825,
+    "slope_per_lpm_FS1": 0.3695
+   },
+   {
+    "feature": "FS1 @18.9s std_berjalan_maks",
+    "consistency": 0.2109,
+    "slope_per_degree_TS1": -0.0303,
+    "slope_per_lpm_FS1": -0.0835
+   },
+   {
+    "feature": "PS2 @18.9s slope_maks",
+    "consistency": 0.2086,
+    "slope_per_degree_TS1": 8.8696,
+    "slope_per_lpm_FS1": 37.6922
+   },
+   {
+    "feature": "PS2 @18.9s std_berjalan_maks",
+    "consistency": 0.2086,
+    "slope_per_degree_TS1": 0.0516,
+    "slope_per_lpm_FS1": 0.1346
+   },
+   {
+    "feature": "FS1 @18.9s slope_min",
+    "consistency": 0.208,
+    "slope_per_degree_TS1": 0.63,
+    "slope_per_lpm_FS1": 1.7909
+   },
+   {
+    "feature": "FS1 @38.9s luas",
+    "consistency": 0.1897,
+    "slope_per_degree_TS1": 0.0085,
+    "slope_per_lpm_FS1": 0.4182
+   },
+   {
+    "feature": "PS3 @38.9s rentang",
+    "consistency": 0.1761,
+    "slope_per_degree_TS1": 0.0181,
+    "slope_per_lpm_FS1": 0.5297
+   }
+  ],
+  "GROUP lipatan 4": [
+   {
+    "feature": "PS1 @9.3s std_berjalan_maks",
+    "consistency": 0.7886,
+    "slope_per_degree_TS1": 0.0177,
+    "slope_per_lpm_FS1": 0.0002
+   },
+   {
+    "feature": "FS1 @9.3s slope_min",
+    "consistency": 0.459,
+    "slope_per_degree_TS1": -0.355,
+    "slope_per_lpm_FS1": -1.8177
+   },
+   {
+    "feature": "PS1 @9.3s slope_min",
+    "consistency": 0.4137,
+    "slope_per_degree_TS1": -6.1144,
+    "slope_per_lpm_FS1": -18.1201
+   },
+   {
+    "feature": "PS1 @0.0s slope_maks",
+    "consistency": 0.4093,
+    "slope_per_degree_TS1": 7.7874,
+    "slope_per_lpm_FS1": 42.507
+   },
+   {
+    "feature": "PS1 @9.3s settling_time",
+    "consistency": 0.3947,
+    "slope_per_degree_TS1": -0.0074,
+    "slope_per_lpm_FS1": -0.0456
+   },
+   {
+    "feature": "FS1 @9.3s settling_time",
+    "consistency": 0.3862,
+    "slope_per_degree_TS1": -0.0085,
+    "slope_per_lpm_FS1": -0.0638
+   },
+   {
+    "feature": "PS1 @48.9s slope_min",
+    "consistency": 0.3395,
+    "slope_per_degree_TS1": -6.0817,
+    "slope_per_lpm_FS1": 53.3851
+   },
+   {
+    "feature": "FS1 @18.9s rentang",
+    "consistency": 0.3069,
+    "slope_per_degree_TS1": -0.0799,
+    "slope_per_lpm_FS1": -0.3158
+   },
+   {
+    "feature": "FS1 @18.9s lembah",
+    "consistency": 0.3037,
+    "slope_per_degree_TS1": 0.0831,
+    "slope_per_lpm_FS1": 0.339
+   },
+   {
+    "feature": "PS1 @18.9s slope_maks",
+    "consistency": 0.3001,
+    "slope_per_degree_TS1": 9.9636,
+    "slope_per_lpm_FS1": 35.2919
+   },
+   {
+    "feature": "PS1 @48.9s waktu_respons_50",
+    "consistency": 0.2763,
+    "slope_per_degree_TS1": -0.0039,
+    "slope_per_lpm_FS1": -0.0091
+   },
+   {
+    "feature": "PS1 @48.9s std_berjalan_maks",
+    "consistency": 0.2718,
+    "slope_per_degree_TS1": 0.0557,
+    "slope_per_lpm_FS1": -1.4889
+   },
+   {
+    "feature": "PS1 @0.0s slope_10_90",
+    "consistency": 0.2594,
+    "slope_per_degree_TS1": -0.3091,
+    "slope_per_lpm_FS1": 0.7198
+   },
+   {
+    "feature": "PS1 @0.0s waktu_90",
+    "consistency": 0.2383,
+    "slope_per_degree_TS1": 0.0045,
+    "slope_per_lpm_FS1": -0.0104
+   },
+   {
+    "feature": "PS3 @38.9s std_berjalan_maks",
+    "consistency": 0.227,
+    "slope_per_degree_TS1": 0.0107,
+    "slope_per_lpm_FS1": 0.235
+   },
+   {
+    "feature": "FS1 @9.3s rentang",
+    "consistency": 0.2238,
+    "slope_per_degree_TS1": 0.0272,
+    "slope_per_lpm_FS1": 0.1315
+   },
+   {
+    "feature": "FS1 @9.3s puncak",
+    "consistency": 0.2237,
+    "slope_per_degree_TS1": 0.0271,
+    "slope_per_lpm_FS1": 0.1317
+   },
+   {
+    "feature": "PS2 @18.9s slope_maks",
+    "consistency": 0.2137,
+    "slope_per_degree_TS1": 9.1327,
+    "slope_per_lpm_FS1": 37.2045
+   },
+   {
+    "feature": "PS2 @18.9s std_berjalan_maks",
+    "consistency": 0.207,
+    "slope_per_degree_TS1": 0.0536,
+    "slope_per_lpm_FS1": 0.1259
+   },
+   {
+    "feature": "FS1 @38.9s rentang",
+    "consistency": 0.2062,
+    "slope_per_degree_TS1": -0.0056,
+    "slope_per_lpm_FS1": 1.3756
+   }
+  ],
+  "GROUP lipatan 5": [
+   {
+    "feature": "PS1 @9.3s std_berjalan_maks",
+    "consistency": 0.8126,
+    "slope_per_degree_TS1": 0.017,
+    "slope_per_lpm_FS1": -0.0086
+   },
+   {
+    "feature": "PS1 @0.0s slope_maks",
+    "consistency": 0.5956,
+    "slope_per_degree_TS1": 6.7838,
+    "slope_per_lpm_FS1": 38.4354
+   },
+   {
+    "feature": "FS1 @9.3s settling_time",
+    "consistency": 0.5036,
+    "slope_per_degree_TS1": -0.0077,
+    "slope_per_lpm_FS1": -0.0574
+   },
+   {
+    "feature": "FS1 @9.3s slope_min",
+    "consistency": 0.4653,
+    "slope_per_degree_TS1": -0.2921,
+    "slope_per_lpm_FS1": -1.5801
+   },
+   {
+    "feature": "PS1 @9.3s slope_min",
+    "consistency": 0.4159,
+    "slope_per_degree_TS1": -5.3858,
+    "slope_per_lpm_FS1": -15.4367
+   },
+   {
+    "feature": "PS1 @9.3s settling_time",
+    "consistency": 0.3868,
+    "slope_per_degree_TS1": -0.007,
+    "slope_per_lpm_FS1": -0.0428
+   },
+   {
+    "feature": "PS1 @18.9s slope_maks",
+    "consistency": 0.3531,
+    "slope_per_degree_TS1": 8.7507,
+    "slope_per_lpm_FS1": 30.5037
+   },
+   {
+    "feature": "PS1 @0.0s waktu_90",
+    "consistency": 0.3043,
+    "slope_per_degree_TS1": 0.0049,
+    "slope_per_lpm_FS1": -0.0071
+   },
+   {
+    "feature": "PS1 @48.9s waktu_respons_50",
+    "consistency": 0.2711,
+    "slope_per_degree_TS1": -0.0036,
+    "slope_per_lpm_FS1": -0.0094
+   },
+   {
+    "feature": "PS1 @0.0s slope_10_90",
+    "consistency": 0.261,
+    "slope_per_degree_TS1": -0.3026,
+    "slope_per_lpm_FS1": 0.8638
+   },
+   {
+    "feature": "PS1 @48.9s std_berjalan_maks",
+    "consistency": 0.2467,
+    "slope_per_degree_TS1": 0.0497,
+    "slope_per_lpm_FS1": -1.5298
+   },
+   {
+    "feature": "PS1 @48.9s slope_min",
+    "consistency": 0.2334,
+    "slope_per_degree_TS1": -5.5044,
+    "slope_per_lpm_FS1": 57.1553
+   },
+   {
+    "feature": "PS2 @18.9s slope_maks",
+    "consistency": 0.2299,
+    "slope_per_degree_TS1": 8.1031,
+    "slope_per_lpm_FS1": 32.7544
+   },
+   {
+    "feature": "FS1 @18.9s rentang",
+    "consistency": 0.2231,
+    "slope_per_degree_TS1": -0.0665,
+    "slope_per_lpm_FS1": -0.2671
+   },
+   {
+    "feature": "FS1 @9.3s rentang",
+    "consistency": 0.2064,
+    "slope_per_degree_TS1": 0.0259,
+    "slope_per_lpm_FS1": 0.1347
+   },
+   {
+    "feature": "FS1 @9.3s puncak",
+    "consistency": 0.2063,
+    "slope_per_degree_TS1": 0.0259,
+    "slope_per_lpm_FS1": 0.1349
+   },
+   {
+    "feature": "PS1 @0.0s waktu_50",
+    "consistency": 0.1947,
+    "slope_per_degree_TS1": 0.0029,
+    "slope_per_lpm_FS1": -0.005
+   },
+   {
+    "feature": "PS3 @38.9s std_berjalan_maks",
+    "consistency": 0.1931,
+    "slope_per_degree_TS1": 0.0106,
+    "slope_per_lpm_FS1": 0.2347
+   },
+   {
+    "feature": "PS3 @38.9s puncak",
+    "consistency": 0.1921,
+    "slope_per_degree_TS1": 0.0196,
+    "slope_per_lpm_FS1": 0.5626
+   },
+   {
+    "feature": "FS1 @38.9s luas",
+    "consistency": 0.1905,
+    "slope_per_degree_TS1": 0.0086,
+    "slope_per_lpm_FS1": 0.4222
+   }
+  ],
+  "LOCO cooler 100": [
+   {
+    "feature": "PS1 @9.3s std_berjalan_maks",
+    "consistency": 0.8361,
+    "slope_per_degree_TS1": 0.0042,
+    "slope_per_lpm_FS1": -0.027
+   },
+   {
+    "feature": "PS1 @0.0s penurunan_terdalam",
+    "consistency": 0.7533,
+    "slope_per_degree_TS1": 0.1469,
+    "slope_per_lpm_FS1": 0.3355
+   },
+   {
+    "feature": "PS1 @48.9s slope_min",
+    "consistency": 0.649,
+    "slope_per_degree_TS1": -6.4792,
+    "slope_per_lpm_FS1": 61.9786
+   },
+   {
+    "feature": "FS1 @9.3s slope_min",
+    "consistency": 0.5458,
+    "slope_per_degree_TS1": -0.4618,
+    "slope_per_lpm_FS1": -1.5585
+   },
+   {
+    "feature": "FS1 @18.9s slope_maks",
+    "consistency": 0.5261,
+    "slope_per_degree_TS1": -0.624,
+    "slope_per_lpm_FS1": 8.2987
+   },
+   {
+    "feature": "PS1 @0.0s slope_maks",
+    "consistency": 0.5203,
+    "slope_per_degree_TS1": 7.5994,
+    "slope_per_lpm_FS1": 32.7319
+   },
+   {
+    "feature": "PS1 @9.3s slope_min",
+    "consistency": 0.5041,
+    "slope_per_degree_TS1": -7.0775,
+    "slope_per_lpm_FS1": -15.7507
+   },
+   {
+    "feature": "PS1 @9.3s slope_maks",
+    "consistency": 0.4666,
+    "slope_per_degree_TS1": 3.1134,
+    "slope_per_lpm_FS1": 6.4072
+   },
+   {
+    "feature": "FS1 @18.9s settling_time",
+    "consistency": 0.4399,
+    "slope_per_degree_TS1": 0.0472,
+    "slope_per_lpm_FS1": 0.2374
+   },
+   {
+    "feature": "PS1 @48.9s settling_time",
+    "consistency": 0.4056,
+    "slope_per_degree_TS1": 0.0135,
+    "slope_per_lpm_FS1": 0.1141
+   },
+   {
+    "feature": "PS2 @18.9s slope_maks",
+    "consistency": 0.3969,
+    "slope_per_degree_TS1": 11.9713,
+    "slope_per_lpm_FS1": 32.0694
+   },
+   {
+    "feature": "PS1 @18.9s slope_maks",
+    "consistency": 0.393,
+    "slope_per_degree_TS1": 13.664,
+    "slope_per_lpm_FS1": 30.9749
+   },
+   {
+    "feature": "PS1 @9.3s settling_time",
+    "consistency": 0.3424,
+    "slope_per_degree_TS1": -0.012,
+    "slope_per_lpm_FS1": -0.0365
+   },
+   {
+    "feature": "PS3 @9.3s lembah",
+    "consistency": 0.3424,
+    "slope_per_degree_TS1": -0.0016,
+    "slope_per_lpm_FS1": -0.0038
+   },
+   {
+    "feature": "FS1 @9.3s settling_time",
+    "consistency": 0.3343,
+    "slope_per_degree_TS1": -0.0102,
+    "slope_per_lpm_FS1": -0.0441
+   },
+   {
+    "feature": "PS1 @48.9s slope_maks",
+    "consistency": 0.3041,
+    "slope_per_degree_TS1": -0.3883,
+    "slope_per_lpm_FS1": -2.3636
+   },
+   {
+    "feature": "PS1 @48.9s waktu_respons_50",
+    "consistency": 0.2826,
+    "slope_per_degree_TS1": -0.0038,
+    "slope_per_lpm_FS1": -0.0055
+   },
+   {
+    "feature": "PS1 @48.9s std_berjalan_maks",
+    "consistency": 0.2803,
+    "slope_per_degree_TS1": 0.0768,
+    "slope_per_lpm_FS1": -1.5189
+   },
+   {
+    "feature": "PS3 @18.9s std_berjalan_maks",
+    "consistency": 0.2653,
+    "slope_per_degree_TS1": -0.0118,
+    "slope_per_lpm_FS1": -0.0189
+   },
+   {
+    "feature": "PS1 @0.0s slope_10_90",
+    "consistency": 0.2578,
+    "slope_per_degree_TS1": -0.3031,
+    "slope_per_lpm_FS1": 0.6917
+   }
+  ],
+  "LOCO cooler 20": [
+   {
+    "feature": "PS1 @9.3s std_berjalan_maks",
+    "consistency": 0.815,
+    "slope_per_degree_TS1": 0.0159,
+    "slope_per_lpm_FS1": -0.0203
+   },
+   {
+    "feature": "PS2 @18.9s std_berjalan_maks",
+    "consistency": 0.6981,
+    "slope_per_degree_TS1": 0.0517,
+    "slope_per_lpm_FS1": 0.148
+   },
+   {
+    "feature": "PS1 @18.9s std_berjalan_maks",
+    "consistency": 0.6972,
+    "slope_per_degree_TS1": 0.0635,
+    "slope_per_lpm_FS1": 0.0054
+   },
+   {
+    "feature": "PS1 @0.0s slope_maks",
+    "consistency": 0.5862,
+    "slope_per_degree_TS1": 7.413,
+    "slope_per_lpm_FS1": 43.1855
+   },
+   {
+    "feature": "FS1 @9.3s settling_time",
+    "consistency": 0.5143,
+    "slope_per_degree_TS1": -0.0078,
+    "slope_per_lpm_FS1": -0.0581
+   },
+   {
+    "feature": "FS1 @9.3s slope_min",
+    "consistency": 0.5122,
+    "slope_per_degree_TS1": -0.2924,
+    "slope_per_lpm_FS1": -1.5765
+   },
+   {
+    "feature": "PS1 @9.3s slope_min",
+    "consistency": 0.466,
+    "slope_per_degree_TS1": -5.6088,
+    "slope_per_lpm_FS1": -16.5603
+   },
+   {
+    "feature": "PS1 @9.3s settling_time",
+    "consistency": 0.3594,
+    "slope_per_degree_TS1": -0.0068,
+    "slope_per_lpm_FS1": -0.0433
+   },
+   {
+    "feature": "FS1 @18.9s lembah",
+    "consistency": 0.3382,
+    "slope_per_degree_TS1": 0.0844,
+    "slope_per_lpm_FS1": 0.4368
+   },
+   {
+    "feature": "FS1 @18.9s rentang",
+    "consistency": 0.3379,
+    "slope_per_degree_TS1": -0.0815,
+    "slope_per_lpm_FS1": -0.409
+   },
+   {
+    "feature": "PS1 @18.9s slope_maks",
+    "consistency": 0.3203,
+    "slope_per_degree_TS1": 9.7876,
+    "slope_per_lpm_FS1": 39.4567
+   },
+   {
+    "feature": "PS3 @9.3s std_berjalan_maks",
+    "consistency": 0.271,
+    "slope_per_degree_TS1": 0.0274,
+    "slope_per_lpm_FS1": 0.0236
+   },
+   {
+    "feature": "PS1 @48.9s waktu_respons_50",
+    "consistency": 0.2692,
+    "slope_per_degree_TS1": -0.0035,
+    "slope_per_lpm_FS1": -0.0068
+   },
+   {
+    "feature": "PS1 @0.0s slope_10_90",
+    "consistency": 0.2628,
+    "slope_per_degree_TS1": -0.3058,
+    "slope_per_lpm_FS1": 0.7589
+   },
+   {
+    "feature": "PS1 @48.9s slope_min",
+    "consistency": 0.2536,
+    "slope_per_degree_TS1": -6.4625,
+    "slope_per_lpm_FS1": 49.1499
+   },
+   {
+    "feature": "PS1 @0.0s waktu_90",
+    "consistency": 0.2532,
+    "slope_per_degree_TS1": 0.0045,
+    "slope_per_lpm_FS1": -0.0114
+   },
+   {
+    "feature": "PS3 @38.9s puncak",
+    "consistency": 0.2274,
+    "slope_per_degree_TS1": 0.017,
+    "slope_per_lpm_FS1": 0.534
+   },
+   {
+    "feature": "PS1 @48.9s std_berjalan_maks",
+    "consistency": 0.2265,
+    "slope_per_degree_TS1": 0.0582,
+    "slope_per_lpm_FS1": -1.45
+   },
+   {
+    "feature": "PS3 @9.3s rentang",
+    "consistency": 0.2265,
+    "slope_per_degree_TS1": 0.0613,
+    "slope_per_lpm_FS1": 0.0815
+   },
+   {
+    "feature": "PS3 @38.9s std_berjalan_maks",
+    "consistency": 0.2251,
+    "slope_per_degree_TS1": 0.0093,
+    "slope_per_lpm_FS1": 0.221
+   }
+  ],
+  "LOCO cooler 3": [
+   {
+    "feature": "PS1 @9.3s std_berjalan_maks",
+    "consistency": 0.968,
+    "slope_per_degree_TS1": 0.0259,
+    "slope_per_lpm_FS1": -0.2147
+   },
+   {
+    "feature": "PS1 @0.0s slope_10_90",
+    "consistency": 0.9652,
+    "slope_per_degree_TS1": -0.3077,
+    "slope_per_lpm_FS1": 9.4066
+   },
+   {
+    "feature": "PS1 @0.0s waktu_90",
+    "consistency": 0.9633,
+    "slope_per_degree_TS1": 0.0063,
+    "slope_per_lpm_FS1": -0.1126
+   },
+   {
+    "feature": "PS1 @0.0s waktu_50",
+    "consistency": 0.9558,
+    "slope_per_degree_TS1": 0.0042,
+    "slope_per_lpm_FS1": -0.0674
+   },
+   {
+    "feature": "PS1 @0.0s luas_kekurangan",
+    "consistency": 0.9097,
+    "slope_per_degree_TS1": 0.2545,
+    "slope_per_lpm_FS1": -2.7589
+   },
+   {
+    "feature": "PS1 @9.3s slope_min",
+    "consistency": 0.7486,
+    "slope_per_degree_TS1": -3.0024,
+    "slope_per_lpm_FS1": 3.3322
+   },
+   {
+    "feature": "PS1 @38.9s std_berjalan_maks",
+    "consistency": 0.7313,
+    "slope_per_degree_TS1": 0.0085,
+    "slope_per_lpm_FS1": 0.0458
+   },
+   {
+    "feature": "FS1 @9.3s slope_min",
+    "consistency": 0.6844,
+    "slope_per_degree_TS1": -0.0382,
+    "slope_per_lpm_FS1": 3.6253
+   },
+   {
+    "feature": "PS1 @38.9s waktu_respons_50",
+    "consistency": 0.6578,
+    "slope_per_degree_TS1": -0.0017,
+    "slope_per_lpm_FS1": -0.0044
+   },
+   {
+    "feature": "PS1 @28.9s std_berjalan_maks",
+    "consistency": 0.6484,
+    "slope_per_degree_TS1": 0.0092,
+    "slope_per_lpm_FS1": 0.0697
+   },
+   {
+    "feature": "FS1 @38.9s luas",
+    "consistency": 0.6394,
+    "slope_per_degree_TS1": 0.0092,
+    "slope_per_lpm_FS1": -0.0617
+   },
+   {
+    "feature": "FS1 @28.9s luas",
+    "consistency": 0.6195,
+    "slope_per_degree_TS1": -0.0148,
+    "slope_per_lpm_FS1": 0.2582
+   },
+   {
+    "feature": "PS1 @28.9s waktu_respons_50",
+    "consistency": 0.604,
+    "slope_per_degree_TS1": -0.0017,
+    "slope_per_lpm_FS1": -0.0065
+   },
+   {
+    "feature": "PS1 @0.0s slope_maks",
+    "consistency": 0.6031,
+    "slope_per_degree_TS1": 4.2133,
+    "slope_per_lpm_FS1": 9.2111
+   },
+   {
+    "feature": "FS1 @38.9s puncak",
+    "consistency": 0.5873,
+    "slope_per_degree_TS1": -0.0057,
+    "slope_per_lpm_FS1": -0.1535
+   },
+   {
+    "feature": "PS1 @38.9s settling_time",
+    "consistency": 0.5828,
+    "slope_per_degree_TS1": -0.0012,
+    "slope_per_lpm_FS1": -0.0321
+   },
+   {
+    "feature": "FS1 @38.9s rentang",
+    "consistency": 0.577,
+    "slope_per_degree_TS1": -0.0086,
+    "slope_per_lpm_FS1": -0.1014
+   },
+   {
+    "feature": "PS2 @28.9s std_berjalan_maks",
+    "consistency": 0.5226,
+    "slope_per_degree_TS1": 0.0097,
+    "slope_per_lpm_FS1": 0.2109
+   },
+   {
+    "feature": "PS1 @18.9s slope_maks",
+    "consistency": 0.4953,
+    "slope_per_degree_TS1": 2.2286,
+    "slope_per_lpm_FS1": -21.9142
+   },
+   {
+    "feature": "FS1 @28.9s rentang",
+    "consistency": 0.4837,
+    "slope_per_degree_TS1": 0.0582,
+    "slope_per_lpm_FS1": -0.1918
+   }
+  ],
+  "CHRONO 25% terakhir": [
+   {
+    "feature": "PS1 @9.3s std_berjalan_maks",
+    "consistency": 0.8273,
+    "slope_per_degree_TS1": 0.0119,
+    "slope_per_lpm_FS1": -0.012
+   },
+   {
+    "feature": "PS1 @0.0s penurunan_terdalam",
+    "consistency": 0.7414,
+    "slope_per_degree_TS1": 0.0951,
+    "slope_per_lpm_FS1": 0.2343
+   },
+   {
+    "feature": "PS1 @48.9s slope_min",
+    "consistency": 0.6425,
+    "slope_per_degree_TS1": -3.913,
+    "slope_per_lpm_FS1": 66.9878
+   },
+   {
+    "feature": "PS1 @0.0s slope_maks",
+    "consistency": 0.5781,
+    "slope_per_degree_TS1": 4.8817,
+    "slope_per_lpm_FS1": 27.4527
+   },
+   {
+    "feature": "FS1 @9.3s slope_min",
+    "consistency": 0.5464,
+    "slope_per_degree_TS1": -0.3128,
+    "slope_per_lpm_FS1": -1.2671
+   },
+   {
+    "feature": "FS1 @18.9s slope_maks",
+    "consistency": 0.5329,
+    "slope_per_degree_TS1": -0.1818,
+    "slope_per_lpm_FS1": 9.1599
+   },
+   {
+    "feature": "PS1 @9.3s slope_min",
+    "consistency": 0.4996,
+    "slope_per_degree_TS1": -5.1215,
+    "slope_per_lpm_FS1": -11.9399
+   },
+   {
+    "feature": "FS1 @18.9s settling_time",
+    "consistency": 0.4788,
+    "slope_per_degree_TS1": 0.0266,
+    "slope_per_lpm_FS1": 0.1971
+   },
+   {
+    "feature": "PS1 @9.3s slope_maks",
+    "consistency": 0.4749,
+    "slope_per_degree_TS1": 2.2438,
+    "slope_per_lpm_FS1": 4.7271
+   },
+   {
+    "feature": "PS1 @18.9s slope_maks",
+    "consistency": 0.445,
+    "slope_per_degree_TS1": 8.2723,
+    "slope_per_lpm_FS1": 20.4587
+   },
+   {
+    "feature": "PS2 @18.9s slope_maks",
+    "consistency": 0.4367,
+    "slope_per_degree_TS1": 7.3688,
+    "slope_per_lpm_FS1": 23.1011
+   },
+   {
+    "feature": "PS1 @48.9s settling_time",
+    "consistency": 0.4069,
+    "slope_per_degree_TS1": 0.0077,
+    "slope_per_lpm_FS1": 0.1031
+   },
+   {
+    "feature": "PS1 @9.3s settling_time",
+    "consistency": 0.358,
+    "slope_per_degree_TS1": -0.0038,
+    "slope_per_lpm_FS1": -0.0207
+   },
+   {
+    "feature": "FS1 @9.3s settling_time",
+    "consistency": 0.355,
+    "slope_per_degree_TS1": -0.0021,
+    "slope_per_lpm_FS1": -0.0283
+   },
+   {
+    "feature": "PS3 @9.3s lembah",
+    "consistency": 0.3473,
+    "slope_per_degree_TS1": -0.0009,
+    "slope_per_lpm_FS1": -0.0026
+   },
+   {
+    "feature": "PS1 @48.9s slope_maks",
+    "consistency": 0.3071,
+    "slope_per_degree_TS1": -0.0695,
+    "slope_per_lpm_FS1": -1.7405
+   },
+   {
+    "feature": "FS1 @18.9s rentang",
+    "consistency": 0.2995,
+    "slope_per_degree_TS1": -0.0718,
+    "slope_per_lpm_FS1": -0.1681
+   },
+   {
+    "feature": "PS1 @48.9s waktu_respons_50",
+    "consistency": 0.2825,
+    "slope_per_degree_TS1": -0.0026,
+    "slope_per_lpm_FS1": -0.0033
+   },
+   {
+    "feature": "PS1 @48.9s std_berjalan_maks",
+    "consistency": 0.2786,
+    "slope_per_degree_TS1": 0.0425,
+    "slope_per_lpm_FS1": -1.5859
+   },
+   {
+    "feature": "PS3 @18.9s std_berjalan_maks",
+    "consistency": 0.2714,
+    "slope_per_degree_TS1": -0.0088,
+    "slope_per_lpm_FS1": -0.0132
+   }
+  ]
+ }
+}

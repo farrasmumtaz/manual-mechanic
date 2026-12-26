@@ -1,0 +1,44 @@
+{
+ "raw_values_per_cycle": {
+  "PS1": 6000,
+  "PS2": 6000,
+  "PS3": 6000,
+  "FS1": 600
+ },
+ "raw_float32_bytes_per_cycle": 74400,
+ "raw_json_bytes_per_cycle": 112056,
+ "transient_ms": 1.6001,
+ "start_features_ms": 0.0257,
+ "models": {
+  "baseline 34 mean/std": {
+   "n_features": 34,
+   "features_json_bytes": 608,
+   "features_float32_bytes": 136,
+   "predict_ms": 27.4259,
+   "shap_ms": 4.9161,
+   "tree_nodes": 53882
+  },
+  "valve E": {
+   "n_features": 200,
+   "features_json_bytes": 6101,
+   "features_float32_bytes": 800,
+   "predict_ms": 27.0226,
+   "shap_ms": 1.2563,
+   "tree_nodes": 17208
+  },
+  "accumulator D (tidak layak)": {
+   "n_features": 241,
+   "features_json_bytes": 6921,
+   "features_float32_bytes": 964,
+   "predict_ms": 27.531,
+   "shap_ms": 2.7384,
+   "tree_nodes": 25642
+  }
+ },
+ "per_machine_per_day_MB": {
+  "raw_float32": 107.136,
+  "baseline 34 mean/std": 0.1958,
+  "valve E": 1.152,
+  "accumulator D (tidak layak)": 1.3882
+ }
+}

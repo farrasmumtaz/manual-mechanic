@@ -1,0 +1,180 @@
+{
+ "chronological": {
+  "accuracy": 0.2772,
+  "predicted": {
+   "90": 552
+  },
+  "truth": {
+   "90": 153,
+   "130": 133,
+   "115": 133,
+   "100": 133
+  },
+  "training_levels_with_cooler_100": {
+   "90": 189
+  },
+  "share_of_test_cycles_with_level_90": 0.2772
+ },
+ "false_alarms": {
+  "n": 11,
+  "cycle_id": [
+   1757,
+   1758,
+   1759,
+   1760,
+   1761,
+   1762,
+   1763,
+   1764,
+   1765,
+   1766,
+   1767
+  ],
+  "truth": [
+   [
+    [
+     100,
+     73,
+     0,
+     130
+    ],
+    10
+   ],
+   [
+    [
+     100,
+     80,
+     0,
+     130
+    ],
+    1
+   ]
+  ],
+  "accumulator_score_min_max": [
+   0.872,
+   0.904
+  ],
+  "all_60_healthy_accumulator_cycles_or_more": {
+   "n": 133,
+   "score_ge_0.8": 133,
+   "called_healthy": 0
+  },
+  "vote_share_by_training_origin": {
+   "cooler 3/20, accumulator 130": 0.1211,
+   "cooler 3/20, accumulator 115": 0.0204,
+   "cooler 3/20, accumulator 100": 0.0455,
+   "cooler 3/20, accumulator 90": 0.0648,
+   "cooler 100, accumulator 90": 0.7482
+  },
+  "top_shap_on_p_degraded": {
+   "FS1_std": -0.0301,
+   "TS1_std": 0.0281,
+   "TS4_mean": 0.0251,
+   "PS5_mean": 0.0242,
+   "CP_mean": 0.0229,
+   "SE_mean": 0.0204,
+   "SE_std": -0.0188,
+   "TS1_mean": 0.0164
+  },
+  "thermal_share_of_abs_shap": 0.4365
+ },
+ "baseline_A_errors_LOCO": {
+  "cooler 100: rusak_dianggap_sehat": {
+   "n": 606,
+   "thermal_share": 0.4053,
+   "top": [
+    "TS2_mean",
+    "PS1_std",
+    "TS1_mean",
+    "PS3_std",
+    "TS3_mean"
+   ]
+  },
+  "cooler 100: benar": {
+   "n": 133,
+   "thermal_share": 0.405,
+   "top": [
+    "TS2_mean",
+    "PS1_std",
+    "TS1_mean",
+    "PS3_std",
+    "TS3_mean"
+   ]
+  },
+  "cooler 20: rusak_dianggap_sehat": {
+   "n": 590,
+   "thermal_share": 0.3468,
+   "top": [
+    "EPS1_mean",
+    "PS1_mean",
+    "CP_mean",
+    "PS2_std",
+    "TS3_mean"
+   ]
+  },
+  "cooler 20: benar": {
+   "n": 135,
+   "thermal_share": 0.3484,
+   "top": [
+    "EPS1_mean",
+    "PS1_mean",
+    "CP_mean",
+    "PS2_std",
+    "TS3_mean"
+   ]
+  },
+  "cooler 3: sehat_dituduh_rusak": {
+   "n": 328,
+   "thermal_share": 0.3719,
+   "top": [
+    "FS2_mean",
+    "TS1_mean",
+    "TS2_mean",
+    "TS3_mean",
+    "EPS1_mean"
+   ]
+  },
+  "cooler 3: benar": {
+   "n": 138,
+   "thermal_share": 0.367,
+   "top": [
+    "TS2_mean",
+    "TS1_mean",
+    "FS2_mean",
+    "PS5_mean",
+    "EPS1_mean"
+   ]
+  }
+ },
+ "high_pressure_low_flow_state": {
+  "n": 240,
+  "cycles_by_cooler_accumulator": {
+   "cooler 3, accumulator 130": "4 dari 333",
+   "cooler 3, accumulator 115": "71 dari 133",
+   "cooler 3, accumulator 100": "91 dari 133",
+   "cooler 3, accumulator 90": "74 dari 133",
+   "cooler 20, accumulator 130": "0 dari 133",
+   "cooler 20, accumulator 115": "0 dari 133",
+   "cooler 20, accumulator 100": "0 dari 133",
+   "cooler 20, accumulator 90": "0 dari 333",
+   "cooler 100, accumulator 130": "0 dari 133",
+   "cooler 100, accumulator 115": "0 dari 133",
+   "cooler 100, accumulator 100": "0 dari 133",
+   "cooler 100, accumulator 90": "0 dari 342"
+  },
+  "by_pump": {
+   "2": 120,
+   "1": 105,
+   "0": 15
+  },
+  "seconds_above_170_bar_min_median_max": [
+   19.67,
+   29.47,
+   40.34
+  ],
+  "seconds_FS1_below_2_lpm_median": {
+   "in_state": 30.0,
+   "other_cycles": 0.2
+  }
+ }
+}

@@ -1,0 +1,855 @@
+{
+ "GROUP": {
+  "A": {
+   "n": 2205,
+   "n_multiple": 1618,
+   "n_not_multiple": 587,
+   "multiple_detected": 1270,
+   "multiple_false_alarms": 5,
+   "flagged_with_two_true_faults_over_threshold": 1267,
+   "valve_faulty": 1080,
+   "valve_faulty_called_healthy": 155,
+   "valve_faulty_below_threshold": 338,
+   "valve_healthy_over_threshold": 74,
+   "faults_recognised_per_multiple_cycle": {
+    "1": 279,
+    "2": 429,
+    "3": 598,
+    "4": 312
+   },
+   "exact_levels_per_multiple_cycle": {
+    "1": 5,
+    "2": 130,
+    "3": 829,
+    "4": 654
+   },
+   "true_faults_over_threshold_per_multiple_cycle": {
+    "0": 1,
+    "1": 350,
+    "2": 472,
+    "3": 530,
+    "4": 265
+   },
+   "mean_faults_recognised": 2.5828,
+   "mean_true_faults_over_threshold": 2.4376,
+   "backend_next_step_multiple": {
+    "escalate": 1271,
+    "approval": 337,
+    "clarify": 10
+   },
+   "backend_next_step_not_multiple": {
+    "approval": 367,
+    "escalate": 143,
+    "clarify": 74,
+    "normal": 3
+   },
+   "backend_state_multiple": {
+    "kritis": 1049,
+    "waspada": 565,
+    "normal": 4
+   }
+  },
+  "B": {
+   "n": 2205,
+   "n_multiple": 1618,
+   "n_not_multiple": 587,
+   "multiple_detected": 1274,
+   "multiple_false_alarms": 4,
+   "flagged_with_two_true_faults_over_threshold": 1274,
+   "valve_faulty": 1080,
+   "valve_faulty_called_healthy": 174,
+   "valve_faulty_below_threshold": 330,
+   "valve_healthy_over_threshold": 1,
+   "faults_recognised_per_multiple_cycle": {
+    "1": 280,
+    "2": 446,
+    "3": 578,
+    "4": 314
+   },
+   "exact_levels_per_multiple_cycle": {
+    "1": 1,
+    "2": 126,
+    "3": 751,
+    "4": 740
+   },
+   "true_faults_over_threshold_per_multiple_cycle": {
+    "0": 1,
+    "1": 343,
+    "2": 484,
+    "3": 520,
+    "4": 270
+   },
+   "mean_faults_recognised": 2.5723,
+   "mean_true_faults_over_threshold": 2.4419,
+   "backend_next_step_multiple": {
+    "escalate": 1274,
+    "approval": 334,
+    "clarify": 10
+   },
+   "backend_next_step_not_multiple": {
+    "approval": 432,
+    "escalate": 76,
+    "clarify": 76,
+    "normal": 3
+   },
+   "backend_state_multiple": {
+    "kritis": 1061,
+    "waspada": 556,
+    "normal": 1
+   }
+  },
+  "C": {
+   "n": 2205,
+   "n_multiple": 1618,
+   "n_not_multiple": 587,
+   "multiple_detected": 1352,
+   "multiple_false_alarms": 4,
+   "flagged_with_two_true_faults_over_threshold": 1352,
+   "valve_faulty": 1080,
+   "valve_faulty_called_healthy": 0,
+   "valve_faulty_below_threshold": 26,
+   "valve_healthy_over_threshold": 0,
+   "faults_recognised_per_multiple_cycle": {
+    "1": 232,
+    "2": 416,
+    "3": 612,
+    "4": 358
+   },
+   "exact_levels_per_multiple_cycle": {
+    "2": 85,
+    "3": 359,
+    "4": 1174
+   },
+   "true_faults_over_threshold_per_multiple_cycle": {
+    "1": 266,
+    "2": 419,
+    "3": 590,
+    "4": 343
+   },
+   "mean_faults_recognised": 2.6774,
+   "mean_true_faults_over_threshold": 2.6242,
+   "backend_next_step_multiple": {
+    "escalate": 1352,
+    "approval": 265,
+    "clarify": 1
+   },
+   "backend_next_step_not_multiple": {
+    "approval": 472,
+    "clarify": 68,
+    "escalate": 41,
+    "normal": 6
+   },
+   "backend_state_multiple": {
+    "kritis": 1064,
+    "waspada": 554
+   }
+  },
+  "D": {
+   "n": 2205,
+   "n_multiple": 1618,
+   "n_not_multiple": 587,
+   "multiple_detected": 1335,
+   "multiple_false_alarms": 4,
+   "flagged_with_two_true_faults_over_threshold": 1335,
+   "valve_faulty": 1080,
+   "valve_faulty_called_healthy": 0,
+   "valve_faulty_below_threshold": 43,
+   "valve_healthy_over_threshold": 0,
+   "faults_recognised_per_multiple_cycle": {
+    "1": 232,
+    "2": 416,
+    "3": 612,
+    "4": 358
+   },
+   "exact_levels_per_multiple_cycle": {
+    "2": 85,
+    "3": 359,
+    "4": 1174
+   },
+   "true_faults_over_threshold_per_multiple_cycle": {
+    "1": 283,
+    "2": 402,
+    "3": 590,
+    "4": 343
+   },
+   "mean_faults_recognised": 2.6774,
+   "mean_true_faults_over_threshold": 2.6137,
+   "backend_next_step_multiple": {
+    "escalate": 1335,
+    "approval": 282,
+    "clarify": 1
+   },
+   "backend_next_step_not_multiple": {
+    "approval": 468,
+    "clarify": 71,
+    "escalate": 42,
+    "normal": 6
+   },
+   "backend_state_multiple": {
+    "kritis": 1064,
+    "waspada": 554
+   }
+  },
+  "E": {
+   "n": 2205,
+   "n_multiple": 1618,
+   "n_not_multiple": 587,
+   "multiple_detected": 1355,
+   "multiple_false_alarms": 4,
+   "flagged_with_two_true_faults_over_threshold": 1355,
+   "valve_faulty": 1080,
+   "valve_faulty_called_healthy": 0,
+   "valve_faulty_below_threshold": 3,
+   "valve_healthy_over_threshold": 0,
+   "faults_recognised_per_multiple_cycle": {
+    "1": 232,
+    "2": 416,
+    "3": 612,
+    "4": 358
+   },
+   "exact_levels_per_multiple_cycle": {
+    "2": 85,
+    "3": 359,
+    "4": 1174
+   },
+   "true_faults_over_threshold_per_multiple_cycle": {
+    "1": 263,
+    "2": 410,
+    "3": 594,
+    "4": 351
+   },
+   "mean_faults_recognised": 2.6774,
+   "mean_true_faults_over_threshold": 2.6384,
+   "backend_next_step_multiple": {
+    "escalate": 1355,
+    "approval": 262,
+    "clarify": 1
+   },
+   "backend_next_step_not_multiple": {
+    "approval": 480,
+    "clarify": 67,
+    "escalate": 34,
+    "normal": 6
+   },
+   "backend_state_multiple": {
+    "kritis": 1064,
+    "waspada": 554
+   }
+  }
+ },
+ "LOCO cooler 100": {
+  "status": "NOT_EVALUABLE",
+  "reason": "tingkat cooler sehat tidak ada di data latih, jadi p_degraded cooler tidak terdefinisi"
+ },
+ "LOCO cooler 20": {
+  "A": {
+   "n": 732,
+   "n_multiple": 711,
+   "n_not_multiple": 21,
+   "multiple_detected": 285,
+   "multiple_false_alarms": 0,
+   "flagged_with_two_true_faults_over_threshold": 285,
+   "valve_faulty": 360,
+   "valve_faulty_called_healthy": 326,
+   "valve_faulty_below_threshold": 360,
+   "valve_healthy_over_threshold": 0,
+   "faults_recognised_per_multiple_cycle": {
+    "1": 375,
+    "2": 301,
+    "3": 35
+   },
+   "exact_levels_per_multiple_cycle": {
+    "0": 3,
+    "1": 247,
+    "2": 428,
+    "3": 33
+   },
+   "true_faults_over_threshold_per_multiple_cycle": {
+    "0": 8,
+    "1": 418,
+    "2": 285
+   },
+   "mean_faults_recognised": 1.5218,
+   "mean_true_faults_over_threshold": 1.3896,
+   "backend_next_step_multiple": {
+    "approval": 420,
+    "escalate": 291
+   },
+   "backend_next_step_not_multiple": {
+    "approval": 21
+   },
+   "backend_state_multiple": {
+    "kritis": 711
+   }
+  },
+  "B": {
+   "n": 732,
+   "n_multiple": 711,
+   "n_not_multiple": 21,
+   "multiple_detected": 307,
+   "multiple_false_alarms": 0,
+   "flagged_with_two_true_faults_over_threshold": 307,
+   "valve_faulty": 360,
+   "valve_faulty_called_healthy": 80,
+   "valve_faulty_below_threshold": 200,
+   "valve_healthy_over_threshold": 0,
+   "faults_recognised_per_multiple_cycle": {
+    "1": 336,
+    "2": 133,
+    "3": 242
+   },
+   "exact_levels_per_multiple_cycle": {
+    "1": 63,
+    "2": 559,
+    "3": 89
+   },
+   "true_faults_over_threshold_per_multiple_cycle": {
+    "0": 8,
+    "1": 396,
+    "2": 169,
+    "3": 138
+   },
+   "mean_faults_recognised": 1.8678,
+   "mean_true_faults_over_threshold": 1.6146,
+   "backend_next_step_multiple": {
+    "approval": 400,
+    "escalate": 311
+   },
+   "backend_next_step_not_multiple": {
+    "approval": 21
+   },
+   "backend_state_multiple": {
+    "kritis": 711
+   }
+  },
+  "C": {
+   "n": 732,
+   "n_multiple": 711,
+   "n_not_multiple": 21,
+   "multiple_detected": 387,
+   "multiple_false_alarms": 0,
+   "flagged_with_two_true_faults_over_threshold": 387,
+   "valve_faulty": 360,
+   "valve_faulty_called_healthy": 0,
+   "valve_faulty_below_threshold": 120,
+   "valve_healthy_over_threshold": 0,
+   "faults_recognised_per_multiple_cycle": {
+    "1": 257,
+    "2": 211,
+    "3": 243
+   },
+   "exact_levels_per_multiple_cycle": {
+    "1": 3,
+    "2": 599,
+    "3": 109
+   },
+   "true_faults_over_threshold_per_multiple_cycle": {
+    "0": 8,
+    "1": 316,
+    "2": 249,
+    "3": 138
+   },
+   "mean_faults_recognised": 1.9803,
+   "mean_true_faults_over_threshold": 1.7271,
+   "backend_next_step_multiple": {
+    "escalate": 392,
+    "approval": 319
+   },
+   "backend_next_step_not_multiple": {
+    "approval": 21
+   },
+   "backend_state_multiple": {
+    "kritis": 711
+   }
+  },
+  "D": {
+   "n": 732,
+   "n_multiple": 711,
+   "n_not_multiple": 21,
+   "multiple_detected": 387,
+   "multiple_false_alarms": 0,
+   "flagged_with_two_true_faults_over_threshold": 387,
+   "valve_faulty": 360,
+   "valve_faulty_called_healthy": 1,
+   "valve_faulty_below_threshold": 120,
+   "valve_healthy_over_threshold": 0,
+   "faults_recognised_per_multiple_cycle": {
+    "1": 258,
+    "2": 210,
+    "3": 243
+   },
+   "exact_levels_per_multiple_cycle": {
+    "1": 4,
+    "2": 598,
+    "3": 109
+   },
+   "true_faults_over_threshold_per_multiple_cycle": {
+    "0": 8,
+    "1": 316,
+    "2": 249,
+    "3": 138
+   },
+   "mean_faults_recognised": 1.9789,
+   "mean_true_faults_over_threshold": 1.7271,
+   "backend_next_step_multiple": {
+    "escalate": 391,
+    "approval": 320
+   },
+   "backend_next_step_not_multiple": {
+    "approval": 21
+   },
+   "backend_state_multiple": {
+    "kritis": 711
+   }
+  },
+  "E": {
+   "n": 732,
+   "n_multiple": 711,
+   "n_not_multiple": 21,
+   "multiple_detected": 387,
+   "multiple_false_alarms": 0,
+   "flagged_with_two_true_faults_over_threshold": 387,
+   "valve_faulty": 360,
+   "valve_faulty_called_healthy": 0,
+   "valve_faulty_below_threshold": 107,
+   "valve_healthy_over_threshold": 0,
+   "faults_recognised_per_multiple_cycle": {
+    "1": 257,
+    "2": 211,
+    "3": 243
+   },
+   "exact_levels_per_multiple_cycle": {
+    "1": 3,
+    "2": 599,
+    "3": 109
+   },
+   "true_faults_over_threshold_per_multiple_cycle": {
+    "0": 8,
+    "1": 316,
+    "2": 236,
+    "3": 151
+   },
+   "mean_faults_recognised": 1.9803,
+   "mean_true_faults_over_threshold": 1.7454,
+   "backend_next_step_multiple": {
+    "escalate": 393,
+    "approval": 318
+   },
+   "backend_next_step_not_multiple": {
+    "approval": 21
+   },
+   "backend_state_multiple": {
+    "kritis": 711
+   }
+  }
+ },
+ "LOCO cooler 3": {
+  "A": {
+   "n": 732,
+   "n_multiple": 511,
+   "n_not_multiple": 221,
+   "multiple_detected": 271,
+   "multiple_false_alarms": 196,
+   "flagged_with_two_true_faults_over_threshold": 163,
+   "valve_faulty": 360,
+   "valve_faulty_called_healthy": 360,
+   "valve_faulty_below_threshold": 360,
+   "valve_healthy_over_threshold": 0,
+   "faults_recognised_per_multiple_cycle": {
+    "1": 32,
+    "2": 257,
+    "3": 222
+   },
+   "exact_levels_per_multiple_cycle": {
+    "0": 112,
+    "1": 232,
+    "2": 136,
+    "3": 31
+   },
+   "true_faults_over_threshold_per_multiple_cycle": {
+    "1": 348,
+    "2": 163
+   },
+   "mean_faults_recognised": 2.3718,
+   "mean_true_faults_over_threshold": 1.319,
+   "backend_next_step_multiple": {
+    "escalate": 511
+   },
+   "backend_next_step_not_multiple": {
+    "escalate": 197,
+    "approval": 19,
+    "clarify": 5
+   },
+   "backend_state_multiple": {
+    "kritis": 511
+   }
+  },
+  "B": {
+   "n": 732,
+   "n_multiple": 511,
+   "n_not_multiple": 221,
+   "multiple_detected": 271,
+   "multiple_false_alarms": 196,
+   "flagged_with_two_true_faults_over_threshold": 163,
+   "valve_faulty": 360,
+   "valve_faulty_called_healthy": 360,
+   "valve_faulty_below_threshold": 360,
+   "valve_healthy_over_threshold": 0,
+   "faults_recognised_per_multiple_cycle": {
+    "1": 32,
+    "2": 257,
+    "3": 222
+   },
+   "exact_levels_per_multiple_cycle": {
+    "0": 112,
+    "1": 232,
+    "2": 136,
+    "3": 31
+   },
+   "true_faults_over_threshold_per_multiple_cycle": {
+    "1": 348,
+    "2": 163
+   },
+   "mean_faults_recognised": 2.3718,
+   "mean_true_faults_over_threshold": 1.319,
+   "backend_next_step_multiple": {
+    "escalate": 511
+   },
+   "backend_next_step_not_multiple": {
+    "escalate": 197,
+    "approval": 19,
+    "clarify": 5
+   },
+   "backend_state_multiple": {
+    "kritis": 511
+   }
+  },
+  "C": {
+   "n": 732,
+   "n_multiple": 511,
+   "n_not_multiple": 221,
+   "multiple_detected": 386,
+   "multiple_false_alarms": 196,
+   "flagged_with_two_true_faults_over_threshold": 335,
+   "valve_faulty": 360,
+   "valve_faulty_called_healthy": 31,
+   "valve_faulty_below_threshold": 120,
+   "valve_healthy_over_threshold": 0,
+   "faults_recognised_per_multiple_cycle": {
+    "1": 1,
+    "2": 137,
+    "3": 226,
+    "4": 147
+   },
+   "exact_levels_per_multiple_cycle": {
+    "0": 4,
+    "1": 160,
+    "2": 275,
+    "3": 72
+   },
+   "true_faults_over_threshold_per_multiple_cycle": {
+    "1": 176,
+    "2": 267,
+    "3": 68
+   },
+   "mean_faults_recognised": 3.0157,
+   "mean_true_faults_over_threshold": 1.7886,
+   "backend_next_step_multiple": {
+    "escalate": 511
+   },
+   "backend_next_step_not_multiple": {
+    "escalate": 197,
+    "approval": 19,
+    "clarify": 5
+   },
+   "backend_state_multiple": {
+    "kritis": 511
+   }
+  },
+  "D": {
+   "n": 732,
+   "n_multiple": 511,
+   "n_not_multiple": 221,
+   "multiple_detected": 333,
+   "multiple_false_alarms": 196,
+   "flagged_with_two_true_faults_over_threshold": 238,
+   "valve_faulty": 360,
+   "valve_faulty_called_healthy": 99,
+   "valve_faulty_below_threshold": 259,
+   "valve_healthy_over_threshold": 0,
+   "faults_recognised_per_multiple_cycle": {
+    "1": 11,
+    "2": 158,
+    "3": 222,
+    "4": 120
+   },
+   "exact_levels_per_multiple_cycle": {
+    "0": 24,
+    "1": 184,
+    "2": 235,
+    "3": 68
+   },
+   "true_faults_over_threshold_per_multiple_cycle": {
+    "1": 273,
+    "2": 212,
+    "3": 26
+   },
+   "mean_faults_recognised": 2.8826,
+   "mean_true_faults_over_threshold": 1.5166,
+   "backend_next_step_multiple": {
+    "escalate": 511
+   },
+   "backend_next_step_not_multiple": {
+    "escalate": 197,
+    "approval": 19,
+    "clarify": 5
+   },
+   "backend_state_multiple": {
+    "kritis": 511
+   }
+  },
+  "E": {
+   "n": 732,
+   "n_multiple": 511,
+   "n_not_multiple": 221,
+   "multiple_detected": 405,
+   "multiple_false_alarms": 196,
+   "flagged_with_two_true_faults_over_threshold": 354,
+   "valve_faulty": 360,
+   "valve_faulty_called_healthy": 19,
+   "valve_faulty_below_threshold": 95,
+   "valve_healthy_over_threshold": 0,
+   "faults_recognised_per_multiple_cycle": {
+    "1": 2,
+    "2": 127,
+    "3": 231,
+    "4": 151
+   },
+   "exact_levels_per_multiple_cycle": {
+    "0": 5,
+    "1": 157,
+    "2": 266,
+    "3": 83
+   },
+   "true_faults_over_threshold_per_multiple_cycle": {
+    "1": 157,
+    "2": 280,
+    "3": 74
+   },
+   "mean_faults_recognised": 3.0391,
+   "mean_true_faults_over_threshold": 1.8376,
+   "backend_next_step_multiple": {
+    "escalate": 511
+   },
+   "backend_next_step_not_multiple": {
+    "escalate": 197,
+    "approval": 19,
+    "clarify": 5
+   },
+   "backend_state_multiple": {
+    "kritis": 511
+   }
+  }
+ },
+ "CHRONO": {
+  "A": {
+   "n": 552,
+   "n_multiple": 396,
+   "n_not_multiple": 156,
+   "multiple_detected": 0,
+   "multiple_false_alarms": 0,
+   "flagged_with_two_true_faults_over_threshold": 0,
+   "valve_faulty": 360,
+   "valve_faulty_called_healthy": 360,
+   "valve_faulty_below_threshold": 360,
+   "valve_healthy_over_threshold": 0,
+   "faults_recognised_per_multiple_cycle": {
+    "0": 39,
+    "1": 210,
+    "2": 147
+   },
+   "exact_levels_per_multiple_cycle": {
+    "1": 97,
+    "2": 176,
+    "3": 109,
+    "4": 14
+   },
+   "true_faults_over_threshold_per_multiple_cycle": {
+    "0": 60,
+    "1": 336
+   },
+   "mean_faults_recognised": 1.2727,
+   "mean_true_faults_over_threshold": 0.8485,
+   "backend_next_step_multiple": {
+    "approval": 396
+   },
+   "backend_next_step_not_multiple": {
+    "approval": 156
+   },
+   "backend_state_multiple": {
+    "kritis": 396
+   }
+  },
+  "B": {
+   "n": 552,
+   "n_multiple": 396,
+   "n_not_multiple": 156,
+   "multiple_detected": 160,
+   "multiple_false_alarms": 0,
+   "flagged_with_two_true_faults_over_threshold": 120,
+   "valve_faulty": 360,
+   "valve_faulty_called_healthy": 108,
+   "valve_faulty_below_threshold": 200,
+   "valve_healthy_over_threshold": 0,
+   "faults_recognised_per_multiple_cycle": {
+    "0": 10,
+    "1": 137,
+    "2": 138,
+    "3": 111
+   },
+   "exact_levels_per_multiple_cycle": {
+    "1": 31,
+    "2": 131,
+    "3": 179,
+    "4": 55
+   },
+   "true_faults_over_threshold_per_multiple_cycle": {
+    "0": 20,
+    "1": 256,
+    "2": 120
+   },
+   "mean_faults_recognised": 1.8838,
+   "mean_true_faults_over_threshold": 1.2525,
+   "backend_next_step_multiple": {
+    "approval": 236,
+    "escalate": 160
+   },
+   "backend_next_step_not_multiple": {
+    "approval": 156
+   },
+   "backend_state_multiple": {
+    "kritis": 396
+   }
+  },
+  "C": {
+   "n": 552,
+   "n_multiple": 396,
+   "n_not_multiple": 156,
+   "multiple_detected": 24,
+   "multiple_false_alarms": 0,
+   "flagged_with_two_true_faults_over_threshold": 17,
+   "valve_faulty": 360,
+   "valve_faulty_called_healthy": 102,
+   "valve_faulty_below_threshold": 336,
+   "valve_healthy_over_threshold": 0,
+   "faults_recognised_per_multiple_cycle": {
+    "0": 11,
+    "1": 110,
+    "2": 193,
+    "3": 82
+   },
+   "exact_levels_per_multiple_cycle": {
+    "1": 30,
+    "2": 122,
+    "3": 180,
+    "4": 64
+   },
+   "true_faults_over_threshold_per_multiple_cycle": {
+    "0": 53,
+    "1": 326,
+    "2": 17
+   },
+   "mean_faults_recognised": 1.8737,
+   "mean_true_faults_over_threshold": 0.9091,
+   "backend_next_step_multiple": {
+    "approval": 372,
+    "escalate": 24
+   },
+   "backend_next_step_not_multiple": {
+    "approval": 156
+   },
+   "backend_state_multiple": {
+    "kritis": 396
+   }
+  },
+  "D": {
+   "n": 552,
+   "n_multiple": 396,
+   "n_not_multiple": 156,
+   "multiple_detected": 0,
+   "multiple_false_alarms": 0,
+   "flagged_with_two_true_faults_over_threshold": 0,
+   "valve_faulty": 360,
+   "valve_faulty_called_healthy": 198,
+   "valve_faulty_below_threshold": 360,
+   "valve_healthy_over_threshold": 0,
+   "faults_recognised_per_multiple_cycle": {
+    "0": 18,
+    "1": 150,
+    "2": 184,
+    "3": 44
+   },
+   "exact_levels_per_multiple_cycle": {
+    "1": 52,
+    "2": 145,
+    "3": 160,
+    "4": 39
+   },
+   "true_faults_over_threshold_per_multiple_cycle": {
+    "0": 60,
+    "1": 336
+   },
+   "mean_faults_recognised": 1.6414,
+   "mean_true_faults_over_threshold": 0.8485,
+   "backend_next_step_multiple": {
+    "approval": 396
+   },
+   "backend_next_step_not_multiple": {
+    "approval": 156
+   },
+   "backend_state_multiple": {
+    "kritis": 396
+   }
+  },
+  "E": {
+   "n": 552,
+   "n_multiple": 396,
+   "n_not_multiple": 156,
+   "multiple_detected": 148,
+   "multiple_false_alarms": 11,
+   "flagged_with_two_true_faults_over_threshold": 118,
+   "valve_faulty": 360,
+   "valve_faulty_called_healthy": 0,
+   "valve_faulty_below_threshold": 201,
+   "valve_healthy_over_threshold": 0,
+   "faults_recognised_per_multiple_cycle": {
+    "1": 69,
+    "2": 216,
+    "3": 111
+   },
+   "exact_levels_per_multiple_cycle": {
+    "2": 119,
+    "3": 184,
+    "4": 93
+   },
+   "true_faults_over_threshold_per_multiple_cycle": {
+    "0": 30,
+    "1": 248,
+    "2": 118
+   },
+   "mean_faults_recognised": 2.1061,
+   "mean_true_faults_over_threshold": 1.2222,
+   "backend_next_step_multiple": {
+    "approval": 248,
+    "escalate": 148
+   },
+   "backend_next_step_not_multiple": {
+    "approval": 145,
+    "escalate": 11
+   },
+   "backend_state_multiple": {
+    "kritis": 396
+   }
+  }
+ }
+}

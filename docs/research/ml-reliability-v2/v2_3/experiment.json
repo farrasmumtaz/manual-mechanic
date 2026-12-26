@@ -1,0 +1,238 @@
+{
+ "dataset_sha256": "f3070f7ab4963013012043fad5685b97a38f2d10ec83a56e652613bf0bd02e67",
+ "configs": {
+  "A": "34 fitur mean/std",
+  "B": "per detik",
+  "C": "transien 9 sensor",
+  "D": "A + C",
+  "E": "transien PS1-3, FS1"
+ },
+ "seeds": [
+  42,
+  1,
+  2,
+  3
+ ],
+ "forest": {
+  "bootstrap": true,
+  "ccp_alpha": 0.0,
+  "class_weight": "balanced",
+  "criterion": "gini",
+  "max_depth": null,
+  "max_features": "sqrt",
+  "max_leaf_nodes": null,
+  "max_samples": null,
+  "min_impurity_decrease": 0.0,
+  "min_samples_leaf": 1,
+  "min_samples_split": 2,
+  "min_weight_fraction_leaf": 0.0,
+  "monotonic_cst": null,
+  "n_estimators": 250,
+  "n_jobs": -1,
+  "oob_score": false,
+  "random_state": 42,
+  "verbose": 0,
+  "warm_start": false
+ },
+ "events_per_fold_s": {
+  "GROUP": [
+   [
+    9.3,
+    18.9,
+    28.9,
+    38.9,
+    48.9
+   ],
+   [
+    9.3,
+    18.9,
+    28.9,
+    38.9,
+    48.9
+   ],
+   [
+    9.3,
+    18.9,
+    28.9,
+    38.9,
+    48.9
+   ],
+   [
+    9.3,
+    18.9,
+    28.9,
+    38.9,
+    48.9
+   ],
+   [
+    9.3,
+    18.9,
+    28.9,
+    38.9,
+    48.9
+   ]
+  ],
+  "LOCO": [
+   [
+    9.3,
+    18.9,
+    28.9,
+    38.9,
+    48.9
+   ],
+   [
+    9.3,
+    18.9,
+    28.9,
+    38.9,
+    48.9
+   ],
+   [
+    9.3,
+    18.9,
+    28.9,
+    38.9,
+    48.9
+   ]
+  ],
+  "CHRONO": [
+   [
+    9.3,
+    18.9,
+    28.9,
+    38.9,
+    48.9
+   ]
+  ]
+ },
+ "fold_sha256": {
+  "GROUP": "d38c6f954c2c6ef5",
+  "LOCO": "4a17f4c602b727c3",
+  "CHRONO": "ce9e2f82c6b6514c"
+ },
+ "n_fits": 180,
+ "cost": {
+  "A": {
+   "n_features": 34,
+   "forest_ms_per_cycle": 26.5439,
+   "feature_ms_per_cycle": null,
+   "raw_values_needed_per_cycle": 0
+  },
+  "B": {
+   "n_features": 1020,
+   "forest_ms_per_cycle": 26.6996,
+   "feature_ms_per_cycle": 0.3496,
+   "raw_values_needed_per_cycle": 1020
+  },
+  "C": {
+   "n_features": 450,
+   "forest_ms_per_cycle": 26.761,
+   "feature_ms_per_cycle": 3.3948,
+   "raw_values_needed_per_cycle": 43200
+  },
+  "D": {
+   "n_features": 484,
+   "forest_ms_per_cycle": 28.1915,
+   "feature_ms_per_cycle": 4.0717,
+   "raw_values_needed_per_cycle": 43200
+  },
+  "E": {
+   "n_features": 200,
+   "forest_ms_per_cycle": 27.1581,
+   "feature_ms_per_cycle": 1.7793,
+   "raw_values_needed_per_cycle": 18600
+  }
+ },
+ "top_features": {
+  "C, cooler 100 disisihkan": {
+   "PS3 @9.3s waktu_respons_50": 0.1039,
+   "PS2 @9.3s waktu_respons_50": 0.0987,
+   "PS2 @9.3s settling_time": 0.0822,
+   "PS1 @9.3s waktu_respons_50": 0.075,
+   "PS2 @9.3s luas": 0.0659,
+   "FS1 @9.3s waktu_respons_50": 0.0537,
+   "EPS1 @9.3s luas": 0.0511,
+   "EPS1 @9.3s waktu_respons_50": 0.0427
+  },
+  "C, cooler 20 disisihkan": {
+   "PS2 @9.3s waktu_respons_50": 0.0991,
+   "PS3 @9.3s waktu_respons_50": 0.0894,
+   "PS1 @9.3s waktu_respons_50": 0.0773,
+   "PS2 @9.3s settling_time": 0.0733,
+   "EPS1 @9.3s waktu_respons_50": 0.0588,
+   "FS1 @9.3s waktu_respons_50": 0.0534,
+   "PS2 @9.3s luas": 0.0528,
+   "EPS1 @9.3s luas": 0.0407
+  },
+  "C, cooler 3 disisihkan": {
+   "PS2 @9.3s waktu_respons_50": 0.0962,
+   "PS3 @9.3s waktu_respons_50": 0.0909,
+   "PS2 @9.3s settling_time": 0.0852,
+   "PS2 @9.3s luas": 0.0731,
+   "PS1 @9.3s waktu_respons_50": 0.0698,
+   "FS1 @9.3s waktu_respons_50": 0.0551,
+   "EPS1 @9.3s waktu_respons_50": 0.0546,
+   "EPS1 @9.3s luas": 0.0474
+  },
+  "D, cooler 100 disisihkan": {
+   "PS1 @9.3s waktu_respons_50": 0.0926,
+   "PS2 @9.3s waktu_respons_50": 0.0841,
+   "PS2 @9.3s luas": 0.0827,
+   "PS3 @9.3s waktu_respons_50": 0.0794,
+   "PS2 @9.3s settling_time": 0.0739,
+   "FS1 @9.3s waktu_respons_50": 0.0538,
+   "EPS1 @9.3s waktu_respons_50": 0.0487,
+   "EPS1 @9.3s luas": 0.0465
+  },
+  "D, cooler 20 disisihkan": {
+   "PS2 @9.3s waktu_respons_50": 0.1003,
+   "PS1 @9.3s waktu_respons_50": 0.0843,
+   "PS3 @9.3s waktu_respons_50": 0.0809,
+   "PS2 @9.3s settling_time": 0.0635,
+   "EPS1 @9.3s waktu_respons_50": 0.058,
+   "PS2 @9.3s luas": 0.0566,
+   "FS1 @9.3s waktu_respons_50": 0.0553,
+   "EPS1 @9.3s luas": 0.0423
+  },
+  "D, cooler 3 disisihkan": {
+   "PS1 @9.3s waktu_respons_50": 0.0958,
+   "PS2 @9.3s waktu_respons_50": 0.0923,
+   "PS2 @9.3s luas": 0.0784,
+   "PS2 @9.3s settling_time": 0.0745,
+   "PS3 @9.3s waktu_respons_50": 0.0694,
+   "FS1 @9.3s waktu_respons_50": 0.0549,
+   "EPS1 @9.3s waktu_respons_50": 0.0518,
+   "EPS1 @9.3s luas": 0.0452
+  },
+  "E, cooler 100 disisihkan": {
+   "PS3 @9.3s waktu_respons_50": 0.1205,
+   "PS1 @9.3s waktu_respons_50": 0.1144,
+   "PS2 @9.3s waktu_respons_50": 0.1099,
+   "PS2 @9.3s luas": 0.1053,
+   "PS2 @9.3s settling_time": 0.0877,
+   "FS1 @9.3s waktu_respons_50": 0.0694,
+   "PS2 @9.3s slope_maks": 0.047,
+   "PS1 @9.3s luas": 0.0452
+  },
+  "E, cooler 20 disisihkan": {
+   "PS2 @9.3s waktu_respons_50": 0.1223,
+   "PS1 @9.3s waktu_respons_50": 0.1197,
+   "PS3 @9.3s waktu_respons_50": 0.109,
+   "FS1 @9.3s waktu_respons_50": 0.0829,
+   "PS2 @9.3s settling_time": 0.0817,
+   "PS2 @9.3s luas": 0.0686,
+   "FS1 @9.3s luas": 0.0465,
+   "PS1 @9.3s luas": 0.0444
+  },
+  "E, cooler 3 disisihkan": {
+   "PS1 @9.3s waktu_respons_50": 0.1144,
+   "PS3 @9.3s waktu_respons_50": 0.1073,
+   "PS2 @9.3s luas": 0.1006,
+   "PS2 @9.3s waktu_respons_50": 0.0995,
+   "PS2 @9.3s settling_time": 0.0982,
+   "FS1 @9.3s waktu_respons_50": 0.0651,
+   "PS1 @9.3s luas": 0.0512,
+   "PS2 @9.3s slope_maks": 0.0472
+  }
+ }
+}

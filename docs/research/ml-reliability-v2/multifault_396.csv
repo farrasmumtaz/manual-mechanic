@@ -1,0 +1,397 @@
+cycle_id,truth_cooler,truth_valve,truth_pump,truth_accumulator,pred_cooler,pred_valve,pred_pump,pred_accumulator,p_degraded_cooler,p_degraded_valve,p_degraded_pump,p_degraded_accumulator,confidence_cooler,confidence_valve,confidence_pump,confidence_accumulator,anomaly_score,is_anomaly,n_faults,n_faults_recognised,n_over_threshold,over_threshold,missed_components,false_alarm_components,condition_seen_in_training,backend_label,backend_label_confidence,backend_multiple_faults,backend_risk,backend_state,backend_next_step,error_category
+1675,100,73,2,130,100,100,2,90,0.008,0.132,0.66,0.988,0.992,0.868,0.456,0.916,-0.6013,True,2,1,1,accumulator,valve,accumulator,False,accumulator,0.9637,,tinggi,kritis,approval,ada gangguan terlewat dan alarm palsu
+1676,100,73,2,130,100,100,2,90,0.008,0.136,0.676,0.992,0.992,0.864,0.464,0.908,-0.5796,True,2,1,1,accumulator,valve,accumulator,False,accumulator,0.9744,,tinggi,kritis,approval,ada gangguan terlewat dan alarm palsu
+1677,100,73,2,130,100,100,2,90,0.008,0.136,0.68,0.992,0.992,0.864,0.464,0.908,-0.6014,True,2,1,1,accumulator,valve,accumulator,False,accumulator,0.9741,,tinggi,kritis,approval,ada gangguan terlewat dan alarm palsu
+1678,100,73,2,130,100,100,2,90,0.008,0.136,0.68,0.992,0.992,0.864,0.472,0.9,-0.5927,True,2,1,1,accumulator,valve,accumulator,False,accumulator,0.9741,,tinggi,kritis,approval,ada gangguan terlewat dan alarm palsu
+1679,100,73,2,130,100,100,2,90,0.008,0.14,0.68,0.992,0.992,0.86,0.492,0.908,-0.5953,True,2,1,1,accumulator,valve,accumulator,False,accumulator,0.9741,,tinggi,kritis,approval,ada gangguan terlewat dan alarm palsu
+1680,100,73,2,130,100,100,2,90,0.008,0.132,0.68,0.992,0.992,0.868,0.492,0.9,-0.5969,True,2,1,1,accumulator,valve,accumulator,False,accumulator,0.9742,,tinggi,kritis,approval,ada gangguan terlewat dan alarm palsu
+1681,100,73,2,130,100,100,2,90,0.008,0.14,0.684,0.984,0.992,0.86,0.476,0.896,-0.5965,True,2,1,1,accumulator,valve,accumulator,False,accumulator,0.9486,,tinggi,kritis,approval,ada gangguan terlewat dan alarm palsu
+1682,100,73,2,130,100,100,2,90,0.008,0.136,0.692,0.988,0.992,0.864,0.488,0.904,-0.6003,True,2,1,1,accumulator,valve,accumulator,False,accumulator,0.9602,,tinggi,kritis,approval,ada gangguan terlewat dan alarm palsu
+1683,100,73,2,130,100,100,2,90,0.008,0.132,0.68,0.992,0.992,0.868,0.484,0.908,-0.6007,True,2,1,1,accumulator,valve,accumulator,False,accumulator,0.9742,,tinggi,kritis,approval,ada gangguan terlewat dan alarm palsu
+1684,100,73,2,130,100,100,2,90,0.008,0.136,0.676,0.992,0.992,0.864,0.472,0.912,-0.5827,True,2,1,1,accumulator,valve,accumulator,False,accumulator,0.9744,,tinggi,kritis,approval,ada gangguan terlewat dan alarm palsu
+1685,100,80,2,130,100,100,0,90,0.008,0.128,0.656,0.992,0.992,0.872,0.344,0.932,-0.5814,True,2,0,1,accumulator,valve+pump,accumulator,False,accumulator,0.9759,,tinggi,kritis,approval,ada gangguan terlewat dan alarm palsu
+1686,100,80,2,130,100,100,2,90,0.008,0.132,0.656,0.992,0.992,0.868,0.352,0.924,-0.5945,True,2,1,1,accumulator,valve,accumulator,False,accumulator,0.9759,,tinggi,kritis,approval,ada gangguan terlewat dan alarm palsu
+1687,100,80,2,130,100,100,2,90,0.008,0.132,0.656,0.992,0.992,0.868,0.348,0.924,-0.5901,True,2,1,1,accumulator,valve,accumulator,False,accumulator,0.9759,,tinggi,kritis,approval,ada gangguan terlewat dan alarm palsu
+1688,100,80,2,130,100,100,0,90,0.008,0.128,0.636,0.992,0.992,0.872,0.364,0.932,-0.5789,True,2,0,1,accumulator,valve+pump,accumulator,False,accumulator,0.9771,,tinggi,kritis,approval,ada gangguan terlewat dan alarm palsu
+1689,100,80,2,130,100,100,0,90,0.008,0.14,0.66,0.992,0.992,0.86,0.34,0.916,-0.5772,True,2,0,1,accumulator,valve+pump,accumulator,False,accumulator,0.9755,,tinggi,kritis,approval,ada gangguan terlewat dan alarm palsu
+1690,100,80,2,130,100,100,0,90,0.008,0.132,0.636,0.992,0.992,0.868,0.364,0.932,-0.5823,True,2,0,1,accumulator,valve+pump,accumulator,False,accumulator,0.9771,,tinggi,kritis,approval,ada gangguan terlewat dan alarm palsu
+1691,100,80,2,130,100,100,0,90,0.008,0.136,0.66,0.992,0.992,0.864,0.34,0.92,-0.5901,True,2,0,1,accumulator,valve+pump,accumulator,False,accumulator,0.9756,,tinggi,kritis,approval,ada gangguan terlewat dan alarm palsu
+1692,100,80,2,130,100,100,2,90,0.008,0.14,0.672,0.992,0.992,0.86,0.356,0.912,-0.5741,True,2,1,1,accumulator,valve,accumulator,False,accumulator,0.9747,,tinggi,kritis,approval,ada gangguan terlewat dan alarm palsu
+1693,100,80,2,130,100,100,2,90,0.008,0.136,0.656,0.992,0.992,0.864,0.348,0.916,-0.567,False,2,1,1,accumulator,valve,accumulator,False,accumulator,0.9758,,tinggi,kritis,approval,ada gangguan terlewat dan alarm palsu
+1694,100,80,2,130,100,100,0,90,0.008,0.14,0.66,0.992,0.992,0.86,0.34,0.916,-0.5649,False,2,0,1,accumulator,valve+pump,accumulator,False,accumulator,0.9755,,tinggi,kritis,approval,ada gangguan terlewat dan alarm palsu
+1695,100,90,2,130,100,100,0,90,0.008,0.136,0.656,0.992,0.992,0.864,0.344,0.928,-0.5692,True,2,0,1,accumulator,valve+pump,accumulator,False,accumulator,0.9758,,tinggi,kritis,approval,ada gangguan terlewat dan alarm palsu
+1696,100,90,2,130,100,100,2,90,0.008,0.136,0.672,0.992,0.992,0.864,0.348,0.916,-0.5695,True,2,1,1,accumulator,valve,accumulator,False,accumulator,0.9747,,tinggi,kritis,approval,ada gangguan terlewat dan alarm palsu
+1697,100,90,2,130,100,100,0,90,0.008,0.14,0.66,0.992,0.992,0.86,0.34,0.924,-0.5807,True,2,0,1,accumulator,valve+pump,accumulator,False,accumulator,0.9755,,tinggi,kritis,approval,ada gangguan terlewat dan alarm palsu
+1698,100,90,2,130,100,100,2,90,0.008,0.136,0.672,0.992,0.992,0.864,0.352,0.916,-0.5786,True,2,1,1,accumulator,valve,accumulator,False,accumulator,0.9747,,tinggi,kritis,approval,ada gangguan terlewat dan alarm palsu
+1699,100,90,2,130,100,100,2,90,0.008,0.136,0.672,0.992,0.992,0.864,0.348,0.924,-0.5821,True,2,1,1,accumulator,valve,accumulator,False,accumulator,0.9747,,tinggi,kritis,approval,ada gangguan terlewat dan alarm palsu
+1700,100,90,2,130,100,100,0,90,0.008,0.136,0.66,0.992,0.992,0.864,0.34,0.92,-0.5765,True,2,0,1,accumulator,valve+pump,accumulator,False,accumulator,0.9756,,tinggi,kritis,approval,ada gangguan terlewat dan alarm palsu
+1701,100,90,2,130,100,100,0,90,0.008,0.14,0.66,0.992,0.992,0.86,0.34,0.924,-0.5769,True,2,0,1,accumulator,valve+pump,accumulator,False,accumulator,0.9755,,tinggi,kritis,approval,ada gangguan terlewat dan alarm palsu
+1702,100,90,2,130,100,100,2,90,0.008,0.132,0.672,0.992,0.992,0.868,0.348,0.908,-0.5818,True,2,1,1,accumulator,valve,accumulator,False,accumulator,0.9748,,tinggi,kritis,approval,ada gangguan terlewat dan alarm palsu
+1703,100,90,2,130,100,100,2,90,0.008,0.14,0.668,0.992,0.992,0.86,0.348,0.924,-0.5997,True,2,1,1,accumulator,valve,accumulator,False,accumulator,0.975,,tinggi,kritis,approval,ada gangguan terlewat dan alarm palsu
+1704,100,90,2,130,100,100,2,90,0.008,0.136,0.672,0.992,0.992,0.864,0.352,0.916,-0.5715,True,2,1,1,accumulator,valve,accumulator,False,accumulator,0.9747,,tinggi,kritis,approval,ada gangguan terlewat dan alarm palsu
+1716,100,73,1,130,100,100,0,90,0.016,0.112,0.556,0.988,0.984,0.888,0.444,0.952,-0.5834,True,2,0,1,accumulator,valve+pump,accumulator,False,accumulator,0.9717,,tinggi,kritis,approval,ada gangguan terlewat dan alarm palsu
+1717,100,73,1,130,100,100,0,90,0.008,0.112,0.556,0.992,0.992,0.888,0.444,0.956,-0.586,True,2,0,1,accumulator,valve+pump,accumulator,False,accumulator,0.9811,,tinggi,kritis,approval,ada gangguan terlewat dan alarm palsu
+1718,100,73,1,130,100,100,0,90,0.008,0.112,0.556,0.992,0.992,0.888,0.444,0.936,-0.5764,True,2,0,1,accumulator,valve+pump,accumulator,False,accumulator,0.9811,,tinggi,kritis,approval,ada gangguan terlewat dan alarm palsu
+1719,100,73,1,130,100,100,0,90,0.008,0.116,0.556,0.992,0.992,0.884,0.444,0.944,-0.5879,True,2,0,1,accumulator,valve+pump,accumulator,False,accumulator,0.9811,,tinggi,kritis,approval,ada gangguan terlewat dan alarm palsu
+1720,100,73,1,130,100,100,0,90,0.008,0.116,0.56,0.992,0.992,0.884,0.44,0.944,-0.5752,True,2,0,1,accumulator,valve+pump,accumulator,False,accumulator,0.9809,,tinggi,kritis,approval,ada gangguan terlewat dan alarm palsu
+1721,100,73,1,130,100,100,0,90,0.008,0.12,0.568,0.988,0.992,0.88,0.432,0.936,-0.5881,True,2,0,1,accumulator,valve+pump,accumulator,False,accumulator,0.971,,tinggi,kritis,approval,ada gangguan terlewat dan alarm palsu
+1722,100,73,1,130,100,100,0,90,0.008,0.116,0.56,0.996,0.992,0.884,0.44,0.964,-0.5837,True,2,0,1,accumulator,valve+pump,accumulator,False,accumulator,0.9904,,tinggi,kritis,approval,ada gangguan terlewat dan alarm palsu
+1723,100,73,1,130,100,100,0,90,0.008,0.12,0.572,0.996,0.992,0.88,0.428,0.948,-0.5924,True,2,0,1,accumulator,valve+pump,accumulator,False,accumulator,0.9901,,tinggi,kritis,approval,ada gangguan terlewat dan alarm palsu
+1724,100,73,1,130,100,100,1,90,0.032,0.176,0.608,0.988,0.968,0.824,0.432,0.896,-0.5928,True,2,1,1,accumulator,valve,accumulator,False,accumulator,0.9671,,tinggi,kritis,approval,ada gangguan terlewat dan alarm palsu
+1725,100,73,1,130,100,100,0,90,0.008,0.12,0.608,0.996,0.992,0.88,0.392,0.944,-0.5851,True,2,0,1,accumulator,valve+pump,accumulator,False,accumulator,0.9893,,tinggi,kritis,approval,ada gangguan terlewat dan alarm palsu
+1726,100,80,1,130,100,100,0,90,0.044,0.132,0.424,0.932,0.956,0.868,0.576,0.88,-0.5804,True,2,0,1,accumulator,valve+pump,accumulator,False,accumulator,0.8763,,tinggi,kritis,approval,ada gangguan terlewat dan alarm palsu
+1727,100,80,1,130,100,100,0,90,0.048,0.14,0.448,0.904,0.952,0.86,0.552,0.856,-0.6072,True,2,0,1,accumulator,valve+pump,accumulator,False,accumulator,0.823,,tinggi,kritis,approval,ada gangguan terlewat dan alarm palsu
+1728,100,80,1,130,100,100,0,90,0.008,0.116,0.5,0.996,0.992,0.884,0.5,0.948,-0.5828,True,2,0,1,accumulator,valve+pump,accumulator,False,accumulator,0.9915,,tinggi,kritis,approval,ada gangguan terlewat dan alarm palsu
+1729,100,80,1,130,100,100,0,90,0.008,0.132,0.44,0.992,0.992,0.868,0.56,0.948,-0.5783,True,2,0,1,accumulator,valve+pump,accumulator,False,accumulator,0.9846,,tinggi,kritis,approval,ada gangguan terlewat dan alarm palsu
+1730,100,80,1,130,100,100,0,90,0.044,0.124,0.436,0.932,0.956,0.876,0.564,0.88,-0.5776,True,2,0,1,accumulator,valve+pump,accumulator,False,accumulator,0.8749,,tinggi,kritis,approval,ada gangguan terlewat dan alarm palsu
+1731,100,80,1,130,100,100,0,90,0.008,0.112,0.628,0.992,0.992,0.888,0.372,0.948,-0.5784,True,2,0,1,accumulator,valve+pump,accumulator,False,accumulator,0.9777,,tinggi,kritis,approval,ada gangguan terlewat dan alarm palsu
+1732,100,80,1,130,100,100,0,90,0.044,0.128,0.436,0.932,0.956,0.872,0.564,0.884,-0.5662,False,2,0,1,accumulator,valve+pump,accumulator,False,accumulator,0.8746,,tinggi,kritis,approval,ada gangguan terlewat dan alarm palsu
+1733,100,80,1,130,100,100,0,90,0.008,0.12,0.448,0.976,0.992,0.88,0.552,0.928,-0.5736,True,2,0,1,accumulator,valve+pump,accumulator,False,accumulator,0.9541,,tinggi,kritis,approval,ada gangguan terlewat dan alarm palsu
+1734,100,80,1,130,100,100,0,90,0.044,0.132,0.436,0.932,0.956,0.868,0.564,0.884,-0.5718,True,2,0,1,accumulator,valve+pump,accumulator,False,accumulator,0.8743,,tinggi,kritis,approval,ada gangguan terlewat dan alarm palsu
+1735,100,80,1,130,100,100,0,90,0.044,0.128,0.44,0.936,0.956,0.872,0.56,0.884,-0.5682,True,2,0,1,accumulator,valve+pump,accumulator,False,accumulator,0.8808,,tinggi,kritis,approval,ada gangguan terlewat dan alarm palsu
+1736,100,90,1,130,100,100,0,90,0.032,0.124,0.396,0.968,0.968,0.876,0.604,0.924,-0.5506,False,2,0,1,accumulator,valve+pump,accumulator,False,accumulator,0.9429,,tinggi,kritis,approval,ada gangguan terlewat dan alarm palsu
+1737,100,90,1,130,100,100,0,90,0.008,0.116,0.4,0.984,0.992,0.884,0.6,0.932,-0.5644,False,2,0,1,accumulator,valve+pump,accumulator,False,accumulator,0.9715,,tinggi,kritis,approval,ada gangguan terlewat dan alarm palsu
+1738,100,90,1,130,100,100,0,90,0.008,0.128,0.4,0.996,0.992,0.872,0.6,0.948,-0.5568,False,2,0,1,accumulator,valve+pump,accumulator,False,accumulator,0.9927,,tinggi,kritis,approval,ada gangguan terlewat dan alarm palsu
+1739,100,90,1,130,100,100,0,90,0.008,0.108,0.4,1.0,0.992,0.892,0.6,0.956,-0.5804,True,2,0,1,accumulator,valve+pump,accumulator,False,accumulator,1.0,,tinggi,kritis,approval,ada gangguan terlewat dan alarm palsu
+1740,100,90,1,130,100,100,0,90,0.008,0.116,0.4,1.0,0.992,0.884,0.6,0.956,-0.5537,False,2,0,1,accumulator,valve+pump,accumulator,False,accumulator,1.0,,tinggi,kritis,approval,ada gangguan terlewat dan alarm palsu
+1741,100,90,1,130,100,100,0,90,0.008,0.108,0.408,1.0,0.992,0.892,0.592,0.952,-0.5639,False,2,0,1,accumulator,valve+pump,accumulator,False,accumulator,1.0,,tinggi,kritis,approval,ada gangguan terlewat dan alarm palsu
+1742,100,90,1,130,100,100,0,90,0.008,0.112,0.4,1.0,0.992,0.888,0.6,0.956,-0.5732,True,2,0,1,accumulator,valve+pump,accumulator,False,accumulator,1.0,,tinggi,kritis,approval,ada gangguan terlewat dan alarm palsu
+1743,100,90,1,130,100,100,0,90,0.008,0.116,0.4,1.0,0.992,0.884,0.6,0.952,-0.5547,False,2,0,1,accumulator,valve+pump,accumulator,False,accumulator,1.0,,tinggi,kritis,approval,ada gangguan terlewat dan alarm palsu
+1744,100,90,1,130,100,100,0,90,0.008,0.108,0.4,1.0,0.992,0.892,0.6,0.956,-0.5696,True,2,0,1,accumulator,valve+pump,accumulator,False,accumulator,1.0,,tinggi,kritis,approval,ada gangguan terlewat dan alarm palsu
+1745,100,90,1,130,100,100,0,90,0.008,0.112,0.4,1.0,0.992,0.888,0.6,0.956,-0.5615,False,2,0,1,accumulator,valve+pump,accumulator,False,accumulator,1.0,,tinggi,kritis,approval,ada gangguan terlewat dan alarm palsu
+1807,100,100,2,115,100,100,2,90,0.012,0.136,0.668,0.988,0.988,0.864,0.348,0.9,-0.5773,True,2,2,1,accumulator,,,False,accumulator,0.9628,,tinggi,kritis,approval,hanya salah tingkat
+1808,100,73,2,115,100,100,2,90,0.008,0.128,0.676,0.988,0.992,0.872,0.492,0.896,-0.5725,True,3,2,1,accumulator,valve,,False,accumulator,0.9621,,tinggi,kritis,approval,ada gangguan terlewat
+1809,100,73,2,115,100,100,2,90,0.008,0.14,0.676,0.992,0.992,0.86,0.488,0.9,-0.5857,True,3,2,1,accumulator,valve,,False,accumulator,0.9744,,tinggi,kritis,approval,ada gangguan terlewat
+1810,100,73,2,115,100,100,2,90,0.008,0.14,0.664,0.992,0.992,0.86,0.48,0.912,-0.5805,True,3,2,1,accumulator,valve,,False,accumulator,0.9752,,tinggi,kritis,approval,ada gangguan terlewat
+1811,100,73,2,115,100,100,2,90,0.008,0.144,0.676,0.992,0.992,0.856,0.488,0.896,-0.5884,True,3,2,1,accumulator,valve,,False,accumulator,0.9744,,tinggi,kritis,approval,ada gangguan terlewat
+1812,100,73,2,115,100,100,2,90,0.008,0.144,0.68,0.992,0.992,0.856,0.496,0.9,-0.5834,True,3,2,1,accumulator,valve,,False,accumulator,0.9741,,tinggi,kritis,approval,ada gangguan terlewat
+1813,100,73,2,115,100,100,2,90,0.008,0.14,0.68,0.992,0.992,0.86,0.492,0.904,-0.5834,True,3,2,1,accumulator,valve,,False,accumulator,0.9741,,tinggi,kritis,approval,ada gangguan terlewat
+1814,100,73,2,115,100,100,2,90,0.008,0.132,0.68,0.992,0.992,0.868,0.5,0.9,-0.5913,True,3,2,1,accumulator,valve,,False,accumulator,0.9742,,tinggi,kritis,approval,ada gangguan terlewat
+1815,100,73,2,115,100,100,2,90,0.012,0.144,0.68,0.984,0.988,0.856,0.496,0.888,-0.5877,True,3,2,1,accumulator,valve,,False,accumulator,0.949,,tinggi,kritis,approval,ada gangguan terlewat
+1816,100,73,2,115,100,100,2,90,0.02,0.136,0.68,0.988,0.98,0.864,0.504,0.896,-0.5912,True,3,2,1,accumulator,valve,,False,accumulator,0.9614,,tinggi,kritis,approval,ada gangguan terlewat
+1817,100,73,2,115,100,100,2,90,0.02,0.136,0.676,0.988,0.98,0.864,0.488,0.888,-0.5947,True,3,2,1,accumulator,valve,,False,accumulator,0.9619,,tinggi,kritis,approval,ada gangguan terlewat
+1818,100,80,2,115,100,100,2,90,0.06,0.136,0.672,0.988,0.94,0.864,0.432,0.892,-0.5921,True,3,2,1,accumulator,valve,,False,accumulator,0.9618,,tinggi,kritis,approval,ada gangguan terlewat
+1819,100,80,2,115,100,100,0,90,0.012,0.14,0.648,0.988,0.988,0.86,0.352,0.916,-0.5794,True,3,1,1,accumulator,valve+pump,,False,accumulator,0.9647,,tinggi,kritis,approval,ada gangguan terlewat
+1820,100,80,2,115,100,100,2,90,0.02,0.14,0.668,0.988,0.98,0.86,0.372,0.9,-0.5774,True,3,2,1,accumulator,valve,,False,accumulator,0.9626,,tinggi,kritis,approval,ada gangguan terlewat
+1821,100,80,2,115,100,100,2,90,0.012,0.136,0.672,0.988,0.988,0.864,0.392,0.896,-0.5856,True,3,2,1,accumulator,valve,,False,accumulator,0.9624,,tinggi,kritis,approval,ada gangguan terlewat
+1822,100,80,2,115,100,100,2,90,0.072,0.132,0.664,0.988,0.928,0.868,0.376,0.896,-0.5695,True,3,2,1,accumulator,valve,,False,accumulator,0.9625,,tinggi,kritis,approval,ada gangguan terlewat
+1823,100,80,2,115,100,100,2,90,0.072,0.144,0.668,0.988,0.928,0.856,0.356,0.904,-0.5697,True,3,2,1,accumulator,valve,,False,accumulator,0.9619,,tinggi,kritis,approval,ada gangguan terlewat
+1824,100,80,2,115,100,100,2,90,0.008,0.132,0.656,0.988,0.992,0.868,0.356,0.908,-0.5736,True,3,2,1,accumulator,valve,,False,accumulator,0.9641,,tinggi,kritis,approval,ada gangguan terlewat
+1825,100,80,2,115,100,100,2,90,0.008,0.136,0.668,0.988,0.992,0.864,0.376,0.896,-0.5723,True,3,2,1,accumulator,valve,,False,accumulator,0.9628,,tinggi,kritis,approval,ada gangguan terlewat
+1826,100,80,2,115,100,100,2,90,0.008,0.132,0.66,0.988,0.992,0.868,0.368,0.904,-0.5807,True,3,2,1,accumulator,valve,,False,accumulator,0.9637,,tinggi,kritis,approval,ada gangguan terlewat
+1827,100,80,2,115,100,100,0,90,0.008,0.132,0.652,0.988,0.992,0.868,0.348,0.908,-0.5737,True,3,1,1,accumulator,valve+pump,,False,accumulator,0.9645,,tinggi,kritis,approval,ada gangguan terlewat
+1828,100,90,2,115,100,100,2,90,0.008,0.132,0.668,0.988,0.992,0.868,0.352,0.896,-0.5713,True,3,2,1,accumulator,valve,,False,accumulator,0.9629,,tinggi,kritis,approval,ada gangguan terlewat
+1829,100,90,2,115,100,100,2,90,0.072,0.128,0.668,0.988,0.928,0.872,0.348,0.9,-0.5655,False,3,2,1,accumulator,valve,,False,accumulator,0.9622,,tinggi,kritis,approval,ada gangguan terlewat
+1830,100,90,2,115,100,100,2,90,0.072,0.128,0.664,0.988,0.928,0.872,0.352,0.896,-0.5699,True,3,2,1,accumulator,valve,,False,accumulator,0.9626,,tinggi,kritis,approval,ada gangguan terlewat
+1831,100,90,2,115,100,100,2,90,0.072,0.136,0.664,0.988,0.928,0.864,0.36,0.9,-0.5656,False,3,2,1,accumulator,valve,,False,accumulator,0.9625,,tinggi,kritis,approval,ada gangguan terlewat
+1832,100,90,2,115,100,100,2,90,0.016,0.14,0.668,0.988,0.984,0.86,0.352,0.9,-0.5525,False,3,2,1,accumulator,valve,,False,accumulator,0.9627,,tinggi,kritis,approval,ada gangguan terlewat
+1833,100,90,2,115,100,100,2,90,0.016,0.132,0.668,0.988,0.984,0.868,0.348,0.9,-0.5654,False,3,2,1,accumulator,valve,,False,accumulator,0.9628,,tinggi,kritis,approval,ada gangguan terlewat
+1834,100,90,2,115,100,100,2,90,0.072,0.132,0.668,0.988,0.928,0.868,0.344,0.904,-0.5953,True,3,2,1,accumulator,valve,,False,accumulator,0.9621,,tinggi,kritis,approval,ada gangguan terlewat
+1835,100,90,2,115,100,100,2,90,0.016,0.144,0.668,0.988,0.984,0.856,0.352,0.9,-0.5702,True,3,2,1,accumulator,valve,,False,accumulator,0.9626,,tinggi,kritis,approval,ada gangguan terlewat
+1836,100,90,2,115,100,100,2,90,0.008,0.136,0.664,0.988,0.992,0.864,0.348,0.904,-0.5732,True,3,2,1,accumulator,valve,,False,accumulator,0.9632,,tinggi,kritis,approval,ada gangguan terlewat
+1837,100,90,2,115,100,100,2,90,0.072,0.132,0.668,0.988,0.928,0.868,0.348,0.908,-0.5636,False,3,2,1,accumulator,valve,,False,accumulator,0.9621,,tinggi,kritis,approval,ada gangguan terlewat
+1838,100,100,2,115,100,100,2,90,0.016,0.12,0.664,0.988,0.984,0.88,0.372,0.892,-0.5713,True,2,2,1,accumulator,,,False,accumulator,0.9634,,tinggi,kritis,approval,hanya salah tingkat
+1839,100,100,2,115,100,100,2,90,0.016,0.132,0.668,0.988,0.984,0.868,0.352,0.9,-0.5619,False,2,2,1,accumulator,,,False,accumulator,0.9628,,tinggi,kritis,approval,hanya salah tingkat
+1840,100,100,2,115,100,100,2,90,0.012,0.136,0.668,0.988,0.988,0.864,0.372,0.896,-0.5634,False,2,2,1,accumulator,,,False,accumulator,0.9628,,tinggi,kritis,approval,hanya salah tingkat
+1841,100,100,2,115,100,100,2,90,0.008,0.132,0.668,0.988,0.992,0.868,0.36,0.896,-0.5595,False,2,2,1,accumulator,,,False,accumulator,0.9629,,tinggi,kritis,approval,hanya salah tingkat
+1842,100,100,2,115,100,100,2,90,0.008,0.132,0.668,0.988,0.992,0.868,0.356,0.896,-0.5582,False,2,2,1,accumulator,,,False,accumulator,0.9629,,tinggi,kritis,approval,hanya salah tingkat
+1843,100,100,2,115,100,100,2,90,0.012,0.128,0.664,0.988,0.988,0.872,0.356,0.9,-0.575,True,2,2,1,accumulator,,,False,accumulator,0.9633,,tinggi,kritis,approval,hanya salah tingkat
+1844,100,100,2,115,100,100,2,90,0.008,0.124,0.668,0.988,0.992,0.876,0.38,0.896,-0.5886,True,2,2,1,accumulator,,,False,accumulator,0.963,,tinggi,kritis,approval,hanya salah tingkat
+1845,100,100,2,115,100,100,2,90,0.008,0.128,0.668,0.988,0.992,0.872,0.364,0.896,-0.5548,False,2,2,1,accumulator,,,False,accumulator,0.963,,tinggi,kritis,approval,hanya salah tingkat
+1846,100,100,2,115,100,100,2,90,0.008,0.128,0.668,0.988,0.992,0.872,0.364,0.896,-0.5624,False,2,2,1,accumulator,,,False,accumulator,0.963,,tinggi,kritis,approval,hanya salah tingkat
+1847,100,100,2,115,100,100,2,90,0.012,0.124,0.664,0.988,0.988,0.876,0.368,0.896,-0.584,True,2,2,1,accumulator,,,False,accumulator,0.9634,,tinggi,kritis,approval,hanya salah tingkat
+1848,100,100,1,115,100,100,0,90,0.012,0.124,0.516,0.992,0.988,0.876,0.484,0.916,-0.5498,False,2,1,1,accumulator,pump,,False,accumulator,0.9824,,tinggi,kritis,approval,ada gangguan terlewat
+1849,100,73,1,115,100,100,0,90,0.008,0.116,0.544,0.988,0.992,0.884,0.456,0.952,-0.5747,True,3,1,1,accumulator,valve+pump,,False,accumulator,0.9725,,tinggi,kritis,approval,ada gangguan terlewat
+1850,100,73,1,115,100,100,0,90,0.008,0.12,0.548,0.988,0.992,0.88,0.452,0.952,-0.5713,True,3,1,1,accumulator,valve+pump,,False,accumulator,0.9722,,tinggi,kritis,approval,ada gangguan terlewat
+1851,100,73,1,115,100,100,0,90,0.008,0.12,0.544,0.992,0.992,0.88,0.456,0.956,-0.5663,False,3,1,1,accumulator,valve+pump,,False,accumulator,0.9815,,tinggi,kritis,approval,ada gangguan terlewat
+1852,100,73,1,115,100,100,0,90,0.012,0.116,0.548,0.996,0.988,0.884,0.452,0.96,-0.5783,True,3,1,1,accumulator,valve+pump,,False,accumulator,0.9906,,tinggi,kritis,approval,ada gangguan terlewat
+1853,100,73,1,115,100,100,0,90,0.012,0.116,0.556,0.992,0.988,0.884,0.444,0.956,-0.5751,True,3,1,1,accumulator,valve+pump,,False,accumulator,0.981,,tinggi,kritis,approval,ada gangguan terlewat
+1854,100,73,1,115,100,100,0,90,0.012,0.12,0.552,0.992,0.988,0.88,0.448,0.956,-0.5753,True,3,1,1,accumulator,valve+pump,,False,accumulator,0.9812,,tinggi,kritis,approval,ada gangguan terlewat
+1855,100,73,1,115,100,100,0,90,0.012,0.12,0.552,0.992,0.988,0.88,0.448,0.952,-0.5716,True,3,1,1,accumulator,valve+pump,,False,accumulator,0.9812,,tinggi,kritis,approval,ada gangguan terlewat
+1856,100,73,1,115,100,100,0,90,0.012,0.128,0.548,0.976,0.988,0.872,0.452,0.948,-0.59,True,3,1,1,accumulator,valve+pump,,False,accumulator,0.9449,,tinggi,kritis,approval,ada gangguan terlewat
+1857,100,73,1,115,100,100,0,90,0.06,0.12,0.548,0.992,0.94,0.88,0.452,0.96,-0.595,True,3,1,1,accumulator,valve+pump,,False,accumulator,0.9809,,tinggi,kritis,approval,ada gangguan terlewat
+1858,100,73,1,115,100,100,0,90,0.02,0.124,0.544,0.992,0.98,0.876,0.456,0.952,-0.5753,True,3,1,1,accumulator,valve+pump,,False,accumulator,0.9814,,tinggi,kritis,approval,ada gangguan terlewat
+1859,100,80,1,115,100,100,0,90,0.012,0.116,0.432,0.992,0.988,0.884,0.568,0.936,-0.5719,True,3,1,1,accumulator,valve+pump,,False,accumulator,0.9849,,tinggi,kritis,approval,ada gangguan terlewat
+1860,100,80,1,115,100,100,0,90,0.012,0.116,0.44,0.996,0.988,0.884,0.56,0.94,-0.5709,True,3,1,1,accumulator,valve+pump,,False,accumulator,0.9923,,tinggi,kritis,approval,ada gangguan terlewat
+1861,100,80,1,115,100,100,0,90,0.016,0.116,0.42,0.988,0.984,0.884,0.58,0.932,-0.5687,True,3,1,1,accumulator,valve+pump,,False,accumulator,0.9778,,tinggi,kritis,approval,ada gangguan terlewat
+1862,100,80,1,115,100,100,0,90,0.012,0.112,0.44,0.996,0.988,0.888,0.56,0.948,-0.577,True,3,1,1,accumulator,valve+pump,,False,accumulator,0.9923,,tinggi,kritis,approval,ada gangguan terlewat
+1863,100,80,1,115,100,100,0,90,0.012,0.116,0.432,0.992,0.988,0.884,0.568,0.94,-0.5902,True,3,1,1,accumulator,valve+pump,,False,accumulator,0.9849,,tinggi,kritis,approval,ada gangguan terlewat
+1864,100,80,1,115,100,100,0,90,0.012,0.112,0.44,0.992,0.988,0.888,0.56,0.94,-0.5775,True,3,1,1,accumulator,valve+pump,,False,accumulator,0.9847,,tinggi,kritis,approval,ada gangguan terlewat
+1865,100,80,1,115,100,100,0,90,0.016,0.116,0.452,0.984,0.984,0.884,0.548,0.932,-0.5714,True,3,1,1,accumulator,valve+pump,,False,accumulator,0.9689,,tinggi,kritis,approval,ada gangguan terlewat
+1866,100,80,1,115,100,100,0,90,0.012,0.112,0.432,0.992,0.988,0.888,0.568,0.936,-0.5855,True,3,1,1,accumulator,valve+pump,,False,accumulator,0.9849,,tinggi,kritis,approval,ada gangguan terlewat
+1867,100,80,1,115,100,100,0,90,0.012,0.116,0.432,0.996,0.988,0.884,0.568,0.948,-0.5855,True,3,1,1,accumulator,valve+pump,,False,accumulator,0.9924,,tinggi,kritis,approval,ada gangguan terlewat
+1868,100,80,1,115,100,100,0,90,0.008,0.124,0.444,0.976,0.992,0.876,0.556,0.924,-0.5714,True,3,1,1,accumulator,valve+pump,,False,accumulator,0.9543,,tinggi,kritis,approval,ada gangguan terlewat
+1869,100,90,1,115,100,100,0,90,0.008,0.112,0.4,1.0,0.992,0.888,0.6,0.948,-0.5763,True,3,1,1,accumulator,valve+pump,,False,accumulator,1.0,,tinggi,kritis,approval,ada gangguan terlewat
+1870,100,90,1,115,100,100,0,90,0.008,0.108,0.4,1.0,0.992,0.892,0.6,0.956,-0.5672,False,3,1,1,accumulator,valve+pump,,False,accumulator,1.0,,tinggi,kritis,approval,ada gangguan terlewat
+1871,100,90,1,115,100,100,0,90,0.008,0.116,0.404,1.0,0.992,0.884,0.596,0.948,-0.5776,True,3,1,1,accumulator,valve+pump,,False,accumulator,1.0,,tinggi,kritis,approval,ada gangguan terlewat
+1872,100,90,1,115,100,100,0,90,0.008,0.116,0.408,1.0,0.992,0.884,0.592,0.956,-0.5765,True,3,1,1,accumulator,valve+pump,,False,accumulator,1.0,,tinggi,kritis,approval,ada gangguan terlewat
+1873,100,90,1,115,100,100,0,90,0.008,0.116,0.408,1.0,0.992,0.884,0.592,0.956,-0.5755,True,3,1,1,accumulator,valve+pump,,False,accumulator,1.0,,tinggi,kritis,approval,ada gangguan terlewat
+1874,100,90,1,115,100,100,0,90,0.008,0.108,0.404,1.0,0.992,0.892,0.596,0.948,-0.5718,True,3,1,1,accumulator,valve+pump,,False,accumulator,1.0,,tinggi,kritis,approval,ada gangguan terlewat
+1875,100,90,1,115,100,100,0,90,0.008,0.112,0.412,1.0,0.992,0.888,0.588,0.948,-0.5802,True,3,1,1,accumulator,valve+pump,,False,accumulator,1.0,,tinggi,kritis,approval,ada gangguan terlewat
+1876,100,90,1,115,100,100,0,90,0.008,0.112,0.408,1.0,0.992,0.888,0.592,0.956,-0.5709,True,3,1,1,accumulator,valve+pump,,False,accumulator,1.0,,tinggi,kritis,approval,ada gangguan terlewat
+1877,100,90,1,115,100,100,0,90,0.008,0.116,0.408,0.996,0.992,0.884,0.592,0.948,-0.5771,True,3,1,1,accumulator,valve+pump,,False,accumulator,0.9927,,tinggi,kritis,approval,ada gangguan terlewat
+1878,100,90,1,115,100,100,0,90,0.008,0.116,0.416,0.996,0.992,0.884,0.584,0.948,-0.5836,True,3,1,1,accumulator,valve+pump,,False,accumulator,0.9926,,tinggi,kritis,approval,ada gangguan terlewat
+1879,100,100,1,115,100,100,0,90,0.008,0.116,0.476,1.0,0.992,0.884,0.524,0.932,-0.5764,True,2,1,1,accumulator,pump,,False,accumulator,1.0,,tinggi,kritis,approval,ada gangguan terlewat
+1880,100,100,1,115,100,100,0,90,0.008,0.116,0.48,1.0,0.992,0.884,0.52,0.928,-0.5788,True,2,1,1,accumulator,pump,,False,accumulator,1.0,,tinggi,kritis,approval,ada gangguan terlewat
+1881,100,100,1,115,100,100,0,90,0.008,0.116,0.492,0.996,0.992,0.884,0.508,0.92,-0.5814,True,2,1,1,accumulator,pump,,False,accumulator,0.9916,,tinggi,kritis,approval,ada gangguan terlewat
+1882,100,100,1,115,100,100,0,90,0.008,0.124,0.492,1.0,0.992,0.876,0.508,0.94,-0.5791,True,2,1,1,accumulator,pump,,False,accumulator,1.0,,tinggi,kritis,approval,ada gangguan terlewat
+1883,100,100,1,115,100,100,0,90,0.008,0.116,0.48,1.0,0.992,0.884,0.52,0.932,-0.5767,True,2,1,1,accumulator,pump,,False,accumulator,1.0,,tinggi,kritis,approval,ada gangguan terlewat
+1884,100,100,1,115,100,100,0,90,0.008,0.116,0.488,1.0,0.992,0.884,0.512,0.936,-0.5847,True,2,1,1,accumulator,pump,,False,accumulator,1.0,,tinggi,kritis,approval,ada gangguan terlewat
+1885,100,100,1,115,100,100,0,90,0.008,0.116,0.48,0.996,0.992,0.884,0.52,0.936,-0.5888,True,2,1,1,accumulator,pump,,False,accumulator,0.9918,,tinggi,kritis,approval,ada gangguan terlewat
+1886,100,100,1,115,100,100,0,90,0.008,0.116,0.492,1.0,0.992,0.884,0.508,0.94,-0.574,True,2,1,1,accumulator,pump,,False,accumulator,1.0,,tinggi,kritis,approval,ada gangguan terlewat
+1887,100,100,1,115,100,100,0,90,0.008,0.116,0.472,1.0,0.992,0.884,0.528,0.944,-0.5774,True,2,1,1,accumulator,pump,,False,accumulator,1.0,,tinggi,kritis,approval,ada gangguan terlewat
+1888,100,100,1,115,100,100,0,90,0.008,0.128,0.48,0.996,0.992,0.872,0.52,0.936,-0.5809,True,2,1,1,accumulator,pump,,False,accumulator,0.9917,,tinggi,kritis,approval,ada gangguan terlewat
+1890,100,73,0,115,100,100,0,90,0.128,0.076,0.208,0.872,0.872,0.924,0.792,0.804,-0.5878,True,2,1,1,accumulator,valve,,False,accumulator,0.8204,,tinggi,kritis,approval,ada gangguan terlewat
+1891,100,73,0,115,100,100,0,90,0.128,0.076,0.208,0.872,0.872,0.924,0.792,0.804,-0.5841,True,2,1,1,accumulator,valve,,False,accumulator,0.8204,,tinggi,kritis,approval,ada gangguan terlewat
+1892,100,73,0,115,100,100,0,90,0.128,0.084,0.208,0.872,0.872,0.916,0.792,0.804,-0.5881,True,2,1,1,accumulator,valve,,False,accumulator,0.8194,,tinggi,kritis,approval,ada gangguan terlewat
+1893,100,73,0,115,100,100,0,90,0.128,0.08,0.212,0.872,0.872,0.92,0.788,0.804,-0.579,True,2,1,1,accumulator,valve,,False,accumulator,0.8193,,tinggi,kritis,approval,ada gangguan terlewat
+1894,100,73,0,115,100,100,0,90,0.128,0.076,0.204,0.876,0.872,0.924,0.796,0.808,-0.5706,True,2,1,1,accumulator,valve,,False,accumulator,0.8263,,tinggi,kritis,approval,ada gangguan terlewat
+1895,100,73,0,115,100,100,0,90,0.128,0.084,0.208,0.88,0.872,0.916,0.792,0.812,-0.5719,True,2,1,1,accumulator,valve,,False,accumulator,0.8301,,tinggi,kritis,approval,ada gangguan terlewat
+1896,100,73,0,115,100,100,0,90,0.128,0.072,0.204,0.88,0.872,0.928,0.796,0.808,-0.5824,True,2,1,1,accumulator,valve,,False,accumulator,0.832,,tinggi,kritis,approval,ada gangguan terlewat
+1897,100,73,0,115,100,100,0,90,0.128,0.072,0.2,0.88,0.872,0.928,0.8,0.812,-0.573,True,2,1,1,accumulator,valve,,False,accumulator,0.8326,,tinggi,kritis,approval,ada gangguan terlewat
+1898,100,73,0,115,100,100,0,90,0.128,0.08,0.204,0.88,0.872,0.92,0.796,0.812,-0.5753,True,2,1,1,accumulator,valve,,False,accumulator,0.8311,,tinggi,kritis,approval,ada gangguan terlewat
+1899,100,73,0,115,100,100,0,90,0.128,0.068,0.204,0.884,0.872,0.932,0.796,0.812,-0.5509,False,2,1,1,accumulator,valve,,False,accumulator,0.8377,,tinggi,kritis,approval,ada gangguan terlewat
+1900,100,80,0,115,100,100,0,90,0.056,0.06,0.004,0.916,0.944,0.94,0.996,0.88,-0.5605,False,2,1,1,accumulator,valve,,False,accumulator,0.9063,,tinggi,kritis,approval,ada gangguan terlewat
+1901,100,80,0,115,100,100,0,90,0.056,0.068,0.004,0.916,0.944,0.932,0.996,0.884,-0.5528,False,2,1,1,accumulator,valve,,False,accumulator,0.9056,,tinggi,kritis,approval,ada gangguan terlewat
+1902,100,80,0,115,100,100,0,90,0.052,0.064,0.004,0.916,0.948,0.936,0.996,0.884,-0.5663,False,2,1,1,accumulator,valve,,False,accumulator,0.9063,,tinggi,kritis,approval,ada gangguan terlewat
+1903,100,80,0,115,100,100,0,90,0.052,0.064,0.004,0.916,0.948,0.936,0.996,0.884,-0.5741,True,2,1,1,accumulator,valve,,False,accumulator,0.9063,,tinggi,kritis,approval,ada gangguan terlewat
+1904,100,80,0,115,100,100,0,90,0.052,0.068,0.004,0.916,0.948,0.932,0.996,0.884,-0.5579,False,2,1,1,accumulator,valve,,False,accumulator,0.906,,tinggi,kritis,approval,ada gangguan terlewat
+1905,100,80,0,115,100,100,0,90,0.052,0.068,0.004,0.916,0.948,0.932,0.996,0.884,-0.5658,False,2,1,1,accumulator,valve,,False,accumulator,0.906,,tinggi,kritis,approval,ada gangguan terlewat
+1906,100,80,0,115,100,100,0,90,0.056,0.068,0.004,0.916,0.944,0.932,0.996,0.884,-0.5685,True,2,1,1,accumulator,valve,,False,accumulator,0.9056,,tinggi,kritis,approval,ada gangguan terlewat
+1907,100,80,0,115,100,100,0,90,0.052,0.068,0.004,0.916,0.948,0.932,0.996,0.884,-0.5712,True,2,1,1,accumulator,valve,,False,accumulator,0.906,,tinggi,kritis,approval,ada gangguan terlewat
+1908,100,80,0,115,100,100,0,90,0.052,0.068,0.004,0.916,0.948,0.932,0.996,0.884,-0.5768,True,2,1,1,accumulator,valve,,False,accumulator,0.906,,tinggi,kritis,approval,ada gangguan terlewat
+1909,100,80,0,115,100,100,0,90,0.052,0.068,0.004,0.916,0.948,0.932,0.996,0.884,-0.5726,True,2,1,1,accumulator,valve,,False,accumulator,0.906,,tinggi,kritis,approval,ada gangguan terlewat
+1910,100,90,0,115,100,100,0,90,0.056,0.068,0.004,0.912,0.944,0.932,0.996,0.88,-0.5633,False,2,1,1,accumulator,valve,,False,accumulator,0.9012,,tinggi,kritis,approval,ada gangguan terlewat
+1911,100,90,0,115,100,100,0,90,0.052,0.064,0.004,0.916,0.948,0.936,0.996,0.884,-0.5668,False,2,1,1,accumulator,valve,,False,accumulator,0.9063,,tinggi,kritis,approval,ada gangguan terlewat
+1912,100,90,0,115,100,100,0,90,0.056,0.068,0.004,0.912,0.944,0.932,0.996,0.88,-0.5725,True,2,1,1,accumulator,valve,,False,accumulator,0.9012,,tinggi,kritis,approval,ada gangguan terlewat
+1913,100,90,0,115,100,100,0,90,0.052,0.06,0.004,0.912,0.948,0.94,0.996,0.88,-0.5617,False,2,1,1,accumulator,valve,,False,accumulator,0.9023,,tinggi,kritis,approval,ada gangguan terlewat
+1914,100,90,0,115,100,100,0,90,0.056,0.068,0.004,0.912,0.944,0.932,0.996,0.88,-0.5476,False,2,1,1,accumulator,valve,,False,accumulator,0.9012,,tinggi,kritis,approval,ada gangguan terlewat
+1915,100,90,0,115,100,100,0,90,0.056,0.06,0.004,0.912,0.944,0.94,0.996,0.88,-0.5759,True,2,1,1,accumulator,valve,,False,accumulator,0.9019,,tinggi,kritis,approval,ada gangguan terlewat
+1916,100,90,0,115,100,100,0,90,0.056,0.06,0.004,0.908,0.944,0.94,0.996,0.876,-0.5516,False,2,1,1,accumulator,valve,,False,accumulator,0.8975,,tinggi,kritis,approval,ada gangguan terlewat
+1917,100,90,0,115,100,100,0,90,0.06,0.06,0.004,0.904,0.94,0.94,0.996,0.872,-0.5547,False,2,1,1,accumulator,valve,,False,accumulator,0.8927,,tinggi,kritis,approval,ada gangguan terlewat
+1918,100,90,0,115,100,100,0,90,0.06,0.06,0.004,0.904,0.94,0.94,0.996,0.872,-0.5487,False,2,1,1,accumulator,valve,,False,accumulator,0.8927,,tinggi,kritis,approval,ada gangguan terlewat
+1919,100,90,0,115,100,100,0,90,0.06,0.068,0.004,0.912,0.94,0.932,0.996,0.876,-0.551,False,2,1,1,accumulator,valve,,False,accumulator,0.9008,,tinggi,kritis,approval,ada gangguan terlewat
+1940,100,100,2,100,100,100,2,90,0.012,0.128,0.668,0.988,0.988,0.872,0.368,0.9,-0.5712,True,2,2,1,accumulator,,,False,accumulator,0.9629,,tinggi,kritis,approval,hanya salah tingkat
+1941,100,73,2,100,100,100,2,90,0.008,0.14,0.676,0.992,0.992,0.86,0.496,0.896,-0.5916,True,3,2,1,accumulator,valve,,False,accumulator,0.9744,,tinggi,kritis,approval,ada gangguan terlewat
+1942,100,73,2,100,100,100,2,90,0.008,0.14,0.676,0.992,0.992,0.86,0.496,0.9,-0.5905,True,3,2,1,accumulator,valve,,False,accumulator,0.9744,,tinggi,kritis,approval,ada gangguan terlewat
+1943,100,73,2,100,100,100,2,90,0.008,0.144,0.676,0.992,0.992,0.856,0.496,0.896,-0.5894,True,3,2,1,accumulator,valve,,False,accumulator,0.9744,,tinggi,kritis,approval,ada gangguan terlewat
+1944,100,73,2,100,100,100,2,90,0.008,0.14,0.676,0.992,0.992,0.86,0.488,0.9,-0.5985,True,3,2,1,accumulator,valve,,False,accumulator,0.9744,,tinggi,kritis,approval,ada gangguan terlewat
+1945,100,73,2,100,100,100,2,90,0.008,0.132,0.68,0.992,0.992,0.868,0.5,0.9,-0.5957,True,3,2,1,accumulator,valve,,False,accumulator,0.9742,,tinggi,kritis,approval,ada gangguan terlewat
+1946,100,73,2,100,100,100,2,90,0.008,0.136,0.676,0.992,0.992,0.864,0.492,0.896,-0.5984,True,3,2,1,accumulator,valve,,False,accumulator,0.9744,,tinggi,kritis,approval,ada gangguan terlewat
+1947,100,73,2,100,100,100,2,90,0.008,0.136,0.68,0.992,0.992,0.864,0.5,0.904,-0.6002,True,3,2,1,accumulator,valve,,False,accumulator,0.9741,,tinggi,kritis,approval,ada gangguan terlewat
+1948,100,73,2,100,100,100,2,90,0.008,0.136,0.676,0.992,0.992,0.864,0.496,0.9,-0.5916,True,3,2,1,accumulator,valve,,False,accumulator,0.9744,,tinggi,kritis,approval,ada gangguan terlewat
+1949,100,73,2,100,100,100,2,90,0.016,0.136,0.68,0.992,0.984,0.864,0.504,0.892,-0.5925,True,3,2,1,accumulator,valve,,False,accumulator,0.9741,,tinggi,kritis,approval,ada gangguan terlewat
+1950,100,73,2,100,100,100,2,90,0.008,0.136,0.68,0.992,0.992,0.864,0.504,0.9,-0.5966,True,3,2,1,accumulator,valve,,False,accumulator,0.9741,,tinggi,kritis,approval,ada gangguan terlewat
+1951,100,80,2,100,100,100,2,90,0.008,0.124,0.676,0.992,0.992,0.876,0.484,0.892,-0.6031,True,3,2,1,accumulator,valve,,False,accumulator,0.9746,,tinggi,kritis,approval,ada gangguan terlewat
+1952,100,80,2,100,100,100,2,90,0.008,0.132,0.672,0.992,0.992,0.868,0.452,0.896,-0.5943,True,3,2,1,accumulator,valve,,False,accumulator,0.9748,,tinggi,kritis,approval,ada gangguan terlewat
+1953,100,80,2,100,100,100,2,90,0.016,0.132,0.676,0.984,0.984,0.868,0.484,0.884,-0.5953,True,3,2,1,accumulator,valve,,False,accumulator,0.9497,,tinggi,kritis,approval,ada gangguan terlewat
+1954,100,80,2,100,100,100,2,90,0.008,0.14,0.672,0.988,0.992,0.86,0.44,0.892,-0.5809,True,3,2,1,accumulator,valve,,False,accumulator,0.9624,,tinggi,kritis,approval,ada gangguan terlewat
+1955,100,80,2,100,100,100,2,90,0.012,0.132,0.676,0.988,0.988,0.868,0.476,0.888,-0.5908,True,3,2,1,accumulator,valve,,False,accumulator,0.962,,tinggi,kritis,approval,ada gangguan terlewat
+1956,100,80,2,100,100,100,2,90,0.008,0.136,0.672,0.988,0.992,0.864,0.428,0.892,-0.5855,True,3,2,1,accumulator,valve,,False,accumulator,0.9624,,tinggi,kritis,approval,ada gangguan terlewat
+1957,100,80,2,100,100,100,2,90,0.008,0.128,0.676,0.992,0.992,0.872,0.484,0.896,-0.5853,True,3,2,1,accumulator,valve,,False,accumulator,0.9745,,tinggi,kritis,approval,ada gangguan terlewat
+1958,100,80,2,100,100,100,2,90,0.076,0.128,0.676,0.988,0.924,0.872,0.484,0.884,-0.5764,True,3,2,1,accumulator,valve,,False,accumulator,0.9613,,tinggi,kritis,approval,ada gangguan terlewat
+1959,100,80,2,100,100,100,2,90,0.012,0.132,0.672,0.988,0.988,0.868,0.464,0.888,-0.597,True,3,2,1,accumulator,valve,,False,accumulator,0.9624,,tinggi,kritis,approval,ada gangguan terlewat
+1960,100,80,2,100,100,100,2,90,0.008,0.132,0.676,0.988,0.992,0.868,0.484,0.892,-0.5801,True,3,2,1,accumulator,valve,,False,accumulator,0.9621,,tinggi,kritis,approval,ada gangguan terlewat
+1961,100,90,2,100,100,100,2,90,0.012,0.136,0.668,0.988,0.988,0.864,0.356,0.892,-0.5709,True,3,2,1,accumulator,valve,,False,accumulator,0.9628,,tinggi,kritis,approval,ada gangguan terlewat
+1962,100,90,2,100,100,100,2,90,0.012,0.136,0.668,0.988,0.988,0.864,0.364,0.892,-0.5671,False,3,2,1,accumulator,valve,,False,accumulator,0.9628,,tinggi,kritis,approval,ada gangguan terlewat
+1963,100,90,2,100,100,100,2,90,0.008,0.132,0.668,0.992,0.992,0.868,0.352,0.896,-0.5764,True,3,2,1,accumulator,valve,,False,accumulator,0.9751,,tinggi,kritis,approval,ada gangguan terlewat
+1964,100,90,2,100,100,100,2,90,0.008,0.128,0.668,0.992,0.992,0.872,0.36,0.9,-0.582,True,3,2,1,accumulator,valve,,False,accumulator,0.9751,,tinggi,kritis,approval,ada gangguan terlewat
+1965,100,90,2,100,100,100,2,90,0.012,0.128,0.664,0.988,0.988,0.872,0.356,0.888,-0.5779,True,3,2,1,accumulator,valve,,False,accumulator,0.9633,,tinggi,kritis,approval,ada gangguan terlewat
+1966,100,90,2,100,100,100,2,90,0.012,0.128,0.668,0.988,0.988,0.872,0.368,0.896,-0.5802,True,3,2,1,accumulator,valve,,False,accumulator,0.9629,,tinggi,kritis,approval,ada gangguan terlewat
+1967,100,90,2,100,100,100,2,90,0.012,0.136,0.668,0.988,0.988,0.864,0.352,0.892,-0.58,True,3,2,1,accumulator,valve,,False,accumulator,0.9628,,tinggi,kritis,approval,ada gangguan terlewat
+1968,100,90,2,100,100,100,2,90,0.012,0.136,0.664,0.988,0.988,0.864,0.364,0.896,-0.5853,True,3,2,1,accumulator,valve,,False,accumulator,0.9632,,tinggi,kritis,approval,ada gangguan terlewat
+1969,100,90,2,100,100,100,2,90,0.008,0.124,0.668,0.988,0.992,0.876,0.368,0.892,-0.5827,True,3,2,1,accumulator,valve,,False,accumulator,0.963,,tinggi,kritis,approval,ada gangguan terlewat
+1970,100,90,2,100,100,100,2,90,0.008,0.128,0.664,0.988,0.992,0.872,0.372,0.896,-0.5743,True,3,2,1,accumulator,valve,,False,accumulator,0.9634,,tinggi,kritis,approval,ada gangguan terlewat
+1971,100,100,2,100,100,100,2,90,0.008,0.14,0.668,0.988,0.992,0.86,0.384,0.892,-0.5771,True,2,2,1,accumulator,,,False,accumulator,0.9628,,tinggi,kritis,approval,hanya salah tingkat
+1972,100,100,2,100,100,100,2,90,0.008,0.136,0.672,0.988,0.992,0.864,0.444,0.892,-0.5687,True,2,2,1,accumulator,,,False,accumulator,0.9624,,tinggi,kritis,approval,hanya salah tingkat
+1973,100,100,2,100,100,100,2,90,0.008,0.136,0.668,0.988,0.992,0.864,0.388,0.892,-0.5664,False,2,2,1,accumulator,,,False,accumulator,0.9628,,tinggi,kritis,approval,hanya salah tingkat
+1974,100,100,2,100,100,100,2,90,0.008,0.132,0.668,0.988,0.992,0.868,0.368,0.892,-0.5677,False,2,2,1,accumulator,,,False,accumulator,0.9629,,tinggi,kritis,approval,hanya salah tingkat
+1975,100,100,2,100,100,100,2,90,0.008,0.12,0.668,0.988,0.992,0.88,0.376,0.896,-0.5739,True,2,2,1,accumulator,,,False,accumulator,0.9631,,tinggi,kritis,approval,hanya salah tingkat
+1976,100,100,2,100,100,100,2,90,0.008,0.132,0.668,0.988,0.992,0.868,0.376,0.892,-0.5638,False,2,2,1,accumulator,,,False,accumulator,0.9629,,tinggi,kritis,approval,hanya salah tingkat
+1977,100,100,2,100,100,100,2,90,0.016,0.128,0.668,0.988,0.984,0.872,0.376,0.888,-0.5793,True,2,2,1,accumulator,,,False,accumulator,0.9629,,tinggi,kritis,approval,hanya salah tingkat
+1978,100,100,2,100,100,100,2,90,0.072,0.124,0.664,0.988,0.928,0.876,0.384,0.892,-0.5926,True,2,2,1,accumulator,,,False,accumulator,0.9626,,tinggi,kritis,approval,hanya salah tingkat
+1979,100,100,2,100,100,100,2,90,0.072,0.124,0.668,0.988,0.928,0.876,0.364,0.896,-0.5788,True,2,2,1,accumulator,,,False,accumulator,0.9622,,tinggi,kritis,approval,hanya salah tingkat
+1980,100,100,2,100,100,100,2,90,0.008,0.128,0.664,0.988,0.992,0.872,0.392,0.888,-0.5825,True,2,2,1,accumulator,,,False,accumulator,0.9634,,tinggi,kritis,approval,hanya salah tingkat
+1981,100,100,1,100,100,100,0,90,0.016,0.124,0.568,0.996,0.984,0.876,0.432,0.92,-0.5642,False,2,1,1,accumulator,pump,,False,accumulator,0.9902,,tinggi,kritis,approval,ada gangguan terlewat
+1982,100,73,1,100,100,100,0,90,0.008,0.116,0.56,0.992,0.992,0.884,0.44,0.952,-0.5823,True,3,1,1,accumulator,valve+pump,,False,accumulator,0.9809,,tinggi,kritis,approval,ada gangguan terlewat
+1983,100,73,1,100,100,100,0,90,0.012,0.116,0.556,0.988,0.988,0.884,0.444,0.948,-0.5929,True,3,1,1,accumulator,valve+pump,,False,accumulator,0.9717,,tinggi,kritis,approval,ada gangguan terlewat
+1984,100,73,1,100,100,100,0,90,0.016,0.116,0.556,0.988,0.984,0.884,0.444,0.952,-0.5859,True,3,1,1,accumulator,valve+pump,,False,accumulator,0.9717,,tinggi,kritis,approval,ada gangguan terlewat
+1985,100,73,1,100,100,100,0,90,0.008,0.116,0.56,0.988,0.992,0.884,0.44,0.952,-0.5848,True,3,1,1,accumulator,valve+pump,,False,accumulator,0.9715,,tinggi,kritis,approval,ada gangguan terlewat
+1986,100,73,1,100,100,100,0,90,0.008,0.116,0.56,0.992,0.992,0.884,0.44,0.952,-0.5978,True,3,1,1,accumulator,valve+pump,,False,accumulator,0.9809,,tinggi,kritis,approval,ada gangguan terlewat
+1987,100,73,1,100,100,100,0,90,0.008,0.116,0.556,0.992,0.992,0.884,0.444,0.956,-0.5735,True,3,1,1,accumulator,valve+pump,,False,accumulator,0.9811,,tinggi,kritis,approval,ada gangguan terlewat
+1988,100,73,1,100,100,100,0,90,0.008,0.124,0.552,0.988,0.992,0.876,0.448,0.952,-0.5748,True,3,1,1,accumulator,valve+pump,,False,accumulator,0.9719,,tinggi,kritis,approval,ada gangguan terlewat
+1989,100,73,1,100,100,100,0,90,0.008,0.116,0.556,0.992,0.992,0.884,0.444,0.952,-0.582,True,3,1,1,accumulator,valve+pump,,False,accumulator,0.9811,,tinggi,kritis,approval,ada gangguan terlewat
+1990,100,73,1,100,100,100,0,90,0.008,0.116,0.548,0.992,0.992,0.884,0.452,0.96,-0.5854,True,3,1,1,accumulator,valve+pump,,False,accumulator,0.9814,,tinggi,kritis,approval,ada gangguan terlewat
+1991,100,73,1,100,100,100,0,90,0.008,0.12,0.556,0.988,0.992,0.88,0.444,0.948,-0.564,False,3,1,1,accumulator,valve+pump,,False,accumulator,0.9717,,tinggi,kritis,approval,ada gangguan terlewat
+1992,100,80,1,100,100,100,0,90,0.008,0.12,0.62,0.988,0.992,0.88,0.38,0.94,-0.5738,True,3,1,1,accumulator,valve+pump,,False,accumulator,0.9674,,tinggi,kritis,approval,ada gangguan terlewat
+1993,100,80,1,100,100,100,1,90,0.008,0.128,0.668,0.988,0.992,0.872,0.364,0.908,-0.5832,True,3,2,1,accumulator,valve,,False,accumulator,0.963,,tinggi,kritis,approval,ada gangguan terlewat
+1994,100,80,1,100,100,100,0,90,0.008,0.116,0.62,0.992,0.992,0.884,0.38,0.94,-0.5749,True,3,1,1,accumulator,valve+pump,,False,accumulator,0.9781,,tinggi,kritis,approval,ada gangguan terlewat
+1995,100,80,1,100,100,100,0,90,0.008,0.12,0.62,0.988,0.992,0.88,0.38,0.94,-0.5639,False,3,1,1,accumulator,valve+pump,,False,accumulator,0.9674,,tinggi,kritis,approval,ada gangguan terlewat
+1996,100,80,1,100,100,100,1,90,0.008,0.124,0.668,0.988,0.992,0.876,0.352,0.912,-0.5768,True,3,2,1,accumulator,valve,,False,accumulator,0.963,,tinggi,kritis,approval,ada gangguan terlewat
+1997,100,80,1,100,100,100,1,90,0.008,0.124,0.664,0.988,0.992,0.876,0.344,0.904,-0.5752,True,3,2,1,accumulator,valve,,False,accumulator,0.9634,,tinggi,kritis,approval,ada gangguan terlewat
+1998,100,80,1,100,100,100,0,90,0.008,0.12,0.624,0.988,0.992,0.88,0.376,0.936,-0.5807,True,3,1,1,accumulator,valve+pump,,False,accumulator,0.9671,,tinggi,kritis,approval,ada gangguan terlewat
+1999,100,80,1,100,100,100,0,90,0.008,0.116,0.624,0.988,0.992,0.884,0.376,0.936,-0.5761,True,3,1,1,accumulator,valve+pump,,False,accumulator,0.9671,,tinggi,kritis,approval,ada gangguan terlewat
+2000,100,80,1,100,100,100,1,90,0.008,0.12,0.664,0.988,0.992,0.88,0.352,0.912,-0.5921,True,3,2,1,accumulator,valve,,False,accumulator,0.9635,,tinggi,kritis,approval,ada gangguan terlewat
+2001,100,80,1,100,100,100,0,90,0.008,0.12,0.628,0.988,0.992,0.88,0.372,0.936,-0.574,True,3,1,1,accumulator,valve+pump,,False,accumulator,0.9667,,tinggi,kritis,approval,ada gangguan terlewat
+2002,100,90,1,100,100,100,0,90,0.008,0.116,0.428,0.988,0.992,0.884,0.572,0.94,-0.5685,True,3,1,1,accumulator,valve+pump,,False,accumulator,0.9776,,tinggi,kritis,approval,ada gangguan terlewat
+2003,100,90,1,100,100,100,0,90,0.008,0.112,0.416,0.992,0.992,0.888,0.584,0.944,-0.5695,True,3,1,1,accumulator,valve+pump,,False,accumulator,0.9853,,tinggi,kritis,approval,ada gangguan terlewat
+2004,100,90,1,100,100,100,0,90,0.008,0.116,0.416,0.992,0.992,0.884,0.584,0.944,-0.5627,False,3,1,1,accumulator,valve+pump,,False,accumulator,0.9853,,tinggi,kritis,approval,ada gangguan terlewat
+2005,100,90,1,100,100,100,0,90,0.008,0.116,0.42,0.992,0.992,0.884,0.58,0.944,-0.5689,True,3,1,1,accumulator,valve+pump,,False,accumulator,0.9852,,tinggi,kritis,approval,ada gangguan terlewat
+2006,100,90,1,100,100,100,0,90,0.012,0.116,0.504,0.992,0.988,0.884,0.496,0.916,-0.5705,True,3,1,1,accumulator,valve+pump,,False,accumulator,0.9829,,tinggi,kritis,approval,ada gangguan terlewat
+2007,100,90,1,100,100,100,0,90,0.012,0.116,0.416,0.992,0.988,0.884,0.584,0.944,-0.5515,False,3,1,1,accumulator,valve+pump,,False,accumulator,0.9853,,tinggi,kritis,approval,ada gangguan terlewat
+2008,100,90,1,100,100,100,0,90,0.012,0.112,0.416,0.988,0.988,0.888,0.584,0.94,-0.5669,False,3,1,1,accumulator,valve+pump,,False,accumulator,0.978,,tinggi,kritis,approval,ada gangguan terlewat
+2009,100,90,1,100,100,100,0,90,0.012,0.124,0.516,0.988,0.988,0.876,0.484,0.912,-0.5756,True,3,1,1,accumulator,valve+pump,,False,accumulator,0.9737,,tinggi,kritis,approval,ada gangguan terlewat
+2010,100,90,1,100,100,100,0,90,0.012,0.116,0.468,0.988,0.988,0.884,0.532,0.936,-0.5686,True,3,1,1,accumulator,valve+pump,,False,accumulator,0.976,,tinggi,kritis,approval,ada gangguan terlewat
+2011,100,90,1,100,100,100,0,90,0.028,0.12,0.484,0.98,0.972,0.88,0.516,0.904,-0.563,False,3,1,1,accumulator,valve+pump,,False,accumulator,0.9588,,tinggi,kritis,approval,ada gangguan terlewat
+2012,100,100,1,100,100,100,0,90,0.012,0.12,0.5,0.992,0.988,0.88,0.5,0.908,-0.5891,True,2,1,1,accumulator,pump,,False,accumulator,0.983,,tinggi,kritis,approval,ada gangguan terlewat
+2013,100,100,1,100,100,100,0,90,0.008,0.12,0.504,0.996,0.992,0.88,0.496,0.92,-0.5708,True,2,1,1,accumulator,pump,,False,accumulator,0.9914,,tinggi,kritis,approval,ada gangguan terlewat
+2014,100,100,1,100,100,100,0,90,0.008,0.12,0.512,1.0,0.992,0.88,0.488,0.932,-0.5727,True,2,1,1,accumulator,pump,,False,accumulator,1.0,,tinggi,kritis,approval,ada gangguan terlewat
+2015,100,100,1,100,100,100,0,90,0.008,0.116,0.504,0.996,0.992,0.884,0.496,0.92,-0.5759,True,2,1,1,accumulator,pump,,False,accumulator,0.9914,,tinggi,kritis,approval,ada gangguan terlewat
+2016,100,100,1,100,100,100,0,90,0.008,0.112,0.492,0.996,0.992,0.888,0.508,0.924,-0.5809,True,2,1,1,accumulator,pump,,False,accumulator,0.9916,,tinggi,kritis,approval,ada gangguan terlewat
+2017,100,100,1,100,100,100,0,90,0.008,0.116,0.496,1.0,0.992,0.884,0.504,0.924,-0.5716,True,2,1,1,accumulator,pump,,False,accumulator,1.0,,tinggi,kritis,approval,ada gangguan terlewat
+2018,100,100,1,100,100,100,0,90,0.008,0.124,0.508,0.996,0.992,0.876,0.492,0.936,-0.5721,True,2,1,1,accumulator,pump,,False,accumulator,0.9913,,tinggi,kritis,approval,ada gangguan terlewat
+2019,100,100,1,100,100,100,0,90,0.008,0.12,0.496,0.996,0.992,0.88,0.504,0.92,-0.5782,True,2,1,1,accumulator,pump,,False,accumulator,0.9915,,tinggi,kritis,approval,ada gangguan terlewat
+2020,100,100,1,100,100,100,0,90,0.008,0.112,0.512,0.996,0.992,0.888,0.488,0.928,-0.5797,True,2,1,1,accumulator,pump,,False,accumulator,0.9913,,tinggi,kritis,approval,ada gangguan terlewat
+2021,100,100,1,100,100,100,0,90,0.008,0.116,0.492,0.996,0.992,0.884,0.508,0.932,-0.6,True,2,1,1,accumulator,pump,,False,accumulator,0.9916,,tinggi,kritis,approval,ada gangguan terlewat
+2023,100,73,0,100,100,100,0,90,0.128,0.08,0.208,0.872,0.872,0.92,0.792,0.8,-0.5713,True,2,1,1,accumulator,valve,,False,accumulator,0.8199,,tinggi,kritis,approval,ada gangguan terlewat
+2024,100,73,0,100,100,100,0,90,0.128,0.076,0.208,0.88,0.872,0.924,0.792,0.804,-0.5702,True,2,1,1,accumulator,valve,,False,accumulator,0.831,,tinggi,kritis,approval,ada gangguan terlewat
+2025,100,73,0,100,100,100,0,90,0.128,0.08,0.204,0.876,0.872,0.92,0.796,0.808,-0.5638,False,2,1,1,accumulator,valve,,False,accumulator,0.8258,,tinggi,kritis,approval,ada gangguan terlewat
+2026,100,73,0,100,100,100,0,90,0.132,0.072,0.2,0.876,0.868,0.928,0.8,0.812,-0.5746,True,2,1,1,accumulator,valve,,False,accumulator,0.8268,,tinggi,kritis,approval,ada gangguan terlewat
+2027,100,73,0,100,100,100,0,90,0.132,0.08,0.204,0.876,0.868,0.92,0.796,0.808,-0.5844,True,2,1,1,accumulator,valve,,False,accumulator,0.8253,,tinggi,kritis,approval,ada gangguan terlewat
+2028,100,73,0,100,100,100,0,90,0.132,0.072,0.2,0.876,0.868,0.928,0.8,0.808,-0.5561,False,2,1,1,accumulator,valve,,False,accumulator,0.8268,,tinggi,kritis,approval,ada gangguan terlewat
+2029,100,73,0,100,100,100,0,90,0.128,0.08,0.2,0.88,0.872,0.92,0.8,0.812,-0.5635,False,2,1,1,accumulator,valve,,False,accumulator,0.8317,,tinggi,kritis,approval,ada gangguan terlewat
+2030,100,73,0,100,100,100,0,90,0.128,0.068,0.2,0.88,0.872,0.932,0.8,0.812,-0.5646,False,2,1,1,accumulator,valve,,False,accumulator,0.833,,tinggi,kritis,approval,ada gangguan terlewat
+2031,100,73,0,100,100,100,0,90,0.128,0.072,0.208,0.88,0.872,0.928,0.792,0.812,-0.5689,True,2,1,1,accumulator,valve,,False,accumulator,0.8314,,tinggi,kritis,approval,ada gangguan terlewat
+2032,100,73,0,100,100,100,0,90,0.128,0.068,0.2,0.88,0.872,0.932,0.8,0.812,-0.5772,True,2,1,1,accumulator,valve,,False,accumulator,0.833,,tinggi,kritis,approval,ada gangguan terlewat
+2033,100,80,0,100,100,100,0,90,0.056,0.06,0.004,0.916,0.944,0.94,0.996,0.884,-0.5471,False,2,1,1,accumulator,valve,,False,accumulator,0.9063,,tinggi,kritis,approval,ada gangguan terlewat
+2034,100,80,0,100,100,100,0,90,0.056,0.044,0.004,0.916,0.944,0.956,0.996,0.88,-0.556,False,2,1,1,accumulator,valve,,False,accumulator,0.9077,,tinggi,kritis,approval,ada gangguan terlewat
+2035,100,80,0,100,100,100,0,90,0.056,0.056,0.004,0.916,0.944,0.944,0.996,0.88,-0.5571,False,2,1,1,accumulator,valve,,False,accumulator,0.9067,,tinggi,kritis,approval,ada gangguan terlewat
+2036,100,80,0,100,100,100,0,90,0.056,0.052,0.004,0.916,0.944,0.948,0.996,0.884,-0.563,False,2,1,1,accumulator,valve,,False,accumulator,0.907,,tinggi,kritis,approval,ada gangguan terlewat
+2037,100,80,0,100,100,100,0,90,0.056,0.06,0.004,0.916,0.944,0.94,0.996,0.884,-0.5448,False,2,1,1,accumulator,valve,,False,accumulator,0.9063,,tinggi,kritis,approval,ada gangguan terlewat
+2038,100,80,0,100,100,100,0,90,0.056,0.06,0.004,0.912,0.944,0.94,0.996,0.88,-0.5528,False,2,1,1,accumulator,valve,,False,accumulator,0.9019,,tinggi,kritis,approval,ada gangguan terlewat
+2039,100,80,0,100,100,100,0,90,0.056,0.048,0.004,0.916,0.944,0.952,0.996,0.88,-0.5611,False,2,1,1,accumulator,valve,,False,accumulator,0.9073,,tinggi,kritis,approval,ada gangguan terlewat
+2040,100,80,0,100,100,100,0,90,0.06,0.036,0.004,0.908,0.94,0.964,0.996,0.868,-0.5519,False,2,1,1,accumulator,valve,,False,accumulator,0.8993,,tinggi,kritis,approval,ada gangguan terlewat
+2041,100,80,0,100,100,100,0,90,0.06,0.04,0.004,0.912,0.94,0.96,0.996,0.876,-0.5591,False,2,1,1,accumulator,valve,,False,accumulator,0.9033,,tinggi,kritis,approval,ada gangguan terlewat
+2042,100,80,0,100,100,100,0,90,0.06,0.064,0.004,0.912,0.94,0.936,0.996,0.88,-0.5505,False,2,1,1,accumulator,valve,,False,accumulator,0.9012,,tinggi,kritis,approval,ada gangguan terlewat
+2043,100,90,0,100,100,100,0,90,0.06,0.052,0.004,0.912,0.94,0.948,0.996,0.88,-0.5293,False,2,1,1,accumulator,valve,,False,accumulator,0.9023,,tinggi,kritis,approval,ada gangguan terlewat
+2044,100,90,0,100,100,100,0,90,0.052,0.036,0.004,0.916,0.948,0.964,0.996,0.884,-0.5308,False,2,1,1,accumulator,valve,,False,accumulator,0.9087,,tinggi,kritis,approval,ada gangguan terlewat
+2045,100,90,0,100,100,100,0,90,0.052,0.04,0.004,0.916,0.948,0.96,0.996,0.884,-0.5323,False,2,1,1,accumulator,valve,,False,accumulator,0.9083,,tinggi,kritis,approval,ada gangguan terlewat
+2046,100,90,0,100,100,100,0,90,0.048,0.028,0.004,0.92,0.952,0.972,0.996,0.884,-0.5641,False,2,1,1,accumulator,valve,,False,accumulator,0.9139,,tinggi,kritis,approval,ada gangguan terlewat
+2047,100,90,0,100,100,100,0,90,0.048,0.028,0.004,0.92,0.952,0.972,0.996,0.888,-0.5406,False,2,1,1,accumulator,valve,,False,accumulator,0.9139,,tinggi,kritis,approval,ada gangguan terlewat
+2048,100,90,0,100,100,100,0,90,0.056,0.028,0.004,0.916,0.944,0.972,0.996,0.884,-0.5474,False,2,1,1,accumulator,valve,,False,accumulator,0.909,,tinggi,kritis,approval,ada gangguan terlewat
+2049,100,90,0,100,100,100,0,90,0.048,0.028,0.004,0.92,0.952,0.972,0.996,0.892,-0.5534,False,2,1,1,accumulator,valve,,False,accumulator,0.9139,,tinggi,kritis,approval,ada gangguan terlewat
+2050,100,90,0,100,100,100,0,90,0.056,0.028,0.004,0.916,0.944,0.972,0.996,0.884,-0.5477,False,2,1,1,accumulator,valve,,False,accumulator,0.909,,tinggi,kritis,approval,ada gangguan terlewat
+2051,100,90,0,100,100,100,0,90,0.048,0.036,0.004,0.912,0.952,0.964,0.996,0.88,-0.5524,False,2,1,1,accumulator,valve,,False,accumulator,0.9047,,tinggi,kritis,approval,ada gangguan terlewat
+2052,100,90,0,100,100,100,0,90,0.048,0.032,0.004,0.92,0.952,0.968,0.996,0.896,-0.5506,False,2,1,1,accumulator,valve,,False,accumulator,0.9136,,tinggi,kritis,approval,ada gangguan terlewat
+2073,100,100,2,90,100,100,2,90,0.008,0.132,0.668,0.992,0.992,0.868,0.384,0.9,-0.5764,True,2,2,1,accumulator,,,False,accumulator,0.9751,,tinggi,kritis,approval,semua komponen benar
+2074,100,73,2,90,100,100,2,90,0.008,0.14,0.676,0.992,0.992,0.86,0.496,0.9,-0.5811,True,3,2,1,accumulator,valve,,False,accumulator,0.9744,,tinggi,kritis,approval,ada gangguan terlewat
+2075,100,73,2,90,100,100,2,90,0.008,0.144,0.676,0.988,0.992,0.856,0.5,0.892,-0.5872,True,3,2,1,accumulator,valve,,False,accumulator,0.9619,,tinggi,kritis,approval,ada gangguan terlewat
+2076,100,73,2,90,100,100,2,90,0.008,0.136,0.676,0.992,0.992,0.864,0.5,0.888,-0.5789,True,3,2,1,accumulator,valve,,False,accumulator,0.9744,,tinggi,kritis,approval,ada gangguan terlewat
+2077,100,73,2,90,100,100,2,90,0.008,0.14,0.676,0.992,0.992,0.86,0.496,0.892,-0.5782,True,3,2,1,accumulator,valve,,False,accumulator,0.9744,,tinggi,kritis,approval,ada gangguan terlewat
+2078,100,73,2,90,100,100,2,90,0.008,0.14,0.676,0.992,0.992,0.86,0.504,0.888,-0.5797,True,3,2,1,accumulator,valve,,False,accumulator,0.9744,,tinggi,kritis,approval,ada gangguan terlewat
+2079,100,73,2,90,100,100,2,90,0.008,0.136,0.676,0.992,0.992,0.864,0.504,0.892,-0.5898,True,3,2,1,accumulator,valve,,False,accumulator,0.9744,,tinggi,kritis,approval,ada gangguan terlewat
+2080,100,73,2,90,100,100,2,90,0.008,0.132,0.676,0.992,0.992,0.868,0.5,0.892,-0.5881,True,3,2,1,accumulator,valve,,False,accumulator,0.9745,,tinggi,kritis,approval,ada gangguan terlewat
+2081,100,73,2,90,100,100,2,90,0.008,0.14,0.676,0.992,0.992,0.86,0.5,0.892,-0.5906,True,3,2,1,accumulator,valve,,False,accumulator,0.9744,,tinggi,kritis,approval,ada gangguan terlewat
+2082,100,73,2,90,100,100,2,90,0.012,0.132,0.68,0.988,0.988,0.868,0.504,0.888,-0.5827,True,3,2,1,accumulator,valve,,False,accumulator,0.9616,,tinggi,kritis,approval,ada gangguan terlewat
+2083,100,73,2,90,100,100,2,90,0.012,0.132,0.68,0.984,0.988,0.868,0.504,0.876,-0.5932,True,3,2,1,accumulator,valve,,False,accumulator,0.9492,,tinggi,kritis,approval,ada gangguan terlewat
+2084,100,80,2,90,100,100,2,90,0.008,0.144,0.676,0.992,0.992,0.856,0.472,0.896,-0.588,True,3,2,1,accumulator,valve,,False,accumulator,0.9744,,tinggi,kritis,approval,ada gangguan terlewat
+2085,100,80,2,90,100,100,2,90,0.008,0.124,0.68,0.992,0.992,0.876,0.492,0.888,-0.5905,True,3,2,1,accumulator,valve,,False,accumulator,0.9743,,tinggi,kritis,approval,ada gangguan terlewat
+2086,100,80,2,90,100,100,2,90,0.008,0.136,0.68,0.992,0.992,0.864,0.504,0.9,-0.587,True,3,2,1,accumulator,valve,,False,accumulator,0.9741,,tinggi,kritis,approval,ada gangguan terlewat
+2087,100,80,2,90,100,100,2,90,0.008,0.136,0.68,0.992,0.992,0.864,0.504,0.892,-0.5908,True,3,2,1,accumulator,valve,,False,accumulator,0.9741,,tinggi,kritis,approval,ada gangguan terlewat
+2088,100,80,2,90,100,100,2,90,0.008,0.132,0.676,0.992,0.992,0.868,0.5,0.892,-0.5906,True,3,2,1,accumulator,valve,,False,accumulator,0.9745,,tinggi,kritis,approval,ada gangguan terlewat
+2089,100,80,2,90,100,100,2,90,0.008,0.148,0.676,0.992,0.992,0.852,0.504,0.892,-0.595,True,3,2,1,accumulator,valve,,False,accumulator,0.9743,,tinggi,kritis,approval,ada gangguan terlewat
+2090,100,80,2,90,100,100,2,90,0.008,0.136,0.676,0.992,0.992,0.864,0.5,0.892,-0.5912,True,3,2,1,accumulator,valve,,False,accumulator,0.9744,,tinggi,kritis,approval,ada gangguan terlewat
+2091,100,80,2,90,100,100,2,90,0.008,0.136,0.68,0.992,0.992,0.864,0.492,0.896,-0.594,True,3,2,1,accumulator,valve,,False,accumulator,0.9741,,tinggi,kritis,approval,ada gangguan terlewat
+2092,100,80,2,90,100,100,2,90,0.008,0.128,0.68,0.992,0.992,0.872,0.504,0.892,-0.5869,True,3,2,1,accumulator,valve,,False,accumulator,0.9742,,tinggi,kritis,approval,ada gangguan terlewat
+2093,100,80,2,90,100,100,2,90,0.008,0.136,0.68,0.992,0.992,0.864,0.508,0.9,-0.5959,True,3,2,1,accumulator,valve,,False,accumulator,0.9741,,tinggi,kritis,approval,ada gangguan terlewat
+2094,100,90,2,90,100,100,2,90,0.008,0.132,0.676,0.992,0.992,0.868,0.448,0.9,-0.5847,True,3,2,1,accumulator,valve,,False,accumulator,0.9745,,tinggi,kritis,approval,ada gangguan terlewat
+2095,100,90,2,90,100,100,2,90,0.012,0.148,0.672,0.992,0.988,0.852,0.384,0.9,-0.585,True,3,2,1,accumulator,valve,,False,accumulator,0.9746,,tinggi,kritis,approval,ada gangguan terlewat
+2096,100,90,2,90,100,100,2,90,0.008,0.144,0.676,0.992,0.992,0.856,0.448,0.904,-0.5841,True,3,2,1,accumulator,valve,,False,accumulator,0.9744,,tinggi,kritis,approval,ada gangguan terlewat
+2097,100,90,2,90,100,100,2,90,0.012,0.14,0.668,0.988,0.988,0.86,0.38,0.888,-0.584,True,3,2,1,accumulator,valve,,False,accumulator,0.9627,,tinggi,kritis,approval,ada gangguan terlewat
+2098,100,90,2,90,100,100,2,90,0.012,0.144,0.68,0.992,0.988,0.856,0.496,0.896,-0.5879,True,3,2,1,accumulator,valve,,False,accumulator,0.974,,tinggi,kritis,approval,ada gangguan terlewat
+2099,100,90,2,90,100,100,2,90,0.012,0.148,0.676,0.992,0.988,0.852,0.448,0.9,-0.5871,True,3,2,1,accumulator,valve,,False,accumulator,0.9743,,tinggi,kritis,approval,ada gangguan terlewat
+2100,100,90,2,90,100,100,2,90,0.008,0.132,0.68,0.992,0.992,0.868,0.492,0.892,-0.5853,True,3,2,1,accumulator,valve,,False,accumulator,0.9742,,tinggi,kritis,approval,ada gangguan terlewat
+2101,100,90,2,90,100,100,2,90,0.008,0.132,0.672,0.992,0.992,0.868,0.388,0.896,-0.5806,True,3,2,1,accumulator,valve,,False,accumulator,0.9748,,tinggi,kritis,approval,ada gangguan terlewat
+2102,100,90,2,90,100,100,2,90,0.008,0.132,0.676,0.992,0.992,0.868,0.448,0.9,-0.5922,True,3,2,1,accumulator,valve,,False,accumulator,0.9745,,tinggi,kritis,approval,ada gangguan terlewat
+2103,100,90,2,90,100,100,2,90,0.008,0.132,0.672,0.992,0.992,0.868,0.444,0.896,-0.5839,True,3,2,1,accumulator,valve,,False,accumulator,0.9748,,tinggi,kritis,approval,ada gangguan terlewat
+2104,100,100,2,90,100,100,2,90,0.012,0.144,0.672,0.992,0.988,0.856,0.444,0.9,-0.5877,True,2,2,1,accumulator,,,False,accumulator,0.9746,,tinggi,kritis,approval,semua komponen benar
+2105,100,100,2,90,100,100,2,90,0.008,0.132,0.676,0.992,0.992,0.868,0.452,0.9,-0.5789,True,2,2,1,accumulator,,,False,accumulator,0.9745,,tinggi,kritis,approval,semua komponen benar
+2106,100,100,2,90,100,100,2,90,0.008,0.124,0.672,0.992,0.992,0.876,0.448,0.9,-0.5793,True,2,2,1,accumulator,,,False,accumulator,0.9749,,tinggi,kritis,approval,semua komponen benar
+2107,100,100,2,90,100,100,2,90,0.008,0.128,0.668,0.992,0.992,0.872,0.44,0.896,-0.5713,True,2,2,1,accumulator,,,False,accumulator,0.9751,,tinggi,kritis,approval,semua komponen benar
+2108,100,100,2,90,100,100,2,90,0.008,0.132,0.668,0.992,0.992,0.868,0.444,0.896,-0.5782,True,2,2,1,accumulator,,,False,accumulator,0.9751,,tinggi,kritis,approval,semua komponen benar
+2109,100,100,2,90,100,100,2,90,0.008,0.144,0.668,0.992,0.992,0.856,0.384,0.9,-0.5761,True,2,2,1,accumulator,,,False,accumulator,0.9749,,tinggi,kritis,approval,semua komponen benar
+2110,100,100,2,90,100,100,2,90,0.008,0.136,0.672,0.992,0.992,0.864,0.444,0.896,-0.5673,False,2,2,1,accumulator,,,False,accumulator,0.9747,,tinggi,kritis,approval,semua komponen benar
+2111,100,100,2,90,100,100,2,90,0.008,0.144,0.672,0.992,0.992,0.856,0.444,0.9,-0.5793,True,2,2,1,accumulator,,,False,accumulator,0.9747,,tinggi,kritis,approval,semua komponen benar
+2112,100,100,2,90,100,100,2,90,0.008,0.132,0.672,0.992,0.992,0.868,0.4,0.896,-0.5751,True,2,2,1,accumulator,,,False,accumulator,0.9748,,tinggi,kritis,approval,semua komponen benar
+2113,100,100,2,90,100,100,2,90,0.008,0.136,0.672,0.992,0.992,0.864,0.448,0.896,-0.5749,True,2,2,1,accumulator,,,False,accumulator,0.9747,,tinggi,kritis,approval,semua komponen benar
+2114,100,100,1,90,100,100,1,90,0.008,0.132,0.664,0.996,0.992,0.868,0.356,0.908,-0.5725,True,2,2,1,accumulator,,,False,accumulator,0.9876,,tinggi,kritis,approval,semua komponen benar
+2115,100,73,1,90,100,100,0,90,0.008,0.12,0.552,0.988,0.992,0.88,0.448,0.948,-0.5845,True,3,1,1,accumulator,valve+pump,,False,accumulator,0.9719,,tinggi,kritis,approval,ada gangguan terlewat
+2116,100,73,1,90,100,100,0,90,0.008,0.12,0.552,0.992,0.992,0.88,0.448,0.956,-0.5821,True,3,1,1,accumulator,valve+pump,,False,accumulator,0.9812,,tinggi,kritis,approval,ada gangguan terlewat
+2117,100,73,1,90,100,100,0,90,0.008,0.12,0.564,0.988,0.992,0.88,0.436,0.96,-0.5965,True,3,1,1,accumulator,valve+pump,,False,accumulator,0.9712,,tinggi,kritis,approval,ada gangguan terlewat
+2118,100,73,1,90,100,100,0,90,0.008,0.12,0.564,0.996,0.992,0.88,0.436,0.964,-0.5804,True,3,1,1,accumulator,valve+pump,,False,accumulator,0.9903,,tinggi,kritis,approval,ada gangguan terlewat
+2119,100,73,1,90,100,100,0,90,0.008,0.124,0.58,0.988,0.992,0.876,0.42,0.932,-0.582,True,3,1,1,accumulator,valve+pump,,False,accumulator,0.9702,,tinggi,kritis,approval,ada gangguan terlewat
+2120,100,73,1,90,100,100,0,90,0.008,0.12,0.556,0.992,0.992,0.88,0.444,0.96,-0.581,True,3,1,1,accumulator,valve+pump,,False,accumulator,0.981,,tinggi,kritis,approval,ada gangguan terlewat
+2121,100,73,1,90,100,100,0,90,0.008,0.124,0.556,0.992,0.992,0.876,0.444,0.96,-0.5815,True,3,1,1,accumulator,valve+pump,,False,accumulator,0.981,,tinggi,kritis,approval,ada gangguan terlewat
+2122,100,73,1,90,100,100,0,90,0.008,0.116,0.544,0.992,0.992,0.884,0.456,0.952,-0.574,True,3,1,1,accumulator,valve+pump,,False,accumulator,0.9815,,tinggi,kritis,approval,ada gangguan terlewat
+2123,100,73,1,90,100,100,0,90,0.008,0.12,0.552,0.992,0.992,0.88,0.448,0.956,-0.5717,True,3,1,1,accumulator,valve+pump,,False,accumulator,0.9812,,tinggi,kritis,approval,ada gangguan terlewat
+2124,100,73,1,90,100,100,0,90,0.012,0.124,0.536,0.988,0.988,0.876,0.464,0.948,-0.5916,True,3,1,1,accumulator,valve+pump,,False,accumulator,0.9727,,tinggi,kritis,approval,ada gangguan terlewat
+2125,100,80,1,90,100,100,1,90,0.008,0.116,0.668,0.992,0.992,0.884,0.356,0.904,-0.6019,True,3,2,1,accumulator,valve,,False,accumulator,0.9752,,tinggi,kritis,approval,ada gangguan terlewat
+2126,100,80,1,90,100,100,1,90,0.008,0.124,0.608,0.992,0.992,0.876,0.428,0.916,-0.5926,True,3,2,1,accumulator,valve,,False,accumulator,0.9787,,tinggi,kritis,approval,ada gangguan terlewat
+2127,100,80,1,90,100,100,1,90,0.008,0.116,0.668,0.992,0.992,0.884,0.36,0.908,-0.5773,True,3,2,1,accumulator,valve,,False,accumulator,0.9752,,tinggi,kritis,approval,ada gangguan terlewat
+2128,100,80,1,90,100,100,1,90,0.008,0.124,0.608,0.992,0.992,0.876,0.424,0.916,-0.5753,True,3,2,1,accumulator,valve,,False,accumulator,0.9787,,tinggi,kritis,approval,ada gangguan terlewat
+2129,100,80,1,90,100,100,1,90,0.008,0.128,0.668,0.992,0.992,0.872,0.356,0.92,-0.5781,True,3,2,1,accumulator,valve,,False,accumulator,0.9751,,tinggi,kritis,approval,ada gangguan terlewat
+2130,100,80,1,90,100,100,1,90,0.008,0.124,0.668,0.996,0.992,0.876,0.348,0.916,-0.5998,True,3,2,1,accumulator,valve,,False,accumulator,0.9875,,tinggi,kritis,approval,ada gangguan terlewat
+2131,100,80,1,90,100,100,1,90,0.008,0.12,0.668,0.996,0.992,0.88,0.356,0.92,-0.5869,True,3,2,1,accumulator,valve,,False,accumulator,0.9875,,tinggi,kritis,approval,ada gangguan terlewat
+2132,100,80,1,90,100,100,1,90,0.008,0.128,0.652,0.992,0.992,0.872,0.376,0.912,-0.5687,True,3,2,1,accumulator,valve,,False,accumulator,0.9762,,tinggi,kritis,approval,ada gangguan terlewat
+2133,100,80,1,90,100,100,1,90,0.008,0.12,0.668,0.992,0.992,0.88,0.348,0.908,-0.5735,True,3,2,1,accumulator,valve,,False,accumulator,0.9752,,tinggi,kritis,approval,ada gangguan terlewat
+2134,100,80,1,90,100,100,1,90,0.008,0.12,0.668,0.992,0.992,0.88,0.352,0.904,-0.5738,True,3,2,1,accumulator,valve,,False,accumulator,0.9752,,tinggi,kritis,approval,ada gangguan terlewat
+2135,100,90,1,90,100,100,0,90,0.008,0.116,0.512,0.988,0.992,0.884,0.488,0.912,-0.5683,True,3,1,1,accumulator,valve+pump,,False,accumulator,0.9741,,tinggi,kritis,approval,ada gangguan terlewat
+2136,100,90,1,90,100,100,1,90,0.008,0.12,0.668,0.992,0.992,0.88,0.356,0.908,-0.5534,False,3,2,1,accumulator,valve,,False,accumulator,0.9752,,tinggi,kritis,approval,ada gangguan terlewat
+2137,100,90,1,90,100,100,1,90,0.008,0.12,0.668,0.992,0.992,0.88,0.356,0.9,-0.583,True,3,2,1,accumulator,valve,,False,accumulator,0.9752,,tinggi,kritis,approval,ada gangguan terlewat
+2138,100,90,1,90,100,100,1,90,0.008,0.124,0.668,0.996,0.992,0.876,0.356,0.912,-0.5841,True,3,2,1,accumulator,valve,,False,accumulator,0.9875,,tinggi,kritis,approval,ada gangguan terlewat
+2139,100,90,1,90,100,100,1,90,0.008,0.124,0.668,0.996,0.992,0.876,0.352,0.908,-0.5577,False,3,2,1,accumulator,valve,,False,accumulator,0.9875,,tinggi,kritis,approval,ada gangguan terlewat
+2140,100,90,1,90,100,100,1,90,0.008,0.12,0.668,0.992,0.992,0.88,0.36,0.9,-0.5675,False,3,2,1,accumulator,valve,,False,accumulator,0.9752,,tinggi,kritis,approval,ada gangguan terlewat
+2141,100,90,1,90,100,100,1,90,0.008,0.124,0.668,0.996,0.992,0.876,0.356,0.904,-0.5817,True,3,2,1,accumulator,valve,,False,accumulator,0.9875,,tinggi,kritis,approval,ada gangguan terlewat
+2142,100,90,1,90,100,100,1,90,0.008,0.128,0.668,0.992,0.992,0.872,0.348,0.916,-0.5665,False,3,2,1,accumulator,valve,,False,accumulator,0.9751,,tinggi,kritis,approval,ada gangguan terlewat
+2143,100,90,1,90,100,100,1,90,0.008,0.124,0.672,0.996,0.992,0.876,0.348,0.904,-0.5679,True,3,2,1,accumulator,valve,,False,accumulator,0.9873,,tinggi,kritis,approval,ada gangguan terlewat
+2144,100,90,1,90,100,100,1,90,0.008,0.124,0.672,0.992,0.992,0.876,0.356,0.9,-0.5761,True,3,2,1,accumulator,valve,,False,accumulator,0.9749,,tinggi,kritis,approval,ada gangguan terlewat
+2145,100,100,1,90,100,100,1,90,0.008,0.124,0.672,0.996,0.992,0.876,0.36,0.916,-0.5726,True,2,2,1,accumulator,,,False,accumulator,0.9873,,tinggi,kritis,approval,semua komponen benar
+2146,100,100,1,90,100,100,0,90,0.008,0.12,0.52,0.996,0.992,0.88,0.48,0.916,-0.5649,False,2,1,1,accumulator,pump,,False,accumulator,0.9911,,tinggi,kritis,approval,ada gangguan terlewat
+2147,100,100,1,90,100,100,0,90,0.008,0.124,0.516,0.996,0.992,0.876,0.484,0.916,-0.5809,True,2,1,1,accumulator,pump,,False,accumulator,0.9912,,tinggi,kritis,approval,ada gangguan terlewat
+2148,100,100,1,90,100,100,1,90,0.008,0.132,0.672,1.0,0.992,0.868,0.36,0.916,-0.5697,True,2,2,1,accumulator,,,False,accumulator,1.0,,tinggi,kritis,approval,semua komponen benar
+2149,100,100,1,90,100,100,0,90,0.008,0.128,0.572,0.996,0.992,0.872,0.428,0.916,-0.5787,True,2,1,1,accumulator,pump,,False,accumulator,0.9901,,tinggi,kritis,approval,ada gangguan terlewat
+2150,100,100,1,90,100,100,0,90,0.008,0.128,0.52,0.996,0.992,0.872,0.48,0.92,-0.5686,True,2,1,1,accumulator,pump,,False,accumulator,0.9911,,tinggi,kritis,approval,ada gangguan terlewat
+2151,100,100,1,90,100,100,0,90,0.008,0.124,0.52,0.992,0.992,0.876,0.48,0.916,-0.5735,True,2,1,1,accumulator,pump,,False,accumulator,0.9823,,tinggi,kritis,approval,ada gangguan terlewat
+2152,100,100,1,90,100,100,0,90,0.008,0.116,0.52,0.996,0.992,0.884,0.48,0.92,-0.5792,True,2,1,1,accumulator,pump,,False,accumulator,0.9912,,tinggi,kritis,approval,ada gangguan terlewat
+2153,100,100,1,90,100,100,0,90,0.008,0.12,0.52,0.996,0.992,0.88,0.48,0.916,-0.5715,True,2,1,1,accumulator,pump,,False,accumulator,0.9911,,tinggi,kritis,approval,ada gangguan terlewat
+2154,100,100,1,90,100,100,0,90,0.008,0.124,0.516,0.996,0.992,0.876,0.484,0.92,-0.5868,True,2,1,1,accumulator,pump,,False,accumulator,0.9912,,tinggi,kritis,approval,ada gangguan terlewat
+2156,100,73,0,90,100,100,0,90,0.12,0.072,0.204,0.876,0.88,0.928,0.796,0.808,-0.5818,True,2,1,1,accumulator,valve,,False,accumulator,0.8277,,tinggi,kritis,approval,ada gangguan terlewat
+2157,100,73,0,90,100,100,0,90,0.12,0.084,0.2,0.876,0.88,0.916,0.8,0.808,-0.5779,True,2,1,1,accumulator,valve,,False,accumulator,0.827,,tinggi,kritis,approval,ada gangguan terlewat
+2158,100,73,0,90,100,100,0,90,0.12,0.076,0.204,0.876,0.88,0.924,0.796,0.808,-0.5974,True,2,1,1,accumulator,valve,,False,accumulator,0.8273,,tinggi,kritis,approval,ada gangguan terlewat
+2159,100,73,0,90,100,100,0,90,0.12,0.076,0.208,0.876,0.88,0.924,0.792,0.808,-0.5871,True,2,1,1,accumulator,valve,,False,accumulator,0.8267,,tinggi,kritis,approval,ada gangguan terlewat
+2160,100,73,0,90,100,100,0,90,0.128,0.076,0.2,0.88,0.872,0.924,0.8,0.812,-0.5878,True,2,1,1,accumulator,valve,,False,accumulator,0.8322,,tinggi,kritis,approval,ada gangguan terlewat
+2161,100,73,0,90,100,100,0,90,0.12,0.064,0.204,0.884,0.88,0.936,0.796,0.816,-0.5907,True,2,1,1,accumulator,valve,,False,accumulator,0.8391,,tinggi,kritis,approval,ada gangguan terlewat
+2162,100,73,0,90,100,100,0,90,0.12,0.076,0.204,0.884,0.88,0.924,0.796,0.816,-0.5964,True,2,1,1,accumulator,valve,,False,accumulator,0.8378,,tinggi,kritis,approval,ada gangguan terlewat
+2163,100,73,0,90,100,100,0,90,0.12,0.064,0.204,0.884,0.88,0.936,0.796,0.816,-0.5835,True,2,1,1,accumulator,valve,,False,accumulator,0.8391,,tinggi,kritis,approval,ada gangguan terlewat
+2164,100,73,0,90,100,100,0,90,0.12,0.072,0.208,0.876,0.88,0.928,0.792,0.808,-0.6021,True,2,1,1,accumulator,valve,,False,accumulator,0.8271,,tinggi,kritis,approval,ada gangguan terlewat
+2165,100,73,0,90,100,100,0,90,0.12,0.064,0.204,0.876,0.88,0.936,0.796,0.812,-0.5954,True,2,1,1,accumulator,valve,,False,accumulator,0.8286,,tinggi,kritis,approval,ada gangguan terlewat
+2166,100,80,0,90,100,100,0,90,0.052,0.04,0.004,0.892,0.948,0.96,0.996,0.864,-0.587,True,2,1,1,accumulator,valve,,False,accumulator,0.8824,,tinggi,kritis,approval,ada gangguan terlewat
+2167,100,80,0,90,100,100,0,90,0.048,0.036,0.004,0.896,0.952,0.964,0.996,0.88,-0.5904,True,2,1,1,accumulator,valve,,False,accumulator,0.8875,,tinggi,kritis,approval,ada gangguan terlewat
+2168,100,80,0,90,100,100,0,90,0.048,0.036,0.004,0.916,0.952,0.964,0.996,0.888,-0.5643,False,2,1,1,accumulator,valve,,False,accumulator,0.909,,tinggi,kritis,approval,ada gangguan terlewat
+2169,100,80,0,90,100,100,0,90,0.052,0.036,0.004,0.896,0.948,0.964,0.996,0.884,-0.5812,True,2,1,1,accumulator,valve,,False,accumulator,0.8871,,tinggi,kritis,approval,ada gangguan terlewat
+2170,100,80,0,90,100,100,0,90,0.052,0.032,0.004,0.9,0.948,0.968,0.996,0.884,-0.5693,True,2,1,1,accumulator,valve,,False,accumulator,0.8918,,tinggi,kritis,approval,ada gangguan terlewat
+2171,100,80,0,90,100,100,0,90,0.052,0.032,0.004,0.904,0.948,0.968,0.996,0.892,-0.5856,True,2,1,1,accumulator,valve,,False,accumulator,0.8961,,tinggi,kritis,approval,ada gangguan terlewat
+2172,100,80,0,90,100,100,0,90,0.052,0.032,0.004,0.9,0.948,0.968,0.996,0.884,-0.5697,True,2,1,1,accumulator,valve,,False,accumulator,0.8918,,tinggi,kritis,approval,ada gangguan terlewat
+2173,100,80,0,90,100,100,0,90,0.044,0.028,0.004,0.904,0.956,0.972,0.996,0.892,-0.5737,True,2,1,1,accumulator,valve,,False,accumulator,0.8972,,tinggi,kritis,approval,ada gangguan terlewat
+2174,100,80,0,90,100,100,0,90,0.036,0.028,0.004,0.924,0.964,0.972,0.996,0.908,-0.5827,True,2,1,1,accumulator,valve,,False,accumulator,0.9191,,tinggi,kritis,approval,ada gangguan terlewat
+2175,100,80,0,90,100,100,0,90,0.036,0.028,0.004,0.92,0.964,0.972,0.996,0.908,-0.577,True,2,1,1,accumulator,valve,,False,accumulator,0.9149,,tinggi,kritis,approval,ada gangguan terlewat
+2176,100,90,0,90,100,100,0,90,0.024,0.016,0.004,0.968,0.976,0.984,0.996,0.96,-0.5622,False,2,1,1,accumulator,valve,,False,accumulator,0.9666,,tinggi,kritis,approval,ada gangguan terlewat
+2177,100,90,0,90,100,100,0,90,0.032,0.016,0.004,0.928,0.968,0.984,0.996,0.916,-0.5715,True,2,1,1,accumulator,valve,,False,accumulator,0.9245,,tinggi,kritis,approval,ada gangguan terlewat
+2178,100,90,0,90,100,100,0,90,0.0,0.024,0.004,0.98,1.0,0.976,0.996,0.98,-0.5642,False,2,1,1,accumulator,valve,,False,accumulator,0.9794,,tinggi,kritis,approval,ada gangguan terlewat
+2179,100,90,0,90,100,100,0,90,0.0,0.0,0.0,1.0,1.0,1.0,1.0,1.0,-0.5706,True,2,1,1,accumulator,valve,,False,accumulator,1.0,,tinggi,kritis,approval,ada gangguan terlewat
+2180,100,90,0,90,100,100,0,90,0.004,0.024,0.004,0.968,0.996,0.976,0.996,0.964,-0.5727,True,2,1,1,accumulator,valve,,False,accumulator,0.967,,tinggi,kritis,approval,ada gangguan terlewat
+2181,100,90,0,90,100,100,0,90,0.0,0.0,0.0,1.0,1.0,1.0,1.0,1.0,-0.5799,True,2,1,1,accumulator,valve,,False,accumulator,1.0,,tinggi,kritis,approval,ada gangguan terlewat
+2182,100,90,0,90,100,100,0,90,0.0,0.02,0.0,0.992,1.0,0.98,1.0,0.992,-0.5598,False,2,1,1,accumulator,valve,,False,accumulator,0.9918,,tinggi,kritis,approval,ada gangguan terlewat
+2183,100,90,0,90,100,100,0,90,0.0,0.012,0.0,0.996,1.0,0.988,1.0,0.996,-0.5528,False,2,1,1,accumulator,valve,,False,accumulator,0.996,,tinggi,kritis,approval,ada gangguan terlewat
+2184,100,90,0,90,100,100,0,90,0.036,0.028,0.004,0.924,0.964,0.972,0.996,0.912,-0.5579,False,2,1,1,accumulator,valve,,False,accumulator,0.9191,,tinggi,kritis,approval,ada gangguan terlewat
+2185,100,90,0,90,100,100,0,90,0.0,0.004,0.0,0.996,1.0,0.996,1.0,0.996,-0.5693,True,2,1,1,accumulator,valve,,False,accumulator,0.996,,tinggi,kritis,approval,ada gangguan terlewat

@@ -1,0 +1,744 @@
+{
+ "isotonic_supported": {
+  "GROUP lipatan 1": true,
+  "GROUP lipatan 2": true,
+  "GROUP lipatan 3": true,
+  "GROUP lipatan 4": true,
+  "GROUP lipatan 5": true,
+  "LOCO cooler 100": true,
+  "LOCO cooler 20": true,
+  "LOCO cooler 3": true,
+  "CHRONO 25% terakhir": true
+ },
+ "judged": {
+  "B": {
+   "checks": {
+    "GROUP gabungan": {
+     "C1": true,
+     "C2": true,
+     "C3": true,
+     "C4": true,
+     "C5": true
+    },
+    "LOCO cooler 100": {
+     "C1": false,
+     "C2": true,
+     "C3": false,
+     "C4": true,
+     "C5": true
+    },
+    "LOCO cooler 20": {
+     "C1": true,
+     "C2": true,
+     "C3": true,
+     "C4": true,
+     "C5": true
+    },
+    "LOCO cooler 3": {
+     "C1": false,
+     "C2": true,
+     "C3": false,
+     "C4": true,
+     "C5": true
+    }
+   },
+   "passed": 16,
+   "of": 20,
+   "eligible": false,
+   "worst_LOCO_ece": 0.1959
+  },
+  "C": {
+   "checks": {
+    "GROUP gabungan": {
+     "C1": true,
+     "C2": true,
+     "C3": true,
+     "C4": true,
+     "C5": true
+    },
+    "LOCO cooler 100": {
+     "C1": false,
+     "C2": true,
+     "C3": false,
+     "C4": true,
+     "C5": false
+    },
+    "LOCO cooler 20": {
+     "C1": true,
+     "C2": true,
+     "C3": true,
+     "C4": true,
+     "C5": false
+    },
+    "LOCO cooler 3": {
+     "C1": false,
+     "C2": false,
+     "C3": false,
+     "C4": true,
+     "C5": true
+    }
+   },
+   "passed": 13,
+   "of": 20,
+   "eligible": false,
+   "worst_LOCO_ece": 0.3183
+  }
+ },
+ "selected_for_multifault": "B",
+ "reliability_bins": {
+  "A|42|GROUP": [
+   {
+    "decile": 0,
+    "n": 1019,
+    "observed": 0.0,
+    "mean_score": 0.0284
+   },
+   {
+    "decile": 1,
+    "n": 174,
+    "observed": 0.0,
+    "mean_score": 0.1553
+   },
+   {
+    "decile": 2,
+    "n": 20,
+    "observed": 0.0,
+    "mean_score": 0.243
+   },
+   {
+    "decile": 3,
+    "n": 4,
+    "observed": 0.0,
+    "mean_score": 0.328
+   },
+   {
+    "decile": 6,
+    "n": 1,
+    "observed": 0.0,
+    "mean_score": 0.62
+   },
+   {
+    "decile": 7,
+    "n": 6,
+    "observed": 0.6667,
+    "mean_score": 0.766
+   },
+   {
+    "decile": 8,
+    "n": 27,
+    "observed": 0.963,
+    "mean_score": 0.8496
+   },
+   {
+    "decile": 9,
+    "n": 954,
+    "observed": 1.0,
+    "mean_score": 0.9914
+   }
+  ],
+  "B|42|GROUP": [
+   {
+    "decile": 0,
+    "n": 1217,
+    "observed": 0.0,
+    "mean_score": 0.0094
+   },
+   {
+    "decile": 3,
+    "n": 1,
+    "observed": 0.0,
+    "mean_score": 0.3699
+   },
+   {
+    "decile": 7,
+    "n": 1,
+    "observed": 1.0,
+    "mean_score": 0.7352
+   },
+   {
+    "decile": 8,
+    "n": 1,
+    "observed": 0.0,
+    "mean_score": 0.8845
+   },
+   {
+    "decile": 9,
+    "n": 985,
+    "observed": 0.998,
+    "mean_score": 0.9959
+   }
+  ],
+  "C|42|GROUP": [
+   {
+    "decile": 0,
+    "n": 1207,
+    "observed": 0.0,
+    "mean_score": 0.0007
+   },
+   {
+    "decile": 1,
+    "n": 10,
+    "observed": 0.0,
+    "mean_score": 0.1125
+   },
+   {
+    "decile": 3,
+    "n": 1,
+    "observed": 0.0,
+    "mean_score": 0.3327
+   },
+   {
+    "decile": 4,
+    "n": 1,
+    "observed": 1.0,
+    "mean_score": 0.4981
+   },
+   {
+    "decile": 7,
+    "n": 1,
+    "observed": 1.0,
+    "mean_score": 0.7735
+   },
+   {
+    "decile": 8,
+    "n": 8,
+    "observed": 1.0,
+    "mean_score": 0.8268
+   },
+   {
+    "decile": 9,
+    "n": 977,
+    "observed": 0.9969,
+    "mean_score": 0.9997
+   }
+  ],
+  "A|42|LOCO cooler 100": [
+   {
+    "decile": 0,
+    "n": 24,
+    "observed": 0.0,
+    "mean_score": 0.0735
+   },
+   {
+    "decile": 1,
+    "n": 349,
+    "observed": 0.0,
+    "mean_score": 0.173
+   },
+   {
+    "decile": 2,
+    "n": 1,
+    "observed": 0.0,
+    "mean_score": 0.212
+   },
+   {
+    "decile": 3,
+    "n": 39,
+    "observed": 0.0,
+    "mean_score": 0.3234
+   },
+   {
+    "decile": 5,
+    "n": 25,
+    "observed": 1.0,
+    "mean_score": 0.5749
+   },
+   {
+    "decile": 6,
+    "n": 64,
+    "observed": 1.0,
+    "mean_score": 0.6448
+   },
+   {
+    "decile": 7,
+    "n": 41,
+    "observed": 1.0,
+    "mean_score": 0.768
+   },
+   {
+    "decile": 8,
+    "n": 198,
+    "observed": 1.0,
+    "mean_score": 0.8479
+   }
+  ],
+  "A|42|LOCO cooler 20": [
+   {
+    "decile": 0,
+    "n": 404,
+    "observed": 0.0,
+    "mean_score": 0.0053
+   },
+   {
+    "decile": 6,
+    "n": 2,
+    "observed": 1.0,
+    "mean_score": 0.664
+   },
+   {
+    "decile": 7,
+    "n": 42,
+    "observed": 1.0,
+    "mean_score": 0.7646
+   },
+   {
+    "decile": 8,
+    "n": 85,
+    "observed": 1.0,
+    "mean_score": 0.8555
+   },
+   {
+    "decile": 9,
+    "n": 199,
+    "observed": 1.0,
+    "mean_score": 0.9487
+   }
+  ],
+  "A|42|LOCO cooler 3": [
+   {
+    "decile": 0,
+    "n": 337,
+    "observed": 0.0,
+    "mean_score": 0.0461
+   },
+   {
+    "decile": 1,
+    "n": 13,
+    "observed": 0.0,
+    "mean_score": 0.1452
+   },
+   {
+    "decile": 2,
+    "n": 33,
+    "observed": 0.0,
+    "mean_score": 0.2635
+   },
+   {
+    "decile": 3,
+    "n": 6,
+    "observed": 0.0,
+    "mean_score": 0.3067
+   },
+   {
+    "decile": 6,
+    "n": 238,
+    "observed": 0.9454,
+    "mean_score": 0.6421
+   },
+   {
+    "decile": 7,
+    "n": 105,
+    "observed": 0.981,
+    "mean_score": 0.7451
+   }
+  ],
+  "B|42|LOCO cooler 100": [
+   {
+    "decile": 0,
+    "n": 390,
+    "observed": 0.0,
+    "mean_score": 0.0271
+   },
+   {
+    "decile": 1,
+    "n": 23,
+    "observed": 0.0,
+    "mean_score": 0.1005
+   },
+   {
+    "decile": 2,
+    "n": 22,
+    "observed": 1.0,
+    "mean_score": 0.2529
+   },
+   {
+    "decile": 3,
+    "n": 46,
+    "observed": 1.0,
+    "mean_score": 0.3469
+   },
+   {
+    "decile": 4,
+    "n": 21,
+    "observed": 1.0,
+    "mean_score": 0.4223
+   },
+   {
+    "decile": 6,
+    "n": 2,
+    "observed": 1.0,
+    "mean_score": 0.6379
+   },
+   {
+    "decile": 7,
+    "n": 22,
+    "observed": 1.0,
+    "mean_score": 0.7868
+   },
+   {
+    "decile": 8,
+    "n": 96,
+    "observed": 1.0,
+    "mean_score": 0.8765
+   },
+   {
+    "decile": 9,
+    "n": 119,
+    "observed": 1.0,
+    "mean_score": 0.9263
+   }
+  ],
+  "B|42|LOCO cooler 20": [
+   {
+    "decile": 0,
+    "n": 404,
+    "observed": 0.0,
+    "mean_score": 0.0058
+   },
+   {
+    "decile": 5,
+    "n": 2,
+    "observed": 1.0,
+    "mean_score": 0.5478
+   },
+   {
+    "decile": 7,
+    "n": 19,
+    "observed": 1.0,
+    "mean_score": 0.7506
+   },
+   {
+    "decile": 8,
+    "n": 27,
+    "observed": 1.0,
+    "mean_score": 0.8519
+   },
+   {
+    "decile": 9,
+    "n": 280,
+    "observed": 1.0,
+    "mean_score": 0.9793
+   }
+  ],
+  "B|42|LOCO cooler 3": [
+   {
+    "decile": 0,
+    "n": 389,
+    "observed": 0.0,
+    "mean_score": 0.001
+   },
+   {
+    "decile": 2,
+    "n": 26,
+    "observed": 1.0,
+    "mean_score": 0.2749
+   },
+   {
+    "decile": 3,
+    "n": 138,
+    "observed": 0.942,
+    "mean_score": 0.3617
+   },
+   {
+    "decile": 4,
+    "n": 67,
+    "observed": 0.9254,
+    "mean_score": 0.4175
+   },
+   {
+    "decile": 5,
+    "n": 3,
+    "observed": 1.0,
+    "mean_score": 0.5824
+   },
+   {
+    "decile": 6,
+    "n": 5,
+    "observed": 1.0,
+    "mean_score": 0.6571
+   },
+   {
+    "decile": 7,
+    "n": 5,
+    "observed": 0.8,
+    "mean_score": 0.7481
+   },
+   {
+    "decile": 8,
+    "n": 14,
+    "observed": 1.0,
+    "mean_score": 0.8778
+   },
+   {
+    "decile": 9,
+    "n": 85,
+    "observed": 0.9882,
+    "mean_score": 0.9282
+   }
+  ],
+  "C|42|LOCO cooler 100": [
+   {
+    "decile": 0,
+    "n": 374,
+    "observed": 0.0,
+    "mean_score": 0.012
+   },
+   {
+    "decile": 1,
+    "n": 41,
+    "observed": 0.0488,
+    "mean_score": 0.193
+   },
+   {
+    "decile": 2,
+    "n": 57,
+    "observed": 1.0,
+    "mean_score": 0.2614
+   },
+   {
+    "decile": 3,
+    "n": 30,
+    "observed": 1.0,
+    "mean_score": 0.3516
+   },
+   {
+    "decile": 4,
+    "n": 1,
+    "observed": 1.0,
+    "mean_score": 0.4827
+   },
+   {
+    "decile": 5,
+    "n": 3,
+    "observed": 1.0,
+    "mean_score": 0.5661
+   },
+   {
+    "decile": 6,
+    "n": 152,
+    "observed": 1.0,
+    "mean_score": 0.6383
+   },
+   {
+    "decile": 7,
+    "n": 36,
+    "observed": 1.0,
+    "mean_score": 0.7205
+   },
+   {
+    "decile": 9,
+    "n": 47,
+    "observed": 1.0,
+    "mean_score": 1.0
+   }
+  ],
+  "C|42|LOCO cooler 20": [
+   {
+    "decile": 0,
+    "n": 404,
+    "observed": 0.0,
+    "mean_score": 0.0
+   },
+   {
+    "decile": 4,
+    "n": 2,
+    "observed": 1.0,
+    "mean_score": 0.4138
+   },
+   {
+    "decile": 6,
+    "n": 3,
+    "observed": 1.0,
+    "mean_score": 0.6864
+   },
+   {
+    "decile": 7,
+    "n": 73,
+    "observed": 1.0,
+    "mean_score": 0.7614
+   },
+   {
+    "decile": 8,
+    "n": 2,
+    "observed": 1.0,
+    "mean_score": 0.8352
+   },
+   {
+    "decile": 9,
+    "n": 248,
+    "observed": 1.0,
+    "mean_score": 0.9978
+   }
+  ],
+  "C|42|LOCO cooler 3": [
+   {
+    "decile": 0,
+    "n": 627,
+    "observed": 0.3573,
+    "mean_score": 0.0
+   },
+   {
+    "decile": 1,
+    "n": 1,
+    "observed": 1.0,
+    "mean_score": 0.1237
+   },
+   {
+    "decile": 3,
+    "n": 2,
+    "observed": 1.0,
+    "mean_score": 0.3929
+   },
+   {
+    "decile": 5,
+    "n": 1,
+    "observed": 1.0,
+    "mean_score": 0.5517
+   },
+   {
+    "decile": 6,
+    "n": 2,
+    "observed": 1.0,
+    "mean_score": 0.63
+   },
+   {
+    "decile": 7,
+    "n": 2,
+    "observed": 1.0,
+    "mean_score": 0.7258
+   },
+   {
+    "decile": 8,
+    "n": 32,
+    "observed": 1.0,
+    "mean_score": 0.8787
+   },
+   {
+    "decile": 9,
+    "n": 65,
+    "observed": 0.9846,
+    "mean_score": 0.9652
+   }
+  ],
+  "A|42|CHRONO 25% terakhir": [
+   {
+    "decile": 0,
+    "n": 184,
+    "observed": 0.0,
+    "mean_score": 0.0033
+   },
+   {
+    "decile": 1,
+    "n": 13,
+    "observed": 0.0,
+    "mean_score": 0.1945
+   },
+   {
+    "decile": 2,
+    "n": 27,
+    "observed": 0.0,
+    "mean_score": 0.2056
+   },
+   {
+    "decile": 3,
+    "n": 6,
+    "observed": 1.0,
+    "mean_score": 0.3653
+   },
+   {
+    "decile": 4,
+    "n": 65,
+    "observed": 1.0,
+    "mean_score": 0.4405
+   },
+   {
+    "decile": 5,
+    "n": 58,
+    "observed": 1.0,
+    "mean_score": 0.5421
+   },
+   {
+    "decile": 6,
+    "n": 199,
+    "observed": 1.0,
+    "mean_score": 0.6672
+   }
+  ],
+  "B|42|CHRONO 25% terakhir": [
+   {
+    "decile": 0,
+    "n": 289,
+    "observed": 0.2249,
+    "mean_score": 0.022
+   },
+   {
+    "decile": 1,
+    "n": 65,
+    "observed": 1.0,
+    "mean_score": 0.1271
+   },
+   {
+    "decile": 2,
+    "n": 10,
+    "observed": 1.0,
+    "mean_score": 0.2343
+   },
+   {
+    "decile": 3,
+    "n": 28,
+    "observed": 1.0,
+    "mean_score": 0.3828
+   },
+   {
+    "decile": 4,
+    "n": 74,
+    "observed": 1.0,
+    "mean_score": 0.4532
+   },
+   {
+    "decile": 5,
+    "n": 15,
+    "observed": 1.0,
+    "mean_score": 0.5443
+   },
+   {
+    "decile": 6,
+    "n": 71,
+    "observed": 1.0,
+    "mean_score": 0.6522
+   }
+  ],
+  "C|42|CHRONO 25% terakhir": [
+   {
+    "decile": 0,
+    "n": 257,
+    "observed": 0.1284,
+    "mean_score": 0.0018
+   },
+   {
+    "decile": 1,
+    "n": 96,
+    "observed": 1.0,
+    "mean_score": 0.1773
+   },
+   {
+    "decile": 2,
+    "n": 6,
+    "observed": 1.0,
+    "mean_score": 0.2631
+   },
+   {
+    "decile": 3,
+    "n": 40,
+    "observed": 1.0,
+    "mean_score": 0.3502
+   },
+   {
+    "decile": 4,
+    "n": 153,
+    "observed": 1.0,
+    "mean_score": 0.4293
+   }
+  ]
+ }
+}

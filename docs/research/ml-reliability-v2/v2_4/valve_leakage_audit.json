@@ -1,0 +1,88 @@
+{
+ "features_of_one_cycle_do_not_depend_on_others": true,
+ "feature_names_only_sensors": [
+  "FS1",
+  "PS1",
+  "PS2",
+  "PS3"
+ ],
+ "duplicate_feature_rows": 0,
+ "events_s": [
+  9.3,
+  18.9,
+  28.9,
+  38.9,
+  48.9
+ ],
+ "checks": {
+  "cooler 100": {
+   "clean": {
+    "balanced_accuracy": 1.0,
+    "macro_f1": 1.0,
+    "recall_100": 1.0,
+    "recall_90": 1.0,
+    "recall_80": 1.0,
+    "recall_73": 1.0,
+    "false_negative_rate": 0.0,
+    "false_positive_rate": 0.0,
+    "mean_confidence_when_wrong": "NOT_EVALUABLE",
+    "share_wrong_with_confidence_ge_0.8": "NOT_EVALUABLE",
+    "severe_called_healthy": 0
+   },
+   "events_unchanged_when_test_data_is_scrambled": true,
+   "shuffled_training_labels": [
+    0.2458,
+    0.265,
+    0.2875
+   ],
+   "only_other_four_load_changes": 0.3546,
+   "only_first_load_change": 1.0
+  },
+  "cooler 20": {
+   "clean": {
+    "balanced_accuracy": 1.0,
+    "macro_f1": 1.0,
+    "recall_100": 1.0,
+    "recall_90": 1.0,
+    "recall_80": 1.0,
+    "recall_73": 1.0,
+    "false_negative_rate": 0.0,
+    "false_positive_rate": 0.0,
+    "mean_confidence_when_wrong": "NOT_EVALUABLE",
+    "share_wrong_with_confidence_ge_0.8": "NOT_EVALUABLE",
+    "severe_called_healthy": 0
+   },
+   "events_unchanged_when_test_data_is_scrambled": true,
+   "shuffled_training_labels": [
+    0.2556,
+    0.1656,
+    0.0979
+   ],
+   "only_other_four_load_changes": 0.2487,
+   "only_first_load_change": 1.0
+  },
+  "cooler 3": {
+   "clean": {
+    "balanced_accuracy": 0.9604,
+    "macro_f1": 0.9723,
+    "recall_100": 1.0,
+    "recall_90": 0.8417,
+    "recall_80": 1.0,
+    "recall_73": 1.0,
+    "false_negative_rate": 0.0528,
+    "false_positive_rate": 0.0,
+    "mean_confidence_when_wrong": 0.4385,
+    "share_wrong_with_confidence_ge_0.8": 0.0,
+    "severe_called_healthy": 0
+   },
+   "events_unchanged_when_test_data_is_scrambled": true,
+   "shuffled_training_labels": [
+    0.2355,
+    0.2163,
+    0.2581
+   ],
+   "only_other_four_load_changes": 0.2487,
+   "only_first_load_change": 0.9771
+  }
+ }
+}

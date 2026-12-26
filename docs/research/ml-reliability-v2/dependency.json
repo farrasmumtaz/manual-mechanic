@@ -1,0 +1,806 @@
+{
+ "components": {
+  "cooler": {
+   "gini_by_group_chronological": {
+    "suhu (TS1-4)": 0.3035,
+    "turunan pendingin (CE, CP)": 0.2801,
+    "turunan efisiensi (SE)": 0.0019,
+    "tekanan sirkuit pendingin (PS5, PS6)": 0.1852,
+    "tekanan utama (PS1-4)": 0.0815,
+    "debit utama (FS1)": 0.0026,
+    "debit pendingin (FS2)": 0.047,
+    "daya motor (EPS1)": 0.0657,
+    "getaran (VS1)": 0.0326
+   },
+   "permutation_by_group_chronological": {
+    "suhu (TS1-4)": 0.0005,
+    "turunan pendingin (CE, CP)": 0.003,
+    "turunan efisiensi (SE)": 0.0105,
+    "tekanan sirkuit pendingin (PS5, PS6)": 0.0012,
+    "tekanan utama (PS1-4)": 0.0044,
+    "debit utama (FS1)": 0.02,
+    "debit pendingin (FS2)": 0.0002,
+    "daya motor (EPS1)": 0.0001,
+    "getaran (VS1)": 0.0002
+   },
+   "gini_by_group_random": {
+    "suhu (TS1-4)": 0.2875,
+    "turunan pendingin (CE, CP)": 0.2816,
+    "turunan efisiensi (SE)": 0.0024,
+    "tekanan sirkuit pendingin (PS5, PS6)": 0.1838,
+    "tekanan utama (PS1-4)": 0.0991,
+    "debit utama (FS1)": 0.0001,
+    "debit pendingin (FS2)": 0.0427,
+    "daya motor (EPS1)": 0.068,
+    "getaran (VS1)": 0.0348
+   },
+   "permutation_by_group_random": {
+    "suhu (TS1-4)": 0.1283,
+    "turunan pendingin (CE, CP)": 0.0999,
+    "turunan efisiensi (SE)": 0.0012,
+    "tekanan sirkuit pendingin (PS5, PS6)": 0.0764,
+    "tekanan utama (PS1-4)": 0.0786,
+    "debit utama (FS1)": 0.0001,
+    "debit pendingin (FS2)": 0.0083,
+    "daya motor (EPS1)": 0.0392,
+    "getaran (VS1)": 0.0062
+   },
+   "swap_probe_NOT_ACCURACY": {
+    "suhu, CE, CP": {
+     "mean_change_in_p": 0.5546,
+     "auroc_true_label_before": null,
+     "auroc_true_label_after": null,
+     "prediction_equals_true_level": 0.6848,
+     "prediction_equals_donor_level": 0.3152,
+     "donor_level_equals_true_level": 0.0,
+     "auroc_donor_label_after": null
+    },
+    "suhu, CE, CP, PS5, PS6": {
+     "mean_change_in_p": 0.7517,
+     "auroc_true_label_before": null,
+     "auroc_true_label_after": null,
+     "prediction_equals_true_level": 0.0,
+     "prediction_equals_donor_level": 1.0,
+     "donor_level_equals_true_level": 0.0,
+     "auroc_donor_label_after": null
+    }
+   },
+   "shap": {
+    "chronological": {
+     "benar": {
+      "n": 60,
+      "total_absolute_contribution": 0.084,
+      "share_by_group": {
+       "suhu (TS1-4)": 0.0354,
+       "turunan pendingin (CE, CP)": 0.0032,
+       "turunan efisiensi (SE)": 0.1909,
+       "tekanan sirkuit pendingin (PS5, PS6)": 0.0235,
+       "tekanan utama (PS1-4)": 0.1892,
+       "debit utama (FS1)": 0.5502,
+       "debit pendingin (FS2)": 0.0046,
+       "daya motor (EPS1)": 0.0,
+       "getaran (VS1)": 0.0031
+      },
+      "top_features": {
+       "FS1_std": 0.0322,
+       "FS1_mean": 0.0141,
+       "SE_std": 0.0124,
+       "PS1_std": 0.0097,
+       "PS3_std": 0.0059
+      }
+     },
+     "salah": null
+    },
+    "group_by_condition_fold0": {
+     "benar": {
+      "n": 60,
+      "total_absolute_contribution": 0.4903,
+      "share_by_group": {
+       "suhu (TS1-4)": 0.3729,
+       "turunan pendingin (CE, CP)": 0.1371,
+       "turunan efisiensi (SE)": 0.0003,
+       "tekanan sirkuit pendingin (PS5, PS6)": 0.1777,
+       "tekanan utama (PS1-4)": 0.1634,
+       "debit utama (FS1)": 0.0012,
+       "debit pendingin (FS2)": 0.0148,
+       "daya motor (EPS1)": 0.0491,
+       "getaran (VS1)": 0.0835
+      },
+      "top_features": {
+       "TS4_mean": 0.0632,
+       "PS6_mean": 0.0517,
+       "TS1_mean": 0.0492,
+       "CE_mean": 0.0409,
+       "VS1_mean": 0.0406
+      }
+     },
+     "salah": {
+      "n": 6,
+      "total_absolute_contribution": 0.839,
+      "share_by_group": {
+       "suhu (TS1-4)": 0.5022,
+       "turunan pendingin (CE, CP)": 0.02,
+       "turunan efisiensi (SE)": 0.0,
+       "tekanan sirkuit pendingin (PS5, PS6)": 0.2128,
+       "tekanan utama (PS1-4)": 0.1055,
+       "debit utama (FS1)": 0.0005,
+       "debit pendingin (FS2)": 0.027,
+       "daya motor (EPS1)": 0.0365,
+       "getaran (VS1)": 0.0953
+      },
+      "top_features": {
+       "TS4_mean": 0.1313,
+       "TS1_mean": 0.1035,
+       "PS6_mean": 0.1006,
+       "VS1_mean": 0.0794,
+       "TS3_mean": 0.0775
+      }
+     }
+    }
+   }
+  },
+  "valve": {
+   "gini_by_group_chronological": {
+    "suhu (TS1-4)": 0.1248,
+    "turunan pendingin (CE, CP)": 0.0411,
+    "turunan efisiensi (SE)": 0.1293,
+    "tekanan sirkuit pendingin (PS5, PS6)": 0.0624,
+    "tekanan utama (PS1-4)": 0.4258,
+    "debit utama (FS1)": 0.0912,
+    "debit pendingin (FS2)": 0.0264,
+    "daya motor (EPS1)": 0.0699,
+    "getaran (VS1)": 0.0291
+   },
+   "permutation_by_group_chronological": {
+    "suhu (TS1-4)": 0.0024,
+    "turunan pendingin (CE, CP)": 0.0015,
+    "turunan efisiensi (SE)": 0.0104,
+    "tekanan sirkuit pendingin (PS5, PS6)": 0.0004,
+    "tekanan utama (PS1-4)": 0.0009,
+    "debit utama (FS1)": 0.041,
+    "debit pendingin (FS2)": 0.0012,
+    "daya motor (EPS1)": 0.0,
+    "getaran (VS1)": 0.0012
+   },
+   "gini_by_group_random": {
+    "suhu (TS1-4)": 0.1299,
+    "turunan pendingin (CE, CP)": 0.0351,
+    "turunan efisiensi (SE)": 0.1491,
+    "tekanan sirkuit pendingin (PS5, PS6)": 0.0599,
+    "tekanan utama (PS1-4)": 0.4178,
+    "debit utama (FS1)": 0.1076,
+    "debit pendingin (FS2)": 0.0206,
+    "daya motor (EPS1)": 0.0602,
+    "getaran (VS1)": 0.0198
+   },
+   "permutation_by_group_random": {
+    "suhu (TS1-4)": 0.0974,
+    "turunan pendingin (CE, CP)": 0.021,
+    "turunan efisiensi (SE)": 0.1207,
+    "tekanan sirkuit pendingin (PS5, PS6)": 0.0604,
+    "tekanan utama (PS1-4)": 0.2446,
+    "debit utama (FS1)": 0.1239,
+    "debit pendingin (FS2)": 0.021,
+    "daya motor (EPS1)": 0.0745,
+    "getaran (VS1)": 0.0156
+   },
+   "swap_probe_NOT_ACCURACY": {
+    "suhu, CE, CP": {
+     "mean_change_in_p": 0.2023,
+     "auroc_true_label_before": 0.7005,
+     "auroc_true_label_after": 0.73,
+     "prediction_equals_true_level": 0.3478,
+     "prediction_equals_donor_level": 0.5018,
+     "donor_level_equals_true_level": 0.2591,
+     "auroc_donor_label_after": 0.5511
+    },
+    "suhu, CE, CP, PS5, PS6": {
+     "mean_change_in_p": 0.2147,
+     "auroc_true_label_before": 0.7005,
+     "auroc_true_label_after": 0.7238,
+     "prediction_equals_true_level": 0.3478,
+     "prediction_equals_donor_level": 0.5018,
+     "donor_level_equals_true_level": 0.2591,
+     "auroc_donor_label_after": 0.6746
+    }
+   },
+   "shap": {
+    "chronological": {
+     "benar": {
+      "n": 60,
+      "total_absolute_contribution": 0.0844,
+      "share_by_group": {
+       "suhu (TS1-4)": 0.1044,
+       "turunan pendingin (CE, CP)": 0.0128,
+       "turunan efisiensi (SE)": 0.1247,
+       "tekanan sirkuit pendingin (PS5, PS6)": 0.0058,
+       "tekanan utama (PS1-4)": 0.0083,
+       "debit utama (FS1)": 0.7322,
+       "debit pendingin (FS2)": 0.0058,
+       "daya motor (EPS1)": 0.0,
+       "getaran (VS1)": 0.0059
+      },
+      "top_features": {
+       "FS1_mean": 0.0461,
+       "FS1_std": 0.0156,
+       "TS1_std": 0.0071,
+       "SE_mean": 0.0067,
+       "SE_std": 0.0038
+      }
+     },
+     "salah": {
+      "n": 60,
+      "total_absolute_contribution": 0.1231,
+      "share_by_group": {
+       "suhu (TS1-4)": 0.0677,
+       "turunan pendingin (CE, CP)": 0.0089,
+       "turunan efisiensi (SE)": 0.115,
+       "tekanan sirkuit pendingin (PS5, PS6)": 0.0038,
+       "tekanan utama (PS1-4)": 0.0063,
+       "debit utama (FS1)": 0.7879,
+       "debit pendingin (FS2)": 0.006,
+       "daya motor (EPS1)": 0.0,
+       "getaran (VS1)": 0.0044
+      },
+      "top_features": {
+       "FS1_mean": 0.0771,
+       "FS1_std": 0.0199,
+       "SE_mean": 0.0085,
+       "TS1_std": 0.0066,
+       "SE_std": 0.0057
+      }
+     }
+    },
+    "group_by_condition_fold0": {
+     "benar": {
+      "n": 60,
+      "total_absolute_contribution": 0.7765,
+      "share_by_group": {
+       "suhu (TS1-4)": 0.0755,
+       "turunan pendingin (CE, CP)": 0.0174,
+       "turunan efisiensi (SE)": 0.0771,
+       "tekanan sirkuit pendingin (PS5, PS6)": 0.0303,
+       "tekanan utama (PS1-4)": 0.5281,
+       "debit utama (FS1)": 0.1357,
+       "debit pendingin (FS2)": 0.0101,
+       "daya motor (EPS1)": 0.1136,
+       "getaran (VS1)": 0.0122
+      },
+      "top_features": {
+       "PS1_std": 0.1816,
+       "PS2_mean": 0.1113,
+       "EPS1_std": 0.0774,
+       "FS1_mean": 0.0753,
+       "PS2_std": 0.0656
+      }
+     },
+     "salah": {
+      "n": 60,
+      "total_absolute_contribution": 0.7672,
+      "share_by_group": {
+       "suhu (TS1-4)": 0.1527,
+       "turunan pendingin (CE, CP)": 0.0239,
+       "turunan efisiensi (SE)": 0.0645,
+       "tekanan sirkuit pendingin (PS5, PS6)": 0.0462,
+       "tekanan utama (PS1-4)": 0.4618,
+       "debit utama (FS1)": 0.1051,
+       "debit pendingin (FS2)": 0.0098,
+       "daya motor (EPS1)": 0.1224,
+       "getaran (VS1)": 0.0136
+      },
+      "top_features": {
+       "PS1_std": 0.1657,
+       "PS2_mean": 0.0816,
+       "EPS1_std": 0.0797,
+       "FS1_mean": 0.0664,
+       "PS2_std": 0.0527
+      }
+     }
+    }
+   }
+  },
+  "pump": {
+   "gini_by_group_chronological": {
+    "suhu (TS1-4)": 0.0827,
+    "turunan pendingin (CE, CP)": 0.0273,
+    "turunan efisiensi (SE)": 0.285,
+    "tekanan sirkuit pendingin (PS5, PS6)": 0.0345,
+    "tekanan utama (PS1-4)": 0.1686,
+    "debit utama (FS1)": 0.2588,
+    "debit pendingin (FS2)": 0.0148,
+    "daya motor (EPS1)": 0.0853,
+    "getaran (VS1)": 0.0429
+   },
+   "permutation_by_group_chronological": {
+    "suhu (TS1-4)": 0.0017,
+    "turunan pendingin (CE, CP)": 0.0,
+    "turunan efisiensi (SE)": 0.1511,
+    "tekanan sirkuit pendingin (PS5, PS6)": 0.0004,
+    "tekanan utama (PS1-4)": 0.0,
+    "debit utama (FS1)": 0.1651,
+    "debit pendingin (FS2)": 0.0001,
+    "daya motor (EPS1)": 0.001,
+    "getaran (VS1)": 0.0002
+   },
+   "gini_by_group_random": {
+    "suhu (TS1-4)": 0.079,
+    "turunan pendingin (CE, CP)": 0.014,
+    "turunan efisiensi (SE)": 0.3401,
+    "tekanan sirkuit pendingin (PS5, PS6)": 0.0334,
+    "tekanan utama (PS1-4)": 0.1421,
+    "debit utama (FS1)": 0.2811,
+    "debit pendingin (FS2)": 0.0126,
+    "daya motor (EPS1)": 0.0767,
+    "getaran (VS1)": 0.0211
+   },
+   "permutation_by_group_random": {
+    "suhu (TS1-4)": 0.031,
+    "turunan pendingin (CE, CP)": 0.0061,
+    "turunan efisiensi (SE)": 0.212,
+    "tekanan sirkuit pendingin (PS5, PS6)": 0.0172,
+    "tekanan utama (PS1-4)": 0.0772,
+    "debit utama (FS1)": 0.187,
+    "debit pendingin (FS2)": 0.0058,
+    "daya motor (EPS1)": 0.0351,
+    "getaran (VS1)": 0.0157
+   },
+   "swap_probe_NOT_ACCURACY": {
+    "suhu, CE, CP": {
+     "mean_change_in_p": 0.0542,
+     "auroc_true_label_before": 1.0,
+     "auroc_true_label_after": 1.0,
+     "prediction_equals_true_level": 0.8243,
+     "prediction_equals_donor_level": 0.4366,
+     "donor_level_equals_true_level": 0.3822,
+     "auroc_donor_label_after": 0.5575
+    },
+    "suhu, CE, CP, PS5, PS6": {
+     "mean_change_in_p": 0.0613,
+     "auroc_true_label_before": 1.0,
+     "auroc_true_label_after": 1.0,
+     "prediction_equals_true_level": 0.8134,
+     "prediction_equals_donor_level": 0.442,
+     "donor_level_equals_true_level": 0.3822,
+     "auroc_donor_label_after": 0.5687
+    }
+   },
+   "shap": {
+    "chronological": {
+     "benar": {
+      "n": 60,
+      "total_absolute_contribution": 0.3127,
+      "share_by_group": {
+       "suhu (TS1-4)": 0.0072,
+       "turunan pendingin (CE, CP)": 0.0,
+       "turunan efisiensi (SE)": 0.4923,
+       "tekanan sirkuit pendingin (PS5, PS6)": 0.0007,
+       "tekanan utama (PS1-4)": 0.0,
+       "debit utama (FS1)": 0.4962,
+       "debit pendingin (FS2)": 0.0003,
+       "daya motor (EPS1)": 0.0033,
+       "getaran (VS1)": 0.0
+      },
+      "top_features": {
+       "FS1_mean": 0.1218,
+       "SE_mean": 0.1027,
+       "SE_std": 0.0513,
+       "FS1_std": 0.0334,
+       "TS1_std": 0.0016
+      }
+     },
+     "salah": {
+      "n": 60,
+      "total_absolute_contribution": 0.5134,
+      "share_by_group": {
+       "suhu (TS1-4)": 0.0074,
+       "turunan pendingin (CE, CP)": 0.0,
+       "turunan efisiensi (SE)": 0.5834,
+       "tekanan sirkuit pendingin (PS5, PS6)": 0.0006,
+       "tekanan utama (PS1-4)": 0.0,
+       "debit utama (FS1)": 0.4058,
+       "debit pendingin (FS2)": 0.0001,
+       "daya motor (EPS1)": 0.0026,
+       "getaran (VS1)": 0.0001
+      },
+      "top_features": {
+       "SE_mean": 0.1999,
+       "FS1_mean": 0.1625,
+       "SE_std": 0.0996,
+       "FS1_std": 0.0459,
+       "TS1_std": 0.0027
+      }
+     }
+    },
+    "group_by_condition_fold0": {
+     "benar": {
+      "n": 60,
+      "total_absolute_contribution": 0.4238,
+      "share_by_group": {
+       "suhu (TS1-4)": 0.032,
+       "turunan pendingin (CE, CP)": 0.0093,
+       "turunan efisiensi (SE)": 0.3899,
+       "tekanan sirkuit pendingin (PS5, PS6)": 0.0103,
+       "tekanan utama (PS1-4)": 0.1874,
+       "debit utama (FS1)": 0.3173,
+       "debit pendingin (FS2)": 0.0048,
+       "daya motor (EPS1)": 0.0429,
+       "getaran (VS1)": 0.0061
+      },
+      "top_features": {
+       "FS1_mean": 0.1003,
+       "SE_std": 0.0857,
+       "SE_mean": 0.0795,
+       "PS3_mean": 0.0386,
+       "FS1_std": 0.0341
+      }
+     },
+     "salah": {
+      "n": 1,
+      "total_absolute_contribution": 0.9716,
+      "share_by_group": {
+       "suhu (TS1-4)": 0.0201,
+       "turunan pendingin (CE, CP)": 0.0038,
+       "turunan efisiensi (SE)": 0.3602,
+       "tekanan sirkuit pendingin (PS5, PS6)": 0.0134,
+       "tekanan utama (PS1-4)": 0.1589,
+       "debit utama (FS1)": 0.3798,
+       "debit pendingin (FS2)": 0.0014,
+       "daya motor (EPS1)": 0.0563,
+       "getaran (VS1)": 0.006
+      },
+      "top_features": {
+       "FS1_mean": 0.2903,
+       "SE_mean": 0.2081,
+       "SE_std": 0.1419,
+       "PS3_mean": 0.1038,
+       "FS1_std": 0.0787
+      }
+     }
+    }
+   }
+  },
+  "accumulator": {
+   "gini_by_group_chronological": {
+    "suhu (TS1-4)": 0.3436,
+    "turunan pendingin (CE, CP)": 0.0557,
+    "turunan efisiensi (SE)": 0.0675,
+    "tekanan sirkuit pendingin (PS5, PS6)": 0.1335,
+    "tekanan utama (PS1-4)": 0.1518,
+    "debit utama (FS1)": 0.0501,
+    "debit pendingin (FS2)": 0.094,
+    "daya motor (EPS1)": 0.0477,
+    "getaran (VS1)": 0.0561
+   },
+   "permutation_by_group_chronological": {
+    "suhu (TS1-4)": 0.0021,
+    "turunan pendingin (CE, CP)": 0.0001,
+    "turunan efisiensi (SE)": 0.0108,
+    "tekanan sirkuit pendingin (PS5, PS6)": 0.0018,
+    "tekanan utama (PS1-4)": 0.0059,
+    "debit utama (FS1)": 0.0345,
+    "debit pendingin (FS2)": 0.0005,
+    "daya motor (EPS1)": 0.0001,
+    "getaran (VS1)": 0.0003
+   },
+   "gini_by_group_random": {
+    "suhu (TS1-4)": 0.3076,
+    "turunan pendingin (CE, CP)": 0.0594,
+    "turunan efisiensi (SE)": 0.0601,
+    "tekanan sirkuit pendingin (PS5, PS6)": 0.1289,
+    "tekanan utama (PS1-4)": 0.1723,
+    "debit utama (FS1)": 0.0472,
+    "debit pendingin (FS2)": 0.1204,
+    "daya motor (EPS1)": 0.0653,
+    "getaran (VS1)": 0.039
+   },
+   "permutation_by_group_random": {
+    "suhu (TS1-4)": 0.2202,
+    "turunan pendingin (CE, CP)": 0.0576,
+    "turunan efisiensi (SE)": 0.0561,
+    "tekanan sirkuit pendingin (PS5, PS6)": 0.1086,
+    "tekanan utama (PS1-4)": 0.1183,
+    "debit utama (FS1)": 0.0324,
+    "debit pendingin (FS2)": 0.0668,
+    "daya motor (EPS1)": 0.0547,
+    "getaran (VS1)": 0.0364
+   },
+   "swap_probe_NOT_ACCURACY": {
+    "suhu, CE, CP": {
+     "mean_change_in_p": 0.1591,
+     "auroc_true_label_before": 0.6026,
+     "auroc_true_label_after": 0.4978,
+     "prediction_equals_true_level": 0.2826,
+     "prediction_equals_donor_level": 0.4728,
+     "donor_level_equals_true_level": 0.2609,
+     "auroc_donor_label_after": 0.9684
+    },
+    "suhu, CE, CP, PS5, PS6": {
+     "mean_change_in_p": 0.2638,
+     "auroc_true_label_before": 0.6026,
+     "auroc_true_label_after": 0.4934,
+     "prediction_equals_true_level": 0.2681,
+     "prediction_equals_donor_level": 0.5507,
+     "donor_level_equals_true_level": 0.2609,
+     "auroc_donor_label_after": 0.9999
+    }
+   },
+   "shap": {
+    "chronological": {
+     "benar": {
+      "n": 60,
+      "total_absolute_contribution": 0.1433,
+      "share_by_group": {
+       "suhu (TS1-4)": 0.0627,
+       "turunan pendingin (CE, CP)": 0.0025,
+       "turunan efisiensi (SE)": 0.1885,
+       "tekanan sirkuit pendingin (PS5, PS6)": 0.0133,
+       "tekanan utama (PS1-4)": 0.183,
+       "debit utama (FS1)": 0.5453,
+       "debit pendingin (FS2)": 0.0034,
+       "daya motor (EPS1)": 0.0003,
+       "getaran (VS1)": 0.001
+      },
+      "top_features": {
+       "FS1_std": 0.0636,
+       "PS1_std": 0.0181,
+       "FS1_mean": 0.0145,
+       "SE_std": 0.014,
+       "SE_mean": 0.013
+      }
+     },
+     "salah": {
+      "n": 60,
+      "total_absolute_contribution": 0.1228,
+      "share_by_group": {
+       "suhu (TS1-4)": 0.0741,
+       "turunan pendingin (CE, CP)": 0.0031,
+       "turunan efisiensi (SE)": 0.22,
+       "tekanan sirkuit pendingin (PS5, PS6)": 0.0168,
+       "tekanan utama (PS1-4)": 0.1963,
+       "debit utama (FS1)": 0.4828,
+       "debit pendingin (FS2)": 0.0047,
+       "daya motor (EPS1)": 0.0,
+       "getaran (VS1)": 0.0023
+      },
+      "top_features": {
+       "FS1_std": 0.0451,
+       "PS1_std": 0.0181,
+       "FS1_mean": 0.0143,
+       "SE_std": 0.0141,
+       "SE_mean": 0.0129
+      }
+     }
+    },
+    "group_by_condition_fold0": {
+     "benar": {
+      "n": 60,
+      "total_absolute_contribution": 0.7957,
+      "share_by_group": {
+       "suhu (TS1-4)": 0.2057,
+       "turunan pendingin (CE, CP)": 0.1597,
+       "turunan efisiensi (SE)": 0.0558,
+       "tekanan sirkuit pendingin (PS5, PS6)": 0.0722,
+       "tekanan utama (PS1-4)": 0.208,
+       "debit utama (FS1)": 0.0383,
+       "debit pendingin (FS2)": 0.1763,
+       "daya motor (EPS1)": 0.0682,
+       "getaran (VS1)": 0.0159
+      },
+      "top_features": {
+       "FS2_mean": 0.138,
+       "CE_mean": 0.1137,
+       "PS1_std": 0.0562,
+       "PS3_std": 0.0396,
+       "TS3_mean": 0.0388
+      }
+     },
+     "salah": {
+      "n": 60,
+      "total_absolute_contribution": 0.7502,
+      "share_by_group": {
+       "suhu (TS1-4)": 0.2277,
+       "turunan pendingin (CE, CP)": 0.1226,
+       "turunan efisiensi (SE)": 0.0686,
+       "tekanan sirkuit pendingin (PS5, PS6)": 0.0542,
+       "tekanan utama (PS1-4)": 0.1698,
+       "debit utama (FS1)": 0.0457,
+       "debit pendingin (FS2)": 0.2417,
+       "daya motor (EPS1)": 0.0508,
+       "getaran (VS1)": 0.0189
+      },
+      "top_features": {
+       "FS2_mean": 0.1757,
+       "CE_mean": 0.0846,
+       "PS1_std": 0.0541,
+       "TS2_mean": 0.0462,
+       "TS3_mean": 0.0437
+      }
+     }
+    }
+   }
+  }
+ },
+ "recall_by_cooler_group_by_condition": {
+  "valve": {
+   "3": {
+    "100": 0.6505,
+    "90": 0.2,
+    "80": 0.4333,
+    "73": 0.7917
+   },
+   "20": {
+    "100": 0.8629,
+    "90": 0.3667,
+    "80": 0.8167,
+    "73": 0.975
+   },
+   "100": {
+    "100": 0.5669,
+    "90": 0.4917,
+    "80": 0.725,
+    "73": 0.925
+   }
+  },
+  "pump": {
+   "3": {
+    "0": 0.9926,
+    "1": 0.9512,
+    "2": 0.8963
+   },
+   "20": {
+    "0": 1.0,
+    "1": 1.0,
+    "2": 1.0
+   },
+   "100": {
+    "0": 1.0,
+    "1": 1.0,
+    "2": 0.9939
+   }
+  },
+  "accumulator": {
+   "3": {
+    "130": 0.4745,
+    "115": 0.812,
+    "100": 0.7594,
+    "90": 0.8496
+   },
+   "20": {
+    "130": 0.9624,
+    "115": 0.8947,
+    "100": 0.5338,
+    "90": 0.2763
+   },
+   "100": {
+    "130": 0.7594,
+    "115": 0.8045,
+    "100": 0.8496,
+    "90": 0.845
+   }
+  }
+ },
+ "spearman_of_derived_sensors": {
+  "CE_mean": {
+   "CP_mean": 0.9722,
+   "TS4_mean": -0.9129,
+   "PS5_mean": 0.9079,
+   "PS6_mean": 0.9079
+  },
+  "CP_mean": {
+   "CE_mean": 0.9722,
+   "TS4_mean": -0.9169,
+   "PS5_mean": 0.91,
+   "PS6_mean": 0.9099
+  },
+  "SE_mean": {
+   "EPS1_mean": -0.7588,
+   "FS1_mean": 0.7228,
+   "PS2_std": -0.6578,
+   "PS1_mean": -0.5247
+  }
+ },
+ "pairs_with_spearman_ge_0.95": 27,
+ "variance_of_thermal_features_explained": {
+  "cooler": 0.5921,
+  "valve": 0.0024,
+  "pump": 0.0059,
+  "accumulator": 0.0358
+ },
+ "variance_explained_inside_cooler_test_block": {
+  "valve": {
+   "PS2_std": 0.8282,
+   "PS2_mean": 0.5756,
+   "PS1_std": 0.5149,
+   "EPS1_std": 0.3739,
+   "SE_mean": 0.1609
+  },
+  "pump": {
+   "FS1_mean": 0.9777,
+   "PS3_mean": 0.9363,
+   "SE_mean": 0.9181,
+   "SE_std": 0.8841,
+   "PS1_mean": 0.8373
+  },
+  "accumulator": {
+   "TS4_mean": 0.7337,
+   "TS2_mean": 0.7202,
+   "TS1_mean": 0.7148,
+   "TS3_mean": 0.7127,
+   "PS5_mean": 0.6071
+  }
+ },
+ "thermal_by_cooler_and_accumulator_stable_cycles": {
+  "3": {
+   "130": {
+    "TS4_mean": 49.7302,
+    "CE_mean": 20.1619,
+    "FS2_mean": 9.1815
+   },
+   "115": {
+    "TS4_mean": 51.4731,
+    "CE_mean": 19.6094,
+    "FS2_mean": 9.0261
+   },
+   "100": {
+    "TS4_mean": 52.6024,
+    "CE_mean": 19.101,
+    "FS2_mean": 8.9262
+   },
+   "90": {
+    "TS4_mean": 52.17,
+    "CE_mean": 19.0077,
+    "FS2_mean": 8.9436
+   }
+  },
+  "20": {
+   "130": {
+    "TS4_mean": 41.3745,
+    "CE_mean": 27.439,
+    "FS2_mean": 9.6461
+   },
+   "115": {
+    "TS4_mean": 40.2829,
+    "CE_mean": 27.68,
+    "FS2_mean": 9.6941
+   },
+   "100": {
+    "TS4_mean": 39.7532,
+    "CE_mean": 27.4053,
+    "FS2_mean": 9.7277
+   },
+   "90": {
+    "TS4_mean": 39.8387,
+    "CE_mean": 27.512,
+    "FS2_mean": 9.7236
+   }
+  },
+  "100": {
+   "130": {
+    "TS4_mean": 30.9097,
+    "CE_mean": 47.4242,
+    "FS2_mean": 10.1849
+   },
+   "115": {
+    "TS4_mean": 31.3096,
+    "CE_mean": 46.8897,
+    "FS2_mean": 10.1682
+   },
+   "100": {
+    "TS4_mean": 31.276,
+    "CE_mean": 46.9182,
+    "FS2_mean": 10.1464
+   },
+   "90": {
+    "TS4_mean": 30.6889,
+    "CE_mean": 46.8223,
+    "FS2_mean": 10.1672
+   }
+  }
+ },
+ "label_vs_cycle_number_eta2": {
+  "cooler": 0.8889,
+  "valve": 0.0219,
+  "pump": 0.0132,
+  "accumulator": 0.1596
+ }
+}

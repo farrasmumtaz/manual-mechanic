@@ -48,13 +48,21 @@ Masalah lain yang ditemukan dan diselesaikan hari ini, di luar rangkuman:
 
 | Prioritas | Masalah | Bagian | Kenapa penting |
 |---|---|---|---|
-| 1 | Model prediksi lemah saat diuji pada data dari waktu yang berbeda | 6 | Akurasi uji acak 98–99%, tetapi uji berurutan hanya 28% untuk akumulator, 35% untuk katup, dan 73% untuk pompa (pendingin 100%). Alarm palsu pada sesi normal yang belum pernah dilihat 95%, dari 21 siklus saja. Sebutkan kedua angka bila mengutip akurasi. Rincian di `docs/ML_RELIABILITY.md` |
+| 1 | Model prediksi lemah saat diuji pada data dari waktu yang berbeda | 6 | Akurasi uji acak 98–99%, tetapi uji berurutan hanya 28% untuk akumulator, 35% untuk katup, dan 73% untuk pompa (pendingin 100%). Alarm palsu pada kelompok data sehat yang belum pernah dilihat 47,62% (10 dari 21 siklus sehat). Angka ini koreksi evaluasi, bukan peningkatan model; lihat catatan di bawah tabel. Sebutkan akurasi uji acak dan uji berurutan bersama-sama. Rincian di `docs/ML_RELIABILITY.md` |
 | 2 | Pencarian multibahasa EmbeddingGemma belum dipasang | 1, 5 | Aplikasi masih memakai pencarian kata (TF-IDF C3). Jangan mengklaim angka 13/15 dan 11/15 sebagai kemampuan aplikasi |
 | 3 | Indeks sekitar 200 ribu potongan paper tidak dipakai aplikasi | 3, 4 | Isinya sekitar 72% riset AI. Aplikasi memakai kumpulan manual yang kecil |
 | 4 | Eksperimen W.11 belum selesai dan belum di-commit | 4.3 | Termasuk `agent-scenario-coverage.spec.ts` untuk tes skenario S-03 dan S-15. File hanya ada di laptop Farras |
 | 5 | Akurasi model prediksi di mesin nyata belum diketahui | 6 | Data latih berasal dari alat uji UCI, bukan mesin pabrik |
 | 6 | Belum ada penilaian ahli atau teknisi | 5.4, 11 | Semua nilai mutu jawaban dibuat oleh AI |
 | 7 | Manual belum membahas solenoid panas, batang silinder baret, dan cara menguji relief valve | 10 | Jawabannya masih pengetahuan umum AI. Perlu manual resmi |
+
+**Koreksi 26 Desember 2026: alarm palsu 95% menjadi 47,62%.**
+
+- Angka 95% (20 dari 21) memakai ambang yang ikut dihitung dari kelompok uji. Hasil 47,62% (10 dari 21) memilih ulang ambang tanpa kelompok uji.
+- **Performa model produksi tidak meningkat.** Model dan ambang produksinya tidak berubah. Yang diperbaiki hanya cara mengujinya.
+- Pada dua kelompok terbesar, model evaluasi hanya menangkap 15–17% gangguan. Jadi angka yang lebih rendah tidak berarti detektornya lebih baik.
+- Semua angka ini adalah evaluasi eksploratif pada dataset UCI yang sama, **bukan validasi independen**. Ketiga kelompok sehat ditentukan dari jarak nomor siklus, bukan sesi yang tercatat.
+- Alarm palsu di mesin pabrik belum diketahui. Sistem ini belum terbukti siap untuk pemakaian industri.
 
 Catatan tambahan: `technician-assignment.spec.ts` pernah gagal sekali di laptop, lalu lolos saat diulang. Penyebabnya belum diketahui.
 

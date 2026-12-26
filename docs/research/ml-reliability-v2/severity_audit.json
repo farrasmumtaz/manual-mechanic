@@ -1,0 +1,842 @@
+{
+ "random_stratified_75_25": {
+  "cooler": {
+   "levels": [
+    100,
+    20,
+    3
+   ],
+   "n_test_per_level": [
+    186,
+    183,
+    183
+   ],
+   "levels_missing_in_training": [],
+   "confusion_matrix": [
+    [
+     186,
+     0,
+     0
+    ],
+    [
+     0,
+     182,
+     1
+    ],
+    [
+     0,
+     0,
+     183
+    ]
+   ],
+   "accuracy": 0.9982,
+   "balanced_accuracy": 0.9982,
+   "macro_f1": 0.9982,
+   "precision": [
+    1.0,
+    1.0,
+    0.9946
+   ],
+   "recall": [
+    1.0,
+    0.9945,
+    1.0
+   ],
+   "false_alarm_rate": 0.0,
+   "fault_detection_rate": 1.0,
+   "brier": 0.0005,
+   "ece": 0.0017,
+   "rusak_dianggap_sehat": 0,
+   "sehat_dianggap_rusak": 0,
+   "salah_tingkat_keparahan": 1,
+   "benar": 551,
+   "false_negative_rate": 0.0,
+   "false_positive_rate": 0.0,
+   "severe_recall_exact": 1.0,
+   "severe_detected_as_degraded": 1.0,
+   "auroc": 1.0,
+   "auprc": 1.0,
+   "prevalence": 0.663
+  },
+  "valve": {
+   "levels": [
+    100,
+    90,
+    80,
+    73
+   ],
+   "n_test_per_level": [
+    280,
+    92,
+    86,
+    94
+   ],
+   "levels_missing_in_training": [],
+   "confusion_matrix": [
+    [
+     276,
+     4,
+     0,
+     0
+    ],
+    [
+     1,
+     90,
+     1,
+     0
+    ],
+    [
+     0,
+     1,
+     85,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     94
+    ]
+   ],
+   "accuracy": 0.9873,
+   "balanced_accuracy": 0.9881,
+   "macro_f1": 0.9855,
+   "precision": [
+    0.9964,
+    0.9474,
+    0.9884,
+    1.0
+   ],
+   "recall": [
+    0.9857,
+    0.9783,
+    0.9884,
+    1.0
+   ],
+   "false_alarm_rate": 0.0143,
+   "fault_detection_rate": 0.9963,
+   "brier": 0.0278,
+   "ece": 0.0786,
+   "rusak_dianggap_sehat": 1,
+   "sehat_dianggap_rusak": 4,
+   "salah_tingkat_keparahan": 2,
+   "benar": 545,
+   "false_negative_rate": 0.0037,
+   "false_positive_rate": 0.0143,
+   "severe_recall_exact": 1.0,
+   "severe_detected_as_degraded": 1.0,
+   "auroc": 0.9985,
+   "auprc": 0.9983,
+   "prevalence": 0.4928
+  },
+  "pump": {
+   "levels": [
+    0,
+    1,
+    2
+   ],
+   "n_test_per_level": [
+    306,
+    123,
+    123
+   ],
+   "levels_missing_in_training": [],
+   "confusion_matrix": [
+    [
+     305,
+     0,
+     1
+    ],
+    [
+     0,
+     123,
+     0
+    ],
+    [
+     0,
+     0,
+     123
+    ]
+   ],
+   "accuracy": 0.9982,
+   "balanced_accuracy": 0.9989,
+   "macro_f1": 0.9981,
+   "precision": [
+    1.0,
+    1.0,
+    0.9919
+   ],
+   "recall": [
+    0.9967,
+    1.0,
+    1.0
+   ],
+   "false_alarm_rate": 0.0033,
+   "fault_detection_rate": 1.0,
+   "brier": 0.002,
+   "ece": 0.0088,
+   "rusak_dianggap_sehat": 0,
+   "sehat_dianggap_rusak": 1,
+   "salah_tingkat_keparahan": 0,
+   "benar": 551,
+   "false_negative_rate": 0.0,
+   "false_positive_rate": 0.0033,
+   "severe_recall_exact": 1.0,
+   "severe_detected_as_degraded": 1.0,
+   "auroc": 1.0,
+   "auprc": 1.0,
+   "prevalence": 0.4457
+  },
+  "accumulator": {
+   "levels": [
+    130,
+    115,
+    100,
+    90
+   ],
+   "n_test_per_level": [
+    144,
+    98,
+    120,
+    190
+   ],
+   "levels_missing_in_training": [],
+   "confusion_matrix": [
+    [
+     144,
+     0,
+     0,
+     0
+    ],
+    [
+     1,
+     97,
+     0,
+     0
+    ],
+    [
+     0,
+     3,
+     117,
+     0
+    ],
+    [
+     0,
+     0,
+     2,
+     188
+    ]
+   ],
+   "accuracy": 0.9891,
+   "balanced_accuracy": 0.9886,
+   "macro_f1": 0.9875,
+   "precision": [
+    0.9931,
+    0.97,
+    0.9832,
+    1.0
+   ],
+   "recall": [
+    1.0,
+    0.9898,
+    0.975,
+    0.9895
+   ],
+   "false_alarm_rate": 0.0,
+   "fault_detection_rate": 0.9975,
+   "brier": 0.0051,
+   "ece": 0.0285,
+   "rusak_dianggap_sehat": 1,
+   "sehat_dianggap_rusak": 0,
+   "salah_tingkat_keparahan": 5,
+   "benar": 546,
+   "false_negative_rate": 0.0025,
+   "false_positive_rate": 0.0,
+   "severe_recall_exact": 0.9895,
+   "severe_detected_as_degraded": 1.0,
+   "auroc": 1.0,
+   "auprc": 1.0,
+   "prevalence": 0.7391
+  }
+ },
+ "chronological_75_25": {
+  "cooler": {
+   "levels": [
+    100,
+    20,
+    3
+   ],
+   "n_test_per_level": [
+    552,
+    0,
+    0
+   ],
+   "levels_missing_in_training": [],
+   "confusion_matrix": [
+    [
+     552,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0
+    ]
+   ],
+   "accuracy": 1.0,
+   "balanced_accuracy": {
+    "status": "NOT_EVALUABLE",
+    "reason": "tingkat [20, 3] tidak ada di data uji"
+   },
+   "macro_f1": {
+    "status": "NOT_EVALUABLE",
+    "reason": "tingkat [20, 3] tidak ada di data uji"
+   },
+   "precision": [
+    1.0,
+    {
+     "status": "NOT_EVALUABLE",
+     "reason": "tingkat ini tidak pernah diprediksi"
+    },
+    {
+     "status": "NOT_EVALUABLE",
+     "reason": "tingkat ini tidak pernah diprediksi"
+    }
+   ],
+   "recall": [
+    1.0,
+    {
+     "status": "NOT_EVALUABLE",
+     "reason": "tingkat ini tidak ada di data uji"
+    },
+    {
+     "status": "NOT_EVALUABLE",
+     "reason": "tingkat ini tidak ada di data uji"
+    }
+   ],
+   "false_alarm_rate": 0.0,
+   "fault_detection_rate": {
+    "status": "NOT_EVALUABLE",
+    "reason": "tidak ada siklus terdegradasi di data uji"
+   },
+   "brier": {
+    "status": "NOT_EVALUABLE",
+    "reason": "satu hasil"
+   },
+   "ece": {
+    "status": "NOT_EVALUABLE",
+    "reason": "satu hasil"
+   },
+   "rusak_dianggap_sehat": 0,
+   "sehat_dianggap_rusak": 0,
+   "salah_tingkat_keparahan": 0,
+   "benar": 552,
+   "false_negative_rate": {
+    "status": "NOT_EVALUABLE",
+    "reason": "data uji hanya berisi satu hasil"
+   },
+   "false_positive_rate": 0.0,
+   "severe_recall_exact": {
+    "status": "NOT_EVALUABLE",
+    "reason": "data uji hanya berisi satu hasil"
+   },
+   "severe_detected_as_degraded": {
+    "status": "NOT_EVALUABLE",
+    "reason": "data uji hanya berisi satu hasil"
+   },
+   "auroc": {
+    "status": "NOT_EVALUABLE",
+    "reason": "data uji hanya berisi satu hasil"
+   },
+   "auprc": {
+    "status": "NOT_EVALUABLE",
+    "reason": "data uji hanya berisi satu hasil"
+   },
+   "prevalence": 0.0
+  },
+  "valve": {
+   "levels": [
+    100,
+    90,
+    80,
+    73
+   ],
+   "n_test_per_level": [
+    192,
+    120,
+    120,
+    120
+   ],
+   "levels_missing_in_training": [],
+   "confusion_matrix": [
+    [
+     192,
+     0,
+     0,
+     0
+    ],
+    [
+     120,
+     0,
+     0,
+     0
+    ],
+    [
+     120,
+     0,
+     0,
+     0
+    ],
+    [
+     120,
+     0,
+     0,
+     0
+    ]
+   ],
+   "accuracy": 0.3478,
+   "balanced_accuracy": 0.25,
+   "macro_f1": 0.129,
+   "precision": [
+    0.3478,
+    {
+     "status": "NOT_EVALUABLE",
+     "reason": "tingkat ini tidak pernah diprediksi"
+    },
+    {
+     "status": "NOT_EVALUABLE",
+     "reason": "tingkat ini tidak pernah diprediksi"
+    },
+    {
+     "status": "NOT_EVALUABLE",
+     "reason": "tingkat ini tidak pernah diprediksi"
+    }
+   ],
+   "recall": [
+    1.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "false_alarm_rate": 0.0,
+   "fault_detection_rate": 0.0,
+   "brier": 0.5266,
+   "ece": 0.5603,
+   "rusak_dianggap_sehat": 360,
+   "sehat_dianggap_rusak": 0,
+   "salah_tingkat_keparahan": 0,
+   "benar": 192,
+   "false_negative_rate": 1.0,
+   "false_positive_rate": 0.0,
+   "severe_recall_exact": 0.0,
+   "severe_detected_as_degraded": 0.0,
+   "auroc": 0.7005,
+   "auprc": 0.7786,
+   "prevalence": 0.6522
+  },
+  "pump": {
+   "levels": [
+    0,
+    1,
+    2
+   ],
+   "n_test_per_level": [
+    224,
+    164,
+    164
+   ],
+   "levels_missing_in_training": [],
+   "confusion_matrix": [
+    [
+     224,
+     0,
+     0
+    ],
+    [
+     137,
+     27,
+     0
+    ],
+    [
+     12,
+     0,
+     152
+    ]
+   ],
+   "accuracy": 0.7301,
+   "balanced_accuracy": 0.6972,
+   "macro_f1": 0.6651,
+   "precision": [
+    0.6005,
+    1.0,
+    1.0
+   ],
+   "recall": [
+    1.0,
+    0.1646,
+    0.9268
+   ],
+   "false_alarm_rate": 0.0,
+   "fault_detection_rate": 0.5457,
+   "brier": 0.1064,
+   "ece": 0.2566,
+   "rusak_dianggap_sehat": 149,
+   "sehat_dianggap_rusak": 0,
+   "salah_tingkat_keparahan": 0,
+   "benar": 403,
+   "false_negative_rate": 0.4543,
+   "false_positive_rate": 0.0,
+   "severe_recall_exact": 0.9268,
+   "severe_detected_as_degraded": 0.9268,
+   "auroc": 1.0,
+   "auprc": 1.0,
+   "prevalence": 0.5942
+  },
+  "accumulator": {
+   "levels": [
+    130,
+    115,
+    100,
+    90
+   ],
+   "n_test_per_level": [
+    133,
+    133,
+    133,
+    153
+   ],
+   "levels_missing_in_training": [],
+   "confusion_matrix": [
+    [
+     0,
+     0,
+     0,
+     133
+    ],
+    [
+     0,
+     0,
+     0,
+     133
+    ],
+    [
+     0,
+     0,
+     0,
+     133
+    ],
+    [
+     0,
+     0,
+     0,
+     153
+    ]
+   ],
+   "accuracy": 0.2772,
+   "balanced_accuracy": 0.25,
+   "macro_f1": 0.1085,
+   "precision": [
+    {
+     "status": "NOT_EVALUABLE",
+     "reason": "tingkat ini tidak pernah diprediksi"
+    },
+    {
+     "status": "NOT_EVALUABLE",
+     "reason": "tingkat ini tidak pernah diprediksi"
+    },
+    {
+     "status": "NOT_EVALUABLE",
+     "reason": "tingkat ini tidak pernah diprediksi"
+    },
+    0.2772
+   ],
+   "recall": [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "false_alarm_rate": 1.0,
+   "fault_detection_rate": 1.0,
+   "brier": 0.2164,
+   "ece": 0.1997,
+   "rusak_dianggap_sehat": 0,
+   "sehat_dianggap_rusak": 133,
+   "salah_tingkat_keparahan": 266,
+   "benar": 153,
+   "false_negative_rate": 0.0,
+   "false_positive_rate": 1.0,
+   "severe_recall_exact": 1.0,
+   "severe_detected_as_degraded": 1.0,
+   "auroc": 0.6026,
+   "auprc": 0.7977,
+   "prevalence": 0.7591
+  }
+ },
+ "group_by_condition": {
+  "cooler": {
+   "levels": [
+    100,
+    20,
+    3
+   ],
+   "n_test_per_level": [
+    741,
+    732,
+    732
+   ],
+   "levels_missing_in_training": [],
+   "confusion_matrix": [
+    [
+     735,
+     6,
+     0
+    ],
+    [
+     0,
+     652,
+     80
+    ],
+    [
+     8,
+     100,
+     624
+    ]
+   ],
+   "accuracy": 0.912,
+   "balanced_accuracy": 0.9117,
+   "macro_f1": 0.9116,
+   "precision": [
+    0.9892,
+    0.8602,
+    0.8864
+   ],
+   "recall": [
+    0.9919,
+    0.8907,
+    0.8525
+   ],
+   "false_alarm_rate": 0.0081,
+   "fault_detection_rate": 0.9945,
+   "brier": 0.0047,
+   "ece": 0.0077,
+   "rusak_dianggap_sehat": 8,
+   "sehat_dianggap_rusak": 6,
+   "salah_tingkat_keparahan": 180,
+   "benar": 2011,
+   "false_negative_rate": 0.0055,
+   "false_positive_rate": 0.0081,
+   "severe_recall_exact": 0.8525,
+   "severe_detected_as_degraded": 0.9891,
+   "auroc": 0.9998,
+   "auprc": 0.9999,
+   "prevalence": 0.6639
+  },
+  "valve": {
+   "levels": [
+    100,
+    90,
+    80,
+    73
+   ],
+   "n_test_per_level": [
+    1125,
+    360,
+    360,
+    360
+   ],
+   "levels_missing_in_training": [],
+   "confusion_matrix": [
+    [
+     779,
+     326,
+     15,
+     5
+    ],
+    [
+     151,
+     127,
+     81,
+     1
+    ],
+    [
+     4,
+     98,
+     237,
+     21
+    ],
+    [
+     0,
+     1,
+     36,
+     323
+    ]
+   ],
+   "accuracy": 0.6649,
+   "balanced_accuracy": 0.6502,
+   "macro_f1": 0.6488,
+   "precision": [
+    0.834,
+    0.2301,
+    0.6423,
+    0.9229
+   ],
+   "recall": [
+    0.6924,
+    0.3528,
+    0.6583,
+    0.8972
+   ],
+   "false_alarm_rate": 0.3076,
+   "fault_detection_rate": 0.8565,
+   "brier": 0.1569,
+   "ece": 0.1532,
+   "rusak_dianggap_sehat": 155,
+   "sehat_dianggap_rusak": 346,
+   "salah_tingkat_keparahan": 238,
+   "benar": 1466,
+   "false_negative_rate": 0.1435,
+   "false_positive_rate": 0.3076,
+   "severe_recall_exact": 0.8972,
+   "severe_detected_as_degraded": 1.0,
+   "auroc": 0.9021,
+   "auprc": 0.9027,
+   "prevalence": 0.4898
+  },
+  "pump": {
+   "levels": [
+    0,
+    1,
+    2
+   ],
+   "n_test_per_level": [
+    1221,
+    492,
+    492
+   ],
+   "levels_missing_in_training": [],
+   "confusion_matrix": [
+    [
+     1218,
+     1,
+     2
+    ],
+    [
+     0,
+     484,
+     8
+    ],
+    [
+     0,
+     18,
+     474
+    ]
+   ],
+   "accuracy": 0.9868,
+   "balanced_accuracy": 0.9816,
+   "macro_f1": 0.981,
+   "precision": [
+    1.0,
+    0.9622,
+    0.9793
+   ],
+   "recall": [
+    0.9975,
+    0.9837,
+    0.9634
+   ],
+   "false_alarm_rate": 0.0025,
+   "fault_detection_rate": 1.0,
+   "brier": 0.005,
+   "ece": 0.0338,
+   "rusak_dianggap_sehat": 0,
+   "sehat_dianggap_rusak": 3,
+   "salah_tingkat_keparahan": 26,
+   "benar": 2176,
+   "false_negative_rate": 0.0,
+   "false_positive_rate": 0.0025,
+   "severe_recall_exact": 0.9634,
+   "severe_detected_as_degraded": 1.0,
+   "auroc": 1.0,
+   "auprc": 1.0,
+   "prevalence": 0.4463
+  },
+  "accumulator": {
+   "levels": [
+    130,
+    115,
+    100,
+    90
+   ],
+   "n_test_per_level": [
+    599,
+    399,
+    399,
+    808
+   ],
+   "levels_missing_in_training": [],
+   "confusion_matrix": [
+    [
+     387,
+     115,
+     0,
+     97
+    ],
+    [
+     39,
+     334,
+     26,
+     0
+    ],
+    [
+     0,
+     44,
+     285,
+     70
+    ],
+    [
+     225,
+     8,
+     81,
+     494
+    ]
+   ],
+   "accuracy": 0.6803,
+   "balanced_accuracy": 0.7022,
+   "macro_f1": 0.6886,
+   "precision": [
+    0.5945,
+    0.6667,
+    0.727,
+    0.7474
+   ],
+   "recall": [
+    0.6461,
+    0.8371,
+    0.7143,
+    0.6114
+   ],
+   "false_alarm_rate": 0.3539,
+   "fault_detection_rate": 0.8356,
+   "brier": 0.1657,
+   "ece": 0.1328,
+   "rusak_dianggap_sehat": 264,
+   "sehat_dianggap_rusak": 212,
+   "salah_tingkat_keparahan": 229,
+   "benar": 1500,
+   "false_negative_rate": 0.1644,
+   "false_positive_rate": 0.3539,
+   "severe_recall_exact": 0.6114,
+   "severe_detected_as_degraded": 0.7215,
+   "auroc": 0.8531,
+   "auprc": 0.951,
+   "prevalence": 0.7283
+  }
+ }
+}

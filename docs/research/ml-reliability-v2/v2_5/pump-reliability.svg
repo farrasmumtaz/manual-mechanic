@@ -1,0 +1,177 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 926 598" role="img" aria-label="Reliability diagram pump, seed 42" font-family="system-ui, sans-serif" font-size="11" fill="#555">
+<rect width="926" height="598" fill="#fff"/>
+<text x="16" y="26" font-size="16" font-weight="600" fill="#191919">Reliability diagram pump, seed 42</text>
+<rect x="16" y="42" width="14" height="10" rx="2" fill="#8a94a3"/><text x="35" y="51">A: Random Forest</text>
+<rect x="152.4" y="42" width="14" height="10" rx="2" fill="#2a78d6"/><text x="171.4" y="51">B: sigmoid</text>
+<rect x="250.4" y="42" width="14" height="10" rx="2" fill="#1baf7a"/><text x="269.4" y="51">C: isotonic</text>
+<text x="62" y="83" font-size="12" font-weight="600" fill="#191919">GROUP, gabungan</text>
+<path d="M62 262.0h230" stroke="#e3e6ea"/><text x="56" y="266.0" text-anchor="end">0</text>
+<path d="M62 177.0h230" stroke="#e3e6ea"/><text x="56" y="181.0" text-anchor="end">0,5</text>
+<path d="M62 92.0h230" stroke="#e3e6ea"/><text x="56" y="96.0" text-anchor="end">1</text>
+<text x="62.0" y="277" text-anchor="middle">0</text>
+<text x="177.0" y="277" text-anchor="middle">0,5</text>
+<text x="292.0" y="277" text-anchor="middle">1</text>
+<path d="M62.0 262.0L292.0 92.0" fill="none" stroke="#d5d9de" stroke-width="2"/>
+<path d="M68.5 262.0L97.7 262.0L117.9 262.0L137.4 262.0L204.6 262.0L238.2 148.7L257.4 98.3L290.0 92.0" fill="none" stroke="#8a94a3" stroke-width="2"/>
+<path d="M64.2 262.0L147.1 262.0L231.1 92.0L265.4 262.0L291.1 92.3" fill="none" stroke="#2a78d6" stroke-width="2"/>
+<path d="M62.2 262.0L87.9 262.0L138.5 262.0L176.6 92.0L239.9 92.0L252.2 92.0L291.9 92.5" fill="none" stroke="#1baf7a" stroke-width="2"/>
+<circle cx="68.5" cy="262.0" r="4" fill="#8a94a3" stroke="#fff"/>
+<circle cx="97.7" cy="262.0" r="4" fill="#8a94a3" stroke="#fff"/>
+<circle cx="117.9" cy="262.0" r="4" fill="#8a94a3" stroke="#fff"/>
+<circle cx="137.4" cy="262.0" r="4" fill="#8a94a3" stroke="#fff"/>
+<circle cx="204.6" cy="262.0" r="4" fill="#8a94a3" stroke="#fff"/>
+<circle cx="238.2" cy="148.7" r="4" fill="#8a94a3" stroke="#fff"/>
+<circle cx="257.4" cy="98.3" r="4" fill="#8a94a3" stroke="#fff"/>
+<circle cx="290.0" cy="92.0" r="4" fill="#8a94a3" stroke="#fff"/>
+<circle cx="64.2" cy="262.0" r="4" fill="#2a78d6" stroke="#fff"/>
+<circle cx="147.1" cy="262.0" r="4" fill="#2a78d6" stroke="#fff"/>
+<circle cx="231.1" cy="92.0" r="4" fill="#2a78d6" stroke="#fff"/>
+<circle cx="265.4" cy="262.0" r="4" fill="#2a78d6" stroke="#fff"/>
+<circle cx="291.1" cy="92.3" r="4" fill="#2a78d6" stroke="#fff"/>
+<circle cx="62.2" cy="262.0" r="4" fill="#1baf7a" stroke="#fff"/>
+<circle cx="87.9" cy="262.0" r="4" fill="#1baf7a" stroke="#fff"/>
+<circle cx="138.5" cy="262.0" r="4" fill="#1baf7a" stroke="#fff"/>
+<circle cx="176.6" cy="92.0" r="4" fill="#1baf7a" stroke="#fff"/>
+<circle cx="239.9" cy="92.0" r="4" fill="#1baf7a" stroke="#fff"/>
+<circle cx="252.2" cy="92.0" r="4" fill="#1baf7a" stroke="#fff"/>
+<circle cx="291.9" cy="92.5" r="4" fill="#1baf7a" stroke="#fff"/>
+<text x="177.0" y="293" text-anchor="middle">p_degraded rata-rata</text>
+<text x="18" y="177.0" text-anchor="middle" transform="rotate(-90 18 177.0)">benar rusak</text>
+<text x="350" y="83" font-size="12" font-weight="600" fill="#191919">LOCO cooler 100</text>
+<path d="M350 262.0h230" stroke="#e3e6ea"/><text x="344" y="266.0" text-anchor="end">0</text>
+<path d="M350 177.0h230" stroke="#e3e6ea"/><text x="344" y="181.0" text-anchor="end">0,5</text>
+<path d="M350 92.0h230" stroke="#e3e6ea"/><text x="344" y="96.0" text-anchor="end">1</text>
+<text x="350.0" y="277" text-anchor="middle">0</text>
+<text x="465.0" y="277" text-anchor="middle">0,5</text>
+<text x="580.0" y="277" text-anchor="middle">1</text>
+<path d="M350.0 262.0L580.0 92.0" fill="none" stroke="#d5d9de" stroke-width="2"/>
+<path d="M366.9 262.0L389.8 262.0L398.8 262.0L424.4 262.0L482.2 92.0L498.3 92.0L526.6 92.0L545.0 92.0" fill="none" stroke="#8a94a3" stroke-width="2"/>
+<path d="M356.2 262.0L373.1 262.0L408.2 92.0L429.8 92.0L447.1 92.0L496.7 92.0L531.0 92.0L551.6 92.0L563.0 92.0" fill="none" stroke="#2a78d6" stroke-width="2"/>
+<path d="M352.8 262.0L394.4 253.7L410.1 92.0L430.9 92.0L461.0 92.0L480.2 92.0L496.8 92.0L515.7 92.0L580.0 92.0" fill="none" stroke="#1baf7a" stroke-width="2"/>
+<circle cx="366.9" cy="262.0" r="4" fill="#8a94a3" stroke="#fff"/>
+<circle cx="389.8" cy="262.0" r="4" fill="#8a94a3" stroke="#fff"/>
+<circle cx="398.8" cy="262.0" r="4" fill="#8a94a3" stroke="#fff"/>
+<circle cx="424.4" cy="262.0" r="4" fill="#8a94a3" stroke="#fff"/>
+<circle cx="482.2" cy="92.0" r="4" fill="#8a94a3" stroke="#fff"/>
+<circle cx="498.3" cy="92.0" r="4" fill="#8a94a3" stroke="#fff"/>
+<circle cx="526.6" cy="92.0" r="4" fill="#8a94a3" stroke="#fff"/>
+<circle cx="545.0" cy="92.0" r="4" fill="#8a94a3" stroke="#fff"/>
+<circle cx="356.2" cy="262.0" r="4" fill="#2a78d6" stroke="#fff"/>
+<circle cx="373.1" cy="262.0" r="4" fill="#2a78d6" stroke="#fff"/>
+<circle cx="408.2" cy="92.0" r="4" fill="#2a78d6" stroke="#fff"/>
+<circle cx="429.8" cy="92.0" r="4" fill="#2a78d6" stroke="#fff"/>
+<circle cx="447.1" cy="92.0" r="4" fill="#2a78d6" stroke="#fff"/>
+<circle cx="496.7" cy="92.0" r="4" fill="#2a78d6" stroke="#fff"/>
+<circle cx="531.0" cy="92.0" r="4" fill="#2a78d6" stroke="#fff"/>
+<circle cx="551.6" cy="92.0" r="4" fill="#2a78d6" stroke="#fff"/>
+<circle cx="563.0" cy="92.0" r="4" fill="#2a78d6" stroke="#fff"/>
+<circle cx="352.8" cy="262.0" r="4" fill="#1baf7a" stroke="#fff"/>
+<circle cx="394.4" cy="253.7" r="4" fill="#1baf7a" stroke="#fff"/>
+<circle cx="410.1" cy="92.0" r="4" fill="#1baf7a" stroke="#fff"/>
+<circle cx="430.9" cy="92.0" r="4" fill="#1baf7a" stroke="#fff"/>
+<circle cx="461.0" cy="92.0" r="4" fill="#1baf7a" stroke="#fff"/>
+<circle cx="480.2" cy="92.0" r="4" fill="#1baf7a" stroke="#fff"/>
+<circle cx="496.8" cy="92.0" r="4" fill="#1baf7a" stroke="#fff"/>
+<circle cx="515.7" cy="92.0" r="4" fill="#1baf7a" stroke="#fff"/>
+<circle cx="580.0" cy="92.0" r="4" fill="#1baf7a" stroke="#fff"/>
+<text x="465.0" y="293" text-anchor="middle">p_degraded rata-rata</text>
+<text x="306" y="177.0" text-anchor="middle" transform="rotate(-90 306 177.0)">benar rusak</text>
+<text x="638" y="83" font-size="12" font-weight="600" fill="#191919">LOCO cooler 20</text>
+<path d="M638 262.0h230" stroke="#e3e6ea"/><text x="632" y="266.0" text-anchor="end">0</text>
+<path d="M638 177.0h230" stroke="#e3e6ea"/><text x="632" y="181.0" text-anchor="end">0,5</text>
+<path d="M638 92.0h230" stroke="#e3e6ea"/><text x="632" y="96.0" text-anchor="end">1</text>
+<text x="638.0" y="277" text-anchor="middle">0</text>
+<text x="753.0" y="277" text-anchor="middle">0,5</text>
+<text x="868.0" y="277" text-anchor="middle">1</text>
+<path d="M638.0 262.0L868.0 92.0" fill="none" stroke="#d5d9de" stroke-width="2"/>
+<path d="M639.2 262.0L790.7 92.0L813.9 92.0L834.8 92.0L856.2 92.0" fill="none" stroke="#8a94a3" stroke-width="2"/>
+<path d="M639.3 262.0L764.0 92.0L810.6 92.0L833.9 92.0L863.2 92.0" fill="none" stroke="#2a78d6" stroke-width="2"/>
+<path d="M638.0 262.0L733.2 92.0L795.9 92.0L813.1 92.0L830.1 92.0L867.5 92.0" fill="none" stroke="#1baf7a" stroke-width="2"/>
+<circle cx="639.2" cy="262.0" r="4" fill="#8a94a3" stroke="#fff"/>
+<circle cx="790.7" cy="92.0" r="4" fill="#8a94a3" stroke="#fff"/>
+<circle cx="813.9" cy="92.0" r="4" fill="#8a94a3" stroke="#fff"/>
+<circle cx="834.8" cy="92.0" r="4" fill="#8a94a3" stroke="#fff"/>
+<circle cx="856.2" cy="92.0" r="4" fill="#8a94a3" stroke="#fff"/>
+<circle cx="639.3" cy="262.0" r="4" fill="#2a78d6" stroke="#fff"/>
+<circle cx="764.0" cy="92.0" r="4" fill="#2a78d6" stroke="#fff"/>
+<circle cx="810.6" cy="92.0" r="4" fill="#2a78d6" stroke="#fff"/>
+<circle cx="833.9" cy="92.0" r="4" fill="#2a78d6" stroke="#fff"/>
+<circle cx="863.2" cy="92.0" r="4" fill="#2a78d6" stroke="#fff"/>
+<circle cx="638.0" cy="262.0" r="4" fill="#1baf7a" stroke="#fff"/>
+<circle cx="733.2" cy="92.0" r="4" fill="#1baf7a" stroke="#fff"/>
+<circle cx="795.9" cy="92.0" r="4" fill="#1baf7a" stroke="#fff"/>
+<circle cx="813.1" cy="92.0" r="4" fill="#1baf7a" stroke="#fff"/>
+<circle cx="830.1" cy="92.0" r="4" fill="#1baf7a" stroke="#fff"/>
+<circle cx="867.5" cy="92.0" r="4" fill="#1baf7a" stroke="#fff"/>
+<text x="753.0" y="293" text-anchor="middle">p_degraded rata-rata</text>
+<text x="594" y="177.0" text-anchor="middle" transform="rotate(-90 594 177.0)">benar rusak</text>
+<text x="62" y="329" font-size="12" font-weight="600" fill="#191919">LOCO cooler 3</text>
+<path d="M62 508.0h230" stroke="#e3e6ea"/><text x="56" y="512.0" text-anchor="end">0</text>
+<path d="M62 423.0h230" stroke="#e3e6ea"/><text x="56" y="427.0" text-anchor="end">0,5</text>
+<path d="M62 338.0h230" stroke="#e3e6ea"/><text x="56" y="342.0" text-anchor="end">1</text>
+<text x="62.0" y="523" text-anchor="middle">0</text>
+<text x="177.0" y="523" text-anchor="middle">0,5</text>
+<text x="292.0" y="523" text-anchor="middle">1</text>
+<path d="M62.0 508.0L292.0 338.0" fill="none" stroke="#d5d9de" stroke-width="2"/>
+<path d="M72.6 508.0L95.4 508.0L122.6 508.0L132.5 508.0L209.7 347.3L233.4 341.2" fill="none" stroke="#8a94a3" stroke-width="2"/>
+<path d="M62.2 508.0L125.2 338.0L145.2 347.9L158.0 350.7L196.0 338.0L213.1 338.0L234.1 372.0L263.9 338.0L275.5 340.0" fill="none" stroke="#2a78d6" stroke-width="2"/>
+<path d="M62.0 447.3L90.5 338.0L152.4 338.0L188.9 338.0L206.9 338.0L228.9 338.0L264.1 338.0L284.0 340.6" fill="none" stroke="#1baf7a" stroke-width="2"/>
+<circle cx="72.6" cy="508.0" r="4" fill="#8a94a3" stroke="#fff"/>
+<circle cx="95.4" cy="508.0" r="4" fill="#8a94a3" stroke="#fff"/>
+<circle cx="122.6" cy="508.0" r="4" fill="#8a94a3" stroke="#fff"/>
+<circle cx="132.5" cy="508.0" r="4" fill="#8a94a3" stroke="#fff"/>
+<circle cx="209.7" cy="347.3" r="4" fill="#8a94a3" stroke="#fff"/>
+<circle cx="233.4" cy="341.2" r="4" fill="#8a94a3" stroke="#fff"/>
+<circle cx="62.2" cy="508.0" r="4" fill="#2a78d6" stroke="#fff"/>
+<circle cx="125.2" cy="338.0" r="4" fill="#2a78d6" stroke="#fff"/>
+<circle cx="145.2" cy="347.9" r="4" fill="#2a78d6" stroke="#fff"/>
+<circle cx="158.0" cy="350.7" r="4" fill="#2a78d6" stroke="#fff"/>
+<circle cx="196.0" cy="338.0" r="4" fill="#2a78d6" stroke="#fff"/>
+<circle cx="213.1" cy="338.0" r="4" fill="#2a78d6" stroke="#fff"/>
+<circle cx="234.1" cy="372.0" r="4" fill="#2a78d6" stroke="#fff"/>
+<circle cx="263.9" cy="338.0" r="4" fill="#2a78d6" stroke="#fff"/>
+<circle cx="275.5" cy="340.0" r="4" fill="#2a78d6" stroke="#fff"/>
+<circle cx="62.0" cy="447.3" r="4" fill="#1baf7a" stroke="#fff"/>
+<circle cx="90.5" cy="338.0" r="4" fill="#1baf7a" stroke="#fff"/>
+<circle cx="152.4" cy="338.0" r="4" fill="#1baf7a" stroke="#fff"/>
+<circle cx="188.9" cy="338.0" r="4" fill="#1baf7a" stroke="#fff"/>
+<circle cx="206.9" cy="338.0" r="4" fill="#1baf7a" stroke="#fff"/>
+<circle cx="228.9" cy="338.0" r="4" fill="#1baf7a" stroke="#fff"/>
+<circle cx="264.1" cy="338.0" r="4" fill="#1baf7a" stroke="#fff"/>
+<circle cx="284.0" cy="340.6" r="4" fill="#1baf7a" stroke="#fff"/>
+<text x="177.0" y="539" text-anchor="middle">p_degraded rata-rata</text>
+<text x="18" y="423.0" text-anchor="middle" transform="rotate(-90 18 423.0)">benar rusak</text>
+<text x="350" y="329" font-size="12" font-weight="600" fill="#191919">CHRONO 25% terakhir</text>
+<path d="M350 508.0h230" stroke="#e3e6ea"/><text x="344" y="512.0" text-anchor="end">0</text>
+<path d="M350 423.0h230" stroke="#e3e6ea"/><text x="344" y="427.0" text-anchor="end">0,5</text>
+<path d="M350 338.0h230" stroke="#e3e6ea"/><text x="344" y="342.0" text-anchor="end">1</text>
+<text x="350.0" y="523" text-anchor="middle">0</text>
+<text x="465.0" y="523" text-anchor="middle">0,5</text>
+<text x="580.0" y="523" text-anchor="middle">1</text>
+<path d="M350.0 508.0L580.0 338.0" fill="none" stroke="#d5d9de" stroke-width="2"/>
+<path d="M350.8 508.0L394.7 508.0L397.3 508.0L434.0 338.0L451.3 338.0L474.7 338.0L503.5 338.0" fill="none" stroke="#8a94a3" stroke-width="2"/>
+<path d="M355.1 469.8L379.2 338.0L403.9 338.0L438.0 338.0L454.2 338.0L475.2 338.0L500.0 338.0" fill="none" stroke="#2a78d6" stroke-width="2"/>
+<path d="M350.4 486.2L390.8 338.0L410.5 338.0L430.5 338.0L448.7 338.0" fill="none" stroke="#1baf7a" stroke-width="2"/>
+<circle cx="350.8" cy="508.0" r="4" fill="#8a94a3" stroke="#fff"/>
+<circle cx="394.7" cy="508.0" r="4" fill="#8a94a3" stroke="#fff"/>
+<circle cx="397.3" cy="508.0" r="4" fill="#8a94a3" stroke="#fff"/>
+<circle cx="434.0" cy="338.0" r="4" fill="#8a94a3" stroke="#fff"/>
+<circle cx="451.3" cy="338.0" r="4" fill="#8a94a3" stroke="#fff"/>
+<circle cx="474.7" cy="338.0" r="4" fill="#8a94a3" stroke="#fff"/>
+<circle cx="503.5" cy="338.0" r="4" fill="#8a94a3" stroke="#fff"/>
+<circle cx="355.1" cy="469.8" r="4" fill="#2a78d6" stroke="#fff"/>
+<circle cx="379.2" cy="338.0" r="4" fill="#2a78d6" stroke="#fff"/>
+<circle cx="403.9" cy="338.0" r="4" fill="#2a78d6" stroke="#fff"/>
+<circle cx="438.0" cy="338.0" r="4" fill="#2a78d6" stroke="#fff"/>
+<circle cx="454.2" cy="338.0" r="4" fill="#2a78d6" stroke="#fff"/>
+<circle cx="475.2" cy="338.0" r="4" fill="#2a78d6" stroke="#fff"/>
+<circle cx="500.0" cy="338.0" r="4" fill="#2a78d6" stroke="#fff"/>
+<circle cx="350.4" cy="486.2" r="4" fill="#1baf7a" stroke="#fff"/>
+<circle cx="390.8" cy="338.0" r="4" fill="#1baf7a" stroke="#fff"/>
+<circle cx="410.5" cy="338.0" r="4" fill="#1baf7a" stroke="#fff"/>
+<circle cx="430.5" cy="338.0" r="4" fill="#1baf7a" stroke="#fff"/>
+<circle cx="448.7" cy="338.0" r="4" fill="#1baf7a" stroke="#fff"/>
+<text x="465.0" y="539" text-anchor="middle">p_degraded rata-rata</text>
+<text x="306" y="423.0" text-anchor="middle" transform="rotate(-90 306 423.0)">benar rusak</text>
+<text x="16" y="588">Garis abu-abu muda = kalibrasi sempurna. Titik = satu desil p_degraded; jumlah siklus per titik ada di pump_calibration.json.</text>
+</svg>

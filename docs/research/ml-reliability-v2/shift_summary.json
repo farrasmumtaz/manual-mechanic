@@ -1,0 +1,73 @@
+{
+ "adversarial_train_vs_test_grouped_by_condition_run": {
+  "auroc": 0.9982,
+  "top_features": {
+   "PS4_mean": 0.1973,
+   "VS1_mean": 0.1371,
+   "TS3_mean": 0.0925,
+   "FS2_mean": 0.0868,
+   "TS1_mean": 0.0838,
+   "PS6_mean": 0.0772,
+   "TS2_mean": 0.0645,
+   "TS4_mean": 0.0464
+  }
+ },
+ "adversarial_inside_cooler100_chunks_of_10": {
+  "auroc": 0.9972,
+  "top_features": {
+   "PS4_mean": 0.225,
+   "PS4_std": 0.146,
+   "VS1_mean": 0.104,
+   "TS1_mean": 0.0593,
+   "TS3_mean": 0.0529,
+   "TS2_mean": 0.0445,
+   "PS6_mean": 0.0398,
+   "TS4_mean": 0.0373
+  }
+ },
+ "adversarial_same_condition_early_vs_late_chunks_of_10": {
+  "n_early": 153,
+  "n_late": 30,
+  "auroc": 1.0,
+  "top_features": {
+   "PS4_mean": 0.2032,
+   "PS4_std": 0.165,
+   "PS1_std": 0.1233,
+   "VS1_mean": 0.097,
+   "TS2_mean": 0.0473,
+   "FS1_std": 0.0473,
+   "PS1_mean": 0.037,
+   "TS1_mean": 0.0365
+  }
+ },
+ "median_over_features": {
+  "ks": 0.765,
+  "psi": 6.8235,
+  "wasserstein_over_train_std": 0.7388,
+  "outside_training_range": 0.0,
+  "same_condition_time_drift_over_train_std": 0.0275
+ },
+ "ks_median_by_comparison": {
+  "all_train": 0.765,
+  "train_cooler3": 0.9566,
+  "train_cooler20": 0.9743,
+  "train_cooler100": 0.4695,
+  "cooler3_vs_20": 0.6318
+ },
+ "test_cooler": {
+  "3": 0,
+  "20": 0,
+  "100": 552
+ },
+ "train_cooler": {
+  "3": 732,
+  "20": 732,
+  "100": 189
+ },
+ "variance_explained_mean": {
+  "cooler": 0.4593,
+  "valve": 0.013,
+  "pump": 0.0459,
+  "accumulator": 0.0449
+ }
+}

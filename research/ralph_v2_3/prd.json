@@ -1,0 +1,114 @@
+{
+  "project": "ManualMechanic",
+  "branchName": "research/ml-reliability-v2",
+  "description": "ML Reliability V2.3: fitur transien untuk valve (tahap penelitian, produksi beku)",
+  "maxIterations": 10,
+  "userStories": [
+    {
+      "id": "US-001",
+      "title": "Reproduksi baseline",
+      "description": "Sebagai peneliti, saya ingin mereproduksi model valve 34 fitur supaya pembandingnya sah.",
+      "acceptanceCriteria": [
+        "Sidik jari dataset sama dengan `evaluation.json`",
+        "Laporan valve GROUP dan CHRONO identik dengan `evaluation.json`",
+        "Hasil LOCO A dan B sama dengan audit 25 Desember",
+        "Tidak ada kondisi (GROUP) atau tingkat cooler (LOCO) di kedua sisi fold; tidak ada prapemrosesan yang dilatih dari data uji",
+        "Typecheck passes (python -m compileall)",
+        "Tests pass"
+      ],
+      "priority": 1,
+      "passes": true,
+      "notes": "GROUP dan CHRONO identik dengan evaluation.json. LOCO A dan B sama dengan audit 25 Desember; B di cooler 100 hanya sama bila sinyal dibulatkan float32 seperti di audit (0,744), dengan presisi penuh 0,748. Pelajaran: selisih sekitar 0,004 adalah derau pembulatan."
+    },
+    {
+      "id": "US-002",
+      "title": "Analisis sinyal mentah valve",
+      "description": "Sebagai peneliti, saya ingin tahu pola fisik respons valve.",
+      "acceptanceCriteria": [
+        "CSV waktu respons, slope, amplitudo, settling time, dan sebarannya per tingkat valve dan cooler",
+        "Grafik sinyal mentah per tingkat valve dan cooler",
+        "Putusan berlabel: fisik, artefak, atau jalan pintas, dengan sumber konfigurasi rig",
+        "Typecheck passes (python -m compileall)",
+        "Tests pass"
+      ],
+      "priority": 2,
+      "passes": true,
+      "notes": "Fisik, bukan artefak atau jalan pintas statistik di rig ini: PS2 baru naik saat valve membuka, dan keterlambatannya 0,07-0,09 / 0,14-0,17 / 0,24-0,28 / 0,37-0,41 detik setelah 9,3 untuk valve 100/90/80/73. Tidak tumpang tindih, sama di tiga cooler, tidak bergantung pada status stabil atau pompa, dan tidak muncul di empat perubahan beban lain. Skema pipa resmi tidak bisa dikonfirmasi: PDF disertasi gagal diunduh."
+    },
+    {
+      "id": "US-003",
+      "title": "Fitur transien",
+      "description": "Sebagai peneliti, saya ingin fitur A–E yang waktunya ditentukan dari data latih saja.",
+      "acceptanceCriteria": [
+        "Fungsi pencari kejadian tidak menerima label dan hanya menerima siklus latih",
+        "Tes membuktikan mengubah siklus uji tidak mengubah kejadian yang ditemukan",
+        "Waktu kejadian tiap fold tersimpan",
+        "Typecheck passes (python -m compileall)",
+        "Tests pass"
+      ],
+      "priority": 3,
+      "passes": true,
+      "notes": "Kejadian 9,3/18,9/28,9/38,9/48,9 detik ditemukan sama di 9 fold, dari siklus latih saja dan tanpa label; tes mengubah siklus uji tidak mengubah hasilnya. Koreksi: SVG US-002 yang tersimpan masih versi terpotong, dibuat ulang; angka CSV dan JSON-nya tidak berubah."
+    },
+    {
+      "id": "US-004",
+      "title": "Eksperimen Random Forest terkontrol",
+      "description": "Sebagai peneliti, saya ingin semua konfigurasi memakai model dan fold yang sama.",
+      "acceptanceCriteria": [
+        "5 konfigurasi × 9 fold × 4 seed selesai",
+        "Parameter hutan identik selain `random_state`; sidik jari fold tersimpan",
+        "Typecheck passes (python -m compileall)",
+        "Tests pass"
+      ],
+      "priority": 4,
+      "passes": true,
+      "notes": "180 pelatihan selesai: 5 konfigurasi x 9 fold x 4 seed. Parameter hutan sama selain random_state, fold sama."
+    },
+    {
+      "id": "US-005",
+      "title": "Evaluasi generalisasi",
+      "description": "Sebagai peneliti, saya ingin metrik lengkap per fold.",
+      "acceptanceCriteria": [
+        "CSV per konfigurasi, seed, dan fold memuat semua metrik yang diminta",
+        "Confusion matrix dan grafik perbandingan",
+        "Metrik yang tidak sah ditulis NOT_EVALUABLE",
+        "Typecheck passes (python -m compileall)",
+        "Tests pass"
+      ],
+      "priority": 5,
+      "passes": true,
+      "notes": "Balanced accuracy LOCO cooler 100/20/3: A 0,250/0,321/0,250; E 1,000/1,000/0,960. B gagal total di cooler 3 (0,250). Confusion matrix dan grafik perbandingan sudah dilihat."
+    },
+    {
+      "id": "US-006",
+      "title": "Dampak ke gangguan majemuk",
+      "description": "Sebagai peneliti, saya ingin tahu efek model valve pada aturan backend.",
+      "acceptanceCriteria": [
+        "Model komponen lain dan ambang 0,8 tetap",
+        "Jumlah komponen yang diklasifikasikan benar dipisah dari jumlah yang melewati 0,8",
+        "Keputusan dihitung kode backend asli",
+        "Typecheck passes (python -m compileall)",
+        "Tests pass"
+      ],
+      "priority": 6,
+      "passes": true,
+      "notes": "Deteksi gangguan majemuk E dibanding A: GROUP 1355 vs 1270 dari 1618, cooler 20 387 vs 285 dari 711, cooler 3 405 vs 271 dari 511, CHRONO 148 vs 0 dari 396 (alarm palsu 11 vs 0). Cooler 100 NOT_EVALUABLE. Aturan Python dicocokkan dengan kode backend asli."
+    },
+    {
+      "id": "US-007",
+      "title": "Rekomendasi",
+      "description": "Sebagai pemilik produk, saya ingin keputusan lanjut atau berhenti.",
+      "acceptanceCriteria": [
+        "K1–K5 dinilai otomatis dari CSV",
+        "Biaya inferensi dan perubahan simulator, API, dan sensor dicatat",
+        "Laporan `docs/research/ML_RELIABILITY_V2_3_VALVE.md` berlabel bukti",
+        "Berkas produksi tidak berubah dan sidik jari model tetap `a4e92f73ec09`",
+        "Typecheck passes (python -m compileall)",
+        "Tests pass"
+      ],
+      "priority": 7,
+      "passes": true,
+      "notes": "Kandidat V2.4: E, satu-satunya yang lolos K1-K5. C gagal K5 (0,054), D gagal K2 (0,794) dan K4, B gagal K2-K5; batas tidak dilonggarkan. Bukan validasi independen. Berkas produksi tidak berubah, model tetap a4e92f73ec09. Ketujuh story selesai: berhenti."
+    }
+  ]
+}

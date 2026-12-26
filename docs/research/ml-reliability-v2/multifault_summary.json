@@ -1,0 +1,275 @@
+{
+ "n": 396,
+ "n_faults": {
+  "2": 216,
+  "3": 180
+ },
+ "recognised_by_predicted_class": {
+  "1": 210,
+  "0": 39,
+  "2": 147
+ },
+ "recognised_of_true": {
+  "1 dari 2": 141,
+  "0 dari 2": 39,
+  "2 dari 2": 36,
+  "2 dari 3": 111,
+  "1 dari 3": 69
+ },
+ "over_threshold_count": {
+  "1": 396
+ },
+ "over_threshold_components": {
+  "accumulator": 396
+ },
+ "missed_components": {
+  "valve": 222,
+  "valve+pump": 108,
+  "": 36,
+  "pump": 30
+ },
+ "false_alarm_components": {
+  "accumulator": 60,
+  "": 336
+ },
+ "error_category": {
+  "ada gangguan terlewat dan alarm palsu": 60,
+  "hanya salah tingkat": 22,
+  "ada gangguan terlewat": 300,
+  "semua komponen benar": 14
+ },
+ "is_anomaly": 311,
+ "component_missed_when_faulty": {
+  "cooler": "0 dari 0",
+  "valve": "330 dari 330",
+  "pump": "138 dari 306",
+  "accumulator": "0 dari 336"
+ },
+ "backend_next_step": {
+  "approval": 396
+ },
+ "backend_state": {
+  "kritis": 396
+ },
+ "backend_label": {
+  "accumulator": 396
+ },
+ "backend_risk": {
+  "tinggi": 396
+ },
+ "condition_never_in_training": 396,
+ "valve_pump_accumulator_combination_never_in_training": 0,
+ "only_levels_with_cooler100_in_training": {
+  "cooler": 100,
+  "valve": 100,
+  "pump": 0,
+  "accumulator": 90
+ },
+ "test_predictions_equal_to_that_block": {
+  "cooler": 1.0,
+  "valve": 1.0,
+  "pump": 0.6757,
+  "accumulator": 1.0
+ },
+ "leaf_weight_origin": {
+  "cooler": {
+   "weight_from_cooler100_block": 0.968,
+   "weight_from_block_when_degraded": null,
+   "share_of_training_rows": 0.1143,
+   "levels_in_block": [
+    100
+   ]
+  },
+  "valve": {
+   "weight_from_cooler100_block": 0.7423,
+   "weight_from_block_when_degraded": 0.7302,
+   "share_of_training_rows": 0.1143,
+   "levels_in_block": [
+    100
+   ]
+  },
+  "pump": {
+   "weight_from_cooler100_block": 0.3199,
+   "weight_from_block_when_degraded": 0.2442,
+   "share_of_training_rows": 0.1143,
+   "levels_in_block": [
+    0
+   ]
+  },
+  "accumulator": {
+   "weight_from_cooler100_block": 0.8159,
+   "weight_from_block_when_degraded": 0.8204,
+   "share_of_training_rows": 0.1143,
+   "levels_in_block": [
+    90
+   ]
+  }
+ },
+ "ranking": {
+  "cooler": {
+   "auroc": {
+    "status": "NOT_EVALUABLE",
+    "reason": "tidak ada siklus rusak di data uji"
+   },
+   "p_degraded_when_degraded": null,
+   "p_degraded_when_healthy": {
+    "min": 0.0,
+    "p25": 0.008,
+    "median": 0.012,
+    "p75": 0.052,
+    "max": 0.16
+   }
+  },
+  "valve": {
+   "auroc": 0.7005,
+   "p_degraded_when_degraded": {
+    "min": 0.0,
+    "p25": 0.072,
+    "median": 0.12,
+    "p75": 0.132,
+    "max": 0.176
+   },
+   "p_degraded_when_healthy": {
+    "min": 0.0,
+    "p25": 0.02,
+    "median": 0.044,
+    "p75": 0.124,
+    "max": 0.144
+   }
+  },
+  "pump": {
+   "auroc": 1.0,
+   "p_degraded_when_degraded": {
+    "min": 0.34,
+    "p25": 0.516,
+    "median": 0.664,
+    "p75": 0.672,
+    "max": 0.692
+   },
+   "p_degraded_when_healthy": {
+    "min": 0.0,
+    "p25": 0.004,
+    "median": 0.004,
+    "p75": 0.004,
+    "max": 0.212
+   }
+  },
+  "accumulator": {
+   "auroc": 0.6026,
+   "p_degraded_when_degraded": {
+    "min": 0.872,
+    "p25": 0.92,
+    "median": 0.988,
+    "p75": 0.992,
+    "max": 1.0
+   },
+   "p_degraded_when_healthy": {
+    "min": 0.804,
+    "p25": 0.88,
+    "median": 0.984,
+    "p75": 0.992,
+    "max": 1.0
+   }
+  }
+ },
+ "second_highest_score_auroc": 0.8643,
+ "second_highest_score_max": 0.692,
+ "threshold_sweep_DIAGNOSTIC_ONLY": [
+  {
+   "threshold": 0.05,
+   "detected": 376,
+   "false_alarms": 88
+  },
+  {
+   "threshold": 0.1,
+   "detected": 336,
+   "false_alarms": 42
+  },
+  {
+   "threshold": 0.15,
+   "detected": 336,
+   "false_alarms": 32
+  },
+  {
+   "threshold": 0.2,
+   "detected": 336,
+   "false_alarms": 31
+  },
+  {
+   "threshold": 0.25,
+   "detected": 306,
+   "false_alarms": 22
+  },
+  {
+   "threshold": 0.3,
+   "detected": 306,
+   "false_alarms": 22
+  },
+  {
+   "threshold": 0.35,
+   "detected": 306,
+   "false_alarms": 20
+  },
+  {
+   "threshold": 0.4,
+   "detected": 305,
+   "false_alarms": 17
+  },
+  {
+   "threshold": 0.45,
+   "detected": 263,
+   "false_alarms": 16
+  },
+  {
+   "threshold": 0.5,
+   "detected": 246,
+   "false_alarms": 11
+  },
+  {
+   "threshold": 0.55,
+   "detected": 218,
+   "false_alarms": 11
+  },
+  {
+   "threshold": 0.6,
+   "detected": 188,
+   "false_alarms": 11
+  },
+  {
+   "threshold": 0.65,
+   "detected": 174,
+   "false_alarms": 11
+  },
+  {
+   "threshold": 0.7,
+   "detected": 0,
+   "false_alarms": 0
+  },
+  {
+   "threshold": 0.75,
+   "detected": 0,
+   "false_alarms": 0
+  },
+  {
+   "threshold": 0.8,
+   "detected": 0,
+   "false_alarms": 0
+  },
+  {
+   "threshold": 0.85,
+   "detected": 0,
+   "false_alarms": 0
+  },
+  {
+   "threshold": 0.9,
+   "detected": 0,
+   "false_alarms": 0
+  },
+  {
+   "threshold": 0.95,
+   "detected": 0,
+   "false_alarms": 0
+  }
+ ],
+ "n_not_multiple": 156
+}

@@ -1,0 +1,226 @@
+{
+ "events_s": [
+  9.3,
+  18.9,
+  28.9,
+  38.9,
+  48.9
+ ],
+ "config_A_reproduces_V2.3_E": true,
+ "configs": {
+  "A": {
+   "name": "jam tetap",
+   "T1": true,
+   "T2": true,
+   "T3": false,
+   "initial": {
+    "cooler 100": {
+     "balanced_accuracy": 1.0,
+     "severe_recall_73": 1.0,
+     "false_negative_rate": 0.0,
+     "false_positive_rate": 0.0
+    },
+    "cooler 20": {
+     "balanced_accuracy": 1.0,
+     "severe_recall_73": 1.0,
+     "false_negative_rate": 0.0,
+     "false_positive_rate": 0.0
+    },
+    "cooler 3": {
+     "balanced_accuracy": 0.9604,
+     "severe_recall_73": 1.0,
+     "false_negative_rate": 0.0528,
+     "false_positive_rate": 0.0
+    }
+   },
+   "seed_range": {
+    "cooler 100": 0.0,
+    "cooler 20": 0.0,
+    "cooler 3": 0.0167
+   },
+   "called_healthy_by_level_LOCO": {
+    "90": "19 dari 360",
+    "80": "0 dari 360",
+    "73": "0 dari 360"
+   },
+   "called_healthy_share": {
+    "90": 0.0528,
+    "80": 0.0,
+    "73": 0.0
+   },
+   "worst_required": {
+    "kind": "geser_awal_siklus",
+    "size": -0.05,
+    "target": "",
+    "fold": "cooler 100",
+    "balanced_accuracy": 0.5896,
+    "false_negative_rate": 0.2972
+   },
+   "worst_required_fnr": 0.3333,
+   "failed_required": 10,
+   "required_perturbations": 36
+  },
+  "B": {
+   "name": "awal kejadian dicari",
+   "T1": true,
+   "T2": true,
+   "T3": false,
+   "initial": {
+    "cooler 100": {
+     "balanced_accuracy": 1.0,
+     "severe_recall_73": 1.0,
+     "false_negative_rate": 0.0,
+     "false_positive_rate": 0.0
+    },
+    "cooler 20": {
+     "balanced_accuracy": 1.0,
+     "severe_recall_73": 1.0,
+     "false_negative_rate": 0.0,
+     "false_positive_rate": 0.0
+    },
+    "cooler 3": {
+     "balanced_accuracy": 0.9688,
+     "severe_recall_73": 1.0,
+     "false_negative_rate": 0.0417,
+     "false_positive_rate": 0.0
+    }
+   },
+   "seed_range": {
+    "cooler 100": 0.0,
+    "cooler 20": 0.0042,
+    "cooler 3": 0.0479
+   },
+   "called_healthy_by_level_LOCO": {
+    "90": "15 dari 360",
+    "80": "0 dari 360",
+    "73": "0 dari 360"
+   },
+   "called_healthy_share": {
+    "90": 0.0417,
+    "80": 0.0,
+    "73": 0.0
+   },
+   "worst_required": {
+    "kind": "geser_satu_sensor",
+    "size": 0.05,
+    "target": "PS2",
+    "fold": "cooler 3",
+    "balanced_accuracy": 0.7625,
+    "false_negative_rate": 0.3167
+   },
+   "worst_required_fnr": 0.3167,
+   "failed_required": 6,
+   "required_perturbations": 36
+  },
+  "C": {
+   "name": "acuan V11",
+   "T1": true,
+   "T2": true,
+   "T3": false,
+   "initial": {
+    "cooler 100": {
+     "balanced_accuracy": 1.0,
+     "severe_recall_73": 1.0,
+     "false_negative_rate": 0.0,
+     "false_positive_rate": 0.0
+    },
+    "cooler 20": {
+     "balanced_accuracy": 1.0,
+     "severe_recall_73": 1.0,
+     "false_negative_rate": 0.0,
+     "false_positive_rate": 0.0
+    },
+    "cooler 3": {
+     "balanced_accuracy": 0.9938,
+     "severe_recall_73": 1.0,
+     "false_negative_rate": 0.0083,
+     "false_positive_rate": 0.0
+    }
+   },
+   "seed_range": {
+    "cooler 100": 0.0,
+    "cooler 20": 0.0021,
+    "cooler 3": 0.0062
+   },
+   "called_healthy_by_level_LOCO": {
+    "90": "3 dari 360",
+    "80": "0 dari 360",
+    "73": "0 dari 360"
+   },
+   "called_healthy_share": {
+    "90": 0.0083,
+    "80": 0.0,
+    "73": 0.0
+   },
+   "worst_required": {
+    "kind": "geser_satu_sensor",
+    "size": 0.05,
+    "target": "PS2",
+    "fold": "cooler 3",
+    "balanced_accuracy": 0.7313,
+    "false_negative_rate": 0.3333
+   },
+   "worst_required_fnr": 0.3333,
+   "failed_required": 4,
+   "required_perturbations": 36
+  },
+  "D": {
+   "name": "bentuk saja",
+   "T1": false,
+   "T2": false,
+   "T3": false,
+   "initial": {
+    "cooler 100": {
+     "balanced_accuracy": 0.5666,
+     "severe_recall_73": 0.2667,
+     "false_negative_rate": 0.0028,
+     "false_positive_rate": 0.042
+    },
+    "cooler 20": {
+     "balanced_accuracy": 0.6062,
+     "severe_recall_73": 1.0,
+     "false_negative_rate": 0.4472,
+     "false_positive_rate": 0.0
+    },
+    "cooler 3": {
+     "balanced_accuracy": 0.5183,
+     "severe_recall_73": 0.95,
+     "false_negative_rate": 0.1333,
+     "false_positive_rate": 0.0349
+    }
+   },
+   "seed_range": {
+    "cooler 100": 0.0126,
+    "cooler 20": 0.0437,
+    "cooler 3": 0.0957
+   },
+   "called_healthy_by_level_LOCO": {
+    "90": "149 dari 360",
+    "80": "55 dari 360",
+    "73": "6 dari 360"
+   },
+   "called_healthy_share": {
+    "90": 0.4139,
+    "80": 0.1528,
+    "73": 0.0167
+   },
+   "worst_required": {
+    "kind": "noise",
+    "size": 0.005,
+    "target": "",
+    "fold": "cooler 100",
+    "balanced_accuracy": 0.3063,
+    "false_negative_rate": 0.7
+   },
+   "worst_required_fnr": 0.7083,
+   "failed_required": 37,
+   "required_perturbations": 36
+  }
+ },
+ "selected_for_multifault": "B",
+ "eligible": [],
+ "margin_ms_valve_90_p5_minus_valve_100_p95_all_coolers": {
+  "jam tetap": 57.2622,
+  "terhadap acuan V11": 25.3167
+ }
+}
