@@ -279,3 +279,22 @@
 .why-bar.is-down i { left: auto; right: 50%; border-radius: 4px 0 0 4px; background: var(--warn-line); }
 .why-table { width: 100%; min-width: 0; table-layout: fixed; border-collapse: collapse; font-size: 0.88rem; font-variant-numeric: tabular-nums; } .why-table :is(th, td) { position: static; padding: 7px 2px; white-space: normal; overflow-wrap: break-word; hyphens: auto; text-transform: none; letter-spacing: 0; border-top: 1px solid var(--border); text-align: right; font-weight: 400; } .why-table th:first-child { width: 27%; padding-left: 0; text-align: left; } .why-table th { font-size: 0.78rem; } .why-table thead th { border-top: 0; color: var(--muted); font-size: 0.72rem; } .why-table .is-total :is(th, td) { font-weight: 700; }
 @media (max-width: 480px) { .why-table thead th { font-size: 0.66rem; } }
+
+/* Plan page (Membership.tsx) */
+.plan-usage { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); gap: 16px 32px; margin: 16px 0; }
+.plan-usage dt { color: var(--muted); }
+.plan-usage dd { margin: 2px 0 8px; font-size: 1.08rem; font-weight: 600; }
+.plan-now > .sub { margin: 0; }
+.plan-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px; margin: 8px 0 12px; }
+.plan-head .tabs { margin: 0; }
+.plan-head .tabs button { min-height: 44px; }
+.plan-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr)); gap: 16px; margin: 0; padding: 0; list-style: none; }
+.plan-card.is-current { border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); }
+.plan-card h3 { font-size: 1.08rem; }
+.plan-price { margin: 12px 0 0; }
+.plan-price strong { display: block; font-size: 1.6rem; font-weight: 400; line-height: 1.25; letter-spacing: -0.02em; }
+.plan-price span { color: var(--muted); }
+.plan-card .sub { margin: 4px 0 0; }
+.plan-card .plain-rows { margin: 14px 0 8px; }
+/* Side by side, the figures line up although only some plans have a period and a saving under the price. */
+@media (min-width: 620px) { .plan-price { min-height: 54px; } .plan-price.is-yearly { min-height: 98px; } }

@@ -9,6 +9,7 @@ import { PerformanceService } from './api/performance.service';
 import { KnowledgeController } from './api/knowledge.controller';
 import { KnowledgeService } from './api/knowledge.service';
 import { WorkOrderAssignmentController } from './api/work-order-assignment.controller';
+import { MembershipModule } from './membership/membership.module';
 import { SecurityModule } from './security/security.module';
 import { AgentService } from './agent/agent.service';
 import { CaseStore } from './agent/case.store';
@@ -36,7 +37,7 @@ import { DemoController } from './procurement/demo.controller';
 import { ProcurementController } from './procurement/procurement.controller';
 
 @Module({
-  imports: [DbModule, SecurityModule, AuthModule, InventoryModule, ProcurementCoreModule],
+  imports: [DbModule, SecurityModule, AuthModule, InventoryModule, ProcurementCoreModule, MembershipModule],
   controllers: [
     ApiController,
     RecordsController,

@@ -34,6 +34,7 @@ const WorkOrders = lazy(() => import('./components/WorkOrders'));
 const MyTasks = lazy(() => import('./components/MyTasks'));
 const TechnicianTasks = lazy(() => import('./components/TechnicianTasks'));
 const TeamManagement = lazy(() => import('./components/TeamManagement'));
+const Membership = lazy(() => import('./components/Membership'));
 const WorkflowGuide = lazy(() => import('./components/WorkflowGuide'));
 const PerformanceLab = lazy(() => import('./components/PerformanceLab'));
 const KnowledgeBase = lazy(() => import('./components/KnowledgeBase'));
@@ -54,6 +55,7 @@ const TABS: [Tab, string][] = [
   ['asisten', 'Tanya asisten'],
   ['pengetahuan', 'Basis pengetahuan'],
   ['tim', 'Kelola tim'],
+  ['paket', 'Paket'],
 ];
 const BUYER_TABS: Tab[] = ['tugas', 'inventaris', 'pengadaan'];
 /** Bottom bar for technicians on a phone. */
@@ -75,6 +77,7 @@ const TAB_ICONS: Record<string, string> = {
   asisten: 'M4 5h16v11H9l-5 4V5ZM8 10h8',
   pengetahuan: 'M5 4h13v16H7a2 2 0 0 1-2-2V4ZM5 18a2 2 0 0 1 2-2h11M9 8h5',
   tim: 'M9 11a3 3 0 1 0 0-6 3 3 0 0 0 0 6ZM3 20a6 6 0 0 1 12 0M16 5a3 3 0 0 1 0 6M21 20a6 6 0 0 0-4-5.6',
+  paket: 'M3 6h18v12H3zM3 10h18M7 15h4',
   performance: 'M4 17a8 8 0 1 1 16 0M12 17l4-5',
 };
 
@@ -212,7 +215,7 @@ function Workspace({
     return () => window.removeEventListener('keydown', onKey);
   }, []);
 
-  const visibleTabs = TABS.filter(([k]) => uiRole === 'procurement' ? BUYER_TABS.includes(k) : k !== 'tim' || (canSupervise(role) && !demoSession));
+  const visibleTabs = TABS.filter(([k]) => uiRole === 'procurement' ? BUYER_TABS.includes(k) : !['tim', 'paket'].includes(k) || (canSupervise(role) && !demoSession));
   const facility = ov && isMap ? <FacilityMap ov={ov} updated={overview.updated} freshness={<RequestState {...overview} retry={refresh} />} demoRole={!user || !!demoSession} selected={selectedMachine ?? (tab === 'tampilan3d' ? pumpId : null)} onSelect={(id) => { if (tab === 'tampilan3d') navigate('ringkasan'); setSelectedMachine(id); }} onOpenCase={openCase} onOpenUnit={(id) => navigate('ringkasan', id, true)} onOpenProcurement={openProcurement} onOpenGuide={() => setGuideOpen(true)} onChanged={refresh} zonePages={visibleTabs.map(([id, label]) => ({ id, label }))} onOpenPage={go} /> : null;
   const pageTitle = tab === 'ringkasan' ? (pumpId ? `Mesin ${pumpId}` : 'Ruang kendali') : tab === 'tampilan3d' ? 'Peta 3D' : tab === 'profil' ? 'Profil' : tab === 'performance' ? 'Performance Lab' : tab === 'hilang' ? 'Halaman tidak ditemukan' : TABS.find(([k]) => k === tab)?.[1] ?? '';
   useEffect(() => { document.title = [translate(pageTitle), 'ManualMechanic'].filter(Boolean).join(', '); }, [pageTitle, lang]);
@@ -336,6 +339,7 @@ function Workspace({
         ? <TechnicianTasks name={user && !demoSession ? user.name || user.username : 'Teknisi'} tasks={tasks} workId={workId} onWork={(id) => navigate('tugas', id ?? undefined)} onOpen={openTask} onAsk={() => go('asisten')} onChanged={refresh} />
         : <MyTasks role={uiRole} tasks={tasks} ov={ov} flash={flash} onChanged={refresh} onOpen={openTask} onNavigate={go} />)}
       {tab === 'tim' && !demoSession && <TeamManagement role={role} />}
+      {tab === 'paket' && !demoSession && <Membership role={role} />}
       {tab === 'hilang' && <NotFound onHome={() => go('tugas')} />}
       {tab === 'pengetahuan' && <KnowledgeBase demo={!!demoSession} />}
       {tab === 'performance' && (canSupervise(role) && !demoSession

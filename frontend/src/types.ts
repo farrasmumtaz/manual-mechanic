@@ -514,3 +514,14 @@ export interface DemoSessionInfo {
   };
   seeded?: { case_id: string; pump_id: string; component_id: string; scenario: DemoScenario };
 }
+
+/** GET /membership, see backend/src/membership/. */
+export interface MembershipLimits { machines: number | null; aiSessions: number | null; manuals: number | null; workOrdersPerMonth: number | null; historyDays: number | null; exploded3d: boolean; procurement: boolean }
+export interface MembershipPlan { id: 'free' | 'pro' | 'max' | 'enterprise'; name: string; monthlyIdr: number | null; yearlyIdr: number | null; limits: MembershipLimits }
+export interface MembershipSummary {
+  current: { plan: MembershipPlan['id']; phase: 'trial' | 'basic' | 'paid'; trialEndsOn: string | null; limits: MembershipLimits } | null;
+  usage: { machines: number; workOrdersThisMonth: number; aiSessions: number | null };
+  enforced: boolean;
+  plans: MembershipPlan[];
+  proExtraMachine: { monthlyIdr: number; yearlyIdr: number; maxMachines: number };
+}

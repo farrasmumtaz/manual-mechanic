@@ -44,6 +44,7 @@ Sesi idle maksimal 30 menit dan absolut maksimal delapan jam dari login. `GET /a
 | GET | `/ml/meta` | Metadata melalui backend ke ML | Teknisi/supervisor |
 | GET | `/pumps/:id/readings?limit=60` | Pembacaan, metadata sensor, nominal, status, komponen | Teknisi/supervisor |
 | GET | `/services` | Status database, ML, dan hasil uji LLM | Teknisi/supervisor |
+| GET | `/membership` | Paket aktif, pemakaian, dan daftar paket; belum membatasi apa pun, lihat [membership](MEMBERSHIP.md) | Owner/supervisor, bukan sesi demo |
 | POST | `/services/llm/check` | Mengirim probe Gemini; memakai kuota | Teknisi/supervisor |
 | POST | `/diagnose` | Diagnosis satu unit | Teknisi/supervisor |
 | POST | `/chat` | Percakapan dan tool calling | Teknisi/supervisor |
