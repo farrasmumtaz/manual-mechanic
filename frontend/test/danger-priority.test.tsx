@@ -57,7 +57,7 @@ describe('an unresolved danger report on a machine whose sensors read normal', (
     render(<Dashboard ov={ov} canManage selected="Pump-01" onSelect={vi.fn()} onOpenCase={onOpenCase} flash={vi.fn()} refresh={vi.fn()} />);
     expect(screen.getByRole('heading', { name: 'Ada laporan bahaya yang belum selesai' })).toBeTruthy();
     expect(screen.getByText('Bahaya belum selesai')).toBeTruthy();
-    expect(screen.queryByText(/Mesin berjalan normal|Tidak ada yang perlu dilakukan/)).toBeNull();
+    expect(screen.queryByText(/Sensor mesin normal|Tidak ada gangguan yang terbaca sensor/)).toBeNull();
     fireEvent.click(screen.getByRole('button', { name: 'Buka masalah C-001' }));
     expect(onOpenCase).toHaveBeenCalledWith('C-001');
   });

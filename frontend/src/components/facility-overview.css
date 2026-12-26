@@ -9,6 +9,7 @@
 @media (max-width: 640px) {
   .unit-chip.unit-card { min-width: 0; max-width: 150px; padding: 3px 6px; }
 }
+.unit-chip-sim { font-family: var(--font-sans, inherit); font-size: 10px; font-weight: 500; color: var(--faint); }
 /* Room labels: the name focuses the room, the buttons beside it open its pages. */
 .zone-label { display: flex; align-items: center; gap: 4px; }
 @media (max-width: 640px) { .zone-label { flex-direction: column; } }
