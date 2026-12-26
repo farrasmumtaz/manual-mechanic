@@ -4,6 +4,7 @@ import { rupiah } from '../plain';
 import { canSupervise, type MembershipPlan, type MembershipSummary, type Role } from '../types';
 import { RequestState, usePolling } from '../usePolling';
 import { locale } from '../i18n/translate';
+import MembershipCheckout, { PeriodTabs } from './MembershipCheckout';
 import { Badge } from './ui';
 
 const PHASE = { trial: 'Fitur penuh 3 bulan', basic: 'Mode dasar', paid: 'Aktif' } as const;
@@ -24,7 +25,7 @@ function Current({ data }: { data: MembershipSummary }) {
   const { limits } = current;
   return <section className="card card-b plan-now">
     <div className="row wrap"><h2>{plans.find((plan) => plan.id === current.plan)?.name}</h2><Badge tone={current.phase === 'basic' ? 'warn' : 'ok'}>{PHASE[current.phase]}</Badge></div>
-    {current.phase === 'trial' && current.trialEndsOn && <p className="sub">{`Mulai ${day(current.trialEndsOn)} paket ini turun ke mode dasar.`}</p>}
+    {current.phase === 'trial' && current.trialEndsOn && <p className="sub">{`Mulai ${day(current.trialEndsOn)} paket ini turun ke mode dasar: 5 sesi AI, 1 manual, dan 10 perintah kerja per bulan.`}</p>}
     <dl className="plan-usage">
       <Usage label="Mesin" count={usage.machines} limit={limits.machines} />
       <Usage label="Perintah kerja bulan ini" count={usage.workOrdersThisMonth} limit={limits.workOrdersPerMonth} />
@@ -35,13 +36,13 @@ function Current({ data }: { data: MembershipSummary }) {
   </section>;
 }
 
-function PlanCard({ plan, yearly, active, extra }: { plan: MembershipPlan; yearly: boolean; active: boolean; extra: MembershipSummary['proExtraMachine'] }) {
+function PlanCard({ plan, yearly, active, extra, onChoose }: { plan: MembershipPlan; yearly: boolean; active: boolean; extra: MembershipSummary['proExtraMachine']; onChoose: () => void }) {
   const { monthlyIdr, yearlyIdr, limits } = plan;
   const price = yearly ? yearlyIdr ?? monthlyIdr : monthlyIdr;
   const limit = (value: number | null) => value === null ? 'Sesuai kontrak' : value.toLocaleString(locale());
   return <li className={`card card-b plan-card${active ? ' is-current' : ''}`} aria-current={active ? 'true' : undefined}>
     <div className="row wrap"><h3>{plan.name}</h3>{active && <Badge tone="acc">Paket Anda</Badge>}</div>
-    <div className={`plan-price${yearly ? ' is-yearly' : ''}`}>{price === null ? <strong>Lewat penawaran</strong> : price === 0 ? <strong>Gratis</strong> : <><strong className="num">{rupiah(price)}</strong> <span>{yearly ? 'per tahun' : 'per bulan'}</span></>}
+    <div className={`plan-price${yearly ? ' is-yearly' : ''}`}>{price === null ? <strong>Lewat penawaran</strong> : <><strong className="num">{rupiah(price)}</strong> <span>{yearly ? 'per tahun' : 'per bulan'}</span></>}
       {yearly && monthlyIdr !== null && yearlyIdr !== null && <p className="sub">{`Hemat ${rupiah(monthlyIdr * 12 - yearlyIdr)} dibanding bayar bulanan.`}</p>}
     </div>
     <dl className="plain-rows">
@@ -49,17 +50,21 @@ function PlanCard({ plan, yearly, active, extra }: { plan: MembershipPlan; yearl
       <div><dt>Sesi AI per bulan</dt><dd className="num">{limit(limits.aiSessions)}</dd></div>
       <div><dt>Dokumen manual</dt><dd className="num">{limit(limits.manuals)}</dd></div>
     </dl>
-    {plan.id === 'free' && <p className="sub">Jatah ini untuk 3 bulan pertama. Setelah itu 5 sesi AI, 1 manual, dan 10 perintah kerja per bulan.</p>}
     {plan.id === 'pro' && <p className="sub">{yearly ? `Bisa ditambah sampai ${extra.maxMachines} mesin, ${rupiah(extra.yearlyIdr)} per mesin per tahun. Jatah sesi AI tetap.` : `Bisa ditambah sampai ${extra.maxMachines} mesin, ${rupiah(extra.monthlyIdr)} per mesin per bulan. Jatah sesi AI tetap.`}</p>}
+    {!active && <button type="button" className={`btn big${price === null ? '' : ' primary'}`} onClick={onChoose}>{price === null ? 'Minta penawaran' : `Langganan ${plan.name}`}</button>}
   </li>;
 }
 
-export default function Membership({ role }: { role: Role }) {
+export default function Membership({ role, planId, onPlan }: { role: Role; planId: string | null; onPlan: (id: string | null) => void }) {
   const enabled = canSupervise(role);
   const [yearly, setYearly] = useState(false);
   const result = usePolling(api.membership, 300000, enabled, ['membership']);
   if (!enabled) return <div className="page"><p className="notice warn" role="alert">Halaman ini hanya tersedia untuk owner atau supervisor.</p></div>;
   const data = result.data;
+  // Every new account starts on Free, so it is not something to buy.
+  const forSale = data?.plans.filter((plan) => plan.id !== 'free') ?? [];
+  const chosen = forSale.find((plan) => plan.id === planId);
+  if (data && chosen) return <MembershipCheckout key={chosen.id} plan={chosen} extra={data.proExtraMachine} machinesInUse={data.usage.machines} yearly={yearly} onYearly={setYearly} onBack={() => onPlan(null)} />;
   return <div className="page">
     <div className="page-head"><div><h1>Paket</h1><p>Laporan bahaya, persetujuan, dan pekerjaan yang sudah berjalan tetap terbuka di semua paket.</p></div></div>
     <RequestState {...result} retry={result.refresh} />
@@ -67,12 +72,9 @@ export default function Membership({ role }: { role: Role }) {
       <Current data={data} />
       <section>
         <div className="plan-head"><h2>Pilihan paket</h2>
-          <div className="tabs" role="group" aria-label="Periode pembayaran">
-            <button type="button" aria-pressed={!yearly} onClick={() => setYearly(false)}>Per bulan</button>
-            <button type="button" aria-pressed={yearly} onClick={() => setYearly(true)}>Per tahun</button>
-          </div>
+          <PeriodTabs yearly={yearly} onYearly={setYearly} />
         </div>
-        <ul className="plan-grid">{data.plans.map((plan) => <PlanCard key={plan.id} plan={plan} yearly={yearly} active={plan.id === data.current?.plan} extra={data.proExtraMachine} />)}</ul>
+        <ul className="plan-grid">{forSale.map((plan) => <PlanCard key={plan.id} plan={plan} yearly={yearly} active={plan.id === data.current?.plan} extra={data.proExtraMachine} onChoose={() => onPlan(plan.id)} />)}</ul>
       </section>
     </div>}
   </div>;
