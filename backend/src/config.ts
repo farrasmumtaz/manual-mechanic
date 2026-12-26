@@ -76,5 +76,7 @@ export const CONFIG = {
   PLANT_TIMEZONE: env('PLANT_TIMEZONE', 'Asia/Jakarta'),
   RESERVATION_TTL_HOURS: Math.max(1, Number(env('RESERVATION_TTL_HOURS', '72')) || 72),
   PROCUREMENT_TAX_RATE_BPS: Number(env('PROCUREMENT_TAX_RATE_BPS', '0')),
+  /** Paket pelanggan. MEMBERSHIP_PLAN kosong = mati, tidak ada batas. */
+  MEMBERSHIP: { plan: env('MEMBERSHIP_PLAN').toLowerCase(), startedOn: env('MEMBERSHIP_STARTED_ON'), machines: env('MEMBERSHIP_MACHINES') },
   TELEGRAM_DEMO_LABEL: env('TELEGRAM_DEMO_LABEL', 'Channel Demo Maintenance & Procurement'),
 };

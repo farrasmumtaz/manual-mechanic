@@ -2,6 +2,7 @@ import type { Case, CaseContext, CaseExplanationResult, CaseReport, Overview, Re
 import type { UserProfile } from './types';
 import type { TeamData, NewAccount, NewTechnician } from './types';
 import type { Inbox, TelegramCheck } from './types';
+import type { MembershipSummary } from './types';
 import type { RecordsPage, WorkOrdersPage } from './types';
 import type { ServicesStatus, LlmConnectionStatus, ChatImage, AssignmentOptions, AssignmentResult, ActionSummary } from './types';
 import type {
@@ -109,6 +110,7 @@ export const api = {
   deleteAccount: (currentPassword: string) => post('/profile/delete', { currentPassword }),
   overview: (signal?: AbortSignal) => req<Overview>('/overview', { signal }),
   services: (signal?: AbortSignal) => req<ServicesStatus>('/services', { signal }),
+  membership: (signal?: AbortSignal) => req<MembershipSummary>('/membership', { signal }),
   checkLlm: () => post<LlmConnectionStatus>('/services/llm/check'),
   checkTelegram: () => post<{ result: TelegramCheck }>('/services/telegram/check'),
   readings: (id: string, limit = 60, signal?: AbortSignal) => req<ReadingsResp>(`/pumps/${encodeURIComponent(id)}/readings?limit=${limit}`, { signal }),
