@@ -30,7 +30,7 @@ Dari 12 butir tugas di Notion, 10 selesai dan 2 baru sebagian. Semua tugas sudah
 | FE-03 | Tandai data simulasi, fitur belum aktif, dan bagian yang berfungsi | Selesai | Kolom "Status fitur" di storyboard |
 | FE-03 | Buat daftar screenshot dan rekaman untuk Rafi | Selesai | 18 gambar 1920×1080 di `demo-fe03/`, diambil ulang 26 Desember di versi terbaru (`bdc79cf`) |
 | FE-04 | Audit landing page, buat wireframe | Selesai | [wireframe.html](landing/wireframe.html). Landing page belum ada di `frontend/src` |
-| FE-04 | Cocokkan teks, harga, dan rumus ROI dengan Rafi | Sebagian | Wireframe sudah memakai draf Rafi 26 Desember. Rafi belum menyetujui beberapa perbedaan kecil di kalkulator |
+| FE-04 | Cocokkan teks, harga, dan rumus ROI dengan Rafi | Sebagian | Wireframe dan kalkulatornya sudah mengikuti draf Rafi 26 Desember. Draf itu belum dikunci |
 
 ## Pull request
 
@@ -59,7 +59,7 @@ Tidak ada dependency baru di semua PR ini.
 
 1. Storyboard dan gambar demo belum dikirim ke Rafi.
 2. Harga dan rumus di wireframe masih draf. Farras perlu menyetujui batas kuota per paket dan penurunan otomatis Free, karena keduanya belum ada di kode.
-3. Rafi perlu menyetujui perbedaan di kalkulator: paket Free tanpa angka setahun, contoh awal 30 menit, dan cara menulis titik impas. Kuota Pro untuk 15 mesin juga perlu diputuskan.
+3. Rafi perlu mengunci harga dan rumusnya, dan memutuskan kuota Pro untuk 15 mesin.
 4. Gambar demo dan wireframe terbaru belum masuk ke `main`, perlu PR baru dari `yafi`.
 5. `TEAM_WORKFLOW.md` belum dibaca, dan perlu ditanyakan ke Farras apakah `AGENTS.md` memang ada.
 6. Laporan ini belum dikirim ke tim.
@@ -129,8 +129,8 @@ Notion juga menaruh AI-113E (label simulasi dan bukti di tampilan), AI-114E (tam
 - PIC dan task ID: Yafi, FE-04
 - Status: PARTIAL
 - Output: [wireframe.html](landing/wireframe.html) dan rumus asalnya di [README_RUMUS_ROI.md](landing/README_RUMUS_ROI.md), versi 26 Desember
-- Bukti verifikasi: tampilan dicek di lebar 1280, 900, dan 375 piksel. Hasil kalkulator sama dengan kode Rafi di 4.320 kombinasi angka, dan cocok dengan tabel contohnya
-- Temuan utama: harga sensor dan asumsi downtime turun 15% sudah dihapus Rafi. Di kode Rafi, 1 mesin masih dihitung untung setahun penuh walau fitur Free berkurang di bulan ke-4, jadi di wireframe angkanya tidak ditampilkan
-- Asumsi/TBD: 30 menit lebih cepat, 12 kejadian, 4 jam, dan Rp5 juta per jam adalah contoh, belum ada sumbernya
+- Bukti verifikasi: tampilan dicek di lebar 1280, 900, dan 375 piksel. Hasil kalkulator sama dengan kode Rafi di semua 20.736 kombinasi angka yang dicoba, dan cocok dengan tabel contohnya
+- Temuan utama: harga sensor dan asumsi downtime turun 15% sudah dihapus Rafi. Kalkulator sekarang mengikuti kode Rafi sepenuhnya. Dua hal yang bisa ditanya juri: paket Free dihitung untung setahun penuh walau fiturnya berkurang di bulan ke-4, dan titik impas tidak menghitung penghematan lain
+- Asumsi/TBD: 36 menit lebih cepat, 12 kejadian, 4 jam, dan Rp5 juta per jam adalah contoh, belum ada sumbernya
 - Blocker: persetujuan Rafi dan Farras, serta email formulir
 - Next step: minta persetujuan Rafi dan Farras, lalu kunci harga dan rumusnya

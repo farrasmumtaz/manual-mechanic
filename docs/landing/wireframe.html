@@ -152,7 +152,7 @@
         <label>Mesin berhenti per tahun (kali)<input name="events" type="number" min="0" step="any" inputmode="decimal" value="12" required></label>
         <label>Lama berhenti setiap kejadian (jam)<input name="hours" type="number" min="0" step="any" inputmode="decimal" value="4" required></label>
         <label>Kerugian per jam berhenti (Rp)<small>Margin kontribusi per jam yang bisa dipulihkan, bukan total omzet.</small><input name="loss" type="number" min="0" step="any" inputmode="decimal" value="5000000" required></label>
-        <label>Selesai lebih cepat per kejadian: <output id="cutv">30 menit</output><small>Perkiraan Anda, bukan jaminan. Paling banyak selama mesin berhenti.</small><input name="cut" type="range" min="0" max="240" step="1" value="30"></label>
+        <label>Selesai lebih cepat per kejadian: <output id="cutv">36 menit</output><small>Perkiraan Anda, bukan jaminan. Paling banyak selama mesin berhenti.</small><input name="cut" type="range" min="0" max="240" step="1" value="36"></label>
         <details>
           <summary>Biaya dan penghematan lain (opsional)</summary>
           <label>Salah beli dan pembelian darurat yang dihindari per tahun (Rp)<input name="parts" type="number" min="0" step="any" inputmode="decimal" placeholder="0"></label>
@@ -170,7 +170,7 @@
           <div><dt>Total biaya</dt><dd id="oCost">-</dd></div>
           <div><dt>Manfaat bersih</dt><dd id="oNet">-</dd></div>
           <div><dt>Estimasi ROI</dt><dd id="oRoi">-</dd></div>
-          <div><dt id="payLabel">Balik modal</dt><dd id="oPay">-</dd></div>
+          <div><dt>Balik modal</dt><dd id="oPay">-</dd></div>
         </dl>
         <p class="muted" style="font-size:14px">Hasil merupakan estimasi matematis, bukan jaminan penghematan aktual.</p>
       </div>
@@ -182,13 +182,7 @@
         <li>Biaya = langganan 12 bulan + setup. ROI = (manfaat − biaya) ÷ biaya</li>
         <li>Balik modal bayar tahunan = biaya ÷ (manfaat ÷ 12). Bayar bulanan = setup ÷ (manfaat per bulan − langganan per bulan)</li>
       </ul>
-      <p>Beda dari kode Rafi, perlu disetujui Rafi <span class="tbd">TBD</span>:</p>
-      <ul>
-        <li>Paket Free tidak diberi angka manfaat setahun, karena sebagian fiturnya berhenti di bulan ke-4.</li>
-        <li>Contoh awalnya 30 menit (titik impas), bukan 36 menit, karena belum ada hasil pengukuran.</li>
-        <li>Titik impas ikut menghitung penghematan lain, dan ditulis tidak bisa impas kalau butuh waktu lebih lama dari mesin berhenti.</li>
-        <li>Balik modal setup yang lewat 12 bulan ditulis "Belum dalam 12 bulan".</li>
-      </ul>
+      <p>Hitungan dan contoh awal 36 menit mengikuti kode Rafi di bagian 4 dokumen itu.</p>
     </div>
   </section>
 
@@ -217,31 +211,33 @@
   const form = document.getElementById('calc'), out = (id, text) => { document.getElementById(id).textContent = text; };
   const rp = (n) => (n < 0 ? '-' : '') + 'Rp' + Math.abs(Math.round(n)).toLocaleString('id-ID');
   const num = (n, digits) => n.toLocaleString('id-ID', { maximumFractionDigits: digits });
+  const months = (n) => n.toLocaleString('id-ID', { minimumFractionDigits: 1, maximumFractionDigits: 1 }) + ' bulan';
+  // Same rules as calcSaasPlanIdr and calculateSoftwareRoi in README_RUMUS_ROI.md, section 4.
   function subscription(machines, cycle, pro) {
-    const annual = cycle === 'annual', months = annual ? 10 : 12;
-    if (machines === 1 && !pro) return { plan: 'Free', monthly: 0, cost: 0 };
-    if (machines > 20) return { plan: 'Enterprise', monthly: null, cost: null };
+    const annual = cycle === 'annual';
+    if (machines === 1 && !pro) return { plan: 'Free (1 mesin, 3 bulan penuh, lalu fitur dasar)', monthly: 0, yearly: 0, free: true };
+    if (machines > 20) return { plan: 'Enterprise', monthly: null, yearly: null };
     const extra = machines > 6 && machines <= 15 ? machines - 6 : 0;
     const monthly = machines > 15 ? 7.5e6 : 3e6 + extra * 350e3;
-    return { plan: machines > 15 ? 'Max' : extra ? 'Pro + ' + extra + ' mesin tambahan' : 'Pro', monthly, cost: monthly * months };
+    return { plan: machines > 15 ? 'Max' : extra ? 'Pro + ' + extra + ' mesin tambahan' : 'Pro', monthly, yearly: monthly * (annual ? 10 : 12) };
   }
-  const LATE = 'Belum dalam 12 bulan', NEVER = 'Tidak tercapai';
-  const inMonths = (n) => (n <= 12 ? 'Sekitar ' + num(n, 1) + ' bulan' : LATE);
   function roi(v) {
     const sub = subscription(v.machines, v.cycle, v.pro);
-    if (!sub.cost) return sub;
-    const saved = v.events * Math.min(v.cut, v.hours * 60) / 60, other = v.parts + v.staff;
-    const benefit = Math.round(saved * v.loss + other), cost = sub.cost + v.setup, net = benefit - cost;
+    if (sub.yearly === null) return sub;
+    const saved = v.events * Math.min(v.cut, v.hours * 60) / 60;
+    const benefit = saved * v.loss + v.parts + v.staff, cost = sub.yearly + v.setup, net = benefit - cost;
+    // Rounded to whole rupiah so a decimal remainder is not read as a loss.
     const monthlyNet = Math.round(benefit / 12 - sub.monthly);
     let payback;
-    if (v.cycle === 'annual') payback = benefit > 0 ? inMonths(cost / (benefit / 12)) : NEVER;
-    else if (monthlyNet < 0 || (monthlyNet === 0 && v.setup > 0)) payback = NEVER;
-    else if (v.setup > 0) payback = inMonths(v.setup / monthlyNet);
-    else payback = monthlyNet === 0 ? 'Impas setiap bulan' : 'Untung sejak bulan ke-1';
-    // Minutes per stop needed to cover year one, after the other savings are counted.
-    const need = Math.max(0, cost - other), perMinute = v.events * v.loss / 60;
-    const breakEven = need === 0 ? 0 : perMinute > 0 ? Math.ceil(need / perMinute - 1e-9) : Infinity;
-    return { ...sub, saved, benefit, cost, net, roi: net / cost, payback, breakEven, reachable: breakEven <= v.hours * 60 };
+    if (cost === 0) payback = 'Paket Free (Rp0 biaya langganan)';
+    else if (v.cycle === 'annual') {
+      const n = cost / (benefit / 12);
+      payback = benefit <= 0 ? 'Payback tidak tercapai pada asumsi ini' : n <= 12 ? 'Balik modal kas kontrak sekitar ' + months(n) : 'Belum impas dalam 12 bulan (~' + months(n) + ')';
+    } else if (monthlyNet < 0) payback = 'Payback tidak tercapai (manfaat bulanan < biaya bulanan)';
+    else if (v.setup === 0) payback = monthlyNet === 0 ? 'Impas setiap bulan sejak bulan ke-1' : 'Arus kas bulanan positif sejak bulan ke-1 (tanpa biaya awal)';
+    else payback = monthlyNet === 0 ? 'Payback biaya awal tidak tercapai (manfaat bersih bulanan = Rp0)' : 'Balik modal biaya awal sekitar ' + months(v.setup / monthlyNet);
+    const breakEven = v.events > 0 && v.loss > 0 ? cost / (v.events * v.loss) * 60 : null;
+    return { ...sub, saved, benefit, cost, net, roi: cost > 0 ? net / cost : null, payback, breakEven };
   }
   const outputs = ['oPlan', 'oHours', 'oBen', 'oCost', 'oNet', 'oRoi', 'oPay'];
   function update() {
@@ -256,16 +252,10 @@
     }
     const r = roi(Object.fromEntries(fields.map((x) => [x.name, x.name === 'cycle' ? x.value : x.type === 'checkbox' ? x.checked : Number(x.value)])));
     out('oPlan', r.plan);
-    if (r.cost === null) { out('msg', 'Untuk lebih dari 20 mesin, harganya lewat penawaran khusus. Isi formulir Minta demo di bawah.'); return; }
-    if (r.cost === 0) {
-      out('oCost', 'Rp0');
-      out('msg', '1 mesin bisa memakai paket Free tanpa biaya. Fiturnya penuh selama 3 bulan, lalu terbatas, jadi manfaat setahun tidak dihitung di sini.');
-      return;
-    }
+    if (r.yearly === null) { out('msg', 'Untuk lebih dari 20 mesin, harganya lewat penawaran khusus. Isi formulir Minta demo di bawah.'); return; }
     out('oHours', num(r.saved, 1) + ' jam'); out('oBen', rp(r.benefit)); out('oCost', rp(r.cost)); out('oNet', rp(r.net));
-    out('oRoi', num(r.roi * 100, 0) + '%');
-    out('payLabel', f.cycle.value === 'annual' || Number(f.setup.value) > 0 ? 'Balik modal' : 'Arus kas bulanan'); out('oPay', r.payback);
-    out('msg', r.breakEven === 0 ? 'Penghematan lain yang Anda isi sudah menutup biayanya.' : r.reachable ? 'Impas kalau setiap kejadian selesai minimal ' + num(r.breakEven, 0) + ' menit lebih cepat.' : 'Dengan angka ini biayanya tidak bisa tertutup, walau mesin tidak berhenti sama sekali.');
+    out('oRoi', r.roi === null ? '-' : num(r.roi * 100, 1) + '%'); out('oPay', r.payback);
+    out('msg', r.free ? '1 mesin memakai paket Free tanpa biaya langganan. Fiturnya penuh selama 3 bulan, lalu terbatas.' : r.breakEven === null ? 'Isi jumlah kejadian dan kerugian per jam untuk melihat titik impas.' : 'Impas kalau setiap kejadian selesai minimal ' + num(Math.ceil(r.breakEven - 1e-9), 0) + ' menit lebih cepat.');
   }
   form.addEventListener('input', update);
   form.addEventListener('submit', (e) => e.preventDefault());
