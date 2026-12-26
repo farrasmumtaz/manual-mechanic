@@ -105,8 +105,14 @@ it('marks a case whose machine reads normal again and lets the supervisor close 
   const [decision, followUp] = boss.result.current.items;
   expect(decision).toMatchObject({ badge: ['ok', 'Mesin sudah normal'], closeCase: 'C-1' });
   expect(followUp).toMatchObject({ badge: ['ok', 'Mesin sudah normal'] });
-  expect(followUp.closeCase).toBeUndefined();
+  // Eskalasi tanpa tiket tersisa tidak akan ditutup siapa pun, jadi supervisor harus bisa menutupnya.
+  expect(followUp.closeCase).toBe('C-2');
   boss.unmount(); queryClient.clear();
+
+  const busy = renderHook(() => useTasks('supervisor', false, 'saya', [machine('Pump-01', 'normal'), { ...machine('Pump-02', 'normal'), open_work_orders: 1 }]));
+  await waitFor(() => expect(busy.result.current.items).toHaveLength(2));
+  expect(busy.result.current.items[1].closeCase).toBeUndefined();
+  busy.unmount(); queryClient.clear();
 
   const stale = renderHook(() => useTasks('supervisor', false, 'saya', [machine('Pump-01', 'normal', true)]));
   await waitFor(() => expect(stale.result.current.items.length).toBeGreaterThan(0));

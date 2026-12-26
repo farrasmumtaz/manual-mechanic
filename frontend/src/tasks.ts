@@ -56,7 +56,7 @@ const caseTask = (c: Case, action: string, short: string, pumps: Pump[] = []): T
   const pump = pumps.find(p => p.id === c.pump_id);
   if (pump?.danger_case) return c.id === pump.danger_case ? { ...base, badge: ['bad', 'Bahaya belum selesai'] } : base;
   if (pump?.status.state !== 'normal' || pump.status.stale) return base;
-  const closable = c.status === 'menunggu_persetujuan';
+  const closable = c.status === 'menunggu_persetujuan' || (c.status === 'dieskalasi' && !pump.open_work_orders);
   return {
     ...base, badge: ['ok', 'Mesin sudah normal'],
     text: `${base.text} Data terbaru ${c.pump_id} sudah normal kembali, tetapi kasus ini masih terbuka sampai Anda memutuskannya.`,

@@ -890,16 +890,32 @@ export class AgentService {
 
   async reject(caseId: string, note = '', by = 'supervisor', role = 'supervisor') {
     return this.db.transaction(async () => {
+      await this.db.q('SELECT p.id FROM pumps p JOIN cases c ON c.pump_id=p.id WHERE c.id=$1 FOR UPDATE OF p', [caseId]);
       await this.db.q('SELECT id FROM cases WHERE id=$1 FOR UPDATE', [caseId]);
       const c = await this.cases.get(caseId);
-      if (!c || !['menunggu_klarifikasi', 'menunggu_persetujuan'].includes(c.status)) return { error: 'kasus tidak dapat ditolak' };
+      const escalated = c?.status === 'dieskalasi';
+      if (!c || !(escalated || ['menunggu_klarifikasi', 'menunggu_persetujuan'].includes(c.status))) return { error: 'kasus tidak dapat ditolak' };
+      if (escalated) {
+        const blocked = await this.escalationStillOpen(c, note);
+        if (blocked) return { error: blocked };
+      }
       if (highestRisk(c.risk, c.state?.plan?.risk, c.state?.highest_observed_risk) === 'tinggi' && !note.trim()) return { error: 'alasan penolakan wajib diisi untuk risiko tinggi' };
       const trace = this.cases.trace(caseId, c.trace);
-      trace.add('decision', 'Ditolak supervisor', note.trim() || 'Tidak ada tindakan dijalankan.');
-      await this.cases.save(caseId, trace, 'ditolak', c.state, { fault: c.fault, conf: c.confidence, risk: c.risk, summary: 'Rekomendasi ditolak oleh supervisor. Tidak ada tindakan dijalankan.' });
+      trace.add('decision', escalated ? 'Kasus ditutup supervisor' : 'Ditolak supervisor', note.trim() || 'Tidak ada tindakan dijalankan.');
+      await this.cases.save(caseId, trace, 'ditolak', c.state, { fault: c.fault, conf: c.confidence, risk: c.risk, summary: escalated ? 'Kasus eskalasi ditutup supervisor. Tidak ada tindakan dijalankan.' : 'Rekomendasi ditolak oleh supervisor. Tidak ada tindakan dijalankan.' });
       await this.audit(c, by, role, 'case_rejected', 'success', { version: latestAssessment(c.state)?.version, reason: note.trim() || undefined });
       return this.cases.get(caseId);
     });
+  }
+
+  /** Eskalasi biasanya selesai lewat tiketnya. Supervisor hanya boleh menutup kasus yang tidak punya tiket lagi, dan tidak pernah laporan bahaya. */
+  private async escalationStillOpen(c: { pump_id: string | null; demo_session_id?: string | null }, note: string): Promise<string | null> {
+    if (!note.trim()) return 'alasan wajib diisi untuk menutup kasus eskalasi';
+    if (!c.pump_id) return null;
+    const scope = c.demo_session_id ?? null;
+    if ((await this.tools.dangerCases(c.pump_id, scope)).length) return 'Laporan bahaya pada mesin ini belum selesai diperiksa. Kasus tidak dapat ditutup.';
+    const active = await this.db.client.workOrder.findFirst({ where: { pump_id: c.pump_id, demo_session_id: scope, status: { notIn: ['selesai', 'dibatalkan'] } }, select: { id: true } });
+    return active ? `Masih ada perintah kerja ${active.id} di mesin ini. Selesaikan dulu sebelum menutup kasus.` : null;
   }
 
   async completeWorkOrder(
