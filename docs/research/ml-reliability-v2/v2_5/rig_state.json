@@ -1,0 +1,66 @@
+{
+ "n_state": 240,
+ "coolers": {
+  "3": 240
+ },
+ "pump": {
+  "2": 120,
+  "1": 105,
+  "0": 15
+ },
+ "stable_flag_0": 233,
+ "PS1_percentiles_all_samples": {
+  "p50": 153.94,
+  "p99": 191.48,
+  "p99.9": 191.6,
+  "max": 191.92
+ },
+ "PS1_shut_phase_by_cooler": {
+  "3": {
+   "p5": 189.49,
+   "median": 189.938,
+   "p95": 190.328
+  },
+  "20": {
+   "p5": 190.36,
+   "median": 190.667,
+   "p95": 190.9251
+  },
+  "100": {
+   "p5": 191.019,
+   "median": 191.364,
+   "p95": 191.539
+  }
+ },
+ "PS1_in_state": {
+  "p5": 188.303,
+  "median": 188.478,
+  "p95": 188.7852
+ },
+ "FS1_in_state": {
+  "p5": 1.092,
+  "median": 1.147,
+  "p95": 1.184
+ },
+ "PS1_minus_PS2": {
+  "in_state": 23.451,
+  "comparison": 25.332
+ },
+ "start_s": {
+  "p5": 19.65,
+  "median": 19.72,
+  "p95": 20.2725
+ },
+ "end_s": {
+  "p5": 49.16,
+  "median": 49.19,
+  "p95": 60.0
+ },
+ "condition_blocks_with_state": 39,
+ "condition_blocks_cooler_3": 64,
+ "blocks_partly_in_state": 24,
+ "TS1_state_vs_comparison": [
+  56.945,
+  56.586
+ ]
+}
