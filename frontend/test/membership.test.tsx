@@ -1,6 +1,6 @@
 import { cleanup, fireEvent, render, screen, within } from '@testing-library/react';
 import { afterEach, beforeEach, expect, it, vi } from 'vitest';
-import Membership from '../src/components/Membership';
+import Membership, { SALES_EMAIL } from '../src/components/Membership';
 import { api } from '../src/api';
 import { queryClient } from '../src/queryClient';
 import type { MembershipSummary } from '../src/types';
@@ -48,18 +48,25 @@ it('shows use against the limits, admits AI use is not counted yet and that safe
 
 it('sells only the paid plans, and the plan in use has no button', async () => {
   vi.spyOn(api, 'membership').mockResolvedValue({ ...off, current: { plan: 'pro', phase: 'paid', trialEndsOn: null, limits: off.plans[1].limits } });
-  const onPlan = vi.fn();
-  render(<Membership role="owner" planId={null} onPlan={onPlan} />);
+  render(<Membership role="owner" planId={null} onPlan={() => {}} />);
   const enterprise = (await screen.findByRole('heading', { name: 'Enterprise' })).closest('li')!;
   expect(screen.queryByRole('heading', { name: 'Free' })).toBeNull();
   expect(screen.queryByRole('button', { name: 'Langganan Pro' })).toBeNull();
-  fireEvent.click(within(enterprise).getByRole('button', { name: 'Minta penawaran' }));
-  expect(onPlan).toHaveBeenCalledWith('enterprise');
+  expect(within(enterprise).getByRole('link', { name: 'Minta penawaran' }).getAttribute('href')).toBe(`mailto:${SALES_EMAIL}?subject=Subscription%20Enterprise`);
+  expect(SALES_EMAIL).toMatch(/^\S+@\S+\.\S+$/);
 });
 
-it('shows the plan list for an address that names no paid plan', async () => {
+it('opens the form for Pro from its card', async () => {
   vi.spyOn(api, 'membership').mockResolvedValue(off);
-  render(<Membership role="owner" planId="free" onPlan={() => {}} />);
+  const onPlan = vi.fn();
+  render(<Membership role="owner" planId={null} onPlan={onPlan} />);
+  fireEvent.click(await screen.findByRole('button', { name: 'Langganan Pro' }));
+  expect(onPlan).toHaveBeenCalledWith('pro');
+});
+
+it.each(['free', 'enterprise'])('shows the plan list for the address of %s, which has no order form', async (planId) => {
+  vi.spyOn(api, 'membership').mockResolvedValue(off);
+  render(<Membership role="owner" planId={planId} onPlan={() => {}} />);
   expect(await screen.findByRole('heading', { name: 'Pilihan paket' })).toBeTruthy();
 });
 
@@ -99,11 +106,4 @@ it('checks the card, then sends and keeps nothing because payment is not active'
   expect((await screen.findByRole('status')).textContent).toContain('tidak ditagih');
   expect(['Nomor kartu', 'Berlaku sampai', 'CVV'].map((label) => (screen.getByLabelText(label) as HTMLInputElement).value)).toEqual(['', '', '']);
   expect(send).not.toHaveBeenCalled();
-});
-
-it('asks no card for Enterprise', async () => {
-  vi.spyOn(api, 'membership').mockResolvedValue(off);
-  render(<Membership role="owner" planId="enterprise" onPlan={() => {}} />);
-  expect(await screen.findByRole('button', { name: 'Minta penawaran' })).toBeTruthy();
-  expect(screen.queryByLabelText('Nomor kartu')).toBeNull();
 });
