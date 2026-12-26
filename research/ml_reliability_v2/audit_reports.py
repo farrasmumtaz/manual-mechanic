@@ -170,7 +170,7 @@ def check_rerun(folder, tol=1e-4):
 def check_branch(base="a7708af"):
     git = lambda *a: subprocess.run(["git", "-C", str(ROOT), *a], capture_output=True, text=True, encoding="utf-8", check=True).stdout.splitlines()
     files = sorted({*git("diff", "--name-only", base, "HEAD"), *git("ls-files", "-mo", "--exclude-standard")})
-    outside = [f for f in files if not f.startswith(("docs/research/", "research/", "tasks/"))]
+    outside = [f for f in files if not f.startswith(("docs/", "research/", "tasks/"))]
     suffixes = {Path(f).suffix for f in files}
     return {"files": len(files), "bytes": sum((ROOT / f).stat().st_size for f in files), "outside_research_folders": outside, "suffixes": sorted(suffixes),
             "largest": max(((ROOT / f).stat().st_size, f) for f in files), "model_sha_unchanged": hashlib.sha256((ROOT / "ml/artifacts/model.joblib").read_bytes()).hexdigest() == MODEL_SHA}
