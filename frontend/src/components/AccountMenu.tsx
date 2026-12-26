@@ -3,6 +3,7 @@ import { roleName } from '../plain';
 import type { AuthUser } from '../types';
 import { useTheme } from '../useTheme';
 import Avatar, { displayName } from './Avatar';
+import PhotoButton from './PhotoButton';
 import { EXIT_ICON, Icon, PROFILE_ICONS, type ProfileSection } from './profileSections';
 
 /** Photo button at the end of the top bar; opens the shortcuts to the account pages. */
@@ -20,7 +21,7 @@ export default function AccountMenu({ user, active, loggingOut, onOpen, onGuide,
   return <details className={`account-menu${active ? ' is-active' : ''}`} ref={details}>
     <summary aria-label="Buka menu profil" title="Profil"><Avatar user={user} /></summary>
     <div className="account-panel">
-      <div className="account-who"><Avatar user={user} /><div><b translate="no">{displayName(user)}</b><span>{roleName[user.role]}</span></div></div>
+      <div className="account-who"><PhotoButton user={user} /><div><b translate="no">{displayName(user)}</b><span>{roleName[user.role]}</span></div></div>
       <div className="account-group">
         {item('Profil saya', PROFILE_ICONS.profil, () => onOpen())}
         {item('Tampilan dan bahasa', PROFILE_ICONS.appearance, () => onOpen('appearance'))}

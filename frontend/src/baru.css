@@ -317,6 +317,15 @@
 .avatar img { width: 100%; height: 100%; object-fit: cover; }
 .avatar.is-large { width: 104px; height: 104px; font-size: 2rem; font-weight: 500; }
 
+.photo-button { position: relative; flex-shrink: 0; padding: 0; border: 0; border-radius: 50%; background: none; font: inherit; cursor: pointer; }
+.photo-button:hover .avatar { filter: brightness(0.88); }
+.photo-button:focus-visible { outline: 2px solid var(--accent-ink); outline-offset: 3px; }
+.photo-badge { position: absolute; right: 0; bottom: 0; display: grid; place-items: center; width: 32px; height: 32px; border: 3px solid var(--surface); border-radius: 50%; background: var(--primary); color: var(--primary-fg); }
+.account-who .photo-badge { right: -5px; bottom: -5px; width: 22px; height: 22px; border-width: 2px; }
+.account-who .photo-badge svg { width: 11px; height: 11px; }
+.photo-now { display: grid; justify-items: center; padding: 10px 0 20px; }
+.photo-now .avatar { width: 160px; height: 160px; font-size: 3rem; }
+
 .account-menu { position: relative; flex-shrink: 0; margin-left: 4px; }
 .account-menu > summary { display: block; border-radius: 50%; cursor: pointer; list-style: none; }
 .account-menu > summary::-webkit-details-marker { display: none; }
@@ -349,9 +358,6 @@
 .profile-main { display: grid; gap: 20px; min-width: 0; }
 .profile-main > .card { padding: 24px; }
 .profile-main h2 { margin-top: 0; }
-.profile-photo { display: flex; align-items: center; gap: 20px; margin-top: 18px; }
-.profile-photo .avatar { width: 84px; height: 84px; font-size: 1.6rem; }
-.profile-photo p { margin: 10px 0 0; }
 .profile-form fieldset:not(.is-pair) { max-width: 440px; }
 .profile-form .is-pair { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .profile-form .is-pair > .profile-actions { grid-column: 1 / -1; }

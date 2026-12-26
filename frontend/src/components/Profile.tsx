@@ -1,15 +1,15 @@
 import { useRef, useState, type FormEvent } from 'react';
 import { api } from '../api';
-import { loadPhoto, moveAvatar, PHOTO_TYPES, saveAvatar, useAvatar } from '../avatar';
+import { moveAvatar, saveAvatar } from '../avatar';
 import { roleName } from '../plain';
 import type { UserProfile } from '../types';
 import { errorMessage, RequestState, usePolling } from '../usePolling';
 import { useTheme } from '../useTheme';
 import { useUnsavedChanges } from '../useUnsavedChanges';
-import Avatar, { displayName } from './Avatar';
+import { displayName } from './Avatar';
 import LanguageSelect from './LanguageSelect';
 import PasswordInput from './PasswordInput';
-import PhotoCrop from './PhotoCrop';
+import PhotoButton from './PhotoButton';
 import { EXIT_ICON, Icon, PROFILE_ICONS, type ProfileSection } from './profileSections';
 
 const SECTIONS: [ProfileSection, string][] = [['profil', 'Profil'], ['appearance', 'Tampilan'], ['security', 'Keamanan']];
@@ -44,7 +44,7 @@ export default function Profile({ section, onSection, logout, loggingOut }: { se
     {user && <div className="profile-layout">
       <aside className="card profile-side">
         <div className="profile-id">
-          <Avatar user={user} large />
+          <PhotoButton user={user} large />
           <div><h1 translate="no">{displayName(user)}</h1><p translate="no">{user.email}</p><span className="profile-role">{roleName[user.role] ?? user.role}</span></div>
         </div>
         <nav className="profile-nav" aria-label="Bagian profil">
@@ -53,43 +53,12 @@ export default function Profile({ section, onSection, logout, loggingOut }: { se
         </nav>
       </aside>
       <div className="profile-main">
-        {current === 'profil' && <><PhotoSection user={user} /><AccountSection user={user} disabled={loggingOut} refresh={profile.refresh} /></>}
+        {current === 'profil' && <AccountSection user={user} disabled={loggingOut} refresh={profile.refresh} />}
         {current === 'appearance' && <AppearanceSection />}
         {current === 'security' && <><PasswordSection disabled={loggingOut} logout={logout} /><DeleteSection username={user.username} disabled={loggingOut} logout={logout} /></>}
       </div>
     </div>}
   </div>;
-}
-
-function PhotoSection({ user }: { user: UserProfile }) {
-  const photo = useAvatar(user.username);
-  const file = useRef<HTMLInputElement>(null);
-  const [image, setImage] = useState<HTMLImageElement | null>(null);
-  const { busy, run, setError, setMessage, notices } = useRequest();
-  const store = (next: string | null) => {
-    if (!saveAvatar(user.username, next)) { setMessage(''); setError('Foto tidak bisa disimpan di perangkat ini. Kosongkan penyimpanan browser lalu coba lagi.'); return; }
-    setError(''); setMessage(next ? 'Foto profil diperbarui.' : 'Foto profil dihapus.');
-  };
-  return <section className="card card-b"><h2>Foto profil</h2>
-    <p className="sub">Foto hanya tersimpan di perangkat ini dan belum terlihat oleh rekan tim.</p>
-    {notices}
-    <div className="profile-photo">
-      <Avatar user={user} large />
-      <div>
-        <div className="profile-actions">
-          <button type="button" className="btn primary" disabled={busy} onClick={() => file.current?.click()}>{photo ? 'Ganti foto' : 'Unggah foto'}</button>
-          {photo && <button type="button" className="btn" disabled={busy} onClick={() => store(null)}>Hapus foto</button>}
-        </div>
-        <p className="sub">JPG, PNG, atau WebP, maksimal 10 MB.</p>
-      </div>
-      <input ref={file} type="file" hidden aria-label="Pilih foto profil" accept={PHOTO_TYPES.join(',')} onChange={(event) => {
-        const chosen = event.target.files?.[0];
-        event.target.value = ''; // the same file can be chosen again
-        if (chosen) void run(async () => setImage(await loadPhoto(chosen)));
-      }} />
-    </div>
-    {image && <PhotoCrop image={image} onClose={() => setImage(null)} onSave={(next) => { setImage(null); store(next); }} />}
-  </section>;
 }
 
 function AccountSection({ user, disabled, refresh }: { user: UserProfile; disabled: boolean; refresh: () => Promise<unknown> }) {
