@@ -1,4 +1,5 @@
 import type { ModelGatewayService } from '../../llm/model-gateway.service';
+import { unsafeReasons } from '../output-gate';
 import { AGENT_DEFINITIONS } from './tool-policy';
 import type { AgentId, TokenUsageSummary } from './types';
 import { scientificPromptEvidence, validateScientificClaims, type ScientificContext, type ScientificClaim } from './scientific-evidence';
@@ -82,6 +83,8 @@ export async function runSpecialistLlmStep(
         : await gateway.generate(modelReq);
 
     const clean = (resp.text ?? '').replace(/\s+/g, ' ').trim().slice(0, MAX_ADVISORY_CHARS);
+    // Saran AI masuk ke ringkasan yang dibaca supervisor; yang tidak lolos dibuang, hasil terhitungnya tetap ada.
+    const unsafe = clean ? unsafeReasons(clean, { evidence: `${opts.objective}\n${opts.contextSummary}`, unit: true }) : [];
     const scientific = opts.scientificContext ? validateScientificClaims(resp.text ?? '', opts.scientificContext) : null;
     const firstClaim = scientific?.claims[0];
     const scientificAdvisory = firstClaim
@@ -96,8 +99,8 @@ export async function runSpecialistLlmStep(
 
     return {
       usedLlm: true,
-      advisorySummary: scientific ? scientificAdvisory : clean || null,
-      fallbackReason: scientific?.errors.length ? 'unsupported_scientific_conclusion' : scientific && !firstClaim ? 'scientific_abstention' : null,
+      advisorySummary: scientific ? scientificAdvisory : unsafe.length ? null : clean || null,
+      fallbackReason: scientific?.errors.length ? 'unsupported_scientific_conclusion' : scientific && !firstClaim ? 'scientific_abstention' : !scientific && unsafe.length ? 'unsafe_output_withheld' : null,
       ...(scientific ? { scientificClaims: scientific.claims, scientificValidationErrors: scientific.errors } : {}),
       provider: resp.provider,
       model: resp.model,

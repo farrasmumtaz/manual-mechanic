@@ -58,6 +58,7 @@ function fixture(sc: Scenario) {
     db,
     latestSnapshot: async () => ({ snapshot_id: 'Pump-01:1', ts: Date.now() / 1000, features: values }),
     activeDanger: async () => false,
+    dangerUnits: async () => [],
     check_inventory: async () => ({ found: false }),
     search_history: async () => { directDataCalls++; return { cases: [] }; },
     search_manual: async () => { directDataCalls++; return { results: sc.data.manualHits ?? [] }; },

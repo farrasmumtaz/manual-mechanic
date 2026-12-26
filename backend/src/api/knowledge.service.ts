@@ -1,6 +1,7 @@
 import { Injectable, Optional } from '@nestjs/common';
 import { Hit, KnowledgeExploreFilters, MIN_EVIDENCE_SCORE, RagService } from '../rag/rag.service';
 import { ScientificMetadata } from '../rag/scientific-pilot';
+import { unsafeReasons } from '../agent/output-gate';
 import { ModelGatewayService } from '../llm/model-gateway.service';
 
 export interface KnowledgeAskResult {
@@ -95,8 +96,10 @@ export class KnowledgeService {
       `Bukti:\n${evidenceBlock}`,
     ].join('\n\n');
 
-    if (options?.llmClient) {
-      const llmText = (await options.llmClient(prompt)).trim();
+    // Teks AI yang tidak lolos pemeriksaan diganti kutipan apa adanya di bawah.
+    const passes = (text: string) => !unsafeReasons(text, { evidence: evidenceBlock, question: cleanQuery }).length;
+    const llmText = options?.llmClient ? (await options.llmClient(prompt)).trim() : '';
+    if (llmText && passes(llmText)) {
       return {
         context: 'knowledge_exploration',
         read_only: true,
@@ -110,7 +113,7 @@ export class KnowledgeService {
       };
     }
 
-    if (this.gateway.enabled) {
+    if (!options?.llmClient && this.gateway.enabled) {
       try {
         const res = await this.gateway.generate({
           messages: [{ role: 'user', text: prompt }],
@@ -120,7 +123,7 @@ export class KnowledgeService {
           retries: 0,
         });
         const text = res.text.trim();
-        if (text) {
+        if (text && passes(text)) {
           return {
             context: 'knowledge_exploration',
             read_only: true,

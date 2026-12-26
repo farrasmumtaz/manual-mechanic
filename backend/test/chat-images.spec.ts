@@ -50,7 +50,7 @@ it('sends inline image bytes to Gemini without persisting them in cases', async 
   const key = CONFIG.GEMINI_API_KEY;
   CONFIG.GEMINI_API_KEY = 'test-key';
   try {
-    const llm = new LlmService({} as never, db as never, cases as never);
+    const llm = new LlmService({ dangerUnits: async () => [] } as never, db as never, cases as never);
     const result = await llm.chat('Periksa foto', [], image);
     const payload = JSON.parse(String(fetch.mock.calls[0][1]?.body));
     expect(payload.contents[0].parts).toEqual([{ inlineData: image }, { text: 'Periksa foto' }]);
