@@ -1,7 +1,8 @@
 # README — Rumus Kalkulator ROI Pelanggan & Copy Handoff Landing Page (ManualMechanic)
 
 **Status:** **Draft Konsolidasi Bisnis (Siap Review Teknis Farras & Yafi)** · **Tanggal Revisi:** 26 Desember 2026  
-**Tujuan:** Acuan tunggal formula & copy kalkulator ROI untuk **Yafi (`FE-04`)**, Proposal KLIKSTART 4.0, dan spreadsheet **`BUS-03`**, selaras dengan hasil audit konsistensi 26 Desember 2026 serta README_PRICING_DAN_IOT_MANUALMECHANIC.md (dokumen internal, tidak disimpan di repo).
+**Tujuan:** Acuan tunggal formula & copy kalkulator ROI untuk **Yafi (`FE-04`)**, Proposal KLIKSTART 4.0, dan spreadsheet **`BUS-03`**, selaras dengan hasil audit konsistensi 26 Desember 2026 serta README_PRICING_DAN_IOT_MANUALMECHANIC.md (dokumen internal, tidak disimpan di repo).  
+**Catatan Status Repo `origin/main` (`0781f4d`, PR #32):** Harga paket (`Free 1 mesin`, `Pro Rp3 jt`, `Max Rp7,5 jt`, tanpa harga IoT) dan contoh dasar MTTR di `docs/landing/wireframe.html` & `docs/landing/README_RUMUS_ROI.md` sudah sinkron lewat **PR #32 (`0781f4d`, 26 Des 2026 13:10 WIB)**; **koreksi lanjutan rumus payback perpanjangan tahunan (menghindari tampilan `~18 bulan` saat manfaat < langganan tahunan + rumus kas multi-tahun `23,3 bulan`), pengurangan `extraSavings` pada menit impas, dan `Number.isInteger()` pada dokumen ini sudah diterapkan di `wireframe.html`** pada 26 Desember, setelah PR #32.
 
 ---
 
@@ -58,9 +59,12 @@
    $$\text{ROI (\%)} = \frac{\text{Manfaat\_Bersih}}{\text{Total\_Biaya\_Thn1}} \times 100\%$$
 3. **Estimasi Balik Modal (*Payback*) — WAJIB Dibedakan Menurut Siklus Bayar:**
    - **Kasus 1 — Kontrak Tahunan (dibayar lunas di muka):**
-     - Kas yang dikeluarkan di awal (`Investasi_Awal_Kas`) = `Biaya_SaaS_Tahunan + Biaya_Setup`.
-     - $\text{Payback Kas (bulan)} = \dfrac{\text{Biaya\_SaaS\_Tahunan} + \text{Biaya\_Setup}}{\text{Manfaat\_Kotor} / 12}$ *(jika `Manfaat_Kotor > 0`)*.
-     - Bila `Manfaat_Kotor <= 0` atau `Payback > 12 bulan` → tampilkan **`"Belum balik modal dalam 12 bulan"`** *(sertakan syarat menit/rupiah minimum agar impas)*.
+     - **Syarat wajib perpanjangan berulang:** Jika `Manfaat_Kotor < Biaya_SaaS_Tahunan`, maka karena pelanggan harus membayar ulang biaya langganan pada tahun ke-2, **payback kumulatif tidak akan pernah tercapai** → wajib tampilkan **`"Payback tidak tercapai"`** *(JANGAN menampilkan `"18 bulan"` atau `"27 bulan"`!)*.
+     - Jika `Manfaat_Kotor >= Biaya_SaaS_Tahunan` dan `Total_Biaya_Thn1 <= Manfaat_Kotor`:
+       $$\text{Payback Kas (bulan)} = \frac{\text{Biaya\_SaaS\_Tahunan} + \text{Biaya\_Setup}}{\text{Manfaat\_Kotor} / 12} \le 12\text{ bulan}$$
+     - Jika `Manfaat_Kotor > Biaya_SaaS_Tahunan` tetapi `Biaya_Setup` membuat total Tahun 1 melampaui `Manfaat_Kotor`, perhitungan **wajib memperhitungkan pembayaran perpanjangan kontrak tahunan di muka pada awal setiap tahun ke-$k$** (bukan sekadar pendekatan rata-rata kontinu $\frac{\text{Setup}}{\text{Surplus}} \times 12$). Dengan tahun impas $k = \left\lceil \dfrac{\text{Biaya\_Setup}}{\text{Manfaat\_Kotor} - \text{Biaya\_SaaS\_Tahunan}} \right\rceil$, bulan saat saldo kas kumulatif pertama kali mencapai nol di dalam tahun ke-$k$ adalah:
+       $$\text{Payback Kas Multi-Tahun (bulan)} = 12(k - 1) + \frac{\text{Biaya\_Setup} + k \cdot \text{Biaya\_SaaS\_Tahunan} - (k - 1) \cdot \text{Manfaat\_Kotor}}{\text{Manfaat\_Kotor} / 12}$$
+       *(Contoh verifikasi: `Biaya_Setup = Rp10 jt`, `Biaya_SaaS_Tahunan = Rp30 jt/thn` dibayar di muka tiap awal tahun, `Manfaat_Kotor = Rp36 jt/thn` [`Rp3 jt/bln`] → $k = \lceil 10 / 6 \rceil = 2$, kas keluar kumulatif awal Tahun ke-2 = `Rp70 jt`, manfaat kumulatif akhir Tahun ke-1 = `Rp36 jt`, sisa `Rp34 jt` tertutup dalam `34 / 3 = 11,33 bln` → **`23,3 bulan`**, lebih presisi dibanding pendekatan rata-rata `20 bulan`).*
    - **Kasus 2 — Bayar Bulanan (tidak bayar 12 bulan di muka):**
      - Pelanggan tidak mengeluarkan biaya 12 bulan di depan; evaluasi memakai **arus kas bersih bulanan** sesuai kaidah `BUS-03`:
        $$\text{Manfaat\_Bersih\_Bulanan} = \frac{\text{Manfaat\_Kotor}}{12} - \text{Biaya\_SaaS\_Bulanan}$$
@@ -68,8 +72,9 @@
      - Jika `Manfaat_Bersih_Bulanan == 0` dan `Biaya_Setup == 0` → **`"Impas setiap bulan sejak bulan ke-1"`**.
      - Jika `Manfaat_Bersih_Bulanan > 0` dan `Biaya_Setup == 0` → **`"Arus kas bulanan positif sejak bulan ke-1 (tanpa biaya awal)"`**.
      - Jika `Manfaat_Bersih_Bulanan > 0` dan `Biaya_Setup > 0` → $\text{Payback Setup (bulan)} = \dfrac{\text{Biaya\_Setup}}{\text{Manfaat\_Bersih\_Bulanan}}$ *(tepat mengikuti rumus `BUS-03`: `Investasi Awal ÷ Manfaat Bersih`)*.
-4. **Syarat Impas Sederhana (*Break-Even* dalam Menit per Kejadian):**
-   $$\text{Menit Lebih Cepat Minimum agar Impas} = \frac{\text{Total\_Biaya\_Thn1}}{N_{\text{kejadian}} \times M_{\text{rugi/jam}}} \times 60$$
+4. **Syarat Impas Sederhana (*Break-Even* dalam Menit per Kejadian — Memperhitungkan Penghematan Part/Staf Opsional):**
+   $$\text{Menit Lebih Cepat Minimum agar Impas} = \frac{\max(0,\ \text{Total\_Biaya\_Thn1} - \text{Penghematan\_Part\_Opsional} - \text{Penghematan\_Staf\_Opsional})}{N_{\text{kejadian}} \times M_{\text{rugi/jam}}} \times 60$$
+   *(Jika pembilang = `0`, biaya sudah tertutup penghematan tambahan; jika pembilang > `0` tetapi $N_{\text{kejadian}} \times M_{\text{rugi/jam}} = 0$, tampilkan `"Tidak tercapai"`—bukan `0 menit`!)*
 
 ---
 
@@ -81,7 +86,7 @@
 
 | Asumsi Selesai Lebih Cepat / Kejadian | Jam Dihemat / Thn | Manfaat Kotor / Thn | Manfaat Bersih Thn 1 | Balik Modal Kas Kontrak | ROI Thn 1 |
 | --- | :---: | ---: | ---: | :---: | :---: |
-| **20 menit lebih cepat** | 4,0 jam | Rp20.000.000 | −Rp10.000.000 | Belum impas dlm 12 bln *(18,0 bln)* | −33,3% |
+| **20 menit lebih cepat** | 4,0 jam | Rp20.000.000 | −Rp10.000.000 | **Payback tidak tercapai** *(manfaat < langganan berulang)* | −33,3% |
 | **30 menit lebih cepat *(Titik Impas)*** | **6,0 jam** | **Rp30.000.000** | **Rp0 (Impas)** | **Sekitar 12 bulan** | **0,0%** |
 | **36 menit lebih cepat** | **7,2 jam** | **Rp36.000.000** | **+Rp6.000.000** | **Sekitar 10 bulan** | **+20,0%** |
 | **45 menit lebih cepat** | **9,0 jam** | **Rp45.000.000** | **+Rp15.000.000** | **Sekitar 8 bulan** | **+50,0%** |
@@ -119,10 +124,10 @@ export function calcSaasPlanIdr(
   cycle: 'monthly' | 'annual',
   useProForSingle = false,
 ) {
-  const safeMachines = Math.floor(machines);
-  if (!Number.isFinite(safeMachines) || safeMachines < 1) {
-    throw new Error('Jumlah mesin minimal 1 unit.');
+  if (!Number.isFinite(machines) || !Number.isInteger(machines) || machines < 1) {
+    throw new Error('Jumlah mesin wajib berupa bilangan bulat minimal 1 unit.');
   }
+  const safeMachines = machines;
   if (safeMachines === 1 && !useProForSingle) {
     return {
       plan: 'Free (1 Mesin · 3 Bln Penuh, lalu Fitur Dasar)' as const,
@@ -188,16 +193,26 @@ export function calculateSoftwareRoi(input: RoiCalculatorInput) {
 
   if (totalCostYear1 > 0) {
     if (input.billingCycle === 'annual') {
-      // Kontrak tahunan dibayar di muka: hitung berapa bulan sampai kas di muka kembali
-      if (monthlyGrossBenefit <= 0) {
+      // Kontrak tahunan dibayar di muka: wajib cek syarat perpanjangan tahunan (Manfaat_Kotor >= Biaya_SaaS_Tahunan)
+      if (grossBenefitAnnual < saas.annualIdr) {
         paybackMonths = null;
-        paybackLabel = 'Payback tidak tercapai pada asumsi ini';
-      } else {
+        paybackLabel = 'Payback tidak tercapai (manfaat/thn < biaya langganan berulang)';
+      } else if (totalCostYear1 <= grossBenefitAnnual) {
         paybackMonths = totalCostYear1 / monthlyGrossBenefit;
-        paybackLabel =
-          paybackMonths <= 12
-            ? `Balik modal kas kontrak sekitar ${paybackMonths.toFixed(1)} bulan`
-            : `Belum impas dalam 12 bulan (~${paybackMonths.toFixed(1)} bulan)`;
+        paybackLabel = `Balik modal kas kontrak sekitar ${paybackMonths.toFixed(1)} bulan`;
+      } else {
+        // Biaya setup mendorong total Thn 1 > Manfaat Kotor: hitung arus kas eksak termasuk pembayaran perpanjangan di awal tiap tahun ke-k
+        const annualSurplus = grossBenefitAnnual - saas.annualIdr;
+        if (annualSurplus <= 0) {
+          paybackMonths = null;
+          paybackLabel = 'Payback tidak tercapai';
+        } else {
+          const k = Math.ceil(setupCost / annualSurplus);
+          const remainingInYearK =
+            setupCost + k * saas.annualIdr - (k - 1) * grossBenefitAnnual;
+          paybackMonths = 12 * (k - 1) + remainingInYearK / monthlyGrossBenefit;
+          paybackLabel = `Balik modal kas sekitar ${paybackMonths.toFixed(1)} bulan (tahun ke-${k} dgn perpanjangan di muka)`;
+        }
       }
     } else {
       // Bayar bulanan: tidak ada pembayaran 12 bulan di muka -> cek manfaat bersih bulanan (kaidah BUS-03)
@@ -221,10 +236,16 @@ export function calculateSoftwareRoi(input: RoiCalculatorInput) {
     }
   }
 
+  const extraSavings =
+    Math.max(0, input.wrongPartSavingsPerYearIdr ?? 0) +
+    Math.max(0, input.staffTimeSavingsPerYearIdr ?? 0);
+  const remainingCostForDowntime = Math.max(0, totalCostYear1 - extraSavings);
   const breakEvenMinutesPerIncident =
-    incidents > 0 && lossPerHour > 0
-      ? (totalCostYear1 / (incidents * lossPerHour)) * 60
-      : null;
+    remainingCostForDowntime === 0
+      ? 0
+      : incidents > 0 && lossPerHour > 0
+        ? (remainingCostForDowntime / (incidents * lossPerHour)) * 60
+        : null;
 
   return {
     plan: saas.plan,

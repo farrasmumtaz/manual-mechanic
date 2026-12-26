@@ -66,7 +66,7 @@
 <body>
 
 <div class="bar"><div class="wrap">
-  <span>Wireframe FE-04 untuk direview, 26 Desember 2026. Harga dan rumus mengikuti draf Rafi tanggal 26 Desember, yang masih menunggu persetujuan Farras dan Yafi. Tanda <span class="tbd">TBD</span> belum diputuskan.</span>
+  <span>Wireframe FE-04 untuk direview, 26 Desember 2026. Harga dan rumus mengikuti draf Rafi tanggal 26 Desember, yang sudah disetujui Rafi. Kuota AI dan penurunan paket Free sudah disetujui Farras. Tanda <span class="tbd">TBD</span> belum diputuskan.</span>
   <button class="btn ghost" id="toggle" type="button" aria-pressed="true">Sembunyikan catatan</button>
 </div></div>
 
@@ -126,18 +126,18 @@
 
   <section id="paket">
     <h2>Paket</h2>
-    <p>Satu akun perusahaan memakai satu paket. Bayar setahun hemat 2 bulan.</p>
+    <p>Satu akun perusahaan memakai satu paket, dan kuota AI-nya dipakai bersama oleh semua pengguna. Bayar setahun hemat 2 bulan.</p>
     <div class="cols four">
-      <div class="box"><h3>Free</h3><p class="price">Rp0</p><p class="muted">1 mesin selamanya, fitur penuh 3 bulan pertama</p><ul><li>Bulan 1 sampai 3: 50 sesi AI per bulan (35 ringan, 15 lanjutan) dan 5 dokumen manual</li><li>Mulai bulan ke-4: 5 sesi AI ringan per bulan, 1 dokumen manual, 10 perintah kerja per bulan, dan riwayat 30 hari</li><li>Perbandingan supplier dan surat pesanan hanya di 3 bulan pertama</li></ul></div>
-      <div class="box"><h3>Pro</h3><p class="price">Rp3.000.000 / bulan</p><p class="muted">atau Rp30.000.000 / tahun, hemat 2 bulan</p><ul><li>6 mesin, bisa ditambah sampai 15</li><li>Mesin ke-7 dan seterusnya Rp350.000 per mesin per bulan, atau Rp3.500.000 per tahun</li><li>200 sesi AI per bulan (150 ringan, 50 lanjutan)</li><li>25 dokumen manual</li><li>Perintah kerja, reservasi stok, sampai persetujuan pengajuan suku cadang</li></ul></div>
+      <div class="box"><h3>Free</h3><p class="price">Rp0</p><p class="muted">1 mesin selamanya, fitur penuh 3 bulan pertama</p><ul><li>Bulan 1 sampai 3: 50 sesi AI per bulan (35 ringan, 15 lanjutan) dan 5 dokumen manual</li><li>Mulai bulan ke-4: 5 sesi AI ringan per bulan, 1 dokumen manual aktif, 10 perintah kerja per bulan, dan riwayat 30 hari</li><li>Perbandingan supplier, surat pesanan, dan tampilan 3D komponen hanya di 3 bulan pertama</li></ul></div>
+      <div class="box"><h3>Pro</h3><p class="price">Rp3.000.000 / bulan</p><p class="muted">atau Rp30.000.000 / tahun, hemat 2 bulan</p><ul><li>6 mesin, bisa ditambah sampai 15</li><li>Mesin ke-7 dan seterusnya Rp350.000 per mesin per bulan, atau Rp3.500.000 per tahun</li><li>200 sesi AI per bulan (150 ringan, 50 lanjutan), sama untuk 6 sampai 15 mesin</li><li>25 dokumen manual</li><li>Perintah kerja, reservasi stok, sampai persetujuan pengajuan suku cadang</li></ul></div>
       <div class="box"><h3>Max</h3><p class="price">Rp7.500.000 / bulan</p><p class="muted">atau Rp75.000.000 / tahun, hemat 2 bulan</p><ul><li>Hingga 20 mesin</li><li>1.000 sesi AI per bulan (700 ringan, 300 lanjutan)</li><li>150 dokumen manual</li><li>Semua fitur Pro</li></ul></div>
       <div class="box"><h3>Enterprise</h3><p class="price">Penawaran khusus</p><p class="muted">Sesuai kontrak</p><ul><li>Lebih dari 20 mesin atau beberapa lokasi</li><li>Kuota AI dan jumlah manual sesuai kontrak</li><li>Integrasi khusus dibahas per proyek</li></ul><p style="margin-top:12px"><a href="#demo">Minta penawaran</a></p></div>
     </div>
-    <p class="muted" style="margin-top:20px">Kalau kuota AI bulanan habis, sistem beralih ke mode aturan. Pemantauan, alarm, dan persetujuan supervisor tetap berjalan di semua paket.</p>
+    <p class="muted" style="margin-top:20px">Kalau kuota AI bulanan habis, sistem beralih ke mode aturan. Pemantauan, peringatan bahaya, persetujuan supervisor, dan pekerjaan yang masih berjalan tidak ikut dibatasi di semua paket.</p>
     <p class="muted">Paket berlangganan masih disiapkan. Harga dan batasnya bisa berubah sebelum diluncurkan.</p>
     <div class="note">
-      <p>Paket dan harga dari draf Rafi, 26 Desember. Pembatasan per paket, kuota AI, dan penurunan otomatis Free di bulan ke-4 belum ada di kode, dan perlu persetujuan Farras. Unggah manual lewat aplikasi dan koneksi ERP juga belum ada.</p>
-      <p>Usul Yafi untuk Rafi: kuota Pro tetap 200 sesi walau mesinnya ditambah sampai 15, jadi jatah per mesin turun dari 33 ke 13 sesi. Pertimbangkan menambah kuota untuk setiap mesin tambahan <span class="tbd">TBD</span>.</p>
+      <p>Paket dan harga dari draf Rafi, 26 Desember. Farras menyetujui kuota AI per bulan (Free 50, Pro 200, Max 1.000 sesi, dihitung per organisasi) dan penurunan otomatis Free di bulan ke-4 pada 26 Desember. Syaratnya, fitur keselamatan, peringatan bahaya, dan penyelesaian pekerjaan yang masih aktif tidak boleh terblokir. Semuanya belum ada di kode, jadi di pitch disebut sebagai fitur yang direncanakan. Unggah manual lewat aplikasi dan koneksi ERP juga belum ada.</p>
+      <p>Kuota Pro untuk 15 mesin: mesin tambahan berbagi 200 sesi yang sama (keputusan Rafi, 26 Desember). Jatah per mesin turun dari 33 ke 13 sesi.</p>
     </div>
   </section>
 
@@ -180,7 +180,9 @@
       <ul>
         <li>Manfaat = kejadian × menit lebih cepat ÷ 60 × kerugian per jam + penghematan lain</li>
         <li>Biaya = langganan 12 bulan + setup. ROI = (manfaat − biaya) ÷ biaya</li>
-        <li>Balik modal bayar tahunan = biaya ÷ (manfaat ÷ 12). Bayar bulanan = setup ÷ (manfaat per bulan − langganan per bulan)</li>
+        <li>Balik modal bayar tahunan = biaya ÷ (manfaat ÷ 12). Kalau manfaat lebih kecil dari langganan setahun, balik modal tidak tercapai. Kalau setup membuatnya lewat dari setahun, langganan tahun berikutnya ikut dihitung</li>
+        <li>Balik modal bayar bulanan = setup ÷ (manfaat per bulan − langganan per bulan)</li>
+        <li>Titik impas (menit) = (biaya − penghematan lain) ÷ (kejadian × kerugian per jam) × 60</li>
       </ul>
       <p>Hitungan dan contoh awal 36 menit mengikuti kode Rafi di bagian 4 dokumen itu.</p>
     </div>
@@ -231,12 +233,20 @@
     let payback;
     if (cost === 0) payback = 'Paket Free (Rp0 biaya langganan)';
     else if (v.cycle === 'annual') {
-      const n = cost / (benefit / 12);
-      payback = benefit <= 0 ? 'Payback tidak tercapai pada asumsi ini' : n <= 12 ? 'Balik modal kas kontrak sekitar ' + months(n) : 'Belum impas dalam 12 bulan (~' + months(n) + ')';
+      const surplus = benefit - sub.yearly;
+      if (surplus < 0) payback = 'Payback tidak tercapai (manfaat/thn < biaya langganan berulang)';
+      else if (cost <= benefit) payback = 'Balik modal kas kontrak sekitar ' + months(cost / (benefit / 12));
+      else if (surplus === 0) payback = 'Payback tidak tercapai';
+      else {
+        // Setup pushes the payback past year 1, so every renewal paid up front until year k counts too.
+        const k = Math.ceil(v.setup / surplus);
+        payback = 'Balik modal kas sekitar ' + months(12 * (k - 1) + (v.setup + k * sub.yearly - (k - 1) * benefit) / (benefit / 12)) + ' (tahun ke-' + k + ' dgn perpanjangan di muka)';
+      }
     } else if (monthlyNet < 0) payback = 'Payback tidak tercapai (manfaat bulanan < biaya bulanan)';
     else if (v.setup === 0) payback = monthlyNet === 0 ? 'Impas setiap bulan sejak bulan ke-1' : 'Arus kas bulanan positif sejak bulan ke-1 (tanpa biaya awal)';
     else payback = monthlyNet === 0 ? 'Payback biaya awal tidak tercapai (manfaat bersih bulanan = Rp0)' : 'Balik modal biaya awal sekitar ' + months(v.setup / monthlyNet);
-    const breakEven = v.events > 0 && v.loss > 0 ? cost / (v.events * v.loss) * 60 : null;
+    const uncovered = Math.max(0, cost - v.parts - v.staff);
+    const breakEven = uncovered === 0 ? 0 : v.events > 0 && v.loss > 0 ? uncovered / (v.events * v.loss) * 60 : null;
     return { ...sub, saved, benefit, cost, net, roi: cost > 0 ? net / cost : null, payback, breakEven };
   }
   const outputs = ['oPlan', 'oHours', 'oBen', 'oCost', 'oNet', 'oRoi', 'oPay'];
@@ -255,7 +265,7 @@
     if (r.yearly === null) { out('msg', 'Untuk lebih dari 20 mesin, harganya lewat penawaran khusus. Isi formulir Minta demo di bawah.'); return; }
     out('oHours', num(r.saved, 1) + ' jam'); out('oBen', rp(r.benefit)); out('oCost', rp(r.cost)); out('oNet', rp(r.net));
     out('oRoi', r.roi === null ? '-' : num(r.roi * 100, 1) + '%'); out('oPay', r.payback);
-    out('msg', r.free ? '1 mesin memakai paket Free tanpa biaya langganan. Fiturnya penuh selama 3 bulan, lalu terbatas.' : r.breakEven === null ? 'Isi jumlah kejadian dan kerugian per jam untuk melihat titik impas.' : 'Impas kalau setiap kejadian selesai minimal ' + num(Math.ceil(r.breakEven - 1e-9), 0) + ' menit lebih cepat.');
+    out('msg', r.free ? '1 mesin memakai paket Free tanpa biaya langganan. Fiturnya penuh selama 3 bulan, lalu terbatas.' : r.breakEven === null ? 'Titik impas tidak tercapai, karena jumlah kejadian atau kerugian per jam masih 0.' : r.breakEven === 0 ? 'Biaya sudah tertutup penghematan lain yang Anda isi.' : 'Impas kalau setiap kejadian selesai minimal ' + num(Math.ceil(r.breakEven - 1e-9), 0) + ' menit lebih cepat.');
   }
   form.addEventListener('input', update);
   form.addEventListener('submit', (e) => e.preventDefault());
