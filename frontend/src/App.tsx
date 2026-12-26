@@ -4,7 +4,7 @@ import CommandPalette, { type PaletteCommand } from './components/CommandPalette
 import ControlDeck, { HeroReadouts, MachineSwitcher, worstUnit } from './components/ControlDeck';
 import UnitInspector from './components/UnitInspector';
 import ControlSide from './components/ControlSide';
-import ProfileAvatar from './components/ProfileAvatar';
+import AccountMenu from './components/AccountMenu';
 import NotificationBell from './components/NotificationBell';
 import ServiceStatus from './components/ServiceStatus';
 import { canSupervise } from './types';
@@ -120,7 +120,7 @@ function Workspace({
   demoSession: DemoSessionInfo | null;
   refreshDemo: () => Promise<void>;
 }) {
-  const { tab, caseId, pumpId, workId, poId, planId, navigate } = useNavigation();
+  const { tab, caseId, pumpId, workId, poId, planId, profileSection, navigate } = useNavigation();
   const { theme, toggleTheme } = useTheme();
   const lang = useLanguage();
   const overview = usePolling(api.overview, 15000, true, ['overview'], 10000);
@@ -250,12 +250,12 @@ function Workspace({
             </div>
           )}
         </div>
-        <div className="rail-foot">
+        {(!user || demoSession) && <div className="rail-foot">
           <div className="rail-who">
-            {user && !demoSession ? <ProfileAvatar user={user} active={tab === 'profil'} onClick={() => go('profil')} /> : <span className="demo-tag">DEMO</span>}
-            <div><b>{user && !demoSession ? (user.name || user.username) : demoSession ? 'Sesi demo' : 'Mode lokal'}</b><span>{roleName[uiRole]}</span></div>
+            <span className="demo-tag">DEMO</span>
+            <div><b>{demoSession ? 'Sesi demo' : 'Mode lokal'}</b><span>{roleName[uiRole]}</span></div>
           </div>
-        </div>
+        </div>}
       </nav>
 
       <div className="workspace-main">
@@ -313,6 +313,7 @@ function Workspace({
             )}
           </button>
           <NotificationBell onOpenCase={openCase} demo={!user || !!demoSession} />
+          {user && !demoSession && <AccountMenu user={user} active={tab === 'profil'} loggingOut={loggingOut} onOpen={(section) => { setRailOpen(false); navigate('profil', section); }} onGuide={() => setGuideOpen(true)} logout={logout} />}
         </div>
       </header>
 
@@ -338,7 +339,7 @@ function Workspace({
       <main id="main-content">
       {tab !== 'profil' && tab !== 'tugas' && ((!ov && needsOverview) || !!overview.error) && <div className="page connection"><RequestState {...overview} retry={refresh} />{!user && !demoSession && <span className="sub">Mode lokal tanpa akun.</span>}</div>}
       <Suspense fallback={routeFallback}>
-      {user && !demoSession && tab === 'profil' && <Profile logout={logout} loggingOut={loggingOut} />}
+      {user && !demoSession && tab === 'profil' && <Profile section={profileSection} onSection={(section) => navigate('profil', section === 'profil' ? undefined : section)} logout={logout} loggingOut={loggingOut} />}
       {(!user || demoSession) && tab === 'profil' && <div className="page"><p className="notice warn" role="status">Halaman profil hanya tersedia saat login akun aktif.</p></div>}
       {tab === 'tugas' && (uiRole === 'teknisi'
         ? <TechnicianTasks name={user && !demoSession ? user.name || user.username : 'Teknisi'} tasks={tasks} workId={workId} onWork={(id) => navigate('tugas', id ?? undefined)} onOpen={openTask} onAsk={() => go('asisten')} onChanged={refresh} />
