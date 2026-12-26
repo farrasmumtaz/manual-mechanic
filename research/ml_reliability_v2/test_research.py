@@ -196,3 +196,17 @@ def test_pump_calibrator_uses_only_out_of_fold_scores_of_its_training_cycles():
     assert m.calibrated_classifiers_[0].calibrators[0].a_ == pytest.approx(want.a_, rel=1e-3)
     raw = raw_scores(m, X)
     assert np.allclose(raw / raw.sum(axis=1, keepdims=True), m.predict_proba(X))
+
+
+def test_audit_detects_a_changed_value(tmp_path, monkeypatch):
+    import audit_reports as audit
+
+    saved, rerun = tmp_path / "saved", tmp_path / "rerun"
+    for folder, value in ((saved, "0.500"), (rerun, "0.510")):
+        folder.mkdir()
+        (folder / "a.csv").write_text(f"x,y\n1,{value}\n", encoding="utf-8")
+    (saved / "b.json").write_text("{}", encoding="utf-8")
+    monkeypatch.setattr(audit, "OUT", saved)
+    result = audit.check_rerun(rerun)
+    assert result["a.csv"][0] == 1
+    assert result["b.json"][0] == "TIDAK DIHASILKAN"

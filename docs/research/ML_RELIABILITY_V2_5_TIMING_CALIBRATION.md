@@ -116,7 +116,7 @@ Angka terburuk dari ketiga cooler. FNR = bagian valve rusak yang dianggap sehat.
 | PS1 saja, ±50 ms | 0,813 / 25,0% | 0,938 / 8,3% | 0,908 / 12,2% |
 | PS2 saja, ±20 ms | 0,929 / 6,4% | 0,773 / 30,3% | 0,910 / 11,9% |
 | PS2 saja, ±50 ms | 0,833 / 22,2% | 0,763 / 31,7% | 0,731 / 33,3% |
-| PS3 saja, ±50 ms | 0,867 / 17,5% | 0,971 / 4,2% | 0,888 / 15,0% |
+| PS3 saja, ±50 ms | 0,867 / 17,5% | 0,971 / 3,9% | 0,888 / 15,0% |
 | Syarat minimum yang gagal | 10 dari 36 | 6 dari 36 | 4 dari 36 |
 
 Kesalahan hampir selalu mengenai valve 90. Pada syarat minimum terburuk untuk C (PS2 terlambat 50 ms, cooler 3), semua valve 90 dianggap sehat, sedangkan recall valve 80 tetap 0,967 dan valve 73 tetap 0,958.
