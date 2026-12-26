@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 838 724" role="img" aria-label="Valve E tahan terhadap noise dan skala, tetapi rapuh terhadap jam siklus" font-family="system-ui, sans-serif" font-size="11" fill="#555">
+<rect width="838" height="724" fill="#fff"/>
+<text x="16" y="26" font-size="16" font-weight="600" fill="#191919">Valve E tahan terhadap noise dan skala, tetapi rapuh terhadap jam siklus</text>
+<rect x="16" y="42" width="14" height="10" rx="2" fill="#2a78d6"/><text x="35" y="51">cooler 100 disisihkan</text>
+<rect x="184.4" y="42" width="14" height="10" rx="2" fill="#1baf7a"/><text x="203.4" y="51">cooler 20 disisihkan</text>
+<rect x="346.4" y="42" width="14" height="10" rx="2" fill="#4a3aa7"/><text x="365.4" y="51">cooler 3 disisihkan</text>
+<text x="62" y="83" font-size="12" font-weight="600" fill="#191919">Jam siklus bergeser: balanced accuracy</text>
+<path d="M62 222.0h330" stroke="#e3e6ea"/><text x="56" y="226.0" text-anchor="end">0%</text>
+<path d="M62 157.0h330" stroke="#e3e6ea"/><text x="56" y="161.0" text-anchor="end">50%</text>
+<path d="M62 92.0h330" stroke="#e3e6ea"/><text x="56" y="96.0" text-anchor="end">100%</text>
+<text x="62.0" y="237" text-anchor="middle">-0,1</text>
+<text x="227.0" y="237" text-anchor="middle">0</text>
+<text x="392.0" y="237" text-anchor="middle">0,1</text>
+<path d="M62.0 189.5L144.5 145.4L194.0 92.0L210.5 92.0L227.0 92.0L243.5 92.1L260.0 93.6L309.5 116.4L392.0 189.5" fill="none" stroke="#2a78d6" stroke-width="2"/>
+<path d="M62.0 189.5L144.5 130.5L194.0 92.8L210.5 92.0L227.0 92.0L243.5 92.0L260.0 92.2L309.5 127.9L392.0 189.5" fill="none" stroke="#1baf7a" stroke-width="2"/>
+<path d="M62.0 189.0L144.5 139.4L194.0 115.8L210.5 109.1L227.0 97.1L243.5 92.5L260.0 92.8L309.5 132.1L392.0 189.0" fill="none" stroke="#4a3aa7" stroke-width="2"/>
+<text x="227.0" y="253" text-anchor="middle">detik (minus = lebih awal)</text>
+<text x="18" y="157.0" text-anchor="middle" transform="rotate(-90 18 157.0)"></text>
+<text x="450" y="83" font-size="12" font-weight="600" fill="#191919">Jam siklus bergeser: valve rusak dianggap sehat</text>
+<path d="M450 222.0h330" stroke="#e3e6ea"/><text x="444" y="226.0" text-anchor="end">0%</text>
+<path d="M450 157.0h330" stroke="#e3e6ea"/><text x="444" y="161.0" text-anchor="end">50%</text>
+<path d="M450 92.0h330" stroke="#e3e6ea"/><text x="444" y="96.0" text-anchor="end">100%</text>
+<text x="450.0" y="237" text-anchor="middle">-0,1</text>
+<text x="615.0" y="237" text-anchor="middle">0</text>
+<text x="780.0" y="237" text-anchor="middle">0,1</text>
+<path d="M450.0 178.7L532.5 183.4L582.0 222.0L598.5 222.0L615.0 222.0L631.5 222.0L648.0 222.0L697.5 222.0L780.0 222.0" fill="none" stroke="#2a78d6" stroke-width="2"/>
+<path d="M450.0 178.7L532.5 178.7L582.0 220.9L598.5 222.0L615.0 222.0L631.5 222.0L648.0 222.0L697.5 222.0L780.0 222.0" fill="none" stroke="#1baf7a" stroke-width="2"/>
+<path d="M450.0 173.2L532.5 178.7L582.0 190.2L598.5 199.2L615.0 215.1L631.5 221.6L648.0 222.0L697.5 222.0L780.0 222.0" fill="none" stroke="#4a3aa7" stroke-width="2"/>
+<text x="615.0" y="253" text-anchor="middle">detik (minus = lebih awal)</text>
+<text x="406" y="157.0" text-anchor="middle" transform="rotate(-90 406 157.0)"></text>
+<text x="62" y="289" font-size="12" font-weight="600" fill="#191919">Noise sensor: balanced accuracy</text>
+<path d="M62 428.0h330" stroke="#e3e6ea"/><text x="56" y="432.0" text-anchor="end">0%</text>
+<path d="M62 363.0h330" stroke="#e3e6ea"/><text x="56" y="367.0" text-anchor="end">50%</text>
+<path d="M62 298.0h330" stroke="#e3e6ea"/><text x="56" y="302.0" text-anchor="end">100%</text>
+<text x="62.0" y="443" text-anchor="middle">0</text>
+<text x="392.0" y="443" text-anchor="middle">2</text>
+<path d="M62.0 298.0L78.5 298.0L144.5 298.0L227.0 298.0L392.0 298.8" fill="none" stroke="#2a78d6" stroke-width="2"/>
+<path d="M62.0 298.0L78.5 298.0L144.5 298.0L227.0 298.0L392.0 298.5" fill="none" stroke="#1baf7a" stroke-width="2"/>
+<path d="M62.0 303.1L78.5 305.0L144.5 308.6L227.0 309.1L392.0 312.9" fill="none" stroke="#4a3aa7" stroke-width="2"/>
+<text x="227.0" y="459" text-anchor="middle">% rentang</text>
+<text x="18" y="363.0" text-anchor="middle" transform="rotate(-90 18 363.0)"></text>
+<text x="450" y="289" font-size="12" font-weight="600" fill="#191919">Noise sensor: valve rusak dianggap sehat</text>
+<path d="M450 428.0h330" stroke="#e3e6ea"/><text x="444" y="432.0" text-anchor="end">0%</text>
+<path d="M450 363.0h330" stroke="#e3e6ea"/><text x="444" y="367.0" text-anchor="end">50%</text>
+<path d="M450 298.0h330" stroke="#e3e6ea"/><text x="444" y="302.0" text-anchor="end">100%</text>
+<text x="450.0" y="443" text-anchor="middle">0</text>
+<text x="780.0" y="443" text-anchor="middle">2</text>
+<path d="M450.0 428.0L466.5 428.0L532.5 428.0L615.0 428.0L780.0 428.0" fill="none" stroke="#2a78d6" stroke-width="2"/>
+<path d="M450.0 428.0L466.5 428.0L532.5 428.0L615.0 428.0L780.0 428.0" fill="none" stroke="#1baf7a" stroke-width="2"/>
+<path d="M450.0 421.1L466.5 419.7L532.5 418.2L615.0 418.2L780.0 422.6" fill="none" stroke="#4a3aa7" stroke-width="2"/>
+<text x="615.0" y="459" text-anchor="middle">% rentang</text>
+<text x="406" y="363.0" text-anchor="middle" transform="rotate(-90 406 363.0)"></text>
+<text x="62" y="495" font-size="12" font-weight="600" fill="#191919">Skala amplitudo: balanced accuracy</text>
+<path d="M62 634.0h330" stroke="#e3e6ea"/><text x="56" y="638.0" text-anchor="end">0%</text>
+<path d="M62 569.0h330" stroke="#e3e6ea"/><text x="56" y="573.0" text-anchor="end">50%</text>
+<path d="M62 504.0h330" stroke="#e3e6ea"/><text x="56" y="508.0" text-anchor="end">100%</text>
+<text x="62.0" y="649" text-anchor="middle">-5</text>
+<text x="227.0" y="649" text-anchor="middle">0</text>
+<text x="392.0" y="649" text-anchor="middle">5</text>
+<path d="M62.0 504.3L161.0 504.0L194.0 504.0L227.0 504.0L260.0 504.0L293.0 504.0L392.0 504.0" fill="none" stroke="#2a78d6" stroke-width="2"/>
+<path d="M62.0 504.0L161.0 504.0L194.0 504.0L227.0 504.0L260.0 504.0L293.0 504.0L392.0 504.0" fill="none" stroke="#1baf7a" stroke-width="2"/>
+<path d="M62.0 507.8L161.0 510.8L194.0 509.7L227.0 509.1L260.0 507.5L293.0 507.0L392.0 510.0" fill="none" stroke="#4a3aa7" stroke-width="2"/>
+<text x="227.0" y="665" text-anchor="middle">%</text>
+<text x="18" y="569.0" text-anchor="middle" transform="rotate(-90 18 569.0)"></text>
+<text x="450" y="495" font-size="12" font-weight="600" fill="#191919">Skala amplitudo: valve rusak dianggap sehat</text>
+<path d="M450 634.0h330" stroke="#e3e6ea"/><text x="444" y="638.0" text-anchor="end">0%</text>
+<path d="M450 569.0h330" stroke="#e3e6ea"/><text x="444" y="573.0" text-anchor="end">50%</text>
+<path d="M450 504.0h330" stroke="#e3e6ea"/><text x="444" y="508.0" text-anchor="end">100%</text>
+<text x="450.0" y="649" text-anchor="middle">-5</text>
+<text x="615.0" y="649" text-anchor="middle">0</text>
+<text x="780.0" y="649" text-anchor="middle">5</text>
+<path d="M450.0 634.0L549.0 634.0L582.0 634.0L615.0 634.0L648.0 634.0L681.0 634.0L780.0 634.0" fill="none" stroke="#2a78d6" stroke-width="2"/>
+<path d="M450.0 634.0L549.0 634.0L582.0 634.0L615.0 634.0L648.0 634.0L681.0 634.0L780.0 634.0" fill="none" stroke="#1baf7a" stroke-width="2"/>
+<path d="M450.0 630.4L549.0 625.3L582.0 626.4L615.0 627.1L648.0 629.3L681.0 630.0L780.0 626.1" fill="none" stroke="#4a3aa7" stroke-width="2"/>
+<text x="615.0" y="665" text-anchor="middle">%</text>
+<text x="406" y="569.0" text-anchor="middle" transform="rotate(-90 406 569.0)"></text>
+<text x="16" y="714">Model dilatih dengan data asli; hanya data uji yang diganggu. Simulasi sensitivitas, bukan bukti untuk mesin lain.</text>
+</svg>

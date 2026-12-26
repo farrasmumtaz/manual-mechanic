@@ -1,6 +1,6 @@
 """V2.4 bagian A: audit kebocoran, stress test, dan ablation kandidat valve E. Besaran gangguan dikunci di PRD V2.4.
 
-python research/ml_reliability_v2/valve_robustness.py --data <folder UCI> --part audit|stress|ablation
+python research/ml_reliability_v2/valve_robustness.py --data <folder UCI> --part audit|stress|ablation|chart
 """
 import argparse
 from itertools import product
@@ -8,7 +8,8 @@ from itertools import product
 import numpy as np
 import pandas as pd
 
-from common import SEED, load, new_forest, save, save_csv
+from charts import panels
+from common import OUT, SEED, load, new_forest, save, save_csv
 from valve_experiment import FOLDS, LEVELS, SEEDS, metrics
 from valve_features import VALVE, find_events, load_raw, transient, valve_splits
 
@@ -193,9 +194,25 @@ def ablation(args):
     print(pd.DataFrame(shuffled).to_string(index=False))
 
 
+def chart(_):
+    t = pd.read_csv(OUT / "v2_4/valve_stress.csv")
+    colors = {"cooler 100": "#2a78d6", "cooler 20": "#1baf7a", "cooler 3": "#4a3aa7"}
+    clean = t[t.kind == "tanpa_gangguan"].set_index("fold")
+    items = []
+    for kind, title, unit, scale, limit in (("geser_awal_siklus", "Jam siklus bergeser", "detik (minus = lebih awal)", 1, .11), ("noise", "Noise sensor", "% rentang", 100, 3), ("skala", "Skala amplitudo", "%", 100, 6)):
+        g = t[(t.kind == kind) & (t["size"].abs() * scale <= limit)]
+        ends = sorted({0., *(g["size"] * scale).round(3)})
+        for metric, name in (("balanced_accuracy", "balanced accuracy"), ("false_negative_rate", "valve rusak dianggap sehat")):
+            worst = g.groupby(["fold", "size"])[metric].agg("min" if metric == "balanced_accuracy" else "max")
+            lines = [(c, sorted([(k * scale, v) for k, v in worst[f].items()] + [(0., clean.loc[f, metric])])) for f, c in colors.items()]
+            items.append(dict(title=f"{title}: {name}", x=(ends[0], ends[-1], [ends[0], 0, ends[-1]] if ends[0] else [0, ends[-1]]), y=(0, 1, [(0, "0%"), (.5, "50%"), (1, "100%")]), xlabel=unit, lines=lines))
+    panels("v2_4/valve-stress.svg", "Valve E tahan terhadap noise dan skala, tetapi rapuh terhadap jam siklus", "Model dilatih dengan data asli; hanya data uji yang diganggu. Simulasi sensitivitas, bukan bukti untuk mesin lain.",
+           items, 2, size=(330, 130), legend=[(f"{f} disisihkan", c) for f, c in colors.items()])
+
+
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
     ap.add_argument("--data", required=True)
-    ap.add_argument("--part", required=True, choices=["audit", "stress", "ablation"])
+    ap.add_argument("--part", required=True, choices=["audit", "stress", "ablation", "chart"])
     args = ap.parse_args()
-    {"audit": audit, "stress": stress, "ablation": ablation}[args.part](args)
+    {"audit": audit, "stress": stress, "ablation": ablation, "chart": chart}[args.part](args)

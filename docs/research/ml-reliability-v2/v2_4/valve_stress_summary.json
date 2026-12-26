@@ -1,0 +1,112 @@
+{
+ "robust": false,
+ "required_passed": {
+  "celah_mulai_9.3": true,
+  "geser_awal_siklus": false,
+  "geser_satu_sensor": false,
+  "noise": true,
+  "offset": true,
+  "sampel_hilang": true,
+  "sampling_PS_dilatih_ulang": true,
+  "sampling_PS_uji_saja": true,
+  "skala": true
+ },
+ "failed_required": [
+  {
+   "kind": "geser_awal_siklus",
+   "size": -0.05,
+   "target": "",
+   "required": true,
+   "balanced_accuracy": 0.5896,
+   "macro_f1": 0.6102,
+   "fnr": 0.3333,
+   "fpr": 0.0,
+   "severe": 0,
+   "lulus": false
+  },
+  {
+   "kind": "geser_awal_siklus",
+   "size": -0.02,
+   "target": "",
+   "required": true,
+   "balanced_accuracy": 0.8167,
+   "macro_f1": 0.8288,
+   "fnr": 0.2444,
+   "fpr": 0.0,
+   "severe": 0,
+   "lulus": false
+  },
+  {
+   "kind": "geser_awal_siklus",
+   "size": -0.01,
+   "target": "",
+   "required": true,
+   "balanced_accuracy": 0.8688,
+   "macro_f1": 0.8915,
+   "fnr": 0.175,
+   "fpr": 0.0,
+   "severe": 0,
+   "lulus": false
+  },
+  {
+   "kind": "geser_awal_siklus",
+   "size": 0.05,
+   "target": "",
+   "required": true,
+   "balanced_accuracy": 0.6912,
+   "macro_f1": 0.6378,
+   "fnr": 0.0,
+   "fpr": 0.6102,
+   "severe": 0,
+   "lulus": false
+  },
+  {
+   "kind": "geser_satu_sensor",
+   "size": -0.05,
+   "target": "PS1",
+   "required": true,
+   "balanced_accuracy": 0.8125,
+   "macro_f1": 0.823,
+   "fnr": 0.25,
+   "fpr": 0.0,
+   "severe": 0,
+   "lulus": false
+  },
+  {
+   "kind": "geser_satu_sensor",
+   "size": -0.05,
+   "target": "PS2",
+   "required": true,
+   "balanced_accuracy": 0.8333,
+   "macro_f1": 0.8507,
+   "fnr": 0.2222,
+   "fpr": 0.0,
+   "severe": 0,
+   "lulus": false
+  },
+  {
+   "kind": "geser_satu_sensor",
+   "size": -0.05,
+   "target": "PS3",
+   "required": true,
+   "balanced_accuracy": 0.8667,
+   "macro_f1": 0.8885,
+   "fnr": 0.175,
+   "fpr": 0.0,
+   "severe": 0,
+   "lulus": false
+  },
+  {
+   "kind": "geser_satu_sensor",
+   "size": -0.01,
+   "target": "PS3",
+   "required": true,
+   "balanced_accuracy": 0.9083,
+   "macro_f1": 0.9299,
+   "fnr": 0.1222,
+   "fpr": 0.0,
+   "severe": 0,
+   "lulus": false
+  }
+ ]
+}
