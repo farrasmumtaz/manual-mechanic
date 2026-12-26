@@ -67,13 +67,19 @@ it('keeps the photo when the username changes, and removes it on request', async
   expect(readAvatar('farras')).toBeNull();
   cleanup(); saveAvatar('farras', photo);
   await setup();
+  expect(screen.queryByRole('button', { name: 'Hapus foto' })).toBeNull();
+  fireEvent.click(screen.getByRole('button', { name: 'Ganti foto profil' }));
+  expect(screen.getByRole('dialog', { name: 'Foto profil' })).toBeTruthy();
   fireEvent.click(screen.getByRole('button', { name: 'Hapus foto' }));
   expect(readAvatar('farras')).toBeNull();
-  expect(screen.getByRole('button', { name: 'Unggah foto' })).toBeTruthy();
+  fireEvent.click(screen.getByRole('button', { name: 'Batal' }));
+  expect(screen.queryByRole('dialog')).toBeNull();
+  expect(screen.getByRole('button', { name: 'Tambah foto profil' })).toBeTruthy();
 });
 
 it('refuses files that are not a supported photo or are too large', async () => {
   await setup();
+  fireEvent.click(screen.getByRole('button', { name: 'Tambah foto profil' }));
   fireEvent.change(screen.getByLabelText('Pilih foto profil'), { target: { files: [new File(['x'], 'a.pdf', { type: 'application/pdf' })] } });
   expect((await screen.findByRole('alert')).textContent).toContain('JPG, PNG, atau WebP');
   const big = new File(['x'], 'a.png', { type: 'image/png' });
@@ -102,4 +108,15 @@ it('opens account pages and signs out from the top bar menu', () => {
   menu.open = true;
   fireEvent.click(screen.getByRole('button', { name: 'Keluar' }));
   expect(logout).toHaveBeenCalledTimes(1);
+});
+
+it('keeps the photo popup open when it is opened from the top bar menu', () => {
+  const { container } = render(<AccountMenu user={user} active={false} loggingOut={false} onOpen={vi.fn()} onGuide={vi.fn()} logout={vi.fn()} />);
+  const menu = container.querySelector('details')!;
+  menu.open = true;
+  fireEvent.click(screen.getByRole('button', { name: 'Tambah foto profil' }));
+  const pick = screen.getByRole('button', { name: 'Pilih dari file' });
+  fireEvent.pointerDown(pick);
+  expect(menu.open).toBe(false);
+  expect(screen.getByRole('dialog', { name: 'Foto profil' })).toBeTruthy();
 });
