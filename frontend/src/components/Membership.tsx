@@ -4,11 +4,9 @@ import { rupiah } from '../plain';
 import { canSupervise, type MembershipPlan, type MembershipSummary, type Role } from '../types';
 import { RequestState, usePolling } from '../usePolling';
 import { locale } from '../i18n/translate';
+import { quoteEmail } from '../quoteEmail';
 import MembershipCheckout, { PeriodTabs } from './MembershipCheckout';
 import { Badge } from './ui';
-
-/** Where Enterprise requests go. */
-export const SALES_EMAIL = 'manualmechanic10@gmail.com';
 
 const PHASE = { trial: 'Fitur penuh 3 bulan', basic: 'Mode dasar', paid: 'Aktif' } as const;
 const day = (date: string) => new Date(`${date}T00:00:00`).toLocaleDateString(locale(), { day: 'numeric', month: 'long', year: 'numeric' });
@@ -54,7 +52,7 @@ function PlanCard({ plan, yearly, active, extra, onChoose }: { plan: MembershipP
       <div><dt>Dokumen manual</dt><dd className="num">{limit(limits.manuals)}</dd></div>
     </dl>
     {plan.id === 'pro' && <p className="sub">{yearly ? `Bisa ditambah sampai ${extra.maxMachines} mesin, ${rupiah(extra.yearlyIdr)} per mesin per tahun. Jatah sesi AI tetap.` : `Bisa ditambah sampai ${extra.maxMachines} mesin, ${rupiah(extra.monthlyIdr)} per mesin per bulan. Jatah sesi AI tetap.`}</p>}
-    {!active && (price === null ? <a className="btn big" href={`mailto:${SALES_EMAIL}?subject=Subscription%20${plan.name}`}>Minta penawaran</a>
+    {!active && (price === null ? <a className="btn big" href={quoteEmail(plan.name)}>Minta penawaran</a>
       : <button type="button" className="btn big primary" onClick={onChoose}>{`Langganan ${plan.name}`}</button>)}
   </li>;
 }

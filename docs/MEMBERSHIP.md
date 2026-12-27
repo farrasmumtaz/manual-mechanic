@@ -7,7 +7,7 @@ Sumber aturan: BUS-04 dan README pricing dari Rafi, 26 Desember 2026.
 - `backend/src/membership/`: daftar paket, aturan paket, dan `GET /api/membership` (owner dan supervisor, ditutup untuk sesi demo).
 - Halaman **Paket** (`/membership`) di frontend.
 - Pilihan paket hanya Pro, Max, dan Enterprise. Free tidak dijual karena akun baru langsung memakainya.
-- Tombol Enterprise membuka aplikasi email pengguna dengan alamat tujuan dan subjek "Subscription Enterprise". Alamatnya ada di `SALES_EMAIL` (`Membership.tsx`).
+- Tombol Enterprise membuka aplikasi email pengguna dengan alamat tujuan, subjek "Subscription Enterprise", dan isi berupa form yang tinggal dilengkapi (perusahaan, kontak, kebutuhan) dalam bahasa yang dipilih pengguna. Alamat dan isi form ada di `frontend/src/quoteEmail.ts`. Tautan email hanya bisa memuat teks biasa dan harus di bawah 2.000 karakter supaya tidak terpotong di Outlook.
 - Form langganan (`/membership/pro`, `/membership/max`). Isinya belum dikirim atau disimpan. Saat gateway dipasang, kolom kartu harus diganti milik gateway supaya nomor kartu dan CVV tidak melewati server kita.
 - Paket diatur lewat env `MEMBERSHIP_PLAN`, `MEMBERSHIP_STARTED_ON`, dan `MEMBERSHIP_MACHINES`. Kosong berarti mati.
 - `allows()` di `membership.policy.ts` menjawab apakah satu tindakan masih muat di paket. Laporan dan inspeksi bahaya, persetujuan, penyelesaian pekerjaan dan PO, serta pemantauan sensor selalu diizinkan.

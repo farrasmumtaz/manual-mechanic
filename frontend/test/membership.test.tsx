@@ -1,8 +1,10 @@
 import { cleanup, fireEvent, render, screen, within } from '@testing-library/react';
 import { afterEach, beforeEach, expect, it, vi } from 'vitest';
-import Membership, { SALES_EMAIL } from '../src/components/Membership';
+import Membership from '../src/components/Membership';
 import { api } from '../src/api';
+import { setLanguage } from '../src/i18n/language';
 import { queryClient } from '../src/queryClient';
+import { quoteEmail, SALES_EMAIL } from '../src/quoteEmail';
 import type { MembershipSummary } from '../src/types';
 
 const open = { workOrdersPerMonth: null, historyDays: null, exploded3d: true, procurement: true };
@@ -52,8 +54,25 @@ it('sells only the paid plans, and the plan in use has no button', async () => {
   const enterprise = (await screen.findByRole('heading', { name: 'Enterprise' })).closest('li')!;
   expect(screen.queryByRole('heading', { name: 'Free' })).toBeNull();
   expect(screen.queryByRole('button', { name: 'Langganan Pro' })).toBeNull();
-  expect(within(enterprise).getByRole('link', { name: 'Minta penawaran' }).getAttribute('href')).toBe(`mailto:${SALES_EMAIL}?subject=Subscription%20Enterprise`);
+  expect(within(enterprise).getByRole('link', { name: 'Minta penawaran' }).getAttribute('href')).toBe(quoteEmail('Enterprise'));
   expect(SALES_EMAIL).toMatch(/^\S+@\S+\.\S+$/);
+});
+
+it('writes the quote email as a form to fill in', () => {
+  const link = new URL(quoteEmail('Enterprise'));
+  expect(link.pathname).toBe(SALES_EMAIL);
+  expect(link.searchParams.get('subject')).toBe('Subscription Enterprise');
+  const lines = link.searchParams.get('body')!.split('\r\n');
+  expect(lines).toEqual(expect.arrayContaining(['Kami ingin meminta penawaran paket Enterprise.', 'PERUSAHAAN', 'Nama perusahaan: ', 'Nomor WhatsApp: ', 'Jumlah mesin: ']));
+});
+
+it.each(['id', 'en', 'zh', 'ja', 'es', 'fr', 'de', 'it'] as const)('keeps the quote email in %s short enough for Outlook', async (code) => {
+  await setLanguage(code);
+  try {
+    const link = quoteEmail('Enterprise');
+    expect(link.length).toBeLessThan(2000);
+    if (code !== 'id') expect(decodeURIComponent(link)).not.toMatch(/Kami ingin|Nama perusahaan|Kebutuhan|Rencana/i);
+  } finally { await setLanguage('id'); }
 });
 
 it('opens the form for Pro from its card', async () => {
