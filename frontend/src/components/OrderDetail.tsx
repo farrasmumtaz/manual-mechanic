@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useState, type ReactNode } from 'react';
 import { useQuery } from '@tanstack/react-query';
 import { api } from '../api';
 import { queryClient } from '../queryClient';
@@ -88,7 +88,7 @@ export default function OrderDetail({ id, role, actor, flash, onBack, onHome }: 
   else action = <><h2>{po.status === 'REJECTED' ? 'Pembelian ditolak' : 'Pembelian dibatalkan'}</h2><p>{po.approvals?.find((a) => a.decision === 'REJECTED')?.note ?? 'Buat pengajuan baru bila suku cadang masih dibutuhkan.'}</p>
     <button className="btn big" onClick={onBack}>Lihat semua pembelian</button></>;
 
-  const row = (label: string, value: string | number, num = false) => <div className={label === 'Total' ? 'is-total' : undefined}><dt>{label}</dt><dd className={num ? 'num' : undefined}>{value}</dd></div>;
+  const row = (label: string, value: ReactNode, num = false) => <div className={label === 'Total' ? 'is-total' : undefined}><dt>{label}</dt><dd className={num ? 'num' : undefined}>{value}</dd></div>;
   return <div className="page procurement-page">{back}
     <header className="detail-head"><div className="row wrap"><span className="plate">{po.pump_id}</span><span className="plate">{po.po_number}</span><Badge tone={poBadge(po)[0]}>{poBadge(po)[1]}</Badge>{po.is_demo && <span className="demo-tag">DEMO</span>}<HashBadge hash={po.snapshot_hash} label="Snapshot" /></div><h1>{`Pembelian ${poName(po).toLowerCase()}`}</h1></header>
     <div className="card card-b"><Route journey={poJourney(po)} label={`Pembelian ${po.po_number}`} /></div>
@@ -96,7 +96,7 @@ export default function OrderDetail({ id, role, actor, flash, onBack, onHome }: 
     <div className="detail-grid"><div className="detail-main">
       <section className="card card-b"><h2>Rincian pesanan</h2>
         <dl className="plain-rows">
-          {row('Barang', line ? `${line.part_name} (${line.part_number})` : '—')}{row('Jumlah', line?.qty ?? '—')}{row('Supplier', `${po.supplier_name}, ${po.supplier_city}`)}
+          {row('Barang', line ? <>{line.part_name} ({line.part_number})</> : '—')}{row('Jumlah', line?.qty ?? '—')}{row('Supplier', `${po.supplier_name}, ${po.supplier_city}`)}
           {row('Harga barang', rupiah(po.subtotal_idr), true)}{row('Ongkos kirim', rupiah(po.shipping_idr), true)}{po.tax_idr > 0 && row('Pajak', rupiah(po.tax_idr), true)}{row('Total', rupiah(po.total_idr), true)}
           {row('Diajukan oleh', personName(po.created_by))}{po.approved_by && row('Disetujui oleh', personName(po.approved_by))}
         </dl>
