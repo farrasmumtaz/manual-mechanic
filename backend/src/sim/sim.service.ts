@@ -3,7 +3,7 @@ import * as fs from 'fs';
 import * as path from 'path';
 import { CONFIG } from '../config';
 import { DEMO_FAULTS, DEMO_PUMP, demoScope } from '../demo-scope';
-import { COMP_KEYS, DISPLAY_SENSORS, asObj, now } from '../domain';
+import { CLOCK_SKEW_SECONDS, COMP_KEYS, DISPLAY_SENSORS, asObj, now } from '../domain';
 import { DbService } from '../db/db.service';
 
 type Vec = number[];
@@ -21,6 +21,10 @@ const TOP_UP_EVERY = 30;
 /** Readings written per pump in one top-up: enough for the model window (CONFIG.WINDOW). */
 const TOP_UP_MAX = 40;
 const TOP_UP_LOCK = 157002;
+/** Longest wait for another instance's top-up. After that the reader gets the old data, which is labelled as old. */
+const TOP_UP_WAIT = '5s';
+/** Seconds before a failed top-up is tried again, so one page load does not mix failed and retried machines. */
+const TOP_UP_RETRY = 5;
 /** Jumlah siklus terakhir yang rusak pada mesin contoh sesi demo. */
 const DEMO_FAULT_CYCLES = 12;
 
@@ -37,6 +41,7 @@ export class SimService {
   private ring: Record<string, Reading[]> = {};
   private tickN = 0;
   private lastTopUp = 0;
+  private filling: Promise<number> | null = null;
 
   constructor(private db: DbService) {
     const p = path.join(CONFIG.ASSETS_DIR, 'profiles.json');
@@ -118,17 +123,30 @@ export class SimService {
   /**
    * SIM_ON_READ: no process ticks on a serverless host, so demo pumps whose data went quiet get healthy readings up to now.
    * Runs at most every TOP_UP_EVERY seconds per instance; an advisory lock keeps two instances from writing the same span.
+   * Every reader waits for a running top-up. Only a reader inside a transaction does not: it may hold the connection the top-up needs.
    */
   async topUp(): Promise<number> {
     if (CONFIG.SIM_ENABLED || !CONFIG.SIM_ON_READ) return 0;
-    const t = now();
-    if (t - this.lastTopUp < TOP_UP_EVERY) return 0;
-    this.lastTopUp = t;
+    if (this.db.inTransaction) return this.fill(true);
+    this.filling ??= this.fill(false).finally(() => { this.filling = null; });
+    return this.filling;
+  }
+
+  private async fill(nested: boolean): Promise<number> {
+    if (now() - this.lastTopUp < TOP_UP_EVERY) return 0;
     try {
-      return await this.db.transaction(async () => {
-        const lock = await this.db.one<{ ok: boolean }>(`SELECT pg_try_advisory_xact_lock(${TOP_UP_LOCK}) AS ok`);
-        if (!lock?.ok) return 0;
-        const pumps = await this.db.q<{ id: string; last: number | null }>('SELECT p.id, (SELECT MAX(s.ts) FROM sensor_readings s WHERE s.pump_id = p.id) AS last FROM pumps p WHERE p.is_demo ORDER BY p.id');
+      const written = await this.db.transaction(async () => {
+        if (nested) {
+          const lock = await this.db.one<{ ok: boolean }>(`SELECT pg_try_advisory_xact_lock(${TOP_UP_LOCK}) AS ok`);
+          if (!lock?.ok) return 0;
+        } else {
+          await this.db.x(`SET LOCAL lock_timeout = '${TOP_UP_WAIT}'`);
+          await this.db.q(`SELECT pg_advisory_xact_lock(${TOP_UP_LOCK})::text`);
+        }
+        // Read the clock and the gaps after the lock: another instance may have filled them meanwhile.
+        const t = now();
+        // A row dated in the future must not count as recent data, or it would block every later top-up.
+        const pumps = await this.db.q<{ id: string; last: number | null }>('SELECT p.id, (SELECT MAX(s.ts) FROM sensor_readings s WHERE s.pump_id = p.id AND s.ts <= $1) AS last FROM pumps p WHERE p.is_demo ORDER BY p.id', [t + CLOCK_SKEW_SECONDS]);
         const rows: [string, number, string][] = [];
         for (const pump of pumps) {
           const gap = t - (pump.last == null ? 0 : Number(pump.last));
@@ -142,9 +160,12 @@ export class SimService {
         await this.prune();
         return rows.length;
       });
+      // A nested top-up is not committed yet and can still roll back, so it must not make other readers skip theirs.
+      if (!nested) this.lastTopUp = now();
+      return written;
     } catch (error) {
-      // A failed top-up must never break the read that triggered it; the next read retries.
-      this.lastTopUp = 0;
+      // A failed top-up must never break the read that triggered it: the old data stays, labelled as old.
+      if (!nested) this.lastTopUp = now() - TOP_UP_EVERY + TOP_UP_RETRY;
       this.log.error(`Top-up data simulasi gagal: ${error instanceof Error ? error.message : String(error)}`);
       return 0;
     }

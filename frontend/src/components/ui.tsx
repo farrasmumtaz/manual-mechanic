@@ -18,7 +18,12 @@ const STATE: Record<string, [Tone, string, string]> = {
   'tidak ada data': ['stale', 'Tidak ada data', '◇'],
 };
 export const STATE_LABEL: Record<string, string> = Object.fromEntries(Object.entries(STATE).map(([key, [, label]]) => [key, label]));
-export const StateBadge = ({ state, stale, danger }: { state: string; stale?: boolean; danger?: boolean }) => {
+/** Marks readings that come from the simulator, whatever state they show. */
+export const SimulatedTag = () => <span className="source-tag is-simulated" title="Angka sensornya dari simulasi, bukan dari mesin asli.">Simulasi</span>;
+
+export const StateBadge = ({ simulated, ...status }: { state: string; stale?: boolean; danger?: boolean; simulated?: boolean }) =>
+  simulated ? <span className="row wrap"><SensorState {...status} /><SimulatedTag /></span> : <SensorState {...status} />;
+const SensorState = ({ state, stale, danger }: { state: string; stale?: boolean; danger?: boolean }) => {
   if (danger) return <span className="row wrap"><Badge tone="bad" symbol="✖">Bahaya belum selesai</Badge><span className="sub">Sensor: <span>{stale ? 'Data kedaluwarsa' : STATE[state]?.[1] ?? state}</span></span></span>;
   if (stale) return <Badge tone="stale" symbol="◇">Data kedaluwarsa</Badge>;
   const [t, l, sym] = STATE[state] ?? ['info', state, '◆'];

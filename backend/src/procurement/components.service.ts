@@ -5,7 +5,7 @@ import { CONFIG } from '../config';
 import { DbService } from '../db/db.service';
 import { shelfStock } from '../demo-scope';
 import { seedV2Catalog } from '../db/v2-seed';
-import { FAULT_LABEL, FAULT_QUERY, now } from '../domain';
+import { FAULT_LABEL, FAULT_QUERY, now, readingTimeValid, staleReading } from '../domain';
 import { StatusStore } from '../monitor/status.store';
 import { RagService } from '../rag/rag.service';
 import { SimService } from '../sim/sim.service';
@@ -327,11 +327,14 @@ export class ComponentsService {
     let lastCheckedAt: string | null = null;
 
     if (latest.length) {
-      dataAgeSec = Math.max(0, Math.round(currentSec - Number(latest[0].ts)));
-      lastCheckedAt = new Date(Number(latest[0].ts) * 1000).toISOString();
-      if (pumpStatus?.state === 'sensor') {
+      const validTime = readingTimeValid(latest[0].ts);
+      if (validTime) {
+        dataAgeSec = Math.max(0, Math.round(currentSec - Number(latest[0].ts)));
+        lastCheckedAt = new Date(Number(latest[0].ts) * 1000).toISOString();
+      }
+      if (!validTime || pumpStatus?.state === 'sensor') {
         dataQuality = 'invalid';
-      } else if (dataAgeSec > CONFIG.DATA_STALE_SECONDS) {
+      } else if (staleReading(latest[0].ts)) {
         dataQuality = 'stale';
       } else {
         dataQuality = 'fresh';

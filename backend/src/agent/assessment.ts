@@ -1,5 +1,5 @@
 import { CONFIG } from '../config';
-import { now, type MaintenancePlan, type Risk } from '../domain';
+import { now, staleReading, type MaintenancePlan, type Risk } from '../domain';
 import type { PredictionProvenance } from '../ml/explanation';
 import type { EvidenceSummary } from './evidence.analyzer';
 
@@ -110,7 +110,7 @@ export const changesSinceApprovedPlan = (state: any, after: Assessment): Change[
 };
 
 /** Umur pembacaan sensor, bukan umur penilaiannya: menilai ulang data lama tidak membuatnya segar. */
-export const readingIsFresh = (entry: Pick<Assessment, 'reading_ts'> | null) => entry?.reading_ts != null && now() - entry.reading_ts <= CONFIG.DATA_STALE_SECONDS;
+export const readingIsFresh = (entry: Pick<Assessment, 'reading_ts'> | null) => entry?.reading_ts != null && !staleReading(entry.reading_ts);
 
 export type HoldCode = 'danger' | 'sensor_invalid' | 'stale' | 'unavailable' | 'recovered' | 'changed' | 'unversioned' | 'no_plan';
 export interface ApprovalView {

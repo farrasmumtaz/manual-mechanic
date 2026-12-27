@@ -106,7 +106,7 @@ export default function ControlSide({ ov, selected, onSelect, onOpenUnit, onOpen
               <li key={p.id} ref={ref(p.id)} data-state={alertState(p)} className={`${changed.has(p.id) ? 'changed' : ''}${selected === p.id ? ' selected' : ''}`.trim() || undefined} onMouseEnter={() => acknowledge(p.id)} onFocus={() => acknowledge(p.id)}>
                 <button type="button" className="machine-pick" aria-pressed={selected === p.id} aria-label={`Sorot ${p.id} ${p.name} di peta${changed.has(p.id) ? ', baru berubah' : ''}`} onClick={() => onSelect(p.id)}>
                   <span className="machine-id"><span className="plate">{p.id}</span><b>{p.name}</b><small>{p.location}</small></span>
-                  <span className="machine-state"><StateBadge state={p.status.state} stale={p.status.stale} danger={!!p.danger_case} /></span>
+                  <span className="machine-state"><StateBadge state={p.status.state} stale={p.status.stale} danger={!!p.danger_case} simulated={p.is_demo} /></span>
                   <span className="machine-fault">{unreliable ? <span className="sub">Tidak dinilai</span> : !normal && name ? name : <span className="sub">Tidak ada</span>}</span>
                   <span className="machine-conf">{conf == null ? <span className="sub">—</span> : <><i className="conf-track" aria-hidden="true"><i style={{ width: `${conf}%` }} /></i><span className="num">{conf}%</span></>}</span>
                 </button>

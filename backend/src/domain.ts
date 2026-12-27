@@ -88,8 +88,13 @@ export const asObj = (v: any, d: any = {}) => {
 };
 export const now = () => Date.now() / 1000;
 
-/** Pesan bila pembacaan terlalu lama untuk dianggap kondisi terkini; null bila masih segar. */
+/** Selisih jam antar server yang masih wajar, dalam detik. Lebih maju dari ini berarti waktu sensornya salah. */
+export const CLOCK_SKEW_SECONDS = 60;
+export const readingTimeValid = (ts: number) => Number.isFinite(Number(ts)) && Number(ts) - now() <= CLOCK_SKEW_SECONDS;
+
+/** Pesan bila pembacaan terlalu lama atau waktunya tidak masuk akal untuk dianggap kondisi terkini; null bila masih segar. */
 export function staleReading(ts: number): string | null {
+  if (!readingTimeValid(ts)) return 'waktu pencatatan sensor tidak valid';
   const age = now() - Number(ts);
   if (age <= CONFIG.DATA_STALE_SECONDS) return null;
   const label = age >= 172800 ? `${Math.floor(age / 86400)} hari` : age >= 7200 ? `${Math.floor(age / 3600)} jam` : `${Math.floor(age / 60)} menit`;

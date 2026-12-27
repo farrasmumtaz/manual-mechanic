@@ -8,7 +8,7 @@ import { jobTitle } from '../tasks';
 import SensorChart from './SensorChart';
 import ConfirmDialog from './ConfirmDialog';
 import { CONFIRM_LABEL, PART_STATE } from './ComponentDetailPanel';
-import { Badge, Empty, StateBadge, WorkOrderBadge } from './ui';
+import { Badge, Empty, FreshnessTag, StateBadge, WorkOrderBadge, freshnessOf } from './ui';
 import { translate, translateList } from '../i18n/translate';
 
 const FAULTS: [string, string][] = [['pump', 'Kebocoran pompa'], ['valve', 'Katup lambat'], ['cooler', 'Pendingin'], ['accumulator', 'Akumulator']];
@@ -54,7 +54,7 @@ function verdict(pump: Pump, labels: Record<string, string>, flagged: boolean): 
   const fault = label ? FAULT[label] : undefined;
   if (state === 'normal' && (pump.open_case || pump.open_work_orders)) return ['Sensor mesin normal', 'Masih ada masalah atau pekerjaan yang belum selesai di mesin ini.'];
   if (state === 'normal' && flagged) return ['Sensor mesin normal', 'Teknisi menandai salah satu bagian mesin ini. Lihat Kondisi tiap bagian.'];
-  if (state === 'normal') return ['Mesin berjalan normal', 'Tidak ada yang perlu dilakukan sekarang.'];
+  if (state === 'normal') return ['Sensor mesin normal', pump.is_demo ? 'Angka sensornya dari simulasi, bukan dari mesin asli.' : 'Tidak ada gangguan yang terbaca sensor. Ini bukan bukti mesin sudah diperiksa langsung.'];
   return [fault?.problem ?? (label && label !== 'normal' ? labels[label] ?? label : 'Ada pembacaan yang tidak wajar'), fault?.symptom ?? (flags?.length ? `${flags.join('; ')}.` : 'Sensornya berbeda dari saat mesin sehat.')];
 }
 
@@ -101,7 +101,7 @@ export default function Dashboard({ ov, canManage, selected, onSelect, onOpenCas
   return (
     <div className="page machine-page">
       {back}
-      <div className="page-head"><div><h1 ref={heading} tabIndex={-1}><span className="plate">{pump.id}</span> {pump.name}</h1><p>{pump.location}, model {pump.model}</p></div><StateBadge state={pump.status.state} stale={pump.status.stale} danger={!!pump.danger_case} /></div>
+      <div className="page-head"><div><h1 ref={heading} tabIndex={-1}><span className="plate">{pump.id}</span> {pump.name}</h1><p>{pump.location}, model {pump.model}</p></div><StateBadge state={pump.status.state} stale={pump.status.stale} danger={!!pump.danger_case} simulated={pump.is_demo} /></div>
 
       <section className={`card card-b machine-answer${abnormal || pump.open_case || pump.danger_case ? ' is-active' : ''}`} aria-labelledby="machine-answer">
         <h2 id="machine-answer">{title}</h2>
@@ -121,7 +121,7 @@ export default function Dashboard({ ov, canManage, selected, onSelect, onOpenCas
       <RequestState {...readings} retry={readings.refresh} />
       <div className="grid unit-detail">
         {data && <div className="card">
-          <div className="card-h"><div><h3>Data sensor</h3><div className="sub">60 pembacaan terakhir. Garis putus-putus adalah nilai saat mesin sehat.</div></div></div>
+          <div className="card-h"><div><h3>Data sensor</h3><div className="sub">60 pembacaan terakhir. Garis putus-putus adalah nilai saat mesin sehat.</div></div><FreshnessTag freshness={freshnessOf(pump.status)} at={data.latest_ts} /></div>
           <div className="card-b"><SensorChart data={data} /></div>
         </div>}
         <div className="grid">
