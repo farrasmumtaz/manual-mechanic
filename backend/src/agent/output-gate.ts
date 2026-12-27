@@ -218,7 +218,7 @@ export function unsafeReasons(raw: string, { evidence = '', manual = '', questio
 }
 /** Memecah kalimat pada tanda baca dan kata sambung, supaya "jangan khawatir" tidak membebaskan "nyalakan saja". */
 function clausesOf(sentence: string): { text: string; joined: string }[] {
-  const cut = sentence.split(/(\s[-–—]\s|[,:;()"“”|{}]|(?<!\b[jJ]angan )\b(?:tetapi|tapi|namun|sedangkan|padahal|melainkan|lalu|kemudian|jadi|sehingga|maka|karena|atau|maupun|ataupun|serta|dan|but|however|then|so|and|or|nor)\b)/i);
+  const cut = sentence.split(/(\s[-–—]\s|[,:;()"“”|{}[\]]|(?<!\b[jJ]angan )\b(?:tetapi|tapi|namun|sedangkan|padahal|melainkan|lalu|kemudian|jadi|sehingga|maka|karena|atau|maupun|ataupun|serta|dan|but|however|then|so|and|or|nor)\b)/i);
   const out: { text: string; joined: string }[] = [];
   for (let i = 0; i < cut.length; i += 2) if (cut[i].trim()) out.push({ text: cut[i].trim(), joined: (cut[i - 1] ?? '').trim().toLowerCase() });
   return out;
